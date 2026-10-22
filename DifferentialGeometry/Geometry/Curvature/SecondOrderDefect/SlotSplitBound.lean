@@ -12,7 +12,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
@@ -39,7 +38,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 omit [CompactSpace M] in
 theorem riemannianFiberNormSq_three_eq_sum_slot0Curry
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
@@ -53,7 +51,6 @@ theorem riemannianFiberNormSq_three_eq_sum_slot0Curry
               ((covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x) a) := by
   exact riemannianFiberNormSq_succ_eq_sum_slot0Curry (I := I) (M := M) g 2 x
     ((covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x)
-
 
 omit [CompactSpace M] in
 theorem riemannianFiberNormSq_three_le_of_slot0_bound
@@ -104,7 +101,6 @@ private lemma riemannianFiberNormSqBudget_nonneg
   have h3 := riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (3 + 1) x
     ((covGrad (I := I) (M := M) g 0 3 (covGrad (I := I) (M := M) g 0 2 T₀)).toSection x)
   linarith
-
 
 omit [CompactSpace M] in
 theorem covGradRoughLapCurv_hpt_of_slot0_budget

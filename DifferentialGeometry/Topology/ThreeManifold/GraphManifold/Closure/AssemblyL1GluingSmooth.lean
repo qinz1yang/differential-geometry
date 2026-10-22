@@ -4,36 +4,17 @@ import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.Immersion
 
-/-!
-# Chapter-14 assembly, item L1, group G3c: the glued map is a smooth injective immersion
-
-For the model normal form `N₀` of the solid torus (`ModelCycleNormalForm`) and a cycle normal form
-`N` with union `U` in a manifold `X`, the glued map `gluedMap N N₀ : solidTorusSet → X`
-(the transfer of `AssemblyL1Gluing.lean`) is smooth with injective differential everywhere
-(`exists_map_of_cycleNormalForms`, the frozen G3c statement):
-
-* near a point of a model neck target the map is `N.neck ∘ N₀.neck⁻¹` (case A);
-* off the neck targets, a point lies in exactly one model ball or handle, and near it the solid
-  torus lies in that piece (`CycleNormalForm.exists_nhds_mem_pieces`: the other pieces are closed
-  and the fillets lie in the compact neck images of `filletBox`); there the map is
-  `N.ball k ∘ N₀.ball k⁻¹` or `N.handle k ∘ N₀.handle k⁻¹`, and the local inverses are smooth by
-  the immersion criterion for the inclusions of the closed cells and of `[0, 1]` (cases B, C);
-* the differential is injective in case A as a composite of bijections, and at a ball or handle
-  point because `gluedMap ∘ N₀.ball k = N.ball k` (resp. handle) has bijective differential, so
-  the differential of `gluedMap` is onto, hence injective (equal dimensions).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1d : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -47,21 +28,14 @@ local instance diskCharts_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedCe
 local instance diskSmooth_ASML1d : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- The charts of the closed 3-cell, indexed as `ClosedCell (2 + 1)` (the form of
-`isSmoothEmbedding_closedCell_inclusion 2`). -/
 local instance ballChartsSucc_ASML1d :
     ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-/-- The charts of the closed 2-cell, indexed as `ClosedCell (1 + 1)`. -/
 local instance diskChartsSucc_ASML1d :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-/-! ## The fillet box -/
-
-/-- A compact box of neck coordinates containing every fillet point (`ψ ≤ 0` off the ball and
-handle sides). -/
 def filletBox (ε : ℝ) : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   {q | 1 ≤ ‖q.1‖ ∧ 0 ≤ q.2 ∧ ‖q.1‖ - 1 + q.2 ≤ 3 / 4 * ε}
 
@@ -94,7 +68,6 @@ theorem filletBox_subset_neckDomain {ε : ℝ} (hε : 0 < ε) : filletBox ε ⊆
   rw [abs_of_nonneg h2]
   linarith
 
-/-- A fillet point lies in the fillet box. -/
 theorem mem_filletBox_of_neckRounding_nonpos {ε : ℝ} (hε : 0 < ε)
     {q : EuclideanSpace ℝ (Fin 2) × ℝ} (h1 : 1 < ‖q.1‖) (h2 : 0 < q.2)
     (hψ : neckRounding ε q ≤ 0) : q ∈ filletBox ε := by
@@ -104,8 +77,6 @@ theorem mem_filletBox_of_neckRounding_nonpos {ε : ℝ} (hε : 0 < ε)
   simp only at hb
   rw [← add_div, div_lt_iff₀ hε] at hb
   exact ⟨h1.le, h2.le, by linarith⟩
-
-/-! ## Closedness of the pieces and the local piece lemma -/
 
 namespace CycleNormalForm
 
@@ -130,7 +101,6 @@ theorem neck_image_filletBox_subset_target (k : Fin len) (b : Bool) :
   rintro _ ⟨q, hq, rfl⟩
   exact N.neck_mem_target (filletBox_subset_neckDomain N.ε_pos hq)
 
-/-- A handle point on a ball lies in a neck target. -/
 theorem exists_target_of_handle_mem_ball {k j : Fin len} {q : ClosedCell 2 × Icc (0 : ℝ) 1}
     (h : N.handle k q ∈ range (N.ball j)) : ∃ b, N.handle k q ∈ (N.neck k b).target := by
   obtain ⟨x, hx⟩ := h
@@ -142,8 +112,6 @@ theorem exists_target_of_handle_mem_ball {k j : Fin len} {q : ClosedCell 2 × Ic
   rw [N.handle_end k b q hend]
   exact N.neck_mem_target (handleEnd_mem_neckDomain b hend).1
 
-/-- **Local piece lemma.** Off the neck images of the fillet box, every point `p` has a
-neighbourhood whose points of `U` lie in the balls and handles containing `p`. -/
 theorem exists_nhds_mem_pieces [T2Space X] {p : X}
     (hp : ∀ k b, p ∉ N.neck k b '' filletBox ε) :
     ∃ V ∈ 𝓝 p, ∀ p' ∈ V, p' ∈ U →
@@ -195,8 +163,6 @@ theorem exists_nhds_mem_pieces [T2Space X] {p : X}
 
 end CycleNormalForm
 
-/-! ## Transfer along an equation -/
-
 section TransferEq
 
 variable {H₀ : Type*} [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H₀}
@@ -223,24 +189,19 @@ theorem transfer_eq_neck {k : Fin len} {b : Bool} {q : EuclideanSpace ℝ (Fin 2
 
 end TransferEq
 
-/-! ## The glued map -/
-
 section Glued
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
   {X : Type*} [TopologicalSpace X] [ChartedSpace H X] {len : ℕ} {ε : ℝ} {U : Set X}
 
-/-- The glued map: the transfer from the model solid torus. -/
 def gluedMap (N : CycleNormalForm I X len ε U) (N₀ : ModelCycleNormalForm.{u} len ε)
     (p : solidTorusSet.{u}) : X :=
   transfer N₀.toCycleNormalForm N p.1 p.2
 
-/-- The local inverse of the model ball `k` (any value off the ball). -/
 def ModelCycleNormalForm.ballInv {len : ℕ} {ε : ℝ} (N₀ : ModelCycleNormalForm.{u} len ε)
     (k : Fin len) (p : solidTorusSet.{u}) : ClosedCell 3 :=
   if h : ‖(N₀.ballChart k).symm p.1‖ ≤ 1 then ⟨(N₀.ballChart k).symm p.1, h⟩ else ⟨0, by simp⟩
 
-/-- The local inverse of the model handle `k` (any value off the handle). -/
 def ModelCycleNormalForm.handleInv {len : ℕ} {ε : ℝ} (N₀ : ModelCycleNormalForm.{u} len ε)
     (k : Fin len) (p : solidTorusSet.{u}) : ClosedCell 2 × Icc (0 : ℝ) 1 :=
   (if h : ‖((N₀.handleChart k).symm p.1).1‖ ≤ 1 then ⟨((N₀.handleChart k).symm p.1).1, h⟩
@@ -280,7 +241,6 @@ theorem ModelCycleNormalForm.handleInv_eq {k : Fin len} {q : ClosedCell 2 × Icc
     rw [hs]
     exact projIcc_val zero_le_one q.2
 
-/-- Case A: near a point of a model neck target the glued map is `N.neck ∘ N₀.neck⁻¹`. -/
 theorem gluedMap_eq_neck {k : Fin len} {b : Bool} {p : solidTorusSet.{u}}
     (hp : p.1 ∈ (N₀.neck k b).target) :
     gluedMap N N₀ p = N.neck k b ((N₀.neck k b).symm p.1) := by
@@ -322,8 +282,6 @@ theorem contMDiffAt_gluedMap_of_mem_target {k : Fin len} {b : Bool} {p : solidTo
   simp only [ContinuousLinearMap.coe_comp]
   exact h1.comp (h2.comp h3)
 
-
-/-- Case B: the local inverse of a model ball is smooth where the solid torus lies in the ball. -/
 theorem ModelCycleNormalForm.contMDiffAt_ballInv {k : Fin len} {p : solidTorusSet.{u}}
     (hp : ∀ᶠ p' in 𝓝 p, (p' : solidTorusSet.{u}).1 ∈ range (N₀.ball k)) :
     ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞ (N₀.ballInv k) p := by
@@ -346,8 +304,6 @@ theorem ModelCycleNormalForm.contMDiffAt_ballInv {k : Fin len} {p : solidTorusSe
   refine (ContMDiffAt.iff_comp_isImmersionAt himm).mpr ⟨?_, hsm.congr_of_eventuallyEq hev⟩
   exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (hsm.continuousAt.congr hev.symm)
 
-/-- Case C: the local inverse of a model handle is smooth where the solid torus lies in the
-handle. -/
 theorem ModelCycleNormalForm.contMDiffAt_handleInv {k : Fin len} {p : solidTorusSet.{u}}
     (hp : ∀ᶠ p' in 𝓝 p, (p' : solidTorusSet.{u}).1 ∈ range (N₀.handle k)) :
     ContMDiffAt (𝓡∂ 3) ((𝓡∂ 2).prod (𝓡∂ 1)) ∞ (N₀.handleInv k) p := by
@@ -392,7 +348,6 @@ theorem ModelCycleNormalForm.contMDiffAt_handleInv {k : Fin len} {p : solidTorus
       himm).mpr ⟨?_, h2.congr_of_eventuallyEq hev⟩
     exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (h2.continuousAt.congr hev.symm)
 
-/-- **Smoothness of the glued map.** -/
 theorem contMDiffAt_gluedMap (p : solidTorusSet.{u}) :
     ContMDiffAt (𝓡∂ 3) I ∞ (gluedMap N N₀) p := by
   by_cases hT : ∃ k b, p.1 ∈ (N₀.neck k b).target
@@ -450,8 +405,6 @@ theorem contMDiffAt_gluedMap (p : solidTorusSet.{u}) :
 theorem contMDiff_gluedMap : ContMDiff (𝓡∂ 3) I ∞ (gluedMap N N₀) :=
   contMDiffAt_gluedMap N N₀
 
-/-- At a model ball point the differential of the glued map is injective: it is onto, since
-`gluedMap ∘ N₀.ball k = N.ball k` has bijective differential. -/
 theorem injective_mfderiv_gluedMap_ball (k : Fin len) (x : ClosedCell 3) :
     Injective (mfderiv (𝓡∂ 3) I (gluedMap N N₀) ⟨N₀.ball k x, N₀.ball_mem k x⟩) := by
   let β : ClosedCell 3 → solidTorusSet.{u} := fun y => ⟨N₀.ball k y, N₀.ball_mem k y⟩
@@ -469,7 +422,6 @@ theorem injective_mfderiv_gluedMap_ball (k : Fin len) (x : ClosedCell 3) :
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (f := (mfderiv (𝓡∂ 3) I (gluedMap N N₀) (β x)).toLinearMap) rfl).mpr hsurj
 
-/-- At a model handle point the differential of the glued map is injective. -/
 theorem injective_mfderiv_gluedMap_handle (k : Fin len) (q : ClosedCell 2 × Icc (0 : ℝ) 1) :
     Injective (mfderiv (𝓡∂ 3) I (gluedMap N N₀) ⟨N₀.handle k q, N₀.handle_mem k q⟩) := by
   let β : ClosedCell 2 × Icc (0 : ℝ) 1 → solidTorusSet.{u} :=
@@ -489,7 +441,6 @@ theorem injective_mfderiv_gluedMap_handle (k : Fin len) (q : ClosedCell 2 × Icc
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (f := (mfderiv (𝓡∂ 3) I (gluedMap N N₀) (β q)).toLinearMap) rfl).mpr hsurj
 
-/-- **Full rank of the glued map.** -/
 theorem injective_mfderiv_gluedMap (p : solidTorusSet.{u}) :
     Injective (mfderiv (𝓡∂ 3) I (gluedMap N N₀) p) := by
   by_cases hT : ∃ k b, p.1 ∈ (N₀.neck k b).target
@@ -516,14 +467,10 @@ theorem range_gluedMap : range (gluedMap N N₀) = U := by
 
 end Glued
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **G3c, gluing** (the frozen statement without its two unused instance hypotheses
-`[IsManifold I ∞ X]`, `[T2Space X]`; the verbatim form is the `example` below). A cycle normal form
-with union `U` in `X` and the model one at the same combinatorics and scale give a smooth injective
-immersion of the solid torus onto `U`. -/
 theorem exists_map_of_cycleNormalForms {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
     {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
@@ -534,14 +481,4 @@ theorem exists_map_of_cycleNormalForms {H : Type*} [TopologicalSpace H]
   ⟨gluedMap N N₀, contMDiff_gluedMap N N₀, injective_gluedMap N N₀,
     injective_mfderiv_gluedMap N N₀, range_gluedMap N N₀⟩
 
-/-- The frozen G3c statement, verbatim. -/
-example {H : Type*} [TopologicalSpace H]
-    {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
-    {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
-    {len : ℕ} {ε : ℝ} {U : Set X} (N : CycleNormalForm I X len ε U)
-    (N₀ : ModelCycleNormalForm.{u} len ε) :
-    ∃ F : solidTorusSet.{u} → X, ContMDiff (𝓡∂ 3) I ∞ F ∧ Injective F ∧
-      (∀ p, Injective (mfderiv (𝓡∂ 3) I F p)) ∧ range F = U :=
-  exists_map_of_cycleNormalForms N N₀
-
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

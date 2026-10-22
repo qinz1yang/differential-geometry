@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
-import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuousPartition
 
 open Set
 open scoped Manifold
@@ -31,7 +30,6 @@ theorem absolutelyContinuousOnInterval_of_timeH1_extChartAt
   rw [uIcc_of_le hab] at ht
   have hh := hrep (show t - a ∈ Icc 0 (b - a) from ⟨sub_nonneg.mpr ht.1, sub_le_sub_right ht.2 a⟩)
   simpa only [add_sub_cancel, Function.comp_apply] using hh
-
 
 theorem absolutelyContinuousOnInterval_of_timeH1_chart_partition
     {γ : ℝ → M} {m : ℕ} (t : Fin (m + 1) → ℝ) (ht : Monotone t)

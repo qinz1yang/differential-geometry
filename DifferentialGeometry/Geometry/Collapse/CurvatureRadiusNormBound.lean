@@ -13,10 +13,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- At one original center, bounds on every strict volume-tested radius imply
-one bound on the whole open curvature-radius ball. The volume threshold depends
-only on the original volume ratio; after a tested-bound coefficient is chosen,
-the resulting coefficient precedes every manifold, metric, center and radius. -/
 theorem exists_uniform_whole_radius_curvature_bound_of_tested_bounds
     (w : ℝ) (hw : 0 < w) :
     ∃ κ : ℝ, 0 < κ ∧ κ < euclideanThreeUnitBallVolume ∧
@@ -93,8 +89,6 @@ theorem exists_uniform_whole_radius_curvature_bound_of_tested_bounds
       field_simp [hR.ne']
       ring
 
-/-- The actual derivative-control predicate supplies the center-specific tests
-of the preceding theorem. Only order zero of its finite budget is used. -/
 theorem exists_uniform_whole_radius_curvature_bound
     (A : ℝ → ℝ) (w : ℝ) (hw : 0 < w) :
     ∃ κ C : ℝ, 0 < κ ∧ κ < euclideanThreeUnitBallVolume ∧ 0 ≤ C ∧

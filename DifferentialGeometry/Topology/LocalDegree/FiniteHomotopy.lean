@@ -14,7 +14,6 @@ variable {d : ℕ} {a : EuclideanSpace ℝ (Fin (d + 1))} {r : ℝ} (hr : 0 < r)
   (hbf : ∀ x ∈ sphere a r, f x ≠ 0) (hbg : ∀ x ∈ sphere a r, g x ≠ 0)
 include hr
 
-
 theorem finsum_localDegrees_eq_of_boundaryHomotopy
     (H : C(I × sphere a r, EuclideanSpace ℝ (Fin (d + 1)))) (hH : ∀ q, H q ≠ 0)
     (h₀ : ∀ x : sphere a r, H (0,x) = f x.val)
@@ -29,7 +28,6 @@ theorem finsum_localDegrees_eq_of_boundaryHomotopy
       (g := (⟨fun y => g y.val,hg.domRestrict⟩ : C(closedBall a r,EuclideanSpace ℝ (Fin (d + 1)))))
       (fun y hy => hbf y.val hy) (fun y hy => hbg y.val hy) H hH h₀ h₁).trans
       (euclideanBallDegree_eq_finsum_localDegrees hr hg hfiniteg hbg))
-
 
 theorem finsum_localDegrees_eq_of_eqOn_sphere (hfg : EqOn f g (sphere a r)) :
     (∑ᶠ p : {x ∈ closedBall a r | f x = 0}, euclideanLocalDegree f p.val

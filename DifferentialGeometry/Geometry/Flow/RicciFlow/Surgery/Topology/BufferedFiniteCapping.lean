@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -128,4 +128,4 @@ theorem Capping.ofBufferedFiniteCaps_cap (b : ι × Bool) (x : ThreeBall) :
           have hx : ‖(x : ThreeSpace)‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
           nlinarith⟩⟩ := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

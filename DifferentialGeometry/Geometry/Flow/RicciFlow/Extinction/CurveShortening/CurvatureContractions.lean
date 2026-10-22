@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 inductive CurvatureTensorKind
   | ricci
@@ -521,4 +521,4 @@ theorem CurveMap.curvature_forcing_eq_expansion
     rw [curvature_forcing_increment_eval c B.family W m x t]
     exact hforce.trans (by ring)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
 import DifferentialGeometry.Topology.Collar.VerticalChartLevel
 
-/-!
-# A regular band crossed by a vertical chart is a product with the base (F-e, E5)
-
-Let `f` be smooth on a boundaryless manifold modelled on `MorseModel (m + 1)`, with compact band
-`K = f⁻¹[a, b]` (`a < b`), and let `Y` be a smooth vector field with `df(Y) > 0` on `K`. If the
-bottom level `f⁻¹(a)` is crossed exactly once by every vertical line of a `C^k` vertical chart
-`j : S × (a₀, b₀) → M` (`S` compact of dimension `m`) and lies in its image, then `K`, with the
-regular-sublevel structure of `(f - a)(f - b)` (a manifold with boundary `f⁻¹{a, b}`), is
-diffeomorphic to `S × [a, b]` by a diffeomorphism carrying the second coordinate to `f`.
-
-The flow `Φ` of `Y / df(Y)` (LC46, `exists_field_band_product_of_contMDiffOn`) gives
-`f⁻¹(a) × [a, b] ≅ K`, `(x, u) ↦ Φ (u - a) x`, for the EXPLICIT regular-level and regular-sublevel
-structures of the Morse library (the product of `FieldBandSmooth.lean` is the same map, but its
-structures are existential); the level is identified with `S` by E4
-(`Morse.nonempty_diffeomorph_levelSet_of_vertical_chart`), for the same level structure.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,10 +19,6 @@ variable {m : ℕ} {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ (Mo
   {G : Type} [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   {S : Type} [TopologicalSpace S] [ChartedSpace G S] [IsManifold J ∞ S]
 
-/-- **E5 (band product over the base of a vertical chart).** The compact regular band
-`f⁻¹[a, b]`, with its regular-sublevel structure (boundary `f⁻¹{a, b}`), is diffeomorphic to
-`S × [a, b]` preserving the height, when a field `Y` with `df(Y) > 0` lives on the band and the
-bottom level is crossed once by each vertical line of a `C^k` vertical chart over `S`. -/
 theorem exists_band_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2Space S]
     (hdim : Module.finrank ℝ F = m) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b : ℝ}
     (hab : a < b) (hK : IsCompact (f ⁻¹' Icc a b)) (Y : (x : M) → TangentSpace I x)
@@ -65,12 +44,10 @@ theorem exists_band_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] 
         ∀ p, f (D p : M) = (p.2 : ℝ) := by
   have : Fact (a < b) := ⟨hab⟩
   have ha : a ∈ Icc a b := ⟨le_rfl, hab.le⟩
-  -- the flow of `Y / df(Y)`
   obtain ⟨Φ, hΦ0, hΦc, -, hΦadd, hval, -⟩ :=
     exists_field_band_product_of_contMDiffOn hf.continuous isOpen_univ hf.contMDiffOn hab ha
       hK (subset_univ _) Y hY.contMDiffOn hpos
   have hΦ0' : ∀ x, Φ 0 x = x := fun x => by rw [hΦ0]; rfl
-  -- regularity
   have hrega : ∀ x, f x = a → ¬ IsCriticalPointAt I f x :=
     not_isCriticalPointAt_of_vertical_chart hf hk hj hvert hlevel
   have hregband : ∀ x, f x ∈ Icc a b → ¬ IsCriticalPointAt I f x := by
@@ -90,7 +67,6 @@ theorem exists_band_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] 
   have hregg : ∀ x, g x = 0 → ¬ IsCriticalPointAt I g x := fun x hx =>
     bandDefiningFunction_regular hab ((hf x).mdifferentiableAt (by simp)) hx
       (hregband x ((hgband x).mp hx.le))
-  -- the level is the base
   obtain ⟨σ⟩ := nonempty_diffeomorph_levelSet_of_vertical_chart hdim hf hrega hk hj hjinj hjd
     hvert hcross hlevel
   rw [← sublevel_bandDefiningFunction f hab.le]

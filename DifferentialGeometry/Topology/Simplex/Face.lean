@@ -9,14 +9,11 @@ open Convexity.StdSimplex
 
 namespace DifferentialGeometry.Simplex
 
-
 def face {n : ℕ} (i : Fin (n + 2)) : Set (coordinateSet ℝ (Fin (n + 2))) :=
   {p | p.val i = 0}
 
-
 theorem isClosed_face {n : ℕ} (i : Fin (n + 2)) : IsClosed (face i) :=
   isClosed_eq ((continuous_apply i).comp continuous_subtype_val) continuous_const
-
 
 theorem map_succAbove_apply_pivot {n : ℕ} (i : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 1))) :
@@ -24,7 +21,6 @@ theorem map_succAbove_apply_pivot {n : ℕ} (i : Fin (n + 2))
   change FunOnFinite.linearMap ℝ ℝ i.succAbove p i = 0
   rw [FunOnFinite.linearMap_apply_apply]
   simp [Fin.succAbove_ne]
-
 
 theorem map_succAbove_apply_image {n : ℕ} (i : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 1))) (j : Fin (n + 1)) :
@@ -35,12 +31,10 @@ theorem map_succAbove_apply_image {n : ℕ} (i : Fin (n + 2))
     ite_true, Finset.sum_singleton]
   rfl
 
-
 def faceInsert {n : ℕ} (i : Fin (n + 2)) :
     C(coordinateSet ℝ (Fin (n + 1)), face i) :=
   ⟨fun p ↦ ⟨coordinateMap i.succAbove p, map_succAbove_apply_pivot i p⟩,
     (continuous_coordinateMap i.succAbove).subtype_mk _⟩
-
 
 def faceDelete {n : ℕ} (i : Fin (n + 2)) :
     C(face i, coordinateSet ℝ (Fin (n + 1))) :=
@@ -55,14 +49,12 @@ def faceDelete {n : ℕ} (i : Fin (n + 2)) :
     exact (continuous_apply (i.succAbove j)).comp
       (continuous_subtype_val.comp continuous_subtype_val)⟩
 
-
 @[simp]
 theorem faceDelete_faceInsert {n : ℕ} (i : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 1))) : faceDelete i (faceInsert i p) = p := by
   apply Subtype.ext
   funext j
   exact map_succAbove_apply_image i p j
-
 
 @[simp]
 theorem faceInsert_faceDelete {n : ℕ} (i : Fin (n + 2)) (p : face i) :
@@ -75,7 +67,6 @@ theorem faceInsert_faceDelete {n : ℕ} (i : Fin (n + 2)) (p : face i) :
     exact (map_succAbove_apply_pivot i _).trans p.property.symm
   · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hji
     exact map_succAbove_apply_image i _ j
-
 
 def faceHomeomorph {n : ℕ} (i : Fin (n + 2)) :
     coordinateSet ℝ (Fin (n + 1)) ≃ₜ face i where

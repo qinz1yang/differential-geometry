@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueLocalLeaf
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 
-/-!
-# CH12-O3, group 1c: the cone-branch pointed convergence with a local terminal volume test
-
-Copies of `RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests`
-(`ST/BoundedCurvatureAtDistanceCone.lean:258`) and
-`RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window`
-(`…Cone.lean:365`): the history test `htested` is replaced by the (eventual) local terminal volume
-test `hloc` around `x n` at scale `σ n`, `σ n √Q n → ∞`.  Only the volume step changes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,12 +9,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -373,7 +363,7 @@ theorem exists_nonnegative_local_flow_with_comparison_local_O3
   have hBconv' := fun (eta : ℝ) (heta : 0 < eta) =>
     (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
   obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
+    DifferentialGeometry.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
       F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith only [hθ])
       (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩) (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩)
       hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
@@ -383,4 +373,4 @@ theorem exists_nonnegative_local_flow_with_comparison_local_O3
   exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, div_pos hθ (by norm_num), g, hgb,
     hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

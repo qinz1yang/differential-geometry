@@ -1,34 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
 
-/-!
-# CP1-C2: inward push of a compact carrier off its collared boundary tori
-
-For a compact carrier `C` whose boundary is exhausted by the images of finitely many collars
-(`BoundaryTori C n`, `C.model.boundary C.Carrier = T.image`), the collar rescaling
-`a ↦ a + τ·max 0 (1/2 − a)` is a homotopy from the identity to a map `r` with values in the
-interior (`exists_inward_homotopy_CPC2`). This is the collar form of "the interior of a compact
-manifold with collared boundary is homotopy equivalent to it".
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ContinuousMap unitInterval
 
 universe u
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Height rescaling used to push a collar inward. -/
 def pushHeight_CPC2 (τ a : ℝ) : ℝ := a + τ * max 0 (1 / 2 - a)
 
 theorem continuous_pushHeight_CPC2 : Continuous fun p : ℝ × ℝ => pushHeight_CPC2 p.1 p.2 := by
   unfold pushHeight_CPC2
   fun_prop
 
-/-- Continuous half-space point of height `max s 0`. -/
-def halfPt_CPC2 (s : ℝ) : EuclideanHalfSpace 1 := halfPoint (max s 0) (le_max_right s 0)
+def halfPt_CPC2 (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
 
 theorem continuous_halfPt_CPC2 : Continuous halfPt_CPC2 :=
   Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
@@ -36,7 +24,6 @@ theorem continuous_halfPt_CPC2 : Continuous halfPt_CPC2 :=
 
 theorem halfPt_val_CPC2 (s : ℝ) : (halfPt_CPC2 s).val 0 = max s 0 := rfl
 
-/-- The push on collar coordinates. -/
 def pushColl_CPC2 (τ : ℝ) (q : Torus × EuclideanHalfSpace 1) : Torus × EuclideanHalfSpace 1 :=
   (q.1, halfPt_CPC2 (pushHeight_CPC2 τ (q.2.val 0)))
 
@@ -98,12 +85,10 @@ theorem pushColl_mem_source_CPC2 {τ : ℝ} (hτ1 : τ ≤ 1)
   rw [pushColl_height_CPC2]
   exact max_lt (pushHeight_lt_CPC2 hτ1 hq) one_pos
 
-
 section Push
 variable {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
 
 open Classical in
-/-- The push of `C` along its collars at time `τ`. -/
 def pushMap_CPC2 (τ : ℝ) (p : C.Carrier) : C.Carrier :=
   if h : ∃ j, p ∈ (T.collar j).target then
     T.collar (Classical.choose h) (pushColl_CPC2 τ ((T.collar (Classical.choose h)).symm p))
@@ -123,7 +108,6 @@ theorem pushMap_of_not_mem_CPC2 (τ : ℝ) {p : C.Carrier} (hp : ∀ j, p ∉ (T
     pushMap_CPC2 T τ p = p := by
   rw [pushMap_CPC2, dite_eq_right (fun ⟨j, hj⟩ => hp j hj)]
 
-/-- The closed shell `a ≤ 1/2` of a collar. -/
 def shell_CPC2 (j : Fin n) : Set C.Carrier :=
   (T.collar j) '' ((fun p : Torus × ℝ => (p.1, halfPt_CPC2 p.2)) '' (Set.univ ×ˢ Set.Icc 0 (1 / 2)))
 
@@ -202,7 +186,6 @@ theorem continuous_pushMap_CPC2 :
     · push Not at hx2
       exact pushMap_of_not_mem_CPC2 T (x.1 : ℝ) hx2
 
-
 theorem pushMap_zero_CPC2 (p : C.Carrier) : pushMap_CPC2 T 0 p = p := by
   by_cases hp : ∃ j, p ∈ (T.collar j).target
   · obtain ⟨j, hj⟩ := hp
@@ -211,13 +194,11 @@ theorem pushMap_zero_CPC2 (p : C.Carrier) : pushMap_CPC2 T 0 p = p := by
   · push Not at hp
     exact pushMap_of_not_mem_CPC2 T 0 hp
 
-/-- The push at time `1`. -/
 def pushOne_CPC2 : C(C.Carrier, C.Carrier) :=
   ⟨fun p => pushMap_CPC2 T 1 p,
     (continuous_pushMap_CPC2 T).comp
       ((continuous_const : Continuous fun _ : C.Carrier => (1 : I)).prodMk continuous_id)⟩
 
-/-- The push homotopy from the identity. -/
 def pushHomotopy_CPC2 : (ContinuousMap.id C.Carrier).Homotopy (pushOne_CPC2 T) where
   toFun x := pushMap_CPC2 T (x.1 : ℝ) x.2
   continuous_toFun := continuous_pushMap_CPC2 T
@@ -280,4 +261,4 @@ theorem exists_inward_homotopy_CPC2 (hbd : C.model.boundary C.Carrier = T.image)
 
 end Push
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

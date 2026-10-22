@@ -58,7 +58,6 @@ theorem fderiv_normalize_of_norm_eq_one {x : E} (hx : ‖x‖ = 1) :
   rw [show NormedSpace.normalize = (fun y : E => ‖y‖⁻¹ • y) by rfl]
   exact (hasFDerivAt_normalize_of_norm_eq_one hx).fderiv
 
-
 theorem unitSphereTangentProjection_apply_self
     {x : E} (hx : ‖x‖ = 1) :
     unitSphereTangentProjection x x = 0 := by

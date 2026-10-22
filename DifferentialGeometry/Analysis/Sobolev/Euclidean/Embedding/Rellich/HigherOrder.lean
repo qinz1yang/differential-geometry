@@ -560,7 +560,6 @@ theorem rellich_kondrachov_W01p_seq_smooth
   refine ⟨N, fun k hk => ?_⟩
   exact (hSqueeze k).trans (hN k hk)
 
-
 lemma smooth_extract_of_sequence
     {Ω : Set E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
     (v : ℕ → E → ℝ)

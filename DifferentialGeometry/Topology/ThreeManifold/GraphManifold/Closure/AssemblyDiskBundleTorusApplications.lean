@@ -1,27 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskBundleTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmaleApplications
 
-/-!
-# Chapter-14 assembly, D2S1 consumer: SM-D + the mapping-torus lemma
-
-Consumer of `AssemblyDiskBundleTorus.lean` and `AssemblyDiskSmaleApplications.lean` (lane ASM-D2S1).
-D2S1 with the rim normalization already done: if a lift flow of the rotation has a fibre disk over
-`1` whose inverse monodromy is the identity near the rim, the total space is the standard solid
-torus. The remaining inputs of the frozen D2S1 are the lift flow itself and the rim normalization
-of the monodromy (`build-logs/scratch/ASM-D2S1/D2S1Inputs.lean`, items (a), (b), (c)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsTorusApp_ASMD2S1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -29,10 +19,6 @@ local instance diskChartsTorusApp_ASMD2S1 : ChartedSpace (EuclideanHalfSpace 2) 
 local instance diskSmoothTorusApp_ASMD2S1 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- **D2S1 after rim normalization.** A lift flow of the rotation with a fibre disk over `1` whose
-inverse monodromy `μ` (`Φ (2π) ∘ fibre ∘ μ = fibre`) is the identity on an open neighbourhood of the
-rim: the total space is the standard solid torus. SM-D supplies the isotopy from the identity to
-`μ`; the mapping-torus lemma descends it. -/
 theorem nonempty_solidTorus_diffeomorph_of_liftFlow_of_rim_identity {M : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     (p : M → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
@@ -54,4 +40,4 @@ theorem nonempty_solidTorus_diffeomorph_of_liftFlow_of_rim_identity {M : Type u}
   exact nonempty_solidTorus_diffeomorph_of_liftFlow p hp Φ hΦ hΦadd hΦp fibre hfibre hrange K hK
     hKi hε hlo htrans
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

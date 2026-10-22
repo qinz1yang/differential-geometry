@@ -3,39 +3,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFin
 
 set_option autoImplicit false
 
-/-!
-# 局部 κ 线端到端（fine-cap 版）：只剩 `hW`、`hB`、`hact`、`hfine`（S-CH11-KDATA G4，后缀 `_C11KD`）
-
-FINECAP（`KappaFineEndToEndC11Q5`）的 D-2 contract correction：原 `hscale : KappaWindowScale_C11Q2`
-推不出（choose 常数 + 固定 `modelAccuracy`），端到端
-`nonempty_pre841Data_of_native_fineCap_C11Q5` 把它换成 `hact`（逐 record 的 actual canonical
-insertion）与 `hfine`（只对 `α` 的纯 δ 条件）。本文件把 G3 的 wrapper 搬到这个新端到端：
-
-* `pre841Data_of_three_fineCap_C11KD`：数据 binder（`N / hκ / hδ / hacc / hsmallScale`）仍由 narrow tuple
-  + 树内引理给出（G2 / G3 同一套），`hscale` ⇒ `hact + hfine`；`hsmallScale` 吃
-  `localKappaWideSupply_of_native_fineCap_C11Q5` 的 wide 供给。
-* `pre841Data_of_chain_fineCap_C11KD`：chain 层复合（`tupleData_of_chain_C11KD` ∘ 上一条）；
-  `hact` 针对产出的 `records`。
--/
-
 noncomputable section
 
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **fine-cap 版端到端只剩 `hW hB hact hfine`**：`nonempty_pre841Data_of_native_fineCap_C11Q5` 的数据
-binder（`N / hκ / hδ / hacc / hsmallScale`）由 narrow tuple 的数据合取项 + 树内引理给出；`hscale`
-（D-2 contract correction 后推不出）换成 `hact`（实际 canonical insertion）与 `hfine`（纯 δ 条件）。 -/
 theorem pre841Data_of_three_fineCap_C11KD (ε C1 C2 : ℝ) {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {Cw Db : ℝ → ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Cw Db : ℝ → ℝ} {Ctime : ℝ≥0}
     (records : CutoffRecords_C11S F q)
     (hP3 : CollarWindowSupply_C11E.{u} q) (hprof : ModelConstraintsSupply_C11E q εProf_C11E.{u})
     (hacc₀ : q.modelAccuracy ≤ epsilon0_C11KD ε C1 C2 P)
@@ -106,11 +88,6 @@ theorem pre841Data_of_three_fineCap_C11KD (ε C1 C2 : ℝ) {P : OrientedThreeSta
       hrecent) hW hB blockKappa_pos_C11KD (fun _ _ => le_rfl) hact hfine hacc hA hκ' hsmallScale
     ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 
-/-! ## chain 层 -/
-
-/-- **chain ⇒ `Pre841Data_C11K`（fine-cap 版），只剩 `hW hB hact hfine`**：`tupleData_of_chain_C11KD` ∘
-`pre841Data_of_three_fineCap_C11KD`。除 chain 自身的数据（`S`、P3 / hprof、逐步 retention、GAP-2 的
-`ε₀`）与 PRE841 种子数据外，唯一前提是 `hW`、`hB`、`hact`（对产出的 `records`）、`hfine`。 -/
 theorem pre841Data_of_chain_fineCap_C11KD {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase Γ P g)
     (hP3 : CollarWindowSupply_C11E.{u} pBase)
@@ -123,7 +100,7 @@ theorem pre841Data_of_chain_fineCap_C11KD {pBase : CutoffParameters} {Γ : Close
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (hacc₀ : pBase.modelAccuracy ≤
       epsilon0_C11KD Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : CutoffRecords_C11S F q), F.tower = S.tower ∧
       ∀ {Cw Db : ℝ → ℝ},
       WeightedMinBound_C11Q2 F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius Cw →
@@ -183,4 +160,4 @@ theorem pre841Data_of_chain_fineCap_C11KD {pBase : CutoffParameters} {Γ : Close
     hP3q hprofq hq hconst hcw hδanti hρanti hδlim hcan hrecent hP2 hW hB hact hfine hA ind t p r
     hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

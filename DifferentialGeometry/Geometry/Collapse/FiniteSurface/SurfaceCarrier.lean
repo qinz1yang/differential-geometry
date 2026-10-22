@@ -4,26 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Fact
 import DifferentialGeometry.Topology.Manifold.LinearModelChange
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
 
-/-!
-# LFR17 on the LFR16 surface factor, modulo the orientation
-
-The surface factor `Z` of an exact line splitting of a nonnegatively curved 3-manifold (LFR16) has
-a smooth carrier `S` modelled on `𝓡 2` (`EuclideanSpace ℝ (Fin 2)`), `C^{k+2}`-diffeomorphic to
-`Z`, carrying the pulled-back `C^{k+1}` metric `κ` of nonnegative curvature; `S` is compact and
-connected. For EVERY orientation of `S`, LFR17 (`Collapse.finiteSurface_sphere_or_flat_torus`)
-applies: `S` is diffeomorphic to the round `S²`, or to `ℝ²/ℤ²` with `κ` flat
-(`surfaceFactor_smoothCarrier`).
-
-What is NOT here: an orientation of `S` itself, i.e. the finite-order orientation of the factor
-induced by an orientation of `N` and the ordered normal factor (risk U4; see
-build-logs/resume/sheet-F7-LFR11b.md §6, §8).
-
-Route: model change `Fin 2 → ℝ ⇝ 𝓡 2` (`LinearModelChange`), the induced metric pulled back by
-that diffeomorphism, the smooth carrier `exists_smoothCarrier_metric_with_derivative_orders`
-(which transports sectional curvature), and tier T4 (`inducedMetric_sectionalCurvature_nonneg`)
-through the cross-model naturality `sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -51,7 +31,6 @@ theorem finrank_splittingSurfaceModel_eq :
     Module.finrank ℝ P = Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) := by
   rw [Module.finrank_fin_fun, finrank_euclidean_three_sub_one, finrank_euclideanSpace_fin]
 
-/-- The linear identification of the regular-zero model `Fin 2 → ℝ` with `𝓡 2`. -/
 def splittingSurfaceModelEquiv : P ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   ContinuousLinearEquiv.ofFinrankEq finrank_splittingSurfaceModel_eq
 
@@ -65,7 +44,6 @@ theorem withTop_natCast_add_one (k : ℕ) : (((k : ℕ∞) : ℕ∞ω) + 1) = ((
 
 universe u
 
-/-- The induced metric re-indexed at natural order `k + 1`. -/
 def inducedMetricNat {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [MetricSpace W] {k : ℕ}
@@ -163,8 +141,6 @@ private theorem smoothCarrier_surface_of_nonneg_metric {Z : Type u} [MetricSpace
     Φ.contMDiff, Φ.symm.contMDiff, κ, hinner, hsecS,
     fun ⟨o⟩ => finiteSurface_sphere_or_flat_torus o hn2 κ hsecS⟩
 
-
-/-- **LFR17 on the LFR16 surface factor, for every orientation of its smooth carrier.** -/
 theorem surfaceFactor_smoothCarrier {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [ConnectedSpace N]

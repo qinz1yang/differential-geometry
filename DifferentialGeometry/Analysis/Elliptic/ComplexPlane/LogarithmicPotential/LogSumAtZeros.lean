@@ -1,16 +1,12 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.LogSumLaplacian
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianMinimum
 
-
-
 noncomputable section
 
 open InnerProductSpace Filter
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem neg_half_laplacian_log_add_at_zero {a b : ℂ → ℝ} {z : ℂ}
     (ha : ContDiffAt ℝ 2 a z) (hb : ContDiffAt ℝ 2 b z)
@@ -26,8 +22,6 @@ theorem neg_half_laplacian_log_add_at_zero {a b : ℂ → ℝ} {z : ℂ}
   simp only [ha0, zero_add, hd]
   ring
 
-
-
 theorem neg_half_laplacian_log_add_le_at_zero {a b : ℂ → ℝ} {z : ℂ}
     (ha : ContDiffAt ℝ 2 a z) (hb : ContDiffAt ℝ 2 b z)
     (han : ∀ᶠ q in 𝓝 z, 0 ≤ a q) (ha0 : a z = 0) (hbpos : 0 < b z) :
@@ -36,9 +30,6 @@ theorem neg_half_laplacian_log_add_le_at_zero {a b : ℂ → ℝ} {z : ℂ}
   rw [neg_half_laplacian_log_add_at_zero ha hb han ha0 hbpos]
   exact sub_le_self _ (div_nonneg
     (differential_laplacian_at_nonnegative_zero ha han ha0).2 (by positivity))
-
-
-
 
 theorem neg_half_laplacian_log_add_le_nonnegative {a b : ℂ → ℝ} {z : ℂ}
     (ha : ContDiffAt ℝ 2 a z) (hb : ContDiffAt ℝ 2 b z)

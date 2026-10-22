@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.JointFrechetDerivative
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real
@@ -572,7 +571,6 @@ private lemma opNorm_coprod_le {F G H : Type*}
         have h2 : ‖p.2‖ ≤ ‖p‖ := by rw [Prod.norm_def]; exact le_max_right _ _
         gcongr
     _ = (‖L₁‖ + ‖L₂‖) * ‖p‖ := by ring
-
 
 theorem continuousOn_fderiv_flow_of_isLocalFlow
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)

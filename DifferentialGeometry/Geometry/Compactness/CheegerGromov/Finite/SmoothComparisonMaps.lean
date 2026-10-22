@@ -5,33 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
-/-!
-# LFR48: smooth buffered comparison maps on the finite limit (binding)
-
-Blueprint LFR48 (master207A.tex:29037–29094). The input is the output of LFR14 (T0,
-`exists_finite_cheeger_gromov_limit`) for one subsequence, as explicit data: a proper smooth
-carrier `N` with a `C^{K-1}` metric `G`, a base point `q`, and pointed `C^K` partial
-diffeomorphisms `j i : N → X i` whose sources exhaust `N`, with `C^{K-1}` convergence of the
-pulled-back metric coefficients in every extended chart and pointed distortion `→ 0` on balls.
-
-* `exists_smooth_comparison_maps_of_finite_limit`: there are SMOOTH pointed partial
-  diffeomorphisms `jt i` on buffered open sources (compact closure inside the source of `j i`),
-  `C⁰`-close to `j i` within `1/(i+1)`, whose sources exhaust `N`, with the SAME `C^{K-1}`
-  coefficient convergence to `G` in every extended chart, the same distortion control, and the
-  strict-radius coverage `B(pᵢ, a) ⊆ jt i (B(q, b))` for `0 < a < b`.
-
-Route (the blueprint's proof): for each `i`, T1 + T2
-(`exists_smooth_partialDiffeomorph_seq_near_isCompact`) near the largest integral ball
-`closedBall q (ρ i)` inside the source of `j i`; a countable family of charts `xs a` of `N`
-(Lindelöf) and of pieces `closedBall (u l) (2/(r+1))` (a dense sequence `u`); T2b
-(`eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp`) on each piece; one diagonal index
-`nn i` making the source coordinate change `A = φ ∘ j i⁻¹ ∘ jt i ∘ φ⁻¹` `1/(i+1)`-close to the
-identity in `C^K` on the first `i` admissible pieces; T3
-(`mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq`) on each piece; the chart transfer
-`mapCPConvergenceOn_chartCoeff_of_limit_charts` from the countable family to every chart; the
-coverage from LFR10 (`eventually_riemannian_ball_subset_image_of_localDiffeomorph`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ i, IsManifold 𝓘(ℝ, E) ∞ (X i)] [∀ i, T2Space (TangentBundle 𝓘(ℝ, E) (X i))]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **LFR48 (binding on the output of LFR14).** -/
 theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E) (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) (p : ∀ i, X i)
@@ -84,7 +56,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
   have hKle : ((K : ℕ) : ℕ∞ω) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
   have hKK : K - 1 + 1 = K := by omega
   have : IsManifold 𝓘(ℝ, E) K N := IsManifold.of_le hKle
-  -- Step A: the integral buffers `closedBall q (ρ i)` and the approximations of T1 + T2
   let ρ : ℕ → ℕ := fun i =>
     Nat.findGreatest (fun k : ℕ => closedBall q (k : ℝ) ⊆ (j i).source) i
   have hρsrc : ∀ i, closedBall q (ρ i : ℝ) ⊆ (j i).source := by
@@ -109,7 +80,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) hK (j i) (isCompact_closedBall q (ρ i : ℝ)) (hρsrc i)
       (mem_closedBall_self (Nat.cast_nonneg (ρ i)))
   choose O hO hCO hOc hOj hs hsm hspt hsun hsconv hsev using hpack
-  -- Step B: a countable family of charts and a dense sequence of centres
   obtain ⟨T, hTc, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable
     (fun x : N => (extChartAt 𝓘(ℝ, E) x).source) (fun x => isOpen_extChartAt_source x)
   have hTmem : ∀ y : N, ∃ x ∈ T, y ∈ (extChartAt 𝓘(ℝ, E) x).source := by
@@ -130,7 +100,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     obtain ⟨a, rfl⟩ := hx
     exact ⟨a, hyx⟩
   obtain ⟨u, hu⟩ := TopologicalSpace.exists_dense_seq E
-  -- admissible pieces and the closeness condition on them
   let Adm : ℕ → ℕ → E → ℝ → Prop := fun i a c δ =>
     closedBall c (3 * δ) ⊆ (extChartAt 𝓘(ℝ, E) (xs a)).target ∧
       MapsTo (extChartAt 𝓘(ℝ, E) (xs a)).symm (closedBall c (2 * δ)) (O i)
@@ -165,7 +134,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
   have hpc : ∀ a l r : ℕ, pc (Nat.pair a (Nat.pair l r)) = (a, u l, 1 / ((r : ℝ) + 1)) := by
     intro a l r
     simp only [pc, Nat.unpair_pair]
-  -- Step C: the diagonal choice
   have hgood : ∀ i, ∀ᶠ n in atTop,
       (∃ d : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (X i) ∞,
         d.source = O i ∧ d.target = hs i n '' O i ∧ (d : N → X i) = hs i n) ∧
@@ -203,7 +171,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
      by
       rw [hdx, hspt i (nn i)]
       exact (hpt i).2⟩
-  -- distortion
   have hddist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (d i x) (d i y) - dist x y| < ε := by
     intro R ε hε
@@ -225,7 +192,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
         ≤ |dist (d i x) (d i y) - dist (j i x) (j i y)| + |dist (j i x) (j i y) - dist x y| :=
           abs_sub_le _ _ _
       _ < ε := by linarith only [h1, h2, hsmall, h3, h4, hi0]
-  -- coverage (LFR10)
   have hdcov : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
       ball (p i) a ⊆ (d i : N → X i) '' ball q b := by
     intro a b _ hab
@@ -236,7 +202,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       exact (d i).isLocalDiffeomorphAt _ _ _ (hi (ball_subset_closedBall x.2))
     exact Geometry.Metric.eventually_riemannian_ball_subset_image_of_localDiffeomorph g hmetric
       (fun i => (d i : N → X i)) q p (fun i => (hdpt i).2) hloc (fun η hη => hddist b η hη) hab
-  -- Step D: coefficient convergence on one piece of one chart of the family
   have hpiece : ∀ a l r : ℕ,
       closedBall (u l) (3 * (1 / ((r : ℝ) + 1))) ⊆ (extChartAt 𝓘(ℝ, E) (xs a)).target →
       ∀ D : Set E, IsCompact D → D ⊆ ball (u l) (1 / ((r : ℝ) + 1)) →
@@ -339,7 +304,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     rw [ψ.left_inv hz2,
       show j i ((j i).symm (hs i (nn i) (ψ.symm z))) = hs i (nn i) (ψ.symm z) from
         (j i).toPartialEquiv.right_inv hz1, hdx]
-  -- Step E: transfer from the countable family to every chart
   let σ : ℕ → PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E N K := fun a =>
     (DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) K (xs a)).symm
   let jK : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (X i) K := fun i =>
@@ -362,7 +326,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
         (fun i => pullbackMetricCoefficients (g i) ((jK i : N → X i) ∘ σ a))
         (chartCoeff G (xs a)) := by
     intro a S hS hSt
-    refine GC.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion
+    refine DifferentialGeometry.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion
       (S := {V | ∃ l r : ℕ, closedBall (u l) (3 * (1 / ((r : ℝ) + 1))) ⊆
         (extChartAt 𝓘(ℝ, E) (xs a)).target ∧ V = ball (u l) (1 / ((r : ℝ) + 1))}) ?_ ?_ hS ?_
     · rintro _ ⟨l, r, -, rfl⟩

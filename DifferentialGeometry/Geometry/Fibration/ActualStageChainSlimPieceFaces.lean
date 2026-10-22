@@ -1,29 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPiece
 
-/-!
-# ZSP03 `∂C₃ = F₃` and ZSP04's face equalities (SF), point-set form
-
-Lane C14-ZSP35d. Blueprint `master207B.tex`, ZSP03 (B:6494–6495: "`∂C₃` is a finite set of base
-points, one for each such zero boundary") and ZSP04 (SF) (B:6544–6553), with relative interiors
-and frontiers in the closed slim base `Bs` (G10) and topological frontiers in `M`.
-
-* `Gaf02ChainEJA.zsp03_slim_boundary_eq_ZSP35`: `C₃ ∖ relint C₃ = F₃` (every face point is a
-  boundary point: on the negative side of the descended `b_k` the whole fibres lie in `int Z`).
-* `relInterior_inter_ZSP35` (generic): `relint (A ∩ B) = relint A ∩ relint B`.
-* `Gaf02ChainEJA.zsp04_SF_ZSP35` (for every compact `K ⊆ Bs` whose relative frontier avoids
-  `F₃`, in particular ZSP04's `K₃`): with `D = K ∩ C₃` and `M^slim = f⁻¹(D)`:
-  `∂D = (∂K ∩ int C₃) ⊔ (int K ∩ ∂C₃)`, `∂M^slim = f⁻¹(∂D)`, `M^slim ∩ ∂Z = f⁻¹(K ∩ ∂C₃)`.
-
-Consumer: `zsp04_SF_C14Z_ZSP35` (for the `K₃` of `zsp04_row_ZSP35`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +22,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **Relative interiors commute with intersections** (generic). -/
 theorem relInterior_inter_ZSP35 {Y : Type*} [TopologicalSpace Y] {Bs A B : Set Y} :
     Subtype.val '' interior (Subtype.val ⁻¹' (A ∩ B) : Set Bs) =
       Subtype.val '' interior (Subtype.val ⁻¹' A : Set Bs) ∩
@@ -108,8 +90,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **ZSP03, `j = 3`: `∂C₃` is exactly the finite face set** (B:6494–6495): `F₃ ⊆ C₃` and
-`C₃ ∖ relint_{Bs} C₃ = F₃`. -/
 theorem zsp03_slim_boundary_eq_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
@@ -136,7 +116,6 @@ theorem zsp03_slim_boundary_eq_ZSP35
   obtain ⟨-, -, -, -, -, -, O, hO, hFO, hOprop, -⟩ := C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k
   obtain ⟨-, Or, hOr, hwOr, hOrC⟩ :=
     DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp hwi
-  -- the defining neighbourhood of the face
   have hfib : C.slimMap_ZSP35 ⁻¹' {C.slimMap_ZSP35 q} ⊆ O := by
     rw [C.zsp03_slim_face_fibre_ZSP35 hεr k hqF hqU, hfr]
     exact hFO
@@ -160,7 +139,6 @@ theorem zsp03_slim_boundary_eq_ZSP35
       (hψc.preimage_mem_nhds ?_)
     rw [(hloc q hY).2]
     exact (hOr.inter hGc.isOpen_compl).mem_nhds ⟨hwOr, hqG⟩
-  -- the negative side of the simple zero
   have hneg : ∃ t ∈ C.slimAtlas_ZSP35.dom i ∩
       C.slimParam_ZSP35 i ⁻¹' (Or ∩ (C.slimMap_ZSP35 '' Oᶜ)ᶜ),
       zspBaseFun_ZSP35 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 k
@@ -181,7 +159,6 @@ theorem zsp03_slim_boundary_eq_ZSP35
   have hyO : y ∈ O := by
     by_contra hyO
     exact htG ⟨y, hyO, hyt⟩
-  -- `y` lies in the open set `{r_k < 0} ∩ O ⊆ Z_k`
   have hrc : ContinuousOn (fun z => ((C.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
       (C.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) O := fun z hz =>
     ((hOprop z hz).2.1.continuousAt).continuousWithinAt
@@ -196,10 +173,6 @@ theorem zsp03_slim_boundary_eq_ZSP35
   exact hyM (interior_mono (subset_iUnion (fun k : P.zero.finite_centres.toFinset =>
     zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) k) hyint)
 
-/-- **ZSP04 (SF), point-set form** (B:6544–6553): for a compact `Kb ⊆ Bs` whose relative frontier
-avoids the face set `F₃` (ZSP04's `K₃`), `D = Kb ∩ C₃` and `M^slim = f⁻¹(D)`:
-`∂D = (∂Kb ∩ int C₃) ⊔ (int Kb ∩ ∂C₃)` (relative to `Bs`; no isolated endpoint or double boundary
-constraint), `∂M^slim = f⁻¹(∂D)`, and `M^slim ∩ ∂Z = f⁻¹(Kb ∩ ∂C₃)`. -/
 theorem zsp04_SF_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
@@ -251,7 +224,6 @@ theorem zsp04_SF_ZSP35
   have hint : Subtype.val '' interior
       (Subtype.val ⁻¹' (Kb ∩ C.slimC3_ZSP35) : Set C.slimBs_ZSP35) = rK ∩ rC :=
     relInterior_inter_ZSP35
-  -- (1) the boundary of `D`
   have h1 : (Kb ∩ C.slimC3_ZSP35) \ Subtype.val '' interior
       (Subtype.val ⁻¹' (Kb ∩ C.slimC3_ZSP35) : Set C.slimBs_ZSP35) =
       ((Kb \ rK) ∩ rC) ∪ (rK ∩ (C.slimC3_ZSP35 \ rC)) := by
@@ -269,14 +241,12 @@ theorem zsp04_SF_ZSP35
       · exact ⟨⟨hrKK hxr, hxC⟩, fun h => hxc h.2⟩
   have h2 : Disjoint ((Kb \ rK) ∩ rC) (rK ∩ (C.slimC3_ZSP35 \ rC)) :=
     Set.disjoint_left.mpr fun x hx hx' => hx.1.2 hx'.1
-  -- (3) the frontier of the piece
   have h3 : frontier (C.slimPiece_ZSP35 Kb) = C.slimMap_ZSP35 ⁻¹' ((Kb ∩ C.slimC3_ZSP35) \
       Subtype.val '' interior (Subtype.val ⁻¹' (Kb ∩ C.slimC3_ZSP35) : Set C.slimBs_ZSP35)) :=
     zsp04_frontier_piece_ZSP35 (M := X)
       (Y := BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
       C.slimMap_ZSP35 C.slimBs_ZSP35 C.slimC3_ZSP35 Kb C.zeroUnion_ZSP35
       hfc hUo hKB hC3B hKc hsatEq (fun hW hWo => hrel hW hWo)
-  -- (4) the shared zero faces
   have h4 : C.slimPiece_ZSP35 Kb ∩ frontier C.zeroUnion_ZSP35 =
       C.slimMap_ZSP35 ⁻¹' (Kb ∩ (C.slimC3_ZSP35 \ rC)) := by
     rw [hbd]
@@ -297,9 +267,6 @@ theorem zsp04_SF_ZSP35
       exact mem_iUnion.mpr ⟨k, hxk⟩
   exact ⟨h1, h2, h3, h4⟩
 
-/-- **Consumer: (SF) for ZSP04's `K₃`** (final family): for the compact smooth one-dimensional
-`K₃` of `zsp04_row_ZSP35`, `∂D₃ = (∂K₃ ∩ int C₃) ⊔ (int K₃ ∩ ∂C₃)`, `∂M^slim = f⁻¹(∂D₃)` and
-`M^slim ∩ ∂Z = f⁻¹(K₃ ∩ ∂C₃)`, with `∂C₃ = F₃` finite. -/
 theorem zsp04_SF_C14Z_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set Filter
 open MeasureTheory
@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Evolution.Volume
+open DifferentialGeometry.RicciFlow.Evolution.Volume
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -111,7 +111,7 @@ theorem compact_ricciFlow_volumeVariation_on_regular
   have hEq : MetricVariationEquationDerivAt (I := I) (flowG (I := I) (M := M) S)
       (RicciAtFamily.toTensorField (I := I) S.ricciAt) t := by
     intro x X Y
-    simpa only [RicciAtFamily.toTensorField_apply, DifferentialGeometry.PDE.RicciFlow.flowG,
+    simpa only [RicciAtFamily.toTensorField_apply, DifferentialGeometry.RicciFlow.flowG,
       SolutionOn.family] using
       metricDerivAt (I := I) S hS ⟨t, ht⟩ x X Y
   have hScalar : scalarRealizesRicciTraceInFrame (I := I)
@@ -150,7 +150,7 @@ theorem compact_ricciFlow_volumeVariation_on_regular
       (flowG (I := I) (M := M) S) (RicciAtFamily.toTensorField (I := I) S.ricciAt)
       (S.scalar) hEq hScalar x
     simpa only [traceTimeDerivMetricAt_eq, metricFamilyForMeasure,
-      DifferentialGeometry.PDE.RicciFlow.flowG, SolutionOn.family] using h
+      DifferentialGeometry.RicciFlow.flowG, SolutionOn.family] using h
   have hmass : (fun s : ℝ => ∫ x, f' s x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (g' s)))
       =ᶠ[𝓝 t] (fun s : ℝ => ∫ x, f s x
@@ -181,6 +181,6 @@ theorem compact_ricciFlow_volumeVariation_on_regular
     fun F G a b hFG hF hab => (hF.congr_of_eventuallyEq hFG.symm).congr_deriv hab
   exact key _ _ _ _ hmass hvar' hvalue
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 
-/-!
-# The `E'` and `edgeB` blocks of `F_∂` on the edge plateau (S-BAUG-D, G16 part b)
-
-Closed twins: `edge_cutoff_eq_one_EDPE`, `edgeMarker_eq_one_EDPE`, `globalMap_heightAxis_EDPE`,
-`globalMap_edgeAxis_EDPE` (`Fibration/ActualStageChainEdpBlocks.lean`). For the boundary supply
-`S` (at an interior point `q` of the chart ball of an `edgeB` centre `j`):
-
-* `edgeCutoff_eq_one_BAUGD`: `ζ_j(q) = 1` where `|η_j| < 8Δ`, `t ≤ 8Δ`;
-* `edgeBMarker_eq_one_BAUGD`: `z_{E'}(q) = 1` where moreover `.3Δ ≤ t`;
-* `heightCoord_boundaryOriginalMap_BAUGD`: `u_{E'}(F_∂ q) = z_{E'}(q) · F(q)` (`F` the smoothing);
-* `edgeProj_boundaryOriginalMap_BAUGD`: `pr₀ u_j(F_∂ q) = ρ_j ζ_j(q) η_j(q)`;
-* the open plateau region `edgeRegion_BAUGD` and the germ identities
-  `heightCoord_boundaryOriginalMap_eq_BAUGD`, `edgeRatio_boundaryOriginalMap_eq_BAUGD`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,12 +32,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- The first coordinate of the plane axis vector. -/
 theorem planeAxis_zero_BAUGD (t : ℝ) : (planeAxis t : ℝ²) 0 = t := by
   rw [planeAxis_apply]
   simp only [PiLp.smul_apply, PiLp.single_apply, ite_true, smul_eq_mul, mul_one]
 
-/-- A block coordinate read on the axis is bounded by the norm of the block space. -/
 theorem abs_proj_blockVector_le_BAUGD {κ : Type*} [Fintype κ] (t : κ)
     (y : BlockSpace (fun _ : κ => ℝ²)) :
     |EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ : κ => ℝ²) t y)| ≤ ‖y‖ := by
@@ -81,7 +64,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- On the plateau `|η_j| < 8Δ`, `t ≤ 8Δ` of the chart ball the `edgeB` cutoff is one. -/
 theorem edgeCutoff_eq_one_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (ht : S.edgeHeightRaw q ≤ 8 * Δ) :
@@ -99,7 +81,6 @@ theorem edgeCutoff_eq_one_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (q : W.piec
     exact ht
   rw [h0, sub_zero]
 
-/-- On the band `.3Δ ≤ t ≤ 8Δ` of the plateau the `E'` marker is one. -/
 theorem edgeBMarker_eq_one_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (ht3 : 3 / 10 * Δ ≤ S.edgeHeightRaw q)
@@ -132,8 +113,6 @@ theorem edgeBMarker_eq_one_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (q : W.pie
   rw [hH, one_mul]
   exact cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hsum
 
-/-- The `E'` height coordinate of `F_∂` at an interior point: `u_{E'}(F_∂ q) = z_{E'}(q) · F(q)`
-(`F` the `edgeB` smoothing; BAUG-A's (WB)). -/
 theorem heightCoord_boundaryOriginalMap_BAUGD (q : W.pieceInterior ⊤) :
     S.heightCoord_BIF (S.boundaryOriginalMap q.val) =
       (letI := inducedMetricSpace S.completion.metric
@@ -152,13 +131,10 @@ theorem heightCoord_boundaryOriginalMap_BAUGD (q : W.pieceInterior ⊤) :
   simp only [PiLp.smul_apply, PiLp.single_apply, ite_true, smul_eq_mul, mul_one]
   field_simp
 
-/-- The normalized `edgeB` coordinate functional `λ_j = ρ_j⁻¹ pr₀ ∘ u_j` of `H^∂` (so that
-`λ_j(F_∂ q) = ζ_j(q) η_j(q)`). -/
 def edgeRatio_BAUGD (j : S.EdgeIdx_BAUGD) :
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
   (S.rho j.1)⁻¹ • (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).comp (S.edgeVector_BAUGD j)
 
-/-- `|pr₀ u_j(z)| ≤ ‖z‖`. -/
 theorem abs_proj_edgeVector_le_BAUGD (j : S.EdgeIdx_BAUGD)
     (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     |EuclideanSpace.proj (0 : Fin 2) (S.edgeVector_BAUGD j z)| ≤ ‖z‖ := by
@@ -167,7 +143,6 @@ theorem abs_proj_edgeVector_le_BAUGD (j : S.EdgeIdx_BAUGD)
   unfold edgeVector_BAUGD
   exact h
 
-/-- `|λ_j z| ≤ ‖z‖/ρ_j`. -/
 theorem abs_edgeRatio_le_BAUGD (j : S.EdgeIdx_BAUGD)
     (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     |S.edgeRatio_BAUGD j z| ≤ ‖z‖ / S.rho j.1 := by
@@ -177,7 +152,6 @@ theorem abs_edgeRatio_le_BAUGD (j : S.EdgeIdx_BAUGD)
   rw [abs_mul, abs_of_pos (inv_pos.mpr hr), ← div_eq_inv_mul, div_le_div_iff_of_pos_right hr]
   exact S.abs_proj_edgeVector_le_BAUGD j z
 
-/-- **The `edgeB` block of `F_∂`** at an interior point: `λ_j(F_∂ q) = ζ_j(q) η_j(q)`. -/
 theorem edgeRatio_boundaryOriginalMap_BAUGD (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.edgeRatio_BAUGD j (S.boundaryOriginalMap q.val) =
       (letI := inducedMetricSpace S.completion.metric
@@ -195,7 +169,6 @@ theorem edgeRatio_boundaryOriginalMap_BAUGD (j : S.EdgeIdx_BAUGD) (q : W.pieceIn
   simp only [PiLp.smul_apply, planeAxis_zero_BAUGD, smul_eq_mul]
   field_simp
 
-/-- The `edgeB` smoothing `F` on `W°` (the stored one, never re-chosen). -/
 def edgeSmoothing_BAUGD : W.pieceInterior ⊤ → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -205,7 +178,6 @@ theorem edgeHeightRaw_eq_BAUGD (z : W.pieceInterior ⊤) :
     S.edgeHeightRaw z = S.edgeSmoothing_BAUGD z / S.rho z.val :=
   rfl
 
-/-- `u_{E'}(F_∂ q) ≤ F(q)` (the marker is at most one). -/
 theorem heightCoord_boundaryOriginalMap_le_BAUGD (q : W.pieceInterior ⊤) :
     S.heightCoord_BIF (S.boundaryOriginalMap q.val) ≤ S.edgeSmoothing_BAUGD q := by
   let _ := inducedMetricSpace S.completion.metric
@@ -215,8 +187,6 @@ theorem heightCoord_boundaryOriginalMap_le_BAUGD (q : W.pieceInterior ⊤) :
   have h2 := S.family.edgeB.smoothing_nonneg q
   exact mul_le_of_le_one_left h2 h1
 
-/-- The open plateau region of the chart of the edge centre `j`: the chart ball with
-`|η_j| < 8Δ` and `.3Δ < t < 8Δ`. -/
 def edgeRegion_BAUGD (j : S.EdgeIdx_BAUGD) : Set (W.pieceInterior ⊤) :=
   letI := inducedMetricSpace S.completion.metric
   {z | z ∈ ball j.1 (100 * Δ * S.rho j.1) ∧ |S.edgeEta_BIF j.1 z| < 8 * Δ ∧
@@ -238,7 +208,6 @@ theorem isOpen_edgeRegion_BAUGD (j : S.EdgeIdx_BAUGD) : IsOpen (S.edgeRegion_BAU
     S.edgeEta_eq_coord_BAUGP2 j z]
   tauto
 
-/-- On the plateau region the `E'` coordinate of `F_∂` is the smoothing `F`. -/
 theorem heightCoord_boundaryOriginalMap_eq_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD)
     {z : W.pieceInterior ⊤} (hz : z ∈ S.edgeRegion_BAUGD j) :
     S.heightCoord_BIF (S.boundaryOriginalMap z.val) = S.edgeSmoothing_BAUGD z := by
@@ -249,7 +218,6 @@ theorem heightCoord_boundaryOriginalMap_eq_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_B
   rw [S.heightCoord_boundaryOriginalMap_BAUGD, hm, one_mul]
   rfl
 
-/-- On the plateau region the normalized `edgeB` coordinate of `F_∂` is `η_j`. -/
 theorem edgeRatio_boundaryOriginalMap_eq_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD)
     {z : W.pieceInterior ⊤} (hz : z ∈ S.edgeRegion_BAUGD j) :
     S.edgeRatio_BAUGD j (S.boundaryOriginalMap z.val) = S.edgeEta_BIF j.1 z := by

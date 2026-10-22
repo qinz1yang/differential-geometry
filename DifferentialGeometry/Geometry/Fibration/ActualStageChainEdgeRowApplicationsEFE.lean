@@ -1,21 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
-
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowFacesEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
-
-/-!
-# Consumer of the whole edge row (G9): the final closed family, eventual form
-
-Lane S-EDP-FDC4, group G9. `eventually_fdc02_edgeRow_C14Z_EFE`: on the final closed family
-`LocalChartPacketsC14Z`, with the tail of `eventually_fdc02_M1_C14Z_EFC` (LC20, FDC02's limit
-argument) and a chain `C : Gaf02ChainEJA …`, for EVERY `K₃, D₃` with ZSP04's properties the compact
-edge piece `M^edge = M₂ ∩ X₂` is compact (`hcpt`, FDC02's limit argument, as in G7) and the whole
-row `edgeRow_EFE` holds with that `hcpt` (compact smooth base domain `C₂`, finite interval / circle
-components, the `EdgeBundle` data over `B₂`, and the faces (EF)). The numeric premises of EDP04
-(`hc … hβc1`, the register layer) and the stage bases `A` are explicit. Edge family empty
-(`B₂ = ∅`): every set is empty and the statement is vacuous.
--/
 
 set_option autoImplicit false
 
@@ -23,7 +9,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,7 +28,6 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **The whole FDC02 / EDP05 row on the final closed family** (see the module docstring). -/
 theorem eventually_fdc02_edgeRow_C14Z_EFE {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

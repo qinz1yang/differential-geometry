@@ -1,35 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNativeSeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedAssembly
 
-/-!
-# The native mixed cut system of the capped manifold
-
-Lane MS, tier MS4 (design `handoffs/20261004-design-ms-mixed-split.md` §3.3). The passive pieces,
-the two capped solid tori, the sides and the seam charts of `MixedSplitNative*` form a
-`MixedClosedSystem` of the capped manifold (`capSystem`). Covering (`capMap_covers`): a core
-point lies on an old piece, which is passive or lies in the split region `V ∪ H`, covered by the
-solid tori (`SideData.core_mem`); a cap point lies on a solid torus (`SideData.cap_mem`). Overlap
-(`capMap_overlap`, lane N2c's `cappedMap_overlap`): two passive points with one image are equal
-or glued along an old seam `≠ j`; a passive point on a solid torus is an old core point of
-`V ∪ H` (`SideData.image`), hence again on a seam `≠ j`; two solid tori meet only on their
-boundary tori (`SideData.boundary_of_eq`), which are host ports. Every old seam point `≠ j` read
-through the core is a point of the corresponding seam chart (`capSeam_zero_of_seam`). Every actual
-component of the capped manifold contains a piece (`exists_capPiece_comp`, from covering), so the
-restriction `capComponentSystem` and its cut system `capCutSystem` exist on every component.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (sideHeight)
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (sideHeight)
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {S : σ.SplitData h}
@@ -104,7 +87,7 @@ theorem solid_boundary_seam (t : Bool) (p : Torus) :
     ∃ c τ, D.solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfZero), p.2) =
       capSeam D hC c (τ, 0) := by
   have hlt : δ₂ * 0 < S.δ := by rw [mul_zero]; exact S.hδ
-  rw [show halfZero = halfPoint 0 le_rfl from rfl, D.collar t p 0 le_rfl one_pos,
+  rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, D.collar t p 0 le_rfl one_pos,
     ← σ.cutMap_sideCollar_hostPort S _ _ (by rw [mul_zero]) hlt (by rw [mul_zero]; exact one_pos)]
   obtain ⟨c, β, hcβ⟩ := σ.exists_seamSide_eq
     (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1 (D.port t)).val
@@ -224,4 +207,4 @@ def capCutSystem (c : ConnectedComponents N.Carrier) :
     EmbeddedCutSystem (NoCuts.carrier (N.component c)) .withBoundary :=
   (capComponentSystem D hC c).toCutSystem
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

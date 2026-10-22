@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre841E2EFreshC11SW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateCoreP6X
 
-/-!
-# fresh-activation obligation 登记 + CanonicalLateCore 的 R1/R2/R3 分解（O-CH11-SEEDWIN-P G4）
-
-lead 13:1x 裁定：A12′ 的 hP6b 走 S15 r̄-free（`CanonicalLateCore_P6X`）路线 ⇒ `hfresh` 需要。
-* `FreshActivation_C11SW`：**PROVISIONAL 显式 obligation**，逐字 = G2/G3 的 `hfresh`
-  （窗口 `[t − r²/2, t]` 跨 activation `a_k = (5/6)·3^k` 时旧块半径 `nr a_k ≤ r`）；
-  inhabitant `freshActivation_of_large_C11SW`（`r ≥ 1`）。
-* `seedWin_of_freshActivation_C11SW` / `…_native_C11SW`（S15 路线所需形，CXCW 的 `hseedWin` 逐字）与
-  逆向 `freshActivation_of_seedWin_C11SW`：band 常值下 obligation 与 hseedWin 等价（模 ceiling），
-  即 residual 恰是 crossing 支，没有被放大或缩小。
-* `canonicalLateCore_of_regimes_C11SW`：`K₁ ≥ 2` 时 seed 三分——R1 `nr(t − r²/2) ≤ r`（scaled core，
-  反证序列逐 n 带 hseedWin，κ 线 CXCW 直接可用）、R2 `r ≤ nr t`（`hcan` 直接给 witness）、
-  R3 `nr t < r`、窗口跨 `a_k` 且 `r < nr a_k`（fresh core = 本 obligation 的 seed 级形）。
-* consumer `exists_pre841Data_of_retention_freshActivation_C11SW`（接 `Pre841E2EFreshC11SW`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,32 +9,24 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **fresh-activation obligation（PROVISIONAL）**：最终，seed 窗 `[t n − r n²/2, t n)` 含 activation
-`a_k = (5/6)·3^k` 时，旧块半径 `nr a_k ≤ r n`。逐字 = `hfresh`（G2 `eventually_seedWin_of_fresh_C11SW`）。 -/
 def FreshActivation_C11SW (nr : ℝ → ℝ) (t r : ℕ → ℝ) : Prop :=
   ∀ᶠ n in atTop, ∀ k : ℕ, t n - r n ^ 2 / 2 ≤ (5 / 6 : ℝ) * 3 ^ k →
     (5 / 6 : ℝ) * 3 ^ k < t n → nr ((5 / 6 : ℝ) * 3 ^ k) ≤ r n
 
-/-- **inhabitant**：`nr ≤ 1` 于 `Ici 0` 且最终 `1 ≤ r` ⇒ obligation 成立（hband 路线的情形）。 -/
 theorem freshActivation_of_large_C11SW {nr : ℝ → ℝ} (hnr1 : ∀ s, 0 ≤ s → nr s ≤ 1)
     {t r : ℕ → ℝ} (hlarge : ∀ᶠ n in atTop, 1 ≤ r n) : FreshActivation_C11SW nr t r := by
   filter_upwards [hlarge] with n hn
   intro k _ _
   exact (hnr1 _ (by positivity)).trans hn
 
-/-- 编译的 inhabitant 实例：`nr ≡ 1`、`r ≡ 1`。 -/
-example : FreshActivation_C11SW (fun _ => 1) (fun n => (n : ℝ)) (fun _ => 1) :=
-  freshActivation_of_large_C11SW (fun _ _ => le_rfl) (Eventually.of_forall fun _ => le_rfl)
-
-/-- **obligation ⇒ hseedWin**（band 常值 + `t → ∞` + `2r² < t` + 最终 `nr t ≤ r`）。 -/
 theorem seedWin_of_freshActivation_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     {t r : ℕ → ℝ} (hlate : Tendsto t atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < t n)
@@ -58,8 +34,6 @@ theorem seedWin_of_freshActivation_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
     ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n :=
   eventually_seedWin_of_fresh_C11SW hconst hlate htime hle hfa
 
-/-- **逆向：hseedWin ⇒ obligation**（band 常值 + `t → ∞` + `2r² < t`）：crossing `a_k` 时
-`t − r²/2 ∈ (a_{k−1}, a_k]`，故 `nr a_k = nr (t − r²/2) ≤ r`。obligation 恰是 hseedWin 的 crossing 支。 -/
 theorem freshActivation_of_seedWin_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     {t r : ℕ → ℝ} (hlate : Tendsto t atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < t n)
@@ -83,8 +57,6 @@ theorem freshActivation_of_seedWin_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
     rw [hconst j _ hjj le_rfl, ← hconst j _ hlow hk1]
     exact hn
 
-/-- **S15 路线所需形**：native data `N` 的 `nr = N.params.neckRadius`、`Icc` 值 seed 时刻；band 常值
-（G3a 导出）+ ceiling `R ≤ nr(t)⁻²` + `hradii` + obligation ⇒ CXCW 的 `hseedWin` 逐字。 -/
 theorem seedWin_of_freshActivation_native_C11SW {H : ℕ → ObservedHistory.{u}}
     (N : Pre841NativeData_C11K H) {rad : ℕ → ℝ}
     (hband : ∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
@@ -99,11 +71,8 @@ theorem seedWin_of_freshActivation_native_C11SW {H : ℕ → ObservedHistory.{u}
     (eventually_native_le_of_ceiling_C11SW (t := fun n => (t n : ℝ))
       (fun n => N.params.neckRadius_pos _ (t n).2.1) hRle hradii) hfa
 
-/-- **R1/R2/R3 分解**：`nr` band 常值、`hcan`（`R > nr(t)⁻²` ⇒ witness，即 `N.canonical` 形）；
-R1 = scaled core（多前提 `nr(t − r²/2) ≤ r`），R3 = fresh core（多前提 `nr t < r` 与
-"窗口跨 `a_k` 且 `r < nr a_k`"）⇒ `CanonicalLateCore_P6X`。R2（`r ≤ nr t`）由 `hcan` 闭合。 -/
 theorem canonicalLateCore_of_regimes_C11SW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {nr : ℝ → ℝ} {c : ℕ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     (hcan : ∀ n (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
       (x : ((F.tower.history n).toHistory.stageAt t).Carrier),
@@ -166,12 +135,9 @@ theorem canonicalLateCore_of_regimes_C11SW {P : OrientedThreeStage.{u}} {g : P.M
       exact absurd hlt (not_lt.mpr hgt.le)
     · exact h3 n t p r hT3 ht hlt ⟨k, hk1, hk2, hk3 ▸ hgt⟩ hs hv y hy hK3
 
-/-- **consumer（S15 路线所需形）**：`exists_pre841Data_of_retention_fresh_C11SW` 的 `hfresh` 位
-以具名 obligation `FreshActivation_C11SW` 给出（逐字同一命题，`Iff.rfl` 级）；其余前提逐字同 CXCW
-bridge。 -/
 theorem exists_pre841Data_of_retention_freshActivation_C11SW (P : OrientedThreeStage.{u})
     (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
@@ -225,4 +191,4 @@ theorem exists_pre841Data_of_retention_freshActivation_C11SW (P : OrientedThreeS
       Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) :=
   exists_pre841Data_of_retention_fresh_C11SW P g
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

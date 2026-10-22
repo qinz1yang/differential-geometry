@@ -2,25 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBijective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
-/-!
-# The fold data of the hyperbolic compact triangles
-
-Lane CF-H3, tier 3 (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §7, the interface `CompactShape.FoldData` of
-`SF/CompactFoldSpec.lean`, curvature `-1`). The fold is the core-replaced map `F` of
-`exists_hypFoldCore_bijOn` (`CompactFoldHypBijective`) for `E = hypPreFold σ (hypLayout σ)` and
-the good set `hypGoodSet σ` of `CompactFoldHypPieces` (open, in the disc, covering the triangle
-outside the core by `mem_hypGoodSet`, with `E` smooth there and of positive Jacobian off
-`v₁, v₂`), given the injectivity of `E` on `T \ {0}` (`foldData_of_injOn`), which is
-`injOn_hypPreFold` of `CompactFoldHypInjective` (`CompactShape.exists_foldData_hyperbolic`):
-* the wall neighbourhoods are `hypWallNbhd σ L i` of `CompactFoldHypWalls` intersected with
-  `U ∩ refl⁻¹ U`, reflection stable since the reflections are involutions of the disc, where `F`
-  satisfies the reflection identities;
-* the apex radii are `g` (about `v₁`, `v₂`) and `g₃` (about `v₃ = 0`): the germ discs lie in the
-  good set, at pseudo-hyperbolic distance at least `a > g` from `v₁`, `v₂` resp. at norm at least
-  `b₃ > g₃` on the closed core (`core_far`), so `F = E` is the germ there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +9,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -230,4 +211,4 @@ theorem exists_foldData_hyperbolic (σ : CompactShape) (h : σ.curv = .hyperboli
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

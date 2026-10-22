@@ -1,14 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwiner
 
-/-!
-# Consumers of the near-one square root and of the projection intertwiner
-
-Lane CMS-BUN (S-BUNDLE, consumers of G1–G2).
-* In `ℝ`, `sqrtNearOne` is the usual square root near `1`.
-* Kato's theorem in uniform form: there is `ε > 0` (depending only on the space) such that any two
-  orthogonal projections at distance `< ε` are conjugate by a linear isometric equivalence.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +24,6 @@ theorem sqrtNearOne_real_eq_sqrt {x : ℝ} (hx : x ∈ ball (1 : ℝ) (sqrtRadiu
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- Uniform Kato theorem: orthogonal projections at distance `< ε` are conjugate by a linear
-isometric equivalence of the whole space. -/
 theorem exists_linearIsometryEquiv_intertwining :
     ∃ ε > 0, ∀ P Q : F →L[ℝ] F, P ∘L P = P → P.adjoint = P → Q ∘L Q = Q → Q.adjoint = Q →
       ‖Q - P‖ < ε → ∃ B : F ≃ₗᵢ[ℝ] F, ∀ v, B (P v) = Q (B v) := by

@@ -3,21 +3,6 @@ import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-/-!
-# Order-`K` chart parametrizations of a smooth carrier (LFR14, lane L-BIND)
-
-Let `𝒜` be a smooth compatible atlas on a metric space `X` whose chart `j` is `ψ⁻¹ ≫ κ` for an
-open partial homeomorphism `ψ : E → X` and a homeomorphism `κ` of `E` that is `C^K` with `C^K`
-inverse (the shape produced by `SmoothCarrier.exists_of_contDiff_atlas`). Then `ψ`, read into the
-smooth carrier `SmoothCarrier 𝒜`, is an order-`K` partial diffeomorphism
-(`carrierChartParam`): its underlying partial equivalence is `ψ`'s, so its source, target, value
-and inverse are those of `ψ` by definition.
-
-`carrierChartParam_inner`: if a field of bilinear forms on `X` is `B` in the coordinates `ψ⁻¹`
-and its pull-back to the carrier along `toBase` is `GN`, then `GN` read in the parametrization is
-`B` again.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -78,9 +63,6 @@ theorem contMDiffOn_carrierChartParam_invFun (𝒜 : SmoothCompatibleAtlas E X �
   rw [hchart]
   simp
 
-/-- The order-`K` parametrization of the smooth carrier `SmoothCarrier 𝒜` given by `ψ`, when the
-atlas chart `j` is `ψ⁻¹ ≫ κ` with `κ` a `C^K` homeomorphism of `E` with `C^K` inverse. Its
-underlying partial equivalence is that of `ψ`. -/
 def carrierChartParam (𝒜 : SmoothCompatibleAtlas E X ι) {K : ℕ}
     (ψ : OpenPartialHomeomorph E X) (j : ι) (κ : E ≃ₜ E)
     (hchart : 𝒜.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) (hκ : ContDiff ℝ K κ)
@@ -96,7 +78,6 @@ section Inner
 
 variable [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
 
-/-- The chain rule through the carrier: `dψ⁻¹ ∘ d toBase ∘ dσ = id` on the source of `ψ`. -/
 theorem mfderiv_symm_toBase_carrierChartParam (𝒜 : SmoothCompatibleAtlas E X ι) {K : ℕ}
     (hK : 1 ≤ K) (ψ : OpenPartialHomeomorph E X) (j : ι) (κ : E ≃ₜ E)
     (hchart : 𝒜.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) (hκ : ContDiff ℝ K κ)
@@ -127,8 +108,6 @@ theorem mfderiv_symm_toBase_carrierChartParam (𝒜 : SmoothCompatibleAtlas E X 
   exact (congrArg (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ψ.symm (SmoothCarrier.toBase 𝒜 (σ u))) h1.symm).trans
     (h2.symm.trans h4)
 
-/-- A field of bilinear forms `GX` on `X` that is `B` in the coordinates `ψ⁻¹`, pulled back to the
-carrier along `toBase` (`GN`), is `B` in the parametrization `carrierChartParam`. -/
 theorem carrierChartParam_inner (𝒜 : SmoothCompatibleAtlas E X ι) {K : ℕ} (hK : 1 ≤ K)
     (ψ : OpenPartialHomeomorph E X) (j : ι) (κ : E ≃ₜ E)
     (hchart : 𝒜.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) (hκ : ContDiff ℝ K κ)
@@ -155,14 +134,10 @@ theorem carrierChartParam_inner (𝒜 : SmoothCompatibleAtlas E X ι) {K : ℕ} 
 
 end Inner
 
-
 section Identification
 
 variable (𝒜 : SmoothCompatibleAtlas E X ι) {K : ℕ}
 
-/-- **Two-sided regularity of `σ`** (review item 1). The parametrization `carrierChartParam` has
-source `ψ.source`, target `toBase⁻¹ ψ.target`, value `ofBase ∘ ψ`, inverse `ψ⁻¹ ∘ toBase`, and is
-`C^K` in both directions on these open sets. -/
 theorem carrierChartParam_twoSided (ψ : OpenPartialHomeomorph E X) (j : ι) (κ : E ≃ₜ E)
     (hchart : 𝒜.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) (hκ : ContDiff ℝ K κ)
     (hκs : ContDiff ℝ K κ.symm) :
@@ -179,9 +154,6 @@ theorem carrierChartParam_twoSided (ψ : OpenPartialHomeomorph E X) (j : ι) (κ
     contMDiffOn_carrierChartParam_toFun 𝒜 ψ j κ hchart hκ,
     contMDiffOn_carrierChartParam_invFun 𝒜 ψ j κ hchart hκs⟩
 
-/-- **`σ`/`ψ` transitions on the open overlaps** (review item 2). The transition
-`σ_a ≫ σ_c⁻¹` of two parametrizations has exactly the overlap domain of `ψ_a ≫ ψ_c⁻¹` (an open
-set) and agrees with it there. -/
 theorem carrierChartParam_trans_symm (ψa ψc : OpenPartialHomeomorph E X) (ja jc : ι)
     (κa κc : E ≃ₜ E) (hcha : 𝒜.chart ja = ψa.symm.trans κa.toOpenPartialHomeomorph)
     (hchc : 𝒜.chart jc = ψc.symm.trans κc.toOpenPartialHomeomorph) (hκa : ContDiff ℝ K κa)

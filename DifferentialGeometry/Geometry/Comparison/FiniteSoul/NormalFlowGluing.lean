@@ -3,21 +3,6 @@ import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 
-/-!
-# Radial gluing of a tube and a flow, finite order (lane CMS3-FLOW2, G2)
-
-Blueprint LFR46 (A:28959–28973): the two formulas of (LFR46.1) agree on an open overlap, define a
-`C^n` map, and the inverse is (LFR46.3) `x ↦ ((ℓ − τ x)/ℓ) · Φ⁻¹(φ_{τ x} x)` with the hitting time
-`τ`. This is the generic gluing lemma of the smooth suite (`radial_gluing_diffeomorph`, PRIVATE in
-`Comparison/Soul/NormalFlowGluing.lean`, order `∞`, `Flow ℝ M`), rewritten for ANY order `n`
-and a flow given by its laws. Its hitting-time step used a smooth implicit function theorem; here
-`τ` is regular by the explicit local formula `τ x = τ q + ℓ − d (φ_{τ q} x)` (on the seam the flow
-moves the level at unit speed: `d (φ_{ℓ − d y} y) = ℓ`), so no IFT is needed.
-
-* `exists_radial_gluing_diffeomorph_ofOrder`: the diffeomorphism `e`, its formula, the inner and
-  outer inverse formulas, and the `C^n` regularity of every crossing-time function on `{d > ℓ}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +18,6 @@ variable {EM EN : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   {I : ModelWithCorners ℝ EM HM} {J : ModelWithCorners ℝ EN HN}
   {M N : Type*} [TopologicalSpace M] [ChartedSpace HM M] [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- **Radial gluing of a tube and a flow, order `n`.** -/
 theorem exists_radial_gluing_diffeomorph_ofOrder {n : ℕ∞ω}
     (L : N → ℝ) (hLc : Continuous L)
     (hLs : ∀ z, 0 < L z → ContMDiffAt J 𝓘(ℝ, ℝ) n L z)
@@ -201,7 +185,6 @@ theorem exists_radial_gluing_diffeomorph_ofOrder {n : ℕ∞ω}
       apply hs.congr_of_eventuallyEq
       filter_upwards [hLc.continuousAt (Ioi_mem_nhds hz')] with w hw
       exact hFouter w hw
-  -- on the seam the flow moves the level at unit speed
   have hlevel (y : M) (hy1 : ℓ - δ < d y) (hy2 : d y < ℓ + δ) : d (ϕ (ℓ - d y) y) = ℓ := by
     have hyT : y ∈ Φ.target := by rw [htarget]; exact hy2.trans hε
     set w := Φ.symm y with hw
@@ -229,7 +212,6 @@ theorem exists_radial_gluing_diffeomorph_ofOrder {n : ℕ∞ω}
     apply (hh.congr_of_eventuallyEq ?_).contMDiffWithinAt
     filter_upwards [Φ.open_target.mem_nhds hqT] with x hx
     exact (hLinv x (by rwa [htarget] at hx)).symm
-  -- the crossing time is `C^n` on `{d > ℓ}` by the local formula
   have hτs (q : M) (hq' : ℓ < d q) : ContMDiffAt I 𝓘(ℝ, ℝ) n τ q := by
     have hy : d (ϕ (τ q) q) = ℓ := hτ q hq'.le
     have hflowq : ContMDiffAt I I n (fun x => ϕ (τ q) x) q :=

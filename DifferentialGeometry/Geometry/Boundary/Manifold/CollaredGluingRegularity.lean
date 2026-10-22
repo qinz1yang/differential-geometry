@@ -116,7 +116,6 @@ private theorem isOpenEmbedding_snd_icoToIcc {α : Type*} [TopologicalSpace α]
   rw [hfun] at hcomp
   exact hcomp.comp hg
 
-
 private theorem isOpenEmbedding_snd_icoReflect {α : Type*} [TopologicalSpace α]
     (hs : Subsingleton α) {b : ℝ} (hb : b ≤ 1) :
     IsOpenEmbedding (fun p : α × ↥(Ico (0 : ℝ) b) =>
@@ -168,7 +167,6 @@ private theorem isOpenEmbedding_snd_icoReflect {α : Type*} [TopologicalSpace α
     rfl
   rw [hfun] at hcomp
   exact hcomp.comp hg
-
 
 private theorem val_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) :
     (z : Icc (0:ℝ) 1) = ⊥ := by

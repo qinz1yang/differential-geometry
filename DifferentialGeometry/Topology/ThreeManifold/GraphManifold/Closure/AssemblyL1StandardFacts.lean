@@ -1,25 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Standard
 
-/-!
-# Chapter-14 assembly, item L1, group G3: facts about the standard local forms
-
-* the cap chart `capMap b` maps `neckCapRegion ε b` bijectively onto the ball side
-  `neckDomain ε ∩ {τ ≤ 0}` (`capMap_mem_neckDomain`, `exists_capRegion_capMap_eq`,
-  `capMap_injOn`);
-* the handle end `handleEnd b` maps the end strip `|t - b| < 2ε` bijectively onto the handle side
-  `neckDomain ε ∩ {0 ≤ τ, ‖z‖ ≤ 1}` (`handleEnd_mem_neckDomain`, `exists_handleEnd_eq`,
-  `handleEnd_injective`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1F : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -55,18 +44,15 @@ theorem inner_north_south : ⟪((northPole : sphere (0 : EuclideanSpace ℝ (Fin
   rw [northPole_val, southPole_val, inner_neg_right, real_inner_self_eq_norm_sq]
   simp
 
-/-- The south cap chart in terms of the direction. -/
 theorem southCapMap_apply (x : EuclideanSpace ℝ (Fin 3)) :
     southCapMap x = (DifferentialGeometry.Topology.Handle.stereoChart northPole
       (DifferentialGeometry.Topology.Manifold.sphereDirection southPole x), ‖x‖ - 1) := rfl
 
-/-- The cap charts and regions of the north cap are the mirror images of the south ones. -/
 theorem capMap_true (x : EuclideanSpace ℝ (Fin 3)) : capMap true x = southCapMap (reflectThree x) :=
   rfl
 
 theorem capMap_false (x : EuclideanSpace ℝ (Fin 3)) : capMap false x = southCapMap x := rfl
 
-/-- The south-cap conditions on a point of `ℝ³`. -/
 def SouthCapCond (ε : ℝ) (x : EuclideanSpace ℝ (Fin 3)) : Prop :=
   1 - 2 * ε < ‖x‖ ∧ ‖x‖ ≤ 1 ∧
     0 < ⟪x, ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ ∧
@@ -105,7 +91,6 @@ theorem capMap_mem_neckDomain {ε : ℝ} {b : Bool} {x : ClosedCell 3}
   · change ‖_‖ - 1 ≤ 0
     linarith
 
-/-- Every ball-side point of the neck domain is the cap chart of a point of the cap region. -/
 theorem exists_capRegion_capMap_eq {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (b : Bool)
     {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hq : q ∈ neckDomain ε) (hq0 : q.2 ≤ 0) :
     ∃ x ∈ neckCapRegion ε b, capMap b (x : EuclideanSpace ℝ (Fin 3)) = q := by
@@ -231,7 +216,6 @@ theorem capMap_injOn {ε : ℝ} {b : Bool} {x x' : ClosedCell 3} (hx : x ∈ nec
     have := congrArg reflectThree h'
     simpa only [ite_true, reflectThree_reflectThree] using this
 
-/-- The handle end lands on the handle side of the neck. -/
 theorem handleEnd_mem_neckDomain {ε : ℝ} (b : Bool)
     {q : ClosedCell 2 × Icc (0 : ℝ) 1} (hq : |(q.2 : ℝ) - (iccEnd b : ℝ)| < 2 * ε) :
     handleEnd b q ∈ neckDomain ε ∧ 0 ≤ (handleEnd b q).2 ∧ ‖(handleEnd b q).1‖ ≤ 1 := by
@@ -258,7 +242,6 @@ theorem handleEnd_mem_neckDomain {ε : ℝ} (b : Bool)
     · change (0 : ℝ) ≤ 1 - (q.2 : ℝ)
       linarith [ht.2]
 
-/-- Every handle-side point of the neck domain is a handle end point. -/
 theorem exists_handleEnd_eq {ε : ℝ} (hε' : ε ≤ 1 / 8) (b : Bool)
     {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hq : q ∈ neckDomain ε) (hq0 : 0 ≤ q.2)
     (hq1 : ‖q.1‖ ≤ 1) :
@@ -292,4 +275,4 @@ theorem handleEnd_injective (b : Bool) : Injective (handleEnd b) := by
       linarith
   rw [hz, ht]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,16 +1,10 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleOrbit
-
-/-!
-Every zero of the actual global handle defining function is regular in the native model.
-The original radial path has nonzero pullback derivative throughout the true zero set.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleOrbit
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Filter Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining z = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopHandleDefining z ≠ 0 := by
@@ -147,4 +141,4 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
   simpa only [zero_apply,ContinuousLinearMap.toSpanSingleton_apply,
     one_smul] using hh.symm
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

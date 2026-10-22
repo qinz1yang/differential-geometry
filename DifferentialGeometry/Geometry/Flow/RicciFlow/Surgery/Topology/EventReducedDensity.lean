@@ -3,10 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
 noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -74,7 +74,7 @@ theorem volume_mul_exp_le_lintegral_eventRegularizedC1Density
     exact E.le_eventRegularizedC1Density_of_action_le G T d hv p q hA hAL
   simpa only [lintegral_const, Measure.restrict_apply_univ, mul_comm, μ, c] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end
 
@@ -82,10 +82,10 @@ noncomputable section
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -140,6 +140,6 @@ theorem exists_open_pos_eventRegularizedC1Density_mass_of_survivor_seed
       hbefore hafter (α z) (hα z hz)
     simpa only [hstart z hz, hend z hz] using hmem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end

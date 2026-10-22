@@ -10,7 +10,7 @@ open Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -82,4 +82,4 @@ theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_rm04
   rw [← metricRicciAt_apply_eq_ricciTensor]
   exact hquad.2 0 q hq z (Set.mem_univ z) v
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

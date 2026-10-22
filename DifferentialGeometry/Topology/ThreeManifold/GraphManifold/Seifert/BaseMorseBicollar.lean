@@ -11,38 +11,17 @@ import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
-/-!
-# Level bicollars of Morse data on the base surface
-
-Lane MD1 of the P1 Morse-decomposition plan, tier T4.
-
-`exists_flow_of_tsupport_interior`: a smooth vector field with compact support in the interior of
-a manifold with boundary has a smooth global flow; it is the flow of the boundaryless interior
-(`Diffeomorph.compactSupportFlow`), extended by the identity.
-
-`exists_circle_of_level`: a compact component of a regular level lying in the interior of a
-surface is the image of a smooth injective `γ : Circle → M`, and every smooth map with values in
-it factors smoothly through `γ`; the level atlas of the interior and lane CC's classification of
-compact connected one-manifolds.
-
-`BaseMorseData.exists_levelBicollar` (frozen): the flow of `κ ψ(f) • field`, with `ψ` a bump equal
-to `1` within `3κ/2` of the level, applied to that circle; along it `f` is affine of slope `κ` by
-ODE uniqueness for the height, and the inverse is `x ↦ (γ⁻¹ (Φ (-τ x) x), τ x)` with
-`τ = (f - ℓ) / κ`. `mfderiv_ne_zero_of_near_level` and `isInteriorPoint_of_near_level`: within
-`2κ` of every level, `f` is regular and the points are interior.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Bundle
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_flow_of_tsupport_interior {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -556,4 +535,4 @@ theorem exists_levelBicollar (D : BaseMorseData B) (i : Fin (D.m + 1)) {x₀ : B
 
 end BaseMorseData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

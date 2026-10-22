@@ -64,5 +64,4 @@ theorem riemannianCurveVariation_scaleMetric (c : ℝ) (hc : 0 < c)
   · exact le_riemannianCurveVariation_of_quad g (scaleMetric (I := I) c hc g) hc
       (fun x v => by simp) γ a b
 
-
 end DifferentialGeometry.Geometry

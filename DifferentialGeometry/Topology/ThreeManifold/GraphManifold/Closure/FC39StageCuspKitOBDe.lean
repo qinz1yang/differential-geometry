@@ -2,45 +2,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42ClosedPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
 
-/-!
-# Cusp-aware local models of `M₂` at a residual face (boundary route)
-
-Lane O-BD1 (by S-BD2e), G11c (suffix `_OBDe`). The closed kit `FC39StageFaceModelJN74`
-(`faceModel_zero_JN74`, `faceModel_newEnd_JN74`, `exists_faceModel_JN74`) is stated with
-`[IsEmpty (Fin n)]`: it discards the cusp cores. The boundary has cusp cores, so this file proves
-the same local models with the cusp cores kept:
-
-* `range_diff_pieceBoundary_subset_interior_OBDe`: a point of an embedded piece that is not on its
-  model boundary is an interior point of its range (invariance of domain from the bijective
-  differential);
-* `mem_regionM1_iff_of_disjoint_OBDe`: away from the cusp cores `M₁ = (int Z)ᶜ`;
-* `cusp_range_inter_regionM1_subset_front_OBDe`: a point of a cusp core lying in `M₁` is on the
-  front (the internal end): the external end lies in the open collar owned by the core;
-* the removal property is stated for the neighbour faces: `hKR : ∀ F, neighbourSet F ∩ slimSet ⊆
-  relInt_{M₁} slimSet` (zero model faces and cusp fronts alike);
-* `faceModel_zero_OBDe`, `faceModel_newEnd_OBDe`, NEW `faceModel_cusp_OBDe`, and
-  `exists_faceModel_OBDe` for every residual face.
-
-No premise besides `hKR` (the removal property, produced at the chain level) and the cover facts
-`CutCoverFacts74` (zero domains and cusp cores are disjoint).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **A point of an embedded piece off its model boundary is an interior point of its range.** -/
 theorem range_diff_pieceBoundary_subset_interior_OBDe (P : PieceEmbedding W) :
     range P.map \ pieceBoundary P ⊆ interior (range P.map) := by
   rintro _ ⟨⟨q, rfl⟩, hb⟩
@@ -50,12 +26,11 @@ theorem range_diff_pieceBoundary_subset_interior_OBDe (P : PieceEmbedding W) :
     · exact absurd ⟨q, (show q ∈ (𝓡∂ 3).boundary P.Piece from h), rfl⟩ hb
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := rfl
-  have hn := GC.Seifert.image_mem_nhds_of_mfderiv_injective P.smooth hq (P.isInteriorPoint_map hq)
+  have hn := DifferentialGeometry.Topology.ThreeManifold.Seifert.image_mem_nhds_of_mfderiv_injective P.smooth hq (P.isInteriorPoint_map hq)
     (P.mfderiv_bijective q).1 hdim Filter.univ_mem
   rw [image_univ] at hn
   exact mem_interior_iff_mem_nhds.2 hn
 
-/-- **Away from the cusp cores, `M₁` is the complement of the interior of the zero domains.** -/
 theorem mem_regionM1_iff_of_disjoint_OBDe {Z : ZeroDomains W} {C : CuspCores W E}
     {O : Set W.Carrier} (hO : IsOpen O) (hOC : Disjoint O (⋃ b, range (C.piece b).map))
     {x : W.Carrier} (hx : x ∈ O) :
@@ -73,12 +48,10 @@ theorem mem_regionM1_iff_of_disjoint_OBDe {Z : ZeroDomains W} {C : CuspCores W E
     · exact absurd hc (disjoint_left.1 hOC hyO)
   · exact fun h => interior_mono subset_union_left h
 
-/-- The internal face (front) of the cusp core `b` as a neighbour face. -/
 def cuspFrontFace_OBDe (Z : ZeroDomains W) (C : CuspCores W E) (b : Fin n) :
     NeighbourFace Z C :=
   .inr ⟨b, ⟨C.internalModelFace b, rfl⟩⟩
 
-/-- The front of the cusp core `b`. -/
 def cuspFront_OBDe (C : CuspCores W E) (b : Fin n) : Set W.Carrier :=
   range fun t => (C.piece b).map (C.product b (t, iccEnd true))
 
@@ -88,7 +61,6 @@ theorem neighbourSet_cuspFrontFace_OBDe (Z : ZeroDomains W) (C : CuspCores W E) 
   rw [C.internalModelFace_eq b, ← range_comp]
   rfl
 
-/-- **A point of a cusp core that lies in `M₁` is on its front.** -/
 theorem cusp_range_inter_regionM1_subset_front_OBDe (Z : ZeroDomains W) (C : CuspCores W E)
     (b : Fin n) {x : W.Carrier} (hxr : x ∈ range (C.piece b).map) (hM : x ∈ regionM1 Z C) :
     x ∈ cuspFront_OBDe C b := by
@@ -116,13 +88,11 @@ theorem cusp_range_inter_regionM1_subset_front_OBDe (Z : ZeroDomains W) (C : Cus
         ((E.collar b).map_source hsrc)
   · exact range_diff_pieceBoundary_subset_interior_OBDe (C.piece b) ⟨hxr, hbd⟩
 
-/-- A zero model face is a neighbour face. -/
 theorem neighbourSet_zeroFace_OBDe (Z : ZeroDomains W) (C : CuspCores W E) (i : Fin Z.count)
     (Fm : ModelBoundaryFace (Z.piece i)) :
     neighbourSet (.inl ⟨i, Fm⟩ : NeighbourFace Z C) = (Z.piece i).map '' Fm.1 :=
   rfl
 
-/-- The model boundary face of a boundary point of a zero piece through that point. -/
 theorem exists_zeroFace_of_pieceBoundary_OBDe (Z : ZeroDomains W) (i : Fin Z.count)
     {x : W.Carrier} (hx : x ∈ pieceBoundary (Z.piece i)) :
     ∃ Fm : ModelBoundaryFace (Z.piece i), x ∈ (Z.piece i).map '' Fm.1 := by
@@ -134,17 +104,14 @@ section FaceModels
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-/-- The union of the cusp core ranges is closed. -/
 theorem isClosed_cuspUnion_OBDe (C : CuspCores W E) :
     IsClosed (⋃ b, range (C.piece b).map) :=
   isClosed_iUnion_of_finite fun b => (C.piece b).isClosed_range
 
-/-- The union of the zero domain ranges is closed. -/
 theorem isClosed_zeroUnion_OBDe (Z : ZeroDomains W) :
     IsClosed (⋃ i, range (Z.piece i).map) :=
   isClosed_iUnion_of_finite fun i => (Z.piece i).isClosed_range
 
-/-- **The local model of `M₂` at a point of an unshared zero face** (cusp cores kept). -/
 theorem faceModel_zero_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -229,8 +196,6 @@ theorem faceModel_zero_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
       exact hr
     exact (Set.ext_iff.1 hOfeq x).1 ⟨hxOf, hxb⟩
 
-/-- **A point of a cusp core, in `M₂`, is not in the cusp front's neighbouring slim set**, and no
-point of `M₂ ∩ slimSet` lies in a cusp core. -/
 theorem not_mem_cusp_of_slim_regionM2_OBDe (hKR : ∀ F : NeighbourFace A.zero A.cusp,
       neighbourSet F ∩ D.slimSet ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet)
     {x₀ : W.Carrier} (hsl : x₀ ∈ D.slimSet) (hM : x₀ ∈ D.M₂) :
@@ -242,8 +207,6 @@ theorem not_mem_cusp_of_slim_regionM2_OBDe (hKR : ∀ F : NeighbourFace A.zero A
   rw [← neighbourSet_cuspFrontFace_OBDe A.zero A.cusp b] at hf
   exact hM'.2 (hKR _ ⟨hf, hsl⟩)
 
-/-- **A point of a zero domain that is in `M₂` and in the slim set is not possible** (zero
-faces): the removal property in the form used for new ends. -/
 theorem not_mem_zero_of_slim_regionM2_OBDe (hKR : ∀ F : NeighbourFace A.zero A.cusp,
       neighbourSet F ∩ D.slimSet ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet)
     {x₀ : W.Carrier} (hsl : x₀ ∈ D.slimSet) (hM : x₀ ∈ D.M₂)
@@ -269,7 +232,6 @@ theorem not_mem_zero_of_slim_regionM2_OBDe (hKR : ∀ F : NeighbourFace A.zero A
     obtain ⟨Fm, hFm⟩ := exists_zeroFace_of_pieceBoundary_OBDe A.zero i hbd
     exact hM'.2 (hKR (.inl ⟨i, Fm⟩) ⟨hFm, hsl⟩)
 
-/-- **The local model of `M₂` at a point of a new slim end** (cusp cores kept). -/
 theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -368,4 +330,4 @@ theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
 
 end FaceModels
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

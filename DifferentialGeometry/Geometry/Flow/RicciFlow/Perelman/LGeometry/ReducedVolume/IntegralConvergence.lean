@@ -11,7 +11,7 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 

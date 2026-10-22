@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
 
-
-
 noncomputable section
 
 open Set Function Manifold Bundle DifferentialGeometry MeasureTheory
@@ -16,7 +14,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
 def riemannianCurveSpeed (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : ℝ → M) (t : ℝ) : ℝ :=
   Real.sqrt (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t (1 : ℝ))
     (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t (1 : ℝ)))
@@ -25,7 +22,6 @@ theorem riemannianCurveSpeed_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (t : ℝ) : 0 ≤ riemannianCurveSpeed g γ t := Real.sqrt_nonneg _
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannianCurveSpeed_comp (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {r : V → M} {v : ℝ → V} {t : ℝ}
@@ -44,12 +40,9 @@ theorem riemannianCurveSpeed_comp (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) r (v t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, V) v t (1 : ℝ)))) = _
   rw [hDv]
 
-
-
 def riemannianCurveELength (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (a b : ℝ) : ℝ≥0∞ :=
   ∫⁻ t in Icc a b, ENNReal.ofReal (riemannianCurveSpeed g γ t)
-
 
 theorem riemannianCurveELength_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0} {a b : ℝ}

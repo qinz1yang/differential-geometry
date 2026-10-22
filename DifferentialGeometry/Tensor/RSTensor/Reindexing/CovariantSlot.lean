@@ -6,7 +6,6 @@ import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 

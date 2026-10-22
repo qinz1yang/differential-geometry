@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
 import DifferentialGeometry.Topology.Attachment.BoundaryGluing
 
-/-!
-The actual compact Hausdorff quotient attaching one real closed ball to each spherical boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {C : CompactCarrier.{u}}
 
@@ -295,4 +291,4 @@ instance sphereCapQuotientSecondCountable :
 
 end MixedBoundaryCertificate
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

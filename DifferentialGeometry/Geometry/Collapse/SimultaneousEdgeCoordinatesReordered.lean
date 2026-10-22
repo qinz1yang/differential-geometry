@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsReordered
 
-/-!
-# The edge bracket with an actual coordinate at every centre, blueprint parameter order
-
-`eventually_simultaneous_local_cover_with_edge_coordinates_reordered` is
-`eventually_simultaneous_local_cover_with_edge_coordinates` (`SimultaneousEdgeCoordinates.lean`)
-with
-the parameters in the order of LPA04 (A:30461–30515): after `a₀, b₁`, the collapsed-model error
-`σ`, `Λ`, LC09's `w₀` and ONE `w`; THEN `b`, `b₀`, `β`, `ζ`, the zero constants and `T, V`.
-
-The proof re-chains the same lemmas
-(`eventually_simultaneous_local_cover_with_edge_collars_reordered`,
-`exists_edge_coordinate_at_centre`, cited); the old theorem's tail is inline and copied unchanged.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -45,8 +31,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The edge bracket on LPA04's tail with an actual coordinate at every centre, blueprint
-parameter order.** See the module docstring. -/
 theorem eventually_simultaneous_local_cover_with_edge_coordinates_reordered
     (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

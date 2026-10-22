@@ -9,19 +9,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
 
-/-!
-# A sphere whose capped side is a `3`-sphere bounds a ball
-
-Let `E` be a spherical cut-cap transition with a single separating tube, and suppose the capped
-component on one side is diffeomorphic to `S³`. In that component the cap boundary sphere misses
-the cap centre, so the smooth Schoenflies theorem in `S³` gives a ball bounded by it on the core
-side; the core neighbourhood partial diffeomorphism of the uncapping construction carries this
-ball back to `M`, where it is bounded by the boundary sphere of the tube on that side. A collar
-of the middle sphere built from the tube itself supplies the shell between the middle sphere and
-that boundary sphere, and recapping the shell with the ball shows that the middle sphere bounds
-a ball. This proves `CapSideBallRecognition`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,14 +18,12 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Pointwise
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
 local notation "E³" => EuclideanSpace ℝ (Fin 3)
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-
-
 
 private def homothetyTwo : PartialDiffeomorph (𝓡 3) (𝓡 3) E³ E³ ∞ :=
   Diffeomorph.toPartialDiffeomorph
@@ -138,9 +123,6 @@ theorem sphereBoundsBall_of_collar_of_ballChart {X : Type*} [TopologicalSpace X]
     exact ⟨⟨y, hy⟩, (c.radialPartialDiffeomorph_sphere v ⟨y, hy⟩).symm⟩
   · rintro ⟨z, rfl⟩
     exact ⟨z, z.2, c.radialPartialDiffeomorph_sphere v z⟩
-
-
-
 
 private local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
@@ -319,7 +301,6 @@ theorem exists_ballChart_capSide_of_sphere {M Q : ClosedOrientedManifold.{u} 3}
     rw [← hc, hF₀symm]
     exact c.2
 
-
 private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private def bufferedEquivCollar :
@@ -404,4 +385,4 @@ theorem capSideBallRecognition : CapSideBallRecognition.{u} := by
       rw [hh]
       exact hband z (-s) h (by linarith [hs.2]) (by linarith [hs.1])
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

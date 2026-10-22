@@ -4,8 +4,7 @@ noncomputable section
 
 open Set Metric Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 def bicollarLineHomeomorph {A : Type*} [TopologicalSpace A] (a : ℝ) (ha : 0 < a) :
     A × ℝ ≃ₜ {p : A × ℝ // -a < p.2 ∧ p.2 < a} where
@@ -31,7 +30,6 @@ def bicollarLineHomeomorph {A : Type*} [TopologicalSpace A] (a : ℝ) (ha : 0 < 
         intro p
         simpa [Real.ball_eq_Ioo] using p.property))
 
-
 theorem bicollarLineHomeomorph_center {A : Type*} [TopologicalSpace A]
     (a : ℝ) (ha : 0 < a) (y : A) :
     (bicollarLineHomeomorph a ha (y, 0)).val = (y, 0) := by
@@ -45,7 +43,6 @@ private theorem bicollar_line_formula (a : ℝ) (ha : 0 < a) (z : ℝ) :
   change a * ((Real.sqrt (1 + ‖z‖ ^ 2))⁻¹ * z) + 0 = _
   simp only [add_zero, mul_assoc]
 
-
 theorem bicollarLineHomeomorph_negative_iff {A : Type*} [TopologicalSpace A]
     (a : ℝ) (ha : 0 < a) (y : A) (z : ℝ) :
     (bicollarLineHomeomorph a ha (y, z)).val.2 < 0 ↔ z < 0 := by
@@ -56,7 +53,6 @@ theorem bicollarLineHomeomorph_negative_iff {A : Type*} [TopologicalSpace A]
   rw [mul_neg_iff]
   simp only [hpos, hpos.not_gt, true_and, false_and, or_false]
 
-
 theorem bicollarLineHomeomorph_positive_iff {A : Type*} [TopologicalSpace A]
     (a : ℝ) (ha : 0 < a) (y : A) (z : ℝ) :
     0 < (bicollarLineHomeomorph a ha (y, z)).val.2 ↔ 0 < z := by
@@ -64,4 +60,4 @@ theorem bicollarLineHomeomorph_positive_iff {A : Type*} [TopologicalSpace A]
   rw [bicollar_line_formula a ha z]
   exact mul_pos_iff_of_pos_left (mul_pos ha (inv_pos.mpr (Real.sqrt_pos.mpr (by positivity))))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

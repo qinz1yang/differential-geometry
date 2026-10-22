@@ -86,5 +86,4 @@ theorem integral_eq_integral_restrict_prod_of_support_subset
     (μ := μ) (ν := ν.restrict t) hfs
   rwa [Measure.restrict_restrict ht, inter_eq_left.mpr hsub] at h
 
-
 end MeasureTheory

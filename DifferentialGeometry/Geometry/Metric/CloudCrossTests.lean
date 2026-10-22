@@ -1,18 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.CloudCrossData
 
-/-!
-The horizontal truncated cloud has an explicit two-height error, while the small test at the
-other centre is exactly vertical. These witnesses verify the actual affine-plane Hausdorff
-conditions for the same compact cross and radius, without supplying planes at other points.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry.CloudCounterexample
+namespace DifferentialGeometry.MetricGeometry.CloudCounterexample
 
 theorem dist_realPart (z : ℂ) : dist z (z.re : ℂ) = |z.im| := by
   have heq : z - (z.re : ℂ) = (z.im : ℂ) * Complex.I := by
@@ -144,4 +138,4 @@ theorem cross_cloud_tests {δ : ℝ} (hδ : 0 < δ) :
     rw [cross_vertical_test hδ, hausdorffEDist_self]
     exact bot_le
 
-end GC.MetricGeometry.CloudCounterexample
+end DifferentialGeometry.MetricGeometry.CloudCounterexample

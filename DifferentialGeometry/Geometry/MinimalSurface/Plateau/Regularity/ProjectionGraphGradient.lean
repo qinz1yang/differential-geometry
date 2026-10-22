@@ -14,9 +14,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-/-- The single actual normalized-root tuple gives original-metric projection graph germs.
-Their derivatives equal its literal normalized root gradient, for the one normal chosen
-by the existing graph-germ producer. Every preceding tuple and slope bound is retained. -/
 theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_graph_gradient
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

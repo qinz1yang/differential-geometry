@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLeviCivitaLimit
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
@@ -23,7 +22,6 @@ private local instance ancientCovariantC1 : IsManifold I 1 M :=
 
 private local instance ancientCovariantC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 theorem solution_connectionEndomorphism_continuousWithinAt
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -50,4 +48,4 @@ theorem solution_connectionEndomorphism_continuousWithinAt
   · simp only [connectionEndomorphismInChartL_apply_of_notMem _ p hy]
     exact continuousWithinAt_const
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

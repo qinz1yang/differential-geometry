@@ -14,7 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : WithTop ℕ∞) M]
 
-/-- The exact last time up to which the original corner ray stays interior and minimizing. -/
 def boundaryRayStopTime (g : SmoothRiemannianMetric I M) (p : M) (γ : ℝ → M) :
     ℝ≥0∞ :=
   sSup (ENNReal.ofReal '' boundaryRayDomain g p γ)

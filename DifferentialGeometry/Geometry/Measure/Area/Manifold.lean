@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
 import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
@@ -22,7 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 def riemannianArea (g : SmoothRiemannianMetric I M) (u : ℂ → M) (s : Set ℂ) : ℝ :=
   ∫ z in s, riemannianAreaDensity g u z
@@ -40,11 +30,8 @@ theorem riemannianArea_scaleMetric (g : SmoothRiemannianMetric I M)
     riemannianArea (scaleMetric c hc g) u s = c * riemannianArea g u s := by
   simp only [riemannianArea, riemannianAreaDensity_scaleMetric, integral_const_mul]
 
-
 def riemannianDiskArea (g : SmoothRiemannianMetric I M) (u : closedDisk → M) : ℝ :=
   riemannianArea g (diskExtension u) (Metric.closedBall 0 1)
-
-
 
 theorem riemannianDiskArea_eq_of_extension (g : SmoothRiemannianMetric I M)
     (u : closedDisk → M) (U : ℂ → M) (hU : ∀ z : closedDisk, U z = u z) :
@@ -85,14 +72,11 @@ theorem continuousOn_riemannianAreaDensity (g : SmoothRiemannianMetric I M)
     rw [mfderivWithin_of_mem_nhds (hs.mem_nhds hz)]
   exact continuousOn_tangentTwoJacobian g (hv 1) (hv Complex.I)
 
-
-
 theorem integrableOn_riemannianAreaDensity_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) {u : ℂ → M} {s K : Set ℂ}
     (hs : IsOpen s) (hu : ContMDiffOn 𝓘(ℝ, ℂ) I 1 u s)
     (hK : IsCompact K) (hKs : K ⊆ s) : IntegrableOn (riemannianAreaDensity g u) K :=
   ((continuousOn_riemannianAreaDensity g hs hu).mono hKs).integrableOn_compact hK
-
 
 theorem riemannianArea_union (g : SmoothRiemannianMetric I M)
     (u : ℂ → M) {s t : Set ℂ} (hs : IntegrableOn (riemannianAreaDensity g u) s)

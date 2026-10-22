@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

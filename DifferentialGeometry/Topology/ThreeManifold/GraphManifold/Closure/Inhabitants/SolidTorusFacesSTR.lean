@@ -1,31 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFaceSetsSTR
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFrontierSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G6: the face facts of the junctions
-
-`faces_STR : JunctionFaceFacts74 A D rows_STR` for the solid torus cut. The horizontal map sends
-both endpoints `t = 0, 1` of the edge base to the ball face (`ballRes_STR`); the whole end disks
-lie in `{u = κ}` and together make `hdisk = {u = κ, h ≤ -7/8}` (`horizontalDisks_STR`,
-`t_zero_or_one_iff_STR`); `P ∩ F` is `hdisk` for the ball face and empty for the cusp face; the
-frontier of `M₂` is `∂M₂` (`frontier_M2_STR`); `M₃ ∩ ∂M₂` is `∂M₂` minus the relative interior of
-`hdisk`, which is `{u = κ, h < -7/8}` (`frequently_sphere_above_level_STR`); there are no slim
-ends, so the two slim clauses are vacuous.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFaceSetsSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFrontierSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_FacesSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -38,9 +24,6 @@ local instance carrierSmooth_FacesSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier :=
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
-/-! ## The end disks -/
-
-/-- The union of the two end disks: `{u = κ, h ≤ -7/8}`. -/
 def hdisk_STR : Set Wc.Carrier :=
   {p | uW_STR p = 4 / 5 ∧ X135Radial.height p ≤ -(7 / 8 : ℝ)}
 
@@ -74,7 +57,6 @@ theorem hdisk_sub_fibreSet_STR {y : Wc.Carrier} (hy : y ∈ hdisk_STR) :
   rw [height_eq_of_first_STR] at h
   linarith
 
-/-- The coordinate `t` of a point of the edge base. -/
 def coordE_STR (c : Base1_STR) : ℝ := (c.val : EuclideanSpace ℝ (Fin 1)) 0
 
 theorem rows_disk_STR (c : rows_STR.edge.Base) :
@@ -95,7 +77,6 @@ theorem edgeEnd_val_STR (e : rows_STR.edge.EdgeEnd) :
   rw [frontier_cbase_STR] at h
   exact h
 
-/-- The endpoint of the edge base at `t = τ`, `τ ∈ {0, 1}`. -/
 def endAt_STR (τ : ℝ) (hτ : τ = 0 ∨ τ = 1) : rows_STR.edge.EdgeEnd :=
   ⟨⟨EuclideanSpace.single (0 : Fin 1) τ, trivial⟩, by
     change (⟨EuclideanSpace.single (0 : Fin 1) τ, trivial⟩ : Base1_STR) ∈
@@ -116,8 +97,6 @@ theorem horizontalDisks_STR : rows_STR.edge.horizontalDisks = hdisk_STR := by
     refine (Set.ext_iff.1 (rows_disk_STR (endAt_STR τ hτ).1) y).2 ?_
     change y ∈ fibreSet_STR (EuclideanSpace.single (0 : Fin 1) τ 0)
     simpa using hmem
-
-/-! ## The relative interior of the end disks in `∂M₂` -/
 
 theorem relInt_hdisk_STR :
     relInt slimPieces_STR.boundaryM2 hdisk_STR =
@@ -155,9 +134,6 @@ theorem relInt_hdisk_STR :
         linarith
     · exact isOpen_lt (X135Radial.height_continuous.comp continuous_subtype_val) continuous_const
 
-/-! ## The face facts -/
-
-/-- **The face facts of the junctions of the solid torus cut.** -/
 def faces_STR : JunctionFaceFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
     (cutChoice_STR ballZeroDomainsL_STR) rows_STR where
   horizontal _ := ballRes_STR
@@ -225,4 +201,4 @@ def faces_STR : JunctionFaceFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
     exact end_false_STR e.1
   shared_removed σ := (end_false_STR σ.1).elim
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

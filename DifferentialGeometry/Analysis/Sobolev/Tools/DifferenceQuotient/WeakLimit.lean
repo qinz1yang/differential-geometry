@@ -5,7 +5,6 @@ import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.MeasureTheory.Function.L2Space
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
@@ -248,7 +247,6 @@ omit [NeZero d] in
     smoothTestFunctional (d := d) hw_l2 k φ =
       -∫ x, w x * (fderiv ℝ φ.1 x) (EuclideanSpace.single k 1) := rfl
 
-
 omit [NeZero d] in
 private lemma diffQuot_eq_zero_of_notMem_cthickening
     {φ : E → ℝ} (_hφ_support : HasCompactSupport φ)
@@ -402,7 +400,6 @@ private lemma volume_cthickening_lt_top
   have hK_thick : IsCompact (Metric.cthickening r K) := hK.cthickening
   exact hK_thick.measure_lt_top
 
-
 omit [NeZero d] in
 private lemma tendsto_integral_w_diffQuot_phi
     {w : E → ℝ} (hw_l2 : MemLp w 2 (volume : Measure E))
@@ -516,7 +513,6 @@ private lemma tendsto_integral_w_diffQuot_phi
     bound (Filter.Eventually.of_forall h_aesm_seq)
     h_pointwise_bound h_bound_int h_pointwise_convergence
 
-
 omit [NeZero d] in
 private lemma abs_smoothTestFunctional_le
     {w : E → ℝ} (hw_l2 : MemLp w 2 (volume : Measure E))
@@ -617,7 +613,6 @@ private lemma abs_smoothTestFunctional_le
   have h_lim_le := le_of_tendsto_of_tendsto'
     h_abs_convergence tendsto_const_nhds (fun n => h_dual_bound n)
   exact h_lim_le
-
 
 omit [NeZero d] in
 private lemma abs_smoothTestFunctional_le_lpNorm

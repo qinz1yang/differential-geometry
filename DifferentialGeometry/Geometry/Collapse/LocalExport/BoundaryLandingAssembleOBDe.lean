@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimsCornersCon
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleTrivOBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeComponentModelsEIMExits
 
-/-!
-# The assembly of `BoundaryLandingExits74b` from the slim pieces and the face facts (lane S-BD2e)
-
-Lane O-BD1 (by S-BD2e, suffix `_OBDe`), group G12 (skeleton). On the produced stage geometry `P`:
-
-* `stageRows_OBDe`: the rows `⟨slim, edgeFacts, circleFacts, edgeModels⟩` with
-  `edgeFacts := edgeCutFacts_OBD` and `edgeModels := edgeBundle74_models_EIM`;
-* `exists_landingExits_of_faces_OBDe`: given the slim pieces `slim : SlimCutPieces74` (G10), the
-  circle cut facts (`exists_circleCutFacts_OBDd`), the cover facts, the `rel3` clause of the slim
-  exit for the new ends, and the face facts `faces : JunctionFaceFacts74` of the rows, a whole
-  `BoundaryLandingExits74b C dec` with `X.zc = zc` (rims and corners are produced:
-  `exists_rimsCorners_OBDe`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -59,7 +45,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc)
 
-/-- **The rows built from the slim pieces and the circle cut facts.** -/
 def stageRows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
       P.ιedge)
@@ -69,8 +54,6 @@ def stageRows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (edgeBundle74_models_EIM P.stageGeometry P.cut (C.edgeCutFacts_OBD P hι geom)).some⟩
 
 include C in
-/-- **`BoundaryLandingExits74b` from the slim pieces and the face facts**: every field of the cut
-geometry `H` except `slim` and `faces` is produced here. -/
 theorem exists_landingExits_of_faces_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hι : IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA

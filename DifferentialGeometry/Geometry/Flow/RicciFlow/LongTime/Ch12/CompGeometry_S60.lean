@@ -4,29 +4,15 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.FixedDomain
 
 set_option autoImplicit false
 
-/-!
-# CH12-S60 / G2: geometric bridge for `hcomp` on `↥U`, `U = ball R`
-
-For a global diffeomorphism `e` of `H.Carrier`, an open `U`, and `f` smooth and an immersion on the
-open set `e '' U`:
-
-* `ckErr_S45 H g' c (f ∘ e) q x` is the `metricDerivNorm q` of the pull-back (under `e`, fixed
-  domain `U`) of the metric `(f|_W)^*(c g')` of `W = e '' U`, against the reference `h|_U`;
-* the pulled-back reference is `e^*h|_U`, whose `metricDerivNorm` against `h|_U` is
-  `ckErr_S45 H H.metric 1 e`;
-* naturality (`metricDerivNorm_fixedDomainPullback`) turns the hypothesis on `f` into the
-  `e^*h`-reference hypothesis of the abstract chain `ckComp_abstract_S60`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -35,7 +21,6 @@ section Geom
 variable (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
 
-/-- the image of an open set under a global diffeomorphism, as an `Opens`. -/
 def diffImage_S60 (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier) (U : Opens H.Carrier) :
     Opens H.Carrier :=
   ⟨e '' (U : Set H.Carrier), e.toHomeomorph.isOpenMap U U.isOpen⟩
@@ -81,7 +66,6 @@ theorem mfderiv_inj_comp_diff_S60 (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Ca
   have h2 := mfderiv_comp_diff_S60 H e U f hf ⟨y, hy⟩ w
   exact mfderiv_inj_S60 H e y (hinj (e y) ⟨y, hy, rfl⟩ (h1.symm.trans (hvw.trans h2)))
 
-/-- **(E2)** the pulled-back reference. -/
 theorem pullbackRestrict_self_eq_fixed_S60 (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier)
     (U : Opens H.Carrier) (he : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e : H.Carrier → H.Carrier) U)
     (hinj : ∀ y ∈ (U : Set H.Carrier),
@@ -97,7 +81,6 @@ theorem pullbackRestrict_self_eq_fixed_S60 (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 
     scaleMetric_inner, one_mul, mfderiv_comp_val_C4 (e : H.Carrier → H.Carrier) U he x]
   rfl
 
-/-- **(E1)** the pulled-back target metric. -/
 theorem pullbackRestrict_comp_eq_fixed_S60 (g : SmoothRiemannianMetric (𝓡 3) N)
     (f : H.Carrier → N) (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier) (U : Opens H.Carrier)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (e '' (U : Set H.Carrier)))
@@ -131,4 +114,4 @@ theorem pullbackRestrict_comp_eq_fixed_S60 (g : SmoothRiemannianMetric (𝓡 3) 
 
 end Geom
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

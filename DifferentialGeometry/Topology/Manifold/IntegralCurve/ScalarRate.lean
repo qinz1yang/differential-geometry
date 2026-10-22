@@ -11,7 +11,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H}
 
-
 theorem hasDerivWithinAt_scalar_comp_integralCurve {f : M → ℝ} {γ : ℝ → M}
     {V : (x : M) → TangentSpace I x} {s : Set ℝ} {t : ℝ}
     (hγ : IsMIntegralCurveOn γ V s) (ht : t ∈ s)
@@ -25,7 +24,6 @@ theorem hasDerivWithinAt_scalar_comp_integralCurve {f : M → ℝ} {γ : ℝ →
     change D ((1 : ℝ) • (show E from V (γ t))) = D (V (γ t))
     rw [one_smul]
   exact he ▸ hd.hasDerivWithinAt
-
 
 theorem scalar_eq_affine_of_integralCurve_constant_rate {f : M → ℝ} {γ : ℝ → M}
     {V : (x : M) → TangentSpace I x} {s : Set ℝ} {a k : ℝ}

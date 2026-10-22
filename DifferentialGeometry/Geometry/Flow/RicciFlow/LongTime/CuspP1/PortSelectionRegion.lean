@@ -5,30 +5,26 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- Time of the `j`-th late slice, as a time at which the cores are defined. -/
 theorem time_late_CPE (L : LateCutFamily F K slices) {j : ℕ} (hj : L.first ≤ j) :
     L.cores.start ≤ (slices j).time := L.time_late j hj
 
-/-- Open image of the interior of the `i`-th truncated core of slice `j`. -/
 def coreInteriorImage_CPE (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (i : Fin L.cores.count) : Set (postStage F.observation (slices j).time).Carrier :=
   L.cores.map i (slices j).time (L.time_late j hj) ''
     ((L.truncation j i).inclusion '' ((L.truncation j i).core.interior : Set (L.truncation j i).core.Carrier))
 
-/-- The exterior region of slice `j`: complement of the interiors of the truncated cores. -/
 def exteriorRegion_CPE (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j) :
     Set (postStage F.observation (slices j).time).Carrier :=
   (⋃ i, coreInteriorImage_CPE L j hj i)ᶜ
 
-/-- Position of a cusp torus point in the stage. -/
 def portPoint_CPE (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) (x : Torus) :
     (postStage F.observation (slices j).time).Carrier :=
@@ -66,4 +62,4 @@ theorem portPoint_mem_exterior_CPE (L : LateCutFamily F K slices) (j : ℕ) (hj 
   subst h2
   exact (L.truncation j i').core.model.disjoint_interior_boundary.le_bot ⟨hc, hbd⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

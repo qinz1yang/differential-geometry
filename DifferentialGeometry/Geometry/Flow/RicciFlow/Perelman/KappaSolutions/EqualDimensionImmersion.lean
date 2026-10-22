@@ -11,7 +11,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -95,4 +95,4 @@ theorem smoothEmbedding_isOpenEmbedding_of_finrank_eq
     immersionAt_isLocalDiffeomorphAt_of_finrank_eq hdim (hf.isImmersion.isImmersionAt x)
   exact hlocal.isLocalHomeomorph.isOpenEmbedding_of_injective hf.isEmbedding.injective
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

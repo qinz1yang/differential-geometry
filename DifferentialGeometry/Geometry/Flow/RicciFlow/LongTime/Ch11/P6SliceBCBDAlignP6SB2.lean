@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionP6X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscalCrossEventP6E
 
-/-!
-# R4 中心对齐：driver `(Hs, ts, ys)` ↔ kernel 选出族 `(K, j, t, yG)`（O-CH11-SLICE-BCBD2 G3，后缀 `_P6SB2`）
-
-KAPPA-ADAPT G3 driver `exists_subseq_forall_depthExtendable_kappaC_P6KA` 的 `hanchor0` 槽（相对 driver 尺度
-`R`）与 SLICE-BCBD 主定理（G7 / G8，kernel 帧 `(K, j, t, yG)`、相对中心标量 `R(t, yG)`）之间的对齐：
-* `slab_pos_of_activeStage_P6SB2`（PROVED）：`activeStage ts < last` 且 `time (activeStage ts) < ts`
-  ⇒ `ts` 落在某 event slab 的开内部（`eventInterior_data_P6X` 的 `hpos`）；
-* `hanchor0_rescale_P6SB2`（PROVED）：`hanchor0` 相对 `R'` + eventually `R' ≤ C·R` ⇒ 相对 `R`
-  （`Q' := max 2 (Q·C)`，半径 `A ↦ A·√C`）；
-* `centerScalar_le_of_isTracedRegion_P6SB2`（PROVED）：`isTracedRegion t p ρ τ K` ⇒ `R(t, p) ≤ 9K`
-  （`isTracedRegion.normSq_le` + `scalar_le_of_normSq_le_P6E`）；
-* **①** `exists_kernelFrame_hanchor0_P6SB2`（PROVED，无额外前提）：`Hs := (K n).toHistory`、`ts` 在开 slab
-  内、driver `R := R(ts, ys)` ⇒ `∃ j yG`（kernel 帧）使 kernel 切片 BCBD ⇒ driver `hanchor0` 逐字；
-* **②** `hanchor0_driver_of_kernel_traced_P6SB2`（**PROVISIONAL[中心 isTracedRegion（R4 塔侧供给）]**）：
-  driver `R := R_k` 任意，中心可比性 `R(ys) ≤ 9K₀·R_k` 由 `(ts, ys)` 处的 `isTracedRegion (… K₀·R_k)` 付；
-  **该 isTracedRegion 不是 driver 字段，是 consumer 输入**（driver 内 isTracedRegion 只作 hkappaC 等的
-  前件 / hsurvive 结论 / DepthExtendable 结论出现；`hanchor0` 在 `z = ys` 处等价于 `R(ys) ≤ Q·R`，故
-  可比性是 `hanchor0` 的必要条件，kernel BCBD 给不出）。
-* consumer `exists_subseq_forall_depthExtendable_ofKernel_P6SB2`：driver 结论 ⇐ driver 其余 binder（逐字，
-  `Hs := (K n).toHistory`）+ ① 的 kernel 切片 BCBD；`hanchor0` 不再是前提。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD2/gen/gen3.py`（driver binder 逐字切出 + 替换 assert）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +13,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -44,7 +21,6 @@ universe u
 
 namespace ObservedHistory
 
-/-- `activeStage ts` 不是最后一个 stage 且 `ts` 严格晚于其起点 ⇒ `ts` 在某 event slab 开内部（`_P6SB2`）。 -/
 theorem slab_pos_of_activeStage_P6SB2 (H : ObservedHistory.{u}) (τ : Icc (0 : ℝ) H.horizon)
     (hlast : H.activeStage τ < Fin.last H.eventCount)
     (hin : H.time (H.activeStage τ) < τ) :
@@ -62,8 +38,6 @@ theorem slab_pos_of_activeStage_P6SB2 (H : ObservedHistory.{u}) (τ : Icc (0 : �
   rw [hj]
   exact hin
 
-/-- **换尺度（`_P6SB2`，PROVED）**：`hanchor0` 相对 `R'`，且 eventually `R' ≤ C·R` ⇒ `hanchor0` 相对
-`R`（球 `B(ys, A/√R) ⊆ B(ys, A√C/√R')`，`R(z) ≤ Q·R' ≤ Q·C·R`）。 -/
 theorem hanchor0_rescale_P6SB2 {H : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (H n).horizon} {ys : ∀ n, ((H n).stageAt (ts n)).Carrier}
     {R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n) (hR' : ∀ n, 0 < R' n) {C : ℝ} (hC : 0 < C)
@@ -99,8 +73,6 @@ theorem hanchor0_rescale_P6SB2 {H : ℕ → ObservedHistory.{u}}
     _ = Q * C * R n := by ring
     _ ≤ max 2 (Q * C) * R n := mul_le_mul_of_nonneg_right (le_max_right _ _) (hR n).le
 
-/-- **中心标量 ⇐ traced region（`_P6SB2`，PROVED）**：`isTracedRegion t p ρ τ K`（`K ≥ 0`）⇒
-`R(t, p) ≤ 9K`（中心在球内；`|Rm|² ≤ K²` ⇒ `R ≤ 9K`）。 -/
 theorem centerScalar_le_of_isTracedRegion_P6SB2 {H : ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {ρ τ K : ℝ}
     (h : H.isTracedRegion t p ρ τ K) (hK : 0 ≤ K) :
@@ -112,10 +84,6 @@ theorem centerScalar_le_of_isTracedRegion_P6SB2 {H : ObservedHistory.{u}}
   have h1 := scalar_le_of_normSq_le_P6E _ p (h.normSq_le p hp)
   rwa [abs_of_nonneg hK] at h1
 
-/-- **① 中心对齐，driver `R := R(ts, ys)`（`_P6SB2`，PROVED，无额外前提）**：`Hs := (K n).toHistory`、
-`ts n` 在某 event slab 开内部（`hpos`）、driver 尺度 = 中心标量 ⇒ 存在 kernel 帧 `(j, yG)`（`t := ts`），
-满足 kernel 主定理的帧前提 `hjt / htj / hyG / hRn`，且 kernel 切片 BCBD（G7 / G8 结论逐字）⇒ driver
-`hanchor0` 槽逐字。 -/
 theorem exists_kernelFrame_hanchor0_P6SB2 (Hs : ℕ → ObservedHistory.{u})
     {K : ℕ → RetainedCoreHistory.{u}} (hHs : Hs = fun n => (K n).toHistory)
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
@@ -146,12 +114,6 @@ theorem exists_kernelFrame_hanchor0_P6SB2 (Hs : ℕ → ObservedHistory.{u})
     hanchor0_obs_of_kernel_P6SB (t := fun n => (ts n : ℝ)) hjt htj ts (fun _ => rfl) ys yG hyG R
       hRn hK⟩
 
-/-- **② 中心对齐，driver `R := R_k` 任意（`_P6SB2`，PROVISIONAL[中心 isTracedRegion（R4 塔侧供给）]）**：
-kernel 帧 `(K, j, ts, yG)`（中心标量 `Rc`）上的切片 BCBD + `(ts, ys)` 处 eventually 的
-`isTracedRegion (ρ n) (τ n) (K₀·R n)` ⇒ driver `hanchor0`（相对 `R`）逐字。中心可比性
-`Rc ≤ 9K₀·R ≤ (9K₀ + 1)·R` 由该 isTracedRegion 付（`centerScalar_le_of_isTracedRegion_P6SB2`），再
-`hanchor0_rescale_P6SB2`。**`htr` 不是 driver 字段，是 consumer 输入**（来源 = R4 塔侧 / BCDBOOT hTR
-合同形，未做）。 -/
 theorem hanchor0_driver_of_kernel_traced_P6SB2 (Hs : ℕ → ObservedHistory.{u})
     {K : ℕ → RetainedCoreHistory.{u}} (hHs : Hs = fun n => (K n).toHistory)
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
@@ -186,10 +148,6 @@ theorem hanchor0_driver_of_kernel_traced_P6SB2 (Hs : ℕ → ObservedHistory.{u}
   rw [(K n).scalar_of_incoming_P6X (j n) hact.symm (ts n) (yG n) (ys n) (hyG n), ← hRcn n] at hc
   nlinarith [hR n]
 
-/-- **consumer（`_P6SB2`，PROVED ⇐ driver 其余 binder + kernel 切片 BCBD）**：KAPPA-ADAPT driver
-`exists_subseq_forall_depthExtendable_kappaC_P6KA`（driver binder 逐字，删去 `hanchor0`，加
-`hHs : Hs = fun n => (K n).toHistory`）的结论；`hanchor0` 由 ① 付：`ts` 在 event slab 开内部（`hpos`）、
-`R = R(ts, ys)`（`hRdef`），kernel 切片 BCBD 对 ① 给出的帧 `(j, yG)` 成立（`hK`，= G7 / G8 结论逐字的供给接口）。 -/
 theorem exists_subseq_forall_depthExtendable_ofKernel_P6SB2
     (Hs : ℕ → ObservedHistory.{u}) {K : ℕ → RetainedCoreHistory.{u}}
     (hHs : Hs = fun n => (K n).toHistory) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
@@ -333,4 +291,4 @@ theorem exists_subseq_forall_depthExtendable_ofKernel_P6SB2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

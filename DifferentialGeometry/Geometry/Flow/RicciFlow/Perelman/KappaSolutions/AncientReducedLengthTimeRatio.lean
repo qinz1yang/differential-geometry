@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -107,4 +107,4 @@ theorem ancient_redLength_le_mul_time_ratio
   · exact (ancient_redLength_le_mul_sq_time_ratio_of_le F hF p q h₂ h₂₁).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hnonneg)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

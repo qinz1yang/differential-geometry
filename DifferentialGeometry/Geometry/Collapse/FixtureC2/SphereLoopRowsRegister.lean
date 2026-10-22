@@ -1,26 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRegister
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 
-/-!
-# The register of the counted slim rows on the sphere loop (S-FIXTURE-C2c, R2, G6 file 1)
-
-Numbers and the closed packet for `SphereLoopChainRows.lean` (GAF07 strong row, ZSP02 strong row,
-SGP04, SGP05, SGP06 on the production chain over the C2 packet), chosen in lemmas with clean
-contexts:
-
-* `loopBeta2s_FXC2`: GAF07's `β₂ ≤ 10⁻⁷` together with the chain row's `β₂ < 10⁻⁶`, `3β₂ ≤ σ`,
-  `β₂ ≤ η₂`;
-* `loopCapMono_FXC2`: the two SGP caps of a threshold `θ` from the same caps of a smaller `θ'`;
-* `loopLsum_FXC2`: `L_max` above the lower bounds of the chain row and of the three SGP rows;
-* `loopSgp06Params_FXC2`: `Γ, sg, eg` of SGP06;
-* `loopPacketZ_register_FXC2`: for every orientation parameter, the closed family
-  `loopPacketsC14Z_FXC2` of the register (as `loopPacket_register_FXC2`, with `PZ` in place of
-  `P`; all packet parameters free).
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle GC.MetricGeometry Filter
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry Filter
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
@@ -39,7 +22,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The row's `β₂` with GAF07's `β₂ ≤ 10⁻⁷`. -/
 theorem loopBeta2s_FXC2 {σ η₂ : ℝ} (hσ : 0 < σ) (hη₂ : 0 < η₂) :
     ∃ β₂ : ℝ, 0 < β₂ ∧ β₂ ≤ 1 / 10000000 ∧ 3 * β₂ ≤ σ ∧ β₂ ≤ η₂ := by
   have h1 : (0 : ℝ) < σ / 3 := by positivity
@@ -49,23 +31,19 @@ theorem loopBeta2s_FXC2 {σ η₂ : ℝ} (hσ : 0 < σ) (hη₂ : 0 < η₂) :
     linarith
   · exact (min_le_right _ _).trans (min_le_right _ _)
 
-/-- The two caps of an SGP threshold `θ` from the caps of a smaller `θ'`. -/
 theorem loopCapMono_FXC2 {θ θ' m : ℝ} (hθ' : 0 < θ') (hle : θ' ≤ θ) (h1 : m < θ' ^ 2 / 10 ^ 6)
     (h2 : m < θ' / 100) : m < θ ^ 2 / 10 ^ 6 ∧ m < θ / 100 := by
   refine ⟨h1.trans_le ?_, h2.trans_le ?_⟩
   · gcongr
   · linarith
 
-/-- A square cap transfers to a larger threshold. -/
 theorem loopSqMono_FXC2 {x θ θ' : ℝ} (h0 : 0 < θ) (hle : θ ≤ θ') (h : x < θ ^ 2 / 10 ^ 6) :
     x < θ' ^ 2 / 10 ^ 6 :=
   h.trans_le (by gcongr)
 
-/-- A linear cap transfers to a larger threshold. -/
 theorem loopLinMono_FXC2 {x θ θ' : ℝ} (hle : θ ≤ θ') (h : x < θ / 100) : x < θ' / 100 :=
   h.trans_le (by linarith)
 
-/-- `L_max` above the lower bounds of the chain row and of the three SGP rows. -/
 theorem loopLsum_FXC2 {σ L₁ L₂ L₄ L₅ L₆ Δ : ℝ} (hσ : 0 < σ) (h₁ : 0 < L₁) (h₂ : 0 < L₂)
     (h₄ : 0 < L₄) (h₅ : 0 < L₅) (h₆ : 0 < L₆) (hΔ : 0 < Δ) :
     ∃ L : ℝ, 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ L ∧ σ⁻¹ ≤ L ∧ L₁ ≤ L ∧ L₂ ≤ L ∧ L₄ ≤ L ∧
@@ -75,7 +53,6 @@ theorem loopLsum_FXC2 {σ L₁ L₂ L₄ L₅ L₆ Δ : ℝ} (hσ : 0 < σ) (h�
   refine ⟨4 * (10 + 2 * (2000000 * Δ) + Δ / 3) + σ⁻¹ + L₁ + L₂ + L₄ + L₅ + L₆, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_⟩ <;> linarith
 
-/-- One positive number below six positive thresholds. -/
 theorem loopEta6_FXC2 {a b c d e f : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
     (he : 0 < e) (hf : 0 < f) :
     ∃ η : ℝ, 0 < η ∧ η ≤ a ∧ η ≤ b ∧ η ≤ c ∧ η ≤ d ∧ η ≤ e ∧ η ≤ f :=
@@ -90,11 +67,9 @@ theorem loopEta6_FXC2 {a b c d e f : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))⟩
 
-/-- GAF07's `γ + β₂ < 1/10` at `γ = 0`. -/
 theorem loopGaf07Nums_FXC2 {β₂ : ℝ} (h : β₂ ≤ 1 / 10000000) : (0 : ℝ) + β₂ < 1 / 10 := by
   linarith
 
-/-- The parameters of SGP06: `Γ = 1/2`, `sg`, `eg`. -/
 theorem loopSgp06Params_FXC2 :
     ∃ Γ sg eg : ℝ, 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧
       sg < Γ ^ 3 / (100 * sgpGraphBound) ∧ 0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 := by
@@ -119,9 +94,6 @@ theorem loopSgp06Params_FXC2 :
       ((1 / 2 : ℝ) ^ 3 / (200 * sgpGraphBound)) / 200)
     linarith
 
-/-- **The closed family `loopPacketsC14Z_FXC2` at the register of the rows.** As
-`loopPacket_register_FXC2`, with the closed family `PZ` (for every orientation parameter `oM`) in
-place of `P`, and the zero family empty; the numbers `R, ℓ, β` do not depend on `oM`. -/
 theorem loopPacketZ_register_FXC2 {σs vs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100)
     (hvs : 0 < vs) {β₂ η₁ η₀₁ η₀₂ : ℝ} (hβ₂1 : β₂ < 1 / 10) (hη₁ : 0 < η₁)
     (hη₀₁ : 0 < η₀₁) (hη₀₂ : 0 < η₀₂)

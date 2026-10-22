@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology Interval
@@ -305,4 +305,4 @@ theorem exists_chartH1_weakly_convergent_subsequence_of_lRegularizedAction_le
     (fun i r ↦ T - (t i.castSucc + r) ^ 2) hτc hτregularity K hKc hKchart
     u (fun _ ↦ B) huK hchart
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

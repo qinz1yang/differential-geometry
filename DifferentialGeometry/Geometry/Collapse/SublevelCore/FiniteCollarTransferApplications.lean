@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
 
-/-!
-# Consumer: LC51′ on T0's finite-order Cheeger–Gromov data
-
-`exists_uniform_collar_of_finite_cheeger_gromov`: T0's output clauses
-(`exists_finite_cheeger_gromov_limit`, the LFR14 producer) with `4 ≤ K` give LC51′'s uniform source
-collar. The limit metric `G` of class `C^{K-1}` is read as `C^{r+1}` with `r = K - 2 ≥ 2`, the chart
-convergence of order `K - 1` is used at order one, the bundle norm of `G.toRiemannianMetric` is
-the `G`-norm, and the coverage around `p (φ i) = j i q` is the coverage around `j i q`; the same
-conversions as LC50P's `exists_subseq_minimizing_direction_limit_of_finite_cheeger_gromov`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +15,6 @@ open DifferentialGeometry.Geometry.MetricSmoothing
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LC51′ for T0's data.** -/
 theorem exists_uniform_collar_of_finite_cheeger_gromov {n K : ℕ} (hK : 4 ≤ K)
     {X : ℕ → Type*} [∀ i, MetricSpace (X i)]
     [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (X i)]

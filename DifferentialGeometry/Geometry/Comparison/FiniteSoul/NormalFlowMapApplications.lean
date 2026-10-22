@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
 
-/-!
-# Consumers of the restated LFR46 (lane CMS3-FLOW2, G2)
-
-* `exists_finite_normalFlowMap_tube_radius`: for the SAME `X, φ, e`, the zero section goes onto `S`,
-  and the fibre radius `u x = |e⁻¹ x|` is `d_S` on `{d_S ≤ ℓ}` and `ℓ − τ x` outside (the radius
-  identity LFR49 consumes).
-* `exists_finite_normalFlowMap_surface`: the same-witness chain in dimension three for a soul of
-  relative dimension two: LFR45 (`exists_finite_soul_strict_outward_tube_data`) → BASE-2 carrier
-  (`soulBase_surface_carrier`, with its inverse contract) → `Ê` (`exists_soulNormalBundle`) → LFR46
-  restated; `M` is `C^(r−2)`-diffeomorphic to the total space of the smoothed normal line bundle over
-  the smooth carrier, the zero section going onto the soul.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,9 +33,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ s, InnerProductSpace ℝ (V s)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
 
-/-- **The fibre radius of the actual normal-flow map.** For the SAME choice as LFR46: the zero
-section is `b` (onto `S`), `|e⁻¹ x| = d_S x` on `{d_S ≤ ℓ}`, and `|e⁻¹ x| = ℓ − τ x ≥ ℓ` outside,
-`τ` the hitting time of level `ℓ`. -/
 theorem exists_finite_normalFlowMap_tube_radius [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -104,10 +88,6 @@ theorem exists_finite_normalFlowMap_tube_radius [NeZero (Module.finrank ℝ E)]
 
 end Radius
 
-/-- **The same-witness chain in dimension three, surface soul.** LFR45 → BASE-2 carrier → `Ê` →
-LFR46 restated: when the soul has relative dimension two, `M` is `C^(r−2)`-diffeomorphic to the
-total space of the smoothed normal line bundle over W-SUB's smooth carrier `Ŝ`, the zero section
-going onto the soul and the fibre radius being `d_S` near it. -/
 theorem exists_finite_normalFlowMap_surface [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

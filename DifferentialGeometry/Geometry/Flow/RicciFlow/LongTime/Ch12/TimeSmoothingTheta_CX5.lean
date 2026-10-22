@@ -3,20 +3,12 @@ import Mathlib.Analysis.SpecificLimits.Basic
 
 set_option autoImplicit false
 
-/-! # HPS04: the fixed plateau function and dyadic windows
-
-Contract: `master207A.tex`, HPS04--05, lines 17441--17590, and CH12-R1
-section 5.2, at `032e54fd8`. Thresholds are combined by a maximum; permitted
-errors by a minimum. The interpolation has plateaus before 7/4 and after 15/8.
--/
-
 noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- The single interpolation used on every dyadic window. -/
 theorem exists_smoothingTheta_CX5 :
     ∃ (θ : ℝ → ℝ) (B : ℝ), 0 < B ∧ ContDiff ℝ ∞ θ ∧ Monotone θ ∧
       (∀ s, θ s ∈ Icc (0 : ℝ) 1) ∧
@@ -30,8 +22,6 @@ theorem exists_smoothingTheta_CX5 :
   convert hd s using 1
   ring
 
-/-- The times are exactly `2^j T`; no monotonicity of an unrelated slice sequence
-is used. -/
 def dyadicTime_CX5 (T : ℝ) (j : ℕ) : ℝ := 2 ^ j * T
 
 @[simp] theorem dyadicTime_zero_CX5 (T : ℝ) : dyadicTime_CX5 T 0 = T := by
@@ -58,8 +48,6 @@ theorem dyadicTime_tendsto_CX5 {T : ℝ} (hT : 0 < T) :
     Tendsto (dyadicTime_CX5 T) atTop atTop :=
   (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2)).atTop_mul_const hT
 
-/-- A selector for the half-open windows. The value before the first window is
-irrelevant to the late-time statements. -/
 def dyadicIndex_CX5 (T t : ℝ) : ℕ := by
   classical
   exact if h : ∃ j, t ∈ Ico (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))
@@ -109,7 +97,6 @@ theorem le_dyadicIndex_CX5 {T t : ℝ} (hT : 0 < T) (N : ℕ)
   have hn : dyadicIndex_CX5 T t + 1 ≤ N := by omega
   exact (not_lt_of_ge ((hm hn).trans ht)) hj.2
 
-/-- The dyadic selector tends to infinity with physical time. -/
 theorem dyadicIndex_tendsto_CX5 {T : ℝ} (hT : 0 < T) :
     Tendsto (dyadicIndex_CX5 T) atTop atTop := by
   apply tendsto_atTop.mpr
@@ -117,8 +104,6 @@ theorem dyadicIndex_tendsto_CX5 {T : ℝ} (hT : 0 < T) :
   filter_upwards [eventually_ge_atTop (dyadicTime_CX5 T N)] with t ht
   exact le_dyadicIndex_CX5 hT N ht
 
-/-- Turn the H1 isotopy bounds tending to zero into a uniform late-time speed
-margin. Taking `η j = 1/m(j)` gives HPS04's `4*B/m(j)` factor. -/
 theorem eventually_dyadic_speed_margin_CX5 {T : ℝ} (hT : 0 < T) (B : ℝ)
     (η : ℕ → ℝ) (hη : Tendsto η atTop (𝓝 0)) {ε : ℝ} (hε : 0 < ε) :
     ∃ S : ℝ, T < S ∧ ∀ t : ℝ, S ≤ t → 4 * B * η (dyadicIndex_CX5 T t) < ε := by
@@ -128,4 +113,4 @@ theorem eventually_dyadic_speed_margin_CX5 {T : ℝ} (hT : 0 < T) (B : ℝ)
   refine ⟨max S (T + 1), ?_, fun t ht => hS t ((le_max_left _ _).trans ht)⟩
   linarith [le_max_right S (T + 1)]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

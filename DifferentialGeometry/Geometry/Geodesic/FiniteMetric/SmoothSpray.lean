@@ -5,22 +5,6 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
 
-/-!
-# The ported finite-order flow of a smooth metric is the smooth geodesic flow
-
-For a smooth metric `g : SmoothRiemannianMetric I M` (that is, `ContMDiffRiemannianMetric I ∞`,
-and `((⊤ : ℕ∞) : ℕ∞ω) + 1 = ∞` holds by `rfl`, so every lemma of the finite-order flow applies with
-`r := ⊤`):
-
-* `geodesicSpray_eq_geodesicVectorField`: the finite-order spray `g.geodesicSpray` (chart
-  pull-back + `metricSpray`) is the smooth API's `geodesicVectorField g` (chart Christoffel symbols);
-* `mem_geodesicFlowDomain_iff_mem_maximalGeodesicInterval`: the flow domain at `⟨p, v⟩` is the
-  smooth API's `maximalGeodesicInterval g p v`;
-* `proj_geodesicFlow_eq_maximalGeodesic`: on it, the projection of the flow is `maximalGeodesic`.
-
-Lane CM-H (package CM, row 3), 2026-10-04.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +23,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- On the chart target, the chart Gram form of a smooth metric is the pull-back of the metric by
-the inverse chart. -/
 theorem chartGramBilin_extChartAt_symm_eq (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (α : M) {y : E} (hy : y ∈ (extChartAt I α).target) :
     DifferentialGeometry.Tensor.Coordinates.chartGramBilin g α ((extChartAt I α).symm y) =
@@ -67,8 +49,6 @@ local instance smoothSprayBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E �
 local instance smoothSprayBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   inferInstance
 
-/-- **Agreement of the sprays at `n = ∞`.** For a smooth metric the finite-order geodesic spray of
-the ported flow is the smooth API's geodesic vector field. -/
 theorem geodesicSpray_eq_geodesicVectorField
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (p : TangentBundle I M) :
     g.geodesicSpray p = geodesicVectorField g p := by
@@ -84,7 +64,7 @@ theorem geodesicSpray_eq_geodesicVectorField
     exact chartGramBilin_extChartAt_symm_eq g α hu
   have hint : y ∈ interior (extChartAt I α).target := mem_interior_iff_mem_nhds.mpr hnhds
   have hK :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_flat_eq_koszul
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_flat_eq_koszul
       g α hint v v
   rw [heq.fderiv_eq, chartGramBilin_extChartAt_symm_eq g α hy] at hK
   have hid (a : E) : (mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm y : E →L[ℝ] E) a = a := by
@@ -107,14 +87,11 @@ theorem geodesicSpray_eq_geodesicVectorField
   rw [metricSpray]
   exact Prod.ext rfl (congrArg Neg.neg hΓ)
 
-/-- Function form of `geodesicSpray_eq_geodesicVectorField`. -/
 theorem geodesicSpray_eq_geodesicVectorField_fun
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
     g.geodesicSpray = geodesicVectorField g :=
   funext (geodesicSpray_eq_geodesicVectorField g)
 
-/-- An open preconnected set of times containing `0` and `t` contains an open interval around
-both. -/
 theorem exists_Ioo_subset_of_isOpen_isPreconnected {J : Set ℝ} (hJ : IsOpen J)
     (hJc : IsPreconnected J) {t : ℝ} (h0 : (0 : ℝ) ∈ J) (ht : t ∈ J) :
     ∃ a b : ℝ, Ioo a b ⊆ J ∧ (0 : ℝ) ∈ Ioo a b ∧ t ∈ Ioo a b := by
@@ -141,8 +118,6 @@ theorem exists_Ioo_subset_of_isOpen_isPreconnected {J : Set ℝ} (hJ : IsOpen J)
 
 variable [T2Space M]
 
-/-- The orbit of the ported flow of a smooth metric is a smooth-API geodesic with the right
-initial data on the whole maximal interval of the flow. -/
 theorem isGeodesicOnWithInitial_geodesicFlow
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
     IsGeodesicOnWithInitial g (fun s => (g.geodesicFlow (⟨p, v⟩ : TangentBundle I M) s).proj)
@@ -152,7 +127,6 @@ theorem isGeodesicOnWithInitial_geodesicFlow
   rw [← geodesicSpray_eq_geodesicVectorField_fun g]
   exact g.isMIntegralCurveOn_geodesicFlow (r := ⊤) le_top _
 
-/-- The flow domain of the ported flow of a smooth metric is the smooth API's maximal interval. -/
 theorem mem_geodesicFlowDomain_iff_mem_maximalGeodesicInterval
     {g : DifferentialGeometry.SmoothRiemannianMetric I M} {p : M} {v : TangentSpace I p}
     {t : ℝ} :
@@ -170,8 +144,6 @@ theorem mem_geodesicFlowDomain_iff_mem_maximalGeodesicInterval
     rw [← geodesicSpray_eq_geodesicVectorField_fun g] at hf
     exact (hf.mono hsub).subset_maximalIntegralCurveInterval h0ab hf0 htab
 
-/-- Along its maximal interval, the projection of the ported flow of a smooth metric is the smooth
-API's maximal geodesic. -/
 theorem proj_geodesicFlow_eq_maximalGeodesic
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p)
     {t : ℝ} (ht : ((⟨p, v⟩ : TangentBundle I M), t) ∈ g.geodesicFlowDomain) :

@@ -11,14 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O50 GA: the isotopy part of the P2 step with the jets region decoupled from the endpoint
-region.  `isotopy_assembly_O40` needs `Ψ μ 0 (B) ⊆ D' ⊆ interior D` with `D` the endpoint region;
-with the hCX3ext support `C := D2 ⊋ D` (S102) this cannot cover `C`.  Here the jets of `W t` are
-extended from the closed set `D2` to every set (`W t = id` off `D2`), `ckErr_of_chartJets_S80` is
-called with `D := univ`, and points off `B ⊇ C` are handled by the identity germ (O40 G2), so the
-ckErr bound holds at EVERY point. -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -26,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- `CkCloseInAtlas_CX3` on a closed `D2` extends to any set when `Φ = id` off `D2`. -/
 theorem ckClose_of_eq_id_off_O50 (A : CkAtlas_S15 I M) {D2 : Set M} (hD2 : IsClosed D2)
     {k : ℕ} {δ : ℝ} (hδ : 0 < δ) {Φ : M → M} (hΦ : ∀ y, y ∉ D2 → Φ y = y)
     (h : CkCloseInAtlas_CX3 A D2 k δ Φ) (D : Set M) : CkCloseInAtlas_CX3 A D k δ Φ := by
@@ -50,8 +42,6 @@ theorem ckClose_of_eq_id_off_O50 (A : CkAtlas_S15 I M) {D2 : Set M} (hD2 : IsClo
 
 end Generic
 
-/-- **GA main.** Isotopy part of the P2 step (`E μ := Ψ μ 0`): smooth, bijective slices,
-`E 0 = id`, identity off `B`, ckErr `≤ ε` at every point for `μ ∈ [0,1]`, endpoint identity. -/
 theorem step_isotopy_O50 (H : FiniteVolumeHyperbolicModel.{u})
     (hchart : ∀ (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
       IsCompact D → D ⊆ A.cover → 0 < ε → ∃ δ : ℝ, 0 < δ ∧
@@ -116,4 +106,4 @@ theorem step_isotopy_O50 (H : FiniteVolumeHyperbolicModel.{u})
       (fun x hx => hsupp μ x hx) j p (fun h => hpB (hCB h))]
     exact hε.le
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

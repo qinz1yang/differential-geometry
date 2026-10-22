@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadia
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureScaleBinding
 
-/-!
-# LFR49: the joint zero packet for an ARBITRARY sequence (unconditional tier)
-
-Frozen blueprint master207A, LFR49 (A:29096), in the finite form that LPA02 consumes
-(state-F8-LPA2.md, "LPA02"): LFR14's hypotheses for ANY sequence of complete connected smooth
-Riemannian three-manifolds (`10 ≤ K`, volume, curvature derivatives, `sec ≥ -η_i` on `L_i`-balls
-with `η_i → 0`, `L_i → ∞`, the bounds holding eventually), and LC57's ranges `δ, ε, e, T` fixed
-FIRST. On one subsequence there are ONE scale `R ≥ T`, one complete nonnegative `C^{K-1}` model
-`(N, G, q)` (LFR14 / L-CONS), its cone `(C, o)` (LFR59 for the finite model,
-`exists_finite_cone_package_of_limit`) and, on one tail at the scale `R`:
-1. an actual pointed Kleiner–Lott `δ`-map to `(C, o)` (LC57 (1));
-2. an LC30 radial function with LC31's cutoff (LC57 (2));
-3. if the model is COMPACT: every open ball `B(p, ρ' R)`, `ρ' ∈ [1/5, 2]`, is diffeomorphic to `N`
-   (LFR48 + T2, `exists_scale_eventually_compact_model_type_of_finite_limit`).
-
-The source curvature input of LC57 is LFR49's step 1 (`exists_curvature_scale_of_signed_ball_lower_bounds`,
-after replacing `L_i` by `0` on the finitely many indices before the eventual bound).
-
-Not covered here: item 3 for a NONCOMPACT model. Its kernel is
-`exists_scale_eventually_open_ball_bundle_type_finite` (T4 + T5, model in carrier coordinates);
-the carrier comparison maps and the carrier form of LFR46.2's margin are open (state-LFR49.md).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +20,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Manifold
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -53,9 +30,6 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LFR49 step 1 along a subsequence, eventual form.** Eventual bounds `sec_{g_i} ≥ -η_i` on
-`B(p_i, L_i)` with `L_i → ∞`, `η_i → 0` give, along any strictly increasing `φ`, scales
-`H_k → ∞` with `sec ≥ -H_k⁻²` on the metric balls `B(p_{φ k}, H_k)` for EVERY `k`. -/
 theorem exists_curvature_scale_along_of_eventual {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
     [∀ i, ChartedSpace E3 (X i)] [∀ i, IsManifold I3 ∞ (X i)]
     (g : ∀ i, SmoothRiemannianMetric I3 (X i))
@@ -95,12 +69,6 @@ theorem exists_curvature_scale_along_of_eventual {X : ℕ → Type u} [∀ i, Me
   have h := hHsec (φ k) y hy'
   rwa [← inv_pow] at h
 
-/-- **LFR49 (row), unconditional tier: every branch's items (1)–(2), the compact branch's item (3).**
-For ANY sequence with LFR14's eventual hypotheses (`10 ≤ K`) and LC57's ranges fixed first, there
-are a subsequence `k`, ONE scale `R ≥ T`, one complete nonnegative `C^{K-1}` model `(N, G, q)` with
-pointed convergence, its cone `(C, o)`, and one tail on which, at the scale `R`: (1) a KL `δ`-map to
-`(C, o)`; (2) an LC30 radial function with LC31's cutoff; (3) if `N` is compact, every open ball
-`B(p_{k j}, ρ' R)`, `ρ' ∈ [1/5, 2]`, is diffeomorphic to `N`. -/
 theorem lfr49_finite_joint_zero_packet_compact_tier
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
@@ -171,17 +139,13 @@ theorem lfr49_finite_joint_zero_packet_compact_tier
             ∃ Ψ : PartialDiffeomorph I3 I3 (X (k j)) N ∞,
               Ψ.source = Metric.ball (p (k j)) (ρ' * R) ∧ Ψ.target = univ) := by
   have instNZ_LFR49 : NeZero (Module.finrank ℝ E3) := ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
-  -- LFR14 for the sequence (L-CONS, eventual bounds), with the curvature sign
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
       -, hsecG⟩ :=
     exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bounds 3 K
       (by norm_num) (by omega) hr hv A g hmetric p hvol hcurv hη hL hsec
-  -- LFR59 for the finite model
   obtain ⟨C, mC, o, ⟨Hc⟩, -, -, -, hcone⟩ :=
     exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
-  -- LFR49 step 1 along `φ`
   obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
-  -- LC57 (1)–(2)
   obtain ⟨R₁, hR₁, h12⟩ := exists_scale_eventually_cone_radial_witnesses
     (M := fun i => X (φ i)) (fun i => g (φ i)) (fun i => hmetric (φ i)) hGH Hc hcone Hb hHb
     hsecM hδ hδ1 hε hε1 he he1
@@ -191,7 +155,7 @@ theorem lfr49_finite_joint_zero_packet_compact_tier
           ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) N ∞,
             Ψ.source = Metric.ball (p (φ i)) (ρ' * R) ∧ Ψ.target = univ := by
     by_cases hc : CompactSpace N
-    · -- LC57 (3), compact branch: LFR48 + T2
+    ·
       obtain ⟨R₂, -, h3⟩ := exists_scale_eventually_compact_model_type_of_finite_limit
         (X := fun i => X (φ i)) (by omega : 1 ≤ K) (fun i => g (φ i)) (fun i => hmetric (φ i))
         (fun i => p (φ i)) G q j hpt hexh hconv hdist

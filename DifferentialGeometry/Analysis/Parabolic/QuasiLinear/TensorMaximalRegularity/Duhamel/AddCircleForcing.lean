@@ -347,7 +347,6 @@ end
 
 end AddCircle
 
-
 open MeasureTheory Filter Set
 open scoped ENNReal
 
@@ -601,7 +600,6 @@ private theorem parabolic_equation_of_tensorHsInclusion
 end AddCircle
 
 end
-
 
 noncomputable section
 

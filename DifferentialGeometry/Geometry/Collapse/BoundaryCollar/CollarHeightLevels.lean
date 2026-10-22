@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarBandProduct
 
-/-!
-# BCP01: the levels and level bands of the smoothed collar height (C1/C2)
-
-Let `η` be smooth on `W` with `|η − z| < 1/10` on the collar band `2 ≤ z ≤ 98` (row E8; `η` is
-arbitrary off the band). The tree's level-torus and band-product kernels
-(`CuspEmbedding.exists_diffeomorph_level_torus`, `CuspEmbedding.exists_band_diffeomorph_torus`)
-need the GLOBAL level set inside the collar, so `η` is first localised:
-
-* `CuspEmbedding.exists_localized_height`: a smooth `η̃` on `W` equal to `η` near every point of
-  `e(12/5 ≤ z ≤ 488/5)`, and every point where `3 ≤ η̃ ≤ 97` lies in `e(12/5 < z < 488/5)`, where
-  `η̃ = η`. (`η̃ = −1` on `e(z ≤ 2)`, `100` off `e(z < 98)`, and on `e(2 < z < 98)` the blend
-  `η + (1 − φ₊(η))(100 − η) + φ₋(η)(−1 − η)` with cutoffs of `η` itself; `η` is modified only
-  where `η < 23/10` or `η > 977/10`.)
-* `CuspEmbedding.hasDerivAt_vertical`: along a vertical `s ↦ e(x, s)`, `s > 0`, the derivative of
-  `η ∘ e` is `∂_z(η ∘ e)`.
-* `CuspEmbedding.bcp01_levels` (BCP01, levels and level bands; `W : CompactCarrier.{0}` as the
-  kernels): for the BCP01 height `η` of `CuspEmbedding.bcp01` (the SAME `η` as clauses (a), (b),
-  (c)), the localised `η̃` agrees with `η` on `e(12/5 ≤ z ≤ 488/5)`; every level `η̃ = t`,
-  `3 ≤ t ≤ 97` (= the level `η = t` inside the collar band) is a smooth torus, and every band
-  `η̃⁻¹[a, b]`, `3 ≤ a < b ≤ 97`, is smoothly `T² × [a, b]` preserving `η̃`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +17,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- The blend of the localised height on `e(2 < z < 98)`. -/
 def collarLevelBlend (η : W.Carrier → ℝ) (y : W.Carrier) : ℝ :=
   η y + (1 - innerCollarCutoff (977 / 10) (978 / 10) (η y)) * (100 - η y) +
     innerCollarCutoff (11 / 5) (23 / 10) (η y) * (-1 - η y)
@@ -68,7 +45,6 @@ theorem collarLevelBlend_of_high {η : W.Carrier → ℝ} {y : W.Carrier} (h : 9
     innerCollarCutoff_of_ge (by norm_num) (by linarith : 23 / 10 ≤ η y)]
   ring
 
-/-- Outside the middle range the blend stays outside `[3, 97]`. -/
 theorem collarLevelBlend_mem_iff {η : W.Carrier → ℝ} {y : W.Carrier} (h0 : 0 ≤ η y)
     (h100 : η y ≤ 100) (h3 : 3 ≤ collarLevelBlend η y) (h97 : collarLevelBlend η y ≤ 97) :
     collarLevelBlend η y = η y := by
@@ -83,7 +59,6 @@ theorem collarLevelBlend_mem_iff {η : W.Carrier → ℝ} {y : W.Carrier} (h0 : 
     nlinarith
   exact collarLevelBlend_of_mid hl hh
 
-/-- **The localised collar height.** -/
 theorem CuspEmbedding.exists_localized_height (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     (hηz : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
@@ -125,7 +100,6 @@ theorem CuspEmbedding.exists_localized_height (e : CuspEmbedding W g K δ X) {η
     intro p h1 h2
     have h := abs_lt.mp (hηz p (hdom (by norm_num [cuspDepth]) h2.le) h1.le h2.le)
     constructor <;> linarith [h.1, h.2]
-  -- local forms of `η'`
   have hloc_low : ∀ y ∈ L, η' =ᶠ[𝓝 y] fun _ => (-1 : ℝ) := by
     rintro y ⟨p, hp, rfl⟩
     have hN : IsOpen (e.toFun '' {p : CuspHalfSpace | p.2.val 0 < 41 / 20}) := by
@@ -198,8 +172,6 @@ theorem CuspEmbedding.exists_localized_height (e : CuspEmbedding W g K δ X) {η
     rw [heq] at h3 h97
     exact ⟨p, hpd, by linarith [hb.1], by linarith [hb.2], rfl, heq⟩
 
-
-/-- The derivative of the half-line lift at a positive point. -/
 private theorem collarLevels_hasMFDerivAt_lift {t : ℝ} (ht : 0 < t) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) := by
@@ -233,9 +205,8 @@ private theorem collarLevels_hasMFDerivAt_lift {t : ℝ} (ht : 0 < t) :
     simp [T]
   exact hd.hasMFDerivAt.congr_mfderiv (h3.trans h5)
 
-/-- Along a vertical `s ↦ e(x, s)`, `0 < s < 100`, the derivative of `f ∘ e` is `∂_z(f ∘ e)`. -/
 theorem CuspEmbedding.hasDerivAt_vertical (e : CuspEmbedding W g K δ X) {f : W.Carrier → ℝ}
-    {x : Torus} {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
+    {x : Topology.Torus} {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
     (hf : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f (e.toFun (x, halfSpaceOneLift s))) :
     HasDerivAt (fun s : ℝ => f (e.toFun (x, halfSpaceOneLift s)))
       (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (f ∘ e.toFun) (x, halfSpaceOneLift s)
@@ -263,11 +234,6 @@ theorem CuspEmbedding.hasDerivAt_vertical (e : CuspEmbedding W g K δ X) {f : W.
   rw [one_smul]
   rfl
 
-/-- **BCP01, levels and level bands (C1/C2)**, for any smooth `η` with `|η − z| < 1/10` and
-`∂_z(η ∘ e) > 0` on the band `2 ≤ z ≤ 98` (both are BCP01 clauses): the localised `η'` of
-`exists_localized_height` agrees with `η` near `e(12/5 ≤ z ≤ 488/5)`, its points with values in
-`[3, 97]` lie there, every level `η' = t`, `3 ≤ t ≤ 97`, is a smooth torus, and every band
-`η'⁻¹[a, b]`, `3 ≤ a < b ≤ 97`, is smoothly `T² × [a, b]` preserving `η'`. -/
 theorem CuspEmbedding.levels_of_height {W : CompactCarrier.{0}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
@@ -289,7 +255,7 @@ theorem CuspEmbedding.levels_of_height {W : CompactCarrier.{0}}
           ContMDiff 𝓘(ℝ, Topology.Morse.MorseModel 2) W.model ∞
             (Subtype.val : {y : W.Carrier // η' y = t} → W.Carrier) ∧
           Nonempty ({y : W.Carrier // η' y = t} ≃ₘ⟮𝓘(ℝ, Topology.Morse.MorseModel 2),
-            torusModel⟯ Torus)) ∧
+            torusModel⟯ Topology.Torus)) ∧
       ∀ (a b : ℝ) (hab : a < b), 3 ≤ a → b ≤ 97 →
         haveI : Fact (a < b) := ⟨hab⟩
         ∃ cs : ChartedSpace (Topology.Morse.MorseHalfSpace 2) ↥(η' ⁻¹' Icc a b),
@@ -298,18 +264,18 @@ theorem CuspEmbedding.levels_of_height {W : CompactCarrier.{0}}
           ContMDiff (Topology.Morse.morseModelWithCornersHalfSpace 2) W.model ∞
             (fun y : ↥(η' ⁻¹' Icc a b) => (y : W.Carrier)) ∧
           ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1))
-              (Topology.Morse.morseModelWithCornersHalfSpace 2) (Torus × Icc a b)
+              (Topology.Morse.morseModelWithCornersHalfSpace 2) (Topology.Torus × Icc a b)
               ↥(η' ⁻¹' Icc a b) ∞,
             ∀ p, η' (D p : W.Carrier) = (p.2 : ℝ) := by
   obtain ⟨η', hη', heq, hin⟩ := e.exists_localized_height hη hηz
   have hlift : ∀ s : ℝ, 0 ≤ s → (halfSpaceOneLift s).1 0 = s := fun s hs => by
     rw [halfSpaceOneLift_val_zero, max_eq_left hs]
-  have hdomv : ∀ (x : Torus) {s : ℝ}, 0 ≤ s → s < cuspDepth →
+  have hdomv : ∀ (x : Topology.Torus) {s : ℝ}, 0 ≤ s → s < cuspDepth →
       ((x, halfSpaceOneLift s) : CuspHalfSpace) ∈ cuspDomain := fun x s hs hs' => by
     change (halfSpaceOneLift s).1 0 < cuspDepth
     rw [hlift s hs]
     exact hs'
-  have hcontv : ∀ (x : Torus) {s : ℝ}, 0 < s → s < cuspDepth →
+  have hcontv : ∀ (x : Topology.Torus) {s : ℝ}, 0 < s → s < cuspDepth →
       ContinuousAt (fun s : ℝ => e.toFun (x, halfSpaceOneLift s)) s := by
     intro x s hs hs'
     have h1 : ContinuousAt (fun s : ℝ => ((x, halfSpaceOneLift s) : CuspHalfSpace)) s :=
@@ -318,8 +284,7 @@ theorem CuspEmbedding.levels_of_height {W : CompactCarrier.{0}}
     exact ContinuousAt.comp (g := e.toFun)
       (f := fun s : ℝ => ((x, halfSpaceOneLift s) : CuspHalfSpace))
       (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds (hdomv x hs.le hs'))).continuousAt h1
-  -- the vertical derivative of `η'` on `(12/5, 488/5)`
-  have hvert' : ∀ x : Torus, ∀ s ∈ Ioo (12 / 5 : ℝ) (488 / 5),
+  have hvert' : ∀ x : Topology.Torus, ∀ s ∈ Ioo (12 / 5 : ℝ) (488 / 5),
       0 < deriv (fun s : ℝ => η' (e.toFun (x, halfSpaceOneLift s))) s := by
     intro x s hs
     have hs0 : 0 < s := lt_trans (by norm_num) hs.1
@@ -332,8 +297,7 @@ theorem CuspEmbedding.levels_of_height {W : CompactCarrier.{0}}
       (hcontv x hs0 hs1).eventually hloc
     rw [hev.deriv_eq, (e.hasDerivAt_vertical hs0 hs1 ((hη _).mdifferentiableAt (by simp))).deriv]
     exact hvert _ (hdomv x hs0.le hs1) (by rw [hz]; linarith [hs.1]) (by rw [hz]; linarith [hs.2])
-  -- every vertical crosses every level in `[3, 97]`
-  have hcross : ∀ c : ℝ, 3 ≤ c → c ≤ 97 → ∀ x : Torus,
+  have hcross : ∀ c : ℝ, 3 ≤ c → c ≤ 97 → ∀ x : Topology.Torus,
       ∃ s ∈ Ioo (12 / 5 : ℝ) (488 / 5), η' (e.toFun (x, halfSpaceOneLift s)) = c := by
     intro c hc3 hc97 x
     set f : ℝ → ℝ := fun s => η' (e.toFun (x, halfSpaceOneLift s)) with hf
@@ -364,9 +328,8 @@ theorem CuspEmbedding.levels_of_height {W : CompactCarrier.{0}}
       exact hflo.ne hfs
     · rintro rfl
       exact hfhi.ne' hfs
-  -- points with values in `[3, 97]` lie on the verticals over `(12/5, 488/5)`
   have hband : ∀ y, 3 ≤ η' y → η' y ≤ 97 →
-      ∃ x : Torus, ∃ s ∈ Ioo (12 / 5 : ℝ) (488 / 5), e.toFun (x, halfSpaceOneLift s) = y := by
+      ∃ x : Topology.Torus, ∃ s ∈ Ioo (12 / 5 : ℝ) (488 / 5), e.toFun (x, halfSpaceOneLift s) = y := by
     intro y h3 h97
     obtain ⟨p, -, h1, h2, rfl, -⟩ := hin y h3 h97
     refine ⟨p.1, p.2.val 0, ⟨h1, h2⟩, ?_⟩

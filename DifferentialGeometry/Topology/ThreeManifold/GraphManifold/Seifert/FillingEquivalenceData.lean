@@ -1,20 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 
-/-!
-# Positive Seifert data as actual primitive filling data
-
-Changing the host port count along the balance equality preserves all actual collars and piece
-maps. The resulting primitive filling presentation retains the original actual presentation.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W}
     {i : Fin T.components.count} {k l : ℕ}
@@ -57,4 +50,4 @@ def SeifertBlock.toPrimitiveFilling {d : SeifertData} (B : SeifertBlock W d) :
   slope m := PrimitiveSlope.mk (d.fillingSlope m) (d.isPrimitive_fillingSlope m)
   slope_eq := B.slope
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

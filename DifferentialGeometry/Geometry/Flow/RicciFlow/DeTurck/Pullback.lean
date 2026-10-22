@@ -7,20 +7,20 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.V
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
 import Mathlib.Analysis.Calculus.Deriv.Basic
+
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 open Bundle Set
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.RicciFlow.Pullback
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -204,5 +204,4 @@ theorem hamiltonDeTurck_pullback_ricciFlow_family
     g_bg g_DT T hDT_deriv Φ_fam hv_raw h_total_eval t ht x v w
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

@@ -355,7 +355,6 @@ private theorem fderiv_spatial_slice_apply
   have hfderiv := h.fderiv
   exact congrArg (fun L : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ => L v) hfderiv
 
-
 theorem IsWeakEvolutionSolution.integral_spacetime_test_interior
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -439,7 +438,6 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_interior
   have hloc := integral_eq_integral_restrict_prod_of_support_subset
     (μ := timeMeasure T) (ν := volume) hΩ₀ hΩ₀Ω hf
   exact hloc.symm.trans hw
-
 
 private theorem weak_form_integrand_eq
     {ι κ : Type*} [Fintype ι] [Fintype κ]

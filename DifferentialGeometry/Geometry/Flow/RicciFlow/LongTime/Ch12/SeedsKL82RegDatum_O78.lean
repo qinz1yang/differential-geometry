@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82RegTraced_O78
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimDatum_O36
 
-/-!
-# CH12-O78, G3b: regional blow-up datum
-
-`kl82_blowup_datum_R_O78` = `kl82_blowup_datum_O36` with the Reg-input: `Rmax := max K 1` from
-(Reg-fin K) (instead of the `K`-traces), the selected-time volume from
-`kl82_selected_volume_R_O78`, the blow-up traces from `kl82_blowup_traced_R_O78`.  The proof body
-follows O36 line by line apart from these inputs.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,10 +8,10 @@ noncomputable section
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -62,8 +53,6 @@ private theorem kl82_datum_scaled_radius_R_O78 (N r0 Q D : ℝ)
       (by norm_num) : (0 : ℝ) ≤ r0 / 32 * Real.sqrt Q * 32)] at h2
   linarith only [h2]
 
-/-- **G3a-3.** Regional blow-up datum of one claim-(C) counterexample with constants `N`
-(`kl82_blowup_datum_O36` with the Reg-input; `Rmax := max K 1` from (Reg-fin K)). -/
 theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
       ∀ (w : ℝ) (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
@@ -118,7 +107,6 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
   refine ⟨τw, hτw, hτw1, ?_⟩
   intro w H top x0 r0 τ K a hat X hw hr0 hτ hττ ha hEvt hRfin hsec hvol hbad
   have hκ : 0 < (r0 ^ 2)⁻¹ := by positivity
-  -- scalar bound from (Reg-fin K)
   set Rmax : ℝ := max K 1 with hRmax
   have hRmax0 : 0 < Rmax := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hRle : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
@@ -127,7 +115,6 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
         metricScalarAt (H.stageMetric (H.activeStage v) v) z ≤ Rmax := by
     intro v hav hvt z hz
     exact (hRfin v hav hvt z hz).trans (le_max_left _ _)
-  -- window device
   let good : ℝ → Prop := fun s => ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
     s < (v : ℝ) → ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
         (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
@@ -141,10 +128,8 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
     (fun hg => by
       obtain ⟨v, hav, hvt, hav', q, hq, hlt⟩ := hbad
       exact absurd (hg v hav hvt hav' q hq) (not_le.mpr hlt))
-  -- the seed
   simp only [good, not_forall, not_le, exists_prop] at hbad'
   obtain ⟨v0, hav0, hvt0, hv0, q0, hq0, hlt0⟩ := hbad'
-  -- selection on `Σ v, carrier`
   let P := Σ v : Icc (0 : ℝ) H.horizon, (H.stageAt v).Carrier
   let ed : P → ℝ≥0∞ := fun p => if h : a ≤ p.1 ∧ p.1 ≤ top then
     riemannianEDistOf (H.stageMetric (H.activeStage p.1) p.1)
@@ -204,7 +189,6 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
     have hr2 : 0 < r0 ^ 2 := by positivity
     rw [inv_le_iff_one_le_mul₀ hr2, mul_comm]
     simpa only [mul_comm] using (hN.trans hNQ)
-  -- time gap `t_* − a' > N/Q`
   have hgap : N / Q < (x.1 : ℝ) - a' := by
     change N * (r0 ^ 2)⁻¹ + N / ((x.1 : ℝ) - a') < Q at hs1
     have h1 : N / ((x.1 : ℝ) - a') < Q := by
@@ -244,7 +228,6 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
     have has : a ≤ as := hasa
     have hast : as ≤ x.1 := by
       change (x.1 : ℝ) - T / Q ≤ x.1; linarith only [div_pos hT hQ]
-    -- margin from the selection
     have hℓ : 0 < 7 * r0 / 16 - ds := sub_pos.mpr hds7
     have hmarg : ds + (Aa + 16 * T + 1) / Real.sqrt Q < ds + (7 * r0 / 16 - ds) / 4 :=
       kl82_datum_margin_R_O78 N r0 Q ds Aa T hr0 hQ hAa hT hds7 hNA hs2
@@ -296,4 +279,4 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
     rw [hc]
     exact hvolx z hz ρ hρ hρr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

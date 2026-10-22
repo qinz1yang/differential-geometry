@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestr
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -74,7 +74,6 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete
       · exact (hzero ⟨t, ht, x, hz⟩).elim
       · exact (hone ⟨t, ht, x, ho⟩).elim
       · exact hthree
-
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete_existence_and_uniqueness
     [SimplyConnectedSpace M]
@@ -238,4 +237,4 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_compact
 
 end Compact
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

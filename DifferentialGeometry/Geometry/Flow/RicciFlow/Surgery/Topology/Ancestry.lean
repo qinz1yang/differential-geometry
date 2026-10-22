@@ -3,14 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncestryCor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FreeLoopClass
 
-
-
 noncomputable section
 
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -105,7 +103,6 @@ namespace AncestorRestrictionData
 
 variable {short long : ObservedHistory.{u}} (R : AncestorRestrictionData short long)
 
-
 def componentToLong (j : Fin (short.eventCount + 1)) :
     ConnectedComponents (short.stage j).Carrier →
       ConnectedComponents (long.stage (Fin.castLE (Nat.add_le_add_right R.count_le 1) j)).Carrier :=
@@ -142,4 +139,4 @@ theorem rfs_finite_ancestry_restrict
 
 end AncestorRestrictionData
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtractio
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Metric Real Filter
 open scoped Topology
@@ -51,4 +51,4 @@ theorem exists_pointed_cone_limit_of_nonnegative_geometry
     hconv.nonempty_radialConeData (fun i => H (φ i)),
     hdimY, hcompY, hsegments, hside, hnets⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
 import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
 import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -10,9 +11,7 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -146,6 +145,5 @@ theorem chartDeTurckOpMatrix_contMDiffOn (g g' : SmoothRiemannianMetric I M)
     (I := I) g g' i j x)
   exact ((contMDiffOn_const (c := (-2 : ℝ))).mul hRic).add hLie
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

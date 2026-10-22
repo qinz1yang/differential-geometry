@@ -47,7 +47,6 @@ private theorem exists_common_positive_radius
     exact half_lt_self hr
   exact (hsub hmem i).le
 
-
 private theorem exists_open_simple_zero_graph_neighborhood
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) {t₀ : ℝ} (hp : (0, t₀) ∈ Ω)
     {W : ℝ × ℝ → ℝ} (hW : ContDiffOn ℝ ∞ W Ω)
@@ -84,8 +83,6 @@ private theorem exists_open_simple_zero_graph_neighborhood
     p.2 = ψ p.1 := (((hUs hp'.1).2).mp hp'.2).symm
     _ = ψ q.1 := congrArg ψ heq
     _ = q.2 := ((hUs hq'.1).2).mp hq'.2
-
-
 
 private theorem exists_smooth_local_polar_root
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) {t₀ : ℝ} (hp : (0, t₀) ∈ Ω)
@@ -158,7 +155,6 @@ private theorem exists_smooth_local_polar_root
     · simp only [E, Complex.ofRealCLM_apply, Complex.ofReal_zero,
         Complex.ofReal_one, one_mul, zero_mul, add_zero, hbase.2.symm]
 
-
 private theorem exists_finite_smooth_polar_arcs
     {ε : ℝ} (hε : 0 < ε) {W : ℝ × ℝ → ℝ}
     (hWd : ContDiffOn ℝ ∞ W {p : ℝ × ℝ | |p.1| < ε})
@@ -214,10 +210,6 @@ private theorem exists_finite_smooth_polar_arcs
     refine ⟨s, ?_⟩
     rw [hΓeq s r, ← heq]
 
-/-- For the same smooth real scalar, the exact gradient-factor jets identify the
-smooth polar leading term and yield a complete finite cover by smooth radial
-nodal arcs. This uses genuine smooth scalar data; no smoothness of the gauge or
-its nonvanishing continuous gradient factor is assumed. -/
 theorem exists_finite_smooth_nodal_arcs_of_analytic_inverse_gauge
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
     {v : ℂ → ℝ} (hv : ContDiffOn ℝ ∞ v Ω)

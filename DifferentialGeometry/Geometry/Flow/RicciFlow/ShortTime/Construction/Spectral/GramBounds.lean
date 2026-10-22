@@ -1,12 +1,13 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped ContDiff Manifold Topology BigOperators
 open DifferentialGeometry.CheegerGromovCompactness
@@ -153,4 +154,4 @@ theorem fineGram3_bnd
   exact (hbound q' z k y hy i j).trans
     (Finset.single_le_sum (fun m _ => hCq m) (Finset.mem_univ q'))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

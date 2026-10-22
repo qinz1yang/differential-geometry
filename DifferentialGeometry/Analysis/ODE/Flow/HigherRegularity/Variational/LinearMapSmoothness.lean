@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.ZerothOrderExistence
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real
@@ -116,7 +115,6 @@ theorem exists_isVariationalFlowProjection_of_C
       exact hY
 
 end ParameterizedCkWitness
-
 
 end Flow
 end ODE

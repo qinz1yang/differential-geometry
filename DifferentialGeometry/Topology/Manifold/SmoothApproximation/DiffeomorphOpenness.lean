@@ -4,24 +4,6 @@ import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Homeomorph.Lemmas
 
-/-!
-# Openness of diffeomorphisms of compact manifolds (W2)
-
-`eventually_exists_diffeomorph_of_chart_tendsto`: let `h : A ≃ₘ^n⟮I, J⟯ B` be a `C^n`
-diffeomorphism (`1 ≤ n`) between manifolds with boundaryless models, `A` compact Hausdorff. If
-`C^r` maps `hs j : A → B` (`1 ≤ r`) converge to `h` chart-wise in `C^m` (`1 ≤ m`) in the sense of
-W1 (`exists_smooth_seq_chart_tendsto`), then eventually every `hs j` is a `C^r`
-diffeomorphism. The hypothesis is literally W1's conclusion.
-
-Proof: the local step (`exists_isOpen_eventually_injOn_isInvertible_mfderiv`) gives finitely
-many open sets `N a` covering `A` on which eventually every `hs j` is injective with invertible
-`mfderiv`; on the compact set `Z = A × A ∖ ⋃ N a × N a` the values of `h` are separated, hence
-(LU + `T2`) eventually those of `hs j`; so eventually `hs j` is an injective local
-diffeomorphism. Its range is open and compact, hence clopen; every connected component of `B`
-(finitely many, all open) meets the range by LU, so the range is `B`. No connectedness, no
-dimension count, no degree.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -57,10 +39,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {B : Type*} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
 omit [FiniteDimensional ℝ E'] in
-/-- **W2 (openness of diffeomorphisms).** If `C^r` maps `hs j` (`1 ≤ r`) converge chart-wise in
-`C^m` (`1 ≤ m`) to a `C^n` diffeomorphism `h` (`1 ≤ n`) of compact boundaryless manifolds, then
-eventually every `hs j` is a `C^r` diffeomorphism. The convergence hypothesis is exactly the
-conclusion of W1 (`exists_smooth_seq_chart_tendsto`). -/
 theorem eventually_exists_diffeomorph_of_chart_tendsto
     {n : ℕ∞ω} (hn : 1 ≤ n) (h : A ≃ₘ^n⟮I, J⟯ B) {r : ℕ∞} (hr : 1 ≤ r) {m : ℕ} (hm : 1 ≤ m)
     {hs : ℕ → A → B} (hsm : ∀ j, ContMDiff I J r (hs j))
@@ -79,7 +57,6 @@ theorem eventually_exists_diffeomorph_of_chart_tendsto
   have : CompactSpace B := h.toHomeomorph.compactSpace
   have : LocallyConnectedSpace H' := J.toHomeomorph.locallyConnectedSpace
   have : LocallyConnectedSpace B := ChartedSpace.locallyConnectedSpace H' B
-  -- local pieces
   choose N hNo haN hNev using fun a =>
     exists_isOpen_eventually_injOn_isInvertible_mfderiv hm hh1 hsm1 hconv (hinv a)
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover N hNo
@@ -87,7 +64,6 @@ theorem eventually_exists_diffeomorph_of_chart_tendsto
   have hpieces : ∀ᶠ j in atTop, ∀ a ∈ t,
       InjOn (hs j) (N a) ∧ ∀ x ∈ N a, (mfderiv I J (hs j) x).IsInvertible :=
     (eventually_all_finset t).2 fun a _ => hNev a
-  -- separation off the pieces
   set Z : Set (A × A) := univ \ ⋃ a ∈ t, N a ×ˢ N a with hZdef
   have hZ : IsCompact Z :=
     isCompact_univ.diff (isOpen_biUnion fun a _ => (hNo a).prod (hNo a))
@@ -104,7 +80,6 @@ theorem eventually_exists_diffeomorph_of_chart_tendsto
     refine ⟨N₁ ×ˢ N₂, prod_mem_nhds hN₁ hN₂, ?_⟩
     filter_upwards [hev₁, hev₂] with j hj₁ hj₂ z hz'
     exact hdisj.ne_of_mem (hj₁ hz'.1) (hj₂ hz'.2)
-  -- every connected component of `B` is eventually met
   obtain ⟨t', ht'⟩ := isCompact_univ.elim_finite_subcover (fun b : B => connectedComponent b)
     (fun _ => isOpen_connectedComponent) (fun b _ => mem_iUnion.2 ⟨b, mem_connectedComponent⟩)
   have hcomp : ∀ᶠ j in atTop, ∀ b ∈ t', hs j (h.symm b) ∈ connectedComponent b := by

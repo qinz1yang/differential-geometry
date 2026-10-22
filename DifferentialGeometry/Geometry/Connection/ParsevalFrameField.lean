@@ -1,15 +1,13 @@
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-
 
 namespace DifferentialGeometry
 namespace Geometry

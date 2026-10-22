@@ -27,7 +27,6 @@ theorem eq_iUnion_replacement_of_local_eq {X ι : Type*}
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hp
       exact (hlocal i p (hKU i hi.1)).mpr hi.2
 
-
 theorem isCompact_finite_disjoint_replacement
     {X ι : Type*} [TopologicalSpace X] [Finite ι]
     {D : Set X} {U N K A : ι → Set X} (hD : IsCompact D)

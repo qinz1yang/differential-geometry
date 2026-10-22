@@ -6,11 +6,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem initial_comparison {D : RealTimeInterval}
@@ -61,11 +61,11 @@ theorem standard_metric_bounds_on_shorter_windows
         (∀ t ∈ Icc 0 θ, ∀ x : E3,
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) →
         (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn univ
-          DifferentialGeometry.PDE.RicciFlow.StandardCap.metric (S.metric t) Λ) ∧
+          DifferentialGeometry.RicciFlow.StandardCap.metric (S.metric t) Λ) ∧
         (∀ N : ℕ, ∀ t ∈ Icc 0 θ, ∀ x : E3,
-          metricCovDerivNorm N (S.metric t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C N) ∧
+          metricCovDerivNorm N (S.metric t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
         ∀ N : ℕ, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x : E3,
-          metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤
+          metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤
             L N * |s - t| := by
   obtain ⟨A, _, hA⟩ := standard_initial_curvature_derivative_bounds
   let V := fun N => completeCurvatureEndpointBound (Module.finrank ℝ E3) N T K A
@@ -112,7 +112,7 @@ theorem standard_metric_bounds_on_shorter_windows
   have hm := hmetric (lifetimeInterval S.lifetime S.lifetime_pos) θ hθ hθα hreg
     S.toSolutionOn S.isSolutionOn hgram he hShi
   have hecap : ∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn univ
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.metric (S.metric t) Λ := by
+      DifferentialGeometry.RicciFlow.StandardCap.metric (S.metric t) Λ := by
     simpa only [PartialStandardSolution.toSolutionOn_metric, S.initial] using he
   refine ⟨hecap, ?_⟩
   simpa only [PartialStandardSolution.toSolutionOn_metric, S.initial] using hm
@@ -123,11 +123,11 @@ theorem standard_uniform_fixed_cap_metric_bounds :
       ∀ S : PartialStandardSolution, ∀ θ : ℝ, 0 ≤ θ → θ ≤ α →
         ENNReal.ofReal θ < S.lifetime →
         (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn univ
-          DifferentialGeometry.PDE.RicciFlow.StandardCap.metric (S.metric t) Λ) ∧
+          DifferentialGeometry.RicciFlow.StandardCap.metric (S.metric t) Λ) ∧
         (∀ N : ℕ, ∀ t ∈ Icc 0 θ, ∀ x : E3,
-          metricCovDerivNorm N (S.metric t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C N) ∧
+          metricCovDerivNorm N (S.metric t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
         ∀ N : ℕ, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x : E3,
-          metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤
+          metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤
             L N * |s - t| := by
   obtain ⟨α, hα, K, hK, hcurv⟩ := standard_uniform_initial_curvature_control
   obtain ⟨Λ, hΛ, C, L, hC, hL, hb⟩ :=
@@ -143,11 +143,11 @@ theorem standard_metric_bounds_before_endpoint
         (∀ t ∈ Ico 0 T, ∀ x : E3,
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) →
         (∀ t ∈ Ico 0 T, MetricUniformEquivalentOn univ
-          DifferentialGeometry.PDE.RicciFlow.StandardCap.metric (S.metric t) Λ) ∧
+          DifferentialGeometry.RicciFlow.StandardCap.metric (S.metric t) Λ) ∧
         (∀ N : ℕ, ∀ t ∈ Ico 0 T, ∀ x : E3,
-          metricCovDerivNorm N (S.metric t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C N) ∧
+          metricCovDerivNorm N (S.metric t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
         ∀ N : ℕ, ∀ s ∈ Ico 0 T, ∀ t ∈ Ico 0 T, ∀ x : E3,
-          metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤
+          metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤
             L N * |s - t| := by
   obtain ⟨Λ, hΛ, C, L, hC, hL, hb⟩ := standard_metric_bounds_on_shorter_windows T K hT hK
   refine ⟨Λ, hΛ, C, L, hC, hL, ?_⟩
@@ -160,4 +160,4 @@ theorem standard_metric_bounds_before_endpoint
   intro N s hs t ht x
   exact (hw (max s t) ⟨hs.1.trans (le_max_left _ _), max_lt hs.2 ht.2⟩).2.2 N
     s ⟨hs.1, le_max_left _ _⟩ t ⟨ht.1, le_max_right _ _⟩ x
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

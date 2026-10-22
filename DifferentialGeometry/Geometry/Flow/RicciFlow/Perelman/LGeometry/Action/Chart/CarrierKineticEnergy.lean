@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology Interval
@@ -110,5 +110,4 @@ theorem intervalIntegrable_lKinetic_of_chartH1_of_carrier
     (a := 0) (b := L) (c := a)).mp hshift
   simpa only [zero_add, L, sub_add_cancel] using horig
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

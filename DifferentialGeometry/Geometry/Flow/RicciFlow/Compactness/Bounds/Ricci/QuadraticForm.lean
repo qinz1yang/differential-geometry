@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-
 import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -27,7 +27,7 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M]
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricci_quadratic_form_on_unit_vector_le_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     {t : Real} (x : M) (u : TangentSpace I x)
     (hu : (S.base.metric t).inner x u u = 1) :
     |S.ricciAt t x (vec2 (I := I) u u)|
@@ -51,8 +51,8 @@ theorem ricci_quadratic_form_on_unit_vector_le_of_solution
     have h :=
       ricci_diag_eq_sum_rm04_diag_of_orthonormal (I := I) (S.base.metric t) basis
         (S.ricci t) (S.base.rm13 t) (S.base.rm04 t)
-        (DifferentialGeometry.PDE.RicciFlow.ricciTraceOfSolution (I := I) S t)
-        (DifferentialGeometry.PDE.RicciFlow.solution_rm04LowersRm13At (I := I) S t x) hON i j
+        (DifferentialGeometry.RicciFlow.ricciTraceOfSolution (I := I) S t)
+        (DifferentialGeometry.RicciFlow.solution_rm04LowersRm13At (I := I) S t x) hON i j
     rw [hbridge i j] at h
     exact h
   exact ricci_unitQuad_le_of_trace (I := I) (S.base.metric t) basis hON hinv
@@ -61,7 +61,7 @@ theorem ricci_quadratic_form_on_unit_vector_le_of_solution
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem twoTensorQuadBound_of_solutions
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (K : Set M) (β ψ C : Real)
     (hcurv : forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ -> forall x : M, x ∈ K ->
       normSq0S (I := I) ((S i).base.metric t) x 4 ((S i).base.rm04 t x) <= C) :

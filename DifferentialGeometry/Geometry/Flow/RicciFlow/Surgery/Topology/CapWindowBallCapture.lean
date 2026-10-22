@@ -9,7 +9,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem ball_subset_image_capWindow_of_scaled_lower {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -77,4 +77,4 @@ theorem ObservedHistory.ball_subset_image_backwardSurvivor_capWindow (H : Observ
     (H.injective_backwardSurvivorIncomingDomain_val_val first last hle G hinj) z₀ hr hlam hLc
     hroom hlower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

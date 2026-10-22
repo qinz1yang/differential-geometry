@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetCont
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TwoMapGermClosure
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaConsumerAREA
 
-/-!
-# O-MY-R5：R5-B(i) 的单值 partner 函数 `sheetPartner_R5`
-
-`sheetPartner_R5 u q z`：若 `z` 处存在 `W ∈ D°` 使 `U z = V W` 且 image germ 相等，则取之（R3b 下唯一，
-`sheetPartner_eq_R5`），否则取 0。在"内部 partner 集"
-`Ω_in := {z ∈ D° | U 在 z 处 rank 2 ∧ ∃ W, ‖W‖ < r ∧ U z = V W ∧ germ 相等}` 上：
-* `isOpen_sheetInside_R5`：`Ω_in` 开（局部因子 + germ 传播）；
-* `sheetInside_props_R5`：`φ := sheetPartner_R5 u q` 在 `Ω_in` 上 `C^∞`、`ConformalAt`、`‖φ‖ < r`、
-  `U = V ∘ φ`、
-  `dφ` 单射；`sheetPartner_localBiLip_R5`：局部 bi-Lipschitz；
-* `exists_partner_of_mem_closure_R5`：`U` 的正则点若在 `Ω_in` 的闭包中，则有 partner `W ∈ closedBall 0 r`
-  （`IsMorreyDisk.image_germs_eq_of_regular_interior_limit` 的闭性 + 紧性；`r < 1` ⇒ 不逃逸到 `∂D`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,14 +15,12 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- R5-B(i) 的单值 partner 函数。 -/
 def sheetPartner_R5 (u q : C(closedDisk, M)) (z : ℂ) : ℂ := by
   classical
   exact if h : ∃ W : ℂ, W ∈ ball (0 : ℂ) 1 ∧ diskExtension u z = diskExtension q W ∧
       Filter.map (diskExtension u) (𝓝 z) = Filter.map (diskExtension q) (𝓝 W) then h.choose
     else 0
 
-/-- partner 唯一 ⇒ `sheetPartner_R5` 取到它。 -/
 theorem sheetPartner_eq_R5 {u q : C(closedDisk, M)}
     (hcoin : coincidentGermPairs (q : closedDisk → M) = ∅) {z W : ℂ}
     (hW : W ∈ ball (0 : ℂ) 1) (hval : diskExtension u z = diskExtension q W)
@@ -52,7 +36,6 @@ theorem sheetPartner_eq_R5 {u q : C(closedDisk, M)}
   exact eq_of_map_nhds_eq_of_coincidentGermPairs_R5 hcoin h1 hW (h2.symm.trans hval)
     (h3.symm.trans hgerm)
 
-/-- 局部因子与 `sheetPartner_R5` 在正则点上一致。 -/
 theorem sheetPartner_local_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q)
@@ -76,8 +59,6 @@ theorem sheetPartner_local_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   obtain ⟨hg', hd', hc'⟩ := hreg z' hz' hzi
   exact ⟨sheetPartner_eq_R5 hcoin (hΦmaps hz').2 (hfac z' hz') hg', hg', hd', hc'⟩
 
-/-- 内部 partner 集 `Ω_in` 开，且 `sheetPartner_R5` 在其上光滑、共形、`‖φ‖ < r`、`U = V ∘ φ`、
-`dφ` 单射、germ 相等。 -/
 theorem sheetInside_props_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q)
@@ -117,7 +98,6 @@ theorem sheetInside_props_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   · rw [hp]
     exact hfac z hzN
 
-/-- 局部 bi-Lipschitz：`C^∞` 且导数单射 ⇒ 邻域上 Lipschitz 且有下界。 -/
 theorem exists_localBiLip_of_contDiffAt_R5 {Φ : ℂ → ℂ} {z : ℂ} (hΦ : ContDiffAt ℝ ∞ Φ z)
     (hinj : Injective (fderiv ℝ Φ z)) :
     ∃ W ∈ 𝓝 z, ∃ K L : ℝ≥0, LipschitzOnWith K Φ W ∧
@@ -129,8 +109,6 @@ theorem exists_localBiLip_of_contDiffAt_R5 {Φ : ℂ → ℂ} {z : ℂ} (hΦ : C
   exact ⟨W₁ ∩ W₂, Filter.inter_mem hW₁ hW₂, _, L, hlip.mono inter_subset_left,
     fun y hy y' hy' => hL y hy.2 y' hy'.2⟩
 
-/-- **闭性（不逃逸）**：`U` 的正则点 `z` 若在 `Ω_in` 的闭包中，则存在 `W ∈ closedBall 0 r` 使
-`U z = V W` 且 germ 相等（`r < 1` ⇒ `W` 在 `q` 的内部）。 -/
 theorem exists_partner_of_mem_closure_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q) (hd3 : Module.finrank ℝ E = 3)

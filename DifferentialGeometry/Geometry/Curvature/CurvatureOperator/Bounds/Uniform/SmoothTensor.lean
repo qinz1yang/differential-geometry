@@ -8,9 +8,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -46,7 +44,6 @@ def curvatureContraction
         riemannSec_contMDiff (cov := tensorCov (I := I) g 0 s) hX hY Z.toSection.contMDiff }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma curvatureContraction_toSection_eq_riemannSec
@@ -57,7 +54,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) (x : M) :
     (curvatureContraction (I := I) (M := M) g s Z hX hY).toSection x =
       riemannSec (tensorCov (I := I) g 0 s) X Y (fun y : M => Z.toSection y) x := rfl
-
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -72,7 +68,6 @@ theorem curvatureContraction_toSection_apply
   rw [curvatureContraction_toSection_eq_riemannSec]
   exact riemannSec_eq_riemannOp_smooth (cov := tensorCov (I := I) g 0 s) hX hY
     Z.toSection.contMDiff
-
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -103,7 +98,6 @@ def covGradCurvatureContraction
     SmoothCcTensor g 0 (s + 1) :=
   covGrad g 0 s (curvatureContraction (I := I) (M := M) g s Z hX hY)
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma covGradCurvatureContraction_toSection
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -113,7 +107,6 @@ lemma covGradCurvatureContraction_toSection
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
     (covGradCurvatureContraction (I := I) (M := M) g s Z hX hY).toSection =
       (covGrad g 0 s (curvatureContraction (I := I) (M := M) g s Z hX hY)).toSection := rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_uniform_riemannianFiberNormSq_covGrad_riemannOp_bound

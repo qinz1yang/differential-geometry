@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def)
@@ -126,6 +126,6 @@ theorem forward_unique_of_noncompact_criterion
   exact metric_eq_on_of_energy_deriv_bound (I := I) g₁ g₂ h.interval K h.energyCont
     energy' h.energyDerivative h.energyBound h.initial h.densityCont h.densityIntegrable
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

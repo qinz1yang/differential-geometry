@@ -11,15 +11,14 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Fi
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.KoszulSecondCovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.PrincipalEndomorphismTrace
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
+
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -33,7 +32,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
@@ -49,7 +48,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private theorem iteratedCovGrad_smul (g : SmoothRiemannianMetric I M) (r s j : ℕ)
@@ -59,7 +57,6 @@ private theorem iteratedCovGrad_smul (g : SmoothRiemannianMetric I M) (r s j : �
   | zero => simp only [iteratedCovGrad_zero]
   | succ j ih =>
     rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -155,7 +152,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem reindexCoefficientInputSlots_operatorFieldApplication_eq (g₀ : SmoothRiemannianMetric I M) (r : ℕ)
@@ -207,16 +203,16 @@ omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem connectionDifference_endpoint_cocycle (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
     (w v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v
-        - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x w v =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₁' x w v := by
+    RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x w v =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x w v := by
   classical
   obtain ⟨σ, hσx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x w
   have hσ : MDiffAt (T% fun y => σ y) x := σ.mdifferentiableAt
-  have e₁ := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₁' (σ := fun y => σ y) hσ v
-  have e₂ := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := fun y => σ y) hσ v
-  have e₃ := PDE.DeTurck.connectionDifference_apply (I := I) g₁' g₀ (σ := fun y => σ y) hσ v
+  have e₁ := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₁' (σ := fun y => σ y) hσ v
+  have e₂ := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := fun y => σ y) hσ v
+  have e₃ := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁' g₀ (σ := fun y => σ y) hσ v
   rw [hσx] at e₁ e₂ e₃
   rw [e₁, e₂, e₃]
   abel
@@ -225,7 +221,6 @@ noncomputable def symmAbsorbedCoeff (g₀ : SmoothRiemannianMetric I M) (i : ℕ
     (R : SmoothCcTensor g₀ (2 + i) 2)
     (σ' : Equiv.Perm (Fin (2 + i))) : SmoothCcTensor g₀ (2 + i) 2 :=
   (1 / 2 : ℝ) • R + (1 / 2 : ℝ) • reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ'
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -306,7 +301,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 theorem inverseMetricSharpFib_sub_inner_g1
@@ -319,7 +313,6 @@ theorem inverseMetricSharpFib_sub_inner_g1
         - g₁.inner x (inverseMetricSharpFib (I := I) g₁' x α) w := by
   rw [map_sub, sub_apply,
       inverseMetricSharpFib_inner (I := I) g₁ x α w]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -355,7 +348,6 @@ theorem inverseMetricSharpFib_sub_inner_g1_realize
     ring
   rw [hsub]; ring
 
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem cotangentCov_leviCivita_diff_endpoint
@@ -365,24 +357,23 @@ theorem cotangentCov_leviCivita_diff_endpoint
     (v w : TangentSpace I x) :
     ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) w -
         ((cotangentCov (LeviCivita (I := I) g₁')).toFun θ x v) w =
-      -θ x (PDE.DeTurck.connectionDifference (I := I) g₁ g₁' x w v) := by
+      -θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x w v) := by
   have h1 := cotangentCov_leviCivita_diff (I := I) (M := M) g₀ g₁ hθ v w
   have h1' := cotangentCov_leviCivita_diff (I := I) (M := M) g₀ g₁' hθ v w
-  have hcocycle : PDE.DeTurck.connectionDifference (I := I) g₁ g₁' x w v =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v
-        - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x w v := by
+  have hcocycle : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x w v =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x w v := by
     classical
     set Y : Π b : M, TangentSpace I b := smoothExtensionTangent (I := I) x w with hYdef
     have hY := smoothExtensionTangent_mdiff (I := I) x w x
     have hYx : Y x = w := smoothExtensionTangent_eq (I := I) x w
-    have e1 := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₁' (σ := Y) hY v
-    have e2 := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v
-    have e3 := PDE.DeTurck.connectionDifference_apply (I := I) g₁' g₀ (σ := Y) hY v
+    have e1 := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₁' (σ := Y) hY v
+    have e2 := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v
+    have e3 := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁' g₀ (σ := Y) hY v
     rw [hYx] at e1 e2 e3
     rw [e1, e2, e3]; abel
   rw [hcocycle, map_sub]
   linarith [h1, h1']
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -421,7 +412,6 @@ theorem oTerm_split (g₀ g₁ g₁' : SmoothRiemannianMetric I M)
   rw [map_sub]
   abel
 
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -437,7 +427,7 @@ theorem oTerm_leg_eq_connectionDifference (g₀ g₁ g₁' : SmoothRiemannianMet
                 (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir) =
       dualToCotangent (I := I)
         (-((cotangentToCLM (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y x)).comp
-            ((PDE.DeTurck.connectionDifference (I := I) g₁ g₁' x).flip dir)).toLinearMap) := by
+            ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x).flip dir)).toLinearMap) := by
   have hθ := koszulCovGradCovecCLM_mdiffAtCotangent (I := I) (M := M) g₀ g₁' Z Y x
   rw [← dualToCotangent_subC]
   congr 1
@@ -448,32 +438,29 @@ theorem oTerm_leg_eq_connectionDifference (g₀ g₁ g₁' : SmoothRiemannianMet
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.coe_coe]
   exact hbridge
 
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem connectionDifference_bilinear_diff_split (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
     (a a' dir : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a dir
-        - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x a' dir =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (a - a') dir
-        + PDE.DeTurck.connectionDifference (I := I) g₁ g₁' x a' dir := by
+    RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a dir
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x a' dir =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (a - a') dir
+        + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x a' dir := by
   rw [← connectionDifference_endpoint_cocycle (I := I) g₀ g₁ g₁' x a' dir]
   rw [map_sub, sub_apply]
   abel
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem quadTerm_split (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
     (q q' dir : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q dir
-        - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x q' dir =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (q - q') dir
-        + PDE.DeTurck.connectionDifference (I := I) g₁ g₁' x q' dir := by
+    RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q dir
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x q' dir =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (q - q') dir
+        + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x q' dir := by
   rw [← connectionDifference_endpoint_cocycle (I := I) g₀ g₁ g₁' x q' dir]
   rw [map_sub, sub_apply]
   abel
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem combinedLowerTerm_extension_free
@@ -530,7 +517,7 @@ theorem combinedLowerTerm_extension_free
           ) + (
         (∑ i : Fin (Module.finrank ℝ E),
               (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-                (-(PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                (-(RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                         (inverseMetricSharpFib (I := I) g₁ x
                           (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                             (⟨smoothExtensionTangent (I := I) x (v 0),
@@ -538,7 +525,7 @@ theorem combinedLowerTerm_extension_free
                             (⟨smoothExtensionTangent (I := I) x (v 1),
                               smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) x))
                           (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                      - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                      - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                           (inverseMetricSharpFib (I := I) g₁' x
                             (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                               (⟨smoothExtensionTangent (I := I) x (v 0),
@@ -546,29 +533,29 @@ theorem combinedLowerTerm_extension_free
                               (⟨smoothExtensionTangent (I := I) x (v 1),
                                 smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) x))
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
-                  - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                  - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                         (smoothExtensionTangent (I := I) x (v 1) x)
                         ((LeviCivita (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 0) b) x
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
-                      - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                      - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                           (smoothExtensionTangent (I := I) x (v 1) x)
                           ((LeviCivita (I := I) g₀).toFun
                             (fun b => smoothExtensionTangent (I := I) x (v 0) b) x
                               (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)))
-                  - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                  - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                         ((LeviCivita (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                         (smoothExtensionTangent (I := I) x (v 0) x)
-                      - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                      - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                           ((LeviCivita (I := I) g₀).toFun
                             (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                               (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                           (smoothExtensionTangent (I := I) x (v 0) x))) i)
             - (∑ i : Fin (Module.finrank ℝ E),
               (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-                (-(PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                (-(RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                         (inverseMetricSharpFib (I := I) g₁ x
                           (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                             (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -576,7 +563,7 @@ theorem combinedLowerTerm_extension_free
                             (⟨smoothExtensionTangent (I := I) x (v 1),
                               smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) x))
                           (smoothExtensionTangent (I := I) x (v 0) x)
-                      - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                      - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                           (inverseMetricSharpFib (I := I) g₁' x
                             (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                               (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -585,22 +572,22 @@ theorem combinedLowerTerm_extension_free
                               (⟨smoothExtensionTangent (I := I) x (v 1),
                                 smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) x))
                             (smoothExtensionTangent (I := I) x (v 0) x))
-                  - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                  - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                         (smoothExtensionTangent (I := I) x (v 1) x)
                         ((LeviCivita (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) b) x
                             (smoothExtensionTangent (I := I) x (v 0) x))
-                      - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                      - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                           (smoothExtensionTangent (I := I) x (v 1) x)
                           ((LeviCivita (I := I) g₀).toFun
                             (fun b => smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) b) x
                               (smoothExtensionTangent (I := I) x (v 0) x)))
-                  - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                  - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                         ((LeviCivita (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                             (smoothExtensionTangent (I := I) x (v 0) x))
                         (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                      - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                      - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                           ((LeviCivita (I := I) g₀).toFun
                             (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                               (smoothExtensionTangent (I := I) x (v 0) x))
@@ -608,24 +595,24 @@ theorem combinedLowerTerm_extension_free
           ) + (
         ((∑ i : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                   (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
                     (smoothExtensionTangent (I := I) x (v 0))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                   (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
                     (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (v 0) x)) i)
           - (∑ i : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-              (PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                   (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
                     (smoothExtensionTangent (I := I) x (v 0))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                   (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
                     (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
@@ -673,12 +660,12 @@ theorem combinedLowerTerm_extension_free
                 (smoothExtensionTangent (I := I) x (v 0))
                 (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                 (smoothExtensionTangent (I := I) x (v 1)) x)
-            + (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            + (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                   (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
                     (smoothExtensionTangent (I := I) x (v 0))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                   (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
                     (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
@@ -693,12 +680,12 @@ theorem combinedLowerTerm_extension_free
                 (smoothExtensionTangent (I := I) x (v 0))
                 (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                 (smoothExtensionTangent (I := I) x (v 1)) x)
-            + (PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+            + (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                   (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
                     (smoothExtensionTangent (I := I) x (v 0))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                   (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
                     (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
@@ -779,7 +766,7 @@ theorem combinedLowerTerm_extension_free
         ) + (
       (∑ i : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-              (-(PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (-(RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                       (inverseMetricSharpFib (I := I) g₁ x
                         (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                           (⟨smoothExtensionTangent (I := I) x (v 0),
@@ -787,7 +774,7 @@ theorem combinedLowerTerm_extension_free
                           (⟨smoothExtensionTangent (I := I) x (v 1),
                             smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) x))
                         (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                    - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                    - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                         (inverseMetricSharpFib (I := I) g₁' x
                           (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                             (⟨smoothExtensionTangent (I := I) x (v 0),
@@ -795,29 +782,29 @@ theorem combinedLowerTerm_extension_free
                             (⟨smoothExtensionTangent (I := I) x (v 1),
                               smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) x))
                           (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
-                - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                       (smoothExtensionTangent (I := I) x (v 1) x)
                       ((LeviCivita (I := I) g₀).toFun
                         (fun b => smoothExtensionTangent (I := I) x (v 0) b) x
                           (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
-                    - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                    - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                         (smoothExtensionTangent (I := I) x (v 1) x)
                         ((LeviCivita (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 0) b) x
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)))
-                - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                       ((LeviCivita (I := I) g₀).toFun
                         (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                           (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                       (smoothExtensionTangent (I := I) x (v 0) x)
-                    - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                    - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                         ((LeviCivita (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                         (smoothExtensionTangent (I := I) x (v 0) x))) i)
           - (∑ i : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-              (-(PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (-(RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                       (inverseMetricSharpFib (I := I) g₁ x
                         (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                           (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -825,7 +812,7 @@ theorem combinedLowerTerm_extension_free
                           (⟨smoothExtensionTangent (I := I) x (v 1),
                             smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) x))
                         (smoothExtensionTangent (I := I) x (v 0) x)
-                    - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                    - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                         (inverseMetricSharpFib (I := I) g₁' x
                           (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                             (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -833,22 +820,22 @@ theorem combinedLowerTerm_extension_free
                             (⟨smoothExtensionTangent (I := I) x (v 1),
                               smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) x))
                           (smoothExtensionTangent (I := I) x (v 0) x))
-                - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                       (smoothExtensionTangent (I := I) x (v 1) x)
                       ((LeviCivita (I := I) g₀).toFun
                         (fun b => smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) b) x
                           (smoothExtensionTangent (I := I) x (v 0) x))
-                    - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                    - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                         (smoothExtensionTangent (I := I) x (v 1) x)
                         ((LeviCivita (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) b) x
                             (smoothExtensionTangent (I := I) x (v 0) x)))
-                - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                       ((LeviCivita (I := I) g₀).toFun
                         (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                           (smoothExtensionTangent (I := I) x (v 0) x))
                       (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                    - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+                    - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                         ((LeviCivita (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                             (smoothExtensionTangent (I := I) x (v 0) x))
@@ -856,24 +843,24 @@ theorem combinedLowerTerm_extension_free
         ) + (
       ((∑ i : Fin (Module.finrank ℝ E),
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
                   (smoothExtensionTangent (I := I) x (v 0))
                   (smoothExtensionTangent (I := I) x (v 1)) x)
                 (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-              - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                   (smoothExtensionTangent (I := I) x (v 1)) x)
                 (smoothExtensionTangent (I := I) x (v 0) x)) i)
         - (∑ i : Fin (Module.finrank ℝ E),
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                 (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
                   (smoothExtensionTangent (I := I) x (v 0))
                   (smoothExtensionTangent (I := I) x (v 1)) x)
                 (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-              - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+              - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                 (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                   (smoothExtensionTangent (I := I) x (v 1)) x)
@@ -1023,7 +1010,6 @@ theorem combinedLowerTerm_extension_free
   simp only [← hZv, ← hYw]
   linarith [hP]
 
-
 def lowerFlatCLM (g₁' : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] Tensor0SSpace 1 I x :=
   LinearMap.toContinuousLinearMap
@@ -1046,14 +1032,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
       dualToCotangent (I := I) (x := x) (g₁'.inner x v).toLinearMap := by
   rw [lowerFlatCLM, LinearMap.coe_toContinuousLinearMap']; rfl
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma cotangentToDual_lowerFlatCLM (g₁' : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
     cotangentToDual (I := I) (x := x) (lowerFlatCLM (I := I) g₁' x v) w = g₁'.inner x v w := by
   rw [lowerFlatCLM_apply, cotangentToDual_dualToCotangent]; rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -1082,7 +1066,6 @@ lemma inverseMetricSharpFib_lowerFlatCLM (g₁' : SmoothRiemannianMetric I M) (x
     exact absurd hzero (ne_of_gt hpos)
   exact hinj hkey
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma inverseMetricSharpFib_lowerFlatCLM_eq_metricSharp
@@ -1110,14 +1093,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
   rw [combinedLowerRaisedEndo0, sub_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.id_apply]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma combinedLowerRaisedEndo0_self (g₁' : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
     combinedLowerRaisedEndo0 (I := I) g₁' g₁' x v = 0 := by
   rw [combinedLowerRaisedEndo0_apply, inverseMetricSharpFib_lowerFlatCLM, sub_self]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -1141,7 +1122,6 @@ lemma combinedLowerRaisedEndo0_eq_metricSharp_flatDiff
       DifferentialGeometry.Geometry.Operator.metricSharp_def,
       DifferentialGeometry.Geometry.Operator.metricSharp_def, map_sub]
   rw [hsharp_sub, hv]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -1168,7 +1148,6 @@ theorem metricFlat_chartComponent_contMDiffOn_local (g : SmoothRiemannianMetric 
   have hpb := h_total b hb
   rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
   exact hpb.2
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -1294,7 +1273,6 @@ def combinedLowerCoeff0Fib (g₁ g₁' : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
   lowerSlotInsert0Fib (I := I) (M := M) x (combinedLowerRaisedEndo0 (I := I) g₁ g₁' x)
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma combinedLowerCoeff0Fib_apply_eval (g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
@@ -1377,14 +1355,12 @@ noncomputable def combinedLowerCoeff0 (g₀ g₁ g₁' : SmoothRiemannianMetric 
       contMDiff_toFun := combinedLowerCoeff0Fib_contMDiff (I := I) g₁ g₁' }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
 @[simp] theorem combinedLowerCoeff0_toSection (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M) :
     (combinedLowerCoeff0 (I := I) (M := M) g₀ g₁ g₁').toSection x =
       (show Tensor0SBundle.TensorRSSpace 2 2 I x from combinedLowerCoeff0Fib (I := I) g₁ g₁' x) :=
         rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -1412,13 +1388,12 @@ theorem combinedLowerCoeff0_operatorFieldApplication_eq
   rw [combinedLowerCoeff0Fib_apply_eval]
   rfl
 
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem connectionDifference_three_metrics_order_split (g₀ g₁ g₁' : SmoothRiemannianMetric I M)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    PDE.DeTurck.connectionDifference (I := I) g₁ g₁' x (Y x) (X x) =
+    RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x (Y x) (X x) =
       (inverseMetricSharpFib (I := I) g₁ x
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x)
           - inverseMetricSharpFib (I := I) g₁' x
@@ -1431,7 +1406,6 @@ theorem connectionDifference_three_metrics_order_split (g₀ g₁ g₁' : Smooth
       connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁' X Y x]
   rw [map_sub (inverseMetricSharpFib (I := I) g₁' x)]
   abel
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem order1CocycleLeg_flat_eq_explicit
@@ -1518,7 +1492,6 @@ noncomputable def ricciCovariantTermSubleadingCoeff (g₀ g₁ g₁' : SmoothRie
       - ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁)
     - (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁'
         - ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁')
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -1639,7 +1612,6 @@ noncomputable def ricciOrderZeroCurvCoeffFib (g₁ : SmoothRiemannianMetric I M)
   ricciOrderZeroCurvCoeffFibSlot (I := I) (M := M) g₁ 0 x +
     ricciOrderZeroCurvCoeffFibSlot (I := I) (M := M) g₁ 1 x
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 @[simp] theorem ricciOrderZeroCurvCoeffFibSlot_toModel (g₁ : SmoothRiemannianMetric I M)
@@ -1653,7 +1625,6 @@ omit [SigmaCompactSpace M] in
   rw [ricciOrderZeroCurvCoeffFibSlot]
   exact slotInsertEndoFib_apply_eval (I := I) (M := M) 2 k x
     (ricEndoRaisedFib (I := I) g₁ x) D v
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -1690,7 +1661,6 @@ noncomputable def ricciOrderZeroCurvCoeffSlot (g₀ g₁ : SmoothRiemannianMetri
       contMDiff_toFun := ricciOrderZeroCurvCoeffFibSlot_contMDiff (I := I) g₁ k }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 @[simp] theorem ricciOrderZeroCurvCoeffSlot_toSection (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -1704,7 +1674,6 @@ noncomputable def ricciOrderZeroCurvCoeff (g₀ g₁ : SmoothRiemannianMetric I 
   ricciOrderZeroCurvCoeffSlot (I := I) (M := M) g₀ g₁ 0 +
     ricciOrderZeroCurvCoeffSlot (I := I) (M := M) g₀ g₁ 1
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 @[simp] theorem ricciOrderZeroCurvCoeff_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
@@ -1714,7 +1683,6 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
   rw [ricciOrderZeroCurvCoeff, SmoothCcTensor.toSection_add, ContMDiffSection.coe_add,
     Pi.add_apply, ricciOrderZeroCurvCoeffSlot_toSection, ricciOrderZeroCurvCoeffSlot_toSection]
   rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in

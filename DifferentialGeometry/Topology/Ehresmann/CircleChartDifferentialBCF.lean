@@ -3,24 +3,6 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-/-!
-# The base differentials of a family of face functions through a circle chart (lane S-BCF03)
-
-Kernel of the independence step of the half charts of the circle-base curve of BCF03 (G6c's record
-asks the family `v ↦ (mvfderiv (φ_f ∘ f₁) p v)_f` to be onto at every point `p` of the circle
-fibre):
-
-* `surjective_base_differential_BCF`: if `φ : ℝ² × S¹ → M` is a smooth embedding into a
-  `3`-manifold, `F f ∘ φ = Ψ f ∘ fst` (`F f = φ_f ∘ f₁`, `Ψ f = φ_f ∘ σ`, because
-  `f₁ ∘ φ = σ ∘ fst`) and `v ↦ (mvfderiv (F f) p v)_f` is onto at `p = φ (x₀, z₀)`, then
-  `v ↦ (d(Ψ f)(x₀) v)_f` is onto `ℝ^ι`, i.e. the differentials `d(Ψ f)(x₀)` are linearly
-  independent. The differentiability of the `F f` at `p` is NOT assumed: a non-differentiable `F f`
-  has `mvfderiv = 0`, which contradicts surjectivity.
-
-Route: `mfderiv φ` is injective (immersion) between spaces of the same finite dimension `3`,
-hence onto; the chain rule gives `mvfderiv (F f) p (mfderiv φ u) = d(Ψ f)(x₀) u.1`.
--/
-
 set_option autoImplicit false
 
 open Set Function Manifold
@@ -32,7 +14,6 @@ namespace DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The base differentials of the face functions are onto** (see the module docstring). -/
 theorem surjective_base_differential_BCF {EM HM M : Type*} [NormedAddCommGroup EM]
     [NormedSpace ℝ EM] [FiniteDimensional ℝ EM] [TopologicalSpace HM]
     {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M] {ι : Type*}

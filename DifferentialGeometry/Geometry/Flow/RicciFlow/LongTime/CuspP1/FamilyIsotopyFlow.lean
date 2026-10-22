@@ -1,17 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyField
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
 
-/-!
-# CP1-D5: isotopy extension, step 3: time reparametrisation and the flow
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter Bundle DifferentialGeometry.Analysis.ODE
 noncomputable section
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- a smooth time reparametrisation `θ : ℝ → [a - 2δ, b + 2δ]` equal to the identity on `[a,b]` -/
 def timeReparam_CPD5 (a b δ : ℝ) (t : ℝ) : ℝ := a + timeWindowBump a b δ t * (t - a)
 
 theorem contDiff_timeReparam_CPD5 (a b δ : ℝ) : ContDiff ℝ ∞ (timeReparam_CPD5 a b δ) :=
@@ -65,8 +60,6 @@ theorem contMDiff_reparamField_CPD5 (W : ℝ → ∀ y : M, TangentSpace I y)
     (hρ q).contMDiffWithinAt (hcomp q).contMDiffWithinAt
   exact (contMDiffWithinAt_univ).mp h
 
-/-- The flow of the reparametrised field `θ'(t) • W (θ t) y`: compactly supported, every global
-solution of its equation is a flow line. -/
 theorem exists_flow_of_reparamField_CPD5 [T2Space M]
     (W : ℝ → ∀ y : M, TangentSpace I y) {C : Set M} (hCc : IsCompact C)
     (hWsm : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -91,7 +84,6 @@ theorem exists_flow_of_reparamField_CPD5 [T2Space M]
   · exact contMDiff_finiteOrderFlow (n := ⊤) (by simp) V hVsm hCc hVsupp
   · exact finiteOrderFlow_eq_self_of_forall_eq_zero V hW1 (fun t => hVsupp t y hy) s t
 
-/-- the reparametrised curve `τ ↦ F (θ τ, x)` solves the reparametrised equation -/
 theorem hasMFDerivAt_reparamCurve_CPD5
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b) (hJ2 : Icc (a - 2 * δ) (b + 2 * δ) ⊆ J)
@@ -153,4 +145,4 @@ theorem exists_ambient_isotopy_of_field_CPD5 [T2Space M]
     (fun τ => hasMFDerivAt_reparamCurve_CPD5 hJ hU hδ hab hJ2 hF (hKU hx) W (fun s hs => hWF s hs x hx) τ) s t
   simpa [timeReparam_eq_self_CPD5 hδ hs, timeReparam_eq_self_CPD5 hδ ht] using this.symm
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

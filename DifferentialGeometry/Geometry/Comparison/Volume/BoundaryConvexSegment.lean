@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShortSegment
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicConcavity
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianNeighborhood
 
-/-!
-Actual short minimum-length ambient geodesics between distinct points on the positive
-side of a tangent-negative defining function stay strictly on that side at interior times.
--/
-
 set_option autoImplicit false
 
 noncomputable section

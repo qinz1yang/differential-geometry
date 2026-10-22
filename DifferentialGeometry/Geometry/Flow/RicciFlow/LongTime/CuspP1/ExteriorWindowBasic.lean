@@ -1,20 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowDom
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyCores
 
-/-!
-# CP1-D7 (2): basic facts used to build the smooth window
-
-* `backwardSurvivorDomain` is `σ`-compact and `backwardSurvivorMap` is an open embedding;
-* derivative injectivity transfers along carrier casts and open subsets;
-* `restrictDom_CPD6` and `domMap` are smooth.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 instance secondCountable_carrier_CPD7 (S : OrientedThreeStage.{u}) :
@@ -42,14 +34,12 @@ theorem contMDiff_survivorMap_CPD7 (H : ObservedHistory.{u})
     ContMDiff (𝓡 3) (𝓡 3) ∞ (H.backwardSurvivorMap first last hle j hj hl) :=
   (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hj hl).contMDiff
 
-/-- the survivor map has injective differential -/
 theorem mfderiv_survivorMap_injective_CPD7 (H : ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) (j : Fin (H.eventCount + 1))
     (hj : first ≤ j) (hl : j ≤ last) (x : H.backwardSurvivorDomain first last hle) :
     Function.Injective (mfderiv (𝓡 3) (𝓡 3) (H.backwardSurvivorMap first last hle j hj hl) x) :=
   (H.backwardSurvivorMap_isSmoothEmbedding first last hle j hj hl).isImmersion.mfderiv_injective
     (by decide) x
-
 
 theorem mfderiv_injective_of_subtype_CPD7 {M N : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -80,4 +70,4 @@ theorem mfderiv_injective_carrierHomeo_CPD7 {A B : OrientedThreeStage.{u}} (h : 
   subst h
   exact Iff.rfl
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

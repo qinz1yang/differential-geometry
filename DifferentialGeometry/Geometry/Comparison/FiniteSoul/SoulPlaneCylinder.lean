@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCylinde
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicUnitNormal
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 
-/-!
-# S6 from the soul: plane or cylinder, as a HOMEOMORPHISM (disposition D7)
-
-Package CM-S (finite soul), lane CMS-T, part C. The soul enters only through explicit hypotheses
-in the output shape of S-SOUL2 (`exists_finite_soul_strict_outward_dim_two`): `S` is a point or a
-simple closed unit geodesic, and every `q ∉ S` carries a unit vector with strictly negative pairing
-against all minimizing directions to `S`.
-
-* `exists_halfBand_product_of_strict_outward` (S-PATCH + S-FLOW + S-HIT, CMS-H): for a compact
-  nonempty `S` with that outward data, `{d_S = a} × [a, ∞) ≃ₜ {d_S ≥ a}`, identity on the level,
-  second coordinate = `d_S`.
-* `exists_homeomorph_tangentSpace_of_point_soul`: a point soul gives `F : T_x M ≃ₜ M` with
-  `d_x(F v) = |v|_{g_x}` (any dimension; tube of `exp_x` glued to the exterior product).
-* `exists_homeomorph_cylinder_of_closedGeodesic_soul`: a closed-geodesic soul on an oriented
-  surface gives `F : AddCircle 1 × ℝ ≃ₜ M` with `d_S(F q) = |q.2|`.
-* `nonempty_homeomorph_plane_or_cylinder_of_soul`: S6 for the S-SOUL2 output.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,9 +22,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **The exterior product from the soul's outward data** (S-PATCH + S-FLOW + S-HIT of lane
-CMS-H): `{d_S = a} × [a, ∞) ≃ₜ {d_S ≥ a}` along one smooth outward flow, the identity on the level
-`a` and carrying the second coordinate to `d_S`. -/
 theorem exists_halfBand_product_of_strict_outward [NeZero (Module.finrank ℝ E)]
     [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -77,8 +56,6 @@ theorem exists_halfBand_product_of_strict_outward [NeZero (Module.finrank ℝ E)
     (fun x hx u hu => by have := hOout x (hAO hx) u hu; rwa [neg_zero] at this)
   exact ⟨e, he4, he5⟩
 
-/-- **A point soul** (S6, point case, any dimension): the tube of `exp_x` and the exterior product
-glue to a homeomorphism `F : T_x M ≃ₜ M` with `d_x(F v) = |v|_{g_x}`. -/
 theorem exists_homeomorph_tangentSpace_of_point_soul [NeZero (Module.finrank ℝ E)]
     [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -118,9 +95,6 @@ theorem exists_homeomorph_tangentSpace_of_point_soul [NeZero (Module.finrank ℝ
     heP0 eM heM heM0
   exact ⟨F, hF⟩
 
-/-- **A closed-geodesic soul on an oriented surface** (S6, cylinder case): the orientable tube
-`S¹ × (−ε, ε)` and the exterior product glue to `F : AddCircle 1 × ℝ ≃ₜ M` with
-`d_S(F q) = |q.2|`, `S = range γ`. -/
 theorem exists_homeomorph_cylinder_of_closedGeodesic_soul [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -160,8 +134,6 @@ theorem exists_homeomorph_cylinder_of_closedGeodesic_soul [SigmaCompactSpace M] 
     heP0 eM heM heM0
   exact ⟨F, hF⟩
 
-/-- **S6 for the S-SOUL2 output** (D7: a homeomorphism statement): a point soul gives the plane,
-a simple closed geodesic soul of an oriented surface gives the cylinder. -/
 theorem nonempty_homeomorph_plane_or_cylinder_of_soul [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

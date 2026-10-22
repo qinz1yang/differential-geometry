@@ -2,30 +2,6 @@ import DifferentialGeometry.Analysis.Analytic.GaussianTensorApproxF3B1
 import DifferentialGeometry.Geometry.Analytic.ExtensionDataF3A
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
-/-!
-# F3-b 的流形版接口：与 `AnalyticExtensionData_F3A` 对齐（S-MY-F3B1 G4，后缀 `_F3B1`）
-
-R6b 骨架（design-F3-analytic §3）：`D : AnalyticExtensionData_F3A G P V`（`V` 有限维实内积空间）给出
-analytic `embed : M → V` 与光滑延拓 `ext : V → V →L V →L ℝ`（`G = embed^* ext` 于 `P`）。本文件把
-Euclidean 核心 `exists_analytic_approx_bilinear_F3B1` 接到这个数据上：
-
-- `symmCLM_F3B1`、`AnalyticExtensionData_F3A.symmetrize_F3B1`：`ext` 在 `V` 上不一定对称（只在
-  `embed(P)` 的切向上对称），`D.symmetrize_F3B1` 把 `ext` 换成 `(ext + ext^flip)/2`，数据不变（`G` 对称）
-  而 `ext` 处处对称——F3-b (b4) 拼 `SmoothRiemannianMetric` 要用；
-- **G4 `exists_analytic_ext_approx_F3B1`**：对任意紧 `K ⊆ V`，存在整函数列 `Hn : ℕ → V → V →L V →L ℝ`，
-  `AnalyticOnNhd ℝ (Hn n) univ`（于是 `∀ x ∈ P, AnalyticAt ℝ (Hn n) (D.embed x)`，即
-  `D.isAnalyticMetricOn_of_coeff_eq` 的 `hH`）、处处对称、`Hn n → sym(D.ext)` 的每阶 `iteratedFDeriv` 在 `K` 上
-  一致、`D.ext` 正定于 `K` ⇒ eventually `Hn n` 正定于 `K`；
-- `mapCInfConvergenceOnCompacts_of_tendstoUniformlyOn_F3B1`：把 `TendstoUniformlyOn`（逐阶）桥接成
-  树里 `MapCInfConvergenceOnCompacts (interior K)`，供 (b3) 用
-  `MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv_comp_moving` 做拉回 `C^k` 收敛；
-- consumer `isAnalyticMetricOn_of_approx_F3B1`：`Hn n` 经 `D.isAnalyticMetricOn_of_coeff_eq` 得
-  `IsAnalyticMetricOn_F3A D.atlas P G'`。
-
-剩余（F3A / R6b 总装，不在本文件）：(b3) `pullbackCoeff_F3A D.embed (Hn n)` 在 chart 的紧集上 `C^k` 收敛
-到 `metricCoeff_F3A G`；(b4) `G_n = χ·(embed^* Hn) + (1-χ)·G`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +16,6 @@ section Symmetrize
 
 variable (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- 对称化 `B ↦ (B + B^flip)/2`（`V →L V →L ℝ` 上的连续线性映射）。 -/
 def symmCLM_F3B1 : (V →L[ℝ] V →L[ℝ] ℝ) →L[ℝ] (V →L[ℝ] V →L[ℝ] ℝ) :=
   (1 / 2 : ℝ) • (ContinuousLinearMap.id ℝ (V →L[ℝ] V →L[ℝ] ℝ) +
     (ContinuousLinearMap.flipₗᵢ ℝ V V ℝ).toContinuousLinearEquiv.toContinuousLinearMap)
@@ -70,8 +45,6 @@ section Data
 variable {E M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **`ext` 的对称化**：`G` 对称 ⇒ 把 `D.ext` 换成 `(D.ext + D.ext^flip)/2`，其余数据不变，
-`metricCoeff_eq` 仍成立（`pullbackCoeff` 对 `(ξ, η)` 对称化后等于 `metricCoeff` 的对称化 = 自身）。 -/
 def AnalyticExtensionData_F3A.symmetrize_F3B1 {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {P : Set M}
     (D : AnalyticExtensionData_F3A G P V) : AnalyticExtensionData_F3A G P V where
   atlas := D.atlas
@@ -102,8 +75,6 @@ section Bridge
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **桥接到树里的 `MapCInfConvergenceOnCompacts`**：逐阶 `TendstoUniformlyOn` on `K`（`Hn`、`H` 光滑）⇒
-`MapCInfConvergenceOnCompacts (interior K) Hn H`。 -/
 theorem mapCInfConvergenceOnCompacts_of_tendstoUniformlyOn_F3B1 {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W] {Hn : ℕ → W → V →L[ℝ] V →L[ℝ] ℝ}
     {H : W → V →L[ℝ] V →L[ℝ] ℝ} {K : Set W} (hHn : ∀ n, ContDiff ℝ ∞ (Hn n))
@@ -133,10 +104,6 @@ variable {E M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 
-/-- **G4：F3-b 的 Euclidean 核心接到 `AnalyticExtensionData_F3A`。**
-`D.ext` 在 `V` 上光滑；对紧 `K ⊆ V`，整函数列 `Hn`：处处解析（所以在 `embed(P)` 上解析，可直接喂
-`D.isAnalyticMetricOn_of_coeff_eq`）、处处对称、每阶 `iteratedFDeriv` 在 `K` 上一致收敛到
-`sym(D.ext)`，`D.ext` 正定于 `K` ⇒ eventually `Hn n` 正定于 `K`。 -/
 theorem exists_analytic_ext_approx_F3B1 {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {P : Set M}
     (D : AnalyticExtensionData_F3A G P V) {K : Set V} (hK : IsCompact K) :
     ∃ Hn : ℕ → V → V →L[ℝ] V →L[ℝ] ℝ, (∀ n, AnalyticOnNhd ℝ (Hn n) univ) ∧
@@ -155,8 +122,6 @@ theorem exists_analytic_ext_approx_F3B1 {G : SmoothRiemannianMetric 𝓘(ℝ, E)
   · rw [D.symmetrize_F3B1_ext, symmCLM_F3B1_self]
     exact hpos x hx v hv
 
-/-- **consumer**：`Hn n` 的整函数性质经 `D.isAnalyticMetricOn_of_coeff_eq` 变成
-`IsAnalyticMetricOn_F3A D.atlas P G'`（`G'` 是系数等于 `embed^* (Hn n)` 的度量）。 -/
 theorem isAnalyticMetricOn_of_approx_F3B1 {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {P : Set M}
     (D : AnalyticExtensionData_F3A G P V) (hP : IsOpen P) {K : Set V} (hK : IsCompact K) :
     ∃ Hn : ℕ → V → V →L[ℝ] V →L[ℝ] ℝ, ∀ n, ∀ G' : SmoothRiemannianMetric 𝓘(ℝ, E) M,

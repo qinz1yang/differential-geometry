@@ -1,19 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
-
-/-!
-# S-CH11-FIX9 port of astra `DistinctPoleBirthWeightedMinimum`（`PortC11P`）
-
-来源：donor `DistinctPoleBirthWeightedMinimum.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* `hhi'`：`nlinarith only [hhi, haction]` 在本树失败（`12 * v ^ 3 / rho ^ 2` 与
-  `6 * v ^ 3 / rho ^ 2` 被当成不同原子）→ 先显式 `2 * action ≤ 12 * v ^ 3 / rho ^ 2`
-  （`ring` 改写 + `mul_le_mul_of_nonneg_left haction`），再 `linarith`。
-
-原路径 `DistinctPoleBirthWeightedMinimum` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +11,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem backward_trace_point_before_birth_eq_old
@@ -73,9 +62,6 @@ private theorem exists_pos_clock_distance_lt_of_birth_terminal_distance_lt
     exact hbound ⟨by linarith only [hv2, he2, hd.2],
       sub_lt_self _ (sq_pos_of_pos hv)⟩
 
-/-- A birth pole uses the same full trace and original weighted infimum.
-The actual common cap family gives incoming terminal distance control; its
-controlled pole trace then supplies the genuine initial finite competitor. -/
 theorem exists_distinct_pole_initial_weighted_minimum_and_limit_at_birth
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
@@ -368,4 +354,4 @@ theorem exists_distinct_pole_initial_weighted_minimum_and_limit_at_birth
     tendsto_of_tendsto_of_tendsto_of_le_of_le' hlowLimit hhighLimit
       (hbds.mono (fun _ h => h.2.1)) (hbds.mono (fun _ h => h.2.2))⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

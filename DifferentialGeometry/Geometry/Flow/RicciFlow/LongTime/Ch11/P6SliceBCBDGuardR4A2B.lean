@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGuardAlignedA2B
 
-/-!
-# R4 中心的 guarded 切片 BCBD（O-CH11-BCBD-A2 G8，后缀 `_A2B`）
-
-DEPTH4E2 R4 driver（`hTR_of_driver_le_P6DP4E2` / `hTR_of_driver_le_v2_CXW`）的 `hanchor0` 经
-`hanchor0_driver_of_kernel_comparable_P6SB2` 需要 kernel 帧球界 `hK`（中心 = R4 中心 `(K, i, t, pm)`）。本文件：
-`sliceBCBD_kernel_R4center_G_A2B`（PROVISIONAL[G6 清单]）= G6 G9″ 孪生在 R4 中心的实例化，
-把 R4 帧数据（塔尺度 `Rt`、`hcmpL : Rt/2 < R(t, pm)`、R4 中心 hgood′：`(Lt − 2)`、阈值 `4·Rt`；窗口 / `T₀` 以 `Rt`
-计）换算到 kernel 尺度 `R = R(t, pm)`（`L := (Lt − 2)/2`、`Cg ≥ 8`）。结论 = `hK` 体逐字；**不含 `hdistW`**
-（不再需要 DEPTH4B 的 `hdistW_of_depthExt_P6DP4B`）。kernel 帧 diagonal 条款 `hRlt : n + 1 < R(t, pm)`
-按 G9″ 原文保留（R4 中心只给 `R(t, pm) > Rt/2 ≥ (n+1)/2`，须由 R4 对角选点 `κ m ≥ 2m + 1` 付，见 state）。
-生成器 `gen/gen8.py`（陈述由 G6 切片、断言替换；具名实参由 binder 解析生成）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,16 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **R4 中心 guarded 切片 BCBD（`_A2B`，PROVISIONAL[G6 清单，无 `hdistW`]）**：见模块文档。 -/
 theorem ObservedHistory.sliceBCBD_kernel_R4center_G_A2B
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -75,7 +61,7 @@ theorem ObservedHistory.sliceBCBD_kernel_R4center_G_A2B
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / Rt n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -209,4 +195,4 @@ theorem ObservedHistory.sliceBCBD_kernel_R4center_G_A2B
     (hnrS := hnrS) (hwinF := hwinF') (hgate := hgate) (hsepT := hsepT) (hsep4 := hsep4) (ρs := ρs)
     (hsepρ := hsepρ) (hpre1 := hpre1) (hpre2 := hpre2) (Kh := Kh)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -164,7 +164,6 @@ private theorem mdifferentiableAt_associated_section_eval
   rw [e.sdiv_principalSection (e.mem_source.mp hq)] at h
   exact h
 
-
 private theorem covariantDifferential_principalSection [ContMDiffMul IG 1 G]
     (ρ : ContRepresentation k G W)
     (hρ : MDifferentiableAt IG 𝓘(k, W →L[k] W) (fun g => ρ g) 1)

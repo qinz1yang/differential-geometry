@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HanchorHPNFrameG9S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12GapTopV6FwdC11GT6
 
-/-!
-# hPN 帧 `hanchor0`：K 帧 records / hacc / hrad 由 SCRS⁺ 细窗口 records 付（O-CH11-RECUP G1，`_RU`）
-
-lead R32（U1–U4）。G0 核查：SCRS⁺（`SameConstructionRetentionSupplyPlus_C11GT6`）末字段 (9)
-（NOMID reparam，producer `sameConstructionRetentionSupplyPlus_of_tower_C11GT6` 在 cofinal budget
-tower 上产出，`RequestCofinal_C11W4` 由 `exists_budget_tower_C11GT2` 付）已是"升级 records"：
-任意 `(D, ζ, m)` 有阈值 `T₀`，晚 event 上有参数 `p`（`D ≤ modelRadius`、`modelAccuracy ≤ ζ`、
-`m ≤ modelOrder`）的 records，linked canonical window，static neck scale 与粗 record 相同。
-故 U1/U2 不需新证明；本文件做 U3/U4：
-* `GC.LongTime.Ch11.hfine_of_scrsPlus_RU`（PROVED）：SCRS⁺ ⇒ 同一 `F q records` 上的细窗口投影 `hfine`
-  （外加 `hanti`、`hder`、粗 `hasCanonicalWindow`）；
-* `hanchor0_hPN_frame_RU`（PROVED ⇐ G9S `hanchor0_hPN_frame_G9S`）：G9S 的结论逐字；删去
-  `p / recordsK / hcanK / hacc / hrad / hord`，加 `hfine`（SCRS⁺ 投影）；`hsepρ` 改述于粗 records 的
-  `rescale_P6M`（细 / 粗 neck scale 相等）。`hacc : acc(p k) ≤ 1/(k+1)` 是速率条款而 (9) 的阈值无增长
-  控制，故对结论 `∀ A' ∃ Q ∀ᶠ n` 用反证 + 子列：若每个 `Q` 都频繁失败，取严格增 `φ`
-  （`Filter.extraction_forall_of_frequently`），`φ l ≥ ⌈2 T₀(l)⌉`（使 K 帧晚窗 `Tn − 1/2` 落在第 `l` 档阈值
-  之后：原尺度 `Tno − c/2 > 3 Tno / 4 ≥ 3(φ l + 1)/4`）且在 `Q = l + 2` 处失败；在子列上调 G9S，
-  第 `l` 档细参数使 `hacc / hrad / hord` 对全部 `l` 成立，得 `Q₀`，`l ≥ ⌈Q₀⌉` 处矛盾。hPN 帧前提在子列下
-  封闭（`k + 1 ≤ ·` 因 `l ≤ φ l`；eventually / Tendsto 经 `φ → ∞`；`hsepρ` 的 `(n+1)·max(n+1, ·)` 单调）。
-无新 binder / Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,26 +8,23 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- **SCRS⁺ ⇒ 细窗口投影 `hfine`（`_RU`，PROVED）**：SCRS⁺ 的 `F₀ q₀ records` 上，字段 (9) 去掉
-delta / neckRadius / fixed / recenter 等式与 nominal / delta / order / neck / 帽等式，只留
-`hanchor0_hPN_frame_RU` 所需部分；另给 `hanti`、`hder`、粗 records 的 `hasCanonicalWindow`。 -/
 theorem hfine_of_scrsPlus_RU {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
     (hS : SameConstructionRetentionSupplyPlus_C11GT6 T) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : CutoffRecords_C11S F q),
       F.tower = T.toChain.tower ∧ AntitoneOn q.neckRadius (Ici 0) ∧
       TimeDerivativeSupply_C11E F q.neckRadius Γ.Ctime ∧
@@ -72,20 +47,17 @@ theorem hfine_of_scrsPlus_RU {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     linkedCanonicalWindow_hasCanonicalWindow_C11E _ (hlink i hi b),
     fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **hPN 帧 `hanchor0`，K 帧 records 内部化（`_RU`，PROVISIONAL[`hsupA`（FRESH 合同）、`hder`、
-`hsepρ`（粗 records 改述）、`records / hfine`（SCRS⁺ 投影，`hfine_of_scrsPlus_RU` 付）、`hpinchK0`]）**：
-见文件头。相对 G9S 删去 `p / recordsK / hcanK / hacc / hrad / hord`。 -/
 theorem hanchor0_hPN_frame_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεcone : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (T₀o : ℕ → ℝ)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
@@ -109,7 +81,7 @@ theorem hanchor0_hPN_frame_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ (2 : ℕ) < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ (2 : ℕ)
@@ -121,7 +93,7 @@ theorem hanchor0_hPN_frame_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
       (Ho k).castRescale_P6X (pow_pos (hr k) 2) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - (1 : ℝ) ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀o k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -178,11 +150,9 @@ theorem hanchor0_hPN_frame_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
     seedTrace σ y R hsT has L hRdef hRpos hRle hL hgood hwin hwinF hceil hyball hgate
     hpinchK0 jv hjt htj hsepρ A' hA'
   have hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-  -- 第 `l` 档细窗口：`(D, ζ, m) = (l + 1, 1/(l + 1), l + 2)`
   choose T₀f hT₀f using fun l : ℕ =>
     hfine ((l : ℝ) + 1) (1 / ((l : ℝ) + 1)) (l + 2) (by positivity)
   choose pf hradf haccf hordf recf hcanf hscf using hT₀f
-  -- K 帧晚窗落在第 `l` 档阈值之后（`k ≥ ⌈2 T₀(l)⌉`）
   have hlate : ∀ (l k : ℕ), ⌈2 * T₀f l⌉₊ ≤ k → ∀ i : Fin (K k).eventCount,
       (Tn k : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2 ≤ (K k).time i.succ →
       T₀f l ≤ (F.tower.history (ind k)).time i.succ := by
@@ -219,7 +189,6 @@ theorem hanchor0_hPN_frame_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hφ1 : ∀ l : ℕ, (l : ℝ) + 1 ≤ (φ l : ℝ) + 1 := fun l => by
     have := (Nat.cast_le (α := ℝ)).mpr (hφle l)
     linarith
-  -- 细 / 粗 neck scale（重标度后）相等
   have hsc : ∀ (l : ℕ) (i : Fin (K (φ l)).eventCount)
       (h' : T₀f l ≤ (F.tower.history (ind (φ l))).time i.succ)
       (b : ((K (φ l)).toHistory.event i).RetainedBoundaryIndex),
@@ -265,29 +234,13 @@ theorem hanchor0_hPN_frame_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h2 : ((⌈Q₀⌉₊ : ℕ) : ℝ) ≤ (l : ℝ) + 2 := by exact_mod_cast (show ⌈Q₀⌉₊ ≤ l + 2 by omega)
   exact mul_le_mul_of_nonneg_right ((Nat.le_ceil Q₀).trans h2) (hRpos (φ l)).le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- consumer：SCRS⁺ 的投影喂 `hanchor0_hPN_frame_RU`（同一 `F q records`；`pF := q`）。 -/
-example {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
-    (hS : SameConstructionRetentionSupplyPlus_C11GT6 T) {ε C1 C2 : ℝ}
-    (hεcone : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2) (T₀o : ℕ → ℝ)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
-    {A : ℝ} (hA : 1 < A) (ind : ℕ → ℕ) : True := by
-  obtain ⟨F, q, records, -, hanti, hder, -, hfine⟩ := hfine_of_scrsPlus_RU hS
-  have _h := fun hsupA => hanchor0_hPN_frame_RU (F := F) (C1 := C1) hεcone hC2 hanti hder T₀o
-    hsupA hphi hθ₀ records hfine hA ind
-  trivial
-
-/-- consumer：签名稳定。 -/
-example : type_of% @hanchor0_hPN_frame_RU := @hanchor0_hPN_frame_RU
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

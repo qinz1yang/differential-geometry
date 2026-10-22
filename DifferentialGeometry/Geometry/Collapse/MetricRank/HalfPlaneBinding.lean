@@ -1,24 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
 
-/-!
-# The pointed half-plane obstruction at the KL level (review 75, section C.5, S-X144 group G4)
-
-`not_splitting_ge_two_at_halfplane_boundary_SMR`: if `π : B(p, 6) → H` (the closed upper half
-plane of `ℝ²`) has additive distortion `ε_m ≤ 1/100` and sends the base point to `(0, h)`,
-`0 ≤ h ≤ 1/20`, then for `β ≤ 3/20`, every `n ≥ 2` and every metric factor `Y` there is no
-Kleiner-Lott `β`-approximation from `(X, p)` to `ℝⁿ ×₂ Y` at `(0, q)`. The pointedness enters only
-through `‖π p‖ ≤ 1/20` (`..._of_norm_le_SMR`, the strengthening).
--/
-
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
-/-- Images of vertices as in `exists_images_of_vertices_SMR`, together with the information that
-each image is the `π`-image of a point of `B(p, 6)` (needed for a constraint such as "`π` takes
-values in a half plane"). -/
 theorem exists_images_with_sources_SMR {X : Type*} [MetricSpace X] {W Y : Type*} [MetricSpace W]
     [MetricSpace Y] {n : ℕ} {p : X} {q : Y} {β εm : ℝ} (hβ : β ≤ 3 / 20)
     (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β)
@@ -60,8 +47,6 @@ theorem exists_images_with_sources_SMR {X : Type*} [MetricSpace X] {W Y : Type*}
     rw [abs_le] at h2
     linarith [h2.1, h2.2]
 
-/-- **C.5 (strengthened): the pointed half-plane obstruction**, with the pointedness used only
-as `‖π p‖ ≤ 1/20`. -/
 theorem not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR {X : Type*} [MetricSpace X]
     {p : X} {β εm : ℝ} (hβ : β ≤ 3 / 20) (hεm : εm ≤ 1 / 100)
     (π : X → EuclideanSpace ℝ (Fin 2))
@@ -95,8 +80,6 @@ theorem not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR {X : Type*} [M
     rw [dist_eq_norm, hside i j hij, abs_lt] at h
     linarith [h.1, h.2]
 
-/-- **C.5, verbatim form**: `π p = (0, h)` with `0 ≤ h ≤ 1/20` (coordinates `π p 0 = 0`,
-`π p 1 = h`). -/
 theorem not_splitting_ge_two_at_halfplane_boundary_SMR {X : Type*} [MetricSpace X] {p : X}
     {β εm h : ℝ} (hβ : β ≤ 3 / 20) (hεm : εm ≤ 1 / 100) (π : X → EuclideanSpace ℝ (Fin 2))
     (hπ : ∀ x ∈ Metric.ball p 6, ∀ y ∈ Metric.ball p 6, |(dist x y - ‖π x - π y‖)| ≤ εm)
@@ -109,7 +92,6 @@ theorem not_splitting_ge_two_at_halfplane_boundary_SMR {X : Type*} [MetricSpace 
   rw [hp0, hp1] at hsq
   nlinarith [norm_nonneg (π p)]
 
-/-- **C.5, `HasEuclideanSplitting` form** for every `n ≥ 2` (rank two and rank three alike). -/
 theorem not_hasEuclideanSplitting_ge_two_at_halfplane_boundary_SMR {X : Type u} [MetricSpace X]
     {p : X} {β εm h : ℝ} (hβ : β ≤ 3 / 20) (hεm : εm ≤ 1 / 100)
     (π : X → EuclideanSpace ℝ (Fin 2))
@@ -120,9 +102,6 @@ theorem not_hasEuclideanSplitting_ge_two_at_halfplane_boundary_SMR {X : Type u} 
   rintro ⟨Y, mY, q, hne⟩
   exact not_splitting_ge_two_at_halfplane_boundary_SMR hβ hεm π hπ hH hh0 hh1 hp0 hp1 hn q hne
 
-/-- **Consumer (explicit numbers, half plane).** In the closed upper half plane
-`H = {v : ℝ² | 0 ≤ v₁}` the point `(0, 1/50)` (at distance `1/50 ≤ 1/20` from the boundary) has
-no Euclidean splitting of rank two at the tolerance `3/20` (`π = id`, `ε_m = 0`). -/
 theorem halfplane_boundary_point_not_splitting_two_SMR :
     ¬ HasEuclideanSplitting.{0, 0}
       (⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ :
@@ -133,7 +112,6 @@ theorem halfplane_boundary_point_not_splitting_two_SMR :
   rw [Subtype.dist_eq, dist_eq_norm]
   simp
 
-/-- **Consumer (explicit numbers).** The same point has no Euclidean splitting of rank three. -/
 theorem halfplane_boundary_point_not_splitting_three_SMR :
     ¬ HasEuclideanSplitting.{0, 0}
       (⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ :
@@ -144,4 +122,4 @@ theorem halfplane_boundary_point_not_splitting_three_SMR :
   rw [Subtype.dist_eq, dist_eq_norm]
   simp
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

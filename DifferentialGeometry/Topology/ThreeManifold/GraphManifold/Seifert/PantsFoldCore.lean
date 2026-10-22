@@ -1,31 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldInjective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreJordan
 
-/-!
-# The K16f fold with its core replaced by a diffeomorphism
-
-Packet K16f, tier 2 (Jordan core step, design D13 §7–§8). On the open annulus
-`1/10 - 1/250 < ‖z - foldCenter‖ < 1/10 + 1/250` the fold `foldMap` is a smooth injective map
-with nonzero Jacobian, and the outward ray from `foldMap z₀`, `z₀ = foldCenter + (51/500) i`,
-misses the image of the core circle, whose points have modulus at most `foldRho (47/100)`
-(`norm_foldMap_sphere_le`). `exists_core_replacement` gives a plane diffeomorphism `Q` equal to
-`foldMap` near the circle; `exists_foldCore` sets `F = Q` on the open core disc and `F = foldMap`
-elsewhere. `Q` maps the core disc into the open upper half `foldPantsUpper` of the pants, since
-every point outside it lies on an unbounded ray missing that half (`foldMap_outside_ray`), and
-it misses the image of the rest of the triangle, since every such image point lies on the image
-of a three-segment path ending high in the cusp `∞` followed by an outward ray
-(`exists_unbounded_of_outside`). Hence `F` is smooth with nonzero Jacobian on the upper
-half-plane, injective on the triangle and maps it into `pantsPlus`, its interior into
-`foldPantsUpper`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem sq_lt_of_norm_sub_foldCenter_gt {z : ℂ} {a : ℝ} (ha : 0 ≤ a) (h : a < ‖z - foldCenter‖) :
     a ^ 2 < (z.re - 1 / 4) ^ 2 + (z.im - 37 / 100) ^ 2 := by
@@ -424,4 +406,4 @@ theorem exists_foldCore :
     · rw [hF1 z (not_lt.1 h)]
       exact ⟨(foldMap_mem_pantsPlus (triangleInterior_subset hz)).1, foldMap_im_pos hz⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

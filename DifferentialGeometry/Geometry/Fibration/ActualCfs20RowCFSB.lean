@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStagePerturbedRows
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoiceApplications
 import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
 
-/-!
-# CFS20 on the actual data: explicit three-stage tolerance budgets
-
-Blueprint `master207B.tex`, CFS20 (`prop:fibration-adjustment-budget-order`, B:3117–3190). On the
-actual packets (`F = 𝓔⁰`, `‖D𝓔⁰‖ ≤ L₀ = gafDerivativeBound`, GAF01 / CGP02), at an actual stage
-`st` with CFS15's native output `O` (accuracy `ε = ε_st ≤ 1/10`, radius `Σ_st ρ ∘ sel`, plane slot)
-and a cutoff `ψ ∈ [0,1]` with derivative constant `b` (CFS17–CFS18 inputs), the row's choice
-
-* `α = min{c/(16(1+b)(1+L₀)), μ/(8(1+L₀))}`, `ν ≤ Γ ≤ c/16`, `ε ≤ min{1/10, α}`, `Σ ≤ 1/2`, and
-  preceding errors `E, H₀ ≤ t = min{3Σ/10, α, 1}`
-
-gives, for the adjusted map `g = Ψ ∘ f` (`Ψ = adjustmentMap Q_st P ψ`, `P = O.ambient`, CFS17 of
-lane C14-CFS-A): cumulative value error `≤ 3c/16`, derivative error `≤ 3c/8` (both `< c`), the rank
-perturbation `ε(L₀ + H₀) + H₀ < μ`, hence a submersion to `W_st⁰` at every plateau point
-(`cfs20_row_CFSB`). The three stages can be chosen in the order
-`c₃; Γ₃, ε₃, Σ₃; c₂; …; c₁; Γ₁, ε₁, Σ₁` with `c₂ ≤ t₃`, `c₁ ≤ t₂` and the actual constants
-`b = C = gafCutoffConstant`, `L₀ = gafDerivativeBound`, `μ = 1/2`, and CFS25's `4κ/5` added
-(`cfs20_order_CFSB`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,12 +28,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- **CFS20** (`prop:fibration-adjustment-budget-order`) at an actual stage. With CFS20's choice
-(`α`, `ν ≤ c/16`, `ε ≤ α`, `Σ ≤ 1/2`, `E, H₀ ≤ t`), the CFS17 inputs at `p` (localization on the
-closed support, prior value / derivative errors `E`, `H₀`, cutoff derivative `≤ b/ρ`, normal error
-`ν`), the adjusted map has value error `≤ (3c/16)ρ(p)` and derivative error `≤ (3c/8)|w|_g`, both
-strictly below `c`, the rank perturbation is `< μ`, and at a plateau point `ψ(f p) = 1` with rank
-margin `μ` on a `k_st`-dimensional `V`, `d(P ∘ π_st ∘ f)_p` is onto `T W_st⁰`. -/
 theorem cfs20_row_CFSB
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -150,12 +124,6 @@ theorem cfs20_row_CFSB
     (mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)), by linarith, by linarith, hb3,
     fun hpl V hV hVpos hVlow => h3 hpl μr V hV hVpos hVlow hb3⟩
 
-/-- **CFS20's order** on the actual constants (`b = C = gafCutoffConstant`,
-`L₀ = gafDerivativeBound`, rank margin `μ = 1/2`, CFS25's `4κ/5` added): for CFS15's modulus
-`Ξ_j` (positive, `→ 0`), the numbers can be chosen in the order
-`c₃; Γ₃, ε₃, Σ₃; c₂; …; c₁; Γ₁, ε₁, Σ₁` with `c₂ ≤ t₃`, `c₁ ≤ t₂`, and at every stage
-`0 < c ≤ 1`, `Γ ≤ c/16`, `ε = Ξ(Γ) ≤ min{1/10, α}`, `0 < Σ ≤ min{1/2, ε/640}`.
-(Index `0, 1, 2` of `Fin 3` is stage `1, 2, 3`.) -/
 theorem cfs20_order_CFSB (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 0 < Γ → 0 < Ξ j Γ)
     (hΞ : ∀ j, Tendsto (Ξ j) (𝓝[>] 0) (𝓝 0)) :
     ∃ c Γ S : Fin 3 → ℝ,

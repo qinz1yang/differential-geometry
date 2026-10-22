@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 
-/-!
-# The surface structure of the factor of a slim product model (LFR20 item 3, producer)
-
-Lane LFR20-CMP, packet 2. `nonempty_slimSurfaceFactor`: every LC81 slim product model
-`P : SlimProductModel c K` (`K ≥ 4`) whose model `P.N` carries an orientation has a
-`SlimSurfaceFactor P`: a smooth oriented surface `S`, isometric to `P.W` through `ψ`, with a
-`C^{K-1}` metric `κ` of nonnegative curvature inducing its distance, and `N = ℝ × S` as a `C^K`
-Riemannian product through the SAME splitting `P.e`.
-
-Source: LFR16's surface clause on the model's own data (`P.G`, `P.enorm`, `P.sectional_nonneg`,
-`P.e`): the smooth carrier `surfaceFactor_smoothCarrier_oriented_noncompact` (oriented from the
-given orientation of `N` and the ordered normal factor `∂_t`) and the product map
-`splittingProductDiffeomorph` of `exactSplitting_regularity`, composed with the carrier map.
-Threshold producers of the orientation: `slimChart_model_comparison_threshold`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +11,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
-  DifferentialGeometry.Topology.Manifold GC.MetricGeometry
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -50,8 +34,6 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-/-- A surface metric of natural order `(K - 2) + 1`, re-indexed at order `K - 1`. The inner
-product is unchanged. -/
 def surfaceMetricReindex {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S]
     [IsManifold (𝓡 2) ∞ S] (K : ℕ) (hK : 2 ≤ K)
     (κ : ContMDiffRiemannianMetric (𝓡 2) ((K - 2 + 1 : ℕ) : ℕ∞ω) E2
@@ -63,7 +45,6 @@ def surfaceMetricReindex {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S]
         rw [show K - 2 + 1 = K - 1 by omega]
       exact h ▸ κ.contMDiff }
 
-/-- The differential of `q ↦ Ψ (q.1, φ q.2)` (general manifolds). -/
 theorem mfderiv_comp_prodMap_id_apply {EZ ES EN : Type*} [NormedAddCommGroup EZ]
     [NormedSpace ℝ EZ] [NormedAddCommGroup ES] [NormedSpace ℝ ES] [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] {HZ HS HN : Type*} [TopologicalSpace HZ] [TopologicalSpace HS]
@@ -80,11 +61,6 @@ theorem mfderiv_comp_prodMap_id_apply {EZ ES EN : Type*} [NormedAddCommGroup EZ]
     mfderiv_prodMap mdifferentiableAt_id hφ, mfderiv_id]
   rfl
 
-/-- **The product clauses through a carrier** (abstract form). If `Ψ : ℝ × Z → N`,
-`Ψ (t, z) = e⁻¹(t, (e (ι z))_W)`, is `C^n` with `C^n` inverse and `Ψ^* b_N = dt² + b_Z`, and
-`φ : S → Z` is `C^n` with `C^n` inverse, `b_S = φ^* b_Z`, and `ψ s = (e (ι (φ s)))_W`, then
-`(t, s) ↦ e⁻¹(t, ψ s)` is `C^n` with `C^n` inverse `x ↦ ((e x)_ℝ, ψ⁻¹ (e x)_W)` and pulls `b_N`
-back to `dt² + b_S`. -/
 theorem carrier_product_fields {EZ : Type*} [NormedAddCommGroup EZ] [NormedSpace ℝ EZ]
     {N Z S W : Type*} [MetricSpace N] [ChartedSpace E3 N] [TopologicalSpace Z]
     [ChartedSpace EZ Z] [MetricSpace S] [ChartedSpace E2 S] [MetricSpace W]
@@ -141,7 +117,6 @@ theorem carrier_product_fields {EZ : Type*} [NormedAddCommGroup EZ] [NormedSpace
       mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq v,
       mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq w, hΨmet, ← hκ]
 
-/-- **The surface structure of the factor of a slim product model.** -/
 theorem nonempty_slimSurfaceFactor {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}

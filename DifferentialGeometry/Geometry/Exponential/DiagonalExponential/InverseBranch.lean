@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

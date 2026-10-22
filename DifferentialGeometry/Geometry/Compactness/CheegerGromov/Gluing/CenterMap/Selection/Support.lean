@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Scale
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -1111,7 +1112,6 @@ theorem MetricCompactnessAssumptions.exists_atom_support_fin
         simpa only [Function.id_def] using hB) hz (by
           simpa only [gammaPhi, hslot] using hweight)
     simpa only [Jinf, gammaPhi, hslot, Lphi, NetLimitData.subseq_lamInf] using hmem
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

@@ -162,7 +162,7 @@ theorem deriv_height_ne_zero_of_captured_geodesic_in_cusp
     exact (hΦ.quadratic_bounds hz v).2
   have hdistR : riemannianEDistOf g o (Φ.symm (γ 1)) < ENNReal.ofReal R :=
     hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hsmallR)
-  have hforward := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hforward := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
     g gTarget Φ o (Φ.symm (γ 1)) hR hLpos hΦ.1 hupper hdistR
   have hright : (Φ : M → N) (Φ.symm (γ 1)) = γ 1 := Φ.right_inv hend.1
   have hforward' : riemannianEDistOf gTarget (Φ o) (γ 1) ≤

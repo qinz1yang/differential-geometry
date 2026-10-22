@@ -23,7 +23,7 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
 open DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
 open DifferentialGeometry
 open DifferentialGeometry.Analysis
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff Topology InnerProductSpace
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -37,10 +37,8 @@ attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCollarInhabitant
 
-/-- Metric and chart instances for the concrete cap surface. -/
 local instance capE2ChartedSpace : ChartedSpace E2 E2 := chartedSpaceSelf E2
 
-/-- Centre of the concrete edge chart. -/
 def capChartCenter : E3 := capExampleAxis 0
 
 theorem capChartCenter_coord : capThreeCoord capChartCenter = 0 := by
@@ -52,23 +50,16 @@ theorem capChartCenter_axis : capChartCenter ∈ capThreeAxis := by
 
 section ChartSplit
 
-/-- Metric and chart instances for the concrete cap surface. -/
 local instance capChartSurfaceMetric : MetricSpace E2 :=
   EdgeCapSplitting.capSurfaceMetricSpace
-/-- Metric and chart instances for the concrete cap surface. -/
 local instance capChartSurfaceEDist : EDist E2 := EdgeCapSplitting.capSurfaceEDist
-/-- Metric and chart instances for the concrete cap surface. -/
 local instance capChartSurfaceDist : Dist E2 := EdgeCapSplitting.capSurfaceDist
-/-- Metric and chart instances for the concrete cap surface. -/
 local instance capChartSurfaceUniform : UniformSpace E2 := EdgeCapSplitting.capSurfaceUniform
-/-- Metric and chart instances for the concrete cap surface. -/
 local instance capChartSurfaceEMetric : PseudoEMetricSpace E2 :=
   EdgeCapSplitting.capSurfaceEMetric
-/-- Metric and chart instances for the concrete cap surface. -/
 local instance capChartSurfacePseudo : PseudoMetricSpace E2 :=
   EdgeCapSplitting.capSurfacePseudo
 
-/-- Product isometry centred at the collar chart centre. -/
 noncomputable def capChartSplitIsometry : E3 ≃ᵢ WithLp 2 (ℝ × E2) :=
   physicalProductIsometry.trans
     ((realShift (capThreeCoord capChartCenter)).withLpProdCongr 2
@@ -113,7 +104,6 @@ theorem capChartCoord_lipschitz :
       have hd : 0 ≤ dist x y := dist_nonneg
       nlinarith
 
-/-- Pointed plane approximation at a high radius collar point. -/
 noncomputable def capChartPlaneApprox {x : E3}
     (hxcenter : x ∈ ball capChartCenter (100 * capExampleDelta))
     (hxF : capExampleDelta / 10 ≤ capExampleF x) :
@@ -139,14 +129,14 @@ noncomputable def capChartPlaneApprox {x : E3}
     have hmargy := collar_ball_margin x y hxF hywide
     have hmargz := collar_ball_margin x z hxF hzw
     have he := capExampleEpsilon_pos
-    have ht := PDE.RicciFlow.StandardCap.transitionEnd_pos
+    have ht := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
     have hprod : 0 ≤ capExampleEpsilon *
-        (PDE.RicciFlow.StandardCap.transitionEnd + 9) := by positivity
+        (DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 9) := by positivity
     have hzy : (capProductCoordinates.symm y).2 ≠ 0 :=
       axisRadius_ne_zero (by nlinarith [hmargy, hprod])
     have hzz : (capProductCoordinates.symm z).2 ≠ 0 :=
       axisRadius_ne_zero (by nlinarith [hmargz, hprod])
-    have hend : PDE.RicciFlow.StandardCap.transitionEnd ≤
+    have hend : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ≤
         capExampleEpsilon⁻¹ * axisRadius z := by
       apply (le_inv_mul_iff₀ capExampleEpsilon_pos).mpr
       nlinarith [hmargz, hprod, mul_pos he ht]
@@ -183,7 +173,6 @@ noncomputable def capChartPlaneApprox {x : E3}
     rw [Metric.infDist_zero_of_mem hm]
     norm_num
 
-/-- Lifted carrier for the cap surface chart. -/
 abbrev CapChartY := ULift E2
 
 noncomputable instance capChartYMetric : MetricSpace CapChartY := by
@@ -194,32 +183,23 @@ noncomputable instance capChartYMetric : MetricSpace CapChartY := by
 
 section LiftedChartSplit
 
-/-- Metric instances used by the lifted cap chart. -/
 local instance capLiftSourceMetric : MetricSpace E2 :=
   EdgeCapSplitting.capSurfaceMetricSpace
-/-- Metric instances used by the lifted cap chart. -/
 local instance capLiftSourceEDist : EDist E2 := EdgeCapSplitting.capSurfaceEDist
-/-- Metric instances used by the lifted cap chart. -/
 local instance capLiftSourceDist : Dist E2 := EdgeCapSplitting.capSurfaceDist
-/-- Metric instances used by the lifted cap chart. -/
 local instance capLiftSourceUniform : UniformSpace E2 := EdgeCapSplitting.capSurfaceUniform
-/-- Metric instances used by the lifted cap chart. -/
 local instance capLiftSourceEMetric : PseudoEMetricSpace E2 :=
   EdgeCapSplitting.capSurfaceEMetric
-/-- Metric instances used by the lifted cap chart. -/
 local instance capLiftSourcePseudo : PseudoMetricSpace E2 :=
   EdgeCapSplitting.capSurfacePseudo
-/-- Metric instances used by the lifted cap chart. -/
 local instance capLiftTargetMetric : MetricSpace CapChartY := capChartYMetric
 
-/-- Auxiliary construction for the concrete edge collar inhabitant. -/
 noncomputable def capChartLiftIsometry : E2 ≃ᵢ CapChartY where
   toEquiv := Equiv.ulift.symm
   isometry_toFun := by
     intro x y
     simp
 
-/-- Splits the lifted cap chart at its collar centre. -/
 noncomputable def capChartLiftSplitIsometry :
     E3 ≃ᵢ WithLp 2 (ℝ × CapChartY) :=
   physicalProductIsometry.trans
@@ -246,7 +226,6 @@ theorem capChartLiftSplitIsometry_fst (x : E3) :
 
 end LiftedChartSplit
 
-/-- Scale parameter for the cap chart transition. -/
 def capChartB : ℝ := 1 / (200 * capExampleDelta)
 
 theorem capChartB_pos : 0 < capChartB := by
@@ -264,7 +243,6 @@ theorem capChartB_lt_one : capChartB < 1 := by
   apply (div_lt_one (by positivity)).2
   nlinarith [capExampleDelta_large]
 
-/-- Split chart approximation on the cap collar. -/
 noncomputable def capChartSplitApprox :
     KleinerLottApprox capChartCenter
       (WithLp.toLp 2 ((0 : ℝ), ULift.up (capProductCoordinates.symm capChartCenter).2))
@@ -360,7 +338,6 @@ theorem capChart_cutoff_eq_one :
   rw [hext, hcoord_profile, hheight_profile]
   norm_num
 
-/-- Native two dimensional chart map on the collar. -/
 def capChartJ (x : E3) : E2 :=
   edgeReferenceCoordinates ![capThreeCoord, capExampleF] x
 
@@ -372,7 +349,6 @@ private def rayParametersCLM : E2 →L[ℝ] ℝ × ℝ :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).toContinuousLinearMap.comp
     planeReferenceIsometry.symm.toContinuousLinearMap
 
-/-- Linear parameters for the fixed angle radial ray. -/
 def rayParameters (z : E2) : ℝ × ℝ := rayParametersCLM z
 
 private def rayCoordinatesCLM (θ : AddCircle (1 : ℝ)) : E2 →L[ℝ] ℝ × E2 :=
@@ -380,7 +356,6 @@ private def rayCoordinatesCLM (θ : AddCircle (1 : ℝ)) : E2 →L[ℝ] ℝ × E
     ((ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight
       (capExampleEpsilon⁻¹ • (capAngle θ).val))).comp rayParametersCLM
 
-/-- Ray with a fixed circle angle in product coordinates. -/
 def fixedAngleRay (θ : AddCircle (1 : ℝ)) (z : E2) : E3 :=
   capProductCoordinates (rayCoordinatesCLM θ z)
 
@@ -604,7 +579,6 @@ theorem capChartJ_lipschitz_local {x : E3}
     planeReferenceIsometry.dist_map]
   exact physicalPlane_nonexpanding y z
 
-/-- Concrete EdgeChart on the capped three dimensional collar. -/
 noncomputable def capExampleEdgeChart :
     EdgeChart capExampleMetric capExampleMetricNorm capExampleDelta
       (1 / 50) (1 / 1000000) capChartB (1 / 50) (1 / 100)
@@ -770,7 +744,6 @@ theorem capExampleEdgeChart_boundary_on_slab :
   funext y
   rfl
 
-/-- Cutoff supported inside the chart radius. -/
 noncomputable def capChartCutoff : E3 → ℝ :=
   (Subtype.val : ball capChartCenter (100 * capExampleDelta) → E3).extend
     (fun x => edgeCoordinateProfile (capThreeCoord x.val / capExampleDelta) *
@@ -871,7 +844,6 @@ theorem capSlabChart_eq_packetChart :
         (M := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab)
       euclideanThreeProdHomeomorph := rfl
 
-/-- Finite order ambient Riemannian metric for the product model. -/
 noncomputable def capProductMetricG :
     Bundle.ContMDiffRiemannianMetric (𝓘(ℝ, E3)) 4 E3
       (TangentSpace (𝓘(ℝ, E3)) : E3 → Type _) := by
@@ -884,25 +856,18 @@ noncomputable def capProductMetricG :
   }
   exact capExampleMetric.contMDiff.of_le (by norm_num)
 
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceMetricSpace : MetricSpace E2 :=
   EdgeCapSplitting.capSurfaceMetricSpace
 local instance capProductSurfaceSigma : SigmaCompactSpace E2 := by infer_instance
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceEDist : EDist E2 :=
   EdgeCapSplitting.capSurfaceEDist
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceDist : Dist E2 := EdgeCapSplitting.capSurfaceDist
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceUniform : UniformSpace E2 :=
   EdgeCapSplitting.capSurfaceUniform
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceEMetric : PseudoEMetricSpace E2 :=
   EdgeCapSplitting.capSurfaceEMetric
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfacePseudo : PseudoMetricSpace E2 :=
   EdgeCapSplitting.capSurfacePseudo
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceBundle :
     RiemannianBundle (TangentSpace (𝓡 2) : E2 → Type _) :=
   ⟨(scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).toRiemannianMetric⟩
@@ -911,7 +876,6 @@ local instance capProductSurfaceRiemannian : IsRiemannianManifold (𝓡 2) E2 :=
     (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos)
 local instance capProductSurfaceComplete : CompleteSpace E2 :=
   (scaledCapComplete capExampleEpsilon capExampleEpsilon_pos).complete
-/-- Finite order scaled cap metric on the surface factor. -/
 noncomputable def capProductMetricKappa :
     Bundle.ContMDiffRiemannianMetric (𝓡 2) 4 E2
       (TangentSpace (𝓡 2) : E2 → Type _) := by
@@ -926,7 +890,6 @@ noncomputable def capProductMetricKappa :
   exact (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).contMDiff.of_le
     (by norm_num)
 
-/-- Product coordinate diffeomorphism for the collar model. -/
 noncomputable def capProductTheta :
     Diffeomorph ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓘(ℝ, E3)) (ℝ × E2) E3 5 := by
   refine {
@@ -937,7 +900,6 @@ noncomputable def capProductTheta :
   · exact capProductCoordinates.contMDiff_toFun.of_le (by norm_num)
   · exact capProductCoordinates.contMDiff_invFun.of_le (by norm_num)
 
-/-- Identity partial diffeomorphism used by the product model. -/
 noncomputable def capProductEmbedding :
     PartialDiffeomorph (𝓘(ℝ, E3)) (𝓘(ℝ, E3)) E3 E3 5 :=
   DifferentialGeometry.PartialDiffeomorph.ofLE
@@ -953,7 +915,6 @@ theorem capProductSurface_distance_zero (z : E2) :
   rw [ENNReal.toReal_ofReal
     (mul_nonneg capExampleEpsilon_pos.le (norm_nonneg z))]
 
-/-- Concrete finite order EdgeProductModel for the capped collar. -/
 noncomputable def capExampleEdgeProductModel :
     EdgeProductModel capExampleEdgeChart 5 := by
   classical
@@ -1056,7 +1017,6 @@ noncomputable def capExampleEdgeProductModel :
     · change capProductCoordinates (capProductCoordinates.symm y) = y
       exact capProductCoordinates.apply_symm_apply y
 
-/-- Concrete EdgeDiskPacket with regular fibre and boundary suppliers. -/
 noncomputable def capExampleEdgeDiskPacket :
     @EdgeDiskPacket E3 capExampleMetricSpace (chartedSpaceSelf E3)
       (by

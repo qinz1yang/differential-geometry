@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 import DifferentialGeometry.Geometry.Collapse.CirclePacketTwoStratumReordered
 
-/-!
-# S2 (LPA04's single assignment, existing-rows part) in the blueprint parameter order
-
-`eventually_shared_interior_assignment_reordered` is `eventually_shared_interior_assignment`
-(`SharedInteriorAssignment.lean`) with `β` quantified AFTER `w₀` and `w` (blueprint LPA04,
-A:30493–30507). Its `w₀ = min w₁ w₂` comes from LC09 (`exists_kl618_metric_model_tail`) and from
-`eventually_circle_packets_two_stratum_reordered`, neither of which depends on `β`.
-
-The old theorem's tail (rank bound, zero-scale curvature clause, strata trichotomy) is inline, so
-it is copied with the re-chained head.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +10,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
@@ -40,7 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **S2 in the blueprint parameter order** (`w₀` before `β`). -/
 theorem eventually_shared_interior_assignment_reordered (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{u, 0} →

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -443,7 +444,6 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
       D.derivNormSupOn (I := I) K p := rfl
 
 end MetricSourceData
-
 
 end MetricCompactnessCore
 

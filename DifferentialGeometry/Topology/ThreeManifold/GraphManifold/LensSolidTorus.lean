@@ -1,31 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 
-/-!
-# Solid tori in quotients of the three-sphere
-
-Let `T : TwistedCover p e W` be a twisted cover. The Clifford height `‖z₁‖² - ‖z₂‖²` is invariant
-under the twisted action, so it descends to a function `T.height` on `W` which is regular on its
-zero level. Its sublevel set `T.pieceSet = {T.height ≤ 0}`, the image of the solid torus
-`‖z₁‖ ≤ ‖z₂‖`, is a compact manifold with boundary. The invariants
-`w = √2 z₁ (z₂ / ‖z₂‖)^{-e}` and `t = (z₂ / ‖z₂‖)^p` identify it with the closed disc times the
-circle (`T.pieceDiffeo`); the inverse sends `(w, t)` to the class of
-`(w v^e / √2, √(1 - ‖w‖² / 2) v)` for any `p`-th root `v` of `t`.
-
-The map `(u, v, s) ↦ (u v'^e √((1 + s) / 2), v' √((1 - s) / 2))` with `v'^p = v` descends to a
-signed collar `T.seam` of the torus `{T.height = 0}`, with inverse given by
-`(z₁, z₂) ↦ ((z₁/‖z₁‖) (z₂/‖z₂‖)^{-e}, (z₂/‖z₂‖)^p, ‖z₁‖² - ‖z₂‖²)`. Its negative half is the
-half collar `T.collar` of the boundary of the piece, whose boundary torus `T.torusPoint` has disc
-and circle coordinates `(t.1, t.2)` (`T.pieceDiffeo_torusPoint`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
 
@@ -125,7 +107,7 @@ theorem contMDiffAt_twistDiscValue (e : ℤ) {x : LensSphere} (hx : sphereSecond
     ContMDiffAt (𝓡 3) 𝓘(ℝ, ℂ) ∞ (twistDiscValue e) x :=
   (contDiff_mul (𝕜 := ℝ)).contMDiff.contMDiffAt.comp x
     ((contMDiff_circle_coe.contMDiffAt.comp x
-      ((GC.Seifert.contMDiff_circle_zpow (-e)).contMDiffAt.comp x
+      ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-e)).contMDiffAt.comp x
         (contMDiffAt_unitOf_sphereSecond hx))).prodMk_space
       ((contDiff_const_smul (√2 : ℝ)).contMDiff.contMDiffAt.comp x
         contMDiff_sphereFirst.contMDiffAt))
@@ -161,7 +143,7 @@ theorem contMDiff_sectionPoint (e : ℤ) :
     ContMDiff ((𝓡∂ 2).prod (𝓡 1)) (𝓡 3) ∞
       (fun y : UnitDisc.{0} × Circle => sectionPoint e y.1 y.2) :=
   contMDiff_solidTorus_val.comp (solidTorusDiscCircle.symm.contMDiff.comp
-    ((contMDiff_discRotate.comp (((GC.Seifert.contMDiff_circle_zpow e).comp contMDiff_snd).prodMk
+    ((contMDiff_discRotate.comp (((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow e).comp contMDiff_snd).prodMk
       contMDiff_fst)).prodMk contMDiff_snd))
 
 namespace TwistedCover
@@ -349,4 +331,4 @@ theorem pieceDiffeo_symm_apply_val (q : UnitDisc.{0} × Circle) :
 
 end TwistedCover
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

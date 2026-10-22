@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.StageCircleChartTrivOBDd
 
-/-!
-# The circle trivializations of the produced cut (lane S-BD2d, suffix `_OBDd`), group G9
-
-Lane O-BD1 (by S-BD2d), hlift, the cut facts `H`: the four trivialization fields of
-`CircleCutFacts74` (`neighborhood`, `mem_neighborhood`, `trivialization`,
-`projection_trivialization`) for ANY `P : BoundaryStageGeometry74b zc` and the produced good open
-circle base `P.cut.circleBaseOpen` (whatever it is), and the whole `CircleCutFacts74` of the cut.
-
-* `BoundaryStageGeometry74b.circle_charts_OBDd`: the whole-fibre layer's smooth `ℝ² × S¹` chart of
-  `f₁` at `ι b` (`dec.fibres.circle_chart`) gives `σ' = q₀ ∘ φ ∘ (·, 1)` and a local trivialization
-  of the produced `q₀` over `range σ'` (`exists_stageTrivialization_of_chart_OBDd`; the smoothness
-  of `ι` is not used);
-* `BoundaryStageGeometry74b.exists_circleTrivFields_OBDd`: the four fields over `circleBaseOpen`
-  (`exists_circleCutTriv_of_charts_OBDd`);
-* `BoundaryGaf02ChainE.exists_circleCutFacts_OBDd`: `Nonempty (CircleCutFacts74 P.stageGeometry
-  P.cut)` — with G7c's `circle_proper_OBD`, `circle_cbase_compact_OBD` and G7d's
-  `cut_saturation_OBD` (premise `geom`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -61,8 +42,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (P : BoundaryStageGeometry74b zc)
 
 include P in
-/-- **The circle stage is locally trivial over a neighbourhood of every base point**, by the
-smooth `ℝ² × S¹` chart of the whole-fibre layer at the image point. -/
 theorem BoundaryStageGeometry74b.circle_charts_OBDd :
     ∀ b : P.stageGeometry.circle.Base, ∃ N : TopologicalSpace.Opens P.stageGeometry.circle.Base,
       b ∈ N ∧ ∃ T : (TopologicalSpace.Opens.comap P.stageGeometry.circle.proj N)
@@ -106,8 +85,6 @@ theorem BoundaryStageGeometry74b.circle_charts_OBDd :
   exact ⟨0, P.circle_ident.emb.injective ((hσ'ι 0).trans h0)⟩
 
 include P in
-/-- **The four trivialization fields of `CircleCutFacts74` for the produced cut**, over the good
-open circle base `P.cut.circleBaseOpen`. -/
 theorem BoundaryStageGeometry74b.exists_circleTrivFields_OBDd :
     ∃ nb : P.cut.circleBaseOpen → TopologicalSpace.Opens P.cut.circleBaseOpen,
       (∀ c, c ∈ nb c) ∧
@@ -134,8 +111,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
 include C in
-/-- **`CircleCutFacts74` of the produced cut**: trivializations (G9), properness and compact
-remaining base (G7c) and saturation `M₃ = q₀⁻¹(C₁)` (G7d). -/
 theorem exists_circleCutFacts_OBDd (P : BoundaryStageGeometry74b zc)
     (geom : BoundaryGeometricExports74b C.toChain dec) :
     Nonempty (CircleCutFacts74 P.stageGeometry P.cut) := by

@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
 
-
-
-
-
-
-
-
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold
 
@@ -18,8 +11,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 theorem contDiffOn_sourceMetricPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U : Set V}
     (hU : IsOpen U) (hf : ContMDiffOn 𝓘(ℝ, V) 𝓘(ℝ, E) ∞ f U) (v w : V) :
@@ -28,8 +19,6 @@ theorem contDiffOn_sourceMetricPairing
   contDiffOn_sourceSectionPairing g hf
     (contMDiffOn_source_partial hU hf (by simp) v)
     (contMDiffOn_source_partial hU hf (by simp) w)
-
-
 
 theorem exists_bound_iteratedFDeriv_sourceMetricPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U K : Set V}

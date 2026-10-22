@@ -571,25 +571,6 @@ theorem embeddedCellConnectedSum_homeomorph_connectedSumQuotient
     CellAttachment.cellBoundaryThreeHomeomorphSphereTwo eM eN heM heN
   exact ⟨hneck.trans (hpiece.trans (Homeomorph.refl _))⟩
 
-example : Nonempty (ConnectedSumNeck
-      (fun b : CellBoundary 3 => (b, (0 : Icc (0 : ℝ) 1)))
-      (fun b : CellBoundary 3 => (b, (0 : Icc (0 : ℝ) 1)))
-      (Homeomorph.refl (CellBoundary 3))
-    ≃ₜ AdjunctionSpace
-      (fun b : CellBoundary 3 => (b, (0 : Icc (0 : ℝ) 1)))
-      (fun b : CellBoundary 3 => (b, (0 : Icc (0 : ℝ) 1)))) :=
-  connectedSumNeck_homeomorph_adjunctionSpace_of_collar
-    (fun b : CellBoundary 3 => (b, (0 : Icc (0 : ℝ) 1)))
-    (fun b : CellBoundary 3 => (b, (0 : Icc (0 : ℝ) 1)))
-    (by fun_prop) (by fun_prop)
-    (fun b b' h => congrArg (fun z : CellBoundary 3 × Icc (0 : ℝ) 1 => z.1) h)
-    (fun b b' h => congrArg (fun z : CellBoundary 3 × Icc (0 : ℝ) 1 => z.1) h)
-    (Homeomorph.refl (CellBoundary 3)) id Topology.IsEmbedding.id
-    (fun b => rfl)
-    (by
-      rw [Set.image_id]
-      exact isOpen_Iio.preimage (continuous_subtype_val.comp continuous_snd))
-
 theorem exists_embeddedCellConnectedSum_homeomorph_connectedSum
     (M N : ConnectedClosedOrientedManifold.{u} 3)
     (BM : SmoothEmbeddedClosedThreeCellWithCollar M.Carrier)

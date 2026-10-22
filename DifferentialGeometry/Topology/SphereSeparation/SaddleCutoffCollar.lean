@@ -529,7 +529,6 @@ private theorem fderiv_ne_zero_on_reference_wall_graph
   rw [htime] at hv
   exact (hψ t).ne' hv
 
-
 theorem fderiv_ne_zero_on_saddle_cutoff_bottom_boundary
     {F M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : M → F × ℝ) (B : (ℝ × ℝ) ≃ₘ[ℝ] F)

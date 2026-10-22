@@ -14,7 +14,7 @@ open Set Metric Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -105,4 +105,4 @@ theorem exists_discardedCap_model_collar_of_component_diffeomorph
     apply Subtype.ext
     exact (hp q).trans ((hcap q hq).trans (hfe _).symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition

@@ -2,23 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0S
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateApplications
-
-/-!
-The X136 closed-zero singleton on the actual standard round three-sphere. Its auxiliary metric
-and complete carrier coverage are geometric data, not assumed certificate conclusions.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateApplications
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
 local instance sphereDimension : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
@@ -54,4 +48,4 @@ theorem zeroClosedPiece_cover : range zeroClosedPiece.piece.map = univ :=
 def zeroClosedSeed : ClosedDecompositionCertificate zeroW :=
   closedCertificateOfClosedZeroPiece zeroClosedPiece zeroClosedPiece_cover
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

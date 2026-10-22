@@ -1,14 +1,6 @@
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open MeasureTheory MeasureTheory.Measure Filter Function Metric ContinuousLinearMap
@@ -17,7 +9,6 @@ open scoped Topology ContDiff Convolution NNReal
 namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-
 
 def smoothPeriodic (φ : ContDiffBump (0 : ℝ)) (f : ℝ → F) : ℝ → F :=
   φ.normed volume ⋆[lsmul ℝ ℝ, volume] f
@@ -41,7 +32,6 @@ theorem smoothPeriodic_periodic (φ : ContDiffBump (0 : ℝ)) {f : ℝ → F} {T
     smoothPeriodic φ (fun _ => v) = fun _ => v := by
   funext x
   exact φ.normed_convolution_eq_right (fun _ _ => rfl)
-
 
 theorem dist_smoothPeriodic_le (φ : ContDiffBump (0 : ℝ)) {f : ℝ → F}
     (hf : Continuous f) {x ε : ℝ}

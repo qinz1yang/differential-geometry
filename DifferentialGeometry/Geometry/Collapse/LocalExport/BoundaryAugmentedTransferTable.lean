@@ -2,31 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTrans
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecV3
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 
-/-!
-# The transfer layer, table part: the augmented stage table of a port output (lane BAUG-C)
-
-Step 1 of the transfer from the INTERIOR port tables (`PortTargets v3.1`,
-`port_{circle,edge,slim}_interior_table_BAUGP`) to `BoundaryEnhancedPlaneSpecV3` (dry-run table in
-`build-logs/resume/state-BAUG-C.md`), uniform in the stage `st`, the model space `E`, the reference
-coordinates `eta` and the boundary rows `row`, on any parameter slot `Φ`:
-
-* `portTable_BAUGC`: the stage table `BoundaryStageReferences_BIF Φ st E eta row` of the port data
-  `(Ψ, K_int, q̂, q, a)`: model `a ↦ Φ^∂[Ψ_a]` (G1's augmented model with the (BM) blocks of the
-  listed boundary components), pruning `a ↦ K^∂(K_int a)`, coordinates `eta`; the selections and
-  the reference labels from the port clause (SEL);
-* `portTable_plane_BAUGC`: (PDEF) of that table is G1's augmented derivative image
-  `im (ι_int D(K_int Ψ) + Σ_{b listed} slot_b DΦ^∂_b)` (port (M) differentiability);
-* the spec fields that need no boundary geometry: `prune_slot`, `cloud_subset` (slot v2),
-  `dimension` (port (M), (OWN), (Q)), `small_pp` (PP-int), `scale_zero` (SCL), `small_block`
-  (SB-int), `full_marker` (FM*-int), `zero_block` (ZB*-int), and at stage `0` (scale block kept)
-  `radius_mcb` and `preimage_comparable`; at stages `1, 2` `radius_mcb` from the port (MCb) called at
-  `5Σ/4` (`portTable_radius_mcb_of_port_BAUGC`).
-* consumer `portTable_kernel_fields_BAUGC`: the eight kernel / dimension fields together.
-
-The remaining fields `cloudy` and `normal` need the boundary geometry of the collar blocks on the
-reference domains (next modules of the transfer).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,14 +26,11 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-! ### Generic block lemmas (abstract tags; instantiated on `H^∂` below) -/
-
 section Generic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι κ : Type*} [Fintype ι]
   [Fintype κ]
 
-/-- `K^∂ = id` on `H_∂` (the vectors with zero interior slots). -/
 theorem augmentedPrune_eq_self_of_mem_boundary_BAUGC
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     {v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
@@ -66,8 +38,6 @@ theorem augmentedPrune_eq_self_of_mem_boundary_BAUGC
     augmentedPrune_BAUGC Kint v = v :=
   augmentedPrune_eq_self_of_proj_eq_zero_BAUGC Kint (PiLp.ext fun i => hv i)
 
-/-- **A vanishing block of a map has vanishing derivative block**: if `(Φ u)_t = 0` for every `u`
-then `(DΦ(z) v)_t = 0`. -/
 theorem fderiv_apply_block_eq_zero_BAUGC {τ : Type*} [Finite τ]
     {Φ : E → BlockSpace (fun _ : τ => ℝ²)} (t : τ) (h : ∀ u, Φ u t = 0) {z : E}
     (hΦ : DifferentiableAt ℝ Φ z) (v : E) : fderiv ℝ Φ z v t = 0 := by
@@ -83,9 +53,6 @@ theorem fderiv_apply_block_eq_zero_BAUGC {τ : Type*} [Finite τ]
   have h1 := clm_fderiv_of_fixed_BAUGC (blockRestrict (Finset.univ.erase t)) hfix hΦ v
   rw [← h1, blockRestrict_apply, ite_eq_right (Finset.notMem_erase t Finset.univ)]
 
-/-- **(PP-int) / (FM*-int) / (SCL) ⟹ marker kernel**: if the pruned interior model has vanishing
-`t`-marker derivative at `z`, the augmented pruned plane at `z` lies in the kernel of the marker of
-`inl t`. -/
 theorem range_fderiv_augmented_le_ker_marker_BAUGC
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     {Φint : E → BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {z : E}
@@ -99,8 +66,6 @@ theorem range_fderiv_augmented_le_ker_marker_BAUGC
   rw [fderiv_augmented_pruned_BAUGC Kint hint hb]
   exact range_augDeriv_le_ker_marker_BAUGC _ _ t h
 
-/-- **(SB-int) / (ZB*-int) ⟹ block kernel**: a vanishing `t`-block derivative of the pruned
-interior model puts the augmented pruned plane in the kernel of the whole block of `inl t`. -/
 theorem range_fderiv_augmented_le_ker_block_BAUGC
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     {Φint : E → BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {z : E}
@@ -115,8 +80,6 @@ theorem range_fderiv_augmented_le_ker_block_BAUGC
   rw [fderiv_augmented_pruned_BAUGC Kint hint hb]
   exact range_augDeriv_le_ker_block_BAUGC _ _ t h
 
-/-- **(M) + (OWN) + (Q) ⟹ dimension and `L ≤ Q`** (generic): the augmented pruned plane has
-dimension `dim E` and lies in the range of the restriction to `s ⊕ (all boundary tags)`. -/
 theorem augmented_plane_dimension_range_BAUGC [DecidableEq ι] [DecidableEq κ]
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (Φint : E → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ) (Φb : κ → E → ℝ × ℝ) {z : E}
@@ -141,8 +104,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-! ### The stage table of a port output -/
-
 section Table
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
@@ -155,16 +116,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (rpre : Φ.stageCloudEnlarged st → W.pieceInterior ⊤)
   (pre ref : Φ.stageCloud st → W.pieceInterior ⊤)
 
-/-- The augmented reference model of a port output at the centre `a`: `Φ^∂[Ψ_a]` with the (BM)
-blocks `R_a⁻¹𝓑(h_{a,b})` of the listed boundary components (`J_∂(a) = S.boundaryList_BIF st a`). -/
 def portModel_BAUGC (a : W.pieceInterior ⊤) :
     E → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
   augmentedModel_BAUGC (Ψ a) (S.boundaryList_BIF st a)
     (bmBlocks_BAUGC (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))
 
-/-- **The stage table of a port output** (transfer Step 1): PLANES' data `(q̂, q, a, Φ^∂[Ψ],
-K^∂(K_int), eta)` with the port's selections; the (BM) slots and `K_a = id` on `H_∂` hold by
-construction. -/
 def portTable_BAUGC (href : ∀ x, ref x ∈ S.stageCentres_BIF st)
     (hrpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (rpre x).val) = x.1)
     (hpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (pre x).val) = x.1 ∧
@@ -196,14 +152,11 @@ variable (href : ∀ x, ref x ∈ S.stageCentres_BIF st)
     (letI := inducedMetricSpace S.completion.metric
      dist (pre x) (ref x) < stageDomain_BIF Δ st * S.rho (ref x)))
 
-/-- The (BM) blocks of the port model are differentiable everywhere. -/
 theorem portModel_blocks_differentiableAt_BAUGC (a : W.pieceInterior ⊤) (z : E) :
     ∀ i ∈ S.boundaryList_BIF st a, DifferentiableAt ℝ
       (bmBlocks_BAUGC (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a) i) z :=
   fun i _ => differentiableAt_bmBlocks_BAUGC _ (S.rho_pos a).ne' _ _ z i
 
-/-- **(PDEF) of the port table**: at a cloud point `x` with reference `a = ref x` and model
-preimage `q = pre x`, the plane is `im D(K^∂(K_int a) ∘ Φ^∂[Ψ_a])(η_a q)`. -/
 theorem portTable_plane_BAUGC {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hx : x ∈ Φ.stageCloud st) :
     (portTable_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x =
@@ -212,7 +165,6 @@ theorem portTable_plane_BAUGC {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.pac
           E →ₗ[ℝ] BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
   StagePlaneData_PLN.plane_of_mem _ hx
 
-/-- Field `prune_slot` of the port table. -/
 theorem portTable_prune_slot_BAUGC (a : W.pieceInterior ⊤)
     (v : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
     (i : Fin S.packet.cusp.count) :
@@ -220,8 +172,6 @@ theorem portTable_prune_slot_BAUGC (a : W.pieceInterior ⊤)
       v (Sum.inr i) :=
   augmentedPrune_apply_inr_BAUGC (Kint a) v i
 
-/-- Field `dimension` of the port table (port (M) differentiability, (OWN) left inverse, (Q) values
-in `Q_st`; `dim E = k_st`). -/
 theorem portTable_dimension_BAUGC (hdim : Module.finrank ℝ E = gafStageDim st)
     (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] E)
     (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
@@ -248,7 +198,6 @@ theorem portTable_dimension_BAUGC (hdim : Module.finrank ℝ E = gafStageDim st)
       (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) => Module.finrank ℝ P)
       hplane).trans (h.1.trans hdim), hplane.le.trans h.2⟩
 
-/-- Field `small_pp` of the port table (port (PP-int)). -/
 theorem portTable_small_pp_BAUGC (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     (hPP : ∀ x (hx : x ∈ Φ.stageCloud st), ∀ q : W.pieceInterior ⊤,
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
@@ -268,7 +217,6 @@ theorem portTable_small_pp_BAUGC (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff
     ((hM _ ha).differentiable (by norm_num) _)
     (portModel_blocks_differentiableAt_BAUGC st eta row _ _) _ (hPP x hx q hq m hm)
 
-/-- Field `scale_zero` of the port table (port (SCL) at stage `0`). -/
 theorem portTable_scale_zero_BAUGC
     (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     (hSCL : st = 0 → ∀ a ∈ S.stageCentres_BIF st, ∀ u v : E,
@@ -285,8 +233,6 @@ theorem portTable_scale_zero_BAUGC
     (portModel_blocks_differentiableAt_BAUGC st eta row _ _) _
     (hSCL hst _ ha _)
 
-/-- Field `small_block` of the port table (port (SB-int): the whole small block of `K_int a ∘ Ψ_a`
-vanishes). -/
 theorem portTable_small_block_BAUGC
     (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     (hSB : ∀ a ∈ S.stageCentres_BIF st, ∀ m : S.MarkerIdx_BAUGC,
@@ -309,8 +255,6 @@ theorem portTable_small_block_BAUGC
     (fderiv_apply_block_eq_zero_BAUGC _ (hSB _ ha m hm) hd)
 
 open Classical in
-/-- The window radius of the port table: `σρ(q̂ y)` with the port's selection (coercion to `W` in
-the branches, as the port clauses elaborate). -/
 theorem portTable_radius_BAUGC (x₀ : W.pieceInterior ⊤) (σ : ℝ)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     (portTable_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.radius x₀ σ
@@ -322,8 +266,6 @@ theorem portTable_radius_BAUGC (x₀ : W.pieceInterior ⊤) (σ : ℝ)
   · rw [StagePlaneData_PLN.radius, StagePlaneData_PLN.rsel, dite_eq_right hyT, dite_eq_right hyT]
 
 open Classical in
-/-- Field `full_marker` of the port table (port (FM*-int) at `σ' = σ`; the window radius
-`σρ(q̂ ·)` of the table is literally the port's). -/
 theorem portTable_full_marker_BAUGC
     (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     (hFM : ∀ εc σ' : ℝ, 0 < εc → 0 ≤ σ' → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
@@ -363,7 +305,6 @@ theorem portTable_full_marker_BAUGC
     (portModel_blocks_differentiableAt_BAUGC st eta row _ _) _ hF.2
 
 open Classical in
-/-- Field `zero_block` of the port table (port (ZB*-int) at `σ' = σ`). -/
 theorem portTable_zero_block_BAUGC
     (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     (hZB : ∀ εc σ' : ℝ, 0 < εc → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
@@ -409,16 +350,11 @@ theorem portTable_zero_block_BAUGC
 
 end Table
 
-/-! ### Scale comparisons -/
-
 section Scale
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
 
-/-- **`radius_mcb` from a kept scale block** (stage `0`): the scale of a preimage is the scale
-marker of its image, a `1`-Lipschitz functional, so `|ρ(q̂ x) − ρ(q̂ y)| ≤ ‖x − y‖` on the enlarged
-cloud and BAUG-C's (MCb) arithmetic applies. -/
 theorem radius_mcb_of_scale_kept_BAUGC {st : Fin 3} (hsc : S.scaleTag_BAUGA ∈ Φ.stageTags st)
     {sg : ℝ} (hsg : 0 < sg) :
     ∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
@@ -441,8 +377,6 @@ theorem radius_mcb_of_scale_kept_BAUGC {st : Fin 3} (hsc : S.scaleTag_BAUGA ∈ 
   rw [hrx, hry] at hd
   exact hlip.trans hd
 
-/-- **`preimage_comparable` from a kept scale block** (stage `0`): two preimages of the same point
-have the same scale. -/
 theorem preimage_comparable_of_scale_kept_BAUGC {st : Fin 3}
     (hsc : S.scaleTag_BAUGA ∈ Φ.stageTags st) :
     ∀ x ∈ Φ.stageCloudEnlarged st, ∀ q₁ q₂ : W.pieceInterior ⊤,
@@ -455,8 +389,6 @@ theorem preimage_comparable_of_scale_kept_BAUGC {st : Fin 3}
   rw [he]
   linarith only [hp]
 
-/-- **`radius_mcb` from the port (MCb) called at `5Σ/4`** (stages `1, 2`): the port's buffer
-`L'' = 4L'/5` gives the spec's buffer `L'`. -/
 theorem radius_mcb_of_port_BAUGC {st : Fin 3} {sg : ℝ}
     (hMCb : ∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
         W.pieceInterior ⊤,
@@ -494,17 +426,11 @@ theorem radius_mcb_of_port_BAUGC {st : Fin 3} {sg : ℝ}
 
 end Scale
 
-/-! ### Consumer -/
-
 section Consumer
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM}
 
-/-- **Consumer: the circle stage of the actual slot v2** — for port data on the circle stage
-(`ℝ²`, `S.circleEta_BIF`, `S.circleRow_BIF`) with (SEL), (M), (OWN), (Q), the port table has the
-spec fields `prune_slot`, `cloud_subset`, `dimension`, `radius_mcb` and `preimage_comparable` (scale
-block of `Q₁^∂`). -/
 theorem portTable_circle_fields_BAUGC (hΔ : 0 ≤ Δ) {sg : ℝ} (hsg : 0 < sg)
     (Ψ : W.pieceInterior ⊤ → ℝ² → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²))
     (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ]

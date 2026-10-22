@@ -42,7 +42,6 @@ open DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -2692,7 +2691,6 @@ private theorem deTurckSobolevNHa2Symm_embed_eq_raw_embed_ccTensor02Symm
     (le_trans (norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g₀ ((a : ℝ) + 2) X)
       hball)).symm
 
-
 private theorem deTurckForcing_jetSpectralMass_preservingSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
@@ -2779,7 +2777,6 @@ private theorem deTurckForcing_jetSpectralMass_preservingSymm
   rw [hwF_t, deTurckSobolevNHa2Symm_embed_eq_raw_embed_ccTensor02Symm (I := I) (M := M)
     g₀ g_bg a ha_super (F t) hballF]
   exact hψt
-
 
 private theorem deTurckSobolevNHa2Symm_finiteOrder_jetSpectralMass_preserving
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -2877,7 +2874,6 @@ private theorem deTurckSobolevNHa2Symm_finiteOrder_jetSpectralMass_preserving
   rw [hwF_t, deTurckSobolevNHa2Symm_embed_eq_raw_embed_ccTensor02Symm (I := I) (M := M)
     g₀ g_bg a ha_super (F t) hballF]
   exact hψt
-
 
 private theorem deTurckForcing_finiteOrderSmoothDriverSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -2992,7 +2988,6 @@ private theorem deTurckForcing_finiteOrderSmoothDriverSymm
         hφ_cont hφ_mass hw_coeff
     exact ⟨ψ, hψ_smooth, hψ_mass, fun i => (hforce_coeff i).trans (hψ_ae i)⟩
 
-
 theorem maximalRegularityForcing_smoothTimeJetDriver_of_galerkinSpatialMassSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
@@ -3066,7 +3061,6 @@ theorem maximalRegularityForcing_smoothTimeJetDriver_of_galerkinSpatialMassSymm
     exact (hF_ae 0 i).trans hf0ψ
 
 end CcTensor02SymmCoefficientBlockTransfer
-
 
 theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
@@ -3212,7 +3206,6 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
         hforce_ae ht
     exact hstep1.trans hstep2
 
-
 private theorem deTurckForcing_smoothForcingDriverSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
@@ -3269,7 +3262,6 @@ private theorem deTurckForcing_smoothForcingDriverSymm
       (hforce.fun_comp (fun w => w.coeff i))
   exact hforce_coeff.trans (hψ_ae i)
 
-
 private theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
@@ -3318,7 +3310,6 @@ private theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
       (timeModeCoeff_coeFn (I := I) (M := M) gforce i)
   exact hbridge.trans (hf_ae i)
 
-
 theorem deTurckForcing_timeModeCoeff_smooth_allOrderJetSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
@@ -3355,7 +3346,6 @@ theorem deTurckForcing_timeModeCoeff_smooth_allOrderJetSymm
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] g i) :=
   deTurckForcing_fixedPoint_coeff_smooth_and_massSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
     g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce
-
 
 theorem deTurckForcing_smoothCoordinate_aeTimeJetSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
@@ -3442,7 +3432,6 @@ private local instance borelSpaceE_jointSmoothness : BorelSpace E := ⟨rfl⟩
 private local instance measurableSpaceM_jointSmoothness : MeasurableSpace M := borel M
 private local instance borelSpaceM_jointSmoothness : BorelSpace M := ⟨rfl⟩
 
-
 theorem deTurckForcing_smoothTimeCoordinateFieldSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
@@ -3510,7 +3499,6 @@ theorem deTurckForcing_smoothTimeCoordinateFieldSymm
   funext i
   rw [ht_eq i, hF_coeff t ht_mem i]
 
-
 theorem deTurckForcing_smoothTimeCoordinateFamilySymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
@@ -3574,8 +3562,8 @@ namespace DifferentialGeometry.Analysis.Spectral
 
 open Bundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
-open DifferentialGeometry.PDE
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure

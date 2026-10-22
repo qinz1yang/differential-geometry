@@ -10,7 +10,7 @@ open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -108,4 +108,4 @@ theorem endTranslationDiffeomorph_norm_to_fixed_radius {x : E3}
   rw [endTranslationDiffeomorph_norm _ _ (mem_endTranslationDomain_to_fixed_radius hx)]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

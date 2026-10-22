@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraph
 
-/-!
-# Consumer of TCP05: the upper derivative bound of the actual first map on `{|η_i| ≤ 8}`
-
-* `tcp05_derivative_upper`: under `tcp05_row`'s thresholds, at every circle centre `i` and every
-  point of `{|η_i| ≤ 8} ∩ B(i, 200R_i)`, `‖R_i⁻¹ dF(w)‖ ≤ (2C + e)|w|` (`|w|` of `R_i⁻²g`,
-  `C = tcpGraphConst`): (TG) plus `‖DΦ_i‖ ≤ C` and `‖dη_i‖ ≤ 2` (TCP06's upper singular value).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +9,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -28,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_TCP05A_KA7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -38,7 +29,6 @@ local instance instMetricNC14_TCP05A_KA7 {X : Type} [MetricSpace X] [ChartedSpac
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_TCP05A_KA7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -48,7 +38,6 @@ local instance instChartedNC14_TCP05A_KA7 {X : Type} [MetricSpace X] [ChartedSpa
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_TCP05A_KA7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -58,8 +47,6 @@ local instance instMetricCC14_TCP05A_KA7 {X : Type} [MetricSpace X] [ChartedSpac
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Consumer of TCP05**: under `tcp05_row`'s thresholds the actual first map has
-`‖R_i⁻¹ dF(w)‖ ≤ (2C + e)|w|` on `{|η_i| ≤ 8} ∩ B(i, 200R_i)`. -/
 theorem tcp05_derivative_upper {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧

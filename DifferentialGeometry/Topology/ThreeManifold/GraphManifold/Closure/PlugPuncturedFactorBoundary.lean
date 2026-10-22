@@ -3,18 +3,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierSum
 
-/-!
-The same physical plug zero copies give the antipodal boundary relation of its punctured factors.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   (hlin : E.IsLinearSeam j)
@@ -25,7 +21,6 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (hc : E.toTorus.components.count = 2) (hn : E.toTorus.pairing.count = 1)
   {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
   (havρ : ∀ r, Disjoint ((E.toTorus.external.shrink hρ hρ1).collar r).target d.target)
-
 
 local notation "Cᵢ" i => E.plugComponentCutCarrier h hlin d hs heq hc hn i
 local notation "Bᵢ" i => E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i
@@ -200,4 +195,4 @@ theorem plugPuncturedFactor_transport
 
 end Punctures
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

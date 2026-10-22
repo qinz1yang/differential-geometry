@@ -14,7 +14,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-
 section Normed
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -138,7 +137,6 @@ open Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
-
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   [SecondCountableTopology F]

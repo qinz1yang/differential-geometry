@@ -4,17 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HModel_S112
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrDef_O19
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InterpolationIter_O26
 
-/-!
-# CH12-O58 G1: L1 R-A (atlas-chart jets of the displacement from `ckErr`) + R-C (small jets)
-
-`[FROZEN] CH12-O58 G1`.  In an atlas chart at `c` with Gram matrix `P` of `H.metric`, the model of
-the pullback-error field of `Ψ` is `β (pullbackForm (P ∘ Ψ̃, DΨ̃) − P)` (`errModel_eq_O43`,
-`Ψ̃ = id + u_Ψ`), `β = bilinearTensor02_O43` has a continuous linear left inverse, `chartCov_O43`
-bounds the model jets by `ckErr`, and `chart_jet_bound_O52` turns small jets of
-`pullbackForm (P ∘ Ψ̃, DΨ̃) − P` into bounded jets of `Ψ̃`.  The interpolation lemma
-`small_iteratedFDeriv_of_C0_O26` then makes the jets small once `u_Ψ` is `C⁰`-small.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,13 +15,12 @@ open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
 open Bundle Set Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- `bilinearTensor02_O43` has a continuous linear left inverse. -/
 theorem exists_leftInv_bilinearTensor02_O58 :
     ∃ γ : Tensor0SModel 2 ℝ E3 →L[ℝ] (E3 →L[ℝ] E3 →L[ℝ] ℝ),
       ∀ B : E3 →L[ℝ] E3 →L[ℝ] ℝ, γ (bilinearTensor02_O43 B) = B := by
@@ -43,7 +31,6 @@ theorem exists_leftInv_bilinearTensor02_O58 :
   ext v w
   simp [bilinearTensor02_O43]
 
-/-- The chart Gram matrix of `H.metric` is smooth, symmetric and positive on the chart target. -/
 theorem chartGram_facts_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier) :
     ContDiffOn ℝ ∞ (pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm)
       (extChartAt (𝓡 3) c).target ∧
@@ -73,7 +60,6 @@ theorem chartGram_facts_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier
       (((interiorChart (𝓡 3) ∞ c).symm.isLocalDiffeomorphAt 𝓘(ℝ, E3) (𝓡 3) ∞ hz'
         ).mfderivToContinuousLinearEquiv (by simp)).injective hv
 
-/-- The displacement is smooth on chart points whose image stays in the chart. -/
 theorem displacement_contDiffOn_O58 {H : FiniteVolumeHyperbolicModel.{u}} (c : H.Carrier)
     {Ψ : H.Carrier → H.Carrier} {W : Set H.Carrier} (hW : IsOpen W)
     (hΨ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ W) {V : Set E3}
@@ -82,7 +68,6 @@ theorem displacement_contDiffOn_O58 {H : FiniteVolumeHyperbolicModel.{u}} (c : H
     ContDiffOn ℝ ∞ (chartDisplacement_CX3 (I := 𝓡 3) c Ψ) V := fun x hx =>
   (chartDisplacement_contDiffAt_CX3 c hW hΨ (hVW hx).1 (hVW hx).2 (hVs x hx)).contDiffWithinAt
 
-/-- The chart model of the pullback-error field is `β (pullbackForm (P ∘ Ψ̃, DΨ̃) − P)`. -/
 theorem model_eq_pullbackForm_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {Ψ : H.Carrier → H.Carrier} {W : Set H.Carrier} (hW : IsOpen W)
     (hΨ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ W) {y : E3}
@@ -110,8 +95,6 @@ theorem model_eq_pullbackForm_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.C
   rw [this]
   rfl
 
-/-- **R-A** (`[FROZEN] CH12-O58 G1`): small `ckErr` through order `n + 1` on `W` bounds the chart
-jets of the displacement through order `n + 2` on every open `V ⊆ Kz` with `Ψ̃ V ⊆ Kz`. -/
 theorem chart_bounded_jets_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {W : Set H.Carrier} (hW : IsOpen W) {Kz : Set E3} (hKz : IsCompact Kz)
     (hKzW : Kz ⊆ (extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W) (n : ℕ) :
@@ -211,7 +194,6 @@ theorem chart_bounded_jets_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carr
     (by exact_mod_cast le_top)) (contDiffAt_id.of_le (by exact_mod_cast le_top))]
   exact (norm_sub_le _ _).trans (add_le_add hbd hid)
 
-/-- `θ := min_{j ≤ k} η j` for a positive family indexed by `j ≤ k`. -/
 theorem exists_pos_le_forall_le_O58 (k : ℕ) (η : (j : ℕ) → j ≤ k → ℝ)
     (hη : ∀ j hj, 0 < η j hj) : ∃ θ : ℝ, 0 < θ ∧ ∀ j (hj : j ≤ k), θ ≤ η j hj := by
   have key : ∀ m, m ≤ k → ∃ θ : ℝ, 0 < θ ∧ ∀ j (hj : j ≤ k), j ≤ m → θ ≤ η j hj := by
@@ -233,9 +215,6 @@ theorem exists_pos_le_forall_le_O58 (k : ℕ) (η : (j : ℕ) → j ≤ k → �
   obtain ⟨θ, hθ, h⟩ := key k le_rfl
   exact ⟨θ, hθ, fun j hj => h j hj hj⟩
 
-/-- **R-C** (`[FROZEN] CH12-O58 G1`): with `ckErr` small through order `k + 1` and the displacement
-`C⁰`-small (`≤ θ₀`) on `V`, its jets through order `k` are `< ε` at every `y` with
-`closedBall y r ⊆ V`. -/
 theorem chart_small_jets_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {W : Set H.Carrier} (hW : IsOpen W) {Kz : Set E3} (hKz : IsCompact Kz)
     (hKzW : Kz ⊆ (extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W) (k : ℕ)
@@ -269,4 +248,4 @@ theorem chart_small_jets_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrie
   calc (j : ℝ) * (r / ((k : ℝ) + 1)) ≤ ((k : ℝ) + 1) * (r / ((k : ℝ) + 1)) := by gcongr
     _ = r := by field_simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -5,31 +5,6 @@ import Mathlib.Topology.FiberBundle.Constructions
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 
-/-!
-# S-MY-R11PL G2（rev2 §A-5(c)）：真 relative regular neighborhood 上的 genuine connected double cover
-
-D-R-MY2-21 的反例（实心环面 meridional 平盘）由 spine / `π₁` 条件排除；取与 `N` 同伦等价、含
-`f(D̄)` 的连通开邻域 `O`，由非平凡 `π₁(N) → F₂`（PL 库的 `SimplicialBoolCocycle ε`，`¬ ε.IsCoboundary`）
-造 **genuine connected double cover** `p : X' → M`（`IsCoveringMapOn p O`、`range p = O`），
-并给 deck `τ`、`f` 的 lift `f'`、`p⁻¹(f(D̄))` 连通。
-
-构造（纯拓扑，`M` 只要求 T2）：
-1. `Nb = hb '' |Ab|` 与 `|Ab|` 同胚（紧 → T2）；
-2. `O` 上的 strong deformation retraction `G : O → Nb`（**显式前提**，R10 notion 没有的 ambient 数据）
-   给 `g = e⁻¹ ∘ G(1, ·) : O → |Ab|`；
-3. `X' = Bundle.TotalSpace Bool (g *ᵖ Z.Fiber)`（Mathlib `Bundle.Pullback`，`Z` = PL 库 double cover 的
-   `FiberBundleCore`），`FiberBundle.isCoveringMap` 给 covering；deck `τ(x, b) = (x, !b)`；
-4. `p⁻¹(L)` 连通：`H` 的 homotopy lifting（`IsCoveringMap.liftHomotopy`）把 PL 库连通的 `A` 压到 `p⁻¹(L)`；
-5. `X'` 连通：每点沿 `G` 的 path lift（`liftPath`）接到 `p⁻¹(Nb) = range j`（连通）；
-6. `f'`：`D̄` 单连通且局部道路连通，`IsCoveringMap.existsUnique_continuousMap_lifts`。
-
-**不含**（留给 R11-step 总装，需要微分几何输入）：`X'` 的 smooth 结构与 `p` 局部微分同胚、pullback
-metric、`f'` 的 Morrey 性、prepared 数据 `A'`、`φ'`、`h'` 的传递——后者须是位于 `O` 内且与同一 `T`、`α`
-兼容的 relative thickening（`O ⊇ N` 并不蕴含 `h(|A|) ⊆ O`，不能默认整个旧 `A` 可提升）。
-`H₁(N;F₂) ≠ 0` ⇒ `ε` 非 coboundary 的两种入口：直接给 `ε`（主定理），或 `M : Type` 上给
-`0 < b₁(Nb; F₂)`（`..._of_betti_R11PL`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -45,38 +20,31 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] (ε : SimplicialBoolCocycle K)
   {B : Type u} [TopologicalSpace B] (g : C(B, K.space))
 
-/-- `Z.Fiber` 非空（`Bundle.Pullback` 的 `FiberBundle` 实例要求）。 -/
 instance fiberNonempty_R11PL (b : K.space) :
     Nonempty (ε.toBoolCocycle.toFiberBundleCore.Fiber b) :=
   inferInstanceAs (Nonempty Bool)
 
-/-- 沿 `g : B → |K|` 拉回 PL double cover 得到的总空间（`Bundle.Pullback` 的 total space）。 -/
 abbrev PullbackCoverSpace_R11PL : Type u :=
   Bundle.TotalSpace Bool ((g : B → K.space) *ᵖ ε.toBoolCocycle.toFiberBundleCore.Fiber)
 
-/-- 拉回 cover 的投影是 covering map（离散纤维 `Bool` 的 fiber bundle）。 -/
 theorem isCoveringMap_pullbackCover_R11PL :
     IsCoveringMap (Bundle.TotalSpace.proj : PullbackCoverSpace_R11PL ε g → B) :=
   FiberBundle.isCoveringMap
 
-/-- deck 对合 `(x, b) ↦ (x, !b)`。 -/
 def pullbackDeck_R11PL (y : PullbackCoverSpace_R11PL ε g) : PullbackCoverSpace_R11PL ε g :=
   ⟨y.1, !y.2⟩
 
-/-- deck 连续（`Pullback` 拓扑 = `(proj, lift)` 诱导，`lift ∘ deck = ε.deck ∘ lift`）。 -/
 theorem continuous_pullbackDeck_R11PL : Continuous (pullbackDeck_R11PL ε g) := by
   rw [(inducing_pullbackTotalSpaceEmbedding Bool ε.toBoolCocycle.toFiberBundleCore.Fiber
     (g : B → K.space)).continuous_iff]
   exact (Pullback.continuous_proj Bool _ _).prodMk
     (ε.deck_continuous.comp (Pullback.continuous_lift Bool _ _))
 
-/-- `τ ∘ τ = id`。 -/
 theorem pullbackDeck_deck_R11PL (y : PullbackCoverSpace_R11PL ε g) :
     pullbackDeck_R11PL ε g (pullbackDeck_R11PL ε g y) = y := by
   obtain ⟨x, b⟩ := y
   cases b <;> rfl
 
-/-- `τ` 无不动点（freeness）。 -/
 theorem pullbackDeck_ne_R11PL (y : PullbackCoverSpace_R11PL ε g) :
     pullbackDeck_R11PL ε g y ≠ y := by
   obtain ⟨x, b⟩ := y
@@ -84,7 +52,6 @@ theorem pullbackDeck_ne_R11PL (y : PullbackCoverSpace_R11PL ε g) :
   have h2 : (!b) = b := congrArg (fun w : PullbackCoverSpace_R11PL ε g => (w.2 : Bool)) h
   cases b <;> simp at h2
 
-/-- 纤维恰为 `{x, τ x}`。 -/
 theorem pullbackCover_fiber_cases_R11PL (y y' : PullbackCoverSpace_R11PL ε g)
     (h : y.proj = y'.proj) : y' = y ∨ y' = pullbackDeck_R11PL ε g y := by
   obtain ⟨x, b⟩ := y
@@ -93,7 +60,6 @@ theorem pullbackCover_fiber_cases_R11PL (y y' : PullbackCoverSpace_R11PL ε g)
   subst h
   cases b <;> cases b' <;> simp [pullbackDeck_R11PL]
 
-/-- 拉回 cover 的总空间 T2（covering ⇒ separated map，底空间 T2）。 -/
 theorem t2Space_pullbackCover_R11PL [T2Space B] : T2Space (PullbackCoverSpace_R11PL ε g) := by
   refine ⟨fun y₁ y₂ hne => ?_⟩
   by_cases h : y₁.proj = y₂.proj
@@ -102,7 +68,6 @@ theorem t2Space_pullbackCover_R11PL [T2Space B] : T2Space (PullbackCoverSpace_R1
     exact ⟨_, _, hu.preimage (Pullback.continuous_proj Bool _ _),
       hv.preimage (Pullback.continuous_proj Bool _ _), hy₁, hy₂, huv.preimage _⟩
 
-/-- 拉回 cover 的点：`x : B` 与一个 `Bool`（层标）。 -/
 def pbMk_R11PL (x : B) (b : Bool) : PullbackCoverSpace_R11PL ε g := ⟨x, b⟩
 
 end PullbackCover
@@ -111,7 +76,6 @@ section Core
 
 variable {M : Type u} [TopologicalSpace M] [T2Space M]
 
-/-- G2 的核心（`e : |K| ≃ₜ Nb` 形）：见文件头与 `exists_double_cover_of_relRegularNbhd_R11PL`。 -/
 theorem exists_double_cover_core_R11PL
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [ConnectedSpace K.space]
@@ -131,7 +95,6 @@ theorem exists_double_cover_core_R11PL
       (∀ x, τ x ≠ x) ∧ (∀ x y, p x = p y → y = x ∨ y = τ x) ∧
       IsConnected (p ⁻¹' range f) ∧ (∀ z, p (f' z) = f z) := by
   classical
-  -- 沿 strong deformation retraction `G` 的末端映射 `O → Nb`，再用 `e.symm` 搬到 `K.space`
   have hc1 : Continuous (fun x : O => G (1, (x : M))) :=
     hGc.comp_continuous (continuous_const.prodMk continuous_subtype_val)
       (fun x => ⟨mem_univ _, x.2⟩)
@@ -151,7 +114,6 @@ theorem exists_double_cover_core_R11PL
     refine ⟨fun ⟨y, hy⟩ => hy ▸ (pO y).2, fun hx => ⟨pbMk_R11PL ε g ⟨x, hx⟩ false, rfl⟩⟩
   have hcovOn : IsCoveringMapOn p O :=
     IsCoveringMapOn.of_isCoveringMap_subtype hO (fun y => (pO y).2) hcov
-  -- PL 库的 connected double cover `A → K.space`（总空间连通）
   let Z := ε.toBoolCocycle.toFiberBundleCore
   have hAconn : ConnectedSpace Z.TotalSpace := (ε.connectedSpace_iff).mpr hε
   have hprojc : Continuous Z.proj := ε.isCoveringMap.continuous
@@ -161,7 +123,6 @@ theorem exists_double_cover_core_R11PL
   have hgι : ∀ z : Z.TotalSpace, g (ι₀ z) = Z.proj z := fun z => by
     rw [hg (ι₀ z) (e (Z.proj z)).2]
     exact e.symm_apply_apply _
-  -- `A` 嵌入 `X'` 的 `Nb` 上部分
   let j : Z.TotalSpace → X' := fun z => pbMk_R11PL ε g (ι₀ z) z.2
   have hlift : ∀ z : Z.TotalSpace, Pullback.lift (g : O → K.space) (j z) = z := by
     intro z
@@ -183,7 +144,6 @@ theorem exists_double_cover_core_R11PL
     have hx : ι₀ ⟨e.symm ⟨(x : M), hy⟩, b⟩ = x := Subtype.ext (by simp [ι₀])
     change pbMk_R11PL ε g (ι₀ ⟨e.symm ⟨(x : M), hy⟩, b⟩) b = pbMk_R11PL ε g x b
     rw [hx]
-  -- `p⁻¹(L)` 连通：沿 `H` 把 `A` 的 `Nb`-部分用 homotopy lifting 压到 `p⁻¹(L)`
   have hHc' : Continuous fun w : unitInterval × Z.TotalSpace => H (w.1, (e (Z.proj w.2) : M)) :=
     hHc.comp_continuous (continuous_fst.prodMk
       (continuous_subtype_val.comp (e.continuous.comp (hprojc.comp continuous_snd))))
@@ -223,7 +183,6 @@ theorem exists_double_cover_core_R11PL
   have hconnL : IsConnected (p ⁻¹' range f) := by
     rw [hpre]
     exact isConnected_range hKc
-  -- `X'` 连通：每个点沿 `G` 的 path lift 到 `Nb`-部分，而 `Nb`-部分 = `range j` 连通
   have hconnX : ConnectedSpace X' := by
     obtain ⟨z₀⟩ := (inferInstance : Nonempty Z.TotalSpace)
     refine connectedSpace_iff_univ.mpr ⟨⟨j z₀, mem_univ _⟩, ?_⟩
@@ -245,7 +204,6 @@ theorem exists_double_cover_core_R11PL
       (isConnected_range Γ.continuous).isPreconnected
       (isConnected_range hjc).isPreconnected
   have hconnO : IsConnected O := hrange ▸ isConnected_range hpc
-  -- `f` 的 lift（`D̄` 单连通且局部道路连通）
   have : LocallyPathConnectedSpace closedDisk :=
     (convex_closedBall (0 : ℂ) 1).locallyPathConnectedSpace
   let fO : C(closedDisk, O) := ⟨fun z => ⟨f z, hNO (hLN ⟨z, rfl⟩)⟩, f.continuous.subtype_mk _⟩
@@ -258,7 +216,6 @@ theorem exists_double_cover_core_R11PL
   · exact pullbackCover_fiber_cases_R11PL ε g x y (Subtype.ext h)
   · exact congrArg Subtype.val (congr_fun hF z)
 
-/-- 有限复形 `Ab` 经连续单射 `hb` 的像 `Nb` 与 `|Ab|` 同胚（紧 → T2）。 -/
 theorem exists_homeomorph_of_presentation_R11PL {N' : ℕ}
     {Ab : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N'))}
     (hAb : Ab.faces.Finite) {hb : EuclideanSpace ℝ (Fin N') → M}
@@ -276,17 +233,6 @@ theorem exists_homeomorph_of_presentation_R11PL {N' : ℕ}
   exact ⟨(hcont.isClosedEmbedding hinj).isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr hrange), fun _ => rfl⟩
 
-/-- **G2**（`IsRelRegularNbhd` 解包字段 + `H₁ ≠ 0` witness ⇒ genuine connected double cover over `O`）。
-
-前提 = scratch `IsRelRegularNbhd_MYD3`（`R10R14:51`）∧-链的**使用到的**字段：`Ab` 有限、`hb` 连续单射
-且 `hb '' |Ab| = Nb`、`Nb` 连通、`H`/`R`（strong deformation retraction 到 `L = range f`）、`L ⊆ Nb`；
-`π₁(L) ↠ π₁(N)` 由 `H` 推出，不重复要求；`H₁(N;F₂) ≠ 0` 的 witness 取成 `Ab` 上的非 coboundary
-`SimplicialBoolCocycle`（即非平凡 `π₁(N) → F₂`）。**额外**的显式前提 `hO`（开 `O ⊇ Nb` + strong
-deformation retraction `G : O → Nb`）是 R10 notion 没有的 ambient 数据，由 R11-step 总装 / R10 producer 提供。
-
-输出（genuine connected double cover，同时含 `τ ∘ τ = id`、`τ x ≠ x`、`p ∘ τ = p`、纤维 `{x, τ x}`）：
-`p : X' → M` 在 `O` 上是 `IsCoveringMapOn`、`range p = O`、`X'` 连通 T2、`p⁻¹(L)` 连通、
-`f` 有 lift `f'`。**不**含 smooth 结构 / pullback metric / prepared 数据传递（见 R11-step 总装）。 -/
 theorem exists_double_cover_of_relRegularNbhd_R11PL
     {N' : ℕ} {Ab : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N'))}
     (hAb : Ab.faces.Finite) {hb : EuclideanSpace ℝ (Fin N') → M}
@@ -317,9 +263,6 @@ end Core
 
 section Betti
 
-/-- **G2（`H₁(N;F₂) ≠ 0` 的拓扑形）**：`M : Type` 上，`Nb` 的 presentation（有限复形 + 连续单射）、
-连通、`0 < b₁(Nb; F₂)` 给出非 coboundary 的 `ε`，再套 G2 主定理。`hbetti` 经 `|Ab| ≃ₜ Nb` 的
-同伦等价搬到 `|Ab|`，由 PL 库 `exists_not_isCoboundary_of_bettiNumber_one_pos` 给 `ε`。 -/
 theorem exists_double_cover_of_relRegularNbhd_of_betti_R11PL {M : Type} [TopologicalSpace M]
     [T2Space M] {Nb : Set M}
     (hpres : ∃ (N' : ℕ) (Ab : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))

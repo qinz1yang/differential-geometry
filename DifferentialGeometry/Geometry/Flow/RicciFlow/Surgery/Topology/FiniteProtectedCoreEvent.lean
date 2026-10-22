@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -83,7 +83,6 @@ private theorem retained_image_of_buffered_finite_caps :
   · rintro ⟨p, hp, rfl⟩
     refine ⟨(bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj).symm p, ?_, rfl⟩
     simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hp
-
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
@@ -156,7 +155,6 @@ theorem finiteMetricCutCapEvent_protected_interior :
   rw [hfEq, ← hR] at hp
   exact hp.1 x hx
 
-
 theorem finiteMetricCutCapEvent_retained_meets_scalar_sublevel :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
@@ -211,7 +209,6 @@ theorem finiteMetricCutCapEvent_retained_meets_scalar_sublevel :
     E.incoming.terminalRegularOpen E.terminal.metric f K E.transition.trace.retainedCore
     hcores.symm.subset himageSubset
 
-
 theorem finiteMetricCutCapEvent_one_retained_side :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
@@ -257,4 +254,4 @@ theorem finiteMetricCutCapEvent_one_retained_side :
     hL hδ hδ1 f hf hdisj R hnontrivial (j, false)
   exact htrue.trans ((hone j).trans hfalse.not.symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

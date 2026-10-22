@@ -200,6 +200,5 @@ theorem exists_stable_net_with_intersection_bound_subsequence
 
 end MetricCompactnessAssumptions
 
-
 end CheegerGromovCompactness
 end DifferentialGeometry

@@ -1,23 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeometricObservationFineQuality
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeometricObservationFineQualityPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformObservationEstimatePacket
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapseRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- A real consumer of both before-quality choices. One global epsilon and
-one set of analytic constants control the SAME returned joined history and its
-actual native tail. The tail radius is reserved before the fine request.
-This is a finite overlap step; it does not assert a compatible infinite tower,
-canonicality at surgery birth, or a larger-ball seed-volume estimate. -/
 theorem exists_prepared_extension_with_two_estimate_packets :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -147,11 +142,6 @@ theorem exists_prepared_extension_with_two_estimate_packets :
   · intro i
     exact ⟨(hTail i).1, (hTail i).2.1, (hTail i).2.2.1, (hTail i).2.2.2.1⟩
 
-/-- Prepare the new native class for a genuinely later prospective horizon,
-before requesting any new fine surgery. The current extension still ends at B.
-Both class views use one fixed scaffold, and the new class's uniform
-noncollapse rule applies through Bfuture even though the SAME native L has
-only been constructed through B. -/
 theorem exists_prepared_extension_with_reserved_later_class :
     ∃ (fixed : StaticCapScaffold) (recenter εbar : ℝ), 4 ≤ recenter ∧ 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -361,4 +351,4 @@ theorem exists_prepared_extension_with_reserved_later_class :
     exact ⟨(hTail i).1, (hTail i).2.1, (hTail i).2.2.1, (hTail i).2.2.2.1⟩
   · exact ⟨hwin, hrecK, hDNew, hmNew, haccNew, rfl, fun _ => HEq.rfl⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

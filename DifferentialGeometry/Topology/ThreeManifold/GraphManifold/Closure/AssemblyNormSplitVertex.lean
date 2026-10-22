@@ -1,35 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitSphereApplications
 
-/-!
-# FC42 normalization, packet N2a (builder): the generic vertex split
-
-Lane ASM-NRM3 (N2a design point 4, approved by main 2026-10-04). A vertex `k` of a certificate
-without sphere seams is replaced by two vertices `V₁` (index `castSucc k`) and `V₂` (new last index)
-glued along one registered sphere seam `S` (side `true` = `V₁`); the old faces of `k` go to `V₁` / `V₂`
-by `side`; handles, edge circles, circle region, torus seams, ports, arcs, loops and rim charts are
-those of `D`. Inputs (all hypotheses explicit): the two images cover `k`'s image with disjoint
-interiors, the collar sides, the seam inside the ambient interior of `k`'s image, `k` no torus side
-and no port owner, the two model-boundary images, faces disjoint from the seam sphere, the rim
-vertex side inside the half of its face, rim targets off the seam collar.
-
-* `DecompositionCertificate.vsplit` (every field proved; data `vsplitVertex`, `vsplitFace`,
-  `vsplitFaceModel`, `vsplitOwnerOld`, `vsplitFaceOwner`, reusing `splitSide`, `splitNewFace`,
-  `splitFaceKind`, `splitBase` of `AssemblyNormSplitSphere.lean`);
-* `RimProduct.vsplit`, `vsplit_ne_closedZero`, `card_filter_badVertexSet_vsplit`;
-* consumer `exists_vsplit_output`: the output format of N2a / N3a.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
@@ -41,17 +22,14 @@ variable (k : Fin D.vertexCount) (V₁ V₂ : Vertex W) (S : SphereSeam W)
   (side : Fin D.faceCount → Bool)
   (μ : S.zeroSphere ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
 
-/-- The vertices of a generic split. -/
 def vsplitVertex (j : Fin (D.vertexCount + 1)) : Vertex W :=
   if h : (j : ℕ) < D.vertexCount then
     if (⟨j, h⟩ : Fin D.vertexCount) = k then V₁ else D.vertex ⟨j, h⟩
   else V₂
 
-/-- The faces of a generic split: the old faces, then the seam sphere twice. -/
 def vsplitFace (f : Fin (D.faceCount + 2)) : Set W.Carrier :=
   if h : (f : ℕ) < D.faceCount then D.face ⟨f, h⟩ else S.zeroSphere
 
-/-- The face models of a generic split. -/
 def vsplitFaceModel (f : Fin (D.faceCount + 2)) :
     (D.vsplitFace S f ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ⊕
       (D.vsplitFace S f ≃ₜ Circle × Circle) :=
@@ -63,12 +41,10 @@ def vsplitFaceModel (f : Fin (D.faceCount + 2)) :
     have hf : D.vsplitFace S f = S.zeroSphere := dite_eq_right h
     .inl ((Homeomorph.setCongr hf).trans μ)
 
-/-- The owner of an old face in a generic split. -/
 def vsplitOwnerOld (f : Fin D.faceCount) : Fin (D.vertexCount + 1) :=
   if D.faceOwner f = k then cond (side f) (Fin.castSucc k) (Fin.last _)
   else Fin.castSucc (D.faceOwner f)
 
-/-- The face owners of a generic split. -/
 def vsplitFaceOwner (f : Fin (D.faceCount + 2)) : Fin (D.vertexCount + 1) :=
   if h : (f : ℕ) < D.faceCount then D.vsplitOwnerOld k side ⟨f, h⟩
   else D.splitSide k (decide ((f : ℕ) = D.faceCount))
@@ -414,9 +390,6 @@ theorem vsplitFace_region_inter (hσ : D.sphereSeamCount = 0) (f : Fin (D.faceCo
 
 end VSplitGeometry
 
-/-- **The generic vertex split.** Vertex `k` of a certificate without sphere seams is replaced by
-`V₁` (index `castSucc k`) and `V₂` (new last index), glued along the one registered sphere seam `S`
-(side `true` = `V₁`); the old faces of `k` go to `V₁` / `V₂` by `side`; every other datum is `D`'s. -/
 def vsplit (hσ : D.sphereSeamCount = 0) (k : Fin D.vertexCount) (V₁ V₂ : Vertex W)
     (S : SphereSeam W) (side : Fin D.faceCount → Bool)
     (μ : S.zeroSphere ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
@@ -610,13 +583,11 @@ theorem vsplit_sphereSeamCount :
     (D.vsplit hσ k V₁ V₂ S side μ hcov hint hS₁ hS₂ hSk htor hext hB₁ hB₂ hfS hrimV
       hrimS).sphereSeamCount = 1 := rfl
 
-/-- The rim-product clause is carried by the generic split. -/
 theorem RimProduct.vsplit (hD : D.RimProduct) :
     (D.vsplit hσ k V₁ V₂ S side μ hcov hint hS₁ hS₂ hSk htor hext hB₁ hB₂ hfS hrimV
       hrimS).RimProduct :=
   hD
 
-/-- No closed zero vertex is created when the two new vertices are not closed zero pieces. -/
 theorem vsplit_ne_closedZero (hnz : ∀ j C, D.vertex j ≠ .closedZero C)
     (h₁ : ∀ C, V₁ ≠ .closedZero C) (h₂ : ∀ C, V₂ ≠ .closedZero C)
     (j : Fin (D.vsplit hσ k V₁ V₂ S side μ hcov hint hS₁ hS₂ hSk htor hext hB₁ hB₂ hfS hrimV
@@ -635,7 +606,6 @@ theorem vsplit_ne_closedZero (hnz : ∀ j C, D.vertex j ≠ .closedZero C)
       exact h₂ C
   exact key j
 
-/-- The bad vertices of the generic split off its seam are bad vertices of `D` other than `k`. -/
 theorem filter_badVertexSet_vsplit_subset :
     ((D.vsplit hσ k V₁ V₂ S side μ hcov hint hS₁ hS₂ hSk htor hext hB₁ hB₂ hfS hrimV
       hrimS).badVertexSet.filter fun j =>
@@ -674,7 +644,6 @@ theorem filter_badVertexSet_vsplit_subset :
       cases hfk
   · exact (h2 rfl).elim
 
-/-- **The count of a generic split.** -/
 theorem card_filter_badVertexSet_vsplit (hk : k ∈ D.badVertexSet) :
     ((D.vsplit hσ k V₁ V₂ S side μ hcov hint hS₁ hS₂ hSk htor hext hB₁ hB₂ hfS hrimV
       hrimS).badVertexSet.filter fun j =>
@@ -691,7 +660,6 @@ theorem card_filter_badVertexSet_vsplit (hk : k ∈ D.badVertexSet) :
   omega
 
 include hσ μ hcov hint hS₁ hS₂ hSk htor hext hB₁ hB₂ hfS hrimV hrimS in
-/-- **Consumer: the output format of N2a / N3a from a generic split.** -/
 theorem exists_vsplit_output (hk : k ∈ D.badVertexSet) (hnz : ∀ j C, D.vertex j ≠ .closedZero C)
     (h₁ : ∀ C, V₁ ≠ .closedZero C) (h₂ : ∀ C, V₂ ≠ .closedZero C) :
     ∃ (D'' : DecompositionCertificate W E) (c'' : Fin D''.sphereSeamCount),
@@ -711,4 +679,4 @@ end VSplitFacts
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

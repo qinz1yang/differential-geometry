@@ -101,6 +101,5 @@ theorem quadPiBump_convergence {ι : Type*} [Fintype ι]
     (fun k => contDiffOn_pi.mp (hBc k) i) (contDiffOn_pi.mp hBinfc i)
     hvc hvinfc f hf
 
-
 end CheegerGromovCompactness
 end DifferentialGeometry

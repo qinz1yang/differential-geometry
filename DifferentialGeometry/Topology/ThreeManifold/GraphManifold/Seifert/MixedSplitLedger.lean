@@ -1,57 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitStage
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
-
-/-!
-# The ledgers of a mixed split
-
-Lane MS-b, tier MS5b (design `handoffs/20261004-design-ms-mixed-split.md` §3.6, review 30 §1.4,
-§6.2, §6.3). Fix side data `D` and capping conditions `hC` of a split seam `j` on side `b` of a
-mixed stage `σ` along a spherical cut-cap transition `X`, and the mixed stages `capStage D hC c`
-on the components `c` of the capped manifold (`MixedSplitStage`).
-
-Bijections. A closed system whose components each contain a piece splits its seams and its pieces
-over the components (`MixedClosedSystem.seamSigma`, `pieceSigma`). On the protected seams (the
-seams `≠ j` lying in `σ.prot`, since `j` is inner) and on the frozen pieces (all passive) this
-gives `protEquiv : σ.ProtSeam ≃ Σ c, (capStage D hC c).ProtSeam` and
-`frozenEquiv : σ.Frozen ≃ Σ c, (capStage D hC c).Frozen`. The image of a protected seam is the
-same old seam (`seamEquiv_protEquiv`), the image of a frozen piece the same old piece
-(`pieceEquiv_frozenEquiv`), and the protected seams of `capStage D hC c` are exactly the images of
-the old ones (`mem_capStage_prot_iff`).
-
-Collar ledger (`capCollarLedger`). The new seam is the old seam at `(sideTwist D k true t, δ₂ s)`
-read through the core, so the ledger has `reparam = sideTwist D k true`, the holonomy of the
-capped solid torus when the left side is a host port (`capCollarLedger_reparam_of_host`) and the
-identity otherwise (`capCollarLedger_reparam_of_not_host`), and `scale = δ₂`; a host port on the
-right side only enters the new matching, so a seam with host ports on both sides is covered. The
-old collar may be any map agreeing with the seam of `σ` below height `δ₂`.
-
-Frozen ledger (`capFrozenLedger`). The diffeomorphism runs old → native → new: the recast of the
-old component carrier onto the passive native piece, the identification with the piece of the
-restricted system, and `relativeCapNativePieceDiffeomorph` (`frozenDiffeo`); it commutes with
-the cut maps through the core (`frozenDiffeo_cutMap`). It preserves orientation
-(`frozenDiffeo_oriented`): the old cut map is oriented (`quotient_oriented`), the core map is
-oriented at interior core points (`core_positive`, `coreMap_orientedAt`), the new cut map is
-oriented by construction and the component inclusion is oriented, and a diffeomorphism through
-which two oriented maps into the capped manifold commute is positive.
-
-Counts. Every component contains a piece, so there are finitely many components; the inner seams
-of all `capStage D hC c` are in bijection with the inner seams `≠ j` of `σ` (`capInnerEquiv`),
-hence `∑ c, innerCount + 1 = innerCount σ` (`sum_innerCount_capStage`) and the inner count drops
-on every component (`innerCount_capStage_lt`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MixedClosedSystem
 
@@ -527,4 +487,4 @@ end Count
 
 end RelativeNormalization.MixedStage
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

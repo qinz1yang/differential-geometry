@@ -5,10 +5,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def CurvatureExpression.sumFin {s : ℕ} : (n : ℕ) →
     (Fin n → CurvatureExpression s) → CurvatureExpression s
@@ -96,4 +96,4 @@ theorem covariantTimeDerivWithin_curvature_fixed_expression {D : RealTimeInterva
       ricciTimeCorrection (S.base.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x) := by
   rw [CurvatureExpression.eval_residual]
   exact covariantTimeDerivWithin_curvature_canonical_residual S hS k t x
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

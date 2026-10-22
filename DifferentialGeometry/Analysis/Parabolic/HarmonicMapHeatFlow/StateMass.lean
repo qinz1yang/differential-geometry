@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -8,7 +9,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.Measure
@@ -350,6 +351,6 @@ theorem harmonicMapFlowSpectralMass_state
     harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u w x (hmd x),
     harmonicMapFlowSpectralMap_apply]
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback
 
 end

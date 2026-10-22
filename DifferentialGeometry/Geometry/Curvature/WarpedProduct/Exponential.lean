@@ -247,7 +247,6 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
   rw [heq]
   exact ht.trans (halfLineExp_mixed_curvature g κ (p.2, p.1) u z v w)
 
-
 private theorem sectional_split {S : Type*} [AddCommGroup S] [Module ℝ S]
     {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R)
     (e U V : S) (a b : ℝ)
@@ -313,7 +312,6 @@ private theorem exponential_sectional_scalar (κ t a b A B C Q : ℝ) :
       b ^ 2 * (-κ ^ 2 * t * A) + t * (Q - κ ^ 2 * t * (A * B - C ^ 2)) =
       t * Q - κ ^ 2 * ((a * a + t * A) * (b * b + t * B) -
         (a * b + t * C) ^ 2) := by ring
-
 
 variable {F K N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
@@ -433,7 +431,6 @@ private theorem halfLineExp_sectional
   exact exponential_sectional_scalar κ (Real.exp (-2 * κ * p.1.val 0))
     (v.1 0) (w.1 0) (h.inner p.2 v.2 v.2) (h.inner p.2 w.2 w.2)
     (h.inner p.2 v.2 w.2) (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2)
-
 
 theorem metricRm04StandardAt_exponentialWarpedEnd_sectional
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

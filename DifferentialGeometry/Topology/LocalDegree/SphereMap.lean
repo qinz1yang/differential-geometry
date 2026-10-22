@@ -44,7 +44,6 @@ def sphereMapFamily (f : E → F) (x : E) (R : ℝ)
       (hfp.subtype_mk (fun p ↦
         hzero _ (spherePoint_mem_closedBall p.1 p.2) (spherePoint_ne_center p.1 p.2)))
 
-
 @[simp]
 theorem sphereMapFamily_apply (f : E → F) (x : E) (R : ℝ)
     (hf : ContinuousOn f (closedBall x R))
@@ -54,13 +53,11 @@ theorem sphereMapFamily_apply (f : E → F) (x : E) (R : ℝ)
       ‖f (x + (r : ℝ) • (v : E))‖⁻¹ • f (x + (r : ℝ) • (v : E)) :=
   homeomorphUnitSphereProd_apply_fst_coe F _
 
-
 def sphereMap (f : E → F) (x : E) (R : ℝ)
     (hf : ContinuousOn f (closedBall x R))
     (hzero : ∀ y ∈ closedBall x R, y ≠ x → f y ≠ 0)
     (r : Ioc (0 : ℝ) R) : C(sphere (0 : E) 1, sphere (0 : F) 1) :=
   (sphereMapFamily f x R hf hzero).curry r
-
 
 @[simp]
 theorem sphereMap_apply (f : E → F) (x : E) (R : ℝ)

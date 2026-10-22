@@ -2,36 +2,27 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Prefi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Sub86Top_O12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroLowPoint_S33
 
-/-!
-# CH12-S87 G1: the top scalar bound of `hsub86N` on the tower history over the whole prefix
-
-`canonical_prefix_neck_S87`: `Hp.canonical` (with the cap-tube neck chart) on
-`N.stageMetric (N.activeStage v) v`, `v ≤ s.time`, `N := sliceTowerHistory_CX2 s`
-(the neck chart is what `scalar_le_of_almost_euclidean_O10` needs; `canonical_prefix_S74` drops it).
-`top_scalar_le_S87`: vol premise at `r0/2` ⇒ `R(x0) ≤ 4A/r0²` at the active stage metric at `u ≤ s.time`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem slice_canonical_neck_S87 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem slice_canonical_neck_S87 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, (Hp.parameters.neckRadius v ^ 2)⁻¹ <
@@ -64,7 +55,7 @@ theorem slice_canonical_neck_S87 {F : GC.Interface.RawSurgery P g} {δ : ℝ →
       ∃ W : SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
     (fun x hx => Hp.canonical v hv0 x hx)
 
-theorem canonical_prefix_neck_S87 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem canonical_prefix_neck_S87 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (hvs : (v : ℝ) ≤ s.time) :
     ∀ x : ((sliceTowerHistory_CX2 s).stage ((sliceTowerHistory_CX2 s).activeStage v)).Carrier,
@@ -88,9 +79,7 @@ theorem canonical_prefix_neck_S87 {F : GC.Interface.RawSurgery P g} {δ : ℝ �
       ∃ W : SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
     (slice_canonical_neck_S87 Hp s v')
 
-/-- The top scalar bound of `hsub86N`: Euclidean volume premise on the `r0/2`-subballs of `B(x0,r0/2)`
-gives `R(x0) ≤ 4A/r0²` (`A` from `scalar_le_of_almost_euclidean_O10`; any `ε ≤ 3/4`). -/
-theorem top_scalar_le_S87 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem top_scalar_le_S87 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (s : RegularSlice F.observation)
       (u : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon), (u : ℝ) ≤ s.time →
@@ -123,4 +112,4 @@ theorem top_scalar_le_S87 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
     field_simp
     ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

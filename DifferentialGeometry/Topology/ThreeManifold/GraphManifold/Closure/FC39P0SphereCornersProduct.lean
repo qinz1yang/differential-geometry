@@ -1,40 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ circle kind, `RimProduct` for the adapted rim charts
-
-Lead condition (2) of the decision of 02:45: the rim-product clause `RimProductAt` is PROVED for the
-adapted rim charts `circRim` and the accepted handles `cycleS3Handle` (it is not inherited from
-`cycleRimChart`). On the handle quadrant of `rimBox 1`,
-
-  `circRim b e (θ, (x, y)) = (cycleS3Handle b).map (ρ x • A (planeOfCircle θ), endCoord e (τ y))`
-
-with `A = id` (south, `b = false`) or `A = −id` (north, `b = true`), `ρ x = √(1 + x/16)` and
-`τ = Q(y/16 − 3/5) − 1` (`b xor e = false`, the handle radius is `1 + s` near `s = 0`) or
-`τ = 4 / Q(3/5 − y/16) − 1` (`b xor e = true`, the radius is `4 / (2 − s)` near `s = 1`). To make
-`ρ, τ` smooth on all of `ℝ` the variable is first passed through the smooth clamp `circClamp`
-(the identity on `[−1, 1]`, values in `[−3/2, 3/2]`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc
 
-/-! ## The derivative of the corner coordinate -/
-
-/-- The corner coordinate is differentiable with derivative `1 / (16 · slack′)`. -/
 theorem hasDerivAt_circCornerInv (a σ : Bool) {s : ℝ} (hs : |s| < 2) :
     HasDerivAt (circCornerInv a σ) (1 / (16 * circSlackDeriv a σ (circCornerInv a σ s))) s := by
   have hd : DifferentiableAt ℝ (circCornerInv a σ) s :=
@@ -56,9 +37,6 @@ theorem hasDerivAt_circCornerInv (a σ : Bool) {s : ℝ} (hs : |s| < 2) :
   rw [← hval]
   exact hd.hasDerivAt
 
-/-! ## The smooth clamp -/
-
-/-- The smooth clamp: the identity on `[−1, 1]`, zero outside `(−3/2, 3/2)`. -/
 def circClamp (y : ℝ) : ℝ :=
   y * Real.smoothTransition (3 - 2 * y) * Real.smoothTransition (3 + 2 * y)
 
@@ -98,13 +76,9 @@ theorem circClamp_eventuallyEq {y : ℝ} (hy : |y| < 1) : circClamp =ᶠ[𝓝 y]
   filter_upwards [hU] with y' hy'
   exact circClamp_eq hy'.le
 
-/-! ## The radial and the collar profiles -/
-
-/-- The radial profile `ρ x = √(1 + x/16)` (near `[−1, 1]`). -/
 def circRho (x : ℝ) : ℝ :=
   circCornerInv false false (circClamp x)
 
-/-- The collar profile: `Q(y/16 − 3/5) − 1` (side `1`) or `4 / Q(3/5 − y/16) − 1` (side `4`). -/
 def circTau : Bool → ℝ → ℝ
   | false, y => circCornerInv true false (circClamp y) - 1
   | true, y => 4 / circCornerInv true true (circClamp y) - 1
@@ -193,8 +167,6 @@ theorem deriv_circTau_pos (σ : Bool) {y : ℝ} (hy : |y| < 1) : 0 < deriv (circ
     rw [lt_neg, neg_zero]
     exact div_neg_of_neg_of_pos (by linarith) hden
 
-/-! ## The handle charts in the product coordinates -/
-
 theorem unitOf_smul_planeOfCircle_CIRCB {r : ℝ} (hr : 0 < r) (θ : Circle) :
     unitOf (Complex.orthonormalBasisOneI.repr.symm (r • planeOfCircle θ)) = θ := by
   rw [map_smul, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
@@ -212,20 +184,17 @@ theorem unitOf_smul_neg_planeOfCircle_CIRCB {r : ℝ} (hr : 0 < r) (θ : Circle)
   rw [coe_unitOf hne, coe_circleAntipode_CIRCA, norm_neg, norm_smul, Circle.norm_coe, mul_one,
     Real.norm_of_nonneg hr.le, smul_neg, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
 
-/-- The handle radius at the collar parameter of the side `σ`. -/
 theorem cycleHandleRadius_circTau (b e : Bool) {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
     cycleHandleRadius (if b then 1 - endCoord e (circTau (b ^^ e) y) else
       endCoord e (circTau (b ^^ e) y)) = circCornerInv true (b ^^ e) y := by
   have hy : |y| ≤ 1 := by rw [abs_of_nonneg hy0]; exact hy1.le
   have hy2 : |y| < 2 := by linarith
-  -- bounds of the two collar parameters
   have hf := circCornerInv_mem_wide true false hy2
   have hf' := circSlack_circCornerInv true false hy2
   have ht := circCornerInv_mem_wide true true hy2
   have ht' := circSlack_circCornerInv true true hy2
   have hfp := circCornerInv_pos true false hy2
   have htp := circCornerInv_pos true true hy2
-  -- side `1`: radius `1 + τ` with `0 ≤ τ ≤ 1/4`
   have hτf : 0 ≤ circTau false y ∧ circTau false y ≤ 1 / 4 := by
     rw [circTau_false_eq hy]
     simp only [circSlack] at hf'
@@ -236,7 +205,6 @@ theorem cycleHandleRadius_circTau (b e : Bool) {y : ℝ} (hy0 : 0 ≤ y) (hy1 : 
       field_simp at hf' ⊢
       linarith
     constructor <;> nlinarith
-  -- side `4`: radius `4 / (1 + τ)` with `0 ≤ τ ≤ 1/4`
   have hτt : 0 ≤ circTau true y ∧ circTau true y ≤ 1 / 4 := by
     rw [circTau_true_eq hy]
     simp only [circSlack] at ht'
@@ -268,11 +236,9 @@ theorem cycleHandleRadius_circTau (b e : Bool) {y : ℝ} (hy0 : 0 ≤ y) (hy1 : 
   · rw [sub_sub_cancel, cycleHandleRadius_inner hτf.2, circTau_false_eq hy]
     ring
 
-/-- The isometry of the rim product: `id` (south) or `−id` (north). -/
 def circRimIsometry (b : Bool) : E2 ≃ₗᵢ[ℝ] E2 :=
   if b then LinearIsometryEquiv.neg ℝ else LinearIsometryEquiv.refl ℝ E2
 
-/-- **`RimProduct` for the adapted rim charts** at the end `e` of the handle `cycleS3Handle b`. -/
 theorem circRim_rimProductAt (b e : Bool) :
     RimProductAt (W := sphereW) (circRim b e) (cycleS3Handle b) e := by
   refine ⟨1, by norm_num, by norm_num, circRimIsometry b, circRho, circTau (b ^^ e),
@@ -303,10 +269,8 @@ theorem circRim_rimProductAt (b e : Bool) :
       simp only [smul_neg] at hs
       exact hs.symm
 
-/-- **`RimProduct` for the rim chart layer of the S³ configuration** (the field
-`AdaptedEdgeRimData.product`). -/
 theorem sphereRimLayer_rimProduct (h : Fin sphereEdgeLayer.handleCount) (b : Bool) :
     RimProductAt (sphereRimLayer.rimChart h b) (sphereEdgeLayer.handle h) b :=
   circRim_rimProductAt (finTwoEquiv h) b
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

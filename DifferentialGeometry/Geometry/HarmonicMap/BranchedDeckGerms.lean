@@ -49,11 +49,6 @@ private theorem morrey_mfderiv_injective_of_projected_fderiv_invertible
     exact congrArg (fun y : E => P (C y)) hvw
   exact hDinj
 
-/-- A zero germ for the normal height difference of the same actual branched
-coordinate gives coincident regular image germs at every sufficiently small
-nonzero coordinate. The original metric, disk, coordinate and splitting remain
-fixed. The zero germ is an input from the downstream classifier, and no global
-factorization, injectivity or exclusion of critical values is asserted. -/
 theorem IsMorreyDisk.coincident_regular_germs_of_branched_height_zero_germ
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

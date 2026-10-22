@@ -118,7 +118,6 @@ theorem exists_supported_diffeomorph_eq_zero_section_germ
   intro q hq
   exact (G.toEquiv.symm_apply_eq).2 (hGfix hq).symm
 
-
 theorem exists_supported_diffeomorph_eq_on_cylinder_collar
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     (hsource : ∀ p : S2, (p, 0) ∈ A.source)

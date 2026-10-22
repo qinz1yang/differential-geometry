@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ProductCurv
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductRegularity
 
-/-!
-# LFR11 tier T4: the curvature of the zero factor
-
-For an exact metric splitting `e : M ≃ᵢ ℓ²(F × Y)` of a complete Riemannian manifold with a
-`C^{r+1}` metric (`r ≥ 2`), the zero factor `Z = {x | (e x).fst = 0}` with its induced metric `h`
-has the ambient sectional curvature on its tangent planes:
-`h.sectionalCurvature z v w = g.sectionalCurvature z (dι v) (dι w)`
-(`inducedMetric_sectionalCurvature_eq`). In particular `sec_g ≥ 0` gives `sec_h ≥ 0`.
-
-Route: the whole product diffeomorphism `Ψ : F × Z → M` of tier T3 pulls `g` back to the product
-metric `du² + h`; the finite-order sectional curvature is natural under `Ψ` although the two model
-spaces differ (`sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross`, from the cross-space
-coefficient transition); in a product chart the curvature of `du² + h` on `Z`-planes is that of
-`h` (`coefficientRm04_prod_snd`); and `Ψ (0, ·)` is the inclusion of `Z`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,8 +21,6 @@ variable {V E H H' M N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Fini
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 3 N] {n m : ℕ∞ω}
 
 omit [FiniteDimensional ℝ V] [I.Boundaryless] [J.Boundaryless] [IsManifold I 3 M] in
-/-- Chart coefficients of a finite metric along an inverse chart: regularity, symmetry and
-coercivity on the chart target. -/
 theorem chartCoefficient_properties
     (h : ContMDiffRiemannianMetric J m E (TangentSpace J : N → Type _)) (hm : (2 : ℕ∞ω) ≤ m)
     (ψ : PartialDiffeomorph 𝓘(ℝ, E) J E N 3) :
@@ -68,7 +50,6 @@ theorem chartCoefficient_properties
       exact h0
     simpa using congrArg L.symm hLv
 
-/-- **Naturality of the finite-order sectional curvature across model spaces.** -/
 theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross
     (g : ContMDiffRiemannianMetric I n V (TangentSpace I : M → Type _))
     (h : ContMDiffRiemannianMetric J m E (TangentSpace J : N → Type _))
@@ -153,8 +134,6 @@ variable {F P Z : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Finit
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [TopologicalSpace Z] [ChartedSpace P Z] [IsManifold 𝓘(ℝ, P) 3 Z] {n m : ℕ∞ω}
 
-/-- **Product curvature in a product chart.** For a finite metric `G` on `F × Z` with
-`G = du² + h`, the curvature of `G` on planes tangent to `Z` is that of `h`. -/
 theorem sectionalCurvature_prod_snd_of_inner
     (h : ContMDiffRiemannianMetric 𝓘(ℝ, P) n P (TangentSpace 𝓘(ℝ, P) : Z → Type _))
     (G : ContMDiffRiemannianMetric (𝓘(ℝ, F).prod 𝓘(ℝ, P)) m (F × P)
@@ -261,7 +240,6 @@ private theorem factor_three_le_add_two (hr : 2 ≤ r) : (3 : ℕ∞ω) ≤ (r :
   have h : ((3 : ℕ∞) : ℕ∞ω) ≤ ((r + 2 : ℕ∞) : ℕ∞ω) := WithTop.coe_le_coe.mpr h3
   simpa only [WithTop.coe_ofNat, WithTop.coe_add] using h
 
-/-- The ambient curvature through the whole product diffeomorphism of tier T3. -/
 theorem splittingProductMetric_sectionalCurvature_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -290,11 +268,9 @@ theorem splittingProductMetric_sectionalCurvature_eq
       (splittingProductDiffeomorph_metric g hr hnorm e q v' w').symm)
     (Set.mem_univ p) v w
 
-
 omit [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [NeZero (Module.finrank ℝ E)] in
-/-- On the zero slice the product map is the inclusion of the zero factor. -/
 theorem splittingProductMap_zero (e : M ≃ᵢ WithLp 2 (F × Y)) (z : {x : M // (e x).fst = 0}) :
     splittingProductMap e ((0 : F), z) = z.val := by
   have hz : toLp 2 ((0 : F), (e z.val).snd) = e z.val := by
@@ -325,7 +301,6 @@ theorem splittingProductDiffeomorph_zero
   rw [h1]
   exact splittingProductMap_zero e z
 
-/-- The differential of the product map on the zero slice is the differential of the inclusion. -/
 theorem mfderiv_splittingProductDiffeomorph_zero
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -364,8 +339,6 @@ theorem mfderiv_splittingProductDiffeomorph_zero
     mfderiv_prodMk hc hi, mfderiv_const, mfderiv_id]
   rfl
 
-/-- **LFR11 tier T4 (curvature).** The zero factor carries the ambient sectional curvature on
-its tangent planes. -/
 theorem inducedMetric_sectionalCurvature_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -397,8 +370,6 @@ theorem inducedMetric_sectionalCurvature_eq
     mfderiv_splittingProductDiffeomorph_zero g hr hnorm e z w]
   exact key _ _ (splittingProductDiffeomorph_zero g hr hnorm e z) _ _
 
-/-- **LFR11 tier T4 (sign).** Nonnegative ambient sectional curvature passes to the zero
-factor. -/
 theorem inducedMetric_sectionalCurvature_nonneg
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

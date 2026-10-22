@@ -4,19 +4,6 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Normed.Module.Convex
 
-/-!
-# 内蕴距离沿曲线的 Lipschitz 界（O-W-GEO-MIN G1，后缀 `_GM`）
-
-`g_Σ = lam |dz|²` 在开集 `Ω ⊆ ℂ` 上。到 `p` 的内蕴距离以显式函数 `d : ℂ → ℝ` 进入，只要两条性质：
-`ContinuousOn d Ω` 与**线段 Lipschitz**
-`segment ℝ x y ⊆ Ω → d y ≤ d x + ∫₀¹ √lam(x + t(y − x)) ‖y − x‖ dt`
-（多边形内蕴距离——直线段链的 `g_Σ`-长度的下确界——由单段链 + 三角不等式直接满足）。
-
-主定理 `le_add_integral_of_segment_GM`：对 `C¹` 曲线 `η`，`η [a, b] ⊆ Ω`，
-`d (η b) ≤ d (η a) + ∫ₐᵇ √lam(η) ‖η′‖`。证明：右 Dini 导数比较
-（`image_le_of_liminf_slope_right_le_deriv_boundary`），逐点用线段性质 + `η` 的可微性。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +13,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- 小正数 `ε` 使 `(A + ε)(B + ε) < r`（`A B < r`）。 -/
 theorem exists_pos_add_mul_add_lt_GM {A B r : ℝ} (h : A * B < r) :
     ∃ ε > 0, (A + ε) * (B + ε) < r := by
   have ht : Tendsto (fun e : ℝ => (A + e) * (B + e)) (𝓝[>] 0) (𝓝 (A * B)) := by
@@ -35,7 +21,6 @@ theorem exists_pos_add_mul_add_lt_GM {A B r : ℝ} (h : A * B < r) :
   obtain ⟨ε, h1, h2⟩ := ((ht.eventually (gt_mem_nhds h)).and self_mem_nhdsWithin).exists
   exact ⟨ε, h2, h1⟩
 
-/-- 逐点的右 Dini 界：`x` 处 `slope (d ∘ η) x z` 最终 `< r`，只要 `√lam(η x) ‖η′ x‖ < r`。 -/
 theorem eventually_slope_lt_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam d : ℂ → ℝ}
     (hlam : ContinuousOn lam Ω)
     (hseg : ∀ x y : ℂ, segment ℝ x y ⊆ Ω →
@@ -96,7 +81,6 @@ theorem eventually_slope_lt_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam d : ℂ →
     by nlinarith [mul_le_mul_of_nonneg_left hnorm (by linarith : 0 ≤ A + ε)]
   nlinarith
 
-/-- **线段 Lipschitz ⇒ 曲线 Lipschitz**：`d (η b) ≤ d (η a) + ∫ₐᵇ √lam(η) ‖η′‖`。 -/
 theorem le_add_integral_of_segment_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam d : ℂ → ℝ}
     (hlam : ContinuousOn lam Ω) (hd : ContinuousOn d Ω)
     (hseg : ∀ x y : ℂ, segment ℝ x y ⊆ Ω →

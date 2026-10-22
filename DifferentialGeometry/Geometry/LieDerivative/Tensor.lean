@@ -1,7 +1,3 @@
-/-
-Author: Yuan Liao
-Coauthor: Ayush Khaitan, Jack McCarthy
--/
 import DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorField.Pullback
@@ -11,7 +7,6 @@ namespace DifferentialGeometry
 namespace TensorLieDeriv
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
     DifferentialGeometry.Tensor0SBundle Function

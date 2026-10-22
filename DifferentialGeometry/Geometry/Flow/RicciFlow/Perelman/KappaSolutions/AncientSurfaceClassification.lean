@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -60,6 +60,6 @@ theorem ancientKappaSurface_two_dimensional_classification
     · exact (o.not_antipodal_localDiffeomorph pi hlocal (fun x =>
         ((hfibres x (-x)).mpr (Or.inr rfl)).symm)).elim
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

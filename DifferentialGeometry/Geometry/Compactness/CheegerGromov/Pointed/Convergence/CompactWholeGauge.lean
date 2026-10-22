@@ -43,7 +43,7 @@ theorem riemannianEDistOf_limit_le_of_source_le
     rw [hreal]
     exact ENNReal.ofReal_ne_top
   have htend :=
-    PDE.RicciFlow.Perelman.KappaSolutions.tendsto_pointed_map_distance C hreference hcomplete q r
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.tendsto_pointed_map_distance C hreference hcomplete q r
   have hle : (riemannianEDistOf (I := I) L.metric q r).toReal ≤ max D 0 := by
     refine le_of_tendsto' htend (fun k => ?_)
     exact ENNReal.toReal_le_of_le_ofReal (le_max_right D 0)
@@ -131,7 +131,7 @@ theorem exists_compact_whole_pullback_gauge
   have hcpt : CompactSpace P.limit.M :=
     compactSpace_limit_of_source_edist_le P.convergence.metrics href P.limit_complete D
       (fun k x y => hdiam (P.subseq k) x y)
-  obtain ⟨k0, hk0⟩ := PDE.RicciFlow.Perelman.KappaSolutions.compactLimit_eventually_globalizes
+  obtain ⟨k0, hk0⟩ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.compactLimit_eventually_globalizes
     P.maps hcpt (fun _ => (inferInstance : ConnectedSpace M))
   have hex : ∀ n : ℕ, ∃ e : P.limit.M ≃ₘ⟮I, I⟯ M, ∀ x, e x = P.maps.map (n + k0) x := by
     intro n

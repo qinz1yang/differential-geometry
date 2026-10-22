@@ -2,22 +2,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 
-/-!
-# Geometric decompositions from good Seifert blocks
-
-Boundary incompressibility is reindexed through the ports. Interior geometries transport through
-component and unfilled-block diffeomorphisms, without metric matching along seam tori.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace BlockedPresentation
 
@@ -229,4 +222,4 @@ theorem unique_block_of_ports_eq_zero (B : BlockedPresentation (NoCuts.carrier Q
 
 end BlockedPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

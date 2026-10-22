@@ -1,26 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.CapFundamentalGroup
-import
-  DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreAmbientFundamentalGroup
-
-/-!
-# Actual port maps through spherical cut and cap
-
-Restricting the spherical tubes to their open height interval gives actual buffered necks with
-exactly the original cut core. A torus avoiding the surgery region lifts to that core and its
-basepoint component, with literal ambient and capped composite maps. Ambient injection and the
-actual capping fundamental-group bijection compare injectivity of those torus maps.
--/
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreAmbientFundamentalGroup
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ContinuousMap
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 private local instance cutCapTubeBounds : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
@@ -174,7 +164,6 @@ theorem cutCapCoreComponentAmbient_injective (T : SphericalTubeSystem M)
   rw [hcomp, cutCapPortMap_comp]
   exact hi.comp he
 
-
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 def cutCapPortCoreLift (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
@@ -259,4 +248,4 @@ theorem cutCapPortInjective_iff
       exact h (congrArg (FundamentalGroup.map κ (i t₀)) hab)
     exact ha.comp hi
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

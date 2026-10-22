@@ -1,13 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -298,7 +296,7 @@ end FixedManifold
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped Manifold ContDiff Topology
 
@@ -360,4 +358,4 @@ theorem iterCovComp_restrict {r : Nat} (U : TopologicalSpace.Opens E)
         (hdiff a x (Fin.tail n))]
       simp_rw [ih, tangentSpaceModelContinuousLinearEquiv_symm_apply]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

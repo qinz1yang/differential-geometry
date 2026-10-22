@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.ScalarCurvature
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -102,4 +102,4 @@ theorem scalar_profile_of_shrinking_spherical_space_form_flow
   have hpos : 0 < T - t := by linarith
   positivity
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

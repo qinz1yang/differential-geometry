@@ -1,7 +1,6 @@
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Algebra.Support
 
-
 namespace LocallyLipschitzOn
 
 open Filter Set

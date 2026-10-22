@@ -12,9 +12,9 @@ open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Toponogov
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -467,4 +467,4 @@ theorem finite_horn_cone_convergence_of_coneDistanceRealization
     (coneAnnulusRealization_of_coneDistanceRealization (hangle g H hdepth₁ angles)
       (hcone g H hdepth₀ angles ray d hd hzero))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

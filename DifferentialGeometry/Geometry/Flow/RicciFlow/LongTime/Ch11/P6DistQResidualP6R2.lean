@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.HdistCondAnySeedC11G3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Pre841DefsC11K
 
-/-!
-# `hdistQ` 的残余义务 = (TR) + (SEP)（O-CH11-P6REST2 G3，后缀 `_P6R2`）
-
-closed 主形 `false_of_selection_eventSlab_late_closed_Cg_P6S3` 的全局 `hdistQ`（余量 `L/4`）由 HDISTC
-`hdistC_of_traced_anySeed_C11G3`（`L := L/4`、`φ := id`）给出。本文件把 HDISTC 的前提逐项对到主形 /
-G1 retained selection / 链上种子数据，只留下两条**真实分析义务**，以显式 binder 形写出（不包装成
-producer）：
-
-* **(TR)** `htr`：`∀ D T > 0, ∃ Kc ≥ 0, ∀ᶠ n, isTracedRegion σ y (2D/√R) (T/R) (Kc R)`（全局 traced
-  region = BCAD 型）。全局路线里循环：closed 主形的证明体用 `hdistQ` 造 `hbcad`，而全深度 traced region
-  是 depth-extension driver 吃 `hwit/hbcad` 后的输出（设计文档 §4）。
-* **(SEP)** `hsepWK`：新近 late record（`i < j`、`σ − T/R < tᵢ`）的尺度分离
-  `2 max(3/(r/100)², C R) < scale`（主形 `hscaleK` 不含 `R`）。
-
-已生产的前提：`hpin` ⇐ 主形 `d.native.pinching`（`a₀ := d.native.pinchingShift`）；半深度
-`Tn − r²/2 ≤ σ` ⇐ G1 per-n `hroom`；`σ ≤ t` ⇐ `hσ`；accuracy / order / radius 的 `∀ n` 版 ⇐ 主形
-`hacc / hord / hrad`（只在尾部成立）经平移 `n ↦ n + N`（`eventually_of_add_P6R2`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,14 +8,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 平移：`∀ᶠ m, P (m + N)` ⇒ `∀ᶠ n, P n`。 -/
 theorem eventually_of_add_P6R2 {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ m in atTop, P (m + N)) :
     ∀ᶠ n in atTop, P n := by
   obtain ⟨a, ha⟩ := Filter.eventually_atTop.1 h
@@ -42,7 +22,6 @@ theorem eventually_of_add_P6R2 {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ m in atT
   have h1 := ha (n - N) (by omega)
   rwa [Nat.sub_add_cancel (by omega)] at h1
 
-/-- 尾部指标：`1/(N+1) ≤ ε₀` 且 `B < N + 1`。 -/
 theorem exists_tail_index_P6R2 {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ) :
     ∃ N : ℕ, ∀ m : ℕ, 1 / (((m + N : ℕ) : ℝ) + 1) ≤ ε₀ ∧ B < ((m + N : ℕ) : ℝ) + 1 := by
   obtain ⟨N, hN⟩ := exists_nat_gt (max (1 / ε₀) B)
@@ -58,17 +37,13 @@ theorem exists_tail_index_P6R2 {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ) :
     push_cast
     linarith
 
-/-- **`hdistQ` ⇐ (TR) + (SEP) + 主形 / retained selection / 种子数据（`_P6R2`）**：结论逐字 = closed
-主形的 `hdistQ` binder（余量 `L/4`）。显式残余义务只有 `hsepWK`（SEP）与 `htr`（TR）；其余 HDISTC 前提
-全部由主形 binder（`d`、`hσ`、`hacc/hrad/hord`、`hcanK`、`hT₀`）、G1 per-n `hroom` 与链上种子数据
-（`htime hsmall hclock hRr`）生产。 -/
 theorem hdistQ_of_traced_sep_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {Kh : ℕ → ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos)
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -77,7 +52,7 @@ theorem hdistQ_of_traced_sep_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
@@ -145,4 +120,4 @@ theorem hdistQ_of_traced_sep_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
   rw [hmap] at key
   exact eventually_of_add_P6R2 N key
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

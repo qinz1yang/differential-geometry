@@ -69,7 +69,6 @@ theorem homeomorphOfAngularTransport_band (x : Band (n := 3)) :
     homeomorphOfAngularTransport c d c' d' hcd hcd' B hc hd a ha (bandInclusion c' d' hcd' a x) =
       bandInclusion c d hcd a (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B x.1, x.2) := rfl
 
-
 private theorem angularCoreHomeomorph_firstRadial (z : Sphere (n := 3)) (r : ℝ) (hr : r ∈ Icc 1 2) :
     angularCoreHomeomorph c d c' d' B hc hd (c'.firstRadialMap d' hcd' z r hr) =
       c.firstRadialMap d hcd (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B z) r hr := by

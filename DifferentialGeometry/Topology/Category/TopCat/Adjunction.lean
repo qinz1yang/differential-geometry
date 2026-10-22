@@ -9,14 +9,11 @@ namespace DifferentialGeometry.TopCat.Adjunction
 universe u
 variable {A B X : TopCat.{u}} (i : A ⟶ B) (φ : A ⟶ X)
 
-
 def cellMap : B ⟶ TopCat.of (AdjunctionSpace i φ) :=
   TopCat.ofHom ⟨adjunctionCell i φ, continuous_adjunctionCell i φ⟩
 
-
 def lowerMap : X ⟶ TopCat.of (AdjunctionSpace i φ) :=
   TopCat.ofHom ⟨adjunctionLower (i := i) φ, continuous_adjunctionLower i φ⟩
-
 
 theorem isPushout : IsPushout i φ (cellMap i φ) (lowerMap i φ) := by
   refine ⟨⟨?_⟩, ⟨?_⟩⟩

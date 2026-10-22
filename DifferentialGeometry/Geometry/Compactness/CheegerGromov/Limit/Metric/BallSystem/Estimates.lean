@@ -260,7 +260,6 @@ theorem tail_metric_deriv_norm_sup_lt
               ((g (j₀ + n)).restrictOpen (I := I) U) (gInf n) (gInf n) q x
     _ ≤ ε / 2 := hbig
 
-
 end ApproxData
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -317,7 +316,6 @@ theorem chain_ambient_map_inner_bounds
       (1 + ε) * (S.limitMetric gInf hgInf).inner x v v
   rw [hpull, hmapv]
   exact hb
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

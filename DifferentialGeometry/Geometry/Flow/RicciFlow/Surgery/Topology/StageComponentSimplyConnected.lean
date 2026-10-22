@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -31,4 +31,4 @@ theorem RetainedCoreHistory.simplyConnectedSpace_connectedComponent_stage
   have := rfs_simply_connected_history H.toHistory h0 j (ConnectedComponents.mk x)
   exact (H.stage j).simplyConnectedSpace_connectedComponent x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

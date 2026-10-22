@@ -30,7 +30,6 @@ theorem sphericalComparisonAngle_le_of_weighted_cosine
   apply Real.arccos_le_arccos
   simpa only [div_div] using div_le_div_of_nonneg_right hquot hsB.le
 
-
 theorem sphericalComparisonAngle_le_of_shortening_left
     {Y : Type*} [MetricSpace Y]
     (hdiam : ∀ v w : Y, dist v w ≤ Real.pi)

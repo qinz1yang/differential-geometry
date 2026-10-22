@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection (trivToE trivFromE_trivToE)
@@ -356,4 +356,4 @@ theorem exists_tendsto_lVelocity_of_isLRegularizedGeodesicOn_of_closedStart [Com
 
 end ClosedStart
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

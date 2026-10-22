@@ -10,10 +10,10 @@ noncomputable section
 open Set Manifold MeasureTheory
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 
@@ -107,7 +107,6 @@ private theorem incomingMetric_restrict_eq_localPull
         (H.backwardSurvivorIncomingDomain first last hle G))
       (DifferentialGeometry.isLocalDiffeomorph_subtype_val
         (H.backwardSurvivorIncomingFootprint first last hle G K))
-
 
 theorem lRegularizedAction_backwardSurvivorIncomingFootprintStageMap
     {D : RealTimeInterval}
@@ -309,7 +308,7 @@ theorem exists_backwardSurvivorIncomingFootprint_isSolutionOn_preserving_action
       (t k.val) (t (k.val + 1)) (ht0.trans (ht (Nat.zero_le k.val)))
       (ht0.trans (ht (Nat.zero_le (k.val + 1))))).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -318,7 +317,7 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -407,17 +406,17 @@ theorem RetainedCoreHistory.incomingFootprint_stage_maps_extendHorizon
       exact ObservedHistory.slabMetric_restrict_eq_localPull H.toHistory first (Fin.last H.eventCount)
         (Fin.le_last first) G K i hjfirst (Fin.le_last _) hstage'.2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
 noncomputable section
 open Set Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -505,7 +504,7 @@ theorem RetainedCoreHistory.exists_incomingFootprint_regularizedCost_minimum
     x hx hfront y γ hγ hstart hend
   simpa only [sub_zero, zero_pow (by decide : (3 : ℕ) ≠ 0)] using hact
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -516,7 +515,7 @@ noncomputable section
 open Set Manifold Bundle TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u uE uH uM
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -546,7 +545,7 @@ theorem backwardSurvivorIncomingFootprintStageMap_lift_last (z : M) :
       (F z).val :=
   H.backwardSurvivorIncomingFootprintStageMap_last first last hle G K _
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -554,10 +553,10 @@ end
 noncomputable section
 open Set Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem RetainedCoreHistory.exists_incomingFootprint_spatial_cost_minimum_of_uniform_escape_barrier
@@ -647,6 +646,6 @@ theorem RetainedCoreHistory.exists_incomingFootprint_spatial_cost_minimum_of_uni
     (Icc (H.time first) s) Subset.rfl hclock hreg hsmooth g hμ hB hr hmetric hcompare hscalar
     x hx hfront hguard
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

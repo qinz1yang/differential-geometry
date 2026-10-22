@@ -1,29 +1,15 @@
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
-/-!
-# CH12-O52 G1a: jet bounds for compositions and the first-order bootstrap
-
-Pure calculus input of the single-model core `L1` (`[FROZEN] CH12-O26`, step b2):
-
-* `comp_jet_bound_O52`: Faà di Bruno on a compact value set — if `g` is smooth on an open `t`
-  and `f` takes values in a compact `K ⊆ t` with jets `≤ B` (orders `1 … n`), then
-  `‖D^n (g ∘ f)‖ ≤ C` with `C` depending only on `(g, t, K, n, B)`.
-* `bootstrap_jet_bound_O52`: if `Dw = Φ (γ, w)` on an open set, `(γ, w)` stays in a compact
-  `K` inside the smoothness domain of `Φ`, and the jets of `γ` of order `≤ n` are `≤ B`, then the
-  jets of `w` of order `≤ n + 1` are bounded uniformly in `(γ, w)`.
--/
-
 set_option autoImplicit false
 
 open Set Filter
 open scoped ContDiff Nat Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Faà di Bruno on a compact value set.** -/
 theorem comp_jet_bound_O52 {g : F → G} {t : Set F} (ht : IsOpen t) (hg : ContDiffOn ℝ ∞ g t)
     {K : Set F} (hK : IsCompact K) (hKt : K ⊆ t) (n : ℕ) (B : ℝ) :
     ∃ C : ℝ, ∀ (f : E → F) (V : Set E), IsOpen V → ContDiffOn ℝ ∞ f V → MapsTo f V K →
@@ -56,9 +42,6 @@ theorem comp_jet_bound_O52 {g : F → G} {t : Set F} (ht : IsOpen t) (hg : ContD
     hV.uniqueDiffOn (fun z hz => hKt (hfK hz)) hy hCm hD
   rwa [iteratedFDerivWithin_of_isOpen n hV hy] at h
 
-/-- **First-order bootstrap.** `Dw = Φ (γ, w)` with `(γ, w)` in a compact subset of the
-smoothness domain of `Φ`: jets of `γ` up to order `n` bounded ⇒ jets of `w` up to order `n + 1`
-bounded, uniformly in `(γ, w, V)`. -/
 theorem bootstrap_jet_bound_O52 {P W : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup W] [NormedSpace ℝ W]
     {Φ : P × W → (E →L[ℝ] W)} {t : Set (P × W)} (ht : IsOpen t) (hΦ : ContDiffOn ℝ ∞ Φ t)
@@ -104,4 +87,4 @@ theorem bootstrap_jet_bound_O52 {P W : Type*} [NormedAddCommGroup P] [NormedSpac
       have h4 : 0 ≤ ‖iteratedFDeriv ℝ l w x‖ := norm_nonneg _
       exact max_le (by linarith) (by linarith)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

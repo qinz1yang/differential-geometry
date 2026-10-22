@@ -17,12 +17,10 @@ variable {M : Type*} [TopologicalSpace M] [CompactSpace M] [T2Space M]
   (hheight : ∀ q, r (c q) = q.2.val)
   (hsmall : ∀ x, r x ≤ a → x ∈ range c) (hc : IsEmbedding c) (ha : 0 < a) (b : B)
 
-
 def doubleNegativeStrip : Opens (B × ℝ) :=
   ⟨{q | 0 < -q.2 ∧ -q.2 < a},
     (isOpen_lt continuous_const continuous_snd.neg).inter
       (isOpen_lt continuous_snd.neg continuous_const)⟩
-
 
 theorem source_doubleSeam_negative_transition :
     ((doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b).trans
@@ -40,7 +38,6 @@ theorem source_doubleSeam_negative_transition :
     have hqa : |q.2| < a := by rw [abs_of_neg ht]; exact hq.2
     exact ⟨hqa, by rw [doubleHeight_seamPatch B r hr hz hn c hheight hsmall hc ha b hqa]; exact ht⟩
 
-
 theorem source_doubleNegative_seam_transition :
     ((doubleNegativePatch B r hr hn).trans
       (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b).symm).source =
@@ -52,7 +49,6 @@ theorem source_doubleNegative_seam_transition :
   change (0 < r x ∧ |-r x| < a) ↔ _
   rw [abs_neg, abs_of_nonneg (hn x)]
   rfl
-
 
 theorem contMDiffOn_doubleSeam_negative_transition
     (d : Diffeomorph (J.prod 𝓘(ℝ, ℝ)) I (doublePositiveStrip B (a := a)) (doublePositiveBand r (a := a)) ∞)
@@ -77,7 +73,6 @@ theorem contMDiffOn_doubleSeam_negative_transition
   rw [doubleSeamPatch_of_neg B r hr hz hn c hheight hsmall hc ha b
     (by rw [abs_of_neg (neg_pos.mp q.property.1)]; exact q.property.2) (neg_pos.mp q.property.1)]
   exact (hd (f q)).symm
-
 
 theorem contMDiffOn_doubleNegative_seam_transition
     (d : Diffeomorph (J.prod 𝓘(ℝ, ℝ)) I (doublePositiveStrip B (a := a)) (doublePositiveBand r (a := a)) ∞)

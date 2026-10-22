@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Operator.Laplacian.ChartAdjoint
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

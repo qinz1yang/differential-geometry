@@ -5,32 +5,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LocalFlowPkg_S
 
 set_option autoImplicit false
 
-/-! # CH12-O66 G2: hold.rig (old-core pair rigidity), `[FROZEN] CH12-O66`
-
-`holdRig_O66`: if an admissible `q : H → M_t` (late `t`) sends the basepoint into the old core
-`mold i t '' B((α i t)⁻¹/2)` then `H ≅ Hold i`.  The composite `(mold i t)⁻¹ ∘ q` is controlled by
-`hpi02_inverse_comparison_S86` (constants depend on `H` only, uniform in the rebased target
-`(Hold i, z)`); rigidity: `hHG06` at `(H, bp)` if some truncations satisfy `count H ≤ count Hold i`,
-otherwise the frozen binder `hPRrev` (pair rigidity towards a model with fewer cusps). -/
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G2 (hold.rig): old-core pair rigidity.  Composite `(mold i t)⁻¹ ∘ q` via
-`hpi02_inverse_comparison_S86` (constants uniform in the target model and point); then `hHG06` at
-`(H, bp)` when some truncation counts satisfy `count H ≤ count Hold i`, else `hPRrev`. -/
 theorem holdRig_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
@@ -83,7 +73,6 @@ theorem holdRig_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∀ p, localPullInner (Hold i).metric e p = H.metric.inner p
     := by
   classical
-  -- per-model constants of `hPRrev` (only used when every count of `Hold i` is `< count H`)
   have hPi : ∀ i : Fin old, ∃ (εi Ri : ℝ) (ki : ℕ), 0 < εi ∧ 0 < Ri ∧
       ((∀ (Tr : HyperbolicTruncation H) (Tr' : HyperbolicTruncation (Hold i)),
         Tr'.count < Tr.count) →
@@ -103,9 +92,7 @@ theorem holdRig_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
       exact ⟨ε, R, k, hε, hR, fun _ => h⟩
     · exact ⟨1, 1, 0, one_pos, one_pos, fun h => absurd h hc⟩
   choose εi Ri ki hεi hRi hPR using hPi
-  -- HG06 at `(H, bp, η = 1)`
   obtain ⟨ξ, hξ, n, -, -, hHG⟩ := hHG06 H H.basepoint 1 one_pos
-  -- uniform constants
   obtain ⟨R₀, hR₀i, hξR₀, hR₀pos⟩ : ∃ R₀ : ℝ, (∀ i, Ri i ≤ R₀) ∧ ξ⁻¹ < R₀ ∧ 0 < R₀ :=
     ((eventually_all.2 fun i => eventually_ge_atTop (Ri i)).and
       ((eventually_gt_atTop ξ⁻¹).and (eventually_gt_atTop (0 : ℝ)))).exists
@@ -119,7 +106,6 @@ theorem holdRig_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
       eventually_all.2 fun i => nhdsWithin_le_nhds (gt_mem_nhds (hεi i))
     exact (eventually_mem_nhdsWithin.and (h1.and h2)).exists
   obtain ⟨δ, hδ, m, hS⟩ := hpi02_inverse_comparison_S86 H R₀ ε₀ j₀ hR₀pos hε₀pos
-  -- late times: `α i t` small for every old model
   have hev : ∀ i, ∀ᶠ t in atTop, 0 < t ∧ α i t < δ ∧
       ((m : ℝ) + 1 ≤ (α i t)⁻¹ ∧ 16 * R₀ + 16 ≤ 3 * (α i t)⁻¹) := by
     intro i
@@ -188,4 +174,4 @@ theorem holdRig_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (closedBall_subset_ball_O19 H H.basepoint hξR₀ hR₀pos hp)).trans hε₀ξ)
     exact ⟨e, he, he', hiso⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

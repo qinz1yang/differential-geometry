@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersSlimCornerG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF01WholeV2bBCFApplications
 
-/-!
-# G6c: the producer of `CircleBaseCornersV32` and the V32 exports without `hG6c` (lane O-G6C)
-
-* **`BoundaryGaf02ChainE.circleBaseCornersV32_G6C`**: on the v2b layer (bases, whole fibres, actual
-  zero domains, any compact slim choice `Kc` and edge restriction `er`), `CircleBaseCornersV32 Kc`
-  holds, given G6's conjuncts `R_c ⊆ X₁`, saturation of `R_c`, `P_e ∩ R_c ⊆ V_e` and the
-  closedness of `P_e` (G20). Every configuration of the label set `circleLabelsAt_G6C` is
-  handled: interior (G2g), pure zero / cusp / slim / vertical (G2c, G2f, G2l, G2e), corners on
-  zero faces, cusp fronts and slim ends (G2j, G2k, G2l).
-* **`BoundaryGaf02ChainE.exists_boundaryGeometricExports74V32_A4_G6C`** (consumer G3): the V32
-  exports with A4 produced (`exists_boundaryGeometricExports74V32_A4_BCF`, S-BCF03c G31) WITHOUT
-  the input `hG6c` (discharged by the producer; `hrem`, `hsat`, `hRP` from the row's `hG6`, `hPe`
-  from G20).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The producer of the V32 corner record.** -/
 theorem circleBaseCornersV32_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -66,7 +50,6 @@ theorem circleBaseCornersV32_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     CircleBaseCornersV32 Kc := by
   refine C.circleBaseCornersV32_of_localDescription_rest5_G6C WF Z hrd hrd4 hrdc hprem hθ Kc er
     hrem hsat hRP hPe fun y hy _ hne hz hc hv => ?_
-  -- the horizontal label is a new slim end
   have hslim : ∀ ℓ : Kc.EdgeFaceLabel_BIFc, Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc ℓ →
       ∃ (j : Fin Kc.arcCount) (e : Bool),
         Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc (Sum.inr (Sum.inr (j, e))) := by
@@ -87,7 +70,6 @@ theorem circleBaseCornersV32_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   · exact C.slimCorner_localData_G6C WF Z hrd hrd4 hrdc hprem hθ Kc er hrem hsat hy hje hV
   · exact C.slimOnly_localData_G6C WF Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hRP hPe hy hje hV
 
-/-- **The V32 exports with A4 produced, without `hG6c`** (consumer G3). -/
 theorem exists_boundaryGeometricExports74V32_A4_G6C
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

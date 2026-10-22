@@ -6,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 def primeGeometricCertificate (P : ConnectedClosedOrientedManifold.{u} 3)
-    (hp : IsPrime P) (G : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) :
+    (hp : IsPrime P) (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) :
     GeometrizationCertificate P where
   primeData := {
     factors := [P]
@@ -20,8 +20,8 @@ def primeGeometricCertificate (P : ConnectedClosedOrientedManifold.{u} 3)
   geometricFactors i := by simpa using NoCuts.geometricDecomposition P G
 
 def elementaryGeometricStructure (P : ConnectedClosedOrientedManifold.{u} 3)
-    (k : GC.Geometry.ElementaryModel) (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)
-    (hg : GC.Geometry.ElementaryGeometry g k) : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier := by
+    (k : DifferentialGeometry.Geometry.ElementaryModel) (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)
+    (hg : DifferentialGeometry.Geometry.ElementaryGeometry g k) : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier := by
   cases k with
   | spherical => exact ⟨.spherical, g, hg.1, hg.2, by intro h; cases h⟩
   | euclidean => exact ⟨.euclidean, g, hg.1, hg.2, by intro h; cases h⟩
@@ -29,7 +29,7 @@ def elementaryGeometricStructure (P : ConnectedClosedOrientedManifold.{u} 3)
 
 def standardFactorCertificate (P : ConnectedClosedOrientedManifold.{u} 3)
     (hP : isStandardFactor P) : GeometrizationCertificate P :=
-  let h := GC.Geometry.standard_factor_complete_geometry P hP
+  let h := DifferentialGeometry.Geometry.standard_factor_complete_geometry P hP
   primeGeometricCertificate P (isPrime_of_isStandardFactor P hP)
     (elementaryGeometricStructure P h.choose h.choose_spec.choose h.choose_spec.choose_spec)
 
@@ -52,4 +52,4 @@ theorem geometrizes_of_isPoincareStandard (P : ConnectedClosedOrientedManifold.{
     (h : isPoincareStandard P.Carrier) : Geometrizes P :=
   geometrizes_of_poincareStandard standardFactorEndpoints P h
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

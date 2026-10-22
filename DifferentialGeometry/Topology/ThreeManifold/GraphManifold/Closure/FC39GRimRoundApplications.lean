@@ -1,47 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRound
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0AdaptedV2
 
-/-!
-# FC39 GROUP G, RIMBOX G7: the rounding on the certificate objects (consumer and binding helpers)
-
-Lane FC39-RIMBOX-ROUND, D62-4. Applications of the kernel `exists_rounding_relative_normalizedCorners_GRND`
-and the remaining rounding facts that G8 needs:
-
-* `CircleBundle.isOpenMap_proj_GRND`, `CircleBundle.secondCountableTopology_base_GRND`,
-  `CircleBundle.sigmaCompactSpace_opens_GRND` — the base of a circle bundle is second countable (open
-  quotient of the domain), so every open `O` of it — the final `circ.Base` — is σ-compact, as the
-  kernel needs;
-* `CircleRegion.exists_rounding_of_largerCorners_GRND` — the kernel on the fields of an actual circle
-  region whose corner charts extend to `rimBox 3` (consumer): the five rounding fields in the verbatim
-  certificate shapes;
-* `CircleRegion.symmDiff_rounded_subset_GRND` — for every circle region the symmetric difference of
-  `{rounding ≤ 0}` and the cornered base lies in the unit-box images (from `rounding_agree`);
-* `LabelledCornerCompatibilityV2.rounding_in_safe_GRND` — the field `rounding_in_safe` of
-  `AdaptedEdgeRimDataV2` from `rim_closure_in_safe` (`target_full`, `handleCorner_bijective`; review 62
-  §5.3);
-* rim pullbacks `CircleRegion.cornerChart_mem_cornerBase_iff_GRND`,
-  `RimChartLayer.rimChart_mem_region_iff_GRND` (= the certificate field `rim_region`) and
-  `RimChartLayer.rimChart_mem_rounded_iff_GRND` (the rounded region reads `{ψ_std ≥ 0}`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-! ## The base of a circle bundle is second countable -/
-
-/-- The projection of a circle bundle is an open map (it is `fst` in every trivialization). -/
 theorem CircleBundle.isOpenMap_proj_GRND (R : CircleBundle W) : IsOpenMap R.proj := by
   intro V hV
   rw [isOpen_iff_forall_mem_open]
@@ -60,14 +34,11 @@ theorem CircleBundle.isOpenMap_proj_GRND (R : CircleBundle W) : IsOpenMap R.proj
   · exact ⟨(τ ⟨x, hxS⟩).1, ⟨τ ⟨x, hxS⟩, ⟨⟨x, hxS⟩, hxV, rfl⟩, rfl⟩,
       R.projection_trivialization (R.proj x) ⟨x, hxS⟩⟩
 
-/-- **The base of a circle bundle is second countable**: an open quotient of the (second countable)
-domain. -/
 theorem CircleBundle.secondCountableTopology_base_GRND (R : CircleBundle W) :
     SecondCountableTopology R.Base :=
   _root_.Topology.IsOpenQuotientMap.secondCountableTopology
     ⟨R.proj_surjective_GGFF, R.proj.continuous, R.isOpenMap_proj_GRND⟩
 
-/-- **Every open subset of the base of a circle bundle is σ-compact** (the final `circ.Base`). -/
 theorem CircleBundle.sigmaCompactSpace_opens_GRND (R : CircleBundle W)
     (O : TopologicalSpace.Opens R.Base) : SigmaCompactSpace O := by
   have := R.secondCountableTopology_base_GRND
@@ -75,13 +46,7 @@ theorem CircleBundle.sigmaCompactSpace_opens_GRND (R : CircleBundle W)
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) O
   infer_instance
 
-/-! ## The kernel on an actual circle region (consumer) -/
-
-/-- **Consumer of the kernel.** For a circle region whose corner charts are the restrictions of
-larger charts `K k` on `rimBox 3` (disjoint targets, the corner equations on the whole larger box), on a
-σ-compact base, there is a rounding function with the five rounding fields of `CircleRegion` in their
-verbatim shapes. -/
-theorem _root_.GC.GraphManifold.Assembly.CircleRegion.exists_rounding_of_largerCorners_GRND (circ : CircleRegion W)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.exists_rounding_of_largerCorners_GRND (circ : CircleRegion W)
     [SigmaCompactSpace circ.Base]
     (K : Fin circ.cornerCount → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) circ.Base ∞)
     (hK : ∀ k, (K k).source = rimBox 3)
@@ -106,11 +71,7 @@ theorem _root_.GC.GraphManifold.Assembly.CircleRegion.exists_rounding_of_largerC
     hKdisj circ.cornerFirst circ.cornerSecond circ.cornerScale circ.cornerScale_pos hfirst hsecond
     hother circ.corner_center
 
-/-! ## The symmetric difference and `rounding_in_safe` -/
-
-/-- For every circle region, `{rounding ≤ 0}` and the cornered base differ only inside the
-unit-box images (`rounding_agree`). -/
-theorem _root_.GC.GraphManifold.Assembly.CircleRegion.symmDiff_rounded_subset_GRND (circ : CircleRegion W) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.symmDiff_rounded_subset_GRND (circ : CircleRegion W) :
     symmDiff {c | circ.rounding c ≤ 0} circ.cornerBase ⊆ ⋃ k, circ.cornerChart k '' rimBox 1 := by
   intro c hc
   by_contra hn
@@ -121,9 +82,6 @@ theorem _root_.GC.GraphManifold.Assembly.CircleRegion.symmDiff_rounded_subset_GR
   · exact h2 (hiff.1 ⟨h1, hn⟩).1
   · exact h2 (hiff.2 ⟨h1, hn⟩).1
 
-/-- **`rounding_in_safe` (D62-4, review 62 §5.3).** The symmetric difference lies in the unit-box
-images, whose full circle preimages lie in the rim-chart targets (`target_full`; every corner is a
-rim by `handleCorner_bijective`), whose closures lie in the safe corner tubes. -/
 theorem LabelledCornerCompatibilityV2.rounding_in_safe_GRND {Pr : FC39PreparedV2 W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibilityV2 Pr H circ K) {safe : ProducerSafeNeighbourhoods Pr.rows}
@@ -145,10 +103,7 @@ theorem LabelledCornerCompatibilityV2.rounding_in_safe_GRND {Pr : FC39PreparedV2
     exact (circ.cornerChart k).toPartialEquiv.map_source hvs
   exact mem_iUnion.2 ⟨_, hsafe h b (subset_closure htarget)⟩
 
-/-! ## Rim pullbacks -/
-
-/-- In a corner chart the cornered base is the closed quadrant. -/
-theorem _root_.GC.GraphManifold.Assembly.CircleRegion.cornerChart_mem_cornerBase_iff_GRND (circ : CircleRegion W)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.cornerChart_mem_cornerBase_iff_GRND (circ : CircleRegion W)
     (k : Fin circ.cornerCount) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     circ.cornerChart k v ∈ circ.cornerBase ↔ (0 ≤ v.1 ∧ 0 ≤ v.2) := by
   rw [circ.cornerBase_eq, mem_ofPred_eq]
@@ -170,8 +125,6 @@ theorem _root_.GC.GraphManifold.Assembly.CircleRegion.cornerChart_mem_cornerBase
       exact mul_nonneg hl.le h2
     exact (circ.chart_other k l v hl1 hl2 hv).le
 
-/-- **Rim pullback of the cornered region** (= the certificate field `rim_region`, derived from
-`rim_proj` and the corner-chart fields). -/
 theorem RimChartLayer.rimChart_mem_region_iff_GRND {H : EdgeLayer W} {circ : CircleRegion W}
     (K : RimChartLayer W H circ) (h : Fin H.handleCount) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (K.rimChart h b).source) :
@@ -187,8 +140,6 @@ theorem RimChartLayer.rimChart_mem_region_iff_GRND {H : EdgeLayer W} {circ : Cir
   · intro hmem
     exact ⟨⟨K.rimChart h b p, hx⟩, hmem, rfl⟩
 
-/-- **Rim pullback of the rounded region**: in a rim chart, the rounded region reads
-`{0 ≤ ψ_std (x, y)}`. -/
 theorem RimChartLayer.rimChart_mem_rounded_iff_GRND {H : EdgeLayer W} {circ : CircleRegion W}
     (K : RimChartLayer W H circ) (h : Fin H.handleCount) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (K.rimChart h b).source) :
@@ -211,4 +162,4 @@ theorem RimChartLayer.rimChart_mem_rounded_iff_GRND {H : EdgeLayer W} {circ : Ci
   · intro hmem
     exact ⟨⟨K.rimChart h b p, hx⟩, hmem, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

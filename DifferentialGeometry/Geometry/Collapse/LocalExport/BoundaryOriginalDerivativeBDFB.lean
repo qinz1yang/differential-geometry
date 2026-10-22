@@ -7,38 +7,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransf
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 
-/-!
-# BCG01's derivative clause on the original carrier: `‖D F_∂‖ ≤ bder₀` (lane B-DFB, G3)
-
-Blueprint `master207B.tex`, BCG01 (B:8727–8820, the clause `‖DF‖ ≤ bder₀`) and the input of A3c:
-the ACTUAL augmented map `F_∂ = S.boundaryOriginalMap` of a stored boundary supply
-`S : BoundarySupplyCore` (BAUG-A's `F_int^W ⊕ ⊕_b ℝ²_b`, interior part `S.interiorMapW_BAUGA`,
-boundary slots the packet's actual collar blocks) has `‖dF_∂(v)‖ ≤ bder₀ |v|_g` at EVERY point of
-the original carrier `W` (boundary included), for the original metric `g`, with the numerical
-constant `bder₀ = 1000 (N_TCP + 2) P₀² + 2 P_B` (CGP02's interior constant plus BCG.0's profile
-constant), in the separated (nonproduct) branch of T3B.
-
-* `norm_mvfderiv_boundaryAugmentedMap_le_BDFB` (generic): the augmented map's derivative is at most
-  `a + (3/2) c` when the interior part's is at most `a` and the boundary blocks' derivatives sum to
-  at most `c` (`‖(planeAxis u, v)‖² ≤ 2 ‖(u, v)‖²`, square sums);
-* `ofReal_le_distanceToBoundary_of_image_ball_BDFB`: a `ĝ`-ball of `W°` whose image is the `g`-ball
-  of the same radius `R` forces `D(j) ≥ R` (that `g`-ball misses `∂W`);
-  `four_lt_distanceToBoundary_of_transport_BDFB`: hence the points of the inner ball
-  `B_ĝ(j, r)` (`4r ≤ R`, `D(j) > 10`) have `D > 4`;
-* `four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB`: every NON-scale interior slot of
-  `F_int` has its closed support in `{D > 4}` (circle, slim, `edgeB`: T3B's consumer balls; zero:
-  the `400 r` zero balls; `E'`: `{D > 10}`); `intSlotW_eventuallyEq_zero_BDFB`: near a point with
-  `D < 4` every non-scale slot of `F_int^W` vanishes;
-* `norm_mvfderiv_interiorMapW_le_BDFB`: `‖dF_int^W(v)‖ ≤ 1000 (N_TCP + 2) P₀² |v|_g` on `W` —
-  on `{D ≥ 4}` through `val` (`ĝ = g°` there, G2's `norm_mvfderiv_interiorMapOn_le_BDFB`), on
-  `{D < 4}` only the scale slot `(0, ρ)` survives and `|dρ(v)| ≤ Λ |v|_g` (G3a, corners allowed);
-* **`BoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le_BDFB`** (the frozen target G0):
-  `‖dF_∂(v)‖ ≤ boundaryDerivBound_BDFB · √(g(v, v))` (boundary blocks:
-  `BoundaryCollarPacket.sum_norm_mvfderiv_block_le`, collar disjointness from the separated branch).
-* Consumer: `BoundarySupply.norm_mvfderiv_boundaryOriginalMap_le_BDFB` (the full supply with
-  BCG02's certificates, in the separated branch of its `geometric_cases`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +14,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,14 +27,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ### Numerical constants -/
-
-/-- BCG.0's boundary profile constant `P_B ≥ 1` (`‖𝓑'‖∞, ‖𝓑''‖∞ ≤ P_B`), numerical. -/
 def boundaryProfileBound_BDFB : ℝ :=
   Classical.choose exists_boundaryBlock_derivative_bounds
 
-/-- **BCG01's early derivative constant** `bder₀ = 1000 (N_TCP + 2) P₀² + 2 P_B` (numerical: fixed
-before `Δ`, the noncollapsing constant, the number of charts and the scale range). -/
 def boundaryDerivBound_BDFB : ℝ :=
   1000 * ((tcp01SupportBound : ℝ) + 2) * cgpProfileBound ^ 2 + 2 * boundaryProfileBound_BDFB
 
@@ -77,28 +40,23 @@ theorem norm_fderiv_boundaryBlock_le_BDFB (t : ℝ) :
     ‖fderiv ℝ boundaryBlock t‖ ≤ boundaryProfileBound_BDFB :=
   (Classical.choose_spec exists_boundaryBlock_derivative_bounds).2.1 t
 
-/-! ### Generic calculus of the augmented map -/
-
 section Generic
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- `mvfderiv` only depends on the germ. -/
 theorem mvfderiv_congr_BDFB {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : M → F}
     {x : M} (h : f =ᶠ[𝓝 x] f') (v : TangentSpace I x) :
     mvfderiv I f x v = mvfderiv I f' x v := by
   rw [mvfderiv_apply_LC, mvfderiv_apply_LC, h.mfderiv_eq]
   rfl
 
-/-- A function that vanishes near `x` has zero `mvfderiv` at `x`. -/
 theorem mvfderiv_eq_zero_of_eventuallyEq_zero_BDFB {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : M → F} {x : M} (h : f =ᶠ[𝓝 x] fun _ => 0) (v : TangentSpace I x) :
     mvfderiv I f x v = 0 := by
   rw [mvfderiv_congr_BDFB h, mvfderiv_apply_LC, mfderiv_const]
   rfl
 
-/-- Chain rule with a continuous linear map on the target. -/
 theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (L : F →L[ℝ] G) {f : M → F} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
@@ -107,8 +65,6 @@ theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace
   rw [mvfderiv_apply_LC, mvfderiv_apply_LC]
   exact congrArg (fun T => T v) h.mfderiv
 
-/-- The `i`-th component of the derivative of a differentiable map into a `BlockSpace` is the
-derivative of the `i`-th component. -/
 theorem mvfderiv_blockSpace_apply_BDFB {κ : Type*} [Fintype κ]
     {F : M → BlockSpace (fun _ : κ => ℝ²)} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) F x) (v : TangentSpace I x)
@@ -121,7 +77,6 @@ theorem mvfderiv_blockSpace_apply_BDFB {κ : Type*} [Fintype κ]
   rw [mvfderiv_apply_LC, mvfderiv_apply_LC, h.mfderiv]
   rfl
 
-/-- The plane encoding at most doubles squared norms: `‖(planeAxis u, v)‖² ≤ 2 ‖(u, v)‖²`. -/
 theorem norm_planeBlockEmbed_sq_le_BDFB (z : ℝ × ℝ) :
     ‖planeBlockEmbed_BAUGA z‖ ^ 2 ≤ 2 * ‖z‖ ^ 2 := by
   rw [WithLp.prod_norm_sq_eq_of_L2, planeBlockEmbed_fst_BAUGA, planeBlockEmbed_snd_BAUGA,
@@ -133,7 +88,6 @@ theorem norm_planeBlockEmbed_sq_le_BDFB (z : ℝ × ℝ) :
   rw [sq_abs] at h1' h2'
   linarith
 
-/-- The pair `(0, r)` of a slot has norm `|r|`. -/
 theorem norm_toLp_zero_prod_BDFB (r : ℝ) :
     ‖(WithLp.toLp 2 ((0 : ℝ²), r) : WithLp 2 (ℝ² × ℝ))‖ = |r| := by
   rw [WithLp.prod_norm_eq_of_L2]
@@ -145,9 +99,6 @@ theorem norm_toLp_zero_prod_BDFB (r : ℝ) :
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **The derivative of the augmented map.** If the interior part `Fint` and every boundary block
-`B b` are `C^n` (`n ≠ 0`) at `x`, `‖dFint(v)‖ ≤ a` and `Σ_b ‖dB_b(v)‖ ≤ c`, then
-`‖dF_∂(v)‖ ≤ a + (3/2) c` (`F_∂ = boundaryAugmentedMap_BAUGA Fint B`). -/
 theorem norm_mvfderiv_boundaryAugmentedMap_le_BDFB {n : WithTop ℕ∞} (hn : n ≠ 0)
     {Fint : M → BlockSpace (fun _ : ι => ℝ²)} {Bk : κ → M → ℝ × ℝ} {x : M}
     (hF : ContMDiffAt I 𝓘(ℝ, BlockSpace (fun _ : ι => ℝ²)) n Fint x)
@@ -208,8 +159,6 @@ theorem norm_mvfderiv_boundaryAugmentedMap_le_BDFB {n : WithTop ℕ∞} (hn : n 
 
 end Generic
 
-/-! ### Distance to the boundary through transported balls -/
-
 section Transport
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
@@ -217,8 +166,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
 
-/-- **A transported ball misses the boundary**: if `ι B_ĝ(j, R) = B_g(j, R)`, then `D(j) ≥ R`
-(a boundary point at `g`-distance `< R` from `j` would lie in `ι W°`). -/
 theorem ofReal_le_distanceToBoundary_of_image_ball_BDFB
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) {j : W.pieceInterior ⊤} {R : ℝ} :
@@ -240,9 +187,6 @@ theorem ofReal_le_distanceToBoundary_of_image_ball_BDFB
   rw [hy, ← W.model.compl_boundary] at hyI
   exact hyI q.2
 
-/-- **Inner transported balls stay in `{D > 4}`**: with `ι B_ĝ(j, R) = B_g(j, R)`,
-`d_g = d_ĝ` on `B_ĝ(j, R')`, `D(j) > 10`, `4r ≤ R` and `r ≤ R'`, every point of `B_ĝ(j, r)` has
-`D > 4`. -/
 theorem four_lt_distanceToBoundary_of_transport_BDFB
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) {j x : W.pieceInterior ⊤}
@@ -272,8 +216,6 @@ theorem four_lt_distanceToBoundary_of_transport_BDFB
 
 end Transport
 
-/-! ### The interior part on the original carrier -/
-
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
@@ -287,9 +229,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     W g δn n B oM)
 
-/-- **The non-scale interior slots live in `{D > 4}`**: the closed support of every slot of BAUG-A's
-interior formula other than the scale slot lies in `{D > 4}` (circle, slim, `edgeB`: T3B's
-transported consumer balls `4K₀ρ(j)`; zero: the transported `400 r` zero balls; `E'`: `{D > 10}`). -/
 theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) {t : S.IntTag_BAUGA}
@@ -303,7 +242,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (h
   let _ := S.family.instMetricC
   have hK0 := consumerConstant_ge_BAUGA hΔ hV hβ1 hb
   rcases t with j | j | j | i | bb
-  · -- circle centre
+  ·
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       (S.family.circle.centres_subset hj).1
@@ -315,7 +254,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (h
           (S.family.circle.coord_BAUGA j.1) hx)
     exact four_lt_distanceToBoundary_of_transport_BDFB g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
-  · -- slim centre
+  ·
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       (S.family.slim.centres_subset hj).1
@@ -331,7 +270,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (h
         (fun y => planeAxis ((S.family.slim.centre j.1 hj).coord_BCG2 y)) hx)
     exact four_lt_distanceToBoundary_of_transport_BDFB g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
-  · -- revised edge centre
+  ·
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj2 : ENNReal.ofReal 20 < distanceToBoundary W g j.1 :=
       S.family.edgeB.centres_subset hj
@@ -346,7 +285,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (h
         (fun y => planeAxis (S.family.edgeB.coord_BAUGA j.1 y)) hx)
     exact four_lt_distanceToBoundary_of_transport_BDFB g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
-  · -- zero centre
+  ·
     have hi := (Set.Finite.mem_toFinset _).mp i.2
     have hi1 : ENNReal.ofReal 10 < distanceToBoundary W g i.1 :=
       S.family.zero.centres_subset hi
@@ -374,7 +313,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (h
       (by linarith) (by linarith) hI.1 hI.2 hi1 hxs
   · cases bb
     · exact absurd rfl ht
-    · -- the weak-edge block E'
+    ·
       have h : ENNReal.ofReal 10 < distanceToBoundary W g x :=
         S.family.tsupport_edgeBMarker_subset_region_BAUGA hΛ hΔ hμ hτ hΔΛ
           ((tsupport_blockSlot_subset_BAUGA (fun y : W.pieceInterior ⊤ => S.rho y)
@@ -382,7 +321,6 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (h
             (fun y => planeAxis (S.family.edgeBHeight_BAUGA y))) hx)
       exact lt_trans (ENNReal.ofReal_lt_ofReal_iff'.mpr ⟨by norm_num, by norm_num⟩) h
 
-/-- **Near a point with `D < 4` every non-scale slot of `F_int^W` vanishes.** -/
 theorem intSlotW_eventuallyEq_zero_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) {t : S.IntTag_BAUGA} (ht : t ≠ S.scaleTag_BAUGA) {p : W.Carrier}
@@ -403,8 +341,6 @@ theorem intSlotW_eventuallyEq_zero_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : �
   · rw [Function.extend_apply' _ _ _ hyr]
     rfl
 
-/-- **`F_int^W` on `{D < 4}`**: only the scale slot `(0, ρ)` survives, so
-`‖dF_int^W(v)‖ = |dρ(v)| ≤ Λ |v|_g` (the scale is `Λ`-Lipschitz for `g`; corners allowed). -/
 theorem norm_mvfderiv_interiorMapW_le_of_lt_four_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) {p : W.Carrier}
@@ -449,8 +385,6 @@ theorem norm_mvfderiv_interiorMapW_le_of_lt_four_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 
     ((S.scale_spec.1 p).of_le (by exact_mod_cast le_top)) hΛ Filter.univ_mem
     (fun x _ y _ => S.scale_spec.2.1 x y) v
 
-/-- **`F_int^W` on `{D ≥ 4}`**: through `val`, `dF_int^W(dval u) = dF_int(u)` and
-`g(dval u, dval u) = ĝ(u, u)` (`ĝ = g°` on `{D ≥ 4}`), so G2's bound on `(W°, ĝ)` transfers. -/
 theorem norm_mvfderiv_interiorMapW_le_of_four_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (hΔ1 : 1 ≤ Δ)
@@ -485,8 +419,6 @@ theorem norm_mvfderiv_interiorMapW_le_of_four_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 
   rw [← hD2, inner_mfderiv_val_BCG7 W g S.completion.metric heq x hp u u]
   exact S.norm_mvfderiv_interiorMapOn_le_BDFB hΛ hΔ1 hμ hτ hLΛ hLmax he40 hT hσs hσc hγc hεr x u
 
-/-- **CGP02 for `F_int^W` on the original carrier `(W, g)`**:
-`‖dF_int^W(v)‖ ≤ 1000 (N_TCP + 2) P₀² |v|_g` at every point of `W`, boundary included. -/
 theorem norm_mvfderiv_interiorMapW_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) (hΔ1 : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
@@ -518,20 +450,13 @@ theorem norm_mvfderiv_interiorMapW_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ 
     have h1 : 1 ≤ 1000 * ((tcp01SupportBound : ℝ) + 2) := by linarith only [h2]
     exact hΛ1.trans (h1.trans hCP)
 
-/-- **BCG01 (`‖DF‖` clause) / input of A3c — the frozen target of lane B-DFB.** In the separated
-branch of T3B, the actual augmented map `F_∂ = S.boundaryOriginalMap` on the original carrier
-`(W, g)` has `‖dF_∂(v)‖ ≤ bder₀ |v|_g` at every point (boundary included) and every tangent vector,
-with the numerical `bder₀ = boundaryDerivBound_BDFB = 1000 (N_TCP + 2) P₀² + 2 P_B`. -/
 theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
-    -- BEGIN uniform register block (A3c's, verbatim)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10)
     (hΔ1 : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
-    -- END uniform register block; ADDITIONS (LPA06 / zero counts, CGP02 profile budgets)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he40 : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : σs ∈ Icc (0 : ℝ) 1) (hσc : σc ∈ Icc (0 : ℝ) 1)
     (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    -- the separated branch (BCG01: nonproduct case; `DP.separated` in A1)
     (hsep : S.SeparatedCollarZero_BIF) (p : W.Carrier) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
       boundaryDerivBound_BDFB * Real.sqrt (g.inner p v v) := by
@@ -566,9 +491,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **Consumer**: for the FULL stored supply (with BCG02's certificates), in the separated branch
-of its own `geometric_cases`, the augmented map obeys BCG01's derivative bound with the numerical
-`bder₀` at every point of `W` (boundary included). -/
 theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM)

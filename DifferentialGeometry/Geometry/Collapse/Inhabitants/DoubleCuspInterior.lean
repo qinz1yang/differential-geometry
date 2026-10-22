@@ -3,18 +3,13 @@ import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
-/-!
-The physical double cusp coordinate is a local diffeomorphism on the actual open
-interior. Its genuine metric pullback transports real-base sectional bounds there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.Manifold
-open GC.Endpoint GC.Seifert Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,7 +19,7 @@ universe u
 @[reducible] def doubleCuspInteriorDomain : TopologicalSpace.Opens (productSet.{u} 2) :=
   ⟨(𝓡∂ 3).interior (productSet.{u} 2), (𝓡∂ 3).isOpen_interior (n := ∞) (by simp)⟩
 
-def doubleCuspInteriorCoordinate : doubleCuspInteriorDomain.{u} → ℝ × Torus :=
+def doubleCuspInteriorCoordinate : doubleCuspInteriorDomain.{u} → ℝ × Topology.Torus :=
   fun x => doubleCuspCoordinate x.val
 
 theorem doubleCuspInteriorCoordinate_localDiffeomorph :
@@ -64,7 +59,7 @@ private theorem doubleCuspInterior_metric_eq (a : ℝ) (ha : 0 < a) :
   rfl
 
 theorem doubleCuspMetric_sectional_interior (a : ℝ) (ha : 0 < a) (C : ℝ)
-    (hC : ∀ q : ℝ × Torus, SectionalBoundedBelowAt (doubleCuspRealMetric a ha) q (-C))
+    (hC : ∀ q : ℝ × Topology.Torus, SectionalBoundedBelowAt (doubleCuspRealMetric a ha) q (-C))
     (p : productSet.{u} 2) (hp : p ∈ annulusCircleCarrier.{u}.interior) :
     SectionalBoundedBelowAt (doubleCuspMetric.{u} a ha) p (-C) := by
   change (𝓡∂ 3).IsInteriorPoint p at hp

@@ -3,26 +3,11 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamily
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusRank
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.ThinPlaneKL
 
-/-!
-# The circle adapted centre of the flat torus (S-FIXTURE-C1b, F1, G4 file 3)
-
-`torCircleAdapted_FXC1 : CircleAdaptedCentre (Tor Λ) … (torCircleFamily_FXC1 …) j hj` at every
-centre of the circle family of the flat torus:
-
-* `split` is the Kleiner-Lott `β₂`-approximation `x ↦ (η_j x, ⋆)` into `ℝ² ×₂ PUnit` based at `j`
-  (`torPlaneKLAt_FXC1`: the plane chart is an almost isometry on the `Lp/4` ball and covers the
-  `Lp/2` ball of the plane);
-* `adapted` holds with error `0 < γ` (the chart coordinate IS the plane component of `split`);
-* `lipschitz`: `η_j` is `1`-Lipschitz at the normalized scale, hence `(1 + γ)`-Lipschitz;
-* `test`: the geodesic test (`torTest_FXC1`): the projected lines are the geodesics and `η_j` is
-  affine along them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle GC.MetricGeometry
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -40,9 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Adapted
 
-/-- **The plane chart of the torus is a Kleiner-Lott `δ`-approximation based at any `j`** (the
-version of `torPlaneKL_FXC1` at the base point `j` itself, not at `π (lift j)`). Its map is
-`x ↦ (η_j x, ⋆)`. -/
 def torPlaneKLAt_FXC1 (Λ : TorusPeriods_FXC1) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hL2 : Λ.L 2 ≤ 2 * (R * δ)) (hLp : 4 * (R * δ⁻¹) ≤ planePeriod_FXC1 Λ) (j : Tor_FXC1 Λ) :
     @KleinerLottApprox (Tor_FXC1 Λ) (WithLp 2 (ℝ² × PUnit.{1}))
@@ -66,7 +48,6 @@ variable (Λ : TorusPeriods_FXC1) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ
   (N : ℕ) (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R) (hβ3 : β 3 ≤ 3 / 20)
 
 include hR hβ2 hβ2s hL2 hLp in
-/-- The Kleiner-Lott split of the torus at `j` with error `β₂`. -/
 def torSplit_FXC1 (j : Tor_FXC1 Λ) :
     @KleinerLottApprox (Tor_FXC1 Λ) (WithLp 2 (ℝ² × PUnit.{1}))
       ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ j
@@ -83,7 +64,6 @@ def torSplit_FXC1 (j : Tor_FXC1 Λ) :
 variable {γ : ℝ} (hγ : 0 < γ)
 
 include hR hβ2 hβ2s hL2 hLp hL0 hL1 hβ3 hγ in
-/-- **The circle adapted centre of the flat torus** at every centre `j` of the circle family. -/
 def torCircleAdapted_FXC1 (j : Tor_FXC1 Λ)
     (hj : j ∈ (torCircleFamily_FXC1 Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3).centres) :
     CircleAdaptedCentre (Tor_FXC1 Λ) (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ) (fun _ => R)
@@ -119,8 +99,6 @@ variable (Λ : TorusPeriods_FXC1) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ
   (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod_FXC1 Λ)
 
 include hR hβ2 hβ2s hL2 hLp in
-/-- **LFR07's residual enclosure** of the circle chart of the torus: `‖η_j‖ ≤ 8` on `B(j, 200)`
-(normalized at `j`) implies membership in `B(j, 10)`. -/
 theorem torCircle_residual_FXC1 (j : Tor_FXC1 Λ) :
     letI := (torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)
     ∀ x ∈ ball j 200, ‖torEta_FXC1 Λ R j x‖ ≤ 8 → x ∈ ball j 10 := by

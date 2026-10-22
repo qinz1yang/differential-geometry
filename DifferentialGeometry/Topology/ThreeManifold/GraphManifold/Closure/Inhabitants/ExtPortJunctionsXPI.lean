@@ -1,36 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortRegionsXPI
-
-/-!
-# FC39 external-port regression instance: the junctions and the rows `extportRowsW_XPI`
-
-**`extportRowsW_XPI : FC39RowsV2 carrierW_XPI portsE_XPI`** — the second end-to-end FC39 row tuple
-of the tree, the first one with a NON-EMPTY external port family (external review 63, D63-7):
-
-* carrier `T² × I = {1/2 ≤ |z| ≤ 3} × S¹`, two ports (the two boundary tori);
-* two cusp cores (`rad ≥ 2` owning port `0`, `rad ≤ 1` owning port `1`), one slim torus interval
-  (`1 ≤ rad ≤ 3/2`, end `rad = 1` shared with the inner cusp, end `rad = 3/2` new), no zero domain,
-  the empty edge bundle, the circle region `3/2 ≤ rad ≤ 2` over the annulus `3/2 ≤ ‖w‖ ≤ 2`;
-* `extportJunctions_XPI : JunctionsV2 …` — every field: cover, separated interiors, the shared face,
-  `M₃ = R`, `frontier M₂ = ∂M₂`, `R ∩ ∂M₂ = ∂M₂`, `S ∩ M₂ =` the new end, the removed shared face,
-  and the labelled local faces of `C₁` (one horizontal face at each boundary circle);
-* `extportTubes_XPI` — the labelled corner tubes (there is no edge endpoint).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortRegionsXPI
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
-/-! ## The pieces cover, their interiors are separated -/
 
 theorem cover_XPI :
     (⋃ a, allPieces extportSlim_XPI extportEdgeBundle_XPI extportCircle_XPI a) = univ := by
@@ -57,7 +38,6 @@ theorem cover_XPI :
     change 2 ≤ rad_XPI x
     linarith
 
-/-- The open radial interval containing the interior of each piece. -/
 def pieceIv_XPI : extportSlim_XPI.RowIndex ⊕ Bool → ℝ × ℝ
   | .inl (.inl _) => (7, 8)
   | .inl (.inr (.inl b)) => if b = 0 then (2, 4) else (0, 1)
@@ -134,9 +114,6 @@ theorem interiors_disjoint_XPI :
   · linarith [h1.2, h2.1]
   · linarith [h1.1, h2.2]
 
-/-! ## The labelled local faces of `C₁` -/
-
-/-- The base radial function `a + σ ‖w‖²`. -/
 def baseRadialFn_XPI (a σ : ℝ) (c : circleBaseOpens_XPI) : ℝ := a + σ * ‖c.val‖ ^ 2
 
 theorem contMDiff_baseRadialFn_XPI (a σ : ℝ) :
@@ -164,8 +141,6 @@ theorem mfderiv_baseRadialFn_self_XPI (a σ : ℝ) (c : circleBaseOpens_XPI) :
   rw [real_inner_self_eq_norm_sq, nsmul_eq_mul, Nat.cast_ofNat]
   rfl
 
-/-- The defining function of a labelled face of the circle base: `‖w‖² − 4` for the cusp face,
-`9/4 − ‖w‖²` for the new slim end (no vertical face: the edge bundle is empty). -/
 def faceFn_XPI :
     CircleFaceLabel extportSlim_XPI.ResidualFace extportEdgeBundle_XPI.EdgeBaseComponent →
       circleBaseOpens_XPI → ℝ
@@ -190,7 +165,6 @@ theorem frontier_circleCbase_XPI {c : circleBaseOpens_XPI}
 theorem norm_eq_of_sq_eq_XPI {t r : ℝ} (ht : 0 ≤ t) (hr : 0 ≤ r) (h : t ^ 2 = r ^ 2) : t = r :=
   (pow_left_inj₀ ht hr two_ne_zero).mp h
 
-/-- A fibre lies in the face of radius `ρ` iff its base point has norm `ρ`. -/
 theorem fibre_subset_iff_XPI {c : circleBaseOpens_XPI} {ρ : ℝ} :
     extportCircle_XPI.fibre c ⊆ {x | rad_XPI x = ρ} ↔ ‖c.val‖ = ρ := by
   constructor
@@ -202,7 +176,6 @@ theorem fibre_subset_iff_XPI {c : circleBaseOpens_XPI} {ρ : ℝ} :
     change rad_XPI x = ρ
     rw [rad_of_mem_fibre_XPI hx, h]
 
-/-- The local face data at a frontier point of `C₁` of norm `ρ`, with the single face `F`. -/
 theorem local_face_at_XPI (c : circleBaseOpens_XPI) (F : extportSlim_XPI.ResidualFace) (ρ a σ : ℝ)
     (U : TopologicalSpace.Opens circleBaseOpens_XPI) (hc : ‖c.val‖ = ρ)
     (hρ : 0 < ρ) (hσ : σ ≠ 0) (hφ : faceFn_XPI (.horizontal F) = baseRadialFn_XPI a σ)
@@ -263,8 +236,6 @@ theorem local_face_at_XPI (c : circleBaseOpens_XPI) (F : extportSlim_XPI.Residua
     ext c'
     simp only [Set.mem_ofPred_eq, Finset.mem_singleton, forall_eq, hφ]
 
-/-- **The labelled local faces of `C₁`** (`JunctionsV2.local_faces`): at `‖w‖ = 3/2` the new slim
-end, at `‖w‖ = 2` the internal face of the outer cusp. -/
 theorem local_faces_XPI : ∀ c ∈ frontier extportCircle_XPI.cbase,
     ∃ U : TopologicalSpace.Opens extportCircle_XPI.Base, c ∈ U ∧
       ∃ (L : Finset (CircleFaceLabel extportSlim_XPI.ResidualFace
@@ -320,8 +291,6 @@ theorem local_faces_XPI : ∀ c ∈ frontier extportCircle_XPI.cbase,
       by_contra hlt
       rw [not_le] at hlt
       nlinarith
-
-/-! ## The junctions -/
 
 theorem extportEdge_vertical_XPI : extportEdgeBundle_XPI.vertical = ∅ := by
   refine Set.eq_empty_of_forall_notMem ?_
@@ -384,7 +353,6 @@ theorem slim_M2_XPI :
     change rad_XPI x = 3 / 2 at he
     constructor <;> constructor <;> linarith
 
-/-- **The junctions of the external-port instance** (§5.6–§5.7): every field. -/
 def extportJunctions_XPI :
     JunctionsV2 carrierW_XPI portsE_XPI extportZeroDomains_XPI extportCuspCores_XPI
       extportSlim_XPI extportEdgeBundle_XPI extportCircle_XPI where
@@ -408,7 +376,6 @@ def extportJunctions_XPI :
   slim_M2 := slim_M2_XPI
   shared_removed := shared_removed_XPI
 
-/-- **The labelled corner tubes of the external-port instance**: there is no edge endpoint. -/
 def extportTubes_XPI : LabelledCornerTubes extportJunctions_XPI where
   base e := isEmptyElim e
   rimBase_mem e := isEmptyElim e
@@ -427,9 +394,6 @@ def extportTubes_XPI : LabelledCornerTubes extportJunctions_XPI where
   edge_side {e} := isEmptyElim e
   region_side {e} := isEmptyElim e
 
-/-- **The rows of the external-port regression instance** (review 63, D63-7): `T² × I` with two
-external ports, two cusp cores, one slim torus interval sharing a face with the inner cusp, the
-empty edge bundle and the circle region `3/2 ≤ rad ≤ 2`. -/
 def extportRowsW_XPI : FC39RowsV2 carrierW_XPI portsE_XPI where
   zero := extportZeroDomains_XPI
   cusp := extportCuspCores_XPI
@@ -440,4 +404,4 @@ def extportRowsW_XPI : FC39RowsV2 carrierW_XPI portsE_XPI where
   junctions := extportJunctions_XPI
   labelledTubes := extportTubes_XPI
 
-end GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI

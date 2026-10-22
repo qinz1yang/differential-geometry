@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowMain
 
-/-!
-# CP1-D8 (G1, 1): smooth survivor families over an arbitrary (not open) time set
-
-Variant of `SmoothDatum_CPD7` without `isOpen_J` (smoothness is `ContMDiffOn`, i.e. within `J ×ˢ U`),
-so that time sets such as `[start, c)` are allowed.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Datum
@@ -47,7 +40,6 @@ def SmoothDatumC_CPD8.restrictRange {N : ℕ} {J : Set ℝ} {U : Set H.Carrier}
   toLocalDatum_CPD6 := D.toLocalDatum_CPD6.restrictRange hFL' hF hL hst
   smooth := (contMDiff_restrictDom_CPD7 (T.history N) hFL hFL' hF hL).comp_contMDiffOn D.smooth
 
-/-- smoothness of a time slice -/
 theorem SmoothDatumC_CPD8.slice_smooth {N : ℕ} {J : Set ℝ} {U : Set H.Carrier}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
     (D : SmoothDatumC_CPD8 T T₀ m N J U F L hFL) {τ : ℝ} (hτ : τ ∈ J) :
@@ -95,13 +87,12 @@ end Datum
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : Hm.Carrier}
 
-/-- the smooth datum of a patch over `(a, b) ∩ [T₀, ∞)` (closed at `T₀`) -/
 def patchSmoothDatumC_CPD8 (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀)
     (N : ℕ) (hnN : p.n ≤ N) :
     SmoothDatumC_CPD8 F.observation T₀ f N (Ioo p.a p.b ∩ Ici T₀)
@@ -140,4 +131,4 @@ def smoothDatumC_ofPatches_CPD8 {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrie
 
 end Patch
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

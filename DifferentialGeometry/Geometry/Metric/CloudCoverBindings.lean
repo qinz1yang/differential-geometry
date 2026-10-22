@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem exists_coherent_cloud_cover
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -58,4 +58,4 @@ theorem exists_coherent_cloud_cover
     x ⟨i, hIS hi.1⟩ (by rw [hdim x, hdim ⟨i, hIS hi.1⟩]) v hv hi.2
   exact ⟨hlo.1, hlo.2.1, hlo.2.2, hc.1, hc.2⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

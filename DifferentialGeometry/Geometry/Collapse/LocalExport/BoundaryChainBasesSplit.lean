@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
 
-/-!
-# A4 §A: the native / final split of the boundary chain (BAUG-Dd, G10)
-
-Route sheet `build-logs/resume/sheet-BAUG-D-A4.md` §A / §F (lead decision 17:4x: G10 is BAUG-D's; G11 / G13 go to new lanes).
-On a chain `C` over augmented data with the V3 specs on the ACTUAL v2 slot `Φ = actualSlotsV2_BAUGD S`:
-
-* the later embeddings `C.laterV2_BAUGD st` (`Θ₀ = Ψ₂ ∘ Ψ₁`, `Θ₁ = π₁ ∘ Ψ₂`, `Θ₂ = id`; closed twin `Gaf02Chain.Θ_BAS`);
-* `final_factor_V2_BAUGD` (`f_j = Θ_j ∘ f_j⁰` at EVERY point: `π₀ = id`; `π₁Ψ₂π₁ = π₁Ψ₂` from `ψ₂ ∘ π_j = ψ₂` and
-  `Q₂ ⊆ Q₁`), `later_retains_V2_BAUGD` (`Θ_j` keeps the blocks of the stage's own marker charts),
-  `later_contDiffAt_V2_BAUGD` (smooth at every native image point: A3h's dichotomy), `native_scope_V2_BAUGD`
-  (on the plateau `ψ_st = 1` the native image lies in the native zero set `Z_st`);
-* `laterSplit_V2_BAUGD` (a `BoundaryLaterSplit_BIFc` for ANY sources in the plateau with `base = Θ(f⁰(source))` and the
-  no-merging embedding — the inputs G11 produces), `proper_of_source_eq_V2_BAUGD` (W compact).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -40,7 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- Restricting to `s ⊆ t` after `t` (or before) is restricting to `s`. -/
 theorem blockRestrict_of_subset_BAUGD {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
     [∀ i, InnerProductSpace ℝ (V i)] [DecidableEq κ] {s t : Finset κ} (hst : s ⊆ t)
     (y : BlockSpace V) :
@@ -54,8 +38,6 @@ theorem blockRestrict_of_subset_BAUGD {κ : Type*} {V : κ → Type*} [∀ i, No
     simp only [ContinuousLinearMap.comp_apply] at h
     rw [h, Finset.inter_eq_left.mpr hst]
 
-/-- A function invariant under an idempotent linear map `P` (`f ∘ P = f`) has `P z ∉ tsupport f`
-whenever `z ∉ tsupport f` (translate a zero neighbourhood of `z` by `z − P z`). -/
 theorem notMem_tsupport_of_invariant_BAUGD {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (P : H →L[ℝ] H) (hP : ∀ y, P (P y) = P y) (f : H → ℝ) (hf : ∀ y, f (P y) = f y) {z : H}
     (hz : z ∉ tsupport f) : P z ∉ tsupport f := by
@@ -72,8 +54,6 @@ theorem notMem_tsupport_of_invariant_BAUGD {H : Type*} [NormedAddCommGroup H] [N
   rw [h1]
   exact hw
 
-/-- On the plateau `ψ(y) = 1` the projected adjustment is the projected smoothing map:
-`π_Q Ψ(y) = π_Q a(π_Q y)`. -/
 theorem starProjection_adjustmentMap_of_one_BAUGD {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
     (ψ : H → ℝ) {y : H} (hψ : ψ y = 1) :
@@ -95,7 +75,6 @@ section Slot
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- `π₀ = id` on the v2 slot (the stage-`0` tags are all interior tags). -/
 theorem stageProj_zero_V2_BAUGD (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     (actualSlotsV2_BAUGD S).stageProj 0 y = y := by
   have h : (actualSlotsV2_BAUGD S).stageTagsAug 0 = Finset.univ := by
@@ -106,7 +85,6 @@ theorem stageProj_zero_V2_BAUGD (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.p
   rw [h, blockRestrict_univ]
   rfl
 
-/-- The augmented stage-`2` tags lie in the stage-`1` tags. -/
 theorem stageTagsAug_two_subset_one_V2_BAUGD :
     (actualSlotsV2_BAUGD S).stageTagsAug 2 ⊆ (actualSlotsV2_BAUGD S).stageTagsAug 1 := by
   intro x hx
@@ -115,7 +93,6 @@ theorem stageTagsAug_two_subset_one_V2_BAUGD :
       (S.stageTagsV2_two_subset_one_BAUGD (Finset.inl_mem_disjSum.mp hx))
   · exact Finset.inr_mem_disjSum.mpr (Finset.mem_univ i)
 
-/-- `π₂ π₁ = π₂`, `π₁ π₂ = π₂`, `π₁ π₁ = π₁` on the v2 slot. -/
 theorem stageProj_one_two_V2_BAUGD (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     (actualSlotsV2_BAUGD S).stageProj 2 ((actualSlotsV2_BAUGD S).stageProj 1 y) =
         (actualSlotsV2_BAUGD S).stageProj 2 y ∧
@@ -129,7 +106,6 @@ theorem stageProj_one_two_V2_BAUGD (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin 
     (subset_refl ((actualSlotsV2_BAUGD S).stageTagsAug 1)) y
   exact ⟨h21.1, h21.2, h11.1⟩
 
-/-- `ψ₂ ∘ π₁ = ψ₂` and `π₁ ∘ π₁ = π₁` (the invariance used off `tsupport ψ₂`). -/
 theorem cutoff_two_invariant_V2_BAUGD :
     (∀ y, (actualSlotsV2_BAUGD S).cutoff 2 ((actualSlotsV2_BAUGD S).stageProj 1 y) =
       (actualSlotsV2_BAUGD S).cutoff 2 y) ∧
@@ -147,12 +123,10 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- **The later embeddings** `Θ₀ = Ψ₂ ∘ Ψ₁`, `Θ₁ = π₁ ∘ Ψ₂`, `Θ₂ = id` (closed `Gaf02Chain.Θ_BAS`). -/
 def laterV2_BAUGD : Fin 3 → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
   ![C.Ψ 2 ∘ C.Ψ 1, fun y => (actualSlotsV2_BAUGD S).stageProj 1 (C.Ψ 2 y), id]
 
-/-- The third adjustment in coordinates: `Ψ₂ z = z + ψ₂(z)(π₂ a₂(π₂ z) − π₂ z)`. -/
 theorem Ψ_two_apply_V2_BAUGD (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.Ψ 2 z = z + (actualSlotsV2_BAUGD S).cutoff 2 z •
       ((actualSlotsV2_BAUGD S).stageProj 2 ((C.slot 2).map ((actualSlotsV2_BAUGD S).stageProj 2 z)) -
@@ -160,7 +134,6 @@ theorem Ψ_two_apply_V2_BAUGD (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.pac
   simp only [BoundaryGaf02Chain.Ψ, BoundaryInteriorSlots_BIF.adjust, adjustmentMap_apply,
     stageQ_starProjection_BAUGD]
 
-/-- `π₁ Ψ₂ π₁ = π₁ Ψ₂` (`ψ₂ ∘ π₁ = ψ₂`, `Q₂ ⊆ Q₁`). -/
 theorem stageProj_one_Ψ_two_V2_BAUGD
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     (actualSlotsV2_BAUGD S).stageProj 1 (C.Ψ 2 ((actualSlotsV2_BAUGD S).stageProj 1 y)) =
@@ -171,21 +144,18 @@ theorem stageProj_one_Ψ_two_V2_BAUGD
   rw [C.Ψ_two_apply_V2_BAUGD, C.Ψ_two_apply_V2_BAUGD, map_add, map_add, map_smul, map_smul,
     map_sub, map_sub, h1.1, h1.2.2, hψ]
 
-/-- Stage `0` of the final factorization: `π₀E = Ψ₂Ψ₁(π₀ g₁)` (`π₀ = id`). -/
 theorem final_factor_zero_V2_BAUGD (p : W.Carrier) :
     (actualSlotsV2_BAUGD S).stageProj 0 (C.E p) =
       (C.Ψ 2 ∘ C.Ψ 1) ((actualSlotsV2_BAUGD S).stageProj 0 (C.g₁ p)) := by
   rw [stageProj_zero_V2_BAUGD, stageProj_zero_V2_BAUGD]
   rfl
 
-/-- Stage `1` of the final factorization: `π₁E = π₁Ψ₂(π₁ g₂)`. -/
 theorem final_factor_one_V2_BAUGD (p : W.Carrier) :
     (actualSlotsV2_BAUGD S).stageProj 1 (C.E p) =
       (actualSlotsV2_BAUGD S).stageProj 1 (C.Ψ 2 ((actualSlotsV2_BAUGD S).stageProj 1 (C.g₂ p))) := by
   rw [C.stageProj_one_Ψ_two_V2_BAUGD]
   rfl
 
-/-- **The final factorization** `f_j = Θ_j ∘ f_j⁰` at EVERY point (D69-2). -/
 theorem final_factor_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     C.stageMap st p = C.laterV2_BAUGD st (C.nativeStageMap_BIFc st p) := by
   have h0 := C.final_factor_zero_V2_BAUGD p
@@ -208,20 +178,17 @@ theorem final_factor_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
       · intro k
         exact Fin.elim0 k
 
-/-- Stage `0` of `laterV2_BAUGD` unfolded: `Θ₀ = Ψ₂ ∘ Ψ₁`. -/
 private theorem laterV2_zero_apply_BAUGD (t : S.IntTag_BAUGA)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.laterV2_BAUGD 0 x (Sum.inl t) = (C.Ψ 2 (C.Ψ 1 x)) (Sum.inl t) := by
   simp only [BoundaryGaf02Chain.laterV2_BAUGD, Matrix.cons_val_zero, Function.comp_apply]
 
-/-- Stage `1` of `laterV2_BAUGD` unfolded: `Θ₁ = π₁ ∘ Ψ₂`. -/
 private theorem laterV2_one_apply_BAUGD (t : S.IntTag_BAUGA)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.laterV2_BAUGD 1 x (Sum.inl t) =
       (actualSlotsV2_BAUGD S).stageProj 1 (C.Ψ 2 x) (Sum.inl t) := by
   simp only [BoundaryGaf02Chain.laterV2_BAUGD, Matrix.cons_val_zero, Matrix.cons_val_one]
 
-/-- `Ψ₂ ∘ Ψ₁` keeps the circle blocks (`Q₀^∂` is not touched by the later adjustments). -/
 private theorem circle_block_BAUGD (j : S.CircleIdx_BAUGD)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     (C.Ψ 2 (C.Ψ 1 x)) (Sum.inl (Sum.inl j)) = x (Sum.inl (Sum.inl j)) :=
@@ -230,7 +197,6 @@ private theorem circle_block_BAUGD (j : S.CircleIdx_BAUGD)
     (adjust_keeps_block_V2_BAUGD S 1 (C.slot 1).map x (.inl j)
       (S.circleTag_notMem_stageTagsV2_BAUGD (by decide) j))
 
-/-- `Θ_j` keeps the circle blocks (`j = 0`). -/
 private theorem later_retains_circle_BAUGD (j : S.CircleIdx_BAUGD)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.laterV2_BAUGD (S.markerStage_BAUGC (Sum.inl j)) x
@@ -239,7 +205,6 @@ private theorem later_retains_circle_BAUGD (j : S.CircleIdx_BAUGD)
   simp only [BoundarySupplyCore.markerStage_BAUGC, BoundarySupplyCore.markerTag_BAUGC]
   exact (laterV2_zero_apply_BAUGD C (.inl j) x).trans (circle_block_BAUGD C j x)
 
-/-- `Θ_j` keeps the slim blocks (`j = 2`, where `Θ₂ = id`). -/
 private theorem later_retains_slim_BAUGD (j : S.SlimIdx_BAUGD)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.laterV2_BAUGD (S.markerStage_BAUGC (Sum.inr (Sum.inl j))) x
@@ -248,7 +213,6 @@ private theorem later_retains_slim_BAUGD (j : S.SlimIdx_BAUGD)
   simp only [BoundarySupplyCore.markerStage_BAUGC, BoundarySupplyCore.markerTag_BAUGC]
   rfl
 
-/-- `Θ_j` keeps the `edgeB` blocks (`j = 1`, through `π₁ ∘ Ψ₂`). -/
 private theorem later_retains_edgeB_BAUGD (j : S.EdgeIdx_BAUGD)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.laterV2_BAUGD (S.markerStage_BAUGC (Sum.inr (Sum.inr j))) x
@@ -266,8 +230,6 @@ private theorem later_retains_edgeB_BAUGD (j : S.EdgeIdx_BAUGD)
   rw [blockRestrict_apply, ite_eq_left hmem]
   exact h2
 
-/-- **`Θ_j` keeps the blocks of the stage's own marker charts** (chart transport; closed
-`theta_retains_circle_BAS`, `theta_retains_edge_BAS`). -/
 theorem later_retains_V2_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC) (hm : S.markerStage_BAUGC m = st)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.laterV2_BAUGD st x (Sum.inl (S.markerTag_BAUGC m)) = x (Sum.inl (S.markerTag_BAUGC m)) := by
@@ -279,9 +241,6 @@ theorem later_retains_V2_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC) (hm : S.mark
   · rw [← hm]
     exact later_retains_edgeB_BAUGD C j x
 
-
-/-- The first and second adjustments are smooth at the chain's own inputs `g₁ p`, `g₂ p` (the
-CFS16 dichotomy: identity off `tsupport ψ`, tube otherwise). -/
 theorem Ψ_contDiffAt_input_V2_BAUGD (st : Fin 3) (hst : st ≠ 0) (p : W.Carrier) :
     ContDiffAt ℝ ∞ (C.Ψ st) (C.stage st.castSucc p) := by
   have hsg : 0 < Sg st := (C.numbers.1 st).2.1
@@ -340,7 +299,6 @@ theorem Ψ_contDiffAt_input_V2_BAUGD (st : Fin 3) (hst : st ≠ 0) (p : W.Carrie
     exact adjust_contDiffAt_BAUGD (C.slot st) hx rfl hz' hψ
   · exact adjust_contDiffAt_of_notMem_BAUGD st _ hz
 
-/-- Stage `1`'s third adjustment is smooth at `π₁ g₂ p` (`ψ₂ ∘ π₁ = ψ₂`, `π₂π₁ = π₂`). -/
 theorem Ψ_two_contDiffAt_proj_V2_BAUGD (p : W.Carrier) :
     ContDiffAt ℝ ∞ (C.Ψ 2) ((actualSlotsV2_BAUGD S).stageProj 1 (C.g₂ p)) := by
   have hN := C.numbers
@@ -366,7 +324,6 @@ theorem Ψ_two_contDiffAt_proj_V2_BAUGD (p : W.Carrier) :
       ((actualSlotsV2_BAUGD S).cutoff 2) hinv.1 hz
     exact adjust_contDiffAt_of_notMem_BAUGD 2 _ hz2
 
-/-- Stage `0`: `Θ₀ = Ψ₂ ∘ Ψ₁` is smooth at `π₀ g₁ p`. -/
 theorem later_contDiffAt_zero_V2_BAUGD (p : W.Carrier) :
     ContDiffAt ℝ ∞ (C.Ψ 2 ∘ C.Ψ 1) ((actualSlotsV2_BAUGD S).stageProj 0 (C.g₁ p)) := by
   rw [stageProj_zero_V2_BAUGD]
@@ -374,13 +331,11 @@ theorem later_contDiffAt_zero_V2_BAUGD (p : W.Carrier) :
   have h2 := C.Ψ_contDiffAt_input_V2_BAUGD 2 (by decide) p
   exact h2.comp (C.g₁ p) h1
 
-/-- Stage `1`: `Θ₁ = π₁ ∘ Ψ₂` is smooth at `π₁ g₂ p`. -/
 theorem later_contDiffAt_one_V2_BAUGD (p : W.Carrier) :
     ContDiffAt ℝ ∞ (fun y => (actualSlotsV2_BAUGD S).stageProj 1 (C.Ψ 2 y))
       ((actualSlotsV2_BAUGD S).stageProj 1 (C.g₂ p)) :=
   ((actualSlotsV2_BAUGD S).stageProj 1).contDiff.contDiffAt.comp _ (C.Ψ_two_contDiffAt_proj_V2_BAUGD p)
 
-/-- **`Θ_j` is smooth at every native image point** `f_j⁰(p)`. -/
 theorem later_contDiffAt_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     ContDiffAt ℝ ∞ (C.laterV2_BAUGD st) (C.nativeStageMap_BIFc st p) := by
   have h0 := C.later_contDiffAt_zero_V2_BAUGD p
@@ -404,14 +359,12 @@ theorem later_contDiffAt_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
       · intro k
         exact Fin.elim0 k
 
-/-- The native map through the stage adjustment: `f_st⁰(p) = π_st Ψ_st(g_st p)`. -/
 theorem native_eq_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     C.nativeStageMap_BIFc st p = ((actualSlotsV2_BAUGD S).stageQ st).starProjection
       ((actualSlotsV2_BAUGD S).adjust st (C.slot st).map (C.stage st.castSucc p)) :=
   (congrArg ((actualSlotsV2_BAUGD S).stageProj st) (C.stage_succ_eq_V2_BAUGD st p)).trans
     (DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) st) _).symm
 
-/-- On the plateau: `f_st⁰(p) = π_st a_st(π_st g_st p)`. -/
 theorem native_plateau_V2_BAUGD (st : Fin 3) (p : W.Carrier)
     (hψ : (actualSlotsV2_BAUGD S).cutoff st (C.stage st.castSucc p) = 1) :
     C.nativeStageMap_BIFc st p = ((actualSlotsV2_BAUGD S).stageQ st).starProjection
@@ -420,7 +373,6 @@ theorem native_plateau_V2_BAUGD (st : Fin 3) (p : W.Carrier)
   (C.native_eq_V2_BAUGD st p).trans
     (starProjection_adjustmentMap_of_one_BAUGD _ (C.slot st).map _ hψ)
 
-/-- On `tsupport ψ_st` the projected input lies in the CFS15 domain `Ω_st`. -/
 theorem input_mem_omega_V2_BAUGD (st : Fin 3) (p : W.Carrier)
     (hz : C.stage st.castSucc p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff st)) :
     ((actualSlotsV2_BAUGD S).stageQ st).starProjection (C.stage st.castSucc p) ∈
@@ -443,8 +395,6 @@ theorem input_mem_omega_V2_BAUGD (st : Fin 3) (p : W.Carrier)
   rw [hπy, mem_ball, dist_eq_norm]
   exact lt_of_le_of_lt htube (half_lt_self hrpos)
 
-/-- **Native scope** (D69-2): on an active slot and the plateau `ψ_st(g_st p) = 1`, the native
-image `f_st⁰(p) = a_st(π_st g_st p)` lies in the native zero set `Z_st`. -/
 theorem native_scope_V2_BAUGD (st : Fin 3)
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       ((actualSlotsV2_BAUGD S).stageCloud st) ((actualSlotsV2_BAUGD S).stageCloudEnlarged st)
@@ -467,8 +417,6 @@ theorem native_scope_V2_BAUGD (st : Fin 3)
   have e2 := Submodule.starProjection_eq_self_iff.mpr (hZQ hZ)
   exact (e.trans e2).symm ▸ hZ
 
-/-- **The native / final split** (D69-2) for ANY sources in the plateau with
-`base = Θ(f⁰(source))` and the no-merging embedding (the inputs of A4's G11). -/
 def laterSplit_V2_BAUGD (source : Fin 3 → Set W.Carrier)
     (base : Fin 3 → Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
     (hplateau : ∀ st, ∀ p ∈ source st,
@@ -502,12 +450,9 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The final stage maps `f_j = π_j ∘ E` are continuous on `W`. -/
 theorem continuous_stageMap_V2_BAUGD (st : Fin 3) : Continuous (C.toChain.stageMap st) :=
   ((actualSlotsV2_BAUGD S).stageProj st).continuous.comp (C.stage_smooth_BAUGD 3).continuous
 
-/-- **Properness for free on the compact `W`**: with the whole-preimage source equalities, every
-compact `Kc ⊆ B_j` has compact `X_j ∩ f_j⁻¹(Kc)`. -/
 theorem proper_of_source_eq_V2_BAUGD (source : Fin 3 → Set W.Carrier)
     (base : Fin 3 → Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
     (h0 : source 0 = C.toChain.stageMap 0 ⁻¹' base 0)

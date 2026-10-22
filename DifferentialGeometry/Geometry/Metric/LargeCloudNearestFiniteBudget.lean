@@ -2,13 +2,11 @@ import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestJetsExamples
 import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 
-/-! Finite accuracy budgets and actual-zero normals of the unchanged nearest map. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 def finiteCloudJetBudget (F C : ℕ → ℝ) (K : ℕ) : ℝ :=
@@ -411,4 +409,4 @@ theorem two_center_cloud_has_finite_budget_nearest_jets :
 
 end NearestJetsExamples
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

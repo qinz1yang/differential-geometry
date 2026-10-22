@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimActualRM1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateZQ
 
-/-!
-# The labelled certificate from the member's chain alone, with NO non-register input (S-RIM81 G5)
-
-`member_separated_to_labelled_certificate_OBDg` (S-BD2f G12c) takes, besides the records and the
-register numerics, the input `hrim` (`hV ∧ hF ∧ hsat` over every v2b decomposition of `C`). Here
-`hrim` is produced by `rim3_actual_RM1` (review 81 B⁺: `hV`, `hF`, `hsat` are derived theorems), so
-the only inputs are the member records and the register-level numerics.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,9 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The separated branch of the member output gives the labelled certificate, from the chain
-`C` alone and with `hrim` PRODUCED** (`member_separated_to_labelled_certificate_OBDg` with
-`hrim := rim3_actual_RM1`): the inputs are the member records and the register numerics. -/
 theorem member_separated_to_labelled_certificate_RM1 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)

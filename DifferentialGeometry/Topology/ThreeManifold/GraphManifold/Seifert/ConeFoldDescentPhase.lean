@@ -3,27 +3,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordin
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 import Mathlib.Geometry.Manifold.Instances.Sphere
 
-/-!
-# The fibre phase of the cone-fold descent
-
-For the one-cone shape `(p, ⊤, ⊤)` the total-space fold is `(z, s) ↦ coneLift (f z, e^{2πis}
-Ψ(z)⁻¹)` with a circle-valued phase `Ψ = foldPhase q`. Near the apex `v = vertexOne` and near walls
-1 and 2 it must be `unitOf (ω_v z) ^ q` (`ω_v = coneDisc v`), near wall 0 it must be constant `1`;
-the two are glued by the weight `foldChi`, a smooth step in `foldSplit z = Re z (1 + 1/|z|²)`, which
-vanishes on wall 0, is odd under `σ₀`, and is `≥ width` on `{Re z ≥ width}` and on wall 2 (where
-`|z|² = Re z / 2`). On `foldFar = {foldSplit > 2 width/3}` the phase is `unitOf (ω_v) ^ q`, on
-`foldNear = {foldSplit < width/3}` it is `1`, and it is smooth on the upper half-plane minus `v`
-because `ω_v` lies in the slit plane wherever `foldSplit < width`. The wall identities `Ψ ∘ σ₁ =
-Ψ⁻¹`, `Ψ ∘ σ₂ = exp(2 q θ₁) Ψ⁻¹`, `Ψ ∘ σ₀ = Ψ⁻¹` hold on the corresponding regions.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
 open scoped ContDiff ComplexConjugate Manifold
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem circleExp_int_mul_arg {w : ℂ} (hw : w ≠ 0) (q : ℤ) :
     Circle.exp (q * arg w) = unitOf w ^ q := by
@@ -327,4 +313,4 @@ theorem foldPhase_refl_two (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

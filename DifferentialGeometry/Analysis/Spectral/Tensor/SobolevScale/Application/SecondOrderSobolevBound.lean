@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H4
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 
-
 noncomputable section
 
 open Bundle Manifold
@@ -13,10 +12,10 @@ namespace Connection
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

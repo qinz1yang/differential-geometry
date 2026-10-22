@@ -11,13 +11,13 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance capWindowLeafSigmaCompact (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -371,4 +371,4 @@ theorem capWindowContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metri
   capWindowContinuation_of_slab_start_bounds P₀ g₀
     (RetainedCoreHistory.exists_slice_bounds_at_slab_start P₀ g₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

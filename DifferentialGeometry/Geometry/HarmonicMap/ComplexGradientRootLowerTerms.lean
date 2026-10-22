@@ -7,7 +7,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped ContDiff Manifold Topology Interval
 
-
 set_option autoImplicit false
 noncomputable section
 open scoped Matrix.Norms.Elementwise

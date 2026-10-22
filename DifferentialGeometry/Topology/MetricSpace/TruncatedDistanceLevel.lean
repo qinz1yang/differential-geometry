@@ -8,7 +8,6 @@ namespace EMetric
 
 variable {X : Type*} [PseudoEMetricSpace X]
 
-/-- Truncate before taking `toReal`, so disconnected components also have finite data. -/
 theorem lipschitzWith_truncated_edist_level (p : X) (N : ℝ≥0) :
     LipschitzWith 1 (fun x => (min (edist x p) (N : ℝ≥0∞)).toReal) := by
   intro x y

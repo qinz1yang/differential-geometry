@@ -8,7 +8,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -134,7 +134,6 @@ theorem exists_backwardSurvivorIncomingFootprint_final_interior_endpoint
       rfl
     exact hpull.trans (incomingMetric_restrict_eq_localPull H first last hle G L₀ K hτ.2).symm
 
-
 theorem exists_incoming_prefix (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (s : Icc (0 : ℝ) H.horizon) (hfirst : H.time first < s.val) :
     ∃ (last : Fin (H.eventCount + 1)) (hfl : first ≤ last)
@@ -181,5 +180,4 @@ theorem exists_incoming_prefix (H : ObservedHistory.{u}) (first : Fin (H.eventCo
       have hcross := A.crossing i hfi (show i.succ ≤ H.activeStage ⟨H.time i.succ, hs⟩ by rw [hi])
       exact hcross.mem_terminalRegularRegion (H.event i)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

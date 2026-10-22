@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14De
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
 
-/-!
-# Producer of the final family with LFR44 item 2 (`LocalChartPacketsC14D`)
-
-Lane C14-FAM3. ONE producer yields, on the SAME tail as `eventually_nonempty_localChartPacketsC14`
-(every parameter clause verbatim), the extended family `LocalChartPacketsC14D`: the C14 family
-together with LFR44 item 2 (`weak_edge_density`).
-
-* `exists_strong_edge_density_tail_FAM3`: LFR44 items 1–2 in the strong-point form
-  (`exists_strong_edge_density_riemannian`, StrongEdgeRiemannian.lean) on a tail of a standing
-  sequence, the collapsed-model hypothesis discharged by LC09 (`exists_kl618_metric_model_tail`), as
-  in `exists_strong_edge_cover_tail` (StrongEdgeTail.lean) for the finite form. The collapsed-model
-  tolerance is chosen from `Δ, β₂, s`, the rank-one threshold is a function `b₀ βE` of the strong
-  quality, the volume threshold `w₀` depends on `Δ, β₂, s, Λ₀` only.
-* `eventually_nonempty_localChartPacketsC14D`: the statement of
-  `eventually_nonempty_localChartPacketsC14` concluding `LocalChartPacketsC14D`. No new parameter
-  request: LC09's `w₀` is folded (min) into the producer's output `w₀` (chosen after `Λ`, with
-  `Λ₀ := Λ`), the rank-one threshold `b₀ b` into the output `b₀` (chosen after `b`, with
-  `βE := b`); the density lemma's model tolerance is internal.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -53,13 +33,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 universe u
 
-/-- **LFR44 items 1–2, strong-point form, on a tail of a standing sequence of closed Riemannian
-three-manifolds** (blueprint 207A, A:28614–28634; the collapsed-model hypothesis of
-`exists_strong_edge_density_riemannian` discharged by LC09 at the scale `ρ(p)`). On that tail, for
-every strong quality `βE`, every `Λ`-Lipschitz scale (`Λ < (10⁶Δ)⁻¹`), every rank-one threshold
-`β 1 < b₀ βE` and every nonslim one-stratum point `p` whose scale lies within LC02's bounds:
-(1) some strong edge `a` has `d(a, p) < Δρ(a)`; (2) every weak edge `q` (qualities `< 10⁻⁸`) with
-`d(q, p) < 10Δρ(p)` has a strong edge `a` with `d(q, a) < ρ(a)`. -/
 theorem exists_strong_edge_density_tail_FAM3 {Δ β₂ s Λ₀ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ) (hs : 0 < s) (hssmall : s < 1 / 100)
     (hΛ₀ : 0 < Λ₀) :
@@ -106,10 +79,6 @@ theorem exists_strong_edge_density_tail_FAM3 {Δ β₂ s Λ₀ : ℝ} (hβ₂ : 
   exact hdata βE hβE hβE' (X i) (g i) (hmetric i) Λ ρ hρpos hρ hscale β hβ2 hβ1 p hp hnonslim
     Y y (min a₀ (1 / 2)) hsegY hdimY hcompY (min_le_left _ _) hf
 
-/-- **Producer of the final family with LFR44 item 2.** The statement of
-`eventually_nonempty_localChartPacketsC14` (every clause verbatim, the same tail) concluding
-`LocalChartPacketsC14D`: the C14 family of that tail together with LFR44 item 2 at the family's own
-parameters (`Δ`, strong `b, s`, weak `b', s'`, threshold `β 1`). See the module docstring. -/
 theorem eventually_nonempty_localChartPacketsC14D (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -168,7 +137,6 @@ theorem eventually_nonempty_localChartPacketsC14D (K : ℕ) (hK : 10 ≤ K) (A :
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
-  -- LFR44 item 2 on LC09's tail: `Λ₀ := Λ`, its volume threshold folded into `w₀`
   obtain ⟨bD, hbD, wD, hwD, hD⟩ :=
     exists_strong_edge_density_tail_FAM3.{0} hβ₂ hβ₂small hΔ hs hssmall hΛ
   refine ⟨min w₀ wD, lt_min hw₀ hwD, fun w hw hww hwc => ?_⟩
@@ -178,7 +146,6 @@ theorem eventually_nonempty_localChartPacketsC14D (K : ℕ) (hK : 10 ≤ K) (A :
     have h1 : s / 100000 < 1 / 100 := by linarith
     linarith
   obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
-  -- the rank-one threshold of LFR44 at the strong quality `βE := b`, folded into `b₀`
   refine ⟨min b₀ (bD b), lt_min hb₀ (hbD b hb hb100),
     fun β hβ2 hβ1 hβ1b hβone hβ3 ζ cap hβζ hζone hcap => ?_⟩
   obtain ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', h⟩ :=

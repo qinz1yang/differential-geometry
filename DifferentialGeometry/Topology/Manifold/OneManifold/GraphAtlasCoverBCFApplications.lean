@@ -1,20 +1,11 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
 
-/-!
-# Consumer of the `K₃` kernel's part (K-a) (lane B-BCF134)
-
-`lineGraphAtlas_cover_BCF`: on the one-chart atlas of the real line, the compact set `[0, 1]` gets a
-NONEMPTY finite family of closed chart intervals whose union contains `[0, 1]` in its interior.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- **Consumer**: the kernel (K-a) on the line with `Kset = [0, 1]`, `Fset = ∅`, `Dset = ℝ`: at
-least one chart interval, and `[0, 1]` inside the relative interior of their union. -/
 theorem lineGraphAtlas_cover_BCF :
     ∃ (n : ℕ) (c : Fin n → Unit) (a b : Fin n → ℝ), 0 < n ∧ (∀ r, a r < b r) ∧
       Icc (0 : ℝ) 1 ⊆ Subtype.val '' interior (Subtype.val ⁻¹'

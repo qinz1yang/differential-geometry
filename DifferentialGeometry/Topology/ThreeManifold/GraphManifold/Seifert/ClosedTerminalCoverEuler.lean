@@ -1,41 +1,20 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEulerGlue
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEulerMatrix
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
-
-/-!
-# The fibre of a closed three-cone block is nontrivial
-
-Chapter 5 plan P5, the certificate `hnon`. For a closed block with three cones `(pᵢ, qᵢ)` the
-pants values `a`, `b`, `(ba)⁻¹` of the three boundary circles go to the unimodular matrices `X`,
-`Y`, `(YX)⁻¹` of `ClosedTerminalCoverEulerMatrix` (traces `2 cos (π qᵢ / pᵢ)`) and the fibre goes
-to `-1`; the meridian relations `wᵢ ^ pᵢ h ^ qᵢ = 1` hold, so `exists_closedTriangle_portHom`
-gives a homomorphism `π₁(Q) → GL₂(ℂ)`. The fibre class at a filled port point is the image of
-the second torus loop, hence goes to a conjugate of `-1 ≠ 1`
-(`fibreClass_ne_one_of_closed_three_cones`, at every point of the product piece).
-
-The argument is nonabelian on purpose: for the cones `(2,1), (3,1), (7,-6)` (Euler number `1/42`)
-the fibre dies in every abelian quotient (Codex X43b, `ClosedTerminalCoverH1Obstruction`). It uses
-neither the sign of `orbChi` nor the Euler number, so the frozen `closedTriangle_fibre_nontrivial`
-holds without a case split; its `euler ≠ 0` branch is
-`closedTriangle_fibre_nontrivial_of_euler_ne_zero`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEulerGlue
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEulerMatrix
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
 
 set_option autoImplicit false
 
 noncomputable section
 open Multiplicative
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem closedTriangle_torusTurnLoop_fst :
-    (GC.Topology.torusFundamentalGroup
+    (DifferentialGeometry.Topology.torusFundamentalGroup
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase)))).1 =
         1 := by
   have h := congrFun torusTurnLoop_coordinates 0
@@ -43,7 +22,7 @@ theorem closedTriangle_torusTurnLoop_fst :
   exact toAdd_eq_zero.mp h
 
 theorem closedTriangle_torusTurnLoop_snd :
-    (GC.Topology.torusFundamentalGroup
+    (DifferentialGeometry.Topology.torusFundamentalGroup
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase)))).2 =
         ofAdd 1 := by
   have h := congrFun torusTurnLoop_coordinates 1
@@ -58,7 +37,7 @@ theorem fibreClass_portMap (B : SeifertBlock W d) (c : Fin d.k) :
     B.fibreClass (B.product.portMap c torusBase) =
       FundamentalGroup.map (B.productToCarrier.comp (B.product.portMap c)) torusBase
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase))) := by
-  rw [fibreClass, ProductFibredPiece.turnLoop_portMap, GC.Topology.fundamentalGroup_map_comp]
+  rw [fibreClass, ProductFibredPiece.turnLoop_portMap, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -110,7 +89,7 @@ theorem fibreClass_ne_one_of_closed_three_cones (B : SeifertBlock W d) (hclosed 
     (B.productToCarrier (B.product.portMap (B.port (.inr m₀)) torusBase))
   obtain ⟨k, hk'⟩ := hΦ m₀ δ
   let g := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase))
-  have hval : Φ (GC.Topology.markedMap
+  have hval : Φ (DifferentialGeometry.Topology.markedMap
       (B.productToCarrier.comp (B.product.portMap (B.port (.inr m₀)))) torusBase δ g) = 1 := by
     change Φ (fundamentalGroupChangeBasepoint δ (FundamentalGroup.map
       (B.productToCarrier.comp (B.product.portMap (B.port (.inr m₀)))) torusBase g)) = 1
@@ -137,4 +116,4 @@ theorem closedTriangle_fibre_nontrivial_of_euler_ne_zero
     ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1 :=
   closedTriangle_fibre_nontrivial Q d B hclosed hcones hchi
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

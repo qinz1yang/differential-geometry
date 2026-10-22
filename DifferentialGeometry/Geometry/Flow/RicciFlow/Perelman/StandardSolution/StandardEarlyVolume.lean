@@ -16,7 +16,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -136,6 +136,6 @@ theorem standard_uniform_early_ball_volume_lower :
     _ ≤ ENNReal.ofReal v * riemannianVolumeMeasure (I := 𝓡 3) (M := E3) (S.val.metric t) V :=
       htotal
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

@@ -150,7 +150,6 @@ theorem abs_derivWithin_le_sq_iff_comp_affine
   rw [heq]
   exact (mul_le_mul_iff_right₀ (sq_pos_of_pos (inv_pos.mpr hQ))).symm
 
-
 theorem abs_derivWithin_le_sq_iff_of_eventuallyEq_comp_affine
     {f fhat : ℝ → ℝ} {T Q s C : ℝ} (hQ : 0 < Q)
     (hf : DifferentiableWithinAt ℝ f (Iic (T + s / Q)) (T + s / Q))
@@ -171,8 +170,6 @@ theorem abs_derivWithin_le_sq_iff_of_eqOn_comp_affine_Icc
   apply abs_derivWithin_le_sq_iff_of_eventuallyEq_comp_affine hQ hf
   filter_upwards [Icc_mem_nhdsLE_of_mem hs] with u hu
   exact heq hu
-
-
 
 theorem differentiableWithinAt_of_eqOn_comp_affine_Icc
     {f fhat : ℝ → ℝ} {T Q a b s : ℝ} (hQ : 0 < Q)
@@ -212,6 +209,5 @@ theorem differentiableWithinAt_of_eqOn_comp_affine_Icc
   rw [htime] at hvalue
   change f t = Q * fhat (Q * (t - T))
   rw [hvalue, ← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul]
-
 
 end DifferentialGeometry.Analysis

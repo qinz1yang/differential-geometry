@@ -2,45 +2,13 @@ import DifferentialGeometry.Geometry.Thurston.Descent
 import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
 import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
 
-/-!
-# Fibred solid tori: screw quotients of rotationally symmetric connection metrics
-
-On `ModelCoordinates = ℝ² × ℝ`, a `RadialProfile` `(h, k, m)` gives the metric
-`h(r²) (dx² + dy²) + k(r²) (x dx + y dy)² + (dz + m(r²) (x dy - y dx))²` (`RadialProfile.metric`),
-positive definite as soon as `h > 0` and `h + k r² > 0`. `ScrewGroup θ ℓ` is `ℤ` acting by
-`n ↦ (rotation by n θ about the z-axis, translation by n ℓ)`: affine isometries of `E³`, free and
-properly discontinuous for `ℓ ≠ 0`, and isometries of every profile metric
-(`RadialProfile.metric_invariant`), so model atlases descend
-(`RadialProfile.hasThurstonAtlas_quotient`, via `HasThurstonAtlas.quotient`).
-
-`ConnectionModel.coneProfile` realises the six normal forms of `ConnectionMetrics.lean` by
-rotationally symmetric charts (`ConnectionModel.connectionAtlas_coneProfile`):
-* `flatProfile l`, gauge `-(l/2)(x dy - y dx)`: the shear `(x, y, z) ↦ (x, y, z - l x y / 2)`
-  (`shearChart`) identifies it with `flat`, `l • nil` (`E³` at `l = 0`, `Nil` at `l = 1`);
-* `roundProfile R l`, the stereographic sphere of radius `R` with `l (x dy - y dx) / (1 + r²)`:
-  literally `round R`, `l • hopf` (`S² × ℝ` at `(1, 0)`, `S³` at `(1/2, 1)`);
-* `hyperbolicProfile l`, the hyperboloid chart `(x, y) ↦ (x, y, √(1 + r²))` of `H²` with
-  `l (x dy - y dx) / (1 + √(1 + r²))`: the global diffeomorphism `hyperboloidChart l`,
-  `(x, y, z) ↦ (x e^{-y}, x² e^{-y} / 2 + sinh y, z + 2 l arctan (x / (e^y + 1)))`, identifies it
-  with `hyperbolic`, `l • universalSL2` (`H² × ℝ` at `l = 0`, `SL₂~` at `l = 1`).
-
-`FibredSolidTorus p q` is the quotient by `FibredSolidTorusGroup p q` (`θ = 2πq/p`, `ℓ = 1/p`), the
-open fibred solid torus `V(p, q)`. The z-axis is invariant (`ScrewGroup.smul_fibreShift`) and gives
-the core fibre; all stabilisers are trivial, so the quotient is a smooth manifold at the core
-(no orbifold point). `fibredSolidTorusAtlas m p q` is its model atlas for each of the six models.
-When `m.baseCurvature ≤ 0` the charts are global isometries onto complete models, so the metric is
-complete (`ConnectionModel.coneProfile_complete`) and `fibredSolidTorusGeometry` is a geometric
-structure; for `S² × ℝ` and `S³` the stereographic base omits a point and only the atlas is given.
-Coprimality of `p` and `q` is not needed here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -911,4 +879,4 @@ theorem fibredSolidTorusGeometry_metric (m : ConnectionModel) (hm : m.baseCurvat
     (fibredSolidTorusGeometry m hm p q).metric = fibredSolidTorusMetric m p q :=
   rfl
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

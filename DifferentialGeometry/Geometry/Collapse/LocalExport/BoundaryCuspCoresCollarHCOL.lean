@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesChai
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingOCX
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryToriPiecesHCOL
 
-/-!
-# BD0 with the port collar PRODUCED (lane S-COLLAR, G3, suffix `_HCOL`)
-
-The BD0 skeleton `cuspCoresData_of_same_product_BGR` (S-BCG-ROWS2) leaves the three port-collar
-compatibilities of `CuspCores` (`external_end`, `collar_owned`, `collar_closure_off`) as hypotheses
-on an arbitrary `Et : BoundaryTori W n`.  With the half-collar kernel
-(`halfCollar_of_boundary_embedding_HCOL` / `boundaryTori_of_pieces_HCOL`) the port collar is
-BUILT from the embedded product, so the exit is unconditional modulo E4c:
-
-* `cuspPieceEmb_of_same_product_HCOL`: as `cuspPiece_of_same_product_BGR`, with the smooth embedding
-  of `fun p => P.map (prod p)` exposed (it is the `hemb` of `hE`);
-* **`cuspCoresCollar_of_same_product_HCOL`**: `hE` (E4c form) ⟹ `∃ Et : BoundaryTori W n`,
-  `Nonempty (CuspCores W Et)` and the label equation `range (Et.torusMap i) = component i`;
-* **`cuspCoresCollar_of_chain_HCOL`**: the same from the premises of E4b alone (`hE` supplied by
-  `bcg06_labelled_product_embedding_on_chain_OCX`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 open DifferentialGeometry.Topology.HalfCollarHCOL
 
@@ -60,7 +43,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **One cusp piece from the same product, with the embedding of `P.map ∘ prod` exposed.** -/
 theorem cuspPieceEmb_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -107,8 +89,6 @@ theorem cuspPieceEmb_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd <
   · exact range_end_of_product_BGR D _ hcompSub (fun p => by rw [h0 p, iccEnd_false_val_BGR])
   · exact range_end_of_product_BGR D _ hfrontSub (fun p => by rw [h1 p, iccEnd_true_val_BGR])
 
-/-- **BD0 with the port collar produced** (E4c as the hypothesis `hE`): `BoundaryTori` `Et` and
-`CuspCores W Et` — the three port-collar compatibilities are no longer hypotheses. -/
 theorem cuspCoresCollar_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -190,7 +170,6 @@ theorem cuspCoresCollar_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : r
       exact ⟨t, (hext i t).symm⟩
 
 include C in
-/-- **BD0 from the premises of E4b alone**: `Et` and `CuspCores W Et` on the enhanced chain. -/
 theorem cuspCoresCollar_of_chain_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

@@ -14,9 +14,6 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-/-- A single fixed original-chart graph germ identifies the normalized root
-slope on a neighborhood. Its actual graph Hessian is the derivative of that
-same slope composed with the inverse power derivative. -/
 theorem chartLeadingPlaneProjection_graph_second_fderiv_eq_normalized_gradient
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

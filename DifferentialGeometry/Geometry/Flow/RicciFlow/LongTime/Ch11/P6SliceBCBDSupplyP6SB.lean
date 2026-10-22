@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorKappaP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallKappaC11PK
 
-/-!
-# 切片 BCBD 的 U 局部供给：κ 项（O-CH11-SLICE-BCBD G1，后缀 `_P6SB`）
-
-R-C11-20 D-20-7 / D-20-17：验收终点形 = SLTPROD G3d `hanchor0_eventSlab_star_firstExit_P6SP` 的结论逐字
-（`∀ A > 0, ∃ Q ≥ 2, ∀ᶠ n, ∀ z ∈ B_t(yG, A/√R), R(t, z) ≤ Q·R(t, yG)`）。那条链的 kernel
-（`RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2`）对 κ 只消费**当前 slab 内**、`U = B_t(yG, Rad/√R)`
-上的点（`hnc` 槽，经 `hnc_window_of_tracedKappa_P6M` → `tested_kappa_window_of_tracedKappa_P6M`，后者只在
-`activeStage τ = activeStage σ` 处调用 trace-κ）。G3d 的前提 `hvolK` 却要求从 `B_σ(y, D/√R)` 出发、深度 `B/R`
-的**任意** trace（可跨 event）——比 kernel 实际用到的强。
-
-本文件只用既有选点资料 + FRESH 原尺度 κ（`KappaSeedWindowFwd_C11PK`，PBKAPPA 登记）+ 选点 gate + 同 stage
-`hdistW`，**PROVED** 地给出 kernel 的 `hnc` 槽：
-* `tested_kappa_window_sameStage_P6SB` / `hnc_window_sameStage_P6SB`：`_P6M` 两引理的同 stage 孪生（trace-κ
-  前提只在 `activeStage v = activeStage σ` 时要求；证明体逐字，只多传一个 stage 等式）。
-* `hkappaS_of_fresh_P6SB`：同 stage trace-κ ⇐ FRESH + `hdistW`（同 stage 距离）+ gate
-  `d_σ(O, y) + (L+1)/√R ≤ Aκ·r` + 时间窗 `Tn − r²/2 ≤ σ − T/R`；尺度上限 `ρnc := r/200`（`< r/100`）。
-* **`hnc_window_of_fresh_P6SB`**：kernel `hnc` 槽逐字 + `hρ`（`r/200·√R → ∞`）⇐ 上述。
-不用 hTR / TimeCore / 切片 BCBD / capped κ 的 traced-region 前提：footprint 只靠同 stage `hdistW` + gate。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,20 +10,18 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- 首末 stage 指标相等时的单点 trace（`_P6M` 私有引理的公开孪生）。 -/
 theorem exists_trace_of_stage_eq_P6SB (H : ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
   exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
 
-/-- 球成员：incoming slab 度量 ↔ `stageMetric m`（`_P6M` 私有引理的公开孪生）。 -/
 theorem mem_ball_incoming_P6SB (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
@@ -56,7 +34,6 @@ theorem mem_ball_incoming_P6SB (K : RetainedCoreHistory.{u}) (j : Fin K.eventCou
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
-/-- slab 内部时刻的 `activeStage`（`_P6M` 私有引理的公开孪生）。 -/
 theorem activeStage_eq_of_mem_slab_P6SB (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
@@ -65,8 +42,6 @@ theorem activeStage_eq_of_mem_slab_P6SB (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-/-- **同 stage 孪生（`_P6SB`）**：`tested_kappa_window_of_tracedKappa_P6M` 的 trace-κ 前提只在
-`activeStage v = activeStage σ` 时要求；结论逐字。 -/
 theorem tested_kappa_window_sameStage_P6SB (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ : (σ : ℝ) = t)
@@ -120,8 +95,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **同 stage 孪生（`_P6SB`）**：`hnc_window_of_tracedKappa_P6M` 的 `hkappa` 只在
-`activeStage v = activeStage σ` 时要求；结论 = kernel 窗口 `hnc` 逐字。 -/
 theorem hnc_window_sameStage_P6SB {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -194,13 +167,8 @@ theorem hnc_window_sameStage_P6SB {K : ℕ → RetainedCoreHistory.{u}}
 
 end ObservedHistory
 
-
 namespace ObservedHistory
 
-/-- **同 stage trace-κ ⇐ FRESH（`_P6SB`，PROVED）**：原尺度 FRESH（`KappaSeedWindowFwd_C11PK`，seed
-`(Tn, pT, r)`）+ 同 stage `hdistW`（trace 点到 seed trace 点的距离 `≤ d_σ(O, y) + L/√R`）+ gate
-`d_σ(O, y) + (L+1)/√R ≤ Aκ·r`（严格进 FRESH footprint）+ 时间窗 `Tn − r²/2 ≤ σ − T/R` ⇒ 从 `B_σ(y, D/√R)`
-出发、同 stage、深度 `≤ T/R` 的 trace 点在尺度 `≤ r/200` 上 κ-noncollapsed。 -/
 theorem hkappaS_of_fresh_P6SB {H : ℕ → ObservedHistory.{u}}
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ}
     (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (H n))
@@ -212,7 +180,7 @@ theorem hkappaS_of_fresh_P6SB {H : ℕ → ObservedHistory.{u}}
     (y : ∀ n, ((H n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hRpos : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((H n).stageMetric
       ((H n).activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
@@ -281,9 +249,6 @@ theorem hkappaS_of_fresh_P6SB {H : ℕ → ObservedHistory.{u}}
   exact hWK n (Tn n) (pT n) r (hTκ n) (htimeS n) (hsmallS n) (hvolS n) (hnrS n) (aSeed n)
     (haT n) (hclock n) (seedTrace n) v hav hvTn hTv _ hmem r'' hr''.le (by linarith) hball
 
-/-- **kernel `hnc` 槽 ⇐ FRESH（`_P6SB`，PROVED）**：`RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2`
-（WBADAPT）/ SLTLOCAL anchor kernel 的 `hnc` + `hρ` 两槽，`ρ := r/200`，只用 FRESH seed 数据 + gate +
-同 stage `hdistW` + 时间窗；替代 G3d 前提 `hvolK`（跨 event 全 trace 形）在 anchor 中的唯一用途。 -/
 theorem hnc_window_of_fresh_P6SB {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -300,7 +265,7 @@ theorem hnc_window_of_fresh_P6SB {K : ℕ → RetainedCoreHistory.{u}}
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
@@ -367,10 +332,4 @@ theorem hnc_window_of_fresh_P6SB {K : ℕ → RetainedCoreHistory.{u}}
 
 end ObservedHistory
 
-/-- consumer：同 stage 孪生比 `_P6M` 原形更弱（原 trace-κ 前提直接限制到同 stage）。 -/
-example : type_of% @ObservedHistory.hnc_window_of_tracedKappa_P6M.{u} := by
-  intro K j t hjt htj σ hσ y yG hyG R hR hRn κ hκ ρnc hkappa
-  exact ObservedHistory.hnc_window_sameStage_P6SB hjt htj σ hσ y yG hyG R hR hRn hκ ρnc
-    (fun D T hD hT => (hkappa D T hD hT).mono fun _ hn x hx v hvt hvT _ => hn x hx v hvt hvT)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,13 +5,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -48,12 +48,8 @@ variable (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ�
 
 include hKL82
 
-/-- The local KL82 volume step and the profile's KL84.1(c) enlargement
-combine into a uniform curvature bound on the moving 20r balls. The
-traced family here is concrete input data at the selected smaller ball;
-constructing that family is a separate step in the global contradiction. -/
 theorem enlarged_rm_of_traced_family_CX12
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (A : ℝ) (hA : 0 < A) {w K τ₁ τ₂ : ℝ}
     (hw : 0 < w) (hK : 0 < K) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ c T ρ B : ℝ, 0 < c ∧ c ≤ τ₁ ∧ 0 < T ∧ 0 < ρ ∧ 0 < B ∧
@@ -103,4 +99,4 @@ theorem enlarged_rm_of_traced_family_CX12
   have hnorm : B / (A * r) ^ 2 = B / A ^ 2 / r ^ 2 := by rw [mul_pow, div_mul_eq_div_div]
   exact h.trans_eq hnorm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

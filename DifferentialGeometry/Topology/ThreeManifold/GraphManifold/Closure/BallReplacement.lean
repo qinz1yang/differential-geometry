@@ -1,22 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.RelativeBallReplacement
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
-/-!
-Actual ball replacement with its cap reparameterisation and every retained torus collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 abbrev ClosureE3 := EuclideanSpace ℝ (Fin 3)
 
@@ -52,4 +48,4 @@ theorem exists_ballReplacement_preserving_torusCollars
   exact ⟨J, D, hJ, himage, hD, hcap,
     fun i p hp => hJP (hcore (hports i p hp)), O, ho, hcore, hOP, hJP⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

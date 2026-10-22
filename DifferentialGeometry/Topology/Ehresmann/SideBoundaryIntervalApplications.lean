@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
-/-!
-# Consumer: the closed strip is trivial over intervals
-
-The map `P(x, y) = x` on the plane, restricted to the closed strip `{1 - y² ≥ 0}`, is a proper
-submersion, also on the side boundary `{y = ±1}`. Its fibre over `0` is the segment
-`{0} × [-1, 1]` with its two boundary points, and `exists_sideBoundary_interval_trivialization`
-trivializes the strip over `(-1, 1)` (`strip_sideBoundary_trivialization`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +14,6 @@ open DifferentialGeometry.Manifold.RegularLevel
 private theorem strip_finrank : Module.finrank ℝ (ℝ × ℝ) = 0 + 1 + Module.finrank ℝ ℝ := by
   simp
 
-/-- The strip derivative: `(x, y) ↦ (x, 1 - y·y)` is a submersion where `y ≠ 0`. -/
 theorem surjective_mfderiv_strip {y : ℝ × ℝ} (hy : y.2 ≠ 0) :
     Surjective (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ)
       (fun z : ℝ × ℝ => (z.1, 1 - z.2 * z.2)) y) := by
@@ -41,9 +31,6 @@ theorem surjective_mfderiv_strip {y : ℝ × ℝ} (hy : y.2 ≠ 0) :
     field_simp
     ring
 
-/-- **The closed strip is trivial over `(-1, 1)`.** The segment `{0} × [-1, 1]` (a manifold with
-boundary) times `(-1, 1)` maps smoothly and injectively onto `(-1, 1) × [-1, 1]` over the first
-coordinate, with smooth inverse data. -/
 theorem strip_sideBoundary_trivialization :
     letI := regularSublevelChartedSpace (Ψ := fun z : ℝ × ℝ => z.1)
       (B := fun z : ℝ × ℝ => 1 - z.2 * z.2) (I := 𝓘(ℝ, ℝ × ℝ)) strip_finrank

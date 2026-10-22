@@ -8,7 +8,7 @@ universe u v
 open Bundle Manifold Set Filter MeasureTheory CategoryTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -80,4 +80,4 @@ theorem historyWidth_atZero_continuous (P : OrientedThreeStage.{u}) (g : P.Metri
   rw [hsub]
   exact continuous_const
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

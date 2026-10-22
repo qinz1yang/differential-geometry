@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FirstExitFinalP6M6
 
-/-!
-# `HU_final` / `hscalW_final`：U / Anchor₀ 合同的 final-slab 版本登记（S-CH11-HSCALU2 G1，后缀 `_P6M6`）
-
-R-C11-8 D-12 / HCLOSEF `hcloseF⁺` 的 `hclosGF`（final slab seed closure）。与 `P6HscalUContractP6M5`
-（`HU_P6M5`，event slab 版）**并列**登记，**不由 event 版推出**：final slab 上 `j` 换成 `Fin.last`，
-窗口 `v ∈ (time last, horizon)`、`s ∈ (time last, v]`；U 端条件标量界需要 final slab 内的 SLT /
-`HasSpatialCanonicalTimeControl`，与 event slab 版是不同 slab 的独立 analytic obligation（D-3 / D-12 口径）。
-
-* `ObservedHistory.ExitGuardFinal_P6M6`：`ExitGuard_P6M5` 的 final 版（stage `Fin.last` 的度量
-  `stageMetric (Fin.last _) s`，单个时刻 `s` 的 seed-Good）。
-* `ObservedHistory.HU_final_P6M6 … B`：**显式合同 Prop**（lead 授权），`HU_P6M5` 逐项换 final slab；本文件不证它。
-* `hscalUF_of_HU_final_P6M6`：`(∀ B, HU_final B)` ⇒ final 版 `hscalU` 形（把 `B` 的量词挪到 `Rad` 之前）。
-* **`hclosGF_of_HU_final_P6M6`**：`(∀ B, HU_final B)` + K0 种子 / pinching / 时钟数据 ⇒ HCLOSEF
-  `hcloseF_plus_P6HF` 的 **`hclosGF` binder 逐字**（走 `seed_closure_firstExit_final_P6M6`）。
-  `hclosGF_of_firstExit_final_P6M6` 是同一结论以 `hscalUF` 为前提的形（`hclosG_of_firstExit_P6M4` 的 final 孪生）。
-* `HU_final_P6M6.mono` / `.scalar_le_at_top`：深度单调；`s = v` 顶切片已含 `R(v, x) ≤ C q_w` ⇒ 不是小叶子。
-* `ObservedHistory.hscalW_final_P6M6`：Anchor₀（`hscalW`，HDISTW）的 final 版——`σ` 落在 final slab
-  （`activeStage σ = last`）时的开窗单时刻 ExitGuard 标量界；与 event 版 `hscalW`（`hdistW_of_firstExit_P6DW`
-  的 `hσev` 情形）并列，不由其推出。`hscalW_of_hscalW_final_P6M6`：在 `hσfin` 下展开成 `hscalW` binder 文本。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,15 +7,13 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **ExitGuard（final slab，`_P6M6`）**：`x` 在时刻 `s`（final stage 度量 `g_last(s)`）仍 seed-Good：
-`d_s(O_last, x) ≤ d_σ(O_σ, y) + L/√R`。只在单个时刻 `s` 要求。 -/
 def ObservedHistory.ExitGuardFinal_P6M6 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -54,10 +31,6 @@ def ObservedHistory.ExitGuardFinal_P6M6 (Kh : ℕ → ObservedHistory.{u})
           ((Kh n).activeStage_mono (hsT n))) (y n) +
       ENNReal.ofReal (L n / Real.sqrt (R n))
 
-/-- **`HU_final_P6M6 B`：`hscalU` 的 final slab long-depth admission（D-12，`_P6M6`）**。**独立 analytic
-obligation**，本文件不证它，也不由 `HU_P6M5` 推出。`q_w := R_last(v, w)`
-（`= metricScalarAt (stageMetric last v) w`）；窗口 `s ∈ [v − B/q_w, v] ∩ (time last, horizon)`；
-`C_U` 在 `n, v, w, x, s` 之前。 -/
 def ObservedHistory.HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -101,8 +74,6 @@ def ObservedHistory.HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
             metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) s) z ≤
               C * metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w
 
-/-- **`hscalUF_of_HU_final_P6M6`**：`(∀ B, HU_final_P6M6 … B)` ⇒ `hclosGF_of_firstExit_final_P6M6`
-的 `hscalUF` binder 逐字（把 `ExitGuardFinal_P6M6` 展开、把 `B` 的量词挪到 `Rad` 之前）。 -/
 theorem ObservedHistory.hscalUF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -154,9 +125,6 @@ theorem ObservedHistory.hscalUF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{
                 C * metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w :=
   fun Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd => hU B Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
 
-/-- **DF-1 final `hclosGF` ⇐ 首出时刻（`_P6M6`）**：`hclosG_of_firstExit_P6M4` 的 final slab 孪生。结论逐字 =
-HCLOSEF `hcloseF_plus_P6HF` 的 `hclosGF` binder；唯一残余 = U 端条件标量界 `hscalUF`（深度 `B/Q`、
-条件于 seed-Good；`HU_final_P6M6` 的展开形）。证明 = `seed_closure_firstExit_final_P6M6` 逐 history。 -/
 theorem ObservedHistory.hclosGF_of_firstExit_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -165,7 +133,7 @@ theorem ObservedHistory.hclosGF_of_firstExit_final_P6M6 (Kh : ℕ → ObservedHi
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -295,8 +263,6 @@ theorem ObservedHistory.hclosGF_of_firstExit_final_P6M6 (Kh : ℕ → ObservedHi
     hrn hLn hwseed hx hτ hτv hτ1 hv2 haτ hvT hQτ
     (hn v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx)
 
-/-- **`hclosGF_of_HU_final_P6M6`**：`(∀ B, HU_final_P6M6 … B)` + K0 种子 / 时钟 / Hamilton–Ivey pinching
-⇒ HCLOSEF `hcloseF_plus_P6HF` 的 `hclosGF` binder 逐字。`HU_final_P6M6` 与 `HU_P6M5` 并列、互不推出（D-12）。 -/
 theorem ObservedHistory.hclosGF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -305,7 +271,7 @@ theorem ObservedHistory.hclosGF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -352,8 +318,6 @@ theorem ObservedHistory.hclosGF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{
     hL hsmall hclock hRr hwin hlate ha₀ hpin
     (ObservedHistory.hscalUF_of_HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU)
 
-/-- **深度单调（`_P6M6`）**：`B ≤ B'` 时 `HU_final_P6M6 … B'` ⇒ `HU_final_P6M6 … B`（窗口 `[v − B/q_w, v]`
-变小，同一 `C_U`）。需要 `0 < R n`（`q_w ≥ R n > 0`）。 -/
 theorem ObservedHistory.HU_final_P6M6.mono (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -377,9 +341,6 @@ theorem ObservedHistory.HU_final_P6M6.mono (Kh : ℕ → ObservedHistory.{u})
   exact hn v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx s
     (hle.trans hs1) hsv hs3 hg z hz
 
-/-- **`s = v, z = x` 已含 `R_last(v, x) ≤ C_U q_w`（`_P6M6`）**：`B ≥ 0` 的 `HU_final_P6M6 … B` 在顶切片
-`s = v` 给出 `∀ x ∈ B_{g_last(v)}(w, Rad/√q_w)`，`R(v, x) ≤ C_U q_w`。`ExitGuardFinal(v, x)` 在 `s = v`
-自动成立（三角不等式 + `L ≥ 2 max Rad 0`）。故 `HU_final_P6M6` **不是**比 final slab SLT 明显更轻的小叶子。 -/
 theorem ObservedHistory.HU_final_P6M6.scalar_le_at_top (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -476,11 +437,6 @@ theorem ObservedHistory.HU_final_P6M6.scalar_le_at_top (Kh : ℕ → ObservedHis
   exact hn v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx v
     (by linarith) le_rfl hv1 hguard x hxx
 
-/-- **`hscalW_final_P6M6`（Anchor₀ 的 final 版，`_P6M6`）**：`σ` 落在 final slab（`activeStage σ = last`）时，
-基点窗口的开窗单时刻 ExitGuard 标量界——`hdistW_of_firstExit_P6DW` 的 `hscalW`（event 版，`hσev` 情形）的
-并列义务，**不由 event 版推出**（`time last < s < σ`，度量 `stageMetric last s`）。`σ` 在 final slab 的情形
-`hdistW` 的 final 孪生（`distW_transport` 的 final 版）见 DELIVERIES 块的 repair target。独立 analytic
-obligation，本文件不证它（`s → σ⁻` 的极限含 SLT anchor 的 σ 时刻结论 ⇒ 不是小叶子）。 -/
 def ObservedHistory.hscalW_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -506,8 +462,6 @@ def ObservedHistory.hscalW_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
             ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n
 
-/-- **`hscalW_of_hscalW_final_P6M6`**：`σ` 全在 final slab（`hσfin`）时，`hscalW_final_P6M6` 展开成
-`hdistW_of_firstExit_P6DW` 的 `hscalW` binder 文本（`time (activeStage σ) < s` 由 `hσfin` 改写）。 -/
 theorem ObservedHistory.hscalW_of_hscalW_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -541,89 +495,4 @@ theorem ObservedHistory.hscalW_of_hscalW_final_P6M6 (Kh : ℕ → ObservedHistor
     exact hs3
   exact hn (hσfin n) x hx s hs1 hs2 hs3' hg z hz
 
-/-- **consumer（`_P6M6`）**：`hU : ∀ B, HU_final_P6M6 … B` 同时喂 `hclosGF_of_HU_final_P6M6`
-（final seed closure）与 `scalar_le_at_top`（`B = 0` 顶切片 `R(v, x) ≤ C_U q_w`）。 -/
-example (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
-    (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    (hlate : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((σ n : ℝ) - T / R n))
-    {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
-    (hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (a₀ + τ') x)
-    (hU : ∀ B : ℝ, ObservedHistory.HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
-    (∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
-      ∀ᶠ n in atTop,
-      ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
-        v < (Kh n).horizon → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
-      ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (Dw / Real.sqrt (R n)),
-      ∀ (hjσ : Fin.last (Kh n).eventCount ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
-          hjσ x₁),
-      ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ Fin.last (Kh n).eventCount)
-        (h2 : Fin.last (Kh n).eventCount ≤ (Kh n).activeStage (Tn n))
-        (w : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier),
-        riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v)
-            ((seedTrace n).point (Fin.last (Kh n).eventCount) h1 h2) w ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v)
-            (tr.point (Fin.last (Kh n).eventCount) le_rfl hjσ) w <
-          ENNReal.ofReal (Dd / Real.sqrt (R n)) →
-        R n ≤ metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w →
-        ∀ x ∈ riemannianBallOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w
-            (Rad / Real.sqrt
-              (metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w)),
-        ∀ τ : ℝ,
-          v - B / metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w ≤ τ →
-          τ ≤ v → (Kh n).time (Fin.last (Kh n).eventCount) < τ →
-          riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) τ)
-              ((seedTrace n).point (Fin.last (Kh n).eventCount) h1 h2) x ≤
-            riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-                ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                  ((Kh n).activeStage_mono (hsT n))) (y n) +
-              ENNReal.ofReal (L n / Real.sqrt (R n))) ∧
-    (∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
-      ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
-      ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
-        v < (Kh n).horizon → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
-      ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (Dw / Real.sqrt (R n)),
-      ∀ (hjσ : Fin.last (Kh n).eventCount ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) (Fin.last (Kh n).eventCount) ((Kh n).activeStage (σ n))
-          hjσ x₁),
-      ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ Fin.last (Kh n).eventCount)
-        (h2 : Fin.last (Kh n).eventCount ≤ (Kh n).activeStage (Tn n))
-        (w : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier),
-        riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v)
-            ((seedTrace n).point (Fin.last (Kh n).eventCount) h1 h2) w ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v)
-            (tr.point (Fin.last (Kh n).eventCount) le_rfl hjσ) w <
-          ENNReal.ofReal (Dd / Real.sqrt (R n)) →
-        R n ≤ metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w →
-        ∀ x ∈ riemannianBallOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w
-            (Rad / Real.sqrt
-              (metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w)),
-          metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) x ≤
-            C * metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w) :=
-  ⟨ObservedHistory.hclosGF_of_HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r hL
-      hsmall hclock hRr hwin hlate ha₀ hpin hU,
-    fun Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd =>
-      ObservedHistory.HU_final_P6M6.scalar_le_at_top Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
-        hL le_rfl (hU 0) Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

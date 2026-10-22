@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapSeam
 
-/-!
-Actual core, ball-interior and signed-sphere quotient patches with a genuine covering ledger.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 local instance sphereCapPatchBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
@@ -159,4 +155,4 @@ theorem sphereCapPatch_cover (q : B.SphereCapQuotient) :
           (z, 0) ∈ (B.sphereCapSignedSeam x.1).source)
       rwa [B.sphereCapSignedSeam_zero x.1 z, B.sphereCap_attachment x.1 z, he] at hs
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

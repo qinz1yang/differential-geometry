@@ -3,21 +3,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 set_option autoImplicit false
 
-/-!
-# CH12-S45 / G1: logarithmic Grönwall comparison on a dyadic window
-
-The order-zero step of the forward window (blueprint LTF04): along a static track the quantity
-`φ(s) = (s⁻¹ g(s))(v, v) ≥ 0` has derivative `-s⁻² (g + 2 s Ric)(v, v)`, so a Ricci-defect
-bound `|g + 2 s Ric| ≤ η g` gives `|φ'| ≤ (η / s) φ`.  This file proves the elementary
-consequence `(t/u)^η φ(t) ≤ φ(u) ≤ (u/t)^η φ(t)`; for `u ≤ 2 t` the factor is at most
-`2^η`.  `metric_variation_S45` packages it for the pair `(g_s(v,v), Ric_s(v,v))` of a Ricci flow.
--/
-
 noncomputable section
 open Set
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Upper comparison: `φ' ≤ (η/s) φ` on `[t,u]` gives `φ u ≤ (u/t)^η φ t`. -/
 theorem gronwall_log_upper_S45 {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
     (hφ : ∀ s ∈ Icc t u, HasDerivAt φ (d s) s) (hd : ∀ s ∈ Icc t u, d s ≤ η / s * φ s) :
     φ u ≤ (u / t) ^ η * φ t := by
@@ -50,7 +39,6 @@ theorem gronwall_log_upper_S45 {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) 
   rw [Real.div_rpow hupos.le ht.le, div_mul_eq_mul_div, le_div_iff₀ hp2]
   linarith [key]
 
-/-- Lower comparison: `φ' ≥ -(η/s) φ` on `[t,u]` gives `φ t ≤ (u/t)^η φ u`. -/
 theorem gronwall_log_lower_S45 {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
     (hφ : ∀ s ∈ Icc t u, HasDerivAt φ (d s) s) (hd : ∀ s ∈ Icc t u, -(η / s * φ s) ≤ d s) :
     φ t ≤ (u / t) ^ η * φ u := by
@@ -82,9 +70,6 @@ theorem gronwall_log_lower_S45 {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) 
   rw [Real.div_rpow hupos.le ht.le, div_mul_eq_mul_div, le_div_iff₀ hp2]
   linarith [key]
 
-/-- Order-zero metric variation along a Ricci flow with small Ricci defect.  `gv s = g_s(v,v)`
-and `rv s = Ric_{g_s}(v,v)`, with `∂_s gv = -2 rv` and `|2 s rv + gv| ≤ η gv` on `[t,u]`; then
-`φ(s) = gv(s)/s` satisfies `φ t ≤ (u/t)^η φ u` and `φ u ≤ (u/t)^η φ t`. -/
 theorem metric_variation_S45 {gv rv : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
     (hflow : ∀ s ∈ Icc t u, HasDerivAt gv (-2 * rv s) s)
     (hdef : ∀ s ∈ Icc t u, |2 * s * rv s + gv s| ≤ η * gv s) :
@@ -112,4 +97,4 @@ theorem metric_variation_S45 {gv rv : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (
   · exact gronwall_log_upper_S45 ht htu hφ (fun s hs => by
       have := (abs_le.mp (hbd s hs)).2; linarith)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

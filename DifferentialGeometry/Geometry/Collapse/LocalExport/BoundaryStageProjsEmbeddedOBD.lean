@@ -5,17 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquati
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 
-/-!
-# The three actual stages with embedded base inclusions (lane S-BD2c, suffix `_OBD`)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G7f (stage lift of `hlift`, embedded form):
-`exists_circleStage_embedded_OBD`, `exists_slimStage_embedded_OBD`,
-`exists_edgeStage_embedded_OBD` are `exists_circleStage_OBD`, `exists_slimStage_OBD`,
-`exists_edgeStage_smooth_OBD` (G7a / G7e) with the extra conclusion that the identification `ι` of
-the base into the ambient space is a smooth EMBEDDING
-(`exists_stageProj_of_charts_embedded_OBD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +12,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -55,9 +44,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-
 include C in
-/-- **The circle stage over `W`** (`k = 2`, parent `X₁`). -/
 theorem exists_circleStage_embedded_OBD (dec : BoundaryActualDecompositionV2b C.toChain) :
     ∃ (Q : StageProj74 W 2)
       (ι : Q.Base → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
@@ -76,7 +63,6 @@ theorem exists_circleStage_embedded_OBD (dec : BoundaryActualDecompositionV2b C.
     exact dec.bases.rank_eq 0 p hp
 
 include C in
-/-- **The slim stage over `W`** (`k = 1`, parent `X₃`). -/
 theorem exists_slimStage_embedded_OBD (dec : BoundaryActualDecompositionV2b C.toChain) :
     ∃ (Q : StageProj74 W 1)
       (ι : Q.Base → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
@@ -98,8 +84,6 @@ theorem exists_slimStage_embedded_OBD (dec : BoundaryActualDecompositionV2b C.to
     exact dec.bases.rank_eq 2 p hp
 
 include C in
-/-- **The edge stage over `W`** (`k = 1`, parent the open edge parent `U₂`, height `T`, level
-`4Δ`). Premise: the open edge parent lies in `W°` (not recorded by the BASES exit). -/
 theorem exists_edgeStage_embedded_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier)) :
     ∃ (E : EdgeStage74 W)

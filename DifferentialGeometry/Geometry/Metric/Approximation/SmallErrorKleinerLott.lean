@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximati
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R ε τ : ℝ}
@@ -42,4 +42,4 @@ theorem toKleinerLottOfSmallError_apply (f : PointedBallApprox p q R ε)
   classical
   simp only [toKleinerLottOfSmallError, dite_eq_left hx]
 
-end GC.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.MetricGeometry.PointedBallApprox

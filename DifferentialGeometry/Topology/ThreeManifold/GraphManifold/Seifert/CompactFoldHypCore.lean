@@ -2,53 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
 
-/-!
-# The hyperbolic compact fold with its core replaced
-
-Lane CF-H3w, tier 3, curvature `-1` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §6, review 23 §6). Template:
-`CompactFoldEuclidCore`.
-
-**Image bounds.** Every branch of `hypPreFold` is `c + S e^{iΘ}` with `c ∈ {0, ±3/2}`, a radius
-below the convex-combination bounds (`hypInnerRadial_lt`, `hypOuterRadial_lt`) and an angle that
-is a convex combination of angles in `[0, π]`, in `(0, π)` at interior points
-(`discAngle_mem_sector_open`, `im_pow_of_sector`); the apex models are `±3/2 + w^p/2` with
-`w` in its sector, the outer germ is `cornerThree` with radial weight zero. Hence
-`‖hypPreFold‖ < 7/2` and `Im ≥ 0` on `T \ {0}`, `Im > 0` on the open triangle
-(`hypPreFold_image`, from `apexOne_image`, `apexTwo_image`, `cornerOne_image`, …).
-
-**Star shape in a centred chart.** In the disc model the triangle is not Euclidean-star-shaped
-about points near wall 2 (the geodesic bows inward), so the core is a hyperbolic disc
-`{‖mob p z‖ < t}` and the argument runs in the chart `Z = mob p z`. Each side function has the
-form `hpForm α u z = α(1 + |z|²) + Re(u z)` (`wallSide_eq_hpForm`); this form is preserved by
-`mobInv p` up to the factor `|1 + p̄ Z|²`, with new constant term `hpForm α u p`
-(`hpForm_mobInv`), and on a segment from `0` it is at least `A(1 - s)(1 - s|Z|²)`
-(`hpForm_smul_ge`). So for `p` in the open triangle the geodesic segments
-`s ↦ mobInv p (s · mob p z)` stay in `T`, in its interior for `s < 1`
-(`mobInv_smul_mem_triangle`), and the part of `T \ {0}` outside the core is preconnected
-(`isPreconnected_hypCoreOut`: geodesic segments to a hyperbolic circle about `p`).
-
-**Core replacement.** `exists_hypFoldCore` is curvature-generic in its data: a map `E` smooth on
-an open good set `G` with positive Jacobian off `v₁, v₂`, injective on `T \ {0}`, with the image
-bounds above and the outer germ near `v₃ = 0`; a core `(p, t, m)` whose `m`-neighbourhood lies in
-the open triangle and outside of whose `(t - m)`-disc `T \ {0}` lies in `G`. K16f's
-`exists_core_replacement` applied to `E ∘ mobInv p` on the round annulus `t - m < |Z| < t + m`
-gives `Q`; `hout` uses the preconnected set `E(T \ {0} outside the core)` joined at a point of
-wall 0 near `v₃` (where `|E| = 7/2 - x^{p₃}/2` exceeds `max |E|` on the core circle) to a ray.
-The fold `F = Q ∘ mob p` on the core, `E` elsewhere, is smooth with positive Jacobian off
-`v₁, v₂` on an open `U ⊇ T \ {0}`, equal to `E` outside the core, injective on `T \ {0}` and maps
-it into `basePlusSeven`. On a wall neighbourhood outside the core the reflection identity of
-`hypPreFold` passes to `F` (`hypFold_refl_of_far`).
-
-**Instantiation at CF-H3's layout** (`CompactFoldHypLayout`): with `E = hypPreFold σ (hypLayout σ)`
-and the core `(hypCoreCenter σ, hypCoreRadius σ, hypCoreMargin σ)` the image bounds and the outer
-germ on `T` near `v₃` (`hypPreFold_eq_outer`) are discharged, the wall neighbourhoods avoid the
-core (`hypWallNbhd_far_core`, from `core_separation`), and `exists_hypFoldCore_layout` keeps as
-hypotheses only the good set (open, in the disc, covering `T \ {0}` outside the inner core disc,
-`E` smooth with positive Jacobian off `v₁, v₂` there) and the injectivity of `E` on `T \ {0}`;
-it adds `F ∘ refl i = conj ∘ F` on `hypWallNbhd σ (hypLayout σ) i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -56,7 +9,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -1080,4 +1033,4 @@ end Core
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

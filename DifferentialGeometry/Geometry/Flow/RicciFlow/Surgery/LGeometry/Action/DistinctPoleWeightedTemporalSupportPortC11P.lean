@@ -1,44 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ControlledPolePhysicalSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSupportBranches
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ControlledPolePhysicalSupportPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSupportBranchesPortC11P
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-
-/-!
-# S-CH11-FIX9 port of astra `DistinctPoleWeightedTemporalSupport`（`PortC11P`）
-
-来源：donor `DistinctPoleWeightedTemporalSupport.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* 陈述里的 `ℝ≥0` 需要 `open scoped NNReal`（donor 漏开）→ 在 `open scoped` 行补上 `NNReal`；
-* `field_simp [hw.ne'] <;> ring`：`field_simp` 已关掉目标，`ring` 永不执行 → 删去 `<;> ring`；
-* 2 处 `WithTop.not_top_le_coe hbootstrap`（本树 `a` 显式）→ `WithTop.not_top_le_coe _ hbootstrap`；
-* `(mul_le_mul_left (mul_pos …)).mp hh`（本树 `mul_le_mul_left` 是 `Mul` 单调的另一个意思）→
-  `le_of_mul_le_mul_left hh (mul_pos …)`；
-* `hshifted` 的 `linarith`：`-2 * v ^ 3 / r ^ 2` 与 `2 * v ^ 3 / r ^ 2` 被当成不同原子 → 先给
-  `hneg : -2 * v ^ 3 / r ^ 2 = -(2 * v ^ 3 / r ^ 2)`；
-* `hinner` / `hclock` / `hpsi`：`convert … using 1 <;> ring` 在本树多出函数相等的目标（`e'_8`；
-  `HasDerivAt.sub` 等的函数用 `Pi` 运算 / `Function.comp` 表示）→ `HasDerivAt.congr_deriv`
-  （函数按 defeq 对上）后 `simp only [id_eq]`（`hpsi` 还要 `Function.comp_apply, Pi.mul_apply`）再 `ring`；
-* `Ioi_mem_nhds hv` / `Iio_mem_nhds hE` 的 `.filter_mono nhdsWithin_le_nhds`（成员关系的点记号找不到）→
-  `nhdsWithin_le_nhds (Ioi_mem_nhds hv)`；
-* 主定理证明里 `hstart : gamma ⟨H.activeStage t, _⟩ 0 = x` / `hend`（来自 `hSupport` 的 `let last := …`
-  已被 zeta 归约）与后文的 let 变量 `last` 在 `simp only` / `simpa only` 里不匹配 →
-  先 `have hstart' : gamma ⟨last, hle, le_rfl⟩ 0 = x := hstart`、`hend'`（defeq），其后用 `hstart'` /
-  `hend'`；`hjetTransport` 末尾的 `simpa only [hLoriginal] using hlap` →
-  `rw [hLoriginal] at h; exact h`；
-* `hnonnegative` 的 `unfold physicalWeightedCost; split_ifs`：unfold 之后是 `let …; if …`，
-  `split_ifs` 看不见 → 先 `dsimp only`；
-* 未限定的 `continuousAt_riemannianEDistOf`（donor 没开 `Geometry.Riemannian`）→ 全名；
-* 2 处 `nlinarith` / `simpa [neg_div]` 的代数（`hd : toReal < r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)`
-  与目标只差 `ring`；`-2 * v ^ 3 / r ^ 2` 不是 `-a / b` 形）→ `hd.trans_eq (by ring)` /
-  `(le_of_eq (by ring)).trans …`；
-* 其余 `field_simp … <;> ring`（`<;>` 触发 unnecessarySeqFocus）→ 换行 `ring`；陈述里未引用的 binder
-  `identification`（两处）与第二处的 `records` → 加 `_`；
-* `hmv` 的 `dsimp only [m]` 之后目标里是 let 变量 `M`，`rw [hMvalue]` 找不到 → `dsimp only [m, M]`。
-
-原路径 `DistinctPoleWeightedTemporalSupport` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -46,10 +10,10 @@ noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem regularizedCost_ge_neg_clock_of_recent
@@ -90,7 +54,6 @@ theorem regularizedCost_lt_action_budget_of_weighted_bootstrap
       H.regularizedCost first last hle T B 0 v x q = (L : WithTop ℝ) ∧
       L ≤ (D - 1) * r ∧
       H.regularizedCost first last hle T B 0 v x q < ((D * r : ℝ) : WithTop ℝ) := by
-  -- Unfold the weighted cost once: the bootstrap bound then fixes the branch.
   dsimp only [physicalWeightedCost] at hbootstrap
   split_ifs at hbootstrap with hinside
   · have hfinite : H.regularizedCost first last hle T B 0 v x q ≠ ⊤ := by
@@ -214,7 +177,6 @@ private theorem exists_nonpositive_clock_upper_support
     filter_upwards [hupper, hpos] with w hw hwp
     exact div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left hw (Real.exp_pos _).le) hwp.le
-
 
 theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
@@ -829,4 +791,4 @@ theorem distinct_pole_initializer_receives_half_clock_bootstrap_support
     a, has, hat, hclock, hstage, hpast, q, L, hcost, hminimum, hbootstrap,
     psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1,13 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingBefore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
+
 set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -58,4 +59,4 @@ theorem exists_uniform_regularMinimizerEndpoint_of_regularizedCost_lt
       (hvE.trans (le_max_left E 0)) (fun i _ _ b => hcanonical i b) q hcost
   exact ⟨gamma, hgamma, hrecent, hold, hregular, hmin⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,17 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Cyli
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
-
 
 theorem shrinkingCylinder_metricCovDerivStep_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1) (a : ℕ)
@@ -25,7 +23,6 @@ theorem shrinkingCylinder_metricCovDerivStep_eq
   rw [metricCovDerivStep_apply, metricCovDerivStep_apply]
   unfold totalNabla0SFun
   rw [shrinkingCylinder_connectionEndomorphism_eq s t hs ht]
-
 
 theorem shrinkingCylinder_tensor02CovDeriv_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
@@ -45,7 +42,6 @@ theorem shrinkingCylinder_tensor02CovDeriv_eq
   unfold tensor02CovDeriv
   rw [hstep]
 
-
 theorem shrinkingCylinder_tensor02CovDerivNormWith_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (A : Tensor0SField (I := SpatialNeckCylinderModel)
@@ -57,4 +53,4 @@ theorem shrinkingCylinder_tensor02CovDerivNormWith_eq
   rw [tensor02CovDerivNormWith, tensor02CovDerivNormWith,
     shrinkingCylinder_tensor02CovDeriv_eq s t hs ht]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthPreP6DP4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaDriverCondP6KA
 
-/-!
-# 深度归纳期 4 前半 G2：kappaC driver 的合成骨架（O-CH11-DEPTH4A，后缀 `_P6DP4`）
-
-设计依据：`docs/geometrization/chapter8/out/P6-CORE-INDUCTION-DESIGN-20261008.md` §6 / §8 期 4。
-kappaC driver `exists_subseq_forall_depthExtendable_kappaC_P6KA`（P6KappaDriverCondP6KA:585）的条件形
-`hwitC` / `hderivC` 槽由 DEPTH1（event 支）/ G1 (b2)（位置无关支）付清（`qs = qcan = 4R`、`Cs = Cq = 4`）；
-其余 driver binder **逐字保留**（不是新 binder），逐项 owner：
-
-| driver binder | 来源 / owner | 状态 |
-|---|---|---|
-| `hsurvive` | `hsurvive_noJ10_P6JC`（P6J10CoreSurviveP6JC:229）；cap 输入 ⇐ HNOT (α′) | 已登记 |
-| `hanchor0` | SLICE-BCBD2 G3①/G5（R4 帧对齐 + `exists_badTime_comparable_P6SB2`） | B2，R4 装配未完 |
-| `hextend` | `crossingDepthHI_extend_noJ10_CXJP`（CXJP:46）；cap 输入、hsepX、(B) 族 | 已登记 |
-| `hseed` / `hkappaC` | KAPPA-ADAPT R1′ `hkappaC_tower_of_fresh_P6KA` + R4 中心对齐 | 已登记 |
-| `hpinch` | HI 传播（P6HP2 late 槽；与 `hpin` 同一义务） | 已登记 |
-| `hbcadC` | DEPTH3 `hbcadC_of_hclosC_P6DP3` ⇐ `hclosC` / `hclosCF`（B2，U 端） | **待 DEPTH3 对齐** |
-| `hsepWK` / `hpin` | HNOT-LOCALDT (SEP-ρ) / HI 传播（DEPTH1 PROVISIONAL） | PROVISIONAL |
-
-`hgood` / `hwin` / seed 数据 = selection 输出（hPN 合同，P6LateTimeCoreP6TC:155–166）；C11G3 数据 = hPN 帧结构数据。
-混合 event / 末 slab 位置的坏点族先由 G1 (a1)(a2)(a3) 在子列上统一，再调用本文件的对应一支。
-陈述由 `build-logs/scratch/O-CH11-DEPTH4A/gen/gen_g2.py` 从 P6KA:585 / P6M2:138 / DEPTH1 文本
-逐字拼接（sha256 断言）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,21 +8,15 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **合成骨架，event 支（`_P6DP4`）**：hPN 帧 `Hs = (K n).toHistory`、坏点 `(ts, ys)` 在 event slab `j n` 内
-（`ts ≤ t < time (j n).succ`）。kappaC driver 的 `hwitC` / `hderivC` ⇐ DEPTH1
-`hwitC_hderivC_of_hPN_C11G3`；
-其余 driver binder 逐字（owner 见文件头表）。结论：精度 eventually ≤ ε₀ 时 ∃ σ ↑，∀ T > 0，DepthExtendable。
-PROVISIONAL[hsepWK, hpin, hbcadC（待 DEPTH3：⇐ hclosC）, hanchor0 / hkappaC / hseed（B2 / R4 / R1′）,
-hsurvive / hextend（cap 输入 ⇐ HNOT (α′)、hsepX、(B) 族）, hpinch（HI 传播）]。 -/
 theorem exists_subseq_forall_depthExtendable_of_hPN_P6DP4
     (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
     (hjt : ∀ᶠ n in atTop, (K n).time (j n).castSucc < t n)
@@ -165,7 +135,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_P6DP4
     (hσt : ∀ᶠ n in atTop, (ts n : ℝ) ≤ t n)
     (hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (ts n : ℝ))
     (htime : ∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ᶠ n in atTop, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
+    (hsmall : ∀ᶠ n in atTop, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
     (hclock : ∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ᶠ n in atTop, ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -196,8 +166,6 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_P6DP4
     (qs := fun n => 4 * R n) (fun _ => le_rfl) hwC (Cq := 4) (qcan := fun n => 4 * R n)
     (fun _ => le_rfl) hdC hbcadC
 
-/-- **合成骨架，位置无关支（`_P6DP4`）**：`time last ≤ ts` 的子列（含 `ts = horizon`）用。`hwitC` / `hderivC` ⇐
-G1 (b2) `hwitC_hderivC_of_hPN_anyPos_P6DP4`（(SEP) 对全部 event）；其余同 event 支。 -/
 theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_P6DP4
     (K : ℕ → RetainedCoreHistory.{u})
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
@@ -313,7 +281,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_P6DP4
     (hKh : Hs = fun n => (K n).toHistory) (r : ℕ → ℝ)
     (hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (ts n : ℝ))
     (htime : ∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ᶠ n in atTop, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
+    (hsmall : ∀ᶠ n in atTop, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
     (hclock : ∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ᶠ n in atTop, ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -344,10 +312,6 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_P6DP4
     (qs := fun n => 4 * R n) (fun _ => le_rfl) hwC (Cq := 4) (qcan := fun n => 4 * R n)
     (fun _ => le_rfl) hdC hbcadC
 
-/-- **consumer（G2，设计 §7 (i) 的 caller 供给形，`_P6DP4`）**：driver 输出 `∀ T > 0, DepthExtendable`（子列 σ′）
-+ 条件形 `hdistC`（P6M2:138 binder 逐字；DEPTH1 / HDISTQC 供给）⇒ 子列上**无条件**相对 hdist（任意 `D, T`）。
-这正是 kernel body 无条件距离槽（`hdistW`，及待 DEPTH3 对齐的 `hclosG`）由 caller 在子列上供给的方式：
-traced region 取 `A := 2D` 的 DepthExtendable 实例。 -/
 theorem hdist_uncond_of_depthExtendable_P6DP4
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
@@ -396,4 +360,4 @@ theorem hdist_uncond_of_depthExtendable_P6DP4
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

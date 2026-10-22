@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.SmallExponentLo
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
 
-
 set_option autoImplicit false
 
 noncomputable section

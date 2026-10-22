@@ -5,7 +5,6 @@ import Mathlib.Topology.Connected.Clopen
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
 
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -2226,7 +2225,6 @@ theorem exists_spatial_barrier_positive_at
       exact (mul_nonpos_of_nonpos_of_nonneg
         (neg_nonpos.mpr hC) hbx.le).trans hheat_nonneg
   exact ⟨b, C, hb, hbc, hb_lt, hb_pos_mem, hC, hheat_lower⟩
-
 
 theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_spatial_interior_region
     [T2Space M] [CompactSpace M]

@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
@@ -41,8 +41,6 @@ theorem boundaryPoint_smooth (N : NormalizedNeck g δ k) :
   exact N.chart_smooth.contMDiff.comp hi
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- A connector lies on the actual central sphere and has terminal metric length
-bounded by the Euclidean chord of its labels. -/
 theorem exists_boundary_curve (N : NormalizedNeck g δ k) (y z : Sphere 2) :
     ∃ σ : ℝ → Sphere 2,
       ContMDiff 𝓘(ℝ, ℝ) (𝓡 2) ∞ σ ∧ σ 0 = y ∧ σ 1 = z ∧
@@ -167,4 +165,4 @@ theorem edist_boundaryPoint_le_chord (N : NormalizedNeck g δ k) (y z : Sphere 2
 
 end NormalizedNeck
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

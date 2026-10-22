@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

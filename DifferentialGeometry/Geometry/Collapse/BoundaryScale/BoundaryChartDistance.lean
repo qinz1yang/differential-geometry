@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.EuclideanChart
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
-/-!
-# Straight chart paths in manifolds with boundary
-
-The inverse chart is differentiated within the model range, including the boundary.
-A genuine tangent transport bound along a chart segment bounds its Riemannian length.
--/
-
 set_option autoImplicit false
 
 noncomputable section

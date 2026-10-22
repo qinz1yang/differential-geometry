@@ -2,44 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDihedralInhabitant
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsInhabitants
 
-/-!
-# Inhabitants of the GAF02 chain object `Gaf02Chain` (lane C14-CHAIN-INST)
-
-Lanes build on `Gaf02Chain` (`ActualStageChain.lean`), so it needs compiled inhabitants.
-
-* **Finding.** `isEmpty_gaf02Chain_of_isEmpty_CHI`, `isEmpty_gaf02Chain_pempty_CHI`: over an empty
-  manifold the chain type is empty, because the selections `sel : Fin 3 → BlockSpace … → X` are
-  total and `BlockSpace …` contains `0`. So the pempty family fixtures cannot host a chain. This is
-  harmless for every nonempty `X`.
-* **Fixture.** `dihedralTinyStdBase_CHI`: the nonempty closed family of
-  `LocalChartPacketsDihedralInhabitant.lean` on `RP³ # RP³`, at values that satisfy
-  `Gaf02Chain.std`. Its stage families, stage clouds and enlarged clouds are empty
-  (`dihedralTinyStd_stageCentres_CHI`, `dihedralTinyStd_cloud_CHI`,
-  `dihedralTinyStd_cloudEnlarged_CHI`; generic `gafCloudEnlarged_eq_empty_CHI`).
-* **G1.** `exists_gaf02Chain_inactive_CHI`: at GAF01's numbers (`gaf02_chain_choice_GAF8`), a chain
-  with three `inactive` slots (constant selections, planes `⊥`, tests vacuous), with `E = 𝓔⁰` and
-  scale exit `ρ`.
-* **G3.** `exists_cfs15StageOutput_dihedralTiny_CHI`: CFS15's kernel on the empty stage clouds,
-  for every selection, every plane field (for instance the explicit `⊥`) and every `Σ`.
-  `exists_gaf02Chain_active_CHI`: a chain with three `active` slots. Again `E = 𝓔⁰`, since the
-  actual cutoffs vanish on empty families. `cutoff_bindings` is a theorem of the chain, not a field,
-  so it puts no condition on an active slot. The flat-cloud inhabitant of
-  `Cfs15StageOutputApplications.lean` (cloud `L ∩ B̄(0, 1)`) cannot fill a slot, because a slot's
-  cloud is the family's own stage cloud.
-* Consumer `gaf02_core_dihedralTiny_CHI`: the chain's GAF02 CORE theorems on the G1 chain.
-
-State chain statements about this fixture on `dihedralTinyStdBase_CHI` (the base projection). On
-the `LocalChartPacketsC14` term, the elaborator times out unifying the two `toLocalChartFamily`
-paths.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,7 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- An empty stage family has an empty enlarged stage cloud. -/
 theorem gafCloudEnlarged_eq_empty_CHI (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V)
     {st : Fin 3} (h : gafStageCentres P st = ∅) :
@@ -84,8 +52,6 @@ theorem gafCloudEnlarged_eq_empty_CHI (P : LocalChartPackets X g hmetric ρ hρ 
       simp_all
   simp [gafCloudEnlarged, hcore]
 
-/-- **The chain object has no inhabitant over an empty manifold**: its selections
-`sel : Fin 3 → BlockSpace … → X` are total functions and `BlockSpace …` contains `0`. -/
 theorem isEmpty_gaf02Chain_of_isEmpty_CHI [IsEmpty X]
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) : IsEmpty (Gaf02Chain P Kj Ξ Γ S eg c cw) :=
@@ -97,19 +63,13 @@ section PEmpty
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The metric on `PEmpty` (the same term as the instance used by `metricPEmpty_FAM`). -/
 local instance metricSpacePEmpty_CHI : MetricSpace PEmpty.{1} :=
   (MetricSpace.induced (PEmpty.elim : PEmpty.{1} → ℝ) (fun x => x.elim)
     inferInstance).replaceTopology (by ext s; simp only [Set.eq_empty_of_isEmpty s, isOpen_empty])
 
-/-- The empty three-manifold (the same term as the instance used by `metricPEmpty_FAM`). -/
 local instance chartedSpacePEmpty_CHI : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-/-- **Finding (lane C14-CHAIN-INST): `Gaf02Chain` is not inhabited on the pempty fixtures.** For
-every family over the empty manifold (for instance the projections of
-`nonempty_localChartPacketsC14Z_pempty_FAMZ`), the chain type is empty: its selections are total
-functions into `X = PEmpty`. Harmless for every nonempty `X` (see `dihedralTinyPackets_CHI`). -/
 theorem isEmpty_gaf02Chain_pempty_CHI {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
     (P : LocalChartPackets PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)
@@ -119,11 +79,6 @@ theorem isEmpty_gaf02Chain_pempty_CHI {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : �
 
 end PEmpty
 
-/-! ### The dihedral fixture at the packet values of `Gaf02Chain.std` -/
-
-/-- The dihedral family at the values `Λ = 0`, `β ≡ 0`, `Δ = 1`, `L_max = 4(10 + 4·10⁶ + 1/3)`,
-`δ = 1/2`, `e = 1/100`, `T = V = 1.6·10⁹`, all other parameters `0` (they satisfy
-`Gaf02Chain.std`). -/
 abbrev dihedralTinyStdPackets_CHI :
     LocalChartPacketsC14 dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
       dihedralTinyRho_CHI dihedralTinyRho_pos_CHI 0 (fun _ => 0) 1 0 0 0 0 0 0 0 0 0 0 0
@@ -131,30 +86,25 @@ abbrev dihedralTinyStdPackets_CHI :
   dihedralTinyPackets_CHI (fun _ _ _ => by norm_num) (by norm_num) (by norm_num) (by norm_num)
     le_rfl (by norm_num) (by norm_num) (by norm_num) le_rfl
 
-/-- The base projection of the fixture (the packet type of `Gaf02Chain`). -/
 abbrev dihedralTinyStdBase_CHI :
     LocalChartPackets dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
       dihedralTinyRho_CHI dihedralTinyRho_pos_CHI 0 (fun _ => 0) 1 0 0 0 0 0 0 0 0 0 0 0
       (4 * (10 + 2 * (2000000 * 1) + 1 / 3)) 0 0 (1 / 2) 0 (1 / 100) 1600000000 1600000000 :=
   dihedralTinyStdPackets_CHI.toLocalChartPackets
 
-/-- The three stage families of the fixture are empty. -/
 theorem dihedralTinyStd_stageCentres_CHI (st : Fin 3) :
     gafStageCentres dihedralTinyStdBase_CHI st = ∅ := by
   fin_cases st <;> rfl
 
-/-- The stage clouds of the fixture are empty. -/
 theorem dihedralTinyStd_cloud_CHI (st : Fin 3) :
     gafCloud dihedralTinyStdBase_CHI.toLocalChartFamily dihedralTinyStdBase_CHI.zero st = ∅ :=
   gafCloud_eq_empty_GAF8 dihedralTinyStdBase_CHI (dihedralTinyStd_stageCentres_CHI st)
 
-/-- The enlarged stage clouds of the fixture are empty. -/
 theorem dihedralTinyStd_cloudEnlarged_CHI (st : Fin 3) :
     gafCloudEnlarged dihedralTinyStdBase_CHI.toLocalChartFamily dihedralTinyStdBase_CHI.zero st =
       ∅ :=
   gafCloudEnlarged_eq_empty_CHI dihedralTinyStdBase_CHI (dihedralTinyStd_stageCentres_CHI st)
 
-/-- The packet hypotheses `Gaf02Chain.std` hold at the fixture's values. -/
 theorem dihedralTinyStd_std_CHI :
     (0 : ℝ) ≤ 0 ∧ (1 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 1 / 100 ∧ (0 : ℝ) ≤ 1 / 100 ∧
       1000000 * (1 : ℝ) * 0 < 1 / 100000 ∧
@@ -164,12 +114,6 @@ theorem dihedralTinyStd_std_CHI :
       (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by
   norm_num
 
-/-- **G1: a chain with three inactive slots on a nonempty closed family.** On the dihedral fixture
-(`LocalChartPacketsC14` on `RP³ # RP³`, empty stage families) at GAF01's numbers
-(`gaf02_chain_choice_GAF8`), for every jet order and weight constants, there is a `Gaf02Chain`
-whose slots are all `inactive`. Its selections are constant, its planes are `⊥` and its tests hold
-vacuously on the empty clouds. Its final map is the original map `E = 𝓔⁰`, and its scale exit is
-`ρ`. -/
 theorem exists_gaf02Chain_inactive_CHI (Kj : ℕ) (cw : Fin 3 → ℝ) :
     ∃ (Ξ Γ S eg c : Fin 3 → ℝ) (C : Gaf02Chain dihedralTinyStdBase_CHI Kj Ξ Γ S eg c cw),
       (∀ st, ∃ h, C.slot st = .inactive h) ∧
@@ -204,11 +148,6 @@ theorem exists_gaf02Chain_inactive_CHI (Kj : ℕ) (cw : Fin 3 → ℝ) :
   rw [Gaf02Chain.scale, hE]
   exact gafScaleMarker_globalMap_GAF2 _ _ p
 
-/-- **G3: active slots on the fixture's empty stage clouds.** For `0 < Ξ ≤ 1/10` there is a
-weight constant `c_w ≥ 0` (CFS15's kernel `exists_cfs15StageOutput_C15`, ratio `B = 1`) such that,
-for every selection, every plane field (for instance the explicit `fun _ => ⊥`) and every `Σ`, the
-fixture's stage cloud carries a `Cfs15StageOutput` with radius `Σρ ∘ sel` and these planes, the
-data of an `active` slot. -/
 theorem exists_cfs15StageOutput_dihedralTiny_CHI (st : Fin 3) (Kj : ℕ) {Ξ : ℝ} (hΞ : 0 < Ξ)
     (hΞ1 : Ξ ≤ 1 / 10) :
     ∃ cw : ℝ, 0 ≤ cw ∧ ∀ (sel : BlockSpace (fun _ : CGPTag
@@ -235,11 +174,6 @@ theorem exists_cfs15StageOutput_dihedralTiny_CHI (st : Fin 3) (Kj : ℕ) {Ξ : �
     (fun x hx => absurd hx (by rw [hT]; exact notMem_empty x))
     (fun x hx => absurd hx (by rw [hS]; exact notMem_empty x))
 
-/-- **G3: a chain with three active slots.** At GAF01's numbers (whose `Ξ_j < 1/512`), with the
-weight constants of `exists_cfs15StageOutput_dihedralTiny_CHI`, there is a `Gaf02Chain` on the
-fixture whose three slots are `active` (CFS15 outputs on the empty stage clouds, planes `⊥`). The
-actual cutoffs vanish on the empty families (`empty_family_stage_id`), so again `E = 𝓔⁰` and the
-scale exit is `ρ`. -/
 theorem exists_gaf02Chain_active_CHI (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (C : Gaf02Chain dihedralTinyStdBase_CHI Kj Ξ Γ S eg c cw),
       (∀ st, ∃ O, C.slot st = .active O) ∧
@@ -304,9 +238,6 @@ theorem exists_gaf02Chain_active_CHI (Kj : ℕ) :
   rw [Gaf02Chain.scale, hE]
   exact gafScaleMarker_globalMap_GAF2 _ _ p
 
-/-- **Consumer** (the chain's own GAF02 CORE theorems `stage_smooth`, `stage_error_lt`,
-`stage_derivative_lt`, `scale_pos`, run on the inactive chain of the fixture): `E` is smooth,
-`‖E − 𝓔⁰‖ < c₃ρ`, the derivative error has a budget below `c₃`, and the scale exit is positive. -/
 theorem gaf02_core_dihedralTiny_CHI (Kj : ℕ) (cw : Fin 3 → ℝ) :
     ∃ (Ξ Γ S eg c : Fin 3 → ℝ) (C : Gaf02Chain dihedralTinyStdBase_CHI Kj Ξ Γ S eg c cw),
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag dihedralTinyStdBase_CHI.toLocalChartFamily

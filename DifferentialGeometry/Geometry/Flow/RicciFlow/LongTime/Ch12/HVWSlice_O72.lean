@@ -9,37 +9,20 @@ import DifferentialGeometry.Geometry.Metric.Restriction
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
-/-!
-# CH12-O72, group G3a: slice volume inputs of the K-can tree (HVW on slices, hvc)
-
-`[FROZEN] CH12-O72 G3a/G3b`.
-* `slice_witness_O72` / `hStrongTrue_O72`: canonical witnesses on the slice metric (from
-  `sliceSlab_canonical_O3`); the `hStrong` binder of `hA1_O45` with the free neck clause `True`.
-* `hA1_unif_O72`: `hA1_O45` with the quantifier order `∀ ℓ, ∀ᶠ n` replaced by `∀ᶠ n, ∀ ℓ`
-  (the eventual set of that proof does not depend on `ℓ`; `A1_slice_O45` is the Bishop–Gromov
-  chain at each `n`, valid for every `ℓ ≤ 1` at once).
-* `hvc_O72`: the centre volume at `y n` at the normalized scale, eventually, for every
-  `b ≤ a₀` (`[FROZEN] CH12-O67 hvc` conclusion), from `hA1_unif_O72` at `p := y n`.
-* `hvw_slice_O72`: the `hvw` input of `exists_normalized_scalar_bound_of_chain_traces_kcan_O67`
-  on slices with `Kv := Hp.C2`, `a₀ := (√C2)⁻¹` (canonical witness at `w` +
-  `centre_volume_of_witness_O14`; the round alternative is excluded by `scalar_bounds`, since
-  `y` lies in the component of `w` and `C2 · R(y) < R(w)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -50,11 +33,10 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- Canonical witnesses on the slice metric above the neck threshold. -/
-theorem slice_witness_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem slice_witness_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (x : s.stage.Carrier)
     (hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x) :
     ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
@@ -63,8 +45,7 @@ theorem slice_witness_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   rw [sliceSlabR_metric_time_O3] at h
   exact h
 
-/-- The `hStrong` binder of `hA1_O45` / `exists_buffered_rcw_O31` with `NK := True`. -/
-theorem hStrongTrue_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hStrongTrue_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ _hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -74,9 +55,7 @@ theorem hStrongTrue_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
   obtain ⟨W, hW⟩ := slice_witness_O72 Hp s x hR
   exact ⟨W, hW, trivial⟩
 
-/-- **hA1, uniform in `ℓ`**: `hA1_O45` (with `hStrong := hStrongTrue_O72`) with `∀ ℓ, ∀ᶠ n`
-replaced by `∀ᶠ n, ∀ ℓ`. -/
-theorem hA1_unif_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hA1_unif_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∀ (s : ℕ → RegularSlice F.observation) (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
       (∀ n, (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ ≤
@@ -209,9 +188,7 @@ theorem hA1_unif_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
     rw [e]
     linarith only [mul_le_mul_of_nonneg_right hs2b hh0pos.le, hh0β]
 
-/-- **hvc** (`[FROZEN] CH12-O67 hvc` conclusion; premises ⊂ the 12 U-form premises): eventually
-along `y n`, the normalized centre balls of radius `b ≤ a₀` have volume `≥ κ b³`. -/
-theorem hvc_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hvc_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∀ (s : ℕ → RegularSlice F.observation) (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
       (∀ n, (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ ≤
@@ -257,8 +234,7 @@ theorem hvc_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
   rw [hscale, hdim] at hscaled
   simpa only [ENNReal.ofReal_mul hv.le, ENNReal.ofReal_pow hb.le] using hscaled
 
-/-- **HVW on slices** (`[FROZEN] CH12-O67 G1/G2` HVW with `Kv := Hp.C2`, `a₀ := (√C2)⁻¹`). -/
-theorem hvw_slice_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hvw_slice_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (s : RegularSlice F.observation) (y : s.stage.Carrier)
       (hQ : 1 ≤ (sliceSlabR_O3 F s).flow.scalar s.time y),
       (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ (sliceSlabR_O3 F s).flow.scalar s.time y →
@@ -313,7 +289,6 @@ theorem hvw_slice_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
   have hw' : Hp.C2 * metricScalarAt s.metric y < metricScalarAt s.metric w.val := by
     rw [← hRy, ← hRw]; exact hw
   have hy1 : 1 ≤ metricScalarAt s.metric y := hRy ▸ hQ
-  -- `y` lies in the connected component of `w`
   have hfin : riemannianEDistOf s.metric y w.val < ⊤ := by
     have h := hd
     rw [edistOf_scale, slice_endpoint_metric_O51] at h
@@ -328,7 +303,6 @@ theorem hvw_slice_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
       exact (ENNReal.lt_ofReal_iff_toReal_lt hfin.ne).mpr (by linarith)
     exact (isPathConnected_riemannianBallOf s.metric y hr).isConnected.isPreconnected.subset_connectedComponent
       (mem_riemannianBallOf_self_O13 s.metric y hr) hmem
-  -- the canonical witness at `w`
   have hRwn : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric w.val := by
     have h1 : metricScalarAt s.metric y ≤ Hp.C2 * metricScalarAt s.metric y :=
       le_mul_of_one_le_left (by linarith) hC2
@@ -366,4 +340,4 @@ theorem hvw_slice_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
 
 end Slice
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

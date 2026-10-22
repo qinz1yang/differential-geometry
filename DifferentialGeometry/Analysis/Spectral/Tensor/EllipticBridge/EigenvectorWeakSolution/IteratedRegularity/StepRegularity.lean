@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.NumeratorRegularity
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

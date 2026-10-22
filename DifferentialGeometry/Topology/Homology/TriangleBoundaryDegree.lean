@@ -25,7 +25,6 @@ def puncturedPlaneDiagonalDegree : integralSingularHomology 1 puncturedPlane.{u}
     isOpen_puncturedPlaneNegativeRayComplement puncturedPlaneRayComplements_cover
     puncturedPlaneRayOverlapSign true
 
-
 theorem puncturedPlaneDiagonalDegree_standardTriangleBoundaryClass :
     puncturedPlaneDiagonalDegree standardTriangleBoundaryClass.{u} = 1 := by
   change integralHomologyOneCoverSignFunctional puncturedPlanePositiveRayComplement

@@ -4,15 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FiniteDepthV
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G3：scalar escape 时的固定深度 pointed limit
-
-源证明：Local/BoundedCurvatureAtDistanceTracedLimit2Window_P6WB:83–360。
-保留原 scalar escape、buffer trace 与低阈值窗口数据，只将归一深度趋无穷换成固定正下界。
-接实际固定深度 terminal volume 和 curvature-derivative / pointed compactness 叶子；
-保留相同连通分支、域捕获、极限基点曲率1、坏点趋近有限escape半径的结论。
--/
-
 noncomputable section
 
 open Set Filter
@@ -20,7 +11,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -39,8 +30,6 @@ private theorem endpoint_scalar_eq_limit_CXSP {P : OrientedThreeStage.{u}} {a s 
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-/-- 成员关系桥（rev1a C2.1）：若 scaled 终端极限球 `B_{Q·L}(x, Rad)` 的点都在 `U`，且 `√Q·r ≤ Rad`，
-则 closed slab 端点度量球 `B_s(x, r) ⊆ U`（`terminalRegularRegion = univ`，距离相等）。 -/
 private theorem endpoint_ball_subset_of_scaled_limit_ball_CXSP {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -68,7 +57,6 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_CXSP {P : OrientedThre
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-/-- 固定正深度下，scalar escape 生产实际 pointed limit 及趋近有限半径的坏点。 -/
 theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_fixed_depth_CXSP
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -351,5 +339,4 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_fixed_depth_CXSP
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

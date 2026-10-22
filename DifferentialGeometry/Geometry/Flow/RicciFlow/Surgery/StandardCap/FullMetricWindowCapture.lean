@@ -11,11 +11,11 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev ModelGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev ModelGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ModelGE3 (InsertionQuotient hB) :=
@@ -56,7 +56,6 @@ variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdis
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
-
 
 theorem finiteFullPreparedMetric_normalized_tip_ball_subset_window_image
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
@@ -281,7 +280,6 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_capture (R₀ : ℝ)
     (finiteFullPreparedMetric_witness_inner I hprecision f hf hdisj hs U g R hRet c hc
       x₀ order d₀ hOriginal hrec d hmap hside w b) p hp
 
-
 omit [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)] [I.Boundaryless] [T2Space M] in
 private theorem window_or_retained_ball_of_capture {K : Type*} {D : ℝ}
     (Φ : K → standardCapWindow D → U) (Q : K → ℝ) (hQ : ∀ b, 0 < Q b)
@@ -382,4 +380,4 @@ theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

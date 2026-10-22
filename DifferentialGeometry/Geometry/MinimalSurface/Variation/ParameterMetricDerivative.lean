@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.FamilySourceDerivative
 import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
 import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -15,10 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
-
 
 theorem hasDerivAt_parameterMetricPartial
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

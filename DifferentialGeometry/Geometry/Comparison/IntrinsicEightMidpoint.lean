@@ -5,7 +5,6 @@ import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
 
 set_option autoImplicit false
 
-
 open Set Metric Real Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

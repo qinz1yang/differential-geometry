@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
 
-/-!
-# O-WF G6b (part 2): the rim kernel along EDP04's homotopy (`θ ∈ [0, 1]`)
-
-Generalization of `rim_pair_surjective_kernel_BAUGD` (the final time `θ = 1`) to every time of
-EDP04's homotopy (closed twin: `Gaf02Chain.edge_homotopy_conorm_EDPE` with
-`conorm_homotopy_EDP3`), over an arbitrary real vector space `V` and linear functionals:
-
-* `rim_pert_lt_half_OWF`: under the normalized EDP03 inputs of the rim kernel,
-  `|dgq − dη| + |dT − dt| < 1/2` on `Sp`;
-* `homotopy_pair_surjective_kernel_OWF`: for `θ ∈ [0, 1]`, the pair
-  `((1 − θ)dη + θ dgq, (1 − θ)dt + θ dT)` is onto `ℝ × ℝ` (co-norm `> 9/10` of `(dη, dt)` on `Sp`
-  and the perturbation scaled by `θ ≤ 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,9 +8,6 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The perturbation bound of the rim kernel** (the inputs of
-`rim_pair_surjective_kernel_BAUGD` without the co-norm): `|dgq − dη| + |dT − dt| < 1/2` on
-`Sp`. -/
 theorem rim_pert_lt_half_OWF {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
     (dη dP dρ dA ds dgq dt dT : V →ₗ[ℝ] ℝ) {ρj ρq Pq Aq sq c₃ κ Δ : ℝ} (hρj : 0 < ρj)
     (hq : 99 / 100 < ρq / ρj) (hS : |sq / ρj - ρq / ρj| ≤ κ * (ρq / ρj))
@@ -75,9 +58,6 @@ theorem rim_pert_lt_half_OWF {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : S
   · rw [Real.norm_eq_abs, abs_div, abs_of_pos hρj, div_lt_iff₀ hρj]
     exact hdP W hW
 
-/-- **The rim kernel along the homotopy**: for `θ ∈ [0, 1]`, a co-norm `> 9/10` of `(dη, dt)` on
-`Sp` and `|dgq − dη| + |dT − dt| < 1/2` on `Sp` give the time-`θ` pair
-`(dh, dTθ) = ((1 − θ)dη + θ dgq, (1 − θ)dt + θ dT)` onto `ℝ × ℝ`. -/
 theorem homotopy_pair_surjective_of_conorm_OWF {V : Type*} [AddCommGroup V] [Module ℝ V]
     (Sp : Set V) (dη dt dgq dT dh dTθ : V →ₗ[ℝ] ℝ) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
     (hdh : ∀ W, dh W = (1 - θ) * dη W + θ * dgq W)

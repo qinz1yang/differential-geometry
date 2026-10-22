@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 
-/-!
-# O-MY-R3B port 1/4：去 minimizer 的 `TangentGraphDifference`
-
-W8 `Plateau/Embeddedness/TangentGraphDifference.lean` 的 port（R3b 合同要求**无 minimality**，
-rev2 §A-4 / D-R-MY2-4）。原证明只用到 `IsMorreyDisk` 的 `smoothInterior`、`conformal`、`harmonic`
-三个 field（grep 核实），这里把前提 `hu : IsMorreyDisk g γ u` 换成三个显式前提
-`hsmI`、`hconfI`、`hharmI`，结论逐字不变；去掉了原文件的 `set_option maxHeartbeats`
-（本车道规则不许加预算）。为此证明只有一处改动：删掉证明末尾重复 elaborate 的 `let h₁ … c`
-（与 `hdata` 的 let-telescope 走不同 instance 路径，defeq 很贵），`∃ A beta c` 的 witness 改成 `_`
-由 `hA`/`hbeta`/`hc` 统一出来（355k → 44k heartbeats）。改名：`morrey_regular_collision_X` →
-`confHarm_X_R3B`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,9 +11,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
-/-- The unchanged Morrey disk supplies a smooth elliptic height-difference
-equation at any distinct regular nontransverse collision, with no assumption
-that the two source points share a small branch neighborhood. -/
 theorem CuspIncompressibility.ConsumerAudit.confHarm_elliptic_height_difference_R3B
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

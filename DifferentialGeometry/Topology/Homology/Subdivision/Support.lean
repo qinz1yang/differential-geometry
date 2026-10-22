@@ -22,17 +22,14 @@ private theorem small_vertices_mem {n : ℕ} (σ : (A : SSet) _⦋n⦌) (i : Fin
   obtain ⟨_, hσ⟩ := σ.property
   exact hσ ⟨Convexity.StdSimplex.single i, rfl⟩
 
-
 def smallBarycenter {n : ℕ} (σ : (A : SSet) _⦋n⦌) : s :=
   ⟨singularSimplexBarycenter σ.val,
     singularSimplexBarycenter_mem _ hs (small_vertices_mem σ)⟩
-
 
 def smallAffineSimplex {n : ℕ} (σ : (A : SSet) _⦋n⦌) : (A : SSet) _⦋n⦌ :=
   ⟨affineSingularSimplex (singularSimplexVertices σ.val), by
     refine ⟨(), ?_⟩
     exact range_affineSimplex_subset _ hs (small_vertices_mem σ)⟩
-
 
 def smallConeSimplex (p : s) {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
     (A : SSet) _⦋n + 1⦌ :=
@@ -40,13 +37,11 @@ def smallConeSimplex (p : s) {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
     refine ⟨(), ?_⟩
     exact range_affineSimplex_subset _ hs (Fin.cases p.property (small_vertices_mem σ))⟩
 
-
 def smallAffineStraightening : (A : SSet) ⟶ (A : SSet) :=
   SSet.Subcomplex.lift ((A).ι ≫ affineStraightening) (by
     intro n τ hτ
     obtain ⟨σ, rfl⟩ := hτ
     exact (smallAffineSimplex hs (n := n.unop.len) σ).property)
-
 
 @[reassoc]
 theorem smallAffineStraightening_ι :
@@ -60,7 +55,6 @@ local notation "I" => _root_.SSet.chainComplexMap (SSet.Subcomplex.ι (A)) R
 local notation "SA" => _root_.SSet.chainComplexMap (smallAffineStraightening hs) R
 local notation "S" => _root_.SSet.chainComplexMap (affineStraightening (E := E)) R
 
-
 theorem smallAffineStraightening_inclusion : (SA) ≫ (I) = (I) ≫ (S) := by
   change ((SSet.chainComplexFunctor _).obj R).map _ ≫
       ((SSet.chainComplexFunctor _).obj R).map _ =
@@ -68,17 +62,14 @@ theorem smallAffineStraightening_inclusion : (SA) ≫ (I) = (I) ≫ (S) := by
       ((SSet.chainComplexFunctor _).obj R).map _
   rw [← Functor.map_comp, ← Functor.map_comp, smallAffineStraightening_ι]
 
-
 def smallAffineCone (p : s) (n : ℕ) : (KA).X n ⟶ (KA).X (n + 1) :=
   Sigma.desc (fun σ ↦ (A : SSet).ιChainComplex (smallConeSimplex hs p σ))
-
 
 @[reassoc]
 theorem ι_smallAffineCone (p : s) {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
     (A : SSet).ιChainComplex σ ≫ smallAffineCone hs R p n =
       (A : SSet).ιChainComplex (smallConeSimplex hs p σ) :=
   Sigma.ι_comp_desc _ _
-
 
 @[reassoc]
 theorem smallAffineCone_inclusion (p : s) (n : ℕ) :
@@ -89,7 +80,6 @@ theorem smallAffineCone_inclusion (p : s) (n : ℕ) :
     ← Category.assoc, SSet.ι_chainComplexMap_f, ι_affineCone]
   rfl
 
-
 def smallAffineSubdivisionMap (n : ℕ) : (KA).X n ⟶ (KA).X n :=
   match n with
   | 0 => 𝟙 _
@@ -97,10 +87,8 @@ def smallAffineSubdivisionMap (n : ℕ) : (KA).X n ⟶ (KA).X n :=
       (KA).d (n + 1) n ≫ smallAffineSubdivisionMap n ≫
         smallAffineCone hs R (smallBarycenter hs σ) n)
 
-
 @[simp]
 theorem smallAffineSubdivisionMap_zero : smallAffineSubdivisionMap hs R 0 = 𝟙 _ := rfl
-
 
 @[reassoc]
 theorem ι_smallAffineSubdivisionMap_succ (n : ℕ) (σ : (A : SSet) _⦋n + 1⦌) :
@@ -108,7 +96,6 @@ theorem ι_smallAffineSubdivisionMap_succ (n : ℕ) (σ : (A : SSet) _⦋n + 1�
       (A : SSet).ιChainComplex σ ≫ (KA).d (n + 1) n ≫
         smallAffineSubdivisionMap hs R n ≫ smallAffineCone hs R (smallBarycenter hs σ) n :=
   Sigma.ι_comp_desc _ _
-
 
 theorem smallAffineSubdivisionMap_inclusion (n : ℕ) :
     smallAffineSubdivisionMap hs R n ≫ (I).f n = (I).f n ≫ affineSubdivisionMap R n := by
@@ -138,7 +125,6 @@ private theorem smallDifference_inclusion (n : ℕ) :
   simp only [HomologicalComplex.comp_f] at h
   rw [h, HomologicalComplex.sub_f_apply, Preadditive.comp_sub, affineSubdivision_f]
 
-
 def smallAffineSubdivisionHomotopyMap (n : ℕ) : (KA).X n ⟶ (KA).X (n + 1) :=
   match n with
   | 0 => 0
@@ -148,11 +134,9 @@ def smallAffineSubdivisionHomotopyMap (n : ℕ) : (KA).X n ⟶ (KA).X (n + 1) :=
           smallAffineSubdivisionHomotopyMap n) ≫
         smallAffineCone hs R (smallBarycenter hs σ) (n + 1))
 
-
 @[simp]
 theorem smallAffineSubdivisionHomotopyMap_zero :
     smallAffineSubdivisionHomotopyMap hs R 0 = 0 := rfl
-
 
 @[reassoc]
 theorem ι_smallAffineSubdivisionHomotopyMap_succ (n : ℕ) (σ : (A : SSet) _⦋n + 1⦌) :

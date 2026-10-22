@@ -3,16 +3,6 @@ import Mathlib.Analysis.Analytic.Basic
 import Mathlib.Analysis.Analytic.ConvergenceRadius
 import Mathlib.Analysis.SpecificLimits.Normed
 
-/-!
-# F3-c (c5)：Taylor criterion（O-MY-F3C G5a，后缀 `_F3C`）
-
-`‖D^n f‖ ≤ C K^n n!` 在 `ball x r` 上一致成立 ⇒ `f` 在 `x` 实解析（Mathlib `AnalyticAt`）。
-证明：Mathlib 的多元 Taylor 积分余项 `map_add_eq_sum_add_integral_iteratedFDeriv`，余项
-`≤ C (n+1) (K‖y‖)^{n+1} → 0`；形式幂级数 `p n = (n!)⁻¹ • D^n f x`，`‖p n‖ ≤ C K^n`，
-收敛半径 `≥ min r K⁻¹`。写法 following Armstrong–Vicol CIVAxisymmetric D12（Apache-2.0）的
-`analyticAt_of_norm_iteratedFDeriv_le`，独立重写，不搬。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +15,6 @@ namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Taylor 级数 `p n = (n!)⁻¹ • D^n f x`。 -/
 def taylorSeries_F3C (f : E → F) (x : E) : FormalMultilinearSeries ℝ E F :=
   fun n => ((n ! : ℝ)⁻¹) • iteratedFDeriv ℝ n f x
 
@@ -37,7 +26,6 @@ theorem norm_taylorSeries_le_F3C {f : E → F} {x : E} {C K : ℝ}
     inv_mul_le_iff₀ hpos]
   linarith [hb n]
 
-/-- 多重线性映射在对角上的范数界。 -/
 theorem norm_apply_diag_le_F3C {n : ℕ} (L : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) F)
     (y : E) : ‖L (fun _ => y)‖ ≤ ‖L‖ * ‖y‖ ^ n := by
   have h := L.le_opNorm (fun _ => y)
@@ -45,7 +33,6 @@ theorem norm_apply_diag_le_F3C {n : ℕ} (L : ContinuousMultilinearMap ℝ (fun 
 
 variable [CompleteSpace F]
 
-/-- **Taylor criterion（c5）**：`ball x r` 上 `‖D^n f‖ ≤ C K^n n!`（所有 `n`）⇒ `AnalyticAt ℝ f x`。 -/
 theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : ℝ}
     (hr : 0 < r) (hK : 0 < K) (hf : ContDiffOn ℝ ∞ f (ball x r))
     (hb : ∀ n : ℕ, ∀ y ∈ ball x r, ‖iteratedFDeriv ℝ n f y‖ ≤ C * K ^ n * n !) :
@@ -63,7 +50,7 @@ theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : 
   have hpb := norm_taylorSeries_le_F3C (fun n => hb n x hx)
   refine ⟨taylorSeries_F3C f x, ENNReal.ofReal ρ, ?_⟩
   refine ⟨?_, ENNReal.ofReal_pos.mpr hρ, ?_⟩
-  · -- 收敛半径
+  ·
     have hbd : ∀ n : ℕ, ‖taylorSeries_F3C f x n‖ * ((ρ.toNNReal : ℝ≥0) : ℝ) ^ n ≤ C := by
       intro n
       rw [Real.coe_toNNReal _ hρ.le]
@@ -85,14 +72,12 @@ theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : 
     have hq1 : q < 1 := by
       calc q < K * ρ := mul_lt_mul_of_pos_left hyρ hK
         _ ≤ 1 := hKρ
-    -- 线段在球内
     have hseg : ∀ t ∈ Icc (0 : ℝ) 1, x + t • y ∈ ball x r := by
       intro t ht
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
         abs_of_nonneg ht.1]
       calc t * ‖y‖ ≤ 1 * ‖y‖ := mul_le_mul_of_nonneg_right ht.2 (norm_nonneg y)
         _ < r := by rw [one_mul]; exact hyr
-    -- 项的范数界（可和）
     have hterm : ∀ n, ‖taylorSeries_F3C f x n (fun _ => y)‖ ≤ C * q ^ n := by
       intro n
       calc ‖taylorSeries_F3C f x n (fun _ => y)‖ ≤ ‖taylorSeries_F3C f x n‖ * ‖y‖ ^ n :=
@@ -103,7 +88,6 @@ theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : 
       Summable.of_nonneg_of_le (fun n => norm_nonneg _) hterm
         ((summable_geometric_of_lt_one hq0 hq1).mul_left C)
     rw [hasSum_iff_tendsto_nat_of_summable_norm hsum]
-    -- 余项 → 0
     have hrem : ∀ n : ℕ, ‖f (x + y) - ∑ i ∈ Finset.range (n + 1),
         taylorSeries_F3C f x i (fun _ => y)‖ ≤ C * ((n + 1 : ℕ) * q ^ (n + 1)) := by
       intro n

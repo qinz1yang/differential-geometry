@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
@@ -155,7 +155,7 @@ theorem tendstoUniformlyOn_chartChristoffel_right_endpoint
   exact (tendstoUniformlyOn_chartGramOnE_right_endpoint S hS hab hcarrier hregular R α
     hK hchart hmetric hShi₀ hUK p q).tendstoLocallyUniformlyOn
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -163,14 +163,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Topology Manifold ContDiff BigOperators
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -281,16 +280,15 @@ theorem tendstoUniformlyOn_chartChristoffel_left_endpoint_of_integrable_nablaRic
     (fun p q r => (hΓ p q r).tendstoLocallyUniformlyOn)
   exact (hΓ i j k).congr_right fun x hx => heq x hx i j k
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
-
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -359,10 +357,9 @@ theorem tendsto_chartChristoffel_left_endpoint_of_complete_bounded_curvature
     S hS (S.family.metric a) x hab hcarrier hreg hK hchart hU hUchart hUK hmetric hShi
       F hF (fun t ht y _ => hFbound t ⟨ht.1, ht.2.le⟩ y) i j k).tendsto_at hxU
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
-
 
 set_option autoImplicit false
 
@@ -373,7 +370,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold _root_.Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
@@ -427,6 +424,6 @@ theorem continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvat
   exact (continuousWithinAt_Icc_iff_Ici hab).mpr (by
     simpa only [Ioi_insert] using hi.insert)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

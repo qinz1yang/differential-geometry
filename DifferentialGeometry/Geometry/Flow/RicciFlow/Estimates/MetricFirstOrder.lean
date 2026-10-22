@@ -13,7 +13,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -160,4 +160,4 @@ theorem exists_uniform_metric_first_order_bound_on_slab
       intro t ht
       exact horder 0 t ht
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

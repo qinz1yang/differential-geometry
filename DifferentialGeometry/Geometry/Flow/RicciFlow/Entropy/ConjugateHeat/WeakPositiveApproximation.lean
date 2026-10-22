@@ -8,7 +8,7 @@ noncomputable section
 open MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
@@ -19,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompactSpace M] [T2Space M] [I.Boundaryless]
-
 
 theorem exists_pos_wform_of_weak
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)
@@ -52,4 +51,4 @@ theorem exists_pos_wform_of_weak
     refine ⟨w, hw, hwpos, hwmass, ?_⟩
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

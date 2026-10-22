@@ -4,7 +4,8 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianD
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.LaplacianDifferenceCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -16,7 +17,7 @@ open Bundle Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -830,7 +831,6 @@ theorem galerkin_time_mono
   · intro t ht i hi
     exact hV.deriv t ⟨ht.1, ht.2.trans_le hle⟩ i hi
 
-
 theorem exists_scalar_galerkin_solution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
@@ -866,6 +866,6 @@ theorem exists_scalar_galerkin_solution
     exact (hcont2.mono hIcc2).add hPot
   exact ⟨⟨tau⟩, exists_galerkin_solution_on (I := I) (M := M) S T htau htau_one hpert⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy
 
 end

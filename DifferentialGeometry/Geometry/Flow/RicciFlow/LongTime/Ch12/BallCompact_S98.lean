@@ -3,16 +3,12 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
 
 set_option autoImplicit false
 
-/-!
-# CH12-S98 / G2a: the ball `ball(2R)` is open and its closed ball is compact (connected complete `H`)
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology Set TopologicalSpace Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem isOpen_ball_S98 (H : FiniteVolumeHyperbolicModel.{u}) (ρ : ℝ) :
     IsOpen (riemannianBallOf H.metric H.basepoint ρ) :=
@@ -38,4 +34,4 @@ theorem isCompact_closedBall_S98 (H : FiniteVolumeHyperbolicModel.{u}) (ρ : ℝ
   · rintro ⟨y, hy, rfl⟩
     exact hy
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

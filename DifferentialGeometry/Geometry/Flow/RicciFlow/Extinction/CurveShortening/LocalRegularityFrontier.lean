@@ -5,7 +5,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -199,4 +199,4 @@ theorem curveShorteningDerivativeEstimate_of_bound_neg
   (curveShorteningDerivativeEstimate_iff_nonempty B L₀ Θ₀).mpr
     (nonempty_curveShorteningRegularityInput_of_bound_neg B h)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -112,7 +112,6 @@ theorem lorentzExtension_sphere_eq_smul_boundaryHomeomorph
     rw [boundaryHomeomorph_apply_coe, smul_smul,
       mul_inv_cancel₀ (lorentzExtension_sphere_time_pos f ξ).ne', one_smul]
 
-
 @[simp] theorem boundaryHomeomorph_symm (f : Hyperboloid E ≃ᵢ Hyperboloid F) :
     (boundaryHomeomorph f).symm = boundaryHomeomorph f.symm := by
   apply Homeomorph.ext

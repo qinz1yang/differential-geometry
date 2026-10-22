@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -330,4 +330,4 @@ theorem exists_exteriorRegions (P : OrientedThreeStage.{u}) [ConnectedSpace P.Ca
       obtain ⟨y, rfl⟩ := hp
       exact (sphericalSide P C b).exists_nhds_inter_compl_region_subset y
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,43 +2,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteHIFina
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GoodConstantsP6P
 
-/-!
-# late 主形 prefix 层的精度解耦孪生（O-CH11-RERUN8 G1a，后缀 `_P6R8`）
-
-HREST2 handover 所说的 "`false_of_rerun_decoupled_P6P` 的 lateHI 版"：
-* `false_of_selection_eventSlab_lateHI_prefix_dec_P6R8` = P6LATE
-  `false_of_selection_eventSlab_lateHI_prefix_P6LT` 逐字，只换两处引理：step 3 的 P6D
-  `exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D` ↦ PREC
-  `ancientWitness_decoupled_P6P`（`εin := ε` = 左侧 `hwit` 精度，`ηout := η₁`），step 4 的
-  `false_of_not_good_of_eventually_good_P6L` ↦ `false_of_not_good_of_eventually_good_decoupled_P6P`
-  （`εsel := η₁`）。坏点 `hsel` 在 `(η₁, C1₁, C2₁, Ctime₁)`，左侧 witness 在 `ε`（`η₁`、`ε` 无大小要求）。
-* `false_of_selection_finalSlab_lateHI_prefix_dec_P6R8` = HCLOSEF
-  `false_of_selection_finalSlab_lateHI_prefix_P6HF` 的同样解耦。
-常数是 closed term（不是 `∃`）：精度上限 `Classical.choose ancientWitness_decoupled_P6P`；坏点常数下界
-直接用 GAPTOP6 的 `p6CoarseC_C11GT6 η₁`（`= ancientWitness_decoupled_P6P` 在 `ηout := η₁` 处的 choice，
-`p6CoarseC_eq_C11GT6`），即 ceiling X 清单里的 `Cco η₁`。private 小引理照抄（后缀 `_P6R8H`）。
-陈述由 build-logs/scratch/O-CH11-RERUN8/gen.py 从源文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 one_le_p6CoarseC_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 one_le_p6CoarseC_C11GT6)
 
 namespace ObservedHistory
 
-/-- 标量按 stage 指标搬运（`m = m'`、度量 `g = stageMetric m v`、`HEq` 点）。 -/
 private theorem scalar_congr_P6R8H (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
@@ -48,7 +29,6 @@ private theorem scalar_congr_P6R8H (H : ObservedHistory.{u}) {m m' : Fin (H.even
   obtain rfl := eq_of_heq hp
   rfl
 
-/-- 基点标量：E（`K.eventPrefix j T`）层 = K 层（同实时刻、`HEq` 点）。 -/
 private theorem scalar_eq_of_eventPrefix_P6R8H (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -67,7 +47,6 @@ private theorem scalar_eq_of_eventPrefix_P6R8H (K : RetainedCoreHistory.{u}) (j 
   rw [hττ]
   exact scalar_congr_P6R8H K.toHistory hidx τ' _ hmet p p' hp
 
-/-- 基点标量：final 截断 history `E` 层 = K 层（同实时刻、`HEq` 点）。 -/
 private theorem scalar_eq_final_P6R8H (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
@@ -86,7 +65,6 @@ private theorem scalar_eq_final_P6R8H (K : RetainedCoreHistory.{u})
   rw [hττ]
   exact scalar_congr_P6R8H K.toHistory hidx τ' _ hmet p p' hp
 
-/-- **late prefix 层，event slab，精度解耦（`_P6R8`）**：见文件头。 -/
 theorem false_of_selection_eventSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
@@ -248,7 +226,6 @@ theorem false_of_selection_eventSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
     w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK C1s C2s Cs Cq Ctr qs qd hqs hqd hwit
     hderivK hbcad hsel
   subst hKh
-  -- E 层（`Hs n = (K n).eventPrefix (j n) (t n)`）的基点对象
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
@@ -264,7 +241,6 @@ theorem false_of_selection_eventSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  -- 1. P6D2 G3 在 E 上给 htraced（E 层 trace-local 前提由 G3 桥从 K 层拉回）
   obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_P6LT
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
@@ -277,10 +253,8 @@ theorem false_of_selection_eventSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
     (hkappa_seq_of_eventPrefix_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
     (hwit_seq_of_eventPrefix_P6M hHs' hσ' hysK hwit)
     (hbcad_seq_of_eventPrefix_P6M hHs' hσ' hysK hbcad)
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
@@ -304,12 +278,10 @@ theorem false_of_selection_eventSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m)) (fun D T hD hT => hψ.tendsto_atTop.eventually (hwit D T hD hT))
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hderivK D T hD hT))
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_decoupled_P6P le_rfl hη.2 hC1 hC2 hCt
     (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m))
     ⟨ψ', hψ', hev⟩
 
-/-- **late prefix 层，final slab，精度解耦（`_P6R8`）**：见文件头。 -/
 theorem false_of_selection_finalSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
@@ -480,7 +452,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
   subst hKh
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
-  -- E 层（`Hs n` = final 截断 history）的基点对象
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
@@ -501,7 +472,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  -- 1. lateHI kernel 在 E 上给 htraced（E 层 trace-local 前提由 final 桥从 K 层拉回）
   obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_P6LT
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -514,10 +484,8 @@ theorem false_of_selection_finalSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
     (hkappa_seq_final_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
     (hwit_seq_final_P6M hHs' hσ' hysK hwit)
     (hbcad_seq_final_P6M hHs' hσ' hysK hbcad)
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_final_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le
@@ -545,18 +513,10 @@ theorem false_of_selection_finalSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m)) (fun D T hD hT => hψ.tendsto_atTop.eventually (hwit D T hD hT))
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hderivK D T hD hT))
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_decoupled_P6P le_rfl hη.2 hC1 hC2 hCt
     (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m))
     ⟨ψ', hψ', hev⟩
 
-/-- consumer：坏点精度 `η₁ = 1/40` 比左侧精度 `ε := min epsW (1/20)` 细时，常数前提可满足
-（`C1₁ = C2₁ := Cco η₁ ≥ 1`、`Ctime₁ := (Cco η₁).toNNReal`）。 -/
-example : 0 < min (Classical.choose ancientWitness_decoupled_P6P.{0}) (1 / 20) ∧
-    1 ≤ p6CoarseC_C11GT6.{0} (1 / 40) :=
-  ⟨lt_min (Classical.choose_spec ancientWitness_decoupled_P6P.{0}).1 (by norm_num),
-    one_le_p6CoarseC_C11GT6 _⟩
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

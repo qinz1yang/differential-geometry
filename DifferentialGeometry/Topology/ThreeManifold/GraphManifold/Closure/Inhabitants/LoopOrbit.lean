@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRimProduct
 
-/-!
-The genuine full-circle trivialization on S³ where the first Clifford coordinate is nonzero.
-Its base records the second coordinate, and its circle rotates only the first coordinate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def orbitRadius (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   Real.sqrt (1 - ‖z‖ ^ 2)
@@ -149,4 +144,4 @@ theorem loopCircleCoordinates_inverse (p : SphereCarrier.{0}) :
     loopCircleCoordinates.symm p =
       (modelPlaneComplex.symm (sphereSecond p), unitOf (sphereFirst p)) := rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

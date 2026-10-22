@@ -1,40 +1,24 @@
 import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialProviders
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialProvidersPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullLeafDefsC12X
-
-/-!
-# Closed-birth constants with the strong accuracy constraint (C12X, S16 D2)
-
-R-S16 D-R-S16-2: `C.epsilon ≤ εStrong_C12X` must hold when the uniform constants are *first*
-chosen, not by shrinking `ε` afterwards.  `exists_closedBirthConstants_strong_C12X` replays the
-astra selection theorem
-  `exists_prepared_spatial_initial_state_with_distance_scalars_with_reserve_quality`
-(`Surgery/History/PreparedSpatialProvidersPortC11P`) with the single change that `εStrong_C12X`
-joins the minimum defining `ε`.  The uniform packet
-`exists_uniform_closed_birth_observation_estimate_packet` accepts every `ε ≤ εbar` with
-`ε < 1/11`, and the class / initial-state construction is generic in `ε`, so every original
-conjunct is reproduced verbatim after the new conjunct `C.epsilon ≤ εStrong_C12X.{u}`.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
 open private reserve_quality_of_same_prepared_class from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 
-/-- **S16 D2**: the astra closed-birth selection with `C.epsilon ≤ εStrong_C12X` built into the
-first choice of the uniform accuracy (all other conjuncts verbatim). -/
 theorem exists_closedBirthConstants_strong_C12X
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
@@ -85,7 +69,6 @@ theorem exists_closedBirthConstants_strong_C12X
   obtain ⟨Cdist, hCdist, fixed, recenter, hrecenter, prepareClass⟩ :=
     exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars.{u}
   obtain ⟨εbar, hεbar, uniform⟩ := exists_uniform_closed_birth_observation_estimate_packet.{u}
-  -- the only change: `εStrong_C12X` joins the minimum defining the accuracy (R-S16 D-2)
   let ε : ℝ := min (min (min (εbar / 2) (1 / 200)) coneAccuracy) εStrong_C12X.{u}
   have hε : 0 < ε :=
     lt_min (lt_min (lt_min (by positivity) (by norm_num)) coneAccuracy_pos) εStrong_C12X_pos
@@ -189,15 +172,6 @@ theorem exists_closedBirthConstants_strong_C12X
   exact ⟨pBase, prepared, S, hquality, hSquality,
     hfixed, hrc, rfl, hprepared, hDistance, hS⟩
 
-/-- Consumer (type alignment): dropping the new conjunct gives the original selection theorem,
-in its exact type. -/
-example (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
-    type_of% (exists_prepared_spatial_initial_state_with_distance_scalars_with_reserve_quality.{u}
-      Dstar εReserve hDstar hεReserve) := by
-  obtain ⟨Cdist, hCdist, fixed, recenter, C, -, h⟩ :=
-    exists_closedBirthConstants_strong_C12X.{u} Dstar εReserve hDstar hεReserve
-  exact ⟨Cdist, hCdist, fixed, recenter, C, h⟩
-
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

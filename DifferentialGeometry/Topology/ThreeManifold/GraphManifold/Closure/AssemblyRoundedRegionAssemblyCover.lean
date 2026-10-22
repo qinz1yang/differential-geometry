@@ -1,53 +1,34 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionAssemblyApplications
 
-/-!
-# FC42 packet T4a §3: the final pieces cover `W`; the positive family
-
-The final pieces of review 40 §3.6 split into the POSITIVE family (`posPiece`: the cycle unions,
-the non-ball vertices and the edge circles, all on the closed side `ρ ≥ 0` of the common defining
-function) and the rounded circle-region pieces (the sublevel `ρ ≤ 0`, T2).
-
-* `cover_finalPieces`: the positive set and the rounded circle region cover `W`;
-* `mem_positiveSet_of_nonneg`, `roundedLevel_subset_positiveSet`: every point with `ρ ≥ 0`, in
-  particular the new zero level `Z_R`, is in the positive set;
-* `range_posPiece_subset_roundedComplement`: the positive pieces lie on `ρ ≥ 0`;
-* `posPiece_inter_subset_vertexSeamSet`: two different positive pieces meet only along the
-  vertex–vertex seam tori (`vertexSeamSet`), which avoid `Z_R` (`disjoint_vertexSeamSet_roundedLevel`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- The positive final pieces: cycle unions, non-ball vertices, edge circles. -/
 abbrev PosIdx (P : D.CyclePartition) : Type :=
   Fin P.cnt ⊕ {k : Fin D.vertexCount // ¬ (D.vertex k).IsBall} ⊕ Fin D.edgeCircleCount
 
-/-- The positive final piece of an index. -/
 def posPiece (P : D.CyclePartition) : D.PosIdx P → PieceEmbedding W
   | .inl j => P.roundedUnion j
   | .inr (.inl k) => (D.vertex k.1).piece
   | .inr (.inr e) => (D.edgeCircle e).piece
 
-/-- The union of the positive final pieces. -/
 def positiveSet (P : D.CyclePartition) : Set W.Carrier :=
   (⋃ j, range (P.roundedUnion j).map) ∪
     (⋃ (k : Fin D.vertexCount) (_ : ¬ (D.vertex k).IsBall), (D.vertex k).image) ∪
     ⋃ e, range (D.edgeCircle e).piece.map
 
-/-- The vertex–vertex seam tori. -/
 def vertexSeamSet : Set W.Carrier :=
   ⋃ (c : Fin D.torusSeamCount) (_ : D.IsVertexSeam c), D.seamTorus c
 
@@ -79,7 +60,6 @@ theorem isClosed_positiveSet (P : D.CyclePartition) : IsClosed (D.positiveSet P)
   rw [← D.iUnion_range_posPiece P]
   exact isClosed_iUnion_of_finite fun a => (D.posPiece P a).isClosed_range
 
-/-- **The positive pieces lie on the closed side `ρ ≥ 0`.** -/
 theorem range_posPiece_subset_roundedComplement (P : D.CyclePartition) (a : D.PosIdx P) :
     range (D.posPiece P a).map ⊆ D.roundedComplement := by
   intro x hx
@@ -100,7 +80,6 @@ theorem positiveSet_subset_roundedComplement (P : D.CyclePartition) :
   rw [← D.iUnion_range_posPiece P]
   exact iUnion_subset fun a => D.range_posPiece_subset_roundedComplement P a
 
-/-- **T4a §3: the final pieces cover `W`.** -/
 theorem cover_finalPieces (P : D.CyclePartition) : D.positiveSet P ∪ D.circ.rounded = univ := by
   refine eq_univ_of_forall fun x => ?_
   have hx : x ∈ (⋃ k, (D.vertex k).image) ∪ (⋃ h, range (D.handle h).map) ∪
@@ -151,7 +130,6 @@ theorem cover_finalPieces (P : D.CyclePartition) : D.positiveSet P ∪ D.circ.ro
       rw [P.range_roundedUnion]
       exact hU
 
-/-- A point with `ρ > 0` lies in the positive set. -/
 theorem mem_positiveSet_of_pos (P : D.CyclePartition) {x : W.Carrier}
     (hpos : 0 < D.circ.roundedFunction x) : x ∈ D.positiveSet P := by
   have hx : x ∈ D.positiveSet P ∪ D.circ.rounded := (D.cover_finalPieces P).symm ▸ mem_univ x
@@ -160,7 +138,6 @@ theorem mem_positiveSet_of_pos (P : D.CyclePartition) {x : W.Carrier}
   · rw [D.circ.rounded_eq_sublevel] at hx
     exact absurd hx.2 (not_le.mpr hpos)
 
-/-- **The new zero level lies in the positive set.** -/
 theorem roundedLevel_subset_positiveSet (P : D.CyclePartition) :
     D.circ.roundedLevel ⊆ D.positiveSet P := by
   intro x hx
@@ -169,7 +146,6 @@ theorem roundedLevel_subset_positiveSet (P : D.CyclePartition) :
   obtain ⟨z, hzN, -, hz⟩ := D.exists_pos_roundedFunction_of_mem_nhds hx.1 hx.2 hN
   exact ⟨z, hzN, D.mem_positiveSet_of_pos P hz⟩
 
-/-- **Every point with `ρ ≥ 0` lies in the positive set.** -/
 theorem mem_positiveSet_of_nonneg (P : D.CyclePartition) {x : W.Carrier}
     (hxd : x ∈ D.circ.domain) (hρ : 0 ≤ D.circ.roundedFunction x) : x ∈ D.positiveSet P := by
   rcases hρ.lt_or_eq with h | h
@@ -178,7 +154,6 @@ theorem mem_positiveSet_of_nonneg (P : D.CyclePartition) {x : W.Carrier}
     rw [D.circ.roundedLevel_eq]
     exact ⟨hxd, h.symm⟩
 
-/-- **Two different positive pieces meet only along vertex–vertex seam tori** (`μ = 0`). -/
 theorem posPiece_inter_subset_vertexSeamSet (hsph : D.sphereSeamCount = 0)
     (hbad : D.badVertexCount = 0) (P : D.CyclePartition) {a a' : D.PosIdx P} (haa' : a ≠ a') :
     range (D.posPiece P a).map ∩ range (D.posPiece P a').map ⊆ D.vertexSeamSet := by
@@ -212,4 +187,4 @@ theorem posPiece_inter_subset_vertexSeamSet (hsph : D.sphereSeamCount = 0)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

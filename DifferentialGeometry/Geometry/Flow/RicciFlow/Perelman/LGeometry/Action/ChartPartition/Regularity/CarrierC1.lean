@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Function Set
 open scoped ContDiff Manifold Topology
@@ -259,6 +259,6 @@ theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_of_spati
           exact lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_of_spatial_derivatives_aux (I := I) S hS T a b t ht0 htlast p gamma
             hgamma u hpos hsrc hrep U hU htime hreg hGramFd hScalFd hmin
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

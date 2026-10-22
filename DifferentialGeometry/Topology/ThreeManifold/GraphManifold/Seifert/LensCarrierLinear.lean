@@ -2,23 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierCut
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
 
-/-!
-# Actual linear genus-one carriers and lens spaces
-
-The two genuine solid-piece maps are straightened near their boundary tori. The resulting full
-cut-carrier comparison descends through the actual quotient to a lens-space diffeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Lens
 
@@ -203,18 +196,18 @@ theorem exists_diffeomorph_lens_of_linearTwoSolidTori
         exact ⟨j, Subsingleton.elim _ _⟩)
   let A := Function.const (Fin T.pairing.count) (Diffeomorph.refl torusModel Torus ∞)
   have hl : ∀ k t s (hs0 : 0 ≤ s), s < δ →
-      H (T.pairing.leftCollar k (t, halfPoint s hs0)) =
-        D.pairing.leftCollar (e k) (A k t, halfPoint s hs0) := by
+      H (T.pairing.leftCollar k (t, halfSpacePoint s hs0)) =
+        D.pairing.leftCollar (e k) (A k t, halfSpacePoint s hs0) := by
     intro k t s hs0 hlt
     have hk := T.all_seams_eq_of_solidSides j (P _) (P _) k
     subst k
     have hlt' : s < δL ∧ s < δR ∧ s < δL' ∧ s < δR' ∧ s < 1 := by
       simpa only [δ, lt_min_iff] using hlt
-    have hp : (t, halfPoint s hs0) ∈ halfCollarSource := hlt'.2.2.2.2
+    have hp : (t, halfSpacePoint s hs0) ∈ halfCollarSource := hlt'.2.2.2.2
     have hport : (P (T.leftPiece j)).port 0 = ⟨.inl j, rfl⟩ :=
       (P (T.leftPiece j)).subsingleton_ownedSide.elim _ _
     have hval : (T.pieceCollar (T.leftPiece j) ((P (T.leftPiece j)).port 0)
-        (t, halfPoint s hs0)).val = T.pairing.leftCollar j (t, halfPoint s hs0) := by
+        (t, halfSpacePoint s hs0)).val = T.pairing.leftCollar j (t, halfSpacePoint s hs0) := by
       rw [T.pieceCollar_apply _ _ hp, hport]
       rfl
     rw [← hval, hHL, hΘL _ hp hlt'.1]
@@ -222,19 +215,19 @@ theorem exists_diffeomorph_lens_of_linearTwoSolidTori
     rw [Diffeomorph.symm_apply_apply, ← hΘL' _ hp hlt'.2.2.1]
     exact D.pieceCollar_apply l (lensCarrierLeftPort p q hpq 0) hp
   have hr : ∀ k t s (hs0 : 0 ≤ s), s < δ →
-      H (T.pairing.rightCollar k (T.pairing.matching k t, halfPoint s hs0)) =
-        D.pairing.rightCollar (e k) (D.pairing.matching (e k) (A k t), halfPoint s hs0) := by
+      H (T.pairing.rightCollar k (T.pairing.matching k t, halfSpacePoint s hs0)) =
+        D.pairing.rightCollar (e k) (D.pairing.matching (e k) (A k t), halfSpacePoint s hs0) := by
     intro k t s hs0 hlt
     have hk := T.all_seams_eq_of_solidSides j (P _) (P _) k
     subst k
     have hlt' : s < δL ∧ s < δR ∧ s < δL' ∧ s < δR' ∧ s < 1 := by
       simpa only [δ, lt_min_iff] using hlt
-    have hp : (T.pairing.matching j t, halfPoint s hs0) ∈ halfCollarSource := hlt'.2.2.2.2
+    have hp : (T.pairing.matching j t, halfSpacePoint s hs0) ∈ halfCollarSource := hlt'.2.2.2.2
     have hport : (P (T.rightPiece j)).port 0 = ⟨.inr (.inl j), rfl⟩ :=
       (P (T.rightPiece j)).subsingleton_ownedSide.elim _ _
     have hval : (T.pieceCollar (T.rightPiece j) ((P (T.rightPiece j)).port 0)
-        (T.pairing.matching j t, halfPoint s hs0)).val =
-        T.pairing.rightCollar j (T.pairing.matching j t, halfPoint s hs0) := by
+        (T.pairing.matching j t, halfSpacePoint s hs0)).val =
+        T.pairing.rightCollar j (T.pairing.matching j t, halfSpacePoint s hs0) := by
       rw [T.pieceCollar_apply _ _ hp, hport]
       rfl
     rw [← hval, hHR, hΘR _ hp hlt'.2.1]
@@ -242,7 +235,7 @@ theorem exists_diffeomorph_lens_of_linearTwoSolidTori
     rw [Diffeomorph.symm_apply_apply, ← hΘR' _ hp hlt'.2.2.2.1]
     have hd := D.pieceCollar_apply r (lensCarrierRightPort p q hpq 0) hp
     rw [hd]
-    change D.pairing.rightCollar (e j) (T.pairing.matching j t, halfPoint s hs0) = _
+    change D.pairing.rightCollar (e j) (T.pairing.matching j t, halfSpacePoint s hs0) = _
     rw [hm]
     rfl
   exact ⟨T.fillingComparisonDiffeomorph_of_collarGerms D H e A δ hδ hδ1 hl hr⟩
@@ -265,4 +258,4 @@ theorem exists_orientedDiffeomorph_lens_of_linearTwoSolidTori
   · exact Or.inl ⟨⟨f, h⟩⟩
   · exact Or.inr ⟨⟨f, h⟩⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

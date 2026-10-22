@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.JetDifference
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.Tower
 import DifferentialGeometry.Tensor.Mixed.Field
 
@@ -10,7 +9,6 @@ open DifferentialGeometry.TensorMetric
 set_option autoImplicit false
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -26,7 +24,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -38,7 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 def smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
     SmoothCcTensor g 0 s where
@@ -46,7 +42,6 @@ def smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s : ℕ)
     MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
       (E := (TangentSpace I : M → Type _)) ∞ A
   hasCompactSupport := HasCompactSupport.of_compactSpace _
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem smoothCompactTensorOfField_unit (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -118,10 +113,8 @@ theorem iterCovGrad_smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) 
   rw [hR]
   exact hL
 
-
 def riemannCurvatureSection (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 4 :=
   smoothCompactTensorOfField (I := I) g 4 (metricRm04 (I := I) (M := M) g)
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 @[simp] theorem riemannCurvatureSection_unit (g : SmoothRiemannianMetric I M) :
@@ -182,7 +175,6 @@ theorem exists_riemannCurvatureSection_jet_bounds (g : SmoothRiemannianMetric I 
       · have hmono : K ^ 2 ≤ max K K' ^ 2 := by nlinarith [le_max_left K K']
         exact le_trans (hK j (Nat.lt_succ_iff.mp hlt) x) hmono
 
-
 omit [SigmaCompactSpace M] in
 theorem exists_uniform_riemannCurvatureSection_bound
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -206,5 +198,4 @@ theorem exists_uniform_riemannCurvatureSection_bound
   exact hC x
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

@@ -36,7 +36,6 @@ private lemma two_abs_mul_le_eps_sq_add_cross2 (a b ε : ℝ) (hε : 0 < ε) :
     _ ≤ u^2 + v^2 := two_mul_le_add_sq u v
     _ = ε * a^2 + (1/ε) * b^2 := by rw [hu_sq, hv_sq]
 
-
 private theorem cross_2_pointwise_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (g : Fin d → E → ℝ)
@@ -421,7 +420,6 @@ private lemma integrable_eta_sq_diffQuot_g_sq_cross2
   rw [h_eq]
   exact hint
 
-
 omit [NeZero d] in
 private lemma cross2_abs_sum_integral_bound
     {α : Type*} [MeasurableSpace α] (μ : Measure α)
@@ -455,7 +453,6 @@ private lemma cross2_abs_sum_integral_bound
         integral_finsetSum _ (fun i _ => hQ i)]
       simp_rw [hsplit, Finset.sum_add_distrib]
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
-
 
 theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -590,7 +587,6 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
   rw [← mul_assoc, hna, hPsum] at hraw
   rw [abs_neg]
   exact hraw.trans (add_le_add le_rfl htail)
-
 
 theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

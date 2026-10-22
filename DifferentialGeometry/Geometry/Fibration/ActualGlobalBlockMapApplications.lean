@@ -1,20 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 
-/-!
-# Consumers of CGP01
-
-* `cgp01_edge_cutoff_eq_one`: on the joint inner region `|η_j| < 8Δ`, `t < 8Δ` of the original
-  chart ball, the actual edge cutoff of `𝓔⁰` is one (CFS23's full marker).
-* `cgp01_edge_marker_block`: the `E'` block of `𝓔⁰` has marker `ρ z₀ ∈ [0, ρ]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,7 +26,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- On the joint inner region the actual edge cutoff is one. -/
 theorem cgp01_edge_cutoff_eq_one
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     {j : X} (hj : j ∈ L.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
@@ -44,7 +35,6 @@ theorem cgp01_edge_cutoff_eq_one
   rw [div_le_iff₀ hΔ]
   linarith
 
-/-- The `E'` block of `𝓔⁰` has marker `ρ z₀ ∈ [0, ρ]`. -/
 theorem cgp01_edge_marker_block
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (p : X) :

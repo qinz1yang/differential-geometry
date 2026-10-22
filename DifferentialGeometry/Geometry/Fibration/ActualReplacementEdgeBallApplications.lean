@@ -2,23 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualReplacementEdgeBall
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeHeightFactors
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer: FDC03's nonslim edge-ball coverage on `LocalChartPacketsC14`
-
-* `fdc03_nonslim_edge_ball_C14`: on the family of `LocalChartPacketsC14`, every nonslim point of
-  the LC16 one-stratum lies in an actual edge ball `B(j, 2Δρ(j))` with `|η_j| < 3.1Δ`, `t < 3.1Δ`
-  and full edge cutoff `ζ_j = 1` (FDC03, B:7327–7330, the part free of the final map), and the
-  edge cutoff sum `Σ_{I_e} ζ_i` is at least one there. Consumes `fdc03_nonslim_edge_ball_FDC1`
-  and `le_cgpEdgeSum_GAFS`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,9 +26,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **FDC03's nonslim edge-ball coverage** (`LocalChartPacketsC14`): a nonslim point `x` of the
-LC16 one-stratum lies in an actual edge ball `B(j, 2Δρ(j))` with `|η_j(x)| < 3.1Δ`,
-`t(x) < 3.1Δ`, `ζ_j(x) = 1`, and the edge cutoff sum at `x` is at least one. -/
 theorem fdc03_nonslim_edge_ball_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (hσc : σc ≤ 1 / 2) (hμ : μ ≤ 1 / 100) (hΛ : 0 ≤ Λ)

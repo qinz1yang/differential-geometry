@@ -1,28 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryMap
 
-/-!
-# The inner seam model and its inverse
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §1 and
-§3.1, with review 21 §4.1). For a filling at an inner hole of centre `c`, with slope `(p, q)`,
-`p = P > 0`, and Bézout column `(a, b)`, `p b - a q = 1`, X13's seam model is
-`seamFwd (v, w) = (c + |v|^P/2 · unit(v)^p w^(-a), unit(v)^(-q) w^b)` (`seamModel_eq_seamFwd`).
-Its inverse on the whole non-central region is
-`seamBwd (ζ, t) = ((2|ζ - c|)^(1/P) U^b t^a, U^q t^p)` with `U = unit(ζ - c)` (review 21's
-formula `v = r U^b t^a`, `w = U^q t^p`, from the inverse matrix `[[b, a], [q, p]]`). The two are
-mutually inverse smooth maps between `{v ≠ 0} × S¹` and `{ζ ≠ c} × S¹` (`seamPartial`, a
-`PartialDiffeomorph`). At a cone apex, `seamFwd (η e(aσ), e(Pσ)) = (c + η^P/2, e(σ) unit(η)^(-q))`
-(`seamFwd_apex`), with `e(σ) = exp(2πiσ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section CircleAlgebra
 
@@ -294,4 +279,4 @@ theorem seamFwd_apex (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (s : ℝ) :
 
 end Seam
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

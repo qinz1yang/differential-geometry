@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWGuardedCone3C11KX
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWShallowConsumerC11KS
 
-/-!
-# GUARDWIRE G3a：K-SW / T1 壳的 guarded 副本（O-CH11-GUARDWIRE，后缀 `_P6GW`）
-
-WSBASE G3 §2c 的 guarded 消费链（新文件副本，不改冻结结论）：
-* `RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded_P6GW`：KSW 非 CWP 分支，binder 换
-  `ShortSLTGuarded_C11KX`，U 侧梯度 / κ 加 guard；κ 的 extendHorizon 形逐个 `T` 在缩窗 `[T, v]`、区域
-  `U ∩ {guard(T, ·)}` 上由 `tested_noncollapse_eventPrefix_P6M` 给（guard 后缀封闭）。
-* `KSWGuarded_P6GW`（`KSW_C11KS` 逐字，`hU` (2)(3) 加 guard）+ `kswGuarded_of_shortSLTGuarded_P6GW` +
-  **`kswGuarded_P6GW`（无 binder，经 KSWEXIT `shortSLT_guarded_C11KX`）**。
-* `ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW`：T1 壳孪生，`hUl` (2)(3) 加 guard，结论逐字。
-跨 slab 导数（`hslab / hder`）仍是 KSW 自身的全局背景前提（不经 U 侧），guard 丢弃。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,20 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **非 CWP 分支 guarded（`_P6GW`，PROVED ⇐ binder `ShortSLTGuarded_C11KX θ`）**：KSW
-`slice_scalar_bound_of_not_capWindowPoint_short_C11KS` 的孪生；U 侧梯度 / κ 只在 guard 点
-`GuardKX_C11KX (R(v, ·)) q Ctime v v′ x` 上要求。κ 的 extendHorizon 形逐个 `T` 由
-`tested_noncollapse_eventPrefix_P6M` 在缩窗 `[T, v]`、区域 `U ∩ {guard(T, ·)}` 上给（guard 后缀封闭
-`GuardKX_C11KX.mono`），其余证明体逐字。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded_P6GW
     {θ : ℝ} (hS : ShortSLTGuarded_C11KX.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -124,8 +106,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded_P6G
     (K.prefixAt_time_last _)
   exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-/-- **guarded K-SW 合同（`_P6GW`）**：`KSW_C11KS` 逐字，只把 `hU` 第 (2)(3) 项（梯度 / κ）的求值点加 KSWEXIT guard
-`GuardKX_C11KX (R(v, ·)) (Cg·R_n) Ctime v v′ x`（WSBASE G3 §2c）。结论逐字。 -/
 def KSWGuarded_P6GW (θ₀ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
@@ -217,7 +197,6 @@ def KSWGuarded_P6GW (θ₀ : ℝ) : Prop :=
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-/-- **guarded K-SW ⇐ guarded ShortSLT（`_P6GW`，PROVED ⇐ binder）**：`ksw_of_shortSLT_C11KS` 证明体逐字。 -/
 theorem kswGuarded_of_shortSLTGuarded_P6GW {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     (hS : ShortSLTGuarded_C11KX.{u} θ₀) : KSWGuarded_P6GW.{u} θ₀ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
@@ -274,15 +253,9 @@ theorem kswGuarded_of_shortSLTGuarded_P6GW {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (h
         (mul_le_mul_of_nonneg_right hθ₀2
           (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 
-/-- **guarded K-SW 无 binder（`_P6GW`，PROVED）**：`ShortSLTGuarded_C11KX θ₀` 由 KSWEXIT
-`shortSLT_guarded_C11KX` 付。 -/
 theorem kswGuarded_P6GW {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : KSWGuarded_P6GW.{u} θ₀ :=
   kswGuarded_of_shortSLTGuarded_P6GW hθ₀ hθ₀2 (shortSLT_guarded_C11KX hθ₀)
 
-/-- **T1 壳 guarded（`_P6GW`，PROVISIONAL：binder = `hK : KSWGuarded_P6GW θ₀`（无 binder
-可付：`kswGuarded_P6GW`）
-+ 原壳其余前提）**：`hsliceR_lateHI_core_short_C11KS` 的孪生，U 侧 `hUl` 的梯度 / κ 两项只在 guard 点要求。
-结论逐字（冻结接口 `ShallowSliceRC_C11SH` / GAPTOP6 / hgapJ 不动）；证明体逐字。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
     {θ₀ : ℝ} (hK : KSWGuarded_P6GW.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -565,11 +538,4 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-/-- consumer（G3a，`_P6GW`）：guarded K-SW 无 binder，直接喂 guarded T1 壳的 `hK`。 -/
-example {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : KSWGuarded_P6GW.{u} θ₀ :=
-  kswGuarded_P6GW hθ₀ hθ₀2
-
-/-- consumer（G3a，`_P6GW`）：T1 壳 guarded 版。 -/
-example := @ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

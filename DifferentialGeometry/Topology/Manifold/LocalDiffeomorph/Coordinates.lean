@@ -187,7 +187,6 @@ theorem of_comp_left {f : M → N} {e : N → P} {x : M}
   filter_upwards [hf.tendsto.eventually he.localInverse_eventuallyEq_left] with z hz
   exact hz.symm
 
-
 theorem of_coordinate_map
     {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]

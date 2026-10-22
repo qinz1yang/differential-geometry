@@ -1,29 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedPieces
 
-/-!
-# Assembly of the capped sides of the split sphere
-
-Lane N2c, tier 2 (assembly). Let `j` be a split seam on side `b` of an elementary presentation
-`E` of a closed `Q`, with solid torus `V`, host `H`, and let `K` be a spherical capping of `Q`
-along a tube system avoiding the pieces other than `V` and `H`. Given the two capped solid tori of
-`SideData` (`Seifert/MoveSplitCappedSide.lean`), `cappedSystem` is a piece system of the capped
-manifold: the old pieces other than `V` and `H`, over their planar bases shrunk by `δ₂` and read
-through `coreMap K`, and the two solid tori; the seams are the old seams other than `j`, read
-through `coreMap K` at height `δ₂ s` and through the holonomy of a solid torus on the sides that
-were ports of `H` (`CappedConditions` collects the hypotheses: the old pieces and the shrunk seams
-lie in the interior of the core, the tube system has one tube). The sides of `H` other than `j`
-become the ports of the two solid tori (`cappedSide`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 universe u
 
@@ -80,9 +65,9 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 theorem pieceMap_shrink_collar {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (k : Fin E.toTorus.components.count) (l : Fin (E.kind k)) (u v : Circle) (s : ℝ)
     (hs : 0 ≤ s) :
-    E.pieceMap k (((E.piece k).base.shrink hδ hδ1).collar l (u, halfPoint s hs), v) =
-      E.pieceMap k ((E.piece k).base.collar l (u, halfPoint (δ * s) (mul_nonneg hδ.le hs)), v) := by
-  change E.pieceMap k (shrinkHalfCollar hδ ((E.piece k).base.collar l) (u, halfPoint s hs), v) = _
+    E.pieceMap k (((E.piece k).base.shrink hδ hδ1).collar l (u, halfSpacePoint s hs), v) =
+      E.pieceMap k ((E.piece k).base.collar l (u, halfSpacePoint (δ * s) (mul_nonneg hδ.le hs)), v) := by
+  change E.pieceMap k (shrinkHalfCollar hδ ((E.piece k).base.collar l) (u, halfSpacePoint s hs), v) = _
   rw [shrinkHalfCollar_apply, halfSpaceScale_halfPoint]
 
 end Collars
@@ -93,15 +78,15 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation
 theorem cutMap_sideCollar_hostPort (l : Fin 3) (τ : Torus) {r : ℝ} (hr : 0 ≤ r)
     (hrδ : r < (E.splitData h).δ) (hr1 : r < 1) :
     E.toTorus.cutMap (E.toTorus.sideCollar (E.standardPort (E.hostPiece j b) h.2.1 l).val
-      (τ, halfPoint r hr)) =
+      (τ, halfSpacePoint r hr)) =
       E.hostMap h (planarCollarFormula 3 l ((τ.1 : ℂ), r), τ.2) := by
-  have hp : (τ, halfPoint r hr) ∈ halfCollarSource := hr1
+  have hp : (τ, halfSpacePoint r hr) ∈ halfCollarSource := hr1
   have e1 := TorusPresentation.pieceCollar_apply E.toTorus (E.hostPiece j b)
     (E.standardPort (E.hostPiece j b) h.2.1 l) hp
-  have e2 := (E.splitData h).hH l (τ, halfPoint r hr) hp hrδ
+  have e2 := (E.splitData h).hH l (τ, halfSpacePoint r hr) hp hrδ
   rw [← e1, e2]
   change E.toTorus.cutMap ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l
-    (τ.1, halfPoint r hr), τ.2) : E.toTorus.cutCarrier.Carrier) = _
+    (τ.1, halfSpacePoint r hr), τ.2) : E.toTorus.cutCarrier.Carrier) = _
   rw [pantsCollar_eq _ hr hr1]
   rfl
 
@@ -254,9 +239,9 @@ def cappedCollarPoint (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a 
 
 theorem cappedCollarPoint_side (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂)
     (c : E.CappedSeam j) (β : Bool) (τ : Torus) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
-    cappedCollarPoint D hC τ.1 (halfPoint r hr) τ.2 (cappedSide D c β) =
+    cappedCollarPoint D hC τ.1 (halfSpacePoint r hr) τ.2 (cappedSide D c β) =
       SplitTube.coreMap K (E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide c.1 β)
-        (sideTwist D c β τ, halfPoint (δ₂ * r) (mul_nonneg hC.pos.le hr)))) := by
+        (sideTwist D c β τ, halfSpacePoint (δ₂ * r) (mul_nonneg hC.pos.le hr)))) := by
   have hδr : δ₂ * r < (E.splitData h).δ := by
     have := hC.lt_split
     have := hC.pos
@@ -268,7 +253,7 @@ theorem cappedCollarPoint_side (D : E.SideData h K a δ₂) (hC : E.CappedCondit
   by_cases hH : E.seamPiece c.1 β = E.hostPiece j b
   · rw [cappedSide_of_host D c hH, sideTwist_of_host D c hH]
     change D.solid (D.solidOf (hostPortOf (h := h) hH))
-      ((discPlanarBase.{u} 1).collar 0 (τ.1, halfPoint r hr), τ.2) = _
+      ((discPlanarBase.{u} 1).collar 0 (τ.1, halfSpacePoint r hr), τ.2) = _
     rw [D.collar _ τ r hr hr1,
       D.port_solidOf (l := hostPortOf (h := h) hH) (E.hostSide_ne_of_ne h c.2 β hH),
       ← E.cutMap_sideCollar_hostPort h _ _ (mul_nonneg hC.pos.le hr) hδr hδr1,
@@ -277,23 +262,23 @@ theorem cappedCollarPoint_side (D : E.SideData h K a δ₂) (hC : E.CappedCondit
     change SplitTube.coreMap K (E.pieceMap (E.seamPiece c.1 β)
       (((E.piece (E.seamPiece c.1 β)).base.shrink hC.pos hC.le_one).collar
         ((E.piece (E.seamPiece c.1 β)).port.symm ⟨E.seamSide c.1 β, E.sidePiece_seamSide c.1 β⟩)
-        (τ.1, halfPoint r hr), τ.2)) = _
+        (τ.1, halfSpacePoint r hr), τ.2)) = _
     rw [E.pieceMap_shrink_collar hC.pos hC.le_one]
     congr 1
     cases β
-    · exact E.pieceMap_collar (E.seamSide c.1 false) (p := (τ, halfPoint (δ₂ * r) _)) hδr1
-    · exact E.pieceMap_collar (E.seamSide c.1 true) (p := (τ, halfPoint (δ₂ * r) _)) hδr1
+    · exact E.pieceMap_collar (E.seamSide c.1 false) (p := (τ, halfSpacePoint (δ₂ * r) _)) hδr1
+    · exact E.pieceMap_collar (E.seamSide c.1 true) (p := (τ, halfSpacePoint (δ₂ * r) _)) hδr1
 
 theorem seam_eq_sideCollar_true (c : Fin E.toTorus.pairing.count) (τ : Torus) {s : ℝ}
     (hs : 0 ≤ s) (hs1 : s < 1) :
     E.toTorus.seam c (τ, -s) =
-      E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide c true) (τ, halfPoint s hs)) :=
+      E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide c true) (τ, halfSpacePoint s hs)) :=
   (E.cutMap_sideCollar_eq_seam c true τ s hs hs1).symm
 
 theorem seam_eq_sideCollar_false (c : Fin E.toTorus.pairing.count) (τ : Torus) {s : ℝ}
     (hs : 0 ≤ s) (hs1 : s < 1) :
     E.toTorus.seam c (τ, s) = E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide c false)
-      (E.toTorus.pairing.matching c τ, halfPoint s hs)) := by
+      (E.toTorus.pairing.matching c τ, halfSpacePoint s hs)) := by
   rw [E.cutMap_sideCollar_eq_seam c false _ s hs hs1]
   simp [leftOfSide, sideHeight]
 
@@ -364,7 +349,7 @@ def cappedMatching (D : E.SideData h K a δ₂) (c : E.CappedSeam j) :
 
 theorem cappedSeam_neg (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂)
     (c : E.CappedSeam j) (τ : Torus) (s : ℝ) (hs : s ≤ 0) (h1 : -1 < s) :
-    cappedSeam D hC c (τ, s) = cappedCollarPoint D hC τ.1 (halfPoint (-s) (neg_nonneg.2 hs)) τ.2
+    cappedSeam D hC c (τ, s) = cappedCollarPoint D hC τ.1 (halfSpacePoint (-s) (neg_nonneg.2 hs)) τ.2
       (cappedSide D c true) := by
   rw [cappedCollarPoint_side D hC c true τ _ (by linarith), cappedSeam_apply]
   change SplitTube.coreMap K (E.toTorus.seam c.1 (sideTwist D c true τ, δ₂ * s)) = _
@@ -375,7 +360,7 @@ theorem cappedSeam_neg (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a
 
 theorem cappedSeam_pos (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂)
     (c : E.CappedSeam j) (τ : Torus) (s : ℝ) (hs : 0 ≤ s) (h1 : s < 1) :
-    cappedSeam D hC c (τ, s) = cappedCollarPoint D hC (cappedMatching D c τ).1 (halfPoint s hs)
+    cappedSeam D hC c (τ, s) = cappedCollarPoint D hC (cappedMatching D c τ).1 (halfSpacePoint s hs)
       (cappedMatching D c τ).2 (cappedSide D c false) := by
   rw [cappedCollarPoint_side D hC c false _ hs h1, cappedSeam_apply]
   change SplitTube.coreMap K (E.toTorus.seam c.1 (sideTwist D c true τ, δ₂ * s)) = _
@@ -386,7 +371,7 @@ theorem cappedSeam_pos (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a
   simp [cappedMatching]
 
 theorem halfPoint_congr {s s' : ℝ} (hs : 0 ≤ s) (hs' : 0 ≤ s') (e : s = s') :
-    halfPoint s hs = halfPoint s' hs' := by
+    halfSpacePoint s hs = halfSpacePoint s' hs' := by
   subst e
   rfl
 
@@ -441,7 +426,7 @@ theorem exists_cappedSeam_of_solid_boundary (D : E.SideData h K a δ₂)
       cappedSeam D hC c (τ, 0) := by
   have hδ := hC.pos
   have hlt : δ₂ * 0 < (E.splitData h).δ := by rw [mul_zero]; exact (E.splitData h).hδ
-  rw [show halfZero = halfPoint 0 le_rfl from rfl, D.collar t p 0 le_rfl one_pos,
+  rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, D.collar t p 0 le_rfl one_pos,
     ← E.cutMap_sideCollar_hostPort h _ _ (by rw [mul_zero]) hlt (by rw [mul_zero]; exact one_pos)]
   obtain ⟨c, β, hcβ⟩ := E.exists_seamSide_eq (E.standardPort (E.hostPiece j b) h.2.1 (D.port t)).val
   have hc : c ≠ j := by
@@ -768,4 +753,4 @@ end Transition
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

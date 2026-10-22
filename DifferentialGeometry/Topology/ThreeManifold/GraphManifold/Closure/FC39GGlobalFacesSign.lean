@@ -2,26 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTr
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.Instances.Real
 
-/-!
-# FC39 GROUP G, global face functions (F4 core): positive combinations of defining functions
-
-Lane FC39-G-GFF(b), external draft 58 §二 F4, disposition D58-3. Generic first-order facts on a
-boundaryless surface `M` (model `𝓡 2`) used to glue local defining functions of one face by
-NON-NEGATIVE weights (finitely many smooth bumps; no partition of unity, no division):
-
-* `not_pos_of_sublevel_GGFF`, `dirDeriv_neg_of_sublevel_GGFF` — **comparison**: two functions
-  vanishing at `z` whose sublevel sets `{· ≤ 0}` both equal a set `K` near `z`, the second one
-  regular at `z`: every direction of descent of the first is a direction of descent of the second
-  (chart lines of `FC39GTraceSign.lean`);
-* `hasMFDerivAt_mul_of_tsupport_GGFF`, `hasMFDerivAt_sum_mul_GGFF` — the derivative of
-  `∑ β_j ψ_j` at a common zero of the `ψ_j` (on their domains) is `∑ β_j(z) dψ_j(z)`;
-* `mfderiv_sum_mul_sub_ne_zero_GGFF` — **regularity of the glued function** at a common zero: all
-  active `ψ_j` regular with the sublevel `K` near `z`, one active weight positive, the remainder
-  `G` vanishing near `z`;
-* `sum_mul_sub_nonpos_GGFF`, `sum_mul_sub_neg_GGFF`, `sum_mul_sub_eq_zero_GGFF`,
-  `sum_mul_pos_GGFF` — the signs of the glued function on and off `K`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,17 +9,14 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
-
-/-! ## Signs of the glued function -/
 
 section Signs
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- On `K`, the glued function is non-positive (every `ψ_j ≤ 0` on `K ∩ U j`, `G ≥ 0`). -/
 theorem sum_mul_sub_nonpos_GGFF {J : Type*} [Fintype J] {K : Set X} (β ψ : J → X → ℝ)
     (U : J → Set X) (hβU : ∀ j, tsupport (β j) ⊆ U j) (hβnn : ∀ j u, 0 ≤ β j u)
     (hψK : ∀ j, ∀ c ∈ U j, c ∈ K → ψ j c ≤ 0) {G : X → ℝ} (hGnn : ∀ u, 0 ≤ G u) {c : X}
@@ -52,8 +29,6 @@ theorem sum_mul_sub_nonpos_GGFF {J : Type*} [Fintype J] {K : Set X} (β ψ : J �
         (hψK j c (hβU j (subset_tsupport _ hj)) hc)
   linarith [hGnn c]
 
-/-- On `K`, the glued function is negative where one weight is positive and its `ψ_j` is negative,
-or where `G` is positive. -/
 theorem sum_mul_sub_neg_GGFF {J : Type*} [Fintype J] {K : Set X} (β ψ : J → X → ℝ)
     (U : J → Set X) (hβU : ∀ j, tsupport (β j) ⊆ U j) (hβnn : ∀ j u, 0 ≤ β j u)
     (hψK : ∀ j, ∀ c ∈ U j, c ∈ K → ψ j c ≤ 0) {G : X → ℝ} (hGnn : ∀ u, 0 ≤ G u) {c : X}
@@ -77,7 +52,6 @@ theorem sum_mul_sub_neg_GGFF {J : Type*} [Fintype J] {K : Set X} (β ψ : J → 
   · have : ∑ j, β j c * ψ j c ≤ 0 := Finset.sum_nonpos fun j _ => hle j
     linarith
 
-/-- The glued function vanishes where every `ψ_j` vanishes (on its domain) and `G` vanishes. -/
 theorem sum_mul_sub_eq_zero_GGFF {J : Type*} [Fintype J] (β ψ : J → X → ℝ) (U : J → Set X)
     (hβU : ∀ j, tsupport (β j) ⊆ U j) {G : X → ℝ} {c : X} (hψ0 : ∀ j, c ∈ U j → ψ j c = 0)
     (hG0 : G c = 0) : ∑ j, β j c * ψ j c - G c = 0 := by
@@ -88,8 +62,6 @@ theorem sum_mul_sub_eq_zero_GGFF {J : Type*} [Fintype J] (β ψ : J → X → �
   · rw [hψ0 j (hβU j (subset_tsupport _ hj)), mul_zero]
 
 omit [TopologicalSpace X] in
-/-- The glued function is positive off `K` where every active `ψ_j` is positive and one weight is
-positive (`G` vanishing there). -/
 theorem sum_mul_pos_GGFF {J : Type*} [Fintype J] (β ψ : J → X → ℝ) (hβnn : ∀ j u, 0 ≤ β j u)
     {c : X} (hpos : ∀ j, 0 < β j c → 0 < ψ j c) {j₀ : J} (hj₀ : 0 < β j₀ c) :
     0 < ∑ j, β j c * ψ j c := by
@@ -105,10 +77,6 @@ theorem sum_mul_pos_GGFF {J : Type*} [Fintype J] (β ψ : J → X → ℝ) (hβn
 
 end Signs
 
-/-! ## Comparison of two defining functions of one sublevel set -/
-
-/-- Along a chart line on which `f` (vanishing at `z`) has positive derivative, `f` is eventually
-positive to the right. -/
 theorem eventually_pos_chartLine_GGFF {z : M} (v : EuclideanSpace ℝ (Fin 2)) {f : M → ℝ}
     (hf : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) f z) (hf0 : f z = 0)
     (hv : 0 < dirDeriv_GTR (𝓡 2) f z v) :
@@ -124,8 +92,6 @@ theorem eventually_pos_chartLine_GGFF {z : M} (v : EuclideanSpace ℝ (Fin 2)) {
   simp only [Pi.neg_apply, hf0, neg_zero, neg_lt_zero] at ht
   exact ht
 
-/-- **Comparison (weak form).** If `φ`, `ψ` vanish at `z` and both cut out `K` as `{· ≤ 0}` near
-`z`, a direction of descent of `φ` is not a direction of ascent of `ψ`. -/
 theorem not_pos_of_sublevel_GGFF {K : Set M} {z : M} {φ ψ : M → ℝ}
     (hφd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) φ z) (hψd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) ψ z)
     (hφ0 : φ z = 0) (hψ0 : ψ z = 0) (hφK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ φ u ≤ 0)
@@ -144,8 +110,6 @@ theorem not_pos_of_sublevel_GGFF {K : Set M} {z : M} {φ ψ : M → ℝ}
   have := ht4.1 hK
   linarith
 
-/-- **Comparison (strict form).** If moreover `ψ` is regular at `z`, every direction of descent of
-`φ` is a direction of descent of `ψ`. -/
 theorem dirDeriv_neg_of_sublevel_GGFF {K : Set M} {z : M} {φ ψ : M → ℝ}
     (hφd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) φ z) (hψd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) ψ z)
     (hφ0 : φ z = 0) (hψ0 : ψ z = 0) (hψr : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) ψ z ≠ 0)
@@ -169,10 +133,6 @@ theorem dirDeriv_neg_of_sublevel_GGFF {K : Set M} {z : M} {φ ψ : M → ℝ}
   have hs' : (0 : ℝ) < s := hspos
   nlinarith
 
-/-! ## The derivative of a glued function -/
-
-/-- The derivative of `β ψ` at a point where `ψ` vanishes (if the point is in the domain `U` of
-`ψ`, which contains the closed support of `β`). -/
 theorem hasMFDerivAt_mul_of_tsupport_GGFF {β ψ : M → ℝ} {U : Set M} (hU : IsOpen U)
     (hβU : tsupport β ⊆ U) (hβ : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ β)
     (hψ : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ ψ U) {z : M} (hz0 : z ∈ U → ψ z = 0) :
@@ -196,7 +156,6 @@ theorem hasMFDerivAt_mul_of_tsupport_GGFF {β ψ : M → ℝ} {U : Set M} (hU : 
     rw [image_eq_zero_of_notMem_tsupport hz, zero_smul]
     exact (hasMFDerivAt_const (0 : ℝ) z).congr_of_eventuallyEq hev
 
-/-- The derivative of `∑ β_j ψ_j` at a common zero of the `ψ_j` (on their domains). -/
 theorem hasMFDerivAt_sum_mul_GGFF {J : Type*} [Fintype J] (β ψ : J → M → ℝ) (U : J → Set M)
     (hU : ∀ j, IsOpen (U j)) (hβU : ∀ j, tsupport (β j) ⊆ U j)
     (hβ : ∀ j, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (β j))
@@ -212,9 +171,6 @@ theorem hasMFDerivAt_sum_mul_GGFF {J : Type*} [Fintype J] (β ψ : J → M → �
   rw [hfun]
   exact h
 
-/-- **Regularity of the glued function** at a common zero `z`: every active `ψ_j` (`z ∈ U j`) is
-regular at `z` and cuts out `K` as `{ψ_j ≤ 0}` near `z`; one weight is positive at `z`; the
-remainder `G` vanishes near `z`. -/
 theorem mfderiv_sum_mul_sub_ne_zero_GGFF {J : Type*} [Fintype J] {K : Set M}
     (β ψ : J → M → ℝ) (U : J → Set M) (hU : ∀ j, IsOpen (U j))
     (hβU : ∀ j, tsupport (β j) ⊆ U j) (hβ : ∀ j, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (β j))
@@ -261,4 +217,4 @@ theorem mfderiv_sum_mul_sub_ne_zero_GGFF {J : Type*} [Fintype J] {K : Set M}
     linarith
   linarith
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

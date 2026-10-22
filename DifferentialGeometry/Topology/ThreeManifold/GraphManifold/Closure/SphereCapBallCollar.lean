@@ -3,22 +3,18 @@ import DifferentialGeometry.Topology.Manifold.ClosedCellPunctured
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-/-!
-A genuine full normalized half collar of the real closed ball, with exact radial and zero maps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance sphereCapBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
@@ -68,4 +64,4 @@ theorem sphereCapBallCollar_zero (z : ClosureSphere.{u}) :
   change (1 + 0 : ℝ)⁻¹ • z.down.val = z.down.val
   simp
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

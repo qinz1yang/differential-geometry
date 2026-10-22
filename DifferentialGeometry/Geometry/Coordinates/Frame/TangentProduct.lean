@@ -156,7 +156,6 @@ theorem chartBasisVecFiber_prod_eq_sum (p z : M × N)
     rw [map_smul]
     rfl
 
-
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
 theorem trivializationAt_continuousLinearMapAt_prod_of_mem
     (p : M × N) {q : M × N}
@@ -183,7 +182,6 @@ theorem trivializationAt_continuousLinearMapAt_prod_of_mem
      (trivializationAt E' (TangentSpace J) p.2).continuousLinearMapAt ℝ q.2 v.2)
   rw [hsym] at hkey
   exact hkey
-
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
 theorem trivializationAt_continuousLinearMapAt_prod_pair (p : M × N) (v : E × E') :

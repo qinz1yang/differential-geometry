@@ -13,7 +13,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Fibration
 
-/-- A strict error budget for the actual fixed joint profiles on the SAME source set. -/
 theorem finite_joint_packet_strict_error {E V ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype ι]
@@ -38,7 +37,6 @@ theorem finite_joint_packet_strict_error {E V ι : Type*}
   have hb := (h x hx).trans_lt hbudget
   exact ⟨(le_max_left _ _).trans_lt hb, (le_max_right _ _).trans_lt hb⟩
 
-/-- All upper-bound nodes have actual positive predecessor-dependent choices. -/
 theorem exists_dependent_small_packet_parameters {ι κ : Type*} [Finite ι]
     {r : ι → ι → Prop} (hacyclic : ∀ i, ¬ Relation.TransGen r i i)
     (upper : ι → Finset κ) (bound : ∀ i, (∀ j, r j i → ℝ) → κ → ℝ)
@@ -54,7 +52,6 @@ noncomputable section
 open Set Metric
 open scoped ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Fibration
-/-- SAME actual graph supplies rank and the original-image closed-ball coverage. -/
 theorem finite_packet_cloud_and_rank {V E H : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

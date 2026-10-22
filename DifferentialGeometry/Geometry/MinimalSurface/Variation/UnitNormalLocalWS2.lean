@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.LinearAlgebra.CrossProduct
 
-/-!
-# S-W-STAB-2 G2b：浸入曲面沿一点邻域的光滑 transverse 场（局部叉积构造）
-
-`U : ℂ → M` 在开集 `s` 上光滑且 `mfderiv` 单射，`M` 是三维流形。取 `z₀ ∈ s`、`p = U z₀` 处的切丛平凡化
-`t`。`α(z) = t(dU_z 1)`、`β(z) = t(dU_z i)`（`E`-值光滑函数），基 `B₀` 下坐标的叉积 `α × β` 给出
-`w : ℂ → E`，`V z := t.symmL (w z)`。`V` 在 `s ∩ U⁻¹(t.baseSet)` 上光滑，且 `V z ∉ range dU_z`
-（`c·c = c·(xa + yb) = 0`）。然后用 `exists_contMDiff_unit_normal_of_transverse` 得到局部单位法向。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -34,8 +25,6 @@ theorem cross_not_mem_span_WS2 {a b : Fin 3 → ℝ} (hab : LinearIndependent �
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **局部 transverse 场.**  `U` 在开集 `s` 上光滑、`mfderiv` 单射，`dim E = 3`：对 `z₀ ∈ s`
-存在 `z₀` 的开邻域 `s₀ ⊆ s` 与沿 `U` 的光滑切向场 `V`，在 `s₀` 上光滑且不在 `range dU` 里。 -/
 theorem exists_local_transverse_WS2 (hdim : Module.finrank ℝ E = 3) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hinj : ∀ z ∈ s, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))
@@ -142,9 +131,6 @@ theorem exists_local_transverse_WS2 (hdim : Module.finrank ℝ E = 3) {U : ℂ �
         by simpa [Complex.real_smul] using congrArg Complex.im h3⟩
     exact cross_not_mem_span_WS2 hindep v.re v.im hcz
 
-/-- **局部光滑单位法向.**  `U` 在开集 `s` 上光滑、`mfderiv` 单射、`dim E = 3`：对 `z₀ ∈ s`
-存在 `z₀` 的开邻域 `s₀ ⊆ s` 与沿 `U` 的光滑单位法向场 `ν`（`ν` 对一切 `z : ℂ` 都有定义，
-只在 `s₀` 上有意义）。 -/
 theorem exists_local_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)

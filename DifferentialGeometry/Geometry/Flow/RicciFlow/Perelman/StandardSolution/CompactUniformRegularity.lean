@@ -6,10 +6,10 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
@@ -86,4 +86,4 @@ theorem exists_uniform_compact_flows_of_curvature_derivative_bounds
     simp only [hdim] at hh
     convert hh using 1
     all_goals rfl
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

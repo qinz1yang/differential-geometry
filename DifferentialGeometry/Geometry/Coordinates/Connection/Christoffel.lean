@@ -30,7 +30,6 @@ def christoffelSymbolInFrame
     (x : M) (i j k : Idx) : 𝕜 :=
   hframe.coeff k x ((cov (frame j) x) (frame i x))
 
-
 def christoffelAlongInFrame
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -68,7 +67,6 @@ theorem christoffelAlongInFrame_frame
       christoffelSymbolInFrame cov frame hframe x i j k := by
   rfl
 
-
 omit [CompleteSpace 𝕜] in
 theorem christoffelAlongInFrame_eq_sum_coeff
     [Fintype Idx]
@@ -95,7 +93,6 @@ theorem christoffelAlongInFrame_eq_sum_coeff
           hframe.coeff i x X *
             christoffelSymbolInFrame cov frame hframe x i j k := by
           simp [map_sum, map_smul, christoffelSymbolInFrame]
-
 
 omit [CompleteSpace 𝕜] in
 theorem covariantDerivative_eq_sum_christoffel
@@ -136,14 +133,12 @@ variable [FiniteDimensional 𝕜 E]
   [VectorBundle 𝕜 E (TangentSpace I : M -> Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I]
 
-
 def christoffelSymbolDifferenceInFrame
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (x : M) (i j k : Idx) : 𝕜 :=
   hframe.coeff k x (((CovariantDerivative.difference cov cov' x) (frame j x)) (frame i x))
-
 
 theorem christoffelSymbolDifference_expansion
     [Fintype Idx]

@@ -3,28 +3,12 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordin
 
 set_option autoImplicit false
 
-/-!
-# The Hopf fibration of the three-sphere
-
-Writing points of the standard three-sphere as pairs `(z₁, z₂)` of complex numbers
-(`sphereFirst`, `sphereSecond`), the Hopf map `hopfMap` sends `(z₁, z₂)` to the point of the
-unit sphere of `ℝ³` with plane coordinate `2 z₁ z̄₂` and height `‖z₁‖² - ‖z₂‖²`. It is smooth
-and surjective, and its fibres are the circle orbits `(w z₁, w z₂)` (`hopfMap_eq_iff`).
-
-Over the complement of the south pole (`hopfUpper`, where `z₁ ≠ 0`) and of the north pole
-(`hopfLower`, where `z₂ ≠ 0`) the Hopf map is trivialized by the phase of `z₁`, resp. `z₂`;
-the inverse diffeomorphisms are written explicitly (`hopfUpperPoint`, `hopfLowerPoint`). This
-gives the circle fibration `hopfCircleFibration` of the whole sphere over the universe-lifted
-two-sphere `sphereTwoSurfaceLift`, and hence the one-piece raw graph presentation
-`standardThreeSphereLiftHopfRawGraphPresentation` with no tori.
--/
-
 noncomputable section
 open Function Metric ComplexConjugate
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 private theorem fact_finrank_euclideanSpace_three :
@@ -168,7 +152,6 @@ theorem contMDiff_hopfMap : ContMDiff (𝓡 3) (𝓡 2) ∞ hopfMap.{u} :=
   contMDiff_of_sphereTwoPlane_sphereTwoHeight
     (by simpa only [sphereTwoPlane_hopfMap] using contMDiff_hopfPlane)
     (by simpa only [sphereTwoHeight_hopfMap] using contMDiff_cliffordHeight)
-
 
 def hopfUpperRadius (t : ℝ) : ℝ := √((1 + t) / 2)
 
@@ -319,7 +302,6 @@ theorem hopfMap_hopfLowerPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b �
       sphereSecond_sphereOfPair, norm_real_smul_circle_sq hr.le,
       norm_hopfLowerFirst_sq (norm_sphereTwoPlane_sq_add b) ht, hopfLowerRadius_sq ht.le]
     ring
-
 
 theorem hopfUpperPoint_hopfMap (p : SphereCarrier.{u}) (hp : sphereTwoHeight (hopfMap p) ≠ -1) :
     hopfUpperPoint (hopfMap p) hp (unitOf (sphereFirst p)) = p := by
@@ -625,4 +607,4 @@ def standardThreeSphereLiftHopfRawGraphPresentation :
     RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}) :=
   RawGraphPresentation.ofClosedCircleFibration _ hopfCircleFibration
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

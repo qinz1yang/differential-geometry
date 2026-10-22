@@ -33,7 +33,6 @@ theorem injective_convex_combination_of_eqOn_ker
       ← add_smul, sub_add_cancel, one_smul] using hv
   exact hA (hv'.trans (map_zero A).symm)
 
-
 theorem injective_convex_combination_of_eqOn_ker_id
     {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommGroup E] [Module 𝕜 E]

@@ -9,7 +9,6 @@ open scoped Topology ContDiff
 namespace DifferentialGeometry.Calculus
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def bumpPerturbation (f : E → E) (ρ : E → ℝ) (v : E) (x : E) : E := f x - ρ x • v
 
 theorem norm_bumpPerturbation_sub_le (f : E → E) {ρ : E → ℝ}

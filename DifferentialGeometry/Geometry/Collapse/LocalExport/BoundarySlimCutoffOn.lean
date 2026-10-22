@@ -1,28 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 
-/-!
-# The actual slim cutoffs of a regional slim family on a complete carrier (lane B-COUNT, M1)
-
-The closed slim cutoff `SlimCentre.cutoff` / `SlimFamily.cutoff` (`LocalChartFamilyApplications`)
-is defined on a compact carrier. Its twin on a regional slim centre `SlimCentreOn` (complete,
-σ-compact carrier, e.g. the completed interior `(W°, d_ĝ)` of a boundary family) is the packet's
-LC85 cutoff with the normalized-scale instances built from the carrier's OWN completeness (the same
-pattern as `SlimCentreOn.coord_BCG2`):
-
-* `SlimCentreOn.cutoff_BCNT`, `SlimFamilyOn.cutoff_BCNT` (zero off the centres);
-* `SlimCentreOn.tsupport_cutoff_subset_BCNT`, `SlimFamilyOn.tsupport_cutoff_subset_BCNT`: the closed
-  support lies in the physical ball `B̄(j, 0.91·10⁶Δρ(j))`;
-* `SlimCentreOn.contMDiff_cutoff_BCNT`, `SlimCentreOn.cutoff_mem_Icc_BCNT` (smooth, values in
-  `[0, 1]`), `SlimFamilyOn.contMDiff_cutoff_BCNT` (consumer: every family cutoff is smooth).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,8 +26,6 @@ namespace SlimCentreOn
 
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-/-- The LC85 cutoff of a regional slim centre, as a function on the carrier (the packet's cutoff;
-twin of `SlimCentre.cutoff` with the carrier's own completeness). -/
 def cutoff_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
   let P := S.packet
   letI := S.instZ
@@ -58,8 +40,6 @@ def cutoff_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → �
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   P.cutoff
 
-/-- The closed support of a regional slim cutoff lies in the physical ball
-`B̄(j, 0.91·10⁶Δρ(j))`. -/
 theorem tsupport_cutoff_subset_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
     tsupport S.cutoff_BCNT ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   intro x hx
@@ -80,7 +60,6 @@ theorem tsupport_cutoff_subset_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ �
   change @dist X mX.toDist x j ≤ 91 / 100 * (10 ^ 6 * Δ) * ρ j
   linarith
 
-/-- A regional slim cutoff is smooth. -/
 theorem contMDiff_cutoff_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.cutoff_BCNT := by
   let P := S.packet
@@ -95,7 +74,6 @@ theorem contMDiff_cutoff_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs 
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.contMDiff_cutoff
 
-/-- A regional slim cutoff takes values in `[0, 1]`. -/
 theorem cutoff_mem_Icc_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (x : X) :
     S.cutoff_BCNT x ∈ Icc (0 : ℝ) 1 := by
   let P := S.packet
@@ -117,7 +95,6 @@ namespace SlimFamilyOn
 variable {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {U₁ U₂ : Set X}
 
 open Classical in
-/-- The actual slim cutoff at `j` of a regional slim family (zero off the centres). -/
 def cutoff_BCNT (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) : X → ℝ :=
   if hj : j ∈ S.centres then (S.centre j hj).cutoff_BCNT else 0
 
@@ -126,7 +103,6 @@ theorem cutoff_BCNT_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁
   unfold cutoff_BCNT
   rw [dite_eq_left hj]
 
-/-- The closed support of every actual slim cutoff lies in `B̄(j, 0.91·10⁶Δρ(j))`. -/
 theorem tsupport_cutoff_subset_BCNT (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
     tsupport (S.cutoff_BCNT j) ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   by_cases hj : j ∈ S.centres
@@ -138,7 +114,6 @@ theorem tsupport_cutoff_subset_BCNT (S : SlimFamilyOn X g hmetric ρ hρ β Δ �
     rw [h0, tsupport_zero]
     exact empty_subset _
 
-/-- **Consumer**: every actual slim cutoff of a regional slim family is smooth. -/
 theorem contMDiff_cutoff_BCNT (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (S.cutoff_BCNT j) := by
   by_cases hj : j ∈ S.centres

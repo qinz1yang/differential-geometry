@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTypes
 import DifferentialGeometry.Geometry.Curvature.Surface.FiniteFlatCoverApplications
 
-/-!
-# Complete finite surface classification and flat Euclidean cover
-
-The finite surface row keeps the actual compact smooth types and the noncompact soul-based
-homeomorphisms. Its flat clause supplies a simply connected Euclidean covering with finite
-local diffeomorphism regularity and literal derivative metric preservation, without orientation.
--/
-
 set_option autoImplicit false
 
 noncomputable section

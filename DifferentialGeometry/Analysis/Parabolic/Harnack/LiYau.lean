@@ -17,7 +17,6 @@ import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 
-
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set

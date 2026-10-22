@@ -6,7 +6,7 @@ import Mathlib.Topology.Semicontinuity.Basic
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -68,4 +68,4 @@ theorem upperSemicontinuous_lCost_of_scalar_nonneg
   rw [hzero, hterminal] at hcost
   exact hcost.trans_lt hactz
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

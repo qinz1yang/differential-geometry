@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev SeamGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev SeamGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace SeamGE3 (InsertionQuotient hB) :=
@@ -166,4 +166,4 @@ theorem finiteFullPreparedMetric_collar_comparison (b : SeamB) :
     x₀ order d₀ hOriginal hrec d hmap hside w b
   exact ⟨fun q v => (h q v v).le, fun q v => (h q v v).ge⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
 
-/-!
-# Consumers: the full-collar band lies in the two-stratum and misses the other strata
-
-* `hasEuclideanSplitting_two_and_not_mem_of_mem_two`: a two-stratum point has an actual
-  `(2, β 2)`-splitting at its own scale and lies in no other LC16 stratum.
-* `eventually_plane_approx_two_stratum_only` (LC20 binding): on LC20's tail, a point with a plane
-  `(β 2)`-map at an admissible scale has a `(2, β 2)`-splitting and lies in no stratum other than
-  the two-stratum.
-* `edge_full_collar_band_two_stratum` (single centre) and `edge_family_band_two_stratum` (finite
-  family, physical scale), at the real values `γ = 1/1000`, `β₂ = 10⁻⁷`: with LC20's exclusion
-  supplied at a band point, the band point has a `(2, β₂)`-splitting and lies in no LC16 stratum
-  other than the two-stratum (in particular not in the one-stratum).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -34,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY uS
 
-/-- A point of the LC16 two-stratum has a `(2, β 2)`-splitting at its own scale and lies in no
-other stratum. -/
 theorem hasEuclideanSplitting_two_and_not_mem_of_mem_two {M : Type uM} [m : MetricSpace M]
     {ρ : M → ℝ} {hρ : ∀ y, 0 < ρ y} {β : ℕ → ℝ} {x : M}
     (hx : x ∈ scaledSplittingStratum.{uM, uS} ρ hρ β 2) :
@@ -50,8 +34,6 @@ section LC20
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- On LC20's tail, a point with a plane Kleiner–Lott `(β 2)`-map at an admissible scale has a
-`(2, β 2)`-splitting and lies in no LC16 stratum other than the two-stratum. -/
 theorem eventually_plane_approx_two_stratum_only (hdim : Module.finrank ℝ E = 3) {Λ : ℝ}
     (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -81,9 +63,6 @@ theorem eventually_plane_approx_two_stratum_only (hdim : Module.finrank ℝ E = 
 
 end LC20
 
-/-- **LFR38's sentence at one centre, consumed** (`γ = 1/1000`, `β₂ = 10⁻⁷`): a band point at which
-LC20's exclusion is supplied has a `(2, β₂)`-splitting and lies in no LC16 stratum but the
-two-stratum. -/
 theorem edge_full_collar_band_two_stratum :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧
@@ -155,9 +134,6 @@ theorem edge_full_collar_band_two_stratum :
   obtain ⟨-, -, hstr, -⟩ := hstr'
   exact hasEuclideanSplitting_two_and_not_mem_of_mem_two (hstr hρpos βs hβs h3)
 
-/-- **LFR38's sentence for a finite family, consumed** (`γ = 1/1000`, `β₂ = 10⁻⁷`): at every centre,
-a band point at which LC20's exclusion is supplied (physical scale) has a `(2, β₂)`-splitting and
-lies in no LC16 stratum of `(M, d, ρ)` but the two-stratum. -/
 theorem edge_family_band_two_stratum :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧

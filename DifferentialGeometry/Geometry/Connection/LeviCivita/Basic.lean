@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 import DifferentialGeometry.Geometry.Metric.Family.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -24,7 +25,6 @@ def IsTorsionFreeAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _)) (x : M) : Prop :=
   cov.torsion x = 0
 
-
 def IsLeviCivitaAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M) (x : M) : Prop :=
@@ -33,7 +33,6 @@ def IsLeviCivitaAt
 def IsTorsionFree
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _)) : Prop :=
   forall x : M, IsTorsionFreeAt (I := I) cov x
-
 
 def IsLeviCivita
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -72,13 +71,11 @@ section Family
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [SigmaCompactSpace M] [T2Space M]
 
-
 def IsTorsionFreeFamilyOn
     {D : RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D) : Prop :=
   forall t : RealTimeInterval.FlowTime D,
     IsTorsionFree (I := I) (G.connectionAt t)
-
 
 def IsLeviCivitaFamilyOn
     {D : RealTimeInterval}

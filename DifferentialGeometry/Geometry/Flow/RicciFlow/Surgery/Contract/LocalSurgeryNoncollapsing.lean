@@ -8,9 +8,9 @@ noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 
@@ -82,12 +82,12 @@ theorem isSurgeryNoncollapsingStep_self_local (S : SolutionOn (I := I) (M := M) 
     metricDomination S S r ∧ surgeryRegionAgreesOnParabolicBalls S S r :=
   ⟨metricDomination_self S r, surgeryRegionAgreesOnParabolicBalls_self S r⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
 
 theorem roundSphereThreeSolution_local_surgery_witness
     (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (r : Real) :
@@ -103,4 +103,4 @@ theorem roundSphereThreeSolution_local_noncollapsing
     KappaNoncollapsedBelowScale (roundSphereThreeSolution D) kappa r :=
   kappaNoncollapsedBelowScale_mono (roundSphereThreeSolution D) hr hrle h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

@@ -27,8 +27,6 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
   [IsManifold I₂ ∞ M₂] [IsManifold I₂ 1 M₂] [T2Space M₂]
 
-/-- Pull a smooth target-parallel field back through an original-corner chart isometry.
-The total tangent field provides the exact regularity needed by covariant naturality. -/
 theorem partialIsometry_pullback_parallel_bundle
     (g : SmoothRiemannianMetric I₁ M₁) (h : SmoothRiemannianMetric I₂ M₂)
     (Φ : PartialDiffeomorph I₁ I₂ M₁ M₂ ∞)

@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -139,4 +139,4 @@ theorem scalar_eq_zero_of_hamiltonNormalized_redLength [T2Space M]
       _ = _ := by rw [one_div, ← mul_assoc, mul_inv_cancel₀ ht.1.ne', one_mul]
   exact (not_lt_of_ge hle) (hlt _ ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

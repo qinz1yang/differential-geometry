@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoiceV2
 
-/-!
-# BCG03: assembly of the boundary chain from its three slots (BAUG-Dd)
-
-Part (c) of target A2-mk (`TargetsBoundary-A-v3.lean.txt`; review 69 D69-5): the chain's cutoff
-bindings are FIELDS, so the chain is built in two passes through its slots — the raw stage outputs
-`g₁ = Ψ₀ ∘ F_∂`, `g₂ = Ψ₁ ∘ g₁` written through the slots, their errors, their (ZM) inputs, then
-BAUG-PSI's bindings of `ψ₁`, `ψ₂` at these maps (closed template `gaf02_chainE_mk_GAF8`).
-
-* `step_error_raw_BAUGD`: one stage step `‖Ψ_st(y p) − F_∂ p‖ ≤ (5/3 Ξ Σ + 2e)ρ(p)` for any slot,
-  from the closed-support localization of `ψ_st` at `y` and `‖y − F_∂‖ ≤ eρ`, `e ≤ 3Σ/10`;
-* **`exists_chain_of_slots_BAUGD`**: for every supply with the six register inequalities of the
-  bindings, every `DP` over the actual v2 slot, every three slots `σ` and the CHOICE's `numbers`
-  clause at `(b_cut, b_der, κ = cutoffKappa_BAUGP2)` with `b_cut ≥ b₀, b₁, b₂`: a chain with
-  `C.slot = σ` (ψ₀ by BAUG-D G4, ψ₁ / ψ₂ by BAUG-PSI with the (ZM) inputs of G6).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,9 +34,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- **One raw stage step**: for any slot of stage `st`, an input `y` with `‖y − F_∂‖ ≤ eρ`
-(`e ≤ 3Σ/10`) and the closed-support localization of `ψ_st` at `y` into the stage core,
-`‖Ψ_st(y p) − F_∂ p‖ ≤ (5/3 Ξ Σ + 2e)ρ(p)` on all of `W`. -/
 theorem step_error_raw_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     {st : Fin 3} {Kj : ℕ} {Ξs cws : ℝ}
     (σ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
@@ -112,10 +93,6 @@ theorem step_error_raw_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAU
       linarith only [this, he0]
     exact hyp.trans this
 
-/-- **The chain from its three slots** (A2-mk part (c)): for every supply with the six register
-inequalities of the bindings, every `DP` over the actual v2 slot, every three slots `σ` and GAF01's
-`numbers` clause at `(b_cut, b_der, κ = cutoffKappa_BAUGP2)` with `b_cut` dominating the three
-cutoff constants, there is a chain on `DP` whose slots are `σ`. -/
 theorem exists_chain_of_slots_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder : ℝ}
@@ -149,7 +126,6 @@ theorem exists_chain_of_slots_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlot
   have hc0p : 0 ≤ c 0 := by
     have := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 5 / 3) hΞ0) (hN.1 0).2.1
     exact le_of_lt (this.trans hv0)
-  -- ψ₀
   have hB0 := S.cutoffZero_binding_of_le_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb hb0
   have hloc0 : ∀ p : W.Carrier,
       S.boundaryOriginalMap p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 0) →
@@ -166,7 +142,6 @@ theorem exists_chain_of_slots_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlot
     have h' : (5 / 3 * Ξ 0 * Sg 0 + 2 * 0) * S.rho p ≤ c 0 * S.rho p :=
       mul_le_mul_of_nonneg_right (by simpa only [mul_zero, add_zero] using hv0.le) (hρ p).le
     exact h.trans h'
-  -- ψ₁
   have hB1 := S.cutoffOne_binding_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb
     (fun p => (actualSlotsV2_BAUGD S).adjust 0 (σ 0).map (S.boundaryOriginalMap p))
     (fun p => (he1 p).trans (mul_le_mul_of_nonneg_right hκ0 (hρ p).le))
@@ -194,7 +169,6 @@ theorem exists_chain_of_slots_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlot
     have h5 : 0 < 5 / 3 * Ξ 1 * Sg 1 :=
       mul_pos (mul_pos (by norm_num) hΞ1) (hN.1 1).2.1
     nlinarith only [hv1, h5, hc0p, mul_nonneg hΞ1.le hc0p]
-  -- ψ₂
   have hB2 := S.cutoffTwo_binding_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb
     (fun p => (actualSlotsV2_BAUGD S).adjust 1 (σ 1).map
       ((actualSlotsV2_BAUGD S).adjust 0 (σ 0).map (S.boundaryOriginalMap p)))

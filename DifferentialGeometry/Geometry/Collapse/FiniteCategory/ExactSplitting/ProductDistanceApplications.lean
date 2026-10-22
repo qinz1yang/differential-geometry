@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
 
-/-!
-# Consumers of R2 (product metric with the product distance)
-
-* `splittingProduct_vertical_unit`: the vertical field `∂_u = (u, 0)` of `F × Z`, pushed to `M`,
-  is the splitting frame, has `g`-length `‖u‖`, and its geodesics are the vertical lines;
-* `splittingProductMetric_dist_eq`: the real distance form of R2.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +23,6 @@ local notation "P" => Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ
 local notation "IZ" => 𝓘(ℝ, P)
 local notation "IP" => ModelWithCorners.prod (𝓘(ℝ, F)) IZ
 
-/-- The pushed vertical field: the splitting frame, of `g`-length `‖u‖`, with the vertical lines
-as its geodesics. -/
 theorem splittingProduct_vertical_unit
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -57,7 +47,6 @@ theorem splittingProduct_vertical_unit
   refine ⟨?_, splittingProductDiffeomorph_vertical g hr hnorm e p u⟩
   rw [inner_splittingFrame g hr hnorm e, real_inner_self_eq_norm_sq]
 
-/-- **R2, distance form.** The Riemannian distance of `du² + h` is the real `ℓ²` distance. -/
 theorem splittingProductMetric_dist_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

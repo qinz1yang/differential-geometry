@@ -13,12 +13,12 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 universe u uE uH
 
@@ -420,7 +420,6 @@ theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart
   rw [scaleMetric_inner] at hh
   exact hh
 
-
 variable [NeZero (Module.finrank ℝ E)]
 
 theorem conjugate_heat_lower_test_of_rescaled_reducedLength_limit_in_chart
@@ -521,7 +520,6 @@ theorem backward_flow_reducedLength_limit_conjugate_heat_lower_test_in_chart
         (mfderiv I I e x v) (mfderiv I I e x w) at hh
   rw [scaleMetric_inner] at hh
   exact hh
-
 
 theorem perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
@@ -644,6 +642,5 @@ theorem backward_flow_limit_perelmanDensity_upper_test_in_chart
   rw [scaleMetric_inner] at hh
   exact hh
 
-
 end BackwardFlow
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

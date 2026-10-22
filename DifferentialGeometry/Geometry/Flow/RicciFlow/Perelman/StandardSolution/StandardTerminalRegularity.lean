@@ -13,10 +13,10 @@ open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Analysis
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Metric DifferentialGeometry.Analysis
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric DifferentialGeometry.Analysis
 open scoped Manifold ContDiff BigOperators Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem pi_jet_continuous {E F A : Type*}
@@ -155,13 +155,13 @@ private theorem closed_seed :
         ENNReal.ofReal T ≤ S.lifetime →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.PDE.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
             ContinuousOn
               (fun p : ℝ × E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
@@ -181,7 +181,7 @@ private theorem closed_seed :
       s ⟨hs.1, le_max_left _ _⟩ t ⟨ht.1, le_max_right _ _⟩ x
   obtain ⟨G, hEq, hComp, hEquiv, hCov, hLip, hJets⟩ :=
     exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := E3)
-      inferInstance DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_complete
+      inferInstance DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric_complete
       S.metric T Λ hT hΛ C L hL he hc hl
   refine ⟨G, hEq, (hEq 0 ⟨le_rfl, hT⟩).trans S.initial, hComp, hEquiv, hCov, hLip, hJets, ?_⟩
   intro t ht x v w
@@ -202,13 +202,13 @@ theorem standard_uniform_smooth_terminal_families :
         ENNReal.ofReal T ≤ S.lifetime →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.PDE.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
             ContinuousOn
               (fun p : ℝ × E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
@@ -229,4 +229,4 @@ theorem standard_uniform_smooth_terminal_families :
   obtain ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde⟩ := hs S T hT hTα hTS
   have hgram := closed_metric_gram G T hT hj hpde
   exact ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, equation_closed G T hT hgram hpde⟩
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

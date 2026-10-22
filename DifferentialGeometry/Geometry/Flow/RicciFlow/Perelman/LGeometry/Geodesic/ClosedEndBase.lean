@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
@@ -187,4 +187,4 @@ theorem zero_mem_lRegularizedDomain_of_closed_end (S : SolutionOn (I := I) (M :=
   exact ⟨fun s => α (Z, s), Ioo (-ε) ε, isOpen_Ioo, isPreconnected_Ioo, hzero, hzero,
     hcurves Z hZV⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

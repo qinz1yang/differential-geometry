@@ -1,31 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityStaged
 
-/-!
-# Staged requests with the collar request `3βc ≤ β₂` (final family `LocalChartPacketsC14D`)
-
-Lane C14-STG. Lane C14-EDP6's collar → circle step (`edp06_collar_circle_C14`,
-`eventually_edp06_collar_circle_EDP6`) needs `3βc ≤ β 2`: the collar's plane-map tolerance `βc` is a
-separate parameter, fixed by the producer at stage 2, BEFORE `β₂` (stage 3). The request is met by
-choosing, at stage 2, first `γc` and then `βc ≤ β₂/3`, where `β₂`'s stage-3 value
-`min(β₀, r, 10⁻⁷, γ_T/20)` is already known — which needs `β₂`'s request `r` to be read at
-`C14PreGcSTG` (`C14PreCirc` and `γc`, before `βc`): with the request read at `C14PreCollar` (as in
-`C14StagedRequests`) the record `β₂ p := p.βc` would force `β₂ ≤ βc < 3βc`. TCP04's request
-`β₂ < γc/1000` (B:5483) still reads only `C14PreGcSTG`.
-
-* `C14PreGcSTG` (`C14PreCirc` and `γc`), `C14PreCollar.toGc_STG`;
-* `C14StagedRequestsSTG`: `C14StagedRequests` verbatim except `β₂ : C14PreGcSTG → ℝ`;
-  `C14StagedRequestsSTG.toC14` (the induced `C14StagedRequests`: `Meets`, `c14Lmax` and every
-  delivered row apply through it), `.trivial`, `.inf` (`toC14_inf`: `inf` commutes with `toC14`);
-  `C14StagedRequests.withEarlyβ₂_STG` (an old record with an early `β₂` request) and
-  `C14StagedRequests.Meets.of_withEarlyβ₂_STG` (it meets the old record when the early request is
-  below the old one).
-* `c14_stage_collar_STG` (stage 2, `βc`'s request reads the chosen `γc`), `c14_stage_excl_STG`
-  (stage 3 with the explicit value of `β₂`).
-* `exists_c14d_staged_assignment_STG`: `exists_c14d_staged_assignment` with `3 * P.βc ≤ P.β 2`.
-
-The old contract (`LocalChartPacketsC14Staged`, `LocalChartPacketsC14DensityStaged`) is kept.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -55,28 +29,17 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ### The prefix with `γc`, and the STG record -/
-
-/-- **The prefix with the collar quality `γc`** (lane C14-STG): `C14PreCirc` and `γc` (the
-producer's binder group `βc γc` is split legally: `γc` first, nothing is produced between them).
-`β₂`'s request reads this prefix. -/
 structure C14PreGcSTG extends C14PreCirc where
   γc : ℝ
   γc_pos : 0 < γc
   γc_lt : γc < 1 / 100
 
-/-- The `γc`-prefix of a stage-2 prefix. -/
 def C14PreCollar.toGc_STG (q : C14PreCollar) : C14PreGcSTG where
   toC14PreCirc := q.toC14PreCirc
   γc := q.γc
   γc_pos := q.γc_pos
   γc_lt := q.γc_lt
 
-/-- **The staged requests contract with the collar request `3βc ≤ β₂`** (lane C14-STG): the record
-`C14StagedRequests` verbatim except that the `β₂` request reads the prefix `C14PreGcSTG`
-(`C14PreCirc` and `γc`) BEFORE `βc` (the lower request `β₂ ≥ 3βc` is met only if every upper
-request on `β₂` is known when `βc` is chosen; TCP04's `β₂ < γc/1000` stays expressible). Every
-other request is read at the same prefix as in `C14StagedRequests`. -/
 structure C14StagedRequestsSTG where
   γ : C14Tol → ℝ
   γc : C14PreCirc → ℝ
@@ -122,8 +85,6 @@ structure C14StagedRequestsSTG where
   cap_pos : ∀ p, 0 < cap p
   e_pos : ∀ p, 0 < e p
 
-/-- **The induced `C14StagedRequests`**: the `β₂` request read through `C14PreCollar → C14PreGcSTG`;
-every other request unchanged. -/
 def C14StagedRequestsSTG.toC14 (R : C14StagedRequestsSTG) : C14StagedRequests where
   γ := R.γ
   γc := R.γc
@@ -169,7 +130,6 @@ def C14StagedRequestsSTG.toC14 (R : C14StagedRequestsSTG) : C14StagedRequests wh
   cap_pos := R.cap_pos
   e_pos := R.e_pos
 
-/-- The trivial requests of the STG contract (every upper request `1`, every lower request `0`). -/
 def C14StagedRequestsSTG.trivial : C14StagedRequestsSTG where
   γ _ := 1
   γc _ := 1
@@ -215,8 +175,6 @@ def C14StagedRequestsSTG.trivial : C14StagedRequestsSTG where
   cap_pos _ := one_pos
   e_pos _ := one_pos
 
-/-- **The common requests of two STG request records**: the minimum of every upper request and
-the maximum of every lower request (as `C14StagedRequests.inf`). -/
 def C14StagedRequestsSTG.inf (R₁ R₂ : C14StagedRequestsSTG) : C14StagedRequestsSTG where
   γ p := min (R₁.γ p) (R₂.γ p)
   γc p := min (R₁.γc p) (R₂.γc p)
@@ -262,13 +220,10 @@ def C14StagedRequestsSTG.inf (R₁ R₂ : C14StagedRequestsSTG) : C14StagedReque
   cap_pos p := lt_min (R₁.cap_pos p) (R₂.cap_pos p)
   e_pos p := lt_min (R₁.e_pos p) (R₂.e_pos p)
 
-/-- The common STG requests induce the common requests. -/
 theorem C14StagedRequestsSTG.toC14_inf (R₁ R₂ : C14StagedRequestsSTG) :
     (R₁.inf R₂).toC14 = R₁.toC14.inf R₂.toC14 :=
   rfl
 
-/-- **An old record with an early `β₂` request** `r` (read at `C14PreGcSTG`); every other request
-of `R` unchanged. -/
 def C14StagedRequests.withEarlyβ₂_STG (R : C14StagedRequests) (r : C14PreGcSTG → ℝ)
     (hr : ∀ p, 0 < r p) : C14StagedRequestsSTG where
   γ := R.γ
@@ -315,8 +270,6 @@ def C14StagedRequests.withEarlyβ₂_STG (R : C14StagedRequests) (r : C14PreGcST
   cap_pos := R.cap_pos
   e_pos := R.e_pos
 
-/-- A prefix meeting the record with the early `β₂` request `r` meets the old record `R` as soon as
-`r` is below `R`'s `β₂` request (every delivered row record: `β₂`'s request reads only `C14Tol`). -/
 theorem C14StagedRequests.Meets.of_withEarlyβ₂_STG {R : C14StagedRequests} {r : C14PreGcSTG → ℝ}
     {hr : ∀ p, 0 < r p} (hle : ∀ q : C14PreCollar, r q.toGc_STG ≤ R.β₂ q) {P : C14PreFinal}
     (h : (R.withEarlyβ₂_STG r hr).toC14.Meets P) : R.Meets P where
@@ -343,14 +296,9 @@ theorem C14StagedRequests.Meets.of_withEarlyβ₂_STG {R : C14StagedRequests} {r
   T_ge := h.T_ge
   e_le := h.e_le
 
-/-! ### Stages 2–3 with the reservation `3βc ≤ β₂` -/
-
-/-- **`β₂`'s stage-3 value, known once `γc` is chosen**: `min(β₀, r, 10⁻⁷, γ_T/20)` with `r` the
-early `β₂` request. Stage 2 chooses `βc ≤ c14β₂Value_STG Rq p / 3`. -/
 def c14β₂Value_STG (Rq : C14StagedRequestsSTG) (p : C14PreGcSTG) : ℝ :=
   min p.β₀ (min (Rq.β₂ p) (min (1 / 10000000) (p.γT / 20)))
 
-/-- `β₂`'s stage-3 value is positive. -/
 theorem c14β₂Value_pos_STG (Rq : C14StagedRequestsSTG) (p : C14PreGcSTG) :
     0 < c14β₂Value_STG Rq p := by
   have := p.β₀_pos
@@ -359,9 +307,6 @@ theorem c14β₂Value_pos_STG (Rq : C14StagedRequestsSTG) (p : C14PreGcSTG) :
   unfold c14β₂Value_STG
   positivity
 
-/-- **Stage 2 with a `γc`-dependent `βc` request** (lane C14-STG): `c14_stage_collar_FAM2b`
-verbatim, except that `βc`'s request `r₁` reads the prefix `C14PreGcSTG` with the chosen `γc` (the
-binder group `βc γc` is split legally: `γc` first, nothing is produced between them). -/
 theorem c14_stage_collar_STG (p : C14PreCirc) (r₁ : C14PreGcSTG → ℝ) (hr₁ : ∀ g, 0 < r₁ g)
     {r₂ : ℝ} (hr₂ : 0 < r₂)
     {Q : ℝ → ℝ → ℝ → ℝ → Prop}
@@ -394,8 +339,6 @@ theorem c14_stage_collar_STG (p : C14PreCirc) (r₁ : C14PreGcSTG → ℝ) (hr�
     σ₀_pos := hσ₀
     Δ₀_pos := hΔ₀ }, rfl, min_le_left _ _, min_le_left _ _, hQ⟩
 
-/-- **Stage 3 with the value of `β₂`** (lane C14-STG): `c14_stage_excl_FAM2b` verbatim, and `β₂` is
-the explicit value `min(β₀, r, 10⁻⁷, γ_T/20)` (so a lower request reserved at stage 2 is kept). -/
 theorem c14_stage_excl_STG (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
     (h : ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ p.β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ → p.Δ₀ ≤ Δ → Q β₂ Δ) :
     ∃ q : C14PreExcl, q.toC14PreCollar = p ∧ q.β₂ ≤ r ∧
@@ -419,18 +362,6 @@ theorem c14_stage_excl_STG (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ �
     rfl, (min_le_right _ _).trans (min_le_left _ _), rfl, fun Δ hΔ hΔ₀ => ?_⟩
   exact h _ Δ hβ (min_le_left _ _) hβ1 hΔ hΔ₀
 
-/-! ### The staged assignment with `3βc ≤ β 2` -/
-
-/-- **ONE staged admissible assignment for the family with LFR44 item 2, with the collar request
-`3βc ≤ β 2`** (lane C14-STG; review 50, A1–A3; lead decision T50-2): for the external
-tolerances `t` and every STG requests record `Rq` there is ONE admissible prefix `P` (every
-parameter of `eventually_nonempty_localChartPacketsC14` together with the producer's threshold
-outputs, each stage below the request evaluated at the prefix BEFORE it) such that, for every
-standing sequence, with the joint zero output `V ≥ T`, `δ < δ'` and
-`Lmax := 1 + max(1, max(400V, Rq.Lmax P V))`, every late member carries the final family
-`LocalChartPacketsC14D` with exactly these parameters, and `3βc ≤ β 2` (lane C14-EDP6's request:
-`γc` then `βc` are fixed at stage 2, `βc` below `β₂`'s stage-3 value divided by `3`; the proof of
-`exists_c14d_staged_assignment` otherwise verbatim). -/
 theorem exists_c14d_staged_assignment_STG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
     (Rq : C14StagedRequestsSTG) :

@@ -5,11 +5,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
-/-!
-Scaling the two-dimensional fibre of an actual warped metric multiplies its volume by the
-square of the scale, also after the same three-dimensional immersion pullback.
--/
-
 set_option autoImplicit false
 
 noncomputable section

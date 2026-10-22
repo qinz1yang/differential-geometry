@@ -196,7 +196,6 @@ private theorem exists_approximation_of_local_perturbations
     C P T c hc hR hrefl htriangle hmono hstep Finset.univ hε
   exact ⟨g, hg, hgC, fun i => hgT i (Finset.mem_univ i)⟩
 
-
 local notation "Circle" => AddCircle (1 : ℝ)
 local notation "Loop" => ℝ × Circle
 local notation "Pairs" => ℝ × Circle × Circle

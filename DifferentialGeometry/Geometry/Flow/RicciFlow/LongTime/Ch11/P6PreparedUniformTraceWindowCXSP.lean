@@ -4,32 +4,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6UniformWindo
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G27：定量可变深度的 actual seed trace window
-
-H0 由 exact hb 的 Kwin 决定；lambda0/beta0 在全部 m 前选择。窗口深度准确为 beta0/(m+1)。
-每个 m 的 late threshold 仍可不同；G25 实际生产完整 trace，full Good 保持显式。
-二次尺度的统一深度必须另用准确比值比较，不能仅引用逐 m 正性。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 基础常数先于 m 的实际 trace consumer；暴露 beta0/(m+1) 供二次深度比较。 -/
 theorem exists_prepared_uniform_trace_window_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -141,4 +132,4 @@ theorem exists_prepared_uniform_trace_window_CXSP
   exact hmain n t p r ht htime hsmall hvol hguard aSeed haT hclock seedTrace a haa hat
     hhalf hML.le hqlo hqM hscalar hbudgetA hell hQ hage hgrad hKell hHIA hregion hmarginA hgood
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

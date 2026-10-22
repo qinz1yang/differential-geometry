@@ -8,7 +8,6 @@ namespace DifferentialGeometry.VectorField
 variable {d : ℕ} {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (d + 1))) H) [IsManifold I 1 M]
 
-
 theorem interiorIndexSumOn_eq_of_contains_zeroSet
     (V : ∀ x : M, TangentSpace I x) (hf : {x | V x = 0}.Finite)
     (hi : ∀ x, V x = 0 → HasContinuousIsolatedZero I V x)

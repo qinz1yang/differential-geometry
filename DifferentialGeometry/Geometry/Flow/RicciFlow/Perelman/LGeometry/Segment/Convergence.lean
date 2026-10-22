@@ -9,7 +9,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff
 open Geometry.Curvature
-open PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 universe u uE uH
 
 section UpperBound
@@ -210,7 +210,7 @@ end UpperBound
 section Sobolev
 
 open Function MeasureTheory
-open Analysis.Parabolic.TimeSobolev PDE.RicciFlow
+open Analysis.Parabolic.TimeSobolev DifferentialGeometry.RicciFlow
 open scoped _root_.Topology Interval
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]

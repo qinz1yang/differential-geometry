@@ -182,7 +182,6 @@ theorem cutoff_quadratic_lower_bound_at_spacetime_min
     (cutoff_parabolic_inequality_at_spacetime_min G X ht hx φ u
       hφ_time hu_time hφ hu hgφ hgu hmin hφpos.le)
 
-
 theorem cutoff_quadratic_lower_bound_of_lower_support_at_spacetime_min
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (X : ℝ → (x : M) → TangentSpace I x)
@@ -219,7 +218,6 @@ theorem cutoff_quadratic_lower_bound_of_lower_support_at_spacetime_min
   exact cutoff_quadratic_lower_bound_at_spacetime_min G X ht hx φ u
     hφ_time hu_time hφ hu hgφ hgu hminφ (hφeq.symm ▸ hχpos)
     (hφeq.symm ▸ hχle) huneg hc hPu hPφ hgrad
-
 
 theorem cutoff_quadratic_lower_bound_on_compact_support
     [I.Boundaryless]

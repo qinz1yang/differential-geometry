@@ -103,7 +103,6 @@ private theorem compact_support_cap_bijective_of_directed_natural
     exact (LinearMap.congr_fun (hnat i) β).symm.trans
       ((congrArg (integralSingularHomologyMap m (singularSubspaceInclusion (U i))) hβ).trans hδ)
 
-
 theorem exists_unique_integralCompactlySupportedCohomology_cap_bijective_of_directed_open_cover
     [T2Space X] {ι : Type v} [Nonempty ι]
     (k m : ℕ) (U : ι → Set X) (hU : ∀ i, IsOpen (U i))

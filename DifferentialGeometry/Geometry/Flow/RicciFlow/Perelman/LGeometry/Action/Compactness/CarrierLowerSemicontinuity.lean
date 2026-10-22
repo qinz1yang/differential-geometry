@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Ch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.LowerSemicontinuity
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -442,14 +442,13 @@ theorem lRegularizedAction_fin_compact_of_carrier
       funext n
       exact hsum n
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology Interval
@@ -599,6 +598,6 @@ theorem exists_chartH1_representation_of_tendstoUniformly_of_lRegularizedAction_
   rw [haction]
   exact hlsc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

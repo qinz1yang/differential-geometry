@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis
@@ -114,8 +114,6 @@ theorem nablaKRm04NormSqIntrinsic_timeShiftSolution
 
 end Shift
 
-
-
 section Global
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -129,7 +127,6 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
 def shiCompleteGlobalBound (d m : ℕ) : Real := shiLocalUniformBound d m 1 1
-
 
 theorem shiCompleteGlobalBound_nonneg (d m : ℕ) : 0 ≤ shiCompleteGlobalBound d m :=
   shiLocalUniformBound_nonneg _ _ _ _
@@ -429,6 +426,6 @@ theorem shi_positive_slab_flat_of_solution
 
 end Global
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

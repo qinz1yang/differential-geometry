@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -164,4 +164,4 @@ theorem isSolutionOn_prod
   · exact ricci_continuousOn_prod_of_isSolutionOn S hS T hT
   · exact rm04_continuousOn_prod_of_isSolutionOn S hS T hT
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

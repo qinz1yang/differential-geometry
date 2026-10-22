@@ -1,11 +1,12 @@
 import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInterior
 import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
+
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-namespace GC.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 theorem componentCarrier_pathConnected {X : Type u} [TopologicalSpace X]
@@ -44,7 +45,7 @@ theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
   let : ∀ b : E.ChildCapBoundary c,
       SimplyConnectedSpace ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b) :=
     fun b => E.simplyConnectedSpace_childCoreNeighborhood_inter_childCapInterior c b hr1
-  obtain ⟨e⟩ := GC.Topology.star_cover_fundamentalGroup_equiv
+  obtain ⟨e⟩ := DifferentialGeometry.Topology.star_cover_fundamentalGroup_equiv
     (E.childCoreNeighborhood c r) (E.childCapInterior c)
     (E.isOpen_childCoreNeighborhood c r) (E.isOpen_childCapInterior c)
     (E.childCoreNeighborhood_union_iUnion_childCapInterior c hr1)
@@ -74,4 +75,4 @@ theorem child_fundamentalGroup_card_eq_puncturedCore {P Q D N : OrientedThreeSta
   obtain ⟨e⟩ := child_fundamentalGroup_equiv_puncturedCore E c z y
   exact Nat.card_congr e.toEquiv
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

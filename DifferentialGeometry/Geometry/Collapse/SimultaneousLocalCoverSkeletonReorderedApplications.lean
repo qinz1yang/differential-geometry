@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeletonReordered
 
-/-!
-# Consumer of the reordered skeleton: the covering balls exhaust the manifold
-
-From `eventually_simultaneous_local_cover_reordered` (blueprint parameter order: `w` is fixed
-BEFORE the strong quality `b` and the tolerances `β`): on ONE tail and scale there are finite
-circle, slim and strong-edge families such that every point is in the zero stratum, in a circle
-ball `B(j, 2ρ(j))`, in a slim ball `B(j, 2Δρ(j))` or within `2Δρ(j)` of a strong edge
-(LPA06, A:30613–30615).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +9,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
@@ -37,7 +27,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer: the covering balls exhaust the manifold (reordered chain).** -/
 theorem eventually_covering_balls_exhaust_reordered (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ →

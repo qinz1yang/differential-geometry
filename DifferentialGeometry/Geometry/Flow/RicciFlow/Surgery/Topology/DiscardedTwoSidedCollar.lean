@@ -9,7 +9,7 @@ open Set
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -52,4 +52,4 @@ theorem exists_discardedTwoSidedCollar
   simpa only [(H.event i).transition.attaching_eq] using
     hd ((H.event i).transition.attaching b q.1, q.2) hq
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

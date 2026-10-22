@@ -14,10 +14,8 @@ private def puncturedTranslationHomeomorph : ({x}ᶜ : Set E) ≃ₜ ({0}ᶜ : S
     change y ≠ x ↔ y - x ≠ 0
     exact sub_ne_zero.symm)
 
-
 def puncturedRadialMap : C(({x}ᶜ : Set E), sphere (0 : E) 1) :=
   (puncturedSpaceSphereHomotopyEquiv E).toFun.comp (puncturedTranslationHomeomorph E x)
-
 
 @[simp]
 theorem puncturedRadialMap_apply (y : ({x}ᶜ : Set E)) :
@@ -27,7 +25,6 @@ theorem puncturedRadialMap_apply (y : ({x}ᶜ : Set E)) :
 variable (U : Set E) (hx : x ∈ U) (hU : IsOpen U)
   {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
 def puncturedNeighborhoodRadialMap :
     C(({(⟨x,hx⟩ : U)}ᶜ : Set U), sphere (0 : E) 1) :=
   (puncturedRadialMap E x).comp
@@ -35,13 +32,11 @@ def puncturedNeighborhoodRadialMap :
       (TopCat.ofHom (⟨Subtype.val,continuous_subtype_val⟩ : C(U,E)))
       (puncturedNeighborhood_mapsTo (TopCat.of E) U x hx)).hom
 
-
 @[simp]
 theorem puncturedNeighborhoodRadialMap_apply (y : ({(⟨x,hx⟩ : U)}ᶜ : Set U)) :
     (puncturedNeighborhoodRadialMap E x U hx y : E) =
       ‖y.val.val - x‖⁻¹ • (y.val.val - x) :=
   puncturedRadialMap_apply E x _
-
 
 def puncturedNeighborhoodSphereHomologyIso [ContractibleSpace U] (n : ℕ) :
     reducedSingularHomology R (TopCat.of ({(⟨x,hx⟩ : U)}ᶜ : Set U)) n ≅
@@ -51,7 +46,6 @@ def puncturedNeighborhoodSphereHomologyIso [ContractibleSpace U] (n : ℕ) :
       (Y := TopCat.of ({0}ᶜ : Set E)) (puncturedTranslationHomeomorph E x).toHomotopyEquiv n ≪≫
       reducedSingularHomologyIso R (X := TopCat.of ({0}ᶜ : Set E))
         (Y := TopCat.of (sphere (0 : E) 1)) (puncturedSpaceSphereHomotopyEquiv E) n
-
 
 @[simp]
 theorem puncturedNeighborhoodSphereHomologyIso_hom [ContractibleSpace U] (n : ℕ) :
@@ -66,7 +60,6 @@ theorem puncturedNeighborhoodSphereHomologyIso_hom [ContractibleSpace U] (n : �
   rfl
 
 variable {r : ℝ} (hr : 0 < r) (hs : sphere x r ⊆ U)
-
 
 def puncturedNeighborhoodSphereSection :
     C(sphere (0 : E) 1, ({(⟨x,hx⟩ : U)}ᶜ : Set U)) := by
@@ -84,11 +77,9 @@ def puncturedNeighborhoodSphereSection :
       fun he => hne v (congrArg Subtype.val he)⟩,
     ((continuous_const.add (continuous_const.smul continuous_subtype_val)).subtype_mk _).subtype_mk _⟩
 
-
 @[simp]
 theorem puncturedNeighborhoodSphereSection_apply (v : sphere (0 : E) 1) :
     (puncturedNeighborhoodSphereSection E x U hx hr hs v).val.val = x + r • v.val := rfl
-
 
 theorem puncturedNeighborhoodRadialMap_comp_section :
     (puncturedNeighborhoodRadialMap E x U hx).comp
@@ -99,7 +90,6 @@ theorem puncturedNeighborhoodRadialMap_comp_section :
   rw [puncturedNeighborhoodRadialMap_apply, puncturedNeighborhoodSphereSection_apply,
     add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hr.le,
     (show ‖v.val‖ = 1 from mem_sphere_zero_iff_norm.mp v.property), mul_one, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
-
 
 theorem puncturedNeighborhoodSphereHomologyIso_inv [ContractibleSpace U] (n : ℕ) :
     (puncturedNeighborhoodSphereHomologyIso E x U hx hU R n).inv =

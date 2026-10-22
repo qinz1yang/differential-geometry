@@ -33,11 +33,11 @@ theorem exists_abs_chartInvGramMatrix_le_of_lower_bound
     change (e.linearEquivAt ℝ y (hKchart hy)).symm ((chartModelBasis E) k) =
       e.symmL ℝ y ((chartModelBasis E) k)
     rw [e.linearEquivAt_symm_apply, e.symmL_apply (hKchart hy)]
-  have hgram : PDE.RicciFlow.gramE e g (chartModelBasis E) y = chartGramMatrix g alpha y := by
+  have hgram : DifferentialGeometry.RicciFlow.gramE e g (chartModelBasis E) y = chartGramMatrix g alpha y := by
     ext k l
-    simp only [PDE.RicciFlow.gramE, Matrix.of_apply, hframe, chartGramMatrix_apply]
+    simp only [DifferentialGeometry.RicciFlow.gramE, Matrix.of_apply, hframe, chartGramMatrix_apply]
   have hquad (v : Fin (Module.finrank ℝ E) → ℝ) :
-      lam * c * (v ⬝ᵥ v) ≤ v ⬝ᵥ (PDE.RicciFlow.gramE e g (chartModelBasis E) y) *ᵥ v := by
+      lam * c * (v ⬝ᵥ v) ≤ v ⬝ᵥ (DifferentialGeometry.RicciFlow.gramE e g (chartModelBasis E) y) *ᵥ v := by
     rw [hgram]
     calc
       lam * c * (v ⬝ᵥ v) = lam * (c * (v ⬝ᵥ v)) := mul_assoc _ _ _
@@ -49,14 +49,14 @@ theorem exists_abs_chartInvGramMatrix_le_of_lower_bound
         simp only [star_trivial] at hg hR
         rw [hg, hR]
         exact hlow _
-  have hnorm := PDE.RicciFlow.ginv_compL2_le e g (chartModelBasis E) (lam * c)
+  have hnorm := DifferentialGeometry.RicciFlow.ginv_compL2_le e g (chartModelBasis E) (lam * c)
     (mul_pos hlam hc) hquad
   calc
     |Geometry.Operator.chartInvGramMatrix g alpha y i j| =
-        |PDE.RicciFlow.ginvCompField e g (chartModelBasis E) y ![i, j]| := by
-      simp only [PDE.RicciFlow.ginvCompField, Matrix.cons_val_zero, Matrix.cons_val_one,
+        |DifferentialGeometry.RicciFlow.ginvCompField e g (chartModelBasis E) y ![i, j]| := by
+      simp only [DifferentialGeometry.RicciFlow.ginvCompField, Matrix.cons_val_zero, Matrix.cons_val_one,
         hgram, Geometry.Operator.chartInvGramMatrix]
-    _ ≤ PDE.RicciFlow.compL2 (PDE.RicciFlow.ginvCompField e g (chartModelBasis E) y) := by
+    _ ≤ DifferentialGeometry.RicciFlow.compL2 (DifferentialGeometry.RicciFlow.ginvCompField e g (chartModelBasis E) y) := by
       apply Real.abs_le_sqrt
       exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ ![i, j])
     _ ≤ Real.sqrt (Module.finrank ℝ E) / (lam * c) := by

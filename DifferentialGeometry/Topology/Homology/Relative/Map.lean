@@ -10,12 +10,10 @@ namespace DifferentialGeometry.Homology
 variable {X Y Z : TopCat.{u}} {s : Set X} {t : Set Y} {v : Set Z}
   {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
 def relativeSubspaceMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
     TopCat.of s ⟶ TopCat.of t :=
   TopCat.ofHom ⟨fun x ↦ ⟨f x, hf x.property⟩,
     (f.hom.continuous.comp continuous_subtype_val).subtype_mk _⟩
-
 
 theorem relativeInclusion_naturality (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
     relativeInclusion X s R ≫ ((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).map f =
@@ -24,7 +22,6 @@ theorem relativeInclusion_naturality (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
   unfold relativeInclusion
   rw [← Functor.map_comp, ← Functor.map_comp]
   rfl
-
 
 def relativeChainMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
     relativeChainComplex X s R ⟶ relativeChainComplex Y t R :=
@@ -40,14 +37,12 @@ theorem relativeProjection_chainMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
         relativeProjection Y t R :=
   cokernel.π_desc _ _ _
 
-
 @[simp]
 theorem relativeChainMap_id :
     relativeChainMap R (𝟙 X) (show Set.MapsTo (𝟙 X) s s from fun _ hx ↦ hx) = 𝟙 _ := by
   have : Epi (relativeProjection X s R) := inferInstanceAs (Epi (cokernel.π _))
   apply (cancel_epi (relativeProjection X s R)).mp
   rw [relativeProjection_chainMap, CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id]
-
 
 theorem relativeChainMap_comp (f : X ⟶ Y) (hf : Set.MapsTo f s t)
     (g : Y ⟶ Z) (hg : Set.MapsTo g t v) :
@@ -60,13 +55,11 @@ theorem relativeChainMap_comp (f : X ⟶ Y) (hf : Set.MapsTo f s t)
   simp only [Category.assoc]
   rw [relativeProjection_chainMap]
 
-
 theorem relativeChainMap_congr {f g : X ⟶ Y} (hf : Set.MapsTo f s t)
     (hg : Set.MapsTo g s t) (h : f = g) :
     relativeChainMap R f hf = relativeChainMap R g hg := by
   cases h
   rfl
-
 
 def relativeShortComplexMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
     relativeShortComplex X s R ⟶ relativeShortComplex Y t R where
@@ -76,11 +69,9 @@ def relativeShortComplexMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
   comm₁₂ := (relativeInclusion_naturality R f hf).symm
   comm₂₃ := (relativeProjection_chainMap R f hf).symm
 
-
 def relativeHomologyMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) (n : ℕ) :
     relativeHomology X s R n ⟶ relativeHomology Y t R n :=
   _root_.HomologicalComplex.homologyMap (relativeChainMap R f hf) n
-
 
 @[simp]
 theorem relativeHomologyMap_id (n : ℕ) :
@@ -88,14 +79,12 @@ theorem relativeHomologyMap_id (n : ℕ) :
   exact (congrArg (_root_.HomologicalComplex.homologyFunctor _ _ n).map
     (relativeChainMap_id (s := s) R)).trans (CategoryTheory.Functor.map_id _ _)
 
-
 theorem relativeHomologyMap_comp (f : X ⟶ Y) (hf : Set.MapsTo f s t)
     (g : Y ⟶ Z) (hg : Set.MapsTo g t v) (n : ℕ) :
     relativeHomologyMap R (f ≫ g) (hg.comp hf) n =
       relativeHomologyMap R f hf n ≫ relativeHomologyMap R g hg n := by
   exact (congrArg (_root_.HomologicalComplex.homologyFunctor _ _ n).map
     (relativeChainMap_comp R f hf g hg)).trans (CategoryTheory.Functor.map_comp _ _ _)
-
 
 @[reassoc]
 theorem relativeConnecting_naturality (f : X ⟶ Y) (hf : Set.MapsTo f s t) (n : ℕ) :
@@ -125,11 +114,9 @@ def relativeChainIso (e : X ≃ₜ Y) (he : ∀ x, x ∈ s ↔ e x ∈ t) :
       exact e.apply_symm_apply y
     exact (relativeChainMap_congr R _ (fun _ hx ↦ hx) hh).trans (relativeChainMap_id R)
 
-
 def relativeHomologyIso (e : X ≃ₜ Y) (he : ∀ x, x ∈ s ↔ e x ∈ t) (n : ℕ) :
     relativeHomology X s R n ≅ relativeHomology Y t R n :=
   (_root_.HomologicalComplex.homologyFunctor _ _ n).mapIso (relativeChainIso R e he)
-
 
 @[simp]
 theorem relativeHomologyIso_hom (e : X ≃ₜ Y) (he : ∀ x, x ∈ s ↔ e x ∈ t) (n : ℕ) :
@@ -138,7 +125,6 @@ theorem relativeHomologyIso_hom (e : X ≃ₜ Y) (he : ∀ x, x ∈ s ↔ e x �
 
 section Field
 variable (k : Type u) [Field k]
-
 
 theorem relativeEulerChar_eq_of_homeomorph (e : X ≃ₜ Y) (he : ∀ x, x ∈ s ↔ e x ∈ t) :
     relativeEulerChar X s k = relativeEulerChar Y t k := by

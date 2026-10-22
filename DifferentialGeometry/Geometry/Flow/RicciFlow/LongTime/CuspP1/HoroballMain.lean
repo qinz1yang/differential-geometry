@@ -6,9 +6,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PeripheralCo
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Function Bundle GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Function Bundle DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -17,8 +17,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Hadamard for the finite-volume hyperbolic model (curvature `-1/4`): no null-homotopic
-nonconstant geodesic loops. -/
 theorem horo_hadamard_CPF3 (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 < a)
     {c : ℝ → Hm.Carrier}
     (hgeo : Riemannian.Geodesic.IsGeodesicOn (I := 𝓡 3) Hm.metric c (Ioo (-a) a))
@@ -27,11 +25,11 @@ theorem horo_hadamard_CPF3 (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha 
     (hnull : P.HomotopicRel (ContinuousMap.const unitInterval (c (-a))) {0, 1}) :
     ∀ τ ∈ Icc (-a) a, c τ = c 0 := by
   let g := Hm.metric
-  have hsec : GC.Geometry.HasConstantSectionalCurvature g (-(1 / 4 : ℝ)) := Hm.curvature
+  have hsec : DifferentialGeometry.Geometry.HasConstantSectionalCurvature g (-(1 / 4 : ℝ)) := Hm.curvature
   have hR : ∀ (x : Hm.Carrier) (v Y : TangentSpace (𝓡 3) x),
       g.inner x (riemannOp (LeviCivita (I := 𝓡 3) g) x v Y Y) v ≤ 0 := by
     intro x v Y
-    rw [GC.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
+    rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
     simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
     have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v Y
     rw [g.symm x Y v]
@@ -50,4 +48,4 @@ theorem horo_hadamard_CPF3 (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha 
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
   exact geodesic_loop_const_of_nullhomotopic_CPF3 (I := 𝓡 3) g hEg hR ha hgeo hcont P hP hnull
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,47 +3,26 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpbaseV8P6HV
 
 set_option autoImplicit false
 
-/-!
-# A12′ 顶层 v8：GAPTOP7B 引擎的 hmake consumer 孪生（PB 形 hspine 槽；O-CH11-HPBASE-V8 G2，后缀 `_P6HV8`）
-
-R-C11-20 D-20-9：NR′ / CC′ 要求 `Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder`（**同一 `pBase`**）。
-GAPTOP7B 引擎在 :99 取 provider、:115 由 `hmake` 取 `pB`；本文件把 :99 换成 G1 的 request-driven provider
-`hpbaseTwoLevel_v8_P6HV8`（`∃ Γ Γf ∀ Rmod mmod εReserve ∃ pB`），:115 多取 PB 合取 `hPB`，并把它作为 hspine 槽的
-**单一前提** `(Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder) →`（位置：`2 ≤ pB.modelOrder →` 之后；lead 统一形，
-与 NRPRIME-WIRE G3 对齐）透传给 spine 调用——tower `T`、`F q`、`hP6b‴` 调用全部在同一 `pB` 上。
-* `a12EnhancedFull_of_gaps_v8_gen_P6HV8`（ceiling / Good-time 常数泛型）与冻结形
-  `a12EnhancedFull_of_gaps_v8_P6HV8`（`X1 X2 := p6X1std / p6X2std`，`Ct := p6Ctime_C11G7B`）：hP6b 槽逐字，
-  结论 `A12EnhancedFullConclusion_C11F P g` 逐字（生成器 sha 断言，见 G2 块）。
-* `a12EnhancedFull_of_gaps_v8ex_P6HV8`：hspine 槽带 `∃ (Rmod mmod)` 的推论（先取请求，再调 provider；
-  不交换量词）。
-* consumer：冻结 `HSpineTwoLevelTime_C11G7B` ⇒ PB 形槽（投影），故 v8 顶层对任意 `(Rmod, mmod)` 推广 v7two。
-binder 仍只有 hspine（PB 形）与 hP6b‴，**不声称闭合**；本文件 INTEGRATION-ONLY / PROVED 接线（无新 def / Prop）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **A12′ v8 引擎（PB 形 hspine 槽）**：GAPTOP7B `a12EnhancedFull_of_gaps_v7two_gen_C11G7B` 逐字，只改
-(i) 参数 `(Rmod : ℝ) (mmod : ℕ)`；(ii) hspine 槽在 `2 ≤ pB.modelOrder →` 后加单一 PB 前提
-`(Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder) →`；(iii) :99 provider 换 `hpbaseTwoLevel_v8_P6HV8`；
-(iv) :115 `hmake Rmod mmod _ hεR` 多取 `hPB`；(v) spine 调用透传 `hPB`（同一 `pB`）。hP6b 槽与结论逐字。 -/
 theorem a12EnhancedFull_of_gaps_v8_gen_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ) (Ct : ClosedBirthConstants → ℝ≥0)
     (Rmod : ℝ) (mmod : ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -79,7 +58,7 @@ theorem a12EnhancedFull_of_gaps_v8_gen_P6HV8 (P : OrientedThreeStage.{u}) (g : P
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -182,7 +161,6 @@ theorem a12EnhancedFull_of_gaps_v8_gen_P6HV8 (P : OrientedThreeStage.{u}) (g : P
       hwide, ⟨hδanti, hρanti, hδlim⟩, ⟨hwin, hrecent, hlinkS, hlate⟩, hcan, hTD, hwideF,
       fun n => eventSlabsDerivative_qcanSup_P6WR T.toChain _ _ _ W hshift hoffset F hTower n,
       hnom⟩
-  -- 两级 + 时间载荷：`hP6b‴` 在粗 `Γ` 给 history-level TimeCore；空间投影喂旧 S15（`hP6`），完整载荷喂 spine
   have hP6T : CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
       (C2P6_C11GT6.{u} X2 Γ) (Ct Γ) :=
     hP6p hfine hΓs hΓW Cdist _ T (fun j => (hQ j).1) hSCRS F q hTower hdiag haccP6 hradB hordB
@@ -217,14 +195,12 @@ theorem a12EnhancedFull_of_gaps_v8_gen_P6HV8 (P : OrientedThreeStage.{u}) (g : P
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull_C12X F q⟩
 
-/-- **A12′ v8 顶层缺口定理（冻结 ceiling / `C_t*(Γ)`，PB 形 hspine 槽）**：GAPTOP7B 冻结形
-`a12EnhancedFull_of_gaps_v7two_C11G7B` 逐字 + `(Rmod, mmod)` + PB 前提；hP6b 槽逐字（sha 见 G2 块）。 -/
 theorem a12EnhancedFull_of_gaps_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rmod : ℝ) (mmod : ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -260,7 +236,7 @@ theorem a12EnhancedFull_of_gaps_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Met
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -271,14 +247,12 @@ theorem a12EnhancedFull_of_gaps_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Met
   a12EnhancedFull_of_gaps_v8_gen_P6HV8 P g p6X1std_C11GT6.{u} p6X2std_C11GT6.{u}
     p6Ctime_C11G7B.{u} Rmod mmod hspine hP6b
 
-/-- **∃ 形推论**：hspine 槽带 `∃ (Rmod : ℝ) (mmod : ℕ)`（若 NR′ 侧以存在形交付请求）；先取 `(Rmod, mmod)`，
-再由 v8 provider（`∃ Γ ∀ Rmod`）取同一 `pB`。 -/
 theorem a12EnhancedFull_of_gaps_v8ex_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ (Rmod : ℝ) (mmod : ℕ),
       ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -311,16 +285,4 @@ theorem a12EnhancedFull_of_gaps_v8ex_P6HV8 (P : OrientedThreeStage.{u}) (g : P.M
   obtain ⟨Rmod, mmod, hs⟩ := hspine
   exact a12EnhancedFull_of_gaps_v8_P6HV8 P g Rmod mmod hs hP6b
 
-/-! ## consumers -/
-
-/-- consumer (i)：冻结 `hspine‴`（`HSpineTwoLevelTime_C11G7B`）丢弃 PB 前提即喂 PB 形槽 ⇒ v8 顶层对任意
-`(Rmod, mmod)` 给出与 v7two 相同的 A12′ 结论。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) (Rmod : ℝ) (mmod : ℕ)
-    (hs : HSpineTwoLevelTime_C11G7B.{u} P g) (hp : HP6bTwoLevelTime_C11G7B.{u} P g) :
-    A12EnhancedFullConclusion_C11F P g := by
-  obtain ⟨εsp, hεsp, h⟩ := hs
-  exact a12EnhancedFull_of_gaps_v8_P6HV8 P g Rmod mmod
-    ⟨εsp, hεsp, fun hfine S F q hF hq hacc hrad hord _ A hA hw hT =>
-      h hfine S F q hF hq hacc hrad hord A hA hw hT⟩ hp
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

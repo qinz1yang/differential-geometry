@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpbaseReques
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeNRSepC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LargeCapNonResurgeryC11SP
 
-/-!
-# NR′ 接 request-driven provider；CC 的 `(Rn, mn)` 孪生（车道 C12-3，后缀 `_C12P`）
-
-**`N` 是否固定（D-20-9 动作项）**：CC 的 NR 合同（`largeCap_crossing_count_of_nonResurgery_C11SP` 的
-`hNR`）**不含 `N`**；NR 两两核 `nonResurgery_pair_of_tube_C11SP` 的 `∀ N ∃ R m₀` 里 `N` 只出现在
-`hSEP` 的前件（标准解比较的导数阶），结论与 `N` 无关；SEP 接线版 `nonResurgery_pair_of_tube_sep_C11SP`
-写成 `∀ _N`（未用）。故一次 NR 调用只需一组固定 `(D, ε, η, N)`，所需 `(R*, m*)` 有限。本文件取
-`D := transitionEnd + 10`（buffer 点 `‖x‖ ≤ transitionEnd + 10 < D + 1`）、`ε = η = 1`、`N = 0`。
-`(R*, m*)` 仍依赖 Dt 常数 `C`（合同 X），后者可依赖 `Γf`，所以请求放在 `∃ Γ Γf` 之后。
-* `nrPair_request_C12P`：v8 provider（`hpbaseTwoLevel_v8_cap_C12P`）+ SEP 接线版 NR 两两核 ⇒ 同一 `pB`
-  同时给 A12′ `hmake` 的冻结合取、hSL1 / CC 调用约束、NR 的 `R ≤ radius`、`m₀ ≤ order`、`acc ≤ ζ₀`，
-  以及对所有 `params`（radius / order / accuracy 与 `pB` 相同，= CC 合同的 G21 合取）的 NR 两两核
-  结论（剩余前提 = 合同 X + SEP′ 陈述补全，原样保留）。
-* `largeCap_crossing_count_of_nonResurgery_v8_C12P`：CC ⇐ NR 的孪生，NR′ / CC′ 的 `∀ pBase` 调用约束
-  多 `Rn Γf ≤ pBase.modelRadius → mn Γf ≤ pBase.modelOrder`（`Rn mn : ClosedBirthConstants → _` 在
-  `∀ pBase Γf` 前存在）；证明逐字。
-* `ccPrime_premises_request_C12P`：给定 `(ε₀, Rn, mn)`，v8 provider 的同一 `pB` 满足 CC′ 的全部参数前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,17 +10,14 @@ open Set Function Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **NR′ request（PROVISIONAL[X]，由 NR 两两核继承）**：`(R, m₀, ζ₀)` 在 `Γf` 与 `C` 之后求出，
-再向 v8 provider 请求 `(R, m₀)`、`εReserve ≤ ζ₀`；同一 `pB` 付 A12′ `hmake`、hSL1 / CC 调用约束与 NR
-的三条参数前提。 -/
 theorem nrPair_request_C12P (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (hΘ : 0 < Θ)
     (hΘ1 : Θ < 1) :
     ∃ Csep : ℝ, 0 < Csep ∧ ∃ Pc Creset Cbirth : ℝ, 0 < Pc ∧ 0 < Creset ∧ 0 < Cbirth ∧
@@ -124,17 +102,12 @@ theorem nrPair_request_C12P (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : �
   exact hcore H records hcan (hR.trans_eq hr.symm) (hm.trans_eq ho.symm)
     ((ha.trans_le hb.1).trans hεζ)
 
-/-! ## CC′ ⇐ NR′（`(Rn, mn)` 调用约束孪生） -/
-
-/-- **CC′ ⇐ NR′（PROVED，条件归约）**：`largeCap_crossing_count_of_nonResurgery_C11SP` 逐字，只在
-`hNR` 与结论的 `∀ pBase` 调用约束里加 `Rn Γf ≤ pBase.modelRadius → mn Γf ≤ pBase.modelOrder`
-（`∃ Rn mn` 紧接 `θbar`）。 -/
 theorem largeCap_crossing_count_of_nonResurgery_v8_C12P (P : OrientedThreeStage.{u})
     (g : P.Metric)
     (hNR : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -187,7 +160,7 @@ theorem largeCap_crossing_count_of_nonResurgery_v8_C12P (P : OrientedThreeStage.
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -251,8 +224,6 @@ theorem largeCap_crossing_count_of_nonResurgery_v8_C12P (P : OrientedThreeStage.
   rcases lt_or_gt_of_ne hne with hlt | hlt
   · exact hNRA e₁ e₂ hf₁ hl₁ hf₂ hl₂ hlt ⟨b₁, z₁, h11, h12, h13, h14⟩ b₂ z₂ h21 h22 h24 h23
   · exact hNRA e₂ e₁ hf₂ hl₂ hf₁ hl₁ hlt ⟨b₂, z₂, h21, h22, h23, h24⟩ b₁ z₁ h11 h12 h14 h13
-/-- **CC′ 的参数前提由 v8 provider 的同一 `pB` 付**：给定 NR′ / CC′ 的 `(ε₀, Rn, mn)`，在 `Γf` 处请求
-`(Rn Γf, mn Γf)`、`εReserve ≤ ε₀`；同一 `pB` 给 A12′ `hmake` 的冻结合取与 CC′ 的五条参数前提。 -/
 theorem ccPrime_premises_request_C12P (P : OrientedThreeStage.{u}) (g : P.Metric) (ε₀ : ℝ)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ) :
     ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf_C11G2.{u} Γf Γ ∧
@@ -273,24 +244,4 @@ theorem ccPrime_premises_request_C12P (P : OrientedThreeStage.{u}) (g : P.Metric
   obtain ⟨hacc, hrad, hord⟩ := pBase_bounds_of_reserve_C11W6 hbase hres
   exact ⟨pB, prepared, ⟨hbase, hdist, hres, hcollar, hstep⟩, hacc.trans hε₀, hrad, hord, hR, hm⟩
 
-/-- consumer：NR′ 请求在 `Γf` 之后（Dt 常数取 `C := Γf.Ctime`，`(R, m₀, ζ₀)` 随之求出）、
-`εReserve ≤ ζ₀`：同一 `pB` 上 NR 的三条参数前提成立（`params`
-与 `pB` 同 radius / order / accuracy，即 CC 合同里的 G21 合取）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
-    ∃ Γf : ClosedBirthConstants, Γf.epsilon ≤ epsW_CXOU2.{u} ∧ ∃ (R ζ₀ : ℝ) (m₀ : ℕ),
-      ∀ εReserve : ℝ, 0 < εReserve → εReserve ≤ ζ₀ →
-      ∃ (pB : CutoffParameters) (_ : ClosedBirthPreparedClass pB Γf P g 1),
-        ∀ params : CutoffParameters, params.modelRadius = pB.modelRadius →
-          params.modelOrder = pB.modelOrder → params.modelAccuracy = pB.modelAccuracy →
-          R ≤ params.modelRadius ∧ m₀ ≤ params.modelOrder ∧ params.modelAccuracy ≤ ζ₀ ∧
-          capWindowRadius_C11E + 1 ≤ params.modelRadius ∧ 2 ≤ params.modelOrder := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, Γf, _, _, _, _, hW, hreq₀⟩ :=
-    nrPair_request_C12P.{u} P g Θ hΘ hΘ1
-  refine ⟨Γf, hW, ?_⟩
-  obtain ⟨R, _, m₀, _, ζ₀, _, _, _, _, hreq⟩ := hreq₀ Γf.Ctime
-  refine ⟨R, ζ₀, m₀, fun εReserve hε hεζ => ?_⟩
-  obtain ⟨pB, prepared, -, ⟨hacc, hrad, hord⟩, hR, hm, -⟩ := hreq εReserve hε hεζ
-  exact ⟨pB, prepared, fun params hr ho ha => ⟨hR.trans_eq hr.symm, hm.trans_eq ho.symm,
-    (ha.trans_le hacc).trans hεζ, hrad.trans_eq hr.symm, hord.trans_eq ho.symm⟩⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

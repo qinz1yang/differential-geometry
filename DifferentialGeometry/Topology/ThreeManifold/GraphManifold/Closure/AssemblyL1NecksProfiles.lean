@@ -4,44 +4,16 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: one-dimensional profiles of the necks
-
-Lane ASM-L1e. The neck of a rim is `N (z, τ) = M̂ (z, g (8 τ))` for a master bicollar `M̂` whose
-rim part is `rimChart (θ(z), f (8 (‖z‖ - 1)), s)` (lane notes in `build-logs/resume/state-ASM-L1e.md`).
-This file provides the one-dimensional and radial ingredients.
-
-* `planeUnit z`: the circle point of the direction of a nonzero vector of the plane
-  (`planeOfCircle (planeUnit z) = ‖z‖⁻¹ • z`), smooth off the origin.
-* `diskClamp w`: `w` as a point of the closed disk when `‖w‖ ≤ 1` (the centre otherwise).
-* `exists_compression_profile`: a smooth function with positive derivative, the identity on
-  `[c₁, c₂]` and with values in `(c₁ - κ, c₂ + κ)`: the primitive of
-  `B + (1 - B) θ / (1 + t²)` with a plateau `B` (smooth transitions) and a small `θ`. It compresses
-  the rim-chart coordinates of the closed neck box into the open rim box.
-* `standardRimRounding_comp_nonpos_iff`: strictly increasing reparametrizations of both coordinates
-  that are the identity on `[0, 3/4]` preserve the ball–handle side `{ψ ≤ 0}` of the standard rim
-  rounding (the fillet lies in the band `x + y < 3/4`).
-* radial maps `z ↦ φ (‖z‖²) • z`: smoothness, norm, injectivity and bijectivity of the differential
-  (`radialMap`).
-* `exists_handleRadialProfile`: the radial profile `P` of the handle side of a neck: smooth,
-  `P 1 = 1`, `P > 0` and `r ↦ r P (r²)` strictly increasing on `[0, 1]`, and
-  `r P (r²) = ρ (8 (r - 1))` near the rim (`1 - 11/128 ≤ r ≤ 1`), so that the handle side of the
-  neck is the rim chart in the handle's product coordinates there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Real
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-! ## The direction of a vector of the plane -/
-
-/-- The circle point of the direction of a vector of the plane (`1` at the origin). -/
 def planeUnit (z : EuclideanSpace ℝ (Fin 2)) : Circle :=
   unitOf (Complex.orthonormalBasisOneI.repr.symm z)
 
@@ -80,7 +52,6 @@ theorem contMDiffOn_planeUnit :
   have := congrArg Complex.orthonormalBasisOneI.repr h0
   simpa only [LinearIsometryEquiv.apply_symm_apply, map_zero] using this
 
-/-- `w` as a point of the closed disk when `‖w‖ ≤ 1`, the centre otherwise. -/
 def diskClamp (w : EuclideanSpace ℝ (Fin 2)) : ClosedCell 2 :=
   if h : ‖w‖ ≤ 1 then ⟨w, h⟩ else ⟨0, by simp⟩
 
@@ -88,9 +59,6 @@ theorem diskClamp_val {w : EuclideanSpace ℝ (Fin 2)} (h : ‖w‖ ≤ 1) :
     (diskClamp w : EuclideanSpace ℝ (Fin 2)) = w := by
   rw [diskClamp, dite_eq_left h]
 
-/-! ## Compression profiles -/
-
-/-- A smooth plateau: `1` on `[c₁, c₂]`, `0` off `(c₁ - δ, c₂ + δ)`, values in `[0, 1]`. -/
 def plateau (c₁ c₂ δ t : ℝ) : ℝ :=
   smoothTransition ((t - (c₁ - δ)) / δ) * smoothTransition ((c₂ + δ - t) / δ)
 
@@ -131,7 +99,6 @@ theorem plateau_eq_zero_of_ge {c₁ c₂ δ t : ℝ} (hδ : 0 < δ) (ht : t ≤ 
   rw [smoothTransition.zero_of_nonpos (x := (t - (c₁ - δ)) / δ), zero_mul]
   exact div_nonpos_of_nonpos_of_nonneg (by linarith) hδ.le
 
-/-- The integrable weight `1 / (1 + t²)` (total mass `π`). -/
 def rimWeight (t : ℝ) : ℝ := 1 / (1 + t ^ 2)
 
 theorem contDiff_rimWeight : ContDiff ℝ ∞ rimWeight := by
@@ -147,7 +114,6 @@ theorem rimWeight_le_one (t : ℝ) : rimWeight t ≤ 1 := by
   rw [div_le_one (by positivity)]
   nlinarith [sq_nonneg t]
 
-/-- The integrand of the compression profile. -/
 def compressionDensity (c₁ c₂ δ θ t : ℝ) : ℝ :=
   plateau c₁ c₂ δ t + (1 - plateau c₁ c₂ δ t) * (θ * rimWeight t)
 
@@ -181,7 +147,6 @@ theorem compressionDensity_eq_one {c₁ c₂ δ θ t : ℝ} (hδ : 0 < δ) (ht :
   rw [plateau_eq_one hδ ht]
   ring
 
-/-- The integral of the plateau over `[c₂, y]` is at most `δ`. -/
 theorem integral_plateau_right_le {c₁ c₂ δ : ℝ} (hδ : 0 < δ) {y : ℝ} (hy : c₂ ≤ y) :
     ∫ t in c₂..y, plateau c₁ c₂ δ t ≤ δ := by
   have hint : ∀ a b : ℝ, IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume a b :=
@@ -207,7 +172,6 @@ theorem integral_plateau_right_le {c₁ c₂ δ : ℝ} (hδ : 0 < δ) {y : ℝ} 
         _ = δ := by simp
     linarith
 
-/-- The integral of the plateau over `[y, c₁]` is at most `δ`. -/
 theorem integral_plateau_left_le {c₁ c₂ δ : ℝ} (hδ : 0 < δ) {y : ℝ} (hy : y ≤ c₁) :
     ∫ t in y..c₁, plateau c₁ c₂ δ t ≤ δ := by
   have hint : ∀ a b : ℝ, IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume a b :=
@@ -243,8 +207,6 @@ theorem integral_weight_le {θ : ℝ} (hθ : 0 < θ) (a b : ℝ) :
   have : arctan b - arctan a < π := by linarith
   exact mul_lt_mul_of_pos_left this hθ
 
-/-- **Compression profile.** A smooth function with positive derivative, the identity on
-`[c₁, c₂]`, with values in `(c₁ - κ, c₂ + κ)`. -/
 theorem exists_compression_profile {c₁ c₂ κ : ℝ} (hc : c₁ < c₂) (hκ : 0 < κ) :
     ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ (∀ y, 0 < deriv g y) ∧ (∀ y ∈ Icc c₁ c₂, g y = y) ∧
       ∀ y, c₁ - κ < g y ∧ g y < c₂ + κ := by
@@ -292,7 +254,6 @@ theorem exists_compression_profile {c₁ c₂ κ : ℝ} (hc : c₁ < c₂) (hκ 
       · have := hmono.monotone hy
         linarith
       · push Not at hy
-        -- `g y = c₁ - ∫_y^{c₁} h`
         have hsplit := intervalIntegral.integral_add_adjacent_intervals (hint c₁ y) (hint y c₁)
         rw [intervalIntegral.integral_same] at hsplit
         have hP : IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume y c₁ :=
@@ -331,10 +292,6 @@ theorem exists_compression_profile {c₁ c₂ κ : ℝ} (hc : c₁ < c₂) (hκ 
         change c₁ + ∫ t in c₁..y, h t < c₂ + κ
         linarith
 
-/-! ## Reparametrizations preserving the rounded side -/
-
-/-- Strictly increasing reparametrizations of both rim coordinates that are the identity on
-`[0, 3/4]` preserve the ball–handle side `{ψ ≤ 0}` of the standard rim rounding. -/
 theorem standardRimRounding_comp_nonpos_iff {f g : ℝ → ℝ} (hf : StrictMono f)
     (hg : StrictMono g) (hf0 : ∀ x ∈ Icc (0 : ℝ) (3 / 4), f x = x)
     (hg0 : ∀ y ∈ Icc (0 : ℝ) (3 / 4), g y = y) {x y : ℝ} :
@@ -398,9 +355,6 @@ theorem standardRimRounding_comp_nonpos_iff {f g : ℝ → ℝ} (hf : StrictMono
       simp only at hband
       rwa [hf0 x ⟨hx.le, by linarith⟩, hg0 y ⟨hy.le, by linarith⟩]
 
-/-! ## Radial maps of the plane -/
-
-/-- The radial map `z ↦ φ (‖z‖²) • z`. -/
 def radialMap (φ : ℝ → ℝ) (z : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 2) :=
   φ (‖z‖ ^ 2) • z
 
@@ -411,7 +365,6 @@ theorem norm_radialMap {φ : ℝ → ℝ} (z : EuclideanSpace ℝ (Fin 2)) :
     ‖radialMap φ z‖ = |φ (‖z‖ ^ 2)| * ‖z‖ := by
   rw [radialMap, norm_smul, Real.norm_eq_abs]
 
-/-- The differential of a radial map. -/
 theorem hasFDerivAt_radialMap {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (z : EuclideanSpace ℝ (Fin 2)) :
     HasFDerivAt (radialMap φ)
       (φ (‖z‖ ^ 2) • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2)) +
@@ -425,7 +378,6 @@ theorem hasFDerivAt_radialMap {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (z 
     exact hd.comp_hasFDerivAt z h1
   exact h2.smul (hasFDerivAt_id z)
 
-/-- The differential of a radial map is bijective where `φ (r²) ≠ 0` and `(r φ (r²))' ≠ 0`. -/
 theorem bijective_fderiv_radialMap {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     {z : EuclideanSpace ℝ (Fin 2)} (h0 : φ (‖z‖ ^ 2) ≠ 0)
     (h1 : φ (‖z‖ ^ 2) + 2 * ‖z‖ ^ 2 * deriv φ (‖z‖ ^ 2) ≠ 0) :
@@ -455,7 +407,6 @@ theorem bijective_fderiv_radialMap {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ
     exact (smul_eq_zero.mp hv).resolve_left h0
   exact ⟨hinj, (LinearMap.injective_iff_surjective (f := L.toLinearMap)).mp hinj⟩
 
-/-- The radial derivative of `r ↦ r P (r²)`. -/
 theorem hasDerivAt_mul_comp_sq {P : ℝ → ℝ} (hP : ContDiff ℝ ∞ P) (r : ℝ) :
     HasDerivAt (fun r : ℝ => r * P (r ^ 2)) (P (r ^ 2) + 2 * r ^ 2 * deriv P (r ^ 2)) r := by
   have hd : HasDerivAt P (deriv P (r ^ 2)) (r ^ 2) := ((hP.differentiable (by simp)) _).hasDerivAt
@@ -471,8 +422,6 @@ theorem deriv_mul_comp_sq {P : ℝ → ℝ} (hP : ContDiff ℝ ∞ P) (r : ℝ) 
     deriv (fun r : ℝ => r * P (r ^ 2)) r = P (r ^ 2) + 2 * r ^ 2 * deriv P (r ^ 2) :=
   (hasDerivAt_mul_comp_sq hP r).deriv
 
-/-- A radial map whose profile `r ↦ r φ (r²)` is strictly increasing on `[0, R]`, with `φ > 0`
-there, is injective on the closed ball of radius `R`. -/
 theorem radialMap_injOn {φ : ℝ → ℝ} {R : ℝ}
     (hpos : ∀ r, 0 ≤ r → r ≤ R → 0 < φ (r ^ 2))
     (hmono : StrictMonoOn (fun r : ℝ => r * φ (r ^ 2)) (Icc 0 R)) :
@@ -489,12 +438,9 @@ theorem radialMap_injOn {φ : ℝ → ℝ} {R : ℝ}
     exact this
   exact smul_right_injective _ (hpos _ (norm_nonneg _) hz).ne' h'
 
-/-! ## The radial profile of the handle side -/
-
 theorem sqrt_sq_of_nonneg' {r : ℝ} (hr : 0 ≤ r) : √(r ^ 2) = r :=
   Real.sqrt_sq hr
 
-/-- The radial profile of the handle side of a neck. -/
 def handleRadialProfile (ρ : ℝ → ℝ) (t : ℝ) : ℝ :=
   ρ (-3 / 4) + smoothTransition ((t - (233 / 256) ^ 2) / ((117 / 128) ^ 2 - (233 / 256) ^ 2)) *
     (ρ (8 * (√t - 1)) / √t - ρ (-3 / 4))
@@ -507,7 +453,6 @@ theorem handleRadialProfile_mul_sq (ρ : ℝ → ℝ) {r : ℝ} (hr : 0 < r) :
   rw [sqrt_sq_of_nonneg' hr.le]
   field_simp
 
-/-- **The radial profile of the handle side.** -/
 theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ} (hρ : ContDiff ℝ ∞ ρ)
     (hρ0 : ρ 0 = 1) (hρd : ∀ x ∈ Ioc (-a) 0, 0 < ρ x ∧ 0 < deriv ρ x) :
     ∃ P : ℝ → ℝ, ContDiff ℝ ∞ P ∧ P 1 = 1 ∧ (∀ s, 0 ≤ s → s ≤ 1 → 0 < P s) ∧
@@ -532,7 +477,6 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
   set lam : ℝ := ρ (-3 / 4) with hlamdef
   have hmem34 : (-3 / 4 : ℝ) ∈ Ioc (-a) 0 := ⟨by linarith, by norm_num⟩
   have hlam : 0 < lam := (hρd _ hmem34).1
-  -- `ρ` is increasing on `[-3/4, 0]`
   have hρmono : StrictMonoOn ρ (Icc (-3 / 4) 0) := by
     apply strictMonoOn_of_deriv_pos (convex_Icc _ _) hρ.continuous.continuousOn
     intro x hx
@@ -593,7 +537,7 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
         convert hblend using 1 <;> ring
   · intro r hr0 hr1
     by_cases hrt : r ^ 2 < t₀
-    · -- near the centre the profile is linear
+    ·
       have hev : (fun r : ℝ => r * handleRadialProfile ρ (r ^ 2)) =ᶠ[𝓝 r] fun r => lam * r := by
         have hopen : IsOpen {r : ℝ | r ^ 2 < t₀} :=
           isOpen_lt (continuous_pow 2) continuous_const
@@ -614,7 +558,6 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
         linarith
       have hrpos : 0 < r := by linarith
       have hx : 8 * (r - 1) ∈ Ioc (-a) 0 := ⟨by linarith, by linarith⟩
-      -- the profile near `r`
       set F : ℝ → ℝ := fun r => lam * r + β (r ^ 2) * (ρ (8 * (r - 1)) - lam * r) with hF
       have hev : (fun r : ℝ => r * handleRadialProfile ρ (r ^ 2)) =ᶠ[𝓝 r] F := by
         filter_upwards [Ioi_mem_nhds hrpos] with r' hr'
@@ -665,4 +608,4 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
       from hβ1 (r ^ 2) (by rw [ht₁]; nlinarith)]
     ring
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

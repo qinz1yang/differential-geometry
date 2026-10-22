@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPartitionBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTorusNoDiskBCF
 
-/-!
-# Consumer of the BCF03 G7 partition: `hdisk` PROVED on this route (lane S-BCF03b, G27 / G28)
-
-`BoundaryGaf02ChainE.hdisk_of_partition_BCF`: the input `hdisk` of the cusp dichotomy (a cusp
-front off `X₃` misses `P_e`), proved from the first conjunct of G7
-(`bcf03_face_partition_part1_BCF`, whose inputs are the F1 numerics, BCF02's five remaining
-conjuncts and the strengthened corner record) and the torus count of FC40
-(`cuspFront_disjoint_edgePiece_BCF`). It is not an assumption of the final theorem; the cusp
-branch `cuspFace_V2b_OBD` (O-BD1) consumes it together with the closedness of `P_e` (G20).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`hdisk` proved on the BCF03 route**: a cusp front off `X₃` misses the edge piece. -/
 theorem hdisk_of_partition_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

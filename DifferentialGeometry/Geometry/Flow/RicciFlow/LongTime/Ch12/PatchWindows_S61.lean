@@ -2,18 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 
 set_option autoImplicit false
 
-/-! # CH12-S61 G1b: window core of `persistentModelPatch_of_windows_S61` (see PatchCore_S61). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem patch_core_S61 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem patch_core_S61 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (H : FiniteVolumeHyperbolicModel.{u}) {T start : ℝ} (hT : 0 < T) (hTs : T ≤ start)
     (α θ : ℝ → ℝ) (B : ℝ) (hB : 0 ≤ B) (hθ : ContDiff ℝ ∞ θ)
     (hθrange : ∀ s, θ s ∈ Icc (0 : ℝ) 1) (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0)
@@ -170,4 +168,4 @@ theorem patch_core_S61 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inter
       rwa [dyadicIndex_eq_CX5 hT ht] at this)
     (fun t ht _ k hk' p hp => hraw0 t ht k hk' p hp) hmetric
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

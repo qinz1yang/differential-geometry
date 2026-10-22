@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -85,4 +85,4 @@ theorem discardedCap_positive (b : E.trace.tubes.Boundary) (hb : E.trace.capDisc
       (congrArg Neg.neg hpres')
   · simpa only [hside, ite_true, one_smul] using hpres'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition

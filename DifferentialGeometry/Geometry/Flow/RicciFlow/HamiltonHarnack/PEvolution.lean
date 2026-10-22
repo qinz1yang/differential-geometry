@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -360,4 +360,4 @@ theorem hamiltonP_evolution
   rw [hamiltonPHeatComponent]
   linear_combination hRegroup + hCommA - hCommB
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -4,7 +4,6 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Const
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Analysis

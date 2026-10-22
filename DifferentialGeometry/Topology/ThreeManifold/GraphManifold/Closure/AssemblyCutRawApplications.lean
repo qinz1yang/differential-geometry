@@ -1,36 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutRaw
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
-/-!
-# Applications of the pure torus assembly (B3 → raw)
-
-Concrete consumers of `Closure/AssemblyCutRaw.lean`.
-
-* `exists_rawGraphPresentation_of_torusProduct_pieces`: pieces that are `T² × I`
-  (`annulusRawPresentation`, `Closure/BasicModels.lean:65`).
-* `exists_rawGraphPresentation_of_basicModel_pieces`: pieces that are solid tori, twisted interval
-  bundles over the Klein bottle, or `T² × I`.
-* `exists_rawGraphPresentation_of_selfSeam_torusProduct`: the exact output shape of L3-cut (one piece,
-  one self-seam, the piece a `T² × I`, no port) gives the raw presentation L3-T² asks for, together
-  with the B3 torus presentation and its counts.
-* `annulusRegularCutData`: an actual regular cut (`T² × I` as one piece of itself, no seam, the two
-  ports of `annulusRawPresentation`), and `annulusRegularCutData_assembly`: its B3 presentation keeps
-  the ports on the whole half collar, and the pure assembly gives a raw presentation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **Torus-product pieces** (the L3-T² piece shape). -/
 theorem exists_rawGraphPresentation_of_torusProduct_pieces {W : CompactCarrier.{u}} {n : ℕ}
     {E : BoundaryTori W n} (D : RegularCutData W E)
     (he : ∀ j, Nonempty (annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, 𝓡∂ 3⟯
@@ -39,8 +21,6 @@ theorem exists_rawGraphPresentation_of_torusProduct_pieces {W : CompactCarrier.{
   exists_rawGraphPresentation_of_regularCutData D fun j =>
     ⟨annulusCircleCarrier.{u}, ⟨annulusRawPresentation.{u}⟩, he j⟩
 
-/-- **Basic-model pieces**: solid tori, twisted interval bundles over the Klein bottle and
-`T² × I`. -/
 theorem exists_rawGraphPresentation_of_basicModel_pieces {W : CompactCarrier.{u}} {n : ℕ}
     {E : BoundaryTori W n} (D : RegularCutData W E)
     (he : ∀ j,
@@ -57,9 +37,6 @@ theorem exists_rawGraphPresentation_of_basicModel_pieces {W : CompactCarrier.{u}
   · exact ⟨mobiusBundleCarrier.{u}, ⟨twistedIBundleRawPresentation.{u}⟩, h⟩
   · exact ⟨annulusCircleCarrier.{u}, ⟨annulusRawPresentation.{u}⟩, h⟩
 
-/-- **One piece, one self-seam, piece `T² × I`** (the exact output shape of L3-cut): a raw
-presentation of `W`, and the B3 torus presentation with one component (a `T² × I`), one pairing
-torus with both sides on it, and no external torus. -/
 theorem exists_rawGraphPresentation_of_selfSeam_torusProduct {W : CompactCarrier.{u}}
     (D : RegularCutData W (BoundaryTori.empty W)) (h1 : D.count = 1) (hs : D.seamCount = 1)
     (hself : ∀ c, D.side c true = D.side c false)
@@ -74,26 +51,21 @@ theorem exists_rawGraphPresentation_of_selfSeam_torusProduct {W : CompactCarrier
     D.toTorusPresentation, h1, hs, rfl, hself,
     fun i => ⟨((he i).some.trans (D.pieceDiffeomorph i)).symm⟩⟩
 
-/-! ### A concrete regular cut: `T² × I` as one piece with its two raw ports -/
-
-/-- `T² × I` as one piece of itself (the identity map). -/
 def annulusSelfPiece : PieceFold annulusCircleCarrier.{u} where
-  Piece := GC.Seifert.productSet.{u} 2
-  charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (GC.Seifert.productSet.{u} 2))
-  manifold := (inferInstance : IsManifold (𝓡∂ 3) ∞ (GC.Seifert.productSet.{u} 2))
+  Piece := DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2
+  charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
+  manifold := (inferInstance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
   compact := annulusCircleCarrier.{u}.compact
   connected := annulusCircleCarrier_connectedSpace
   map := id
   smooth := by
-    change ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (id : GC.Seifert.productSet.{u} 2 → GC.Seifert.productSet.{u} 2)
+    change ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (id : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2 → DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2)
     exact contMDiff_id
   mfderiv_bijective q := by
-    change Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) (id : GC.Seifert.productSet.{u} 2 → GC.Seifert.productSet.{u} 2) q)
+    change Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) (id : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2 → DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2) q)
     rw [mfderiv_id]
     exact bijective_id
 
-/-- The regular cut of `T² × I` with one piece, no seam, and the two external tori of
-`annulusRawPresentation`. -/
 def annulusRegularCutData :
     RegularCutData annulusCircleCarrier.{u} annulusRawPresentation.{u}.external where
   count := 1
@@ -134,9 +106,6 @@ def annulusRegularCutData :
   external_exhausted := annulusRawPresentation.{u}.external_exhausted
   external_seam_disjoint _ c := c.elim0
 
-/-- The B3 presentation of the concrete cut: one component, no pairing torus, two external tori
-equal to the ports of `annulusRawPresentation` on the whole half collar; and a raw presentation
-of `T² × I` through the pure torus assembly. -/
 theorem annulusRegularCutData_assembly :
     annulusRegularCutData.{u}.toTorusPresentation.components.count = 1 ∧
       annulusRegularCutData.{u}.toTorusPresentation.pairing.count = 0 ∧
@@ -149,4 +118,4 @@ theorem annulusRegularCutData_assembly :
     exists_rawGraphPresentation_of_torusProduct_pieces annulusRegularCutData.{u} fun _ =>
       ⟨Diffeomorph.refl annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier ∞⟩⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

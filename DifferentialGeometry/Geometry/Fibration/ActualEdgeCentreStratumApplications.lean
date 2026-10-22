@@ -2,32 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeCentreStratum
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementIndexApplications
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
-/-!
-# FDC01's stratum step on the producer's tail, and the replacement index without a stratum input
-
-Blueprint `master207B.tex`, FDC01 (B:7186–7190 and B:7217–7238), on the final family
-`LocalChartPacketsC14D`:
-
-* `eventually_edge_centre_one_stratum_FDC2` (binding): on LC20's eventual tail of the standing
-  closed sequence (`exists_eventual_rank_exclusion`, LC18's threshold), for every scale `ρ` in
-  LC02's window (which `eventually_nonempty_localChartPacketsC14D` outputs next to the family,
-  with `Λ₀` its `Λ`), all LC16 thresholds with `β 3` at most LC18's threshold and
-  `β 2 < 10⁻⁶`, qualities `b, s < 10⁻⁶`, and every family `LocalChartPacketsC14D` on that
-  scale: every selected edge centre outside the zero stratum is a one-stratum point. No
-  three-splitting hypothesis remains.
-* `eventually_fdc01_replacement_index_FDC2` (consumer): FDC01's replacement index
-  (`fdc01_replacement_index_C14D`) on the same tail with its input "`p_i` is one-stratum" replaced
-  by "`p_i` is not zero-stratum" — the form in which FDC01 obtains it (the zero exclusion,
-  B:7177–7185, needs ZSP02's `int Z`, i.e. the final map).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,9 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **FDC01's stratum step on LC20's tail** (`LocalChartPacketsC14D`): for every scale in LC02's
-window, `β 3` at most LC18's threshold, `β 2, b, s < 10⁻⁶` and every final family on that scale,
-a selected edge centre outside the zero stratum is a one-stratum point. -/
 theorem eventually_edge_centre_one_stratum_FDC2 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Y : ℕ → Type) [∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E3 (Y i)]
@@ -71,10 +49,6 @@ theorem eventually_edge_centre_one_stratum_FDC2 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ�
   exact P.edge.mem_stratum_one_of_not_zero_FDC2 hb hs hβ2 hj
     ((hi j (ρY j) (hρY j) (hwin j).1 (hwin j).2).1 (βY 3) hβ3) h0
 
-/-- **FDC01's replacement edge index on the producer's tail** (`LocalChartPacketsC14D`): the
-conclusion of `fdc01_replacement_index_C14D` for an edge index `j` whose centre is nonslim and NOT
-zero-stratum (the one-stratum input is supplied by `eventually_edge_centre_one_stratum_FDC2`): some
-selected edge index `k ∈ J_e(j)` has `d(q, k) < 7Δρ(k)`, `|η_k(q)| < 2Δ` and `ζ_k(q) = 1`. -/
 theorem eventually_fdc01_replacement_index_FDC2 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

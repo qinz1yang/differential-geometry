@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSectio
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInteriorRM1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersVerticalConfigG6C
 
-/-!
-# BCF02 rim clauses, G2b: the corner section on the horizontal face (lane S-RIM81)
-
-External review 81 (b). At a point `p` of the horizontal edge face `H_e = ∂M₂ ∩ X₂` on the rim
-`T = 4Δ`, `face_complete` gives an active label `ℓ`, `local_single` makes the other labels positive
-near `p`, `face_smooth` and `transverse` make `(h_ℓ ∘ f₂, T)` a submersion at the INTERIOR point `p`
-onto `ℝ²`. The local section `s` of `(h_ℓ ∘ f₂, T)` (`exists_section_of_surjective_pair_RM1`) then
-parametrizes a coordinate square `(u, T)` around `p` in which, below the rim (`T ≤ 4Δ`), `M₂` is
-`{u ≥ 0}` with interior `{u > 0}` (`face_complete` through
-`mem_interior_M₂_of_faces_pos_RM1`) and `{u < 0}` misses `M₂`.
-
-* `BoundaryGaf02ChainE.exists_corner_section_RM1`: the section with the three clauses.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,10 +39,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The corner section** at a point of `H_e` on the rim: a continuous local section `s` of
-`(h_ℓ ∘ f₂, T)` over an open `V ∋ (0, 4Δ)`, inside any neighbourhood `N` of `p` and the edge parent,
-with `T (s y) = y.2`; below the rim a positive first coordinate gives an interior point of `M₂`
-and a negative one leaves `M₂`. -/
 theorem exists_corner_section_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {Kc : BoundaryCompactSlimChoiceV2 Bs}
     (er : BoundaryRelativeEdgeRestrictionV2 Kc) {p : W.Carrier} (hpH : p ∈ Kc.horizontalFace)
@@ -86,7 +68,6 @@ theorem exists_corner_section_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (C.heightRatio_contMDiff_BAUGD p).of_le (by simp)
   obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := exists_section_of_surjective_pair_RM1 hint hu hTs
     (er.transverse ℓ p hpX hℓ hT) hN'
-  -- the points of the section below the rim lie in `X₂`, with the other labels positive
   have hq : ∀ y ∈ V, y.2 ≤ 4 * Δ → s y ∈ Bs.source 1 ∧
       ∀ ℓ', ℓ' ≠ ℓ → 0 < er.faceFun ℓ' (C.toChain.stageMap 1 (s y)) := by
     intro y hy hy2

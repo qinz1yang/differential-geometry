@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter
 open DifferentialGeometry.Tensor.Coordinates
@@ -66,7 +66,7 @@ theorem tendsto_connectionDifferenceSq_zero_of_chartChristoffel
     g₁ g₀ x (fun t => connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) hgram
     (connectionDifferenceLowAt_chart_tendsto_zero g₁ g₂ g₀ x hgram hconn₁ hconn₂)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 

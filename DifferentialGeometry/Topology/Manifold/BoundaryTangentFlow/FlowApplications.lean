@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
 
-/-!
-# Consumers of the flow of a boundary-tangent field
-
-The flow of `exists_flow_of_boundary_curve_tangent_field` consists of diffeomorphisms, so it preserves
-the boundary, and its time `-t` map inverts its time `t` map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +9,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold.BoundaryTangentFlow
 
-/-- A diffeomorphism maps boundary points exactly to boundary points. -/
 theorem isBoundaryPoint_diffeomorph_apply_iff {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] (Ψ : M ≃ₘ⟮I, I⟯ M) {q : M} :
@@ -30,7 +22,6 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]
   [CompactSpace M] [T2Space M]
 
-/-- The flow of a boundary-tangent field preserves the boundary, and `Φ (-t)` inverts `Φ t`. -/
 theorem exists_boundaryPreserving_flow_of_boundary_curve_tangent_field
     (X : (q : M) → TangentSpace (𝓡∂ (n + 1)) q)
     (hX : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞

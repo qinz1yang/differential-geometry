@@ -4,13 +4,11 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Diagonal helper: from thresholds `T w` build a positive antitone-to-zero `acc` on `[S 0, ∞)`
-with `T (acc t) ≤ t` for all `t ≥ S 0`, and `S 0 > 0`. -/
 theorem diagonal_accuracy_S11 (T : ℝ → ℝ) :
     ∃ (start : ℝ) (acc : ℝ → ℝ), 0 < start ∧ (∀ t, start ≤ t → 0 < acc t) ∧
       AntitoneOn acc (Ici start) ∧ (∀ ε : ℝ, 0 < ε → ∃ T' : ℝ, ∀ t, T' ≤ t → acc t < ε) ∧
@@ -67,12 +65,8 @@ theorem diagonal_accuracy_S11 (T : ℝ → ℝ) :
   · intro t ht
     exact (hST (N t)).trans (hN_le t ht)
 
-/-- CH12-R1 §1.1 / D-R1-1: the empty family is a *conditional* inhabitant.  If for every fixed
-`w > 0` the `w`-thick part of the normalized slices is eventually empty (the exact negation of the
-hypothesis of `thick_covered`), then there are buffered persistent cores with `count = 0`
-(accuracy chosen by a diagonal argument). -/
 def BufferedPersistentCores.ofEmpty_S11
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hempty : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ (t : ℝ) (ht : 0 < t), T ≤ t →
       ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p =
@@ -113,7 +107,7 @@ def BufferedPersistentCores.ofEmpty_S11
     buffer_error := fun i => i.elim0 }
 
 theorem BufferedPersistentCores.ofEmpty_count_S11
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hempty : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ (t : ℝ) (ht : 0 < t), T ≤ t →
       ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p =
@@ -123,4 +117,4 @@ theorem BufferedPersistentCores.ofEmpty_count_S11
         False) :
     (BufferedPersistentCores.ofEmpty_S11 F K hempty).count = 0 := rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

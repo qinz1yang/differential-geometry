@@ -3,36 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NeckBox
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksBallChartApplications
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: the neck of one rim (E2)
-
-Lane ASM-L1e3, group G2. The neck of rim `(k, b)` of a ball–handle cycle, at scale `ε = 1/8`, is
-the master bicollar (E2b, `AssemblyL1NecksMaster.lean`, lane ASM-L1m) read with a compressed height:
-`N (z, τ) = masterMap … (z, g (8 τ))` on `neckDomain (9/64)`, where
-* the ball chart `Bh` of the ball at the rim is `BallHandleCycle.exists_ballCharts` (from `hint`);
-* the radial profile `P` of the handle side is `exists_handleRadialProfile`;
-* the ball-side collar `G` is E2a (`exists_ballSideCollar`, `AssemblyL1NecksCollar.lean`), whose
-  hypotheses on the cycle are `BallHandleCycle.norm_eq_one_of_mem_endDisk`,
-  `BallHandleCycle.endDisk_subset_ballChart_image`,
-  `BallHandleCycle.eq_zero_or_eq_one_of_mem_ballChart_image`;
-* the rim and height compressions are `exists_rimCompression`, `exists_heightCompression`;
-* `isLocalDiffeomorphAt_neckHeight`: `(z, τ) ↦ (z, g (8 τ))` is a local diffeomorphism.
-
-**E2** `BallHandleCycle.exists_rimNeck` (frozen statement of
-`build-logs/scratch/ASM-L1e2/Targets.lean`, with `hσ1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1e3R : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -46,9 +27,6 @@ local instance diskCharts_ASML1e3R : ChartedSpace (EuclideanHalfSpace 2) (Closed
 local instance diskSmooth_ASML1e3R : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-! ## The neck height coordinate -/
-
-/-- `(z, τ) ↦ (z, g (8 τ))` is a local diffeomorphism for `g' > 0`. -/
 theorem isLocalDiffeomorphAt_neckHeight {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
     (hgd : ∀ y, 0 < deriv g y) (q : EuclideanSpace ℝ (Fin 2) × ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
@@ -71,9 +49,6 @@ theorem isLocalDiffeomorphAt_neckHeight {g : ℝ → ℝ} (hg : ContDiff ℝ ∞
     positivity
   exact (Prod.map_bijective).mpr ⟨Function.bijective_id, bijective_smulRight_one hne⟩
 
-/-! ## Ball-chart facts of a cycle -/
-
-/-- In a ball chart, the end disk of a handle lies on the unit sphere. -/
 theorem BallHandleCycle.norm_eq_one_of_mem_endDisk {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) (k : Fin C.len) (b : Bool)
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
@@ -95,7 +70,6 @@ theorem BallHandleCycle.norm_eq_one_of_mem_endDisk {W : CompactCarrier.{u}}
   rw [← h]
   exact hz1
 
-/-- In a ball chart, the end disk of a handle lies in the image of the closed unit ball. -/
 theorem BallHandleCycle.endDisk_subset_ballChart_image {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) (k : Fin C.len) (b : Bool)
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
@@ -108,7 +82,6 @@ theorem BallHandleCycle.endDisk_subset_ballChart_image {W : CompactCarrier.{u}}
     mem_closedBall_zero_iff.mpr ((C.ballModel _) p).2, ?_⟩
   rw [hBhball, Diffeomorph.symm_apply_apply]
 
-/-- A handle point in the closed unit ball of a ball chart is at an end of the handle. -/
 theorem BallHandleCycle.eq_zero_or_eq_one_of_mem_ballChart_image {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) (k : Fin C.len) (b : Bool)
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
@@ -126,9 +99,6 @@ theorem BallHandleCycle.eq_zero_or_eq_one_of_mem_ballChart_image {W : CompactCar
   exact C.handle_not_mem_ball_master k _ w (lt_of_le_of_ne t.2.1 (Ne.symm hcon.1))
     (lt_of_le_of_ne t.2.2 hcon.2) hmem
 
-/-! ## E2: one rim -/
-
-/-- **E2 (one rim).** -/
 theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (hint : ∀ k, range (C.ball k).map ⊆ (W.interior : Set W.Carrier)) (k : Fin C.len) (b : Bool)
     {a : ℝ} (ha : 3 / 4 < a) (ha' : a ≤ 2)
@@ -166,10 +136,8 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
           (w : EuclideanSpace ℝ (Fin 2)) = A (P (‖(z : EuclideanSpace ℝ (Fin 2))‖ ^ 2) • z) →
           (t : ℝ) = endCoord b (T τ) →
           N ((z : EuclideanSpace ℝ (Fin 2)), τ) = (C.handle k).map (w, t) := by
-  /- the ball chart of the ball at the rim -/
   obtain ⟨φ, hφ⟩ := C.exists_ballCharts hint
   obtain ⟨hBhsrc, hBhball, -⟩ := hφ (rimBall C.len k b)
-  /- the radial profile, the collar (E2a), the rim compression -/
   obtain ⟨P, hP, hP1, hPpos, hPmono, hPρ⟩ := exists_handleRadialProfile ha hρ hρ0 hρd
   obtain ⟨η, hη, G, hG, hGsrc, hGd, hGH, hGχ, hGball⟩ :=
     exists_ballSideCollar (C.handle k) b (C.rimChart k b) (C.rim_source k b)
@@ -179,14 +147,12 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
       (C.eq_zero_or_eq_one_of_mem_ballChart_image k b _ hBhball) ha A hσ hσ0 hσd heq hP hP1
       hPpos hPmono hPρ
   obtain ⟨f, hf, hfmono, hfd, hfid, hfb⟩ := exists_rimCompression
-  /- the master bicollar (E2b) -/
   have hY : 3 / 4 < (3 / 4 + a) / 2 := by linarith
   have hYa : (3 / 4 + a) / 2 < a := by linarith
   obtain ⟨η', hη', -, hLD, hinj, hball, hhandle, hOm, hnotball, hquad, hprodM⟩ :=
     C.exists_masterDomain k b ha ha' A hσ hσ0 hσd hσ1 heq hP hP1 hPpos hPmono hPρ hf hfd hfid
       hfb (φ (rimBall C.len k b)) hBhsrc hBhball hη G hG hGsrc hGd hGH hGχ hGball hO hslice hY
       hYa
-  /- the height compression and the neck -/
   obtain ⟨g, hg, hgmono, hgd, hgid, hgb⟩ := exists_heightCompression hη' hY
   have hg0 : g 0 = 0 := hgid 0 ⟨le_rfl, by norm_num⟩
   have hgle : ∀ y, g y ≤ 0 ↔ y ≤ 0 := fun y => by
@@ -239,11 +205,11 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
   have hfid' : ∀ x ∈ Icc (0 : ℝ) (3 / 4), f x = x := fun x hx =>
     hfid x ⟨by linarith [hx.1], hx.2⟩
   refine ⟨9 / 64, by norm_num, N, hsrc, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · -- the ball side
+  ·
     intro q hq
     rw [hN, hball _ (hmem hq)]
     exact hgle _ |>.trans (by constructor <;> intro h <;> linarith)
-  · -- the handle side
+  ·
     intro q hq
     rw [hN, hhandle _ (hmem hq)]
     change (0 ≤ g (8 * q.2) ∧ ‖q.1‖ ≤ 1) ↔ (0 ≤ q.2 ∧ ‖q.1‖ ≤ 1)
@@ -260,19 +226,19 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
       linarith
     · rintro ⟨h1, h2⟩
       exact ⟨hgnn _ (by linarith), h2⟩
-  · -- the ball side lies in `O`
+  ·
     intro q hq h0
     rw [hN]
     exact hOm _ (hmem hq) ((hgle _).mpr (by linarith))
-  · -- the handle side meets no ball
+  ·
     intro q hq h0
     rw [hN]
     exact hnotball _ (hmem hq) ((hglt _).mpr (by linarith))
-  · -- the quadrant
+  ·
     intro q hq h0 h1
     rw [hN]
     exact hquad _ (hmem hq) ((hglt _).mpr (by linarith)) h1
-  · -- the handle heights
+  ·
     intro q hq h0 h1
     have hs := hgIco (8 * q.2) (by linarith)
     have hσs : σ (g (8 * q.2)) ∈ Icc (0 : ℝ) 1 :=
@@ -283,7 +249,7 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
     rw [hN]
     exact hprodM _ (hmem hq) (hgnn _ (by linarith)) h1 _ _
       (diskClamp_val (norm_handleDiskMap_le_one A hP hP1 hPpos hPmono h1)) rfl
-  · -- the union
+  ·
     intro q hq
     have hq' : q ∈ N.source := by
       rw [hsrc]
@@ -325,7 +291,7 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
           constructor <;> linarith [(hglt (8 * q.2)).mpr (by linarith), (hgb (8 * q.2)).2]
       rw [hN, hMχ, C.union_rim k b hsrcχ]
       exact neckRounding_compress_nonpos_iff hfmono hgmono hfid' hgid
-  · -- the fillet
+  ·
     rintro z ⟨p, ⟨hx, hy, -, hψ⟩, rfl⟩
     have hband := band_of_standardRimRounding_nonpos p.2 hx hy hψ
     have hnorm : ‖(1 + p.2.1 / 8) • planeOfCircle p.1‖ = 1 + p.2.1 / 8 := by
@@ -360,7 +326,7 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
       rw [hgy, hMeq]
       rw [hnorm, planeUnit_smul_planeOfCircle (by linarith),
         show 8 * (1 + p.2.1 / 8 - 1) = p.2.1 by ring, hfid' _ ⟨hx.le, by linarith⟩]
-  · -- the product form
+  ·
     have hT : ContDiff ℝ ∞ (fun τ : ℝ => σ (g (8 * τ))) :=
       hσ.comp (hg.comp (contDiff_const.mul contDiff_id))
     refine ⟨P, fun τ => σ (g (8 * τ)), hP, hT, hP1, hPpos, hPmono, ?_, ?_,
@@ -400,4 +366,4 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
       rw [hN]
       exact h
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

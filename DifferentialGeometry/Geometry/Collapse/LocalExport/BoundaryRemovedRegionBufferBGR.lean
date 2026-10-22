@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecom
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 
-/-!
-# BCG07 F4b: the remaining piece `M₁` stays `35` away from `∂W` (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG07 (B:9471–9500): `M₁ = M \ int_M(Z ∪ C)` is contained in
-`{d(p, ∂M) ≥ 35}`. Proof: a point at distance `< 35` from `∂W` is `35`-close to a point of some
-boundary component `∂_b W` (`NearlyCuspidalBoundary.covers`), hence in the OPEN neighbourhood
-`N₃₅(∂_b W) ⊆ C_b` (BCG06.a's global definition), hence in `int(Z ∪ C)` — for ANY family of zero
-domains `Z`.
-
-* `BoundaryCollarPacket.isOpen_cuspNbhd35_BGR`: `N₃₅(∂_b W)` is open.
-* `BoundaryCollarPacket.mem_cuspNbhd35_of_distanceToBoundary_lt_BGR`.
-* **`BoundaryGaf02Chain.M₁_subset_buffer_BGR`** (frozen F4b `M₁_subset_buffer_BAUGF`, on the
-  removed region `W \ int(Z ∪ C_∂)` with an arbitrary `Z`; the v2 actual zero domains are
-  `Z = ⋃_k C.actualZeroDomain_BIFc k`); **`BoundaryInitialCoresSpec.M₁_subset_buffer_BGR`** (the v1
-  interface's `ZC.M₁`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +30,6 @@ namespace BoundaryCollarPacket
 variable {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollarPacket W g K A w₀ ε)
 
-/-- `N₃₅(∂_b W)` is open (a union of open Riemannian balls). -/
 theorem isOpen_cuspNbhd35_BGR (b : Fin P.cusp.count) : IsOpen (P.cuspNbhd35_BCG6K b) := by
   have h : P.cuspNbhd35_BCG6K b = ⋃ y ∈ P.cusp.component b, riemannianBallOf g y 35 := by
     ext x
@@ -56,7 +38,6 @@ theorem isOpen_cuspNbhd35_BGR (b : Fin P.cusp.count) : IsOpen (P.cuspNbhd35_BCG6
   rw [h]
   exact isOpen_biUnion fun y _ => isOpen_riemannianBallOf g y 35
 
-/-- A point at distance `< 35` from `∂W` lies in `N₃₅(∂_b W)` for some boundary component `b`. -/
 theorem mem_cuspNbhd35_of_distanceToBoundary_lt_BGR {p : W.Carrier}
     (hp : distanceToBoundary W g p < ENNReal.ofReal 35) :
     ∃ b : Fin P.cusp.count, p ∈ P.cuspNbhd35_BCG6K b := by
@@ -84,9 +65,6 @@ namespace BoundaryGaf02Chain
 
 variable (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- **BCG07 F4b on the chain**: for ANY zero-domain set `Z`, the removed region
-`W \ int(Z ∪ C_∂)` lies in `{D ≥ 35}` (every point at distance `< 35` from `∂W` is in the open
-`N₃₅(∂_b W) ⊆ C_b`). -/
 theorem M₁_subset_buffer_BGR (Z : Set W.Carrier) :
     (interior (Z ∪ C.cuspCores_BIF))ᶜ ⊆
       {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} := by
@@ -102,7 +80,6 @@ theorem M₁_subset_buffer_BGR (Z : Set W.Carrier) :
 
 end BoundaryGaf02Chain
 
-/-- **BCG07 F4b** (frozen `M₁_subset_buffer_BAUGF`) on the v1 interface: `M₁ ⊆ {D ≥ 35}`. -/
 theorem BoundaryInitialCoresSpec.M₁_subset_buffer_BGR
     {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} (ZC : BoundaryInitialCoresSpec C) :
     ZC.M₁ ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} :=

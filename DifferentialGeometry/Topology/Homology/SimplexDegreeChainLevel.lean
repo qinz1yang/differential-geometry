@@ -19,7 +19,7 @@ namespace SimplexDegree
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def orientedSimplexFace (i : Fin 4) :
     C(coordinateSet ℝ (Fin 3), coordinateSet ℝ (Fin 4)) :=

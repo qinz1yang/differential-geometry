@@ -7,10 +7,9 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Dens
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.Sobolev
 import Mathlib.Topology.Metrizable.Basic
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -523,13 +522,13 @@ theorem lRegularizedCostC1_le_action_of_chartH1_of_carrier
     lRegularizedCostC1_le_bdd S T a b (gamma a) (gamma b) hbdd
       (alpha n) (halpha n) (hstart n) (hend n)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -610,4 +609,4 @@ theorem exists_lRegularizedAction_c1_lt_of_absolutelyContinuousOnInterval
     exists_lRegularizedAction_c1_lt_const_nhds_endpoints S hMet hSc T a b hab γ hγ hint hclock hε
   exact ⟨α, hα, ha, hb, hact⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

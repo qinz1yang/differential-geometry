@@ -3,21 +3,10 @@ import DifferentialGeometry.Topology.Manifold.AffineCharts
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
-
-
-
-
-
-
-
 open Set Manifold
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology
-
-
-
-
 
 theorem exists_finite_translated_chart_cover
     {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]

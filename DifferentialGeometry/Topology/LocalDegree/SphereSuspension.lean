@@ -10,14 +10,12 @@ namespace DifferentialGeometry.LocalDegree
 open DifferentialGeometry.Homology
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-
 theorem equatorSphereSuspension_maps_first (v : sphere (0 : E) 1)
     (f : C(EquatorialSphere v, EquatorialSphere v)) :
     MapsTo (equatorSphereSuspension v f) (poleComplement v : Set (sphere (0 : E) 1))
       (poleComplement v : Set (sphere (0 : E) 1)) := by
   intro x hx
   exact mt (equatorSphereSuspension_eq_north_iff v f x).mp hx
-
 
 theorem equatorSphereSuspension_maps_second (v : sphere (0 : E) 1)
     (f : C(EquatorialSphere v, EquatorialSphere v)) :
@@ -26,14 +24,12 @@ theorem equatorSphereSuspension_maps_second (v : sphere (0 : E) 1)
   intro x hx
   exact mt (equatorSphereSuspension_eq_south_iff v f x).mp hx
 
-
 def poleOverlapSuspension (v : sphere (0 : E) 1)
     (f : C(EquatorialSphere v, EquatorialSphere v)) :
     TopCat.of (poleIntersection v) ⟶ TopCat.of (poleIntersection v) :=
   relativeSubspaceMap (TopCat.ofHom (equatorSphereSuspension v f))
     ((equatorSphereSuspension_maps_first v f).inter_inter
       (equatorSphereSuspension_maps_second v f))
-
 
 theorem poleIntersectionHomotopyEquiv_inv_suspension (v : sphere (0 : E) 1)
     (f : C(EquatorialSphere v, EquatorialSphere v)) :
@@ -47,7 +43,6 @@ theorem poleIntersectionHomotopyEquiv_inv_suspension (v : sphere (0 : E) 1)
     orthogonalRadialExtension_sphere]
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
-
 
 theorem poleIntersectionHomologyIso_suspension (v : sphere (0 : E) 1)
     (f : C(EquatorialSphere v, EquatorialSphere v)) (n : ℕ) :
@@ -101,12 +96,10 @@ theorem sphereEquatorReducedHomologyIso_suspension (v : sphere (0 : E) 1)
       (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleCover v) n).hom ≫ g) hh
   simpa only [Category.assoc] using! hhh
 
-
 def euclideanSuspensionEquatorHomeomorph (d : ℕ) :
     EquatorialSphere (euclideanNorth (d + 1)) ≃ₜ EuclideanSphere d := by
   let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin ((d + 1) + 1))) = (d + 1) + 1) := ⟨by simp⟩
   exact equatorialSphereHomeomorph (d + 1) (euclideanNorth (d + 1))
-
 
 def euclideanSuspensionEquatorMap {d : ℕ} (f : C(EuclideanSphere d, EuclideanSphere d)) :
     C(EquatorialSphere (euclideanNorth (d + 1)), EquatorialSphere (euclideanNorth (d + 1))) :=
@@ -117,7 +110,6 @@ def euclideanSphereSuspension {d : ℕ} (f : C(EuclideanSphere d, EuclideanSpher
     C(EuclideanSphere (d + 1), EuclideanSphere (d + 1)) :=
   equatorSphereSuspension (euclideanNorth (d + 1)) (euclideanSuspensionEquatorMap f)
 
-
 def euclideanSphereEquatorInclusion (d : ℕ) :
     C(EuclideanSphere d, EuclideanSphere (d + 1)) where
   toFun x := ((poleIntersectionHomotopyEquiv (euclideanNorth (d + 1))).invFun
@@ -125,7 +117,6 @@ def euclideanSphereEquatorInclusion (d : ℕ) :
   continuous_toFun := continuous_subtype_val.comp
     ((poleIntersectionHomotopyEquiv (euclideanNorth (d + 1))).invFun.continuous.comp
       (euclideanSuspensionEquatorHomeomorph d).symm.continuous)
-
 
 theorem euclideanSphereSuspension_equator {d : ℕ} (f : C(EuclideanSphere d, EuclideanSphere d)) :
     (euclideanSphereSuspension f).comp (euclideanSphereEquatorInclusion d) =
@@ -146,25 +137,21 @@ theorem euclideanSphereSuspension_equator {d : ℕ} (f : C(EuclideanSphere d, Eu
       ((euclideanSuspensionEquatorHomeomorph d).symm x)))).val : EuclideanSpace ℝ (Fin ((d + 1) + 1))) = _
   rw [Homeomorph.apply_symm_apply]
 
-
 @[simp]
 theorem euclideanSphereSuspension_north {d : ℕ} (f : C(EuclideanSphere d, EuclideanSphere d)) :
     euclideanSphereSuspension f (euclideanNorth (d + 1)) = euclideanNorth (d + 1) :=
   (equatorSphereSuspension_eq_north_iff _ _ _).mpr rfl
-
 
 @[simp]
 theorem euclideanSphereSuspension_south {d : ℕ} (f : C(EuclideanSphere d, EuclideanSphere d)) :
     euclideanSphereSuspension f (-euclideanNorth (d + 1)) = -euclideanNorth (d + 1) :=
   (equatorSphereSuspension_eq_south_iff _ _ _).mpr rfl
 
-
 theorem euclideanSphereSuspension_height {d : ℕ} (f : C(EuclideanSphere d, EuclideanSphere d))
     (x : EuclideanSphere (d + 1)) :
     inner ℝ (euclideanNorth (d + 1)).val (euclideanSphereSuspension f x).val =
       inner ℝ (euclideanNorth (d + 1)).val x.val :=
   equatorSphereSuspension_height _ _ _
-
 
 theorem euclideanSuspensionEquatorMap_naturality {d : ℕ}
     (f : C(EuclideanSphere d, EuclideanSphere d)) :
@@ -191,7 +178,6 @@ theorem euclideanSphereReducedHomologySuccIso_suspension {k : Type} [Ring k] (R 
   have hhh := congrArg (fun g ↦
     (sphereEquatorReducedHomologyIso R (euclideanNorth (d + 1)) n).hom ≫ g) hh
   simpa only [Category.assoc] using! hhh
-
 
 theorem euclideanSphereDegree_suspension {d : ℕ} (f : C(EuclideanSphere d, EuclideanSphere d)) :
     euclideanSphereDegree (euclideanSphereSuspension f) = euclideanSphereDegree f := by

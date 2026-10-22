@@ -2,26 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesHorizLocOBDe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesCornerLocOBDe
 
-/-!
-# Local-constancy `local_faces` over the frontier (cusp-aware)
-
-Lane O-BD1 (by S-BD2e), G11d (suffix `_OBDe`). `localFaces_assemble_OBDe` with the fibre constancy
-of the face functions required only on `residualNear Fl ∩ Ω Fl` for open sets `Ω Fl` around the
-faces (zero ratios and cusp functions are functions of `E` only near their faces).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
@@ -30,7 +22,6 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-/-- **`local_faces` over all frontier points of `C₁`.** -/
 theorem localFaces_assemble_loc_OBDe (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
@@ -76,7 +67,6 @@ theorem localFaces_assemble_loc_OBDe (F : JunctionFaceFacts74 A D R)
   · exact R.localFaces_horizontal_loc_OBDe F cov hKR Fl (Ω Fl) (hΩ Fl) (hΩF Fl) (hconstH Fl) hx₀
       hx₀F hnoE
 
-
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -45,7 +45,6 @@ private theorem continuousOn_ite_le_seam {Y : Type*} [TopologicalSpace Y]
         (by simpa only [not_le] using hp.2)
     exact ⟨⟨hpc, hp.1.1.2⟩, hp.1.2⟩
 
-
 omit [CompleteSpace F] in
 private theorem jet2_eq_of_eqOn {f g : E → F} {V : Set E}
     (hV : IsOpen V) (hfg : EqOn f g V) {x : E} (hx : x ∈ V) :
@@ -190,7 +189,6 @@ private theorem iteratedDerivWithin_eq_of_contDiffOn_ite
       (hfc.of_le (by exact_mod_cast le_top)) ⟨ha.le, le_rfl⟩,
     iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hb)
       (hfc.of_le (by exact_mod_cast le_top)) ⟨le_rfl, hb.le⟩]
-
 
 theorem iteratedDerivWithin_eq_of_jet_pde
     {gL gR : ℝ → E → F} {a c b : ℝ} {V : Set E}

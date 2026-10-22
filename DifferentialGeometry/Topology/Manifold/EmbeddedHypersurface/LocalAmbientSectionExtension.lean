@@ -19,9 +19,6 @@ variable
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
     [IsManifold J ∞ A] {m : ℕ∞} {f : B → A}
 
-/-- A smooth tangent field along an injective hypersurface with smooth normal
-charts extends to an ambient tangent field near each image point. The extension
-agrees with the original field at every image point in that neighborhood. -/
 theorem exists_local_ambientSection
     (C : SmoothEmbeddingRealNormalAtlas I J ∞ f) (hf : Injective f)
     (s : ∀ x, TangentSpace J (f x))

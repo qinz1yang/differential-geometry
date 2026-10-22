@@ -3,18 +3,11 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorp
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 
-/-!
-The fixed projection has actual integer dihedral fibres. Physical cylinder charts on explicit
-open strips are genuine partial diffeomorphisms into the same connected sum; their global
-forward maps pull its metric back to the fixed spherical scale and unit physical line, and
-their domains contain every model ball within both physical margins.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Topology GC.Endpoint
-open GC.Geometry.SphericalProduct
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -231,8 +224,8 @@ theorem exists_dihedralCylinderPartial (L : ℝ) (hL : 0 < L) (s : ℝ) (hs : 0 
       jm.source = dihedralCylinderDomain L s ∧
       jm.target = dihedralCylinderMap L hL s A '' dihedralCylinderDomain L s ∧
       (jm : sphereCylinderRechart → _) = dihedralCylinderMap L hL s A ∧
-      sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0) ∈ jm.source := by
-  have hn : sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0) ∈
+      sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0) ∈ jm.source := by
+  have hn : sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0) ∈
       dihedralCylinderDomain L s := by
     change -s < (0 : ℝ) ∧ (0 : ℝ) < L - s
     constructor <;> linarith
@@ -331,11 +324,11 @@ private theorem dihedralModel_line_distance_le (ε : ℝ) (hε : 0 < ε)
 theorem dihedralCylinderDomain_ball_subset (ε L s R : ℝ) (hε : 0 < ε) (hR : 0 < R)
     (hRs : R ≤ s) (hRLs : R ≤ L - s) :
     riemannianBallOf (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) R ⊆
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) R ⊆
       dihedralCylinderDomain L s := by
   intro z hz
   have hdist := (dihedralModel_line_distance_le ε hε
-    (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) z).trans_lt hz
+    (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) z).trans_lt hz
   change ENNReal.ofReal |0 - z.point.2| < ENNReal.ofReal R at hdist
   have ht : |z.point.2| < R := by
     apply (ENNReal.ofReal_lt_ofReal_iff hR).mp
@@ -365,12 +358,12 @@ theorem exists_dihedralCylinderPointedMetricChart (ε L : ℝ) (hε : 0 < ε) (h
       jm.source = dihedralCylinderDomain L s ∧
       jm.target = dihedralCylinderMap L hL s A '' dihedralCylinderDomain L s ∧
       (jm : sphereCylinderRechart → _) = dihedralCylinderMap L hL s A ∧
-      sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0) ∈ jm.source ∧
+      sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0) ∈ jm.source ∧
       localPullMetric (dihedralMetric ε L hε hL) jm hjm =
         dihedralRechartedMetric ε (1 / 2) hε (by norm_num) ∧
       ∀ R : ℝ, 0 < R → R ≤ s → R ≤ L - s →
         riemannianBallOf (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
-          (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) R ⊆
+          (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) R ⊆
           jm.source := by
   obtain ⟨jm, hsrc, htgt, hfun, hn⟩ := exists_dihedralCylinderPartial L hL s hs hsL A
   have hjm : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (jm : sphereCylinderRechart → _) := by

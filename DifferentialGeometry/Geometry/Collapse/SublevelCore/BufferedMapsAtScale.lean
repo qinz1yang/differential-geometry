@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-/-!
-# LC56's maps at a fixed scale `R`: the buffered LC50 data (GAP A2)
-
-Master207A, after LC56 (A:23060–23075): "for every fixed `R > 0`, properness and item (2) give a
-common restriction `O_R = B_g(n, 11R) ⊂ U_i` on a tail … after the FIXED rescaling
-`g_R = R⁻² g`, `g_{i,R} = R⁻² g_i`, these restricted embeddings meet LC50's open-neighbourhood
-requirement for the CLOSED radius-10 ball, with the same `C¹` convergence."
-
-LC56 item (2) is encoded (A1, accepted) by actual partial diffeomorphisms `j i : N ⇀ M i` and, for
-every radius `r > 0`, a shift `i₀` after which the ball `B(n, r)` lies in every source and the
-pullbacks `(j (k + i₀))^* g_{k+i₀}` (`PartialDiffeomorph.pullbackMetricOn`) converge to `g` in `C¹`
-on the compact subsets of `B(n, r)`. At a fixed `R > 0` this gives, on `U = B(n, 11R)`:
-* the restricted maps `jU k = (U ↪ N) ≫ j (k + i₀) : U ⇀ M (k + i₀)` with source everything;
-* the pullback identity for the scaled tensors `R⁻² (jU k)^* g_{k+i₀} = jU k^* (R⁻² g_{k+i₀})`;
-* `C¹` convergence of the scaled pullbacks to `(R⁻² g)|_U` on compact subsets of `U`;
-* `closedBall(n, 10 R) ⊆ U` (the closed radius-10 ball of `R⁻¹ d`).
-The conclusions are instance-free (no rescaled metric-space structure is needed to state them).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +18,6 @@ open DifferentialGeometry.Manifold
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- Restricting a scaled metric to an open set is scaling the restriction. -/
 theorem restrictOpen_scaleMetric {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T2Space N] (g : SmoothRiemannianMetric I N) {c : ℝ} (hc : 0 < c)
     (U : TopologicalSpace.Opens N) :
@@ -46,11 +26,6 @@ theorem restrictOpen_scaleMetric {N : Type*} [TopologicalSpace N] [ChartedSpace 
   intro x v w
   rfl
 
-/-- **GAP A2: LC56's maps give the buffered LC50 data at scale `R`.** Under the A1 encoding of
-LC56 item (2), for every `R > 0` there is a shift `i₀` such that `U = B(n, 11R)` lies in every
-source after `i₀`, the restricted maps `U ⇀ M (k + i₀)` have source everything, the scaled
-pullback identity holds, the scaled pullbacks converge in `C¹` to `(R⁻² g)|_U` on every compact
-subset of `U`, and `closedBall(n, 10R) ⊆ U`. -/
 theorem exists_shifted_buffered_maps_at_scale {N : Type*} [MetricSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]

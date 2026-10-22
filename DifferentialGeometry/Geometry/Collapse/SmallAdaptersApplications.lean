@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.RadialNormalizationRow
 import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
 
-/-!
-# Actual consumers of the radial normalization and graph inverse adapters
-
-The radial witness is chosen once. The adapted radial specialization uses the same
-comparison coordinate, and the real-line graph example constructs a smooth inverse.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 

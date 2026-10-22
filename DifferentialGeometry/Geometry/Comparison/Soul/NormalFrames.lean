@@ -88,14 +88,12 @@ theorem sliceTangent_inf_normalSpace (g : SmoothRiemannianMetric I M)
   intro v hv
   exact eq_zero_of_mem_sliceTangent_of_mem_normalSpace (I := I) g hv.1 hv.2
 
-
 theorem sliceTangent_sup_normalSpace (g : SmoothRiemannianMetric I M)
     (S : Set M) (x : M) :
     sliceTangent I S x ⊔ normalSpace (I := I) g S x = ⊤ := by
   apply Submodule.eq_top_of_disjoint
   · exact (finrank_sliceTangent_add_normalSpace (I := I) g S x).ge
   · rw [disjoint_iff, sliceTangent_inf_normalSpace (I := I) g S x]
-
 
 def normalFrameSynthesis (g : SmoothRiemannianMetric I M)
     {m : ℕ} (F : Fin m → M → ℝ) (x : M) :
@@ -106,12 +104,10 @@ def normalFrameSynthesis (g : SmoothRiemannianMetric I M)
   map_smul' a c := by
     simp only [Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum, RingHom.id_apply]
 
-
 @[simp] theorem normalFrameSynthesis_apply (g : SmoothRiemannianMetric I M)
     {m : ℕ} (F : Fin m → M → ℝ) (x : M) (c : Fin m → ℝ) :
     normalFrameSynthesis (I := I) g F x c =
       ∑ i, c i • gradFun (I := I) g (F i) x := rfl
-
 
 def normalFramePairing (g : SmoothRiemannianMetric I M)
     {m : ℕ} (F : Fin m → M → ℝ) (x : M) :
@@ -133,7 +129,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 theorem normalFramePairing_synthesis (g : SmoothRiemannianMetric I M)
     {m : ℕ} (F : Fin m → M → ℝ) (x : M) (c : Fin m → ℝ) :
     normalFramePairing (I := I) g F x (normalFrameSynthesis (I := I) g F x c) =
@@ -154,7 +149,6 @@ namespace IsSliceDefiningFamilyOn
 
 variable {g : SmoothRiemannianMetric I M} {C : Set M} {m : ℕ}
   {F : Fin m → M → ℝ} {W : Set M}
-
 
 theorem synthesis_mem_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) (c : Fin m → ℝ) :
@@ -185,7 +179,6 @@ theorem gram_injective (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     (hfam.synthesis_mem_normalSpace hxW hxN c)
   exact hfam.indep x hxW hxN c hz
 
-
 def gramEquiv (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) :
     (Fin m → ℝ) ≃ₗ[ℝ] (Fin m → ℝ) :=
@@ -193,11 +186,9 @@ def gramEquiv (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     ⟨hfam.gram_injective hxW hxN,
       LinearMap.injective_iff_surjective.1 (hfam.gram_injective hxW hxN)⟩
 
-
 @[simp] theorem gramEquiv_apply (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) (c : Fin m → ℝ) :
     hfam.gramEquiv hxW hxN c = Matrix.toLin' (sliceGram (I := I) g F x) c := rfl
-
 
 theorem synthesis_gramEquiv_symm_pairing
     (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
@@ -247,12 +238,10 @@ def normalEquiv (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     apply Subtype.ext
     exact map_smul (normalFrameSynthesis (I := I) g F x) a c
 
-
 def normalBasis (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) :
     Module.Basis (Fin m) ℝ (normalSpace (I := I) g (maxSliceLocus I C) x) :=
   (Pi.basisFun ℝ (Fin m)).map (hfam.normalEquiv hxW hxN)
-
 
 @[simp] theorem normalBasis_coe (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) (i : Fin m) :
@@ -261,13 +250,11 @@ def normalBasis (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
   classical
   simp [normalBasis, normalEquiv, normalFrameSynthesis, Pi.basisFun_apply]
 
-
 theorem normalEquiv_symm_apply (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C)
     (v : normalSpace (I := I) g (maxSliceLocus I C) x) :
     (hfam.normalEquiv hxW hxN).symm v =
       (hfam.gramEquiv hxW hxN).symm (normalFramePairing (I := I) g F x v) := rfl
-
 
 theorem card_eq_finrank_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) :

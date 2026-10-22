@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
 
-/-!
-# Chart comparison for a Riemannian metric of finite order (CM3/LFR02 chart kernels)
-
-Finite-order versions of the chart kernels of LC28 (`DistanceSmoothing/ChartMetric.lean`), for a
-metric `g : ContMDiffRiemannianMetric I n E (TangentSpace I)` of ANY order `n` (only continuity of
-`g` is used). Write `φ = extChartAt I b`, `e = trivializationAt E (TangentSpace I) b` and
-`N_b w = √(g_b(w, w))` (`finiteMetricSeminormAt`).
-
-* `abs_finite_inner_le`: Cauchy–Schwarz for `g`.
-* `exists_mul_norm_le_finiteMetricSeminormAt`: `N_b` is coercive on the model space.
-* `eventually_finite_chart_metric_comparison`: for `κ > 1`, near `b` the pulled back metric
-  `g_z(e.symmL z w, e.symmL z w)` is between `κ⁻¹ N_b(w)²` and `κ N_b(w)²`.
-* `exists_ball_dist_chart_symm_le_finite` (inverse chart Lipschitz bound): near `φ b`,
-  `dist (φ.symm y) (φ.symm y') ≤ κ N_b(y - y')`, when the Riemannian distance is the one of `g`
-  (`hnorm`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +27,6 @@ theorem finite_inner_self_nonneg (x : M) (v : TangentSpace I x) : 0 ≤ g.inner 
   · exact (g.pos x v hv).le
 
 omit [FiniteDimensional ℝ E] in
-/-- Cauchy–Schwarz for a metric of finite order. -/
 theorem abs_finite_inner_le (x : M) (v w : TangentSpace I x) :
     |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -71,7 +53,6 @@ theorem sqrt_finite_inner_add_le (x : M) (v w : TangentSpace I x) :
   simp only [map_add, add_apply, hsym]
   nlinarith [le_abs_self (g.inner x v w)]
 
-/-- The norm of a finite-order metric at `b`, read on the model space. -/
 def finiteMetricSeminormAt (b : M) : Seminorm ℝ E :=
   Seminorm.of (fun w : E => Real.sqrt (g.inner b w w))
     (fun v w => sqrt_finite_inner_add_le g b v w)
@@ -93,7 +74,6 @@ theorem abs_inner_le_finiteMetricSeminormAt (b : M) (v w : E) :
     |g.inner b v w| ≤ finiteMetricSeminormAt g b v * finiteMetricSeminormAt g b w :=
   abs_finite_inner_le g b v w
 
-/-- The metric at `b` as a bilinear form on the model space. -/
 abbrev finiteMetricFormAt (b : M) : E →L[ℝ] E →L[ℝ] ℝ := g.inner b
 
 omit [FiniteDimensional ℝ E] in
@@ -119,7 +99,6 @@ theorem continuous_finiteMetricSeminormAt (b : M) :
     Continuous (fun w : E => finiteMetricSeminormAt g b w) :=
   Real.continuous_sqrt.comp (continuous_finiteMetricFormAt_self g b)
 
-/-- Coercivity of `N_b` on the model space. -/
 theorem exists_mul_norm_le_finiteMetricSeminormAt (b : M) :
     ∃ c : ℝ, 0 < c ∧ ∀ w : E, c * ‖w‖ ≤ finiteMetricSeminormAt g b w := by
   rcases (Metric.sphere (0 : E) 1).eq_empty_or_nonempty with hS | hS
@@ -154,7 +133,6 @@ theorem exists_mul_norm_le_finiteMetricSeminormAt (b : M) :
           mul_le_mul_of_nonneg_left h1 hwn.le
       _ = _ := h2
 
-/-- The `g_b`-unit sphere of the model space is compact. -/
 theorem isCompact_finite_unitSphere (b : M) :
     IsCompact {w : E | g.inner b w w = 1} := by
   obtain ⟨c, hc, hcN⟩ := exists_mul_norm_le_finiteMetricSeminormAt g b
@@ -192,7 +170,6 @@ theorem continuousOn_finiteInner_of_bundle {n : ℕ∞ω}
 
 end Continuity
 
-/-- Near the chart centre, the pulled back finite-order metric is `κ`-comparable to `g_b`. -/
 theorem eventually_finite_chart_metric_comparison {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (b : M) {κ : ℝ}
     (hκ : 1 < κ) :
@@ -299,8 +276,6 @@ private theorem finite_chart_inverse_line_mfderiv (b : M) (y v : E) (t : ℝ)
   rw [ContinuousLinearMap.comp_apply, hmd]
   exact congrArg _ h1
 
-/-- Inverse chart Lipschitz bound for a finite-order metric: near `φ b`,
-`dist (φ.symm y) (φ.symm y') ≤ κ N_b(y - y')` for every `κ > 1`. -/
 theorem exists_ball_dist_chart_symm_le_finite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

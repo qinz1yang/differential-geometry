@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
@@ -161,7 +161,6 @@ theorem galerkinRepresentation_lowOrder_iteratedCovGrad_sum_le (g₀ : SmoothRie
   refine le_trans (by simpa using hbase) ?_
   exact mul_le_mul_of_nonneg_left hball hC
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] in
 theorem iteratedCovGrad_l2_window_le_l1_window (g : SmoothRiemannianMetric I M) (m : ℕ)
@@ -174,7 +173,6 @@ theorem iteratedCovGrad_l2_window_le_l1_window (g : SmoothRiemannianMetric I M) 
     (fun _ => sq_nonneg _)) (le_of_eq ?_)
   exact Finset.sum_congr rfl (fun _ _ => Real.sqrt_sq (norm_nonneg _))
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] in
 theorem iteratedCovGrad_l2_window_mono (g : SmoothRiemannianMetric I M) {m n : ℕ} (hmn : m ≤ n)
@@ -185,7 +183,6 @@ theorem iteratedCovGrad_l2_window_mono (g : SmoothRiemannianMetric I M) {m n : �
         ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
   Real.sqrt_le_sqrt (Finset.sum_le_sum_of_subset_of_nonneg
     (Finset.range_mono hmn) (fun _ _ _ => sq_nonneg _))
-
 
 theorem lowerScaleActions_covariantJetNorm_two_tame_bound (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -930,6 +927,6 @@ theorem exists_uniform_galerkin_energy_three_bound (hDim : Module.finrank ℝ E 
   exact hord hδ hδ0 hδ3 hCtop hB1 hρ hP hreal hcore hUcont hUderiv hUinit
     hPr0 hPrnn hPrcont hPrderiv hPrbd hε (by simpa only [Cδ] using hH)
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

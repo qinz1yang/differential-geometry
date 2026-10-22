@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11InteriorStayJ11S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpinRescaledP6HI
 
-/-!
-# interior stay，driver records 包形（无 `hfamT`；O-CH11-J11STAY G4，后缀 `_J11S`）
-
-lead 续令（1）（2）：
-* `hstay_interior_body_cg_J11S`：G1 body 孪生——hgood 阈 `4` 参数化为 `Cg`（`Q_b ≥ max (max (9K) Cg) 1`；
-  J8 槽 `8·R` 直接实例化）；records 量词 `T₀ ≤ aSeed` 收窄为 `T₀ ≤ σ − T/R`，`hscale` 收窄为窗形
-  `σ − T/R < time e⁺`（DLW G4a 同法：原证明只在 trace 起点 `v ≥ σ − T/R` 之后的 event 用它）。
-* `hstayK_of_drv_J11S`：塔层 stay（实例形，= G3b `hfpL_hPN_of_depthExt_J11S` 的 `hstayK` 输入）⇐ **driver
-  records 包**（DEPTH4C2 anyPos driver 在同一中心的 `recordsK / hsep / hT₀ / hcanK / hacc / hrad / hord`
-  逐字形，`r := 1`）+ pinching（`hpin_rescaled_of_records_P6HI`，任一全 records 族，`a₀ := 0`）。
-  `hfamT` 不再需要：`hOld` = record 字段 `old_eq_retained`；`hfin` 不需（G3b 用槽自带 `hdistσ`）；
-  budget ⇐ driver `hsep` 窗形（interior 形，无 `σ = time i⁺` 前提）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,26 +8,24 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **interior stay 体（Cg + 窗形，`_J11S`，PROVED）**：G1 `hstay_interior_body_J11S` 孪生，hgood 阈 `Cg`，
-records 量词 `T₀ ≤ σ − T/R`、`hscale` 窗 `σ − T/R < time e⁺`。 -/
 theorem hstay_interior_body_cg_J11S :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg K Qb T ℓ Kℓ ρb : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn) (KH.toHistory.activeStage_mono haT) pT)
@@ -151,16 +135,12 @@ theorem hstay_interior_body_cg_J11S :
     hρL (hT₀.trans hvT') records hOld hcan (hacc.trans (min_le_right _ _)) hDm hprotC hx hfin hnum
     v le_rfl hvt
 
-/-- **塔层 stay ⇐ driver records 包（实例，`_J11S`，PROVED）**：结论 = G3b `hfpL_hPN_of_depthExt_J11S` 的
-`hstayK` 输入形（`Kh k = (KH k).toHistory`）。records 包 = DEPTH4C2 anyPos driver 在中心 `(σ, y)` 的
-`recordsK / hsep / hT₀ / hcanK / hacc / hrad / hord` 逐字形（种子半径 `r := 1`）；pinching `a₀ := 0`；
-端点有限 `hfinE` 为 `∀ᶠ`（J11 槽由 top gate `hdistσ` 付）。 -/
 theorem hstayK_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
     (KH : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((KH k).toHistory.stageAt (Tn k)).Carrier}
     (hclock : ∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) (hone : ∀ k, 1 ≤ (aSeed k : ℝ))
-    (hsm : ∀ k, GC.LongTime.hasSmallParabolicCurvature (KH k).toHistory (Tn k) (pT k) 1)
+    (hsm : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (KH k).toHistory (Tn k) (pT k) 1)
     (seedTrace : ∀ k, BackwardPointTrace (KH k).toHistory ((KH k).toHistory.activeStage (aSeed k))
       ((KH k).toHistory.activeStage (Tn k)) ((KH k).toHistory.activeStage_mono (haT k)) (pT k))
     (σ : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon)
@@ -275,4 +255,4 @@ theorem hstayK_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

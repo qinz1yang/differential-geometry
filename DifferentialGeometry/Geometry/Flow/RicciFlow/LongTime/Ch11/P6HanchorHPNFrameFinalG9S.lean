@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HanchorHPNFr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDShiftFinalG9S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDPreDtFinalG9S
 
-/-!
-# hPN 帧 producer，σ 落 final slab（O-CH11-G9SHIFT G12，后缀 `_G9S`）
-
-`P6HanchorHPNFrameG9S` 的 final 孪生：binder 序同 hPN 合同（`r := 1`，`Aκ := A + 7`），其后追加 K 帧 records，
-`j hjt htj` 换成 `htl htK`（`time (Fin.last _) < σ < horizon`）与 final slab 的 pinching 项 `hpinchF`；
-`hpre1 / hpre2` ⇐ `hpre_Tn_final_G9S`（`TimeDerivativeSupply_C11E` 的 final 子句）；主体 ⇐
-`sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_ev_G9S`；结论经 `hanchor0_driver_of_final_G9S`
-换成 DEPTH4C2 driver 的 `hanchor0` 槽（`Hs := Kh`、`R n = scalar(σ, y)`）。
-无 `hdistW`（A2B G6 guarded 链）；无新 binder。生成器 `gen/genI.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,16 +9,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 球成员：`stageMetric m` → final slab incoming 度量（`_G9S`，`mem_ball_final_G9S` 的逆向）。 -/
 theorem RetainedCoreHistory.mem_ball_final_rev_G9S (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -45,8 +33,6 @@ theorem RetainedCoreHistory.mem_ball_final_rev_G9S (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
   exact h
 
-/-- **final 中心 anchor ⇒ driver `hanchor0` 槽（`_G9S`，PROVED）**：`C = 1` 的 final 版
-`hanchor0_driver_of_kernel_comparable_P6SB2`（`R n = scalar(σ, y)`）。 -/
 theorem ObservedHistory.hanchor0_driver_of_final_G9S {K : ℕ → RetainedCoreHistory.{u}}
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
     (htK : ∀ n, t n < (K n).horizon)
@@ -85,10 +71,10 @@ theorem ObservedHistory.hanchor0_driver_of_final_G9S {K : ℕ → RetainedCoreHi
   exact h1
 
 theorem hanchor0_hPN_frame_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεcone : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (T₀o : ℕ → ℝ)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
@@ -105,7 +91,7 @@ theorem hanchor0_hPN_frame_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ (2 : ℕ) < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ (2 : ℕ)
@@ -117,7 +103,7 @@ theorem hanchor0_hPN_frame_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
       (Ho k).castRescale_P6X (pow_pos (hr k) 2) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - (1 : ℝ) ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀o k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -274,4 +260,4 @@ theorem hanchor0_hPN_frame_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ObservedHistory.hanchor0_driver_of_final_G9S htl htK G hG σ (fun _ => rfl) y yG hyG R
     hRn hS
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

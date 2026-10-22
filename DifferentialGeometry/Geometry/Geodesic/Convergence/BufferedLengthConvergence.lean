@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MapDistance
 import DifferentialGeometry.Geometry.Geodesic.Convergence.MetricUnitCompactness
 
-/-!
-# Actual segment lengths under the original buffered pullback maps
-
-Uniform native distance transfer retains the original maps and metrics. Continuity controls
-moving original source points and gives the corresponding intrinsic reference length limit.
--/
-
 set_option autoImplicit false
 
 noncomputable section

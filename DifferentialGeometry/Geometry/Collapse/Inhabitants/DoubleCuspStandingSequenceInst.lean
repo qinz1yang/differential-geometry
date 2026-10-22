@@ -2,28 +2,11 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryPackets
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspDerivativeUniform
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
 
-/-!
-# The corrected boundary standing sequence, inhabited (lane BDRY-INST, review 54 §4 level 2)
-
-For ONE derivative-control function `A` (built from the a-uniform curvature derivative bound of
-`DoubleCuspDerivativeUniform` and the total volume `Vol(g_a) = a² Vol(g_1)`) and EVERY sequence of
-positive ratios `d n`, double cusps at torus scales `a n ≤ 1` satisfy all three standing
-hypotheses at `d n`: nearly cuspidal boundary (two components), volume collapse at the curvature
-scale away from the boundary, and curvature derivative control with `A`.
-
-* `doubleCusp_curvatureDerivativesControlled_INST`: one `A` for all scales `0 < a ≤ 1` and all
-  thresholds `w₀ > 0`;
-* `exists_doubleCusp_standing_sequence_INST`: the standing sequence for arbitrary ratios;
-* `exists_doubleCusp_standing_sequence_ratio_INST`: at the corrected ratios
-  `boundaryCounterexampleRatio δ₀ (n + 1)` on connected universe-`0` carriers (the hypothesis
-  shape of `lc88_boundary_collapse_packet_BDRY1_IDX` and `lc88_boundary_packets_BFR_BCG5_IDX2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set MeasureTheory DifferentialGeometry GC.Endpoint GC.Seifert GC.GraphManifold
+open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped ENNReal Manifold ContDiff
 
@@ -37,7 +20,6 @@ local instance standingCompact_INST : CompactSpace (productSet.{u} 2) :=
 local instance standingSigma_INST : SigmaCompactSpace (productSet.{u} 2) :=
   CompactSpace.sigmaCompact
 
-/-- `Vol(doubleCuspMetric a) = a² · Vol(doubleCuspMetric 1)`. -/
 theorem doubleCuspMetric_volume_INST (a : ℝ) (ha : 0 < a) :
     Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
       (doubleCuspMetric.{u} a ha) =
@@ -57,7 +39,7 @@ theorem doubleCuspMetric_volume_INST (a : ℝ) (ha : 0 < a) :
     simp only [doubleCuspWarp, one_mul]
     rfl
   have h := Integral.Measure.volume_warped_fiber_scale_pullback
-    (I := 𝓡∂ 3) (J := torusModel) (M := productSet.{u} 2) (N := Torus)
+    (I := 𝓡∂ 3) (J := torusModel) (M := productSet.{u} 2) (N := Topology.Torus)
     (by simp : Module.finrank ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) = 2)
     (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
@@ -70,7 +52,6 @@ theorem doubleCuspMetric_volume_INST (a : ℝ) (ha : 0 < a) :
   rw [he] at h
   exact h
 
-/-- A volume constant `V` with `Vol(doubleCuspMetric a) ≤ a² V` for all `a > 0`. -/
 theorem exists_doubleCuspMetric_volume_bound_INST :
     ∃ V : ℝ, 0 < V ∧ ∀ (a : ℝ) (ha : 0 < a),
       Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
@@ -89,7 +70,6 @@ theorem exists_doubleCuspMetric_volume_bound_INST :
       (ENNReal.ofReal_toReal (measure_lt_top μ univ).ne).symm
     _ ≤ ENNReal.ofReal ((μ univ).toReal + 1) := ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- A curvature-radius floor `1 / (C + 1)` at distance `> 10` from the boundary, for every scale. -/
 theorem exists_doubleCuspMetric_curvatureRadius_floor_INST :
     ∃ R : ℝ, 0 < R ∧ R ≤ 1 ∧ ∀ (a : ℝ) (ha : 0 < a) (p : productSet.{u} 2),
       ENNReal.ofReal boundaryBufferDistance <
@@ -122,7 +102,6 @@ theorem exists_doubleCuspMetric_curvatureRadius_floor_INST :
     (riemannianBallOf_subset_interior annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) hb
       hq)).mono (neg_le_neg hCI)
 
-/-- Volume collapse at the curvature scale from a curvature floor and a total volume bound. -/
 theorem boundaryVolumeCollapsed_of_floor_INST (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {w R : ℝ} (hw : 0 < w) (hR : 0 < R)
     (hfloor : ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p →
@@ -138,7 +117,6 @@ theorem boundaryVolumeCollapsed_of_floor_INST (W : CompactCarrier.{u})
   exact (measure_mono (subset_univ _)).trans (hvolume.trans
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hpow hw.le)))
 
-/-- The derivative-control function of the double cusp family. -/
 def doubleCuspControl_INST (B V : ℝ) (K : ℕ) (w : ℝ) : ℝ :=
   B * (max 1 (V / w)) ^ (K + 2) + 1
 
@@ -148,7 +126,6 @@ theorem doubleCuspControl_pos_INST {B : ℝ} (hB : 0 ≤ B) (V : ℝ) (K : ℕ) 
   have := pow_nonneg (zero_le_one.trans (le_max_left 1 (V / w))) (K + 2)
   nlinarith
 
-/-- **One derivative-control function for the whole family.** -/
 theorem doubleCusp_curvatureDerivativesControlled_INST (K : ℕ) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∀ (a : ℝ) (ha : 0 < a), a ≤ 1 → ∀ w₀ : ℝ, 0 < w₀ →
       curvatureDerivativesControlled (doubleCuspMetric.{u} a ha) K A w₀ := by
@@ -184,7 +161,6 @@ theorem doubleCusp_curvatureDerivativesControlled_INST (K : ℕ) :
   unfold doubleCuspControl_INST
   linarith
 
-/-- A torus scale `0 < a ≤ 1` small for both the boundary diameter and the total volume. -/
 theorem exists_doubleCuspStandingScale_INST {D V R d : ℝ} (hD : 0 < D) (hV : 0 < V)
     (hR : 0 < R) (hd : 0 < d) :
     ∃ a : ℝ, 0 < a ∧ a ≤ 1 ∧ a * D ≤ d ∧ a ^ 2 * V ≤ d * R ^ 3 := by
@@ -199,7 +175,6 @@ theorem exists_doubleCuspStandingScale_INST {D V R d : ℝ} (hD : 0 < D) (hV : 0
   have hs : a ^ 2 ≤ a := by nlinarith
   nlinarith
 
-/-- **Level 2: the standing sequence for arbitrary positive ratios**, with ONE `A`. -/
 theorem exists_doubleCusp_standing_sequence_INST (K : ℕ) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∀ d : ℕ → ℝ, (∀ n, 0 < d n) →
       ∃ (a : ℕ → ℝ) (ha : ∀ n, 0 < a n)

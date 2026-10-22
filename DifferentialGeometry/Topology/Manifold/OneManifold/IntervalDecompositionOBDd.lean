@@ -3,18 +3,6 @@ import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
-/-!
-# A closed subset of `[0, 1]` with finite frontier and no isolated point (lane S-BD2d, `_OBDd`)
-
-Lane O-BD1 (by S-BD2d), group G10c, real-analysis kernel. A closed `A ⊆ [0, 1]` whose frontier lies
-in a finite set `F` and which has no isolated point is a finite disjoint union of NONDEGENERATE
-closed intervals `[s i, e i]` whose endpoints lie in the frontier of `A`:
-
-* `isPreconnected_Ioo_subset_of_inter_frontier_eq_empty_OBDd`: an open interval missing the
-  frontier of `A` lies in `A` as soon as it meets `A`;
-* `exists_Icc_decomposition_OBDd`: the decomposition (components of `A`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +11,6 @@ open Set Function Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- An open interval missing the frontier of `A` that meets `A` lies in `A`. -/
 theorem Ioo_subset_of_meets_of_inter_frontier_eq_empty_OBDd {A : Set ℝ} {a b : ℝ}
     (hfr : Ioo a b ∩ frontier A = ∅) {x : ℝ} (hxA : x ∈ A) (hx : x ∈ Ioo a b) :
     Ioo a b ⊆ A := by
@@ -62,7 +49,6 @@ theorem Ioo_subset_of_meets_of_inter_frontier_eq_empty_OBDd {A : Set ℝ} {a b :
     isClosed_closure.isOpen_compl hcov h1 h2
   exact hzc (subset_closure (interior_subset hzi))
 
-/-- An open interval around a point of a component, inside `A`, lies in the component. -/
 theorem Ioo_subset_connectedComponentIn_OBDd {A : Set ℝ} {x c ε : ℝ}
     (hc : c ∈ connectedComponentIn A x) (hε : 0 < ε) (hIoo : Ioo (c - ε) (c + ε) ⊆ A) :
     Ioo (c - ε) (c + ε) ⊆ connectedComponentIn A x := by
@@ -70,8 +56,6 @@ theorem Ioo_subset_connectedComponentIn_OBDd {A : Set ℝ} {x c ε : ℝ}
     ⟨by linarith, by linarith⟩ hIoo
   rwa [← connectedComponentIn_eq hc] at h
 
-/-- The component of a point of a closed subset of `[0, 1]` is a closed interval with its
-endpoints. -/
 theorem connectedComponentIn_eq_Icc_OBDd {A : Set ℝ} (hA : IsClosed A) (hAb : A ⊆ Icc 0 1) {x : ℝ}
     (hx : x ∈ A) :
     sInf (connectedComponentIn A x) ∈ connectedComponentIn A x ∧
@@ -95,8 +79,6 @@ theorem connectedComponentIn_eq_Icc_OBDd {A : Set ℝ} (hA : IsClosed A) (hAb : 
   refine ⟨hs, he, Subset.antisymm (fun y hy => ⟨csInf_le hbdd' hy, le_csSup hbdd hy⟩) ?_⟩
   exact hKpre.Icc_subset hs he
 
-/-- **A closed `A ⊆ [0, 1]` with finite frontier and no isolated point is a finite disjoint union
-of nondegenerate closed intervals with endpoints in the frontier.** -/
 theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A ⊆ Icc 0 1)
     (hF : F.Finite) (hfr : frontier A ⊆ F)
     (hiso : ∀ t ∈ A, ∀ δ > 0, ∃ t' ∈ A, t' ≠ t ∧ |t' - t| < δ) :
@@ -110,7 +92,6 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
     ⟨0, fun y hy => (hAb (connectedComponentIn_subset A x hy)).1⟩
   have hbdd' : ∀ x, BddAbove (connectedComponentIn A x) := fun x =>
     ⟨1, fun y hy => (hAb (connectedComponentIn_subset A x hy)).2⟩
-  -- the endpoints are frontier points
   have hfrs : ∀ x ∈ A, sInf (connectedComponentIn A x) ∈ frontier A := fun x hx => by
     obtain ⟨hinf, -, -⟩ := connectedComponentIn_eq_Icc_OBDd hA hAb hx
     have hsA : sInf (connectedComponentIn A x) ∈ A := connectedComponentIn_subset A x hinf
@@ -143,7 +124,6 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
       hsub ⟨by linarith, by linarith⟩
     have := le_csSup (hbdd' x) hmem
     linarith
-  -- nondegeneracy
   have hlt : ∀ x ∈ A, sInf (connectedComponentIn A x) < sSup (connectedComponentIn A x) := by
     intro x hx
     by_contra hnlt

@@ -30,10 +30,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
@@ -249,8 +249,8 @@ lemma connectionDifference_flat_factor_bound (g₀ g₁ : SmoothRiemannianMetric
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     {CA : ℝ}
     (hpwA : ∀ v w : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
         CA * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w))
     (a : Fin n) (v : Fin 2 → TangentSpace I x) :
     |(Tensor0SBundle.TensorRSSpace.toModel (connectionDifferenceFib (I := I) g₁ g₀ x)
@@ -273,13 +273,13 @@ lemma connectionDifference_flat_factor_bound (g₀ g₁ : SmoothRiemannianMetric
         connectionDifferenceFib (I := I) g₁ g₀ x) (g0FlatCLM (I := I) g₀ x (e a))) (fun j => v j) := rfl
   rw [h2, connectionDifferenceFib_apply_eval]
   rw [show (g0FlatCLM (I := I) g₀ x (e a))
-      (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) =
+      (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) =
       cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x (e a))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) from
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) from
     (cotangentToDual_apply (I := I) (x := x) _ _).symm]
   rw [cotangentToDual_g0FlatCLM]
   have hcs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x (e a)
-    (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1))
+    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1))
   have h1a : g₀.inner x (e a) (e a) = 1 := by rw [horth a a]; simp
   rw [h1a, Real.sqrt_one, one_mul] at hcs
   refine le_trans hcs (le_trans (hpwA (v 0) (v 1)) (le_of_eq ?_))

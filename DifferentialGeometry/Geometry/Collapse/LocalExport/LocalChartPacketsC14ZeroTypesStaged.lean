@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
 
-/-!
-# The staged assignment of the complete closed family `LocalChartPacketsC14Z` (lane C14-FAM-Z)
-
-`eventually_nonempty_localChartPacketsC14Z_FAMZ` has the parameter prefix of
-`eventually_nonempty_localChartPacketsC14D` verbatim (only the tail is stronger), so lane C14-STG's
-staged contract (`C14StagedRequestsSTG`, the stage lemmas `c14_stage_*` with abstract
-continuations, `3βc ≤ β₂`) applies unchanged: `exists_c14z_staged_assignment_FAMZ` is
-`exists_c14d_staged_assignment_STG` with the complete family, LPA02's joint witness and the
-selection in the conclusion (generated from `LocalChartPacketsC14StagedSTG.lean` by
-`build-logs/scratch/C14-FAM-Z/gen_st.py`). Every row stated on `C14StagedRequestsSTG` /
-`C14PreFinal` keeps its request.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -43,14 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **ONE staged admissible assignment for the complete closed family** (lane C14-FAM-Z): the
-statement of `exists_c14d_staged_assignment_STG` (the same prefix `P`, `P.toC14Tol = t`,
-`Rq.toC14.Meets P`, `3βc ≤ β 2`, the same `V`, `δ`, `Lmax := c14Lmax Rq.toC14 P V`; the orientation
-hypothesis is named `hor`) whose late members carry, on the SAME tail, LPA02's joint witness and the
-complete family `LocalChartPacketsC14Z … (hor i)` (with `zero_sublevel_types`) with its zero balls
-selected from that witness. The proof of `exists_c14d_staged_assignment_STG` verbatim, on
-`eventually_nonempty_localChartPacketsC14Z_FAMZ` (the stage lemmas take an abstract
-continuation). -/
 theorem exists_c14z_staged_assignment_FAMZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
     (Rq : C14StagedRequestsSTG) :

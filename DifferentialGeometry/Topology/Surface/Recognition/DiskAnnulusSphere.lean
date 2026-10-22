@@ -2,18 +2,6 @@ import DifferentialGeometry.Topology.Surface.Recognition.DiskCollarGluing
 import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
 
-/-!
-# Disk ∪ annulus ∪ disk is a two-sphere, hence not a torus (FC40b, part R2)
-
-Let a Hausdorff space `Y` be the union of two disjoint closed disks `D₁ = h₁(D²)`, `D₂ = h₂(D²)` and an
-annulus `A = e(S¹ × [0,1])`, where `D_k` meets `A` exactly in its boundary circle `∂D_k = e(S¹ × {k})`
-(equalities of SETS: the boundary parametrizations need not agree).  Then `Y ≃ₜ S²`.  Proof: reparametrize
-the annulus so that its `0`-end matches `∂D₁` pointwise, glue `D₁ ∪ A` radially into one disk whose
-boundary is `∂D₂` (`exists_disk_of_disk_union_collar`), and apply the twisted-sphere theorem
-(`twisted_sphere_homeomorph`).  With R1 (`not_isOpenMap_circle`), `Y` has no open map to the circle, so
-it is not a torus.  This is the recognition statement R2 of lane W4-FCb's sheet.
--/
-
 set_option autoImplicit false
 
 open Set Metric Function Topology
@@ -24,13 +12,11 @@ open DifferentialGeometry.Topology
 
 variable {Y : Type*} [TopologicalSpace Y] [T2Space Y]
 
-/-- The bottom point of the collar interval. -/
 def collarBottom : Icc (0 : ℝ) 1 := ⟨0, left_mem_Icc.mpr zero_le_one⟩
 
 instance compactSpace_disk (n : ℕ) : CompactSpace (Disk n) :=
   isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
 
-/-- Reparametrize an annulus so that its `0`-end matches the boundary of a disk pointwise. -/
 theorem exists_sphere_reparam {h : Disk 2 → Y} (hh : Continuous h) (hh' : Injective h)
     {e : sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → Y} (he : Continuous e)
     (he' : Injective e) (h1e : h '' diskSphere 2 = e '' {q | (q.2 : ℝ) = 0}) :
@@ -80,8 +66,6 @@ theorem exists_sphere_reparam {h : Disk 2 → Y} (hh : Continuous h) (hh' : Inje
     change e ((q θ).1, collarBottom) = g₀ θ'
     rw [hψ θ, ← hzθ]
 
-/-- **FC40b (R2), first half.** Disk ∪ annulus ∪ disk, glued along the two boundary circles, is a
-two-sphere. -/
 theorem nonempty_homeomorph_sphereTwo_of_disk_annulus_disk {h₁ h₂ : Disk 2 → Y}
     (hh₁ : Continuous h₁) (hh₁' : Injective h₁) (hh₂ : Continuous h₂) (hh₂' : Injective h₂)
     {e : sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → Y} (he : Continuous e)
@@ -139,7 +123,6 @@ theorem nonempty_homeomorph_sphereTwo_of_disk_annulus_disk {h₁ h₂ : Disk 2 �
     exact hcover
   · rw [hr₀, hrange, union_inter_distrib_right, h12.inter_eq, empty_union, inter_comm, h2, hb₀']
 
-/-- **FC40b (R2).** Disk ∪ annulus ∪ disk has no continuous open map to the circle. -/
 theorem not_isOpenMap_circle_of_disk_annulus_disk {h₁ h₂ : Disk 2 → Y}
     (hh₁ : Continuous h₁) (hh₁' : Injective h₁) (hh₂ : Continuous h₂) (hh₂' : Injective h₂)
     {e : sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → Y} (he : Continuous e)
@@ -154,7 +137,6 @@ theorem not_isOpenMap_circle_of_disk_annulus_disk {h₁ h₂ : Disk 2 → Y}
     hcover h12 h1 h1e h2 h2e
   exact not_isOpenMap_circle_of_homeomorph_sphereTwo φ hq
 
-/-- **FC40b (R2), the sheet's statement.** Disk ∪ annulus ∪ disk is not homeomorphic to the torus. -/
 theorem not_nonempty_homeomorph_torus_of_disk_annulus_disk {h₁ h₂ : Disk 2 → Y}
     (hh₁ : Continuous h₁) (hh₁' : Injective h₁) (hh₂ : Continuous h₂) (hh₂' : Injective h₂)
     {e : sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → Y} (he : Continuous e)

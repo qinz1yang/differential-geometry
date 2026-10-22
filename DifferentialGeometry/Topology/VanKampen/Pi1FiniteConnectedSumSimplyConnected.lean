@@ -86,5 +86,4 @@ theorem nonempty_homeomorph_finiteConnectedSum_of_simplyConnected
   rw [List.replicate_zero, List.append_nil] at H
   exact ⟨H⟩
 
-
 end DifferentialGeometry.Topology

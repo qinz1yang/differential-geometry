@@ -1,31 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedHistoryPinching
 
-/-!
-# S-CH11-FIX9 port of astra `PreparedSpatialUniformPinching`（`PortC11P`）
-
-来源：donor `PreparedSpatialUniformPinching.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `hdomain` 的 `last` 情形：`rw [htime, hhor]` 前目标里是 `R.history.toHistory.time` /
-  `.toHistory.horizon`，`htime` / `hhor` 是 `R.history.time` / `.horizon`（不同 head，`rw` 不跨）→
-  先 `change` 到 `R.history.time … / R.history.horizon` 形；
-* 两处 `add_le_add_right h _`（本树把加项放在左边，左右约定相反）→ `add_le_add h le_rfl`；
-  `add_lt_add_right hs.2 _` → `add_lt_add_of_lt_of_le hs.2 le_rfl`；
-* 陈述里 4 个只在 `intro` 里引用的 binder 名（`hLR hshift hoffset hshift_nonneg`）→ 加 `_` 前缀
-  （unusedVariables；binder 名不改变陈述）。
-
-原路径 `PreparedSpatialUniformPinching` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private own_native_tail_trace_presentation from
@@ -33,7 +16,6 @@ open private own_native_tail_trace_presentation from
 open private overlapCastPoint overlapCastPoint_heq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
-/-- The curvature operator and its scalar argument use the same actual metric. -/
 private theorem pinching_bound_of_metric_heq
     {P Q : OrientedThreeStage.{u}} (hP : P = Q)
     {gP : P.Metric} {gQ : Q.Metric} (hg : HEq gP gQ)
@@ -49,8 +31,6 @@ private theorem pinching_bound_of_metric_heq
   cases eq_of_heq hxy
   exact h
 
-/-- Choose the pinching function from the original data before every prepared
-class, and keep it on the actual retained native clocks and postmetrics. -/
 theorem exists_uniform_pinching_for_same_full_native_steps
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
@@ -145,4 +125,4 @@ theorem exists_uniform_pinching_for_same_full_native_steps
     rw [ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at h
     exact h
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

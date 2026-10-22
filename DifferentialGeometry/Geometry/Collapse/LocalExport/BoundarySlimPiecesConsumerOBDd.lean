@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductOBDd
 
-/-!
-# Consumer of the slim components (lane S-BD2d, suffix `_OBDd`), group G10c
-
-**`BoundaryGaf02ChainE.exists_slimD3Products_OBDd`**: over each of the finitely many sub-arcs
-`γ i` of `exists_slimD3Arcs_OBDd` (the components of `D₃ = K₃ ∩ C₃`) the slim stage has the whole
-interval product `S² × [0, 1] → W` or `T² × [0, 1] → W` of `exists_arcProduct_OBDd`.
--/
-
-
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 

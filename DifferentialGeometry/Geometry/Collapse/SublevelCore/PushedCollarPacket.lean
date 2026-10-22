@@ -4,25 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenCompact
 import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
-/-!
-# LC51, second half: the model core is carried onto every radial sublevel on one tail
-
-Setting of LC50/LC51 (master207A, A:22511, A:22607). A compact model core `D ⊆ N` with
-`closedBall(n, 1/2) ⊆ int D`, `D ⊆ B(n, 2)`, its own smooth field `V`, strictly outward on
-`∂D` (local defining functions with positive `V`-derivative), and an open collar `W ⊇ ∂D`
-whose compact closure lies in `B(n, 3) \ {n}` and carries `|V| ≤ B`, `g(V, v) ≤ -2α` against
-every inward unit minimizing direction. Selected radial functions `η i` on `M i` with the LC30
-clauses and Lipschitz error `ε`, `2Bε < α`. Then on ONE tail, for every `ρ ∈ [1/5, 2]`, a
-compactly supported smooth isotopy of `M i` carries `j i (D)` onto `{η i ≤ ρ}` (the LC48 model
-side, `exists_model_core_collar_isotopy`, fed by the first half
-`eventually_pushed_field_collar_margin`).
-
-`eventually_core_isotopy_of_collar_margin` takes the collar and its constants (the form LC57
-consumes with LC55's explicit `α = 1/8`, `B = 2`); `exists_collar_constants_core_isotopy` is the
-blueprint's statement, choosing the collar and `α, B` by LC49 before the smoothing tolerance.
-The noncompactness of `N` is not needed (it only makes `∂D` nonempty).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,8 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
 
-/-- A tangent field smooth on an open `O` restricts to a smooth field of the open submanifold
-`U` on `U ∩ O`. -/
 theorem contMDiffOn_restrict_tangentSection (U : TopologicalSpace.Opens X)
     {V : (x : X) → TangentSpace I x} {O : Set X} (hO : IsOpen O)
     (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I X)) O) :
@@ -67,7 +46,6 @@ theorem contMDiffOn_restrict_tangentSection (U : TopologicalSpace.Opens X)
     (DifferentialGeometry.Manifold.mpullback_openSubtype I U ⟨x⟩ V y).symm
 
 omit [IsManifold I ∞ X] in
-/-- Local defining functions with positive `V`-derivative restrict to an open submanifold. -/
 theorem restrict_local_defining_functions (U : TopologicalSpace.Opens X) {D : Set X}
     (V : (x : X) → TangentSpace I x)
     (hdef : ∀ q ∈ frontier D, ∃ L : Set X, IsOpen L ∧ q ∈ L ∧ ∃ f : X → ℝ,
@@ -113,13 +91,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **LC51, second half, collar form** (master207A, A:22607). On the actual LC50 data, a closed
-model core `D` with `closedBall(n, 1/2) ⊆ int D` and `D ⊆ B(n, 2)`, its own field `V` smooth on an
-open `O`, strictly outward on `∂D`, an open collar `W ⊇ ∂D` with compact closure in
-`(B(n, 3) \ {n}) ∩ O` carrying `|V|² ≤ B²` and `g(V, v) ≤ -2α` on `𝒰_n`, and selected radial
-functions `η i` (LC30 clauses, value errors `e i < 1/40`, Lipschitz error `ε`, `ε · 2B < α`) on a
-tail: then on one tail and for every `ρ ∈ [1/5, 2]` a compactly supported smooth isotopy of `M i`
-carries `j i (D)` onto `{η i ≤ ρ}`. -/
 theorem eventually_core_isotopy_of_collar_margin
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)
@@ -171,7 +142,6 @@ theorem eventually_core_isotopy_of_collar_margin
   have hWU : closure W ⊆ (U : Set N) := fun x hx =>
     hbuffer (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (3 : ℝ) ≤ 10)
       ((hWnear hx).1.1)))
-  -- the collar as a compact subset of `U`
   let C : Set U := Subtype.val ⁻¹' closure W
   have hC : IsCompact C := by
     change IsCompact (Subtype.val ⁻¹' closure W : Set U)
@@ -188,11 +158,9 @@ theorem eventually_core_isotopy_of_collar_margin
   have hmargin := eventually_pushed_field_collar_margin g hNorm U n hbuffer hSeq gSeq hSeqNorm
     j hj hmetric hconv hC hCnear hCaway V' hV'C hα hB (fun q hq => hVB q hq)
     (fun q hq v hv => hdir q hq v hv)
-  -- two-sided metric comparison on the closed `10`-ball of `U`
   have hK := bufferedOpen_native_closedBall_compact g hNorm U n hbuffer
   have hq10 := (metricCPConvergenceOn_zero_of_one hK (hconv _ hK)).eventually_quadratic_bounds
     hK (by norm_num : (0 : ℝ) < 1 / 20)
-  -- the core in `U`
   have hinU : riemannianClosedBallOf hInf n (1 / 2) ⊆
       interior (Subtype.val ⁻¹' D : Set U) := by
     intro z hz
@@ -250,15 +218,6 @@ theorem eventually_core_isotopy_of_collar_margin
     rw [modelPushedField_apply (j i) V' ((hj i).symm ▸ mem_univ q)]
     exact (hm q (subset_closure hqW)).2 u hu
 
-/-- **LC51** (master207A, A:22607), the blueprint's quantifier order. On the actual LC50 data, a
-compact model core `D` with `closedBall(n, 1/2) ⊆ int D`, `D ⊆ B(n, 2)`, its own field `V` smooth
-on an open `O ⊇ ∂D`, strictly outward on `∂D` and pairing strictly negatively with every inward
-unit minimizing direction along `∂D`. LC49 first fixes `α, B > 0` and an open collar `W ⊇ ∂D`.
-Then (1) on one tail the pushed fields satisfy `|d(j i) V| ≤ 2B` and `g_i(d(j i) V, w) ≤ -α` for
-every inward unit minimizing direction `w`, at every point of the collar; (2) for EVERY smoothing
-tolerance `ε < 1` with `ε · 2B < α`, fixed afterwards, and selected radial functions `η i` with the
-LC30 clauses on a tail, one tail carries, for every `ρ ∈ [1/5, 2]`, a compactly supported smooth
-isotopy of `M i` moving `j i (D)` onto `{η i ≤ ρ}`. -/
 theorem exists_collar_constants_core_isotopy
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)

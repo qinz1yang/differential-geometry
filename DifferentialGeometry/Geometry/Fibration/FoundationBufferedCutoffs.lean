@@ -2,44 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
 import DifferentialGeometry.Geometry.Fibration.ActualStageCutoffs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# FC30, the buffered ambient cutoffs, on the final closed family (E-free form)
-
-Blueprint `master207B.tex`, FC30 (`found:fibration-ambient-cutoffs`, B:2779–2806): for the three
-clouds, smooth `ψ_j` on an OPEN neighbourhood of the relevant image, with values in `[0, 1]`; on
-`𝓔^{j−1}(M)`, `‖dψ_j‖ ≤ C_j/ρ(p)` at the point indexed by `p`; plateaux equal to one on the
-coordinate thresholds `6`, `6Δ`, `6·10⁵Δ` (edge: with the weak-edge height restriction), vanishing
-outside `7`, `7Δ`, `7·10⁵Δ`; "the cutoff is constructed using the previous adjusted image and its
-quantitative closeness to `𝓔⁰`".
-
-`fc30_row_FCF` states these clauses on `P : LocalChartPacketsC14Z` (the final closed family; the
-cutoffs read only the ancestor `P.toLocalChartPackets`) for the ACTUAL cutoffs of the tree, with
-`C_j = b_cut = gafCutoffConstant`:
-
-* stage one, `ψ₁` = CFS31's source cutoff (`gaf02_stageOne_sourceCutoff`) on `𝓔⁰(M)`
-  (`𝓔⁰ = cgpGlobalMap`), smooth on the whole block space;
-* stages two and three, `ψ₂` = CFS23's buffered edge cutoff (`gaf02_stageTwo_cutoff`), smooth on the
-  OPEN set `{x_ρ > 0}` which contains the whole segment `[𝓔⁰ p, f p]`, and `ψ₃` = CFS22's slim
-  cutoff (`gaf02_stageThree_cutoff`), smooth everywhere, for EVERY previous image `f` with the
-  quantitative closeness to `𝓔⁰` of CFS31's boxed contract (`‖f − 𝓔⁰‖ ≤ (4κ/5)ρ` and (ZM) for the
-  stage family); the derivative bound holds along the whole segment `[𝓔⁰ p, f p]`, in particular
-  at `f p ∈ 𝓔^{j−1}(M)`.
-
-"Vanishing outside threshold 7" is stated in its closed-support form: the image point lies in the
-closed support only if the ORIGINAL point lies in the threshold-`7` core (stage one gives `13/2`).
-
-Not in this file (needs the GAF02 chain object `Gaf02Chain`, lane C14-GAF8): the instantiation
-`f = g₁, g₂` (the chain's stage outputs) and the clause "closed support inside the open domain of
-`P_jπ_j`" (`P_j` is the chain's slot map; `Gaf02Chain.stage_input_mem_tube`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -62,13 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **FC30, the buffered ambient cutoffs** (E-free form, on the final closed family): the three
-actual cutoffs `ψ₁` (CFS31 source), `ψ₂` (CFS23 edge), `ψ₃` (CFS22 slim) are smooth on an open
-neighbourhood of the relevant image, `[0, 1]`-valued, equal to one on the thresholds `6`, `6Δ`
-(with height `< 6Δ`), `6·10⁵Δ`, have closed support only over the threshold-`7`, `7Δ`, `7·10⁵Δ`
-cores, and satisfy `‖dψ_j‖ ≤ b_cut/ρ(p)` on the previous image (stage one: on `𝓔⁰(M)`; stages two
-and three: along `[𝓔⁰ p, f p]` for every previous image `f` quantitatively close to `𝓔⁰` in the
-sense of CFS31's contract). -/
 theorem fc30_row_FCF
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)

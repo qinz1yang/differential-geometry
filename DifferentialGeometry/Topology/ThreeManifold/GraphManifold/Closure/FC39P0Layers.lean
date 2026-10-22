@@ -1,54 +1,37 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
-/-!
-# FC39 producer, packet P0 (gate 1): the certificate in layers
-
-The fields of `DecompositionCertificate` (`AssemblyCertificate.lean:64–248`) split into layers, as
-in the dry assembly (`build-logs/scratch/FC39-DRY/FC39Dry.lean`, §2) — copied VERBATIM, but NEW
-declarations here (disposition D1: nothing of the dry file is installed). The repaired contract
-(task-47 draft §1–§3, §8) links the rows to `VertexLayer`, `EdgeLayer`, `PortLayer`, `SeamLayer`,
-`FaceLayer` and `RimChartLayer`; the Prop layers `CoverLayer`, `VerticalLayer`, `HandleEndLayer`,
-`ArcLayer`, `RimRegionLayer`, `ProtectionLayer` carry the remaining certificate fields (the targets
-of the producer packets, `build-logs/scratch/FC39-P0/Targets.lean`). The constructor
-`DecompositionCertificate.ofLayers` reassembles a certificate from the layers.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsLayers_FC39P0 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-/-- **L1 — vertices and their models.** -/
 structure VertexLayer (W : CompactCarrier.{u}) where
   vertexCount : ℕ
   vertex : Fin vertexCount → Vertex W
 
-/-- **L2 — handles and edge-circle pieces.** -/
 structure EdgeLayer (W : CompactCarrier.{u}) where
   handleCount : ℕ
   handle : Fin handleCount → EdgeHandle W
   edgeCircleCount : ℕ
   edgeCircle : Fin edgeCircleCount → EdgeCirclePiece W
 
-/-- **L0 — ports.** -/
 structure PortLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (V : VertexLayer W)
     where
   external_exhausted : W.model.boundary W.Carrier = E.image
   externalOwner : Fin n → Fin V.vertexCount
   external_owned : ∀ i, (E.collar i).target ⊆ (V.vertex (externalOwner i)).image
 
-/-- **L4 — actual cover and disjoint ambient interiors.** -/
 structure CoverLayer (W : CompactCarrier.{u}) (V : VertexLayer W) (H : EdgeLayer W)
     (circ : CircleRegion W) : Prop where
   cover : (⋃ k, (V.vertex k).image) ∪ (⋃ h, range (H.handle h).map) ∪
@@ -70,7 +53,6 @@ structure CoverLayer (W : CompactCarrier.{u}) (V : VertexLayer W) (H : EdgeLayer
   circ_edgeCircle_disjoint : ∀ e,
     Disjoint (interior circ.region) (interior (range (H.edgeCircle e).piece.map))
 
-/-- **L5 — vertical faces (EDP06).** -/
 structure VerticalLayer (W : CompactCarrier.{u}) (H : EdgeLayer W) (circ : CircleRegion W) :
     Prop where
   vertical_fibre : ∀ h (t : Icc (0 : ℝ) 1), ∃ b : circ.Base,
@@ -79,7 +61,6 @@ structure VerticalLayer (W : CompactCarrier.{u}) (H : EdgeLayer W) (circ : Circl
   edgeCircle_vertical : ∀ e, (H.edgeCircle e).piece.map ''
       {q | (𝓡∂ 3).IsBoundaryPoint q} ⊆ circ.region
 
-/-- **L6 — whole torus and sphere seams with their collars.** -/
 structure SeamLayer (W : CompactCarrier.{u}) (V : VertexLayer W) (circ : CircleRegion W) where
   torusSeamCount : ℕ
   torusSeam : Fin torusSeamCount → TorusSeam W
@@ -102,7 +83,6 @@ structure SeamLayer (W : CompactCarrier.{u}) (V : VertexLayer W) (circ : CircleR
   sphere_torus_seam_disjoint : ∀ c d,
     Disjoint (sphereSeam c).collar.target (torusSeam d).collar.target
 
-/-- **L8 — the per-vertex model-boundary partition into whole faces.** -/
 structure FaceLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (V : VertexLayer W)
     {circ : CircleRegion W} (S : SeamLayer W V circ) (O : PortLayer W E V) where
   faceCount : ℕ
@@ -128,8 +108,6 @@ structure FaceLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (V
     face f = range (fun z => (S.sphereSeam c).collar (z, 0)) ∧ S.sphereSide c b = faceOwner f
   sphereSeam_face : ∀ c b, ∃ f, faceOwner f = S.sphereSide c b ∧ faceKind f = .sphereSeam c b
 
-/-- **L11a — rim charts (the JOINT output with the handles).** Corners = handle rims, genuine rim
-charts in `W` over the corner charts of the base, rim labels, disjoint targets. -/
 structure RimChartLayer (W : CompactCarrier.{u}) (H : EdgeLayer W) (circ : CircleRegion W) where
   handleCorner : Fin H.handleCount → Bool → Fin circ.cornerCount
   handleCorner_bijective : Bijective fun hb : Fin H.handleCount × Bool => handleCorner hb.1 hb.2
@@ -143,7 +121,6 @@ structure RimChartLayer (W : CompactCarrier.{u}) (H : EdgeLayer W) (circ : Circl
   rim_disjoint : ∀ h b h' b', (h, b) ≠ (h', b') →
     Disjoint (rimChart h b).target (rimChart h' b').target
 
-/-- **L9 — handle ends: each end disk is a whole disk in ONE partitioned face.** -/
 structure HandleEndLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
     (V : VertexLayer W) (H : EdgeLayer W) {circ : CircleRegion W} {S : SeamLayer W V circ}
     {O : PortLayer W E V} (F : FaceLayer W E V S O) where
@@ -155,7 +132,6 @@ structure HandleEndLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W 
   endDisk_disjoint : ∀ h b h' b', (h, b) ≠ (h', b') →
     Disjoint ((H.handle h).endDisk b) ((H.handle h').endDisk b')
 
-/-- **L10 — circle-region faces of partitioned faces (arcs, loops), the FC40 inputs.** -/
 structure ArcLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n} {V : VertexLayer W}
     (H : EdgeLayer W) (circ : CircleRegion W) {S : SeamLayer W V circ} {O : PortLayer W E V}
     (F : FaceLayer W E V S O) (HE : HandleEndLayer W V H F) (K : RimChartLayer W H circ) where
@@ -208,12 +184,9 @@ structure ArcLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n} {V 
   arcEnd_surjective : ∀ h b, ∃ e, arcEnd (handleArc h b) e = (h, b)
   arcAnnulus_end : ∀ j e, (H.handle (arcEnd j e).1).endDisk (arcEnd j e).2 ∩ arcFace j =
     arcAnnulus j '' {q | q.2 = iccEnd e}
-  /-- (moved here from the rim block: it mentions both the arcs and the corners) -/
   arcBase_end : ∀ j e, arcBase j (iccEnd e) =
     circ.cornerChart (K.handleCorner (arcEnd j e).1 (arcEnd j e).2) (0, 0)
 
-/-- **L11b — the rim region (RIMBOX-1, set part): on the WHOLE rim box, vertex ⇔ y ≤ 0,
-handle ⇔ y ≥ 0 ∧ x ≤ 0, circle region ⇔ x, y ≥ 0.** -/
 structure RimRegionLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
     (V : VertexLayer W) (H : EdgeLayer W) (circ : CircleRegion W) {S : SeamLayer W V circ}
     {O : PortLayer W E V} {F : FaceLayer W E V S O} (HE : HandleEndLayer W V H F)
@@ -225,7 +198,6 @@ structure RimRegionLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W 
   rim_region : ∀ h b {p}, p ∈ (K.rimChart h b).source →
     (K.rimChart h b p ∈ circ.region ↔ (0 ≤ p.2.1 ∧ 0 ≤ p.2.2))
 
-/-- **L12 — protection of every port and every whole seam collar from every operation support.** -/
 structure ProtectionLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n)
     {V : VertexLayer W} (H : EdgeLayer W) (circ : CircleRegion W) (S : SeamLayer W V circ)
     (K : RimChartLayer W H circ) : Prop where
@@ -245,8 +217,6 @@ structure ProtectionLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W
   sphereSeam_handle_disjoint : ∀ c h,
     Disjoint (S.sphereSeam c).collar.target (range (H.handle h).map)
 
-/-- **Reassembly** of a certificate from its layers (the record of the dry producer §4, without any
-stub). -/
 def ofLayers {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (V : VertexLayer W)
     (H : EdgeLayer W) (circ : CircleRegion W) (O : PortLayer W E V) (S : SeamLayer W V circ)
     (F : FaceLayer W E V S O) (HE : HandleEndLayer W V H F) (K : RimChartLayer W H circ)
@@ -369,7 +339,6 @@ def ofLayers {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (V : Vert
     sphereSeam_region_disjoint := Pr.sphereSeam_region_disjoint
     sphereSeam_handle_disjoint := Pr.sphereSeam_handle_disjoint }
 
-/-- The rim-product clause of a reassembled certificate is the clause on its rim chart layer. -/
 theorem ofLayers_rimProduct_iff {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
     {V : VertexLayer W} {H : EdgeLayer W} {circ : CircleRegion W} {O : PortLayer W E V}
     {S : SeamLayer W V circ} {F : FaceLayer W E V S O} {HE : HandleEndLayer W V H F}
@@ -380,4 +349,4 @@ theorem ofLayers_rimProduct_iff {W : CompactCarrier.{u}} {n : ℕ} {E : Boundary
       ∀ h b, RimProductAt (K.rimChart h b) (H.handle h) b :=
   Iff.rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

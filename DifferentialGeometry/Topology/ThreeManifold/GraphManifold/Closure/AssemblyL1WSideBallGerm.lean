@@ -5,37 +5,17 @@ import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# Chapter-14 assembly, item L1, group G3b: the neck read in a ball, as a germ of `ℝ³`
-
-For a ball `B : PieceEmbedding W` with model `e : B.Piece ≃ ClosedCell 3` and a neck `N` whose ball
-side is `{τ ≤ 0}` (`hside`), the composite `N⁻¹ ∘ Bc` (`Bc = B ∘ e⁻¹ = ballCell B e`, defined on the
-cell points sent into the neck) extends across the unit sphere to a partial diffeomorphism `φ` of
-`ℝ³` onto an open subset of the neck space (`exists_ballGerm`). Over a neighbourhood `Ω` of any
-compact `C` of the ball side of the neck: the inverse `φ⁻¹` sends the ball side to the closed cell
-point `y` with `Bc y = N q`, the end disk `{τ = 0}` to the unit sphere, and its derivative is
-`dι_y ∘ de ∘ (dB)⁻¹ ∘ dN_q` — the map whose determinant (with `neckSpaceEquiv`) is `ballNeckDetAmb`.
-
-Route: a smooth cutoff times `N⁻¹ ∘ Bc` is smooth on `ClosedCell 3` and extends to `ℝ³` (the tree's
-half-space extension through the closed-cell inclusion,
-`IsSmoothEmbedding.exists_contDiff_extension_halfspace_of_isClosed_image`); the extension has
-bijective differential on the compact set `val '' K` (chain rule through the inclusion) and is
-injective there, hence restricts to a partial diffeomorphism
-(`IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact`). No interior hypothesis on the ball
-is needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1bG : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -43,7 +23,6 @@ local instance ballCharts_ASML1bG : ChartedSpace (EuclideanHalfSpace 3) (ClosedC
 local instance ballSmooth_ASML1bG : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-/-- The inclusion of the closed 3-cell is a smooth embedding (with the local chart instance). -/
 theorem isSmoothEmbedding_cellVal : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞
     (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) := by
   let _ : ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
@@ -55,7 +34,6 @@ theorem bijective_mfderiv_cellVal (y : ClosedCell 3) :
   DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt (𝓡∂ 3) (𝓡 3) _ y
     (isSmoothEmbedding_cellVal.isImmersion.isImmersionAt y) rfl
 
-/-- If `A ∘ V = P` with `V` and `P` bijective, then `A` is bijective. -/
 theorem bijective_of_comp_eq {E F G' : Type*} [AddCommGroup E] [AddCommGroup F] [AddCommGroup G']
     [Module ℝ E] [Module ℝ F] [Module ℝ G'] (A : F →ₗ[ℝ] G') (V : E →ₗ[ℝ] F) (P : E →ₗ[ℝ] G')
     (h : A ∘ₗ V = P) (hV : Bijective V) (hP : Bijective P) : Bijective A := by
@@ -71,7 +49,6 @@ theorem bijective_of_comp_eq {E F G' : Type*} [AddCommGroup E] [AddCommGroup F] 
 
 variable {W : CompactCarrier.{u}} (B : PieceEmbedding W) (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
 
-/-- The ball read in the closed cell, `B ∘ e⁻¹`. -/
 def ballCell (x : ClosedCell 3) : W.Carrier :=
   B.map (e.symm x)
 
@@ -104,7 +81,6 @@ theorem bijective_mfderiv_ballCell (x : ClosedCell 3) :
 theorem isClosedEmbedding_ballCell : Topology.IsClosedEmbedding (ballCell B e) :=
   (contMDiff_ballCell B e).continuous.isClosedEmbedding (injective_ballCell B e)
 
-/-- The derivative of `e⁻¹` followed by that of `e` is the identity. -/
 theorem mfderiv_e_comp_mfderiv_symm (x : ClosedCell 3) :
     (mfderiv (𝓡∂ 3) (𝓡∂ 3) e (e.symm x)).comp (mfderiv (𝓡∂ 3) (𝓡∂ 3) e.symm x) =
       ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 3) x) := by
@@ -119,7 +95,6 @@ section Germ
 variable (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
   (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
 
-/-- A cell point sent into the neck target comes from the ball side of the neck. -/
 theorem neckSymm_ballCell_snd_nonpos
     (hside : ∀ {q}, q ∈ N.source → (N q ∈ range B.map ↔ q.2 ≤ 0)) {y : ClosedCell 3}
     (hy : ballCell B e y ∈ N.target) : (N.symm (ballCell B e y)).2 ≤ 0 := by
@@ -132,7 +107,6 @@ theorem contMDiffOn_neckSymm_ballCell :
       (fun y => N.symm (ballCell B e y)) (ballCell B e ⁻¹' N.target) :=
   N.symm.contMDiffOn_toFun.comp (contMDiff_ballCell B e).contMDiffOn (fun _ hy => hy)
 
-/-- Smoothness of `ψ ∘ ι • (N⁻¹ ∘ Bc)` on the whole cell, when `tsupport`-type control holds. -/
 theorem contMDiff_cutoff_neckSymm_ballCell {ψ : EuclideanSpace ℝ (Fin 3) → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) {U₂ : Set (EuclideanSpace ℝ (Fin 3))}
     (hU₂ : ∀ y : ClosedCell 3, (y : EuclideanSpace ℝ (Fin 3)) ∈ U₂ → ballCell B e y ∈ N.target)
@@ -159,7 +133,6 @@ theorem contMDiff_cutoff_neckSymm_ballCell {ψ : EuclideanSpace ℝ (Fin 3) → 
     filter_upwards [hev] with y' hy'
     rw [hy', zero_smul]
 
-/-- **The neck read in the ball is a germ of `ℝ³`.** -/
 theorem exists_ballGerm
     (hside : ∀ {q}, q ∈ N.source → (N q ∈ range B.map ↔ q.2 ≤ 0))
     {C : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hC : IsCompact C) (hCne : C.Nonempty)
@@ -176,7 +149,6 @@ theorem exists_ballGerm
           (mfderiv (𝓡∂ 3) W.model (ballCell B e) y)) := by
   classical
   set Bc := ballCell B e with hBc
-  -- the compact set of cell points over `C`
   have hNC : IsCompact (N '' C) := hC.image_of_continuousOn (N.contMDiffOn_toFun.continuousOn.mono hCs)
   let K : Set (ClosedCell 3) := Bc ⁻¹' (N '' C)
   have hK : IsCompact K :=
@@ -185,7 +157,6 @@ theorem exists_ballGerm
     rintro y ⟨q, hq, hqy⟩
     rw [← hqy]
     exact N.map_source (hCs hq)
-  -- the open set `A = Bc⁻¹ N.target` is cut out by an open `U₂ ⊆ ℝ³`
   obtain ⟨U₂, hU₂o, hU₂⟩ := isOpen_induced_iff.mp
     (N.open_target.preimage (contMDiff_ballCell B e).continuous)
   have hU₂A : ∀ y : ClosedCell 3, (y : EuclideanSpace ℝ (Fin 3)) ∈ U₂ → Bc y ∈ N.target := by
@@ -201,7 +172,6 @@ theorem exists_ballGerm
     rw [← hU₂] at this
     exact this
   obtain ⟨δ, hδ, hδU⟩ := hS.exists_cthickening_subset_open hU₂o hSU₂
-  -- the cutoff `ψ`: `1` on `cthickening (δ/2) S`, support `thickening δ S`
   obtain ⟨ψ, hψ, -, hψsupp, hψone⟩ := exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞))
     (isOpen_thickening (δ := δ) (E := S)) (isClosed_cthickening (δ := δ / 2) (E := S))
     (cthickening_subset_thickening' hδ (by linarith) S)
@@ -212,7 +182,6 @@ theorem exists_ballGerm
     rw [← notMem_support, hψsupp]
     exact fun h => hw' (thickening_subset_cthickening δ S h)
   have hg := contMDiff_cutoff_neckSymm_ballCell B e N hψ hU₂A hzero hU₂o
-  -- extension across the sphere
   have hclosed : IsClosed ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) '' univ) := by
     rw [image_univ, Subtype.range_coe_subtype]
     exact isClosed_le continuous_norm continuous_const
@@ -236,7 +205,6 @@ theorem exists_ballGerm
     exact h2
   have hval : ContMDiff (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
       (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) := isSmoothEmbedding_cellVal.contMDiff
-  -- the derivative relation at cell points of `U`
   have hderiv : ∀ y : ClosedCell 3, (y : EuclideanSpace ℝ (Fin 3)) ∈ U →
       (fderiv ℝ G y.val).comp (mfderiv (𝓡∂ 3) (𝓡 3)
         (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) y) =
@@ -271,7 +239,6 @@ theorem exists_ballGerm
     exact bijective_of_comp_eq (fderiv ℝ G y.val).toLinearMap
       (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) y).toLinearMap
       _ (congrArg ContinuousLinearMap.toLinearMap (hderiv y hy)) (bijective_mfderiv_cellVal y) hP
-  -- the extension is a local diffeomorphism on `S` and injective there
   have hloc : IsLocalDiffeomorphOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
       𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞ G S := by
     rintro ⟨w, y, hyK, rfl⟩
@@ -296,7 +263,6 @@ theorem exists_ballGerm
     exact ⟨y.val, y, ⟨q, hq, hy.symm⟩, rfl⟩
   obtain ⟨φ, hφs, hφG⟩ := hloc.exists_partialDiffeomorph_of_isCompact hS hSne hinj
   have hφ : ∀ w, φ w = G w := fun w => congrFun hφG w
-  -- the good set of cell points and its complement
   let Bad : Set (ClosedCell 3) := {y | (y : EuclideanSpace ℝ (Fin 3)) ∉ φ.source ∩ U}
   have hBad : IsClosed Bad :=
     ((φ.open_source.inter hUo).preimage continuous_subtype_val).isClosed_compl
@@ -306,7 +272,6 @@ theorem exists_ballGerm
   have hΩ : IsOpen Ω :=
     φ.open_target.inter (N.contMDiffOn_toFun.continuousOn.isOpen_inter_preimage N.open_source
       hF.isOpen_compl)
-  -- the key property: on the ball side of `Ω`, `φ⁻¹` is the cell point over `N q`
   have hkey : ∀ q ∈ N.source, N q ∉ Bc '' Bad → ∀ y : ClosedCell 3, Bc y = N q →
       (y : EuclideanSpace ℝ (Fin 3)) ∈ φ.source ∩ U ∧ φ y.val = q := by
     intro q hq hqF y hy
@@ -372,4 +337,4 @@ theorem exists_ballGerm
 
 end Germ
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

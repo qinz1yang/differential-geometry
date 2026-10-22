@@ -1,33 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HbsPack_O37
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubMain_S94
 
-/-!
-# CH12-O42 G3a: `hG2c` with Sublemma 86.3 discharged by S94
-
-`hG2c_O42 Hp hdec hP2 hscale hSTEP := hG2c_O37 Hp (hsub86N_S94 Hp hdec hP2 hscale) hSTEP`:
-the only remaining input of the `hG2c` binder of `A13_of_supplies_S78` is the uniform
-Sublemma 86.6 `hSTEP` (`hSTEP866`, `[FROZEN] CH12-O37`, verbatim).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `hG2c` in κ-cert form (`[FROZEN v3] CH12-O28`) from S94's Sublemma 86.3 inputs and the
-uniform Sublemma 86.6 `hSTEP` (`hSTEP866` of `[FROZEN] CH12-O37`). -/
 theorem hG2c_O42 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
@@ -125,4 +115,4 @@ theorem hG2c_O42 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
   hG2c_O37 Hp (hsub86N_S94 Hp hdec hP2 hscale) hSTEP
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

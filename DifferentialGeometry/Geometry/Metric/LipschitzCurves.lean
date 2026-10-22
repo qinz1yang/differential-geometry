@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
 import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
-
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory DifferentialGeometry
@@ -13,8 +11,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
-
-
 
 theorem ae_mdifferentiableAt_riemannian_curve
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M} {C : ℝ≥0}

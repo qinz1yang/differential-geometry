@@ -1,8 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Basic
 
-
-
 noncomputable section
 
 open Bundle Manifold Set Filter
@@ -14,8 +12,6 @@ variable {X E : Type*} [TopologicalSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
-
-
 
 theorem continuous_tangent_smul {a : X → ℝ} {v : X → TangentBundle I M}
     (ha : Continuous a) (hv : Continuous v) :

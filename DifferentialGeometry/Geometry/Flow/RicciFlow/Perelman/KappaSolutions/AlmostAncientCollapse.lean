@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -257,6 +257,6 @@ theorem exists_almost_ancient_collapse_constants
     _ = ENNReal.ofReal (Real.sqrt Q) ^ 3 *
         (ENNReal.ofReal epsilon * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3)) := by ac_rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

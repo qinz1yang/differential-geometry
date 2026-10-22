@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
 
-/-!
-# CH12-O35 chartCov core: the fixed-chart derivative formula for `∇`
-
-In a fixed chart `c` (boundaryless model), on `V = target ∩ symm⁻¹ W` where the tensor field is
-smooth, the model representative `f_j := tensor0SModelInChart (s+j) c (∇^j T)` satisfies
-`D f_j = curryLeft (f_{j+1}) + B(Γ, f_j)` with `Γ` the Levi-Civita connection endomorphism in the
-chart and `B` the (continuous bilinear) Lie-derivative correction.  This is the common core of
-both directions of `[FROZEN] CH12-O35 chartCov`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,11 +8,10 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeomet
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The Lie-derivative correction as a continuous bilinear map `(Γ, α) ↦ (X ↦ corr(Γ X) α)`. -/
 def corrBilin_O35 (σ : ℕ) :
     (E →L[ℝ] E →L[ℝ] E) →L[ℝ] Tensor0SModel σ ℝ E →L[ℝ] (E →L[ℝ] Tensor0SModel σ ℝ E) :=
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -36,7 +25,6 @@ theorem corrBilin_O35_apply (σ : ℕ) (Γ : E →L[ℝ] E →L[ℝ] E) (α : Te
     corrBilin_O35 (E := E) σ Γ α X = lieDerivCorrection σ (Γ X) α := by
   simp [corrBilin_O35]
 
-/-- `Dα = curryLeft (totalCov Dα Γ α) + B(Γ, α)` (pointwise algebra). -/
 theorem eq_curry_totalCov_add_O35 (σ : ℕ) (Dα : E →L[ℝ] Tensor0SModel σ ℝ E)
     (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) :
     haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -51,7 +39,6 @@ theorem eq_curry_totalCov_add_O35 (σ : ℕ) (Dα : E →L[ℝ] Tensor0SModel σ
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- Model regularity in a fixed chart (public copy of a private library lemma, boundaryless). -/
 theorem contDiffAt_tensor0SModelInChart_O35 (n s : ℕ)
     (A : (p : M) → Tensor0SSpace s I p) (c : M) {y : E} (hy : y ∈ (extChartAt I c).target)
     (hA : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) n
@@ -85,8 +72,6 @@ theorem natCast_add_sub_O35 (n j : ℕ) :
 
 variable [T2Space M]
 
-/-- All covariant derivatives of a field smooth on `W` have smooth chart representatives on
-`target ∩ symm⁻¹ W`. -/
 theorem contDiffAt_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : (p : M) → Tensor0SSpace s I p) (c : M) {W : Set M} (hW : IsOpen W)
     (hT : ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
@@ -102,7 +87,6 @@ theorem contDiffAt_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
   rw [natCast_add_sub_O35] at h
   exact contDiffAt_tensor0SModelInChart_O35 n (s + j) _ c hy h
 
-/-- **Fixed-chart derivative formula** for the iterated covariant derivatives. -/
 theorem fderiv_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : (p : M) → Tensor0SSpace s I p) (c : M) {W : Set M} (hW : IsOpen W)
     (hT : ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
@@ -129,4 +113,4 @@ theorem fderiv_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
   rw [hf]
   exact eq_curry_totalCov_add_O35 _ _ _ _
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

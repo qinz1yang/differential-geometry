@@ -1,36 +1,26 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugCoreInterior
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredFactorPointOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredFactorPointOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawPhysicalExcisionData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSphereCollarCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugPuncturedFactorBoundary
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugRadialCoordinates
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumSphereCollarRegularity
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleBoundaryTorusCoordinates
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredFactorInteriorRegularity
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugRadialCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumSphereCollarRegularity
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleBoundaryTorusCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredFactorInteriorRegularity
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleBoundaryFoldGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CanonicalRestoredPlugData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugPhysicalFactorAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFixedFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugConnected
-/-!
-Physical fibre excisions and the same twice-glued plug quotient give the fixed oriented connected
-sum. Both puncture interiors, the signed sphere collar and a physical positive derivative are
-constructed before transporting the resulting raw graph presentation.
--/
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.RelativeSphereCapping
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 variable (M0 M1 : ConnectedClosedOrientedManifold.{u} 3)
   (φ0 : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
     (PlaneLift.{u} × Circle) M0.Carrier ∞)
@@ -181,19 +171,19 @@ theorem exists_rawConnectedSumIdentification
     subst i
     exact hbound1 z
   have hhalf0 : ∀ (t : Torus) (s : ℝ) (hs0 : 0 ≤ s), s < δ1 →
-      J0 (B0.tori.collar 0 (f0 t, halfPoint s hs0)) = qL (t, s / δ1) := by
+      J0 (B0.tori.collar 0 (f0 t, halfSpacePoint s hs0)) = qL (t, s / δ1) := by
     intro t s hs0 hsδ
-    have hp : (f0 t, halfPoint s hs0) ∈ halfCollarSource := hsδ.trans_le hδ11
+    have hp : (f0 t, halfSpacePoint s hs0) ∈ halfCollarSource := hsδ.trans_le hδ11
     exact (congrArg Mid (E.plugCutFactor_collar h hlin d hs hI heq hc hn hρ hρ1 havρ
-      0 (f0 t, halfPoint s hs0) hp)).trans (htR t s hs0 hsδ).symm
+      0 (f0 t, halfSpacePoint s hs0) hp)).trans (htR t s hs0 hsδ).symm
   have hhalf1 : ∀ (t : Torus) (s : ℝ) (hs0 : 0 ≤ s), s < δ1 * δ2 →
-      J1 (B1.tori.collar 0 (f1 t, halfPoint s hs0)) = qR (t, s / (δ1 * δ2)) := by
+      J1 (B1.tori.collar 0 (f1 t, halfSpacePoint s hs0)) = qR (t, s / (δ1 * δ2)) := by
     intro t s hs0 hsδ
-    have hp : (f1 t, halfPoint s hs0) ∈ halfCollarSource :=
+    have hp : (f1 t, halfSpacePoint s hs0) ∈ halfCollarSource :=
       hsδ.trans_le (by
         simpa only [mul_one] using mul_le_mul hδ11 hδ21 hδ2.le zero_le_one)
     exact (congrArg Mid (E.plugCutFactor_collar h hlin d hs hI heq hc hn hρ hρ1 havρ
-      1 (f1 t, halfPoint s hs0) hp)).trans (huR t s hs0 hsδ).symm
+      1 (f1 t, halfSpacePoint s hs0) hp)).trans (huR t s hs0 hsδ).symm
   have hsL : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fL ∘ c0.toBallChart.interiorToPunctured) :=
     restoredFactorInterior_isLocalDiffeomorph M0 (NoCuts.carrier Q) φ0 h30 K0 C0 S0 hK0 rfl rfl
       ι0 Γ0 hι0 hbij0 hb0 hΓ0 B0 rfl Ki0 g0 ψ0 ε0 σ0 hσ0 hσ01 hgc0 hrC0 hrS0 H0 c0 e0
@@ -270,7 +260,7 @@ theorem exists_rawConnectedSumIdentification
     intro k
     exact (congrArg L ((congrArg e0.symm (heLeft0 k).symm).trans
       (e0.symm_apply_apply _))).trans (hL0 k)
-  let k0 := Γ0.collar 0 (torusBase, halfPoint (1 / 2) (by norm_num))
+  let k0 := Γ0.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num))
   have hp0 := restoredFactorPointOrientation M0 Q c0
     (fL ∘ c0.toBallChart.interiorToPunctured) hsL K0 ι0 hι0.contMDiff hO0
       hmem0 A0 hpA0 hphys0 k0
@@ -295,4 +285,4 @@ theorem rawGraphPresentation_connectedSum
     φ1 h31 K1 ι1 Γ1 hK1 hι1 hr1 hΓ1 hb1 hbij1 hO1 R0 R1
   exact rawGraphPresentation_of_diffeomorph (Classical.choice hraw) F
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

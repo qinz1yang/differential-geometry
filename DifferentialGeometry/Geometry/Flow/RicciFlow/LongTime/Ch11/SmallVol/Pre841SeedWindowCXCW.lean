@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre841SeedScaleC11V5
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSeedWindowCXCW
 
-/-!
-# seed-window 版本的 Pre841 消费端（CX-SEEDWIN）
-
-R-C11-7 D-7 的显式 `hseedWin` 经 antitone 支付全部 shifted-seed window。
-复用 C11V5 的 traced-kappa 与 window-zero 证明；不要求 doubling 或 selection ceiling。
-这里没有生产 `hseedWin`，也不声称 A12′ 已闭合。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,16 +8,15 @@ noncomputable section
 open Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- seed-window 经 antitone 展开后，沿原始 trace 构造 Pre841 data。 -/
 def pre841Data_of_window_seedWindow_CXCW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 < κ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 < κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -95,9 +86,8 @@ def pre841Data_of_window_seedWindow_CXCW {P : OrientedThreeStage.{u}} {g : P.Met
     (tracedKappa_of_window_seedScale_C11V5 hW ind t p r hlate htime hsmall hvol aSeed haT hclock
       seedTrace s hst y R hwin hnrs hdist)
 
-/-- `hloc` 与 `hsmallSeed` 生产真正的 Pre841 data；seed-window 保留为显式输入。 -/
 theorem nonempty_pre841Data_of_localKappa_seedWindow_CXCW {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (hacc : LargerBallAccuracySupply_C11S δ α) (hloc : LocalKappaSupply_P6B F δ α nr)
     {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallSeed : ∃ T : ℝ, 0 < T ∧
@@ -170,4 +160,4 @@ theorem nonempty_pre841Data_of_localKappa_seedWindow_CXCW {P : OrientedThreeStag
     (localKappaWindow_zero_of_window_and_small_seedScale_C11V5 hW₁ hsmallSeed) ind N t p r hlate
     htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hanti hseedWin⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

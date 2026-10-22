@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function Metric

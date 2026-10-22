@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
 
-/-!
-# LFR02 consumers: angular threshold and distance to a point
-
-* `sqrt_finite_inner_sub_le_arccos`: for unit vectors of a finite-order metric the chord is at
-  most the angle.
-* `exists_localized_distance_smoothing_lfr02_of_arccos`: LFR02 with the angular-diameter
-  hypothesis `arccos g_q(v, v') < min{1, ε}/100`.
-* `exists_localized_point_distance_smoothing_lfr02`: LFR02 for `Y = {p}` (the form used by LFR24
-  with target `{z₀}`, A:26902).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- For unit vectors of a finite-order metric the chord is at most the angle. -/
 theorem sqrt_finite_inner_sub_le_arccos {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M}
     {v v' : TangentSpace I q} (hv : g.inner q v v = 1) (hv' : g.inner q v' v' = 1) :
@@ -49,7 +37,6 @@ theorem sqrt_finite_inner_sub_le_arccos {n : ℕ∞ω}
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- LFR02 with the angular-diameter hypothesis `arccos g_q(v, v') < min{1, ε}/100`. -/
 theorem exists_localized_distance_smoothing_lfr02_of_arccos [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -71,7 +58,6 @@ theorem exists_localized_distance_smoothing_lfr02_of_arccos [CompleteSpace M] {r
     (fun q hq v hv v' hv' => (sqrt_finite_inner_sub_le_arccos g hv.1 hv'.1).trans_lt
       (hdir q hq v hv v' hv')) hC hCU he
 
-/-- LFR02 for the distance to a point `p ∉ U`. -/
 theorem exists_localized_point_distance_smoothing_lfr02 [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

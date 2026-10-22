@@ -87,7 +87,6 @@ theorem isPathConnected_riemannianBallOf
     (hγ.mono (Icc_subset_Icc le_rfl t.property.2)) hzero rfl t.property.1
   exact (hprefix.trans (pathELength_mono (I := I) le_rfl t.property.2)).trans_lt hlength
 
-
 namespace Geometry.Metric
 
 open Set in

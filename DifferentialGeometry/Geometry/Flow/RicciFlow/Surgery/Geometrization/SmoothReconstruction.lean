@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 theorem componentsGeometrize_of_diffeomorph
@@ -29,7 +29,7 @@ theorem componentsGeometrize_union {ι : Type u} [Fintype ι]
 
 theorem componentsGeometrize_of_cutCapSumData
     {M Q : ClosedOrientedManifold.{u} 3} {E : SphericalCutCapTransition M Q}
-    (R : GC.Surgery.CutCapSumData E)
+    (R : DifferentialGeometry.RicciFlow.Surgery.CutCapSumData E)
     (retained : ComponentsGeometrize Q) (discarded : ComponentsGeometrize E.discarded)
     (cycles : ∀ w, 0 < R.sphereProducts w →
       Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u})) : ComponentsGeometrize M := by
@@ -39,7 +39,7 @@ theorem componentsGeometrize_of_cutCapSumData
     List.replicate (R.sphereProducts w) (sphereTwoTimesCircleLift.ulift.{0, u}))
   have capped : ComponentsGeometrize E.capped := by
     intro K
-    rcases GC.Surgery.cap_component_retained_or_discarded E K with
+    rcases DifferentialGeometry.RicciFlow.Surgery.cap_component_retained_or_discarded E K with
       ⟨q, _, ⟨f⟩⟩ | ⟨d, _, ⟨f⟩⟩
     · exact geometrizes_of_orientedDiffeomorph f.symm (retained _)
     · exact geometrizes_of_orientedDiffeomorph f.symm (discarded _)
@@ -61,7 +61,7 @@ theorem componentsGeometrize_of_cutCap
     (retained : ComponentsGeometrize Q) (discarded : ComponentsGeometrize E.discarded)
     (cycle : Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u})) :
     ComponentsGeometrize M := by
-  obtain ⟨R⟩ := GC.Surgery.actual_cutCapSumData E
+  obtain ⟨R⟩ := DifferentialGeometry.RicciFlow.Surgery.actual_cutCapSumData E
   exact componentsGeometrize_of_cutCapSumData R retained discarded (fun _ _ => cycle)
 
 def StandardFactorEndpoints : Prop :=
@@ -83,4 +83,4 @@ theorem cycle_geometrizes_of_standard (standard : StandardFactorEndpoints.{u}) :
     sphereTwoTimesCircleLift.toClosedOrientedManifold).symm
   exact ⟨U.val.trans f, Diffeomorph.preservesOrientation_trans U.property hf⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

@@ -16,7 +16,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
@@ -550,7 +549,6 @@ theorem riemannianFiberNormSq_domDomCongr_covariant
   rw [heqv]
   rw [fiberNormSqComponent_rsDomDomCongr (I := I) (M := M) g x σ T e K J]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 private theorem riemannianFiberNormSq_toSection_heq_congr_rs (g : SmoothRiemannianMetric I M)
@@ -559,7 +557,6 @@ private theorem riemannianFiberNormSq_toSection_heq_congr_rs (g : SmoothRiemanni
     riemannianFiberNormSq (I := I) (M := M) g r a x (Y.toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r b x (Z.toSection x) := by
   subst h; rw [eq_of_heq hYZ]
-
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
@@ -793,7 +790,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (g : SmoothRiemannia
 
 def diagonalGridGrowthFactor (j : ℕ) : ℝ := (2 * ((Module.finrank ℝ E : ℝ) + 1)) ^ j
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem operatorFieldApplicationGdiag_nonneg (j : ℕ) : 0 ≤ diagonalGridGrowthFactor (E := E) j := by
   rw [diagonalGridGrowthFactor]; positivity
@@ -993,7 +989,6 @@ private lemma sum_consEquiv {N t : ℕ} (F : (Fin (t + 1) → Fin N) → ℝ) :
       (fun pr => by simp [Fin.consEquiv])]
   rw [Fintype.sum_prod_type]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 private lemma tensor00Scalar_coframe0_eq_one (g : SmoothRiemannianMetric I M) (x : M)
@@ -1002,7 +997,6 @@ private lemma tensor00Scalar_coframe0_eq_one (g : SmoothRiemannianMetric I M) (x
   rw [tensor00Scalar_apply (I := I) (M := M) x _ (fun k : Fin 0 => k.elim0),
     coframeS_apply (I := I) (M := M) g x 0 e K (fun k : Fin 0 => k.elim0)]
   simp
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -1029,7 +1023,6 @@ private noncomputable def operatorFieldApplicationSlice (g : SmoothRiemannianMet
         (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
       (e j0))
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 private lemma operatorFieldApplicationSlice_apply_coframe0 (g : SmoothRiemannianMetric I M) (r : ℕ) (x : M)
@@ -1044,7 +1037,6 @@ private lemma operatorFieldApplicationSlice_apply_coframe0 (g : SmoothRiemannian
         (e j0) := by
   rw [operatorFieldApplicationSlice, ContinuousLinearMap.smulRight_apply,
     tensor00Scalar_coframe0_eq_one (I := I) (M := M) g x e K, one_smul]
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -1182,7 +1174,6 @@ private lemma iteratedCovGrad_zero_arg (g : SmoothRiemannianMetric I M) (r s m :
   | zero => rfl
   | succ m ih => rw [iteratedCovGrad_succ, ih, covGrad_zero]
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 private lemma one_le_operatorFieldApplicationGdiag (j : ℕ) : (1 : ℝ) ≤ diagonalGridGrowthFactor (E := E) j := by
   have hbase : (1 : ℝ) ≤ 2 * ((Module.finrank ℝ E : ℝ) + 1) := by
@@ -1193,14 +1184,12 @@ private lemma one_le_operatorFieldApplicationGdiag (j : ℕ) : (1 : ℝ) ≤ dia
         pow_le_pow_left₀ (by norm_num) hbase j
     _ = diagonalGridGrowthFactor (E := E) j := by rw [diagonalGridGrowthFactor]
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 private lemma operatorFieldApplicationGdiag_succ_eq (j : ℕ) :
     diagonalGridGrowthFactor (E := E) (j + 1) =
       2 * ((Module.finrank ℝ E : ℝ) + 1) * diagonalGridGrowthFactor (E := E) j := by
   rw [diagonalGridGrowthFactor, diagonalGridGrowthFactor, pow_succ]
   ring
-
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1216,7 +1205,6 @@ theorem operatorFieldApplicationLeibnizPsi_zero_right_eq (g : SmoothRiemannianMe
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) from rfl]
       rw [ih]
       rfl
-
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1351,7 +1339,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi
             mul_le_mul_of_nonneg_left hA (by norm_num : (0 : ℝ) ≤ 2),
             mul_le_mul_of_nonneg_left hB (by norm_num : (0 : ℝ) ≤ 2)]
 
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem iteratedCovGrad_operatorFieldApplication_eq_coeffCorner_add_lower (g : SmoothRiemannianMetric I M)
@@ -1376,7 +1363,6 @@ theorem iteratedCovGrad_operatorFieldApplication_eq_coeffCorner_add_lower (g : S
       (iteratedCovGrad (I := I) g b s i Φ) W
   rw [hf0]
   exact add_comm _ _
-
 
 omit [SigmaCompactSpace M] [CompleteSpace E] in
 theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplication_coeffLower_le (g : SmoothRiemannianMetric I M)
@@ -1415,7 +1401,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplication_coeffLowe
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (b + (k + 1)) x _)
   exact riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le (I := I) (M := M) g b s Φ i (k + 1) 0 hk_le x
 
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem iteratedCovGrad_operatorFieldComposition_eq_argCorner_add_lower (g : SmoothRiemannianMetric I M)
@@ -1431,7 +1416,6 @@ theorem iteratedCovGrad_operatorFieldComposition_eq_argCorner_add_lower (g : Smo
   rw [iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g p a b Θ X i]
   rw [Finset.sum_range_succ]
   exact add_comm _ _
-
 
 omit [SigmaCompactSpace M] [CompleteSpace E] in
 theorem riemannianFiberNormSq_operatorFieldComposition_argLower_le (g : SmoothRiemannianMetric I M)
@@ -1480,7 +1464,6 @@ private def slotExtendIterFib (g : SmoothRiemannianMetric I M) (b c : ℕ) (x : 
   | 0 => A
   | (w + 1) => slotExtendPointwise (I := I) (M := M) (b + w) (c + w) x
       (slotExtendIterFib g b c x A w)
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -1536,7 +1519,6 @@ private lemma fiberNormSqComponent_comp_eq
   have hwcomp : wval (fun k : Fin a => e (P k)) =
       fiberNormSqComponent (I := I) (M := M) g x p a Wx n e K P := rfl
   rw [hwcomp, smul_eq_mul]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -1670,7 +1652,6 @@ private lemma sum_sq_component_slotExtendIterFib_le (g : SmoothRiemannianMetric 
                 (fun P => (V P) ^ 2)
                 (fun pr => by simp [Fin.consEquiv]))
 
-
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
     [CompleteSpace E] in
 private theorem riemannianFiberNormSq_comp_slotExtendIterFib_le (g : SmoothRiemannianMetric I M) (x : M)
@@ -1715,7 +1696,6 @@ private theorem riemannianFiberNormSq_comp_slotExtendIterFib_le (g : SmoothRiema
         (show TensorRSSpace p (b + w) I x from U) (Module.finrank ℝ E) e K P))) ?_
   rw [← Finset.sum_mul]
   rw [mul_comm]
-
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1884,7 +1864,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
       have hGj_nn' : (0 : ℝ) ≤ Gj := hGj_nn
       nlinarith only [mul_le_mul_of_nonneg_left hstep (by positivity : (0:ℝ) ≤ 2 * Gj), hGj_nn',
         hstep]
-
 
 abbrev rsDomDomCongr {r s : ℕ} {x : M} (σ : Equiv.Perm (Fin s))
     (T : TensorRSSpace r s I x) : TensorRSSpace r s I x :=

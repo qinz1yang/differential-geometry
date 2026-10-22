@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateRegularity
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.Segments
 
-/-!
-# LFR11, tier T1 (T1.b): coordinate lines and surjectivity of `dt`
-
-Blueprint LFR11 (A:25566–25672), second paragraph of the proof: the lift under `e⁻¹` of a
-coordinate line through `e x` is a unit-speed Riemannian geodesic, and along it
-`dt(c') = u`. Hence `dt_x` is surjective at every point (the regularity input of the level set
-`Z = t⁻¹(0)` in tier T2).
-
-* `exists_unit_line_expMap`: for `‖u‖ = 1` and `L ≥ 0` there is a `g_x`-unit `w` with
-  `exp_x(s w) = e⁻¹((e x).fst + s u, (e x).snd)` for `s ∈ [0, L]` (CM2.a);
-* `mfderiv_splitting_fst_of_line`: any such `w` (with `L > 0`) satisfies `dt_x(w) = u`;
-* `mfderiv_splitting_fst_surjective`: `dt_x` is onto `F`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 omit [FiniteDimensional ℝ E] [InnerProductSpace ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-/-- The lifted coordinate line `s ↦ e⁻¹((e x).fst + s u, (e x).snd)` passes through `x` at `0`. -/
 theorem splitting_line_zero (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) (u : F) :
     e.symm (toLp 2 ((e x).fst + (0 : ℝ) • u, (e x).snd)) = x := by
   have h : toLp 2 ((e x).fst, (e x).snd) = e x := by
@@ -48,7 +33,6 @@ theorem splitting_line_zero (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) (u : F) :
 omit [FiniteDimensional ℝ E] [InnerProductSpace ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-/-- A lifted coordinate line in a unit direction is a unit-speed line. -/
 theorem dist_splitting_line (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) {u : F} (hu : ‖u‖ = 1)
     (s s' : ℝ) :
     dist (e.symm (toLp 2 ((e x).fst + s • u, (e x).snd)))
@@ -60,9 +44,6 @@ theorem dist_splitting_line (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) {u : F} (hu
     Real.norm_eq_abs]
 
 omit [CompleteSpace M] in
-/-- **LFR11 T1.b, lines.** A lifted coordinate line in a unit direction is `s ↦ exp_x(s w)` for a
-`g_x`-unit vector `w`, on any interval `[0, L]`. (`NeZero (finrank E)` is CM2.a's standing
-assumption; it holds for every positive-dimensional model.) -/
 theorem exists_unit_line_expMap [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -82,9 +63,6 @@ theorem exists_unit_line_expMap [NeZero (Module.finrank ℝ E)]
     rw [hc0] at h
     exact h.symm
 
-/-- **LFR11 T1.b, derivative along a line.** If `exp_x(s w)` follows the lifted coordinate line
-in direction `u` on `[0, L]`, `L > 0`, then `dt_x(w) = u` (`mvfderiv` is the `F`-valued
-differential). -/
 theorem mvfderiv_splitting_fst_of_line [FiniteDimensional ℝ F]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -130,7 +108,6 @@ theorem mvfderiv_splitting_fst_of_line [FiniteDimensional ℝ F]
     filter_upwards [Ico_mem_nhdsGE hL] with s hs using heq s ⟨hs.1, hs.2.le⟩
   exact (uniqueDiffWithinAt_Ici 0).eq_deriv _ hder.hasDerivWithinAt hwithin
 
-/-- **LFR11 T1.b.** The differential of the splitting coordinate is onto `F` at every point. -/
 theorem mvfderiv_splitting_fst_surjective [FiniteDimensional ℝ F] [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

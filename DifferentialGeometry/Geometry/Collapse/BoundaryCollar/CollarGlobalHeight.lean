@@ -1,29 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
 
-/-!
-# A global regular height for one collar (BCP03, route R-V, step P1)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` (`K ≥ 1`, `0 ≤ δ ≤ 1/1000`) and
-`0 < ε ≤ 1/1000`, `CuspEmbedding.exists_global_height` gives a smoothing `η` of the height with
-the BCP01 bounds on the band `2 ≤ z ≤ 98` and ONE smooth function `G` on `W` with
-
-* `G = a < 90` on the boundary component `X`, `G` regular wherever `G < 96`;
-* `G = η` near every collar point of height `3 ≤ z ≤ 94`;
-* `G ≤ 93` on `e{z ≤ 92.99}`, `G < 96` on `e{z < 95.9}`, every point with `G < 97` in `e{z < 98}`;
-* every point with `92 ≤ G ≤ 93` in `e{91.99 ≤ z ≤ 93.01}`.
-
-`G` is the inner-collar function `F` of row E6 below height `45` and the blend
-`collarLevelBlend η` (BDY-Z) above, `100` off `e{z < 98}`; both agree with `η` on
-`e{40 < z < 50}`. These are the two functions of E7 (`TwoCollarGlue`) for two overlapping collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
@@ -34,7 +17,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- Above the low cutoff the blend is at least `η` (`2.3 ≤ η ≤ 100`). -/
 theorem le_collarLevelBlend {η : W.Carrier → ℝ} {y : W.Carrier} (h1 : 23 / 10 ≤ η y)
     (h2 : η y ≤ 100) : η y ≤ collarLevelBlend η y := by
   rw [collarLevelBlend, innerCollarCutoff_of_ge (by norm_num) h1]
@@ -52,7 +34,6 @@ private theorem collar_height_gt {x z ε a b : ℝ} (h : |x - z| < ε)
   have hx := (abs_lt.mp h).1
   linarith only [hx, hε, hz, hab]
 
-/-- **P1: the global height of a collar.** -/
 theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ (η G : W.Carrier → ℝ) (a : ℝ), a < 90 ∧ ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
@@ -81,7 +62,6 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
   classical
   obtain ⟨η, F, a, har, hη, hF, hZ, hXa, hmid, hchar, hreg, -, -⟩ :=
     e.exists_innerCollar_height hK hε
-  -- the BCP01 band clauses in `g`-norms (as in `CuspEmbedding.bcp01`)
   have hband (p : CuspHalfSpace) (hp : p ∈ cuspDomain) (h2 : 2 ≤ p.2.val 0)
       (h98 : p.2.val 0 ≤ 98) := by
     obtain ⟨h0, h1, h2'⟩ := hZ p hp h2 h98
@@ -118,7 +98,6 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     if y ∈ E1 then F y else if y ∈ E2 then collarLevelBlend η y else 100
   have hG : G = fun y =>
       if y ∈ E1 then F y else if y ∈ E2 then collarLevelBlend η y else 100 := rfl
-  -- values of `G` on the collar
   have hG1 : ∀ p ∈ cuspDomain, p.2.val 0 < 45 → G (e.toFun p) = F (e.toFun p) := by
     intro p hp hz
     have : e.toFun p ∈ E1 := (hmemI hE1d hp).mpr hz
@@ -138,7 +117,6 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
       obtain ⟨q, hq, rfl⟩ := h
       exact hy ⟨q, lt_trans (show q.2.val 0 < 45 from hq) (by norm_num), rfl⟩
     simp only [hG, ite_eq_right hn, ite_eq_right hy]
-  -- `F ≤ 90` below height `50`
   have hFlow : ∀ p ∈ cuspDomain, p.2.val 0 < 50 → F (e.toFun p) ≤ 90 := by
     intro p hp hz
     rcases le_or_gt (p.2.val 0) 2 with h2 | h2
@@ -146,7 +124,6 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     · rw [hmid p h2.le (le_trans hz.le (by norm_num))]
       have hηz := hband1 p hp h2.le (le_trans hz.le (by norm_num))
       exact (collar_height_lt hηz hε1 hz.le (by norm_num)).le
-  -- the blend is `η` in the middle range
   have hblend_mid : ∀ p ∈ cuspDomain, 40 < p.2.val 0 → p.2.val 0 < 97 →
       collarLevelBlend η (e.toFun p) = η (e.toFun p) := by
     intro p hp h1 h2
@@ -154,7 +131,6 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
       (le_trans h2.le (by norm_num))
     exact collarLevelBlend_of_mid (collar_height_gt hηz hε1 h1.le (by norm_num)).le
       (collar_height_lt hηz hε1 h2.le (by norm_num)).le
-  -- `G` agrees with `η`, and with `F`, in the middle range
   have hGη : ∀ p ∈ cuspDomain, 45 ≤ p.2.val 0 → p.2.val 0 < 97 →
       G (e.toFun p) = η (e.toFun p) := by
     intro p hp h1 h2
@@ -165,7 +141,6 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     intro p hp h1 h2
     rw [hGη p hp h1 (lt_trans h2 (by norm_num)),
       hmid p (le_trans (by norm_num) h1) (le_trans h2.le (by norm_num))]
-  -- local forms of `G`
   let E50 : Set W.Carrier := e.toFun '' {q : CuspHalfSpace | q.2.val 0 < 50}
   have hE50o : IsOpen E50 := e.isOpen_image_height_lt h50depth.le
   have hE50d : {q : CuspHalfSpace | q.2.val 0 < 50} ⊆ cuspDomain := fun q hq =>
@@ -211,7 +186,6 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
       have hηz := hband1 p hpd (le_trans (by norm_num) h979.le) hp'.le
       exact collarLevelBlend_of_high (collar_height_gt hηz hε1 h979.le (by norm_num)).le
     · exact hG3 y hy2
-  -- smoothness
   have hGs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ G := by
     intro y
     by_cases h1 : y ∈ E50
@@ -230,7 +204,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
   refine ⟨η, G, a, har, hη, hGs, fun p hp h2 h98 => hband1 p hp h2 h98,
     fun p hp h2 h98 => (hband p hp h2 h98).2.2.2.1.1, fun p hp h2 h98 => (hband p hp h2 h98).2.1,
     fun p hp h2 h98 => (hband p hp h2 h98).2.2.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · -- `G = a` on `X`
+  ·
     intro x hx
     obtain ⟨t, rfl⟩ := (Set.ext_iff.mp e.boundary_image x).mpr hx
     have hd : ((t, halfZero) : CuspHalfSpace) ∈ cuspDomain := by
@@ -238,7 +212,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
       norm_num
     rw [hG1 _ hd (by change (0 : ℝ) < 45; norm_num)]
     exact hXa _ hx
-  · -- `G = η` near collar points of height `3 ≤ z ≤ 94`
+  ·
     intro p hp h3 h94
     have hηz := hband1 p hp (le_trans (by norm_num) h3) (le_trans h94 (by norm_num))
     rcases lt_or_ge (p.2.val 0) 50 with h | h
@@ -258,7 +232,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
           ⟨collar_height_gt hηz hε1 h (by norm_num),
             collar_height_lt hηz hε1 h94 (by norm_num)⟩⟩
       exact Filter.eventuallyEq_of_mem (hR2ηo.mem_nhds hmem) hR2ηeq
-  · -- regularity where `G < 96`
+  ·
     intro y hy
     by_cases h1 : y ∈ E50
     · have heq : G =ᶠ[𝓝 y] F :=
@@ -275,7 +249,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
       have hηz := hband1 p hpd (le_trans (by norm_num) h50) hp'.le
       have hGp := hG2 p hpd (le_trans (by norm_num) h50) hp'
       rcases lt_or_ge (η (e.toFun p)) (977 / 10) with hlt | hge
-      · -- `G = η` near `e p`
+      ·
         have hmem : e.toFun p ∈ R2 ∩ η ⁻¹' Ioo (23 / 10) (977 / 10) :=
           ⟨⟨p, ⟨lt_of_lt_of_le (by norm_num) h50, hp'⟩, rfl⟩,
             ⟨collar_height_gt hηz hε1 h50 (by norm_num), hlt⟩⟩
@@ -297,12 +271,12 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     · exfalso
       rw [hG3 y h2] at hy
       exact (not_lt_of_ge (by norm_num : (96 : ℝ) ≤ 100)) hy
-  · -- `G < 97` forces the collar below height `98`
+  ·
     intro y hy
     by_contra h2
     rw [hG3 y h2] at hy
     exact (not_lt_of_ge (by norm_num : (97 : ℝ) ≤ 100)) hy
-  · -- `G ≤ 93` on `e{z ≤ 92.99}`
+  ·
     intro p hp hz
     rcases lt_or_ge (p.2.val 0) 45 with h | h
     · rw [hG1 p hp h]
@@ -310,7 +284,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     · have hηz := hband1 p hp (le_trans (by norm_num) h) (le_trans hz (by norm_num))
       rw [hGη p hp h (lt_of_le_of_lt hz (by norm_num))]
       exact (collar_height_lt hηz hε1 hz (by norm_num)).le
-  · -- `G < 96` on `e{z < 95.9}`
+  ·
     intro p hp hz
     rcases lt_or_ge (p.2.val 0) 45 with h | h
     · rw [hG1 p hp h]
@@ -318,7 +292,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     · have hηz := hband1 p hp (le_trans (by norm_num) h) (le_trans hz.le (by norm_num))
       rw [hGη p hp h (lt_trans hz (by norm_num))]
       exact collar_height_lt hηz hε1 hz.le (by norm_num)
-  · -- the band `92 ≤ G ≤ 93`
+  ·
     intro y hy1 hy2
     by_cases hE : y ∈ E2
     · obtain ⟨p, hp, rfl⟩ := hE

@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPres
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -18,7 +18,6 @@ private theorem stageDomain_of_le (j : Fin (H.eventCount + 1))
   | cast i =>
     simp only [stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at ha ⊢
     exact ⟨hleft, hright.trans_lt ha.2⟩
-
 
 theorem restrict_stageDomain_subset (a : Icc (0 : ℝ) H.horizon)
     (j : Fin ((H.restrict a).eventCount + 1)) :
@@ -104,4 +103,4 @@ theorem restrict_self :
     metric_heq := ?_ }
   intro j τ hτ
   exact H.restrict_stageMetric ⟨H.horizon, H.horizon_nonneg, le_rfl⟩ j τ hτ
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

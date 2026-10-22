@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 
-/-!
-# LFR28: on the source slab boundary `η = 4Δ` the original pair has rank two
-
-Blueprint 207A, LFR28 (A:27223), statement: "Its boundary is exactly `η = 4Δ`, where `df, dη`
-have rank two." The rank-two clause is obtained here from LFR38 (`exists_edge_full_collar_parameters`),
-not from the finite model: the level `η = 4Δ` lies inside LFR38's band `Δ/10 ≤ η ≤ 10Δ`, and every
-band point is the centre of its own adapted ball. Under LFR38's ordered parameters, at every point
-of `B(p, 100Δ)` with `|f| < 4Δ` and `F/ρ = 4Δ`, the differential of `J = (f, F/ρ)` is onto `ℝ²`; in
-particular `df ≠ 0` and `dη ≠ 0` there. The bundle/boundary identification of LFR28 itself (steps
-1–4) remains blocked (LFR14 data, LFR23/LFR24/LFR26).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +10,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -31,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY
 
-/-- **LFR28, boundary rank two (via LFR38).** -/
 theorem exists_edge_slab_boundary_rankTwo {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →

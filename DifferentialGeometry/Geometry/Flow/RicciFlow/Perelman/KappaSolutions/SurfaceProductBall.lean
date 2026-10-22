@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section Distance
 
@@ -122,6 +122,6 @@ theorem surfaceProduct_ball_subset
   rw [edist_dist, dist_zero_left, Real.norm_eq_abs] at hline
   exact abs_lt.mp ((ENNReal.ofReal_lt_ofReal_iff hr).mp hline)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

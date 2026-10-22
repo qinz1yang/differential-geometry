@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Homotopy.SphereFamilyDescent
 import DifferentialGeometry.Topology.Homotopy.BasepointGroup
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -12,13 +10,10 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-
 def sphereHomotopyBasepointPath (n : ℕ)
     {f : basedMappingSpace (cubeSphereBasepoint n) x}
     {g : basedMappingSpace (cubeSphereBasepoint n) y} (H : f.val.Homotopy g.val) : Path x y :=
   (H.evalAt (cubeSphereBasepoint n)).cast f.property.symm g.property.symm
-
-
 
 theorem genLoopTransport_of_sphereHomotopy (n : ℕ)
     (Γ : GenLoop (Fin (n + 1)) X x) (Δ : GenLoop (Fin (n + 1)) X y)
@@ -37,8 +32,6 @@ theorem genLoopTransport_of_sphereHomotopy (n : ℕ)
   · intro t v hv
     change H (t, cubeSphereProjection n v) = H (t, cubeSphereBasepoint n)
     rw [cubeSphereProjection_boundary n v hv]
-
-
 
 def genLoopSphereTransportHomotopy (n : ℕ) (p : Path x y)
     (Γ : GenLoop (Fin (n + 1)) X x) :
@@ -61,8 +54,6 @@ def genLoopSphereTransportHomotopy (n : ℕ) (p : Path x y)
     obtain ⟨v, rfl⟩ := cubeSphereProjection_surjective n z
     rw [sphereFamilyDescendValue_projection n F p.toContinuousMap hb]
     exact (genLoopSphereHomeomorph_projection n y (genLoopTransport n p Γ) v).symm
-
-
 
 theorem genLoop_homotopic_of_sphere_free_homotopic [SimplyConnectedSpace X]
     (n : ℕ) (Γ Δ : GenLoop (Fin (n + 1)) X x)

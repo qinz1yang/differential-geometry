@@ -5,11 +5,10 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -22,12 +21,10 @@ def positiveTetrahedronVertex : Fin 4 → ThreeSpace :=
   ![WithLp.toLp 2 ![-1, -1, -1], WithLp.toLp 2 ![1, 0, 0],
     WithLp.toLp 2 ![0, 1, 0], WithLp.toLp 2 ![0, 0, 1]]
 
-
 def positiveTetrahedron : C(Convexity.StdSimplex ℝ (Fin 4), ThreeSpace) where
   toFun q := ∑ i : Fin 4, q.weights i • positiveTetrahedronVertex i
   continuous_toFun := continuous_finsetSum _ fun i _ =>
     (Convexity.StdSimplex.continuous_weights_apply ℝ i).smul continuous_const
-
 
 theorem positiveTetrahedron_det :
     Matrix.det (fun i j : Fin 3 =>
@@ -36,12 +33,10 @@ theorem positiveTetrahedron_det :
     (positiveTetrahedronVertex j.succ - positiveTetrahedronVertex 0) i) using 1
   norm_num [positiveTetrahedronVertex, Matrix.cons_val_two, Matrix.cons_val_three]
 
-
 theorem positiveTetrahedron_coordinate (q : Convexity.StdSimplex ℝ (Fin 4)) (i : Fin 3) :
     positiveTetrahedron q i = q.weights i.succ - q.weights 0 := by
   fin_cases i <;>
     simp [positiveTetrahedron, positiveTetrahedronVertex, Fin.sum_univ_succ] <;> ring
-
 
 theorem positiveTetrahedron_zero_iff (q : Convexity.StdSimplex ℝ (Fin 4)) :
     positiveTetrahedron q = 0 ↔ ∀ i : Fin 4, q.weights i = (1 / 4 : ℝ) := by
@@ -66,7 +61,6 @@ theorem positiveTetrahedron_zero_iff (q : Convexity.StdSimplex ℝ (Fin 4)) :
     rw [positiveTetrahedron_coordinate, h, h]
     simp
 
-
 theorem positiveTetrahedron_face_ne_zero (q : Convexity.StdSimplex ℝ (Fin 4))
     (i : Fin 4) (hi : q.weights i = 0) : positiveTetrahedron q ≠ 0 := by
   intro h
@@ -86,19 +80,18 @@ structure OrientedChartSimplex (o : TangentOrientationSection M) (x : M) where
   simplex_inside : ∀ q : Convexity.StdSimplex ℝ (Fin 4),
     chart x + radius • positiveTetrahedron q ∈ chart.target
 
-
 def OrientedChartSimplex.simplex {o : TangentOrientationSection M} {x : M}
     (S : OrientedChartSimplex o x) : C(Convexity.StdSimplex ℝ (Fin 4), M) where
   toFun q := S.chart.symm (S.chart x + S.radius • positiveTetrahedron q)
   continuous_toFun := S.chart.continuousOn_symm.comp_continuous
     (by fun_prop) S.simplex_inside
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set Filter Asymptotics
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -147,13 +140,12 @@ theorem exists_punctured_derivative_deformation {f : E → F}
   obtain ⟨ε, hε, hb⟩ := exists_relative_derivative_bound L hf hzero
   exact ⟨ε, hε, fun t x hx hne => derivative_blend_ne_zero L t hne (hb x hx)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set Metric
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem compact_family_small_scaling
     {P E : Type*} [TopologicalSpace P] [CompactSpace P]
@@ -179,13 +171,12 @@ theorem compact_family_small_scaling
     _ = δ / 2 := div_mul_cancel₀ _ (ne_of_gt hB)
     _ < δ := half_lt_self hδ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
@@ -245,16 +236,15 @@ theorem simplexDerivativeTransition_det_pos (S T : OrientedChartSimplex o x) :
   exact (Orientation.map_eq_iff_det_pos standardThreeOrientation
     (simplexDerivativeTransition S T).toLinearEquiv hcard).mp hmap
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
-
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem chartSimplex_hasFDerivAt_native (S : OrientedChartSimplex o x) :
@@ -311,7 +301,6 @@ theorem chartSimplex_hasFDerivAt_transition (S T : OrientedChartSimplex o x) :
   change T.chart (S.chart.symm y) = T.chart (c.symm (c (S.chart.symm y)))
   rw [c.left_inv hy]
 
-
 def chartSimplexCenteredTransition (S T : OrientedChartSimplex o x) (v : ThreeSpace) :
     ThreeSpace := T.chart (S.chart.symm (S.chart x + v)) - T.chart x
 
@@ -328,7 +317,6 @@ theorem chartSimplex_hasFDerivAt_centeredTransition (S T : OrientedChartSimplex 
   have hshift := (hasFDerivAt_id (𝕜 := ℝ) (0 : ThreeSpace)).const_add (S.chart x)
   have hcomp := h.comp 0 hshift
   convert! hcomp.sub_const (T.chart x) using 1
-
 
 def chartSimplexTransitionDomain (S T : OrientedChartSimplex o x) : Set ThreeSpace :=
   (fun v => S.chart x + v) ⁻¹' (S.chart.symm.trans T.chart).source
@@ -348,11 +336,11 @@ theorem chartSimplex_centeredTransition_continuousOn (S T : OrientedChartSimplex
   exact ((S.chart.symm.trans T.chart).continuousOn.comp
     (continuous_const.add continuous_id).continuousOn (fun _ h => h)).sub continuousOn_const
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
@@ -395,7 +383,6 @@ theorem chartSimplex_exists_blend_radius (S T : OrientedChartSimplex o x) :
   · intro hne
     exact derivative_blend_ne_zero D t hne (hbound v (hall v hv).2.2.2)
 
-
 private theorem chartSimplex_lift_ne_center (T : OrientedChartSimplex o x)
     {v : ThreeSpace} (hv : T.chart x + v ∈ T.chart.target) (hne : v ≠ 0) :
     T.chart.symm (T.chart x + v) ≠ x := by
@@ -404,11 +391,11 @@ private theorem chartSimplex_lift_ne_center (T : OrientedChartSimplex o x)
   rw [T.chart.right_inv hv] at he
   exact hne (add_left_cancel (he.trans (add_zero (T.chart x)).symm))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
@@ -426,7 +413,6 @@ private def simplexContraction (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)
         Finset.sum_add_distrib, ← Finset.mul_sum, q.total_of_fintype,
         Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       ring }
-
 
 private theorem positiveTetrahedron_simplexContraction (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)
     (q : Convexity.StdSimplex ℝ (Fin 4)) :
@@ -780,4 +766,4 @@ theorem OrientedChartSimplex.exists_positiveCharts_simplexFamily
       · exact hne3 _ _ hq
       · exact hne4 _ _ hq
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

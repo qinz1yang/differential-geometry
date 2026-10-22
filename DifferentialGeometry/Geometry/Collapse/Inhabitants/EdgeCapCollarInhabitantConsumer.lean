@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
 open DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
 open DifferentialGeometry
 open DifferentialGeometry.Analysis
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff Topology InnerProductSpace
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -34,24 +34,17 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapCollarInhabitant
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCollarInhabitantConsumer
 
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceMetricSpace : MetricSpace E2 :=
   EdgeCapSplitting.capSurfaceMetricSpace
 local instance capProductSurfaceSigma : SigmaCompactSpace E2 := by infer_instance
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceEDist : EDist E2 := EdgeCapSplitting.capSurfaceEDist
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceDist : Dist E2 := EdgeCapSplitting.capSurfaceDist
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceUniform : UniformSpace E2 :=
   EdgeCapSplitting.capSurfaceUniform
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceEMetric : PseudoEMetricSpace E2 :=
   EdgeCapSplitting.capSurfaceEMetric
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfacePseudo : PseudoMetricSpace E2 :=
   EdgeCapSplitting.capSurfacePseudo
-/-- Surface instance used by the concrete edge product model. -/
 local instance capProductSurfaceBundle :
     RiemannianBundle (TangentSpace (𝓡 2) : E2 → Type _) :=
   ⟨(scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).toRiemannianMetric⟩
@@ -60,7 +53,6 @@ local instance capProductSurfaceRiemannian : IsRiemannianManifold (𝓡 2) E2 :=
 local instance capProductSurfaceComplete : CompleteSpace E2 :=
   (scaledCapComplete capExampleEpsilon capExampleEpsilon_pos).complete
 
-/-- Consumes packet coverage and product slab clauses under shared hypotheses. -/
 theorem capExampleClosedSlabConsumer (y : E3)
     (hy : y ∈ ball capExampleEdgeChart.center (100 * capExampleDelta))
     (hc : |capExampleEdgeChart.coord y| ≤ 4 * capExampleDelta)
@@ -74,6 +66,5 @@ theorem capExampleClosedSlabConsumer (y : E3)
   constructor
   · exact capExampleEdgeDiskPacket.slab_subset y hy hc hH
   · exact capExampleEdgeProductModel.slab y hy hc hH
-
 
 end DifferentialGeometry.Geometry.Collapse.EdgeCapCollarInhabitantConsumer

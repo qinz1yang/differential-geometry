@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingWindowAnchorBound_P6L
 
-/-!
-# survivor-block BCAD 引理的 **block 形**（O-CH11-P6ANCH2 G4′，后缀 `_P6L2`）
-
-`survivor_blocks_scalar_le_at_distance_P6L`（O-CH11-P6D2 G2）的证明体只在 block `(s, Dw) = (s, k + 3)`、
-`s ∈ [−c k, 0)` 上取 `hbound`（BCAD 双 trace 形）；常数 `C` 只依赖 `(A, Dd)`。这里把 `∀ σ' Dw` 前提换成
-block 形 `∀ k, ∀ s ∈ Icc (−c k) 0, s < 0 → ∀ᶠ n, …(s, k + 3)…`，证明体逐字（删去只服务于该处的 `hk3`）。
-用途：条件形 `hbcadC` 的 window anchor（`CrossingWindowAnchorBound2C_P6L2`）只在已控深度 `c k < τ k < Tstar`
-的 block 上提供 BCAD。private `lt_ofReal_div_of_ofReal_mul_lt_P6L` 照抄为 `_bC_P6L2`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +8,7 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.scaleMetric_restrictOpen
   ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
@@ -27,7 +17,6 @@ open private ObservedHistory.scaleMetric_restrictOpen
 
 universe u
 
-/-- 照抄 `CrossingWindowAnchorBound` 的 private `lt_ofReal_div_of_ofReal_mul_lt`。 -/
 private theorem lt_ofReal_div_of_ofReal_mul_lt_bC_P6L2 {a b : ℝ} (ha : 0 < a) {d : ENNReal}
     (h : ENNReal.ofReal a * d < ENNReal.ofReal b) : d < ENNReal.ofReal (b / a) := by
   have hd : d ≠ ⊤ := by
@@ -41,7 +30,7 @@ private theorem lt_ofReal_div_of_ofReal_mul_lt_bC_P6L2 {a b : ℝ} (ha : 0 < a) 
   rw [lt_div_iff₀ ha]
   linarith
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
@@ -50,8 +39,6 @@ variable {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).ho
   {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
   {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
 
-/-- `:264` 的局部化：`hbound`（bounded curvature at bounded distance，`∀ z x : stage`）换成
-trace 形（两条从 `B(y n, Dw/√R n)` 出发的 backward trace 的点，`C` 不依赖 `Dw`）。 -/
 theorem survivor_blocks_scalar_le_at_distance_block_P6L2
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
       riemannianBallOf (scaleMetric (R n) (hR n)
@@ -139,7 +126,6 @@ theorem survivor_blocks_scalar_le_at_distance_block_P6L2
     rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at h2
     exact h2.trans_lt (h1.trans_le (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))))
-  -- 局部化：`hbound` 只在 survivor maps 给出的两条 backward trace 的点上用
   obtain ⟨tr₁, htr₁⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt z
   obtain ⟨tr₂, htr₂⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
@@ -162,4 +148,4 @@ theorem survivor_blocks_scalar_le_at_distance_block_P6L2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

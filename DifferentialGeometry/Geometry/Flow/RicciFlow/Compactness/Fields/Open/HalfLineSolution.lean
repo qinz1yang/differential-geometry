@@ -7,7 +7,7 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.CheegerGromovCompactness

@@ -5,41 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Family.Comparison
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Perelman.LGeometry.Action.Regularized.LocalClockTransfer`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree: a rewrite failure in
-`exists_clock_metric_exp_comparison` and, in
-`eventually_exists_contDiff_clock_warp_action_le`, a single declaration that exceeds the default
-200000 heartbeats (about 1.8M used, 52 s of it in one failing unification).  Elaboration-level
-repairs only (no budget option is used; the declaration is repaired, not split):
-* `exists_clock_metric_exp_comparison`: `simp only` gets `id_eq, Nat.reduceSub` so that
-  `id r ^ (2 - 1)` becomes `r` (and the now unused `sub_zero` is dropped).
-* `hV`: the map `hmap`, its `MapsTo` fact `hmaps` and `hcomp := hS.scalarCont.comp ..` are stated
-  first and closed by `exact hcomp` (the one-term `exact` made the unifier unfold `S.scalar`).
-* `hαlag`: `(f := fun s : ℝ => (T, s))` is given to `ContinuousOn.comp`; without it the expected
-  type `ContinuousOn (lRegularizedLagrangian S T α) _` is unified against `g ∘ ?f` and fails only
-  after about 52 s (this is the heartbeat blow-up).
-* `hP`: `hVP` is a separate `have` (a `by` block cannot be the head of `.trans`).
-* `χ.contDiff (n := 1)` / `(n := 0)`, `χ.nonneg (x := s)`, `χ.le_one (x := s)`: implicit
-  arguments that the old elaboration order determined are given explicitly.
-* `hθid`, `hθc`: `Set.mem_Iic.mp/.mpr` (`s ∈ Iic c` is no longer seen by `linarith`/`le_rfl`).
-* `hpos`: `Ioi_mem_nhds (a := 0)`.  `hleft`, `hVθ`: `ContinuousAt.comp` gets `(f := ..) (x := ..)`.
-  `hpotential`: `refine hsub.eventually (p := fun y => y < η) ?_` and the closing `simpa` adds
-  `Pi.sub_apply, Pi.mul_apply, Prod.mk.eta` (the `ContinuousAt.sub/mul` statements now use `f - g`).
-* `hkin`: `Pi.sub_apply` added to the `dsimp only` before `ring`.  `hkinint`, `hlagint`, `hpotint`:
-  explicit `IntervalIntegrable .. volume c w` types.  `hpotlower`: `mul_neg` added to `simpa only`.
-* `hi`: `integral_mono_on (μ := volume)`.  `hsub`: `integral_comp_mul_deriv_of_deriv_nonneg
-  (a := c) (b := v)`.  The final `rw [..] at hi` chain is cut in two with
-  `simp only [Pi.mul_apply, Function.comp_apply] at hi` in between (`ContinuousOn.mul` now yields
-  `(f * g) x`, which `hsub` cannot match).
-No statement, definition or proof idea is altered.  The module
-`Perelman.LGeometry.Action.Regularized.LocalClockTransfer` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -47,7 +12,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E F M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -96,8 +61,6 @@ private theorem exists_clock_metric_exp_comparison
       mul_le_mul_of_nonneg_left (by linarith only [hr.2]) (mul_nonneg hC hg0)
     _ = _ := by ring
 
-/-- A change of the past clock confined to one regular tail. The neighborhood is
-uniform over all endpoints and all curves below the stated action ceiling. -/
 private theorem eventually_exists_contDiff_clock_warp_action_le
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T c v d : ℝ} (hc : 0 < c) (hcv : c < v) (hvd : v < d)
@@ -344,4 +307,4 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
   dsimp only [lRegularizedAction] at hi
   linarith only [hi, hscaled, hsmall]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

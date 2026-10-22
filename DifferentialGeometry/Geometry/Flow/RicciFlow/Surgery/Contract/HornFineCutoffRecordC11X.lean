@@ -2,26 +2,6 @@ import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordC11X
 
-/-!
-# HornFineCutoffRecordC11X（S-CH11-EXT1，extension of 已跟踪 `Contract/HornFineCutoffRecord`）
-
-astra 的 `HornFineCutoffRecord` 把 `HasRadialCoordinates`（以及 `HasUniformDistanceScalar`）一路加进
-fine-cut-neck producer。W8 宿主不变；本文件放加强版：
-
-* `exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_fineCutNecks_C11X`（宿主私有同名定理的
-  SIG 加强：结论多 `HasRadialCoordinates` 合取；改名 `_C11X`）；
-* `exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNecks_`
-  `with_radial_coordinates`（donor 新增的 public 定理，W8 无此名；名字在此处折行）。
-
-**偏差（reference-only 的部分）**：donor 的这两个声明本来是由 `…_with_distance_scalars` 版
-（需要 `Topology.FiniteOutputDistanceScalar`，其在 `C11-B1-LANDED.txt` 里是 `SKIP`、不在树里）
-"forget distance certificate" 得到的。本文件改为在树内重证：取 donor `…_with_distance_scalars`
-的证明体，**删去 distance 相关的 6 处**（`Cdist`、`distanceFactory`、`hDistance`、`hDistanceK` 及其
-合取项），其余逐字。两个 `_with_distance_scalars` 定理本身（HornFine 两个、Poincare 一个）因依赖未落地的
-`FiniteOutputDistanceScalar` 记为 reference-only，不进树（见 DELIVERIES 块 "Deviations"）。
-statement 与 donor 的 SIG 版逐字相同（脚本比对过）。
--/
-
 open private PreparedCutoffEventGeometry PreparedCutoffEventGeometry.neck
   PreparedCutoffEventGeometry.static PreparedCutoffEventGeometry.protected_interior
   PreparedCutoffEventGeometry.retained_meets_protected orientedRotatedNeck_eq_datum_chart
@@ -44,7 +24,6 @@ open private exists_finite_first_hit_oriented_horn_neck_data_of_fineCutNecks fro
 open private exists_precision_order_compatible precision_order_compatible_of_le from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -53,10 +32,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 
@@ -418,7 +397,6 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
   · intro j
     exact eq_of_heq ((hgeometry j).trans (hNEhigh j).symm)
 
-
 end
 
 section
@@ -430,7 +408,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- radial certificate 版（distance-free）；donor 的 distance 版记为 reference-only。 -/
 theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNecks_with_radial_coordinates :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
       4 ≤ recenterConstant ∧ ∃ εcoarse : ℝ, 0 < εcoarse ∧
@@ -583,7 +560,6 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
   intro j
   exact (hscaleG j).trans (by rw [Real.sq_sqrt (inv_nonneg.mpr hQ.le), inv_inv])
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

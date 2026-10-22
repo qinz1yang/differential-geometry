@@ -2,11 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Connect
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
 
-/-!
-The actual whole fold and its interior derivative identify the fixed oriented connected sum.
-Changing the chosen oriented ball charts is discharged by the existing chart transport producer.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (M N Q : ConnectedClosedOrientedManifold.{u} 3)
   (c : OrientedBallChart M.toClosedOrientedManifold)
@@ -108,9 +103,9 @@ theorem connectedSumFixedFoldDiffeomorph_positive
 
 include hcross hiL hiR hcover hsL hsR hsC in
 theorem rawGraphPresentation_fixedConnectedSum_of_fold
-    (G : RawGraphPresentation (GC.Endpoint.NoCuts.carrier Q)) :
-    Nonempty (RawGraphPresentation (GC.Endpoint.NoCuts.carrier (connectedSum M N))) :=
+    (G : RawGraphPresentation (DifferentialGeometry.Topology.ThreeManifold.NoCuts.carrier Q)) :
+    Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.ThreeManifold.NoCuts.carrier (connectedSum M N))) :=
   rawGraphPresentation_of_diffeomorph G
     (connectedSumFixedFoldDiffeomorph M N Q c d fL fR hcross hiL hiR hcover hsL hsR hsC)
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

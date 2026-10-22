@@ -2,7 +2,6 @@ import Mathlib.Analysis.Convex.Strong
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 
-
 namespace DifferentialGeometry.Analysis
 
 open Set

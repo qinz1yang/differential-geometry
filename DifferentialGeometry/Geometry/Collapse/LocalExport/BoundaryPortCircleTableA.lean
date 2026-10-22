@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleClausesB
 
-/-!
-# PORT target: the interior circle stage table, clause layer (lane O-PORT-A)
-
-The clauses (M), (OWN), (Q), (TG), (SEL), (LOC), (COV), (PRE), (PP-int), (SB-int), (SCL) of
-`port_circle_interior_table_BAUGP` (PortTargets v3.1,
-`docs/geometrization/chapter14/evidence/boundary/PortTargets-v3.1.lean.txt`) for the chosen data on
-the ACTUAL slot `actualSlotsV2_BAUGD S` (stage `0`, `f(q) = π₀F_∂(q) = F_∂(q)`, `q ∈ W°`, distances
-`d_ĝ`): model `Kint a ∘ Ψ a` with `Kint a = id` and `Ψ a = circleStageModel_BPC` (TCP05's model
-graph of the circle centre `a` with the chosen comparison data `Acf a, …, cτf a`, pruned by CFS27:
-`circleModelOf_BPC`), own coordinate `Pc a = circleStageOwn_BPC` (the vector part of the own block),
-core preimages `pre` with references `jref` (threshold-`7` cores), radius preimages `rpre`. The
-clause lemmas `circleTable_*_BPC` state each clause in the frozen wording; boundary inputs:
-`circle_row_supply_BPC` (TCP05, `BoundaryPortCircleTransport`), the pointwise clauses
-(`BoundaryPortCircleClauses`) and the marker layer (`BoundaryPortCircleClausesB`). Twin of the edge
-lane's `BoundaryPortEdgeTableA` / `BoundaryPortEdgeTableB`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +28,6 @@ section GenericOwn
 
 variable {τ : Type*} [Fintype τ]
 
-/-- The vector part of the block `t`, a `1`-Lipschitz map on the block space. -/
 def blockOwnCLM_BPC (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ² :=
   (WithLp.fstL 2 ℝ ℝ² ℝ).comp (PiLp.proj 2 (fun _ : τ => WithLp 2 (ℝ² × ℝ)) t)
 
@@ -77,8 +59,6 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (cτf : S.CircleIdx_BAUGD → ℝ)
 
 open Classical in
-/-- **The stage-`0` model** `Ψ a`: TCP05's pruned model `circleModelOf_BPC` of the circle centre
-`a` with the chosen comparison data (zero off the centres). -/
 def circleStageModel_BPC (a : W.pieceInterior ⊤) :
     ℝ² → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
@@ -90,7 +70,6 @@ def circleStageModel_BPC (a : W.pieceInterior ⊤) :
       (Bτf ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩) (cτf ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩)
   else 0
 
-/-- At a circle centre, `Kint a ∘ Ψ a = id ∘ Ψ a` is the pruned TCP05 model of `a`. -/
 theorem circleStageModel_comp_BPC {a : W.pieceInterior ⊤}
     (ha : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -107,8 +86,6 @@ theorem circleStageModel_comp_BPC {a : W.pieceInterior ⊤}
   rfl
 
 open Classical in
-/-- **The own coordinate** `Pc a`: the vector part of the own circle block of `a` (zero off the
-centres). -/
 def circleStageOwn_BPC (a : W.pieceInterior ⊤) :
     BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] ℝ² :=
   letI := inducedMetricSpace S.completion.metric
@@ -124,7 +101,6 @@ theorem circleStageOwn_of_mem_BPC {a : W.pieceInterior ⊤}
   unfold circleStageOwn_BPC
   rw [dite_eq_left ha]
 
-/-- **(M)** global `C²` bounds of `Kint a ∘ Ψ a`. -/
 theorem circleTable_M_BPC
     (hM : ∀ i : S.CircleIdx_BAUGD,
       ContDiff ℝ ∞ (S.circleModelOf_BPC i (Acf i) (ccf i) (A1f i) (c1f i) (Bτf i) (cτf i)) ∧
@@ -147,8 +123,6 @@ theorem circleTable_M_BPC
   rw [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf ha']
   exact ⟨(hM _).1.of_le (by simp), (hM _).2⟩
 
-/-- The own block of the interior formula at a threshold-`8` core point: `ρ_a⁻¹F_int(x)_a` has
-vector part `η_a(x)`. -/
 theorem own_block_core_BPC (i : S.CircleIdx_BAUGD) {x : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist x i.1 < 200 * S.rho i.1)
     (hη : ‖S.circleEta_BIF i.1 x‖ ≤ 8) :
@@ -159,7 +133,6 @@ theorem own_block_core_BPC (i : S.CircleIdx_BAUGD) {x : W.pieceInterior ⊤}
   change (S.rho i.1)⁻¹ • ((S.rho i.1 * 1) • S.circleEta_BIF i.1 x) = _
   rw [smul_smul, mul_one, inv_mul_cancel₀ hra.ne', one_smul]
 
-/-- **(OWN)** the own coordinate is a `1`-Lipschitz left inverse of the model, exact on the core. -/
 theorem circleTable_OWN_BPC
     (hown : ∀ (i : S.CircleIdx_BAUGD) (u : ℝ²),
       S.circleModelOf_BPC i (Acf i) (ccf i) (A1f i) (c1f i) (Bτf i) (cτf i) u (.inl i) =
@@ -183,7 +156,6 @@ theorem circleTable_OWN_BPC
   · rw [S.blockRestrict_stageTagsV2_zero_BPC]
     exact S.own_block_core_BPC ⟨a, (Set.Finite.mem_toFinset _).mpr ha'⟩ hx.1 hx.2
 
-/-- **(Q)** the model takes values in `Q₁^∂` (stage `0`: all interior tags). -/
 theorem circleTable_Q_BPC :
     ∀ a ∈ S.stageCentres_BIF 0, ∀ u,
       blockRestrict (S.stageTagsV2_BAUGD 0) ((⇑(ContinuousLinearMap.id ℝ
@@ -193,7 +165,6 @@ theorem circleTable_Q_BPC :
           S.circleStageModel_BPC Acf ccf A1f c1f Bτf cτf a) u :=
   fun _ _ _ => S.blockRestrict_stageTagsV2_zero_BPC _
 
-/-- **(TG)** value and derivative comparison on the threshold-`8` reference core. -/
 theorem circleTable_TG_BPC {eg : ℝ}
     (hTG : ∀ i : S.CircleIdx_BAUGD, ∀ x : W.pieceInterior ⊤,
       (letI := inducedMetricSpace S.completion.metric
@@ -247,7 +218,6 @@ theorem circleTable_TG_BPC {eg : ℝ}
     rw [hmodel, hderiv]
     exact h.2 w
 
-/-- **(SCL)** the scale block of the derivative of the model is zero. -/
 theorem circleTable_SCL_BPC
     (hscl : ∀ (i : S.CircleIdx_BAUGD) (u v : ℝ²),
       ((fderiv ℝ (S.circleModelOf_BPC i (Acf i) (ccf i) (A1f i) (c1f i) (Bτf i) (cτf i)) u v)
@@ -262,7 +232,6 @@ theorem circleTable_SCL_BPC
   rw [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf ha']
   exact hscl _ u v
 
-/-- **(SB-int)** the whole small block of the model vanishes (CFS27's pruning at `ρ(a)/2`). -/
 theorem circleTable_SB_BPC :
     ∀ a ∈ S.stageCentres_BIF 0, ∀ m : S.MarkerIdx_BAUGC,
       S.rho (S.markerCentre_BAUGC m) ≤ smallBlockFactor_BAUGC 0 * S.rho a →
@@ -282,7 +251,6 @@ theorem circleTable_SB_BPC :
 variable (jref : (actualSlotsV2_BAUGD S).stageCloud 0 → S.CircleIdx_BAUGD)
   (pre : (actualSlotsV2_BAUGD S).stageCloud 0 → W.pieceInterior ⊤)
 
-/-- **(SEL)**, model preimages: references in the stage centres, core-`7` preimages in `D_a`. -/
 theorem circleTable_SEL_BPC
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 200 * S.rho (jref x).1) ∧
@@ -298,7 +266,6 @@ theorem circleTable_SEL_BPC
   exact ⟨(Set.Finite.mem_toFinset _).mp (jref x).2, ⟨h.1, h.2.1⟩,
     S.circle_dist_lt_ten_BPC (jref x) h.1 (by linarith only [h.2.1]), h.2.2⟩
 
-/-- **(LOC)** FC03 localization near a cloud point. -/
 theorem circleTable_LOC_BPC {Γ sg : ℝ} (hR0 : 0 ≤ sg / Γ) (hR : sg / Γ < 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 200 * S.rho (jref x).1) ∧
@@ -324,7 +291,6 @@ theorem circleTable_LOC_BPC {Γ sg : ℝ} (hR0 : 0 ≤ sg / Γ) (hR : sg / Γ < 
   have hloc := S.circle_localization_BPC (jref ⟨x, hx⟩) h.1 h.2.1 hR0 hR hb
   exact ⟨q, hloc.1, hloc.2, hq⟩
 
-/-- **(COV)** coverage of the coordinate ball by core points of `S̃₀`. -/
 theorem circleTable_COV_BPC {Γ sg : ℝ} (h2sg : 2 * sg / Γ ≤ 1)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 200 * S.rho (jref x).1) ∧
@@ -343,8 +309,6 @@ theorem circleTable_COV_BPC {Γ sg : ℝ} (h2sg : 2 * sg / Γ ≤ 1)
   have h := hpre ⟨x, hx⟩
   exact S.circle_coverage_BPC (jref ⟨x, hx⟩) h.2.1 (hu.trans h2sg)
 
-/-- **(PRE)** every preimage of a cloud point lies in the core-`8` ∩ `D_a` of its reference, with
-the reference coordinate of the model preimage. -/
 theorem circleTable_PRE_BPC
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 200 * S.rho (jref x).1) ∧
@@ -362,9 +326,6 @@ theorem circleTable_PRE_BPC
   exact S.circle_preimage_core_BPC (jref ⟨x, hx⟩) h.1 (by linarith only [h.2.1])
     (hq.trans h.2.2.symm)
 
-/-- **(PP-int)** small-marker kernel at every preimage: a marker chart with `ρ(c_m) < ρ(q)/5` at a
-preimage `q` of a cloud point is deleted by the pruning of the reference, so the marker of the
-derivative of the model vanishes. -/
 theorem circleTable_PP_BPC (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hΔ1 : 1 ≤ Δ)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 200 * S.rho (jref x).1) ∧

@@ -1,39 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AlphaSecondScaleC11AL
 
-/-!
-# (α) 路线 G3：margin split 的 selection 输出形（O-CH11-ALPHA G3，后缀 `_C11AL`）
-
-设计 `docs/geometrization/chapter8/design-C11-alpha-20261007.md` §1：hscalW / HU 的 ExitGuard 余量若与 hgood
-同为 `L`，二次重标度集合在 ExitGuard 边界处零余量出域；修复 = 下游整体以 `L/2` 运行。本文件把这一点做成
-**可直接替换的 selector 输出**：
-
-* `selection_of_bad_sequence_retained_half_C11AL`：前提与 `selection_of_bad_sequence_retained_P6R2` 相同；
-  结论 = P6R2 结论逐字，只是 `L n = √(R₀ r²)/4` 换成 `L n = √(R₀ r²)/8`（`L ↦ L/2`）。hgood 由
-  `hgood_mono_C11AL` 降到 `L/2`；room `Tn − r²/2 ≤ σ − L²/R` 对 `L/2` 更弱；`Tendsto` 保持。
-* 任何吃 P6R2 / P6X 输出的下游（P6CD、hdistW、hclosG）改吃本定理即得 `L/2` 版，ExitGuard(`L/2`) 与 hgood(`L`) 之间
-  留出 `(L/2)/√R` 缓冲——`hgood_secondScale_C11AL`（G1）正是在此缓冲内工作。
-* consumer `example`：本定理输出的第一合取分量逐字 = `selection_of_bad_sequence_P6X` 的结论（`L/2` 版仍是合法 P6X 输出）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **margin split 的 selector 输出（G3，`_C11AL`）**：前提 = `selection_of_bad_sequence_retained_P6R2` 逐字；
-结论 = P6R2 结论逐字，`L n = √(R₀ r²)/8`（= P6R2 的 `L/2`）。 -/
 theorem selection_of_bad_sequence_retained_half_C11AL {Kh : ℕ → ObservedHistory.{u}}
     (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
@@ -115,15 +98,6 @@ theorem selection_of_bad_sequence_retained_half_C11AL {Kh : ℕ → ObservedHist
     change (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) - (L n / 2) ^ 2 / R n
     linarith [hroom n]
 
-/-- consumer：本定理输出的第一个合取分量逐字 = `selection_of_bad_sequence_P6X` 的结论（`L/2` 版）。 -/
-example : type_of% @selection_of_bad_sequence_P6X.{u} := by
-  intro Kh q eps C1 C2 C1' C2' hC1 hC2 Ctime Ctime' hCtime hanti hcanonical hderivative Tn pT r A
-    hr hA aSeed haT haSeed seedTrace x hx hR hbad hdiv
-  obtain ⟨σ, y, R, hsT, has, L, hmain, -, -, -⟩ := selection_of_bad_sequence_retained_half_C11AL q
-    hC1 hC2 hCtime hanti hcanonical hderivative Tn pT r A hr hA aSeed haT haSeed seedTrace x hx hR
-    hbad hdiv
-  exact ⟨σ, y, R, hsT, has, L, hmain⟩
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

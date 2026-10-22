@@ -35,9 +35,6 @@ private theorem reflected_test_fderiv
   rw [hd.fderiv]
   simp
 
-/-- A smooth compact convolution commutes with the literal weak `∂bar` equation
-where the translated kernel support remains in the original weak-equation domain.
-Both inputs need only be locally integrable; the right-hand side need not be continuous. -/
 theorem convolution_dbar_of_integral_realTestDbar_smul
     {Ω : Set ℂ} {F G : ℂ → V}
     (hF : LocallyIntegrable F volume) (hG : LocallyIntegrable G volume)
@@ -93,8 +90,6 @@ theorem convolution_dbar_of_integral_realTestDbar_smul
   rw [convolution_fderiv_apply hF hρ hc, convolution_fderiv_apply hF hρ hc]
   exact hh
 
-/-- The exact `∂bar` equation for normalized bump mollifications on a buffered
-inner ball. This applies unchanged to operator-valued gauges. -/
 theorem normed_bump_convolution_dbar_eq_on_ball
     {F G : ℂ → V} (hF : LocallyIntegrable F volume) (hG : LocallyIntegrable G volume)
     {c : ℂ} {r R : ℝ}

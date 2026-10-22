@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter
 open DifferentialGeometry.Geometry.Connection
@@ -295,6 +295,6 @@ theorem sectional_nonnegative_in_metricCompactness
   sectional_nonnegative_in_canonicalMetricCompactness
     (inp.canonicalMetricCompactness hcomplete hconn) hsec
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -289,4 +289,4 @@ theorem uhlenbeck_unit_section_parallel_and_fixed_on_interval
     (I := I) (M := M) S hS hdim hreg (hsub ht) hR (hrank t ht) hU
     (fun y => ι t y (v y)) (hVsmooth t ht) (hVunit t ht) (hVmem t ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

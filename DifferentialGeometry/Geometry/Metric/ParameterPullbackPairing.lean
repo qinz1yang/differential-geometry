@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
 import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry

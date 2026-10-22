@@ -1,29 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskBarrierDV
 
-/-!
-# G5（S-A10-DERIV）：A.5 window 形状（`ι t` 为光滑映射 + pairing 恒等式）的 C¹ barrier 装配
-
-O-IFACE design §A.5 的 window 数据用 **光滑映射** `ι t : M t₀ → M t`（不是 `Diffeomorph`）与
-`(G t).inner p v w = (g t).inner (ι t p) (dι v) (dι w)` 给出 metric family。这里：
-
-* `SmoothDiskExtension.area_comp_of_pairing_DV`：桥接
-  `Area_g((ι ∘ w)) = Area_G(w)`（逐点 density 恒等：`mfderiv_comp` + pairing 字段；不需要 `ι` 是
-  diffeo，不需要 `G` 是 `ι^* g` 的某个具体构造）；
-* `GC.LongTime.exists_C1_barrier_of_transport_map_DV`：`exists_C1_barrier_of_transport_DV`（G4）的
-  plain-map 版本；window `I ∈ 𝓝 t₀` 内才要求 `ι t` 光滑与 pairing 恒等式。
-  transported 盘用 "任意 `v` 满足 `∀ z, v z = ι s (Φ s (u z))`" 刻画（避免在语句里放连续性证明）；
-* `exists_C1_barrier_exteriorDiskArea_of_transport_map_DV`：exterior 类特例；
-* `A.5 example`：`hwin`（A.5 的 ∃ 数据块的逐字 Lean 形状）拆开后对齐本定理的参数。
-没有新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -35,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
 omit [FiniteDimensional ℝ E] [T2Space A] in
-/-- plain-map 桥接：`ι : A → Q` 光滑，`G`、`g` 满足 pairing 恒等式
-`G.inner p v w = g.inner (ι p) (dι v) (dι w)`，`w` 有光滑延拓 ⇒ `Area_g(ι ∘ w) = Area_G(w)`。 -/
 theorem SmoothDiskExtension.area_comp_of_pairing_DV
     (ι : A → Q) (hι : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) A) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -62,8 +43,6 @@ theorem SmoothDiskExtension.area_comp_of_pairing_DV
   rfl
 
 omit [FiniteDimensional ℝ E] [T2Space A] in
-/-- 单个时刻的桥接：`v z = ι (Φ (u z))` 的任意 `v : C(closedDisk, Q)` 满足
-`Area_g(v) = Area_G(Φ ∘ u)`。 -/
 theorem SmoothDiskExtension.area_transport_map_DV
     (ι : A → Q) (hι : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) A) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -87,15 +66,12 @@ end Pairing
 
 end DifferentialGeometry.Geometry
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- G5 核心（A.5 window 形状，类无关）：`ι t : N → (postStage O t).Carrier` 为光滑映射，
-`I ∈ 𝓝 t₀` 内满足 pairing 恒等式；`hspan` 用 "任意满足 `v z = ι s (Φ s (u z))` 的 `v`" 刻画
-transported 盘；其余与 G4 相同。结论：`A` 在 `t₀` 的 C¹ barrier（`F = Ā`）。 -/
 theorem exists_C1_barrier_of_transport_map_DV
     (O : ObservationTower P g) {A : ℝ → ℝ} {S : Set ℝ}
     {Cls : (s : ℝ) → C(closedDisk, (postStage O s).Carrier) → Prop}
@@ -141,7 +117,6 @@ theorem exists_C1_barrier_of_transport_map_DV
   rw [h2] at h1
   exact h1
 
-/-- G5 exterior 类特例：`Cls s v := ∃ hs : T ≤ s, isExteriorSpanningDisk (W s) (γ s hs) v`。 -/
 theorem exists_C1_barrier_exteriorDiskArea_of_transport_map_DV
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) {t₀ : ℝ}
@@ -180,38 +155,4 @@ theorem exists_C1_barrier_exteriorDiskArea_of_transport_map_DV
     ι hI hιsm hGι hG ht₀ hTn hTn₀ hΦ hΦ₀ hu hconf hharm
     (hspan.mono fun s hs hsS v hv => ⟨hsS, hs hsS v hv⟩) hmin hb
 
-/-- A.5 对齐 `example`（O-IFACE design §A.5 的 window 数据块逐字照抄）：该块拆开后恰好给出
-`exists_C1_barrier_of_transport_map_DV` 里关于 window 的全部参数
-（`hI`、`hιsm`、`hGι`、`hG`、`ht₀`、`hTn`、`hΦ`、`hΦ₀`）。 -/
-example (O : ObservationTower P g) (T : ℝ)
-    (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
-    (W : (t : ℝ) → Set (postStage O t).Carrier) (t₀ : ℝ) (ht₀ : T ≤ t₀)
-    (hwin : ∃ (I : Set ℝ) (ι : (t : ℝ) → (postStage O t₀).Carrier → (postStage O t).Carrier)
-      (Φ : ℝ → (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t₀).Carrier)
-      (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage O t₀).Carrier),
-      IsOpen I ∧ t₀ ∈ I ∧ (∀ p, ι t₀ p = p) ∧
-      Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage O t₀).Carrier ∞ ∧
-      (∀ t ∈ I, ∀ p (v w : TangentSpace (𝓡 3) p),
-        (G t).inner p v w = (postMetric O t).inner (ι t p) (mfderiv (𝓡 3) (𝓡 3) (ι t) p v)
-          (mfderiv (𝓡 3) (𝓡 3) (ι t) p w)) ∧
-      (∀ t ∈ I, ContMDiff (𝓡 3) (𝓡 3) ∞ (ι t)) ∧
-      (∀ t ∈ I, ∀ (ht : T ≤ t) θ, ι t (Φ t (γ t₀ ht₀ θ)) = γ t ht θ) ∧
-      (∀ t ∈ I, T ≤ t → MapsTo (fun p => ι t (Φ t p)) (W t₀) (W t)) ∧
-      (∃ D : RealTimeInterval, MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
-        (fun q : ℝ × (postStage O t₀).Carrier => Φ q.1 q.2) (I ×ˢ univ)) :
-    ∃ (I : Set ℝ) (ι : (t : ℝ) → (postStage O t₀).Carrier → (postStage O t).Carrier)
-      (Φ : ℝ → (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t₀).Carrier)
-      (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage O t₀).Carrier) (D : RealTimeInterval),
-      I ∈ 𝓝 t₀ ∧ (∀ t ∈ I, ContMDiff (𝓡 3) (𝓡 3) ∞ (ι t)) ∧
-      (∀ t ∈ I, ∀ p (v w : TangentSpace (𝓡 3) p),
-        (G t).inner p v w = (postMetric O t).inner (ι t p) (mfderiv (𝓡 3) (𝓡 3) (ι t) p v)
-          (mfderiv (𝓡 3) (𝓡 3) (ι t) p w)) ∧
-      MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀ ∧ IsOpen I ∧ t₀ ∈ I ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
-        (fun q : ℝ × (postStage O t₀).Carrier => Φ q.1 q.2) (I ×ˢ univ) ∧
-      Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage O t₀).Carrier ∞ := by
-  obtain ⟨I, ι, Φ, G, hIo, ht₀I, -, hΦ₀, hGι, hιsm, -, -, ⟨D, hG, hD⟩, hΦsm⟩ := hwin
-  exact ⟨I, ι, Φ, G, D, hIo.mem_nhds ht₀I, hιsm, hGι, hG, hD, hIo, ht₀I, hΦsm, hΦ₀⟩
-
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

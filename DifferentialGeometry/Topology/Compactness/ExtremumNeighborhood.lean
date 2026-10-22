@@ -110,7 +110,6 @@ theorem IsCompact.exists_lt_lt_sublevel_subset
     by_contra hxU
     exact hne ⟨x, hx.trans hsR.le, hxU⟩
 
-
 open scoped ENNReal in
 theorem IsCompact.exists_lt_lt_ofReal_sublevel_subset
     {X : Type*} [TopologicalSpace X] {f : X → ℝ≥0∞} {r R : ℝ} {U : Set X}

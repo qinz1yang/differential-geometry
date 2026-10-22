@@ -19,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The single integral gauge constructed from an original Morrey disk yields an
-analytic factor of its original chart gradient, with the same differential zero set. -/
 theorem IsMorreyDisk.exists_analytic_complex_gradient_gauge
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

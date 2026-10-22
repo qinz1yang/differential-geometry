@@ -10,10 +10,10 @@ noncomputable section
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval BigOperators NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -446,7 +446,7 @@ theorem continuousAt_sInf_regularizedCost_of_mem_stage_interior
     hupper hbandClock (hscalar b) p ⟨q, hfiniteB⟩
   exact (hcont v ⟨hav.le, hvb.le⟩).continuousAt (Icc_mem_nhds hav hvb)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -456,7 +456,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -514,7 +514,7 @@ theorem continuousAt_regularizedSpatialCost_of_eq_sqrt
     exact (H.mem_stageDomain_iff ⟨t.val - w.val ^ 2, hrange⟩ 0).mpr (hw hrange)
   exact (continuousAt_congr heq).mpr hcont
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -523,7 +523,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -607,7 +607,6 @@ theorem regularizedSpatialCost_le_add_cubic_of_le
   rw [← hm, ← hn, ← WithTop.coe_add, WithTop.coe_le_coe]
   linarith only [hbound]
 
-
 theorem monotone_regularizedSpatialCost_add_cubic
     (t : Icc (0 : ℝ) H.horizon) (B : ℝ) (p : (H.stageAt t).Carrier)
     (hfloor : ∀ (j : Fin (H.eventCount + 1)) (s : ℝ), s ∈ H.stageDomain j →
@@ -621,7 +620,7 @@ theorem monotone_regularizedSpatialCost_add_cubic
     show (2 * B / 3) * (v.val ^ 3 - w.val ^ 3) + (2 * B / 3) * w.val ^ 3 =
       (2 * B / 3) * v.val ^ 3 by ring] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -631,7 +630,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -701,7 +700,6 @@ theorem regularizedSpatialCost_ne_top_of_frequently_ne_top_left
   rw [H.regularizedSpatialCost_eq_of_mem_stageDomain t B p v first hle hpast,
     (hm v.val ⟨hwv'.le, le_rfl⟩).1]
   exact WithTop.coe_ne_top
-
 
 theorem continuousWithinAt_regularizedSpatialCost_left
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (B : ℝ)
@@ -793,7 +791,7 @@ theorem continuousWithinAt_regularizedSpatialCost_left
   rw [hvalue]
   exact (hleft.comp hmap).congr' heq.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -803,7 +801,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -820,6 +818,6 @@ theorem lowerSemicontinuous_regularizedSpatialCost
       (H.continuousWithinAt_regularizedSpatialCost_left t B p v hfloor)
   · exact continuousAt_const.mul (continuous_subtype_val.continuousAt.pow 3)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

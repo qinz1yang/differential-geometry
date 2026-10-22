@@ -2,27 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3AssemblyV3_S
 
 set_option autoImplicit false
 
-/-! # CH12-S135 G1: `hfam_S135` = `hfam_S114` with `hone : EventuallyNegativeScalar_S13 F → <hone>`.
-
-Reason (S129 HANDOVER): in `hfam_S114` the `hone` binder sits OUTSIDE the `fun hneg` of `hfam_O33`, so producers of the
-`hone` leaves that need `hneg : EventuallyNegativeScalar_S13 F` (`hLTF04Ico_strong_S121`/`_S93`) cannot be fed.  Here `hone`
-takes `hneg` first; the proof is `hfam_O33 … (fun hneg => exists_disjoint_family_of_steps_S114 … (hone hneg) …)`.
-All other binders and the conclusion are those of `hfam_S114` verbatim (script-generated). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set MeasureTheory
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness Function
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness Function
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-
-/-- `hfam_S135`: `hfam_S114` with the `hone` binder moved UNDER `hneg`: `hone : EventuallyNegativeScalar_S13 F → <hone text of hfam_S114>`.
-(Statement and proof cut from `R3AssemblyV3_S114.lean` l.477-744 by `scratch/s135/gen_g1.py`; the only edits are the name, the binder `hone` and `hone hneg` in the proof.) -/
 theorem hfam_S135 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
@@ -293,4 +283,4 @@ theorem hfam_S135 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (hextract hneg) (hstep_O44 F K hHG03 HLOW) hvolw
     · exact cover_event_O33 F K
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

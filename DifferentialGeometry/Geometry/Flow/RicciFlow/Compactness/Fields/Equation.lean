@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -14,7 +14,7 @@ noncomputable section
 open Set Bundle Manifold TopologicalSpace DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.PDE.RicciFlow (metric_derivWithin_eq_neg_two_ricci)
+open DifferentialGeometry.RicciFlow (metric_derivWithin_eq_neg_two_ricci)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -507,7 +507,6 @@ theorem gSeqExt_ricci_pullback
     hderiv (show TangentSpace I xsrc from w)]
   rw [sourceTargetDiff_apply]
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem gSeqExt_scalar
     (R : letI : TopologicalSpace P.M := P.topology
@@ -679,7 +678,7 @@ theorem gSeqExt_scalar
           (targetOpen (I := I) Φ k)).scalar t
           (sourceTargetDiff (I := I) Φ k xsrc) := by
       simpa only [sourceFlow] using
-        DifferentialGeometry.PDE.RicciFlow.scalar_pullback (I := I)
+        DifferentialGeometry.RicciFlow.scalar_pullback (I := I)
           (solutionOnRestrictOpen (I := I) (X.term (subseq k)).S
             (targetOpen (I := I) Φ k))
           (sourceTargetDiff (I := I) Φ k) t xsrc
@@ -712,7 +711,7 @@ theorem gSeqExt_ricNorm
     letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
     normSq0S (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x 2
         (metricRicci (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x) =
-      DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+      DifferentialGeometry.RicciFlow.ricciNorm (I := I)
         (X.term (subseq k)).S t (Φ.map k x) := by
   classical
   let : TopologicalSpace P.M := P.topology
@@ -874,25 +873,25 @@ theorem gSeqExt_ricNorm
         normSq0S (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc 2
           (metricRicci (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc) :=
       hnormAmbient.symm.trans hnormSource.symm
-    _ = DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+    _ = DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (sourceFlow (I := I) Φ k (hsrc k) (htgt k)) t xsrc := by
       rfl
-    _ = DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+    _ = DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (solutionOnRestrictOpen (I := I) (X.term (subseq k)).S
             (targetOpen (I := I) Φ k)) t
           (sourceTargetDiff (I := I) Φ k xsrc) := by
       simpa only [sourceFlow] using
-        DifferentialGeometry.PDE.RicciFlow.ricciNorm_pullback (I := I)
+        DifferentialGeometry.RicciFlow.ricciNorm_pullback (I := I)
           (solutionOnRestrictOpen (I := I) (X.term (subseq k)).S
             (targetOpen (I := I) Φ k))
           (sourceTargetDiff (I := I) Φ k) t xsrc
-    _ = DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+    _ = DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (X.term (subseq k)).S t
           ((sourceTargetDiff (I := I) Φ k xsrc : TargetDomain (I := I) Φ k) :
             (X.term (subseq k)).M) := by
       exact ricciNorm_restrictOpen (I := I) (X.term (subseq k)).S
         (targetOpen (I := I) Φ k) t (sourceTargetDiff (I := I) Φ k xsrc)
-    _ = DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+    _ = DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (X.term (subseq k)).S t (Φ.map k x) := by
       rw [sourceTargetDiff_apply]
 
@@ -1204,7 +1203,6 @@ theorem FlowMetricConvergenceData.metric_convergence_at
         (mfderiv I I (Φ.map (co.φ (k + kgrow))) x w) :=
       sourceMetric_inner_pullback (I := I) Φ hsrc htgt
         (co.φ (k + kgrow)) t x hxsrc v w
-
 
 theorem FlowMetricConvergenceData.scalar_convergence_at
     (R : letI : TopologicalSpace P.M := P.topology
@@ -1545,7 +1543,6 @@ theorem FlowMetricConvergenceData.ricci_convergence_at
     (X.term (subseq (co.φ k))).t2
   rw [metricRicciAt_apply_eq_ricciTensor]
 
-
 theorem FlowMetricConvergenceData.ricNorm_convergence_at
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -1603,7 +1600,7 @@ theorem FlowMetricConvergenceData.ricNorm_convergence_at
           (X.term ((subseq ∘ co.φ) k)).sigmaCompact
         letI : T2Space (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).t2
-        DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+        DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (X.term ((subseq ∘ co.φ) k)).S t (Φ.map (co.φ k) x))
       Filter.atTop
       (nhds (normSq0S (I := I) (co.gInf t) x 2

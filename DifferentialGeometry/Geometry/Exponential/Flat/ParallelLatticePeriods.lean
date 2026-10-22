@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.LatticeHolonomyMatrices
 import Mathlib.Data.Int.GCD
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-Two parallel periods of the actual integer lattice generate a lattice period with coprime
-integer coefficients. Integer basis coordinates and Bezout provide that period internally.
--/
-
 set_option autoImplicit false
 
 noncomputable section

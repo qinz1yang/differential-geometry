@@ -2,28 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryPr
 
 set_option autoImplicit false
 
-/-!
-# CH12-S62 G1: `hout` -- the deep part of the collar `φ i` misses all seam collars
-
-For a point `p` of `cuspDomain` of height `≥ 1`, the point `φ i p` (= `cores.map c t` of the cusp
-point of the level-`S` truncation) is not of the form `F.collar k (t'', s)` with `|s| ≤ 7/8`:
-the seam collars of height `|s| ≤ 7/8` consist of core points (`s ≤ 0`) and of cusp points of
-height `≤ 7/8` (`s ≥ 0`), and a cusp point of height `≥ 1` is neither (HyperbolicTruncation
-`intersection`, `cusp_disjoint`, injectivity of `cuspMap`, `cores.disjoint`, `cores.embedding`).
--/
-
 noncomputable section
 
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- A cusp point of positive height is not in the core of the truncation. -/
 theorem cuspMap_not_mem_range_inclusion_S62 {H : FiniteVolumeHyperbolicModel.{u}}
     (T : HyperbolicTruncation H) (q : Fin T.count) {p : CuspHalfSpace} (hp : 0 < p.2.val 0) :
     T.cuspMap q p ∉ range T.inclusion := by
@@ -35,7 +24,6 @@ theorem cuspMap_not_mem_range_inclusion_S62 {H : FiniteVolumeHyperbolicModel.{u}
   rw [← hxp] at hp
   exact lt_irrefl _ hp
 
-/-- The cusp parametrizations of a truncation are jointly injective. -/
 theorem cuspMap_inj_S62 {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
     {q q' : Fin T.count} {p p' : CuspHalfSpace} (h : T.cuspMap q p = T.cuspMap q' p') :
     q = q' ∧ p = p' := by
@@ -46,11 +34,10 @@ theorem cuspMap_inj_S62 {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTru
 
 section Out
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} {t : ℝ}
   (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
 
-/-- A deep cusp point (height `≥ 1`) of the stage is not a seam-collar point of height `≤ 7/8`. -/
 theorem stageCusp_ne_collar_S62 (x y : SliceIdx_S19 D) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (hp1 : 1 ≤ p.2.val 0) (t'' : Torus) {s : ℝ} (hs1 : -7 / 8 ≤ s) (hs2 : s ≤ 7 / 8) :
     cores.map x.1 t ht ((D.truncation x.1).cuspMap x.2 p) ≠ stageCollar_S19 D ht y (t'', s) := by
@@ -61,15 +48,15 @@ theorem stageCusp_ne_collar_S62 (x y : SliceIdx_S19 D) {p : CuspHalfSpace} (hp :
   have hsrc : (t'', s) ∈ signedCollarSource := mem_signedSource_S51 t'' (by linarith) (by linarith)
   rcases le_total 0 s with hs0 | hs0
   · rw [stageCollar_pos_S19 D ht ⟨c', q'⟩ t'' s hs0 (by linarith)] at h
-    have hpd' := stageCusp_mem_domain_S51 D ⟨c', q'⟩ (p := (t'', halfPoint s hs0))
-      (by change (halfPoint s hs0).val 0 < 100; rw [GC.GraphManifold.halfPoint_val_zero]; linarith)
+    have hpd' := stageCusp_mem_domain_S51 D ⟨c', q'⟩ (p := (t'', halfSpacePoint s hs0))
+      (by change (halfSpacePoint s hs0).val 0 < 100; rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero]; linarith)
     by_cases hc : c = c'
     · subst hc
       have heq : (⟨_, hpd⟩ : cores.domain c t) = ⟨_, hpd'⟩ :=
         (cores.embedding c t ht).isEmbedding.injective (a₁ := ⟨_, hpd⟩) (a₂ := ⟨_, hpd'⟩) h
       have h2 := (cuspMap_inj_S62 (D.truncation c) (congrArg Subtype.val heq)).2
-      have h3 : p.2.val 0 = (halfPoint s hs0).val 0 := congrArg (fun z : CuspHalfSpace => z.2.val 0) h2
-      rw [GC.GraphManifold.halfPoint_val_zero] at h3
+      have h3 : p.2.val 0 = (halfSpacePoint s hs0).val 0 := congrArg (fun z : CuspHalfSpace => z.2.val 0) h2
+      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero] at h3
       linarith
     · exact Set.disjoint_left.mp (cores.disjoint t ht hc) ⟨_, hpd, rfl⟩ ⟨_, hpd', h.symm⟩
   · rw [stageCollar_apply_S19 D ht ⟨c', q'⟩ _ hsrc] at h
@@ -80,7 +67,7 @@ theorem stageCusp_ne_collar_S62 (x y : SliceIdx_S19 D) {p : CuspHalfSpace} (hp :
       rw [TruncatedCutData_IF4.truncation, truncationAtLevel_core_image_C1]
       refine Or.inr (mem_iUnion.mpr ⟨q', ⟨(t'', halfSpaceOneLift (s + D.level)), ⟨trivial, ?_⟩, ?_⟩⟩)
       · change (halfSpaceOneLift (s + D.level)).val 0 ≤ D.level
-        rw [GC.LongTime.CuspP1.lift_height_CPA2 (by linarith [D.two_le])]; linarith
+        rw [DifferentialGeometry.RicciFlow.LongTime.lift_height_CPA2 (by linarith [D.two_le])]; linarith
       · exact (levelSignedCollar_apply_C2a (D.base c') D.level q' (t'', s)).symm
     by_cases hc : c = c'
     · subst hc
@@ -90,8 +77,6 @@ theorem stageCusp_ne_collar_S62 (x y : SliceIdx_S19 D) {p : CuspHalfSpace} (hp :
         (Set.mem_of_eq_of_mem (congrArg Subtype.val heq) hw)
     · exact Set.disjoint_left.mp (cores.disjoint t ht hc) ⟨_, hpd, rfl⟩ ⟨_, hwd, h.symm⟩
 
-/-- **G1 (hout).**  Points of `cuspDomain` of height `≥ 1` are mapped by `φ` outside every seam
-collar of height `|s| ≤ 7/8` of the component family. -/
 theorem phi_out_S62
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (x : CIdx_S19 D ht C) (φ : CuspHalfSpace → (sliceM_S28 C).Carrier)
@@ -116,4 +101,4 @@ theorem phi_out_S62
 
 end Out
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

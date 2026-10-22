@@ -2,45 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Step866V3_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862DepthReachR_O77
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862GoodR_O79
 
-/-!
-# CH12-O79 G3b: `step866_v3_of_contracts_R_O79 : hSTEP866 v3` on the region contract (R6, V3-R⁺)
-
-Statement = `[FROZEN] CH12-O79 G3` (`build-logs/ch12/scratch/FrozenO79G3.lean`): binders `hSeed`
-(O63's, = `frozen_seedStrip_O57`), `hUR` (`frozen_UR_O77`), `hKL82R` (regional KL82 on `Reg_O77`
-with one common `τ₈₂`: bottom volumes at every depth `≤ τ₈₂` and the `M_ε` corollary at depth
-`τ₈₂/2`; producer O78 ∘ `regInput_of_reg_O77`); conclusion = hSTEP866 v3 (O63, verbatim).
-Constant chain (D-R6-3; no `B → τ₆`, no `B → K₆` edge): `w := (1−ε)ω₃`, `(τ₈₂, M) := hKL82R w`,
-`θ := child_select_O57`, `D := τ₈₂/2`, `τ₆ := min (D/8) (log 2/(36 M))`,
-`K₆ := max {200, 2M, 10/τ₁, 10/τ₂}`, `κ₆ := 1/40`, `(σ_c, ℓ_c, w_*) := hSeed ε K κ τ₁ τ₂`,
-`(B, c, C₀, b₀, T₀) := hUR (σ_c θ) (ℓ_c θ²) w_*`, `C₆ := C₀`, `Λ₆ := τ₁ + τ₂ + 2`,
-`b₆ := min b₀ ½`, `T₆ := T₀`.
-The `[FROZEN] CH12-O79 G3` binder `hdepth` (`frozen_depthReachR_O77`) is discharged by O77's
-`depth_reach_R_O77` (delivered).
-Route: `depth_reach_R_O77` (O63 skeleton on `Reg_O77`, `hExt` = KL83.1 selection + Child IH + `hSeed` +
-`hUR`, exactly as O63) reaches the fixed depth `D`; `hKL82R` improves the region
-`[u − D r²/2, u] × B(X v, r/4)` to `|Rm| ≤ M r⁻²`; the outgoing `r`-ball inclusion of
-`RegEvent_O77` is the event barrier; `good_of_improved_R_O79` (S130 at scale `r/80`) gives `Good`.
-The O42 `σ_f`-tail of O63 is retired (review R6 §4.3–4.5).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G3b** (`[FROZEN] CH12-O79 G3`): Sublemma 86.6 (hSTEP866 v3) on the region contract. -/
 theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hSeed : ∀ ε K κ τ₁ τ₂ : ℝ, 0 < ε → ε ≤ 1 / 2 → 0 < K → 0 < κ → 0 < τ₁ → 0 < τ₂ →
       ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
       ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
@@ -252,7 +230,6 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
       have : 0 ≤ (1 - ε) * euclideanUnitBallVolume 3 * (r / 4) ^ 3 := by positivity
       linarith only [this])).trans
       (hvol x (mem_ball_self_O12 _ x hr) (r / 4) (by positivity) (by linarith only [hr]))
-  -- depth reach on `Reg_O77` (τ' := τ₈₂) to the fixed depth `D := τ₈₂/2`
   obtain ⟨a, hau, X, ha, hReg⟩ :=
     @depth_reach_R_O77 ((1 - ε) * euclideanUnitBallVolume 3) τ₈₂ hτ₈₂ hτ₈₂1
       (fun H top x0 r0 τ a hat X _ _ _ hr0 hτ hττ ha hRegA hvt =>
@@ -260,7 +237,6 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
       (sliceTowerHistory_CX2 s) F.observation.eventTimes Phi u hPhi
       (fun v hv => hpinch s v ((Subtype.coe_le_coe.mpr hv).trans hus)) hfin hreg.2 x r c hr hc hru
       hsec hvolr hvol4 (fun a hau X hrega hlow hRegA hvolb => by
-        -- KL83.1 selection at the bottom, the Child IH, the seed strip and `(U-R)`
         obtain ⟨y, hy, hchild⟩ := hsel (sliceTowerHistory_CX2 s) a
           (X.point ((sliceTowerHistory_CX2 s).activeStage a) le_rfl
             ((sliceTowerHistory_CX2 s).activeStage_mono hau)) r hr (hRegA.1 a le_rfl hau) hvolb
@@ -315,7 +291,6 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
             ⟨a', ha', Y, by rw [ha'eq]; ring, fun w haw hwa => by
               rw [mul_assoc σc θ r]; exact hY w haw hwa⟩))
       (τ₈₂ / 2) (by positivity) (by linarith only [hτ₈₂])
-  -- regional KL82: the improved region `[u − D r²/2, u] × B(X v, r/4)`
   have himp := himpR (sliceTowerHistory_CX2 s) u x r a hau X hr ha hReg hvolr
   have hDr : 0 ≤ τ₈₂ / 2 * r ^ 2 / 2 := by positivity
   have ha₁0 : (a : ℝ) ≤ (u : ℝ) - τ₈₂ / 2 * r ^ 2 / 2 := by rw [ha]; linarith only [hDr]
@@ -342,4 +317,4 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
         (((sliceTowerHistory_CX2 s).activeStage_mono haa₁).trans hf) hl
       exact (riemannianBallOf_mono _ _ (by linarith only [hr]) ).trans hball)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

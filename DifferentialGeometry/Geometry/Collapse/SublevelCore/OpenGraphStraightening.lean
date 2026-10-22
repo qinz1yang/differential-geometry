@@ -6,29 +6,6 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 
-/-!
-# LC59: smooth interior straightening of a continuous graph
-
-Blueprint LC59 (`master207A.tex:23320`). Let `X` be a compact boundaryless smooth manifold,
-`h : X → ℝ` CONTINUOUS (no smoothness), `a < c < r` and `c < h`. With the smooth structure of
-`X × ℝ` there is a fibre-preserving diffeomorphism `P` of the open sets `X × (a, r)` and
-`Ω_h = {(x, u) : a < u < h x}`, the identity for `u ≤ c` and strictly increasing on fibres.
-
-Proof (blueprint A:23343–23395, with one simplification of the majorant). Instead of the
-partition-of-unity majorant `m > (h - u)⁻¹`, take a smooth `f ≥ 0` with support exactly the open
-subgraph `{u < h x}` (Mathlib `IsOpen.exists_contMDiff_support_eq`) and the weight
-`w = 1 + χ(u - c) / f` (`χ` = `Real.smoothTransition`). Along a fibre `f` vanishes at `u = h x`
-and is Lipschitz, so `f ≤ K (h x - u)` and `∫^{h x} w = ∞` (logarithm). The height coordinate
-`Q(x, u) = c + ∫_c^u w(x, s) ds` is smooth on `{u < h x}` (`contMDiffOn_fiberIntegral`), equals
-`u` for `u ≤ c`, has `∂_u Q = w ≥ 1`, and maps each fibre `(-∞, h x)` onto `ℝ`; so
-`z ↦ (z.1, Q z)` is an injective local diffeomorphism onto `X × ℝ` (inverse function theorem),
-i.e. a partial diffeomorphism `Q̂_h` (`exists_openSubgraph_heightCoordinate`). The same for the
-constant height `r` gives `Q̂_r`, and `P = Q̂_h⁻¹ ∘ Q̂_r` (`exists_openGraph_straightening`).
-
-The blueprint's upper bounds `h < b`, `r < b` are not used (strengthening); the verbatim form is
-the `example` at the end. The level is called `X` (`Σ` is reserved syntax).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,10 +15,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-! ### The fibre estimate: the weight is not integrable up to the zero of `f` -/
-
-/-- **Divergence of the fibre integral.** If `g` is `C¹`, positive on `(-∞, H)` and `g H = 0`,
-`c < H`, then `u ↦ c + ∫_c^u (1 + χ(s - c) / g s) ds` is unbounded above on `[c, H)`. -/
 theorem exists_lt_add_integral_weight {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) {c H : ℝ} (hcH : c < H)
     (hpos : ∀ s < H, 0 < g s) (hH : g H = 0) (B : ℝ) :
     ∃ u, c ≤ u ∧ u < H ∧
@@ -91,7 +64,6 @@ theorem exists_lt_add_integral_weight {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) 
     have h4 : 0 ≤ (1 : ℝ) := zero_le_one
     rw [hw, h1]
     linarith
-  -- the target height
   set q₀ := c + ∫ s in c..s₀, w s with hq₀
   set T : ℝ := (|B - q₀| + 1) * K' / κ with hT
   have hTpos : 0 < T := by rw [hT]; positivity
@@ -109,7 +81,6 @@ theorem exists_lt_add_integral_weight {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) 
       nlinarith
     linarith
   refine ⟨u, by linarith, huH, ?_⟩
-  -- splitting the integral at `s₀`
   have hsplit : (∫ s in c..u, w s) = (∫ s in c..s₀, w s) + ∫ s in s₀..u, w s :=
     (intervalIntegral.integral_add_adjacent_intervals (hint c s₀ (by linarith) hs₀H)
       (hint s₀ u hs₀H huH)).symm
@@ -142,17 +113,13 @@ theorem exists_lt_add_integral_weight {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) 
   rw [hq₀] at hbig
   linarith
 
-/-! ### The height coordinate of an open subgraph -/
-
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {HX : Type*} [TopologicalSpace HX] {J : ModelWithCorners ℝ F HX}
   {X : Type*} [TopologicalSpace X] [ChartedSpace HX X]
 
-/-- The weight `w = 1 + χ(u - c) / f` of the height coordinate. -/
 def openSubgraphWeight (f : X × ℝ → ℝ) (c : ℝ) (z : X × ℝ) : ℝ :=
   1 + Real.smoothTransition (z.2 - c) / f z
 
-/-- The height coordinate `Q(x, u) = c + ∫_c^u w(x, s) ds`. -/
 def openSubgraphHeight (f : X × ℝ → ℝ) (c : ℝ) (z : X × ℝ) : ℝ :=
   c + ∫ s in c..z.2, openSubgraphWeight f c (z.1, s)
 
@@ -169,7 +136,6 @@ theorem openSubgraphHeight_of_le (f : X × ℝ → ℝ) {c : ℝ} {z : X × ℝ}
   ring
 
 omit [TopologicalSpace X] in
-/-- On the open subgraph (the support of `f ≥ 0`) the weight is at least `1`. -/
 theorem openSubgraphWeight_one_le {h : X → ℝ} {f : X × ℝ → ℝ}
     (hfsupp : f.support = {z | z.2 < h z.1}) (hfnn : ∀ z, 0 ≤ f z) (c : ℝ) {z : X × ℝ}
     (hz : z.2 < h z.1) : 1 ≤ openSubgraphWeight f c z := by
@@ -274,10 +240,6 @@ theorem exists_openSubgraphHeight_eq {h : X → ℝ} {f : X × ℝ → ℝ}
         ⟨by rw [hc]; exact hcv.le, hbig.le⟩)
     exact ⟨u, lt_of_le_of_lt hu.2 hu₁H, hEq⟩
 
-/-- **Height coordinate of the open subgraph of a continuous function.** For `h : X → ℝ`
-continuous with `c < h`, there is a partial diffeomorphism of `X × ℝ` from the open subgraph
-`{u < h x}` onto `X × ℝ`, fibre preserving, the identity for `u ≤ c` and strictly increasing on
-every fibre. -/
 theorem exists_openSubgraph_heightCoordinate [FiniteDimensional ℝ F] [J.Boundaryless]
     [IsManifold J ∞ X] [CompactSpace X] [T2Space X] {c : ℝ} (h : X → ℝ) (hh : Continuous h)
     (hch : ∀ x, c < h x) :
@@ -328,12 +290,6 @@ theorem exists_openSubgraph_heightCoordinate [FiniteDimensional ℝ F] [J.Bounda
     simp only [happ]
     exact hmono x hu₁ hu₂ h12
 
-/-! ### LC59 -/
-
-/-- **LC59: smooth interior straightening of a continuous graph** (`master207A.tex:23320`).
-`X` compact boundaryless, `h : X → ℝ` continuous, `a < c < r`, `c < h`: a partial diffeomorphism
-`P` of `X × ℝ` from `X × (a, r)` onto `{a < u < h x}`, fibre preserving, the identity for `u ≤ c`
-and strictly increasing on every fibre. -/
 theorem exists_openGraph_straightening [FiniteDimensional ℝ F] [J.Boundaryless]
     [IsManifold J ∞ X] [CompactSpace X] [T2Space X] {a c r : ℝ} (hac : a < c) (hcr : c < r)
     (h : X → ℝ) (hh : Continuous h) (hch : ∀ x, c < h x) :
@@ -346,7 +302,6 @@ theorem exists_openGraph_straightening [FiniteDimensional ℝ F] [J.Boundaryless
   obtain ⟨Φr, hsr, htr, hfr, hidr, hmr⟩ :=
     exists_openSubgraph_heightCoordinate (J := J) (c := c) (fun _ : X => r) continuous_const
       (fun _ => hcr)
-  -- level `a` is preserved in both directions by a height coordinate
   have hlevel : ∀ (Φ : PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) (J.prod 𝓘(ℝ, ℝ)) (X × ℝ) (X × ℝ) ∞)
       (k : X → ℝ), Φ.source = {z | z.2 < k z.1} → (∀ z, (Φ z).1 = z.1) →
       (∀ z, z.2 ≤ c → Φ z = z) → (∀ x, StrictMonoOn (fun u => (Φ (x, u)).2) (Iio (k x))) →
@@ -363,7 +318,6 @@ theorem exists_openGraph_straightening [FiniteDimensional ℝ F] [J.Boundaryless
       constructor <;> intro _ <;> linarith
   have hlh := hlevel Φh h hsh hfh hidh hmh hch
   have hlr := hlevel Φr (fun _ => r) hsr hfr hidr hmr (fun _ => hcr)
-  -- inverse coordinates
   have hsymm_fst : ∀ (Φ : PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) (J.prod 𝓘(ℝ, ℝ)) (X × ℝ)
       (X × ℝ) ∞), Φ.target = univ → (∀ z, (Φ z).1 = z.1) → ∀ y, (Φ.symm y).1 = y.1 := by
     intro Φ ht hf y
@@ -443,7 +397,6 @@ theorem exists_openGraph_straightening [FiniteDimensional ℝ F] [J.Boundaryless
   · intro u₁ hu₁ u₂ hu₂ h12
     simp only [hPapp]
     have hr12 : (Φr (x, u₁)).2 < (Φr (x, u₂)).2 := hmr x hu₁.2 hu₂.2 h12
-    -- strict monotonicity of the inverse fibre map of `Φh`
     set y₁ := Φr (x, u₁) with hy₁
     set y₂ := Φr (x, u₂) with hy₂
     have hy₁x : y₁.1 = x := hfr (x, u₁)
@@ -474,15 +427,5 @@ theorem exists_openGraph_straightening [FiniteDimensional ℝ F] [J.Boundaryless
     change (Φh (x, w₂.2)).2 ≤ (Φh (x, w₁.2)).2 at hle
     rw [e₁, e₂] at hle
     linarith
-
-/-- LC59 in the blueprint's verbatim form (upper bound `b` of `h` and `r`; unused). -/
-example [FiniteDimensional ℝ F] [J.Boundaryless] [IsManifold J ∞ X] [CompactSpace X] [T2Space X]
-    {a c b r : ℝ} (hac : a < c) (hcr : c < r) (hrb : r < b) (h : X → ℝ) (hh : Continuous h)
-    (hch : ∀ x, c < h x) (hhb : ∀ x, h x < b) :
-    ∃ P : PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) (J.prod 𝓘(ℝ, ℝ)) (X × ℝ) (X × ℝ) ∞,
-      P.source = {z | a < z.2 ∧ z.2 < r} ∧ P.target = {z | a < z.2 ∧ z.2 < h z.1} ∧
-      (∀ z ∈ P.source, (P z).1 = z.1) ∧ (∀ z ∈ P.source, z.2 ≤ c → P z = z) ∧
-      ∀ x, StrictMonoOn (fun u => (P (x, u)).2) (Ioo a r) :=
-  (fun _ _ => exists_openGraph_straightening hac hcr h hh hch) hrb hhb
 
 end DifferentialGeometry.Geometry.Collapse

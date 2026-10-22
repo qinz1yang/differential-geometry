@@ -239,5 +239,4 @@ theorem dirichletMassVariationCompl_apply_eq_integral_volumeDensity
   rw [hx, smul_eq_mul]
   ring
 
-
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

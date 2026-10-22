@@ -4,36 +4,21 @@ import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Consumers of the LC21–LC23 producers and bindings
-
-* Euclidean three-space is its own cone at infinity (LC21 producers).
-* A bounded space blown down by factors tending to zero collapses pointedly to the point, for
-  arbitrary basepoints (`pointedGHConverges_punit_of_rescale`).
-* A compact connected manifold with an arbitrary smooth metric (A2 induced metric): the constant
-  sequence converges to itself, transfers to the point cone at a fixed enlarged scale (LC22
-  binding, LC21 binding), and its blow-downs by the scales `α + 1` have cone scales in a bounded
-  interval uniformly over all points (LC23 binding).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- A complete pointed space is the pointed limit of its constant sequence. -/
 theorem pointedGHConverges_const {Y : Type*} [MetricSpace Y] [CompleteSpace Y] (q : Y) :
     PointedGHConverges (fun _ : ℕ => q) q :=
   ⟨inferInstance, fun _ _ hε hεR =>
     Eventually.of_forall fun _ =>
       ⟨PointedBallApprox.ofIsometryEquiv (IsometryEquiv.refl _) q hε hεR⟩⟩
 
-/-- A bounded space rescaled by factors `c j → 0` converges pointedly to the point, whatever the
-basepoints. -/
 theorem pointedGHConverges_punit_of_rescale {X : Type*} [m : MetricSpace X]
     (hb : Bornology.IsBounded (univ : Set X)) (c : ℕ → ℝ) (hc : ∀ j, 0 < c j)
     (hc0 : Tendsto c atTop (𝓝 0)) (z : ℕ → X) :
@@ -64,8 +49,6 @@ theorem pointedGHConverges_punit_of_rescale {X : Type*} [m : MetricSpace X]
     · rw [dist_self]
       exact hε
 
-/-- LC21 consumer: Euclidean three-space, with its inner-product cone data, is its own cone at
-infinity at every scale. -/
 theorem euclideanThree_cone_at_infinity (R : ℝ) (hR : 0 < R) {ε : ℝ} (hε : 0 < ε)
     (hε1 : ε < 1) :
     Nonempty (@KleinerLottApprox (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3))
@@ -81,9 +64,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T3Space M] [ConnectedSpace M] [CompactSpace M]
 
-/-- LC21 + LC22 bindings on a compact connected manifold with an arbitrary smooth metric (A2
-induced metric): for every `0 < δ < 1` there is a scale `R` such that the constant sequence, with
-metric tensor `R⁻² g`, eventually has actual Kleiner–Lott `δ`-maps to the point. -/
 theorem compactManifold_rescaled_transfer_to_point (g : SmoothRiemannianMetric I M) (p : M)
     {δ : ℝ} (hδ : 0 < δ) (hδone : δ < 1) :
     letI := inducedMetricSpace g
@@ -108,10 +88,6 @@ theorem compactManifold_rescaled_transfer_to_point (g : SmoothRiemannianMetric I
     (fun _ => g) (fun _ => inducedMetricSpace_hmetric g) (pointedGHConverges_const p) R hR hδ
     hδone G⟩
 
-/-- LC23 binding consumer: the blow-downs of a compact connected manifold with an arbitrary
-smooth metric by the scales `ρ_α ≡ α + 1` collapse to the point; LC23 then gives, uniformly over
-all points on a tail, a cone scale `s ∈ [T, V]` with an actual Kleiner–Lott `δ`-map from the
-manifold with metric tensor `(s (α + 1))⁻² g` to the point. -/
 theorem compactManifold_bounded_cone_scale (g : SmoothRiemannianMetric I M) {δ T : ℝ}
     (hδ : 0 < δ) (hδone : δ < 1) (hT : 0 < T) :
     letI := inducedMetricSpace g

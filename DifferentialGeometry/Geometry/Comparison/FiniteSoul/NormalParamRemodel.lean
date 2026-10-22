@@ -1,25 +1,5 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
-/-!
-# Changing the model fibre of a smooth vector bundle (lane CMS3-CARRIER, group G2b)
-
-The range subbundle of the tree (`ContMDiffVectorSubbundle.range`) has model fibre `Fin k → ℝ`
-(sup norm), while the frozen LFR46 / LFR47 interfaces quantify over bundles whose model fibre is an
-inner product space. This small file re-models a fibre bundle along a continuous linear
-equivalence `L : F ≃L[ℝ] F'` of model fibres, keeping the fibres `V b`:
-
-* `remodelEquiv : TotalSpace F' V ≃ TotalSpace F V` is the tautological bijection; for any topology
-  on `TotalSpace F' V` for which it is inducing (`remodelTopology` is the induced one),
-  `remodelHomeomorph` is a homeomorphism;
-* `remodelTriv L hσ e = (e.compHomeomorph σ).transFiberHomeomorph L` turns trivializations into
-  trivializations with model `F'` (`remodelTriv_apply`, `remodelTriv_symm`);
-* `remodelFiberBundle`, `remodelVectorBundle`, `remodelContMDiffVectorBundle`: the re-modelled
-  bundle is a fibre bundle, a vector bundle and a `C^n` vector bundle (coordinate changes
-  `L ∘ c ∘ L⁻¹`);
-* `contMDiff_remodelEquiv`: the tautological map from the new total space to the old one is `C^n`
-  (in charts it is `id × L⁻¹`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +13,6 @@ section Equiv
 
 variable {B : Type*} (F F' : Type*) (V : B → Type*)
 
-/-- The tautological bijection between the total spaces for two model fibres. -/
 def remodelEquiv : TotalSpace F' V ≃ TotalSpace F V where
   toFun z := ⟨z.proj, z.snd⟩
   invFun z := ⟨z.proj, z.snd⟩
@@ -46,7 +25,6 @@ variable {F F' V}
     remodelEquiv F F' V z = ⟨z.proj, z.snd⟩ := rfl
 
 variable (F F' V) in
-/-- The topology on the new total space induced from the old one. -/
 @[reducible] def remodelTopology [TopologicalSpace (TotalSpace F V)] :
     TopologicalSpace (TotalSpace F' V) :=
   TopologicalSpace.induced (remodelEquiv F F' V) ‹_›
@@ -57,8 +35,6 @@ theorem isInducing_remodelEquiv [TopologicalSpace (TotalSpace F V)] :
 
 variable [TopologicalSpace (TotalSpace F V)] [TopologicalSpace (TotalSpace F' V)]
 
-/-- The tautological homeomorphism, for a topology on the new total space making `remodelEquiv`
-inducing. -/
 def remodelHomeomorph (hσ : IsInducing (remodelEquiv F F' V)) :
     TotalSpace F' V ≃ₜ TotalSpace F V :=
   (remodelEquiv F F' V).toHomeomorphOfIsInducing hσ
@@ -77,7 +53,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 section Triv
 
-/-- A trivialization with model `F`, re-modelled along `L`. -/
 def remodelTriv (L : F ≃L[ℝ] F') (hσ : IsInducing (remodelEquiv F F' V))
     (e : Trivialization F (π F V)) : Trivialization F' (π F' V) :=
   (e.compHomeomorph (remodelHomeomorph hσ)).transFiberHomeomorph L.toHomeomorph
@@ -134,7 +109,6 @@ end Linear
 
 variable [∀ b, TopologicalSpace (V b)]
 
-/-- The re-modelled fibre bundle. -/
 @[reducible] def remodelFiberBundle [FiberBundle F V] (L : F ≃L[ℝ] F')
     (hσ : IsInducing (remodelEquiv F F' V)) : FiberBundle F' V where
   totalSpaceMk_isInducing' b := by
@@ -196,7 +170,6 @@ theorem remodelContMDiffVectorBundle {n : ℕ∞ω} [FiberBundle F V] [VectorBun
   · intro b hb
     exact remodelTriv_coordChangeL L hσ e e' hb
 
-/-- **The tautological map from the re-modelled total space to the old one is `C^n`.** -/
 theorem contMDiff_remodelEquiv {n : ℕ∞ω} [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle n F V IB]
     (L : F ≃L[ℝ] F') (hσ : IsInducing (remodelEquiv F F' V)) :
     letI := remodelFiberBundle L hσ

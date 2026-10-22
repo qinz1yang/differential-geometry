@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
-/-!
-# LC09: KL 6.18 with its suppressed tail restored
-
-Blueprint 207A, LC09 (`cor:collapse-kl618-tail`, A:20245). Fix `Λ > 0` and `0 < σ < 1`. There is
-`w₀ > 0` such that for every fixed `0 < w < min {w₀, c₃}` and every standing closed sequence
-(`R_p ≥ α r_p(1/α)` for every `p ∈ M^α`, `α → ∞`) there is a tail of indices on which, for
-every point `p` and every scale `ρ` with `r_p(w)/2 ≤ ρ ≤ 2 r_p(w')`,
-`w' = w / (2 (1 + 2Λ⁻¹)³)` (LC02's bounds), `(M^α, ρ⁻² g, p)` has LC08's low-dimensional metric
-model. The tail may depend on `w`; `w₀` depends only on `σ`.
-
-The standing sequence is a sequence of closed manifolds whose metrics realize `g i`, with
-`α : ℕ → ℝ` tending to infinity and the KL standing curvature-scale bound `hstand` (the
-curvature scale `R_p = curvatureRadius (g i) p ∈ [0, ∞]` may be infinite, which the convention
-`sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius` handles without dividing by `∞`).
-
-Proof as in the blueprint: on the tail `α ≥ max (2 L₀) w'⁻¹`, LC01's antitonicity gives
-`ρ ≤ 2 r_p(w') ≤ 2 r_p(1/α)`, so `L₀ ρ ≤ α r_p(1/α) ≤ R_p`; the curvature-scale convention gives
-`sec ≥ -(L₀ ρ)⁻²` on `B(p, L₀ ρ)`, LC01 gives the attained level `w` at `r_p(w) ≤ 2ρ`, and LC08
-applies.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +9,7 @@ open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,8 +18,6 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LC09**, KL 6.18 with the tail restored: LC08's metric model at every scale satisfying LC02's
-bounds, at every point, on a tail of a standing closed sequence. -/
 theorem exists_kl618_metric_model_tail (hdim : Module.finrank ℝ E = 3) {σ Λ : ℝ} (hσ : 0 < σ)
     (hσ1 : σ < 1) (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →

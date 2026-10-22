@@ -1331,7 +1331,6 @@ end DifferentialGeometry
 
 noncomputable section
 
-
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev

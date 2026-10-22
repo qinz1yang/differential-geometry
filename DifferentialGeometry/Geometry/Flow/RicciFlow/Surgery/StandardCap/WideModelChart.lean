@@ -6,7 +6,7 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
@@ -94,4 +94,4 @@ theorem normalizedDatum_wideModelPullback
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos (d.positiveSideInsertionMetric hA hAB)) =
       insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric := by
   exact normalizedDatum_modelWindowPullback d hA hAB (le_refl (transitionEnd + δ⁻¹))
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

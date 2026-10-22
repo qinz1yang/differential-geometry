@@ -2,26 +2,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate6JN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornerDescentJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesVertJN74
 
-/-!
-# Draft 74, `local_faces` at `D_R`: the vertical points
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G23 consumer (suffix `_JN74`). On the produced stage geometry
-`P = S.closedStagesAt_OCL B hT hεr A zero` and ANY rows `Rw : StageCutRows74 P.A P.cut` with face
-facts `F`: the vertical case of `local_faces` (`localFaces_vertical_JN74`) with its three chain
-inputs produced at `D_R`: `edge_region` (`cut_edgeSet_inter_M₃_eq_vertical_JN74`, G9),
-`edgeSet ⊆ M₂` (`cover_at_OCL`) and the fibre constancy of `T` (`cornerT_fibreConst_at_JN74`, G19).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,7 +30,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **`local_faces` at a vertical point, on the actual rows at `D_R`.** -/
 theorem localFaces_vertical_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A

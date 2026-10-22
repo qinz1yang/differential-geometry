@@ -74,7 +74,6 @@ theorem exists_oriented_diffeomorph_ballPair_into_chart
   obtain ⟨F, hF, hFc, hFd⟩ := exists_oriented_diffeomorph_ballPair c d c' d' hcd hdisj
   exact ⟨F, c', d', hF, hFc, hFd, hdisj, hc', hd'⟩
 
-
 theorem exists_orientedBallChart_containing_pair
     {M : ConnectedClosedOrientedManifold.{u} 3}
     (c d : OrientedBallChart M.toClosedOrientedManifold)

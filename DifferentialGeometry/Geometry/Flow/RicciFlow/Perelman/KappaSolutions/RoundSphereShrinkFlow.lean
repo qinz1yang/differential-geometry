@@ -18,7 +18,7 @@ import Mathlib.Analysis.InnerProductSpace.ExteriorPower
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Tensor0SBundle
@@ -371,4 +371,4 @@ theorem roundSphereShrinkFlow_kLim_iff_noncollapsed {kappa : ℝ} (hkappa : 0 < 
         notFlat := roundSphereShrinkFlow_notFlat
         traceHarnack := roundSphereShrinkFlow_traceHarnack }
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualSupportRows
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 
-/-!
-# Boundary port (lane B-PORT-A): FC18 (slim), FC14, FC17 rows
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualSupportRows.lean` by `build-logs/scratch/B-PORT-A/gen_shared.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +9,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -41,7 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **FC18 (i)** on the actual slim family. -/
 theorem fc18_slim_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.slim.centres) :
     tsupport (L.slim.cutoff_BCNT j) ⊆ closedBall j (910000 * Δ * ρ j) ∧
@@ -69,8 +58,6 @@ private theorem edgeHeightProfile_eq_one_of_normalized_le_BAUGP
   refine DifferentialGeometry.Analysis.descendingIntervalProfile_one (by norm_num) ?_
   exact (div_le_iff₀ hd).2 hv
 
-/-- The actual edge cutoff at `j` equals its coordinate factor `f(η_j/Δ)` wherever the actual
-normalized height `F/ρ` is at most `8Δ`. -/
 theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le_BAUGP
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hΔ : 0 < Δ) {j : X}
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j))
@@ -113,10 +100,6 @@ theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le_BAUGP
     _ = DifferentialGeometry.Analysis.edgeCoordinateProfile (coord x / Δ) := by
       rw [hcoord] <;> rfl
 
-/-- **FC14** on the actual edge family: for the ONE shared smoothing `F` (`(1+ε)`-Lipschitz,
-`ε ≤ 1`) and the actual scale, the weak-edge alternative holds on `D = B(p, Rρ(p))`; in case (i)
-every actual edge cutoff whose chart domain contains a point of `D` equals its coordinate factor
-there. -/
 theorem fc14_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hε : 0 ≤ ε) (hε1 : ε ≤ 1) {p q : X} {R : ℝ} (hR : 0 < R) (hΔR : 120 * R ≤ Δ)
     (hsmall : Δ * Λ ≤ 1 / 100) (hRsmall : R * Λ ≤ 1 / 4) (hq : q ∈ ball p (R * ρ p))
@@ -138,7 +121,7 @@ theorem fc14_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
     rwa [Real.coe_toNNReal _ hΛ]
   have hRsmall' : R * ((Real.toNNReal Λ : NNReal) : ℝ) ≤ 1 / 4 := by
     rwa [Real.coe_toNNReal _ hΛ]
-  rcases GC.MetricGeometry.weak_edge_quotient_alternative L.edgeB.lipschitz_smoothing
+  rcases DifferentialGeometry.MetricGeometry.weak_edge_quotient_alternative L.edgeB.lipschitz_smoothing
       L.lipschitz_scale hK L.edgeB.smoothing_nonneg hρ hR hΔR hsmall' hRsmall' hq hvq
       hnear with hlow | hhigh
   · left
@@ -147,11 +130,6 @@ theorem fc14_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
     exact L.edgeB.cutoff_eq_coordinateProfile_of_le_BAUGP hΔ hj hxj (by linarith only [hlow x hx, hΔ])
   · exact Or.inr hhigh
 
-/-- **FC17** on the actual edge family: at every strong-edge centre `j` the original composite
-`Q = (u, h)` of its two KL maps (normalized metric `d/ρ(j)`) is pointed, has `h ≥ 0`, distortion
-at most `τΔ` on `B(j, 200Δ)`, covers the strip `[-100Δ, 100Δ] × [0, 100Δ]` to error `τΔ`, and every
-point of the closed weak edge set `E'` (each point at its own scale) in `B(j, 120Δ)` has
-`h < Δ/10`; the parameter inequalities are those of LFR32. -/
 theorem fc17_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edgeB.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))
@@ -171,7 +149,7 @@ theorem fc17_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
     rwa [Real.coe_toNNReal _ hΛ]
   have hend' : ((Real.toNNReal Λ : NNReal) : ℝ) < s' / (100000000 * Δ ^ 2) := by
     rwa [Real.coe_toNNReal _ hΛ]
-  have hcb := @GC.MetricGeometry.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
+  have hcb := @DifferentialGeometry.MetricGeometry.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
     Δ τ b' s' (Real.toNNReal Λ) ρ L.lipschitz_scale hρ F G hΔ hτ hτsmall hscale' hend'
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs hlen.le
   dsimp only at hcb
@@ -187,6 +165,5 @@ theorem fc17_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
       simpa only [div_mul_eq_mul_div, one_mul] using
         mul_lt_mul_of_pos_right hτbound hΔpos
     exact lt_of_le_of_lt h hτΔ
-
 
 end DifferentialGeometry.Geometry.Collapse

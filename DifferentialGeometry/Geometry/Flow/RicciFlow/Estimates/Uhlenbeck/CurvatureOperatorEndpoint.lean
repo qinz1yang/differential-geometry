@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle CovariantDerivative Set
 open DifferentialGeometry.Geometry.Connection
@@ -264,4 +264,4 @@ theorem exists_uhlenbeck_isometry_with_smooth_parallel_curvatureOperator_kernel_
   exact traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_right_endpoint
     S hS hdim ι hJ hreg hab hsub hι hmetric (fun t ht x v => hode x v t ht) hR q hrank
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

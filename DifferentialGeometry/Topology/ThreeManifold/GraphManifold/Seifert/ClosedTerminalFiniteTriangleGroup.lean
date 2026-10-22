@@ -4,22 +4,13 @@ import Mathlib.Algebra.Group.Conj
 import Mathlib.Tactic
 import Mathlib.Data.Fin.VecNotation
 
-/-!
-# The finite spherical triangle quotient
-
-The canonical presentation has generators x and y with relators x^p, y^q and (y*x)^r.
-Explicit relator deductions certify finite word normal forms for the exceptional spherical
-triples. Generator substitutions transport the presentation through parameter permutations.
-This is a quotient-group backend and makes no claim about a central extension of this group.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def sphericalTriangleRelators (p q r : ℕ) : Set (FreeGroup (Fin 2)) :=
   {FreeGroup.of 0 ^ p, FreeGroup.of 1 ^ q, (FreeGroup.of 1 * FreeGroup.of 0) ^ r}
@@ -1992,4 +1983,4 @@ theorem finite_sphericalTriangleGroup (p q r : ℕ)
     exact Finite.of_equiv _ ((sphericalTriangleSwapFirst 2 p q).trans
       (sphericalTriangleSwapLast p 2 q)).toEquiv
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

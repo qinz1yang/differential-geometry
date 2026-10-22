@@ -1,18 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.ActualCloudContributorLocality
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-! Consumer of CFS28 on explicit data in `ℝ²`: blocks `span{e₀}` (`R = 1`, the full reference marker) and
-`span{e₁}` (`R = 1/100 < ρ/16`), the actual image `e₀` at scale `ρ = 1`, `b = 1`, `Σ = 1/640`, and the tilted model
-direction `e₀ + e₁`. CFS28's scale chain (AM) forces the deletion of the small block: the contributing centre has
-zero `e₁` coordinate and the pruned plane loses the NONZERO `e₁` component of the model direction. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- The coordinate functionals `⟪e_j, ·⟫` of `ℝ²` are 1-Lipschitz. -/
 theorem actualCloud_coordinate_lipschitz (j : Fin 2) :
     LipschitzWith 1 (fun z : EuclideanSpace ℝ (Fin 2) =>
       innerSL ℝ (EuclideanSpace.single j (1 : ℝ)) z) := by
@@ -22,7 +16,6 @@ theorem actualCloud_coordinate_lipschitz (j : Fin 2) :
       ≤ ‖EuclideanSpace.single j (1 : ℝ)‖ * ‖z - w‖ := abs_real_inner_le_norm _ _
     _ = ‖z - w‖ := by rw [PiLp.norm_single, norm_one, one_mul]
 
-/-- CFS28 consumer: deletion of the small block at the contributing centre and on its pruned plane. -/
 theorem actualCloud_contributor_locality_consumer :
     let e : Fin 2 → EuclideanSpace ℝ (Fin 2) := fun j => EuclideanSpace.single j 1
     let V : Fin 2 → Submodule ℝ (EuclideanSpace ℝ (Fin 2)) := fun j => ℝ ∙ e j
@@ -77,4 +70,4 @@ theorem actualCloud_contributor_locality_consumer :
   change coord 1 (actualCloudPrunedProjection V R 0 (e 0 + e 1)) = 0 at hmem
   rwa [hcoord] at hmem
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

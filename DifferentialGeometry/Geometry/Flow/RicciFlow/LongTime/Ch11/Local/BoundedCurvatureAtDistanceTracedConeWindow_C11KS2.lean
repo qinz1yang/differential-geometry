@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedConeWindow_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactnessWindow_C11KS2
 
-/-!
-# KSW2 G2 / F4：TC 外层（`TracedCone:182 / 380 / 493 / of_radius`）的 Age_β 形（`_C11KS2`）
-
-`BoundedCurvatureAtDistanceTracedConeWindow_P6WA` 的副本（R-C11-12 D-4 修改 (iii)）：
-* 四个定理的第一层假设 `hQa : Q i (time i − a i) → ∞` 换 **Age_β**
-  `hQa : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ Q i * (time i - a i)`（名字不变；TC:380 / 493 /
-  `of_radius` 只透传）；
-* **TC:182 二次放大处恢复发散年龄**：锥点尺度 `Q₂ m = qk m · Q (f (k m))`、`qk → ∞`（原证明已给），
-  `hQc₂ : Q₂ m (time − a) = qk m · Q (time − a) ≥ qk m · β → ∞`（原来由 `Q ≤ Q₂` 与旧 `hQa` 得）；
-  `hQc₂` 交给的锥点层流极限核（`Cone3` 窗口版 `…_final_slab_window_window_P6WA`）仍要求无限归一化
-  深度，**原样复用**。
-Age_β 下 `ha : ∀ i, a i < time i` 不再需要（原只用于 `hQc₂` 的单调比较），四个定理去掉该前提。
-三个私有引理逐字复制（改名）。其余证明体、结论逐字。consumer：`of_radius` 窗口版由 Age 版推回。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,9 +10,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -85,7 +70,6 @@ private theorem isCompact_closedBall_of_lt_dist_puncture_age_C11KS2 {W : Type*} 
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
 
-/-- 尺度单调：`a ≤ b` ⇒ `B_{b·g}(p, r) ⊆ B_{a·g}(p, r)`（`edistOf_scale`）。 -/
 private theorem riemannianBallOf_scaleMetric_subset_of_le_age_C11KS2 {N : Type*}
     [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -100,9 +84,6 @@ private theorem riemannianBallOf_scaleMetric_subset_of_le_age_C11KS2 {N : Type*}
   gcongr
 
 open RetainedCoreHistory in
-/-- **Age_β 副本（`_age_C11KS2`）** of `_window_P6WA`：`_P6L` 的时间窗版；原
-`exists_local_backward_limit_at_final_slab_end_of_trace_chains`（TC:182）。
-改动见文件头（`U` 后 `a`、`ha`，`hqQ` 后 `hQa`，guard `a i ≤ t`）。结论逐字。 -/
 theorem
     RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_trace_chains_age_C11KS2
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -338,9 +319,6 @@ theorem
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
 open RetainedCoreHistory in
-/-- **Age_β 副本（`_age_C11KS2`）** of `_window_P6WA`：`_P6L` 的时间窗版；原
-`exists_local_backward_limit_at_final_slab_end_of_eventual_traces`（TC:380）。
-窗口量同 TC:182。结论逐字。 -/
 theorem
     RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces_age_C11KS2
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -535,9 +513,6 @@ private theorem sectional_nonnegative_of_curvature_operator_age_C11KS2 {N : Type
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using h
 
 open RetainedCoreHistory in
-/-- **Age_β 副本（`_age_C11KS2`）** of `_window_P6WA`：`_P6L`（接口 #14 核心形）；原
-`final_slab_punctured_cone_end_exclusion_of_trace_chains`（TC:493）。
-窗口量同 TC:182。结论逐字。 -/
 theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_age_C11KS2
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -768,10 +743,6 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
 
 namespace RetainedCoreHistory
 
-/-- **Age_β 副本（`_age_C11KS2`）** of `_window_P6WA`（TP:97 `Rad` 形，供 TP:55）：TC:493 窗口版加 `Rad`、
-`hU : ∀ i, ∀ y ∈ B_{Q i·L i}(x i, Rad), y.val ∈ U i`（`hqQ` 后）、极限半径
-`hradial : ∀ z : Pl.M, d(base, z) < rho`（TL:47_P6L 的输出形）与 `hRad : rho + 2 ≤ Rad`；
-xW unit-ball 前提由桥 `eventually_unit_ball_subset_of_radius_P6L` 供给。 -/
 theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_age_C11KS2
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -878,14 +849,4 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_age_C1
 
 end RetainedCoreHistory
 
-open RetainedCoreHistory in
-/-- consumer（新版推出旧版，`TC:900` 窗口版 `of_radius`）：`Tendsto ⇒ Age_β`（`β = 1`）。 -/
-example : type_of%
-    @final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_window_P6WA.{u} := by
-  intro H time A hinit hs Ctime q hq U a _ hderiv hfinal x hQ hqQ hQa Rad hU Phi hPhi hpinch
-    hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical rho hradial hRad W hWc
-  exact final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_age_C11KS2 H time A
-    hinit hs Ctime q hq U a hderiv hfinal x hQ hqQ (age_of_tendsto_C11KS2 hQa) Rad hU hPhi
-    hpinch hpinchFinal σ hκ hσ₀ hσQ htested hW hf Pl F M hcanonical hradial hRad W hWc
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

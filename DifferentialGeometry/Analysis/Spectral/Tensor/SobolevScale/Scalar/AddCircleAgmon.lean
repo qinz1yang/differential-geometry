@@ -161,7 +161,6 @@ theorem exists_norm_scalarH1ToContinuous_sq_le
     exact (Real.le_sqrt (abs_nonneg _) hnonneg).mpr (hpoint z)
   nlinarith [Real.sq_sqrt hnonneg, norm_nonneg (scalarH1ToContinuous g u)]
 
-
 theorem exists_norm_scalarH1PiToContinuous_sq_le {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u : PiLp 2 (fun _ : ι => TensorHs g 0 0 1),

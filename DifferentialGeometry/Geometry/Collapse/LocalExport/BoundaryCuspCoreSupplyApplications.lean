@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupply
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
 
-/-!
-# BCG06, G4: consumer of the zero-ball binding on the stored supply (lane BCG6-Kb)
-
-* `supply_original_boundaryGeometricOutput_BCG6K`: for EVERY stored supply
-  `S : BoundarySupplyCore` (inhabited on the double-cusp standing sequence,
-  `lc88_boundarySupply_doubleCusp_BAUGA`), the ORIGINAL augmented map `E = F_∂ = S.boundaryOriginalMap`
-  read through BCG7-COLLAR's block coordinates `J_b` (`chainBoundaryU_BCG6K`,
-  `chainBoundaryV_BCG6K`), with POSITIVE tolerances `ε∂ = 10⁻⁷`, `c₃ = 10⁻⁶`, has the BCG06
-  geometric output with the ACTUAL original selected zero balls of `S.family`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
 
@@ -45,9 +34,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **Consumer: BCG06's geometric output for the original map of every stored supply**, with the
-actual zero balls of the stored family (`E = F_∂`, `(u_b, v_b) = J_b ∘ E`, `ε∂ = 10⁻⁷`,
-`c₃ = 10⁻⁶`). -/
 theorem supply_original_boundaryGeometricOutput_BCG6K :
     BoundaryCollarPacket.BoundaryGeometricOutput_BCG6K S.packet.toBoundaryCollarPacket
       (chainBoundaryU_BCG6K S.boundaryOriginalMap) (chainBoundaryV_BCG6K S.boundaryOriginalMap)

@@ -8,9 +8,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private RecordedNeckSphere RecordedNeckSphere.map RecordedNeckSphere.range_map
   RecordedNeckSphere.mk NeckFrontierState NeckFrontierState.mk
@@ -107,7 +107,6 @@ private theorem CapCore.exists_extension_of_spatial_neck_frontier
   · obtain ⟨i, _⟩ := hr
     exact PEmpty.elim i
 
-
 private structure CapNeckRegion where
   region : Set M
   cap : CapCore region
@@ -176,4 +175,4 @@ theorem exists_spatial_neck_cap_frontier_non_neck_tolerance :
   exact not_forall_spatial_neck_unit_band_subset_sdiff g isCompact_univ hepsrec point neck
     (fun _ => mem_univ _) (fun n => (seq n).val.region) hmono hfresh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

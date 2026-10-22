@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.OpenConnection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDisk
 
-
 noncomputable section
 open Bundle Manifold Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
@@ -9,8 +8,8 @@ open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 section Germ
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -100,7 +99,6 @@ theorem mfderiv_subtypeVal (U : TopologicalSpace.Opens Q) (F : ℂ → U) (z : �
   · rw [mfderiv_zero_of_not_mdifferentiableAt hF,
       mfderiv_zero_of_not_mdifferentiableAt (fun h => hF (hi.mp h))]
     rfl
-
 
 theorem tension_subtypeVal (g : SmoothRiemannianMetric I Q)
     (U : TopologicalSpace.Opens Q) (F : ℂ → U) (z : ℂ) (hF : ContinuousAt F z) :
@@ -202,4 +200,4 @@ theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
         (G.isOpen_domain.mem_nhds G.mem_domain)).continuousAt
     exact hn.trans hzero
 end OpenTarget
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

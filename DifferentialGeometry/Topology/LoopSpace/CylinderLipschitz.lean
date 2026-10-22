@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 
-
-
 noncomputable section
 
 open scoped NNReal ENNReal
@@ -9,8 +7,6 @@ open scoped NNReal ENNReal
 namespace DifferentialGeometry.Topology
 
 variable {Q : Type*} [PseudoEMetricSpace Q]
-
-
 
 theorem cylinder_lipschitz_of_lift {F : ℝ × loopCircle → Q} {K : ℝ≥0}
     (hF : LipschitzWith K (fun p : ℝ × ℝ => F (p.1, (p.2 : loopCircle)))) :

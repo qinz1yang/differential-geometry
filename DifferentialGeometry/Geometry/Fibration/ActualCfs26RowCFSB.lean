@@ -1,34 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainWitness
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputs
 
-/-!
-# CFS26 on the actual closed-carrier packets
-
-Blueprint `master207B.tex`, CFS26 (`lem:fibration-actual-support-scale`, B:3582–3616). On the
-actual packets `P : LocalChartPackets …` (an ancestor of the final family `LocalChartPacketsC14Z`),
-with the retained markers `a ∈ I₊ = I₂ ∪ I_e ∪ I_s` of `𝓔⁰ = cgpGlobalMap` (centre `c_a`,
-`R_a = ρ(c_a)`, actual smooth-domain radius `D_a ∈ {200, 100Δ, 10⁶Δ}`, actual cutoff
-`cgpMarkerCutoff a`, whose zero extension off `U_a = B(c_a, D_aR_a)` it is), `D_* = 10⁶Δ`,
-`Δ ≥ 1` and the row's choice `ΛD_* ≤ 1/4`:
-
-* (AS) on the whole closed domain `B̄(c_a, D_aR_a) ⊇ U_a`, which contains the closed support of the
-  cutoff; (AS) at every preimage of an image point with a positive marker;
-* every point of an original core (the retained cloud) and of every enlarged stage cloud `S̃_st`
-  has a retained FULL constant marker;
-* ANY two preimages of a point of `S̃_st` have scale ratio in `[3/5, 5/3]`; FC26's radius control
-  and CFS07's (MC) hold for every pair of cloud preimages and every selection of preimages;
-* for `Q₁` the scale block gives the exact identity `|ρ p − ρ q| ≤ |𝓔⁰p − 𝓔⁰q|`.
-
-Main theorem: `cfs26_row_CFSB`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
 
-/-- The actual smooth-domain radii are at most `D_* = 10⁶Δ` (`Δ ≥ 1`). -/
 theorem cgpMarkerDomain_le_CFSB
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (a : CGPMarkerIndex L) : cgpMarkerDomain L a ≤ 1000000 * Δ := by
@@ -61,7 +39,6 @@ theorem cgpMarkerDomain_le_CFSB
   · change 100 * Δ ≤ 1000000 * Δ
     linarith
 
-/-- (AS) on the whole closed domain `B̄(c_a, D_aR_a)` of a retained marker. -/
 theorem cgpMarker_domain_scale_CFSB
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : CGPMarkerIndex L) :
@@ -73,7 +50,6 @@ theorem cgpMarker_domain_scale_CFSB
     exact (mul_le_mul_of_nonneg_left (cgpMarkerDomain_le_CFSB L hΔ a) hΛ).trans hsmall
   exact scale_bounds_on_closedBall L.lipschitz_scale (hρ _) hsmall' hq
 
-/-- The closed support of an actual retained cutoff lies in its closed domain. -/
 theorem tsupport_cgpMarkerCutoff_subset_CFSB
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (a : CGPMarkerIndex L) :
@@ -82,7 +58,6 @@ theorem tsupport_cgpMarkerCutoff_subset_CFSB
   refine (closure_mono fun p hp => cgpMarkerCutoff_ne_zero L hΔ a p hp).trans ?_
   exact closure_ball_subset_closedBall
 
-/-- Any two preimages of a point of an enlarged stage cloud have scale ratio in `[3/5, 5/3]`. -/
 theorem gafCloudEnlarged_two_preimages_CFSB
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -112,14 +87,6 @@ theorem gafCloudEnlarged_two_preimages_CFSB
   have hq'0 := hρ q'
   constructor <;> nlinarith [h.1, h.2]
 
-/-- **CFS26** (`lem:fibration-actual-support-scale`) on the actual packets. With `Δ ≥ 1`, `Λ ≥ 0`
-and the row's choice `ΛD_* ≤ 1/4` (`D_* = 10⁶Δ`), for every retained marker `a` (`R_a = ρ(c_a)`):
-(AS) on the whole closed domain `B̄(c_a, D_aR_a)`, which contains the closed support of the actual
-cutoff; (AS) at every preimage with a positive marker of `𝓔⁰`; every original core point and every
-point of every enlarged stage cloud carries a retained full constant marker; ANY two preimages of a
-point of `S̃_st` have scale ratio in `[3/5, 5/3]`; FC26's radius control on the retained cloud for
-every pair of preimages; CFS07's (MC) on every enlarged stage cloud for every selection of
-preimages; and the exact first-stage identity `|ρ p − ρ q| ≤ |𝓔⁰p − 𝓔⁰q|`. -/
 theorem cfs26_row_CFSB
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hσs : 0 ≤ σs)

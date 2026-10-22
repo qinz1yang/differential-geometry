@@ -4,26 +4,6 @@ import DifferentialGeometry.Topology.SigmaCompactOpen
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# Band products over a vertical chart without a given field, and inside the interior (F-e, E3)
-
-Row E3 of the F-e sheet: the band product of E5 (`exists_band_diffeomorph_of_vertical_chart`)
-took the field `Y` with `df(Y) > 0` as data. Here the field is produced, and the ambient may have
-boundary.
-
-* `exists_contMDiff_field_mvfderiv_pos`: a smooth function without critical points on a closed set
-  `K` has a smooth vector field `Y` with `df(Y) > 0` on `K` (convex local-to-global principle for
-  sections; no metric, so any model, e.g. the sup-norm `MorseModel`).
-* `exists_band_diffeomorph_of_vertical_chart_of_band`: if the whole band `f⁻¹[a, b]` lies in the
-  image of the vertical chart, `f` is regular there (vertical derivative), and the field above is
-  the field of E5.
-* `exists_band_diffeomorph_of_interior_vertical_chart`: the same for any ambient manifold `M`
-  (boundary or corners allowed; model on `E`, `E ≃L MorseModel (m + 1)`) when the vertical chart
-  takes values in the interior. E5 is applied on the intrinsic interior with its interior atlas
-  transported to `MorseModel (m + 1)` (pattern of `Topology/Collar/InteriorLevelChart.lean`), and
-  the structure is pulled back to the band of `M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,8 +20,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- A smooth function without critical points on a closed set `K` has a smooth vector field on
-which its derivative is positive along `K`. -/
 theorem exists_contMDiff_field_mvfderiv_pos [T2Space M] [SigmaCompactSpace M] {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K : Set M} (hK : IsClosed K)
     (hreg : ∀ x ∈ K, mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
@@ -54,7 +32,7 @@ theorem exists_contMDiff_field_mvfderiv_pos [T2Space M] [SigmaCompactSpace M] {f
       ∀ y ∈ U, sl y ∈ {w : TangentSpace I y | y ∈ K → 0 < mvfderiv I f y w} := by
     intro x₀
     by_cases hx₀ : x₀ ∈ K
-    · -- a direction with positive derivative at `x₀`, extended constantly in a trivialization
+    ·
       obtain ⟨w₀, hw₀⟩ : ∃ w₀ : TangentSpace I x₀, 0 < mvfderiv I f x₀ w₀ := by
         by_contra hneg
         push Not at hneg
@@ -124,10 +102,6 @@ variable {m : ℕ} {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ (Mo
   {G : Type} [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   {S : Type} [TopologicalSpace S] [ChartedSpace G S] [IsManifold J ∞ S]
 
-/-- **E5 without a field.** If the compact band `f⁻¹[a, b]` lies in the image of a `C^k` vertical
-chart over a compact `S` with positive vertical derivative, and the bottom level is crossed by
-every vertical, then the band (regular-sublevel structure, boundary `f⁻¹{a, b}`) is
-diffeomorphic to `S × [a, b]` carrying the second coordinate to `f`. -/
 theorem exists_band_diffeomorph_of_vertical_chart_of_band [Nonempty S] [CompactSpace S]
     [T2Space S] (hdim : Module.finrank ℝ F = m) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {a b : ℝ} (hab : a < b) (hK : IsCompact (f ⁻¹' Icc a b)) {k : ℕ} (hk : 1 ≤ k)
@@ -172,11 +146,6 @@ variable {m : ℕ} {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fi
   {G : Type} [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   {S : Type} [TopologicalSpace S] [ChartedSpace G S] [IsManifold J ∞ S]
 
-/-- **E3 (band product in a manifold with boundary).** A compact band `f⁻¹[a, b]` inside the
-image of an interior `C^k` vertical chart over a compact `S`, with positive vertical derivative
-and bottom level crossed by every vertical, carries a manifold-with-boundary structure (boundary
-`f⁻¹{a, b}`, smooth inclusion into `M`) for which it is diffeomorphic to `S × [a, b]`, carrying
-the second coordinate to `f`. -/
 theorem exists_band_diffeomorph_of_interior_vertical_chart [T2Space M] [SigmaCompactSpace M]
     [Nonempty S] [CompactSpace S] [T2Space S] (e : E ≃L[ℝ] MorseModel (m + 1))
     (hdim : Module.finrank ℝ F = m) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b : ℝ}
@@ -203,7 +172,6 @@ theorem exists_band_diffeomorph_of_interior_vertical_chart [T2Space M] [SigmaCom
   have hk0 : (k : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (Nat.one_le_iff_ne_zero.mp hk)
   set D : Set (S × ℝ) := univ ×ˢ Ioo a₀ b₀ with hDdef
   have hDo : IsOpen D := isOpen_univ.prod isOpen_Ioo
-  -- the intrinsic interior with its interior atlas, transported to `MorseModel (m + 1)`
   let U := intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
@@ -219,7 +187,6 @@ theorem exists_band_diffeomorph_of_interior_vertical_chart [T2Space M] [SigmaCom
     contMDiff_intrinsicInterior_val I ∞ (show (∞ : ℕ∞ω) ≠ 0 from by simp)
   have hval : ContMDiff IJ I ∞ (Subtype.val : U → M) := by
     simpa only [IJ, ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_left] using hval₀
-  -- the vertical chart, corestricted to the interior
   obtain ⟨x₀⟩ := (inferInstance : Nonempty S)
   obtain ⟨s₀, hs₀, -⟩ := hcross x₀
   let u₀ : U := ⟨j (x₀, s₀), hjint (x₀, s₀) ⟨mem_univ _, hs₀⟩⟩
@@ -249,7 +216,6 @@ theorem exists_band_diffeomorph_of_interior_vertical_chart [T2Space M] [SigmaCom
         |>.congr_of_eventuallyEq_abuse hev).mfderiv
     rw [hcomp]
     exact congrArg (mfderiv IJ I (Subtype.val : U → M) (j' p)) hvw
-  -- the restricted function
   let f' : U → ℝ := fun y => f y
   have hf' : ContMDiff IJ 𝓘(ℝ, ℝ) ∞ f' := hf.comp hval
   have hvert' : ∀ x : S, ∀ s ∈ Ioo a₀ b₀, 0 < deriv (fun s : ℝ => f' (j' (x, s))) s := by
@@ -285,7 +251,6 @@ theorem exists_band_diffeomorph_of_interior_vertical_chart [T2Space M] [SigmaCom
   obtain ⟨cs', hm', hinc', hbd', D', hD'⟩ :=
     exists_band_diffeomorph_of_vertical_chart_of_band (I := IJ) (M := U) hdim hf' hab hK' hk
       hj' hjinj' hjd' hvert' hcross' hband'
-  -- pull the structure back to the band of `M`
   let hlev : ↥(f ⁻¹' Icc a b) ≃ₜ ↥(f' ⁻¹' Icc a b) :=
     { toFun := fun y => ⟨⟨y.1, hint y.1 y.2⟩, y.2⟩
       invFun := fun z => ⟨z.1.1, z.2⟩

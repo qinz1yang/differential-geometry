@@ -35,13 +35,11 @@ private def mdlBasis (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E :=
   Module.finBasis ℝ E
 
-
 private def coCLM (i : Fin (Module.finrank ℝ E)) : E →L[ℝ] ℝ :=
   ((mdlBasis E).coord i).toContinuousLinearMap
 
 @[simp] private lemma coCLM_apply (i : Fin (Module.finrank ℝ E)) (v : E) :
     coCLM (E := E) i v = (mdlBasis E).coord i v := rfl
-
 
 private def munit (i j : Fin (Module.finrank ℝ E)) : E →L[ℝ] E →L[ℝ] ℝ :=
   (coCLM (E := E) i).smulRight (coCLM (E := E) j)
@@ -49,7 +47,6 @@ private def munit (i j : Fin (Module.finrank ℝ E)) : E →L[ℝ] E →L[ℝ] �
 @[simp] private lemma munit_apply (i j : Fin (Module.finrank ℝ E)) (v w : E) :
     munit (E := E) i j v w = (mdlBasis E).coord i v * (mdlBasis E).coord j w := by
   simp [munit, ContinuousLinearMap.smulRight_apply, smul_eq_mul]
-
 
 private lemma bilin_expand (φ : E →L[ℝ] E →L[ℝ] ℝ) (v w : E) :
     φ v w = ∑ i, ∑ j,
@@ -83,7 +80,6 @@ private lemma bilin_expand (φ : E →L[ℝ] E →L[ℝ] ℝ) (v w : E) :
           refine Finset.sum_congr rfl (fun j _ => ?_)
           rw [smul_eq_mul, smul_eq_mul, hcoord, hcoord]
           ring
-
 
 private lemma clm_eq_sum (φ : E →L[ℝ] E →L[ℝ] ℝ) :
     φ = ∑ i, ∑ j, φ (mdlBasis E i) (mdlBasis E j) • munit (E := E) i j := by

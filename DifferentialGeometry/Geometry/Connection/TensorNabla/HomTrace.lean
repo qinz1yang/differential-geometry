@@ -69,5 +69,4 @@ theorem mvfderiv_trace_of_isMetricCompatible
   rw [show ContinuousLinearMap.hilbertSchmidtInner (A x) 0 = 0 by simp [ContinuousLinearMap.hilbertSchmidtInner]] at h
   simpa using h
 
-
 end DifferentialGeometry.HomConnectionGen

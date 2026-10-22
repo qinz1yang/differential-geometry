@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Simplex.Attachment
 
 variable {I : Type u} [Fintype I] [Nonempty I]
 
-
 def boundaryι : TopCat.of (boundary I) ⟶ TopCat.of (coordinateSet ℝ I) :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
 
@@ -29,11 +28,9 @@ variable {X P : TopCat.{u}} {g : TopCat.of (boundary I) ⟶ X}
   {r : TopCat.of (coordinateSet ℝ I) ⟶ P} {b : X ⟶ P}
   (h : IsPushout boundaryι g r b)
 
-
 def puncturedNeighborhood : Set P := {p | p ≠ r coordinateBarycenter}
 
 include h
-
 
 theorem inl_eq_barycenter_iff (d : coordinateSet ℝ I) :
     r d = r coordinateBarycenter ↔ d = coordinateBarycenter := by
@@ -46,35 +43,29 @@ theorem inl_eq_barycenter_iff (d : coordinateSet ℝ I) :
   · rintro rfl
     rfl
 
-
 theorem inr_ne_barycenter (x : X) : b x ≠ r coordinateBarycenter := by
   intro hx
   obtain ⟨a, ha, _⟩ := (DifferentialGeometry.TopCat.Pushout.inl_eq_inr_iff h Subtype.val_injective
     coordinateBarycenter x).mp hx.symm
   exact boundary_ne_barycenter a.property ha
 
-
 theorem preimage_inl_puncturedNeighborhood :
     r ⁻¹' puncturedNeighborhood (r := r) = punctured I := by
   ext d
   exact not_congr (inl_eq_barycenter_iff h d)
 
-
 theorem preimage_inr_puncturedNeighborhood :
     b ⁻¹' puncturedNeighborhood (r := r) = Set.univ :=
   Set.eq_univ_of_forall (inr_ne_barycenter h)
-
 
 theorem isOpen_puncturedNeighborhood : IsOpen (puncturedNeighborhood (r := r)) := by
   rw [DifferentialGeometry.TopCat.Pushout.isOpen_iff_preimages h,
     preimage_inl_puncturedNeighborhood h, preimage_inr_puncturedNeighborhood h]
   exact ⟨isOpen_punctured, isOpen_univ⟩
 
-
 def cellToNeighborhood : C(punctured I, puncturedNeighborhood (r := r)) :=
   ⟨fun d ↦ ⟨r d.val, fun hd ↦ d.property ((inl_eq_barycenter_iff h d.val).mp hd)⟩,
     (r.hom.continuous.comp continuous_subtype_val).subtype_mk _⟩
-
 
 def oldToNeighborhood : C(X, puncturedNeighborhood (r := r)) :=
   ⟨fun x ↦ ⟨b x, inr_ne_barycenter h x⟩, b.hom.continuous.subtype_mk _⟩
@@ -95,18 +86,15 @@ theorem range_oldToNeighborhood :
   · rintro ⟨x, hx⟩
     exact ⟨x, Subtype.ext hx⟩
 
-
 def neighborhoodQuotient : C(punctured I ⊕ X, puncturedNeighborhood (r := r)) :=
   ⟨Sum.elim (cellToNeighborhood h) (oldToNeighborhood h),
     (cellToNeighborhood h).continuous.sumElim (oldToNeighborhood h).continuous⟩
-
 
 theorem cellToNeighborhood_boundary (a : boundary I) :
     cellToNeighborhood h (boundaryInclusion a) = oldToNeighborhood h (g a) := by
   apply Subtype.ext
   change r a.val = b (g a)
   exact ConcreteCategory.congr_hom h.w a
-
 
 theorem isQuotientMap_neighborhoodQuotient : IsQuotientMap (neighborhoodQuotient h) := by
   refine ⟨?_, ?_⟩
@@ -206,7 +194,6 @@ theorem neighborhoodRetraction_cell (d : punctured I) :
     neighborhoodRetraction h (cellToNeighborhood h d) = g (radialRetraction d) :=
   neighborhoodRetractionPoint_quotient h (Sum.inl d)
 
-
 @[simp]
 theorem neighborhoodRetraction_old (x : X) :
     neighborhoodRetraction h (oldToNeighborhood h x) = x :=
@@ -303,7 +290,6 @@ theorem neighborhoodDeformation_cell (t : unitInterval) (d : punctured I) :
     neighborhoodDeformation h (t, cellToNeighborhood h d) =
       cellToNeighborhood h (radialDeformation (t, d)) :=
   neighborhoodDeformationPoint_quotient h t (Sum.inl d)
-
 
 @[simp]
 theorem neighborhoodDeformation_old (t : unitInterval) (x : X) :

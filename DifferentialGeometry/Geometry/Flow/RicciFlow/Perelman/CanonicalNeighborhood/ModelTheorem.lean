@@ -2,20 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
 import DifferentialGeometry.Geometry.Metric.Completeness
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 universe u uE uH
 
 open scoped _root_.Manifold ContDiff
-
-
 
 section Datum
 
@@ -36,8 +35,6 @@ def trivialOrientationDatum (I : ModelWithCorners Real E H) :
   fun _ _ _ _ _ => True
 
 end Datum
-
-
 
 section Good
 
@@ -67,8 +64,6 @@ theorem isOrientedGoodPoint_trivialOrientationDatum_iff {eps kappa : Real}
 
 end Good
 
-
-
 section Hypotheses
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -91,8 +86,6 @@ structure ModelFlowHypotheses (kappa sigma : Real) (Phi : Real → Real)
   noncollapsed : SpatiallyKappaNoncollapsedBelowScale (I := I) S kappa sigma
 
 end Hypotheses
-
-
 
 section Statements
 
@@ -165,8 +158,6 @@ theorem nonempty_modelTheoremCounterexample_of_not_modelRadiusWorks
 
 end Statements
 
-
-
 section Admissibility
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -204,8 +195,6 @@ theorem eventually_selected_window_subset_carrier
     hi.time_ge htT (icc_subset_carrier_closedOpen (hT i) (hTsel i)) hs hR
 
 end Admissibility
-
-
 
 section Endpoint
 
@@ -314,4 +303,4 @@ end Endpoint
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

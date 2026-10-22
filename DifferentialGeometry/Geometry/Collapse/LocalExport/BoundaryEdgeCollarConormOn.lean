@@ -1,27 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConormApplications
 
-/-!
-# EDP03's collar co-norm on a regional edge family (S-BAUG-D, G16 part b)
-
-The regional version of `EdgeFamily.collar_conorm_phys_EDP3`
-(`Fibration/ActualEdgeBufferCollar.lean`)
-on an `EdgeFamilyOn` over a complete σ-compact carrier (the revised edge family `edgeB` of the
-boundary supply lives on `W°`): the compactness of the carrier is replaced by its completeness (the
-proof is the closed one, through `EdgeChart.collar_conorm_anchor_EDP6` of the chart at the centre).
-
-* `EdgeFamilyOn.collar_conorm_BAUGD`: at a point `x` of the chart ball `B(j, 100Δρ(j))` with
-  `|η_j(x)| ≤ 10Δ` and `Δ/10 ≤ t(x) ≤ 10Δ` (`t = F/ρ`): `ρ(x)/ρ(j) ∈ [99/100, 101/100]`, and every
-  unit `ξ ∈ ℝ²` has a vector `W` with `g(W, W) = ρ(j)²` and `⟪D(η_j, t)(x) W, ξ⟫ > 9/10`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,10 +25,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-/-- **The collar co-norm of a regional edge chart at the anchor scale** (regional
-`EdgeFamily.collar_conorm_EDP6`, same proof): anchor `j`, metric `ρ(j)⁻² g`, ratio
-`ρ(x)/ρ(j) ∈ [99/100, 101/100]`, and at every `y ∈ B(x, 100ρ(x)/ρ(j))` the co-norm of `DJ(y)`
-exceeds `9/10`. -/
 theorem EdgeFamilyOn.collar_conorm_anchor_BAUGD
     (Fe : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) {j : X} (hj : j ∈ Fe.centres) :
@@ -83,9 +65,6 @@ theorem EdgeFamilyOn.collar_conorm_anchor_BAUGD
   obtain ⟨W, hW, -, h9⟩ := c.collar_conorm_anchor_EDP6 hγc hγc1 hβc1 hx' hη hF1 hF2 hy ξ hξ
   exact ⟨W, hW, h9⟩
 
-/-- **EDP03's collar co-norm in physical units on a regional edge family**: at a point `x` of the
-chart ball with `|η_j(x)| ≤ 10Δ` and `Δ/10 ≤ t(x) ≤ 10Δ`, `ρ(x)/ρ(j) ∈ [99/100, 101/100]` and every
-unit `ξ ∈ ℝ²` has `W` with `g(W, W) = ρ(j)²` and `⟪D(η_j, F/ρ)(x) W, ξ⟫ > 9/10`. -/
 theorem EdgeFamilyOn.collar_conorm_BAUGD
     (Fe : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) {j : X} (hj : j ∈ Fe.centres)

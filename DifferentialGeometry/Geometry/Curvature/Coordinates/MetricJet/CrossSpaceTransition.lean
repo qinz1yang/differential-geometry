@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
 
-/-!
-# Coefficient curvature under a change of model space
-
-`coefficientRm04_transition` compares the coefficient curvature of two metric coefficient
-fields related by a local diffeomorphism `E → E`. Here the two coefficient fields live on
-different finite-dimensional spaces `V` and `E`; the proof is the same intertwining argument,
-all of whose connection-form ingredients are already stated across spaces.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +14,6 @@ variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ E] in
-/-- The pulled-back coefficient field is as regular as the target field and the derivative. -/
 theorem contDiffOn_bilinearComp_fderiv_cross {U W : Set V} {c : E → E →L[ℝ] E →L[ℝ] ℝ}
     {Φ : V → E} {T : Set E} (hU : IsOpen U) {n : ℕ∞ω} (hc : ContDiffOn ℝ n c T)
     (hΦ : ContDiffOn ℝ (n + 1) Φ U) (hΦUT : MapsTo Φ U T) (hWU : W ⊆ U) :
@@ -68,7 +58,6 @@ theorem isCoercive_of_pullback_cross {U : Set V} {W : Set E} {b : V → V →L[�
         (mul_nonneg (inv_nonneg.mpr hM.le) (norm_nonneg u)) (mul_nonneg hC.le (norm_nonneg _))
     _ ≤ c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y u) := hCu _
 
-/-- The second derivative of a metric pullback map between different model spaces. -/
 theorem fderiv_fderiv_eq_raisedKoszulOp_of_pullback_cross
     {U : Set V} {W : Set E} (hU : IsOpen U) (hW : IsOpen W)
     {b : V → V →L[ℝ] V →L[ℝ] ℝ} {c : E → E →L[ℝ] E →L[ℝ] ℝ} {Φ : V → E}
@@ -129,7 +118,6 @@ theorem bundleMapCovDeriv_raisedKoszulOp_of_pullback_cross
     hpull hy X u]
   abel
 
-/-- **Coefficient curvature across model spaces.** -/
 theorem coefficientRm04_transition_cross {U : Set V} {W : Set E} (hU : IsOpen U)
     (hW : IsOpen W) {b : V → V →L[ℝ] V →L[ℝ] ℝ} {c : E → E →L[ℝ] E →L[ℝ] ℝ} {Φ : V → E}
     (hc : ContDiffOn ℝ 2 c W) (hcsymm : ∀ z ∈ W, ∀ u v : E, c z u v = c z v u)
@@ -185,7 +173,6 @@ theorem coefficientRm04_transition_cross {U : Set V} {W : Set E} (hU : IsOpen U)
   rw [h3]
   exact h2.symm
 
-/-- **Coefficient sectional curvature across model spaces.** -/
 theorem coefficientSectional_transition_cross {U : Set V} {W : Set E} (hU : IsOpen U)
     (hW : IsOpen W) {b : V → V →L[ℝ] V →L[ℝ] ℝ} {c : E → E →L[ℝ] E →L[ℝ] ℝ} {Φ : V → E}
     (hc : ContDiffOn ℝ 2 c W) (hcsymm : ∀ z ∈ W, ∀ u v : E, c z u v = c z v u)

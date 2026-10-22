@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 
-/-!
-# The boundary-defining function of a regular sublevel is regular on the boundary
-
-For a regular sublevel `{Ψ = 0, 0 ≤ B}` (`regularSublevelChartedSpace`: `dΨ` onto on the sublevel,
-`d(Ψ, B)` onto on `{Ψ = 0, B = 0}`), the restriction of `B` to the sublevel has nonzero
-differential at every boundary point (`regularSublevel_mfderiv_ne_zero`): the image of the
-differential of the inclusion has dimension `d + 1` and would lie in `ker d(Ψ, B)`, of dimension `d`.
-
-Lane LFR28-ROW3 (review 44, R1 item (4)): the regularity input of the polar re-modelling
-`exists_diskDiffeomorph_polar_of_boundaryDefining` for the fibre of an edge disk packet.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter
@@ -27,9 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {d : ℕ}
 
-/-- **The boundary-defining function of a regular sublevel is regular on its boundary.** On
-`{Ψ = 0, 0 ≤ B}` with its regular-sublevel structure, the restriction of `B` has nonzero
-differential at every boundary point `B = 0`. -/
 theorem regularSublevel_mfderiv_ne_zero (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ) {B : M → ℝ} (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
     (hreg : ∀ x, Ψ x = 0 → 0 ≤ B x → Surjective (mfderiv I 𝓘(ℝ, G) Ψ x))

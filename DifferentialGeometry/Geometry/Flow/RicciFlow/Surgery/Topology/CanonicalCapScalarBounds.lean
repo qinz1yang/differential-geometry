@@ -9,7 +9,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_uniform_scalar_derivative_bounds_at_canonical_cap_points_of_vanishing_age
@@ -116,7 +116,7 @@ theorem exists_uniform_scalar_derivative_bounds_at_canonical_cap_points_of_vanis
   rw [hpoint] at hgradient htime
   exact ⟨hgradient, htime⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -129,7 +129,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -181,7 +181,7 @@ private theorem backwardSurvivorIncoming_ambient_localPullMetric
   rw [hmetric, ← localPullMetric_scaleMetric]
   exact localPullMetric_comp _ f Ψ hf hΨ hΦ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -193,7 +193,7 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem exists_eventually_scalar_derivative_bounds_on_original_cap_window
@@ -263,7 +263,7 @@ private theorem exists_eventually_scalar_derivative_bounds_on_original_cap_windo
     heq.eq_of_nhdsWithin (mem_Iic.mpr le_rfl)] at htime
   exact ⟨hgradient,htime⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -275,9 +275,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_eventually_scalar_derivative_bounds_on_captured_cap_ball
     {D R₀ R₁ R₂ C d r : ℝ}
@@ -389,7 +388,7 @@ private theorem exists_eventually_scalar_derivative_bounds_on_captured_cap_ball
     linarith only [hh]
   exact ⟨⟨y, hy, rfl⟩, (Psi i y).val.property, hpositive, hi y hy⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -402,9 +401,8 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 theorem exists_uniform_scalar_derivative_bounds_on_balls_near_canonical_caps_of_vanishing_age
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
@@ -520,7 +518,7 @@ theorem exists_uniform_scalar_derivative_bounds_on_balls_near_canonical_caps_of_
   rw [← hwy]
   exact (Ξ i w).val.property
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -533,7 +531,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_scalar_derivative_contact_exclusion_near_canonical_caps_of_vanishing_age
@@ -629,7 +627,7 @@ theorem exists_scalar_derivative_contact_exclusion_near_canonical_caps_of_vanish
   · have hlt := mul_lt_mul_of_pos_right hc (sq_pos_of_pos hpositive)
     exact (not_lt_of_ge ht) (hbounds.2.trans_lt hlt)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -641,7 +639,7 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem exists_uniform_scalar_derivative_bounds_on_original_cap_window :
@@ -707,7 +705,7 @@ private theorem exists_uniform_scalar_derivative_bounds_on_original_cap_window :
     heq.eq_of_nhdsWithin (mem_Iic.mpr le_rfl)] at htime
   exact ⟨hgradient,htime⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -719,9 +717,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_uniform_scalar_derivative_bounds_on_captured_cap_ball :
     ∃ Cphys : ℝ, 0 < Cphys ∧ ∀ {D R₀ R₁ R₂ C d r : ℝ},
@@ -828,7 +825,7 @@ private theorem exists_uniform_scalar_derivative_bounds_on_captured_cap_ball :
     linarith only [hh]
   exact ⟨⟨y, hy, rfl⟩, (Psi i y).val.property, hpositive, hi y hy⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -841,9 +838,8 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 theorem exists_scalar_derivative_constant_on_balls_near_canonical_caps_of_vanishing_age :
     ∃ Cphys : ℝ, 0 < Cphys ∧ ∀ (N : ℕ), 4 ≤ N → ∀ (D r eps : ℝ),
@@ -957,7 +953,7 @@ theorem exists_scalar_derivative_constant_on_balls_near_canonical_caps_of_vanish
   rw [← hwy]
   exact (Ξ i w).val.property
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -970,7 +966,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_uniform_scalar_derivative_contact_exclusion_near_canonical_caps :
@@ -1066,7 +1062,7 @@ theorem exists_uniform_scalar_derivative_contact_exclusion_near_canonical_caps :
   · have hlt := mul_lt_mul_of_pos_right hc (sq_pos_of_pos hpositive)
     exact (not_lt_of_ge ht) (hbounds.2.trans_lt hlt)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end

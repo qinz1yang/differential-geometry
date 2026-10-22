@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivative
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.MetricComparison
 
-/-!
-# IMS04 / O3（O-W-CURV, suffix `_CV`）：`metric_error` k = 0, 1 ⇒ connection difference `≲ acc`
-
-一般 `M` 上两度量 `h`（参考）、`ĝ`（被估计），`err := ĝ − h` 写成 `metric_error` 里**逐字**的 0S 2-tensor
-`((continuousMultilinearCurryFin1 …).symm.toContinuousLinearMap.comp (ĝ.inner p − h.inner p))
-.uncurryLeft`。若在点 `x` 处
-`tensor0SFiberNorm h x (2+k) (iteratedMetricCovariantDerivative h 2 err k x) < acc`（k = 0, 1）
-且 `acc ≤ 1/2`，则
-
-`|difference (metricCov ĝ) (metricCov h) x u w|_h ≤ 3/2 (1+2acc)³ acc · |u|_h |w|_h`
-
-——正是 `sqrt_curvature_perturbation_BD` / `sqrt_curvature_pulled_le_BD` 的 `hconnection` 形状。
-
-证明：
-* k = 0 ⇒ `MetricUniformEquivalentOn {x} h ĝ (1+2acc)`（`abs_apply_le_of_tensor0SFiberNorm_lt_BD`）；
-* 桥 `metricCovariantDerivative_eq_covStep_CV`：光滑 0S 场上 `metricCovariantDerivative`（chart 公式，
-  `metric_error` 用的那个）= `covStep`（`totalNabla0S`，Cheeger–Gromov 收敛 API 用的那个）——两边在光滑 slot 场上
-  都是同一个 Leibniz 展开（`metricCovariantDerivative_apply_of_contMDiffAt` / `covStep_eval_smooth_slots`）；
-* `err = metricTensorField ĝ − metricTensorField h`，`∇^h (metricTensorField h) = 0`
-  （`iterCov_metric_zero`）⇒
-  k = 1 的范数 = `metricCovDerivNorm 1 ĝ h x`；
-* `connectionDifference_gJet_le`（Koszul 差公式的范数版）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
@@ -34,15 +10,13 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.CheegerGromovCompactness
 open Bundle
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **桥**：光滑 0S 张量场上，chart 公式的 `metricCovariantDerivative` 等于 `covStep`
-（`totalNabla0S`）。 -/
 theorem metricCovariantDerivative_eq_covStep_CV [T2Space M] (h : SmoothRiemannianMetric I M)
     (s : ℕ)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
@@ -72,7 +46,6 @@ theorem metricCovariantDerivative_eq_covStep_CV [T2Space M] (h : SmoothRiemannia
     covStep_eval_smooth_slots h s A X V x]
 
 omit [CompleteSpace E] in
-/-- `metric_error` 形状的误差 tensor = `metricTensorField ĝ − metricTensorField h`。 -/
 theorem metricErrorTensor_eq_CV (h ĝ : SmoothRiemannianMetric I M) :
     (fun p : M => ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm
       |>.toContinuousLinearMap.comp (ĝ.inner p - h.inner p)).uncurryLeft) =
@@ -85,8 +58,6 @@ theorem metricErrorTensor_eq_CV (h ĝ : SmoothRiemannianMetric I M) :
     metricTensorField_apply]
   rfl
 
-/-- **k = 1 的桥**：误差 tensor 的 `metricCovariantDerivative` = `metricCovDeriv ĝ h 1`
-（`∇^h h = 0`，`iterCov_metric_zero`）。 -/
 theorem metricCovariantDerivative_metricError_eq_CV [T2Space M]
     (h ĝ : SmoothRiemannianMetric I M) (x : M) :
     metricCovariantDerivative h 2 (fun p : M =>
@@ -97,8 +68,6 @@ theorem metricCovariantDerivative_metricError_eq_CV [T2Space M]
   rw [hz, sub_zero]
   rfl
 
-/-- **O3 主定理**：`metric_error` 的 k = 0, 1 两条（点 `x` 处，`acc ≤ 1/2`）⇒
-`|difference (metricCov ĝ) (metricCov h) x u w|_h ≤ 3/2 (1+2acc)³ acc · |u|_h |w|_h`。 -/
 theorem connection_difference_le_of_metric_error_CV [T2Space M]
     (h ĝ : SmoothRiemannianMetric I M) (x : M) {acc : ℝ} (hacc : acc ≤ 1 / 2)
     (h0 : tensor0SFiberNorm h x (2 + 0) (iteratedMetricCovariantDerivative h 2 (fun p : M =>
@@ -141,4 +110,4 @@ theorem connection_difference_le_of_metric_error_CV [T2Space M]
   refine (connectionDifference_gJet_le hEq hJ (Set.mem_singleton x) w u).trans_eq ?_
   ring
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

@@ -850,7 +850,6 @@ lemma compPartialDiffeomorph_source
     (Φ : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) :
     (compPartialDiffeomorph φ Φ).source = φ.source := rfl
 
-
 theorem preservesOrientation_compPartialDiffeomorph
     {M : Type*} {N : Type*} [TopologicalSpace M]
     [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
@@ -895,7 +894,6 @@ theorem preservesOrientation_compPartialDiffeomorph
   rw [hc x hx]
   erw [hΦ (φ x)]
   rfl
-
 
 end DifferentialGeometry.Topology
 
@@ -960,7 +958,6 @@ theorem orientedBallChartLiftIso_chart
     (u : csE3) :
     ULift.down (α := SphereUnitFilling.S3) ((orientedBallChartLiftIso A P h).toBallChart.chart u)
       = (SphereUnitFilling.sphereBallChart P).chart (A u) := rfl
-
 
 theorem nonempty_diffeomorph_connectedSum_sphere_right_unit
     (X : ConnectedClosedOrientedManifold.{u} 3) :

@@ -16,7 +16,6 @@ theorem chart_puncture_iff (y : e.source) :
   change y ≠ ⟨x, hx⟩ ↔ e.toHomeomorphSourceTarget y ≠ ⟨e x, e.map_source hx⟩
   exact not_congr e.toHomeomorphSourceTarget.injective.eq_iff.symm
 
-
 def chartSourceTargetHomologyIso (n : ℕ) :
     relativeHomology (TopCat.of e.source) ({(⟨x, hx⟩ : e.source)}ᶜ : Set e.source) R n ≅
       relativeHomology (TopCat.of e.target)
@@ -43,14 +42,12 @@ section Field
 variable (k : Type u) [Field k]
 include hx
 
-
 theorem relativeEulerChar_chart [T1Space X] [T1Space Y] :
     relativeEulerChar X ({x}ᶜ : Set X) k = relativeEulerChar Y ({e x}ᶜ : Set Y) k := by
   apply finsum_congr
   intro n
   exact congrArg (fun d : ℕ => ((ComplexShape.down ℕ).χ n : ℤ) * (d : ℤ))
     (chartLocalHomologyIso e x hx (ModuleCat.of k k) n).toLinearEquiv.finrank_eq
-
 
 theorem finiteHomologyType_chart_iff [T1Space X] [T1Space Y] :
     DifferentialGeometry.HomologicalComplex.finiteHomologyType

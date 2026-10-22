@@ -5,10 +5,10 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SpatialNeck.exists_at_graph_band_point_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -32,7 +32,6 @@ theorem SpatialNeck.exists_at_graph_band_point_of_tolerance
   refine ⟨out, hcenter, ?_⟩
   exact hmap
 
-
 theorem SpatialNeck.exists_at_central_band_point_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M]
@@ -48,5 +47,4 @@ theorem SpatialNeck.exists_at_central_band_point_of_tolerance
   rw [← hEq]
   exact ⟨out, u, hcenter⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

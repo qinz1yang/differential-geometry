@@ -2,13 +2,11 @@ import DifferentialGeometry.Topology.Manifold.Submersion
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
-/-! Honest compact-disc local product restrictions of the original smooth submersion. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Topology
 open scoped ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u v
 
 structure LocalCompactProductRestriction {M : Type u} {N : Type v}
@@ -155,4 +153,4 @@ theorem exists_localCompactProductRestriction_of_isSubmersionAt
   exact ⟨F, instNorm, instSpace, inferInstance,
     exists_localCompactProductRestriction_of_localProjection p z e hz he⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

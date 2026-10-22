@@ -2,33 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideBallApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideApplications
 
-/-!
-# Chapter-14 assembly, item L1, group G3b′: the cycle normal form from the neck data of T1′
-
-Lane ASM-L1b3. `BallHandleCycle.cycleNormalForm_of_neckData`: the conclusion clauses of T1′
-(`BallHandleCycle.exists_necks_of_rimProduct`) at a fixed scale `ε` and necks `N` give a
-`CycleNormalForm` of the cycle with union `range C.union.map`:
-* handles: T2′ per handle (`BallHandleCycle.exists_handleReparams_of_product`);
-* balls: T3′ in compressed-neck form (`PieceEmbedding.exists_ballReparam_eq_neckCompress`) for
-  ball `j` with the necks `(j, false)` and `(j - 1, true)` (`ballRim`);
-* the necks of the normal form are the necks compressed by the profile of their ball
-  (`neckCompress`); the compression is the identity on the handle side `τ ≥ 0`, keeps the ball
-  side, the union (`neckRounding ≤ 0` on `τ ≤ 0`) and the fillets (a fillet point is in no ball,
-  so its neck coordinate has `τ > 0`);
-* assembly: T4 (`BallHandleCycle.cycleNormalForm_of_necks`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1b3D : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -42,8 +26,6 @@ local instance ballCharts_ASML1b3D : ChartedSpace (EuclideanHalfSpace 3) (Closed
 local instance ballSmooth_ASML1b3D : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-/-- The handle whose end `b` lies on the ball `j`: `j` itself at `b = false`, its predecessor
-`j - 1` (mod `len`) at `b = true` (inverse of `rimBall · · b`). -/
 def ballRim (len : ℕ) (j : Fin len) (b : Bool) : Fin len :=
   cond b ((finRotate len).symm j) j
 
@@ -59,7 +41,6 @@ theorem ballRim_rimBall (len : ℕ) (k : Fin len) (b : Bool) :
   · rfl
   · exact Equiv.symm_apply_apply _ k
 
-/-- The compression keeps the handle side `{τ ≥ 0}` of a neck. -/
 theorem compress_nonneg_iff {l a : ℝ} (hl : 0 < l) (ha : 0 ≤ a) {τ : ℝ} :
     0 ≤ compress l ha τ ↔ 0 ≤ τ := by
   constructor
@@ -76,17 +57,11 @@ theorem compress_nonneg_iff {l a : ℝ} (hl : 0 < l) (ha : 0 ≤ a) {τ : ℝ} :
     rw [compress_of_nonneg hl ha h]
     exact h
 
-/-- The ball side of the neck box lies in the rounded union. -/
 theorem neckRounding_nonpos_of_snd_nonpos {ε : ℝ} (hε : 0 < ε)
     {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hq : q.2 ≤ 0) : neckRounding ε q ≤ 0 := by
   unfold neckRounding
   exact standardRimRounding_nonpos_of _ (Or.inl (div_nonpos_of_nonpos_of_nonneg hq hε.le))
 
-/-- **G3b′ from the neck data of T1′.** The hypotheses are the conclusion clauses of T1′
-(`BallHandleCycle.exists_necks_of_rimProduct`) at a fixed scale `ε` and necks `N`. Handles: T2′.
-Balls: T3′ (compressed-neck form) for ball `j` with the necks `(j, false)` and `(j - 1, true)`.
-The necks of the normal form are the necks compressed by the profile of their ball; the handle
-side is unchanged. Assembly: T4. -/
 theorem BallHandleCycle.cycleNormalForm_of_neckData {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     (N : Fin C.len → Bool → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
@@ -123,9 +98,7 @@ theorem BallHandleCycle.cycleNormalForm_of_neckData {W : CompactCarrier.{u}}
       ballNeckDetAmb (C.ball (finRotate C.len k)) (C.ballModel _) x₁
         (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model (N k true) 0) < 0) :
     Nonempty (CycleNormalForm W.model W.Carrier C.len ε (range C.union.map)) := by
-  -- handles (T2′)
   obtain ⟨h, hh⟩ := C.exists_handleReparams_of_product hε hε' N hprodN
-  -- balls (T3′): ball `j` carries the necks `(ballRim j b, b)`
   have hB : ∀ j, ∃ l a : ℝ, ∃ (hl : 0 < l) (ha : 0 ≤ a), ∃ β : ClosedCell 3 → W.Carrier,
       ContMDiff (𝓡∂ 3) W.model ∞ β ∧ (∀ x, Bijective (mfderiv (𝓡∂ 3) W.model β x)) ∧
       Injective β ∧ range β = range (C.ball j).map ∧
@@ -143,7 +116,6 @@ theorem BallHandleCycle.cycleNormalForm_of_neckData {W : CompactCarrier.{u}}
         rwa [rimBall_ballRim] at this)
       hsb'
   choose l a hl ha β hβs hβd hβi hβr hβc using hB
-  -- the necks of the normal form: compressed by the profile of their ball
   let M : Fin C.len → Bool → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞ := fun k b =>
     neckCompress (N k b) (hl (rimBall C.len k b)) (ha (rimBall C.len k b))
@@ -155,23 +127,23 @@ theorem BallHandleCycle.cycleNormalForm_of_neckData {W : CompactCarrier.{u}}
     fun k b _ hq => (mem_neckCompress_source (hl (rimBall C.len k b))).mp hq
   refine C.cycleNormalForm_of_necks hε hε' M ?_ ?_ ?_ ?_ ?_ ?_ ?_ h ?_ β
     (fun j => ⟨hβs j, hβd j, hβi j, hβr j⟩) ?_
-  · -- sources
+  ·
     intro k b q hq
     exact (mem_neckCompress_source (hl (rimBall C.len k b))).mpr
       (hsrc k b (neckCompress_mem_closedNeckDomain (hl _) (ha (rimBall C.len k b)) hq))
-  · -- disjoint targets
+  ·
     intro k b k' b' hne
     exact (hdisj k b k' b' hne).mono
       (neckCompress_target_subset (N k b) (hl _) (ha (rimBall C.len k b)))
       (neckCompress_target_subset (N k' b') (hl _) (ha (rimBall C.len k' b')))
-  · -- ball side
+  ·
     intro k b q hq
     exact neckCompress_mem_range_iff (hball k b) (hl _) (ha (rimBall C.len k b)) hq
-  · -- handle side
+  ·
     intro k b q hq
     rw [hM, hhandle k b (hMs k b hq)]
     exact Iff.and (compress_nonneg_iff (hl _) (ha (rimBall C.len k b))) Iff.rfl
-  · -- union
+  ·
     intro k b q hq
     rw [hM, hunion k b (neckCompress_mem_neckDomain (hl _) (ha (rimBall C.len k b)) hq)]
     rcases le_total 0 q.2 with h0 | h0
@@ -179,11 +151,11 @@ theorem BallHandleCycle.cycleNormalForm_of_neckData {W : CompactCarrier.{u}}
     · exact iff_of_true (neckRounding_nonpos_of_snd_nonpos hε
         (compress_nonpos (hl _) (ha (rimBall C.len k b)) h0))
         (neckRounding_nonpos_of_snd_nonpos hε h0)
-  · -- pieces
+  ·
     intro k b
     exact (inter_subset_inter_left _
       (neckCompress_target_subset (N k b) (hl _) (ha (rimBall C.len k b)))).trans (hpieces k b)
-  · -- fillets: their neck points have `τ > 0` (a fillet point is in no ball), where `M = N`
+  ·
     intro k b p hp
     obtain ⟨q, ⟨hqD, hqR⟩, rfl⟩ := hfillet k b hp
     have hq0 : 0 ≤ q.2 := by
@@ -199,14 +171,14 @@ theorem BallHandleCycle.cycleNormalForm_of_neckData {W : CompactCarrier.{u}}
         (by rw [hpe]; exact Or.inl (mem_iUnion.mpr ⟨_, hin⟩))
     refine ⟨q, ⟨hqD, hqR⟩, ?_⟩
     rw [hM, compress_of_nonneg (hl _) (ha (rimBall C.len k b)) hq0]
-  · -- handles agree with the compressed necks on the end strips (the handle side is unchanged)
+  ·
     intro k
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hh k
     refine ⟨h1, h2, h3, h4, h5, fun b q hq => ?_⟩
     have hc : 0 ≤ (handleEnd b q).2 := (endCoord_mem_Icc (b := b) q.2.2.1 q.2.2.2).1
     rw [h6 b q hq, hM, compress_of_nonneg (hl _) (ha (rimBall C.len k b)) hc]
-  · -- caps
+  ·
     intro k b x hx
     rw [hβc _ b x hx, ballRim_rimBall]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveSteps
 
-/-!
-# General-dimension S-SHAVE: the linear upper support of the boundary distance from the shift
-
-Lane CMS3-SHAVE (group 2, steps of A2). For a complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`)
-with `sec ≥ 0` in ANY dimension and a set `C` with the orthogonal boundary shift `hshiftC` (the
-conclusion of A1 `exists_orthogonal_boundary_shift_of_transverseShift` at every interior point, or of
-CMS-B's `exists_orthogonal_boundary_shift_dim_two` in dimension two): at `x ∈ int C`, for a unit
-direction `u` reaching `∂C` at time `d(x, ∂C)` and any unit `e`,
-`d(exp_x (h e), ∂C) ≤ d(x, ∂C) - h g_x(u, e)` for all small `h > 0` (`infDist_frontier_step_of_shift`).
-
-The proofs are CMS-B's `ShaveSteps.lean` with the 2D shift replaced by `hshiftC x hx` (recipe of
-`build-logs/worker-CMS-B.md` §G4); the hinge (`dist_sq_le_hinge_finite`) is dimension-free. In general
-dimension `e = c u + n w` with `w = (e - c u)/n`, `c = g_x(u, e)`, `n = (1 - c²)^{1/2}`. Total convexity
-and closedness of `C` enter only through `hshiftC`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **The step, case `g_x(u, e) ≤ 0`** (any dimension, from the orthogonal shift). -/
 theorem infDist_frontier_step_of_inner_nonpos_of_shift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -68,7 +51,7 @@ theorem infDist_frontier_step_of_inner_nonpos_of_shift [NeZero (Module.finrank �
   have hnsq : n ^ 2 = 1 - c ^ 2 := Real.sq_sqrt hnn
   have hn1 : n ≤ 1 := by nlinarith [sq_nonneg c]
   rcases eq_or_lt_of_le hn0 with hnzero | hnpos
-  · -- `c = -1`
+  ·
     have hc1 : c = -1 := by
       have h := hnsq
       rw [← hnzero] at h
@@ -131,7 +114,6 @@ theorem infDist_frontier_step_of_inner_nonpos_of_shift [NeZero (Module.finrank �
     refine hfinal.trans ((add_le_add hshiftb hdle).trans (le_of_eq ?_))
     ring
 
-/-- **The step, case `g_x(u, e) > 0`** (any dimension; four hinges and one orthogonal shift). -/
 theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -225,7 +207,7 @@ theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finrank ℝ 
     have ht₀h : t₀ = h := by rw [← hxt₀, ← hzeq]; exact hxz
     rw [hzeq, hψt₀, ht₀h]
     nlinarith
-  · -- the velocity of the segment at `t₀`
+  ·
     have hPproj : (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).proj = τ₀ :=
       (g.expMap_smul_eq_proj_geodesicFlow hr1 x u t₀ (by rw [hD]; exact mem_univ _)).symm
     obtain ⟨V, hVdef⟩ : ∃ V : E, V = (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).snd :=
@@ -247,7 +229,6 @@ theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finrank ℝ 
       rw [← hPproj]
       subst hVdef
       exact h3.trans hu
-    -- the back leg to `x`
     have hback : g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M) = x := by
       have hv : (t₀ • ((-1 : ℝ) • V) : E) = (-t₀) • V := by rw [smul_smul, mul_neg_one]
       calc g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M)
@@ -259,7 +240,6 @@ theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finrank ℝ 
       rw [shaveInner_smul_left, shaveInner_smul_right, hVu]; norm_num
     have hminback : dist τ₀ (g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M)) = t₀ := by
       rw [hback, dist_comm]; exact hxt₀
-    -- the segment from `τ₀` to `z`
     obtain ⟨W, hW, -, hWend⟩ := g.exists_unit_segment_expMap hr hnorm τ₀ z
     have hτ₀z : dist τ₀ z = rr := by rw [hrrdef, dist_comm]
     have hWend' : g.expMap (⟨τ₀, rr • W⟩ : TangentBundle I M) = z := by
@@ -276,7 +256,6 @@ theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finrank ℝ 
       exact h5
     have hperp : g.inner τ₀ W V = 0 :=
       inner_eq_zero_of_isLocalMin_dist g hr hnorm hsec hVu hW hrrpos hminW hloc
-    -- hinge at `τ₀`: Pythagoras
     have hinge2 : dist x z ^ 2 ≤ t₀ ^ 2 + rr ^ 2 - 2 * t₀ * rr * g.inner τ₀ ((-1 : ℝ) • V) W := by
       have h4 := dist_sq_le_hinge_finite g hr hnorm hsec τ₀ ht₀pos hrrpos hnegV hW hminback hminW
       rwa [hback, hWend'] at h4
@@ -284,12 +263,10 @@ theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finrank ℝ 
       rw [shaveInner_smul_left, shaveInner_symm g τ₀ V W, hperp, mul_zero]
     rw [hVW, hxz] at hinge2
     have hpyth : h ^ 2 ≤ t₀ ^ 2 + rr ^ 2 := by linarith
-    -- hinge at `x`
     have hinge1 : dist τ₀ z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
       dist_sq_le_hinge_finite g hr hnorm hsec x ht₀pos hh0 hu he hxt₀ hxz
     rw [hτ₀z] at hinge1
     have ht₀ge : h * c ≤ t₀ := shave_hinge_foot_aux ht₀pos hinge1 hpyth
-    -- the orthogonal shift at `τ₀`
     have hfoot₀ : g.expMap (⟨τ₀, infDist τ₀ (frontier C) • V⟩ : TangentBundle I M) ∈ frontier C := by
       rw [hψt₀, hfwd (l - t₀), show t₀ + (l - t₀) = l by ring]
       exact hfoot
@@ -300,9 +277,6 @@ theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finrank ℝ 
     rw [hWend', hψt₀] at hsh
     linarith
 
-/-- **The exact linear upper support of `d(·, ∂C)`, any dimension** (B4.4 with the orthogonal boundary
-shift `hshiftC` as hypothesis): at an interior point, along any unit direction `e`, with slope
-`-g_x(u, e)` for a unit direction `u` to a nearest boundary point. -/
 theorem infDist_frontier_step_of_shift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

@@ -4,13 +4,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- One threshold for all late queries of a fixed history family and its records. -/
 private theorem eventually_matched_raw_scale_on_history_family
     (histories : ℕ → ObservedHistory.{u}) (q : CutoffParameters)
     (records : ∀ n, ∀ i : Fin (histories n).eventCount,
@@ -66,4 +65,4 @@ private theorem eventually_matched_raw_scale_on_history_family
     (q.neckRadius_pos t (hT₀.trans_le ht).le) herror
     (hrecentβ t hβt n i hi) hceiling
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

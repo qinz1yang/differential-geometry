@@ -8,7 +8,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
@@ -20,11 +20,11 @@ private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) =
 
 theorem shrinkingCylinderMetric_eq_flow (t : Set.Iio (1 : ℝ)) :
     shrinkingCylinderMetric t =
-      DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t.val := by
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t.val := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hs := (Classical.choose_spec (exists_unique_shrinkingCylinderMetric t)).1 x v w
-  have hf := DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric_inner t.property x v w
+  have hf := DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner t.property x v w
   apply hs.trans
   apply Eq.trans _ hf.symm
   unfold shrinkingCylinderInner
@@ -46,9 +46,9 @@ theorem pullback_shrinkingCylinderMetric_bufferedCylinderRotation
       (bufferedCylinderRotation δ e) =
         (shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
   rw [shrinkingCylinderMetric_eq_flow]
-  apply DifferentialGeometry.PDE.RicciFlow.pullback_shrinkingCylinderMetric_of_initial
+  apply DifferentialGeometry.RicciFlow.pullback_shrinkingCylinderMetric_of_initial
     (bufferedCylinder δ) (bufferedCylinder δ) (bufferedCylinderRotation δ e) _ t.property
-  simpa only [DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric_zero,
+  simpa only [DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero,
     referenceMetric] using
     pullback_referenceMetric_bufferedCylinderRotation δ e
 
@@ -72,9 +72,9 @@ theorem pullback_shrinkingCylinderMetric_bufferedCylinderOrientation
       (bufferedCylinderOrientation δ σ hσ) =
         (shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
   rw [shrinkingCylinderMetric_eq_flow]
-  apply DifferentialGeometry.PDE.RicciFlow.pullback_shrinkingCylinderMetric_of_initial
+  apply DifferentialGeometry.RicciFlow.pullback_shrinkingCylinderMetric_of_initial
     (bufferedCylinder δ) (bufferedCylinder δ) (bufferedCylinderOrientation δ σ hσ) _ t.property
-  simpa only [DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric_zero,
+  simpa only [DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero,
     referenceMetric] using
     pullback_referenceMetric_bufferedCylinderOrientation δ σ hσ
 
@@ -92,4 +92,4 @@ theorem image_bufferedCylinderOrientation_neckClosedTest
     bufferedCylinderOrientation δ σ hσ '' neckClosedTest δ = neckClosedTest δ :=
   image_bufferedCylinderOrientation_controlledCylinder δ σ hσ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

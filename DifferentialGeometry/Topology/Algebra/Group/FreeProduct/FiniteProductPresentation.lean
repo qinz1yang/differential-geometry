@@ -1,9 +1,10 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u v w
-namespace GC.Group
+namespace DifferentialGeometry.GroupTheory
 
 abbrev sumGroupFamily {ι : Type v} {κ : Type w}
     (A : ι → Type u) (B : κ → Type u) : ι ⊕ κ → Type u
@@ -80,4 +81,4 @@ theorem finiteIndecomposablePresentation_combine {G A B : Type u}
   | inl i => exact hf i
   | inr j => exact hj j
 
-end GC.Group
+end DifferentialGeometry.GroupTheory

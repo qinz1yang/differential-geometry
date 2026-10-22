@@ -2,22 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferV
 
 set_option autoImplicit false
 
-/-! CH12-O27 G1 (part A) — count-free copy of the S35/S40 first-exit, C⁰ and volume transfer for ONE
-model datum (`hD` = exactly the `BufferedPersistentCores` fields these proofs read). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {st : ℝ} {acc : ℝ → ℝ}
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
@@ -82,7 +79,6 @@ theorem ambient_ball_subset_image_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn
   intro z hz
   obtain ⟨x, hx, rfl⟩ := hcap hz
   exact ⟨x.val, hx, rfl⟩
-
 
 theorem bufferedMap_metric_abs_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
@@ -243,7 +239,6 @@ theorem bufferedMap_ball_subset_image_O27 (hst : 0 < st) (hD : ((∀ t (ht : st 
     rw [div_inv_eq_mul]
   rwa [hRL] at hcap
 
-
 theorem bufferedMap_image_volume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
@@ -299,7 +294,7 @@ theorem bufferedMap_image_volume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st �
     (Hm).complete.closedEBall_isCompact y R
   have hpos : 0 < 1 - acc t := by linarith only [hδ]
   have hs :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.riemannianVolumeMeasure_image_sandwich
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.riemannianVolumeMeasure_image_sandwich
       (k := (Hm).metric)
       (g := scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
       Φ hU (by rw [hΦsrc]) hK hsub
@@ -369,4 +364,4 @@ theorem bufferedMap_ballVolume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ 
     _ ≤ _ := hvol
     _ ≤ _ := mul_le_mul' le_rfl (MeasureTheory.measure_mono hclosed)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

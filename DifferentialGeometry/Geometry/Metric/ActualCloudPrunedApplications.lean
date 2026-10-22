@@ -2,20 +2,12 @@ import DifferentialGeometry.Geometry.Metric.ActualCloudSupportScale
 import DifferentialGeometry.Geometry.Metric.ActualCloudPrunedPlanes
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-! Consumers of CFS26 and CFS27 on explicit data.
-* CFS26: a one-chart packet on `ℝ` with the clipped cutoff `min 1 (200 - |p|)` and the 1-Lipschitz marker
-  `max 0 (min 1 (200 - |z|))`; every pair of cloud points obeys CFS07 and every selection obeys (MCb).
-* CFS27: in `ℝ²` with blocks `span{e₀}` (`R = 1`) and `span{e₁}` (`R = 1/4`), the pruned projection of the reference
-  chart `0` fixes the actual image `e₀` and deletes the NONZERO second coordinate of the tilted graph direction
-  `e₀ + e₁`; the retained first coordinate keeps the graph identity. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- The clipped marker is 1-Lipschitz. -/
 theorem actualCloud_clipped_marker_lipschitz :
     LipschitzWith 1 (fun z : ℝ => max 0 (min 1 (200 - |z|))) := by
   have h : LipschitzWith 1 (fun z : ℝ => 200 - |z|) := by
@@ -25,7 +17,6 @@ theorem actualCloud_clipped_marker_lipschitz :
     exact abs_abs_sub_abs_le_abs_sub x y
   exact (h.const_min 1).const_max 0
 
-/-- CFS26 consumer: the explicit one-chart packet satisfies CFS07 for all cloud pairs and (MCb) at `L = 128`. -/
 theorem actualCloud_support_scale_consumer :
     (∀ p ∈ ball (0 : ℝ) 199, ∀ q ∈ ball (0 : ℝ) 199,
       dist p q ≤ 128 * max ((1 / 640 : ℝ) * 1) ((1 / 640 : ℝ) * 1) →
@@ -78,8 +69,6 @@ theorem actualCloud_support_scale_consumer :
     (by norm_num)
   exact ⟨hres.1, fun select hsel => hres.2 select hsel⟩
 
-/-- CFS27 consumer: the reference chart `0` deletes the small block `span{e₁}`; the actual image `e₀` is fixed, the
-tilted direction `e₀ + e₁` loses its nonzero second coordinate, and the retained first coordinate is unchanged. -/
 theorem actualCloud_pruned_plane_consumer :
     let e : Fin 2 → EuclideanSpace ℝ (Fin 2) := fun j => EuclideanSpace.single j 1
     let V : Fin 2 → Submodule ℝ (EuclideanSpace ℝ (Fin 2)) := fun j => ℝ ∙ e j
@@ -143,4 +132,4 @@ theorem actualCloud_pruned_plane_consumer :
     rw [h]
     simp [e]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

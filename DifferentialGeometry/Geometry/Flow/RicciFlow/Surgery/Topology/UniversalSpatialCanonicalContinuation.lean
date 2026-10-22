@@ -6,15 +6,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- The spatial canonical constants precede both the initial metric and horizon.
-The finite packet is selected later and one actual record family is used in all branches. -/
 theorem exists_universal_spatialCanonicalContinuation :
   ∃ εbar : ℝ, 0 < εbar ∧
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -142,6 +140,6 @@ theorem exists_universal_spatialCanonicalContinuation :
     · obtain ⟨W, hW'⟩ := hYoung y t hat ht₀' htη hts hR hyoung hcw
       exact ⟨W.enlargeConstants hX1 hX2, hW'.enlarge_constants hX1 hX2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

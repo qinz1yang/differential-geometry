@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
@@ -374,4 +374,4 @@ theorem w_entropy_first_variation_eq_integrated_by_parts_of_has_first_variation_
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

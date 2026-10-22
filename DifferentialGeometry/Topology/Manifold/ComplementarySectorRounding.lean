@@ -145,7 +145,6 @@ theorem smoothAbsCorner_mem_complementary_quadrant_iff {ε : ℝ} (hε : 0 < ε)
     · right; linarith
     · left; linarith
 
-
 theorem smoothAbsCorner_apply_eq_self {ε : ℝ} (hε : 0 < ε) {p : ℝ × ℝ}
     (hp : ε ^ 2 ≤ p.1 ^ 2 + p.2 ^ 2) : smoothAbsCorner hε p = p := by
   have hn : ε ≤ ‖planeCoordinates.symm p‖ := by

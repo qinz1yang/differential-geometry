@@ -1,12 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFaceModels
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFaceModels
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 local instance carrierCharts_FaceLayerX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -19,7 +18,7 @@ def radialFaceSet (f : Fin 4) : Set carrier.Carrier := {p | height p = radialFac
 
 def radialFaceOwner (f : Fin 4) : Fin 2 := if f.val < 2 then 0 else 1
 
-def radialFaceKind (f : Fin 4) : Assembly.FaceKind 1 1 0 :=
+def radialFaceKind (f : Fin 4) : GraphManifold.FaceKind 1 1 0 :=
   if f = 0 then .external 0 else if f = 1 then .torusSeam 0 false else
     if f = 2 then .torusSeam 0 true else .partitioned
 
@@ -127,13 +126,13 @@ def radialFaces : FaceLayer carrier boundary radialVertices radialSeams radialPo
     fin_cases f
     · cases hk
     · have hb : b = false := by
-        change Assembly.FaceKind.torusSeam (0 : Fin 1) false = .torusSeam 0 b at hk
+        change GraphManifold.FaceKind.torusSeam (0 : Fin 1) false = .torusSeam 0 b at hk
         injection hk with hindex hbool
         exact hbool.symm
       subst b
       exact ⟨radialSharedCollar_zero.symm, rfl⟩
     · have hb : b = true := by
-        change Assembly.FaceKind.torusSeam (0 : Fin 1) true = .torusSeam 0 b at hk
+        change GraphManifold.FaceKind.torusSeam (0 : Fin 1) true = .torusSeam 0 b at hk
         injection hk with hindex hbool
         exact hbool.symm
       subst b
@@ -151,4 +150,4 @@ def radialFaces : FaceLayer carrier boundary radialVertices radialSeams radialPo
   face_sphereSeam f c := Fin.elim0 c
   sphereSeam_face c := Fin.elim0 c
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

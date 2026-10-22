@@ -3,35 +3,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0S
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-/-!
-# The even height `p₀²` on `ℝP³` and its regular sublevel `{p₀² ≤ 16/25}`
-
-Lane S-FIX-REG2 (suffix `_FXR`), G4 part 1 (D78-5 (1), `SelectedSmoothCore74.puncturedRP3`).
-`ℝP³ = projectiveThreeSpaceLift.{0}` is the quotient of `S³` (the tree's `sphereW`) by the
-antipodal map. The square of the height `p₀ = ⟪p, e₀⟫` is even, so it descends to `ℝP³`
-(`rp3Height2_FXR`); `rp3Defining_FXR = p₀² − 16/25` is smooth with regular zero level, and the
-sublevel `{p₀² ≤ 16/25}` is the complement of the open ball `{p₀² > 16/25}` around `[e₀]`.
-
-* `rp3Cover_FXR`: the covering map `S³ → ℝP³` (a local diffeomorphism, onto);
-* `rp3Height2_FXR_cover`: `p₀²` of the image is `sphereHeight²`;
-* `contMDiff_rp3Defining_FXR`, `rp3Defining_regular_FXR`: smooth, regular on the zero level.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance sphereFourDim_FXR : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
 
-/-- The covering map `S³ → ℝP³` (on the universe-lifted carriers). -/
 def rp3Cover_FXR (x : sphereW.Carrier) : projectiveThreeSpaceLift.{0}.Carrier :=
   ULift.up (SphericalSpaceFormGroup.antipodal.projection x.down)
 
@@ -51,7 +36,6 @@ theorem isLocalDiffeomorph_rp3Cover_FXR : IsLocalDiffeomorph (𝓡 3) (𝓡 3) �
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-/-- Points of the unit sphere with the same antipodal image differ by a sign. -/
 theorem antipodal_orbit_cases_FXR (x y : sphere (0 : E4) 1)
     (h : SphericalSpaceFormGroup.antipodal.projection x =
       SphericalSpaceFormGroup.antipodal.projection y) :
@@ -69,14 +53,12 @@ theorem antipodal_orbit_cases_FXR (x y : sphere (0 : E4) 1)
     rw [h2]
     rfl
 
-/-- The square of the height `⟪p, e₀⟫` on the antipodal quotient of the unit sphere. -/
 def rp3Height2Orbit_FXR : SphericalSpaceFormGroup.antipodal.Orbit → ℝ :=
   Quotient.lift (fun p : sphere (0 : E4) 1 => sphereHeight₀ p ^ 2) (fun a b hab => by
     rcases antipodal_orbit_cases_FXR a b (Quotient.sound hab) with h | h
     · simp only [sphereHeight₀, h]
     · simp only [sphereHeight₀, h, inner_neg_left, neg_sq])
 
-/-- **The even height** `p₀²` on `ℝP³`. -/
 def rp3Height2_FXR (y : projectiveThreeSpaceLift.{0}.Carrier) : ℝ :=
   rp3Height2Orbit_FXR y.down
 
@@ -92,7 +74,6 @@ theorem contMDiff_rp3Height2_FXR : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ rp3Heig
       rw [h]
       exact contMDiff_sphereHeight.pow 2)
 
-/-- **The defining function** `p₀² − 16/25` of the complement of the ball `{p₀² > 16/25}`. -/
 def rp3Defining_FXR (y : projectiveThreeSpaceLift.{0}.Carrier) : ℝ :=
   rp3Height2_FXR y - 16 / 25
 
@@ -121,7 +102,6 @@ theorem mfderiv_rp3Defining_cover_FXR (x : sphereW.Carrier) (hx : |sphereHeight 
   · exact absurd h3 (mul_ne_zero two_ne_zero h0)
   · exact h3
 
-/-- Regularity of the zero level of `p₀² − 16/25` on `ℝP³`. -/
 theorem rp3Defining_regular_FXR (y : projectiveThreeSpaceLift.{0}.Carrier)
     (hy : rp3Defining_FXR y = 0) : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) rp3Defining_FXR y ≠ 0 := by
   obtain ⟨x, rfl⟩ := rp3Cover_surjective_FXR y
@@ -135,17 +115,13 @@ theorem rp3Defining_regular_FXR (y : projectiveThreeSpaceLift.{0}.Carrier)
     intro h
     rw [h] at habs
     norm_num at habs
-  exact GC.Seifert.mfderiv_ne_zero_of_comp (J := 𝓡 3) (s := rp3Cover_FXR) (y := x)
+  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.mfderiv_ne_zero_of_comp (J := 𝓡 3) (s := rp3Cover_FXR) (y := x)
     (contMDiff_rp3Defining_FXR.mdifferentiableAt (by simp))
     (isLocalDiffeomorph_rp3Cover_FXR.contMDiff.mdifferentiableAt (by simp))
     (mfderiv_rp3Defining_cover_FXR x (by rw [habs]; norm_num) h0)
 
-/-! ## The punctured projective space as a regular sublevel -/
-
-/-- **`ℝP³` minus the open ball `{p₀² > 16/25}`**: the sublevel `{p₀² ≤ 16/25}`. -/
 def rp3Set_FXR : Set projectiveThreeSpaceLift.{0}.Carrier := {y | rp3Defining_FXR y ≤ 0}
 
-/-- The smooth boundary atlas of the regular sublevel `rp3Set_FXR`. -/
 def rp3Atlas_FXR : SmoothBoundaryAtlas (𝓡 3) 3 rp3Set_FXR :=
   SmoothBoundaryAtlas.regularSublevel (𝓡 3) (n := 2) (by simp) contMDiff_rp3Defining_FXR 0
     rp3Defining_regular_FXR
@@ -171,9 +147,6 @@ instance rp3Y_secondCountable_FXR :
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3))
     projectiveThreeSpaceLift.{0}.Carrier
 
-/-! ### Connectedness: the sublevel is the image of a closed stereographic annulus -/
-
-/-- The band `{|q₀| ≤ 4/5}` of `S³`: the preimage of `rp3Set_FXR`. -/
 def rp3Band_FXR : Set sphereW.Carrier := {x | |sphereHeight x| ≤ 4 / 5}
 
 theorem rp3Set_eq_image_FXR : rp3Set_FXR = rp3Cover_FXR '' rp3Band_FXR := by
@@ -195,7 +168,6 @@ theorem rp3Set_eq_image_FXR : rp3Set_FXR = rp3Cover_FXR '' rp3Band_FXR := by
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The closed annulus `2/3 ≤ ‖y‖ ≤ 6` of `ℝ³` (stereographic image of the band). -/
 def rp3Annulus_FXR : Set E3 := {y | 2 / 3 ≤ ‖y‖ ∧ ‖y‖ ≤ 6}
 
 theorem isConnected_rp3Annulus_FXR : IsConnected rp3Annulus_FXR := by
@@ -271,16 +243,12 @@ theorem isConnected_rp3Set_FXR : IsConnected rp3Set_FXR := by
 instance rp3Set_connected_FXR : ConnectedSpace rp3Set_FXR :=
   isConnected_iff_connectedSpace.mp isConnected_rp3Set_FXR
 
-/-! ### The solid parametrization -/
-
-/-- **The punctured `ℝP³` as a solid parametrization** of `rp3Set_FXR`. -/
 def rp3Solid_FXR : SolidParam74.{0, 0} rp3Set_FXR where
   Piece := rp3Set_FXR
   param := Subtype.val
   embedding := rp3Atlas_FXR.isSmoothEmbedding_subtype_val
   range_eq := Subtype.range_coe
 
-/-- The level `{p₀² = 16/25}` is the frontier of the punctured `ℝP³`. -/
 theorem rp3_frontier_FXR :
     {x : projectiveThreeSpaceLift.{0}.Carrier | rp3Defining_FXR x = 0} =
       frontier rp3Set_FXR := by
@@ -292,4 +260,4 @@ theorem rp3_frontier_FXR :
   · rintro ⟨p, hp, rfl⟩
     exact rp3Set_isBoundaryPoint_iff_FXR.mp hp
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -6,7 +6,7 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -93,5 +93,4 @@ theorem exists_metric_time_lipschitz_constant_of_local_evolution
     (fun y hy r hr => hric g heq hC hShi r ⟨hr.1, hr.2.trans_lt hψ.2⟩ y hy)
     s ⟨hs.1, le_max_left _ _⟩ t ⟨ht.1, le_max_right _ _⟩ x hx
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -11,11 +11,11 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck SpatialLocalNeck)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -447,6 +447,6 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
             hln w (lt_of_le_of_lt hw ((ENNReal.ofReal_lt_ofReal_iff h4pos).mpr h34))
     exact (hτp n ⟨m, Nat.lt_succ_of_le hmn⟩).2.2.2.2.2.2 (hc3of m n hQn.2) hsub3 hsc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end

@@ -4,12 +4,6 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.GroupTheory.OrderOfElement
 
-/-!
-The actual affine point group acts by integral matrices on its translation lattice basis.
-Its finite order and positive determinant force integral determinant one, and the same
-matrix gives an integer trace. No classification or integral representation is supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section

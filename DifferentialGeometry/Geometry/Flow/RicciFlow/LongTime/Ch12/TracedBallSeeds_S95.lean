@@ -1,32 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBallPath_S88
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedLocalSeeds_S88
 
-/-!
-# CH12-S95, group 1: slice / `traced_of_seeds` with the ball-located barrier
-
-`slice_seed_tracedRegion_ball_S95` and `traced_of_seeds_ball_S95` are `slice_seed_tracedRegion_barrier_S88`
-and `traced_of_seeds_barrier_S88` (TracedLocalSeeds_S88) with the event barrier asked only for sets `U`
-inside the `20 r`-ball (post-event metric) about the trace point `Y'.point i.succ` of the centre
-(`record_seed_tracedRegion_ball_S88`, TracedBallPath_S88), where `Y'` is the trace of the centre in the
-slice's tower history.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem slice_seed_tracedRegion_ball_S95
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation)
     {a : Icc (0 : ℝ) s.history.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hexp : Real.exp (9 * K * τ) < 2)
@@ -81,7 +71,7 @@ theorem slice_seed_tracedRegion_ball_S95
   exact (slice_isTracedRegion_iff_CX2 s (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (K / r ^ 2)).mpr htr
 
 theorem traced_of_seeds_ball_S95 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ (s : RegularSlice F.observation) (l : Icc (0 : ℝ) s.history.horizon)
@@ -140,4 +130,4 @@ theorem traced_of_seeds_ball_S95 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact slice_seed_tracedRegion_ball_S95 s hτ hr hK hexp hl hlt
     (mem_riemannianBallOf_self_O13 _ y hr) A hA' (fun i hf hl' ht U hU => hbar A hA' i hf hl' ht U hU)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

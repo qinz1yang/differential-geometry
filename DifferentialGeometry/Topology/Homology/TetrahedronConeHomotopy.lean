@@ -57,7 +57,6 @@ private theorem tetrahedronEdgeConeHomotopy_zero (x : X) (tau : integralSingular
   rw [integralPathSimplex_simplexPath] at h
   exact h.symm.trans (tetrahedronEdgeSimplex_apply tau i j p)
 
-
 private theorem tetrahedronEdgeConeHomotopy_one (x : X) (tau : integralSingularSimplex 3 X)
     (i : Fin 4) (j : Fin 3) (p : coordinateSet ℝ (Fin 2)) :
     tetrahedronEdgeConeHomotopy x tau i j (1,p) = x :=
@@ -100,7 +99,6 @@ private theorem tetrahedronEdgeSimplex_eq_of_map_eq
   rw [Homeomorph.symm_apply_apply] at hi hk
   exact hi.trans ((congrArg (fun q => integralSingularSimplexEquiv 3 X tau
     ((coordinateHomeomorph ℝ (Fin 4)).symm q)) h).trans hk.symm)
-
 
 private theorem tetrahedronEdgeConeHomotopy_overlap
     (x : X) (tau : integralSingularSimplex 3 X)

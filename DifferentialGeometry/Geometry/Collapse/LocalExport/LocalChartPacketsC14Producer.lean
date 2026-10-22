@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValue
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilySectionResidualProducer
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCapped
 
-/-!
-# Producer of the final chapter-13 family for chapter 14 (`LocalChartPacketsC14`)
-
-Lane C14-FAM (design `build-logs/resume/design-C14-FAM.md` (c), (h); external review 48, register
-R4, R6, R9; lead decisions T48-1, T48-2). ONE producer yields, on ONE tail, ONE family carrying
-LFR19's slim value tolerance, LC73's zero shell clauses, LPA05's enlarged zero-ball curvature and
-EGP05's edge sections, with the zero radial difference-Lipschitz constant below a REQUESTED cap.
-
-* `eventually_nonempty_localChartFamilyEADRSV_FAM`: C14-SGP2's EADRV on the EADR-with-sections
-  family `eventually_nonempty_localChartFamilyEADRS_FAM` (slim family rebuilt at the SAME centres,
-  `σs, vs` after `Δ` and `b`).
-* `eventually_nonempty_localChartPacketsC14`: the statement of
-  `eventually_nonempty_localChartPacketsRVZ` with (1) a requested cap: `∀ ζ cap, β₁ < ζ < 1 →
-  0 < cap → ∃ εr δ' Λ', … ∧ εr < cap ∧ …` (the cap enters LPA05 before the joint zero
-  witness, `lpa05_selected_zero_packets_capped_FAM`); (2) `∀ Lmax` bound AFTER `∃ V, ∃ δ` (so
-  that `Lmax ≥ 400V`, blueprint PBR01 PR24 "Include H_α > 400V", can be requested); (3)
-  `LocalChartPacketsC14 … vs ζ Λ'`. Blueprint order kept: `β₂ → Δ`, `w → b → β₁`, joint zero
-  output last.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +13,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -52,12 +32,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **EADRV with EGP05's sections** (C14-FAM, design (c) step 2): the statement of C14-SGP2's
-`eventually_nonempty_localChartFamilyEADRV` (`σs, vs` chosen after `Δ` and `b`) whose edge clause
-carries C14-KC's section next to the LC84 packet. Proof: C14-SGP2's proof on
-`eventually_nonempty_localChartFamilyEADRS_FAM` (the slim family rebuilt at the SAME centres by
-`exists_slimCentre_with_formula_threshold_vs`; the edge clause, which mentions no slim datum, is
-passed through unchanged). -/
 theorem eventually_nonempty_localChartFamilyEADRSV_FAM (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -158,7 +132,6 @@ theorem eventually_nonempty_localChartFamilyEADRSV_FAM (K : ℕ) (hK : 5 ≤ K) 
   obtain ⟨bd₀, hbd₀, h⟩ := h w hw hww hwc
   refine ⟨bd₀, hbd₀, fun b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs => ?_⟩
   obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbd
-  -- LPA01's `v_*` and `𝒜` for this `w` (as in `eventually_nonempty_localChartFamilyEADR`)
   have hv := lpa01_volume_constant_pos_SGP2 hΛ hw
   obtain ⟨βS, hβS, hslim⟩ := exists_slimCentre_with_formula_threshold_vs hΔ1 hσs hσs1 hvs K hK hv
     (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
@@ -174,7 +147,6 @@ theorem eventually_nonempty_localChartFamilyEADRSV_FAM (K : ℕ) (hK : 5 ≤ K) 
   obtain ⟨-, -, -, hdata⟩ := han
   have hbuf := L.sectional_buffer
   have hsub := L.slim.centres_subset
-  -- the slim centres again, now with LFR19's tolerance `vs` and the late quality `σs`
   have hscent : ∀ j ∈ L.slim.centres,
       ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
         (let P := S.packet
@@ -210,11 +182,6 @@ theorem eventually_nonempty_localChartFamilyEADRSV_FAM (K : ℕ) (hK : 5 ≤ K) 
       sectional_buffer := fun r hr hrL p y hy => hbuf r hr (hrL.trans (le_max_left _ _)) p y hy }
   exact ⟨ρ, hρpos, hρb, L', hAd, hRes, hDisk, hscv⟩
 
-/-- **Producer of the final chapter-13 family for chapter 14.** On ONE tail, ONE family
-`LocalChartPacketsC14 … vs ζ Λ'`: LFR19's separate slim value tolerance `vs`, LC73's zero shell
-clauses of quality `ζ` (ratios `λ ≥ Λ'`), LPA05's enlarged zero-ball curvature and EGP05's edge
-sections, with the zero radial difference-Lipschitz constant `εr` below the requested `cap`; `Lmax`
-is chosen after `V`. See the module docstring. -/
 theorem eventually_nonempty_localChartPacketsC14 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

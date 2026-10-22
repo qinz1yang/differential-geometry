@@ -2,35 +2,6 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Algebra.Order.Field
 import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
 
-/-!
-# S-HIT: hitting times of a continuous function along a flow with a positive rate
-
-Package CM-S (finite soul), lane CMS-H. Design `docs/geometrization/chapter13/design-finite-soul-20261004.md`
-§4.2 "S-HIT"; blueprint master207A LFR23 proof (A:26796–26806: "distance strictly increases along
-the field, with lower rate 3/4 … The hitting time is unique and continuous … the entire band is its
-product with an interval") and LFR46 proof (A:28948–28958: unique backward crossing of
-`{d_S = ℓ}` from every point with `d_S ≥ ℓ`). This is the continuous-`η` companion of LC46
-(`exists_field_band_product_of_contMDiffOn`, SublevelCore/FieldBand.lean), which needs `η` smooth.
-
-Data: a jointly continuous flow `Φ` on a topological space `X` (`Φ 0 = id`,
-`Φ (s + t) = Φ s ∘ Φ t`), a continuous `η : X → ℝ`, an OPEN set `U` containing the band
-`η⁻¹[a, b]`, and the integrated rate `η (Φ t x) ≥ η x + κ t` along every orbit segment `[0, t]` that
-stays in `U` (`κ > 0`). The Dini form is converted by `rate_of_eventually`.
-
-Truth check (deviation from the design's wording "rate on `η⁻¹[a, b]`"): a rate condition on the
-CLOSED band alone does not give backward hitting. If `η (Φ t x) = b + |t|` near a point `x` of the
-top level, every orbit segment starting in the band leaves it at once, so the closed-band condition
-holds vacuously there, yet the orbit of `x` never returns to level `a` backwards. An open `U ⊇ band`
-is exactly what the consumers have (the field is outward on a neighbourhood of the band).
-
-* `hittingTime Φ η x s`: the time `t` at which the orbit of `x` reaches level `s`, crossing only the
-  levels between `η x` and `s` (band-free definition).
-* `exists_hittingTime_band_product`: continuity of the hitting time on `η⁻¹[a, b] × [a, b]` and
-  `{η = c} × [a, b] ≃ₜ {a ≤ η ≤ b}` with LC46's formulas.
-* `exists_hittingTime_halfBand_product`: the half-infinite version
-  `{η = c} × [a, ∞) ≃ₜ {η ≥ a}` (rates `κ_b` on neighbourhoods of each compact band `[a, b]`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,20 +12,14 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 
 variable {X : Type*}
 
-/-- **The hitting time** of level `s` from `x` along `Φ`: a time `t` with `η (Φ t x) = s` such that
-the orbit between times `0` and `t` only crosses levels between `η x` and `s`; `0` if there is
-none. Under a positive rate on a neighbourhood of the band it is unique
-(`hittingTime_eq_of_forall_mem`). -/
 def hittingTime (Φ : ℝ → X → X) (η : X → ℝ) (x : X) (s : ℝ) : ℝ :=
   open Classical in
   if h : ∃ t : ℝ, η (Φ t x) = s ∧ ∀ u ∈ uIcc 0 t, η (Φ u x) ∈ uIcc (η x) s then h.choose else 0
 
-/-- `Φ (-t) ∘ Φ t = id`. -/
 theorem flow_neg_apply_flow {Φ : ℝ → X → X} (hΦ0 : ∀ x, Φ 0 x = x)
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) (t : ℝ) (x : X) : Φ (-t) (Φ t x) = x := by
   rw [← hΦadd, neg_add_cancel, hΦ0]
 
-/-- **The rate on any orbit interval** inside `U`. -/
 theorem add_mul_le_of_forall_mem_Icc {Φ : ℝ → X → X}
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ} {U : Set X} {κ : ℝ}
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x))
@@ -65,7 +30,6 @@ theorem add_mul_le_of_forall_mem_Icc {Φ : ℝ → X → X}
     exact hU (s + t₁) ⟨by linarith [hs.1], by linarith [hs.2]⟩)
   rwa [← hΦadd, sub_add_cancel] at h
 
-/-- Along an orbit interval inside `U`, `η` is monotone. -/
 theorem le_and_le_of_forall_mem_Icc {Φ : ℝ → X → X}
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ} {U : Set X} {κ : ℝ}
     (hκ : 0 < κ)
@@ -80,7 +44,6 @@ theorem le_and_le_of_forall_mem_Icc {Φ : ℝ → X → X}
   · nlinarith [sub_nonneg.mpr hu.1]
   · nlinarith [sub_nonneg.mpr hu.2]
 
-/-- **Uniqueness of crossing times** on an orbit interval inside `U`. -/
 theorem eq_of_forall_mem_uIcc {Φ : ℝ → X → X}
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ} {U : Set X} {κ : ℝ}
     (hκ : 0 < κ)
@@ -105,7 +68,6 @@ theorem eq_of_forall_mem_uIcc {Φ : ℝ → X → X}
       linarith [mul_pos hκ hc]
     linarith
 
-/-- An open set containing a compact interval contains a uniform thickening of it. -/
 theorem exists_pos_Icc_sub_add_subset {W : Set ℝ} (hW : IsOpen W) {m M : ℝ}
     (h : Icc m M ⊆ W) (hmM : m ≤ M) : ∃ δ > 0, Icc (m - δ) (M + δ) ⊆ W := by
   obtain ⟨ε₁, hε₁, h₁⟩ := Metric.isOpen_iff.mp hW m (h ⟨le_rfl, hmM⟩)
@@ -129,8 +91,6 @@ section Band
 
 variable {Φ : ℝ → X → X} {η : X → ℝ} {U : Set X} {a b κ : ℝ}
 
-/-- **Forward crossing.** From a point of the band, every higher level `s ≤ b` is reached in
-forward time, the orbit staying in the band meanwhile. -/
 theorem exists_forward_crossing (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -191,7 +151,6 @@ theorem exists_forward_crossing (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.
   obtain ⟨t, ht, hft⟩ := hIVT ⟨by rw [hΦ0]; exact hxs, hβs⟩
   exact ⟨t, ht.1, fun u hu => hβL u ⟨hu.1, hu.2.trans ht.2⟩, hft⟩
 
-/-- **Crossings in both directions**, in the form used by `hittingTime`. -/
 theorem exists_crossing (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -207,7 +166,7 @@ theorem exists_crossing (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     have hm := le_and_le_of_forall_mem_Icc hΦadd hκ hrate (fun v hv => hbandU (hband v hv)) hu
     rw [hΦ0] at hm
     exact ⟨hm.1, hm.2.trans_eq hts⟩
-  · -- the reversed flow `t ↦ Φ (-t)` with `-η` and the band `[-b, -a]`
+  ·
     have hΨ : Continuous (fun p : ℝ × X => Φ (-p.1) p.2) :=
       hΦ.comp ((continuous_fst.neg).prodMk continuous_snd)
     have hΨ0 : ∀ y, Φ (-0) y = y := fun y => by rw [neg_zero, hΦ0]
@@ -240,7 +199,6 @@ theorem exists_crossing (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     have hts' : η (Φ (-t) x) = s := by linarith [hts]
     exact ⟨hts' ▸ hm.1, hm.2⟩
 
-/-- **Specification of the hitting time** on the band. -/
 theorem hittingTime_spec (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -253,8 +211,6 @@ theorem hittingTime_spec (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
   split_ifs
   exact h.choose_spec
 
-/-- **Uniqueness of the hitting time**: any crossing time whose orbit segment stays in `U` is the
-hitting time. -/
 theorem hittingTime_eq_of_forall_mem (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -269,7 +225,6 @@ theorem hittingTime_eq_of_forall_mem (hΦ : Continuous (fun p : ℝ × X => Φ p
     exact hbandU (uIcc_subset_Icc hx hs (h2 u hu'))
   · exact htU u hu'
 
-/-- The hitting time from a point to its own level is `0`. -/
 theorem hittingTime_self (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -281,8 +236,6 @@ theorem hittingTime_self (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
       rw [hu, hΦ0]; exact hbandU hx)
     (by rw [hΦ0])
 
-/-- **Hitting back**: from the hitting point, the hitting time back to the starting level is the
-negative of the forward one. -/
 theorem hittingTime_flow_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -306,7 +259,6 @@ theorem hittingTime_flow_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p
     exact hbandU (uIcc_subset_Icc hx hs (h2 _ hu'))
   · rw [flow_neg_apply_flow hΦ0 hΦadd]
 
-/-- **Time bound**: `κ |τ| ≤ |s - η x|`. -/
 theorem mul_abs_hittingTime_le (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -329,7 +281,6 @@ theorem mul_abs_hittingTime_le (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2
     rw [abs_of_nonpos h, abs_sub_comm]
     exact (by linarith : κ * -τ ≤ η x - s).trans (le_abs_self _)
 
-/-- **Continuity of the hitting time** on `η⁻¹[a, b] × [a, b]`. -/
 theorem continuousOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -348,7 +299,6 @@ theorem continuousOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p
     hU.preimage (hΦ.comp (continuous_id.prodMk continuous_const))
   obtain ⟨δ, hδ, hδW⟩ := exists_pos_Icc_sub_add_subset hW
     (fun u hu => hbandU (uIcc_subset_Icc hx₀ hs₀ (h2 u (hIcc ▸ hu)))) hmM
-  -- the core estimate for small `ε`
   have hcore : ∀ ε, 0 < ε → ε < δ → ∀ᶠ p in 𝓝[S] ((x₀, s₀) : X × ℝ),
       hittingTime Φ η p.1 p.2 ∈ Ioo (t₀ - ε) (t₀ + ε) := by
     intro ε hε hεδ
@@ -359,13 +309,11 @@ theorem continuousOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p
     have ht₀M : t₀ ≤ M := le_max_right _ _
     have h0m : m ≤ 0 := min_le_left _ _
     have h0M : 0 ≤ M := le_max_left _ _
-    -- tube lemma
     have hC1 : ∀ᶠ x in 𝓝 x₀, ∀ u ∈ Hε, Φ u x ∈ U := by
       refine isCompact_Icc.eventually_forall_of_forall_eventually fun u hu => ?_
       have hc : Continuous (fun z : X × ℝ => Φ z.2 z.1) :=
         hΦ.comp (continuous_snd.prodMk continuous_fst)
       exact hc.continuousAt.preimage_mem_nhds (hU.mem_nhds (hHW hu))
-    -- strict separation at `x₀`
     have hlo : η (Φ (t₀ - ε) x₀) + κ * ε ≤ s₀ := by
       have hr := add_mul_le_of_forall_mem_Icc hΦadd hrate (x := x₀) (t₁ := t₀ - ε) (t₂ := t₀)
         (by linarith) (fun u hu => hHW ⟨by linarith [hu.1], by linarith [hu.2]⟩)
@@ -420,9 +368,6 @@ theorem continuousOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p
 
 end Band
 
-/-- **The product from a hitting time** (generic over the set of levels `P`): if the hitting time
-is continuous on `η⁻¹ P × P`, reaches every level of `P`, returns, and vanishes at the own level,
-then `{η = c} × P ≃ₜ {η ∈ P}` with LC46's formulas. -/
 theorem exists_homeomorph_of_hittingTime {Φ : ℝ → X → X}
     (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ}
@@ -484,10 +429,6 @@ theorem exists_homeomorph_of_hittingTime {Φ : ℝ → X → X}
   rw [x.2] at h
   rw [h, hΦ0]
 
-/-- **S-HIT, bounded band.** A continuous `η` increasing at rate `κ > 0` along the orbits of a
-continuous flow, on an open set containing the band `η⁻¹[a, b]`: the hitting time is continuous on
-`η⁻¹[a, b] × [a, b]`, reaches every level in time `≤ |s - η x| / κ` with the orbit crossing only the
-intermediate levels, and `{η = c} × [a, b] ≃ₜ {a ≤ η ≤ b}` by `(x, s) ↦ Φ_{τ(x, s)} x`. -/
 theorem exists_hittingTime_band_product {Φ : ℝ → X → X}
     (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ}
@@ -515,9 +456,6 @@ theorem exists_hittingTime_band_product {Φ : ℝ → X → X}
     (fun x hx s hs => hittingTime_flow_hittingTime hΦ hΦ0 hΦadd hη hU hκ hbandU hrate hx hs)
     (fun x hx => hittingTime_self hΦ hΦ0 hΦadd hη hU hκ hbandU hrate hx)
 
-/-- **S-HIT, half-infinite band** (the S6 / LFR46 exterior product). If for every `b` the rate
-holds with some `κ_b > 0` on an open set containing `η⁻¹[a, b]`, the hitting time is continuous on
-`η⁻¹[a, ∞) × [a, ∞)` and `{η = c} × [a, ∞) ≃ₜ {η ≥ a}`. -/
 theorem exists_hittingTime_halfBand_product {Φ : ℝ → X → X}
     (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ}
@@ -564,8 +502,6 @@ theorem exists_hittingTime_halfBand_product {Φ : ℝ → X → X}
     (fun x hx => hittingTime_self hΦ hΦ0 hΦadd hη (hUo (η x)) (hκ _) (hUband _) (hrateU _)
       (hmem hx le_rfl))
 
-/-- **Dini form of the rate** (the design's wording): a right lower Dini bound `κ` at every point
-of the open set `U` gives the integrated rate along orbit segments inside `U`. -/
 theorem rate_of_eventually {Φ : ℝ → X → X} (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ}
     (hη : Continuous η) {U : Set X} {κ : ℝ}
@@ -591,8 +527,6 @@ theorem rate_of_eventually {Φ : ℝ → X → X} (hΦ : Continuous (fun p : ℝ
   rw [← hΦadd, sub_add_cancel] at hs'
   linarith
 
-/-- **Consumer of S-HIT**: the translation flow on `ℝ` with `η = id` identifies the unit band with
-the product of the level `{0}` and `[0, 1]`, the second factor being the position. -/
 theorem exists_translation_band_product :
     ∃ e : ({x : ℝ // id x = 0} × Icc (0 : ℝ) 1) ≃ₜ {x : ℝ // id x ∈ Icc (0 : ℝ) 1},
       ∀ p, (e p : ℝ) = p.2 := by

@@ -13,7 +13,7 @@ open DifferentialGeometry.Analysis.Measure
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff Manifold ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -155,4 +155,4 @@ theorem integrable_sqrt_redLength_mul_redDensity_of_ancient
     (fun x => mul_nonneg (Real.sqrt_nonneg _) (Real.exp_nonneg _)))).2
   exact lintegral_sqrt_redLength_mul_redDensity_lt_top_of_ancient F hF p htau
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

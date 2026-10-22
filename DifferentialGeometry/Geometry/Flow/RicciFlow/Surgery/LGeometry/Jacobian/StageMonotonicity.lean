@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -93,4 +93,4 @@ theorem historyReducedJacobian_le_of_le_of_mem_Ioo
   exact historyReducedJacobianAlong_le hfloor hv₂ hv₂k Z₂ hZ₂ hv₁ hv₁₂ le_rfl
     (not_mem_range_of_mem_Ioo hv₁k) (not_mem_range_of_mem_Ioo hv₂k)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

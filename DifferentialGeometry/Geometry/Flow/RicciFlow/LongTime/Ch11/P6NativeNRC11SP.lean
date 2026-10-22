@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeWindowPersistenceLocalC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowStandardComparison
 
-/-!
-# NR 侧：record 层 cap window standard comparison 的局部 Dt 孪生（O-CH11-NATIVE-NR G3，后缀 `_C11SP`）
-
-`exists_standard_comparison_of_cap_window_trace_tube_C11SP` = `CapWindowStandardComparison` 的
-`exists_standard_comparison_of_cap_window_trace` 的孪生：原来的两个全局 Dt 前提
-`H.EventSlabsDerivative C qcan k`（所有 slab、所有点）与 `Gk.DerivativeBoundBefore C qcan t` 换成
-**开 tube 形局部 Dt（合同 X）**：tube `W`（开）覆盖从 `j.succ` 出发、起点在新生 cap 窗
-`range ((records j).static b).window` 内的 backward traces，Dt 只在 `W` 上要。证明 = 原证明把
-`WindowPersistence:1029` 换成 G2 孪生；量词序随 G2 加强为 `∃ P Creset Cbirth, ∀ C`。
-
-这是 NR（NATIVE-CC `P6LargeCapNonResurgeryC11SP` 的 `hNR`）要用的 record 层窗口控制：在
-`e₁` 新生的大 cap（`q = neck.scale`）上，`t − T(e₁⁺) ≤ θcap / q`、`θcap ≤ Θ < 1` 的自身尺度时间窗里，
-窗口 survivor 嵌入 + 贴近标准解。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +11,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -185,8 +170,6 @@ theorem exists_standard_comparison_of_cap_window_trace_tube_C11SP
     Sc.window Sc.window_smooth q qcan a₀ hq hqcan hbirth haq hmetric p records hHI hlow
     hdeltas W hW htube hderivW hfinalW htime ⟨x.val, hxD⟩ y A hanchor'
 
-/-- consumer（G3a）：tube 孪生 ⇒ 原 `exists_standard_comparison_of_cap_window_trace`（取 `W i := univ`；
-全局 `EventSlabsDerivative` / `DerivativeBoundBefore` 落成局部形）。陈述与原定理逐字相同。 -/
 theorem exists_standard_comparison_of_cap_window_trace_global_C11SP
     (Θ : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧
@@ -294,12 +277,6 @@ theorem exists_standard_comparison_of_cap_window_trace_global_C11SP
     (fun i _ hi x' _ τ hτ hR => hderiv i (Fin.castSucc_lt_succ.trans_le hi) x' τ hτ hR)
     (fun x' _ τ hτ hR => hcur x' τ hτ hR)
 
-
-/-- **G3b（PROVISIONAL[X, SEP]）NR 的两两核**：在 `e₁` 新生大 cap（`q₁ = neck.scale ≤ 4BQ`）上，trace
-`A : e₁⁺ → e₂⁻` 在自身尺度窗 `t − T(e₁⁺) ≤ θ/Q`（`4Bθ ≤ Θ`）内；合同 X（开 tube `W` + 局部 Dt）经 G3a
-（⇐ G2 孪生）给出 `e₂⁻` 处窗口 survivor 嵌入 + 贴近标准解；separation 合同 `hSEP`（窗口控制 ⇒ 穿过 `e₂`
-的点不落在 `e₂` 任何大 cap 的 buffer `transitionEnd < ‖z₂‖ ≤ transitionEnd + 10`）给 NR 的两两结论。
-`hSEP` 的前件逐字 = G3a 结论在 `k := e₂.castSucc`、`Gk := (event e₂).incoming`、`j := e₁` 处的实例。 -/
 theorem nonResurgery_pair_of_tube_C11SP
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧ ∀ C : ℝ≥0,
@@ -442,5 +419,4 @@ theorem nonResurgery_pair_of_tube_C11SP
     (H.toHistory.event_initial e₂) t ht.1 ht.2 e₁ hl y A b x hanchor hage' hxD hbirth haq
     hδloc W hW htube hderivW hfinalW
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

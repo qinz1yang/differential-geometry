@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chri
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -17,14 +18,13 @@ open scoped ContDiff Manifold Topology BigOperators
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffelBracketSecondDeriv_abs_le
@@ -163,7 +163,6 @@ private lemma bracketD_diffAt
   exact ((gramD2_diffAt (I := I) g α m i l j hy).add
     (gramD2_diffAt (I := I) g α m j l i hy)).sub
       (gramD2_diffAt (I := I) g α m l i j hy)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partial_chartChristoffelBracketDeriv

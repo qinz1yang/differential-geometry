@@ -3,19 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.ParabolicTerminalBallFlowWindow_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistoryTerminalVolumeWindow_P6WA
 
-/-!
-# L6-B 第 1 层窗口版：`BoundedCurvatureAtDistanceCone:108`（`Cone:60` in `_P6L`，`_P6WA`）
-
-P6WIN 接口约定：`U` 后加窗口起点 `(c : ℕ → ℝ)`（定理内部已占 `a` 作半径常数，故起点叫 `c`）与
-`hQc : Tendsto (fun n => Q n * (s n - c n)) atTop atTop`（坑 F5：`θ` 是内部取的固定常数，
-`c n ≤ s n - θ / (A * Q n)` 由 `hQc` eventually 给出）；`hderiv` / `hfinal` / `htested`（`hts`
-之后）guard `c n ≤ t →`，pinching 取 `Ico … ∩ Ici (c n)`。内部调 `PTBF:222` / `HTV:408` 的窗口版
-（窗口起点 `s n - θ / (A * Q n)`，经 `phiAlmostNonnegative_mono_P6N` / `hwn.trans` 降级）。
-结论逐字，证明体照抄 `_P6L`。consumer：`_P6L` 由窗口版推回（`exists_window_start_P6WA`）。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
@@ -24,9 +12,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -45,10 +33,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   infer_instance
 
 open ObservedHistory in
-/-- **`_window_P6WA`**：`_P6L`（合同 §3 行 9，接口）的时间窗版；原
-`RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests`（`Cone:108`）。
-改动：`U` 后加 `c`、`hQc`；`hderiv` / `hfinal` / `htested` guard `c n ≤ t`，pinching 取 `Ici (c n)`。
-结论逐字。 -/
 theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_window_P6WA
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -228,18 +212,4 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
     (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (fun t ht hts hct => htested n t ht hts (hwn.trans hct))
 
-/-- consumer：`_P6L`（`Cone:108`）由窗口版丢 guard 推出。 -/
-example : type_of%
-    @RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_P6L.{u} := by
-  intro Phi hPhi C H s G L hinit hs x q Q hq hqQ hQ U hderiv hfinal hpinch hpinchFinal rho hU
-    hbuffer κ σ₀ σ hκ hσ₀ hσQ htested
-  obtain ⟨c, -, hQc⟩ := exists_window_start_P6WA s Q (fun n => zero_lt_one.trans_le (hQ n))
-  exact
-    RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_window_P6WA
-    Phi hPhi H s G L hinit hs x q Q hq hqQ hQ U c hQc
-    (fun n j first hf z hz A t ht _ => hderiv n j first hf z hz A t ht)
-    (fun n y hy t ht _ => hfinal n y hy t ht) (fun n j t ht x => hpinch n j t ht.1 x)
-    (fun n t ht x => hpinchFinal n t ht.1 x) hU hbuffer σ hκ hσ₀ hσQ
-    (fun n t ht hts _ => htested n t ht hts)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

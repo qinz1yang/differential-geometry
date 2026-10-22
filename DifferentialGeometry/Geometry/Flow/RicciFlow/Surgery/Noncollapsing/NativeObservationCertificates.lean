@@ -4,19 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedH
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- Select the actual outgoing incoming slab of the active stage. Its end is
-strictly after the query, its birth metric is the actual initialMetric, and
-its metric agrees with the actual stageMetric at every real time. All four
-certificates retain their original thresholds. This theorem does not extend
-any open estimate to the stage birth. -/
 theorem NativeEstimates.exists_outgoingSlab_of_lt_horizon
     {K : RetainedCoreHistory.{u}}
     {ε C1 C2 C1s C2s qcan qs τmin : ℝ} {Ctime Cgrad : ℝ≥0}
@@ -51,10 +46,6 @@ theorem NativeEstimates.exists_outgoingSlab_of_lt_horizon
     intro v
     exact (ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
 
-/-- Extract the incoming fields of the finite birth argument at one explicit
-query threshold Q. The actual history and all four native estimates remain
-unchanged. The strict observation buffer pays a positive final slab whenever
-the active stage is last; no strict-birth assumption is needed here. -/
 theorem NativeEstimates.buffered_incoming_certificates
     {K : RetainedCoreHistory.{u}}
     {ε C1 C2 C1s C2s qcan qs τmin κ : ℝ} {Ctime Cgrad : ℝ≥0}
@@ -92,4 +83,4 @@ theorem NativeEstimates.buffered_incoming_certificates
       hbirth.trans_lt (htT.trans_lt hTK)
     exact ⟨hfinal, hpinch.2 hfinal⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

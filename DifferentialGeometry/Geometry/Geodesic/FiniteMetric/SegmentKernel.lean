@@ -2,17 +2,6 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Asymptotics.Lemmas
 
-/-!
-# Direction kernel for short metric segments
-
-If a curve `ξ` in a normed space has `G(ξ h, ξ h) = h²` for a coercive symmetric form `G`, and a
-function `R` with `R(0) = τ²`, `dR(0) = 2 G(V, ·)`, `G(V, V) = τ²` takes the values
-`R(ξ h) = (τ + h)²`, then `ξ` is differentiable at `0` with derivative `V / τ`
-(`hasDerivAt_of_quadratic_radial`). This is the infinitesimal form of the equality case of the
-Gauss-lemma inequality: a curve moving at unit speed whose radial distance grows at unit rate moves
-radially.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +13,6 @@ namespace Bundle.ContMDiffRiemannianMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Segment direction kernel.** -/
 theorem hasDerivAt_of_quadratic_radial {G : E →L[ℝ] E →L[ℝ] ℝ} (hsym : ∀ u w, G u w = G w u)
     {c : ℝ} (hc : 0 < c) (hcoer : ∀ u, c * ‖u‖ * ‖u‖ ≤ G u u)
     {ξ : ℝ → E} {V : E} {τ : ℝ} (hτ : 0 < τ) (hV : G V V = τ ^ 2)
@@ -32,7 +20,6 @@ theorem hasDerivAt_of_quadratic_radial {G : E →L[ℝ] E →L[ℝ] ℝ} (hsym :
     (hξ : ∀ᶠ h in 𝓝 (0 : ℝ), G (ξ h) (ξ h) = h ^ 2 ∧ R (ξ h) = (τ + h) ^ 2) :
     HasDerivAt ξ (τ⁻¹ • V) 0 := by
   have hnorm_sq : ∀ u : E, c * ‖u‖ ^ 2 ≤ G u u := fun u => by nlinarith [hcoer u]
-  -- `ξ 0 = 0`
   have hξ0 : ξ 0 = 0 := by
     have h := (hξ.self_of_nhds).1
     have h1 := hnorm_sq (ξ 0)
@@ -40,7 +27,6 @@ theorem hasDerivAt_of_quadratic_radial {G : E →L[ℝ] E →L[ℝ] ℝ} (hsym :
     have : ‖ξ 0‖ ^ 2 ≤ 0 := by nlinarith
     have : ‖ξ 0‖ = 0 := by nlinarith [norm_nonneg (ξ 0)]
     exact norm_eq_zero.mp this
-  -- `ξ = O(h)`
   have hO : ξ =O[𝓝 0] fun h : ℝ => h := by
     refine IsBigO.of_bound (Real.sqrt (1 / c)) ?_
     filter_upwards [hξ] with h hh
@@ -52,7 +38,6 @@ theorem hasDerivAt_of_quadratic_radial {G : E →L[ℝ] E →L[ℝ] ℝ} (hsym :
       linarith
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) (by norm_num)).mp h1
   have htend : Tendsto ξ (𝓝 0) (𝓝 0) := hO.trans_tendsto tendsto_id
-  -- the radial identity to first order
   have hRo := (hasFDerivAt_iff_isLittleO_nhds_zero.mp hR).comp_tendsto htend
   have hA : (fun h : ℝ => τ * h - G V (ξ h)) =o[𝓝 0] fun h : ℝ => h := by
     have h1 := hRo.trans_isBigO hO
@@ -64,7 +49,6 @@ theorem hasDerivAt_of_quadratic_radial {G : E →L[ℝ] E →L[ℝ] ℝ} (hsym :
     simp only [Function.comp_apply, zero_add, hR0, hh.2, smul_apply,
       smul_eq_mul]
     ring
-  -- the defect
   set N : E := τ⁻¹ • V with hN
   set D : ℝ → E := fun h => ξ h - h • N with hD
   have hGD : ∀ᶠ h in 𝓝 (0 : ℝ), G (D h) (D h) = 2 * τ⁻¹ * h * (τ * h - G V (ξ h)) := by
@@ -79,7 +63,6 @@ theorem hasDerivAt_of_quadratic_radial {G : E →L[ℝ] E →L[ℝ] ℝ} (hsym :
       (isBigO_refl (fun h : ℝ => h) _).const_mul_left (2 * τ⁻¹) |>.congr_left
         (fun h => by ring)
     exact (h1.mul_isLittleO hA).congr' (hGD.mono fun h hh => hh.symm) EventuallyEq.rfl
-  -- conclusion
   have hDo : D =o[𝓝 0] fun h : ℝ => h := by
     refine isLittleO_iff.mpr fun ε hε => ?_
     have hb := isLittleO_iff.mp hGDo (show 0 < c * ε ^ 2 by positivity)

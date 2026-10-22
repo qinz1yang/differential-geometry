@@ -1,24 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSeparation
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
 import Mathlib.Analysis.Convex.PathConnected
-
-/-!
-Connected strict sides of the original planar strip in the bounded fibre plug.
-The radial exterior construction retains the original boundary circles.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 def fibrePlugPlanarSide (l : Fin 3) (t : Bool) : Set ℂ :=
   {z | z ∈ planarModel 3 ∧ 0 < sgnR t * stripLevel l (hostInv l z)}
@@ -248,7 +241,6 @@ theorem fibrePlugInnerCentral_convex (t : Bool) : Convex ℝ (fibrePlugInnerCent
       (‖w‖ ≤ 2 ∧ (-(1 / 2) ≤ w.im ∧ w.im ≤ 1 / 2) ∧ w.re < -(1 / 4))
     rw [abs_le]
     constructor <;> rintro ⟨hN, hI, hR⟩ <;> exact ⟨hN, hI, by linarith⟩
-
 
 theorem fibrePlugInnerCentral_sphere (t : Bool) :
     sphere ((if t then -(12 / 35) else 2 / 9 : ℝ) : ℂ)
@@ -516,9 +508,9 @@ theorem fibrePlugPlanarSide_connected (l : Fin 3) (t : Bool) :
     rw [fibrePlugPlanarSide_two_eq]
     exact (fibrePlugPlanarSide_one_connected (!t)).image Neg.neg continuous_neg.continuousOn
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 universe u
 
@@ -559,4 +551,4 @@ theorem fibrePlugHostSide_connected (t : Bool) : IsConnected (E.fibrePlugHostSid
   rw [← he]
   exact isConnected_range hf
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

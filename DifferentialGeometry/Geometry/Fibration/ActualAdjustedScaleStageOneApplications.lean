@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleStageOne
 
-/-!
-# Consumer: EDP01, step — (SD) for the stage-one blend `s = (1 − χ)ρ + χz_ρ`
-
-* `edp01_stage_one_blend_step_GAFS2`: with the INPUTS of `edp01_stage_one_zrho_step_GAFS2` (the
-  stage-one nearest map with the literal conclusions of `gaf01_row_nearest_mean_GAFS2` at stage `0`,
-  and the first-cloud planes with the scale clause — not yet a conclusion of the stage-0 test),
-  `edp01_scale_C14` gives (SD) for `s` with `C_ρ = 100(L₀ + 1)(1 + b_cut + 1·c_w/Σ)` and `s > 0`
-  once `C_ρΛ < 1`. A STEP of EDP01, not the row.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,27 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14SOA_GAFS2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14SOA_GAFS2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14SOA_GAFS2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP01, step: (SD) for the stage-one blend.** With the inputs of
-`edp01_stage_one_zrho_step_GAFS2`, the blend `s = (1 − χ)ρ + χz_ρ` satisfies `|s − ρ| ≤ C_ρΛρ`,
-`|ds(v)| ≤ C_ρΛ|v|_g` with `C_ρ = 100(L₀ + 1)(1 + b_cut + 1·c_w/Σ)`, and `s > 0` if `C_ρΛ < 1`. -/
 theorem edp01_stage_one_blend_step_GAFS2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)

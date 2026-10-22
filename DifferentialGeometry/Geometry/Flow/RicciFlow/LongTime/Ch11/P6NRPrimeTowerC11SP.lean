@@ -5,44 +5,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SpineInterfa
 
 set_option autoImplicit false
 
-/-!
-# NR′ tower 接线：`hNRprime_of_X_C11SP`（O-CH11-NRPRIME-WIRE G1，后缀 `_C11SP`，INTEGRATION）
-
-NATIVE-SEP HANDOVER 清单 1–8：G4a `nonResurgery_pair_of_tube_sep_C11SP`（`Θ := 1/4`）提升到 tower 帧，
-得到 `largeCap_crossing_count_of_nonResurgery_PB_C11SP` 的 `hNR′` binder（**逐字**，生成器
-`build-logs/scratch/O-CH11-NRPRIME-WIRE/gen/gen_g1.py` 断言 sha）。常数：`D := |TE| + 10`、`ε := η := 1`、
-`N := 0` ⇒ `R m₀ ζ₀ δ₀`；`Rmod := R`、`mmod := m₀`、`ε₀ := ζ₀`、`θbar := 1/16`。
-结构性付清（树内 PROVED）：HI 初值 ⇐ `exists_initialHI_P6WR`；`1 ≤ a₀·q₁`、`q₁ > 0` ⇐
-`exists_uniform_static_cap_scale_lower_bound`（`ρ := q.nr 0`，antitone ⇐
-`neckRadius_antitone_of_chainDiagonal_C11SP`）；
-晚期性 `a ≥ t − θ/Q ≥ T₁`（`θ/Q < θ·nr(t)² ≤ nr(0)²/(16B)`）+ `Tendsto delta`
-⇒ 窗内 `δ ≤ δ₀`、(ii) 与 cap 尺度；
-时间 (i) / age ⇐ public `activeStage_time_le` / `le_activeStage`；
-trace = `restrictLast` ∘ `restrictFirst`，crossing = `A.crossing e₂`。
-**剩余前提 = Xtower**：NR′ 前提前缀逐字（`ε₀ := εX`、`θbar := 1/16`；anchor 的 `∃ b z, …∧…` 柯里化为 `∀ b z, … → …`）
-之后接 **已登记合同 X 的逐字实例**（G4a `hW`/`htube`/`hderivW`/`hfinalW` 四子句，binder 形 `∀ W, … →` 写成
-`∃ W, … ∧`，代入 `H.toHistory ↦ H`、`records e₁ ↦ records n e₁`、`R ↦ Rmod`、`qcan ↦ Cbirth·q₁`、
-`t ↦ H.time e₂.succ`（final 子句取整个 `e₂` slab）；生成器断言空白归一化后 = G4a 原文经此代入）。
-Xtower 只在 NR′ 语境（同一 tower / 晚期 / 窗内）要 X，不是对任意 history 的总前提 ⇒ **PROVISIONAL[X]**。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G1（PROVISIONAL[X]）**：`Xtower → hNR′(Rmod, mmod)`；`hNR′` 逐字 = PB 定理的 `hNR` binder。 -/
 theorem hNRprime_of_X_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ C : ℝ≥0, ∃ (Rmod : ℝ) (mmod : ℕ) (εX : ℝ), 0 < εX ∧
     ((
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -106,7 +84,7 @@ theorem hNRprime_of_X_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
             C * (H.event e₂).incoming.flow.scalar τ x' ^ 2)) →
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -276,13 +254,4 @@ theorem hNRprime_of_X_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
   exact hmain (A.point e₂.succ (hf₂.trans Fin.castSucc_lt_succ.le) hl₂) (A.crossing e₂ hf₂ hl₂)
     b₂ z₂ hz₂a hz₂b hs₂
 
-/-- **consumer（接口对接见证）**：G1 输出的 `hNR′(Rmod, mmod)` 在类型层直接被
-`largeCap_crossing_count_of_nonResurgery_PB_C11SP P g Rmod mmod` 接受（elaboration 即逐字对接检查）；
-命名合成见 G2 `CCprime_of_X_C11SP`。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) (C : ℝ≥0) : True := by
-  obtain ⟨_Cbirth, _, h⟩ := hNRprime_of_X_C11SP P g
-  obtain ⟨Rmod, mmod, _εX, _, hXN⟩ := h C
-  have _hCC := fun hX => largeCap_crossing_count_of_nonResurgery_PB_C11SP P g Rmod mmod (hXN hX)
-  trivial
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

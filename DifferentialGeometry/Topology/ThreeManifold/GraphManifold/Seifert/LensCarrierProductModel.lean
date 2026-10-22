@@ -4,23 +4,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 
-/-!
-# A two-solid-torus presentation of the sphere product
-
-Lambert hemisphere coordinates give the two actual solid tori in the standard sphere product.
-The equator collar agrees with the Clifford disc collar, and conjugation on its first circle
-is the meridian-preserving zero lens matching.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 abbrev ProductSphere := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
@@ -539,7 +531,6 @@ theorem productEquator_source :
 
 theorem productEquator_apply (y : Circle × ℝ) : productEquator y = productEquatorMap y := rfl
 
-
 def productEquatorSigned :
     PartialDiffeomorph signedCollarModel ((𝓡 2).prod (𝓡 1))
       (Torus × ℝ) (ProductSphere × Circle) ∞ where
@@ -611,17 +602,17 @@ theorem productCarrierSeam_zero (t : Torus) :
 
 theorem productCarrierSeam_neg (t : Torus) (s : ℝ) (hs : s ≤ 0) (h1 : -1 < s) :
     productCarrierSeam (t, s) = productCarrierHemisphere true
-      (cliffordDiscCollarMap (t.1, halfPoint (-s) (neg_nonneg.mpr hs)), t.2) := by
+      (cliffordDiscCollarMap (t.1, halfSpacePoint (-s) (neg_nonneg.mpr hs)), t.2) := by
   rw [productCarrierSeam_apply]
   apply congrArg productCarrierCoordinatesDiffeomorph
   apply Prod.ext
   · apply productSphere_ext
     · rw [productEquatorMap_plane, productHemisphere_collar_plane true t.1
-        (halfPoint (-s) (neg_nonneg.mpr hs)) (by change -s < 1; linarith)]
+        (halfSpacePoint (-s) (neg_nonneg.mpr hs)) (by change -s < 1; linarith)]
       change productEquatorRadius s • (t.1 : ℂ) = Real.sqrt (1 - (-s) ^ 2) • (t.1 : ℂ)
       rw [productEquatorRadius, seamClamp_of_mem h1.le (by linarith), neg_sq]
     · rw [productEquatorMap_height, productHemisphere_collar_height true t.1
-        (halfPoint (-s) (neg_nonneg.mpr hs)) (by change -s < 1; linarith)]
+        (halfSpacePoint (-s) (neg_nonneg.mpr hs)) (by change -s < 1; linarith)]
       change seamClamp s = -(-s)
       rw [seamClamp_of_mem h1.le (by linarith), neg_neg]
   · rfl
@@ -629,13 +620,13 @@ theorem productCarrierSeam_neg (t : Torus) (s : ℝ) (hs : s ≤ 0) (h1 : -1 < s
 theorem productCarrierSeam_pos (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h1 : s < 1) :
     productCarrierSeam (t, s) = productCarrierHemisphere false
       (cliffordDiscCollarMap ((linearTorusDiffeomorph lensZeroMatrixUnit t).1,
-        halfPoint s hs), (linearTorusDiffeomorph lensZeroMatrixUnit t).2) := by
+        halfSpacePoint s hs), (linearTorusDiffeomorph lensZeroMatrixUnit t).2) := by
   rw [productCarrierSeam_apply, productCarrier_matching_apply]
   apply congrArg productCarrierCoordinatesDiffeomorph
   apply Prod.ext
   · apply productSphere_ext
     · rw [productEquatorMap_plane, productHemisphere_collar_plane false t.1⁻¹
-        (halfPoint s hs) h1]
+        (halfSpacePoint s hs) h1]
       change productEquatorRadius s • (t.1 : ℂ) =
         Real.sqrt (1 - s ^ 2) • star ((t.1⁻¹ : Circle) : ℂ)
       rw [productEquatorRadius, seamClamp_of_mem (by linarith) h1.le,
@@ -644,7 +635,7 @@ theorem productCarrierSeam_pos (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h1 : s < 1)
         Real.sqrt (1 - s ^ 2) • star (star (t.1 : ℂ))
       rw [star_star]
     · rw [productEquatorMap_height, productHemisphere_collar_height false t.1⁻¹
-        (halfPoint s hs) h1]
+        (halfSpacePoint s hs) h1]
       exact seamClamp_of_mem (by linarith) h1.le
   · rfl
 
@@ -815,4 +806,4 @@ theorem exists_productCarrierRight_germ :
   intro r hr hlt
   exact productCarrierRight_collar r (lt_of_lt_of_le (lt_min hr hlt) (min_le_left _ _))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

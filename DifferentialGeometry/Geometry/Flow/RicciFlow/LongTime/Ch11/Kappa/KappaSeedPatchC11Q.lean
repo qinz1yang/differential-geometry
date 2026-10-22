@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaBallVolumeC11Q
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedShiftP6B
 
-/-!
-# K0 `seed_patch_transport` 的证明（O-CH11-KAPPA G2，后缀 `_C11Q`）
-
-审稿第一限定（R-C11-2 Q1.1）："K0 不是单纯改写定义"——`hasSmallParabolicCurvature` 给的是终端种子球
-每点的 backward trace 与沿 trace 的曲率控制；要在较早切片用一个实际度量球，须证它**包含在 traced 区域
-中**，且有统一的体积比较。本文件证 `SeedPatchTransport_C11Q`（深度 `3r²/4`）：
-
-* **包含 + 度量比较**（`exists_terminal_preimage_of_past_seed_ball_C11Q`）：controlled 球
-  `P(p, t, r, −r²)` 的 common flow `f_s : B_t(p, r) → stage(s)`；Ricci 畸变 `g_t ≤ L² f_s^* g_s`
-  （`L² = e^{6v²/r²}`）+ ball capture ⇒ `B_s(O, core) ⊆ f_s(B̄_t(p, R))`（`core < R/L`，`R < r`）。
-  与 P6B 的 `exists_past_seed_core_traces_P6B` 同一几何证明（拷贝其两个 private 辅助引理），区别是
-  **输出终端原像** `x' ∈ B̄_t(p, R)` 与它的 trace（P6B 只输出早期点的回溯 trace）。取 `v² = 3r²/4`、
-  `L = e^{9/4} < 10`、`core = r/20`、`R = r/2`：早期球 `B(O⋆, r/20)` ⊆ `B_t(p, 3r/5)` 的 traced 像；
-  再由 trace 唯一性（`Subsingleton`）换成种子自己的 `√3 r`-受控 trace。
-* **体积**：P6B 的 `volume_lower_along_nearby_trace_P6B`（`y = p`），系数 `w e⁻⁵⁷/512`。
-* **内部余量**：P6B 的 `exists_past_seed_core_traces_P6B`（`core = 3r/40 < (3r/4)/e^{9/4}`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -28,11 +10,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- 在正交基里直接缩并 Riemann 张量：`|Ric(w,w)| ≤ n·|Rm|·g(w,w)`（只有一个维数因子）。 -/
 private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_C11Q
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -90,9 +71,6 @@ private theorem sqrt_le_inv_sq_of_scale_bound_C11Q {r X : ℝ}
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   simpa only [mul_comm] using hp
 
-/-- **终端原像覆盖**：`P(p, t, r, −r²)` controlled 时，时刻 `a = t − v²`（`0 ≤ v ≤ r`）的种子 trace 点
-`O` 周围半径 `core < R/L` 的物理球里每点 `y`，都是某个 `x' ∈ B̄_t(p, R)`（`R < r`）的 Rm-controlled
-（半径 `r`，从 `b = t − r²` 起）backward trace 在 `a` 的点——终端球的 traced 像包含早期度量球。 -/
 theorem exists_terminal_preimage_of_past_seed_ball_C11Q
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (p : (H.stageAt t).Carrier) (r v : ℝ)
@@ -244,16 +222,15 @@ theorem exists_terminal_preimage_of_past_seed_ball_C11Q
   rw [hterminal] at hxS
   exact ⟨x.val, (riemannianEDistOf_le_restrictOpen _ U pU x).trans hxS, A, hA, hEndpoint⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- 种子 ⇒ 半径 `r` 的 controlled 球（`√3 r`-控制强于 `r`-控制）。 -/
 theorem isParabolicallyRmControlledBall_of_seed_C11Q {H : ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r) : H.isParabolicallyRmControlledBall t p r := by
@@ -272,7 +249,6 @@ theorem isParabolicallyRmControlledBall_of_seed_C11Q {H : ObservedHistory.{u}}
   · intro i hi hl
     exact (mul_le_mul_of_nonneg_right hpow (normSq0S_nonneg _ _ _ _)).trans (hB.2 i hi hl)
 
-/-- `e^{9/4} < 10`（`e^9 < 2.7182818286⁹ < 10⁴`）：深度 `3r²/4` 的 Ricci 畸变常数。 -/
 theorem exp_nine_quarters_lt_ten_C11Q : Real.exp (9 / 4) < 10 := by
   have h1 : Real.exp (9 / 4) ^ 4 = Real.exp 1 ^ 9 := by
     rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
@@ -285,8 +261,6 @@ theorem exp_nine_quarters_lt_ten_C11Q : Real.exp (9 / 4) < 10 := by
   rw [← h1] at h2
   exact lt_of_pow_lt_pow_left₀ 4 (by norm_num) h2
 
-/-- **K0 `seed_patch_transport`（G2，已证）**：每个种子与种子 trace 在深度 `3r²/4` 的切片上给出
-`IsSeedPatch_C11Q`（包含 + 度量比较、体积 `(w e⁻⁵⁷/512)ϱ³`、内部余量）。 -/
 theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
   intro H t p r w htime hseed hvolume b hbt hb seedTrace s hbs hst hs
   have hr : 0 < r := hseed.1
@@ -314,7 +288,7 @@ theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
   let trace := seedTrace.restrictFirst (H.activeStage_mono hbs) (H.activeStage_mono hst)
   unfold IsSeedPatch_C11Q
   refine ⟨?_, ?_, ?_⟩
-  · -- 包含 + 度量比较
+  ·
     have hmargin : r / 20 < (r / 2) / Real.exp (9 / 4) := by
       rw [lt_div_iff₀ hL]
       nlinarith
@@ -339,7 +313,7 @@ theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
     have hBA : B' = A := Subsingleton.elim _ _
     rw [hBA]
     exact hApt
-  · -- 体积
+  ·
     intro ϱ hϱ hϱr
     have hp : p ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (r / 4) := by
       change riemannianEDistOf _ p p < ENNReal.ofReal (r / 4)
@@ -347,7 +321,7 @@ theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
       exact ENNReal.ofReal_pos.mpr (by positivity)
     exact (volume_lower_along_nearby_trace_P6B hseed hvolume hp s hst
       (by rw [hs]; nlinarith)).2 trace ϱ hϱ hϱr
-  · -- 内部余量
+  ·
     have hmargin : 3 * r / 40 < (3 * r / 4) / Real.exp (9 / 4) := by
       rw [lt_div_iff₀ hL]
       nlinarith
@@ -362,18 +336,4 @@ theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
       exact hy
     exact hcore y hy'
 
-/-- consumer（G2）：K0（本文件）与 K6（G3）都已证，局部 κ 只剩 K1–K5 前提（同一 `nr`）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₄ v : ℝ → ℝ}
-    (hK1 : ∀ n, AdmissibleLCalculus_C11Q (F.tower.history n))
-    (hK2 : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      LocalizedLCutoffInequality_C11Q F nr C₂)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hK4 : LocalizedLCutoffInequality_C11Q F nr C₂ → SurgeryActionBarrier_C11Q F δ α nr Λ →
-      BoundedReducedLengthNearSeed_C11Q F δ α nr C₄)
-    (hK5 : SeedPatchTransport_C11Q.{u} → (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      BoundedReducedLengthNearSeed_C11Q F δ α nr C₄ → SeedReducedVolumeLower_C11Q F δ α nr v) :
-    LocalKappaSupply_P6B F δ α nr :=
-  (localKappa_of_K0_to_K5_C11Q seedPatchTransport_C11Q hK1 hK2 hK3 hK4 hK5).toP6B
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

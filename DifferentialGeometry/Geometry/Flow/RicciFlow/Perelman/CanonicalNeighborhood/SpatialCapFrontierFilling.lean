@@ -6,10 +6,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
@@ -174,7 +174,6 @@ theorem CanonicalWitness.exists_neck_or_cap_filling_on_finite_spatial_neck_front
       · exact (hbound z hz).trans (le_max_left _ _)
       · exact (hKscalar z hz).2.trans (le_max_right _ _)
 
-
 theorem exists_connected_region_with_neck_alternatives_on_finite_spatial_neck_frontier
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
@@ -249,5 +248,4 @@ theorem exists_connected_region_with_neck_alternatives_on_finite_spatial_neck_fr
           hremoved j (Finset.mem_erase.mpr ⟨hji, hj⟩) hjn
         exact ⟨hinside, cap', depth', htag'⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

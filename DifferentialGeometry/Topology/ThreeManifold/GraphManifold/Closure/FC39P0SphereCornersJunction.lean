@@ -1,41 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersTube
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ labelled corner tubes, parametric in the junctions
-
-Part C of the circle kind of the S³ inhabitant. For EVERY joint junction structure
-`J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
-sphereSlimPieces sphereEdgeBundle sphereCircleBundle` (the concrete one is built by another lane):
-
-* the two junction facts used, DERIVED from the junction fields (no extra hypothesis):
-  `rimBase_eq_circCorner` (`J.rim_fibre`: the rim base point of the endpoint `(i, e)` is the centre
-  of the adapted corner chart `(finTwoEquiv i, e)`) and `horizontal_eq_sphereHorizontal`
-  (`J.horizontal_disk`: the label is the one of `sphereHorizontal`);
-* the generic owner lemma `SlimPiecesV2.mem_rowSet_residualOwner_iff` (near a residual face its
-  vertex owner is the sublevel of its defining function);
-* **`sphereLabelledTubes J : LabelledCornerTubes J`**: base = the corner chart target, chart =
-  `c ↦ (ψ-slack, r-slack)` (the inverse corner chart scaled by `1/16`), descended equation = the
-  `r`-slack of the handle radius of the edge coordinate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-/-! ## Generic facts -/
-
-/-- A nonempty circle fibre determines its base point. -/
 theorem CircleBundle.eq_of_fibre_eq_CIRCC {W : CompactCarrier.{u}} {R : CircleBundle W}
     {c c' : R.Base} (h : R.fibre c = R.fibre c') (hne : (R.fibre c).Nonempty) : c = c' := by
   obtain ⟨_, y, hy, rfl⟩ := hne
@@ -45,7 +24,6 @@ theorem CircleBundle.eq_of_fibre_eq_CIRCC {W : CompactCarrier.{u}} {R : CircleBu
   subst hzy'
   exact (hy : R.proj z = c).symm.trans hz
 
-/-- Membership in the whole inverse image of a base component. -/
 theorem EdgeBundle.mem_wholeComponent_iff_CIRCC {W : CompactCarrier.{u}} {P : EdgeBundle W}
     {C : P.EdgeBaseComponent} {x : W.Carrier} (hx : x ∈ P.source) :
     x ∈ P.wholeComponent C ↔ P.proj ⟨x, hx⟩ ∈ C.1 ∧ P.height ⟨x, hx⟩ ≤ P.level := by
@@ -57,8 +35,6 @@ theorem EdgeBundle.mem_wholeComponent_iff_CIRCC {W : CompactCarrier.{u}} {P : Ed
   · intro h
     exact ⟨⟨x, hx⟩, h, rfl⟩
 
-/-- **Near a residual face its vertex owner is the sublevel of its defining function** (from
-`ZeroDomains.range_eq`, `CuspCores.near_eq`, `SlimPiecesV2.endFn_eq`). -/
 theorem SlimPiecesV2.mem_rowSet_residualOwner_iff {W : CompactCarrier.{u}} {n : ℕ}
     {E : BoundaryTori W n} {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPiecesV2 W Z C}
     {F : S.ResidualFace} {x : W.Carrier} (hx : x ∈ S.residualNear F) :
@@ -92,17 +68,12 @@ theorem SlimPiecesV2.mem_rowSet_residualOwner_iff {W : CompactCarrier.{u}} {n : 
       rw [← h] at hm'
       exact hm'.1
 
-/-! ## The corner of an edge endpoint -/
-
-/-- The handle side `b` of an edge endpoint. -/
 def circEndSide (e : sphereEdgeBundle.EdgeEnd) : Bool :=
   finTwoEquiv (sphereEdgeEndEquiv.symm e).1
 
-/-- The interval end of an edge endpoint. -/
 def circEndEnd (e : sphereEdgeBundle.EdgeEnd) : Bool :=
   (sphereEdgeEndEquiv.symm e).2
 
-/-- The `r`-side of the corner of an endpoint (= its horizontal label: `true` = the face of `Z₊`). -/
 def circEndLabel (e : sphereEdgeBundle.EdgeEnd) : Bool :=
   circEndSide e ^^ circEndEnd e
 
@@ -124,10 +95,6 @@ theorem sphereHorizontal_eq_circEndLabel (e : sphereEdgeBundle.EdgeEnd) :
 theorem origin_mem_rimBox_CIRCC : ((0 : ℝ), (0 : ℝ)) ∈ rimBox 2 :=
   ⟨by norm_num, by norm_num⟩
 
-/-! ## (J1) The rim base points are the corner centres -/
-
-/-- The end rim of the handle `b` at the interval end `e` is the circle fibre over the centre of the
-corner chart `(b, e)`. -/
 theorem sphereEdge_rim_eq (b e : Bool) :
     sphereEdgeBundle.rim (edgeInterval b (iccEnd e)) =
       sphereCircleBundle.fibre (circCornerChart b e (0, 0)) := by
@@ -156,8 +123,6 @@ theorem sphereCircleBundle_fibre_nonempty (c : sphereCircleBaseOpens) :
 variable (J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
-/-- **(J1) The rim base point of an endpoint is the centre of its adapted corner chart** (derived
-from `J.rim_fibre`). -/
 theorem rimBase_eq_circCorner (e : sphereEdgeBundle.EdgeEnd) :
     J.rimBase e.1 = circCornerChart (circEndSide e) (circEndEnd e) (0, 0) := by
   have hr := J.rim_fibre e.1 (sphereEdgeBundle.frontier_cbase_subset e.2)
@@ -167,14 +132,10 @@ theorem rimBase_eq_circCorner (e : sphereEdgeBundle.EdgeEnd) :
   rw [hc] at hr
   exact (CircleBundle.eq_of_fibre_eq_CIRCC hr (sphereCircleBundle_fibre_nonempty _)).symm
 
-/-! ## (J2) The horizontal labels -/
-
 theorem sphereResidualHeight_injective : Injective sphereResidualHeight := by
   intro b b' h
   cases b <;> cases b' <;> first | rfl | norm_num [sphereResidualHeight] at h
 
-/-- **(J2) The horizontal label of every endpoint is the S³ label** (derived from
-`J.horizontal_disk`: the nonempty end disk lies in both labelled faces). -/
 theorem horizontal_eq_sphereHorizontal (e : sphereEdgeBundle.EdgeEnd) :
     J.horizontal e = sphereHorizontal e := by
   obtain ⟨c, hc⟩ := sphereResidual_surjective (J.horizontal e)
@@ -193,9 +154,6 @@ theorem horizontal_eq_circEndLabel (e : sphereEdgeBundle.EdgeEnd) :
     J.horizontal e = sphereResidual (circEndLabel e) := by
   rw [horizontal_eq_sphereHorizontal, sphereHorizontal_eq_circEndLabel]
 
-/-! ## The tube chart -/
-
-/-- The scaling `v ↦ v / 16` of `ℝ × ℝ`. -/
 def circTubeScale : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) ∞ where
   toFun v := (1 / 16 : ℝ) • v
   invFun v := (16 : ℝ) • v
@@ -214,7 +172,6 @@ def circTubeScale : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × �
   contMDiffOn_toFun := (contDiff_const_smul (1 / 16 : ℝ)).contMDiff.contMDiffOn
   contMDiffOn_invFun := (contDiff_const_smul (16 : ℝ)).contMDiff.contMDiffOn
 
-/-- **The labelled corner chart of an endpoint**: `c ↦ (ψ-slack, r-slack)`. -/
 def circTubeChart (e : sphereEdgeBundle.EdgeEnd) :
     PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℝ × ℝ) sphereCircleBaseOpens (ℝ × ℝ) ∞ :=
   (circCornerChart (circEndSide e) (circEndEnd e)).symm.trans circTubeScale
@@ -233,7 +190,6 @@ theorem circTubeChart_source (e : sphereEdgeBundle.EdgeEnd) :
     (circCornerChart (circEndSide e) (circEndEnd e)).symm ⁻¹' univ = _
   rw [preimage_univ, inter_univ]
 
-/-- The base neighbourhood of an endpoint: the target of its corner chart. -/
 def circTubeBase (e : sphereEdgeBundle.EdgeEnd) : TopologicalSpace.Opens sphereCircleBaseOpens :=
   ⟨(circCornerChart (circEndSide e) (circEndEnd e)).target,
     (circCornerChart (circEndSide e) (circEndEnd e)).open_target⟩
@@ -258,8 +214,6 @@ theorem circTubeChart_center (e : sphereEdgeBundle.EdgeEnd) :
   rw [h]
   simp
 
-/-! ## Tube points -/
-
 section TubePoint
 
 variable {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
@@ -269,7 +223,6 @@ theorem circTube_target (hx : sphereCircleProj x ∈ circTubeBase e) :
       circPlaneTarget (circEndSide e) (circEndLabel e) :=
   mem_circTubeBase.1 hx
 
-/-- The whole circle domain lies in the face neighbourhoods of both residual faces. -/
 theorem circDomain_mem_residualNear (σ : Bool) (x : sphereCircleDomain) :
     x.val ∈ sphereSlimPieces.residualNear (sphereResidual σ) := by
   cases σ
@@ -283,7 +236,6 @@ theorem circDomain_mem_residualNear (σ : Bool) (x : sphereCircleDomain) :
   · rw [residualNear_sphereResidual_true]
     exact mem_univ _
 
-/-- The `r`-slack is nonnegative exactly on the handle interval `s ∈ [0, 1]`. -/
 theorem circHandleS_mem_Icc_iff {σ' : Bool} {r : ℝ} (hr : 0 < r)
     (h : |16 * circSlack true σ' r| < 2) :
     circHandleS σ' r ∈ Icc (0 : ℝ) 1 ↔ 0 ≤ circSlack true σ' r := by
@@ -316,7 +268,6 @@ theorem handleRadiusParam_mem_Icc_iff_CIRCC (b : Bool) {s : ℝ} :
     rwa [handleRadiusParam_involutive_CIRCC] at h'
   · exact handleRadiusParam_mem_Icc b
 
-/-- Near one side of an axis, `[1, 4]` is the nonnegative slack of that side. -/
 theorem circSlack_mem_Icc_iff (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |16 * circSlack a σ t| < 2) :
     t ∈ Icc (1 : ℝ) 4 ↔ 0 ≤ circSlack a σ t := by
   have h' : |circSlack a σ t| < 1 / 8 := by
@@ -334,8 +285,6 @@ theorem circSlack_mem_Icc_iff (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |16 * ci
 
 end TubePoint
 
-/-! ## The descended face function -/
-
 theorem contDiff_handleRadiusParam_CIRCC (b : Bool) : ContDiff ℝ ∞ (handleRadiusParam b) := by
   cases b
   · exact contDiff_id
@@ -348,17 +297,13 @@ theorem hasDerivAt_handleRadiusParam_CIRCC (b : Bool) (t : ℝ) :
   · change HasDerivAt (fun t : ℝ => 1 - t) (-1) t
     simpa using (hasDerivAt_id t).const_sub (1 : ℝ)
 
-/-- The descended face function of an endpoint, as a function of the real edge coordinate: the
-`r`-slack of the handle radius. -/
 def circDescendedReal (e : sphereEdgeBundle.EdgeEnd) (t : ℝ) : ℝ :=
   circSlack true (circEndLabel e)
     (cycleHandleRadius (handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e))))
 
-/-- **The descended face function of an endpoint** on the edge base. -/
 def circDescended (e : sphereEdgeBundle.EdgeEnd) (c : edgeBaseOpens) : ℝ :=
   circDescendedReal e (edgeBaseCoord c)
 
-/-- The side interval of the edge base of an endpoint. -/
 def circDescendedBase (e : sphereEdgeBundle.EdgeEnd) : TopologicalSpace.Opens edgeBaseOpens :=
   ⟨edgeBaseCoord ⁻¹' Ioo (edgeShift (circEndSide e) - 1 / 2) (edgeShift (circEndSide e) + 3 / 2),
     isOpen_Ioo.preimage continuous_edgeBaseCoord⟩
@@ -437,8 +382,6 @@ theorem circDescended_regular (e : sphereEdgeBundle.EdgeEnd) :
     mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (circDescended e) e.1 ≠ 0 :=
   mfderiv_circDescended_ne_zero (mem_circDescendedBase e)
 
-/-- On a corner tube the residual function descends: it is the descended function of the edge
-coordinate. -/
 theorem circTube_descended {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
     (hx : sphereCircleProj x ∈ circTubeBase e) :
     circSlack true (circEndLabel e) (circCoordL true (sphereCircleProj x).val) =
@@ -450,15 +393,11 @@ theorem circTube_descended {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomai
   rw [circTube_projE hx', ContinuousLinearEquiv.symm_apply_apply, circDescendedReal,
     add_sub_cancel_right, handleRadiusParam_involutive_CIRCC, hr]
 
-/-! ## The three side equalities -/
-
-/-- On a corner tube the second chart coordinate is the residual function of the label. -/
 theorem circTube_face {e : sphereEdgeBundle.EdgeEnd} (x : sphereCircleDomain) :
     (circTubeChart e (sphereCircleProj x)).2 =
       sphereSlimPieces.residualFn (J.horizontal e) x.val := by
   rw [horizontal_eq_circEndLabel J e, circTubeChart_apply, residualFn_circDomain]
 
-/-- **Vertex side**: the vertex owner of the label is `Y ≤ 0` on the tube. -/
 theorem circTube_vertex_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain} :
     x.val ∈ sphereSlimPieces.rowSet (sphereSlimPieces.residualOwner (J.horizontal e)) ↔
       (circTubeChart e (sphereCircleProj x)).2 ≤ 0 := by
@@ -468,7 +407,6 @@ theorem circTube_vertex_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDom
   rw [circTube_face J x]
   exact SlimPiecesV2.mem_rowSet_residualOwner_iff hnear
 
-/-- **Edge side**: the whole component of the endpoint is `Y ≥ 0, X ≤ 0` on the tube. -/
 theorem circTube_edge_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
     (hx : sphereCircleProj x ∈ circTubeBase e) :
     x.val ∈ sphereEdgeBundle.wholeComponent e.component ↔
@@ -493,7 +431,6 @@ theorem circTube_edge_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomai
     rw [circTube_height hx']
     constructor <;> intro h <;> linarith
 
-/-- **Region side**: the circle region is `X ≥ 0, Y ≥ 0` on the tube. -/
 theorem circTube_region_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
     (hx : sphereCircleProj x ∈ circTubeBase e) :
     x.val ∈ sphereCircleBundle.region ↔
@@ -508,7 +445,6 @@ theorem circTube_region_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDom
   exact and_congr (circSlack_mem_Icc_iff false _ (circCoordL_pos false (sphereCircleProj x)) hx'.2.2.1)
     (circSlack_mem_Icc_iff true _ (circCoordL_pos true (sphereCircleProj x)) hx'.2.2.2)
 
-/-- **The descended equation** on a corner tube. -/
 theorem circTube_residual_descended {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
     (hx : sphereCircleProj x ∈ circTubeBase e) :
     sphereSlimPieces.residualFn (J.horizontal e) x.val =
@@ -516,9 +452,6 @@ theorem circTube_residual_descended {e : sphereEdgeBundle.EdgeEnd} {x : sphereCi
   rw [horizontal_eq_circEndLabel J e, residualFn_circDomain]
   exact circTube_descended hx
 
-/-! ## The labelled corner tubes -/
-
-/-- **The S³ labelled corner tubes** for every joint junction structure `J`. -/
 def sphereLabelledTubes : LabelledCornerTubes J where
   base := circTubeBase
   rimBase_mem e := by
@@ -558,4 +491,4 @@ theorem sphereLabelledTubes_chart (e : sphereEdgeBundle.EdgeEnd) :
     (sphereLabelledTubes J).chart e = circTubeChart e :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

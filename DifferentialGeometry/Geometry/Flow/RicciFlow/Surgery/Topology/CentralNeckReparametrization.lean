@@ -11,8 +11,8 @@ variable {M : Type*} {ι : Type*} {δ : ι → ℝ}
 
 theorem removedSlab_eq_of_central_sphere_reparametrization {d : ℝ}
     {f g : bufferedCylinder d → M}
-    (e : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2 ≃
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2)
+    (e : DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2 ≃
+      DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2)
     (hmap : ∀ z ∈ centralDomain d, g z = f ⟨(e z.val.1, z.val.2), z.property⟩) :
     removedSlab g = removedSlab f := by
   apply Subset.antisymm
@@ -27,8 +27,8 @@ theorem removedSlab_eq_of_central_sphere_reparametrization {d : ℝ}
 
 theorem cutCore_eq_of_central_sphere_reparametrization
     {f g : ∀ i : ι, bufferedCylinder (δ i) → M}
-    (e : ι → (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2 ≃
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2))
+    (e : ι → (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2 ≃
+      DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2))
     (hmap : ∀ i z, z ∈ centralDomain (δ i) → g i z = f i ⟨(e i z.val.1, z.val.2), z.property⟩) :
     cutCore g = cutCore f := by
   unfold cutCore

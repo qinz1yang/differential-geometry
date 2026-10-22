@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparis
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
 import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
-/-!
-# S-CH11-FIX9 port of astra `TracedRegionVolume`（`PortC11P`）
-
-来源：donor `TracedRegionVolume.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* 文件里 `riemannianVolumeMeasure ThreeModel P.Carrier …` 需要 `MeasurableSpace` / `BorelSpace`
-  实例，而 `OrientedThreeStage.Carrier` 没有全局实例（同目录 `EventReducedDensity` /
-  `EventTimeNonaccumulation` 都用 `private local instance … := borel _` 补）→ 在 `universe u` 后
-  加两条同样的 `private local instance`；
-* `hpU`：`rw [hU]` 的目标是 `Opens` 成员 `p ∈ U`，不含 `↑U` → `rw [← SetLike.mem_coe, hU]`；
-* `htime`：`sub_nonneg.mpr hvt` 的 `hvt : v ≤ t` 是 `Icc` 子类型的序，elaborator 去找子类型的
-  `AddGroup` → `sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt)`。
-* `hterminal` 的 `simp only [restrictOpen_inner, mfderiv_subtype_val_apply]` 之后剩
-  `(H.stageMetric ↑jt ↑t).inner … = (H.stageMetric (H.activeStage t) ↑t).inner …`
-  （`jt` 是 `let`，`↑jt` 不被 simp 归约）→ 补 `rfl`。
-
-原路径 `TracedRegionVolume` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +12,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -60,8 +40,6 @@ private theorem volume_ball_restrictOpen_eq_of_subset
     (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist g p.val)
       continuous_const).measurableSet hball
 
-/-- Terminal volume ratios persist at earlier points of the same actual trace
-inside a traced region, with a loss depending only on its curvature and depth. -/
 theorem volume_ball_ge_along_trace_of_isTracedRegion
     (H : ObservedHistory.{u}) (t v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ t)
     (p : (H.stageAt t).Carrier) {ρ τ K κ R r : ℝ} (hK : 0 ≤ K)
@@ -199,4 +177,4 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
           hexp, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
   rwa [hcoef] at hlower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

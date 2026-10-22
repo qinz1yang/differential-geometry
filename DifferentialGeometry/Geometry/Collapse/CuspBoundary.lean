@@ -8,7 +8,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
-open GC.Endpoint Bundle
+open DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -36,7 +36,7 @@ structure CuspEmbedding (W : CompactCarrier.{u})
   isEmbedding : _root_.Topology.IsEmbedding (fun p : cuspDomain => toFun p)
   immersion : ∀ p ∈ cuspDomain,
     Function.Injective (mfderiv halfCollarModel W.model toFun p)
-  boundary_image : Set.range (fun t : Torus => toFun (t, halfZero)) = X
+  boundary_image : Set.range (fun t : Topology.Torus => toFun (t, halfZero)) = X
   boundary_preimage : ∀ {p}, p ∈ cuspDomain →
     (toFun p ∈ W.model.boundary W.Carrier ↔ p.2.val 0 = 0)
   metric_error : cuspMetricErrorBound g K δ cusp toFun
@@ -84,7 +84,6 @@ theorem distanceToBoundary_eq_top_of_boundary_empty (W : CompactCarrier.{u}) (g 
     rw [h]
     exact Set.isEmpty_coe_sort.mpr rfl
   exact iInf_of_empty _
-
 
 def CuspEmbedding.restrictOrder {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K K' : ℕ} {δ : ℝ}

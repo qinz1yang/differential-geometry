@@ -3,15 +3,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter
@@ -22,7 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 def riemannianAreaDensity (g : SmoothRiemannianMetric I M) (u : ℂ → M) (z : ℂ) : ℝ :=
   tangentTwoJacobian g (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ))
@@ -55,8 +45,6 @@ theorem riemannianAreaDensity_congr (g : SmoothRiemannianMetric I M)
   unfold riemannianAreaDensity tangentTwoJacobian
   rw [h.mfderiv_eq, h.eq_of_nhds]
   rfl
-
-
 
 theorem tangentTwoJacobian_mono (g h : SmoothRiemannianMetric I M) {x : M}
     (hgh : ∀ v : TangentSpace I x, g.inner x v v ≤ h.inner x v v)
@@ -94,8 +82,6 @@ section Chart
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace E N]
   [IsManifold 𝓘(ℝ, E) ∞ N]
 
-
-
 def chartAreaDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (p : N)
     (ξ : E) (A : ℂ →L[ℝ] E) : ℝ :=
   tangentTwoJacobian g
@@ -108,8 +94,6 @@ theorem chart_reconstruction_eventuallyEq {u : ℂ → N} {z : ℂ} (p : N)
     ((chartAt E p).symm ∘ ((chartAt E p) ∘ u)) =ᶠ[𝓝 z] u := by
   filter_upwards [hu ((chartAt E p).open_source.mem_nhds hp)] with w hw
   exact (chartAt E p).left_inv hw
-
-
 
 theorem mdifferentiableAt_iff_differentiableAt_chart {u : ℂ → N} {z : ℂ}
     (p : N) (hu : ContinuousAt u z) (hp : u z ∈ (chartAt E p).source) :
@@ -126,7 +110,6 @@ theorem mdifferentiableAt_iff_differentiableAt_chart {u : ℂ → N} {z : ℂ}
     exact hh.congr_of_eventuallyEq (chart_reconstruction_eventuallyEq p hu hp).symm
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannianAreaDensity_eq_chart (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {u : ℂ → N} {z : ℂ} (p : N) (hu : ContinuousAt u z)

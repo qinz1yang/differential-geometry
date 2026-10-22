@@ -8,11 +8,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uPositiveStages
@@ -112,7 +112,6 @@ private theorem exists_positive_regularized_stage_interval
   · intro i hilast
     rw [Real.sqrt_pos, sub_pos]
     exact (hcharacter i.succ hilast).symm
-
 
 private theorem exists_smooth_terminal_stage_piece
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -286,7 +285,6 @@ private theorem exists_smooth_terminal_stage_piece
   rw [uIoo_of_le hbV.le] at hr
   exact hbetaEq (Ioo_subset_Icc_self hr)
 
-
 private theorem exists_separated_positive_event_collars
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
     {T v b : ℝ} (hb : b ∈ Ioo 0 v)
@@ -420,7 +418,6 @@ private theorem exists_separated_positive_event_collars
         le_antisymm (le_of_not_gt hw) (Real.sqrt_nonneg _)
       rw [hzero]
       exact ne_of_gt ha.1
-
 
 private theorem exists_positive_prefix_survivor_collars
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -569,7 +566,6 @@ private theorem exists_positive_prefix_survivor_collars
     · intro i j hij
       exact hdisj (fun heq => hij (ep.injective heq))
 
-
 private theorem exists_reverse_stage_event_equivs
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
     let N := last.val - first.val;
@@ -657,7 +653,6 @@ private theorem exists_reverse_stage_event_equivs
   · intro F
     exact (e.sum_comp F).symm
 
-
 private theorem exists_strict_collar_endpoint_list
     {N : ℕ} (a b v : ℝ) (c d : Fin N → ℝ)
     (hab : a < b) (hbv : b < v)
@@ -738,7 +733,6 @@ private theorem exists_strict_collar_endpoint_list
         · have his : i.succ = ⟨2 * N + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k] at hk; omega)
           rw [his, hsb]
           exact hdb k
-
 
 private theorem exists_ordered_positive_stage_pieces
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -883,7 +877,6 @@ private theorem exists_ordered_positive_stage_pieces
           (e l).val (e l).property.1]
       exact (hc (e l)).2.1
 
-
 private theorem exists_ordered_prefix_piece_intervals
     (H : ObservedHistory.{u}) (first cut : Fin (H.eventCount + 1)) (hfc : first ≤ cut)
     {T v b : ℝ} (hcut : T ∈ Ioc (H.time cut) (H.stageEndTime cut))
@@ -986,11 +979,6 @@ private theorem exists_ordered_prefix_piece_intervals
       rw [← hleft, ← hright]
       exact ⟨(hgap k).1, hs (by change 2 * k.val < 2 * k.val + 1; omega), (hgap k).2⟩
 
-
-/-- From one original fixed-endpoint attained action, choose the actual smooth
-terminal piece, original physical survivor lifts, and a positive collar reserve.
-All these witnesses are fixed before the cutoff is chosen. The terminal
-velocity is the original curve's velocity, obtained from its C1 germ at v. -/
 theorem exists_physical_collar_reserve_of_attained_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T B v : ℝ} (hv : 0 < v)
@@ -1198,4 +1186,4 @@ theorem exists_physical_collar_reserve_of_attained_action
   exact ⟨lo, hi, s, hs, hs0, hsv, hsb, hsO, hsS, hlo, hhi, hjoin, hgap,
     hupperCut, hboundsCut, hprefixAC⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

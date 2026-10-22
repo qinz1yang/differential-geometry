@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedLimit
 
-/-!
-# CH12-O3, group 4a: the traced (chain-trace) KL70.2 chain with a local terminal volume test
-
-The surgery-tolerant kernel of the tree (`ST/BoundedCurvatureAtDistanceSliceTerminal.lean:249`,
-which replaces the window premise `H.time last ≤ t - Λ/R` by backward chain traces and
-`¬ CapWindowPoint`) consumes noncollapsing through the same two volume leaves.  Copies:
-
-* `exists_pointed_convergence_at_scalar_escape_of_traced_buffer_local_O3` (`TracedLimit:47`);
-* `exists_local_backward_limit_at_final_slab_end_of_trace_chains_local_O3` (`TracedCone:182`,
-  + input `hnear`), `…_of_eventual_traces_local_O3` (`:380`, eventual `hnear`),
-  `final_slab_punctured_cone_end_exclusion_of_trace_chains_local_O3` (`:493`, re-indexing via
-  `exists_reindex_near_O3`);
-* `exists_normalized_scalar_bound_of_chain_traces_local_O3` (`TracedPositive:97`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,12 +11,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -321,8 +306,6 @@ theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_local_O3
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-
-
 theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_local_O3
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -555,7 +538,6 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_local_O3
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-
 theorem exists_local_backward_limit_at_final_slab_end_of_eventual_traces_local_O3
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -675,7 +657,6 @@ theorem exists_local_backward_limit_at_final_slab_end_of_eventual_traces_local_O
     hloc hW (hf.comp hψ) Pl (F.compSubseq ψ hψ) (M.compSubseq ψ hψ) hcan' W xW hR₀ hQW
     hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1) hD
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
-
 
 theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_local_O3
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -941,8 +922,6 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_local_O3
     rw [hdistH, hdistP] at h
     exact h
 
-
-
 theorem exists_normalized_scalar_bound_of_chain_traces_local_O3
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -1120,5 +1099,4 @@ theorem exists_normalized_scalar_bound_of_chain_traces_local_O3
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

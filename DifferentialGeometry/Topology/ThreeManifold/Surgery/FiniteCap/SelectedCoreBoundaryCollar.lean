@@ -2,10 +2,6 @@ import DifferentialGeometry.Topology.ClopenSubtypeFrontier
 import DifferentialGeometry.Topology.VanKampen.SigmaBoundaryCollars
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereCollarSelection
 
-/-!
-# SelectedCoreBoundaryCollar
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace

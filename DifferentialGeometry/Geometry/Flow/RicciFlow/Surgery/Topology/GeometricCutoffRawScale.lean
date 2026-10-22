@@ -6,10 +6,9 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-/-- A fine raw cap retains the scale bound of its actual original cutoff record. -/
 theorem GeometricCutoffRecord.raw_scale_gt_of_recent_nominal_bound
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
@@ -54,4 +53,4 @@ theorem GeometricCutoffRecord.raw_scale_gt_of_recent_nominal_bound
   rw [hmatch]
   nlinarith only [hscale, hlow, mul_pos hCpos hQ]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

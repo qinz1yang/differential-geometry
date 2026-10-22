@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -53,7 +53,6 @@ private theorem TerminalLimitMetric.extendedScalar_deriv_eq_incoming
     (G.equation.scalarTime (K := Ioo a s) ⟨hac.trans_lt ht.1, ht.2⟩
       Ioo_subset_Ico_self x.val).differentiableAt (Ioo_mem_nhds (hac.trans_lt ht.1) ht.2)
   exact heq.deriv_eq.trans (hd.derivWithin (uniqueDiffWithinAt_Iic t)).symm
-
 
 theorem TerminalLimitMetric.abs_scalar_time_derivWithin_le_of_incoming_bound
     (L : G.TerminalLimitMetric) {c C q : ℝ} (hac : a ≤ c) (hcs : c < s)
@@ -210,6 +209,6 @@ theorem TerminalLimitMetric.scalar_derivative_bounds_of_canonical_on_time_window
   · exact L.abs_scalar_time_derivWithin_le_of_incoming_bound hac hcs x hq
       (fun t ht hqt => (hcanonical x.val t ht hqt).some.time_derivative)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end

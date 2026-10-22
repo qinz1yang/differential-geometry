@@ -1,34 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawPrefixFineRecords
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawPrefixFineRecordsPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
 
-/-!
-# S-CH11-FIX7 port of astra `BoundedHistoryEvents`（`PortC11P`）
-
-来源：donor `BoundedHistoryEvents.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 3 个 error（`RawPrefixFineRecords` 落地后暴露）；本 port 只做 elaboration
-层面修补（no statement / definition / proof idea altered）：
-* `exists_unique_original_event_of_birth_le_prefix_horizon`：`exact congrArg Fin.val hi'`
-  期望类型是 `i' = i` 的 `Fin.val` 版，先 `have hval := congrArg Fin.val hi'` 再 `exact hval`
-  （让 `congrArg` 在不带期望类型的情形下 elaborate）。
-* `exists_fixed_history_for_bounded_event_queries`：两处 `rw [F.tower.horizon_eq]` 找不到
-  `(F.tower.history ?n).horizon`（目标写的是 `….toHistory.horizon`），先 `change` 成
-  `(F.tower.history N).horizon ≤ (F.tower.history n).horizon` 与
-  `(N : ℝ) ≤ (F.tower.history n).horizon`（defeq）再 `rw`。
--/
-
-/-! Original events below a fixed observation horizon. The actual presentation
-prefix excludes additional early events; the separate raw prefix retains the
-literal old event, metric curves and arbitrary original fine records. -/
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-namespace GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- The closed horizon endpoint is included: every event born by the original
-horizon already has an original index. A raw initial embedding alone would
-not establish this assertion. -/
 theorem event_index_lt_of_birth_le_prefix_horizon
     {H J : ObservedHistory.{u}} (hprefix : H.IsPrefixOf J)
     (j : Fin J.eventCount) (hj : J.time j.succ ≤ H.horizon) :
@@ -40,8 +19,6 @@ theorem event_index_lt_of_birth_le_prefix_horizon
   have hindex : j.val + 1 ≤ (J.activeStage t).val := hstage
   omega
 
-/-- The same later event has a unique original index. The literal raw-prefix
-cast and the presentation-prefix count agree because both retain its value. -/
 theorem exists_unique_original_event_of_birth_le_prefix_horizon
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     (hprefix : H.toHistory.IsPrefixOf J.toHistory)
@@ -68,8 +45,6 @@ private theorem metric_data_of_retained_event_heq
   cases eq_of_heq hE
   exact ⟨fun _ => HEq.rfl, HEq.rfl, HEq.rfl⟩
 
-/-- The old metric curves and endpoint metrics are transported without any
-cutoff-record input. This is literal event preservation, not flow uniqueness. -/
 theorem raw_prefix_incoming_metric_data
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     (i : Fin H.eventCount) :
@@ -84,9 +59,6 @@ theorem raw_prefix_incoming_metric_data
     (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i)
 
-/-- The full old incoming curve, terminal limit and output metric survive
-literally. The transported original record retains all five geometric fields;
-it is not identified with an independently chosen later coarse record. -/
 theorem raw_prefix_original_event_data
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     (i : Fin H.eventCount) {p : CutoffParameters}
@@ -110,12 +82,9 @@ theorem raw_prefix_original_event_data
   exact ⟨I.time_eq i.castSucc, I.time_eq i.succ, I.stage_eq i.castSucc,
     I.stage_eq i.succ, hincoming, hterminal, houtput, I.transportRecord_preserves R⟩
 
-/-- A fixed physical horizon chooses ONE original finite observation before all
-queried later observations and events. Every birth at or below Tmax is the
-literal cast of a unique event in that original history. -/
 theorem exists_fixed_history_for_bounded_event_queries
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (step : ∀ n, RawInitialPrefix (F.tower.history n) (F.tower.history (n + 1)))
     (Tmax : ℝ) :
     ∃ N : ℕ, Tmax < (N : ℝ) ∧
@@ -151,4 +120,4 @@ theorem exists_fixed_history_for_bounded_event_queries
   rw [F.tower.horizon_eq]
   exact hj.trans hTN.le
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -1,17 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBase
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBasePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceData
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Transport only the indices of the same selected prepared class. -/
 private theorem distance_extension_of_same_prepared_class
     {pBase : CutoffParameters} {C : ClosedBirthConstants} {Cdist : ℝ≥0}
     {P Q : OrientedThreeStage.{u}} {g : P.Metric} {g' : Q.Metric} {B B' : ℝ}
@@ -25,7 +24,6 @@ private theorem distance_extension_of_same_prepared_class
   cases (eq_of_heq hK)
   exact h
 
-/-- The original marked zero state, retaining its actual prepared callback. -/
 theorem exists_prepared_spatial_base_with_distance_scalars_and_small_test_margin
     (Cdist : ℝ≥0) (cMax : ℝ) (hcMax : 0 < cMax)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -59,7 +57,6 @@ theorem exists_prepared_spatial_base_with_distance_scalars_and_small_test_margin
   · exact distance_extension_of_same_prepared_class hStage.symm hMetric.symm
       (by rw [hShift, sub_zero]) hPrepared.symm hprepared
 
-/-- Retain the original distance API by forgetting only the additional margin. -/
 theorem exists_prepared_spatial_base_with_distance_scalars
     (Cdist : ℝ≥0)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -84,4 +81,4 @@ theorem exists_prepared_spatial_base_with_distance_scalars
   exact ⟨S, hDistance, hHistory, hInitial, hStage, hMetric, hNative, hNativeInitial,
     hParameters, hPrepared, hShift, hOffset, hRadius, hDelta, hNeck⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -1,26 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentReduce
 
-/-!
-# Surjectivity of the cone-fold descent
-
-A point `x` of `PlaneLift × S¹` over the upper half `basePlus` of the filled base is the image
-under `totalMap` of a point over the triangle (`exists_totalMap_eq`): if `conePoint x = f z` with
-`z ≠ v`, the fibre coordinate is chosen so that `baseMap = coneChart x`, and `coneLift ∘ coneChart
-= id`; over the apex `x = (0, w)` is a value of the tube map on the central fibre. Points over the
-lower half are conjugates of such points, and the conjugate preimage lies off wall 0 (where `f` is
-real), so its flip is a preimage under `mirrorMap`. Hence `foldMap` is onto the interior of the
-filled carrier (`foldMap_surjective`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem ConeFilling.down_eq_zero_of_conePoint_eq (c : ConeFilling) {x : PlaneLift.{u} × Circle}
     (hx : c.conePoint x = 3 / 2) : x.1.down = 0 := by
@@ -127,4 +115,4 @@ theorem foldMap_surjective (hσ : σ.θ₂ = 0) : Function.Surjective (D.foldMap
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

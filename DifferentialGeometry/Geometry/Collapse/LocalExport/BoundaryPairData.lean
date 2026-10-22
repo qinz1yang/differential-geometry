@@ -3,31 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02SequenceBinding
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 
-/-!
-# LC88 / BCP04, packet P3 start: LFR14's inputs at eligible pairs of the completion (BDRY-2, G11)
-
-Review 45 §1.5 and §4.2 (LPA02 row): the first paragraph of LPA02 for the completed interior
-`(W°, d_ĝ)` (cut height `4`) of a boundary counterexample sequence, at ELIGIBLE pairs only:
-centres `q` with `D(q) > 5` and radii `0 < r ≤ 2 r_q^g(w')` of the ORIGINAL first volume scale.
-* `bsa06_pair_BDRY2`: BSA06 and BCP04.a at ONE pair `(p, r)` of the original carrier (the proof of
-  `bsa06_clauses_of_scale` without a scale function);
-* `completion_pair_data_BDRY2`: at an eligible pair, every normalized ball of radius `R ≤ n/8` of
-  `r⁻² ĝ` is the normalized ball of `r⁻² g` and inherits its sectional, derivative and volume data;
-* `lpa02_normalized_sequence_hypotheses_boundary_BDRY2` (consumer): LFR14's eventual hypotheses
-  (the form of `lpa02_normalized_sequence_hypotheses`) for every sequence of eligible pairs, with
-  the
-  derivative profile `2^{K+2} A'(2R+2, w')`, `A' = boundaryDerivativeConstant A K`, and the growing
-  sectional radius `n/8` (`∀ R, eventually` — review 45 §1.5).
-The scale is never recomputed on the completion; no curvature radius is transferred.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold Real Bundle
 open scoped ENNReal Manifold Topology ContDiff
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
 
@@ -45,7 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- The volume of the unit ball of `ρ⁻² g` is `vol_g B(p, ρ)/ρ³` (dimension three). -/
 theorem ballVolume_normalizedCenterMetric_one_BDRY2 (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ) (p : M) :
     (ballVolume (normalizedCenterMetric g ρ hρ) p 1).toReal =
@@ -61,10 +42,6 @@ theorem ballVolume_normalizedCenterMetric_one_BDRY2 (hdim : Module.finrank ℝ E
 
 end Volume
 
-/-! ### BSA06 and BCP04.a at one pair -/
-
-/-- **BSA06 and BCP04.a at one pair `(p, r)`, `0 < r ≤ 2 r_p(w')`** (the proof of
-`bsa06_clauses_of_scale`, read at one radius instead of a scale function). -/
 theorem bsa06_pair_BDRY2 :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
@@ -109,11 +86,8 @@ theorem bsa06_pair_BDRY2 :
     exact ENNReal.ofReal_pos.mp hd
   exact mul_div_add_three_lt_distance_div_scale hD hRD h2nu hr hru
 
-/-! ### The completion at an eligible pair -/
-
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
-/-- The interior of a connected carrier, as a local instance (G2's connectedness). -/
 local instance connectedSpace_interior_BDRY2 (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] :
     ConnectedSpace (W.pieceInterior ⊤) :=
   connectedSpace_pieceInterior_top_BDRY1 W
@@ -122,7 +96,6 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-/-- A complete completion makes the interior a complete metric space for `d_ĝ`. -/
 theorem completeSpace_completion_BDRY2 (hcomplete : RiemannianMetricComplete (I := 𝓡 3) ĝ) :
     @CompleteSpace (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toUniformSpace := by
   let : RiemannianBundle (fun x : W.pieceInterior ⊤ => TangentSpace (𝓡 3) x) :=
@@ -132,10 +105,6 @@ theorem completeSpace_completion_BDRY2 (hcomplete : RiemannianMetricComplete (I 
     ⟨ĝ.inner, ĝ.contMDiff.continuous, fun _ _ _ => rfl⟩
   exact hcomplete.complete
 
-/-- **The completion at an eligible pair (P3).** For `ĝ = g°` on `{D ≥ 4}`, a centre `q` with
-`D(q) > 5` and a radius `r > 0` with BCP04.a at `(q, r)`: for `0 ≤ R ≤ n/8` the normalized ball of
-radius `R` of `r⁻² ĝ` is that of `r⁻² g` on `W` (inside `{D > 4}`), and every sectional lower bound,
-every curvature-derivative bound and the ball volume of `r⁻² g` there hold for `r⁻² ĝ`. -/
 theorem completion_pair_data_BDRY2
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -190,12 +159,6 @@ theorem completion_pair_data_BDRY2
   · exact (hdata.2.2 q hR hbud).2
 
 omit [ConnectedSpace W.Carrier] in
-/-- **LPA02, first paragraph, on the completed interiors (consumer).** For a boundary counterexample
-sequence, completions `ĝ_n` at cut height `4`, and ANY sequence of eligible pairs `(z_j, r_j)` at
-indices `a j → ∞` (`D(z_j) > 5`, `0 < r_j ≤ 2 r_{z_j}(w')` for the ORIGINAL metric), the normalized
-sources `((W_{a j})°, r_j⁻² ĝ, z_j)` satisfy LFR14's eventual hypotheses: aligned distances, volume
-`≥ v_*` of the unit ball, the derivative profile `2^{K+2} A'(2R+2, w')` on every fixed ball
-eventually, and `sec ≥ -(a_j/4)⁻²` on the ball of radius `a_j/8 → ∞`. -/
 theorem lpa02_normalized_sequence_hypotheses_boundary_BDRY2 :
     ∃ δStar > 0, ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

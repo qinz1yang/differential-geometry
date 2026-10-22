@@ -4,20 +4,6 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
-/-!
-# F3-b (b1)：Gaussian mollifier 是整函数（S-MY-F3B1 G1，后缀 `_F3B1`）
-
-`E` 有限维实内积空间，`volume` 取 `measureSpaceOfInnerProductSpace`。
-- `gaussProfileF3B1 w = c · exp(-‖w‖²)`，`c = (∫ exp(-‖v‖²))⁻¹`，所以 `∫ gaussProfileF3B1 = 1`；
-- `gaussMollifyF3B1 δ f x = ∫ w, gaussProfileF3B1 w • f (x - δ • w)`（`δ`-缩放的 Gaussian 卷积，
-  `δ → 0⁺` 时是 approximate identity）。
-
-**G1 `analyticOnNhd_gaussMollify_F3B1`**：`f : E → F` 连续紧支撑、`δ ≠ 0` ⇒ `gaussMollifyF3B1 δ f`
-在 `univ` 上 `AnalyticOnNhd ℝ`。路线：换元 `y = x - δ w` 得 `∫ y, φ(δ⁻¹(x - y)) • f y`，
-`exp(-s‖x-y‖²) = exp(-s‖x‖²) · exp⟪2s x, y⟫ · exp(-s‖y‖²)`，剩下的 `a ↦ ∫ exp⟪a,y⟫ • g y`
-是 `CompactLaplaceF3B1` 里的整函数。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +18,6 @@ section Kernel
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- 归一化常数 `(∫ exp(-‖v‖²))⁻¹`。 -/
 def gaussConstF3B1 : ℝ := (∫ v : E, Real.exp (-‖v‖ ^ 2))⁻¹
 
 theorem integrable_exp_neg_sq_norm_F3B1 : Integrable (fun v : E => Real.exp (-‖v‖ ^ 2)) := by
@@ -54,7 +39,6 @@ theorem gaussConstF3B1_pos : 0 < gaussConstF3B1 E :=
 
 variable {E}
 
-/-- 归一化 Gaussian 轮廓 `φ(w) = c · exp(-‖w‖²)`，`∫ φ = 1`。 -/
 def gaussProfileF3B1 (w : E) : ℝ := gaussConstF3B1 E * Real.exp (-‖w‖ ^ 2)
 
 theorem gaussProfileF3B1_nonneg (w : E) : 0 ≤ gaussProfileF3B1 w :=
@@ -78,11 +62,9 @@ section Mollifier
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- `δ`-缩放的 Gaussian mollifier：`∫ w, φ(w) • f (x - δ w)`。 -/
 def gaussMollifyF3B1 (δ : ℝ) (f : E → F) (x : E) : F :=
   ∫ w, gaussProfileF3B1 w • f (x - δ • w)
 
-/-- 换元：`M_δ f x = |δⁿ|⁻¹ • ∫ y, φ(δ⁻¹ (x - y)) • f y`（卷积形式）。 -/
 theorem gaussMollifyF3B1_eq_integral_kernel {δ : ℝ} (hδ : δ ≠ 0) (f : E → F) (x : E) :
     gaussMollifyF3B1 δ f x =
       |(δ ^ Module.finrank ℝ E)⁻¹| • ∫ y, gaussProfileF3B1 (δ⁻¹ • (x - y)) • f y := by
@@ -103,7 +85,6 @@ section Factor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- 核的因子分解：`exp(-s‖x-y‖²) = exp(-s‖x‖²) · exp⟪2s x, y⟫ · exp(-s‖y‖²)`。 -/
 theorem exp_neg_mul_sq_norm_sub_F3B1 (s : ℝ) (x y : E) :
     Real.exp (-s * ‖x - y‖ ^ 2) =
       Real.exp (-s * ‖x‖ ^ 2) * Real.exp (⟪(2 * s) • x, y⟫) * Real.exp (-s * ‖y‖ ^ 2) := by
@@ -118,13 +99,10 @@ section Analytic
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **G1：Gaussian mollifier 是整函数。** `f` 连续紧支撑、`δ ≠ 0` ⇒ `x ↦ ∫ w, φ(w) • f (x - δ w)`
-在 `univ` 上 `AnalyticOnNhd ℝ`。 -/
 theorem analyticOnNhd_gaussMollify_F3B1 {δ : ℝ} (hδ : δ ≠ 0) {f : E → F} (hf : Continuous f)
     (hc : HasCompactSupport f) : AnalyticOnNhd ℝ (gaussMollifyF3B1 δ f) univ := by
   set s : ℝ := (δ⁻¹) ^ 2 with hs
   set c : ℝ := gaussConstF3B1 E with hcdef
-  -- 紧支撑连续的 `g y = exp(-s‖y‖²) • f y`
   set g : E → F := fun y => Real.exp (-s * ‖y‖ ^ 2) • f y with hg
   have hgc : Continuous g := by
     refine Continuous.smul ?_ hf

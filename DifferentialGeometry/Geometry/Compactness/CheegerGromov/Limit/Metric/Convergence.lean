@@ -395,7 +395,6 @@ def tailAmbientPointedRiemannianConvergence
   obtain ⟨n₀, hn₀⟩ := tail_metric_deriv_norm_sup_lt (I := I) b j₀ Ψ g hU gInf hclose ε hε p
   exact ⟨n₀, fun n hn K _ => hn₀ n hn K⟩
 
-
 end ApproxData
 
 end CheegerGromovCompactness

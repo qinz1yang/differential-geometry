@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
 
-/-!
-# The divergence form of the curvature of a surface coefficient field
-
-For a `C²` positive symmetric coefficient field `b` on a two-dimensional space `E` and a basis
-`(v₁, v₂)` of `E`, the chart curvature times the area density is a divergence:
-
-`coefficientSectional b y v₁ v₂ * √(EG − F²) = ∂₂ P − ∂₁ Q`,
-
-with the explicit potentials `P = surfaceConnectionP b v₁ v₂`, `Q = surfaceConnectionQ b v₁ v₂`
-of `ConnectionPotential.lean` (the connection form of the Gram–Schmidt coframe), and `∂ₖ` the
-derivative along `vₖ`. No frame field or Gauss–Bonnet theorem is used: the curvature numerator is
-computed from the tree's identification of `coefficientRm04` with the curvature of the raised
-Koszul connection (`coefficientRm04_eq_connectionFormCurvature`), differentiating the Koszul
-identity `b(Γ(Y,Z),W) = koszulCov` instead of the inverse Gram matrix, and the resulting rational
-identity is closed by `field_simp; ring` after eliminating `G = (D + F²)/E`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +12,6 @@ namespace DifferentialGeometry.Analysis
 
 section Algebra
 
-/-- The rational identity behind the divergence form (`W = √(EG − F²)`; `a, c` and `a', c'` are
-the coordinates of `Γ(v₂, v₂)` and `Γ(v₁, v₂)` in the basis `(v₁, v₂)`). -/
 private theorem divergence_algebra
     {E F G E1 E2 F1 F2 G1 G2 E12 E22 F12 G11 W a c a' c' : ℝ}
     (hE : 0 < E) (hW : 0 < W) (hG : G = (W ^ 2 + F ^ 2) / E)
@@ -162,8 +143,6 @@ section Divergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- In a two-dimensional space a linearly independent pair spans: every vector has
-coordinates. -/
 theorem exists_smul_add_smul_eq_of_finrank_eq_two (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
     (hli : LinearIndependent ℝ ![v₁, v₂]) (x : E) : ∃ a c : ℝ, a • v₁ + c • v₂ = x := by
   have htop : Submodule.span ℝ (Set.range ![v₁, v₂]) = ⊤ :=
@@ -174,8 +153,6 @@ theorem exists_smul_add_smul_eq_of_finrank_eq_two (hE : Module.finrank ℝ E = 2
     exact Submodule.mem_top
   exact Submodule.mem_span_pair.mp hx
 
-/-- The curvature numerator `R(v₁, v₂, v₂, v₁)` in terms of the first and second jets of `b`
-and the coordinates of two Christoffel vectors. -/
 private theorem coefficientRm04_eq_jet (hE : Module.finrank ℝ E = 2)
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂])
@@ -275,9 +252,6 @@ private theorem coefficientRm04_eq_jet (hE : Module.finrank ℝ E = 2)
   rw [hB1 v₁ v₂ v₁, hB1 v₂ v₂ v₁, hSch v₁ v₂, hB2 v₂ v₁ v₂ v₁]
   ring
 
-/-- **Divergence form of the curvature (dimension two).** For a `C²` positive symmetric
-coefficient field and a basis `(v₁, v₂)`, `K √(EG − F²) = ∂₂ P − ∂₁ Q` with the explicit
-connection-form potentials `P = surfaceConnectionP b v₁ v₂`, `Q = surfaceConnectionQ b v₁ v₂`. -/
 theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E = 2)
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂])
@@ -362,8 +336,6 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
     (E22 := fderiv ℝ (fderiv ℝ b) y v₂ v₂ v₁ v₁) (F12 := fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₂)
     (G11 := fderiv ℝ (fderiv ℝ b) y v₁ v₁ v₂ v₂) hEpos hW hG h1 h2 h3 h4
 
-/-- The sheet form: existence of `C¹` potentials, periodic along every period of `b`, with
-`K √(EG − F²) = ∂₂ P − ∂₁ Q` (the potentials are `surfaceConnectionP`, `surfaceConnectionQ`). -/
 theorem exists_divergence_form_coefficientSectional (hE : Module.finrank ℝ E = 2)
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂]) :

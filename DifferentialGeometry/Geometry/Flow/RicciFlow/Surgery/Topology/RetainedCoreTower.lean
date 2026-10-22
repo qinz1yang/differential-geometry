@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -346,13 +346,13 @@ theorem exists_coreCompatible_extinct_tower_of_isEmpty (P : OrientedThreeStage.{
 
 end RetainedCoreObservationTower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem hasCoreCompatibleObservationTower_of_retainedCoreTower
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
@@ -410,4 +410,4 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower
   exists_poincare_controlled_extinction_of_coreCompatible M g
     (hasCoreCompatibleObservationTower_of_retainedCoreTower M g T hc hctrl hextinct)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

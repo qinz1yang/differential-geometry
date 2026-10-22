@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Curvature.DiskGauss
 import DifferentialGeometry.Geometry.Curvature.CompactSectionalBound
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -17,8 +15,6 @@ open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
-
-
 
 def diskMapSectionalDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
   sectionalCurvature g (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I) *
@@ -80,8 +76,6 @@ theorem contDiffOn_diskMapCurvatureNumerator
     (V := fun z => diskMapPartial U z 1)
     (W := fun z => diskMapPartial U z Complex.I) hU (hV 1) (hV Complex.I)
 
-
-
 theorem DiskMapConformalAt.sectionalDensity_eq_riemann_div
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
     (hc : DiskMapConformalAt g U z) :
@@ -93,8 +87,6 @@ theorem DiskMapConformalAt.sectionalDensity_eq_riemann_div
   have h := hc.sectional_mul_coefficient
   rw [g.symm (U z)] at h
   exact h
-
-
 
 theorem exists_norm_diskMapSectionalDensity_le [CompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -108,9 +100,6 @@ theorem exists_norm_diskMapSectionalDensity_le [CompactSpace M]
   simpa only [diskMapSectionalDensity, norm_mul, Real.norm_eq_abs,
     abs_of_nonneg (diskMapConformalCoefficient_nonneg g U q)] using
     mul_le_mul_of_nonneg_right h (diskMapConformalCoefficient_nonneg g U q)
-
-
-
 
 theorem continuousOn_diskMapSectionalDensity [CompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s K : Set ℂ}
@@ -133,9 +122,6 @@ theorem continuousOn_diskMapSectionalDensity [CompactSpace M]
   · exact ((hR z hz).div (ha z hz) hzero).congr
       (fun q hq => (hconf q hq).sectionalDensity_eq_riemann_div)
       (hconf z hz).sectionalDensity_eq_riemann_div
-
-
-
 
 theorem integrableOn_diskMapSectionalDensity [CompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s K : Set ℂ}

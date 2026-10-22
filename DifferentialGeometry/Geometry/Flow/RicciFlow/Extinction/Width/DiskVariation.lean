@@ -20,14 +20,13 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
 def diskLogPotential (kappa : ℂ → ℝ) (z : ℂ) : ℝ :=
   -(2 * Real.pi)⁻¹ * ∫ w in Metric.closedBall (0 : ℂ) 1,
     kappa w * (Real.log ‖z - w‖ + Real.log ‖1 - star w * z‖)
-
 
 def diskBoundaryCurve : CurveMap ℂ := fun z _ => (diskBoundary z : ℂ)
 
@@ -267,7 +266,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-
 def SmoothDisk.conformalFactor (u : SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (z : Disk) : ℝ :=
   g.inner (u.map z) (u.differential z 1) (u.differential z 1)
@@ -285,19 +283,16 @@ def SmoothDisk.inwardConormal (u : SmoothDisk (I := I) (Q := Q))
     -(Real.sqrt (u.conformalFactor g z))⁻¹ • u.differential z (z : ℂ)
   else 0
 
-
 def SmoothDisk.boundarySpeed (u : SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (x : ℝ) : ℝ :=
   let z := diskBoundary (x : Surgery.Topology.Circle)
   let V := u.differential z ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ)))
   Real.sqrt (g.inner (u.map z) V V)
 
-
 def SmoothDisk.boundaryFluxDensity (u : SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (V : ∀ z : Disk, TangentSpace I (u.map z)) (x : ℝ) : ℝ :=
     let z := diskBoundary (x : Surgery.Topology.Circle)
     g.inner (u.map z) (V z) (u.inwardConormal g z) * u.boundarySpeed g x
-
 
 def SmoothDisk.boundaryFlux (u : SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (V : ∀ z : Disk, TangentSpace I (u.map z)) : ℝ :=
@@ -483,10 +478,8 @@ def SmoothDisk.isotopyVelocity (u : SmoothDisk (I := I) (Q := Q))
   simpa only [hid] using
     mfderivWithin 𝓘(ℝ, ℝ) I (fun t => Phi t (u.map z)) J t₀ 1
 
-
 def SmoothDisk.transportedArea (u : SmoothDisk (I := I) (Q := Q))
     (g : ℝ → SmoothRiemannianMetric I Q) (Phi : ℝ → Diffeomorph I I Q Q ∞) (t : ℝ) : ℝ :=
   diskArea (g t) (fun z => Phi t (u.map z))
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

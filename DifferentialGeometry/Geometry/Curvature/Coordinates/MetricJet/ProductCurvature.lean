@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
 
-/-!
-# Coefficient curvature of a product with a flat factor
-
-For the coefficient field `⟪a.1, a'.1⟫ + c y.2 a.2 a'.2` on `F × P`, the coefficient curvature
-on vectors tangent to the `P` factor is the coefficient curvature of `c`. The Christoffel form of
-the product is `(0, Γ_c)`; the slice inclusion `p ↦ (u, p)` is therefore parallel, and the
-cross-space intertwining lemma for connection-form curvature gives the identity.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +13,6 @@ variable {F P : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteD
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ P] in
-/-- Regularity of a product coefficient field, read off from its `P` factor. -/
 theorem contDiffOn_prod_coefficient {W : Set P} {c : P → P →L[ℝ] P →L[ℝ] ℝ} {n : ℕ∞ω}
     (hc : ContDiffOn ℝ n c W) {b : F × P → (F × P) →L[ℝ] (F × P) →L[ℝ] ℝ}
     (hb : ∀ y : F × P, y.2 ∈ W → ∀ a a' : F × P, b y a a' = inner ℝ a.1 a'.1 + c y.2 a.2 a'.2)
@@ -70,7 +60,6 @@ theorem isCoercive_prod_coefficient {C : P →L[ℝ] P →L[ℝ] ℝ} (hC : IsCo
       mul_nonneg hk.le (mul_nonneg n2 n2)]
 
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ P] in
-/-- The derivative of a product coefficient field only sees the `P` factor. -/
 theorem fderiv_prod_coefficient_apply {W : Set P} (hW : IsOpen W)
     {c : P → P →L[ℝ] P →L[ℝ] ℝ} (hc : ContDiffOn ℝ 1 c W)
     {b : F × P → (F × P) →L[ℝ] (F × P) →L[ℝ] ℝ}
@@ -100,7 +89,6 @@ theorem fderiv_prod_coefficient_apply {W : Set P} (hW : IsOpen W)
   have h := congrArg (fun L : (F × P) →L[ℝ] ℝ => L d) (h1.unique h2')
   simpa [ev, evP] using h
 
-/-- The Christoffel form of a product with a flat factor. -/
 theorem raisedKoszulOp_prod_coefficient {W : Set P} (hW : IsOpen W)
     {c : P → P →L[ℝ] P →L[ℝ] ℝ} (hc : ContDiffOn ℝ 1 c W)
     (hcco : ∀ z ∈ W, IsCoercive (c z))
@@ -167,7 +155,6 @@ private theorem connectionFormCurvature_prod_slice (u₀ : F) (z₀ : P)
   rw [← h3, hZ]
   rfl
 
-/-- **Coefficient curvature of a product with a flat factor**, on vectors tangent to `P`. -/
 theorem coefficientRm04_prod_snd {W : Set P} (hW : IsOpen W) {c : P → P →L[ℝ] P →L[ℝ] ℝ}
     (hc : ContDiffOn ℝ 2 c W) (hcsymm : ∀ z ∈ W, ∀ u v : P, c z u v = c z v u)
     (hcco : ∀ z ∈ W, IsCoercive (c z)) {b : F × P → (F × P) →L[ℝ] (F × P) →L[ℝ] ℝ}
@@ -208,7 +195,6 @@ theorem coefficientRm04_prod_snd {W : Set P} (hW : IsOpen W) {c : P → P →L[�
   rw [hcurv, hb (u₀, z₀) hy]
   simp only [A, inner_zero_left, zero_add]
 
-/-- **Coefficient sectional curvature of a product with a flat factor**, on `P`-planes. -/
 theorem coefficientSectional_prod_snd {W : Set P} (hW : IsOpen W)
     {c : P → P →L[ℝ] P →L[ℝ] ℝ} (hc : ContDiffOn ℝ 2 c W)
     (hcsymm : ∀ z ∈ W, ∀ u v : P, c z u v = c z v u) (hcco : ∀ z ∈ W, IsCoercive (c z))

@@ -21,10 +21,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Orient the once-chosen strict signed lift of the actual alternate Morrey
-filling, then perform the literal forward-phase splice. The original two
-minima give equal areas, including in the reflected branch; no Morrey record
-for the reflected filling or rank conclusion is assumed. -/
 theorem IMS03Embeddedness.ConsumerAudit.actual_morrey_oriented_forward_phase_splice
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : freeLoop M} {q : C(closedDisk, M)} (hq : IsMorreyDisk G γ q)

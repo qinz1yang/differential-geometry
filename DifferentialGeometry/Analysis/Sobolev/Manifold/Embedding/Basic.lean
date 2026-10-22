@@ -7,7 +7,6 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Topology.Bornology.BoundedOperation
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

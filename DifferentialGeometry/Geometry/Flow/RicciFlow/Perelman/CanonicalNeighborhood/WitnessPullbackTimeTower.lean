@@ -1,16 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialTensorPullback
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -41,7 +40,6 @@ theorem exists_partial_pullback_time_tower
     ⟨Phi.source, Phi.open_source⟩ Subset.rfl A chi hchi hsupp J
     (fun q t ht x _hx => hA q t ht x)
 
-
 theorem exists_closedWindow_pullback_metric_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -64,6 +62,6 @@ theorem exists_closedWindow_pullback_metric_time_tower
   intro t y hy v
   rw [hvalue 0 t y hy v, hzero t, metricTensorField_apply]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

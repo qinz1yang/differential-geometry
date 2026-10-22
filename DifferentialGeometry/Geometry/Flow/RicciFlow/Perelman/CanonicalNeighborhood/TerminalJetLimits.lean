@@ -8,7 +8,7 @@ noncomputable section
 open Filter
 open scoped Topology ContDiff Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 section Calculus
 
@@ -142,4 +142,4 @@ theorem solution_metric_coordinate_jets_tendsto_terminal_of_uniformCauchy
 
 end MetricCoordinates
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

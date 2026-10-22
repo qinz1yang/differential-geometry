@@ -8,7 +8,7 @@ open Set Function Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (DifferentialGeometry.Topology.ClosedCell (m + 1)) :=
@@ -86,4 +86,4 @@ theorem closedCellBallDiffeomorph_sphereToClosedCell (X : SmoothCutCapTransition
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

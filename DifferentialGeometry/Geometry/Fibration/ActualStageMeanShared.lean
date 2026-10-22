@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageMeanInterior
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
 
-/-!
-# One modulus for GAF02 and FC39's register: CFS15 at jet order `K` + interior condition + mean
-
-FC39's register requires of its modulus `D.Ξ j` CFS15's full conclusion at jet order `K`
-(`Cfs15ModulusOut` / `Cfs15ModulusAtV2`, the fields `Ξ_cfs15`, `Ξ_range`), while GAF02's stage maps
-need CFS15's modulus at jet order `0` with EDP01's weighted mean and CFS12's interior condition
-(`cfs15_mean_modulus_GAFS4`). Both are threshold moduli over the same kernel
-`exists_uniform_large_cloud_nearest_blueprint_budget`, so one modulus carries both: the threshold
-predicate is the conjunction, the threshold the minimum.
-
-* `cfs15_shared_modulus_GAFS4 k K`: `θ₁, Ξ` with, for `0 < Γ < θ₁`,
-  `Cfs15ModulusAtV2 k K (5/3) Ξ Γ`, the interior condition and every conclusion of
-  `cfs15_mean_modulus_GAFS4` (verbatim).
-* `cfs15_shared_modulus_out_GAFS4 k K`: consumer — the same `Ξ` satisfies the register's
-  `Cfs15ModulusOut (k) K (5/3) Ξ` (the field `Ξ_cfs15`) and the conclusion of
-  `cfs15_mean_modulus_GAFS4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Manifold Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -121,18 +103,11 @@ private theorem cfs15_shared_threshold_GAFS4 (k K m : ℕ) :
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
   exact (hcd y (hΩ x hx y hyx)).contDiffWithinAt
 
-
 private theorem cfs15_modulus_at_point_GAFS4 (k K : ℕ) (Ξ : ℝ → ℝ) (Γ : ℝ)
     (h : Cfs15ModulusAtV2 k K (5 / 3) (fun _ => Ξ Γ) Γ) :
     Cfs15ModulusAtV2 k K (5 / 3) Ξ Γ := by
   exact h
 
-/-- **The shared stage modulus (CFS15 at jet order `K`, interior condition, EDP01's mean).** For the
-stage dimension `k`, jet order `K` and ratio `B = 5/3` there are `θ₁ > 0` and `Ξ → 0` such that
-for `0 < Γ < θ₁`: CFS15's full conclusion `Cfs15ModulusAtV2 k K (5/3) Ξ Γ` (the register's `Ξ_range`
-form of `cfs15_modulus_row`), CFS12's interior condition `Γ((80B + 31)Ξ(Γ)⁻¹ + 2) < 1`, and every
-conclusion of `cfs15_mean_modulus_GAFS4` (a constant `c_w ≥ 0`, the stage nearest map with value,
-derivative, GAF03's locality and (SMV)) for the same `Ξ`. -/
 theorem cfs15_shared_modulus_GAFS4 (k K : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
@@ -203,10 +178,6 @@ theorem cfs15_shared_modulus_GAFS4 (k K : ℕ) :
   obtain ⟨hm, hK, hA, cw, hcw, hmean⟩ := hstage Γ hΓ hθΓ
   exact ⟨hm, cfs15_modulus_at_point_GAFS4 k K Ξ Γ hK, hA, cw, hcw, hmean⟩
 
-/-- **The shared modulus fills FC39's `Ξ` fields.** The modulus of `cfs15_shared_modulus_GAFS4 k K`
-satisfies the register's field type `Cfs15ModulusOut k K (5/3) Ξ` (`Ξ_cfs15`), and on its range
-`(0, θ₁)` both `Cfs15ModulusAtV2 k K (5/3) Ξ Γ` (`Ξ_range`) and CFS12's interior condition at the
-buffer `Ξ(Γ)⁻¹`. -/
 theorem cfs15_shared_modulus_out_GAFS4 (k K : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Cfs15ModulusOut k K (5 / 3) Ξ ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → Cfs15ModulusAtV2 k K (5 / 3) Ξ Γ ∧

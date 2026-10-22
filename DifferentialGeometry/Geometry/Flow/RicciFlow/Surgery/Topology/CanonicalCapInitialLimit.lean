@@ -2,18 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialTimeConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MarkedWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.AmbientSpatialCap
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Function Bundle Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -291,7 +290,6 @@ theorem exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_deriv
     have hx := hmarks (u i) (hu i)
     change (H i).backwardSurvivorIncomingMap (event i).succ (last i) (hle i) (G i) (Ξ i (u i)) ∈ _ at hx
     rwa [hΞpoint i] at hx
-
 
 theorem exists_uniform_canonical_cap_window_convergence_and_scalar_derivative_bounds_at_vanishing_age
     (N : ℕ) (D r eps : ℝ) (C : ℝ≥0)
@@ -619,4 +617,4 @@ theorem exists_uniform_canonical_cap_window_convergence_at_vanishing_age
     hu, hucap, hΞsmooth, hΞbirth, hΞpoint, hslabs, hlast, hS, hgram, hjets, hzero,
     hmetric, hterminal, hconvergence, hmarked, hcaps⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

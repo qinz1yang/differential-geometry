@@ -1,22 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutFactorMaps
 
-/-!
-The full half collars of the two actual capped punctures glue back to the original signed
-sphere chart, with its genuine local smooth inverse also at the common zero sphere.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}} (c : SphereCutSignedCollars W)
   (hs : ∀ j, (c j).source = sphereSignedCollarSource)
@@ -102,4 +97,4 @@ theorem sphereCutPuncturedFactorCollar_local (p : ClosureSphere.{u} × ℝ)
   rw [he]
   exact (c 0).isLocalDiffeomorphAt _ _ _ ((hs 0).symm ▸ hp)
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

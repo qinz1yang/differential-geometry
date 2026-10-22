@@ -3,22 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
 import DifferentialGeometry.Topology.Covering.ImmersionLift
 
-/-!
-One-sphere side capping on the same actual bounded plug cut and capped components.
-The full collars and all core, cap, retaining and attachment maps are their original restrictions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.GraphManifold.MixedBoundaryCertificate
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   (hlin : E.IsLinearSeam j)
@@ -35,7 +30,7 @@ local notation "D₀" => E.fibrePlugCutComponents h hlin hc hn d hs heq
 local notation "D₁" => E.fibrePlugCapComponents h hlin hc hn d hs heq hρ hρ1 hI havρ
 local notation "port" => E.fibrePlugCutPortEquiv h hc hn
 abbrev plugComponentCutCarrier (i : Fin 2) : CompactCarrier.{u} :=
-  GC.Topology.componentCarrier (boundedPlugCutCarrier d hs)
+  DifferentialGeometry.Topology.componentCarrier (boundedPlugCutCarrier d hs)
     (E.fibrePlugCutComponents h hlin hc hn d hs heq) i
 
 local notation "Cᵢ" i => E.plugComponentCutCarrier h hlin d hs heq hc hn i
@@ -485,4 +480,4 @@ theorem plugSidePunctureHomeomorph_apply (i : Fin 2) (x : (Cᵢ i).Carrier) :
     (B₀).sphereCapCore x.val
   exact E.plugSideCapping_core h hlin d hs hI heq hc hn hρ hρ1 havρ i x
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

@@ -1,27 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDescent
-
-/-!
-# The isometries of the round three-sphere in the Hopf chart
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §3). A
-point of `RoundThree` is a pair `(w₁, w₂)` of complex numbers (`hopfC`); the Hopf
-parametrisation is `hopfParam (z, t) = (e^{it}, z e^{it})/√(1 + |z|²)` (`hopfAmbient_eq`). For
-`(α, β)` with `|α|² + |β|² = 1` the unit quaternion `suQuat α β` acts on the left by
-`(w₁, w₂) ↦ (α w₁ - β w₂, β̄ w₁ + ᾱ w₂)` and the fibre unit by the scalar `e^{is}`
-(`s3Act_suLift_hopfC`). In the chart this is the Möbius map `z ↦ (β̄ + ᾱ z)/(α - β z)` with the
-fibre shift `t ↦ t + s + arg (α - β z)`, wherever `α - β z ≠ 0`
-(`s3Diffeo_suLift_hopfParam`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDescent
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -220,8 +206,8 @@ theorem s3Diffeo_recentreS3 (v : ℂ) (y : ModelCoordinates)
   rfl
 
 theorem screwDiffeomorph_eq (θ s : ℝ) (x : ModelCoordinates) :
-    screwDiffeomorph θ s x = planeRotation θ x + GC.Geometry.fibreShift s := by
-  change planeRotation (θ * ((1 : ℤ) : ℝ)) x + GC.Geometry.fibreShift (s * ((1 : ℤ) : ℝ)) = _
+    screwDiffeomorph θ s x = planeRotation θ x + DifferentialGeometry.Geometry.fibreShift s := by
+  change planeRotation (θ * ((1 : ℤ) : ℝ)) x + DifferentialGeometry.Geometry.fibreShift (s * ((1 : ℤ) : ℝ)) = _
   simp only [Int.cast_one, mul_one]
 
 theorem planeOf_screwDiffeomorph (θ s : ℝ) (x : ModelCoordinates) :
@@ -279,4 +265,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

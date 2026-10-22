@@ -3,35 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenCoreMetric
 
 set_option autoImplicit false
 
-/-!
-HG16 source: `docs/geometrization/blueprint/master207A.tex:18880–18915`
-(the opening proof and its HG17 consumer); task CH12-CX1 in
-`docs/geometrization/chapter12/codex/CODEX-PROMPT-C3a-20261006.md` at `f76cff256`.
-Implementation base: `7570ef23cf047c7f3653ca2b2ffd459b84ef4905`.
-
-The open core carries a pulled-back complete metric, not the restriction of the
-ambient metric. The raw metric has curvature -1/4 and unchanged volume; the
-`InteriorGeometry` wrapper scales it to the curvature -1 Thurston convention.
-The smooth inward collar is extended from the actual cusp embedding. The
-original inward collar is used only to separate ends topologically, because
-its jets need not agree with the cusp parametrization at the boundary.
-No assumption on the truncation level or additional collar data is required.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-  GC.Endpoint GC.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-/-- Identify the whole-piece interior used by `InteriorGeometry` with the
-intrinsic interior used by the geometric opening. -/
 def pieceInteriorTopDiffeo_CX1 (C : CompactCarrier.{u}) :
     Diffeomorph C.model C.model (C.pieceInterior ⊤) C.interior ∞ where
   toFun x := ⟨x.val, x.property.2⟩
@@ -41,7 +24,6 @@ def pieceInteriorTopDiffeo_CX1 (C : CompactCarrier.{u}) :
   contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff C.interior _).mp contMDiff_subtype_val
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff (C.pieceInterior ⊤) _).mp contMDiff_subtype_val
 
-/-- The opening on the standard boundaryless interior atlas. -/
 def truncationInteriorDiffeo_CX1 (T : HyperbolicTruncation H) :
     letI := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
@@ -52,7 +34,6 @@ def truncationInteriorDiffeo_CX1 (T : HyperbolicTruncation H) :
     (M := T.core.pieceInterior ⊤)).symm.trans (pieceInteriorTopDiffeo_CX1 T.core)).trans
       (openCoreDiffeo_CX1 T)
 
-/-- Pull back the original curvature `-1/4` metric along the actual opening. -/
 def truncationInteriorMetric_CX1 (T : HyperbolicTruncation H) :
     letI := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
@@ -73,8 +54,6 @@ theorem truncationInteriorMetric_properties_CX1 (T : HyperbolicTruncation H) :
   let := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
   exact hyperbolicMetric_pullback_CX1 H (truncationInteriorDiffeo_CX1 T)
 
-/-- The complete finite-volume hyperbolic structure on the truncated piece.
-`hyperbolicGeometricStructure` performs the conventional `1/4` metric scaling. -/
 def truncationInteriorGeometry_CX1 (T : HyperbolicTruncation H) :
     T.core.InteriorGeometry ⊤ := by
   let := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
@@ -84,16 +63,13 @@ def truncationInteriorGeometry_CX1 (T : HyperbolicTruncation H) :
     (truncationInteriorMetric_properties_CX1 T).2.1
     (truncationInteriorMetric_properties_CX1 T).2.2.2
 
-/-- HG16, in exactly the geometry-and-model form consumed by the hyperbolic
-constructor. There are no additional collar or geometric hypotheses. -/
 theorem hyperbolicInteriorGeometry_of_truncation_CX1 (T : HyperbolicTruncation H) :
     ∃ geometry : T.core.InteriorGeometry ⊤, isHyperbolicInteriorGeometry geometry :=
   ⟨truncationInteriorGeometry_CX1 T, rfl⟩
 
-/-- Consumer wiring for a cut piece identified with the actual truncated core. -/
 theorem hyperbolicAlternative_of_truncation_CX1 (T : HyperbolicTruncation H)
     {P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3}
-    (D : GC.Topology.TorusDecomposition P)
+    (D : DifferentialGeometry.Topology.TorusDecomposition P)
     (metric : ∀ i, SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (thin : Fin D.components.count → Prop) (K : ℕ) (w : ℝ)
     (i : Fin D.components.count) (hnot : ¬ thin i)
@@ -103,4 +79,4 @@ theorem hyperbolicAlternative_of_truncation_CX1 (T : HyperbolicTruncation H)
   hyperbolicAlternative_of_diffeomorph_CX1 H D metric thin K w i hnot
     (e.trans (openCoreDiffeo_CX1 T))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

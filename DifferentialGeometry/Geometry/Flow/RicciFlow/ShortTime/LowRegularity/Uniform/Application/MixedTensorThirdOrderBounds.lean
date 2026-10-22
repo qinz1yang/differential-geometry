@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -182,6 +182,6 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
         A ^ 2 * ∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

@@ -235,7 +235,6 @@ private local instance piLp_continuousAdd {ι : Type*}
       continuous_fst).add
       ((PiLp.continuous_apply 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) i).comp continuous_snd)
 
-
 private theorem piLpMap_tensorScaleLaplacian_eq_of_scalar_core
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)

@@ -12,16 +12,14 @@ open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Coll
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- (S41 bridge 1) A partial diffeomorphism with source `B.domain i t` extending the buffered map
-(copy of the private `exists_partialDiffeomorph_of_injective_localDiffeomorph_on_opens`). -/
 theorem bufferedMap_partialDiffeo_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (z : (B.model i).Carrier)
     (hz : z ∈ B.domain i t) :
     ∃ Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) (B.model i).Carrier
@@ -50,10 +48,8 @@ theorem bufferedMap_partialDiffeo_S41 {P : OrientedThreeStage.{u}} {g : P.Metric
       ⟨p⟩ hx]
   rfl
 
-/-- (S41 bridge 2) A smooth metric `q` on the model realizing the pullback germ of `gb` at `z`;
-sectional lower bounds of `q` at `z` and of `gb` at `φ z` agree. -/
 theorem bufferedMap_pullbackGerm_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation t).Carrier)
     (z : (B.model i).Carrier) (hz : z ∈ B.domain i t) :
@@ -108,7 +104,6 @@ theorem bufferedMap_pullbackGerm_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 
-/-- `localPullInner` of a scaled metric. -/
 theorem localPullInner_scaleMetric_S41 {M N : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
@@ -118,4 +113,4 @@ theorem localPullInner_scaleMetric_S41 {M N : Type*} [TopologicalSpace M]
   ext a b
   simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

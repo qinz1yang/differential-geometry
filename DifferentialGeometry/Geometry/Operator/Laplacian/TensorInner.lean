@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.Pro
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

@@ -1,32 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedPieces
 
-/-!
-# Closed cut systems with arbitrary compact pieces
-
-Lane MS, tier MS4 (design `handoffs/20261004-design-ms-mixed-split.md` §3.3–3.4), the generic part.
-`MixedClosedSystem N kind` generalises lane N2c's `ClosedPieceSystem`
-(`Seifert/MoveSplitCappedPieces`) from product pieces `Pₖ × S¹` to arbitrary compact connected
-pieces modelled on `kind.model` with their own half collars exhausting their boundaries, as in
-`EmbeddedCutSystem`; pieces and seams are indexed by finite types. This is the form of the capped
-manifold after a mixed split: the passive old pieces (frozen or product) are not products in the
-same model, the two capped solid tori are.
-
-On a closed, possibly disconnected `N` every piece and every seam lies in one component
-(`mk_map`, `mk_seam`); `restrict` is the system of one component `K`, and `toCutSystem` reindexes
-a system of a connected closed manifold through `Fintype.equivFin` into an `EmbeddedCutSystem` of
-its carrier. The seam counts of two components exhausting all seams add up
-(`card_seam_restrict_add`). The proofs are those of `ClosedPieceSystem` with the product chart
-replaced by the piece itself.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 universe u
 
@@ -62,9 +43,9 @@ structure MixedClosedSystem (M : Type u) [TopologicalSpace M]
   seam : Seam → PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) M ∞
   seam_source : ∀ c, (seam c).source = signedCollarSource
   seam_neg : ∀ c (t : Torus) s (hs : s ≤ 0), -1 < s → seam c (t, s) =
-    map (side c true).1 (collar _ (side c true).2 (t, halfPoint (-s) (neg_nonneg.2 hs)))
+    map (side c true).1 (collar _ (side c true).2 (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
   seam_pos : ∀ c (t : Torus) s (hs : 0 ≤ s), s < 1 → seam c (t, s) =
-    map (side c false).1 (collar _ (side c false).2 (matching c t, halfPoint s hs))
+    map (side c false).1 (collar _ (side c false).2 (matching c t, halfSpacePoint s hs))
   overlap : ∀ i i' q q', map i q = map i' q' →
     (⟨i, q⟩ : Σ i, Part i) = ⟨i', q'⟩ ∨ ∃ c t, map i q = seam c (t, 0)
 
@@ -184,7 +165,7 @@ theorem pieceComp_side (c : P.Seam) : ∀ b, P.pieceComp (P.side c b).1 = P.seam
   | false => by
     have h1 := P.seam_neg c 1 0 le_rfl (by norm_num)
     have h2 := P.seam_pos c 1 0 le_rfl one_pos
-    rw [← P.mk_map _ (P.collar _ (P.side c false).2 (P.matching c 1, halfPoint 0 le_rfl)), ← h2,
+    rw [← P.mk_map _ (P.collar _ (P.side c false).2 (P.matching c 1, halfSpacePoint 0 le_rfl)), ← h2,
       h1, P.mk_map]
     rfl
 
@@ -349,4 +330,4 @@ end Component
 
 end MixedClosedSystem
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

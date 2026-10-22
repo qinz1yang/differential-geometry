@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Metric (metricDerivNorm_scaleMetric_self)
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def flatBallRadius (i : ℕ) : ℝ := (i : ℝ) + 1
 
@@ -420,4 +420,4 @@ theorem exists_flatBallScaled_localStability_hypotheses :
   · exact curvatureNormSq_flatBallScaledSolution_le
   · exact flatBallScaled_metricDerivNormSupOn_tendsto_zero
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

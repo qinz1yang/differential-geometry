@@ -1,12 +1,11 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
+
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -20,7 +19,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.TensorRSNabla
 open DifferentialGeometry.TensorMultilinear
@@ -39,14 +38,14 @@ def connTermEndo (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x) :=
   -(((ContinuousLinearMap.compL ℝ (TangentSpace I x) (TangentSpace I x) (TangentSpace I x)).flip
       (metricComparisonEndomorphism (I := I) g₀ g₁ x)).comp
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma connTermEndo_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v0 w : TangentSpace I x) :
     connTermEndo (I := I) g₀ g₁ x v0 w =
-      - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v0 := by
+      - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v0 := by
   rw [connTermEndo, neg_apply, neg_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
     ContinuousLinearMap.compL_apply, ContinuousLinearMap.comp_apply,
@@ -67,7 +66,7 @@ lemma sharpTermEndo_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
       inverseMetricSharpFib (I := I) g₁ x
         (dualToCotangent (I := I)
           (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x w)).comp
-              ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v0)).toLinearMap) := by
+              ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v0)).toLinearMap) := by
   rw [sharpTermEndo, sub_apply, sub_apply,
     connTermEndo_apply, endoCov_gInvDiffRaisedField_fibrewise (I := I) g₀ g₁ x v0 w]
   abel
@@ -110,9 +109,9 @@ theorem connTermEndo_inner_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
         (connTermEndo (I := I) g₀ g₁ x (V0 x) (W x))) := by
   have hconn : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (metricComparisonEndomorphism (I := I) g₀ g₁ x (W x)) (V0 x))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀
       (metricComparisonEndomorphism_section_contMDiff (I := I) g₀ g₁ W) V0.contMDiff
   refine (hconn.neg_section).congr (fun x => ?_)
   rw [connTermEndo_apply]

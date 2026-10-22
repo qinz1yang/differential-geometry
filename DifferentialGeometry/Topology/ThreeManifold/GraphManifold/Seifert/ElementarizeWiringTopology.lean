@@ -3,42 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCo
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 
-/-!
-# The height function on an old piece and its collar regions
-
-Lane P1W (P1 wiring), topological part of tier T2.
-
-For a circle fibration `F` of an open piece `U` and Morse data `D` on its base, `u = f ∘ π` is the
-height (`portHeight`) and `lowSet F D` the part of `U` where `u ≤ ℓ`, `ℓ = level 0`. Through every
-point of height `ℓ` runs a continuous path along which `u` grows at rate `κ`
-(`exists_levelPath`, a lifted level bicollar). Consequently:
-
-* if `K : T² × [0, ℓ] → U` is smooth with bijective differential, has range in `lowSet F D` and
-  height `≠ ℓ` on `T² × 0`, then every point of height `ℓ` in its range lies on `T² × ℓ`
-  (`eq_top_of_portHeight`), since otherwise `K` would cover a neighbourhood of a point from which
-  the path climbs above `ℓ`;
-* `K` maps `T² × (0, ℓ)` to interior points (`isInteriorPoint_of_mem_Ioo`);
-* if moreover `range K` is a component of `lowSet F D` and `K` follows a flow near `T² × ℓ`, then
-  `T² × ℓ` has height `ℓ` (`portHeight_top`), since a component point of height `< ℓ` has a
-  connected neighbourhood inside `range K` along which the flow would move `T² × ℓ` beyond itself;
-* every component of `lowSet F D` meets the boundary of `C`, hence contains a boundary torus
-  (`exists_mem_component_of_boundary`): at a point of minimal height in a component the height
-  is either `0` (boundary), or `< ℓ` and regular (not a local minimum, `BoundaryExtrema`), or `ℓ`
-  and the path descends;
-* a component of `lowSet F D` through a boundary point contains a point of height `ℓ`
-  (`exists_level_mem_component`), otherwise it would be clopen in the connected `U`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 theorem locallyConnectedSpace_model (k : CarrierModel) : LocallyConnectedSpace k.Space := by
   cases k
@@ -352,4 +326,4 @@ theorem exists_isBoundaryPoint_mem_component (hUc : IsClosed (U : Set C.Carrier)
 
 end Top
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring

@@ -18,10 +18,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- The original completed-profile disk has finitely many critical points, and
-all fibers over their values lie in one compact interior subdisk. Boundary
-rank, separation and singleton fibers are derived for the supplied disk and
-smooth extension. No interior rank or finite-fiber hypothesis is assumed. -/
 theorem profile_boundary_singletons_and_finite_critical_set
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ)

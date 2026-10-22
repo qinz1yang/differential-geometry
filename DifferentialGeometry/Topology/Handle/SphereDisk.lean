@@ -74,5 +74,4 @@ theorem exists_two_smooth_disks_sphere_of_circle
   · rw [himage, closure_compl, ← hfrontier, frontier, hclosed.closure_eq]
     rfl
 
-
 end DifferentialGeometry.Topology.Handle

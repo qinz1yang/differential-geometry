@@ -1,28 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
 
-/-!
-# Injectivity of the flat compact fold before the core replacement
-
-Lane CF, tier 3, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, with review 23 §6.1). The map `preFold` is
-injective on the whole triangle minus `v₃ = 0` (`injOn_preFold`); the core is needed only for
-smoothness. The triangle splits into four regions:
-* `regionOne = {d₁ < r₁ - δ}`: `preFold = cornerOne`, `‖E - 3/2‖ = innerRadial d₁ < 3/2 - κδ`;
-* `regionTwo = {d₂ < r₂ - δ}`: `preFold = cornerTwo`, `‖E + 3/2‖ < 3/2 - κδ`;
-* `regionLens = {dⱼ ≥ rⱼ - δ, wallSide 2 < β}`: `preFold = bridgeTwo`, `‖E ∓ 3/2‖ ≥ 3/2 - κδ`,
-  `‖E‖ < 3/2`;
-* `regionThree = {dⱼ ≥ rⱼ - δ, wallSide 2 ≥ β}`: `preFold = cornerThree`, `‖E‖ > 13/5` and
-  `‖E ∓ 3/2‖ ≥ 3/2 - κδ` (inside the outer bend `‖E‖ ≥ 3`; beyond it the angle lies between the
-  bridge angles, and `|M e^{iΘ} ∓ 3/2|` is monotone in `Θ ∈ [0, π]`).
-So the regions have pairwise disjoint images. On each region the modulus fixes the distance to
-the vertex (`innerRadial`, `outerRadial` are strictly monotone) and the angle, which lies in
-`[0, π]`, is strictly monotone along the whole open sector arc of that distance
-(`strictMonoOn_arc`, `strictAntiOn_arc`): for the corner at `v₃` this is the global angle order of
-review 23 §6.1 across the two angular intervals into which wall 2 may cut the arc, since every
-validity condition of the angle derivative holds on the open sector arc (`valid_arc_three`). On the
-lens the two distances `d₁, d₂` and `wallSide 2 ≥ 0` fix the point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +7,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem angle_eq_of_exp_eq_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ) * I))
     (ha : 0 ≤ a ∧ a ≤ Real.pi) (hb : 0 ≤ b ∧ b ≤ Real.pi) : a = b := by
@@ -297,7 +274,6 @@ theorem preFold_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
       (by linarith [hp.2.2.2.2.2.2.2.1]) (σ.norm_pos_add_re hT h0)).symm
   · simp only [preFold, hc1, hc2, h3, hr1, hr2, hl, ↓reduceIte]
 
-
 theorem blendStart_nonneg : 0 ≤ σ.blendStart := by
   unfold blendStart
   linarith [σ.inradius_pos]
@@ -530,7 +506,6 @@ theorem image_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
     constructor
     · nlinarith only [q1, r1, cA, m1, hM, hk, hk0, norm_nonneg (σ.preFold z - 3 / 2)]
     · nlinarith only [q0, r0, cB, m2, hM, hk, hk0, norm_nonneg (σ.preFold z + 3 / 2)]
-
 
 theorem rotTwo_inj {z w : ℂ} (h : σ.rotTwo z = σ.rotTwo w) : z = w := by
   have := σ.norm_sub_eq_rotTwo z w
@@ -780,7 +755,6 @@ theorem arcTwo_mem {d φ : ℝ} (hd0 : 0 < d) (hd : d ≤ σ.radTwo) (hφ0 : 0 �
     rw [h, sub_self, norm_zero] at hn
     linarith
 
-
 theorem strictMono_arcOne {d : ℝ} (hd0 : 0 < d) (hd : d ≤ σ.radOne) :
     StrictMonoOn (fun φ => σ.angleCornerOne σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop
       (σ.arcOne d φ)) (Icc 0 σ.θ₁) := by
@@ -911,7 +885,6 @@ theorem injOn_regionTwo : InjOn σ.preFold σ.regionTwo := by
     calc z = σ.arcTwo ‖z - σ.vertexTwo‖ (σ.psiTwo z) := pz
       _ = σ.arcTwo ‖z - σ.vertexTwo‖ (σ.psiTwo w) := by rw [he]
       _ = w := pw.symm
-
 
 def arcThree (r φ : ℝ) : ℂ := 0 + (r : ℂ) * exp ((φ : ℂ) * I)
 
@@ -1199,4 +1172,4 @@ theorem injOn_preFold : InjOn σ.preFold (σ.triangle \ {0}) := by
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

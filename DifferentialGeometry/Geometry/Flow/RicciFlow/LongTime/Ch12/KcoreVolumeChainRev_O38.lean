@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanVolumeChain_O14
 
-/-!
-# CH12-O38, group 2a: the A1 chain kernel (Bishop–Gromov chain through a fixed centre)
-
-The (a') A1 route of `[FROZEN] CH12-O31` KL70.2 sub-statements runs the Bishop–Gromov chain
-`w_n → y_n → p` ONLY through balls of radius `≤ 3h` centred inside `B(y_n, (N+1)h)` (external
-review R4 point 1: never a ball centred at `w_n` of radius `~ d(w_n, p)`).  Everything is local:
-the Ricci lower bound and compactness are assumed on the single ball `B(x, (N+4)h)`, `x = y_n`.
-
-* `ballVolume_chain_rev_O38`: the reverse chain `c^{k+1} vol B(y,h) ≤ vol B(x,h)` for
-  `d(x,y) < (k+1)h` (O14's `ballVolume_chain_O14` is the forward direction).
-* `ballVolume_through_centre_O38`: `c^{2(N+1)} vol B(w,h) ≤ vol B(p,h)` for `w, p ∈ B(x,(N+1)h)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-/-- **Reverse Bishop–Gromov chain towards the centre.** -/
 theorem ballVolume_chain_rev_O38 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (N : ℕ)
     (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * h)))
@@ -101,8 +87,6 @@ theorem ballVolume_chain_rev_O38 (g : SmoothRiemannianMetric I M) (x : M) {q h :
           riemannianVolumeMeasure I M g (riemannianBallOf g z h) := mul_le_mul' le_rfl h2
       _ ≤ _ := h1
 
-/-- **Volume transport through the centre** (`w → x → p`, all chain balls inside
-`B(x, (N+4)h)`). -/
 theorem ballVolume_through_centre_O38 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (N : ℕ)
     (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * h)))
@@ -127,4 +111,4 @@ theorem ballVolume_through_centre_O38 (g : SmoothRiemannianMetric I M) (x : M) {
         riemannianVolumeMeasure I M g (riemannianBallOf g x h) := mul_le_mul' le_rfl h1
     _ ≤ _ := h2
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

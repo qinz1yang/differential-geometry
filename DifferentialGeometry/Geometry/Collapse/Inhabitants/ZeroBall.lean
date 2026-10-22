@@ -5,20 +5,12 @@ import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-!
-# A Euclidean inhabitant of the zero-model ball certificate
-
-The unit-radius model uses the actual Euclidean metric and identity cone approximation.
-The buffered radial function is the existing scaled LC30 and LC31 producer. Each model chart
-is the smooth inverse of the standard whole-space-to-ball partial homeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry Set Metric
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry Set Metric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse

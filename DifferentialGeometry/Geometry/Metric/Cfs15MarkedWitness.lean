@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
 
-/-!
-# CGP04–CGP05 on a native stage output: marker exclusion and (MW) witnesses (kernel form)
-
-Blueprint `master207B.tex`, CGP04 (`lem:fibration-smoothed-locus-marker-exclusion`,
-B:4057–4082) and CGP05 (`lem:fibration-marked-smoothed-witness`, B:4084–4128); external draft 59
-§4 "第二步" (D59-5). Everything is stated on ONE `Cfs15StageOutput` `O` (its selection `I`, its
-zero set `Z`, its planes `P`, its radius `r = Σ ρ ∘ sel`) and abstract source data (`F' : M → H`,
-block formula `u(F' q) = Rζ(q) η(q)`, `v(F' q) = Rζ(q)`, scale on the support). The statements cover
-the WHOLE zero set: no point is assumed to come from a local section.
-
-* `marker_eq_zero_of_contributors_BAS`: if every selected centre `i` whose weight can be nonzero at
-  `w ∈ Z` (`w ∈ B(i, 80ε⁻¹r_i)`) has `v(i) = 0` and `P_i ⊆ ker v`, then `v(w) = 0` (CFS24's
-  pointwise spectral calculation, `affine_marker_weighted_normal_spectral_section`).
-* `cgp04_kernel_BAS` (CGP04, marker form): if `v(i) = 0`, `P_i ⊆ ker v` at every cloud point with
-  `r_i > τ`, then `v = 0` on `Z ∩ B(y, 20ε⁻¹r_y)` for every selected `y` with `r_y > (5/3)τ`
-  (the contributing centres are CFS07-comparable, `|i - y| < 128ε⁻¹ max(r_i, r_y)`). These balls
-  cover `Z` (`exists_selected_mem_ball_BAS`).
-* `marker_vector_of_close_block_norm_BAS`: the vector form of `marker_vector_of_close_block`.
-* `cgp05_kernel_BAS` (CGP05): for EVERY `w ∈ V⁰ = {w ∈ Z | v(w) > .9R, ‖u(w)‖ < 5.5ℓR}` there is
-  `q ∈ Ã` with `ζ(q) > .899`, `‖η(q)‖ < 6.2ℓ` and `‖w - F'(q)‖ < (25/12)εΣR` (MW). Inputs: CFS14's
-  witness (`near_cloud`), CFS07's ratio (`hmcb`), the preimage ratio on `S̃`, CGP04.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,19 +8,16 @@ noncomputable section
 open Set Metric Filter
 open DifferentialGeometry.Geometry.Collapse
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- The selected balls `B(y, 20ε⁻¹r_y)`, `y ∈ I`, cover the zero set (it lies in the tube). -/
 theorem exists_selected_mem_ball_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
     {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) {w : H} (hw : w ∈ O.Z) :
     ∃ y ∈ O.I, w ∈ ball y (20 * ε⁻¹ * r y) := by
   obtain ⟨y, hy, hwy⟩ := mem_iUnion₂.mp hw.1
   exact ⟨y, hy, hwy⟩
 
-/-- **CFS24's pointwise calculation at a zero.** If every selected centre `i` with
-`w ∈ B(i, 80ε⁻¹r_i)` has `v(i) = 0` and `P_i ⊆ ker v`, then `v(w) = 0` for `w ∈ Z`. -/
 theorem marker_eq_zero_of_contributors_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
     {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) (v : H →L[ℝ] ℝ) {w : H}
     (hw : w ∈ O.Z)
@@ -78,9 +52,6 @@ theorem marker_eq_zero_of_contributors_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set 
   rw [hKperp] at hmem
   exact hmem
 
-/-- **CGP04 (marker form, kernel).** If every cloud point `i` with `r_i > τ` has `v(i) = 0` and
-`P_i ⊆ ker v` (no tiny marker at comparable centres), then for every selected `y` with
-`r_y > (5/3)τ`, `v = 0` on `Z ∩ B(y, 20ε⁻¹r_y)`. -/
 theorem cgp04_kernel_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
     {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) (v : H →L[ℝ] ℝ)
     (hST : S ⊆ T)
@@ -109,9 +80,6 @@ theorem cgp04_kernel_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
   have hcmp := hmcb i (hST (O.I_subset hi)) y (hST (O.I_subset hy)) hdist
   linarith
 
-/-- The vector form of FC01's marker reading of a close block: if `|Rζ − v_w| ≤ d`,
-`‖(Rζ)η − u_w‖ ≤ d`, `d < R/1000`, `v_w > .9R`, `‖u_w‖ < 5.5ℓR` (`ℓ ≥ 1`), then `ζ > .899` and
-`‖η‖ < 6.2ℓ`. -/
 theorem marker_vector_of_close_block_norm_BAS {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {R ℓ ζ d vw : ℝ} {η uw : E} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
     (hu : ‖(R * ζ) • η - uw‖ ≤ d) (hv : |R * ζ - vw| ≤ d) (hd : d < R / 1000)
@@ -135,10 +103,6 @@ theorem marker_vector_of_close_block_norm_BAS {E : Type*} [NormedAddCommGroup E]
     mul_le_mul hge hRζ.le (by positivity) (norm_nonneg η)
   nlinarith
 
-/-- **CGP05 (kernel).** For the output `O` with radius `r = Σ ρ ∘ sel`, abstract source data
-(`F'`, block formula, scale `≤ 5R/4` on the support of `ζ`), CFS07's ratio on `S̃`, the preimage
-ratio on `S̃`, and no tiny marker at comparable cloud points: EVERY `w ∈ V⁰` has an original
-witness `q ∈ Ã` with `ζ(q) > .899`, `‖η(q)‖ < 6.2ℓ` and (MW) `‖w − F'(q)‖ < (25/12)εΣR`. -/
 theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k K : ℕ}
     {ε cw Sg : ℝ} {S T : Set H} {sel : H → M} {ρM : M → ℝ} {P : H → Submodule ℝ H}
     (O : Cfs15StageOutput k K ε cw S T (fun x => Sg * ρM (sel x)) P)
@@ -161,7 +125,6 @@ theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
   have hε := O.eps_pos
   have hε1 := O.eps_le
   have hεi : 0 < ε⁻¹ := inv_pos.mpr hε
-  -- CGP04: the selected ball containing `w` has `ρ(sel y) ≤ (125/9)R`
   obtain ⟨y, hyI, hwy⟩ := exists_selected_mem_ball_BAS O hwZ
   have hy : ρM (sel y) ≤ 125 / 9 * R := by
     by_contra hcon
@@ -173,7 +136,6 @@ theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
         have : Sg * (25 / 3 * R) < Sg * ρM (sel i) := hri
         exact lt_of_mul_lt_mul_left this hSg.le)) hyI hlt hwZ hwy
     linarith
-  -- CFS14's witness `z ∈ S̃` and CFS07's ratio
   have hnear := O.near_cloud hwZ
   obtain ⟨z, hzT, hwz⟩ := mem_iUnion₂.mp hnear
   have hwz' : dist w z < ε * (Sg * ρM (sel z)) := hwz
@@ -204,7 +166,6 @@ theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
     have : Sg * ρM (sel z) ≤ Sg * (5 / 3 * ρM (sel y)) := by linarith
     have h' := le_of_mul_le_mul_left this hSg
     linarith
-  -- the first proximity `‖w − z‖ < R/1000`
   have hd1 : ‖w - z‖ < R / 1000 := by
     rw [← dist_eq_norm]
     have h1 : ε * (Sg * ρM (sel z)) ≤ ε * ((ε / 640) * (625 / 27 * R)) :=
@@ -214,7 +175,6 @@ theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
     have h4 : ε * ε * (625 / 17280 * R) ≤ 1 / 10 * (1 / 10) * (625 / 17280 * R) :=
       mul_le_mul_of_nonneg_right h2 (by positivity)
     nlinarith
-  -- the original witness `q`
   obtain ⟨q, hqA, hqz⟩ := hT z hzT
   have hblk := hblock q
   rw [hqz] at hblk
@@ -231,7 +191,6 @@ theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
       _ = ‖w - z‖ := by rw [one_mul, norm_sub_rev]
   obtain ⟨hζ, hη⟩ := marker_vector_of_close_block_norm_BAS hR hℓ huclose hvclose hd1 hvw huw
   refine ⟨q, hqA, hζ, hη, ?_⟩
-  -- the improved proximity (MW)
   have hq := hscale q (by linarith)
   have hsz := hratioT z hzT q hqA hqz
   have hz2 : ρM (sel z) ≤ 25 / 12 * R := by linarith
@@ -240,4 +199,4 @@ theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hz2 hSg.le) hε.le
   nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

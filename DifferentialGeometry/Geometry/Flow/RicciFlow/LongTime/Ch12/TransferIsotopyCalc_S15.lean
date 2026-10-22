@@ -4,19 +4,11 @@ import Mathlib.Topology.Compactness.Compact
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-/-!
-# CH12-S15, H1 group D (calculus core)
-
-Pure normed-space statement behind the immersion/injectivity of the transfer isotopy: if
-`ψ(x,0) = x` then `x ↦ ψ(x, μ c(x))` has derivative within `1/2` of the identity (and is hence
-bi-Lipschitz with constant `2` on a ball) as soon as `c` is small in `C^1` on that ball.
--/
-
 set_option autoImplicit false
 open scoped Topology
 open Set Metric Filter
 noncomputable section
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -161,4 +153,4 @@ theorem calc_C1_small_S15 {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : 
       _ ≤ _ := norm_sub_le _ _
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

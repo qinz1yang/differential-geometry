@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 

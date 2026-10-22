@@ -1,42 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2RealizationC14D
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducerWitness
 
-/-!
-# The COMPLETE closed family realization: LPA02's joint witness and the selection (lane FC39-WIT)
-
-External review 52, §3.2: the validity slot `lpa02V` keeps LPA02's full joint witness
-`∀ p, ∀ 0 < r ≤ 2 r_p(w'), ∃ s ∈ [T, V], …` in the SAME producer chain as the final family, with
-the finite zero family SELECTED from it. FC39-VAL4's realization
-(`exists_closed_realization_C14D_VAL4`) was PARTIAL exactly because the producer did not export
-this; the witness-exporting producer `eventually_nonempty_localChartPacketsC14D_WIT` (lane FC39-WIT
-G2) does, on the same tail, so the realization is complete.
-
-* `ClosedFamilyInstanceC14DV2`: FC39-VAL4's `PartialClosedFamilyInstanceC14DV2` (scale, window,
-  final family `LocalChartPacketsC14D` at exactly the register's values) with the two fields of
-  `ClosedFamilyInstanceV2`: `witness` (LPA02's joint witness on the member at `(εr, e₀, T₀, V, δ)`)
-  and `selected` (every zero ball at `c` has radius `s ρ(c)`, `s ∈ [T₀, V]`, with the joint witness
-  at `(c, ρ(c), s)`). `ClosedFamilyInstanceC14DV2.toC14_WIT` projects to the complete
-  `ClosedFamilyInstanceV2` (StaticRegisterV2Validity.lean) through `toLocalChartPacketsC14`.
-* `nonempty_closedFamilyInstanceC14DV2_WIT`: one member's output of the witness-exporting producer
-  at the register's values (its `V` equal to the register's `V`) fills the complete instance.
-* `ClosedFamilyOnTailC14DV2`, `ClosedFamilyAtC14DV2` (+ `ClosedFamilyAtC14DV2.toC14_WIT` to the
-  existing `ClosedFamilyAtV2`).
-* `exists_closed_realization_C14D_WIT`: FC39-VAL4's realization (proof generated from
-  `StaticRegisterV2RealizationC14D.lean` by `build-logs/scratch/FC39-WIT/gen_g3.py`) on the
-  witness-exporting producer, concluding `ClosedFamilyAtC14DV2`: for every strategy `U` a common
-  strategy `T` refining it, `H m = m + 2`, `lc18 ≤` LC18's obstruction, and EVERY staged register at
-  `T` realized on its tail by the complete instance, LC09 at `σ_col` and LC18's exclusion.
-* Consumer `exists_closed_realization_WIT`: the same with the existing complete
-  `ClosedFamilyAtV2 K Wseq gseq T` (the `family` field of `PartialClosedThresholdValidityV2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 
@@ -46,34 +17,22 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **One complete instance of the final family `LocalChartPacketsC14D` at `R`**: the family part
-(`PartialClosedFamilyInstanceC14DV2`) with LPA02's joint witness on the member at the family's
-`εr`, `e = e₀`, `[T₀, V]` and cone error `δ`, and every zero ball selected from that witness. -/
 structure ClosedFamilyInstanceC14DV2 (K : ℕ) {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
     (R : ClosedRegisterV2 D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ)
     extends PartialClosedFamilyInstanceC14DV2 K R M δ εr Λz where
-  /-- PR23 / LPA02: the full joint witness on this member, in the same chain. -/
   witness : Lpa02WitnessV2 M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
     R.later.split.T₀ R.later.split.V δ
-  /-- The finite zero family is selected from that witness: every zero ball at `c` has radius
-  `s ρ(c)` for a scale `s ∈ [T₀, V]` at which the joint witness at `(c, ρ(c))` holds. -/
   selected : ∀ c (hc : c ∈ family.zero.centres), ∃ s ∈ Icc R.later.split.T₀ R.later.split.V,
     ∃ hs : 0 < s, (family.zero.zero c hc).radius = s * ρ c ∧
       Lpa02WitnessAtV2 M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
 
-/-- Projection to the complete instance record `ClosedFamilyInstanceV2` on
-`LocalChartPacketsC14` (`toLocalChartPacketsC14`; witness and selection unchanged). -/
 def ClosedFamilyInstanceC14DV2.toC14_WIT {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} {R : ClosedRegisterV2 D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceC14DV2 K R M δ εr Λz) : ClosedFamilyInstanceV2 K R M δ εr Λz :=
   ⟨F.ρ, F.ρ_pos, F.ρ_bounds, F.family.toLocalChartPacketsC14, F.witness, F.selected⟩
 
-/-- **One member of the witness-exporting producer fills the complete instance.** The member
-clause of `eventually_nonempty_localChartPacketsC14D_WIT` at the register's values (the producer's
-`V` equal to the register's `V`): joint witness, scale in LPA01's window, final family and the
-selection of its zero balls give `ClosedFamilyInstanceC14DV2`. -/
 theorem nonempty_closedFamilyInstanceC14DV2_WIT {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} (R : ClosedRegisterV2 D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) {δ εr Λz V : ℝ}
@@ -94,7 +53,6 @@ theorem nonempty_closedFamilyInstanceC14DV2_WIT {K : ℕ} {D : ClosedEarlyData}
   subst hV
   exact ⟨⟨⟨ρ, ρ_pos, hwin, P⟩, hwit, hsel⟩⟩
 
-/-- `ClosedFamilyOnTailV2` on `LocalChartPacketsC14D` (the complete instance). -/
 def ClosedFamilyOnTailC14DV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} (R : ClosedRegisterV2 D T) (εr δ' Λz : ℝ) : Prop :=
@@ -105,8 +63,6 @@ def ClosedFamilyOnTailC14DV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
       Nonempty (ClosedFamilyInstanceC14DV2 K R M δ εr Λz) ∧
         Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ Lc18ExclusionOutV2 R M
 
-/-- `ClosedFamilyAtV2` on `LocalChartPacketsC14D`: prefix witness functions `εr, δ', Λz` and the
-complete chain on every staged register. -/
 def ClosedFamilyAtC14DV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
     (T : ClosedThresholdsV2 D) : Prop :=
@@ -121,7 +77,6 @@ def ClosedFamilyAtC14DV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
         (ΛzF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
           R.later.split.β₁)
 
-/-- **The C14D package projects to the complete C14 package `ClosedFamilyAtV2`.** -/
 theorem ClosedFamilyAtC14DV2.toC14_WIT {K : ℕ} {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} (h : ClosedFamilyAtC14DV2 K Wseq gseq T) :
@@ -132,13 +87,6 @@ theorem ClosedFamilyAtC14DV2.toC14_WIT {K : ℕ} {Wseq : ℕ → CompactCarrier.
   exact ⟨h1, h2, h3, h4, h5, h6, δ, hδ, hδδ', fun m hm =>
     (ht m hm).imp fun _ hM => ⟨hM.1.map ClosedFamilyInstanceC14DV2.toC14_WIT, hM.2⟩⟩
 
-/-- **The complete closed realization on `LocalChartPacketsC14D`** (review 52, order of work step
-3; §3.2): for every threshold strategy `U` there is a common strategy `T` refining it, with
-`H m = m + 2` and LC18's obstruction, such that EVERY staged register at `T` is realized: prefix
-witnesses `εr < cap`, `δ'`, `Λz` with `20Λz ≤ T₀Low`, one cone error `δ < δ'`, and on every member
-of the register's tail a normalized model carrying the final family `LocalChartPacketsC14D` with
-exactly the register's values, LPA02's joint witness of the SAME producer chain with the zero balls
-selected from it, LC09 at `σ_col` and LC18's exclusion. -/
 theorem exists_closed_realization_C14D_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -711,10 +659,6 @@ theorem exists_closed_realization_C14D_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   rw [eER, eLZ]
   exact nonempty_closedFamilyInstanceC14DV2_WIT R (M m) eV ρ hρ hwin hwit fam hsel
 
-/-- **Consumer: the complete `ClosedFamilyAtV2`** (the `family` field of
-`PartialClosedThresholdValidityV2`): for every strategy `U` a common strategy `T` refining it, with
-`H m = m + 2` and LC18's obstruction, at which `ClosedFamilyAtV2 K Wseq gseq T` holds — every
-instance with LPA02's joint witness and the selection filled from the witness-exporting producer. -/
 theorem exists_closed_realization_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

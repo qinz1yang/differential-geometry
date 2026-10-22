@@ -1,13 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscCoordinates
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestJetsExamples
 
-/-! A nonempty buffered normal-disc restriction of the unchanged overlapping two-centre map. -/
-
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis GC.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 open scoped BigOperators ContDiff Manifold
-namespace GC.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
 theorem two_center_cloud_has_actual_normal_disc_coordinates :
     dist (center false) (center true) = 1 ∧
@@ -165,4 +163,4 @@ theorem two_center_cloud_has_actual_normal_disc_coordinates :
       simpa only [zΩ, z₀, x₀, sub_self, map_zero, add_zero] using hb
     linarith
 
-end GC.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.MetricGeometry.NearestJetsExamples

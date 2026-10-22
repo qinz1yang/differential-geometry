@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapAdaptBudgetQ0P6HA
 
-/-!
-# J8 `hJ7` ⇐ 参考 q-records，late δ 由 kernel 常数 `δ₀` 付（J8KAPPA G3d，`_P6HA`）
-
-RESID 发现（lead 裁定 J8-b 量词序）：hgapJ / J8 槽的 `∀ Cb` 在最外层、排在 `T₀ = T₀sel` 之前，`T₀sel` 看不到
-`Cb` ⇒ G3c 的 `hT₀δ : T₀ ≥ lateDeltaThr_P6JS … Cb …` 不可选。按 lead 优先序：
-* **(1) 不行**：`thr` 的另一项 `c(σ − L/R)` 只给 `τ ≥ Tno/2 ≥ (n+1)/2`（`window_two_P6HA`），而 `Cb n` 是
-  标准解比较的紧性常数（`cws_uniform_of_diagonal_P6SN` 里 `min (Cbirth(Θₙ)) (1/(n+1)²)`），对 `n` 无下界关系；
-  `2δ_q(τ)² ≤ Cb n` 不能由 `τ ≥ (n+1)/2` 推出（`Cb n` 可任意小，`δ_q` 只 `→ 0`）。
-* **(3) 采用**：late record 上 `δ_q(τ) ≤ δ₀ n` 已是 hgap 槽前提（`hδW`，KNOM witness 给），所以只需 kernel 常数
-  关系 `Λ·δ₀ n ≤ 1/2 ∧ 2·δ₀ n² ≤ Cb n`。kernel 在自身 selection 里选 `δ₀`（`min` 进更小值不破坏 `hcws`：
-  `δ₀` 只以上界身份出现），见 `kernelDelta_shrink_P6HA`。`Λ = q.recenterConstant` 要求在 kernel 常数之前已知
-  （pB 静态字段，P6M6 `= pB`）。
-* `hJ7_loc_of_kernelDelta_P6HA`（PROVED 相对 `hpc`、kernel 关系 `hδ₀K`）：同 G3b，`hlate` 改由 `hδW` + `hδ₀K` 付。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,12 +7,10 @@ noncomputable section
 open Set Filter Function
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **kernel `δ₀` 收缩（`_P6HA`，PROVED，纯实数）**：`δ₀' n := min (δ₀ n) (min (1/(2Λ)) (√(Cb n/2)))`
-保持 `0 < δ₀' ≤ δ₀`，且 `Λ·δ₀' ≤ 1/2 ∧ 2·δ₀'² ≤ Cb n`。 -/
 theorem kernelDelta_shrink_P6HA {Λ : ℝ} (hΛ : 0 < Λ) {δ₀ Cb : ℕ → ℝ} (hδ₀ : ∀ n, 0 < δ₀ n)
     (hCb : ∀ n, 0 < Cb n) :
     ∀ n, 0 < min (δ₀ n) (min (1 / (2 * Λ)) (Real.sqrt (Cb n / 2))) ∧
@@ -48,10 +31,9 @@ theorem kernelDelta_shrink_P6HA {Λ : ℝ} (hΛ : 0 < Λ) {δ₀ Cb : ℕ → �
       rwa [Real.sq_sqrt (by linarith [hCb n])] at this
     linarith
 
-/-- **J7 ⇐ 参考 q-records，late δ 由 kernel `δ₀`（`_P6HA`，PROVED 相对 `hpc` + `hδ₀K`）**。 -/
 theorem hJ7_loc_of_kernelDelta_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     {Cb δ₀ : ℕ → ℝ} (hδ₀K : ∀ n, q.recenterConstant * δ₀ n ≤ 1 / 2 ∧ 2 * δ₀ n ^ 2 ≤ Cb n)
     (hpc : SurgeryParamCompat_P6PC q 2) (ind : ℕ → ℕ)
     {T₀ c σ L R Tn Tno : ℕ → ℝ}
@@ -92,4 +74,4 @@ theorem hJ7_loc_of_kernelDelta_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
     (deltaRho_le_window_two_P6HA hpc hτ0 (hTno0 n) hw) hCb
     (scale_gt_of_params_P6JS (records (ind n) i) hΛ b)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

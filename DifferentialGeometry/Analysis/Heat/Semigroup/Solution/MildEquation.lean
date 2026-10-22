@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
 import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

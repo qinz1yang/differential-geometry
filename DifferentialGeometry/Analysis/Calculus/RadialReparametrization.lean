@@ -63,10 +63,6 @@ private theorem radial_derivative_eventually_positive
     hnδ.comp_hasDerivAt t (hdt.differentiableAt one_ne_zero).hasDerivAt
   simpa only [hμ.deriv] using And.intro hμ hlt
 
-/-- A regular `C¹` arc starting at the origin has a Lipschitz parametrization
-by its original ambient radius. The inverse is the inverse of the literal norm
-of that arc, and its radial derivative bound is derived from the nonzero tangent.
-No differentiability of the original parametrization beyond `C¹` is asserted. -/
 theorem exists_radial_reparametrization_of_contDiffAt
     {δ : ℝ → E} {v : E} {tmax : ℝ}
     (hδ : ContDiffAt ℝ 1 δ 0) (hzero : δ 0 = 0)

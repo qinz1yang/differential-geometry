@@ -111,7 +111,6 @@ def ofOpenPartialHomeomorphRestr
   contMDiffOn_toFun := he
   contMDiffOn_invFun := he_symm
 
-
 def transDiffeomorph
     {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace Real E₁]
     {H₁ : Type*} [TopologicalSpace H₁]

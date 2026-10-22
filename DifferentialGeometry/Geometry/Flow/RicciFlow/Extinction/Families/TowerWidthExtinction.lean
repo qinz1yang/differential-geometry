@@ -8,9 +8,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -122,7 +122,6 @@ theorem observedComparisonRecord_nonempty_linear {H : ObservedHistory.{u}} {c : 
     Nonempty (ObservedComparisonRecord H c (c * H.horizon)) :=
   observedComparisonRecordOfLinearWeight_nonempty hc hcpi hH le_rfl
 
-
 theorem exists_poincare_controlled_extinction_of_retainedCoreTower_uniformRecordsAbove
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
@@ -135,4 +134,4 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_uniformRecord
   exists_poincare_controlled_extinction_of_retainedCoreTower_cutCap M g T hbfr hctrl
     (T.toObservationTower.towerExtinct_of_uniformRecordsAbove hrec)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

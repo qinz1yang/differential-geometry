@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
@@ -97,7 +97,7 @@ theorem isAncientKappaSolution_of_pointed_limit_of_terminal_scalar_bound
           noncollapsed := hnoncollapsed
           notFlat := pointedFlowNotFlat_of_scalar_ne_zero L ht0 x hx }
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

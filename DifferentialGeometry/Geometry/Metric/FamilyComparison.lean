@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.CompactTangentBall
 import Mathlib.Topology.Compactness.Compact
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Set Filter Manifold DifferentialGeometry
@@ -19,8 +12,6 @@ variable {T E : Type*} [TopologicalSpace T]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
 
 theorem eventually_metric_quad_bounds
     (G : T → SmoothRiemannianMetric 𝓘(ℝ, E) M)

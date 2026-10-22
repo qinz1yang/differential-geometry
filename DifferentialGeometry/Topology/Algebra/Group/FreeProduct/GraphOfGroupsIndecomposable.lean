@@ -4,41 +4,13 @@ import Mathlib.GroupTheory.PushoutI
 import Mathlib.GroupTheory.HNNExtension
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
-/-!
-# Graphs of groups with indecomposable vertex groups
-
-The fundamental group of a connected graph of groups whose edge groups are nontrivial and inject
-into the vertex groups, and whose vertex groups are freely indecomposable and not cyclic, is
-freely indecomposable.
-
-A freely indecomposable, non-cyclic subgroup of a free product lies in a conjugate of one factor
-(`exists_le_conjugateSubgroup_of_freelyIndecomposable`): in the Bass-Serre form of the Kurosh
-theorem only one component survives, a free component of rank at most one is cyclic and a free
-component of rank at least two splits (`freeGroupEquivCoprodI`). Conjugates of factors are
-malnormal (`conjugateSubgroup_factor_malnormal`), by a reduced word count in `Monoid.CoprodI`.
-In a splitting of an amalgam `Monoid.PushoutI φ` (any nonempty index type, injective `φ i`,
-nontrivial base) all vertex images lie in conjugates of factors, which share the image of a
-nontrivial base element and therefore coincide; hence the whole group lies in one conjugate
-factor and the other factor is trivial (`freelyIndecomposable_pushoutI`; the two-vertex case
-`ι = Bool` is `freelyIndecomposable_pushout`). For an HNN extension the stable letter
-conjugates a nontrivial associated element back into the same conjugate factor
-(`freelyIndecomposable_hnnExtension`).
-
-Finite connected graphs of groups are presented by `IsIndecomposableGraphOfGroups`: vertex groups
-freely indecomposable and not cyclic; amalgams `Monoid.PushoutI φ` over a nontrivial `C` with
-injective `φ i` of assembled groups (a spanning tree, one edge at a time, uses `ι = Bool`);
-HNN extensions `HNNExtension G A B φ` of an assembled group with nontrivial `A` (the remaining
-edges); and isomorphic copies. Every such group is freely indecomposable and not cyclic
-(`IsIndecomposableGraphOfGroups.freelyIndecomposable_and_not_isCyclic`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 universe u v w
 
-namespace GC.Group
+namespace DifferentialGeometry.GroupTheory
 
 open GraphCoveringTheory.Kurosh Monoid.CoprodI
 
@@ -458,4 +430,4 @@ theorem IsIndecomposableGraphOfGroups.vertex_of_center (G : Type u) [Group G] (z
     IsIndecomposableGraphOfGroups G :=
   .vertex G (freelyIndecomposable_of_center_nontrivial G z hz hcen) hc
 
-end GC.Group
+end DifferentialGeometry.GroupTheory

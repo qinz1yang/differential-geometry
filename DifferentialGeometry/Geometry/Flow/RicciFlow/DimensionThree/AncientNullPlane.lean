@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.LeastEigenvalueNul
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -80,4 +80,4 @@ theorem exists_negative_time_null_plane_of_terminal_least_eigenvalue_eq_zero
     (leastCurvatureOperatorEigenvalueAt_eq_zero_of_terminal_eq_zero
       S hS hdim hcarrier hregular hR x hzero hs)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

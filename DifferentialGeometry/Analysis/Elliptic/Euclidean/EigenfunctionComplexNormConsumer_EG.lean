@@ -1,12 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm_EG
 
-/-!
-# Consumer of `exists_positive_first_eigenfunction_complex_norm_EG` (S-W-EIG, G4)
-
-For the unit disk in `ℂ` with `ρ = 1`, `W = 0`: the stability hypothesis in norm form
-`0 ≤ ∫ ‖dφ‖²` holds trivially, and the theorem gives the positive first Dirichlet eigenfunction.
--/
-
 set_option autoImplicit false
 
 noncomputable section

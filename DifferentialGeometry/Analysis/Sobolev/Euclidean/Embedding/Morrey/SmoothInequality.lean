@@ -22,7 +22,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-
 theorem smooth_morrey_pair_bound
     {d : ℕ} [NeZero d] {p : ℝ} (hp : (d : ℝ) < p)
     {x₀ : EuclideanSpace ℝ (Fin d)} {R : ℝ} (hR : 0 < R)

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalCGTInjectivity
-
+import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -29,7 +28,6 @@ def selectedCGTDenominator (E : Type uE) [NormedAddCommGroup E] [InnerProductSpa
       Set.univ).toReal * hyperbolicRadialVolume 0 (Module.finrank ℝ E - 1) (R / 8) +
     ((volume : Measure E).toSphere Set.univ).toReal *
       hyperbolicRadialVolume 0 (Module.finrank ℝ E - 1) (R / 4)
-
 
 def selectedCGTInjRadius (E : Type uE) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] (kappa R : ℝ) : ℝ :=
@@ -97,5 +95,4 @@ theorem selectedCGTInjRadius_le_quotient {kappa R : ℝ}
     ENNReal.ofReal_pow (by positivity : 0 ≤ R / 8)]
   exact ENNReal.div_le_div le_rfl hden
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

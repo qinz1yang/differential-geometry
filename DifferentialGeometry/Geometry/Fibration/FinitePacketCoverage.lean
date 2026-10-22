@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Geometry.Fibration
 variable {M E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
 
-/-- Actual source coordinates and their coverage yield identical-radius relative coverage. -/
 theorem finite_packet_original_image_coverage (F : M → H) (η : M → E) (D : Set M)
     (Φ : E → H) (P : H →L[ℝ] E) (hP : ∀ z, ‖P z‖ ≤ ‖z‖) (hgraph : ∀ u, P (Φ u) = u)
     (p : M) (hp : p ∈ D) {σ Γ r B e : ℝ} (hσ : 0 < σ) (hΓ : 0 < Γ)
@@ -28,7 +27,7 @@ theorem finite_packet_original_image_coverage (F : M → H) (η : M → E) (D : 
       ((fun v => F p + fderiv ℝ Φ (P (F p)) v) '' (univ : Set E) ∩
         closedBall (F p) (r / Γ)) ≤ Γ * r := by
   have hr : 0 < r := by linarith
-  have h := GC.MetricGeometry.hausdorffDist_coordinate_graph_coverage_le F η D Φ P hP
+  have h := DifferentialGeometry.MetricGeometry.hausdorffDist_coordinate_graph_coverage_le F η D Φ P hP
     hgraph (F '' D) (F p) ⟨p, hp, rfl⟩ (div_pos hr hΓ) hB he hreg hsecond
     (by
       rintro y ⟨⟨q, hq, rfl⟩, _⟩
@@ -37,7 +36,7 @@ theorem finite_packet_original_image_coverage (F : M → H) (η : M → E) (D : 
       intro u hu
       obtain ⟨q, hq, hη⟩ := hcover u hu
       exact ⟨q, hq, hη, ⟨q, hq, rfl⟩⟩)
-  have hb := GC.MetricGeometry.graph_coverage_relative_error_le hσ hΓ hB hrlow hrhigh
+  have hb := DifferentialGeometry.MetricGeometry.graph_coverage_relative_error_le hσ hΓ hB hrlow hrhigh
     hebudget hcurv
   exact h.trans ((div_le_iff₀ hr).mp hb)
 
@@ -45,7 +44,6 @@ end DifferentialGeometry.Geometry.Fibration
 
 namespace DifferentialGeometry.Geometry.Fibration
 
-/-- Radius choices on the actual image obey the cloudy radius law, without scale descent. -/
 theorem finite_packet_image_radius {P X ι : Type*} [PseudoMetricSpace P] [PseudoMetricSpace X]
     (f : P → X) (ρ : P → ℝ) {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
     (hpos : ∀ p, 0 < ρ p) (marker : ι → X → ℝ) (R : ι → ℝ) (c : ι → P) (C : ι → ℝ)
@@ -62,14 +60,14 @@ theorem finite_packet_image_radius {P X ι : Type*} [PseudoMetricSpace P] [Pseud
   have hs (j : ι) (p : P) (hp : 0 < marker j (f p)) :
       3 * R j / 4 ≤ ρ p ∧ ρ p ≤ 5 * R j / 4 := by
     rw [hR j]
-    exact GC.MetricGeometry.scale_bounds_on_closedBall hρ (hpos (c j)) (hsmall j)
+    exact DifferentialGeometry.MetricGeometry.scale_bounds_on_closedBall hρ (hpos (c j)) (hsmall j)
       (hsupport j p hp)
   let chosen (x : range f) : P := x.property.choose
   have hchosen (x : range f) : f (chosen x) = x.val := x.property.choose_spec
   refine ⟨fun x => σ * ρ (chosen x), fun x => mul_pos hσ (hpos (chosen x)),
     fun x => ⟨chosen x, hchosen x, rfl⟩, ?_⟩
   intro x y
-  simpa only [hchosen] using GC.MetricGeometry.radius_control_of_retained_markers f ρ marker R
+  simpa only [hchosen] using DifferentialGeometry.MetricGeometry.radius_control_of_retained_markers f ρ marker R
     hpositive hmarker hfull hs hσ.le hσhalf (chosen x) (chosen y)
 
 end DifferentialGeometry.Geometry.Fibration

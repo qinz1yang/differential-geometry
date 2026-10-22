@@ -3,41 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
 
-/-!
-# SGP04 (SG): the actual slim graph approximation on the merged final family
-
-Blueprint `master207B.tex`, SGP04 (`thm:fibration-actual-slim-graph`, B:4602–4665), the estimate
-(SG): for `0 < e < 1/100` and an actual slim reference `i`, the full model `Φ_i = sgpFullGraph`
-(C14-SGP3 G3: own block `(a, 1)`, listed slim blocks, FC05's zero block) satisfies
-`‖R_i⁻¹π₃𝓔⁰ − Φ_iη_i‖_{C¹} < e` on `{|η_i| ≤ 8ℓ}`, where `𝓔⁰ = cgpGlobalMap` and
-`π₃𝓔⁰ = cgpProjMap … cgpQ3Tags`. Units: `L = 10⁶Δ`, `ℓ = 10⁵Δ`, `D_i = B(i, .95Lρ(i))`,
-`s_j = ρ(j)/ρ(i)`, `s₀ = R₀/ρ(i)`; derivatives along `w` are measured by `ν = √(ρ(i)⁻²g(w, w))`.
-
-* Kernels with an abstract target (the fderiv of a map into `WithLp 2 (ℝ² × ℝ)` cannot be rewritten
-  directly — instance synthesis of `ContinuousSMul` times out):
-  `fderiv_orthogonalBlocks_apply_SGP4`,
-  `fderiv_isometry_comp_apply_SGP4`, `fderiv_affine_comp_apply_SGP4`, `mvfderiv_comp_real_SGP4`,
-  and the per-block comparison `block_c1_sub_le_SGP4` (value `≤ 4Bθ`, derivative `≤ 4Bθν`).
-* `slim_block_eq_SGP4`, `zero_block_eq_SGP4`: the actual slim / zero block in reference units IS the
-  model block of the scaled coordinate `U_j = s_jη_j` / `U₀ = s₀η₀`.
-* Step 7: `cgpProjMap_Q3_eq_blockMap_SGP4` (`π₃𝓔⁰` is a block map with the non-`Q₃` cutoffs zero),
-  `contMDiff_cgpProjMap_Q3_SGP4` (smooth with only `e ≤ 1/8`), `mvfderiv_cgpProjMap_Q3_apply_SGP4`.
-* `sgp04_tag_bounds_SGP4`: (SG) at every tag (own block: error zero; listed slim block in its chart
-  ball: SGP03 + `block_c1_sub_le_SGP4`; outside it: both sides vanish by SGP03's model support;
-  unlisted slim and non-meeting zero tags: both vanish; meeting zero tag: SGP03's zero part).
-* `sgp04_approx_SGP4`: square summation (`|J_i| ≤ N_*`, one meeting zero support).
-* `sgp04_row` (SG) on `LocalChartPacketsRVZ`: `θ = e/(10C_*)` early; thresholds of SGP03 (slim and
-  zero); for every slim `i` signs/translations with `‖ρ(i)⁻¹π₃𝓔⁰(x) − Φ_i(η_i x)‖ < e` and
-  `‖ρ(i)⁻¹dπ₃𝓔⁰(w) − DΦ_i(η_i x)(dη_i(w))‖ ≤ e√(ρ(i)⁻²g(w, w))` on `{|η_i| ≤ 8ℓ}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Kernel
 
-/-- The `t`-th component of the derivative of `orthogonalBlocks f` is the derivative of `f t`. -/
 theorem fderiv_orthogonalBlocks_apply_SGP4 {ι : Type*} [Finite ι] {F : ι → Type*}
     [∀ t, NormedAddCommGroup (F t)] [∀ t, InnerProductSpace ℝ (F t)] (f : ∀ t, ℝ → F t)
     {a : ℝ} (hf : ∀ t, DifferentiableAt ℝ (f t) a) (h : ℝ) (t : ι) :
@@ -71,7 +42,6 @@ theorem fderiv_orthogonalBlocks_apply_SGP4 {ι : Type*} [Finite ι] {F : ι → 
   rw [hD]
   rfl
 
-/-- The derivative of `a ↦ T (G a)` for a continuous linear `T` (any target). -/
 theorem fderiv_clm_comp_apply_SGP4 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (T : E →L[ℝ] F) {G : ℝ → E} {a : ℝ}
     (hG : DifferentiableAt ℝ G a) (h : ℝ) :
@@ -81,20 +51,17 @@ theorem fderiv_clm_comp_apply_SGP4 {E F : Type*} [NormedAddCommGroup E] [NormedS
   rw [hD]
   rfl
 
-/-- The derivative of `a ↦ ι (G a)` for a linear isometry `ι` (any target). -/
 theorem fderiv_isometry_comp_apply_SGP4 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (ι : E →ₗᵢ[ℝ] F) {G : ℝ → E} {a : ℝ}
     (hG : DifferentiableAt ℝ G a) (h : ℝ) :
     fderiv ℝ (fun y => ι (G y)) a h = ι (fderiv ℝ G a h) :=
   fderiv_clm_comp_apply_SGP4 ι.toContinuousLinearMap hG h
 
-/-- The derivative of a constant map (any target). -/
 theorem fderiv_const_apply_SGP4 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (v : F)
     (a h : ℝ) : fderiv ℝ (fun _ : ℝ => v) a h = 0 := by
   rw [fderiv_const_apply]
   rfl
 
-/-- The derivative of `a ↦ W(σa + c)`. -/
 theorem fderiv_affine_comp_apply_SGP4 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {W : ℝ → E} {σ c a : ℝ} (hW : DifferentiableAt ℝ W (σ * a + c)) (h : ℝ) :
     fderiv ℝ (fun y => W (σ * y + c)) a h = fderiv ℝ W (σ * a + c) (σ * h) := by
@@ -109,7 +76,6 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M]
 
-/-- The manifold chain rule for a real function followed by a map of `ℝ` (any target). -/
 theorem mvfderiv_comp_real_SGP4 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {U : M → ℝ} {x : M} (hU : MDifferentiableAt I 𝓘(ℝ, ℝ) U x) {G : ℝ → F}
     (hG : DifferentiableAt ℝ G (U x)) (w : TangentSpace I x) :
@@ -120,7 +86,6 @@ theorem mvfderiv_comp_real_SGP4 {F : Type*} [NormedAddCommGroup F] [NormedSpace 
   rw [h.mfderiv]
   rfl
 
-/-- `d(sU) = s dU`. -/
 theorem mvfderiv_const_mul_SGP4 {U : M → ℝ} {x : M} (hU : MDifferentiableAt I 𝓘(ℝ, ℝ) U x)
     (s : ℝ) (w : TangentSpace I x) :
     mvfderiv I (fun y => s * U y) x w = s * mvfderiv I U x w := by
@@ -129,11 +94,6 @@ theorem mvfderiv_const_mul_SGP4 {U : M → ℝ} {x : M} (hU : MDifferentiableAt 
     (hasFDerivAt_id (U x)).const_smul s
   rw [hD.fderiv, smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
 
-/-- **The per-block `C¹` comparison of (SG).** If near `x` the actual block is `r • ι(W(U))`
-(`ι` a linear isometry, `W` a model block with first and second derivatives `≤ B`) and `U` is
-`θ`-close in value and in derivative (along `w`, measured by `ν`) to the affine input
-`σ η + c` with `|σ dη| ≤ 2ν`, then `r⁻¹ • block` differs from the model `ι(W(σ η + c))` by at most
-`4Bθ` in value and `4Bθν` in derivative. -/
 theorem block_c1_sub_le_SGP4 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : WithLp 2 (ℝ × ℝ) →ₗᵢ[ℝ] F) {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W)
     {B θ : ℝ} (hB : 0 ≤ B) (hfirst : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
@@ -159,7 +119,6 @@ theorem block_c1_sub_le_SGP4 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
   have hrr : ∀ v : F, r⁻¹ • r • v = v := fun v => by rw [smul_smul, inv_mul_cancel₀ hr, one_smul]
   constructor
   · rw [hBx, hrr, ← map_sub, LinearIsometry.norm_map]
-    -- the value bound from the pointwise lemma, with zero derivatives
     exact (modelBlock_pointwise_c1_sub_le hW hB hfirst hsecond hθ1 hval
       (du := 0) (dv := 0) (by simpa using hθ0) (by norm_num)).1
   · rw [hDx, hrr, ← map_sub, LinearIsometry.norm_map]
@@ -191,8 +150,6 @@ end Kernel
 
 section Algebra
 
-/-- The actual slim block in reference units is the slim model block of the scaled coordinate:
-`((ρ_j m) η, ρ_j m) = ρ_i ι(W_{s}(s η))`, `s = ρ_j/ρ_i`, `m = f(η/ℓ)`. -/
 theorem slim_block_eq_SGP4 {ρi ρj ℓ η m : ℝ} (hρi : 0 < ρi) (hρj : 0 < ρj)
     (hm : m = slimCutoffProfile_LC87 (η / ℓ)) :
     (WithLp.toLp 2 ((ρj * m) • planeAxis η, ρj * m) : WithLp 2 (ℝ² × ℝ)) =
@@ -210,8 +167,6 @@ theorem slim_block_eq_SGP4 {ρi ρj ℓ η m : ℝ} (hρi : 0 < ρi) (hρj : 0 <
     rw [smul_eq_mul]
     field_simp
 
-/-- The actual zero block in reference units is FC05's zero model block of the scaled radial
-function: `((R Φ(t)) t, R Φ(t)) = ρ_i ι(F_{s₀}(s₀ t))`, `s₀ = R/ρ_i`. -/
 theorem zero_block_eq_SGP4 {ρi R t : ℝ} (hρi : 0 < ρi) (hR : 0 < R) :
     (WithLp.toLp 2 ((R * Calculus.annularCutoff Calculus.cutoffProfile t) • planeAxis t,
       R * Calculus.annularCutoff Calculus.cutoffProfile t) : WithLp 2 (ℝ² × ℝ)) =
@@ -231,18 +186,15 @@ theorem zero_block_eq_SGP4 {ρi R t : ℝ} (hρi : 0 < ρi) (hR : 0 < R) :
     rw [smul_eq_mul]
     field_simp
 
-/-- Where LC87's profile vanishes the slim model block and its derivative vanish. -/
 theorem sgpModelBlock_eq_zero_SGP4 {ℓ s y : ℝ} (h : slimCutoffProfile_LC87 (y / (s * ℓ)) = 0) :
     sgpModelBlock ℓ s y = 0 := by
   rw [sgpModelBlock_apply, h, zero_mul, mul_zero]
   rfl
 
-/-- The own model block `a ↦ (a e₀, 1)` as an embedded scalar block. -/
 theorem own_block_eq_SGP4 (a : ℝ) :
     (WithLp.toLp 2 (planeAxis a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ)) =
       sgpBlockEmbed (WithLp.toLp 2 (a, (1 : ℝ))) := rfl
 
-/-- The scalar own block `a ↦ (a, 1)` has derivative `h ↦ (h, 0)`. -/
 theorem fderiv_ownScalar_apply_SGP4 (a h : ℝ) :
     fderiv ℝ (fun y : ℝ => (WithLp.toLp 2 (y, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) a h =
       WithLp.toLp 2 (h, 0) := by
@@ -271,14 +223,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The cutoffs of `π₃𝓔⁰` written as a block map: the slim and zero cutoffs of `𝓔⁰` on the `Q₃`
-tags, zero on the other tags. -/
 def sgpQ3Cutoff : CGPTag L Z → X → ℝ
   | .inr (.inl j) => cgpCutoff L Z (.inr (.inl j))
   | .inr (.inr (.inr (.inl k))) => cgpCutoff L Z (.inr (.inr (.inr (.inl k))))
   | _ => fun _ => 0
 
-/-- The open smooth domains of the `Q₃` blocks (empty for the other tags). -/
 def sgpQ3Domain : CGPTag L Z → Set X
   | .inr (.inl j) => cgpDomain L Z (.inr (.inl j))
   | .inr (.inr (.inr (.inl k))) => cgpDomain L Z (.inr (.inr (.inr (.inl k))))
@@ -288,7 +237,6 @@ theorem cgpProjMap_apply_of_not_mem_SGP4 {t : Finset (CGPTag L Z)} {a : CGPTag L
     (p : X) : cgpProjMap L Z t p a = 0 := by
   simp only [cgpProjMap, blockRestrict_apply, ha, ite_false]
 
-/-- `π₃𝓔⁰` is the block map with the cutoffs `sgpQ3Cutoff` (the same radii and coordinates). -/
 theorem cgpProjMap_Q3_eq_blockMap_SGP4 :
     cgpProjMap L Z (cgpQ3Tags L Z) = blockMap (cgpRadius L Z) (sgpQ3Cutoff L Z) (cgpCoord L Z) := by
   funext p
@@ -312,8 +260,6 @@ theorem cgpProjMap_Q3_eq_blockMap_SGP4 :
     rfl
   · exact hz _ rfl
 
-/-- **Step 7 of (SG): `π₃𝓔⁰` is smooth** with only the zero-shell tolerance `e ≤ 1/8` (no edge
-margin: the edge, circle and special blocks are projected away). -/
 theorem contMDiff_cgpProjMap_Q3_SGP4 (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞
       (cgpProjMap L Z (cgpQ3Tags L Z)) := by
@@ -373,7 +319,6 @@ theorem contMDiff_cgpProjMap_Q3_SGP4 (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
       · linarith [hx.2]
     · simp [sgpQ3Cutoff, tsupport]
 
-/-- The `t`-th component of the derivative of `π₃𝓔⁰`. -/
 theorem mvfderiv_cgpProjMap_Q3_apply_SGP4 (hΔ : 0 < Δ) (he : e ≤ 1 / 8) (x : X)
     (w : TangentSpace 𝓘(ℝ, E3) x) (t : CGPTag L Z) :
     mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ3Tags L Z)) x w t =
@@ -398,7 +343,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (Q : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- A block of `π₃𝓔⁰` whose cutoff vanishes near `x` contributes neither value nor derivative. -/
 theorem q3_tag_eq_zero_SGP4 (t : CGPTag Q.toLocalChartFamily Z) {x : X}
     (hx : x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z t)) (w : TangentSpace 𝓘(ℝ, E3) x) :
     blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpQ3Cutoff Q.toLocalChartFamily Z)
@@ -409,10 +353,6 @@ theorem q3_tag_eq_zero_SGP4 (t : CGPTag Q.toLocalChartFamily Z) {x : X}
   rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
 
-/-- **(SG) at a slim tag in its chart ball** (own or listed `j`): if the scaled coordinate
-`U_j = s_jη_j` is `θ`-close in value and derivative to the affine input `σ a + c`, the block of
-`ρ(i)⁻¹π₃𝓔⁰` differs from the model block `ι(W_{s_j}(σ a + c))` by at most `4Bθ` in value and
-`4Bθν` in derivative (`B = sgpBlockBound`). -/
 theorem sgp04_slim_tag_SGP4 (hΔ : 1 ≤ Δ) (i j : Q.slim.finite_centres.toFinset) {x : X}
     (hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)) (hs : 99 / 100 ≤ ρ j.1 / ρ i.1)
     {σ c a θ ν dη : ℝ} (hθ1 : θ ≤ 1) (w : TangentSpace 𝓘(ℝ, E3) x) (hν : 0 ≤ ν)
@@ -461,9 +401,6 @@ theorem sgp04_slim_tag_SGP4 (hΔ : 1 ≤ Δ) (i j : Q.slim.finite_centres.toFins
     (fun y => ((sgpModelBlock_derivative_bounds hℓ hs y).2).trans hB) hθ1 hri.ne' heq hU w hν
     hval hder' hdv
 
-/-- **(SG) at a meeting zero tag**: the zero block of `ρ(i)⁻¹π₃𝓔⁰` is FC05's model block of
-`U₀ = s₀η₀` everywhere; with SGP03's zero comparison it differs from `ι(F_{s₀}(σ a + c))` by at
-most `4Bθ` in value and `4Bθν` in derivative (`s₀ ≥ 1`). -/
 theorem sgp04_zero_tag_SGP4 (i : Q.slim.finite_centres.toFinset) (k : Z.finite_centres.toFinset)
     {x : X} (hs0 : 1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i.1)
     (hrad : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
@@ -525,8 +462,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
 open Classical in
-/-- The weight of a tag in (SG)'s square summation: one on the reference and listed slim tags and
-on the zero tags meeting `D_i`, zero elsewhere. -/
 def sgpTagWeight (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (i : L.slim.finite_centres.toFinset) : CGPTag L Z → ℝ
@@ -542,8 +477,6 @@ theorem sgpTagWeight_nonneg
     (i : L.slim.finite_centres.toFinset) (t : CGPTag L Z) : 0 ≤ sgpTagWeight L Z i t := by
   rcases t with j | j | j | k | bb <;> simp only [sgpTagWeight] <;> (try split_ifs) <;> norm_num
 
-/-- **The square summation of (SG).** Per-tag bounds `‖A_t‖ ≤ κ·w_t` give `‖A‖ ≤ √((N + 2)κ²)`
-(`|J_i| ≤ N`, at most one zero support meets `D_i`). -/
 theorem norm_le_of_tagWeight_SGP4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -581,7 +514,6 @@ theorem norm_le_of_tagWeight_SGP4
     split_ifs at h ⊢ <;> simpa using h
   · simpa [sgpTagWeight] using hsq (.inr (.inr (.inr (.inr bb))))
 
-/-- (SG)'s budget: `√((N + 2)(4Bθν)²) ≤ (2/5) e ν` for `θ = e/(10C_*)`, `N ≤ N_*`. -/
 theorem sgp04_budget_SGP4 {Nc eg ν : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ egp02SlimCount)
     (heg : 0 < eg) (hν : 0 ≤ ν) :
     Real.sqrt ((Nc + 2) * (4 * sgpBlockBound * (eg / (10 * sgpGraphBound)) * ν) ^ 2) ≤
@@ -617,17 +549,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (Q : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- Both sides of a tag vanish to first order: the (SG) errors are zero. -/
 theorem tag_errors_zero_SGP4 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {r : ℝ}
     {v d m dm : F} {M1 M2 : ℝ} (hv : v = 0) (hd : d = 0) (hm : m = 0) (hdm : dm = 0)
     (h1 : 0 ≤ M1) (h2 : 0 ≤ M2) : ‖r⁻¹ • v - m‖ ≤ M1 ∧ ‖r⁻¹ • d - dm‖ ≤ M2 := by
   rw [hv, hd, hm, hdm, smul_zero, sub_zero, norm_zero]
   exact ⟨h1, h2⟩
 
-/-- **(SG) at every tag of `𝓔⁰`** (kernel of SGP04's row): at `x ∈ D_i` with `|η_i(x)| ≤ 8ℓ`,
-given SGP03's comparisons for the listed slim charts and the meeting zero support (as inputs),
-the block of `ρ(i)⁻¹π₃𝓔⁰` at `t` differs from the block of the full model `Φ_i` at `η_i(x)` by at
-most `4Bθ w_t` in value and `4Bθν w_t` in derivative (`w_t = sgpTagWeight`). -/
 theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : Q.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1)
     (hzsgn : ∀ k, |zsgn k| ≤ 1) {x : X}
@@ -677,7 +604,6 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
   have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := mul_pos (by norm_num) hΔ0
   set Fq := blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpQ3Cutoff Q.toLocalChartFamily Z)
     (cgpCoord Q.toLocalChartFamily Z) with hFq
-  -- `|σ dη_i(w)| ≤ 2ν` for a sign of size at most one
   have hdv : ∀ σ : ℝ, |σ| ≤ 1 → |σ * mvfderiv 𝓘(ℝ, E3)
       (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w| ≤ 2 * ν := by
     intro σ hσ
@@ -685,7 +611,6 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
     calc |σ| * |mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
           x w| ≤ 1 * (2 * ν) := mul_le_mul hσ hdη (abs_nonneg _) zero_le_one
       _ = 2 * ν := one_mul _
-  -- the tags whose cutoff vanishes near `x` and whose model block is zero
   have hnull : ∀ t, x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z t) →
       sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc t = (fun _ => 0) →
       ‖(ρ i.1)⁻¹ • Fq x t - sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc t
@@ -709,12 +634,12 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
     simp [tsupport]
   rcases t with j | j | j | k | bb
   · exact hnull _ (hempty _ rfl) rfl
-  · -- slim tags
+  ·
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hfull : sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc (.inr (.inl j)) =
         sgpSlimModelBlock Q.toLocalChartFamily i sgn c j := rfl
     by_cases hji : j = i
-    · -- the own tag: error zero
+    ·
       subst hji
       rw [hfull]
       have hw : sgpTagWeight Q.toLocalChartFamily Z j (.inr (.inl j)) = 1 := by
@@ -786,7 +711,7 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
       by_cases hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)
       · obtain ⟨hv, hder⟩ := hslim j.1 hjl hxj
         exact sgp04_slim_tag_SGP4 Q Z hΔ i j hxj hs.le hθ1 w hν hv hder (hdv _ (hsgn j.1))
-      · -- outside the chart ball: both sides vanish to first order
+      ·
         have hx : x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z (.inr (.inl j))) := by
           intro hx
           obtain ⟨h1, h2, h3, -⟩ := fc18_slim_row Q.toLocalChartFamily hΔ0 hj
@@ -801,7 +726,7 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
         · beta_reduce
           rw [sgpModelBlock_eq_zero_SGP4 h0, map_zero]
         · rw [fderiv_sgpModelBlock_eq_zero_SGP3 h0, zero_apply, map_zero]
-    · -- unlisted: the closed support misses `D_i`
+    ·
       have hx : x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z (.inr (.inl j))) := by
         intro hx
         exact hjl ⟨hj, x, hx, hxD⟩
@@ -809,7 +734,7 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
       funext y
       simp only [sgpFullTag, sgpSlimModelBlock, ite_eq_right hji, ite_eq_right hjl]
   · exact hnull _ (hempty _ rfl) rfl
-  · -- zero tags
+  ·
     have hk := (Set.Finite.mem_toFinset _).mp k.2
     have hfull : sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc (.inr (.inr (.inr (.inl k)))) =
         sgpZeroModelBlock Q.toLocalChartFamily Z i zsgn zc k := rfl
@@ -843,10 +768,6 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
       simp only [sgpFullTag, sgpZeroModelBlock, ite_eq_right hm]
   · exact hnull _ (hempty _ rfl) rfl
 
-/-- **(SG) assembled** (kernel of SGP04's row): under the per-tag inputs of
-`sgp04_tag_bounds_SGP4` and SGP01's uniqueness of the zero support meeting `D_i`,
-`‖ρ(i)⁻¹π₃𝓔⁰(x) − Φ_i(η_i x)‖ ≤ √((|J_i| + 2)(4Bθ)²)` and, along `w`,
-`‖ρ(i)⁻¹dπ₃𝓔⁰(w) − DΦ_i(η_i x)(dη_i(w))‖ ≤ √((|J_i| + 2)(4Bθν)²)`. -/
 theorem sgp04_approx_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (he : e ≤ 1 / 8) (i : Q.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ)
     (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1) {x : X}
@@ -913,7 +834,6 @@ end AllTags
 
 section Row
 
-/-- LC87's slim multiplicity constant is positive (a ratio of two positive model volumes). -/
 theorem egp02SlimCount_pos_SGP4 : 0 < egp02SlimCount := by
   have hK : ¬ (0 < -((1 / 2000000 : ℝ) ^ 2)) := by
     have := sq_nonneg (1 / 2000000 : ℝ)
@@ -933,13 +853,11 @@ theorem four_le_sgpGraphBound_SGP4 : 4000 ≤ sgpGraphBound := by
   have h2 : (2 : ℝ) ≤ max sgpProfileBound zeroProfileBound + 1 := by linarith
   nlinarith
 
-/-- `T ≥ 1600L` gives `s₀ ≥ T/20 ≥ 1`. -/
 theorem one_le_div_twenty_SGP4 {Δ T : ℝ} (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T) :
     1 ≤ T / 20 := by
   rw [le_div_iff₀ (by norm_num)]
   linarith
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -949,7 +867,6 @@ local instance instMetricNRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -959,7 +876,6 @@ local instance instChartedNRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -969,13 +885,6 @@ local instance instMetricCRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **SGP04 (SG) on the actual merged family.** For `Δ ≥ 1`, the exclusion quality `β₂` and
-`0 < e < 1/100` there is an early `θ = e/(10C_*)` and thresholds `Lc, η₀` such that for EVERY actual
-`P : LocalChartPacketsRVZ … vs ζ Λz` with SGP03's hypotheses at `θ` (slim and zero parts) and every
-actual slim reference `i` there are signs and translations (`sgn, c` for the listed slim charts,
-`zsgn, zc` for the meeting zero support) such that the full model `Φ_i = sgpFullGraph` satisfies
-(SG) on `{|η_i| ≤ 8ℓ}`: `‖ρ(i)⁻¹π₃𝓔⁰ − Φ_iη_i‖ < e` and
-`‖ρ(i)⁻¹dπ₃𝓔⁰(w) − DΦ_i(η_i)(dη_i(w))‖ ≤ e√(ρ(i)⁻²g(w, w))`. -/
 theorem sgp04_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) :
     ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -1044,7 +953,6 @@ theorem sgp04_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
   obtain ⟨-, hN, -, huniq, hzero01, hcore⟩ := sgp01_row P.toLocalChartPacketsR hΛ hΔ hLΛ he hT
     hσs.le hσ1 hi
   obtain ⟨hT0, hℓ0, hsmall⟩ := sgp01_zero_smallness_ZERO hΔ hLΛ hT
-  -- the signs of the listed slim charts (SGP03) and of the meeting zero support (SGP03, zero)
   obtain ⟨sgn, hsgndef⟩ : ∃ sgn : X → ℝ, ∀ j, sgn j =
       if hj : j ∈ sgpSlimList P.slim i.1 then Classical.choose (hS j hj) else 0 :=
     ⟨_, fun j => rfl⟩

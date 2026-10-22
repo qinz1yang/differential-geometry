@@ -5,7 +5,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 namespace DifferentialGeometry
 namespace MetricKoszul
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -14,13 +13,11 @@ def koszulCov
     E →L[Real] Real :=
   (1 / 2 : Real) • ((D v) w + (D w) v - (D.flip v).flip w)
 
-
 @[simp] theorem koszul_cov_apply
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (u v w : E) :
     koszulCov D v w u =
       (1 / 2 : Real) * (D v w u + D w v u - D u v w) := by
   simp [koszulCov]
-
 
 theorem koszul_cov_sub
     (D F : E →L[Real] E →L[Real] E →L[Real] Real) (v w : E) :
@@ -171,12 +168,10 @@ noncomputable def koszulCovCLM :
         ring }
   f.mkContinuous (3 / 2 : Real) koszul_cov_bilin_le
 
-
 @[simp] theorem koszul_cov_clm_apply
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (v w : E) :
     koszulCovCLM D v w = koszulCov D v w := by
   simp [koszulCovCLM]
-
 
 theorem koszul_cov_clm_norm_le : ‖koszulCovCLM (E := E)‖ ≤ (3 / 2 : Real) := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) ?_
@@ -189,7 +184,6 @@ noncomputable def koszulVec
     {B : E →L[Real] E →L[Real] Real} (hco : IsCoercive B)
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (v w : E) : E :=
   hco.sharp (koszulCov D v w)
-
 
 @[simp] theorem apply_koszul_vec
     [CompleteSpace E] [CoerciveBilinInverse E]
@@ -214,7 +208,6 @@ theorem koszul_vec_norm_le
       hco.sharp_norm_le hc hB _
     _ ≤ c⁻¹ * ((3 / 2 : Real) * C * ‖v‖ * ‖w‖) :=
       mul_le_mul_of_nonneg_left (koszul_cov_norm_le D hC hD v w) (inv_nonneg.mpr hc.le)
-
 
 theorem koszul_vec_diag_le
     [CompleteSpace E] [CoerciveBilinInverse E]

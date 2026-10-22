@@ -1,24 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuity
-
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Surgery.LGeometry.Action.PhysicalWeightedStageAttainment`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (3 errors).  `PhysicalWeightedSemicontinuity` is
-now a shim over its port, so private names are mangled there.  Elaboration-level repairs:
-* `open private ObservedHistory.<two names> from ..PhysicalWeightedSemicontinuityPortC11P`
-  (port module; declaration names written `ObservedHistory.foo`); the two use sites write
-  `ObservedHistory.foo` too.
-* `dist : X → ℝ≥0∞` becomes `X → ENNReal` (`ℝ≥0∞` needs `open scoped ENNReal`).
-* the same three repairs as in `PhysicalWeightedSemicontinuity` for the copied proof: `hnonneg`
-  `simpa only [WithTop.map_coe] using ..` becomes `simp only [..]; exact ..`; `hKdist` names
-  `hcomp` and gives `ContinuousAt.comp` `(f := ..) (x := z)`; `hy ▸ hw` becomes
-  `hy.symm.trans_le hw`.
-No statement, definition or proof idea is altered.  The module
-`Surgery.LGeometry.Action.PhysicalWeightedStageAttainment` is a shim re-exporting this file.
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPortC11P
 
 set_option autoImplicit false
 noncomputable section
@@ -27,7 +7,7 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -351,4 +331,4 @@ theorem physicalWeightedCost_minima_on_half_clock_of_cutoff_records
     (fun j s hs y => (hfloors j s hs y).1)
     (fun j s hs y => (hfloors j s hs y).2) x O).2.2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

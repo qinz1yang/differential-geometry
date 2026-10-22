@@ -1,40 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCircleBase
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ circle kind meets the edge kind
-
-Consumer of `sphereCircleBundle` (part A of the circle kind) and check of the ONE S³
-configuration (review 49, T49-1): the vertical faces of the S³ edge bundle (the rims of the two
-handles, `height = 1` over `C₂`) are EXACTLY the two `ψ`-faces of the circle region, i.e. the
-chart image `J({ψ ∈ {1, 4}, r ∈ [1, 4]} × Circle)` (`sphereEdgeBundle_vertical_eq`); in
-particular they lie in `M₃` (`sphereEdgeBundle_vertical_subset_region`).
-
-Tools (also for part B, the corner charts): the antipode in the stereographic chart,
-`−stereo_p⁻¹ w = stereo_p⁻¹ (−(4 / ‖w‖²) • w)` (`stereoChart_symm_neg_CIRCA`), so the north cap
-direction `−stereo_N⁻¹ (ψ • c)` is the chart direction with `ψ ↦ 4 / ψ`, `c ↦ −c`
-(`sphereCircleChart_neg`), and both handle charts in circle coordinates
-(`cycleHandleChart_false_eq_circle`, `cycleHandleChart_true_eq_circle`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local instance sphereCircleFacesDim_CIRCA : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
-/-! ## The antipode in the stereographic chart -/
-
-/-- The scalar identity behind the antipode formula. -/
 theorem stereo_neg_combination_CIRCA (u P : E3) {a : ℝ} (ha : 0 < a) :
     ((-(4 / a)) ^ 2 * a + 4)⁻¹ • (4 : ℝ) • (-(4 / a)) • u +
         ((-(4 / a)) ^ 2 * a + 4)⁻¹ • ((-(4 / a)) ^ 2 * a - 4) • P =
@@ -49,8 +30,6 @@ theorem stereo_neg_combination_CIRCA (u P : E3) {a : ℝ} (ha : 0 < a) :
     ring
   rw [smul_smul, smul_smul, smul_smul, smul_smul, smul_smul, h2, h1, neg_add, neg_smul, neg_smul]
 
-/-- **The antipode in the stereographic chart**: `−stereo_p⁻¹ w = stereo_p⁻¹ (−(4 / ‖w‖²) • w)`
-for `w ≠ 0`. -/
 theorem stereoChart_symm_neg_CIRCA (p : sphere (0 : E3) 1) {w : E2} (hw : w ≠ 0) :
     -((Handle.stereoChart p).symm w : E3) =
       ((Handle.stereoChart p).symm (-(4 / ‖w‖ ^ 2) • w) : E3) := by
@@ -66,9 +45,6 @@ theorem stereoChart_symm_neg_CIRCA (p : sphere (0 : E3) 1) {w : E2} (hw : w ≠ 
   have ha : 0 < ‖w‖ ^ 2 := by positivity
   rw [stereo_neg_combination_CIRCA _ _ ha]
 
-/-! ## The antipode on the circle and the north cap in the circle chart -/
-
-/-- The antipode `c ↦ −c` of the circle. -/
 def circleAntipode_CIRCA (s : Circle) : Circle :=
   unitOf (-(s : ℂ))
 
@@ -84,8 +60,6 @@ theorem circleAntipode_antipode_CIRCA (s : Circle) :
     circleAntipode_CIRCA (circleAntipode_CIRCA s) = s :=
   Circle.ext (by rw [coe_circleAntipode_CIRCA, coe_circleAntipode_CIRCA, neg_neg])
 
-/-- **The north cap direction in the circle chart**: `r • (−stereo_N⁻¹ (ψ • c)) = J((4/ψ, r), −c)`
-(so the north cap `ψ' ≤ 1` of `cycleS3Handle true` is the band side `ψ = 4 / ψ' ≥ 4`). -/
 theorem sphereCircleChart_neg {ψ : ℝ} (hψ : 0 < ψ) (r : ℝ) (s : Circle) :
     cycleBallAmbient false
         (r • -((Handle.stereoChart northPole).symm (ψ • planeOfCircle s) : E3)) =
@@ -103,8 +77,6 @@ theorem sphereCircleChart_neg {ψ : ℝ} (hψ : 0 < ψ) (r : ℝ) (s : Circle) :
     field_simp
   rw [he]
 
-/-! ## The two handle charts in circle coordinates -/
-
 theorem planeOfCircle_unitOf_CIRCA (w : E2) :
     ‖w‖ • planeOfCircle (unitOf (Complex.orthonormalBasisOneI.repr.symm w)) = w := by
   have h := congrArg Complex.orthonormalBasisOneI.repr
@@ -112,7 +84,6 @@ theorem planeOfCircle_unitOf_CIRCA (w : E2) :
   simpa only [planeOfCircle, map_smul, LinearIsometryEquiv.norm_map,
     LinearIsometryEquiv.apply_symm_apply] using h
 
-/-- The south handle chart in circle coordinates: `χ_false (w, t) = J((‖w‖, ρ t), w / ‖w‖)`. -/
 theorem cycleHandleChart_false_eq_circle (w : E2) (t : ℝ) :
     cycleHandleChart false (w, t) = sphereCircleChart
       (sphereCircleEquiv.symm (‖w‖, cycleHandleRadius t),
@@ -120,8 +91,6 @@ theorem cycleHandleChart_false_eq_circle (w : E2) (t : ℝ) :
   rw [cycleHandleChart_eq_FC39P0, sphereCircleChart_equiv_symm, planeOfCircle_unitOf_CIRCA]
   rfl
 
-/-- The north handle chart in circle coordinates:
-`χ_true (w, t) = J((4 / ‖w‖, ρ (1 − t)), −w / ‖w‖)`. -/
 theorem cycleHandleChart_true_eq_circle {w : E2} (hw : w ≠ 0) (t : ℝ) :
     cycleHandleChart true (w, t) = sphereCircleChart
       (sphereCircleEquiv.symm (4 / ‖w‖, cycleHandleRadius (1 - t)),
@@ -129,8 +98,6 @@ theorem cycleHandleChart_true_eq_circle {w : E2} (hw : w ≠ 0) (t : ℝ) :
   rw [← sphereCircleChart_neg (norm_pos_iff.2 hw), planeOfCircle_unitOf_CIRCA,
     cycleHandleChart_eq_FC39P0]
   rfl
-
-/-! ## The edge vertical faces are the `ψ`-faces of the circle region -/
 
 theorem cycleHandleRadius_mem_Icc_CIRCA {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     cycleHandleRadius t ∈ Icc (1 : ℝ) 4 := by
@@ -147,7 +114,6 @@ theorem cycleHandleRadius_mem_Icc_CIRCA {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
   · rw [← h1]
     exact hm ht ⟨zero_le_one, le_rfl⟩ ht.2
 
-/-- The two `ψ`-faces of the circle base: `ψ ∈ {1, 4}`, `r ∈ [1, 4]`. -/
 def sphereCirclePsiFaceSet : Set E2 :=
   sphereCircleEquiv ⁻¹' (({1, 4} : Set ℝ) ×ˢ Icc 1 4)
 
@@ -156,7 +122,6 @@ theorem sphereCirclePsiFaceSet_subset : sphereCirclePsiFaceSet ⊆ sphereCircleC
   refine ⟨?_, hc.2⟩
   rcases hc.1 with h | h <;> rw [h] <;> constructor <;> norm_num
 
-/-- The edge-side condition `proj ∈ C₂` on the side `b` is `t ∈ [0, 1]`. -/
 theorem edgeCbase_side_iff (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
     t + edgeShift b ∈ edgeCbaseReal ↔ t ∈ Icc (0 : ℝ) 1 := by
   cases b <;> simp only [edgeShift, edgeCbaseReal, Bool.false_eq_true, ite_false, ite_true,
@@ -171,9 +136,6 @@ theorem edgeCbase_side_iff (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (
   · intro h
     exact Or.inr ⟨by linarith [h.1], by linarith [h.2]⟩
 
-/-- **The edge vertical faces are exactly the `ψ`-faces of the circle region** (ONE S³
-configuration): `V = J({ψ ∈ {1, 4}, r ∈ [1, 4]} × Circle)`; the south handle rims are the face
-`ψ = 1`, the north handle rims the face `ψ = 4`. -/
 theorem sphereEdgeBundle_vertical_eq :
     sphereEdgeBundle.vertical = sphereCircleChart '' (sphereCirclePsiFaceSet ×ˢ univ) := by
   change Subtype.val '' {x : edgeSource | edgeLineEquiv.symm (edgeProjE x.val) ∈ edgeCbaseReal ∧
@@ -248,10 +210,9 @@ theorem sphereEdgeBundle_vertical_eq :
         rw [h, hs.symm, cycleHandleChart_eq_FC39P0, ← htr]
         simp only [↓reduceIte, sub_sub_cancel]
 
-/-- The edge vertical faces lie in the circle region `M₃`. -/
 theorem sphereEdgeBundle_vertical_subset_region :
     sphereEdgeBundle.vertical ⊆ sphereCircleBundle.region := by
   rw [sphereEdgeBundle_vertical_eq, sphereCircleBundle_region]
   exact image_mono (prod_mono sphereCirclePsiFaceSet_subset subset_rfl)
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

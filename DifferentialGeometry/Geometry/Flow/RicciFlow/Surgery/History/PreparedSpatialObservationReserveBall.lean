@@ -1,26 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveBallPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
-/-- The native own-threshold reserve ball at the original point of the same flow
-observation, with all physical inputs and the reserve radius unchanged. -/
 theorem PreparedSpatialChain.isParabolicallyRmControlledBall_observation_at_reserve_of_scalar_le
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower)
     (j : ℕ) {εcut Dcut : ℝ} {mcut : ℕ}
     (W : PreparedSpatialStepRetention (S.state j) (S.state (j + 1))
       (S.accuracy j) (1 / ((j : ℝ) + 2)) εcut Dcut mcut)
@@ -63,11 +61,10 @@ theorem PreparedSpatialChain.isParabolicallyRmControlledBall_observation_at_rese
   let y := overlapCastPoint hstage x
   have hpoint : HEq x y := (overlapCastPoint_heq hstage x).symm
   have hscalar := overlap_scalar_eq hstage hmetric hpoint
-  -- `hscalar` moves the observation scalar bound to the native realization `y` of `x`
   have hRleNative := le_of_eq_of_le hscalar.symm hRle
   exact hball x y hpoint ((S.state j).radius / 100)
     (W.isParabolicallyRmControlledBall_at_reserve_of_scalar_le
       hcan hscale hphi hpinch τ htop hlast y hRleNative
       hback hgradScale htimeScale hpinchScale hlarge)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

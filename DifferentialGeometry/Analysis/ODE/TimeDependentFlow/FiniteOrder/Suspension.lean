@@ -1,17 +1,6 @@
 import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
 
-/-!
-# The suspension of a finite-order time-dependent vector field
-
-For a time-dependent vector field `V : ℝ → (x : M) → TangentSpace I x` the autonomous field
-`autonomizedFlowVF V = (1, V)` on `ℝ × M` is its suspension. This file records, for a field that
-is jointly `C^n` as a map `ℝ × M → TM` (any order `n`, in particular finite), that the suspension
-is a `C^n` section, and the basic facts about its maximal integral curves (TauCeti's
-`maximalIntegralCurve`): the time component runs at unit speed, and solutions of the
-time-dependent equation are exactly the spatial parts of the maximal curves.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,10 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The suspension of a `C^n` time-dependent field is a `C^n` section.** If
-`(t, x) ↦ V t x` is jointly `C^n` as a map `ℝ × M → TM`, then `(t, x) ↦ (1, V t x)` is a `C^n`
-section of `T(ℝ × M)`. Any order `n`; the tree's `autonomizedFlowVF_section_contMDiff` is the
-case `n = ∞`. -/
 theorem contMDiff_autonomizedFlowVF_section {n : WithTop ℕ∞} [IsManifold I 1 M]
     (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -51,8 +36,6 @@ theorem contMDiff_autonomizedFlowVF_section {n : WithTop ℕ∞} [IsManifold I 1
   exact (contMDiff_equivTangentBundleProd_symm (I := 𝓘(ℝ, ℝ)) (M := ℝ) (I' := I)
     (M' := M)).comp hpair
 
-/-- The `C^1` instance of `contMDiff_autonomizedFlowVF_section`, in the form TauCeti's maximal
-flow API consumes. -/
 theorem contMDiff_one_autonomizedFlowVF_section {n : WithTop ℕ∞} (hn : 1 ≤ n)
     [IsManifold I 1 M] (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -62,9 +45,6 @@ theorem contMDiff_one_autonomizedFlowVF_section {n : WithTop ℕ∞} (hn : 1 ≤
         (⟨p, autonomizedFlowVF V p⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × M))) :=
   (contMDiff_autonomizedFlowVF_section V hV).of_le hn
 
-/-- **Solutions of the time-dependent equation lift to integral curves of the suspension.** If
-`γ' t = V t (γ t)` for every `t`, then `τ ↦ (s + τ, γ (s + τ))` is a global integral curve of
-`(1, V)`. -/
 theorem isMIntegralCurve_autonomizedFlowVF_of_hasMFDerivAt
     (V : ℝ → (x : M) → TangentSpace I x) {γ : ℝ → M}
     (hγ : ∀ t, HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight (V t (γ t)))) (s : ℝ) :
@@ -82,9 +62,6 @@ theorem isMIntegralCurve_autonomizedFlowVF_of_hasMFDerivAt
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- **The maximal curve through a solution.** For a `C^1` suspension, a global solution `γ` of the
-time-dependent equation gives the maximal integral curve of `(1, V)` through `(s, γ s)`: it is
-defined for all time and equals `τ ↦ (s + τ, γ (s + τ))`. -/
 theorem maximalIntegralCurve_autonomizedFlowVF_eq_of_hasMFDerivAt
     (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
@@ -104,7 +81,6 @@ theorem maximalIntegralCurve_autonomizedFlowVF_eq_of_hasMFDerivAt
     ⟨by linarith [neg_abs_le τ], by linarith [le_abs_self τ]⟩
   exact (hc.isMIntegralCurveOn _).eqOn_maximalIntegralCurve hW h0 hc0 hτ
 
-/-- **The time component of a maximal curve of the suspension runs at unit speed.** -/
 theorem maximalIntegralCurve_autonomizedFlowVF_fst
     (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1

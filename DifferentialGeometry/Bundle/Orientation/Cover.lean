@@ -2,8 +2,6 @@ import DifferentialGeometry.Bundle.Orientation.Transport
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.Topology.Covering.Basic
 
-
-
 noncomputable section
 open Set Bundle
 open scoped Topology
@@ -27,7 +25,6 @@ theorem map_orientation_trans (A B : F ≃ₗ[ℝ] F) (o : Orientation ℝ F (Fi
 def orientationChange (Z : VectorBundleCore ℝ B F J) (i j : J) (x : B) :
     Orientation ℝ F (Fin n) ≃ Orientation ℝ F (Fin n) :=
   Orientation.map (Fin n) ((Z.localTriv i).coordChangeL ℝ (Z.localTriv j) x).toLinearEquiv
-
 
 def orientationCore (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ F = n) :
     FiberBundleCore J B (Orientation ℝ F (Fin n)) where
@@ -65,11 +62,9 @@ def orientationCore (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ 
     intro x hx
     exact ContinuousLinearMap.ext (fun v => Z.localTriv_coordChange_eq i j hx v)
 
-
 theorem orientationCore_isCoveringMap (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) : IsCoveringMap (orientationCore Z hdim).proj :=
   FiberBundle.isCoveringMap
-
 
 theorem orientationChange_locallyConstant (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (i j : J) (o : Orientation ℝ F (Fin n)) :

@@ -4,13 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.CircleFiberCircle
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
 
-/-!
-# A circle packet from one actual splitting
-
-The fixed 201 rescaling constructs the previously supplied coordinates on the original
-200-ball. One choice is retained through enclosure, bundle, circle and cutoff construction.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +13,7 @@ open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 

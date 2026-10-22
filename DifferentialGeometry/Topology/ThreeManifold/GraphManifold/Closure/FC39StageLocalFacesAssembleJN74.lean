@@ -1,30 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesCornerJN74
 
-/-!
-# Draft 74, `local_faces`, step 8: the assembly over all frontier points
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G26 part 2 (suffix `_JN74`). The field `local_faces` of
-`JunctionRimFacts74` on any rows `R` without cusp pieces, from the face facts `F`, `rim_fibre`,
-`edge_region`, `edgeSet ⊆ M₂`, the removal `hKR`, the fibre constancy of `T` and of every face
-function, and the per-endpoint EDP05 primitives `hprim` (descended face equation `b_e`, the same
-data as the rank inputs of `exists_cornerRank_descended_of_local_JN74`):
-the classification (`frontier_classification_JN74`) splits `∂C₁` into the vertical points
-(`localFaces_vertical_JN74`), the corners (`localFaces_corner_JN74`) and the horizontal points
-(`localFaces_horizontal_JN74`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
@@ -33,7 +20,6 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-/-- **`local_faces` over all frontier points of `C₁`.** -/
 theorem localFaces_assemble_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -76,4 +62,4 @@ theorem localFaces_assemble_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D 
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

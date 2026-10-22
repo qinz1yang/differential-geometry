@@ -4,24 +4,6 @@ import DifferentialGeometry.Topology.Manifold.ClosedBall
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Chapter-14 assembly, SM-D: the disk case of Smale / Munkres
-
-The corrected frozen statement V2 (`build-logs/scratch/ASM-FIX/AssemblyInterfacesV2.lean:819`,
-review item 1, disposition D1) of `π₀ Diff(D² rel ∂) = 0`: a diffeomorphism of the closed disk that
-is the identity on an open neighbourhood `N` of the rim is smoothly isotopic to the identity through
-diffeomorphisms fixing some open `N' ⊆ N` containing the rim, with the time parameter flattened near
-`0` and `1`.
-
-Route (sheet `build-logs/resume/sheet-ASM-D2S1.md`): the disk case is already in the tree in planar
-form. `Nᶜ` is a compact subset of the open unit ball; the open ball is carried onto `ℂ` by the smooth
-chart `closedDiskPlanarChart` (Mathlib's `univUnitBall` followed by the isometry `ℝ² ≃ ℂ`), and
-`exists_isotopy_of_support_in_planar_chart` (`Topology/Manifold/ChartSupportedIsotopy.lean`, built on
-`exists_relative_square_isotopy`) returns an isotopy every stage of which fixes the complement of a
-compact `C` inside the open ball. Then `N' := N ∩ Cᶜ`, and the time is flattened by
-`isotopyFlatten` (`smoothTransition (3 t − 1)`, as in `SphereMappingTorusSmooth.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +12,7 @@ open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASMD2S1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -41,10 +23,6 @@ local instance diskSmooth_ASMD2S1 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
-/-! ## Time flattening -/
-
-/-- Reparametrize a time-dependent family by `smoothTransition (3 t − 1)`: it equals the time-`0`
-member for `t ≤ 1/3` and the time-`1` member for `t ≥ 2/3`. -/
 def isotopyFlatten {α : Type*} (J : ℝ → α) (t : ℝ) : α :=
   J (Real.smoothTransition (3 * t - 1))
 
@@ -64,7 +42,6 @@ theorem isotopyFlatten_zero {α : Type*} (J : ℝ → α) : isotopyFlatten J 0 =
 theorem isotopyFlatten_one {α : Type*} (J : ℝ → α) : isotopyFlatten J 1 = J 1 :=
   isotopyFlatten_of_ge J (by norm_num)
 
-/-- Flattening keeps joint smoothness (state-first convention `(x, t)`). -/
 theorem contMDiff_isotopyFlatten {E H X F G Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G] {I' : ModelWithCorners ℝ F G}
@@ -78,8 +55,6 @@ theorem contMDiff_isotopyFlatten {E H X F G Y : Type*} [NormedAddCommGroup E] [N
       ((contMDiff_const.mul contMDiff_snd).sub contMDiff_const)
   exact hG.comp (contMDiff_fst.prodMk hτ)
 
-/-! ## The rim and the open ball -/
-
 theorem mem_diskRim_iff {x : ClosedCell 2} : x ∈ diskRim ↔ ‖x.val‖ = 1 := by
   have h := congrArg (x ∈ ·) (DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 1)
   exact Iff.of_eq h
@@ -90,13 +65,10 @@ theorem norm_lt_one_of_notMem_diskRim {x : ClosedCell 2} (hx : x ∉ diskRim) : 
 theorem notMem_diskRim_of_norm_lt_one {x : ClosedCell 2} (hx : ‖x.val‖ < 1) : x ∉ diskRim :=
   fun h => (ne_of_lt hx) (mem_diskRim_iff.mp h)
 
-/-! ## The planar chart of the open disk -/
-
 private theorem norm_univUnitBall_lt_one (w : EuclideanSpace ℝ (Fin 2)) :
     ‖OpenPartialHomeomorph.univUnitBall w‖ < 1 :=
   mem_ball_zero_iff.mp (OpenPartialHomeomorph.univUnitBall.map_source (mem_univ w))
 
-/-- The smooth chart of the closed disk carrying the open unit ball onto `ℂ`. -/
 def closedDiskPlanarChart : OpenPartialHomeomorph (ClosedCell 2) ℂ where
   toFun x := Complex.orthonormalBasisOneI.repr.symm (OpenPartialHomeomorph.univUnitBall.symm x.val)
   invFun z := ⟨OpenPartialHomeomorph.univUnitBall (Complex.orthonormalBasisOneI.repr z),
@@ -163,10 +135,6 @@ theorem contMDiffOn_closedDiskPlanarChart_symm :
     ContMDiffOn 𝓘(ℝ, ℂ) (𝓡∂ 2) ∞ closedDiskPlanarChart.symm closedDiskPlanarChart.target :=
   contMDiff_closedDiskPlanarChart_symm.contMDiffOn
 
-/-! ## SM-D -/
-
-/-- **SM-D, strong form.** The frozen SM-D together with the joint smoothness of the inverses
-`(J t).symm` (needed to descend an isotopy to a mapping torus). -/
 theorem exists_diskIsotopy_rel_boundary
     (φ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) (N : Set (ClosedCell 2)) (hN : IsOpen N)
     (hrim : diskRim ⊆ N) (hφ : ∀ x ∈ N, φ x = x) :
@@ -206,10 +174,6 @@ theorem exists_diskIsotopy_rel_boundary
     rw [isotopyFlatten_of_ge H (by linarith), hH1]
     rfl
 
-/-- **SM-D (V2, review item 1, D1).** A diffeomorphism of the closed disk that is the identity on an
-open neighbourhood `N` of the rim is isotopic to the identity through diffeomorphisms fixing an open
-`N' ⊆ N` containing the rim; the isotopy is jointly smooth, goes from `φ` (time `0`) to the identity
-(time `1`) and is constant for `t < ε` and for `t > 1 − ε`. The frozen V2 text verbatim. -/
 theorem diskDiffeomorph_isotopic_refl_rel_boundary
     (φ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) (N : Set (ClosedCell 2)) (hN : IsOpen N)
     (hrim : diskRim ⊆ N) (hφ : ∀ x ∈ N, φ x = x) :
@@ -222,4 +186,4 @@ theorem diskDiffeomorph_isotopic_refl_rel_boundary
     exists_diskIsotopy_rel_boundary φ N hN hrim hφ
   exact ⟨N', hN', hrim', hN'N, J, hJ, hJ0, hJ1, hJfix, hflat⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

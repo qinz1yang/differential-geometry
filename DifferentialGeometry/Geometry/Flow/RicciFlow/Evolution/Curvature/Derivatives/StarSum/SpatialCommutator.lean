@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.Routing
 import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
+
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -10,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
@@ -525,7 +526,6 @@ def commStarField
           (sigmaCurvPos k q hq))
   (-1 : Real) • (TA + TB + TC)
 
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem commStarField_data
@@ -810,4 +810,4 @@ theorem spatialCommStarSum
   intro x basis _gInv _hinv horth I0
   exact commStarField_spec (I := I) S t k x basis horth I0
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

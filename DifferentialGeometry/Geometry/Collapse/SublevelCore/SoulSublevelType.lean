@@ -4,28 +4,6 @@ import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-/-!
-# LC38, noncompact alternative: every radial sublevel is a closed normal disc bundle
-
-Master207A, A:21622 (LC38) with the noncompact LC37 packet (A:21601). The packet's specified
-diffeomorphism `D_N ≃ D(νS)` is encoded as a smooth partial diffeomorphism
-`eN : TotalSpace F V ⇀ N` from (an open neighbourhood of) the closed unit disc bundle of a smooth
-Riemannian vector bundle over a compact base, with `D_N = eN '' D₁`. The bundle is arbitrary, so
-the soul's normal bundle (NB-INST) is an instance; LC55's disc-core output is the case of a global
-diffeomorphism. The packet's enclosure and outward transversality of `D = j(D_N)` are exactly the
-hypotheses of LC36 (`radial_core_isotopy_of_transverse`).
-
-* `exists_closedDisc_diffeomorph_sublevel` (generic): a smooth partial diffeomorphism `Ψ` from the
-  total space with `D₁ ⊆ Ψ.source` and `Ψ '' D₁ = {f ≤ a}` for a smooth `f` regular at `a` gives a
-  diffeomorphism of manifolds with boundary from X84's closed unit disc bundle onto the regular
-  sublevel `{f ≤ a}` (via `exists_sublevel_diffeomorph_of_contMDiffOn`).
-* `lc38_noncompact_sublevel_disc_embedding`: the LC36 isotopy `H` and `Ψ = H₁ ∘ j ∘ eN`, a smooth
-  embedding of a neighbourhood of `D₁` carrying `D₁` onto `A_ρ`, for every `ρ ∈ [1/5, 2]`.
-* `lc38_noncompact_sublevel_diffeomorph`: `A_ρ` with the regular-sublevel structure of a globally
-  smooth `f` that equals `η` near the band `η⁻¹[1/8, 3]` (so `{f ≤ ρ} = A_ρ`) is diffeomorphic, as
-  a manifold with boundary, to the closed unit disc bundle; the diffeomorphism is `H₁ ∘ j ∘ eN`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,10 +28,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-/-- **A partial diffeomorphism carrying the closed unit disc bundle onto a regular sublevel
-restricts to a diffeomorphism of manifolds with boundary.** The disc carries X84's structure
-`normClosedDiscBundleChartedSpace`, the sublevel `{f ≤ a}` the regular-sublevel structure for the
-model `I` transported to `MorseModel (m + 1)`. -/
 theorem exists_closedDisc_diffeomorph_sublevel {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -155,8 +129,6 @@ omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B]
   [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The image of the closed unit disc bundle under a partial homeomorphism-type map that is
-continuous on a neighbourhood of it, followed by a second such map, is closed. -/
 theorem isClosed_image_closedUnitDisc {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     (j : PartialDiffeomorph I I N M ∞)
     (eN : PartialDiffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F V) N ∞)
@@ -171,12 +143,6 @@ theorem isClosed_image_closedUnitDisc {N : Type*} [TopologicalSpace N] [ChartedS
 
 omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B]
   [ContMDiffVectorBundle ∞ F V IB] in
-/-- **LC38, noncompact alternative, embedding form** (master207A, A:21622). For the LC30 radial
-function `η` and an LC37 packet — a model embedding `j`, the soul disc identification `eN` of
-the closed unit disc bundle onto `D_N`, and the enclosure and outward transversality of
-`D = j(D_N)` (the hypotheses of LC36) — and every `ρ ∈ [1/5, 2]`: a compactly supported smooth
-ambient isotopy `H` with `H₁(D) = A_ρ`, and the smooth partial diffeomorphism `Ψ = H₁ ∘ j ∘ eN`,
-defined near the closed unit disc bundle, carries that disc bundle onto `A_ρ = {η ≤ ρ}`. -/
 theorem lc38_noncompact_sublevel_disc_embedding (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
@@ -226,12 +192,6 @@ theorem lc38_noncompact_sublevel_disc_embedding (g : SmoothRiemannianMetric I M)
     rw [image_comp, image_comp]
     exact himg
 
-/-- **LC38, noncompact alternative, as manifolds with boundary** (master207A, A:21622). Under the
-hypotheses of `lc38_noncompact_sublevel_disc_embedding` and the dimension count
-`dim (EB × F) = dim E = m + 1`: there is a globally smooth `f` equal to `η` near the band
-`η⁻¹[1/8, 3]`, regular at `ρ`, with `{f ≤ ρ} = A_ρ`; with the regular-sublevel structure on
-`{f ≤ ρ}` and X84's structure on the closed unit disc bundle, the map `H₁ ∘ j ∘ eN` (`H` the LC36
-isotopy) is a diffeomorphism of manifolds with boundary from the disc bundle onto `A_ρ`. -/
 theorem lc38_noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)

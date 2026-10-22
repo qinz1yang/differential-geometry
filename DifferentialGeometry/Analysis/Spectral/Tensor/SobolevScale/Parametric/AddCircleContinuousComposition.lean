@@ -77,7 +77,6 @@ private theorem exists_continuousOn_scalar_composition_of_order
   apply scalarH1ToContinuous_injective g
   exact ContinuousMap.ext (fun x => (hv z hz x).trans (hEval ⟨u z, hball⟩ x).symm)
 
-
 theorem exists_continuousOn_scalarHs_composition
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}

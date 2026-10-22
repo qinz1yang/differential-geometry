@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -58,7 +57,6 @@ private theorem mvfderiv_const_mul_field (c : ℝ) (f : M → ℝ) (x : M) :
       simp only [mvfderiv, mfderiv_zero_of_not_mdifferentiableAt hcf,
         ContinuousLinearMap.comp_zero]
     rw [hcfzero, hfzero, smul_zero]
-
 
 omit [MeasurableSpace M] in
 private theorem time_spatial_derivative_const_mul

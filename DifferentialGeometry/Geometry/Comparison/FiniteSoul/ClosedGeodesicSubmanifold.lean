@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
 import Mathlib.Topology.Instances.ZMultiples
 
-/-!
-# The closed geodesic as a totally geodesic `C^r` circle (S-SOUL2 adapters SA3–SA5)
-
-Review of the finite soul design, §5: the circle output of S-SHAPE2 / S-SOUL2 ("a periodic curve")
-must be shown to be an actual embedded, boundaryless, connected, totally geodesic `C^r` curve. For a
-complete metric of class `C^{r+1}`, `r ≥ 2`, and `γ t = π Φ_t p`, `V t = (Φ_t p).snd`:
-* SA3 `contMDiff_proj_geodesicFlow_of_complete` (`γ` is `C^r`),
-  `hasMFDerivAt_proj_geodesicFlow_of_complete` (`γ' = V`), `inner_snd_geodesicFlow_eq_one`
-  (unit speed, so `γ` is an immersion), and, for a closed geodesic of least period `ℓ`,
-  `injOn_proj_geodesicFlow_Ico_add` (injective on every interval of length `ℓ`);
-* SA4 `proj_geodesicFlow_smul_snd` (totally geodesic: the geodesic with initial velocity
-  `c • γ'(t₀)` is `s ↦ γ (t₀ + c s)`) and `proj_geodesicFlow_smul_snd_mem_range`;
-* SA5 `isConnected_range_proj_geodesicFlow` and the local arc charts
-  `isOpenEmbedding_restrict_proj_geodesicFlow` (`γ` restricted to any open interval of length `ℓ`
-  is an open embedding into its trace: no boundary). Compactness is CMS-T's
-  `isCompact_range_geodesicFlow`, the global circle is SA1.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **SA3 (regularity).** On a complete manifold every geodesic `t ↦ π Φ_t p` of a `C^{r+1}`
-metric is `C^r`. -/
 theorem contMDiff_proj_geodesicFlow_of_complete
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -56,7 +36,6 @@ theorem contMDiff_proj_geodesicFlow_of_complete
     (contMDiffOn_univ.1 h).comp (contMDiff_const.prodMk contMDiff_id)
   exact (Bundle.contMDiff_proj (TangentSpace I)).comp h2
 
-/-- **SA3 (velocity).** On a complete manifold, `γ' (t) = (Φ_t p).snd` at every time. -/
 theorem hasMFDerivAt_proj_geodesicFlow_of_complete
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -68,8 +47,6 @@ theorem hasMFDerivAt_proj_geodesicFlow_of_complete
     Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ g hr hnorm
   exact g.hasMFDerivAt_geodesicFlow_proj (one_le_two.trans hr) (by rw [hD]; exact mem_univ _)
 
-/-- **SA3 (unit speed).** A unit geodesic of a complete metric has unit speed at every time; in
-particular it is an immersion. -/
 theorem inner_snd_geodesicFlow_eq_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -80,8 +57,6 @@ theorem inner_snd_geodesicFlow_eq_one
     Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ g hr hnorm
   rw [g.inner_geodesicFlow_eq (one_le_two.trans hr) p t (by rw [hD]; exact mem_univ _), hunit]
 
-/-- **SA3 (injectivity).** A closed geodesic of least period `ℓ` (injective on `[0, ℓ)`) is
-injective on every interval `[a, a + ℓ)`. -/
 theorem injOn_proj_geodesicFlow_Ico_add
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -102,8 +77,6 @@ theorem injOn_proj_geodesicFlow_Ico_add
   rw [hk0, Int.cast_zero, zero_mul] at hk
   linarith
 
-/-- **SA4 (totally geodesic).** The geodesic with initial velocity `c • γ'(t₀)` at `γ t₀` is
-`s ↦ γ (t₀ + c s)`. -/
 theorem proj_geodesicFlow_smul_snd
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -119,7 +92,6 @@ theorem proj_geodesicFlow_smul_snd
   rw [g.geodesicFlow_smul_eq hr1 (g.geodesicFlow p t₀) c s (hmem _ _),
     ← g.geodesicFlow_add hr1 (hmem p t₀) (hmem p (t₀ + c * s))]
 
-/-- **SA4 (trace form).** Geodesics tangent to `γ` stay on its trace. -/
 theorem proj_geodesicFlow_smul_snd_mem_range
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -130,7 +102,6 @@ theorem proj_geodesicFlow_smul_snd_mem_range
   rw [proj_geodesicFlow_smul_snd g hr hnorm p t₀ c s]
   exact mem_range_self _
 
-/-- **SA5 (connected).** The trace of a geodesic of a complete metric is connected. -/
 theorem isConnected_range_proj_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -139,8 +110,6 @@ theorem isConnected_range_proj_geodesicFlow
     IsConnected (range (fun t => (g.geodesicFlow p t).proj)) :=
   isConnected_range (contMDiff_proj_geodesicFlow_of_complete g hr hnorm p).continuous
 
-/-- **SA5 (no boundary: local arc charts).** For a closed unit geodesic of least period `ℓ`,
-`γ` restricted to any open interval of length `ℓ` is an open embedding into its trace. -/
 theorem isOpenEmbedding_restrict_proj_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

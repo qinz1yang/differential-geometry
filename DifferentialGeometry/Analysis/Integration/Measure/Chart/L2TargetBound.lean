@@ -98,7 +98,6 @@ private lemma enorm_sq_apply_eq_ofReal_pushedNormSq
   rw [henorm_eq, hpush_eq, ← hnorm_eq]
   rw [← ENNReal.ofReal_pow (norm_nonneg _) 2]
 
-
 private theorem manifold_l2_norm_sq_le_chartTargetL2BridgeConstant
     [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

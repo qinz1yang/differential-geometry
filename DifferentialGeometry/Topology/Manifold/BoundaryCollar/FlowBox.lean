@@ -8,7 +8,6 @@ noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def flowBoxLinear (v : ℝ × E) (hv : v.1 ≠ 0) : (ℝ × E) ≃L[ℝ] (ℝ × E) where
   toFun p := (p.1 * v.1, p.1 • v.2 + p.2)
   invFun q := (q.1 / v.1, q.2 - (q.1 / v.1) • v.2)

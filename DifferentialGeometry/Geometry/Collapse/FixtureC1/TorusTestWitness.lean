@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusAdaptedTest
 
-/-!
-# The geodesic test of the flat torus is NOT vacuous (O-FIXTURE-C1, G10 file 1)
-
-S-FIXTURE-C1b's `torTest_FXC1` (the `test` field of the circle adapted centre) quantifies over
-`x ∈ B(j, 200)`, `z ∈ B(j, 201·10⁴)` with `201 < d(x, z)` and a unit `gR`-vector `w` at `x` whose
-intrinsic geodesic reaches `z` at time `d(x, z)` (all at the normalized scale `R⁻¹ d`). Here these
-premises are met by an explicit triple (`torTest_witness_OFC`, for every centre `j` once the plane
-period is at least `404 R`): `x = π(x̃)` with `x̃` a lift of `j`, `w = dπ(R e₁)`,
-`z = π(x̃ + 202 R e₁)`;
-
-* `torPi_line_dist_OFC`: `d(π x̃, π(x̃ + D R e₁)) = D R` for `D R ≤ L_p / 2` (the covering map is
-  `1`-Lipschitz; no planar shortcut);
-* `torIntrinsic_line_OFC`: the projected line `t ↦ π(x̃ + t v)` IS the intrinsic `gR`-geodesic of
-  `dπ(v)` (geodesic by local isometry, same initial data);
-* so `d_R(x, z) = 202`, `gR(w, w) = 1` and the intrinsic geodesic of `w` reaches `z` at time `202`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +22,6 @@ attribute [local instance] torMS_FXC1
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The first planar unit vector `e₁` of `ℝ³`. -/
 def torE0_OFC : E3 := EuclideanSpace.single 0 1
 
 theorem norm_torE0_OFC : ‖torE0_OFC‖ = 1 := by
@@ -57,7 +39,6 @@ section Witness
 variable (Λ : TorusPeriods_FXC1) {R : ℝ} (hR : 0 < R)
 
 include hR in
-/-- **Exact distance along a planar line**: `d(π x̃, π(x̃ + D R e₁)) = D R` when `D R ≤ L_p / 2`. -/
 theorem torPi_line_dist_OFC (xt : E3) {D : ℝ} (hD : 0 ≤ D)
     (hDL : D * R ≤ planePeriod_FXC1 Λ / 2) :
     dist (torPi_FXC1 Λ xt) (torPi_FXC1 Λ (xt + D • (R • torE0_OFC))) = D * R := by
@@ -76,7 +57,6 @@ theorem torPi_line_dist_OFC (xt : E3) {D : ℝ} (hD : 0 ≤ D)
     exact norm_planeL_le_dist_torPi_FXC1 Λ _ _ (by rw [hp]; exact hDL)
 
 include hR in
-/-- **The projected line is the intrinsic geodesic** of `dπ(v)` for the normalized metric `gR`. -/
 theorem torIntrinsic_line_OFC (xt v : E3) :
     let hMc : CompleteSpace (Tor_FXC1 Λ) := complete_of_compact
     letI := (torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)
@@ -147,8 +127,6 @@ theorem torIntrinsic_line_OFC (xt v : E3) :
   exact eq_intrinsicGeodesic_of_isGeodesic_scaleMetric gR hnR one_pos hΓ hcont h0 hder
 
 include hR in
-/-- **A witness of the premises of the geodesic test** at every centre `j` (plane period
-`≥ 404 R`): `x = π(x̃)`, `w = dπ(R e₁)`, `z = π(x̃ + 202 R e₁)` with `d_R(x, z) = 202`. -/
 theorem torTest_witness_OFC (j : Tor_FXC1 Λ) (hLp : 404 * R ≤ planePeriod_FXC1 Λ) :
     let hMc : CompleteSpace (Tor_FXC1 Λ) := complete_of_compact
     letI := (torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)

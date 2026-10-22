@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -58,7 +58,6 @@ theorem riemannianVolumeMeasure_ball_le_exp_mul_of_curvature_bound
     ring
   simpa only [hsqrt, hvol] using h
 
-
 theorem riemannianVolumeMeasure_ball_initial_le_exp_mul_of_curvature_bound
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T K t : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
@@ -79,7 +78,6 @@ theorem riemannianVolumeMeasure_ball_initial_le_exp_mul_of_curvature_bound
   have h := riemannianVolumeMeasure_ball_le_exp_mul_of_curvature_bound S hS
     hcarrier hregular hsq (show (0 : ℝ) ∈ Icc 0 T from ⟨le_rfl, hT⟩) ht p r
   simpa only [Real.sqrt_sq hK, zero_sub, abs_neg, abs_of_nonneg ht.1] using h
-
 
 theorem riemannianVolumeMeasure_ball_ge_of_initial_volume_and_curvature_bound
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -168,5 +166,4 @@ theorem riemannianVolumeMeasure_ball_ge_of_initial_volume_ratio_and_curvature_bo
   rw [← heq]
   exact h
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

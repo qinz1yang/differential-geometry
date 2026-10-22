@@ -2,23 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakBootstrap_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S107 / G2c: `himprove` from its regular-time case (event times by the closed limit)
-
-`himprove_of_regular_S107` : the `himprove` binder of `weak_bootstrap_S93` follows from
-* `hreg` : the same statement at regular times `s` (`K.time (actS s) < s`) -- the LTF03 seed argument;
-* `h0` : `WeakAt (η/2) t` (for `s = t`);
-* `hevS` : the closed step at an event time `τ = time i.succ` for `Weak (η/2)` on `[t'', τ)`, any
-  `t < t'' < τ` (= `weak_closed_event_S93` with `η/2`, per-event cutoff records from the F level).
-At an event time `s > t`, every `r ∈ [t'', s)` with `t'' = (max t (time i.castSucc) + s)/2` is a regular time of
-the stage `i.castSucc`, so `hreg` gives `Weak (η/2)` there and `hevS` closes at `s`.
--/
-
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -38,7 +26,7 @@ theorem himprove_of_regular_S107 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCou
   rcases hs.1.eq_or_lt with hst | hst
   · rw [← hst]; exact h0
   rcases (actS_time_le_S70 K hs0).eq_or_lt with hev | hregular
-  · -- event time
+  ·
     obtain ⟨i, hi⟩ := exists_succ_of_time_actS_S70 K (by linarith [hs.1]) hev
     have hsi : K.time i.succ = s := by rw [← hi]; exact hev
     have hj0i : j0 ≤ i.castSucc := by
@@ -63,4 +51,4 @@ theorem himprove_of_regular_S107 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCou
     exact lt_of_lt_of_le (lt_of_le_of_lt (le_max_right _ _) ht''a) hr.1
   · exact hreg s hs hregular hW
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -158,6 +158,6 @@ theorem exists_normalized_klim_backward_metric_constants [I.Boundaryless]
     hK.metric_inner_le_exp_terminal_bound hs y hscalar v⟩,
     hK.ricci_le_exp_terminal_bound hs y hscalar v⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

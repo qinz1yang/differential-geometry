@@ -7,7 +7,7 @@ open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -122,4 +122,4 @@ theorem forward_uniqueness_cutoff_energy_hasDerivAt_on_Ioo
     (fun α i j => (hjoint₂ α i j).mono (Set.prod_mono hsub Subset.rfl))
     hpde₁' hpde₂' ⟨ha₀t, ht.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

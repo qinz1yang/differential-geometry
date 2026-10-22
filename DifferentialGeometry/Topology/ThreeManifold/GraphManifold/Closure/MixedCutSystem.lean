@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 
-/-!
-Compact cut pieces with actual spherical and toroidal signed seams and retained boundary collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 structure MixedCutSystem (W : CompactCarrier.{u}) (k : CarrierModel) where
   count : ℕ
@@ -66,16 +62,16 @@ structure MixedCutSystem (W : CompactCarrier.{u}) (k : CarrierModel) where
   sphere_seam_source : ∀ a, (sphereSeam a).source = sphereSignedCollarSource
   torus_neg : ∀ a t s (hs : s ≤ 0), -1 < s → torusSeam a (t, s) =
     map (torusSide a true).1
-      (torusCollar _ (torusSide a true).2 (t, halfPoint (-s) (neg_nonneg.2 hs)))
+      (torusCollar _ (torusSide a true).2 (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
   torus_pos : ∀ a t s (hs : 0 ≤ s), s < 1 → torusSeam a (t, s) =
     map (torusSide a false).1
-      (torusCollar _ (torusSide a false).2 (torusMatching a t, halfPoint s hs))
+      (torusCollar _ (torusSide a false).2 (torusMatching a t, halfSpacePoint s hs))
   sphere_neg : ∀ a z s (hs : s ≤ 0), -1 < s → sphereSeam a (z, s) =
     map (sphereSide a true).1
-      (sphereCollar _ (sphereSide a true).2 (z, halfPoint (-s) (neg_nonneg.2 hs)))
+      (sphereCollar _ (sphereSide a true).2 (z, halfSpacePoint (-s) (neg_nonneg.2 hs)))
   sphere_pos : ∀ a z s (hs : 0 ≤ s), s < 1 → sphereSeam a (z, s) =
     map (sphereSide a false).1
-      (sphereCollar _ (sphereSide a false).2 (sphereMatching a z, halfPoint s hs))
+      (sphereCollar _ (sphereSide a false).2 (sphereMatching a z, halfSpacePoint s hs))
   torus_seam_interior : ∀ a, (torusSeam a).target ⊆ W.interior
   sphere_seam_interior : ∀ a, (sphereSeam a).target ⊆ W.interior
   torus_seam_disjoint : Pairwise fun a b => Disjoint (torusSeam a).target (torusSeam b).target
@@ -124,4 +120,4 @@ def cutOrientation : ManifoldOrientation k.model S.Cut 3 :=
 
 end MixedCutSystem
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

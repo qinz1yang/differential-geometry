@@ -126,7 +126,7 @@ theorem openEDistDomination_puncturedRealLine_top :
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -316,4 +316,4 @@ theorem collapseDegreeMetricHalfFrontier_of_parentContainment
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

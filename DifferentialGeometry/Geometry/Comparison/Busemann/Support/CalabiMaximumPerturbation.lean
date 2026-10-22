@@ -61,7 +61,6 @@ theorem exists_pos_perturbation_lt_on_compact
       exact hne ⟨x, hx, le_of_not_gt hbad⟩
     linarith [hf_le x hx]
 
-
 theorem exists_interior_max_of_boundary_perturbation
     {K : Set X} (hK : IsCompact K) {p : X} (hp : p ∈ interior K)
     {f h : X → ℝ} (hf : ContinuousOn f K) (hh : ContinuousOn h K)

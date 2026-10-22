@@ -7,10 +7,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private RecordedNeckSphere RecordedNeckSphere.map RecordedNeckSphere.range_map
   RecordedNeckSphere.point RecordedNeckSphere.neck RecordedNeckSphere.level
@@ -105,7 +105,6 @@ private theorem spatial_cap_frontier_step_of_incident_anchor
     exact Finset.ssubset_iff_subset_ne.mpr
       ⟨hremaining, fun he => hiout (he ▸ hi)⟩
 
-
 omit [PreconnectedSpace M] in
 private theorem spatial_neck_or_cap_frontier_step_of_incident_anchor
     (W : NeckFrontierState g eps ι)
@@ -144,7 +143,6 @@ private theorem spatial_neck_or_cap_frontier_step_of_incident_anchor
   · obtain ⟨V, hWV, hpreserve, hlt, hsphere, _⟩ :=
       spatial_cap_frontier_step_of_incident_anchor g eps ι W i hi cap hinside x hincident (hlow x hx)
     exact ⟨V, hWV, hpreserve, Or.inr ⟨hlt, hsphere⟩⟩
-
 
 private theorem spatial_cap_frontier_step
     (W : NeckFrontierState g eps ι)
@@ -486,8 +484,6 @@ private theorem spatial_cap_fair_anchored_frontier_process [PreconnectedSpace M]
   have hselect : selected n = i := (ite_eq_left (hsi.symm ▸ hin)).trans hsi
   exact ⟨n, hselect, lt_of_lt_of_le (Nat.lt_succ_self k) ((le_max_right _ _).trans hn)⟩
 
-
-
 private theorem NeckFrontierState.exists_boundaryAtlas (S : NeckFrontierState g eps ι) :
     Nonempty (DifferentialGeometry.Topology.SmoothBoundaryAtlas I3 3 (NeckFrontierState.region S)) := by
   let J := {i // i ∈ (NeckFrontierState.alive S)}
@@ -576,7 +572,6 @@ private theorem NeckFrontierState.component_union_inter_interior_subset
     exact ⟨hxint, hxa⟩
   exact interior_mono (subset_iUnion₂_of_subset a ha subset_rfl) hx
 
-
 private theorem NeckFrontierState.exists_proper_attachment_ends
     (seq : ℕ → NeckFrontierState g eps ι) (label : ℕ → ι)
     (heps : eps ≤ 1 / 156000)
@@ -648,7 +643,6 @@ private theorem NeckFrontierState.exists_proper_attachment_ends
       obtain ⟨n, hn, hxn⟩ := mem_iUnion₂.mp hx
       obtain ⟨k, hk⟩ := (hcover i n).mp hn
       exact mem_iUnion.mpr ⟨k, hk.symm ▸ hxn⟩
-
 
 private theorem NeckFrontierState.alive_eq_anchored_of_recurrent_ordinary_moves
     [PreconnectedSpace M]
@@ -746,7 +740,6 @@ private theorem NeckFrontierState.alive_eq_anchored_of_recurrent_ordinary_moves
     exact mem_iUnion₂.mpr ⟨i, hi, mem_range_self q⟩
   · exact Finset.filter_subset _ _
 
-
 private theorem NeckFrontierState.fair_of_eventually_constant_anchored_process
     [PreconnectedSpace M]
     (process : ℕ → NeckFrontierState g eps ι) (selected : ℕ → ι)
@@ -781,7 +774,6 @@ private theorem NeckFrontierState.fair_of_eventually_constant_anchored_process
       NeckFrontierState.alive (process n) = (NeckFrontierState.anchoredLabels g eps ι (process n) A) := by
     simpa only [Nat.add_sub_of_le hn] using hall (n - N)
   exact ⟨hall', fun i hi => hfair i (hall' N le_rfl ▸ hi)⟩
-
 
 private theorem spatial_cap_fair_frontier_process_of_low_sublevel
     [PreconnectedSpace M] [NoncompactSpace M]
@@ -1164,4 +1156,4 @@ theorem exists_spatial_neck_saved_end_decomposition_covering_scalar_sublevel_tol
   exact hproduce eps heps M g W hW hne hreg ι point neck level
     hlevel hpair hfront A (Or.inr ⟨hlow, hlowne⟩) hmodels hcompact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

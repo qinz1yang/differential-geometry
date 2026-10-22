@@ -17,7 +17,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -513,4 +513,4 @@ theorem eventually_scalar_le_at_normalized_distance_of_anchor
       exact h.trans (mul_le_mul_of_nonneg_right hC hRn0.le)
   exact key _ ((K n).toHistory.activeStage_mem v)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,8 +3,6 @@ import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Analysis.SpecialFunctions.Sigmoid
 import Mathlib.Topology.Order.Monotone
 
-
-
 noncomputable section
 
 open Set Function
@@ -12,10 +10,8 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology
 
-
 def cubeInterior (N : Type*) : Set (N → unitInterval) :=
   {t | ∀ i, 0 < (t i).val ∧ (t i).val < 1}
-
 
 theorem cubeInterior_eq_compl_boundary (N : Type*) : cubeInterior N = (Cube.boundary N)ᶜ := by
   ext t
@@ -33,7 +29,6 @@ theorem cubeInterior_eq_compl_boundary (N : Type*) : cubeInterior N = (Cube.boun
     have h1 : (t i).val ≠ 1 := fun h => ht ⟨i, Or.inr (Subtype.ext h)⟩
     exact ⟨lt_of_le_of_ne (t i).property.1 h0.symm, lt_of_le_of_ne (t i).property.2 h1⟩
 
-
 theorem isOpen_cubeInterior (N : Type*) [Finite N] : IsOpen (cubeInterior N) := by
   have heq : cubeInterior N = ⋂ i : N,
       (fun t : N → unitInterval => (t i).val) ⁻¹' Ioo (0 : ℝ) 1 := by
@@ -43,12 +38,10 @@ theorem isOpen_cubeInterior (N : Type*) [Finite N] : IsOpen (cubeInterior N) := 
   exact isOpen_iInter_of_finite fun i => isOpen_Ioo.preimage
     (continuous_subtype_val.comp (continuous_apply i))
 
-
 theorem cubeInterior_compl_nonempty (N : Type*) [Nonempty N] : (cubeInterior N)ᶜ.Nonempty := by
   refine ⟨fun _ => 0, ?_⟩
   rw [cubeInterior_eq_compl_boundary, compl_compl]
   exact ⟨Classical.arbitrary N, Or.inl rfl⟩
-
 
 def realOpenUnitIntervalHomeomorph : ℝ ≃ₜ Ioo (0 : ℝ) 1 :=
   (StrictMono.orderIsoOfSurjective
@@ -61,8 +54,6 @@ def realOpenUnitIntervalHomeomorph : ℝ ≃ₜ Ioo (0 : ℝ) 1 :=
         exact t.property
       obtain ⟨r, hr⟩ := ht
       exact ⟨r, Subtype.ext hr⟩)).toHomeomorph
-
-
 
 def euclideanCubeInteriorHomeomorph (N : Type*) : (N → ℝ) ≃ₜ cubeInterior N where
   toFun v := ⟨fun i => ⟨(realOpenUnitIntervalHomeomorph (v i)).val,

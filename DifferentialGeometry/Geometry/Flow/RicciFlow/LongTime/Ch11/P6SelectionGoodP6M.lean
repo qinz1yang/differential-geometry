@@ -1,37 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.EarlierGoodTraceLocal_P6N
 
-/-!
-# selection 的 Good 区 + 相对 `hdist` ⇒ P6D G2 的 K 层 `hwit` / `hderiv`（序列形；O-CH11-P6ANCH G5c 续）
-
-把 P6CON G4 的 L9（`hasSpatialCanonicalTimeControl_on_window_traces_P6N`）/ L10
-（`derivative_footprint_on_window_traces_P6N`）逐 n 套进 P6D G2
-（`exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D`）的 trace-local 前提形
-`∀ D T > 0, ∀ᶠ n, ∀ x ∈ B(y n, D/√R n), ∀ v ∈ [σ n − T/R n, σ n), …`：
-* `Rad := D`、`θ := T`、`Q := R n`（坏点标量）；阈值 `qs = qd = 4·R n`（`Cs = Cq = 4`）；witness 常数
-  `C1s = C1'`、`C2s = C2'`、时间常数 `Ctime'`（selection 的带撇常数）；
-* 数值前提 `T ≤ L n²` 由 `L n → ∞` eventually 给（`eventually_window_scale_le_P6N`）；窗口前提
-  `aSeed n ≤ σ n − T/R n` 显式 eventually（selection 的 (D2) 余量，P6A3 AdapterAge 已给）；
-* **`hdist`**（相对形，D-5 / DIST `hdist_rel_of_stage_bounds_C11D` 的出口）作为显式 eventually 前提。
-输出与本车道 G5c `false_of_selection_eventSlab_P6M` 的 `hwit` / `hderivK` 绑定逐字同形。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **`_P6M`**：selection 的 Good 区（逐 n）+ `L n → ∞` + 窗口余量 + 相对 `hdist` ⇒ P6D G2 形的
-`hwit`（阈值 `4 R n`）与 `hderiv`（阈值 `4 R n`、常数 `Ctime'`）。 -/
 theorem hwit_hderiv_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -120,4 +103,4 @@ theorem hwit_hderiv_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

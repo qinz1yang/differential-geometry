@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 
-/-!
-# Consumer: LFR34's smoothing is pinned to the anchor directions (LFR36 with the smoothing chosen)
-
-The LFR34 producer `exists_edge_low_collar_smoothing` composed with the LFR36 row
-`exists_edge_prescribed_gradient_pinning` at `ι = 1/1000`: ONE nonnegative `(1+ε)`-Lipschitz `F`,
-`μΔ`-close to `d_A`, such that for EVERY LFR19-type coordinate `f`, at every band point `x`, anchors of
-LFR35's shape exist and, for all of them and all minimizing unit directions, both gradients are pinned
-in the point's own scale (`edgeLowCollarSmoothing_gradient_pinning`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -31,7 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY
 
-/-- **Concrete consumer.** LFR34's smoothing, chosen once, satisfies LFR36 on the whole band. -/
 theorem edgeLowCollarSmoothing_gradient_pinning :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧

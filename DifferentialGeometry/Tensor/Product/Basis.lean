@@ -7,7 +7,6 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 namespace DifferentialGeometry.Tensor.Product
 
-
 noncomputable section
 
 open scoped TensorProduct
@@ -49,7 +48,6 @@ theorem tensorProduct_basis_repr_tmul {d₁ d₂ : ℕ}
   rw [Module.Basis.tensorProduct_repr_tmul_apply, smul_eq_mul, mul_comm]
 
 section smooth
-
 
 open _root_.Bundle Set
 

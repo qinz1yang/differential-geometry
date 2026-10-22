@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 
-/-!
-# LFR33: every normalization of the shared smoothing satisfies LFR27
-
-Blueprint 207A, LFR33 (`cor:collapse-finite-edge-family-shared-smoothing`, A:27771–27830), last
-paragraph of the proof: "In the normalization at `p_i`, put `F_i = F/ρ_i` and `ρ̂_i = ρ/ρ_i` ...
-Hence each normalization satisfies LFR27, including the full quotient derivative and smooth
-constant core."
-
-Codex X91's `exists_shared_edge_smoothing_with_profiles` gives the per-centre clauses of ONE shared
-smoothing `F` in PHYSICAL units (scale `Δρ(p)`, physical metric `g`). Here they are transported to the
-normalization `(M, ρ(p)⁻¹ d, ρ(p)⁻² g)` of each centre (the instances `m.rescale ρ(p)⁻¹`,
-`radialScaledBundle`, `radialScaledContinuous`, `radialScaledManifold` of F7-EDGE's
-`exists_edge_full_collar_family`), with `F_p = F/ρ(p)` and `ρ̂ = ρ/ρ(p)`: the conclusion clauses of
-LFR27 (`exists_edge_scaled_smoothing`) hold verbatim at scale `Δ`, for the SAME `η = F_p/ρ̂ = F/ρ` and
-the SAME `H = Δψ(η/Δ)` (`exists_shared_edge_smoothing_normalized`). New transport:
-`radialScaled_quotient_clause` (the quotient clause `‖ρ(p)∇η - ∇F‖_g ≤ c` is the normalized
-`‖∇_{g_p}η - ∇_{g_p}F_p‖_{g_p} ≤ c`), `radialScaled_profile_collar_subset` (LFR27's collar `C`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,15 +11,13 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- LFR27's smoothing collar `C` at physical scale `ΔR` is the collar `C` at scale `Δ` of the
-normalized distance. -/
 theorem radialScaled_profile_collar_subset {X : Type*} [m : MetricSpace X] {A O : Set X} {p : X}
     {Δ R : ℝ} (hR : 0 < R)
     (hCO : closedBall p (20 * (Δ * R)) ∩ {x | 3 / 4 * (Δ * R) ≤ infDist x A ∧
@@ -59,8 +38,6 @@ theorem radialScaled_profile_collar_subset {X : Type*} [m : MetricSpace X] {A O 
   · rw [← div_eq_inv_mul, div_le_iff₀ hR] at hy3
     linarith only [hy3]
 
-/-- The quotient clause transported to the normalization at scale `R`: in the metric
-`R⁻² g`, `∇((F/R)/(ρ/R)) - ∇(F/R) = R (R∇(F/ρ) - ∇F)`, of the same length as `R∇(F/ρ) - ∇F` in `g`. -/
 theorem radialScaled_quotient_clause {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -112,13 +89,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LFR33: every normalization of the shared smoothing satisfies LFR27.** Under the hypotheses of
-X91's `exists_shared_edge_smoothing_with_profiles` there is ONE nonnegative `(1+ε)`-Lipschitz `F`,
-smooth on an open `O`, such that at every centre `p`, in the normalization
-`(M, ρ(p)⁻¹ d, ρ(p)⁻² g)` with `F_p = F/ρ(p)` and `ρ̂ = ρ/ρ(p)` (`ρ̂(p) = 1`, `Λ`-Lipschitz), all
-conclusion clauses of LFR27 hold at scale `Δ`: `C ⊆ O`, `|F_p - d_A| < μΔ`, `Lip(F_p - d_A) ≤ ε`,
-the nearest-direction gradient clause on `C`, the quotient clause on `C`, and the constant-core
-clauses of `H = Δψ(η/Δ)` for `η = F_p/ρ̂` (`= F/ρ`, the same at every centre). -/
 theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g)
     {A : Set M} (hA : IsClosed A) {P : Finset M} (hP : P.Nonempty)
@@ -210,7 +180,6 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
   let _ := radialScaledContinuous g (ρ p)⁻¹ hri
   let _ := radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ hri
   intro gR hnR C
-  -- the normalized distances
   have hdR : ∀ x y : M, dist x y = (ρ p)⁻¹ * @dist M m.toDist x y := fun _ _ => rfl
   have hinfR : ∀ x : M, infDist x A = (ρ p)⁻¹ * @infDist M m.toPseudoMetricSpace x A :=
     fun x => infDist_rescale m (ρ p)⁻¹ hri x A
@@ -221,13 +190,13 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
     exact h
   refine ⟨hCOR, div_self hr.ne', hρR, hFLR, ?_, ?_, fun x hx => hgradR x (hCC hx), ?_, ?_, ?_, ?_,
     ?_⟩
-  · -- the value clause
+  ·
     intro x
     rw [hinfR, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos hri, ← div_eq_inv_mul,
       div_lt_iff₀ hr]
     have h := hval x
     linarith only [h]
-  · -- the Lipschitz-difference clause
+  ·
     intro x y
     rw [hinfR, hinfR, hdR, div_eq_inv_mul, div_eq_inv_mul, ← mul_sub, ← mul_sub, ← mul_sub,
       abs_mul, abs_of_pos hri]
@@ -236,12 +205,12 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
           (F y - @infDist M m.toPseudoMetricSpace y A)| ≤
         (ρ p)⁻¹ * (ε * @dist M m.toDist x y) := mul_le_mul_of_nonneg_left h hri.le
       _ = ε * ((ρ p)⁻¹ * @dist M m.toDist x y) := by ring
-  · -- the quotient clause
+  ·
     intro x hx
     have hxC := hCC hx
     obtain ⟨-, hq⟩ := hquot x hxC
     exact radialScaled_quotient_clause g hr (hFd x hxC) hq
-  · -- the smooth constant core
+  ·
     intro x hx hxA
     simp only [hη]
     apply hcore x

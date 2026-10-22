@@ -6,7 +6,7 @@ import Mathlib.Topology.Order.Compact
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -326,4 +326,4 @@ theorem exists_uniform_redLength_upper_support_second_derivative_bound_of_refere
       htau hμ hΛ hA
   exact ⟨D, hD, hsupport tau ⟨le_rfl, le_rfl⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

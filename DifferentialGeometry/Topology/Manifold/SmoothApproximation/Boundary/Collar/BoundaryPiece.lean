@@ -2,23 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Colla
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.LocalPiece
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.JetBlend
 
-/-!
-# The local step of the collar straightening at a boundary point, in collar coordinates
-
-`eventually_injOn_isInvertible_straighten`: at a boundary point `p` of `A`, the straightened maps
-`f j = cB ∘ (ret × projIcc) ∘ X j` on the collar `{rA < δ'}`, where
-`X j = straightenBlend rA (δ j) (M j) g` blends the model
-`M j x = (us j (πA x), 0) + rA x • ws j (πA x)` with the target data `g = (e ∘ πB ∘ h, rB ∘ h)`,
-are eventually injective with invertible `mfderiv` on one fixed neighbourhood of `p`.
-
-Coordinates: `κ (y, t) = cA (φ⁻¹ y, t)` on `S = ball y₀ r ×ˢ [0, r)` (`φ` the chart of `∂A` at
-`p`). In these coordinates `X j ∘ κ` is the Euclidean blend of `collarJet_close` for the data
-`a j = (us j ∘ φ⁻¹, 0)`, `b j = ws j ∘ φ⁻¹` with `G = g ∘ κ`; `Γ = (e ∘ πB, rB)` composed with
-`f j` is `P ∘ X j ∘ κ` with `P (v, s) = (e (ret v), s)`; `DG (y₀, 0)` is injective because
-`u = e ∘ πB ∘ h` is an immersion of `∂A` and the normal component `w p` of `∂_t G` is positive.
-Then `eventually_injOn_isInvertible_of_collarBlend`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +16,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 theorem norm_prod_mk_zero {F : Type*} [NormedAddCommGroup F] (v : F) : ‖(v, (0 : ℝ))‖ = ‖v‖ := by
   simp [Prod.norm_def]
 
-/-- **Local step of the collar straightening at a boundary point.** -/
 theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     {A : Type*} [TopologicalSpace A] [ChartedSpace (EuclideanHalfSpace (n + 1)) A]
     [IsManifold (𝓡∂ (n + 1)) ∞ A]
@@ -125,7 +107,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
         (fun z : EuclideanSpace ℝ (Fin (n + 1 - 1)) × ℝ => projIcc 0 aA ha.le z.2) T₀ :=
       contMDiffOn_projIcc.comp contDiff_snd.contMDiff.contMDiffOn (fun z hz => hz.2)
     exact hcA.comp_contMDiffOn (h1.prodMk h2)
-  -- the radius and the half-ball region
   have htgt : IsOpen φ.target := isOpen_extChartAt_target (I := (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))) p
   have hy₀t : y₀ ∈ φ.target := mem_extChartAt_target (I := (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))) p
   obtain ⟨r₀, hr₀, hr₀t⟩ : ∃ r₀ > 0, closedBall y₀ r₀ ⊆ φ.target := by
@@ -156,7 +137,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
   have hπp : πA p = p := by
     have h1 := hπcA (p, ⟨0, le_rfl, ha.le⟩) ha
     rwa [hcA0] at h1
-  -- the target data in coordinates
   set G : EuclideanSpace ℝ (Fin (n + 1 - 1)) × ℝ → EuclideanSpace ℝ (Fin N) × ℝ :=
     fun z => g (κ z) with hG
   have hGS : ContDiffOn ℝ 1 G S := by
@@ -169,7 +149,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
   set L := fderivWithin ℝ G S (y₀, 0) with hL
   have hGd : HasFDerivWithinAt G L S (y₀, 0) :=
     ((hGS.differentiableOn one_ne_zero) _ hz₀).hasFDerivWithinAt
-  -- chart expressions of the boundary data
   have hchart : ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {m : ℕ∞}
       {v : BoundaryManifold (𝓡∂ (n + 1)) A → F}, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, F) m v →
       ContDiffOn ℝ m (fun y => v (φ.symm y)) φ.target := fun hv =>
@@ -252,7 +231,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     have hv1 : v.1 = 0 := hDinj (by rw [h1, map_zero])
     exact Prod.ext hv1 hv2
   obtain ⟨c, hc, hcL⟩ := exists_pos_mul_norm_le_of_injective hLinj
-  -- the projection `P` fixing `G`
   set P : EuclideanSpace ℝ (Fin N) × ℝ → EuclideanSpace ℝ (Fin N) × ℝ :=
     fun ζ => (e (ret ζ.1), ζ.2) with hPdef
   have heret : ContDiffOn ℝ ∞ (fun v => e (ret v)) U :=
@@ -278,7 +256,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     have h2 : HasFDerivWithinAt (fun z => P (G z)) L S (y₀, 0) :=
       hGd.congr (fun z hz => hPG z hz) (hPG _ hz₀)
     exact (hSu _ hz₀).eq h1 h2
-  -- the jet data
   have hinl : ∀ T : EuclideanSpace ℝ (Fin (n + 1 - 1)) →L[ℝ] EuclideanSpace ℝ (Fin N),
       ‖(ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin N)) ℝ).comp T‖ ≤ ‖T‖ := fun T =>
     ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun v => by
@@ -355,14 +332,12 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
       _ ≤ ‖fderiv ℝ (b j) y - fderiv ℝ wc y₀‖ + ‖fderiv ℝ wc y₀‖ := norm_add_le _ _
       _ ≤ 1 + ‖fderiv ℝ wc y₀‖ := add_le_add h1 le_rfl
       _ = ‖fderiv ℝ wc y₀‖ + 1 := add_comm _ _
-  -- the Euclidean blends
   obtain ⟨Cρ, hCρ⟩ := exists_abs_deriv_collarTransition_le
   obtain ⟨X', hXd, hX⟩ := collarJet_close (ρ := collarTransition)
     (contDiff_collarTransition.differentiable (by simp)) hCρ
     (fun t ht => collarTransition_eq_one (by linarith only [ht]))
     (fun t ht => deriv_collarTransition_eq_zero_of_one_le ht) collarTransition_mem_Icc hrpos hGS
     had hbd hδlim hδpos hha hha' hhb hhb'
-  -- the factorisation through `P`
   set Γ : B → EuclideanSpace ℝ (Fin N) × ℝ := fun y => (e (πB y), rB y) with hΓ
   have hXe : ∀ j, ∀ z ∈ S, straightenBlend rA (δ j) (M j) g (κ z) =
       collarBlend collarTransition (ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin (n + 1 - 1))) ℝ)
@@ -393,7 +368,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
       exact h2.2
     exact (hΓs.contMDiffAt ((isOpen_lt hrB.continuous continuous_const).mem_nhds hlt)
       ).mdifferentiableAt (by simp)
-  -- the parametrisation `κ`
   have hκd : ∀ z ∈ S, MDifferentiableWithinAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1 - 1)) × ℝ) (𝓡∂ (n + 1)) κ
       S z := fun z hz => ((hκc.mono hST₀) z hz).mdifferentiableWithinAt (by simp)
   have hκn : ∀ r' > 0, κ '' (S ∩ ball (y₀, 0) r') ∈ 𝓝 (κ (y₀, 0)) := by
@@ -430,7 +404,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     · change cA (φ.symm (φ (πA x)), projIcc 0 aA ha.le (rA x)) = x
       rw [φ.left_inv hx2, projIcc_of_mem _ ⟨hrA0 x, hxa.le⟩]
       exact hcπA x hxa
-  -- dimensions
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1 - 1)) × ℝ) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) := by
     rw [Module.finrank_prod, finrank_euclideanSpace_fin, finrank_euclideanSpace_fin,

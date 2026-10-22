@@ -2,11 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentatio
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section RhoHat
 
@@ -235,7 +235,6 @@ theorem rmapK_rel_S12 {a b : (cutCarrier_C2a F).Carrier}
       rw [hf]
       exact (rmapK_sideTorus_right_S12 F i t).trans (rmapK_sideTorus_left_S12 F i t).symm
 
-/-- The map from the glued space to `M`, `⟦x⟧ ↦ R x`. -/
 def reconMap_S12 : (cutPairing_S12 F).QuotientSpace → M.Carrier :=
   Quotient.lift (rmapK_S12 F) (fun _ _ h => rmapK_rel_S12 F h)
 
@@ -261,7 +260,6 @@ theorem reconMap_surjective_S12 : Surjective (reconMap_S12 F) := by
 theorem continuous_reconMap_S12 : Continuous (reconMap_S12 F) :=
   Continuous.quotient_lift (contMDiff_rmapK_S12 F).continuous _
 
-/-- **The reconstruction homeomorphism** `(K / gluing) ≃ₜ M`. -/
 def cutRecon_S12 : (cutPairing_S12 F).QuotientSpace ≃ₜ M.Carrier :=
   (continuous_reconMap_S12 F).homeoOfEquivCompactToT2
     (f := Equiv.ofBijective (reconMap_S12 F) ⟨reconMap_injective_S12 F, reconMap_surjective_S12 F⟩)
@@ -269,4 +267,4 @@ def cutRecon_S12 : (cutPairing_S12 F).QuotientSpace ≃ₜ M.Carrier :=
 theorem cutRecon_mk_S12 (x : (cutCarrier_C2a F).Carrier) :
     cutRecon_S12 F ((cutPairing_S12 F).quotientMap x) = rmapK_S12 F x := rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

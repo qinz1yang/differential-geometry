@@ -1,32 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
 
-/-!
-# S-A08-ATTAIN G2′（Route W）：`morreyAreaS` 的流版本
-
-照 `ExteriorDiskFlow.lean` 的 `exteriorDiskAreaOn` / `exteriorDiskArea` 模式：
-
-* `morreyAreaSOn M g W T γ t`：`t ≥ T` 时是 `morreyLeastAreaS (g t) (W t) (γ t ht)`，否则 `0`；
-* `morreyAreaS O W T γ`：在 `postStage O t` / `postMetric O t` 上的版本；
-* `_nonneg`、`_eq`（`T ≤ t` 时展开成 `morreyLeastAreaS`）、`_le`（任一类内竞争者 `v`：`A′ ≤ Area v`，
-  即下游的 `hA_le`）、以及 open-target consumer `morreyAreaS_eq_area_open_AT`
-  （`_HC` 的 Morrey 盘 `ι ∘ q` 的面积就是 `morreyAreaS … t`）。
-
-`W` 取 `M.exterior.region`，`γ` 取 `M.loopAfter T _`（与 `exteriorDiskArea` 同一组参数）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `t ≥ T` 时是时刻 `t` 的 Morrey 光滑类最小面积，否则 `0`（与 `exteriorDiskAreaOn` 同模式）。 -/
 def morreyAreaSOn
     (M : ℝ → Type*) [∀ t, TopologicalSpace (M t)]
     [∀ t, ChartedSpace (EuclideanSpace ℝ (Fin 3)) (M t)]
@@ -59,7 +44,6 @@ theorem morreyAreaSOn_eq
     morreyAreaSOn M g W T γ t = morreyLeastAreaS (g t) (W t) (γ t ht) := by
   simp [morreyAreaSOn, ht]
 
-/-- 任一类内竞争者 `v`：`morreyAreaSOn … t ≤ Area v`（下游 `hA_le`）。 -/
 theorem morreyAreaSOn_le
     (M : ℝ → Type*) [∀ t, TopologicalSpace (M t)]
     [∀ t, ChartedSpace (EuclideanSpace ℝ (Fin 3)) (M t)]
@@ -75,7 +59,6 @@ theorem morreyAreaSOn_le
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- `postStage` / `postMetric` 上的 Morrey 光滑类最小面积（`exteriorDiskArea` 的 Route W 对应物）。 -/
 def morreyAreaS (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) : ℝ → ℝ :=
@@ -103,9 +86,6 @@ theorem morreyAreaS_le (O : ObservationTower P g)
     morreyAreaS O W T γ t ≤ riemannianDiskArea (postMetric O t) v :=
   morreyAreaSOn_le (fun t => (postStage O t).Carrier) (postMetric O) W T γ t ht hv hw hW
 
-/-- **Consumer（open target）.**  时刻 `t ≥ T`：`U` 上关于 `G` 的 Morrey 盘 `q`
-（`G = (postMetric O t).restrictOpen U` 在 `W t` 上，`ι ∘ γU = γ t`，`range (ι ∘ q) ⊆ W t`）
-给出 `morreyAreaS O W T γ t = riemannianDiskArea (postMetric O t) (ι ∘ q)`。 -/
 theorem morreyAreaS_eq_area_open_AT (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (t : ℝ) (ht : T ≤ t)
@@ -124,4 +104,4 @@ theorem morreyAreaS_eq_area_open_AT (O : ObservationTower P g)
   exact (morreyLeastAreaS_eq_area_open_AT (postMetric O t) U G hWU hG (by simp) hγγ hγ hq
     hqW).symm
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

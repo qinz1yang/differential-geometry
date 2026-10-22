@@ -1,33 +1,13 @@
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRatioApplications
 
-/-!
-# Consumer: FDC04's four-piece cover of the closed carrier, point-set level, on the final family
-
-Blueprint `master207B.tex`, FDC04 (B:7367–7383): "The domains `Z, M^slim, M^edge, M^{2-stratum}` …
-cover the carrier, and have disjoint ambient interiors. … Combine (RF) and (LastFaces) for the union
-and every complement identity." with FDC02's compact edge piece and FDC03's (Last).
-
-* `eventually_fdc04_cover_C14Z_FDC` (LC20's tail, `LocalChartPacketsC14Z`, `Ĉ : Gaf02ChainE`): for
-  zero / slim pieces `Z`, `Sl` satisfying ZSP05's point-set hypotheses (`Sl ⊆ M \ int Z` regular
-  closed with its relative collar), `M₁ = M \ int Z`, `M₂ = M₁ \ int_{M₁} Sl` outside the selected
-  `.38`-zero balls and slim regions, the edge piece `M^edge = M₂ ∩ V ∩ {∃ k, v_k(E) = R_k,
-  |u_k(E)| < 4ΔR_k}` (`= M₂ ∩ X₂`, `eventually_fdc02_actual_C14Z_FDC`) and
-  `M₃ = M₂ \ int_{M₂} M^edge`: `M^edge` and `M₃` are compact, `M₂ = M^edge ∪ M₃`,
-  `M^edge ∩ M₃` is the relative frontier, `Z ∪ Sl ∪ M^edge ∪ M₃ = M`, and the four ambient
-  interiors are pairwise disjoint.
-
-NOT here: the actual `Z`, `M^slim` (ZSP02, ZSP04) and their ZSP05 hypotheses; smooth structures,
-faces and the FC39 fields (FDC02–FDC03 remaining clauses, FC40–FC42).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,9 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC04's four-piece cover on the final closed family** (point-set level): `Z`, `Sl`, the
-compact edge piece `M^edge` and the compact remainder `M₃ = M₂ \ int_{M₂} M^edge` cover the
-carrier, `M₂ = M^edge ∪ M₃`, and the four ambient interiors are pairwise disjoint. -/
 theorem eventually_fdc04_cover_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

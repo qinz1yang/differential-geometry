@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaRegionalSeedWindowCXSK
 
-/-!
-# 同源 seed-restricted window 生产区域 κ（CX-SEEDK）
-
-CXCW 的原 localKappa 输入保持不变，同时产出 Pre841Data 与实际区域 κ。
-两个输出使用相同 hW、同一 seedTrace、同一个 d.kappa=min κ₁ κ′；没有新 κ 结论假设。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -14,16 +7,15 @@ noncomputable section
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- CXCW 原输入同时生产 Pre841 data 与相同 κ 的主形区域下界。 -/
 theorem exists_pre841Data_regional_of_localKappa_seedWindow_CXSK {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (hacc : LargerBallAccuracySupply_C11S δ α) (hloc : LocalKappaSupply_P6B F δ α nr)
     {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallSeed : ∃ T : ℝ, 0 < T ∧
@@ -126,4 +118,4 @@ theorem exists_pre841Data_regional_of_localKappa_seedWindow_CXSK {P : OrientedTh
   exact regionalKappa_of_seedWindow_center_CXSK hκ.le hW ind t p r hlate htime hsmall hvol
     aSeed haT hclock seedTrace hanti hseedWin
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

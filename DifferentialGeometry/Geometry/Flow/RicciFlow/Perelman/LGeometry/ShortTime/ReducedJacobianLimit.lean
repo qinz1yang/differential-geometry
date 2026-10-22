@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold _root_.Topology
@@ -262,16 +262,16 @@ theorem lReducedJacobian_le_gaussian
   exact D.regular_subset (lExpPosDom_regularity S T x Z
     ((mem_lMinDomain S T x Z sigma).mp hmin).1 ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff _root_.Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
@@ -330,7 +330,6 @@ theorem lReducedJacobian_le_of_le_minimizing_time_of_bdd
   filter_upwards [self_mem_nhdsWithin, (eventually_gt_nhds hlt).filter_mono nhdsWithin_le_nhds] with s hs hts
   exact lRedJac_antitoneOn_of_bdd S hS T x hmin hbdd ⟨hτ, hlt⟩ ⟨hτ.trans hts, hs⟩ hts.le
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lReducedJacobian_le_gaussian_at_minimizing_time_of_bdd
@@ -346,5 +345,5 @@ theorem lReducedJacobian_le_gaussian_at_minimizing_time_of_bdd
   filter_upwards [self_mem_nhdsWithin, (eventually_gt_nhds htau).filter_mono nhdsWithin_le_nhds] with s hs hsp
   exact lReducedJacobian_le_gaussian_of_bdd S hS T x hmin hsp hs hbdd
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 end

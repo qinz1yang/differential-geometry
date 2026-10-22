@@ -156,7 +156,6 @@ theorem tracePhaseAnnulus_one {γ : loopCircle → M} {δ : loopCircle → ℝ} 
     tracePhaseAnnulus γ δ (1, θ) = γ θ := by
   simp [tracePhaseAnnulus]
 
-
 def tracePhaseAnnulusStrip (γ : loopCircle → M) (δ : loopCircle → ℝ) (p : ℝ × loopCircle) : M :=
   tracePhaseAnnulus γ δ (projIcc 0 1 zero_le_one p.1, p.2)
 
@@ -392,6 +391,5 @@ theorem exists_spanningDiskCompetitor_of_tracePhase_lipschitz [T3Space M]
     attachDiskAnnulus_area g hUlip hHlipC hglue,
     cylinderArea_tracePhaseAnnulusStrip_eq_zero g hγ hψ hδ]
   simp [riemannianDiskArea, U]
-
 
 end DifferentialGeometry.Geometry

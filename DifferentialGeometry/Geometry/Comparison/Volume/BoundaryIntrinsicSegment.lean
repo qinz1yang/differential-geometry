@@ -5,11 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-!
-Original intrinsic minimizing segments are produced from actual convex ambient chart
-segments, with minimum original length, interior membership and original geodesic equation.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuanti
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 
-/-!
-# Boundary port (lane B-PORT-A): the slim / circle cutoff formulas at physical scale
-
-GENERATED from `DifferentialGeometry/Geometry/Collapse/LocalExport/LocalChartFamilyQuantitativeApplications.lean` by `build-logs/scratch/B-PORT-A/gen_shared.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +9,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,7 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The slim cutoff formula at physical scale.** -/
 theorem slim_cutoff_apply_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
@@ -63,7 +52,6 @@ theorem slim_cutoff_apply_BAUGP
   · have hx' : ¬ dist x j < 10 ^ 6 * Δ * ρ j := fun h => hx (hmem.mp h)
     simp only [Set.mem_ofPred_eq, hx, hx', ↓reduceIte]
 
-/-- **The circle cutoff formula at physical scale.** -/
 theorem circle_cutoff_apply_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.circle.centres) (x : X) :
@@ -93,6 +81,5 @@ theorem circle_cutoff_apply_BAUGP
     simp only [hx, hx', ↓reduceIte]
 
 end LocalPacketsOnB
-
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
-/-!
-Actual native interior-flow velocities map to the original metric by the genuine inclusion.
-Original squared speed is conserved at every existing incomplete-flow time.
--/
-
 set_option autoImplicit false
 
 noncomputable section

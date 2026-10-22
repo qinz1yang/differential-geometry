@@ -1,39 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerDescentLocOBDe
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 
-/-!
-# The sign model `C₂ ∩ U = {b ≥ 0}` of an endpoint from a descended face function
-
-Lane O-BD1 (by S-BD2e), G11f (suffix `_OBDe`). The primitive `hprim` of an endpoint `e` of the edge
-base asks for a function `b` of the edge base with `h_F = b ∘ q₁` on an open set around the rim and
-`C₂ ∩ U = {b ≥ 0}` near `e`. Given the descended equation on an open `N' ⊇ disk(e)` (the WHOLE disk
-over `e`, which lies in the face `F`), the sign model follows from the face model of `M₂` and the
-properness of the edge bundle:
-
-* `edge_tube_OBDe`: whole-fibre shrinking for the sublevel `{T ≤ level}` of an edge bundle (the
-  restriction of `proj` to the sublevel is a proper map into the locally compact base);
-* `exists_cbase_sign_OBDe`: a neighbourhood `V` of `e` with `c ∈ C₂ ↔ 0 ≤ b c` for `c ∈ V`: a point
-  `x` of the disk over `c` lies in the face model, where `M₂ = {h_F ≥ 0}`, `x ∈ M^edge ↔ c ∈ C₂`
-  and `h_F x = b c`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **Whole-fibre shrinking for the sublevel of an edge bundle**: an open `Ω ⊆ W` containing the
-whole disk over `c₀` contains the whole sublevel part of the preimage of a neighbourhood of `c₀`. -/
 theorem edge_tube_OBDe (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω) {c₀ : P.Base}
     (hfib : ∀ x : P.source, P.proj x = c₀ → P.height x ≤ P.level → (x : W.Carrier) ∈ Ω) :
     ∃ V : Set P.Base, IsOpen V ∧ c₀ ∈ V ∧ ∀ x : P.source, P.proj x ∈ V → P.height x ≤ P.level →
@@ -67,8 +49,6 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
-/-- **`c ∈ C₂ ↔ 0 ≤ b c` near an endpoint** from the descended face equation on an open set around
-the whole disk over the endpoint. -/
 theorem exists_cbase_sign_OBDe (F : JunctionFaceFacts74 A D R) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -132,8 +112,6 @@ theorem exists_cbase_sign_OBDe (F : JunctionFaceFacts74 A D R) (cov : CutCoverFa
   · intro h0
     exact hE x hx2 (hM.2 (by rw [hxeq]; exact h0))
 
-/-- **The descended face function is regular at the endpoint**: `h_F = b ∘ q₁` on an open set
-around the disk over `e` and `d h_F ≠ 0` on the face give `db(e) ≠ 0`. -/
 theorem mfderiv_descended_ne_zero_OBDe (F : JunctionFaceFacts74 A D R) (e : R.edge.EdgeEnd)
     (b : R.edge.Base → ℝ) (hbd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) b e.1) (N' : Set W.Carrier)
     (hN' : IsOpen N') (hdisk : R.edge.disk e.1 ⊆ N')
@@ -171,10 +149,6 @@ theorem mfderiv_descended_ne_zero_OBDe (F : JunctionFaceFacts74 A D R) (e : R.ed
   ext v
   rfl
 
-/-- **The primitive `hprim` of an endpoint from a descended face function**: a function `b` of the
-edge base, smooth on a neighbourhood of `e`, with `h_F = b ∘ q₁` on an open set `N'` around
-the whole disk over `e` gives the clauses of the endpoint primitive (smooth, regular, sign
-model, descended equation near the rim). -/
 theorem exists_hprim_of_descended_OBDe (F : JunctionFaceFacts74 A D R) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -207,4 +181,4 @@ theorem exists_hprim_of_descended_OBDe (F : JunctionFaceFacts74 A D R) (cov : Cu
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

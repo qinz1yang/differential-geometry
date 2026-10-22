@@ -4,22 +4,6 @@ import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import Mathlib.Analysis.Normed.Module.Connected
 
-/-!
-# The local empty-bigon push
-
-A bigon in `ℝ × ℝ` is bounded by an arc `γ '' [t₁, t₂]` and the segment joining its ends on a
-horizontal line. Its closed region `bigonRegion` is the closure of the bounded complementary
-component of this Jordan curve. For a normalised bigon (corners `(∓1, 0)`, arc above the axis,
-transverse crossings) and any open neighbourhood `N` of the region, there is a compactly
-supported isotopy of the plane with support in `N` whose time-one map pushes the whole curve
-piece `γ '' [-1 - ε, 1 + ε]` strictly below the axis.
-
-The proof matches the model lens to the bigon by the germ of `TorusBigonGerm`, checks the
-inner-side compatibility (`IsImage`) on collars that are connected because they are radial
-annuli of the convex lens, extends the germ by the corner Schoenflies theorem for parabolic
-lenses, and conjugates the model flow of `TorusBigonFlow`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +11,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def bigonPlaneEquiv : (ℝ × ℝ) ≃L[ℝ] Schoenflies.Plane :=
   Complex.equivRealProdCLM.symm.trans Complex.orthonormalBasisOneI.repr.toContinuousLinearEquiv
@@ -1071,4 +1055,4 @@ theorem exists_bigon_push_below {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
     htr₁ htr₂ himm hinj hN hDN
   exact ⟨H, h1, h2, h3, h4, fun t ht => by linarith [h5 t ht]⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

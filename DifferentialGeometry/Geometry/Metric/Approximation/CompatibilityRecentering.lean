@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompa
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Metric
 
@@ -39,9 +39,9 @@ private theorem recenter_original_ball_guard {ε δ C : ℝ}
   rw [inv_inv] at hh
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Metric
 
@@ -161,9 +161,9 @@ theorem exists_recentered_splitting_compatibility_witnesses
   linarith [hrepair (Q (ψ.toFun x).fst).fst
     (WithLp.toLp 2 ((Q (ψ.toFun x).fst).snd, (ψ.toFun x).snd)), hcomp x hxold]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Metric
 
@@ -189,4 +189,4 @@ theorem SplittingCompatible.recenterEuclidean
   simpa only [KleinerLottApprox.recenterEuclidean_apply,
     WithLp.toLp_fst, WithLp.toLp_snd] using (hnew x hx).le
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

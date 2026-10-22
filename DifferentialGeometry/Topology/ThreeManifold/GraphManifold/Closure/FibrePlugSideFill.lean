@@ -1,15 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideLift
 
-/-!
-The actual bounded side shell and its genuine smooth ball filling.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -17,7 +13,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -211,7 +207,6 @@ theorem boundedPlugSideCharts_lift_cover (t : Bool) (p : S2) {lv : ℝ} (hlv : |
               (hostChart l w, X)
       rw [hpt', hζu, hφ, zpow_zpow_unit he₁, mul_comm X, mul_inv_cancel_left]
 
-
 theorem boundedPlugSideTube_cover (t : Bool) {q : ℂ × Circle}
     (hq : E.boundedPlugSideDom h t q) (h3 : ‖q.1‖ < 3)
     (hlev : |E.boundedPlugSideLevel h t q| < 3) :
@@ -344,7 +339,6 @@ theorem exists_boundedPlugSideShellPD (t : Bool) :
         (E.boundedPlugSideShellMap_injOn h hlin t)
   exact ⟨F, hs, fun x => congrFun hf x⟩
 
-
 theorem boundedPlugSideLevel_continuousOn (t : Bool) :
     ContinuousOn (E.boundedPlugSideLevel h t) {q : ℂ × Circle | ‖q.1‖ ≤ 3} := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
@@ -397,8 +391,6 @@ theorem boundedPlugSideFakeSet_preconnected (t : Bool) : IsPreconnected
   refine (isPreconnected_univ.prod hS).image _ (Continuous.continuousOn ?_)
   exact ((continuous_snd.comp continuous_snd).smul
     (continuous_subtype_val.comp continuous_fst)).prodMk (continuous_fst.comp continuous_snd)
-
-
 
 theorem exists_boundedPlugSideFill (t : Bool) :
     ∃ G : E3 ≃ₘ[ℝ] E3,
@@ -532,5 +524,4 @@ theorem exists_boundedPlugSideFill (t : Bool) :
     obtain ⟨q, hq, hqe⟩ := hcl this
     exact ⟨q, hDc_lt q hq, hq.2, hqe.symm⟩
 
-
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

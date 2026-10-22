@@ -4,10 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.St
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem original_regular_dense (S : PartialStandardSolution) :
@@ -71,4 +71,4 @@ theorem uniformStandardLifetime_mixed_bounds_closed
   exact ⟨endpointMixedCurvatureBound 3 N θ K A,
     endpointMixedCurvatureBound_nonneg _ _ _ _ _,
     fun S => mixed_bound_of_curvature S.val θ hθ (hlife S) N K A (hK S) (hi S.val)⟩
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorVariational
 
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

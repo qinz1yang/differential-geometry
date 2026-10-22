@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness
@@ -58,4 +58,4 @@ theorem metricRm04_shrinkingCylinder_horizontal_lower_bound_of_small_metric_deri
   erw [DifferentialGeometry.mfderiv_subtype_val (I := (𝓡 2).prod 𝓘(ℝ))] at hRm
   exact hh.trans_eq hRm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

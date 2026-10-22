@@ -4,22 +4,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRe
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 
-/-!
-An actual regular tube is excised from a compact carrier while retaining all its old boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
 section Parameter
 
@@ -631,7 +627,6 @@ private theorem boundedExcision_boundary_iff (x : boundedExcisionSet C φ) :
     exact hb.trans ((annulus_boundary C φ hφ z hz).trans
       (hi.symm.trans (or_iff_right hnot).symm))
 
-
 private def boundedTranslation (v : BoundedE3) : BoundedE3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ BoundedE3 where
   toFun z := z + v
   invFun z := z - v
@@ -704,7 +699,6 @@ private theorem annulusImmersion_closed
   change c.toOpenPartialHomeomorph.extend (𝓡 3) (D y.val) = w
   rw [hf y hy]
   exact (α.extend (𝓡∂ 3)).right_inv hw
-
 
 private theorem annulusImmersion_half
     {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace 3) N]
@@ -800,7 +794,6 @@ private theorem annulusImmersion_half
   change c.toOpenPartialHomeomorph.extend (𝓡∂ 3) (D y.val) = boundedSwap w
   rw [hf y hy]
   exact congrArg boundedSwap ((α.extend (𝓡∂ 3)).right_inv hw)
-
 
 private theorem retainedInverseImmersion_closed
     {M N : Type u} [TopologicalSpace M] [ChartedSpace BoundedE3 M] [IsManifold (𝓡 3) ∞ M]
@@ -905,7 +898,6 @@ private theorem boundedExcisionVal_immersion (x : boundedExcisionSet C φ) :
       (fun y => rfl) hp hc
     have hright : e p = x := e.right_inv hx
     exact hright ▸ h
-
 
 @[instance_reducible]
 def fibreExcisionBoundaryCarrier : CompactCarrier.{u} := by
@@ -1028,7 +1020,6 @@ theorem fibreExcisionBoundaryCollar_inclusion (p : Torus × EuclideanHalfSpace 1
     ring
   · rfl
 
-
 private theorem unitTube_image :
     φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1} =
       range (fun t : Torus => φ (ULift.up (t.1 : ℂ), t.2)) := by
@@ -1106,7 +1097,6 @@ theorem fibreExcisionBoundary_old_disjoint :
   have hi := baseChart_interior C φ x (he ▸ φ.map_source hzsrc)
   exact (C.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp hi hx
 
-
 theorem exists_fibreExcisionWithBoundary
     (C : CompactCarrier.{u})
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
@@ -1155,4 +1145,4 @@ theorem exists_fibreExcisionWithBoundary
     Subtype.val (boundedExcisionVal_smooth C φ hφ) (boundedExcisionVal_mfderiv C φ hφ)
     C.orientation x
 
-end GC.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 section
 
@@ -120,4 +120,4 @@ theorem tendsto_comparisonAngle_IccExtend_of_converging_signed_prefixes
       (tendsto_dist_IccExtend_of_converging_signed_prefixes hL Q hLip hbase f hε γ hconv j k s t)
       hκnonneg (abs_pos.mpr hs) (abs_pos.mpr ht)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

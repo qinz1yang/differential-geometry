@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
 
-/-!
-# Partition-of-unity assembly for a metric of finite order (LFR02, tier T2)
-
-Finite-order re-run of LC28's `DistanceSmoothing/Assembly.lean` (whose statement takes a
-`SmoothRiemannianMetric`). Properness, connectedness and the local-to-global Lipschitz bound come
-from the metric Hopf–Rinow of lane CM-H (`Geometry/Metric/Path/RiemannianHopfRinow.lean`, any
-regularity) and LC28's metric kernel `lipschitzWith_of_locally_of_segments`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,9 +23,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifol
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] in
 variable (I) in
 include I in
-/-- On a complete Riemannian manifold of any regularity, any two points are joined by a segment
-parametrized on `[0, 1]` proportionally to arc length (the form consumed by
-`lipschitzWith_of_locally_of_segments`). -/
 theorem exists_riemannian_segment_of_isRiemannianManifold [CompleteSpace M] (x y : M) :
     ∃ c : ℝ → M, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
       ∀ s t, s ≤ t → dist (c s) (c t) ≤ dist x y * (t - s) := by
@@ -69,7 +57,6 @@ theorem exists_riemannian_segment_of_isRiemannianManifold [CompleteSpace M] (x y
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] in
 variable (I) in
 include I in
-/-- A complete Riemannian manifold (any regularity) with a nonempty carrier is connected. -/
 theorem connectedSpace_of_isRiemannianManifold_complete [CompleteSpace M] [Nonempty M] :
     ConnectedSpace M := by
   obtain ⟨x₀⟩ := ‹Nonempty M›
@@ -80,15 +67,12 @@ theorem connectedSpace_of_isRiemannianManifold_complete [CompleteSpace M] [Nonem
     ⟨1, ⟨zero_le_one, le_rfl⟩, hc1⟩, ?_⟩
   exact (isPreconnected_Icc).image c hc.continuousOn
 
-/-- A smooth compactly supported function is Lipschitz for the distance of a complete metric of
-finite order. -/
 theorem exists_lipschitzWith_of_contMDiff_hasCompactSupport_finite [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {ψ : M → ℝ} (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ) (hcs : HasCompactSupport ψ) :
     ∃ K : ℝ≥0, LipschitzWith K ψ := by
-  -- local Lipschitz bounds near every point
   have hloc : ∀ b : M, ∃ W : Set M, IsOpen W ∧ b ∈ W ∧ ∃ K : ℝ≥0,
       ∀ x ∈ W, ∀ x' ∈ W, |ψ x - ψ x'| ≤ K * dist x x' := by
     intro b
@@ -135,8 +119,6 @@ theorem exists_lipschitzWith_of_contMDiff_hasCompactSupport_finite [CompleteSpac
       abs_zero]
     positivity
 
-/-- Partition-of-unity assembly of local smoothings with Lipschitz control, for a complete metric
-of finite order (finite-order form of LC28's `exists_smoothing_of_local_approximations`). -/
 theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -203,7 +185,6 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
   have hmemV : ∀ i x, ψ i x ≠ 0 → x ∈ V i := fun i x hx =>
     hψ i (subset_tsupport _ hx)
   let F : M → ℝ := fun x => f x + ∑ i, ψ i x * (fi i x - f x)
-  -- the adapted neighbourhood, with both cases recorded
   have hnbhd' : ∀ x, ∃ Vx ∈ 𝓝 x, ∀ i, ∀ y ∈ Vx,
       (x ∈ tsupport (ψ i) → y ∈ V i) ∧ (x ∉ tsupport (ψ i) → ψ i y = 0) := by
     intro x
@@ -217,7 +198,6 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
     · have := mem_iInter.1 hy i
       simp only [hi, ite_false] at this
       exact image_eq_zero_of_notMem_tsupport this
-  -- the per-index two-point estimates
   have hterm : ∀ x, ∃ Vx ∈ 𝓝 x, ∀ y ∈ Vx, ∀ y' ∈ Vx, ∀ i,
       |ψ i y * (fi i y - f y) - ψ i y' * (fi i y' - f y')| ≤
         ψ i y * (Ld * dist y y') + Kψ i * dist y y' * η ∧
@@ -254,7 +234,7 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
       · rw [hz]; simp
       · rw [hz, hz']; simp only [sub_zero, zero_mul, abs_zero]; positivity
   refine ⟨F, interior C', isOpen_interior, hCC', ?_, ?_, ?_, ?_, ?_⟩
-  · -- smoothness where the partition sums to one
+  ·
     have hG : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => ∑ᶠ i, ψ i x • fi i x) :=
       ψ.contMDiff_finsum_smul fun i x hx =>
         (hfism i).contMDiffAt ((hVo i).mem_nhds (hψ i hx))
@@ -279,7 +259,7 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
   · intro x hx
     have : ∀ i, ψ i x = 0 := fun i => hzero i x (fun h => hx (hWU _ i.1.2 h))
     simp only [F, this, zero_mul, Finset.sum_const_zero, add_zero]
-  · -- the Lipschitz difference
+  ·
     have hL : LipschitzWith (Real.toNNReal (Ld + ε')) (fun x => F x - f x) := by
       refine lipschitzWith_of_locally_of_segments
         (exists_riemannian_segment_of_isRiemannianManifold I) fun x => ?_
@@ -303,7 +283,7 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
     intro x y
     have := hL.dist_le_mul x y
     rwa [Real.dist_eq, Real.coe_toNNReal _ (by positivity)] at this
-  · -- the Lipschitz bound of `F`
+  ·
     have hL : LipschitzWith (Real.toNNReal (max (K : ℝ) La + ε')) F := by
       refine lipschitzWith_of_locally_of_segments
         (exists_riemannian_segment_of_isRiemannianManifold I) fun x => ?_

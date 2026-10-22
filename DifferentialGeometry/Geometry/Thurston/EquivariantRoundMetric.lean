@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
 import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
-/-!
-# The isometry-invariant round metric from a rescaled Ricci flow limit
-
-Chapter 7, packet P8, surface lemma U1 (`exists_isometryInvariant_roundMetric`), route (a),
-assembly step. `exists_isometryInvariant_roundMetric_of_rescaled_limit` derives the conclusion of
-U1 from a Ricci flow `g` on `[0, T)` starting at `h` (joint smoothness and the Ricci flow equation,
-the form of the short-time existence theorem), a sequence of times `τ k ≥ 0` with `τ k → T` from
-below, and scalars `lam k` such that `lam k • g (τ k)` converges pointwise, on every pair of
-tangent vectors, to a smooth metric of sectional curvature one.
-
-Every isometry of `h` is an isometry of each `g t` (`ricci_flow_pullback_eq_of_initial_isometry`),
-hence of each rescaled metric; pointwise limits of real numbers are unique, so it is an isometry of
-the limit. One fixed subsequence serves all isometries at once; no diagonal argument is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open Filter Topology
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 
@@ -76,10 +61,10 @@ theorem exists_isometryInvariant_roundMetric_of_rescaled_limit
       ∀ φ : N ≃ₘ⟮𝓘(ℝ, MM2), 𝓘(ℝ, MM2)⟯ N,
         Diffeomorph.pullbackMetric h φ = h → Diffeomorph.pullbackMetric h₁ φ = h₁ := by
   refine ⟨hlim, hround, fun φ hφ => ?_⟩
-  have hflow := DifferentialGeometry.PDE.RicciFlow.ricci_flow_pullback_eq_of_initial_isometry
+  have hflow := DifferentialGeometry.RicciFlow.ricci_flow_pullback_eq_of_initial_isometry
     g hT hjoint hpde φ (hg ▸ hφ)
   refine pullbackMetric_eq_of_tendsto_smul (fun k => g (τ k)) lam hconv φ ?_
   filter_upwards [hτT self_mem_nhdsWithin] with k hk
   exact hflow (τ k) ⟨hτ k, hk⟩
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -3,42 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ObstructionO
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyBarrierHbDegDV
 
-/-!
-# Route W 端到端组装，第一次收缩（O-W-ASSEMBLY G2，后缀 `_WA'`）
-
-与 G1（`RouteWAssemblyWA.lean`，保留）相比：
-* `hwin`（regular 时刻 window 数据）**消掉**：S-A14-STATIC G6 `window_data_of_no_event_ST`
-  （image equality 版 + `hder`）直接供给 `ht_left_of_window_WA`。
-* `hbar`（`t₀ ∉ E` 的 C¹ barrier）换成更靠近叶子的 `hbarW`：对晚期 regular `t₀`，**存在**一组 window 数据
-  （§A.5 rev3 字段 + `hder`），使 S-A10-DERIV G6 的边界前提 `hbdry` 对该 window 与 `t₀` 处所有 `_HC2`
-  数据成立。barrier 本身由 `morreyAreaS_barrier_of_confined_morrey_HC_deg_DV`（DERIV G6′）+ `_HC2`
-  在本文件里组装。
-  producer：window 部分 = STATIC G6（已交付），`hbdry` = S-A10-BOUNDARY（曲率界 + flux 界）合成（进行中）。
-  `hbdry` 的形状逐字照 DERIV G6′（单调 + degree one `φ (θ + 2π) = φ θ + 1`，即 BOUNDARY
-  `boundary_integral_le_BD` 的 `hdeg`），另外多给一个可用前提 `DiskWeakJordanTrace`（`_HC2` 的条款）。
-
-剩余显式义务 4 条：`hcmp`（c1）、`hbarW`（hbdry）、`hrightE`（c2）、`hleftE`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 section Top
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- Route W 核心（G2）：对一个 Top meridian `M`，四条剩余义务 ⇒ `False`。 -/
 theorem false_of_top_routeW_WA' {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (hcmp : ∀ (t₀ : ℝ)
@@ -216,11 +198,8 @@ end Top
 
 section Main
 
-/-- **Route W 主组装定理（G2）**：A11 风格前提 + `H` + 四条剩余义务（`hcmp`、`hbarW`、`hrightE`、`hleftE`）
-⇒ `hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C)`。相对 G1 消掉 `hwin`（STATIC G6），
-`hbar` 换成 `hbarW`（window 存在 + DERIV G6′ 的边界前提）。 -/
 theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA'
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -336,10 +315,8 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA'
     obtain ⟨M⟩ := exists_primitive_meridian_top_CPA3 K hK δ ⟨H⟩ hdec L j hj C s x hcomp
     exact false_of_top_routeW_WA' H M hcmp (hbarW M) (hrightE M) (hleftE M)
 
-/-- consumer：G2 主定理供给 `hasLateSequenceTests_of_thick_thin_and_obstruction` 证明体里
-`hasExteriorAreaObstructionAfter_of_producers` 那一格的 Prop（`.toObstruction`）。 -/
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA'
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -455,4 +432,4 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA'
 
 end Main
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

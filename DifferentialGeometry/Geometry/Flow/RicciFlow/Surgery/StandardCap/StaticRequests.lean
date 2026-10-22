@@ -7,7 +7,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev RequestE3 := EuclideanSpace ℝ (Fin 3)
 
 def closedModelBall (D : ℝ) : Set RequestE3 :=
@@ -75,4 +75,4 @@ theorem IsSatisfied.mono {P P' : StaticRequest} (hPP' : P.DominatedBy P')
     (metric.restrictOpen U) (metric.restrictOpen U)
   exact (hm.trans_lt h.2.2).trans_le (ENNReal.ofReal_le_ofReal hPP'.2.2)
 end StaticRequest
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

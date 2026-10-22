@@ -1,18 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallSupport
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallProfile
-
-/-!
-The actual original ball defines a globally smooth function on the entire true circle base.
-Its radial cutoff extends constantly outside its actual chart and has the prescribed rim value.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallSupport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallProfile
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem ballChart_center_first :
     sphereFirst (loopActualBallChart (0 : EuclideanSpace ℝ (Fin 3))) = 0 := by
@@ -90,4 +83,4 @@ theorem loopBallDefining_zero {z : loopCircleBase} : loopBallDefining z = 0 ↔
   · simp only [loopBallDefining, ht, false_and]
     simp
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

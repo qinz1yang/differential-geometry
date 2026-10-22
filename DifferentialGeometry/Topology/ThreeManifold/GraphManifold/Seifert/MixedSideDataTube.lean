@@ -1,23 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataPoints
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelShell
-
-/-!
-# The tube and the shell of the fake ball of a mixed split
-
-Lane N2f, tier 2. The texts of `MoveSplitCappedSideModelTube` and
-`MoveSplitCappedSideModelShell` for a mixed split site `(σ, h, SD)`: the side level `sideLevel`,
-the correspondence between tube points of level `|h| < 3` and lifted model points
-(`exists_tubeMap_eq_liftMap`, `exists_liftMap_eq_tubeMap`), the inverse `liftInv` of the lift and
-the shell map `shellMap` of the fake ball (`exists_shellPD`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataPoints
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelShell
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -25,9 +13,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
   discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
   sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
   sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
@@ -52,8 +40,6 @@ theorem sideLevel_of_le (t : Bool) {q : ℂ × Circle} (h2 : ‖q.1‖ ≤ 2) :
       stripLevel (σ.hostSide h) ((vRadius (σ.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
   unfold sideLevel
   rw [(sideData (σ.hostSide h) t).point_of_le_two (q := (q.2, ‖q.1‖)) h2]
-
-
 
 section Lift
 
@@ -350,4 +336,4 @@ end Lift
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

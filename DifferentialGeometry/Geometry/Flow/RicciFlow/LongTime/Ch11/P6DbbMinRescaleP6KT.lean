@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescaleP6X3
 
-/-!
-# `DerivativeBoundBefore` 终点 min 形：重标度与全形 ⇒ 截断形（O-CH11-KTRUNC1，`_P6KT`）
-
-kernel 截断形槽（lead 10-08 裁定，`tK := Tn`）把 event slab / final slab 的时间导数界终点
-从 `time j.succ` / `horizon` 换成 `min (time j.succ) tK` / `min horizon tK`。本文件给这一形状的
-两个机械事实（无新 Prop，仍是既有 `DerivativeBoundBefore` 的终点参数化）：
-* **重标度**（KTRUNC2 的 L3 用）：`∂R̃ = c²·∂R(c·)`，`Ctime` 不变、阈值 `Q ↦ c·Q`、终点
-  `min a b ↦ min (a/c) (b/c)`；event 版 `eventSlabsDerivT_rescale_P6KT`
-  （= `eventSlabsDerivative_rescale_P6X3`
-  的截断孪生），final 版 `derivativeBoundBefore_finalSlab_min_rescale_P6KT`
-  （= P6WR2 `derivativeBoundBefore_finalSlab_rescale_P6WR2` 的截断孪生，证明逐字 + 终点 `lt_min`）；
-* **全形 ⇒ 截断形**（对任意 `tK`，`min_le_left` + `derivativeBoundBefore_mono`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,12 +8,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **slab 级（`_P6KT`）**：终点 `min t₀ t₁` 的时间导数界在重标度下变成终点 `min (t₀/c) (t₁/c)`
-（`Ctime` 不变、阈值 `qcan ↦ c·qcan`）。 -/
 theorem OrientedThreeStage.IncomingSlab.derivativeBoundBefore_min_rescale_P6KT
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {c : ℝ} (hc : 0 < c)
     {Ctime : ℝ≥0} {qcan t₀ t₁ : ℝ} (h : G.DerivativeBoundBefore Ctime qcan (min t₀ t₁)) :
@@ -39,8 +23,6 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-/-- **event 截断形的重标度（`_P6KT`）**：`hslabKT` 形（终点 `min (time j.succ) tK`）⇒ 重标度 history
-上同形（阈值 `c·Q`、截断点 `tK/c`）。= `eventSlabsDerivative_rescale_P6X3` 的截断孪生。 -/
 theorem eventSlabsDerivT_rescale_P6KT {Ctime : ℝ≥0} {Q tK : ℝ}
     (h : ∀ j : Fin K.eventCount,
       (K.toHistory.event j).incoming.DerivativeBoundBefore Ctime Q (min (K.time j.succ) tK)) :
@@ -49,9 +31,6 @@ theorem eventSlabsDerivT_rescale_P6KT {Ctime : ℝ≥0} {Q tK : ℝ}
         (min ((K.rescale_P6N c hc).time j.succ) (tK / c)) :=
   fun j => (K.toHistory.event j).incoming.derivativeBoundBefore_min_rescale_P6KT hc (h j)
 
-/-- **final 截断形的重标度（`_P6KT`）**：(D2T) 形（终点 `min horizon tK`）⇒ 重标度 history 的
-final slab 同形（阈值 `c·qcan`、截断点 `tK/c`）。证明 = P6WR2 `derivativeBoundBefore_finalSlab_rescale_P6WR2`
-逐字，只在 `hct` 处多一个 `lt_min`。 -/
 theorem derivativeBoundBefore_finalSlab_min_rescale_P6KT {Ctime : ℝ≥0} {qcan tK : ℝ}
     (h : ∀ hK : K.time (Fin.last K.eventCount) < K.horizon,
       ((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).DerivativeBoundBefore Ctime qcan
@@ -104,7 +83,6 @@ theorem derivativeBoundBefore_finalSlab_min_rescale_P6KT {Ctime : ℝ≥0} {qcan
     show (Ctime : ℝ) * (c * Rz) ^ 2 = c ^ 2 * (Ctime * Rz ^ 2) by ring]
   exact (mul_le_mul_iff_of_pos_left hc2).mpr hD
 
-/-- **全形 ⇒ event 截断形（`_P6KT`）**：`EventSlabsDerivative … (Fin.last _)` ⇒ 对任意 `tK` 的 `hslabKT` 形。 -/
 theorem eventSlabsDerivT_of_full_P6KT {Ctime : ℝ≥0} {Q : ℝ}
     (h : K.EventSlabsDerivative Ctime Q (Fin.last K.eventCount)) (tK : ℝ) :
     ∀ j : Fin K.eventCount,
@@ -112,7 +90,6 @@ theorem eventSlabsDerivT_of_full_P6KT {Ctime : ℝ≥0} {Q : ℝ}
   fun j => (K.toHistory.event j).incoming.derivativeBoundBefore_mono (min_le_left _ _)
     (h j (Fin.castSucc_lt_last j))
 
-/-- **全形 ⇒ final 截断形（`_P6KT`）**：(D2) ⇒ 对任意 `tK` 的 (D2T)。 -/
 theorem finalSlabDerivT_of_full_P6KT {Ctime : ℝ≥0} {Q : ℝ}
     (h : ∀ hK : K.time (Fin.last K.eventCount) < K.horizon,
       ((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).DerivativeBoundBefore Ctime Q K.horizon)
@@ -125,4 +102,4 @@ theorem finalSlabDerivT_of_full_P6KT {Ctime : ℝ≥0} {Q : ℝ}
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

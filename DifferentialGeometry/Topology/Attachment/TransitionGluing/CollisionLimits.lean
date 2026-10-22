@@ -26,7 +26,6 @@ variable {ι E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyComp
 
 local notation "D" => ofTransitionMaps (U : Set E) U.isOpen near J hJ hrefl hsymm hself hinv htrans
 
-
 theorem ofTransitionMaps_eq_of_source_chart_collision_limit
     {M : ℕ → Type v} [∀ n, TopologicalSpace (M n)]
     (c : ι → ∀ n, OpenPartialHomeomorph E (M n))
@@ -100,7 +99,6 @@ variable {ι E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyComp
         J ⟨(i, k), hik⟩ x = J ⟨(j, k), hjk⟩ (J ⟨(i, j), hij⟩ x))
 
 local notation "D" => ofTransitionMaps (U : Set E) U.isOpen near J hJ hrefl hsymm hself hinv htrans
-
 
 theorem ofTransitionMaps_collision_limits_of_chart_convergence
     {M : ℕ → Type v} [∀ n, TopologicalSpace (M n)]

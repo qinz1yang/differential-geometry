@@ -1,35 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorphApplications
 
-/-!
-# The complete slim bracket with LFR20's comparison and smooth fibre type on the reordered tail
-
-Blueprint `master207A.tex`, LPA04 step 5 (A:30498–30507: "choose `β₁` smaller than … LFR20's slim
-threshold for these same data"), LFR20 items 1–3 (comparison for the same `j`, surface factor,
-smooth fibre type) and LPA06's slim packets (A:30586–30616).
-
-`eventually_simultaneous_slim_packets_with_comparison_reordered`: the statement of
-`eventually_simultaneous_slim_packets_with_models_reordered` with exactly two changes:
-* a comparison tolerance `εm > 0` and a buffer radius `Rm` are quantified right after
-  `100 * Δ < b⁻¹` and before `∃ b₀` (order `… w ≺ b ≺ (εm, Rm) ≺ b₀ ≺ β₁`: only `b₀` depends on
-  them);
-* at every slim centre the bare `Nonempty (SlimProductModel c K)` is replaced by the conclusion of
-  `slimChart_zeroFibre_smooth_type_threshold` at `ε := εm`, `R := Rm`: an LC81 product model `P`
-  whose own `j` is `εm`-close to an isometry on the buffer `{|t| ≤ 19L/20} ∪ B̄(q, Rm)` (source
-  inclusion, pointed distances, finite chart atlas with the `C^{K-1}` coefficient bound), a
-  surface factor `Q : SlimSurfaceFactor P`, and the entire zero fibre (with `SlimChart.trivial`'s
-  regular-fibre structure) smoothly diffeomorphic to `Q.S` and to `S²` or `T²`.
-
-The per-centre work is the separate lemma `slimCentre_comparison_upgrade_threshold`: LFR20's
-thresholds `exists_slimPacket_threshold` and `slimChart_zeroFibre_smooth_type_threshold` at the
-same data (`r = 1`, `v = v_*`, `A(R) = 2^{K+2} A'(2R + 2, w')`, `ε := εm`, `R := Rm`), applied at a
-centre `j` whose normalized metric `ρ(j)⁻² g` carries LPA01's analytic data with scale
-`α > 4 β₁⁻¹ + 4` (volume of `B(j, 1)`, derivative bounds on `B(j, R)` for `R < β₁⁻¹`,
-`sec ≥ -β₁²` on `B(j, β₁⁻¹)`). The chain theorem threads the quantifier prefix of
-`eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered` and takes
-`b₀ := min b₀' β₀(εm, Rm)` from that lemma.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -69,17 +40,9 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
   SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
 
-/-- `finrank ℝ ℝ³ ≠ 0`, for the chain theorems' `NeZero` argument. -/
 local instance nezero_finrank_euclideanThree_CH13CLOSE2 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-
-/-- **Per-centre upgrade (threshold form).** For `Δ ≥ 1`, `0 < σs ≤ 1/100`, `K ≥ 5`, `v > 0`, `𝒜`,
-`εm > 0` and `Rm` there is `β₀ > 0` such that for `0 < β₁ < β₀`, at a centre `j` of a closed oriented
-three-manifold carrying LPA01's normalized analytic data at `j` with scale `a > 4 β₁⁻¹ + 4`, every slim
-centre conclusion of `eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered` (`Z`, `αs`,
-slim chart `c` with its plateau clauses) upgrades to the same data with LC85's `SlimPacket` extension
-of `c` and the conclusion of `slimChart_zeroFibre_smooth_type_threshold` at `ε := εm`, `R := Rm`. -/
 theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {v : ℝ} (hv : 0 < v) (𝒜 : ℝ → ℝ) {εm : ℝ}
     (hεm : 0 < εm) (Rm : ℝ) :
@@ -252,8 +215,6 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
   exact ⟨Z, mZ, z, hD, αs, c, hc1, hc2, hc3, hc4, hP c,
     hmod β₁ hβ1 hβm1 X gR hnR o j hvol hcurv hsec Z z αs hD c⟩
 
-/-- **The complete slim bracket with LFR20's comparison for the same `j`, the surface factor and
-the smooth fibre type at every slim centre, on the reordered tail.** See the module docstring. -/
 theorem eventually_simultaneous_slim_packets_with_comparison_reordered
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -450,7 +411,6 @@ theorem eventually_simultaneous_slim_packets_with_comparison_reordered
     ⟨a₀, b₁, H.1, H.2.1, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
   refine Exists.elim (H.2.2 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend) fun w₀ H =>
     ⟨w₀, H.1, fun w hw hww hwc b hb hbs hbc hbb₁ hsource εm Rm hεm => ?_⟩
-  -- LPA01's `v_*` and `𝒜` for this `w` (A:30301–30306), fixed BEFORE `b₀`
   have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
     div_pos (div_pos hw (mul_pos two_pos
       (pow_pos (add_pos zero_lt_one (mul_pos two_pos (inv_pos.mpr hΛ))) 3)))

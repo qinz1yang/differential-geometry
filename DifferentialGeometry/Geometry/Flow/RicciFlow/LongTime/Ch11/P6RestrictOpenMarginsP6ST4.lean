@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BufferedTransferP6ST2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitSurvivorCanonicalWitness
 
-/-!
-# S-c P-W：restrictOpen witness conversion 的 margins 版（O-CH11-STAB4 G1，后缀 `_P6ST4`）
-
-STAB3 G4 判定 P-W 的 repair target (a)：树内
-`exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen`
-（`Surgery/Topology/AncientLimitSurvivorCanonicalWitness.lean:401`）的结论不带 `HasMargins`。
-本文件逐步重做该 conversion（cast metric → `pushforward` along `Subtype.val` → `scaleMetric R⁻¹` → cast），
-证明每一步都**原样**保持 `HasMargins m`（`restrictOpen` / pushforward 是等距，`scaleMetric` 是相似）：
-* `hasMargins_scaleMetric_P6ST4`：`W.HasMargins m ⇒ (W.scaleMetric c hc).HasMargins m`（半径 `√c·r`，
-  `R ↦ c⁻¹R`、距离 `↦ √c·d`，五个条件都是 scale-invariant）；
-* `hasMargins_pushforward_P6ST4`：等距 pushforward（`2r < R`、闭球紧 ⊆ source）保持 margins
-  （ball 等式 `e '' B(x,ρ) = B(e x, ρ)`，`ρ = (1+m)r, (2−m)r < R`；cap tube 深度用 `d_h ≤ d_g ∘ e`）；
-* **`exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins_P6ST4`**：源
-  `K.toSpatial.HasMargins m` ⇒ 输出 `W.capTubeHasNeckChart ε ∧ W.HasMargins m`（同一 `m`，`0 < m ≤ 1/2`）。
-consumer `BufferedTransferData_P6ST2.ofRestrictOpenMargins_P6ST4`：footprint 层 + 每个 `v n` 处的
-restrictOpen κ-witness（带 `toSpatial.HasMargins m`）⇒ STAB2 完整合同（`fine` 字段由本文件生产）。
-κ-solution witness producer 本身的 margins 版（`toSpatial.HasMargins m₀` 的来源）不在本文件：见 DELIVERIES G1 块
-BLOCKED repair target。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +8,10 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 
 universe u
@@ -44,7 +24,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [T2Space N] [SigmaCompactSpace N]
   {eps C1 C2 m alpha : ℝ}
 
-/-- metric cast（`g = g'`）保持 chart 与 margins。 -/
 theorem exists_hasMargins_cast_metric_P6ST4 {g g' : SmoothRiemannianMetric I3 M} (hg : g = g')
     {x : M} (W : SpatialCanonicalWitness g eps C1 C2 x) (hW : W.capTubeHasNeckChart alpha)
     (hM : W.HasMargins m) :
@@ -53,7 +32,6 @@ theorem exists_hasMargins_cast_metric_P6ST4 {g g' : SmoothRiemannianMetric I3 M}
   subst hg
   exact ⟨W, hW, hM, rfl⟩
 
-/-- point cast（`p = q`）保持 chart 与 margins。 -/
 theorem exists_hasMargins_cast_point_P6ST4 {g : SmoothRiemannianMetric I3 M} {p q : M}
     (hpq : p = q) (W : SpatialCanonicalWitness g eps C1 C2 p) (hW : W.capTubeHasNeckChart alpha)
     (hM : W.HasMargins m) :
@@ -62,7 +40,6 @@ theorem exists_hasMargins_cast_point_P6ST4 {g : SmoothRiemannianMetric I3 M} {p 
   subst hpq
   exact ⟨W, hW, hM⟩
 
-/-- **scaling**：`HasMargins` 在 `scaleMetric c` 下保持（半径 `√c·r`，scalar `c⁻¹R`，距离 `√c·d`）。 -/
 theorem hasMargins_scaleMetric_P6ST4 {g : SmoothRiemannianMetric I3 M} {x : M}
     (c : ℝ) (hc : 0 < c) {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m) :
     (W.scaleMetric c hc).HasMargins m := by
@@ -124,7 +101,6 @@ theorem hasMargins_scaleMetric_P6ST4 {g : SmoothRiemannianMetric I3 M} {x : M}
       cases heq
 
 omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
-/-- witness domain 落在 `B(x, 2r)` 内，故 `2r < R` 时落在任何包含 `B̄(x,R)` 的集合内。 -/
 theorem domain_subset_of_ball_subset_P6ST4 {h : SmoothRiemannianMetric I3 N} {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
     (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
@@ -134,7 +110,6 @@ theorem domain_subset_of_ball_subset_P6ST4 {h : SmoothRiemannianMetric I3 N} {x 
   exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
 
 omit [SigmaCompactSpace M] in
-/-- 等距 `e`（闭球 `B̄(x,R)` 紧 ⊆ source，`2r < R`）下 domain 点的距离不缩：`d_h(x,y) ≤ d_g(e x, e y)`。 -/
 theorem metricDistance_le_image_P6ST4 {g : SmoothRiemannianMetric I3 M}
     {h : SmoothRiemannianMetric I3 N} {x : N} (W : SpatialCanonicalWitness h eps C1 C2 x)
     (e : PartialDiffeomorph I3 I3 N M ∞)
@@ -156,7 +131,6 @@ theorem metricDistance_le_image_P6ST4 {g : SmoothRiemannianMetric I3 M}
   exact lt_trans hy2 ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR)
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-/-- alternative 的 pushforward 保持 neck / cap 形状。 -/
 theorem pushforward_shape_P6ST4 {g : SmoothRiemannianMetric I3 M}
     {h : SmoothRiemannianMetric I3 N} {C : ℝ} {x : N} {V : Set N}
     (A : SpatialCanonicalAlternative h eps C x V) (e : PartialDiffeomorph I3 I3 N M ∞)
@@ -178,7 +152,6 @@ theorem pushforward_shape_P6ST4 {g : SmoothRiemannianMetric I3 M}
   | round whole data =>
     rcases hshape with ⟨_, hn⟩ | ⟨_, _, hn⟩ <;> cases hn
 
-/-- **等距 pushforward** 保持 `HasMargins m`（`0 < m ≤ 1/2`，`2r < R`，闭球 `B̄(x,R)` 紧 ⊆ source）。 -/
 theorem hasMargins_pushforward_P6ST4 {g : SmoothRiemannianMetric I3 M}
     {h : SmoothRiemannianMetric I3 N} {x : N} {W : SpatialCanonicalWitness h eps C1 C2 x}
     (hM : W.HasMargins m) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2) (e : PartialDiffeomorph I3 I3 N M ∞)
@@ -251,9 +224,6 @@ theorem scaleMetric_restrictOpen_eq_P6ST4 (g : SmoothRiemannianMetric I3 M) (W :
   intro x v w
   rfl
 
-/-- **P-W (a)，margins 版**：`exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen` 加
-`K.toSpatial.HasMargins m` 前提与 `W.HasMargins m` 结论（同一 `m`；cast / `Subtype.val` pushforward /
-`scaleMetric R⁻¹` 每步保持 margins）。 -/
 theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins_P6ST4
     [CompactSpace M] (g : SmoothRiemannianMetric I3 M) {R : ℝ} (hR : 0 < R) (U : Opens M)
     (x : U) (hQ : metricScalarAt g x.val = R) {L : ℝ} (hL : -L ≤ 0)
@@ -319,9 +289,9 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins_
 
 end RestrictOpen
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood.FiniteHorn
@@ -338,9 +308,6 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηfine ηout C m : ℝ} {k : ℕ}
 
-/-- **consumer（P-W → 合同 `fine`）**：footprint 层（`C1 = C2 = C`）+ fine 精度 + 每个 `v n` 处的
-restrictOpen κ-witness 数据（开集 `U ∋ p`、`h 0 = R_n·g(v n)|U`、`K` 带 chart 与 `toSpatial.HasMargins m`、
-`B̄_{R_n g(v n)}(p, 2C+1) ⊆ U`）eventually ⇒ STAB2 完整合同 `BufferedTransferData_P6ST2`。 -/
 def BufferedTransferData_P6ST2.ofRestrictOpenMargins_P6ST4
     (D : E.BufferedFootprintData_P6ST2 p q ηout C C m k)
     (hle : ηfine ≤ neckModelTolerance (ηout / 2))
@@ -361,4 +328,4 @@ def BufferedTransferData_P6ST2.ofRestrictOpenMargins_P6ST4
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

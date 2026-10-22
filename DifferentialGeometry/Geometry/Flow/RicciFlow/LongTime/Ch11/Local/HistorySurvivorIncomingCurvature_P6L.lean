@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingCurvature
 
-/-!
-# L6-B 叶子：`exists_backwardSurvivorIncomingFootprint_curvature_bound` 的足迹局部化（`_P6L`）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §2 (D-event)：
-原 `ST/HistorySurvivorIncomingCurvature.lean:198` 的
-`hbound : ∀ j, first ≤ j.castSucc → j.succ ≤ last → ∀ y : (H.stage j.castSucc).Carrier, …`
-（stage 全局）在证明里只于 `HSIC:271` 求值一次：
-`A.point j.castSucc …`，`A` 是足迹点像 `x ∈ K` 的 backward trace（以下各层 `HSIC:83/101/65`、
-`BackwardTraceScalarTime:16`、`BackwardTraceReciprocal:17` 已是逐点形）。这里 `hbound` 改为
-**footprint 形**：`∀ j hf hl, ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z, ∀ t ∈ Ioo …`，
-在 `A.point j.castSucc …` 上求值；加 `U : Set (H.stage last).Carrier` 与 `hKU : ∀ x ∈ K, x.val ∈ U`。
-私有引理（`HSIC:12/31/131/182` 与 footprint 的 `SigmaCompactSpace` 局部实例）一并复制为 `_P6L`。证明体照抄。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +7,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem scalar_le_four_mul_of_reciprocal_bound_P6L
     {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -58,8 +44,6 @@ private theorem incoming_riemannNorm_le_of_scalar_le_P6L
     (by simp [ThreeSpace] : Module.finrank ℝ ThreeSpace = 3) ht x hQ hscalar
   exact h.trans_eq (by ring)
 
-
-
 private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_P6L
     {P : OrientedThreeStage} {a s : ℝ} (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -89,7 +73,6 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_P6L
     apply le_of_tendsto (L.tendsto_riemannNorm x)
     filter_upwards [hnear, Ioo_mem_nhdsLT G.lt] with u htimeu hu
     exact hpast u ⟨hu.1.le, hu.2⟩ htimeu
-
 
 namespace ObservedHistory
 
@@ -128,10 +111,6 @@ private theorem exists_old_stage_at_time_P6L
   change k.val + 1 ≤ last.val
   exact hk
 
-/-- **`_P6L`**：原 `ObservedHistory.exists_backwardSurvivorIncomingFootprint_curvature_bound`
-（`HistorySurvivorIncomingCurvature:198`）。改动：`hbound` 改 footprint 形（只在 `U` 中点的 backward
-trace 点 `A.point j.castSucc …` 上要求），加 `U`、`hKU : ∀ x ∈ K, x.val ∈ U`（成员关系来源：
-足迹点像 `x ∈ interior K ⊆ K`）。结论逐字。 -/
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_P6L
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
@@ -226,7 +205,6 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_P6L
             (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl y hy htime6
     exact (Real.sqrt_le_iff.mp hb).2
 
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

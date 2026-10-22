@@ -1,39 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelsNoJ10P6JG3
 
-/-!
-# SLT 核坏点尺度局部孪生（O-CH11-SLTLOCAL G1，后缀 `_P6SL`）
-
-J10 真实残余（LEAD-HANDOVER 01:4x J10GEN3 G0 更正；ANCHOR5 (A′)）：anchor / slice / hctrl survival 三处同一
-现象——slab 导数阈值必须 `≤ Cg·R`。anchor 的前 slab 导数槽（ANCHOR5 `hslabSel :
-EventSlabsDerivative Ctime (Cg·R_n)`；J10GEN3 `hslabsSel`）不能由 first-exit producer 付
-（`hderivL ⇐ hstopE ⇐` CXJD 端点球控制 = anchor 自身结论，循环）。本文件给 SLT 核
-`RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M` 的**局部孪生**：
-* **局部合同 `hslabsLoc`**（binder 形，不打包；与 P6M `hslabs` 逐字同形，只多一句 guard）：
-  `(t n − v) · max (q n) (R_G(t n, z)) ≤ c`，量词 `∀ Rad B c, ∀ᶠ n`。即前 slab 导数只在 trace 起点 `z`
-  **自身尺度**的抛物深度 `c / max(q, R(z))` 内要（空间上 trace 点就是 `z`；`B(z, c/√R(z))` 由 trace 自动局部化）。
-  `R(z) ≲ R(y)` 的点（∀ c）与旧槽等价；`R(z) ≫ R(y)` 的坏点只要 `O(1/R(z))` 深度。
-* **first-exit 在 `R(z)` 尺度局部化**（producer 侧设计，非本文件证明）：BTSC（`…_window_P6N`）只需
-  `qcan ≤ M`、深度 `≤ 1/(2·Ctime·M)`（`M = max(q, R(z))`）⇒ 深度 `c/M` 内 `R ≤ 2M` ⇒ trace 距离畸变
-  `≲ C_c/√M ≤ C_c/√(Cg·R) ≪ L/√R`，时间深度 `c/M ≪ L²/R` ⇒ eventually 留在 hgood good region
-  （`R ≥ Cg·R` 处 `HasSpatialCanonicalTimeControl` 给导数），不用 anchor 球界。
-* `eventually_scalar_bound_at_distance_window_local_P6SL`（PROVISIONAL[`hWBloc`]）：P6M 孪生；binder
-  `hWBloc` = SLT:249 窗口形
-  `exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB`（P6WB:515）的局部孪生
-  陈述（∃ 常数多 `c`，`hslabs` 多同一 guard）。sanity：`hWBloc ⇒` P6WB 原定理
-  （文末 example），故 binder 不弱于已证定理、方向正确。
-* `hanchor0_lateW_local_P6SL` / `ObservedHistory.hanchor0_eventSlab_local_P6SL`
-  （PROVISIONAL[`hWBloc`]）：
-  J10GEN3 anchor 两层孪生，`hslabsSel` 退出，`hslabsLoc` 进入 = **anchor 处的实际切换**。
-* `hslabsLoc_of_hslabs_P6SL`（PROVED）：旧槽 ⇒ 新槽（新合同弱于旧合同，健全性检查）；文末 example 由此从
-  局部孪生回推 J10GEN3 原定理。
-**不声称 J10 已去**：`hWBloc` 未证（repair target：P6WB 证明中 `hslabs` 的两处消费
-`chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N` /
-`exists_normalized_scalar_bound_of_chain_traces_window_P6WB`
-均为 BTSC 型，见 state-O-CH11-SLTLOCAL "R-C11-19 Q4"）；producer 侧（hgood good region 内的 trace stay）
-未做；slice `hqRR` 的 birth 比较不在本车道。生成器 `build-logs/scratch/O-CH11-SLTLOCAL/gen1.py` / `gen1b.py`
-（从 tracked / 已交付文本 assert 替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,17 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **旧槽 ⇒ 新槽（`_P6SL`，PROVED）**：P6M 形 `hslabs`（窗口全局）⇒ 局部合同 `hslabsLoc`（丢 guard）。
-新合同严格弱于旧合同（健全性检查）。 -/
 theorem hslabsLoc_of_hslabs_P6SL {Ctime : ℝ≥0} {s t q : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -88,14 +52,6 @@ theorem hslabsLoc_of_hslabs_P6SL {Ctime : ℝ≥0} {s t q : ℕ → ℝ} {H : �
   fun Rad B _ => (hslabs Rad B).mono fun _ hn j first hf z hz Btr v hv hB _ hR =>
     hn j first hf z hz Btr v hv hB hR
 
-/-- **SLT 核局部孪生（`_P6SL`，PROVISIONAL[`hWBloc`]）**：`eventually_scalar_bound_at_distance_window_P6M`
-（`Local/BoundedCurvatureAtDistanceSliceTerminal2Window_P6M.lean:37`）逐字，只把前 slab 导数槽 `hslabs` 换成
-**坏点尺度局部合同** `hslabsLoc`：与 `hslabs` 同形，只多 guard `(t n − v) · max (q n) (R(t n, z)) ≤ c`
-（`∀ Rad B c, ∀ᶠ n`）——导数只在 trace 起点 `z` 自身尺度的抛物深度 `c / max(q, R(z))` 内要。
-`R(z) ≲ R(y)` 的点（∀ c）等价旧槽；`R(z) ≫ R(y)` 的坏点只要 `O(1/R(z))` 深度。
-binder `hWBloc` = SLT:249 窗口形 `…_terminal_window_P6WB`（P6WB:515）的局部孪生陈述（∃ 常数多一个 `c`，`hslabs`
-多同一 guard），repair target：P6WB 证明里 `hslabs` 的两处消费都是 BTSC 型（见 state-O-CH11-SLTLOCAL
-"R-C11-19 Q4"）。不声称 J10 已去。 -/
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6SL
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -274,11 +230,6 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6S
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
-
-/-- **anchor 局部孪生（`_P6SL`，PROVISIONAL[`hWBloc`]）**：`hanchor0_lateW_noJ10_P6JG3`（J10GEN3）逐字，
-前 slab 槽 `hslabsSel`（J10 残余：阈值 `q = Cg·R` 的全窗口全局形）换成坏点尺度局部合同 `hslabsLoc`
-（多 guard `(t − v)·max(q, R(t, z)) ≤ c`）；SLT 核调用换 `…_window_local_P6SL`。同 slab `hderSel`、`hW`、
-`hgrad`、`hnc` 原样。结论逐字。 -/
 theorem RetainedCoreHistory.hanchor0_lateW_local_P6SL
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -471,15 +422,8 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_P6SL
   filter_upwards [hev] with n hn z hz
   exact (hn z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hRpos n).le)
 
-
-
 namespace ObservedHistory
 
-/-- **anchor 处的实际切换（kernel 帧，`_P6SL`，PROVISIONAL[`hWBloc`]）**：J10GEN3
-`hanchor0_eventSlab_noJ10_P6JG3` 逐字，唯一非 kernel 前提 `hslabsSel`（J10 残余）换成坏点尺度局部合同
-`hslabsLoc`（K 帧：`H := prefixAt`、`G := event incoming`、`q := Cg·R`）。前提里**无** `hslabSel`
-（ANCHOR5 全局 `EventSlabsDerivative Ctime (Cg·R)`）、无 `hslabsSel`、无 `Q` / `qcan` / `hslab` / `hderG`。
-hW / hgrad / 同 slab hder / κ 侧照 J10GEN3 由 kernel 自带前提付。结论 = kernel 内 `hanchor0` 逐字形。 -/
 theorem hanchor0_eventSlab_local_P6SL
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -700,175 +644,4 @@ theorem hanchor0_eventSlab_local_P6SL
 
 end ObservedHistory
 
-open RetainedCoreHistory in
-/-- consumer（sanity，binder 方向）：`hWBloc` ⇒ P6WB:515 原定理（`hslabs` 全局 ⇒ 带 guard，丢 `c`）。
-即局部孪生陈述不弱于树内已证的 SLT:249 窗口形。 -/
-example
-    (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
-      (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
-      ∀ (Cq θ : ℝ), 0 < θ →
-      ∃ Q Λ Dcap Rrad ζ₀ Rad Bw c : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
-      Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧ 0 < c ∧
-      ∀ (H : RetainedCoreHistory.{u})
-        (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
-        (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-        (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
-          H.initialMetric (Fin.last H.eventCount))
-        {t : ℝ} (_ : H.time (Fin.last H.eventCount) < t) (_ : t < s)
-          (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
-        0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
-        Λ ≤ G.flow.scalar t y * t →
-        ∀ {p : CutoffParameters} (T₀ : ℝ), T₀ ≤ t - Bw / G.flow.scalar t y →
-        ∀ (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-          GeometricCutoffRecord H.toHistory i p),
-        (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
-        Rrad ≤ p.modelRadius → 2 ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
-        ∀ (U : Set (H.stage (Fin.last H.eventCount)).Carrier),
-        (∀ w ∈ riemannianBallOf (G.flow.base.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
-          w ∈ U) →
-        (∀ x ∈ U, q < G.flow.scalar t x →
-          ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
-            W.capTubeHasNeckChart ε) →
-        (∀ j : Fin H.eventCount,
-          ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
-          ∀ z ∈ U, ∀ B : BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
-            (Fin.le_last first) z,
-          ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ), t - Bw / G.flow.scalar t y ≤ v →
-          (t - v) * max q (G.flow.scalar t z) ≤ c →
-          q < (H.toHistory.event j).incoming.flow.scalar v
-            (B.point j.castSucc hf (Fin.le_last _)) →
-          |derivWithin (fun w => (H.toHistory.event j).incoming.flow.scalar w
-            (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
-            Ctime * (H.toHistory.event j).incoming.flow.scalar v
-              (B.point j.castSucc hf (Fin.le_last _)) ^ 2) →
-        (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - Bw / G.flow.scalar t y ≤ v →
-          q < G.flow.scalar v x →
-          |derivWithin (fun w => G.flow.scalar w x) (Iic v) v| ≤ Ctime * G.flow.scalar v x ^ 2) →
-        (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - Bw / G.flow.scalar t y ≤ v →
-          q < G.flow.scalar v x →
-          ∀ w : TangentSpace ThreeModel x,
-            |scalarDifferential G.flow v x w| ≤
-              Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
-                Real.sqrt ((G.flow.base.metric v).inner x w w)) →
-        (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
-          (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (t - Bw / G.flow.scalar t y)) phi) →
-        Perelman.PhiAlmostNonnegative G.flow
-          (Ico (H.time (Fin.last H.eventCount)) s ∩ Ici (t - Bw / G.flow.scalar t y)) phi →
-        (∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t →
-          t - Bw / G.flow.scalar t y ≤ T →
-          let B := H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG
-          let tm : Icc (0 : ℝ) B.horizon := ⟨T, H.horizon_nonneg.trans (hend ▸ hT.le), le_rfl⟩
-          ∀ z ∈ U, ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
-          ∀ (b : ℝ), 0 < b → b ≤ ρ →
-            B.toHistory.isParabolicallyRmControlledBall tm yy b →
-              ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-                riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
-                  (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-                  (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-                    yy b)) →
-        Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
-        (¬ ∃ (j : Fin H.eventCount) (hT : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
-          (B : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-          (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
-          B.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
-            t - H.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹) →
-        ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
-          G.flow.scalar t z ≤ Q * G.flow.scalar t y)
- :
-    type_of% @exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB.{u} := by
-  intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
-  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, c, hQ, hΛ, hD, hDR, hζ, hBw, _, hmain⟩ :=
-    hWBloc ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
-  refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ, hBw, ?_⟩
-  intro H hend s G hG t ht hts y q ρ hq hqy hΛ1 hΛ2 p T₀ hT₀ records hcan hRrad hord hζ' U hUy
-    hW hslabs hder hgrad hpinch hpinchG hnc hρ hnot
-  exact hmain H hend G hG ht hts y q ρ hq hqy hΛ1 hΛ2 T₀ hT₀ records hcan hRrad hord hζ' U hUy hW
-    (fun j first hf z hz B v hv hB _ hR => hslabs j first hf z hz B v hv hB hR) hder hgrad hpinch
-    hpinchG hnc hρ hnot
-
-/-- consumer（旧槽 ⇒ 新槽 + 局部孪生 ⇒ J10GEN3 原 anchor 定理）：给定 `hWBloc`，J10GEN3
-`hanchor0_eventSlab_noJ10_P6JG3`（吃 `hslabsSel`）可由本文件 `hanchor0_eventSlab_local_P6SL` 经
-`hslabsLoc_of_hslabs_P6SL` 推回——新槽弱于旧槽，切换不丢信息。 -/
-example
-    (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
-      (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
-      ∀ (Cq θ : ℝ), 0 < θ →
-      ∃ Q Λ Dcap Rrad ζ₀ Rad Bw c : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
-      Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧ 0 < c ∧
-      ∀ (H : RetainedCoreHistory.{u})
-        (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
-        (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-        (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
-          H.initialMetric (Fin.last H.eventCount))
-        {t : ℝ} (_ : H.time (Fin.last H.eventCount) < t) (_ : t < s)
-          (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
-        0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
-        Λ ≤ G.flow.scalar t y * t →
-        ∀ {p : CutoffParameters} (T₀ : ℝ), T₀ ≤ t - Bw / G.flow.scalar t y →
-        ∀ (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-          GeometricCutoffRecord H.toHistory i p),
-        (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
-        Rrad ≤ p.modelRadius → 2 ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
-        ∀ (U : Set (H.stage (Fin.last H.eventCount)).Carrier),
-        (∀ w ∈ riemannianBallOf (G.flow.base.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
-          w ∈ U) →
-        (∀ x ∈ U, q < G.flow.scalar t x →
-          ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
-            W.capTubeHasNeckChart ε) →
-        (∀ j : Fin H.eventCount,
-          ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
-          ∀ z ∈ U, ∀ B : BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
-            (Fin.le_last first) z,
-          ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ), t - Bw / G.flow.scalar t y ≤ v →
-          (t - v) * max q (G.flow.scalar t z) ≤ c →
-          q < (H.toHistory.event j).incoming.flow.scalar v
-            (B.point j.castSucc hf (Fin.le_last _)) →
-          |derivWithin (fun w => (H.toHistory.event j).incoming.flow.scalar w
-            (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
-            Ctime * (H.toHistory.event j).incoming.flow.scalar v
-              (B.point j.castSucc hf (Fin.le_last _)) ^ 2) →
-        (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - Bw / G.flow.scalar t y ≤ v →
-          q < G.flow.scalar v x →
-          |derivWithin (fun w => G.flow.scalar w x) (Iic v) v| ≤ Ctime * G.flow.scalar v x ^ 2) →
-        (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - Bw / G.flow.scalar t y ≤ v →
-          q < G.flow.scalar v x →
-          ∀ w : TangentSpace ThreeModel x,
-            |scalarDifferential G.flow v x w| ≤
-              Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
-                Real.sqrt ((G.flow.base.metric v).inner x w w)) →
-        (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
-          (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (t - Bw / G.flow.scalar t y)) phi) →
-        Perelman.PhiAlmostNonnegative G.flow
-          (Ico (H.time (Fin.last H.eventCount)) s ∩ Ici (t - Bw / G.flow.scalar t y)) phi →
-        (∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t →
-          t - Bw / G.flow.scalar t y ≤ T →
-          let B := H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG
-          let tm : Icc (0 : ℝ) B.horizon := ⟨T, H.horizon_nonneg.trans (hend ▸ hT.le), le_rfl⟩
-          ∀ z ∈ U, ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
-          ∀ (b : ℝ), 0 < b → b ≤ ρ →
-            B.toHistory.isParabolicallyRmControlledBall tm yy b →
-              ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-                riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
-                  (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-                  (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-                    yy b)) →
-        Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
-        (¬ ∃ (j : Fin H.eventCount) (hT : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
-          (B : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-          (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
-          B.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
-            t - H.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹) →
-        ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
-          G.flow.scalar t z ≤ Q * G.flow.scalar t y)
- :
-    type_of% @ObservedHistory.hanchor0_eventSlab_noJ10_P6JG3.{u} := by
-  intro ε C1' C2' Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar
-    hθcap hpinch hnot hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has
-    pT seedTrace L hL Cg hCg hgood hwin hdistW hslabsSel
-  exact ObservedHistory.hanchor0_eventSlab_local_P6SL hWBloc hεcone hC20 hphi hjt htj hcan hpar
-    hθcap hpinch hnot hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT
-    seedTrace L hL hCg hgood hwin hdistW
-    (hslabsLoc_of_hslabs_P6SL (G := fun n => ((K n).toHistory.event (j n)).incoming)
-      (H := fun n => (K n).prefixAt (j n).castSucc) (y := yG) (q := fun n => Cg * R n) hslabsSel)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

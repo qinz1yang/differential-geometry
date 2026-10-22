@@ -85,7 +85,6 @@ theorem hasMFDerivAt_proj
     rw [extChartAt_to_inv]
   exact hId.congr_of_eventuallyEq hEq hx0
 
-
 section ProjLipschitz
 
 open Manifold MeasureTheory

@@ -9,11 +9,11 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -33,7 +33,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_incoming_strongNecks
       Nonempty (CanonicalWitness G.flow epsCan C1 C2 y t) :=
     fun y t ht hy => hc y t ⟨ht.1.le, ht.2⟩ hy.le
   obtain ⟨Phi, hPhi, hpinch⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
+    DifferentialGeometry.RicciFlow.Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
       G.lt G.flow G.equation (by simp [ThreeSpace])
   exact L.eventually_normalizedNeck_of_canonical_neighborhoods hτ hq hcanonical hPhi hpinch
     x hx hδ hδ1 hepsδ hfit k hk neck
@@ -254,7 +254,6 @@ theorem TerminalLimitMetric.eventually_cap_spherical_barrier
     obtain ⟨⟨hz, hqc⟩, _, hmem⟩ := hcmap q
     exact ⟨hqc.trans (hmap ⟨(q.1, 1 / 2 + (q.2 : ℝ)), hz⟩).symm, hmem⟩
 
-
 private theorem neck_half_slice_edist_le
     (L : G.TerminalLimitMetric) {δ : ℝ} {v : G.terminalRegularOpen}
     (nk : SpatialNeck L.metric δ v) (p q : Sphere 2) :
@@ -323,7 +322,6 @@ private theorem neck_boundary_edist_le_of_scalar_comparison
   apply (div_le_div_iff₀ hrootV hrootQ).mpr
   nlinarith
 
-
 private theorem canonical_domain_edist_lt
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
@@ -372,7 +370,6 @@ private theorem eventually_canonical_domain_metric_lower
   change (1 - 1 / 2 : ℝ) * L.metric.inner y v v ≤
     (G.flow.base.metric (τ n)).inner y.val v v at hb
   nlinarith
-
 
 private theorem eventually_canonical_region_subset_ball_of_neck_boundary
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
@@ -425,7 +422,6 @@ private theorem eventually_canonical_region_subset_ball_of_neck_boundary
           exact ((div_pos_iff.mp hposit).resolve_right (fun h => hRn.not_gt h.2)).1.le
         positivity
       · positivity
-
 
 theorem TerminalLimitMetric.spatial_neck_or_cap_of_canonical_neighborhoods
     (L : G.TerminalLimitMetric) {eps δ q C1 C2 : ℝ}
@@ -604,7 +600,6 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
       simpa only [hlow, hhigh'] using And.intro (hfull z hz).1 (hfull z hz).2.le
     · exact Or.inr ⟨hfront, hemb, hcollar⟩
 
-
 theorem exists_uniform_spherical_barrier_at_level
     {δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 20000) :
     ∃ C2 : ℝ, 1 ≤ C2 ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
@@ -652,7 +647,6 @@ theorem exists_uniform_spherical_barrier_at_level
   exact L.exists_spherical_barrier_at_level_of_canonical hδsmall hA hqA
     hscale hy hyA (fun t ht hx => hcanonical x.val t ⟨ht.1.le, ht.2⟩ hx.le)
 
-
 theorem TerminalLimitMetric.exists_spherical_barrier_at_level
     (L : G.TerminalLimitMetric) {δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 20000) :
     ∃ C2 q : ℝ, 1 ≤ C2 ∧ 0 < q ∧
@@ -690,7 +684,6 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level
   obtain ⟨C2, hC2, hmain⟩ := exists_uniform_spherical_barrier_at_level.{u} hδ hδsmall
   obtain ⟨q, hq, hbarrier⟩ := hmain P a s G
   exact ⟨C2, q, hC2, hq, hbarrier L⟩
-
 
 theorem TerminalLimitMetric.nonempty_spatialNeck_of_canonical_along_minimizer
     (L : G.TerminalLimitMetric) {eps δ α q C1 C2 : ℝ}
@@ -740,5 +733,4 @@ theorem TerminalLimitMetric.nonempty_spatialNeck_of_canonical_along_minimizer
       exact (not_lt_of_ge hright) (hscalarK (γ r) (interior_subset hrK)).2
     · exact hxK
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

@@ -12,9 +12,9 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem le_two_mul_of_abs_deriv_le_mul_sq_of_right_le {u : ℝ → ℝ} {B K a b : ℝ}
     (hB : 0 < B) (hK : 0 ≤ K) (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
@@ -261,7 +261,6 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
     (by rw [ancientTimeInterval_regular]) x
   exact hH.trans (hC₀ x)
 
-
 theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_spatialCanonicalWitness :
     ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -331,6 +330,6 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit :
 
 end PointedLimit
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

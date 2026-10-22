@@ -2,24 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkThreshold_S6
 
 set_option autoImplicit false
 
-/-! # CH12-S61 G2c: `α`, the speed budget and the `ckErr` clause of sheet S4 (from inline `hcomp`)
-
-`exists_alpha_ckErr_S61`: one diagonal `α` (positive, antitone from `start`, tending to 0) with
-`α t = 1/m`, the G3 speed budget `4 B η_j < α t`, and the S4 clause
-`ckErr < α t` for `k ≤ max K ⌈(α t)⁻¹⌉₊` on `B(2 (α t)⁻¹)`, for the time-smoothed maps
-`x ↦ f j t (E j (μ, x))` (every `μ ∈ [0,1]`, in particular `μ = θ(t / t_j)`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_alpha_ckErr_S61 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T) (K : ℕ) (B : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T) (K : ℕ) (B : ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
     (E : ℕ → ℝ × H.Carrier → H.Carrier) (η ρ : ℕ → ℝ) (ν : ℕ → ℕ)
@@ -88,4 +81,4 @@ theorem exists_alpha_ckErr_S61 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hαm]
     exact (hP hm).2 μ hμ t hw k hk p hp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

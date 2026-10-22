@@ -8,7 +8,7 @@ open Set Function Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -120,11 +120,11 @@ theorem coreInclusion_isSmoothEmbedding_of_isEmbeddedCoreSubmanifold
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -216,4 +216,4 @@ theorem exists_poincare_controlled_extinction_of_embeddedCore
   exists_poincare_controlled_extinction_of_extinctObservationTower M g
     (hasExtinctObservationTower_of_embeddedCore M g h)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

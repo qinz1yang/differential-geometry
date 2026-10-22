@@ -9,7 +9,6 @@ namespace DifferentialGeometry.LocalDegree
 variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup D] [NormedSpace ℝ D]
 
-
 def triangularLinearEquiv (ℓ : E →L[ℝ] ℝ) (c : ℝ) (hc : c ≠ 0) :
     (E × ℝ) ≃L[ℝ] (E × ℝ) where
   toFun p := (p.1, ℓ p.1 + c * p.2)
@@ -44,21 +43,17 @@ def triangularLinearEquiv (ℓ : E →L[ℝ] ℝ) (c : ℝ) (hc : c ≠ 0) :
   continuous_invFun := continuous_fst.prodMk
     (continuous_const.mul (continuous_snd.sub (ℓ.continuous.comp continuous_fst)))
 
-
 @[simp]
 theorem triangularLinearEquiv_apply (ℓ : E →L[ℝ] ℝ) (c : ℝ) (hc : c ≠ 0) (p : E × ℝ) :
     triangularLinearEquiv ℓ c hc p = (p.1, ℓ p.1 + c * p.2) := rfl
-
 
 @[simp]
 theorem triangularLinearEquiv_symm_apply (ℓ : E →L[ℝ] ℝ) (c : ℝ) (hc : c ≠ 0)
     (p : E × ℝ) :
     (triangularLinearEquiv ℓ c hc).symm p = (p.1, c⁻¹ * (p.2 - ℓ p.1)) := rfl
 
-
 def triangularConjugate (C : D ≃L[ℝ] E × ℝ) (ℓ : E →L[ℝ] ℝ) (c : ℝ) (hc : c ≠ 0) : D ≃L[ℝ] D :=
   (C.trans (triangularLinearEquiv ℓ c hc)).trans C.symm
-
 
 @[simp]
 theorem triangularConjugate_apply (C : D ≃L[ℝ] E × ℝ) (ℓ : E →L[ℝ] ℝ)
@@ -108,7 +103,6 @@ def triangularSphereHomotopy (C : D ≃L[ℝ] E × ℝ)
     simp [homeomorphUnitSphereProd_apply_fst_coe, triangularLinearInterpolation,
       norm_eq_of_mem_sphere]
 
-
 theorem triangularSphereHomotopy_apply (C : D ≃L[ℝ] E × ℝ)
     (ℓ : E →L[ℝ] ℝ) {c : ℝ} (hc : 0 < c) (p : I × sphere (0 : D) 1) :
     (triangularSphereHomotopy C ℓ hc p : D) =
@@ -116,7 +110,6 @@ theorem triangularSphereHomotopy_apply (C : D ≃L[ℝ] E × ℝ)
         ((1 - (p.1 : ℝ)) * c + (p.1 : ℝ)) * (C p.2).2)
       ‖y‖⁻¹ • y := by
   exact homeomorphUnitSphereProd_apply_fst_coe D _
-
 
 theorem euclideanSphereDegree_triangularConjugate {d : ℕ}
     (C : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] E × ℝ)

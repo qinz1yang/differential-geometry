@@ -67,12 +67,10 @@ theorem mapsTo_boundary_range_inr : Set.MapsTo r (boundary I) (Set.range b) := b
   intro d hd
   exact ⟨g ⟨d, hd⟩, (ConcreteCategory.congr_hom h.w ⟨d, hd⟩).symm⟩
 
-
 def cellRelativeChainMap :
     DifferentialGeometry.Homology.relativeChainComplex (TopCat.of (coordinateSet ℝ I)) (boundary I) R ⟶
       DifferentialGeometry.Homology.relativeChainComplex P (Set.range b) R :=
   DifferentialGeometry.Homology.relativeChainMap R r (mapsTo_boundary_range_inr h)
-
 
 def openCellMap : TopCat.of (openCell I) ⟶ P :=
   TopCat.ofHom ⟨fun d ↦ r d.val, r.hom.continuous.comp continuous_subtype_val⟩
@@ -102,18 +100,15 @@ theorem openCellMap_range_union_neighborhood :
   · exact Or.inl ⟨⟨coordinateBarycenter, barycenter_mem_openCell⟩, hp.symm⟩
   · exact Or.inr hp
 
-
 theorem mapsTo_punctured_neighborhood :
     Set.MapsTo r (punctured I) (puncturedNeighborhood (r := r)) := by
   intro d hd he
   exact hd ((inl_eq_barycenter_iff h d).mp he)
 
-
 def puncturedCellRelativeChainMap :
     DifferentialGeometry.Homology.relativeChainComplex (TopCat.of (coordinateSet ℝ I)) (punctured I) R ⟶
       DifferentialGeometry.Homology.relativeChainComplex P (puncturedNeighborhood (r := r)) R :=
   DifferentialGeometry.Homology.relativeChainMap R r (mapsTo_punctured_neighborhood h)
-
 
 theorem quasiIso_puncturedCellRelativeChainMap :
     QuasiIso (puncturedCellRelativeChainMap R h) := by
@@ -136,7 +131,6 @@ theorem quasiIso_puncturedCellRelativeChainMap :
     rw [heq]
     exact hq
   exact quasiIso_of_comp_left (openCellExcisionChainMap R) _
-
 
 theorem mapsTo_range_inr_neighborhood :
     Set.MapsTo (𝟙 P) (Set.range b) (puncturedNeighborhood (r := r)) := by
@@ -167,7 +161,6 @@ theorem quasiIso_neighborhoodRelativeChainMap :
   have ha : QuasiIso (F.map a) := quasiIso_of_comp_left (F.map i) (F.map a)
   unfold neighborhoodRelativeChainMap DifferentialGeometry.Homology.relativeChainMap
   exact DifferentialGeometry.HomologicalComplex.quasiIso_cokernel_map _ _ _ _ _ ha (quasiIso_of_isIso _)
-
 
 theorem cellRelativeChainMap_neighborhood :
     cellRelativeChainMap R h ≫ neighborhoodRelativeChainMap R h =
@@ -201,7 +194,6 @@ def cellRelativeHomologyIso (n : ℕ) :
       DifferentialGeometry.Homology.relativeHomology P (Set.range b) R n := by
   have : QuasiIso (cellRelativeChainMap R h) := quasiIso_cellRelativeChainMap R h
   exact isoOfQuasiIsoAt (cellRelativeChainMap R h) n
-
 
 @[simp]
 theorem cellRelativeHomologyIso_hom (n : ℕ) :

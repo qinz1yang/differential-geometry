@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds2OCL
 
-/-!
-# Draft 74, S0 on the member: `ArcEnds74` with a property of every end (kind included)
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN6), G4 (kernel part, suffix `_OCL`). The strengthening of
-`ArcEnds74.exists_of_ends2_OCL` (G1, untouched) in which the property `Q b k fn` is demanded and
-delivered for EVERY end `b` together with its classification `k` and end function `fn` (so it can
-speak about `kind`, e.g. `kind b = none ↔ the end value is not a slim face point`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,17 +7,14 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
   {Cu : CuspCores W E}
 
-/-- **`ArcEnds74` from end-by-end data, with a property of the classification and the end
-function of every end**: the produced record satisfies `Q b (ends.kind b) (ends.fn b)` for all
-ends `b`. -/
 theorem ArcEnds74.exists_of_ends3_OCL {pieceSet : Set W.Carrier}
     {slice : Bool → Set W.Carrier}
     (Q : Bool → Option (NeighbourFace Z Cu) → (W.Carrier → ℝ) → Prop)
@@ -52,4 +40,4 @@ theorem ArcEnds74.exists_of_ends3_OCL {pieceSet : Set W.Carrier}
     fn_level := fun b hk => h5 b hk
     fn_eq := fun b hk => h6 b hk }, fun b => h7 b⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

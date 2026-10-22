@@ -6,8 +6,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 
-
-
 noncomputable section
 
 open NormedSpace
@@ -16,8 +14,6 @@ open scoped NNReal
 namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-
 
 theorem normalize_dist_le {a : ℝ} (ha : 0 < a) {x y : V}
     (hx : a ≤ ‖x‖) (hy : a ≤ ‖y‖) :

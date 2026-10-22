@@ -119,15 +119,4 @@ theorem exists_localInverse_of_hasFDerivWithinAt_equiv_of_ne_zero {f : E → F} 
     exact ⟨e, hxe, hsub.trans hVU, he, hei,
       fun y hy => (heq y).trans (hΦeq ⟨hsub hy.1, hy.2.2⟩)⟩
 
-example (p : hI.boundaryE) :
-    ∃ e : OpenPartialHomeomorph E E, modelBoundaryParam I p ∈ e.source ∧ e.source ⊆ univ ∧
-      ContDiffOn ℝ ∞ e e.source ∧ ContDiffOn ℝ ∞ e.symm e.target ∧
-      EqOn e id (e.source ∩ range I) := by
-  have hp : modelBoundaryParam I p ∈ range I :=
-    I.isClosed_range.closure_subset
-      (frontier_subset_closure (by rw [← range_modelBoundaryParam I]; exact mem_range_self p))
-  exact exists_localInverse_of_hasFDerivWithinAt_equiv_of_ne_zero (I := I) (U := univ)
-    (T := range I) (f := id) (x := modelBoundaryParam I p) (A := 1) isOpen_univ
-    (univ_inter (range I)).symm hp contDiff_id.contDiffOn (hasFDerivWithinAt_id _ _)
-
 end DifferentialGeometry.Analysis

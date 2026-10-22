@@ -53,7 +53,6 @@ theorem edist_lt_edist_add_edist_of_close_to_center
 
 end EMetric
 
-
 namespace EMetric
 
 variable {X : Type*} [PseudoEMetricSpace X]
@@ -126,9 +125,7 @@ theorem not_eball_subset_interior_of_minimizing_of_frontier_edist_lt
       (add_le_add (hfar x hx) (by simpa only [edist_comm] using hfar y hy)))
   exact hnot hcenter
 
-
 end EMetric
-
 
 namespace Metric
 
@@ -159,7 +156,6 @@ theorem not_mem_interior_of_minimizing_of_frontier_dist_lt
   intro x hx y hy
   rw [edist_dist, edist_dist, edist_dist, ← ENNReal.ofReal_add dist_nonneg dist_nonneg]
   exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg |>.mpr (hshort x hx y hy)
-
 
 theorem not_mem_interior_of_minimizing_of_diam_frontier_lt
     {γ : ℝ → X} {a t b : ℝ} (hat : a < t) (htb : t < b)

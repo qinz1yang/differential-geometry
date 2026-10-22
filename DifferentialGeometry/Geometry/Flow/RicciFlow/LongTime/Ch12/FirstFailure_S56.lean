@@ -2,29 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 set_option autoImplicit false
 
-/-!
-# CH12-S56 / G2: the first-failure (continuity) argument, order-theoretic core
-
-`first_failure_bootstrap_S56` is the real-induction scheme behind the `[t, 2t]` forward window of
-`hLTF04`: `Strong s` is the improved estimate (defect `≤ η/2`, curvature `≤ C/s`, ...), `Weak s` the
-a-priori estimate (defect `≤ η`, curvature `≤ 2C/s`, ball survives).  The three geometric steps are
-* `hclosed`: `Weak` on `[a, s)` gives `Weak s` (limit of the flow data, and passage through an event
-  by the anchored survivor map `survivor_chart_of_flow_scalar_S56`),
-* `hopen`: `Strong s` gives `Weak` on `[s, s+ε]` (continuity of the smooth flow between events;
-  `exists_no_event_in_Ioo_S56` supplies `ε` below the next event time),
-* `himprove`: `Weak` on `[a, s]` gives `Strong s` (LTF03 at the regular slices, `ltf03_vector_threshold_S45`,
-  plus `metric_variation_S45` for the seed).
-Then no first failure time exists.
--/
-
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- No first failure time: real induction with an a-priori (`Weak`) / improved (`Strong`) pair. -/
 theorem first_failure_bootstrap_S56 {a b : ℝ} (hab : a ≤ b) (Strong Weak : ℝ → Prop)
     (h0 : Strong a) (hSW : ∀ s, Strong s → Weak s)
     (hclosed : ∀ s ∈ Ioc a b, (∀ r ∈ Ico a s, Weak r) → Weak s)
@@ -76,8 +60,6 @@ theorem first_failure_bootstrap_S56 {a b : ℝ} (hab : a ≤ b) (Strong Weak : �
   rw [hcb'] at hcS
   exact hcS.2 r ⟨hr.1, hr.2.trans hs.2⟩
 
-/-- Between two event times there is room: an observed history has no event time in
-`(s, s + ε)` for small `ε > 0` (finitely many events). -/
 theorem exists_no_event_in_Ioo_S56 (H : ObservedHistory.{u}) (s : ℝ) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ j : Fin (H.eventCount + 1), H.time j ∉ Ioo s (s + ε) := by
   classical
@@ -92,8 +74,6 @@ theorem exists_no_event_in_Ioo_S56 (H : ObservedHistory.{u}) (s : ℝ) :
     linarith [hk.2]
   · refine ⟨1, one_pos, fun k hk => h ⟨k, hk.1⟩⟩
 
-/-- Forward window form: on the closed interval `[s, s + ε]` the active stage cannot change inside
-`(s, s+ε)`, i.e. the next event after `s` happens at time `≥ s + ε`. -/
 theorem exists_no_event_in_Ioo_of_lt_S56 (H : ObservedHistory.{u}) (s : ℝ) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ j : Fin (H.eventCount + 1), s < H.time j → s + ε ≤ H.time j := by
   obtain ⟨ε, hε, h⟩ := exists_no_event_in_Ioo_S56 H s
@@ -101,4 +81,4 @@ theorem exists_no_event_in_Ioo_of_lt_S56 (H : ObservedHistory.{u}) (s : ℝ) :
   by_contra hlt
   exact h j ⟨hj, not_le.mp hlt⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

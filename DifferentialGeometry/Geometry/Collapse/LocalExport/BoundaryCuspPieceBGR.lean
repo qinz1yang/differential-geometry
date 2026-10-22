@@ -1,32 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceStandardParam
 
-/-!
-# BD0, generic part: a piece embedding from a smooth-embedded product (S-BCG-ROWS2 G26)
-
-Draft 74 §3.2 / D74-16: the cusp piece of `CuspCores` and its `product` are ONE whole-core product.
-Given a subset `X ⊆ W` with a charted structure over `𝓡∂ 3` (the concrete sublevel structure of the
-BCG06 core), a smooth diffeomorphism `D : T² × [0,1] ≅ X` and the SMOOTH EMBEDDING of the composite
-`val ∘ D` into `W` (E4c, lane O-CROSS), this file builds
-
-* `mfderiv_val_bijective_of_product_BGR`: the inclusion `X → W` has bijective differentials
-  (injective by the embedding, bijective by dimension `3 = 3`);
-* **`pieceOfProduct_BGR`**: a `PieceEmbedding W` with `Piece = X`, `map = val`;
-* `connectedComponentIn_eq_of_closed_pair_BGR` (generic): a component of `U ∪ V` through `U` is `U`
-  when `U`, `V` are closed, disjoint and `U` is connected;
-* `range_end_of_product_BGR`: an end slice of the product is the corresponding labelled set;
-* **`exists_modelFaces_of_product_BGR`**: the two model boundary faces of the piece are the two end
-  slices of the product (the six `CuspCores` model-face fields).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold.Assembly
-  GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,9 +25,6 @@ variable {W : CompactCarrier.{0}} {X : Set W.Carrier} [ChartedSpace (EuclideanHa
   [IsManifold (𝓡∂ 3) ∞ X]
 
 omit [IsManifold (𝓡∂ 3) ∞ X] in
-/-- **The inclusion of a smooth-embedded product has bijective differentials**: the differential of
-`val ∘ D` is injective (smooth embedding), `D` is a diffeomorphism, and both tangent spaces have
-dimension `3`. -/
 theorem mfderiv_val_bijective_of_product_BGR
     (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1) X ∞)
     (hemb : IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞
@@ -72,8 +51,6 @@ theorem mfderiv_val_bijective_of_product_BGR
     (f := (mfderiv (𝓡∂ 3) W.model (fun y : X => (y : W.Carrier)) q).toLinearMap)).mp hinj
   exact this
 
-/-- **The piece of a smooth-embedded product** (`Piece = X`, `map = val`): `X` compact, with the
-concrete charted structure, the product `D` and the embedding of `val ∘ D`. -/
 def pieceOfProduct_BGR (hX : IsCompact X)
     (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1) X ∞)
     (hval : ContMDiff (𝓡∂ 3) W.model ∞ (fun y : X => (y : W.Carrier)))
@@ -88,8 +65,6 @@ def pieceOfProduct_BGR (hX : IsCompact X)
     injective := Subtype.val_injective }
 
 omit [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] in
-/-- **Components of a union of two disjoint closed sets**: the connected component of `U ∪ V`
-through a point of the closed connected set `U` is `U`. -/
 theorem connectedComponentIn_eq_of_closed_pair_BGR {Y : Type*} [TopologicalSpace Y]
     {A U V : Set Y} (hA : A = U ∪ V) (hUc : IsClosed U) (hVc : IsClosed V) (hd : Disjoint U V)
     (hU : IsConnected U) {x : Y} (hx : x ∈ U) : connectedComponentIn A x = U := by
@@ -106,8 +81,6 @@ theorem connectedComponentIn_eq_of_closed_pair_BGR {Y : Type*} [TopologicalSpace
   · exact absurd (h (mem_connectedComponentIn hxA)) (Set.disjoint_left.mp hd hx)
 
 omit [IsManifold (𝓡∂ 3) ∞ X] in
-/-- **An end slice of a product is a subset of the core characterized by its second coordinate**:
-if `E ⊆ X` and `D p ∈ E ↔ p.2 = e`, then `D(T² × {e}) = E`. -/
 theorem range_end_of_product_BGR
     (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1) X ∞)
     {E : Set W.Carrier} (e : Icc (0 : ℝ) 1) (hEX : E ⊆ X)
@@ -126,11 +99,6 @@ theorem range_end_of_product_BGR
     have hpe : p = (p.1, e) := Prod.ext rfl hp2
     rw [← hpx, hpe]
 
-/-- **The two model boundary faces of the piece are the two end slices of the product**
-(the six `CuspCores` model-face fields): with the manifold boundary of `X` equal to
-`(∂_bW) ∪ H_b` (`hbd`) and the product ends `T² × {0} ↦ ∂_bW`, `T² × {1} ↦ H_b`
-(`h0`, `h1`), the actual components of the model boundary of `pieceOfProduct_BGR` are exactly
-`D(T² × {1})` (internal) and `D(T² × {0})` (external). -/
 theorem exists_modelFaces_of_product_BGR (hX : IsCompact X)
     (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1) X ∞)
     (hval : ContMDiff (𝓡∂ 3) W.model ∞ (fun y : X => (y : W.Carrier)))

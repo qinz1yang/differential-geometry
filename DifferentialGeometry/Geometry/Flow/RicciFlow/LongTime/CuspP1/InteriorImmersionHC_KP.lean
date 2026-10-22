@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedMorreyHC2
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileInteriorRank
 
-/-!
-# S-K16B-PORT G_final: no interior branch point for the confined Morrey disks of `_HC2`
-
-IMS03 `interior_immersion_of_completed_profile` (K16b, ported verbatim in B1–B4) applied to the
-Morrey disk `q` produced by
-`PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_HC2`.
-
-* `cutoff_P2A_eq_cutoff_KP`, `canonicalPositiveDomainMetric_P2A_eq_KP`: the ch15 `_P2A` copies
-  and the IMS03 `cutoff` / `canonicalPositiveDomainMetric` are defeq (`rfl`).
-* `interior_immersion_of_HC_clauses_KP`: the `_HC2` clauses actually used (`hcvx`, the smooth
-  embedded loop, `IsMorreyDisk`, and the boundary clause `ρ = 0`) imply that every smooth
-  extension `Q` of `q` is injective on the derivative at each interior point.
-* `exists_eventual_confined_morrey_disk_interior_immersion_HC_KP`: the conclusion of
-  `exists_eventual_confined_morrey_disk_HC2` with this one more conjunct.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -24,11 +8,11 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -51,10 +35,8 @@ theorem canonicalPositiveDomainMetric_P2A_eq_KP
           (ρ x)).symm) :=
   rfl
 
-/-- The two Hessian clauses of K16b (`hbase`, `hcontact`) from the single clause `hcvx` of
-`exists_eventual_confined_morrey_disk_HC2` (for `v = 0` the Hessian form vanishes). -/
 theorem hessian_clauses_of_hcvx_KP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t).Carrier → ℝ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
       mfderiv (𝓡 3) 𝓘(ℝ) ρ x ≠ 0 ∧
@@ -71,8 +53,6 @@ theorem hessian_clauses_of_hcvx_KP
     simp
   · exact ((hcvx x h0.le h1).2 v hv).le
 
-/-- The weak Jordan trace identifies the boundary values of `q` with the loop `γ`:
-`ρ = 0` on `q ∘ diskBoundary` gives `ρ = 0` on `γ` (the trace parametrization is onto). -/
 theorem boundary_zero_of_weak_trace_KP {M : Type*} [TopologicalSpace M] (ρ : M → ℝ)
     {γ : freeLoop M} {q : C(closedDisk, M)} (htr : DiskWeakJordanTrace γ q)
     (hbd : ∀ θ : loopCircle, ρ (q (diskBoundary θ)) = 0) (θ : loopCircle) : ρ (γ θ) = 0 := by
@@ -81,14 +61,8 @@ theorem boundary_zero_of_weak_trace_KP {M : Type*} [TopologicalSpace M] (ρ : M 
   have h := congrArg (fun γ' : freeLoop M => ρ (γ' θ₀)) hσtr
   exact h ▸ hbd θ₀
 
-/-- K16b applied to the clauses of `exists_eventual_confined_morrey_disk_HC2`: at a time `t`, with
-`ρ` the barrier function of the confining profile (clause `hcvx`: `ρ` has no critical point and a
-positive Hessian on `0 ≤ ρ < a`), a Morrey disk `q` of the completed profile metric `G` on
-`U = {ρ < a}` with smooth embedded boundary loop `γU` and boundary clause `ρ = 0` has a smooth
-extension, and every smooth extension is an immersion at each interior point of the disk, i.e.
-`q` has no interior branch point. -/
 theorem interior_immersion_of_HC_clauses_KP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -126,13 +100,9 @@ theorem interior_immersion_of_HC_clauses_KP
     exact ⟨Q, hQ⟩
   · exact key γU q hsm hMor hγzero Q hQ z hz
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- The conclusion of `exists_eventual_confined_morrey_disk_HC2` with one more conjunct on the
-Morrey disk `q`: it has a smooth extension, and every smooth extension is an immersion at each
-interior point of the disk (no interior branch point). This is the Route W input for the
-stability-radius estimates. -/
 theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_interior_immersion_HC_KP
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀,
@@ -182,21 +152,4 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_inter
   exact ⟨γU, q, hγι, hsm, hMor, hrange, hint, hneg, hbd, hweak, hloc,
     interior_immersion_of_HC_clauses_KP t a ha ρ hρ hcvx γU q hsm hMor hbd⟩
 
-/-- Consumer: the interior half of the (frozen) `hMY` rank clause, extracted from the theorem
-above: for all late `T ≤ t`, an open `U` (`{ρ < a}`), a Morrey disk `q : C(closedDisk, U)` inside
-the exterior region `M.exterior.region t`, and a smooth extension `Q` of `q` that is an immersion
-on the open unit disk. -/
-example (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
-    ∃ T₀ : ℝ, M.exterior.start ≤ T₀ ∧ ∀ (T : ℝ) (_ : T₀ ≤ T) (t : ℝ) (_ : T ≤ t),
-      ∃ (U : Opens (postStage F.observation t).Carrier) (q : C(closedDisk, U)) (Q : ℂ → U),
-        range (((⟨Subtype.val, continuous_subtype_val⟩ :
-          C(U, (postStage F.observation t).Carrier))).comp q) ⊆ M.exterior.region t ∧
-        SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q ∧
-        ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
-  obtain ⟨a, ha, T₀, h₀, -, -, hH⟩ :=
-    M.exists_eventual_confined_morrey_disk_interior_immersion_HC_KP tmin
-  refine ⟨T₀, h₀, fun T h t ht => ?_⟩
-  obtain ⟨ρ, hρ, -, -, -, γU, q, -, -, -, hrange, -, -, -, -, -, ⟨Q, hQ⟩, hinj⟩ := hH T h t ht
-  exact ⟨_, q, Q, hrange, hQ, hinj Q hQ⟩
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

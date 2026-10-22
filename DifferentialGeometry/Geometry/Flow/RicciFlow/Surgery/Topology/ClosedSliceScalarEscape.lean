@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -141,4 +141,4 @@ private theorem exists_closed_slice_scalar_escape_segments
     hellpos, hlevel, heqd, (fun n => ⟨hzero n, hend n⟩), hsmooth, hbelow,
     hbound, hsegment⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

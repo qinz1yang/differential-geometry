@@ -113,7 +113,6 @@ private theorem prod_frame_contMDiffOn_of_joint
   intro p hp
   exact prod_inner_mfderiv (g p.1) (h p.1) p.2 (frame i p.2) (frame j p.2)
 
-
 theorem metricCLMSection_jointContMDiffOn_prod
     (g : ℝ → SmoothRiemannianMetric I M) (h : ℝ → SmoothRiemannianMetric J N)
     (A : Set ℝ)

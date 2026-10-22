@@ -7,19 +7,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open MeasureTheory Set Filter
@@ -30,10 +17,8 @@ namespace DifferentialGeometry.Geometry
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-
 def euclideanAreaDensity (u : ℂ → E) (z : ℂ) : ℝ :=
   twoJacobian (fderiv ℝ u z 1) (fderiv ℝ u z Complex.I)
-
 
 def euclideanArea (u : ℂ → E) (s : Set ℂ) : ℝ := ∫ z in s, euclideanAreaDensity u z
 
@@ -53,7 +38,6 @@ theorem euclideanAreaDensity_eq_zero_of_not_differentiableAt {u : ℂ → E} {z 
 @[simp] theorem euclideanArea_const (q : E) (s : Set ℂ) :
     euclideanArea (fun _ => q) s = 0 := by simp [euclideanArea]
 
-
 theorem euclideanAreaDensity_smul (u : ℂ → E) (c : ℝ) (z : ℂ) :
     euclideanAreaDensity (c • u) z = c ^ 2 * euclideanAreaDensity u z := by
   simp only [euclideanAreaDensity, fderiv_const_smul_field, Pi.smul_apply,
@@ -64,7 +48,6 @@ theorem euclideanArea_smul (u : ℂ → E) (c : ℝ) (s : Set ℂ) :
     euclideanArea (c • u) s = c ^ 2 * euclideanArea u s := by
   simp only [euclideanArea, euclideanAreaDensity_smul, integral_const_mul]
 
-
 theorem euclideanAreaDensity_comp_le {u : ℂ → E} {f : E → F} {z : ℂ} {L : ℝ≥0}
     (hu : DifferentiableAt ℝ u z) (hcomp : DifferentiableAt ℝ (f ∘ u) z)
     (hf : LipschitzWith L f) :
@@ -72,7 +55,6 @@ theorem euclideanAreaDensity_comp_le {u : ℂ → E} {f : E → F} {z : ℂ} {L 
   twoJacobian_linearMap_le (fderiv ℝ u z).toLinearMap
     (fderiv ℝ (f ∘ u) z).toLinearMap L.coe_nonneg
     (DifferentialGeometry.Analysis.norm_differential_comp_le hu.hasFDerivAt hcomp.hasFDerivAt hf) 1 Complex.I
-
 
 theorem euclideanAreaDensity_le {u : ℂ → E} {C : ℝ≥0} (hu : LipschitzWith C u) (z : ℂ) :
     euclideanAreaDensity u z ≤ (C : ℝ) ^ 2 := by
@@ -100,7 +82,6 @@ theorem measurable_euclideanAreaDensity (u : ℂ → E) : Measurable (euclideanA
     ((measurable_fderiv_apply_const ℝ u (1 : ℂ)).prodMk
       (measurable_fderiv_apply_const ℝ u Complex.I))
 
-
 theorem integrableOn_euclideanAreaDensity {u : ℂ → E} {C : ℝ≥0} (hu : LipschitzWith C u)
     (s : Set ℂ) [IsFiniteMeasure (volume.restrict s)] : IntegrableOn (euclideanAreaDensity u) s := by
   apply Integrable.of_bound (measurable_euclideanAreaDensity u).aestronglyMeasurable ((C : ℝ) ^ 2)
@@ -108,14 +89,11 @@ theorem integrableOn_euclideanAreaDensity {u : ℂ → E} {C : ℝ≥0} (hu : Li
     rw [Real.norm_eq_abs, abs_of_nonneg (euclideanAreaDensity_nonneg u z)]
     exact euclideanAreaDensity_le hu z
 
-
 theorem ae_euclideanAreaDensity_comp_le {u : ℂ → E} {f : E → F} {C L : ℝ≥0}
     (hu : LipschitzWith C u) (hf : LipschitzWith L f) :
     ∀ᵐ z ∂volume, euclideanAreaDensity (f ∘ u) z ≤ (L : ℝ) ^ 2 * euclideanAreaDensity u z := by
   filter_upwards [hu.ae_differentiableAt, (hf.comp hu).ae_differentiableAt] with z hz hz'
   exact euclideanAreaDensity_comp_le hz hz' hf
-
-
 
 theorem euclideanArea_comp_le {u : ℂ → E} {f : E → F} {C L : ℝ≥0}
     (hu : LipschitzWith C u) (hf : LipschitzWith L f) (s : Set ℂ)
@@ -125,7 +103,6 @@ theorem euclideanArea_comp_le {u : ℂ → E} {f : E → F} {C L : ℝ≥0}
   exact integral_mono_ae (integrableOn_euclideanAreaDensity (hf.comp hu) s)
     ((integrableOn_euclideanAreaDensity hu s).const_mul _)
     (ae_restrict_of_ae (ae_euclideanAreaDensity_comp_le hu hf))
-
 
 theorem euclideanArea_union {u : ℂ → E} {C : ℝ≥0} (hu : LipschitzWith C u)
     {s t : Set ℂ} [IsFiniteMeasure (volume.restrict s)] [IsFiniteMeasure (volume.restrict t)]

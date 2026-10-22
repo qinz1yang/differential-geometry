@@ -2,38 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignmentEdge
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonRV
 
-/-!
-# EGP04's zero block: (EC) for a zero support meeting `D_i`
-
-Blueprint `master207B.tex`, EGP04 (B:4958–4959, proof B:5029–5039): "For a meeting zero block use
-`U₀ = s₀η₀` and `λ₀(a) = a₀a + U₀(p_i)`; (EC) holds for it too." "For the zero block use the
-reference axis lift of length `400Δ` with sign `a₀`. LC73 at EVERY `x ∈ D_i` has the same raw
-distance function up to translation and units. Its own radius is `ρ(x)/(R_iζ₀) > 990L` in reference
-units, while its separation threshold is `ρ(x)/R_i < 1.01`. The lift fits these original tests and
-(ER0), proving the derivative estimate. LC67 bounds the centered value error by
-`ε₀ d(p_i, x) < 20Δε₀`. Together with (ER0) and the reference value error this is less than `θ`."
-
-* `EdgeFamily.test_phys_KC3`: the original edge test of chart `j` in physical form along a
-  minimizing velocity of `exists_rescaled_minimizing_SGP2` (the convention of LC73's physical test
-  `LocalChartPacketsZ.zero_adapted_phys_SGP3`, C14-SGP3).
-* `egp04_zero_saturation_KC3` (step A): the lift `y` of `(u_i(x) + 400Δa₀, v_i(x))`, ONE minimizing
-  segment from `x` to `y`, the edge test of chart `i` and LC73's test at `x` along it, and (ER0) at
-  `x, y`: both `s₀dη₀` and `a₀dη_i` saturate on one unit vector of `ρ(i)⁻²g`.
-* `egp04_zero_derivative_KC3` (step B): FC15's Riesz step, `|s₀dη₀(w) − a₀dη_i(w)| < θ`.
-* `egp04_zero_value_KC3`: `|U₀ − λ₀(η_i)| < εr·ρ(i)⁻¹d(x, i) + E + μΔ` (LC67's GLOBAL
-  difference-Lipschitz clause of the radial function, (ER0), the edge value error).
-* `egp04_zero_row`: the zero block of (EC) on ALL of `D_i` on every actual `LocalChartPacketsZ`.
-  The radial difference-Lipschitz constant enters as the ROW parameter bound `εr < θ/(100L)` on the
-  family (the final producer `LocalChartPacketsC14` supplies `εr < cap` for any requested cap).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -52,27 +27,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ_KC3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ_KC3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ_KC3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The original edge test in physical form.** For `x ∈ B(j, 100Δρ(j))`, `y ∈ B(j, 1000Δρ(j))`
-with `d(x, y) > 100Δρ(j)` and a minimizing initial velocity `v` from `x` to `y` (as produced by
-`exists_rescaled_minimizing_SGP2`): `|dη_j(v) − (u_j(y) − u_j(x))| < σ ρ(j)⁻¹ d(x, y)`. -/
 theorem EdgeFamily.test_phys_KC3 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ F.centres) {x y : X} (hx : x ∈ ball j (100 * Δ * ρ j))
     (hy : y ∈ ball j (1000 * Δ * ρ j)) (hxy : 100 * Δ * ρ j < dist x y)
@@ -158,9 +127,6 @@ theorem EdgeFamily.test_phys_KC3 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ
   have hg : intrinsicGeodesic gR hnR x ((ρ j / d) • v) (dist x y) = y := hgeo _ _ hct
   exact C.test x hxC y hyC hxy' _ hw hg
 
-/-- EGP04's zero lift arithmetic: with `D = 400Δ − 4b`, `δ = 7b/4`, the lift data
-`400Δ − 3b < r < 400Δ + 3b` and `a₀(u_i(y) − u_i(x)) > 400Δ − 2b` give `D < r < D + 4δ` and
-`D + δ < a₀(u_i(y) − u_i(x))`. -/
 theorem egp04_zero_lift_arith_KC3 {Δ b r A : ℝ} (hb : 0 < b) (h5b : 5 * b ≤ Δ)
     (hr1 : 400 * Δ - 3 * b < r) (hr2 : r < 400 * Δ + 3 * b) (hA : 400 * Δ - 2 * b < A) :
     0 < 400 * Δ - 4 * b ∧ 400 * Δ - 4 * b < r ∧ r < 400 * Δ - 4 * b + 4 * (7 * b / 4) ∧
@@ -173,10 +139,6 @@ private theorem zero_saturation_scale_mul_KC3 (R t d A : ℝ) (ht : t ≠ 0) :
   calc R * t⁻¹ * (t * d⁻¹ * A) = R * (t⁻¹ * t) * d⁻¹ * A := by ring
     _ = R * d⁻¹ * A := by rw [inv_mul_cancel₀ ht, mul_one]
 
-/-- **Step A of EGP04's zero block** (one point `x ∈ D_i` in LC73's closed shell of the zero ball
-at `k`, with (ER0) of sign `a₀`): there is ONE unit vector of `ρ(i)⁻² g` at `x` on which
-`s₀ dη₀ ≥ 1 − (ζ + F)` and `a₀ dη_i ≥ 1 − (σc + F)`, `F = (21b/4 + 2E)/(400Δ − 4b)`
-(`s₀ = R₀/ρ(i)`). -/
 theorem egp04_zero_saturation_KC3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
@@ -226,7 +188,6 @@ theorem egp04_zero_saturation_KC3
   change abs ((ρ i)⁻¹ * dist x y - |400 * Δ * a₀|) < 3 * b at hyd
   rw [hψx, hψx] at hyu
   rw [h400] at hyR hyd
-  -- the lift data in reference units
   obtain ⟨d, hd⟩ : ∃ d, d = dist x y := ⟨_, rfl⟩
   obtain ⟨r, hr⟩ : ∃ r, r = (ρ i)⁻¹ * d := ⟨_, rfl⟩
   have hr1 : 400 * Δ - 3 * b < r := by rw [hr, hd]; linarith only [(abs_lt.mp hyd).1]
@@ -239,7 +200,6 @@ theorem egp04_zero_saturation_KC3
     · linarith only [h.1]
     · linarith only [h.2]
   obtain ⟨hD, hD1, hD2, hV⟩ := egp04_zero_lift_arith_KC3 hb0 hb1 hr1 hr2 hA
-  -- the domains of the two original tests and of (ER0)
   have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by
     linarith only [hyR, hxiR, hb1]
   have hyi : dist y i < 441 * Δ * ρ i := by
@@ -264,7 +224,6 @@ theorem egp04_zero_saturation_KC3
   have hsep : 100 * Δ * ρ i < dist x y := by
     rw [← hd]
     linarith only [hd399, hΔρi]
-  -- one minimizing segment and the two original tests along it
   obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_SGP2 g hmetric x y
   have Ti := P.edge.test_phys_KC3 hi hx100 hy1000 hsep hvv (hgeo (ρ i) hri)
   rw [← hd, ← hr] at Ti
@@ -287,7 +246,6 @@ theorem egp04_zero_saturation_KC3
   have Tz := hZtest y hρd hdζ v hvv hgeo
   rw [← hd] at Tz
   clear hZtest hgeo
-  -- (ER0) at `x` and `y`
   have hinc : |(ρ i)⁻¹ * (dist k y - dist k x) -
       a₀ * (egpRaw P.edge i y - egpRaw P.edge i x)| < 2 * E := by
     have he : (ρ i)⁻¹ * (dist k y - dist k x) - a₀ * (egpRaw P.edge i y - egpRaw P.edge i x) =
@@ -298,7 +256,6 @@ theorem egp04_zero_saturation_KC3
           |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw P.edge i x| := abs_sub _ _
       _ < E + E := add_lt_add (hal y hy600) (hal x hx600)
       _ = 2 * E := by ring
-  -- the saturation on the unit vector `(ρ(i)/d) v`
   have hl0 := sgp03_lower_zero_SGP3 hri hD hD1 hD2 hdeq Tz hinc hV
   have hli := sgp03_lower_i_SGP2 ha₀ hD hD1 hD2 hE0 Ti hV
   have hd0 : 0 < d := by linarith only [hd399, hΔρi]
@@ -319,8 +276,6 @@ theorem egp04_zero_saturation_KC3
     rw [hcr]
     exact hli
 
-/-- EGP04's zero fraction budget: `(21b/4 + 2E)/(400Δ − 4b) ≤ 9θ²/10⁸` for `b, E ≤ θ²/10⁸`,
-`Δ ≥ 1`, `5b ≤ Δ`. -/
 theorem zero_frac_budget_KC3 {b E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hb5 : 5 * b ≤ Δ)
     (hb0 : 0 ≤ b) (hbθ : b ≤ θ ^ 2 / 10 ^ 8) (hE : E ≤ θ ^ 2 / 10 ^ 8) :
     (3 * (7 * b / 4) + 2 * E) / (400 * Δ - 4 * b) ≤ 9 * (θ ^ 2 / 10 ^ 8) := by
@@ -331,9 +286,6 @@ theorem zero_frac_budget_KC3 {b E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hb5 : 5 * b ≤
       0 ≤ 9 * (θ ^ 2 / 10 ^ 8))
   linarith
 
-/-- **EGP04's zero block, derivative clause, at one point** (step B): with the edge and radial
-adapted qualities and `b, E` at most `θ²/10⁸`, `ζ, b ≤ 1/(1000L)`, at `x ∈ D_i` in LC73's closed
-shell: `|s₀ dη₀(w) − a₀ dη_i(w)| < θ` for every unit vector `w` of `ρ(i)⁻² g`. -/
 theorem egp04_zero_derivative_KC3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
@@ -378,7 +330,6 @@ theorem egp04_zero_derivative_KC3
   have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
     rw [hεs]
     exact slim_eps_budget_KC3 hθ hσc hζθ hFθ
-  -- the covector bounds
   have hxi : dist x i < 20 * Δ * ρ i := hx
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hx100 : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
@@ -428,9 +379,6 @@ theorem egp04_zero_derivative_KC3
   rw [smul_apply, smul_apply, smul_eq_mul, smul_eq_mul] at hsat
   exact hsat.trans_lt (egp04_riesz_budget_KC2 hεs0 hθ hθ1 hεθ)
 
-/-- **EGP04's zero block, value clause, at one point** (LC67's GLOBAL difference-Lipschitz clause
-of the radial function, (ER0) and the edge value error): at `x ∈ D_i`,
-`|U₀(x) − λ₀(η_i(x))| < εr ρ(i)⁻¹ d(x, i) + E + μΔ` (`U₀ = s₀η₀`, `λ₀(a) = a₀a + U₀(p_i)`). -/
 theorem egp04_zero_value_KC3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
@@ -494,15 +442,6 @@ theorem egp04_zero_value_KC3
 
 section Row
 
-/-- **EGP04's zero block on the actual family.** For `0 < θ < 1` there are a curvature radius
-`Lc` and a raw quality `η₀` (EGP03 (ER0) at `E = θ²/10⁸`, and `η₀ ≤ θ²/10⁸, 1/(1000L)`) such that
-for every actual `P : LocalChartPacketsZ` with (ER0)'s hypotheses, `20Λz ≤ T`, the edge tangential
-quality `σc ≤ θ²/10⁸`, the edge value error `μΔ < θ/100`, the radial adapted quality
-`0 < ζ ≤ θ²/10⁸, 1/(1000L)` and the radial difference-Lipschitz constant `εr < θ/(100L)`
-(`L = 10⁶Δ`), at every edge centre `i` and every zero support (centre `k`, radius `R₀`, radial
-function `η₀`) meeting `D_i = B(i, 20Δρ(i))` there is ONE sign `a₀` with, on ALL of `D_i`,
-`|s₀η₀ − (a₀η_i + s₀η₀(p_i))| < θ` and `|s₀dη₀(w) − a₀dη_i(w)| < θ` for every unit vector `w`
-of `ρ(i)⁻² g` (`s₀ = R₀/ρ(i)`). -/
 theorem egp04_zero_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -557,7 +496,7 @@ theorem egp04_zero_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   refine ⟨a₀, ha₀, fun x hx => ⟨?_, ?_⟩⟩
-  · -- the value clause
+  ·
     have hv := egp04_zero_value_KC3 P hi hk ha₀ hal hΔ0 hx
     have hxi : dist x i < 20 * Δ * ρ i := hx
     have ht0 : 0 ≤ (ρ i)⁻¹ * dist x i := by positivity
@@ -568,7 +507,7 @@ theorem egp04_zero_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
       have : θ ^ 2 < θ := by nlinarith
       linarith
     exact hv.trans (sgp03_zero_budget_SGP3 hθ (by positivity) ht0 ht hεr hEθ hμΔ)
-  · -- the derivative clause
+  ·
     obtain ⟨h31, h32, h33, h34, h35⟩ := hball x hx
     have hΛz : Λz ≤ (P.zero.zero k hk).radius / ρ x := by linarith
     have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k hk).radial x :=

@@ -48,24 +48,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualStagePlaneZeroBlock (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualStagePlaneZeroBlock.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -78,7 +67,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNz_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -89,7 +77,6 @@ local instance instMetricNC14_PLNz_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNz_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -100,7 +87,6 @@ local instance instChartedNC14_PLNz_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNz_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -122,10 +108,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The scale chain of (ZB\*)**: for a selection `sel` over `S̃_st`, a preimage `p` of
-`x ∈ S_st`, a preimage `q` of `y ∈ S_st` and the window
-`B̄(y, 80ε⁻¹Σρ(sel y)) ∩ B(x, 8ε⁻¹Σρ(sel x)) ≠ ∅` (`Σ ≤ ε/10000`): `ρ(q) ≥ (27/125)ρ(p)`
-((MCb) with `L' = 88ε⁻¹` and CFS26's two-preimage ratio twice). -/
 theorem zero_chain_PLN_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -201,30 +183,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNR_PLNz_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedNR_PLNz_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCR_PLNz_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **No zero support meets a large reference**: if `ρ(a) > (80/3)R_k/T`, no point `z` of the closed
-support of the zero cutoff of `k` lies in `B(a, Cρ(a))` with `ΛC ≤ 1/4` (LPA05: `ρ(z) ≤ 20R_k/T`;
-slow variation: `ρ(z) ≥ (3/4)ρ(a)`). -/
 theorem zero_meet_absurd_PLN_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -251,9 +227,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 open Classical in
-/-- **(ZB\*) at the first stage**: for a zero tag `k`, a preimage `p` of `x ∈ S` with
-`ρ(p) > 200R_k/T` and `y ∈ S` in the contributor window of the radius `Σρ ∘ A.rsel x₀`
-(`Σ ≤ ε_c/10000`): the whole `k`-block of `y` vanishes and `A.plane y ≤ ker J_k`. -/
 theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
     {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN_BAUGP P Γ sg eg) (hΔ : 1 ≤ Δ)
@@ -339,8 +312,6 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
     · rfl
 
 open Classical in
-/-- **Whole small block, first stage** (CGP04): a marker block with `ρ(c) ≤ ρ(a)/2` is deleted by
-`K_a`, so the WHOLE block of `K_a ∘ Φ_a` vanishes. -/
 theorem FirstStagePlanes_PLN_BAUGP.small_block_zero_BAUGP
     {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN_BAUGP P Γ sg eg)
@@ -352,6 +323,5 @@ theorem FirstStagePlanes_PLN_BAUGP.small_block_zero_BAUGP
     ite_eq_right (firstKeep_marker_GAF5_BAUGP P.toLocalPacketsOnB P.zero c hc)]
 
 end C14
-
 
 end DifferentialGeometry.Geometry.Collapse

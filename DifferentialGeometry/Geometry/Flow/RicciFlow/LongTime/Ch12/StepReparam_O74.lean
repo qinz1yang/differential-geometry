@@ -4,29 +4,16 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 set_option autoImplicit false
 
-/-! # CH12-O74 G2a: bounded-window thickness for P2 (`[FROZEN] CH12-O74`)
-
-S143 FINDING F1: the window binder `hthickW` (`thickW_shape_O40`, `∀ y ∈ B(4R'')`) is unsatisfiable for
-cusped `H`.  The repaired binder `hthickW'` (`thickWB_shape_O74` body) only asks for thickness on the
-bounded window `B(a + 1)` and gives `InjOn q` as an extra premise.  P2's thickness conjunct (`∀ μ : ℝ`,
-`∀ y ∈ B(a)`) is then produced at the reparametrised isotopy `E' (μ, p) := E (smoothTransition μ, p)`:
-`smoothTransition μ ∈ [0,1]`, where hCX3ext's displacement bound keeps `E (·, y)` within distance `1`.
-
-* `speed_reparam_O74`: smoothness and the speed bound survive the reparametrisation (with a universal
-  shrink factor `c` of the speed).
-* `step_thick_O74`: P2's thickness conjunct at `E'`, from `hthickW'` and displacement `≤ 1` on `[0,1]`.
-* `thickWB_of_thickW_O74`: the old window binder implies the new one. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -34,8 +21,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- Reparametrisation by `Real.smoothTransition` (values in `[0,1]`, `0 ↦ 0`, `1 ↦ 1`): smoothness and
-the speed bound (shrunk by the universal factor `c`) survive. -/
 theorem speed_reparam_O74 (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ (E : ℝ × H.Carrier → H.Carrier) (ε : ℝ), 0 ≤ ε →
       ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E →
@@ -98,10 +83,8 @@ theorem speed_reparam_O74 (H : FiniteVolumeHyperbolicModel.{u}) :
 
 end CX3
 
-/-- P2's thickness conjunct at the reparametrised isotopy `E (smoothTransition μ, ·)`, from `hthickW'`
-(`thickWB_shape_O74` body, inline) and displacement `≤ 1` of `E` on `[0,1]`. -/
 theorem step_thick_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW' :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
@@ -154,9 +137,8 @@ theorem step_thick_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hth s (le_trans hTt hs.1) (f s hs) R' hR₀ hsm hinj
     (fun k'' hk'' p hp => lt_of_lt_of_le (herr k'' (le_trans hk'' hk') p hp) hε') _ hmem
 
-/-- The old window binder (`thickW_shape_O40` body) implies `hthickW'` (`thickWB_shape_O74` body). -/
 theorem thickWB_of_thickW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
@@ -188,4 +170,4 @@ theorem thickWB_of_thickW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hth s hs q R'' ((le_max_left _ _).trans hR'') hsm herr y
     (riemannianBallOf_mono _ _ (by linarith) hy)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

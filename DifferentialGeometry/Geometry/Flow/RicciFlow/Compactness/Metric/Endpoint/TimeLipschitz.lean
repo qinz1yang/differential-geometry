@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
@@ -157,4 +157,4 @@ theorem exists_metric_time_lipschitz_constant_on_compact_of_solution
   exact (hlip x q hq s hs t ht y hyU).trans (mul_le_mul_of_nonneg_right
     (Finset.single_le_sum (fun z _ => hL z) hxF) (abs_nonneg _))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

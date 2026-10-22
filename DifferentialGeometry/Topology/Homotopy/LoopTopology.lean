@@ -1,8 +1,6 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import Mathlib.Topology.Homotopy.HomotopyGroup
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,9 +9,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {N X : Type*} [TopologicalSpace X] {x : X}
-
-
-
 
 theorem genLoop_homotopic_iff_joined (p q : GenLoop N X x) :
     GenLoop.Homotopic p q ↔ Joined p q := by
@@ -44,8 +39,6 @@ theorem genLoop_homotopic_iff_joined (p q : GenLoop N X x) :
       change (P t) y = p y
       rw [GenLoop.boundary (P t) y hy, GenLoop.boundary p y hy]
 
-
-
 theorem genLoopHomeomorph_homotopic_iff {K Y : Type*} [TopologicalSpace Y] {y : Y}
     (e : GenLoop N X x ≃ₜ GenLoop K Y y) (p q : GenLoop N X x) :
     GenLoop.Homotopic (e p) (e q) ↔ GenLoop.Homotopic p q := by
@@ -54,8 +47,6 @@ theorem genLoopHomeomorph_homotopic_iff {K Y : Type*} [TopologicalSpace Y] {y : 
   · intro h
     simpa only [e.symm_apply_apply] using h.map e.symm.continuous
   · exact fun h => h.map e.continuous
-
-
 
 def homotopyGroupIteratedLoopEquiv {K : Type*} (x : X) :
     HomotopyGroup K (GenLoop N X x) GenLoop.const ≃ HomotopyGroup (K ⊕ N) X x :=

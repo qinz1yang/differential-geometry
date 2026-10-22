@@ -2,15 +2,13 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Basic
 import DifferentialGeometry.Topology.Compactness.CountableSubsequence
 import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
-
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter
 open scoped Topology UniformConvergence NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem exists_chart_limit_of_eventual_bilipschitz
     {A X : Type*} [MetricSpace A] [CompactSpace A] [MetricSpace X] [ProperSpace X]
@@ -40,7 +38,6 @@ private theorem exists_chart_limit_of_eventual_bilipschitz
   refine ⟨fun n => σ n + N, g, fun i j hij => Nat.add_lt_add_right (hσ hij) N,
     hg, hg', hga, hmem, hconv, fun ρ hρ => ?_⟩
   exact hcover ρ ((tendsto_add_atTop_nat N).eventually hρ)
-
 
 theorem exists_bilipschitz_chart_limits_of_approximations
     {ι : Type*} [Countable ι]
@@ -109,4 +106,4 @@ theorem exists_bilipschitz_chart_limits_of_approximations
   exact ⟨hPg.1, hPg.2.1, hPg.2.2.1, hφ.tendsto_atTop.eventually (hdom a),
     hconv, hPg.2.2.2⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,16 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusSlim
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusSlim
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 def cuspToSlim : cuspSet ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ slimSet :=
   cuspProduct.symm.trans slimProduct
@@ -25,11 +24,11 @@ theorem cuspToSlim_boundary :
     refine ⟨cuspToSlim.symm p, ?_, cuspToSlim.apply_symm_apply p⟩
     exact ((cuspToSlim.symm.isLocalDiffeomorph p).isBoundaryPoint_iff (by simp)).mp hp
 
-def slimEnd (b : Bool) (t : Torus) : slimSet := slimProduct (t, Assembly.iccEnd b)
+def slimEnd (b : Bool) (t : Torus) : slimSet := slimProduct (t, GraphManifold.iccEnd b)
 
 theorem cuspToSlim_end (b : Bool) (t : Torus) :
     cuspToSlim (cuspEnd b t) = slimEnd b t := by
-  change slimProduct (cuspProduct.symm (cuspProduct (t, Assembly.iccEnd b))) = _
+  change slimProduct (cuspProduct.symm (cuspProduct (t, GraphManifold.iccEnd b))) = _
   rw [cuspProduct.symm_apply_apply]
   rfl
 
@@ -66,9 +65,9 @@ def slimModelFace (b : Bool) : ModelBoundaryFace slimPiece :=
 
 theorem slimEnd_height (b : Bool) (t : Torus) :
     cliffordHeight (slimEnd b t).val = if b then -(1 / 2 : ℝ) else -(1 / 4 : ℝ) := by
-  change cliffordHeight (cliffordSeam.{0} (slimParameter (t, Assembly.iccEnd b))) = _
+  change cliffordHeight (cliffordSeam.{0} (slimParameter (t, GraphManifold.iccEnd b))) = _
   rw [slimParameter_height]
-  cases b <;> norm_num [Assembly.iccEnd]
+  cases b <;> norm_num [GraphManifold.iccEnd]
 
 theorem slimEnd_range (b : Bool) :
     range (slimEnd b) =
@@ -78,13 +77,13 @@ theorem slimEnd_range (b : Bool) :
   · rintro ⟨t, rfl⟩
     exact slimEnd_height b t
   · intro hp
-    have htime : (slimProductInverse p).2 = Assembly.iccEnd b := by
+    have htime : (slimProductInverse p).2 = GraphManifold.iccEnd b := by
       apply Subtype.ext
-      change -1 - 4 * cliffordHeight p.val = (Assembly.iccEnd b).val
+      change -1 - 4 * cliffordHeight p.val = (GraphManifold.iccEnd b).val
       rw [hp]
-      cases b <;> norm_num [Assembly.iccEnd]
+      cases b <;> norm_num [GraphManifold.iccEnd]
     refine ⟨(slimProductInverse p).1, ?_⟩
-    change slimProductMap ((slimProductInverse p).1, Assembly.iccEnd b) = p
+    change slimProductMap ((slimProductInverse p).1, GraphManifold.iccEnd b) = p
     rw [← htime]
     exact slimProduct_right p
 
@@ -116,4 +115,4 @@ theorem slimModelFace_cases (F : ModelBoundaryFace slimPiece) :
   · exact Or.inl hsame
   · exact Or.inr hsame
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

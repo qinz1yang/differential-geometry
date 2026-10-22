@@ -40,7 +40,6 @@ theorem metric_limit_eq_pullbackForm
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
-
 end
 
 section

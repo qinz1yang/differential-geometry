@@ -2,10 +2,10 @@ import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Chart
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators

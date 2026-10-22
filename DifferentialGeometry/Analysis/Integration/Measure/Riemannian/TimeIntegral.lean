@@ -35,7 +35,6 @@ theorem aestronglyMeasurable_integral_riemannianVolumeMeasure
       (fun x => f (t, x))
   exact hf.integral_prod_right'.congr (Filter.Eventually.of_forall fun t => (heq t).symm)
 
-
 theorem aestronglyMeasurable_integral_riemannianVolumeMeasure_of_continuous_chartGram
     [TopologicalSpace T] [OpensMeasurableSpace T]
     (q : SmoothRiemannianMetric I M) (g : T → SmoothRiemannianMetric I M)

@@ -1,28 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 
-/-!
-# Complete `C^r` flows of compactly supported time-dependent vector fields
-
-Let `V : ℝ → (x : M) → TangentSpace I x` be jointly `C^r` (`1 ≤ r`, finite or not) as a map
-`ℝ × M → TM`, on a separated boundaryless manifold modelled on a finite-dimensional space, with
-spatial support in one compact set `K` for all times. Then its two-parameter flow
-`finiteOrderFlow V s t`, defined through TauCeti's maximal flow of the suspension `(1, V)` on
-`ℝ × M`, exists for all `s, t`, is jointly `C^r` in `(s, t, x)`, satisfies the cocycle law, solves
-`∂ₜ Φ s t x = V t (Φ s t x)`, is the identity off `K`, and is the unique solution of the
-time-dependent equation through each point.
-
-This is the flow statement of blueprint LFR03 (A:25005–25010: "its nonautonomous flow exists from
-every time to every other time and is jointly `C^{r−1}`; solve backwards for its inverse; outside
-the support the flow is the identity"), at the order of the field.
-
-## Main results
-* `finiteOrderFlow`: the flow, defined without hypotheses.
-* `maximalIntegralCurveInterval_autonomizedFlowVF_eq_univ`: completeness of the suspension.
-* `contMDiff_finiteOrderFlow`: joint `C^n` regularity, `1 ≤ n ≤ ∞`.
-* `exists_compactSupport_flow_Ck`: the packaged statement of design D-FOUND §D2 "F".
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,11 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The two-parameter flow of a time-dependent field.** `finiteOrderFlow V s t x` is the
-position at time `t` of the solution of `γ' = V t γ` with `γ s = x`, read off from the maximal
-integral curve of the suspension `(1, V)` through `(s, x)` at time `t - s`. It is defined for every
-field (junk-valued where the maximal curve is not defined); its properties need the hypotheses of
-the lemmas below. -/
 def finiteOrderFlow (V : ℝ → (x : M) → TangentSpace I x) (s t : ℝ) (x : M) : M :=
   (maximalIntegralCurve (autonomizedFlowVF V) ((s, x) : ℝ × M) (t - s)).2
 
@@ -49,7 +22,6 @@ theorem finiteOrderFlow_def (V : ℝ → (x : M) → TangentSpace I x) (s t : �
       (maximalIntegralCurve (autonomizedFlowVF V) ((s, x) : ℝ × M) (t - s)).2 :=
   rfl
 
-/-- A constant curve at a zero of every `V t` solves the time-dependent equation. -/
 theorem hasMFDerivAt_const_of_forall_eq_zero (V : ℝ → (x : M) → TangentSpace I x) {x : M}
     (hx : ∀ t, V t x = 0) (t : ℝ) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I (fun _ : ℝ => x) t ((1 : ℝ →L[ℝ] ℝ).smulRight (V t x)) := by
@@ -61,8 +33,6 @@ section Flow
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- **Off the support the flow is the identity**, and the maximal curve of the suspension through
-`(s, x)` is `τ ↦ (s + τ, x)`, defined for all time. -/
 theorem maximalIntegralCurve_autonomizedFlowVF_of_forall_eq_zero
     (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
@@ -76,10 +46,6 @@ theorem maximalIntegralCurve_autonomizedFlowVF_of_forall_eq_zero
   maximalIntegralCurve_autonomizedFlowVF_eq_of_hasMFDerivAt V hW
     (γ := fun _ : ℝ => x) (hasMFDerivAt_const_of_forall_eq_zero V hx) s
 
-/-- **The spatial part of a maximal curve never leaves the support.** If `V t` vanishes off `K`
-for every `t` and the curve starts in `K`, it stays in `K` on its whole interval of existence:
-otherwise restarting it at a time where it is outside `K` gives the constant spatial curve there,
-which at time `0` contradicts the initial point. -/
 theorem maximalIntegralCurve_autonomizedFlowVF_snd_mem
     (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
@@ -102,9 +68,6 @@ theorem maximalIntegralCurve_autonomizedFlowVF_snd_mem
       (fun t => hsupp t _ hy) (p.1 + τ)).2 (-τ)] at hadd
   exact hy (congrArg Prod.snd hadd ▸ hp)
 
-/-- **Completeness.** The suspension of a field with compact spatial support (uniform in time)
-has maximal integral curves defined for all time. Escape lemma: near a finite endpoint the curve
-would lie in the compact set `[s + b - 1, s + b + 1] × K`. -/
 theorem maximalIntegralCurveInterval_autonomizedFlowVF_eq_univ [CompleteSpace E]
     (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
@@ -155,7 +118,6 @@ theorem maximalIntegralCurveInterval_autonomizedFlowVF_eq_univ [CompleteSpace E]
       ⟨by linarith [hτ1.1], hτ1.2.trans_le (min_le_right _ _)⟩)
   exact maximalIntegralCurveInterval_eq_univ_of_not_bddAbove_not_bddBelow h0 hup hlow
 
-/-- **The maximal curve of the suspension in terms of the flow.** -/
 theorem maximalIntegralCurve_autonomizedFlowVF_eq_finiteOrderFlow [CompleteSpace E]
     (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
@@ -170,7 +132,6 @@ theorem maximalIntegralCurve_autonomizedFlowVF_eq_finiteOrderFlow [CompleteSpace
   · exact maximalIntegralCurve_autonomizedFlowVF_fst V hW _ (huniv ▸ mem_univ τ)
   · rw [finiteOrderFlow_def, add_sub_cancel_left]
 
-/-- **Initial condition.** `Φ s s = id`. -/
 theorem finiteOrderFlow_self [CompleteSpace E] (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
       (fun p : ℝ × M =>
@@ -181,7 +142,6 @@ theorem finiteOrderFlow_self [CompleteSpace E] (V : ℝ → (x : M) → TangentS
   have huniv := maximalIntegralCurveInterval_autonomizedFlowVF_eq_univ V hW hK hsupp (s, x)
   rw [finiteOrderFlow_def, sub_self, maximalIntegralCurve_zero (huniv ▸ mem_univ 0)]
 
-/-- **The cocycle law** `Φ t u ∘ Φ s t = Φ s u`. -/
 theorem finiteOrderFlow_trans [CompleteSpace E] (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
       (fun p : ℝ × M =>
@@ -196,7 +156,6 @@ theorem finiteOrderFlow_trans [CompleteSpace E] (V : ℝ → (x : M) → Tangent
     add_sub_cancel] at hadd
   rw [finiteOrderFlow_def V s u, show u - s = t - s + (u - t) by ring, hadd, finiteOrderFlow_def]
 
-/-- **The flow solves the time-dependent equation** `∂ₜ Φ s t x = V t (Φ s t x)`. -/
 theorem hasMFDerivAt_finiteOrderFlow [CompleteSpace E] (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
       (fun p : ℝ × M =>
@@ -222,7 +181,6 @@ theorem hasMFDerivAt_finiteOrderFlow [CompleteSpace E] (V : ℝ → (x : M) → 
   rw [hfun, hpt] at h
   exact h
 
-/-- **The flow is the identity at common zeros of the field**, in particular off the support. -/
 theorem finiteOrderFlow_eq_self_of_forall_eq_zero (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
       (fun p : ℝ × M =>
@@ -232,8 +190,6 @@ theorem finiteOrderFlow_eq_self_of_forall_eq_zero (V : ℝ → (x : M) → Tange
   rw [finiteOrderFlow_def,
     (maximalIntegralCurve_autonomizedFlowVF_of_forall_eq_zero V hW hx s).2 (t - s)]
 
-/-- **Uniqueness.** Every global solution of the time-dependent equation is a flow line:
-`γ t = Φ s t (γ s)`. -/
 theorem eq_finiteOrderFlow_of_hasMFDerivAt (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
       (fun p : ℝ × M =>
@@ -244,9 +200,6 @@ theorem eq_finiteOrderFlow_of_hasMFDerivAt (V : ℝ → (x : M) → TangentSpace
     (maximalIntegralCurve_autonomizedFlowVF_eq_of_hasMFDerivAt V hW hγ s).2 (t - s),
     add_sub_cancel]
 
-/-- **Joint `C^n` regularity of the flow**, `1 ≤ n ≤ ∞`: `(s, t, x) ↦ Φ s t x` is `C^n` when the
-field is jointly `C^n` as a map `ℝ × M → TM`. The suspension's maximal flow is `C^n` on its
-natural domain (TauCeti), which is everything by completeness. -/
 theorem contMDiff_finiteOrderFlow [FiniteDimensional ℝ E] {n : ℕ∞} (hn : 1 ≤ n)
     [IsManifold I n M] (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -276,11 +229,6 @@ section Packaged
 
 variable [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [IsManifold I ∞ M]
 
-/-- **Design D-FOUND §D2 "F" (foundation of LFR03).** A time-dependent vector field on a smooth
-boundaryless manifold, jointly `C^r` (`1 ≤ r`) as a map `ℝ × M → TM` and vanishing off one compact
-set `K` at all times, has a global two-parameter flow `Φ` that is jointly `C^r`, satisfies
-`Φ s s = id`, the cocycle law, the equation `∂ₜ Φ s t x = V t (Φ s t x)`, is the identity off `K`,
-and through which every global solution of the equation runs. -/
 theorem exists_compactSupport_flow_Ck {r : ℕ} (hr : 1 ≤ r) (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent r
       (fun q : ℝ × M => (⟨q.2, V q.1 q.2⟩ : TangentBundle I M)))

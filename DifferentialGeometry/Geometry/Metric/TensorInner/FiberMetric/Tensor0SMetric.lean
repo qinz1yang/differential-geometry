@@ -15,15 +15,12 @@ namespace Tensor0SBundle
 
 noncomputable section
 
-
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 def scalarMetricData (x : M) :
   MetricFiberData (Tensor0SSpace 0 I x) :=

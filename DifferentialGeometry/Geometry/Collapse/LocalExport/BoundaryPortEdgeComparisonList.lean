@@ -3,34 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStr
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonList
 
-/-!
-# EGP02 on the boundary family: the `edgeB` comparison lists (lane B-PORT-EDGE, G1)
-
-GENERATED from `Geometry/Fibration/ActualEdgeComparisonList.lean` (sections `Lists`,
-`ZeroSupports`, `Row`), `…/ActualEdgeComparisonListApplications.lean` (section `General`) and
-`Collapse/LocalExport/LocalChartFamilyApplications.lean` (`EdgeFamily.cutoff_eq_one`) by
-`build-logs/scratch/B-PORT-EDGE/gen_egp02.py` (tables of `portedge.py`); do not edit by hand,
-re-run the script.
-
-The closed EGP02 row on the enriched boundary base family `L : LocalPacketsOnB X …` (complete
-σ-compact carrier, regional families) with the ACTIVE edge family `L.edgeB` and a regional zero
-family `Z : ZeroModelFamilyOn …`:
-
-* substitution table: `[CompactSpace X]` ↦ `[CompleteSpace X] [SigmaCompactSpace X]`;
-  `LocalChartFamily(E) …` ↦ `LocalPacketsOnB … U₁ U₂ Ue₁ Ue₂`; `ZeroModelFamily …` ↦
-  `ZeroModelFamilyOn … U₁ U₂`; `EdgeFamily …` ↦ `EdgeFamilyOn … U₁ U₂`; `L.edge` ↦ `L.edgeB`;
-  `cutoff / coord / contMDiffOn_coord` ↦ the `…_BAUGA` copies (BAUG-A); `SlimFamily.cutoff` ↦
-  `cutoff_BCNT`; `SlimCentre.coord` ↦ `coord_BCG2`; every ported declaration `x` ↦ `x_BAUGP`;
-* reused unchanged (generic): `zero_support_shell_of_lipschitz`, `egp02EdgeCount`,
-  `egp02SlimCount`, `egp02ListBound` (the numerical `N†` is the SAME constant);
-* boundary twins in place of closed lemmas: `zero_cutoff_tsupport_band_BCNT` (B-COUNT),
-  `LocalPacketsOnB.tsupport_edgeB_cutoff_subset_BAUGA` (FC18 (ii), BAUG-A),
-  `tsupport_edgeB_cutoff_subset_closedBall_BCNT`, `SlimFamilyOn.tsupport_cutoff_subset_BCNT`
-  (B-COUNT), `SlimCentreOn.contMDiffOn_coord_BAUGA` (BAUG-A) in place of `fc18_slim_row`, and
-  FC27's plateau `EdgeFamilyOn.cutoff_eq_one_of_le_BCF2K` in place of
-  `cutoff_eq_coordinateProfile_of_le`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +10,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -61,7 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-/-- The edge cutoff is one on the physical ball `B(j, 3Δρ(j))`. -/
 theorem EdgeFamilyOn.cutoff_eq_one_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ F.centres) {x : X} (hx : dist x j < 3 * Δ * ρ j) : F.cutoff_BAUGA j x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 3 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
@@ -94,20 +65,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- EGP02's edge list `J_e` at `i`: the edge centres whose ACTUAL closed support meets
-`D_i = B(i, 20Δρ(i))`. -/
 def egpEdgeList_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Set X :=
   {j | j ∈ L.edgeB.centres ∧ (tsupport (L.edgeB.cutoff_BAUGA j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
-/-- EGP02's slim list `J_s` at `i`. -/
 def egpSlimList_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Set X :=
   {j | j ∈ L.slim.centres ∧ (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
-/-- **EGP02, the count**: `|J_e| + |J_s| ≤ N†`. A listed centre has its support within
-`100Δρ(j)` (edge) or `.91·10⁶Δρ(j)` (slim) of `j`, so slow variation puts `i` in
-`B(j, 2·10⁶Δρ(j))`, and the family multiplicity fields at `i` apply. -/
 theorem egp02_list_count_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
     (hΔ : 0 < Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
@@ -115,7 +80,6 @@ theorem egp02_list_count_BAUGP
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ.le hΛ
-  -- a listed centre `j` with support radius `c Δ ρ(j)` has `i ∈ B(j, 2·10⁶Δρ(j))`
   have hnear : ∀ (j : X) (c : ℝ), 0 ≤ c → c ≤ 910000 →
       (closedBall j (c * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
       i ∈ ball j (2000000 * (Δ * ρ j)) := by
@@ -166,10 +130,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
-/-- **FC09 + FC13 on the actual zero family, from slow variation** (EGP02's zero assertions with
-comparison radius `ℓ`): at most one zero support of `Z` meets `B(p, ℓρ(p))`; for a meeting one the
-whole ball lies in the buffered shell `3R/20 < d(k,·) < 19R/20` and the ORIGINAL radial function
-is smooth on an open neighbourhood of the ball. -/
 theorem zero_supports_meeting_ball_shell_BAUGP
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {Λ : NNReal}
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
@@ -229,17 +189,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **EGP02** (`lem:fibration-edge-comparison-list`) on `LocalChartFamilyE` and the zero family of
-CGP01. For an edge centre `i` and `D_i = B(i, 20Δρ(i))`:
-1. `|J_e| + |J_s| ≤ N†` (`egp02ListBound`, numerical);
-2. `i ∈ J_e`;
-3. (EL), edge line: `.99 < ρ(j)/ρ(i) < 1.01`, `d(i,j) < 36Δρ(i)`, `D_i ⊆ B(j, 57Δρ(j))`, and the
-   original coordinate `η_j` is smooth on that open neighbourhood of `D_i`;
-4. (EL), slim line: the ratio bounds, `d(i,j) < .92Lρ(i)`, `D_i ⊆ B(j, .92Lρ(j))` with `η_j` smooth
-   there (`L = 10⁶Δ`);
-5. the original edge enlargement `{|η_i| ≤ 8Δ, F/ρ ≤ 8Δ}` (in the chart ball) lies in `D_i`;
-6. at most one zero support meets `D_i`; a meeting one has `D_i` in its buffered shell and its
-   radial function smooth on an open neighbourhood of `D_i`. -/
 theorem egp02_row_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
@@ -282,13 +231,13 @@ theorem egp02_row_BAUGP
   have hT0 : 0 < T := by linarith only [hT, hΔ]
   refine ⟨egp02_list_count_BAUGP L hΛ hΔ0 hLΛ i, ⟨hi, i, ?_, ?_⟩,
     fun j hj => ?_, fun j hj hmeet => ?_, fun x hx hcx hFx => ?_, ?_⟩
-  · -- `i ∈ J_e`: the cutoff is one at its centre
+  ·
     refine subset_tsupport _ ?_
     rw [mem_support, L.edgeB.cutoff_eq_one_BAUGP hi (by rw [dist_self]; have := hρ i; positivity)]
     exact one_ne_zero
   · have := hρ i
     exact mem_ball_self (by positivity)
-  · -- edge line
+  ·
     obtain ⟨hjc, y, hy1, hy2⟩ := hj
     have h14 := (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
@@ -297,7 +246,7 @@ theorem egp02_row_BAUGP
     obtain ⟨h1, h2, h3, h4⟩ := edge_comparison_list_edge_bounds hρL (hρ i) (hρ j) hΔ hLΛ' hm
     refine ⟨h1, h2, h3, h4, (L.edgeB.contMDiffOn_coord_BAUGA hjc).mono (ball_subset_ball ?_)⟩
     linarith only [mul_pos hΔ0 (hρ j)]
-  · -- slim line
+  ·
     obtain ⟨y, hy1, hy2⟩ := hmeet
     have hsl1 : tsupport (L.slim.cutoff_BCNT j) ⊆ closedBall j ((910000 * Δ) * ρ j) := by
       rw [show (910000 * Δ) * ρ j = 91 / 100 * (10 ^ 6 * Δ) * ρ j by ring]
@@ -314,7 +263,7 @@ theorem egp02_row_BAUGP
     refine ⟨h1, h2, h3.trans_le (by linarith only [hpi]), hsub,
       (L.slim.centre j hj).contMDiffOn_coord_BAUGA.mono (ball_subset_ball ?_)⟩
     linarith only [hpj]
-  · -- the original enlargement
+  ·
     have hcut := L.edgeB.cutoff_eq_one_of_le_BCF2K hΔ0 hi hx hcx hFx
     have hsupp : x ∈ tsupport (L.edgeB.cutoff_BAUGA i) := by
       refine subset_tsupport _ ?_
@@ -324,7 +273,7 @@ theorem egp02_row_BAUGP
     rw [mem_closedBall] at h14
     rw [mem_ball]
     linarith only [h14, mul_pos hΔ0 (hρ i)]
-  · -- the zero assertions (FC09/FC13 on the SAME zero family)
+  ·
     have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
       rw [hc]
       have hq : 20 * Δ / T ≤ 1 / 80000000 := by
@@ -344,7 +293,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- On `D_i` every actual edge cutoff outside EGP02's list `J_e` vanishes. -/
 theorem egp02_edge_cutoff_eq_zero_of_unlisted_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {i j x : X}
     (hj : j ∈ L.edgeB.centres) (hjl : j ∉ egpEdgeList_BAUGP L i) (hx : x ∈ ball i (20 * Δ * ρ i)) :

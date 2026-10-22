@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -20,10 +20,6 @@ variable [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace
     [hNonempty : Nonempty M] [SigmaCompactSpace M]
 variable {a b : ℝ}
 
-/-- The single analytic input that the boundary isotopy headline consumes: on an immersed
-family of embedded loops, smooth on the closed time window, the temporal velocity field extends
-to a global smooth time dependent vector field whose one sided time derivatives reproduce the
-family on the window. -/
 def LoopFamilyVelocityExtensionProducer (a b : ℝ) : Prop :=
   ∀ γ : ℝ → ContinuousFreeLoop M,
     (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
@@ -65,9 +61,6 @@ section ModelSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {a b : ℝ}
 
-/-- The remaining genuinely analytic gap of the model space producer: a family that is only
-smooth on the closed time window has to be replaced by a globally smooth family with the same
-values on the window and with injective graph lift derivative. -/
 def LoopFamilyGlobalSmoothExtension (a b : ℝ) (γ : ℝ → ContinuousFreeLoop E) : Prop :=
   ∃ γ' : ℝ → ContinuousFreeLoop E,
     (∀ t ∈ Icc a b, γ' t = γ t) ∧
@@ -139,4 +132,4 @@ theorem loopFamilyVelocityExtension_modelSpace_of_globalSmoothExtension
 
 end ModelSpace
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

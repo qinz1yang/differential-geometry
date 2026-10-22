@@ -5,37 +5,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeMarkerConvent
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFinalSubmersion
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSublevel
 
-/-!
-# EDP04: the whole fibre of the final edge map is a smooth disk (binding to the base) and properness
-
-Lane S-EDP-FDC, group G3 (EDP04 whole-disk binding, step D; draft 74 D74-11). On a chain
-`Ĉ : Gaf02ChainE L …` of a family `L : LocalChartPacketsC14`
-(`π₂E = (gafStageQ … 1).starProjection ∘ E`,
-`T = A/s`, `W₂ = Ĉ.toChain.finalBase_BAS 1`):
-
-* `Gaf02ChainE.edp04_fibre_disk_EFE`: over a point `w ∈ W₂ ∩ {marked k}` of an edge patch with
-  `‖u_k(w)‖ < 4ΔR_k` the WHOLE fibre `{x : π₂E x = w, T x ≤ 4Δ}` is the range of a smooth embedding
-  of `ClosedCell 2` (boundary circle onto the rim `{T = 4Δ}`). This is
-  `Gaf02Chain.edp04_whole_disk_EFE`
-  (E0 on the actual `Y_k`, level `a = κ_k(w)`) plus EDP04's last paragraph: `π₂E` on `Y_k` lands in
-  `W₂ ∩ {marked k}` (`final_submersion_edge_BAS`), where `κ_k = R_k⁻¹u_k` is injective
-  (`gaf05_edgeBase_chart_GAFD`), so `{g_k = a} ∩ Y_k = (π₂E)⁻¹(w) ∩ Y_k`; conversely every point of
-  the fibre below `4Δ` lies in `Y_k` by EDP02's (ELoc) (`stageTwo_ratio_localization_FDC`).
-* `Gaf02ChainE.edp04_fibre_disk_of_mem_EFE`: the same over `π₂E q₀` for any point `q₀` of the actual
-  `X₂` (`v_k(π₂E q₀) > .9R_k`, `‖u_k(π₂E q₀)‖ < 4Δ v_k(π₂E q₀)`, `T q₀ ≤ 4Δ`): the marker is exactly
-  `R_k` (`marker_eq_of_ratio_ge_EFC`), so no further hypothesis. Consumer on the final family:
-  `Gaf02ChainE.edp04_fibre_disk_C14Z_EFE`.
-* `Gaf02Chain.edgeSublevel_preimage_isCompact_EFE`: D74-11's `proper` from the actual sublevel
-  preimage: `(π₂E)⁻¹(K) ∩ {T ≤ 4Δ}` is compact for compact `K` (closed in the compact `X`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,8 +36,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-/-- **EDP04: the whole fibre of the final edge map over a point of an edge patch is a smooth
-disk.** -/
 theorem edp04_fibre_disk_EFE
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
@@ -99,7 +73,6 @@ theorem edp04_fibre_disk_EFE
     exact (abs_proj_zero_le_norm_EFC _).trans_lt (by linarith only [hu])
   obtain ⟨φ, hφ, hr, hb'⟩ := Ĉ.toChain.edp04_whole_disk_EFE (Ĉ.rough.cw_nonneg 0)
     (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 hk ha
-  -- one point `x` with `T x ≤ 4Δ`: being in `Y_k` with `g_k = a` is the same as `π₂E x = w`
   have hiff : ∀ x : X, EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily
       L.zero (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ →
       ((x ∈ ball k.1 (100 * Δ * ρ k.1) ∧ |L.edge.coord k.1 x| < 5 * Δ ∧
@@ -171,9 +144,6 @@ theorem edp04_fibre_disk_EFE
       obtain ⟨hp, hη, ht, hga⟩ := (hiff x hT.le).mpr hxw
       exact ⟨⟨hp, hη, ht⟩, hga, hT⟩
 
-/-- **EDP04 over a point of the actual `X₂`**: for `q₀` with `π₂E q₀ ∈ W₂`, a witnessing edge index
-(`v_k(π₂E q₀) > .9R_k`, `‖u_k(π₂E q₀)‖ < 4Δ v_k(π₂E q₀)`) and `T q₀ ≤ 4Δ` (i.e. `q₀ ∈ X₂`), the
-WHOLE fibre `{x : π₂E x = π₂E q₀, T x ≤ 4Δ}` is a smooth disk, boundary circle onto the rim. -/
 theorem edp04_fibre_disk_of_mem_EFE
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
@@ -225,14 +195,10 @@ theorem edp04_fibre_disk_of_mem_EFE
   rw [hmk] at hu'
   exact hu'
 
-
 end Gaf02ChainE
 
 namespace Gaf02Chain
 
-/-- **Properness over the height sublevel (D74-11's `proper`, chain form)**: for a compact `K` of
-the block space, `(π₂E)⁻¹(K) ∩ {T ≤ 4Δ}` is compact (closed in the compact `X`; no hypothesis
-that `W₂` or `X₂` be compact). -/
 theorem edgeSublevel_preimage_isCompact_EFE
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw)
@@ -251,9 +217,6 @@ theorem edgeSublevel_preimage_isCompact_EFE
 
 end Gaf02Chain
 
-
-/-- **Consumer on the final closed family** (`LocalChartPacketsC14Z`): over every point of the
-actual `X₂`, the whole fibre of `π₂E` below `4Δ` is a smooth disk. -/
 theorem Gaf02ChainE.edp04_fibre_disk_C14Z_EFE
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

@@ -1,27 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphRadial
 
-/-!
-# The corner of the spherical compact fold at `v₁`
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). The corner at `v₁` is the polar map about `+3/2`
-`sphCornerOne = 3/2 + S(ϖ₁) e^{iΘ₁}` with `ϖ₁ = ‖rotOne‖`, the radial profile
-`S = sphInnerRadial p₁ a b τ₁` and the angle `Θ₁ = (1 - τ) p₁ ψ₁ + τ (s · sphAngleOneAtOne +
-(1 - s) · sphAngleTwoAtOne)`, where `τ = coneStep a b ϖ₁`, `ψ₁ = sphPsiOne` and
-`s = sphLensSwitch β β' = coneStep β β' (Im rotTwo)` switches from the bridge of wall 2 (`s = 0`
-within `β` of wall 2) to the bridge of wall 1 (`s = 1` beyond `β'`).
-
-Along the circle about `v₁` the coordinate `rotTwo` moves on the circle about `t₁₂` in its own disc
-coordinate (`eventually_rotTwo_sphCirc_one`), so the side coordinate `Im rotTwo` has derivative
-`Re ((ζ - t₁₂)(1 + t₁₂ ζ))/(1 + t₁₂²)`, `ζ = rotTwo z` (`hasDerivAt_sphSideTwo_sphCircOne`). With
-the order of the two bridge angles and this sign where the switch moves, the angle `Θ₁` is strictly
-increasing along the circle, and A4's polar formula gives a positive Jacobian off `v₁`
-(`det_fderiv_sphCornerOne_pos`). Near `v₁` the corner is the apex model `3/2 + rotOne^{p₁}/2`
-(`sphCornerOne_eq_apex`); where `τ = 1` and the switch is saturated it is a bridge
-(`sphCornerOne_eq_bridgeOne`, `sphCornerOne_eq_bridgeTwo`); it satisfies the wall identities where
-the weights are constant (`sphCornerOne_refl_one`, `sphCornerOne_refl_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem sphRayDir_eq {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     sphRayDir a z = (z - a) * (1 + conj a * z) / (1 + conj a * a) := by
@@ -117,7 +95,6 @@ theorem hasDerivAt_sphSideTwo_sphCircOne {z : ℂ} (hv1 : 1 + conj σ.vertexOne 
   refine hd.congr_of_eventuallyEq ?_
   filter_upwards [eventually_rotTwo_sphCirc_one hs hv1 hv2] with t ht
   rw [sphSideTwo, ht]
-
 
 theorem one_add_conj_vertexOne_refl_two_ne_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (h1 : 1 + conj σ.vertexOne * z ≠ 0) : 1 + conj σ.vertexOne * σ.refl 2 z ≠ 0 := by
@@ -451,4 +428,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

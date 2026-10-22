@@ -7,47 +7,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroFaces
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimImage
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroBlock
 
-/-!
-# Chain rows on one nonempty closed instance (lane C14-CHAIN-INST, G4)
-
-The satisfiability check of the delivered chain rows: on ONE `Gaf02ChainEJA` built by
-`gaf02_chainEJA_row_GAFC` at `c_adj = 10⁻⁵` on the dihedral final family `LocalChartPacketsC14Z`
-(`RP³ # RP³`, `dihedralRowZ_CHI`), every row below is applied with ALL of its hypotheses
-discharged:
-
-* EDP01 (`Gaf02ChainE.edp01_GAFC`; its inputs `0 ≤ c_w`, `Σ₁ ≤ ε₁/10000` from the rough data);
-* EDP02's low branch (`Gaf02Chain.low_branch_EDPE`, `c₃ < 10⁻⁵`) and
-  `Gaf02Chain.final_eq_original_of_empty_EDPE`;
-* the EDP-E (A)-class rows `Gaf02Chain.edge_height_EH_EDPE`, `Gaf02Chain.edge_homotopy_conorm_EDPE`
-  (`0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`), `edp04_trace_compact_C14_EDPE` (`μ, τ ≤ 10⁻⁸`, `σc ≤ 1/1000`,
-  `b·1000Δ ≤ 1`), with `ϑ = κΔ < 10⁻⁶`, `0 ≤ ε < 1`;
-* FDC01 (`fdc01_chain_replacement_FDC`: `L_max ≥ L_c`, `b, β₁ ≤ η₀`, `s < 10⁻⁶`, `μ, τ ≤ 10⁻⁸`,
-  `σc ≤ 10⁻¹²`, `μΔ < 10⁻⁴`), with `L_c` chosen by the same producer order (after `Δ, β₂`);
-* ZSP01 (ZE) on `Gaf02ChainE` (`Gaf02ChainE.zsp01_ZE_GAF8`) at the fixture's zero ball;
-* ZSP03 on the final family (`zsp03_zero_face_inactive_C14Z_ZSP35`: empty circle, edge and slim
-  families) and ZSP04 (`Gaf02Chain.zsp04_slab_image_ZSP35`); GAF01's (JA) (`Gaf02ChainEJA.ja_GAFC`).
-
-Results: `exists_gaf02ChainEJA_rowsZ_dihedralTiny_CHI` (the instance, with `0 < γc ≤ 1/100` and
-`L_max ≥ fdcLc_CHI β₂`), `gaf02_rows_dihedralTiny_CHI` (the rows on every packet of that type, given
-those numbers and the empty stage families), `exists_gaf02_rows_dihedralTiny_CHI` (both together).
-No two hypotheses conflict. The fixture's circle, edge and slim families are empty, so the
-index-quantified clauses (edge rows, FDC01, GAF06) are vacuous here; their numeric hypothesis
-packages are what is checked. GAF06 / GAF07 (`c₃ < 1/1000`) are covered by `Gaf02ChainEJA`'s
-hypothesis-free forms (`gaf06_GAFC`, `gaf07_*_interface_GAFC`).
-
-Pitfall (for consumers of a concrete fixture): the rows are stated on a VARIABLE `PZ`. Applied to
-the concrete fixture inside a large goal, matching the different parent-projection paths
-(`P.circle` vs `P.toLocalChartPackets.circle`) unfolds the fixture and times out; `Exists.choose`
-terms with syntactically different proof arguments also time out (hence `le_twelveHundred_CHI`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,8 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- The final closed family `LocalChartPacketsC14Z` on the dihedral source at the producer's
-values (the `C14Z` form of `dihedralTinyRowPackets_CHI`). -/
 def dihedralRowZ_CHI (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
     LocalChartPacketsC14Z dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
       dihedralTinyRho_CHI dihedralTinyRho_pos_CHI 0 (dihedralTinyRowBeta_CHI β₂) 1200 σs 0 0 0 0 0
@@ -70,19 +34,13 @@ def dihedralRowZ_CHI (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
   dihedralTinyPacketsC14Z_CHI (dihedralTinyRowBeta_le_CHI h) (by norm_num) (by norm_num)
     (by norm_num) le_rfl (by norm_num) (by norm_num) (by norm_num) le_rfl
 
-/-- `100 ≤ 1200`, one fixed proof term for FDC01's `Δ`-hypothesis. -/
 theorem le_twelveHundred_CHI : (100 : ℝ) ≤ 1200 := by norm_num
 
-/-- FDC01's replacement threshold `L_c` of `fdc01_chain_replacement_FDC` at `Δ = 1200` and the
-edge quality `b` (`0` outside `(0, 10⁻⁶)`), as an opaque number. -/
 def fdcLc_CHI (b : ℝ) : ℝ :=
   if hb : 0 < b ∧ b < 1 / 1000000 then
     (fdc01_chain_replacement_FDC (Δ := 1200) le_twelveHundred_CHI hb.1 hb.2).choose
   else 0
 
-/-- **The instance**: `gaf02_chainEJA_row_GAFC` at `ν = 1/20`, `c_adj = 10⁻⁵`, run on the dihedral
-final family with `β₂ = min(σ/3, η₂, 1/(2·10⁶))`, `γc = min(γ₀, 1/100)`, `σs, ζ` half the minimum
-of their upper bounds and `L_max` the maximum of its lower bounds and of FDC01's `L_c`. -/
 theorem exists_gaf02ChainEJA_rowsZ_dihedralTiny_CHI (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
@@ -160,7 +118,6 @@ theorem exists_gaf02ChainEJA_rowsZ_dihedralTiny_CHI (Kj : ℕ) :
   exact ⟨fun j => Ξ j (Γ j), Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, hq, C, hβ₂, hβ₂1, hC, hγc,
     hγc1, hLF⟩
 
-/-- `fdcLc_CHI` is FDC01's threshold on `(0, 10⁻⁶)`. -/
 theorem fdcLc_eq_CHI {b : ℝ} (hb : 0 < b) (hb1 : b < 1 / 1000000) :
     fdcLc_CHI b =
       (fdc01_chain_replacement_FDC (Δ := 1200) le_twelveHundred_CHI hb hb1).choose := by
@@ -168,17 +125,12 @@ theorem fdcLc_eq_CHI {b : ℝ} (hb : 0 < b) (hb1 : b < 1 / 1000000) :
 
 section Generic
 
-/-! The rows on ANY `LocalChartPacketsC14Z` of the dihedral fixture's type (a variable `PZ`; on the
-concrete fixture the elaborator unfolds it when matching parent-projection paths). -/
-
 variable {β₂ γc Lmax σs ζ : ℝ}
   (PZ : LocalChartPacketsC14Z dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
     dihedralTinyRho_CHI dihedralTinyRho_pos_CHI 0 (dihedralTinyRowBeta_CHI β₂) 1200 σs 0 0 0 0 0 0 0
     0 γc 0 Lmax 0 0 (1 / 2) 0 (1 / 100) (1600 * (1000000 * 1200)) (1600 * (1000000 * 1200)) 0 ζ 0
     dihedralTinyOrientation_CHI)
 
-/-- **FDC01's replacement contract on the dihedral type**: with `L_max ≥ fdcLc_CHI β₂`, every
-premise of `fdc01_chain_replacement_FDC` holds on `PZ`'s `C14D` projection and every chain on it. -/
 theorem fdc01_dihedralTiny_CHI {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000)
     (C : Gaf02Chain PZ.toLocalChartPacketsC14D.toLocalChartPacketsC14.toLocalChartPackets Kj Ξ Γ S
@@ -211,9 +163,6 @@ theorem fdc01_dihedralTiny_CHI {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ
     (by norm_num) (by norm_num) (by norm_num) i hi hstr hns q hq hηq htq
   exact ⟨j, hqj⟩
 
-/-- **The chain rows on the dihedral type**, all hypotheses discharged from a `Gaf02ChainEJA` at
-`c_adj = 10⁻⁵` (its rough data and (JA)), `0 < γc ≤ 1/100`, `L_max ≥ fdcLc_CHI β₂` and the empty
-stage families. -/
 theorem gaf02_rows_dihedralTiny_CHI {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000)
     (C : Gaf02ChainEJA PZ.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw
@@ -283,8 +232,6 @@ theorem gaf02_rows_dihedralTiny_CHI {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 end Generic
 
-/-- **G4: the chain rows hold on one nonempty closed instance** (`exists_…_rowsZ_…` +
-`gaf02_rows_dihedralTiny_CHI`, the empty stage families by `rfl`). -/
 theorem exists_gaf02_rows_dihedralTiny_CHI (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA

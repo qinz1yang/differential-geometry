@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Function Set
 open scoped ContDiff Manifold
@@ -112,4 +112,4 @@ theorem exists_lRegularizedMinOn
   rw [haction]
   exact hmin delta hdelta hda hdb
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

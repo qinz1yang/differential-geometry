@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OrientedBadPointSelection
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
@@ -24,14 +24,12 @@ def OrientedModelRadiusWorks (I : ModelWithCorners Real E H)
     ∀ (x0 : M) (t0 : Real), 1 ≤ t0 → t0 < T → (r0 ^ 2)⁻¹ ≤ S.scalar t0 x0 →
       IsOrientedGoodPoint.{u, uE, uH} (I := I) orient eps kappa S x0 t0
 
-
 theorem modelRadiusWorks_of_oriented
     {eps kappa sigma : Real} {Phi : Real → Real} {orient : OrientationDatum I} {r0 : Real}
     (h : OrientedModelRadiusWorks.{u, uE, uH} I eps kappa sigma Phi orient r0) :
     ModelRadiusWorks.{u, uE, uH} I eps kappa sigma Phi r0 := by
   intro M itop ichart ism ism1 it2 isc T hT S hyp x0 t0 h1 h2 h3
   exact isGoodPoint_of_isOrientedGoodPoint (h M T hT S hyp x0 t0 h1 h2 h3)
-
 
 theorem orientedModelRadiusWorks_trivial_iff
     {eps kappa sigma : Real} {Phi : Real → Real} {r0 : Real} :
@@ -62,7 +60,6 @@ def OrientedSelectedSequenceEventuallyGood (I : ModelWithCorners Real E H)
     Filter.Tendsto depth Filter.atTop Filter.atTop →
     Filter.Tendsto (fun i => (S i).scalar (t i) (x i)) Filter.atTop Filter.atTop →
     ∀ᶠ i in Filter.atTop, IsOrientedGoodPoint (I := I) orient eps kappa (S i) (x i) (t i)
-
 
 theorem orientedSelectedSequenceEventuallyGood_trivial_iff
     {eps kappa sigma : Real} {Phi : Real → Real} :
@@ -227,4 +224,4 @@ theorem exists_orientedModelRadius_of_selectedSequenceEventuallyGood
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

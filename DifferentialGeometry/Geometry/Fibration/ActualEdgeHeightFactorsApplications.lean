@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeHeightFactors
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer: the weak-edge vector of `𝓔⁰` under (EZ), on `LocalChartPacketsC14`
-
-* `edp02_weakEdge_vector_C14`: on the family of `LocalChartPacketsC14`, at an edge index `i` and
-  a point `p` of its chart ball with `|η_i(p)| < 8Δ`, `ζ_i(p) > 1 − d` (`0 ≤ d`, `2P₀d < 1`) and
-  `t(p) ≥ .3Δ`: the `E'` vector of `𝓔⁰` has norm `ρ t g(t/Δ) Z₀` and
-  `(1 − (1 + 2P₀)d) ρ t ≤ ‖(𝓔⁰ p)_{E'}‖ ≤ ρ t` (EDP02's "the original weak-edge vector is
-  `ρ t g(t/Δ) Z₀`" with (EZ)). Consumes `edp02_ez_GAFS` and `norm_cgpGlobalMap_edgeCoord`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,27 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14EH_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14EH_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14EH_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP02's weak-edge vector under (EZ)** (`LocalChartPacketsC14`): for `|η_i(p)| < 8Δ` on the
-chart ball, `ζ_i(p) > 1 − d` (`0 ≤ d`, `2P₀d < 1`) and `t(p) ≥ .3Δ`, the `E'` vector of `𝓔⁰ p` has
-norm `ρ t g(t/Δ) Z₀`, between `(1 − (1 + 2P₀)d) ρ t` and `ρ t`. -/
 theorem edp02_weakEdge_vector_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (i : P.edge.finite_centres.toFinset) {p : X}

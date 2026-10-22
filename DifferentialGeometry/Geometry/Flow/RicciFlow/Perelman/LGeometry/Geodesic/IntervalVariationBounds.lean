@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.IntervalNormBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -152,6 +151,6 @@ theorem exists_lRegularizedGeodesic_interval_variation_norm_bounds :
     exists_uniform_lRegularizedGeodesic_interval_variation_norm_bounds
   exact ⟨C, hC, hproducer⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

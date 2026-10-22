@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
 import DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximation
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -15,8 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
   {n : ℕ}
-
-
 
 theorem exists_smoothFamily_maximum_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))

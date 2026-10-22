@@ -5,7 +5,7 @@ noncomputable section
 open MeasureTheory Set Filter Topology Bundle Manifold
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Elliptic
@@ -20,7 +20,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
@@ -945,6 +945,6 @@ theorem firstOrderAction_perIndex_linear_bound (hDim : Module.finrank ℝ E = 3)
                     ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2))) :=
   firstOrderAction_perIndex_linear_bound_background (I := I) (M := M) hDim g g
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

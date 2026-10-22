@@ -5,33 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
-/-!
-# CF3: the circle packet family on the late tail of the standing sequence
-
-Blueprint `master207A.tex`, LPA03 (A:30435–30444) and the circle part of LPA06 (A:30601–30612),
-for the closed standing sequence with the KL standing scale bound `R_p ≥ α r_p(1/α)` (LC01).
-CF2's hypotheses are bound on the late tail:
-
-* the scale `ρ` is LC02's smooth `Λ`-Lipschitz modified volume scale
-  (`eventually_exists_smooth_modifiedScale`);
-* the model map at EVERY point is LC09's (`exists_kl618_metric_model_tail`): a complete proper
-  geodesic nonnegatively curved model of dimension at most two with an actual KL `σ`-map, its
-  Icc-segments giving CF2's length clause (`Metric.arbitrarily_short_curves_of_metric_segments`);
-* the splitting at a point of the stratum `S = {p | (M, ρ(p)⁻¹ d) has a (2, β)-splitting at p}`
-  is chosen from the definition of `HasEuclideanSplitting`;
-* the sectional bounds on `B(p, β⁻¹ρ(p))` and on the enlarged multiplicity ball come from the
-  curvature-scale convention and the standing bound
-  (`sectionalBoundedBelowAt_of_lt_curvatureRadius`);
-* the Riemannian instances are those of `g` (its distance is the metric by `hmetric`).
-
-`eventually_circle_packet_family`: the constants `a₂` (before `γ`), `β₀` (from `γ`) and `w₀`
-(from `σ = min (a₂/2) (1/2)` and `Λ`) precede the sequence; on one late tail, ONE finite
-selection of stratum points covers the stratum by the balls `B(j, 2ρ_j)`, with disjoint
-`ρ/3`-balls, the numerical multiplicity bound, and at every selected point the full circle
-packet built from an actual splitting map, whose cutoff has closed support inside the packet
-domain (`tsupport_subset_of_circle_packet`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +14,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,7 +30,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **CF3: the circle packet family on the late tail.** -/
 theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : ℝ} (hΛ : 0 < Λ)
     (hΛsmall : Λ * 2000000 ≤ 1 / 100) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

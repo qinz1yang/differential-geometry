@@ -1,39 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionPortShrink
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
-/-!
-# FC42 packet T3, part 2: the boundary circles of the rounded base and the level tori
-
-The zero level `Λ = {b | rounding b = 0}` of the rounded base is a compact regular fibre of
-`rounding : Base → ℝ` (`regularFiberChartedSpace`, `Topology/Manifold/SubmersionFiber.lean`), hence a
-compact boundaryless `1`-manifold; it has finitely many components, each diffeomorphic to the circle
-(`nonempty_circle_diffeomorph_of_finrank_eq_one`, `OneManifold/CircleClassification.lean`). Over the
-component `c` lies the level torus `levelTorus c = val '' proj⁻¹(Γ_c)` in `W`; these are compact,
-pairwise disjoint, and cover the new zero level `Z_R = roundedLevel`.
-
-* `BaseLevel`, `baseLevelCharts` (the regular-fibre structure), `baseLevelComponent c`, `levelCircle c`;
-* `exists_isOpen_inter_level_eq_levelCircle`: an open set of the base isolating `Γ_c` in the level;
-* `levelTorus c`, `isCompact_levelTorus`, `iUnion_levelTorus`, `pairwise_disjoint_levelTorus`;
-* `nonempty_circle_diffeomorph_baseLevelComponent`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- A nonzero real linear functional is onto. -/
 theorem surjective_of_ne_zero_real {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {L : E →L[ℝ] ℝ} (h : L ≠ 0) : Surjective L := by
   obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
@@ -47,15 +30,12 @@ theorem rounding_mfderiv_surjective (b : R.Base) (h : R.rounding b = 0) :
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) R.rounding b) :=
   surjective_of_ne_zero_real (R.rounding_regular b h)
 
-/-- The model of the base level. -/
 abbrev BaseLevelModel : Type :=
   Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) - Module.finrank ℝ ℝ) → ℝ
 
-/-- The zero level of the rounding function. -/
 abbrev BaseLevel : Type u :=
   {b : R.Base // R.rounding b = 0}
 
-/-- The regular-fibre charts of the base level. -/
 @[reducible]
 def baseLevelCharts : ChartedSpace BaseLevelModel R.BaseLevel :=
   DifferentialGeometry.Topology.Manifold.regularFiberChartedSpace R.rounding 0 R.rounding_smooth
@@ -96,9 +76,6 @@ instance baseLevel_locallyConnectedSpace_ASMTOR : LocallyConnectedSpace R.BaseLe
   let _ := R.baseLevelCharts
   exact ChartedSpace.locallyConnectedSpace BaseLevelModel R.BaseLevel
 
-/-! ## Components -/
-
-/-- The connected component `c` of the base level, as an open subset. -/
 def baseLevelComponent (c : ConnectedComponents R.BaseLevel) : TopologicalSpace.Opens R.BaseLevel :=
   ⟨ConnectedComponents.mk ⁻¹' {c}, (isOpen_discrete {c}).preimage ConnectedComponents.continuous_coe⟩
 
@@ -121,7 +98,6 @@ instance baseLevelComponent_connectedSpace_ASMTOR (c : ConnectedComponents R.Bas
     ConnectedSpace (R.baseLevelComponent c) :=
   Subtype.connectedSpace (R.isConnected_baseLevelComponent c)
 
-/-- Every component of the base level is a circle. -/
 theorem nonempty_circle_diffeomorph_baseLevelComponent (c : ConnectedComponents R.BaseLevel) :
     letI := R.baseLevelCharts
     Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓘(ℝ, BaseLevelModel)⟯ (R.baseLevelComponent c)) := by
@@ -131,7 +107,6 @@ theorem nonempty_circle_diffeomorph_baseLevelComponent (c : ConnectedComponents 
     BaseLevelModel BaseLevelModel (R.baseLevelComponent c) 𝓘(ℝ, BaseLevelModel)
     finrank_baseLevelModel
 
-/-- The boundary circle `Γ_c ⊆ Base` of the component `c`. -/
 def levelCircle (c : ConnectedComponents R.BaseLevel) : Set R.Base :=
   Subtype.val '' (R.baseLevelComponent c : Set R.BaseLevel)
 
@@ -163,7 +138,6 @@ theorem pairwise_disjoint_levelCircle :
   subst this
   exact hcc' (hb.symm.trans hb')
 
-/-- An open set of the base isolating `Γ_c` in the level. -/
 theorem exists_isOpen_inter_level_eq_levelCircle (c : ConnectedComponents R.BaseLevel) :
     ∃ G : Set R.Base, IsOpen G ∧ G ∩ {b | R.rounding b = 0} = R.levelCircle c := by
   obtain ⟨G, hG, hGeq⟩ := isOpen_induced_iff.mp (R.baseLevelComponent c).isOpen
@@ -182,9 +156,6 @@ theorem exists_isOpen_inter_level_eq_levelCircle (c : ConnectedComponents R.Base
       exact hb'
     exact hb''
 
-/-! ## The level tori in `W` -/
-
-/-- The level torus over `Γ_c`: the boundary component of the rounded circle region over it. -/
 def levelTorus (c : ConnectedComponents R.BaseLevel) : Set W.Carrier :=
   Subtype.val '' (R.proj ⁻¹' R.levelCircle c)
 
@@ -227,4 +198,4 @@ theorem levelTorus_subset_domain (c : ConnectedComponents R.BaseLevel) :
 
 end CircleRegion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

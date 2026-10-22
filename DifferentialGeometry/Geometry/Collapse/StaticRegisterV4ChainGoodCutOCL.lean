@@ -2,40 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainGoodCutOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCutChoiceRegister74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdpE
 
-/-!
-# Draft 74 CL0, G1 (closed source): the produced cut choice `D_R` and its whole-fibre good bases
-
-Lane O-CL0 (`_OCL`), G1. Named revision for the closed landing (lead, 2026-10-05): the exports are
-produced at ONE explicit cut choice `D_R` of the closed source `S`. Here `D_R` is the closed-source
-instance `S.goodCut_OCL B hT hεr : ClosedCutChoice74 S B` of the chain kernel `goodCutOn_OCL`
-(ZSP04's actual `K₃, D₃`; `edgeBaseOpen = B₂` or `∅`; `circleBaseOpen = W₁ ∩ R₁`), and every
-numeric premise of the rows it reads is discharged at the register from `hT` (the strategy lies
-below `closedStrategyCompleteV4C`) and the strategy equalities `hNb`, `hcw` (the fields
-`strategy_below`, `nb_eq`, `cw_eq` of `ClosedRowsNumericsAt74`), plus `ε_r < 1/2` (`eps_lt`):
-
-* `ClosedRegisterV4.qe_le_thousandth_OCL` (`q_e < θ_e²/10⁸`), `b_mul_le_OCL` (`b < 10⁻⁵ b'`,
-  `b' < 1/(10⁶Δ)`: LFR29's cap), `cut_numerics_OCL`, `gaf07_numerics_OCL` (TCP01's Gram request),
-  `edp04_numerics_OCL` (EDP-E's nine with `μ, τ, σ_c, b`);
-* `goodCut_facts_OCL`: `slimSet = M₁ ∩ f₃⁻¹(K₃)` compact, `M = Z ∪ slimSet ∪ M₂`, `M₃ ⊆ X₁`;
-* **`goodCut_edge_disk_OCL`**: over EVERY point `w` of the edge base the whole fibre
-  `{q₁ = w, H_S ≤ 4Δ}` (`H_S` the rows' height `A/s`, `4Δ = R.edgeLevel_R74`) is a smooth embedded
-  disk whose boundary circle is the whole rim `{q₁ = w, H_S = 4Δ}`; `goodCut_edge_local_OCL`: the
-  disks lie in FC33's open threshold-5 edge domain `U₂`;
-* **`goodCut_circle_fibre_OCL`**: over EVERY point of the circle base the whole fibre `q₀⁻¹(w)` is a
-  smooth embedded circle; `goodCut_circleSource_OCL`: the circle source is FDC03's circle-bundle
-  domain `circleDomain_EFE` and lies in FC33's threshold-5 circle domain `U₀`;
-* consumer `register_yields_goodCut_OCL`: at the strategy of `register_yields_chainEJAZ_RGC`, on
-  every tail member and for every base point, the source `S` carries `D_R` on its own bases object
-  with all of the above (no numeric premise left).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
 
@@ -56,7 +29,6 @@ namespace ClosedRegisterV4
 
 variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
 
-/-- `q_e ≤ 1/1000` at every register (`q_e < θ_e²/10⁸`, `θ_e < 1/100`). -/
 theorem qe_le_thousandth_OCL (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
     R.later.err.co.qe ≤ 1 / 1000 := by
   have h1 : R.later.err.co.qe < R.later.circle.θe ^ 2 / 10 ^ 8 :=
@@ -68,8 +40,6 @@ theorem qe_le_thousandth_OCL (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
     nlinarith
   linarith
 
-/-- `b · (1000 Δ) ≤ 1` at every register below the complete strategy (LFR29's cap:
-`b < 10⁻⁵ b'`, `b' < 1/(10⁶Δ)`). -/
 theorem b_mul_le_OCL
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
@@ -88,8 +58,6 @@ theorem b_mul_le_OCL
       (by norm_num))
   nlinarith
 
-/-- The cut's numeric premises at every register below the complete strategy:
-`q_e ≤ 1/2`, `0 ≤ γ ≤ 3/4` (TCP01's Gram request `γ < 1/100`). -/
 theorem cut_numerics_OCL
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
@@ -98,8 +66,6 @@ theorem cut_numerics_OCL
   obtain ⟨hγ0, hγ1, -⟩ := R.gram_request_of_below_V4C hg
   exact ⟨R.later.qe_le_half_R74, hγ0.le, by linarith⟩
 
-/-- GAF07's numeric premises at every register below the complete strategy:
-`β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10`. -/
 theorem gaf07_numerics_OCL
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
@@ -118,16 +84,12 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- **The produced cut choice `D_R` of the closed source** (named revision for the closed landing):
-the chain kernel `goodCutOn_OCL` on `S.chain` with the register's numerics. -/
 def goodCut_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (hεr : εr < 1 / 2) : ClosedCutChoice74 S B :=
   ⟨S.chain.goodCutOn_OCL hεr (R.cut_numerics_OCL hT).1 (R.cut_numerics_OCL hT).2.1
     (R.cut_numerics_OCL hT).2.2⟩
 
-/-- **The facts of `D_R`**: `slimSet = M₁ ∩ f₃⁻¹(K₃)` compact, `M = Z ∪ slimSet ∪ M₂`, and
-`M₃ ⊆ X₁ = q₀⁻¹(W₁ ∩ R₁)`. -/
 theorem goodCut_facts_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (hεr : εr < 1 / 2) :
@@ -142,8 +104,6 @@ theorem goodCut_facts_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B 
   S.chain.goodCutOn_facts_OCL hεr (R.cut_numerics_OCL hT).1 (R.cut_numerics_OCL hT).2.1
     (R.cut_numerics_OCL hT).2.2
 
-/-- The edge base of `D_R` lies in EDP02's base `B₂`, and equals it when `C₂ ≠ ∅`; the circle base
-of `D_R` is `R₁ ∩ W₁`. -/
 theorem goodCut_bases_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (hεr : εr < 1 / 2) :
@@ -158,7 +118,6 @@ theorem goodCut_bases_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B 
     S.chain.goodCutOn_edgeBaseOpen_eq_OCL hεr (R.cut_numerics_OCL hT).1 (R.cut_numerics_OCL hT).2.1
     (R.cut_numerics_OCL hT).2.2, rfl⟩
 
-/-- The rows' height `H_S = A/s` of the closed source, written on the source's family and chain. -/
 theorem height_eq_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (x : M.X) :
     S.toE_RGC.toRowsSource_RGC.height x = EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector S.F.family.toLocalChartFamily S.F.family.zero (S.chain.toChain.E x)) /
@@ -166,9 +125,6 @@ theorem height_eq_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (x : M.
   rw [S.toE_RGC.height_fun_RGC]
   rfl
 
-/-- **EDP04 over EVERY point of the edge base of `D_R`**, in the rows' height `H_S = A/s` and the
-rows' level `4Δ`: the whole fibre `{q₁ = w, H_S ≤ 4Δ}` is a smooth embedded disk whose boundary
-circle is the whole rim `{q₁ = w, H_S = 4Δ}` (all numerics at the register). -/
 theorem goodCut_edge_disk_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
     (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
@@ -193,8 +149,6 @@ theorem goodCut_edge_disk_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
   · ext x
     rw [mem_ofPred_eq, mem_ofPred_eq, S.height_eq_OCL, ClosedRegisterV4.edgeLevel_R74]
 
-/-- **ELoc for the edge base of `D_R`**: a point over the edge base with `H_S ≤ 4Δ` lies in
-FC33's open threshold-5 edge domain `U₂`. -/
 theorem goodCut_edge_local_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
     (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
@@ -213,9 +167,6 @@ theorem goodCut_edge_local_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz
     exact hH
   S.chain.goodCutOn_edge_local_OCL (P := S.F.family) hεr hn.1 hn.2.1 hn.2.2 hΔ hx' hH'
 
-
-/-- **The circle source of `D_R`** is FDC03's circle-bundle domain `circleDomain_EFE` (the whole
-`q₀`-preimage of `W₁ ∩ R₁`) and lies in FC33's threshold-5 circle domain `U₀`. -/
 theorem goodCut_circleSource_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
     (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
@@ -227,8 +178,6 @@ theorem goodCut_circleSource_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr �
     (R.cut_numerics_OCL hT).2.2 (R.gaf07_numerics_OCL hT).1
     (R.gaf07_numerics_OCL hT).2
 
-/-- **GAF07 over EVERY point of the circle base of `D_R`**: the whole fibre `q₀⁻¹(w)` is a smooth
-embedded circle. -/
 theorem goodCut_circle_fibre_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
     (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
@@ -244,11 +193,6 @@ theorem goodCut_circle_fibre_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr �
 
 end ClosedChainEZRowsSource_RGC
 
-/-- **Consumer: the register yields `D_R` with its good bases** (D74-18's order, no numeric premise
-left): at the strategy of `register_yields_chainEJAZ_RGC`, every register has `0 < ε_r < 1/4` and,
-on every tail member, for every base point, a C14Z source `S` with that base point whose produced
-cut choice `D_R` (on `S.bases74`) has whole smooth disks over every point of its edge base and whole
-smooth circles over every point of its circle base, with `M = Z ∪ slimSet ∪ M₂`. -/
 theorem register_yields_goodCut_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

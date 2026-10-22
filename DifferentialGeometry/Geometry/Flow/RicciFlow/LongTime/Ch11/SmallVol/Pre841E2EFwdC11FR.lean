@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Hsmal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFwdNodesC11FR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFreshObligationC11SW
 
-/-!
-# Pre841 data 存在定理：`hseedWin` / `FreshActivation_C11SW` 消去（O-CH11-FRESH G2b，后缀 `_C11FR`）
-
-κ 线换成前向种子尺度（G1）后，CXCW 端到端只需 ratio `∀ᶠ n, nr(t n) ≤ r n`：
-* `nonempty_pre841Data_of_retention_fwd_C11FR`：CXCW
-  `nonempty_pre841Data_of_retention_seedWindow_CXCW` 的 binder 逐字，`hseedWin` → `hratio`；
-  CXCW 的 tracedKappa / Pre841 构造在 `nr̃ := nr(4·/3)` 下复用；
-* `exists_pre841Data_of_retention_fwd_C11FR`（ratio 形）与
-  `exists_pre841Data_of_retention_ceiling_C11FR`（S15 路线形 =
-  `exists_pre841Data_of_retention_freshActivation_C11SW` 去掉 `FreshActivation_C11SW`）；
-* `ratio_of_seedWin_C11FR`：CXCW 的 `hseedWin` ⇒ `hratio`（新前提严格更弱）。
-`FreshActivation_C11SW`（SEEDWIN-P G4）不再需要，保留为等价记录（band 常值下 ⟺ hseedWin）。
-GAP-2 常数为 `epsilon0_C11FR`（G2a，与 `epsilon0_C11V5` 同源同型）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,17 +10,14 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. 时间伸缩 `nr̃ := nr(4·/3)` -/
-
-/-- `nr` 在 `Ici 0` 上 antitone ⇒ `fun w => nr (4 * w / 3)` 亦然。 -/
 theorem antitoneOn_dilate_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) :
     AntitoneOn (fun w => nr (4 * w / 3)) (Ici 0) := by
   intro a ha b hb hab
@@ -44,7 +26,6 @@ theorem antitoneOn_dilate_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0
   exact hanti (show 4 * a / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * a / 3; linarith)
     (show 4 * b / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * b / 3; linarith) (by linarith)
 
-/-- **ratio ⇒ 伸缩 seed-window**：`2r² < t` ⇒ `4(t − r²/2)/3 ≥ t`，故 `nr(4(t − r²/2)/3) ≤ nr t ≤ r`。 -/
 theorem seedWin_dilate_of_ratio_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     {t r : ℕ → ℝ} (htime : ∀ n, 2 * r n ^ 2 < t n) (hratio : ∀ᶠ n in atTop, nr (t n) ≤ r n) :
     ∀ᶠ n in atTop, (fun w => nr (4 * w / 3)) (t n - r n ^ 2 / 2) ≤ r n := by
@@ -56,7 +37,6 @@ theorem seedWin_dilate_of_ratio_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr 
     (show 4 * (t n - r n ^ 2 / 2) / 3 ∈ Ici (0 : ℝ) from by
       change (0 : ℝ) ≤ 4 * (t n - r n ^ 2 / 2) / 3; linarith) (by linarith)).trans hn
 
-/-- **CXCW 的 `hseedWin` ⇒ 本文件的 `hratio`**（antitone，`t − r²/2 ≤ t`）：前提严格更弱。 -/
 theorem ratio_of_seedWin_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {t r : ℕ → ℝ}
     (htime : ∀ n, 2 * r n ^ 2 < t n) (hseed : ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n) :
     ∀ᶠ n in atTop, nr (t n) ≤ r n := by
@@ -67,14 +47,8 @@ theorem ratio_of_seedWin_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)
       change (0 : ℝ) ≤ t n - r n ^ 2 / 2; linarith)
     (show t n ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ t n; linarith) (by linarith)).trans hn
 
-/-! ## 2. Pre841 data -/
-
-/-- **Pre841 data（前向 κ 链）**：`nonempty_pre841Data_of_retention_seedWindow_CXCW` 的 binder 逐字，只把
-`hseedWin : ∀ᶠ n, nr(t n − r n²/2) ≤ r n` 换成严格更弱的 `hratio : ∀ᶠ n, nr(t n) ≤ r n`（GAP-2 常数换
-`epsilon0_C11FR`）。链：块数据 ⇒ 前向 K5（G1b）⇒ P6B `hloc`（尺度形）与前向 wide ⇒ 前向 `hsmall`（G2a）
-⇒ glue ⇒ CXCW `pre841Data_of_window_seedWindow_CXCW` 取 `nr̃ := nr(4·/3)`（`nr̃(t − r²/2) ≤ nr t`）。 -/
 theorem nonempty_pre841Data_of_retention_fwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -182,13 +156,8 @@ theorem nonempty_pre841Data_of_retention_fwd_C11FR {P : OrientedThreeStage.{u}} 
     hdist (antitoneOn_dilate_C11FR N.radius_antitone)
     (seedWin_dilate_of_ratio_C11FR N.radius_antitone htime hratio)⟩
 
-/-! ## 3. 存在定理（同 tower / native radius） -/
-
-/-- **Pre841 存在定理（前向，ratio 形）**：同 `exists_blockData_nrBand_C11SW` 的 `F N rad`（bridge + band 常值），
-CXCW bridge 的全部前提逐字（`hradii / hwin / hdist / seedTrace` 等），`hseedWin` 换成 `∀ᶠ n, nr(t n) ≤ r n`；
-**无** `FreshActivation_C11SW`、无 crossing / band 前提。 -/
 theorem exists_pre841Data_of_retention_fwd_C11FR (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
@@ -248,12 +217,8 @@ theorem exists_pre841Data_of_retention_fwd_C11FR (P : OrientedThreeStage.{u}) (g
     hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hratio
 
-/-- **S15 路线所需形（ceiling）**：`exists_pre841Data_of_retention_freshActivation_C11SW` **去掉**
-`FreshActivation_C11SW`（GAP-2 常数换 `epsilon0_C11FR`）；坏点 ceiling `R ≤ nr(t)⁻²`（P6SEL
-`selection_of_bad_sequence_P6X` 第 4 合取）+ `hradii` ⇒ ratio
-（`eventually_native_le_of_ceiling_C11SW`）。 -/
 theorem exists_pre841Data_of_retention_ceiling_C11FR (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
@@ -312,67 +277,4 @@ theorem exists_pre841Data_of_retention_ceiling_C11FR (P : OrientedThreeStage.{u}
     hR hradii hwin hdist (eventually_native_le_of_ceiling_C11SW (t := fun n => (t n : ℝ))
       (fun n => N.params.neckRadius_pos _ (t n).2.1) hRle hradii)
 
-/-- **consumer（等价记录）**：`FreshActivation_C11SW` 作为多余 binder 时的 S15 形——
-`exists_pre841Data_of_retention_freshActivation_C11SW` 的陈述（GAP-2 常数换 `epsilon0_C11FR`）由
-ceiling 形直接给出，`hfa` 不被使用。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
-      (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
-      (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
-        N.params.neckRadius w = rad (k + 1)) ∧
-      (∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
-      ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
-      N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P →
-      ∀ (ind : ℕ → ℕ)
-        (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
-        (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ),
-      Tendsto (fun n => (t n : ℝ)) atTop atTop →
-      (∀ n, 2 * r n ^ 2 < (t n : ℝ)) →
-      (∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
-        (r n)) →
-      (∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-        ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
-          ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n)) →
-      ∀ (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
-        (haT : ∀ n, aSeed n ≤ t n), (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
-      ∀ (seedTrace : ∀ n, BackwardPointTrace (F.tower.history (ind n)).toHistory
-        ((F.tower.history (ind n)).toHistory.activeStage (aSeed n))
-        ((F.tower.history (ind n)).toHistory.activeStage (t n))
-        ((F.tower.history (ind n)).toHistory.activeStage_mono (haT n)) (p n))
-        (s : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
-        (hst : ∀ n, s n ≤ t n)
-        (y : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (s n)).Carrier) (R : ℕ → ℝ)
-        (hR : ∀ n, 0 < R n),
-      Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop →
-      (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (t n : ℝ) - r n ^ 2 / 2 ≤ (s n : ℝ) - T / R n) →
-      (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
-        ∀ x ∈ riemannianBallOf ((F.tower.history (ind n)).toHistory.stageMetric
-            ((F.tower.history (ind n)).toHistory.activeStage (s n)) (s n)) (y n)
-            (D / Real.sqrt (R n)),
-        ∀ (w : Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon) (hws : w ≤ s n),
-          (s n : ℝ) - T / R n ≤ w →
-        ∀ tr : BackwardPointTrace (F.tower.history (ind n)).toHistory
-          ((F.tower.history (ind n)).toHistory.activeStage w)
-          ((F.tower.history (ind n)).toHistory.activeStage (s n))
-          ((F.tower.history (ind n)).toHistory.activeStage_mono hws) x,
-        ∀ haw : aSeed n ≤ w,
-          riemannianEDistOf ((F.tower.history (ind n)).toHistory.stageMetric
-              ((F.tower.history (ind n)).toHistory.activeStage w) w)
-            ((seedTrace n).point ((F.tower.history (ind n)).toHistory.activeStage w)
-              ((F.tower.history (ind n)).toHistory.activeStage_mono haw)
-              ((F.tower.history (ind n)).toHistory.activeStage_mono (hws.trans (hst n))))
-            (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
-              ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
-            ENNReal.ofReal (A * r n)) →
-      (∀ n, R n ≤ (N.params.neckRadius (t n) ^ 2)⁻¹) →
-      FreshActivation_C11SW N.params.neckRadius (fun n => (t n : ℝ)) r →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
-  obtain ⟨F, N, rad, hbridge, hband, h⟩ := exists_pre841Data_of_retention_ceiling_C11FR P g
-  refine ⟨F, N, rad, hbridge, hband, ?_⟩
-  intro A hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
-    hR hradii hwin hdist hRle _
-  exact h hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
-    hR hradii hwin hdist hRle
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

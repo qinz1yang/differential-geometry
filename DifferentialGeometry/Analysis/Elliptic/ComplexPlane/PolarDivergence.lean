@@ -3,12 +3,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import DifferentialGeometry.Analysis.Integration.PolarAnnulus
 
-
-
-
-
-
-
 noncomputable section
 
 open Set MeasureTheory Real
@@ -16,14 +10,11 @@ open scoped Topology ContDiff Interval
 
 namespace DifferentialGeometry.Analysis
 
-
 def planeDivergence (F G : ℝ × ℝ → ℝ) (x : ℝ × ℝ) : ℝ :=
   fderiv ℝ F x (1, 0) + fderiv ℝ G x (0, 1)
 
-
 def polarRadialFlux (F G : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
   p.1 * (F (polarCoord.symm p) * cos p.2 + G (polarCoord.symm p) * sin p.2)
-
 
 def polarAngularFlux (F G : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
   -F (polarCoord.symm p) * sin p.2 + G (polarCoord.symm p) * cos p.2
@@ -45,7 +36,6 @@ private theorem apply_pair (L : ℝ × ℝ →L[ℝ] ℝ) (a b : ℝ) :
     ext <;> simp
   rw [h, map_add, map_smul, map_smul]
   rfl
-
 
 theorem planeDivergence_polarFlux {F G : ℝ × ℝ → ℝ} {p : ℝ × ℝ}
     (hF : DifferentiableAt ℝ F (polarCoord.symm p))
@@ -103,8 +93,6 @@ private theorem contDiffAt_polarAngularFlux {F G : ℝ × ℝ → ℝ} {p : ℝ 
   have hg := hG.comp p contDiff_polar.contDiffAt
   exact (hf.neg.mul contDiffAt_snd.sin).add (hg.mul contDiffAt_snd.cos)
 
-
-
 theorem integral_polar_divergence {F G : ℝ × ℝ → ℝ} {r R : ℝ} (hrR : r ≤ R)
     (hF : ∀ p ∈ Icc (r, -Real.pi) (R, Real.pi), ContDiffAt ℝ 1 F (polarCoord.symm p))
     (hG : ∀ p ∈ Icc (r, -Real.pi) (R, Real.pi), ContDiffAt ℝ 1 G (polarCoord.symm p)) :
@@ -144,8 +132,6 @@ theorem integral_polar_divergence {F G : ℝ × ℝ → ℝ} {r R : ℝ} (hrR : 
   exact (planeDivergence_polarFlux ((hF p hp).differentiableAt (by norm_num))
     ((hG p hp).differentiableAt (by norm_num))).symm
 
-
-
 def complexDivergence (F G : ℂ → ℝ) (z : ℂ) : ℝ :=
   fderiv ℝ F z 1 + fderiv ℝ G z Complex.I
 
@@ -160,10 +146,6 @@ private theorem planeDivergence_complex {F G : ℂ → ℝ} {p : ℝ × ℝ}
     fderiv_comp p hG Complex.equivRealProdCLM.symm.differentiableAt]
   rw [Complex.equivRealProdCLM.symm.hasFDerivAt.fderiv]
   simp [Complex.equivRealProdCLM_symm_apply]
-
-
-
-
 
 theorem integral_complexDivergence_annulus {F G : ℂ → ℝ} {r R : ℝ}
     (hr : 0 < r) (hrR : r ≤ R)

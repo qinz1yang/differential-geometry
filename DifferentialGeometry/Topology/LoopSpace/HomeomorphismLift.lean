@@ -4,19 +4,11 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 
-
-
-
-
-
-
 noncomputable section
 
 open Function
 
 namespace DifferentialGeometry.Topology
-
-
 
 theorem exists_real_homeomorphism_lift (ψ : loopCircle ≃ₜ loopCircle) :
     ∃ F : ℝ ≃ₜ ℝ, ∀ t : ℝ, (F t : loopCircle) = ψ (t : loopCircle) := by

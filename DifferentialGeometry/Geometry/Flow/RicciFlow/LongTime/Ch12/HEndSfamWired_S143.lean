@@ -3,28 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneS83_S129
 
 set_option autoImplicit false
 
-/-! # CH12-S143 G2: `hEndSfam_wired_S143` = the `hEndSfam` binder of `hone_S129` (v2 shape, `∀ wstar`, `a := 1`)
-from `hEnd_wired_S143`.
-
-Aligned with `hEndSfam_of_O54_S135` (S135 G3, same conclusion text): there the `hanchor` binder is `hanchorF : ∀ H, <hanchor body>`;
-here `hanchorF` is DISCHARGED by `hanchor_O60` inside the lambda (the lambda supplies `old Hold sold mold` and `hMIN`), and `hHPS01`
-is discharged by `hps01_O62`.  Remaining inputs: `hHG03`, `hHG06`, `hthickWF` (∀ wstar, ∀ H; = S135's), `holdF` (∀ old data, H),
-`hNewLimF` (∀ wstar, ∀ old data, H).  The `IsWThickSequence` and ESC premises of the lambda are not consumed (as in S135 G3).
-`hold` / `hNewLim` do not depend on `S`, `Φ`, so they are binders over `old Hold sold mold H` only.  Binder texts: `scratch/s143/gen_g1.py`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Bundle
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -33,7 +24,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem hEndSfam_wired_S143 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -193,4 +184,4 @@ theorem hEndSfam_wired_S143 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end CX3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

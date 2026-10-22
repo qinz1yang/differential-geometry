@@ -25,8 +25,6 @@ private theorem ae_norm_coefficient_mul_le {a : ℂ} {R B : ℝ}
   exact (norm_mul_le _ _).trans
     (mul_le_mul hw (P.norm_coe_le_norm w) (norm_nonneg _) hB)
 
-/-- Apply the literal disk Cauchy integral to a fixed bounded measurable coefficient
-times a continuous matrix field. The coefficient is unchanged. -/
 def boundedCoefficientCauchyTransform {a : ℂ} {R B : ℝ} (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
     (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -39,7 +37,6 @@ def boundedCoefficientCauchyTransform {a : ℂ} {R B : ℝ} (hR : 0 < R)
     (mul_nonneg hB (norm_nonneg P)) (ae_norm_coefficient_mul_le A hB hbound P)
 
 omit [CompleteSpace V] in
-/-- The coefficient transform uses the same coefficient and the explicit disk integral. -/
 theorem boundedCoefficientCauchyTransform_apply {a : ℂ} {R B : ℝ} (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
     (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -52,8 +49,6 @@ theorem boundedCoefficientCauchyTransform_apply {a : ℂ} {R B : ℝ} (hR : 0 < 
         ((z : ℂ) - (w : ℂ))⁻¹ • (A w * P w)
         ∂(volume.comap ((↑) : closedBall a R → ℂ)) := rfl
 
-/-- Banach contraction constructs a continuous integral solution for the same bounded
-measurable complex-linear coefficient, without a differentiability hypothesis. -/
 theorem exists_bounded_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
     (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -125,8 +120,6 @@ theorem exists_bounded_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
   simpa only [T, ContinuousMap.add_apply, ContinuousMap.one_apply,
     boundedCoefficientCauchyTransform_apply] using hz
 
-/-- Smallness constructs pointwise units of the continuous gauge, including at all
-disk points where the coefficient's almost-everywhere bound need not hold. -/
 theorem exists_unit_bounded_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
     (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))

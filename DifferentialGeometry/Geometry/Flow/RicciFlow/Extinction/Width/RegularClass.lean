@@ -8,7 +8,7 @@ universe u
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -90,4 +90,4 @@ theorem canonical_regularClass_existsUnique (g : SmoothRiemannianMetric ThreeMod
 
 end Canonical
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

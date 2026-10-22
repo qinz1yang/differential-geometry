@@ -2,26 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PinchRescale
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G4：整史归一化后的 event 与 final-extension 共同 pinching
-
-P6PinchRescaleP6X2 已生产 event slabs 的固定 Φ。本文件从同一初始 HI 和 records
-将 HI 传播到最后 stage 的初始 metric，再沿实际 incoming extension 传播。
-重标度年龄 a₀/c+t≥1 支付同一个 Φ；Φ 在 history、c、endpoint 和窗口之前固定。
-不把 event-only 结论当作 final slab 的供给，也不要求原尺度基点曲率趋无穷。
--/
-
 noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 同一个 admissible Φ 同时控制重标度 history 的 events 与任意真实 final extension。 -/
 theorem exists_rescaled_history_extension_pinching_CXSP :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (K : RetainedCoreHistory.{u}) (c : ℝ) (hc : 0 < c) (pF : CutoffParameters),
@@ -94,4 +84,4 @@ theorem exists_rescaled_history_extension_pinching_CXSP :
       rw [← heq]
       exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

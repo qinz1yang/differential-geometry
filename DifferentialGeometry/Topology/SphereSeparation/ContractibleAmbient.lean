@@ -152,7 +152,6 @@ theorem reducedSingularH0IsoInt_of_relativeH1
   obtain ⟨e⟩ := hrel
   exact ⟨(relativeH1IsoReducedH0 A hH1).symm ≪≫ e⟩
 
-
 theorem isZero_integerSingularHomology_one_of_contractible
     (X : Type) [TopologicalSpace X] [ContractibleSpace X] :
     IsZero (integerSingularHomology (TopCat.of X) 1) := by

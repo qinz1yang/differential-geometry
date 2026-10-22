@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaR4FrameR4K
 
-/-!
-# MTRS：R4 帧 hkappaC 体的中心归一化泛型版（`Rc`，后缀 `_MTR`；HOLD 件 `P6KappaR4FrameRcR4K` 的换行孪生，内容逐字）
-
-G2 `hkappaC_R4frame_of_fresh_R4K` 逐字前缀（σ 侧数据、hclose / hcompR 保持 `R` 形），加自由序列 `Rc` 与
-`R/2 < Rc < 2R`、`k + 1 ≤ Rc k`（R4NORM 取 `Rc = scalar(t, y′)`，接口同
-`hbcadC_R4center_Rc_R4B`）；结论 = hkappaC 槽体把 `R n` 全换 `Rc n`。内部：G1 body 以 `R := Rc`、
-`L := L/2`、`Cg := 8` 调用；hgood 窗 / 半径 / 阈值由
-`R ≤ 4Rc` 转换；hdy ⇐ hcompR（`1/√R ≤ (L/4)/√Rc`，`Rc ≤ 4R`、`L ≥ 8`）；窗口 `T ↦ 2T + 1`；hsepWK′ 取
-`C = 4Qb`（`2Qb·Rc < 4Qb·R`）；footprint `(L/2)/√Rc ≤ L/√R`。
-`Rc := R` 时即 G2（G2 独立证明，不经本文件）。
-原件 `P6KappaR4FrameRcR4K.lean`（R4KAP 生成器 gRc.py）：仅第 8 行注释拆行、三个声明名 `_R4K`→`_MTR`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,23 +8,21 @@ open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 因子 2（`_MTR`，PROVED）：`a ≤ 4b` ⇒ `√a ≤ 2√b`。 -/
 theorem sqrt_le_two_mul_sqrt_MTR {a b : ℝ} (h : a ≤ 4 * b) :
     Real.sqrt a ≤ 2 * Real.sqrt b := by
   have h1 : Real.sqrt a ≤ Real.sqrt (2 ^ 2 * b) := Real.sqrt_le_sqrt (by linarith)
   rwa [Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)] at h1
 
-/-- 因子 2 算术（`_MTR`，PROVED）：`R/2 < Rc < 2R`、`L ≥ 8` 下 R4 帧 `R ↔ Rc` 的五个换算。 -/
 theorem rc_factor_two_MTR {R Rc L T : ℝ} (hR : 0 < R) (hlo : R / 2 < Rc) (hhi : Rc < 2 * R)
     (hL8 : 8 ≤ L) (hT : 0 < T) :
     T / Rc ≤ 2 * T / R ∧ 1 / R < 3 / 4 * ((L / 2) ^ 2 / Rc) ∧
@@ -71,10 +56,9 @@ theorem rc_factor_two_MTR {R Rc L T : ℝ} (hR : 0 < R) (hlo : R / 2 < Rc) (hhi 
     calc (L / 2) ^ 2 * R = L ^ 2 * (R / 4) := by ring
       _ ≤ L ^ 2 * Rc := this
 
-/-- **R4 帧 hkappaC 体，中心归一化泛型版（`_MTR`，PROVED ⇐ driver 实际元组 + FRESH）**：见模块文档。 -/
 theorem hkappaC_R4frame_Rc_of_fresh_MTR :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters} {ε C1 : ℝ}
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -92,7 +76,7 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -324,9 +308,4 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
       (by linarith only [hbρ]) hctrl
   exact (hTRev.and (hφ.tendsto_atTop hmain)).mono fun n hn => hn.2 hn.1
 
-/-- consumer。 -/
-example : True := by
-  have := hkappaC_R4frame_Rc_of_fresh_MTR.{0}
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

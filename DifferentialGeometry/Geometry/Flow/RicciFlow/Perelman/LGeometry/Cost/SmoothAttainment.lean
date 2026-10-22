@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -82,4 +82,4 @@ theorem exists_contMDiff_lCost_minimizer
   rw [heq,← lLength_squareRootReparametrization_eq_lRegularizedAction S T (lRegularizedCurve S T x Z) τ hτ.le]
   exact hcost.trans (congrArg (fun z => lCost S T x z τ) hend)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

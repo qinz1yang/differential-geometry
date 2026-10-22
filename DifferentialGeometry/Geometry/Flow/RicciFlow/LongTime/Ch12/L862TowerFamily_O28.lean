@@ -1,29 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceSeeds_CX2
 
-/-!
-# CH12-O28 G2a: running the KL Lemma 86.2 induction inside one tower history
-
-`[FROZEN] CH12-O28`, FINDING 2.  A restarted subball at an earlier time `u < s.time` lives in the
-slice history `s.history`, which is *definitionally* the prefix of the tower history
-`sliceTowerHistory_CX2 s` (`slice_history_restrict_CX2`).  Running the minimal-bad-ball argument
-inside that single tower history avoids any transport across `ObservationTower.observe_restrict`
-(`SamePresentation`), for which no trace API exists.  This file supplies the two directions of glue:
-
-* `tracedFamily_to_restrict_O28` / `tracedFamily_slice_of_tower_O28`: a traced family along a
-  backward trace in the tower history gives the conclusion of `hG2c` in the slice history;
-* `sectional_slice_to_tower_O28`, `volume_slice_to_tower_O28`: the top-time hypotheses of
-  `hG2c` (sectional lower bound, Euclidean subball volumes) pass from the slice to the tower.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -31,7 +16,6 @@ section Restrict
 
 variable (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
 
-/-- A traced family along a backward trace of the source history restricts to the prefix. -/
 theorem tracedFamily_to_restrict_O28
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} (hat : a ≤ t)
     {x : ((H.restrict cut).stageAt t).Carrier} {ρ τ K : ℝ}
@@ -76,9 +60,8 @@ end Heq
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- The conclusion of `hG2c` at a slice, produced in the tower history of the slice. -/
 theorem tracedFamily_slice_of_tower_O28 (s : RegularSlice F.observation)
     {x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier} {ρ τ K c : ℝ}
     (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop_S8 s) (ha : (a : ℝ) = c)
@@ -111,7 +94,6 @@ theorem tracedFamily_slice_of_tower_O28 (s : RegularSlice F.observation)
     (sliceTowerTime_CX2 s) hat X' hfam
   exact ⟨a, hat, X, ha, hX⟩
 
-/-- The sectional hypothesis of `hG2c` at the slice top passes to the tower history. -/
 theorem sectional_slice_to_tower_O28 (s : RegularSlice F.observation)
     (t : Icc (0 : ℝ) s.history.horizon) (x0 : (s.history.stageAt t).Carrier) (r c : ℝ)
     (hsec : ∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage t) t) x0 r,
@@ -134,7 +116,6 @@ theorem sectional_slice_to_tower_O28 (s : RegularSlice F.observation)
   exact (sectional_heq_O28 (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq_CX2 H cut t q').symm).mp (hsec q' hq')
 
-/-- The Euclidean-subball volume hypothesis of `hG2c` passes to the tower history. -/
 theorem volume_slice_to_tower_O28 (s : RegularSlice F.observation)
     (t : Icc (0 : ℝ) s.history.horizon) (x0 : (s.history.stageAt t).Carrier) (r ε : ℝ)
     (hvol : ∀ z ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage t) t) x0 r,
@@ -163,4 +144,4 @@ theorem volume_slice_to_tower_O28 (s : RegularSlice F.observation)
 
 end Slice
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

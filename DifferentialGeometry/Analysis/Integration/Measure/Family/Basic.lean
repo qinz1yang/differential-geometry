@@ -12,7 +12,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Topology.Compactness.LocallyFinite
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Matrix
@@ -513,7 +512,6 @@ private lemma chartDensity_nonneg_of_base
     0 ≤ chartDensity (I := I) g α x := by
   unfold chartDensity
   exact Real.sqrt_nonneg _
-
 
 lemma per_chart_hasDerivAt
     [T2Space M] [CompactSpace M]

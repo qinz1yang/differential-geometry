@@ -4,27 +4,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Normed.Operator.Prod
 
-/-!
-# Euclidean kernel of the collar straightening (A3-c)
-
-Near a boundary point, in a half-space chart `z = (y, v)` with "height" `τ z ≥ 0`, the collar
-straightening replaces a `C¹` map `G` by the blend
-`X_δ = m + ρ (τ / δ) • (G - m)` of a model `m` (a first-order model of `G` along `τ = 0`) and `G`,
-with a cutoff `ρ` that is `1` on `[1, ∞)`. This file proves:
-
-* `hasFDerivWithinAt_collarBlend`: the derivative of the blend;
-* `collarBlend_close` (blend kernel): if on `{τ < δ}` the derivative of the model is close to
-  `G' z₀` and the model is `o(δ)`-close to `G`, then the blend is `C¹`-close to `G` near `z₀`
-  uniformly for small `δ` (the cutoff's derivative `ρ' / δ` is paid for by the `o(δ)`-closeness);
-* `collarBlend_hyp_of_jet` (jet estimate, product charts `E₁ × E₂`): the hypothesis of the kernel
-  for the model `m (y, v) = a y + B y v` whose data `a`, `B` approximate `G (·, 0)` and
-  `∂_v G (·, 0)`, using only that `G` is `C¹` up to `v = 0` (mean value theorem along `v`);
-* `injOn_of_hasFDerivWithinAt_close`, `injective_of_norm_sub_le`: a map whose derivative is close
-  to an injective linear map on a convex set is injective there, with injective derivatives;
-* `comp_collarBlend_close`: the estimate survives composition with a `C¹` map `Π` fixing `G`
-  (the tubular projection onto the boundary of the target).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,11 +18,9 @@ section Blend
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The collar blend `m + ρ (τ z / δ) • (G - m)`. -/
 def collarBlend (ρ : ℝ → ℝ) (τ : E →L[ℝ] ℝ) (δ : ℝ) (m G : E → F) (z : E) : F :=
   m z + ρ (τ z / δ) • (G z - m z)
 
-/-- The derivative of the collar blend, given derivatives `m'`, `G'` of `m`, `G`. -/
 def collarBlendDeriv (ρ : ℝ → ℝ) (τ : E →L[ℝ] ℝ) (δ : ℝ) (m G : E → F)
     (m' G' : E → E →L[ℝ] F) (z : E) : E →L[ℝ] F :=
   m' z + ρ (τ z / δ) • (G' z - m' z) + (deriv ρ (τ z / δ) / δ) • τ.smulRight (G z - m z)
@@ -68,7 +45,6 @@ theorem hasFDerivWithinAt_collarBlend {ρ : ℝ → ℝ} (hρ : Differentiable �
   rw [div_eq_mul_inv]
   module
 
-/-- **Blend kernel.** -/
 theorem collarBlend_close {ρ : ℝ → ℝ} {Cρ : ℝ} (hρ' : ∀ t, |deriv ρ t| ≤ Cρ)
     (hρ1 : ∀ t, 1 ≤ t → ρ t = 1) (hρd1 : ∀ t, 1 ≤ t → deriv ρ t = 0)
     (hρ01 : ∀ t, ρ t ∈ Icc (0 : ℝ) 1) (τ : E →L[ℝ] ℝ) {S : Set E} {z₀ : E}
@@ -154,7 +130,6 @@ section Jet
 variable {E₁ E₂ F : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂]
   [NormedSpace ℝ E₂] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The derivative of the jet model `(y, v) ↦ a y + B y v`. -/
 def jetModelDeriv (a' : E₁ →L[ℝ] F) (B : E₂ →L[ℝ] F) (B' : E₁ →L[ℝ] (E₂ →L[ℝ] F)) (v : E₂) :
     (E₁ × E₂) →L[ℝ] F :=
   (a' + B'.flip v).comp (ContinuousLinearMap.fst ℝ E₁ E₂) +
@@ -194,10 +169,6 @@ theorem norm_comp_fst_add_comp_snd_sub_le (L : (E₁ × E₂) →L[ℝ] F) (P : 
   · exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       (mul_le_of_le_one_right (norm_nonneg _) (ContinuousLinearMap.norm_snd_le ℝ E₁ E₂))
 
-/-- **Jet estimate.** For `G` that is `C¹` on `ball y₀ r₁ ×ˢ C₂` (`C₂` convex, `0 ∈ C₂`, the height
-`τ` controlling the norm on `C₂`), and a model `a y + B y v` whose data converge to `G (·, 0)` (at
-rate `o(δ)`) and to the derivative of `G` at `(y₀, 0)`, with `B` having bounded derivative, the
-hypothesis of `collarBlend_close` holds. -/
 theorem collarBlend_hyp_of_jet (τ : E₂ →L[ℝ] ℝ) {C₂ : Set E₂} (hC₂ : Convex ℝ C₂)
     (h0 : (0 : E₂) ∈ C₂) {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ : ∀ v ∈ C₂, ‖v‖ ≤ κ * τ v) {y₀ : E₁}
     {r₁ : ℝ}
@@ -249,7 +220,7 @@ theorem collarBlend_hyp_of_jet (τ : E₂ →L[ℝ] ℝ) {C₂ : Set E₂} (hC�
   have hδj := hδpos j
   have hC0 : 0 ≤ C := le_trans (norm_nonneg (B' j y)) (hjBC y hyC)
   constructor
-  · -- derivative
+  ·
     have h1 := norm_comp_fst_add_comp_snd_sub_le (G' (y₀, 0)) (a' j y + (B' j y).flip v) (B j y)
     have h2 : ‖a' j y + (B' j y).flip v - (G' (y₀, 0)).comp (ContinuousLinearMap.inl ℝ E₁ E₂)‖ ≤
         ε₁ + C * (κ * δ j) := by
@@ -270,7 +241,7 @@ theorem collarBlend_hyp_of_jet (τ : E₂ →L[ℝ] ℝ) {C₂ : Set E₂} (hC�
           rw [mul_div_assoc', div_le_iff₀ hKpos]
           nlinarith
         linarith
-  · -- value
+  ·
     have hT : Convex ℝ ((ball y₀ r₁ ×ˢ C₂) ∩ ball (y₀, 0) (min (min ra rb) (min rG rC))) :=
       ((convex_ball y₀ r₁).prod hC₂).inter (convex_ball _ _)
     have hy0mem : (y, (0 : E₂)) ∈ (ball y₀ r₁ ×ˢ C₂) ∩ ball (y₀, 0) (min (min ra rb) (min rG rC)) := by
@@ -317,7 +288,6 @@ section Injective
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- A linear map close to an injective (antilipschitz) linear map is injective. -/
 theorem injective_of_norm_sub_le {L T : E →L[ℝ] F} {c : ℝ} (hc : 0 < c)
     (hL : ∀ v, c * ‖v‖ ≤ ‖L v‖) (hT : ‖T - L‖ ≤ c / 2) : Function.Injective T := by
   intro v w hvw
@@ -330,8 +300,6 @@ theorem injective_of_norm_sub_le {L T : E →L[ℝ] F} {c : ℝ} (hc : 0 < c)
   have : ‖v - w‖ = 0 := by nlinarith [norm_nonneg (v - w)]
   exact sub_eq_zero.mp (norm_eq_zero.mp this)
 
-/-- A map whose derivative on a convex set stays within `c / 2` of an antilipschitz linear map
-`L` (constant `c`) is injective there. -/
 theorem injOn_of_hasFDerivWithinAt_close {s : Set E} (hs : Convex ℝ s) {f : E → F}
     {f' : E → E →L[ℝ] F} (hf : ∀ z ∈ s, HasFDerivWithinAt f (f' z) s z) {L : E →L[ℝ] F}
     {c : ℝ} (hc : 0 < c) (hL : ∀ v, c * ‖v‖ ≤ ‖L v‖) (hclose : ∀ z ∈ s, ‖f' z - L‖ ≤ c / 2) :
@@ -343,8 +311,6 @@ theorem injOn_of_hasFDerivWithinAt_close {s : Set E} (hs : Convex ℝ s) {f : E 
   have : ‖z₂ - z₁‖ = 0 := by nlinarith [norm_nonneg (z₂ - z₁)]
   exact (sub_eq_zero.mp (norm_eq_zero.mp this)).symm
 
-/-- Composition of a blend estimate with a `C¹` map `Π` (derivative `Π'` continuous at `G z₀`)
-that fixes `G` to first order at `z₀`. -/
 theorem comp_collarBlend_close {S : Set E} {z₀ : E} {G : E → F} (hGc : ContinuousWithinAt G S z₀)
     {L : E →L[ℝ] F} {X : ℕ → E → F} {X' : ℕ → E → E →L[ℝ] F} {δ : ℕ → ℝ}
     (hδ : ∀ᶠ j in atTop, δ j ≤ 1)
@@ -362,7 +328,6 @@ theorem comp_collarBlend_close {S : Set E} {z₀ : E} {G : E → F} (hGc : Conti
   have hηpos : 0 < η := lt_min one_pos (div_pos hε (by positivity))
   set ζ : ℝ := min 1 (ε / (2 * Bd)) with hζ
   have hζpos : 0 < ζ := lt_min one_pos (div_pos hε (by positivity))
-  -- continuity of P' at G z₀
   obtain ⟨ρ₁, hρ₁, hPc⟩ := Metric.continuousAt_iff.mp hP' ζ hζpos
   obtain ⟨ρ₂, hρ₂, hGcont⟩ := Metric.continuousWithinAt_iff.mp hGc (ρ₁ / 2) (half_pos hρ₁)
   obtain ⟨r, hr, hev⟩ := hX (min η (ρ₁ / 2)) (lt_min hηpos (half_pos hρ₁))

@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnSpecCH2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResEngineSupplyT0K
 
-/-!
-# FSUP W3：final 帧 hnot producer 的单一元组（`(ε, Ctd)` 定出，后缀 `_FS`）
-
-`P6HnrTupleMJ` 的 final 孪生：`hnotK_final_cww_at_CH2`（`hnotK_final_cww_P6HN` 在 `csHN / ctHN` 处的显式规格，
-元组 `(Cb Rn ζ δ₀ m₀)` 只依赖 `(ε, C)`）标准化成 T0K 供给直接可用的单一元组 `(Nf ζ Rn δ₀ m₀)`：
-`Nf = Cb⁻¹`，`ζ ≤ 1/(n+1)`，`Rn ≥ max (n+1) (transitionEnd + 11)`，`δ₀ ≤ 1/(n+1)`，`m₀ ≥ n+2`。
-* `hnotPackExF_FS`（PROVED）：存在性 + 数值规格 + final hnotK 在标准化元组处的结论；
-* `hnotNfF_FS … hnotmF_FS` / `hnotPackF_spec_FS`：分量与规格；
-* `thetaF_FS`：T0K 供给在该元组处的 `Θ`。
-元组固定后再取 Θ，不是 `∀` 元组形；无新 binder / Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,22 +8,21 @@ noncomputable section
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **单一元组的存在性与标准化规格（final，`_FS`，PROVED）**。 -/
 theorem hnotPackExF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
     ∃ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Nf n) ∧ (∀ n, 0 < ζ n) ∧ (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, StandardCap.transitionEnd + 11 ≤ Rn n) ∧
       (∀ n, 0 < δ₀ n) ∧ (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, GC.LongTime.Ch11.csHN_CH2.{u} ε ≤ C1' →
-      GC.LongTime.Ch11.csHN_CH2.{u} ε ≤ C2' → GC.LongTime.Ch11.ctHN_CH2.{u} ε ≤ Ctime' →
+    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C1' →
+      DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C2' → DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} ε ≤ Ctime' →
     ∀ {K : ℕ → RetainedCoreHistory.{u}} {Tn : ℕ → ℝ}
       (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier),
@@ -86,29 +73,23 @@ theorem hnotPackExF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ
     (fun n => (le_max_left _ _).trans (hrad n)) hord hQ hD1 hDF
     (fun n i hi b => (inv_mul_le_iff₀ (hCb n).1).mp (hbirth n i hi b)) hbirthA hsel
 
-/-- 元组的 `Nf` 分量。 -/
 def hnotNfF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (hnotPackExF_FS.{u} hε hε' Ctd)
 
-/-- 元组的 `ζ` 分量。 -/
 def hnotζF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (Classical.choose_spec (hnotPackExF_FS.{u} hε hε' Ctd))
 
-/-- 元组的 `Rn` 分量。 -/
 def hnotRnF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (hnotPackExF_FS.{u} hε hε' Ctd)))
 
-/-- 元组的 `δ₀` 分量。 -/
 def hnotδF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (hnotPackExF_FS.{u} hε hε' Ctd))))
 
-/-- 元组的 `m₀` 分量。 -/
 def hnotmF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℕ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (hnotPackExF_FS.{u} hε hε' Ctd)))))
 
-/-- **标准化规格（final，`_FS`，PROVED）**。 -/
 theorem hnotPackF_spec_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
     (∀ n, 0 < hnotNfF_FS.{u} hε hε' Ctd n) ∧ (∀ n, 0 < hnotζF_FS.{u} hε hε' Ctd n) ∧
       (∀ n : ℕ, hnotζF_FS.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -122,11 +103,9 @@ theorem hnotPackF_spec_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : 
   exact ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1, hs.2.2.2.2.1, hs.2.2.2.2.2.1, hs.2.2.2.2.2.2.1,
     hs.2.2.2.2.2.2.2.1⟩
 
-/-- **供给阈值 Θ（final，`_FS`）**：T0K 供给 `drvResE_records_of_engine_T0K` 在 `(ε, Ctd)` 定出的单一
-元组处的 `Θ`。 -/
-def thetaF_FS {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {q : CutoffParameters} (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+def thetaF_FS {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {q : CutoffParameters} (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -144,4 +123,4 @@ def thetaF_FS {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawS
     (hnotδF_FS.{u} hε hε' Ctd) (hnotmF_FS.{u} hε hε' Ctd)
     (hnotPackF_spec_FS.{u} hε hε' Ctd).2.1 (hnotPackF_spec_FS.{u} hε hε' Ctd).2.2.2.2.2.1)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

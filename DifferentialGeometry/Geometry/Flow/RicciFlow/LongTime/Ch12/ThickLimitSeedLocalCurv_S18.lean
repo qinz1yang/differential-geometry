@@ -7,13 +7,6 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 
-/-!
-# CH12-S18 / V1a, group C: uniform sectional lower bound on `Φ_k(K)`
-
-Canonical `C²` convergence gives, for a compact `K` of the limit, eventually a uniform bound on
-`curvDerivNorm 0` of the actual metrics on `Φ_k(K)`, hence a uniform sectional lower bound.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -21,7 +14,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
@@ -154,7 +147,6 @@ theorem exists_eventually_curvDerivNorm_le_on_compact_S18
     n ^ 2 * delta * (Real.sqrt (Tensor0SBundle.normSq0S gU xu 4 (metricRm04At gU xu)) + 360)) ≤ _
   nlinarith [hmul, hdC, hcurv]
 
-/-- Uniform sectional lower bound on `Φ_k(K)` from canonical `C²` convergence. -/
 theorem exists_eventually_sectional_lower_on_compact_S18
     (hconv : ∀ K : Set L.M, IsCompact K →
       metricSourceConvergesOn (I := I) Phi (CanonicalMetricCompactness.canonicalSourceData Phi) K 2)

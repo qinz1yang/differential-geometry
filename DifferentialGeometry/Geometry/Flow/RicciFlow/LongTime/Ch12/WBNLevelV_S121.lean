@@ -2,22 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevel_S98
 
 set_option autoImplicit false
 
-/-!
-# CH12-S121 / G2: `wbN_S121` — `wbN_S98` with the Shi premise restricted to `V = ball (2R - ℓ/2)` and `h0 : j ≤ k + 3`
-
-(O3 of the S110 handover: `hReferenceJets_S81` is applied with `V := {x | x ∈ ball (2R - ℓ/2)}` instead of `univ`;
-lead ruling A (S122 finding): the initial-time clause `h0` runs over `j ≤ k + 3`.)
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0 < R) (hε : 0 < ε)
     {KShi : ℝ} (hKShi : 0 ≤ KShi) :
@@ -101,7 +94,6 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
     hη_positive, hη_le_half, ?_⟩
   intro N _ _ _ _ _ g f t ht hF hinj hLF hShi h0 hC0 hdef
   obtain ⟨D, S', hS, hreg, hgram, hmet⟩ := hLF
-  -- two-sided metric bound on `↥U`
   have hbd : ∀ r ∈ Icc t (2 * t), ∀ x : U, ∀ v : TangentSpace (𝓡 3) x,
       (1 / 2) * (r * H.metric.inner x v v) ≤ (pullbackRestrict_S57 H (g r) f U hF hinj).inner x v v ∧
       (pullbackRestrict_S57 H (g r) f U hF hinj).inner x v v ≤
@@ -231,7 +223,6 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
         (ballLevel_succ_subset_S82_trans H U hR (k + 1) hy))) (min_le_right _ _))
     j hj s hs ⟨p, hpU⟩ (ball_subset_ballLevel_S82 H U hR (k + 1) (x := ⟨p, hpU⟩) hp)
 
-/-- `wbN_S121` with the Shi premise discharged by the frozen binder `[FROZEN v2] CH12-S121 hShi` (producer: S122). -/
 theorem wbN_of_hShi_S121
     (hShi : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ), 0 < R → 0 < ε →
       ∃ KShi : ℝ, 0 ≤ KShi ∧ ∀ δ' η₀ : ℝ, 0 < δ' → δ' ≤ 1 → 0 < η₀ → η₀ ≤ 1 / 2 →
@@ -299,4 +290,4 @@ theorem wbN_of_hShi_S121
   exact hmain g f t ht hF hinj hLF (hS δ' η₀ hδ hδ1 hη hη1 g f t ht hF hinj hLF h0 hC0 hdef)
     h0 hC0 hdef
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

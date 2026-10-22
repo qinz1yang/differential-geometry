@@ -1,9 +1,10 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u
-namespace GC.Group
+namespace DifferentialGeometry.GroupTheory
 open DifferentialGeometry.Algebra.Group
 
 theorem isFreeFactor_of_injective_over_inl {A B S : Type u}
@@ -37,4 +38,4 @@ theorem freeFactor_equiv_of_indecomposable {A S : Type u}
     exact ⟨((MulEquiv.coprodPUnit A).symm.trans
       ((MulEquiv.refl A).coprodCongr q.symm)).trans e.symm⟩
 
-end GC.Group
+end DifferentialGeometry.GroupTheory

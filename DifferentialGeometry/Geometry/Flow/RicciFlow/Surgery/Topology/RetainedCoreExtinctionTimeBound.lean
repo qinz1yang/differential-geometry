@@ -7,12 +7,12 @@ noncomputable section
 
 open scoped Topology Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 theorem hasExtinctObservationTower_of_retainedCoreTower_scalarLowerBound
     {M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3}
@@ -58,4 +58,4 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_scalarLowerBo
     (hasExtinctObservationTower_of_retainedCoreTower_scalarLowerBound T hbfr hctrl parameters
       cutoff hc hscalar)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

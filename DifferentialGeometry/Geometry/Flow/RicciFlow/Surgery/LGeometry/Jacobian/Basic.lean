@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Matrix
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong (covDerivAlong)
@@ -78,12 +78,12 @@ theorem isLRegularizedJacobi_mfderiv_of_contMDiffOn (S : SolutionOn (I := I) (M 
   · simp only [f, zero_smul, add_zero]
   · exact lVelocity_affine_eq_mfderiv hV hK hβ hZ₀ B hr
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure (paramGramMatrix paramDensity paramGramMatrix_apply)
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong (chartRepAt)
@@ -495,4 +495,4 @@ theorem tendsto_historyLJacobianDensity_seam (hw : Real.sqrt (T - H.time i.succ)
 
 end Seam
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

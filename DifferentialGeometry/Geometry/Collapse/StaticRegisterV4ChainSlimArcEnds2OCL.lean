@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds74
 
-/-!
-# Draft 74, S0 on the member: the free end datum with the defining function exposed
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN6), G1 (kernel part, suffix `_OCL`). Strengthenings of the G35
-kernels `exists_freeEnd74` and `ArcEnds74.exists_of_ends74` (those files are untouched):
-
-* `exists_freeEnd2_OCL`: the free end data of an `X`-side regular defining function `h` on an
-  open `U`, with the end function `fn` EXPLICIT: `fn = h ∘ φ⁻¹`;
-* `ArcEnds74.exists_of_ends2_OCL`: `ArcEnds74` from end-by-end data together with a property of
-  the end function of every free end, which the produced record satisfies.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +7,10 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -33,10 +21,6 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ 
 section Free
 
 omit [IsManifold I3 ∞ X] in
-/-- **The free end data of a regular defining function, with `fn = h ∘ φ⁻¹`.** An open `U ⊆ X`
-with a function `h`, smooth on `U` with onto differential, `{h = 0} ∩ U = Bf` and
-`A ∩ U = {h ≤ 0} ∩ U`, gives on a carrier without boundary the open set `φ(U)` and the five
-clauses of a free end of an arc for the function `h ∘ φ⁻¹` itself. -/
 theorem exists_freeEnd2_OCL (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     (hW : W.model.boundary W.Carrier = ∅) {U : Set X} {h : X → ℝ} (hU : IsOpen U)
     (hh : ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ h U)
@@ -97,10 +81,6 @@ section Arcs
 
 variable {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
 
-/-- **`ArcEnds74` from end-by-end data, with a property of the free end functions**: for each
-end `b` a classification, a defining function and a neighbourhood with the clauses of
-`ArcEnds74`, and for a free end the property `Q b fn`; the produced record satisfies `Q b` at the
-end function of every free end. -/
 theorem ArcEnds74.exists_of_ends2_OCL {pieceSet : Set W.Carrier}
     {slice : Bool → Set W.Carrier} (Q : Bool → (W.Carrier → ℝ) → Prop)
     (h : ∀ b : Bool, ∃ (k : Option (NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
@@ -127,4 +107,4 @@ theorem ArcEnds74.exists_of_ends2_OCL {pieceSet : Set W.Carrier}
 
 end Arcs
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

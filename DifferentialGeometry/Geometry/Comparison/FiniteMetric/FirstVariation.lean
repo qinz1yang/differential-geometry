@@ -2,10 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirection
 import Mathlib.Topology.MetricSpace.Sequences
 import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
 
-/-!
-# First variation of the distance to a closed set for a metric of finite order (CM3.c)
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- A curve with velocity `X` at `0`, read in the chart at `γ 0`. -/
 theorem hasDerivAt_extChartAt_comp_of_hasMFDerivAt {γ : ℝ → M} {X : E}
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight X)) :
     HasDerivAt (fun t => extChartAt I (γ 0) (γ t)) X 0 := by
@@ -42,8 +37,6 @@ theorem hasDerivAt_extChartAt_comp_of_hasMFDerivAt {γ : ℝ → M} {X : E}
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- The chord estimate: `N_x(w + δ X) ≤ 1 + η/2 + δ b + δ² g_x(X, X)/2` when `g_x(w, w) ≤ 1 + η`
-and `g_x(w, X) ≤ b`. -/
 theorem finiteMetricSeminormAt_add_smul_le {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M) {w X : E}
     {δ η b : ℝ} (hw : g.inner x w w ≤ 1 + η) (hwX : g.inner x w X ≤ b) (hδ : 0 ≤ δ) :
@@ -71,7 +64,6 @@ theorem finiteMetricSeminormAt_add_smul_le {n : ℕ∞ω}
   · nlinarith
   · nlinarith [sq_nonneg (η / 2 + δ * b + δ ^ 2 * g.inner x X X / 2)]
 
-/-- The arithmetic of the chord estimate (upper half of the first variation). -/
 theorem firstVariation_upper_arith {κ s t δ a NX CN e₁ e₂ Nv c m : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hδ : 0 < δ) (hsδ : s * δ = t) (hNv : s * Nv ≤ s - t * a + t * (δ * NX) / 2)
     (hκ1 : 1 < κ) (hκ2 : κ ≤ 2) (hκa : (κ - 1) * (1 + |a| * δ) ≤ m * δ / 4)
@@ -115,7 +107,6 @@ theorem firstVariation_upper_arith {κ s t δ a NX CN e₁ e₂ Nv c m : ℝ} (h
   have hc : t * c = t * m - t * a := by rw [hm]; ring
   linarith
 
-/-- The arithmetic of the chord estimate (lower half of the first variation). -/
 theorem firstVariation_lower_arith {κ s t δ a η NX CN e₁ e₂ Nv m : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hδ : 0 < δ) (hsδ : s * δ = t)
     (hNv : s * Nv ≤ s * (1 + η / 2) + t * (a + η) + t * (δ * NX) / 2)
@@ -169,7 +160,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifol
 variable {r : ℕ∞}
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **CM3.c, upper half** (first variation, Dini form), at a named base point `x = γ 0`. -/
 theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -192,7 +182,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
   set CN := Real.sqrt ‖finiteMetricFormAt g x‖ with hCN
   have hCN0 : 0 ≤ CN := Real.sqrt_nonneg _
   have hNle : ∀ w : E, N w ≤ CN * ‖w‖ := finiteMetricSeminormAt_le_mul_norm g x
-  -- parameters
   set δ : ℝ := m / (4 * (NX + 1)) with hδ
   have hδpos : 0 < δ := by positivity
   have hδNX : δ * NX ≤ m / 4 := by
@@ -222,7 +211,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     rw [h2]
     have h3 : CN / (CN + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
     nlinarith
-  -- the chart kernels
   obtain ⟨ρ, hρ, hρt, hK1⟩ := exists_ball_dist_chart_symm_le_finite g hnorm x hκ1
   obtain ⟨W, hW, δ₂, hδ₂, hexp⟩ :=
     exists_nhds_chart_geodesicFlow_expansion g hr1 (⟨x, u⟩ : TangentBundle I M) hε₂pos
@@ -233,7 +221,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     hux.trans huE.symm
   have hγd := hasDerivAt_extChartAt_comp_of_hasMFDerivAt hγ
   rw [hγ0] at hγd
-  -- eventual facts for `t`
   have hlo := (hasDerivAt_iff_isLittleO.mp hγd).def hε₁pos
   have hsrc : ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ (chartAt H x).source :=
     hγ.continuousAt.preimage_mem_nhds
@@ -258,14 +245,12 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     htlt.trans_le (min_le_right _ _)
   obtain ⟨hdom, -, hexps⟩ := hexp _ (mem_of_mem_nhds hW) s ⟨hspos.le, hsδ₂⟩
   rw [hux'] at hexps
-  -- the geodesic point
   set cs := g.expMap (⟨x, s • u⟩ : TangentBundle I M) with hcs
   have hcs' : cs = (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) s).proj :=
     g.expMap_smul_eq_proj_geodesicFlow hr1 x u s hdom
   have hcsrc : cs ∈ (chartAt H x).source := by
     rw [hcs']
     exact (hexp _ (mem_of_mem_nhds hW) s ⟨hspos.le, hsδ₂⟩).2.1
-  -- positions in the chart
   have hγt : ‖φ (γ t) - φ x - t • X‖ ≤ ε₁ * t := by
     have := hlot
     rw [hγ0] at this
@@ -304,7 +289,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     have h := hK1 _ hball1 _ hball2
     rwa [φ.left_inv (by rw [hφ, extChartAt_source]; exact hsrct),
       φ.left_inv (by rw [hφ, extChartAt_source]; exact hcsrc)] at h
-  -- the chord
   have hchord : N (uE + δ • (-X)) ≤ 1 + 0 / 2 + δ * (-a) + δ ^ 2 * NX / 2 := by
     have h := finiteMetricSeminormAt_add_smul_le g x (w := uE) (X := -X) (η := 0) (b := -a)
       (by rw [huE, hu.1]; norm_num) (by
@@ -329,7 +313,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     have h1 := Metric.infDist_le_infDist_add_dist (x := γ t) (y := cs) (s := S)
     have h2 := (infDist_expMap_smul_le_finite g hr hnorm hu ⟨hspos.le, hsd⟩).1
     linarith
-  -- arithmetic
   have hA : s * N (uE + δ • (-X)) ≤ s - t * a + t * (δ * NX) / 2 := by
     have := mul_le_mul_of_nonneg_left hchord hspos.le
     have e1 : s * (1 + 0 / 2 + δ * -a + δ ^ 2 * NX / 2) =
@@ -342,10 +325,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
   have h5 := mul_le_mul_of_nonneg_left hNdiff hκ0
   linarith
 
-
-/-- **CM3.c, lower half** (first variation, Dini form), at a named base point `x = γ 0`: if
-`c < -g(u, X)` for EVERY minimizing direction `u` at `x`, then eventually
-`t c ≤ d_S(γ t) - d_S(x)` for `t → 0⁺`. -/
 theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -422,7 +401,6 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   have huInf : uInf ∈ finiteMinimizingDirectionsTo g S x :=
     mem_finiteMinimizingDirectionsTo_of_tendsto g hr hnorm hS
       (p := fun n => (⟨y n, u (ψ n)⟩ : TangentBundle I M)) (fun n => hu (ψ n)) hplim
-  -- parameters
   set a := g.inner x uInf X with ha
   set m := -a - c with hm
   have hmpos : 0 < m := sub_pos.mpr (hc uInf huInf)
@@ -467,7 +445,6 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   have hLpos : 0 < L := by positivity
   set t₀ : ℝ := min (δ * min δ₂ (min (d / 2) (ρ / (2 * L)))) (ρ / (2 * L)) with ht₀
   have ht₀pos : 0 < t₀ := by positivity
-  -- eventual facts along the subsequence
   have hlo := (hasDerivAt_iff_isLittleO.mp hγd).def hε₁pos
   have hdlim : Tendsto (fun n => Metric.infDist (y n) S) atTop (𝓝 d) :=
     ((Metric.continuous_infDist_pt S).tendsto x).comp hylim
@@ -492,7 +469,6 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   obtain ⟨n, hlon, htn, hdn, hWn, hg1, hg2, hun⟩ := hev.exists
   rw [hγ0] at hlon
   simp only [sub_zero] at hlon
-  -- the point and the chord
   set τ := t' (ψ n) with hτ
   have hτpos : 0 < τ := (ht'good (ψ n)).1
   set s := τ / δ with hs
@@ -585,8 +561,6 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   linarith only [key, h5, hdist, hcsS, htri]
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **CM3.c, upper half** (first variation, Dini form). For every minimizing direction `u` at
-`γ 0 ∉ S` and every `c > -g(u, X)`, eventually `d_S(γ t) - d_S(γ 0) ≤ t c` for `t → 0⁺`. -/
 theorem eventually_infDist_sub_le_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -598,7 +572,6 @@ theorem eventually_infDist_sub_le_finite [CompleteSpace M]
     ∀ᶠ t in 𝓝[>] (0 : ℝ), Metric.infDist (γ t) S - Metric.infDist (γ 0) S ≤ t * c :=
   eventually_infDist_sub_le_finite_of_eq g hr hnorm hS hSne rfl hγ hx hu hc
 
-/-- **CM3.c** at a named base point `x = γ 0`. -/
 theorem hasDerivWithinAt_infDist_finite_of_eq [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -634,8 +607,6 @@ theorem hasDerivWithinAt_infDist_finite_of_eq [CompleteSpace M]
     rw [slope_def_field, sub_zero, hF0, div_lt_iff₀ htp]
     nlinarith
 
-/-- **CM3.c** (frozen form): the right derivative of `t ↦ d_S(γ t)` at `0` is
-`-max_{u ∈ V_{γ 0}(S)} g(u, X)`. -/
 theorem hasDerivWithinAt_infDist_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -649,7 +620,6 @@ theorem hasDerivWithinAt_infDist_finite [CompleteSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] in
-/-- A curve run backwards: velocity `-X`. -/
 theorem hasMFDerivAt_comp_neg {γ : ℝ → M} {X : E}
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight X)) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I (fun t => γ (-t)) 0 ((1 : ℝ →L[ℝ] ℝ).smulRight (-X)) := by
@@ -663,8 +633,6 @@ theorem hasMFDerivAt_comp_neg {γ : ℝ → M} {X : E}
     ext; simp
   exact h.congr_mfderiv e
 
-/-- **CM3.c, left derivative**: the left derivative of `t ↦ d_S(γ t)` at `0` is
-`-min_{u ∈ V_{γ 0}(S)} g(u, X)`. -/
 theorem hasDerivWithinAt_Iic_infDist_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -703,8 +671,6 @@ theorem hasDerivWithinAt_Iic_infDist_finite [CompleteSpace M]
   · simp
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **CM3.c, integrated upper bound**: if along `γ` (with velocity `X t`) some minimizing direction
-satisfies `-g(u, X t) ≤ B` at every time of `[a, b)`, then `d_S(γ b) - d_S(γ a) ≤ B (b - a)`. -/
 theorem infDist_sub_le_of_forall_exists_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -740,8 +706,6 @@ theorem infDist_sub_le_of_forall_exists_finite [CompleteSpace M]
   change Metric.infDist (γ s) S - Metric.infDist (γ t) S ≤ c * (s - t)
   linarith
 
-/-- **CM3.c, integrated lower bound**: if `B ≤ -g(u, X t)` for EVERY minimizing direction at every
-time of `[a, b)`, then `B (b - a) ≤ d_S(γ b) - d_S(γ a)`. -/
 theorem le_infDist_sub_of_forall_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

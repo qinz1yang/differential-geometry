@@ -1,14 +1,6 @@
 import Mathlib.Analysis.Normed.Affine.Isometry
 import Mathlib.Algebra.Module.Submodule.Lattice
 
-/-!
-# Actual translation subgroups of Euclidean affine groups
-
-The translation vectors and the linear-part kernel are constructed from the given affine group.
-Conjugation transports a translation by the actual linear part. Bounded orbit finiteness passes
-to the actual translation vectors without any full-rank or finite-index premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

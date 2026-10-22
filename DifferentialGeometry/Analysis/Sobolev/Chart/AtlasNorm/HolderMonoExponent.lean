@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

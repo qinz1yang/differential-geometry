@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 
-
 noncomputable section
 
 open DifferentialGeometry.Analysis.Sobolev

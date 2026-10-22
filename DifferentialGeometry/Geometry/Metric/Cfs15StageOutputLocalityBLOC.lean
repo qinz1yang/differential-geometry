@@ -1,30 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
-/-!
-# The locality kernel of BCG04 / BCG05 on one native stage output
-
-Blueprint `master207B.tex`, BCG04 (B:9132, global physical boundary-block isolation) and BCG05
-(B:9202, exact boundary marker at every contributing plane); external draft 61 §3.4–3.5,
-disposition D61-8. Both proofs read the WHOLE contributor window of the smoothing at the original
-stage core point `x`: every selected centre `i` with `B̄(i, 80ε⁻¹r_i) ∩ B(x, 8ε⁻¹r_x) ≠ ∅` (not only
-the centres whose weight is nonzero at the input). This file turns GAF03's three-level locality
-`Cfs15StageOutput.locality_C15` (stated with a submodule `Kk` and a vector `c`) into the form the two
-rows consume, for an arbitrary continuous linear map `J : H →L[ℝ] F` (the projection `J_b` onto a
-whole boundary block) and a value `c : F`:
-
-* `Cfs15StageOutput.exists_contributor_BLOC`: the window at `x ∈ S` is never empty.
-* `Cfs15StageOutput.affine_locality_BLOC`: if every contributor `i` of the window has `J i = c`
-  and plane `P i ≤ ker J`, then `J ∘ η = J − c` on `B(x, 8ε⁻¹r_x)`, `J ≡ c` on the native zero set
-  there, and on `B(x, r_x)` the ambient nearest map `a`, the nearest map `p` and `D a` satisfy
-  `J (a z) = c`, `J (p z) = c`, `J ∘ D a(z) = 0`.
-* `linear_kernel_BLOC` (`c = 0`: everything lands in `ker J`, BCG04's form) and
-  `scalar_marker_BLOC` (`F = ℝ`, `c = 1`: BCG05's scalar marker `v_b`; only the scalar kernel, the
-  height direction stays free); `_of_cloud_BLOC` forms with the contributor hypotheses on `S`.
-
-The rows' binding (contributors' actual support lists and model preimages give `J_b y = 0`,
-`L_y ⊆ ker J_b`, resp. `v_b y = 1`, `L_y ⊆ ker v_b`) belongs to the boundary chain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,12 +7,11 @@ noncomputable section
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- `J ∘ π_{(ker J)ᗮ} = J` for a continuous linear map on a finite-dimensional space. -/
 theorem clm_apply_starProjection_kerOrth_BLOC (J : H →L[ℝ] F) (w : H) :
     J ((LinearMap.ker (J : H →ₗ[ℝ] F))ᗮ.starProjection w) = J w := by
   have h := Submodule.sub_starProjection_mem_orthogonal
@@ -51,8 +25,6 @@ namespace Cfs15StageOutput
 
 variable {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-/-- **The contributor window is never empty**: for `x ∈ S` some selected centre `i` has
-`x ∈ B̄(i, 80ε⁻¹r_i) ∩ B(x, 8ε⁻¹r_x)` (the tube covers `x`). -/
 theorem exists_contributor_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S) :
     ∃ i ∈ O.I, x ∈ closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x) := by
   have hrx := O.radius_pos x hx
@@ -66,10 +38,6 @@ theorem exists_contributor_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
   have h2 : 0 < ε⁻¹ * r i := by positivity
   linarith
 
-/-- **The affine locality kernel** (BCG04 / BCG05 at one stage). If every contributor `i` of the
-whole window at `x ∈ S` (`B̄(i, 80ε⁻¹r_i) ∩ B(x, 8ε⁻¹r_x) ≠ ∅`) has `J i = c` and `P i ≤ ker J`,
-then: `J (η z) = J z − c` on `B(x, 8ε⁻¹r_x)`; `J w = c` on `Z ∩ B(x, 8ε⁻¹r_x)`; and on `B(x, r_x)`:
-`J (a z) = c`, `J (p z) = c` for the nearest map, and `J ∘ D a(z) = 0`. -/
 theorem affine_locality_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
     (J : H →L[ℝ] F) (c : F)
     (hcontrib : ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
@@ -110,9 +78,6 @@ theorem affine_locality_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (h
     rw [← hcomp, hev.fderiv_eq]
     exact fderiv_const_apply c
 
-/-- **BCG04's linear kernel** (`c = 0`): if every contributor `i` of the whole window at `x ∈ S`
-has `J i = 0` and `P i ≤ ker J`, then `J ∘ η = J` on `B(x, 8ε⁻¹r_x)`, the native zero set there lies
-in `ker J`, and on `B(x, r_x)` the outputs `a z` and `p z` lie in `ker J` and `J ∘ D a(z) = 0`. -/
 theorem linear_kernel_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
     (J : H →L[ℝ] F)
     (hcontrib : ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
@@ -127,9 +92,6 @@ theorem linear_kernel_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx 
   exact ⟨fun z hz => by rw [h1 z hz, sub_zero], fun w hw => h2 w hw, fun z hz => h3 z hz,
     fun z hzΩ hz => h4 z hzΩ hz, h5⟩
 
-/-- **BCG05's scalar marker kernel** (`F = ℝ`, `c = 1`): if every contributor `i` of the whole
-window at `x ∈ S` has `v i = 1` and `P i ≤ ker v`, then `v ∘ η = v − 1` on `B(x, 8ε⁻¹r_x)`, `v ≡ 1`
-on the native zero set there, and on `B(x, r_x)`: `v (a z) = 1`, `v (p z) = 1`, `v ∘ D a(z) = 0`. -/
 theorem scalar_marker_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
     (v : H →L[ℝ] ℝ)
     (hcontrib : ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
@@ -141,7 +103,6 @@ theorem scalar_marker_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx 
     (∀ z ∈ ball x (r x), v.comp (fderiv ℝ O.ambient z) = 0) :=
   O.affine_locality_BLOC hx v 1 hcontrib
 
-/-- `affine_locality_BLOC` with the contributor hypothesis on the whole cloud `S`. -/
 theorem affine_locality_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
     (hx : x ∈ S) (J : H →L[ℝ] F) (c : F)
     (hcontrib : ∀ i ∈ S, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
@@ -153,7 +114,6 @@ theorem affine_locality_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {
     (∀ z ∈ ball x (r x), J.comp (fderiv ℝ O.ambient z) = 0) :=
   O.affine_locality_BLOC hx J c fun i hi => hcontrib i (O.I_subset hi)
 
-/-- `linear_kernel_BLOC` with the contributor hypothesis on the whole cloud `S`. -/
 theorem linear_kernel_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
     (hx : x ∈ S) (J : H →L[ℝ] F)
     (hcontrib : ∀ i ∈ S, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
@@ -166,7 +126,6 @@ theorem linear_kernel_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x 
     (∀ z ∈ ball x (r x), J.comp (fderiv ℝ O.ambient z) = 0) :=
   O.linear_kernel_BLOC hx J fun i hi => hcontrib i (O.I_subset hi)
 
-/-- `scalar_marker_BLOC` with the contributor hypothesis on the whole cloud `S`. -/
 theorem scalar_marker_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
     (hx : x ∈ S) (v : H →L[ℝ] ℝ)
     (hcontrib : ∀ i ∈ S, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
@@ -180,4 +139,4 @@ theorem scalar_marker_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x 
 
 end Cfs15StageOutput
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

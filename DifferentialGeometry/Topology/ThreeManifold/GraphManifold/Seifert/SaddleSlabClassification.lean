@@ -1,23 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcGlue
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
 
-/-!
-# One-saddle slabs with a connected lower level
-
-Lane RG03c (MD2b). For a one-saddle slab with connected lower level both attaching arcs lie on
-the one lower circle and have an attaching type, coherent or twisted (`HasArcType`).
-`exists_prepared` builds, for every small model radius, a gradient-like strip, a circle
-parametrisation of the lower level and the type of the two attaching arcs.
-`exists_slabDiffeo_of_sameType`: two such slabs prepared with the same radius and the same type
-are diffeomorphic by a level-preserving map (`exists_levelMatching_connected` and
-`exists_slabDiffeo_of_matching`). `oneSaddleSlab_connectedLower_cases_of_models`: if two model
-slabs `M₁`, `M₂` with connected lower levels have a disconnected, resp. connected, upper level,
-then every one-saddle slab with connected lower level is diffeomorphic to `M₁` or to `M₂`,
-preserving the levels: the two models cannot have the same type (a level-preserving
-diffeomorphism would identify their upper levels, `isPreconnected_upper_of_diffeo`), so the type
-of the slab is the type of one of them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,11 +8,11 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open GC.Seifert.SaddleSlabProof
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 universe uN uN' u₁ u₂
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem isPreconnected_upper_of_diffeo {E H : Type} {N : Type uN} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace N]
@@ -339,4 +322,4 @@ theorem oneSaddleSlab_connectedLower_cases
     isCompact_mobiusHeight_preimage_Icc isPreconnected_mobiusHeight_zero
     isPreconnected_mobiusHeight_two
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

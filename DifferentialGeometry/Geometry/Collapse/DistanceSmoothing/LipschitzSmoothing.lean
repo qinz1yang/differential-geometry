@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Assembly
 
-/-!
-# Smoothing of Lipschitz functions on Riemannian manifolds (KL Cor. 3.15 type; LC28, tier T2)
-
-* `exists_local_lipschitz_approximation`: near every point a `K`-Lipschitz function is
-  approximated, uniformly to any accuracy, by functions smooth on a fixed neighbourhood that are
-  `K κ²`-Lipschitz there (`κ > 1` arbitrary); chartwise mollification plus the two chart
-  comparisons.
-* `exists_localized_lipschitz_smoothing`: for `U` open and `C ⊆ U` compact, a `K`-Lipschitz `f`
-  has, for all `e, ε > 0`, an `F` smooth near `C`, `e`-close to `f`, equal to `f` off `U`, and
-  `(K + ε)`-Lipschitz.
-* `exists_contMDiff_lipschitz_approx`: the closed-manifold form requested by lane W3-F1 (LC02's
-  smooth tier), in the aligned-metric instance block: a `K`-Lipschitz `f` has, for every `η > 0`, a
-  globally smooth `ρ` with `|ρ - f| < η` and `Lip ρ ≤ K + η`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +26,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Local chartwise smoothing of a Lipschitz function. -/
 theorem exists_local_lipschitz_approximation (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {f : M → ℝ} {K : ℝ≥0} (hf : LipschitzWith K f) {κ : ℝ}
     (hκ : 1 < κ) {U : Set M} (hU : IsOpen U) {b : M} (hb : b ∈ U) :
@@ -133,7 +117,6 @@ theorem exists_local_lipschitz_approximation (g : SmoothRiemannianMetric I M)
         _ ≤ a * (κ * dist x x') := mul_le_mul_of_nonneg_left h3 ha0
         _ = K * κ ^ 2 * dist x x' := by rw [ha]; ring
 
-/-- Localized smoothing of a `K`-Lipschitz function with Lipschitz constant `K + ε`. -/
 theorem exists_localized_lipschitz_smoothing (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {f : M → ℝ} {K : ℝ≥0} (hf : LipschitzWith K f)
     {U C : Set M} (hU : IsOpen U) (hC : IsCompact C) (hCU : C ⊆ U) {e ε : ℝ} (he : 0 < e)
@@ -173,9 +156,6 @@ section Closed
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- Smoothing of Lipschitz functions on a closed Riemannian manifold (KL Cor. 3.15 type), in the
-aligned-metric instance block: for every `η > 0` a `K`-Lipschitz `f` has a smooth `η`-close
-approximation with Lipschitz constant `K + η`. -/
 theorem exists_contMDiff_lipschitz_approx
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -186,7 +166,7 @@ theorem exists_contMDiff_lipschitz_approx
     ∃ ρ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ (∀ p, |ρ p - f p| < η) ∧
       LipschitzWith (K + ⟨η, hη.le⟩) ρ := by
   rcases eq_or_ne (Module.finrank ℝ E) 0 with hdim | hdim
-  · -- zero-dimensional model: every function is smooth
+  ·
     have : Subsingleton E := Module.finrank_zero_iff.mp hdim
     refine ⟨f, ?_, fun p => by simpa using hη, ?_⟩
     · rw [contMDiff_iff]

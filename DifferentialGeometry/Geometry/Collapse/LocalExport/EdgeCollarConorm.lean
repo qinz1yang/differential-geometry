@@ -1,30 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarSingularMargin
 
-/-!
-# The surjective co-norm of the collar pair at the anchor scale (review 50, item B)
-
-Lane C14-EDP6 (blueprint 207B, EDP03 collar clause B:6862–6865 and its proof B:6938–6946, used in
-EDP04 B:6988–6995 and EDP06 B:7124–7127; external review 50 item B, lead decision T50-3).
-
-`J = (η, F/ρ) : M → ℝ²` has a kernel, so the consumable lower bound is on the SURJECTIVE co-norm
-`inf_{‖ξ‖ = 1} sup_{g(W,W) = 1} ⟪DJ(y) W, ξ⟫` (`= inf ‖DJ(y)* ξ‖`), written
-`∀ ξ, ‖ξ‖ = 1 → ∃ W, g(W, W) = 1 ∧ c < ⟪DJ(y) W, ξ⟫`; never a bound `‖DJ(y) W‖ ≥ c‖W‖`.
-
-* Step 1 (point scale) is `EdgeChart.collar_lower_FAM`: `⟪ρ(x) DJ(y) W, ξ⟫ > 1 − (γ + β)` for a unit
-  `W` of the chart metric; `ρ(x) DJ(y) W = DJ(y) W'` with `W' = ρ(x) W` a unit vector of the point's
-  own metric `ρ(x)⁻² g` (one normalization only).
-* `EdgeChart.collar_ratio_EDP6`: the scale-comparison certificate `99/100 ≤ ρ(x) ≤ 101/100` at a
-  collar point (`ρ(center) = 1`, so `ρ(x)` is the ratio of the point's scale to the anchor's).
-* `EdgeChart.collar_conorm_anchor_EDP6` (step 2, anchor scale): for a unit `W` of the chart metric
-  (the anchor metric `R⁻² g`), `⟪DJ(y) W, ξ⟫ > (1 − (γ + β))/ρ(x) > 9/10`.
-* `conorm_perturb_EDP6`: a co-norm bound survives a perturbation of size `ε` on the unit sphere with
-  loss `ε` (EDP04: the adjusted pair is within `.002` of `D(η_i, t)`).
-* `surjective_of_conorm_pos_EDP6`: a positive co-norm into `ℝ²` gives surjectivity.
-* `edp03_collar_mem_band_EDP6`, `edp06_band_mem_band_EDP6`: EDP03's collar (`|η| < 5Δ`,
-  `3.9Δ < t < 4.1Δ`) and EDP06's band (`|η| < 4.01Δ`, `|t − 4Δ| < h ≤ 1/1000`, `Δ ≥ 1`) lie in the
-  chart's collar band (`|η| ≤ 10Δ`, `Δ/10 ≤ t ≤ 10Δ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,13 +8,10 @@ open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **A co-norm bound survives a small perturbation**: if every unit `ξ ∈ ℝ²` has `W ∈ S` with
-`c < ⟪a W, ξ⟫`, and `‖b W − a W‖ ≤ ε` on `S`, then every unit `ξ` has `W ∈ S` with
-`c − ε < ⟪b W, ξ⟫`. -/
 theorem conorm_perturb_EDP6 {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ (Fin 2))
     {c ε : ℝ} (ha : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W ∈ S, c < inner ℝ (a W) ξ)
     (hab : ∀ W ∈ S, ‖b W - a W‖ ≤ ε) (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
@@ -55,8 +27,6 @@ theorem conorm_perturb_EDP6 {T : Type*} (S : Set T) (a b : T → EuclideanSpace 
   have h4 := (abs_le.mp h2).1
   linarith [hab W hW]
 
-/-- **A positive co-norm gives surjectivity**: a linear map into `ℝ²` such that every unit `ξ` has
-some `W` with `0 < ⟪A W, ξ⟫` is onto. -/
 theorem surjective_of_conorm_pos_EDP6 {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))
     (h : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W, 0 < inner ℝ (A W) ξ) :
@@ -73,15 +43,11 @@ theorem surjective_of_conorm_pos_EDP6 {V : Type*} [AddCommGroup V] [Module ℝ V
     Submodule.inner_right_of_mem_orthogonal (LinearMap.mem_range_self A W) hζK
   linarith
 
-/-- **EDP03's collar lies in the chart's collar band**: `|η| < 5Δ`, `3.9Δ < t < 4.1Δ` give
-`|η| ≤ 10Δ`, `Δ/10 ≤ t ≤ 10Δ`. -/
 theorem edp03_collar_mem_band_EDP6 {Δ η t : ℝ} (hΔ : 0 < Δ) (hη : |η| < 5 * Δ)
     (ht1 : 39 / 10 * Δ < t) (ht2 : t < 41 / 10 * Δ) :
     |η| ≤ 10 * Δ ∧ Δ / 10 ≤ t ∧ t ≤ 10 * Δ :=
   ⟨by linarith, by linarith, by linarith⟩
 
-/-- **EDP06's band lies in the chart's collar band**: `|η| < 4.01Δ`, `|t − 4Δ| < h`, `h ≤ 1/1000`,
-`Δ ≥ 1` give `|η| ≤ 10Δ`, `Δ/10 ≤ t ≤ 10Δ`. -/
 theorem edp06_band_mem_band_EDP6 {Δ η t h : ℝ} (hΔ : 1 ≤ Δ) (hh : h ≤ 1 / 1000)
     (hη : |η| < 401 / 100 * Δ) (ht : |t - 4 * Δ| < h) :
     |η| ≤ 10 * Δ ∧ Δ / 10 ≤ t ∧ t ≤ 10 * Δ := by
@@ -102,8 +68,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **The scale-comparison certificate at a collar point** (LFR38 through `EdgeChart.collar`): the
-ratio `ρ(x) = ρ(x)/ρ(center)` of the point's scale to the anchor's lies in `[99/100, 101/100]`. -/
 theorem EdgeChart.collar_ratio_EDP6 {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g}
     {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ} (c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F)
     {x : M} (hx : x ∈ ball c.center (100 * Δ)) (hη : |c.coord x| ≤ 10 * Δ)
@@ -112,10 +76,6 @@ theorem EdgeChart.collar_ratio_EDP6 {g : SmoothRiemannianMetric I M} {hEnorm : I
   obtain ⟨hq, -⟩ := c.collar x hx hη hF1 hF2
   exact hq
 
-/-- **The collar co-norm at the anchor scale** (review 50 B3, step 2): at a collar point `x` and
-every `y ∈ B(x, 100ρ(x))`, every unit `ξ ∈ ℝ²` has a unit `W` of the chart (anchor) metric with
-`⟪DJ(y) W, ξ⟫ > (1 − (γ + β))/ρ(x) > 9/10`, `J = (η, F/ρ)`; the ratio `ρ(x)` is the certified one of
-`EdgeChart.collar_ratio_EDP6`. -/
 theorem EdgeChart.collar_conorm_anchor_EDP6 {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm g} {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
     (c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F) (hγ : 0 < γ) (hγ1 : γ ≤ 1 / 100)

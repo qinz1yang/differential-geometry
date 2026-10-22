@@ -10,7 +10,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -202,4 +202,4 @@ theorem not_rampFamilyFlowSolutions_zero
   exact productCurve_not_isRampOn_zero_of_nonempty (solutions p) B.family.metric
     hIcc (hdata p).2.1
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

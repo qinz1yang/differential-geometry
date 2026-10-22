@@ -5,34 +5,13 @@ import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
-/-!
-# EGP04 tools: the original edge and slim tests at a common reference scale
-
-Blueprint `master207B.tex`, EGP04 (`lem:fibration-edge-actual-comparison`, B:4943–5040). The
-original derivative tests of an edge chart (LC84/LFR19, `EdgeChart.test`) and of a slim chart
-(`SlimChart.test`) live in the chart's own normalized metric `ρ(j)⁻¹ d`, `ρ(j)⁻² g`. EGP04 runs
-both tests of two charts along ONE minimizing direction of the reference metric `R⁻² g`.
-
-* `intrinsicGeodesic_radialScaled_swap_KC2` (generic): the geodesic of `R₂⁻² g` with velocity
-  `(R₂/R₁) v` at time `(R₁/R₂) t` is the geodesic of `R₁⁻² g` with velocity `v` at time `t`
-  (both are the geodesic of `g`, `intrinsicGeodesic_radialScaled_eq`, reparametrized).
-* `actual_geodesic_swap_KC2`: the same on a compact `X` with `riemannianEDistOf g = dist`, written
-  with the chart blocks of the LC87 family.
-* `EdgeFamily.value_KC2`, `EdgeFamily.test_at_scale_KC2`, `SlimCentre.test_at_scale_KC2`: LFR19's
-  value error and the original tests in physical form, along a direction of the reference metric
-  `R⁻² g` (`R` arbitrary, e.g. `R = ρ(i)`).
-* `exists_minimizing_direction_KC2`: a unit minimizing direction of `R⁻² g` (Hopf–Rinow).
-* `abs_sub_le_of_common_unit_KC2`: FC15's Riesz step for two covectors on `T_x X` with the norm of
-  `c g`, stated without a norm instance.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Change of reference scale for intrinsic geodesics.** -/
 theorem intrinsicGeodesic_radialScaled_swap_KC2 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R₁ R₂ : ℝ} (h₁ : 0 < R₁) (h₂ : 0 < R₂) (p : M)
     (v : TangentSpace I p) (t : ℝ) :
@@ -99,7 +77,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-/-- **Change of reference scale on an actual compact manifold** (the chart blocks of LC87). -/
 theorem actual_geodesic_swap_KC2 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R₁ R₂ : ℝ}
     (h₁ : 0 < R₁) (h₂ : 0 < R₂) (p : X) (v : TangentSpace 𝓘(ℝ, E3) p) (t : ℝ) :
@@ -139,8 +116,6 @@ theorem actual_geodesic_swap_KC2 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
 
 variable {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **LFR19's value error of the actual edge chart** (physical form): on `B(j, 100Δρ(j))`,
-`|η_j − u_j| < μΔ`. -/
 theorem EdgeFamily.value_KC2 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
     |F.coord j x - egpRaw F j x| < μ * Δ := by
@@ -167,10 +142,6 @@ theorem EdgeFamily.value_KC2 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s
     exact hd
   exact C.value x hmem
 
-/-- **The original edge test at a reference scale `R`.** For `x ∈ B(j, 100Δρ(j))`,
-`y ∈ B(j, 1000Δρ(j))` with `d(x, y) > 100Δρ(j)`, and a unit vector `v` of `R⁻² g` whose geodesic
-of `R⁻² g` reaches `y` at time `R⁻¹ d(x, y)`:
-`|(ρ(j)/R) dη_j(v) − (ρ(j)/R)(u_j(y) − u_j(x))/(R⁻¹ d(x, y))| < σ`. -/
 theorem EdgeFamily.test_at_scale_KC2 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ F.centres) {R : ℝ} (hR : 0 < R) {x y : X}
     (hx : x ∈ ball j (100 * Δ * ρ j)) (hy : y ∈ ball j (1000 * Δ * ρ j))
@@ -192,7 +163,6 @@ theorem EdgeFamily.test_at_scale_KC2 (F : EdgeFamily X g hmetric ρ hρ β Δ σ
       ρ j / R * (egpRaw F j y - egpRaw F j x) / (R⁻¹ * dist x y)| < σc := by
   have hc := F.chart_center j hj
   have hrj := hρ j
-  -- the geodesic of the chart metric
   have hswap := actual_geodesic_swap_KC2 g hmetric hR hrj x v (R⁻¹ * dist x y)
   have ht : R / ρ j * (R⁻¹ * dist x y) = (ρ j)⁻¹ * dist x y := by field_simp
   rw [ht] at hswap
@@ -247,11 +217,6 @@ theorem EdgeFamily.test_at_scale_KC2 (F : EdgeFamily X g hmetric ρ hρ β Δ σ
     exact hyj
   exact C.test x hxC y hyC hxyj ((ρ j / R) • v) hwj hgeoj
 
-/-- **The original slim test at a reference scale `R`** (`SlimChart.test` of the packet at the
-slim centre `j`, physical form): for `x ∈ B(j, Lρ(j))`, `y ∈ B(j, (L/σ)ρ(j))` with
-`d(x, y) > Lρ(j)` (`L = 10⁶Δ`) and a unit vector `v` of `R⁻² g` whose geodesic of `R⁻² g` reaches
-`y` at time `R⁻¹ d(x, y)`:
-`|(ρ(j)/R) dη_j(v) − (ρ(j)/R)(u_j(y) − u_j(x))/(R⁻¹ d(x, y))| < σ`. -/
 theorem SlimCentre.test_at_scale_KC2 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {R : ℝ} (hR : 0 < R) {x y : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hy : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j))
@@ -305,8 +270,6 @@ theorem SlimCentre.test_at_scale_KC2 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.test x hxj y hyj hxyj ((ρ j / R) • v) hwj hgeoj
 
-/-- **A unit minimizing direction of the reference metric `R⁻² g`** (Hopf–Rinow): for `x ≠ y`
-there is `v` with `R⁻² g(v, v) = 1` whose geodesic of `R⁻² g` reaches `y` at time `R⁻¹ d(x, y)`. -/
 theorem exists_minimizing_direction_KC2 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {x y : X} (hxy : x ≠ y) :
@@ -364,9 +327,6 @@ theorem exists_minimizing_direction_KC2 (g : SmoothRiemannianMetric 𝓘(ℝ, E3
     rw [hdw]
     exact hu
 
-/-- **A point on a minimizing segment of the reference metric**: if a unit geodesic of `R⁻² g`
-from `x` reaches `y` at time `R⁻¹ d(x, y)`, its point at time `t ∈ [0, R⁻¹ d(x, y)]` is at reference
-distance `t` from `x` and `R⁻¹ d(x, y) − t` from `y`. -/
 theorem geodesic_point_dist_KC2 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {x y : X} (v : TangentSpace 𝓘(ℝ, E3) x) (hv : R⁻¹ ^ 2 * g.inner x v v = 1)
@@ -433,9 +393,6 @@ end Actual
 
 section Saturation
 
-/-- **FC15's Riesz step without a norm instance**: two covectors on `T_x M` bounded by `1 + ε` for
-the norm `√(c g)` that both exceed `1 − ε` on one `√(c g)`-unit vector differ by at most
-`2√(4ε + ε²)` on every unit vector. -/
 theorem abs_sub_le_of_common_unit_KC2 {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     [IsManifold 𝓘(ℝ, E3) ∞ M] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (x : M) {c : ℝ}
     (hc : 0 < c) (f₁ f₂ : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ) {ε : ℝ} (hε : 0 ≤ ε)
@@ -467,10 +424,6 @@ end Saturation
 
 section Lift
 
-/-- **An offset lift through a real-factor splitting.** For a Kleiner–Lott `β`-map
-`f = (u, v) : (X, p) → ℝ × Y` and a real offset `T`, there is `y` with
-`|u(y) − u(x) − T| < 2β`, `|d(x, y) − |T|| < 3β` and `d(y, p) < |T| + 2d(x, p) + 5β`, provided this
-radius stays below `β⁻¹` (the lift of `(u(x) + T, v(x))`). -/
 theorem exists_raw_offset_lift_KC2 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {p : X} {q : Y}
     {β : ℝ} (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β) (x : X) (T : ℝ)
     (hbuf : |T| + 2 * dist x p + 5 * β < β⁻¹) :
@@ -521,7 +474,6 @@ theorem exists_raw_offset_lift_KC2 {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
 end Lift
 
-/-- EGP04's Riesz budget: `ε < θ²/10⁶` gives `2√(4ε + ε²) < θ`. -/
 theorem egp04_riesz_budget_KC2 {ε θ : ℝ} (hε : 0 ≤ ε) (hθ : 0 < θ) (hθ1 : θ < 1)
     (hεθ : ε < θ ^ 2 / 10 ^ 6) : 2 * Real.sqrt (4 * ε + ε ^ 2) < θ := by
   have hθ2 : θ ^ 2 < 1 := by nlinarith

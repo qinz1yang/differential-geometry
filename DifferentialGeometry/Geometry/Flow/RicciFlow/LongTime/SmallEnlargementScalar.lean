@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicCurvature
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
 set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set
 open scoped ENNReal
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hasSmallParabolicCurvature.scalar_abs_le
@@ -33,4 +37,4 @@ theorem hasSmallParabolicCurvature.scalar_abs_le
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   nlinarith
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

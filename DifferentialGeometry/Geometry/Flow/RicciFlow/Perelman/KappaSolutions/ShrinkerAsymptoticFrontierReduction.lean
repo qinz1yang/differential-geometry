@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Asym
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalRankKernelFrontier
 import Mathlib.Analysis.Matrix.Order
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +42,7 @@ theorem finrank_curvatureOperatorImageAt_eq_zero_or_one_of_null_sectional
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -69,16 +68,13 @@ local instance terminalDefectC2 : IsManifold I 2 F.M :=
 local instance terminalDefectT2 : T2Space F.M := F.t2
 local instance terminalDefectSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 def TerminalReactionDefectVanishing (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
   ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0
-
 
 theorem terminalReactionDefectVanishing_iff :
     TerminalReactionDefectVanishing (I := I) F ↔
       ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0 :=
   Iff.rfl
-
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureImageAt_eq_metricRm04_form (x : F.M) :
@@ -90,7 +86,6 @@ theorem terminalCurvatureImageAt_eq_metricRm04_form (x : F.M) :
       curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x A)
     (Subtype.ext (metricRm04_apply (I := I) (M := F.M) (F.S.base.metric 0) x))
 
-
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_eq_finrank_metricRm04_form (x : F.M) :
     terminalCurvatureRankAt (I := I) F x =
@@ -100,7 +95,6 @@ theorem terminalCurvatureRankAt_eq_finrank_metricRm04_form (x : F.M) :
   refine congrArg
     (fun s : Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) => Module.finrank ℝ s) ?_
   exact terminalCurvatureImageAt_eq_metricRm04_form (I := I) F x
-
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_of_finrank_metricRm04_form (x : F.M)
@@ -131,6 +125,6 @@ theorem rank_two_posSemidef_with_null_vector_countermodel :
       simpa using congrFun h 0
     · simp [Matrix.mulVec, dotProduct, Matrix.diagonal, Fin.sum_univ_three]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

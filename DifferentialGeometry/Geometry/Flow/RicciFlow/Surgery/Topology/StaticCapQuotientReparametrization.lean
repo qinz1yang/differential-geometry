@@ -7,7 +7,7 @@ noncomputable section
 
 open Set Function
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable (δ : ℝ) (ζ a : Sphere 2 ≃ₜ Sphere 2) (B : ThreeBall ≃ₜ ThreeBall)
   (hboundary : ∀ y, B (sphereToThreeBall y) = sphereToThreeBall (a y))
@@ -58,4 +58,4 @@ def staticCapQuotientReparametrization :
     (staticCapQuotientReparametrization δ ζ a B hboundary).symm (Quotient.mk _ (Sum.inr x)) =
       Quotient.mk _ (Sum.inr (B.symm x)) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -11,11 +11,6 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pro
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 import Mathlib.Analysis.Normed.Module.Connected
 
-/-!
-The round sphere cylinder carries its actual intrinsic product metric and a genuine exact
-rank-one metric splitting. Its bounded factor supplies a nondegenerate slim chart.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
@@ -23,7 +18,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Riemannian
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -91,7 +86,7 @@ theorem exists_slimSphere_curvature_bounds (K : ℕ) :
     (isCompact_univ : IsCompact (univ : Set S2))
   refine ⟨A, fun k hk x => ?_⟩
   rw [slimSphereMetric,
-    PDE.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_prod_real]
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_prod_real]
   exact hA k hk x.1 (mem_univ x.1)
 
 def slimSpherePole : S2 :=

@@ -8,10 +8,10 @@ open Bundle Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ δ' : ℝ} {k : ℕ}
@@ -154,8 +154,6 @@ def IncomingBackwardNeck.monoDelta (B : IncomingBackwardNeck H i N r)
       restrictOpenTensor02FieldOfSubset (neckBuffer_le_of_le N.delta_pos h)
         (B.timeDifferenceJet b v) := rfl
 
-
-
 variable {j : ℕ}
 
 def IncomingBackwardNeck.lowerOrder (B : IncomingBackwardNeck H i N r) (hjk : j ≤ k) :
@@ -190,5 +188,4 @@ def IncomingBackwardNeck.lowerOrder (B : IncomingBackwardNeck H i N r) (hjk : j 
     (B : IncomingBackwardNeck H i N r) (hjk : j ≤ k) (b : ℕ) (v : Icc (-1 : ℝ) 0) :
     (B.lowerOrder hjk).timeDifferenceJet b v = B.timeDifferenceJet b v := rfl
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

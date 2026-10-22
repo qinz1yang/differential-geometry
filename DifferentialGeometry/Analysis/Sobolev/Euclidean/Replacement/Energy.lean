@@ -22,7 +22,6 @@ private theorem liminf_le_of_eventually_le_of_tendsto
   have h := liminf_le_liminf hab hbounded hb.isCoboundedUnder_ge
   exact h.trans_eq hb.liminf_eq
 
-
 theorem target_energy_weak_filling_limit_le
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K)
     (A : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ)

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphAffineRemainderJets
 
-/-! Bounds for arbitrary higher graph coefficients in the affine normal equation. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set

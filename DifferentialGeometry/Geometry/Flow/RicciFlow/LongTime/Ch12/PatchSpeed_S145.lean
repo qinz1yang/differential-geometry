@@ -5,20 +5,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LocalCurve_S13
 
 set_option autoImplicit false
 
-/-! # CH12-S145 G2a: speed bound for the IFT curve of a `PersistentModelPatch`
-
-`inner_mfderiv_transport_S145`: for `A = B` and `HEq` metrics / maps, the metric norm of `mfderiv` agrees (the one
-`HEq` bridge).  `patch_speed_S145`: if `p.map (σ, c σ) = y` near `τ` (`c` the implicit curve), then
-`d_x track (c') = - d_σ track` (differentiate the constant), so `(1-α) h(c',c') < α²/τ²` using the lower bound `hlow`
-for `mold τ` and `p.speed`.  `patch_inj_S145`: `d_x map(τ,·)` is injective at `x` (needed for `local_curve_S136`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem inner_mfderiv_transport_S145 {X : Type u} [TopologicalSpace X]
@@ -39,13 +32,12 @@ theorem inner_mfderiv_transport_S145 {X : Type u} [TopologicalSpace X]
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hold : FiniteVolumeHyperbolicModel.{u}} {start : ℝ} {α : ℝ → ℝ}
   {Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier)}
   {mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : Hold.Carrier}
 
-/-- The survivor-map lift of `p.map` into the stage active at `τ` (the `track` of `PersistentModelPatch.speed`). -/
 def trackS145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b) :
     ℝ × Hold.Carrier → ((F.tower.history p.n).toHistory.stage
@@ -195,4 +187,4 @@ theorem patch_speed_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_
 
 end Patch
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

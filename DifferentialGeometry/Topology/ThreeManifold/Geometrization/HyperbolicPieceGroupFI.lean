@@ -4,41 +4,18 @@ import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
 import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionZeroCut
 
-/-!
-# Hyperbolic pieces have freely indecomposable, non-cyclic groups
-
-Tier T5 of lane BHD (`handoffs/20261004-design-bhd-relative-hyperbolic-pieces.md`, §0). Let `P`
-be a piece of a torus presentation with π₁-injective ports, at least one port, and a complete
-hyperbolic structure on its interior `N`.
-
-* The collars of `P` give open embeddings `T² × (0, 1) → N` (`isOpenEmbedding_collarChart`) with
-  disjoint images, closed half collars (`isClosed_collarChart_image_half`) and compact complement
-  of the open half collars (`isCompact_collarChart_core`); the torus at height `1/4` is
-  π₁-injective in `N` (T1).
-* K18 covers `N` by `ℝ³` (`exists_isCoveringMap_of_hyperbolic'`), and the relative ends argument
-  (`freelyIndecomposable_of_cuspCollars`) makes π₁ of `N` freely indecomposable; with T1, π₁ of
-  `P` is freely indecomposable and not cyclic at every point
-  (`TorusPresentation.indecomposableNoncyclic_of_hyperbolic`).
-* For an incompressible torus decomposition `D` with a torus, B0's presentation has the same pieces
-  and π₁-injective ports, so every hyperbolic component carrier qualifies
-  (`indecomposableNoncyclic_of_hyperbolic_component`). With P4 and K17/K18 for the zero-torus case,
-  an incompressible decomposition into hyperbolic pieces is prime
-  (`isPrime_of_forall_hyperbolic`), and K17b's all-hyperbolic certificate holds without a
-  primeness input (`exists_prime_geometric_decomposition_of_forall_hyperbolic_incompressible`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Set Topology
-open GC.Topology (componentCarrier TorusDecomposition)
+open DifferentialGeometry.Topology (componentCarrier TorusDecomposition)
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (i : Fin G.components.count)
 
@@ -166,7 +143,7 @@ theorem mem_range_collarChart_of_val (m : Fin (Fintype.card (G.OwnedSide i)))
   rw [hc]
 
 theorem isClosed_collarChart_image_half (m : Fin (Fintype.card (G.OwnedSide i))) :
-    IsClosed (G.collarChart i m '' GC.Geometry.HyperbolicPiece.collarHalf) := by
+    IsClosed (G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarHalf) := by
   let B := G.pieceBoundaryTori i
   let S : Set (Torus × EuclideanHalfSpace 1) := {q | q.2.1 0 ≤ 1 / 2}
   have hS : S ⊆ (B.collar m).source := by
@@ -179,7 +156,7 @@ theorem isClosed_collarChart_image_half (m : Fin (Fintype.card (G.OwnedSide i)))
       (B.collar m '' S)) :=
     (isCompact_halfCollar_half.image_of_continuousOn
       ((B.collar m).toOpenPartialHomeomorph.continuousOn.mono hS)).image continuous_subtype_val
-  have heq : G.collarChart i m '' GC.Geometry.HyperbolicPiece.collarHalf =
+  have heq : G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarHalf =
       Subtype.val ⁻¹' ((Subtype.val : G.components.piece i → G.cutCarrier.Carrier) ''
         (B.collar m '' S)) := by
     ext y
@@ -202,7 +179,7 @@ theorem isClosed_collarChart_image_half (m : Fin (Fintype.card (G.OwnedSide i)))
   exact hK.isClosed.preimage continuous_subtype_val
 
 theorem isCompact_collarChart_core :
-    IsCompact (⋃ m, G.collarChart i m '' GC.Geometry.HyperbolicPiece.collarOpenHalf)ᶜ := by
+    IsCompact (⋃ m, G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarOpenHalf)ᶜ := by
   let B := G.pieceBoundaryTori i
   let S : Set (Torus × EuclideanHalfSpace 1) := {q | q.2.1 0 < 1 / 2}
   have hS : ∀ m, S ⊆ (B.collar m).source := by
@@ -240,7 +217,7 @@ theorem isCompact_collarChart_core :
       norm_num
     exact (G.cutCarrier.model.isInteriorPoint_iff_isInteriorPoint_val
       (u := G.components.piece i)).mp hint
-  have heq : (⋃ m, G.collarChart i m '' GC.Geometry.HyperbolicPiece.collarOpenHalf)ᶜ =
+  have heq : (⋃ m, G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarOpenHalf)ᶜ =
       Subtype.val ⁻¹' K := by
     ext y
     simp only [mem_compl_iff, mem_iUnion, not_exists, mem_preimage]
@@ -282,22 +259,22 @@ theorem indecomposableNoncyclic_of_hyperbolic (hports : (G.pieceBoundaryTori i).
   let := Manifold.interiorIsManifold G.cutCarrier.model ∞
     (M := G.cutCarrier.pieceInterior (G.components.piece i))
   have := G.components.interior_connected i
-  obtain ⟨p, hp, hsurj, -⟩ := GC.Geometry.HyperbolicPiece.exists_isCoveringMap_of_hyperbolic' g hg
+  obtain ⟨p, hp, hsurj, -⟩ := DifferentialGeometry.Geometry.HyperbolicPiece.exists_isCoveringMap_of_hyperbolic' g hg
   have : Nonempty (Fin (Fintype.card (G.OwnedSide i))) := ⟨⟨0, hn⟩⟩
   let s₀ : Ioo (0 : ℝ) 1 := ⟨1 / 4, by norm_num, by norm_num⟩
   have hinj : ∀ m, Function.Injective (FundamentalGroup.map
-      (GC.Geometry.HyperbolicPiece.collarTorus (G.isOpenEmbedding_collarChart i m) s₀) (1, 1)) :=
+      (DifferentialGeometry.Geometry.HyperbolicPiece.collarTorus (G.isOpenEmbedding_collarChart i m) s₀) (1, 1)) :=
     fun m => G.injective_interiorCollarTorus i (s := 1 / 4) (by norm_num) (by norm_num) hports m
       (1, 1)
   obtain ⟨y⟩ := (inferInstance : Nonempty (G.cutCarrier.pieceInterior (G.components.piece i)))
   exact G.indecomposableNoncyclic_piece_of_interior i hports hn y
-    (GC.Geometry.HyperbolicPiece.freelyIndecomposable_of_cuspCollars hp hsurj (G.collarChart i)
+    (DifferentialGeometry.Geometry.HyperbolicPiece.freelyIndecomposable_of_cuspCollars hp hsurj (G.collarChart i)
       (G.isOpenEmbedding_collarChart i) (G.disjoint_range_collarChart i)
       (G.isClosed_collarChart_image_half i) (G.isCompact_collarChart_core i) s₀ hinj y) x
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem indecomposableNoncyclic_of_hyperbolic_component
     (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
@@ -310,7 +287,7 @@ theorem indecomposableNoncyclic_of_hyperbolic_component
         (M := D.carrier.pieceInterior (D.components.piece i))
       g.model = .hyperbolic)
     (x : (componentCarrier D.carrier D.components i).Carrier) :
-    GC.Seifert.IndecomposableNoncyclic
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.IndecomposableNoncyclic
       (FundamentalGroup (componentCarrier D.carrier D.components i).Carrier x) := by
   obtain ⟨δ, hδ, hδ1, hdisj⟩ := D.exists_width
   let P := D.decompositionPresentationOfWidth hδ hδ1 hdisj
@@ -333,7 +310,7 @@ theorem isPrime_of_forall_hyperbolic (M : ConnectedClosedOrientedManifold.{u} 3)
   · obtain ⟨δ, hδ, hδ1, hdisj⟩ := D.exists_width
     let P := D.decompositionPresentationOfWidth hδ hδ1 hdisj
     have hvert : ∀ i (x : P.presentation.components.piece i),
-        GC.Seifert.IndecomposableNoncyclic
+        DifferentialGeometry.Topology.ThreeManifold.Seifert.IndecomposableNoncyclic
           (FundamentalGroup (P.presentation.components.piece i) x) := fun i x =>
       indecomposableNoncyclic_of_hyperbolic_component M D hinj (Nat.pos_of_ne_zero h) i
         (hyperbolic i).choose (hyperbolic i).choose_spec x
@@ -356,4 +333,4 @@ theorem exists_prime_geometric_decomposition_of_forall_hyperbolic_incompressible
   exists_prime_geometric_decomposition_of_forall_hyperbolic M D hinj hyperbolic fun _ =>
     isPrime_of_forall_hyperbolic M D hinj hyperbolic
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

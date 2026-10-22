@@ -6,24 +6,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-/-!
-# Raw graph presentations from actual translation-periodic Euclidean covers
-
-Whole torus coordinates yield a smooth circle submersion and its actual embedded torus fibre.
-The empty-boundary closed model allows arbitrary original carrier models and orientations;
-the resulting raw presentation is transported back to that same carrier. The periodic-cover
-entry uses the original map and full real basis, without rectangularity or a metric comparison.
-These are torus recognition tiers, rather than a classification of all flat three-manifolds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 universe u
 
@@ -73,7 +63,7 @@ theorem nonempty_rawGraphPresentation_of_closedTorusCoordinates
       refine ⟨(e x).1, ?_⟩
       change e.symm ((e x).1, 1) = x
       rw [← hx, e.symm_apply_apply]
-  exact Assembly.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
+  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
     (closedCarrier_boundary_eq_empty Q) p hp hsub f hf hr
 
 theorem nonempty_rawGraphPresentation_of_torusCoordinates
@@ -81,7 +71,7 @@ theorem nonempty_rawGraphPresentation_of_torusCoordinates
     (hboundary : W.model.boundary W.Carrier = ∅)
     (e : W.Carrier ≃ₘ⟮W.model, torusModel.prod (𝓡 1)⟯ (Torus × Circle)) :
     Nonempty (RawGraphPresentation W) := by
-  obtain ⟨Q, d, hd⟩ := Assembly.exists_closedModel_of_boundary_eq_empty W hboundary
+  obtain ⟨Q, d, hd⟩ := GraphManifold.exists_closedModel_of_boundary_eq_empty W hboundary
   obtain ⟨G⟩ := nonempty_rawGraphPresentation_of_closedTorusCoordinates Q (d.symm.trans e)
   exact nonempty_rawGraphPresentation_of_carrierDiffeomorph G d.symm
 
@@ -96,4 +86,4 @@ theorem rawGraphPresentation_of_periodicEuclideanCover
   obtain ⟨e, he⟩ := exists_diffeomorph_torus_of_periodicCover W b p hp hs hrel
   exact nonempty_rawGraphPresentation_of_torusCoordinates W hboundary e
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

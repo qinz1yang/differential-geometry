@@ -1,23 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCapped
-
-/-!
-# The capped side of the split sphere near the cap
-
-Lane N2c, tier 2 (capped sides, first part). For a spherical capping `K` of `M` along a tube
-system `T`, `coreMap K` reads a point of `M` in the core through the core inclusion; it is
-injective on the core (`coreMap_injOn`) and a local diffeomorphism at every interior point of the
-core (`isLocalDiffeomorphAt_coreMap`), which are the points off the boundary spheres
-(`isInteriorPoint_of_forall_ne`).
-
-For the split tube of `SplitCharts` the levels `1 < |h| < 3` of the tube are interior points of
-the core (`tubeMap_isInteriorPoint`), and `coreMap K ∘ tubeMap` is a local diffeomorphism there
-(`isLocalDiffeomorphAt_coreMap_tubeMap`). The cap of side `t` and the tube on that side form one
-ball chart of radius `5/2` of the capped manifold (`exists_sideBall`): a map `Φ` of Euclidean
-space, a local diffeomorphism and injective on the open ball of radius `5/2`, sending the closed
-unit ball onto the cap, reading the tube level `± ‖x‖` on the shell `1 ≤ ‖x‖ < 5/2`, and the tube
-untwisted, `Φ x = coreMap K (tubeMap (x / ‖x‖, ± ‖x‖))`, on `1 + r/2 ≤ ‖x‖ < 5/2`. It extends the
-cap ball of `exists_capBall` by the tube itself beyond the collar of the cap.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCapBall
 
 set_option autoImplicit false
 
@@ -26,7 +8,7 @@ open Set Function Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 universe u
 
@@ -319,11 +301,11 @@ end SideBall
 
 end SplitCharts
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -351,7 +333,7 @@ structure SideData (δ₂ : ℝ) where
     ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
   injective : ∀ t, Function.Injective (solid t)
   collar : ∀ t (p : Torus) (s : ℝ) (hs : 0 ≤ s), s < 1 →
-    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs), p.2) =
+    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
       SplitTube.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
         (((holonomy t p).1 : ℂ), δ₂ * s), (holonomy t p).2))
   cap_mem : ∀ t w, ∃ q, solid t q = K.cap (a, t) w
@@ -363,4 +345,4 @@ structure SideData (δ₂ : ℝ) where
   boundary_of_eq : ∀ q q', solid false q = solid true q' →
     OnSolidBoundary q ∧ OnSolidBoundary q'
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

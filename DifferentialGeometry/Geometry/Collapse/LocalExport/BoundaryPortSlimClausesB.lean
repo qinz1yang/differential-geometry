@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClauses
 
-/-!
-# Pointwise marker clauses of the slim stage table on a boundary supply (lane B-PORT-SLIMb)
-
-The clauses (SB-int), (PP-int), (FM*-int), (ZB*-int) of `port_slim_interior_table_BAUGP` for ONE
-reference `a`, signs / translations `sgn c zsgn zc` and SGP04's full model
-`Φ_a = sgpFullGraph_BAUGP S.family.toLocalPacketsOnB S.family.zero a sgn c zsgn zc`, on the actual slot
-(`f(q) = π₂F_∂(q)`, `q ∈ W°`, `d_ĝ`). Closed twins: `SlimStagePlanes_PLN.small_block_zero`,
-`slim_pp_point_GAF4`, `SlimStagePlanes_PLN.pre_plateau_PLN` / `.full_marker`, `zero_chain_PLN` /
-`SlimStagePlanes_PLN.zero_block`; the cloud-level CFS07 / GAF04 (FD) inputs are applied to the ACTUAL
-`f` on `{q : f(q) ∈ S̃₂}` (`slim_scale_ratio_BPS`, `contributor_dist_lt_fiftieth_of_full_marker`).
-
-* `slim_small_block_BPS` — the whole block of a marker with `ρ(c) ≤ .99ρ(a)` vanishes;
-* `slim_pp_point_BPS` — for every preimage `q` of `f(p₀)` (`p₀` in the core of `a`) and every marker
-  with `ρ(c) < ρ(q)/5`, the marker of `DΦ_a` vanishes;
-* `slim_full_marker_point_BPS` — (FM*): full marker of `i` at `f(q)` and `v_i ∘ DΦ_a(η_a q) = 0`;
-* `slim_zero_block_point_BPS` — (ZB*): the zero block of `f(q)` and of `DΦ_a(η_a q)` vanish.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,18 +28,15 @@ section Generic
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- A single block is controlled by the distance, in distance form: `d(y_t, x_t) ≤ d(y, x)`. -/
 theorem dist_inl_le_BPS (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
     dist (y (Sum.inl t)) (x (Sum.inl t)) ≤ dist y x := by
   rw [dist_eq_norm, dist_eq_norm]
   exact norm_inl_sub_le_BPS y x t
 
-/-- Numerics: `d ≤ .91·10⁶Δr ⟹ d < 10⁶Δr`. -/
 theorem lt_of_le_support_BPS {d Δ r : ℝ} (hΔ : 0 < Δ) (hr : 0 < r) (h : d ≤ 910000 * Δ * r) :
     d < 1000000 * Δ * r := by
   nlinarith [mul_pos hΔ hr]
 
-/-- The distance of two blocks with known values is controlled by the distance. -/
 theorem dist_block_lt_of_eq_BPS {y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {t : ι}
     {u v : WithLp 2 (ℝ² × ℝ)} (hy : y (Sum.inl t) = u) (hx : x (Sum.inl t) = v) {r : ℝ}
     (h : dist y x < r) : dist u v < r := by
@@ -71,16 +50,10 @@ section GenericModel
 variable {τ : Type*} [Fintype τ]
 
 omit [Fintype τ] in
-/-- A marker component that is constant along the model has vanishing derivative, in `.snd` form. -/
 theorem snd_fderiv_eq_zero_of_const_BPS [Finite τ] (Φ : ℝ → BlockSpace (fun _ : τ => ℝ²)) (t : τ) (c : ℝ)
     (hc : ∀ u, (Φ u t).snd = c) (u v : ℝ) : ((fderiv ℝ Φ u v) t).snd = 0 :=
   blockMarkerCLM_fderiv_eq_zero_of_const_GAF4 Φ t c hc u v
 
-/-- **The plateau step of (FM\*)**, for ANY finite tag type and ANY model `Φ` (closed
-`SlimStagePlanes_PLN.full_marker`, last step): if `‖r_a⁻¹y − Φ(u)‖ < e` (`e < 1/100`), the `t`-block of
-`y` is the full block `(r_i·1 η, r_i·1)` with `|η| ≤ (351/49)ℓ`, `r_i/r_a ≥ 99/100`, and the `t`-block of
-`Φ` is SGP04's listed block `sgpBlockEmbed (sgpModelBlock ℓ (r_i/r_a) (σw + c))`, then the marker of `t`
-annihilates `DΦ(u)`. -/
 theorem marker_fderiv_of_close_BPS {Φ : ℝ → BlockSpace (fun _ : τ => ℝ²)}
     (hΦ : Differentiable ℝ Φ) (t : τ) {y : BlockSpace (fun _ : τ => ℝ²)}
     {u η eg ra ri ℓ sg cc : ℝ} (hra : 0 < ra) (hri : 0 < ri) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100)
@@ -116,9 +89,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- **(SB-int) for SGP04's model** (CGP04), for a model `Φ` on the interior tags with SGP04's blocks
-(circle and `edgeB` blocks zero, slim blocks `sgpSlimModelBlock_BAUGP`): a marker block with
-`ρ(c) ≤ .99ρ(a)` vanishes identically. -/
 theorem slim_small_block_BPS (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -138,9 +108,6 @@ theorem slim_small_block_BPS (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * 
     exact sgpSlimModelBlock_eq_zero_of_small_BPS S.family.toLocalPacketsOnB hΔ hΛ hΛΔ a sgn c j hm u
   · exact hedge j u
 
-/-- **(PP-int) at one core witness** (closed `slim_pp_point_GAF4`): every preimage `q` of `f(p₀)`,
-`p₀` in the threshold-`8` core of `a`, has `ρ(q) ≤ 5ρ(a)/4` (full marker of `a`); a marker with
-`ρ(c) < ρ(q)/5` is then small and the marker of `DΦ(u)` vanishes (`Φ` with SGP04's blocks). -/
 theorem slim_pp_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     letI := inducedMetricSpace S.completion.metric
@@ -173,17 +140,14 @@ theorem slim_pp_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * 
   rw [fderiv_block_eq_zero_of_block_zero_BPS Φ _ h0 u v]
   rfl
 
-/-- The marker functional of a slim marker chart is its slim marker. -/
 theorem markerCLM_slim_BPS (j : S.SlimIdx_BAUGD) :
     S.markerCLM_BAUGC (.inr (.inl j)) = S.slimMarker_BAUGD j :=
   rfl
 
-/-- The interior tag of a slim marker chart. -/
 theorem markerTag_slim_BPS (j : S.SlimIdx_BAUGD) :
     S.markerTag_BAUGC (.inr (.inl j)) = .inr (.inl j) :=
   rfl
 
-/-- The full slim block of the interior formula: `F_int(q)_i = (ρ_i·1 η_i(q), ρ_i·1)` where `ζ_i(q) = 1`. -/
 theorem interiorMapOn_slim_block_BPS (i : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -196,12 +160,6 @@ theorem interiorMapOn_slim_block_BPS (i : S.SlimIdx_BAUGD) {q : W.pieceInterior 
     S.slimEta_eq_coord_BAUGP2]
   rfl
 
-/-- **(FM*-int) at one window** (closed `SlimStagePlanes_PLN.pre_plateau_PLN` + `.full_marker`): for a
-slim chart `i` with a threshold-`7` core point `p`, a cloud point `f(q)` (`q` in the threshold-`7` core of
-the reference `a`), a model `Φ` on the interior tags with SGP04's slim block at `i` and the (SG) value
-bound at `q`, radius preimages `r_y`, `r_x` of `f(q)`, `f(p)` and the contributor window
-`B̄(f(q), 80ε⁻¹σρ(r_y)) ∩ B(f(p), 8ε⁻¹σρ(r_x)) ≠ ∅` (`0 ≤ σ ≤ ε/10000`): the slim marker of `i` is full
-at `f(q)` and annihilates `DΦ(η_a q)`. -/
 theorem slim_full_marker_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) {eg : ℝ}
     (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ' : ℝ} (hε : 0 < εc) (hσ : 0 ≤ σ')
@@ -237,7 +195,6 @@ theorem slim_full_marker_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hcp := S.slim_cutoff_eq_one_BPS i hpd (by linarith only [hpη, hΔ])
   have hp8 := S.stageProj_mem_stageCloudEnlarged_two_BPS i hpd (by linarith only [hpη, hΔ])
   have hq8 := S.stageProj_mem_stageCloudEnlarged_two_BPS a hqd (by linarith only [hqη, hΔ])
-  -- (FD): the contributor is within `ρ_i/50`
   have hFD : dist ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap ry.val))
       ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap rx.val)) < S.rho i.1 / 50 :=
     contributor_dist_lt_fiftieth_of_full_marker
@@ -261,7 +218,6 @@ theorem slim_full_marker_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         rw [hry, hrx]
         exact hmeet)
   rw [hry, hrx] at hFD
-  -- the `i`-block of `f(q)` is near the full block of `f(p)`
   have hxb : (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val)
       (Sum.inl (.inr (.inl i))) =
       WithLp.toLp 2 ((S.rho i.1 * 1) • planeAxis (S.slimEta_BIF i.1 p), S.rho i.1 * 1) := by
@@ -280,7 +236,6 @@ theorem slim_full_marker_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hcq := S.slim_cutoff_eq_one_BPS i hqi (by linarith only [hv, hΔ])
   refine ⟨?_, fun v => ?_⟩
   · rw [S.markerCLM_slim_BPS i, S.slimMarker_stageTwo_BPS i q, hcq, mul_one]
-  -- the plateau of the model block
   have hC : Λ * (1000000 * Δ) ≤ 1 / 200 := by linarith only [hΛΔ]
   have hratio := ratio_ge_of_common_point_PLN (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ hra hri hqd hqi hC hC
@@ -308,7 +263,6 @@ theorem slim_full_marker_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         rfl
       exact snd_fderiv_eq_zero_of_const_BPS Φ _ 0 hc _ v
 
-/-- A kept interior block of `f(q)` is the interior formula: `f(q)_t = F_int(q)_t` for `t ∈ Q₃`. -/
 theorem stageTwo_inl_of_mem_BPS (q : W.pieceInterior ⊤) {t : S.IntTag_BAUGA}
     (ht : t ∈ S.stageTagsV2_BAUGD 2) :
     (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) (Sum.inl t) =
@@ -317,14 +271,12 @@ theorem stageTwo_inl_of_mem_BPS (q : W.pieceInterior ⊤) {t : S.IntTag_BAUGA}
     blockRestrict_apply, Finset.inl_mem_disjSum, actualSlotsV2_stageTags_BAUGD, ht, ite_true]
   exact S.boundaryOriginalMap_inl_BPS q t
 
-/-- The zero block of `f(q)` is the zero block of the interior formula. -/
 theorem zeroBlockCLM_stageTwo_BPS (k : S.ZeroIdx_BAUGC) (q : W.pieceInterior ⊤) :
     S.zeroBlockCLM_BAUGC k ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)) =
       S.interiorMapOn_BAUGA q (S.zeroTag_BAUGC k) := by
   rw [BoundarySupplyCore.zeroBlockCLM_BAUGC, blockProjCLM_apply_PLN]
   exact S.stageTwo_inl_of_mem_BPS q (BoundarySupplyCore.mem_stageTagsV2_two_BAUGD.mpr rfl)
 
-/-- **ZSP01 on `W°`**: `20R_k/T < ρ(q)` kills the whole zero block of the interior formula. -/
 theorem interiorMapOn_zero_eq_zero_BPS (hT : 0 < T) (he : e < 1 / 40) (k : S.ZeroIdx_BAUGC)
     {q : W.pieceInterior ⊤} (hρq : 20 * S.zeroRadius_BAUGC k / T < S.rho q.val) :
     S.interiorMapOn_BAUGA q (S.zeroTag_BAUGC k) = 0 := by
@@ -337,8 +289,6 @@ theorem interiorMapOn_zero_eq_zero_BPS (hT : 0 < T) (he : e < 1 / 40) (k : S.Zer
   exact h.trans (zsp01_original_zero_block_BPS S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he
     k hρq)
 
-/-- **No zero support meets a large slim reference** (closed `zero_meet_absurd_PLN`): if
-`ρ(a) > (80/3)R_k/T`, the zero support of `k` misses `D_a = B(a, .95·10⁶Δρ(a))`. -/
 theorem not_sgpZeroMeets_BPS (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T)
     (he : e < 1 / 40) (a : S.SlimIdx_BAUGD) (k : S.ZeroIdx_BAUGC)
     (hρa : 80 / 3 * (S.zeroRadius_BAUGC k / T) < S.rho a.1) :
@@ -365,10 +315,6 @@ theorem not_sgpZeroMeets_BPS (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 1
   change 3 / 4 * S.rho a.1 ≤ S.rho z.val at h2
   linarith only [h1, h2, h3, hρa]
 
-/-- **(ZB*-int) at one window** (closed `zero_chain_PLN` + `SlimStagePlanes_PLN.zero_block`): for a
-zero centre `k`, a preimage `p` of a point of `S₂` with `ρ(p) > 200R_k/T`, a cloud point `f(q)` (`q` in
-the threshold-`7` core of the reference `a`), radius preimages `r_y`, `r_x` of `f(q)`, `f(p)` and the
-contributor window (`σ ≤ ε/10000`): the zero block of `f(q)` and of `DΦ_a(η_a q)` vanish. -/
 theorem slim_zero_block_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hT : 1600 * (1000000 * Δ) ≤ T) (he : e < 1 / 40) {εc σ' : ℝ} (hε : 0 < εc)
@@ -417,7 +363,6 @@ theorem slim_zero_block_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 2 := by rw [hrx]; exact hp8
   have hry8 : (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap ry.val) ∈
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 2 := by rw [hry]; exact hq8
-  -- the window radius is positive, the window distance is `≤ 88ε⁻¹·max`
   obtain ⟨z, hz1, hz2⟩ := hmeet
   have hεi : 0 < εc⁻¹ := inv_pos.mpr hε
   have hrxp := S.rho_pos rx.val
@@ -454,7 +399,6 @@ theorem slim_zero_block_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       rw [inv_mul_le_iff₀ hε]
       linarith only [hσε]
     linarith only [h7]
-  -- CFS07 (MCb) and the two preimage ratios: `ρ(q) ≥ (27/125)ρ(p)`
   have hm := (S.slim_scale_ratio_BPS hΛ hΔ1 hΛΔ hV hβ1 hb hσ.le (by positivity) hLs hrx8 hry8
     hd).1
   have hpr1 := (S.slim_scale_ratio_BPS hΛ hΔ1 hΛΔ hV hβ1 hb (σ := 0) (L' := 0) le_rfl le_rfl
@@ -475,7 +419,6 @@ theorem slim_zero_block_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   refine ⟨?_, fun v => ?_⟩
   · rw [S.zeroBlockCLM_stageTwo_BPS k q]
     exact S.interiorMapOn_zero_eq_zero_BPS hT0 he k hρq20
-  -- the zero support misses `D_a`: the model's zero block vanishes
   have hqa := (scale_mem_of_dist_lt_KC (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ hra hqd (by linarith only [hΛΔ])).2
   change S.rho q.val ≤ 5 / 4 * S.rho a.1 at hqa

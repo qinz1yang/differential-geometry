@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircle
 
-/-!
-# LC88 / BCP04, packets P4c / P5: the regional slim family (BDRY-4)
-
-Review 45 §3.3–3.4: the slim half of the shared regionalised kernel. The closed producer
-(`eventually_nonempty_localChartFamilyEA`, slim block) builds at every slim centre an LC85 slim
-chart (`exists_slimChart`), replaces its cutoff by the formula cutoff, and obtains the slim packet
-and the LC81 product model from the threshold producers (`exists_slimPacket_threshold`,
-`slimChart_model_embedding_threshold`); the centres are the support-cover selection with
-`r = Δρ`. All of these are statements about ONE complete σ-compact oriented carrier; here:
-
-* `exists_regional_slimFamily_BDRY4`: on a complete, proper, σ-compact, connected, oriented carrier
-  with a `Λ`-Lipschitz scale (`2·10⁶ΔΛ ≤ 1/100`), regions `U₁ ⊆ Kc` (`Kc` compact) and, at every
-  point of `U₁`, the sectional buffer on `B(p, β₁⁻¹ρ(p))`, the LPA01 volume lower bound and
-  derivative bounds of `ρ(p)⁻² g` (any profile `A`) and LC87's selection buffer: a
-  `SlimFamilyOn … U₁ U₂` (candidates: slim points of `U₁ ∩ Z₁`) whose packet cutoffs are the
-  formula cutoffs;
-* `SlimChart.withFormulaCutoffProper_BDRY4`: the formula-cutoff replacement on a PROPER carrier.
-The consumer is the assembly `exists_regional_chartFamilyEA_BDRY4` (BoundaryRegionalFamily).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Analysis
@@ -59,9 +39,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
 
 open Classical in
-/-- **The same slim chart with the formula cutoff on a PROPER carrier**
-(`SlimChart.withFormulaCutoff` with `[ProperSpace M]` instead of `[CompactSpace M]`: the closed
-support lies in a closed ball). -/
 def SlimChart.withFormulaCutoffProper_BDRY4 [ProperSpace M] (c : SlimChart g hEnorm Δ σ α)
     (hΔ : 0 < Δ) :
     SlimChart g hEnorm Δ σ α :=
@@ -148,8 +125,6 @@ def SlimChart.withFormulaCutoffProper_BDRY4 [ProperSpace M] (c : SlimChart g hEn
 
 end SlimProper
 
-/-- **The regional slim family with formula cutoffs.** See the module docstring. The threshold
-`βS` depends only on `Δ, σs, K, v, A`. -/
 theorem exists_regional_slimFamily_BDRY4 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {v : ℝ} (hv : 0 < v) (Aprof : ℝ → ℝ) :
     ∃ βS : ℝ, 0 < βS ∧
@@ -196,7 +171,6 @@ theorem exists_regional_slimFamily_BDRY4 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
   have hβ1s : β 1 < βs₀ := hβ1b.trans_le (min_le_left _ _)
   have hβf1 : β 1 < βf := hβ1b.trans_le ((min_le_right _ _).trans (min_le_left _ _))
   have hβm1 : β 1 < βm := hβ1b.trans_le ((min_le_right _ _).trans (min_le_right _ _))
-  -- the Riemannian instances of the aligned metric
   let instRB : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have instCRB : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric g
@@ -208,7 +182,6 @@ theorem exists_regional_slimFamily_BDRY4 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
   have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
   have instM1 : IsManifold 𝓘(ℝ, E3) 1 X := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have instT2 : T2Space (TangentBundle 𝓘(ℝ, E3) X) := inferInstance
-  -- the support-cover selection with `r = Δ ρ` among the slim points of `U₁ ∩ Z₁`
   have hrlip : LipschitzWith (Real.toNNReal (Δ * Λ)) (fun p => Δ * ρ p) := by
     refine LipschitzWith.of_dist_le_mul fun x y => ?_
     have h := hρlip.dist_le_mul x y
@@ -229,7 +202,6 @@ theorem exists_regional_slimFamily_BDRY4 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
             (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))}
       (fun x hx => hU₁ hx.1) hrlip (fun p => mul_pos hΔpos (hρpos p)) hsmall
       (fun p hp => hsecs p hp.1)
-  -- the slim centres (as in the closed producer)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentreOn X g hmetric ρ hρpos (β 1) Δ σs K j,
       let P := S.packet
       letI := S.instZ

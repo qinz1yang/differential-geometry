@@ -3,12 +3,11 @@ import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -42,7 +41,6 @@ omit [TopologicalSpace M] in
       uhlenbeckCurvatureOperatorMatrix pulledRm t x (i, j) := by
   rfl
 
-
 omit [FiniteDimensional Real E] [CompleteSpace E] in
 theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_eq_curvatureOperatorMatrixAt
     {x : M} {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
@@ -59,7 +57,6 @@ theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_eq_curvatureOperatorMatrixAt
     curvatureOperatorMatrixAt
   simp [hpull]
 
-
 omit [FiniteDimensional Real E] [CompleteSpace E] in
 theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_isHermitian
     {x : M} {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
@@ -73,7 +70,6 @@ theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_isHermitian
   rw [uhlenbeckCurvatureOperatorMatrixAsMatrix_eq_curvatureOperatorMatrixAt
     (I := I) (M := M) (x := x) (basis := basis) (A := A) (pulledRm := pulledRm) (t := t) hpull]
   exact curvatureOperatorMatrixAt_isHermitian (I := I) x basis A
-
 
 noncomputable def uhlenbeckCurvatureOperatorReaction
     (B : FourComp M (Fin 3)) :
@@ -93,7 +89,6 @@ theorem uhlenbeckCurvatureOperatorReaction_lipschitz
   refine LipschitzWith.of_dist_le_mul ?_
   intro a b
   simp [uhlenbeckCurvatureOperatorReaction, dist_eq_norm]
-
 
 omit [CompleteSpace E] in
 theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator
@@ -159,6 +154,6 @@ theorem inner_uhlenbeckCurvatureOperatorMatrix_eq_matrix
     rfl
   rw [hmatrix, inner_matrixToEuclidean]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

@@ -69,7 +69,6 @@ def maximalFaceStarHomeomorphism :
   continuous_invFun := (((continuous_subtype_val.comp
     ((geometricFaceHomeomorphism K hs).continuous.comp continuous_subtype_val)).subtype_mk _).subtype_mk _)
 
-
 @[simp]
 theorem maximalFaceStarHomeomorphism_symm_val (a : DifferentialGeometry.Simplex.openCell s) :
     ((maximalFaceStarHomeomorphism K s hs hmax).symm a).val.val =
@@ -103,11 +102,9 @@ def maximalFaceEuclideanChart {n : ℕ} (hn : s.card = n + 1) :
     ⟨⟨geometricFaceBarycenter K s hs, ⟨(geometricFaceBarycenter K s hs).prop, geometricFaceBarycenter_not_mem_costar K s hs⟩⟩⟩
   exact (isOpenEmbedding_maximalFaceCoordinates K s hs hmax hn).toOpenPartialHomeomorph _
 
-
 @[simp]
 theorem maximalFaceEuclideanChart_source {n : ℕ} (hn : s.card = n + 1) :
     (maximalFaceEuclideanChart K s hs hmax hn).source = Set.univ := rfl
-
 
 @[simp]
 theorem maximalFaceEuclideanChart_apply {n : ℕ} (hn : s.card = n + 1)

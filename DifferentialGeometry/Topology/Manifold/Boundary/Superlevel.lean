@@ -9,7 +9,6 @@ open scoped ContDiff
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 namespace DifferentialGeometry.Manifold.Boundary
 
-
 theorem exists_small_superlevel_homeomorph
     {n : ℕ} {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]

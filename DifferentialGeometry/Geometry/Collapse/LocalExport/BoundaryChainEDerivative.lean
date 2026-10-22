@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearest
 
-/-!
-# BCG03: A3c — the derivative errors of the enhanced boundary chain (BAUG-Dd)
-
-Target A3c `stage_derivative_lt_BAUGD` of `TargetsBoundary-A-v3.1.lean.txt` (review 69 D69-5: `bder`
-really bounds `‖DF_∂‖`, `C.deriv_bound`; the normal error is the V3 field `normal` at `eg`): for
-`C : BoundaryGaf02ChainE DP …`, `‖(Dg_{k+1} − DF_∂)v‖ ≤ H_k |v|_g` with `H_k < c_k`, on all of `W`,
-original metric. Route = CFS20's pointwise derivative step `adjustmentMap_step_deriv_GAF3` with the
-comparison operator `π_{L_x}` at the current input:
-
-* `BoundaryStageSlot_BIF.map_deriv_BAUGD` (`‖D a_j − π_{L_x}‖ ≤ Ξ` on `B(x, r_x)`),
-  `BoundaryAugmentedDataPV3.normal_BAUGD` (the V3 field `normal` per stage);
-* `deriv_step_core_BAUGD` (the step at an interior stage-core point) and `deriv_step_BAUGD` (on
-  all of `W`; identity off `tsupport ψ_st`);
-* `BoundaryGaf02ChainE.stage_derivative_lt_BAUGD` (A3c).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +38,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
   {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
 
-/-- The slot's smoothing map has derivative within `Ξ` of `π_{L_x}` on every `B(x, r_x)`. -/
 theorem map_deriv_BAUGD (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw) {x : _}
     (hx : x ∈ Φ.stageCloud st) {z : _} (hz : z ∈ ball x (D.stageRadius st sg x)) :
     ‖fderiv ℝ σ.map z - (D.stagePlane st x).starProjection‖ ≤ Ξ := by
@@ -71,7 +54,6 @@ namespace BoundaryAugmentedDataPV3
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- The V3 field `normal` at every stage, on the stage planes of the data. -/
 theorem normal_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloud st, ∀ q : W.pieceInterior ⊤,
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
@@ -84,7 +66,6 @@ theorem normal_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) 
   · exact DP.edge_spec.normal
   · exact DP.slim_spec.normal
 
-/-- `L_x ≤ Q_j` at every stage-cloud point (the V3 field `dimension`). -/
 theorem plane_le_stageQ_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloud st, DP.stagePlane st x ≤ Φ.stageQ st := by
   fin_cases st
@@ -94,7 +75,6 @@ theorem plane_le_stageQ_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st 
 
 end BoundaryAugmentedDataPV3
 
-/-- `‖id − π_L‖ ≤ 1` and `‖(id − π_L) u‖ ≤ ‖u‖` for a finite-dimensional `L`. -/
 theorem norm_id_sub_starProjection_le_BAUGD {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] :
     ‖ContinuousLinearMap.id ℝ H - L.starProjection‖ ≤ 1 := by
@@ -103,12 +83,6 @@ theorem norm_id_sub_starProjection_le_BAUGD {H : Type*} [NormedAddCommGroup H]
   rw [h]
   exact Lᗮ.starProjection_norm_le
 
-/-- **The abstract stage step** (CFS20 at a current input in the tube; fast to elaborate): for a
-smoothing map `a` with `‖a w − (x + π_L(w − x))‖ ≤ Ξr` and `‖Da w − π_L‖ ≤ Ξ` at `w = π_Q y`
-(`L ≤ Q`), `‖π_Q y − x‖ ≤ Eρ`, `Ξr + Eρ ≤ a'ρ`, the cutoff bound `‖Dψ(y)‖ ≤ b/ρ`, the original
-derivative `‖DF w‖ ≤ L_c N`, the normal error `‖π_{L⊥}π_Q DF w‖ ≤ νN` and the prior error
-`‖Df w − DF w‖ ≤ H₀N`: the adjustment is differentiable at `y` and
-`‖DΨ(y)(Df w) − DF w‖ ≤ (a' b (L_c + H₀) + Ξ(L_c + H₀) + ν + 2H₀)N`. -/
 theorem adjust_step_deriv_abstract_BAUGD {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     (Q L : Submodule ℝ H) (hLQ : L ≤ Q) (a : H → H) (ψ : H → ℝ) (y x : H)
@@ -162,7 +136,6 @@ theorem adjust_step_deriv_abstract_BAUGD {H : Type*} [NormedAddCommGroup H]
   rw [hDf, hDF] at h
   exact ⟨(hasFDerivAt_adjustmentMap_GAF3 Q hPd hψd).differentiableAt, h⟩
 
-/-- The stage adjustment of a slot map as an `adjustmentMap` (definitional). -/
 theorem adjust_eq_adjustmentMap_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
     (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
@@ -176,9 +149,6 @@ section Step
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- The tube facts of the derivative step at an interior stage-core point `q`: `π_st y q` is
-within `Eρ(q)` of `x = π_st F_∂(q)` and lies in `B(x, r_x)`; `Ξ r_x + Eρ(q) ≤ a ρ(q)` with
-`a = 5/3 ΞΣ + (1 + Ξ)E`. -/
 theorem deriv_step_tube_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     {st : Fin 3} {Ξs : ℝ} (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
@@ -219,7 +189,6 @@ theorem deriv_step_tube_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
     have h7 : 0 ≤ Ξs * (E * S.rho q.val) := mul_nonneg hΞ (mul_nonneg hE0 hρ.le)
     linarith
 
-/-- The normal error of the derivative step at an interior stage-core point (V3 `normal`). -/
 theorem deriv_step_normal_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     {st : Fin 3} (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlotsV2_BAUGD S).stageCore st)
     (v : TangentSpace W.model q.val) :
@@ -236,10 +205,6 @@ theorem deriv_step_normal_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
     (S.boundaryOriginalMap q.val)))ᗮ.starProjection u‖) e1).trans_le
     (DP.normal_BAUGD st _ ⟨q, hcore, rfl⟩ q rfl v)
 
-/-- **CFS20's derivative step at an interior stage-core point** `q`: with the cutoff bound
-`‖Dψ_st(y q)‖ ≤ b/ρ(q)`, `‖DF_∂ w‖ ≤ L|w|_g`, the prior error `‖(Dy − DF_∂)w‖ ≤ H₀|w|_g` and
-`‖y q − F_∂ q‖ ≤ Eρ(q)` (`E ≤ 3Σ/10`): `‖(D(Ψ_st ∘ y) − DF_∂)w‖ ≤ (a b (L + H₀) + Ξ(L + H₀) + e_st +
-2H₀)|w|_g` with `a = 5/3 ΞΣ + (1 + Ξ)E` (comparison operator `π_{L_x}`, V3 `normal`). -/
 theorem deriv_step_core_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     {st : Fin 3} {Kj : ℕ} {Ξs cws : ℝ}
     (σ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
@@ -294,8 +259,6 @@ theorem deriv_step_core_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
   rw [hc]
   exact hk.2
 
-/-- **The derivative step on all of `W`** (identity off `tsupport ψ_st`; CFS20 at an interior
-stage-core point on it). -/
 theorem deriv_step_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     {st : Fin 3} {Kj : ℕ} {Ξs cws : ℝ}
     (σ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
@@ -368,13 +331,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- `(1 − 1)•a + 1•b = b`. -/
 theorem segment_one_BAUGD (a b' : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     ((1 : ℝ) - 1) • a + (1 : ℝ) • b' = b' := by
   simp
 
 include C in
-/-- `ψ₀` at `F_∂ p`: differentiable, `‖Dψ₀‖ ≤ b_cut/ρ`. -/
 theorem cutoff_deriv_zero_V2_BAUGD (p : W.Carrier) :
     DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff 0) (S.boundaryOriginalMap p) ∧
       ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff 0) (S.boundaryOriginalMap p)‖ ≤
@@ -382,7 +343,6 @@ theorem cutoff_deriv_zero_V2_BAUGD (p : W.Carrier) :
   have hB := C.cutoff_bindings
   exact ⟨(hB.1.1.differentiable (by simp)) _, hB.1.2.2.2.2 p⟩
 
-/-- `ψ₁` at `g₁ p`: differentiable, `‖Dψ₁‖ ≤ b_cut/ρ`. -/
 theorem cutoff_deriv_one_V2_BAUGD (p : W.Carrier) :
     DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff 1)
         ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)) ∧
@@ -406,7 +366,6 @@ theorem cutoff_deriv_one_V2_BAUGD (p : W.Carrier) :
     isOpen_lt continuous_const S.scaleMarker_BIF.continuous
   exact ⟨(hB.1.contDiffAt (hopen.mem_nhds hpos)).differentiableAt (by simp), hd⟩
 
-/-- `ψ₂` at `g₂ p`: differentiable, `‖Dψ₂‖ ≤ b_cut/ρ`. -/
 theorem cutoff_deriv_two_V2_BAUGD (p : W.Carrier) :
     DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff 2)
         ((actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map
@@ -423,7 +382,6 @@ theorem cutoff_deriv_two_V2_BAUGD (p : W.Carrier) :
   exact ⟨(hB.1.differentiable (by simp)) _,
     (congrArg (fun z => ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff 2) z‖ ≤ bcut / S.rho p) e).mp h⟩
 
-/-- The chain's cutoff `ψ_st` at its own input `g_st`: differentiable, `‖Dψ_st‖ ≤ b_cut/ρ`. -/
 theorem cutoff_deriv_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff st) (C.stage st.castSucc p) ∧
       ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff st) (C.stage st.castSucc p)‖ ≤ bcut / S.rho p := by
@@ -447,7 +405,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- `b_der ≥ 0` (the derivative clause at a nonzero tangent vector of any point). -/
 theorem bder_nonneg_BAUGD (p : W.Carrier) : 0 ≤ bder := by
   by_contra h
   have h : bder < 0 := lt_of_not_ge h
@@ -464,15 +421,11 @@ theorem bder_nonneg_BAUGD (p : W.Carrier) : 0 ≤ bder := by
     (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)))]
 
 include C in
-/-- `b_cut ≥ 0` (the cutoff clause of `ψ₀` at any point). -/
 theorem bcut_nonneg_BAUGD (p : W.Carrier) : 0 ≤ bcut := by
   have h := (norm_nonneg _).trans (C.toChain.cutoff_deriv_zero_V2_BAUGD p).2
   have h2 := mul_nonneg h (S.rho_pos p).le
   rwa [div_mul_cancel₀ _ (S.rho_pos p).ne'] at h2
 
-/-- **One derivative stage on the chain** (generic `st`): with the prior error `H₀` of the input
-`g_st`, `‖(Dg_{st+1} − DF_∂)v‖ ≤ (a b_cut (b_der + H₀) + Ξ_st(b_der + H₀) + e_st + 2H₀)|v|_g`,
-`a = 5/3 Ξ_stΣ_st + (1 + Ξ_st)E_st`, `E_st = 0, c₀, c₁`. -/
 theorem deriv_stage_BAUGD (st : Fin 3) (p : W.Carrier) {H₀ : ℝ} (hH₀ : 0 ≤ H₀)
     (hprior : ∀ v : TangentSpace W.model p,
       ‖mvfderiv W.model (C.toChain.stage st.castSucc) p v -
@@ -502,7 +455,6 @@ theorem deriv_stage_BAUGD (st : Fin 3) (p : W.Carrier) {H₀ : ℝ} (hH₀ : 0 �
   exact (congrArg (fun f => ‖mvfderiv W.model f p v -
     mvfderiv W.model S.boundaryOriginalMap p v‖) hfun).trans_le hk
 
-/-- A3c at stage one: `‖(Dg₁ − DF_∂)v‖ ≤ (5/3 Ξ₀Σ₀ b_cut b_der + Ξ₀ b_der + e₀)|v|_g`. -/
 theorem deriv_lt_zero_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model (C.toChain.stage (Fin.succ 0)) p v -
         mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
@@ -514,7 +466,6 @@ theorem deriv_lt_zero_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
   refine h.trans (le_of_eq ?_)
   simp only [Matrix.cons_val_zero, mul_zero, add_zero]
 
-/-- A3c at stage two: `‖(Dg₂ − DF_∂)v‖ ≤ H₁|v|_g` with GAF01's `H₁` (prior `c₀`). -/
 theorem deriv_lt_one_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model (C.toChain.stage (Fin.succ 1)) p v -
         mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
@@ -528,7 +479,6 @@ theorem deriv_lt_one_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
   refine h.trans (le_of_eq ?_)
   simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
 
-/-- A3c at stage three: `‖(DE − DF_∂)v‖ ≤ H₂|v|_g` with GAF01's `H₂` (prior `c₁`). -/
 theorem deriv_lt_two_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model (C.toChain.stage (Fin.succ 2)) p v -
         mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
@@ -543,8 +493,6 @@ theorem deriv_lt_two_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
   refine h.trans (le_of_eq ?_)
   simp only [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
 
-/-- **A3c** derivative errors `‖(Dg_{k+1} − DF_∂)v‖ ≤ H_k |v|_g`, `H_k < c_k` (`bder` from
-`C.deriv_bound`; the normal error from `DP.*_spec.normal` at `eg`). -/
 theorem stage_derivative_lt_BAUGD :
     ∀ k : Fin 3, ∃ Hd : ℝ, Hd < c k ∧ ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model (C.toChain.stage k.succ) p v -

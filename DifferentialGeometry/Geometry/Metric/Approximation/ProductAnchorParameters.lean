@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.UniformHyperbolicCosin
 set_option autoImplicit false
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -142,4 +142,4 @@ theorem exists_uniform_product_anchor_parameters {R ε : ℝ} (hR : 1 ≤ R) (h�
     · rw [neg_div]
       linarith [(abs_lt.mp hhm).2, (abs_le.mp hem).2]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

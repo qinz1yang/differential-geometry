@@ -22,7 +22,7 @@ open scoped ContDiff Manifold BigOperators
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -224,7 +224,6 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
           a z slots| := congrArg abs ht'.symm
     _ ≤ B := by simpa only [e, frame, hframe] using hcomp slots
 
-
 omit [NeZero (Module.finrank Real E)] in
 theorem metricDerivNorm_le_of_iterCovComp_le
     (V : TopologicalSpace.Opens E) [T2Space V]
@@ -307,7 +306,7 @@ theorem metric_iterCovComp_mdifferentiableAt
     simpa only [constantModelVectorFieldSection] using
       (constantModelVectorFieldSection (E := E) (e d)).contMDiff_toFun.contMDiffOn
   intro q z slots
-  exact DifferentialGeometry.PDE.RicciFlow.iterCovComp_mdiffAt V.2
+  exact DifferentialGeometry.RicciFlow.iterCovComp_mdiffAt V.2
     (fun i (_ : E) ↦ e i)
     (fun z i j m => e.coord m (raised z (e i) (e j)))
     (fun z s => (Q z - B z) (e (s 0)) (e (s 1)))

@@ -1,42 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugFibre
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugAssembly
 
-/-!
-# Chapter-14 assembly, relative COMPARE G4: the bounded fibre plug is a piece of `W`
-
-Lanes ASM-L2e / ASM-L2e2, group G4 (frozen text of `build-logs/scratch/ASM-L2e/Targets.lean`).
-
-* `exists_fibrePlugPiece`: the bounded fibre plug (Raw, connected, with boundary) with the solid
-  charts of its two cap ball charts; for every placement of the two capped cut spheres of a
-  sphere-cut-capped carrier into two disjoint tubes, the plug is an injective piece of `W` with its
-  two port lifts on the radial collars of the placed tubes. Proof: the inhabitant
-  `exists_fibreSolidCapPlug` of `SolidCapPlug` and the generic `SolidCapPlug.exists_placedPiece`.
-* `PieceFold.image_boundary_of_placedLifts` and the consumer `exists_fibrePlugPiece_boundaryImage`:
-  the boundary of the placed plug piece is the fold of the two placed unit tube boundaries.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **G4 (ASM-L2e, frozen text).** There is the bounded fibre plug `P` (Raw, connected, with
-boundary) with two ball charts `v t` of the solid torus (its two capped sides in solid coordinates)
-such that, for EVERY placement of the two capped cut spheres of a sphere-cut-capped carrier into two
-disjoint tubes (G2 shape: `Ψ (c t x) = solidTubeFill (φ t) (Θ t (v t x))` on the closed radius-two
-ball, `c t` the A6-a shell charts), the plug is a piece of `W`: an injective `PieceFold`
-diffeomorphic to `P`, whose two port lifts land on the radial collars
-`F (Ψ⁻¹ (φ t ((1 - ν s / 2) w, θ)))` of the tubes and exhaust its boundary, with the stated image;
-the caps stay inside the radius `1 - ν` tubes. -/
 theorem exists_fibrePlugPiece :
     ∃ (P : CompactCarrier.{u}) (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞),
       Nonempty (RawGraphPresentation P) ∧ P.kind = .withBoundary ∧ ConnectedSpace P.Carrier ∧
@@ -59,7 +37,7 @@ theorem exists_fibrePlugPiece :
         (∀ t, closedBall 0 2 ⊆ (c t).source) →
         (∀ t (z : sphere (0 : E3) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
           c t (r • (z : E3)) = X.capping.core (X.B.sphere (Fin.cast X.h2.symm t)
-            (ULift.up z, halfPoint (s₀ t + μ t * (r - 1))
+            (ULift.up z, halfSpacePoint (s₀ t + μ t * (r - 1))
               (add_nonneg (hs₀ t).le (mul_nonneg (hμ t).le (sub_nonneg.mpr hr)))))) →
         (∀ t, c t '' ball 0 1 = range (X.capping.cap (Fin.cast X.h2.symm t)) ∪
           X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm t) '' {p | p.2.val 0 < s₀ t})) →
@@ -90,8 +68,6 @@ theorem exists_fibrePlugPiece :
       ν₀ hν₀
     exact Y.exists_placedPiece hFs hF hΘ hPk h3 hφd hs₀ hμ hsμ hshell hball hr hmatch hν₀
 
-/-- The boundary of a piece whose boundary is exhausted by two port lifts on the radial collars of
-two placed tubes is the fold of the two placed unit tube boundaries. -/
 theorem PieceFold.image_boundary_of_placedLifts {W : CompactCarrier.{u}} {Q : CompactCarrier.{u}}
     (F : PartialDiffeomorph Q.model W.model Q.Carrier W.Carrier ∞)
     (Ψ : Q.Carrier ≃ₘ⟮Q.model, Q.model⟯ Q.Carrier)
@@ -119,9 +95,6 @@ theorem PieceFold.image_boundary_of_placedLifts {W : CompactCarrier.{u}} {Q : Co
   rw [← range_comp]
   exact congrArg range (funext fun τ => hz t τ)
 
-/-- **Consumer (G4).** For every placement, the placed bounded fibre plug is an injective piece of
-`W` whose boundary is the fold of the two placed unit tube boundaries and whose image contains the
-seam sphere. -/
 theorem exists_fibrePlugPiece_boundaryImage :
     ∃ (P : CompactCarrier.{u}) (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞),
       Nonempty (RawGraphPresentation P) ∧ (∀ t, closedBall 0 2 ⊆ (v t).source) ∧
@@ -142,7 +115,7 @@ theorem exists_fibrePlugPiece_boundaryImage :
         (∀ t, closedBall 0 2 ⊆ (c t).source) →
         (∀ t (z : sphere (0 : E3) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
           c t (r • (z : E3)) = X.capping.core (X.B.sphere (Fin.cast X.h2.symm t)
-            (ULift.up z, halfPoint (s₀ t + μ t * (r - 1))
+            (ULift.up z, halfSpacePoint (s₀ t + μ t * (r - 1))
               (add_nonneg (hs₀ t).le (mul_nonneg (hμ t).le (sub_nonneg.mpr hr)))))) →
         (∀ t, c t '' ball 0 1 = range (X.capping.cap (Fin.cast X.h2.symm t)) ∪
           X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm t) '' {p | p.2.val 0 < s₀ t})) →
@@ -166,4 +139,4 @@ theorem exists_fibrePlugPiece_boundaryImage :
   rw [hPr]
   exact subset_union_right
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

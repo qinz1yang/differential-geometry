@@ -1,45 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongChainRestrictInvC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongSupplyV2PackMainC12X
 
-/-!
-# S16 chain layer: tower lift of the producer `strong` invariant (C12X, S16 G4 / G5a)
-
-**Conditional; not counted as S16 supplied (R-S16 D-5).** The premise `hstrong` is, verbatim
-for every state of the chain, the full-history `strong` field of the producer spec
-`docs/geometrization/chapter8/out/CH12X-S16-PRODUCER-SPEC.md` §1 (constants `C1 C2`, accuracy
-`C.epsilon`). Once ch8 adds that field to `PreparedSpatialState`, `hstrong n` is
-`(S.state n).strong` and the theorems below become unconditional.
-
-* `hfull_of_stateStrong_C12X`: the premise `hfull` of S16C's
-  `strongCanonicalSupplyV2_of_towerFull_C12X` (`ρ := q.neckRadius`, `ε := C.epsilon`). For a
-  slice at time `t`, `N := ⌈t⌉`: `s.history = (H.restrict N).restrict t` with
-  `H := (S.state (N+1)).history` and `t ≤ N < 3^N = E_{N+1}`; the field at `t` on `H`, then TB
-  (`historyStrongNeckFull_restrict_C12X`, `b := t`) and TA along `restrict_restrict`.
-* `strongCanonicalSupplyV2_of_stateStrong_C12X`: through S16C's packaging.
-* `exists_w1_params_strong_C12X`: the conclusion of `w1_params_of_preparedSpatialChain_C11P2`
-  together with `StrongCanonicalSupplyV2_C11E F q.neckRadius ε C1 C2` on the same `(F, q)`
-  (constants `C1 C2` of the `canonical` field).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open Set Filter TopologicalSpace
 open scoped Topology NNReal ContDiff Manifold
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Tower lift of the `strong` field (conditional, R-S16 D-5).** -/
 theorem hfull_of_stateStrong_C12X {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hpref : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t)
     (C1 C2 : ℝ)
@@ -134,10 +113,9 @@ theorem hfull_of_stateStrong_C12X {pBase : CutoffParameters} {C : ClosedBirthCon
   · exact ObservedHistory.HistoryStrongNeckFull_C12X.of_samePresentation_C12X R1 R1.count_eq
       (s16d_castSlab_heq hstage htime G) hxH hK
 
-/-- **S16 v2 from the `strong` field (conditional, R-S16 D-5)**：through S16C's packaging. -/
 theorem strongCanonicalSupplyV2_of_stateStrong_C12X {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hpref : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t)
@@ -166,9 +144,6 @@ theorem strongCanonicalSupplyV2_of_stateStrong_C12X {pBase : CutoffParameters}
   strongCanonicalSupplyV2_of_towerFull_C12X
     (hfull_of_stateStrong_C12X S F hTower q hpref C1 C2 hstrong)
 
-/-- **W1 + parameter-level enhanced fields + S16 (conditional, R-S16 D-5)**：the conclusion of
-`w1_params_of_preparedSpatialChain_C11P2` and, on the same `(F, q)`, the S16 conjunct of
-`a12Enhanced_of_chain_C11P2`'s `hext`, from the `strong` field with the constants of `canonical`. -/
 theorem exists_w1_params_strong_C12X {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (hP3 : CollarWindowSupply_C11E.{u} pBase)
@@ -194,7 +169,7 @@ theorem exists_w1_params_strong_C12X {pBase : CutoffParameters} {C : ClosedBirth
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
               (S.state n).history.toHistory.HistoryStrongNeckFull_C12X
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ),
       F.tower = S.tower ∧ ε = C.epsilon ∧
       (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
@@ -223,6 +198,6 @@ theorem exists_w1_params_strong_C12X {pBase : CutoffParameters} {C : ClosedBirth
   change q.delta t = ((S.observation (Nat.ceil t)).parameters).delta t
   exact (hpref (Nat.ceil t) t ⟨ht, Nat.le_ceil t⟩).1
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

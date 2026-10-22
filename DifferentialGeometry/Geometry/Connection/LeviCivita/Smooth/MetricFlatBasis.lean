@@ -4,12 +4,12 @@ import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -171,11 +171,9 @@ private theorem koszulScalar_localFrame_contMDiffAt
   refine hsum.congr_of_eventuallyEq ?_
   exact Filter.Eventually.of_forall fun _ => rfl
 
-
 private noncomputable def coordCLM {ι : Type*} (b : Module.Basis ι Real E) (i : ι) :
     E →L[Real] Real :=
   LinearMap.toContinuousLinearMap (b.coord i)
-
 
 private noncomputable def basisBilin {ι : Type*} (b : Module.Basis ι Real E) (i j : ι) :
     E →L[Real] E →L[Real] Real :=

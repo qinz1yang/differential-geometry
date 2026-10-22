@@ -14,7 +14,7 @@ open DifferentialGeometry.Topology.Handle DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance : ChartedSpace (EuclideanHalfSpace 3)
@@ -72,11 +72,11 @@ theorem standardCapCore_induced :
     (isSmoothEmbedding_closedBall_inclusion StandardCap.transitionEnd_pos)
     standardCapCoreDiffeomorph
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
@@ -138,8 +138,8 @@ theorem windowMap_eq_capChart (x : ThreeSpace) (hx : ‖x‖ < D + 1)
   exact modelWindowMap_agrees_cap _ _ (standardCapCoreHomeomorph ⟨x, hc⟩) hx
 
 end CanonicalStaticInsertionWitness
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance : ChartedSpace (EuclideanHalfSpace 3)
@@ -163,11 +163,11 @@ def standardCapBallDiffeomorph :
     standardCapBallDiffeomorph (sphereToThreeBall y) =
       radialCapBoundary StandardCap.transitionEnd_pos y := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private abbrev E3Ball := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3Ball = 2 + 1) := ⟨by simp⟩
@@ -238,4 +238,4 @@ theorem exists_window_preimage_cap (w : CanonicalStaticInsertionWitness d A hA D
   exact (w.windowMap_eq_capChart x.val (hxnorm.trans_lt hD) x.property).trans hx
 
 end CanonicalStaticInsertionWitness
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

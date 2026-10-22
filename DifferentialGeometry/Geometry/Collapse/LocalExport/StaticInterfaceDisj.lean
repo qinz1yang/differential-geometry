@@ -2,35 +2,11 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundar
 import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
-/-!
-# LC90, raw-graph form, restated with the V3 disjunctive static theorem
-
-The raw-graph form of LC90 (`LocalExport/StaticInterfaceBoundary.lean`:
-`exists_threshold_components_rawGraph`, `HyperbolicOrCollapsed.nonempty_hyperbolicOrGraph`) takes
-the static theorem with conclusion `Nonempty (RawGraphPresentation V)` and, for closed
-nonnegatively curved pieces, a raw-graph nonnegative input; the only supplier of the latter is the
-admitted recognitions `rawGraphPresentation_of_{sphericalSpaceForm, sphericalProduct, flat}`.
-Interface V3 (user decision 2026-10-04,
-`docs/geometrization/chapter14/decision-nonnegative-branch-20261004.md`) replaces both by the
-disjunction "raw graph presentation, or closed with a spherical, `S² × ℝ` or Euclidean geometric
-structure". The static theorem enters as an explicit `∀`-hypothesis (lead's interface form Q2), now
-in V3 form; no admitted declaration and no nonnegative input is used.
-
-* `exists_threshold_components_rawGraph_or_closedGeometric` (S2, V3): in the order `K` → `A`
-  (LC89) → `w₀` (static theorem at `(K, A)`), every closed collapsed component is Raw or closed
-  geometric, and every boundary-collapsed component is Raw with external tori matched label by
-  label with the boundary components of its collar data (the geometric disjunct is excluded there
-  because the boundary is nonempty).
-* `GC.LongTime.LateCutFamily.exists_late_hyperbolicOrGraph_or_closedGeometric_disj` and
-  `…_of_boundary_nonempty_disj`: LC90 for the tree's late cut families with the V3 static theorem
-  as the only explicit input (same conclusions as the F9-C interface forms).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
@@ -38,12 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- **LC90 S2, V3.** Given the static theorem at the derivative order `K` in V3 form, the parameters
-are chosen in the order `A` (LC89, from the family's eventual derivative tests) → `w₀` (static
-theorem). Every closed component volume collapsed below `w₀` has a raw graph presentation or a
-spherical, `S² × ℝ` or Euclidean geometric structure; every component carrying nearly cuspidal
-collar data `B` at `w₀` with interior volume collapse has a raw graph presentation whose external
-tori are matched, label by label, with the boundary components of `B`. -/
 theorem exists_threshold_components_rawGraph_or_closedGeometric (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u}) [∀ j i, ConnectedSpace (W j i).Carrier]
@@ -62,13 +32,13 @@ theorem exists_threshold_components_rawGraph_or_closedGeometric (K : ℕ)
           staticCollapseHypotheses V h K A w₀ →
             Nonempty (RawGraphPresentation V) ∨
               (V.model.boundary V.Carrier = ∅ ∧
-                ∃ G : GC.Geometry.GeometricStructure V.model V.Carrier,
+                ∃ G : DifferentialGeometry.Geometry.GeometricStructure V.model V.Carrier,
                   G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       (∀ j (i : ι j), (W j i).model.boundary (W j i).Carrier = ∅ →
         (∀ p, volumeCollapsedAtCurvatureScale (g j i) w₀ p) →
         Nonempty (RawGraphPresentation (W j i)) ∨
-          ∃ G : GC.Geometry.GeometricStructure (W j i).model (W j i).Carrier,
+          ∃ G : DifferentialGeometry.Geometry.GeometricStructure (W j i).model (W j i).Carrier,
             G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) ∧
       (∀ j (i : ι j) (B : NearlyCuspidalBoundary (W j i) (g j i) K w₀),
         boundaryVolumeCollapsed (W j i) (g j i) w₀ →
@@ -89,19 +59,15 @@ theorem exists_threshold_components_rawGraph_or_closedGeometric (K : ℕ)
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- **LC90 for a late cut family, V3.** With only the static theorem at order `K` in V3 form as
-explicit input, in the order `A` (LC89) → `w₀` (static theorem) → late index `N`, every late piece is
-hyperbolic or carries a raw graph presentation, or is closed with a spherical, `S² × ℝ` or Euclidean
-geometric structure. -/
 theorem LateCutFamily.exists_late_hyperbolicOrGraph_or_closedGeometric_disj
-    {P : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.{u}}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (h : L.hasEventualDerivativeBounds)
     (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -111,7 +77,7 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_or_closedGeometric_disj
           staticCollapseHypotheses V h K A w₀ →
             Nonempty (RawGraphPresentation V) ∨
               (V.model.boundary V.Carrier = ∅ ∧
-                ∃ G : GC.Geometry.GeometricStructure V.model V.Carrier,
+                ∃ G : DifferentialGeometry.Geometry.GeometricStructure V.model V.Carrier,
                   G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧ ∃ N : ℕ, ∀ j, N ≤ j →
       ∀ (C : ConnectedComponents (slices j).stage.Carrier)
@@ -120,7 +86,7 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_or_closedGeometric_disj
           (L.decomposition j C).components i) ∨
         (((L.decomposition j C).component i).model.boundary
             ((L.decomposition j C).component i).Carrier = ∅ ∧
-          ∃ G : GC.Geometry.GeometricStructure ((L.decomposition j C).component i).model
+          ∃ G : DifferentialGeometry.Geometry.GeometricStructure ((L.decomposition j C).component i).model
               ((L.decomposition j C).component i).Carrier,
             G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) := by
   obtain ⟨A, hA, htests⟩ := L.exists_late_tests_of_derivative_bounds h
@@ -130,11 +96,9 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_or_closedGeometric_disj
   obtain ⟨pieces⟩ := hN j hj C
   exact (pieces i).hyperbolicOrGraph_or_closedGeometric_disj hstatic
 
-/-- On the same late tail, every late piece with nonempty boundary is hyperbolic or carries a raw
-graph presentation, with only the V3 static theorem as explicit input. -/
 theorem LateCutFamily.exists_late_hyperbolicOrGraph_of_boundary_nonempty_disj
-    {P : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.{u}}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (h : L.hasEventualDerivativeBounds)
     (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -144,7 +108,7 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_of_boundary_nonempty_disj
           staticCollapseHypotheses V h K A w₀ →
             Nonempty (RawGraphPresentation V) ∨
               (V.model.boundary V.Carrier = ∅ ∧
-                ∃ G : GC.Geometry.GeometricStructure V.model V.Carrier,
+                ∃ G : DifferentialGeometry.Geometry.GeometricStructure V.model V.Carrier,
                   G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧ ∃ N : ℕ, ∀ j, N ≤ j →
       ∀ (C : ConnectedComponents (slices j).stage.Carrier)
@@ -157,4 +121,4 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_of_boundary_nonempty_disj
   exact ⟨w₀, hw₀, hwc, N, fun j hj C i hbd =>
     (hN j hj C i).resolve_right fun hc => hbd.ne_empty hc.1⟩
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

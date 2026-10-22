@@ -1,33 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84GlueKappa_O22
 
-/-!
-# CH12-O28 G3: the κ-form of `hG2c` with the R3 certificates
-
-Lead decision (2026-10-06, after O22's FINDING on the spatial radius): `sub86_3` and hence the
-KL Lemma 86.2 output `hG2c` are stated in κ-form (traced radius `κ₀ * r0`, `κ₀ > 0` in the
-∃-list), keeping the R3 certificates `ε ≤ 1 / 2` and `(τ₁ + τ₂) * b ^ 2 ≤ 1 / 2` (D-R3-6).  This
-file is the adapter from that certified κ-form to the κ-form eaten by `hG2_of_kl82_kappa_O22`
-(which drops the certificates), so the O28 target feeds the glue and `W2_of_G2_CX2` unchanged.
--/
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `[FROZEN v3] CH12-O28` target shape (κ-form + R3 certificates) implies the κ-form of
-`[FROZEN] CH12-O22 G5`. -/
 theorem hG2c_kappa_of_cert_O28 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hG2c : ∃ ε C₁ K τ₁ τ₂ κ₀ b T : ℝ, 0 < ε ∧ ε ≤ 1 / 2 ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧
       0 < κ₀ ∧ 0 < b ∧ (τ₁ + τ₂) * b ^ 2 ≤ 1 / 2 ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -87,4 +76,4 @@ theorem hG2c_kappa_of_cert_O28 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨ε, C₁, K, τ₁, τ₂, κ₀, b, T, hε, -, hC₁, hK, hτ₁, hτ₂, hκ₀, hb, -, hT, h⟩ := hG2c
   exact ⟨ε, C₁, K, τ₁, τ₂, κ₀, b, T, hε, hC₁, hK, hτ₁, hτ₂, hκ₀, hb, hT, h⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

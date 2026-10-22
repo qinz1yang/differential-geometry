@@ -2,14 +2,6 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter Function
@@ -19,8 +11,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-
-
 
 theorem exists_smooth_localInverse {f : E → E} {s : Set E} {x : E}
     (hs : IsOpen s) (hf : ContDiffOn ℝ ∞ f s) (hx : x ∈ s)
@@ -53,8 +43,6 @@ theorem exists_smooth_localInverse {f : E → E} {s : Set E} {x : E}
     rw [hB]
     exact (hfy.differentiableAt (by simp)).hasFDerivAt
   · exact hfy
-
-
 
 theorem exists_smooth_local_leftInverse {f : E → F} {s : Set E} {x : E}
     (hs : IsOpen s) (hf : ContDiffOn ℝ ∞ f s) (hx : x ∈ s)

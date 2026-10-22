@@ -168,7 +168,6 @@ theorem isometry_mk (u : Y) : Isometry (fun r : ℝ≥0 => mk r u) := by
   rw [dist_mk, coneDistance_same_direction]
   rfl
 
-
 omit [MetricSpace Y] in
 theorem radius_eq_zero_iff (x : EuclideanCone Y) : radius x = 0 ↔ x = tip := by
   cases x with

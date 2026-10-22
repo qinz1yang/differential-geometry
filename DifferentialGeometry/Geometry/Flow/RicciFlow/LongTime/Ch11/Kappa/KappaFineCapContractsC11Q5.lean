@@ -3,34 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ModelWin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseProfile
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 
-/-!
-# fine-cap 合同：接口 (3)（O-CH11-FINECAP G1，后缀 `_C11Q5`）
-
-R-C11-4 D-2 路线 (b′)：保留固定基础 `CutoffParameters`，由**同一顶实际插帽**、随 neck precision `δ` 改善的
-fine-cap realization 支付窗口屏障的请求 `(D', m', ε')`。设计：
-`docs/geometrization/chapter8/design-C11-finecap-20261007.md`。
-
-* `FineCapRealization_C11Q5 S D' m' ε'`：`hasCanonicalWindow` 的扩大形——canonical witness 在请求
-  `(D', m', ε')` 上、窗口嵌入 `J : standardCapWindow D' → Q`、实际 neck 尺度绑定、实际输出度量绑定、
-  同一顶实际帽（`S.inclusion ∘ S.witness.cap`）。`D' = D, J = S.window` 即 `hasCanonicalWindow`
-  （`fineCapRealization_of_hasCanonicalWindow_C11Q5`）。
-* `ActualCanonicalInsertion_C11Q5 S`：三个绑定的源头证书——实际 neck 的 normalized datum `d`
-  （`δ ≤ S.delta`、阶 `2⌊δ⁻¹⌋₊ + 4 ≤ k`、`scalar(x₀) = S.neck.scale`）与**整个**插入商空间
-  `InsertionQuotient` 到实际输出的光滑嵌入 `J`，
-  `J^*outputMetric = d.oriented.positiveSideInsertionMetric`，
-  帽核 `adjunctionCell …` 覆盖实际帽。树内 `hasCanonicalWindow` 只在 D-窗口上绑定度量，推不出扩大窗口。
-* **接口 (3)** `exists_fineCapRealization_of_actual_C11Q5`：
-  `∀ (D' ≥ transitionEnd) m' (ε' > 0) ∃ δ_* > 0`，
-  `ActualCanonicalInsertion S ∧ S.delta ≤ δ_* ⇒ FineCapRealization S D' m' ε'`。
-  δ_* 由 producer 的三件给出：
-  `exists_normalizedDatum_modelWindow_error_lt`（任意 `A`、任意阶 `k ≥ m'`）、`collapseTip_mem_buffer`、
-  阶阈值 `(m'+1)⁻¹`；witness = `canonicalStaticInsertionWitness`（`outMetric`、`windowMap` 为 `rfl`）。
-  这正是 `exists_uniform_positiveCoordinate_static_estimates` 的 δ 机制在
-  `A = fixed.collarLength` 处的 per-A 版。
-* record 对接：`staticCap_delta_le_C11Q5`（`S.delta = Λrec · δ_α ≤ Λrec · δ(t)`）、
-  `fineCapRealization_of_record_C11Q5`（record 形的 (3)）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,10 +10,10 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -60,8 +32,6 @@ section Contracts
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-/-- **fine-cap realization**（接口 (3) 的结论）：实际帽 `S` 在请求 `(D', m', ε')` 上的 canonical window——
-canonical witness `w`（A = `fixed.collarLength`）、窗口嵌入 `J`、实际 neck 尺度、实际输出度量、同一顶实际帽。 -/
 def FineCapRealization_C11Q5 (S : E.PresentedStaticCap fixed D m ε b) (D' : ℝ) (m' : ℕ)
     (ε' : ℝ) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
@@ -76,9 +46,6 @@ def FineCapRealization_C11Q5 (S : E.PresentedStaticCap fixed D m ε b) (D' : ℝ
     ∀ z : ThreeBall, ∃ x : standardCapWindow D', ‖x.val‖ ≤ StandardCap.transitionEnd ∧
       J x = S.inclusion (S.witness.cap z)
 
-/-- **实际 canonical 插入证书**（三个绑定的源头）：实际 neck 的 normalized datum `d`（precision 不劣于
-`S.delta`，阶随 `δ⁻¹` 增长，尺度 = `S.neck.scale`）+ 整个插入商空间到实际输出的光滑嵌入 `J`，
-`J^*outputMetric = d.oriented.positiveSideInsertionMetric`，帽核覆盖实际帽。 -/
 def ActualCanonicalInsertion_C11Q5 (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
     (d : normalizedDatum E.terminal.metric x₀ δ k) (hAB : 2 * fixed.collarLength < δ⁻¹)
@@ -94,7 +61,6 @@ def ActualCanonicalInsertion_C11Q5 (S : E.PresentedStaticCap fixed D m ε b) : P
       J (adjunctionCell (radialCapBoundary StandardCap.transitionEnd_pos)
         (retainedBoundary (inv_pos.mpr d.precision_pos)) y) = S.inclusion (S.witness.cap z)
 
-/-- 粗 canonical window 是 fine realization 在 `(D, m, ε)` 处的特例（`J = S.window`）。 -/
 theorem fineCapRealization_of_hasCanonicalWindow_C11Q5 (S : E.PresentedStaticCap fixed D m ε b)
     (hS : S.hasCanonicalWindow) : FineCapRealization_C11Q5 S D m ε := by
   obtain ⟨x₀, δ, k, d, w, hscale, hmetric, hcap⟩ := hS
@@ -102,7 +68,6 @@ theorem fineCapRealization_of_hasCanonicalWindow_C11Q5 (S : E.PresentedStaticCap
 
 end Contracts
 
-/-- 阶阈值：`δ ≤ (m'+1)⁻¹` ⇒ `m' ≤ 2⌊δ⁻¹⌋₊ + 4`。 -/
 theorem le_order_of_delta_le_C11Q5 {δ : ℝ} {m' k : ℕ} (hδ : 0 < δ)
     (hle : δ ≤ ((m' : ℝ) + 1)⁻¹) (hk : 2 * ⌊δ⁻¹⌋₊ + 4 ≤ k) : m' ≤ k := by
   have hm : ((m' : ℝ) + 1) ≤ δ⁻¹ := by
@@ -111,9 +76,6 @@ theorem le_order_of_delta_le_C11Q5 {δ : ℝ} {m' k : ℕ} (hδ : 0 < δ)
   have hfl : m' ≤ ⌊δ⁻¹⌋₊ := Nat.le_floor (by linarith)
   omega
 
-/-- **接口 (3)**：实际 canonical 插入 + `S.delta ≤ δ_*(D', m', ε')` ⇒ 请求 `(D', m', ε')` 的 fine-cap
-realization。`δ_* = min(δ_window, δ_tip, (m'+1)⁻¹)`；witness = `canonicalStaticInsertionWitness`，
-窗口 = `J ∘ w.window`（链式法则 + 整体度量等式），帽 = `modelWindowMap_agrees_cap`。 -/
 theorem exists_fineCapRealization_of_actual_C11Q5 (fixed : StaticCapScaffold) (D' : ℝ)
     (hD' : StandardCap.transitionEnd ≤ D') (m' : ℕ) (ε' : ℝ) (hε' : 0 < ε') :
     ∃ δs : ℝ, 0 < δs ∧
@@ -161,7 +123,6 @@ theorem exists_fineCapRealization_of_actual_C11Q5 (fixed : StaticCapScaffold) (D
     rw [StandardCap.modelWindowMap_agrees_cap (inv_pos.mpr d.precision_pos) hfit y hyD]
     exact hy
 
-/-- record 的 static cap precision：`S.delta = recenterConstant · δ_α ≤ recenterConstant · δ(t)`。 -/
 theorem staticCap_delta_le_C11Q5 {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {params : CutoffParameters} (R : GeometricCutoffRecord H i params)
     (b : (H.event i).RetainedBoundaryIndex) :
@@ -169,8 +130,6 @@ theorem staticCap_delta_le_C11Q5 {H : ObservedHistory.{u}} {i : Fin H.eventCount
   rw [R.recenter_delta b]
   exact mul_le_mul_of_nonneg_left (R.delta_le b.1.1) (by linarith [params.recenterConstant_ge_four])
 
-/-- **record 形接口 (3)**：请求 `(D', m', ε')` 的阈值 `δ_*`；record 带实际插入证书且
-`recenterConstant · δ(t_event) ≤ δ_*` ⇒ 该 record 每个 static cap 的 fine realization。 -/
 theorem fineCapRealization_of_record_C11Q5 (fixed : StaticCapScaffold) (D' : ℝ)
     (hD' : StandardCap.transitionEnd ≤ D') (m' : ℕ) (ε' : ℝ) (hε' : 0 < ε') :
     ∃ δs : ℝ, 0 < δs ∧
@@ -185,20 +144,4 @@ theorem fineCapRealization_of_record_C11Q5 (fixed : StaticCapScaffold) (D' : ℝ
   subst hfixed
   exact h (R.static b) hact ((staticCap_delta_le_C11Q5 R b).trans hR)
 
-/-- **consumer**：粗 canonical window 的 records 在自身 model tuple 上已有 fine realization；
-带实际插入证书的 records 在任一请求上、δ 足够小时也有。 -/
-example {H : ObservedHistory.{u}} {params : CutoffParameters}
-    (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j params)
-    (hcanon : ∀ j b, ((records j).static b).hasCanonicalWindow)
-    (hact : ∀ j b, ActualCanonicalInsertion_C11Q5 ((records j).static b))
-    (D' : ℝ) (hD' : StandardCap.transitionEnd ≤ D') (m' : ℕ) (ε' : ℝ) (hε' : 0 < ε') :
-    (∀ j b, FineCapRealization_C11Q5 ((records j).static b) params.modelRadius params.modelOrder
-      params.modelAccuracy) ∧
-    ∃ δs : ℝ, 0 < δs ∧ ∀ j : Fin H.eventCount,
-      params.recenterConstant * params.delta (H.time j.succ) ≤ δs →
-      ∀ b, FineCapRealization_C11Q5 ((records j).static b) D' m' ε' := by
-  obtain ⟨δs, hδs, h⟩ := fineCapRealization_of_record_C11Q5.{u} params.fixed D' hD' m' ε' hε'
-  exact ⟨fun j b => fineCapRealization_of_hasCanonicalWindow_C11Q5 _ (hcanon j b),
-    δs, hδs, fun j hj b => h rfl (records j) hj b (hact j b)⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

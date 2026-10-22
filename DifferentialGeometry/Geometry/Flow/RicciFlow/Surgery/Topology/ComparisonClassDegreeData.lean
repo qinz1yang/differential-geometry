@@ -53,7 +53,7 @@ theorem exists_not_exists_linearMap_eq_one :
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
@@ -186,4 +186,4 @@ theorem rfs_child_comparison_of_classDegreeData
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

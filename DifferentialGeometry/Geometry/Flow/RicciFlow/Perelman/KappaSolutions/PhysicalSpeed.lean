@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood Set MeasureTheory
 open Bundle Filter Function DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff
@@ -92,4 +92,4 @@ theorem lSpeedSq_squareRootReparametrization_le_of_ancient_action_eq_lCost
   have hc := (le_div_iff₀ hsqrt).mp hspeed3
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

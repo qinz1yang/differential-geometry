@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
@@ -13,11 +11,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
-
-
-
 
 theorem hasDerivAt_tangentTwoJacobian_at_conformal
     {G : ℝ → SmoothRiemannianMetric I M} {t : ℝ} {x : M} {v w : TangentSpace I x}
@@ -87,11 +80,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
-
-
-
 
 theorem hasDerivWithinAt_tangentTwoJacobian_at_conformal
     {G : ℝ → SmoothRiemannianMetric I M} {t : ℝ} {x : M} {v w : TangentSpace I x}

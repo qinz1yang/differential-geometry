@@ -5,33 +5,15 @@ import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedMode
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandardDiscardedModels
 
-/-!
-# Closed `S² × ℝ` manifolds from their deck presentation
-
-Chapter 7, packet P8, tier 4. A `CylinderQuotientPresentation G Z` presents `Z` as the quotient
-of the cylinder `S² × ℝ` by a group `G` of product isometries: a surjective local
-diffeomorphism whose fibres are the `G`-orbits. For compact Hausdorff `Z` and a free action,
-the group is discrete and infinite, so the algebraic classification
-`cylinderCocompactGroup_classification` applies (`CylinderQuotientPresentation.classification`).
-
-The developing-map step (complete `S² × ℝ` structure ⇒ universal cover by `S² × ℝ` with deck
-group of orientation-preserving product isometries) is the named input
-`SphericalProductUniversalCover`. The identifications of the cyclic quotient with `S² × S¹` and
-of the dihedral quotient with `RP³ # RP³` are the named inputs
-`CyclicCylinderQuotientIsSphereTwoTimesCircle` and `DihedralCylinderQuotientIsProjectiveSum`.
-Together they give `GC.Endpoint.SphericalProductStandardConnectedSum`
-(`sphericalProductStandardConnectedSum_of_universalCover`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
@@ -214,7 +196,7 @@ theorem sphericalProductStandardConnectedSum_of_universalCover
     (hU : SphericalProductUniversalCover.{u})
     (hC : CyclicCylinderQuotientIsSphereTwoTimesCircle.{u})
     (hD : DihedralCylinderQuotientIsProjectiveSum.{u}) :
-    GC.Endpoint.SphericalProductStandardConnectedSum.{u} := by
+    DifferentialGeometry.Topology.ThreeManifold.SphericalProductStandardConnectedSum.{u} := by
   intro P g hg
   obtain ⟨G, ⟨pr⟩, hcls⟩ := exists_classified_presentation_of_universalCover hU P g hg
   rcases hcls with ⟨A, c, hA, hc, rfl⟩ | ⟨c₁, c₂, hne, rfl⟩
@@ -231,8 +213,8 @@ theorem geometrizes_of_sphericalProductStructure_of_universalCover
     (hD : DihedralCylinderQuotientIsProjectiveSum.{u})
     (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    GC.Endpoint.Geometrizes P :=
-  GC.Endpoint.geometrizes_of_sphericalProductStructure
+    DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
+  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_sphericalProductStructure
     (sphericalProductStandardConnectedSum_of_universalCover hU hC hD) P g hg
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

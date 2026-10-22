@@ -4,9 +4,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 theorem exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature
     (N : ℕ) (ρ T K : ℝ) (hρ : 0 < ρ) (hT : 0 < T) :
@@ -39,4 +39,4 @@ theorem exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature
     J hslab hreg L
   exact hbound w hζ hm hρD J T hT le_rfl hslab (fun t ht => hreg ⟨ht.1, ht.2.le⟩) L
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

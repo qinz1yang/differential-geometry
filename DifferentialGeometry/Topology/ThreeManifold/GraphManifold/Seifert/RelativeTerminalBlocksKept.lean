@@ -1,26 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
 
-/-!
-# Actual kept interior geometries under selected contraction
-
-The compact kept-component diffeomorphism restricts to actual intrinsic interiors. Transport
-through the component-interior identifications preserves the geometry model. Thus frozen
-hyperbolic geometries can be retained through selected contraction without assuming an
-extension of a bare interior comparison or choosing new collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -72,4 +63,4 @@ theorem relativeKeptGeometry_model
           (T.contractAlongKeptIndex S K hK hext hk hconn hi)))
     (T.relativeKeptGeometry S K hK hext hk hconn hi g).model = g.model := rfl
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

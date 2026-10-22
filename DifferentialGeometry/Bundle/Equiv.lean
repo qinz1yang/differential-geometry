@@ -10,7 +10,6 @@ import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothnes
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
-
 open Bundle
 
 structure VectorBundleHom

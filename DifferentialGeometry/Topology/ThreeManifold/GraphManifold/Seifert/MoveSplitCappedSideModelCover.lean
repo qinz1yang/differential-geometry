@@ -1,28 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
-
-/-!
-# The capped solid tori cover the cap and the split region
-
-Lane N2f, side model, step 6 (cover). Every point of the split region `V ∪ H` whose image lies in
-the core of the split tube is the lift of a model point of one side at a level of the sign of that
-side (`exists_lift_of_splitRegion`): for `V` the meridian disc point itself, for `H` the nested
-circle of side `t` through its host chart point (`exists_point_eq`), and for the host circle of `H`
-the seam gluing with the boundary torus of `V` (`cutMap_solidPt_three`). The level is at least one
-in absolute value, as the removed band is not in the core. The ball chart `Φ` of a side covers the
-tube levels `(1, 5/2)` of that side (`exists_ball_eq_tube`, by connectedness of `S² × (1, 5/2)`),
-so `solMap` covers the cap (`exists_solMap_eq_cap`) and every core point of the split region on
-its side (`exists_solMap_eq_coreMap`), and its values are cap points or core points of the split
-region (`solMap_image`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -30,7 +13,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -100,9 +83,9 @@ theorem cutMap_solidPt_three (τ : Torus) :
   have e0 := E.cutMap_sideCollar_eq_seam j b τ 0 le_rfl zero_lt_one
   have e1 := E.cutMap_sideCollar_eq_seam j (!b) (E.crossMap j b τ) 0 le_rfl zero_lt_one
   rw [E.leftOfSide_not_crossMap, sideHeight_not] at e1
-  change E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j b) (τ, halfPoint 0 le_rfl)) =
+  change E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j b) (τ, halfSpacePoint 0 le_rfl)) =
     E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j !b)
-      (E.crossMap j b τ, halfPoint 0 le_rfl))
+      (E.crossMap j b τ, halfSpacePoint 0 le_rfl))
   rw [e0, e1]
   cases b <;> simp [sideHeight]
 
@@ -377,4 +360,4 @@ theorem exists_solMap_eq_of_splitRegion (S : ∀ t, E.SideCap h hlin K t)
   obtain ⟨q', hq', he'⟩ := (S t).exists_solMap_eq_coreMap hq hpos hc
   exact ⟨t, q', hq', he'⟩
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

@@ -5,29 +5,10 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 set_option autoImplicit false
 
-/-!
-# Common long endpoints give the directional tests (FC19)
-
-Blueprint 207B, `lem:fibration-common-endpoints` (FC19, B:1293). The new content of FC19 is the
-production of FC15's directional premise from explicit metric data: a product approximation
-`φ = (u, z)` of `B(p,H)` with distortion `δ` and coverage of the target radius-`(H-δ)` ball to
-error `δ`, and one constant coisometry `A` with `|Ψ − A u − b₀| ≤ E`. For every `x ∈ B(p,L)` and
-component `a`, a lift `y` of `(u(x) + s A*eₐ, z(x))` is a COMMON long endpoint for both raw
-coordinates; along every initial unit vector `w` of a minimizing segment from `x` to `y` the two
-adapted tests then saturate `dFₐ` and `d(AG)ₐ`, so `‖dF − A dG‖ ≤ 2√(k(4ε+ε²))`,
-`ε = α + (3δ + 2E)/(s − 2δ)`, at every point. The integration to the `C¹` bound on `B(p,L)` is
-FC15 (lane X81).
-
-Conventions: the product metric is the Euclidean `ℓ²` product (`WithLp 2`); "covers to error `δ`"
-is read literally as "every target point has a preimage point whose image is within `δ`"; the set
-`W x y` stands for the initial unit tangents of minimizing segments from `x` to `y` (nonempty
-for `x ≠ y` in a complete connected Riemannian manifold).
--/
-
 open Metric
 open scoped InnerProductSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {k m : ℕ}
 
@@ -54,7 +35,6 @@ private theorem ratio_lower_bound {c ℓ s δ E : ℝ} (hδ : 0 ≤ δ) (hE : 0 
   rw [neg_div] at h1
   linarith
 
-/-- **FC19, metric step**: a common long endpoint for both raw coordinates. -/
 theorem exists_common_long_endpoint {X Z : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Z]
     (u : X → EuclideanSpace ℝ (Fin m)) (z : X → Z) (Ψ : X → EuclideanSpace ℝ (Fin k))
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))
@@ -104,7 +84,6 @@ theorem exists_common_long_endpoint {X Z : Type*} [PseudoMetricSpace X] [PseudoM
     rw [mem_ball] at hx ⊢
     have := (dist_nonneg).trans_lt hx
     linarith
-  -- the target point and its lift
   set q : WithLp 2 (EuclideanSpace ℝ (Fin m) × Z) := WithLp.toLp 2 (u x + s • v, z x)
   have hs0 : 0 ≤ s := by linarith
   have hφq : dist (φ x) q = s := by
@@ -131,7 +110,6 @@ theorem exists_common_long_endpoint {X Z : Type*} [PseudoMetricSpace X] [PseudoM
     linarith
   have hℓlo : s - 2 * δ ≤ dist x y := by linarith [hxy.2]
   have hℓhi : dist x y ≤ s + 2 * δ := by linarith [hxy.1]
-  -- the gains
   have hfst : ‖u y - (u x + s • v)‖ ≤ δ := by
     have := WithLp.dist_fst_le (φ y) q
     rw [← dist_eq_norm]
@@ -174,10 +152,6 @@ private theorem norm_le_of_rows {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 
           rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp hsq
 
-/-- **FC19, derivative step**: with the original adapted tests along EVERY minimizing initial
-unit vector (`W x y`), the common long endpoints saturate both covectors, so at every point of
-`B(p,L)` one has `‖dF − A dG‖ ≤ 2√(k(4ε+ε²))`, `ε = α + (3δ + 2E)/(s − 2δ)`. No continuity of the
-chosen directions is used. -/
 theorem norm_sub_comp_le_of_common_endpoints {X Z : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace Z] {TX : X → Type*} [∀ x, NormedAddCommGroup (TX x)]
     [∀ x, InnerProductSpace ℝ (TX x)] [∀ x, CompleteSpace (TX x)]
@@ -279,4 +253,4 @@ theorem norm_sub_comp_le_of_common_endpoints {X Z : Type*} [PseudoMetricSpace X]
     _ = 2 * Real.sqrt (k * (4 * ε + ε ^ 2)) := by
         rw [Real.sqrt_mul (Nat.cast_nonneg k)]; ring
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -2,43 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarB
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 
-/-!
-# Circle bundles over a Möbius base: the twisted chart
-
-Chapter 6, lane MD5, tier T4 of the P1 Morse-decomposition plan
-(`docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md`, §3, errata after
-review 8), final file; the construction is spread over `SF/PlanarBundleMobiusCover.lean` (the
-double cover of the Möbius model by the annulus), `SF/PlanarBundleMobiusPullback.lean` (the
-pulled-back fibration) and `SF/PlanarBundleMobiusTwist.lean` (positive and twisted coordinates).
-
-Review 8, item 4: an arbitrary trivialisation of the pulled-back bundle gives a deck-cocycle
-family, not one circle map. Here a positive global coordinate `τ` of the pulled-back fibration
-and its positive twist `twistCoord τ = (deck × conj) ∘ τ ∘ deck` are glued once by
-`FibreCoordinate.glue` over the two half annuli `rightOpen` and `leftOpen` (their overlap is a
-contractible sector, `isSimplyConnected_sector`), giving `τu` that equals `τ` near the ray
-`arg = 0` and the twist near `arg = π`. On the closed upper half annulus the chart is `τu⁻¹`,
-on the lower half it is `deck ∘ τu⁻¹ ∘ (deck × conj)` (`assembled`); the two formulas agree on
-the seam (`seam_agree`), so the result is smooth (`contMDiff_assembled`) and deck-equivariant
-(`assembled_annDeck`). Composed with `unwrap z t = (1/2 + 5t/2) z` and the projection of the fibre
-product this is the twisted chart (`isTwistedChart_chartMap`): smooth, onto, identifying exactly
-`p` and `mobiusDeck p`, with injective differential (a smooth local left inverse, through a sheet
-of the covering, `injective_mfderiv_pullSndU_assembled`, and `injective_mfderiv_unwrapA`).
-
-Main results: `circleBundlesOverPlanarBases_mobius` (the frozen Möbius clause, by relabelling the
-base along `e`, `CircleFibration.relabelBase`) and `circleBundlesOverPlanarBasesStandard`
-(T1 together with T4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusCover
 
@@ -685,4 +658,4 @@ theorem circleBundlesOverPlanarBasesStandard : CircleBundlesOverPlanarBasesStand
   fun C U F => ⟨fun k hk P e => circleBundlesOverPlanarBases_planar C U F k hk P e,
     fun M e => circleBundlesOverPlanarBases_mobius C U F M e⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equati
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 open Bundle Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
@@ -171,4 +171,4 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
     mul_right_comm (S.scalar (T - t) x) (u t x) (ρ (t, z))]
   exact add_comm _ _
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

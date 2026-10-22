@@ -3,26 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingSca
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 
-/-!
-# CH12-S74 G2 (b1'), analytic step along one event slab
-
-* `flow_scalar_tendsto_of_regularCrossing_S74`: at a regular crossing `p ↦ q` the flow scalar at `p`
-  tends (as `t ↑ s`) to the output scalar at `q` (terminal scalar = `t ↑ s` limit, and the
-  terminal metric is the pull-back of the output metric under the crossing).
-* `incoming_scalar_backward_barrier_S74`: shifted global backward barrier `(β - 2C(σ₀ + (s - t)))⁻¹`
-  on the open slab `(a, s)` from a *limit* bound at the terminal time (the terminal value is only
-  a `t ↑ s` limit).  Chaining it event by event (σ₀ := elapsed time from the top) is the
-  single-barrier route of the S63 constants table.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -106,4 +94,4 @@ theorem incoming_scalar_backward_barrier_S74 {P : OrientedThreeStage.{u}} {a s :
   have := ge_of_tendsto hcont hev
   rwa [hψ0] at this
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

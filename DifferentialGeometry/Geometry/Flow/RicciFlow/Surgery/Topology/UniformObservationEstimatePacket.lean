@@ -1,20 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniversalCanonicalContinuation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniversalSpatialCanonicalContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinalSlabNoncollapse
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinalSlabNoncollapsePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Pinching.ThroughSurgery
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open scoped Manifold NNReal
 
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-/-- Choose a sufficient finite analytic packet before any actual history or
-record family. The same supplied history's noncollapse pays the finite-event
-and actual final-open-interval continuation arguments. -/
 theorem exists_uniform_observation_estimate_packet :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -160,4 +157,4 @@ theorem exists_uniform_observation_estimate_packet :
             hncJ t₀ ht₀ hc hd hg hs hn hF₀))
     exact ⟨hcl.2.1, hcl.2.2.1, hcl.1, hcl.2.2.2⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

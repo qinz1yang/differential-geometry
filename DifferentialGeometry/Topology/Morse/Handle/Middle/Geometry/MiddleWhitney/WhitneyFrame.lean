@@ -353,7 +353,6 @@ theorem levelFields_of_normalFrame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : 
       · exact Filter.Eventually.of_forall fun z h => absurd h hj
     exact ⟨_, Filter.eventually_all.2 hev, fun z hz j hj => hz j hj⟩
 
-
 theorem exists_whitneyFrame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
     (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
@@ -530,7 +529,6 @@ theorem exists_whitneyFrame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
       linarith
   exact levelFields_of_normalFrame hf D hp hq hkp hkq h6 hℓ hℓn hv hc₁ hc₂ Wd Fr hFc hFf hFr
     hFA hFB
-
 
 end GradientLikeStrip
 

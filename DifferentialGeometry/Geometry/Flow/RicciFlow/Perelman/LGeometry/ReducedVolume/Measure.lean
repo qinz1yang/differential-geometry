@@ -3,10 +3,10 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory
-open Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
 open scoped ContDiff
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -42,4 +42,4 @@ theorem redDensityMeasure_univ (S : SolutionOn (I := I) (M := M) D)
   rw [redDensityMeasure_apply _ _ _ _ MeasurableSet.univ]
   exact MeasureTheory.setLIntegral_univ _
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

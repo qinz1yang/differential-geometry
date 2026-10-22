@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Filter MeasureTheory
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -47,4 +47,4 @@ theorem lCost_le_mul_of_metric_le_of_scalar_le [PreconnectedSpace M]
     ((show ∀ᶠ B in 𝓝[>] lCost U R p q tau, lCost U R p q tau < B from
       self_mem_nhdsWithin).mono fun B hB => happrox B hB)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

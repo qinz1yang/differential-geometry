@@ -1,47 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRimRounding
 import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
-/-!
-# Chapter-14 assembly, item L1: the ball–handle cycle
-
-`BallHandleCycle W` is the input of L1 (`exists_solidTorus_of_ballHandleCycle`): `len` balls and
-`len` product disk handles, handle `k` from ball `k` to ball `k + 1 mod len` (loops and parallel
-edges allowed), the half-space / quadrant product charts at every rim, and the actual rounded union
-as one connected piece.
-
-The structure is the frozen V2 text (`build-logs/scratch/ASM-FIX/AssemblyInterfacesV2.lean:767–802`,
-review item 2, disposition D3) with ONE NEW FIELD and two linter-forced binder changes:
-
-* **`rim_quadrant` (erratum E-L1, V3).** V2 constrains a rim chart target only against its OWN ball
-  (`rim_ball`) and handle (`rim_handle`); the L1 conclusion is then FALSE for `len ≥ 2`. Counterexample
-  (`build-logs/resume/sheet-ASM-L1.md`, E-L1): the target of rim chart `(0, false)` carries an arm,
-  inside the chart region `{x > 1, y > 1}` (where `standardRimRounding > 0`), engulfing the middle of
-  handle `1`, whose frontier inside that handle is two smooth capsule tips tangent to the handle's side
-  to infinite order. Every V2 field holds, and `union_rim` / `union_away` force the union to be
-  `B₀ ∪ H₀ ∪ B₁` plus two capsule stubs of `H₁` plus fillets: a smooth 3-ball, not a solid torus.
-  The new field says that the open quadrant `{0 < x, 0 < y}` of every rim chart meets no ball and no
-  handle. The certificate producer derives it (`AssemblyRimQuadrantProducer.lean`).
-* `rim_source`, `rim_ball`, `rim_handle`, `union_rim` take the chart point `{p}` implicitly (the
-  `explicitVarsOfIff` linter; same change as ASM-CERT's certificate rim fields).
-
-Consequences proved here (they are what the rest of L1 uses):
-* `disjoint_ball_target`, `disjoint_handle_target`: a rim chart target meets no other ball and no
-  other handle;
-* `range_union_eq`: the union is exactly the balls, the handles and the fillets
-  `rimChart k b '' {0 < x, 0 < y, (x, y) ∈ rimBox 1, standardRimRounding (x, y) ≤ 0}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -55,11 +25,6 @@ local instance diskCharts_ASML1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCel
 local instance diskSmooth_ASML1 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- One cycle of FC42 step 6 (route A): `len` balls and `len` product disk handles, handle `k`
-from ball `k` to ball `k + 1 mod len`, the half-space / quadrant product charts at every rim, the
-common-rounding pullback equalities and the actual rounded union as one connected piece. V2 text
-(review item 2, D3) plus the field `rim_quadrant` (erratum E-L1): the open quadrant of every rim
-chart meets no ball and no handle. -/
 structure BallHandleCycle (W : CompactCarrier.{u}) where
   len : ℕ
   len_pos : 0 < len
@@ -81,7 +46,6 @@ structure BallHandleCycle (W : CompactCarrier.{u}) where
     (rimChart k b p ∈ range (ball (rimBall len k b)).map ↔ p.2.2 ≤ 0)
   rim_handle : ∀ k b {p}, p ∈ (rimChart k b).source →
     (rimChart k b p ∈ range (handle k).map ↔ (0 ≤ p.2.2 ∧ p.2.1 ≤ 0))
-  /-- NEW (erratum E-L1): the open quadrant of a rim chart meets no ball and no handle. -/
   rim_quadrant : ∀ k b p, p ∈ (rimChart k b).source → 0 < p.2.1 → 0 < p.2.2 →
     rimChart k b p ∉ (⋃ j, range (ball j).map) ∪ ⋃ j, range (handle j).map
   rim_label : ∀ k b, rimChart k b '' {p | p.2 = (0, 0)} =
@@ -104,7 +68,6 @@ namespace BallHandleCycle
 
 variable {W : CompactCarrier.{u}} (C : BallHandleCycle W)
 
-/-- The fillet of rim `(k, b)`: the points that the rounding adds in the open quadrant. -/
 def fillet (k : Fin C.len) (b : Bool) : Set W.Carrier :=
   C.rimChart k b '' {p | 0 < p.2.1 ∧ 0 < p.2.2 ∧ p.2 ∈ rimBox 1 ∧ standardRimRounding p.2 ≤ 0}
 
@@ -120,7 +83,6 @@ theorem exists_source_of_mem_target {k : Fin C.len} {b : Bool} {z : W.Carrier}
 theorem isOpen_target (k : Fin C.len) (b : Bool) : IsOpen (C.rimChart k b).target :=
   (C.rimChart k b).open_target
 
-/-- The end disks of a handle lie in the model-boundary images of the balls they touch. -/
 theorem handle_inter_ball_subset (k j : Fin C.len) :
     range (C.handle k).map ∩ range (C.ball j).map ⊆
       (C.ball j).map '' (𝓡∂ 3).boundary (C.ball j).Piece := by
@@ -135,25 +97,21 @@ theorem handle_inter_ball_subset (k j : Fin C.len) :
       exact C.end_face k hz
     · exact hz.elim
 
-/-- A nonempty open subset of a piece contains an interior point. -/
 theorem exists_interior_mem_of_isOpen {P : PieceEmbedding W} {U : Set P.Piece} (hU : IsOpen U)
     (hne : U.Nonempty) : ∃ q ∈ U, (𝓡∂ 3).IsInteriorPoint q := by
   obtain ⟨q, hq⟩ := (ModelWithCorners.dense_interior (𝓡∂ 3) (M := P.Piece)).inter_open_nonempty
     U hU hne
   exact ⟨q, hq.1, hq.2⟩
 
-/-- A rim chart target meets no ball other than its labelled one. -/
 theorem disjoint_ball_target (k : Fin C.len) (b : Bool) (j : Fin C.len)
     (hj : j ≠ rimBall C.len k b) :
     Disjoint (range (C.ball j).map) (C.rimChart k b).target := by
   rw [Set.disjoint_left]
   rintro z ⟨q₀, rfl⟩ hz₀
-  -- the open set of piece points mapped into the target
   let U : Set (C.ball j).Piece := (C.ball j).map ⁻¹' (C.rimChart k b).target
   have hU : IsOpen U := (C.isOpen_target k b).preimage (C.ball j).continuous_map
   obtain ⟨q, hqU, hqint⟩ := exists_interior_mem_of_isOpen hU ⟨q₀, hz₀⟩
   obtain ⟨p, hp, hpq⟩ := C.exists_source_of_mem_target hqU
-  -- `(C.ball j).map q` is not in the labelled ball, hence `y > 0`
   have hnot : (C.ball j).map q ∉ range (C.ball (rimBall C.len k b)).map :=
     fun hmem => Set.disjoint_left.mp (C.ball_disjoint hj) ⟨q, rfl⟩ hmem
   have hy : 0 < p.2.2 := by
@@ -170,8 +128,6 @@ theorem disjoint_ball_target (k : Fin C.len) (b : Bool) (j : Fin C.len)
   subst hqb
   exact ((𝓡∂ 3).isInteriorPoint_iff_not_isBoundaryPoint q').mp hqint hq'
 
-/-- The interior times-slices of a handle: an open set of the handle source containing a point of
-an end face contains a point with time strictly between `0` and `1`. -/
 theorem exists_mem_Ioo_of_isOpen {U : Set (ClosedCell 2 × Icc (0 : ℝ) 1)} (hU : IsOpen U)
     {x : ClosedCell 2} {t : Icc (0 : ℝ) 1} (hxt : (x, t) ∈ U) :
     ∃ s : Icc (0 : ℝ) 1, (x, s) ∈ U ∧ 0 < (s : ℝ) ∧ (s : ℝ) < 1 := by
@@ -210,7 +166,6 @@ theorem exists_mem_Ioo_of_isOpen {U : Set (ClosedCell 2 × Icc (0 : ℝ) 1)} (hU
   obtain ⟨n, hn⟩ := hev.exists
   exact ⟨s n, hn, hs n⟩
 
-/-- A rim chart target meets no handle other than its own. -/
 theorem disjoint_handle_target (k : Fin C.len) (b : Bool) (k' : Fin C.len) (hk : k' ≠ k) :
     Disjoint (range (C.handle k').map) (C.rimChart k b).target := by
   rw [Set.disjoint_left]
@@ -245,7 +200,6 @@ theorem disjoint_handle_target (k : Fin C.len) (b : Bool) (k' : Fin C.len) (hk :
     · exact hend true h
     · exact h
 
-/-- A rim chart target meets the balls and handles only in its own ball and handle. -/
 theorem target_inter_pieces (k : Fin C.len) (b : Bool) :
     (C.rimChart k b).target ∩ ((⋃ j, range (C.ball j).map) ∪ ⋃ j, range (C.handle j).map) =
       (C.rimChart k b).target ∩
@@ -269,7 +223,6 @@ theorem fillet_subset_target (k : Fin C.len) (b : Bool) :
   rintro z ⟨p, hp, rfl⟩
   exact C.mem_target_of_mem_source ((C.rim_source k b).mpr (rimBox_mono (by norm_num) hp.2.2.1))
 
-/-- **The union is the balls, the handles and the fillets.** -/
 theorem range_union_eq :
     range C.union.map = ((⋃ k, range (C.ball k).map) ∪ ⋃ k, range (C.handle k).map) ∪
       ⋃ k, ⋃ b, C.fillet k b := by
@@ -319,4 +272,4 @@ theorem handle_subset_union (k : Fin C.len) : range (C.handle k).map ⊆ range C
 
 end BallHandleCycle
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

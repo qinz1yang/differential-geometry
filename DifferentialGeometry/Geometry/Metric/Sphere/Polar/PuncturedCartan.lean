@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Polarization
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.RadialLog
 import Mathlib.Analysis.Normed.Module.Connected
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

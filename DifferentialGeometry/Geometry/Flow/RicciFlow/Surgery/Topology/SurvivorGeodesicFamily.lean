@@ -6,10 +6,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
 noncomputable section
 open Set Bundle Filter Manifold TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 universe u v
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 variable {A : Type v} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -56,17 +56,17 @@ theorem exists_survivor_geodesic_family_to_time
   · exact contMDiff_subtype_val.comp_contMDiffOn (contMDiff_subtype_val.comp_contMDiffOn hβ)
   · exact hg.contMDiff.comp_contMDiffOn hβ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end
 
 noncomputable section
 open Set Bundle Filter Manifold TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 universe u v
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
 variable {A : Type v} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -238,6 +238,6 @@ theorem exists_survivor_geodesic_family_to_older_time_of_germ
     rw [hβeq (show (p, w) ∈ U ×ˢ (J₀ ∩ Iio e) from ⟨hp, hwJ₀, hwE⟩)]
     exact hθcross p (hUU₁ hp)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end

@@ -5,7 +5,8 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Alge
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness
@@ -13,7 +14,7 @@ open DifferentialGeometry.Analysis.Laplacian
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
@@ -21,8 +22,6 @@ universe u uE uH
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-
-
 
 def witnessLambda (eps : ℝ) : ℝ := (1 - eps)⁻¹
 
@@ -103,9 +102,6 @@ variable [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
-
-
 def sourceOpen (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) :
     TopologicalSpace.Opens N :=
   ⟨F.source, F.open_source⟩
@@ -134,8 +130,6 @@ theorem openPullbackMetric_inner
     PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y v,
     PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y w]
   rfl
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
   [BoundarylessManifold I N] in
@@ -205,7 +199,6 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem sourceOpen_subset (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) :
     (sourceOpen (I := I) F : Set N) ⊆ F.source := subset_rfl
 
-
 def witnessModelMetric (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞))
     (h : ℝ → SmoothRiemannianMetric I N) (s : ℝ) :
     SmoothRiemannianMetric I (sourceOpen (I := I) F) :=
@@ -219,8 +212,6 @@ def witnessPullbackMetric (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)
 def witnessWindow (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) (eps : ℝ)
     (h : ℝ → SmoothRiemannianMetric I N) (p : N) : Set (sourceOpen (I := I) F) :=
   Subtype.val ⁻¹' riemannianClosedBallOf (I := I) (h 0) p (modelRadius eps)
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -298,8 +289,6 @@ theorem modelComparison_metricCovDerivOrderBoundOn
   unfold tensor02CovDerivNormWith
   rw [hfield]
   exact hclose
-
-
 
 private theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
@@ -486,8 +475,6 @@ theorem modelComparison_riemannOp_norm_le
     (hB v) (hB w) (hB u) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
     (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N] in
 theorem openPullbackMetric_scalar
     (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞))
@@ -578,8 +565,6 @@ theorem modelComparison_ricciTensor_sub_le
           Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -692,4 +677,4 @@ end Transport
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

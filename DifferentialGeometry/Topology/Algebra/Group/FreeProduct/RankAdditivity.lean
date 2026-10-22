@@ -1,18 +1,11 @@
 import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFull
 import Mathlib.GroupTheory.Rank
 
-/-!
-# Rank drops strictly in a nontrivial free product
-
-By the Grushko–Neumann theorem the rank of `A ∗ B` is `rank A + rank B`, so each nontrivial
-factor of a finitely generated free product has strictly smaller rank than the product.
--/
-
 set_option autoImplicit false
 noncomputable section
 universe u
 
-namespace GC.Group
+namespace DifferentialGeometry.GroupTheory
 
 theorem rank_lt_of_mulEquiv_coprod {G A B : Type u} [Group G] [Group A] [Group B]
     [Group.FG G] [Group.FG A] [Group.FG B] [Nontrivial A] [Nontrivial B]
@@ -24,4 +17,4 @@ theorem rank_lt_of_mulEquiv_coprod {G A B : Type u} [Group G] [Group A] [Group B
   have hB := Group.rank_pos B
   omega
 
-end GC.Group
+end DifferentialGeometry.GroupTheory

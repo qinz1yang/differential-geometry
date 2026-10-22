@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.DeTurck.Smoothness
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -8,9 +9,7 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -52,6 +51,5 @@ theorem deTurckVF_apply_eq (g g' : SmoothRiemannianMetric I M) (x : M) :
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k x) := by
   rw [deTurckVF_apply, deTurckFun_def, deTurckChartLocal_def]
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

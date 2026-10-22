@@ -5,20 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSlabG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgLocalP6SD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpinRescaledP6HI
 
-/-!
-# guarded 槽当前 slab 部分 ⇐ WSBASE point-anchor（HSTAY-A4 G7，后缀 `_P6HS`）
-
-lead R14：三情形直付 hderivL⋆ / hgradL⋆。当前 slab（`hgradL⋆` 全部、`hderivL⋆` 第二合取）不需要 trace
-stay：守卫点 `(t − v′)·max(Λ R_k, R(t, z)) ≤ c⋆`（`Λ := max 4 Cg`）上的 seed localization 由 WSBASE
-`windowSeed_pointAnchor_C11WB`（PROVED，无 binder）逐点给（`q := max(ΛR_k, R(t,z))/Λ`、`β := c⋆/Λ`，同
-HARNACK `P6HbcadCGuardedP6HK` 的取法；`pa_*` 数值件逐字副本）；
-ExitGuard ⇐ `hmargin`（δ := r/√R_k）+ `z ∈ B_t(p′, r/√R_k)`；
-HI ⇐ `hpin_rescaled_of_records_P6HI`（全事件 records）。之后 `deriv_of_hgood_slab_Cg_P6SD` /
-`gradient_of_hgood_slab_Cg_P6LS3`（hgood 阈值 `4R_k ≤ Cg R_k`）。
-前 slab（`hderivL⋆` 第一合取）此处仍经 binder `hstayPrev`（G3 `hstayStar` 限于 `i′⁻ < (i k)⁻`），G8 三情形付。
-生成：build-logs/scratch/HSTAY-A4/gen/gen7.py。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,38 +12,26 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
--- Local instance helpers (optimization only): `metricScalarAt` / `riemannianEDistOf` demand both
--- `IsManifold ThreeModel ∞` and `IsManifold ThreeModel 1` for `((Kh k).stage j).Carrier` (and for the
--- `stageAt` / `castSucc` / `succ` instances of that carrier). Without a syntactic match the level-1
--- search routes through `IsManifold.of_le` with an unresolved source level and explores every
--- `IsManifold` instance in the environment (~1-3s per occurrence). These are scoped local instances:
--- no declaration, statement, attribute, priority, computational body or exported API changes.
 private local instance stageSmoothInf_P6HS (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
 
 private local instance stageSmoothOne_P6HS (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
--- A level-1 instance keyed on the carrier *type* (not on a syntactic carrier shape): the
--- discrimination-tree lookup then matches every `IsManifold ThreeModel 1 _` goal in this file,
--- including goals whose carrier keeps the `stageAt` head symbol, so level-1 synthesis stops
--- exploring the environment through `IsManifold.of_le` with an unresolved source level.
 private local instance stageSmoothOneOfInf_P6HS {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
-/-! ## point-anchor 数值件（HARNACK `P6HbcadCGuardedP6HK` 的 `pa_*` / `budget_*` 逐字副本，改后缀） -/
 
 theorem pa_q_ge_P6HS {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :
     Rn ≤ max (Cg * Rn) X / Cg := by
@@ -113,10 +87,8 @@ theorem budget_add_P6HS {x y e : ℝ≥0∞} {a b c s : ℝ} (hs : 0 ≤ s) (ha 
     _ ≤ e + ENNReal.ofReal (c / s) := add_le_add le_rfl (ENNReal.ofReal_le_ofReal
       (by rw [← add_div]; exact div_le_div_of_nonneg_right habc hs))
 
-/-- **`hgradL⋆` ⇐ hgood + hmargin（point-anchor）（`_P6HS`，无 stay binder）**：结论 = G2 gate 孪生
-`hgradL` 槽逐字（`Cgrad := C2.toNNReal`）；`4 ≤ Cg`。 -/
 theorem hgradLStar_of_anchor_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
     (hC2 : 0 ≤ C2) {pF : CutoffParameters}
     (recordsAll : ∀ n (e : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory e pF)
@@ -128,7 +100,7 @@ theorem hgradLStar_of_anchor_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -175,7 +147,7 @@ theorem hgradLStar_of_anchor_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -288,7 +260,6 @@ theorem hgradLStar_of_anchor_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hL2 : (2 : ℝ) ≤ L k := by
     have := Real.sqrt_nonneg MC
     linarith only [hLk, this, hρg0, hr]
-  -- point-anchor 闭包：守卫点上的 stay
   have hcl : ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
       (r / Real.sqrt (R k)), ∀ v' : ℝ,
       (t - v') * max (max 4 Cg * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) ≤
@@ -349,11 +320,8 @@ theorem hgradLStar_of_anchor_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R k) (L k) (hgood k) (i k) v' hv'.1 (hv'.2.trans ht.2) haτ (hv'.2.le.trans htσ) hLτ h1 h2 z
     hd ((mul_le_mul_of_nonneg_right hCg4 hRk0.le).trans hRv'.le) ξ
 
-/-- **`hderivL⋆` ⇐ hgood + hmargin + 天花板级供给 `hsupply`（`_P6HS`，无 stay binder）**：当前 slab 用
-WSBASE point-anchor；前 slab 用三情形核 `prevDeriv_threeCase_P6HS`。结论 = G2 gate 孪生 `hderivL` 槽逐字
-（`Cder := Ctime`）；`4 ≤ Cg`。 -/
 theorem hderivLStar_of_anchor_threeCase_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
     (hC2 : 0 ≤ C2) {pF : CutoffParameters}
     (recordsAll : ∀ n (e : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory e pF)
@@ -365,7 +333,7 @@ theorem hderivLStar_of_anchor_threeCase_P6HS {P : OrientedThreeStage.{u}} {g : P
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -412,7 +380,7 @@ theorem hderivLStar_of_anchor_threeCase_P6HS {P : OrientedThreeStage.{u}} {g : P
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -466,7 +434,7 @@ theorem hderivLStar_of_anchor_threeCase_P6HS {P : OrientedThreeStage.{u}} {g : P
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -598,7 +566,6 @@ theorem hderivLStar_of_anchor_threeCase_P6HS {P : OrientedThreeStage.{u}} {g : P
   have hL2 : (2 : ℝ) ≤ L k := by
     have := Real.sqrt_nonneg MC
     linarith only [hLk, this, hρg0, hr]
-  -- point-anchor 闭包：守卫点上的 stay
   have hcl : ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
       (r / Real.sqrt (R k)), ∀ v' : ℝ,
       (t - v') * max (max 4 Cg * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) ≤
@@ -699,4 +666,4 @@ theorem hderivLStar_of_anchor_threeCase_P6HS {P : OrientedThreeStage.{u}} {g : P
       (R k) (L k) (hgood k) (i k) v' hv'.1 (hv'.2.trans ht.2) haτ (hv'.2.le.trans htσ) hLτ h1 h2 z
       hd ((mul_le_mul_of_nonneg_right hCg4 hRk0.le).trans hRv'.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

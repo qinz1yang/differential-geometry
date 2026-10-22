@@ -59,9 +59,9 @@ end DifferentialGeometry.CheegerGromovCompactness
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -148,7 +148,7 @@ private theorem eventually_normalized_pullback_metric_deriv_sup_lt
   refine ⟨hzt, hzq, ?_⟩
   simpa only [localPullMetric_scaleMetric, Real.exp_log hzq] using hz
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -158,10 +158,10 @@ noncomputable section
 open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -275,17 +275,17 @@ private theorem RoundComponent.metric_deriv_sup_le
   rw [hjet, tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
 noncomputable section
 open Set Filter Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -327,7 +327,7 @@ theorem RoundComponent.eventually_exists_of_strict_metric_deriv_bound
       (localPullMetric (scaleMetric (S.scalar t x) R.Q_pos (S.base.metric t))
         R.map R.map_isLocalDiffeomorph) R.metric R.metric < eta :=
     (le_max_right _ _).trans_lt heta
-  have hnear := DifferentialGeometry.PDE.RicciFlow.eventually_normalized_pullback_metric_deriv_sup_lt S hS
+  have hnear := DifferentialGeometry.RicciFlow.eventually_normalized_pullback_metric_deriv_sup_lt S hS
     R.map R.map_isLocalDiffeomorph R.metric isCompact_univ ⌈eps⁻¹⌉₊ ht R.Q_pos hnorm
   have hxU : x ∈ U := by rw [hwhole]; exact mem_connectedComponent
   have hUopen : IsOpen U := R.target_eq ▸ R.map.open_target
@@ -392,6 +392,6 @@ theorem isOpen_setOf_roundComponent_with_strict_metric_deriv_bound
   rw [hwhole] at hR
   exact hR
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

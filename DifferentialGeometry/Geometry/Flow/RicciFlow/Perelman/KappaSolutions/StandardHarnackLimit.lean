@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -93,6 +93,6 @@ theorem ancientKappaThree_toKLim {kappa : ℝ}
   obtain ⟨C, _, hbound⟩ := ancientKappa_rmNormSqBounded F hdim hF
   exact ancientKappa_toKLim_of_rmNormSqBound F hF (by omega) hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

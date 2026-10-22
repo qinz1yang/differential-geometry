@@ -7,16 +7,15 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.SphereSeparation (TwoSidedSeparation)
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
-
 
 private theorem isPathConnected_sphereTwo : IsPathConnected (Sphere 2) := by
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) := by
@@ -154,7 +153,6 @@ theorem TransversePath.bands_opposite_sides {p z : M} {sphere : Set M}
     c.sphere_subset_collarStrip c.collarStrip_subset_bands with ⟨h, _⟩ | ⟨h, _⟩
   · exact Or.inl h
   · exact Or.inr h
-
 
 omit [IsManifold I3 ∞ M] in
 private theorem exists_sign_neighborhood_of_hasDerivAt_pos {g : ℝ → ℝ} {d s : ℝ}
@@ -298,7 +296,6 @@ theorem TransversePath.exists_band_neighborhood_of_mem_crossings {p z : M} {sphe
       rw [abs_lt] at habs
       exact ⟨c.collar.symm (c.curve t), ⟨mem_univ _, ⟨hpos, habs.2⟩⟩,
         c.collar.right_inv' htgt⟩
-
 
 private theorem zmodTwo_add_one_ne_self (x : ZMod 2) : x + 1 ≠ x := by
   intro h
@@ -595,5 +592,4 @@ theorem TransversePath.not_mem_connectedComponentIn_of_intersection
       exact hne01 (by rw [hf0, hf1, ite_eq_right hpB, ite_eq_right hzB'])
     exact d.not_mem_connectedComponentIn_of_mem_other_side hpE hzB
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

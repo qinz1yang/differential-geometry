@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -88,7 +88,6 @@ private theorem roundTwoSphereShrinkerMetric_eq_scaleMetric :
   simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric, scaleMetric_inner,
     roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2)]
   norm_num
-
 
 private theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :
     a ∈ MulAction.orbit (⊥ : Subgroup (Equiv.Perm X)) b ↔ a = b := by
@@ -479,6 +478,6 @@ theorem complete_noncompact_three_shrinker_universal_cover_cylinder
     g f hsigma hdim hcomplete hsoliton hnonflat
   exact ⟨Psi, hmetric⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

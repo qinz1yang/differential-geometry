@@ -2,25 +2,16 @@ import DifferentialGeometry.Topology.MetricSpace.PositiveHausdorffCover
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 
-/-!
-# CH12-CX7: noncollapse prevents a low-dimensional pointed limit
-
-A positive volume on the radius-two source balls and a uniform cubic upper bound
-on small balls imply `2 < dimH` of a proper pointed GH limit. The proof uses only
-finite covers, so it does not assume measure convergence.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Filter MeasureTheory
 open scoped ENNReal NNReal Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- A positive common error smaller than finitely many positive radii. -/
 theorem finite_positive_error_CX7 (F : Finset ℕ) (r : ℕ → ℝ)
     (hr : ∀ j, 0 < r j) : ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ ∀ j ∈ F, ε < r j := by
   classical
@@ -35,8 +26,6 @@ theorem finite_positive_error_CX7 (F : Finset ℕ) (r : ℕ → ℝ)
     · exact (min_le_right _ _).trans_lt (by linarith [hr k])
     · exact (min_le_left _ _).trans_lt (hεF k hk)
 
-/-- Noncollapse plus local cubic measure bounds rules out Hausdorff dimension at most two.
-The constants are uniform over all source points within distance four of the basepoint. -/
 theorem dimH_gt_two_of_noncollapsed_CX7
     {X : ℕ → Type*} [∀ i, MetricSpace (X i)] [∀ i, MeasurableSpace (X i)]
     {Y : Type*} [MetricSpace Y] [ProperSpace Y]
@@ -140,4 +129,4 @@ theorem dimH_gt_two_of_noncollapsed_CX7
   have := (ENNReal.ofReal_le_ofReal_iff (show 0 ≤ v / 2 by positivity)).mp (hilo.trans hsmall)
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

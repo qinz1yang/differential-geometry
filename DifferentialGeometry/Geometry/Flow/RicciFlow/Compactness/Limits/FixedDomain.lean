@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set Filter
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -80,7 +80,7 @@ private theorem fixed_domain_metric_limit
     change _ = (1 : ℝ) • (sourceMetric Phi hsrc htgt i t).inner ⟨x, mem_univ _⟩ v w +
       (1 - 1 : ℝ) • P.metric.inner x v w at h
     rw [one_smul, sub_self, zero_smul, add_zero] at h
-    refine h.trans ((PDE.RicciFlow.Perelman.KappaSolutions.pointed_srcMetric_inner_eq_pullback
+    refine h.trans ((DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointed_srcMetric_inner_eq_pullback
       Phi hsrc htgt i t x (mem_univ _) v w).trans ?_)
     change ((S i).base.metric t).inner x (mfderiv I I id x v) (mfderiv I I id x w) = _
     rw [mfderiv_id]

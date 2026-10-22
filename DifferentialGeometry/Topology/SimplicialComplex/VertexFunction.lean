@@ -38,7 +38,6 @@ def realizationVertexFunction :
   continuous_toFun := continuous_uliftDown.comp
     ((sSetTopAdj.homEquiv _ _).symm (vertexLabelSingularMap K f)).hom.continuous
 
-
 theorem realizationVertexFunction_unit_apply {n : SimplexCategoryᵒᵖ}
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj n)
     (t : coordinateSet ℝ (Fin (n.unop.len + 1))) :
@@ -106,7 +105,6 @@ theorem vertexFunction_geometricFaceHomeomorphism [Finite K.faces] {s : Finset E
   rw [show DifferentialGeometry.Simplex.reindexHomeomorph e t = x from
     (DifferentialGeometry.Simplex.reindexHomeomorph e).apply_symm_apply x] at he
   exact he.symm
-
 
 theorem vertexFunction_vertex [Finite K.faces] {p : E} (hp : {p} ∈ K.faces)
     (x : K.space) (hx : x.val = p) : vertexFunction K f x = f p := by

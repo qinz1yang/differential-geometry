@@ -143,8 +143,6 @@ theorem sectionalBoundedBelowAt_congr_metric (g g' : SmoothRiemannianMetric I M)
     have hv := h v w
     rwa [← hinner, ← metricRm04StandardAt_congr_metric (I := I) g g' hW heq hy v w w v] at hv
 
-
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 def metricPathELength (g : SmoothRiemannianMetric I M)
@@ -252,8 +250,6 @@ theorem riemannianEDistOf_eq_of_eqOn_ball (g g' : SmoothRiemannianMetric I M)
     have h := edistOf_le_metricPathELength (I := I) g' (by norm_num : (0 : Real) ≤ 1) hγC1
     rwa [hγ0, hγ1] at h
   exact absurd ((hbound.trans hlen'.le).trans_lt hlen) (not_lt.mpr hcd.le)
-
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -455,8 +451,6 @@ theorem calabiDist_hess_support_on_of_sectional_lower_bound_lt
     rw [div_le_div_iff₀ tail.terminalLength_pos hr]
     linarith [tail.half_le_terminalLength]
   exact mul_le_mul_of_nonneg_right (by linarith) hnorm
-
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

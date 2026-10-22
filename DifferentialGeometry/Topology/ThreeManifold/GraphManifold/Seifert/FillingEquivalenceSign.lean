@@ -3,21 +3,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 import Mathlib.LinearAlgebra.Basis.Fin
 
-/-!
-# Orientation sign of linear filling extensions
-
-The derivative of the linear boundary map is conjugate to its real matrix under the torus
-cover. A genuine product collar germ transfers this determinant to the actual solid extension.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -258,5 +251,4 @@ theorem exists_linear_meridianPreserving_solidTorusDiffeomorph_with_orientationS
   obtain ⟨F, δ, hδ, hδ1, hF⟩ := exists_linear_meridianPreserving_solidTorusDiffeomorph A hA
   exact ⟨F, δ, hδ, hδ1, hF, fillingLinearSolid_orientationSign A F δ hδ hF⟩
 
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

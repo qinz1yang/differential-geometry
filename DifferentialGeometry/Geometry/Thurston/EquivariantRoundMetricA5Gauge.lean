@@ -6,43 +6,21 @@ import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
-/-!
-# The gradient gauge of the potential along a surface flow: first wrappers
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (iv)).
-
-* `lieDerivMetric_gradFun_eq_two_hessFun`: `L_{∇f} g = 2 ∇²f` (a public form of the identity used in
-  `RF/Soliton/Canonical.lean`, through `cartan_formula_for_lie_deriv_metric`).
-* `surfaceFlow_gradient_field_contMDiffOn`: for a potential family `f` jointly smooth on
-  `(0, T) × M`, the field `(t, y) ↦ ∇_{g(t)} f(t)(y)` is jointly smooth as a map into the tangent
-  bundle (`gradient_joint_contMDiffOn`).
-* `surfaceFlow_exists_gradient_flow_window`: for `0 < t₀ < t₁ < T` the flow `Φ` of this field with
-  `Φ t₀ = id` exists, consists of diffeomorphisms on `(t₀, t₁)`, has velocity `∇_{g(t)} f(t)` and is
-  jointly smooth on a neighbourhood of `[t₀, t₁]`
-  (`forward_flow_existence_smooth_neighborhood_of_jointsmooth_field` after a time shift).
-* `tracelessHessAt g f x = ∇²f − ½ (Δf) g` at `x`.
-* `surfaceFlow_pullback_normalized_hasDerivAt`: if `Δ_{g(t)} f(t) = R − 1 / (T* − t)` and `ψ` is a
-  jointly smooth family of diffeomorphisms on `(t₀, t₁)` with velocity `∇_{g(t)} f(t)`, then
-  `∂ₜ [ψₜ* g(t) / (2 (T* − t))] = ψₜ* M / (T* − t)` with `M` the traceless Hessian. The chain rule
-  of `evalForm_joint` / `deTurck_evalForm_chain_hasDerivWithinAt` combines `∂ₜ g = −R g` with
-  `flow_slot_deriv` for the field `−∇f` and `L_{∇f} g = 2 ∇²f`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
+open DifferentialGeometry.RicciFlow.Pullback
   (cartan_formula_for_lie_deriv_metric deTurck_evalForm_chain_hasDerivWithinAt)
 open DifferentialGeometry.Tensor0SBundle
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -270,4 +248,4 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt [NeZero (Module.finrank ℝ E
   field_simp
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

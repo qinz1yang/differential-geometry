@@ -1,26 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelInj
-
-/-!
-# Points of the lift in the cut carrier of a mixed stage
-
-Lane N2f, tier 2 (mixed form of route A′). The texts of the elementary files
-`MoveSplitCappedSideModelPoints` and `MoveSplitCappedSideModelInj` (lane N2d) with the elementary
-presentation and its chosen split datum replaced by a mixed stage `σ`, a split seam `h` and an
-explicit split datum `SD` (`MixedSplitCharts`): the solid and host points `solidPt`, `hostPt` of
-the cut carrier, the lift `liftPt` of the model solid torus of side `t`, its boundary points
-(seam torus of `V`, port tori), and its injectivity on the side domain (`liftMap_injOn`). Only the
-torus presentation, the two non-frozen pieces of the site and `SD` are read; the generic planar and
-cut-carrier lemmas of the elementary files are used as they are.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelInj
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -28,9 +13,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
   discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
   sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary)
 
@@ -81,7 +66,7 @@ theorem solidPt_three_smul (θ w : Circle) :
   rw [σ.standardPort_seamPiece h] at e2
   rw [← e1, e2]
   change ((SD).ΘV (clampDisc ((3 : ℝ) • (θ : ℂ)), w) : σ.toTorus.cutCarrier.Carrier) =
-    ((SD).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint 0 le_rfl), w) :
+    ((SD).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint 0 le_rfl), w) :
       σ.toTorus.cutCarrier.Carrier)
   rw [discCollar_eq le_rfl zero_lt_one]
   norm_num
@@ -100,7 +85,7 @@ theorem hostPt_collar (l : Fin 3) (θ ν : Circle) :
   rw [← e1, e2]
   change ((SD).ΘH (clampPants (planarCollarFormula 3 l ((θ : ℂ), 0)), ν) :
       σ.toTorus.cutCarrier.Carrier) =
-    ((SD).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint 0 le_rfl), ν) :
+    ((SD).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint 0 le_rfl), ν) :
       σ.toTorus.cutCarrier.Carrier)
   rw [pantsCollar_eq l le_rfl zero_lt_one]
 
@@ -376,4 +361,4 @@ end Lift
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

@@ -4,11 +4,6 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.Implicit
 
-/-!
-A continuously differentiable submersion between boundaryless finite-dimensional manifolds
-preserves neighborhood filters and is open on every open submersion domain.
--/
-
 set_option autoImplicit false
 noncomputable section
 

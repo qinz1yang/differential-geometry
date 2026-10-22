@@ -3,24 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.GronwallLog_S4
 
 set_option autoImplicit false
 
-/-!
-# CH12-S104 / G1a: logarithmic Grönwall on a stage piece, derivative only in the interior
-
-`gronwall_variation_open_S104` is `metric_variation_S45` with the flow hypotheses on `Ioo a b` and only
-`ContinuousOn` on `Icc a b` (a piece of the dyadic window between two events: the stage flow has no
-value/derivative at the event end, only a left limit).
-`stage_inner_hasDerivAt_S104` : `∂_ρ g_ρ(V,V) = -2 Ric_ρ(V,V)` at interior times of a stage.
-`stage_variation_S104` : the two combine, with the defect hypothesis in the form `DefectAt_S85`.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -56,7 +46,7 @@ theorem gronwall_variation_open_S104 {gv rv : ℝ → ℝ} {a b η : ℝ} (ha : 
   have hrc : ∀ e : ℝ, ContinuousOn (fun x : ℝ => x ^ e) (Icc a b) := fun e x hx =>
     (Real.continuousAt_rpow_const x e (Or.inl (hpos x hx).ne')).continuousWithinAt
   constructor
-  · -- lower comparison: ψ(x) = φ x * x^η is monotone
+  ·
     have hψ : ∀ s ∈ Ioo a b, HasDerivAt (fun x => φ x * x ^ η)
         ((-2 * rv s * s - gv s) / s ^ 2 * s ^ η + φ s * (η * s ^ (η - 1))) s := fun s hs =>
       (hφ s hs).mul (Real.hasDerivAt_rpow_const (Or.inl (hpos s ⟨hs.1.le, hs.2.le⟩).ne'))
@@ -82,7 +72,7 @@ theorem gronwall_variation_open_S104 {gv rv : ℝ → ℝ} {a b η : ℝ} (ha : 
     simp only [hφdef] at key
     rw [Real.div_rpow hbpos.le ha.le, div_mul_eq_mul_div, le_div_iff₀ hp2]
     linarith [key]
-  · -- upper comparison: ψ(x) = φ x * x^(-η) is antitone
+  ·
     have hψ : ∀ s ∈ Ioo a b, HasDerivAt (fun x => φ x * x ^ (-η))
         ((-2 * rv s * s - gv s) / s ^ 2 * s ^ (-η) + φ s * (-η * s ^ (-η - 1))) s := fun s hs =>
       (hφ s hs).mul (Real.hasDerivAt_rpow_const (Or.inl (hpos s ⟨hs.1.le, hs.2.le⟩).ne'))
@@ -110,8 +100,6 @@ theorem gronwall_variation_open_S104 {gv rv : ℝ → ℝ} {a b η : ℝ} (ha : 
     rw [Real.div_rpow hbpos.le ha.le, div_mul_eq_mul_div, le_div_iff₀ hp2]
     linarith [key]
 
-/-- Interior time derivative of the stage metric: `∂_ρ g_ρ(V,V) = -2 Ric_ρ(V,V)`.  `hρ` : `ρ` lies in the
-open interval where the stage `j` is the active one (between its start time and the next event/horizon). -/
 theorem stage_inner_hasDerivAt_S104 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     (z : (K.stage j).Carrier) (V : TangentSpace ThreeModel z) {ρ : ℝ}
     (hρ : ρ ∈ interior (K.stageDomain j)) :
@@ -130,7 +118,7 @@ theorem stage_inner_hasDerivAt_S104 (K : ObservedHistory.{u}) (j : Fin (K.eventC
     have hm : ∀ τ, K.stageMetric (Fin.last K.eventCount) τ = (K.finalSlab hlt).flow.base.metric τ :=
       fun τ => ObservedHistory.stageMetric_last_of_lt (H := K) (h := hlt) τ
     simp only [hm]
-    have h := DifferentialGeometry.PDE.RicciFlow.metricDerivAt (I := ThreeModel)
+    have h := DifferentialGeometry.RicciFlow.metricDerivAt (I := ThreeModel)
       (K.finalSlab hlt).flow (K.finalSlab hlt).equation ⟨ρ, hρ⟩ z V V
     refine h.congr_deriv ?_
     have e : (K.finalSlab hlt).flow.ricciAt ρ z (vec2 V V) =
@@ -143,7 +131,7 @@ theorem stage_inner_hasDerivAt_S104 (K : ObservedHistory.{u}) (j : Fin (K.eventC
       rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
     rw [hdom, interior_Ico] at hρ
     simp only [ObservedHistory.stageMetric_castSucc_apply]
-    have h := DifferentialGeometry.PDE.RicciFlow.metricDerivAt (I := ThreeModel)
+    have h := DifferentialGeometry.RicciFlow.metricDerivAt (I := ThreeModel)
       (K.event i).incoming.flow (K.event i).incoming.equation ⟨ρ, hρ⟩ z V V
     refine h.congr_deriv ?_
     have e : (K.event i).incoming.flow.ricciAt ρ z (vec2 V V) =
@@ -151,4 +139,4 @@ theorem stage_inner_hasDerivAt_S104 (K : ObservedHistory.{u}) (j : Fin (K.eventC
       metricRicciAt_apply_eq_ricciTensor _ z V V
     rw [e]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

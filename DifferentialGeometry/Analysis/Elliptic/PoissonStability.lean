@@ -5,24 +5,6 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identit
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-/-!
-# Variable-metric Poisson stability
-
-Review 17 §6.2 (and §5.3 step 4): stability of mean-zero solutions of `Δ_g f = q` when the metric
-varies, on a compact connected closed manifold.
-
-* `exists_poincare_const`: the Poincaré inequality `∫ u² ≤ C ∫ |∇u|²` for mean-zero smooth `u`,
-  from the spectral gap and the eigenbasis of the Laplacian (Parseval) and Green's identity.
-* `exists_poincare_const_of_uniformlyEquivalent`: one Poincaré constant for all metrics that are
-  `Λ`-equivalent to a fixed metric (volume densities and gradient norms are compared pointwise).
-* `tendsto_meanZero_poisson_of_metric_tendsto`: if `g k → gInf` in the background `C¹` sense
-  (`metricDerivNorm a (g k) gInf h → 0` uniformly for `a ≤ 1`), `q k → qInf` uniformly, and
-  `f k`, `fInf` are the mean-zero solutions, then `f k → fInf` in `L²(g k)` and
-  `∇(f k - fInf) → 0` in `L²(g k)` (estimates of order one in `L²`). The proof combines the uniform
-  Poincaré inequality, the energy identity, the Laplacian difference estimate
-  `lapDiff_sq_le` and the convergence of the volume densities (mean normalisation).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -573,7 +555,7 @@ private theorem eventually_abs_laplacian_sub_lt (h gInf : SmoothRiemannianMetric
   have hρη : ρ ≤ η := metricDerivNormSupOn_le_of_forall (I := I) Set.univ 1 (g k) gInf gInf η
     hηpos.le (fun a ha y _ => (hk₀ k hk a ha y).le)
   have hρ0 : 0 ≤ ρ :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.metricDerivNormSupOn_nonneg
+    DifferentialGeometry.RicciFlow.Surgery.Topology.metricDerivNormSupOn_nonneg
       (I := I) Set.univ 1 (g k) gInf gInf
   have hsmall : n * ρ ≤ 1 / 2 := by
     have h1 : η ≤ 1 / (2 * (n + 1)) := min_le_left _ _
@@ -786,7 +768,6 @@ private theorem volume_mean_bounds_of_density (gInf g' : SmoothRiemannianMetric 
   refine ⟨?_, ?_, hfInfk⟩
   · nlinarith
   · nlinarith
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] [SigmaCompactSpace M]
   [IsManifold I 1 M] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M → Type _)]

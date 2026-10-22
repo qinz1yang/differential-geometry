@@ -7,7 +7,6 @@ import Mathlib.LinearAlgebra.Trace
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -82,7 +81,6 @@ private lemma mfderiv_compose_symm
   have := congrArg (fun f : TangentSpace I (Φ x) →L[ℝ] TangentSpace I (Φ x) => f w) hchain.symm
   change ((mfderiv I I (⇑Φ) x).comp (mfderiv I I (⇑Φ.symm) (Φ x))) w = w
   exact this
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

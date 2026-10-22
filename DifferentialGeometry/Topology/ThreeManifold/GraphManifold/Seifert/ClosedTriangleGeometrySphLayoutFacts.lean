@@ -1,27 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
-
-/-!
-# Consequences of a spherical base layout
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §5). For a
-layout `L : SphLayout K` the pieces are open (`isOpen_discOne`, ..., `isOpen_mainSet`); on the
-vertex discs the fold datum is the apex germ resp. the outer germ (`f_of_mem_discOne`, ...), the
-rotated coordinates are small (`norm_rotOne_pow_le`, ...), the apex values avoid the phase cuts
-(`re_apexOne_gt`, `re_apexTwo_lt`) and the outer values have `|f|² ≥ 9`; the disc of `v₂` and the
-disc of `0` are symmetric under `conj`, the disc of `v₁` under the wall-1 reflection. On the main
-set `f` is smooth, lies in the three phase domains and in the domain of the closed chart
-(`main_subset_U`, `main_phase`, `f_main_props`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -282,4 +268,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

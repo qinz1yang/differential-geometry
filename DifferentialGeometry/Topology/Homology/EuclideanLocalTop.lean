@@ -17,12 +17,10 @@ def integralEuclideanLocalTopGenerator (n : ℕ) (hd : finrank ℝ E = n + 2) (x
     integralLocalHomology (n + 2) x :=
   (integralEuclideanLocalTopEquiv E n hd x).symm 1
 
-
 theorem integralEuclideanLocalTopGenerator_coordinate (n : ℕ) (hd : finrank ℝ E = n + 2)
     (x : E) :
     integralEuclideanLocalTopEquiv E n hd x (integralEuclideanLocalTopGenerator E n hd x) = 1 :=
   (integralEuclideanLocalTopEquiv E n hd x).apply_symm_apply 1
-
 
 theorem integralEuclideanLocalTopGenerator_zsmul_bijective (n : ℕ)
     (hd : finrank ℝ E = n + 2) (x : E) :
@@ -36,7 +34,6 @@ theorem integralEuclideanLocalTopGenerator_zsmul_bijective (n : ℕ)
   rw [hfun]
   exact (integralEuclideanLocalTopEquiv E n hd x).symm.bijective
 
-
 theorem integralEuclideanLocalTopGenerator_ne_zero (n : ℕ) (hd : finrank ℝ E = n + 2) (x : E) :
     integralEuclideanLocalTopGenerator E n hd x ≠ 0 := by
   intro h
@@ -44,18 +41,15 @@ theorem integralEuclideanLocalTopGenerator_ne_zero (n : ℕ) (hd : finrank ℝ E
   rw [integralEuclideanLocalTopGenerator_coordinate, map_zero] at hh
   exact one_ne_zero hh
 
-
 def integralManifoldLocalTopGenerator (n : ℕ) (hd : finrank ℝ E = n + 2)
     (M : Type u) [TopologicalSpace M] [T1Space M] [ChartedSpace E M] (x : M) :
     integralLocalHomology (n + 2) x :=
   (integralManifoldLocalTopEquiv E n hd M x).symm 1
 
-
 theorem integralManifoldLocalTopGenerator_coordinate (n : ℕ) (hd : finrank ℝ E = n + 2)
     (M : Type u) [TopologicalSpace M] [T1Space M] [ChartedSpace E M] (x : M) :
     integralManifoldLocalTopEquiv E n hd M x (integralManifoldLocalTopGenerator E n hd M x) = 1 :=
   (integralManifoldLocalTopEquiv E n hd M x).apply_symm_apply 1
-
 
 theorem integralManifoldLocalTopGenerator_zsmul_bijective (n : ℕ)
     (hd : finrank ℝ E = n + 2) (M : Type u) [TopologicalSpace M] [T1Space M]
@@ -70,7 +64,6 @@ theorem integralManifoldLocalTopGenerator_zsmul_bijective (n : ℕ)
   rw [hfun]
   exact (integralManifoldLocalTopEquiv E n hd M x).symm.bijective
 
-
 theorem integralManifoldLocalTopGenerator_ne_zero (n : ℕ) (hd : finrank ℝ E = n + 2)
     (M : Type u) [TopologicalSpace M] [T1Space M] [ChartedSpace E M] (x : M) :
     integralManifoldLocalTopGenerator E n hd M x ≠ 0 := by
@@ -78,7 +71,6 @@ theorem integralManifoldLocalTopGenerator_ne_zero (n : ℕ) (hd : finrank ℝ E 
   have hh := congrArg (integralManifoldLocalTopEquiv E n hd M x) h
   rw [integralManifoldLocalTopGenerator_coordinate, map_zero] at hh
   exact one_ne_zero hh
-
 
 end DifferentialGeometry.Topology
 

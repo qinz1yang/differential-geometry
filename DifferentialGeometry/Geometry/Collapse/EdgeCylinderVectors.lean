@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 
-/-!
-# LFR28 B4: the vector conditions on the model cylinder from covector estimates on `N`
-
-Blueprint 207A, LFR28 (A:27223), proof step 4: "The first covector is within `10⁻³` of `dt` and the
-second within `10⁻³` of `dH_N`, while `dH_N(∂_t) = 0` and `‖dH_N‖ > 1 - 10⁻⁸`. Evaluating on `∂_t` and
-the unit model gradient direction of `H_N` gives a two-by-two determinant greater than `0.99`."
-
-At a point `x` of LFR24's cylinder `U ⊆ ℝ × S`, with the product chart `Θ : ℝ × S → N`, a map
-`j : N → X` and source functions `f, H`, write `w = (f ∘ j ∘ Θ, H ∘ j ∘ Θ)` and `u₀ = (t, Δ h)`.
-`edgeCylinder_vectors_of_covector_bounds` (**B4**): if
-* `V = dΘ_x(1, 0)` is `G`-unit and `G`-orthogonal to `dΘ_x(0, Y)` (the product metric, R5);
-* `d(f ∘ j)` is within `10⁻³` of `G(V, ·)` at `Θ x` ((LFR28.3), F7-DOWN);
-* `d(H ∘ j)` is within `c ≤ 10⁻³` of `dG_N` at `Θ x` ((LFR28.4), F7-LFR28B G3) where
-  `dG_N(dΘ_x(a, Y)) = Δ dh(Y)` (the model height is `G_N = Δ h ∘ (Θ⁻¹)₂`);
-* a model direction `Y` with `|dΘ_x(0, Y)|_G ≤ 1` and `Δ dh(Y) ≥ 1/2` (LFR24's gradient clause),
-then `X₁ = (1, 0)`, `X₂ = (0, Y)` satisfy all eight clauses of the `hpair` hypothesis of
-`edgeModelCylinder_disk_bundle` at `x`, and `X₁` the two clauses of `hrow`
-(`edgeCylinder_row_of_covector_bound`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +22,6 @@ variable {S : Type*} [MetricSpace S] [ChartedSpace E2 S]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N]
   {X : Type*}
 
-/-- The derivative of `x ↦ F (Θ x)` on the cylinder, read through `Θ`. -/
 theorem mfderiv_edgeCylinder_comp {z₀ : S} {Δ : ℝ} {r : WithTop ℕ∞} (hr : r ≠ 0)
     (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N r) {F : N → ℝ × ℝ}
     (x : edgeModelCylinder z₀ Δ) (hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) F (Θ x))
@@ -62,7 +41,6 @@ theorem mfderiv_edgeCylinder_comp {z₀ : S} {Δ : ℝ} {r : WithTop ℕ∞} (hr
   rw [hmf]
   rfl
 
-/-- The derivative of the model map `u₀ = (t, Δ h)` on the cylinder. -/
 theorem mfderiv_edgeCylinder_model {z₀ : S} {h : S → ℝ} {Δ : ℝ}
     (x : edgeModelCylinder z₀ Δ) (hhx : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) h (x : ℝ × S).2)
     (v : ℝ × E2) :
@@ -87,7 +65,6 @@ theorem mfderiv_edgeCylinder_model {z₀ : S} {h : S → ℝ} {Δ : ℝ}
   rw [hv.mfderiv]
   rfl
 
-/-- The derivative of a pair of real functions. -/
 theorem mfderiv_pair_apply {y : N} {g k : N → ℝ}
     (hg : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) g y) (hk : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) k y)
     (Z : TangentSpace 𝓘(ℝ, E3) y) :
@@ -99,8 +76,6 @@ theorem mfderiv_pair_apply {y : N} {g k : N → ℝ}
   rw [hd.mfderiv]
   rfl
 
-/-- **LFR28 B4 (row).** If `V = dΘ_x(1, 0)` is `G`-unit and `d(f ∘ j)` is within `10⁻³` of `G(V, ·)`
-at `Θ x`, then `X = (1, 0)` satisfies the `hrow` clauses at `x`. -/
 theorem edgeCylinder_row_of_covector_bound [IsManifold 𝓘(ℝ, E3) ∞ N] {z₀ : S} {h : S → ℝ} {Δ : ℝ}
     {r : WithTop ℕ∞}
     (hr : r ≠ 0) (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N r) (j : N → X)
@@ -131,10 +106,6 @@ theorem edgeCylinder_row_of_covector_bound [IsManifold 𝓘(ℝ, E3) ∞ N] {z�
     rw [hVV, Real.sqrt_one, mul_one] at h
     exact h
 
-/-- **LFR28 B4 (pair).** Under the hypotheses of `edgeCylinder_row_of_covector_bound`, the
-orthogonality `G(V, dΘ_x(0, ·)) = 0`, the `(LFR28.4)` bound `|d(H ∘ j) - dG_N| ≤ c|·|` (`c ≤ 10⁻³`),
-`dG_N ∘ dΘ_x = Δ dh ∘ snd`, and a model direction `Y` with `|dΘ_x(0, Y)| ≤ 1`, `Δ dh(Y) ≥ 1/2`, the
-vectors `X₁ = (1, 0)`, `X₂ = (0, Y)` satisfy the eight `hpair` clauses at `x`. -/
 theorem edgeCylinder_vectors_of_covector_bounds [IsManifold 𝓘(ℝ, E3) ∞ N] {z₀ : S} {h : S → ℝ}
     {Δ : ℝ} {r : WithTop ℕ∞}
     (hr : r ≠ 0) (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N r) (j : N → X)

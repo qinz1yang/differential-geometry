@@ -83,7 +83,6 @@ theorem isLittleO_sub_quadratic_of_hasDeriv_right
   have h := isLittleO_sub_sq_of_hasDeriv_right hU hRc hRd hx hgo
   simpa only [R, sub_self, mul_zero, zero_pow (by decide : 2 ≠ 0), sub_zero] using h
 
-
 theorem tendsto_second_central_difference_of_hasDeriv_right
     {U : Set ℝ} (hU : IsOpen U) {f g : ℝ → ℝ}
     (hf : ContinuousOn f U)

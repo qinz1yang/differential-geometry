@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -522,6 +522,6 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
     rw [lForcePair (I := I) S hS T a p u q r ht hy z]
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 
-/-!
-# Native finite metric differences and the smooth perturbation sub-tier
-
-The difference tensor is defined for every finite metric order. For smooth metrics its
-raw covariant norms equal the existing perturbation norms, without a comparison premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

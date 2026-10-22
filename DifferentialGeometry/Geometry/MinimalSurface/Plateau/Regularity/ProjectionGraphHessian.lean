@@ -14,9 +14,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-/-- The original Morrey disk's single root tuple supplies a common punctured
-radius and Hessian bound for its fixed local projection graph germs. Every
-previous tuple property and the same selected unit normal are retained. -/
 theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_graph_hessian_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

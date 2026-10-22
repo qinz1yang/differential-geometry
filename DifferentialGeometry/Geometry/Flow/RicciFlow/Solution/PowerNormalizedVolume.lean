@@ -10,7 +10,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -25,8 +25,6 @@ private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by dec
 
 namespace SolutionOn
 
-/-- The power-normalized total volume has the exact integrated scalar-deficit
-derivative on each regular time of the original compact Ricci flow. -/
 theorem hasDerivAt_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) (α c : ℝ) {t : ℝ} (ht : t ∈ D.regular)
     (hpos : 0 < t + c) :
@@ -55,9 +53,6 @@ theorem hasDerivAt_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)
   simp only [smul_eq_mul, Measure.real_def, Real.rpow_sub_one hpos.ne']
   ring
 
-/-- A scalar lower bound makes power-normalized total volume nonincreasing.
-The scalar bound and evolution equation are needed only in the interval's
-interior; actual volume continuity retains its closed endpoints. -/
 theorem antitoneOn_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) (α c : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
     (hcarrier : J ⊆ D.carrier) (hregular : interior J ⊆ D.regular)
@@ -86,4 +81,4 @@ theorem antitoneOn_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)
 
 end SolutionOn
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

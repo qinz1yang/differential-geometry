@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -31,7 +31,6 @@ def scalarCurvatureDistanceTail (g : SmoothRiemannianMetric I M) (p : M)
 
 def asymptoticScalarCurvatureRatio (g : SmoothRiemannianMetric I M) (p : M) : ℝ≥0∞ :=
   ⨅ (rho : ℝ) (_ : 0 < rho), scalarCurvatureDistanceTail g p rho
-
 
 theorem asymptoticScalarCurvatureRatio_le_tail
     (g : SmoothRiemannianMetric I M) (p : M) {rho : ℝ} (hrho : 0 < rho) :
@@ -104,7 +103,6 @@ theorem scalarCurvature_mul_sq_distance_scaleMetric
       (c⁻¹ * c) * (metricScalarAt (I := I) g x *
         ((riemannianEDistOf g p x).toReal) ^ 2) := by ring
     _ = _ := by rw [inv_mul_cancel₀ hc.ne', one_mul]
-
 
 theorem scalarCurvatureDistanceTail_scaleMetric
     (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (p : M) (rho : ℝ) :
@@ -258,6 +256,6 @@ theorem asymptoticScalarCurvatureRatio_basepoint_eq
 
 end Basepoint
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

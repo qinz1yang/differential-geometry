@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturba
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.TopOrderReanchoring
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -10,7 +11,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Set Function MeasureTheory intervalIntegral
 open scoped Topology Manifold BigOperators ContDiff
@@ -22,8 +22,8 @@ open DifferentialGeometry.Integral.Measure
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -202,7 +202,6 @@ def rhsChartSum
       chartDeTurckRicciRHS (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i k (extChartAt I x x)
 
-
 def rhsSumSlope
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -217,7 +216,6 @@ def rhsSumSlope
       rhsPathSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
         g_bg x i k s (extChartAt I x x)
 
-
 def lieSumSlope
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -231,7 +229,6 @@ def lieSumSlope
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i *
       lieDeTurckChartSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
         g_bg x i k s (extChartAt I x x)
-
 
 def lieTopSum
     (g₀ : SmoothRiemannianMetric I M)
@@ -407,7 +404,6 @@ theorem lieTop_add_swap
             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
         (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (![v, w] j))
 
-
 def lieOneSum
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -423,7 +419,6 @@ def lieOneSum
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x)
         i k (extChartAt I x x)
-
 
 def lieZeroSum
     (g₀ g_bg : SmoothRiemannianMetric I M)
@@ -704,8 +699,8 @@ theorem rhsSum_contDiffAt [BoundarylessManifold I M]
       (fun t : ℝ => ∑ i : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i *
-          DifferentialGeometry.PDE.RicciFlow.chartFComponentOnE (I := I)
-            (DifferentialGeometry.PDE.RicciFlow.deTurckRicciRHS (I := I) g_bg)
+          DifferentialGeometry.RicciFlow.chartFComponentOnE (I := I)
+            (DifferentialGeometry.RicciFlow.deTurckRicciRHS (I := I) g_bg)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' t) x i k (extChartAt I x x)) := by
     funext t
     unfold rhsChartSum
@@ -736,7 +731,6 @@ theorem hasDerivAt_rhsSum
   exact (hasDerivAt_rhsPath (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
     g_bg x i k hy hs).const_mul _
 
-
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem deriv_rhsSum
     (g₀ g_bg : SmoothRiemannianMetric I M)
@@ -750,7 +744,6 @@ theorem deriv_rhsSum
       rhsSumSlope (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x v w s := by
   exact (hasDerivAt_rhsSum (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ'
     x v w (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨hs.1.le, hs.2.le⟩)).deriv
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

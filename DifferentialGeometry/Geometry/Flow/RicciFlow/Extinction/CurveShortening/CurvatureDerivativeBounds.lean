@@ -7,7 +7,7 @@ open Manifold Set MeasureTheory
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -85,4 +85,4 @@ theorem exists_iteratedDs_curvature_bounds_on_Ico_of_curvature_le
     (by linarith) (by linarith)
   simpa only [sub_sub_cancel] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

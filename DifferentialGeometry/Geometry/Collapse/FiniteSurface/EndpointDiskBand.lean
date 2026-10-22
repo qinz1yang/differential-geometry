@@ -4,33 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeB
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
 import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
 
-/-!
-# LFR23: an endpoint interval gives an actual disk band (the row)
-
-Row LFR23 (`thm:collapse-finite-endpoint-disk-band`, master207A:26745). A complete connected
-orientable surface (model `𝓡 2`) with a metric of class `C^{r+1}`, `r ≥ 3` (`m = r + 1 ≥ 4`), and
-nonnegative curvature, a base point `z₀`, and an endpoint model `q` on `B̄(z₀, 10)` (`q z₀ = 0`,
-`q ≥ 0`, distortion `≤ δ`, `δ`-dense image in `[0, 10]`), with `δ ≤ 1/24000000` (the universal
-threshold):
-* (i) on `1/2 ≤ r ≤ 37/4` any two inward unit directions are within `2√(600δ)`;
-* (ii) ONE smooth outward field on an open neighbourhood of the closed band, norm `< 2`, pairing
-  `< -3/4` with EVERY inward direction; its flow, the locally Lipschitz hitting time, and for all
-  `a, b ∈ [1, 9]` the hitting-time homeomorphism `{r = a} ≃ₜ {r = b}` of the SAME flow;
-* (iii) for every `a ∈ [1, 9]`, `B̄(z₀, a)` is a topological closed disk (a closed embedding of the
-  unit disk) whose boundary circle is the connected level `{r = a}`.
-
-Route of (iii) (blueprint, with the recorded changes): the level is a Jordan circle and the frontier
-of the ball (`EndpointLevelCircle.lean`, `EndpointLevels.lean`); the surface is `S²`, `T²`, `ℝ²` or
-`S¹ × ℝ` (LFR22, `SurfaceTypes.lean`); the torus is excluded GLOBALLY by SF-FT2
-(`false_of_nonneg_torus_of_endpoint_interval`, along the unit segment of length `5` from `z₀`); in
-the other three models a compact domain with a Jordan frontier is a disk (X93,
-`exists_disk_of_jordan_frontier_sphereTwo/plane/cylinder`), transported back by the homeomorphism.
-
-Deviations (recorded): the threshold is explicit; the row's bound `q ≤ 10` is not used; "Lipschitz
-circle" is delivered as the locally Lipschitz hitting time of the band (CMS-T B2), whose level
-graphs in flow boxes are locally Lipschitz (`exists_endpoint_band_field_lipschitz`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,8 +25,6 @@ section Kernels
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Transport of disk recognition along a homeomorphism.** If every compact domain with
-nonempty interior and a Jordan frontier in `Y` is a closed disk, the same holds in `Z ≃ₜ Y`. -/
 theorem exists_disk_of_homeomorph_recognition {Y : Type*} [TopologicalSpace Y] (φ : X ≃ₜ Y)
     (hY : ∀ D' : Set Y, IsCompact D' → (interior D').Nonempty → ∀ c' : Circle → Y,
       Continuous c' → Injective c' → frontier D' = range c' →
@@ -70,7 +41,6 @@ theorem exists_disk_of_homeomorph_recognition {Y : Type*} [TopologicalSpace Y] (
   · rw [image_comp, hb', range_comp]
     exact φ.toEquiv.symm_image_image (range c)
 
-/-- **The hitting-time homeomorphism between two levels** of a flow band. -/
 theorem exists_homeomorph_level_of_hittingTime {Φ : ℝ → X → X}
     (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2)) (hΦ0 : ∀ x, Φ 0 x = x)
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ} (hη : Continuous η) {U : Set X}
@@ -110,8 +80,6 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
   [CompleteSpace Z] [ConnectedSpace Z]
 
-/-- **LFR23 (iii): the disks.** For every `a ∈ [1, 9]`, `B̄(z₀, a)` is a topological closed disk with
-boundary circle the connected level `{r = a}`. -/
 theorem finiteSurface_endpoint_closedBall_disk (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     (hr : 3 ≤ r)
@@ -160,12 +128,6 @@ theorem finiteSurface_endpoint_closedBall_disk (o : ManifoldOrientation (𝓡 2)
       (fun D' hD' hint' c' hc' hinj' hfr'' =>
         exists_disk_of_jordan_frontier_cylinder hD' hint' hc' hinj' hfr'') hD hint hc hinj hfr'
 
-/-- **LFR23 (the row).** Under the endpoint hypotheses with `δ ≤ 1/24000000`: (i) the inward
-directions on the band have diameter `< 2√(600δ)`; (ii) ONE smooth outward field near the closed
-band, norm `< 2`, pairing `< -3/4` with EVERY inward direction, its complete flow, the locally
-Lipschitz hitting time, and the hitting-time homeomorphisms between all levels in `[1, 9]` of the
-SAME flow; (iii) for `a ∈ [1, 9]`, `B̄(z₀, a)` is a topological closed disk with boundary circle the
-connected level `{r = a}`. -/
 theorem finiteSurface_endpoint_disk_band (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     (hr : 3 ≤ r)

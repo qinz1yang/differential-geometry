@@ -1,28 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers_P6Lm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedSecondLevel2_P6L
 
-/-!
-# L6-B `_P6Lm`：TSL:67 / TSL:170 的链球成员前提版（供 TP:97_P6L 的 `htrace`）
-
-同 `BoundedCurvatureAtDistanceChainBuffers_P6Lm`：`htrace` 加链球成员前提
-`(∀ k ≤ N, ∀ z ∈ B_T(p k, δ k), z ∈ U) →`（插在 `(∀ k ≤ N, 0 < δ k) →` 之后；`U` 移到 `htrace` 前）。
-* TSL:67_P6Lm：`htrace`、新增 `hlastU : B_T((pt N).val, (√R(pt N))⁻¹) ⊆ U` 透传 CB:320_P6Lm。
-* TSL:170_P6Lm：`hlastU` 新证——由 `|Q⁻¹·R(p N) − L| < 1`、`L ≥ 3` 得 `Q ≤ R(p N)`，故尺度化半径
-  `√Q·(√R(p N))⁻¹ ≤ 1`；配合已证的 `d_{Q·L}(x, p N) < rho` 与 `rho + 2 ≤ Rad` 经成员关系桥得 `⊆ U`。
-已交 `_P6L` 文件不改；私有 TSL:42/53/150 与两个桥引理复制为 `_P6Lm`。其余证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -80,7 +69,6 @@ private theorem ray_chain_step_P6Lm {rho T : ℝ} {N : ℕ} (hN : 0 < N) (hT : 0
   rw [heq, abs_neg, abs_of_nonneg (by positivity)]
   exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt (by positivity) hNT)).mpr hNT
 
-/-- 半径余量（rev1a C2.3）：链点小球半径 `4·c/√(2(K+1)LQ)` 乘 `√Q` 后 `≤ 4·c ≤ 2`。 -/
 private theorem sqrt_mul_chain_radius_le_P6Lm {Q K L c : ℝ} (hQ : 0 < Q) (hK : 1 ≤ K)
     (hL : 3 ≤ L) (hc0 : 0 ≤ c) (hc : c ≤ 1 / 20) :
     Real.sqrt Q * (2 * (2 * (c / Real.sqrt (2 * ((K + 1) * L * Q))))) ≤ 2 := by
@@ -94,8 +82,6 @@ private theorem sqrt_mul_chain_radius_le_P6Lm {Q K L c : ℝ} (hQ : 0 < Q) (hK :
     nlinarith
   nlinarith
 
-/-- 成员关系桥（rev1a C2.1/C2.3）：中心 `c` 满足 `d_{Q·L}(x, c) < rho`、`rho + √Q·r ≤ Rad`，且
-`B_{Q·L}(x, Rad)` 的点都在 `U` ⇒ 端点度量球 `B_s(c, r) ⊆ U`（`terminalRegularRegion = univ`）。 -/
 private theorem terminal_ball_subset_of_scaled_dist_lt_P6Lm {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x c : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -132,8 +118,6 @@ private theorem terminal_ball_subset_of_scaled_dist_lt_P6Lm {P : OrientedThreeSt
         (ENNReal.ofReal_add hrho (mul_nonneg (Real.sqrt_nonneg Q) hr0)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-/-- **`_P6Lm`**：原 `RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain`
-（TSL:67）。改动：同 `_P6L` + `htrace` 链球成员前提 + `hlastU`。结论逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_P6Lm
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -225,9 +209,6 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
     have := (abs_lt.mp hyX).2
     nlinarith
 
-/-- **`_P6Lm`（供 TP:97_P6L）**：原
-`RetainedCoreHistory.eventually_second_level_traces_of_chain_traces`（TSL:170）。改动：同 `_P6L` +
-`htrace` 链球成员前提（`hlastU` 在证明内由收敛几何给出）。结论逐字。 -/
 theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6Lm
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -449,32 +430,10 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6Lm
   · rw [hpN]
     exact hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：原 TSL:67 由 `_P6Lm` 版（`U = univ`）推出。 -/
-example :
-    type_of% @RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain.{0}
-    := by
-  intro H T A x hQ Kc lam θ D Ctime Cgrad Phi hPhi hlam hθ htrace q hqQ hgradient eps C1 C2 hW
-    K L hK hL N pt hpt0 hptR hptd hyX hT hD
-  exact H.exists_trace_first_on_witness_ball_of_scaled_ray_chain_P6Lm A x hQ hPhi hlam hθ univ
-    (fun N p δ M τ h0 hδ _ => htrace N p δ M τ h0 hδ) hqQ (fun y _ => hgradient y)
-    (fun y _ => hW y) hK hL pt hpt0 hptR hptd hyX (fun _ _ => subset_univ _) (mem_univ _)
-    (subset_univ _) hT hD
-
-/-- consumer：原 TSL:170 由 `_P6Lm` 版（`U i = univ`、`Rad = rho + 2`）推出。 -/
-example :
-    type_of% @RetainedCoreHistory.eventually_second_level_traces_of_chain_traces.{0} := by
-  intro H time A Cgrad q hgradient x hQ hqQ eps C1 C2 hW Kc lam θ hlam hθ Ctime Phi hPhi D hD
-    htime htrace f hf Pl F M hcanonical rho g hg s0 hs0 hg0 times xs hxs K hK1 hK h3
-  exact RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6Lm H time A Cgrad q
-    (fun _ => univ) (fun i y _ => hgradient i y) x hQ hqQ (rho + 2) (fun _ _ _ => mem_univ _)
-    (fun i y _ => hW i y) hlam hθ hPhi D hD htime
-    (fun i N p δ M τ h0 hδ _ => htrace i N p δ M τ h0 hδ) hf Pl F M hcanonical g hg le_rfl s0
-    hs0 hg0 times xs hxs hK1 hK h3
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

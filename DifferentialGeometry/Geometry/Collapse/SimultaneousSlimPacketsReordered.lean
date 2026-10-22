@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 
-/-!
-# The slim half of LPA04/LPA06 on the edge tail, blueprint parameter order
-
-`eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered` is
-`eventually_simultaneous_local_cover_with_slim_and_edge_packets` (`SimultaneousSlimPackets.lean`,
-F8-LPA3 G2) on the re-chained tail: `K, A` and the slim quality `σs` first, then LPA04's order
-(`σ, Λ, w` before `b`; LFR20's slim threshold folded into `b₀`, which now comes after `w`).
-The kernel `exists_slimChart_at_centre` is cited; the tail is G2's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -42,7 +32,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The slim and edge halves of LPA04/LPA06 on ONE tail, blueprint parameter order.** -/
 theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered
     (hdim : Module.finrank ℝ E = 3) {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100)
     (K : ℕ) (A : ℝ → ℝ → ℝ)

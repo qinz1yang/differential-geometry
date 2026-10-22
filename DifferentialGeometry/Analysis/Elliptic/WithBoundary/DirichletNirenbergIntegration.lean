@@ -31,7 +31,6 @@ private local instance : MeasurableSpace EuStd :=
 open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
-
 theorem integral_mul_smoothMul_dirichletNirenbergTest_eq_integral_chart
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -248,7 +247,6 @@ theorem dirichletNirenbergTest_symmetric_nonpos_of_mul_chartDensity
     rw [mul_assoc, ← sq]
     exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
 
-
 theorem exists_smoothMap_dirichletNirenbergTest_symmetric_nonpos
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -277,6 +275,5 @@ theorem exists_smoothMap_dirichletNirenbergTest_symmetric_nonpos
   exact dirichletNirenbergTest_symmetric_nonpos_of_mul_chartDensity q α hΩ hΩc hΩs hη hηc
     φ k h ((Metric.cthickening_mono hh _).trans hηs)
     (fun z hz => hφ z (Metric.cthickening_mono hh _ hz))
-
 
 end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet

@@ -59,7 +59,6 @@ private theorem injective_fderiv_collar_interpolation
     zero_lt_one hpos (by apply LinearMap.ext; intro v; exact (one_mul v.2).symm)
     (by apply LinearMap.ext; intro v; exact hnormal v) ht
 
-
 theorem exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination_preserving_linear_map
     [FiniteDimensional ℝ E] {F : E → E} {W : Set E}
     (hW : IsOpen W) (hF : ContDiffOn ℝ ∞ F W)

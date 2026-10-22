@@ -7,16 +7,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateLinkedWitn
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LapRJet_S52
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PreparedCapWindowUniform_S54
 
-/-!
-# CH12-S58, group 2: `hZC_S58` (hZC v2 verbatim)
-
-Order of the argument (R3, D-R3-13): (0) scale facts from `CompatibleUpgradedCapRecords_S58` +
-`recent_cutoff_smallness`: `neckRadius(s.time)⁻² ≤ C₀ q`, `1 ≤ a₀ q`, `s.time ≤ 2 t_j` -- these use
-only the age window `≤ θ/q` on the record (no cap window, no `h ≳ ρ`); (1) the r-uniform kernel
-(S54) at N = 2 gives `R ≥ q/4` at `y` (via `cap_scalar_lower`), at N = max 2 K the jets; (2) only then
-`R(y) ≤ C0 ρ⁻²` (Z0) gives `q ≤ 4 C0 ρ⁻²`, i.e. `h_j ≳ ρ`, and the jets at scale `ρ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,22 +15,21 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 private local instance sigmaCompactWindow_S58 (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-/-- `cap_scalar_lower_S53` with the target manifold of `L` in an arbitrary universe. -/
 theorem cap_scalar_lower_S58 {M : Type} {N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
@@ -83,4 +72,4 @@ theorem one_le_transitionEnd_S58 : 1 ≤ StandardCap.transitionEnd := by
     rw [lt_div_iff₀ h0]; nlinarith [Real.pi_gt_three]
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

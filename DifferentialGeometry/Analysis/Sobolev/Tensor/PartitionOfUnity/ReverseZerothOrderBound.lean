@@ -7,9 +7,7 @@ open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise tensorInnerPointwise_nonneg)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators NNReal
@@ -309,7 +307,6 @@ private lemma measurable_tensorChartComponentSqrtPou
       (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx) :=
   (continuous_tensorChartComponentSqrtPou (I := I) (M := M)
     g r s S α Idx Jdx).measurable
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sq_eLpNorm_tensorChartComponentSqrtPou_le_const_mul_tensorL2Inner

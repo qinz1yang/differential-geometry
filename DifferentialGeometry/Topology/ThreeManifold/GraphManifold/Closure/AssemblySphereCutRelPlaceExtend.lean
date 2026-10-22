@@ -5,20 +5,6 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Instances.Real
 
-/-!
-# Chapter-14 assembly, relative COMPARE G2: extension by the identity, ball complements
-
-Lane ASM-L2e, group G2 (last part), used for the second placement of the non-separating case.
-
-* `exists_extend_of_isCompact`: a diffeomorphism of an open subset which is the identity off a
-  compact set extends by the identity to the whole manifold.
-* `isConnected_normAnnulus`: the open annulus `a < ‖x‖ < b` of a real normed space of dimension at
-  least two is connected.
-* `connectedSpace_compl_ballImage`: in a connected manifold, the complement of the closed
-  radius-two ball of a chart (whose source contains that closed ball) is connected — a separation
-  of the complement would make the side not containing the outer shell clopen in the manifold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +12,7 @@ noncomputable section
 open Set Function Manifold Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Extend
 
@@ -34,7 +20,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-/-- The extension by the identity of a self-map of an open subset. -/
 def extendOpens (U : TopologicalSpace.Opens M) (f : U → U) (y : M) : M :=
   haveI := Classical.propDecidable
   if h : y ∈ U then (f ⟨y, h⟩).val else y
@@ -80,8 +65,6 @@ theorem contMDiff_extendOpens (U : TopologicalSpace.Opens M) {f : U → U}
     exact contMDiffAt_id.congr_of_eventuallyEq hev
 
 omit [IsManifold I ∞ M] in
-/-- **G2 (extension).** A diffeomorphism of an open subset fixed off a compact set extends by the
-identity. -/
 theorem exists_extend_of_isCompact (U : TopologicalSpace.Opens M) (Ψ : U ≃ₘ⟮I, I⟯ U) (K : Set U)
     (hK : IsCompact K) (hfix : ∀ x, x ∉ K → Ψ x = x) :
     ∃ Ψ' : M ≃ₘ⟮I, I⟯ M, (∀ x : U, Ψ' x = Ψ x) ∧ ∀ y, y ∉ Subtype.val '' K → Ψ' y = y := by
@@ -116,8 +99,6 @@ theorem exists_extend_of_isCompact (U : TopologicalSpace.Opens M) (Ψ : U ≃ₘ
 
 end Extend
 
-/-- The open annulus `a < ‖x‖ < b` in a real normed space of dimension at least two is
-connected. -/
 theorem isConnected_normAnnulus {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hrank : 1 < Module.rank ℝ E) {a b : ℝ} (ha : 0 < a) (hab : a < b) :
     IsConnected (ball (0 : E) b \ closedBall (0 : E) a) := by
@@ -168,8 +149,6 @@ theorem exists_ball_subset_source (c : PartialDiffeomorph (𝓡 3) I E3 M ∞)
   rw [cthickening_closedBall hδ.le (by norm_num), add_comm]
   exact ball_subset_closedBall hx
 
-/-- **G2 (ball complement).** The complement of the closed radius-two ball of a chart in a
-connected three-manifold is connected. -/
 theorem connectedSpace_compl_ballImage [ConnectedSpace M] [T2Space M]
     (c : PartialDiffeomorph (𝓡 3) I E3 M ∞) (hc : closedBall 0 2 ⊆ c.source) :
     ConnectedSpace ((c '' closedBall 0 2)ᶜ : Set M) := by
@@ -181,7 +160,6 @@ theorem connectedSpace_compl_ballImage [ConnectedSpace M] [T2Space M]
   have hrank : 1 < Module.rank ℝ E3 := by
     rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
     norm_num
-  -- the outer shell
   set A : Set E3 := ball 0 (2 + ε) \ closedBall 0 2
   have hA : IsConnected A := isConnected_normAnnulus hrank (by norm_num) (by linarith)
   have hAs : A ⊆ c.source := fun x hx => hεs hx.1
@@ -200,7 +178,6 @@ theorem connectedSpace_compl_ballImage [ConnectedSpace M] [T2Space M]
   have hne : (Kᶜ : Set M).Nonempty := by
     obtain ⟨x, hx⟩ : A.Nonempty := hA.nonempty
     exact ⟨c x, hSK ⟨x, hx, rfl⟩⟩
-  -- a clopen side not containing the shell would be clopen in `M`
   have key : ∀ u v : Set M, IsOpen u → IsOpen v → Kᶜ ⊆ u ∪ v → Kᶜ ∩ (u ∩ v) = ∅ →
       c '' A ⊆ u → (Kᶜ ∩ v) = ∅ := by
     intro u v hu hv hcov hdisj hSu
@@ -256,4 +233,4 @@ theorem connectedSpace_compl_ballImage [ConnectedSpace M] [T2Space M]
 
 end Complement
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-/-!
-# The order-`k` manifold structure of a finite-order slice (W-SUB input adapter, lane CMS3-SLICE G1)
-
-For `S` with `IsEmbeddedSliceOfOrder I k d S` (`E` finite-dimensional), the slice charts give the
-subtype `S` a charted space modelled on `Fin d → ℝ` (`embeddedSliceChartedSpaceOfOrder`, chart at `p`:
-`q ↦ e (π (c q - c p))` with `c` the chosen slice chart at `p`, `π` a projection onto the direction of
-the affine subspace and `e` a linear equivalence onto `Fin d → ℝ`). It is a `C^k` manifold
-(`embeddedSliceOfOrder_isManifold`), the inclusion is `C^k` (`contMDiff_val_ofOrder`), a map into `S`
-is `C^m` (`m ≤ k`) as soon as its composite with the inclusion is
-(`contMDiffAt_of_contMDiffAt_val_ofOrder`, `contMDiff_corestrict_ofOrder`), and for `k ≠ 0` the
-differential of the inclusion has range `sliceTangent I S p` (`range_mfderiv_val_ofOrder`).
-
-This is the input side of the W-SUB adapter: W-SUB's kernel takes an abstract compact `T2` type `S`
-with `[ChartedSpace HS S]` (here `HS = Fin d → ℝ`, `IS = 𝓘(ℝ, Fin d → ℝ)`) and a tube; the tube itself
-is built by lane CMS3-FLOW. Port of the smooth `Soul/EmbeddedSliceManifold.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {k : WithTop ℕ∞} {S : Set M} {d : ℕ}
 
-/-- The data of one chosen slice chart at a point of `S`. -/
 private structure SliceChartDataOfOrder (k : WithTop ℕ∞) (d : ℕ) (p : S) where
   chart : PartialDiffeomorph I 𝓘(ℝ, E) M E k
   plane : AffineSubspace ℝ E
@@ -160,7 +142,6 @@ private theorem inverse_val_contMDiffOn :
 
 end SliceChartDataOfOrder
 
-/-- The chart of the order-`k` subtype structure at `p`. -/
 def embeddedSliceChartOfOrder (hS : IsEmbeddedSliceOfOrder I k d S) (p : S) :
     OpenPartialHomeomorph S (Fin d → ℝ) :=
   (sliceChartDataOfOrder hS p).toChart
@@ -169,7 +150,6 @@ theorem mem_embeddedSliceChartOfOrder_source (hS : IsEmbeddedSliceOfOrder I k d 
     p ∈ (embeddedSliceChartOfOrder hS p).source :=
   (sliceChartDataOfOrder hS p).mem_source
 
-/-- Chart transitions of the subtype structure are `C^k`. -/
 theorem embeddedSliceChartOfOrder_transition_contDiffOn (hS : IsEmbeddedSliceOfOrder I k d S)
     (p q : S) :
     ContDiffOn ℝ k ((embeddedSliceChartOfOrder hS p).symm ≫ₕ embeddedSliceChartOfOrder hS q)
@@ -183,7 +163,6 @@ theorem embeddedSliceChartOfOrder_transition_contDiffOn (hS : IsEmbeddedSliceOfO
   have hf := D'.forward_contMDiffOn.contMDiffAt (D'.chart.open_source.mem_nhds hxs)
   exact (contMDiffAt_iff_contDiffAt.mp (hf.comp z hi)).contDiffWithinAt
 
-/-- **The order-`k` charted space on a finite-order slice**, modelled on `Fin d → ℝ`. -/
 @[reducible] def embeddedSliceChartedSpaceOfOrder (hS : IsEmbeddedSliceOfOrder I k d S) :
     ChartedSpace (Fin d → ℝ) S where
   atlas := Set.range (embeddedSliceChartOfOrder hS)
@@ -191,7 +170,6 @@ theorem embeddedSliceChartOfOrder_transition_contDiffOn (hS : IsEmbeddedSliceOfO
   mem_chart_source := mem_embeddedSliceChartOfOrder_source hS
   chart_mem_atlas p := ⟨p, rfl⟩
 
-/-- **The subtype of a `C^k` slice is a `C^k` manifold.** -/
 theorem embeddedSliceOfOrder_isManifold (hS : IsEmbeddedSliceOfOrder I k d S) :
     let _ := embeddedSliceChartedSpaceOfOrder hS
     IsManifold 𝓘(ℝ, Fin d → ℝ) k S := by
@@ -212,7 +190,6 @@ theorem embeddedSliceOfOrder_isManifold (hS : IsEmbeddedSliceOfOrder I k d S) :
     Function.comp_id, Function.id_comp, preimage_id_eq, range_id, inter_univ]
   exact embeddedSliceChartOfOrder_transition_contDiffOn hS p q
 
-/-- **The inclusion of a `C^k` slice is `C^k`.** -/
 theorem contMDiff_val_ofOrder (hS : IsEmbeddedSliceOfOrder I k d S) :
     let _ := embeddedSliceChartedSpaceOfOrder hS
     ContMDiff 𝓘(ℝ, Fin d → ℝ) I k (Subtype.val : S → M) := by
@@ -226,8 +203,6 @@ theorem contMDiff_val_ofOrder (hS : IsEmbeddedSliceOfOrder I k d S) :
   rw [contMDiffAt_iff_source, modelWithCornersSelf_coe, range_id]
   exact hi.contMDiffWithinAt
 
-/-- **Maps into a `C^k` slice.** A map into the subtype is `C^m` at `x` (`m ≤ k`) as soon as its
-composite with the inclusion is. -/
 theorem contMDiffAt_of_contMDiffAt_val_ofOrder (hS : IsEmbeddedSliceOfOrder I k d S)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
@@ -245,7 +220,6 @@ theorem contMDiffAt_of_contMDiffAt_val_ofOrder (hS : IsEmbeddedSliceOfOrder I k 
   have h := ContMDiffAt.comp (f := fun y => (f y : M)) x hsm hf
   exact h
 
-/-- A globally `C^m` map with values in a `C^k` slice (`m ≤ k`) corestricts to a `C^m` map. -/
 theorem contMDiff_corestrict_ofOrder (hS : IsEmbeddedSliceOfOrder I k d S)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
@@ -255,7 +229,6 @@ theorem contMDiff_corestrict_ofOrder (hS : IsEmbeddedSliceOfOrder I k d S)
     ContMDiff J 𝓘(ℝ, Fin d → ℝ) m (fun x => (⟨f x, hmem x⟩ : S)) :=
   fun x => contMDiffAt_of_contMDiffAt_val_ofOrder hS hm (fun x => (⟨f x, hmem x⟩ : S)) (hf x)
 
-/-- **The differential of the inclusion has range the tangent space of the slice** (`k ≠ 0`). -/
 theorem range_mfderiv_val_ofOrder (hk : k ≠ 0) (hS : IsEmbeddedSliceOfOrder I k d S) (p : S) :
     let _ := embeddedSliceChartedSpaceOfOrder hS
     (mfderiv 𝓘(ℝ, Fin d → ℝ) I (Subtype.val : S → M) p).range = sliceTangent I S p.1 := by

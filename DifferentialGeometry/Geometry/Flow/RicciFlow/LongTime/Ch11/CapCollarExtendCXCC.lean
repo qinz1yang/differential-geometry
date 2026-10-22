@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.CapNeckLevelsC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 
-/-!
-# CX-CAPCORE G1：cap 的 core-collar 延伸（后缀 `_CXCC`）
-
-`SpatialLocalCap L`（domain `U`）的 tube chart 是 `η`-neck `nk`（`capTubeHasNeckChart`）时，
-构造 global diffeomorphism `Ψ`（collar translation：neck 坐标中把 `[0,1]` 平移 `1`，band 外恒等，
-band 下端由紧性取在 `int U \ {x}` 内）：
-* `Ψ x = x`，`U ⊆ Ψ U ⊆ U ∪ nk(S² × [1,2])`；
-* 新 cap `L' : SpatialLocalCap g η' x (Ψ U)`：`core' = Ψ core`（`CapCore` 由 `Ψ` 搬运）、
-  `tube' = nk(S² × [1,2])`，tube chart 是平移 neck `nk'`（tolerance `η' ≥ 13000 η`）。
-即 core 吞进旧 tube 整段（`core' = core ∪ tube`），tube 外推一个 neck 单位。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +9,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric
 
 universe u
@@ -34,8 +22,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps eta : ℝ} {x v : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
-/-- **collar push**：global diffeomorphism `Ψ`，`Ψ x = x`，neck 坐标中 `[0,1]` 平移 `1`，
-`U ⊆ Ψ U ⊆ U ∪ nk(S² × [1,2])`。 -/
 theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
     (nk : SpatialNeck g eta v) (hnk : ∀ z, L.tubeMap z = nk.map z) (hwin : (4 : ℝ) < eta⁻¹) :
     ∃ Ψ : M ≃ₘ⟮I3, I3⟯ M, Ψ x = x ∧
@@ -52,7 +38,6 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
       rw [← L.overlap_eq]
       exact ⟨hxcore, h⟩
     exact hf.2 L.center_inside
-  -- band around level 0 inside `int U \ {x}`
   have hsrc0 : (univ : Set (Sphere 2)) ×ˢ Icc (0 : ℝ) 0 ⊆ nk.map.source := fun z hz =>
     hsrc z.1 ⟨by linarith [hz.2.1], by linarith [hz.2.2]⟩
   have hband0 : nk.map.toOpenPartialHomeomorph '' ((univ : Set (Sphere 2)) ×ˢ Icc (0 : ℝ) 0) ⊆
@@ -87,7 +72,6 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
     simpa only [one_mul] using hmove 1 ⟨zero_le_one, le_rfl⟩ t ht
   have hφl : φ 1 l' = l' := (hfixφ 1).1 (fun h => lt_irrefl _ h.1)
   have hφ0 : φ 1 0 = 1 := by simpa using hφ1 0 ⟨le_rfl, zero_le_one⟩
-  -- points of the band lie at levels `(l', 3)`
   have hK : ∀ p ∈ K, ∃ θ : Sphere 2, ∃ s ∈ Ioo l' 3, p = nk.map (θ, s) := by
     intro p hp
     obtain ⟨⟨θ, s⟩, hs, rfl⟩ := hKsub hp
@@ -100,7 +84,7 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
     · exact interior_subset (hlow θ h1 h3).1
     · exact L.tube_subset_CXCC (L.neck_mem_tube_CXCC nk hnk ⟨hu0.le.trans h3, h2⟩)
   refine ⟨F 1, ?_, ?_, ?_, ?_⟩
-  · -- `Ψ x = x`
+  ·
     apply (hFfix 1).1
     intro hxK
     obtain ⟨θ, s, hs, hxs⟩ := hK x hxK
@@ -113,7 +97,7 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
     rw [hFe 1 (θ, t) (hsrc θ ⟨by linarith [ht.1], by linarith [ht.2]⟩)]
     change nk.map (θ, φ 1 t) = _
     rw [hφ1 t ht]
-  · -- `U ⊆ Ψ U`
+  ·
     intro p hp
     refine ⟨(F 1).symm p, ?_, (F 1).apply_symm_apply p⟩
     by_cases hpK : p ∈ K
@@ -134,7 +118,7 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
       exact hlevelU θ hwl (hw0.trans zero_le_one)
     · rw [(hFfix 1).2 hpK]
       exact hp
-  · -- `Ψ U ⊆ U ∪ nk(S² × [1,2])`
+  ·
     rintro _ ⟨p, hp, rfl⟩
     by_cases hpK : p ∈ K
     · obtain ⟨θ, s, hs, rfl⟩ := hK p hpK
@@ -178,10 +162,6 @@ private theorem shift_image_Icc_CXCC {nk : SpatialNeck g eta v} {v' : M} {eta' :
     ring
 
 omit [SigmaCompactSpace M] in
-/-- **core-collar 延伸**：cap `L`（tube chart = `η`-neck `nk`）+ `13000 η ≤ η' < 1/11` ⇒
-global diffeomorphism `Ψ`（`Ψ x = x`，`U ⊆ Ψ U ⊆ U ∪ nk(S² × [1,2])`）与新 cap
-`L' : SpatialLocalCap g η' x (Ψ U)`：`tube' = nk(S² × [1,2])`、`∂(Ψ U) = nk(S² × {2})`，
-tube chart 为平移 `η'`-neck。 -/
 theorem SpatialLocalCap.exists_collar_extension_CXCC (L : SpatialLocalCap g eps x U)
     (hUc : IsCompact U) (nk : SpatialNeck g eta v) (hnk : ∀ z, L.tubeMap z = nk.map z)
     {eta' : ℝ} (heta : 13000 * eta ≤ eta') (heta' : eta' < 1 / 11) :
@@ -277,4 +257,4 @@ theorem SpatialLocalCap.exists_collar_extension_CXCC (L : SpatialLocalCap g eps 
       rw [hnk', ht']
       norm_num
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

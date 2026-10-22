@@ -3,30 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 
-/-!
-# LFR26: comparison of inward directions without an exact set limit (modulo LFR14 data)
-
-Blueprint LFR26 (`lem:collapse-edge-model-direction-transfer`, master207A:27079–27149); statement
-frozen by lane F8-NEW2 (sheet-F8-NEW2.md §3), the coarse-border charts unbundled as in LFR25's kernel.
-The product `N = ℝ × Z` enters through a metric isometry `Φ : N ≃ᵢ ℓ²(ℝ × W)` with `Φ q = (0, z₀)`;
-`r(x) = d_W((Φ x).2, z₀)` and the axis is `Φ⁻¹(ℝ × {z₀})`.
-
-* `exists_mem_finiteMinimizingDirectionsTo_singleton_of_riemannianEDistOf`,
-  `one_add_inner_le_of_finite_nearest_direction`: the source side (LFR25's hinge) for a complete smooth
-  metric carrying its distance, in the finite-direction vocabulary of LC50′;
-* `infDist_axis_eq`, `dist_snd_le_of_withLp`: the axis distance in the metric product;
-* `eventually_inverse_nearest_directions_close_radial` (**LFR26**): on the collar
-  `|t| ≤ 10Δ`, `5Δ/2 ≤ r ≤ 13Δ/2`, for every `c > 40 √(h + τ)`, eventually EVERY pulled-back source
-  nearest-set direction and EVERY radial inward direction of the model satisfy
-  `‖d(j i)⁻¹ v_i − v‖_G ≤ c`.
-
-Route (A:27100–27149), by contradiction on a bad sequence: LFR25's outward points `y_i` and arbitrary
-minimizing arms; their lifts converge by the compact-endpoint LC50′; the radial directions converge by
-`G`-unit compactness and the closed graph CM3.b; the source hinge bounds `‖v_i + w_i‖²`, the model hinge
-with `sec ≥ 0` (CM5.b) bounds `‖v + w‖²` through `d(o, y) ≥ r(y)` for every axis point `o`; for
-`h + τ ≥ 1/400` the bound is the trivial `‖u − v‖ ≤ 2 < c`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +16,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -49,19 +25,16 @@ section Metric
 
 variable {W : Type*} [MetricSpace W]
 
-/-- In the `ℓ²` product the second factor is `1`-Lipschitz. -/
 theorem dist_snd_le_of_withLp (f g : WithLp 2 (ℝ × W)) : dist f.snd g.snd ≤ dist f g := by
   rw [dist_withLp_two_prod]
   exact Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg (dist f.fst g.fst)])
 
-/-- In the `ℓ²` product the first factor is `1`-Lipschitz. -/
 theorem dist_fst_le_of_withLp (f g : WithLp 2 (ℝ × W)) : dist f.fst g.fst ≤ dist f g := by
   rw [dist_withLp_two_prod]
   exact Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg (dist f.snd g.snd)])
 
 variable {N : Type*} [MetricSpace N]
 
-/-- The distance to the axis `Φ⁻¹(ℝ × {z₀})` is `d_W((Φ x).2, z₀)`. -/
 theorem infDist_axis_eq (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (z₀ : W) (x : N) :
     infDist x (Φ ⁻¹' {z | z.snd = z₀}) = dist (Φ x).snd z₀ := by
   set o : N := Φ.symm (WithLp.toLp 2 ((Φ x).fst, z₀)) with ho
@@ -80,7 +53,6 @@ theorem infDist_axis_eq (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (z₀ : W) (x : N) :
   have hP' : (Φ P).snd = z₀ := hP
   rwa [hP'] at h
 
-/-- The axis distance `r(x) = d_W((Φ x).2, z₀)` is `1`-Lipschitz. -/
 theorem lipschitzWith_axisDist (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (z₀ : W) :
     LipschitzWith 1 (fun x : N => dist (Φ x).snd z₀) := by
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
@@ -89,7 +61,6 @@ theorem lipschitzWith_axisDist (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (z₀ : W) :
   rw [Φ.dist_eq] at h
   exact (abs_dist_sub_le _ _ _).trans h
 
-/-- The height coordinate `t(x) = (Φ x).1` is `1`-Lipschitz. -/
 theorem lipschitzWith_heightCoord (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) :
     LipschitzWith 1 (fun x : N => (Φ x).fst) := by
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
@@ -97,7 +68,6 @@ theorem lipschitzWith_heightCoord (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) :
   have h := dist_fst_le_of_withLp (Φ x) (Φ y)
   rwa [Φ.dist_eq] at h
 
-/-- Distance to the base point `q` with `Φ q = (0, z₀)`: `d(x, q) ≤ |t(x)| + r(x)`. -/
 theorem dist_le_abs_fst_add_axisDist (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {q : N} {z₀ : W}
     (hΦq : Φ q = WithLp.toLp 2 ((0 : ℝ), z₀)) (x : N) :
     dist x q ≤ |(Φ x).fst| + dist (Φ x).snd z₀ := by
@@ -106,7 +76,6 @@ theorem dist_le_abs_fst_add_axisDist (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {q : N}
   refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
   nlinarith [sq_abs (Φ x).fst, mul_nonneg (abs_nonneg (Φ x).fst) (dist_nonneg (x := (Φ x).snd) (y := z₀))]
 
-/-- The axis `Φ⁻¹(ℝ × {z₀})` is closed. -/
 theorem isClosed_axis (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (z₀ : W) :
     IsClosed (Φ ⁻¹' {z | z.snd = z₀}) := by
   have hS' : Φ ⁻¹' {z | z.snd = z₀} = {x : N | dist (Φ x).snd z₀ = 0} := by
@@ -189,8 +158,6 @@ private theorem one_add_inner_le_of_finite_nearest_direction_aux (g : SmoothRiem
 
 end Bundle
 
-/-- A complete smooth metric carrying the distance of `M'` (T0's convention, no bundle instances)
-has a minimizing unit direction from `x` to any `y`. -/
 theorem exists_mem_finiteMinimizingDirectionsTo_singleton_of_riemannianEDistOf
     (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (x y : M') :
@@ -203,11 +170,6 @@ theorem exists_mem_finiteMinimizingDirectionsTo_singleton_of_riemannianEDistOf
     _ _ _ _ _ hRB hRM ⊤ _ g le_top (isMetricNorm_of_riemannianBundle g) _ isClosed_singleton
     (singleton_nonempty y) x).1
 
-/-- **Source hinge (LFR25) in the finite-direction vocabulary.** For a complete smooth metric
-carrying the distance of `M'` (no bundle instances), `sec ≥ -k²` on `B(p, R)` and
-`d(x,p) + 2 d_A(x) + d(x,y) < R`: every nearest direction `v` to `A` and every minimizing unit
-direction `w` from `x` to `y` satisfy
-`1 + g(v, w) ≤ cosh (k (a + ℓ)) (a + ℓ - d_A(y)) (a + ℓ) / (a ℓ)`. -/
 theorem one_add_inner_le_of_finite_nearest_direction (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {p x y : M'} {A : Set M'} {k R : ℝ} (hk : 0 < k)
@@ -229,10 +191,6 @@ theorem one_add_inner_le_of_finite_nearest_direction (g : SmoothRiemannianMetric
   exact @one_add_inner_le_of_finite_nearest_direction_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ hRB hRM hcont
     g (isMetricNorm_of_riemannianBundle g) _ _ _ _ _ _ hk hsec ha hℓ hR _ _ hv hw
 
-/-- **Source pair bound (LFR25 numerics).** At a point `x` with `62Δ/25 ≤ d_A(x) ≤ 7Δ`,
-`d(x, p) < 18Δ`, an outward point `y` with LFR25.3's bounds, `0 ≤ τ < 1/400`,
-`sec ≥ -k²` on `B(p, 1000Δ)` and `kΔ ≤ 1/100`: every nearest direction `v` to `A` and every
-minimizing unit direction `w` from `x` to `y` satisfy `|v + w|²_g ≤ 49 τ`. -/
 theorem inner_add_le_of_coarseBorder_outward (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {p x y : M'} {A : Set M'} {Δ τ k : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ) (hτs : τ < 1 / 400)
@@ -287,7 +245,6 @@ theorem inner_add_le_of_coarseBorder_outward (g : SmoothRiemannianMetric I M')
 
 end Source
 
-
 section Row
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -298,12 +255,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-
-/-- **Model pair bound (nonnegative hinge, CM5.b).** In a complete `C^{r+1}` metric (`2 ≤ r`) with
-`sec ≥ 0` carrying the distance of `N`, with a metric product structure `Φ`: if `v` is a minimizing
-unit direction from `x` to the axis `Φ⁻¹(ℝ × {z₀})`, `w` one from `x` to `y`, `r(x), d(x,y) ≥ 12Δ/5`
-and `r(x) + d(x, y) - r(y) ≤ 23 s Δ`, then `|v + w|²_G ≤ 49 s`. The comparison uses only
-`d(o, y) ≥ r(y)` for the axis endpoint `o` of the radial arm. -/
 theorem inner_add_le_of_axis_hinge [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -380,13 +331,6 @@ theorem inner_add_le_of_axis_hinge [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
   rw [inner_add_self_eq_finite G x v w, hv.1, hw.1]
   linarith
 
-/-- **LFR26: comparison of inward directions without an exact set limit** (modulo LFR14 data and a
-metric product structure `Φ`, `Φ q = (0, z₀)`). Coarse-border charts `Q i` centred at `j i q` with
-the SAME `Δ, τ` (LFR25.1), LFR25's curvature bound `sec ≥ -k²` on `B(j i q, 1000Δ)`, `kΔ ≤ 1/100`,
-`sec_G ≥ 0`, and the height bound (LFR26.1) `limsup sup_{B(q,100Δ)} |b_i j_i - r| ≤ hΔ` give
-(LFR26.2): for every `c > 40 √(h + τ)`, eventually, on the collar `|t| ≤ 10Δ`,
-`5Δ/2 ≤ r ≤ 13Δ/2`, EVERY pulled-back source nearest-set direction `d(j i)⁻¹ v_i` and EVERY radial
-inward direction `v` of the model satisfy `‖d(j i)⁻¹ v_i − v‖_G ≤ c`. -/
 theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace (M i)]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -454,7 +398,6 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
   choose hneg hfact using hψbad
   simp only [not_forall, not_le, exists_prop] at hneg
   choose x hxt hxr1 hxr2 vi hvi v hv hbadk using hneg
-  -- per-index facts
   have hq18 : q ∈ ball q (18 * Δ) := mem_ball_self (mul_pos (by norm_num) hΔ)
   have hxq : ∀ k, x k ∈ closedBall q (17 * Δ) := fun k => by
     rw [mem_closedBall]
@@ -512,7 +455,6 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
   have haY : ∀ k, |infDist (y k) (A (ψ k)) - (Q (ψ k) (y k)).snd| ≤ 2 * (τ * Δ) := fun k =>
     coarseBorder_abs_infDist_sub_height_le hΔ hτ1 (hQp _) (hQdist _) (hheight _) (hpA _)
       (hborder _) (hbordercover _) (hyb k)
-  -- the three scalar inequalities used in the limit
   have hP1 : ∀ k, dist (j (ψ k) (x k)) (y k) ≤ dist (Φ (x k)).snd z₀ + (h' + 6 * τ) * Δ ∧
       dist (Φ (x k)).snd z₀ - (h' + 6 * τ) * Δ ≤ dist (j (ψ k) (x k)) (y k) := fun k => by
     have h1 := abs_le.mp (hy1 k)
@@ -527,7 +469,6 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     have h4 := abs_le.mp (hbY k)
     have h5 := abs_le.mp (haY k)
     linarith only [h1.1, h2.1, h3.1, h4.2, h5.2]
-  -- extraction: source nearest directions, radial directions, outward arms
   have hC17 : IsCompact (closedBall q (17 * Δ)) := isCompact_closedBall q _
   obtain ⟨U, -, hUunit, φ₁, hφ₁, hU⟩ := exists_subseq_tendsto_inverse_unit_finite
     (M := fun k => M (ψ k)) hr1 G (fun k => g (ψ k)) hK1 (fun k => j (ψ k))
@@ -568,7 +509,6 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
   have hWι : Tendsto (fun k => (⟨x (ι k), mfderiv I I ((j (ψ (ι k))).symm : M (ψ (ι k)) → N)
       (j (ψ (ι k)) (x (ι k))) (w (ι k))⟩ : TangentBundle I N)) atTop (𝓝 ⟨xw, wI⟩) := hW
   have hyι : Tendsto (fun k => yt (ι k)) atTop (𝓝 yI) := hyconv
-  -- scalar limits
   have hrxlim : Tendsto (fun k => dist (Φ (x (ι k))).snd z₀) atTop (𝓝 (dist (Φ xw).snd z₀)) :=
     (hrrc.tendsto _).comp hxι
   have hrylim : Tendsto (fun k => dist (Φ (yt (ι k))).snd z₀) atTop (𝓝 (dist (Φ yI).snd z₀)) :=
@@ -601,12 +541,10 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     le_of_tendsto_of_tendsto' ((hrxlim.const_mul 2).sub_const _) hrylim fun k => hP2 (ι k)
   have hrx1 : 5 / 2 * Δ ≤ dist (Φ xw).snd z₀ := ge_of_tendsto' hrxlim fun k => hxr1 (ι k)
   have hrx2 : dist (Φ xw).snd z₀ ≤ 13 / 2 * Δ := le_of_tendsto' hrxlim fun k => hxr2 (ι k)
-  -- the limit of the bad quantity
   have hsubι := tendsto_tangentBundle_sub hUι hVι
   have hGbad := tendsto_inner_of_tendsto_tangentBundle hr1 G hsubι hsubι
   have hge : c ^ 2 ≤ G.inner xw (uI - vI) (uI - vI) :=
     ge_of_tendsto' hGbad fun k => (hbadk (ι k)).le
-  -- norms on the limit fibre
   have hnorm : ∀ a : TangentSpace I xw, ‖a‖ = Real.sqrt (G.inner xw a a) := fun a => by
     have h1 := hGnorm xw a
     rw [← ofReal_norm] at h1
@@ -638,7 +576,6 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     have hh'Δ : h' * Δ = 2 * (h * Δ) + τ * Δ := by rw [hh']; ring
     have hτΔ0 : 0 ≤ τ * Δ := mul_nonneg hτ hΔ.le
     have hhΔ0 : 0 ≤ h * Δ := mul_nonneg hh.le hΔ.le
-    -- source estimate at every index, transferred to the limit
     have hsrck : ∀ k, (g (ψ k)).inner (j (ψ k) (x k)) (vi k + w k) (vi k + w k) ≤ 49 * τ :=
       fun k => by
       have h2 := abs_le.mp (ha k)
@@ -664,7 +601,6 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
         rw [mfderiv_apply_mfderiv_symm_of_mem_source hK1 (j (ψ (ι k))) (hxsrc (ι k)),
           mfderiv_apply_mfderiv_symm_of_mem_source hK1 (j (ψ (ι k))) (hxsrc (ι k))]
       convert hsrck (ι k) using 3 <;> exact hdj
-    -- model estimate at the limit
     have hmod : G.inner xw (vI + wI) (vI + wI) ≤ 49 * (h + τ) := by
       have e1 : (h' + 6 * τ) * Δ = 2 * (h * Δ) + 7 * (τ * Δ) := by rw [hh']; ring
       have e2 : (3 * h' + 13 * τ) * Δ = 6 * (h * Δ) + 16 * (τ * Δ) := by rw [hh']; ring

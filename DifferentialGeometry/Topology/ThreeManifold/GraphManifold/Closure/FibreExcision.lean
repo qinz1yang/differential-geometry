@@ -4,20 +4,16 @@ import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-/-!
-# Actual excision of a regular circle fibre
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
 def fibreExcisionPolar :
     PartialDiffeomorph (torusModel.prod 𝓘(ℝ)) (𝓘(ℝ, ℂ).prod (𝓡 1))
@@ -622,4 +618,4 @@ theorem exists_fibreExcision_of_tube
           φ (ULift.up ((1 + s.val 0 / 2) • (t.1 : ℂ)), t.2) := by
   exact fibreExcision_of_tube_package φ hφ O
 
-end GC.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

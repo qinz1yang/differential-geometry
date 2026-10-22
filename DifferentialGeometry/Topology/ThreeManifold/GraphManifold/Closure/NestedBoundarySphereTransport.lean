@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundarySphereTransport
 
-/-!
-The same signed sphere patch passes through a right component and then a left component.
-Both actual reconstructions preserve its full source and literal nested quotient square.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
   (hD : D.kind = .withBoundary) [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
 
@@ -23,8 +18,8 @@ def boundaryCanonicalLeftDiffeomorph (K : CompactCarrier.{u}) (DK : K.Components
     (hcut : K = C.withBoundarySum D hC hD)
     (hcomp : (hcut ▸ DK) = rawBoundarySumComponents C D hC hD)
     (i : Fin DK.count) (hi : i.val = 0) :
-    C.Carrier ≃ₘ⟮C.model, (GC.Topology.componentCarrier K DK i).model⟯
-      (GC.Topology.componentCarrier K DK i).Carrier := by
+    C.Carrier ≃ₘ⟮C.model, (DifferentialGeometry.Topology.componentCarrier K DK i).model⟯
+      (DifferentialGeometry.Topology.componentCarrier K DK i).Carrier := by
   subst K
   cases hcomp
   have hindex : i = rawBoundaryLeftIndex C D hC hD := Fin.ext hi
@@ -43,9 +38,9 @@ theorem boundaryCanonicalLeftDiffeomorph_apply (K : CompactCarrier.{u}) (DK : K.
   subst i
   exact rawBoundaryLeftDiffeomorph_apply C D hC hD y
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 variable (C W D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
   (hW : W.kind = .withBoundary) (hD : D.kind = .withBoundary)
   [ConnectedSpace C.Carrier] [ConnectedSpace W.Carrier] [ConnectedSpace D.Carrier]
@@ -184,4 +179,4 @@ theorem nestedBoundarySpherePatch_square (p : ClosureSphere.{u} × ℝ)
     ((h2.symm).trans (congrArg (fun y : N.Carrier => e2 (pairN.quotientMap (Sum.inl y)))
       h1.symm))
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

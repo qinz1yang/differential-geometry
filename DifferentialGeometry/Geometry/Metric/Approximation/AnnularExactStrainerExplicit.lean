@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 
-/-!
-# LC65 with the blueprint's explicit constants
-
-Blueprint `master207A.tex`, LC65 (`lem:collapse-annular-exact-strainer`, constants at 23735–23763).
-For `0 < σ < 1` put `L = σ⁻¹`, `a = 1/10`, `b = 10`, `κ = 1/60` and
-`c_σ = (2/√σ) arsinh(sinh(√σ L) cos(σ/2))` (`annularStrainerSide σ`), the opposite side of the
-equal-leg model triangle with legs `L`, angle `π - σ` and curvature `-σ`. For EVERY auxiliary
-angle `0 < θ < π/2` with `2 L cos(θ/2) > c_σ` (the blueprint's choice of `θ`), the blueprint's
-constants
-`δσ = min {a/60, 1/(4b+20), a(1 - cos θ)/60}`, `Λσ = max {2L/a, κ/√σ, 2}`
-(written literally) give the LC65 one-strainer: `annular_exact_scale_strainer_explicit`.
-
-The committed kernel `GC.MetricGeometry.exists_annular_exact_scale_strainer` exports the constants
-only existentially, with `θ` chosen by a different (excess-bound) criterion. Here the last step
-follows the blueprint: the scaled opposite side exceeds `2 L cos(θ/2) > c_σ`, and strict
-monotonicity of the model angle in the opposite side gives an angle above `π - σ`
-(`pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt`). Such `θ` exist
-(`exists_annularStrainer_blueprint_angle`, from `c_σ < 2L`, `annularStrainerSide_lt_two_mul`).
--/
-
 set_option autoImplicit false
 
 open Set Metric Real
@@ -28,7 +8,6 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-/-- The blueprint's side `c_σ = (2/√σ) arsinh(sinh(√σ σ⁻¹) cos(σ/2))` of LC65. -/
 noncomputable def annularStrainerSide (σ : ℝ) : ℝ :=
   2 / sqrt σ * arsinh (sinh (sqrt σ * σ⁻¹) * cos (σ / 2))
 
@@ -50,7 +29,6 @@ theorem annularStrainerSide_nonneg {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
   have h2 : 0 ≤ 2 / sqrt σ := div_nonneg (by norm_num) (sqrt_nonneg σ)
   positivity
 
-/-- `c_σ < 2 L`. -/
 theorem annularStrainerSide_lt_two_mul {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     annularStrainerSide σ < 2 * σ⁻¹ := by
   have hs : 0 < sqrt σ := sqrt_pos.mpr hσ
@@ -66,7 +44,6 @@ theorem annularStrainerSide_lt_two_mul {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 
       < 2 / sqrt σ * (sqrt σ * σ⁻¹) := mul_lt_mul_of_pos_left hlt (by positivity)
     _ = 2 * σ⁻¹ := by field_simp
 
-/-- The blueprint's auxiliary angle exists: some `0 < θ < π/2` has `2 L cos(θ/2) > c_σ`. -/
 theorem exists_annularStrainer_blueprint_angle {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ < π / 2 ∧ annularStrainerSide σ < 2 * σ⁻¹ * cos (θ / 2) := by
   have hcont : Continuous fun θ : ℝ => 2 * σ⁻¹ * cos (θ / 2) := by fun_prop
@@ -77,8 +54,6 @@ theorem exists_annularStrainer_blueprint_angle {σ : ℝ} (hσ : 0 < σ) (hσone
     ((hev.filter_mono nhdsWithin_le_nhds).and (Ioo_mem_nhdsGT (by positivity : (0 : ℝ) < π / 2))).exists
   exact ⟨θ, hθ'.1, hθ'.2, hθ⟩
 
-/-- The blueprint's last step of LC65: in curvature `-σ`, an equal-leg triangle with legs
-`L = σ⁻¹` and opposite side larger than `c_σ` has its angle above `π - σ`. -/
 theorem pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt {σ c : ℝ} (hσ : 0 < σ)
     (hσone : σ < 1) (hc : annularStrainerSide σ < c) :
     π - σ < comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ c := by
@@ -89,7 +64,6 @@ theorem pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt {σ c : 
   have hS : 0 < S := sinh_pos_iff.mpr hA
   have hcos := cos_half_mem_Ioo hσ hσone
   have hcσ := annularStrainerSide_nonneg hσ hσone
-  -- `cosh (√σ c_σ) = 1 + S² (1 + cos σ)`
   have hside : cosh (sqrt σ * annularStrainerSide σ) = 1 + S ^ 2 * (1 + cos σ) := by
     have h1 : sqrt σ * annularStrainerSide σ = 2 * arsinh (S * cos (σ / 2)) := by
       have he : annularStrainerSide σ = 2 / sqrt σ * arsinh (S * cos (σ / 2)) := rfl
@@ -121,14 +95,8 @@ theorem pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt {σ c : 
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- **LC65 (metric kernel) with the blueprint's explicit constants.** For `0 < σ < 1`, every
-`0 < θ < π/2` with `2 σ⁻¹ cos(θ/2) > c_σ`, a geodesic space `X`, a pointed Kleiner–Lott `δ`-map from
-`(X, p)` to a cone with `RadialConeData` with `δ < δσ = min {a/60, 1/(4b+20), a(1 - cos θ)/60}`
-(`a = 1/10`, `b = 10`), and four-point comparison at curvature `-(1/60)²` on `B(p, 21)`: every `q` of
-the closed shell `1/10 ≤ d(p,q) ≤ 10` and every `λ ≥ Λσ = max {2σ⁻¹/a, (1/60)/√σ, 2}` carry the
-one-strainer of quality `σ` at the exact scale `σ⁻¹` of `λ d`, comparison curvature `-σ`. -/
 theorem annular_exact_scale_strainer_explicit {σ θ : ℝ} (hσ : 0 < σ) (hσone : σ < 1)
     (hθ : 0 < θ) (hθpi : θ < π / 2) (hθside : annularStrainerSide σ < 2 * σ⁻¹ * cos (θ / 2))
     {X C : Type*} [MetricSpace X] [MetricSpace C]
@@ -168,10 +136,8 @@ theorem annular_exact_scale_strainer_explicit {σ θ : ℝ} (hσ : 0 < σ) (hσo
     linarith
   set D : ℝ := dist p q with hD
   have hDpos : 0 < D := by linarith
-  -- LC25: the outward point at twice the radius.
   obtain ⟨q', hpq', hlow, hhigh⟩ := φ.exists_outward_point_on_annulus H hsegments
     (a := 1 / 10) (b := 10) (by norm_num) (by norm_num) (by linarith) (by linarith) ⟨hq1, hq2⟩
-  -- The point `z` at distance `D` from `q` on a segment towards `q'`.
   obtain ⟨z, -, hqz, -, hzq', -, -, -⟩ :=
     exists_equal_radius_endpoints_with_excess_le hseg' q q' q' dist_nonneg hlow hlow
   have hpz_low : 2 * D - 15 * δ < dist p z := by
@@ -182,14 +148,12 @@ theorem annular_exact_scale_strainer_explicit {σ θ : ℝ} (hσ : 0 < σ) (hσo
     linarith
   have hpz_nonneg : 0 ≤ dist p z := dist_nonneg
   have hqp : dist q p = D := dist_comm q p
-  -- The angle at `q` of `(q; p, z)` at curvature `-(1/60)²`.
   have hangle0 : π - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2) D D (dist p z) := by
     apply pi_sub_lt_comparisonAngle_equal (by norm_num) hDpos hpz_nonneg hpz_up
       (by nlinarith) hθ.le
     rw [div_lt_iff₀ hDpos]
     have : 4 * (2 * D - dist p z) < 60 * δ := by linarith
     nlinarith
-  -- Shortening to the exact length `s = L / λ`.
   set s : ℝ := L / lam with hs
   have hlampos : 0 < lam := lt_of_lt_of_le (by positivity) hlam20
   have hspos : 0 < s := div_pos hLpos hlampos
@@ -233,7 +197,6 @@ theorem annular_exact_scale_strainer_explicit {σ θ : ℝ} (hσ : 0 < σ) (hσo
     linarith
   have hchord := two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature hκ hspos
     dist_nonneg hab_up hθ.le (by linarith [pi_pos]) hangle_s
-  -- The blueprint's last step: the scaled opposite side exceeds `2 L cos(θ/2) > c_σ`.
   have hlams : lam * s = L := by
     rw [hs]
     field_simp
@@ -244,4 +207,4 @@ theorem annular_exact_scale_strainer_explicit {σ θ : ℝ} (hσ : 0 < σ) (hσo
   exact pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt hσ hσone
     (hθside.trans hc_low)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

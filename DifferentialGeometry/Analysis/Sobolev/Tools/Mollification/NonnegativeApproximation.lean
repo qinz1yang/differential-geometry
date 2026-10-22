@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Support
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.CompactSupport
 import Mathlib.Analysis.SpecificLimits.Basic
 
-
 noncomputable section
 
 open MeasureTheory Filter Set

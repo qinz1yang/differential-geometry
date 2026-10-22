@@ -14,7 +14,6 @@ variable (X : TopCat.{u}) {ι : Type v} (U : ι → Set X)
 
 local notation "A" => smallSingularSimplices X U
 
-
 def smallSingularSimplexPushforward {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
     TopCat.toSSet.obj (SimplexCategory.toTop.obj ⦋n⦌) ⟶ (A : SSet) :=
   SSet.Subcomplex.lift (TopCat.toSSet.map (singularSimplexMap X σ.val)) (by
@@ -24,7 +23,6 @@ def smallSingularSimplexPushforward {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
     refine ⟨i, ?_⟩
     rintro _ ⟨z, rfl⟩
     exact hi ⟨((SimplexCategory.toTop.obj ⦋n⦌).toSSetObjEquiv m ρ z).down, rfl⟩)
-
 
 @[reassoc (attr := simp)]
 theorem smallSingularSimplexPushforward_ι {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
@@ -45,11 +43,9 @@ private theorem smallPushforward_inclusion {n : ℕ} (σ : (A : SSet) _⦋n⦌) 
     ((SSet.chainComplexFunctor _).obj R).map _
   rw [← Functor.map_comp, smallSingularSimplexPushforward_ι]
 
-
 def smallSingularSubdivisionMap (n : ℕ) : (KA).X n ⟶ (KA).X n :=
   Sigma.desc (fun σ : (A : SSet) _⦋n⦌ ↦ barycentricSimplexChain R n ≫
     (SSet.chainComplexMap (smallSingularSimplexPushforward X U σ) R).f n)
-
 
 @[reassoc]
 theorem ι_smallSingularSubdivisionMap {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
@@ -57,7 +53,6 @@ theorem ι_smallSingularSubdivisionMap {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
       barycentricSimplexChain R n ≫
         (SSet.chainComplexMap (smallSingularSimplexPushforward X U σ) R).f n :=
   Sigma.ι_comp_desc _ _
-
 
 theorem smallSingularSubdivisionMap_inclusion (n : ℕ) :
     smallSingularSubdivisionMap X U R n ≫ (I).f n =
@@ -72,11 +67,9 @@ theorem smallSingularSubdivisionMap_inclusion (n : ℕ) :
   rw [h]
   rfl
 
-
 def smallSingularSubdivisionHomotopyMap (n : ℕ) : (KA).X n ⟶ (KA).X (n + 1) :=
   Sigma.desc (fun σ : (A : SSet) _⦋n⦌ ↦ barycentricSimplexHomotopyChain R n ≫
     (SSet.chainComplexMap (smallSingularSimplexPushforward X U σ) R).f (n + 1))
-
 
 @[reassoc]
 theorem ι_smallSingularSubdivisionHomotopyMap {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
@@ -84,7 +77,6 @@ theorem ι_smallSingularSubdivisionHomotopyMap {n : ℕ} (σ : (A : SSet) _⦋n�
       barycentricSimplexHomotopyChain R n ≫
         (SSet.chainComplexMap (smallSingularSimplexPushforward X U σ) R).f (n + 1) :=
   Sigma.ι_comp_desc _ _
-
 
 theorem smallSingularSubdivisionHomotopyMap_inclusion (n : ℕ) :
     smallSingularSubdivisionHomotopyMap X U R n ≫ (I).f (n + 1) =
@@ -110,7 +102,6 @@ private theorem smallSingularSubdivision_comm (n : ℕ) :
   rw [← Category.assoc ((KA).d (n + 1) n), ← (I).comm]
   simp only [Category.assoc]
 
-
 def smallSingularSubdivision : (KA) ⟶ (KA) where
   f := smallSingularSubdivisionMap X U R
   comm' i j hij := by
@@ -118,11 +109,9 @@ def smallSingularSubdivision : (KA) ⟶ (KA) where
     subst i
     exact smallSingularSubdivision_comm X U R j
 
-
 @[simp]
 theorem smallSingularSubdivision_f (n : ℕ) :
     (smallSingularSubdivision X U R).f n = smallSingularSubdivisionMap X U R n := rfl
-
 
 theorem smallSingularSubdivision_inclusion :
     smallSingularSubdivision X U R ≫ (I) = (I) ≫ singularSubdivision R X := by
@@ -149,14 +138,12 @@ private theorem smallSingularSubdivisionHomotopy_comm (n : ℕ) :
       rw [← Category.assoc ((KA).d (n + 1) n), ← (I).comm]
       simp only [Category.assoc]
 
-
 @[simp]
 theorem smallSingularSubdivisionMap_zero : smallSingularSubdivisionMap X U R 0 = 𝟙 _ := by
   have : Mono ((I).f 0) := mono_smallChainMap_f X U R 0
   apply (cancel_mono ((I).f 0)).mp
   rw [smallSingularSubdivisionMap_inclusion, singularSubdivisionMap_zero,
     Category.id_comp, Category.comp_id]
-
 
 @[simp]
 theorem smallSingularSubdivisionHomotopyMap_zero :
@@ -165,7 +152,6 @@ theorem smallSingularSubdivisionHomotopyMap_zero :
   intro σ
   rw [ι_smallSingularSubdivisionHomotopyMap, barycentricSimplexHomotopyChain_zero,
     zero_comp, comp_zero]
-
 
 def smallSingularSubdivisionHomotopy : Homotopy (smallSingularSubdivision X U R) (𝟙 (KA)) where
   hom i j := if h : i + 1 = j then
@@ -185,7 +171,6 @@ def smallSingularSubdivisionHomotopy : Homotopy (smallSingularSubdivision X U R)
       simp only [dite_eq_left rfl, eqToHom_refl, Category.comp_id,
         smallSingularSubdivision_f, HomologicalComplex.id_f]
       exact sub_eq_iff_eq_add.mp (smallSingularSubdivisionHomotopy_comm X U R n)
-
 
 @[simp]
 theorem smallSingularSubdivisionHomotopy_hom (n : ℕ) :

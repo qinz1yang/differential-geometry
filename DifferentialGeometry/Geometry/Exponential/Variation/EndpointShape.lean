@@ -32,7 +32,6 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -68,7 +67,6 @@ private theorem curveVelocity_comp_mul
     rw [smul_eq_mul, mul_one]
   rw [hc] at h
   exact heq_of_eq h
-
 
 variable [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
@@ -244,7 +242,6 @@ theorem intrinsicJacobi_perp
   unfold intrinsicJacobi
   rw [← expMapIntrinsic_def]
   exact hgauss
-
 
 private theorem intrinsicVelocity_smul
     (g : SmoothRiemannianMetric I M)

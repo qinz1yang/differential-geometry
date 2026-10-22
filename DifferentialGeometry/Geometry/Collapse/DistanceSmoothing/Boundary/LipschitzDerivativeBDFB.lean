@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalApproximation
 import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
 
-/-!
-# Lipschitz functions have bounded differentials, corners allowed (lane B-DFB, G3a)
-
-On a smooth manifold with corners (no `Boundaryless`, no completeness, no metric-space instance),
-a `C¹` real function which is `L`-Lipschitz near `p` for the extended `g`-length distance
-`riemannianEDistOf g` has `|df_p(v)| ≤ L |v|_g` for EVERY tangent vector at `p`, boundary points
-included (the boundaryless complete versions are `abs_mvfderiv_le_of_lipschitzOn_riem`,
-`abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf`).
-
-* `abs_fderivWithin_le_of_lipschitz_convex_BDFB` (real analysis): on a convex set `s` with nonempty
-  interior, a function `C¹` within `s` at `z₀` and `C`-Lipschitz near `z₀` for the seminorm
-  `‖A ·‖` has `|D ψ(z₀) w| ≤ C ‖A w‖` — the bound holds at interior points of `s` (two-sided
-  difference quotients), and the within-derivative is continuous on `s ∩ u`, whose interior
-  points accumulate at `z₀` (`Convex.closure_interior_eq_closure_of_nonempty_interior`).
-* `trivializationAt_symmL_self_BDFB`: the tangent trivialization at `p` is the identity at `p`.
-* `abs_mvfderiv_le_of_lipschitz_riemannianEDistOf_BDFB` (the manifold statement): in the chart at
-  `p`, `metricChartEuclideanEquiv g p` is `κ`-bi-Lipschitz for `riemannianEDistOf g` near `p`
-  (`exists_open_chart_euclidean_comparison`, corners allowed) and `‖A v‖ = |v|_g`; let `κ → 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +16,6 @@ section RealAnalysis
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **Lipschitz ⇒ bounded within-derivative on a convex set with nonempty interior.** -/
 theorem abs_fderivWithin_le_of_lipschitz_convex_BDFB {s : Set E} (hs : Convex ℝ s)
     (hs' : (interior s).Nonempty) {ψ : E → ℝ} {z₀ : E} (hz₀ : z₀ ∈ s)
     (hψ : ContDiffWithinAt ℝ 1 ψ s z₀) {V : Set E} (hV : V ∈ 𝓝[s] z₀) (A : E →L[ℝ] F)
@@ -102,15 +81,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] in
-/-- The tangent trivialization at `p`, read at `p`, is the identity. -/
 theorem trivializationAt_symmL_self_BDFB (p : M) (w : E) :
     (trivializationAt E (TangentSpace I) p).symmL ℝ p w = w := by
   rw [TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H p)]
   exact (tangentBundleCore I M).coordChange_self (achart H p) p (mem_chart_source H p) w
 
-/-- **Lipschitz for the `g`-length distance ⇒ `|df(v)| ≤ L |v|_g`, corners allowed.** A real
-function, `C¹` at `p`, which is `L`-Lipschitz for `riemannianEDistOf g` on a neighbourhood of `p`
-has differential at most `L |v|_g` on every tangent vector at `p` (boundary points included). -/
 theorem abs_mvfderiv_le_of_lipschitz_riemannianEDistOf_BDFB [RegularSpace M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {p : M} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 1 f p)
     {L : ℝ} (hL : 0 ≤ L) {U : Set M} (hU : U ∈ 𝓝 p)

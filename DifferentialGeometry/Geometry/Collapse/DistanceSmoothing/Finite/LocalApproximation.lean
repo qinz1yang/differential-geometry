@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 
-/-!
-# Local smoothing of the distance to a closed set for a metric of finite order (LFR02, tier T2)
-
-Finite-order re-run of LC28's chart tier (`DistanceSmoothing/{ChartMetric, ChartDistanceDini,
-LocalApproximation}.lean`, whose statements take a `SmoothRiemannianMetric`):
-
-* `hasMFDerivAt_extChartAt_symm_line`: the chart line `t ↦ φ.symm (φ z + t w)` has velocity
-  `e.symmL z w`.
-* `eventually_finiteMinimizingDirectionsTo_chart_close` (upper semicontinuity of `V(Y)` in a chart,
-  proved through the closed graph CM3.b).
-* `exists_ball_finiteSeminormAt_chart_sub_le` (chart Lipschitz bound, along a minimizing geodesic).
-* `exists_local_distance_approximation_finite` (local smoothing with a Lipschitz difference).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +19,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-/-- The chart line through `z` in direction `w` has velocity `e.symmL z w` at `0`. -/
 theorem hasMFDerivAt_extChartAt_symm_line (b : M) {z : M} (hz : z ∈ (chartAt H b).source)
     (w : E) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I (fun t : ℝ => (extChartAt I b).symm (extChartAt I b z + t • w)) 0
@@ -71,8 +56,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifol
 
 variable {r : ℕ∞}
 
-/-- Directional Dini bound for the distance to a closed set read in the chart at `b`
-(finite-order form of LC28's `eventually_infDist_chart_increment_le`). -/
 theorem eventually_infDist_chart_increment_le_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -92,8 +75,6 @@ theorem eventually_infDist_chart_increment_le_finite [CompleteSpace M]
     (hasMFDerivAt_extChartAt_symm_line b hz w) hzY hu (hc u hu)
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- Upper semicontinuity of the minimizing directions read through the chart at `b` (finite-order
-form of LC28's `eventually_minimizingDirectionsTo_chart_close`, proved through the closed graph). -/
 theorem eventually_finiteMinimizingDirectionsTo_chart_close [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -200,7 +181,6 @@ theorem eventually_finiteMinimizingDirectionsTo_chart_close [CompleteSpace M]
   have hNwInf : N wInf = 1 := by
     have h := ((continuous_finiteMetricSeminormAt g b).tendsto wInf).comp hψ2
     exact tendsto_nhds_unique h (tendsto_const_nhds.congr fun n => (hNw' (ψ n + K)).symm)
-  -- continuity of the pulled back metric
   have hG : ContinuousAt (fun p : M × E × E => g.inner p.1 (T.symmL ℝ p.1 p.2.1)
       (T.symmL ℝ p.1 p.2.2)) (b, uInf, wInf) := by
     have hsrc : (chartAt H b).source ×ˢ (univ : Set (E × E)) ∈ 𝓝 (b, uInf, wInf) :=
@@ -241,9 +221,6 @@ theorem eventually_finiteMinimizingDirectionsTo_chart_close [CompleteSpace M]
   rw [← huT] at hge
   linarith
 
-/-- Chart Lipschitz bound for a complete finite-order metric: near the chart centre `b`,
-`N_b(φ x' - φ x) ≤ κ dist x x'` for `φ = extChartAt I b` and every `κ > 1` (finite-order form of
-LC28's `exists_ball_metricSeminormAt_chart_sub_le`, along a minimizing geodesic). -/
 theorem exists_ball_finiteSeminormAt_chart_sub_le [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -349,8 +326,6 @@ theorem exists_ball_finiteSeminormAt_chart_sub_le [CompleteSpace M]
   refine le_of_not_gt fun hcon => ?_
   nlinarith
 
-/-- Local smoothing of the distance to a closed set with a Lipschitz difference, for a complete
-metric of finite order (finite-order form of LC28's `exists_local_distance_approximation`). -/
 theorem exists_local_distance_approximation_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

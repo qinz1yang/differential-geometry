@@ -3,34 +3,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComp
 import DifferentialGeometry.Geometry.Collapse.EdgeRowThresholdHpreserving
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 
-/-!
-# LC84 item 4: the packet together with its LC81 comparison with `ℝ × Z`
-
-Blueprint LC84 (`def:collapse-edge-packet`, master207A:30874) item 4, and LFR28
-(`thm:collapse-finite-source-edge-packet`, A:27223): "There is one complete nonnegative `C^{K-1}`
-product model `ℝ × Z` and an actual `C^K` embedding of the whole buffered model domain from LFR24,
-containing the ENTIRE source closed slab ... Any prescribed positive finite-buffer metric/distance
-comparison tolerance may be imposed by further reducing `β`." LC81 items 1–2 (whole buffered
-embedding; the SAME approximate splitting with the map-comparison estimates).
-
-* `edgeChart_productModel_threshold`: for a tolerance `δ > 0` and a buffer radius `R` fixed before
-  `b₀`, every edge chart (with the coarse-border, smoothing-value and scale data of LFR28) at an
-  oriented point with the noncollapse and curvature data has an `EdgeProductModel` whose SAME
-  embedding `j` (i) maps an orientation of `N` to the source orientation, and on the buffer
-  `B̄(Θ(0, s₀), R)`: (ii) lies in its source, (iii) is `δ`-close to an isometry, (iv) has first
-  coordinate of the chart's splitting `δ`-close to the model `t`, (v) is `δ`-close to `G` in
-  `C^{K-1}` on a finite atlas of compact chart patches covering the buffer (LFR14's predicate at
-  fixed tolerance, as in `slimChart_model_comparison_threshold`).
-* `exists_edgeDiskPacket_comparison_threshold` (**LC84 item 4, companion of the packet**): the
-  binders of `exists_edgeDiskPacket_threshold` with `δ`, `R` before the threshold; the conclusion is
-  `∃ P : EdgeDiskPacket …, P.toEdgeChart = c ∧ ∃ Z : EdgeProductModel c K, (i) ∧ … ∧ (v)`.
-
-Proof of the first: the compactness frame of `edgeSourceSlab_disk_bundle_threshold` with the
-L-CONS merge `exists_lcons_merge_noncompact_oriented`, the surface factor and product chart of
-`edgeRowModelChart_of_carrier`, the slab enclosure `eventually_edgeSourceSlab_mem_image` (B5) and
-`eventually_buffer_chart_comparison` / `eventually_abs_dist_sub_lt_of_isBounded` (lane LFR20-CMP).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,7 +21,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -68,9 +40,6 @@ attribute [local instance] EdgeProductModel.instMetricN EdgeProductModel.instCha
   EdgeProductModel.instChartedS EdgeProductModel.instManifoldS EdgeProductModel.instBundleS
   EdgeProductModel.instRiemannianS EdgeChart.instY
 
-/-- **LFR28's model comparison, threshold form** (the LC84 item 4 half of
-`exists_edgeDiskPacket_comparison_threshold`). The tolerance `δ` and the buffer radius `R` are fixed
-before the threshold; the threshold does not depend on `σ`, `γ`, `β`. -/
 theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ) (hμ1 : μ ≤ 1 / 10 ^ 8)
     (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30) (hΛ : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (K : ℕ) (hK : 5 ≤ K)
     {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ) {δ : ℝ} (hδ : 0 < δ) (R : ℝ) :
@@ -195,7 +164,6 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast (show 2 ≤ k by omega)
-  -- the surface factor and the product chart (stage 1)
   obtain ⟨S, mS, cS, iS, ψ, κ0, Θ, -, -, ⟨oS⟩, hsecS, hRS, heΘ, hpull, -⟩ :=
     edgeRowModelChart_of_carrier G' hk2 hGnorm (fun x u w => hsecG x u w) oN e
   let _ := mS
@@ -214,7 +182,6 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
     rw [← e.dist_eq, heΘ, heΘ, WithLp.prod_dist_eq_add h2, WithLp.prod_dist_eq_add h2]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, ψ.dist_eq]
   have hpt : ∀ i, j i q = (c (φ i)).center := fun i => (hbase i).2
-  -- the tail estimates
   have hB : IsCompact (closedBall q R) := isCompact_closedBall q R
   obtain ⟨T, Lp, hLp, hLcov, hcmp⟩ := eventually_buffer_chart_comparison (fun i => g (φ i)) G j
     hexh hconv hB hδ
@@ -312,10 +279,6 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
   · rw [hZq]
     exact hLcov
 
-/-- **LC84 item 4, the companion of the packet.** For `b` below the threshold, every edge chart
-with LFR28's data extends to an edge disk packet AND has an LC81 product model `ℝ × Z` whose
-embedding meets the comparison tolerance `δ` on the buffer of radius `R` (both fixed before the
-threshold). -/
 theorem exists_edgeDiskPacket_comparison_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)

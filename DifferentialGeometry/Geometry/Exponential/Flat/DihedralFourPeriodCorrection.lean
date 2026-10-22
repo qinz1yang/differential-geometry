@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.QuarterTurnPlane
 import Mathlib.Algebra.Ring.Int.Parity
 
-/-!
-Actual parallel lattice periods admit a translation correction for one of the two dihedral
-half-turns. The parity of the integer coefficient selects the corrected half-turn.
--/
-
 set_option autoImplicit false
 
 noncomputable section

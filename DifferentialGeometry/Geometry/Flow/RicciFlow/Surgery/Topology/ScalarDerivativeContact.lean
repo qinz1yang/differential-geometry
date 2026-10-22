@@ -7,7 +7,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 
 theorem IncomingSlab.exists_closedPrefix_first_scalar_derivative_contact
@@ -67,9 +67,9 @@ theorem IncomingSlab.exists_closedPrefix_first_scalar_derivative_contact
   · have hb := hbefore t ⟨le_of_not_gt hta, ht.2⟩ y hy
     exact ⟨hb.1, hb.2.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Filter
 open scoped _root_.Topology
@@ -338,4 +338,4 @@ theorem exists_scalar_derivative_contact_sequence_of_bounded_failures
     exact tendsto_atTop_mono (fun i => (hhigh i).le) hQ
   · exact fun i => ⟨hhigh i, hcontact i, hbefore i, hpast i, hat i⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

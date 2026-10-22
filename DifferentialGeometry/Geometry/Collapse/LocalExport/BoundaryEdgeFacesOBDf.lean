@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalOBDe
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointOBDe
 
-/-!
-# Faces g3 `edge_faces` and g5 `region_boundary` on the rows over the produced stages
-
-Lane O-BD1 (by S-BD2f, suffix `_OBDf`), group G11j. No circle-side input is used (in particular no
-rim or corner fact, so there is no circularity with `exists_rims_OBDe`): the reduction of both
-fields to "`x ∈ P_e ∩ ∂M₂ ⟹ f₂ x ∈ ∂C₂`" goes through the saturation of the horizontal face
-`H_e = ∂M₂ ∩ X₂` (`horizontalFace_saturated_BG4`, a union of whole edge fibres) and the centre of
-the whole disk (`dec.fibres.edge_fibre_OWF`: the rim is `{T = 4Δ}`, so the centre of the closed
-cell has `T < 4Δ`):
-
-* `exists_disk_below_OBDf`: every disk of the restricted edge bundle has a point with `T < level`;
-* `frontier_of_proj_eq_OBDf`: a point of `∂M₂` in `X₂` puts its whole disk into `∂M₂`;
-* `edgeSet_frontier_subset_disks_OBDf`: `P_e ∩ ∂M₂ ⊆ ⋃ disks over endpoints` (a point over an
-  interior point of `C₂` with `T < level` is interior to `M₂`);
-* `edge_faces_rows_OBDf` (g3), `horizontalDisks_eq_OBDf` (`horizontalDisks = H_e`),
-  `region_boundary_rows_OBDf` (g5, from `geom.pieces`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -67,8 +49,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-/-- **Every disk of the restricted edge bundle has a point strictly below the level** (the centre
-of the closed cell of the whole-fibre chart: the rim is exactly `{T = 4Δ}`). -/
 theorem exists_disk_below_OBDf (c' : R.edge.Base) :
     ∃ z : R.edge.source, R.edge.proj z = c' ∧ R.edge.height z < R.edge.level := by
   have hy : P.ιedge c'.1 ∈ dec.bases.base 1 := P.edge_range ⟨c'.1, rfl⟩
@@ -105,8 +85,6 @@ theorem exists_disk_below_OBDf (c' : R.edge.Base) :
   exact lt_of_le_of_ne hq1.2 hT1
 
 include C in
-/-- **A point of `∂M₂` in `X₂` puts the whole disk through it into `∂M₂`** (saturation of the
-horizontal face). -/
 theorem frontier_of_proj_eq_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -133,9 +111,6 @@ theorem frontier_of_proj_eq_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1000
   exact hHz.1
 
 include C in
-/-- **`P_e ∩ ∂M₂` lies in the disks over the endpoints of `C₂`**: a point of `P_e` over an interior
-point of `C₂` is not in `∂M₂` (its whole disk would be in `∂M₂`, but the disk has a point with
-`T < level` over an interior point of `C₂`, which is interior to `M₂`). -/
 theorem edgeSet_frontier_subset_disks_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

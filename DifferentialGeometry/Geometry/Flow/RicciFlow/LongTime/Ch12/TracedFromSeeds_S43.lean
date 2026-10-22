@@ -1,32 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedWindowSeed_S43
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
 
-/-!
-# CH12-S43, group 2b: per-time seeds along the backward window ⇒ traced region about `y`
-
-`traced_of_seeds_S43`: `enlarged_rm_bound_along_seed_trace_CX2` (G3a along a single trace) followed by
-`slice_seed_tracedRegion_window_S43` (G3b with window-restricted cutoff hypotheses).  The seed family
-(`hasSmallParabolicCurvature` + volume at each time `v ∈ [l, t]`, joined by a backward trace of `y`)
-is the explicit input; producing it at micro test balls from the zero-order bound, P2 and
-Hamilton–Ivey is the remaining part of ZT.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem traced_of_seeds_S43 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ (s : RegularSlice F.observation) (l : Icc (0 : ℝ) s.history.horizon)
@@ -59,4 +49,4 @@ theorem traced_of_seeds_S43 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact slice_seed_tracedRegion_window_S43 Hp s hτ hr hK hΛ hKΛ hexp hl hlt
     (mem_riemannianBallOf_self_O13 _ y hr) A (fun v hav _ q hq => hA v hav q hq) hδ hnom
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

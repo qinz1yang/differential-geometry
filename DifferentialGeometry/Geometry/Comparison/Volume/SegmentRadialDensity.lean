@@ -28,7 +28,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
   [CompleteSpace M]

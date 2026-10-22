@@ -7,7 +7,6 @@ open Set Function Topology
 namespace DifferentialGeometry.Topology.Collar
 variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X] {ε a : ℝ}
 
-
 theorem range_rescale_intervalPush_eq_superlevel
     (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c) (haε : 2 * a ≤ ε)
     {r : X → ℝ} (hheight : ∀ q, r (c q) = (q.2 : ℝ))
@@ -29,7 +28,6 @@ theorem range_rescale_intervalPush_eq_superlevel
     · exact Or.inl hxc
 
 variable [CompactSpace B] [T2Space X]
-
 
 theorem exists_homeomorph_superlevel_of_collar
     (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c) {δ : ℝ}

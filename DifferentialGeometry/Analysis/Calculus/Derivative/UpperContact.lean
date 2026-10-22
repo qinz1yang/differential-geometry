@@ -10,8 +10,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-
-
 theorem limsup_right_slope_le_of_upper_contact
     {f F : ℝ → ℝ} {x d : ℝ} (hF : HasDerivAt F d x)
     (hle : ∀ᶠ t in 𝓝[>] x, f t ≤ F t) (heq : f x = F x) :

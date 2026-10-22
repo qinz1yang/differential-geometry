@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 
-/-!
-# The numerical constant of the circle multiplicity (S-FIXTURE-C1b, F1, G3 file 2)
-
-`CircleFamily.multiplicity` bounds the support multiplicity by
-`V(6·10⁶ + 2/3) / V(1/3)` with `V = modelVolume (-(1/(2·10⁶))²) 3`. This file proves the elementary
-two-sided bound `ω₃ r³ ≤ V(r) ≤ ω₃ r³ e^{2 q r}` (lower bound from `sn_q(t) ≥ t`, upper bound from
-`ModifiedScale`) and the consequence `401² ≤ V(6·10⁶ + 2/3)/V(1/3)`: the number of nodes of the
-`R`-spaced planar net within `200 R` of a point (`torCentres_ncard_le_FXC1`) is below the constant.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,6 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Lower volume bound**: `ω₃ R³ ≤ V_{-q²}(R)` in dimension three. -/
 theorem euclid_le_modelVolume_neg_sq_three_FXC1 {q R : ℝ} (hq : 0 ≤ q) (hR : 0 ≤ R) :
     euclideanUnitBallVolume 3 * R ^ 3 ≤ modelVolume (-(q ^ 2)) 3 R := by
   rw [modelVolume_neg_sq q 3 R hq, hyperbolicRadialVolume]
@@ -42,7 +31,6 @@ theorem euclid_le_modelVolume_neg_sq_three_FXC1 {q R : ℝ} (hq : 0 ≤ q) (hR :
           ∫ t in (0 : ℝ)..R, hyperbolicDensity q (3 - 1) t :=
         mul_le_mul_of_nonneg_left hint (by positivity)
 
-/-- **The circle multiplicity constant is at least `401²`.** -/
 theorem circle_multiplicity_const_ge_FXC1 :
     (401 * 401 : ℝ) ≤ modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
       modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) := by

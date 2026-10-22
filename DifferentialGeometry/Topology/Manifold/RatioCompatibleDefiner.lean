@@ -2,27 +2,6 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-/-!
-# A global defining function with a prescribed local normal form (package Z0, draft 74 §5.2 A)
-
-Lane C14-ZSP35d. Review 74 D74-7: the zero domains need a GLOBAL smooth defining function that
-EQUALS a prescribed local ratio `r` near the whole zero level (for ZSP02: `r = u/v − 2/5`), while
-the available global function `G` only satisfies `G = a · r` with a positive factor `a` there
-(`a = v/R`). Dividing by `a` is not available where `a` is undefined or zero, so `a` is first
-replaced by a global smooth positive function `â` equal to `a` near the zero level (smooth cutoff
-`χ`, `â = χ a + (1 − χ)`, the product `χ a` extended by zero off the cutoff's support), and
-`F = G / â`.
-
-* `exists_ratioCompatible_global_definer_ZSP35` (the frozen contract
-  `exists_ratioCompatible_global_definer74` of draft 74 §5.2 A, for any smooth Hausdorff
-  `σ`-compact manifold modelled with corners on a finite-dimensional space): `F` smooth on `M`,
-  `F = r` on an open `N ⊇ {G = 0}` with `closure N ⊆ O`, the same sublevel `{F ≤ 0} = {G ≤ 0}` and
-  level `{F = 0} = {G = 0}`, nonzero differential on the level. Strengthening: the contract's
-  smoothness hypothesis on `r` is not needed (it follows on `N` from `F = r`).
-* `exists_pos_eq_near_ZSP35` (the positive factor) and `mfderiv_mul_of_eq_zero_ZSP35` (the
-  product rule at a zero).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,9 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **A positive smooth factor that agrees with a given one near a closed set**: if `a` is smooth
-and positive on an open `O ⊇ Z` (`Z` closed), there are an open `N` with `Z ⊆ N`,
-`closure N ⊆ O` and a global smooth positive `â` with `â = a` on `N`. -/
 theorem exists_pos_eq_near_ZSP35 [T2Space M] [SigmaCompactSpace M] {Z O : Set M}
     (hZ : IsClosed Z) (hO : IsOpen O) (hZO : Z ⊆ O) {a : M → ℝ}
     (ha : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ a O) (hapos : ∀ x ∈ O, 0 < a x) :
@@ -75,8 +51,6 @@ theorem exists_pos_eq_near_ZSP35 [T2Space M] [SigmaCompactSpace M] {Z O : Set M}
     simp [h1]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- **The product rule at a zero**: if `G x = 0`, `G` is differentiable at `x` and `b` is
-differentiable at `x`, then `d(G · b)(x) = b(x) · dG(x)`. -/
 theorem mfderiv_mul_of_eq_zero_ZSP35 {G b : M → ℝ} {x : M}
     (hG : MDifferentiableAt I 𝓘(ℝ, ℝ) G x) (hb : MDifferentiableAt I 𝓘(ℝ, ℝ) b x)
     (h0 : G x = 0) :
@@ -91,12 +65,6 @@ theorem mfderiv_mul_of_eq_zero_ZSP35 {G b : M → ℝ} {x : M}
     exact (congrArg (· + ((b x • mfderiv I 𝓘(ℝ, ℝ) G x) v)) h00).trans (zero_add _)
   exact h2.mfderiv
 
-/-- **A global defining function with a prescribed normal form near its level** (draft 74 §5.2 A,
-`exists_ratioCompatible_global_definer74`; D74-7): let `G` be smooth on `M` with nonzero
-differential at every zero, `O ⊇ {G = 0}` open, and on `O` let `G = a · r` with `a` smooth and
-positive on `O`. Then there are a smooth `F` on `M` and an open `N ⊇ {G = 0}` with
-`closure N ⊆ O` such that `F = r` on `N`, `{F ≤ 0} = {G ≤ 0}`, `{F = 0} = {G = 0}`, and `F` has
-nonzero differential at every zero. (`F = G / â`, `â` from `exists_pos_eq_near_ZSP35`.) -/
 theorem exists_ratioCompatible_global_definer_ZSP35 [T2Space M] [SigmaCompactSpace M]
     {G : M → ℝ} (hG : ContMDiff I 𝓘(ℝ, ℝ) ∞ G)
     (hreg : ∀ x, G x = 0 → mfderiv I 𝓘(ℝ, ℝ) G x ≠ 0)

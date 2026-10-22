@@ -3,30 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPiece
 import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-/-!
-# ZSP05's slim facts for EVERY cut choice (D74-18, `Htail` for an arbitrary `D`)
-
-Lane S-REG-NUM (`_RNUM`), G2. A cut choice `D : CutChoiceOn74 C` keeps `K₃`, `D₃ = K₃ ∩ C₃` (a
-compact smooth one-dimensional domain: arcs and loops), (SK) and `∂K₃ ∩ F₃ = ∅`. ZSP05's
-`slimPiece_spec_ZSP35` needs only: `K₃` compact in `Bs`, `F₃ ⊆ int K₃`, and the REGULARITY of
-`K₃ ∩ C₃`. The regularity is a property of every `SmoothCompactOneDomain_BCF` (loops are
-relatively open; an arc interior is relatively open and the arc is the closure of its interior), so
-`slimPiece_spec_ZSP35` applies to EVERY cut choice, not only the one `exists_cutChoice_R74` builds
-(whose `hSeq`, regularity and collar are not recorded in the structure):
-
-* `SmoothCompactOneDomain_BCF.subset_closure_relInterior_RNUM`: `D₃ ⊆ closure (relint D₃)`;
-* `Gaf02ChainEJA.cutChoice_slim_spec_RNUM`: for every `D : CutChoiceOn74 C` (`ε_r < 1/2`):
-  `slimSet = M₁ ∩ f⁻¹(K₃)`, compact, regular closed, with its relative collar along `∂M₁`, and
-  `Z ∪ slimSet ∪ M₂ = M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Topology
@@ -37,9 +20,6 @@ namespace SmoothCompactOneDomain_BCF
 
 variable {Bs : Set H} (D : SmoothCompactOneDomain_BCF Bs)
 
-/-- **Regularity of a compact smooth one-dimensional domain**: its carrier lies in the closure of
-its relative interior in `Bs` (loops are relatively open; an arc interior is relatively open and
-the arc is the closure of its interior). -/
 theorem subset_closure_relInterior_RNUM :
     D.carrier ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' D.carrier : Set Bs)) := by
   have hrel : ∀ x, (∃ G : Set H, IsOpen G ∧ x ∈ G ∧ G ∩ Bs ⊆ D.carrier) → x ∈ Bs →
@@ -104,9 +84,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **ZSP05's slim facts for EVERY cut choice** (`ε_r < 1/2`): for `D : CutChoiceOn74 C`,
-`slimSet = M₁ ∩ f⁻¹(K₃)` (`M₁ = (int Z)ᶜ`), compact, regular closed, containing its relative collar
-along `∂M₁`, and `Z ∪ slimSet ∪ M₂ = M`. -/
 theorem cutChoice_slim_spec_RNUM
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (D : CutChoiceOn74 C.toGaf02ChainE) :

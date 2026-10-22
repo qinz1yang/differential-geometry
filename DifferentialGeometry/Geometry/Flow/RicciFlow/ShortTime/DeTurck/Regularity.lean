@@ -3,13 +3,12 @@ import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,7 +22,7 @@ omit [SigmaCompactSpace M] in
 theorem metric_inner_continuousOn_time_of_deTurck_solution
     (g_bg : SmoothRiemannianMetric I M)
     (T : ℝ) (g_DT : ℝ → SmoothRiemannianMetric I M)
-    (hsol : IsQuasilinearMetricParabolicSolution (I := I)
+    (hsol : Analysis.Parabolic.QuasiLinear.IsQuasilinearMetricParabolicSolution (I := I)
               (deTurckRicciRHS (I := I) g_bg) (g_DT 0) T g_DT) :
     ∀ x : M, ∀ v w : TangentSpace I x,
       ContinuousOn (fun t : ℝ => (g_DT t).inner x v w)
@@ -34,4 +33,4 @@ theorem metric_inner_continuousOn_time_of_deTurck_solution
       ContinuousWithinAt (fun s : ℝ => (g_DT s).inner x v w) (Set.Ici (0 : ℝ)) t :=
     (hderiv t ht x v w).continuousWithinAt
   exact hcont_within_Ici.mono Set.Ico_subset_Ici_self
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

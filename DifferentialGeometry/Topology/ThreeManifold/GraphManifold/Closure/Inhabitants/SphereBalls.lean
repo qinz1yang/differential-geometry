@@ -8,21 +8,17 @@ import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
-/-!
-Actual closed hemisphere ball pieces and the equatorial sphere collar in the standard three-sphere.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold Metric DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.Manifold
+open Set Function Manifold Metric DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff InnerProductSpace
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 attribute [local instance] uliftChartedSpace isManifold_ulift
@@ -487,4 +483,4 @@ theorem standardS3EquatorSeam_pos (z : ClosureSphere.{u}) (s : ℝ) (hs : 0 ≤ 
     linarith
   exact mul_nonneg (by positivity) h2
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

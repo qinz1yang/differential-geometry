@@ -10,7 +10,6 @@ import Mathlib.Analysis.Real.Sqrt
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_zero_left)
 
-
 noncomputable section
 
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
@@ -47,7 +46,6 @@ def MemL2
     (fun x => tensorInnerPointwise (I := I) (M := M) g r s x (S x) (S x))
     (riemannianVolumeMeasure (I := I) (M := M) g)
 
-
 lemma MemL2.integrable_inner_self
     [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -55,7 +53,6 @@ lemma MemL2.integrable_inner_self
     MeasureTheory.Integrable
       (fun x => tensorInnerPointwise (I := I) (M := M) g r s x (S x) (S x))
       (riemannianVolumeMeasure (I := I) (M := M) g) := hS
-
 
 theorem MemL2.zero
     [T2Space M] [SigmaCompactSpace M]
@@ -79,14 +76,12 @@ noncomputable def tensorL2Norm
     (S : M → TensorRSModel r s ℝ E) : ℝ :=
   Real.sqrt (tensorL2Inner (I := I) (M := M) g r s S S)
 
-
 lemma tensorL2Norm_def
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : M → TensorRSModel r s ℝ E) :
     tensorL2Norm (I := I) (M := M) g r s S =
       Real.sqrt (tensorL2Inner (I := I) (M := M) g r s S S) := rfl
-
 
 theorem tensorL2Norm_nonneg
     [T2Space M] [SigmaCompactSpace M]

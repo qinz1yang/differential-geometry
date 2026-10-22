@@ -1,27 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRank
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
 
-/-!
-# The net of slim centres of the sphere loop (S-FIXTURE-C2b, F2, G3 file 1)
-
-On the loop of length `ℓ = N · sp` the `N` points `j_k = π_0 (z₀, k · sp)`, `0 ≤ k < N`, form a net:
-
-* `loopCentres_disjoint_FXC2`: distinct centres are at distance `≥ sp` (the lifts of two centres at
-  the nearest heights differ by the nonzero integer multiple `(k - k' - nN) sp`);
-* `loopCentres_cover_FXC2`: every point is at distance `≤ sp / 2 + D₀` from a centre (nearest
-  multiple of `sp` to the height, sphere distance `≤ D₀`);
-* `loopCentres_ncard_le_FXC2`: at most `4·10⁶` centres lie within `2·10⁶ sp` of a point (injection
-  `k ↦ k + n_k N` into an integer interval of length `4·10⁶`), below the model-volume ratio of
-  `SlimFamily.multiplicity` (`slim_multiplicity_const_ge_FXC2`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -35,7 +21,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-/-- **The model-volume ratio of the slim multiplicity is at least `4·10⁶`.** -/
 theorem slim_multiplicity_const_ge_FXC2 :
     (4000000 : ℝ) ≤ modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
       modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) := by
@@ -60,7 +45,6 @@ theorem slim_multiplicity_const_ge_FXC2 :
         nlinarith
     _ ≤ _ := hlow
 
-/-- The point of the loop at the height `t` above the sphere point `z`. -/
 def loopPt_FXC2 (ℓ : ℝ) (z : S2) (t : ℝ) : SphereLoop_FXC2 := loopCoverS_FXC2 ℓ 0 (z, t)
 
 theorem loopCoverS_base_FXC2 (ℓ a : ℝ) (z : S2) :
@@ -69,11 +53,9 @@ theorem loopCoverS_base_FXC2 (ℓ a : ℝ) (z : S2) :
   change (((0 + a) / ℓ : ℝ) : AddCircle (1 : ℝ)) = (((a + 0) / ℓ : ℝ) : AddCircle (1 : ℝ))
   rw [zero_add, add_zero]
 
-/-- The centre number `k` of the net of spacing `sp` over `z₀`. -/
 def loopCentre_FXC2 (ℓ : LoopLen_FXC2) (z₀ : S2) (sp : ℝ) (k : ℕ) : LoopC_FXC2 ℓ :=
   loopDiffeo_FXC2 ℓ (loopPt_FXC2 ℓ.1 z₀ (k * sp))
 
-/-- The net of the `N` centres. -/
 def loopCentres_FXC2 (ℓ : LoopLen_FXC2) (z₀ : S2) (sp : ℝ) (N : ℕ) : Set (LoopC_FXC2 ℓ) :=
   range fun k : Fin N => loopCentre_FXC2 ℓ z₀ sp k
 
@@ -91,8 +73,6 @@ theorem dist3_pt_pt_FXC2 (ℓ : LoopLen_FXC2) (p q : SphereLoop_FXC2) :
     dist (loopDiffeo_FXC2 ℓ p) (loopDiffeo_FXC2 ℓ q) = loopDist_FXC2 ℓ.1 ℓ.2 p q := by
   rw [dist3_loopDist_FXC2, Diffeomorph.symm_apply_apply, Diffeomorph.symm_apply_apply]
 
-/-- **Nearest lift**: the loop distance of two points at heights `t`, `s` is the cylinder
-distance to the lift of the second point nearest to the first (`n = round ((t - s) / ℓ)`). -/
 theorem loopDist_pt_pt_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (z z' : S2) (t s : ℝ) :
     |t - s - round ((t - s) / ℓ) * ℓ| ≤ ℓ / 2 ∧
       loopDist_FXC2 ℓ hℓ (loopPt_FXC2 ℓ z t) (loopPt_FXC2 ℓ z' s) =

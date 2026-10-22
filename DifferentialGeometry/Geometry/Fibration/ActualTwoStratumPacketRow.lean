@@ -1,41 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlanesApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTest
 
-/-!
-# FC07 as a row: the two-stratum image packet (KL 12.7) on ONE plane field
-
-Blueprint `master207B.tex`, FC07 (`found:fibration-two-cloud`, B:351–370). For the closed-carrier
-LC87 data and FC04's `S₁ ⊆ S̃₁` (`S₁ = 𝓔⁰(A₁)`, `S̃₁ = 𝓔⁰(Ã₁)`, thresholds `7 ⊆ 8`):
-
-* a `(2, Γ₁)` cloudy two-manifold in `H`: planes `A_x` of dimension `2` with FC27's (CS) test at
-  quality `Γ₁` for every selection of preimages (radius `Σ₁ρ` of the selected preimage);
-* at EVERY preimage `p` of `x ∈ S₁`, the projected derivative onto `A_x⁰` is onto, with lower
-  singular-value bound `1/2` on `(ker)ᗮ`, upper bound `3Ω₁` and normal error `e₁ < Γ₁` (all in the
-  units `ρ(i)⁻²g` of the reference `i`);
-* for each circle centre `i ∈ I₂` a smooth `Ψ_i : ℝ² → H` (= `(η, R_i⁻¹ h_i(η))`: its own block is
-  `(u, 1)`, so `R_i⁻¹h_i = Ψ_i − (own block)` takes values in the complement of the own vector
-  coordinate `H_i'`) with `‖DΨ_i‖ ≤ Ω₁ = tcpGraphConst` and the C¹ comparison
-  `‖R_i⁻¹𝓔⁰ − Ψ_i ∘ η_i‖ < e₁ < Γ₁`, `‖R_i⁻¹d𝓔⁰ − DΨ_i dη_i‖ ≤ e₁|·|_{R_i⁻²g}` on
-  `B(i, 200R_i) ∩ {‖η_i‖ ≤ 8}`;
-* at `x ∈ S₁` a choice of `i` and of a preimage `p` with `‖η_i(p)‖ ≤ 7` gives
-  `A_x⁰ = im DΨ_i(η_i(p))` (= `im(I, R_i⁻¹(Dh_i)_{η_i(p)})`).
-
-All four clauses are read off ONE enhanced stage-`0` plane witness
-`A : FirstStagePlanes_PLN P Γ Σ e` (lane C14-PLANES, producer `exists_firstStagePlanes_PLN`,
-TCP05's model table with CFS27's pruning `Ψ_i = K_i ∘ Φ_i`): `fc07_row_RFC` has the producer's
-ordered thresholds verbatim.
-Consumer: `FirstStagePlanes_PLN.fc07_plane_graph_RFC` (the plane at `x` is the graph plane of the
-reference coordinate: for every `v ∈ ℝ²` it contains `DΨ_i(η_i p) v`, whose own block is
-`(v, 0)`, i.e. `A_x⁰ = im(I, R_i⁻¹Dh_i)`), via `own_block_fderiv_RFC`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -58,7 +29,6 @@ local instance instMetricNC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -68,7 +38,6 @@ local instance instChartedNC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -78,14 +47,10 @@ local instance instMetricCC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- `ContinuousSMul` on the plane block, as a named local instance (the 2026-10-05 pitfall fix:
-instance search for it times out inside `fderiv` on `WithLp 2 (ℝ² × ℝ)`). -/
 local instance instContinuousSMulPlaneBlock_RFC :
     ContinuousSMul ℝ (WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
-/-- The derivative of a map with own block `u ↦ (u, 1)` at the tag `t` has own block
-`v ↦ (v, 0)`. -/
 theorem own_block_fderiv_RFC {κ : Type*} [Finite κ] (f : ℝ² → BlockSpace (fun _ : κ => ℝ²))
     (t : κ) (hown : ∀ u, f u t = WithLp.toLp 2 (u, (1 : ℝ))) (u₀ : ℝ²)
     (hd : DifferentiableAt ℝ f u₀) (v : ℝ²) :
@@ -120,9 +85,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 open Classical in
-/-- **FC07 read off one stage-`0` plane witness**: FC04's clouds, the `h_i` graph clause for every
-circle centre, the planes with (CS), the rank / normal clauses at every preimage, and the plane
-choice `A_x⁰ = im DΨ_i(η_i(p))` at a core preimage `‖η_i(p)‖ ≤ 7`. -/
 theorem FirstStagePlanes_PLN.fc07_RFC
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) :
@@ -173,10 +135,6 @@ theorem FirstStagePlanes_PLN.fc07_RFC
     refine ⟨hpre, hη, hpx', ?_⟩
     rw [A.toStagePlaneData_PLN.plane_of_mem hx, A.coord_eq]
 
-/-- **Consumer: the FC07 plane is the graph plane of the reference coordinate**: at `x ∈ S₁` with
-reference `i` and core preimage `p`, for every `v ∈ ℝ²` the plane `A_x⁰ = im DΨ_i(η_i p)` contains
-a vector whose own block at `i` is `(v, 0)`; so `A_x⁰ = im(I, R_i⁻¹Dh_i)` is a graph over the own
-coordinate `H_i'`. -/
 theorem FirstStagePlanes_PLN.fc07_plane_graph_RFC
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) {x : BlockSpace
@@ -191,14 +149,6 @@ theorem FirstStagePlanes_PLN.fc07_plane_graph_RFC
 
 end Row
 
-/-- **FC07** (`found:fibration-two-cloud`, B:351–370) on the final family. For the first-stage
-quality `Γ₁ ∈ (0, 1)`, the scale `0 < Σ₁ < min(Γ₁/200, Γ₁³/(100Ω₁))`, the accuracy
-`0 < e₁ < min(1/100, Γ₁Σ₁/100)` and the exclusion quality `ν ∈ (0, 1)`: the thresholds of the
-first-stage producer (verbatim, `Δ ≥ 1200`) such that every packet of `LocalChartPacketsC14`
-satisfying them carries ONE plane field `A_x` and ONE table `Ψ_i` with: `e₁ < Γ₁`; FC04's clouds;
-the `h_i` clause (`Ψ_i` smooth, own block `(u, 1)`, `‖DΨ_i‖ ≤ Ω₁`, C¹ comparison `< e₁` on
-`B(i, 200R_i) ∩ {‖η_i‖ ≤ 8}`); `dim A_x = 2` and (CS) at `Γ₁`; the rank / normal clauses at every
-preimage; and `A_x⁰ = im DΨ_i(η_i(p))` at a core preimage `‖η_i(p)‖ ≤ 7`. -/
 theorem fc07_row_RFC {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :

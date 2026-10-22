@@ -1,30 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandSigmaNK2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgerySepWindowSG2
 
-/-!
-# G4 的 consumer：切割球面 `Σ_b` 的 `hcut` 形状（S-W-NECK-2，后缀 `_NK2`）
-
-`not_mem_level_sphere_of_slice_post_NK2`（`(a, b) = (σ_b, 51)`，`a Z − b = z_s − 50`）经 G2
-`neckSlab_fifty_eq_level_NK2` 与 TOPGLUE 的 `carrierHomeo` 搬运，给 SURGERY-2 / IMS06 用的形状：
-`postStage F.observation s` 上开盘内光滑、`q(∂D)` 与 band `{|σ_b Z − 51| < 20}` 的闭包不交、满足 IMS05′
-（显式参数）的盘 `q` 不碰 `e_s '' Σ_b`（`e_s = sliceHomeo_SG2`）。`d` 对 retained boundary 一致。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **切割球面的 IMS06′（`hcut` 形状）**：`R.delta b.1.1 ≤ 1/40000`、`hcol : δ_s⁻¹ > 100`。
-`s ∈ [τ₀ − d, τ₀)`，`q(∂D)` 与 band `{|σ_b · Z − 51| < 20}`（`= {|z_s − 50| < 20}`）的闭包不交且满足
-IMS05′（`postSliceMetric_TG` 下）的开盘内光滑盘不碰 `e_s '' Σ_b`。 -/
 theorem not_mem_cut_sphere_of_slice_post_NK2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (n : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
     (i : Fin (F.tower.history n).toHistory.eventCount) {p : CutoffParameters}
     (R : GeometricCutoffRecord (F.tower.history n).toHistory i p)
     (hcol : ∀ b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex,
@@ -86,4 +74,4 @@ theorem not_mem_cut_sphere_of_slice_post_NK2 {P : OrientedThreeStage.{u}} {g : P
   · rw [← hxq, postSliceHeight_apply_TG, hcancel]
     exact hxl
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleInputs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer of EDP01's original-map inputs on `LocalChartPacketsC14`
-
-* `edp01_support_scale_C14`: EDP01's localization on the closed support of `χ = ψ₁ ∘ 𝓔⁰`
-  (B:6697–6709): at every point `p` of `tsupport χ` there is ONE circle index `i` such that every
-  first-cloud contributor `q` at `𝓔⁰(p)` has `|ρ(q) − R_i| ≤ 10ΛR_i`, `|ρ(p) − R_i| ≤ 10ΛR_i`
-  (SC), and every convex combination of contributor scales is within `(80/3)Λρ(p)` of `ρ(p)`.
-  Consumes `edp01_cutoff_GAFS`, `edp01_contributor_scale_GAFS`, `edp01_mean_value_GAFS`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,28 +26,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14AS_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14AS_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14AS_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP01's localization on the closed support of `χ = ψ₁ ∘ 𝓔⁰`** (`LocalChartPacketsC14`): at
-every `p ∈ tsupport χ` there is one circle index `i` with (SC) for EVERY first-cloud contributor
-at `𝓔⁰(p)` and for `p`, and every convex combination of contributor scales within `(80/3)Λρ(p)` of
-`ρ(p)` (`b = εc⁻¹`, `Σ ≤ εc/10000`). -/
 theorem edp01_support_scale_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)

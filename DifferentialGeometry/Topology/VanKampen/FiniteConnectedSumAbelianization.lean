@@ -84,5 +84,4 @@ theorem abelianization_fundamentalGroup_finiteConnectedSum_freeProduct
     (DifferentialGeometry.Algebra.Group.abelianizationCoprodIFinEquivPi L.length
       (fun i : Fin L.length => FundamentalGroup (L.get i).Carrier (x i))).some⟩
 
-
 end DifferentialGeometry.Topology

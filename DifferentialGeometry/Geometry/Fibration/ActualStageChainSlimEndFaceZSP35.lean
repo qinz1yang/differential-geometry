@@ -1,36 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunctionZSP35
 
-/-!
-# ZSP05, free ends: smooth faces of the slim piece and of `M₂`, with whole-tube collars
-
-Lane S-ZSP04, group G20. Blueprint `master207B.tex`, ZSP05 (B:6597–6640): "At a different boundary
-component of `M^slim`, the boundary lies inside `int_M M₁` and is a full regular fibre. Its product
-collar cuts off one side and leaves the other as the smooth boundary of `M₂`."
-
-For the `K₃, D₃` of ZSP04 and every FREE arc end `y` of `D₃` (`y ∈ int C₃`, i.e. the new faces of
-`M₂`): an open `U ⊆ M₁` containing the WHOLE fibre `f₃⁻¹(y)`, missing the fibres over the other
-arc ends, and a function `h` smooth on `U` with onto differential at every point of `U` such that
-
-* `{h = 0} ∩ U = f₃⁻¹(y)` and this fibre is a standard `S²` / `T²` (embedded closed surface),
-* `M^slim ∩ U = {h ≤ 0} ∩ U` (the piece side),
-* `M₂ ∩ U = {h ≥ 0} ∩ U` for `M₂ = M₁ ∖ int_{M₁} M^slim` (the smooth side of `M₂`).
-
-These are the fields `endNear / endFn_smooth / endFn_regular / endFn_level / endFn_eq` of draft
-74's `SlimPiecesV2` in `X`-form. Kernel: `Topology/Ehresmann/ArcEndDefiningFunctionZSP35.lean`.
-`free_end_M2_ZSP35` is the pure side computation; `slim_free_end_tube_ZSP35` the tube inside `M₁`;
-`zsp05_free_end_faces_ZSP35` the row; consumer `zsp05_free_end_faces_C14Z_ZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,8 +23,6 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M]
 
-/-- **The smooth side of `M₂` at a regular face**: if `U ⊆ M₁` is open, `h` is smooth on `U` with
-onto differential and `S ∩ U = {h ≤ 0} ∩ U`, then `(M₁ ∖ int_{M₁} S) ∩ U = {h ≥ 0} ∩ U`. -/
 theorem free_end_M2_ZSP35 {M₁ S U : Set M} {h : M → ℝ} (hU : IsOpen U) (hUM : U ⊆ M₁)
     (hh : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ h U) (hs : ∀ x ∈ U, Surjective (mfderiv I 𝓘(ℝ, ℝ) h x))
     (hS : S ∩ U = {x | x ∈ U ∧ h x ≤ 0}) :
@@ -113,9 +90,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The tube over a free arc end, inside `M₁`**: the kernel tube
-(`exists_arc_end_tube_ZSP35`) for the proper submersion `f₃`, with the extra open set `G ∋ y`,
-`G ∩ Bs ⊆ C₃`, so that the tube lies in `M₁` (saturation `M₁ ∩ f₃⁻¹(Bs) = f₃⁻¹(C₃) ∩ f₃⁻¹(Bs)`). -/
 theorem slim_free_end_tube_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -145,12 +119,6 @@ theorem slim_free_end_tube_ZSP35
   rw [← hsat] at this
   exact this.1
 
-/-- **ZSP05, the free faces of `M^slim` and `M₂` with whole-tube collars** (B:6597–6640): for the
-`K₃, D₃ = K₃ ∩ C₃` of ZSP04 and every free arc end `y ∈ int C₃` of `D₃`: an open `U ⊆ M₁` over a
-neighbourhood of `y` containing the whole fibre `f₃⁻¹(y)` (a standard `S²` or `T²`) and missing the
-fibres over the other arc ends, and a regular defining function `h` on `U` (onto differential) with
-`{h = 0} ∩ U = f₃⁻¹(y)`, `M^slim ∩ U = {h ≤ 0} ∩ U` and
-`(M₁ ∖ int_{M₁} M^slim) ∩ U = {h ≥ 0} ∩ U`. -/
 theorem zsp05_free_end_faces_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
@@ -203,10 +171,6 @@ end Gaf02ChainEJA
 
 section Consumer
 
-/-- **Consumer: `M₂` is a smooth domain along the new faces** on the final family: for the
-`K₃, D₃` of ZSP04, every point `x` of the whole fibre over a free arc end `y ∈ int C₃` of `D₃`
-has an open neighbourhood `U` and a function `h`, smooth on `U` with `dh ≠ 0` at the zero level
-`f₃⁻¹(y) ∩ U`, such that `M₂ ∩ U = {h ≥ 0} ∩ U`; and that fibre is a standard `S²` or `T²`. -/
 theorem zsp05_free_end_faces_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

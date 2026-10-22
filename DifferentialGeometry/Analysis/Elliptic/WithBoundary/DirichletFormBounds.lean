@@ -260,7 +260,6 @@ private theorem two_mul_abs_dirichletDrift_le_add
     _ = _ := by
       rw [integral_add henergy hmass, integral_const_mul]
 
-
 theorem two_mul_abs_dirichletDrift_le
     {q : SmoothRiemannianMetric (I_half n) M}
     (h : SmoothRiemannianMetric (I_half n) M)
@@ -281,7 +280,6 @@ theorem two_mul_abs_dirichletDrift_le
   convert h using 1
   rw [← hrr]
   field_simp [hrpos.ne']
-
 
 theorem two_mul_abs_dirichletMass_le
     {q : SmoothRiemannianMetric (I_half n) M}

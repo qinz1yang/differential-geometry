@@ -3,24 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeTimeEs
 
 set_option autoImplicit false
 
-/-!
-# native 版 G55（O-CH11-NATIVE-NJ G2c，后缀 `_C11SP`）
-
-`native_scalarEscape_anchor_of_NJ_C11SP`（PROVISIONAL[hNJ]）：CXSP G55
-`exists_guard_scalar_escape_CXSP` 的逐行孪生，坏序列的 anchor / fit / scalar failure 供给不变，
-G48 换成 G2a，`nr ≤ r` 换成 `r < nr`。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -35,15 +27,13 @@ private theorem guard_scaleMetric_congr_NJ_C11SP
   subst d
   rfl
 
-/-- **G2c（PROVISIONAL[hNJ]）**：G55 `exists_guard_scalar_escape_CXSP` 的 native 孪生（guard 前提
-`nr ≤ r` 换成 `r < nr`，G48 调用换成 G2a `native_scalarEscape_of_NJ_C11SP`）；其余逐行。 -/
 theorem native_scalarEscape_anchor_of_NJ_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hNJ :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -89,7 +79,7 @@ theorem native_scalarEscape_anchor_of_NJ_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -277,4 +267,4 @@ theorem native_scalarEscape_anchor_of_NJ_C11SP
       (htlim.comp hφ.tendsto_atTop) hanchorPrimary hanchorDist hfailurePrimary
     exact hout
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

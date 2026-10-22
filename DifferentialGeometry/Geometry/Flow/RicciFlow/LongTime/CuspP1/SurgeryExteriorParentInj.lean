@@ -3,17 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryKerne
 
 set_option autoImplicit false
 
-/-!
-# CP1-D8 (G2a): exterior sphere-cut injectivity
--/
-
 noncomputable section
 open Set Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
 open DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology
 open scoped Manifold ContDiff unitInterval
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -85,7 +81,6 @@ theorem injective_coreComponent_exterior_CPD8 {P Q D N : OrientedThreeStage.{u}}
     (continuous_subtype_val.subtype_mk _)⟩
   have : ConnectedSpace K :=
     isConnected_iff_connectedSpace.mp (isConnected_connectedComponentIn_iff.mpr (hcoreA hz))
-  -- punctured core
   have hpc : ∀ y : K, y.1.1 ∈ T.puncturedCore := by
     intro y hmem
     obtain ⟨a, w, hw, hwy⟩ := mem_iUnion.mp hmem
@@ -127,4 +122,4 @@ theorem injective_coreComponent_exterior_CPD8 {P Q D N : OrientedThreeStage.{u}}
   have h2 : Function.Injective (FundamentalGroup.map (subsetToAmbient K) (ι ⟨z, hzC⟩)) := hK
   exact injective_comp_CPD2 ι (subsetToAmbient K) _ h1 h2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,25 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ForwardWindowD
 
 set_option autoImplicit false
 
-/-!
-# CH12-S89 / G3: the bridge in the S45 per-time shape (`fs`, `postStage`)
-
-`hlift_Ioo_of_Ico_S89`: an `Ico` lift datum of `F.tower.history n` at the single time `t` (the
-dyadic time = the left end of the `fs`-window `Icc t (2 t)`), together with the post-side scalar
-`≤ 0` of `f(ball R)` at `t`, gives the `Ioo` datum (`a' < t`) with the same HEq clause.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem metricScalarAt_heq_S89 {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric)
     (gB : B.Metric) (hg : HEq gA gB) (x : A.Carrier) (y : B.Carrier) (hxy : HEq x y) :
@@ -31,7 +23,7 @@ theorem metricScalarAt_heq_S89 {A B : OrientedThreeStage.{u}} (h : A = B) (gA : 
   rw [eq_of_heq hg, eq_of_heq hxy]
 
 theorem hlift_Ioo_of_Ico_S89 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (S : Set X)
     (hSne : S.Nonempty) (W : Set ℝ) (w : ∀ r : ℝ, r ∈ W → X → (postStage F.observation r).Carrier)
     (s : ℝ) (hs : s ∈ W) (hs0 : 0 ≤ s)
@@ -107,4 +99,4 @@ theorem hlift_Ioo_of_Ico_S89 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hat (fun r hr => if h : r ≤ s then hcov r hr h else hat.trans (not_le.mp h).le) htb hb stages φ hφ hheq hnegC
   exact ⟨n, first', last', ordered', a', b, ha', htb', hb', stages', φ', hφ', hheq'⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

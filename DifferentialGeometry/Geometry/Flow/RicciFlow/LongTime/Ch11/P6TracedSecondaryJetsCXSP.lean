@@ -4,28 +4,19 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Sca
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：实际 secondary traced region 的 whole-ball Shi jets
-
-先固定 θ/K0，再选择全部阶数的 J；history/query 随后。
-实际调用 A11b common-flow/whole-ball Shi，取 s=1/(2√Rn)、τ=4θ、C0=K0/4。
-保留原 history，允许 birth/horizon；不添加 Good、Dt 或 ratio 前提。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 原 history 的 traced unit ball 给物理半球及其 normalized metric 的统一 jets。 -/
 theorem exists_secondary_jets_of_traced_region_CXSP
     (θ K0 : ℝ) (hθ : 0 < θ) (hK0 : 0 < K0) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
@@ -89,13 +80,12 @@ theorem exists_secondary_jets_of_traced_region_CXSP
       rw [pow_add, Real.sq_sqrt hRn.le]
       ring
 
-/-- 从新 TimeCore 与实际 chain 直接生产 normalized secondary jets；J 先于 L。 -/
 theorem exists_prepared_time_secondary_jets_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -142,6 +132,6 @@ theorem exists_prepared_time_secondary_jets_CXSP
     y dCenter hdCenter hfit hcenter hlower hupper
   exact ⟨htr, fun hRn m z hz => (hJ H t y Rn hRn htr m z hz).2⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

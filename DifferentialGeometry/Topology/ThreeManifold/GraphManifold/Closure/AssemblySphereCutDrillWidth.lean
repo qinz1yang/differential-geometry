@@ -1,43 +1,24 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreSeparatedWidth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreCollarAvoidance
 
-/-!
-# Chapter-14 assembly, L2-relative DRILL (a): one collar width for a drilled presentation with ports
-
-Lane ASM-L2b, row DRILL (relative fibre drilling; handback `build-logs/worker-ASM-L2.md` §2(a)).
-The closed drilling `RawGraphPresentation.exists_rawFibreExcision` (`Closure/RawFibreExcision.lean:39`)
-shrinks only the pairing collars (`exists_fibreSeparatedWidth`, `Closure/FibreSeparatedWidth.lean:45`)
-because a closed carrier has no ports. With ports, the external collars of the cut carrier and of
-the carrier itself must avoid the drilled tube as well; this file gives ONE width `δ` for all of
-them, so that the retained ports are reparametrized by the same recorded shrinking
-`p ↦ (p.1, δ • p.2)`.
-
-* `halfSpaceScale_comp`, `shrinkHalfCollar_apply_of_le`: shrinking by a smaller width factors
-  through shrinking by a larger one.
-* `isCompact_image_closedRadius`: the closed radius-two tube of a regular fibre tube is compact.
-* `exists_fibreRelativeWidth`: the common width.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- Two half-space scalings compose to the scaling by the product. -/
 theorem halfSpaceScale_comp {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : 0 < δ') (s : EuclideanHalfSpace 1) :
     halfSpaceScale hδ (halfSpaceScale hδ' s) = halfSpaceScale (mul_pos hδ hδ') s := by
   change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (δ * (halfSpaceScale hδ' s).1 0) =
     DifferentialGeometry.Topology.Manifold.halfSpaceOneLift ((δ * δ') * s.1 0)
   rw [halfSpaceScale_coord, mul_assoc]
 
-/-- Shrinking a half collar by a smaller width factors through the shrinking by a larger width. -/
 theorem shrinkHalfCollar_apply_of_le {N : Type*} [TopologicalSpace N] {H : Type*}
     [TopologicalSpace H] {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H} [ChartedSpace H N]
     {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : 0 < δ')
@@ -51,7 +32,6 @@ theorem shrinkHalfCollar_apply_of_le {N : Type*} [TopologicalSpace N] {H : Type*
   change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (δ' * p.2.1 0) = DifferentialGeometry.Topology.Manifold.halfSpaceOneLift ((δ * (δ' / δ)) * p.2.1 0)
   rw [hm]
 
-/-- The closed radius-two tube of a regular fibre tube is compact. -/
 theorem isCompact_image_closedRadius {N : Type*} [TopologicalSpace N] {H : Type*}
     [TopologicalSpace H] {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H} [ChartedSpace H N]
     (ψ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) J (PlaneLift.{u} × Circle) N ∞)
@@ -73,7 +53,6 @@ theorem isCompact_image_closedRadius {N : Type*} [TopologicalSpace N] {H : Type*
   exact hp.image_of_continuousOn (ψ.contMDiffOn.continuousOn.mono
     (fun p hp => h3 (by change ‖p.1.down‖ ≤ 2 at hp; change ‖p.1.down‖ ≤ 3; linarith)))
 
-/-- Pointwise avoidance by a shrunk collar passes to every smaller width. -/
 theorem shrinkHalfCollar_notMem_of_le {N : Type*} [TopologicalSpace N] {H : Type*}
     [TopologicalSpace H] {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H} [ChartedSpace H N]
     {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : 0 < δ') (hδδ' : δ' ≤ δ)
@@ -85,7 +64,6 @@ theorem shrinkHalfCollar_notMem_of_le {N : Type*} [TopologicalSpace N] {H : Type
   apply hav
   exact halfSpaceScale_mem (div_pos hδ' hδ) ((div_le_one hδ).mpr hδδ') hp
 
-/-- The target of a shrunk collar avoids a set that its points avoid. -/
 theorem shrinkHalfCollar_target_subset_compl {N : Type*} [TopologicalSpace N] {H : Type*}
     [TopologicalSpace H] {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H} [ChartedSpace H N]
     {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
@@ -100,9 +78,6 @@ theorem shrinkHalfCollar_target_subset_compl {N : Type*} [TopologicalSpace N] {H
   have h := hav ((shrinkHalfCollar hδ c).symm x) hp
   exact (shrinkHalfCollar hδ c).toPartialEquiv.right_inv hx ▸ h
 
-/-- **One width for a drilled presentation with ports.** A single `δ ∈ (0, 1]` shrinks the pairing
-collars and the external collars of the cut carrier off the closed radius-two tube, and the external
-collars of the carrier off the transported closed radius-two tube. -/
 theorem exists_fibreRelativeWidth {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
       (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
@@ -121,7 +96,6 @@ theorem exists_fibreRelativeWidth {W : CompactCarrier.{u}} (G : RawGraphPresenta
   let T := φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2}
   let ψ := G.transportRegularFibreTube φ h3 hI
   let TW := ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2}
-  -- the cut-side family: pairing collars and external collars of the cut carrier
   let c : (Fin G.pairing.count × Bool) ⊕ Fin G.externalCount →
       PartialDiffeomorph halfCollarModel G.cutCarrier.model
         (Torus × EuclideanHalfSpace 1) G.cutCarrier.Carrier ∞ :=
@@ -181,4 +155,4 @@ theorem exists_fibreRelativeWidth {W : CompactCarrier.{u}} (G : RawGraphPresenta
   exact shrinkHalfCollar_target_subset_compl hδ hδ1 (G.external.source_eq j)
     (shrinkHalfCollar_notMem_of_le hδ₂ hδ hδδ₂ (G.external.collar j) (hav₂ j))
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

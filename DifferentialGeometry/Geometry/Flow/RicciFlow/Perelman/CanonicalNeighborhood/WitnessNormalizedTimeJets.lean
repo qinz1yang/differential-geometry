@@ -1,21 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessPullbackTimeTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section ChainRule
-
 
 theorem hasDerivWithinAt_rescaled_time_tower
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -48,7 +46,6 @@ private local instance normalizedTimeSourceC1 : IsManifold I 1 N :=
 private local instance normalizedTimeTargetC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 def rescaledTensorTimeTower
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := N) (n := ∞) 2)
     (t Q : ℝ) (q : ℕ) (s : ℝ) : Tensor0SField (I := I) (M := N) (n := ∞) 2 :=
@@ -66,7 +63,6 @@ theorem hasDerivWithinAt_rescaledTensorTimeTower
   have hd := hasDerivWithinAt_rescaled_time_tower (fun q r => A q r y) t Q hmap
     (fun q r hr => hA q r hr y) q s hs
   exact hd
-
 
 theorem exists_uniform_rescaled_pullback_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
@@ -161,6 +157,6 @@ theorem MetricComparisonOn.jet_eq_of_genuine_towers
 
 end Comparison
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

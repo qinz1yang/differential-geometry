@@ -1,43 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RecentNodePhysicalSupport
-
-/-!
-# S-CH11-FIX12 port of astra `EventLocalWeightedTemporalSupport`（`PortC11P`）
-
-来源：donor `EventLocalWeightedTemporalSupport.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* 陈述里的 `ℝ≥0` 需要 `open scoped NNReal`（donor 漏开；否则 `(Cderiv : ℝ≥0)` 被当成 `ℝ ≥ 0`，
-  "failed to synthesize `LE Type` / `OfNat Type 0`"，statement 级 5 处）→ 在 `open scoped` 行补上
-  `NNReal`；
-* `open private exists_nonpositive_clock_upper_support from …DistinctPoleWeightedTemporalSupport`：
-  原路径已是 S-CH11-FIX9 的 port + shim（private 声明在 `…PortC11P`）→ 改指 `…PortC11P`；
-* 以下全部与同作者的 `DistinctPoleWeightedTemporalSupport`（FIX9 G12/G13 的 port）里的同一段代码
-  同类、同修法：
-  - `hshifted` 的 `linarith`：`-2 * v ^ 3 / r ^ 2` 与 `2 * v ^ 3 / r ^ 2` 被当成不同原子 → 先给
-    `hneg : -2 * v ^ 3 / r ^ 2 = -(2 * v ^ 3 / r ^ 2)`；`hLfloor` 里的 `simpa only [neg_div]` →
-    `exact (le_of_eq (by ring)).trans (WithTop.coe_le_coe.mp hh)`；
-  - 主证明里 `hstart` / `hend`（来自 `hSupport` 的 `let last := …`，已被 zeta 归约）与后文 let 变量
-    `last` / `first` 在 `simp only` / `simpa only` 里不匹配 → 先 `have hstart' : gamma ⟨last, hle,
-    le_rfl⟩ 0 = x := hstart`、`hend'`（defeq），`hlocalMin` / `hWcontact …` 的 simp 改用
-    `hstart'` / `hend'`；`hjetTransport` 末尾的 `simpa only [hLoriginal] using hlap` →
-    `rw [hLoriginal] at h; exact h`；
-  - `hnonnegative` 的 `unfold physicalWeightedCost; split_ifs`：unfold 之后是 `let …; if …`，
-    `split_ifs` 看不见 → 先 `dsimp only`；同处 `simpa only [WithTop.map_coe] using …`（`LE`
-    实例 `instLE` vs `instPreorder.toLE` 对不上）→ `rw [WithTop.map_coe]; exact …`；
-  - 未限定的 `continuousAt_riemannianEDistOf`（donor 没开 `Geometry.Riemannian`）→ 全名；
-    `hdistCont` 的 `simpa only [hGmetric] using hmetricCont.comp (…)`（`comp` 的 `f` 一阶近似统一
-    错）→ 显式 `ContinuousAt.comp (g := …) (f := …) (x := v)` 的 `hcomp` 再 `simpa`；
-    `hthresholdCont` 的 `fun_prop`（对 `ENNReal.ofReal` 无定理）→ 先证实值部分
-    `hreal` 再 `ENNReal.continuous_ofReal.continuousAt.comp hreal`；
-  - `harg` 的 `nlinarith only [hd]`（与目标只差 `ring`）→ `hd.trans_eq (by ring)`；
-  - `Iio_mem_nhds hE` 的 `.filter_mono nhdsWithin_le_nhds`（成员关系的点记号找不到）→
-    `nhdsWithin_le_nhds (Iio_mem_nhds hE)`；
-  - `hmv` 的 `dsimp only [m]` 之后目标里是 let 变量 `M`，`rw [hMvalue]` 找不到 → `dsimp only [m, M]`；
-* 陈述里只出现、证明不引用的 binder（`hf` / `hl`，共 4 个 theorem 各 2 处）加 `_` 前缀（unusedVariables）。
-
-原路径 `EventLocalWeightedTemporalSupport` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -45,10 +7,10 @@ noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 open private exists_nonpositive_clock_upper_support from
@@ -1260,5 +1222,4 @@ theorem distinct_pole_initializer_receives_event_local_half_clock_support
     a, has, hat, hclock, hstage, hpast, q, L, hcost, hminimum, hbootstrap,
     psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

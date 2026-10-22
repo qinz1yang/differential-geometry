@@ -2,43 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceApplications
 import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
-/-!
-# Selection and the LC86 cover at the curvature scale
-
-The proved selection and multiplicity kernels are bound to the actual curvature scale
-`R_p = curvatureRadius g p` (`Geometry/Collapse/CurvatureScale.lean`) of a smooth metric `g` on a
-compact connected manifold, with the distance induced by `g` (`inducedMetricSpace g`,
-`Geometry/Metric/Distance/InducedMetricSpace.lean`). The scale is `ρ p = c R_p` for a constant
-`c > 0`; nothing about the cover is assumed.
-
-* T1 (the scale): `ρ` is positive (`toReal_curvatureRadius_pos`), `c`-Lipschitz for `g`
-  (`abs_curvatureScale_sub_le`, `lipschitzWith_curvatureScale`) and pinched between two positive
-  constants on a compact manifold (`exists_toReal_curvatureRadius_bounds`).
-* T2 (Ricci at the curvature scale): below `R_p` the Ricci curvature on the `g`-ball of radius `a`
-  is at least `(n - 1)(-a⁻²)` (`ricciBoundedBelowOn_of_lt_curvatureRadius`); on the enlarged
-  ball of radius `D ρ p` with `D c < 1` this is the bound `(n - 1)(-(D⁻¹ / ρ p)²)` consumed by LC86
-  (`ricciBoundedBelowOn_curvatureScale`).
-* T3 (LC63 at the curvature scale): `exists_finite_disjoint_curvatureScale_selection`, from
-  `Metric.exists_finite_disjoint_ball_selection` (`Topology/MetricSpace/VariableRadiusCover.lean`).
-* T4 (LC86 at the curvature scale): `exists_finite_curvatureScale_cover_of_subset` (centres in an
-  arbitrary set `S`), `exists_finite_curvatureScale_cover` (all of `M`) and
-  `exists_finite_curvatureScale_cover_riemannianBallOf` (every ball a `g`-ball), from the LC86
-  Riemannian adapter `exists_finite_scale_cover_of_ricci_bound`
-  (`Geometry/Comparison/Volume/RicciScaleMultiplicity.lean`) through its installation on the
-  induced metric (`exists_finite_scale_cover_of_ricci_bound_induced`). The multiplicity constant
-  `V_{-q²}(3C + 2Δ/3) / V_{-q²}(Δ/3)` with `q = (3C + 2Δ/3)⁻¹` depends only on `C`, `Δ` and the
-  dimension.
-
-Paper proof of T4: `ρ` is `c`-Lipschitz (A1 T5), so `Λ = c`. Since `c Δ ≤ 1/100` and
-`c C ≤ 1/4`, `D c ≤ 3/4 + 1/150 < 1` for `D = 3C + 2Δ/3`, hence the ball of radius `a = D ρ p`
-lies below the curvature scale `R_p`; A1 T1 gives `sec ≥ -a⁻²` on it, and the trace over an
-orthonormal complement gives `Ric ≥ (n - 1)(-a⁻²) = (n - 1)(-(q / ρ p)²)`.
-
-The finiteness hypothesis `∀ p, curvatureRadius g p ≠ ⊤` concerns `g` only; on a connected
-manifold it is equivalent to `¬ SectionalBoundedBelow g 0` (`curvatureRadius_eq_top_iff`,
-`curvatureRadius_ne_top_of_not_sectionalBoundedBelow`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -58,23 +21,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-! ### T1: the curvature scale `ρ = c R` -/
-
 omit [CompleteSpace E] in
-/-- Finiteness of every curvature scale from a point of somewhere-negative sectional curvature
-(the converse direction of `curvatureRadius_eq_top_iff`). -/
 theorem curvatureRadius_ne_top_of_not_sectionalBoundedBelow [ConnectedSpace M]
     {g : SmoothRiemannianMetric I M} (hneg : ¬ SectionalBoundedBelow g 0) (p : M) :
     curvatureRadius g p ≠ ⊤ :=
   fun htop => hneg ((curvatureRadius_eq_top_iff p).mp htop)
 
-/-- A finite curvature scale is a positive real number. -/
 theorem toReal_curvatureRadius_pos [T2Space M] (g : SmoothRiemannianMetric I M) {p : M}
     (hfin : curvatureRadius g p ≠ ⊤) : 0 < (curvatureRadius g p).toReal :=
   ENNReal.toReal_pos (curvatureRadius_pos g p).ne' hfin
 
 omit [CompleteSpace E] in
-/-- The scale `c R` is `c`-Lipschitz for the distance of `g` (A1 T5). -/
 theorem abs_curvatureScale_sub_le [ConnectedSpace M] (g : SmoothRiemannianMetric I M)
     (hfin : ∀ p, curvatureRadius g p ≠ ⊤) {c : ℝ} (hc : 0 ≤ c) (p q : M) :
     |c * (curvatureRadius g p).toReal - c * (curvatureRadius g q).toReal| ≤
@@ -83,7 +40,6 @@ theorem abs_curvatureScale_sub_le [ConnectedSpace M] (g : SmoothRiemannianMetric
   exact mul_le_mul_of_nonneg_left (abs_toReal_curvatureRadius_sub_le g hfin p q) hc
 
 omit [CompleteSpace E] in
-/-- The scale `c R` is `c`-Lipschitz for the metric induced by `g`. -/
 theorem lipschitzWith_curvatureScale [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (c : ℝ≥0) :
     letI := inducedMetricSpace g
@@ -91,8 +47,6 @@ theorem lipschitzWith_curvatureScale [T3Space M] [ConnectedSpace M]
   inducedMetricSpace_lipschitzWith_iff.2
     (abs_curvatureScale_sub_le g hfin c.coe_nonneg)
 
-/-- On a compact connected manifold with finite curvature scales, the real curvature scale is
-pinched between two positive constants. -/
 theorem exists_toReal_curvatureRadius_bounds [T3Space M] [ConnectedSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p, curvatureRadius g p ≠ ⊤) :
     ∃ a b : ℝ, 0 < a ∧ ∀ p : M,
@@ -107,11 +61,7 @@ theorem exists_toReal_curvatureRadius_bounds [T3Space M] [ConnectedSpace M] [Com
   · have h := hb (mem_image_of_mem _ (mem_univ p))
     simpa using h
 
-/-! ### T2: Ricci curvature below the curvature scale -/
-
 omit [CompleteSpace E] in
-/-- T2. Below the curvature scale, the `g`-ball of radius `a` has Ricci curvature at least
-`(n - 1)(-a⁻²)` (A1 T1 traced over an orthonormal complement). -/
 theorem ricciBoundedBelowOn_of_lt_curvatureRadius [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {p : M} {a : ℝ}
     (hR : ENNReal.ofReal a < curvatureRadius g p) :
@@ -121,9 +71,6 @@ theorem ricciBoundedBelowOn_of_lt_curvatureRadius [I.Boundaryless] [T2Space M]
   exact ricci_lower_of_sectionalBoundedBelowAt g x
     (sectionalBoundedBelowAt_of_lt_curvatureRadius g hR hx) v
 
-/-- T2 at the curvature scale. If `D c < 1`, then on the `g`-ball of radius `D ρ p`, where
-`ρ p = c R_p`, the Ricci curvature is at least `(n - 1)(-(D⁻¹ / ρ p)²)`: the Ricci hypothesis of
-the LC86 adapter with `q = D⁻¹`. -/
 theorem ricciBoundedBelowOn_curvatureScale [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {p : M} (hfin : curvatureRadius g p ≠ ⊤)
     {c D : ℝ} (hc : 0 < c) (hD : 0 < D) (hDc : D * c < 1) :
@@ -145,12 +92,6 @@ theorem ricciBoundedBelowOn_curvatureScale [I.Boundaryless] [T2Space M]
   rw [hκ]
   exact ricciBoundedBelowOn_of_lt_curvatureRadius g hRlt
 
-/-! ### T3: LC63 at the curvature scale -/
-
-/-- T3. LC63 for the radii `r p = c R_p` of the metric induced by `g`: a finite subfamily of
-centres in an arbitrary set `P` with disjoint balls, such that every ball centred in `P` meets a
-selected ball of at least half its radius, whose centre lies within three selected radii and whose
-quintuple contains it. -/
 theorem exists_finite_disjoint_curvatureScale_selection [T3Space M] [ConnectedSpace M]
     [CompactSpace M] (g : SmoothRiemannianMetric I M) (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤)
     (P : Set M) {c : ℝ} (hc : 0 < c) :
@@ -167,8 +108,6 @@ theorem exists_finite_disjoint_curvatureScale_selection [T3Space M] [ConnectedSp
     (fun p _ => mul_le_mul_of_nonneg_left (hab p).1 hc.le)
     (fun p _ => mul_le_mul_of_nonneg_left (hab p).2 hc.le)
 
-/-- T3 with every ball a `g`-ball and the distance of `g`: no metric structure occurs in the
-statement. -/
 theorem exists_finite_disjoint_curvatureScale_selection_riemannianBallOf [T3Space M]
     [ConnectedSpace M] [CompactSpace M] (g : SmoothRiemannianMetric I M)
     (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤) (P : Set M) {c : ℝ} (hc : 0 < c) :
@@ -184,8 +123,6 @@ theorem exists_finite_disjoint_curvatureScale_selection_riemannianBallOf [T3Spac
 
 end Normed
 
-/-! ### T4: LC86 at the curvature scale -/
-
 section Inner
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -195,8 +132,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
   [T3Space M] [ConnectedSpace M] [CompactSpace M]
 
-/-- The early constants force the enlarged LC86 ball below the curvature scale:
-`c Δ ≤ 1/100` and `c C ≤ 1/4` give `(3C + 2Δ/3) c < 1`. -/
 theorem curvatureScale_enlargement_lt_one {c Δ C : ℝ}
     (hsel : c * Δ ≤ 1 / 100) (hover : c * C ≤ 1 / 4) :
     (3 * C + 2 * (Δ / 3)) * c < 1 := by
@@ -204,11 +139,6 @@ theorem curvatureScale_enlargement_lt_one {c Δ C : ℝ}
   rw [h]
   linarith
 
-/-- T4 (LC86 at the curvature scale, centres in an arbitrary set `S`). For the scale
-`ρ p = c R_p` and the metric induced by `g`, with `c Δ ≤ 1/100` and `c C ≤ 1/4`: finitely many
-centres in `S` whose `Δρ/3`-balls are disjoint, whose `2Δρ`-balls contain every `Δρ`-ball centred
-in `S`, and such that every point lies in at most
-`V_{-q²}(3C + 2Δ/3) / V_{-q²}(Δ/3)` of the `Cρ`-balls, `q = (3C + 2Δ/3)⁻¹`. -/
 theorem exists_finite_curvatureScale_cover_of_subset
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤) (S : Set M)
     {c Δ C : ℝ} (hc : 0 < c) (hΔ : 0 < Δ) (hC : 0 ≤ C)
@@ -230,7 +160,6 @@ theorem exists_finite_curvatureScale_cover_of_subset
     hΔ hC (inv_nonneg.mpr hD.le) hsel hover
     (fun p _ => ricciBoundedBelowOn_curvatureScale g (hfin p) hc hD hDc)
 
-/-- T4, the plan's form (`A5 SEL`): the LC86 cover of the whole manifold at the curvature scale. -/
 theorem exists_finite_curvatureScale_cover
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤)
     {c Δ C : ℝ} (hc : 0 < c) (hΔ : 0 < Δ) (hC : 0 ≤ C)
@@ -247,7 +176,6 @@ theorem exists_finite_curvatureScale_cover
     exists_finite_curvatureScale_cover_of_subset g hfin univ hc hΔ hC hsel hover
   exact ⟨J, hJ, hdisj, fun p => hcover p (mem_univ p), hmult⟩
 
-/-- T4 with every ball a `g`-ball: no metric structure occurs in the statement. -/
 theorem exists_finite_curvatureScale_cover_riemannianBallOf
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤) (S : Set M)
     {c Δ C : ℝ} (hc : 0 < c) (hΔ : 0 < Δ) (hC : 0 ≤ C)

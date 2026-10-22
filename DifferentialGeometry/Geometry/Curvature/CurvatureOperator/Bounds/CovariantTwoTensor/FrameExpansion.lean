@@ -12,9 +12,7 @@ open DifferentialGeometry.TensorMetric
     riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
@@ -147,7 +145,6 @@ private lemma clm_apply_smul_sum
     R (∑ i ∈ s, c i • f i) = ∑ i ∈ s, c i • R (f i) := by
   rw [map_sum]
   exact Finset.sum_congr rfl (fun i _ => map_smul R (c i) (f i))
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma riemannOp_tensorCov_frame_expand

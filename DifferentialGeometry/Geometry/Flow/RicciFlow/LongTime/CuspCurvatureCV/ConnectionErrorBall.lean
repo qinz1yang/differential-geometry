@@ -2,31 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.Con
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.BallPullback
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
 
-/-!
-# IMS04 / O3 consumer（O-W-CURV, suffix `_CV`）：`↥ball` 上的 (I1)
-
-`cores.metric_error`（k = 0, 1，模型 `(model i).Carrier` 上）经
-`tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen` 限制到 `↥ball`，误差 tensor 与
-`ĝ_t = cores.pulledMetric_BD`、`h_B = cores.refMetric_BD` 的差逐点一致（`pulledMetric_inner_BD`），
-于是 `connection_difference_le_of_metric_error_CV` 给出 BOUNDARY 的 (I1)：
-
-`|difference (metricCov ĝ_t) (metricCov h_B) x u w|_{h_B}
-  ≤ 3/2 (1+2acc)³ acc · |u|_{h_B} |w|_{h_B}`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- `↥ball` 上 `(ĝ_t, h_B)` 的误差 tensor = `metric_error` 误差 tensor 的限制（`ofModel ∘ toModel`）。 -/
 theorem PersistentHyperbolicCores.ballError_eq_CV (cores : PersistentHyperbolicCores F K)
     (i : Fin cores.count) (t : ℝ) (ht : cores.start ≤ t) (hacc : cores.accuracy t < 1) :
     (fun z : ↥(cores.ballOpen_BD i t) =>
@@ -52,10 +39,6 @@ theorem PersistentHyperbolicCores.ballError_eq_CV (cores : PersistentHyperbolicC
     cores.pulledMetric_inner_BD i t ht hacc z]
   rfl
 
-/-- **(I1)（`↥ball` 上，`acc t ≤ 1/2`）**：`cores.metric_error` k = 0, 1 ⇒
-`|difference (metricCov ĝ_t) (metricCov h_B) x u w|_{h_B}
-  ≤ 3/2 (1+2acc)³ acc · |u|_{h_B} |w|_{h_B}`。
-形状与 `sqrt_curvature_pulled_le_BD` 的 `hconn` 逐字一致。 -/
 theorem PersistentHyperbolicCores.connection_difference_ball_CV
     (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ) (ht : cores.start ≤ t)
     (hacc : cores.accuracy t < 1) (hacc2 : cores.accuracy t ≤ 1 / 2)
@@ -91,4 +74,4 @@ theorem PersistentHyperbolicCores.connection_difference_ball_CV
   exact connection_difference_le_of_metric_error_CV _ _ x hacc2 (hk 0 (Nat.zero_le _))
     (hk 1 le_rfl) u w
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

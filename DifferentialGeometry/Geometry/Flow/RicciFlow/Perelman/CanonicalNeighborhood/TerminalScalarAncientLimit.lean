@@ -9,11 +9,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -550,4 +550,4 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_strongNeck_above
   obtain ⟨eps,⟨nk⟩⟩ := hj x hx t ht hhigh
   exact (nk.scalar_derivWithin_pos (hS n j) (hjreg x hx t ht hhigh)).le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -9,9 +9,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 noncomputable section
 open Set Filter MeasureTheory Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators Interval
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem stage_scalar_continuousOn
@@ -83,9 +83,9 @@ private theorem trace_scalar_abs_le
     show (3 : ℝ)^2=9 by norm_num] using
     scalar_abs_le_div_sq_of_rm_bound (H.stageMetric j.val s) (A.point j.val j.property.1 j.property.2) hr.ne' hb
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem trace_constant_action_integral_bound_core
@@ -167,7 +167,6 @@ private theorem trace_constant_action_integrable_bound
     (∫ s in l..b, f s) ≤ (6 / r ^ 2) * (b ^ 3 - l ^ 3)
   exact trace_constant_action_integral_bound_core hlb hcont hbound
 
-
 theorem BackwardPointTrace.exists_regularizedC1ActionValues_le_of_isRmControlled
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
@@ -244,7 +243,6 @@ theorem ObservedHistory.exists_short_low_action_seed_of_parabolicallyRmControlle
     linarith
   · nlinarith [sq_pos_of_pos hv]
 
-
 theorem ObservedHistory.exists_short_regularizedCost_upper_bound_of_parabolicallyRmControlledBall
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {r : ℝ} (h : H.isParabolicallyRmControlledBall t p r)
@@ -273,7 +271,7 @@ theorem ObservedHistory.exists_short_regularizedCost_upper_bound_of_parabolicall
     H.regularizedCost_le_of_competitor (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat)
       t B 0 v p _ hmemAC,hbound,hred,hneg⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -282,7 +280,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -372,6 +370,6 @@ theorem regularizedSpatialCost_ne_top_and_scaled_sub_sq_neg_of_cutoff_records
     simpa only [neg_div] using neg_le_neg hratio
   exact hneg.trans (hpreserve.1 j s hs x).2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

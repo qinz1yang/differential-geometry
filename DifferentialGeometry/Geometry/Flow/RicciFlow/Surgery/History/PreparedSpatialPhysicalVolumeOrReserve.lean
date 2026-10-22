@@ -1,44 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicyReserveQuality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequests
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequestsPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQueryReserve
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedSpatialPhysicalVolumeOrReserve`
-
-来源：donor `PreparedSpatialPhysicalVolumeOrReserve.lean`（Jui-Hui `chapter11-astra` @
-`a73e4bdbfd`）。donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement /
-definition / proof idea altered；不加 `set_option`）。patched-at-path：下游
-`PreparedSpatialBirthVolumeOrReserve` 对它做 `open private restricted_small_parabolic_curvature from`
-原路径，故不做 PortC11P + shim（原路径文本 = 本文件）：
-* **heartbeat exception (statement size), lead 04:0x**：主定理
-  `exists_surgery_with_physical_requests_and_test_volume_or_reserve` 的陈述本身约 500 行，单是
-  陈述就吃 120000–160000 heartbeats（证明换 `sorry` 后 `maxHeartbeats 160000` 过、`120000` 不过），
-  整条（陈述 + 证明）实测在 300000–400000 之间（`300000` 不过、`400000` 过）→ 该声明前加
-  `set_option maxHeartbeats 400000 in`（逐声明、不整文件）。已做的瘦身尝试：
-  `obtain ⟨…⟩ := <term>` 全部改成 `have h := <term>; obtain ⟨…⟩ := h`，`refine ⟨F, q, κ, …⟩`
-  之后 `clear` 掉 14 个只在前半用到的大假设；仍达不到 200000；陈述不可拆（donor 陈述原样）；
-* 裸名 `volume`（2 处陈述）与 `SpatialCanonicalWitness` / `normalizedDatum`（statement 级）在本树
-  unknown identifier（`open` 不传递）→ `MeasureTheory.volume`（折行）与补两行 `open`（同 Requests）；
-* `hObservation` 里 `unfold ObservationTower.observe; rw [Nat.ceil_natCast]`：motive 不 type
-  correct（`atIndex _a ↑n ⋯ ⋯` 里的证明项依赖 `_a`）→ `simp only [ObservationTower.observe,
-  Nat.ceil_natCast]` 再 `rfl`；
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
@@ -49,16 +27,15 @@ open private cast_point cast_point_heq ball_mem_iff_of_metric_heq
 open private extended_restricted_controlled_ball from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 
-/-- Restrict the original analytic seed without changing its physical radius or stronger trace normalization. -/
 private theorem restricted_small_parabolic_curvature
     (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
     (t : Icc (0 : ℝ) (H.restrict a).horizon)
     (p : ((H.restrict a).stageAt t).Carrier)
     (p' : (H.stageAt (lift_restricted_time H a t)).Carrier) (hp : HEq p p')
     {r : ℝ}
-    (hseed : GC.LongTime.hasSmallParabolicCurvature H
+    (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H
       (lift_restricted_time H a t) p' r) :
-    GC.LongTime.hasSmallParabolicCurvature (H.restrict a) t p r := by
+    DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H.restrict a) t p r := by
   obtain ⟨hr, s, hst, hleft, htraces⟩ := hseed
   let s' : Icc (0 : ℝ) (H.restrict a).horizon :=
     ⟨s.1, s.2.1, hst.trans t.2.2⟩
@@ -78,8 +55,6 @@ private theorem restricted_small_parabolic_curvature
     restrict_trace_controlled H a s' t hs't hxx' A hA⟩
 
 set_option maxHeartbeats 400000 in
--- heartbeat exception (statement size ~500 lines: 120k-160k heartbeats alone), lead 04:0x
-/-- One genuine request chain retains its physical records and resolves every small test by volume or the same pre-fine reserve. -/
 theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
@@ -314,7 +289,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
     let mcut : ℕ → ℕ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
     ∃ W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n),
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -611,7 +586,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
            c ^ 2 / M < T - (S.state j).shift) ∧
           ∀ (A : ℝ), 0 < A →
           ∀ (p x : (H.stageAt T).Carrier),
-            GC.LongTime.hasSmallParabolicCurvature H T p r →
+            DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
@@ -698,7 +673,6 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
   have hoffset (n : ℕ) : (S.state (n + 1)).offset = (S.state n).history.eventCount :=
     (hState n).2.2.2.2.1
   clear hState initialControl
-  -- Abstract the volume transport after extracting the chain clock equalities.
   as_aux_lemma =>
     intro n H T r hr hT hsmall σ
     have hRadiusDiagonal : q.neckRadius T =
@@ -750,7 +724,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
     let xR := cast_point hstage.symm x
     have hpR : HEq pR p := cast_point_heq hstage.symm p
     have hxR : HEq xR x := cast_point_heq hstage.symm x
-    have hseedR : GC.LongTime.hasSmallParabolicCurvature (H.restrict u) tR pR r :=
+    have hseedR : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H.restrict u) tR pR r :=
       restricted_small_parabolic_curvature H u tR pR p hpR hseed
     have htestR : (H.restrict u).isParabolicallyRmControlledBall tR xR ρ :=
       restricted_controlled_ball H u tR xR x hxR htest
@@ -784,4 +758,4 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
         exact hreserve'
       · simpa only [hVolumeX ρ, hVolumeX ρ'] using hratio
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

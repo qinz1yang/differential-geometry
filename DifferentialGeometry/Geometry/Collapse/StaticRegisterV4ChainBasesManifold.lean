@@ -1,26 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsB
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainBasesManifold
 
-/-!
-# The manifold-level threshold-5 submersions on the closed rows' source, on the final family
-
-Lane S-BASES-KER, group G10 (closed binding). `ClosedBases74 S = Gaf02Bases S.chain.toChain
-S.chain.rough` carries `π_jE : U_j → W_j` as a smooth submersion into the manifold `W_j`
-(`Gaf02Bases.final_submersion_manifold_circle/edge/slim_BAS`, models `ℝ², ℝ, ℝ`).
-
-* `ClosedChainEZRowsSource_RGC.final_submersion_manifold_BAS`: the three statements at the
-  source's own `bases74`;
-* `eventually_final_submersion_manifold_rowsSourceZ_BAS`: consumer on the final closed family at
-  register V4's strategy, tail form `∀ᶠ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,8 +23,6 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- **The manifold-level threshold-5 submersions of the rows source** (at its own `bases74`),
-all three stages. -/
 theorem final_submersion_manifold_BAS (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
     (∀ (y₀ : ↥(S.chain.toChain.finalBase_BAS 0)) (p : M.X)
       (hp : p ∈ gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 0),
@@ -54,10 +39,6 @@ theorem final_submersion_manifold_BAS (S : ClosedChainEZRowsSource_RGC K R M δ 
 
 end ClosedChainEZRowsSource_RGC
 
-/-- **Consumer: the manifold-level threshold-5 submersions on the final family** (register V4's
-strategy, tail form `∀ᶠ`): for every register, on every tail member (a nonempty model), for every
-base point, a rows source with that base point whose threshold-5 maps `π_jE : U_j → W_j` are
-smooth submersions into the manifolds `W_j`. -/
 theorem eventually_final_submersion_manifold_rowsSourceZ_BAS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

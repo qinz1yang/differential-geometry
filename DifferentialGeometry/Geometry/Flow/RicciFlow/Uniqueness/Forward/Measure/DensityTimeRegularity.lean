@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.Smoo
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Manifold Set
@@ -74,4 +74,4 @@ theorem forward_uniqueness_density_dot_continuous
     simpa only [Function.comp_def] using hcomp
   exact hc.congr fun x => (hdens x).deriv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

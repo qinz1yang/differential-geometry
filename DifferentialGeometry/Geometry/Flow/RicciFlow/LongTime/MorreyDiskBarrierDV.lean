@@ -1,33 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskBarrierDV
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaAT
 
-/-!
-# G4'（S-A10-DERIV，Route W）：`morreyLeastArea` 上的 C¹ barrier 装配
-
-`ExteriorDiskBarrierDV` 的类无关核心 `exists_C1_barrier_of_transport_DV` 在 Route W 的
-competitor 类（弱 Jordan trace + `range ⊆ W s` + riemannian-Lipschitz；与
-`morreyLeastArea`（S-A08-ATTAIN，`MorreyLeastAreaAT.lean`）逐字一致）下的特例。
-面积函数 `A` 以显式参数给出，用 `hAeq : A s = morreyLeastArea (postMetric O s) (W s) (γ s hs)`
-（`T ≤ s`）连接，所以不依赖 S-A08-ATTAIN 尚未冻结的流版本 `morreyArea`。
-没有新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ContDiff Bundle Manifold ENNReal NNReal
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- Route W 的 G4：Morrey 类（Lipschitz + weak Jordan trace）最小面积 `A` 的 C¹ barrier。 -/
 theorem exists_C1_barrier_morreyLeastArea_of_transport_DV
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) {A : ℝ → ℝ}
@@ -80,4 +68,4 @@ theorem exists_C1_barrier_morreyLeastArea_of_transport_DV
   · filter_upwards [hspan] with s hs hsS
     exact ⟨hsS, hs hsS⟩
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

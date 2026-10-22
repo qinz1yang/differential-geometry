@@ -1,14 +1,11 @@
 import DifferentialGeometry.Topology.Homotopy.CubePrism
 
-
-
 noncomputable section
 
 open Set Function
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
-
 
 theorem cubePrismRetract_time_zero (n : ℕ)
     (z : unitInterval × (Fin (n + 1) → unitInterval))
@@ -20,7 +17,6 @@ theorem cubePrismRetract_time_zero (n : ℕ)
   apply Subtype.ext
   change 2 - (2 - z.1.val) / cubePrismScale n z = 0
   rw [hd, sub_self]
-
 
 theorem cubePrismRetract_position_boundary (n : ℕ)
     (z : unitInterval × (Fin (n + 1) → unitInterval))
@@ -40,8 +36,6 @@ theorem cubePrismRetract_position_boundary (n : ℕ)
   rw [← hcoord]
   exact cubeRadius_coordinate_le n _ i
 
-
-
 theorem cubePrismRetract_image (n : ℕ)
     (z : unitInterval × (Fin (n + 1) → unitInterval)) :
     (cubePrismRetract n z).1 = 0 ∨
@@ -49,7 +43,6 @@ theorem cubePrismRetract_image (n : ℕ)
   rcases le_total (cubeRadius n z.2) (1 - z.1.val / 2) with h | h
   · exact Or.inl (cubePrismRetract_time_zero n z h)
   · exact Or.inr (cubePrismRetract_position_boundary n z h)
-
 
 theorem cubePrismRetract_idempotent (n : ℕ)
     (z : unitInterval × (Fin (n + 1) → unitInterval)) :

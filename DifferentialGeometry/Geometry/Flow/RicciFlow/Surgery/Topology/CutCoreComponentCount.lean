@@ -6,7 +6,7 @@ noncomputable section
 open Set Function
 open scoped _root_.Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
 
@@ -122,4 +122,4 @@ theorem card_connectedComponents_core_le (X : SmoothCutCapTransition P Q D N) :
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

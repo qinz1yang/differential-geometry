@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvivalVariableThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepProducerAppendC12X
 
-/-!
-# Deep uniform backward-neck producer (C12X, S16 round 3, O-C12X-S16K G1b)
-
-The record backward necks of the main chain come from
-`exists_threshold_uniform_selected_neck_append_backward`
-(ST/ProspectiveNeckSurvivalVariableThreshold), used by CT/PreparedHistoryCutoff.  Its private
-convergence step already exposes depth-two historical rows (`S` on `[-2, 0]`, metric identification
-for every time, `time first ≤ s - 2 / scale`) converging to the shrinking cylinder on `[-3/2, 0]`.
-Hence for every depth factor `1 < θ < 3/2` the same argument yields jets and parabolic closeness
-on `[-θ, 0]` (`eventually_exists_neck_time_difference_jets_on_Icc_of_spatial_convergence`), and
-`NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X` assembles the deep backward neck.
-
-* `exists_threshold_uniform_selected_neck_append_backwardDeep_C12X`: the deep uniform producer
-  (main instance `θ = 5/4`, the record contract `DeepBackwardNecks_C12X (5/4)` of S16G G5).
-
-No tracked file is changed; the private convergence theorem is reused via `open private`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Function Bundle Manifold DifferentialGeometry
@@ -26,15 +8,13 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open private prospective_neck_convergence_improving_of_threshold_ratio from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvivalVariableThreshold
 
-/-- Deep analogue of the private subsequence step of
-`exists_threshold_uniform_selected_neck_append_backward` (depth factor `1 < θ < 3/2`). -/
 private theorem exists_subsequence_selected_neck_append_backwardDeep_C12X
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -166,7 +146,6 @@ private theorem exists_subsequence_selected_neck_append_backwardDeep_C12X
     ⟨eta', heta', hclose⟩ Zd hZd ⟨etaD, hetaD, hcloseD⟩
   exact ⟨N', hN', ⟨D⟩⟩
 
-/-- Deep analogue of the private uniform (contradiction) step. -/
 private theorem selected_neck_append_backwardDeep_uniform_C12X
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (htol : 0 < tol) (htolsmall : tol ≤ 1 / 1000)
@@ -289,10 +268,6 @@ private theorem selected_neck_append_backwardDeep_uniform_C12X
   obtain ⟨N', hN', hB⟩ := hn
   exact hbad (ind n) ⟨N', hN', hB⟩
 
-/-- **Deep uniform backward-neck producer** (route β, S16 round 3).  Same hypotheses and
-quantifier order as `exists_threshold_uniform_selected_neck_append_backward`; for a depth factor
-`1 < θ < 3/2` (main instance `θ = 5/4`) the selected neck carries a deep backward neck
-`IncomingBackwardNeckDeep_C12X … θ` (whose depth-one part is the old backward neck). -/
 theorem exists_threshold_uniform_selected_neck_append_backwardDeep_C12X
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (htol : 0 < tol) (htolsmall : tol ≤ 1 / 1000)
@@ -377,6 +352,6 @@ theorem exists_threshold_uniform_selected_neck_append_backwardDeep_C12X
     hderiv hfinal hpinch hpinchFinal hcap center precision order d w Jbig hJbig hzero hmark
     η m O hη hm hscale (hη.trans hηδ) (hkm.trans hm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

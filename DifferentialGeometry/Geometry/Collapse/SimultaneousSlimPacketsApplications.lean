@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
 
-/-!
-# Consumer: slim cutoffs equal one on their covering balls (LPA06's slim cutoff field)
-
-From `eventually_simultaneous_local_cover_with_slim_and_edge_packets`: on ONE tail and scale, the
-finite slim family `Js` covers every slim one-stratum point (`B(p, Δρ(p)) ⊆ B(j, 2Δρ(j))`), and at
-every slim centre the LC85 cutoff is a smooth compactly supported function with values in
-`[0, 1]`, equal to one on the covering ball `B(j, 2Δρ(j))` and supported in `B(j, 2·10⁶Δρ(j))`
-(A:30606–30625).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -39,7 +29,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer: slim cutoffs on the covering balls.** See the module docstring. -/
 theorem eventually_slim_cutoffs_on_covering_balls
     (hdim : Module.finrank ℝ E = 3) {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

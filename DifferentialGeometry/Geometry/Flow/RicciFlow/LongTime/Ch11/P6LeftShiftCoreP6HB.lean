@@ -1,28 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LocalizedTransferP6ST2
 
-/-!
-# hbd 左移路线的核心（O-CH11-HREST2 G1a，后缀 `_P6HB`）
-
-HREST G3 `canonicalLateCore_of_normalizedS_hclos4_P6HR` 的 `hbd` 槽（(S) `σ k = time (i k).succ` ∨
-(H°) `time last < horizon = σ k`）走左移路线。本文件给两条与 tower 无关的核心引理：
-
-* **`stage_localizedBad_P6HB`**（单 history，(S) 的局部化）：stage 时刻 `σ = time i.succ` 的 post 点 `y`
-  （`hsel : ¬ Good ε C1 C2 Ctime`），post-cover 二分：cap-model 支由 **`hcapW`** 收口
-  （`false_of_stage_cap_P6S2`）；crossing 支取 **`hfoot`** 的 `BufferedFootprintData_P6ST2` `D`，
-  STAB2 G1 transfer 的逆否（`frequently_not_fineMargin_P6ST2`）给 frequently fine-margin 坏
-  `(D.v n, p')`；曲率比 `→ 1` 来自
-  `D.ratio_tendsto_one`；seed distance 来自 **`hcen`**（种子中心位移：任意 `η > 0`，eventually
-  `d_{D.v n}(seed, p') ≤ d_σ(seed, y) + η`）。结论是 CX-STAGE 的 `LeftLocalizedBadAt_CXST`，seed distance
-  用 `dite` 取 seed trace 的逐时刻点（区间 `[aSeed, Tn]` 外取 `0`；stage 可空，不能取任意默认点，
-  故不直接调用 `stage_class_localizedBad_P6ST2`，证明照其改写）。
-* **`rerun_data_of_localized_P6HB`**（序列层，对坏点谓词 `Bad` 与左端 `lo` 泛型，(S)/(H°) 共用）：selection
-  数据（`hbd` 前缀：`hgood` 阈值 `4R`、`hwin hwin' hroom hradii`）+ 逐项局部化坏点 ⇒ 子列
-  `φ k = 2(k+N)+2` 上的**重跑数据**：`lo < t < σ`、`Bad`、`R' := scalar(t, z)`、`k+1 < R'`、新 `hgood`
-  （窗口 `L/2`、**阈值 `8R'`**，P6BND2 `leftShift_rerun_P6S2`）、新 `hwin hwin' hroom hradii`
-  （由 CX-STAGE `localized_left_bad_sequence_CXST` 的 `R(σ−t) → 0`、`R'/R → 1` 推出）。
-无新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +8,7 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,9 +18,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-/-- **(S) 的局部化（单 history）**：见文件头。`hcapW`（S-a）+ `hfoot`（footprint 合同）+ `hcen`（种子中心
-位移）+ `hsel` ⇒ `σ` 左侧的 localized fine-margin 坏点（曲率比任意接近 1、seed distance 余量
-`L/(4√R)`）。 -/
 theorem stage_localizedBad_P6HB (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 ηfine C1f C2f m : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
     (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) (hle : ηfine ≤ neckModelTolerance (ε / 2))
@@ -142,10 +116,6 @@ end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-/-- **重跑数据（序列层，对 `Bad` / `lo` 泛型）**：见文件头。尾部 `N`（`hwin` 取 `T = 1` ⇒ `aSeed < σ`；
-`L → ∞` ⇒ `L > 0`）、子列 `φ k = 2(k+N)+2`；CX-STAGE `localized_left_bad_sequence_CXST`（左端
-`max aSeed lo`）选坏点 `(t k, z k)`；P6BND2 `leftShift_rerun_P6S2` 给阈值 `8R'` 的新 `hgood`；新窗口条件由
-`R(σ−t) → 0`、`R'/R → 1`、`R/2 ≤ R'` 推出。 -/
 theorem rerun_data_of_localized_P6HB {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Bad : ∀ k (t : Icc (0 : ℝ) (Kh k).horizon), ((Kh k).stageAt t).Carrier → Prop}
     (Tn aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k)
@@ -329,4 +299,4 @@ theorem rerun_data_of_localized_P6HB {Kh : ℕ → ObservedHistory.{u}} {ε C1 C
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

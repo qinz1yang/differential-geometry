@@ -4,13 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.Metric.L2Product
 
-/-!
-# The regular-zero factor of an exact metric splitting
-
-The zero fibre keeps its actual subtype metric and receives the finite regular-zero atlas.
-The metric is the actual pullback by the inclusion, with one derivative of regularity lost.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter Manifold WithLp

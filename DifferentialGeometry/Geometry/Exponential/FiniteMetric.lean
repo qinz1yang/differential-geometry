@@ -52,7 +52,6 @@ theorem contMDiffOn_expMap (hr : 1 ≤ r) :
     Bundle.contMDiff_proj (TangentSpace I)
   exact hproj.comp_contMDiffOn hflow
 
-
 end Bundle.ContMDiffRiemannianMetric
 
 end

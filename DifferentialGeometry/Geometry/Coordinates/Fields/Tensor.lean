@@ -24,14 +24,11 @@ variable
   {n : WithTop ℕ∞}
   {u : Set M}
 
-
 abbrev FrameTensor0SField (s : Nat) :=
   (x : M) -> Tensor0SBundle.Tensor0SSpace (𝕜 := 𝕜) s I x
 
-
 abbrev FrameTensorRSField (r s : Nat) :=
   (x : M) -> Tensor0SBundle.TensorRSSpace (𝕜 := 𝕜) r s I x
-
 
 def coframeInFrame
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -46,7 +43,6 @@ omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
     (x : M) (i : Idx) (v : TangentSpace I x) :
     coframeInFrame frame hframe x i v = hframe.coeff i x v := by
   rfl
-
 
 def tensor0SComponentInFrame {s : Nat}
     (T : FrameTensor0SField (I := I) (M := M) s)
@@ -83,7 +79,6 @@ omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
     tensor0SComponentInFrameAt T frame hframe x hx slots =
       T x (fun a => hframe.toBasisAt hx (slots a)) := by
   rfl
-
 
 def tensorRSComponentFromCovariantInputInFrame {r s : Nat}
     (T : FrameTensorRSField (I := I) (M := M) r s)
@@ -136,14 +131,11 @@ theorem tensorRSComponentInFrame_apply {r s : Nat} [Fintype Idx]
         (fun a => hframe.toBasisAt hx (lower a)) := by
   rfl
 
-
 def slots2 (i j : Idx) : Fin 2 -> Idx :=
   fun q => if q = 0 then i else j
 
-
 def slots3 (i j k : Idx) : Fin 3 -> Idx :=
   fun q => if q = 0 then i else if q = 1 then j else k
-
 
 def slots4 (i j k l : Idx) : Fin 4 -> Idx :=
   fun q => if q = 0 then i else if q = 1 then j else if q = 2 then k else l
@@ -184,12 +176,10 @@ def slots4 (i j k l : Idx) : Fin 4 -> Idx :=
     slots4 i j k l 3 = l := by
   simp [slots4]
 
-
 def upperIdx1 (k : Idx) : Fin 1 -> Idx :=
   fun a =>
     let _ := a
     k
-
 
 def lowerIdx2 (i j : Idx) : Fin 2 -> Idx :=
   slots2 i j
@@ -226,7 +216,6 @@ def lowerIdx2 (i j : Idx) : Fin 2 -> Idx :=
   funext q
   fin_cases q <;> simp [lowerIdx2]
 
-
 def tensor02CompInFrame (T : FrameTensor0SField (I := I) (M := M) 2)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E n frame u)
@@ -242,7 +231,6 @@ omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
     tensor02CompInFrame T frame hframe x hx i j =
       T x (fun a => hframe.toBasisAt hx (slots2 i j a)) := by
   rfl
-
 
 def tensor04CompInFrame (T : FrameTensor0SField (I := I) (M := M) 4)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -260,7 +248,6 @@ omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
       T x (fun a => hframe.toBasisAt hx (slots4 i j k l a)) := by
   rfl
 
-
 def tensor12CompInFrame [Fintype Idx] (T : FrameTensorRSField (I := I) (M := M) 1 2)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E n frame u)
@@ -277,7 +264,6 @@ def tensor12CompInFrame [Fintype Idx] (T : FrameTensorRSField (I := I) (M := M) 
         (Tensor0SBundle.basisTensor0S (I := I) (hframe.toBasisAt hx) (upperIdx1 k)))
         (fun a => hframe.toBasisAt hx (lowerIdx2 i j a)) := by
   rfl
-
 
 def tensor13CompInFrame [Fintype Idx] (T : FrameTensorRSField (I := I) (M := M) 1 3)
     (frame : Idx -> (x : M) -> TangentSpace I x)

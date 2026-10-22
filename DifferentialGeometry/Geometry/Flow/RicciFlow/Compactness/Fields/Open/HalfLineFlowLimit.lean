@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowOfMetric
@@ -12,7 +11,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 
@@ -226,9 +225,9 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds
         letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) mc.limit.M := by
           change IsManifold I ∞ mc.limit.M
           infer_instance
-        DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
+        DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
           ({ base := { metric := co.gInf } } :
-            DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) Y.D))
+            DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) Y.D))
     (hzero : co.gInf 0 = mc.limit.metric)
     (hR : MetricComplete (I := I)
       ({ mc.limit with metric := R } : PointedRiemannianManifold (I := I)))
@@ -364,7 +363,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds
       change IsManifold I ∞ (Y.term ((mc.subseq ∘ co.φ) k)).M
       infer_instance
     exact congrArg
-      (fun y => DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+      (fun y => DifferentialGeometry.RicciFlow.ricciNorm (I := I)
         (Y.term ((mc.subseq ∘ co.φ) k)).S t y) (hmap k x).symm
   refine ⟨smoothFlowLimitSubsequenceOfHalfLineMetricData (I := I) mc L mc.limit rfl hL0 Φ₀ R
     bf hsrc htgt co hcarrier (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm, ?_⟩
@@ -432,7 +431,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity
           infer_instance
         MetricFamilySmoothOn (I := I) (M := mc.limit.M) Y.D
           ({ base := { metric := co.gInf } } :
-            DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I)
+            DifferentialGeometry.RicciFlow.SolutionOn (I := I)
               (M := mc.limit.M) Y.D).family.metric)
     (hscalarCont : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -485,10 +484,10 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity
       simpa only [hregular, Set.mem_Iio] using ht
     exact HalfLineMetricConvergenceData.gInf_pde (I := I) Φ₀ co cLow hcLow hbound hcovTail
       (fun s hs => by simpa only [hregular] using hs) ht htneg x v w
-  have hsol : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
+  have hsol : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
       ({ base := { metric := co.gInf } } :
-        DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) Y.D) :=
-    DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_regularity (I := I) co.gInf hsmooth hpde
+        DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) Y.D) :=
+    DifferentialGeometry.RicciFlow.isSolutionOn_of_regularity (I := I) co.gInf hsmooth hpde
       hscalarCont hscalarTime hricciCont hrm04Cont
   exact exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds (I := I) mc Φ₀ R
     bf hsrc htgt co hsol hzero hR cLow hcLow hbound hcovTail hcarrier

@@ -2,24 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakStrong_S85
 
 set_option autoImplicit false
 
-/-!
-# CH12-S85 / G1c: survival half of the closed step at an event time
-
-At an event time `τ = time i.succ` with `Weak η` on `[t, τ)`: all tracked points survive the event
-(`tracked_survives_event_of_defect_S70` with the defect datum taken from `Weak`), giving `SurvAt τ`
-and the survivor chart `E` (an isometry from the terminal metric of the incoming slab to the output
-metric).  The defect at `τ` on the new stage (a left limit through `E`) is the remaining half.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -57,7 +48,6 @@ theorem survAt_of_stage_S85 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 
   subst hact
   exact ⟨hj, h⟩
 
-/-- **Closed step at an event time (survival half).** -/
 theorem weak_surv_event_S85 (K : ObservedHistory.{u}) {i : Fin K.eventCount} {pr : CutoffParameters}
     (R : GeometricCutoffRecord K i pr) {Λ η t : ℝ} (hΛ : 1 ≤ Λ) (hKΛ : 2 * (9 * 189) < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646) (hη : η ≤ 1) (ht0 : 0 < t) (hts : t < K.time i.succ)
@@ -108,4 +98,4 @@ theorem weak_surv_event_S85 (K : ObservedHistory.{u}) {i : Fin K.eventCount} {pr
   obtain ⟨h, -, hz'⟩ := hE x hx z hz
   exact ⟨_, hz'⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

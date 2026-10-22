@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtBSTD2
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainERow
 
-/-!
-# Consumers of the extended boundary register (lane BSTD2, G1)
-
-* `exists_chainThresholds_chainE_BSTD2` (the closed CHI instance of `χ` and the CHI block fed by the
-  register): GAF01's CHOICE at `ν = thr/3` and the thresholds of `gaf02_chainE_row_GAF8` give a CHI
-  record `χ` (late thresholds Skolemized in `(β₂, Δ)`); then for EVERY extended early choice over
-  `χ`, every extended register and every packet of the final closed family at exactly the register's
-  numbers, the enhanced chain `Gaf02ChainE` exists — every one of the row's 54 numerical premises
-  is discharged by the register (`BoundaryRegisterOverX_BSTD2.chi_block_BSTD2`), none is assumed.
-* `BoundaryRegisterOverX_BSTD2.isCompact_pieces_BSTD2`: BCF02's compact pieces (`M₂`, `P_e`, `R_c`,
-  `P_e ∩ R_c`) on every supply at the register's parameters and an index `m` with `1140Δ ≤ 35m`,
-  with no numerical premise (the eighteen of `isCompact_pieces_BCF2K` from the register).
-* `exists_boundarySequenceAssignmentX_bcf02_BSTD2`: ONE assignment (extended early choice → `V` →
-  extended register → `n₀`) whose every tail member `n` carries its output AND the compactness of
-  BCF02's pieces on every supply at the member's data and index `n + 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,15 +26,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-! ### The closed CHI instance -/
-
-/-- **The CHI record of the closed chain producer, and the CHI block fed by the register**: for
-every jet order `Kj` and target `cadj > 0` there are GAF01's moduli and CHOICE (`Ξ, c, Γ, Σ, c_w`,
-`c 2 < cadj`) and a CHI record `χ` (`ν = thr/3`, `e_j` and the first thresholds of
-`gaf02_chainE_row_GAF8`, its late thresholds as functions of `(β₂, Δ)`) such that for EVERY extended
-early choice `E` over `χ` (any producer thresholds `Θ`), every extended register `R` over `(E, V)`
-and every packet `P` of the final closed family at exactly the register's numbers, every base point
-carries an enhanced chain `Gaf02ChainE` on the SAME choice. No numerical premise. -/
 theorem exists_chainThresholds_chainE_BSTD2 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ : Fin 3 → ℝ → ℝ) (c Γ Sg cw : Fin 3 → ℝ) (χ : BoundaryChainThresholds_BSTD2),
       c 2 < cadj ∧
@@ -122,13 +96,6 @@ theorem exists_chainThresholds_chainE_BSTD2 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
     (lt_of_lt_of_eq m6 (congrArg (fun t : ℝ => t ^ 2 / 10 ^ 6) e4)) m7
     (lt_of_lt_of_eq m8 (congrArg (fun t : ℝ => t / (100 * (1000000 * E.Δ))) e4)) m9 x₀
 
-/-! ### BCF02's compact pieces -/
-
-/-- **BCF02's compact pieces at the extended register** (consumer of
-`BoundaryRegisterOverX_BSTD2.bcf02_premises_BSTD2`): on every supply at the register's parameters
-(any `θ`, carrier, member ratio, orientation) with an index `m` such that `1140Δ ≤ 35m`, every
-compact-slim choice over the chain data has `M₂`, `P_e`, `R_c`, `P_e ∩ R_c` compact — the eighteen
-numerical premises of `isCompact_pieces_BCF2K` come from the register. -/
 theorem BoundaryRegisterOverX_BSTD2.isCompact_pieces_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
     {χ : BoundaryChainThresholds_BSTD2} {E : BoundaryEarlyOverX_BSTD2 Θ χ} {V : ℝ}
     (R : BoundaryRegisterOverX_BSTD2 E V) {K : ℕ} {A : ℝ → ℝ} {θ : ℝ} {W : CompactCarrier.{0}}
@@ -148,11 +115,6 @@ theorem BoundaryRegisterOverX_BSTD2.isCompact_pieces_BSTD2 {Θ : BoundaryProduce
     R.bcf02_premises_BSTD2 hm
   exact Kc.isCompact_pieces_BCF2K h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18
 
-/-- **Consumer: ONE assignment whose tail feeds BCF02** — for every extended early choice and every
-standing sequence, `V`, an extended register and `n₀` such that every member `n ≥ n₀` carries the
-extended output, and on EVERY supply at the member's data (carrier `W_n`, ratio `δ_{n+1}`, index
-`n + 1`, the register's parameters, any `θ`, any orientation) every compact-slim choice over the
-chain data has BCF02's pieces compact. -/
 theorem exists_boundarySequenceAssignmentX_bcf02_BSTD2 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
     {χ : BoundaryChainThresholds_BSTD2} (E : BoundaryEarlyChoicesX_BSTD2 K hK A hA χ)

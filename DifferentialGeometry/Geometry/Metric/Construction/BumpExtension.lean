@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -40,7 +41,6 @@ lemma extZeroForm_of_not_mem (U : Opens M)
   have h : extZeroForm (I := I) U gU x = 0 := dite_eq_right hx
   exact DFunLike.congr_fun (DFunLike.congr_fun h v) w
 
-
 def bumpForm (R : SmoothRiemannianMetric I M) (U : Opens M)
     (gU : SmoothRiemannianMetric I U) (χ : M → ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -53,7 +53,6 @@ lemma bumpForm_apply (R : SmoothRiemannianMetric I M) (U : Opens M)
       χ x • extZeroForm (I := I) U gU x v w + (1 - χ x) • R.inner x v w := by
   simp [bumpForm, add_apply, smul_apply]
 
-
 omit [FiniteDimensional ℝ E] in
 lemma bumpForm_symm (R : SmoothRiemannianMetric I M) (U : Opens M)
     (gU : SmoothRiemannianMetric I U) (χ : M → ℝ) (x : M) (v w : TangentSpace I x) :
@@ -63,7 +62,6 @@ lemma bumpForm_symm (R : SmoothRiemannianMetric I M) (U : Opens M)
   · rw [extZeroForm_of_mem (I := I) U gU hx v w, extZeroForm_of_mem (I := I) U gU hx w v,
       gU.symm ⟨x, hx⟩ v w]
   · rw [extZeroForm_of_not_mem (I := I) U gU hx v w, extZeroForm_of_not_mem (I := I) U gU hx w v]
-
 
 omit [FiniteDimensional ℝ E] in
 lemma bumpForm_pos (R : SmoothRiemannianMetric I M) (U : Opens M)
@@ -251,7 +249,6 @@ noncomputable def SmoothRiemannianMetric.bumpExtendOpen
     (fun x v w => bumpForm_symm (I := I) R U gU χ x v w)
     (fun x v hv => bumpForm_pos (I := I) R U gU χ hχ01 hχsupport x v hv)
     (fun x₀ i j => bumpForm_coeff_contMDiffOn (I := I) R U gU χ hχ hχsupport x₀ i j)).choose
-
 
 theorem bumpExtendOpen_inner_of_mem
     (R : SmoothRiemannianMetric I M) (U : Opens M)

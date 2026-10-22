@@ -1,32 +1,12 @@
 import Mathlib.GroupTheory.CoprodI
 
-/-!
-# First letters in free products
-
-Tier T4a of lane BHD (`handoffs/20261004-design-bhd-relative-hyperbolic-pieces.md`, §1, T4.2).
-`firstIdx g` is the index of the first letter of the reduced word of `g` in `Monoid.CoprodI M`.
-
-* Left multiplication by a nontrivial letter of a different factor prepends it
-  (`firstIdx_of_mul`).
-* Right multiplication by a letter changes the first letter only of `1` and of the inverse letter
-  (`firstIdx_mul_of`): a reduced word of length at least two keeps its first letter, and a
-  one-letter word either keeps its index or cancels.
-* Hence, for any predicate `P` on first indices, the set `{g | P (firstIdx g)}` is almost
-  invariant under right multiplication: it changes on finitely many elements for each `s`
-  (`finite_setOf_firstIdx_mul_ne`), and it is invariant under the factor `k` when `P none ↔
-  P (some k)` (`firstIdx_mul_of_iff`).
-* For two nontrivial factors indexed by `Bool`, the set of elements not starting with a letter of
-  `M false` and its complement are both infinite unless the free product is finite
-  (`finite_of_finite_setOf_firstIdx_ne`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Monoid.CoprodI
 
-namespace GC.Group.FirstLetter
+namespace DifferentialGeometry.GroupTheory.FirstLetter
 
 variable {ι : Type*} {M : ι → Type*} [∀ i, Group (M i)] [DecidableEq ι] [∀ i, DecidableEq (M i)]
 
@@ -168,9 +148,9 @@ theorem finite_setOf_firstIdx_mul_ne (P : Option ι → Prop) (s : Monoid.Coprod
       exact hab.trans hga
     · exact Or.inl hga
 
-end GC.Group.FirstLetter
+end DifferentialGeometry.GroupTheory.FirstLetter
 
-namespace GC.Group.FirstLetter
+namespace DifferentialGeometry.GroupTheory.FirstLetter
 
 variable {M : Bool → Type*} [∀ i, Group (M i)] [∀ i, DecidableEq (M i)]
 
@@ -211,4 +191,4 @@ theorem finite_of_finite_setOf_firstIdx_ne (a : M true) (ha : a ≠ 1) (b : M fa
     exact hboth.1.union hboth.2
   exact Set.finite_univ_iff.mp huniv
 
-end GC.Group.FirstLetter
+end DifferentialGeometry.GroupTheory.FirstLetter

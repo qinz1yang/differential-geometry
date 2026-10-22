@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
 import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
 
-/-!
-# `deckIsometryHom` (S-HG-INTAKE, suffix `_HGI`)
-
-Verbatim: the declarations `deckIsometryHom`, `deckIsometryHom_apply`,
-`deckIsometryHom_injective` that the donor branch `codex/della-mostow-smooth-adapter-20261004`
-(467465bc6c) adds to `Geometry/Metric/UniversalCover/DeckIsometryGlobal.lean`; the tracked file
-does not have them.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Bundle

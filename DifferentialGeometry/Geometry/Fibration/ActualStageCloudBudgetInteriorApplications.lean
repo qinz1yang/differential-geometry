@@ -1,26 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudgetInterior
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudTests
 
-/-!
-# `N_b` and `c_w` for every admissible selection on the planes of FC27's stage tests
-
-Consumer of `nb_cw_stage_selection_GAFS3` and `fc27_row_GAF2` under CFS12's interior condition
-`Γ_st((80B + 31)b_st + 2) < 1` (no (DS)):
-
-* `stage_buffer_radius_interior_GAFS3`: the interior condition and `Σ < Γ/200` give `128bΣ ≤ 1/5`.
-* `fc27_row_nb_cw_interior_GAFS3`: FC27's frozen row with constants `c_w st ≥ 0` chosen before the
-  thresholds and, on FC27's planes at every stage, the (CS) tests and, for every finite disjoint
-  selection `I ⊆ S_st`, `|J| ≤ N_b`, (LM) and the weight derivative budget
-  `Σ_i ‖Dw_i‖ ≤ c_w st / r_x`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,14 +20,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- CFS12's interior condition `Γ((80B + 31)b + 2) < 1` and `Σ < Γ/200` give `128bΣ ≤ 1/5`. -/
 theorem stage_buffer_radius_interior_GAFS3 {bb Γ sg : ℝ} (hbb : 1 ≤ bb) (hΓ : 0 < Γ)
     (hsgΓ : sg < Γ / 200) (hint : Γ * ((80 * (5 / 3) + 31) * bb + 2) < 1) :
     128 * bb * sg ≤ 1 / 5 := by
   have h2 : bb * sg ≤ bb * (Γ / 200) := mul_le_mul_of_nonneg_left hsgΓ.le (by linarith)
   nlinarith
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -50,7 +35,6 @@ local instance instMetricNC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -60,7 +44,6 @@ local instance instChartedNC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -70,14 +53,6 @@ local instance instMetricCC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC27 on the actual clouds with `N_b` and `c_w` for every admissible selection.**
-`fc27_row_GAF2`'s hypotheses, and buffers `b_st ≥ 1` with CFS12's interior condition
-`Γ_st((80B + 31)b_st + 2) < 1`: there are `c_w st ≥ 0` (before the thresholds) and FC27's
-thresholds such that on every actual `LocalChartPacketsC14` with FC27's hypotheses and every
-selection of preimages over the enlarged stage clouds there are planes with, at every stage: the
-dimension, `plane ≤ Q_st` and the (CS) test (FC27), and for every finite disjoint selection
-`I ⊆ S_st`: `|J| ≤ N_b = ⌈(1 + 2·(5/3)·165·b_st)^{k_st}⌉`, (LM), and under the tube inclusion
-`Σ_i ‖Dw_i‖ ≤ c_w st / r_x` (`r = Σ_st ρ(sel st ·)`). -/
 theorem fc27_row_nb_cw_interior_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hν : 0 < ν) (hν1 : ν < 1) (Γ sg eg : Fin 3 → ℝ)
     (hΓ : ∀ st, 0 < Γ st ∧ Γ st < 1)
@@ -97,7 +72,6 @@ theorem fc27_row_nb_cw_interior_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (h
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
-        -- TCP06
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         0 ≤ ε → ε ≤ 1 → 0 ≤ σc → σc ≤ θ ^ 2 / 1000 → μ * Δ ≤ θ / 100 →
@@ -105,11 +79,9 @@ theorem fc27_row_nb_cw_interior_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (h
         βc ≤ ηc → b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
         ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
         1000 * tcpGraphConst * Δ * Λ < eg 0 →
-        -- SGP06
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
         ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θs / (100 * (1000000 * Δ)) →
-        -- EGP07
         b ≤ η₀' → s < 1 / 1000000 → β 1 ≤ η₀' → Lc' ≤ Lmax →
         σc ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 →
         μ * Δ < eg 1 / (20 * egpGraphConst) / 100 →

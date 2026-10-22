@@ -1,64 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.EnhancedSuppliesFromAstraC11P2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDiagonalDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDiagonalDerivativePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 
 set_option autoImplicit false
 
-/-!
-# S-C12X-DIAG (G6)：S11 的阈值参数化版本（F2 "Q < R"，后缀 `_C12X`；PENDING RE-VERIFY，未编译）
-
-P6 的坏点满足 `R ≤ ρ(σ)⁻²`（发现 F2），所以 `Ch11/P6SelectedCloseP6X` 的 `hQR : Q n < R n`
-不能用 S11 的阈值 `ρ⁻²`（`TimeDerivativeSupply_C11E F q.neckRadius C.Ctime`）。本文件把阈值换成
-显式参数 `Q : ℝ → ℝ`，并说明 native 数据能到的最低阈值。
-
-**native 数据的最低阈值 = `qcan`**（`ClosedBirthPreparedClass.qcan`，第 `m` 个几何带的 state 的
-class 常数）：
-* 选取处：`analytic`（`Providers` 初态陈述里的 `∃ qcan qs Qbirth δmax ρmax εcap Dcap mcap`，来自
-  `Noncollapsing/UniformClosedBirthObservationEstimatesPortC11P:34` 的 packet）→
-  `ClosedBirthPreparedClass` 的字段 `qcan`（`PreparedSpatialStatePortC11P:42–53`：`0 < qcan ≤ qs ≤
-  Cs·qcan`，`max 1 (max qcan qs) ≤ Qbirth`，`Qall = max Qbirth Qzero`（`:56`））；`qcan` 依赖
-  `(P, g, B, κ)`（`B` = 该 state 的 horizon 上界），不是绝对常数。
-* native 估计 `NativeEstimates … qcan …` 在 `qcan < R` 处给 `|∂ₜR| ≤ Ctime·R²`
-  （`NativeEstimates.time_derivative_gradient_on_stage`；`PreparedSpatialStepDerivative:69`
-  `native_stage_derivative_bound`，`:228` 的 `hScalarK`）。
-* 与 `ρ⁻²` 的关系：`qcan ≤ qs ≤ Qbirth ≤ Qall ≤ (radius²)⁻¹`（`PreparedSpatialStatePortC11P:121`
-  `threshold_le`；半径取法 `PreparedSpatialStep:216–225`：`rNext := min rSupply (100·cMax/√Qall)`，
-  `Qall ≤ (rNext²)⁻¹`），带 `m` 内 `ρ(v) ≤ radius_m`，故
-  `qcan_m ≤ Qall_m ≤ (radius_m²)⁻¹ ≤ ρ(v)⁻²`（`qcan_le_threshold_C12X`）。**全是 `≤`，没有严格间隙**。
-  树内已暴露的最低阈值是 `Qall`（`PreparedSpatialOwnThresholdDerivatives:274`），本文件降到 `qcan`
-  （`time_derivative_on_old_native_tail_at_qcan_C12X`：该 lemma 里唯一用 `Qall` 的一步是
-  `hq.trans_lt`，换成直接用 `qcan < R`）。
-* 对 P6：`hslabK` 的 `Q n` 是**常数**，须 `≥ qcan_m` 对 `K n` 经过的所有带 `m`；`Q n < R n` 因此是
-  "`R n` 大于这些 class 常数"的**独立**条件（`R n > n + 1` 只给 `n` 方向的下界；`qcan_m` 随 `m` 的
-  增长由 `analytic` 的 `B`-依赖决定，树内无 uniform 界）。这一步 P6 侧须自己给。
-
-内容：
-* `TimeDerivativeSupplyAt_C12X F Q Ctime`：`TimeDerivativeSupply_C11E` 的阈值 `(ρ t ^ 2)⁻¹` ↦ `Q t`；
-* `timeDerivativeSupply_of_at_C12X`：`Q t ≤ (ρ t ^ 2)⁻¹` 时 ⇒ 原 `TimeDerivativeSupply_C11E F ρ Ctime`；
-* `eventSlabsDerivative_of_supplyAt_C12X`：⇒ P6 `hslabK` 形 `EventSlabsDerivative Ctime c _`
-  （`Q ≤ c`）；
-* `timeDerivativeSupplyAt_of_diagonal_C12X`：`hdiag` 阈值参数化
-  （`timeDerivativeSupply_of_diagonal_C11P2` 逐行同构）；
-* `PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan_C12X`：旧 native 尾部在
-  `qcan` 阈值处的时间导数界（`…_at_own_threshold` 第一条，`Qall` ↦ `qcan`）；
-* `PreparedSpatialChain.scalar_time_derivative_at_native_threshold_C12X`：astra 对角定理的阈值
-  参数化版（无 `q / hanti / hdiagonal`；`hQ`：每个 `v ≥ 0` 有带 `m` 使 `qcan_m ≤ Q v`）；
-* `timeDerivativeSupply_of_astra_threshold_C12X`：链数据 + `Q / hQ` ⇒
-  `TimeDerivativeSupplyAt_C12X F Q C.Ctime`；`…_const_threshold_C12X`：常数 `Q := c`
-  （`c ≥ qcan_m`，∀ `m`）。
--/
-
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology Pointwise
 
 universe u
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open private quality_prefix_stage quality_common_prefix_open_stage
   PreparedSpatialChain.quality_state_prefix from
@@ -70,8 +26,6 @@ open private derivative_bound_of_translated_germ from
 open private own_threshold_native_tail_stageMetric from
  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 
-/-- native 阈值链：`qcan ≤ Qall ≤ (radius²)⁻¹`（`PreparedSpatialStepDerivative` 的 `hq` 与
-`threshold_le`）。 -/
 theorem qcan_le_threshold_C12X {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B : ℝ}
     (L : PreparedSpatialState pBase C P g E B) :
@@ -82,7 +36,6 @@ theorem qcan_le_threshold_C12X {pBase : CutoffParameters} {C : ClosedBirthConsta
   rw [L.prepared.Qall_eq]
   exact le_max_left _ _
 
-/-- 几何带的存在性（astra 里同名 private 引理的公开副本）。 -/
 theorem exists_band_C12X (s : ℝ) (hs : 0 ≤ s) :
     ∃ m : ℕ, preparedSpatialHorizon m ≤ s ∧ s < (3 : ℝ) ^ m := by
   classical
@@ -96,8 +49,6 @@ theorem exists_band_C12X (s : ℝ) (hs : 0 ≤ s) :
   | zero => exact hs
   | succ k => exact le_of_not_gt (hmin k (Nat.lt_succ_self k))
 
-/-- 旧 native 尾部在 `qcan` 阈值处的时间导数界（`…_at_own_threshold` 的第一条，
-`Qall` ↦ `qcan`）。 -/
 theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan_C12X
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -141,8 +92,6 @@ theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan_
   rw [hTime] at hstrict
   linarith
 
-/-- astra 对角时间导数定理的**阈值参数化版**：`hdiag` 的阈值 `(q.neckRadius v ^ 2)⁻¹` 换成 `Q v`，
-`hQ`：每个 `v ≥ 0` 落在某个几何带 `m`，且 `Q v ≥ qcan_m`（该带 state 的 class 常数）。 -/
 theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold_C12X
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -153,7 +102,7 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold_C12X
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower)
     (Q : ℝ → ℝ)
     (hQ : ∀ v : ℝ, 0 ≤ v → ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
       (S.state m).prepared.qcan ≤ Q v) :
@@ -237,15 +186,14 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold_C12X
   rw [hGerm.derivWithin_eq_of_nhds, hGerm.eq_of_nhds]
   exact hbound
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 
-/-- **S11 的阈值参数化版**：`TimeDerivativeSupply_C11E` 里的 `(ρ t ^ 2)⁻¹` 换成显式阈值 `Q t`。 -/
 def TimeDerivativeSupplyAt_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (Q : ℝ → ℝ) (Ctime : ℝ≥0) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Q : ℝ → ℝ) (Ctime : ℝ≥0) : Prop :=
   (∀ n (j : Fin (F.tower.history n).eventCount)
       (y : ((F.tower.history n).stage j.castSucc).Carrier) (t : ℝ),
       t ∈ Ioo ((F.tower.history n).time j.castSucc) ((F.tower.history n).time j.succ) →
@@ -263,26 +211,22 @@ def TimeDerivativeSupplyAt_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
       |derivWithin (fun v => ((F.tower.history n).finalSlab h).flow.scalar v y) (Iic t) t| ≤
         Ctime * ((F.tower.history n).finalSlab h).flow.scalar t y ^ 2)
 
-/-- 降阈值更强：`Q t ≤ (ρ t ^ 2)⁻¹` 时阈值参数化版 ⇒ 原 S11。 -/
 theorem timeDerivativeSupply_of_at_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {Q ρ : ℝ → ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Q ρ : ℝ → ℝ} {Ctime : ℝ≥0}
     (h : TimeDerivativeSupplyAt_C12X F Q Ctime) (hle : ∀ t, Q t ≤ (ρ t ^ 2)⁻¹) :
     TimeDerivativeSupply_C11E F ρ Ctime :=
   ⟨fun n j y t ht hR => h.1 n j y t ht ((hle t).trans_lt hR),
     fun n hh y t ht hR => h.2 n hh y t ht ((hle t).trans_lt hR)⟩
 
-/-- P6 的 `hslabK` 形：常数阈值 `c ≥ Q` ⇒ `(F.tower.history n).EventSlabsDerivative Ctime c _`。 -/
 theorem eventSlabsDerivative_of_supplyAt_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {Q : ℝ → ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Q : ℝ → ℝ} {Ctime : ℝ≥0}
     (h : TimeDerivativeSupplyAt_C12X F Q Ctime) (n : ℕ) (c : ℝ) (hc : ∀ t, Q t ≤ c)
     (k : Fin ((F.tower.history n).eventCount + 1)) :
     (F.tower.history n).EventSlabsDerivative Ctime c k :=
   fun j _ y t ht hR => h.1 n j y t ht ((hc t).trans_lt hR)
 
-/-- `hdiag` 的阈值参数化版（`timeDerivativeSupply_of_diagonal_C11P2` 逐行同构，
-`(ρ v ^ 2)⁻¹` ↦ `Q v`）。 -/
 theorem timeDerivativeSupplyAt_of_diagonal_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (Q : ℝ → ℝ) (Ctime : ℝ≥0)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Q : ℝ → ℝ) (Ctime : ℝ≥0)
     (hdiag : ∀ (n : ℕ) (v : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
       (z : ((F.tower.history n).toHistory.stageAt v).Carrier),
       (F.tower.history n).time ((F.tower.history n).toHistory.activeStage v) < (v : ℝ) →
@@ -334,8 +278,6 @@ theorem timeDerivativeSupplyAt_of_diagonal_C12X {P : OrientedThreeStage.{u}} {g 
     simp only [ObservedHistory.stageMetric_last_of_lt (h := h')] at hmain
     exact hmain hR
 
-/-- **S11 的阈值参数化 chain 层 producer**：链数据 + 阈值函数 `Q`（`hQ`：`Q v ≥` 第 `v` 所在带 state 的
-`qcan`）⇒ `TimeDerivativeSupplyAt_C12X F Q C.Ctime`。 -/
 theorem timeDerivativeSupply_of_astra_threshold_C12X {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
@@ -345,7 +287,7 @@ theorem timeDerivativeSupply_of_astra_threshold_C12X {pBase : CutoffParameters}
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower) (Q : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (Q : ℝ → ℝ)
     (hQ : ∀ v : ℝ, 0 ≤ v → ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
       (S.state m).prepared.qcan ≤ Q v) :
     TimeDerivativeSupplyAt_C12X F Q C.Ctime :=
@@ -353,7 +295,6 @@ theorem timeDerivativeSupply_of_astra_threshold_C12X {pBase : CutoffParameters}
     (PreparedSpatialChain.scalar_time_derivative_at_native_threshold_C12X S εcut Dcut mcut W
       hshift hoffset F hTower Q hQ)
 
-/-- 常数阈值版（P6 `hslabK` 的 `Q n` 是常数）：`c ≥ qcan_m` 对所有 `m` ⇒ `Q := fun _ => c`。 -/
 theorem timeDerivativeSupply_of_astra_const_threshold_C12X {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
@@ -363,7 +304,7 @@ theorem timeDerivativeSupply_of_astra_const_threshold_C12X {pBase : CutoffParame
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower) (c : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (c : ℝ)
     (hc : ∀ m, (S.state m).prepared.qcan ≤ c) :
     TimeDerivativeSupplyAt_C12X F (fun _ => c) C.Ctime :=
   timeDerivativeSupply_of_astra_threshold_C12X S εcut Dcut mcut W hshift hoffset F hTower
@@ -371,4 +312,4 @@ theorem timeDerivativeSupply_of_astra_const_threshold_C12X {pBase : CutoffParame
       obtain ⟨m, h1, h2⟩ := exists_band_C12X v hv
       exact ⟨m, h1, h2, hc m⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

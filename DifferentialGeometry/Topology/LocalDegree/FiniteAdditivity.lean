@@ -15,7 +15,6 @@ variable {d : ℕ} {a : EuclideanSpace ℝ (Fin (d + 1))} {r : ℝ}
   (hr : 0 < r) (f : C(EuclideanSpace ℝ (Fin (d + 1)), EuclideanSpace ℝ (Fin (d + 1))))
   (hfinite : {x | f x = 0}.Finite) (hball : {x | f x = 0} ⊆ ball a r)
 
-
 private theorem euclideanBallDegree_eq_finsum_of_finite_zeroSet :
     euclideanBallDegree hr (f.restrict (closedBall a r))
       (fun _ hy hz => (ne_of_lt (hball hz)) (mem_sphere.mp hy)) =
@@ -65,7 +64,6 @@ variable {d : ℕ} {a : EuclideanSpace ℝ (Fin (d + 1))} {r : ℝ}
   (hr : 0 < r) {f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
   (hf : ContinuousOn f (closedBall a r)) (hfinite : {x ∈ closedBall a r | f x = 0}.Finite)
   (hb : ∀ x ∈ sphere a r, f x ≠ 0)
-
 
 theorem euclideanBallDegree_eq_finsum_localDegrees :
     euclideanBallDegree hr (⟨fun y => f y.val,hf.domRestrict⟩ : C(closedBall a r, EuclideanSpace ℝ (Fin (d + 1))))

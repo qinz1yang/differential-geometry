@@ -1,42 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePieceAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
-
-/-!
-# Mixed refinements and the initial mixed stage
-
-Lane BR, tier R6, assembly (review 26 §2.2, §5.1). A `LocalDatum T i` is a cut system of the
-component carrier `i` of a torus presentation `T`, with pieces modelled with boundary, and its port
-bijection whose external half collars are the port collars of `T` on the whole collar
-(`ofElementary` for an elementary presentation of the component, `ofPiece` for the component
-itself). A `MixedRefinement T` chooses one for every piece, a set of frozen pieces whose local
-systems have no seam and carry, piece by piece, an interior hyperbolic geometry on a compact
-carrier diffeomorphic to the native piece, and product certificates on all other pieces.
-
-Its splice (MD6's `Refinement.splice`) is a mixed stage of `Q` when `T` presents
-`NoCuts.carrier Q` (`MixedRefinement.toMixedStage`): the protected seams are the old seams of `T`,
-the frozen pieces are those coming from frozen components, their geometry is transported along the
-native piece diffeomorphisms, the product structures come from the certificates piece by piece
-(`pieceOfCertificateData`), and every inserted seam lies in a non-frozen component, so all sides
-of frozen pieces are protected. The old seams are kept exactly (`toMixedStage_seam`): the splice
-seam of the old index is the old seam, so the protected-seam ledger is the identity
-(`toMixedStage_protEquiv`).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 variable {W : CompactCarrier.{u}} {k : CarrierModel}
 
@@ -216,4 +193,4 @@ theorem toMixedStage_collarLedger (d : Fin T.pairing.count) :
 
 end MixedRefinement
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

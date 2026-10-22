@@ -7,10 +7,10 @@ noncomputable section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -106,7 +106,6 @@ private theorem RelativeNeckPath.outward_graph
   · intro i
     rw [hequal, hrange]
     exact T.upper_outside.mono_right (hsaved i)
-
 
 private def RelativeNeckPath.returned
     (T : RelativeNeckPath g point savedNeck savedLevel W lower) : Prop :=
@@ -266,7 +265,6 @@ private theorem RelativeNeckPath.advance_or_return
     · rw [hregion]
       exact hnewfront
 
-
 private theorem RelativeNeckPath.exists_stopped_or_returned
     (hcompact : IsCompact (closure Wᶜ))
     (T₀ : RelativeNeckPath g point savedNeck savedLevel W lower)
@@ -316,7 +314,6 @@ private theorem RelativeNeckPath.exists_stopped_or_returned
     exact (hband n ⟨((nk n).center,3/2),⟨mem_univ _,by norm_num⟩,rfl⟩).2 (Or.inl hw)
   exact not_forall_spatial_neck_unit_band_subset_sdiff g hcompact hepsrec p nk
     hp (fun n => (seq n).val.region) hmono hband
-
 
 omit [Finite ι] in
 theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
@@ -392,4 +389,4 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
   · obtain ⟨i,ρ,R,hR,hR0,hR1,hTR,hRW,hregular,hfront⟩ := hreturn
     exact Or.inr ⟨i,ρ,R,hR,hR0,hR1,hsub.trans hTR,hRW,hregular,hfront⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

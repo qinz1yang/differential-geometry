@@ -8,20 +8,6 @@ import Mathlib.Analysis.Normed.Module.Ray
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Order.Compact
 
-/-!
-# F4-a（`_F4A`）模块 5：ballify —— 局部碰撞弧对 ⇒ `IsCollisionNodal_FIX2` 的同半径球 + `Ico` 精确覆盖
-
-S8 `IsCollisionNodal_FIX2` 要求**同一个** `ρ`：`ball z ρ`、`ball w ρ`、弧参数区间 `Ico 0 ρ`，并且
-`{z' ∈ ball z ρ | ∃ w' ∈ ball w ρ, F z' = F w'}` **恰好**等于弧的并。而局部构造（R3AW / 隐函数）给出的是
-碰撞弧**对** `(c m s, d m s)`（`s ∈ [0, S]`，`c m s` 在 `z` 侧、`d m s` 在配对 sheet 侧）。
-本模块纯平面分析：
-
-* `exists_strictMonoOn_dist_F4A`：`C¹` 曲线 `γ`、`γ'(0) = v ≠ 0` ⇒ `s ↦ ‖γ s - γ 0‖` 在 `[0, s₁]` 上严格递增。
-* **`ballify_F4A`**：对每条弧用 `f_m(s) = max ‖c m s - z‖ ‖d m s - w‖`（严格递增，连续）取退出参数
-  `σ m`（`f_m (σ m) = ρ`），线性重参数化 `Γ m r = c m ((σ m / ρ) * r)`，得同半径球版的 Ico 覆盖
-  （碰撞关系 `R`、横截关系 `T` 是抽象谓词；末项记录 `Γ m` 是 `c m` 的线性重参数化，供解析性传递）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +17,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-/-- `C¹` 曲线（在 `Icc 0 S` 上）初速度 `v ≠ 0` ⇒ `s ↦ ‖γ s - γ 0‖` 在 `Icc 0 s₁` 上严格递增（`s₁` 足够小）。 -/
 theorem exists_strictMonoOn_dist_F4A {γ : ℝ → ℂ} {S : ℝ} (hS : 0 < S) {v : ℂ} (hv : v ≠ 0)
     (hC : ContDiffOn ℝ 1 γ (Icc 0 S)) (hd : HasDerivWithinAt γ v (Icc 0 S) 0) :
     ∃ s₁ ∈ Ioc 0 S, StrictMonoOn (fun s => ‖γ s - γ 0‖) (Icc 0 s₁) := by
@@ -40,7 +25,6 @@ theorem exists_strictMonoOn_dist_F4A {γ : ℝ → ℂ} {S : ℝ} (hS : 0 < S) {
   have hcont : ContinuousOn (derivWithin γ (Icc 0 S)) (Icc 0 S) :=
     hC.continuousOn_derivWithin hU le_rfl
   have hder0 : derivWithin γ (Icc 0 S) 0 = v := hd.derivWithin (hU 0 ⟨le_rfl, hS.le⟩)
-  -- 导数在 0 附近接近 v
   obtain ⟨s₀, hs₀, hs₀'⟩ : ∃ s₀ ∈ Ioc 0 S, ∀ s ∈ Icc 0 s₀,
       ‖derivWithin γ (Icc 0 S) s - v‖ ≤ ‖v‖ / 8 := by
     have h0 := hcont 0 ⟨le_rfl, hS.le⟩
@@ -59,7 +43,6 @@ theorem exists_strictMonoOn_dist_F4A {γ : ℝ → ℂ} {S : ℝ} (hS : 0 < S) {
   have hs₀S : s₀ ≤ S := hs₀.2
   have hs₀pos : 0 < s₀ := hs₀.1
   refine ⟨s₀, hs₀, ?_⟩
-  -- `γ` 在 `Ioo 0 S` 上有真导数 `derivWithin`
   have hgam : ∀ x ∈ Ioo (0 : ℝ) S, HasDerivAt γ (derivWithin γ (Icc 0 S) x) x := by
     intro x hx
     have hmem : Icc (0 : ℝ) S ∈ 𝓝 x := Icc_mem_nhds hx.1 hx.2
@@ -68,7 +51,6 @@ theorem exists_strictMonoOn_dist_F4A {γ : ℝ → ℂ} {S : ℝ} (hS : 0 < S) {
     have hda : DifferentiableAt ℝ γ x := hdw.differentiableAt hmem
     have := hda.hasDerivAt
     rwa [← derivWithin_of_mem_nhds hmem] at this
-  -- 位移估计
   have hdisp : ∀ x ∈ Icc 0 s₀, ‖γ x - γ 0 - x • v‖ ≤ (‖v‖ / 8) * x := by
     intro x hx
     have hconv : Convex ℝ (Icc (0 : ℝ) x) := convex_Icc 0 x
@@ -137,7 +119,6 @@ theorem exists_pos_le_finite_F4A {ι : Type*} [Finite ι] [Nonempty ι] (f : ι 
   obtain ⟨i₀, hi₀⟩ := Finite.exists_min f
   exact ⟨f i₀, hf i₀, hi₀⟩
 
-/-- **ballify**：把"局部碰撞弧对 `(c m, d m)`"精确改写成同半径球 `ball z ρ`、`ball w ρ` 的 Ico 覆盖形。 -/
 theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁ : 0 < r₁) {k : ℕ} (hk : 1 ≤ k)
     {S : ℝ} (hS : 0 < S) (c d : Fin (2 * k) → ℝ → ℂ) (v v' : Fin (2 * k) → ℂ)
     (hc0 : ∀ m, c m 0 = z) (hd0 : ∀ m, d m 0 = w)
@@ -160,7 +141,6 @@ theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁
       (∀ m, ∀ r ∈ Ioo 0 ρ, ∀ w' ∈ ball w ρ, R (Γ m r) w' → T (Γ m r) w') ∧
       (∀ m, ∃ σ : ℝ, 0 < σ ∧ σ * ρ ≤ S ∧ ∀ r, Γ m r = c m (σ * r)) := by
   have hne : Nonempty (Fin (2 * k)) := ⟨⟨0, by omega⟩⟩
-  -- 1. 单调区间
   choose s₁c hs₁c hmc using fun m => exists_strictMonoOn_dist_F4A hS (hcv m).1 (hcC m) (hcv m).2
   choose s₁d hs₁d hmd using fun m => exists_strictMonoOn_dist_F4A hS (hdv m).1 (hdC m) (hdv m).2
   obtain ⟨s₁, hs₁pos, hs₁le⟩ := exists_pos_le_finite_F4A
@@ -169,7 +149,6 @@ theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁
   have hs₁c' : ∀ m, s₁ ≤ s₁c m := fun m => hs₁le (Sum.inl m)
   have hs₁d' : ∀ m, s₁ ≤ s₁d m := fun m => hs₁le (Sum.inr m)
   have hs₁S : s₁ ≤ S := (hs₁c' ⟨0, by omega⟩).trans (hs₁c _).2
-  -- 2. 距离函数 `f m`
   let f : Fin (2 * k) → ℝ → ℝ := fun m s => max ‖c m s - z‖ ‖d m s - w‖
   have hfcont : ∀ m, ContinuousOn (f m) (Icc 0 S) := by
     intro m
@@ -204,7 +183,6 @@ theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁
   have hρpos : 0 < ρ := lt_min hr₁ hμ0
   have hρr : ρ ≤ r₁ := min_le_left _ _
   have hρμ : ρ ≤ μ := min_le_right _ _
-  -- 3. 退出参数 `σ m`
   have hσ : ∀ m, ∃ σ ∈ Ioc 0 s₁, f m σ = ρ := by
     intro m
     have hcont : ContinuousOn (f m) (Icc 0 s₁) :=
@@ -221,7 +199,6 @@ theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁
   choose σ hσI hσf using hσ
   have hσpos : ∀ m, 0 < σ m := fun m => (hσI m).1
   have hσle : ∀ m, σ m ≤ s₁ := fun m => (hσI m).2
-  -- 关键事实：参数 `s ∈ Icc 0 S` 处 `f m s < ρ ↔ s < σ m`
   have hkey : ∀ m, ∀ s ∈ Icc 0 S, f m s < ρ ↔ s < σ m := by
     intro m s hs
     constructor
@@ -239,7 +216,6 @@ theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁
       have hs1 : s ≤ s₁ := h.le.trans (hσle m)
       have := (hfmono m) ⟨hs.1, hs1⟩ ⟨(hσpos m).le, hσle m⟩ h
       rwa [hσf] at this
-  -- 4. 重参数化
   have hρne : ρ ≠ 0 := hρpos.ne'
   let κ : Fin (2 * k) → ℝ := fun m => σ m / ρ
   have hκpos : ∀ m, 0 < κ m := fun m => div_pos (hσpos m) hρpos

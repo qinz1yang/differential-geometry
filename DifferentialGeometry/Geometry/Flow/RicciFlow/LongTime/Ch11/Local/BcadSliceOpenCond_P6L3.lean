@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceAnchorOpen_P6L2
 
-/-!
-# 条件形 `hbcadC` ⇐ 条件形 `hsliceRC`（右移 consumer 的深度自举版；O-CH11-P6ANCH3 G1，后缀 `_P6L3`）
-
-`hbcad_of_slice_dichotomy_open_P6L2`（P6ANCH2 G3b，R-C11-5 D-11 右移）的条件形副本：
-* 前提 `hsliceR` → `hsliceRC`（`hsliceRC_of_slice_data_P6M3` 的结论形：常数在子列 `φ` 前，traced region
-  `(2Dw, T, Kc)`、`−σ₁ < T` 于 `map φ atTop`）；
-* 结论 = driver 第二版 `exists_subseq_forall_depthExtendable_bcadC_P6L2` 的 **`hbcadC` binder 逐字**
-  （`(Hs, ts, ys)` 记作 `(Kh, σ, y)`）。
-证明体逐字：开 slab 切片用区间 `[σ', σ']`、event 时刻右移用 `[σ', σ'/2]`——两处都在同一 `(φ, Dw, T, K)` 上取
-`hsliceRC`（`−σ' < T` 两处共用）；`R ≥ 1` 由 `filter_mono` 搬到 `map φ atTop`。右移 / stage 对齐引理
-（`scalar_le_of_right_shift_P6L2`、`scalar_stage_eq_P6L2`、`edist_stage_eq_P6L2`）直接 import。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,14 +7,12 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
-/-- **条件形 `hbcadC` ⇐ `hsliceRC`（`_P6L3`）**：`hbcad_of_slice_dichotomy_open_P6L2` 的深度自举版；
-结论 = driver 第二版的 `hbcadC` binder 逐字。前提多 `R ≥ 1`（eventually）与 `σ < time last`。 -/
 theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_P6L3 :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -117,12 +102,12 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_P6L3 :
   have hsA' : 0 ≤ 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) := by positivity
   have hsL' : 0 ≤ 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) := by positivity
   rcases lt_or_eq_of_le (ObservedHistory.activeStage_time_le (Kh n) v) with hopen | hevent
-  · -- 开 slab：直接用 `hsliceR`（区间 `[σ', σ']`）+ rebase 二分
+  ·
     obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
     have h := scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
       (by linarith) (by linarith) hD₂₁ hB3e hP1 hP3 _ hA1' hD
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
-  · -- event 时刻：`v = time (activeStage v)`，在 incoming slab 上右移
+  ·
     have hne : (Kh n).activeStage v ≠ Fin.last (Kh n).eventCount := by
       intro h
       rw [h] at hevent
@@ -165,7 +150,6 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_P6L3 :
       le_rfl he zS ?_ xS hzA hzx
     · exact (scalar_stage_eq_P6L2 i hi.symm v _ xS hxS).trans_le
         (key.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn0.le))
-    -- 右移切片 `τ ∈ (v, v + e)` 上的统一界（hsliceR 区间 `[σ', σ'/2]` + rebase）
     intro τ hvτ hτe hτb hzτ x hx
     have hvσ : (v : ℝ) = σ n + σ' / R n := hv
     have hτσ2 : τ ≤ σ n + σ' / 2 / R n := by
@@ -209,4 +193,4 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_P6L3 :
       (by linarith) (by linarith) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
     exact (scalar_stage_eq_P6L2 i hτact τ xm x hxm).symm.trans_le h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

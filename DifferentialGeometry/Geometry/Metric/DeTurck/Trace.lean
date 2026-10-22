@@ -1,20 +1,17 @@
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -365,6 +362,5 @@ theorem deTurckFun_self_apply (g : SmoothRiemannianMetric I M) (x : M) :
     deTurckFun (I := I) g g x = (0 : TangentSpace I x) := by
   rw [deTurckFun_self]
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

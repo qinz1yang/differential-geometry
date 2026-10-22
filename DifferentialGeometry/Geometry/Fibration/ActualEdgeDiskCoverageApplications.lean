@@ -1,38 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeDiskCoverage
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollarApplications
 
-/-!
-# EDP04's original whole-disk / rim coverage on the final family (physical units)
-
-Lane C14-EDP3. Blueprint `master207B.tex`, EDP04 (B:6949–7038; "The initial fiber is exactly the
-original `{η_i = a, t ≤ 4Δ}` in its radius-`100Δ` domain, by LFR27. It is LFR28's closed smooth
-disk"), external review 53 §2.3 (supplied by `edgeDisk` + EDP03's derived lemmas). At an edge
-centre `j` of `LocalChartPacketsC14`, with `η = η_j`, `t = Fs/ρ` and the physical fibres
-`FibP a = {p ∈ B(j, 100Δρ(j)) : η p = a, t p ≤ 4Δ}`:
-
-* `edp04_original_slab_C14`: for `-4Δ < a₀ < 0 < b₀ < 4Δ`, `FibP 0 × (a₀, b₀)` is homeomorphic to
-  the WHOLE original slab `{p ∈ B(j, 100Δρ(j)) : η p ∈ (a₀, b₀), t p ≤ 4Δ}`, with `η ∘ Φ = pr₂`,
-  `Φ(x, 0) = x` and the rim `{t = 4Δ}` onto the rim.
-* `edp04_fibre_closedCell_phys_EDP3`: every `FibP a`, `|a| < 4Δ`, is homeomorphic to
-  `ClosedCell 2`, compact and connected.
-* `edp04_original_fibre_C14`: the same, together with `FibP 0 ≃ₜ FibP a` matching the rims.
-* `edp04_initial_fibre_EDP3` (consumer, with EDP03's E-free clauses): for `|a| < 4Δ` the initial
-  fibre of EDP04's homotopy (EI) in `Y_j`, `{p ∈ Y_j : η p = a, H₀ p ≤ 4Δ}`, is the whole original
-  fibre `FibP a`, its rim `{H₀ = 4Δ}` is `{t = 4Δ}`, and `FibP a` lies in `B(j, 6Δρ(j))` and in
-  the interior of EDP03's compact buffer `Q_j`; `edp04_initial_fibre_staged_EDP3`: the same for
-  an admissible staged prefix, with no numerical hypothesis.
-
-The transport of these fibres along the adjusted pair `(g_j, T)` of EDP04 needs the GAF02 final
-map and EDP01's `s` (sheet-C14-EDP3.md §4); it is not here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +25,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **The whole original slab is covered by the original disk trivialization** (EDP04, physical
-units): see the module docstring. -/
 theorem edp04_original_slab_C14
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) {a₀ b₀ : ℝ}
@@ -123,8 +96,6 @@ theorem edp04_original_slab_C14
     rw [hH4, hH4] at h
     exact h
 
-/-- **Every whole original fibre is a closed disk, in physical units** (LFR28's disk at every
-`|a| < 4Δ`): `FibP a ≃ₜ ClosedCell 2`, compact and connected. -/
 theorem edp04_fibre_closedCell_phys_EDP3
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) {a : ℝ} (ha : |a| < 4 * Δ) :
@@ -182,9 +153,6 @@ theorem edp04_fibre_closedCell_phys_EDP3
   exact ⟨⟨eF.symm.trans ψ⟩, (eF.symm.trans ψ).symm.compactSpace,
     (eF.symm.trans ψ).symm.connectedSpace_iff.mp hcell⟩
 
-/-- **Every whole original fibre is a closed disk** (EDP04's initial fibre, physical units): for
-`|a| < 4Δ`, `FibP a ≃ₜ ClosedCell 2`, compact, connected, and `FibP 0 ≃ₜ FibP a` matching the rims
-`{t = 4Δ}`. -/
 theorem edp04_original_fibre_C14
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) {a : ℝ} (ha : |a| < 4 * Δ) :
@@ -233,12 +201,6 @@ theorem edp04_original_fibre_C14
   obtain ⟨hcell, hc, hconn⟩ := edp04_fibre_closedCell_phys_EDP3 L hΔ hj ha
   exact ⟨hcell, hc, hconn, φ, fun x => hrim _⟩
 
-/-- **EDP04's initial fibre is the whole original disk** (consumer of EDP03's E-free clauses and of
-the coverage above): for `|a| < 4Δ`, in `Y = {p ∈ B(j, 100Δρ(j)) : |η| < 5Δ, t < 5Δ}`, the initial
-fibre `{p ∈ Y : η p = a, H₀ p ≤ 4Δ}` of the homotopy (EI) is the whole original fibre
-`F_a = {p ∈ B(j, 100Δρ(j)) : η p = a, t p ≤ 4Δ}`, its rim `{H₀ = 4Δ}` is `{t = 4Δ}`, `F_a` lies in
-`B(j, 6Δρ(j))` and in the interior of a compact buffer `Q ⊆ Y` carrying (EBuf), and `F_a` is a
-compact connected closed disk. -/
 theorem edp04_initial_fibre_EDP3
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
@@ -292,8 +254,6 @@ theorem edp04_initial_fibre_EDP3
     exact (L.edge_enclosure_KC hΔ0 hμ hτ hlam hj (by norm_num) (by norm_num) hp.1 h41.2.1
       h41.2.2).2 (by norm_num)
 
-/-- **EDP04's initial fibre for an admissible staged prefix** (no numerical hypothesis): for a
-family with the parameters of `P : C14PreFinal`, the conclusion of `edp04_initial_fibre_EDP3`. -/
 theorem edp04_initial_fibre_staged_EDP3 (P : C14PreFinal)
     (L : LocalChartPacketsC14 X g hmetric ρ hρ P.Λ β P.Δ σs K P.σc P.μ P.b s b' s' ε P.γc P.βc
       Lmax P.τ γ δ εr e T V vs ζ Λz)

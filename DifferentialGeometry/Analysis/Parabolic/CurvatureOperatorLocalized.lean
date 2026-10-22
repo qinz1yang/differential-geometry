@@ -121,7 +121,6 @@ theorem cutoff_negative_minimum_eigenvalue_reaction_inequality_at_spacetime_max
   rw [hreact] at hineq
   exact hineq
 
-
 theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
     [BoundarylessManifold I M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
@@ -192,7 +191,6 @@ theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
   rw [← hmin] at halg
   change _ ≤ LinearMap.trace ℝ (V x) Q.toLinearMap + b * inner ℝ (Q (v x)) (v x) at halg
   linarith
-
 
 theorem cutoff_hamilton_ivey_bound_at_time_and_space_min
     [BoundarylessManifold I M]

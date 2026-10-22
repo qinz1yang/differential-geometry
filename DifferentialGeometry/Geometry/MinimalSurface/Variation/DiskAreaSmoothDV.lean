@@ -6,17 +6,6 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-/-!
-# G3（S-A10-DERIV）：`Ā(t) = Area_{G t}(Φ_t ∘ u)` 在 `t₀` 邻域上 `C^∞`
-
-假设与 G2 相同（去掉 conformal / harmonic），再加 closed disk 上的 immersion
-（`Function.Injective (mfderiv … U z)`，正是 `isExteriorSpanningDisk` 的最后一个合取项）。
-证明：`Ā(t) = ∫_{closedBall} riemannianAreaDensity (H t) U`，`H t = Φ_t^* G t`，被积函数
-`√(E G - F²)` 在 `(t, z)` 上联合 `C^∞`（Gram 行列式在 `{t₀} × closedBall` 上为正，tube lemma
-给出 `t` 的开邻域），再用 smooth cutoff + `contDiffOn_convolution_left_with_param` 得到
-参数积分的 `C^∞`。没有新 def / structure。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,8 +16,6 @@ open scoped Topology ContDiff Bundle Manifold Convolution
 
 namespace DifferentialGeometry.Geometry
 
-/-- 参数积分的 `C^∞`：`ρ` 在开集 `V ×ˢ W`（`closedBall 0 1 ⊆ W`）上 `C^∞` ⇒
-`t ↦ ∫_{closedBall 0 1} ρ (t, z)` 在 `V` 上 `C^∞`（smooth cutoff + convolution with param）。 -/
 theorem contDiffOn_setIntegral_closedBall_DV {ρ : ℝ × ℂ → ℝ} {V : Set ℝ} {W : Set ℂ}
     (hV : IsOpen V) (hW : IsOpen W) (hBW : Metric.closedBall (0 : ℂ) 1 ⊆ W)
     (hρ : ContDiffOn ℝ ∞ ρ (V ×ˢ W)) :
@@ -86,8 +73,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M]
 
 omit [CompactSpace M] in
-/-- G3 主定理（不需要 `M` 紧）：在 immersion 假设下，`t ↦ riemannianDiskArea (G t) (Φ t ∘ u)` 在 `t₀` 的某个开邻域
-上 `C^∞`。 -/
 theorem SmoothDiskExtension.exists_contDiffOn_area_two_parameter_DV
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -150,9 +135,6 @@ theorem SmoothDiskExtension.exists_contDiffOn_area_two_parameter_DV
   rw [← hu'.area_pullback (G t) (Φ t), riemannianDiskArea_eq_of_extension _ u U heq, riemannianArea]
   rfl
 
-/-- G3 的 consumer（固定类型 `M` 上的 IMS09 装配，用到 G1 + G2 + G3）：
-`A` 是任意实函数，`Ā s = Area_{G s}(Φ_s ∘ u)` 在 `t₀` 附近（`S` 内）支配 `A`，且 `u` 在 `t₀` 取到
-`A t₀`；若一阶导数 `m - f < b`，则 `hasLocalSmoothUpperBarrier A S t₀ b`。 -/
 theorem SmoothDiskExtension.hasLocalSmoothUpperBarrier_of_area_two_parameter_DV
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

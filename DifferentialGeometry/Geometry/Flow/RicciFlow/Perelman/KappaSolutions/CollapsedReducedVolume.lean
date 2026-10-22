@@ -5,11 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Asym
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -48,7 +47,6 @@ local instance collapsedReducedTangentT2 : T2Space (TangentBundle I F.M) := F.t2
 local instance collapsedReducedSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
-
 
 theorem ancientKappaThree_collapsedBall_reducedVolume_upper
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -165,4 +163,4 @@ theorem ancientKappaThree_collapsedBall_reducedVolume_upper
     (collapsedReducedVolumeTail_nonneg (27 / 2) htheta)] at hgauss
   exact hgauss
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

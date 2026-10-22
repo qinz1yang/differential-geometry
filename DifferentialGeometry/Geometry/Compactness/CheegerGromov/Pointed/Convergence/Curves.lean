@@ -71,7 +71,6 @@ private theorem inverse_curve_edist_le
   rw [mfderiv_comp_apply t (Φ.symm.mdifferentiableAt (by simp) hzT) hgd]
   exact (Real.sqrt_le_sqrt hbound).trans_eq (Real.sqrt_sq hC)
 
-
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -350,7 +349,6 @@ theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit
   · intro n s hs t ht
     rw [hmin n s hs t ht]
     simp only [edist_dist, Real.dist_eq, le_refl]
-
 
 theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit_with_missing_endpoint
     [I.Boundaryless]

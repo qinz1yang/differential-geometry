@@ -2,39 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82DistB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimWindow_O30
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimTerminal_O36
 
-/-!
-# CH12-S111 G1: from an unscathed parent ball and the KL84.1(c) bound to a traced region
-
-`traced_region_S111` is the region bookkeeping of the assembly `step866_of_unscathed_S111`
-(`[FROZEN] CH12-S111`): on a general observed history `H`, a backward trace `X` of `x0` from `a`
-to `top` such that (i) every point of `B_v(X(v), r0)` traces back to `a` (with some finite bound)
-and (ii) `|Rm| ≤ B/r0²` on `B_v(X(v), 20 r0)` for `v` in the window `[top − c r0², top]`, yields
-`isTracedRegion w (X(w)) κr δ Kb` for every `w` with `w − δ` in the window.  The traces of the
-points of `B_w(X(w), κr)` are the restrictions of those of (i); their positions are kept inside
-`B_v(X(v), r0)` by the distance bootstrap `dist_trace_boot_S68` (the Ricci bound it needs is the
-Riemann bound (ii) via `ricci_le_of_rm_S111`), and the event clause of `isRmBoundedBy` follows
-from the stage clause (`isRmBoundedBy_of_stage_O36`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Dimension three: `|Rm| ≤ K` bounds the Ricci form by `3K` (copy of the private
-`abs_ricciTensor_le_of_rmNormSq_le` of `WindowedScalarComparison`). -/
 theorem ricci_le_of_rm_S111 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (z : M) {K : ℝ} (hK : 0 ≤ K)
@@ -61,8 +45,6 @@ theorem ricci_le_of_rm_S111 {M : Type*} [TopologicalSpace M] [ChartedSpace Three
     _ = 3 * K * g.inner z w w := by
       rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg g z w)]
 
-/-- The numerical margins of the distance bootstrap: with `C = (3B + 48) δ / r0²` and
-`δ ≤ r0² / (64 (B + 16))`, both `16 √(C/3) √δ` and `√(3δ/C)` are at most `r0 / 4`. -/
 theorem margins_S111 {r0 B δ C : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ)
     (hδs : δ ≤ r0 ^ 2 / (64 * (B + 16))) (hC : C = (3 * B + 48) * δ / r0 ^ 2) :
     16 * Real.sqrt (C / 3) * Real.sqrt δ ≤ r0 / 4 ∧ Real.sqrt (3 * δ / C) ≤ r0 / 4 := by
@@ -89,9 +71,6 @@ theorem margins_S111 {r0 B δ C : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ
     rw [e, div_le_iff₀ hBp]
     nlinarith [mul_nonneg (sq_nonneg r0) hB.le]
 
-/-- **Region bookkeeping** (see the module doc).  `hSF`: every point of `B_v(X(v), r0)` traces back
-to `a`; `hrm`: `|Rm| ≤ B/r0²` on `B_v(X(v), 20 r0)` for `v ≥ top − c r0²` (the output of
-`enlarged_rm_kl82_O42` at `A = 1`); `δ` is the depth, `κr` the radius, `Kb ≥ B/r0²`. -/
 theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
@@ -123,7 +102,6 @@ theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.ho
     change (w : ℝ) - ((w : ℝ) - δ) = δ
     ring
   refine ⟨hκr, hδ, a'', haw'', rfl, fun q hq => ?_⟩
-  -- constants
   obtain ⟨C, hCdef⟩ : ∃ C : ℝ, C = (3 * B + 48) * δ / r0 ^ 2 := ⟨_, rfl⟩
   have hC : 0 < C := by rw [hCdef]; positivity
   obtain ⟨hE, hM⟩ := margins_S111 hr0 hB hδ hδs hCdef
@@ -211,8 +189,6 @@ theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.ho
   have hb := hrm v (haa.trans hav) (hvw.trans hwt) hv_ge _ hmem
   exact (Real.sqrt_le_iff.mp (hb.trans hKb)).2
 
-/-- Arithmetic of the KL window `[u − c (σ r)², u]`: for `r ≤ b √u`, `b ≤ min (1/2) (ρ/2)`,
-`c ≤ τ₀ ≤ 1`, `2 T₁ ≤ T ≤ u`, every `v` in the window has `T₁ ≤ v` and `σ r ≤ ρ √v`. -/
 theorem window_S111 {u v c τ₀ σ r b ρ T T₁ : ℝ} (hu0 : 0 ≤ u) (hr : 0 < r) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1) (hcτ : c ≤ τ₀) (hτ₀1 : τ₀ ≤ 1) (hb : 0 < b) (hbb : b ≤ 1 / 2)
     (hbc : b ≤ ρ / 2) (hρ : 0 < ρ) (hrb : r ≤ b * Real.sqrt u) (hT₁ : 0 < T₁)
@@ -235,4 +211,4 @@ theorem window_S111 {u v c τ₀ σ r b ρ T T₁ : ℝ} (hu0 : 0 ≤ u) (hr : 0
     nlinarith [mul_nonneg hu0 (sub_nonneg.mpr hbρ), sq_nonneg ρ]
   exact (pow_le_pow_iff_left₀ hr0.le (by positivity) two_ne_zero).mp hsq
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

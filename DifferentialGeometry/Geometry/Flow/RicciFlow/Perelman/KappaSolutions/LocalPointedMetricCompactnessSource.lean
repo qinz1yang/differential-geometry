@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -131,7 +131,7 @@ theorem metricComplete_limit_of_localPointedMetricCompactness
   obtain ⟨P, _hdom, _href, hconn⟩ := h
   exact ⟨P, P.limit_complete, hconn⟩
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood in
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood in
 theorem exists_local_ancient_flow_compactness_of_ancientZeroBallJetBound_and_staircaseFrontier
     (X : PointedFlowSeq.{u, uE, uH} (I := I))
     (hD : X.D = ancientTimeInterval)
@@ -181,6 +181,6 @@ theorem exists_local_ancient_flow_compactness_of_ancientZeroBallJetBound_and_sta
   · exact exists_metricConvergenceData_canonicalSourceData (I := I)
       (Phi.atTime (L := L) t) (he.slice_convergence t ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

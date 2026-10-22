@@ -14,12 +14,12 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Manifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
@@ -76,7 +76,7 @@ theorem SphereAntipodalQuotient.not_isSmoothEmbedding_euclideanThree
     hf.isEmbedding (isCompact_range hf.contMDiff.continuous).isClosed
   exact not_cooriented_projective_embedding f (C.coorientedAtlas O) hf.isEmbedding.injective
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -88,7 +88,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem SphereAntipodalQuotient.not_range_subset_partialDiffeomorph_target
     {M : Type*} [TopologicalSpace M]
@@ -102,7 +102,7 @@ theorem SphereAntipodalQuotient.not_range_subset_partialDiffeomorph_target
     (DifferentialGeometry.Topology.isSmoothEmbedding_comp_partialDiffeomorph
       chart.symm he hsub)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

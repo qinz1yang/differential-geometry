@@ -15,24 +15,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualCloudPackets (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualCloudPackets.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -66,7 +55,6 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- Membership of a tag of `𝓔⁰` in `Q₂ = H₀ ⊕ H_s ⊕ H_e` (FC01, B:109). -/
 def cgpInQ2_BAUGP : CGPTag_BAUGP L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
@@ -74,7 +62,6 @@ def cgpInQ2_BAUGP : CGPTag_BAUGP L Z → Bool
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-/-- Membership of a tag of `𝓔⁰` in `Q₃ = H₀ ⊕ H_s` (FC01, B:110). -/
 def cgpInQ3_BAUGP : CGPTag_BAUGP L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
@@ -82,35 +69,25 @@ def cgpInQ3_BAUGP : CGPTag_BAUGP L Z → Bool
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-/-- The tags of `Q₂`: slim, edge and zero blocks. -/
 def cgpQ2Tags_BAUGP : Finset (CGPTag_BAUGP L Z) :=
   Finset.univ.filter fun t => cgpInQ2_BAUGP L Z t = true
 
-/-- The tags of `Q₃`: slim and zero blocks. -/
 def cgpQ3Tags_BAUGP : Finset (CGPTag_BAUGP L Z) :=
   Finset.univ.filter fun t => cgpInQ3_BAUGP L Z t = true
 
 open Classical in
-/-- `π_s 𝓔⁰`: the actual map followed by the orthogonal projection onto the blocks with tags in
-`s` (`Q₂`, `Q₃` for `s = cgpQ2Tags_BAUGP`, `cgpQ3Tags_BAUGP`). -/
 def cgpProjMap_BAUGP (t : Finset (CGPTag_BAUGP L Z)) (p : X) : BlockSpace (fun _ : CGPTag_BAUGP L Z
     => ℝ²) :=
   blockRestrict t (cgpGlobalMap_BAUGP L Z p)
 
-/-- FC04's first-image sets `Ã₁` (`θ = 8`) and `A₁` (`θ = 7`): points of a circle chart's smooth
-domain `B(j, 200ρ(j))` with `‖η_j‖ ≤ θ` (B:213). -/
 def fc04Set_BAUGP (θ : ℝ) : Set X :=
   {p | ∃ j : L.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
     ‖cgpCoord_BAUGP L Z (.inl j) p‖ ≤ θ}
 
-/-- FC27's edge sets (B:1660): points of an edge chart's smooth domain `B(j, 100Δρ(j))` with
-`|η_j| ≤ θΔ` and `η_{E'} = t = F/ρ ≤ θΔ` (`θ = 8`: enlargement, `θ = 7`: core). -/
 def fc27EdgeSet_BAUGP (θ : ℝ) : Set X :=
   {p | ∃ j : L.edgeB.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
     |L.edgeB.coord_BAUGA j.1 p| ≤ θ * Δ ∧ cgpHeight_BAUGP L p ≤ θ * Δ}
 
-/-- FC27's slim sets (B:1662): points of a slim chart's smooth domain `B(j, 10⁶Δρ(j))` with
-`|η_j| ≤ θ·10⁵Δ` (`θ = 8`: enlargement, `θ = 7`: core). -/
 def fc27SlimSet_BAUGP (θ : ℝ) : Set X :=
   {p | ∃ j : L.slim.finite_centres.toFinset, p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
     |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 p| ≤ θ * 10 ^ 5 * Δ}
@@ -151,10 +128,6 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- FC26 + CFS07 for a projected image `π_t 𝓔⁰` that retains the WHOLE blocks of the retained
-markers `ι i`, on a cloud covered by plateau sets of those markers: (AS) at every preimage with a
-positive marker, a full marker at every image point of the cloud, FC26's radius inequality and
-CFS07's (MC) for ANY preimages of image points of the cloud. -/
 theorem projected_cloud_scale_KA3_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {I : Type*} (ι : I → CGPMarkerIndex_BAUGP L)
     (t : Finset (CGPTag_BAUGP L Z)) (ht : ∀ i, cgpMarkerTag_BAUGP L Z (ι i) ∈ t) (core : I → Set X)
@@ -218,10 +191,6 @@ theorem projected_cloud_scale_KA3_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (fun i => ρ (cgpMarkerCentre_BAUGP L (ι i))) (fun i => hρ _)
       (fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i)) hs hsg hL' hLsg hi hj hd
 
-/-- **FC27, edge cloud data** (B:1658–1665) on the actual `𝓔⁰`: `S̃₂ = π₂𝓔⁰(Ã₂)`,
-`Ã₂ = {|η_j| ≤ 8Δ, t ≤ 8Δ}` (`j ∈ I_e`) retains the whole edge blocks. (AS) for every preimage
-with a positive edge marker; a full edge marker at every point of `S̃₂`; FC26's selected-radius
-inequality and CFS07's (MC) for ANY preimages of points of `S̃₂`. -/
 theorem fc27_edge_cloud_scale_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.edgeB.finite_centres.toFinset) p,
       0 < cgpMarker_BAUGP L Z (.inr (.inr j)) (cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) p) →
@@ -255,9 +224,6 @@ theorem fc27_edge_cloud_scale_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : 
       hp.2.1 hp.2.2)
     (fc27EdgeSet_BAUGP L 8) (fun p hp => hp)
 
-/-- **FC27, slim cloud data** (B:1662–1665) on the actual `𝓔⁰`: `S̃₃ = π₃𝓔⁰(Ã₃)`,
-`Ã₃ = {|η_j| ≤ 8·10⁵Δ}` (`j ∈ I_s`) retains the whole slim blocks. (AS), full slim markers on `S̃₃`,
-FC26's selected-radius inequality and CFS07's (MC) for ANY preimages of points of `S̃₃`. -/
 theorem fc27_slim_cloud_scale_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.slim.finite_centres.toFinset) p,
       0 < cgpMarker_BAUGP L Z (.inr (.inl j)) (cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) p) →
@@ -297,9 +263,6 @@ theorem fc27_slim_cloud_scale_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : 
       exact SlimCentreOn.cutoff_eq_one_of_abs_coord_le_BAUGP _ hp.1 hp.2)
     (fc27SlimSet_BAUGP L 8) (fun p hp => hp)
 
-/-- **FC04 on the actual first image** (B:211): the radius `r₁ = Σ x_ρ` read from the scale block of
-`𝓔⁰` is `Σρ(p)` at `𝓔⁰ p`, `Σ`-Lipschitz on `H`, and satisfies (MC) with `B = 5/3` on the whole
-image (in fact `4/5 … 5/4`) whenever `L'Σ ≤ 1/5` (no sign condition on `L'` is needed). -/
 theorem fc04_first_cloud_scale_BAUGP {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5) :
     (∀ p, scaleRadius (cgpScaleTag_BAUGP L Z) sg (cgpGlobalMap_BAUGP L Z p) = sg * ρ p) ∧
     (∀ x y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²),
@@ -344,6 +307,5 @@ theorem fc04_first_cloud_scale_BAUGP {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' *
     constructor <;> linarith
 
 end Clouds
-
 
 end DifferentialGeometry.Geometry.Collapse

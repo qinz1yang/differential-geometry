@@ -3,28 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.RegisterSmallWRHB
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusBallVolumeRHB
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
 
-/-!
-# LPA01's window on the flat torus (lane S-RHOBOUNDS, finding F-REG-1, G2)
-
-The window `ρ_bounds` at `ρ ≡ 1` on the flat torus of periods `(N, N, f)` (fibre `f = L₂`):
-
-* `torWindowOne_of_numbers_RHB`: the window holds when `4 f ≤ w`, `w' < f`, `w' < 729/1000`,
-  `L₀, L₁ ≥ 1`  (left half from the slab bound `vol B(p,1) ≤ 4 f`, right half from the box bound
-  `vol B(p,r) ≥ 0.729 · min(r,f) · r²`);
-* necessary conditions on the fibre at `ρ ≡ 1`: the right half forces `L₂ > w'/8`
-  (`torWindow_right_fibre_RHB`), the left half fails when `L₂ ≥ (11/4) w`
-  (`torWindow_left_fails_RHB`): the fibre must lie in `(w'/8, (11/4) w)`, and `[w', w/4]` suffices;
-* the register's `w'` satisfies `w' < w β₂³/10³⁶` (`ClosedLaterV4.wPrime_lt_w_beta2_cube_RHB`), so
-  with the CORRECTED fibre `f = min β₂ (w/4)` the window holds at EVERY register
-  (`ClosedLaterV4.torWindowF_RHB`) while `f ≤ β₂` and the plane periods are those of the existing
-  fixture (`torRegPeriodsF_L2_RHB`, `torRegPeriodsF_plane_RHB`); the circle packet of the
-  existing fixture is rebuilt on it (`torRegPacketsF_RHB`);
-* for the EXISTING fixture (fibre `β₂`): the window holds when `w ≥ 4 β₂`
-  (`ClosedLaterV4.torWindowOld_holds_RHB`) and FAILS when `w ≤ (3/10) β₂`
-  (`ClosedLaterV4.torWindowOld_fails_RHB`); the register imposes only upper bounds on `w`, and
-  registers with `w ≤ (3/10) β₂` exist (`exists_register_torWindowOld_fails_RHB`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,9 +22,6 @@ attribute [local instance] torMS_FXC1
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ### The numeric window on a torus -/
-
-/-- **The window at `ρ ≡ 1` on a flat torus, from numbers.** -/
 theorem torWindowOne_of_numbers_RHB (Λ : TorusPeriods_FXC1) {w w' : ℝ} (hw : 0 < w)
     (hwc : w < 4 * Real.pi / 3) (hw' : 0 < w') (hw'1 : w' < 729 / 1000)
     (hw'f : w' < Λ.L 2) (hN0 : 1 ≤ Λ.L 0) (hN1 : 1 ≤ Λ.L 1) (hvol : 4 * Λ.L 2 ≤ w)
@@ -78,9 +53,6 @@ theorem torWindowOne_of_numbers_RHB (Λ : TorusPeriods_FXC1) {w w' : ℝ} (hw : 
         _ < 729 / 1000 * Λ.L 2 * r ^ 2 := mul_lt_mul_of_pos_right h2 hr2'
         _ ≤ _ := h
 
-/-- **Necessary for the right half**: if `1 < 2 · firstVolumeScale w'` at `p`, the fibre exceeds
-`w'/8` (the ball of radius `1/2` has volume at most `4 (1/2)² L₂`). A fibre that is too thin
-misses the window as well. -/
 theorem torWindow_right_fibre_RHB (Λ : TorusPeriods_FXC1) {w' : ℝ} (hw' : 0 < w')
     (hw'c : w' < 4 * Real.pi / 3) (p : Tor_FXC1 Λ)
     (hwin : 1 < 2 * firstVolumeScale (torMetric_FXC1 Λ) p w') : w' / 8 < Λ.L 2 := by
@@ -89,8 +61,6 @@ theorem torWindow_right_fibre_RHB (Λ : TorusPeriods_FXC1) {w' : ℝ} (hw' : 0 <
   have h2 := ballVolume_torMetric_toReal_le_slab_RHB Λ p (r := 1 / 2) (by norm_num)
   nlinarith
 
-/-- **Sufficient for the failure of the left half**: a fibre `L₂ ≥ (11/4) w` (and `w ≤ 7/10`,
-`L₀, L₁ ≥ 2`) gives `firstVolumeScale w ≥ 2` at every point. -/
 theorem torWindow_left_fails_RHB (Λ : TorusPeriods_FXC1) {w : ℝ} (hw : 0 < w)
     (hwc : w < 4 * Real.pi / 3) (hw7 : w ≤ 7 / 10) (hN0 : 2 ≤ Λ.L 0) (hN1 : 2 ≤ Λ.L 1)
     (hf : 11 / 4 * w ≤ Λ.L 2) (p : Tor_FXC1 Λ) :
@@ -117,14 +87,11 @@ theorem torWindow_left_fails_RHB (Λ : TorusPeriods_FXC1) {w : ℝ} (hw : 0 < w)
         _ < 729 / 1000 * Λ.L 2 * r ^ 2 := mul_lt_mul_of_pos_right h2 hr2'
         _ ≤ _ := h
 
-/-! ### The torus of a register: existing fibre `β₂` and corrected fibre `min β₂ (w/4)` -/
-
 section Register
 
 variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} {st : ClosedStage D}
   (L : ClosedLaterV4 D T st)
 
-/-- The corrected flat torus of a register: periods `(N, N, min β₂ (w/4))`. -/
 def torRegPeriodsF_RHB (β₂ w : ℝ) (hβ₂ : 0 < β₂) (hw : 0 < w) : TorusPeriods_FXC1 where
   L := ![(torRegSide_OFC β₂ : ℝ), (torRegSide_OFC β₂ : ℝ), min β₂ (w / 4)]
   pos := by
@@ -147,7 +114,6 @@ theorem torRegPeriodsF_L1_RHB :
     (torRegPeriodsF_RHB β₂ w hβ₂ hw).L 1 = (torRegSide_OFC β₂ : ℝ) * 1 := by
   simp [torRegPeriodsF_RHB]
 
-/-- The corrected fibre is at most `β₂` (the circle stage's `L₂ ≤ R β₂` at `R = 1`). -/
 theorem torRegPeriodsF_L2_RHB : (torRegPeriodsF_RHB β₂ w hβ₂ hw).L 2 ≤ 1 * β₂ := by
   simp [torRegPeriodsF_RHB]
 
@@ -163,8 +129,6 @@ theorem torRegPeriodsF_plane_RHB :
 
 end Periods
 
-/-- **The window holds on the corrected torus at EVERY register**: `w' < w β₂³/10³⁶` is far below
-the fibre `min β₂ (w/4)`. -/
 theorem ClosedLaterV4.torWindowF_RHB (p : Tor_FXC1 (torRegPeriodsF_RHB L.excl.β₂ L.scale.w
     L.β₂_pos L.w_pos)) :
     firstVolumeScale (torMetric_FXC1 (torRegPeriodsF_RHB L.excl.β₂ L.scale.w L.β₂_pos L.w_pos))
@@ -206,9 +170,6 @@ theorem ClosedLaterV4.torWindowF_RHB (p : Tor_FXC1 (torRegPeriodsF_RHB L.excl.β
     have := min_le_right L.excl.β₂ (L.scale.w / 4)
     linarith
 
-/-! ### The existing fixture (fibre `β₂`): the window holds iff `w` is not too small -/
-
-/-- **The existing fixture's window HOLDS when `w ≥ 4 β₂`.** -/
 theorem ClosedLaterV4.torWindowOld_holds_RHB (hw4 : 4 * L.excl.β₂ ≤ L.scale.w)
     (p : Tor_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) :
     firstVolumeScale (torMetric_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
@@ -240,9 +201,6 @@ theorem ClosedLaterV4.torWindowOld_holds_RHB (hw4 : 4 * L.excl.β₂ ≤ L.scale
   · simpa [torRegPeriods_OFC] using hN
   · simpa [torRegPeriods_OFC] using hw4
 
-/-- **The existing fixture's window FAILS when `w ≤ (3/10) β₂`**: the left half
-`firstVolumeScale w / 2 < 1` is false at every point (the register imposes only upper bounds on
-`w`: `w_lt`). -/
 theorem ClosedLaterV4.torWindowOld_fails_RHB (hw3 : L.scale.w ≤ 3 / 10 * L.excl.β₂)
     (p : Tor_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) :
     ¬ (firstVolumeScale (torMetric_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
@@ -266,24 +224,18 @@ theorem ClosedLaterV4.torWindowOld_fails_RHB (hw3 : L.scale.w ≤ 3 / 10 * L.exc
 
 end Register
 
-/-! ### The circle packet of the existing fixture, rebuilt on the corrected torus -/
-
 section Packets
 
 variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} (R : ClosedRegisterV4 D T)
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D))
   (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0})
 
-/-- The periods of the corrected flat torus of the register. -/
 abbrev torRegPeriodsR_RHB : TorusPeriods_FXC1 :=
   torRegPeriodsF_RHB R.later.excl.β₂ R.later.scale.w R.later.β₂_pos R.later.w_pos
 
-/-- The corrected flat torus of the register. -/
 abbrev torRegTorusF_RHB : Type :=
   Tor_FXC1 (torRegPeriodsR_RHB R)
 
-/-- **The circle packet at the register on the corrected torus** (scale `ρ ≡ 1`): the same
-construction as `torRegPackets_OFC`, with the fibre `min β₂ (w/4)` in place of `β₂`. -/
 def torRegPacketsF_RHB (Kf : ℕ) (δ εr Λz : ℝ) :
     LocalChartPacketsC14 (torRegTorusF_RHB R)
       (torMetric_FXC1 (torRegPeriodsR_RHB R))
@@ -304,8 +256,6 @@ def torRegPacketsF_RHB (Kf : ℕ) (δ εr Λz : ℝ) :
     (R.torus_numbers_OFC hT hlc).2.2.2.2.2.1 (R.torus_numbers_OFC hT hlc).2.2.2.2.2.2
 
 include hT hlc in
-/-- **Consumer: the corrected torus carries the circle packet AND LPA01's window at `ρ ≡ 1`**, at
-every register of a strategy below the combined strategy. -/
 theorem torRegWindowAndPacketsF_RHB (Kf : ℕ) (δ εr Λz : ℝ) :
     (∀ p : torRegTorusF_RHB R,
       firstVolumeScale (torMetric_FXC1 (torRegPeriodsR_RHB R)) p R.later.scale.w / 2 < 1 ∧
@@ -324,9 +274,6 @@ theorem torRegWindowAndPacketsF_RHB (Kf : ℕ) (δ εr Λz : ℝ) :
 
 end Packets
 
-/-- **Consumer of the failure: at every producer-threshold record `T` some register has a volume
-parameter so small that the existing fixture torus (fibre `β₂`) misses LPA01's window at every
-point.** -/
 theorem exists_register_torWindowOld_fails_RHB (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) :
     ∃ R : ClosedRegisterV4 D T, ∀ p : Tor_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos),
       ¬ (firstVolumeScale (torMetric_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)) p

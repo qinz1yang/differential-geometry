@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter MeasureTheory Bundle Manifold
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -16,7 +16,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
     {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
     [ChartedSpace H M] [ChartedSpace G N] [IsManifold I ∞ M] [IsManifold J ∞ N]
-
 
 abbrev riemannianCurveLength (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (a b : ℝ) : ℝ≥0∞ := Geometry.riemannianCurveVariation g γ a b
@@ -142,4 +141,4 @@ theorem rfs_local_to_global_length_of_ne_zero [FiniteDimensional ℝ E] [FiniteD
   have : RegularSpace N := regularSpace_of_chartedSpace J
   exact Geometry.riemannianEDistOf_comp_le_of_local_riemannianCurveVariation_of_ne_zero g h f L hL hloc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

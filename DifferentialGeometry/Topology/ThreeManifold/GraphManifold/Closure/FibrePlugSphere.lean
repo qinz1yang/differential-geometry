@@ -4,22 +4,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSpl
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
-/-!
-Actual signed split tubes in bounded carriers, with retained external collars avoiding the tube.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 private instance plugInteriorBoundaryless (W : CompactCarrier.{u}) :
     BoundarylessManifold W.model W.interior where
@@ -149,16 +145,16 @@ private theorem plugSeam_neg (h : E.IsSplitSeam j b) (t : Torus) {r : ℝ}
   have hs0 : 0 ≤ -r := by linarith
   have hs1 : -r < 1 := by linarith
   rw [plugSeam, seamCoord_apply, ← E.cutMap_sideCollar_eq_seam j b t (-r) hs0 hs1]
-  have hp : (t, halfPoint (-r) hs0) ∈ halfCollarSource := hs1
+  have hp : (t, halfSpacePoint (-r) hs0) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply E.toTorus (E.seamPiece j b)
     ⟨E.seamSide j b, E.sidePiece_seamSide j b⟩ hp
-  have e2 := (E.splitData h).hV 0 (t, halfPoint (-r) hs0) hp (by
+  have e2 := (E.splitData h).hV 0 (t, halfSpacePoint (-r) hs0) hp (by
     change -r < (E.splitData h).δ
     linarith)
   rw [E.plugPort_solid h] at e2
   rw [← e1, e2]
   change E.toTorus.cutMap ((E.splitData h).ΘV ((discPlanarBase.{u} 1).collar 0
-    (t.1, halfPoint (-r) hs0), t.2) : E.toTorus.cutCarrier.Carrier) =
+    (t.1, halfSpacePoint (-r) hs0), t.2) : E.toTorus.cutCarrier.Carrier) =
     E.toTorus.cutMap ((E.splitData h).ΘV (clampDisc ((3 + 3 * r / 2 : ℝ) • (t.1 : ℂ)), t.2) :
       E.toTorus.cutCarrier.Carrier)
   rw [discCollar_eq hs0 hs1]
@@ -183,16 +179,16 @@ private theorem plugSeam_pos (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) (
   have e0 := E.cutMap_sideCollar_eq_seam j (!b) (E.crossMap j b t) r hr0.le hs1
   rw [leftOfSide_not_crossMap, sideHeight_not] at e0
   rw [plugSeam, seamCoord_apply, sideHeight_neg, ← e0]
-  have hp : (E.crossMap j b t, halfPoint r hr0.le) ∈ halfCollarSource := hs1
+  have hp : (E.crossMap j b t, halfSpacePoint r hr0.le) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply E.toTorus (E.hostPiece j b)
     ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ hp
-  have e2 := (E.splitData h).hH (E.plugHostSide h) (E.crossMap j b t, halfPoint r hr0.le) hp (by
+  have e2 := (E.splitData h).hH (E.plugHostSide h) (E.crossMap j b t, halfSpacePoint r hr0.le) hp (by
     change r < (E.splitData h).δ
     linarith)
   rw [E.plugPort_host h] at e2
   rw [← e1, e2]
   change E.toTorus.cutMap ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar (E.plugHostSide h)
-    ((E.crossMap j b t).1, halfPoint r hr0.le), (E.crossMap j b t).2) :
+    ((E.crossMap j b t).1, halfSpacePoint r hr0.le), (E.crossMap j b t).2) :
       E.toTorus.cutCarrier.Carrier) = _
   rw [pantsCollar_eq _ hr0.le hs1, hcross]
   rfl
@@ -299,7 +295,6 @@ def boundedSplitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
   seam_pos t r hr0 hr := congrArg (plugInteriorClamp (E.plugFallback h))
     (E.plugSeam_pos h hlin t hr0 hr)
 
-
 theorem boundedSplitCharts_solid_val (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
     (q : ℂ × Circle) (hq : ‖q.1‖ < 3) :
     boundedSplitInteriorVal W ((E.boundedSplitCharts h hlin).solid q) =
@@ -381,7 +376,6 @@ private theorem plugTubePartial (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j
       constructor <;> linarith [hh.1, hh.2]
     have hh := E.boundedSplitTubeMap_injOn h hlin ha hb heq
     exact Prod.ext (ULift.ext (congrArg Prod.fst hh)) (congrArg (fun p : SphereTwo × ℝ => p.2) hh)
-
 
 private theorem plugContinuousHalfLift : Continuous halfSpaceOneLift := by
   have he : halfSpaceOneLift = fun t : ℝ =>
@@ -511,12 +505,12 @@ theorem exists_boundedSplitSignedTube (j : Fin E.toTorus.pairing.count) (b : Boo
   · intro r
     exact (hav r).mono_left hsub
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_fibrePlugSignedTube :
-    ∃ (W : CompactCarrier.{u}) (E : GC.Seifert.ElementaryPresentation W)
+    ∃ (W : CompactCarrier.{u}) (E : DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation W)
       (j : Fin E.toTorus.pairing.count),
       W.kind = .withBoundary ∧ E.toTorus.components.count = 2 ∧
       E.toTorus.pairing.count = 1 ∧ E.toTorus.externalCount = 2 ∧
@@ -530,4 +524,4 @@ theorem exists_fibrePlugSignedTube :
   obtain ⟨d, hd, hdi, heq, ρ, hρ, hρ1, hav⟩ := E.exists_boundedSplitSignedTube j true hs hl
   exact ⟨W, E, j, hW, hC, hP, hE, hs, hl, d, hd, hdi, ρ, hρ, hρ1, hav⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -11,12 +11,12 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance standardWindowCapSigmaCompact (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -146,4 +146,4 @@ theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : �
   rw [← hFz, show ε = 2 * (ε / 2) by ring]
   exact ⟨W'.enlargeConstants hCw le_rfl, hW'.enlarge_constants hCw le_rfl, hfr⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

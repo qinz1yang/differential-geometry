@@ -1,35 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedFamily_S130
 
-/-!
-# CH12-O79 G2: `good_of_improved_R_O79` — the final material tail of R6 (`[FROZEN] CH12-O79 G2`)
-
-Statement = binder type of `frozen_good_R_O79` (`build-logs/ch12/scratch/FrozenO79.lean`), on a
-general `ObservedHistory`.  Inputs: a centre trace `X` on `[a, u]`; the improved-region bound
-`|Rm| ≤ M r⁻²` on every `B_v(X v, r/4)` (the `M_ε` corollary of the regional KL82, review R6 §4.3);
-the outgoing retention `B_out(X(i.succ), r/4) ⊆ interior (range oldOutput)` at the events of
-`[a, u]` (from `Reg`'s whole-inner-ball retention, D-R6-4).
-Route (review R6 §4.4): `traced_family_of_trace_S130` with `ρ := r/80` (`20ρ = r/4`,
-`2ρ = r/40`), `K_S130 := M/6400` (`K_S130/ρ² = M/r²`), `τ_S130 := 6400 τ₂`
-(`τ_S130 ρ² = τ₂ r²`, `9 K_S130 τ_S130 = 9 M τ₂ ≤ log 2/4 < log 2`), applied at every
-`w ∈ [u - τ₁ r², u]` (`a + τ₂ r² ≤ w` from `(τ₁ + τ₂) r² ≤ u - a`); then radius/bound monotonicity
-to `κ r ≤ r/40`, `M/r² ≤ K r⁻²`.  No `B(A)`, no drift, no O42 tail.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G2** (`[FROZEN] CH12-O79 G2`): improved region + outgoing retention ⇒ `Good`'s traced
-regions, through S130 at scale `r/80`. -/
 theorem good_of_improved_R_O79 (H : ObservedHistory.{u}) {a u : Icc (0 : ℝ) H.horizon}
     (hau : a ≤ u) {x : (H.stageAt u).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x)
@@ -96,4 +79,4 @@ theorem good_of_improved_R_O79 (H : ObservedHistory.{u}) {a u : Icc (0 : ℝ) H.
     exact mul_le_mul_of_nonneg_right hMK (by positivity)
   exact hS.mono (mul_pos hκ hr) hκr hτ₂r e3.symm.le (by positivity) hMr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,30 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Fin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-/-!
-# S-CH11-FIX4 port of `Perelman.LGeometry.Index.FiniteJointTrace` (`PortC11P`)
-
-Source: donor `DifferentialGeometry/Geometry/Flow/RicciFlow/Perelman/LGeometry/Index/`
-`FiniteJointTrace.lean` of the chapter-11 branch (ch11 HEAD a73e4bdbfd).  Verbatim it does
-not elaborate against this tree (3 errors, all in the proof of
-`exists_compatible_joint_variation_with_index_trace_energy`).
-Three elaboration-level repairs (`TangentSpace I _` vs `E` and let-variable unfolding):
-* `hmatch`: `simpa only [..] using congrArg ..` becomes `have h := congrArg ..;
-  simp only [..] at h ⊢; exact h` (the simp-normal forms agree, the carrier types
-  `TangentSpace I (Phi i _)` and `E` only agree by `exact`).
-* `hfirst`: a closing `rfl` after the `simp only` (the residual `0 = 0` lives in `TangentSpace`
-  with non-syntactic instances).
-* last bullet of `refine`: the `v` abbreviation is added to the `simpa only` set so
-  `div_self` sees `(s (Fin.last _) - a) / (v - a)`.
-No statement, definition or proof idea is altered.  The module
-`Perelman.LGeometry.Index.FiniteJointTrace` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -37,11 +18,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
 
-/-- One compatible joint variation for the linear-cutoff adapted frames on the
-same finite Ricci-flow pieces. The index trace is computed from the actual
-parameter derivatives of this family. Its final endpoint has the exponential
-germ of the physical final metric, and the energy identity retains the final
-velocity. -/
 theorem exists_compatible_joint_variation_with_index_trace_energy
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -200,4 +176,4 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
     rw [heq]
     exact htrace
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

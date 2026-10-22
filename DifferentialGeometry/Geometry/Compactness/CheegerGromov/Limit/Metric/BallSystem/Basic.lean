@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
 import DifferentialGeometry.Topology.SigmaCompactOpen
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

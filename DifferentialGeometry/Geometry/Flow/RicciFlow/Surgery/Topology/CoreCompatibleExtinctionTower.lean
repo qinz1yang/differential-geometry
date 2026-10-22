@@ -4,10 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OpenCoreSub
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -100,4 +100,4 @@ theorem exists_isOpenCoreSubmanifold {P Q D N : OrientedThreeStage.{u}}
     inferInstance, X.coreOpensCharts _, Subtype.val,
     X.isOpenCoreSubmanifold_retainedCore⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

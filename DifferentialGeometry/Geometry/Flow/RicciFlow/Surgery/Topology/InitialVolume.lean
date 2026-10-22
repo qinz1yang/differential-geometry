@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 open DifferentialGeometry.Integral.Measure
 
@@ -44,9 +44,9 @@ private theorem riemannianBallOf_volume_lower_bound (A : InitialIdentification P
   obtain ⟨y, rfl⟩ := A.map.surjective x
   exact (hvolume y r hr hρ).trans_eq (A.riemannianBallOf_volume_eq y r)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Integral.Measure
 
@@ -68,7 +68,7 @@ theorem exists_initial_small_ball_volume_lower_bound
   intro x r hr hrρ
   simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hvolume x r hr hrρ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -77,7 +77,7 @@ open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -96,7 +96,7 @@ theorem exists_uniform_initial_ball_volume_lower_bound_of_isometry
               riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.base.metric t)
                 (riemannianBallOf (G.flow.base.metric t) x r) := by
   obtain ⟨τ, ρ, κ, hτ, hρ, hκ, hbound⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_uniform_initial_ball_volume_lower_bound g
+    DifferentialGeometry.RicciFlow.exists_uniform_initial_ball_volume_lower_bound g
   refine ⟨τ, ρ, κ, hτ, hρ, hκ, ?_⟩
   intro Q s G φ hmetric t ht htτ x r hr hrρ
   let S := G.flow.pullback φ
@@ -145,6 +145,6 @@ theorem exists_uniform_initial_ball_volume_lower_bound
   rw [mfderiv_id, hinit]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

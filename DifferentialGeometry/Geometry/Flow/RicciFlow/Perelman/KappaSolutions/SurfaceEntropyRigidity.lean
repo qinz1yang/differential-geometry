@@ -9,7 +9,7 @@ open Filter Set
 open scoped _root_.Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -44,6 +44,6 @@ theorem surfaceEntropy_rigidity_of_backward_minimum
     le_antisymm hupper hminimum.1
   exact ⟨heq, hminimum.2.mp heq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

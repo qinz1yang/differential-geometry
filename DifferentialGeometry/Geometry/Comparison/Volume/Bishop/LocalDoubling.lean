@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -11,7 +10,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open scoped Manifold ContDiff ENNReal
-
 
 def localDoublingFactor (n : ℕ) (a : ℝ) : ℝ :=
   hyperbolicRadialVolume (Real.sqrt (a / ((n - 1 : ℕ) : ℝ))) (n - 1) 1 /

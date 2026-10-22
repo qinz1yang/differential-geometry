@@ -1,33 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10FirstExitHstopCXJD
 
-/-!
-# 跨 slab `hstop` + 跨 slab ceiling（CX-J10DIST G4，后缀 `_CXJD`）
-
-* `hstop_of_firstExit_CXJD`：G2 `edist_trace_le_of_firstExit_CXJD`（预算 `X = d_σ(O, y) + L/(2√R)`）+
-  G3 `hRicC_of_hgood_ceiling_CXJD` + 余量（`z ∈ B_σ(y, D/√R)`、`D/√R + (8/ℓ)(T/R) < L/(2√R)`）⇒
-  整窗 `[a, σ]` 的 `hstop`（`d_v(seed(v), A(v)) ≤ d_σ(O, y) + L/√R`，CXJT0 stopped ceiling 的前提形）。
-* `scalar_le_two_mul_crossSlab_ceiling_CXJD`（consumer）：`hstop` 喂 CXJT0
-  `scalar_le_two_mul_stopped_ceiling_CXJT0` ⇒ 跨 slab 沿 trace `R ≤ 2·Q_b·R`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- **跨 slab `hstop`（`_CXJD`）**：first-exit bootstrap 的整窗定位。 -/
 theorem hstop_of_firstExit_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -136,12 +125,10 @@ theorem hstop_of_firstExit_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   exact hv.trans ((add_le_add le_rfl (ENNReal.ofReal_le_ofReal hdv)).trans
     (hmargin.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hL))))
 
-/-- **consumer：跨 slab ceiling（`_CXJD`）**：`hstop_of_firstExit_CXJD` 喂 CXJT0
-`scalar_le_two_mul_stopped_ceiling_CXJT0` ⇒ 沿 trace `[a, σ]`（跨 slab）`R ≤ 2·Q_b·R`。 -/
 theorem scalar_le_two_mul_crossSlab_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -211,4 +198,4 @@ theorem scalar_le_two_mul_crossSlab_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : �
       records hOld hcan hacc hDm
       hprotC hzy hdσ hnum)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

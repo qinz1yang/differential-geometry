@@ -33,7 +33,6 @@ private instance tangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x
 private instance tangentT2 (x : M) : T2Space (TangentSpace I x) :=
   inferInstanceAs (T2Space E)
 
-
 abbrev normalBundleFiber (g : SmoothRiemannianMetric I M) (S : Set M) (x : S) : Type _ :=
   normalSpace (I := I) g S x.1
 

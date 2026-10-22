@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
 
-/-!
-# The inverse of an open `C¹` injective map with invertible differentials is `C¹`
-
-`contMDiffOn_invFunOn_of_isInvertible_mfderiv`: let `f : M → N` be `C¹` on an open set `U`,
-injective on `U`, sending open subsets of `U` to open sets, with invertible `mfderiv` at every
-point of `U`. Then `invFunOn f U` is `C¹` on the open set `f '' U`. Manifolds with boundary or
-corners are allowed: this is the on-a-set form of `contMDiff_symm_of_isInvertible_mfderiv`
-(`Diffeomorph/OfHomeomorph.lean`), with the same Euclidean kernel
-`contDiffOn_one_of_leftInverse_of_isInvertible` applied in fixed extended charts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
 
 omit [CompleteSpace E] in
-/-- Pointwise form of `isInvertible_fderivWithin_extChartAt_comp`: only differentiability of `f`
-at the point is used. -/
 theorem isInvertible_fderivWithin_extChartAt_comp_of_mdifferentiableAt {f : M → N} {x₀ : M}
     {y₀ : N} {z : E} (hz : z ∈ (extChartAt I x₀).target)
     (hfz : f ((extChartAt I x₀).symm z) ∈ (extChartAt J y₀).source)
@@ -69,8 +56,6 @@ theorem isInvertible_fderivWithin_extChartAt_comp_of_mdifferentiableAt {f : M �
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.trans_apply, h]
   exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) _).apply_symm_apply _
 
-/-- The inverse of a map that is injective on an open set and sends its open subsets to open
-sets is continuous on the image. -/
 theorem continuousOn_invFunOn_of_isOpenMap_restrict [Nonempty M] {f : M → N} {U : Set M}
     (hinj : InjOn f U) (hopen : ∀ V ⊆ U, IsOpen V → IsOpen (f '' V)) (hU : IsOpen U) :
     ContinuousOn (invFunOn f U) (f '' U) := by
@@ -88,8 +73,6 @@ theorem continuousOn_invFunOn_of_isOpenMap_restrict [Nonempty M] {f : M → N} {
   rw [heq]
   exact hopen _ inter_subset_left (hU.inter ht)
 
-/-- **The inverse of an open `C¹` injective map with invertible differentials is `C¹`** on the
-image (boundary and corners allowed). -/
 theorem contMDiffOn_invFunOn_of_isInvertible_mfderiv [Nonempty M] {f : M → N} {U : Set M}
     (hU : IsOpen U) (hf : ContMDiffOn I J 1 f U) (hinj : InjOn f U)
     (hopen : ∀ V ⊆ U, IsOpen V → IsOpen (f '' V))

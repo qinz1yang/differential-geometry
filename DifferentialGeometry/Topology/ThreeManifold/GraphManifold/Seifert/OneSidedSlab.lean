@@ -2,38 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusB
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 
-/-!
-# The split of the one-sided model slab
-
-Lane MD3, T5. The one-sided model slab `K = slabSet mobiusHeight 0 2` (connected lower and upper
-level, one saddle) is the blow-up of the round annulus `1 ≤ |W| ≤ √3` at `W₀ = i√2`:
-`mobiusBlowDown [θ, y] = (y - √2 sin θ) e^{iθ} + i√2` satisfies `mobiusHeight = |β|² - 1`
-(`mobiusHeight_eq_norm_blowDown`) and is inverted off the core by `mobiusBlowUp`
-(`mobiusBlowUp_blowDown`, `mobiusBlowDown_blowUp`). The fibrewise affine diffeomorphism
-`mobiusShear [θ, y] = [θ, 7/5 sin θ + R(θ) y]` carries `{y² ≤ 1}` onto the preimage of the disc
-`|W - 7i/5| ≤ 1/5` (`ospF_blowDown_shear`), so `mobiusBase` embeds as the Möbius piece
-(`mobiusPieceMap`), and the slab of `ospFun` (the round pants of `OneSidedPants.lean`) embeds as the
-pants piece through `mobiusBlowUp` (`ospPantsMap`). Both pieces meet the boundary of the other
-inside `K`; they are immersions there by `isImmersionAt_of_ambient` (a piece that is the restriction
-of an ambient partial diffeomorphism is immersed at every point, its source charts being shifted off
-`0` by `shiftAtlas'`). The cut `mobiusCut (t, s) = Φ [arg t, 1 - s/8]` is the common bicollar.
-`exists_mobiusSlab_split` assembles the decomposition: the boundary circle `jc` of the pants
-model that goes to the hole is found by connectedness (`exists_jc`), the pants collars are replaced
-by halves of the cut (`pantsCutCollar`) and of the given level collars (`pantsCollarOf`), matched by
-circle diffeomorphisms (`exists_cut_match`, `exists_level_match`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -376,7 +355,6 @@ def ambientYChart (C' : SmoothBoundaryAtlas I' 2 Y) (P : PartialDiffeomorph I I'
         fun v hv => hv.2).congr fun v hv => ?_
       exact hval v hv }
 
-
 omit [IsManifold I ∞ M] [IsManifold I' ∞ M'] in
 theorem isImmersionAt_of_ambient (C : SmoothBoundaryAtlas I 2 X)
     (C' : SmoothBoundaryAtlas I' 2 Y) (ι : X → Y) (hιc : Continuous ι)
@@ -718,11 +696,11 @@ theorem mobiusCut_apply_val {t : Circle} {s : ℝ} (h1 : -1 < s) (h2 : s < 1) :
 
 theorem mobiusPieceMap_collar (t : Circle) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
     letI := mobiusSlabAtlas.toChartedSpace
-    mobiusPieceMap.{u} (mobiusBase.{u}.collar (t, halfPoint s hs)) = mobiusCut (t, s) := by
+    mobiusPieceMap.{u} (mobiusBase.{u}.collar (t, halfSpacePoint s hs)) = mobiusCut (t, s) := by
   apply Subtype.ext
   rw [mobiusCut_apply_val (by linarith only [hs]) hs1]
-  change mobiusShear (mobiusCollarFun.{u} (t, halfPoint s hs)).val.down = _
-  rw [mobiusCollarFun_val (show (t, halfPoint s hs) ∈ circleCollarSource from hs1)]
+  change mobiusShear (mobiusCollarFun.{u} (t, halfSpacePoint s hs)).val.down = _
+  rw [mobiusCollarFun_val (show (t, halfSpacePoint s hs) ∈ circleCollarSource from hs1)]
   rfl
 
 theorem mobiusHeight_bounds_of_mem_cutTarget {x : slabSet mobiusHeight 0 2}
@@ -1289,13 +1267,13 @@ theorem pantsCollarOf_apply (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
 
 theorem pantsCutCollar_apply (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet ospFun 0 1)
     (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (t : Circle) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
-    ospPantsMap (e (pantsCutCollar e σ (t, halfPoint s hs))) = mobiusCut (σ t, -s) := by
-  have hq : (t, halfPoint s hs) ∈ circleCollarSource := hs1
-  have hc : CoreDecomposition.collarClamp (t, halfPoint s hs) = s := by
+    ospPantsMap (e (pantsCutCollar e σ (t, halfSpacePoint s hs))) = mobiusCut (σ t, -s) := by
+  have hq : (t, halfSpacePoint s hs) ∈ circleCollarSource := hs1
+  have hc : CoreDecomposition.collarClamp (t, halfSpacePoint s hs) = s := by
     rw [CoreDecomposition.collarClamp_of_mem hq]
     rfl
   change ospPantsMap (e (e.symm (ospSlabPoint (mobiusCut (σ t,
-    -CoreDecomposition.collarClamp (t, halfPoint s hs))).val))) = _
+    -CoreDecomposition.collarClamp (t, halfSpacePoint s hs))).val))) = _
   rw [hc, e.apply_symm_apply, pantsMap_ospSlabPoint (ospF_cut_nonneg hs hs1)]
 
 theorem width_eq_one_of_ospF {x : MobiusBand} (h : ospF (mobiusBlowDown x) = 0) :
@@ -1548,7 +1526,6 @@ theorem exists_pants_of_hole (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
   subst hjc
   exact ⟨t, by rw [hjt, pantsMap_ospSlabPoint hy.ge]⟩
 
-
 theorem exists_pants_of_level (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet ospFun 0 1)
     (he : ∀ j t, ospFun (e (pantsPlanarBase.{u}.collar j (t, halfZero))) =
       if j.val = 0 then 1 else 0) (jc : Fin 3) (hjc0 : jc ≠ 0)
@@ -1770,11 +1747,11 @@ theorem mobiusSlab_split_quarter :
         (∀ x, x ∈ c.target ∨ x ∈ range ιM → 1 / 4 ≤ mobiusHeight x ∧ mobiusHeight x ≤ 2 - 1 / 4) ∧
         range ιM ∪ range ιQ = univ ∧ (∀ x x', ιM x = ιQ x' → ∃ t, ιM x = c (t, 0)) ∧
         (∀ t s (hs : 0 ≤ s), s < 1 →
-          ιM (mobiusBase.{u}.collar (t, halfPoint s hs)) = c (t, s)) ∧
+          ιM (mobiusBase.{u}.collar (t, halfSpacePoint s hs)) = c (t, s)) ∧
         (∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-          ιQ (Q.collar jc (t, halfPoint s hs)) = c (σ t, -s)) ∧
+          ιQ (Q.collar jc (t, halfSpacePoint s hs)) = c (σ t, -s)) ∧
         (∀ j, j ≠ jc → ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-          ιQ (Q.collar j (t, halfPoint s hs)) = col (lv j) (σ t, halfPoint s hs)) ∧
+          ιQ (Q.collar j (t, halfSpacePoint s hs)) = col (lv j) (σ t, halfSpacePoint s hs)) ∧
         (∀ j j', j ≠ jc → j' ≠ jc → lv j = lv j' → j = j') ∧
         (∀ x, mobiusHeight (ιQ x) = 0 ∨ mobiusHeight (ιQ x) = 2 →
           ∃ j t, j ≠ jc ∧ x = Q.collar j (t, halfZero)) ∧
@@ -1944,12 +1921,12 @@ theorem mobiusSlab_split_quarter :
       exact (mem_ospSlab_of_mem (e x')).2.2
     have h0 : ospF (mobiusBlowDown (mobiusPieceMap.{u} x).val) = 0 := le_antisymm hle hge
     exact ⟨_, (mobiusCut_symm_fst_of_ospF h0).symm⟩
-  · change ospPantsMap (e (newcol jc (t, halfPoint s hs))) = mobiusCut (σc t, -s)
+  · change ospPantsMap (e (newcol jc (t, halfSpacePoint s hs))) = mobiusCut (σc t, -s)
     rw [hnewc]
     exact pantsCutCollar_apply e σc t s hs hs1
   · intro j hj
     refine ⟨σL j hj, fun t s hs hs1 => ?_⟩
-    change ospPantsMap (e (newcol j (t, halfPoint s hs))) = _
+    change ospPantsMap (e (newcol j (t, halfSpacePoint s hs))) = _
     rw [hnewl j hj, pantsCollarOf_apply e _ (hFlev j hj)
       (by rw [levelKappa_source _ _ (hsrc _)]; exact hs1), levelKappa_apply]
   · exact hlevel_injective
@@ -1982,7 +1959,6 @@ theorem mobiusSlab_split_quarter :
   · change ospPantsMap (e (e.symm (ospSlabPoint y.val))) = y
     rw [e.apply_symm_apply, pantsMap_ospSlabPoint (le_of_lt hy)]
 
-
 open CoreDecomposition in
 theorem exists_mobiusSlab_split :
     letI := mobiusSlabAtlas.toChartedSpace
@@ -2004,11 +1980,11 @@ theorem exists_mobiusSlab_split :
         (∀ x, x ∈ c.target ∨ x ∈ range ιM → η ≤ mobiusHeight x ∧ mobiusHeight x ≤ 2 - η) ∧
         range ιM ∪ range ιQ = univ ∧ (∀ x x', ιM x = ιQ x' → ∃ t, ιM x = c (t, 0)) ∧
         (∀ t s (hs : 0 ≤ s), s < 1 →
-          ιM (mobiusBase.{u}.collar (t, halfPoint s hs)) = c (t, s)) ∧
+          ιM (mobiusBase.{u}.collar (t, halfSpacePoint s hs)) = c (t, s)) ∧
         (∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-          ιQ (Q.collar jc (t, halfPoint s hs)) = c (σ t, -s)) ∧
+          ιQ (Q.collar jc (t, halfSpacePoint s hs)) = c (σ t, -s)) ∧
         (∀ j, j ≠ jc → ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-          ιQ (Q.collar j (t, halfPoint s hs)) = col (lv j) (σ t, halfPoint s hs)) ∧
+          ιQ (Q.collar j (t, halfSpacePoint s hs)) = col (lv j) (σ t, halfSpacePoint s hs)) ∧
         (∀ j j', j ≠ jc → j' ≠ jc → lv j = lv j' → j = j') ∧
         (∀ x, mobiusHeight (ιQ x) = 0 ∨ mobiusHeight (ιQ x) = 2 →
           ∃ j t, j ≠ jc ∧ x = Q.collar j (t, halfZero)) ∧
@@ -2021,5 +1997,4 @@ theorem exists_mobiusSlab_split :
 
 end Split
 
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

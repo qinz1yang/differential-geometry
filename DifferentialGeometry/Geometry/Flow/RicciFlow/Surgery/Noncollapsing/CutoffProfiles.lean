@@ -1,9 +1,10 @@
 import DifferentialGeometry.Analysis.Order.CommonProfile
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
 set_option autoImplicit false
 noncomputable section
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 def withCommonProfile (p : CutoffParameters) (b : ℕ → ℝ) (hb : ∀ n, 0 < b n) :
@@ -33,4 +34,4 @@ theorem recorded_nominal_radius_budget (p : CutoffParameters) (b : ℕ → ℝ)
     R.nominalRadius h < commonProfile b (H.time i.succ) ^ 2 * p.neckRadius (H.time i.succ) :=
   R.nominal_small h
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

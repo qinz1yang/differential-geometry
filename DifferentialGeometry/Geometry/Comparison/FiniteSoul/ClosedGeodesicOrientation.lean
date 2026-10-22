@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
 import DifferentialGeometry.Topology.Manifold.Orientation
 import DifferentialGeometry.Bundle.Orientation.BasisContinuity
 
-/-!
-# Trivial holonomy of the unit normal on an oriented surface (S-TUBE, D3: σ = 1)
-
-Package CM-S (finite soul), lane CMS-T. On a surface with a `ManifoldOrientation`, a continuous unit
-normal `ν` along a closed unit geodesic of period `ℓ` is periodic: `ν (t + ℓ) = ν t`
-(`holonomy_eq_one_of_orientation`). Proof: the orientation of the frame `(γ'(t), ν(t))`
-relative to the orientation of `M` is locally constant (in a bundle chart both the chart frame and
-the chart reading of the orientation are locally constant), hence constant; the frame at `t + ℓ`
-is `(γ'(t), σ ν(t))`, of orientation `σ` times that at `t`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +15,6 @@ section Algebra
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- An orthonormal pair for a bilinear form is linearly independent. -/
 theorem linearIndependent_pair_of_orthonormal {B : E →L[ℝ] E →L[ℝ] ℝ} {U N : E}
     (hU : B U U = 1) (hN : B N N = 1) (hNU : B N U = 0) (hUN : B U N = 0) :
     LinearIndependent ℝ ![U, N] := by
@@ -49,8 +37,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **σ = 1 on an oriented surface**: the holonomy sign of a continuous unit normal along a closed
-unit geodesic is `1`. -/
 theorem holonomy_eq_one_of_orientation
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ) (hdim : Module.finrank ℝ E = 2)
@@ -74,7 +60,6 @@ theorem holonomy_eq_one_of_orientation
       ((hin t).of_le (by exact_mod_cast le_top))).continuousAt
   have hγc : Continuous γ :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).comp hflc
-  -- the frame `(γ', ν)`
   have hli : ∀ t, LinearIndependent ℝ ![U t, ν t] := by
     intro t
     set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (γ t) with hB
@@ -93,7 +78,6 @@ theorem holonomy_eq_one_of_orientation
     simp only [hb, coe_basisOfLinearIndependentOfCardEqFinrank]
   set s : ℝ → Prop := fun t => (b t).orientation = (o.orientation (γ t) : Orientation ℝ E (Fin 2))
     with hs
-  -- local constancy of `s`
   have hloc : ∀ t₀, ∀ᶠ t in 𝓝 t₀, s t = s t₀ := by
     intro t₀
     set x₀ := γ t₀ with hx₀def
@@ -131,7 +115,6 @@ theorem holonomy_eq_one_of_orientation
     have hWℝ : IsOpen (Subtype.val '' W) := hXo.isOpenMap_subtype_val W hWo
     filter_upwards [hWℝ.mem_nhds ⟨t₀', rfl, rfl⟩] with t ht
     obtain ⟨t', ht'W, rfl⟩ := ht
-    -- `s` read in the chart
     have hread : ∀ t'' : X, s t'' = ((c t'').orientation =
         Orientation.map (Fin 2) (DifferentialGeometry.tangentChartEquiv I M x₀ x₀ hx₀)
           (o.orientation x₀)) := by
@@ -145,10 +128,8 @@ theorem holonomy_eq_one_of_orientation
     have h2 := hread t₀'
     have hcw : (c t').orientation = (c t₀').orientation := ht'W
     rw [h1, h2, hcw]
-  -- `s` is constant
   have hlc : IsLocallyConstant s := (IsLocallyConstant.iff_eventually_eq s).mpr hloc
   have hsℓ : s ℓ = s 0 := hlc.apply_eq_of_preconnectedSpace ℓ 0
-  -- the frame after one period
   have hP : g.geodesicFlow p ℓ = g.geodesicFlow p 0 := by
     rw [g.geodesicFlow_zero hr]; exact hper
   have hγℓ : γ ℓ = γ 0 := congrArg Bundle.TotalSpace.proj hP

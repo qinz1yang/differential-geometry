@@ -1,38 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroLowPoint_S33
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83Core_CX7
 
-/-!
-# CH12-O57 G3a: max-depth advance and the bottom-volume → KL83.1 → child adapter
-
-Two pieces of `step866_v3_of_contracts_O57` (`[FROZEN] CH12-O57 G2`, R5 D-R5-3/D-R5-4, S4):
-
-* `depth_advance_O57`: the max-depth argument of Sublemma 86.6 without an attained supremum.  If
-  the depth set `𝒟 ⊆ [0, ∞)` contains `0`, is downward closed, and every `d ∈ 𝒟` with `d < τ₀`
-  extends by a *uniform* `c > 0` (chosen before the frontier, R5 S2), then every `d ∈ [0, τ₀)`
-  lies in `𝒟` (Archimedean induction).
-* `child_select_O57`: the 82.1(2) bottom volume `vol B_v(p, r/4) ≥ w (r/4)³/10` (the second
-  conjunct of `kl82_1_O36`) and `sec ≥ -r⁻²` on `B_v(p, r)` give, via KL83.1
-  (`almost_euclidean_subball_CX7` at `w/10`, radius `r/4`), a centre `y ∈ B_v(p, r/4)` such that
-  every child radius `r' ≤ θ r` satisfies the Child hypotheses (sectional `-r'⁻²`, `(1-ε)`-Euclidean
-  sub-balls); `θ := min {1/4, θ₈₃/4}` depends only on `w, ε` (R5 D-R5-3: θ before `∀ τ₁ τ₂`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Max-depth advance (R5 S4): uniform extension length `c` ⇒ every depth below `τ₀`. -/
 theorem depth_advance_O57 (𝒟 : Set ℝ) {τ₀ c : ℝ} (hc : 0 < c) (h0 : (0 : ℝ) ∈ 𝒟)
     (hdown : ∀ d ∈ 𝒟, ∀ d' : ℝ, 0 ≤ d' → d' ≤ d → d' ∈ 𝒟)
     (hstep : ∀ d ∈ 𝒟, d < τ₀ → ∃ e ∈ 𝒟, d + c ≤ e) :
@@ -58,8 +41,6 @@ theorem depth_advance_O57 (𝒟 : Set ℝ) {τ₀ c : ℝ} (hc : 0 < c) (h0 : (0
   obtain ⟨n, hn⟩ := Archimedean.arch d hc
   exact key n d hd0 (by simpa [nsmul_eq_mul] using hn) hdτ
 
-/-- Bottom volume (82.1(2), radius `r/4`) → KL83.1 → the Child hypotheses at every radius
-`r' ≤ θ r`, with `θ` depending on `w, ε` only. -/
 theorem child_select_O57 {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 / 4 ∧
       ∀ (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier)
@@ -115,4 +96,4 @@ theorem child_select_O57 {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
     exact hyvol z (riemannianBallOf_mono g y (hθr r' hr'θ) hz) ρ hρ
       (hρr'.trans (hθr r' hr'θ))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,32 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventLocalWeightedTemporalSupport
-
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedSpatialPhysicalPolicy`
-
-来源：donor `PreparedSpatialPhysicalPolicy.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）。patched-at-path：下游 `PreparedSpatialPhysicalRequests`
-对它做 `open private … from` 原路径，故不做 PortC11P + shim（原路径文本 = 本文件）：
-* `hfactor` 里 `apply add_le_add_right`（本树左右约定相反：`add_le_add_right` 给 `a + b ≤ a + c`，
-  而目标是 `X + 1 ≤ Y + 1`）→ `refine add_le_add ?_ le_rfl`；
-* `exists_prepared_spatial_physical_request_chains` 的 docstring 写在 `attribute [-instance] … in`
-  前面，本树 parser 报 "unexpected token 'attribute'; expected 'lemma'" → 两者对调
-  （`attribute … in` 在前，docstring 紧贴 `theorem`）；
-* 陈述里裸名 `volume` 在本树 unknown identifier（autoImplicit false）→ `MeasureTheory.volume`。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventLocalWeightedTemporalSupportPortC11P
 
 set_option autoImplicit false
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 def preparedSpatialPhysicalActionFactor (A : ℝ) : ℝ :=
@@ -121,9 +106,6 @@ private theorem physical_request_box_bounds
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Select the original scalar clock and one physical request before the same
-prepared chain. The complete half-clock support callback remains attached to
-that request, and each future radius precedes its fine quality choice. -/
 theorem exists_prepared_spatial_physical_request_chains :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
@@ -333,4 +315,4 @@ theorem exists_prepared_spatial_physical_request_chains :
       (Real.sqrt ((3 : ℝ) ^ n)) (rNext / 100) ((rNext ^ 2)⁻¹) 1
       (Real.sqrt_nonneg _) (by positivity) (by positivity) (by norm_num)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

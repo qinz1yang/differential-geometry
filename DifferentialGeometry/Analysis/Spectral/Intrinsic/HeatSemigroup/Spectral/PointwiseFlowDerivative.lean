@@ -3,10 +3,10 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
-
 
 noncomputable section
 

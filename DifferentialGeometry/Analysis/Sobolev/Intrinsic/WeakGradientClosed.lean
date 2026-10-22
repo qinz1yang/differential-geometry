@@ -39,7 +39,6 @@ private lemma abs_sqrt_inner_sub_le (g : SmoothRiemannianMetric I M) (x : M)
 
 variable [CompactSpace M] [T2Space M]
 
-
 theorem tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto
     (g : SmoothRiemannianMetric I M) {V : ℕ → ∀ x : M, TangentSpace I x}
     {G : ∀ x : M, TangentSpace I x}
@@ -77,7 +76,6 @@ theorem tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto
   simpa only [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)] using
     abs_sqrt_inner_sub_le g x (V n x) (G x)
 
-
 theorem memLp_metric_norm_of_smooth_limit (g : SmoothRiemannianMetric I M)
     (V : ℕ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {G : ∀ x : M, TangentSpace I x}
@@ -94,7 +92,6 @@ theorem memLp_metric_norm_of_smooth_limit (g : SmoothRiemannianMetric I M)
     (fun n => (hV n).memLp_of_hasCompactSupport (isClosed_tsupport _).isCompact) _
   exact tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto g
     (fun n => (hV n).aestronglyMeasurable) hmetric
-
 
 theorem HasWeakRiemannianGradLp.of_metricL2_limit [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {f : ℕ → M → ℝ} {u : M → ℝ}
@@ -164,7 +161,6 @@ theorem HasWeakRiemannianGradLp.of_metricL2_limit [I.Boundaryless]
     funext fun n => (hweak n).pairing_eq X hX
   rw [← heq] at hright
   exact tendsto_nhds_unique hleft hright
-
 
 theorem tendsto_integral_metric_energy_of_smooth_limit (g : SmoothRiemannianMetric I M)
     (V : ℕ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

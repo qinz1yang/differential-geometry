@@ -1,19 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelLift
-
-/-!
-# Regions of the host chart swept by the nested circles
-
-Lane N2d, side model, step 4 (regions). A point `w` of the host chart of the seam circle `l`
-lies in the closed round pants after `hostChart l` (resp. in its interior) as soon as it is
-inside the seam circle `‖w‖ ≤ hostRadius l 0` (`circleSign_seam`), outside the image of the port
-circle of side `t` (`circleSign_port`, the circle `‖w - C‖ = R` of the nested family at
-`ρ = 3`), and on the right side of the other port, `-3 < sgnR t · stripLevel l w`
-(`circleSign_other`, from the collar avoidance of step 1); see `hostChart_mem_planarModel` and
-`hostChart_mem_pantsInterior`. The nested circles of `sideData l t` stay inside the seam circle
-beyond `ρ = 3/2` and outside the port circle before `ρ = 3` (`norm_point_le`,
-`le_norm_point_sub`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelLift
 
 set_option autoImplicit false
 
@@ -22,9 +7,9 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem normSq_add_inv_mul (c : ℝ) {w : ℂ} (hw : w ≠ 0) :
     Complex.normSq ((c : ℂ) + w⁻¹) * Complex.normSq w =
@@ -380,4 +365,4 @@ theorem ne_zero_of_level (l : Fin 3) (t : Bool) (hl : l.val ≠ 0) {w : ℂ}
     · simp only [sidePort, outerData, planarCenter] at h2
       norm_num at h2
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

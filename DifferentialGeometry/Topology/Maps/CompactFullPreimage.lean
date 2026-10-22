@@ -2,8 +2,6 @@ import Mathlib.Topology.LocalAtTarget
 import Mathlib.Topology.Maps.Proper.Basic
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
-/-! Properness of literal full-preimage maps from the original compact carrier. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Topology

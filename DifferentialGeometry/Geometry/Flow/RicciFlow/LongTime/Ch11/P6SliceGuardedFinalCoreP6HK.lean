@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceGuardedFinalLocalP6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgFinalLocalP6SD
 
-/-!
-# 切片二分 final 支序列层的 U 侧 guard 版（A1 续 HARNACK N4-e，后缀 `_P6HK`）
-
-SLICEDICH G4b F4 / F5（`hsliceR_lateHI_core_final_local_P6SD` /
-  `hbcadC_lateHI_of_slice_data_final_cond_local_P6SD`）
-逐字，切片层换 F3 guard 版；U 侧 event 块与 final 块的梯度 / κ / D2 合取加 c⋆ guard，中心 `w` 的 seed 预算
-`L/2 → L/4 + Dd`（同 N4-b）。PROVED，无 binder。生成器 `build-logs/scratch/O-CH11-HARNACK/gen2/g3b.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,14 +9,14 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 private theorem slice_core_add_ofReal_div (d : ENNReal) {a b r : ℝ}
     (ha : 0 ≤ a / r) (hb : 0 ≤ b / r) :
@@ -51,9 +42,6 @@ private theorem slice_core_before_horizon {v s t a r : ℝ} (hr : 0 < r) (ha : a
   have hneg : a / r < 0 := div_neg_of_neg_of_pos ha hr
   linarith only [hv, hs, hneg]
 
-/-- **F4 late 切片二分核心形 final 孪生的局部版（`_P6SD`，PROVED）**：`hsliceR_lateHI_core_final_P6HF`
-（P6SliceLateCgFinalP6HF:34）逐字，改动同 G2 L3：`hqR` → `hRn1`；单切片换 G4a F3；event / final 两个 U 侧块
-各多 D2 / D1 两合取（D1 = full-history trace 形，证明里经 `backwardPointTraceOfPrefix` 转 F3 的 prefix 形）。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -400,7 +388,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
     have hLn : 0 ≤ L n := (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hDd.le).trans e9
     exact div_nonneg (div_nonneg hLn (by norm_num)) (Real.sqrt_nonneg _)
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-  · -- final slab 内部切片：final 单切片二分
+  ·
     have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
@@ -491,9 +479,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
       (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
       ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR⟩
 
-/-- **F5 final 支条件形 `hbcadC` ⇐ late 切片数据 + 条件形 U 侧（局部孪生，`_P6SD`，PROVED）**：DEPTH3 §2
-`hbcadC_lateHI_of_slice_data_final_cond_P6DP3` 逐字，`hqR` → `hRn1`，`hUVC` / `hUVCF` 多 D2 / D1，
-核心换 F4。 -/
 theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_localG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -779,4 +764,4 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_localG_P6HK
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

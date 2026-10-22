@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 import Mathlib.Tactic.Ring
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 open PointedBallApprox
 
 universe u v w
@@ -34,9 +34,6 @@ def realIdentity : PointedBallApprox (0 : ℝ) (0 : ℝ) 10 1 :=
 def realRestriction : PointedBallApprox (0 : ℝ) (0 : ℝ) 3 2 := by
   simpa only [mul_one] using realIdentity.restrict (s := 3) (by norm_num) (by norm_num)
 
-example : ∃ x : BallCarrier (0 : ℝ) 3, dist (1 : ℝ) (realRestriction.toFun x) < 2 :=
-  realRestriction.coverage 1 (by norm_num [Real.dist_eq])
-
 noncomputable def realCommonSource : PointedBallApprox (0 : ℝ) (0 : ℝ) 1 (1 / 10) := by
   have f := identityApprox (0 : ℝ) (R := 4 * 1 + 4) (ε := 1 / 100)
     (by norm_num) (by norm_num)
@@ -47,4 +44,4 @@ theorem noApprox_atEqualRadius : ¬ Nonempty (PointedBallApprox (0 : ℝ) (0 : �
   rintro ⟨f⟩
   exact (lt_irrefl (2 : ℝ)) f.error_lt_radius
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,19 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRegion
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopDefiningFamily
-
-/-!
-The actual original ball and nonempty handle union has the prescribed negative rim quadrants.
-Their genuine rim centers are outside its ambient interior, for every first-circle angle.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRegion
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopDefiningFamily
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopRawPieces : Set SphereCarrier.{0} :=
   (⋃ k, Set.range (standardLoopBallHandleCycle.ball k).map) ∪
@@ -89,4 +82,4 @@ theorem loopRaw_rimCenter_notInterior (b : Bool) (θ : Circle) :
     at hzero
   exact hzero (by simp only [mem_prod,mem_Ici]; exact ⟨le_rfl,le_rfl⟩)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

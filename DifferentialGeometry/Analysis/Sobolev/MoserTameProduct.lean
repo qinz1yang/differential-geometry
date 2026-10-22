@@ -18,7 +18,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Tensor
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 
-
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.WindowPrecompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -14,7 +14,6 @@ namespace CheegerGromovCompactness
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
-
 
 noncomputable section
 

@@ -8,10 +8,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
@@ -81,7 +81,6 @@ theorem SpatialNeck.central_sphere_dist_lt_endpoint_sum (nk : SpatialNeck g eps 
     exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hb
   exact Metric.dist_lt_dist_add_dist_of_mem_closedBall (hball y hy) (hball z hz) hfar
 
-
 theorem SpatialNeck.exists_distinct_central_sphere_points_same_radius
     (nk : SpatialNeck g eps x) (q : UniformSpace.Completion M) :
     ∃ y z : M, y ∈ nk.map '' (univ ×ˢ {(0 : ℝ)}) ∧
@@ -123,5 +122,4 @@ theorem SpatialNeck.exists_distinct_central_sphere_points_same_radius
   rw [hz, norm_zero] at hnorm
   exact zero_ne_one hnorm
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

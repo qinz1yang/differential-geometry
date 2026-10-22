@@ -3,8 +3,6 @@ import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
 import Mathlib.Analysis.Calculus.MeanValue
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold Bundle DifferentialGeometry

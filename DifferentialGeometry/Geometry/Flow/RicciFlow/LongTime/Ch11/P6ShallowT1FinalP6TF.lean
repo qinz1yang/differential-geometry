@@ -1,53 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowT1FinalCoreP6TF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowPointPickC11PT
 
-/-!
-# SHALLOW T1 壳的 final 孪生：driver 中心邻域合同 final 形付 U 侧（O-CH11-T1FINAL G1，后缀 `_P6TF` / `_C11PT1`）
-
-PICKT1 `hsliceR_lateHI_core_pickedCenter_C11PT`（event 支）要 `htj : t n < time (j n).succ`：唯一用它的步是
-C11KS 壳 `hsliceR_lateHI_core_short_C11KS` 的 `hlast`（⇒ `activeStage v ≠ last` ⇒ 切片 `v` 在
-event slab `j′`，
-喂 `KSW_C11KS` event 单切片 + U 侧 event 块）。ANCHOR final 构形 `time last < t n` 下切片可落在 final slab
-（`activeStage v = last`），不被 `j′ : Fin eventCount` 覆盖（HBCADC final 支 BLOCKED 的原因）。本文件 = final 孪生：
-* 合同 **`PickedCenterNeighborhood_final_C11PT1`**（PROVISIONAL[合同]）：PICKT1 event 合同 ∧ final slab 块（与
-  ANCHOR4 G2 `PickedBallShortWindow_final_P6AN4` 同型：度量 = final slab incoming `GF`（T1 里由 `hG` 钉成
-  `(K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl`），窗口 `v′ ∈ (time last, v)`，κ 于
-  `τ ∈ [v − θ/Rn, v] ∩ (time last, horizon)`）。同 event 合同：**不含曲率上界**。
-* `kswHUF_of_pickedCenter_final_C11PT1`（PROVED）：final slab 块逐点付 final 单切片的 U 侧
-  （`kswHU_of_pickedCenter_C11PT` 的 final 孪生：球包含 + 窗口包含）；
-  `pickedCenterNeighborhood_mono_C11PT1` / `…_final_mono_C11PT1`（PROVED）：
-  合同窗口对 `θ` 单调（短窗核取 `θ := min θ₀ (1/2) ≤ θ₀`）。
-* **`hsliceR_lateHI_core_pickedCenter_final_P6TF`**（PROVISIONAL[合同 final 形]）：T1 壳结论的 final 版**逐字**
-  （与 `hsliceR_lateHI_core_pickedCenter_C11PT` 结论只差合同 antecedent：`PickedCenterNeighborhood_C11PT …` ↦
-  `PickedCenterNeighborhood_final_C11PT1 … (G n) …`）。证明 = 短窗 final 核心
-  `hsliceR_lateHI_core_final_short_P6TF`
-  （单切片 = `slice_dichotomy_short_both_P6TF`，K-SW 两合取项由 `shortSLT_C11KS2` PROVED 付）+ 两块 payment。
-* consumer **`shallowSliceRC_of_pickedCenter_final_P6TF`**：T1 条件形 `ShallowSliceRC_C11SH`
-  （PICKT1 consumer 的
-  final 孪生，`hPC ↦ hPCF`，`hdistQC` 同原壳）。
-
-**binder 改动（相对 PICKT1 event 壳）**：删 `j t htj hσ`（σ 位置无关：`σ` 在 event slab 时 final 分支空转）；加
-`hfin G hG hpinchF hderF`（与 P6HF final 核心 `hsliceR_lateHI_core_final_P6HF` 同名同形）。
-* `hderF : (G n).DerivativeBoundBefore Ctime (Q n) horizon` = `hslabK` 的 final slab 孪生（全域导数背景，
-  **J10GEN 迁移类**，与 AN4 final 链 `hderG` 同族）；
-* `hpinchF : PhiAlmostNonnegative (G n).flow (Ico (time last) horizon ∩ Ici (T₀ n)) phi` =
-  `hpinchK0` 的 final 孪生，
-  与 AN4 final 链 `hpinch` 第二合取项**同形**（FINCOND 层 supply）。它**不是** J10GEN 的 `hpinX`：`hpinX` 是沿 history
-  的 Hamilton–Ivey 区域 `InFixedHamiltonIveyRegion (stageMetric …) (a₀X + τ)`（逐点 HI 传播，J10 ceiling 用），
-  `hpinchF` 是 final slab 上 `T₀` 之后的 φ-almost-nonnegative；二者共同上游 = HI 传播（Hamilton–Ivey ⇒ admissible
-  `phi` 下 φ-pinching），但槽不同、不能互代。
-
-**为何不需要 top ceiling（CXJF2 `exists_extendAt_ceiling_CXJF2` / CXUT
-`exists_top_ceiling_general_CXUT`）**：T1 只在
-严格负偏移切片消费数据：`σ₂ < 0` ⇒ `v ≤ σ + σ₂/R < σ ≤ horizon`（`σ n ∈ Icc 0 horizon`），故 final 单切片的
-`v < horizon`（ShortSLT 的 `t < s`，`s := horizon`）免费成立；`σ = horizon` 的 top 点只出现在
-`hseedTop`（ANCHOR4 G1，
-`σ₂ = 0`），不在 `hbcadC` / T1 的消费面。ceiling 是 hsurvive / hstop 侧的工具，T1 壳不用。
-
-非循环：前提中无 `hdistW` / `HU_` / `hgapJ` / `hclosG` / `hscalU` / `CanonicalLateCore` / `hspine`；合同不含曲率上界
-（不是 BCBD，不与 T1 结论循环）。审计做传递依赖名字扫描。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -55,28 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section Contract
 
-/-- **中心邻域合同 final 形（`_C11PT1`，PROVISIONAL[合同]；owner = driver 中心选点 / PICKSEL）**：
-PICKT1 event 合同 `PickedCenterNeighborhood_C11PT` ∧ **final slab 块**（ANCHOR4 G2
-`PickedBallShortWindow_final_P6AN4` 同型）：对 final slab 内的 slice 时刻 `v ∈ (time last, horizon)`、
-`v ∈ [σ − Tc/Rn, σ]`、`x₁ ∈ B_σ(y, Dw/√Rn)` 的 backward trace `tr`（起点 stage `last`）、
-`x ∈ B_v(tr x₁, Dc/√Rn)`（度量 = final slab incoming `GF`）：
-(1) `R(v, x) > qthr` ⇒ spatial canonical witness（neck chart）；
-(2) 窗口 `v′ ∈ (time last, v)`、`v − θ/Rn ≤ v′`、`R(v′, x) > qthr` ⇒ `|∇R| ≤ Cgrad R^{3/2}`；
-(3) `τ ∈ [v − θ/Rn, v] ∩ (time last, horizon)` 处半径 `b ≤ ρ` 的 parabolically controlled ball
-κ-noncollapsed。
-`GF` 的实例 = `(K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl`（T1 定理由 `hG` 钉死）。
-**不含曲率上界**（同 event 合同）。 -/
 def PickedCenterNeighborhood_final_C11PT1 (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u})
     (GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
@@ -111,7 +53,6 @@ def PickedCenterNeighborhood_final_C11PT1 (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : 
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
-/-- **inhabitant（`_C11PT1`）**：`Dc = 0` 时两块的邻域球都空，合同平凡成立（定义一致性检查）。 -/
 theorem pickedCenterNeighborhood_final_zero_C11PT1 (Dw Tc θ Rn qthr ρ κ ε C1 C2 : ℝ)
     (Cgrad : ℝ≥0) (K : RetainedCoreHistory.{u})
     (GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
@@ -126,7 +67,6 @@ theorem pickedCenterNeighborhood_final_zero_C11PT1 (Dw Tc θ Rn qthr ρ κ ε C1
   rw [zero_div, ENNReal.ofReal_zero] at hx'
   exact ENNReal.not_lt_zero hx'
 
-/-- **event 合同对窗口单调（`_C11PT1`，PROVED）**：`θ′ ≤ θ`、`0 < Rn` ⇒ 合同（窗口 `θ`）⇒ 合同（窗口 `θ′`）。 -/
 theorem pickedCenterNeighborhood_mono_C11PT1 {Dw Dc Tc θ θ' Rn qthr ρ κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier} (hθ : θ' ≤ θ) (hRn : 0 < Rn)
@@ -137,7 +77,6 @@ theorem pickedCenterNeighborhood_mono_C11PT1 {Dw Dc Tc θ θ' Rn qthr ρ κ ε C
   have hd : θ' / Rn ≤ θ / Rn := div_le_div_of_nonneg_right hθ hRn.le
   exact ⟨h1, fun v' hv' hle => h2 v' hv' (by linarith), fun τ hτ => h3 τ (by linarith)⟩
 
-/-- **final 合同对窗口单调（`_C11PT1`，PROVED）**：两块都只在窗口下界用 `θ`。 -/
 theorem pickedCenterNeighborhood_final_mono_C11PT1 {Dw Dc Tc θ θ' Rn qthr ρ κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}}
     {GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
@@ -156,10 +95,6 @@ end Contract
 
 section Payment
 
-/-- **final slab 块逐点付 final 单切片的 U 侧（`_C11PT1`，PROVED）**：`kswHU_of_pickedCenter_C11PT` 的 final 孪生。
-合同 final 形（`Dc = Dd + Rad`、`qthr = Cg·Rn`、窗口 `θ₀`）⇒ 合格 `w`（`d_v(tr x₁, w) < Dd/√Rn`、
-`Rn ≤ q := R_GF(v, w)`）处 final 块三项（半径 `Rad`、窗口 `v − θ₀/q`、阈值 `Cg·Rn`、κ 半径 `ρ`）。
-证明 = 球包含 `B_v(w, Rad/√q) ⊆ B_v(tr x₁, (Dd+Rad)/√Rn)` + 窗口包含 `θ₀/q ≤ θ₀/Rn`。 -/
 theorem kswHUF_of_pickedCenter_final_C11PT1 {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}}
     {GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
@@ -243,14 +178,6 @@ end Payment
 
 section T1
 
-/-- **T1 核心形 final 孪生 ⇐ 中心邻域合同 final 形（`_P6TF`，PROVISIONAL[合同
-`PickedCenterNeighborhood_final_C11PT1`]）**：`hsliceR_lateHI_core_pickedCenter_C11PT` 的结论**逐字**，只把合同
-antecedent 换成 final 形（`… (K n) (G n) (σ n) (y n)`）；binder：删 `j t htj hσ`，加 `hfin G hG hpinchF hderF`
-（P6HF final 核心同形）。σ 可在 final slab（`time last < σ ≤ horizon`）也可在 event slab。
-证明：短窗 final 核心 `hsliceR_lateHI_core_final_short_P6TF`（取 `θ := min θ₀ (1/2)`；K-SW 两合取项 PROVED）；
-event 块 ⇐ `kswHU_of_pickedCenter_C11PT`（合同第一分量经 `pickedCenterNeighborhood_mono_C11PT1` 缩到 `θ`），
-final 块 ⇐ `kswHUF_of_pickedCenter_final_C11PT1`（合同 final 形经 `…_final_mono_C11PT1` 缩到 `θ`）。
-final 切片 `v < horizon` 由 `σ₂ < 0` 得，不用 ceiling。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_final_P6TF
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -395,10 +322,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_final_P6TF
       (pickedCenterNeighborhood_final_mono_C11PT1 hθle (hRpos n) hn) v hv1 hv2 hvT
       (by linarith) x₁ hx₁ hjσ tr w hzw hRw
 
-/-- **SHALLOW T1 ⇐ 中心邻域合同 final 形（consumer，`_P6TF`，PROVISIONAL[合同族 `hPCF`]）**：
-`shallowSliceRC_of_pickedCenter_C11PT` 的 final 孪生：`hPC ↦ hPCF`（量词前缀逐字：`Rad σ₁ σ₂ φ Dw Dd T Kc` +
-traced-region 前提，合同换 final 形），binder 改动同核心形；证明 = 本文件核心形 + `hdistQC`（同原壳）。
-结论 = `ShallowSliceRC_C11SH η₃ Lc (K ·).toHistory σ y R`。 -/
 theorem ObservedHistory.shallowSliceRC_of_pickedCenter_final_P6TF
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -492,34 +415,6 @@ theorem ObservedHistory.shallowSliceRC_of_pickedCenter_final_P6TF
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-/-- consumer：合同 final 形的 inhabitant（`Dc = Dd + Rad = 0`）逐点付 final 块——`Rad = −Dd` 时 U 球为空，三项
-平凡；检查 `kswHUF_of_pickedCenter_final_C11PT1` 与合同 final 形的接口对齐。 -/
-example {Dw Dd Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}}
-    {GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
-      K.horizon}
-    {σ : Icc (0 : ℝ) K.toHistory.horizon}
-    {y : (K.toHistory.stageAt σ).Carrier} (hθ₀ : 0 ≤ θ₀) (hRn : 0 < Rn)
-    (v : ℝ) (hv1 : K.time (Fin.last K.eventCount) < v) (hv2 : v < K.horizon)
-    (hvT : (σ : ℝ) - Tc / Rn ≤ v) (hvσ : v ≤ σ)
-    (x₁ : (K.toHistory.stage (K.toHistory.activeStage σ)).Carrier)
-    (hx₁ : x₁ ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ) y
-      (Dw / Real.sqrt Rn))
-    (hjσ : Fin.last K.eventCount ≤ K.toHistory.activeStage σ)
-    (tr : BackwardPointTrace K.toHistory (Fin.last K.eventCount) (K.toHistory.activeStage σ) hjσ
-      x₁)
-    (w : (K.stage (Fin.last K.eventCount)).Carrier)
-    (hzw : riemannianEDistOf (GF.flow.base.metric v)
-      (tr.point (Fin.last K.eventCount) le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt Rn))
-    (hRw : Rn ≤ GF.flow.scalar v w) :=
-  kswHUF_of_pickedCenter_final_C11PT1 (Rad := -Dd) (Cg := Cg) (ρ := ρ) (κ := κ) (ε := ε)
-    (C1 := C1) (C2 := C2) (Cgrad := Cgrad) hθ₀ hRn
-    (by
-      have e : Dd + -Dd = 0 := by ring
-      rw [e]
-      exact pickedCenterNeighborhood_final_zero_C11PT1 Dw Tc θ₀ Rn (Cg * Rn) ρ κ ε C1 C2 Cgrad K
-        GF σ y)
-    v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr w hzw hRw
-
 end T1
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

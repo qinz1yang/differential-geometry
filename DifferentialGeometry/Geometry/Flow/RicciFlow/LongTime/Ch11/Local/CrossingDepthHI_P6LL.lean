@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingTracedHI_P6LL
 
-/-!
-# (2) `hextend` 的逐 n HI 版（O-CH11-P6LATE G3，后缀 `_P6LL`）
-
-`depthExtendable_add_of_windowAnchorBound_late_P6LL`（G1 (2)）的副本：`{a₀ : ℕ → ℝ} (hHI)` 逐 n +
-`hbirthA`，核心换成 `exists_eventually_isTracedRegion_extendAt_lateHI_P6LL`。证明其余逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,11 +8,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`_P6LL`（(2) 逐 n HI 版）**：见文件头。 -/
 theorem depthExtendable_add_of_windowAnchorBound_lateHI_P6LL
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -200,4 +192,4 @@ theorem depthExtendable_add_of_windowAnchorBound_lateHI_P6LL
       (hanchor.trans (by nlinarith only [hM, hR])) htime v hwv hva'.le
     exact hstep.trans (by nlinarith only [hK₁, hM, hR])
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

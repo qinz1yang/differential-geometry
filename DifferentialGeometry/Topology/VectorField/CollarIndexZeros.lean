@@ -54,7 +54,6 @@ theorem HasContinuousIsolatedZero.collarExtension
     subst y
     exact Prod.ext rfl ((huniq s hpz).trans htu.symm)
 
-
 theorem HasContinuousIsolatedZero.collarExtension_of_contMDiffAt
     {T : ∀ x : M, TangentSpace I x} {b : M → ℝ} {x : M} {t : ℝ}
     (hT : HasContinuousIsolatedZero I T x) (hb : ContMDiffAt I 𝓘(ℝ, ℝ) 1 b x)

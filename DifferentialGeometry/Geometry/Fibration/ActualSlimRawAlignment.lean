@@ -7,41 +7,13 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 
-/-!
-# SGP02: one affine alignment of each original raw slim coordinate (actual LC87 packets)
-
-Blueprint `master207B.tex`, SGP02 (`lem:fibration-slim-raw-alignment`, B:4410–4481), on the actual
-LC87 family with cutoff formulas and curvature buffer `Q : LocalChartFamilyQ` (`X : Type`).
-
-* `sgpRaw S j`: the original real coordinate `u_j = (split_j ·).fst` of the actual normalized
-  `(1, β₁)`-splitting at the slim centre `j` (zero off the centres).
-* `sgpSlimList S i`: the list `J_i` of slim centres whose CLOSED cutoff support meets
-  `D_i = B(i, .95Lρ(i))`, `L = 10⁶Δ`.
-* `sgpSlimList_bounds`: SGP01's (SL) on the actual list (`i ∈ J_i`, `.99 < s_j < 1.01`,
-  `d(i, j) < 2Lρ(i)`), from FC18's enclosure and `slim_comparison_list_bounds`.
-* `sgp02_self`: `a_i = 1`, `c_i = 0`.
-* `sgp02_row` (RA): thresholds chosen FIRST (the curvature radius `Lc` asked of LPA01's buffer and
-  the raw quality `η₀`), then for EVERY actual family with `β 2 = β₂`, `β 1 ≤ η₀`, `Lc ≤ Lmax` and
-  `Lρ`-slow variation: every listed `j` has a sign `a_j` with
-  `|s_j u_j − a_j u_i − s_j u_j(i)| < E` on `B(i, 30Lρ(i))` (reference units `ρ(i)⁻¹ d`).
-  Proof: Codex X125's `exists_scaled_raw_coisometry_parameter_riemannian` (MC10/MC11 + AC79 + AC76,
-  ranks one) in the reference metric `ρ(i)⁻¹ d`, `ρ(i)⁻² g`, with `c = s_j`; the exclusion is the
-  rank-one stratum of the slim centre, the curvature is LPA01's buffer at radius `Lc = σ⁻¹`; the
-  coisometry `ℝ¹ → ℝ¹` is a sign (`coisometry_fin_one_SGP`).
-* `sgp02_reference_tests`: the original tested ball contains `B(i, 100L)`, the distortion there is
-  at most `δ`, and targets of radius `< 20L` lift into `B(i, 21L)` to error `< δ`.
-
-Not here: the zero clause (R0) (NEEDS ROW: SGP01's zero clauses and LC73's shell splitting on the
-actual packets).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -55,13 +27,11 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Kernels
 
-/-- The isometry `ℝ ≃ ℝ¹`. -/
 def realFinOneIso_SGP : ℝ ≃ₗᵢ[ℝ] E1 := (OrthonormalBasis.singleton (Fin 1) ℝ).repr
 
 theorem realFinOneIso_SGP_apply (t : ℝ) : realFinOneIso_SGP t = t • realFinOneIso_SGP 1 := by
   rw [← map_smul, smul_eq_mul, mul_one]
 
-/-- `ℝ × Z ≃ ℝ¹ × Z` (the same residual). -/
 def realProdIso_SGP (Z : Type*) [MetricSpace Z] : WithLp 2 (ℝ × Z) ≃ᵢ WithLp 2 (E1 × Z) :=
   realFinOneIso_SGP.toIsometryEquiv.withLpProdCongr 2 (IsometryEquiv.refl Z)
 
@@ -74,7 +44,6 @@ theorem realProdIso_SGP_zero {Z : Type*} [MetricSpace Z] (z : Z) :
   change WithLp.toLp 2 (realFinOneIso_SGP 0, z) = WithLp.toLp 2 ((0 : E1), z)
   rw [map_zero]
 
-/-- A Kleiner–Lott map for one metric is one for an equal metric, with the same map. -/
 theorem exists_kleinerLott_of_metric_eq_SGP {X Y : Type*} {m₁ m₂ : MetricSpace X} [MetricSpace Y]
     (h : m₁ = m₂) {p : X} {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m₁ _ p q δ) :
     ∃ f' : @KleinerLottApprox X Y m₂ _ p q δ,
@@ -82,7 +51,6 @@ theorem exists_kleinerLott_of_metric_eq_SGP {X Y : Type*} {m₁ m₂ : MetricSpa
   subst h
   exact ⟨f, rfl⟩
 
-/-- A coisometry of `ℝ¹` is a sign. -/
 theorem coisometry_fin_one_SGP (Λ : E1 →L[ℝ] E1)
     (hΛ : Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ E1) :
     ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ t : ℝ, Λ (realFinOneIso_SGP t) = realFinOneIso_SGP (a * t) := by
@@ -109,7 +77,6 @@ theorem coisometry_fin_one_SGP (Λ : E1 →L[ℝ] E1)
   · left; linarith
   · right; linarith
 
-/-- The parameters of SGP02's application of X125 (`H = 30L`, `a = H + 1`). -/
 theorem sgp02_parameters_SGP {Δ E H τ : ℝ} (hΔ : 1 ≤ Δ) (hE : 0 < E)
     (hH : H = 30 * (1000000 * Δ)) (hτ : τ = min (E / 100) (1 / (2 * (H + 1)))) :
     0 < τ ∧ τ < 1 ∧ 0 < H + 1 ∧ 20 * ((1 : ℕ) : ℝ) * τ ≤ H + 1 ∧ 2 * (H + 1) ≤ τ⁻¹ ∧
@@ -130,9 +97,6 @@ theorem sgp02_parameters_SGP {Δ E H τ : ℝ} (hΔ : 1 ≤ Δ) (hE : 0 < E)
   · push_cast
     linarith
 
-/-- SGP02's side clauses for one Kleiner–Lott `β`-map with real factor: for
-`β ≤ min(1/(1000L), δ/100)` the tested ball contains `B(p, 100L)`, the distortion there is at most
-`δ`, and targets of radius `< 20L` lift into `B(p, 21L)` to error `< δ`. -/
 theorem kl_reference_tests_SGP {X Z : Type*} [MetricSpace X] [MetricSpace Z] {p : X} {z : Z}
     {β δ L : ℝ} (hL : 1 ≤ L) (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β)
     (hβ : β ≤ min (1 / (1000 * L)) (δ / 100)) :
@@ -179,8 +143,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
 
-/-- The actual normalized splitting map `X → ℝ × Z_j` of a slim centre (the map of
-`SlimCentre.split`, read without the rescaled source metric). -/
 def sgpSplitMap {β₁ : ℝ} {j : X} (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
     X → WithLp 2 (ℝ × c.Z) :=
   letI := c.instZ
@@ -188,12 +150,9 @@ def sgpSplitMap {β₁ : ℝ} {j : X} (c : SlimCentre X g hmetric ρ hρ β₁ �
     (WithLp.toLp 2 ((0 : ℝ), c.z)) β₁ c.split
 
 open Classical in
-/-- The original real coordinate `u_j` of the actual normalized splitting at the slim centre `j`
-(zero off the centres). -/
 def sgpRaw (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (j : X) (x : X) : ℝ :=
   if hj : j ∈ S.centres then (sgpSplitMap (S.centre j hj) x).fst else 0
 
-/-- The list `J_i`: slim centres whose closed cutoff support meets `D_i = B(i, .95Lρ(i))`. -/
 def sgpSlimList (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (i : X) : Set X :=
   {j | j ∈ S.centres ∧ (tsupport (S.cutoff j) ∩ ball i (95 / 100 * (1000000 * Δ) * ρ i)).Nonempty}
 
@@ -215,7 +174,6 @@ theorem sgpRaw_center (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (j : X) : 
   · unfold sgpRaw
     rw [dite_eq_right hj]
 
-/-- SGP02: `a_i = 1`, `c_i = 0`. -/
 theorem sgp02_self (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (i x : X) :
     ρ i / ρ i * sgpRaw S i x - 1 * sgpRaw S i x - ρ i / ρ i * sgpRaw S i i = 0 := by
   rw [div_self (hρ i).ne', sgpRaw_center]
@@ -223,7 +181,6 @@ theorem sgp02_self (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (i x : X) :
 
 variable {Λ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- SGP01: the reference centre is in its own list (its cutoff is one at the centre). -/
 theorem sgpSlimList_mem_self
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) {i : X} (hi : i ∈ L.slim.centres) :
@@ -238,8 +195,6 @@ theorem sgpSlimList_mem_self
   rw [Function.mem_support, h1]
   exact one_ne_zero
 
-/-- **SGP01 (SL) on the actual list** (supplier of SGP02): every `j ∈ J_i` is a slim centre with
-`.99 < ρ(j)/ρ(i) < 1.01` and `d(i, j) < 2Lρ(i)`. -/
 theorem sgpSlimList_bounds (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {i j : X}
     (hj : j ∈ sgpSlimList L.slim i) :
@@ -256,9 +211,6 @@ theorem sgpSlimList_bounds (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs
     (L := 1000000 * Δ) (by positivity) (by rw [hΛc]; linarith) ⟨x, hxj, hx2⟩
   exact ⟨hjc, hs1, hs2, hd⟩
 
-/-- **SGP02's side clauses**: for `β₁ ≤ min(1/(1000L), δ/100)` the original tested ball of the
-reference splitting contains `B(i, 100L)`, its distortion there is at most `δ`, and every target of
-radius `< 20L` lifts into `B(i, 21L)` to error `< δ` (reference units). -/
 theorem sgp02_reference_tests (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X} (hi : i ∈ S.centres) :
     letI := (S.centre i hi).instZ
@@ -287,11 +239,6 @@ end Actual
 
 section Row
 
-/-- **SGP02 (RA) on the actual LC87 packets.** Fix `Δ ≥ 1`, the exclusion quality `β₂` and `E > 0`.
-There are a curvature radius `Lc` (asked of LPA01's buffer) and a raw quality `η₀` such that for
-EVERY actual family `Q` with `β 2 = β₂`, `β 1 ≤ η₀`, `Lc ≤ Lmax` and `10⁶ΔΛ < 10⁻⁵`, every slim
-reference centre `i` and every listed `j ∈ J_i` have a sign `a_j` with
-`|s_j u_j − a_j u_i − s_j u_j(i)| < E` on `B(i, 30Lρ(i))`, `s_j = ρ(j)/ρ(i)`. -/
 theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -328,7 +275,6 @@ theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
     linarith
   have hβH : β 1 ≤ 1 / (2 * (H + 1)) :=
     hβ1.trans ((min_le_right _ _).trans (min_le_right _ _))
-  -- physical facts, before the reference metric is introduced
   have hmR := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
   set gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
     scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g with hgR
@@ -361,11 +307,9 @@ theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   let Sj := Q.slim.centre j hjc
   let _ := Si.instZ
   let _ := Sj.instZ
-  -- the reference splitting with target `ℝ¹ × Z_i`
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Si.Z)) (WithLp 2 (E1 × Si.Z))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), Si.z)) (β 1) Si.split
     (realProdIso_SGP Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
-  -- the listed splitting with target `ℝ¹ × Z_j`, read in the reference metric
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Sj.Z)) (WithLp 2 (E1 × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ j (WithLp.toLp 2 ((0 : ℝ), Sj.z)) (β 1) Sj.split
     (realProdIso_SGP Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_SGP_zero Sj.z)
@@ -396,7 +340,6 @@ theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   have hβinv : 2 * (H + 1) ≤ (β 1)⁻¹ := by
     rw [le_inv_comm₀ (by linarith) hb0]
     simpa only [one_div] using hβH
-  -- `|u_i(x)| ≤ H + 1`
   have hui : |sgpRaw Q.slim i x| ≤ H + 1 := by
     rw [sgpRaw_of_mem Q.slim hi]
     have hdist := @KleinerLottApprox.distortion X (WithLp 2 (ℝ × Si.Z))

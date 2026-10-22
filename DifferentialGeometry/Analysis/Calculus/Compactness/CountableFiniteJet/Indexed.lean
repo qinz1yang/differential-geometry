@@ -1,11 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Eventual
 import Mathlib.Basic.Countable.Defs
 
-
-
-
-
-
 set_option autoImplicit false
 noncomputable section
 open Filter Topology

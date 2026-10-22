@@ -2,13 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 
 set_option autoImplicit false
 
-/-! # CH12-CX3: transfer isotopy from Φ-level finite-order closeness -/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -20,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- The chart-closeness predicate has the identity map as a witness for every
-positive tolerance, including on nonempty chart balls and domains. -/
 theorem CkCloseInAtlas_id_CX3 (A : CkAtlas_S15 I M) (D : Set M) (k : ℕ)
     {ε : ℝ} (hε : 0 < ε) : CkCloseInAtlas_CX3 A D k ε id := by
   intro i x hx _
@@ -54,11 +50,6 @@ theorem CkSmall_mono_CX3 {A : CkAtlas_S15 I M} {X : ∀ p : M, TangentSpace I p}
   exact ⟨((h i x hx).1).trans_le hεδ,
     fun j hj => ((h i x hx).2 j (hj.trans hlk)).trans_le hεδ⟩
 
-/-- **H1 with the small-field premise discharged.**  `A, D, D1, D2` precede
-the requested accuracy; its input tolerance precedes `Φ`.  The normal-radius
-hypothesis is precisely the existing S15 hypothesis, and higher jets are only
-required on `D2`.  The coordinate estimate is for `E_t`; the ambient extension
-agrees with `E_t` on `D` for `0 ≤ t ≤ 1`. -/
 theorem transfer_isotopy_of_Ck_close_CX3 (A : CkAtlas_S15 I M)
     {D D1 D2 : Set M} (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover)
@@ -114,4 +105,4 @@ theorem transfer_isotopy_of_Ck_close_CX3 (A : CkAtlas_S15 I M)
     nlinarith
 
 end Complete
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

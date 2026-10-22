@@ -88,7 +88,6 @@ theorem isPreconnected_ball_inter_of_isPreconnected_closedBall_inter
   exact ⟨range γ, range_subset_iff.mpr hγ, ⟨0, γ.source⟩, ⟨1, γ.target⟩,
     (isConnected_range γ.continuous).isPreconnected⟩
 
-
 end DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology

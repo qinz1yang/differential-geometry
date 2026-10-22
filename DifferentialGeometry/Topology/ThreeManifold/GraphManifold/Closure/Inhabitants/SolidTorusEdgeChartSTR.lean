@@ -1,41 +1,23 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusBallChartSTI
-
-/-!
-# S-SOLIDTORUS2 (suffix `_STR`), G2 part 1: the edge handle chart
-
-The edge handle of the solid torus instance is the image of `D² × I` under the algebraic chart
-`(ζ, t) ↦ (z₁, z₂)`, `z₁ = ζ/4`, `r = √(1 - |ζ|²/16)`, `Z = (1 - 2t) c(r)`,
-`c(r) = √((r + κ)/(r - κ))`, `z₂ = r ((Z² - 1) + 2iZ)/(Z² + 1)` (`κ = 4/5`). Its inverse is
-`ζ = 4 z₁`, `t = (1 - Z(z₂)/c(|z₂|))/2` with `Z(q) = Im q/(|q| - Re q)`. The chart is a partial
-diffeomorphism from `{|ζ|² < 4} ⊆ ℝ³` onto `{‖z₁‖² < 1/4, Re z₂ < ‖z₂‖} ⊆ S³`. The fibre over `t`
-is a graph over `|q|` in the `q`-plane (the curve `Z = (1 - 2t) c(|q|)`), the end fibres `t = 0, 1`
-lie in the cap boundary `Re z₂ = κ`, and `4 t (1 - t) = 2r(κ - u)/((r - u)(r + κ))` (`u = Re q`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusBallChartSTI
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-/-- The cap level `κ = 4/5`. -/
 def kap_STR : ℝ := 4 / 5
 
-/-- `c(r) = √((r+κ)/(r-κ))`. -/
 def cR_STR (r : ℝ) : ℝ := √((r + kap_STR) / (r - kap_STR))
 
-/-- `Z(q) = Im q / (|q| - Re q)`. -/
 def zOf_STR (q : ℂ) : ℝ := q.im / (‖q‖ - q.re)
 
-/-- The edge coordinate `t(q) = (1 - Z(q)/c(|q|))/2`. -/
 def tOf_STR (q : ℂ) : ℝ := (1 - zOf_STR q / cR_STR ‖q‖) / 2
 
-/-- The point `r ((Z²-1) + 2iZ)/(Z²+1)`. -/
 def qOf_STR (r Z : ℝ) : ℂ := ⟨r * (Z ^ 2 - 1) / (Z ^ 2 + 1), 2 * r * Z / (Z ^ 2 + 1)⟩
 
 theorem qOf_re_STR (r Z : ℝ) : (qOf_STR r Z).re = r * (Z ^ 2 - 1) / (Z ^ 2 + 1) := rfl
@@ -84,24 +66,16 @@ theorem qOf_zOf_STR {q : ℂ} (hq : q.re < ‖q‖) : qOf_STR ‖q‖ (zOf_STR q
   · rw [qOf_im_STR, hZ, zOf_STR]
     field_simp [hd, hr]
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI
 
-/-! ## The edge handle coordinates -/
-
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI
-
-/-- `ρ₂(x) = x₀² + x₁²` (the squared modulus of the disk coordinate `ζ`). -/
 def rho2_STR (x : EuclideanSpace ℝ (Fin 3)) : ℝ := x 0 ^ 2 + x 1 ^ 2
 
-/-- `r(x) = √(1 - ρ₂/16)` (the modulus of `z₂`). -/
 def rOf_STR (x : EuclideanSpace ℝ (Fin 3)) : ℝ := √(1 - rho2_STR x / 16)
 
-/-- `Z(x) = (1 - 2 x₂) c(r)`. -/
 def zFwd_STR (x : EuclideanSpace ℝ (Fin 3)) : ℝ := (1 - 2 * x 2) * cR_STR (rOf_STR x)
 
-/-- `z₁ = (x₀ + i x₁)/4`. -/
 def edgeFirst_STR (x : EuclideanSpace ℝ (Fin 3)) : ℂ := ⟨x 0 / 4, x 1 / 4⟩
 
-/-- `z₂ = q(r, Z)`. -/
 def edgeSecond_STR (x : EuclideanSpace ℝ (Fin 3)) : ℂ := qOf_STR (rOf_STR x) (zFwd_STR x)
 
 theorem kap_lt_rOf_STR {x : EuclideanSpace ℝ (Fin 3)} (hx : rho2_STR x < 4) :
@@ -147,8 +121,6 @@ theorem edge_norm_STR {x : EuclideanSpace ℝ (Fin 3)} (hx : rho2_STR x < 4) :
   rw [h1, h2]
   ring
 
-
-/-- The edge chart map `(ζ, t) ↦ (z₁, z₂)` (default point off the source). -/
 def edgeMap_STR (x : EuclideanSpace ℝ (Fin 3)) : SphereCarrier.{0} :=
   if h : rho2_STR x < 4 then sphereOfPair (edgeFirst_STR x) (edgeSecond_STR x) (edge_norm_STR h)
   else graphDefault_STI
@@ -168,11 +140,9 @@ theorem sphereSecond_edgeMap_STR {x : EuclideanSpace ℝ (Fin 3)} (h : rho2_STR 
     sphereSecond (edgeMap_STR x) = edgeSecond_STR x := by
   rw [edgeMap_of_lt_STR h, sphereSecond_sphereOfPair]
 
-/-- The inverse of the edge chart. -/
 def edgeInv_STR (p : SphereCarrier.{0}) : EuclideanSpace ℝ (Fin 3) :=
   ofCoords_STI (4 * (sphereFirst p).re) (4 * (sphereFirst p).im) (tOf_STR (sphereSecond p))
 
-/-- The target of the edge chart: `{‖z₁‖² < 1/4, Re z₂ < ‖z₂‖}`. -/
 def edgeTarget_STR : Set SphereCarrier.{0} :=
   {p | ‖sphereFirst p‖ ^ 2 < 1 / 4 ∧ (sphereSecond p).re < ‖sphereSecond p‖}
 
@@ -256,9 +226,6 @@ theorem edgeMap_edgeInv_STR {p : SphereCarrier.{0}} (hp : p ∈ edgeTarget_STR) 
     apply Complex.ext <;> simp [edgeFirst_STR, edgeInv_STR]
   · rw [sphereSecond_edgeMap_STR hlt, edgeSecond_STR, hrOf, hzf]
     exact qOf_zOf_STR hp.2
-
-
-/-! ## Smoothness -/
 
 theorem contDiff_coord_STR (i : Fin 3) :
     ContDiff ℝ ∞ (fun x : EuclideanSpace ℝ (Fin 3) => x i) :=
@@ -373,8 +340,6 @@ theorem contMDiffOn_edgeInv_STR :
   exact contDiff_ofCoords_STI.contMDiff.comp_contMDiffOn
     (hre.contMDiffOn.prodMk_space (him.contMDiffOn.prodMk_space ht))
 
-/-- **The edge chart**: a partial diffeomorphism from `{x₀² + x₁² < 4} ⊆ ℝ³` onto
-`{‖z₁‖² < 1/4, Re z₂ < ‖z₂‖} ⊆ S³`. -/
 def edgeChart_STR :
     PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) SphereCarrier.{0} ∞ where
   toFun := edgeMap_STR
@@ -390,4 +355,4 @@ def edgeChart_STR :
   contMDiffOn_toFun := contMDiffOn_edgeMap_STR
   contMDiffOn_invFun := contMDiffOn_edgeInv_STR
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

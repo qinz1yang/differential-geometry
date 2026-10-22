@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceGuarded
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCGuardedP6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireFinalWireP6GWF
 
-/-!
-# 位置无关 `hbcadC` producer 去 `hclosC` / `hclosCF`（A1 续 HARNACK N4-f，后缀 `_P6HK`）
-
-SLICEDICH G4b F6 / F7（`hUVCF_of_selection_Cg_local_P6SD` / `hbcadC_final_of_hclosC_sepRho_P6SD`）的孪生：
-* `hUVCF_of_selection_Cg_guarded_P6HK`：final slab 中心 U 侧；梯度 / κ / D2 只在 c⋆ guard 点要，stay ⇐
-  GUARDWIRE-FINAL `windowSeed_pointAnchor_final_P6GWF`（PROVED，无 binder）；κ ⇐ `hκRF` 在 `B(w) ∩
-  {guard}` 上；
-  **`hclosCF` 不再是前提**；D1（final 中心前 slab trace Dt）仍吃 `hstaySlCF`（见 GAP）。新增的前提
-  `hCg`、`hRn1`、`rX/hsmall/hclock/aP/hpin/hRa` 均是 F7 已有的输入（CXJD 族），不是新 binder。
-* `hbcadC_final_of_guarded_P6HK`：F7 逐字，去 `hclosC`、`hclosCF`；event 中心经 N4-c 的 L6 guard 版，
-  final 中心经上式，序列层经 N4-e。
-**GAP（`hstaySlCF`）**：final 中心 D1 的 w 中心三分需要 SLICE-BCBD2 `scalar_gt_of_slabs_prefix_P6SB2` 与
-`stay_cstar_prefix_sepRho_P6SB2` 的 final 孪生（中心 slab `(K.event j).incoming` → restrict final slab；
-`hbound_of_eventSlabs_P6SB2` 的末段改用 `hderF`；`hσlast` 换 final stageDomain 引理）。缺的是孪生，不是数学事实。
-生成器 `build-logs/scratch/O-CH11-HARNACK/gen2/g3c.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,17 +10,15 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **F6 guard 版（`_P6HK`）**：F6 逐字，去 `hclosCF`；U 侧梯度 / κ / D2 加 c⋆ guard，stay ⇐ final
-  point-anchor。 -/
 theorem ObservedHistory.hUVCF_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
@@ -160,7 +141,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {
               ENNReal.ofReal (L n / Real.sqrt (R n)))
     (hCg : 1 ≤ Cg) (hRn1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -454,7 +435,6 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {
       (y n) (R n) (L n) (hgood n) i v' hv'.1 hv'.2 ha (hv'v.le.trans hvσ) hLτ h1' h2' _
       (hst' i first hf z hz Btr v' hv' hBv' hg hRx h1' h2') hRx.le
 
-/-- **F7 guard 版（`_P6HK`）**：F7 逐字，去 `hclosC` / `hclosCF`；`hstaySlCF` 保留（GAP 见文件头）。 -/
 theorem ObservedHistory.hbcadC_final_of_guarded_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -633,7 +613,7 @@ theorem ObservedHistory.hbcadC_final_of_guarded_P6HK
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -680,4 +660,4 @@ theorem ObservedHistory.hbcadC_final_of_guarded_P6HK
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

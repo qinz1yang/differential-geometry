@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AMet
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3C
 import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
 
-/-!
-# F4-a（`_F4A`）模块 2：atlas chart 搬运 —— 把 `e ∘ F` 看成模型空间 `E` 里的 conformal harmonic 映射
-
-树里的 tangent-graph height difference 机器（`TangentGraphGerms` / `MinimalGraphDifference`）只对
-`M` 的原光滑 chart `chartAt E p` 成立，得到的 height difference `w` 只是 `C^∞`；而 F3C 的解析性
-只对 analytic atlas `𝒜` 里的 chart `e` 成立（`chartAt ∘ e⁻¹` 一般不解析）。本模块把 `(G, F)` 经 `e`
-搬到模型空间 `E`（`chartAt = refl`，`extChartAt = id`），度量用 cutoff 后的全局光滑度量 `g'`
-（在目标点附近等于 `e` 下的度量系数），于是 `X = e ∘ F` 在 `(E, g')` 里仍 conformal + harmonic，
-并且 `X` 本身解析——height difference 可以在 `X` 的坐标下做，天然解析。
-
-* `exists_localModelMetric_F4A`：chart `e` 的度量系数在 `c ∈ e.target` 附近的闭球上 = 某全局光滑度量。
-* `christoffel_F3A_congr_F4A` / `christoffelBilin_F3C_congr_F4A`：Christoffel 只依赖度量系数的 germ。
-* `mfderiv_symm_comp_F4A`、`inner_eq_metricCoeff_F4A`：`D(e.symm)` 拉回、内积 = 度量系数。
-* `diskMapTension_eq_zero_of_hzero_F4A`：`ChartTension` 末段，直接吃合并后的 `hzero`。
-* **`chart_transfer_F4A`**：`DiskMapConformalAt G F` + `diskMapTension G F = 0` ⇒ `(g', e ∘ F)` 同样。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +16,6 @@ open DifferentialGeometry.Geometry.Analytic DifferentialGeometry.Analysis.Ellipt
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- chart `e` 的度量系数在 `c ∈ e.target` 附近的闭球上与某个全局光滑度量 `g'` 一致。 -/
 theorem exists_localModelMetric_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {c : E}
     (hc : c ∈ e.target) :
@@ -58,7 +40,6 @@ theorem exists_localModelMetric_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   exact metricForm_F3C_apply G e y v w
 
 omit [FiniteDimensional ℝ E] in
-/-- Christoffel 系数只依赖度量系数在 `y` 的 germ。 -/
 theorem christoffel_F3A_congr_F4A {M' : Type*} [TopologicalSpace M'] [ChartedSpace E M']
     [IsManifold 𝓘(ℝ, E) ∞ M'] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
@@ -88,7 +69,6 @@ theorem christoffelBilin_F3C_congr_F4A {M' : Type*} [TopologicalSpace M'] [Chart
   rw [christoffel_F3A_congr_F4A G e G' e' b h]
 
 omit [FiniteDimensional ℝ E] in
-/-- 模型空间 `E`（`chartAt = refl`）上的度量系数就是度量本身。 -/
 theorem metricCoeff_F3A_model_F4A (g' : SmoothRiemannianMetric 𝓘(ℝ, E) E) (a : E) (ξ η y : E) :
     metricCoeff_F3A g' (chartAt E a) ξ η y = g'.inner y ξ η := by
   have h1 : (⇑(chartAt E a).symm : E → E) = id := by
@@ -99,7 +79,6 @@ theorem metricCoeff_F3A_model_F4A (g' : SmoothRiemannianMetric 𝓘(ℝ, E) E) (
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- chart 下的像的微分经 `e.symm` 的微分拉回原微分。 -/
 theorem mfderiv_symm_comp_F4A {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {F : ℂ → M} {z : ℂ}
     (hF : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z) (hz : F z ∈ e.source) (v : ℂ) :
@@ -126,7 +105,6 @@ theorem mfderiv_symm_comp_F4A {e : OpenPartialHomeomorph M E}
   exact congrArg _ h3.symm
 
 omit [FiniteDimensional ℝ E] in
-/-- 度量沿 `F` 的内积 = chart 下的度量系数在 `D(e ∘ F)` 上的值。 -/
 theorem inner_eq_metricCoeff_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {F : ℂ → M} {z : ℂ} (hF : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z) (hz : F z ∈ e.source)
@@ -137,7 +115,6 @@ theorem inner_eq_metricCoeff_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   rw [mfderiv_symm_comp_F4A he hF hz, mfderiv_symm_comp_F4A he hF hz, e.left_inv hz]
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic in
-/-- 与 `diskMapTension_eq_zero_of_chart_laplacian` 同一结论，但直接吃 `hzero`（Euclidean 坐标已合并）。 -/
 theorem diskMapTension_eq_zero_of_hzero_F4A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     {z : ℂ} (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 U z) {p : M}
     (hsrc : U z ∈ (chartAt E p).source)
@@ -158,9 +135,6 @@ theorem diskMapTension_eq_zero_of_hzero_F4A (g : SmoothRiemannianMetric 𝓘(ℝ
   exact hchart.trans hzero
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates in
-/-- **chart 搬运**：`e` 是 maximal atlas 里的 chart、`F` 在开集 `s` 上光滑、conformal、harmonic、
-像在 `e.source`；则在任意 `x₀ ∈ s` 附近的开集 `s'` 上，`e ∘ F : ℂ → E`（`E` 作为带 `chartAt = refl` 的
-流形）对某个全局光滑度量 `g'`（在目标点附近等于 chart `e` 下的度量系数）仍 conformal + harmonic。 -/
 theorem chart_transfer_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {F : ℂ → M} {s : Set ℂ} (hs : IsOpen s) (hFs : ∀ z ∈ s, F z ∈ e.source)

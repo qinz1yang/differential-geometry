@@ -1,30 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AncientWitnessP6D
 
-/-!
-# P6 精度解耦：`ε_in`（compactness / cone 小性）与 `η_out`（模型输出小性）分离（S-CH11-PREC G1，后缀 `_P6P`）
-
-R-C11-5 D-13 "精度解耦本身——YES"：`P6AncientWitnessP6D`
-（`exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D`）的证明里 ε 只被用在两个互相独立的
-调用里：
-* `hB13` = `exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_P6L`：生产
-  ancient limit。它只消费 `0 < ε`、`ε ≤ epsW` 与左侧 `hwit` 的 witness 精度（`SpatialCanonicalWitness … ε …`）；
-  它的**输出里不再出现 ε**。这里的 ε 记作 `εin`（compactness / cone 小性）。
-* `hB8` = `eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit`：从 limit 生产
-  witness。它只消费 `0 < ε`、`ε < 1/11`，常数 `C` 只依赖这两个量，输出精度也是这个 ε。
-  这里的 ε 记作 `ηout`（模型输出小性）。
-本文件逐字重证 P6D 的证明骨架，只把两处用法分开命名：
-
-  `∃ epsW > 0, ∀ ηout ∈ (0, 1/11), ∃ C(ηout) ≥ 1, ∀ εin ∈ (0, epsW], ∀ 序列 …，`
-  `（hwit 精度 εin）⇒ 某子列上 eventually HasSpatialCanonicalTimeControl ηout C C C.toNNReal`。
-
-量词序：**`C` 只依赖 `ηout`，不依赖 `εin`**（`εin` 在 `C` 之后取）。`εin` 与 `ηout` 之间不要求任何大小关系
-（`εin < ηout`、`εin = ηout`、`εin > ηout` 都可）。原定理 = 取 `εin = ηout` 的特例（见文末 `example`）。
-
-**义务（外审 D-13，本文件不生产）**：(O1) 冻结的 Good 常数须容纳 `C(ηout)`——见 G2
-`P6GoodConstantsP6P`；(O2) 左侧序列仍须满足本定理的**完整输入**（traced regions / κ / seed / pinching /
-`hwit`（精度 `εin`）/ `hderiv`）。"左侧全是 ε-Good" 不自动给出这些输入，精度解耦不生产它们。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +9,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood (IsAncientKappaSolution PointedFlowScalarAtBase
   ancientTimeInterval)
@@ -64,10 +39,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- **P6 / L8 装配，精度解耦版（`_P6P`）**：`εin`-controlled compactness hypotheses
-（traced regions、基点种子体积、trace-local κ / pinching / 精度 `εin` 的 witness / 时间导数）⇒
-`ηout`-witness（某子列上 eventually 完整 `HasSpatialCanonicalTimeControl ηout C C C.toNNReal`）。
-常数 `C = C(ηout)` 在 `εin`、序列之前取；`epsW` 是与两个精度都无关的绝对常数。 -/
 theorem ancientWitness_decoupled_P6P :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ηout : ℝ, 0 < ηout → ηout < 1 / 11 →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ εin : ℝ, 0 < εin → εin ≤ epsW →
@@ -188,7 +159,6 @@ theorem ancientWitness_decoupled_P6P :
     apply DifferentialGeometry.SmoothRiemannianMetric.ext_inner
     intro x v w
     rfl
-  -- 局部化：pinching 只在 survivor maps 的 backward trace 点上用（照 P6B M8）
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
     hf hPc hconn hV hG0 hG hψ hconv hRlim hPhi (by
       intro k
@@ -205,7 +175,6 @@ theorem ancientWitness_decoupled_P6P :
       let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
         ⟨(H n).activeStage v, (H n).activeStage_mono hav, (H n).activeStage_mono hvt⟩
       have hq' := hp q hqθ j ((H n).activeStage_mem v)
-      -- the actual backward trace of `x` carried by the survivor maps
       let tr0 : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
           ((H n).activeStage_mono hat) x.val :=
         { point := fun i hi hl => fs ⟨i, hi, hl⟩ x
@@ -248,7 +217,6 @@ theorem ancientWitness_decoupled_P6P :
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   filter_upwards [hK, hfψ.eventually (hblock k)] with i hKi hn
   obtain ⟨hy, K, hKc⟩ := hKi
-  -- 空间部分：照 `CrossingAncientLimitSpatialC11X:226`
   have hdom0 : (t (f (ψ i)) : ℝ) + 0 / R (f (ψ i)) ∈
       (H (f (ψ i))).stageDomain ((H (f (ψ i))).activeStage (t (f (ψ i)))) := by
     simpa only [zero_div, add_zero] using (H (f (ψ i))).activeStage_mem (t (f (ψ i)))
@@ -268,7 +236,6 @@ theorem ancientWitness_decoupled_P6P :
     (neg_nonpos.mpr (Nat.cast_nonneg _)) (h k (f (ψ i))) hh0 K hKc hball
   unfold HasSpatialCanonicalTimeControl
   refine ⟨⟨Wt, hWt⟩, fun hlt _ => ?_⟩
-  -- 时间部分（D-9.2）：`K.time_derivative` 经 private `:447` 拉回 `closedPrefixAt` 流的中心点
   let m : ℕ := f (ψ i)
   let S := ((H m).closedPrefixAt (t m) hlt).flow
   have hdom : ∀ τ ∈ Icc ((H m).time ((H m).activeStage (t m))) (t m : ℝ),
@@ -309,14 +276,6 @@ theorem ancientWitness_decoupled_P6P :
   rw [Real.coe_toNNReal C (zero_le_one.trans hC), hscal]
   exact key
 
-/-- consumer（原定理 = `εin = ηout` 的特例）：解耦定理在 `εin := ε`、`ηout := ε` 处逐字给出
-`P6AncientWitnessP6D` 的结论（含量词序 `epsW → ε → C → 序列`）。 -/
-example : type_of% @exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D.{0} := by
-  obtain ⟨epsW, hepsW, hB⟩ := ancientWitness_decoupled_P6P.{0}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall
-  exact ⟨C, hC, hB' ε hε hεW⟩
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

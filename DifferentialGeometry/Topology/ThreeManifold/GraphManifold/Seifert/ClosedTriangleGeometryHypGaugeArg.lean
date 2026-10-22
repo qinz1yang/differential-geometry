@@ -1,26 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGauge
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGauge
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPhase
-
-/-!
-# The `SL₂~` gauge is `2 Arg (1 - c̄ w)`
-
-Lane B3b (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §2 (H3),
-with review 33 §3.3, §5.2, §5.5, §6.2). For a centre `v` of zero fibre coordinate with base point
-`c = hb v`, the recentring gauge of `SL₂~` on the unit disc is exactly
-`hypGauge c w = 2 Arg (1 - c̄ w)` (`gauge_eq_hypGauge`): a real identity, not one modulo `2π`. It
-comes from the positive-factor identity
-`(1 - i Z')(1 - i V) = (|V + i|²/2A) (1 - c̄ w)(1 - i Z)` (`gauge_ratio`), `Z' = (Z - B)/A`, in
-which all four factors lie in the right half-plane, so the principal arguments add exactly
-(`arg_add_arg_eq`). Consequences, all exact on the disc:
-* the screw formula `(S x)₂ = x₂ - ℓ q/p + G(S x) - G(x)` with `G = hypGauge c ∘ hb`
-  (`screwAt_universalSL2_two_centre`), and the public fibre-shift commutation of the recentring at
-  an arbitrary point for both hyperbolic models (`recentre_add_fibreShift_hyp`);
-* smoothness on the disc (`contDiffOn_hypGauge`), `hypGauge c c = 0`, `hypGauge c 0 = 0`;
-* reflection and rotation: `hypGauge (conj c) (conj w) = -hypGauge c w`, `hypGauge (u c) (u w) =
-  hypGauge c w` for `|u| = 1`, and `hypGauge c z' = -hypGauge c z` whenever `c̄ z' = conj (c̄ z)`
-  (`hypGauge_conj`, `hypGauge_rot`, `hypGauge_odd`).
--/
 
 set_option autoImplicit false
 
@@ -29,13 +8,13 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
 namespace Hyp
 
-open GC.Geometry
+open DifferentialGeometry.Geometry
 
 section Args
 
@@ -316,4 +295,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

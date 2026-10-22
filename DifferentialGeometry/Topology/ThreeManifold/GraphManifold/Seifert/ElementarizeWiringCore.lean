@@ -1,33 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecompositionOrientable
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseExistence
 
-/-!
-# Planar pieces and base cuts of the core decomposition
-
-Lane P1W. Lane MD3's `exists_planarDecomposition_core_of_shrink_orientable` builds a planar
-decomposition of the core `D'.core` of Morse data, but its statement forgets two facts of the
-construction that the wiring needs: every piece is a model planar base
-(`ElementaryBase.planar`), and every cut, a bicollar of the core, is pointwise the restriction of
-a bicollar of the base `B` (the shrunk level bicollar `shrinkBicollar`, via `coreCutFun_val`).
-This file repeats MD3's assembly and records its output as a `PlanarCore D`: the planar bases
-`base j` with their embeddings into the core, the cuts as bicollars of `B` lying above level 0,
-the cut sides with their collar formulas, the bottom sides as level bicollars, and the overlap on
-the cut circles (`nonempty_planarCore_of_pieces`, `nonempty_planarCore_of_gap`,
-`exists_planarCore_of_shrink`, `exists_planarCore_orientable`). For an orientable base some Morse
-data has a planar core (`exists_planarCore_of_orientable`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function TopologicalSpace Topology Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure PlanarCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
   cutCount : ℕ
@@ -46,18 +30,18 @@ structure PlanarCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
   cutSide : Fin cutCount → Bool → Σ j, Fin (kind j)
   cutSide_injective : Function.Injective (Function.uncurry cutSide)
   cutSide_collar : ∀ c b, ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-    (inclusion (cutSide c b).1 ((base _).collar (cutSide c b).2 (t, halfPoint s hs))).val =
+    (inclusion (cutSide c b).1 ((base _).collar (cutSide c b).2 (t, halfSpacePoint s hs))).val =
       cut c (σ t, if b then s else -s)
   bottom_collar : ∀ j l, (∀ c b, cutSide c b ≠ ⟨j, l⟩) → ∃ (x₀ : B.Carrier)
     (hx₀ : D.f x₀ = D.level 0) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-      (inclusion j ((base j).collar l (t, halfPoint s hs))).val =
+      (inclusion j ((base j).collar l (t, halfSpacePoint s hs))).val =
         Classical.choose (D.exists_levelBicollar 0 hx₀) (σ t, s)
   overlap : ∀ j j' x x', j ≠ j' → inclusion j x = inclusion j' x' →
     ∃ c t, (inclusion j x).val = cut c (t, 0)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
 
 variable {B : CompactSurface.{u}}
 
@@ -282,7 +266,7 @@ theorem nonempty_planarCore_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
   have hcutSide_collar : ∀ (k : Fin nc) (b : Bool),
       ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
         ι (cutSide k b).1 ((Q (cutSide k b).1).collar (cutSide k b).2
-          (t, halfPoint s hs)) = cut k (σ t, if b then s else -s) := by
+          (t, halfSpacePoint s hs)) = cut k (σ t, if b then s else -s) := by
     intro k b
     have hcutval : ∀ (t : Circle) (s : ℝ), -1 < s → s < 1 →
         (cut k (t, s)).val = bc (eP (eC k).1.1) (eC k).1.2 (t, lam * s) := fun t s h1 h2 =>
@@ -305,7 +289,7 @@ theorem nonempty_planarCore_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
       simp only [hl, ↓reduceIte] at h
       apply Subtype.ext
       change (ι (below (eC k)).1 ((Q (below (eC k)).1).collar (below (eC k)).2
-        (t, halfPoint s hs))).val = (cut k (σ t, -s)).val
+        (t, halfSpacePoint s hs))).val = (cut k (σ t, -s)).val
       rw [h, hcutval (σ t) (-s) (neg_lt_neg hs1)
         (lt_of_le_of_lt (neg_nonpos.mpr hs) zero_lt_one)]
       ring_nf
@@ -324,7 +308,7 @@ theorem nonempty_planarCore_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
       simp only [hl, Bool.false_eq_true, ↓reduceIte, one_mul] at h
       apply Subtype.ext
       change (ι (eC k).1.1 ((Q (eC k).1.1).collar (eC k).1.2
-        (t, halfPoint s hs))).val = (cut k (σ t, s)).val
+        (t, halfSpacePoint s hs))).val = (cut k (σ t, s)).val
       rw [h, hcutval (σ t) s (lt_of_lt_of_le (by norm_num) hs) hs1]
   have hoverlap : ∀ (j j' : Fin n) (x : (Q j).surface.Carrier)
       (x' : (Q j').surface.Carrier), j ≠ j' → ι j x = ι j' x' →
@@ -488,4 +472,4 @@ theorem exists_planarCore_of_orientable
   obtain ⟨D, -, -, -, -, -, h⟩ := exists_planarCore_orientable (exists_baseMorseData B).some o
   exact ⟨D, h⟩
 
-end GC.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition

@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -139,7 +139,6 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
       hfinal u x A hrmark (hbirth.trans hmarku.symm) Q hQ hscalarLower hscalarUpper hthreshold hQlower
       (by nlinarith only [hqcap]) hageQ hprod hdim O V Φ hcapture hproduct)
 
-
 theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_bounds
     (D r eps a₀ c B : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀) (hc : 0 < c) (hB : 0 < B)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -223,7 +222,6 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
       D r eps a₀ B C ha₀ hB heps hepssmall hr hfit
   obtain ⟨Qmin,R,εprod,hQmin,hR,hεprod,hεquarter,hcase⟩ := hall c hc
   exact ⟨θ,Qmin,R,εprod,ε₀,δ₀,hθ,hQmin,hR,hεprod,hεquarter,hε₀,hεhalf,hδ₀,hcase⟩
-
 
 theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
     (D r eps a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)
@@ -316,4 +314,4 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
     (by simpa only [one_mul] using hQeq.le) (by simpa only [one_mul] using hQeq.ge)
     (by simpa only [hQeq] using hthreshold) hprod hdim O V Φ hcapture hproduct
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -5,7 +5,7 @@ import Mathlib.Algebra.Order.Floor.Ring
 
 open Filter Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : ℕ → Type u} {Y : Type v}
@@ -86,4 +86,4 @@ theorem PointedGHConverges.exists_internal_finset_net_of_ceil_covering
   exact (show (F.card : ℝ) ≤ ((1 + Nat.ceil (B / (δ / 4))) ^ n : ℕ) by
     exact_mod_cast hcard).trans (ceil_covering_bound hB hδ hδone n)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

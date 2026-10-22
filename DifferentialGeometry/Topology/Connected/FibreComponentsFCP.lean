@@ -1,21 +1,6 @@
 import DifferentialGeometry.Topology.Connected.CompactFiniteComponentsFCP
 import DifferentialGeometry.Topology.Connected.LocalFacesFiniteComponentsFCP
 
-/-!
-# Components of a compact space fibred over a base with open components (FDC04, `M₃ → C₁`)
-
-Lane S-FINCOMP, group G3 (suffix `_FCP`). The circle bundle `M₃ = E⁻¹(C₁) → C₁` has connected
-fibres and a compact total space; hence its connected components are the preimages of the
-components of `C₁`, and they are open as soon as those of `C₁` are. Space-level kernels (the
-total space is a subtype of the bundle domain, not a subset of the ambient carrier):
-
-* `isOpen_connectedComponent_of_fibres_FCP`: `f : T → Z` continuous onto a Hausdorff `Z` with
-  connected fibres, `T` compact: open components of `Z` give open components of `T`.
-* `exists_finite_components_of_embedding_FCP`: for a compact space `T` with open components and an
-  embedding `g : T → Z`, the finite list `B : Fin m → Set Z` of the images of the components
-  (compact, connected, pairwise disjoint, union `range g`).
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology Manifold
@@ -25,9 +10,6 @@ namespace DifferentialGeometry.Topology
 
 variable {T Z : Type*} [TopologicalSpace T] [TopologicalSpace Z]
 
-/-- **Open components descend to the total space of a closed connected-fibre map**: if `T` is
-compact, `f : T → Z` is a continuous surjection onto a Hausdorff space with connected fibres, and
-the connected components of `Z` are open, so are those of `T` (they are the preimages). -/
 theorem isOpen_connectedComponent_of_fibres_FCP [CompactSpace T] [T2Space Z] {f : T → Z}
     (hf : Continuous f) (hs : Surjective f) (hfib : ∀ z, IsConnected (f ⁻¹' {z}))
     (hZ : ∀ z : Z, IsOpen (connectedComponent z)) (x : T) : IsOpen (connectedComponent x) := by
@@ -35,9 +17,6 @@ theorem isOpen_connectedComponent_of_fibres_FCP [CompactSpace T] [T2Space Z] {f 
   rw [← hco.preimage_connectedComponent hfib x]
   exact (hZ (f x)).preimage hf
 
-/-- **The finite list of components of a compact space with open components, pushed forward along
-an embedding**: finitely many pairwise disjoint compact connected sets `B 0, …, B (m-1)` of `Z`
-with union `range g`. -/
 theorem exists_finite_components_of_embedding_FCP [CompactSpace T] {g : T → Z}
     (hg : IsEmbedding g) (h : ∀ x : T, IsOpen (connectedComponent x)) :
     ∃ (m : ℕ) (B : Fin m → Set Z), (∀ i, IsCompact (B i)) ∧ (∀ i, IsConnected (B i)) ∧
@@ -76,8 +55,6 @@ theorem exists_finite_components_of_embedding_FCP [CompactSpace T] {g : T → Z}
       exact ⟨x, h6 ▸ mem_connectedComponent, rfl⟩
     · exact iUnion_subset fun i => image_subset_range _ _
 
-/-- **The local face model makes `S` locally connected** (the space form of
-`finite_components_of_local_faces_FCP`): same hypotheses, conclusion the instance. -/
 theorem locallyConnectedSpace_of_local_faces_FCP {B : Type*} [TopologicalSpace B]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B] [IsManifold (𝓡 2) ∞ B] {ι : Type*} {S : Set B}
     (h : ∀ c ∈ frontier S, ∃ U : TopologicalSpace.Opens B, c ∈ U ∧

@@ -13,9 +13,6 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
-
 abbrev BarycentricWord (n k : ℕ) :=
   Fin k → Equiv.Perm (Fin (n + 1))
 
@@ -50,7 +47,6 @@ theorem range_iteratedBarycentricSimplexMap_succ_subset
   rintro _ ⟨x, rfl⟩
   exact ⟨barycentricPermutationSimplexMap (w (Fin.last k)) x, rfl⟩
 
-
 noncomputable def singularSimplexIteratedBarycentricPiece
     {X : Type} [TopologicalSpace X] {n k : ℕ}
     (s : C(Convexity.StdSimplex ℝ (Fin (n + 1)), X))
@@ -80,8 +76,6 @@ theorem singularSimplexIteratedBarycentricPiece_smallFor_twoSets
   hs.imp
     ((range_singularSimplexIteratedBarycentricPiece_subset s w).trans)
     ((range_singularSimplexIteratedBarycentricPiece_subset s w).trans)
-
-
 
 noncomputable def barycentricResidual {n : ℕ} (hn : 0 < n)
     (σ : Equiv.Perm (Fin (n + 1))) (k : Fin (n + 1)) :
@@ -259,7 +253,6 @@ theorem affineStandardSimplexMap_comp
       intro j _
       ring
 
-
 theorem affineStandardSimplexMap_vertex_eq_id
     {ι : Type} [Fintype ι] [DecidableEq ι] :
     affineStandardSimplexMap
@@ -276,7 +269,6 @@ theorem affineStandardSimplexMap_vertex_eq_id
   · intro b _ hba
     simp [Ne.symm hba]
   · simp
-
 
 theorem exists_affineStandardSimplexMap_eq_iterated
     (n k : ℕ) (w : BarycentricWord n k) :
@@ -407,7 +399,6 @@ theorem subset_openCover_of_diam_lt_lebesgueNumber
   rw [dist_comm]
   exact (Metric.dist_le_diam_of_mem hKbounded hx hy).trans_lt hdiam
 
-
 theorem isCompact_range_iteratedBarycentricSimplexMap
     (n k : ℕ) (w : BarycentricWord n k) :
     IsCompact (Set.range (iteratedBarycentricSimplexMap n k w)) :=
@@ -493,8 +484,6 @@ theorem exists_iterate_singularSimplex_smallFor_twoSetCover
   fin_cases i
   · exact Or.inl hi
   · exact Or.inr hi
-
-
 
 noncomputable def iteratedBarycentricPieceOfSingularSimplex
     (X : TopCat) {n k : ℕ}
@@ -806,8 +795,6 @@ theorem singularBarycentricSubdivisionIterate_f_apply
         (singularBarycentricSubdivision X).f n
             ((singularBarycentricSubdivisionIterate X k).f n x) = _
       rw [Function.iterate_succ_apply', ih]
-
-
 
 theorem kernel_persists_under_iterate
     {M Q : ModuleCat ℤ} (f : M ⟶ M) (q : M ⟶ Q)

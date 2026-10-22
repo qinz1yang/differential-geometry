@@ -5,8 +5,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import DifferentialGeometry.Analysis.Integration.Integral.ParametricDerivative
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
@@ -19,10 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
-
-
 
 theorem hasDerivAt_integral_diskMapAreaDensity_metric
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -71,8 +65,6 @@ theorem hasDerivAt_integral_diskMapAreaDensity_metric
     (Eventually.of_forall hloc) hbound
     ((ae_restrict_mem hB.measurableSet).mono
       (fun z hz => hasDerivAt_diskMapAreaDensity_metric hG ht₀ (hconf z hz)))
-
-
 
 theorem SmoothDiskExtension.hasDerivAt_area_metric
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
@@ -165,7 +157,6 @@ theorem hasDerivWithinAt_integral_diskMapAreaDensity_metric_on_Icc
     (Eventually.of_forall hloc) hbound
     ((ae_restrict_mem hB.measurableSet).mono
       (fun z hz => hasDerivWithinAt_diskMapAreaDensity_metric_on_Icc hab ht₀ hG (hconf z hz)))
-
 
 theorem SmoothDiskExtension.hasDerivWithinAt_area_metric_on_Icc
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)

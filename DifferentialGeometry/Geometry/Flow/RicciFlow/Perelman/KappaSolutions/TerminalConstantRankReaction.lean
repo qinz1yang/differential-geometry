@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Term
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalRankKernelPersistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductEuclidean
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +32,7 @@ theorem not_forall_finrank_eq_of_finrank_ne_two :
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -158,6 +157,6 @@ theorem terminalConstantRank_derivedData_hypotheses_of_kLim {kappa : ℝ}
   exact ⟨curvatureOperatorEndomorphismAt_inner_nonneg_of_kLim F hK, hann,
     fun x y => by rw [hconst x, hconst y], hpar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

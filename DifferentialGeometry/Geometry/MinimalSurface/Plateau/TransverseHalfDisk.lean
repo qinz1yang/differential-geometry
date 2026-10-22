@@ -74,7 +74,6 @@ private theorem sheet_flux_from_harmonic_reparametrization
   exact integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
     hF hiF hFinterior hmean Y hY havoid
 
-
 private theorem uniqueMDiffOn_closed_halfdisk {r : ℝ} (hr : 0 < r) :
     UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 r) := by
   apply UniqueDiffOn.uniqueMDiffOn
@@ -167,9 +166,6 @@ private theorem sheet_data_from_buffered_chart
     ((hF.contMDiffAt (Metric.isOpen_ball.mem_nhds (hHs hz))).mdifferentiableAt (by simp))]
   exact hi z hz
 
-/-- The same regular transverse double point of the original Morrey disk
-has paired source charts with a common closed buffer, and both actual
-reparameterized sheets satisfy the outward conormal flux identity. -/
 theorem morrey_transverse_paired_halfdisk_flux
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

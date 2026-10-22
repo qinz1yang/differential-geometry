@@ -17,24 +17,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualConstantComparison (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualConstantComparison.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,9 +40,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [CompleteSpace X] [SigmaCompactSpace X]
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- A physical minimizing direction serves every normalized scale: for `x ≠ y` there is a
-`g`-unit `w₀` such that, for every `R > 0`, the intrinsic geodesic of `R⁻² g` (rescaled instances)
-with initial velocity `R w₀` reaches `y` at time `R⁻¹ d(x, y)`. -/
 theorem exists_scaled_minimizing_dir_KA4_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {x y : X}
     (hxy : x ≠ y) :
@@ -108,31 +94,24 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP03_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP03_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP03_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Circle tests along one physical minimizing direction.** For `x ≠ z` there is a `g`-unit
-`w₀` (the initial velocity of a minimizing geodesic from `x` to `z`) such that EVERY circle chart
-`j` with `x ∈ B(j, 200ρ(j))`, `z ∈ B(j, 201·10⁴ρ(j))` and `201ρ(j) < d(x, z)` satisfies its original
-long test `‖ρ(j) dη_j(w₀) − (ρ(j)/d(x, z))(u_j(z) − u_j(x))‖ < γ` (packet (i)). -/
 theorem circle_tests_common_dir_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -171,8 +150,6 @@ theorem circle_tests_common_dir_KA4_BAUGP
   rw [hlin, hinv] at hT
   exact hT
 
-/-- The lift of TCP03 in the reference chart: for `x ∈ D_i` and a unit `ξ`, a point `y` with
-`397ρ(i) ≤ d(x, y) ≤ (400 + 3β₂)ρ(i)`, `d(y, i) < 415ρ(i)` and `‖u_i(y) − u_i(x) − 400ξ‖ < 2β₂`. -/
 theorem circle_reference_lift_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -208,12 +185,6 @@ theorem circle_reference_lift_KA4_BAUGP
   · rw [circleRaw_KA3_eq_BAUGP P hi, circleRaw_KA3_eq_BAUGP P hi]
     exact hlift
 
-/-- **TCP03, one circle component** (saturation of both covectors on one physical direction).
-At `x ∈ D_i = B(i, 10ρ(i))`, for a listed circle chart `j` (ratio `s = ρ(j)/ρ(i) ∈ (.99, 1.01)`,
-`d(j, i) ≤ 214ρ(i)`, `x ∈ B(j, 200ρ(j))`) with (TR) `|s u_j − A u_i − s u_j(i)| < E₀` on
-`B(i, 1000ρ(i))`, and a component `a`, some `g`-unit `w₀` has
-`(ρ(j) dη_j(w₀))_a ≥ 1 − (γ + E₀ + β₂)` and `(A(ρ(i) dη_i(w₀)))_a ≥ 1 − (γ + E₀ + β₂)`
-(the lift of `u_i(x) + 400 A* e_a` and the two original long tests). -/
 theorem circle_component_saturation_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -271,10 +242,6 @@ theorem circle_component_saturation_KA4_BAUGP
     rw [hcomp]
     exact saturation_scalar_KA4 hq hβpos.le hβ hE0 hE (by linarith) hc
 
-/-- **TCP03, circle derivative clause** (FC15's rowwise Riesz calculation on the normalized
-tangent space of `ρ(i)⁻² g`): under the hypotheses of `circle_component_saturation_KA4_BAUGP`, with
-`ε = γ + E₀ + β₂`, every tangent vector `w` at `x` has
-`‖s dη_j(w) − A dη_i(w)‖ ≤ 2√(2(4ε + ε²)) · √(ρ(i)⁻² g(w, w))`. -/
 theorem circle_derivative_comparison_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -380,8 +347,6 @@ theorem circle_derivative_comparison_KA4_BAUGP
     _ ≤ ‖f - A.comp gg‖ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := hw
     _ ≤ _ := mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _)
 
-/-- **TCP03, circle value clause**: `|s η_j(x) − A η_i(x) − s u_j(i)| < sγ + E₀ + γ` from the two
-adapted value errors and (TR) at `x`. -/
 theorem circle_value_comparison_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -433,7 +398,6 @@ theorem circle_value_comparison_KA4_BAUGP
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * γ + E₀ + γ := by linarith
 
-/-- The circle adaptation error is nonnegative (packet (i) at its own centre). -/
 theorem circle_quality_nonneg_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -444,15 +408,6 @@ theorem circle_quality_nonneg_KA4_BAUGP
       (by norm_num)
   exact (norm_nonneg _).trans (hA i hiB).le
 
-/-- **TCP03 (circle blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on
-`LocalChartPackets`: for an early `0 < θ < 1` (and the exclusion quality `ν`, `3ν ≤ β₃ < 1`) there
-are an early `σ`, an early circle quality bound `η₂` and an early adaptation bound `γ₀` (all before
-`Δ`) such that, with FC07's parameter ranges, `3β₂ ≤ σ`, `β₂ ≤ η₂`, `γ ≤ γ₀` and `σ⁻¹ ≤ Lmax`: at
-every circle centre `i`, every listed circle chart `j` (closed support meeting `D_i = B(i, 10ρ(i))`)
-has ONE coisometry `A_j` with TCP02's (TR) at accuracy `θ²/1000` on `B(i, 1000ρ(i))` and (TC) on
-`D_i` for the SAME smooth coordinates, `λ_j(a) = A_j a + s_j u_j(p_i)`, norms of `ρ(i)⁻² g`:
-`|s_j η_j − λ_j(η_i)| ≤ θ/2` and `|s_j dη_j(w) − A_j dη_i(w)| ≤ (θ/2)|w|`, so
-`‖·‖_{C¹(D_i)} < θ`. -/
 theorem tcp03_circle_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -525,6 +480,5 @@ theorem tcp03_circle_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ _ _ _ Ai.split
     have hb := riesz_budget_KA4 hθ hθ1 (ε := γ + θ ^ 2 / 1000 + β 2) (by linarith) (by linarith)
     exact hd.trans (mul_le_mul_of_nonneg_right hb (Real.sqrt_nonneg _))
-
 
 end DifferentialGeometry.Geometry.Collapse

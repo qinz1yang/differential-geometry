@@ -2,16 +2,12 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePl
 import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 
-/-!
-The true ball-plus-shell extension in the same bounded zero-sphere capping.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Metric TopologicalSpace GC.GraphManifold.MixedBoundaryCertificate
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open Set Function Filter Metric TopologicalSpace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -19,7 +15,7 @@ universe u
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance boundedPlugSideBallCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
@@ -325,4 +321,4 @@ theorem boundedPlugSideBallMap_outer (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)
   unfold boundedPlugCapShell boundedPlugCapShellLift boundedPlugCapShellPoint
   rw [boundedPlugCapProfile_outer hx]
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

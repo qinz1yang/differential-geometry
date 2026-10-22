@@ -34,10 +34,9 @@ private theorem exists_interval_between_levels
     · exact (hbefore t ⟨ha.1.trans ht.1, htb⟩ ()).le
     · exact hfb'.le
 
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
-
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -122,7 +121,6 @@ theorem TerminalLimitMetric.exists_neck_chain_along_minimizer
   exact ⟨u, v, hu, huv, hv, hRu, hRv, hband, neck, ⟨rho, hrho, S, hSC, hS, hendsS (by simp), hendsS (by simp), hsep, hcover⟩, n, hn, p,
     congrArg Subtype.val hp0, congrArg Subtype.val hpn, hinj, hmeet, hdisj⟩
 
-
 theorem exists_eventually_neck_chains_along_scalar_escape
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ i, (P i).IncomingSlab (a i) (s i))
@@ -180,4 +178,4 @@ theorem exists_eventually_neck_chains_along_scalar_escape
   · have hA : 0 ≤ A i := le_of_lt (mul_pos (by linarith) (hQ i))
     exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (Nat.le_succ N)) hA
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

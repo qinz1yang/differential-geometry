@@ -8,7 +8,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Integral.Measure
-open GC.Endpoint GC.Topology Set MeasureTheory
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse

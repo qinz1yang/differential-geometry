@@ -1,24 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneZeroBlock
 
-/-!
-# ZSP01's contributor input from (ZB\*) on the enhanced stage planes
-
-Blueprint `master207B.tex`, ZSP01 (B:6323–6395) through GAF03 (`large_cloud_affine_marker_locality`,
-B:5871) with `K = (ker J_k)ᗮ`, `c = 0`; draft 59 §1.5. For a zero tag `k` and a preimage `p` of
-`x ∈ S_st` with `ρ(p) > 200R_k/T`: every window contributor `y` of the radius `Σρ ∘ A.rsel x₀` has
-`K.starProjection y = 0` and `A.plane y ≤ Kᗮ`.
-
-* `FirstStagePlanes_PLN.zsp01_input`, `EdgeStagePlanes_PLN.zsp01_input`,
-  `SlimStagePlanes_PLN.zsp01_input`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -31,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNy {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -41,7 +28,6 @@ local instance instMetricNC14_PLNy {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNy {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -51,7 +37,6 @@ local instance instChartedNC14_PLNy {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNy {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -69,10 +54,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **ZSP01's contributor input, first stage**: for a zero tag `k` and a preimage `p` of `x ∈ S`
-with
-`ρ(p) > 200R_k/T`, every window contributor `y ∈ S` has `K.starProjection y = 0` and
-`A.plane y ≤ Kᗮ` for the whole-block line `K = (ker J_k)ᗮ` (GAF03's hypothesis with `c = 0`). -/
 theorem FirstStagePlanes_PLN.zsp01_input
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -102,9 +83,6 @@ theorem FirstStagePlanes_PLN.zsp01_input
   obtain ⟨h1, h2⟩ := A.zero_block hΔ hΛ hLΛ hT he hεr hε hσε x₀ k hpx hx hρp hy hmeet
   exact zeroBlock_input_PLN _ _ h1 h2
 
-/-- **ZSP01's contributor input, edge stage**: for a zero tag `k` and a preimage `p` of `x ∈ S` with
-`ρ(p) > 200R_k/T`, every window contributor `y ∈ S` has `K.starProjection y = 0` and
-`A.plane y ≤ Kᗮ` for the whole-block line `K = (ker J_k)ᗮ` (GAF03's hypothesis with `c = 0`). -/
 theorem EdgeStagePlanes_PLN.zsp01_input
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -134,9 +112,6 @@ theorem EdgeStagePlanes_PLN.zsp01_input
   obtain ⟨h1, h2⟩ := A.zero_block hΔ hΛ hLΛ hT he hεr hε hσε x₀ k hpx hx hρp hy hmeet
   exact zeroBlock_input_PLN _ _ h1 h2
 
-/-- **ZSP01's contributor input, slim stage**: for a zero tag `k` and a preimage `p` of `x ∈ S` with
-`ρ(p) > 200R_k/T`, every window contributor `y ∈ S` has `K.starProjection y = 0` and
-`A.plane y ≤ Kᗮ` for the whole-block line `K = (ker J_k)ᗮ` (GAF03's hypothesis with `c = 0`). -/
 theorem SlimStagePlanes_PLN.zsp01_input
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)

@@ -1,15 +1,14 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -427,7 +426,6 @@ lemma covGrad_covDeriv_leadingSlot_secondOrder_eq_abstract
     simp only [two_smul]
     abel
   exact hcancel _ _ _ _ _
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem covGrad_covDeriv_leadingSlot_secondOrder_commutation

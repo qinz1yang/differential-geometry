@@ -1,20 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-/-!
-# Finite splitting strata at a positive pointwise scale
-
-LC16 uses a finite maximum, with rank zero as a fallback and an exact product isometry.
-No continuity of the scale or admission at a smaller tolerance is asserted.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -66,4 +59,4 @@ theorem splittingRank_le_two_of_no_three (p : M) (β : ℕ → ℝ)
     exact h (((splittingRank_eq_iff.{u, v} p β 3 3).mp heq).2.1 (by decide))
   omega
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

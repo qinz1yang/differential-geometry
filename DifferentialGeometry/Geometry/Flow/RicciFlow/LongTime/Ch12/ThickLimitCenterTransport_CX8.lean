@@ -4,23 +4,14 @@ import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX8: transport of the centre Ricci defect
-
-The norm used by O5 is invariant under local isometries, including restriction to an open set.
-The tangent map must be surjective: an estimate in a proper tangent subspace would not suffice.
-Together with O7's quantitative perturbation estimate this gives the terminal step of the
-parabolic centre argument, with the reference metric fixed to the Einstein limit metric.
--/
-
 noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
@@ -33,7 +24,6 @@ variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N]
 
-/-- The full unit-ball defect set is preserved by a local pullback. -/
 theorem defectSet_localPullMetric_CX8 (g : SmoothRiemannianMetric ThreeModel N)
     (f : M → N) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (x : M) :
     defectSet_O5 (localPullMetric g f hf) x = defectSet_O5 g (f x) := by
@@ -61,7 +51,6 @@ theorem defectSet_localPullMetric_CX8 (g : SmoothRiemannianMetric ThreeModel N)
     · rw [ricciTensor_localPullMetric, localPullMetric_inner, hvd, hwd]
       exact hr
 
-/-- Restricting a metric to an open neighbourhood leaves its centre defect unchanged. -/
 theorem defectSet_restrictOpen_CX8 (g : SmoothRiemannianMetric ThreeModel M)
     (U : Opens M) (x : U) :
     defectSet_O5 (g.restrictOpen U) x = defectSet_O5 g (x : M) := by
@@ -75,7 +64,6 @@ section Limit
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- Canonical pointwise `C²` convergence to `Ric = -g/2` forces the centre defect to vanish. -/
 theorem eventually_defect_lt_of_einstein_limit_CX8
     (g : SmoothRiemannianMetric ThreeModel M)
     (L : ℕ → SmoothRiemannianMetric ThreeModel M) (q : M)
@@ -95,4 +83,4 @@ theorem eventually_defect_lt_of_einstein_limit_CX8
 
 end Limit
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

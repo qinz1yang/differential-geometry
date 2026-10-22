@@ -2,33 +2,12 @@ import DifferentialGeometry.Geometry.Comparison.AngleShortening
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
 
-/-!
-# The original center calibrates the outward prefixes (LC69, metric kernel)
-
-Blueprint `master207A.tex`, LC69 (`lem:collapse-original-radial-calibration`, lines 24073–24117).
-Let `(q; p, z)` have equal legs `d(q,p) = d(q,z) = D`, comparison angle at `q` above `π - θ`
-at curvature `-κ²` with `0 < θ ≤ π/2` and `κ D ≤ 1`, and let four-point comparison at
-curvature `-κ²` hold on a set containing `p, q, z, w`, where `w` lies on a minimizing segment
-from `q` to `z` at distance `t > 0` from `q`. Then the original center `p` calibrates the
-prefix: `0 ≤ D + t - d(p,w) < 2 t (1 - cos θ)`. After multiplying the distance by any `λ > 0`,
-the centered radial function `u = λ d(p, ·) - λ d(p, q)` satisfies
-`T - 2 T (1 - cos θ) < u(w) ≤ T` with `T = λ t`, with no factor `λ δ` and no upper bound on `λ`.
-On an inward prefix of a minimizing segment from `q` to `p` the function `u` equals minus the
-normalized prefix length exactly.
-
-The proof is the blueprint's: AC64 shortening of the `z` leg to `t`
-(`comparisonAngleNegCurvature_le_of_shortening_right`), the hyperbolic cosine law, `d(p,w) ≥ D`
-from the obtuse angle, the tangent-line bound for `cosh` on `[κ d(p,w), κ (D + t)]`, and
-`sinh x ≤ x cosh x ≤ 2 x` on `[0, 1]`.
--/
-
 set_option autoImplicit false
 
 open Set Real
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-/-- The tangent-line lower bound for `cosh` on the nonnegative half-line. -/
 theorem sinh_mul_sub_le_cosh_sub_cosh {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) :
     sinh u * (v - u) ≤ cosh v - cosh u := by
   have hv : v = u + (v - u) := by ring
@@ -42,7 +21,6 @@ theorem sinh_mul_sub_le_cosh_sub_cosh {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
   rw [hcv]
   nlinarith
 
-/-- **LC69 (metric kernel).** The original center calibrates an outward prefix. -/
 theorem outward_prefix_calibration {X : Type*} [MetricSpace X] {κ θ : ℝ} (hκ : 0 < κ)
     {Ω : Set X} (hcomp : fourPointComparison (κ ^ 2) Ω) {p q z w : X}
     (hp : p ∈ Ω) (hq : q ∈ Ω) (hz : z ∈ Ω) (hw : w ∈ Ω)
@@ -76,11 +54,9 @@ theorem outward_prefix_calibration {X : Type*} [MetricSpace X] {κ θ : ℝ} (h�
       rw [dist_comm w p] at h
       linarith
   refine ⟨by linarith, ?_⟩
-  -- AC64: shorten the `z` leg to `t`.
   have hsh := comparisonAngleNegCurvature_le_of_shortening_right (sq_nonneg κ) hcomp hq hw hz hp
     ht hpq (by rw [← hwz])
   have hA : π - θ < comparisonAngleNegCurvature (κ ^ 2) D t c := hangle.trans_le hsh
-  -- The hyperbolic cosine law.
   have hcos := cos_comparisonAngleNegCurvature_of_pos (pow_pos hκ 2) hDpos ht htri2 htri1
   rw [sqrt_sq hκ.le] at hcos
   have hlt : cos (comparisonAngleNegCurvature (κ ^ 2) D t c) < cos (π - θ) :=
@@ -96,7 +72,6 @@ theorem outward_prefix_calibration {X : Type*} [MetricSpace X] {κ θ : ℝ} (h�
       sinh (κ * D) * sinh (κ * t) := by rw [mul_add, cosh_add]
   have hkey : cosh (κ * (D + t)) - cosh (κ * c) <
       (1 - cos θ) * (sinh (κ * D) * sinh (κ * t)) := by nlinarith
-  -- `c > D` from the obtuse angle.
   have hcD : D < c := by
     have h1 : cosh (κ * D) * cosh (κ * t) ≤ cosh (κ * c) := by nlinarith
     have h2 : cosh (κ * D) ≤ cosh (κ * D) * cosh (κ * t) :=
@@ -105,7 +80,6 @@ theorem outward_prefix_calibration {X : Type*} [MetricSpace X] {κ θ : ℝ} (h�
       (h2.trans h1)
     by_contra hle
     push Not at hle
-    -- Then `c ≤ D`, so the cosine law forces a nonobtuse angle, a contradiction.
     have hc0 : 0 ≤ c := dist_nonneg
     have hcc : cosh (κ * c) ≤ cosh (κ * D) := cosh_le_cosh.mpr (by
       rw [abs_of_nonneg (by positivity), abs_of_nonneg (by positivity)]
@@ -117,7 +91,6 @@ theorem outward_prefix_calibration {X : Type*} [MetricSpace X] {κ θ : ℝ} (h�
     have hstrict : cosh (κ * D) < cosh (κ * D) * cosh (κ * t) :=
       lt_mul_of_one_lt_right (cosh_pos _) hct
     rcases h3 with h3 | h3 <;> linarith
-  -- The tangent-line bound on `[κ c, κ (D + t)]`.
   have htan := sinh_mul_sub_le_cosh_sub_cosh (by positivity : 0 ≤ κ * c)
     (mul_le_mul_of_nonneg_left htri1 hκ.le)
   have hsinh_cD : sinh (κ * D) ≤ sinh (κ * c) :=
@@ -134,7 +107,6 @@ theorem outward_prefix_calibration {X : Type*} [MetricSpace X] {κ θ : ℝ} (h�
     have h' : sinh (κ * D) * (κ * (D + t - c)) < sinh (κ * D) * ((1 - cos θ) * sinh (κ * t)) := by
       linarith
     exact lt_of_mul_lt_mul_left h' hsD.le
-  -- `sinh x ≤ x cosh x ≤ 2 x` for `0 ≤ x ≤ 1`.
   have hκt1 : κ * t ≤ 1 := (mul_le_mul_of_nonneg_left htD hκ.le).trans hκD
   have hcosh2 : cosh (κ * t) ≤ 2 := by
     have h := cosh_sub_one_le_sq (mul_pos hκ ht).le hκt1
@@ -152,8 +124,6 @@ theorem outward_prefix_calibration {X : Type*} [MetricSpace X] {κ θ : ℝ} (h�
     nlinarith
   exact lt_of_mul_lt_mul_left hfin hκ.le
 
-/-- **LC69, normalized form.** With `T = λ t` and `u = λ d(p, ·) - λ d(p, q)`:
-`T - 2 T (1 - cos θ) < u(w) ≤ T`. -/
 theorem outward_prefix_calibration_scaled {X : Type*} [MetricSpace X] {κ θ : ℝ} (hκ : 0 < κ)
     {Ω : Set X} (hcomp : fourPointComparison (κ ^ 2) Ω) {p q z w : X}
     (hp : p ∈ Ω) (hq : q ∈ Ω) (hz : z ∈ Ω) (hw : w ∈ Ω)
@@ -169,8 +139,6 @@ theorem outward_prefix_calibration_scaled {X : Type*} [MetricSpace X] {κ θ : �
   rw [dist_comm q p] at h1 h2
   constructor <;> nlinarith
 
-/-- **LC69, inward prefixes.** On a minimizing segment from `q` to `p`, the centered radial
-function decreases by exactly the traversed length. -/
 theorem inward_prefix_radial_eq {X : Type*} [MetricSpace X] {p q w : X}
     (hw : dist q w + dist w p = dist q p) (lam : ℝ) :
     lam * dist p w - lam * dist p q = -(lam * dist q w) := by

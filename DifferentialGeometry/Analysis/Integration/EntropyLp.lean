@@ -13,7 +13,6 @@ open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.Integration
 
-
 theorem abs_mul_log_le_one_add_rpow_div {x δ : ℝ} (hx : 0 ≤ x) (hδ : 0 < δ) :
     |x * Real.log x| ≤ 1 + x ^ (1 + δ) / δ := by
   have hpow : 0 ≤ x ^ (1 + δ) / δ :=
@@ -36,7 +35,6 @@ theorem abs_mul_log_le_one_add_rpow_div {x δ : ℝ} (hx : 0 ≤ x) (hδ : 0 < �
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-
 theorem integrable_mul_log_of_memLp [IsFiniteMeasure μ]
     {f : α → ℝ} {q : ℝ} (hq : 1 < q)
     (hf : MemLp f (ENNReal.ofReal q) μ) (hf0 : 0 ≤ᵐ[μ] f) :
@@ -52,7 +50,6 @@ theorem integrable_mul_log_of_memLp [IsFiniteMeasure μ]
   simpa only [Real.norm_eq_abs, abs_of_nonneg hx, show 1 + (q - 1) = q by ring]
     using abs_mul_log_le_one_add_rpow_div hx (sub_pos.mpr hq)
 
-
 theorem integrable_sq_mul_log_sq_of_memLp [IsFiniteMeasure μ]
     {u : α → ℝ} {q : ℝ} (hq : 2 < q)
     (hu : MemLp u (ENNReal.ofReal q) μ) :
@@ -64,7 +61,6 @@ theorem integrable_sq_mul_log_sq_of_memLp [IsFiniteMeasure μ]
   exact integrable_mul_log_of_memLp (by linarith : 1 < q / 2) hsq
     (Eventually.of_forall fun x => sq_nonneg (u x))
 
-
 theorem abs_sq_mul_log_sq_le {q : ℝ} (hq : 2 < q) (u : ℝ) :
     |u ^ 2 * Real.log (u ^ 2)| ≤ 1 + ‖u‖ ^ q / (q / 2 - 1) := by
   have hb := abs_mul_log_le_one_add_rpow_div (sq_nonneg u)
@@ -74,7 +70,6 @@ theorem abs_sq_mul_log_sq_le {q : ℝ} (hq : 2 < q) (u : ℝ) :
       show u ^ 2 = ‖u‖ ^ (2 : ℝ) by simp [Real.norm_eq_abs],
       ← Real.rpow_mul (norm_nonneg u), show (2 : ℝ) * (q / 2) = q by ring]
   simpa only [heq] using hb
-
 
 theorem tendsto_integral_sq_mul_log_sq_of_dominated [IsFiniteMeasure μ]
     {q : ℝ} (hq : 2 < q) {u : ℕ → α → ℝ} {v b : α → ℝ}

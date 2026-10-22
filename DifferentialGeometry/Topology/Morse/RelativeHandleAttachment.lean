@@ -190,7 +190,6 @@ private theorem exists_morseHandleAdjunction_homeomorph_on_set {m k : ℕ} (hk :
     rw [hlower]
     simp only [morseCapRoundedLowerRound, dite_eq_right hx]
 
-
 theorem exists_morseHandleAdjunction_homeomorph_roundedSublevel_on_set
     {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ θ R₀ R₀' R₁' : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]

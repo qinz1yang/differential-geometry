@@ -5,17 +5,12 @@ import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
-/-!
-An actual flat torus metric and its exponential half-cusp provide the metric data for
-truncated cusp inhabitants without a flatness or metric-formula premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint Manifold
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,10 +18,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 def standardCuspCircleMetric : SmoothRiemannianMetric (𝓡 1) Circle :=
   Diffeomorph.pullbackMetricCross AddCircle.flatMetric AddCircle.diffeomorphCircle.symm
 
-def standardCuspTorusMetric : SmoothRiemannianMetric torusModel Torus :=
+def standardCuspTorusMetric : SmoothRiemannianMetric torusModel Topology.Torus :=
   standardCuspCircleMetric.prod standardCuspCircleMetric
 
-theorem standardCuspTorusMetric_flat (p : Torus) (v w : TangentSpace torusModel p) :
+theorem standardCuspTorusMetric_flat (p : Topology.Torus) (v w : TangentSpace torusModel p) :
     metricRm04StandardAt standardCuspTorusMetric p v w w v = 0 := by
   change metricRm04At (standardCuspCircleMetric.prod standardCuspCircleMetric) p
     (vec4 v w w v) = 0

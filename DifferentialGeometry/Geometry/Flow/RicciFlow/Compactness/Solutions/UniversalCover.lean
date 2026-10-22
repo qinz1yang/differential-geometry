@@ -9,7 +9,7 @@ noncomputable section
 open Bundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open Geometry.Riemannian.Topology
 open Tensor.RSTensor
 open Geometry.Riemannian.Topology.UniversalCover
@@ -177,4 +177,4 @@ def CompleteBoundedCurvatureSolutionOn.universalCover
       rw [normSq0S_metricRm04At_liftedMetric]
       exact hbound (proj x) }
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -10,7 +10,6 @@ universe u
 namespace DifferentialGeometry.Homology
 variable (X : TopCat.{u}) (s : Set X) {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
 def relativeInclusion :
     ((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).obj (TopCat.of s) ⟶
       ((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).obj X :=
@@ -23,27 +22,22 @@ instance : Mono (relativeInclusion X s R) := by
   unfold relativeInclusion
   infer_instance
 
-
 def relativeChainComplex : ChainComplex (ModuleCat.{u} k) ℕ :=
   cokernel (relativeInclusion X s R)
-
 
 def relativeProjection :
     ((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).obj X ⟶
       relativeChainComplex X s R :=
   cokernel.π (relativeInclusion X s R)
 
-
 @[reassoc (attr := simp)]
 theorem relativeInclusion_projection :
     relativeInclusion X s R ≫ relativeProjection X s R = 0 :=
   cokernel.condition _
 
-
 def relativeShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
   ShortComplex.mk (relativeInclusion X s R) (relativeProjection X s R)
     (relativeInclusion_projection X s R)
-
 
 theorem relativeShortExact : (relativeShortComplex X s R).ShortExact where
   exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
@@ -68,10 +62,8 @@ theorem relativeProjection_quotientIso (n : ℕ) :
       ((_root_.HomologicalComplex.eval _ _ n).map (relativeInclusion X s R))).hom).trans
         (ModuleCat.cokernel_π_cokernelIsoRangeQuotient_hom _)
 
-
 def relativeHomology (n : ℕ) : ModuleCat.{u} k :=
   (relativeChainComplex X s R).homology n
-
 
 section CoefficientIso
 variable {R' : ModuleCat.{u} k} (φ : R ≅ R')
@@ -96,12 +88,10 @@ def relativeHomologyCoefficientIso (n : ℕ) :
 
 end CoefficientIso
 
-
 def relativeConnecting (n : ℕ) :
     relativeHomology X s R (n + 1) ⟶
       ((singularHomologyFunctor (ModuleCat.{u} k) n).obj R).obj (TopCat.of s) :=
   (relativeShortExact X s R).δ (n + 1) n rfl
-
 
 theorem relative_homology_exact_subspace (n : ℕ) :
     (ShortComplex.mk (relativeConnecting X s R n)
@@ -109,12 +99,10 @@ theorem relative_homology_exact_subspace (n : ℕ) :
       ((relativeShortExact X s R).δ_comp (n + 1) n rfl)).Exact :=
   (relativeShortExact X s R).homology_exact₁ (n + 1) n rfl
 
-
 theorem relative_homology_exact_absolute (n : ℕ) :
     ((relativeShortComplex X s R).map
       (_root_.HomologicalComplex.homologyFunctor (ModuleCat.{u} k) (ComplexShape.down ℕ) n)).Exact :=
   (relativeShortExact X s R).homology_exact₂ n
-
 
 theorem relative_homology_exact_relative (n : ℕ) :
     (ShortComplex.mk (_root_.HomologicalComplex.homologyMap (relativeProjection X s R) (n + 1))
@@ -124,7 +112,6 @@ theorem relative_homology_exact_relative (n : ℕ) :
 
 section Field
 variable (k : Type u) [Field k]
-
 
 theorem finiteHomologyType_relativeChainComplex
     (hs : finiteHomologyType k (TopCat.of s)) (hX : finiteHomologyType k X) :

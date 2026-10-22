@@ -1,24 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.GluingInjectionStep
 
-/-!
-# CP1-C: one collared-gluing step for components of `cutOpen K`
-
-`step_CPC`: re-run of `injInto_insert` (`MultiSeamInjective.lean`) for general loops. If every
-seam torus at the collar levels is `π₁`-injective into `cutOpen K` (`SeamLevelsInj K`), then every
-path component of `cutOpen K` includes `π₁`-injectively into `cutOpen (insert j K)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap
 
 universe u
 
-namespace GC.LongTime.CuspP1
-open GC.Seifert
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] TorusPresentation.locallyPathConnectedSpace_carrier
 
@@ -243,4 +235,4 @@ theorem step_CPC (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x
 
 end Step
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

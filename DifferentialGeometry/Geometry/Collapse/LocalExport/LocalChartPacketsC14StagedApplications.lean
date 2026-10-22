@@ -4,27 +4,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparisonApplicati
 import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualCircleGramExternalApplications
 
-/-!
-# The staged requests of SGP03, EGP04, TCP03 and the Gram certificate, met by ONE assignment
-
-Lanes C14-FAM2 / C14-FAM2b (external review 50, A1–A3, T50-2): the numerical side conditions of
-`sgp03_zero_row` (tolerance `θ_s`, accuracy `E = θ_s²/(2·10⁶)`), `egp04_row_RVZ` (tolerance `θ_e`),
-`tcp03_zero_row` (tolerance `θ_2`, `ν = ϑ₃/3`) and of the circle Gram certificate
-(`tcp01_gram_external`, tolerance `γ_T`) are discharged on the final family `LocalChartPacketsC14`
-by the staged contract of `LocalChartPacketsC14Staged`.
-
-* `sgp03StagedRq_FAM2b`, `egp04StagedRq_FAM2b`, `tcp03StagedRq_FAM2b`: each row's requests, every
-  one at its legal stage (the rows' own thresholds `η₀`, `Lc`, `σ`, `η₂`, `γ₀`, `η₁` enter through
-  `Classical.choose` of the row's threshold statement, evaluated at the prefix: `η₀` of SGP03 /
-  EGP04 depends on `(Δ, β₂, θ)`, so the `b` and `β₁` requests see `C14PreVol` / `C14PreSlim`).
-* `C14PreFinal.sgp03_FAM2b`, `C14PreFinal.egp04_FAM2b`, `C14PreFinal.tcp03_FAM2b`: every family
-  with the parameters of a prefix meeting the row's requests (and `Lmax` above the row's request)
-  satisfies the row's conclusion. `C14PreFinal.gram_FAM2b`: the Gram certificate `< γ_T/4` needs no
-  request (built into the prefixes).
-* `c14RowsRq_FAM2b` (the common requests of the three rows) and `exists_c14_staged_rows_FAM2b`: ONE
-  assignment meets the three rows' requests and carries the final family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +14,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -55,7 +34,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_FAM2b {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -65,7 +43,6 @@ local instance instMetricN_FAM2b {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_FAM2b {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -75,7 +52,6 @@ local instance instChartedN_FAM2b {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_FAM2b {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -85,35 +61,26 @@ local instance instMetricC_FAM2b {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-! ### Prefix facts used by the rows -/
-
-/-- `1 ≤ Δ` at every prefix after stage 4. -/
 theorem C14PreScale.one_le_Δ_FAM2b (p : C14PreScale) : 1 ≤ p.Δ := by
   linarith [p.Δ_gt6]
 
-/-- `0 < Δ` at every prefix after stage 4. -/
 theorem C14PreScale.Δ_pos_FAM2b (p : C14PreScale) : 0 < p.Δ := by
   linarith [p.Δ_gt6]
 
-/-- `β₂ < 10⁻⁶` at every prefix after stage 3. -/
 theorem C14PreExcl.β₂_lt6_FAM2b (p : C14PreExcl) : p.β₂ < 1 / 1000000 :=
   p.β₂_le7.trans_lt (by norm_num)
 
-/-- `β₂ < 1` at every prefix after stage 3. -/
 theorem C14PreExcl.β₂_lt_one_FAM2b (p : C14PreExcl) : p.β₂ < 1 :=
   p.β₂_lt.trans (by norm_num)
 
-/-- SGP03's accuracy `E = θ_s²/(2·10⁶)` is positive. -/
 theorem C14Tol.sgp03_E_pos_FAM2b (t : C14Tol) : 0 < t.θs ^ 2 / (2 * 10 ^ 6) := by
   have := t.θs_pos
   positivity
 
-/-- SGP03's accuracy `E = θ_s²/(2·10⁶)` is below `θ_s²/10⁶`. -/
 theorem C14Tol.sgp03_E_lt_FAM2b (t : C14Tol) : t.θs ^ 2 / (2 * 10 ^ 6) < t.θs ^ 2 / 10 ^ 6 := by
   have : 0 < t.θs ^ 2 := by have := t.θs_pos; positivity
   apply div_lt_div_of_pos_left this (by positivity) (by norm_num)
 
-/-- TCP03's `ν = ϑ₃/3` lies in `(0, 1)`. -/
 theorem tcp03_ν_FAM2b :
     0 < threeSplittingExclusionThreshold.{0, 0} / 3 ∧
       threeSplittingExclusionThreshold.{0, 0} / 3 < 1 := by
@@ -121,30 +88,22 @@ theorem tcp03_ν_FAM2b :
   have h1 := threeSplittingExclusionThreshold_lt.{0, 0}
   constructor <;> linarith
 
-/-! ### SGP03 -/
-
-/-- SGP03's curvature radius `Lc` at a prefix (`θ = θ_s`, `E = θ_s²/(2·10⁶)`). -/
 def sgp03Lc_FAM2b (p : C14PreScale) : ℝ :=
   (sgp03_zero_row (C14PreScale.one_le_Δ_FAM2b p) p.β₂_pos
     (C14PreExcl.β₂_lt_one_FAM2b p.toC14PreExcl) p.θs_pos p.θs_lt
     (C14Tol.sgp03_E_pos_FAM2b p.toC14Tol) (C14Tol.sgp03_E_lt_FAM2b p.toC14Tol)).choose
 
-/-- SGP03's raw quality `η₀` at a prefix (`θ = θ_s`, `E = θ_s²/(2·10⁶)`). -/
 def sgp03η₀_FAM2b (p : C14PreScale) : ℝ :=
   (sgp03_zero_row (C14PreScale.one_le_Δ_FAM2b p) p.β₂_pos
     (C14PreExcl.β₂_lt_one_FAM2b p.toC14PreExcl) p.θs_pos p.θs_lt
     (C14Tol.sgp03_E_pos_FAM2b p.toC14Tol) (C14Tol.sgp03_E_lt_FAM2b p.toC14Tol)).choose_spec.choose
 
-/-- `η₀ > 0`. -/
 theorem sgp03η₀_pos_FAM2b (p : C14PreScale) : 0 < sgp03η₀_FAM2b p :=
   (sgp03_zero_row (C14PreScale.one_le_Δ_FAM2b p) p.β₂_pos
     (C14PreExcl.β₂_lt_one_FAM2b p.toC14PreExcl) p.θs_pos p.θs_lt
     (C14Tol.sgp03_E_pos_FAM2b p.toC14Tol)
     (C14Tol.sgp03_E_lt_FAM2b p.toC14Tol)).choose_spec.choose_spec.2.1
 
-/-- **SGP03's staged requests** (tolerance `θ_s`): `σs ≤ θ_s²/(2·10⁶)`, `vs ≤ θ_s/200` (stage 9),
-`ζ ≤ min(θ_s²/(2·10⁶), 1/(200 · 10⁶Δ))` and `β₁ ≤ η₀(Δ, β₂, θ_s)` (stage 10),
-`cap ≤ θ_s/(100 · 10⁶Δ)` (stage 11), `Lmax ≥ Lc(Δ, β₂, θ_s)`. -/
 def sgp03StagedRq_FAM2b : C14StagedRequests :=
   { C14StagedRequests.trivial with
     σs := fun p => p.θs ^ 2 / (2 * 10 ^ 6)
@@ -165,10 +124,6 @@ def sgp03StagedRq_FAM2b : C14StagedRequests :=
       have := C14PreScale.Δ_pos_FAM2b p.toC14PreScale
       positivity }
 
-/-- **SGP03 on the final family, side conditions discharged by the staged contract**: for a prefix
-`P` meeting SGP03's staged requests and every family `F : LocalChartPacketsC14` with `P`'s
-parameters and `Lmax ≥ Lc`, at every slim centre `i` whose `D_i` meets the support of the zero
-ball at `k`, SGP03's conclusion holds at tolerance `θ_s` (accuracy `θ_s²/(2·10⁶)`). -/
 theorem C14PreFinal.sgp03_FAM2b (P : C14PreFinal) (hP : sgp03StagedRq_FAM2b.Meets P)
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -218,27 +173,18 @@ theorem C14PreFinal.sgp03_FAM2b (P : C14PreFinal) (hP : sgp03StagedRq_FAM2b.Meet
     P.τ P.γ δ P.εr P.e P.T V P.vs P.ζ P.Λz F.toLocalChartPacketsRVZ P.β_two hP.β₁_le hL
     P.Λ_pos.le P.LΛ_lt P.e_lt P.T_Δ P.T_Λz P.σs_pos hσs hvs hζ0 hζθ hζL hεr
 
-/-! ### EGP04 -/
-
-/-- EGP04's curvature radius `Lc` at a prefix (tolerance `θ_e`). -/
 def egp04Lc_FAM2b (p : C14PreScale) : ℝ :=
   (egp04_row_RVZ (C14PreScale.one_le_Δ_FAM2b p) p.β₂_pos (C14PreExcl.β₂_lt6_FAM2b p.toC14PreExcl)
     p.θe_pos p.θe_lt).choose
 
-/-- EGP04's raw quality `η₀` at a prefix (tolerance `θ_e`). -/
 def egp04η₀_FAM2b (p : C14PreScale) : ℝ :=
   (egp04_row_RVZ (C14PreScale.one_le_Δ_FAM2b p) p.β₂_pos (C14PreExcl.β₂_lt6_FAM2b p.toC14PreExcl)
     p.θe_pos p.θe_lt).choose_spec.choose
 
-/-- `η₀ > 0`. -/
 theorem egp04η₀_pos_FAM2b (p : C14PreScale) : 0 < egp04η₀_FAM2b p :=
   (egp04_row_RVZ (C14PreScale.one_le_Δ_FAM2b p) p.β₂_pos (C14PreExcl.β₂_lt6_FAM2b p.toC14PreExcl)
     p.θe_pos p.θe_lt).choose_spec.choose_spec.2.1
 
-/-- **EGP04's staged requests** (tolerance `θ_e`): `σc ≤ θ_e²/10⁸`, `μ ≤ θ_e/(200Δ)` (stage 5),
-`b ≤ η₀(Δ, β₂, θ_e)` (stage 8), `σs ≤ θ_e²/10⁸`, `vs ≤ θ_e/200` (stage 9),
-`ζ ≤ min(θ_e²/10⁸, 1/(1000 · 10⁶Δ))`, `β₁ ≤ η₀` (stage 10), `cap ≤ θ_e/(100 · 10⁶Δ)` (stage 11),
-`Lmax ≥ Lc(Δ, β₂, θ_e)`. -/
 def egp04StagedRq_FAM2b : C14StagedRequests :=
   { C14StagedRequests.trivial with
     σc := fun p => p.θe ^ 2 / 10 ^ 8
@@ -268,9 +214,6 @@ def egp04StagedRq_FAM2b : C14StagedRequests :=
       have := C14PreScale.Δ_pos_FAM2b p.toC14PreScale
       positivity }
 
-/-- **EGP04 on the final family, side conditions discharged by the staged contract**: for a prefix
-`P` meeting EGP04's staged requests and every family `F : LocalChartPacketsC14` with `P`'s
-parameters and `Lmax ≥ Lc`, EGP04's conclusion holds at every edge centre at tolerance `θ_e`. -/
 theorem C14PreFinal.egp04_FAM2b (P : C14PreFinal) (hP : egp04StagedRq_FAM2b.Meets P)
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -326,51 +269,38 @@ theorem C14PreFinal.egp04_FAM2b (P : C14PreFinal) (hP : egp04StagedRq_FAM2b.Meet
     (P.μ_le.trans (by norm_num)) (P.τ_le30.trans (by norm_num)) hP.σc_le hμΔ P.σs_pos hP.σs_le
     hvs P.e_lt P.T_Δ P.T_Λz hζ0 (hζ.trans (min_le_left _ _)) (hζ.trans (min_le_right _ _)) hεr
 
-/-! ### TCP03 -/
-
-/-- TCP03's `σ` at tolerance `θ_2`, `ν = ϑ₃/3`. -/
 def tcp03σ_FAM2b (t : C14Tol) : ℝ :=
   (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
     tcp03_ν_FAM2b.2).choose
 
-/-- TCP03's `η₂` at tolerance `θ_2`, `ν = ϑ₃/3`. -/
 def tcp03η₂_FAM2b (t : C14Tol) : ℝ :=
   (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
     tcp03_ν_FAM2b.2).choose_spec.2.2.choose
 
-/-- TCP03's `γ₀` at tolerance `θ_2`, `ν = ϑ₃/3`. -/
 def tcp03γ₀_FAM2b (t : C14Tol) : ℝ :=
   (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
     tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose
 
-/-- TCP03's `η₁` at tolerance `θ_2`, `ν = ϑ₃/3`. -/
 def tcp03η₁_FAM2b (t : C14Tol) : ℝ :=
   (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
     tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose_spec.2.choose
 
-/-- `σ > 0`. -/
 theorem tcp03σ_pos_FAM2b (t : C14Tol) : 0 < tcp03σ_FAM2b t :=
   (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
     tcp03_ν_FAM2b.2).choose_spec.1
 
-/-- `η₂ > 0`. -/
 theorem tcp03η₂_pos_FAM2b (t : C14Tol) : 0 < tcp03η₂_FAM2b t :=
   (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
     tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.1
 
-/-- `γ₀ > 0`. -/
 theorem tcp03γ₀_pos_FAM2b (t : C14Tol) : 0 < tcp03γ₀_FAM2b t :=
   (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
     tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose_spec.1
 
-/-- `η₁ > 0`. -/
 theorem tcp03η₁_pos_FAM2b (t : C14Tol) : 0 < tcp03η₁_FAM2b t :=
   (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
     tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose_spec.2.choose_spec.1
 
-/-- **TCP03's staged requests** (tolerance `θ_2`, `ν = ϑ₃/3`): `γ ≤ γ₀(θ_2)` (stage 1),
-`β₂ ≤ min(η₂(θ_2), σ(θ_2)/3)` (stage 3), `ζ ≤ θ_2²/1000`, `β₁ ≤ η₁(θ_2)` (stage 10),
-`cap ≤ θ_2/100` (stage 11), `Lmax ≥ σ(θ_2)⁻¹`. -/
 def tcp03StagedRq_FAM2b : C14StagedRequests :=
   { C14StagedRequests.trivial with
     γ := fun t => tcp03γ₀_FAM2b t
@@ -388,10 +318,6 @@ def tcp03StagedRq_FAM2b : C14StagedRequests :=
     β₁_pos := fun p => tcp03η₁_pos_FAM2b p.toC14Tol
     cap_pos := fun p => by have := p.θ2_pos; positivity }
 
-/-- **TCP03 on the final family, side conditions discharged by the staged contract**: for a prefix
-`P` meeting TCP03's staged requests and every family `F : LocalChartPacketsC14` with `P`'s
-parameters and `Lmax ≥ σ⁻¹`, at every circle centre `i` and every zero ball whose support meets
-`D_i`, TCP03's zero row holds at tolerance `θ_2`. -/
 theorem C14PreFinal.tcp03_FAM2b (P : C14PreFinal) (hP : tcp03StagedRq_FAM2b.Meets P)
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -433,12 +359,6 @@ theorem C14PreFinal.tcp03_FAM2b (P : C14PreFinal) (hP : tcp03StagedRq_FAM2b.Meet
     P.LΛ_lt P.e_lt P.T_Δ hν hβ3 hσ hη₂ hP.γ_le hP.β₁_le hζ0 hP.ζ_le
     (P.εr_lt_cap.trans_le hP.cap_le).le P.T_Λz hL
 
-/-! ### The Gram certificate (built into the prefixes) -/
-
-/-- **The circle Gram certificate on the final family**: for every admissible prefix `P` and every
-family `F : LocalChartPacketsC14` with `P`'s parameters, `‖Dη_j(Dη_j)* − I‖ < γ_T/4` at every circle
-centre `j` on `B(j, 200ρ(j))` in the normalized metric (no request: `γ ≤ γ_T/20` and
-`β₂ ≤ min(10⁻⁷, γ_T/20)` are built into the prefixes). -/
 theorem C14PreFinal.gram_FAM2b (P : C14PreFinal)
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -455,9 +375,6 @@ theorem C14PreFinal.gram_FAM2b (P : C14PreFinal)
   obtain ⟨hT, hT1, hγ, h7, hβT⟩ := C14PreFinal.gram_numerics_FAM2b P
   exact LocalChartPacketsC14.tcp01_gram_external_FAM2b F hT hT1 hγ h7 hβT hj hx
 
-/-- **The right inverse of the circle differential on the final family**: for every admissible
-prefix, both singular values of `Dη_j(x)` exceed `9/10` and `Dη_j(x)` has a right inverse of norm
-`< 2` (normalized metric; `γ + β₂ < 1/10` from the built-in budgets). -/
 theorem C14PreFinal.gram_right_inverse_FAM2b (P : C14PreFinal)
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -477,19 +394,9 @@ theorem C14PreFinal.gram_right_inverse_FAM2b (P : C14PreFinal)
   obtain ⟨h1, R, hR, -, hR2⟩ := LocalChartPacketsC14.tcp01_gram_right_inverse_FAM2b F h7 hd hj hx
   exact ⟨h1, R, hR, hR2⟩
 
-/-! ### ONE assignment for the three rows -/
-
-/-- The common staged requests of SGP03, EGP04 and TCP03 (common minima / maxima, A3). -/
 def c14RowsRq_FAM2b : C14StagedRequests :=
   sgp03StagedRq_FAM2b.inf (egp04StagedRq_FAM2b.inf tcp03StagedRq_FAM2b)
 
-/-- **ONE staged assignment for SGP03, EGP04, TCP03 and the Gram certificate** (review 50,
-A1–A3): for the external tolerances `t` there is ONE admissible prefix `P` meeting the staged
-requests of the three rows such that, for every standing sequence, with the joint zero output
-`V ≥ T`, `δ < δ'` and `Lmax := c14Lmax c14RowsRq_FAM2b P V` (above `400V` and above each row's
-`Lmax` request), every late member carries the final family `LocalChartPacketsC14` with these
-parameters; the rows' conclusions then hold for it by `C14PreFinal.sgp03_FAM2b`,
-`C14PreFinal.egp04_FAM2b`, `C14PreFinal.tcp03_FAM2b` and `C14PreFinal.gram_FAM2b`. -/
 theorem exists_c14_staged_rows_FAM2b (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol) :
     ∃ P : C14PreFinal, P.toC14Tol = t ∧ sgp03StagedRq_FAM2b.Meets P ∧

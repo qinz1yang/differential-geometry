@@ -7,16 +7,14 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: a genuine Type 0 hyperbolic model, then ULift -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -61,7 +59,7 @@ theorem exists_small_hyperbolic_model_CX6
       basepoint := e.symm L.basepoint
       curvature := by
         intro x v w hvw
-        rw [DifferentialGeometry.PDE.RicciFlow.Extinction.Width.sectionalCurvature_pullbackMetricCross]
+        rw [DifferentialGeometry.RicciFlow.Extinction.Width.sectionalCurvature_pullbackMetricCross]
         refine hcurv _ _ _ ?_
         let A := e.mfderivToContinuousLinearEquiv (by simp) x
         have h := hvw.map' A.toLinearEquiv.toLinearMap (LinearMap.ker_eq_bot.mpr A.injective)
@@ -96,4 +94,4 @@ theorem exists_ulift_hyperbolic_model_CX6
   · change Diffeomorph.pullbackMetricCross H.metric d = _
     rw [hg, Diffeomorph.pullbackMetricCross_trans]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

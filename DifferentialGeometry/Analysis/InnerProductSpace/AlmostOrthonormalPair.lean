@@ -2,19 +2,6 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Almost orthonormal pairs (LFR06, the Gram-matrix estimate)
-
-Blueprint 207A, LFR06 (`thm:collapse-rank-two-adapted-existence`, A:25225–25320), the "one additional
-estimate": two gradients `wⱼ` within `ε` of unit vectors `uⱼ` with `|⟪u₁, u₂⟫| ≤ δ` give a linear map
-`v ↦ (⟪w₁, v⟫, ⟪w₂, v⟫)` of norm at most `√(1 + δ) + √2 ε` (instead of the crude `√2`), surjective
-onto `ℝ²` when `δ + 4ε < 1`.
-
-* `inner_sq_add_inner_sq_le_of_unit`: Bessel's inequality `⟪u₁,v⟫² + ⟪u₂,v⟫² ≤ (1 + δ)‖v‖²`.
-* `almostOrthonormal_pair_bounds`: the norm bound and the surjectivity (Cramer's rule on the Gram
-  matrix, whose determinant is positive).
--/
-
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
@@ -23,7 +10,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Bessel's inequality for two almost orthogonal unit vectors. -/
 theorem inner_sq_add_inner_sq_le_of_unit {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1) (hu₂ : ‖u₂‖ = 1) {δ : ℝ}
     (hδ : |⟪u₁, u₂⟫| ≤ δ) (v : V) :
     ⟪u₁, v⟫ ^ 2 + ⟪u₂, v⟫ ^ 2 ≤ (1 + δ) * ‖v‖ ^ 2 := by
@@ -55,7 +41,6 @@ theorem inner_sq_add_inner_sq_le_of_unit {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1
   have hcs : p ^ 2 + r ^ 2 ≤ ‖z‖ * ‖v‖ := hz ▸ real_inner_le_norm z v
   have hS : 0 ≤ p ^ 2 + r ^ 2 := by positivity
   have hδ0 : 0 ≤ 1 + δ := by linarith [abs_nonneg ⟪u₁, u₂⟫]
-  -- (p²+r²)² ≤ ‖z‖²‖v‖² ≤ (1+δ)(p²+r²)‖v‖²
   have hsq : (p ^ 2 + r ^ 2) ^ 2 ≤ (1 + δ) * (p ^ 2 + r ^ 2) * ‖v‖ ^ 2 := by
     have h1 : (p ^ 2 + r ^ 2) ^ 2 ≤ (‖z‖ * ‖v‖) ^ 2 := pow_le_pow_left₀ hS hcs 2
     rw [mul_pow] at h1
@@ -65,10 +50,6 @@ theorem inner_sq_add_inner_sq_le_of_unit {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1
   · rw [← hzero]
     positivity
 
-
-/-- Perturbations of an almost orthonormal pair: if `‖wⱼ − uⱼ‖ ≤ ε` for unit `u₁, u₂` with
-`|⟪u₁, u₂⟫| ≤ δ`, then `v ↦ (⟪w₁, v⟫, ⟪w₂, v⟫)` has norm at most `√(1 + δ) + √2 ε`, and it is
-surjective onto `ℝ²` as soon as `δ + 4ε < 1`. -/
 theorem almostOrthonormal_pair_bounds {u₁ u₂ w₁ w₂ : V} (hu₁ : ‖u₁‖ = 1) (hu₂ : ‖u₂‖ = 1)
     {ε δ : ℝ} (hε : 0 ≤ ε) (h₁ : ‖w₁ - u₁‖ ≤ ε) (h₂ : ‖w₂ - u₂‖ ≤ ε) (hδ : |⟪u₁, u₂⟫| ≤ δ) :
     (∀ v : V, ⟪w₁, v⟫ ^ 2 + ⟪w₂, v⟫ ^ 2 ≤ ((Real.sqrt (1 + δ) + Real.sqrt 2 * ε) * ‖v‖) ^ 2) ∧

@@ -1,36 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRank
 
-/-!
-# TCP06: the two-dimensional projected rank (FC06 for a plane, semidefinite source form)
-
-Blueprint `master207B.tex`, TCP06 (`thm:fibration-actual-first-cloud`, B:5600–5640), proof, second
-paragraph: "TCP01's Gram bound gives least singular value greater than `9/10` and operator norm
-less than two for `R_iDη_i` in the physical metric. The identity component of `T_x` gives its least
-singular value at least one and upper norm `C`. Apply FC06 to (TG), canceling `R_i` between source
-and target ... the projection is actually onto the two-plane. Its upper norm is less than `3C` and
-normal error less than `e`."
-
-The two-dimensional analogue of SGP05's rank form (`sgp05_rank_form_SGP5`), with the source
-measured by a positive semidefinite form `B` (`ν(v) = √(B v v)`) instead of an inner-product norm.
-
-* `abs_form_le_of_unit_KA8`: `|B v w| ≤ ν(v)` for a `B`-unit `w` (Cauchy–Schwarz).
-* `exists_coeff_of_near_basis_KA8`: a `δ`-perturbed standard basis of `ℝ²` (`δ ≤ 1/5`) spans `ℝ²`
-  with coefficient sum `|a| + |b| ≤ 2‖z‖`.
-* `tcp06_rank_form_KA8`: for `T : ℝ² → H` with `|z| ≤ ‖Tz‖`, `‖T‖ ≤ C`, a covector field
-  `dη : V → ℝ²` whose image of `B`-unit vectors comes within `d` of every unit vector (TCP01's Gram
-  clause in its norm form), `‖dη‖ ≤ 2ν`, and `‖D v − T(dη v)‖ ≤ eν(v)` with `d + e ≤ 1/5`,
-  `e ≤ C`: the projection `P` of `D` onto `im T` is onto, the normal error is at most `eν`,
-  `‖P v‖ ≥ ν(v)/2` on the `B`-orthogonal complement of `ker P`, and `‖P v‖ ≤ 3Cν(v)`.
-* `tcp06_rank_metric_KA8`: the same for `B = c²g_q`, with `df_q` and `c·dF_q`, in metric form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,8 +21,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section PlaneKernel
 
-/-- Cauchy–Schwarz against a unit vector of a positive semidefinite symmetric form:
-`|B v w| ≤ √(B v v)` when `B w w = 1`. -/
 theorem abs_form_le_of_unit_KA8 {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hBs : ∀ v w, B v w = B w v) (hBp : ∀ v, 0 ≤ B v v) {w : V}
     (hw : B w w = 1) (v : V) : |B v w| ≤ Real.sqrt (B v v) := by
@@ -59,8 +33,6 @@ theorem abs_form_le_of_unit_KA8 {V : Type*} [AddCommGroup V] [Module ℝ V] [Top
   rw [← Real.sqrt_sq_eq_abs]
   exact Real.sqrt_le_sqrt (by linarith)
 
-/-- A `δ`-perturbed standard basis of `ℝ²` with `δ ≤ 1/5` spans `ℝ²`, and every `z` is
-`a z₁ + b z₂` with `|a| + |b| ≤ 2‖z‖` (from `‖(a, b)‖ ≥ (7/10)(|a| + |b|)`). -/
 theorem exists_coeff_of_near_basis_KA8 {z₁ z₂ : ℝ²} {δ : ℝ} (hδ : δ ≤ 1 / 5)
     (h₁ : ‖z₁ - EuclideanSpace.single 0 1‖ ≤ δ) (h₂ : ‖z₂ - EuclideanSpace.single 1 1‖ ≤ δ)
     (z : ℝ²) : ∃ a b : ℝ, a • z₁ + b • z₂ = z ∧ |a| + |b| ≤ 2 * ‖z‖ := by
@@ -116,12 +88,6 @@ theorem exists_coeff_of_near_basis_KA8 {z₁ z₂ : ℝ²} {δ : ℝ} (hδ : δ 
   have h := hlow (c 0) (c 1)
   rwa [← hLm, hc] at h
 
-/-- **TCP06's rank argument for a positive semidefinite form on the source** (FC06 for a plane).
-A reference derivative `T : ℝ² → H` with identity component (`|z| ≤ ‖Tz‖`) and `‖T‖ ≤ C`, a covector
-field `dη : V → ℝ²` such that every unit `ξ` is within `d` of `dη(w)` for a `B`-unit `w`, with
-`|dη| ≤ 2ν`, and `D` with `‖D v − T(dη v)‖ ≤ eν(v)` (`d + e ≤ 1/5`, `e ≤ C`): the projection `P`
-of `D` onto `im T` is onto, the normal error is at most `eν`, `‖P v‖ ≥ ν(v)/2` for `v`
-`B`-orthogonal to `ker P`, and `‖P v‖ ≤ 3Cν(v)`. -/
 theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hBs : ∀ v w, B v w = B w v) (hBp : ∀ v, 0 ≤ B v v)
@@ -137,12 +103,10 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
   have hPv : ∀ v, (P v : H) = T.range.starProjection (D v) := fun v => rfl
   have hprojT : ∀ z, T.range.starProjection (T z) = T z := fun z =>
     T.range.starProjection_mem_subspace_eq_self ⟨T z, ⟨z, rfl⟩⟩
-  -- `P v` is within `eν` of `T(dη v)`
   have hPerr : ∀ v, ‖(P v : H) - T (dη v)‖ ≤ e * Real.sqrt (B v v) := by
     intro v
     rw [hPv, ← hprojT (dη v), ← map_sub]
     exact (T.range.norm_starProjection_apply_le _).trans (hD v)
-  -- coordinates of the values of `P`
   have hS : ∀ v, ∃ z : ℝ², T z = (P v : H) ∧ ‖z - dη v‖ ≤ e * Real.sqrt (B v v) := by
     intro v
     obtain ⟨z, hz⟩ := (P v).2
@@ -150,7 +114,6 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
     refine ⟨z, hz', (hT _).trans ?_⟩
     rw [map_sub, hz']
     exact hPerr v
-  -- the near basis
   have he1 : ‖(EuclideanSpace.single 0 1 : ℝ²)‖ = 1 := by simp
   have he2 : ‖(EuclideanSpace.single 1 1 : ℝ²)‖ = 1 := by simp
   obtain ⟨w₁, hw₁, hdw₁⟩ := hlow _ he1
@@ -166,7 +129,6 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
     have h := norm_sub_le_norm_sub_add_norm_sub z₂ (dη w₂) (EuclideanSpace.single 1 1)
     linarith
   have hcoef := exists_coeff_of_near_basis_KA8 hde hn₁ hn₂
-  -- the preimage of `T z` along the near basis
   have hpre : ∀ z : ℝ², ∃ a b : ℝ, (P (a • w₁ + b • w₂) : H) = T z ∧ |a| + |b| ≤ 2 * ‖z‖ := by
     intro z
     obtain ⟨a, b, hab, hs⟩ := hcoef z
@@ -174,17 +136,17 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
     rw [map_add, map_smul, map_smul, Submodule.coe_add, Submodule.coe_smul, Submodule.coe_smul,
       ← hTz₁, ← hTz₂, ← map_smul, ← map_smul, ← map_add, hab]
   refine ⟨?_, fun v => ?_, fun v hv => ?_, fun v => ?_⟩
-  · -- onto
+  ·
     rintro ⟨y, z, rfl⟩
     obtain ⟨a, b, hab, -⟩ := hpre z
     exact ⟨a • w₁ + b • w₂, Subtype.ext hab⟩
-  · -- normal error
+  ·
     rw [hPv]
     have h := Metric.infDist_le_dist_of_mem (show T (dη v) ∈ T.range from ⟨dη v, rfl⟩)
       (x := D v)
     rw [← T.range.dist_starProjection_eq_infDist, dist_eq_norm, dist_eq_norm] at h
     exact h.trans (hD v)
-  · -- lower bound on the `B`-orthogonal complement of the kernel
+  ·
     obtain ⟨z, hz, -⟩ := hS v
     obtain ⟨a, b, hab, hs⟩ := hpre z
     have hk : P (v - (a • w₁ + b • w₂)) = 0 := by
@@ -224,7 +186,7 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
         have := mul_lt_mul_of_pos_right hcon hpos
         nlinarith
       linarith
-  · -- upper bound
+  ·
     have h1 : ‖P v‖ ≤ ‖D v‖ := by
       change ‖(P v : H)‖ ≤ ‖D v‖
       rw [hPv]
@@ -240,8 +202,6 @@ end PlaneKernel
 
 section Metric
 
-/-- **TCP06's rank form in metric terms**: `tcp06_rank_form_KA8` for the form `c²g_q`, with the
-covector field `df_q : T_qX → ℝ²` and the map `c·dF_q`, stated with `√(c²g_q(v,v))`. -/
 theorem tcp06_rank_metric_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (f : X → ℝ²) (F : X → H)

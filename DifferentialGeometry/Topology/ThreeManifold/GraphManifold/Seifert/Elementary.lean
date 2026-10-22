@@ -1,45 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Flatten
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 
-/-!
-# Elementary presentations
-
-Chapter 6, packet E0 of the P1 survey (`20261003-survey-p1-elementarize.md`, §5), statements only.
-An `ElementaryPresentation W` is a torus presentation of `W` all of whose pieces are product
-fibred over a planar base `Pₖ`, `k ∈ {1, 2, 3}` (`ProductFibredPiece`); `toRaw` flattens it by
-`toRawOfProductPieces`, and its torus presentation is the given one by `rfl`.
-
-`Elementarize` is the target of P1: every raw graph presentation of `W` admits an elementary
-presentation of `W` with as many external tori, whose external half collars are the old ones up
-to a diffeomorphism `ψ i` of the torus factor. `ElementarizePiece` is the same for the single
-piece `ofPiece i` of a torus presentation carrying one circle fibration (the input of P2); it is
-the instance of `Elementarize` at `(ofPiece i).withFibration` (`elementarizePiece_of_elementarize`).
-
-RG01 and RG03 of `ClassicalInputs.lean` use `discModel`, `annulusModel` and `pantsModel`, so they
-are restated against `PlanarBase k`. A `MobiusBase` is a compact surface with one collared
-boundary circle and a smooth embedding onto `mobiusModel` sending that circle to `mobiusPoint · 0`;
-an `ElementaryBase` is a `PlanarBase k` with `k ∈ {1, 2, 3}` or a `MobiusBase`. A
-`PlanarDecomposition B` is a finite family of disjoint bicollared circles `cut c` in the interior
-of `B` and finitely many elementary bases smoothly embedded in `B`, covering `B` and meeting only
-on the cuts; the two sides of a cut are distinct boundary circles of pieces whose half collars are
-the half bicollars up to a diffeomorphism of the circle, and every other boundary circle of a
-piece lies in `∂B`. RG01′ is `CircleBundlesOverPlanarBasesStandard` (a circle fibration over a
-base diffeomorphic to `Pₖ` is a product over `Pₖ`, over a `MobiusBase` it has a twisted chart) and
-RG03′ is `PlanarSurfaceDecomposition` (every compact surface has a planar decomposition). Neither
-is compared with its predecessor, since the models differ by planar diffeomorphisms not built
-here. `TorusMatrixLinear` is proved in `Seifert/Adapters.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure ElementaryPresentation (W : CompactCarrier.{u}) where
   toTorus : TorusPresentation.{u} W
@@ -81,7 +52,7 @@ def Elementarize : Prop :=
 def ElementarizePiece : Prop :=
   ∀ (W : CompactCarrier.{u}) (T : TorusPresentation.{u} W) (i : Fin T.components.count),
     CircleFibration T.cutCarrier (T.components.piece i) →
-      ∃ E : ElementaryPresentation (GC.Topology.componentCarrier T.cutCarrier T.components i),
+      ∃ E : ElementaryPresentation (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i),
         ∃ h : E.toTorus.externalCount = (T.ofPiece i).externalCount,
           ∃ ψ : Fin (T.ofPiece i).externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
             ∀ j p, p ∈ halfCollarSource → E.toTorus.external.collar (Fin.cast h.symm j) p =
@@ -142,7 +113,7 @@ structure PlanarDecomposition (B : CompactSurface.{u}) where
   cutSide_injective : Function.Injective (Function.uncurry cutSide)
   cutSide_collar : ∀ c b, ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
     inclusion (cutSide c b).1 ((piece (cutSide c b).1).collar (cutSide c b).2
-      (t, halfPoint s hs)) = cut c (σ t, if b then s else -s)
+      (t, halfSpacePoint s hs)) = cut c (σ t, if b then s else -s)
   boundary_side : ∀ j l, (∀ c b, cutSide c b ≠ ⟨j, l⟩) → ∀ t,
     (SurfaceModel.model B.kind).IsBoundaryPoint (inclusion j ((piece j).collar l (t, halfZero)))
   overlap : ∀ j j' x x', j ≠ j' → inclusion j x = inclusion j' x' →
@@ -162,4 +133,4 @@ def CircleBundlesOverPlanarBasesStandard : Prop :=
 def PlanarSurfaceDecomposition : Prop :=
   ∀ B : CompactSurface.{u}, Nonempty (PlanarDecomposition B)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

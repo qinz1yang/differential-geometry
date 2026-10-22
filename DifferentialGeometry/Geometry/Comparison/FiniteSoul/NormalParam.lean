@@ -1,35 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamGlobal
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
 
-/-!
-# §10: the normal bundle over the smooth carrier, already smoothed (lane CMS3-CARRIER, group G2)
-
-Frozen interface `exists_normalParametrization` (D-CMS3 §10, review §11: correct). For a `C^r` slice
-`S` (`r ≥ 2`) of dimension `d` and a `C^{r−1}` map `b : B → M` of a compact smooth manifold onto
-`S` (with the BASE inverse contract), there are a SMOOTH field `P̂` of orthogonal projections of
-`ℝ^K` of rank `dim − d` and a `C^{r−1}` map `ι : B × ℝ^K → TM`, fibrewise linear, that is, on
-`range P̂ s`, a linear isometry onto the normal space `ν_{b s} S`, and onto `ν_g S`.
-
-Route (design §3 "§10"):
-* the global normal frame `σ_α s` of `exists_normalFrame_along` (frame identity on `ν`) gives
-  `J_s v = Σ_α g(v, σ_α s) e_α` (isometric on `ν`) and `J*_s a = Σ_α a_α σ_α s` (onto `ν`);
-* `P s = J_s J*_s` is a `C^{r−1}` field of orthogonal projections (entries `g(σ_α, σ_β)`) of rank
-  `dim − d`;
-* S-BUNDLE (CMS-BUN, `exists_smooth_projection_and_orthogonal_intertwiner`, Nat order) gives the
-  smooth `P̂` and the orthogonal `C^{r−1}` intertwiner `B_s` with `B P = P̂ B`; for `r = ∞` the
-  identity branch `P̂ = P`, `B = 1` (disposition D11);
-* `ι (s, w) = J*_s (B_s* w)`.
-
-`exists_normalParametrization_data` keeps the SAME witness and adds (disposition D6, review §11):
-the zero-section formula `ι (s, 0) = 0_{b s}` and the two-way regularity of `ι|_{range P̂}`: a map
-`Λ : TM → B × ℝ^K`, `C^{r−1}` at every vector based on `S`, inverse to `ι` on `range P̂` and on
-`ν_g S` (it uses the BASE inverse `R` of `b`).
-
-Deviation (linter-forced): the frozen hypotheses `[NeZero (finrank ℝ E)]`, `hnorm`, `hSc`, `hbinj`
-are not used by the construction and are dropped; the verbatim statement is an `example` in
-`NormalParamApplications.lean`. `hbinv` is used (for `Λ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,9 +17,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
   [T2Space B]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **S-BUNDLE in every order `n : ℕ∞`** (disposition D11): for finite `n` this is CMS-BUN's
-corrected interface; for `n = ∞` the projection field is already smooth and the identity branch
-`P̂ = P`, `B = 1` applies. -/
 theorem exists_smooth_projection_intertwiner_enat {n : ℕ∞} (P : B → F →L[ℝ] F)
     (hP : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, F →L[ℝ] F) (n : ℕ∞ω) P) (hidem : ∀ s, P s ∘L P s = P s)
     (hsymm : ∀ s, (P s).adjoint = P s) :
@@ -86,8 +54,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {r : ℕ∞}
 
-/-- **§10 normal parametrization, data form** (same witness: frozen conclusions, zero section,
-two-way regularity of `ι` on `range P̂`). -/
 theorem exists_normalParametrization_data
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {S : Set M} {d : ℕ} (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S)
@@ -123,14 +89,12 @@ theorem exists_normalParametrization_data
   obtain ⟨K, ρ, nf, O, hOo, hρs, hρsupp, hnf, hσnor, hframe, hrank⟩ :=
     exists_normalFrame_along (EB := EB) g hr1 hS b hb.continuous hbS
   set σ : Fin K → (s : B) → TangentSpace I (b s) := fun α s => ρ α s • nf α (b s) with hσdef
-  -- regularity of the frame along `b`
   have hσreg : ∀ α, ContMDiff 𝓘(ℝ, EB) I.tangent mm
       (fun s => (⟨b s, σ α s⟩ : TangentBundle I M)) := by
     intro α s
     refine contMDiffAt_along_smul_of_tsupport (W := b ⁻¹' O α) (hρsupp α)
       ((hρs α s).of_le (WithTop.coe_le_coe.mpr le_top)) (hb s) fun hs => ?_
     exact (hnf α (b s) hs).comp s (hb s)
-  -- the coordinate vectors
   set e : Fin K → EuclideanSpace ℝ (Fin K) := fun α => EuclideanSpace.single α (1 : ℝ) with he
   have he_coord : ∀ (c : Fin K → ℝ) β, (∑ α, c α • e α) β = c β := by
     intro c β
@@ -141,21 +105,17 @@ theorem exists_normalParametrization_data
     fun s a => ∑ α, a α • σ α s with hJs
   have hJv_coord : ∀ s v β, (Jv s v) β = g.inner (b s) v (σ β s) := fun s v β =>
     he_coord _ β
-  -- (F1) `J*` lands in the normal space
   have hJs_nor : ∀ s a, Js s a ∈ normalSubFinite g S (b s) := fun s a =>
     Submodule.sum_mem _ fun α _ => Submodule.smul_mem _ _ (hσnor α s)
-  -- (F2) `J* J = id` on the normal space
   have hJsJv : ∀ s, ∀ v ∈ normalSubFinite g S (b s), Js s (Jv s v) = v := by
     intro s v hv
     refine Eq.trans ?_ (hframe s v hv).symm
     exact Finset.sum_congr rfl fun α _ => by rw [hJv_coord]
-  -- (F3) adjointness
   have hJadj : ∀ s v a, ⟪Jv s v, a⟫_ℝ = g.inner (b s) v (Js s a) := by
     intro s v a
     simp only [hJv, hJs, sum_inner, inner_smul_left, he, EuclideanSpace.inner_single_left,
       map_sum, map_smul, smul_eq_mul, RCLike.conj_to_real, map_one, one_mul]
     exact Finset.sum_congr rfl fun α _ => mul_comm _ _
-  -- the `C^{r−1}` projection field
   set G : B → Fin K → Fin K → ℝ := fun s α β => g.inner (b s) (σ α s) (σ β s) with hG
   set P : B → EuclideanSpace ℝ (Fin K) →L[ℝ] EuclideanSpace ℝ (Fin K) := fun s =>
     ∑ α, ∑ β, G s α β • (EuclideanSpace.proj α : EuclideanSpace ℝ (Fin K) →L[ℝ] ℝ).smulRight (e β)
@@ -214,7 +174,6 @@ theorem exists_normalParametrization_data
         refine ⟨Jv s v, ?_⟩
         exact hPJv s v v.2
     rw [hrange, LinearMap.finrank_range_of_inj hLinj, hrank s]
-  -- S-BUNDLE
   obtain ⟨Phat, Bm, hPhat, hBm, hPhi, hPhs, hBP, hBB, hBB', hPhrank⟩ :=
     exists_smooth_projection_intertwiner_enat (n := r - 1) P hPs hPidem hPsymm
   have hBB_apply : ∀ s a, (Bm s).adjoint (Bm s a) = a := fun s a =>
@@ -228,7 +187,6 @@ theorem exists_normalParametrization_data
       (congrArg (fun a => (Bm s).adjoint (Phat s a)) (hBB'_apply s w).symm).trans
         ((congrArg ((Bm s).adjoint) (hBP_apply s ((Bm s).adjoint w)).symm).trans
           (hBB_apply s (P s ((Bm s).adjoint w))))
-  -- the map `ι`
   set ι : B × EuclideanSpace ℝ (Fin K) → TangentBundle I M := fun p =>
     ⟨b p.1, Js p.1 ((Bm p.1).adjoint p.2)⟩ with hιdef
   have hcoef : ∀ s w α, ((Bm s).adjoint w) α = ⟪w, Bm s (e α)⟫_ℝ := by
@@ -252,7 +210,6 @@ theorem exists_normalParametrization_data
       change ((Bm q.1).adjoint q.2) α = innerSL ℝ (Bm q.1 (e α)) q.2
       rw [hcoef q.1 q.2 α, innerSL_apply_apply, real_inner_comm]
     · exact (hσreg α p.1).comp p contMDiffAt_fst
-  -- the inverse `Λ`
   set σt : Fin K → (y : M) → TangentSpace I y := fun α y => ρ α (R y) • nf α y with hσt
   set Λ : TangentBundle I M → B × EuclideanSpace ℝ (Fin K) := fun v =>
     (R v.proj, Bm (R v.proj) (∑ α, g.inner v.proj v.snd (σt α v.proj) • e α)) with hΛdef
@@ -261,7 +218,6 @@ theorem exists_normalParametrization_data
     intro s v
     exact congrArg (fun t =>
       (t, Bm t (∑ α, g.inner (b s) v (ρ α t • nf α (b s)) • e α))) (hRb s)
-  -- onto and the normal-set facts
   have hnormal_iff : ∀ s (v : TangentSpace I (b s)),
       (⟨b s, v⟩ : TangentBundle I M) ∈ normalSetFinite g S ↔ v ∈ normalSubFinite g S (b s) :=
     fun s v => ⟨fun h => h.2, fun h => ⟨hbS' s, h⟩⟩
@@ -352,8 +308,6 @@ theorem exists_normalParametrization_data
         (congrArg (fun u => (⟨b s, u⟩ : TangentBundle I M))
           ((congrArg (Js s) (hBB_apply s (Jv s v))).trans (hJsJv s v hvn)))
 
-/-- **§10 normal parametrization** (`2 ≤ r`): the frozen statement minus the unused
-`[NeZero (finrank ℝ E)]`, `hnorm`, `hSc`, `hbinj` (verbatim form: `NormalParamApplications.lean`). -/
 theorem exists_normalParametrization
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {S : Set M} {d : ℕ} (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S)

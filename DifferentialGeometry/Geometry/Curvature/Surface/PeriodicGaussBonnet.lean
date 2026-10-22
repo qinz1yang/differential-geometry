@@ -6,18 +6,6 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Algebra.Order.Floor.Ring
 
-/-!
-# Periodic Gauss–Bonnet: a doubly periodic coefficient field with `K ≥ 0` is flat
-
-SF5 kernel. For a `C²` positive symmetric coefficient field `b` on a two-dimensional space which
-is periodic along a basis `(v₁, v₂)`, the chart curvature `K = coefficientSectional b y v₁ v₂` has
-`K √(EG − F²) = ∂₂ P − ∂₁ Q` with doubly periodic `C¹` potentials (`DivergenceForm.lean`). Hence the
-integral of `K √(EG − F²)` over a period parallelogram vanishes (fundamental theorem of calculus in
-each variable and Fubini), so `K ≥ 0` forces `K ≡ 0` (zero integral of a continuous nonnegative
-function on an open square, then closure and periodic reduction). No triangulation, Euler
-characteristic or Gauss–Bonnet theorem is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,9 +17,6 @@ namespace DifferentialGeometry.Analysis
 
 section Square
 
-/-- **Periodic Stokes on the unit square.** If `A = ∂ₜ p` and `B = ∂ₛ q` are continuous,
-`p (s, 1) = p (s, 0)`, `q (1, t) = q (0, t)` and `A − B ≥ 0`, then `A − B` vanishes on
-`[0, 1]²`. -/
 theorem sub_eq_zero_on_square_of_periodic_divergence {p q A B : ℝ × ℝ → ℝ}
     (hA : Continuous A) (hB : Continuous B)
     (hp : ∀ s t, HasDerivAt (fun t => p (s, t)) (A (s, t)) t)
@@ -84,7 +69,6 @@ theorem sub_eq_zero_on_square_of_periodic_divergence {p q A B : ℝ × ℝ → �
   intro z hz
   exact hcl hz
 
-/-- A function on `ℝ²`, `1`-periodic in each variable and zero on `[0, 1]²`, is zero. -/
 theorem eq_zero_of_periodic_of_eq_zero_on_square {φ : ℝ × ℝ → ℝ}
     (h1 : ∀ s t, φ (s + 1, t) = φ (s, t)) (h2 : ∀ s t, φ (s, t + 1) = φ (s, t))
     (h0 : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, φ z = 0) (z : ℝ × ℝ) : φ z = 0 := by
@@ -131,9 +115,6 @@ private theorem gram_eq_zero_of_not_linearIndependent {B : E →L[ℝ] E →L[�
 
 variable [FiniteDimensional ℝ E]
 
-/-- **SF5 kernel (periodic Gauss–Bonnet).** A `C²` positive symmetric coefficient field on a
-two-dimensional space, periodic along a basis `(v₁, v₂)`, whose chart curvature on the pair
-`(v₁, v₂)` is nonnegative, has vanishing chart curvature on every pair. -/
 theorem coefficientSectional_eq_zero_of_periodic_of_nonneg (hE : Module.finrank ℝ E = 2)
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂])

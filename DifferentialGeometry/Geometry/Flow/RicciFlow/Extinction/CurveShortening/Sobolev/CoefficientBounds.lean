@@ -134,7 +134,7 @@ private theorem circle_timeL2_h2_composition
 
 end DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -541,13 +541,13 @@ private theorem ambient_diffusion_h2
     rfl
   rw [← hc, htt]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -819,7 +819,7 @@ private theorem ambient_coefficients_continuousOn_h2
     simp only [circleHsPiInclusion, ContinuousLinearMap.piLpMap_apply,
       circleHsPiCongr_apply, hcongr, tensorHsInclusion_coeff]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
@@ -940,7 +940,7 @@ noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1078,14 +1078,14 @@ private theorem ambient_diffusion_h2_norm_le
     rfl
   rw [← hc, htt]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1179,14 +1179,14 @@ private theorem ambient_firstJet_bounds_on_closedBall
     _ = (Fintype.card (Option (Fin n ⊕ Fin n)) : ℝ) * ‖q t v‖ := by simp
     _ ≤ R := mul_le_mul_of_nonneg_left hnorm (Nat.cast_nonneg _)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1251,14 +1251,14 @@ private theorem ambient_diffusion_h2_norm_le_of_small_state
     filter_upwards [ht] with t htt
     exact (hb t ⟨htt.1, htt.2.trans hT⟩ (w t) (hbound t htt)).2
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1506,14 +1506,14 @@ private theorem ambient_reaction_h2_norm_le_of_small_state
     filter_upwards [ht] with t htt
     exact (hb t ⟨htt.1, htt.2.trans hT⟩ (w t) (hbound t htt)).2
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1628,14 +1628,14 @@ private theorem ambient_parameterDerivative_duhamel_equation
   intro i
   exact congrArg (fun v : CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ) => v i) ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev (scalarCc)
@@ -1709,5 +1709,5 @@ private theorem ambient_diffusion_sub_baseline_norm_le
   simpa only [NNReal.coe_mul, NNReal.coe_max, NNReal.coe_one, coe_nnnorm, mul_assoc]
     using hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end

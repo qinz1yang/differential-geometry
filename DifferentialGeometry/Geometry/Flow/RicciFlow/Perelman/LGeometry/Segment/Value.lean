@@ -4,7 +4,7 @@ import Mathlib.Order.Bounds.Lattice
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
@@ -475,4 +475,4 @@ theorem lSegmentValue_eq_and_confinement_of_action_gap
   exact (not_lt_of_ge houtGapReal)
     (hminReal.trans (add_lt_add_right hε L))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -13,11 +13,11 @@ open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private def curvatureCutoffEnergyConstant (n : ℕ) : ℝ :=
   Real.exp (2 * rmTowerCost n 1) * (1 + 18 * finiteDistanceCutoffConstant n) *
@@ -354,6 +354,6 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
         (Real.sqrt_nonneg _)
     _ = _ := by dsimp only [fixedBallScalarGradientConstant]; ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

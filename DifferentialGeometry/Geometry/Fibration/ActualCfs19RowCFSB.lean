@@ -4,36 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
 import Mathlib.Topology.UrysohnsLemma
 
-/-!
-# CFS19 on the actual data: threshold gates and fixed-data support stability at every stage
-
-Blueprint `master207B.tex`, CFS19 (`prop:fibration-cutoff-gate-stability`, B:3053–3115). On the
-actual packets with `M = X` compact, `F = 𝓔⁰` (smooth, CGP01), `ρ` (Lipschitz), the ACTUAL stage
-cutoffs `ψ₁` (CFS31's source cutoff), `ψ₂` (CFS23, on `O = {x_ρ > 0}`), `ψ₃` (CFS22) and the
-ORIGINAL open threshold-`7` cores `A₁, A₂, A₃` (strict inequalities on the open chart balls):
-
-* the gate: a continuous `G` with `supp_O ψ ⊆ {G ≥ 1/2}` and `G ∘ F = 0` off `A` exists, because
-  the actual cutoffs localize the ORIGINAL point on their closed supports
-  (`cfs19_gate_CFSB`, Urysohn on the compact `F(M \ A)` and the closed support);
-* FIXED-DATA existence: `κ > 0` (`κ ≤ 3Σ_st/10`) such that EVERY `f` with `|f − F| ≤ κρ` has image
-  in `O`, `f(p) ∈ supp_O ψ ⇒ p ∈ A`, and then, by CFS16 (full markers on the actual clouds, (AS) at
-  positive markers, the chain's selections), `π_st f(p)` lies in the half-tube of the original
-  centre;
-  `f(M) ∩ supp_O ψ ⊆ π_st⁻¹ N_r(S_st)` with `r = Σ_st ρ ∘ sel`; and CFS18 supplies the smooth
-  adjustment on an open neighbourhood of `f(M)`.
-
-Main theorems: `Gaf02Chain.cfs19_row_CFSB` (any actual stage `st`, any cutoff that localizes the
-original point to an open `A` whose projection lies in `S_st`) and its instances
-`cfs19_first_CFSB`, `cfs19_edge_CFSB`, `cfs19_slim_CFSB` at the three actual cutoffs.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,9 +24,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **CFS19's gate from closed-support localization** (Urysohn): if `F(p) ∈ T` (`T` closed) forces
-`p ∈ A` (`A` open in the compact `M`), some continuous `G` is `≥ 1/2` on `T` and vanishes on `F`
-off `A`. -/
 theorem cfs19_gate_CFSB {M H : Type*} [TopologicalSpace M] [CompactSpace M]
     [NormedAddCommGroup H] (F : M → H) (hF : Continuous F) (A : Set M)
     (hA : IsOpen A) (T : Set H) (hT : IsClosed T) (hloc : ∀ p, F p ∈ T → p ∈ A) :
@@ -74,7 +48,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- `𝓔⁰` is continuous on the chain's family (CGP01, the margin from packet (iv)). -/
 theorem continuous_globalMap_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     Continuous (cgpGlobalMap P.toLocalChartFamily P.zero) := by
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, -⟩ := C.std
@@ -83,8 +56,6 @@ theorem continuous_globalMap_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   exact (cgp01_rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith)).continuous
 
 open Classical in
-/-- The stage selection extended to all of `X`: the chain's selection over `S̃_st`, `p` itself
-elsewhere; it is a preimage selection for `π_st ∘ 𝓔⁰` everywhere. -/
 def cfs19Sel_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) : X :=
   if (gafStageQ P.toLocalChartFamily P.zero st).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero p) ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st
@@ -104,13 +75,6 @@ theorem cfs19Sel_spec_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p
   · rfl
 
 open Classical in
-/-- **CFS19** (`prop:fibration-cutoff-gate-stability`) at an actual stage `st` of the chain, for a
-cutoff `ψ` smooth on an open `O ∋ F(M)` whose closed support localizes the ORIGINAL point to an open
-`A ⊆ X` with `π_st F(A) ⊆ S_st`: there is `κ > 0`, `κ ≤ 3Σ_st/10`, such that every `f` with
-`|f − F| ≤ κρ` maps into `O`, `f(p) ∈ supp_O ψ ⇒ p ∈ A` with `π_st f(p)` in the CFS16 half-tube of
-the original centre, `f(M) ∩ supp_O ψ ⊆ π_st⁻¹ N_r(S)` (`r = Σ_st ρ ∘ sel`), and CFS18's adjustment
-by any
-field smooth on `O ∩` tube is smooth on an open neighbourhood `V ⊆ O` of `f(M)`. -/
 theorem cfs19_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (ψ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ)
     {O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))} (hO : IsOpen O)

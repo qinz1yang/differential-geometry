@@ -1,15 +1,9 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleRimInverse
-
-/-!
-The original handle radial and time cutoffs are smooth inside its actual wide chart.
-The defining profile equals the mandated first corner coordinate and has controlled zero scope.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleRimInverse
 
 set_option autoImplicit false
 noncomputable section
 open scoped ContDiff
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def handleProfileRadial (s : ℝ) : ℝ := Real.smoothTransition (8 * (5 / 4 - s))
 
@@ -125,4 +119,4 @@ theorem loopHandleProfile_rim (b : Bool) {x y : ℝ} (hx : |x| < 2) (hy : |y| < 
   rw [loopHandleProfile_middle (by linarith) ht]
   ring
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

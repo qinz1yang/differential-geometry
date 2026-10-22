@@ -45,12 +45,10 @@ private def subspaceSigmaCofanIsColimit : IsColimit (subspaceSigmaCofan X s R) :
   rw [← Functor.map_comp]
   rfl
 
-
 def relativeChainSigmaCofan : Cofan (fun i => relativeChainComplex (X i) (s i) R) :=
   Cofan.mk (relativeChainComplex (TopCat.of (Σ i, X i)) {x : Σ i, X i | x.2 ∈ s x.1} R)
     (fun i => relativeChainMap (X := X i) (Y := TopCat.of (Σ i, X i)) R (TopCat.sigmaι X i)
       (s := s i) (t := {x : Σ i, X i | x.2 ∈ s x.1}) (fun _ hx => hx))
-
 
 def relativeChainSigmaCofanIsColimit : IsColimit (relativeChainSigmaCofan X s R) := by
   let f := fun i => relativeInclusion (X i) (s i) R
@@ -62,24 +60,20 @@ def relativeChainSigmaCofanIsColimit : IsColimit (relativeChainSigmaCofan X s R)
   exact DifferentialGeometry.CategoryTheory.cokernelCofanIsColimit f a b F hF
     (subspaceSigmaCofanIsColimit X s R) (singularChainSigmaCofanIsColimit X R)
 
-
 def relativeHomologySigmaCofan (n : ℕ) : Cofan (fun i => relativeHomology (X i) (s i) R n) :=
   Cofan.mk (relativeHomology (TopCat.of (Σ i, X i)) {x : Σ i, X i | x.2 ∈ s x.1} R n)
     (fun i => relativeHomologyMap (X := X i) (Y := TopCat.of (Σ i, X i)) R
       (TopCat.sigmaι X i) (s := s i) (t := {x : Σ i, X i | x.2 ∈ s x.1}) (fun _ hx => hx) n)
-
 
 def relativeHomologySigmaCofanIsColimit [Finite ι] (n : ℕ) :
     IsColimit (relativeHomologySigmaCofan X s R n) :=
   (Cofan.isColimitMapCoconeEquiv (HomologicalComplex.homologyFunctor (ModuleCat.{u} k) (ComplexShape.down ℕ) n)
     _ (relativeChainSigmaCofan X s R)) (isColimitOfPreserves _ (relativeChainSigmaCofanIsColimit X s R))
 
-
 def relativeHomologySigmaIso [Finite ι] (n : ℕ) :
     (∐ fun i => relativeHomology (X i) (s i) R n) ≅
       relativeHomology (TopCat.of (Σ i, X i)) {x : Σ i, X i | x.2 ∈ s x.1} R n :=
   (coproductIsCoproduct _).coconePointUniqueUpToIso (relativeHomologySigmaCofanIsColimit X s R n)
-
 
 @[reassoc (attr := simp)]
 theorem relativeHomologySigmaIso_ι_hom [Finite ι] (n : ℕ) (i : ι) :

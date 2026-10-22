@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowRedu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowDeformationFrontierAudit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamilyFrontier
 
-
-
 universe uK
 
 noncomputable section
@@ -12,7 +10,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -392,4 +390,4 @@ theorem rfs_prepared_family_of_shortEdgeFrontier (g : SmoothRiemannianMetric I Q
   rfs_prepared_family_of_preparedFamilyFrontier g e Γ eta heta
     (preparedFamilyFrontierOfShortEdgeFrontier g e Γ eta f)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

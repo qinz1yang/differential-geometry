@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
@@ -81,4 +81,4 @@ theorem exists_uniform_positiveCoordinate_static_estimates :
   obtain ⟨hR, hHI⟩ := hb (m + 4) (by omega) g x₀ d
   exact ⟨hwbound (m + 4) (by omega) g x₀ d, hR, hHI,
     hcbound (m + 4) (by omega) g x₀ d⟩
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

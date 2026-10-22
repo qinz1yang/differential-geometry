@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

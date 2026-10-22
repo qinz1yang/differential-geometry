@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
-/-!
-# Curvature radius upper bounds from a sectional curvature bound (S-HG-INTAKE-2, suffix `_HGI2`)
-
-Verbatim extension of the tracked `Geometry/Collapse/CurvatureRadiusBounds.lean`: the section of the
-donor file (branch `codex/della-mostow-smooth-adapter-20261004`, 467465bc6c) that the tracked file
-does not have, namely `curvatureRadius_le_of_metricRm04StandardAt_le` and
-`curvatureRadius_le_of_sectionalCurvature_le`.  The donor's `CurvatureRadiusConvergence` (see
-`CurvatureRadiusConvergencePortHGI2`) uses them.  The tracked file is not edited; if it is
-upgraded to the donor version, this file is retired.
--/
-
 set_option autoImplicit false
 
 noncomputable section

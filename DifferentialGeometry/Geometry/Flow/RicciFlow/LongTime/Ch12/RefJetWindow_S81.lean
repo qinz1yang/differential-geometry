@@ -2,23 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RefJetScale_S8
 
 set_option autoImplicit false
 
-/-!
-# CH12-S81 / G2: coarse reference-connection jets of the defect on a window `[t, u] ⊆ [t, 2t]`
-
-`refJets_window_S81`: given a Λ-equivalence `g_r ≈ r h`, the Ricci-tower Shi bound `|∇^s Ric|_{g_r} ≤ KShi r^{-1-s/2}`
-(`s ≤ N`) and the order-`q` jet of `g_t` against `h` (`≤ Cinit q · t`), the defect jets
-`∇_h^j (g_r + 2 r Ric g_r)` are `≤ B r` in the `h`-norm, `j ≤ N`, with `B` independent of `t, u, S`.
-Route: rescale to unit scale (`qSeq_S81`), apply the all-order Hamilton tower `covOrder_tower_const` on a compact
-`L ⊇ K` and `ric_bound_field_on` on `interior L`; scale back.
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -81,4 +71,4 @@ theorem qSeq_shi_S81 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
         mul_le_mul_of_nonneg_right hpow h0
     _ ≤ KShi ^ 2 := by rw [mul_comm]; exact hshi
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -77,6 +77,6 @@ theorem exists_terminalCorePresentationInput_iff_eventually :
   · rintro ⟨T, ε, hT, hε, hε1, h⟩
     exact ⟨T, ε, hT, hε, hε1, h T le_rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

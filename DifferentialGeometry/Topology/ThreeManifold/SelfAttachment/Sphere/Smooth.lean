@@ -77,7 +77,6 @@ theorem sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt
   exact IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
     (hcomp (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain))
 
-
 theorem sphereSelfAttachment_isManifold :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
     IsManifold IC ∞ (SphereSelfAttachment P a) := by

@@ -2,22 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3AssemblyV3_O
 
 set_option autoImplicit false
 
-/-! # CH12-O80 G2: `hfam_O80` = `hfam_S135` (text, `scratch/o80/gen_g2.py`) with `(Kth : ℝ) (hKth : 1 ≤ Kth)`, the slack hone
-premise `IsWThickSequence_S13 S (Kth * wstar)`, proof through `exists_disjoint_family_of_steps_O80` ([FROZEN] CH12-O80 slack). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set MeasureTheory
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness Function
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness Function
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-
-/-- `hfam_O80` = `hfam_S135` (hone under hneg) with the slack hone premise `IsWThickSequence_S13 S (Kth * wstar)`. -/
 theorem hfam_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
@@ -284,4 +279,4 @@ theorem hfam_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hfam_O33 F K hHG03 (fun hneg => exists_disjoint_family_of_steps_O80 F K Kth hKth Hp hdec hneg hHG03 (hone hneg) hDold
     (hextract hneg) (hstep_O44 F K hHG03 HLOW) hvolw) (cover_event_O33 F K)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

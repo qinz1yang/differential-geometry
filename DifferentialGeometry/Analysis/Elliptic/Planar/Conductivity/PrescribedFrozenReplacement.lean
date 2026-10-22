@@ -12,10 +12,6 @@ open DeGiorgi Laplacian.MetricExtension Sobolev.NirenbergEuclidean Parabolic.Euc
 variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-/-- The frozen harmonic replacement with a prescribed constant coefficient.
-The replacement, its trace and its smooth representative are those supplied by
-`exists_frozen_harmonic_replacement_with_gradient_comparison`; the comparison
-uses the actual lower ellipticity constant of the caller's coefficient `B`. -/
 theorem exists_prescribed_frozen_harmonic_replacement_with_gradient_comparison
     (hd : 2 ≤ d) {c : E} {R : ℝ}
     (A B : EllipticCoeff d (Metric.ball c R)) (hAc : (A.a c).PosDef)

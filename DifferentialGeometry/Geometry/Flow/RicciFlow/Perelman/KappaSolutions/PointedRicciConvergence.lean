@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -172,6 +172,6 @@ theorem pointedRicci_tendsto_of_metricCG_canonical_domains
   rw [hD] at ht
   exact ht
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

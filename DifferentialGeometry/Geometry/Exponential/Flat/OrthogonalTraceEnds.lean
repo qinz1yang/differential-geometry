@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
 
-/-!
-A real orthogonal three-matrix of maximum trace is the identity, by its unit columns.
-At trace minus one its oriented cubic makes the square-minus-identity nilpotent; zero
-nilpotent trace and orthogonality then force the square to be the identity. No finite
-order or diagonalization premise is supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section

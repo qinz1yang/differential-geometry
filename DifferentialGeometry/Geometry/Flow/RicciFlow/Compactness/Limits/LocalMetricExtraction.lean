@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Geometry.Curvature CheegerGromovCompactness
 
@@ -230,7 +230,6 @@ theorem exists_local_flow_limit_of_compact_terminal_balls
   rw [hterminal]
   exact hcapture n
 
-
 theorem exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound
     (X : PointedRiemannianSeq.{u, uE, uE} 𝓘(ℝ, E)) {D : RealTimeInterval}
     (S : ∀ n : ℕ, SolutionOn (I := 𝓘(ℝ, E)) (M := (X.obj n).M) D)
@@ -414,4 +413,4 @@ theorem exists_pointed_terminal_metric_convergence_of_local_curvature_and_volume
   intro x hx
   exact hn x (riemannianClosedBallOf_mono _ _ (by linarith) hx)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

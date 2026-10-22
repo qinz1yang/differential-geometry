@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology
@@ -106,4 +106,4 @@ theorem two_mul_sqrt_mul_arcLength_le_lLength
         intervalIntegral.integral_const_mul]
     _ ≤ lLength S T gamma a b := hmono
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

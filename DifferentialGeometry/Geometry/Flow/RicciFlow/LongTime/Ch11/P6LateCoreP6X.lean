@@ -2,48 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionP6X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StatementP6A
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.EnhancedProfileDefsC11E
 
-/-!
-# P6(b) 最小合同 `CanonicalLateCore_P6X` 与其 selection 反证骨架（O-CH11-P6SEL G2，后缀 `_P6X`）
-
-R-C11-5 D-18：(b) 的最小 history-level 合同 = 审稿给的 `CanonicalLateCore`（逐字；= `∀ A > 0`,
-`LargerBallCanonicalLateAt_P6A` 的结论形，`K₁ T` 在 history index 之前，无 `r ≤ r̄√t`、无 band 上界）。
-本文件：
-
-* `CanonicalLateCore_P6X`（def，逐字照审稿）+ `canonicalLateCore_iff_P6X`（与
-  `LargerBallCanonicalLateSupply_P6A` 定义等）；
-* `lateCoreAt_mono_P6X`：对放大因子 `A` 向下单调（D-14：`A ≤ 2` 借 `max A 2`）；
-* `stageDerivative_of_timeDerivativeSupply_P6X`：S11（incoming / final slab 形）⇒ selector 要的
-  stage 形 `hderivative`；
-* **`canonicalLateCore_of_selected_P6X`**：producer 输入 = native canonical（S5 history 形，阈值
-  `ρ⁻²`）+ native time-derivative（S11）+ `ρ` antitone + **显式缺口 `hP6`**（selected 坏序列的反证：
-  对 selection 输出逐字形的任意序列给 False）⇒ `CanonicalLateCore_P6X`。证明：`¬(b)(A)` 对
-  `K₁ = T = k+1` 取反例 ⇒ 坏点无 witness ⇒ `¬Good(ε, C1, C2, Ctime)` ⇒ `selection_of_bad_sequence_P6X`
-  ⇒ `hP6`。不经任何含 S8 的 profile（D-18 producer 输入纪律）。
-* `seed_half_le_sigma_P6X`：selection 的 κ 形窗口 ⇒ eventually `Tn − r²/2 ≤ σ`（HDISTC 的后半深度条件）。
-
-`hP6` 的生产（主形 + 显式缺口）：event 内部类 + `R` 无界 ⇒ `false_of_selected_eventInterior_P6X`（G1）；
-final / 边界 / `R` 有界（D-17 normalization）类见 G3、G4。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse Set Filter
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **(b) 最小合同**（R-C11-5 Q5(c) 审稿形，逐字）：`K1 T` 在 history index、测试时刻、种子、半径与
-测试点之前。 -/
 def CanonicalLateCore_P6X
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ε C1 C2 : ℝ) : Prop :=
   ∀ A : ℝ, 0 < A →
     ∃ K1 T : ℝ, 0 < K1 ∧ 0 < T ∧
@@ -63,15 +38,13 @@ def CanonicalLateCore_P6X
               (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
             W.capTubeHasNeckChart ε
 
-/-- consumer：`CanonicalLateCore_P6X` 与 P6A 的 `LargerBallCanonicalLateSupply_P6A` 定义等。 -/
 theorem canonicalLateCore_iff_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} :
     CanonicalLateCore_P6X F ε C1 C2 ↔ LargerBallCanonicalLateSupply_P6A F ε C1 C2 :=
   Iff.rfl
 
-/-- **对 `A` 向下单调**（D-14）：`A ≤ A'` 时种子体积前提变强、球变小。 -/
 theorem lateCoreAt_mono_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 A A' : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 A A' : ℝ}
     (h : LargerBallCanonicalLateAt_P6A F ε C1 C2 A') (hA : 0 < A) (hAA : A ≤ A') :
     LargerBallCanonicalLateAt_P6A F ε C1 C2 A := by
   obtain ⟨K₁, T, hK₁, hT, hB⟩ := h
@@ -87,7 +60,6 @@ theorem lateCoreAt_mono_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hr : 0 < r := hs.1
   exact hB n t p r hTt ht hs hv' y (riemannianBallOf_mono _ _ (by nlinarith) hy) hK
 
-/-- S11 ⇒ stage 形导数界（单个 history，按 `m = activeStage` 的 `Fin.lastCases` 分 event / final）。 -/
 theorem stageDerivative_aux_P6X (K : RetainedCoreHistory.{u}) {ρ : ℝ → ℝ} {Ctime : ℝ≥0}
     (h1 : ∀ (j : Fin K.eventCount) (y : (K.stage j.castSucc).Carrier) (t : ℝ),
       t ∈ Ioo (K.time j.castSucc) (K.time j.succ) →
@@ -125,9 +97,8 @@ theorem stageDerivative_aux_P6X (K : RetainedCoreHistory.{u}) {ρ : ℝ → ℝ}
     simp only [hfun] at hR ⊢
     exact h1 j z v ⟨hlo, hv2⟩ hR
 
-/-- **S11 ⇒ selector 的 `hderivative`**（stage 形，`v` 在 slab 正年龄、视界前）。 -/
 theorem stageDerivative_of_timeDerivativeSupply_P6X {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime : ℝ≥0}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime : ℝ≥0}
     (h : TimeDerivativeSupply_C11E F ρ Ctime) (n : ℕ)
     (v : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
     (z : ((F.tower.history n).toHistory.stageAt v).Carrier)
@@ -143,8 +114,6 @@ theorem stageDerivative_of_timeDerivativeSupply_P6X {P : OrientedThreeStage.{u}}
   stageDerivative_aux_P6X (F.tower.history n) (h.1 n) (h.2 n) _ v
     (((F.tower.history n).toHistory.mem_stageDomain_iff v _).mpr rfl) hlo hhi z hR
 
-/-- **HDISTC 后半深度条件**：selection 的 κ 形窗口 `∀ T > 0, ∀ᶠ n, Tn − r²/2 ≤ σ − T/R` 与 `R > 0`
-⇒ eventually `Tn − r²/2 ≤ σ`。 -/
 theorem seed_half_le_sigma_P6X {Tn σ r R : ℕ → ℝ} (hRpos : ∀ n, 0 < R n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, Tn n - r n ^ 2 / 2 ≤ σ n - T / R n) :
     ∀ᶠ n in atTop, Tn n - r n ^ 2 / 2 ≤ σ n := by
@@ -152,9 +121,8 @@ theorem seed_half_le_sigma_P6X {Tn σ r R : ℕ → ℝ} (hRpos : ∀ n, 0 < R n
   have : 0 < 1 / R n := one_div_pos.mpr (hRpos n)
   linarith
 
-/-- 单个 `A > 1` 处的 (b)（结论 = `LargerBallCanonicalLateAt_P6A` 体）⇐ selection 反证。 -/
 theorem lateCoreAt_of_selected_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -273,14 +241,8 @@ theorem lateCoreAt_of_selected_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hP6 ind Tn pT r hr hlate htime hsmall hvol aSeed haT hclock (fun k => (hst k).some) σ y R
     hsT has L hRdef hRpos hRr hL hbad hgood hwin hwin' hroom hradii
 
-/-- **G2 主定理：(b) 最小合同 ⇐ native canonical + native time-derivative + selection 反证缺口 `hP6`**。
-`A ≤ 2` 借 `max A 2`（D-14，`lateCoreAt_mono_P6X`）；`A' = max A 2 > 1` 处用 `lateCoreAt_of_selected_P6X`。
-`hP6` 是**唯一**的 P6 缺口 binder：对 selection 输出逐字形的任意 selected 坏序列（`F` 的 histories
-`ind k`、种子 `(Tn, pT, r)` 满足 KL 84.1 前提、`t ≥ k+1`、`R r² ≥ k+1`、Good 区 / 窗口 / window-room）
-给 False。其生产：event 内部 + `R` 无界类 ⇐ `false_of_selected_eventInterior_P6X`（G1，主形 P6D + 显式
-K 层 / κ / hdist / hslice / hcwp 缺口）；其余类见 G3。 -/
 theorem canonicalLateCore_of_selected_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -324,4 +286,4 @@ theorem canonicalLateCore_of_selected_P6X {P : OrientedThreeStage.{u}} {g : P.Me
   exact lateCoreAt_mono_P6X (lateCoreAt_of_selected_P6X hanti hcan hder hA2 (hP6 _ hA2)) hA
     (le_max_left _ _)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

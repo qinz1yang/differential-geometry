@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
@@ -47,9 +47,9 @@ def append (A : BackwardPointTrace H first i.castSucc hle p)
   have hne : j ≠ i.succ := ne_of_lt (hl.trans_lt i.castSucc_lt_succ)
   simp only [append, dite_eq_right hne]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -89,10 +89,9 @@ theorem exists_backwardSurvivor_chart_of_point_traces
     rw [heq]
     exact H.backwardSurvivorMap_eq_point first last hle j hf hl ⟨f x, ⟨A x⟩⟩ (A x)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -138,9 +137,9 @@ theorem exists_first_event_of_not_subset_backwardSurvivorMap_range
   have hjlt : j < i.succ := hji.trans_lt i.castSucc_lt_succ
   exact (not_le_of_gt hjlt) hmin
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -183,15 +182,14 @@ theorem exists_first_event_without_regularCrossing
   exact hBx.trans ((BackwardPointTrace.append_point_before A (q x) (hq x)
     first le_rfl hf).trans (hAx.symm.trans (hbirth x)))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -219,10 +217,10 @@ theorem exists_regularCrossing_of_backwardSurvivor_initial_eq
   change (H.event i).RegularCrossing (Ξ x).val.val _
   rwa [he] at hc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 set_option autoImplicit false
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u v
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} {i : Fin H.eventCount}
   {hle : first ≤ i.castSucc}
@@ -277,9 +275,9 @@ theorem exists_backwardSurvivor_chart_after_terminal_crossing
   change ((A x).append (ψ x) (hcross' x)).point i.castSucc hle _ = (Ξ x).val.val
   exact ((A x).append_point_before (ψ x) (hcross' x) i.castSucc hle le_rfl).trans (A x).endpoint_eq
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u v
 
@@ -312,5 +310,4 @@ theorem exists_first_event_trace_without_regularCrossing
     first le_rfl (hf.trans i.castSucc_lt_succ.le) ⟨q, ⟨B⟩⟩ B).trans
     ((A.append_point_before q hcross first le_rfl hf).trans hbirth)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

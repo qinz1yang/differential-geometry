@@ -1,19 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-/-!
-# Orthonormal pairs in a Euclidean plane: rotation, reflection, orientation sign
-
-Linear algebra for the circle-base frame construction (P1a). For pairs `x y : Fin 2 → W` in a real
-inner product space `W` of dimension two:
-
-* `planeRot θ y` rotates the pair `y` by the angle `θ`, `planeFlip y = (y₀, -y₁)`;
-* `planeDet x y = ⟪x₀, y₀⟫⟪x₁, y₁⟫ - ⟪x₀, y₁⟫⟪x₁, y₀⟫` is `±1` on orthonormal pairs
-  (`planeDet_sq_eq_one`);
-* an orthonormal pair `x` with `planeDet x y > 0` is the rotation of `y` by any angle with
-  `cos θ = ⟪x₀, y₀⟫`, `sin θ = ⟪x₀, y₁⟫` (`eq_planeRot_of_planeDet_pos`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,14 +11,11 @@ namespace DifferentialGeometry.Topology.VectorBundle
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-/-- Rotation of a pair of vectors by the angle `θ`. -/
 def planeRot (θ : ℝ) (y : Fin 2 → W) : Fin 2 → W :=
   ![Real.cos θ • y 0 + Real.sin θ • y 1, -Real.sin θ • y 0 + Real.cos θ • y 1]
 
-/-- Reflection of a pair: the second vector changes sign. -/
 def planeFlip (y : Fin 2 → W) : Fin 2 → W := ![y 0, -y 1]
 
-/-- The orientation determinant `⟪x₀, y₀⟫⟪x₁, y₁⟫ - ⟪x₀, y₁⟫⟪x₁, y₀⟫` of two pairs. -/
 def planeDet (x y : Fin 2 → W) : ℝ :=
   ⟪x 0, y 0⟫_ℝ * ⟪x 1, y 1⟫_ℝ - ⟪x 0, y 1⟫_ℝ * ⟪x 1, y 0⟫_ℝ
 
@@ -119,14 +103,12 @@ theorem planeDet_self {y : Fin 2 → W} (hy : Orthonormal ℝ y) : planeDet y y 
   simp only [planeDet, inner_self_of_orthonormal hy, inner_zero_one_of_orthonormal hy]
   ring
 
-/-- A linear map commutes with rotations of pairs. -/
 theorem map_planeRot {W' : Type*} [NormedAddCommGroup W'] [InnerProductSpace ℝ W']
     (L : W →ₗ[ℝ] W') (θ : ℝ) (y : Fin 2 → W) :
     (fun i => L (planeRot θ y i)) = planeRot θ (fun i => L (y i)) := by
   funext i
   fin_cases i <;> simp
 
-/-- Every point of the unit circle is `(cos θ, sin θ)`. -/
 theorem exists_cos_sin_eq {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1) :
     ∃ θ : ℝ, Real.cos θ = a ∧ Real.sin θ = b := by
   let z : ℂ := ⟨a, b⟩
@@ -142,7 +124,6 @@ theorem exists_cos_sin_eq {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1) :
 
 variable [FiniteDimensional ℝ W]
 
-/-- Expansion of a vector in an orthonormal pair of a plane. -/
 theorem eq_inner_smul_add_of_orthonormal (h2 : Module.finrank ℝ W = 2) {y : Fin 2 → W}
     (hy : Orthonormal ℝ y) (v : W) :
     v = ⟪y 0, v⟫_ℝ • y 0 + ⟪y 1, v⟫_ℝ • y 1 := by
@@ -153,7 +134,6 @@ theorem eq_inner_smul_add_of_orthonormal (h2 : Module.finrank ℝ W = 2) {y : Fi
   simp only [ob, OrthonormalBasis.coe_mk, Fin.sum_univ_two] at h
   exact h.symm
 
-/-- The first vector of an orthonormal pair has unit coordinates in another orthonormal pair. -/
 theorem inner_sq_add_inner_sq_eq_one (h2 : Module.finrank ℝ W = 2) {x y : Fin 2 → W}
     (hx : Orthonormal ℝ x) (hy : Orthonormal ℝ y) :
     ⟪x 0, y 0⟫_ℝ ^ 2 + ⟪x 0, y 1⟫_ℝ ^ 2 = 1 := by
@@ -211,8 +191,6 @@ theorem planeDet_ne_zero (h2 : Module.finrank ℝ W = 2) {x y : Fin 2 → W}
   rw [h] at this
   norm_num at this
 
-/-- An orthonormal pair `x` with positive orientation determinant against `y` is a rotation of
-`y`. -/
 theorem eq_planeRot_of_planeDet_pos (h2 : Module.finrank ℝ W = 2) {x y : Fin 2 → W}
     (hx : Orthonormal ℝ x) (hy : Orthonormal ℝ y) (hd : 0 < planeDet x y) {θ : ℝ}
     (hc : Real.cos θ = ⟪x 0, y 0⟫_ℝ) (hs : Real.sin θ = ⟪x 0, y 1⟫_ℝ) :

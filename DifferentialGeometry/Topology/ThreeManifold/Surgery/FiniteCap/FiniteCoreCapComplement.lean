@@ -25,11 +25,8 @@ variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, Injective (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 
-
 def finiteCapOpenInteriors : Set (FiniteCapQuotient hL hδ f hf hdisj) :=
   finiteCapInclusion hL hδ f hf hdisj '' {x : IndexedCaps ι L | ‖x.2.val‖ < L}
-
-
 
 theorem finiteCoreInclusion_range_eq_compl_openCaps :
     range (finiteCoreInclusion hL hδ f hf hdisj) =
@@ -49,8 +46,6 @@ theorem finiteCoreInclusion_range_eq_compl_openCaps :
       exact ⟨cuttingSphereAttachment hδ f hf hdisj ⟨b, y⟩,
         (finiteCapQuotient_coherence hL hδ f hf hdisj ⟨b, y⟩).symm⟩
     · exact hcore
-
-
 
 def finiteCoreHomeomorphCapComplement [Finite ι] [TopologicalSpace M] [T2Space M]
     (ho : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) :
@@ -76,7 +71,6 @@ theorem finiteCoreHomeomorphCapComplement_apply [Finite ι] [TopologicalSpace M]
     (ho : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) (p : cutCore f) :
     (finiteCoreHomeomorphCapComplement hL hδ f hdisj ho p).val =
       finiteCoreInclusion hL hδ f (fun i => (ho i).injective) hdisj p := rfl
-
 
 def finiteCoreComponentHomeomorphCapComplement [Finite ι] [TopologicalSpace M] [T2Space M]
     [LocallyPathConnectedSpace M]

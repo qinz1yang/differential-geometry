@@ -45,7 +45,6 @@ private theorem surjective_kernel_projection_iff
     obtain ⟨t,ht⟩ := hmem
     exact ⟨t,congrArg Prod.fst ht⟩
 
-
 theorem range_mfderiv_perturbationZero_inclusion {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i))
     (q : {q : (Fin n → ℝ) × E // q ∈ regularPerturbationDomain φ ∧ perturbationDifferential f φ q = 0}) :
@@ -93,7 +92,6 @@ theorem fderiv_perturbationDifferential_comp_inl {f : E → ℝ} {φ : Fin n →
     (hasFDerivAt_perturbationDifferential_parameter (hf.differentiable (by simp) q.2)
       (fun i => (hφ i).differentiable (by simp) q.2) q.1)
 
-
 theorem regular_perturbationZero_projection_iff {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i))
     (q : {q : (Fin n → ℝ) × E // q ∈ regularPerturbationDomain φ ∧ perturbationDifferential f φ q = 0}) :
@@ -127,7 +125,6 @@ theorem regular_perturbationZero_projection_iff {f : E → ℝ} {φ : Fin n → 
   rw [fderiv_perturbationDifferential_comp_inl hf hφ q.val]
   exact q.property.1.2
 
-
 theorem ae_nondegenerate_finitePerturbation {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i))
     [MeasurableSpace (Fin n → ℝ)] [BorelSpace (Fin n → ℝ)]
@@ -141,7 +138,6 @@ theorem ae_nondegenerate_finitePerturbation {f : E → ℝ} {φ : Fin n → E �
   let q : {q : (Fin n → ℝ) × E // q ∈ regularPerturbationDomain φ ∧ perturbationDifferential f φ q = 0} :=
     ⟨(p,x),⟨mem_univ _,hx⟩,hcrit⟩
   exact (regular_perturbationZero_projection_iff hf hφ q).mp (hp q rfl)
-
 
 theorem exists_relative_nondegenerate_finitePerturbation {f : E → ℝ} (hf : ContDiff ℝ ∞ f)
     {K U : Set E} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
@@ -160,7 +156,6 @@ theorem exists_relative_nondegenerate_finitePerturbation {f : E → ℝ} (hf : C
   have hxreg : (p,x) ∈ regularPerturbationDomain φ :=
     hreg (show (p,x) ∈ (univ ×ˢ K : Set ((Fin n → ℝ) × E)) from ⟨mem_univ p,hx⟩)
   exact hp x hxreg.2 hc
-
 
 theorem exists_arbitrarily_small_relative_nondegenerate_finitePerturbation
     {f : E → ℝ} (hf : ContDiff ℝ ∞ f) {K U : Set E}

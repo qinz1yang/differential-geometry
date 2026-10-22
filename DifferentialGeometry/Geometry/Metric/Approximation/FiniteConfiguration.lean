@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Filter
 
@@ -88,4 +88,4 @@ theorem PointedGHConverges.exists_subsequence_lift_configuration
     exact squeeze_zero (fun j => dist_nonneg) hbound
       (by simpa using hεzero.const_mul 3)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

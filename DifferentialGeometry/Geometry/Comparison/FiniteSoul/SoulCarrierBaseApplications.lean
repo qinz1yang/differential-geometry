@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
 
-/-!
-# Consumers of BASE-1b (lane CMS3-CARRIER, group G1)
-
-* `soulBase_of_slice_dim_one`: the one-dimensional base contract for a soul. A compact connected
-  one-dimensional totally geodesic `C^r` slice `S` (`r ≥ 2`) has the smooth carrier `AddCircle 1`
-  with `b : AddCircle 1 → M` of class `C^{r−1}`, injective, `range b = S`, and a left inverse
-  `R : M → AddCircle 1` of class `C^{r−1}` at every point of `S` (BASE-1a of CMS3-SLICE, then
-  BASE-1b);
-* `soulBase_closedGeodesic_mfderiv_injective`: the base map is an immersion (`dR ∘ db = id`), the
-  property that the LFR46 restatement (disposition D1) and EXIT-51 consume.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,9 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **The one-dimensional base contract.** A compact connected one-dimensional totally geodesic
-`C^r` slice has the circle carrier with a `C^{r−1}` injective base map onto it and a left inverse
-that is `C^{r−1}` at every point of the slice. -/
 theorem soulBase_of_slice_dim_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -52,8 +37,6 @@ theorem soulBase_of_slice_dim_one
   refine ⟨b, hb, hbinj, hbr.trans hSeq.symm, R, hRb, fun x hx => hR x ?_⟩
   rwa [← hSeq]
 
-/-- **The circle base map is an immersion**: `dR ∘ db = id` at every parameter, so `db` is
-injective. -/
 theorem soulBase_closedGeodesic_mfderiv_injective
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

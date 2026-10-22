@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
 
-/-!
-# Components of a compact one-dimensional set with half charts, WITHOUT a common base (lane S-BCF03)
-
-`SmoothCompactOneDomain_BCF` (the shared `K₃` kernel) needs ONE one-dimensional base `Bs` in
-which every half chart is relatively open: that is the right datum for the slim base, but not for a
-curve `Γ` of a TWO-dimensional base with corners (the extension of a half chart beyond an endpoint
-is not part of any natural one-dimensional base). The charts of `HalfChart_BCF.toChart` and their
-coordinate changes do not use `Bs`; this file gives each chart its own base `T ∪ π '' W` and
-records only what BCF03's partition needs (topological, no smoothness of the parametrizations):
-
-* `HalfChart_BCF.ofData_BCF`: a half chart of `T` from raw data with `π '' W ⊆ O`
-  (base `T ∪ π '' W`);
-* `contDiffOn_transition_two_BCF`: smooth coordinate changes between half charts with different
-  bases;
-* **`exists_components_of_halfCharts_BCF`**: a compact `T ⊆ H` with a half chart at every point
-  (each with its own base) is a finite disjoint union of arcs (injective, continuous on `[0, 1]`)
-  and loops (continuous injective on the circle), each relatively open in `T`; the points whose
-  chart coordinate vanishes are exactly the two endpoints of every arc and none on a loop.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -33,7 +13,6 @@ open DifferentialGeometry.Topology.Manifold.OneManifold
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **A half chart from raw data** (base `T ∪ π '' W`, so `relOpen` and `mem` are automatic). -/
 def HalfChart_BCF.ofData_BCF {T : Set H} (L : H →L[ℝ] ℝ) (κ : ℝ) (π : ℝ → H) (W V : Set ℝ)
     (O : Set H) (hW : IsOpen W) (hV : IsOpen V) (hVW : V ⊆ W) (hsm : ContDiffOn ℝ ∞ π W)
     (hcoord : ∀ t ∈ W, L (π t) + κ = t) (hπO : π '' W ⊆ O) (hO : IsOpen O)
@@ -65,7 +44,6 @@ def HalfChart_BCF.ofData_BCF {T : Set H} (L : H →L[ℝ] ℝ) (κ : ℝ) (π : 
 
 namespace HalfChart_BCF
 
-/-- **Smooth coordinate changes between half charts with different bases.** -/
 theorem contDiffOn_transition_two_BCF {Bs Bs' T : Set H} (d : HalfChart_BCF Bs T)
     (d' : HalfChart_BCF Bs' T) (y₀ y₀' : T) :
     ContDiffOn ℝ ∞ ((𝓡∂ 1) ∘ ((d.toChart y₀).symm ≫ₕ d'.toChart y₀') ∘ (𝓡∂ 1).symm)
@@ -103,7 +81,6 @@ theorem contDiffOn_transition_two_BCF {Bs Bs' T : Set H} (d : HalfChart_BCF Bs T
 
 end HalfChart_BCF
 
-/-- **Components of a compact set with half charts (each with its own base).** -/
 theorem exists_components_of_halfCharts_BCF {T : Set H} (hT : IsCompact T) (Bs : T → Set H)
     (d : ∀ y : T, HalfChart_BCF (Bs y) T) (hd : ∀ y : T, (y : H) ∈ (d y).O) :
     ∃ (n m : ℕ) (a : Fin n → ℝ → H) (l : Fin m → Circle → H),
@@ -146,7 +123,6 @@ theorem exists_components_of_halfCharts_BCF {T : Set H} (hT : IsCompact T) (Bs :
     change y ∈ connectedComponent (rep c) ↔ _
     rw [← ConnectedComponents.coe_eq_coe' (α := T), hrep c]
   have memU : ∀ y : T, y ∈ U (y : ConnectedComponents T) := fun y => (memU_iff _ y).mpr rfl
-  -- the chart coordinate of a point decides interior / boundary
   have hcoord : ∀ y : T, (𝓡∂ 1).IsInteriorPoint y ↔ 0 < (d y).L y + (d y).κ := fun y => by
     have hmem : (d y).toChart y ∈ atlas (EuclideanHalfSpace 1) T :=
       chart_mem_atlas (EuclideanHalfSpace 1) y

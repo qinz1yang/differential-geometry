@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -55,7 +55,6 @@ private local instance avrMeasurable : MeasurableSpace M := borel M
 private local instance avrBorel : BorelSpace M := ⟨rfl⟩
 private local instance avrIsManifoldOne : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 def normalizedBallVolumeRatio (g : SmoothRiemannianMetric I M) (p : M)
     (r : ℝ) : ℝ≥0∞ :=
@@ -209,7 +208,6 @@ theorem normalizedBallVolumeRatio_le_one
     (avr_denominator_ne_top _ _)).mpr
   rw [one_mul]
   exact (riemannianBallOf_volume_bishop_nonnegative g hcomplete hRic p).2 r hr
-
 
 theorem asymptoticVolumeRatio_le_one
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
@@ -427,6 +425,6 @@ theorem asymptoticVolumeRatio_basepoint_eq
 
 end Basepoint
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

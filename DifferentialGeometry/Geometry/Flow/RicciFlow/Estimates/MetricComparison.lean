@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Metric.Family.Comparison
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -14,7 +14,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 
@@ -419,9 +419,9 @@ theorem complete_of_ricBound
     intro x v
     simpa only [Real.exp_neg] using hequiv x v
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open scoped Manifold ContDiff
 
@@ -454,9 +454,9 @@ theorem metric_inner_antitoneOn_of_ricci_nonnegative_interior
     have hs' : s ∈ Set.Ioo a b := by simpa only [interior_Icc] using hs
     exact mul_nonpos_of_nonpos_of_nonneg (by norm_num) (hRic s hs' x v)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
@@ -485,9 +485,9 @@ theorem complete_at_earlier_time_of_ricci_nonnegative
       S hS hslab hreg hRic x v
   simpa only [one_mul] using hanti hs ⟨hs.1.trans hs.2, le_rfl⟩ hs.2
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
@@ -545,4 +545,4 @@ theorem complete_of_curvature_bound
     (fun r hr x v => ricci_quadratic_form_bound_of_solution_curvature_bound
       S x v (hcurv r hr x)) hs ht hcomplete
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

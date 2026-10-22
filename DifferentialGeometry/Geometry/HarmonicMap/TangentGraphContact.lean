@@ -209,8 +209,6 @@ private theorem transverse_regular_pair_of_graph_height_derivatives_ne
   rw [hD₁, hD₂] at hz
   simpa only [map_add, map_neg, ContinuousLinearMap.comp_apply] using hz
 
-/-- At the original nontransverse collision, the two chart heights have the same
-value and derivative in their common projection coordinates. -/
 theorem chart_height_difference_value_fderiv_zero_of_nontransverse_collision
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M]

@@ -130,7 +130,6 @@ theorem hasDerivAt_scalarH1PiToContinuous {ι : Type*} [Fintype ι]
   intro i
   exact hasDerivAt_scalarH1ToContinuous g (u i) x
 
-
 private theorem deriv_scalarH1ToContinuous_three
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (u : TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)) :
@@ -240,7 +239,6 @@ theorem hasDerivAt_deriv_scalarH1PiToContinuous {ι : Type*} [Fintype ι]
   exact hasDerivAt_deriv_scalarH1ToContinuous g (u i) x
 
 end AddCircle
-
 
 noncomputable section
 open scoped Manifold ContDiff

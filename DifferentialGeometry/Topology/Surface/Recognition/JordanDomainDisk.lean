@@ -3,8 +3,6 @@ import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 import DifferentialGeometry.Topology.Manifold.StereographicChart
 
-/-! # Compact domains with a Jordan frontier -/
-
 set_option autoImplicit false
 
 open Set Metric Function

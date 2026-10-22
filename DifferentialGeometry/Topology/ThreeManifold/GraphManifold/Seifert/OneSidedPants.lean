@@ -2,35 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleS
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-# The pants piece of the one-sided slab
-
-Lane MD3, T5. In the blow-down picture of the one-sided model slab (`OneSidedSlab.lean`) the pants
-piece is the round annulus `1 ≤ |z| ≤ √3` minus the open disc `|z - 7i/5| < 1/5`, `ospSlab`. It is
-the slab `[0, 1]` of `ospHeight = U F / G` on `ospDom = {Im z < 123/70}`, with
-`U = |z|² - 1`, `F = |z - 7i/5|² - 1/25`, `G = 246/25 - 28/5 Im z = 2 (F + 2 - U)`
-(`ospHeight_mem_Icc_iff`). Its `x`-derivative is `x · 2 (F + U) / G` (`hasFDerivAt_ospHeight`),
-so critical points in the slab lie on the imaginary axis, where the derivative is
-`N (Im z) / G²` for the quartic `ospN`; `ospN` has no zero on `[-2, -1] ∪ [8/5, 7/4]` and is
-strictly decreasing on `[1, 6/5]` (derivative `P'' G < 0`), with one zero `ospT`. So `ospSaddle =
-i ospT` is the only critical point (`fderiv_ospHeight_eq_zero_iff`); its Hessian is
-`diag (2 (F + U) / G, P'' / G)` (`fderiv_fderiv_ospHeight_saddle_apply`), nondegenerate of index
-one. The slab is compact and connected (radial segments to the two circles of the annulus,
-`isConnected_ospSlab`) and its lower level is the two circles, so lane MD2's uniqueness gives a
-diffeomorphism from the pants model onto the slab, outer circle to level `1` (`exists_ospPants`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def ospU (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2 - 1
 
@@ -773,4 +755,4 @@ theorem exists_ospPants :
 
 end Pants
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

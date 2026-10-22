@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalStayCXP6SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelsNoJ10P6JG3
 
-/-!
-# c⋆ 版 `hstayLoc` 的 prefix 帧逐点接线（O-CH11-SLTPROD G3b，后缀 `_P6SP`）
-
-G3 `stay_cstar_of_firstExit_P6SP`（CXJD 跨 slab first-exit，逐点 `Cball := R_σ(z)/R`）是 `H` 帧、整窗 trace
-形。G1 `hstayLoc`（c⋆ 档，`hslabsLoc_cstar_of_hgood_P6SP` 的 binder）是 kernel 帧逐点形：起点 `z` 在
-incoming 帧、trace 是 `K.prefixAt j.castSucc` 的 prefix trace、guard 用 incoming 标量。本文件给逐点接线：
-* `exists_trace_transport_P6SP` / `ofPrefix_point_heq_P6SP`（PROVED，trace 帧搬运）；
-* `ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP`（PROVED ⇐ CXJD 结构输入 + 数值）：G1 `hstayLoc`
-  （c⋆ 档）的逐点结论。
-序列层（`∀ Rad B, ∀ᶠ n` 包装 + eventual 数值 `ℓ`、`K`、`hnum`、`hρL`）未做（见 state HANDOVER）。
-**不声称 J10 已去。**
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,16 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- trace 末端指标 / 端点的搬运（`_P6SP`，PROVED）：`l = l'`、`HEq x x'` ⇒ 同点 trace。 -/
 theorem exists_trace_transport_P6SP {H : ObservedHistory.{u}} {f l l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)
     (hl : l = l') (hx : HEq x x') (A : BackwardPointTrace H f l hle x) :
@@ -40,7 +26,6 @@ theorem exists_trace_transport_P6SP {H : ObservedHistory.{u}} {f l l' : Fin (H.e
   obtain rfl := eq_of_heq hx
   exact ⟨A, fun _ _ _ _ => rfl⟩
 
-/-- prefix trace 搬到 `K` 帧后的点与原 prefix 点 HEq（`_P6SP`，PROVED，指标值相等即可）。 -/
 theorem ofPrefix_point_heq_P6SP (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     {first last : Fin ((K.prefixAt k).eventCount + 1)} {hle : first ≤ last}
     {x : ((K.prefixAt k).stage last).Carrier}
@@ -56,19 +41,12 @@ theorem ofPrefix_point_heq_P6SP (K : RetainedCoreHistory.{u}) (k : Fin (K.eventC
   subst hm'
   rfl
 
-/-- **G3b：prefix 帧逐点 c⋆ stay（`_P6SP`，PROVED ⇐ CXJD 结构输入 + 数值）**：anchor / kernel 帧
-（`K.prefixAt j.castSucc` 的 prefix trace `Btr`，起点 `z ∈ B(yG, D/√R)`，前 slab `i` 内时刻 `v'`）：
-c⋆ guard `(t − v')·max(Cg·R, R_G(t, z)) ≤ c⋆`（incoming 标量，= G1 `hstayLoc` 的 c⋆ 档 guard）⇒ 对与
-`Btr.point i.castSucc` HEq 的 `stageAt v'` 点 `x`，`d_{v'}(seed(v'), x) ≤ d_σ(seed, y) + L/√R`（= G1
-`hstayLoc` 的逐点结论）。证明：prefix trace → `K` trace（`backwardPointTraceOfPrefix`）→ `restrictFirst` 到
-`activeStage v'` → 末端搬到 `activeStage σ`；incoming ↔ stage 换算（JG3 helper）；喂 G3
-`stay_cstar_of_firstExit_P6SP`（`a := v'`）。`hprotC` 对所有以 `z` 为端点的 trace 量化。 -/
 theorem ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T Kc ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (hσt : (σ : ℝ) = t) (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -208,4 +186,4 @@ theorem ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP {eps C1' C2' : ℝ} 
   rw [hxA]
   exact hd
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

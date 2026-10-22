@@ -72,7 +72,6 @@ theorem mem_locallyNilpotentSubmodule_iff {M : ModuleCat R} (f : M ⟶ M)
     x ∈ locallyNilpotentSubmodule f ↔ ∃ k : ℕ, (f^[k]) x = 0 :=
   Iff.rfl
 
-
 theorem isLocallyNilpotent_of_span
     {M : ModuleCat R} (f : M ⟶ M) (S : Set M)
     (hspan : Submodule.span R S = ⊤)
@@ -112,7 +111,6 @@ theorem locallyNilpotent_cyclesMap_of_f
             (HomologicalComplex.cyclesMap_i (K := K) (L := K)
               (i := n) (φ := T))) w
   rw [hiterate, hk]
-
 
 theorem locallyNilpotent_homologyMap_of_cyclesMap
     (T : K ⟶ K) (n : ℕ)
@@ -173,8 +171,6 @@ theorem exact_of_homotopic_id_of_degreewiseLocallyNilpotent
     (hT : ∀ n : ℕ, ModuleEndomorphism.IsLocallyNilpotent (T.f n)) :
     ∀ n : ℕ, K.ExactAt n :=
   fun n ↦ exactAt_of_homotopic_id_of_locallyNilpotent T h n (hT n)
-
-
 
 noncomputable def chainCokernelSequence
     {A B : ChainComplex (ModuleCat R) ℕ} (i : A ⟶ B) :

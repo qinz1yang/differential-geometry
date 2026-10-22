@@ -9,7 +9,6 @@ import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
 import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

@@ -7,7 +7,6 @@ open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -29,7 +28,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 lemma covGrad_l2Inner_self_eq_neg_rawConnLap_inner_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1 + 1)
@@ -44,7 +42,6 @@ lemma covGrad_l2Inner_self_eq_neg_rawConnLap_inner_covariantTensor
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_covariantTensor (I := I) (M := M) g (s + 1)
     (covGrad (I := I) (M := M) g 0 s S)
     (covGrad (I := I) (M := M) g 0 s S)
-
 
 lemma covGrad_rawConnLap_l2Inner_covGrad_eq_neg_normSq_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
@@ -62,7 +59,6 @@ lemma covGrad_rawConnLap_l2Inner_covGrad_eq_neg_normSq_covariantTensor
   rw [hΔS_def]
   rw [tensorL2Norm_sq_toFun (I := I) (M := M) g 0 s
     (rawTensorConnLapSmooth (I := I) g 0 s S)]
-
 
 lemma rawConnLap_l2Inner_covGrad_split_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
@@ -93,7 +89,6 @@ lemma rawConnLap_l2Inner_covGrad_split_covariantTensor
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) (ΔGS - GΔ) GS)]
   rw [hGΔ_def, hGS_def]
   rw [covGrad_rawConnLap_l2Inner_covGrad_eq_neg_normSq_covariantTensor (I := I) (M := M) g s S]
-
 
 theorem weitzenbock_integrated_covGrad_l2_normSq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :

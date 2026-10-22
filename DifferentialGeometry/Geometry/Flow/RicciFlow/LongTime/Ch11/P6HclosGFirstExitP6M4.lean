@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HclosFirstExit_P6L4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVGlobalP6M3
 
-/-!
-# DF-1 `hclosG` ⇐ 首出时刻 + K0 种子 + pinching + U 端条件标量界（O-CH11-P6ANCH4 G2，后缀 `_P6M4`）
-
-* **`hclosG_of_firstExit_P6M4`**：结论逐字 = `hUVG_of_selection_P6M3` 的 `hclosG` binder（= P6CG
-  `hUVG_of_selection_Cg_P6S3` / `false_of_selection_eventSlab_late(HI)_closed_Cg_P6S3`
-  的 `hclosG`，逐字同形）。
-  前提：selection 自带 `hwin`、`hL`；Dist / HDISTC 同款数据 `hsmall`（K0，`(Tn, pT, r)`）、`hclock`
-  （`aSeed = Tn − r²`）、`R r² → ∞`、`hlate`、Hamilton–Ivey `hpin`；**唯一残余 `hscalU`**：U 端
-  `B_s(x, 1/√(CQ))` 上 `R ≤ C Q`（`Q = R(v, w)`，`1 ≤ C`），只在窗 `[v − B/Q, v]` 内 **x 已 seed-Good**
-  （`d_s(O_j, x) ≤ d_σ + L/√R`）的时刻要求，常数 `C` 依赖 `(Rad, B, σ₁, σ₂, Dw, Dd)`。
-  证明 = `seed_closure_firstExit_P6L4`（`firstExit_distance_P6M4` 的实例）逐 history；窗在 hclosG 自带的
-  `time j'⁻ < τ` guard 内 ⇒ 单 slab，无 event 跨越。DF-1 的覆盖问题（`K(ρ)` 随半径变）消失；
-  `hcover`（`hclosC_of_cover_P6M3`）路线被绕过。
-* `hclosC_of_hclosG_P6M4`：全局 ⇒ 条件形（`map φ atTop ≤ atTop`），结论逐字 = `hUVC_of_selection_P6M3`
-  的 `hclosC` binder。
-* 深度溢出的精确去向 = `hscalU`（G3：逐点 `HasSpatialCanonicalTimeControl` 只控深度 `≲ 1/(Ctime C₂ Q)`，
-  SLT `Bw` 无界）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,15 +8,13 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **DF-1 `hclosG` ⇐ 首出时刻（`_P6M4`）**：结论逐字 = `hUVG_of_selection_P6M3` 的 `hclosG` binder；
-唯一残余 = U 端条件标量界 `hscalU`（深度 `B/Q`、条件于 seed-Good）。 -/
 theorem ObservedHistory.hclosG_of_firstExit_P6M4 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -44,7 +23,7 @@ theorem ObservedHistory.hclosG_of_firstExit_P6M4 (Kh : ℕ → ObservedHistory.{
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -160,7 +139,6 @@ theorem ObservedHistory.hclosG_of_firstExit_P6M4 (Kh : ℕ → ObservedHistory.{
     hrn hLn hwseed hx hτ hτv hτ1 hv2 haτ hvT hQτ
     (hn j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx)
 
-/-- **全局 ⇒ 条件形（`_P6M4`）**：`hclosG` ⇒ `hUVC_of_selection_P6M3` 的 `hclosC` binder 逐字。 -/
 theorem ObservedHistory.hclosC_of_hclosG_P6M4 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -231,4 +209,4 @@ theorem ObservedHistory.hclosC_of_hclosG_P6M4 (Kh : ℕ → ObservedHistory.{u})
   intro Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd _hT _hKc _htr
   exact Filter.Eventually.filter_mono hφ.tendsto_atTop (hclosG Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

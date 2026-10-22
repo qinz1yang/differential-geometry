@@ -1,39 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FourPoint
 import DifferentialGeometry.Geometry.Metric.RadialConeData
 
-/-!
-# Chords of rays under nonnegative four-point comparison
-
-Tier T1 ("RayChord") of the Tits-cone producer of chapter 13: steps I1–I4 of the design
-`docs/geometrization/chapter13/design-tits-cone-20261004.md` (§2, frozen interface §4), the metric
-form of the blueprint's LFR55–LFR56 (`docs/geometrization/blueprint/master207A.tex:29600–29926`).
-
-A ray from `q` is a map `γ : ℝ≥0 → Y` with `Isometry γ ∧ γ 0 = q`; it is written inline, so no
-predicate is introduced. Throughout, `Y` satisfies `fourPointComparison 0 univ`, and
-`K(x, y) = radialConeKernel q x y = (|qx|² + |qy|² - |xy|²) / 2`.
-
-* I1 `radialConeKernel_le_mul_of_segment`: along a segment from `q`, `K` is sub-proportional.
-  This is the κ = 0 quadratic side comparison `quadratic_side_comparison_of_fourPointComparison`
-  (`FourPoint.lean:72`) rewritten in the kernel.
-* `mul_mul_radialConeKernel_le_of_ray`: the normalized kernel `K(γ s, σ u) / (s u)`, the cosine of
-  the Euclidean comparison angle at `q`, is monotone in both radii; equivalently the comparison angle
-  is antitone (`metricComparisonAngle_le_of_ray`).
-* I2 `antitoneOn_dist_div_of_ray`: the chord quotient `d(γ t, σ t) / t` is antitone on `t > 0`, and
-  it converges to its infimum `rayChordLimit γ σ` (`tendsto_dist_div_rayChordLimit`). More generally
-  `d(γ (a t), σ (b t)) / t` is antitone in `t` (`antitoneOn_dist_mul_div_of_ray`).
-* I3 `tendsto_dist_mul_div_of_ray`: the cosine law at infinity,
-  `d(γ (a t), σ (b t)) / t → √((a - b)² + a b ρ∞²)` for all radii `a, b ≥ 0`, with
-  `ρ∞ = rayChordLimit`.
-  The comparison angle converges to the limit angle `θ∞ = arccos (1 - ρ∞² / 2)`
-  (`tendsto_metricComparisonAngle_of_ray`), and the limit is the Euclidean cone chord
-  `√(a² + b² - 2 a b cos θ∞)` (`sqrt_rayChord_eq_sqrt_cos`).
-* I4 `sqrt_le_dist_mul_div_of_ray`: the limit chord never exceeds the quotient at any scale `t > 0`.
-* The limit chord is homogeneous (`sqrt_rayChord_mul_left`), and on (ray, radius) pairs it is
-  symmetric, vanishes on the diagonal and satisfies the triangle inequality
-  (`sqrt_rayChord_comm`, `sqrt_rayChord_self`, `sqrt_rayChord_triangle`), so it is a
-  pseudo-distance.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,19 +8,14 @@ noncomputable section
 open Set Filter
 open scoped NNReal Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {Y : Type*} [MetricSpace Y]
 
-/-- The asymptotic chord `inf_{t>0} d(γ t, σ t) / t` of two maps `ℝ≥0 → Y`. For two rays from a
-common point of a space with `fourPointComparison 0 univ` it is the limit of `d(γ t, σ t) / t`
-(`tendsto_dist_div_rayChordLimit`). -/
 def rayChordLimit (γ σ : ℝ≥0 → Y) : ℝ :=
   ⨅ t : {t : ℝ≥0 // 0 < t}, dist (γ t) (σ t) / (t : ℝ)
-
-/-! ## The infimum -/
 
 theorem rayChordLimit_le (γ σ : ℝ≥0 → Y) {t : ℝ≥0} (ht : 0 < t) :
     rayChordLimit γ σ ≤ dist (γ t) (σ t) / (t : ℝ) :=
@@ -72,8 +34,6 @@ theorem rayChordLimit_comm (γ σ : ℝ≥0 → Y) : rayChordLimit γ σ = rayCh
 theorem rayChordLimit_self (γ : ℝ≥0 → Y) : rayChordLimit γ γ = 0 := by
   simp [rayChordLimit]
 
-/-! ## Rays -/
-
 theorem dist_of_ray {q : Y} {γ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (t : ℝ≥0) :
     dist q (γ t) = t := by
   rw [← hγ.2, hγ.1.dist_eq, NNReal.dist_eq, NNReal.coe_zero, zero_sub, abs_neg,
@@ -89,16 +49,11 @@ theorem rayChordLimit_le_two {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ 
   rw [NNReal.coe_one, div_one] at h
   exact h.trans h2
 
-/-- The kernel of two points on rays from `q`, through their distance. -/
 theorem radialConeKernel_of_ray {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q)
     (hσ : Isometry σ ∧ σ 0 = q) (s u : ℝ≥0) :
     radialConeKernel q (γ s) (σ u) = ((s : ℝ) ^ 2 + (u : ℝ) ^ 2 - dist (γ s) (σ u) ^ 2) / 2 := by
   rw [radialConeKernel, dist_of_ray hγ, dist_of_ray hσ]
 
-/-! ## I1: the kernel along segments and rays -/
-
-/-- I1 (metric LFR55): if `z` lies on a segment from `q` to `b` at fraction `t`, then
-`K(z, v) ≤ t K(b, v)` for every `v`. -/
 theorem radialConeKernel_le_mul_of_segment (hcomp : fourPointComparison 0 (univ : Set Y))
     {q b z : Y} (v : Y) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
     (hqz : dist q z = t * dist q b) (hzb : dist z b = (1 - t) * dist q b) :
@@ -109,7 +64,6 @@ theorem radialConeKernel_le_mul_of_segment (hcomp : fourPointComparison 0 (univ 
   rw [dist_comm v q] at h
   linarith
 
-/-- I1 along a ray: `t K(γ s, v) ≤ s K(γ t, v)` for `s ≤ t`. -/
 theorem mul_radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
     {γ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (v : Y) {s t : ℝ≥0} (hst : s ≤ t) :
     (t : ℝ) * radialConeKernel q (γ s) v ≤ s * radialConeKernel q (γ t) v := by
@@ -130,8 +84,6 @@ theorem mul_radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Se
           mul_le_mul_of_nonneg_left h htR.le
       _ = s * radialConeKernel q (γ t) v := by field_simp
 
-/-- Monotonicity of the normalized kernel `K(γ s, σ u) / (s u)` (the cosine of the comparison angle
-at `q`) in both radii, in multiplied-out form. -/
 theorem mul_mul_radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     {s s' u u' : ℝ≥0} (hs : s ≤ s') (hu : u ≤ u') :
@@ -149,9 +101,6 @@ theorem mul_mul_radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ 
         mul_le_mul_of_nonneg_left h2 (NNReal.coe_nonneg s)
     _ = s * u * radialConeKernel q (γ s') (σ u') := by ring
 
-/-! ## Two-sided bounds for the kernel and the distance -/
-
-/-- Upper bound for the kernel by the limit chord: `K(γ s, σ u) ≤ s u (1 - ρ∞² / 2)`. -/
 theorem radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     (s u : ℝ≥0) :
@@ -184,7 +133,6 @@ theorem radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y)
         _ = (M : ℝ) * M * (s * u * (1 - rayChordLimit γ σ ^ 2 / 2)) := by ring
     exact le_of_mul_le_mul_left hchain (mul_pos hMR hMR)
 
-/-- Lower bound for the kernel by the chord at a smaller radius `m ≤ s, u`. -/
 theorem le_radialConeKernel_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     {m s u : ℝ≥0} (hm : 0 < m) (hms : m ≤ s) (hmu : m ≤ u) :
@@ -204,7 +152,6 @@ theorem le_radialConeKernel_of_ray (hcomp : fourPointComparison 0 (univ : Set Y)
       _ ≤ m * m * radialConeKernel q (γ s) (σ u) := hK
   exact le_of_mul_le_mul_left hchain (mul_pos hmR hmR)
 
-/-- Lower bound for distances on two rays: `(s - u)² + s u ρ∞² ≤ d(γ s, σ u)²`. -/
 theorem sub_sq_add_mul_rayChordLimit_sq_le_dist_sq (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     (s u : ℝ≥0) :
@@ -213,8 +160,6 @@ theorem sub_sq_add_mul_rayChordLimit_sq_le_dist_sq (hcomp : fourPointComparison 
   rw [radialConeKernel_of_ray hγ hσ] at h
   linarith
 
-/-- Upper bound for distances on two rays through the chord at a smaller radius `m ≤ s, u`:
-`d(γ s, σ u)² ≤ (s - u)² + s u (d(γ m, σ m) / m)²`. -/
 theorem dist_sq_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     {m s u : ℝ≥0} (hm : 0 < m) (hms : m ≤ s) (hmu : m ≤ u) :
@@ -223,9 +168,6 @@ theorem dist_sq_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
   rw [radialConeKernel_of_ray hγ hσ] at h
   linarith
 
-/-! ## I2: monotonicity and convergence of the chord quotient -/
-
-/-- I2: the chord quotient of two rays is antitone on `t > 0`. -/
 theorem antitoneOn_dist_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q) :
     AntitoneOn (fun t : ℝ≥0 => dist (γ t) (σ t) / (t : ℝ)) (Ioi 0) := by
@@ -241,7 +183,6 @@ theorem antitoneOn_dist_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y)
   rw [div_le_iff₀ htR]
   linarith
 
-/-- The chord quotient of two rays converges to its infimum `rayChordLimit`. -/
 theorem tendsto_dist_div_rayChordLimit (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q) :
     Tendsto (fun t : ℝ≥0 => dist (γ t) (σ t) / (t : ℝ)) atTop (𝓝 (rayChordLimit γ σ)) := by
@@ -255,7 +196,6 @@ theorem tendsto_dist_div_rayChordLimit (hcomp : fourPointComparison 0 (univ : Se
     exact (antitoneOn_dist_div_of_ray hcomp hγ hσ (show t₀ ∈ Ioi 0 from ht₀)
       (show t ∈ Ioi 0 from ht₀.trans_le ht) ht).trans_lt hlt
 
-/-- The rescaled distance `d(γ (a t), σ (b t)) / t` is antitone on `t > 0` (as `D_R` in LFR56). -/
 theorem antitoneOn_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     (a b : ℝ≥0) :
@@ -263,7 +203,6 @@ theorem antitoneOn_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Se
   intro s hs t ht hst
   have hsR : (0 : ℝ) < s := hs
   have htR : (0 : ℝ) < t := ht
-  -- `t² K_s ≤ s² K_t` for the kernels at the two scales
   have hK : (t : ℝ) ^ 2 * radialConeKernel q (γ (a * s)) (σ (b * s)) ≤
       (s : ℝ) ^ 2 * radialConeKernel q (γ (a * t)) (σ (b * t)) := by
     rcases (zero_le : (0 : ℝ≥0) ≤ a).eq_or_lt with ha | ha
@@ -284,7 +223,6 @@ theorem antitoneOn_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Se
   have hs2 := radialConeKernel_of_ray hγ hσ (a * s) (b * s)
   have ht2 := radialConeKernel_of_ray hγ hσ (a * t) (b * t)
   push_cast at hs2 ht2
-  -- compare the squares `d_t² s² ≤ d_s² t²`
   have hsq : (dist (γ (a * t)) (σ (b * t)) * s) ^ 2 ≤ (dist (γ (a * s)) (σ (b * s)) * t) ^ 2 := by
     rw [hs2, ht2] at hK
     nlinarith [hK]
@@ -293,9 +231,6 @@ theorem antitoneOn_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Se
   rw [div_le_div_iff₀ htR hsR]
   linarith
 
-/-! ## I3 and I4: the cosine law at infinity -/
-
-/-- I4: domination — the limit chord never exceeds the rescaled distance. -/
 theorem sqrt_le_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     (a b t : ℝ≥0) (ht : 0 < t) :
@@ -312,14 +247,13 @@ theorem sqrt_le_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y
   rw [hid]
   exact h
 
-/-- I3: the cosine law at infinity, for all radii (zero included). -/
 theorem tendsto_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     (a b : ℝ≥0) :
     Tendsto (fun t : ℝ≥0 => dist (γ (a * t)) (σ (b * t)) / (t : ℝ)) atTop
       (𝓝 (Real.sqrt (((a : ℝ) - b) ^ 2 + a * b * rayChordLimit γ σ ^ 2))) := by
   rcases (zero_le : (0 : ℝ≥0) ≤ min a b).eq_or_lt with hm | hm
-  · -- one radius vanishes: the quotient is constant for `t > 0`
+  ·
     have key : ∀ t : ℝ≥0, 0 < t → dist (γ (a * t)) (σ (b * t)) / (t : ℝ) =
         Real.sqrt (((a : ℝ) - b) ^ 2 + a * b * rayChordLimit γ σ ^ 2) := by
       intro t ht
@@ -362,9 +296,6 @@ theorem tendsto_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y
       rw [hid]
       exact h
 
-/-! ## The limit angle -/
-
-/-- The comparison angle at `q` of two points on rays is antitone in both radii. -/
 theorem metricComparisonAngle_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     {s s' u u' : ℝ≥0} (hs : 0 < s) (hss' : s ≤ s') (hu : 0 < u) (huu' : u ≤ u') :
@@ -385,8 +316,6 @@ theorem metricComparisonAngle_le_of_ray (hcomp : fourPointComparison 0 (univ : S
   have h := mul_mul_radialConeKernel_le_of_ray hcomp hγ hσ hss' huu'
   linarith
 
-/-- The comparison angle at `q` of `γ (a t)` and `σ (b t)` converges to the limit angle
-`arccos (1 - ρ∞² / 2)` (`a, b > 0`). -/
 theorem tendsto_metricComparisonAngle_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     {a b : ℝ≥0} (ha : 0 < a) (hb : 0 < b) :
@@ -414,7 +343,6 @@ theorem tendsto_metricComparisonAngle_of_ray (hcomp : fourPointComparison 0 (uni
   push_cast
   field_simp
 
-/-- The cosine of the limit angle is `1 - ρ∞² / 2`. -/
 theorem cos_arccos_rayChordLimit {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q)
     (hσ : Isometry σ ∧ σ 0 = q) :
     Real.cos (Real.arccos (1 - rayChordLimit γ σ ^ 2 / 2)) = 1 - rayChordLimit γ σ ^ 2 / 2 := by
@@ -422,7 +350,6 @@ theorem cos_arccos_rayChordLimit {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry
   have h2 := rayChordLimit_le_two hγ hσ
   exact Real.cos_arccos (by nlinarith) (by nlinarith)
 
-/-- The limit chord is the Euclidean cone chord of the limit angle `θ∞ = arccos (1 - ρ∞² / 2)`. -/
 theorem sqrt_rayChord_eq_sqrt_cos {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q)
     (hσ : Isometry σ ∧ σ 0 = q) (a b : ℝ≥0) :
     Real.sqrt (((a : ℝ) - b) ^ 2 + a * b * rayChordLimit γ σ ^ 2) =
@@ -432,9 +359,6 @@ theorem sqrt_rayChord_eq_sqrt_cos {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometr
   congr 1
   ring
 
-/-! ## The limit chord on (ray, radius) pairs -/
-
-/-- Homogeneity of the cone chord in the radii. -/
 theorem sqrt_rayChord_mul_left (ρ : ℝ) (a b c : ℝ≥0) :
     Real.sqrt ((((c * a : ℝ≥0) : ℝ) - (c * b : ℝ≥0)) ^ 2 + (c * a : ℝ≥0) * (c * b : ℝ≥0) * ρ ^ 2) =
       c * Real.sqrt (((a : ℝ) - b) ^ 2 + a * b * ρ ^ 2) := by
@@ -454,7 +378,6 @@ theorem sqrt_rayChord_self (γ : ℝ≥0 → Y) (a : ℝ≥0) :
     Real.sqrt (((a : ℝ) - a) ^ 2 + a * a * rayChordLimit γ γ ^ 2) = 0 := by
   simp [rayChordLimit_self]
 
-/-- The triangle inequality for the limit chord of rays. -/
 theorem rayChordLimit_triangle (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ τ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     (hτ : Isometry τ ∧ τ 0 = q) :
@@ -465,7 +388,6 @@ theorem rayChordLimit_triangle (hcomp : fourPointComparison 0 (univ : Set Y))
       rw [← add_div]
       exact div_le_div_of_nonneg_right (dist_triangle _ _ _) (NNReal.coe_nonneg t)
 
-/-- The triangle inequality for the cone chord on (ray, radius) pairs. -/
 theorem sqrt_rayChord_triangle (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ τ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     (hτ : Isometry τ ∧ τ 0 = q) (a b c : ℝ≥0) :
@@ -479,4 +401,4 @@ theorem sqrt_rayChord_triangle (hcomp : fourPointComparison 0 (univ : Set Y))
       rw [← add_div]
       exact div_le_div_of_nonneg_right (dist_triangle _ _ _) (NNReal.coe_nonneg t)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

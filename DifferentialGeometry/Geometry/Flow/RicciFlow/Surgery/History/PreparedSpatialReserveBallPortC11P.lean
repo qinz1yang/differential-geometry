@@ -2,37 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NativeObservationCertificates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentCaptureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11X
-
-/-!
-# S-CH11-FIX9 port of astra `PreparedSpatialReserveBall`（`PortC11P`）
-
-来源：donor `PreparedSpatialReserveBall.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* 缺 import：donor 用的 `IncomingSlab.scalar_le_four_mul_max_of_gradient_bound_at_time_of_max_pos`
-  在树内只在 `Surgery/Topology/SlabGradientScalarControlC11X`（宿主 `SlabGradientScalarControl`
-  保持不变，astra 新增的两个定理由 O-CH11-FIX3 的 EXT 副本提供；其文档点名了本模块是直接用户）→
-  加 `import …SlabGradientScalarControlC11X`；
-* `hspace` 里 `exact le_of_lt hx`：目标是闭球成员、`hx` 是开球成员，`le_of_lt` 的 `?a < ?b` 对
-  成员关系统一不了（`hx.le` 同样）→ 显式 `show riemannianEDistOf … y x < ENNReal.ofReal b from hx`
-  再 `.le`。
-
-原路径 `PreparedSpatialReserveBall` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Any low-scalar center uses the retained own-threshold estimates at its
-actual metric. The positive own threshold pays the gradient maximum condition. -/
 theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_of_scalar_le
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -124,4 +105,4 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
     W.oldNativeRecords hcan hscale hphi hpinch hut hb rfl hlast y
     hslabs hcurrent hfinal (by linarith) (le_refl M) hspace htimeScale hpinchScale hlarge
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

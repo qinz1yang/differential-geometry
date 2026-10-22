@@ -1,27 +1,16 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksGroup
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksProtected
-
-/-!
-# Derived actual stars of a terminal mixed stage
-
-At a nonfrozen pants center, the inner seams with a solid left endpoint form a finite actual
-star. Terminality makes their filling distances at least two. Primitive cone coordinates
-give its actual selected Seifert block, whose grouped compact component is good, including
-zero arms and zero ports. Host self seams are omitted from the selected arm set.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksGroup
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksProtected
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -131,4 +120,4 @@ theorem relativeCentreGroupBlock_isGood :
         (σ.selectedStar_pairing_pos (σ.relativeCentreGroup ht c hi hc)))).block.IsGoodBlock := by
   exact σ.relativeCentreData_good ht c hi hc _ _
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-/-!
-# LC43 and the compact alternative of LC38
-
-Blueprint LC43 (master207A:21886) and LC38 (master207A:21622), compact alternative of the
-LC37 packet.
-
-* `partialDiffeomorph_target_eq_univ_of_compactSpace`, `exists_diffeomorph_of_compactSpace`:
-  a smooth embedding (partial diffeomorphism defined on all of `N`) of a nonempty compact
-  manifold into a connected Hausdorff manifold of the same dimension is onto, hence a
-  diffeomorphism (open image by equal dimension, closed image by compactness).
-* `riemannianEDistOf_map_le_two_mul`: `j^* g ≤ 4 h` gives `d_g(j n, j x) ≤ 2 d_h(n, x)`.
-* `radial_lt_fifth_of_compact_model` (LC43): if every point of `N` is within `D` of `n`,
-  `j^* g ≤ 4 h`, `|η - d_g(j n, ·)/R| < e` and `2D/R + e < 1/5`, then `η < 1/5` on all of `M`.
-  (`d_g/R` is the distance of the rescaled metric `R⁻² g`.) `exists_scale_two_mul_div_add_lt`:
-  such an `R` exists above any prescribed bound.
-* `sublevel_eq_univ_of_lt_fifth` (LC38, compact alternative): then every `A_ρ`, `ρ ≥ 1/5`, is
-  all of `M`, which is diffeomorphic to `N`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*} [TopologicalSpace N] [ChartedSpace H N] [TopologicalSpace M] [ChartedSpace H' M]
   {n : WithTop ℕ∞}
 
-/-- A partial diffeomorphism defined on all of a nonempty compact space, into a connected
-Hausdorff space, is onto. -/
 theorem partialDiffeomorph_target_eq_univ_of_compactSpace [CompactSpace N] [Nonempty N]
     [ConnectedSpace M] [T2Space M] (j : PartialDiffeomorph I J N M n) (hsrc : j.source = univ) :
     j.target = univ := by
@@ -58,7 +37,6 @@ theorem partialDiffeomorph_target_eq_univ_of_compactSpace [CompactSpace N] [None
     exact univ_nonempty.image _
   exact (IsClopen.eq_univ ⟨hclosed, j.open_target⟩ hne)
 
-/-- LC38, compact alternative: the embedding is a diffeomorphism. -/
 theorem exists_diffeomorph_of_compactSpace [CompactSpace N] [Nonempty N] [ConnectedSpace M]
     [T2Space M] (j : PartialDiffeomorph I J N M n) (hsrc : j.source = univ) :
     ∃ d : Diffeomorph I J N M n, ∀ x, d x = j x := by
@@ -90,7 +68,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- `j^* g ≤ 4 h` on the whole source gives `d_g(j n, j x) ≤ 2 d_h(n, x)`. -/
 theorem riemannianEDistOf_map_le_two_mul (h : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (j : PartialDiffeomorph I I N M ∞) (hsrc : j.source = univ)
     (hupper : ∀ z (v : TangentSpace I z),
@@ -106,7 +83,7 @@ theorem riemannianEDistOf_map_le_two_mul (h : SmoothRiemannianMetric I N)
     have hlt : riemannianEDistOf h n x < ENNReal.ofReal R := by
       rw [← ENNReal.ofReal_toReal htop]
       exact (ENNReal.ofReal_lt_ofReal_iff hR0).mpr (by rw [hR]; linarith)
-    have hmain := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hmain := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
       h g j n x hR0 (by norm_num : (0 : ℝ) < 2) (by rw [hsrc]; exact subset_univ _)
       (fun z _ v => by
         have := hupper z v
@@ -114,7 +91,6 @@ theorem riemannianEDistOf_map_le_two_mul (h : SmoothRiemannianMetric I N)
         linarith) hlt
     rwa [show ENNReal.ofReal 2 = 2 by norm_num] at hmain
 
-/-- LC43: the compact model forces the radial function below `1/5` everywhere. -/
 theorem radial_lt_fifth_of_compact_model [CompactSpace N] [Nonempty N] [ConnectedSpace M]
     [T2Space M] (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
     (j : PartialDiffeomorph I I N M ∞) (hsrc : j.source = univ)
@@ -142,7 +118,6 @@ theorem radial_lt_fifth_of_compact_model [CompactSpace N] [Nonempty N] [Connecte
   have habs := (abs_lt.mp (hη (j x))).2
   linarith
 
-/-- The scale of LC43 can be chosen above any prescribed bound, before any sequence index. -/
 theorem exists_scale_two_mul_div_add_lt {D e R₀ : ℝ} (he : e < 1 / 5) :
     ∃ R : ℝ, R₀ < R ∧ 0 < R ∧ 2 * D / R + e < 1 / 5 := by
   set c := 1 / 5 - e with hc
@@ -165,8 +140,6 @@ theorem exists_scale_two_mul_div_add_lt {D e R₀ : ℝ} (he : e < 1 / 5) :
 
 end Metric
 
-/-- LC38, compact alternative: if the radial function stays below `1/5`, every radial sublevel
-`A_ρ`, `ρ ≥ 1/5`, is the whole manifold. -/
 theorem sublevel_eq_univ_of_lt_fifth {M : Type*} {η : M → ℝ} (hη : ∀ y, η y < 1 / 5)
     {ρ : ℝ} (hρ : 1 / 5 ≤ ρ) : {y | η y ≤ ρ} = univ :=
   eq_univ_of_forall fun y => ((hη y).le.trans hρ)

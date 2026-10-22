@@ -3,30 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZFac
 import DifferentialGeometry.Topology.Embedding.CrossModelPartialOCX
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# BCG07 `face_param`: the standard smooth parametrization of the actual zero faces
-(lane O-CROSS, G4)
-
-The field `face_param` of `BoundaryActualZeroDomains_BIFc` asks, for every zero index `k`, a smooth
-embedding `S² = ClosureSphere → W` (model `𝓡 2`) or `T² = Circle × Circle → W` (model
-`(𝓡 1).prod (𝓡 1)`) onto the actual zero face of `C.E`. Route:
-
-1. the interior family (`S.family`, complete metric `ĝ` on `W°`, interior atlas `𝓘(ℝ, ℝ³)`) gives
-   the original face `{radial_k = 2/5}` as the image of a smooth embedding `e₀` into `W°`
-   (`LocalPacketsOnBFRZ.zero_face_standard_param_OCX`); the compact-model alternative is
-   impossible since `W°` is not compact (`not_compactSpace_pieceInterior_top_OCX`: a cusp boundary
-   point exists and `W` is connected);
-2. the inclusion `W° → W` is the partial diffeomorphism `interiorInclusion_BDRY1` (model
-   `𝓡 3 → W.model`), and `val ∘ e₀` is a smooth embedding into `W` for both carrier kinds
-   (`isImmersion_carrier_partialDiffeomorph_comp_OCX`: same model, or the half-space kernel of
-   O-CROSS G1/G4);
-3. the transport `Ψ` of ZSP02 (`zsp02_transport_BGR`, ONE ambient diffeomorphism of `W`) carries
-   `val '' {radial_k = 2/5}` onto the actual face; `Ψ ∘ val ∘ e₀` is the parametrization.
-
-* **`BoundaryGaf02ChainE.face_param_OCX`** (premise `εr < 1/2`, as the `transport` field) — the
-  field `face_param` verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,9 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 universe u
 
-/-- **An immersion into an `𝓘(ℝ, ℝ³)`-manifold followed by a partial diffeomorphism into a carrier
-of either kind** is an immersion (`closed`: one model; `withBoundary`: half-space kernel; the
-source model needs one nonzero range-preserving translation `s₀`). -/
 theorem isImmersion_carrier_partialDiffeomorph_comp_OCX {W : CompactCarrier.{u}}
     {EQ HQ : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
     {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*} [TopologicalSpace Q] [ChartedSpace HQ Q]
@@ -66,7 +39,6 @@ theorem isImmersion_carrier_partialDiffeomorph_comp_OCX {W : CompactCarrier.{u}}
     · exact hf.partialDiffeomorph_comp_OCX Θ hsrc
     · exact hf.partialDiffeomorph_comp_toHalfSpace_OCX s₀ hs₀ hs₀I Θ hsrc
 
-/-- **The interior of a connected carrier with a boundary point is not compact.** -/
 theorem not_compactSpace_pieceInterior_top_OCX {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] (x₀ : W.pieceInterior ⊤) {y : W.Carrier}
     (hy : W.model.IsBoundaryPoint y) : ¬ CompactSpace (W.pieceInterior ⊤) := by
@@ -90,8 +62,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **The inclusion of the interior, composed with a smooth embedding into `W°`**, is a smooth
-embedding into `W` (interior atlas on `W°`, either kind of carrier). -/
 theorem isSmoothEmbedding_val_comp_OCX {EQ HQ : Type*} [NormedAddCommGroup EQ]
     [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*}
     [TopologicalSpace Q] [ChartedSpace HQ Q] [IsManifold IQ ∞ Q] (s₀ : EQ) (hs₀ : s₀ ≠ 0)
@@ -110,20 +80,17 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCG07 `face_param`** (the STANDARD smooth face type, review 70 D70-5): for every zero index
-`k`, the actual zero face of `C.E` is the image of a smooth embedding of `S²` (model `𝓡 2`) or of
-`T²` (model `(𝓡 1).prod (𝓡 1)`) into `W`. Premise `εr < 1/2` (that of the `transport` field). -/
 theorem face_param_OCX (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
-    (∃ e : GC.GraphManifold.ClosureSphere.{0} → W.Carrier,
+    (∃ e : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} → W.Carrier,
         IsSmoothEmbedding (𝓡 2) W.model ∞ e ∧ range e = C.toChain.actualZeroFace_BIFc k) ∨
       ∃ e : Circle × Circle → W.Carrier, IsSmoothEmbedding ((𝓡 1).prod (𝓡 1)) W.model ∞ e ∧
         range e = C.toChain.actualZeroFace_BIFc k := by
   obtain ⟨Ψ, -, hΨ⟩ := C.zsp02_transport_BGR hεr k
   rw [← hΨ]
   have hstd : CompactSpace (W.pieceInterior ⊤) ∨
-      (∃ e₀ : GC.GraphManifold.ClosureSphere.{0} → W.pieceInterior ⊤,
+      (∃ e₀ : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} → W.pieceInterior ⊤,
         IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₀ ∧ range e₀ = {q | S.zeroRadial_BIFc k q = 2 / 5}) ∨
-      (∃ e₀ : Torus → W.pieceInterior ⊤, IsSmoothEmbedding torusModel (𝓡 3) ∞ e₀ ∧
+      (∃ e₀ : Topology.Torus → W.pieceInterior ⊤, IsSmoothEmbedding torusModel (𝓡 3) ∞ e₀ ∧
         range e₀ = {q | S.zeroRadial_BIFc k q = 2 / 5}) := by
     let _ := inducedMetricSpace S.completion.metric
     let _ := S.completion.complete

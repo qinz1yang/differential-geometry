@@ -12,9 +12,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set IsManifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap Filter
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
@@ -292,7 +290,6 @@ section Payoff
 
 variable (g : SmoothRiemannianMetric I M) (r a c : ℕ)
 
-
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -316,7 +313,6 @@ theorem exists_continuous_riemannianFiberNormSq_homTensorRS_section_clm_le
     (I := I) (M := M) g r a c x (Ψ x) v) ?_
   exact mul_le_mul_of_nonneg_right (hN_bound x)
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g r a x v)
-
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in

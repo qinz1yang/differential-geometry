@@ -98,24 +98,6 @@ end TangentAngle
 
 section Regression
 
-
-example {a : ℝ} (ha : 0 ≤ a) :
-    2 * a = 2 * a * Real.sin (Real.pi / 2) := by
-  refine le_antisymm ?_ ?_
-  · refine equalArm_le_two_mul_sin_half_of_sq_le ha (mul_nonneg zero_le_two ha)
-      ⟨Real.pi_pos.le, le_rfl⟩ ?_
-    rw [Real.cos_pi]
-    exact le_of_eq (by ring)
-  · rw [Real.sin_pi_div_two, mul_one]
-
-example {a c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
-    (hhinge : c ^ 2 ≤ 2 * a ^ 2 * (1 - Real.cos 0)) :
-    c = 0 := by
-  have hle : c ≤ 0 :=
-    (equalArm_le_two_mul_sin_half_of_sq_le ha hc ⟨le_rfl, Real.pi_pos.le⟩ hhinge).trans
-      (le_of_eq (by rw [zero_div, Real.sin_zero, mul_zero]))
-  exact le_antisymm hle hc
-
 end Regression
 
 end DifferentialGeometry.Toponogov

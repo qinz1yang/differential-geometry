@@ -23,9 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-/-- A single smooth exponential surrogate near a compact part of the zero section.
-The construction uses a compactly supported geodesic vector field, so it does not
-require a complete metric on the carrier (in particular on a survivor collar). -/
 theorem exists_compact_exponential
     (g : SmoothRiemannianMetric I M) (C : Set M) (hC : IsCompact C) :
     ∃ (F : TangentBundle I M → M) (U : Set (TangentBundle I M)),

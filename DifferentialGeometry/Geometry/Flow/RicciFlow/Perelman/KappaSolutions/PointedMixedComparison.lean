@@ -1,16 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedIntrinsicTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedZeroComparison
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -34,7 +33,6 @@ private theorem tensor02_covariant_norm_zero
   rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_zero_tensor]
   simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
     MetricFiberData.inner, map_zero, Real.sqrt_zero]
-
 
 theorem eventually_pointed_mixed_comparison
     {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
@@ -132,4 +130,4 @@ theorem eventually_pointed_mixed_comparison
           (hq.trans ((Nat.le_add_left (2 * q) p).trans hpq))⟩
         t (htimes ht) x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

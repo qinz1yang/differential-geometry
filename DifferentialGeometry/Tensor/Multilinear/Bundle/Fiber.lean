@@ -8,7 +8,6 @@ open DifferentialGeometry.Tensor.Multilinear
 
 noncomputable section
 
-
 open Bundle Set
 
 open scoped Manifold Topology Bundle ContDiff BigOperators

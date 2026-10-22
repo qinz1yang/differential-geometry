@@ -1,29 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRatio
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainder
 
-/-!
-# EDP02: the marker conventions `> .9R_i` and `≥ .9R_i` give the same `X₂`
-
-Blueprint `master207B.tex`, EDP02 (B:6762: "Replacing the marker `>.9R_i` by `≥.9R_i` produces the
-SAME base"; proof B:6783–6796). The base-level equality (for every `w ∈ W₂`, not only for images of
-points of `V`) needs CGP08's later diffeomorphism and CGP05/CGP07 (BASES); here it is proved for
-the actual preimages that build `X₂ = (π₂E)⁻¹(B₂) ∩ V`, which is the form FDC01–FDC04 consume:
-
-* `Gaf02Chain.ratio_original_ge_EFC`: lane C14-FDCb's `ratio_original_FDC` with the NONSTRICT
-  marker `v_i(E q) ≥ .9R_i` (same route: (AM0) at `E`, strict stage error, `ζ_i > .898`);
-* `Gaf02ChainE.marker_eq_of_ratio_ge_EFC`: a point of `V` with `v_i(E q) ≥ .9R_i`,
-  `|u_i(E q)| < 4Δ v_i(E q)` has `v_i(E q) = R_i` EXACTLY (GAF05's plateau), so `> .9R_i`;
-* `Gaf02ChainE.edgeBase_ge_eq_EFC`: `(π₂E)⁻¹(B₂^≥) ∩ V = (π₂E)⁻¹(B₂) ∩ V`
-  (`W₂ = C.finalBase_BAS 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,8 +32,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
 
-/-- **The original edge block under the NONSTRICT ratio condition**: `v_i(E q) ≥ .9R_i` and
-`|u_i(E q)| < 4Δ v_i(E q)` (`Δ ≥ 2`) give `q ∈ U_i`, `ζ_i(q) > .898` and `|η_i(q)| < 4.01Δ`. -/
 theorem ratio_original_ge_EFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : 9 / 10 * ρ j.1 ≤ blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -156,8 +138,6 @@ end Gaf02Chain
 
 namespace Gaf02ChainE
 
-/-- **The nonstrict marker is exact on `V`**: a point of `V` with `v_i(E q) ≥ .9R_i` and
-`|u_i(E q)| < 4Δ v_i(E q)` (`Δ ≥ 2`) has `v_i(E q) = R_i`. -/
 theorem marker_eq_of_ratio_ge_EFC
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
@@ -178,9 +158,6 @@ theorem marker_eq_of_ratio_ge_EFC
   exact Ĉ.gaf05_edge_plateau_G47 j hball (by linarith only [hη, hΔ])
     (by change L.edge.smoothing q / ρ q < 6 * Δ; linarith only [ht, hΔ])
 
-/-- **EDP02's marker-convention equality for the actual `X₂`** (`Δ ≥ 2`): the preimage of the
-nonstrict base `B₂^≥ = ⋃_i {w ∈ W₂ : v_i(w) ≥ .9R_i, |u_i(w)| < 4Δ v_i(w)}` meets `V` in exactly
-`X₂ = (π₂E)⁻¹(B₂) ∩ V`. -/
 theorem edgeBase_ge_eq_EFC
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :

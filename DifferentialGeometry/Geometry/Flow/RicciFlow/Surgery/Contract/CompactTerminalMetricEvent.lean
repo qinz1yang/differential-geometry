@@ -12,10 +12,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 
 universe u
 
@@ -110,4 +110,4 @@ theorem exists_metricCutCapEvent_of_compact_low_components
     let _ := hempty
     exact ⟨Kvol, hKvol, (le_add_of_nonneg_right zero_le).trans hvol⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+end DifferentialGeometry.RicciFlow.Surgery.Contract

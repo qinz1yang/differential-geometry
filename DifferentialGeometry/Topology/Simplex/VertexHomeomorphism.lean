@@ -11,11 +11,9 @@ namespace DifferentialGeometry.Simplex
 variable {ι E : Type*} [Fintype ι]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def vertexMapToHull (v : ι → E) : C(coordinateSet ℝ ι, convexHull ℝ (Set.range v)) where
   toFun x := ⟨vertexMap v x, vertexMap_mem_convexHull v x⟩
   continuous_toFun := (vertexMap v).continuous.subtype_mk _
-
 
 theorem vertexMapToHull_surjective (v : ι → E) : Function.Surjective (vertexMapToHull v) := by
   intro x
@@ -28,7 +26,6 @@ def vertexHomeomorphism {v : ι → E} (hv : AffineIndependent ℝ v) :
   Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective (vertexMapToHull v)
     ⟨fun _ _ h => vertexMap_injective hv (congrArg Subtype.val h), vertexMapToHull_surjective v⟩)
     (vertexMapToHull v).continuous
-
 
 @[simp]
 theorem vertexHomeomorphism_apply {v : ι → E} (hv : AffineIndependent ℝ v)

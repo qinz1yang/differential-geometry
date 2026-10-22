@@ -1,33 +1,27 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CostDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+import DifferentialGeometry.Analysis.Integration.Integral.LowerBounded
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Algebra.BigOperators.WithTop
+import DifferentialGeometry.Topology.Order.InfimumAddition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
-
-/-!
-S-CH11-FIX6 patched-at-path（astra `History/PreparedSpatialQualityTransport` 的 elaboration 修补；
-下游 `PreparedSpatialDiagonalDerivative` / `PreparedSpatialQualitySurgery` /
-`PreparedSpatialBirthBlockLookup` 有 `open private … from` 本路径）。陈述 / 证明思路逐字不变，三处：
-(a) `quality_common_prefix_open_stage` 的 `hsk` 里 `cases k using Fin.lastCases` 前先 `clear_value k`
-    （`k` 是 `let`，`cases` 不替换 `hd` 里的 `k`，`hd.2` 的投影卡在 `Fin.reverseInduction.go`），
-    `cast i` 分支先 `simp only [stageDomain, lastCases_castSucc, mem_Ico] at hd` 再取 `.2`；
-(b) `quality_nat_le_horizon` 的 zero 分支 `exact le_rfl` → `simp [preparedSpatialHorizon]`
-    （`↑0` 与 `preparedSpatialHorizon 0` 不 syntactic 一致）；
-(c) succ 分支 `exact_mod_cast hh'` 前 `change ((m + 1 : ℕ) : ℝ) ≤ (3 : ℝ) ^ m`
-    （`exact_mod_cast` 不展开 `preparedSpatialHorizon`）。
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Prefix metrics are compared only on the actual source stage domain. -/
 private theorem quality_prefix_stage
     {H K : ObservedHistory.{u}} (hp : H.IsPrefixOf K)
     (hn : H.eventCount ≤ K.eventCount) (j : Fin (H.eventCount + 1)) :
@@ -57,8 +51,6 @@ private theorem quality_prefix_count
   exact Nat.le_of_lt_succ
     (K.activeStage ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩).isLt
 
-/-- A common later prefix identifies the same numeric open stage, including
-when either source history ends in a final slab. No all-real metric equality is used. -/
 private theorem quality_common_prefix_open_stage
     {H J K : ObservedHistory.{u}} (hH : H.IsPrefixOf K) (hJ : J.IsPrefixOf K)
     (j : Fin (H.eventCount + 1)) (s : ℝ)
@@ -147,7 +139,6 @@ private theorem quality_nat_le_horizon (m : ℕ) : (m : ℝ) ≤ preparedSpatial
     change ((m + 1 : ℕ) : ℝ) ≤ (3 : ℝ) ^ m
     exact_mod_cast hh'
 
-
 open private activation activation_strictMono from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 
@@ -166,8 +157,6 @@ private theorem quality_radius_lower_on_next_band (m k : ℕ) (hmk : m + 1 ≤ k
       (hright.trans (activation_strictMono.monotone hmk))]
     exact ih
 
-/-- The next native events are strictly new; equality with the old horizon would
-put their affine indices inside the old prefix and contradict the exact offset. -/
 private theorem quality_native_birth_block
     (hoffset : ∀ n, (S.state (n + 1)).offset = (S.state n).history.eventCount)
     (m : ℕ) (i : Fin (S.state (m + 1)).native.eventCount) :
@@ -201,8 +190,6 @@ private theorem quality_native_birth_block
   · rw [← ht]
     exact (R.history.toHistory.time_le_horizon_at j.succ).trans_eq R.horizon_eq
 
-/-- Receive one already reached full-state event on the literal observation,
-with all five original selected record fields. -/
 private theorem quality_observation_record_of_state
     (m n : ℕ) (hmn : m ≤ n)
     (i : Fin (S.state (m + 1)).history.eventCount)
@@ -233,4 +220,4 @@ private theorem quality_observation_record_of_state
   exact htimeK.symm
 
 end PreparedSpatialChain
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

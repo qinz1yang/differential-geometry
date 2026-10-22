@@ -10,11 +10,9 @@ namespace DifferentialGeometry.TopCat
 universe u
 variable {ι : Type u} (X : ι → TopCat.{u})
 
-
 def singularSigmaCofan : Cofan (fun i => TopCat.toSSet.obj (X i)) :=
   Cofan.mk (TopCat.toSSet.obj (TopCat.of (Σ i, X i)))
     (fun i => TopCat.toSSet.map (TopCat.sigmaι X i))
-
 
 def singularSigmaCofanIsColimit : IsColimit (singularSigmaCofan X) := by
   apply evaluationJointlyReflectsColimits

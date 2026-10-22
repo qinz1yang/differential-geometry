@@ -2,23 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompGeometry_S
 
 set_option autoImplicit false
 
-/-!
-# CH12-S60 / G2: the `ckErr_S45` bridge for `f ∘ e` on `↥U`
-
-`ckErr_comp_bridge_S60`: under the abstract reference-change fact `habs` for the manifold `↥U`
-(supplied by `ckComp_abstract_S60`), smallness of `ckErr_S45 H H.metric 1 e` on `U` and of
-`ckErr_S45 H g' c f` on `e '' U` (orders `≤ p`) gives smallness of `ckErr_S45 H g' c (f ∘ e)` on `U`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -72,4 +64,4 @@ theorem ckErr_comp_bridge_S60 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     pullbackRestrict_comp_eq_fixed_S60 H (scaleMetric (I := 𝓡 3) c hc g') f e U hf hinj]
   exact key
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -6,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -59,7 +59,6 @@ def BlowupLimit.ofSubsequence {S : SolutionOn (I := I3) (M := M) D}
     (phi : ℕ → ℕ) (hphi : StrictMono phi)
     (L : BlowupLimit S o kappa (x ∘ phi) (t ∘ phi)) : BlowupLimit S o kappa x t :=
   { L with subseq := phi ∘ L.subseq, strictMono := hphi.comp L.strictMono }
-
 
 noncomputable def blowupLimitOfSlabCompactness
     {T theta : ℝ} (hT : 0 < T) (htheta : 0 < theta)
@@ -144,7 +143,7 @@ theorem metricScalar_le_one_of_canonical_metric_convergence
     ∀ y : L.M, metricScalarAt (I := I3) L.metric y ≤ 1 := by
   intro y
   have hlim :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
       (I := I3) (Phi := F) hconv y
   have hev : ∀ᶠ k in Filter.atTop,
       metricScalarAt (I := I3) (X.obj (phi k)).metric (F.map k y) ≤ 1 := by
@@ -237,7 +236,7 @@ theorem maximal_point_singularity_model_of_slab_compactness
     intro t' ht' y
     refine ⟨?_, ?_⟩
     · have ht0 : t' ≤ 0 := by simpa only [hanc.carrier_eq, Set.mem_Iic] using ht'
-      exact DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientKappa_scalar_nonneg
+      exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_scalar_nonneg
         (I := I3) L hanc ht0 y
     · have ht0 : t' ≤ 0 := by simpa only [hanc.carrier_eq, Set.mem_Iic] using ht'
       obtain ⟨Ft, hFt⟩ := hconvT t' ht0
@@ -265,4 +264,4 @@ theorem maximal_point_singularity_model_of_slab_compactness
   unfold blowupLimitOfSlabCompactness
   exact hlim
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -46,10 +46,6 @@ private theorem integral_mul_fderiv_test
     (fun z hz => (hv.contDiffAt (hΩ.mem_nhds (hs hz))).differentiableAt one_ne_zero)
     (fun z _ => hφ.differentiable (by simp) z)
 
-/-- The weak scalar equation `Δv + S = 0` gives the weak `∂bar` equation for the
-literal augmented gradient of the same `C¹` scalar. The first component of the
-right-hand side is `-S/4` and the second is the conjugate complex gradient.
-Mixed derivatives are commuted weakly; no classical second derivative is assumed. -/
 theorem integral_realTestDbar_smul_planarGradientSection_of_weak_laplacian
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v S : ℂ → ℝ}
     (hv : ContDiffOn ℝ 1 v Ω) (hS : LocallyIntegrableOn S Ω)

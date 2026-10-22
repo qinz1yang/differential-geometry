@@ -1,34 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
-/-!
-# The spherical compact triangle: walls, reflections, compactness
-
-Lane CF-S, tier 1, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §2, errata of review 23). For a spherical
-`CompactShape` the plane is all of `ℂ` (`plane_sph`), and the three side functions are explicit:
-`w₀ = Im z`, `w₁ = sin θ₃ Re z - cos θ₃ Im z` and the quadratic
-`w₂ = sin θ₂ (t₂₃ (1 - ‖z‖²) - (1 - t₂₃²) Re z) - cos θ₂ (1 + t₂₃²) Im z`
-(`wallSide_two_apply_sph`),
-a positive multiple of `1 - ‖z‖² - 2 Re (z ā)` for the centre `-a` of the great circle of wall 2.
-
-On the triangle `Re z ≥ 0`, `Im z ≥ 0`, hence `‖z‖ ≤ 1` (`norm_le_one_of_mem_sph`): the triangle
-lies in
-the closed hemisphere about `v₃`, and it is compact (`isCompact_triangle_sph`). The vertices lie on
-their walls and in the triangle. The side functions are, up to explicit positive factors, the
-imaginary parts of the rotated disc coordinates (`wallSide_zero_eq_rotTwo_sph`,
-`wallSide_one_eq_rotOne_sph`, `wallSide_two_eq_rotOne_sph`), so on the triangle `rotTwo` and
-`rotOne` lie
-in their closed sectors `[0, θ₂]`, `[0, θ₁]` (`sector_two_sph`, `sector_one_sph`).
-
-The reflections `refl 0 = conj`, `refl 1 = e^{2iθ₃} conj` are involutions fixing their walls and
-reversing their side functions. The reflection in wall 2 is complex conjugation in the coordinate
-`rotTwo` (`rotTwo_refl_two_sph`); on its chart domain `reflChart 2`, which it preserves, it is an
-involution (`refl_refl_two_sph`), it reverses `w₂` up to a positive factor (`wallSide_refl_two_sph`)
-and
-it fixes wall 2 (`refl_two_eq_self_sph`). Each reflection preserves the chordal distance
-`‖sphMoeb v ·‖` to the two vertices of its wall (`norm_sphMoeb_refl_*`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +7,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -69,7 +40,6 @@ theorem wallSide_one_vertexOne_sph : σ.wallSide 1 σ.vertexOne = 0 := by
   simp only [mul_re, mul_im, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, add_zero]
   ring
-
 
 theorem im_exp_mul_conj_sph (θ : ℝ) (w : ℂ) :
     (exp ((θ : ℂ) * I) * conj w).im = Real.sin θ * w.re - Real.cos θ * w.im := by
@@ -230,7 +200,6 @@ theorem im_sphMoeb_real (s : ℝ) (w : ℂ) : (sphMoeb s w).im * Complex.normSq 
     simp only [sub_re, sub_im, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, one_re,
       one_im]
     ring
-
 
 theorem exp_neg_two_mul_eq_sph (θ : ℝ) :
     exp (-(2 * (θ : ℂ) * I)) = exp (-((θ : ℂ) * I)) * exp (-((θ : ℂ) * I)) := by
@@ -395,7 +364,6 @@ theorem vertexTwo_mem_triangle_sph : σ.vertexTwo ∈ σ.triangle :=
       hs).le,
     (wallSide_two_vertexTwo_sph hs).ge⟩
 
-
 theorem conj_vertexOne_mul_re_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (conj σ.vertexOne * z).re := by
   rw [conj_vertexOne_mul_re_sph]
@@ -528,7 +496,6 @@ theorem sector_one_sph {z : ℂ} (hz : z ∈ σ.triangle) :
 
 theorem re_rotOne_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.rotOne z).re :=
   re_nonneg_of_sector_sph σ.θ₁_pos_sph σ.θ₁_le_sph (sector_one_sph hs hz).1 (sector_one_sph hs hz).2
-
 
 theorem reflTwoAux_sph (z : ℂ) :
     σ.reflTwoAux z = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (sphMoeb σ.vertexTwo z) := by
@@ -696,4 +663,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

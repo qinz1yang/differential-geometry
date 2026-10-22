@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -103,6 +103,6 @@ theorem smoothCurveRicciEnergy_short_average_tendsto
     exact smoothCurveRicciEnergy_short_intervalIntegrable S hS gamma hgamma hh.le
       (fun s hs => hcarrier hs.2)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

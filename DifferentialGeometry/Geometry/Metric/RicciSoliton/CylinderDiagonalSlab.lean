@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
@@ -53,7 +53,7 @@ private theorem exists_geometry_normalized_slab_collar
     change Disjoint (frontier (d '' closedSlab L)) (frontier (d '' closedSlab R)) at h
     simpa only [hslabs, K, U] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
 
 end
 
@@ -68,7 +68,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open KappaSolutions.CylinderDiagonalQuotient
 
@@ -87,7 +87,7 @@ private theorem diagonalSlab_mem_interior_iff
   rw [preimage_interior_closedSlab]
   simp only [mem_prod, mem_univ, true_and, mem_Ioo, abs_lt]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -99,8 +99,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem diagonalSlab_subset_interior
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -113,7 +112,7 @@ private theorem diagonalSlab_subset_interior
   have hab : |p.2| ≤ L := abs_le.mpr hp.2
   exact hab.trans_lt hLR
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 

@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor.Coordinates
@@ -49,7 +48,6 @@ theorem solution_chartGram_jets_tendsto_regular {D : RealTimeInterval}
   simpa only [nhdsWithin_eq_nhds.mpr (D.regular_isOpen.mem_nhds ht)] using h
 
 variable [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-
 
 theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -120,7 +118,6 @@ theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
       b
       (hslab ⟨hab.le, le_rfl⟩)).tendsto.comp htime
 
-
 theorem solution_chartGram_jets_tendsto_on_ancient_carrier {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -150,7 +147,6 @@ theorem solution_chartGram_jets_tendsto_on_ancient_carrier {D : RealTimeInterval
     · exact fun y _hy => by simpa only [dist_self] using hε
     · exact (Metric.tendstoUniformlyOn_iff.mp ((htime r i j).mono hKW)) ε hε
 
-
 theorem solution_chartGram_mapCInf_of_time_tendsto {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -174,4 +170,4 @@ theorem solution_chartGram_mapCInf_of_time_tendsto {D : RealTimeInterval}
     (tendsto_nhdsWithin_iff.mpr ⟨hτt, Filter.Eventually.of_forall hτ⟩)
 
 end Geometry
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

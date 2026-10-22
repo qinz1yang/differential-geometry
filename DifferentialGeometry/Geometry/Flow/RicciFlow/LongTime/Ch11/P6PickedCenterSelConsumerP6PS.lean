@@ -1,59 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedCenterSelP6PS
 
-/-!
-# driver 中心邻域合同的三级 consumer + PICKSEL G1 文件说明
-
-O-CH11-PICKSEL G2，由 O-CH11-AUDITFIX 编；后缀 `_P6PS`。
-
-## `P6PickedCenterSelP6PS.lean`（PICKSEL G1，源文件不改；其文件头 docstring 是占位，此处补正文）
-
-PICKT1 HANDOVER 1/3：T1 壳 `hsliceR_lateHI_core_pickedCenter_C11PT` 的 U 侧合同
-`PickedCenterNeighborhood_C11PT`（driver 中心 `(σ n, y n)`、尺度 `R n`）与 12.1 Step 1 合同
-`PickedCenterStepOne_C11PT` 的 producer。全部在固定 `n`：
-* `seedDist_slice_P6PS`（PROVED）：`hdl`（`hdistQC` 在 `n` 处的体，traced 点余量 `L/4`）+ 三角不等式 ⇒
-  slice 时刻 `v` 区域点 `x ∈ B_v(tr x₁, Dc/√R_n)` 的 seed 距离 `≤ dσ + (L/4 + Dc)/√R_n`；
-* `witness_of_seedDist_P6PS` / `hasSCTC_of_seedDist_P6PS`（PROVED）：hgood（`HgoodCg_C11SH`）在 seed 域
-  `dσ + L/√R_n`、时间 `[σ − L²/R_n, σ]`、阈值 `Cg·R_n` 上给 neck witness / `HasSpatialCanonicalTimeControl`；
-* `pickedCenterStepOne_slice_of_hgood_P6PS`（**PROVED，无 binder**）：Step 1 合同的 slice 部分 `v′ = v`；
-  `pickedCenterStepOne_of_hgood_P6PS`（PROVISIONAL[`hWS`]）：全合同，窗口部分 `v′ < v` 只经
-  `PickedCenterWindowSeed_C11PT`；
-* `pickedCenterFootprint_P6PS` / `pickedCenterKappa_of_fresh_P6PS`：κ 项 ⇐ PBKAPPA FRESH 的**原 seed**
-  supply（`KappaSeedWindowFwd_C11PK`，不用 hpick）+ top gate `hdσ`（J11 同式）+ 中心 footprint（`hdl` + I.8.3(b)
-  + 中心端点 Ricci `hRic`，`ℓ` 自由，门槛 `4(Dc + 8θ/(ℓ√R_n)) ≤ 3L`）；
-* `pickedCenterNeighborhood_of_hgood_fresh_P6PS`（PROVISIONAL[`hWS`；`hRic` OPEN owner DIST]）：
-  `PickedCenterNeighborhood_C11PT` 逐字（witness PROVED / grad ⇐ hgood + `hWS` + `C2 ≤ Cgrad` /
-  κ ⇐ FRESH）；`pickedCenterNeighborhood_of_nonpos_P6PS`：`Dc ≤ 0` 平凡支。
-deny（G1 审计 `O-CH11-PICKSELG1Audit.lean` 传递扫描 0 hit）：hpick、`PickedBallTop_C11PB`、hUVC / M4 链、
-hclosG / hclosC、hscalU、HU_、hstop。
-
-## 本文件（G2 consumer，三级）
-
-* **filter 级** `hPC_filter_of_hgood_fresh_P6PS`：任意 `l ≤ atTop`，T1 核心形的 `hdl`（`σ + σ₁/R ≤ v`）+
-  `hWS`/`hRic` 在 `l` 上 eventually ⇒ 核心形 hPC 槽
-  `∀ᶠ n in l, PickedCenterNeighborhood_C11PT Dw (Dd + Rad) (−σ₁) θ₀ (R n) (Cg·R n) (ρV n) κ …`。
-  常数：`Dc := Dd + Rad`（`≤ 0` 走 nonpos 支）、`Tc := −σ₁`、`θ := θ₀`、`qthr := Cg·R_n`；
-  `hLR` ⇐ `hℓL : 32θ₀ ≤ L·(ℓ√R)` + `L ≥ 2Dc`，`hTL` ⇐ `L ≥ max 1 (θ₀ − σ₁)`（`L → ∞`），`haS` ⇐ `hwin`。
-* **family 级** `hPC_of_hgood_fresh_P6PS`：`shallowSliceRC_of_pickedCenter_C11PT` 的 `hPC` 槽逐字
-  （`Rad σ₁ σ₂ φ Dw Dd T Kc` + traced-region 前缀），`hdl` 由同一个 `hdistQC`（`L/4`）转出；consumer
-  `shallowSliceRC_of_hgood_fresh_P6PS` 直接喂 C11PT 的 SHALLOW T1 壳。
-* **core 级** `hsliceR_lateHI_core_pickedCenter_hgood_P6PS`：`hsliceR_lateHI_core_pickedCenter_C11PT`
-  逐字（其余 binder 不动），hPC 前提换成 `l` 上的 `hWS` + `hRic`；新增 hgood（独立 `Ctg`）、`C2 ≤ Cgrad`、
-  seed 位置 `O`/`hO`、FRESH（常数 `Aκ`，不与结论的 `∀ A` 冲突）。
-
-剩余 binder（PROVISIONAL）：`PickedCenterWindowSeed_C11PT`（`hWS`，WindowSeed 路线待 R-C11-18 (i)/(ii)；
-SEEDCL2 G3 = 路线 (i) 归纳步，缺 base case）；中心端点 Ricci `hRic`（`Ric ≤ 3/ℓ²`，取 `ℓ = 32θ/(L√R_n)` 时
-`≈ L²R_n` 尺度，非 BCBD；OPEN，owner DIST）；FRESH supply（PBKAPPA）与 `hdistQC`（owner HDISTC）。
-
-## 量词账目（lead 22:5x，R-C11-18 补充）
-
-HSCALE 合同 `WindowNeckScaleBudget_P6HS H p T₀ a R`（`P6WindowScaleP6HS.lean:74`）=
-`∀ e, T₀ ≤ τ_e → a < τ_e → R ≤ ρ(τ_e)⁻²`：**没有 `τ_e ≤ σ` 上界**，覆盖所有满足下界的后续 event（含 `σ`、`Tn`
-之后的尾部）。producer 若只在短窗 `(a, σ]` 或 `(a, Tn]` 上证，须另补尾部论证；PARAMCOMPAT 的 δ-弱化路线
-（`neckDelta_le_of_paramCompat_P6PC`）在 `τ > Tn` 支用 `ρ` antitone（合同第一分量）付尾部，零步形
-`windowNeckScaleBudget_of_noStep_P6PC` 同理。本文件的中心邻域合同只在 `v ≤ σ` 的 slice / 窗口时刻上取值，
-不消费 HSCALE 合同。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -62,14 +8,14 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section Consumer
 
@@ -82,11 +28,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
-/-- **G2 filter 级 consumer（`_P6PS`，PROVISIONAL[`hWS`、`hRic` 在 `l` 上；FRESH supply]）**：T1 核心形
-`hsliceR_lateHI_core_pickedCenter_C11PT` 的 hPC 槽（任意 `l ≤ atTop`）⇐ hgood + 核心形 `hdl` + `hWS` + `hRic`
-+ FRESH。`Dd + Rad ≤ 0` 走 `pickedCenterNeighborhood_of_nonpos_P6PS`；否则逐 `n` 调
-`pickedCenterNeighborhood_of_hgood_fresh_P6PS`（`hLR` ⇐ `hℓL` + `L ≥ 2(Dd + Rad)`，`hTL` ⇐ `L ≥ 1`、
-`L ≥ θ₀ − σ₁`，`haS` ⇐ `hwin`，`hdl` 的 `σ − (−σ₁)/R` ↔ `σ + σ₁/R`）。 -/
 theorem hPC_filter_of_hgood_fresh_P6PS
     (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
@@ -102,7 +43,7 @@ theorem hPC_filter_of_hgood_fresh_P6PS
     (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
     (ρV r ℓ : ℕ → ℝ) (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ))
     (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r n ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r n)
@@ -192,10 +133,6 @@ theorem hPC_filter_of_hgood_fresh_P6PS
   refine hdln x hx v hav hvs ?_ tr
   rwa [neg_div, sub_neg_eq_add] at hv
 
-/-- **G2 family 级 consumer（`_P6PS`，PROVISIONAL[`hWSF`、`hRicF` 族；FRESH supply；`hdistQC`]）**：
-`shallowSliceRC_of_pickedCenter_C11PT` 的 `hPC` 槽**逐字**（量词前缀 `Rad σ₁ σ₂ φ Dw Dd T Kc` + traced-region
-前提）。`hdl` 由同一个 `hdistQC`（`L/4`，`T > −σ₁` ⇒ `σ − T/R ≤ σ + σ₁/R`）转出，其余交给
-`hPC_filter_of_hgood_fresh_P6PS`（`l := map φ atTop`）。 -/
 theorem hPC_of_hgood_fresh_P6PS
     (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
@@ -211,7 +148,7 @@ theorem hPC_of_hgood_fresh_P6PS
     (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
     (ρV r ℓ : ℕ → ℝ) (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ))
     (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r n ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r n)
@@ -304,11 +241,6 @@ end Consumer
 
 section Core
 
-/-- **G2 core 级 consumer（`_P6PS`，PROVISIONAL[`hWS`、`hRic` 在 `l` 上；FRESH supply]）**：
-`hsliceR_lateHI_core_pickedCenter_C11PT` 的结论逐字（其余 binder 逐字），只把核心形里的 hPC 前提
-`∀ᶠ n in l, PickedCenterNeighborhood_C11PT …` 换成同一 `l` 上的 `hWS`（`PickedCenterWindowSeed_C11PT`）+
-`hRic`（中心端点 Ricci）；新增 hgood（独立 `Ctg`）、`C2 ≤ Cgrad`、seed 位置 `O`/`hO`、FRESH（`Aκ`）。
-证明 = C11PT 核心形 + `hPC_filter_of_hgood_fresh_P6PS`。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_P6PS
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -363,7 +295,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_P6PS
     (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
     (r ℓ : ℕ → ℝ) (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ))
     (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r n ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r n)
@@ -481,10 +413,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_P6PS
     (hPC_filter_of_hgood_fresh_P6PS hgood hθ₀ hκ.le hC2 hRpos hL hwin O hO hWK ρV r ℓ hTκ
       htimeS hsmallS hvolS hnrS hclock hwinF hρr hdσ hℓ hℓL hl (by linarith) hdl hWS hRic)
 
-/-- **G2 consumer（SHALLOW T1 壳，`_P6PS`，PROVISIONAL[`hWSF`、`hRicF` 族；FRESH supply；`hdistQC`]）**：
-`shallowSliceRC_of_pickedCenter_C11PT` 的陈述逐字，`hPC` 合同族换成 `hWSF` + `hRicF`（同一量词前缀）+
-hgood（独立 `Ctg`）+ FRESH；`hPC` 由 `hPC_of_hgood_fresh_P6PS`（同一 `hdistQC`）产出后喂 C11PT。
-结论 = `ShallowSliceRC_C11SH` 逐字。 -/
 theorem ObservedHistory.shallowSliceRC_of_hgood_fresh_P6PS
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -561,7 +489,7 @@ theorem ObservedHistory.shallowSliceRC_of_hgood_fresh_P6PS
     (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
     (r ℓ : ℕ → ℝ) (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ))
     (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r n ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r n)
@@ -620,4 +548,4 @@ theorem ObservedHistory.shallowSliceRC_of_hgood_fresh_P6PS
 
 end Core
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

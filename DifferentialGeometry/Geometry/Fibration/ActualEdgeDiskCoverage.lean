@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketApplications
 
-/-!
-# EDP04's original whole-disk / rim coverage from the LFR28 edge disk packet
-
-Lane C14-EDP3. Blueprint `master207B.tex`, EDP04 (`thm:fibration-actual-whole-edge-disk-bundle`,
-B:6949–7038): "The initial fiber is exactly the original `{η_i = a, t ≤ 4Δ}` in its radius-`100Δ`
-domain, by LFR27. It is LFR28's closed smooth disk." External review 53 §2.3: the original whole
-closed-disk fibre, the whole rim and the original disk trivialization's coverage equalities come
-from `edgeDisk` (no new disk family); the transport along the adjusted `(g_i, T)` is not here.
-
-The packet (`EdgeDiskPacket`, normalized) records the disk model of the ZERO fibre only, and a
-trivialization `Θ'` over every interval `(a₀, b₀) ∋ 0` of `(-4Δ, 4Δ)` with a smooth retraction and
-the rim clause R2 (a flow translating `η` and preserving `H` near the rim). From these, with
-`H = Δψ(t/Δ)` and `Fib c = {y ∈ B(center, 100Δ) : η y = c, H y ≤ 4Δ}` (subspaces of `M`):
-
-* `EdgeDiskPacket.slab_homeomorph_EDP3`: `Fib 0 × (a₀, b₀)` is homeomorphic to the WHOLE slab
-  `{y ∈ B(center, 100Δ) : η y ∈ (a₀, b₀), H y ≤ 4Δ}` by a map with `η ∘ Φ = pr₂`, `Φ(x, 0) = x`, and
-  rim onto rim: `H(Φ(x, s)) = 4Δ ↔ H x = 4Δ`.
-* `EdgeDiskPacket.fibre_homeomorph_EDP3`: for every `|a| < 4Δ`, `Fib 0 ≃ₜ Fib a` matching the rims.
-* `EdgeDiskPacket.fibre_closedCell_EDP3`: every whole fibre `Fib a`, `|a| < 4Δ`, is homeomorphic to
-  the closed disk, compact and connected.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,9 +30,6 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M} {hEnorm : IsMetricNorm g}
   {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
 
-/-- **The whole slab over `(a₀, b₀)` is the original trivialization's image** (LFR28.1 with R2):
-`Fib 0 × (a₀, b₀) ≃ₜ {y ∈ B(center, 100Δ) : η y ∈ (a₀, b₀), H y ≤ 4Δ}`, with `η ∘ Φ = pr₂`,
-`Φ(x, 0) = x`, and `H(Φ(x, s)) = 4Δ ↔ H x = 4Δ` (rim onto rim). -/
 theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a₀ b₀ : ℝ} (ha₀ : -(4 * Δ) < a₀) (h0 : (0 : ℝ) ∈ Ioo a₀ b₀)
     (hb₀ : b₀ < 4 * Δ) :
@@ -77,7 +52,6 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
   have hsub : ∀ y : P.slabOpen, (y : M) ∈ ball P.center (100 * Δ) := fun y =>
     ball_subset_ball (by linarith) (P.slabOpen_subset y.2)
   have hcoordc : Continuous P.coord := P.lipschitz.continuous
-  -- the forward map
   let θ : {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
       edgeRowHeight Δ F ρ y ≤ 4 * Δ} × Ioo a₀ b₀ → P.slabOpen :=
     fun p => Θ' (T.symm p.1, ⟨p.2.1, p.2.2⟩)
@@ -87,7 +61,6 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
   have hθcoord : ∀ p, P.coord (θ p : M) = p.2 := fun p => (hΘmem _).1
   have hθH : ∀ p, edgeRowHeight Δ F ρ (θ p : M) ≤ 4 * Δ := fun p => by
     linarith [(hΘmem (T.symm p.1, ⟨p.2.1, p.2.2⟩)).2]
-  -- the backward map
   have habs : ∀ y : {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y ∈ Ioo a₀ b₀ ∧
       edgeRowHeight Δ F ρ y ≤ 4 * Δ}, |P.coord y| ≤ 4 * Δ := fun y => by
     rw [abs_le]
@@ -109,7 +82,7 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
             continuous_invFun := (T.continuous.comp (hRc.subtype_mk _)).prodMk
               ((hcoordc.comp continuous_subtype_val).subtype_mk _) }, fun p => hθcoord p,
     fun x => ?_, fun p => ?_⟩
-  · -- left inverse: injectivity of `Θ'`
+  ·
     have hz := (hRret (θ p) (by rw [hθcoord]; exact p.2.2) (by linarith [hθH p])).snd
     have hinj := hΘinj (hz.trans rfl)
     have h1 : (⟨R (θ p), (hRret (θ p) (by rw [hθcoord]; exact p.2.2)
@@ -119,16 +92,16 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
     refine Prod.ext ?_ (Subtype.ext h2)
     change T ⟨R (θ p), _⟩ = p.1
     rw [h1, Homeomorph.apply_symm_apply]
-  · -- right inverse: the retraction
+  ·
     apply Subtype.ext
     have hz := (hRret (y' y) y.2.2.1 (hy'H y)).snd
     change ((Θ' (T.symm (T ⟨R (y' y), hRmem y⟩), ⟨P.coord y.1, y.2.2.1⟩) : P.slabOpen) : M) = y.1
     rw [Homeomorph.symm_apply_apply, hz]
-  · -- `Φ(x, 0) = x`
+  ·
     change ((Θ' (T.symm x, ⟨0, h0⟩) : P.slabOpen) : M) = x
     rw [hΘ0]
     rfl
-  · -- rim onto rim (R2)
+  ·
     change edgeRowHeight Δ F ρ (θ p : M) = 4 * Δ ↔ edgeRowHeight Δ F ρ (p.1 : M) = 4 * Δ
     have hp1 : edgeRowHeight Δ F ρ ((T.symm p.1 : P.slabOpen) : M) =
         edgeRowHeight Δ F ρ (p.1 : M) := rfl
@@ -155,8 +128,6 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
       change edgeRowHeight Δ F ρ ((Θ' (T.symm p.1, ⟨p.2.1, p.2.2⟩) : P.slabOpen) : M) = 4 * Δ
       rw [hH, hp1, h]
 
-/-- **Every whole fibre is the zero fibre transported** (EDP04's initial fibre): for `|a| < 4Δ`,
-`Fib 0 ≃ₜ Fib a` with the rims matched (`H = 4Δ`). -/
 theorem EdgeDiskPacket.fibre_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a : ℝ} (ha : |a| < 4 * Δ) :
     ∃ φ : {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
@@ -191,8 +162,6 @@ theorem EdgeDiskPacket.fibre_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ 
   change (Φ (q.1, ⟨a, haI⟩) : M) = y.1
   rw [he, hq, Homeomorph.apply_symm_apply]
 
-/-- **Every whole fibre is a closed disk** (LFR28's disk at every `|a| < 4Δ`): `Fib a` is
-homeomorphic to `ClosedCell 2`, compact and connected. -/
 theorem EdgeDiskPacket.fibre_closedCell_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a : ℝ} (ha : |a| < 4 * Δ) :
     Nonempty ({y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = a ∧

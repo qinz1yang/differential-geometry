@@ -1,31 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-/-!
-# The filling disc and the filling solid torus
-
-Chapter 6, packet K06c, first part. For `p ≥ 1` the seam profile
-`seamRadius p s = 3 (1 + s/2)^(1/p)` is inverted by `seamDepth p r = 2 ((r/3)^p - 1)`
-(`seamDepth_seamRadius`, `seamRadius_seamDepth`).
-The closed disc `discSet` of radius `3` in `PlaneLift` is the regular sublevel set of `sqDist 0 3`;
-its collar `discCollar p` is `(t, σ) ↦ seamRadius p (-σ) t`, inverted by `unitOf` and `seamDepth`,
-equal to `3 t` at height `0`. This gives `discPlanarBase p : PlanarBase 1` over the K06 model
-`planarModel 1 = closedBall 0 3`. The filling solid torus `solidSet ⊆ PlaneLift × S¹` is the
-regular sublevel set of the same function, `solidDiffeomorph` identifies it with `discSet × S¹`,
-and `solidCollar p` is `discCollar p × id` through it; its boundary is the range of the collar at
-height `0` (`solidSet_boundary_eq`). The profile is chosen so that the collar of the solid torus
-continues the outward collar of the filled hole of the pants smoothly across the seam torus.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def seamRadius (p : ℕ) (s : ℝ) : ℝ := 3 * (1 + s / 2) ^ ((p : ℝ)⁻¹)
 
@@ -503,4 +487,4 @@ theorem solidSet_boundary_eq (p : ℕ) [NeZero p] :
     rw [norm_smul, Circle.norm_coe, mul_one]
     norm_num
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

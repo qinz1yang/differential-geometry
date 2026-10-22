@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.CurveVariation
 import DifferentialGeometry.Geometry.Metric.LoopDistance
 import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry Function
@@ -15,14 +13,12 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
 theorem riemannianCurveSpeed_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : M) (t : ℝ) :
     riemannianCurveSpeed g (fun _ => q) t = 0 := by
   unfold riemannianCurveSpeed
   rw [mfderiv_const]
   change Real.sqrt (g.inner q 0 0) = 0
   simp only [map_zero, Real.sqrt_zero]
-
 
 theorem riemannianCurveLength_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (q : M) (a b : ℝ) : riemannianCurveLength g (fun _ => q) a b = 0 := by
@@ -56,8 +52,6 @@ theorem loopPoint_edist_le_length (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   rw [← ha]
   exact eVariationOn.edist_le (fun t : ℝ => γ (t : loopCircle))
     (x := 0) (y := a.val) ⟨le_rfl, zero_le_one⟩ hamem
-
-
 
 theorem loopDistance_from_constant_le_length (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) {C : ℝ≥0}

@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
 import DifferentialGeometry.Geometry.Exponential.Flat.ThreeHolonomyComplement
 
-/-!
-Actual free positive lattice affine holonomy cannot have twelve elements. A normal four-group
-is incompatible with internally chosen cubic motion; the actual Burnside complement gives
-that subgroup in order twelve and reduces order twenty-four to a normal eight-element group.
--/
-
 set_option autoImplicit false
 
 noncomputable section

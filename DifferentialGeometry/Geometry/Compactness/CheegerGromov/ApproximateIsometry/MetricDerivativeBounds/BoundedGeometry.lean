@@ -19,7 +19,7 @@ open scoped ContDiff Manifold Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -870,7 +870,7 @@ private theorem chart_local_norm_le
       (Q (w : E) - B (w : E)) (e (s 0)) (e (s 1))
     rw [hQ w (e (s 0)) (e (s 1)), hB w (e (s 0)) (e (s 1))]
     rfl
-  have hres := DifferentialGeometry.PDE.RicciFlow.iterCovComp_restrict
+  have hres := DifferentialGeometry.RicciFlow.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   calc
     |iterCovComp (I := 𝓘(Real, E)) (M := V)

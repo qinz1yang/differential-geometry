@@ -2,29 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HNewLimWired_O
 
 set_option autoImplicit false
 
-/-! # CH12-O75 G3c: the new-limit chain with the O74/O80 window binder hthickW-prime (thickWB body, window `1 + 1`)
-
-`newLimCoreB_O75` = `newLimCore_O68` (text) with `hthickW` ↦ the thickWB body (extra `InjOn` premise, window
-`B(1 + 1)`; only `y = basepoint` is used) and an `InjOn` conjunct in the admissibility premise;
-`newLimRegB_O75` / `hNewLim_of_partsB_O75` = `newLimReg_O73` / `hNewLim_of_parts_O73` (text) on top of it.
-So the slack hEndSfam producer needs only the O80 binder hthickW'F (no old-shape `hthickW`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
@@ -115,9 +108,8 @@ theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro m
     exact eq_of_heq ((cast_heq _ _).trans ((heq_of_eq (Φ.basepoint_map m)).trans (cast_heq _ _)))
 
-/-- O75: `newLimReg_O73` with the `thickWB` window binder (hthickW-prime, O74/O80 text, needs `InjOn`); `newLimReg_O68` with `hComp` discharged (`hComp_O73 F H`). -/
 theorem newLimRegB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
@@ -189,9 +181,8 @@ theorem newLimRegB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (min_le_right _ _)) hU' hψs hψe hψck (hψbp I)
   exact ⟨σ, hσ, H', S', hthS, hconvS, hescS, ψ, hψbp, hψ, U, f, hU, hfs, hfe, hfck⟩
 
-/-- O75: `hNewLim_of_parts_O73` with the `thickWB` window binder; `hNewLim_of_parts_O68` with `hComp` discharged; wired `hNewLim` from `hcpt`, `hthickW`, `hEvt`. -/
 theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
@@ -308,4 +299,4 @@ theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hNewLim_O68 F H wstar old Hold sold mold hEvt
     (newLimRegB_O75 F H wstar old Hold sold mold hw hcpt hthickW)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

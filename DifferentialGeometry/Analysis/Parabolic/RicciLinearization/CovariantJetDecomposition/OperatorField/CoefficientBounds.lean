@@ -23,9 +23,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNor
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators Matrix Interval
@@ -39,10 +37,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -274,7 +272,6 @@ theorem exists_firstOrderKoszul_metricPerturbationPath_pointwise_le_of_jetEnvelo
   rw [ricciFirstOrderKoszulCoeff_toSection]
   exact hΛarm1 T T' hδ_le hδ hδ'_le hδ' s hs x henv
 
-
 theorem exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -340,7 +337,6 @@ theorem exists_riemannTerm0_curvCoeff_metricPerturbationPath_pointwise_le_of_jet
     exact le_trans (hΛ1 T T' hδ_le hδ hδ'_le hδ' s hs x henv) (le_max_left _ _)
   · rw [ricciOrderZeroCurvCoeff_toSection]
     exact le_trans (hΛ2 T T' hδ_le hδ hδ'_le hδ' s hs x henv) (le_max_right _ _)
-
 
 theorem exists_riemannTerm0_curvCoeff_metricPerturbationPath_riemannianFiberNormSq_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -427,7 +423,6 @@ theorem correctionFieldTameJetBound_nonneg (g₀ : SmoothRiemannianMetric I M)
         (I := I) (M := M) g₀ a h.1 h.2.1 h.2.2)).1 i
     linarith
   next => exact le_refl 0
-
 
 omit [BoundarylessManifold I M] in
 theorem exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform

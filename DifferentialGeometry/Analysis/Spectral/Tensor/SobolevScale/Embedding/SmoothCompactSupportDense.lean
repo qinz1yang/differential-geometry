@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.SpectralSeriesSecondOrderSobolev
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -27,14 +28,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 noncomputable def ccToHsLin
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ) :
     SmoothCcTensor g 0 s →ₗ[ℝ] TensorHs (I := I) (M := M) g 0 s σ where
   toFun := ccTensorToHs (I := I) (M := M) g s σ
   map_add' := ccTensorToHs_add (I := I) (M := M) g s σ
   map_smul' := ccTensorToHs_smul (I := I) (M := M) g s σ
-
 
 @[simp] theorem ccToHsLin_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)

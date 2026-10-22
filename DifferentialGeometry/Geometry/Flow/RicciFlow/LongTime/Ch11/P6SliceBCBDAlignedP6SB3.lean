@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSup
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SupplyRescaleP6HN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformP6SN
 
-/-!
-# G9″：切片 BCBD 主定理无 `hprotC`，先验供给槽对齐 HNOT 前缀形（O-CH11-SLICE-BCBD3 G3，后缀 `_P6SB3`）
-
-SLICE-BCBD2 G9（`sliceBCBD_kernel_fresh_sep_noProtC_P6SB2`）的先验供给槽 `hslabK`（全 `Fin.last`、阈值取 `t_n`）不可由
-`TimeDerivativeSupply_C11E` 满足（`ρ` 反单调，`t_n` 之后的 slab 不被覆盖）；本文件换成前缀形 `hpre1 / hpre2`（G1 / G8″）：
-* `ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_aligned_P6SB3`（G5″）；
-* **`ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_aligned_P6SB3`**（G9″，验收终点形）；
-* `hpre_of_supply_tower_P6SB3`：tower 帧 `K n = rescale` 时 `hpre1 / hpre2` ⇐ HNOT G5
-`prefixDt_rescale_seq_P6HN`
-  （`ρs n s := ρ(c n·s)/√(c n)`，`ρs⁻² = c·ρ(c·s)⁻²`）。
-(SEP-ρ⁺) 槽 = HNOT 统一陈述逐字（`Q = max(n+1, ρ̃⁻²)`，`ρ̃ := ρs`）。生成器 `gen/gen3.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,23 +10,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **前缀 Dt 槽 ⇐ HNOT G5（tower 帧，`_P6SB3`，PROVED ⇐ 先验供给 + `ρ` 反单调）**：`K n =
-(F.tower.history (ind n)).rescale_P6N (c n)`，`ρs n s := ρ (c n * s) / √(c n)`（`ρ :=
-q.neckRadius`）⇒ G9″ 的
-`hpre1 / hpre2`（阈值 `max (n+1) (ρs n (t n))⁻²`）。证明：HNOT G5 `prefixDt_rescale_seq_P6HN`（阈值
-`c n·(ρ(c n·t n)²)⁻¹ = (ρs n (t n)²)⁻¹`）+ 阈值单调。 -/
 theorem hpre_of_supply_tower_P6SB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {Ctime : ℝ≥0}
-    (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Ctime : ℝ≥0}
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     {j : ∀ n, Fin (F.tower.history (ind n)).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time (j n).castSucc < t n)
@@ -63,8 +45,6 @@ theorem hpre_of_supply_tower_P6SB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 namespace ObservedHistory
 
-/-- **G5″（`_P6SB3`，PROVISIONAL[同 SLICE-BCBD2 G5′，先验供给改前缀形 `hpre1 / hpre2`]）**：SLICE-BCBD2 G5′ 逐字，
-`hslabK`（全 `Fin.last`，不可由供给满足）换成前缀形（HNOT G5 结论形）；`hslabs` ⇐ G8″。 -/
 theorem sliceBCBD_kernel_fresh_theta_ev_noProtC_aligned_P6SB3
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -133,7 +113,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_noProtC_aligned_P6SB3
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -253,10 +233,6 @@ theorem sliceBCBD_kernel_fresh_theta_ev_noProtC_aligned_P6SB3
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-/-- **G9″：切片 BCBD 主定理无 `hprotC`，先验供给 = 前缀形（`_P6SB3`，PROVISIONAL[hgood、CXJD 族（无 `hprotC`）、
-`hdistW`、FRESH、kernel 帧、`hsepT / hsep4`、(SEP-ρ⁺)、前缀 Dt `hpre1 / hpre2`]）**：SLICE-BCBD2 G9 主定理逐字（结论 =
-验收终点形），先验供给槽换前缀形；tower 帧 `K n = rescale` 时 `hpre1 / hpre2` 由 HNOT G5 `prefixDt_rescale_seq_P6HN` 付
-（本文件 `hpre_of_supply_tower_P6SB3`）。 -/
 theorem sliceBCBD_kernel_fresh_sep_noProtC_aligned_P6SB3
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -316,7 +292,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_aligned_P6SB3
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -418,4 +394,4 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_aligned_P6SB3
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

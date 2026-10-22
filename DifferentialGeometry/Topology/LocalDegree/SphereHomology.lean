@@ -35,7 +35,6 @@ def sphereCoverToEquator :
       TopCat.of (EquatorialSphere v) :=
   TopCat.ofHom (poleIntersectionHomotopyEquiv v).toFun
 
-
 @[simp]
 theorem sphereCoverToEquator_apply (x : poleIntersection v) :
     sphereCoverToEquator v x = poleIntersectionHomotopyEquiv v x := rfl

@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WholeCompTubeEventCXHB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbdLateP6HB4
 
-/-!
-# CX-HTUBE2 G3：δ-smallness records 合同 + `htransE` producer（无 htube）+ hbd consumer（`_CXHB2`）
-
-* **合同 `SmallDeltaLateRecords_CXHB2 F eps`**（R-C11-13 D-6 第三组接口事实，PROVISIONAL）：
-  selected family（`c k · time (i k).succ → ∞`，与 `hcapWL` 同一 lateness 前提）的尾部 `∀ᶠ k` 上存在
-  该 event 的 `GeometricCutoffRecord`，且其 cutoff 参数 `pp.delta (time) ≤ eps`（`Rc.delta j ≤ pp.delta`
-  由 record 的 `delta_le` 给出，故两者的统一小性只需这一条）。数值上要求 `eps < 1/11` 与
-  `eps · (10 · C1₁ · √C2₁) ≤ 1`（`c₀ = 1/10 < a/4`，`a = √(1-eps)/2`，严格余量）。
-  owner：tower 的 cutoff 参数（`F` 的 δ-函数 ≤ δ̄(Γ)）与 late-record supplier
-  （HREC6 / `hrec_of_P5L_P6H6`）。
-  非空性检查：`smallDeltaLateRecords_one_CXHB2`（records 尾部存在 ⇒ `eps = 1` 时成立，因 `pp.delta < 1`）。
-* **`htransE_of_smallDelta_CXHB2`**：结论 = SFPFIX3 `htransE`
-  （`build-logs/scratch/O-CH11-SFPFIX3/htransE.txt` 逐字，抽取自 `htransE_of_htrans_P6HB4` 的结论）；
-  无 `htube` binder。证明：lateness 同 `hbd_stage_late_P6HB4`，逐 `k` 调 G2 `htrans_event_record_CXHB2`。
-* **consumer `hbd_stage_late_smallDelta_CXHB2`**：把它喂进 `hbd_stage_late_P6HB4` 的 `htransE` 槽
-  （其余四个 binder 与结论逐字，由 `build-logs/scratch/CX-HTUBE2/gen_g3.py` 从源文本生成）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,19 +8,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- **合同（PROVISIONAL）**：selected family 尾部有 δ-small 的 cutoff record。 -/
 def SmallDeltaLateRecords_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (eps : ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (eps : ℝ) : Prop :=
   ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
     let Kh : ℕ → ObservedHistory.{u} := fun k =>
       ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
@@ -47,9 +28,8 @@ def SmallDeltaLateRecords_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (_ : GeometricCutoffRecord (Kh k) (i k) pp),
         pp.delta ((Kh k).time (i k).succ) ≤ eps
 
-/-- **非空性检查**：records 在尾部存在 ⇒ 合同在 `eps = 1` 成立（`pp.delta t < 1`，`t ≥ 0`）。 -/
 theorem smallDeltaLateRecords_one_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hrec : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
@@ -66,9 +46,8 @@ theorem smallDeltaLateRecords_one_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
 
 namespace ObservedHistory
 
-/-- **`htransE` producer（无 htube）**：合同 `hSD` + δ-smallness + `htrans` 的数值前提 ⇒ `htransE` 逐字。 -/
 theorem htransE_of_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ}
     {eps : ℝ} (hSD : SmallDeltaLateRecords_CXHB2 F eps) (heps : eps < 1 / 11)
     (hδ : eps * (10 * C1₁ * Real.sqrt C2₁) ≤ 1) (hε : 0 < ε) (hη₁ : 0 < η₁)
@@ -83,7 +62,7 @@ theorem htransE_of_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -137,9 +116,8 @@ theorem htransE_of_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact htrans_event_record_CXHB2 Rc heps (fun j => (Rc.delta_le j).trans hpp) hcross D hε hη₁
     hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2 hδ hnot
 
-/-- **consumer**：`htransE_of_smallDelta_CXHB2` 喂 `hbd_stage_late_P6HB4` 的 `htransE` 槽。 -/
 theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -158,7 +136,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -206,7 +184,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -251,7 +229,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -286,7 +264,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -319,4 +297,4 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

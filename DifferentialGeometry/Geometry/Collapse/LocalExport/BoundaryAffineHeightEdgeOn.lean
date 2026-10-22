@@ -1,29 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 
-/-!
-# BCG02 at an edge reference for an EXPLICIT edge family (lane BCG-2, P0-A of review 51)
-
-Review 51, P0-A (binding): every boundary edge statement takes an explicit `EdgeFamilyOn` argument,
-to be instantiated at the revised strong-edge family `F.edgeB` of the enriched boundary base family
-(centres at `D > 20`); the inherited `F.toLocalPacketsOn.edge` is the OLD family and is not the
-active one. BCG-1's G3 (`bcg02_edge_value_BCG1`, LE/BoundaryAffineHeightEdge.lean) reads the
-inherited `F.edge`; this module restates it for an explicit `E`:
-
-* `bcg02_edge_value_of_split_on_BCG2`: the abstract step for `E : EdgeFamilyOn … Ue₁ Ue₂` with
-  `E.centres ⊆ U₁` (the curvature buffer is the base family's, at `p ∈ U₁`);
-* `bcg02_edge_value_on_BCG2`: the LC88 binding for an explicit `E` (same hypotheses as G3, plus
-  `E.centres ⊆ U₁`);
-* consumer `bcg02_edge_value_inherited_BCG2`: G3's conclusion recovered at `E = F.edge`.
-No equality of the two edge smoothings or coordinates is used or claimed (review 51, non-fix 1).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,14 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **BCG02's value clause at an edge reference, abstract step, for an EXPLICIT edge family**
-(review 51 P0-A: the active boundary edge family is `F.edgeB`, not the inherited `F.edge`). The
-curvature buffer is read from the base family `F` at the centre (`E.centres ⊆ U₁`). For `θ > 0`,
-an exclusion quality `ν < 10⁻⁶` and `Δ ≥ 1`: an early `σ` (strong quality `3b ≤ σ`) and a rank-one
-quality bound `η`; at every centre `j` of `E`, every rank-one Kleiner–Lott `ε₁`-approximation `φ`
-of `(X, ρ(j)⁻¹ d, j)` into `ℝ ×₂ T` (`ε₁ ≤ η`) gives one sign `a` with
-`|u(y) − a(η_j(y) − η_j(j))| < θ` on `B(j, 20Δρ(j))`, `u = (φ ·).fst`, `η_j` the chart coordinate
-of `E` (`μΔ ≤ θ/4`). -/
 theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -116,10 +91,6 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **BCG02's value clause at an edge reference on the LC88 boundary data, for an EXPLICIT edge
-family `E`** (review 51 P0-A; instantiated at `F.edgeB` of the enriched base family). If the
-`b`th closed boundary support meets `D_a = B_g(j, 20Δρ(j))` at a centre `j` of `E`: one sign
-`a_b` with `|U_b − a_b(η_a − η_a(j))| < θ` on `B(j, 20Δρ(j))`, `U_b = (η_b − η_b(j))/ρ(j)`. -/
 theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
     (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
@@ -171,7 +142,6 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   have hβsq : β 1 ^ 2 ≤ (1 / 4 : ℝ) ^ 2 := pow_le_pow_left₀ hβ1.le hβ14 2
   have hε1000 : εB ≤ 1 / 1000 := by linarith only [hβsq, hεβ]
   have hεB4 : εB ≤ 1 / 4 := by linarith only [hε1000]
-  -- BCG01.b: the reference centre is a band point of the `bb`th collar, `ρ(j) < 2 r_∂`
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
@@ -183,7 +153,6 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   obtain ⟨q₀, -, hq₀j, hz19, hz91, hη19, hη91⟩ := hband j.val hjD
-  -- BCP02 at `p_a = j` with coordinate EXACTLY `U_b`
   have hρη : ρ j ≤ η ^ 3 / 2000 := by
     have h8 : (2 * β 1) ^ 3 ≤ η ^ 3 := pow_le_pow_left₀ (by positivity) hβη 3
     linarith only [hρ2, h8, hβ3pos]
@@ -197,10 +166,9 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith only [hη91]
   have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
-  let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
+  let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
-  -- transport to `(W°, R_a⁻¹ d_ĝ)` on the consumer ball
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (hEU hj)
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
@@ -253,12 +221,12 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
     rw [hq₀j]
     exact himg
   let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
-    (WithLp 2 (ℝ × Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
+    (WithLp 2 (ℝ × Topology.Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
     ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
   obtain ⟨Ab, hAb, hval⟩ := @habs (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ hcN _ ĝ
     (inducedMetricSpace_hmetric ĝ) (fun x => ρ x) (fun x => hρ x) Λ β σs Kf σc μ b s b' s' ε γc
-    βc Lmax τ γ δ εr e T V U₁ U₂ Ue₁ Ue₂ F E hEU hσL h3b hbH hb6 hs6 hμ j hj Torus mT t₀ η hηη₀ φ
+    βc Lmax τ γ δ εr e T V U₁ U₂ Ue₁ Ue₂ F E hEU hσL h3b hbH hb6 hs6 hμ j hj Topology.Torus mT t₀ η hηη₀ φ
   refine ⟨Ab, hAb, fun y hy => ?_⟩
   have hfy : (@KleinerLottApprox.toFun (W.pieceInterior ⊤) _
       ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ φ y).fst =
@@ -270,8 +238,6 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   rw [hfy] at h
   exact h
 
-/-- **Consumer: G3's conclusion at the inherited edge family** (`E = F.edge`, `E.centres ⊆ U₁` from
-`centres_subset`). -/
 theorem bcg02_edge_value_inherited_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧

@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
@@ -391,4 +391,4 @@ theorem locallyLipschitz_collapseMap {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A < 
   (locallyLipschitz_iff_local_riemannianEDistOf_le g (insertedMetric hA hAB hη g)
     (collapseMap hA hAB)).mpr (collapseMap_local_intrinsic_bound hA hAB g _)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

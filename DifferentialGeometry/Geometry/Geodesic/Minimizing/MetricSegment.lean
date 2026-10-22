@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Geodesic.Minimizing.TriangleEquality
 
 namespace DifferentialGeometry.Geometry.Riemannian
 
-export DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+export DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
   (exists_intrinsicGeodesic_eq_metric_segment)
 
 end DifferentialGeometry.Geometry.Riemannian

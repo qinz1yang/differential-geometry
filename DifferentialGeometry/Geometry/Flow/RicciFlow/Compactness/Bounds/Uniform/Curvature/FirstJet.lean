@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.PalatiniFirstDerivative
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.SectionBounds
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
@@ -14,7 +13,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.Connection
@@ -26,7 +24,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Analysis.Laplacian
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -66,7 +63,6 @@ noncomputable def curvConnAt
       R (A X D) Y Z -
     R X (A Y D) Z -
   R X Y (A Z D)
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRm_split
@@ -461,12 +457,12 @@ private theorem curvConn_le_of
     positivity
   have hC₀ : ∀ (x : M) (v w : TangentSpace I x),
       Real.sqrt (gBase.inner x
-          (DifferentialGeometry.PDE.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
-          (DifferentialGeometry.PDE.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
+          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
+          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
         C₀ * Real.sqrt (gBase.inner x v v) * Real.sqrt (gBase.inner x w w) := by
     intro x v w
     have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
-    simpa [C₀, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+    simpa [C₀, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
       LeviCivita_eq_leviCivitaConnectionOfMetric,
       mul_assoc, mul_left_comm, mul_comm] using h
   let F : ℝ := Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb)
@@ -737,7 +733,6 @@ private theorem jet1_norm_le
     _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * K := by
       rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hK]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem uniformRmOpOne_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
@@ -900,7 +895,6 @@ private theorem uniformRmOpOne
   · exact uniformRmOpOne_of (I := I) (M := M) gBase g₀ hΛ
       hKb₀0 hKb₀ hKb₁0 hKb₁ hcomp hjet1 hjet2 hjet3
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem uniformRmJetOne_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Kb₀ Kb₁ : ℝ}
@@ -936,7 +930,6 @@ theorem uniformRmJetOne_of
   simpa [rmOneC] using
     jet1_norm_le (I := I) (M := M) g₀ hOp0 hOp x
 
-
 theorem uniformRmJetOne
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)
@@ -962,7 +955,6 @@ private theorem sq_le_of_sqrt_le {a K : ℝ}
     (ha : 0 ≤ a) (h : Real.sqrt a ≤ K) :
     a ≤ K ^ 2 := by
   nlinarith [Real.sq_sqrt ha, Real.sqrt_nonneg a]
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem uniformRmSecOne_of
@@ -996,7 +988,6 @@ theorem uniformRmSecOne_of
   exact uniformRmJetOne_of (I := I) (M := M) gBase g₀ hΛ
     hKb₀0 hKb₀ hKb₁0 hKb₁ hcomp hjet1 hjet2 hjet3 x
 
-
 theorem uniformRmSecOne
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)
@@ -1020,5 +1011,4 @@ theorem uniformRmSecOne
   exact hK x
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

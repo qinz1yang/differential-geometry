@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.UniversalCoverOrientation
 import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
 
-
-
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff

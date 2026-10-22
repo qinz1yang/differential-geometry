@@ -1,42 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSurj
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
-
-/-!
-# Reduction of a spherical closed triangle fold to the doubled triangle
-
-Lane B3d3, for B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`,
-§6, with review 32 §7.1; the spherical analogue of `ClosedTriangleGeometryHypReduce`). On the
-round sphere every point `hopfParam y` of the fold domain is related by the local composite
-relation of `sphMap (sphFoldMap L C hc h3)` to `hopfParam y₀` with `y₀` over a vertex `v₁`, `v₂`,
-`0`, over the triangle minus its vertices, or over the mirrored triangle minus its vertices
-(`exists_foldRel_reduced`). Every step uses a generator of `SphRel` on the open piece where it is
-valid: in a vertex disc a power of the screw of the vertex turns the rotated coordinate into the
-window `[a, a + 2θ)` (`exists_reduced_discOne`, `…Two`, `…Three`), which is the closed sector
-(`SphLayout.disc*_sector`) or its mirror; the lower half of the window about `v₁` is carried to
-the mirror disc by the screw about `0`. The mirror disc about `v̄₁` (the repeated vertex `c₃ B₁`)
-is moved back to the disc about `v₁` by `S₃⁻¹` (the inverse screw about `0`, read through
-`foldRel_screwThree_discOne`). A wall patch point outside the triangle reflects into the open
-triangle: over patch `0` the point is already on the mirror side, over patch `1` the screw about
-`0` and over patch `2` the inverse screw about `v₂` move it there. The mirrored patch points are
-handled by the inverse moves, which exist on `S³` only: `S₃⁻¹` is a global screw, and
-`hopfParam (screwChart v θ s (screwChart v (-θ) (-s) y)) = hopfParam y` is the group identity
-`screwSph v θ s * screwSph v (-θ) (-s) = 1` (`hopfParam_screwChart_neg`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSurj
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -482,4 +457,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

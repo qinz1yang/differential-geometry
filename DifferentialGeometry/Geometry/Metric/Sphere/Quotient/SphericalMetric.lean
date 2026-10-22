@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
@@ -66,4 +66,4 @@ theorem complete_round_metric_pullback [SigmaCompactSpace M]
     Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner,
     Diffeomorph.pullbackMetricCross_inner]
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

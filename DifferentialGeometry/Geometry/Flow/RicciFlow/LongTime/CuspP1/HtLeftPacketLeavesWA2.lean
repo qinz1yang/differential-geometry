@@ -3,44 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryTpwTo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CollarScalarNegTopHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HtLeftEventIM6
 
-/-!
-# surgery 时刻左侧 left packet `hpkt` 的总装（O-W-ASSEMBLY-2 G9，第 4 部分，后缀 `_WA2`）
-
-`hpkt_of_leaves_WA2 H hdec M h6E`：结论 = O-W-IMS06 G3 `ht_left_at_event_IM6` 的 `hpkt` 逐字
-（= ASSEMBLY G6 `…_WA6` 的 `hpkt` 槽位）。唯一显式前提 `h6E`（⑥：晚期每个 `_HC2` 形 Morrey 盘、每个
-`σ > 0` 的 IMS05′，O-W-IMS06 G16 交付）。其余全部由已交付定理供给：
-
-* window + TPW + `γ_s ⊆ range ι_s`：本车道 `exists_tpw_Top_range_WA2`（tight window，`∀ KD` 紧子句）；
-* event 指标：S-A14-SURGERY-2 `window_event_stages_SG2`（`Fs = i.castSucc`、`Ls = i.succ`）；
-* record `R = H.records N i`；`hcol`：S-A14-SURGERY G3 `exists_late_collar_SG`；
-  `R.delta ≤ 1/40000`：`R.delta_le` + `H.accuracy_eq` + `hdec`；
-* R3 分离 + c5：本车道 `exists_retained_confinement_WA2`（S-A14-SURGERY-2 G3′ + O-W-IMS06 G2/G8/G10）；
-* ⑧ `hneg`：O-W-HNEG G2 `PrescribedCuspMeridianTop_CPQ.eventually_scalar_neg_on_collar_HN`；
-* c9b：S-W-NECK-2 G3 `scalar_nonneg_on_retained_slab_NK2`；c9a：本车道 `retained_band_data_WA2`
-  （S-W-NECK-2 G1–G3 的平移 band，中心 `σ_b · 51`）。
-
-`T₁ := max (start + 1) (max (max (B_col + 1) (B_δ + 1)) (max T_neg T_6))`；
-`η := min (min η_TPW (min d_slab d_band)) (τ₀ − a)`；`K₀ := ι_s '' interior KD`
-（`KD` 来自 R3，与 `s`、`ε` 无关）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **HT-L left packet 总装**：`h6E`（⑥ 逐盘 IMS05′，晚期）⇒ `hpkt`（`ht_left_at_event_IM6` 逐字）。 -/
 theorem hpkt_of_leaves_WA2 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (M : PrescribedCuspMeridianTop_CPQ cores)
@@ -179,11 +157,4 @@ theorem hpkt_of_leaves_WA2 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hband s (hJh s hsJ).1 (hJh s hsJ).2 hact hs1' hs2) (hT6 s hs (by linarith))
     U G γU q hsm hMor hloc htr hW hint himm
 
-/-- consumer：`hpkt_of_leaves_WA2` 逐字填 O-W-IMS06 G3 `ht_left_at_event_IM6`，得到 ASSEMBLY 的
-`hleftE`。 -/
-example {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (M : PrescribedCuspMeridianTop_CPQ cores) :=
-  fun h6E => ht_left_at_event_IM6 M (hpkt_of_leaves_WA2 H hdec M h6E)
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

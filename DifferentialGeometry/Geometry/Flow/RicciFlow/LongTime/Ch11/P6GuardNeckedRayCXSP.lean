@@ -2,32 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardScalarE
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageLimitPinchingCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageRayNecksCXSP
 
-/-!
-# CX-SPINE：原 guard 坏序列的实际非负曲率 necked missing ray
-
-GuardScalarEscape 先从原 small seed、同 A-volume 与坏点生产原 stage 的 metric limit。
-原序列自己的 r/sqrt(t)→0 经实际 records 的 pinching consumer 支付极限曲率算子非负。
-StageEscapeRay 再连接该次 RadiusEscape 的新点 z；旧坏点 x 的尾段不冒充这条新 ray。
-StageRayNecks 从 TimeCore 的同一 canonical witness 实际生产并传递末端 necks。
-
-索引依次为原序列、shift phi、escape ind、compactness f、ray psi；后两层继续使用
-同一实际 Q。Awork=4*A+4 只通过已证 volume 单调性使用，既不消费也不扩大 hw(A)。
-本定理无 maps、ray、neck、HI、Good、导数或体积的中间供给 binder；体积输入仅是
-原 P6(c) 坏序列已有的 seed volume。输出有限缺端 ray、scalar blowup 与固定精度 necks。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -35,13 +21,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 从原坏序列直接生产原归一化极限中的非负曲率、有限缺端 ray 与末端 spatial necks。 -/
 theorem exists_guard_necked_missing_ray_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -185,4 +170,4 @@ theorem exists_guard_necked_missing_ray_CXSP
   exact ⟨rho, hrho, hrhoBound, Pl, ray, hbaseR, hnonnegative, hradial, hcompact,
     hray, hrayBase, hrayEscape, hmissing, hblow, hnecks.2⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

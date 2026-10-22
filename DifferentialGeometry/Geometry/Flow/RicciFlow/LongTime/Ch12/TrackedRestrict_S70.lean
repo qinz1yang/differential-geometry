@@ -3,20 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WindowSurvivor
 
 set_option autoImplicit false
 
-/-!
-# CH12-S70 / G1f: survival to a later stage gives tracked positions at all earlier stages
-
-`tracked_restrict_S70`: if `x` is a survivor point of `[j0, j]` with initial image `J p`, then `J p` is also
-tracked at every stage `j' ∈ [j0, j]`, at the position `backwardSurvivorMap j0 j _ j' x`.  This is how `Weak(s)`
-(survival to `actS s`) provides the tracked points on which the bounds at times `r ≤ s` are measured.
--/
-
 noncomputable section
 
-open Set Manifold DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Manifold DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -36,4 +28,4 @@ theorem tracked_exists_of_le_S70 (K : ObservedHistory.{u}) {j0 j j' : Fin (K.eve
   obtain ⟨x, -, hx⟩ := h
   exact ⟨_, tracked_restrict_S70 K hle hle' hj J p x hx⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

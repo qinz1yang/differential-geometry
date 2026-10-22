@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WholeCompNec
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HtransEventCXHT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
 
-/-!
-# CX-HTUBE2 G2：event 层 whole-component cut-tube 不交 + 无条件 htube 的移除（`_CXHB2`）
-
-* **`cutTubeDisjoint_of_wholeComponent_CXHB2`**（D-6 的局部 exclusion，positive / round 两支）：
-  `Rc : GeometricCutoffRecord H i pp`，`∀ j, Rc.delta j ≤ eps`，`eps < 1/11`，
-  `eps · (10 · C1w · √C2w) ≤ 1`，`v → s⁻`，frequently 在 `(v n, p')` 有 positive / round
-  `(η, C1w, C2w)` witness ⇒ `∀ j, Disjoint (comp p') (range (tube j))`（即固定点的 (P)）。
-  三组接口事实：
-  (1) 拓扑 / 索引识别：`Rc.eventually_exists_spatialNeck`（树内）给 `g(t)` 的 spatial `eps`-neck，
-      `nk.map (q.1, q.2) = tube j q`，故 `range (tube j) ⊆ nk.map '' (S² × (-eps⁻¹, eps⁻¹))`
-      （`|q.2| ≤ 2 < 11 < eps⁻¹`）；相交 ⇒ 包含 = G1 `slab_subset_component_CXHB2`。
-  (2) 同度量几何：neck 就在 `g(v n)` 里（backward neck → preterminal 的度量 / 中心 / 尺度识别由
-      `IncomingBackwardNeck.eventually_exists_normalizedNeck` 完成，中心 = `(Rc.neck j).center`，
-      尺度 = `R_{g(v n)}(center)` 自身，故比较常数 `B = 1`）；ambient 距离下界 = G1。
-  (3) δ-smallness：本定理把它作为显式数值前提；tower 层的 records 供给见 G3 合同。
-* **`htrans_event_record_CXHB2`**：`htrans_event_CXHT` 的孪生——无条件 `htube` 换成
-  `Rc` + δ-smallness（`eps · (10 C1₁ √C2₁) ≤ 1`）。证明：反设 eventually 有 witness，类型鸽笼
-  给 frequently positive ∨ round，由上一定理得 `htube`，再调 `htrans_event_CXHT` 矛盾。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood.FiniteHorn
@@ -40,7 +20,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-/-- **whole-component 局部 cut-tube 不交（positive / round 两支）**。 -/
 theorem cutTubeDisjoint_of_wholeComponent_CXHB2 (Rc : GeometricCutoffRecord H i pp)
     {eps η C1w C2w : ℝ} (heps : eps < 1 / 11) (hdelta : ∀ j, Rc.delta j ≤ eps)
     (hsmall : eps * (10 * C1w * Real.sqrt C2w) ≤ 1)
@@ -69,7 +48,6 @@ namespace ObservedHistory
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-/-- **`htrans` event 层孪生（无条件 `htube` 移除）**：`Rc` + δ-smallness 代替 `htube`。 -/
 theorem htrans_event_record_CXHB2 (Rc : GeometricCutoffRecord H i pp) {eps : ℝ}
     (heps : eps < 1 / 11) (hdelta : ∀ j, Rc.delta j ≤ eps)
     {p : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier}
@@ -109,4 +87,4 @@ theorem htrans_event_record_CXHB2 (Rc : GeometricCutoffRecord H i pp) {eps : ℝ
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

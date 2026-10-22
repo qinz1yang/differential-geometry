@@ -12,11 +12,9 @@ namespace DifferentialGeometry.Geometry
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-
 def coneDeriv (L : F →L[ℝ] E) (v : E) (t : ℝ) : F × ℝ →L[ℝ] E :=
   t • (L.comp (ContinuousLinearMap.fst ℝ F ℝ)) +
     (ContinuousLinearMap.snd ℝ F ℝ).smulRight v
-
 
 theorem hasFDerivAt_cone {f : F → E} {L : F →L[ℝ] E} {a : F} {t : ℝ}
     (hf : HasFDerivAt f L a) :

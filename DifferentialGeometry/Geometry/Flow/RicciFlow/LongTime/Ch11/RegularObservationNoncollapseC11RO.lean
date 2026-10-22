@@ -4,48 +4,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.HistoryNoncoll
 
 set_option autoImplicit false
 
-/-!
-# O-CH11-REPROVE-O (G3)：逐层 noncollapse 的核心上游——regular observation 的 noncollapse
-
-S6 经 G2 归约到**逐层** noncollapse（`noncollapseSupply_iff_levels_C11RO`）。astra 里逐层 κ 的
-核心上游是 `exists_regular_observation_noncollapsed`（`SN/RegularObservationNoncollapse.lean:178`，
-reference-only，W8 树里没有）：有限 horizon `< B`、带 canonical cutoff record family（caps 只依赖
-`B ε Λ`）的 retained-core history 在**整个** horizon 之前 κ-noncollapse，κ 只依赖 `(P₀, g₀, B, ε, Λ)`。
-这里按其证明在树内重证（新名字，后缀 `_C11RO`）：
-
-* `regularCanonical_of_leaves_C11RO`：W8 `canonicalNeighborhoodsThroughSurgeryStrong_of_leaves`
-  （`CN/UniformEstimates.lean:249`）的 regular-terminal 版：末段 incoming slab `G` 不要求
-  `SingularEndpoint`（W8 版的证明本来就不用它）。叶子 `PinchingThroughSurgery /
-  NoncollapsingThroughSurgery / CanonicalNeighborhoodContinuation / SpatialCanonicalContinuation`
-  作为显式参数。
-* `exists_regular_observation_noncollapsed_C11RO`：把四个叶子换成 W8 的无条件定理
-  （`pinchingThroughSurgery`、
-  `general_noncollapsing_of_small_scale (general_small_scale_noncollapsing)`、
-  `canonical_neighborhood_continuation`、`spatial_canonical_continuation`，均 0 sorry）；末段若是
-  regular closed slab，用 `exists_closedSlab_or_singular_incomingSlab_from_time` 取一个延伸 slab、
-  在 `extendHorizon` 上读 terminal noncollapse，再经 G1 的
-  `noncollapsedBefore_iff_of_samePresentation_C11RO` 搬回。
-
-astra 原文件唯一不在 W8 的依赖是 `ST/HistoryNoncollapsingPresentation`（由 G1 替代）；证明其余部分
-逐行同 reference。没有新结构、没有额外前提；L-geometry（quarantine 的 FiniteJoint* /
-LocalClockTransfer / PhysicalWeightedMinimum）**不在**这条链上。
--/
-
 noncomputable section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- canonical neighborhoods through surgery 的 regular-terminal 版（末段 slab 不要求 singular
-endpoint）：有限 induction 本来不需要它；model / cutoff 预算仍只依赖 `B` 与 κ。 -/
 theorem regularCanonical_of_leaves_C11RO
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (hpinch : PinchingThroughSurgery P₀ g₀) (hnon : NoncollapsingThroughSurgery P₀ g₀)
@@ -198,9 +169,6 @@ theorem regularCanonical_of_leaves_C11RO
     (G.gradientBoundBefore_mono ht₀.2.le hcl.2.2.1)
     (G.spatiallyCanonicalBefore_mono ht₀.2.le hcl.2.2.2)
 
-/-- **regular observation noncollapse**：horizon `< B`、带 canonical cutoff record family 的
-history 在整个 horizon 之前 κ-noncollapse（末段可以是 regular closed slab）；κ 与 caps 在 history
-之前选定，只依赖 `(P₀, g₀, B, ε, Λ)`。 -/
 theorem exists_regular_observation_noncollapsed_C11RO
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ εbar : ℝ, 0 < εbar ∧
@@ -266,6 +234,6 @@ theorem exists_regular_observation_noncollapsed_C11RO
       hcl p₀ δbound ρbound hacc hD hm hδb hρb hΛp H A hlast hhor hclass
     simpa only [hlast] using hnc
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

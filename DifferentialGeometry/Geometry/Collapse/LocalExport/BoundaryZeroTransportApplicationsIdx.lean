@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportIdx
 
-/-!
-# Consumer of the index-shifted final boundary zero producer v2 (lane BDRY-IDX4)
-
-The accepted `eventually_zero_shell_coordinate_original_BZ1` (lane BZ-1, G3) takes the boundary
-sequence at `δ_n` for ALL `n`, an EMPTY hypothesis (`δ_0 = 0`; lane FC39-BQ).
-`eventually_zero_shell_coordinate_original_BZ1_IDX4` is the same statement on sequences at
-`δ_{n+1}` (BBR03's sequence), proof re-run on lane BDRY-IDX2's
-`eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2`: the original-metric coordinate
-of X82's splitting on its whole Kleiner–Lott domain and the enlarged curvature of `g` on
-`B_g(c, 400 r_c)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +9,10 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -35,12 +23,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **Consumer of the final producer v2, index-shifted (lane BDRY-IDX4).** Sequence at
-`δ_{n+1}` (BBR03's sequence; the accepted statement at `δ_n` is vacuous at `n = 0`). On the tail of
-`eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2`, for the returned family: X82's
-splitting at every closed-shell point has, on its Kleiner–Lott domain, the ORIGINAL-metric
-coordinate `ρ(q)⁻¹ (d_g(c, x) − d_g(c, q))`; and `sec_g ≥ -(1/60)² r_c⁻²` on
-`B_g(c, 400 r_c)`. -/
 theorem eventually_zero_shell_coordinate_original_BZ1_IDX4 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

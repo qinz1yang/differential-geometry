@@ -3,9 +3,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEval
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 
-
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open Bundle Set DifferentialGeometry.Tensor0SBundle

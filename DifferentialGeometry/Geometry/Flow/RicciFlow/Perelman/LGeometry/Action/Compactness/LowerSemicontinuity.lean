@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -657,4 +657,4 @@ theorem lRegularizedAction_fin_lsc
     Set.univ isCompact_univ (fun _ _ _ ↦ Set.mem_univ _) u hsrc hrep
     K hKc hKchart huK uLim hu hdu halpha hact hreg
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

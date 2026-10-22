@@ -1,22 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
 
-/-!
-# Actual protected seams and frozen components after contraction
-
-Protected seams retain the native unpaired-seam numbering. Frozen components retain the
-native kept-component numbering. These bijections give exact finite ledger cardinalities.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -203,4 +196,4 @@ theorem contractAlong_rightPiece_mem_frozen_iff (F : Finset (Fin T.components.co
   rw [T.contractAlong_rightPiece S K hK hext hk hconn]
   exact T.alongPieceIndex_mem_contractAlongFrozen_iff S K hK hext hk hconn F hFS _
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

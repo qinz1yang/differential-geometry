@@ -15,9 +15,6 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 universe uM uE uH uP
 
-/-- One finite-dimensional variation through a finite chain of actual carriers.
-The seams hold for every parameter. Its final endpoint is the genuine exponential
-of the chosen final metric as a germ, retaining the endpoint second jets. -/
 theorem exists_compatible_joint_variation_of_linear_fields
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]

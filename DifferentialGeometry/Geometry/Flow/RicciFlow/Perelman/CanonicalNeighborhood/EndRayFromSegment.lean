@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {W : Type*} [MetricSpace W]
 
@@ -32,4 +32,4 @@ theorem exists_endRay_of_isometry_Ico {L : ℝ} (hL : 0 < L) {γ : ℝ → W}
   intro x
   exact (UniformSpace.Completion.ne_coe_of_tendsto_atTop hE hdiv x hf.continuousAt).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

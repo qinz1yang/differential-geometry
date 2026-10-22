@@ -6,11 +6,11 @@ noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -135,4 +135,4 @@ theorem exists_uniform_metricCutCapEvent_ball_volume_lower_or_terminal_volume :
   intro r hr hrr
   exact hvol r hr (by linarith)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

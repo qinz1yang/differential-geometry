@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -50,7 +49,6 @@ theorem timeTensorJets_pullbackCross
       (hB a s hs (Phi x))
   exact scalar_time_towers_eq htimes f g hf hg (fun s hs => hzero s hs x v) q t ht
 
-
 theorem mixedTensorJetNorm_pullbackCross [SigmaCompactSpace M]
     (Phi : M ≃ₘ⟮I, J⟯ N) {times : Set ℝ} (htimes : UniqueDiffOn ℝ times)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
@@ -70,4 +68,4 @@ theorem mixedTensorJetNorm_pullbackCross [SigmaCompactSpace M]
   tensor02CovDerivNormWith_pullbackCross (gcov t) (gnorm t) Phi (A q t) (B q t)
     (timeTensorJets_pullbackCross Phi htimes A B hA hB hzero q ht) a x
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

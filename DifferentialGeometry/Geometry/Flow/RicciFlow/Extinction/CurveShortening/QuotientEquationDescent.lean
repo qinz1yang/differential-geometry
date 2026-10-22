@@ -10,7 +10,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -163,9 +163,9 @@ theorem IsSolutionOn.of_surjective_localPullMetric
     (MetricFamilySmoothOn.of_surjective_localPullMetric f hf hsurj hS.smoothMetric hpull)
     (fun s _ => hpull s)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -218,4 +218,4 @@ theorem exists_ricciBackground_quotientProduct (A : QuotientProductAtlas I M) [I
   exists_ricciBackground_quotientProduct_of_isSolutionOn A B lambda hlambda
     (isSolutionOn_quotientProductFamily A B lambda hlambda)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

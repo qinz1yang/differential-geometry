@@ -2,21 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRe
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreTube
 
-/-!
-A fixed saturated regular-fibre tube gives the actual new radial collar of its base pullback.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 variable (F : CircleFibration C U)
@@ -468,4 +464,4 @@ theorem fibreRestrictionRadialCollar_zero (t : Torus) :
     (F.fibreRestrictionCarrier B' b hinj hsm hbij).model ∞ hp).isBoundaryPoint_iff
       (by simp)).mp (restrictionHalfZero_boundary t)
 
-end GC.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

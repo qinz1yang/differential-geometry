@@ -3,43 +3,27 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RicciNormDefec
 
 set_option autoImplicit false
 
-/-!
-# CH12-S85 / G1b: the Weak / Strong predicates of the first-failure bootstrap, closed step at regular times
-
-`WeakAt_S85 K j0 J B η s` : at the time `s` every `x ∈ B` has a tracked position `z` in the active stage
-`actS s` (survival of the transported ball), and at every tracked point `z` and every vector the LTF03
-vector defect `|2 s Ric(V,V) + g_s(V,V)| ≤ η g_s(V,V)` holds (`g_s = stageMetric (actS s) s`).
-`Strong` is `WeakAt` with `η / 2` (`weak_of_strong_S85` : `Strong ⇒ Weak`).
-
-`weak_closed_regular_S85` : closed step at a time `s` with a constant active stage on `[s - ε, s]`
-(regular time).  `weak_surv_event_S85` : the survival half of the closed step at an event time
-(`tracked_survives_event_of_defect_S70`).  The defect half at an event time is left to the next lane.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-/-- Survival: the transported set `J '' B` has tracked positions in the active stage at time `s`. -/
 def SurvAt_S85 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) (s : ℝ) : Prop :=
   ∃ h : j0 ≤ actS_S70 K s, ∀ x ∈ B, ∃ z, TrackedAt_S70 K h J x z
 
-/-- The vector defect `≤ η` at every tracked point of `B` at time `s` (in the active stage). -/
 def DefectAllAt_S85 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) (η s : ℝ) : Prop :=
   ∀ (h : j0 ≤ actS_S70 K s), ∀ x ∈ B, ∀ z, TrackedAt_S70 K h J x z →
     ∀ V : TangentSpace ThreeModel z, DefectAt_S85 K (actS_S70 K s) z V η s
 
-/-- Weak (η) / Strong (η / 2) predicate of the first-failure bootstrap at time `s`. -/
 def WeakAt_S85 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) (η s : ℝ) : Prop :=
   SurvAt_S85 K j0 J B s ∧ DefectAllAt_S85 K j0 J B η s
@@ -76,8 +60,6 @@ theorem defectAllAt_transport_S85 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCo
   subst hact
   exact hr
 
-/-- **Closed step at a regular time**: if the active stage is constant on `[s - ε, s]`, and `Weak` holds on
-`[t, s)`, then `Weak` holds at `s`. -/
 theorem weak_closed_regular_S85 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) (η : ℝ) {t s : ℝ} (ht0 : 0 ≤ t) (hts : t < s)
     (hs : s ≤ K.horizon) {ε : ℝ} (hε : 0 < ε)
@@ -99,4 +81,4 @@ theorem weak_closed_regular_S85 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCoun
   · exact defectAllAt_transport_S85 K j0 J B (hact r (hmem r ⟨hr.1, hr.2.le⟩))
       (hW r ⟨hta.trans hr.1, hr.2⟩).2 h x hx z hz V
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

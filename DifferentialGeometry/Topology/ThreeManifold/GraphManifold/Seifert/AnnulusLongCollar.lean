@@ -3,42 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCo
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-/-!
-# A long collar across a product annulus piece
-
-Lane N3b, for `MergedSolidTorus` of `Seifert/MoveAbsorb.lean`.
-
-The planar annulus `planarSet 2` (`1/2 ≤ ‖z‖ ≤ 3`) carries for each boundary circle `n` the long
-collar `annulusLongCollar n`, `(t, s) ↦ (r_n ∓ s/4) τ_n t` for `0 ≤ s < 10`: the formula of
-`planarCollar 2 n` on a longer interval, whose image is everything but the opposite circle
-`n.rev` (`annulusLongCollar_or`). Near `s = 10` it is the short collar of `n.rev` read backwards
-with the circle coordinate inverted (`annulusLongCollar_near_end`). The depth
-`annulusDepth n z = ± (‖z‖ - r_n)` is `s/4` along the collar, and the two depths add up to `5/2`.
-
-A piece `P : ProductFibredPiece T i 2` is `Pₐ × S¹` for an abstract `PlanarBase 2`; the two
-smooth embeddings onto `planarModel 2` give a diffeomorphism `planarSet 2 ≅ Pₐ`
-(`annulusBaseDiffeomorph`, by `IsSmoothEmbedding.diffeomorphOfRangeEq`) carrying the planar
-boundary circles to those of `Pₐ`. Pushing a planar collar `κ` through it and the trivialization
-gives a half collar `annulusPieceCollar P κ` of the piece. The pushed long collar of the port `nf`
-agrees on the torus with the collar of the presentation at that port, and the pushed short collar
-of the other port `nn` with the collar at `nn`. Straightening twice
-(`exists_torusCollar_straightening`, in the piece as a compact carrier, supported in the disjoint
-open sets of depth `< 5/4` about either torus) gives `exists_annulus_longCollar`: a half collar
-`Λ` of the piece on `T² × [0, 10)` which is the presentation collar of `nf` near `0`, the
-presentation collar of `nn` read backwards (circle coordinate inverted) near `10`, and whose image
-together with the torus of `nn` is the whole piece.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem planarCenter_two (n : Fin 2) : planarCenter 2 n = 0 := by
   simp [planarCenter]
@@ -426,7 +400,7 @@ theorem exists_piece_straightening
     ∃ δ > 0, ∃ Φ : (T.components.piece i) ≃ₘ⟮T.cutCarrier.model, T.cutCarrier.model⟯
       (T.components.piece i),
       (∀ p t, t.1 0 < δ → Φ (c₀ (p, t)) = c₁ (p, t)) ∧ EqOn Φ id Oᶜ :=
-  exists_torusCollar_straightening (C := GC.Topology.componentCarrier T.cutCarrier T.components i)
+  exists_torusCollar_straightening (C := DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i)
     c₀ c₁ hsrc h₀ hb hO hK
 
 private theorem diffeo_symm_fix {Φ : (T.components.piece i) ≃ₘ⟮T.cutCarrier.model,
@@ -597,4 +571,4 @@ theorem exists_annulus_longCollar (P : ProductFibredPiece T i 2) {nf nn : Fin 2}
 
 end Product
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

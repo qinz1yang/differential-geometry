@@ -5,39 +5,12 @@ import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Metric.L2Product
 
-/-!
-# The actual Kleiner–Lott splitting of a cusp collar (foundation F-f.B, row BCP02.a/b)
-
-Let `e : CuspEmbedding W g K δ X`, `q₀` a point of the cusp domain at height `z₀`, `r > 0` a
-scale and `R = β⁻¹ + β`. In the rescaled distance `r⁻¹ d_g` of `W` (`MetricSpace.rescale` of
-`inducedMetricSpace g`, `[ConnectedSpace W.Carrier]`), the map
-`F(x) = ((z(e⁻¹x) − z₀)/r, t(e⁻¹x))` into `ℝ ×₂ T`, where `T` is the torus with the distance
-`r⁻¹ e^{−z₀/2} d_{g_T}` (the complete residual flat factor `r⁻² e^{−z₀} g_T`, NOT a point), is
-the splitting map of BCP02 (blueprint 207B, `B:8212–8321`).
-
-* `CuspEmbedding.exists_preimage_of_riemannianEDistOf_lt` (slab membership): a point at
-  `g`-distance `< √(1−δ) a/2` from `e q₀` is `e q` with `|z(q) − z₀| < a`.
-* `CuspEmbedding.frozen_bilipschitz_toReal` (BCP02.b, real form): two points within
-  `2√(1−δ) ρ₁` of `e q₀` satisfy `√(1−δ) e^{−4ρ₁} Q ≤ d_g ≤ √((1+δ) e^{4ρ₁}) Q`, where
-  `Q = √(Δz² + e^{−z₀} d_T²)` (F-f.L and F-f.U on the slab of half-width `4ρ₁`).
-* `CuspEmbedding.riemannianEDistOf_lift_le` (coverage): `d_g(e(t, z₀ + s), e q₀)` is at most
-  `√((1+δ) e^{|s|} (s² + e^{−z₀} d_T(t, t₀)²))`.
-* `CuspEmbedding.hasEuclideanSplitting_frozen` (F-f.B, explicit budget): the rank-one
-  splitting at `e q₀` at scale `β` of the rescaled carrier, under explicit numerical
-  inequalities on `δ`, `r R` and the distortion `a`.
-* `CuspEmbedding.hasEuclideanSplitting_frozen_of_small` (F-f.B, clean form): for `0 < β < 1`,
-  `5 ≤ z₀ ≤ 95`, `0 ≤ δ ≤ β²/1000`, `0 < r ≤ β³/2000`.
-
-The torus factor is `Torus` with `(inducedMetricSpace g_T).rescale (r⁻¹ e^{−z₀/2})`, passed
-explicitly (the global metric of `Circle × Circle` is not used).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Bundle
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ENNReal
 
@@ -50,8 +23,6 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Slab membership.** A point at `g`-distance `< √(1 − δ) a/2` from `e q₀` is `e q` for a
-point `q` of the cusp domain with `|z(q) − z(q₀)| < a` (`z(q₀) + a < 100`). -/
 theorem CuspEmbedding.exists_preimage_of_riemannianEDistOf_lt (e : CuspEmbedding W g K δ X)
     {q₀ : CuspHalfSpace} {a : ℝ} (hup : q₀.2.val 0 + a < cuspDepth) {y : W.Carrier}
     (hy : riemannianEDistOf g (e.toFun q₀) y < ENNReal.ofReal (Real.sqrt (1 - δ) * (a / 2))) :
@@ -73,9 +44,6 @@ theorem CuspEmbedding.exists_preimage_of_riemannianEDistOf_lt (e : CuspEmbedding
   have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   exact ⟨c 1, (hcd 1 h1).1, (hce 1 h1).trans hγ1, (hcd 1 h1).2⟩
 
-/-- **BCP02.b, real form.** Two points within `2√(1 − δ) ρ₁` of `e q₀`, `4ρ₁ < z₀`,
-`z₀ + 8ρ₁ < 100`, are `e q`, `e q'` with heights within `4ρ₁` of `z₀`, and
-`√(1−δ) e^{−4ρ₁} Q ≤ d_g(e q, e q') ≤ √((1+δ) e^{4ρ₁}) Q`, `Q = √(Δz² + e^{−z₀} d_T²)`. -/
 theorem CuspEmbedding.frozen_bilipschitz_toReal [ConnectedSpace W.Carrier]
     (e : CuspEmbedding W g K δ X) {q₀ : CuspHalfSpace} {ρ₁ : ℝ}
     (hlow : 4 * ρ₁ < q₀.2.val 0) (hup : q₀.2.val 0 + 8 * ρ₁ < cuspDepth) {x x' : W.Carrier}
@@ -137,10 +105,8 @@ theorem CuspEmbedding.frozen_bilipschitz_toReal [ConnectedSpace W.Carrier]
   · exact (ENNReal.ofReal_le_iff_le_toReal hne).mp hL
   · exact ENNReal.toReal_le_of_le_ofReal (Real.sqrt_nonneg _) hU
 
-/-- **Coverage distance.** `d_g(e(t, z₀ + s), e q₀) ≤ √((1+δ) e^{|s|} (s² + e^{−z₀} d_T(t, t₀)²))`
-for `|s| < z₀`, `z₀ + |s| < 100`. -/
 theorem CuspEmbedding.riemannianEDistOf_lift_le (e : CuspEmbedding W g K δ X) {q₀ : CuspHalfSpace}
-    (t : Torus) {s : ℝ} (hs : |s| < q₀.2.val 0) (hs' : q₀.2.val 0 + |s| < 100) :
+    (t : Topology.Torus) {s : ℝ} (hs : |s| < q₀.2.val 0) (hs' : q₀.2.val 0 + |s| < 100) :
     riemannianEDistOf g (e.toFun (t, halfSpaceOneLift (q₀.2.val 0 + s))) (e.toFun q₀) ≤
       ENNReal.ofReal (Real.sqrt ((1 + δ) * Real.exp |s| * (s ^ 2 + Real.exp (-(q₀.2.val 0)) *
         (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2))) := by
@@ -161,16 +127,10 @@ theorem CuspEmbedding.riemannianEDistOf_lift_le (e : CuspEmbedding W g K δ X) {
   rw [hsq] at h
   exact h
 
-/-- `e⁻¹ (e q) = q` on the cusp domain. -/
 private theorem collarSplit_inv (e : CuspEmbedding W g K δ X) {q : CuspHalfSpace}
     (hq : q ∈ cuspDomain) : invFunOn e.toFun cuspDomain (e.toFun q) = q :=
   e.injOn_cuspDomain.leftInvOn_invFunOn hq
 
-/-- **F-f.B (explicit budget), any model of the torus factor.** Let `φT : T² → Y` be onto a
-metric space `Y` with `d_Y(φT t, φT t') = r⁻¹ e^{−z₀/2} d_{g_T}(t, t')`. With `R = β⁻¹ + β`, the
-frozen chart map `x ↦ ((z(e⁻¹x) − z₀)/r, φT(t(e⁻¹x)))` into `ℝ ×₂ Y` is `(1 ± a)`-bi-Lipschitz on
-the `r⁻¹ d_g`-ball of radius `R` and onto the target ball; hence `e q₀` has a rank-one splitting
-at scale `β` in the rescaled carrier. -/
 theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.Carrier]
     (e : CuspEmbedding W g K δ X) {q₀ : CuspHalfSpace} {β a r : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (ha : 0 ≤ a) (ha1 : a < 1) (herr : 2 * a * (β⁻¹ + β) < β / 4) (hr : 0 < r)
@@ -179,8 +139,8 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
     (hL : Real.exp (4 * (r * (β⁻¹ + β))) ≤ (1 + a) * Real.sqrt (1 - δ))
     (hU : (1 - a) ^ 2 * ((1 + δ) * Real.exp (4 * (r * (β⁻¹ + β)))) ≤ 1)
     (hC : (1 + δ) * Real.exp (r * (β⁻¹ + β)) * (β⁻¹ + β - β / 4) ^ 2 ≤ (β⁻¹ + β) ^ 2)
-    {Y : Type} [MetricSpace Y] (φT : Torus → Y) (hφT : Surjective φT)
-    (hdY : ∀ t t' : Torus, dist (φT t) (φT t') =
+    {Y : Type} [MetricSpace Y] (φT : Topology.Torus → Y) (hφT : Surjective φT)
+    (hdY : ∀ t t' : Topology.Torus, dist (φT t) (φT t') =
       r⁻¹ * Real.exp (-(q₀.2.val 0) / 2) * (riemannianEDistOf e.cusp.torusMetric t t').toReal) :
     @HasEuclideanSplitting.{u, 0} W.Carrier ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr))
       (e.toFun q₀) 1 β := by
@@ -214,7 +174,6 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
     have hlt := mul_lt_mul_of_pos_right hs0 hfac
     have hρ : ρ₁ = (1 / 2 : ℝ) * (4 * ρ₁ / 2) := by ring
     linarith only [hle, hlt, hρ]
-  -- the target distance of two chart values
   have hdF : ∀ q q' : CuspHalfSpace,
       dist (WithLp.toLp 2 ((q.2.val 0 - z₀) / r, φT q.1) : WithLp 2 (ℝ × Y))
           (WithLp.toLp 2 ((q'.2.val 0 - z₀) / r, φT q'.1)) =
@@ -261,7 +220,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
   refine @hasEuclideanSplitting_one_of_bilipschitz_product W.Carrier mX Y _ (e.toFun q₀)
     (φT q₀.1) β a hβ hβ1 ha ha1 herr F ?_ ?_ ?_
   · rw [hFq q₀ hq₀, ← hz₀, sub_self, zero_div]
-  · -- distortion
+  ·
     intro x x' hx hx'
     rw [hdX] at hx hx' ⊢
     clear hdX
@@ -295,7 +254,6 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
     rw [he8] at hlo
     rw [he8'] at hhi
     have hE : 0 < Real.exp (4 * ρ₁) := Real.exp_pos _
-    -- upper: Q ≤ (1 + a) D
     have hQD : Q ≤ (1 + a) * D := by
       have h1 : Real.sqrt (1 - δ) * Q ≤ Real.exp (4 * ρ₁) * D := by
         have := hlo
@@ -307,7 +265,6 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
           _ ≤ (1 + a) * Real.sqrt (1 - δ) * D := mul_le_mul_of_nonneg_right hL hD0
           _ = Real.sqrt (1 - δ) * ((1 + a) * D) := by ring
       exact le_of_mul_le_mul_left h3 hsqrt0
-    -- lower: (1 - a) D ≤ Q
     have h1a : 0 ≤ 1 - a := sub_nonneg.mpr ha1.le
     have hDQ : (1 - a) * D ≤ Q := by
       have hS : (1 - a) * Real.sqrt ((1 + δ) * Real.exp (4 * ρ₁)) ≤ 1 := by
@@ -330,7 +287,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
         _ ≤ r⁻¹ * Q := mul_le_mul_of_nonneg_left hDQ hrinv.le
     · calc r⁻¹ * Q ≤ r⁻¹ * ((1 + a) * D) := mul_le_mul_of_nonneg_left hQD hrinv.le
         _ = (1 + a) * (r⁻¹ * D) := by ring
-  · -- coverage by exact preimages
+  ·
     intro y hy
     clear hdF hball
     set s : ℝ := y.fst with hs
@@ -383,7 +340,6 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
           Real.sqrt ((1 + δ) * Real.exp |r * s| * ((r * s) ^ 2 + Real.exp (-z₀) *
             (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2)) :=
         ENNReal.toReal_le_of_le_ofReal (Real.sqrt_nonneg _) hcov
-      -- the bracket is `r² · dist(y, base)²`
       have hbase : dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) ^ 2 =
           s ^ 2 + r⁻¹ ^ 2 * (Real.exp (-z₀) *
             (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2) := by
@@ -442,8 +398,6 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
       rw [hyq, dist_self]
       exact div_pos hβ (by norm_num)
 
-/-- **F-f.B (explicit budget).** The torus factor is `T²` itself with the distance
-`r⁻¹ e^{−z₀/2} d_{g_T}` (the residual flat factor `r⁻² e^{−z₀} g_T`). -/
 theorem CuspEmbedding.hasEuclideanSplitting_frozen [ConnectedSpace W.Carrier]
     (e : CuspEmbedding W g K δ X) {q₀ : CuspHalfSpace} {β a r : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (ha : 0 ≤ a) (ha1 : a < 1) (herr : 2 * a * (β⁻¹ + β) < β / 4) (hr : 0 < r)
@@ -455,18 +409,16 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen [ConnectedSpace W.Carrier]
     @HasEuclideanSplitting.{u, 0} W.Carrier ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr))
       (e.toFun q₀) 1 β :=
   @CuspEmbedding.hasEuclideanSplitting_of_torus_isometry W g K δ X _ e q₀ β a r hβ hβ1 ha ha1
-    herr hr hlow hup hδ hL hU hC Torus
+    herr hr hlow hup hδ hL hU hC Topology.Torus
     ((inducedMetricSpace e.cusp.torusMetric).rescale (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
       (mul_pos (inv_pos.mpr hr) (Real.exp_pos _))) id surjective_id (fun _ _ => rfl)
 
-/-- `e^x (1 − x) ≤ 1`. -/
 private theorem collarSplit_exp_mul_le (x : ℝ) : Real.exp x * (1 - x) ≤ 1 := by
   have h := Real.add_one_le_exp (-x)
   have h1 : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   have h2 : 0 < Real.exp x := Real.exp_pos x
   nlinarith
 
-/-- The scale budget: `r (β⁻¹ + β) ≤ β²/1000` for `r ≤ β³/2000`, `0 < β < 1`. -/
 theorem collarSplit_scale_le {β r : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (hrβ : r ≤ β ^ 3 / 2000) : r * (β⁻¹ + β) ≤ β ^ 2 / 1000 := by
   have hinv : β * β⁻¹ = 1 := mul_inv_cancel₀ hβ.ne'
@@ -479,9 +431,6 @@ theorem collarSplit_scale_le {β r : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     nlinarith
   nlinarith
 
-/-- **F-f.B (clean form).** For `0 < β < 1`, a point `q₀` at height `5 ≤ z₀ ≤ 95`,
-`δ ≤ β²/1000` and `0 < r ≤ β³/2000`, the rescaled carrier `(W, r⁻¹ d_g)` has a rank-one splitting
-at `e q₀` at scale `β`; the splitting map is the frozen chart into `ℝ ×₂ (T², r⁻¹e^{−z₀/2} d_{g_T})`. -/
 theorem CuspEmbedding.hasEuclideanSplitting_frozen_of_small [ConnectedSpace W.Carrier]
     (e : CuspEmbedding W g K δ X) {q₀ : CuspHalfSpace} {β r : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (hz5 : 5 ≤ q₀.2.val 0) (hz95 : q₀.2.val 0 ≤ 95) (hδ : δ ≤ β ^ 2 / 1000) (hr : 0 < r)
@@ -506,7 +455,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen_of_small [ConnectedSpace W.Ca
   have hE1p : 0 < Real.exp ρ₁ := Real.exp_pos _
   refine e.hasEuclideanSplitting_frozen (a := b / 40) hβ hβ1 (by positivity) (by linarith) ?_ hr
     ?_ ?_ (by nlinarith) ?_ ?_ ?_
-  · -- herr
+  ·
     have hinv : β * β⁻¹ = 1 := mul_inv_cancel₀ hβ.ne'
     have h3 : β ^ 3 < 4 * β := by nlinarith
     calc 2 * (b / 40) * (β⁻¹ + β) = β / 20 * (β * β⁻¹) + β ^ 3 / 20 := by rw [hb]; ring
@@ -515,7 +464,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen_of_small [ConnectedSpace W.Ca
   · linarith
   · have : q₀.2.val 0 + 8 * ρ₁ < 100 := by linarith
     simpa [cuspDepth] using this
-  · -- hL
+  ·
     have hprod : 1 ≤ (1 + b / 40) * (1 - δ) * (1 - 4 * ρ₁) := by
       have h1 : 1 - δ - 4 * ρ₁ ≤ (1 - δ) * (1 - 4 * ρ₁) := by nlinarith
       have h2 : 1 - b / 200 ≤ 1 - δ - 4 * ρ₁ := by linarith
@@ -527,12 +476,12 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen_of_small [ConnectedSpace W.Ca
       exact le_of_mul_le_mul_right this hpos
     calc Real.exp (4 * ρ₁) ≤ (1 + b / 40) * (1 - δ) := h1
       _ ≤ (1 + b / 40) * Real.sqrt (1 - δ) := by gcongr
-  · -- hU
+  ·
     have hsq : (1 - b / 40) ^ 2 ≤ 1 - b / 40 := by nlinarith
     have h2 : (1 - b / 40) * (1 + δ) ≤ 1 - 4 * ρ₁ := by nlinarith
     have h3 : (1 - b / 40) ^ 2 * (1 + δ) ≤ 1 - 4 * ρ₁ := by nlinarith
     nlinarith
-  · -- hC
+  ·
     set R : ℝ := β⁻¹ + β with hR
     have hRβ : R * β = 1 + b := by
       rw [hR, hb, add_mul, inv_mul_cancel₀ hβ.ne']

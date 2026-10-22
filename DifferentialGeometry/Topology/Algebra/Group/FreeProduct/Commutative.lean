@@ -1,9 +1,10 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
+
 set_option autoImplicit false
 noncomputable section
 universe u v w
-namespace GC.Group
+namespace DifferentialGeometry.GroupTheory
 open Monoid.CoprodI
 
 theorem coprodI_noncommuting_letters {ι : Type u} (M : ι → Type v)
@@ -54,4 +55,4 @@ theorem commutative_freelyIndecomposable (G : Type u) [Group G]
   apply e.symm.injective
   simpa only [map_mul] using hc (e.symm x) (e.symm y)
 
-end GC.Group
+end DifferentialGeometry.GroupTheory

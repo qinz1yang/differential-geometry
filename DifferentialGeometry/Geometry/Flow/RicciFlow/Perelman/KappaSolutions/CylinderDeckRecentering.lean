@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -31,15 +31,12 @@ private def cylinderRecentering_lineTranslation (c : ℝ) : ℝ ≃ₘ[ℝ] ℝ 
   contMDiff_toFun := (contDiff_id.add contDiff_const).contMDiff
   contMDiff_invFun := (contDiff_id.sub contDiff_const).contMDiff
 
-
 def cylinderLineTranslation (c : ℝ) :
     (SphereTwo × ℝ) ≃ₘ⟮CylinderI, CylinderI⟯ (SphereTwo × ℝ) :=
   (Diffeomorph.refl (𝓡 2) SphereTwo ∞).prodCongr (cylinderRecentering_lineTranslation c)
 
-
 theorem cylinderLineTranslation_apply (c : ℝ) (p : SphereTwo × ℝ) :
     cylinderLineTranslation c p = (p.1, p.2 + c) := rfl
-
 
 theorem mfderiv_cylinderLineTranslation (c : ℝ) (x : SphereTwo) (s : ℝ)
     (v : TangentSpace (𝓡 2) x) (a : ℝ) :
@@ -150,6 +147,6 @@ theorem cylinderDeck_recenter_surjective
 
 end FixedCover
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

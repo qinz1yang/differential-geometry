@@ -8,8 +8,6 @@ open Set
 
 namespace DifferentialGeometry.Analysis
 
-/-- Coupled scale estimates give common linear energy and cubic excess bounds.
-The constants are uniform in the supplied center family. -/
 theorem exists_uniform_linear_energy_cubic_excess_bounds
     {C : Type*} (En Ex : C → ℝ → ℝ) {σ η A B D M : ℝ}
     (hσ : 0 < σ) (hη : 0 < η)

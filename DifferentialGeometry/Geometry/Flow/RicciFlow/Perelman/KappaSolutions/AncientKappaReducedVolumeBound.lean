@@ -6,14 +6,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set _root_.MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -41,14 +41,12 @@ private local instance reducedVolumeBoundSigma
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 
-
 def AncientKappaReducedVolumeLowerBound : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
     IsAncientKappaSolution (I := I) kappa F → Module.finrank ℝ E = 3 →
       ¬ IsShrinkingSphericalSpaceFormFlow (I := I) F → ∀ p : F.M,
         ∀ tau0 : ℝ, 0 < tau0 →
           ENNReal.ofReal (Real.exp (-1)) ≤ intrinsicReducedVolume F.S 0 p tau0
-
 
 def AncientKappaReducedVolumeUpperBound : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
@@ -64,11 +62,9 @@ def AncientKappaReducedVolumeUpperBound : Prop :=
             Real.exp ((27 / 2 : ℝ) * theta) * v +
               collapsedReducedVolumeTail (27 / 2) theta)
 
-
 def AncientKappaReducedVolumeBound : Prop :=
   AncientKappaReducedVolumeLowerBound.{u, uE, uH} (I := I) ∧
     AncientKappaReducedVolumeUpperBound.{u, uE, uH} (I := I)
-
 
 omit [I.Boundaryless] in
 theorem ancientKappaThree_terminal_universal_noncollapsed_of_reducedVolume
@@ -101,7 +97,6 @@ theorem ancientKappaThree_terminal_universal_noncollapsed_of_reducedVolume
     add_nonneg (by positivity) (collapsedReducedVolumeTail_nonneg (27 / 2) htheta)
   exact not_le_of_gt ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hnonneg).mpr hsmall)
     (hlower'.trans hupper')
-
 
 theorem ancientKappaThree_universal_noncollapsed_of_reducedVolume
     (hlower : AncientKappaReducedVolumeLowerBound.{u, uE, uH} (I := I))
@@ -155,7 +150,6 @@ theorem ancientKappaThree_universal_noncollapsed_of_reducedVolume
     FlowMetricBall.set, FlowMetricBall.setAt,
     B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hback
 
-
 theorem ancientKappaThree_universal_kappa_gap_of_reducedVolume
     (hlower : AncientKappaReducedVolumeLowerBound.{u, uE, uH} (I := I))
     (hupper : AncientKappaReducedVolumeUpperBound.{u, uE, uH} (I := I))
@@ -178,7 +172,6 @@ theorem ancientKappaThree_universal_kappa_gap_of_reducedVolume
           hlower hupper F hF hdim hround
         notFlat := hF.notFlat }
 
-
 theorem ancientKappaUniversalKappaGap_of_reducedVolumeBound
     (hdim : Module.finrank ℝ E = 3)
     (h : AncientKappaReducedVolumeBound.{u, uE, uH} (I := I)) :
@@ -187,4 +180,4 @@ theorem ancientKappaUniversalKappaGap_of_reducedVolumeBound
   exact ancientKappaThree_universal_kappa_gap_of_reducedVolume
     h.1 h.2 F hF hdim
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

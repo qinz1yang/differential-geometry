@@ -7,7 +7,6 @@ open scoped ContDiff RealInnerProductSpace
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

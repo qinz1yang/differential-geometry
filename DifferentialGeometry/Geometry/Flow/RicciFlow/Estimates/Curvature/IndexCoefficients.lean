@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarHessian
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -80,4 +80,4 @@ theorem sqrt_rm04_le_of_curvDerivNorm
   rw [heq] at hjet
   simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero] using hjet
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

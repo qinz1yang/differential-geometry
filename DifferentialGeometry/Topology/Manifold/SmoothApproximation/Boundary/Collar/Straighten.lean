@@ -4,33 +4,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Colla
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
 
-/-!
-# A3-c: collar straightening
-
-`exists_diffeomorph_one_smooth_near_boundary`: a `C^k` diffeomorphism `h : A ≃ B` (`2 ≤ k`) of
-compact manifolds with boundary (model `𝓡∂ (n + 1)`) can be replaced by a `C¹` diffeomorphism that
-is smooth on an open neighbourhood of `∂A` (the input of W3 relative to the boundary, hence of
-LFR04).
-
-Route (no approximation up to the boundary, no boundary inverse function theorem): smooth collars
-`cA`, `cB` with defining functions `rA`, `rB` and projections `πA`, `πB`; an embedding `e` of `∂B`
-with a smooth retraction `ret`. In collar coordinates of `B`, `g = (e ∘ πB ∘ h, rB ∘ h)`; its
-boundary data `u = g (·, 0)` (`C^k`, an immersion) and `w = ∂_t g (·, 0)` (`C¹` because `2 ≤ k`,
-`contMDiff_collar_derivWithin`; positive normal component) are approximated on the compact
-boundaryless `∂A` by smooth maps (W1a). The first-order model `(u_j ∘ πA, 0) + rA • w_j ∘ πA` is
-blended with `g` across `{δ_j / 3 ≤ rA ≤ 2 δ_j / 3}` and pushed into `B` by `cB ∘ (ret × projIcc)`.
-Local pieces: `eventually_injOn_isInvertible_straighten` at boundary points, `h` itself far from
-`∂A`; global: `eventually_exists_diffeomorph_of_collar_pieces`.
-
-* `contMDiff_collar_derivWithin`: the one-sided collar derivative of a `C^k` map (`2 ≤ k`) is `C¹`
-  on the boundary;
-* `norm_blend_sub_le`, `norm_model_sub_le`, `blend_fst_dist_le`, `blend_snd_mem`: pointwise
-  estimates of the blend;
-* `exists_eventually_mapsTo_of_collar_coord`: locally uniform convergence of the pushed maps;
-* `exists_diffeomorph_one_of_collar_data`: the construction from collar data;
-* `exists_diffeomorph_one_smooth_near_boundary`: **A3-c**.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,8 +15,6 @@ open DifferentialGeometry.VectorField
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-/-- Boundary data of the collar straightening: the one-sided collar derivative of a `C^k` map
-`g : A → F` (`2 ≤ k`) along a smooth collar `c` is `C¹` on the boundary. -/
 theorem contMDiff_collar_derivWithin {n : ℕ}
     {A : Type*} [TopologicalSpace A] [ChartedSpace (EuclideanHalfSpace (n + 1)) A]
     [IsManifold (𝓡∂ (n + 1)) ∞ A]
@@ -81,7 +52,6 @@ theorem contMDiff_collar_derivWithin {n : ℕ}
       simp only [hκ, hy₀, hφ, extChartAt_to_inv, projIcc_left]
     rw [this]
     exact hcO p₀
-  -- a product neighbourhood inside `T₀ ∩ κ⁻¹ O`
   obtain ⟨V, hV, hVe⟩ := (continuousOn_iff'.mp hκc.continuousOn) O hO
   have hVz : (y₀, (0 : ℝ)) ∈ V := by
     have : (y₀, (0 : ℝ)) ∈ κ ⁻¹' O ∩ T₀ := ⟨hκz₀, hz₀⟩
@@ -112,7 +82,6 @@ theorem contMDiff_collar_derivWithin {n : ℕ}
     exact contMDiffOn_iff_contDiffOn.mp h
   have hG'S : ContDiffOn ℝ 1 (fderivWithin ℝ G S) S :=
     hGS.fderivWithin hSu (by exact_mod_cast (show 1 + 1 ≤ k by omega))
-  -- the boundary data in the chart
   have hj1 : ∀ y ∈ ball y₀ r',
       derivWithin (fun t => g (c (φ.symm y, projIcc 0 a ha.le t))) (Icc 0 a) 0 =
         fderivWithin ℝ G S (y, 0) (0, 1) := by
@@ -131,7 +100,6 @@ theorem contMDiff_collar_derivWithin {n : ℕ}
       exact ⟨ht.1, ht'⟩
     exact (hcomp.mono_of_mem_nhdsWithin hmem).derivWithin
       (uniqueDiffOn_Icc ha 0 (left_mem_Icc.2 ha.le))
-  -- regularity in the chart
   have hreg : ContDiffOn ℝ 1 (fun y => fderivWithin ℝ G S (y, 0) (0, 1)) (ball y₀ r') := by
     have h1 : ContDiffOn ℝ 1 (fun y => fderivWithin ℝ G S (y, 0)) (ball y₀ r') :=
       hG'S.comp (contDiff_id.prodMk contDiff_const).contDiffOn
@@ -150,14 +118,12 @@ section Blend
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The blend `M + ρ • (G - M)` (`ρ ∈ [0, 1]`) is at least as close to `G` as `M`. -/
 theorem norm_blend_sub_le {M G : F × ℝ} {ρ : ℝ} (hρ : ρ ∈ Icc (0 : ℝ) 1) :
     ‖M + ρ • (G - M) - G‖ ≤ ‖M - G‖ := by
   have h : M + ρ • (G - M) - G = (1 - ρ) • (M - G) := by module
   rw [h, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [hρ.2])]
   exact mul_le_of_le_one_left (norm_nonneg _) (by linarith [hρ.1])
 
-/-- Distance of the first-order collar model `(a, 0) + r • w` to a point `G`. -/
 theorem norm_model_sub_le (a u₀ : F) (w G : F × ℝ) {r : ℝ} (hr : 0 ≤ r) :
     ‖((a, (0 : ℝ)) + r • w) - G‖ ≤ ‖a - u₀‖ + ‖((u₀, (0 : ℝ)) : F × ℝ) - G‖ + r * ‖w‖ := by
   have h : ((a, (0 : ℝ)) + r • w) - G =
@@ -167,7 +133,6 @@ theorem norm_model_sub_le (a u₀ : F) (w G : F × ℝ) {r : ℝ} (hr : 0 ≤ r)
   refine norm_add₃_le.trans (add_le_add (add_le_add (le_of_eq (norm_prod_mk_zero _)) le_rfl) ?_)
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr]
 
-/-- First component of the collar blend: it stays within `η` of `G.1`. -/
 theorem blend_fst_dist_le {a u₀ : F} {w G : F × ℝ} {r ρ δ' C η : ℝ} (hρ : ρ ∈ Icc (0 : ℝ) 1)
     (hr0 : 0 ≤ r) (hr : r < δ') (hw : ‖w‖ ≤ C + 1) (hδC : δ' * (C + 2) ≤ η / 3)
     (ha : ‖a - u₀‖ ≤ η / 3) (hu : ‖u₀ - G.1‖ ≤ η / 3) :
@@ -187,7 +152,6 @@ theorem blend_fst_dist_le {a u₀ : F} {w G : F × ℝ} {r ρ δ' C η : ℝ} (h
         mul_le_mul (by linarith [hρ.1]) h1 (norm_nonneg _) zero_le_one
     _ = η := one_mul η
 
-/-- Second component (height) of the collar blend. -/
 theorem blend_snd_mem {a : F} {w G : F × ℝ} {r ρ δ' C aB : ℝ} (hρ : ρ ∈ Icc (0 : ℝ) 1)
     (hr0 : 0 ≤ r) (hr : r < δ') (hw : ‖w‖ ≤ C + 1) (hw2 : 0 < w.2)
     (hδC : δ' * (C + 2) ≤ aB / 4) (hG0 : 0 ≤ G.2) (hG : G.2 < aB / 2) :
@@ -217,8 +181,6 @@ theorem blend_snd_mem {a : F} {w G : F × ℝ} {r ρ δ' C aB : ℝ} (hρ : ρ �
     linarith
 
 omit [NormedSpace ℝ F] in
-/-- Locally uniform convergence of pushed collar maps at a point where the collar coordinates
-`X j` converge to `g` at a rate `c j + ψ x` with `c j → 0`, `ψ` continuous and `ψ a = 0`. -/
 theorem exists_eventually_mapsTo_of_collar_coord {A B Q : Type*} [TopologicalSpace A]
     [TopologicalSpace B] [TopologicalSpace Q] {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     {cB : Q × Icc (0 : ℝ) aB → B} (hcB : Continuous cB) {ret : F → Q} {U : Set F}
@@ -260,12 +222,6 @@ theorem exists_eventually_mapsTo_of_collar_coord {A B Q : Type*} [TopologicalSpa
 
 end Blend
 
-/-- **Collar straightening from collar data** (the construction of A3-c). Given smooth collars
-`cA`, `cB` with defining functions `rA`, `rB` and projections `πA`, `πB`, an embedding `e` of `∂B`
-with a smooth retraction `ret`, and the data `g = (e ∘ πB ∘ h, rB ∘ h)`, `u = g (·, 0)` (an
-immersion of `∂A`) and `w = ∂_t g (·, 0)` (with positive normal component), the straightened maps
-`collarPush cB ret (straightenBlend rA (δ j) (M j) g) h rA δ'` are eventually `C¹`
-diffeomorphisms, smooth near `∂A`. -/
 theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     {A : Type*} [TopologicalSpace A] [ChartedSpace (EuclideanHalfSpace (n + 1)) A]
     [IsManifold (𝓡∂ (n + 1)) ∞ A] [CompactSpace A]
@@ -342,7 +298,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     exact hx.ne' ((hrAz x).mpr hb)
   have hg1 : ∀ x, (g x).1 = e (πB (h x)) := fun x => by rw [hgdef]
   have hg2 : ∀ x, (g x).2 = rB (h x) := fun x => by rw [hgdef]
-  -- approximants (W1a) and constants
   obtain ⟨us, hus, husU, husC⟩ := exists_smooth_seq_chart_tendsto_of_contMDiff_normedSpace
     (I := HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) k hu
   obtain ⟨ws₀, hws₀, hws₀U, hws₀C⟩ := exists_smooth_seq_chart_tendsto_of_contMDiff_normedSpace
@@ -377,7 +332,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     rw [abs_le] at h1
     linarith
   obtain ⟨ηU, hηU, hηUsub⟩ := (isCompact_range he.continuous).exists_cthickening_subset_open hU heU
-  -- the collar width `δ'`
   obtain ⟨δ', hδ', hδ'aA, hδ'C, hδ'B, hδ'u⟩ : ∃ δ' > 0, δ' < aA ∧
       δ' * (Cw + 2) ≤ min (ηU / 3) (aB / 4) ∧ (∀ x, rA x < δ' → rB (h x) < aB / 2) ∧
       (∀ x, rA x < δ' → ‖u (πA x) - e (πB (h x))‖ < ηU / 3) := by
@@ -423,7 +377,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
   have hδ'η : δ' ≤ ηU / 3 := by
     have h1 : δ' * (Cw + 2) ≤ ηU / 3 := hδ'C.trans (min_le_left _ _)
     nlinarith
-  -- the scales and the reindexed boundary approximants
   obtain ⟨δ, hδpos, hδlt, hδlim⟩ : ∃ δ : ℕ → ℝ, (∀ j, 0 < δ j) ∧ (∀ j, δ j < δ') ∧
       Tendsto δ atTop (𝓝 0) := by
     refine ⟨fun j => δ' / (2 * ((j : ℝ) + 2)), fun j => div_pos hδ' (by positivity),
@@ -449,7 +402,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     (hσP j p).trans (div_le_self (hδpos j).le (by
       have := (Nat.cast_nonneg j : (0 : ℝ) ≤ j)
       linarith))
-  -- the straightened maps
   obtain ⟨M, hM⟩ : ∃ M : ℕ → A → EuclideanSpace ℝ (Fin N) × ℝ, ∀ j x,
       M j x = (us (σ j) (πA x), 0) + rA x • ws₀ (j + j₀) (πA x) := ⟨_, fun _ _ => rfl⟩
   have hXe : ∀ j x, straightenBlend rA (δ j) (M j) g x =
@@ -482,7 +434,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     have hrBh : rB (h x) < aB := lt_of_lt_of_le (hδ'B x hx2) (half_le_self haB.le)
     rw [projIcc_of_mem _ ⟨hrB0 _, hrBh.le⟩]
     exact hcπB (h x) hrBh
-  -- regularity
   have hMs : ∀ j, ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) ∞ (M j)
       {x | rA x < aA} := by
     intro j
@@ -520,7 +471,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     fun j x hx => by
       rw [hfdef]
       simp only [collarPush, hx, ite_true]
-  -- boundary to boundary
   have hjbd : ∀ j x, rA x = 0 → rB (f j x) = 0 := by
     intro j x hx0
     have hX : straightenBlend rA (δ j) (M j) g x = M j x :=
@@ -529,7 +479,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
       rw [hM]
       simp [hx0]
     rw [hfX j x (by rw [hx0]; exact hδ'), hrcB, hX, hM2, projIcc_left]
-  -- local pieces at boundary points (the analytic core)
   have hpieceB : ∀ p : BoundaryManifold (𝓡∂ (n + 1)) A, ∃ V ∈ 𝓝 (p : A), ∀ᶠ j in atTop,
       InjOn (f j) V ∧ ∀ x ∈ V, (mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) (f j) x).IsInvertible :=
     fun p => eventually_injOn_isInvertible_straighten hcA hcA0 hrA.continuous hrA0 hrcA
@@ -542,7 +491,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
       (fun s hs => (tendsto_add_atTop_nat j₀).eventually (hws₀U s hs))
       (fun p K hK hKt => (hws₀C p K hK hKt).comp_subseq (fun a b hab => by omega))
       hM (fun j => (hreg j).1) hfX (fun j x hx => (hX2 j x hx).1) p
-  -- locally uniform convergence `f j → h`
   have hfar : ∀ a, 0 < rA a → ∀ᶠ j in atTop, ∀ x, rA a / 2 < rA x → f j x = h x := by
     intro a ha
     filter_upwards [hδlim.eventually (gt_mem_nhds (half_pos ha))] with j hj1 x hx
@@ -599,7 +547,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
         have h2 : rA x * ‖ws₀ (j + j₀) (πA x)‖ ≤ rA x * (Cw + 1) :=
           mul_le_mul_of_nonneg_left (hwb j _) (hrA0 x)
         linarith
-  -- all local pieces
   have hpiece : ∀ a : A, ∃ N : Set A, IsOpen N ∧ a ∈ N ∧ ∀ᶠ j in atTop,
       InjOn (f j) N ∧ ∀ x ∈ N, (mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) (f j) x).IsInvertible := by
     intro a
@@ -616,7 +563,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
       have heq : f j =ᶠ[𝓝 x] h := Filter.mem_of_superset (hNo.mem_nhds hx) fun y hy => hj' y hy
       rw [heq.mfderiv_eq]
       exact h.isInvertible_mfderiv hk0
-  -- assembly
   obtain ⟨j, Φ, hΦ⟩ := (eventually_exists_diffeomorph_of_collar_pieces h.toHomeomorph (f := f)
     (fun j => (hreg j).1) hpiece hLU hrA.continuous hrA0 hrAz hrB.continuous hrB0 hrBz
     hcB.continuous hcB0 hrcB hcπB hjbd (δ := fun j => 2 * δ j / 3)
@@ -630,9 +576,6 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
   · rw [hΦ]
     exact (hreg j).2.1
 
-/-- **A3-c (collar straightening).** A `C^k` diffeomorphism (`2 ≤ k`) of compact manifolds with
-boundary (model `𝓡∂ (n + 1)`) can be replaced by a `C¹` diffeomorphism that is smooth on an open
-neighbourhood of the boundary. -/
 theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
     {A : Type} [TopologicalSpace A] [ChartedSpace (EuclideanHalfSpace (n + 1)) A]
     [IsManifold (𝓡∂ (n + 1)) ∞ A] [T2Space A] [CompactSpace A]
@@ -659,7 +602,6 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
     ⟨⟨h (Classical.arbitrary (BoundaryManifold I A)),
       (Diffeomorph.isBoundaryPoint_apply_iff hk1 h).mpr
         (Classical.arbitrary (BoundaryManifold I A)).2⟩⟩
-  -- collars
   obtain ⟨rA', hrA, hrA0, hrAz, aA, haA, hcollA⟩ :=
     DifferentialGeometry.Manifold.Boundary.exists_definingFunction_sublevel_collar (n := n) (M := A)
   have : Fact ((0 : ℝ) < aA) := ⟨haA⟩
@@ -670,7 +612,6 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
   obtain ⟨cB, -, hcB, hcB0, hrcB, -, YB, hYB, dB, hdB⟩ := hcollB
   obtain ⟨πA, hπA, hπcA, hcπA⟩ := exists_collar_projection (n := n) (M := A) hrA0 hrcA _ rfl YA hYA dA hdA
   obtain ⟨πB, hπB, hπcB, hcπB⟩ := exists_collar_projection (n := n) (M := B) hrB0 hrcB _ rfl YB hYB dB hdB
-  -- compact boundaries, embedding of `∂B` with a retraction
   have : CompactSpace (BoundaryManifold I A) :=
     isCompact_iff_compactSpace.mp (I.isClosed_boundary (n := ∞) (by simp)).isCompact
   have : CompactSpace (BoundaryManifold I B) :=
@@ -679,7 +620,6 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
     (M := BoundaryManifold I B)
   obtain ⟨ret, U, hU, heU, hret, hrete⟩ :=
     DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction he hemb.isEmbedding hei
-  -- boundary points and the collars
   have hbdA : ∀ p : BoundaryManifold I A, rA' p = 0 := fun p => (hrAz p).mpr p.2
   have hbdB : ∀ q : BoundaryManifold I B, rB' q = 0 := fun q => (hrBz q).mpr q.2
   have hcA0' : ∀ p : BoundaryManifold I A, cA (p, ⟨0, le_rfl, haA.le⟩) = p := hcA0
@@ -691,7 +631,6 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
     rwa [hcB0] at h1
   have hhbd : ∀ p : BoundaryManifold I A, I.IsBoundaryPoint (h p) := fun p =>
     (Diffeomorph.isBoundaryPoint_apply_iff hk1 h).mpr p.2
-  -- the target data `g` and the boundary data `u`, `w`
   set g : A → EuclideanSpace ℝ (Fin N) × ℝ := fun x => (e (πB (h x)), rB' (h x)) with hgdef
   set Og : Set A := h ⁻¹' {y | rB' y < aB} with hOgdef
   have hOg : IsOpen Og := (isOpen_lt rB'.continuous continuous_const).preimage h.continuous
@@ -718,7 +657,6 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
       change rB' (h (cA (p, ⟨0, le_rfl, haA.le⟩))) < aB
       rw [hcA0', (hrBz _).mpr (hhbd p)]
       exact haB)
-  -- collar curves
   have hcurveA : ∀ p : BoundaryManifold I A, ContMDiffOn 𝓘(ℝ, ℝ) I ∞
       (fun t => cA (p, projIcc 0 aA haA.le t)) (Icc 0 aA) := fun p =>
     hcA.comp_contMDiffOn (contMDiffOn_const.prodMk contMDiffOn_projIcc)
@@ -777,7 +715,6 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
       (fun t ht => by simp [hrcA, projIcc_of_mem _ ht])
       (hrB.of_le (by exact_mod_cast le_top)) hrB0 (fun y hy => (hrBz y).mpr hy) hrBd
     exact this
-  -- the immersion `u = e ∘ h|∂`
   have hk' : (k : ℕ∞ω) ≤ ∞ := by exact_mod_cast le_top
   have hub : u = e ∘ Diffeomorph.boundaryRestrict hk1 hk' h := by
     funext p

@@ -21,7 +21,6 @@ private theorem regularPerturbationDomain_regular {f : E → ℝ} {φ : Fin n �
 private def reindexZeroAtlas {Z : Type*} [TopologicalSpace Z] {k l : ℕ} (h : k = l)
     (C : ChartedSpace (Fin k → ℝ) Z) : ChartedSpace (Fin l → ℝ) Z := h ▸ C
 
-
 @[reducible]
 def perturbationZeroChartedSpace {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
@@ -31,7 +30,6 @@ def perturbationZeroChartedSpace {f : E → ℝ} {φ : Fin n → E → ℝ}
     regularZeroChartedSpace (isOpen_regularPerturbationDomain hφ)
       ((contDiff_perturbationDifferential hf hφ).of_le (by simp)).contDiffOn
       (regularPerturbationDomain_regular hf hφ))
-
 
 theorem perturbationZeroIsManifold {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
@@ -51,7 +49,6 @@ theorem perturbationZeroIsManifold {f : E → ℝ} {φ : Fin n → E → ℝ}
     cases hd
     exact regularZeroIsManifold _ _ _
   exact hh n (perturbationZero_finrank (E := E) (n := n))
-
 
 theorem contMDiff_perturbationZero_inclusion {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
@@ -74,7 +71,6 @@ theorem contMDiff_perturbationZero_inclusion {f : E → ℝ} {φ : Fin n → E �
     exact contMDiff_regularZero_inclusion _ _ _
   exact hh n (perturbationZero_finrank (E := E) (n := n))
 
-
 theorem contMDiff_perturbationZero_projection {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
     let _ := perturbationZeroChartedSpace hf hφ
@@ -84,7 +80,6 @@ theorem contMDiff_perturbationZero_projection {f : E → ℝ} {φ : Fin n → E 
   let _ := perturbationZeroChartedSpace hf hφ
   exact (ContinuousLinearMap.fst ℝ (Fin n → ℝ) E).contDiff.contMDiff.comp
     (contMDiff_perturbationZero_inclusion hf hφ)
-
 
 theorem ae_regular_perturbationZero_projection {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i))

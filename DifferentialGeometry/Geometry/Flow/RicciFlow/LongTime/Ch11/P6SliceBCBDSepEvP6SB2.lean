@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSepP6SB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSepConstP6SB2
 
-/-!
-# 切片 BCBD 主定理，(SEP′) 只需 eventually / SEPTN ∀η 形（O-CH11-SLICE-BCBD2 G6，后缀 `_P6SB2`）
-
-G4 对照的一致性缺口：SLICE-BCBD G7 `sliceBCBD_kernel_fresh_sep_P6SB` 的 `hsepT / hsep4` 写成 `∀ n`，
-SEPTN producer（`sepK_eventually_of_smallAtTn_P6SN`）只给 eventually。本文件以**平移孪生**补齐：
-* `eventually_of_shift_P6SB2`（PROVED）：`∀ᶠ m, P (m + N)` ⇒ `∀ᶠ n, P n`；
-* **`ObservedHistory.sliceBCBD_kernel_fresh_sep_ev_P6SB2`**（PROVED ⇐ G7）：G7 binder 逐字，
-  `hsepT / hsep4` 换成 eventually 合取形 `hsepEv`（= G4 `sepSB_ev_of_sepSN_P6SB2` 结论逐字）。
-  证明：取 `N`，对平移数据 `n ↦ n + N` 调 G7；
-  kernel diagonal 前提 `hacc ≤ 1/(n+1)`、`hrad2`、`hord`、`hRlt` 对平移单调，eventually 前提经 `n ↦ n + N` 的
-  `Tendsto` 平移；结论 eventually 平移回来；
-* consumer **`ObservedHistory.sliceBCBD_kernel_fresh_sepSN_P6SB2`**（PROVED ⇐ G7）：`hsepEv` 由
-  SEPTN ∀η 形 `hSN`（+ `θ₀ ≤ 1`）经 G4 付——G7 的 (SEP′) binder 换成 SEPTN producer 的输出形。
-其余前提与 G7 相同（含 `hprotC`，见 G1-B）。生成器 `build-logs/scratch/O-CH11-SLICE-BCBD2/gen/gen6.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,16 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **eventually 平移（`_P6SB2`，PROVED）**：`∀ᶠ m, P (m + N)` ⇒ `∀ᶠ n, P n`。 -/
 theorem eventually_of_shift_P6SB2 {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ m in atTop, P (m + N)) :
     ∀ᶠ n in atTop, P n := by
   obtain ⟨M, hM⟩ := Filter.eventually_atTop.1 h
@@ -43,8 +26,6 @@ theorem eventually_of_shift_P6SB2 {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ m in 
 
 namespace ObservedHistory
 
-/-- **G7，(SEP′) eventually 形（`_P6SB2`，PROVED ⇐ G7）**：G7 binder 逐字，`hsepT / hsep4` 换成
-eventually 合取 `hsepEv`（G4 结论形）。 -/
 theorem sliceBCBD_kernel_fresh_sep_ev_P6SB2
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -104,7 +85,7 @@ theorem sliceBCBD_kernel_fresh_sep_ev_P6SB2
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -223,8 +204,6 @@ theorem sliceBCBD_kernel_fresh_sep_ev_P6SB2
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
             Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) N hev⟩
 
-/-- **consumer：G7，(SEP′) = SEPTN ∀η 形（`_P6SB2`，PROVED ⇐ G7 + G4）**：`hsepEv` 由 `hSN`（SEPTN
-`sepK_eventually_of_smallAtTn_P6SN` 的结论形，∀ `η > 0`）与 `θ₀ ≤ 1` 经 `sepSB_ev_of_sepSN_P6SB2` 付。 -/
 theorem sliceBCBD_kernel_fresh_sepSN_P6SB2
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -284,7 +263,7 @@ theorem sliceBCBD_kernel_fresh_sepSN_P6SB2
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -366,4 +345,4 @@ theorem sliceBCBD_kernel_fresh_sepSN_P6SB2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

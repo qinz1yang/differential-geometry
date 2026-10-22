@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-
 noncomputable section
 
 namespace DifferentialGeometry

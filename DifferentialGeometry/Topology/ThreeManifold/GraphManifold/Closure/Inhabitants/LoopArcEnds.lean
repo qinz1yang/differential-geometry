@@ -1,19 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcOrbit
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleRimInverse
-
-/-!
-The actual ball annulus ends are the original two rim circles with their whole first-circle angle.
-Its actual base arc endpoints are exactly the two prescribed corner centers.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcOrbit
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleRimInverse
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem arcEnd_radius (b : Bool) :
     loopBallArcImageRadius (iccEnd b) = neckRadius (1/16) 1 0 := by
@@ -80,4 +73,4 @@ theorem loopBallArcBase_end (b : Bool) : loopBallArcBase (iccEnd b) = loopBaseCo
   rw [he] at hp
   exact hp.symm.trans (loopRegionRim_projection b 1 (0,0) hs)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

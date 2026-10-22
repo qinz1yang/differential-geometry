@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponentBCF
 
-/-!
-# BCF03 G7 part 1, first pieces (P1, P3): the horizontal face is a union of WHOLE edge fibres
-(lane S-BCF134c, suffix `_BCF`; text v3.1 G7: "disks are `Y ∩` whole horizontal edge fibres")
-
-On the arc form `Kc` with BCF02's relative edge restriction `er` (labelled descended face functions
-`h_ℓ`), the horizontal face `H_e = ∂M₂ ∩ X₂` is exactly the set of points of `P_e = M₂ ∩ X₂` where
-some `h_ℓ ∘ f₂` vanishes:
-
-* `BoundaryGaf02ChainE.edgeFaceSet_inter_M₂_subset_frontier_BCF`: a point of `M₂` on a labelled
-  face (zero face, cusp front, new slim end fibre) lies in `∂M₂` (F4c: zero faces / fronts lie in
-  `∂M₁`; points of `M₂ ∩ ∂M₁` are not in `S`, G3; a slim end fibre in `M₂` lies in
-  `S ∩ M₂ = ∂S \ ∂M₁`);
-* `horizontalFace_eq_labelled_BCF`: `H_e = {p ∈ P_e | ∃ ℓ, h_ℓ (f₂ p) = 0}`;
-* **`horizontalFace_saturated_BCF`** (P1): `H_e` is a union of whole edge fibres;
-* `isPreconnected_edgeFibre_BCF` and **`edgeFibre_subset_component_BCF`** (P3): every edge fibre
-  meeting `H_e` lies in `H_e` and in ONE connected component of `∂M₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,13 +7,12 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The closed cell is preconnected (convexity). -/
 theorem closedCell_preconnectedSpace_BCF (n : ℕ) : PreconnectedSpace (ClosedCell n) := by
   have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} : Set _) := by
     simpa only [Metric.closedBall, dist_zero_right] using
@@ -62,8 +43,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A point of `M₂` on a labelled edge face lies in `∂M₂`** (zero face, cusp front or new slim end
-fibre; numerical premises of F4c). -/
 theorem edgeFaceSet_inter_M₂_subset_frontier_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -76,7 +55,6 @@ theorem edgeFaceSet_inter_M₂_subset_frontier_BCF {Bs : BoundaryGaf02BasesV2 C.
   have hG2 : frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
       (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) := hG2'
   have hM₁ : p ∈ C.toChain.M₁_BIFc := hpM.1
-  -- a point of `M₂` on `∂M₁` is not in `S`, hence in `∂M₂`
   have hbd : p ∈ frontier C.toChain.M₁_BIFc → p ∈ frontier Kc.M₂ := fun hpf => by
     have hpS : p ∉ Kc.piece := fun hS => (hG1.subset ⟨hS, hpM⟩).2 hpf
     rw [hG2]
@@ -95,8 +73,6 @@ theorem edgeFaceSet_inter_M₂_subset_frontier_BCF {Bs : BoundaryGaf02BasesV2 C.
     rw [hG2]
     exact Or.inr hp1
 
-/-- **The horizontal face is the labelled zero set** (BCF02's `face_complete` / `face_label` with
-the previous lemma): `H_e = ∂M₂ ∩ X₂ = {p ∈ P_e | ∃ ℓ, h_ℓ (f₂ p) = 0}`. -/
 theorem horizontalFace_eq_labelled_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -114,8 +90,6 @@ theorem horizontalFace_eq_labelled_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact ⟨C.edgeFaceSet_inter_M₂_subset_frontier_BCF Z hrd hrd4 hrdc hprem hθ Kc ℓ hpM.1
       (er.face_label ℓ p hpM hℓ), hpM.2⟩
 
-/-- **P1: the horizontal face is a union of WHOLE edge fibres**: every point of the edge fibre
-through a horizontal face point is a horizontal face point (saturation of `M₂ ∩ X₂`, BCF02). -/
 theorem horizontalFace_saturated_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -139,7 +113,6 @@ namespace BoundaryWholeFiberSpecV2
 variable {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **Whole edge fibres are preconnected** (`≃ₜ ClosedCell 2`). -/
 theorem isPreconnected_edgeFibre_BCF (WF : BoundaryWholeFiberSpecV2 C Bs)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1) :
     IsPreconnected (Bs.fibre 1 y) := by
@@ -162,8 +135,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **P3: an edge fibre meeting the horizontal face lies in it and in ONE connected component of
-`∂M₂`.** -/
 theorem edgeFibre_subset_component_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -179,9 +150,6 @@ theorem edgeFibre_subset_component_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
   exact (WF.isPreconnected_edgeFibre_BCF hy).subset_connectedComponentIn hpf
     fun q hq => (hsat q hq).1
 
-/-- **P3, component form** (the shape of the frozen `val '' P.disk i = Y ∩ fibre`): if the connected
-component `Y` of `∂M₂` at `x` meets the edge fibre over a horizontal face value `y`, then `Y`
-contains the WHOLE fibre. -/
 theorem component_inter_edgeFibre_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

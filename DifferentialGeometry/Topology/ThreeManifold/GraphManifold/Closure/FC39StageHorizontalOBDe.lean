@@ -3,37 +3,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointOBDe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceTop
 
-/-!
-# The horizontal label: the disk of an endpoint lies in one residual face (abstract rows)
-
-Lane O-BD1 (by S-BD2e), G11i (suffix `_OBDe`). For rows `R` of a stage geometry:
-
-* `exists_disk_point_mem_closure_OBDe`: for an endpoint `e` of the edge base there is a point of
-  `disk e` in the closure of the complement of `M₂` (else `e` would be interior to `C₂`: the tube
-  over a neighbourhood of `e` stays in the interior of `M₂`, so lies in `M^edge`);
-* `finite_residualFace_OBDe`: the residual faces are finitely many;
-* `exists_face_of_preconnected_OBDe`: a nonempty preconnected subset of the union of the residual
-  faces, whose faces are pairwise disjoint, lies in ONE residual face (they are finitely many and
-  closed).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-/-- **A point of the disk over an endpoint lies in the closure of the complement of `M₂`.** -/
 theorem exists_disk_point_mem_closure_OBDe (R : StageCutRows74 A D)
     (hE : ∀ x : R.edge.source, R.edge.height x ≤ R.edge.level →
       (x : W.Carrier) ∈ D.M₂ → (x : W.Carrier) ∈ D.edgeSet)
@@ -69,7 +54,6 @@ theorem exists_disk_point_mem_closure_OBDe (R : StageCutRows74 A D)
     exact hz1
   exact e.2.2 (mem_interior.2 ⟨V, hVC, hV, heV⟩)
 
-/-- **The residual faces are finitely many.** -/
 theorem finite_residualFace_OBDe (S : SlimPiecesV2 W A.zero A.cusp) : Finite S.ResidualFace := by
   have : ∀ i, Finite (ModelBoundaryFace (A.zero.piece i)) := fun i =>
     finite_modelBoundaryFace_GTR _
@@ -82,8 +66,6 @@ theorem finite_residualFace_OBDe (S : SlimPiecesV2 W A.zero A.cusp) : Finite S.R
   unfold SlimPiecesV2.ResidualFace
   infer_instance
 
-/-- **A nonempty preconnected subset of the union of the residual faces lies in one face**, when
-the residual faces are closed and pairwise disjoint. -/
 theorem exists_face_of_preconnected_OBDe (S : SlimPiecesV2 W A.zero A.cusp) {T : Set W.Carrier}
     (hT : IsPreconnected T) (hne : T.Nonempty) (hsub : T ⊆ S.boundaryM2)
     (hdisj : ∀ {Fl Fl' : S.ResidualFace}, Fl ≠ Fl' →
@@ -115,4 +97,4 @@ theorem exists_face_of_preconnected_OBDe (S : SlimPiecesV2 W A.zero A.cusp) {T :
   · exact ⟨Fl, h⟩
   · exact absurd (h hx) (fun hxG => disjoint_left.1 hdG hFl hxG)
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

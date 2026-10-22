@@ -5,7 +5,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold

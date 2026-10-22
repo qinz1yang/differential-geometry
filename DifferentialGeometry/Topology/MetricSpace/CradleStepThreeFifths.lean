@@ -3,7 +3,6 @@ import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-
 open Set Metric
 
 namespace Metric
@@ -59,6 +58,5 @@ theorem exists_cradle_step_on_segment_three_fifths {X : Type*} [MetricSpace X]
     · change dist x' v < ℓ
       rw [hx'v]
       linarith
-
 
 end Metric

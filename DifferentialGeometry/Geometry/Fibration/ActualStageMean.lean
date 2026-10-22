@@ -2,44 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageNearest
 import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
 
-/-!
-# GAF02's stage nearest maps with EDP01's weighted mean (CFS12 for the stage selection)
-
-Blueprint `master207B.tex`, EDP01 (B:6684–6716): "CFS12's spectral projector has the same
-property, so on its zero set `W₁⁰` one has (SM) `w_ρ = μ_ρ(w) = Σ_y w_y(w)ρ(q_y)`", "let `c_w` be
-CFS12's bound `‖Dw_y‖ ≤ c_w / r_x` on the whole reference ball", (SW). The stage nearest map of
-`gaf01_row_nearest_GAF3` is existential and carries neither the zero set nor the weights, and the
-weight bound for the selection made INSIDE CFS15 needs CFS11's count, i.e. the cloud quality
-`Γ((80B + 31)Ξ⁻¹ + 2) < 1`, which the kernel `exists_uniform_large_cloud_nearest_blueprint_budget`
-uses but does not export. This file therefore re-runs the modulus argument of CFS15 on the same
-kernel with the threshold `min δ₀ (1/(2A))`:
-
-* `cfs15_mean_modulus_GAFS2`: CFS15's modulus (`θ₁`, `Ξ(Γ) = (1/2)^(m+4) → 0`) with, for
-  `0 < Γ < θ₁`, a constant `c_w ≥ 0` and, for every cloud of quality `Γ` with CFS15's hypotheses, a
-  map `a` (CFS15's nearest-point map extended to `H`) with all conclusions of
-  `gaf01_row_nearest_abstract_GAF3` (smoothness, value, derivative, GAF03's locality) and (SMV):
-  for every functional `ℓ` whose contributing planes lie in `ker ℓ` and every `R₀, β` with
-  `|ℓ(x_i) − R₀| ≤ β` on the contributing centres, `|ℓ(a z) − R₀| ≤ β` and
-  `‖ℓ ∘ Da(z)‖ ≤ 2c_wβ / r_x`.
-* `gaf01_row_nearest_mean_abstract_GAFS2`: GAF01 with these maps at every stage and GAF01's choice
-  clause verbatim (same proof as `gaf01_row`, same constants `b_cut, κ, L₀`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Manifold Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **CFS15's modulus with EDP01's weighted mean.** For the stage dimension `k` (ratio `B = 5/3`)
-there are `θ₁ > 0` and `Ξ(Γ) = (1/2)^(m+4) → 0` such that for `0 < Γ < θ₁` there is `c_w ≥ 0`
-with: every cloud `S ⊆ T` of quality `Γ` with CFS15's hypotheses at the buffer `128Ξ⁻¹` has a map
-`a`, smooth on `⋃_{x ∈ S} B(x, r_x)`, with CFS14 (3)'s value and derivative bounds at accuracy `Ξ`,
-GAF03's locality, and (SMV) with this `c_w` on every `B(x, r_x)`. -/
 theorem cfs15_mean_modulus_GAFS2 (k : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
@@ -149,11 +121,6 @@ theorem cfs15_mean_modulus_GAFS2 (k : ℕ) :
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
   exact (hcd y (hΩ x hx y hyx)).contDiffWithinAt
 
-/-- **GAF01 with stage nearest maps carrying EDP01's weighted mean.** Moduli `θ, Ξ` such that for
-every stage `st` and quality `0 < Γ < θ_st` (`0 < Ξ_st(Γ) ≤ 1`) there is `c_w ≥ 0` with: every
-cloud `S ⊆ T` with CFS15's hypotheses at quality `Γ` (buffer `128Ξ⁻¹`, ratio `5/3`, planes of
-dimension `k_st`) has a map `a` with every conclusion of `gaf01_row_nearest_abstract_GAF3` and
-(SMV); and GAF01's choice clause verbatim (`b_cut`, `κ`, `L₀` of `gaf01_row`). -/
 theorem gaf01_row_nearest_mean_abstract_GAFS2 :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧

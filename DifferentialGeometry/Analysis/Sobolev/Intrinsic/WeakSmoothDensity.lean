@@ -44,7 +44,6 @@ private lemma chart_norm_sub_le_errors {u : M → ℝ} {f : ℕ → M → ℝ}
   simpa only [neg_one_mul, enorm_neg, enorm_one, one_mul] using
     (congrArg (fun a => a + Chart.wkpNormChart (I := I) 1 2 (fun x => u x - f m x)) hneg).le
 
-
 theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     [NeZero (Module.finrank ℝ E)] {g : SmoothRiemannianMetric I M}
     {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}

@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.FirstExitDistanceP6M4
 
-/-!
-# CX-SPINE G6: first exit with a Ricci bound conditional on the whole remaining window
-
-Source: `FirstExitDistanceP6M4.firstExit_distance_P6M4`, lines 50–119.
-Source SHA-256:
-`f9ae4c2759be953b967e450d9dea0dff4166a61ebcfa1e58fd83f570fa909413`.
-
-Only the conditional Ricci input and its use in `hdist` change. For each `s`,
-the Ricci producer receives the full fact that the distance stays below `X`
-on `Ioo s t`; it then supplies the endpoint Ricci bounds on that same interval.
-The original distance margin, strict slab endpoints, and distance conclusion
-are retained. The remaining `sInf` and upper-semicontinuity argument is unchanged.
-
-This theorem does not assume that the whole window already has the desired
-footprint, nor does it produce the conditional Ricci input from Good data.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,12 +8,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- A Ricci bound produced from each entire unexited window suffices for the
-same quantitative first-exit distance estimate on the full closed interval. -/
 theorem ObservedHistory.firstExit_distance_of_window_ricci_CXSP
     (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t) (ha : H.time e.castSucc < a)
@@ -49,7 +30,6 @@ theorem ObservedHistory.firstExit_distance_of_window_ricci_CXSP
     ∀ s ∈ Icc a t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q ≤
       riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
-  -- 区间 `[s, t]`（`a ≤ s`）上 Good ⇒ I.8.3(b)
   have hdist : ∀ s, a ≤ s → s ≤ t →
       (∀ s' ∈ Ioo s t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s') p q < X) →
       riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q ≤
@@ -58,7 +38,6 @@ theorem ObservedHistory.firstExit_distance_of_window_ricci_CXSP
     intro s has hst hgood
     exact H.edist_le_add_of_slab_ricci_P6M4 e hℓ hst (ha.trans_le has) ht p q
       (hRic s ⟨has, hst⟩ hgood)
-  -- Good 集合与首出时刻
   let S : Set ℝ := {s | a ≤ s ∧ s ≤ t ∧
     ∀ s' ∈ Icc s t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s') p q < X}
   have htS : t ∈ S := by
@@ -86,7 +65,6 @@ theorem ObservedHistory.firstExit_distance_of_window_ricci_CXSP
     · rw [← h]
       exact hstar_lt
     · exact hup s' ⟨h, hs'.2⟩
-  -- 首出时刻 = `a`（USC 左延拓）
   have hstar_eq : sInf S = a := by
     by_contra hne'
     have hlt : a < sInf S := lt_of_le_of_ne hastar (Ne.symm hne')
@@ -105,4 +83,4 @@ theorem ObservedHistory.firstExit_distance_of_window_ricci_CXSP
   rw [hstar_eq]
   exact hs.1.trans hs'.1.le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

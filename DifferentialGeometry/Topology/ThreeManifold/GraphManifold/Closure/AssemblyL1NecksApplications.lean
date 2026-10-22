@@ -1,29 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Necks
 
-/-!
-# Chapter-14 assembly, item L1, G3b: consumers of the necks (T1′)
-
-Lane ASM-L1e3, group G2 (consumer of `AssemblyL1NecksRim` and `AssemblyL1Necks`).
-
-* `BallHandleCycle.exists_necks_centre_mem`: under the rim-product clause, the centre of every
-  neck lies on the end disk where the handle meets the ball, and the closed neck boxes have
-  pairwise disjoint images.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The centres of the necks of T1′ lie in ball ∩ handle; the closed neck boxes have pairwise
-disjoint images. -/
 theorem BallHandleCycle.exists_necks_centre_mem {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (hprod : C.RimProduct) (hint : ∀ k, range (C.ball k).map ⊆ (W.interior : Set W.Carrier)) :
     ∃ ε : ℝ, 0 < ε ∧
@@ -54,4 +42,4 @@ theorem BallHandleCycle.exists_necks_centre_mem {W : CompactCarrier.{u}} (C : Ba
   · intro k b k' b' hne
     exact (hdisj k b k' b' hne).mono (himg k b) (himg k' b')
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

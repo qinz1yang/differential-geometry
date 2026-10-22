@@ -5,30 +5,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNe
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-REPROVE-B (G1)：records 的 `appendEvent` + `spliceAfter`（S3 的 record 层核心）
-
-按 reference 重证 astra `ST/CutoffRecordSplicing.lean`（W8 里编不过：私有结构 `CutoffFields`
-的字段 `nominalRadius` 不可访问）与 `ST/CanonicalCutoffRecordSplicing.lean`（SKIP，依赖前者）。
-
-* `nominalRadius_heq_of_neck_heq_C11RB`：**不碰私有结构**。`nominalRadius` 由 `scale_eq`
-  （`(neck α).scale = (nominalRadius ⟨α⟩ ^ 2)⁻¹`）与 `nominal_pos` 完全决定，所以
-  `neck` / `delta` / `order` 的 HEq 传递给 `nominalRadius`（只用公有 API）；
-* `GeometricCutoffRecord.appendEvent_nominalRadius_heq_C11RB`：`appendEvent` 保 `nominalRadius`；
-* `RetainedCoreHistory.exists_cutoff_records_at_appendEvent_spliceAfter_C11RB`：
-  `appendEvent` 之后在整个旧区间保持旧参数（`spliceAfter`），新旧 record 的五个字段 HEq 传递；
-* `RetainedCoreHistory.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter_C11RB`：
-  S3 的 splicing 步：canonical window 与 `δ / ρ` 界随 `spliceAfter` 保持。
--/
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 两个事件 HEq 且 `neck / delta / order` HEq 时，`nominalRadius` HEq
-（`scale_eq` 与 `nominal_pos` 决定 `nominalRadius`；只用公有字段）。 -/
 theorem nominalRadius_heq_of_neck_heq_C11RB
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
@@ -58,8 +40,6 @@ theorem nominalRadius_heq_of_neck_heq_C11RB
   have h2 : f' ⟨α⟩ ^ 2 = f ⟨α⟩ ^ 2 := inv_injective h1
   exact (pow_left_inj₀ (hf' ⟨α⟩).le (hf ⟨α⟩).le two_ne_zero).mp h2
 
-/-- `appendEvent` 保 `nominalRadius`（HEq）。astra 用私有 `CutoffFields.transport`；这里由
-`neck / delta / order` 的 HEq 与 `scale_eq` 推出。 -/
 theorem GeometricCutoffRecord.appendEvent_nominalRadius_heq_C11RB
     {Q : OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -85,8 +65,6 @@ theorem GeometricCutoffRecord.appendEvent_nominalRadius_heq_C11RB
     R.nominal_pos (GeometricCutoffRecord.appendEvent hs E hinit R).nominal_pos
     R.scale_eq (GeometricCutoffRecord.appendEvent hs E hinit R).scale_eq
 
-/-- Append the selected event and keep the parameters on the entire previous time interval
-（`spliceAfter`）。旧 / 新 record 的 `nominalRadius / delta / order / neck / static` 都随 HEq 传递。 -/
 theorem RetainedCoreHistory.exists_cutoff_records_at_appendEvent_spliceAfter_C11RB
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -150,8 +128,6 @@ theorem RetainedCoreHistory.exists_cutoff_records_at_appendEvent_spliceAfter_C11
     exact ⟨heq_of_eq hp.1, heq_of_eq hp.2.1, heq_of_eq hp.2.2.1,
       hp.2.2.2.1, hp.2.2.2.2⟩
 
-/-- Canonical windows and event bounds follow the selected records through a future splice
-（S3 的 splicing 步）。 -/
 theorem RetainedCoreHistory.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter_C11RB
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -257,4 +233,4 @@ theorem RetainedCoreHistory.exists_isCanonicalCutoffRecordFamily_appendEvent_spl
         _ = p.neckRadius (H.time i.succ) := (p.spliceAfter_eval_of_le q hti).2.1
         _ ≤ ρbound := hρold i
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.LoopSpace.RegularSmoothing
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold
@@ -13,10 +11,6 @@ variable {K E F : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [CompactSpace M]
-
-
-
-
 
 theorem exists_uniform_regular_smoothing_lift
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)

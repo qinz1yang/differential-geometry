@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -263,4 +263,4 @@ theorem CurveMap.iteratedDs_curvature_evolution_le_of_lower_derivative_bounds
   rw [hp] at hforceU
   nlinarith only [hforceU, hRic, hRicρ, sq_nonneg (w - K * ρ * z), sq_nonneg (ρ ^ (m + 2) - K * ρ * z)]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

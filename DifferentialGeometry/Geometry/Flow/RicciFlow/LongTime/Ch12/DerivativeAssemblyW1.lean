@@ -5,20 +5,17 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- W1: WBD04 wiring.  From the physical whole-ball bound (WBD03 / W5) and positivity of the
-radius function, the normalized-metric bound with a single constant `C w` (the exact shape
-consumed by the T4 assembly). -/
 theorem exists_normalized_bound_of_physical_W1 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (b T : ℝ → ℝ) (A : ℝ → ℕ → ℝ)
     (hb : ∀ w : ℝ, 0 < w → 0 < b w)
     (hphysical : ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation,
@@ -43,4 +40,4 @@ theorem exists_normalized_bound_of_physical_W1 {P : OrientedThreeStage.{u}} {g :
   obtain ⟨C, hC, h⟩ := exists_uniform_normalized_derivative_bound_of_physical F K b T A hphysical
   exact ⟨b, T, C, hb, hC, h⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

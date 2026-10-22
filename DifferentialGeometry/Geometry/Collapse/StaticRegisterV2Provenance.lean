@@ -3,37 +3,13 @@ import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
-/-!
-# Closed realization, the parts bindable now: constants, member models, orientation (FC39-VAL3)
-
-External review 52, "What can be bound now" and "Order of work" step 3 (closed realization): the
-early constants of the register are the ACTUAL constants of the native rows (constant provenance),
-and the closed members carry the standing data and the orientation that the final producer
-`eventually_nonempty_localChartPacketsC14` requires of its model sequence.
-
-* `closedEarlyDataV3 K`: `N = gafMultiplicity` (GAF01), `P = max{1, P_cgp, P_sgp, P_zero}` (CGP02,
-  SGP04/EGP06/TCP05, zero blocks), `C = gafGraphConst` (TCP05, EGP06, SGP04), `L₀ = max{1, L_gaf}`
-  (CGP02's derivative bound), `Ξ_j` = CFS15's modulus at `(k_j, K, 5/3)` below CFS15's threshold
-  `θ₁` and `1` above it (so that every admissible stage value `Γ_j` lies in CFS15's native range).
-* `closedEarlyDataV3_fields_VAL3`: the early fields of `PartialClosedThresholdValidityV2Rows`
-  (`N_ge`, `P_ge`, `P_ge_sgp`, `P_ge_zero`, `L₀_ge`, `Ξ_cfs15`, `Ξ_range`, `C_ge`) hold for it.
-* `ClosedModel.nonempty_orientation_VAL3`: every normalized member model carries an orientation in
-  the model `𝓡 3` (from `W.orientation`, pulled back along `ψ`) — the producer's hypothesis
-  `∀ i, ManifoldOrientation (𝓡 3) (X i) 3`.
-* `exists_closedModel_sequence_VAL3`: on the closed standing sequence (`closedCollapseHypotheses` at
-  the ratios `w_{m+2}`), one model per member with the producer's `hstand` and `hder` at
-  `α m = m + 2` (with `A' = boundaryDerivativeConstant A K`) and an orientation.
-* Consumer `closedEarlyDataV3_stage_ranges_VAL3`: every stage of `closedEarlyDataV3 K` meets the
-  cloud ranges of the three branch ends.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 
@@ -43,20 +19,15 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-! ### Constant provenance -/
-
-/-- CFS15 (`cfs15_modulus_row`) gives a modulus carrying `Cfs15ModulusOut`. -/
 theorem exists_cfs15ModulusOut_VAL3 (k K : ℕ) : ∃ Ξ : ℝ → ℝ, Cfs15ModulusOut k K (5 / 3) Ξ := by
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := cfs15_modulus_row k K (5 / 3) (by norm_num)
   exact ⟨Ξ, θ₁, hθ₁, hΞ, h⟩
 
-/-- CFS15's modulus at `(k, K, 5/3)`. -/
 def cfs15Modulus_VAL3 (k K : ℕ) : ℝ → ℝ := Classical.choose (exists_cfs15ModulusOut_VAL3 k K)
 
 theorem cfs15Modulus_spec_VAL3 (k K : ℕ) : Cfs15ModulusOut k K (5 / 3) (cfs15Modulus_VAL3 k K) :=
   Classical.choose_spec (exists_cfs15ModulusOut_VAL3 k K)
 
-/-- CFS15's threshold `θ₁` for the chosen modulus. -/
 def cfs15Range_VAL3 (k K : ℕ) : ℝ := Classical.choose (cfs15Modulus_spec_VAL3 k K)
 
 theorem cfs15Range_spec_VAL3 (k K : ℕ) : 0 < cfs15Range_VAL3 k K ∧
@@ -65,11 +36,9 @@ theorem cfs15Range_spec_VAL3 (k K : ℕ) : 0 < cfs15Range_VAL3 k K ∧
       Cfs15ModulusAtV2 k K (5 / 3) (cfs15Modulus_VAL3 k K) Γ :=
   Classical.choose_spec (cfs15Modulus_spec_VAL3 k K)
 
-/-- The register's modulus `Ξ_j`: CFS15's modulus below CFS15's threshold, `1` above it. -/
 def closedModulusV3 (K : ℕ) (j : Fin 3) (Γ : ℝ) : ℝ :=
   if Γ < cfs15Range_VAL3 (gafStageDim j) K then cfs15Modulus_VAL3 (gafStageDim j) K Γ else 1
 
-/-- CFS15's conclusion at one value depends only on the value of the modulus there. -/
 theorem cfs15ModulusAtV2_congr_VAL3 {k K : ℕ} {B Γ : ℝ} {Ξ Ξ' : ℝ → ℝ} (h : Ξ Γ = Ξ' Γ)
     (hΞ : Cfs15ModulusAtV2 k K B Ξ Γ) : Cfs15ModulusAtV2 k K B Ξ' Γ := by
   have e : Cfs15ModulusAtV2 k K B (fun _ => Ξ Γ) Γ := hΞ
@@ -105,8 +74,6 @@ theorem gafGraphConst_pos_VAL3 (j : Fin 3) : 0 < gafGraphConst j := by
   · exact egpGraphConst_pos_KC4
   · exact (by norm_num : (0 : ℝ) < 4000).trans_le four_le_sgpGraphBound_SGP4
 
-/-- **Constant provenance** (PR01–PR03): the early constants of the closed register are those of
-the native rows. -/
 def closedEarlyDataV3 (K : ℕ) : ClosedEarlyData where
   N := gafMultiplicity
   P := max 1 (max cgpProfileBound (max sgpProfileBound zeroProfileBound))
@@ -119,7 +86,6 @@ def closedEarlyDataV3 (K : ℕ) : ClosedEarlyData where
   Ξ_pos := fun j _ hΓ => closedModulusV3_pos_VAL3 K j hΓ
   Ξ_tendsto := closedModulusV3_tendsto_VAL3 K
 
-/-- Every admissible stage value `Γ_j` of `closedEarlyDataV3 K` lies below CFS15's threshold. -/
 theorem ClosedStage.Γ_lt_cfs15Range_VAL3 {K : ℕ} (st : ClosedStage (closedEarlyDataV3 K))
     (j : Fin 3) : st.Γ j < cfs15Range_VAL3 (gafStageDim j) K := by
   by_contra h
@@ -131,8 +97,6 @@ theorem ClosedStage.Γ_lt_cfs15Range_VAL3 {K : ℕ} (st : ClosedStage (closedEar
   rw [h1] at hlt
   linarith
 
-/-- **The early fields hold for the provenance data**: `N_ge`, `P_ge`, `P_ge_sgp`, `P_ge_zero`,
-`L₀_ge`, `Ξ_cfs15`, `Ξ_range` (every actual `Γ_j` in CFS15's native range) and `C_ge`. -/
 theorem closedEarlyDataV3_fields_VAL3 (K : ℕ) :
     gafMultiplicity ≤ (closedEarlyDataV3 K).N ∧ cgpProfileBound ≤ (closedEarlyDataV3 K).P ∧
       sgpProfileBound ≤ (closedEarlyDataV3 K).P ∧ zeroProfileBound ≤ (closedEarlyDataV3 K).P ∧
@@ -150,8 +114,6 @@ theorem closedEarlyDataV3_fields_VAL3 (K : ℕ) :
   exact ⟨_, hθ, closedModulusV3_tendsto_VAL3 K j,
     fun Γ hΓ hΓ1 => closedModulusV3_atV2_VAL3 K j hΓ hΓ1⟩
 
-/-- **Consumer**: every stage of `closedEarlyDataV3 K` meets the cloud ranges (TP), (EP), (CP) of
-TCP06, EGP07 and SGP06 at its own stage values. -/
 theorem closedEarlyDataV3_stage_ranges_VAL3 {K : ℕ} (st : ClosedStage (closedEarlyDataV3 K)) :
     (0 < st.Γ 0 ∧ st.Γ 0 < 1 ∧ 0 < st.Sig 0 ∧ st.Sig 0 < st.Γ 0 / 200 ∧
       st.Sig 0 < st.Γ 0 ^ 3 / (100 * tcpGraphConst) ∧ 0 < st.e 0 ∧ st.e 0 < 1 / 100 ∧
@@ -165,10 +127,6 @@ theorem closedEarlyDataV3_stage_ranges_VAL3 {K : ℕ} (st : ClosedStage (closedE
   ⟨st.tcp06_range_VAL3 (fun _ => le_rfl), st.egp07_range_VAL3 (fun _ => le_rfl),
     st.sgp06_range_VAL3 (fun _ => le_rfl)⟩
 
-/-! ### Member models: orientation and standing data -/
-
-/-- **The normalized model of a closed member is oriented** in the model `𝓡 3`: the member's
-orientation `W.orientation`, pulled back along the diffeomorphism `ψ`. -/
 theorem ClosedModel.nonempty_orientation_VAL3 {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) :
     Nonempty (ManifoldOrientation (𝓡 3) M.X 3) := by
@@ -184,9 +142,6 @@ theorem ClosedModel.nonempty_orientation_VAL3 {W : CompactCarrier.{u}}
       (𝓡 3) so'
   exact ⟨OrientationAssembly.reindexManifoldOrientation (𝓡 3) (finCongr hdim) O⟩
 
-/-- **The closed member sequence meets the final producer's sequence hypotheses**: on the closed
-standing sequence there is one normalized model per member with LPA01's `hstand` and `hder` at
-`α m = m + 2` (constant `A' = boundaryDerivativeConstant A K`) and an orientation in `𝓡 3`. -/
 theorem exists_closedModel_sequence_VAL3 (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))

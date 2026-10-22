@@ -166,7 +166,6 @@ private theorem integral_local_dirichlet_nirenberg_sum_eq
         hη hηc k i j s hηs u u (A i j) (hA i j)).symm))
   simpa only [Finset.sum_neg_distrib] using hs
 
-
 theorem local_dirichlet_nirenberg_lower_bound
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))

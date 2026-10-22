@@ -2,19 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: fibrewise radial maps of `ℝ² × ℝ`
-
-The pieces of the model cycle are fibrewise radial maps `(z, u) ↦ (m (z, u) • z, c + σ u)` of
-`ℝ² × ℝ` with a radial ratio `m` (depending on `z` only through `‖z‖`). Such a map has an injective
-differential at `(z, u)` as soon as `m (z, u) ≠ 0` and the radial profile `t ↦ t * m (t • z, u)`
-has nonzero derivative at `t = 1` (`injective_fderiv_modelRadialMap`); the graph maps
-`(z, t) ↦ (z, φ (z, t))` have an injective differential when `∂φ/∂t ≠ 0`
-(`injective_fderiv_modelGraphMap`). An injective differential of a self-map of a finite-dimensional
-space is invertible (`isInvertible_of_injective`), which with injectivity gives partial
-diffeomorphisms (`exists_partialDiffeomorph_of_contDiffOn`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,19 +9,15 @@ noncomputable section
 open Set Function
 open scoped ContDiff Topology Manifold InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The plane of the radial maps. -/
 abbrev ModelPlane : Type := EuclideanSpace ℝ (Fin 2)
 
-/-- The space of the radial maps. -/
 abbrev ModelSpace : Type := ModelPlane × ℝ
 
-/-- A fibrewise radial map. -/
 def modelRadialMap (m : ModelSpace → ℝ) (c σ : ℝ) (y : ModelSpace) : ModelSpace :=
   (m y • y.1, c + σ * y.2)
 
-/-- A graph map. -/
 def modelGraphMap (φ : ModelSpace → ℝ) (y : ModelSpace) : ModelSpace := (y.1, φ y)
 
 theorem hasFDerivAt_modelRadialMap {m : ModelSpace → ℝ} {m' : ModelSpace →L[ℝ] ℝ} {p : ModelSpace}
@@ -50,7 +33,6 @@ theorem hasFDerivAt_modelRadialMap {m : ModelSpace → ℝ} {m' : ModelSpace →
     exact this.congr_fderiv (by ext v <;> simp)
   exact h1.prodMk h2
 
-/-- The derivative of a radial ratio vanishes in the directions orthogonal to the point. -/
 theorem fderiv_radial_orth {m : ModelSpace → ℝ} {m' : ModelSpace →L[ℝ] ℝ} {p : ModelSpace}
     (hm : HasFDerivAt m m' p)
     (hrad : ∀ y y' : ModelSpace, ‖y.1‖ = ‖y'.1‖ → y.2 = y'.2 → m y = m y')
@@ -90,7 +72,6 @@ theorem fderiv_radial_orth {m : ModelSpace → ℝ} {m' : ModelSpace →L[ℝ] �
   rw [h2, one_smul] at this
   linarith
 
-/-- **Injective differential of a fibrewise radial map.** -/
 theorem injective_fderiv_modelRadialMap {m : ModelSpace → ℝ} {m' : ModelSpace →L[ℝ] ℝ}
     {p : ModelSpace} (hm : HasFDerivAt m m' p)
     (hrad : ∀ y y' : ModelSpace, ‖y.1‖ = ‖y'.1‖ → y.2 = y'.2 → m y = m y')
@@ -110,14 +91,12 @@ theorem injective_fderiv_modelRadialMap {m : ModelSpace → ℝ} {m' : ModelSpac
     · exact absurd h hσ
     · exact h
   subst hw
-  -- `m p • v + m' (v, 0) • p.1 = 0`
   by_cases hz : p.1 = 0
   · rw [hz, smul_zero, add_zero] at h1
     have hv : v = 0 := (smul_eq_zero.mp h1).resolve_left hm0
     rw [hv]
     rfl
   · obtain ⟨d, hd0, hder⟩ := hd hz
-    -- `d = m p + m' (p.1, 0)`
     have hpath : HasDerivAt (fun t : ℝ => ((t • p.1, p.2) : ModelSpace)) ((p.1, 0) : ModelSpace) 1 :=
       ((hasDerivAt_id (1 : ℝ)).smul_const p.1).prodMk (hasDerivAt_const 1 p.2) |>.congr_deriv
         (by simp)
@@ -130,7 +109,6 @@ theorem injective_fderiv_modelRadialMap {m : ModelSpace → ℝ} {m' : ModelSpac
     have hdval : d = m p + m' (p.1, 0) := by
       have := hder.unique (hprod.congr_deriv rfl)
       simpa [one_smul] using this
-    -- decompose `v`
     set μ : ℝ := ⟪v, p.1⟫_ℝ / ‖p.1‖ ^ 2 with hμ
     set η : ModelPlane := v - μ • p.1 with hη
     have hz2 : ‖p.1‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hz)
@@ -169,7 +147,6 @@ theorem hasFDerivAt_modelGraphMap {φ : ModelSpace → ℝ} {φ' : ModelSpace �
     HasFDerivAt (modelGraphMap φ) ((ContinuousLinearMap.fst ℝ ModelPlane ℝ).prod φ') p :=
   (hasFDerivAt_fst (p := p)).prodMk hφ
 
-/-- **Injective differential of a graph map.** -/
 theorem injective_fderiv_modelGraphMap {φ : ModelSpace → ℝ} {φ' : ModelSpace →L[ℝ] ℝ}
     {p : ModelSpace} (hφ : HasFDerivAt φ φ' p) (hφ0 : φ' (0, 1) ≠ 0) :
     Injective (fderiv ℝ (modelGraphMap φ) p) := by
@@ -187,15 +164,12 @@ theorem injective_fderiv_modelGraphMap {φ : ModelSpace → ℝ} {φ' : ModelSpa
     rfl
   · exact absurd h hφ0
 
-/-- An injective endomorphism of a finite-dimensional space is invertible. -/
 theorem isInvertible_of_injective {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {A : E →L[ℝ] E} (hA : Injective A) : A.IsInvertible := by
   have hAs : Surjective A := LinearMap.surjective_of_injective (f := (A : E →ₗ[ℝ] E)) hA
   exact ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hA)
     (LinearMap.range_eq_top.mpr hAs), rfl⟩
 
-/-- A smooth map of an open set of a finite-dimensional space into itself with injective
-differential is a local diffeomorphism there. -/
 theorem isLocalDiffeomorphOn_of_injective_fderiv {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f : E → E} {S : Set E} (hS : IsOpen S)
     (hf : ContDiffOn ℝ ∞ f S) (hd : ∀ x ∈ S, Injective (fderiv ℝ f x)) :
@@ -205,4 +179,4 @@ theorem isLocalDiffeomorphOn_of_injective_fderiv {E : Type*} [NormedAddCommGroup
   rw [mfderiv_eq_fderiv]
   exact isInvertible_of_injective (hd x hx)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -213,6 +213,6 @@ theorem lRegularizedAction_minimizer_contMDiffOn_one_of_two_chart_pieces
       ⟨⟨hp0ext, hp1ext⟩, hnodeext⟩).symm
   exact curve_c1_join ht01 ht12 hgamma0 hgamma1 hder
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

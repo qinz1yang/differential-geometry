@@ -1,39 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteHIP6LT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureLateP6LT
 
-/-!
-# P6 收口 late 主形的逐 n HI + 窗口 pinching 版（O-CH11-P6LATE G3，lead D-17 选项 (A)，`_P6LT`）
-
-`false_of_selection_eventSlab_lateHI_P6LT`：冻结主形 `false_of_selection_eventSlab_late_P6LT` 只改三处
-（其余 binder 逐字）——为 P6SEL 的 rescale transport adapter（seed 重标度 `c = r²` 后时刻 0 的 HI
-常数变 `a₀/c`、早期 slab 无一致 `phi`）：
-1. `{a₀ : ℝ} (ha₀) (hHI)` → `{a₀ : ℕ → ℝ} (hHI)`（逐 n 时刻 0 HI）；
-2. 紧接 `hscaleK`：`hbirthA : ∀ᶠ n, ∀ i hi b, 1 ≤ a₀ n · scale`（`a₀ · scale` 在 `g ↦ λg` 下不变）；
-3. `hpinchK0` → 窗口形 `∀ n i, PhiAlmostNonnegative … (Ico (time i.castSucc) (time i.succ) ∩ Ici (T₀
-n)) phi`
-   （内核里 pinching 只在 `[T₀, ∞)` 的 trace 窗口与 SLT 的 `[t − B/R, ∞)` 窗口取值）。
-证明 = 冻结主形的证明，底层换 `P6KRouteHIP6LT` / `P6TracedDepthHIP6LT` 的 `lateHI` 版。consumer `example`：
-冻结主形 ⇐ 本主形（`a₀ n := a₀`、`hbirthA` ⇐ `hscaleK`、窗口 pinching ⇐ 全体 pinching）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 收口 late 主形（逐 n HI + 窗口 pinching）**：见文件头。 -/
 theorem false_of_selection_eventSlab_lateHI_P6LT :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -78,7 +62,7 @@ theorem false_of_selection_eventSlab_lateHI_P6LT :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -145,7 +129,6 @@ theorem false_of_selection_eventSlab_lateHI_P6LT :
     pT seedTrace L hL hgood hwin hdist hbcad hsel
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
-  -- K 层 → prefix 形
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
@@ -223,7 +206,6 @@ theorem false_of_selection_eventSlab_lateHI_P6LT :
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
       (pF n).delta (((K n).prefixAt (j n).castSucc).time i.succ) ≤ 1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi
-  -- selection / `Pre841` 侧（同 G1y / G4b / G5c）
   have hk := exists_tracedKappa_of_kseq_P6D2 d.volume_ge
   obtain ⟨ρnc, hradii, hkappa⟩ := hk
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841_P6M d
@@ -271,35 +253,6 @@ theorem false_of_selection_eventSlab_lateHI_P6LT :
     hkappa hPhi hpinchK (Cs := 4) (Cq := 4) (qs := fun n => 4 * R n) (qd := fun n => 4 * R n)
     (fun _ => le_rfl) (fun _ => le_rfl) hwit hderivK hbcad hsel
 
-
-/-- consumer：冻结主形 `false_of_selection_eventSlab_late_P6LT`（uniform `a₀`、全体 slab pinching）⇐
-逐 n HI + 窗口 pinching 版（`a₀ n := a₀`；`hbirthA` ⇐ `hscaleK` + `(n+1)·a₀ ≥ 1` eventually；窗口
-pinching ⇐ 全体 slab pinching 限制）。 -/
-example : type_of% @false_of_selection_eventSlab_late_P6LT.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_lateHI_P6LT.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K j t hjt htj Q T₀ p pF recordsK recordsF yG a₀ ha₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hpinchK0
-  have hbirthA : ∀ᶠ n in atTop, ∀ i hi b, 1 ≤ a₀ * ((recordsK n i hi).static b).neck.scale := by
-    obtain ⟨N, hN⟩ := exists_nat_gt (1 / a₀)
-    filter_upwards [eventually_ge_atTop N] with n hn i hi b
-    have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
-    have h1 : 1 ≤ a₀ * ((n : ℝ) + 1) := by
-      rw [div_lt_iff₀ ha₀] at hN
-      nlinarith
-    have h2 : (n : ℝ) + 1 ≤ ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) := by
-      have h3 : (1 : ℝ) ≤ max ((n : ℝ) + 1) (Q n) :=
-        le_trans (by linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]) (le_max_left _ _)
-      nlinarith
-    calc (1 : ℝ) ≤ a₀ * ((n : ℝ) + 1) := h1
-      _ ≤ a₀ * (((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n)) := mul_le_mul_of_nonneg_left h2 ha₀.le
-      _ ≤ a₀ * ((recordsK n i hi).static b).neck.scale :=
-        mul_le_mul_of_nonneg_left (hscaleK n i hi b) ha₀.le
-  exact hB' hC1 hC2 hCt hphi hjt htj recordsF (a₀ := fun _ => a₀) hHI hcanK hδF hacc hrad hord
-    hscaleK hbirthA (fun n i v hv x => hpinchK0 n i v hv.1 x)
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -97,7 +97,6 @@ theorem exists_coordinates_finrank [FiniteDimensional ℝ A] [FiniteDimensional 
 section FiberChart
 variable {S : Set A} {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
 
-
 def fiberChart (g : A → B)
     (Φ : PartialDiffeomorph 𝓘(ℝ, A) 𝓘(ℝ, B × C) A (B × C) n)
     (hΦ : ∀ y, (Φ y).1 = g y) (hΦS : Φ.source ⊆ S) (a : {y : A // y ∈ S ∧ g y = 0}) :

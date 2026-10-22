@@ -15,14 +15,13 @@ universe uK
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-
 
 def competitorAreas (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) : Set ℝ :=
   Set.range (fun u : DiskCompetitor g γ => diskArea g u.1.map)
@@ -45,7 +44,6 @@ theorem competitorAreas_eq_empty_of_not_isContractibleLoop
   have h := DifferentialGeometry.Topology.diskTrace_nullhomotopic u.1.map
   rw [htrace] at h
   exact h
-
 
 variable [finiteDimensionalE : FiniteDimensional ℝ E] [boundarylessI : I.Boundaryless]
   [t2Q : T2Space Q] [compactQ : CompactSpace Q]
@@ -73,7 +71,6 @@ theorem leastArea_le_competitor (g : SmoothRiemannianMetric I Q)
     (u : DiskCompetitor g γ) : leastArea g γ hctr hlip ≤ diskArea g u.1.map :=
   csInf_le (competitorAreas_bddBelow g γ) ⟨u, rfl⟩
 
-
 theorem exists_competitor_area_lt (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
     {ε : ℝ} (hε : 0 < ε) :
@@ -91,7 +88,6 @@ theorem leastArea_const (g : SmoothRiemannianMetric I Q) (q : Q) :
   · exact (leastArea_le_competitor g (constantLoops q) (isContractibleLoop_constant q)
       (isLipschitzLoop_constant g q) (constantDiskCompetitor g q)).trans_eq (diskArea_const g q)
   · exact leastArea_nonneg _ _ _ _
-
 
 def regularLeastArea (g : SmoothRiemannianMetric I Q)
     (γ : ContractibleRegularLoop (I := I) (Q := Q)) : ℝ :=
@@ -292,7 +288,6 @@ private theorem leastArea_eq_leastSpanningArea_standardModelCopy
 
 variable [connectedQ : ConnectedSpace Q]
 
-
 theorem leastArea_nearby_upper_bound (g : SmoothRiemannianMetric I Q) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧
       ∀ (γ₀ γ₁ : ContinuousFreeLoop Q)
@@ -325,10 +320,6 @@ theorem leastArea_nearby_abs_bound (g : SmoothRiemannianMetric I Q) :
   have h₀ := hbound γ₁ γ₀ hctr₁ hctr₀ hlip₁ hlip₀ hnear'
   rw [loopUniformDistance_comm, add_comm (loopLength g γ₁)] at h₀
   exact abs_le.mpr ⟨by linarith, by linarith⟩
-
-
-
-
 
 theorem edist_proj_le (x y : ℝ) :
     edist ((x : Surgery.Topology.Circle)) ((y : Surgery.Topology.Circle)) ≤ edist x y := by
@@ -381,9 +372,6 @@ theorem loopLength_pullbackMetricCross
   rw [riemannianCurveLength_pullbackMetricCross g Ψ (loopLift γ) 0 1] at h₁
   exact ENNReal.ofReal_eq_ofReal_iff (loopLength_nonneg _ _) (loopLength_nonneg _ _) |>.mp
     (h₁.trans h₂.symm)
-
-
-
 
 private theorem areaDensity_pullbackDiffeo
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -440,9 +428,6 @@ theorem diskArea_pullbackDiffeo
     diskArea (Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
   rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea,
     riemannianDiskArea_pullbackDiffeo]
-
-
-
 
 theorem short_loop_disk_bridge
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -506,14 +491,6 @@ theorem short_loop_disk_bridge
       _ ≤ (K₀ : ℝ) * Geometry.riemannianCurveLength g' (loopLift γ') 0 1 ^ 2 := huarea
       _ = (K₀ : ℝ) * loopLength g γ ^ 2 := by rw [hlen']
 
-
-
-
-
-
-
-
-
 def IsWeaklyMonotoneCircleMap (ψ : C(Surgery.Topology.Circle, Surgery.Topology.Circle)) : Prop :=
   ∃ φ : ℝ → ℝ, Continuous φ ∧ Monotone φ ∧
     (∀ t, φ (t + 1) = φ t + 1) ∧
@@ -522,7 +499,6 @@ def IsWeaklyMonotoneCircleMap (ψ : C(Surgery.Topology.Circle, Surgery.Topology.
 theorem isWeaklyMonotoneCircleMap_id :
     IsWeaklyMonotoneCircleMap (ContinuousMap.id Surgery.Topology.Circle) :=
   ⟨id, continuous_id, monotone_id, fun _ => rfl, fun _ => rfl⟩
-
 
 abbrev WeakDiskCompetitor (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) :=
   {u : LipschitzDisk g // ∃ ψ : C(Surgery.Topology.Circle, Surgery.Topology.Circle),
@@ -701,4 +677,4 @@ theorem short_loop_disk (g : SmoothRiemannianMetric I Q) :
   obtain ⟨σ, K, hσ, hK, hfill⟩ := short_loop_disk_bridge g
   exact ⟨σ, hσ, K, hK, hfill⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

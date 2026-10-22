@@ -13,7 +13,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.NormalizedDerivative
 
-
 open DerivativeEccentricity
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -119,6 +118,5 @@ def chartTensor (F : E → E) (x : E) : E →L[ℝ] E := normalizedTensor (fderi
 omit [Nontrivial E] in
 theorem measurable_chartTensor (F : E → E) : Measurable (chartTensor F) :=
   measurable_normalizedTensor.comp (measurable_fderiv ℝ F)
-
 
 end DifferentialGeometry.NormalizedDerivative

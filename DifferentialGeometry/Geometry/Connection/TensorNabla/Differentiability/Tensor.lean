@@ -9,14 +9,13 @@ import DifferentialGeometry.Bundle.Equiv
 import DifferentialGeometry.Bundle.Frame
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -447,7 +446,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     (T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) (x : M) :
     tensor02CovFun cov T x = tensor02CovAt cov T x := rfl
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensor02CovFun_add_of_mdiff
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -825,7 +823,6 @@ private theorem tensor02Cov_triple_apply_smooth
   intro x
   exact h_eq x
 
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 private lemma tensor02Cov_toFun_contMDiff
@@ -866,7 +863,6 @@ private lemma tensor02Cov_toFun_contMDiff
     (trivializationAt ℝ (Bundle.Trivial M ℝ) x
       ⟨y, (((tensor02Cov cov).toFun T y (Y y)) (Z y)) (W y)⟩).2
   rfl
-
 
 instance tensor02Cov_isContMDiff
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

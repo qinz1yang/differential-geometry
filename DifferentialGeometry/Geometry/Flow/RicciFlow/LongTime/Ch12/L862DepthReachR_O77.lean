@@ -1,37 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Reg_O77
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862DepthReach_O63
 
-/-!
-# CH12-O77 G3: depth reach of the region invariant `Reg (R⁺)` (Sublemma 86.6 on regions)
-
-`depth_reach_R_O77` = the skeleton of `depth_reach_O63` (depth set `𝒟_R`, restriction, regular
-restart off the finite event set, extension `hExt`, `depth_advance_O57`) with the traced moving
-family + `hsec` replaced by `Reg_O77`, and the bottom volume of KL82.1 at the restart time taken from
-the explicit regional input `hKLvol` (second conjunct of the regional `kl82_1`, O78, at depth
-`≤ τ'`; O79 instantiates `τ' := τ₈₂`).  Output: `∀ d ∈ [0, τ')`, a region `Reg_O77` of radius `r`
-on `[u − d r², u]` along one centre trace of `x`.
-
-* `reg_restrict_O77`: restriction `[a, u] → [b, u]` (`a ≤ b ≤ u`) along `X.restrictFirst`;
-* `reg_concat_O77`: `Reg` of `Z` on `[ae, a]` (ending at `X a`) and of `X` on `[a, u]` give `Reg` of
-  `X.concat Z` on `[ae, u]` (events of `(ae, a]` from `Z`, of `(a, u]` from `X`; same convention).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Restriction of a region to a later bottom time. -/
 theorem reg_restrict_O77 {N : ObservedHistory.{u}} {a b u : Icc (0 : ℝ) N.horizon}
     (hab : a ≤ b) (hbu : b ≤ u) {hau : a ≤ u} {x : (N.stageAt u).Carrier}
     {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
@@ -42,7 +26,6 @@ theorem reg_restrict_O77 {N : ObservedHistory.{u}} {a b u : Icc (0 : ℝ) N.hori
     ⟨K, fun v hbv hvu q hq => hK v (hab.trans hbv) hvu q hq⟩,
     fun i hf hl => hev i ((N.activeStage_mono hab).trans hf) hl⟩
 
-/-- Concatenation of regions along the centre trace (`[ae, a] ++ [a, u]`). -/
 theorem reg_concat_O77 {N : ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horizon}
     (haa : ae ≤ a) (hau : a ≤ u) {x : (N.stageAt u).Carrier}
     {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
@@ -72,7 +55,6 @@ theorem reg_concat_O77 {N : ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horiz
         BackwardPointTrace.concat_point_of_ge X Z _ _ _ hai]
       exact hevX i hai hl
 
-/-- **G3** (`[FROZEN] CH12-O77`, `frozen_depthReachR_O77`): depth reach of the region invariant. -/
 theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
     (hKLvol : ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
         (x0 : (H.stageAt top).Carrier) (r0 τ : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -122,11 +104,9 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
   let 𝒟 : Set ℝ := {d | 0 ≤ d ∧ ∃ (a : Icc (0 : ℝ) H.horizon) (hau : a ≤ u)
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x),
     (a : ℝ) = u - d * r ^ 2 ∧ Reg_O77 H hau X r}
-  -- h0: the singleton trace at the top
   have h0 : (0 : ℝ) ∈ 𝒟 :=
     ⟨le_rfl, u, le_rfl, BackwardPointTrace.singleton H (H.activeStage u) x, by ring,
       reg_top_O77 H u x hsec0⟩
-  -- hdown: restriction to a later bottom time
   have hdown : ∀ d ∈ 𝒟, ∀ d' : ℝ, 0 ≤ d' → d' ≤ d → d' ∈ 𝒟 := by
     rintro d ⟨-, a, hau, X, ha, hreg⟩ d' hd' hdd
     have hdr : d' * r ^ 2 ≤ d * r ^ 2 := mul_le_mul_of_nonneg_right hdd hr2.le
@@ -138,7 +118,6 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
     have hbu : b ≤ u := show (u : ℝ) - d' * r ^ 2 ≤ u from sub_le_self _ hd'r
     exact ⟨hd', b, hbu, X.restrictFirst (H.activeStage_mono hab) (H.activeStage_mono hbu),
       rfl, reg_restrict_O77 hab hbu hreg⟩
-  -- hstep: advance by `c / 2` (regular restart, regional KL82 bottom volume, `hExt`)
   have hstep : ∀ d ∈ 𝒟, d < τ' → ∃ e ∈ 𝒟, d + c / 2 ≤ e := by
     rintro d ⟨hd0, a, hau, X, ha, hreg⟩ hdτ
     have hd1 : d ≤ 1 := hdτ.le.trans hτ'1
@@ -151,7 +130,7 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
             ((X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)).point
               (H.activeStage as) le_rfl (H.activeStage_mono hasu)) (r / 4) := by
       rcases hd0.eq_or_lt with hd | hd
-      · -- `d = 0`: restart at the top itself
+      ·
         subst hd
         have hau' : a = u := Subtype.ext (by rw [ha]; ring)
         subst hau'
@@ -162,7 +141,7 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
             (X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl) (r / 4)
         rw [hx]
         exact hvol4
-      · -- `d > 0`: a regular time in `(u − d r², u − (d − min d (c/2)) r²)`
+      ·
         set m := min d (c / 2) with hm
         have hm0 : 0 < m := lt_min hd (half_pos hc)
         have hmd : m ≤ d := min_le_left _ _
@@ -205,4 +184,4 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
   obtain ⟨-, a, hau, X, ha, hreg⟩ := depth_advance_O57 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
   exact ⟨a, hau, X, ha, hreg⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -127,4 +127,4 @@ theorem exists_scalar_time_lipschitz_bound_of_complete_ancient_bounded_curvature
   · rw [abs_of_nonneg (sub_nonneg.mpr hts)]
     exact scalar_sub_le_of_derivative_bound S hS hcarrier hregular hbound hts hs x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

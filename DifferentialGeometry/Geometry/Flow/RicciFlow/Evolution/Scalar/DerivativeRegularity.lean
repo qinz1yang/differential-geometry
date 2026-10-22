@@ -8,7 +8,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.SolutionOn
+namespace DifferentialGeometry.RicciFlow.SolutionOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -83,6 +83,6 @@ theorem scalar_derivative_residual_continuousOn
   (S.scalar_gradient_norm_sq_residual_continuousOn hS C q).sup
     (S.scalar_time_derivWithin_Iic_residual_continuousOn hS C q)
 
-end DifferentialGeometry.PDE.RicciFlow.SolutionOn
+end DifferentialGeometry.RicciFlow.SolutionOn
 
 end

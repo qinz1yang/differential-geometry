@@ -7,7 +7,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.SphereSeparation
 
@@ -63,8 +63,6 @@ theorem exists_horn_neck_supported_sphere_matching_tolerance :
       (Θ ∘ s) hσ p hleft hright hK ha hρa hab hlow (fun q => hdepth (s q))
   exact ⟨F,η,hF,K,hKc,hKρ,hfix,hfixi⟩
 
-
-
 theorem exists_deep_horn_neck_supported_sphere_matching_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
@@ -116,4 +114,4 @@ theorem exists_deep_horn_neck_supported_sphere_matching_tolerance :
       (Θ ∘ s) hσ p hleft hright hK ha hρa hab hlow (fun q => hdepth (s q))
   exact ⟨Θ,F,η,hΘ,hmap,hdepth,hF,K,hKc,hKρ,hfix,hfixi⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

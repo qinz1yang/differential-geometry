@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefinerRegularBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 
-/-!
-# BCG07 F3 (analytic half): the global defining functions of the actual zero domains
-(lane S-BCG-ROWS)
-
-On `C : BoundaryGaf02ChainE DP …` with `εr < 1/2`: for every zero index `k`, the linearized definer
-`zeroDefinerW_BGR` of G16 (smooth on `W` by G21, regular at its zeros by `zeroDefinerW_regular_BGR`)
-is replaced by `F = G / â` (`exists_ratioCompatible_global_definer_ZSP35` on `W`, `a = v_k / R_k`,
-`O = val '' {.39 < η_k < .41}`); the result has
-
-* `F` smooth on `W`, regular on `{F = 0}`, `{F ≤ 0} = Z_k(C.E)` and `{F = 0} =` the actual face;
-* `F = u_k/v_k − 2/5` and `v_k > .99 R_k` on an open neighbourhood of the face (`ratio_near`);
-* `frontier Z_k = face` (Fermat at the interior face points).
-
-`exists_boundaryZeroDefining_BGR` assembles `BoundaryZeroDefining_BIFc C.toChain` (the transport
-field is G18's `zsp02_transport_BGR`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,21 +39,16 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The zero marker `v_k(E ·)` of the chain is smooth on `W` (A3a). -/
 theorem contMDiff_zeroMarker_W_BGR (k : S.ZeroIdx_BAUGC) :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (C.toChain.zeroMarker_BIFc k) :=
   (blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
     (Sum.inl (S.zeroTag_BAUGC k))).contDiff.comp_contMDiff (C.stage_smooth_BAUGD 3)
 
-/-- The retained coordinate `u_k(E ·)` of the chain is smooth on `W` (A3a). -/
 theorem contMDiff_zeroCoord_W_BGR (k : S.ZeroIdx_BAUGC) :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (C.toChain.zeroCoord_BIFc k) :=
   ((EuclideanSpace.proj (0 : Fin 2)).comp (blockVectorCLM
     (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
     (Sum.inl (S.zeroTag_BAUGC k)))).contDiff.comp_contMDiff (C.stage_smooth_BAUGD 3)
-/-- **The ratio-compatible global defining function of one actual zero domain** (D74-7):
-`F` smooth on `W`, regular at its zeros, `{F ≤ 0} = Z_k`, `{F = 0} = face`, and `F = u_k/v_k − 2/5`
-with `v_k > .99 R_k` on an open neighbourhood of the face. -/
 theorem exists_defFn_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     ∃ F : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧
       (∀ p, F p = 0 → mfderiv W.model 𝓘(ℝ, ℝ) F p ≠ 0) ∧
@@ -150,8 +128,6 @@ theorem exists_defFn_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     exact ⟨by
       have hv := C.zeroMarker_pos_band_BGR k x hx.1 hx.2
       exact hv, hFN _ hp⟩
-/-- **`∂Z_k = face`** (ZSP02 (ZF)) from a defining function regular on its zero set: the face points
-are interior points of `W` (G12), `F` takes larger values arbitrarily close to them (Fermat). -/
 theorem frontier_actualZeroDomain_BGR (k : S.ZeroIdx_BAUGC) {F : W.Carrier → ℝ}
     (hFc : Continuous F) (hreg : ∀ p, F p = 0 → mfderiv W.model 𝓘(ℝ, ℝ) F p ≠ 0)
     (hdom : C.toChain.actualZeroDomain_BIFc k = {p | F p ≤ 0})
@@ -175,9 +151,6 @@ theorem frontier_actualZeroDomain_BGR (k : S.ZeroIdx_BAUGC) {F : W.Carrier → �
     have hyc' : F y ≤ 0 := hyc
     linarith
 
-/-- **BCG07 F3, analytic half, on the enhanced chain**: the global defining functions of the actual
-zero domains of `C.E` (`BoundaryZeroDefining_BIFc`, review 69 §1.6 / D69-4), with the ratio normal
-form near the faces (D74-7) and the transport of the original model sublevel (G18). -/
 theorem exists_boundaryZeroDefining_BGR (hεr : εr < 1 / 2) :
     Nonempty (BoundaryZeroDefining_BIFc C.toChain) := by
   choose F hFs hFreg hdom hface O hOo hfO hratio using C.exists_defFn_BGR hεr

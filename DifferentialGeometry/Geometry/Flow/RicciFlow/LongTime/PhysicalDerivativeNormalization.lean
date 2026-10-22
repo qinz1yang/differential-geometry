@@ -10,12 +10,12 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.RegularSlice
+namespace DifferentialGeometry.RicciFlow.LongTime.RegularSlice
 
 universe u
 
@@ -112,4 +112,4 @@ theorem curvatureDerivativeNorm_normalizedMetric_le_of_physical_whole_ball
         _ = A k * (r ^ (k + 2))⁻¹ := by
           rw [mul_inv_cancel₀ (pow_ne_zero _ ht.ne'), mul_one]
 
-end GC.LongTime.RegularSlice
+end DifferentialGeometry.RicciFlow.LongTime.RegularSlice

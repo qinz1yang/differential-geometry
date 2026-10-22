@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 import Mathlib.Analysis.Calculus.Deriv.Basic
 
-
-
 noncomputable section
 
 open Set Function Manifold DifferentialGeometry
@@ -19,8 +17,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
-
-
 
 theorem exists_compact_source_curve_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {r : V → M} {U S : Set V}

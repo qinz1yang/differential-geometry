@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Christoffel
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -33,7 +33,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 theorem gammaL2_le_of_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u : Set M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -47,7 +47,7 @@ theorem gammaL2_le_of_christoffel
       forall s : Real, s ∈ Set.uIcc a b ->
         forall e l : Idx, gInv s x e l = if e = l then 1 else 0)
     (hevol :
-      DifferentialGeometry.PDE.RicciFlow.ChristoffelEvolutionEquationInFrameOn
+      DifferentialGeometry.RicciFlow.ChristoffelEvolutionEquationInFrameOn
         (I := I) S gInv frame hframe nablaRic)
     (hRic :
       forall s : Real, s ∈ Set.uIcc a b ->
@@ -74,7 +74,7 @@ theorem gammaL2_le_of_christoffel
         baseGamma i j k
   let dGamma : Real -> Idx -> Idx -> Idx -> Real :=
     fun s i j k =>
-      DifferentialGeometry.PDE.RicciFlow.christoffelEvolutionRHSInFrame
+      DifferentialGeometry.RicciFlow.christoffelEvolutionRHSInFrame
         (M := M) gInv nablaRic s x i j k
   refine gammaL2_le_initial_add_regular
     (Gamma := Gamma) (dGamma := dGamma)
@@ -87,14 +87,14 @@ theorem gammaL2_le_of_christoffel
     simpa [Gamma, dGamma] using
       h.sub_const (baseGamma p.1 p.2.1 p.2.2)
   · intro s hs i j k
-    exact DifferentialGeometry.PDE.RicciFlow.christoffelRHS_id
+    exact DifferentialGeometry.RicciFlow.christoffelRHS_id
       (M := M) gInv nablaRic (hinv_id s hs) i j k
 
 omit [SigmaCompactSpace M] in
 theorem covOne_le_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u K : Set M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (gRef : SmoothRiemannianMetric I M)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -108,7 +108,7 @@ theorem covOne_le_christoffel
       ∀ s : Real, s ∈ Set.uIcc a b ->
         ∀ e l : Idx, gInv s x e l = if e = l then 1 else 0)
     (hevol :
-      DifferentialGeometry.PDE.RicciFlow.ChristoffelEvolutionEquationInFrameOn
+      DifferentialGeometry.RicciFlow.ChristoffelEvolutionEquationInFrameOn
         (I := I) S gInv frame (localFrameOneOfInf (I := I) frame hframe)
         nablaRic)
     (hRic :
@@ -162,8 +162,8 @@ theorem covOne_le_christoffel
             DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
                 (S.family.connection b) frame hframe1 x i j k -
               baseGamma i j k) := by
-    simpa [baseGamma, DifferentialGeometry.PDE.RicciFlow.SolutionOn.family,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.connection] using hsq_b_raw
+    simpa [baseGamma, DifferentialGeometry.RicciFlow.SolutionOn.family,
+      DifferentialGeometry.RicciFlow.SolutionFamily.connection] using hsq_b_raw
   have hsq_a_raw :=
     diffNormSq_eq_l2
       (I := I) (h := S.family.metric a) (gRef := gRef)
@@ -183,8 +183,8 @@ theorem covOne_le_christoffel
             DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
                 (S.family.connection a) frame hframe1 x i j k -
               baseGamma i j k) := by
-    simpa [baseGamma, DifferentialGeometry.PDE.RicciFlow.SolutionOn.family,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.connection] using hsq_a_raw
+    simpa [baseGamma, DifferentialGeometry.RicciFlow.SolutionOn.family,
+      DifferentialGeometry.RicciFlow.SolutionFamily.connection] using hsq_a_raw
   have hinvBasis_a :
       Tensor0SBundle.MetricInverseInBasis
         (I := I) (S.family.metric a) x (hframe.toBasisAt hx)
@@ -249,7 +249,7 @@ omit [SigmaCompactSpace M] in
 theorem covOne_le_initial
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u K : Set M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (gRef : SmoothRiemannianMetric I M)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -263,7 +263,7 @@ theorem covOne_le_initial
       ∀ s : Real, s ∈ Set.uIcc a b ->
         ∀ e l : Idx, gInv s x e l = if e = l then 1 else 0)
     (hevol :
-      DifferentialGeometry.PDE.RicciFlow.ChristoffelEvolutionEquationInFrameOn
+      DifferentialGeometry.RicciFlow.ChristoffelEvolutionEquationInFrameOn
         (I := I) S gInv frame (localFrameOneOfInf (I := I) frame hframe)
         nablaRic)
     (hRic :

@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreDiskO
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCbaseDomainOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsOBD
 
-/-!
-# `EdgeCutFacts74` for the produced stages (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G8 (hlift, the cut facts `H`, structure
-`EdgeCutFacts74`): the five fields `rank_two`, `proper`, `fibre_disk`, `cbase_compact`,
-`cbase_domain` for ANY produced `P : BoundaryStageGeometry74b zc` with smooth edge inclusion (the
-smooth-`ι` strengthening `exists_stageGeometry74b_smooth_OBD` of G7e provides it).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -55,8 +46,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
 include C in
-/-- **`EdgeCutFacts74` of the produced stages**: all five fields (the structure is a `Prop`), for a
-stage geometry whose edge inclusion is smooth. -/
 theorem edgeCutFacts_OBD (P : BoundaryStageGeometry74b zc)
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
       P.ιedge)

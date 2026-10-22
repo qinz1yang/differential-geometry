@@ -2,22 +2,11 @@ import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 
 set_option autoImplicit false
 
-/-!
-# Cut-piece coverage for torus systems
-
-For a torus gluing `G` of a compact carrier `C` with component system `D`, the images of the open
-piece interiors under the quotient map are pairwise disjoint and cover exactly the complement of
-the union of the glued tori. The images of two distinct compact pieces meet only along tori. The
-same statements are transported to a torus decomposition of a closed oriented 3-manifold `M`
-through its reconstruction diffeomorphism, where two compact pieces meet only along tori whose
-two sides are owned by those pieces.
--/
-
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Endpoint.TorusGluing
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusGluing
 universe u
 variable {C : CompactCarrier.{u}}
 
@@ -85,9 +74,9 @@ theorem iUnion_image_pieceInterior (G : TorusGluing C) (D : C.Components) :
       exact Set.mem_iUnion.mpr ⟨i, x.val, ⟨hi, x.property⟩, rfl⟩
     · exact (hq (Set.mem_iUnion.mpr ⟨k, t, rfl⟩)).elim
 
-end GC.Endpoint.TorusGluing
+end DifferentialGeometry.Topology.ThreeManifold.TorusGluing
 
-namespace GC.Topology.TorusDecomposition
+namespace DifferentialGeometry.Topology.TorusDecomposition
 universe u
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
 
@@ -156,4 +145,4 @@ theorem iUnion_image_pieceInterior (D : TorusDecomposition M) :
   exact iUnion_image_comp_eq_compl D.reconstruction.val.bijective
     (D.boundary.iUnion_image_pieceInterior D.components)
 
-end GC.Topology.TorusDecomposition
+end DifferentialGeometry.Topology.TorusDecomposition

@@ -8,7 +8,7 @@ import Mathlib.Topology.MetricSpace.Thickening
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter Bundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -151,4 +151,4 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_eventual_interval
   rw [max_eq_left hNi] at hi
   exact hi
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

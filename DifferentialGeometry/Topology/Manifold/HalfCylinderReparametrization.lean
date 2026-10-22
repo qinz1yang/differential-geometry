@@ -65,7 +65,6 @@ theorem range_comp_halfCylinder
     range (f ∘ halfCylinderHomeomorph F hfix) = range f :=
   (halfCylinderHomeomorph F hfix).surjective.range_comp f
 
-
 theorem exists_axial_bound_of_compact_support
     (K : Set (M × ℝ)) (hK : IsCompact K) (hF : EqOn F id Kᶜ) :
     ∃ b : ℝ, ∀ q : (M × ℝ), b ≤ q.2 → F q = q := by

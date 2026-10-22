@@ -5,34 +5,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# CH12-O48, group 1: KL70.2 C1 in the shape of O38's `hC1` (`[FROZEN] CH12-O48 G1`)
-
-* `strongNeck_scalar_sub_le_O48` / `strongNeck_scalar_le_O48`: on the whole strong-neck region
-  `map '' (S² × (-ε⁻¹, ε⁻¹))` and the whole window `[t - Q⁻¹, t]`, `R ≤ (1 + 2400 ε) Q`
-  (the proof of `TruncatedNeck.abs_scalar_center_sub_le` at every neck point).
-* `C1_neck_region_O48`: shrink the hStrong v2 open `U` to the neck region `U'` (local pull-back of
-  the flow along `Opens.inclusion`); full-window Hamilton–Ivey on the trace then gives
-  `sec ≥ -η R(x)` on all of `U'` with `η = Φ((1 + 2400 ε) R) / R` (closes finding D2 of O39).
-* `hC1_O48`: the `hC1` binder of `hNoEscPos_of_ABC_O38` from hStrong v2 and the cap-exclusion
-  binder `hCapEx` (finding D1 of O39, frozen as inline hypothesis).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal BigOperators
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -84,8 +71,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [T2Space M] {D : RealTimeInterval}
   {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M}
 
-/-- The scalar comparison of `TruncatedNeck.abs_scalar_center_sub_le` at every point of the
-strong-neck region (not only at the centre). -/
 theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
     (hr : r ∈ Icc (-1 : ℝ) 0) (z : Cylinder) (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
     |(S.scalar t x)⁻¹ * S.scalar (t + r / S.scalar t x) (nk.map z) - (1 - r)⁻¹| ≤
@@ -138,7 +123,7 @@ theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
         nk.comparison.metricDerivNorm_of_local_metric O subset_rfl r G hG k y
       _ ≤ eps :=
         nk.comparison.close k 0 (by simpa using hk.trans horder) r hr y.val y.property
-  have hcyl : nk.cylinder.metric r = cylinderReferenceMetric r :=
+  have hcyl : nk.cylinder.metric r = FiniteHorn.cylinderReferenceMetric r :=
     nk.cylinder.metric_eq_cylinderReferenceMetric hr.2
   have hrefSharp (w : TangentSpace IC y) :
       ricciSharp gRef y w = ricciSharp (nk.cylinder.metric r) (y : Cylinder) w := by
@@ -188,7 +173,6 @@ theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
   change |Q⁻¹ * S.scalar (t + r / Q) (nk.map z) - (1 - r)⁻¹| ≤ 2400 * eps
   exact htrace
 
-/-- Window scalar bound on the strong-neck region: `R ≤ (1 + 2400 ε) Q` on `[t - Q⁻¹, t]`. -/
 theorem strongNeck_scalar_le_O48 (nk : StrongNeck S eps x t) {z : Cylinder}
     (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) {v : ℝ}
     (hv : v ∈ Icc (t - (S.scalar t x)⁻¹) t) :
@@ -213,7 +197,6 @@ theorem strongNeck_scalar_le_O48 (nk : StrongNeck S eps x t) {z : Cylinder}
 
 end NeckScalar
 
-/-- Sectional lower bounds pull back along local diffeomorphisms. -/
 theorem sectionalBoundedBelowAt_localPull_O48 {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N] [T2Space N]
@@ -225,11 +208,10 @@ theorem sectionalBoundedBelowAt_localPull_O48 {M N : Type*} [TopologicalSpace M]
   simp only [localPullMetric_inner]
   exact h _ _
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **C1 on the neck region** (`[FROZEN] CH12-O48 G1 (4)`). -/
-theorem C1_neck_region_O48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem C1_neck_region_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -316,9 +298,7 @@ theorem C1_neck_region_O48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
       exact this
     exact (hpin s U a E S hbind v' hav (nk.map z)).mono (neg_eta_le_O39 hPhi hRx hscal)
 
-/-- **The `hC1` binder of `hNoEscPos_of_ABC_O38`** (verbatim type) from hStrong v2 and the
-cap-exclusion binder `hCapEx` (`[FROZEN] CH12-O48 G1 (5)`). -/
-theorem hC1_O48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hC1_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hStrong2 : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -480,4 +460,4 @@ theorem hC1_O48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     hneck (s (f (k + N))) _ hR U hxU a E S ha hbind hS hterm nkS
   exact ⟨hRp, U', hxU', S', hS', hterm', hsec⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

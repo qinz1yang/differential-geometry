@@ -5,19 +5,16 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
 
-/-- Model space of `Torus × ℝ` (used only to run invariance of domain). -/
 abbrev TorusLineModel_LTP1 := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ
 
 instance instChartedTorusLine_LTP1 : ChartedSpace TorusLineModel_LTP1 (Torus × ℝ) :=
   inferInstanceAs (ChartedSpace (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 1))
     (EuclideanSpace ℝ (Fin 1))) ℝ) (Torus × ℝ))
 
-/-- Invariance of domain between a `3`-dimensional charted space `X` and a `3`-manifold `M`:
-a continuous injection on an open set is an open map. -/
 theorem isOpen_image_of_injOn_LTP1 {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
     [FiniteDimensional ℝ E₁] (hdim : Module.finrank ℝ E₁ = 3)
     {X M : Type*} [TopologicalSpace X] [ChartedSpace E₁ X]
@@ -62,7 +59,6 @@ theorem isOpen_image_of_injOn_LTP1 {E₁ : Type*} [NormedAddCommGroup E₁] [Nor
   refine ⟨c.symm z, hz.2.1, ?_⟩
   exact (d.left_inv hz.2.2).symm ▸ rfl
 
-/-- Open partial homeomorphism with prescribed open source from an open continuous injection. -/
 def ofInjOn_LTP1 {X M : Type*} [TopologicalSpace X] [TopologicalSpace M] [Nonempty X]
     (f : X → M) (U : Set X) (hU : IsOpen U) (hf : ContinuousOn f U) (hinj : InjOn f U)
     (hopen : ∀ V, V ⊆ U → IsOpen V → IsOpen (f '' V)) : OpenPartialHomeomorph X M :=
@@ -87,7 +83,6 @@ def ofInjOn_LTP1 {X M : Type*} [TopologicalSpace X] [TopologicalSpace M] [Nonemp
     (hinj : InjOn f U) (hopen : ∀ V, V ⊆ U → IsOpen V → IsOpen (f '' V)) :
     (ofInjOn_LTP1 f U hU hf hinj hopen).source = U := rfl
 
-/-- Single-slice version: `Torus × ℝ` into a `3`-manifold. -/
 def ofInjOnTorusLine_LTP1 {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (f : Torus × ℝ → M) (U : Set (Torus × ℝ)) (hU : IsOpen U) (hf : ContinuousOn f U)
@@ -97,7 +92,6 @@ def ofInjOnTorusLine_LTP1 {M : Type*} [TopologicalSpace M]
     isOpen_image_of_injOn_LTP1 (E₁ := TorusLineModel_LTP1) (by simp) hV
       (hf.mono hVU) (hinj.mono hVU))
 
-/-- Multi-slice version: `(ι × Torus) × ℝ` into a `3`-manifold. -/
 def ofInjOnSigma_LTP1 {ι : Type*} [TopologicalSpace ι] {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [Nonempty ι]
     (f : (ι × Torus) × ℝ → M) (U : Set ((ι × Torus) × ℝ)) (hU : IsOpen U)
@@ -125,4 +119,4 @@ def ofInjOnSigma_LTP1 {ι : Type*} [TopologicalSpace ι] {M : Type*} [Topologica
       have h2 : p.1 = p'.1 ∧ p.2 = p'.2 := by simpa [emb] using this
       exact Prod.ext h2.1 h2.2)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

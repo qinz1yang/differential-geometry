@@ -10,7 +10,6 @@ open scoped ContDiff Topology
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 namespace DifferentialGeometry.VectorField
 
-
 theorem mixedPoincareHopf_one
     {M : Type} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 1) M]
@@ -77,7 +76,6 @@ theorem mixedPoincareHopf_one
     change Subsingleton (EuclideanSpace ℝ (Fin 0))
     infer_instance
   exact mixedPoincareHopf_one_of_collar J hδ hδε Y hY e hi V hV hVf hVi hVI hWn A hs K
-
 
 theorem mixedPoincareHopf_of_dimension_ge_two
     {d : ℕ}

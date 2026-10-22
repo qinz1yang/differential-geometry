@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimBundleBCF
 
-/-!
-# Consumer of BCF01.a's whole-fibre restriction (lane B-BCF134)
-
-`BoundaryActualDecomposition.slim_piece_bundle_BCF`: on the actual decomposition of a chain, the
-slim piece is the union of the whole slim fibres over `K₃ ∩ D₃`, its base is exactly `K₃ ∩ D₃`, and
-it is compact.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,7 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-/-- **Consumer**: BCF01.a's slim piece on the actual decomposition. -/
 theorem BoundaryActualDecomposition.slim_piece_bundle_BCF (dec : BoundaryActualDecomposition C) :
     dec.slim.piece = ⋃ y ∈ dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIF dec.zero,
         dec.bases.fibre 2 y ∧

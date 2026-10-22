@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianOverlapAlignment
 import DifferentialGeometry.Geometry.Metric.Approximation.TwoStratumPacketKernelsApplications
 
-/-!
-# Consumers of the AC76/AC79 coisometry alignment
-
-* `unitPlaneSplitting_coisometry_alignment`: the all-rank FC21 alignment
-  (`exists_coisometry_alignment_of_splittingCompatible`) on the identity splitting of `ℝ² × {pt}`.
-* `planeSplitting_recentered_alignment`: AC79/AC80 + FC21
-  (`exists_recentered_coisometry_alignment`) for the identity splitting at a small error, at any new
-  centre within distance one.
-* `exists_two_stratum_overlap_coisometry_parameter_riemannian`: the AC79 → AC76 → FC21 chain
-  (`exists_overlap_coisometry_parameter_riemannian`, which consumes the Riemannian AC76 producer
-  `exists_splitting_compatibility_parameter_riemannian` and `KleinerLottApprox.weaken`) in FC07's
-  two-stratum setting: ranks `(2,2)`, `τ = 1/100`, radius `40`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,9 +12,8 @@ open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- FC21 (all ranks) on the identity splitting of `ℝ² × {pt}`. -/
 theorem unitPlaneSplitting_coisometry_alignment :
     ∃ Λ : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2), ∃ c,
       Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ _ ∧
@@ -39,7 +24,6 @@ theorem unitPlaneSplitting_coisometry_alignment :
   exists_coisometry_alignment_of_splittingCompatible unitPlaneSplitting unitPlaneSplitting
     unitPlaneSplitting_compatible (by norm_num) (by norm_num) (by norm_num)
 
-/-- The identity splitting of `ℝ² × {pt}` at error `ε`. -/
 def planeSplitting (ε : ℝ) (hε : 0 < ε) (hεone : ε < 1) :
     KleinerLottApprox (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ()))
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ())) ε :=
@@ -59,8 +43,6 @@ theorem planeSplitting_compatible (ε : ℝ) (hε : 0 < ε) (hεone : ε < 1) :
   intro x _
   rfl
 
-/-- AC79/AC80 + FC21 for the identity plane splitting at a small error: around every centre `c`
-within distance one, the original coordinates are aligned by one coisometry on `B(c, 100)`. -/
 theorem planeSplitting_recentered_alignment {ε : ℝ} (hε : 0 < ε)
     (hεtol : ε ≤ recenterTolerance (1 / 100) (1 + 1))
     (c : WithLp 2 (EuclideanSpace ℝ (Fin 2) × Unit))
@@ -84,9 +66,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- FC07's two-stratum comparison (KL 12.12) on actual manifolds: two rank-two charts, the first
-centred anywhere within `C` of `p`, are compared by one coisometry of `ℝ²` with error `49/100` on
-`{x ∈ B(p, 100) | ‖ψ₁ x‖ ≤ 40}`, once the curvature, exclusion and error budgets hold. -/
 theorem exists_two_stratum_overlap_coisometry_parameter_riemannian
     (hn : 2 ≤ Module.finrank ℝ E) {ν : ℝ} (hν : 0 < ν) (hνone : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧
@@ -109,4 +88,4 @@ theorem exists_two_stratum_overlap_coisometry_parameter_riemannian
   exists_overlap_coisometry_parameter_riemannian.{u} (I := I) one_le_two le_rfl hn
     (by norm_num) (by norm_num) hν hνone (by norm_num) (by norm_num) (by norm_num)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

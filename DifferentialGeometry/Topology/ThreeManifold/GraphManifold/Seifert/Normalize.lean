@@ -1,58 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
 
-/-!
-# The induction skeleton of the (S⁺) normalization
-
-Plan P3 of the design review (§6) and Step C of `20261003-skeleton-factor-inheritance.md`,
-with the moves as named inputs. The measure of an `ElementaryPresentation` is its pairing count
-(`complexity`); no secondary measure and no rank recursion are needed, since a split lowers the
-count on both summands.
-
-A seam `j` with side `b` (`true`: left, `false`: right) is a filling seam when the piece on side
-`b` is a solid torus (`kind = 1`); `hostPiece` is the other piece, `seamPiece j !b`. The filling
-distance compares the meridian `(1, 0)` of the solid torus with the fibre `(0, 1)` of the host,
-in the host's port coordinates through `torusUnit` of the matching; for `b = true` this is the
-convention of `SeifertBlock` (`delta_fiberSlope`), and `fillingDistance_false` reads the
-`b = false` case in the left coordinates. The move preconditions are `IsMergeSeam` (host of kind
-`≥ 2`, distance `1`), `IsSplitSeam` (host a pants, distance `0`) and `IsAbsorbSeam` (host an
-annulus). `IsMoveFree` (no seam left to simplify) says that every solid torus hangs on a solid
-torus or on a pants at distance `≥ 2`; `isMoveFree_iff` identifies it with the absence of all
-three preconditions. `IsTerminalElementary` is `IsMoveFree ∧ SeifertFactor Q`: grouping a pants
-with its cone solid tori into a `SeifertBlock` is the partial assembly of P2, so the block
-marking is not yet expressible from `E` and the factor property is stated directly.
-
-The moves act on elementary presentations of the oriented carrier `NoCuts.carrier Q` of a closed
-`Q`, so the orientation is the carrier's and there are no external collars to preserve; seams
-next to the modified pieces may be reparametrized. `MoveMerge` (M1) absorbs a solid torus at
-distance `1` into its host, `P_k × S¹ ∪ D² × S¹ ≅ P_{k-1} × S¹`; the host has kind `≥ 2`, so the
-result is elementary, and the zero-seam case (two solid tori) is move-free. `MoveAbsorb` (M3)
-uses that an annulus piece with a solid torus is a solid torus. Both lower the count by exactly
-one. `MoveSplit` (M2) fills a pants along its fibre, `(S¹ × D²) # (S¹ × D²)`, and outputs an
-oriented splitting `A # B ≅ Q` whose summands are Seifert factors or carry elementary
-presentations of smaller count (`ElementaryBelow`): `n′ + n″ = n - 1` for a separating sphere,
-`Q ≅ Q′ # S² × S¹` with `n′ = n - 1` otherwise. `MoveTerminal` (M4) certifies a move-free
-presentation. `Progress` is the single step: a non-terminal presentation shrinks or splits;
-`progress_of_moves` derives it from the four moves.
-
-The induction `seifertRefinement_of_elementarizeClosed_of_progress` elementarizes, recurses on the
-count and concatenates the factor lists of the summands (`finiteConnectedSum_append`). Its input
-`ElementarizeClosed` only asks for some elementary presentation of a closed carrier, with no
-collar clause, so a germ-level collar contract plugs in without reopening the skeleton:
-`ElementarizeOnSubCollar` is `Elementarize` with the external collars agreeing only for
-`0 ≤ s < δ`, some `δ > 0` (the output shape of `exists_torusCollar_straightening`), and both it
-and `Elementarize` imply `ElementarizeClosed`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -207,7 +164,7 @@ def ElementarizeOnSubCollar : Prop :=
   ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
     ∃ E : ElementaryPresentation W, ∃ h : E.toTorus.externalCount = G.externalCount,
       ∃ ψ : Fin G.externalCount →
-          (GC.Endpoint.Torus ≃ₘ⟮torusModel, torusModel⟯ GC.Endpoint.Torus),
+          (DifferentialGeometry.Topology.Torus ≃ₘ⟮torusModel, torusModel⟯ DifferentialGeometry.Topology.Torus),
         ∃ δ > (0 : ℝ), ∀ i p, p ∈ halfCollarSource → p.2.val 0 < δ →
           E.toTorus.external.collar (Fin.cast h.symm i) p = G.external.collar i (ψ i p.1, p.2)
 
@@ -268,4 +225,4 @@ theorem seifertRefinement_of_elementarizeClosed_of_moves (hE : ElementarizeClose
     SeifertRefinement.{u} :=
   seifertRefinement_of_elementarizeClosed_of_progress hE (progress_of_moves hM hS hA hT)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

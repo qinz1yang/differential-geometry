@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalTower
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -10,13 +10,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Analysis.Parabolic
 open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
-
-
 
 section Constants
 
@@ -38,16 +36,13 @@ def shiAllOrdersBound (d : ℕ) (T : Real) (eps : ℕ → Real) : ℕ → Real
       max (shiAllOrdersBound d T eps m)
         (Real.sqrt (shiHigherStepBound d m T (shiAllOrdersBound d T eps m) (eps m)))
 
-
 theorem shiAllOrdersBound_zero (d : ℕ) (T : Real) (eps : ℕ → Real) :
     shiAllOrdersBound d T eps 0 = 1 := rfl
-
 
 theorem shiAllOrdersBound_succ (d : ℕ) (T : Real) (eps : ℕ → Real) (m : ℕ) :
     shiAllOrdersBound d T eps (m + 1) =
       max (shiAllOrdersBound d T eps m)
         (Real.sqrt (shiHigherStepBound d m T (shiAllOrdersBound d T eps m) (eps m))) := rfl
-
 
 theorem one_le_shiAllOrdersBound (d : ℕ) (T : Real) (eps : ℕ → Real) (m : ℕ) :
     1 ≤ shiAllOrdersBound d T eps m := by
@@ -56,7 +51,6 @@ theorem one_le_shiAllOrdersBound (d : ℕ) (T : Real) (eps : ℕ → Real) (m : 
   | succ m ih =>
       rw [shiAllOrdersBound_succ]
       exact le_trans ih (le_max_left _ _)
-
 
 theorem shiAllOrdersBound_nonneg (d : ℕ) (T : Real) (eps : ℕ → Real) (m : ℕ) :
     0 ≤ shiAllOrdersBound d T eps m :=
@@ -71,7 +65,6 @@ theorem shiAllOrdersBound_monotone (d : ℕ) (T : Real) (eps : ℕ → Real) :
 def shiLocalFirstDerivativeConst (d : ℕ) (T R Clap Cconn : Real) : Real :=
   shiFirstDerivativeLocalConst d 32 T (3 * R / 4) R Clap Cconn (2 * Real.sqrt T)
 
-
 theorem shiLocalFirstDerivativeConst_nonneg (d : ℕ) (T R Clap Cconn : Real) :
     0 ≤ shiLocalFirstDerivativeConst d T R Clap Cconn :=
   shiFirstDerivativeLocalConst_nonneg _ _ _ _ _ _ _ _
@@ -84,11 +77,9 @@ def shiLocalAllOrdersConst (d m : ℕ) (T R Clap Cconn : Real) : Real :=
     (shiLocalCutoffError d T R Clap Cconn
       (shiLocalFirstDerivativeConst d T R Clap Cconn)) m
 
-
 theorem one_le_shiLocalAllOrdersConst (d m : ℕ) (T R Clap Cconn : Real) :
     1 ≤ shiLocalAllOrdersConst d m T R Clap Cconn :=
   one_le_shiAllOrdersBound _ _ _ _
-
 
 theorem shiLocalAllOrdersConst_nonneg (d m : ℕ) (T R Clap Cconn : Real) :
     0 ≤ shiLocalAllOrdersConst d m T R Clap Cconn :=
@@ -105,8 +96,6 @@ variable [I.Boundaryless]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
-
-
 
 section RadiiInduction
 
@@ -186,8 +175,6 @@ theorem tpow_mul_nablaKRm04NormSqIntrinsic_le_of_fixedCutoffs
         exact pow_le_pow_left₀ (shiAllOrdersBound_nonneg _ _ _ _) hmono 2
 
 end RadiiInduction
-
-
 
 section Theorem
 
@@ -385,6 +372,6 @@ theorem shi_local_all_orders_norm_of_laplacianInput
 
 end Theorem
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

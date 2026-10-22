@@ -2,36 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 
-/-!
-# Chapter-14 assembly, D2S1 mapping-torus lemma (lane ASM-D2S1, group G2)
-
-Frozen statement: `build-logs/scratch/ASM-D2S1/D2S1Inputs.lean` (`nonempty_solidTorus_diffeomorph_of_liftFlow`).
-A compact-free form of "isotopic monodromies give diffeomorphic mapping tori" for disk bundles over
-the circle. Inputs: a manifold `M` with boundary (model `𝓡∂ 3`), a smooth map `p : M → Circle`, a
-jointly smooth flow `Φ` of diffeomorphisms lifting the rotation (`p (Φ t q) = exp(i t) · p q`; the
-output shape of the frozen `exists_circleLiftFlow_of_boundary_submersion`), a smooth embedding
-`fibre` of the closed disk onto `p⁻¹{1}`, and a flattened isotopy `K` (with jointly smooth inverses)
-from the identity (`t < ε`) to a diffeomorphism `K t` with `Φ (2π) ∘ fibre ∘ K t = fibre` (`t > 1 − ε`),
-i.e. to the inverse monodromy. Output: `M` is diffeomorphic to the standard solid torus.
-
-The map is `(x, z) ↦ Φ (2π r) (fibre (K r x))` with `r = circleTurnAngle z ∈ [0, 1)` the angle of `z` in
-turns; near the seam `r = 0 ≡ 1` it is `Φ (2π s) (fibre x)` for the continuous angle `s` (the
-flattening identities). The inverse is `q ↦ ((K r)⁻¹ (fibre⁻¹ (Φ (−2π r) q)), p q)`, smooth through a
-local smooth lift of the angle (`AddCircle.isLocalDiffeomorph_coe`) and the immersion criterion for
-`fibre`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsTorus_ASMD2S1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -44,8 +25,6 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
 
 local instance closedCellNonempty_ASMD2S1 : Nonempty (ClosedCell 2) := ⟨closedCellCenter 2⟩
 
-/-! ## The angle of a point of the circle, in turns -/
-
 theorem addCircle_diffeomorphCircle_coe (t : ℝ) :
     AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * t) := by
   change AddCircle.homeomorphCircle one_ne_zero (t : AddCircle (1 : ℝ)) = _
@@ -53,7 +32,6 @@ theorem addCircle_diffeomorphCircle_coe (t : ℝ) :
   congr 1
   ring
 
-/-- The angle of `z` in turns, in `[0, 1)`. -/
 def circleTurnAngle (z : Circle) : ℝ :=
   (AddCircle.equivIco (1 : ℝ) 0 (AddCircle.diffeomorphCircle.symm z) : ℝ)
 
@@ -76,8 +54,6 @@ theorem circleTurnAngle_exp (t : ℝ) : circleTurnAngle (Circle.exp (2 * Real.pi
   rw [div_one, mul_one] at h
   exact h
 
-/-! ## Flow identities -/
-
 theorem liftFlow_zero {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
     (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (q : M) : Φ 0 q = q :=
   (Φ 0).injective (by
@@ -92,7 +68,6 @@ theorem liftFlow_apply_neg {M : Type*} [TopologicalSpace M] [ChartedSpace (Eucli
     (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (t : ℝ) (q : M) : Φ t (Φ (-t) q) = q := by
   rw [← hΦadd, add_neg_cancel, liftFlow_zero hΦadd]
 
-/-- The seam identity of the turn map: past `1 − ε` one full turn of the flow undoes `K`. -/
 theorem liftFlow_turn_seam {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
     (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) {fibre : ClosedCell 2 → M}
     {K : ℝ → (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)} {t : ℝ} {x : ClosedCell 2}
@@ -100,8 +75,6 @@ theorem liftFlow_turn_seam {M : Type*} [TopologicalSpace M] [ChartedSpace (Eucli
     Φ (2 * Real.pi * t) (fibre (K t x)) = Φ (2 * Real.pi * (t - 1)) (fibre x) := by
   rw [show 2 * Real.pi * t = 2 * Real.pi * (t - 1) + 2 * Real.pi by ring, hΦadd, hseam]
 
-/-- The turn map in the continuous parameter: near every `s₀` it is the unperiodized map shifted
-by `⌊s₀⌋`. -/
 theorem liftFlow_turn_local {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
     (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) {fibre : ClosedCell 2 → M}
     {K : ℝ → (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)} {ε : ℝ} (hε : 0 < ε)
@@ -130,15 +103,11 @@ theorem liftFlow_turn_local {M : Type*} [TopologicalSpace M] [ChartedSpace (Eucl
     rw [hfr, hlo _ x hlt, liftFlow_turn_seam hΦadd (hhi _ x (by linarith [min_le_left ε 1, hs.1]))]
     ring_nf
 
-/-! ## The turn map and its inverse -/
-
-/-- The turn map `(x, z) ↦ Φ (2π r) (fibre (K r x))` with `r = circleTurnAngle z`. -/
 def liftFlowTurnMap {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     (Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)) (fibre : ClosedCell 2 → M)
     (K : ℝ → (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)) (q : ClosedCell 2 × Circle) : M :=
   Φ (2 * Real.pi * circleTurnAngle q.2) (fibre (K (circleTurnAngle q.2) q.1))
 
-/-- The inverse of the turn map: `q ↦ ((K r)⁻¹ (fibre⁻¹ (Φ (−2π r) q)), p q)`, `r = circleTurnAngle (p q)`. -/
 def liftFlowTurnInv {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     (Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)) (fibre : ClosedCell 2 → M)
     (K : ℝ → (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)) (p : M → Circle) (q : M) :
@@ -331,9 +300,6 @@ theorem contMDiff_liftFlowTurnInv {M : Type*} [TopologicalSpace M]
       (invFun fibre (Φ (-(2 * Real.pi * (σ q + 1))) q))) = K (σ q + 1) (g q)
     rw [Diffeomorph.apply_symm_apply, ← hfK, Function.leftInverse_invFun hfibre.isEmbedding.injective]
 
-/-! ## The closed disk as the unit disc of the solid torus model -/
-
-/-- `ClosedCell 2 ≃ UnitDisc` through the isometry `ℝ² ≃ ℂ`. -/
 def closedCellUnitDiscDiffeomorph : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ UnitDisc.{u} where
   toFun x := ULift.up ⟨Complex.orthonormalBasisOneI.repr.symm x.val, by
     change ‖Complex.orthonormalBasisOneI.repr.symm x.val‖ ^ 2 ≤ 1
@@ -371,12 +337,6 @@ def closedCellUnitDiscDiffeomorph : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
     · exact Complex.orthonormalBasisOneI.repr.toContinuousLinearEquiv.contDiff.contMDiff.comp
         contMDiff_disc_val.{u}
 
-/-! ## G2 -/
-
-/-- **G2: the mapping-torus lemma.** A lift flow of the rotation, a fibre disk over `1` and a
-flattened isotopy from the identity to the inverse monodromy identify the total space with the
-standard solid torus. Strengthening of the frozen text (`D2S1Inputs.lean`): the instance
-`[IsManifold (𝓡∂ 3) ∞ M]` is not needed and is dropped; the verbatim form is the `example` below. -/
 theorem nonempty_solidTorus_diffeomorph_of_liftFlow {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M]
     (p : M → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
@@ -403,24 +363,4 @@ theorem nonempty_solidTorus_diffeomorph_of_liftFlow {M : Type u} [TopologicalSpa
   exact ⟨(solidTorusDiscCircle.{u}.trans
     ((closedCellUnitDiscDiffeomorph.{u}.symm).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))).trans T⟩
 
-/-- The frozen G2 text verbatim (with the unused `[IsManifold (𝓡∂ 3) ∞ M]`). -/
-example {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
-    (p : M → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
-    (Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M))
-    (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 3)) (𝓡∂ 3) ∞ (fun x : ℝ × M => Φ x.1 x.2))
-    (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q))
-    (hΦp : ∀ t q, p (Φ t q) = Circle.exp t * p q)
-    (fibre : ClosedCell 2 → M) (hfibre : IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 3) ∞ fibre)
-    (hrange : range fibre = p ⁻¹' {1})
-    (K : ℝ → (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2))
-    (hK : ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) ∞ (fun x : ClosedCell 2 × ℝ => K x.2 x.1))
-    (hKi : ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) ∞
-      (fun x : ClosedCell 2 × ℝ => (K x.2).symm x.1))
-    {ε : ℝ} (hε : 0 < ε) (hlo : ∀ t x, t < ε → K t x = x)
-    (hhi : ∀ t x, 1 - ε < t → Φ (2 * Real.pi) (fibre (K t x)) = fibre x) :
-    Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯ M) :=
-  nonempty_solidTorus_diffeomorph_of_liftFlow p hp Φ hΦ hΦadd hΦp fibre hfibre hrange K hK hKi hε
-    hlo hhi
-
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

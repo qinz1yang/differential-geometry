@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Univ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalProductScalar
 import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Topology
@@ -20,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
   [LocallyPathConnectedSpace N] [SemilocallySimplyConnectedSpace N] [Inhabited N]
-
 
 structure TerminalSurfaceProduct (g : SmoothRiemannianMetric I N) where
 
@@ -49,6 +47,6 @@ attribute [instance] TerminalSurfaceProduct.topology TerminalSurfaceProduct.char
   TerminalSurfaceProduct.smooth TerminalSurfaceProduct.t2
   TerminalSurfaceProduct.sigmaCompact TerminalSurfaceProduct.connected
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

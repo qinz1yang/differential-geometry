@@ -38,7 +38,6 @@ theorem range_doubleSeam :
     rw [ht]
     exact hp
 
-
 def doubleOpenSeam : C(B × Ioo (-ε) ε, Double B) :=
   (doubleSeam B r hr hz c hheight).comp
     ⟨fun q => (q.1, ⟨q.2.val, q.2.property.1.le, q.2.property.2.le⟩), by fun_prop⟩
@@ -76,23 +75,19 @@ theorem isOpenEmbedding_doubleOpenSeam (hc : IsEmbedding c) :
   rw [range_doubleOpenSeam B r hr hz hn c hheight hsmall]
   exact isOpen_lt (doubleHeight B r hr).continuous.abs continuous_const
 
-
 def doubleSeamHomeomorph (hc : IsEmbedding c) :
     B × Ioo (-ε) ε ≃ₜ {z : Double B | |doubleHeight B r hr z| < ε} :=
   (isOpenEmbedding_doubleOpenSeam B r hr hz hn c hheight hsmall hc).isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr (range_doubleOpenSeam B r hr hz hn c hheight hsmall))
 
-
 theorem doubleSeamHomeomorph_apply (hc : IsEmbedding c) (q : B × Ioo (-ε) ε) :
     (doubleSeamHomeomorph B r hr hz hn c hheight hsmall hc q).val =
       doubleOpenSeam B r hr hz c hheight q := rfl
-
 
 theorem doubleHeight_seamHomeomorph (hc : IsEmbedding c) (q : B × Ioo (-ε) ε) :
     doubleHeight B r hr (doubleSeamHomeomorph B r hr hz hn c hheight hsmall hc q).val = q.2.val :=
   congrArg Prod.snd (doubleRealization_doubleSeam B r hr hz c hheight
     (q.1, ⟨q.2.val, q.2.property.1.le, q.2.property.2.le⟩))
-
 
 theorem doubleSeamHomeomorph_symm_height (hc : IsEmbedding c)
     (z : {z : Double B | |doubleHeight B r hr z| < ε}) :

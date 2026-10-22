@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalStaySeqP6SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WBAdaptStayP6WA2
 
-/-!
-# anchor 处 c⋆ 档局部导数槽的完整链（O-CH11-SLTPROD G3d，后缀 `_P6SP`）
-
-**anchor 处 c⋆ 档局部导数槽的完整链**：`hWBloc` ⇐ `shortSLT_guarded`（WBADAPT，PROVED）+
-`hslabsLocStar` ⇐ hgood + `hstayLocStar`（G1 c⋆ producer）+ `hstayLocStar` ⇐ CXJD 结构输入
-（G3 / G3b / G3c，PROVED）⇒ anchor 两层孪生 PROVISIONAL[hgood, CXJD 结构输入族]，**无新 binder**。
-* `ObservedHistory.hanchor0_eventSlab_star_firstExit_P6SP`：WBADAPT
-  `hanchor0_eventSlab_prod_star_P6WA2`（`P6WBAdaptStayP6WA2` G4）逐字，`hstayLocStar` 槽删去、由 G3c
-  `hstayLocStar_of_firstExit_P6SP` 付；追加 CXJD 结构输入族（K0 seed `hsmall` / `hclock`、HI `hpin`、
-  `hRa`、records 族 `qX` / `T₀X` / `recordsX` / `hOldX` / `hcanX` / `haccX` / `hDmX`（与 kernel
-  `records` 区分）、`hprotC`、`hdσ`）；`1 ≤ R` 由 `hRlt` 给。
-前提里无 `hWBloc` / `hstayLoc*` / `hslabsLoc` / `hslabSel` / `hslabsSel` / `EventSlabsDerivative` /
-anchor 球界。**不声称 J10 已去**：∀ `c` 档、slice birth 比较（J10GEN3 4(ii)）、final 对应件、
-hctrl survival 槽、CXJD 结构输入族的 kernel 帧供给均未做。生成器
-`build-logs/scratch/O-CH11-SLTPROD/gen/gen3d.py`（WBADAPT G4 源 sha256 `6b858373…`、G3c binder 块
-assert 切出）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,19 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **anchor（kernel 帧，c⋆ 档，`_P6SP`，PROVISIONAL[hgood, CXJD 结构输入族]）**：WBADAPT star anchor
-的 `hstayLocStar` 由 G3c 付清。结论 = kernel 内 `hanchor0` 逐字形。 -/
 theorem hanchor0_eventSlab_star_firstExit_P6SP
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -131,7 +111,7 @@ theorem hanchor0_eventSlab_star_firstExit_P6SP
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -202,4 +182,4 @@ theorem hanchor0_eventSlab_star_firstExit_P6SP
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tra
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq)
@@ -337,4 +337,4 @@ theorem forward_uniqueness_cutoff_energy_uniform_bound
     (fun t ht => hD₁ t (Ioo_subset_Ico_self ht))
     (fun t ht => hD₂ t (Ioo_subset_Ico_self ht))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

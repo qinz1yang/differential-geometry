@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Function

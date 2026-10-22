@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageTwoThreeStep
 
-/-!
-# GAF02's stage outputs in the input form of the next stage
-
-Consumers of `gaf02_stageOne_step_GAF5`, `gaf02_stageTwo_step_GAF6`, `gaf02_stageThree_step_GAF6`:
-each stage output `g_{k+1} = Ψ_k ∘ g_k` is differentiable at every point (as a manifold map) and
-carries the prior value and derivative errors in exactly the form the next stage step takes
-(`hf`, `hprior`, `hpriorD`) — the inductive step of GAF02's step 6.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -32,26 +23,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF6a
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF6a
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF6a
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Stage one's output** `g₁ = Ψ₁ ∘ 𝓔⁰`: differentiable everywhere, with prior errors
-`E₁ = (5/3)ΞΣ` and `H₁ = (5/3)ΞΣ·b·L + ΞL + e` for stage two. -/
 theorem gaf02_stageOne_output_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -102,8 +88,6 @@ theorem gaf02_stageOne_output_GAF6
   refine ⟨fun p => ?_, fun p => (hstep p).1, fun p w => (hstep p).2.2 w⟩
   exact (hstep p).2.1.mdifferentiableAt.comp p ((hder.1 p).mdifferentiableAt (by simp))
 
-/-- **Stage two's output** `g₂ = Ψ₂ ∘ f`: differentiable everywhere, with prior errors
-`E₂ = E + a` and `H₂ = a·b·(L + H₀) + Ξ(L + H₀) + e + 2H₀` for stage three. -/
 theorem gaf02_stageTwo_output_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -160,8 +144,6 @@ theorem gaf02_stageTwo_output_GAF6
   refine ⟨fun p => ?_, fun p => (hstep p).1, fun p w => (hstep p).2.2 w⟩
   exact (hstep p).2.1.mdifferentiableAt.comp p (hf p)
 
-/-- **Stage three's output** `g₃ = Ψ₃ ∘ f`: differentiable everywhere, with the final errors
-`E + a` and `a·b·(L + H₀) + Ξ(L + H₀) + e + 2H₀`. -/
 theorem gaf02_stageThree_output_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

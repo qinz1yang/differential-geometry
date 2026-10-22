@@ -25,13 +25,11 @@ theorem quasiIso_realizationChainMap_of_finite (X : _root_.SSet.{u}) [X.Finite] 
   · intro n A B g r b h hBoundary hA
     exact quasiIso_realizationChainMap_of_cell R h hBoundary hA
 
-
 def realizationHomologyIso (X : _root_.SSet.{u}) [X.Finite] (n : ℕ) :
     X.homology R n ≅
       ((singularHomologyFunctor (ModuleCat.{u} k) n).obj R).obj (_root_.SSet.toTop.obj X) := by
   have : QuasiIso (realizationChainMap X R) := quasiIso_realizationChainMap_of_finite R X
   exact isoOfQuasiIsoAt (realizationChainMap X R) n
-
 
 @[simp]
 theorem realizationHomologyIso_hom (X : _root_.SSet.{u}) [X.Finite] (n : ℕ) :

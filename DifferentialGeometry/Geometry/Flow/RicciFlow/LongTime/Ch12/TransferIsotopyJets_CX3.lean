@@ -7,25 +7,17 @@ import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX3: quantitative stability of finite jets under composition
-
-The constants below are independent of the maps whose jets are being compared.
-The difference estimate retains the small parameter, including in order zero.
--/
-
 noncomputable section
 open Set Function Filter Metric
 open scoped ContDiff Topology BigOperators
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- A finite combinatorial bound for the difference of composed jets. -/
 def jetCompConstant_CX3 (n : ℕ) (B : ℝ) : ℝ :=
   ∑ c : OrderedFinpartition n,
     (B * c.length * B ^ (c.length - 1) + B * B ^ c.length)
@@ -35,8 +27,6 @@ theorem jetCompConstant_nonneg_CX3 (n : ℕ) {B : ℝ} (hB : 0 ≤ B) :
   unfold jetCompConstant_CX3
   positivity
 
-/-- Quantitative Faà di Bruno, for two finite jets.  No higher derivatives of the
-inner maps occur in the hypotheses. -/
 theorem norm_taylorComp_sub_le_CX3
     (p₁ p₂ : FormalMultilinearSeries ℝ F G)
     (q₁ q₂ : FormalMultilinearSeries ℝ E F)
@@ -77,7 +67,6 @@ theorem norm_taylorComp_sub_le_CX3
       · exact hpδ _ c.length_le
     _ = _ := by ring
 
-/-- The same estimate for actual derivatives at a point. -/
 theorem norm_iteratedFDeriv_comp_sub_le_CX3
     {f : F → G} {u v : E → F} {x : E} (n : ℕ)
     (hf₁ : ContDiffAt ℝ n f (u x)) (hf₂ : ContDiffAt ℝ n f (v x))
@@ -95,7 +84,6 @@ theorem norm_iteratedFDeriv_comp_sub_le_CX3
   rw [iteratedFDeriv_comp hf₁ hu le_rfl, iteratedFDeriv_comp hf₂ hv le_rfl]
   exact norm_taylorComp_sub_le_CX3 _ _ _ _ n hB hε hp hpδ huB hvB hδ
 
-/-- Uniform bounds for finitely many derivatives on a compact subset of an open domain. -/
 theorem exists_compact_jet_bound_CX3 {f : E → F} {K U : Set E}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
     (hf : ContDiffOn ℝ ∞ f U) (k : ℕ) :
@@ -112,7 +100,6 @@ theorem exists_compact_jet_bound_CX3 {f : E → F} {K U : Set E}
   exact (hB j x hx).trans ((Finset.le_sup' B (by simpa using hj)).trans (le_max_right _ _))
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] in
-/-- A compact part of the zero section admits a uniform vertical tube. -/
 theorem exists_graph_tube_CX3 {K : Set E} {N : Set (E × F)}
     (hK : IsCompact K) (hN : IsOpen N) (h0 : ∀ x ∈ K, (x, (0 : F)) ∈ N) :
     ∃ r : ℝ, 0 < r ∧ K ×ˢ closedBall (0 : F) r ⊆ N := by
@@ -162,8 +149,6 @@ theorem norm_iteratedFDeriv_graph_sub_CX3 {c : E → F} {x : E} {k j : ℕ}
     DifferentialGeometry.Analysis.ContinuousMultilinearMap.norm_prod_le_max
       (0 : E [×j]→L[ℝ] E) (iteratedFDeriv ℝ j c x)
 
-/-- A smooth map on a fixed tube is locally Lipschitz on bounded finite jets of
-graphs over the zero section.  The constants precede the varying graph. -/
 theorem exists_graph_jet_bound_CX3 [FiniteDimensional ℝ F]
     {ψ : E × F → G} {K : Set E} {N : Set (E × F)}
     (hK : IsCompact K) (hN : IsOpen N) (hψ : ContDiffOn ℝ ∞ ψ N)
@@ -238,4 +223,4 @@ theorem exists_graph_jet_bound_CX3 [FiniteDimensional ℝ F]
   dsimp [C]
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

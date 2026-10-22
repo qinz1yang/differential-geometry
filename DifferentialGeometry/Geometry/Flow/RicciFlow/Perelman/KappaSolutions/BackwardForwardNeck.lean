@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedScalarConvergence
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -21,11 +20,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-
 def backwardScaledMetric (S : SolutionOn (I := I) (M := M) D)
     (tau : ℝ) (htau : 0 < tau) (theta : ℝ) : SmoothRiemannianMetric I M :=
   scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.base.metric (-tau * theta))
-
 
 theorem backwardForwardNeck_metric_eq
     (S : SolutionOn (I := I) (M := M) D)
@@ -47,7 +44,6 @@ end Metric
 
 section Time
 
-
 theorem backwardForward_time_mapsTo {a : ℝ} (ha : (1 : ℝ) / 2 ≤ a) :
     MapsTo (fun s : ℝ => 1 - s / a) (Icc (-1 : ℝ) 0) (Icc (1 : ℝ) 3) := by
   have hapos : 0 < a := lt_of_lt_of_le (by norm_num) ha
@@ -55,7 +51,6 @@ theorem backwardForward_time_mapsTo {a : ℝ} (ha : (1 : ℝ) / 2 ≤ a) :
   have hhi : s / a ≤ 0 := div_nonpos_of_nonpos_of_nonneg hs.2 hapos.le
   have hlo : -(2 : ℝ) ≤ s / a := (le_div_iff₀ hapos).2 (by nlinarith [hs.1])
   constructor <;> linarith
-
 
 theorem backwardForward_time_jet_derivative
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -92,7 +87,6 @@ private local instance backwardForwardC1 : IsManifold I 1 F.M :=
 private local instance backwardForwardLimitC1 (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
 
-
 theorem backwardScalarFactor_tendsto_one
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
@@ -112,4 +106,4 @@ theorem backwardScalarFactor_tendsto_one
   simpa only [heq, hscalar] using hc
 
 end ScalarFactor
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

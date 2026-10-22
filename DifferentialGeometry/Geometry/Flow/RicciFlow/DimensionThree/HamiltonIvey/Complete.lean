@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology InnerProductSpace
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section Endomorphism
 
@@ -202,7 +202,6 @@ private theorem actual_curvature_operator_minimum_of_metric
     (RiemannianMetric.ofInnerProductSpace V) ι hmetric x hdim
     ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩
 
-
 omit [I.Boundaryless] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V] [SigmaCompactSpace M] in
 private theorem actual_curvature_operator_minimum {D : RealTimeInterval}
@@ -310,7 +309,6 @@ private theorem hamilton_ivey_of_complete_fixed_inner_product
   simpa only [hmin] using hbound
 
 end FixedInnerProduct
-
 
 section FixedMetric
 open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
@@ -423,7 +421,6 @@ private theorem logarithmic_bound_of_time_shifts {T q r : ℝ} (hT : 0 < T) (hq 
   filter_upwards [Ioo_mem_nhdsGT hT] with σ hσ
   exact hbound σ hσ
 
-
 private theorem hamilton_ivey_of_complete_regular_endpoint
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
@@ -494,7 +491,6 @@ private theorem endpoint_logarithmic_estimate {T : ℝ} {q r : ℝ → ℝ}
   apply le_of_tendsto_of_tendsto hlim hrIoo.tendsto
   filter_upwards [self_mem_nhdsWithin, hqIoo.tendsto.eventually (Ioi_mem_nhds hqT)] with t ht hqt
   exact hbound t ht hqt
-
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem continuousOn_least_curvature_eigenvalue_on_slab
@@ -596,7 +592,6 @@ theorem hamilton_ivey_inequality_on_interval_of_complete
     hslab' hregular' hcomplete' hdim O hneg'
   simpa only [SolutionOn.timeShift_family_metric, SolutionOn.timeShift_scalar, sub_add_cancel] using h
 
-
 theorem curvatureOperator_nonnegative_of_complete_ancient
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) {t : ℝ}
@@ -648,8 +643,7 @@ theorem curvatureOperator_nonnegative_of_complete_ancient
   exact (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
     (I := I) (M := M) (S.base.metric t) hdim).mp hnonneg
 
-
 end Intrinsic
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

@@ -32,7 +32,6 @@ def tetrahedronGenLoop (g : C(coordinateSet ℝ (Fin 4), X)) (x : X)
     (hg : ∀ p ∈ boundary (Fin 4), g p = x) (v : Fin 3 → unitInterval) :
     tetrahedronGenLoop g x hg v = g (Simplex.tetrahedronJoin (v 2, v 1, v 0)) := rfl
 
-
 def tetrahedronConeGenLoop (g : C(coordinateSet ℝ (Fin 4), X)) (x : X)
     (hg : ∀ p ∈ boundary (Fin 4), g p = x) : GenLoop (Fin 3) X x :=
   ⟨⟨fun v => g (tetrahedronCone (v 2, v 1, v 0)), by fun_prop⟩, by

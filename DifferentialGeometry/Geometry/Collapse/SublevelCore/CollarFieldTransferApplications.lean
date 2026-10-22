@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCoreApplications
 
-/-!
-# Consumer of the LC48 collar-field kernel
-
-On `M = ℝ` with `η = id`, band field `Y₀ = 1`, core `D = (-∞, h₀]` and the collar field `Z = 2`
-given only on the open collar `(h₀ - δ, h₀ + δ)`, the patched field of `exists_isotopy_of_collar_field`
-carries `D` onto `(-∞, ρ]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,8 +10,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Consumer of the LC48 kernel.** A collar field defined only near `h₀` and the band field
-`1` together move `(-∞, h₀]` onto `(-∞, ρ]`. -/
 theorem real_halfLine_isotopic_of_collar {a b h₀ ρ δ : ℝ} (hah : a < h₀) (hhb : h₀ < b)
     (hρ : ρ ∈ Ioo a b) (hδ : 0 < δ) :
     ∃ Hs : ℝ → Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞,

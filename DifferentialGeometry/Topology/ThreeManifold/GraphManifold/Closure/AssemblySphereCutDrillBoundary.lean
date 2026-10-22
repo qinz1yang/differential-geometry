@@ -1,39 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutDrillWidth
 
-/-!
-# Chapter-14 assembly, L2-relative DRILL (b): the ports of a drilled carrier
-
-Lane ASM-L2b, row DRILL. After drilling a regular fibre, the retained carrier `K` embeds in the old
-carrier `C` by `ι` (with a partial inverse `O` off the closed unit tube). Its ports are the old ports,
-transported through `O` after the recorded shrinking of DRILL-a, plus the new radial torus.
-
-* `transportCollar_source`, `transportCollar_apply`, `transportCollar_target`: an old half collar
-  whose target lies in the source of `O`, transported to `K`.
-* `isBoundaryPoint_of_image_boundary`: `ι` reflects boundary points.
-* `appendBoundaryTori`, `appendBoundaryTori_image`: `n` old ports plus one new port.
-* `boundary_eq_of_embedding_relative`: the boundary of `K` is the retained blocks, the transported
-  old ports and the new port (the relative form of `fibreRetainedBoundary_exhausted`,
-  `Closure/FibreRetainedBoundary.lean`, which assumed a closed carrier).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Transport
 
 variable {C K : CompactCarrier.{u}} (ι : K.Carrier → C.Carrier)
   (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
 
-/-- An old half collar transported through the partial inverse `O` has the standard source. -/
 theorem transportCollar_source
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hc : c.source = halfCollarSource) (ha : c.target ⊆ O.source) :
@@ -47,7 +30,6 @@ theorem transportCollar_source
     have hs : p ∈ c.source := hc.symm ▸ hp
     exact ⟨hs, ha (c.map_source hs)⟩
 
-/-- The transported collar is the old collar after `ι`. -/
 theorem transportCollar_apply (hO : ∀ x, x ∈ O.source → ι (O x) = x)
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hc : c.source = halfCollarSource) (ha : c.target ⊆ O.source)
@@ -55,7 +37,6 @@ theorem transportCollar_apply (hO : ∀ x, x ∈ O.source → ι (O x) = x)
     ι ((c.trans O) p) = c p :=
   hO (c p) (ha (c.map_source (hc.symm ▸ hp)))
 
-/-- The target of the transported collar lies over the old target. -/
 theorem transportCollar_target (hO : ∀ x, x ∈ O.source → ι (O x) = x)
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     {x : K.Carrier} (hx : x ∈ (c.trans O).target) : ι x ∈ c.target := by
@@ -67,7 +48,6 @@ theorem transportCollar_target (hO : ∀ x, x ∈ O.source → ι (O x) = x)
 
 end Transport
 
-/-- An embedding whose image of the boundary contains the old boundary reflects boundary points. -/
 theorem isBoundaryPoint_of_image_boundary {C K : CompactCarrier.{u}} {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {S : Set C.Carrier}
     (hb : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S) {y : K.Carrier}
@@ -78,7 +58,6 @@ theorem isBoundaryPoint_of_image_boundary {C K : CompactCarrier.{u}} {ι : K.Car
   obtain ⟨y', hy', he⟩ := h
   exact hι he ▸ hy'
 
-/-- `n` old ports plus one new port. -/
 def appendBoundaryTori {K : CompactCarrier.{u}} {n : ℕ}
     (c : Fin n → PartialDiffeomorph halfCollarModel K.model
       (Torus × EuclideanHalfSpace 1) K.Carrier ∞)
@@ -114,7 +93,6 @@ def appendBoundaryTori {K : CompactCarrier.{u}} {n : ℕ}
         rw [Fin.lastCases_castSucc, Fin.lastCases_castSucc]
         exact hcd (fun h => hij (congrArg Fin.castSucc h))
 
-/-- The image of the appended ports. -/
 theorem appendBoundaryTori_image {K : CompactCarrier.{u}} {n : ℕ}
     (c : Fin n → PartialDiffeomorph halfCollarModel K.model
       (Torus × EuclideanHalfSpace 1) K.Carrier ∞)
@@ -146,10 +124,6 @@ theorem appendBoundaryTori_image {K : CompactCarrier.{u}} {n : ℕ}
     · exact ⟨Fin.castSucc j, t, by rw [hcc]; exact ht⟩
     · exact ⟨Fin.last n, t, by rw [hl]; exact ht⟩
 
-/-- **Relative boundary of a drilled carrier.** If the image of the boundary of `K` is the old
-boundary plus a new torus, the old boundary is blocks plus old ports, and every block, old port and
-new port of `K` lies exactly over its old counterpart, then the boundary of `K` is its blocks, its
-transported old ports and its new port. -/
 theorem boundary_eq_of_embedding_relative {C K : CompactCarrier.{u}} {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {m n : ℕ} (BC : Fin m → Set C.Carrier) (BK : Fin m → Set K.Carrier)
     (hblock : ∀ j x, x ∈ BK j ↔ ι x ∈ BC j) (cC : Fin n → Torus → C.Carrier)
@@ -182,4 +156,4 @@ theorem boundary_eq_of_embedding_relative {C K : CompactCarrier.{u}} {ι : K.Car
     obtain ⟨y, hy, he⟩ := hi
     exact hι he ▸ hy
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

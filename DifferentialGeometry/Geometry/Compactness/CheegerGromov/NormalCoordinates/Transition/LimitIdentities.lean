@@ -23,7 +23,6 @@ theorem transition_comp {p q r : M}
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
-
 end
 
 section
@@ -62,7 +61,6 @@ theorem transition_limit_comp
   exact fun x hx => (c k).transition_comp (d k) (e k) hk hx
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-
 
 end
 
@@ -155,7 +153,6 @@ theorem transition_limit_comp_of_near
     (hcont ⟨(j, l), hjl⟩) (hovl ⟨(i, j), hij⟩) hz hJij
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-
 
 end
 
@@ -268,6 +265,5 @@ theorem transition_limit_image_inter_preimage
     exact hy.1
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-
 
 end

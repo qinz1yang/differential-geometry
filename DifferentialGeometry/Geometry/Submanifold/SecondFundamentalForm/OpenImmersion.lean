@@ -27,7 +27,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -47,7 +47,7 @@ def immersionSecondFundamental {m : ℕ} (U : TopologicalSpace.Opens (EuclideanS
   exact a - mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x
     ((metricCov h) (fun _ : U => Y) x X)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry.Geometry
 
@@ -251,7 +251,7 @@ theorem metricCov_const_eq_chartChristoffel
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -302,8 +302,7 @@ theorem immersionSecondFundamental_chartCoord
     congr 1
   rw [hmap, hcov, hsrc]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry.Geometry
 
@@ -478,7 +477,7 @@ end OpensChartFormula
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -500,4 +499,4 @@ theorem immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDif
   rw [DifferentialGeometry.Geometry.secondFundamentalFormAmbientAt_modelCoord_opens
     U F hF g h x X Y, immersionSecondFundamental_chartCoord U F hF g h x X Y]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

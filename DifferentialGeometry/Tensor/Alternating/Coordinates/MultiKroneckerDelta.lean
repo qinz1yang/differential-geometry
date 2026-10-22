@@ -5,7 +5,6 @@ open Equiv.Perm
 
 namespace Fin
 
-
 noncomputable def multiKroneckerDelta {R : Type*} [CommRing R] {k n : ℕ}
     (I J : Fin k → Fin n) : R :=
   Matrix.det (fun i j : Fin k => if I i = J j then 1 else 0)

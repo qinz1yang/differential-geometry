@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory
@@ -15,15 +13,10 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 def diskMapSectionDivergence (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (W : ∀ z, TangentSpace 𝓘(ℝ, E) (U z)) (z : ℂ) : ℝ :=
   g.inner (U z) (sourceSectionCovariantDerivative g U W z 1) (diskMapPartial U z 1) +
     g.inner (U z) (sourceSectionCovariantDerivative g U W z Complex.I) (diskMapPartial U z Complex.I)
-
-
-
 
 theorem complexDivergence_diskMapSectionPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -43,8 +36,6 @@ theorem complexDivergence_diskMapSectionPairing
   simp only [diskMapCovariantPartial, sourceSectionCovariantDerivative, diskMapPartial]
   exact add_add_add_comm _ _ _ _
 
-
-
 theorem diskMapSectionDivergence_eq_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (W : ∀ z, TangentSpace 𝓘(ℝ, E) (U z)) {z : ℂ}
@@ -55,8 +46,6 @@ theorem diskMapSectionDivergence_eq_zero
   rw [hd]
   change g.inner (U z) _ (0 : TangentSpace 𝓘(ℝ, E) (U z)) + g.inner (U z) _ 0 = 0
   rw [map_zero, map_zero, add_zero]
-
-
 
 theorem integrableOn_diskMapSectionDivergence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -74,9 +63,6 @@ theorem integrableOn_diskMapSectionDivergence
   filter_upwards [ae_disk_interior] with z hz
   erw [complexDivergence_diskMapSectionPairing g hs hU hW
     (hDs (Metric.ball_subset_closedBall hz)), hharm z hz, map_zero, add_zero]
-
-
-
 
 theorem integral_diskMapSectionDivergence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Lp
+
 noncomputable section
 open MeasureTheory
 open scoped ENNReal

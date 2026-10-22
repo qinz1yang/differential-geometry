@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Connection
@@ -62,7 +61,6 @@ private theorem chart_gram_derivative_basis (g : SmoothRiemannianMetric I M) (p 
   rw [hscalar] at heval
   have h := DFunLike.congr_fun heval (chartModelBasis E i)
   simpa [partialDeriv] using h.symm
-
 
 theorem chartChristoffel_lowered_eq (g : SmoothRiemannianMetric I M) (p : M)
     {y : E} (hy : y ∈ interior (extChartAt I p).target)
@@ -121,7 +119,6 @@ private theorem chartConnectionBilin_apply (g : SmoothRiemannianMetric I M)
       simp only [chartCoordCLM_apply, chartCoord, Module.Basis.equivFun_apply]
       ring
 
-
 theorem chartChristoffelContraction_flat_eq_koszul
     (g : SmoothRiemannianMetric I M) (p : M) {y : E}
     (hy : y ∈ interior (extChartAt I p).target) (v w : E) :
@@ -156,7 +153,6 @@ theorem chartChristoffelContraction_flat_eq_koszul
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
     MetricKoszul.koszul_cov_clm_apply, chartConnectionBilin_apply, B, D] using heval
 
-
 theorem chartGramBilin_injective_on_source (g : SmoothRiemannianMetric I M) (p : M)
     {x : M} (hx : x ∈ (chartAt H p).source) :
     Function.Injective (chartGramBilin g p x) := by
@@ -180,4 +176,4 @@ theorem chartGramBilin_injective_on_source (g : SmoothRiemannianMetric I M) (p :
   rw [trivToE_trivFromE (I := I) p hbase, map_zero] at hback
   exact sub_eq_zero.mp hback
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,24 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValueBEC
 
-/-!
-# Consumer: EGP04 (EC) value clause on the closed specialization of the boundary family
-
-`egp04_edgeB_value_ofClosedC14_BEC`: `egp04_edgeB_value_BEC` applied to the closed
-specialization `LocalPacketsOnBF.ofClosedC14 P` of the boundary family (all four regions `univ`,
-`edgeB` = the closed edge family, so `i, j` range over `P.edge.centres`), for every closed
-`LocalChartPacketsC14` `P`; these are inhabited on a tail of every closed standing sequence
-(`eventually_nonempty_localChartPacketsC14`; the closed final boundary family
-`eventually_nonempty_localPacketsOnBFRZ_closed_BFZD` is assembled from the same specialization), so
-the conclusion is used on actual families, not vacuously.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,11 +17,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **EGP04 (EC), value clause, on the closed specialization of the boundary family.** For every
-closed `LocalChartPacketsC14` `P` (compact carrier), every closed edge centre `i` and every closed
-edge centre `j` whose `cutoff_BAUGA` support (in the boundary family `ofClosedC14 P`) meets `D_i`:
-one sign `a` with `|s_j η_j − (a η_i + s_j η_j(i))| < θ` on `D_i`, `η` the boundary edge
-coordinates. -/
 theorem egp04_edgeB_value_ofClosedC14_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧

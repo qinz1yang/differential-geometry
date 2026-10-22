@@ -1,19 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatInput
-
-/-!
-# The vertex discs of a flat closed triangle fold
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§1, with review 27's certificate: tube domains, disc separation, `r₀ B₁`). For a flat triangle
-`σ` (`v₃ = 0`, `v₂ = sin θ₁`, `v₁ = sin θ₂ e^{iθ₃}`, sides `sin θₖ`) and a fold datum `D`, the radii
-`radOne`, `radTwo`, `radThree` are at most `ρ₀ = sin θ₁ sin θ₂ sin θ₃ / 4`, the apex radii of `D`,
-and `1/2`. The full discs `discOne`, `discTwo`, `discThree` about `v₁`, `v₂`, `0` and the mirror
-`discOneMirror` about `v̄₁` are pairwise disjoint (`disjoint_*`), lie on the inner side of the
-two walls not through their centre with margin `3ρ₀` (`wallSide_*_of_mem_disc*`), `discOne` lies in
-the upper half plane, and the apex germs of `D` hold on them (`f_of_mem_discOne`, ...). The patch
-margin `kap = radOne radTwo radThree (8 ρ₀) / 2` is at most `rⱼ sin θⱼ / 2` (`kap_le_*`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatInput
 
 set_option autoImplicit false
 
@@ -21,7 +6,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -381,4 +366,4 @@ end Discs
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

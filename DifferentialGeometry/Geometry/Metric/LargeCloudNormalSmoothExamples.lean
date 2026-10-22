@@ -1,13 +1,11 @@
 import DifferentialGeometry.Topology.Manifold.ActualNormalProjectorSmooth
 import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscProperExamples
 
-/-! Smooth actual normal projectors of the same nonempty two-centre nearest-disc supplier. -/
-
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis GC.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 open scoped BigOperators ContDiff Manifold
-namespace GC.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
 theorem two_center_cloud_has_smooth_actual_normal_projector :
     dist (center false) (center true) = 1 ∧
@@ -93,4 +91,4 @@ theorem two_center_cloud_has_smooth_actual_normal_projector :
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hinverse, e, he, hV,
     hPN, hP, honto, contMDiff_actualZeroSetNormalProjector hemb⟩
 
-end GC.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.MetricGeometry.NearestJetsExamples

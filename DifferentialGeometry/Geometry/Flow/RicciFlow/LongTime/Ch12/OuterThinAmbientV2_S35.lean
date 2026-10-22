@@ -9,18 +9,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGe
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **(G2a)** Outer thinness, final shape.  The single inline hypothesis `hTrans` is the frozen
-transfer from the buffer: for late `t` and `y ∈ B(x_i, n)`, with `ḡ = ḡ_t`, `x = φ_i(y)`:
-(low) `sec ḡ ≥ -1/c₀²` on `B_ḡ(x, c₀)`; (up) some plane at `x` has `sec ḡ < -1/8`;
-(vol) `vol B_ḡ(x, r) ≤ 2 · vol B_H(y, 4)` for `r² ≤ 8`. -/
 theorem outerThin_ambient_v2_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hTrans : ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t →
       ∀ i : Fin B.count,
@@ -90,4 +86,4 @@ theorem outerThin_ambient_v2_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
           nlinarith [mul_le_mul_of_nonneg_left this hw.le]
   · exact hTc t ht hTc' x hcov
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

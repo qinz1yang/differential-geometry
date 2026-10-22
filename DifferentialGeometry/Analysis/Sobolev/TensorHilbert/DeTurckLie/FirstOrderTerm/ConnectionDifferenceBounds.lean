@@ -23,9 +23,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
     ContinuousLinearMap
@@ -34,14 +32,14 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization (metricPerturbationPath convexPerturbation
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization (metricPerturbationPath convexPerturbation
   convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem Icc_subset_metricPerturbationPathDomain)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert (g0FlatCLM metricComparisonEndomorphism
   metricComparisonEndomorphism_apply metricComparisonEndomorphism_eq_diff_add_id metricComparisonDifferenceEndomorphism
@@ -959,10 +957,10 @@ theorem lieFirstOrder_connectionDifferenceBackground_decomp (g₀ g₁ g_bg : Sm
   rw [Tensor0SSpace.eval_add, Tensor0SSpace.eval_eq, Tensor0SSpace.eval_eq,
     Tensor0SSpace.eval_eq]
   rw [connectionDifferenceFib_apply_eval, connectionDifferenceFib_apply_eval, connectionDifferenceFib_apply_eval]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (YZ 0) (YZ 1) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1) +
-        PDE.DeTurck.connectionDifference (I := I) g₀ g_bg x (YZ 0) (YZ 1) from
-    PDE.DeTurck.connectionDifference_cocycle (I := I) g₀ g₁ g_bg x (YZ 0) (YZ 1)]
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (YZ 0) (YZ 1) =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1) +
+        RicciFlow.DeTurck.connectionDifference (I := I) g₀ g_bg x (YZ 0) (YZ 1) from
+    RicciFlow.DeTurck.connectionDifference_cocycle (I := I) g₀ g₁ g_bg x (YZ 0) (YZ 1)]
   exact lieFirstOrder_om_add (I := I) (M := M) x om _ _
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]

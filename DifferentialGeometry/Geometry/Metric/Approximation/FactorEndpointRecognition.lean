@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 variable {X : ℕ → Type u} {Y : Type v} {Z : Type w}
@@ -57,4 +57,4 @@ theorem PointedGHConverges.exists_interval_or_ray_product_of_factor_half_interva
   exact metric_endpoint_of_pointed_half_interval_chart
     (e.exists_segment_l2_product_factor 0 hsegments) hr f hf
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -5,21 +5,6 @@ import DifferentialGeometry.Topology.Maps.CollisionPairs
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
 import Mathlib.Topology.Sequences
 
-/-!
-# O-MY-R3B port 4/4：去 minimizer 的 coincident-germ 闭性
-
-W8 `Plateau/Embeddedness/CoincidentGermClosure.lean` 的 port。
-* `CuspIncompressibility.ConsumerAudit` 段（4 个 private 引理 +
-  `morrey_image_germs_eq_of_regular_interior_collision_limit`）逐字搬，只把
-  `hu : IsMorreyDisk g γ u` 换成 `hsmI`、`hconfI`、`hharmI`（原证明只用 `hu.smoothInterior`
-  与对 nodal-arcs 供给的调用），改名 `confHarm_…_R3B`，两行折行。
-* `IMS03Embeddedness.actual_morrey_coincident_germ_pairs_isClosed` 换成
-  `confHarm_coincident_germ_pairs_isClosed_R3B`：前提只剩闭盘 `SmoothDiskExtension`、闭盘 rank、
-  开盘 conformal / harmonic，与边界 singleton fiber `hboundary`（原文由 `IsMorreyDisk.trace` +
-  smooth embedded `γ` + `hseparate` 经 `boundary_fiber_eq` 得到；这里作为前提，由 R3b 合同的
-  `hbdry` + `hsep` 供给）。**无 minimality。**
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -30,8 +15,6 @@ open scoped Topology ContDiff Manifold
 
 namespace CuspIncompressibility.ConsumerAudit
 
--- Internal receiving mechanics for the actual collision closure theorem below.
--- These do not constitute a separate public supplier packet.
 private theorem range_fderiv_le_of_coincident_germ_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : ℂ → E} {s : Set ℂ} (hs : IsOpen s) (hX : ContDiffOn ℝ ∞ X s)
@@ -165,11 +148,6 @@ private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     rw [e.symm_map_nhds_eq hnE]
   exact mem_interior_iff_mem_nhds.mpr (hi.eventually hw)
 
-/-- Coincident image germs of the actual disk persist at a distinct regular
-interior collision limit. Limit nontransversality is derived from a smooth
-local left inverse; the single nodal supplier application then retains its
-fixed original graph and isothermal witnesses. This is a local closure result,
-not exclusion of all collisions or global embeddedness. -/
 theorem confHarm_image_germs_eq_of_regular_interior_collision_limit_R3B
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
@@ -360,9 +338,6 @@ theorem confHarm_image_germs_eq_of_regular_interior_collision_limit_R3B
   rw [← hmap₁, ← hmap₂, Filter.map_map, Filter.map_map]
   exact Filter.map_congr hgraphs
 
-/-- **去 minimizer 的 coincident-germ 闭性。** 闭盘 smooth extension `Q` + 闭盘 rank + 开盘
-conformal harmonic + 边界 singleton fiber ⇒ ordered collision space 里 image germ 相等的点对是闭集。
-与 `IMS03Embeddedness.actual_morrey_coincident_germ_pairs_isClosed` 同结论，但不要 `IsMorreyDisk`。 -/
 theorem confHarm_coincident_germ_pairs_isClosed_R3B
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

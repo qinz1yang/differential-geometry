@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
-
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
 
 set_option autoImplicit false
@@ -26,7 +24,6 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-
 theorem aliveSlots_tail
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
@@ -36,7 +33,6 @@ theorem aliveSlots_tail
       (seqCenter hd D P (L.φ k) (gamma : Nat)).isSome =
         L.alive (gamma : Nat) :=
   Filter.eventually_all.mpr fun gamma => L.alive_eventually (gamma : Nat)
-
 
 theorem hat_mem_live
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -52,7 +48,6 @@ theorem hat_mem_live
   | none => simp [NetLimitData.hatBall, hc] at hx
   | some c => simpa [hc] using hstable.symm
 
-
 theorem hat_dist_centerD
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
@@ -67,7 +62,6 @@ theorem hat_dist_centerD
   cases hc : seqCenter hd D P (L.φ k) (gamma : Nat) with
   | none => simp [NetLimitData.hatBall, hc] at hx
   | some c => simpa [NetLimitData.hatBall, seqCenterD, hc] using hx
-
 
 theorem seqCenterD_dist_le
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -91,7 +85,6 @@ theorem seqCenterD_dist_le
   rw [← hr]
   exact (seqRadius_mem hd hD P (L.φ k) gamma).2
 
-
 theorem seqCenterD_rInf_lt
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
@@ -109,7 +102,6 @@ theorem seqCenterD_rInf_lt
     ← seqCenterD_dist_eq (I := I) hd P L k gamma]
   exact hk
 
-
 theorem liveCenters_rInf
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
@@ -121,7 +113,6 @@ theorem liveCenters_rInf
           (X.obj (L.φ k)).basepoint < L.rInf (gamma.1 : Nat) + 1 :=
   Filter.eventually_all.mpr fun gamma =>
     seqCenterD_rInf_lt (I := I) hd P hre L (gamma.1 : Nat)
-
 
 theorem lamInf_lt_halfMin
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -152,7 +143,6 @@ theorem lamInf_lt_halfMin
     _ < (aMin * hd.mu (L.rInf gamma + 1)) / 2 :=
       div_lt_div_of_pos_right hhat (by norm_num)
 
-
 theorem exists_cage_radius
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X) {D aMin : Real} (hD : 0 < D)
@@ -182,7 +172,6 @@ theorem exists_cage_radius
   exact (ENNReal.ofReal_lt_ofReal_iff
     (div_pos (mul_pos haMin (hd.mu_pos _)) (by norm_num))).2 (by
       simpa only [rho] using hreal)
-
 
 theorem eventually_cage_radius_bound
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

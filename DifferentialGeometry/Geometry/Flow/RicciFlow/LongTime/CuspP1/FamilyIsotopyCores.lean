@@ -1,26 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyMulti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorIsotopy
 
-/-!
-# CP1-D5: the ambient homeomorphism of CP1-D4 from a smooth family of core embeddings
-
-The hypothesis `hΦ` of `exists_regionHomeo_of_ambient_CPD4` is produced from a jointly smooth
-family `Fam i : ℝ × (model i).Carrier → P` into a fixed smooth manifold `P` (in the tree: the
-`backwardSurvivorDomain` of a `PersistentModelPatch`) which, composed with open embeddings of `P`
-into the stages at times `s`, `t`, reproduces `cores.map i s`, `cores.map i t` on the retained
-cores, provided the stage carriers are identified compatibly by a homeomorphism `e`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter Topology
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P₀ : OrientedThreeStage.{u}} {g : P₀.Metric} {F : GC.Interface.RawSurgery P₀ g}
+variable {P₀ : OrientedThreeStage.{u}} {g : P₀.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P₀ g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem exists_ambient_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
@@ -63,7 +53,6 @@ theorem exists_ambient_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
   rw [hfs i c, hft i c]
   exact hΦ i _ ⟨c, rfl⟩
 
-/-- the full chain: smooth core family ⟹ exterior region homeomorphism carrying port loops -/
 theorem exists_regionHomeo_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (s t : ℝ) (hs : E.start ≤ s) (ht : E.start ≤ t)
     {P : Type*} [TopologicalSpace P] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) P]
@@ -95,4 +84,4 @@ theorem exists_regionHomeo_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
     hinj hdisj ιs hιs ιt e he hs' ht' hfs hft
   exact exists_regionHomeo_of_ambient_CPD4 E s t hs ht Φ hΦ
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

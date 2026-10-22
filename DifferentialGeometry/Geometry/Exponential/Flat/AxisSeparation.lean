@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.SmallRotations
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.UniformDisplacement
 
-/-!
-# Near-axis separation of actual affine conjugates
-
-The rotational norm is invariant under affine conjugation. The exact displacement formula
-bounds the movement between conjugates at actual axis points. Uniform displacement derived from
-the free cocompact discrete action then forces sufficiently near conjugate axes to agree.
--/
-
 set_option autoImplicit false
 
 noncomputable section

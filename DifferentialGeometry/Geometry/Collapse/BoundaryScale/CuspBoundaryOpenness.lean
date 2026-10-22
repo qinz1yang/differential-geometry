@@ -1,35 +1,17 @@
 import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceLocalOnto
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 
-/-!
-# Openness of a cusp collar up to its boundary (height `0`)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` (`Geometry/Collapse/CuspBoundary.lean`, with the
-repaired field `boundary_preimage`), the image under `e` of every open subset of the cusp domain
-is open in the carrier, boundary points included (`CuspEmbedding.isOpen_image`,
-`CuspEmbedding.isOpen_image_cuspDomain`).
-
-At height `0`, in the product chart of the cusp and a chart of the carrier, `e` is a
-boundary-preserving `C¹` map of half-spaces with invertible derivative (`immersion` and equal
-dimension 3), and the finite-order half-space local onto theorem
-`DifferentialGeometry.Analysis.image_mem_nhdsWithin_halfSpace` applies. At positive height the
-finite interior patch of Codex X87 is used. A closed carrier cannot carry a cusp embedding: the
-points of height `0` would be boundary points (`CompactCarrier.range_model_eq_of_isBoundaryPoint`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open Set Filter Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- Interior points read off in an arbitrary extended chart: `w` is an interior point iff its
-coordinate in the chart at `b` lies in the interior of the model range. -/
 theorem isInteriorPoint_iff_extChartAt_mem_interior_range {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] {b w : M} (hw : w ∈ (extChartAt I b).source) :
@@ -41,7 +23,6 @@ theorem isInteriorPoint_iff_extChartAt_mem_interior_range {E H M : Type*} [Norme
   · exact fun h => interior_mono (extChartAt_target_subset_range b) h
   · exact fun h => (chartAt H b).mem_interior_extend_target ((chartAt H b).map_source hw') h
 
-/-- A carrier with a boundary point is modelled on the closed half-space `{v 0 ≥ 0}`. -/
 theorem CompactCarrier.range_model_eq_of_isBoundaryPoint (W : CompactCarrier.{u}) {y : W.Carrier}
     (hy : W.model.IsBoundaryPoint y) :
     range W.model = {v : EuclideanSpace ℝ (Fin 3) | 0 ≤ v 0} := by
@@ -55,7 +36,6 @@ theorem CompactCarrier.range_model_eq_of_isBoundaryPoint (W : CompactCarrier.{u}
     exact hy
   | withBoundary => exact range_modelWithCornersEuclideanHalfSpace 3
 
-/-- The range of the cusp model is the half-space of nonnegative height coordinate. -/
 theorem range_halfCollarModel : range halfCollarModel =
     {x : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1) |
       0 ≤ x.2 0} := by
@@ -64,12 +44,9 @@ theorem range_halfCollarModel : range halfCollarModel =
   ext x
   simp
 
-/-- The height coordinate of the product chart of the cusp is the height. -/
 theorem extChartAt_halfCollarModel_height (p q : CuspHalfSpace) :
     (extChartAt halfCollarModel p q).2 0 = q.2.val 0 := rfl
 
-/-- **Openness at height `0`.** The image of an open subset of the cusp domain is a
-neighbourhood of the image of each of its points of height `0`. -/
 theorem CuspEmbedding.image_mem_nhds_of_height_zero {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {S : Set CuspHalfSpace} (hS : IsOpen S) (hSd : S ⊆ cuspDomain)
@@ -136,7 +113,6 @@ theorem CuspEmbedding.image_mem_nhds_of_height_zero {W : CompactCarrier.{u}}
     have h := (hCD.continuousOn_fderivWithin hUD le_rfl) (φ p) hpR
     rw [continuousWithinAt_inter (hO.mem_nhds hpO)] at h
     exact h.mono hrangeS.symm.subset
-  -- the derivative at `φ p` is the manifold derivative, injective hence invertible
   have hmd : MDifferentiableAt halfCollarModel W.model e.toFun p :=
     ((e.contMDiffOn p hp).contMDiffAt (isOpen_cuspDomain.mem_nhds hp)).mdifferentiableAt
       (by simp)
@@ -154,7 +130,6 @@ theorem CuspEmbedding.image_mem_nhds_of_height_zero {W : CompactCarrier.{u}}
   have hA : f' (φ p) = (A : _ →L[ℝ] EuclideanSpace ℝ (Fin 3)) := by
     rw [hf'p]
     exact ContinuousLinearMap.ext fun v => rfl
-  -- the half-space conditions
   have hpos : ∀ x ∈ O, 0 ≤ ℓ x → 0 ≤ μ (F x) := by
     intro x hxO hx
     obtain ⟨-, -, hxψ⟩ := hmem x hxO hx
@@ -192,7 +167,6 @@ theorem CuspEmbedding.image_mem_nhds_of_height_zero {W : CompactCarrier.{u}}
   refine ⟨φ.symm x, hxS, ψ.injOn hxψ hwψ ?_⟩
   exact hxw
 
-/-- The image of an open subset of the cusp domain is open, boundary points included. -/
 theorem CuspEmbedding.isOpen_image {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {S : Set CuspHalfSpace} (hS : IsOpen S)
@@ -209,7 +183,6 @@ theorem CuspEmbedding.isOpen_image {W : CompactCarrier.{u}}
     rintro z ⟨q, ⟨hqΦ, hqS⟩, rfl⟩
     exact ⟨q, hqS, heq hqΦ⟩
 
-/-- The whole cusp collar `e(T² × [0, 100))` is open in the carrier. -/
 theorem CuspEmbedding.isOpen_image_cuspDomain {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) : IsOpen (e.toFun '' cuspDomain) :=

@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Sh
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Topology.SigmaCompactOpen
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
@@ -20,7 +19,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
@@ -30,13 +29,13 @@ private local instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) 
 private theorem shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
     (δ a : ℝ) (ha : a ≤ 0) :
     IsSolutionOn ({ base.metric := fun t =>
-      (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) } :
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) } :
       SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
         (RealTimeInterval.closed a 0 ha)) := by
   let : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
-  have hcyl := PDE.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
+  have hcyl := DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
     (E := ThreeSpace) (by linarith : a < 1) (le_refl (1 : ℝ))
   have htime := isSolutionOn_timeRestrict
     (D' := RealTimeInterval.closed a 0 ha) hcyl
@@ -52,14 +51,14 @@ theorem exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_converge
     (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c 0,
         metricDerivNormSupOn K r ((S n).base.metric t)
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
     ∃ Z : ℕ → ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
       (∀ n q t, t ∈ Icc c 0 → ∀ x,
         Z n q t x = iteratedDerivWithin q
           (fun s => metricTensorField ((S n).base.metric s) x -
             metricTensorField
-              ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).restrictOpen
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).restrictOpen
                 (neckBuffer δ)) x) (Icc c 0) t) ∧
       (∀ n q t, t ∈ Icc c 0 → ∀ x,
         HasDerivWithinAt (fun s => Z n q s x) (Z n (q + 1) t x) (Icc c 0) t) ∧
@@ -67,9 +66,9 @@ theorem exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_converge
         ∃ N : ℕ, ∀ n ≥ N, ∀ r q : ℕ, r + 2 * q ≤ k →
           ∀ t ∈ Icc c 0, ∀ x ∈ K,
             tensor02CovDerivNormWith r (Z n q t)
-              ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
                 (neckBuffer δ))
-              ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
                 (neckBuffer δ)) x ≤ η := by
   classical
   let : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -83,7 +82,7 @@ theorem exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_converge
     isSolutionOn_timeRestrict (hS n) hcarrier hregular
   let C : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ) D₀ :=
     { base.metric := fun t =>
-        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) }
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) }
   have hC : IsSolutionOn C := shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed δ a ha0
   choose B hBzero hB using (fun n =>
     Perelman.KappaSolutions.exists_ordinary_metric_time_jets_on_closed_interval
@@ -132,14 +131,14 @@ theorem exists_neckBuffer_metric_difference_time_jets_of_spatial_convergence
     (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc (-1 : ℝ) 0,
         metricDerivNormSupOn K r ((S n).base.metric t)
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
     ∃ Z : ℕ → ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
       (∀ n q t, t ∈ Icc (-1 : ℝ) 0 → ∀ x,
         Z n q t x = iteratedDerivWithin q
           (fun s => metricTensorField ((S n).base.metric s) x -
             metricTensorField
-              ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).restrictOpen
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).restrictOpen
                 (neckBuffer δ)) x) (Icc (-1 : ℝ) 0) t) ∧
       (∀ n q t, t ∈ Icc (-1 : ℝ) 0 → ∀ x,
         HasDerivWithinAt (fun s => Z n q s x) (Z n (q + 1) t x) (Icc (-1 : ℝ) 0) t) ∧
@@ -147,9 +146,9 @@ theorem exists_neckBuffer_metric_difference_time_jets_of_spatial_convergence
         ∃ N : ℕ, ∀ n ≥ N, ∀ r q : ℕ, r + 2 * q ≤ k →
           ∀ t ∈ Icc (-1 : ℝ) 0, ∀ x ∈ K,
             tensor02CovDerivNormWith r (Z n q t)
-              ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
                 (neckBuffer δ))
-              ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
                 (neckBuffer δ)) x ≤ η := by
   exact exists_neckBuffer_metric_difference_time_jets_on_Icc_of_spatial_convergence
     ha (by norm_num) S hS hcarrier hregular hconv
@@ -162,7 +161,7 @@ theorem eventually_exists_neck_time_difference_jets_on_Icc_of_spatial_convergenc
     (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c 0,
         metricDerivNormSupOn K r ((S n).base.metric t)
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
     ∀ᶠ n in atTop,
       ∃ Z : (b : ℕ) → Icc c 0 →
@@ -207,7 +206,7 @@ theorem eventually_exists_neck_time_difference_jets_of_spatial_convergence
     (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc (-1 : ℝ) 0,
         metricDerivNormSupOn K r ((S n).base.metric t)
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
     ∀ᶠ n in atTop,
       ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
@@ -226,4 +225,4 @@ theorem eventually_exists_neck_time_difference_jets_of_spatial_convergence
   exact eventually_exists_neck_time_difference_jets_on_Icc_of_spatial_convergence
     hδ ha (by norm_num) k S hS hcarrier hregular hconv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.St
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 
@@ -65,7 +65,6 @@ private theorem PartialStandardSolution.scalar_time_mul_le_of_pos
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hs)] with a ha has
   exact hshift a ha has
 
-
 theorem PartialStandardSolution.scalar_time_mul_le
     (S : PartialStandardSolution) {s t : ℝ}
     (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : E3) :
@@ -83,4 +82,4 @@ theorem PartialStandardSolution.scalar_time_mul_monotoneOn
   exact S.scalar_time_mul_le
     ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mp hs).1 hst ht x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

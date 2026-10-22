@@ -5,12 +5,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPres
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
-
 
 theorem ancestorRestriction (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
     AncestorRestrictionData (H.restrict t) H where
@@ -41,7 +40,6 @@ theorem finite_ancestry_restrict (H : ObservedHistory.{u})
 
 namespace SamePresentation
 variable {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
-
 
 def componentToOther (j : Fin (H.eventCount + 1)) :
     ConnectedComponents (H.stage j).Carrier →
@@ -79,4 +77,4 @@ theorem finite_ancestry
 
 end SamePresentation
 end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

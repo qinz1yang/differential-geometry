@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.SphereSeparation
@@ -115,4 +115,4 @@ theorem exists_minimizing_segment_across_scaled_horn_sides
       d (P.horn c e (y, s)) a b ha hb hA.le hdistA.le hdistB.le hcompact hU
   exact ⟨a, b, ha, hb, hdistA, hdistB, gamma, hstart, hend, hsmooth, hmem, hmin, hcross⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

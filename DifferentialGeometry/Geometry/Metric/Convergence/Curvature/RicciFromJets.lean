@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
 import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
-
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
@@ -10,9 +9,10 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
 import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Spectral
@@ -1982,9 +1982,9 @@ theorem scalarSub_le_dNorm
         = chartInvGramMatrix (I := I) g x x i j := by
     intro g i j
     rw [chartInvGramOnE_def, extChartAt_to_inv]
-  rw [DifferentialGeometry.PDE.RicciFlow.metricScalar_chartTrace_eq (I := I) u x
+  rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (I := I) u x
       (self_mem_chartLeviCivitaGoodSet (I := I) x),
-    DifferentialGeometry.PDE.RicciFlow.metricScalar_chartTrace_eq (I := I) u' x
+    DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (I := I) u' x
       (self_mem_chartLeviCivitaGoodSet (I := I) x)]
   simp only [hbr]
   have hdiff : (∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),

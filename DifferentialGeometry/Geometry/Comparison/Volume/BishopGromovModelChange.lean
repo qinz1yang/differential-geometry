@@ -4,26 +4,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Geometry.Curvature.RicciPullback
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-/-!
-# Bishop–Gromov across a linear change of model
-
-The abstract local Bishop–Gromov comparison (`localBishopGromov_cross`,
-`localBishopGromov_absolute_upper`) is stated for a model vector space carrying an inner product.
-Product models such as `(𝓡 1).prod (𝓡 1)` (vector space `E₁ × E₁` with the sup norm) carry none.
-This module transfers the comparison to any boundaryless model `I` on a finite-dimensional `E` that
-admits a continuous linear equivalence `e : E ≃L[ℝ] F` to an inner-product space `F`.
-
-Method: `I' = I.transContinuousLinearEquiv e` has the same charts; the identity map is a
-diffeomorphism `Φ : (M, I') ≃ (M, I)` (Mathlib's `toTransContinuousLinearEquiv`), and the pulled
-back metric `g' = Φ^* g` has the same length distance (`riemannianEDistOf_pullbackMetricCross`),
-the same volume measure (`riemannianVolumeMeasure_pullback_cross`) and the same Ricci tensor up to
-`dΦ` (`ricciTensor_pullbackMetricCross`). The manifold carries only its topology in the
-statements; the metric-space structure needed by the abstract kernel is the induced one
-(`inducedEMetricSpace g'`), installed inside the proof, so no competing (pseudo-)emetric instance
-of the carrier (for instance the product one of `Circle × Circle`) is ever used.
-The balls are those of `g`'s own length distance (`Collapse.ballVolume`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,16 +29,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [FiniteDimensional ℝ F] in
-/-- The transported model `I.transContinuousLinearEquiv e` of a boundaryless model is boundaryless. -/
 theorem boundaryless_transContinuousLinearEquiv (e : E ≃L[ℝ] F) :
     (I.transContinuousLinearEquiv e).Boundaryless := by
   refine ⟨?_⟩
   rw [ModelWithCorners.transContinuousLinearEquiv_range, ModelWithCorners.range_eq_univ,
     image_univ, e.surjective.range_eq]
 
-/-- Bishop–Gromov (cross form and absolute upper bound) for a boundaryless model whose vector
-space is only linearly equivalent to an inner-product space. Balls and volumes are those of `g`
-itself; `n = finrank E`. -/
 theorem bishopGromov_of_continuousLinearEquiv [ConnectedSpace M] (e : E ≃L[ℝ] F)
     (g : SmoothRiemannianMetric I M) {K : ℝ}
     (hRic : BonnetMyers.RicciBoundedBelow g (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * K)) (p : M) :

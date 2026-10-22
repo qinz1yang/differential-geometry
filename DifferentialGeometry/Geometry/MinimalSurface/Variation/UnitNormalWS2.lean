@@ -4,15 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.StabilityConformalWS2
 import DifferentialGeometry.Bundle.Orientation.FrameTransport
 import DifferentialGeometry.Topology.Manifold.Orientation
 
-/-!
-# S-W-STAB-2 G2：定向三维流形中浸入曲面的光滑单位法向 `exists_unit_normal_WS2`
-
-`U : ℂ → M`，`N ⊆ ℂ` 开，`U` 在 `N` 上光滑浸入三维定向（`ManifoldOrientation`）黎曼流形 `(M, g)`。
-对 `z ∈ N` 令 `ν z` 为唯一的 `g`-单位法向使得 `(dU_x, dU_y, ν)` 与 `o` 同向（`posNormal_unique_WS2`），
-`ν` 光滑：局部用 `exists_local_unit_normal_WS2` 得到光滑单位法向 `ν_loc`，`ν = ± ν_loc`，
-符号由 `frame_orientation_isLocallyConstant`（光滑标架的定向相对 `o` 局部常值）局部常值。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -24,7 +15,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 标架（沿连续映射 `γ`）的定向相对 `o` 局部常值。 -/
 theorem frame_orientation_isLocallyConstant_WS2 (hdim : Module.finrank ℝ E = 3)
     (o : DifferentialGeometry.ManifoldOrientation 𝓘(ℝ, E) M 3) {X : Type*} [TopologicalSpace X]
     (γ : X → M) (hγ : Continuous γ)
@@ -35,7 +25,6 @@ theorem frame_orientation_isLocallyConstant_WS2 (hdim : Module.finrank ℝ E = 3
     (tangentBundleCore 𝓘(ℝ, E) M) hdim γ hγ o.orientation
     (DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation o) b hb
 
-/-- `g_x` 作为 `T →ₗ T →ₗ ℝ`。 -/
 def innerLM_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) :
     TangentSpace 𝓘(ℝ, E) x →ₗ[ℝ] TangentSpace 𝓘(ℝ, E) x →ₗ[ℝ] ℝ :=
   (ContinuousLinearMap.coeLM ℝ).comp (g.inner x).toLinearMap
@@ -44,7 +33,6 @@ omit [FiniteDimensional ℝ E] in
 theorem innerLM_apply_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
     (u v : TangentSpace 𝓘(ℝ, E) x) : innerLM_WS2 g x u v = g.inner x u v := rfl
 
-/-- 单射的 `ℂ →L[ℝ] T` 把 `1, i` 送到线性无关对。 -/
 theorem linearIndependent_partials_WS2 {T : Type*} [AddCommGroup T] [Module ℝ T]
     [TopologicalSpace T]
     (L : ℂ →L[ℝ] T) (hL : Function.Injective L) :
@@ -56,8 +44,6 @@ theorem linearIndependent_partials_WS2 {T : Type*} [AddCommGroup T] [Module ℝ 
   exact ⟨by simpa [Complex.real_smul] using congrArg Complex.re h3,
     by simpa [Complex.real_smul] using congrArg Complex.im h3⟩
 
-/-- **G2 `exists_unit_normal_WS2`.**  定向三维黎曼流形 `(M, g, o)` 中，`U : ℂ → M` 在开集 `N` 上
-光滑浸入 ⇒ 沿 `U|_N` 存在光滑 `g`-单位法向场 `ν`。 -/
 theorem exists_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (o : DifferentialGeometry.ManifoldOrientation 𝓘(ℝ, E) M 3) {U : ℂ → M}
@@ -212,10 +198,6 @@ private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N :=
 
 variable [T3Space M]
 
-/-- **G2 `ν`-free 共形 stability.**  `IsMorreyDisk` 的 regular part `N`（`U` 在 `N` 上浸入，
-`N ⊆` 开单位盘，`U` 的像在 `interior W`）上，定向三维 `(M, g, o)` 下，不再有 `ν` 参数：
-`∃ VJ ∈ C^∞(N)`（`VJ ≤ K_Σ − R/2`），`∀ ψ ∈ C_c^∞(ℂ)`，`tsupport ψ ⊆ N ⇒`
-`0 ≤ ∫ ‖dψ‖² + λ·VJ·ψ²`。 -/
 theorem IsMorreyDisk.stability_inequality_conformal_nu_free_WS2
     (hdim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -240,8 +222,6 @@ theorem IsMorreyDisk.stability_inequality_conformal_nu_free_WS2
       ν hν hunit hnormal
   exact ⟨VJ, hC, hb, hs⟩
 
-/-- **G2 `ν`-free planar 形状（EIG 输入）.**  `ρ = λ`（`diskMapConformalCoefficient`，`C^∞(N)`、`> 0`）、
-`Wt = λ·VJ`（`C^∞(N)`），无 `ν`。 -/
 theorem IsMorreyDisk.planar_stability_nu_free_WS2
     (hdim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -274,9 +254,6 @@ theorem IsMorreyDisk.planar_stability_nu_free_WS2
     obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport_WS2 hx'
     simp [h1, h2]
 
-/-- **G2 `ν`-free regular 形式.**  `stability_inequality_regular_WS` 的 `ν` 由 G2 供给：
-`∃ ν`（光滑单位法向）使得对一切 `φ ∈ C_c^∞(N)` 与任意 `gN`-标准正交标架 `b`，
-`∫_N (|∇φ|² − φ²(Ric(ν,ν) + |II|²)) dμ_{gN} ≥ 0`。 -/
 theorem IsMorreyDisk.stability_inequality_regular_nu_free_WS2
     (hdim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

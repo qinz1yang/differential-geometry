@@ -2,26 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSour
 import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
 import DifferentialGeometry.Topology.UniformConvergence
 
-/-!
-# Approximations of a partial diffeomorphism, read in the source charts (LFR48, tier T2b)
-
-The approximations `hs n → j` of T1 (`exists_smooth_seq_chart_tendsto_near_isCompact`) converge in
-pairs of charts (source chart `φ_p`, target chart `ψ_q`). LFR48 compares the pulled-back metrics
-of `hs n` and of the `C^s` partial diffeomorphism `j` in the SAME source chart, through the
-coordinate change `φ_p ∘ j⁻¹ ∘ hs n ∘ φ_p⁻¹` of the source. This file shows that it is eventually
-defined and converges to the identity.
-
-* `eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp` (T2b): `hs n` `C^k` on an open
-  `O ⊆ j.source`, chartwise `C^k` convergent to `j` (`k ≤ s`) on compact chart pieces over `O`;
-  then on every compact `L` in the target of `φ_p` over `O`, eventually `hs n (φ_p⁻¹ L) ⊆ j.target`
-  and `j⁻¹ (hs n (φ_p⁻¹ L)) ⊆ source φ_p`, and `φ_p ∘ j⁻¹ ∘ hs n ∘ φ_p⁻¹ → id` in `C^k` on `L`.
-
-Route: on the open pieces `U q = target φ_p ∩ φ_p⁻¹⁻¹ (O ∩ j⁻¹ (source ψ_q))` the map is the
-fixed `C^k` map `φ_p ∘ j⁻¹ ∘ ψ_q⁻¹` composed with `ψ_q ∘ hs n ∘ φ_p⁻¹`
-(`mapCPConvergenceOn_comp_of_eventually_contDiffOn`); finitely many pieces cover `L`
-(`GC.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -55,7 +35,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
   {B : Type*} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
-/-- **LFR48 T2b: approximations read in the source charts.** -/
 theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : ℕ∞ω}
     (hks : (k : ℕ∞ω) ≤ s) (j : PartialDiffeomorph I J A B s) {O : Set A} (hO : IsOpen O)
     (hOj : O ⊆ j.source) {hs : ℕ → A → B} (hsm : ∀ n, ContMDiffOn I J k (hs n) O)
@@ -72,7 +51,6 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
         MapsTo (fun y => j.symm (hs n ((extChartAt I p).symm y))) L (extChartAt I p).source) ∧
       MapCPConvergenceOn L k
         (fun n y => extChartAt I p (j.symm (hs n ((extChartAt I p).symm y)))) id := by
-  -- the open pieces
   let U : B → Set E := fun q => (extChartAt I p).target ∩
     (extChartAt I p).symm ⁻¹' (O ∩ j ⁻¹' (extChartAt J q).source)
   have hU : ∀ q, IsOpen (U q) := fun q =>
@@ -83,7 +61,6 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
       K ⊆ (extChartAt I p).target ∩ (extChartAt I p).symm ⁻¹' O ∧
         MapsTo (fun y => j ((extChartAt I p).symm y)) K (extChartAt J q).source :=
     fun q K _ hK => ⟨fun y hy => ⟨(hK hy).1, (hK hy).2.1⟩, fun y hy => (hK hy).2.2⟩
-  -- the local statement on one piece
   have hlocal : ∀ q (D : Set E), IsCompact D → D ⊆ U q →
       (∀ᶠ n in atTop, MapsTo (fun y => hs n ((extChartAt I p).symm y)) D j.target ∧
         MapsTo (fun y => j.symm (hs n ((extChartAt I p).symm y))) D (extChartAt I p).source) ∧
@@ -147,7 +124,6 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
     have hmain := mapCPConvergenceOn_comp_of_eventually_contDiffOn (hU q) hZ hB
       (fun S _ _ => MapCPConvergenceOn.const_seq (p := k) T) hBc hBinfc
       (fun S _ hSZ => Eventually.of_forall fun _ => hT.mono hSZ) hT hmap hD hDU
-    -- capture
     have hzero := tendstoUniformlyOn_of_cPConvergence ((hB D hD hDU).mono_order (Nat.zero_le k))
     have hmapsZ := hzero.eventually_mapsTo_of_isCompact hD (hBinfc.continuousOn.mono hDU) hZ
       (hmap.mono_left hDU)
@@ -163,7 +139,7 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
         change j.symm ((extChartAt J q).symm (extChartAt J q (hs n ((extChartAt I p).symm y))))
           ∈ (extChartAt I p).source at h
         rwa [(extChartAt J q).left_inv (hsrc hy)] at h
-    · -- identification on an open neighbourhood of `D`
+    ·
       obtain ⟨D', hD', hDD', hD'U, hD'c⟩ :=
         exists_open_between_and_isCompact_closure hD (hU q) hDU
       have hcap := (hconv p q (closure D') hD'c (hpiece q _ hD'c hD'U).1
@@ -182,7 +158,6 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
         rw [(extChartAt J q).left_inv hyU.2.2,
           show j.symm (j ((extChartAt I p).symm y)) = (extChartAt I p).symm y from
             j.toPartialEquiv.left_inv hx, (extChartAt I p).right_inv hyU.1]
-  -- finitely many pieces
   have hcov : ∀ y ∈ L, y ∈ U (j ((extChartAt I p).symm y)) := fun y hy =>
     ⟨(hLO hy).1, (hLO hy).2, mem_extChartAt_source _⟩
   refine ⟨?_, ?_⟩
@@ -198,7 +173,7 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
       exact ⟨hn.1 hz, hn.2 hz⟩)
     filter_upwards [hev] with n hn
     exact ⟨fun y hy => (hn y hy).1, fun y hy => (hn y hy).2⟩
-  · refine GC.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
+  · refine DifferentialGeometry.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
       (by rintro _ ⟨q, rfl⟩; exact hU q) ?_ hL ?_
     · rintro _ ⟨q, rfl⟩ D hD hDU
       exact (hlocal q D hD hDU).2

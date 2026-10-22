@@ -1158,7 +1158,6 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
   · rw [hChφ, hwp, hΦemb, Wd.corner₁]
   · rw [hChφ, hwp, hΦemb, Wd.corner₂]
 
-
 end GradientLikeStrip
 
 end DifferentialGeometry.Topology

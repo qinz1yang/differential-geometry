@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryNa
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-/-!
-# CH12-O19 G1: isometry naturality of `ckErr_O19` (source side)
-
-`ckErr_comp_isometry_source_O19` (N2): for a smooth isometric equivalence `e : H ≃ H'` and a map
-`φ` that is smooth and immersive on an open `U'`, `ckErr (φ ∘ e) = ckErr φ ∘ e` (any `c > 0`).
-Route: scale `c` into the target metric; `rawNorm_eq_metricDerivNorm_C4` on the open sets
-`e⁻¹ U'` and `e '' e⁻¹ U'`; `metricDerivNorm_pullbackCross` for the restricted diffeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,11 +13,10 @@ open DifferentialGeometry.CheegerGromovCompactness
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `ckErr` with `c = 1` is the raw error norm of `ThinBoundaryNaturalityRaw`. -/
 theorem ckErr_one_eq_raw_O19 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : SmoothRiemannianMetric (𝓡 3) N) (F : H.Carrier → N) (j : ℕ) (p : H.Carrier) :
@@ -35,7 +25,6 @@ theorem ckErr_one_eq_raw_O19 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   unfold ckErr_O19 rawPullbackError_C4
   simp only [one_smul]
 
-/-- Scaling `c > 0` into the target metric. -/
 theorem ckErr_eq_scale_O19 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c) (F : H.Carrier → N) (j : ℕ)
@@ -49,7 +38,6 @@ theorem ckErr_eq_scale_O19 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   unfold ckErr_O19
   simp only [h]
 
-/-- `e` as a diffeomorphism. -/
 def isoDiffeo_O19 {H H' : FiniteVolumeHyperbolicModel.{u}} (e : H.Carrier ≃ H'.Carrier)
     (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e) (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm) :
     Diffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞ where
@@ -57,7 +45,6 @@ def isoDiffeo_O19 {H H' : FiniteVolumeHyperbolicModel.{u}} (e : H.Carrier ≃ H'
   contMDiff_toFun := he
   contMDiff_invFun := he'
 
-/-- **N2 (source-side isometry naturality).** -/
 theorem ckErr_comp_isometry_source_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
@@ -83,7 +70,6 @@ theorem ckErr_comp_isometry_source_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
   let eV : Diffeomorph (𝓡 3) (𝓡 3) V W ∞ := PartialDiffeomorph.toOpensDiffeo Φ hV
   have hpV : p ∈ V := hp
   have hpW : e p ∈ W := ⟨p, hpV, rfl⟩
-  -- derivative facts
   have hDe : ∀ z : H.Carrier, Function.Injective (mfderiv (𝓡 3) (𝓡 3) e z) := by
     intro z v w hvw
     have hc1 : ∀ u : TangentSpace (𝓡 3) z,
@@ -145,4 +131,4 @@ theorem ckErr_comp_isometry_source_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
   exact congrArg₂ (fun a b => g.inner (φ (e (z : H.Carrier))) a b)
     (hcomp (z : H.Carrier) z.2 v) (hcomp (z : H.Carrier) z.2 w)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

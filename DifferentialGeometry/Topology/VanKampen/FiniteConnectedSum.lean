@@ -68,7 +68,6 @@ noncomputable def fundamentalGroupSourceFreeProductEquivCoprod
           FundamentalGroup B b).symm).trans
     (coprodIBoolEquivCoprod (FundamentalGroup A a) (FundamentalGroup B b))
 
-
 theorem fundamentalGroupSourceFreeProductEquivCoprod_of_false
     {A B : Type u} [TopologicalSpace A] [TopologicalSpace B] (a : A) (b : B)
     (g : FundamentalGroup A a) :
@@ -77,7 +76,6 @@ theorem fundamentalGroupSourceFreeProductEquivCoprod_of_false
       Monoid.Coprod.inl g := by
   rfl
 
-
 theorem fundamentalGroupSourceFreeProductEquivCoprod_of_true
     {A B : Type u} [TopologicalSpace A] [TopologicalSpace B] (a : A) (b : B)
     (g : FundamentalGroup B b) :
@@ -85,7 +83,6 @@ theorem fundamentalGroupSourceFreeProductEquivCoprod_of_true
         (Monoid.CoprodI.of (M := fundamentalGroupSourceFactor a b) (i := true) g) =
       Monoid.Coprod.inr g := by
   rfl
-
 
 structure ConnectedSumStep
     (A B C : BasedConnectedClosedSmoothThreeManifold) where
@@ -109,7 +106,6 @@ structure ConnectedSumStep
   realization_basepoint : realization
     (connectedSumNeckMidpoint leftCell.boundaryMap rightCell.boundaryMap glue boundaryPoint) =
       C.basepoint
-
 
 noncomputable def ConnectedSumStep.sourceBasepointEquiv
     {A B C : BasedConnectedClosedSmoothThreeManifold} (s : ConnectedSumStep A B C) :
@@ -147,7 +143,6 @@ noncomputable def ConnectedSumStep.forwardFundamentalGroupEquiv
         s.leftCell s.rightCell s.glue s.boundaryPoint).trans <|
           s.realizationFundamentalGroupEquiv)
 
-
 noncomputable def ConnectedSumStep.fundamentalGroupEquiv
     {A B C : BasedConnectedClosedSmoothThreeManifold} (s : ConnectedSumStep A B C) :
     FundamentalGroup C C.basepoint ≃*
@@ -167,7 +162,6 @@ noncomputable def ConnectedSumStep.rightFactorHom
   s.realizationFundamentalGroupEquiv.toMonoidHom.comp
     (connectedSumRightTransportedFactorHom
       s.leftCell s.rightCell s.glue s.boundaryPoint s.rightConnector)
-
 
 theorem ConnectedSumStep.forwardFundamentalGroupEquiv_comp_inl
     {A B C : BasedConnectedClosedSmoothThreeManifold} (s : ConnectedSumStep A B C) :
@@ -197,7 +191,6 @@ theorem ConnectedSumStep.forwardFundamentalGroupEquiv_comp_inl
         (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint s.leftConnector g) at h
   rw [h]
   rfl
-
 
 theorem ConnectedSumStep.forwardFundamentalGroupEquiv_comp_inr
     {A B C : BasedConnectedClosedSmoothThreeManifold} (s : ConnectedSumStep A B C) :
@@ -305,7 +298,6 @@ theorem LeftAssociatedConnectedSumConstruction.factorManifold_append_last
         (Fin.last r) = factor := by
   simp [LeftAssociatedConnectedSumConstruction.factorManifold]
 
-
 abbrev LeftAssociatedConnectedSumConstruction.factorFundamentalGroup
     {r : ℕ} {result : BasedConnectedClosedSmoothThreeManifold}
     (c : LeftAssociatedConnectedSumConstruction r result) (i : Fin r) :=
@@ -316,7 +308,6 @@ noncomputable instance LeftAssociatedConnectedSumConstruction.factorFundamentalG
     (c : LeftAssociatedConnectedSumConstruction r result) (i : Fin r) :
     Group (c.factorFundamentalGroup i) := by
   infer_instance
-
 
 def basedFundamentalGroupEquivOfEq
     {A B : BasedConnectedClosedSmoothThreeManifold} (h : A = B) :
@@ -350,7 +341,6 @@ noncomputable def appendLastFactorEquiv
     (LeftAssociatedConnectedSumConstruction.factorManifold_append_last
       previous nonempty factor result step)
 
-
 def factorToSingletonConnectedSumFreeProduct
     (factor : BasedConnectedClosedSmoothThreeManifold) :
     FundamentalGroup factor factor.basepoint →*
@@ -358,7 +348,6 @@ def factorToSingletonConnectedSumFreeProduct
         (LeftAssociatedConnectedSumConstruction.singleton factor).factorFundamentalGroup :=
   Monoid.CoprodI.of (M :=
     (LeftAssociatedConnectedSumConstruction.singleton factor).factorFundamentalGroup) (i := 0)
-
 
 def singletonConnectedSumFreeProductToFactor
     (factor : BasedConnectedClosedSmoothThreeManifold) :
@@ -399,7 +388,6 @@ noncomputable def singletonConnectedSumFundamentalGroupEquiv
     (singletonConnectedSumFreeProduct_forward_inverse factor)
     (singletonConnectedSumFreeProduct_inverse_forward factor)
 
-
 theorem singletonConnectedSumFundamentalGroupEquiv_apply
     (factor : BasedConnectedClosedSmoothThreeManifold)
     (g : FundamentalGroup factor factor.basepoint) :
@@ -408,7 +396,6 @@ theorem singletonConnectedSumFundamentalGroupEquiv_apply
         (M := (LeftAssociatedConnectedSumConstruction.singleton factor).factorFundamentalGroup)
         (i := 0) g := by
   rfl
-
 
 def appendFactorFreeProductToCoprod
     {r : ℕ} {previousResult : BasedConnectedClosedSmoothThreeManifold}
@@ -426,7 +413,6 @@ def appendFactorFreeProductToCoprod
     (fun i => Monoid.Coprod.inl.comp <|
       (Monoid.CoprodI.of (M := previous.factorFundamentalGroup) (i := i)).comp
         (appendCastSuccFactorEquiv previous nonempty factor result step i).toMonoidHom)
-
 
 def coprodToAppendFactorFreeProduct
     {r : ℕ} {previousResult : BasedConnectedClosedSmoothThreeManifold}
@@ -506,7 +492,6 @@ noncomputable def appendFactorFreeProductEquiv
     (appendFactorFreeProduct_inverse_forward previous nonempty factor result step)
     (appendFactorFreeProduct_forward_inverse previous nonempty factor result step)
 
-
 theorem appendFactorFreeProductEquiv_comp_castSucc
     {r : ℕ} {previousResult : BasedConnectedClosedSmoothThreeManifold}
     (previous : LeftAssociatedConnectedSumConstruction r previousResult)
@@ -524,7 +509,6 @@ theorem appendFactorFreeProductEquiv_comp_castSucc
             previous nonempty factor result step i).toMonoidHom) := by
   ext g
   simp [appendFactorFreeProductEquiv, appendFactorFreeProductToCoprod]
-
 
 theorem appendFactorFreeProductEquiv_comp_last
     {r : ℕ} {previousResult : BasedConnectedClosedSmoothThreeManifold}

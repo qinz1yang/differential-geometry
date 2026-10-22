@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedNormConvergence
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -53,7 +52,6 @@ private theorem exists_compact_chart_sequence (p : M)
   filter_upwards [heq, hy (extChartAt_source_mem_nhds (I := I) p)] with n hn hsrc
   rw [hn, (extChartAt I p).left_inv hsrc]
 
-
 theorem weighted_error_covariant_norm_tendsto_at_point
     (g : ℝ → SmoothRiemannianMetric I M)
     (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
@@ -92,6 +90,6 @@ theorem weighted_error_covariant_norm_tendsto_at_point
   filter_upwards [heq] with n hn
   rw [hn]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

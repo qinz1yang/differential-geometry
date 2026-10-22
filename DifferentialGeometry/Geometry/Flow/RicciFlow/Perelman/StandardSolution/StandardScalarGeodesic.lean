@@ -9,7 +9,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -130,4 +130,4 @@ theorem exists_standard_scalar_level_radius_escape
   obtain ⟨C, hC⟩ := hinner rho hrho hrhoR
   exact ⟨C, hj.tendsto_atTop.eventually hC⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

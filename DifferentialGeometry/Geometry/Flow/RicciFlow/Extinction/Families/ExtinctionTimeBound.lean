@@ -9,10 +9,10 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe u
 
@@ -146,7 +146,7 @@ theorem uniformRecordsAbove_of_initialScalarLowerBound
     ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass P.orientation),
       T.UniformRecordsAbove c (familyMaximum g Γ₀.1) :=
   T.uniformRecordsAbove_of_scalarLowerBound parameters cutoff hc fun b hb =>
-    (DifferentialGeometry.PDE.RicciFlow.historyScalarLowerBound_of_history
+    (DifferentialGeometry.RicciFlow.historyScalarLowerBound_of_history
       (cutoff b hb) hc (hscalar0 b hb)).1
 
 theorem towerExtinct_of_initialScalarLowerBound
@@ -168,4 +168,4 @@ theorem towerExtinct_of_initialScalarLowerBound
 
 end ObservationTower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

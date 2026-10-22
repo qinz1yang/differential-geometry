@@ -53,7 +53,6 @@ private theorem hasFDerivAt_time_comp_of_total_zero
   rw [heq] at hc'
   exact hc'
 
-/-- A compact trace, including its face, has a genuine compactly supported ambient transport. -/
 theorem exists_diffeomorph_face_of_compact_transport
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)

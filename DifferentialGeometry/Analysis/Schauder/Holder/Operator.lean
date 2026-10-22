@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
-
 noncomputable section
 
 open Set

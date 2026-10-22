@@ -3,31 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84B4Poi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubArith_S87
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84EventHev_S94
 
-/-!
-# CH12-S94 G2 (b): `hsub86N_point_S94`, the per-`w` step of `hsub86N_S94`
-
-For `w ∈ [u - τ₁ r0², u]`: `|Rm| ≤ C (2 C2 Mb)` on the `20 r`-balls around the points of the trace `X₂` of
-`x0` (`rm_ball_bound_S87` with `Mb = 16 A'/r0²`, `r = κ₀ r0/2`, `SubArith_S87`), cutoff accuracy and
-nominal radii on the window, then `b4_point_S87` (regular `w`: CX2 `record_seed`; event `w`: `hev_S94`),
-and the final rewrite to `(κ₀ r0, τ₂ r0², C Q (r0²)⁻¹)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem hsub86N_point_S94 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {C : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {C : ℝ}
     (hCrm : ∀ (s : RegularSlice F.observation)
       (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon), (v : ℝ) ≤ s.time →
       ∀ (x : ((sliceTowerHistory_CX2 s).stage ((sliceTowerHistory_CX2 s).activeStage v)).Carrier)
@@ -74,7 +65,6 @@ theorem hsub86N_point_S94 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hrpos : 0 < κ₀ * r0 / 2 := by positivity
   have hMb : 1 ≤ 16 * A' / r0 ^ 2 := arith_Mb_S87 hr0 hr0A
   have hL2 : (τ₁ + τ₂) * r0 ^ 2 = τ₁ * r0 ^ 2 + τ₂ * r0 ^ 2 := by ring
-  -- the new left endpoint a_w = w - τ₂ r0²
   have hawnn : 0 ≤ (w : ℝ) - τ₂ * r0 ^ 2 := by
     have := a₂.2.1
     linarith
@@ -145,4 +135,4 @@ theorem hsub86N_point_S94 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [e1, arith_depth_S87 hτ₂def, arith_out_S87 hKdef hκ hr0] at hb
   exact hb
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

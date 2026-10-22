@@ -1,18 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
-
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
-
-/-!
-# Consumer of the whole EDP05 row (G11): the final closed family, eventual form
-
-Lane S-EDP-FDC4, group G11. `eventually_edp05_row_C14Z_EFE`: on the final closed family
-`LocalChartPacketsC14Z`, with the tail of `eventually_fdc02_M1_C14Z_EFC` and a chain
-`C : Gaf02ChainEJA …`, for EVERY `K₃, D₃` with ZSP04's properties: `M^edge` is compact (`hcpt`, as
-in G7 / G9) and the EDP05 row `edp05_row_EFE` holds with that `hcpt`. Numeric premises of EDP04 and
-the stage bases `A` are explicit; an empty edge family makes every set empty (vacuous).
--/
 
 set_option autoImplicit false
 
@@ -20,7 +9,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +28,6 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **The whole EDP05 row on the final closed family** (see the module docstring). -/
 theorem eventually_edp05_row_C14Z_EFE {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

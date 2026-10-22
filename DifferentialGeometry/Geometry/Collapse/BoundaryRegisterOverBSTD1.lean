@@ -1,34 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholdsBSTD1
 
-/-!
-# The boundary register over an early choice and the zero scale `V` (lane BSTG-D1, D61-11 D2)
-
-Dispositions of task 61, D61-11 (draft §7.2–7.3): after the early choice `E` (fixed before the
-standing sequence) and the producer's finite zero scale `V` (an OUTPUT of the joint producer on
-the sequence, never a free interval), the boundary register fixes, in this order,
-`δ_local ≺ L_max ≺ β_∂, ε_N ≺ H_∂, r_∂`:
-
-* `BoundaryRegisterOver_BSTD1 E V`: `δ_local < δ'(E)` (the producer's cone error), `L_max > 400V`
-  (the fixed interior buffers only; longer cusp tests go to `H_∂`), `0 < β_∂ < β₁`, `ε_N > 0`,
-  `H_∂ ≥ 1`, and `r_∂` with (BRegPhysical) `r_∂ < boundaryPhysicalBound (10⁶Δ) c₃ H_∂ ϑ`
-  (`= min{1/(1000L), 10⁻⁴, 1/(100H_∂), ϑ²/(4·10⁸(12L+1000)), 10⁻⁶/(20(c₃+1))}`, `L = 10⁶Δ`,
-  `ϑ = min_j ϑ_j`, `c₃` from `E`'s early layer), BCP02's product bound `r_∂ < β_∂³/(2000(1+H_∂))`,
-  and `r_∂ ≤ cuspPhysicalScale_BCUSP1 β_∂ (10⁶Δ) H_∂ ϑ c₃` (BCUSP-1's form of both, with the
-  first-exit buffer: the premise at `r_∂` gives B5's premise by monotonicity).
-  `R.early = E` is fixed by the type index.
-* `BoundaryLateRequests_BSTD1`: late requests, each reading only what precedes it (`L_max` reads
-  `V, δ`; `β_∂, ε_N` read `V, δ, L_max`; `H_∂` reads also `β_∂, ε_N`; `r_∂` reads also `H_∂`).
-* The values of lane BSTG G1/G3 (`bdryLmax_BSTD1 … bdryRd_BSTD1`: `L_max = max(1, 400V+1, Rq.L)`,
-  `β_∂ = min(Rq.β, β₁/2)`, `ε_N = Rq.ε`, `H_∂ = max(1, Rq.H)`,
-  `r_∂ = min(Rq.r, cuspPhysicalScale_BCUSP1 β_∂ (10⁶Δ) H_∂ ϑ c₃)`) and
-  `BoundaryRegisterOver_BSTD1.ofRequests_BSTD1`, their register.
-* consumer `exists_boundaryRegisterOver_BSTD1`: every early choice, every `V` and every admissible
-  `δ_local` carry a register meeting any late request record.
-
-No `1/r_∂` enters an early constant (`r_∂` is read last), and no `Δ > 100/β₂` together with
-`β₂⁻¹ > 10⁶Δ` is added.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,11 +8,6 @@ open Set Function Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The boundary register over the early choice `E` and the zero scale `V`** (D61-11 D2): the
-cone error `δ_local < δ'(E)`, the interior buffer `L_max > 400V`, the cusp quality `β_∂ < β₁` and
-norm error `ε_N`, the cusp test length `H_∂ ≥ 1` and the physical scale `r_∂` with (BRegPhysical)
-at `L = 10⁶Δ`, BCP02's product bound, and below lane BCUSP-1's physical cusp scale at the register's
-`β_∂, H_∂` (so the premise at `r_∂` gives B5's premise, first-exit included). -/
 structure BoundaryRegisterOver_BSTD1 {Θ : BoundaryProducerThresholds_BSTD1}
     (E : BoundaryEarlyOver_BSTD1 Θ) (V : ℝ) where
   δlocal : ℝ
@@ -63,9 +29,6 @@ structure BoundaryRegisterOver_BSTD1 {Θ : BoundaryProducerThresholds_BSTD1}
   rd_prod : rd < βd ^ 3 / (2000 * (1 + Hd))
   rd_le_cusp : rd ≤ cuspPhysicalScale_BCUSP1 βd (10 ^ 6 * E.Δ) Hd E.ϑmin E.c₃
 
-/-- **Late boundary requests** (D61-11 order): `Lmax` (lower) reads `V, δ_local`; `βd, εN`
-(upper) read `V, δ_local, L_max`; `H` (lower) reads also `β_∂, ε_N`; `rd` (upper) reads also
-`H_∂`. -/
 structure BoundaryLateRequests_BSTD1 where
   Lmax : ℝ → ℝ → ℝ
   βd : ℝ → ℝ → ℝ → ℝ
@@ -76,7 +39,6 @@ structure BoundaryLateRequests_BSTD1 where
   εN_pos : ∀ V δ L, 0 < εN V δ L
   rd_pos : ∀ V δ L b e H, 0 < rd V δ L b e H
 
-/-- The trivial late requests. -/
 def BoundaryLateRequests_BSTD1.trivial : BoundaryLateRequests_BSTD1 where
   Lmax _ _ := 0
   βd _ _ _ := 1
@@ -87,27 +49,20 @@ def BoundaryLateRequests_BSTD1.trivial : BoundaryLateRequests_BSTD1 where
   εN_pos _ _ _ := one_pos
   rd_pos _ _ _ _ _ _ := one_pos
 
-/-! ### The values of lane BSTG G1/G3 -/
-
 section Values
 
 variable (Rq : BoundaryLateRequests_BSTD1) {Θ : BoundaryProducerThresholds_BSTD1}
   (E : BoundaryEarlyOver_BSTD1 Θ) (V δ : ℝ)
 
-/-- `L_max = max(1, 400V + 1, Rq.L)`. -/
 def bdryLmax_BSTD1 : ℝ := max (max 1 (400 * V + 1)) (Rq.Lmax V δ)
 
-/-- `β_∂ = min(Rq.β, β₁/2)` (BR24: below `β₁`). -/
 def bdryβd_BSTD1 : ℝ := min (Rq.βd V δ (bdryLmax_BSTD1 Rq V δ)) (E.β 1 / 2)
 
-/-- `ε_N = Rq.ε`. -/
 def bdryεN_BSTD1 : ℝ := Rq.εN V δ (bdryLmax_BSTD1 Rq V δ)
 
-/-- `H_∂ = max(1, Rq.H)`. -/
 def bdryHd_BSTD1 : ℝ :=
   max 1 (Rq.H V δ (bdryLmax_BSTD1 Rq V δ) (bdryβd_BSTD1 Rq E V δ) (bdryεN_BSTD1 Rq V δ))
 
-/-- `r_∂ = min(Rq.r, cuspPhysicalScale_BCUSP1 β_∂ (10⁶Δ) H_∂ ϑ c₃)` (lane BSTG G3's instance). -/
 def bdryRd_BSTD1 : ℝ :=
   min (Rq.rd V δ (bdryLmax_BSTD1 Rq V δ) (bdryβd_BSTD1 Rq E V δ) (bdryεN_BSTD1 Rq V δ)
       (bdryHd_BSTD1 Rq E V δ))
@@ -139,7 +94,6 @@ theorem bdryRd_pos_BSTD1 : 0 < bdryRd_BSTD1 Rq E V δ := by
   exact lt_min (Rq.rd_pos _ _ _ _ _ _) (cuspPhysicalScale_pos_BCUSP1 (bdryβd_pos_BSTD1 Rq E V δ) hL
     (one_pos.trans_le (one_le_bdryHd_BSTD1 Rq E V δ)) E.ϑmin_pos E.c₃_nonneg)
 
-/-- **(BRegPhysical) and BCP02's product bound for the value `r_∂`.** -/
 theorem bdryRd_bounds_BSTD1 :
     bdryRd_BSTD1 Rq E V δ < boundaryPhysicalBound (10 ^ 6 * E.Δ) E.c₃ (bdryHd_BSTD1 Rq E V δ) E.ϑ ∧
       bdryRd_BSTD1 Rq E V δ <
@@ -165,8 +119,6 @@ theorem bdryRd_bounds_BSTD1 :
 
 end Values
 
-/-- **The register of the values of lane BSTG G1/G3** at the early choice `E`, the zero scale `V`,
-the producer's cone error `δ < δ'(E)` and the late requests `Rq`. -/
 def BoundaryRegisterOver_BSTD1.ofRequests_BSTD1 {Θ : BoundaryProducerThresholds_BSTD1}
     (E : BoundaryEarlyOver_BSTD1 Θ) (V δ : ℝ) (hδ : 0 < δ) (hδ' : δ < E.δ')
     (Rq : BoundaryLateRequests_BSTD1) : BoundaryRegisterOver_BSTD1 E V where
@@ -189,9 +141,6 @@ def BoundaryRegisterOver_BSTD1.ofRequests_BSTD1 {Θ : BoundaryProducerThresholds
   rd_prod := (bdryRd_bounds_BSTD1 Rq E V δ).2
   rd_le_cusp := min_le_right _ _
 
-/-- **Consumer: the boundary register is inhabited and meets every late request** (D61-11 D2):
-for every early choice `E`, every zero scale `V` and every cone error `0 < δ < δ'(E)`, there is a
-register over `E` and `V` with `δ_local = δ` meeting the late requests `Rq` in the D61-11 order. -/
 theorem exists_boundaryRegisterOver_BSTD1 {Θ : BoundaryProducerThresholds_BSTD1}
     (E : BoundaryEarlyOver_BSTD1 Θ) (V δ : ℝ) (hδ : 0 < δ) (hδ' : δ < E.δ')
     (Rq : BoundaryLateRequests_BSTD1) :

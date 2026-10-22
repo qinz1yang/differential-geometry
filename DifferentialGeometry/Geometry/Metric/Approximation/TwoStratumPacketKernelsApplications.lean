@@ -2,29 +2,18 @@ import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
 import DifferentialGeometry.Analysis.InnerProductSpace.TwoStratumGraphRank
 import DifferentialGeometry.Geometry.Metric.Approximation.OrthogonalAnchorAlignment
 
-/-!
-# Consumers of the two-stratum packet kernels (TCP01, TCP02, TCP06)
-
-* TCP01: in the exact product `ℝ² × {pt}` with the identity map, every point with `‖η‖ ≤ 8` lies within
-  `10` of the base point.
-* TCP02: the identity splitting of `ℝ² × {pt}` is compatible with itself (exact factorization), so the
-  equal-rank alignment produces an orthogonal map with error `≤ (24·2 + 1)/10`.
-* TCP06: the identity graph reference on `ℝ` with an exact derivative gives the projected rank bounds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem plane_circle_coordinate_enclosure (q : WithLp 2 (EuclideanSpace ℝ (Fin 2) × Unit))
     (hq : ‖q.fst‖ ≤ 8) : dist q (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ())) < 10 :=
   dist_lt_ten_of_circle_coordinate id (fun x => x.fst) rfl (by simp) (by simp) (by simp) hq
 
-/-- The identity splitting of `ℝ² × {pt}`. -/
 def unitPlaneSplitting :
     KleinerLottApprox (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ()))
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ())) (1 / 4) :=
@@ -53,7 +42,7 @@ theorem unitPlaneSplitting_orthogonal_alignment :
   exists_orthogonal_alignment_of_splittingCompatible_equal_rank unitPlaneSplitting
     unitPlaneSplitting unitPlaneSplitting_compatible (by norm_num)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace ContinuousLinearMap
 

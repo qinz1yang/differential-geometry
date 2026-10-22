@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateHB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresConsumerZQ
 
-/-!
-# The labelled certificate from the separated member output, Z1 cores produced (lane S-ZQ, `_ZQ`)
-
-`member_separated_to_labelled_certificate_HB` (S-HBRIDGE G2) without its input `Q`: the selected
-solid cores of the member's supply are produced (`BoundarySupply.zeroSelectedCores_ZQ`), so the
-separated branch `(DP, C, dec, geom)` gives the labelled certificate of H2 on `Sq.B m` from the
-records and the stage lift `hlift` alone: `member_separated_to_labelled_certificate_ZQ`, and, for
-both branches of the member output, `member_output_to_labelled_certificate_ZQ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,11 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The separated branch of the member output gives the labelled certificate, Z1 cores
-produced** (`member_separated_to_labelled_certificate_HB` without `Q`): the numerical premises of
-the head are read off the records as there, the selected cores are
-`Sup.zeroSelectedCores_ZQ`, and the only input besides the output `(DP, C, dec, geom)` is the stage
-lift `hlift` of `dec`. -/
 theorem member_separated_to_labelled_certificate_ZQ {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)
@@ -78,10 +63,6 @@ theorem member_separated_to_labelled_certificate_ZQ {K : ℕ} {hK : 10 ≤ K} {A
       R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM rr.rd_mul
       (memberPremise_RNUM hm) EW.θ_lt hlift)
 
-
-/-- **`member_output_to_labelled_certificate`, Z1 cores produced** (`_HB` without `Q`): the
-product branch is unconditional, the separated branch needs only the stage lift `hlift` (for every
-chain and decomposition of the output). -/
 theorem member_output_to_labelled_certificate_ZQ {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)

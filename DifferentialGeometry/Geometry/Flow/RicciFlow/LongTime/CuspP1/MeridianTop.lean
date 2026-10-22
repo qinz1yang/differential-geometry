@@ -1,30 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTopBasic
-
-/-!
-# CP1-Q3: `PrescribedCuspMeridianTop_CPQ` and the bridge to `PrescribedCuspMeridian`
-
-Review CP1-Q, Q3 / D-CP1Q-3.  Same fields as `PrescribedCuspMeridian` except `spans` is replaced by
-`fills`: for every `t ≥ exterior.start` the prescribed transported loop bounds a *continuous* disk
-inside `exterior.region t` (exact trace, range in the region).  The bridge
-`toPrescribedCuspMeridian_CPQ` takes the same-start strong-disk upgrade contract (a regular exterior spanning disk for each
-such `t`) as an explicit hypothesis; non-emptiness of the area comparison class is thus a real
-producer-2 step (no `sInf ∅` convention is used).
--/
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 
 structure PrescribedCuspMeridianTop_CPQ {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
   exterior : PersistentCuspExterior cores
   model : Fin cores.count
   port : Fin (exterior.truncation model).count
@@ -45,11 +38,9 @@ structure PrescribedCuspMeridianTop_CPQ {P : OrientedThreeStage.{u}} {g : P.Metr
   fills : ∀ t (ht : exterior.start ≤ t), ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
     diskTrace u = transported t ht ∧ Set.range u ⊆ exterior.region t
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- The original structure gives the Top one (the strong spanning disk has exact trace and lies
-in the region). -/
 def prescribedCuspMeridian_toTop_CPQ (M : PrescribedCuspMeridian cores) :
     PrescribedCuspMeridianTop_CPQ cores where
   exterior := M.exterior
@@ -67,10 +58,6 @@ def prescribedCuspMeridian_toTop_CPQ (M : PrescribedCuspMeridian cores) :
     obtain ⟨u, hu⟩ := M.spans t ht
     exact ⟨u, hu.1, hu.2.2.2.1⟩
 
-/-- Bridge.  `hP2` is the same-start strong-disk upgrade contract for the prescribed curve: whenever the
-transported curve has a continuous filling in `exterior.region t`, there is a regular exterior
-spanning disk (`isExteriorSpanningDisk`).  The filling hypothesis is supplied by `M.fills`, so
-non-emptiness comes from the topology, not from an infimum convention. -/
 def PrescribedCuspMeridianTop_CPQ.toPrescribedCuspMeridian (M : PrescribedCuspMeridianTop_CPQ cores)
     (hP2 : ∀ (t : ℝ) (ht : M.exterior.start ≤ t),
       (∃ u : C(closedDisk, (postStage F.observation t).Carrier),
@@ -100,4 +87,4 @@ theorem nonempty_top_iff_CPQ (hP2 : ∀ (M : PrescribedCuspMeridianTop_CPQ cores
     Nonempty (PrescribedCuspMeridianTop_CPQ cores) ↔ Nonempty (PrescribedCuspMeridian cores) :=
   ⟨fun ⟨M⟩ => ⟨M.toPrescribedCuspMeridian (hP2 M)⟩, fun ⟨M⟩ => ⟨prescribedCuspMeridian_toTop_CPQ M⟩⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

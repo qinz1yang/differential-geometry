@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.FirstExitDistanceP6M4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointCurvatureC11G
 
-/-!
-# seed closure 的单 history 首出时刻生产（O-CH11-P6ANCH4 G2，后缀 `_P6L4`）
-
-`hclosG`（DF-1）在单 history、单 slab `j` 上的生产：seed 点 `O := seedTrace.point j⁻`、U 侧点
-`x ∈ B_v(w, Rad/√Q)`（`Q := R(v, w)`）、窗 `τ ∈ [v − B/Q, v]`。
-* `ricci_seed_or_scal_P6L4`：Good 时刻 `s` 的端点曲率——seed 端 K0（`seed_rmNorm_le_of_smallParabolic_C11G`，
-  `B_s(O, r/50)` 上 `|Rm| ≤ r⁻²`）；U 端 `B_s(x, ℓ)` 上标量 `≤ C Q` + Hamilton–Ivey pinching
-  （`sqrt_rmNormSq_le_of_HI_scalar_C11G`）⇒ 两端 `ℓ`-球 `Ric ≤ 3/ℓ²`（`K Q ℓ² ≤ 1`）。
-* **`seed_closure_firstExit_P6L4`**：初始余量（slice 时刻三角：`d_v(O, x) < d_σ + (L/2 + Rad⁺)/√R`）+ 漂移
-  `8√(KQ)(v − τ) ≤ 8√K B⁺/√R` + `L ≥ 2Rad⁺ + 16√K B⁺` ⇒ `firstExit_distance_P6M4`（预算
-  `X = d_σ + L/√R`）⇒ `d_τ(O, x) ≤ d_σ + L/√R`。U 端标量界 `hscal` **只在已 seed-Good 的时刻**用。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,16 +9,13 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **Good 时刻的端点 Ricci 界（`_P6L4`）**：slab `j` 内时刻 `s`（`aSeed ≤ s ≤ Tn`、`Q s ≥ 1`）；seed 端 K0
-（`ℓ ≤ r/50`、`r⁻² ≤ K`），U 端 `B_s(x, ℓ)` 标量 `≤ C Q` + pinching（`2√3(C/2 + max C (2e⁴)) Q ≤ K`）；
-`K ℓ² ≤ 1` ⇒ 两端 `ℓ`-球 `Ric ≤ (3/ℓ²) g`。 -/
 theorem ObservedHistory.ricci_seed_or_scal_P6L4 (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -90,7 +74,6 @@ theorem ObservedHistory.ricci_seed_or_scal_P6L4 (H : ObservedHistory.{u})
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
         _ = 3 / ℓ ^ 2 := by ring
 
-/-- 漂移的实数界（`_P6L4`）：`ℓ = 1/√K/√Q`、`v − τ ≤ B/Q`、`R ≤ Q` ⇒ `8/ℓ (v − τ) ≤ 8√K B⁺/√R`。 -/
 theorem drift_le_P6L4 {K Q R B τ v : ℝ} (hK : 0 < K) (hR : 0 < R) (hRQ : R ≤ Q)
     (hτB : v - B / Q ≤ τ) :
     8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ) ≤ 8 * Real.sqrt K * max B 0 / Real.sqrt R := by
@@ -117,14 +100,9 @@ theorem drift_le_P6L4 {K Q R B τ v : ℝ} (hK : 0 < K) (hR : 0 < R) (hRQ : R �
         div_le_div_of_nonneg_left (by have := le_max_right B 0; positivity) hsR
           (Real.sqrt_le_sqrt hRQ)
 
-/-- **单 history seed closure（首出时刻，`_P6L4`）**：slab `j`、`Q := R(v, w) ≥ R`、`x ∈ B_v(w, Rad/√Q)`、
-`d_v(O, w) ≤ d_σ + L/(2√R)`、窗 `τ ∈ [v − B/Q, v]`（`time j⁻ < τ`）；K0 种子 + pinching + **条件** U 端标量界
-`hscal`（`B_s(x, 1/√(CQ))` 上 `R ≤ CQ`，`1 ≤ C`；只在 `d_s(O, x) ≤ d_σ + L/√R` 的时刻）+
-`L ≥ 2Rad⁺ + 16√K B⁺`、`2500 K ≤ R r²`
-（`K := max 1 (2√3(C/2 + max C (2e⁴)))`）⇒ `d_τ(O, x) ≤ d_σ + L/√R`。 -/
 theorem ObservedHistory.seed_closure_firstExit_P6L4 (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -184,7 +162,6 @@ theorem ObservedHistory.seed_closure_firstExit_P6L4 (H : ObservedHistory.{u})
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt K * max B 0 := by positivity
     linarith
-  -- 漂移与初始余量
   have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < K) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
@@ -233,7 +210,6 @@ theorem ObservedHistory.seed_closure_firstExit_P6L4 (H : ObservedHistory.{u})
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ)) :=
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hd2
       _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := hd3
-  -- 首出时刻
   have hfe := H.firstExit_distance_P6M4 j hℓ hτv hτ1 hv2 (seedTrace.point j.castSucc h1 h2) x
     hmargin (fun s hs hgood => H.ricci_seed_or_scal_P6L4 haT hsmall hclock seedTrace ha₀ hpin j
       h1 h2 x hQ hℓ hKℓ hℓr hKr hC hKC (hτ1.trans hs.1) (hs.2.trans hv2)
@@ -243,4 +219,4 @@ theorem ObservedHistory.seed_closure_firstExit_P6L4 (H : ObservedHistory.{u})
         (hz.trans_le (ENNReal.ofReal_le_ofReal hℓCQ)))) τ ⟨le_rfl, hτv⟩
   exact (lt_of_le_of_lt hfe hmargin).le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

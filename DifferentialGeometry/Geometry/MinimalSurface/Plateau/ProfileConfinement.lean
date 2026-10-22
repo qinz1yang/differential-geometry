@@ -18,9 +18,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- A Morrey disk for the conformal completion profile stays in the original
-sublevel, has strict interior confinement, and sees the original metric germ.
-The disk and its prescribed boundary loop are unchanged. -/
 theorem IsMorreyDisk.profile_confinement
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ)

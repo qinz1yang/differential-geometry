@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
 
-/-!
-# Consumer of G5-M: continuity of a fixed finite-order geodesic flow in the initial data
-
-`finite_geodesicFlow_tendsto_of_tendsto`: for one `C^{r+1}` metric (`1 ≤ r`), the constant
-sequence of metrics converges in every chart, so G5-M gives continuity of CM-P's geodesic flow in
-the initial vector along sequences, on any time interval `[0, T]` inside the flow domains.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Consumer of G5-M.** The geodesic flow of a fixed `C^{r+1}` metric, `1 ≤ r`, is sequentially
-continuous in the initial vector, at every time of `[0, T]` inside the flow domains. -/
 theorem finite_geodesicFlow_tendsto_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : ℕ → TangentBundle I M} {pInf : TangentBundle I M} (hp : Tendsto p atTop (𝓝 pInf))

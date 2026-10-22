@@ -4,25 +4,6 @@ import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
-/-!
-# BASE-1b: the circle carrier of a simple closed geodesic (lane CMS3-CARRIER, group G1)
-
-Frozen interface `soulBase_closedGeodesic` (D-CMS3 §9, review §10: correct). For a closed unit
-geodesic `γ t = π Φ_t p` of least period `ℓ` of a complete `C^{r+1}` metric (`r ≥ 2`), the map
-`b : AddCircle 1 → M`, `b t = γ (ℓ t)`, is `C^{r−1}`, injective, has the trace of `γ` as range, and
-has a global left inverse `R : M → AddCircle 1` that is `C^{r−1}` at every point of the trace.
-
-Route (no tube is needed):
-* `exists_local_leftInverse_curve`: a `C^n` curve with nonzero velocity at `t₀` has, near `γ t₀`, a
-  real `C^n` left inverse `ρ` (`ρ (γ t) = t` near `t₀`): `ρ = t₀ + h⁻¹ ∘ λ ∘ (φ − c₀)` with `φ` the
-  chart at `γ t₀`, `λ` a functional with `λ (γ' t₀) = 1`, and `h τ = λ (φ (γ (t₀ + τ)) − c₀)`
-  (one-dimensional inverse function theorem, `h' 0 = 1`);
-* `exists_leftInverse_addCircle_of_local`: local left inverses of an injective continuous
-  `b : AddCircle 1 → M` are glued by `F = Σ φ_i · exp (2π i ρ_i)` (smooth bump functions `φ_i`) and
-  `R = arg F / 2π`; near a point of the trace `R` is the class of the smooth real function
-  `σ + arg (F · e^{−2π i σ}) / 2π`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,9 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Local left inverse of an immersed curve.** A `C^n` curve (`1 ≤ n`) whose velocity at `t₀` is
-nonzero has, on an open neighbourhood `U` of `γ t₀`, a real `C^n` function `ρ` with `ρ (γ t) = t`
-for `t` near `t₀`. -/
 theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ) {t₀ : ℝ} {v : E}
     (hv : HasMFDerivAt 𝓘(ℝ, ℝ) I γ t₀ ((1 : ℝ →L[ℝ] ℝ).smulRight v)) (hv0 : v ≠ 0) :
@@ -50,7 +28,6 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
   have hn0 : (n : WithTop ℕ∞) ≠ 0 := (zero_lt_one.trans_le hn').ne'
   set x₀ : M := γ t₀ with hx₀
   set φ := extChartAt I x₀ with hφ
-  -- the chart representative of the curve
   set O : Set ℝ := γ ⁻¹' (chartAt H x₀).source with hO
   have hOo : IsOpen O := (chartAt H x₀).open_source.preimage hγ.continuous
   have ht₀O : t₀ ∈ O := mem_chart_source H x₀
@@ -68,9 +45,7 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
         t₀ := hasMFDerivAt_iff_hasFDerivAt.mp hcomp
     rw [ContinuousLinearMap.id_comp] at hF
     exact hasDerivAt_iff_hasFDerivAt.mpr hF
-  -- a functional with `λ v = 1`
   obtain ⟨L, hL⟩ := SeparatingDual.exists_eq_one (R := ℝ) hv0
-  -- the scalar function `h`
   set O' : Set ℝ := (fun τ => t₀ + τ) ⁻¹' O with hO'
   have hO'o : IsOpen O' := hOo.preimage (continuous_const.add continuous_id)
   have h0O' : (0 : ℝ) ∈ O' := by simpa [hO'] using ht₀O
@@ -101,7 +76,6 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
   set Φ := hstrictF.toOpenPartialHomeomorph h with hΦ
   have hΦcoe : (Φ : ℝ → ℝ) = h := rfl
   have h0src : (0 : ℝ) ∈ Φ.source := hstrictF.mem_toOpenPartialHomeomorph_source
-  -- where the derivative of `h` stays nonzero
   have hderc : ContinuousOn (deriv h) O' := hhO'.continuousOn_deriv_of_isOpen hO'o hn'
   set W : Set ℝ := Φ.source ∩ (O' ∩ {τ | deriv h τ ≠ 0}) with hW
   have hWo : IsOpen W :=
@@ -120,7 +94,6 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
       (Φ.map_source hτW.1) ?_ ?_
     · rw [hτs]; exact hdiff.hasDerivAt
     · rw [hτs]; exact hhcd τ hτW.2.1
-  -- the left inverse
   refine ⟨?_, ?_, {y | y ∈ (chartAt H x₀).source ∧ L (φ y - c t₀) ∈ T}, ?_, ?_,
     fun y => t₀ + Φ.symm (L (φ y - c t₀)), ?_, ?_⟩
   · exact Classical.choose (Metric.isOpen_iff.mp (Φ.open_source.inter hO'o) 0 ⟨h0src, h0O'⟩)
@@ -169,7 +142,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- Adding an integer does not change the class in `AddCircle 1`. -/
 theorem coe_add_int_addCircle (a : ℝ) (k : ℤ) :
     (((a + k : ℝ)) : AddCircle (1 : ℝ)) = (a : AddCircle (1 : ℝ)) := by
   rw [AddCircle.coe_add]
@@ -177,7 +149,6 @@ theorem coe_add_int_addCircle (a : ℝ) (k : ℤ) :
     (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mpr ⟨k, by simp⟩
   rw [hk, add_zero]
 
-/-- Two reals with the same class in `AddCircle 1` differ by an integer. -/
 theorem exists_int_of_coe_eq_addCircle {a b : ℝ}
     (h : (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ))) : ∃ k : ℤ, b = a + k := by
   have h' : ((b - a : ℝ) : AddCircle (1 : ℝ)) = 0 := by rw [AddCircle.coe_sub, h, sub_self]
@@ -186,7 +157,6 @@ theorem exists_int_of_coe_eq_addCircle {a b : ℝ}
   have : (k : ℝ) = b - a := by simpa using hk
   linarith
 
-/-- `exp (2π i t)` depends only on the class of `t` in `AddCircle 1`. -/
 theorem cexp_two_pi_mul_I_eq_of_coe_eq {a b : ℝ}
     (h : (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ))) :
     Complex.exp (((2 * Real.pi * a : ℝ) : ℂ) * Complex.I) =
@@ -197,7 +167,6 @@ theorem cexp_two_pi_mul_I_eq_of_coe_eq {a b : ℝ}
     push_cast; ring
   rw [this, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
-/-- The argument of `exp (2π i σ)`, divided by `2π`, has the class of `σ`. -/
 theorem coe_arg_cexp_div_two_pi (σ : ℝ) :
     ((Complex.arg (Complex.exp (((2 * Real.pi * σ : ℝ) : ℂ) * Complex.I)) / (2 * Real.pi) : ℝ) :
       AddCircle (1 : ℝ)) = (σ : AddCircle (1 : ℝ)) := by
@@ -214,7 +183,6 @@ theorem coe_arg_cexp_div_two_pi (σ : ℝ) :
     linarith
   rw [heq, coe_add_int_addCircle]
 
-/-- The class of `arg w / 2π` changes by the angle of a unimodular factor. -/
 theorem coe_arg_mul_cexp_div_two_pi {w : ℂ} (hw : w ≠ 0) (σ : ℝ) :
     ((σ + Complex.arg (w * Complex.exp (((-(2 * Real.pi * σ)) : ℝ) * Complex.I)) /
       (2 * Real.pi) : ℝ) : AddCircle (1 : ℝ)) =
@@ -236,10 +204,6 @@ theorem coe_arg_mul_cexp_div_two_pi {w : ℂ} (hw : w ≠ 0) (σ : ℝ) :
     linarith
   rw [heq, coe_add_int_addCircle]
 
-/-- **Gluing local left inverses of a circle.** If an injective continuous `b : AddCircle 1 → M`
-has, near every point of its image, a real `C^n` function `ρ` with `ρ (b z') ≡ z'`, then it has a
-global left inverse `R : M → AddCircle 1` that is `C^n` at every point of its image (injectivity
-of `b` follows from the local property). -/
 theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : ℝ) → M}
     (hb : Continuous b)
     (hloc : ∀ z : AddCircle (1 : ℝ), ∃ U : Set M, IsOpen U ∧ b z ∈ U ∧ ∃ ρ : M → ℝ,
@@ -295,7 +259,6 @@ theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : �
   refine ⟨R, hRb, fun s => ?_⟩
   obtain ⟨σ, rfl⟩ := QuotientAddGroup.mk_surjective s
   set x : M := b σ with hx
-  -- smoothness of `F` at `x`
   have hexp : ContDiff ℝ ∞ (fun τ : ℝ => Complex.exp (((2 * Real.pi * τ : ℝ) : ℂ) * Complex.I)) := by
     have h1 : ContDiff ℝ ∞ (fun τ : ℝ => ((2 * Real.pi * τ : ℝ) : ℂ) * Complex.I) :=
       (Complex.ofRealCLM.contDiff.comp (contDiff_const.mul contDiff_id)).mul contDiff_const
@@ -312,7 +275,6 @@ theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : �
         filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hxt] with y hy
         rw [hy, Pi.zero_apply, zero_smul]
       exact contMDiffAt_const.congr_of_eventuallyEq hev
-  -- the local real lift of `R`
   set u : ℂ := Complex.exp ((((-(2 * Real.pi * σ)) : ℝ) : ℂ) * Complex.I) with hu
   have hwx : F x * u = ((∑ z ∈ t, f z x : ℝ) : ℂ) := by
     rw [hx, hFb σ, Complex.real_smul, mul_assoc, hu, ← Complex.exp_add]
@@ -356,7 +318,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- A map out of `AddCircle 1` is `C^n` as soon as its periodic lift is. -/
 theorem contMDiff_addCircle_of_comp_coe {n : ℕ∞} {f : AddCircle (1 : ℝ) → N}
     (hf : ContMDiff 𝓘(ℝ, ℝ) J n (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) :
     ContMDiff 𝓘(ℝ, ℝ) J n f := by
@@ -386,7 +347,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- `2 ≤ r` gives `1 ≤ r - 1` in `ℕ∞`. -/
 theorem soulCarrier_one_le_sub_one {k : ℕ∞} (hk : 2 ≤ k) : 1 ≤ k - 1 := by
   induction k using ENat.recTopCoe with
   | top => simp
@@ -395,8 +355,6 @@ theorem soulCarrier_one_le_sub_one {k : ℕ∞} (hk : 2 ≤ k) : 1 ≤ k - 1 := 
     rw [← ENat.natCast_one, ← ENat.natCast_sub]
     exact_mod_cast (by omega : 1 ≤ m - 1)
 
-/-- **BASE-1b** (`2 ≤ r`). The circle carrier `AddCircle 1` of a simple closed geodesic, with the base
-contract. -/
 theorem soulBase_closedGeodesic
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -454,7 +412,6 @@ theorem soulBase_closedGeodesic
       rw [mul_div_cancel₀ τ hℓ.ne']
   have hbcont : Continuous b := hbs.continuous
   have hemb := hbcont.isClosedEmbedding hbinj
-  -- local left inverses along the circle
   have hloc : ∀ z : AddCircle (1 : ℝ), ∃ U : Set M, IsOpen U ∧ b z ∈ U ∧ ∃ ρ : M → ℝ,
       ContMDiffOn I 𝓘(ℝ, ℝ) n ρ U ∧
         ∀ z' : AddCircle (1 : ℝ), b z' ∈ U → ((ρ (b z') : ℝ) : AddCircle (1 : ℝ)) = z' := by

@@ -42,10 +42,10 @@ theorem subsingleton_deckGroup_iff_injective_proj (D : RoundSphereQuotient E n) 
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 
 private instance roundSphereFourFact :
@@ -110,4 +110,4 @@ theorem nonempty_diffeomorph_sphereThree_sphereThree :
   exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
     sphericalSpaceFormQuotientModelSphereThree
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

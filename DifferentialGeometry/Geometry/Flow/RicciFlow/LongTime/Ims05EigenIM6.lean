@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskDistGeoMinBridgeIM6
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.StabilityRadiusSphereGM
 
-/-!
-# c3 收缩：IMS05′ 曲面层（O-W-GEO-MIN，已交付）接到 `d_q`（O-W-IMS06 G5，后缀 `_IM6`）
-
-O-W-GEO-MIN `radius_le_of_sphere_GM`（给定 `u`）+ 本车道 G4 的 d-接口桥接 ⇒ S-W-NECK G4 的 `hIMS05`。
-G1/G4 的整块前提 `hlam`/`hGM` 收缩为 **`hU`**：只剩 c3 的 (2)(3)——在包含闭内蕴球
-`B̄ = {z ∈ ball | d_q(z₀, z) ≤ r}` 的开集 `Ω ⊆ ball` 上，正光滑 `u`（S-W-EIG G2 的第一特征函数）、
-连续势 `qq`、`μ ≥ 0`，满足 B̄ 上 `qq ≥ σ/2`（(2)：Gauss 方程，S-W-STAB G3 的 `VJ = K_Σ − q̃ ≤ K_Σ − R/2`）
-与 B̄ 上 `Δ₀u = lam (K_Σ − qq − μ) u`（`K_Σ = −Δ log lam / (2 lam)`）。`lam` 的光滑性与正性、
-`d` 的连续性与线段界都已在 G4 证出（`himm`：K16b 的内部浸入）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
@@ -19,13 +8,11 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **c3（收缩版）**：开盘内光滑、共形、浸入的盘 `q` + `hU`（`u`、`qq`、`μ` 的存在，B̄ 上
-`qq ≥ σ/2` 与特征方程）⇒ S-W-NECK G4 的 `hIMS05`（`σ` 版，`d_q = diskEDist_NK g q z₀`）。 -/
 theorem ims05_radius_bound_of_eigen_IM6 [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q)
@@ -76,4 +63,4 @@ theorem ims05_radius_bound_of_eigen_IM6 [FiniteDimensional ℝ E]
   rw [hself]
   rfl
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

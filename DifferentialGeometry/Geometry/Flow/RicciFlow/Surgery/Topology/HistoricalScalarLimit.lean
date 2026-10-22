@@ -8,7 +8,7 @@ open Set Bundle Manifold Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private local instance {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -72,4 +72,4 @@ theorem metricScalarAt_eq_one_of_historical_footprint_limit
     simpa only [hscalar] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1))
   exact tendsto_nhds_unique hlimit hconstant
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

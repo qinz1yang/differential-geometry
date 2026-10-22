@@ -2,30 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 
-/-!
-# The lens space covering of the three-sphere
-
-For `p ≥ 1` and `j : ZMod p` write `ζ^j = ZMod.toCircle j`. The twisted action
-`lensTwist p e j : (z₁, z₂) ↦ (ζ^{e j} z₁, ζ^j z₂)` rotates the circle `z₂ / ‖z₂‖` of the solid
-torus `‖z₁‖ ≤ ‖z₂‖` by `ζ^j` and its disc coordinate `z₁` by `ζ^{e j}`. A `TwistedCover p e W` is
-a surjective local diffeomorphism from the standard three-sphere onto `W` whose fibres are exactly
-the orbits of this action. Functions invariant under the action descend along it
-(`TwistedCover.descend`), and maps of the form `x ↦ cover (Ψ x v)` with `v ^ p = f x` do not depend
-on the chosen `p`-th root `v` and are smooth (`TwistedCover.contMDiffAt_cover_root`).
-
-The lens space `L(p, q)` is the quotient of the sphere by `(z₁, z₂) ↦ (ζ^k z₁, ζ^{q k} z₂)`.
-Writing `a p + b q = 1`, its quotient map is a twisted cover with exponent `b`
-(`lensLeftCover`), and its composition with the coordinate swap is a twisted cover with exponent
-`q` (`lensRightCover`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
 
@@ -187,19 +170,19 @@ theorem contMDiffAt_cover_root {F G X : Type*} [NormedAddCommGroup F] [NormedSpa
 end TwistedCover
 
 theorem lensCoordinates_fst (x : EuclideanSpace ℝ (Fin 4)) :
-    (GC.Seifert.lensCoordinates x).fst = (pairCoordinates x).1 := by
-  simp only [GC.Seifert.lensCoordinates, pairCoordinates_apply]
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensCoordinates x).fst = (pairCoordinates x).1 := by
+  simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.lensCoordinates, pairCoordinates_apply]
   apply Complex.ext <;> simp [OrthonormalBasis.prod] <;> rfl
 
 theorem lensCoordinates_snd (x : EuclideanSpace ℝ (Fin 4)) :
-    (GC.Seifert.lensCoordinates x).snd = (pairCoordinates x).2 := by
-  simp only [GC.Seifert.lensCoordinates, pairCoordinates_apply]
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensCoordinates x).snd = (pairCoordinates x).2 := by
+  simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.lensCoordinates, pairCoordinates_apply]
   apply Complex.ext <;> simp [OrthonormalBasis.prod] <;> rfl
 
 theorem pairCoordinates_lensPairRotation (u v : Circle) (x : EuclideanSpace ℝ (Fin 4)) :
-    pairCoordinates (GC.Seifert.lensPairRotation u v x) =
+    pairCoordinates (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensPairRotation u v x) =
       ((u : ℂ) * (pairCoordinates x).1, (v : ℂ) * (pairCoordinates x).2) := by
-  have h := GC.Seifert.lensCoordinates_lensPairRotation u v x
+  have h := DifferentialGeometry.Topology.ThreeManifold.Seifert.lensCoordinates_lensPairRotation u v x
   refine Prod.ext ?_ ?_
   · rw [← lensCoordinates_fst, h, ← lensCoordinates_fst]
     rfl
@@ -210,21 +193,21 @@ section Lens
 
 variable (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q)
 
-abbrev LensCarrier : Type := (GC.Seifert.lensSpaceFormGroup p q hpq).manifold.Carrier
+abbrev LensCarrier : Type := (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold.Carrier
 
 def lensCover (x : LensSphere) : LensCarrier p q hpq :=
-  (GC.Seifert.lensSpaceFormGroup p q hpq).projection (sphereDownPoint x)
+  (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).projection (sphereDownPoint x)
 
 theorem isLocalDiffeomorph_lensCover :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (lensCover p q hpq) := fun x =>
   (standardThreeSphereLiftDiffeomorph.{0}.symm.isLocalDiffeomorph x).comp
-    (hg := (GC.Seifert.lensSpaceFormGroup p q hpq).projection_isLocalDiffeomorph _)
+    (hg := (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).projection_isLocalDiffeomorph _)
 
 theorem lensCover_surjective : Surjective (lensCover p q hpq) := by
   intro w
   obtain ⟨y, hy⟩ : ∃ y : standardThreeSphere.Carrier,
-      (GC.Seifert.lensSpaceFormGroup p q hpq).projection y = w :=
-    (GC.Seifert.lensSpaceFormGroup p q hpq).projection_surjective w
+      (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).projection y = w :=
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).projection_surjective w
   refine ⟨standardThreeSphereLiftDiffeomorph.{0} y, ?_⟩
   rw [lensCover, sphereDownPoint, Diffeomorph.symm_apply_apply, hy]
 
@@ -232,13 +215,13 @@ def lensAct (k : ZMod p) (x : LensSphere) : LensSphere :=
   circlePairAct (ZMod.toCircle k) (ZMod.toCircle ((q : ZMod p) * k)) x
 
 theorem sphereDiffeo_sphereDownPoint (k : ZMod p) (x : LensSphere) :
-    Geometry.sphereDiffeo (n := 3) (GC.Seifert.lensSpaceFormAction p q (Multiplicative.ofAdd k))
+    Geometry.sphereDiffeo (n := 3) (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormAction p q (Multiplicative.ofAdd k))
       (sphereDownPoint x) = sphereDownPoint (lensAct p q k x) := by
   apply Subtype.ext
   rw [Geometry.sphereDiffeo_coe]
-  change GC.Seifert.lensSpaceFormAction p q (Multiplicative.ofAdd k) (sphereDown x) =
+  change DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormAction p q (Multiplicative.ofAdd k) (sphereDown x) =
     sphereDown (lensAct p q k x)
-  rw [lensAct, circlePairAct, sphereDown_sphereOfPair, GC.Seifert.lensSpaceFormAction_apply,
+  rw [lensAct, circlePairAct, sphereDown_sphereOfPair, DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormAction_apply,
     toAdd_ofAdd]
   apply pairCoordinates.injective
   rw [ContinuousLinearEquiv.apply_symm_apply, pairCoordinates_lensPairRotation]
@@ -247,13 +230,13 @@ theorem sphereDiffeo_sphereDownPoint (k : ZMod p) (x : LensSphere) :
 theorem lensCover_lensAct (k : ZMod p) (x : LensSphere) :
     lensCover p q hpq (lensAct p q k x) = lensCover p q hpq x := by
   rw [lensCover, lensCover, ← sphereDiffeo_sphereDownPoint]
-  exact (GC.Seifert.lensSpaceFormGroup p q hpq).projection_invariant
-    ⟨GC.Seifert.lensSpaceFormAction p q (Multiplicative.ofAdd k),
+  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).projection_invariant
+    ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormAction p q (Multiplicative.ofAdd k),
       MonoidHom.mem_range.mpr ⟨_, rfl⟩⟩ _
 
 theorem exists_lensAct_of_lensCover_eq {x y : LensSphere}
     (h : lensCover p q hpq x = lensCover p q hpq y) : ∃ k, y = lensAct p q k x := by
-  obtain ⟨γ, hγ⟩ := ((GC.Seifert.lensSpaceFormGroup p q hpq).projection_eq_iff _ _).mp h
+  obtain ⟨γ, hγ⟩ := ((DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).projection_eq_iff _ _).mp h
   obtain ⟨k, hk⟩ := MonoidHom.mem_range.mp γ.2
   refine ⟨Multiplicative.toAdd k, sphereDown_injective ?_⟩
   have h2 : sphereDownPoint y = sphereDownPoint (lensAct p q (Multiplicative.toAdd k) x) := by
@@ -317,4 +300,4 @@ theorem lensRightCover_cover (x : LensSphere) :
 
 end Lens
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -4,10 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowC
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 private local instance sigmaCompactTRO_L {Q : OrientedThreeStage.{u}} {a s : ℝ}
     (G : Q.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
@@ -20,8 +20,6 @@ theorem stageMetric_castSucc_S10 (H : ObservedHistory.{u}) (i : Fin H.eventCount
   unfold ObservedHistory.stageMetric
   rw [Fin.lastCases_castSucc]
 
-/-- Late chain: start at time `T0` inside stage `k0`; only events with `T0 < time i.succ` need the
-event input. -/
 theorem history_late_chain_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (hRev : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
@@ -52,7 +50,7 @@ theorem history_late_chain_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
       (hRfin)
     rw [ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt) T0]
     exact h
-  · -- general case
+  ·
     have hstep0 : ∀ i : Fin H.eventCount, k0 = i.castSucc →
         (riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.initialMetric i.succ) univ).toReal /
             (H.time i.succ + c) ^ (3 / 2 : ℝ) ≤
@@ -106,4 +104,4 @@ theorem history_late_chain_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     rw [hz, hul] at h0
     exact hfin.trans h0
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

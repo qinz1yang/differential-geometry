@@ -3,19 +3,6 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-/-!
-# O-MY-R5：R5-B 的面积重数与连通性工具（"可测单射分支集"）
-
-* `isPreconnected_ball_diff_countable_R5`：开球去掉可数集仍连通（经 `univBall` 同胚到 `ℂ`，再用
-  Mathlib `Set.Countable.isPathConnected_compl_of_one_lt_rank`）。用于 `R = D° \ B`（`B` = branch points）
-  与 `D_{r₂} \ C`。
-* `riemannianArea_image_le_R5`：**不要求单射**的面积下界 `A(u, α '' U) ≤ A(u ∘ α, U)`——`α` 在开集 `U`
-  上连续、局部 bi-Lipschitz（局部 Lipschitz + 局部下界）。证明：Lindelöf 取可数 bi-Lipschitz 开块 `P n`，
-  在**像**上 `disjointed`（`T n := α '' P n \ ⋃_{k<n} α '' P k`），回拉 `s n := P n ∩ α⁻¹(T n)` 得互不相交、
-  `α` 在每块上单射且 `α '' s n = T n` 的可测分支集；每块用 S-MY-AREA 的 `riemannianArea_precomp_subset_AREA`，
-  再用非负密度单调性。R5 的 crossing 排除与 degree one 都只用这一条。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -24,7 +11,6 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 开球去掉可数集仍（预）连通。 -/
 theorem isPreconnected_ball_diff_countable_R5 {c : ℂ} {r : ℝ} {C : Set ℂ} (hC : C.Countable) :
     IsPreconnected (Metric.ball c r \ C) := by
   rcases le_or_gt r 0 with hr | hr
@@ -61,8 +47,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-/-- **面积下界（不要求单射）**：`u` 全局 Riemannian-Lipschitz；`α` 在开集 `U` 上连续、局部 bi-Lipschitz；
-`α '' U` 有界；`u ∘ α` 的面积密度在 `U` 上可积 ⇒ `A(u, α '' U) ≤ A(u ∘ α, U)`。 -/
 theorem riemannianArea_image_le_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -115,14 +99,12 @@ theorem riemannianArea_image_le_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     exact le_antisymm h zero_le
   have hPim : ∀ n, MeasurableSet (α '' P n) := fun n =>
     (hPopen n).measurableSet.image_of_continuousOn_injOn (hcont.mono (hPU n)) (hPinj n)
-  -- 像上的 disjointed 分块
   let T : ℕ → Set ℂ := disjointed fun n => α '' P n
   have hTm : ∀ n, MeasurableSet (T n) := MeasurableSet.disjointed hPim
   have hTd : Pairwise (Function.onFun Disjoint T) := disjoint_disjointed _
   have hTsub : ∀ n, T n ⊆ α '' P n := disjointed_subset _
   have hTU : ⋃ n, T n = α '' U := by
     rw [iUnion_disjointed, hUP, image_iUnion]
-  -- 回拉成源上的可测单射分支集
   let αt : ℂ → ℂ := U.piecewise α (fun _ => 0)
   have hαt : Measurable αt :=
     hcont.measurable_piecewise continuousOn_const hU.measurableSet

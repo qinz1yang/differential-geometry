@@ -11,14 +11,13 @@ import Mathlib.Topology.Algebra.Module.Multilinear.Topology
 import Mathlib.Topology.FiberBundle.Trivialization
 import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+
 open DifferentialGeometry.TensorMetric
   (separableFormAt
     separableFormAt_apply
     tensorInnerPointwise)
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix

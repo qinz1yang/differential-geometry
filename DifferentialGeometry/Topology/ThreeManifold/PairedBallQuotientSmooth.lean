@@ -73,7 +73,6 @@ theorem allCore_subset_seamCore :
   · exact hx (mem_iUnion.mpr ⟨s, mem_iUnion.mpr ⟨false, hx'⟩⟩)
   · exact hx (mem_iUnion.mpr ⟨s, mem_iUnion.mpr ⟨true, hx'⟩⟩)
 
-
 omit [Finite E] in
 theorem quotient_step_boundary_point
     (hrad : ∀ (e : {e // e ≠ s}) (b : Bool) (z : sphere (0 : E3) 1)

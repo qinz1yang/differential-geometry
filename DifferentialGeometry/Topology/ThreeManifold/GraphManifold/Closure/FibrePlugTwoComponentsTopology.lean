@@ -1,10 +1,6 @@
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.SetTheory.Cardinal.Finite
 
-/-!
-Two actual connected open sides identify all native connected components of their complement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -13,7 +9,7 @@ open Set Function Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {X : Type u} [TopologicalSpace X]
 variable (A : Bool → Set X) (Z : Set X)
@@ -96,7 +92,6 @@ private theorem twoOpenSidesSubtype_cover : ⋃ t, twoOpenSidesSubtype A Z t = u
   · exact ⟨false, hf⟩
   · exact ⟨true, ht⟩
 
-
 def twoOpenSidesComponentsEquiv : ConnectedComponents ↥(Zᶜ) ≃ Bool :=
   ConnectedComponents.equivOfIsClopenOfIsConnected
     (twoOpenSidesSubtype_clopen A Z hd ho hz) (twoOpenSidesSubtype_disjoint A Z hd)
@@ -156,4 +151,4 @@ theorem twoOpenSides_components_card : Nat.card (ConnectedComponents ↥(Zᶜ)) 
   rw [Nat.card_congr (twoOpenSidesComponentsEquiv A Z hA hd ho hz)]
   simp
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

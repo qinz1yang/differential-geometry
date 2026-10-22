@@ -7,7 +7,7 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff BigOperators NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -92,4 +92,4 @@ theorem solution_chartGram_jets_tendsto_terminal
       b
       (hslab ⟨hab.le, le_rfl⟩)).tendsto.comp htime
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

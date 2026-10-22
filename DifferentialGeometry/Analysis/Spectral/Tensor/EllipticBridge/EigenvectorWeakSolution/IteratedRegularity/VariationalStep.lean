@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.VariationalData
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -427,7 +427,6 @@ private lemma integrable_triple_helper
     funext y; change u y * (a y * h y) = _; ring
   rw [h_reassoc] at full_int
   exact full_int.restrict
-
 
 noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

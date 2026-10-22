@@ -14,7 +14,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev S2 := Metric.sphere (0 : E3) 1
@@ -262,4 +262,4 @@ theorem exists_canonicalStaticInsertionWitness :
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
   exact ⟨canonicalStaticInsertionWitness d A hA D hD m ε hAB hfit htip
     (hbound g x₀ d.oriented).1⟩
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

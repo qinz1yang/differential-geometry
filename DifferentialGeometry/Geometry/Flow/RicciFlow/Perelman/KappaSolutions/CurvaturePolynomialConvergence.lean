@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Spat
 import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn
 open Bundle Filter Set
@@ -30,7 +29,6 @@ private theorem polynomial_eval_contDiffOn {W : Set E} {v : E → σ → ℝ}
   | add P Q hP hQ => simpa only [map_add] using hP.add hQ
   | mul_X P i hP =>
     simpa only [map_mul, MvPolynomial.eval_X] using hP.mul (hv i)
-
 
 theorem mapCInfConvergence_polynomial_eval {W : Set E} (hW : IsOpen W)
     {v : ℕ → E → σ → ℝ} {v₀ : E → σ → ℝ}
@@ -69,11 +67,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance curvaturePolynomialC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
-
 export DifferentialGeometry.CheegerGromovCompactness (mapCInfConvergence_chartInvGram_of_gram)
 
 variable [T2Space M]
-
 
 def chartCurvatureJetPolynomialValues {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (p : M) (y : E) :
@@ -81,7 +77,6 @@ def chartCurvatureJetPolynomialValues {D : RealTimeInterval}
   | Sum.inl ij => chartInvGramOnE (I := I) (S.base.metric t) p ij.1 ij.2 y
   | Sum.inr js => nablaKRm04Field S t js.1.val ((extChartAt I p).symm y)
       (fun k => chartBasisVecFiber (I := I) p (js.2 k) ((extChartAt I p).symm y))
-
 
 theorem chartCurvatureJetPolynomialValues_contDiffOn {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (p : M)
@@ -92,7 +87,6 @@ theorem chartCurvatureJetPolynomialValues_contDiffOn {D : RealTimeInterval}
   | inl ij => exact (chartInvGramOnE_contDiffOn (I := I) (S.base.metric t) p ij.1 ij.2).mono hWt
   | inr js =>
     exact tensor_field_chart_components_contDiffOn (nablaKRm04Field S t js.1.val) p hWt js.2
-
 
 theorem curvatureJetPolynomialValues_eq_chart {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (p : M) {y : E}
@@ -115,7 +109,6 @@ theorem curvatureJetPolynomialValues_eq_chart {D : RealTimeInterval}
       component0S_apply, chartBasisFamily_apply]
 
 variable [CompleteSpace E] [I.Boundaryless] [BoundarylessManifold I M]
-
 
 theorem curvature_jet_polynomial_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (S₀ : SolutionOn (I := I) (M := M) D₀)
@@ -145,4 +138,4 @@ theorem curvature_jet_polynomial_mapCInf_of_gram {D D₀ : RealTimeInterval}
         (tensor_field_chart_components_contDiffOn (nablaKRm04Field S₀ t₀ js.1.val) p hWt)
 
 end Geometry
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

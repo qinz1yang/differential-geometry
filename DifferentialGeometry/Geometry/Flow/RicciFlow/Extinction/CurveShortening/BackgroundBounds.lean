@@ -5,14 +5,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem larger_regular_window {D : RealTimeInterval} {a b : ℝ}
     (hab : a < b) (hreg : Icc a b ⊆ D.regular) :
@@ -41,14 +40,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [SigmaCompactSpace M] in
 private theorem actual_curvature_tower_bound [I.Boundaryless] [CompactSpace M]
     (F : SolutionOn (I := I) (M := M) D)
-    (hF : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn F)
+    (hF : DifferentialGeometry.RicciFlow.IsSolutionOn F)
     (hab : a < b) (hreg : Icc a b ⊆ D.regular) (k : ℕ) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ t ∈ Icc a b, ∀ p : M,
       normSq0S (F.base.metric t) p (4 + k) (nablaKRm04Field F t k p) ≤ L := by
   obtain ⟨alpha, omega, halpha, homega, hlarge⟩ := larger_regular_window hab hreg
   have hao : alpha < omega := halpha.trans (hab.trans homega)
   let F' := F.timeRestrict (RealTimeInterval.closedOpen alpha omega hao)
-  have hF' : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn F' :=
+  have hF' : DifferentialGeometry.RicciFlow.IsSolutionOn F' :=
     isSolutionOn_timeRestrict hF
       (fun t ht => D.regular_subset (hlarge ⟨ht.1, ht.2.le⟩))
       (fun t ht => hlarge ⟨ht.1.le, ht.2.le⟩)
@@ -72,7 +71,7 @@ private theorem actual_curvature_tower_bound [I.Boundaryless] [CompactSpace M]
 omit [SigmaCompactSpace M] in
 theorem rfs_csf_background [I.Boundaryless] [CompactSpace M]
     (F : SolutionOn (I := I) (M := M) D)
-    (hF : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn F)
+    (hF : DifferentialGeometry.RicciFlow.IsSolutionOn F)
     (hab : a < b) (hreg : Icc a b ⊆ D.regular) :
     ∃ B : RicciBackground (I := I) (M := M) D a b,
       B.family = F.base ∧
@@ -208,4 +207,4 @@ theorem RicciBackground.exists_curvature_derivative_bounds
       (by positivity : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 6))
     exact (hh.trans hNbound).trans (hNC.trans (by nlinarith only [hC]))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

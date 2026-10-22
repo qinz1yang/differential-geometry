@@ -2,12 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
-/-!
-Interior points of a longer minimizing radial geodesic have a unique minimizing initial
-direction. Finite first variation forces every reverse minimizing velocity to oppose the
-forward velocity, and uniqueness of the actual finite geodesic flow recovers the initial data.
--/
-
 set_option autoImplicit false
 
 noncomputable section

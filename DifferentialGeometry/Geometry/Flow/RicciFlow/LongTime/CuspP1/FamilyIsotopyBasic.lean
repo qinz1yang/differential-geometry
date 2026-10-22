@@ -3,25 +3,17 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorp
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# CP1-D5: isotopy extension for a smooth family of embeddings, step 1
-
-The graph map `G (t, x) = (t, F (t, x))` of a jointly smooth family `F` of immersions between
-manifolds of equal dimension is a local diffeomorphism.
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter
 noncomputable section
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- the graph map of a family -/
 def graphMap_CPD5 (F : ℝ × N → M) : ℝ × N → ℝ × M := fun p => (p.1, F p)
 
 theorem isInvertible_of_injective_CPD5 {A : (ℝ × E) →L[ℝ] (ℝ × E)} (h : Function.Injective A) :
@@ -81,4 +73,4 @@ theorem isLocalDiffeomorphAt_graphMap_CPD5 {F : ℝ × N → M} {J : Set ℝ} {U
     rw [hv, hw, map_sub, map_sub, h2, h1]
   exact Prod.ext h1 this
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

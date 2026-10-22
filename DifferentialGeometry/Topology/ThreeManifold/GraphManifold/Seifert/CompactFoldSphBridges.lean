@@ -1,31 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 
-/-!
-# Profile and bridges of the spherical compact fold
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §3). The moduli are linear in the profile functions
-`sphCanon j = tan ((dⱼ - rⱼ)/2)` with slope `compactProfileSlope = 2/5`:
-`sphModOne = 3/2 + κ T₁` (about `+3/2`), `sphModTwo = 3/2 + κ T₂` (about `-3/2`) and
-`sphModThree = 3 - κ T₃` (about `0`); on the triangle `|Tⱼ| < 1`, so the first two lie in
-`(11/10, 19/10)` and the third in `(13/5, 17/5)` (`sphModOne_mem`, …).
-
-Each wall has a coordinate `ζ` in which its first vertex is `0` and its second vertex is `t > 0`:
-`ζ = z` (wall 0), `ζ = e^{-iθ₃} z` (wall 1), `ζ = rotTwo z` (wall 2). In it the sum of the two
-profile functions is `(Im ζ)² · sphPairCof t τᵢ τⱼ ζ` (`sphCanon_add_*_cof`), and `sphPairDom t` is
-an
-open set of `ζ` (`isOpen_pairDom_sph`) on which the cofactor is smooth and positive. The bridges are
-A4's `twoCircle` with this factorisation: `sphBridgeOne` (wall 1, circles `|u| = R₃`,
-`|u - 3/2| = R₁`, side `wallSide 1`), `sphBridgeZero` (wall 0, `|u| = R₃`, `|u + 3/2| = R₂`, side
-`wallSide 0`) and `sphBridgeTwo` (wall 2, `|u - 3/2| = R₁`, `|u + 3/2| = R₂`, side
-`Im rotTwo`). On the open domains `sphDomOne`, `sphDomZero`, `sphDomTwo`, which contain the
-triangle minus the two vertices of the wall, each bridge is smooth, lies on its two circles and
-has the sign of its side function as the sign of its imaginary part; it satisfies the wall
-identity `bridge ∘ refl = conj ∘ bridge`. On the triangle `Re sphBridgeOne > 0`,
-`Re sphBridgeZero < 0`, `‖sphBridgeTwo‖ < 3/2` and `‖sphBridgeOne‖, ‖sphBridgeZero‖ > 13/5`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +8,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem contDiffAt_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     ContDiffAt ℝ ∞ (sphMoeb a) z := by
@@ -165,7 +140,6 @@ theorem contDiffAt_pairCof_sph {t a b : ℝ} {ζ : ℂ} (ha : 0 ≤ a) (hb : 0 �
   exact (contDiffAt_const.mul (contDiffAt_pairQ_sph h1 h2 h3)).div
     ((contDiffAt_const.add (hn.mul contDiffAt_const)).mul
       (contDiffAt_const.add (hm.mul contDiffAt_const))) hd.ne'
-
 
 namespace CompactShape
 
@@ -760,7 +734,6 @@ theorem norm_sphBridgeTwo_lt {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
 
 end Spherical
 
-
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

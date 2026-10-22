@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 
-/-!
-# Boundary port (lane B-DFB, G1): CGP02 (b) block budgets (circle, slim, zero, edge, `E'`)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualBlockBudgets.lean` by `build-logs/scratch/B-DFB/gen_g1.py` (engine: lane B-PORT-A's
-`build-logs/scratch/B-PORT-A/portlib2.py`); do not edit by hand, re-run the script. Closed family →
-boundary family (`LocalPacketsOnB`, complete σ-compact carrier, regional `…On` families, ACTIVE edge
-`edgeB` with BAUG-A's actual cutoff `cutoff_BAUGA` = the closed formula `f(η/Δ) g(F/(ρΔ))`); every
-ported declaration `x` ↦ `x_BDFB` (namespaced `T.m` ↦ `TOn.m_BDFB`); B-PORT-A's ports keep `_BAUGP`.
-Closed generic lemmas (profiles `cgpProfileBound`, Leibniz / chain rules, the arithmetic budgets,
-`zeroModelBall_radial_facts_KA2`) are reused from the closed import.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +9,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,9 +44,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **CGP02 (b), circle block.** At a point of the closed support of the circle cutoff `ζ_j`, the
-circle block `(ρ(j) ζ_j η_j, ρ(j) ζ_j)` has Riemannian derivative at most `(2 + 20P₀) ν`
-(`R|dη| ≤ 2`, `R|dζ| ≤ 2P₀`, `‖η‖ ≤ 9`). -/
 theorem circle_block_budget_KA2_BDFB
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ tsupport (L.circle.cutoff j))
@@ -112,10 +97,6 @@ theorem circle_block_budget_KA2_BDFB
   rw [he] at h
   exact h
 
-/-- **CGP02 (b), slim block.** At a point of the closed support of the slim cutoff `ζ_j`, the slim
-block `(ρ(j) ζ_j η_j, ρ(j) ζ_j)` (`η_j` on the axis of `ℝ²`) has Riemannian derivative at most
-`((1 + σ) + (89·10⁴Δ + 1)·P₀(1 + σ)/(10⁵Δ)) ν` (`ℓ = 10⁵Δ`: `R|dη| ≤ 1 + σ`,
-`R|dζ| ≤ P₀(1 + σ)/ℓ`, `|η| ≤ 8.9ℓ`). -/
 theorem slim_block_budget_KA2_BDFB
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hσs : 0 ≤ σs) {j : X} (hj : j ∈ L.slim.centres) {x : X}
@@ -183,11 +164,6 @@ theorem slim_block_budget_KA2_BDFB
   rw [add_zero] at h
   exact h
 
-/-- **CGP02 (b), zero block.** At a point of the closed support of LC31's annular cutoff
-`Φ ∘ r` of a zero-model ball (`e ≤ 1/8`), the zero block `(R Φ(r) r, R Φ(r))` (`r` on the axis of
-`ℝ²`, `R` the ball's radius) has Riemannian derivative at most
-`((1 + ε) + (9/10 + 2e + 1)·P₀(1 + ε)) ν` (`R|dr| ≤ 1 + ε`, `R|dζ| ≤ P₀(1 + ε)`,
-`|r| ≤ 9/10 + 2e`). -/
 theorem zero_block_budget_KA2_BDFB {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
     [∀ a, ChartedSpace E3 (N' a)] [∀ a, MetricSpace (C' a)] {o' : ∀ a, C' a} {δ' εr e : ℝ}
     (Zb : ZeroModelBall 𝓘(ℝ, E3) X g N' C' o' δ' εr e)
@@ -258,10 +234,6 @@ theorem zero_block_budget_KA2_BDFB {N' C' : X → Type} [∀ a, MetricSpace (N' 
   rw [add_zero] at h
   exact h
 
-/-- **The actual edge cutoff's derivative budget** on the physical chart ball (CGP02's
-`R|dζ| ≤ 5P₀/Δ`, here `P₀((1 + σ) + (100/99)(1 + γ))/Δ`): the cutoff is
-`f(η_j/Δ) g(t/Δ)`; where `g` varies the point is a collar point (`ρ(x) ≥ (99/100)ρ(j)`,
-`ρ|dt| ≤ 1 + γ`). -/
 theorem EdgeFamilyOn.cutoff_deriv_budget_KA2_BDFB {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hΔ : 0 < Δ) (hσc : 0 ≤ σc)
     (hγc : 0 ≤ γc) (hρc : Continuous ρ) {j : X} (hj : j ∈ F.centres) {x : X}
@@ -301,7 +273,6 @@ theorem EdgeFamilyOn.cutoff_deriv_budget_KA2_BDFB {β : ℕ → ℝ}
     rw [mvfderiv_apply_congr_KA2 h0 v, mvfderiv_const]
     simpa using hK
   rw [mvfderiv_apply_congr_KA2 heq v]
-  -- case analysis
   by_cases hcx : 9 * Δ < |u x|
   · have hA0 : (fun y => edgeCoordinateProfile (u y / Δ)) =ᶠ[𝓝 x] fun _ => 0 := by
       have hcc : ContinuousAt u x := hud.continuousAt
@@ -350,7 +321,6 @@ theorem EdgeFamilyOn.cutoff_deriv_budget_KA2_BDFB {β : ℕ → ℝ}
                 cgpProfileBound * (100 / 99 * (1 + γc)) / Δ * ν := by ring
           linarith
   rw [not_lt] at h8
-  -- collar case
   have htx : t x = Δ * (t x / Δ) := by field_simp [hΔ.ne'] <;> ring
   have hc1 : Δ / 10 ≤ F.smoothing x / ρ x := by
     change Δ / 10 ≤ t x
@@ -417,10 +387,6 @@ theorem EdgeFamilyOn.cutoff_deriv_budget_KA2_BDFB {β : ℕ → ℝ}
           cgpProfileBound * (1 + σc) / Δ * ν := by gcongr
     _ = cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν := by ring
 
-/-- **CGP02 (b), edge block.** At a point of the closed support of the actual edge cutoff `ζ_j`
-(with the zero-extension margin), the edge block `(ρ(j) ζ_j η_j, ρ(j) ζ_j)` has Riemannian
-derivative at most `((1 + σ) + (9Δ + 1) K) ν`, `K = P₀((1 + σ) + (100/99)(1 + γ))/Δ`
-(`R|dη| ≤ 1 + σ`, `R|dζ| ≤ K`, `|η| ≤ 9Δ`). -/
 theorem edge_block_budget_KA2_BDFB {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hΔ : 0 < Δ) (hσc : 0 ≤ σc)
     (hγc : 0 ≤ γc) (hρc : Continuous ρ) {j : X} (hj : j ∈ F.centres)
@@ -465,12 +431,6 @@ theorem edge_block_budget_KA2_BDFB {β : ℕ → ℝ}
   exact h
 
 open Classical in
-/-- **CGP02 (b), the `E'` block** `(ρ z₀ t, ρ z₀)`, `z₀ = h(t/Δ) χ_{1/2,1}(Σ_{I_e} ζ_i)`, at a point of
-its closed support (with the edge zero-extension margin): its Riemannian derivative is at most
-`((1 + γ) + (10Δ + 1)(b_E + Λ)) ν` with
-`b_E = P₀(1 + γ)/Δ + P₀ n (1 + 100ΔΛ) K` (`n` = number of edge cutoffs whose closed support contains
-the point, `K` the edge budget): `ρ|dt| ≤ 1 + γ` (collar), `|dρ| ≤ Λ`, `t ≤ 10Δ`,
-`ρ(x) ≤ (1 + 100ΔΛ)ρ(i)` on `B̄(i, 100Δρ(i))`. -/
 theorem edgeMarker_block_budget_KA2_BDFB
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hσc : 0 ≤ σc) (hγc : 0 ≤ γc)
@@ -505,7 +465,6 @@ theorem edgeMarker_block_budget_KA2_BDFB
   have hρv : |mvfderiv 𝓘(ℝ, E3) ρ x v| ≤ Λ * ν :=
     Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric hΛ L.lipschitz_scale
       hρd v
-  -- the edge sum
   have hcut_d : ∀ i : L.edgeB.finite_centres.toFinset,
       MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.edgeB.cutoff_BAUGA i) x := fun i =>
     (L.edgeB.contMDiff_cutoff_of_margin_BAUGA hΔ hρc (hmargin i.1 ((Set.Finite.mem_toFinset _).mp i.2))
@@ -559,7 +518,6 @@ theorem edgeMarker_block_budget_KA2_BDFB
             (1 + 100 * Δ * Λ) * Kb * ν else 0) := Finset.sum_le_sum fun i _ => hterm i
       _ = n * ((1 + 100 * Δ * Λ) * Kb * ν) := by
           rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-  -- the marker
   obtain ⟨hAd, hA⟩ := abs_mvfderiv_profile_div_le_KA2 (cgpEdgeH_contDiff.differentiable (by simp))
     hH hΔ htd v
   have hRd : HasDerivAt (cfsRamp lc87EdgeTransition (1 / 2) 1)
@@ -628,7 +586,6 @@ theorem edgeMarker_block_budget_KA2_BDFB
             (mul_le_mul_of_nonneg_left hρt (div_nonneg hP0 hΔ.le))
       _ = (cgpProfileBound * (1 + γc) / Δ + cgpProfileBound * n * ((1 + 100 * Δ * Λ) * Kb)) *
             ν := by ring
-  -- the block
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (cgpHeight_BAUGP L y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt htd
   have ha : ρ x * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (cgpHeight_BAUGP L y)) x v‖ ≤
@@ -644,6 +601,5 @@ theorem edgeMarker_block_budget_KA2_BDFB
   exact h
 
 end Families
-
 
 end DifferentialGeometry.Geometry.Collapse

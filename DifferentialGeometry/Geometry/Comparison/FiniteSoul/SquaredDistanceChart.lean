@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
-/-!
-# The squared distance of a finite metric is `C²` near the diagonal (S-CVX, chart part)
-
-For a metric `g` of class `C^{r+1}` (`2 ≤ r`) whose length distance is the ambient distance
-(`hnorm`), read through the chart `κ = extChartAt I x₀`, the function
-`(a, b) ↦ d(κ⁻¹ a, κ⁻¹ b)²` is `C²` on a neighbourhood of `(κ x₀, κ x₀)`
-(`exists_contDiffOn_sq_dist_chart`).
-
-Route: the two-point map `(x, v) ↦ (x, exp_x v)` read in the charts at `x₀` (`expChartPair`) has
-an invertible derivative at `(κ x₀, 0)`; its `C^r` local inverse `Ψ` gives
-`d(κ⁻¹ a, κ⁻¹ b)² = G_a(Λ, Λ)` with `Λ = (Ψ⁻¹ (a, b)).2` and `G = chartInner x₀`, by the distance
-identity of the uniform normal charts (CM1.d).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,9 +18,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   {r : ℕ∞}
 
-/-- **The squared distance is `C²` near the diagonal.** In the chart `κ = extChartAt I x₀`,
-`(a, b) ↦ d(κ⁻¹ a, κ⁻¹ b)²` is `C²` on an open neighbourhood of `(κ x₀, κ x₀)` contained in
-`κ.target × κ.target`. -/
 theorem exists_contDiffOn_sq_dist_chart
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -82,7 +65,6 @@ theorem exists_contDiffOn_sq_dist_chart
   have hΨsymm2 : ContDiffAt ℝ 2 Ψ.symm w₀ := by
     rw [← hFz₀]
     exact hΨsymm.of_le hr2
-  -- the chart coefficients of `g`
   set G := g.chartInner x₀ with hG
   have hGc : ContDiffAt ℝ 2 G (κ x₀) :=
     ((g.contDiffOn_chartInner x₀).contDiffAt
@@ -97,7 +79,6 @@ theorem exists_contDiffOn_sq_dist_chart
     exact (h1.clm_apply h2).clm_apply h2
   have hQw₀ : Qf w₀ = 0 := by
     simp only [hQf, hΨw₀, hz₀, map_zero]
-  -- a compact neighbourhood of `x₀` carrying uniform normal charts
   obtain ⟨ε₀, hε₀, hball₀⟩ := Metric.isOpen_iff.mp (isOpen_extChartAt_target (I := I) x₀)
     (κ x₀) (mem_extChartAt_target x₀)
   set K₀ : Set M := κ.symm '' closedBall (κ x₀) (ε₀ / 2) with hK₀
@@ -107,7 +88,6 @@ theorem exists_contDiffOn_sq_dist_chart
     (isCompact_closedBall (κ x₀) (ε₀ / 2)).image_of_continuousOn
       ((continuousOn_extChartAt_symm x₀).mono hcb)
   obtain ⟨ρN, hρN, hN⟩ := g.exists_uniform_normal_charts hr hnorm hK₀c
-  -- the eventual conditions
   have hc1 : ∀ᶠ z in 𝓝 w₀, z ∈ Ψ.target := Ψ.open_target.mem_nhds hw₀tgt
   have hc2 : ∀ᶠ z in 𝓝 w₀, Ψ.symm z ∈ U₀ :=
     (Ψ.continuousAt_symm hw₀tgt).preimage_mem_nhds (by rw [hΨw₀]; exact hU₀.mem_nhds hz₀U)
@@ -120,7 +100,6 @@ theorem exists_contDiffOn_sq_dist_chart
   have hSn : S ∈ 𝓝 w₀ := by
     filter_upwards [hc1, hc2, hc3, hc4, hc5] with z h1 h2 h3 h4 h5
     exact ⟨h1, h2, h3, h4, h5⟩
-  -- the distance identity on `S`
   have hid : ∀ z ∈ S, dist (κ.symm z.1) (κ.symm z.2) ^ 2 = Qf z := by
     rintro z ⟨h1, h2, h3, h4, -⟩
     rw [mem_ball, hw₀, Prod.dist_eq, max_lt_iff] at h3

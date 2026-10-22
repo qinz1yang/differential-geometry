@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckCoreCurves
 import Mathlib.Order.Filter.AtTopBot.Basic
-
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 section
@@ -13,8 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 def spatialNeckCoreRadiusConstant (epsilon : ℝ) : ℝ :=
   13 / 12 * Real.sqrt 2 * Real.sqrt (Real.pi ^ 2 + (epsilon⁻¹) ^ 2)
@@ -96,7 +94,7 @@ theorem eventually_spatialNeck_core_subset_ball
   rw [Metric.mem_ball, dist_comm q (centers i)]
   exact ((W i).core_dist_le hEnorm hsmall hq).trans_lt hsmallRadius
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -105,7 +103,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -145,7 +143,7 @@ theorem SpatialNeckWitness.core_edist_le
       dsimp only [spatialNeckCoreRadiusConstant, spatialNeckScale]
       ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

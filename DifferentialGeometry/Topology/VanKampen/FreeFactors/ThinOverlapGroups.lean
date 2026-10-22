@@ -1,12 +1,13 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open CategoryTheory Set
 open DifferentialGeometry.Topology.VanKampen
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u
 open private exists_coherent_connectors conjugationFunctor coboundaryFunctor
   from DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
@@ -407,7 +408,7 @@ theorem thinOverlapMulEquiv_core (hU : IsOpen U) (hV : IsOpen V)
 theorem isFreeFactor_fundamentalGroup_thinOverlap [PathConnectedSpace U]
     (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (hthin : ∀ x y : ↥(U ∩ V), Subsingleton (Path.Homotopic.Quotient x y)) :
-    GC.Group.IsFreeFactor (FundamentalGroup U (coreBase U V x₀))
+    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup U (coreBase U V x₀))
       (FundamentalGroup X x₀.val) := by
   obtain ⟨q⟩ := nonempty_coherentCoreConnectors U V x₀ hthin
   exact ⟨FreeGroup (OverlapGenerator U V x₀), inferInstance,
@@ -415,4 +416,4 @@ theorem isFreeFactor_fundamentalGroup_thinOverlap [PathConnectedSpace U]
 
 end SimplyConnectedCap
 
-end GC.Topology
+end DifferentialGeometry.Topology

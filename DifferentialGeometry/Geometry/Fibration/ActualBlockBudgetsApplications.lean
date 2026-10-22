@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 
-/-!
-# Consumers of CGP02 (b): the budget of every block of the actual `𝓔⁰`
-
-On CGP01's actual map `cgpGlobalMap L.toLocalChartFamily Z` (`L : LocalChartFamilyQ`, `Z` the zero
-family), with the edge zero-extension margin, in the Riemannian norm `ν = √(g_x(v, v))`:
-
-* `cgp02_scale_tag_budget`: the scale block contributes at most `Λ ν`;
-* `cgp02_constant_radius_tag_budget`: every circle, slim, edge and zero block whose cutoff's closed
-  support contains `x` contributes at most `B ν`, `B = 2 + 80 P₀` (CGP02's constant-radius budget),
-  for `Δ ≥ 1`, `σ_s, σ_c, γ_c, ε_r ∈ [0, 1]`, `e ≤ 1/20`;
-* `cgp02_edgeMarker_tag_budget`: the `E'` block contributes at most `500 (n + 1) P₀² ν` on its closed
-  support, `n` the number of edge cutoffs whose closed support contains `x`
-  (CGP02's variable-block constant), for `100ΔΛ ≤ 1/100`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,7 +22,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Arithmetic
 
-/-- The slim budget is at most `2 + 80 P₀`. -/
 theorem slim_budget_le_KA2 {P Δ σ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1) :
     (1 + σ) + (89 * 10 ^ 4 * Δ + 1) * (P * (1 + σ) / (10 ^ 5 * Δ)) ≤ 2 + 80 * P := by
   have hc : (0 : ℝ) < 10 ^ 5 * Δ := by positivity
@@ -51,7 +35,6 @@ theorem slim_budget_le_KA2 {P Δ σ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0
       _ = 18 * P * (10 ^ 5 * Δ) := by ring
   linarith
 
-/-- The edge budget is at most `2 + 80 P₀`. -/
 theorem edge_budget_le_KA2 {P Δ σ γ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1)
     (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) :
     (1 + σ) + (9 * Δ + 1) * (P * ((1 + σ) + 100 / 99 * (1 + γ)) / Δ) ≤ 2 + 80 * P := by
@@ -65,7 +48,6 @@ theorem edge_budget_le_KA2 {P Δ σ γ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (h
       _ = 50 * P * Δ := by ring
   linarith
 
-/-- The zero budget is at most `2 + 80 P₀`. -/
 theorem zero_budget_le_KA2 {P ε e : ℝ} (hP : 1 ≤ P) (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
     (he : e ≤ 1 / 20) :
     (1 + ε) + (9 / 10 + 2 * e + 1) * (P * (1 + ε)) ≤ 2 + 80 * P := by
@@ -75,7 +57,6 @@ theorem zero_budget_le_KA2 {P ε e : ℝ} (hP : 1 ≤ P) (hε0 : 0 ≤ ε) (hε1
     mul_le_mul (by linarith) hA hA0 (by norm_num)
   linarith
 
-/-- The `E'` budget is at most `500 (n + 1) P₀²`. -/
 theorem edgeMarker_budget_le_KA2 {P Δ σ γ Λ n : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ)
     (hσ1 : σ ≤ 1) (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     (hn : 0 ≤ n) :
@@ -120,7 +101,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **The scale block of `𝓔⁰`**: `‖d(0, ρ)(v)‖ ≤ Λ ν`. -/
 theorem cgp02_scale_tag_budget
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΛ : 0 ≤ Λ) (x : X)
@@ -131,8 +111,6 @@ theorem cgp02_scale_tag_budget
   exact norm_mvfderiv_scaleBlock_le_riemannian (W := ℝ²) g hmetric hΛ L.lipschitz_scale
     ((L.contMDiff_scale x).mdifferentiableAt (by simp)) (hρ x).le v
 
-/-- **The constant-radius blocks of `𝓔⁰`** (circle, slim, edge, zero): at a point of the block's
-closed support, `‖d(block)(v)‖ ≤ (2 + 80 P₀) ν`. -/
 theorem cgp02_constant_radius_tag_budget
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ)
@@ -168,8 +146,6 @@ theorem cgp02_constant_radius_tag_budget
     · exact absurd rfl hiE
 
 open Classical in
-/-- **The `E'` block of `𝓔⁰`**: on its closed support, `‖d(block)(v)‖ ≤ 500 (n + 1) P₀² ν`,
-`n` the number of edge cutoffs whose closed support contains `x`. -/
 theorem cgp02_edgeMarker_tag_budget
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)

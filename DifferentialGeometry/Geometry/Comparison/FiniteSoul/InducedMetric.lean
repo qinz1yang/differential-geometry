@@ -4,31 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
-/-!
-# EXIT-51: the induced metric of a totally geodesic soul and its curvature (CMS3-CARRIER, G3)
-
-Frozen interface `exists_inducedMetric_sectional_eq` (D-CMS3 §13, review §14: correct; the immersion
-pullback metric and the finite Gauss identity are real proof leaves, disposition D10). On the smooth
-carrier `B` of a totally geodesic `C^r` soul (`r ≥ 4`, base contract with left inverse `R`), the
-induced metric `b^* g` has order `r − 2` and its sectional curvature is the sectional curvature of the
-ORIGINAL ambient metric `g` on the image planes (so `K ≥ 0` for LFR51). LFR47 is not re-applied.
-
-Route at `s₀` (slice chart `c` onto `A` at `b s₀`, `D = A.direction`, `J : D ↪ E`):
-* the chart coefficients of `b^* g` at `s₀` are the pullback of the restricted slice coefficients
-  `C_A z = C (a₀ + J z)|_{J D}` along `Φ₀ = proj_D ∘ (c ∘ b ∘ ψ⁻¹ − a₀)`, whose derivative is
-  invertible (injective because `dR ∘ db = id`; onto because `Φ₀ ∘ (ψ ∘ R ∘ c⁻¹ ∘ (a₀ + J ·)) = id`
-  near the base point, `finrank_eq_of_local_rightInverse`);
-* `CrossSpaceTransition.coefficientSectional_transition_cross` (F7-LFR11b) moves the curvature to
-  `C_A`;
-* total geodesy gives `Γ_C (J D, J D) ⊆ J D` along `A` (`projection_sliceChristoffelFinite_eq_zero`,
-  CMS3-PT), and the finite Gauss identity `coefficientSectional_affineSliceCoeff` moves it to `C`,
-  which is `g` read in the slice chart (`sectionalCurvature_eq_coefficientSectional`).
-
-Deviation (linter-forced): the frozen `[NeZero (finrank ℝ E)]`, `[CompactSpace B]`, `[T2Space B]` and
-`hbinj` are not used (injectivity follows from `R`); the verbatim statement is an `example` in
-`InducedMetricApplications.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,8 +16,6 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 open DifferentialGeometry.Analysis (affineSliceCoeff affineSliceCoeff_apply
   coefficientSectional_affineSliceCoeff coefficientSectional_transition_cross)
 
-/-- **Dimension from a local right inverse.** If `Φ₀ ∘ Ψ = id` near `z₀`, `Ψ z₀ = u₀`, both are
-differentiable there and `dΦ₀ (u₀)` is injective, the two model spaces have the same dimension. -/
 theorem finrank_eq_of_local_rightInverse {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Φ₀ : V → P} {Ψ : P → V} {u₀ : V} {z₀ : P} (hΨ : Ψ z₀ = u₀)
@@ -74,7 +47,6 @@ variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ EB] [IsManifold I ∞ M]
   [IsManifold 𝓘(ℝ, EB) ∞ B] in
-/-- `dR ∘ db = id` makes `db` injective. -/
 theorem injective_mfderiv_of_leftInverse_soulCarrier {n : ℕ∞ω} (hn : n ≠ 0) {b : B → M} {R : M → B}
     (hRb : ∀ s, R (b s) = s) {s : B} (hbs : ContMDiffAt 𝓘(ℝ, EB) I n b s)
     (hRs : ContMDiffAt I 𝓘(ℝ, EB) n R (b s)) : Injective (mfderiv 𝓘(ℝ, EB) I b s) := by
@@ -89,10 +61,8 @@ theorem injective_mfderiv_of_leftInverse_soulCarrier {n : ℕ∞ω} (hn : n ≠ 
   intro v w hvw
   rw [← key v, ← key w, hvw]
 
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ EB]
   [IsManifold 𝓘(ℝ, EB) ∞ B] in
-/-- Order bookkeeping for `4 ≤ r`. -/
 theorem soulCarrier_orders_of_four_le {k : ℕ∞} (hk : 4 ≤ k) :
     (3 : ℕ∞ω) ≤ ((k - 1 : ℕ∞) : ℕ∞ω) ∧ (2 : ℕ∞ω) ≤ ((k - 2 : ℕ∞) : ℕ∞ω) ∧
       ((k - 2 : ℕ∞) : ℕ∞ω) + 1 ≤ ((k - 1 : ℕ∞) : ℕ∞ω) ∧
@@ -155,9 +125,6 @@ private theorem soulCarrier_affineSliceCoeff_isCoercive
   exact lt_of_lt_of_le (mul_pos (mul_pos hκ (norm_pos_iff.mpr hJu)) (norm_pos_iff.mpr hJu))
     (hκu _)
 
-/-- **EXIT-51, pointwise curvature identity.** For any metric `gS` on the carrier with
-`gS = b^* g`, the sectional curvature of `gS` at `s₀` is the sectional curvature of `g` on the image
-plane. -/
 theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 4 ≤ r) (hD : g.geodesicFlowDomain = univ)
@@ -201,7 +168,6 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   set W : Set D := (fun z : D => a₀ + J z) ⁻¹' c.target with hWdef
   have hWo : IsOpen W := c.open_target.preimage (continuous_const.add J.continuous)
   have hWU : MapsTo (fun z : D => a₀ + J z) W c.target := fun z hz => hz
-  -- vanishing second fundamental form along the slice
   have htg' : ∀ z ∈ W, ∀ X u : D, ∃ Z : D,
       MetricKoszul.raisedKoszulOp (C (a₀ + J z)) (fderiv ℝ C (a₀ + J z)) (J X) (J u) = J Z := by
     intro z hz X u
@@ -215,7 +181,6 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     have h1 := (Submodule.starProjection_apply_eq_zero_iff Dᗮ).mp h0
     rw [Submodule.orthogonal_orthogonal] at h1
     exact ⟨⟨_, h1⟩, rfl⟩
-  -- the chart of the carrier
   set ψ := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, EB) 3 s₀ with hψ
   have hψs₀ : s₀ ∈ ψ.source := mem_extChartAt_source s₀
   have hψl : ∀ p ∈ ψ.source, ψ.symm (ψ p) = p := fun p hp => ψ.toPartialEquiv.left_inv hp
@@ -228,7 +193,6 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   refine Eq.trans ?_ (g.sectionalCurvature_eq_coefficientSectional
     (le_trans (by norm_num) (le_self_add.trans' h3r)) c3 hx₀c
     (mfderiv 𝓘(ℝ, EB) I b s₀ v) (mfderiv 𝓘(ℝ, EB) I b s₀ w)).symm
-  -- the transition map `Φ₀`
   set U : Set EB := ψ.target ∩ ψ.symm ⁻¹' (b ⁻¹' c.source) with hUdef
   have hUo : IsOpen U :=
     ψ.symm.contMDiffOn.continuousOn.isOpen_inter_preimage ψ.open_target
@@ -291,7 +255,6 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
       rw [affineSliceCoeff_apply, hΦeq y hy]
     refine e1.trans (e2.trans ((congrArg₂ (fun a a' => C (Φ y) a a') hX.symm hY.symm).trans
       e3.symm))
-  -- invertibility of `dΦ₀`
   have hDbinj : ∀ s, Injective (mfderiv 𝓘(ℝ, EB) I b s) := fun s =>
     injective_mfderiv_of_leftInverse_soulCarrier hn10 hRb (hb s) (hR _ (hbS' s))
   have hinj : ∀ y ∈ U, Injective (fderiv ℝ Φ₀ y) := by
@@ -408,9 +371,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **EXIT-51** (`4 ≤ r`): the frozen statement minus the unused `[NeZero (finrank ℝ E)]`,
-`[CompactSpace B]`, `[T2Space B]`, `hbinj` (verbatim form: `InducedMetricApplications.lean`). The
-induced metric is `finiteImmersionPullbackMetric g b` of order `r − 2`. -/
 theorem exists_inducedMetric_sectional_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 4 ≤ r)

@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 universe u v w z v' w'
 variable {T : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -81,4 +81,4 @@ theorem exists_two_full_product_limits
     hJ.comp hα.tendsto_atTop, hεzero.comp hα.tendsto_atTop,
     hP, hτ, hQ, hη, (fun i => f (α i)), g, h, hcontrol⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

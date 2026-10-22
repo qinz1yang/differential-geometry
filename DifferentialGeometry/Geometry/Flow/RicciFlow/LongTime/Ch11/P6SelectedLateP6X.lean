@@ -1,38 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureLateP6LT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionP6X
 
-/-!
-# 换底座：event 内部类 selected 坏序列 ⇒ late 主形 ⇒ False（O-CH11-P6SEL G5，后缀 `_P6X`）
-
-简报 08:0x 补充：P6LATE 的 late 主形 `false_of_selection_eventSlab_late_P6LT` 落地后把 G1
-`false_of_selected_eventInterior_P6X` 的底座换掉（结构不变）。本文件 = G1 的 late 版：
-* `j t yG hjt htj hσ hyG hRn` ⇐ 位置类 `hpos`（`eventInterior_data_P6X`）；
-* `hqR` ⇐ `hRlt : n+1 < R n`（子列重索引）+ `hQR : Q n < R n`；
-* `hnotK`（late 展开形，固定 `recordsK`）⇐ **`hcwpL`**（"late cap-window 点 ⇒ Good"）+ `hsel`；
-* `hT₀` ⇐ `hwin` + `hT₀a : T₀ ≤ aSeed`（late 阈值取在种子时刻之前；`aSeed_k ≥ t_k/2 → ∞`）；
-* 切片收 `hbcad`（P6ANCH2 08:1x 请求；`hbcad_of_slice_data_P6M2` 供给），不再收 `hslice`；
-  外层常数 `η₃ Cup Lc` 消失；K 层 HI 用时刻 0 `a₀`（不绑 `P₀ g₀`，D-17 rescale 后的 history 可喂）。
-陈述由 build-logs/scratch/O-CH11-P6SEL/mk_late.py 从 late 主形 binder 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **event 内部类 selected 坏序列 ⇒ late 主形 ⇒ False（`_P6X`）**：见文件头。 -/
 theorem false_of_selected_eventInterior_late_P6X :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -77,7 +62,7 @@ theorem false_of_selected_eventInterior_late_P6X :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (hT₀a : ∀ n, T₀ n ≤ (aSeed n : ℝ)) →
@@ -166,4 +151,4 @@ theorem false_of_selected_eventInterior_late_P6X :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

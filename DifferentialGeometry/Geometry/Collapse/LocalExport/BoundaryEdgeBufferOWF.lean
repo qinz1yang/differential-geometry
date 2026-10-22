@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeLevelDiskEFE
 
-/-!
-# O-WF G6a: EDP03's original buffer and the original zero disk on the revised edge charts
-
-Boundary twins (on a complete, proper carrier; no compactness) of the closed
-`edp03_buffer` (`Fibration/ActualEdgeBuffer.lean`) and
-`LocalChartPacketsC14.edge_smoothDisk_EFE` (`Fibration/ActualEdgeLevelDiskEFE.lean`), for the
-revised edge family `edgeB` of `LocalPacketsOnB` / `LocalPacketsOnBF`:
-
-* `LocalPacketsOnB.isOpen_edgeBSource_OWF`: the original source
-  `Y_j = {p ∈ B(j, 100Δρ(j)) : |η_j| < 5Δ, t < 5Δ}` is open.
-* `LocalPacketsOnB.edgeB_buffer_OWF` (EDP03): `Y_j ⊆ B(j, 8Δρ(j))`; `η_j` and `H₀` smooth on
-  `Y_j`; at every point of `Y_j` a vector of `g`-length `ρ(j)` with `dη_j > .99`; a compact
-  `Q_j ⊆ Y_j` with `{|η_j| < 4.2Δ, t < 4.2Δ}` (EBuf, slightly enlarged) in its interior. The
-  compactness of the closed buffer comes from `[ProperSpace X]` (the boundary carrier `W°` is
-  proper by Hopf–Rinow).
-* `LocalPacketsOnBF.edgeB_smoothDisk_OWF`: the original zero fibre `{η_j = 0, H₀ ≤ 4Δ}` of
-  `B(j, 100Δρ(j))` is the range of a smooth embedding of `ClosedCell 2`, boundary circle onto the
-  rim `{H₀ = 4Δ}` (LC84's disk packet `edgeDiskB`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +10,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The revised edge coordinate `η_j` is continuous on the carrier. -/
 theorem LocalPacketsOnB.continuous_edgeBCoord_OWF
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ F.edgeB.centres) :
@@ -70,14 +49,12 @@ theorem LocalPacketsOnB.continuous_edgeBCoord_OWF
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact C.lipschitz.continuous
 
-/-- The normalized height `t = F/ρ` of the revised edge family is continuous. -/
 theorem LocalPacketsOnB.continuous_edgeBHeight_OWF
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) :
     Continuous (fun y => F.edgeB.smoothing y / ρ y) :=
   F.edgeB.lipschitz_smoothing.continuous.div F.lipschitz_scale.continuous (fun y => (hρ y).ne')
 
-/-- **The original source `Y_j` is open.** -/
 theorem LocalPacketsOnB.isOpen_edgeBSource_OWF
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ F.edgeB.centres) :
@@ -86,7 +63,6 @@ theorem LocalPacketsOnB.isOpen_edgeBSource_OWF
   isOpen_ball.inter ((isOpen_lt (continuous_abs.comp (F.continuous_edgeBCoord_OWF hj))
     continuous_const).inter (isOpen_lt F.continuous_edgeBHeight_OWF continuous_const))
 
-/-- **EDP03 on a revised edge chart** (see the module docstring). -/
 theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
@@ -114,7 +90,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
   have hY8 : Y ⊆ ball j (8 * Δ * ρ j) := fun p hp =>
     (hencl (by norm_num) le_rfl hp.1 hp.2.1.le hp.2.2.le).1
   refine ⟨hY8, (F.edgeB.contMDiffOn_coord_BAUGA hj).mono fun p hp => hp.1, ?_, ?_, ?_⟩
-  · -- `H₀ = Δψ(t/Δ)` is smooth on `Y`
+  ·
     intro p hp
     refine ContMDiffAt.contMDiffWithinAt ?_
     rcases lt_or_ge (F.edgeB.smoothing p / ρ p) Δ with hlow | hhigh
@@ -133,7 +109,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
       rw [hH]
       exact contMDiffAt_const.mul
         (contDiff_edgeSublevelProfile.comp_contMDiffAt (ht.div_const Δ))
-  · -- `dη_j > .99` on a unit vector of `ρ(j)⁻²g`
+  ·
     intro p hp
     have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hrj hp.1
     have hcen := F.edgeB.chart_center j hj
@@ -180,7 +156,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     · refine lt_of_le_of_lt ?_ hlt
       rw [le_sub_iff_add_le, le_div_iff₀ (by positivity)]
       nlinarith
-  · -- the compact buffer `Q_j`
+  ·
     let Qb : Set X := {p | dist p j ≤ 7 * Δ * ρ j ∧ |F.edgeB.coord_BAUGA j p| ≤ 21 / 5 * Δ ∧
       F.edgeB.smoothing p / ρ p ≤ 21 / 5 * Δ}
     have hQc : IsClosed Qb :=
@@ -206,8 +182,6 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     exact interior_maximal (fun y (hy : y ∈ O) => (⟨hy.1.le, hy.2.1.le, hy.2.2.le⟩ : y ∈ Qb)) hO
       hpO
 
-/-- **The original LFR28 zero disk of a revised edge chart as a smooth embedding** onto the WHOLE
-original zero fibre `{η_j = 0, H₀ ≤ 4Δ}` of `B(j, 100Δρ(j))`, boundary circle onto the rim. -/
 theorem LocalPacketsOnBF.edgeB_smoothDisk_OWF
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) {j : X} (hj : j ∈ F.edgeB.centres) :

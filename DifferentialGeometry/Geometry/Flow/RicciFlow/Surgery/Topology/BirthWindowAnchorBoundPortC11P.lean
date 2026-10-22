@@ -1,20 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthAnchorDistance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthAnchorDistancePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
-
-/-!
-# O-CH11-FIX3 port of astra `BirthWindowAnchorBound`（`PortC11P`）
-
-来源：donor
-`DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/BirthWindowAnchorBound.lean`
-（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。修补（elaboration only；no statement / definition /
-proof idea altered）：
-* `open private RetainedCoreHistory.exists_spatialCanonicalWitness_before_birth
-  RetainedCoreHistory.curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched from …` 的模块名
-  `BirthTimeZeroBound` → `BirthTimeZeroBoundPortC11P`（private 名字在 port 模块里）；
-* 两处调用写全名 `RetainedCoreHistory.…`（短名不再解析到 opened private 声明）。
-
-原路径 `BirthWindowAnchorBound` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 
@@ -25,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metri
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -76,9 +61,6 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact in
 include hεcone hκ hρ hphi hinit hrec hq hbirth hne hpar hscale hpinch
   hlast hslabs hnc in
-/-- Actual traced regions at every smaller depth produce one scalar anchor
-bound, uniform in both depth and spatial radius, along a further subsequence.
-The closed birth metric and all backward traces belong to the supplied history. -/
 theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     {σ : ℕ → ℕ} (hσ : StrictMono σ) {Tstar : ℝ} (hT : 0 < Tstar)
@@ -248,12 +230,8 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     (fun k => (hblock k).mono fun _ hn => hn.2.2.2.1) hf F Cd hcan hPc hV hφF
     (fun k => (hcτ k).le) hcmono hcT hψ₁ hconvG hC₀ hT' hT'T hA
 
-
 include hεcone hκ hρ hphi hinit hrec hq hbirth hne hpar hscale hpinch
   hlast hslabs hnc in
-/-- The actual positive-depth producer and maximal-depth selector yield either
-all depths, or a maximal finite family with its uniform scalar anchor bound.
-No traced-depth family or anchor bound is assumed by this receiving theorem. -/
 theorem exists_subseq_all_depth_or_maximal_window_at_birth
     (hε : 0 < ε) (hεX : ε ≤ crossingNeckAccuracy.{u})
     (hεW : ε ≤ crossingWindowNeckAccuracy.{u})
@@ -316,4 +294,4 @@ theorem exists_subseq_all_depth_or_maximal_window_at_birth
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

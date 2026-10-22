@@ -1,9 +1,8 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondDerivativeBound
+
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -30,7 +29,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
 
 theorem rawConnLap_three_l2Inner_covGrad_eq
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -95,7 +93,6 @@ private lemma second_order_garding_real
   have hgrad : C * nGrad ^ 2 ≤ C * ((nLap ^ 2 + nT ^ 2) / 2) :=
     mul_le_mul_of_nonneg_left (horder.trans hyoung) hC
   nlinarith [sq_nonneg nT]
-
 
 theorem secondCovGrad_l2NormSq_le_rawConnLap_add_self
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)

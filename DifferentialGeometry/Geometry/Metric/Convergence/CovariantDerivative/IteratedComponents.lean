@@ -1,19 +1,18 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-
 import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
 import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSectionsLocal
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -1520,4 +1519,4 @@ theorem exists_iterated_covariant_tensor_bound_of_koszul_contraction {u : Set M}
     inverse_contraction_affine_recurrence_constant_nonneg C0 (|c₁| + |c₂| + |c₃|) K m,
     iterated_covariant_tensor_bound_of_koszul_contraction hu frame chr hframe hchr c₁ c₂ c₃ P₁ P₂ P₃ C0 K m⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

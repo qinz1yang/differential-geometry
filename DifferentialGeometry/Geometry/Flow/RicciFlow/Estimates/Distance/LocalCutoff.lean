@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+
 noncomputable section
 
 open Bundle Filter Set
@@ -14,7 +15,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -485,7 +486,6 @@ private theorem eventually_distance_cutoff_eq_one
   rw [← ENNReal.ofReal_mul ha] at hmul
   exact hmul.trans (by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hp.le)
 
-
 theorem exists_distance_cutoff_lower_support_at
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) {t R K : ℝ} (ht : t ∈ D.regular)
@@ -641,4 +641,4 @@ theorem distance_cutoff_lower_support_with_gradient_ratio
     change _ ≤ (deriv Analysis.CutoffProfile.value (a * d.toReal)) ^ 2 * a ^ 2 at hφg
     nlinarith only [hφg, hscaled]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

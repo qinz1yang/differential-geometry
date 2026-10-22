@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff _root_.Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -75,7 +75,6 @@ theorem SpatialNeckSideData.exists_scalar_bounded_subsequence
     exact (D (phi 0)).outward_scalar_le (D (phi (n + 1))) hEnorm hsmall hsec
       (hcores (hphi (Nat.succ_pos n)).ne) (horder n)
 
-
 theorem exists_scalarBounded_spatialNeck_subsequence
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
@@ -116,4 +115,4 @@ theorem not_tendsto_scalar_of_disjoint_escaping_necks
   rintro _ ⟨n, rfl⟩
   exact hbound n
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

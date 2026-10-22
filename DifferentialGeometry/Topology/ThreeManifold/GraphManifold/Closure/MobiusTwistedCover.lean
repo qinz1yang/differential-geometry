@@ -4,21 +4,14 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 
-/-!
-# Circle-fibration descent through an actual twisted Möbius double cover
-
-The base two-sheet cover and local trivializations are derived from actual smooth
-cover maps. The fibre involution is inversion, and no target trivialization is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -394,4 +387,4 @@ theorem exists_circleFibration_of_mobiusCover
   intro p
   exact twistedCoverProjection_apply Ψ honto hrel p
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

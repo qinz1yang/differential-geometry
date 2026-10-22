@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -92,6 +92,6 @@ theorem metricScalarAt_zero_eq_one_of_scalar_at_base_one
 
 end ShrinkingCylinderCover
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

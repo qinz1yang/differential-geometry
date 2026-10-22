@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CotangentNorm
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq)
@@ -79,8 +79,8 @@ private theorem connection_sq_bound (g h : SmoothRiemannianMetric I M) (x : M)
     have hpair (g₁ g₂ : SmoothRiemannianMetric I M) :
         CovariantDerivative.difference (metricCov g₁) (metricCov g₂) x u w =
           (metricCov g₁).toFun Y x w - (metricCov g₂).toFun Y x w := by
-      simpa only [PDE.DeTurck.connectionDifference, metricCov, LeviCivita, hY] using
-        PDE.DeTurck.connectionDifference_apply g₁ g₂ (Y.mdifferentiableAt (x := x)) w
+      simpa only [RicciFlow.DeTurck.connectionDifference, metricCov, LeviCivita, hY] using
+        RicciFlow.DeTurck.connectionDifference_apply g₁ g₂ (Y.mdifferentiableAt (x := x)) w
     rw [hpair, hpair]; abel
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
   have hinv := metricInverseInBasis_of_orthonormal g basis hON
@@ -100,9 +100,9 @@ private theorem connection_sq_bound (g h : SmoothRiemannianMetric I M) (x : M)
   simpa only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, connectionDifferenceSq_def,
     show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian
@@ -221,9 +221,9 @@ private theorem forward_unique_of_bounded_density_of_ricci_nonnegative [Connecte
     rw [mul_pow, ← pow_mul, Nat.mul_comm k, pow_mul]
     ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set _root_.Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -345,9 +345,9 @@ private theorem forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
     Ico_subset_Icc_self _ ht
   rw [closure_Ico hab.ne]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
@@ -415,4 +415,4 @@ theorem forward_unique_on_slab_of_ricci_nonnegative
   simpa only [Diffeomorph.pullbackMetricCross_trans, Diffeomorph.self_trans_symm,
     Diffeomorph.pullbackMetricCross_refl] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

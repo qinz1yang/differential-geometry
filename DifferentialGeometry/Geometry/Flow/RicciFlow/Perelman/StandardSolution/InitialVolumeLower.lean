@@ -14,12 +14,12 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Riemannian
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def initialReducedVolumeLowerCoeff (n : ℕ) (H K c : ℝ) : ℝ :=
   let r₀ := min (c / 2) (intrinsicNormalMetricRadius n K)
@@ -108,7 +108,7 @@ theorem initial_reducedVolume_lower_connected
       intrinsicInjectivityRadiusOf (I := I) (S.base.metric 0) hcomplete p)
     (x : M) :
     ENNReal.ofReal (initialReducedVolumeLowerCoeff (Module.finrank ℝ E) H K c) ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T x T := by
+      DifferentialGeometry.RicciFlow.redVolume S T x T := by
   let n := Module.finrank ℝ E
   let r₀ := min (c / 2) (intrinsicNormalMetricRadius n K)
   let C := compactCurvatureControlTime n K
@@ -187,7 +187,7 @@ theorem initial_reducedVolume_lower_connected
   have hset := redVolume_set_lower S T x T L hT hU hL
   have hset' : riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0) U *
       ENNReal.ofReal ((4 * Real.pi * T) ^ (-(n : ℝ) / 2) * Real.exp (-L)) ≤
-        DifferentialGeometry.PDE.RicciFlow.redVolume S T x T := by
+        DifferentialGeometry.RicciFlow.redVolume S T x T := by
     simpa only [sub_self] using hset
   have hmass : omega * m ≤ (omega * R ^ n) * (4 * Real.pi * T) ^ (-(n : ℝ) / 2) := by
     nlinarith only [mul_le_mul_of_nonneg_left hfloor homega.le]
@@ -208,8 +208,8 @@ theorem initial_reducedVolume_lower_connected
     _ ≤ riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0) U *
         ENNReal.ofReal ((4 * Real.pi * T) ^ (-(n : ℝ) / 2) * Real.exp (-L)) :=
       mul_le_mul_left hball _
-    _ ≤ DifferentialGeometry.PDE.RicciFlow.redVolume S T x T := hset'
+    _ ≤ DifferentialGeometry.RicciFlow.redVolume S T x T := hset'
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

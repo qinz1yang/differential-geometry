@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.C
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.ChartBound
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
     tensorInnerPointwise_nonneg)
@@ -16,7 +17,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators

@@ -8,7 +8,6 @@ import Mathlib.Geometry.Manifold.ChartedSpace
 
 open scoped Manifold Topology
 
-
 namespace DifferentialGeometry.Topology.Morse
 
 noncomputable section
@@ -756,8 +755,6 @@ theorem contDiffOn_levelSetChartInvValueRaw {m : ℕ} (g : MorseModel (m + 1) �
       (fun z : MorseModel m => levelSetReindex e (ψ.symm (a, z))) z
     exact hlin.comp z h₁)
 
-
-
 theorem levelSetChart_transition_contDiffAt {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) {x₁ x₂ : LevelSetSpace g a}
     (hr₁ : fderiv ℝ g x₁.1 ≠ 0) (hr₂ : fderiv ℝ g x₂.1 ≠ 0) {z : MorseModel m}
@@ -858,9 +855,6 @@ theorem levelSetChart_transition_contDiffOn {m : ℕ} (g : MorseModel (m + 1) �
       (levelSetChart g a x₂ hg hr₂)).open_source]
   intro z hz
   exact levelSetChart_transition_contDiffAt g a hg hr₁ hr₂ hz
-
-
-
 
 @[reducible]
 noncomputable def levelSetChartedSpace {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -1328,7 +1322,6 @@ theorem mem_sublevelBoundaryChart_target_iff {m : ℕ} (g : MorseModel (m + 1) �
         (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).ψ.target :=
   Iff.rfl
 
-
 theorem mem_sublevelBoundaryChart_source {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : SublevelSpace g a) (hx : g x.1 = a)
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
@@ -1381,7 +1374,6 @@ theorem sublevelBoundaryChart_extend_last_zero {m : ℕ} (g : MorseModel (m + 1)
   rw [d.he, levelSetReindex_swap_swap]
   simp [levelSetSplit]
   linarith
-
 
 noncomputable def sublevelBoundaryChartUnderlying {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x₁ x₂ : SublevelSpace g a) (hx₁ : g x₁.1 = a) (hx₂ : g x₂.1 = a)
@@ -1494,7 +1486,6 @@ theorem contDiffAt_sublevelBoundaryChartUnderlying {m : ℕ} (g : MorseModel (m 
     (levelSetSplit m).toContinuousLinearEquiv.contDiff.contDiffAt
   exact (hsplit.comp z (hpf.prodMk hsub)).congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun _ => rfl)
-
 
 noncomputable def morseHalfSpaceShift {m : ℕ} (c : ℝ) (x : MorseModel (m + 1)) :
     MorseModel (m + 1) :=
@@ -1675,7 +1666,6 @@ noncomputable def sublevelInteriorChart {m : ℕ} (g : MorseModel (m + 1) → �
           simp only [dite_eq_left (show dist (morseHalfSpaceShift (-c)
             ((z : MorseHalfSpace m) : MorseModel (m + 1))) x.1 < ρ from z.2)]) }
 
-
 theorem mem_sublevelInteriorChart_source {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : SublevelSpace g a) (hx : g x.1 < a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) :
     x ∈ (sublevelInteriorChart g a x hx hg).source := by
@@ -1688,7 +1678,6 @@ theorem mem_sublevelInteriorChart_source {m : ℕ} (g : MorseModel (m + 1) → �
   change dist x.1 x.1 < ρ
   rw [dist_self]
   exact hρ.1
-
 
 @[reducible]
 noncomputable def sublevelChartedSpace {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -1708,7 +1697,6 @@ noncomputable def sublevelChartedSpace {m : ℕ} (g : MorseModel (m + 1) → ℝ
       exact mem_sublevelInteriorChart_source g a x
         (lt_of_le_of_ne (show g x.1 ≤ a from x.2) hx) hg
   chart_mem_atlas := fun x => ⟨x, rfl⟩
-
 
 theorem range_morseModelWithCornersHalfSpace (m : ℕ) :
     Set.range (morseModelWithCornersHalfSpace m) = {x : MorseModel (m + 1) | 0 ≤ x (Fin.last m)} := by
@@ -1833,7 +1821,6 @@ theorem frontier_morseHalfSpace_range (m : ℕ) :
       rw [hx]
       norm_num
 
-
 theorem sublevelInteriorChart_extend_last_pos {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : SublevelSpace g a) (hx : g x.1 < a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) :
     0 < (sublevelInteriorChart g a x hx hg).extend (morseModelWithCornersHalfSpace m) x
@@ -1871,7 +1858,6 @@ theorem sublevelInteriorChart_extend_last_pos {m : ℕ} (g : MorseModel (m + 1) 
   have hxlow : -(‖x.1‖) ≤ x.1 (Fin.last m) := (abs_le.mp hnormx).1
   dsimp [c]
   linarith [hρ.1, hxlow]
-
 
 theorem sublevelBoundary_iff_mem_levelSet {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : ∀ x : MorseModel (m + 1), g x = a → fderiv ℝ g x ≠ 0)
@@ -1916,7 +1902,6 @@ theorem sublevelBoundary_iff_mem_levelSet {m : ℕ} (g : MorseModel (m + 1) → 
     change (sublevelBoundaryChart g a x hx hg (hreg x.1 hx)).extend
         (morseModelWithCornersHalfSpace m) x (Fin.last m) = 0
     exact hzero
-
 
 theorem sublevelBoundaryChart_apply_levelSetSplit {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : SublevelSpace g a) (hx : g x.1 = a) (hg : ContDiff ℝ (⊤ : ℕ∞) g)
@@ -2185,7 +2170,6 @@ theorem sublevelBoundaryChart_transition_reduce {m : ℕ} (g : MorseModel (m + 1
     sublevelBoundaryChartUnderlying g a x₁ x₂ hx₁ hx₂ hg hr₁ hr₂ y
   simp [sublevelBoundaryChartUnderlying, z, t, y', e₁, e₂, d₁, d₂, ψ₁, ψ₂]
 
-
 theorem contDiffOn_sublevelBoundaryChart_transition {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) {x₁ x₂ : SublevelSpace g a}
     (hx₁ : g x₁.1 = a) (hx₂ : g x₂.1 = a)
@@ -2402,7 +2386,6 @@ theorem sublevelBoundaryChart_transition_mem_contDiffGroupoid {m : ℕ}
         rfl]
     exact contDiffOn_sublevelBoundaryChart_transition g a hg hx₂ hx₁ hr₂ hr₁
 
-
 noncomputable def sublevelInteriorRadius {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : SublevelSpace g a) (hx : g x.1 < a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) : ℝ :=
   Classical.choose (Metric.mem_nhds_iff.mp ((isOpen_Iio.preimage hg.continuous).mem_nhds hx))
@@ -2535,7 +2518,6 @@ theorem sublevelInteriorInterior_transition_reduce {m : ℕ} (g : MorseModel (m 
     morseHalfSpaceShift c₂ (morseHalfSpaceShift (-c₁) y)
   rw [hsymm₁]
 
-
 theorem contDiff_morseHalfSpaceShift {m : ℕ} (c : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) (fun x : MorseModel (m + 1) => morseHalfSpaceShift c x) := by
   change ContDiff ℝ (⊤ : ℕ∞) (fun x : MorseModel (m + 1) =>
@@ -2560,7 +2542,6 @@ theorem contDiff_sublevelInteriorBoundaryTransitionUnderlyingCross {m : ℕ}
   unfold sublevelInteriorBoundaryTransitionUnderlyingCross
   exact (contDiff_sublevelBoundaryChartValue f a x₂ hx₂ hf hr₂).comp
     (contDiff_morseHalfSpaceShift (-sublevelInteriorShift g a x₁ hx₁ hg))
-
 
 private theorem contDiffWithinAt_sublevelInteriorIdentity {m : ℕ}
     (g f : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -2772,7 +2753,6 @@ theorem sublevelSetEq_boundary_imp_boundary_of_le {m : ℕ} (g f : MorseModel (m
     rwa [← hfx] at hy
   have hder : fderiv ℝ f x = 0 := hmax.fderiv_eq_zero
   exact (hreg_f x hfx) hder
-
 
 noncomputable def sublevelInteriorTransitionUnderlying {m : ℕ} (c₁ c₂ : ℝ) :
     MorseModel (m + 1) → MorseModel (m + 1) :=
@@ -4476,7 +4456,6 @@ theorem contMDiffAt_sublevelBoundaryInteriorMap {m : ℕ} (g : MorseModel (m + 1
     rw [OpenPartialHomeomorph.extend_coe_symm]
     filter_upwards [hred] with z hz
     simpa only [Function.comp_apply] using hz
-
 
 theorem contMDiff_sublevelMap {m : ℕ} (g₁ g₂ : MorseModel (m + 1) → ℝ)
     (a₁ a₂ : ℝ) (hg₁ : ContDiff ℝ (⊤ : ℕ∞) g₁) (hg₂ : ContDiff ℝ (⊤ : ℕ∞) g₂)

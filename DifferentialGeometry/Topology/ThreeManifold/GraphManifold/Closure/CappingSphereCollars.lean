@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 import DifferentialGeometry.Topology.ThreeManifold.CoreBoundaryCollar
 
-/-!
-Full normalized signed sphere collars with their actual positive-side capped-core formula.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def sphereNormalScale (δ : ℝ) (hδ : 0 < δ) : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ where
   toFun s := δ * s
@@ -73,4 +69,4 @@ theorem exists_cappingSphereSignedCollar
     rw [l.toPartialDiffeomorph_apply (z, ⟨a.radius * s, hleft, hright⟩)]
     exact ha (z.down, ⟨a.radius * s, hleft, hright⟩) (mul_nonneg a.radius_pos.le hs)
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

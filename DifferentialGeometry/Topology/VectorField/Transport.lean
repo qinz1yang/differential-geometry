@@ -29,7 +29,6 @@ theorem contMDiffAt_mpullback_partialDiffeomorph
   exact (hTg.comp x (hV.comp x (hf.of_le (le_self_add.trans hmn)))).congr_of_eventuallyEq
     (mpullback_partialDiffeomorph_graph f hn V hx)
 
-
 theorem contMDiffOn_mpullback_partialDiffeomorph
     [IsManifold I 1 M] [IsManifold J 1 N] {m n : ℕ∞ω}
     (f : PartialDiffeomorph I J M N n) (hmn : m + 1 ≤ n)
@@ -79,7 +78,6 @@ theorem mpullback_partialDiffeomorph_isolated_iff {n : ℕ∞ω}
     intro hz
     exact f.injOn hys hx
       (hy ((mpullback_partialDiffeomorph_eq_zero_iff f hn V hys).mp hz))
-
 
 theorem mpullback_partialDiffeomorph_congr_germ {n : ℕ∞ω}
     (f : PartialDiffeomorph I J M N n)

@@ -9,18 +9,11 @@ noncomputable section
 open Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
-
-/-!
-CH12-CX10, review CH12-R2 Q4(b), D-R2-6, at source commit 7219cf77d.
-The normalized ambient ball of radius 30 is first captured in the closed
-cylinder slab [-60,60]. Its volume is then bounded by the volume of that slab.
-Neither completeness of the ambient metric nor a volume lower bound is used.
--/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -39,7 +32,6 @@ private theorem cylinder_metric_zero_eq_round_CX10 (C : CylinderReference) :
   rfl
 
 omit [SigmaCompactSpace M] in
-/-- A fixed ambient ball is contained in a compact, controlled chart window. -/
 theorem spatialNeck_ball_capture_CX10 (nk : SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30 ⊆
@@ -51,7 +43,6 @@ theorem spatialNeck_ball_capture_CX10 (nk : SpatialNeck g eps p)
   simpa only [show (60 : ℝ) / 2 = 30 by norm_num] using
     nk.ball_subset_closed_slab (by norm_num : (0 : ℝ) < 60) hbuffer
 
-/-- The normalized neck ball has a definite deficit relative to Euclidean volume. -/
 theorem spatialNeck_normalized_volume_deficit_CX10 (nk : SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     ballVolume (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30 ≤
@@ -100,7 +91,6 @@ theorem spatialNeck_normalized_volume_deficit_CX10 (nk : SpatialNeck g eps p)
       dsimp [euclideanThreeUnitBallVolume]
       nlinarith [Real.pi_pos]
 
-/-- The same deficit at the physical scalar-curvature scale. -/
 theorem spatialNeck_volume_deficit_CX10 (nk : SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     ballVolume g p (30 / Real.sqrt (metricScalarAt g p)) ≤
@@ -127,4 +117,4 @@ theorem spatialNeck_volume_deficit_CX10 (nk : SpatialNeck g eps p)
   exact (ENNReal.mul_le_mul_iff_right (pow_ne_zero _ (ENNReal.ofReal_pos.mpr hs).ne')
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)).mp h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

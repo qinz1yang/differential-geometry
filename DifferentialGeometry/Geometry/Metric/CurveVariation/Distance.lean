@@ -97,5 +97,4 @@ theorem riemannianEDistOf_comp_le_of_local_riemannianCurveVariation_of_ne_zero [
     exact le_top
   · exact riemannianEDistOf_comp_le_of_local_riemannianCurveVariation_of_ne_top g h f L hloc hfin
 
-
 end DifferentialGeometry.Geometry

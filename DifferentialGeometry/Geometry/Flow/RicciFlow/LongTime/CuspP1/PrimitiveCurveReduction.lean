@@ -3,21 +3,11 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 
-/-!
-# Primitive curve on the torus: algebraic reduction (lane CP1-P)
-
-`hprim` of `exists_primitive_meridian_top_CPQ` is reduced to the single planar-topology statement
-"an embedded essential loop on `Torus` has coprime coordinates in `H₁ = ℤ²`" (`hcop` below).
-This file proves the pure algebra: coprime vector => automorphism of `ℤ²` sending it to `(1,1)`,
-and the transport through the base-point change `π₁(Torus,(1,1)) ≅ π₁(Torus, γ 0)`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-namespace GC.LongTime.CuspP1
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Bezout automorphism of `ℤ × ℤ` sending a coprime `(p,q)` to `(1,1)`. -/
 def coprimeNormalizer_CPP (p q a b : ℤ) (hab : a * p + b * q = 1) :
     Multiplicative ℤ × Multiplicative ℤ ≃* Multiplicative ℤ × Multiplicative ℤ :=
   { toFun := fun z =>
@@ -61,18 +51,16 @@ theorem coprimeNormalizer_CPP_apply (p q a b : ℤ) (hab : a * p + b * q = 1) :
     apply congrArg Multiplicative.ofAdd
     ring
 
-/-- REDUCTION.  `hprim` follows from the planar-topology input `hcop`: for an embedded essential
-loop, the `ℤ²`-class (read through any path from `(1,1)`) has coprime coordinates. -/
 theorem primitive_of_coprime_CPP
-    (hcop : ∀ γ : freeLoop GC.Endpoint.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
+    (hcop : ∀ γ : freeLoop DifferentialGeometry.Topology.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
       ∀ β : Path ((1 : Circle), (1 : Circle)) (γ 0),
         IsCoprime
           (torusFundamentalGroup
             (fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1))).1.toAdd
           (torusFundamentalGroup
             (fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1))).2.toAdd) :
-    ∀ γ : freeLoop GC.Endpoint.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
-      ∃ e : FundamentalGroup GC.Endpoint.Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
+    ∀ γ : freeLoop DifferentialGeometry.Topology.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
+      ∃ e : FundamentalGroup DifferentialGeometry.Topology.Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1) := by
   intro γ hγ hn
   obtain ⟨β⟩ : Nonempty (Path ((1 : Circle), (1 : Circle)) (γ 0)) :=
@@ -90,4 +78,4 @@ theorem primitive_of_coprime_CPP
   exact (congrArg (coprimeNormalizer_CPP _ _ a b hab) this).trans
     (coprimeNormalizer_CPP_apply _ _ a b hab)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

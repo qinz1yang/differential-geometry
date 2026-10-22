@@ -14,10 +14,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 
 universe u v
@@ -49,7 +49,6 @@ private theorem exists_maximal_disjoint_subfamily
       (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.insert_subset his hts), hnew⟩)
     rw [Finset.card_insert_of_notMem hit] at hbound
     exact Nat.not_succ_le_self _ hbound
-
 
 theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -191,7 +190,6 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
       exact (not_lt_of_ge hxlow) (hA.trans_le (hscalar x (interior_subset (hsub hxV))).1)
     exact ⟨hdisjoint, (hdisjoint.mono_right interior_subset).closure_left isOpen_interior⟩
 
-
 theorem exists_spatial_neck_half_collar_avoids_sphere_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
@@ -253,7 +251,6 @@ theorem exists_spatial_neck_half_collar_avoids_sphere_tolerance :
       rw [uIcc_of_ge hvh.le]
       constructor <;> nlinarith [ht.1, htgap]
   exact disjoint_left.mp hav hv (hK.symm ▸ ⟨(v, a + ν * t), hmem, rfl⟩)
-
 
 theorem exists_spatial_neck_complement_half_collar_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -345,7 +342,6 @@ theorem exists_spatial_neck_complement_half_collar_tolerance :
   rw [← connectedComponentIn_eq hseed] at hsub
   exact hsub
 
-
 theorem exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error
     (d : ℝ) (hd : 0 < d) :
     ∃ eta : ℝ, 0 < eta ∧
@@ -398,7 +394,6 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error
     · rintro ⟨q, rfl⟩
       exact ⟨η q, (heq q).symm⟩
 
-
 theorem exists_finite_disjoint_spatial_neck_spheres_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
@@ -424,4 +419,4 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance :
                   range (fun q : Sphere 2 => (nk j).map (q, h q)) := by
   exact exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error (1 / 10) (by norm_num)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

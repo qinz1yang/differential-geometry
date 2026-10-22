@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -73,4 +73,4 @@ theorem smoothDiskAreaDensity_of_subsingleton [Subsingleton Q] [Nonempty Q]
     Geometry.SmoothDiskAreaDensity (E := E) g γ :=
   smoothDiskAreaDensity_of_plateauDiskDensity g γ (plateauDiskDensity_of_subsingleton g γ)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -11,14 +11,6 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalD
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
 
-/-!
-# Interior regularity of weak solutions of `-Δu = ψ u` (S-W-EIG, G2)
-
-`H¹` weak solutions of `∫⟨∇u,∇v⟩ = ∫ ψ u v` with `ψ` smooth near `closure Ω` lie in `Hᵏ_loc`
-for all `k` (iterating `memWkp_add_two_of_bilinFormOfCoeff_eq_integral` and
-`MemWkp.mul_contDiffOn`), hence have a `C^∞` representative, which solves `Δũ = -ψ ũ` pointwise.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +27,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-/-- The Laplacian form `⟨∇u, ∇v⟩` as a smooth elliptic bilinear form on the whole space. -/
 def identityForm_EG : SmoothEllipticBilinearForm d (Set.univ : Set E) where
   a := fun _ => 1
   c := fun _ => 0
@@ -49,7 +40,6 @@ def identityForm_EG : SmoothEllipticBilinearForm d (Set.univ : Set E) where
   coercive := fun x _ ξ => by
     rw [matMulE_one, real_inner_self_eq_norm_sq, one_mul]
 
-/-- Restriction of the weak Euler–Lagrange equation to a smaller open set. -/
 theorem weak_restrict_EG {Ω W : Set E} (hΩ : IsOpen Ω) (hW : IsOpen W) (hsub : W ⊆ Ω)
     {f u : E → ℝ} (hu : MemW1pWitness 2 u Ω)
     (hweak : ∀ v, MemH01 v Ω → ∀ hv : MemW1pWitness 2 v Ω,

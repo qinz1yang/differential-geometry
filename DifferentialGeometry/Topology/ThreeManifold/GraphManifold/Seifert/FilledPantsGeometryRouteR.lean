@@ -1,31 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryAssembly
 
-/-!
-# Route R for the one-cone family, against the standard-carrier input
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §0
-route R, with review 21 §3). For charts `C` of a block whose data have `ports = 2` and
-`cones = [(p, q)]`, route R (`Seifert/FilledPantsGeometryNormalise.lean`) identifies the data with
-`oneConeData p q` (`eq_oneConeData`), moves the cone to hole `1` by a hole relabelling (the
-relabelled charts keep the matrix, not the literal seam models: `exists_pantsReindexedCharts`
-proves the compatibility equation and shrinks the tubes), rebases to the standard Bézout pair
-`(-gcdB p q, gcdA p q)` (`exists_oneConeNormalisedCharts`) and compares interiors with the
-standard carrier (`compareInterior`). Here the standard-carrier geometry is the explicit input
-`hone` (lane A4D2's `oneConeBlock_interiorGeometry` once delivered), an existence statement with
-its model equation; `oneConeGeometryOfCharts` transports the chosen geometry and its model is
-`.hyperbolicProduct` by the transport lemma (`rfl`) followed by `Classical.choose_spec`, not by
-`rfl`. `oneConeGeometryOfData` reads `p` and `q` off `d.cones`, for use in the final case split.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
@@ -101,4 +84,4 @@ theorem oneConeGeometryOfData_model (C : SeifertBlockCharts W d) (hports : d.por
     (oneConeGeometryOfData C hports hcone hone).model = ThurstonModel.hyperbolicProduct :=
   oneConeGeometryOfCharts_model _ _ _ _ C hports _ hone
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

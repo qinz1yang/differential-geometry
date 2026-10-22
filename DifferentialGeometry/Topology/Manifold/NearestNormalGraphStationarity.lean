@@ -3,13 +3,11 @@ import DifferentialGeometry.Topology.Embedding.Lift
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 
-/-! Actual embedding normality implies the normal equation in a genuine graph parametrization. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped ContDiff Manifold Topology
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
@@ -108,4 +106,4 @@ theorem normal_equation_of_actual_normal_graph
     simpa only [add_zero, zero_add] using hi
   exact (inner_self_eq_zero (𝕜 := ℝ)).mp hi'
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

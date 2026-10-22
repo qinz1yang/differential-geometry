@@ -2,36 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Embedde
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.Components
 
-/-!
-# Piece systems of closed manifolds indexed by finite types
-
-Lane N2c, tier 2 (assembly, generic part). A `ClosedPieceSystem M` is the product form of an
-embedded piece system (`EmbeddedPieceSystem` of `Seifert/EmbeddedPieces.lean`) of a closed
-`3`-manifold `M`, with the pieces and the seams indexed by arbitrary finite types instead of
-`Fin`: product pieces `Pₖ × S¹` over planar bases mapped into `M` with bijective differential and
-covering `M`, a bijection from the sides of the seams to the ports of the pieces, seam charts
-reading the two sides, and the overlap condition. `toEmbeddedPieceSystem` reindexes it through
-`Fintype.equivFin`, so `toElementaryPresentation` is an elementary presentation of a closed
-connected `A` with as many seams as the seam type has elements
-(`complexity_toElementaryPresentation`).
-
-On a closed but possibly disconnected `N`, every piece and every seam lies in one connected
-component (`mk_map`, `mk_seam`), and `restrict` is the piece system of the component `K`
-(pieces and seams in `K`, maps and seam charts restricted to the open component), so the seam
-counts of two components exhausting all seams add up (`card_seam_restrict_add`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 universe u
-
 
 structure ClosedPieceSystem (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] where
@@ -56,10 +36,10 @@ structure ClosedPieceSystem (M : Type u) [TopologicalSpace M]
   seam_source : ∀ c, (seam c).source = signedCollarSource
   seam_neg : ∀ c t s (hs : s ≤ 0), -1 < s → seam c (t, s) =
     map (side c true).1 ((base _).collar (side c true).2
-      (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)
+      (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)
   seam_pos : ∀ c t s (hs : 0 ≤ s), s < 1 → seam c (t, s) =
     map (side c false).1 ((base _).collar (side c false).2
-      ((matching c t).1, halfPoint s hs), (matching c t).2)
+      ((matching c t).1, halfSpacePoint s hs), (matching c t).2)
   overlap : ∀ i i' q q', map i q = map i' q' →
     (⟨i, q⟩ : Σ i, (base i).surface.Carrier × Circle) = ⟨i', q'⟩ ∨
       ∃ c t, map i q = seam c (t, 0)
@@ -102,7 +82,6 @@ theorem collarPoint_portEquiv_symm (u : Circle) (r : EuclideanHalfSpace 1) (v : 
   have h := congrArg (P.collarPoint u r v) (P.portEquiv.apply_symm_apply x)
   rw [← h]
   rfl
-
 
 def toEmbeddedPieceSystem : EmbeddedPieceSystem (NoCuts.carrier A) where
   count := Fintype.card P.Piece
@@ -184,7 +163,7 @@ theorem pieceComp_side (c : P.Seam) : ∀ b, P.pieceComp (P.side c b).1 = P.seam
     have h1 := P.seam_neg c 1 0 le_rfl (by norm_num)
     have h2 := P.seam_pos c 1 0 le_rfl one_pos
     rw [← P.mk_map _ (((P.base _).collar (P.side c false).2
-      ((P.matching c 1).1, halfPoint 0 le_rfl), (P.matching c 1).2)), ← h2, h1, P.mk_map]
+      ((P.matching c 1).1, halfSpacePoint 0 le_rfl), (P.matching c 1).2)), ← h2, h1, P.mk_map]
     rfl
 
 theorem mk_seam (c : P.Seam) {p : Torus × ℝ} (hp : p ∈ (P.seam c).source) :
@@ -358,4 +337,4 @@ end Component
 
 end ClosedPieceSystem
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

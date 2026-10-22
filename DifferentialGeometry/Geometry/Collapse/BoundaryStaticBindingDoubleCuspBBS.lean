@@ -1,24 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryStaticBindingBBS
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentDoubleCuspBSTD1
 
-/-!
-# BBR02's binding on the double-cusp standing sequence (lane B-BBR-BSA, consumer)
-
-Draft 61 §7.5: the double-cusp instance is a non-emptiness regression of the sequence entry. With
-the derivative-control function `A` of the double-cusp standing sequence
-(`exists_doubleCusp_standing_sequence_ratio_INST`; members `T² × [0, 240]`, two boundary
-components), the early choices are inhabited (a staged prefix at the trivial requests), and BBR02's
-binding `bbr02_standing_tail_BBS` applies to the double-cusp sequence at `δ₀ = δ₁`: for EVERY early
-choice one zero scale, one register and one tail of members carrying the member output and BSA04's
-standing data. No counterfactual hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -27,10 +15,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **Consumer: BBR02's binding on the double cusps.** One `A`; the early choices are inhabited;
-the double-cusp standing sequence below `δ₁` (two boundary components per member) carries, for every
-early choice, one zero scale `V`, one register over `(E, V)` and one tail of members with nonempty
-member output and BSA04.a `R_p > 2n r_p(1/n)` at every point. -/
 theorem bbr02_standing_tail_doubleCusp_BBS (K : ℕ) (hK : 10 ≤ K) :
     ∃ A : ℝ → ℝ, ∃ hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w,
       Nonempty (BoundaryEarlyChoices_BSTD1 K hK A hA) ∧

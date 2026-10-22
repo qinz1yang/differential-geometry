@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
 
-/-!
-# PORT target: the interior edge stage table, clause layer A (lane S-PORT-EDGE)
-
-The clauses (M), (OWN), (Q), (TG), (SEL), (LOC), (COV), (PRE), (MCb) of
-`port_edge_interior_table_BAUGP` (PortTargets v3.1,
-`docs/geometrization/chapter14/evidence/boundary/PortTargets-v3.1.lean.txt`) for the chosen data
-on the ACTUAL slot `actualSlotsV2_BAUGD S` (stage `1`, `f(q) = π₁F_∂(q)`, `q ∈ W°`, distances
-`d_ĝ`): model `Kint a ∘ Ψ a` with `Kint a = id` and `Ψ a = edgeStageModel_BPE` (EGP06's model
-`edgeModelOf_BPE` of the `edgeB` centre `a` with chosen signs `sgnf a` and translations `cf a`),
-own coordinate `Pc a = edgeStageOwn_BPE`, core preimages `pre` with references `jref`
-(threshold-`7` cores), radius preimages `rpre`. The clause lemmas `edgeTable_*_BPE` state each
-clause for the chosen data; boundary inputs: `edge_row_supply_BPE` (EGP06,
-`BoundaryPortEdgeTransport`), the pointwise clauses (`BoundaryPortEdgeClauses`) and the marker
-layer (`BoundaryPortEdgeMarkers`).
-Twin of lane B-PORT-SLIMb's `BoundaryPortSlimTable` (the clauses (PP-int), (SB-int), (FM*-int),
-(ZB*-int) follow in `BoundaryPortEdgeTableB`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,7 +28,6 @@ section GenericAxis
 
 variable {τ : Type*} [Fintype τ]
 
-/-- The first axis coordinate of the block `t`, a `1`-Lipschitz functional on the block space. -/
 def blockAxisCLM_BPE (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun z => (z t).fst 0
@@ -93,7 +74,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM) (sgnf cf : S.EdgeIdx_BAUGD → S.IntTag_BAUGA → ℝ)
 
-/-- The `edgeB` centres are the stage-`1` centres. -/
 theorem stageCentres_one_BPE :
     S.stageCentres_BIF 1 = (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -101,8 +81,6 @@ theorem stageCentres_one_BPE :
   rfl
 
 open Classical in
-/-- **The stage-`1` model** `Ψ a`: EGP06's model `edgeModelOf_BPE` of the `edgeB` centre `a` with
-the chosen signs and translations (zero off the centres). -/
 def edgeStageModel_BPE (a : W.pieceInterior ⊤) : ℝ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -111,7 +89,6 @@ def edgeStageModel_BPE (a : W.pieceInterior ⊤) : ℝ → BlockSpace (fun _ : S
       (sgnf ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩) (cf ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩)
   else 0
 
-/-- At an `edgeB` centre, `Kint a ∘ Ψ a = id ∘ Ψ a` is EGP06's model of `a`. -/
 theorem edgeStageModel_comp_BPE {a : W.pieceInterior ⊤}
     (ha : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -126,8 +103,6 @@ theorem edgeStageModel_comp_BPE {a : W.pieceInterior ⊤}
   rfl
 
 open Classical in
-/-- **The own coordinate** `Pc a`: the first axis coordinate of the own block of `a` (zero off the
-centres). -/
 def edgeStageOwn_BPE (a : W.pieceInterior ⊤) : BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -143,14 +118,11 @@ theorem edgeStageOwn_of_mem_BPE {a : W.pieceInterior ⊤}
   unfold edgeStageOwn_BPE
   rw [dite_eq_left ha]
 
-/-- A kept interior block of `f(q) = π₁F_∂(q)` is the interior formula's block. -/
 theorem blockRestrict_interiorMapOn_apply_BPE (q : W.pieceInterior ⊤) (t : S.IntTag_BAUGA) :
     blockRestrict (S.stageTagsV2_BAUGD 1) (S.interiorMapOn_BAUGA q) t =
       (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val) (Sum.inl t) := by
   rw [← S.augIntProj_stageOne_BPE q, augIntProjCLM_apply_BAUGC]
 
-/-- The full edge block of the interior formula: `F_int(q)_i = (ρ_i·1 η_i(q), ρ_i·1)` where
-`ζ_i(q) = 1`. -/
 theorem interiorMapOn_edge_block_BPE (i : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -159,7 +131,6 @@ theorem interiorMapOn_edge_block_BPE (i : S.EdgeIdx_BAUGD) {q : W.pieceInterior 
       WithLp.toLp 2 ((S.rho i.1 * 1) • planeAxis (S.edgeEta_BIF i.1 q), S.rho i.1 * 1) := by
   rw [S.blockRestrict_interiorMapOn_apply_BPE q, S.edgeBlock_stageOne_BPE i q, hq]
 
-/-- **(M)** global `C²` bounds of `Kint a ∘ Ψ a`. -/
 theorem edgeTable_M_BPE
     (hM : ∀ i : S.EdgeIdx_BAUGD, ContDiff ℝ ∞ (S.edgeModelOf_BPE i (sgnf i) (cf i)) ∧
       ∀ u, ‖fderiv ℝ (S.edgeModelOf_BPE i (sgnf i) (cf i)) u‖ ≤ egpGraphConst ∧
@@ -179,7 +150,6 @@ theorem edgeTable_M_BPE
   rw [S.edgeStageModel_comp_BPE sgnf cf ha']
   exact ⟨(hM _).1.of_le (by simp), (hM _).2⟩
 
-/-- **(OWN)** the own coordinate is a `1`-Lipschitz left inverse of the model, exact on the core. -/
 theorem edgeTable_OWN_BPE (hΔ : 0 < Δ) :
     letI := inducedMetricSpace S.completion.metric
     ∀ a ∈ S.stageCentres_BIF 1, (∀ z, ‖S.edgeStageOwn_BPE a z‖ ≤ ‖z‖) ∧
@@ -205,7 +175,6 @@ theorem edgeTable_OWN_BPE (hΔ : 0 < Δ) :
       rw [← mul_assoc, inv_mul_cancel₀ hra.ne', one_mul]
     simpa [planeAxis_apply] using hk
 
-/-- **(Q)** the model takes values in `Q₂^∂`. -/
 theorem edgeTable_Q_BPE :
     ∀ a ∈ S.stageCentres_BIF 1, ∀ u,
       blockRestrict (S.stageTagsV2_BAUGD 1) ((⇑(ContinuousLinearMap.id ℝ
@@ -219,7 +188,6 @@ theorem edgeTable_Q_BPE :
   rw [S.edgeStageModel_comp_BPE sgnf cf ha']
   exact S.edgeModelOf_blockRestrict_BPE _ _ _ u
 
-/-- **(TG)** value and derivative comparison on the threshold-`8` reference core. -/
 theorem edgeTable_TG_BPE {eg : ℝ}
     (hTG : ∀ i : S.EdgeIdx_BAUGD, ∀ x : W.pieceInterior ⊤,
       (letI := inducedMetricSpace S.completion.metric
@@ -257,7 +225,6 @@ variable (jref : (actualSlotsV2_BAUGD S).stageCloud 1 → S.EdgeIdx_BAUGD)
   (pre : (actualSlotsV2_BAUGD S).stageCloud 1 → W.pieceInterior ⊤)
   (rpre : (actualSlotsV2_BAUGD S).stageCloudEnlarged 1 → W.pieceInterior ⊤)
 
-/-- **(SEL)**, model preimages: references in the stage centres, core-`7` preimages in `D_a`. -/
 theorem edgeTable_SEL_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
@@ -276,7 +243,6 @@ theorem edgeTable_SEL_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100
       (h.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0))
       (h.2.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0)), h.2.2.2⟩
 
-/-- **(LOC)** FC03 localization near a cloud point. -/
 theorem edgeTable_LOC_BPE {Γ sg : ℝ} (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hR : sg / Γ < 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
@@ -304,7 +270,6 @@ theorem edgeTable_LOC_BPE {Γ sg : ℝ} (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ 
   have hloc := S.edge_localization_BPE hΛ hΔ1 hμ hτ hΔΛ (jref ⟨x, hx⟩) h.1 h.2.1 h.2.2.1 htq hR hb
   exact ⟨q, hloc.1, hloc.2, hq⟩
 
-/-- **(COV)** coverage of the coordinate ball by core points of `S̃₁`. -/
 theorem edgeTable_COV_BPE {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (h2sg : 2 * sg / Γ ≤ 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 100 * Δ * S.rho (jref x).1) ∧
@@ -324,7 +289,6 @@ theorem edgeTable_COV_BPE {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (h2sg : 2 * sg / Γ �
   rw [Real.norm_eq_abs] at hu
   exact S.edge_coverage_BPE hΔ1 (jref ⟨x, hx⟩) h.2.1 (hu.trans h2sg)
 
-/-- **(PRE)** every preimage of a cloud point lies in the core-`8` ∩ `D_a` of its reference. -/
 theorem edgeTable_PRE_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
@@ -344,7 +308,6 @@ theorem edgeTable_PRE_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100
     (h.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0))
     (h.2.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0)) (hq.trans h.2.2.2.symm)).1
 
-/-- **(MCb)** radius comparability on `S̃₁` for every selection of preimages. -/
 theorem edgeTable_MCb_BPE {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     ∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤,

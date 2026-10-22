@@ -5,13 +5,11 @@ import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! Fixed-data threshold gates on the actual compact image and its relative closed support. -/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {M H : Type*} [TopologicalSpace M] [CompactSpace M] [NormedAddCommGroup H]
 
@@ -103,4 +101,4 @@ theorem fixedData_zero_gate_consumer :
   have hp := hproduce f (by intro q; simpa only [sub_zero, mul_one] using hf q) p
   exact hp.choose
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

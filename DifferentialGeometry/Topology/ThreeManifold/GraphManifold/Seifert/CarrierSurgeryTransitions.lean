@@ -1,22 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
 
-/-!
-Actual transition maps between retained half collars and the interior of a torus-pairing quotient.
-Disjoint seam and retained collar targets have empty transition domains.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -135,9 +130,9 @@ theorem surgeryExternalCollar_seam_disjoint (P : TorusPairing C) {n : ℕ}
   · exact (he i (.inl j)).le_bot ⟨hx, hl⟩
   · exact (he i (.inr j)).le_bot ⟨hx, hr⟩
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Transitions
 
@@ -161,4 +156,4 @@ theorem contMDiffOn_surgeryDisjointTransition (e : OpenPartialHomeomorph M Q)
 
 end Transitions
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

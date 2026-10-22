@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersCornerZeroG6CApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersCuspConfigG6CApplications
 
-/-!
-# G6c, corner configuration on a cusp front (lane O-G6C, G2k)
-
-* `BoundaryGaf02ChainE.remainder_inter_eq_corner_gen_G6C`: the corner sublevel description for any
-  smooth face function `g` with corner independence (generalizes G2j's zero-face version);
-* `BoundaryGaf02ChainE.surjective_cuspFn_height_at_corner_G6C`: `(d(u_i − 40 v_i), dT)` is onto
-  at every point of `M₂ ∩ X₂ ∩ H_i ∩ {T = 4Δ}` (edge-disk plane, BCG06 regularity);
-* **`BoundaryGaf02ChainE.cuspCorner_localData_G6C`**: the datum `hloc` with
-  `L = {cusp i, vertical}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The remainder near a corner, for any face function `g` with corner independence.** -/
 theorem remainder_inter_eq_corner_gen_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
     {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
@@ -65,7 +53,6 @@ theorem remainder_inter_eq_corner_gen_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw
     p ∈ Kc.remainder ↔ 0 ≤ g p ∧ 4 * Δ ≤ C.toChain.heightRatio p := by
   have hTc : Continuous C.toChain.heightRatio := (C.heightRatio_contMDiff_BAUGD).continuous
   have hgc : Continuous g := hgs.continuous
-  -- on `U`, `M₂ = {defFn_k ≥ 0}`
   have hM₂ : ∀ q ∈ U, q ∈ Kc.M₂ ↔ 0 ≤ g q := by
     intro q hq
     constructor
@@ -98,7 +85,7 @@ theorem remainder_inter_eq_corner_gen_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw
       (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
         (not_isBoundaryPoint_of_mem_source_G6C WF hpX)
     rcases eq_or_lt_of_le h0 with hg0 | hgpos
-    · -- a corner point: escape along a curve
+    ·
       have hpX₂ : p ∈ Bs.source 1 := by
         rw [Bs.parent.edgeParent_cut]
         exact ⟨hUP hpU, hTle⟩
@@ -110,7 +97,7 @@ theorem remainder_inter_eq_corner_gen_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw
       have hqM : q ∈ Kc.M₂ := (hM₂ q hqU).mpr (by linarith)
       have := hPe q (hNsub ⟨hqN, hqM⟩)
       linarith
-    · -- on the rim off the face: `T` would be locally maximal
+    ·
       have hmax : IsLocalMax C.toChain.heightRatio p := by
         refine Filter.eventually_of_mem
           ((hN.inter (hU.inter (isOpen_lt continuous_const hgc))).mem_nhds ⟨hpN, hpU, hgpos⟩)
@@ -127,7 +114,6 @@ theorem remainder_inter_eq_corner_gen_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw
       exact not_isBoundaryPoint_of_mem_source_G6C WF hpX
         (isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero hmax hreg)
 
-/-- The cusp functions `u_i, v_i` are smooth on `W`. -/
 theorem contMDiff_chainBoundaryUV_G6C (i : Fin S.packet.cusp.count) :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU_BCG6K C.toChain.E i) ∧
       ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryV_BCG6K C.toChain.E i) :=
@@ -137,7 +123,6 @@ theorem contMDiff_chainBoundaryUV_G6C (i : Fin S.packet.cusp.count) :
     (blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
       (Sum.inr i)).contDiff.comp_contMDiff (C.stage_smooth_BAUGD 3)⟩
 
-/-- **Corner independence on a cusp front.** -/
 theorem surjective_cuspFn_height_at_corner_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -173,7 +158,6 @@ theorem surjective_cuspFn_height_at_corner_G6C {Bs : BoundaryGaf02BasesV2 C.toCh
   exact C.surjective_faceFun_height_of_plane_G6C (Bs.source_one_subset_edgeParent_BIFc hpX) hT _ hFn
     P hP hFP hfP
 
-/-- **The local description in the cusp-front corner configuration.** -/
 theorem cuspCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

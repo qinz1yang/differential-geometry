@@ -1,24 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingFactorMaps
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MarkedRestorationOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MarkedRestorationOrientation
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
-
-/-!
-The same actual cap component chart becomes an oriented ball chart after physical restoration.
-Its source, all subset images and the radial exterior point keep the original chosen chart.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   (hlin : E.IsLinearSeam j)
@@ -33,7 +27,6 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
     (PlaneLift.{u} × Circle) M.Carrier ∞)
   (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
-
 
 local notation "Sᵢ" => E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i
 local notation "Pᵢ" => E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1 havρ i
@@ -146,4 +139,4 @@ theorem exists_restoredPlugOrientedBallChart :
       preserves_orientation := hpositive }
   exact ⟨c', hcs, hcx, hcimage, hrad⟩
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

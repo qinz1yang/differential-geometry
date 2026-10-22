@@ -8,9 +8,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def CurvatureExpression.maxOrder : {s : ℕ} → CurvatureExpression s → ℕ
   | _, .curvature k => k
@@ -190,4 +190,4 @@ theorem curvature_mixed_time_bound {D : RealTimeInterval}
     ((CurvatureExpression.curvature a).timeIter b) (fun k hk => hbound k (hk.trans ho))
   exact (congrArg (fun U : Tensor0SSpace (4 + a) I x =>
     Real.sqrt (normSq0S (S.base.metric (t : ℝ)) x (4 + a) U)) he).trans_le hb
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

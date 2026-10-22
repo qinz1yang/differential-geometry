@@ -6,9 +6,10 @@ import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothn
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
 import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
+
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply)
 open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -213,7 +214,7 @@ theorem deTurckRHSField_realizePath_jointContMDiffOn
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (hJ : DifferentialGeometry.PDE.RicciFlow.JointChartGramSmooth (I := I) T
+    (hJ : DifferentialGeometry.RicciFlow.JointChartGramSmooth (I := I) T
       (fun t : ℝ => tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t))) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
       (fun q : ℝ × M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
@@ -554,7 +555,7 @@ theorem deTurckRHSSection_realize_path_tensorInner_eigenSmooth_jointContMDiffOn
   classical
   set gfam : ℝ → SmoothRiemannianMetric I M :=
     fun t : ℝ => tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t) with hgfam
-  have hJ : DifferentialGeometry.PDE.RicciFlow.JointChartGramSmooth (I := I) T gfam :=
+  have hJ : DifferentialGeometry.RicciFlow.JointChartGramSmooth (I := I) T gfam :=
     jointChartGramSmooth_of_spectralSmooth_timeSmooth (I := I) (M := M)
       g₀ hT F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
   have hRHS_swap : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))

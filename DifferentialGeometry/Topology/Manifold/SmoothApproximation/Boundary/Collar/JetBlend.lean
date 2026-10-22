@@ -4,21 +4,6 @@ import DifferentialGeometry.Topology.VectorField.CollarExtension
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
-/-!
-# Euclidean inputs of the collar straightening at a boundary point
-
-* `exists_abs_deriv_collarTransition_le`, `deriv_collarTransition_eq_zero_of_one_le`: the cutoff
-  `collarTransition` has bounded derivative, vanishing on `[1, ∞)`;
-* `exists_pos_mul_norm_le_of_injective`: an injective linear map on a finite-dimensional space is
-  bounded below;
-* `eventually_norm_fderiv_sub_le_of_mapCPConvergenceOn`: `C¹` convergence on a closed ball makes
-  the derivatives of the approximants uniformly close, near the centre, to the derivative of the
-  limit at the centre;
-* `collarJet_close`: the blend kernel (`collarBlend_close`) for the jet model
-  `(y, t) ↦ a y + t • b y` on the half-ball region `ball y₀ r ×ˢ [0, r)`, with hypotheses only on
-  the data `a`, `b` (the form in which they come from smooth approximation on the boundary).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -51,7 +36,6 @@ theorem exists_abs_deriv_collarTransition_le : ∃ C, ∀ t, |deriv collarTransi
   obtain ⟨C, hC⟩ := hc.bounded_above_of_compact_support hs
   exact ⟨C, fun t => by simpa [Real.norm_eq_abs] using hC t⟩
 
-/-- An injective linear map on a finite-dimensional space is bounded below. -/
 theorem exists_pos_mul_norm_le_of_injective {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {L : E →L[ℝ] F}
     (hL : Injective L) : ∃ c > 0, ∀ v, c * ‖v‖ ≤ ‖L v‖ := by
@@ -63,8 +47,6 @@ theorem exists_pos_mul_norm_le_of_injective {E F : Type*} [NormedAddCommGroup E]
   rw [inv_mul_le_iff₀ hK']
   simpa using h
 
-/-- `C¹` convergence on a closed ball: near the centre, the derivatives of the approximants are
-uniformly close to the derivative of the limit at the centre. -/
 theorem eventually_norm_fderiv_sub_le_of_mapCPConvergenceOn {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {U : Set E} (hU : IsOpen U)
     {y₀ : E} {r : ℝ} (hr : 0 < r) (hrU : closedBall y₀ r ⊆ U) {fs : ℕ → E → F} {f : E → F}
@@ -106,11 +88,6 @@ theorem eventually_norm_fderiv_sub_le_of_mapCPConvergenceOn {E F : Type*} [Norme
 variable {E₁ F : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **Jet blend kernel on a half-ball.** For `G` that is `C¹` on `S = ball y₀ r ×ˢ [0, r)` and
-data `a j`, `b j` with `a j ≈ G (·, 0)` at rate `o(δ j)`, `Da j ≈ ∂_y G (y₀, 0)`,
-`b j ≈ ∂_t G (y₀, 0)` near `y₀`, and `Db j` bounded near `y₀`, the blends of the models
-`a j y + t • b j y` with `G` have derivatives uniformly close to `DG (y₀, 0)` near `(y₀, 0)` and
-are `o(δ j)`-close to `G`. -/
 theorem collarJet_close {ρ : ℝ → ℝ} (hρd : Differentiable ℝ ρ) {Cρ : ℝ}
     (hρ' : ∀ t, |deriv ρ t| ≤ Cρ) (hρ1 : ∀ t, 1 ≤ t → ρ t = 1)
     (hρd1 : ∀ t, 1 ≤ t → deriv ρ t = 0) (hρ01 : ∀ t, ρ t ∈ Icc (0 : ℝ) 1)
@@ -143,7 +120,6 @@ theorem collarJet_close {ρ : ℝ → ℝ} (hρd : Differentiable ℝ ρ) {Cρ :
     ((hG.differentiableOn one_ne_zero) z hz).hasFDerivWithinAt
   have hG'c : ContinuousWithinAt G' S (y₀, 0) :=
     (hG.continuousOn_fderivWithin hSu le_rfl) _ hz₀
-  -- the data in operator form
   set T : F →L[ℝ] (ℝ →L[ℝ] F) :=
     ContinuousLinearMap.smulRightL ℝ ℝ F (ContinuousLinearMap.id ℝ ℝ) with hT
   have hTv : ∀ (c : F) (v : ℝ), T c v = v • c := fun c v => by simp [hT]
@@ -176,7 +152,6 @@ theorem collarJet_close {ρ : ℝ → ℝ} (hρd : Differentiable ℝ ρ) {Cρ :
     rw [hB'def, ContinuousLinearMap.comp_apply]
     exact (hTn _).trans (((b' j y).le_opNorm v).trans
         (mul_le_mul_of_nonneg_right (hj y hy) (norm_nonneg _)))
-  -- jet estimate and blend kernel
   have hjet := collarBlend_hyp_of_jet (ContinuousLinearMap.id ℝ ℝ) (convex_Ico 0 r)
     (left_mem_Ico.2 hr) zero_le_one
     (fun v hv => by

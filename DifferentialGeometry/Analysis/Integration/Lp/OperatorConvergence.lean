@@ -95,5 +95,4 @@ theorem tendsto_eLpNorm_clm_apply_sub_of_ae_tendsto
   simpa only [Function.comp_def, ENNReal.zero_rpow_of_pos (one_div_pos.mpr hpr)] using
     (ENNReal.continuous_rpow_const (y := 1 / p.toReal)).continuousAt.tendsto.comp hlin
 
-
 end MeasureTheory

@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FreshRescaleP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalBCDGateP6F4
 
-/-!
-# J11 adapter 的两处 consumer：FOOT4 G4 `hsupA` 与 PBKAPPA G2（O-CH11-J11ADAPT G2，后缀 `_P6JA`）
-
-* **FOOT4 G4**：`hfootE_of_fresh_hP6bEnv_P6JA` = `hfootE_of_fresh_P6F4` 逐字，
-  binder `hsupA` 换成 hP6b‴ binder 环境 + HP6B 选择子约束 `hεP6` + `hcollar`；
-  `hsupA` 由 G1 `hsupA_of_hP6bEnv_P6JA` 实付。剩余 binder 表：
-  `hmargin hrecords hpinch hderivL hgradL`（FOOT3 局域）、`hdistLA`（DIST）、`hscaleSep`（HFOOT）、
-  `hcollar`（pBase provider，lead 裁定透传到 HP6B 顶层）。
-* **PBKAPPA G2**：`hκPB_of_fresh_family_P6JA`
-  （`hκPB_of_fresh_C11PK` 的 per-n 孪生：重标度 family 上 adapter 给的 `nr(c_n ·)/√c_n`、`Tf/c_n` 依赖 `n`）；
-  `hκPB_of_fresh_jointPrefix_P6JA`：HP3 joint-prefix family（`r = 1`、
-  `A = Aseed + 7`）上 `hWK hTκ hvolS hdσ` 全部实付，
-  **top gate `hdσ` = joint prefix `hdistσ`（`Aseed + 3`）单调放大**；
-  剩余 binder 表：`hρr`（selection 的 `ρV < 1/100`）、`hRicPB`（端点 Ricci，owner DIST / PICKBALL）。
-PICKSEL κ 字段的 consumer 在 `P6FreshRescalePickSelP6JA.lean`（PICKSEL 未入 SNAP，分文件免阻塞）。
-陈述由 build-logs/scratch/O-CH11-J11ADAPT/gen/{gen_foot4,gen_pbk}.py 逐字抽取 + 定点替换生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,25 +9,19 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-/-- **FOOT4 G4 consumer（`_P6JA`，PROVISIONAL：FOOT3 局域 binder + `hdistLA` + `hscaleSep` +
-`hcollar`）**：
-`hfootE_of_fresh_P6F4` 逐字，binder `hsupA` 换成 hP6b‴ binder 环境（certified tower `Tw hcert`、
-`hF hq`、`pB` 三界）+ HP6B 选择子约束 `hεP6` + `hcollar`（lead 裁定 (1)，owner pBase provider）；`hsupA` 由
-`hsupA_of_hP6bEnv_P6JA` 实付（J11 adapter + `N.params = q` 识别）。剩余 binder 表：`hmargin hrecords hpinch
-hderivL hgradL`（FOOT3 局域）、`hdistLA`（DIST）、`hscaleSep`（HFOOT）、`hcollar`（pBase）。 -/
 theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
     {C1f C2f m : ℝ} {kk : ℕ}
     (hεle : ε ≤ coneAccuracy) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -57,7 +33,7 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -105,7 +81,7 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -157,7 +133,7 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -196,7 +172,7 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -256,7 +232,7 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -297,23 +273,23 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
                         ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ))
-    {pB : CutoffParameters} {Γ : GC.GeneralFlow.ClosedBirthConstants} {Cdist : ℝ≥0}
+    {pB : CutoffParameters} {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {Cdist : ℝ≥0}
     {εReserve εP6 : ℝ}
-    (hεP6 : εP6 ≤ min GC.LongTime.Ch11.εProf_C11E.{u}
-      (GC.LongTime.Ch11.epsilon0_C11FR Γ.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γ)
-        (GC.LongTime.Ch11.chainC2_C11KD Γ) P))
-    (hcollar : GC.LongTime.Ch11.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength
+    (hεP6 : εP6 ≤ min DifferentialGeometry.RicciFlow.LongTime.εProf_C11E.{u}
+      (DifferentialGeometry.RicciFlow.LongTime.epsilon0_C11FR Γ.epsilon (DifferentialGeometry.RicciFlow.LongTime.chainC1_C11KD Γ)
+        (DifferentialGeometry.RicciFlow.LongTime.chainC2_C11KD Γ) P))
+    (hcollar : DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength
       pB.fixed.collar_pos)
-    (Tw : GC.LongTime.Ch11.BlockTower_C11W pB Γ P g Cdist 1
-      (GC.LongTime.Ch11.capWindowRadius_C11E + 1) εReserve)
-    (hcert : ∀ j, GC.LongTime.Ch11.BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j
+    (Tw : DifferentialGeometry.RicciFlow.LongTime.BlockTower_C11W pB Γ P g Cdist 1
+      (DifferentialGeometry.RicciFlow.LongTime.capWindowRadius_C11E + 1) εReserve)
+    (hcert : ∀ j, DifferentialGeometry.RicciFlow.LongTime.BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j
       (Tw.block j) (Tw.lookahead j) (Tw.request j))
     (hF : F.tower = Tw.toChain.tower)
     (hq : ∀ t : ℝ, 0 ≤ t →
-      q.delta t = (GC.LongTime.Ch11.chainDiagonal_C11A Tw.toChain).delta t ∧
-      q.neckRadius t = (GC.LongTime.Ch11.chainDiagonal_C11A Tw.toChain).neckRadius t)
+      q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).delta t ∧
+      q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).neckRadius t)
     (hacc : pB.modelAccuracy ≤ εP6)
-    (hrad : GC.LongTime.Ch11.capWindowRadius_C11E + 1 ≤ pB.modelRadius)
+    (hrad : DifferentialGeometry.RicciFlow.LongTime.capWindowRadius_C11E + 1 ≤ pB.modelRadius)
     (hord : 2 ≤ pB.modelOrder)
     (hdistLA : ∀ Aseed : ℝ, 1 < Aseed →
       ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -324,7 +300,7 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -386,7 +362,7 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -426,7 +402,7 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -472,13 +448,9 @@ theorem hfootE_of_fresh_hP6bEnv_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
           Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) := by
   exact @hfootE_of_fresh_P6F4 P g F ε C1 C2 Ctime q C1f C2f m kk
     hεle Cg Cder Cgrad phi hphi hmargin hrecords hpinch hderivL hgradL
-    (GC.LongTime.Ch11.hsupA_of_hP6bEnv_P6JA hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
+    (DifferentialGeometry.RicciFlow.LongTime.hsupA_of_hP6bEnv_P6JA hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
     hdistLA hscaleSep hε0 hε hC1f hC2f hm0 hm1 hkk
 
-/-- **PBKAPPA G2 的 per-n 孪生（`_P6JA`，PROVISIONAL：binder 族 `hRicPB` 同 PBKAPPA）**：
-`hκPB_of_fresh_C11PK` 陈述与证明逐字，只把 FRESH supply 的 `nr`、`Tκ` 换成依赖 `n` 的 `nr n`、`Tκ n`——重标度
-family `K n = (F.tower.history (ind n)).rescale_P6N (c n)` 上 adapter 给的是 `nr(c_n ·)/√c_n`、`Tf/c_n`
-（依赖 `n`），原定理的 `n`-一致 `nr Tκ` 接不上。 -/
 theorem hκPB_of_fresh_family_P6JA {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ} (hκ : 0 ≤ κ)
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {A ℓ₀ : ℝ} (hℓ₀ : 0 < ℓ₀) {K : ℕ → RetainedCoreHistory.{u}}
     (hWK : ∀ n, KappaSeedWindowFwd_C11PK (nr n) A κ (Tκ n) (K n).toHistory)
@@ -491,7 +463,7 @@ theorem hκPB_of_fresh_family_P6JA {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ}
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop) (ρV : ℕ → ℝ) (r : ℕ → ℝ)
     (hTκ : ∀ᶠ n in atTop, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hvolS : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r n ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr n w ≤ r n)
@@ -577,18 +549,8 @@ theorem hκPB_of_fresh_family_P6JA {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ}
       (by linarith only [hvσ2, hσ2R, hσT]) h1 h2 hw
     (hRic j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw) hρn hκ
 
-/-- **PBKAPPA consumer 于 HP3 joint-prefix family（`_P6JA`，PROVISIONAL：`hρr`（selection）、`hRicPB`
-（DIST / PICKBALL 端点 Ricci））**：结论 = PBKAPPA G2 `hκPB_of_fresh_C11PK` 的结论逐字，`K` = 重标度 family
-`(F.tower.history (ind k)).rescale_P6N (c k)`、`r := 1`、`A := Aseed + 7`。逐项付款：
-* `hWK` ⇐ 原尺度 FRESH supply `hsup`（`nr = q.neckRadius (4·/3)`，
-  `freshSupply_q_of_certifiedTower_P6JA` 产出）
-  经 `fresh_rescale_adapter_P6JA`（J11 adapter）；`hTκ`（`Tf/c_k ≤ Tn_k` eventually）⇐ `(k+1) ≤ c_k·Tn_k`；
-* seed prefix `hclock / hsmall / hTn2 / hnrG`（nr gate，q 形）= FOOT4 gate 块 / HP3 joint prefix 逐字；
-  `hvolS` ⇐ `hseedVol(Aseed)`（`(Aseed+7)⁻¹ ≤ Aseed⁻¹`）；`hwinF` = 通用前缀 `hwin′`；
-* **top gate `hdσ`** ⇐ HP3 joint prefix 的 `hdistσ`（`dσ + (L+1)/√R ≤ (Aseed + 3)·1`，FOOT4 G4 同名同式）
-  经单调 `(Aseed + 3)·1 ≤ (Aseed + 7)·1`——PBKAPPA / FOOT4 / J11 的 `hdσ` 同一义务只付一次。 -/
 theorem hκPB_of_fresh_jointPrefix_P6JA {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {Aseed κ Tf : ℝ} (hA : 1 < Aseed)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Aseed κ Tf : ℝ} (hA : 1 < Aseed)
     (hκ : 0 ≤ κ) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {ℓ₀ : ℝ} (hℓ₀ : 0 < ℓ₀)
     (hsup : ∀ n, KappaSeedWindowFwd_C11PK (fun w => q.neckRadius (4 * w / 3)) (Aseed + 7) κ Tf
       (F.tower.history n).toHistory)
@@ -604,7 +566,7 @@ theorem hκPB_of_fresh_jointPrefix_P6JA {P : OrientedThreeStage.{u}} {g : P.Metr
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop) (ρV : ℕ → ℝ)
     (hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ))
     (hclock : ∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ))
-    (hsmall : ∀ k, GC.LongTime.hasSmallParabolicCurvature (K k).toHistory (Tn k) (pT k) 1)
+    (hsmall : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K k).toHistory (Tn k) (pT k) 1)
     (hseedVol : ∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
       riemannianVolumeMeasure ThreeModel ((K k).toHistory.stageAt (Tn k)).Carrier
         ((K k).toHistory.stageMetric ((K k).toHistory.activeStage (Tn k)) (Tn k))
@@ -681,7 +643,7 @@ theorem hκPB_of_fresh_jointPrefix_P6JA {P : OrientedThreeStage.{u}} {g : P.Metr
       (K n).toHistory := by
     intro n
     rw [hK n]
-    exact GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc n
+    exact DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup ind c hc n
   have hTκ : ∀ᶠ n in atTop, Tf / c n ≤ (Tn n : ℝ) := by
     filter_upwards [eventually_ge_atTop ⌈Tf⌉₊] with n hn
     have h1 : ((⌈Tf⌉₊ : ℕ) : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
@@ -709,4 +671,4 @@ theorem hκPB_of_fresh_jointPrefix_P6JA {P : OrientedThreeStage.{u}} {g : P.Metr
     aSeed haT hsT has pT seedTrace L hL ρV hTκ (fun n => lt_of_eq_of_lt (by norm_num) (hTn2 n))
     hsmall hvolS hnrG hclock hwin hρr hdσ' hRicPB
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

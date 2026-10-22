@@ -4,7 +4,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Filter Set
 open scoped Topology
@@ -48,4 +48,4 @@ theorem tendstoUniformlyOn_coordinate_pullback
     rw [(f i).extendToWholeSpace_apply x hx.1]
     exact hi ⟨x, hx.1⟩ hx.2
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

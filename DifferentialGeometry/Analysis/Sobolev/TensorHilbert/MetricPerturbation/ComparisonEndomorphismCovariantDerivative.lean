@@ -16,9 +16,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -32,7 +30,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.TensorRSNabla
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -112,11 +110,11 @@ theorem endoCov_gInvDiffRaisedField_apply
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (v : TangentSpace I x) :
     ((endoCovariantDerivative (I := I) (M := M) g₀)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x v) (Y x) =
-      - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x (Y x)) v
+      - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x (Y x)) v
       + inverseMetricSharpFib (I := I) g₁ x
           (dualToCotangent (I := I)
             (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x (Y x))).comp
-                ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap) := by
+                ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap) := by
   classical
   set β : Π b : M, Tensor0SSpace 1 I b := fun b : M => g0FlatCLM (I := I) g₀ b (Y b) with hβdef
   set gradY : TangentSpace I x := (LeviCivita (I := I) g₀).toFun (fun y : M => Y y) x v with hgradY
@@ -307,13 +305,13 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
     ((endoCovariantDerivative (I := I) (M := M) g₀)
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x v) (Y x) with hEC_def
   set T2 : TangentSpace I x :=
-    - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v
+    - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v
     with hT2_def
   set T3 : TangentSpace I x :=
     inverseMetricSharpFib (I := I) g₁ x
       (dualToCotangent (I := I)
         (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x w)).comp
-            ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap)
+            ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap)
     with hT3_def
   have hEC_eq : EC = T2 + T3 := by
     rw [hEC_def, hT2_def, hT3_def, hw_def]
@@ -326,9 +324,9 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
     have hraw := hpw g₁ T h hδ hδ0 hbound x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v
     rw [← hNv_def] at hraw
     have hT2_sq : g₀.inner x T2 T2 =
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v) := by
       simp only [hT2_def, map_neg, neg_apply, neg_neg]
     rw [hT2_sq]
@@ -348,7 +346,7 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
   have hT3_bound : Real.sqrt (g₀.inner x T3 T3) ≤ 2 * C₀ * G * Nv * Nw := by
     set Dfun : TangentSpace I x →L[ℝ] ℝ :=
       (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x w)).comp
-          ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)) with hDfun_def
+          ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)) with hDfun_def
     set p : TangentSpace I x :=
       inverseMetricSharpFib (I := I) g₀ x (dualToCotangent (I := I) Dfun.toLinearMap)
       with hp_def
@@ -362,12 +360,12 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
     have hpp_nn : 0 ≤ g₀.inner x p p := metric_inner_self_nonneg (I := I) (M := M) g₀ x p
     have hNp_sq : Np ^ 2 = g₀.inner x p p := Real.sq_sqrt hpp_nn
     have hDval : ∀ z : TangentSpace I x, Dfun z =
-        - g₀.inner x w (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) := by
+        - g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) := by
       intro z
       rw [hDfun_def, neg_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.flip_apply]
       change - cotangentToDual (I := I) (g0FlatCLM (I := I) g₀ x w)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) = _
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) = _
       rw [cotangentToDual_g0FlatCLM]
     have hpz : ∀ z : TangentSpace I x, g₀.inner x p z = Dfun z := by
       intro z
@@ -376,28 +374,28 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
       rw [cotangentToDualLinear_apply, cotangentToDual_dualToCotangent]
       rfl
     have hpp_val : g₀.inner x p p =
-        - g₀.inner x w (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v) := by
+        - g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v) := by
       rw [hpz p, hDval p]
     have hconn_p := hpw g₁ T h hδ hδ0 hbound x p v
     rw [← hNv_def, ← hNpdef] at hconn_p
-    have hconnG : Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) ≤ C₀ * G * Np * Nv := hconn_p
+    have hconnG : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) ≤ C₀ * G * Np * Nv := hconn_p
     have hcs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x w
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
     rw [← hNw_def] at hcs
     have hNp_le : Np ≤ C₀ * G * Nv * Nw := by
       have hpp_le : g₀.inner x p p ≤
-          Nw * Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) := by
+          Nw * Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) := by
         rw [hpp_val]
-        calc - g₀.inner x w (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
-            ≤ |g₀.inner x w (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)| := neg_le_abs _
-          _ ≤ Nw * Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) := hcs
+        calc - g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
+            ≤ |g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)| := neg_le_abs _
+          _ ≤ Nw * Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) := hcs
       have hKnn : 0 ≤ C₀ * G * Nv * Nw :=
         mul_nonneg (mul_nonneg (mul_nonneg hC₀0 hG_nn) hNv_nn) hNw_nn
-      have hchain : Nw * Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) ≤
+      have hchain : Nw * Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) ≤
           Nw * (C₀ * G * Np * Nv) :=
         mul_le_mul_of_nonneg_left hconnG hNw_nn
       have hpp_le2 : g₀.inner x p p ≤ (C₀ * G * Nv * Nw) * Np := by

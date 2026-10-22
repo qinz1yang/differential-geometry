@@ -11,7 +11,6 @@ noncomputable section
 open Set Function
 namespace DifferentialGeometry.Topology
 
-
 theorem exists_small_injective_add {n : ℕ} (a : Fin n → ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : Fin n → ℝ, ‖p‖ < ε ∧ Injective (fun i => a i + p i) := by
   classical

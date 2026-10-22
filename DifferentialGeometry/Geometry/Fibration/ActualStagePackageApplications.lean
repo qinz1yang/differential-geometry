@@ -2,24 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStagePackage
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmoothApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageTwoThreeStepApplications
 
-/-!
-# GAF02's first stage with the projected nearest map
-
-`gaf02_stageOne_projected_GAF6`: with the first stage projection `P₁ = π_{Q₁} ∘ a` of a nearest map
-`a` carrying the conclusions of the GAF01 nearest-map row (abstract data), planes in `Q₁` with
-(PP) and the first test's rank clause, the stage-one output `g₁ = Ψ₁ ∘ 𝓔⁰` is smooth, has value
-error `(5/3)ΞΣρ` and derivative error `((5/3)ΞΣ·b·L + ΞL + e)√g` — the first step of GAF02's
-induction, with every stage-one input of CFS31 (`hPst`, `hnear`) available from
-`gafStage_package_GAF6`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,26 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF6q
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF6q
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF6q
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **GAF02's first stage with `P₁ = π_{Q₁} ∘ a`**: the stage-one output `Ψ₁ ∘ 𝓔⁰` is smooth with
-value error `(5/3)ΞΣρ` and derivative error `((5/3)ΞΣ·b·L + ΞL + e)√g`. -/
 theorem gaf02_stageOne_projected_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

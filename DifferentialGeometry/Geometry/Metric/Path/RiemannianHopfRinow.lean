@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Path.Variation
 import DifferentialGeometry.Topology.MetricSpace.HopfRinow
 
-/-!
-# Metric Hopf–Rinow on a Riemannian manifold of any regularity
-
-If the distance of `M` is the Riemannian distance of a bundle metric (`IsRiemannianManifold I M`),
-the tree's metric Hopf–Rinow (`Metric.properSpace_of_arbitrarily_short_curves`,
-`Metric.exists_metric_segment_of_locallyCompact_of_arbitrarily_short_curves`,
-Topology/MetricSpace/HopfRinow.lean) applies, because `Manifold.exists_path_eVariationOn_lt_of_riemannianEDist_lt`
-(Geometry/Metric/Path/Variation.lean) supplies arbitrarily short curves. No smoothness of the bundle
-metric is used: this is the metric part of Hopf–Rinow for finite-regularity metrics (CM2.b).
-Lane CM-H, 2026-10-04.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +17,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable (I) in
 include I in
-/-- On a Riemannian manifold (distance = Riemannian distance of a bundle metric), any two points
-are joined by curves of length arbitrarily close to their distance. -/
 theorem exists_short_curve_of_isRiemannianManifold (a b : M) {ε : ℝ} (hε : 0 < ε) :
     ∃ c : unitInterval → M, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
       eVariationOn c univ < ENNReal.ofReal (dist a b + ε) := by
@@ -43,8 +29,6 @@ theorem exists_short_curve_of_isRiemannianManifold (a b : M) {ε : ℝ} (hε : 0
 
 variable (I) in
 include I in
-/-- **Hopf–Rinow, metric part.** A complete finite-dimensional Riemannian manifold is proper
-(closed bounded sets are compact). No regularity of the metric is used. -/
 theorem properSpace_of_isRiemannianManifold [FiniteDimensional ℝ E] [CompleteSpace M] :
     ProperSpace M := by
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
@@ -53,8 +37,6 @@ theorem properSpace_of_isRiemannianManifold [FiniteDimensional ℝ E] [CompleteS
 
 variable (I) in
 include I in
-/-- On a complete finite-dimensional Riemannian manifold any two points are joined by a
-unit-speed segment. -/
 theorem exists_unit_speed_segment_of_isRiemannianManifold [FiniteDimensional ℝ E]
     [CompleteSpace M] (x y : M) :
     ∃ c : ℝ → M, c 0 = x ∧ c (dist x y) = y ∧

@@ -1,37 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10PreTraceCeilingCXJT0
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedDepthHIP6LT
 
-/-!
-# J10T0：ceiling 的消费对照 + (b) 路线跨 slab 形（O-CH11-J10T0，后缀 `_P6JT`）
-
-R-C11-16 D-2 / D-4 第一步。T1 / T0 本体由 CX-J10T0 交付
-（`P6J10{CeilingODE,PreTrace,PreTraceCeiling}CXJT0`），本文件只做不重叠的部分：
-
-* **(b) 路线跨 slab，`hscal` 形（PROVISIONAL）** `ObservedHistory.hscal_of_stopped_ceiling_P6JT`：
-  以 `scalar_le_two_mul_stopped_ceiling_CXJT0` 为核，把 `P6LL` 的 `hscal` 前提（球内每点、窗口
-  `[σ − T/R, σ]` 内每个起点 `w` 的每条 backward trace 上 `R ≤ 2·Q·R*`）整体产出；跨 slab 的定位是显式
-  binder `hstopX`。**repair target**（`hstopX`）：trace 穿过 event 时刻之后仍落在 selected 邻域
-  （`d_v(seed(v), B(v)) ≤ d_σ(seed(σ), y) + L/√R`）——first-exit bootstrap（用本 ceiling 的曲率界驱动
-  I.8.3(b) 距离畸变，不以目标 traced region 为前提）或跨 RegularCrossing 的距离畸变；owner = DIST /
-  CX-J10DIST（`hdistW` 的跨 slab 版）。
-* **同 slab，`hscal` 形（PROVISIONAL：binder `hslabW`）**
-  `ObservedHistory.hscal_of_sameSlab_ceiling_P6JT`：
-  `scalar_le_two_mul_sameSlab_ceiling_CXJT0`（`hdistW` 付定位）+ 窗口不跨 event（`hslabW`：
-  `time(activeStage σ) ≤ σ − T/R`，即坏点年龄 `≥ T/R`）⇒ `hscal`。`hslabW` 不成立的 `n`（年轻坏点）
-  归上一条（`hstopX`）。
-* **G4 消费对照** `RetainedCoreHistory.hsurvive_of_extendAt_lateHI_ceiling_P6JT`：
-  `P6TracedDepthHIP6LT.lean:320–331`（`hsurvive_of_extendAt_lateHI_P6LT`）的孪生——那里
-  `scalar_le_two_mul_along_backward_traces_of_scalar_le_on_ball` 用 `nlinarith [hqR n]` 付
-  `2·qcan ≤ Q·R`（"2·qcap ≤ Q_ball·R_bad"），并用 `hdin`（`hderG` 的 `2·qcan` 阈值导数）付 trace ODE；
-  孪生改为吃任意 ceiling producer 形 `hceil`（球上界 `≤ Cball·R` ⇒ `hscal`，常数 `Q_b`、`2·Ctime'·Q_b·T ≤ 1`），
-  证明里**不再出现** `2·qcan ≤ Q·R`，也不再为 trace ODE 用 `hdin`。`hqR` / `hderG` / `hslab` 仍作为
-  `exists_eventually_isTracedRegion_extendAt_lateHI_P6LL` 自身的前提原样传入（`CrossingTracedHI_P6LL:195`
-  的 `R > 0` 与 `:226` 的 B5 前提 `1 ≤ Q·R` 由 `hqR` 付；那是 T2 = J10CORE 的包装改动，不在本车道）。
-  `hsurvive_of_extendAt_lateHI_sameSlabCeiling_P6JT`：`hceil` 由同 slab 形实例化（`Cg` 通用，`Cg = 4 / 8`
-  取 `Q_b := max (max Cball Cg) 1` 即可）。
-无 `qcap < R` 形（`hqR` 只是透传给 P6LL），无 traced region 前提，无 `hderivKC`，max-ceiling（含 qcap）不用。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,20 +8,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **(b) 路线跨 slab ceiling 的 `hscal` 形（`_P6JT`，PROVISIONAL，binder `hstopX`）**：
-`scalar_le_two_mul_stopped_ceiling_CXJT0` 逐 trace 应用。`hstopX` = 球内每点、窗口内每个起点的每条
-backward trace 留在 selected 邻域（**跨 slab**，可穿过 event 时刻）。repair target 见文件头：first-exit
-bootstrap 或跨 crossing 距离畸变，owner DIST / CX-J10DIST。 -/
 theorem hscal_of_stopped_ceiling_P6JT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T ρ : ℝ}
     (Kh : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (Kh.stageAt Tn).Carrier}
@@ -105,9 +70,6 @@ theorem hscal_of_stopped_ceiling_P6JT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     hwσ le_rfl (huS.trans huw) (huL.trans huw') hdepth (hball x hx) B
     (fun v' hwv' hv'σ => hstopX x hx w huw hwσ B v' hwv' hv'σ) v hwv hvσ
 
-/-- **同 slab ceiling 的 `hscal` 形（`_P6JT`，PROVISIONAL，binder `hslabW`）**：
-`scalar_le_two_mul_sameSlab_ceiling_CXJT0`（`hdistW` 付定位）+ `hslabW`（深度窗不跨 event：
-`time(activeStage σ) ≤ σ − T/R`）⇒ `P6LL` 的 `hscal` 前提（`Q := Q_b`）。`Cg` 通用（`Cg = 4 / 8`）。 -/
 theorem hscal_of_sameSlab_ceiling_P6JT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -176,12 +138,6 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-/-- **G4 消费对照（`_P6JT`）**：`hsurvive_of_extendAt_lateHI_P6LT`（`P6TracedDepthHIP6LT.lean:245`）
-的孪生。原证明 :320–331 用 `scalar_le_two_mul_along_backward_traces_of_scalar_le_on_ball`
-（`2·qcan ≤ Q·R` 由 `nlinarith [hqR n]` 付，trace ODE 由 `hdin` = `hderG` 的 `2·qcan` 阈值导数付）产出
-`P6LL` 的 `hscal`；这里 `hscal` 改由任意 ceiling producer `hceil`（球上界 `≤ Cball·R` ⇒ 沿 trace
-`≤ 2·Q_b·R`）给出，证明不再用 `2·qcan ≤ Q·R`。`hqR` / `hderG` / `hslab` 只透传给 `P6LL` 本身
-（其 :195 / :226 的用途属 T2）。 -/
 theorem hsurvive_of_extendAt_lateHI_ceiling_P6JT
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {Cball Qb : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -275,9 +231,6 @@ theorem hsurvive_of_extendAt_lateHI_ceiling_P6JT
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)).2.2⟩
   exact hn (ys n) (hys n) uu rfl (hcn uu rfl)
 
-/-- **G4 consumer（`_P6JT`）**：`hceil` 由同 slab ceiling（`hscal_of_sameSlab_ceiling_P6JT`，`Cg` 通用，
-`Cg = 4 / 8` 取 `Q_b := max (max Cball Cg) 1`）实例化 ⇒ :320–331 的 traced-region 结论，不经
-`2·qcan ≤ Q·R`。PROVISIONAL：binder `hslabW`（深度窗不跨 event）。 -/
 theorem hsurvive_of_extendAt_lateHI_sameSlabCeiling_P6JT
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball Qb : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -378,9 +331,4 @@ theorem hsurvive_of_extendAt_lateHI_sameSlabCeiling_P6JT
 
 end RetainedCoreHistory
 
-/-- consumer（`_P6JT`）：`Cg = 8`、`Q_b = max (max Cball 8) 1` 时 `hQb` 自动成立（`Cg = 4` 同理）。 -/
-example (Cball : ℝ) : max (max Cball 8) 1 ≤ max (max Cball 8) 1 ∧
-    max (max Cball 4) 1 ≤ max (max Cball 8) 1 :=
-  ⟨le_rfl, max_le_max (max_le_max le_rfl (by norm_num)) le_rfl⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

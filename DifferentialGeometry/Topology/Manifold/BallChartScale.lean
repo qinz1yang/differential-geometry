@@ -161,7 +161,6 @@ theorem exists_diffeomorph_eqOn_of_modelDiffeomorph (c c' : BallChart 3 (𝓡 3)
   rw [(hJe () (c.chart x)).1, extendChartById_chartSymm_of_target c' D (hover x hx),
     hact x hx]
 
-
 theorem exists_pos_image_ball_subset_of_continuousAt {f : E3 → E3} (hf : ContinuousAt f 0)
     (hf0 : f 0 = 0) {δ : ℝ} (hδ : 0 < δ) :
     ∃ ρ : ℝ, 0 < ρ ∧ f '' Metric.ball (0 : E3) ρ ⊆ Metric.ball (0 : E3) δ := by
@@ -172,6 +171,5 @@ theorem exists_pos_image_ball_subset_of_continuousAt {f : E3 → E3} (hf : Conti
   refine ⟨ρ, hρ, ?_⟩
   rintro y ⟨x, hx, rfl⟩
   exact hρsub hx
-
 
 end DifferentialGeometry.Topology

@@ -177,7 +177,6 @@ theorem norm_H1ComplDirichletToChartWkp_eq
     _ = ‖v‖ := hvnorm
     _ = _ := rfl
 
-
 theorem wkpNormChart_H1ComplDirichletToLp_le
     (g : SmoothRiemannianMetric I_hs M) (u : H1ComplDirichlet g) :
     DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
@@ -193,7 +192,6 @@ theorem wkpNormChart_H1ComplDirichletToLp_le
     _ ≤ ENNReal.ofReal (‖H1ComplDirichletToChartWkp (n := n) (M := M) g‖ * ‖u‖) :=
       ENNReal.ofReal_le_ofReal ((H1ComplDirichletToChartWkp g).le_opNorm u)
     _ = _ := ENNReal.ofReal_mul (norm_nonneg _)
-
 
 noncomputable def dirichletChartWeakPartialLp
     (g : SmoothRiemannianMetric I_hs M) (α : M) (i : Fin n) :
@@ -273,6 +271,5 @@ theorem norm_dirichletChartWeakPartialLp_le
       ‖H1ComplDirichletToChartWkp (n := n) (M := M) g‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ ?_ (fun u => norm_dirichletChartWeakPartialLp_apply_le g α i u)
   exact norm_nonneg _
-
 
 end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet

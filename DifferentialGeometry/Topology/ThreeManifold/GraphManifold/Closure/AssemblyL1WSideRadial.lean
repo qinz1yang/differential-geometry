@@ -1,30 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideCompress
 
-/-!
-# Chapter-14 assembly, item L1, group G3b: the radial compression of the closed ball
-
-`radialCompress l a r = 1 + compress l a (r - 1) - l a (1 - φ (8 r - 1))` (`φ` the smooth
-transition): the identity for `r ≤ 1/8` and for `r ≥ 1`, equal to `1 + compress l a (r - 1)` for
-`r ≥ 1/4` (provided `l (1/2 + a) ≤ 3/4`), with positive derivative. The radial map
-`x ↦ x + ((ρ ‖x‖ - ‖x‖) / ‖x‖) x` of a profile `ρ` that is the identity near `0` is smooth;
-`radialCompressDiffeo` is the diffeomorphism of `ℝ³` of the profile `radialCompress l a` (inverse:
-the radial map of the inverse profile). It preserves the closed unit ball, and on `{‖x‖ ≥ 1/4}` it is
-the cap chart compression: `capMap b (T x) = ((capMap b x).1, compress l a (capMap b x).2)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {l a : ℝ}
 
-/-- The radial compression profile. -/
 def radialCompress (l : ℝ) {a : ℝ} (ha : 0 ≤ a) (r : ℝ) : ℝ :=
   1 + compress l ha (r - 1) - l * a * (1 - Real.smoothTransition (8 * r - 1))
 
@@ -85,7 +72,6 @@ theorem surjective_radialCompress (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 / 2 
     filter_upwards [eventually_le_atBot (1 / 8)] with r hr
     exact (radialCompress_of_le hl ha hla hr).symm
 
-/-- The radial compression profile as an order isomorphism of `ℝ`. -/
 def radialCompressIso (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 / 2 + a) ≤ 3 / 4) : ℝ ≃o ℝ :=
   StrictMono.orderIsoOfSurjective (radialCompress l ha) (strictMono_radialCompress hl ha)
     (surjective_radialCompress hl ha hla)
@@ -111,9 +97,6 @@ theorem radialCompressIso_symm_of_le (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 /
   conv_lhs => rw [← radialCompress_of_le hl ha hla ht, ← radialCompressIso_apply hl ha hla]
   exact OrderIso.symm_apply_apply _ _
 
-/-! ## Radial maps of `ℝ³` -/
-
-/-- The radial map of a profile `f`: `x ↦ x + ((f ‖x‖ - ‖x‖) / ‖x‖) • x`. -/
 def radialScaleMap (f : ℝ → ℝ) (x : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   x + ((f ‖x‖ - ‖x‖) / ‖x‖) • x
 
@@ -168,8 +151,6 @@ theorem radialScaleMap_radialMap {f g : ℝ → ℝ} (hg : ∀ r, 0 < r → 0 < 
     have hgp := hg _ hn
     rw [show ‖x‖ / g ‖x‖ * (g ‖x‖ / ‖x‖) = 1 by field_simp, one_smul]
 
-/-! ## The radial compression diffeomorphism -/
-
 theorem radialCompress_pos (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 / 2 + a) ≤ 3 / 4) {r : ℝ}
     (hr : 0 < r) : 0 < radialCompress l ha r := by
   have h := strictMono_radialCompress hl ha hr
@@ -180,7 +161,6 @@ theorem radialCompressIso_symm_pos (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 / 2
   have h := (radialCompressIso hl ha hla).symm.strictMono ht
   rwa [radialCompressIso_symm_of_le hl ha hla (by norm_num : (0 : ℝ) ≤ 1 / 8)] at h
 
-/-- **The radial compression of `ℝ³`.** -/
 def radialCompressDiffeo (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 / 2 + a) ≤ 3 / 4) :
     EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3) where
   toFun := radialScaleMap (radialCompress l ha)
@@ -227,7 +207,6 @@ theorem radialCompressDiffeo_image_closedBall (hl : 0 < l) (ha : 0 ≤ a)
     rw [← hiff, Diffeomorph.apply_symm_apply]
     exact mem_closedBall_zero_iff.mp hy
 
-/-- The direction of a positive multiple. -/
 theorem sphereDirection_smul_of_pos (v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) {c : ℝ} (hc : 0 < c) :
     DifferentialGeometry.Topology.Manifold.sphereDirection v (c • x) =
@@ -244,7 +223,6 @@ theorem southCapMap_smul_of_pos {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) 
   rw [southCapMap_apply, southCapMap_apply, sphereDirection_smul_of_pos _ hx hc, norm_smul,
     Real.norm_of_nonneg hc.le]
 
-/-- **The radial compression is the compression in the cap charts** (on `{‖x‖ ≥ 1/4}`). -/
 theorem capMap_radialCompressDiffeo (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 / 2 + a) ≤ 3 / 4)
     (b : Bool) {x : EuclideanSpace ℝ (Fin 3)} (hx : 1 / 4 ≤ ‖x‖) :
     capMap b (radialCompressDiffeo hl ha hla x) =
@@ -269,4 +247,4 @@ theorem capMap_radialCompressDiffeo (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 / 
     rw [LinearIsometryEquiv.map_smul, southCapMap_smul_of_pos hr0 hc, norm_reflectThree, hcx,
       southCapMap_apply (reflectThree x), norm_reflectThree]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

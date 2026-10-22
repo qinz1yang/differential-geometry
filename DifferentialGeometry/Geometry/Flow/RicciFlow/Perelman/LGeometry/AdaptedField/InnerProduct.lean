@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 open scoped Manifold ContDiff
@@ -137,4 +137,4 @@ theorem IsLAdapted.eqOn_of_eq_at
     exact (lt_irrefl _ hp)
   simpa only [R, neg_one_smul, ← sub_eq_add_neg, sub_eq_zero] using hRs
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

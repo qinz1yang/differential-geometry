@@ -2,25 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothFirstExi
 
 set_option autoImplicit false
 
-/-!
-# CH12-S147 G2a: (C) location arithmetic
-
-After the forward trace exists, `d(q, yf) ≤ e^{9Kτ} · c θ'ρ` (product of the per-slab factors of
-`slab_forward_ball_S147`, total elapsed time `≤ τ (θ'ρ)²` with tube `K/(θ'ρ)²`), and `9Kτ ≤ 1`, `e < 3`,
-`3 c θ' ≤ 1` give `d(q, yf) ≤ ρ`, hence `yf ∈ B(p, 2ρ)` when `q ∈ B(p, ρ)`.
--/
-
 noncomputable section
 
-open Set Manifold DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Manifold DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- (C) location: a point within `e^{9Kτ} (c θ' ρ)` of `q ∈ B(p,ρ)` lies in `B(p, 2ρ)`. -/
 theorem location_of_forward_dist_S147 {P : OrientedThreeStage.{u}} (g : P.Metric)
     {p q yf : P.Carrier} {ρ θ' K τ c : ℝ} (hρ : 0 < ρ) (hθ' : 0 < θ') (hc : 0 ≤ c)
     (hθc : 3 * c * θ' ≤ 1) (hτK : 9 * K * τ ≤ 1) (hq : q ∈ riemannianBallOf g p ρ)
@@ -43,7 +34,6 @@ theorem location_of_forward_dist_S147 {P : OrientedThreeStage.{u}} (g : P.Metric
   change riemannianEDistOf g p yf < ENNReal.ofReal (2 * ρ)
   rwa [two_mul, ENNReal.ofReal_add hρ.le hρ.le]
 
-/-- `c = 20`, `θ' ≤ 1/60`. -/
 theorem location_of_forward_dist20_S147 {P : OrientedThreeStage.{u}} (g : P.Metric)
     {p q yf : P.Carrier} {ρ θ' K τ : ℝ} (hρ : 0 < ρ) (hθ' : 0 < θ') (hθ60 : θ' ≤ 1 / 60)
     (hτK : 9 * K * τ ≤ 1) (hq : q ∈ riemannianBallOf g p ρ)
@@ -52,4 +42,4 @@ theorem location_of_forward_dist20_S147 {P : OrientedThreeStage.{u}} (g : P.Metr
     yf ∈ riemannianBallOf g p (2 * ρ) :=
   location_of_forward_dist_S147 g hρ hθ' (by norm_num) (by linarith only [hθ60]) hτK hq hyf
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

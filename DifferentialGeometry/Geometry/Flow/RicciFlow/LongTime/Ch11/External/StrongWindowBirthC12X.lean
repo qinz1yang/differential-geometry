@@ -5,24 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowCa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
 
-/-!
-# `hwin`, late branch "Birth" (C12X, S16G G3)
-
-Design `docs/geometrization/chapter8/out/CH12X-S16-HWIN-design.md` §2 (L) / §4 group G2.  A young
-window point outside the core is late (`θB < T = scale · (t − time j.succ)`) or far-early.  For a
-late point the window solution of `exists_standard_comparison_of_cap_window_trace` (which already
-crosses every event `j.succ … k`) is old in standard-solution age, so the endpoint oriented
-witness (`exists_uniform_orientedWitness_of_standard_close_endpoint`, closed window, no time
-margin) and the windowed buffered canonical pipeline give a `CanonicalWitness` of the window
-solution with uniform constant `C(ε)`.  Its spatial projection, pushed by `Ξ` and rescaled, is the
-witness at `(y, t)`; if it is a neck, its `StrongNeck` is transported by
-`SurvivorNeckPackage_C12X.full_of_model` (start `first := j.succ`, depth `R (t − time j.succ) ≥ 1`)
-to a full history neck.  The model solution is the `Ξ`-pullback of the survivor package flow; it
-agrees with the comparison's window solution on `[0, T]` (`window_model_metric_eq_C12X`).
-
-Main theorem: `RetainedCoreHistory.exists_birth_C12X` (`θB CB` depend on `ε` only).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,11 +13,11 @@ open Set Function
 open scoped NNReal Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.exists_slab_of_mem_Icc from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
@@ -64,8 +46,6 @@ private theorem s16g_nonempty_window_tangentOrientation (D : ℝ) :
     { orientation := O₃.orientation, locally_constant := O₃.locally_constant }
   exact ⟨oE.restrictOpen (standardCapWindow D)⟩
 
-/-- A spatial canonical witness that is not a neck has a preconnected frontier (cap: one sphere;
-whole components: clopen, empty frontier). -/
 theorem isPreconnected_frontier_of_forall_ne_neck_C12X {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {x : M}
@@ -82,7 +62,6 @@ theorem isPreconnected_frontier_of_forall_ne_neck_C12X {M : Type u} [Topological
     rw [whole, isClopen_connectedComponent.frontier_eq]
     exact isPreconnected_empty
 
-/-- A canonical witness whose alternative is not a neck projects to a non-neck spatial witness. -/
 theorem canonicalWitness_toSpatial_ne_neck_C12X {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
@@ -109,7 +88,6 @@ section WindowModel
 variable (H : RetainedCoreHistory.{u}) {k : Fin (H.eventCount + 1)} {s : ℝ}
   (Gk : (H.stage k).IncomingSlab (H.time k) s) {j : Fin H.eventCount} (hl : j.succ ≤ k)
 
-/-- `Ξ` composed with the inclusion of the incoming domain is a local diffeomorphism. -/
 theorem isLocalDiffeomorph_incoming_val_C12X {t : ℝ}
     {G : (H.stage k).IncomingSlab (H.time k) t} {D : ℝ}
     {Ξ : standardCapWindow D → H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G}
@@ -118,7 +96,6 @@ theorem isLocalDiffeomorph_incoming_val_C12X {t : ℝ}
       (fun w => (Ξ w).val : standardCapWindow D → H.toHistory.backwardSurvivorDomain j.succ k hl) :=
   isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hΞ
 
-/-- Pulling a restricted metric back along `Ξ` is pulling back along the inclusion composite. -/
 private theorem localPull_scale_restrict_C12X {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {V : TopologicalSpace.Opens M} [T2Space V] {N : Type*} [TopologicalSpace N]
@@ -132,8 +109,6 @@ private theorem localPull_scale_restrict_C12X {M : Type*} [TopologicalSpace M]
     localPullMetric_comp _ _ _ (isLocalDiffeomorph_subtype_val V) hf hvf]
   rfl
 
-/-- The comparison's window solution and the `Ξ`-pullback of a survivor package flow (start
-`j.succ`) agree at every window time `τ ∈ [0, q (t − time j.succ)]`. -/
 theorem window_model_metric_eq_C12X
     (P : H.toHistory.SurvivorNeckPackage_C12X k Gk j.succ hl) {t : ℝ} (hts : t < s)
     {G : (H.stage k).IncomingSlab (H.time k) t} {L : G.TerminalLimitMetric}
@@ -176,9 +151,6 @@ theorem window_model_metric_eq_C12X
 
 end WindowModel
 
-/-- **Late branch ("Birth").**  Uniform `θB CB` (depending on `ε` only): every window point with
-`θB < T` (standard time since the birth of its cap) gets a witness of constants
-`(CB, max CB Cgrad)` whose neck alternative carries a full history neck. -/
 theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ θB CB : ℝ, 0 < θB ∧ θB < 1 ∧ 1 ≤ CB ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw : ℝ),
@@ -278,7 +250,6 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
     hΞs.isEmbedding.injective
-  -- the model solution: `Ξ`-pullback of a survivor package flow started at `j.succ`
   obtain ⟨P⟩ := H.toHistory.nonempty_survivorNeckPackage_C12X Gk j.succ hl hGk
   have hΞ' := H.isLocalDiffeomorph_incoming_val_C12X hl hΞ
   have hinj' : Injective (fun w => (Ξ w).val :
@@ -301,7 +272,6 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hTRS : T * S'.scalar T z = Gk.flow.scalar t y * (t - H.time j.succ) := by
     rw [hRS, hTdef]
     field_simp [hq.ne']
-  -- standard-solution scalar lower bound ⇒ age `τs ≤ T R_S`
   have hlow := (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ z
     (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
   rw [metricScalarAt_restrictOpen] at hlow
@@ -320,7 +290,6 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       rw [inv_le_iff_one_le_mul₀ hRpos, mul_comm]
       exact h1
     linarith only [h2]
-  -- canonical witness of the model solution
   obtain ⟨o⟩ := s16g_nonempty_window_tangentOrientation D
   have hOW : OrientedWitness S' o δ0 standardModelKappa z T :=
     hwit Q T hT0 (hTθ.trans hθΘ) S' hS'sol
@@ -336,7 +305,6 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     (RealTimeInterval.closed 0 T hT0) S' hS'sol δ0 o z T le_rfl hreg hOW
   let K : CanonicalWitness S' ε C C z T := B.canonicalWitnessMono B.tolerance_lt.le hε'
   have hK : K.capTubeHasNeckChart ε := hB.mono_eps B.tolerance_lt.le hε'
-  -- the full neck in the neck case
   have hfull : (∃ data, K.alternative = .neck data) →
       H.toHistory.HistoryStrongNeckFull_C12X k Gk ε y t := by
     rintro ⟨data, -⟩
@@ -346,7 +314,6 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       (y := y) hyz (by rw [htT]; exact hkt.le) (by rw [htT]; exact hts)
       (by rw [htT]; exact hdepth)
     rwa [htT] at h
-  -- spatial witness on the pulled-back metric, then pushed to `Gk` at `t`
   have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace I3 v),
       (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner v w w ≤
         (S.base.metric T).inner v w w := fun v w =>
@@ -415,6 +382,6 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

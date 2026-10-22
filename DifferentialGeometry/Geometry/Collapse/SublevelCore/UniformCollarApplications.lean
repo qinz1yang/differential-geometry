@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
 
-/-!
-# Consumer of LC49
-
-On a complete connected manifold with nonnegative sectional curvature, the PC point-distance
-outward field at infinity (`exists_smooth_outward_field_at_infinity`) has, on the compact annulus
-`R₁ ≤ d(p, ·) ≤ R₁ + 1`, an LC49 uniform collar: one open neighbourhood with compact closure away
-from `p` on which the field is bounded and pairs with every inward unit minimizing direction with a
-fixed negative margin.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,8 +25,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Consumer of LC49.** The PC outward field at infinity has a uniform LC49 collar around every
-compact annulus beyond its threshold. -/
 theorem outwardField_uniform_collar_on_annulus
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈

@@ -10,9 +10,6 @@ open scoped Topology ContDiff ComplexConjugate
 
 namespace DifferentialGeometry.Analysis
 
-/-- The selected gauge cancels the weak equation of the actual augmented gradient.
-The local coefficient identity and the ambient coefficient bound are explicit
-receiving obligations; neither the scalar nor the selected gauge is replaced. -/
 theorem actual_planarGradientSection_inverse_gauge_weak_equation
     (a : ℂ) (R : ℝ) (hR : 0 < R)
     (P : C(closedBall a R, (ℂ × ℂ) →L[ℂ] ℂ × ℂ))

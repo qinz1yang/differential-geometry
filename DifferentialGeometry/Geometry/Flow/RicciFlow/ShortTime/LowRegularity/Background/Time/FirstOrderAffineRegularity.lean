@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -47,7 +47,6 @@ private noncomputable abbrev incl12
       metricH1 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
-
 
 theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_ball_bound
     (g : SmoothRiemannianMetric I M) {ρ δ : ℝ}
@@ -135,7 +134,6 @@ theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_ball_bound
   · refine hbound.trans ?_
     simpa only [C] using
       add_le_add (mul_le_mul_of_nonneg_left hv hK₀) (le_refl ‖F 0‖)
-
 
 theorem lowerScaleFirstOrderActionSecondToFirstOrderBackground_ball_bound
     (g : SmoothRiemannianMetric I M) {ρ δ : ℝ}
@@ -530,6 +528,6 @@ theorem lowAffineFirstOrderActionBackground_memLp_and_bounded
       (p := 2) (μ := timeMeasure T) hmeas C hbd
   exact ⟨C, hC, hmeas, hmem, hbd⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

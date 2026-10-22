@@ -3,10 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Regu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientEndpoint
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness
@@ -130,4 +129,4 @@ theorem exists_poleEndpointRescaledFlowSeq_local_curvature_bound
   exact poleEndpointRescaledFlowSeq_rmNormSq_le_of_redLength_le
     F hcar hreg b hbmem tau q hsigma kappa hancient p hr hbase i hs x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

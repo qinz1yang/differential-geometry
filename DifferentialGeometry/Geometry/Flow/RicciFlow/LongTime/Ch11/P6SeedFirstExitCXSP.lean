@@ -4,30 +4,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HclosFir
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G6：由局部时间/梯度控制实际生产单 slab 种子不出界
-
-在尚未出界的窗口中，截断倒数 ODE 给中心 R≤2MQ，局部梯度给 ℓ 球 R≤8MQ；
-种子 K0 与 Hamilton–Ivey 则给两端 Ricci。将其喂有窗口记忆的首次接触引理。
-不要求全窗事先位于种子球，不引入外部 hscalU；跨 surgery 和更大的固定 U 仍需另证。
-保留任意 Q>0 与 Q*a≥1；终端 R≤M*Q，故可直接在原种子尺度使用。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 真正从局部微分控制产生单 slab 的种子距离控制与严格不出界。 -/
 theorem ObservedHistory.seed_firstExit_of_local_controls_CXSP (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -106,4 +96,4 @@ theorem ObservedHistory.seed_firstExit_of_local_controls_CXSP (H : ObservedHisto
   exact ⟨hbound.trans_lt
     ((add_le_add le_rfl (ENNReal.ofReal_le_ofReal hdrift)).trans_lt hmargin), hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

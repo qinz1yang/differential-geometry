@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseEFE
 
-/-!
-# Consumer of the abstract edge base (G2a): the final closed family
-
-Lane S-EDP-FDC2, group G2. On the final closed family `LocalChartPacketsC14Z`, for a chain `Ĉ` on
-the `C14D` projection and the adapter `A := bases_BAS.toSmoothStageBases74` of its own BASES object,
-the edge projection `p ↦ π₂E p` from the open source `U₂ ∩ (π₂E)⁻¹(edgeRatio)` to `B₂ ⊆ W₂` is
-smooth for the abstract structure (`edgeProj_contMDiff_EFE`), `∂M₁` lies in the zero faces
-(`frontier_cutM1_subset_faces_EFE`), and `edgeProj_disk_EFE` gives `fibre_disk` over every point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,8 +24,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainE
 
-/-- **The abstract edge base on the final closed family**: smoothness of the projection, the
-zero-face containment of `∂M₁` and the whole disks over `B₂`. -/
 theorem edgeBase_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (PZ : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}

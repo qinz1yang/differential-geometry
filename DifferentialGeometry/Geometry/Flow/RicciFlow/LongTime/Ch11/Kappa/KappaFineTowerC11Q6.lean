@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaPre
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Outer.BlockStepOfAstraC11W5
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRawCapsPortC11P
 
-/-!
-# R1 接线：策略 tower ⇒ raw caps ⇒ 块数据 ⇒ PRE841（O-CH11-FINEPACK G2b，后缀 `_C11Q6`）
-
-把 G2 的块数据接口（`hev / hdomK3 / hdomE / hdomU / hnr1 / hrad` + native 数据 `N`）从树内生产者造出来：
-
-1. `budgetChoice_dominating_C11Q6`：块 `j` 在 lookahead（`rNext`）之后选请求
-   `req = join(k3BlockConsts j rNext, k3BlockConsts (j−1) X.radius, eventBlockRequest j rNext,
-   ureBlockRequest j rNext)`，`accuracyCap ≤ min(1/(j+2), δ(b_j)/4, 各 δ)`——满足 `RequestReady_C11W`
-   并支配四个 chooser（"nr 先定、再定请求"= C11W 量词序；无 tracked 改动）。
-2. `exists_blockData_C11Q6`：`exists_blockSteps_of_astra_C11W5`（producer-closed）+
-   `exists_inv_base_C11W` + G1 `tower_of_blockSteps_policy_C11Q6` ⇒ tower `TW`；
-   `TW.toChain.exists_surgery_with_retained_raw_caps`
-   （W = retention choice）⇒ `(F, q, records)` 与 block / m-i 子句 ⇒ `hev`（A-guard 经 G1
-   `diagonalLargerBallAccuracy_eq_C11Q6`）、`hdom*`（策略 + `fine_{radius,order,accuracy}` +
-   `accuracy_le_cap`）、
-   `hnr1`（astra `hRadiusZero` 同证）；`N := nativeDataOfSupplies_C11KD`（KDATA，S11 由
-   `timeDerivativeSupply_of_astra_C12X`）。
-3. **`exists_pre841Data_of_retention_C11Q6`**：`∀ P g, ∃ F N`，PRE841 种子数据 + `hsmallScale` ⇒
-   `Pre841Data_C11K`。κ 线不再有 `hW / hB / hact / hfine / hacc / hnode / hure` 前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,22 +11,19 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory renaming
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory renaming
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles
     → closedPoleSupport_C11Q6,
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests
     → ureSupport_C11Q6
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. chooser 正性 -/
-
-/-- event node chooser 在正输入处为正（EventLocal:567 的 request 子句）。 -/
 theorem kappaEventRequest_pos_C11Q6 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ)
     (Cderiv : ℝ≥0) {Aact E rT qD ρ : ℝ} (hE : 0 ≤ E) (hr : 0 < rT) (hq : 0 < qD)
     (hρ : 0 < ρ) :
@@ -60,7 +36,6 @@ theorem kappaEventRequest_pos_C11Q6 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀
     Aact E rT qD ρ hE hr hq hρ
   exact ⟨h.1, h.2.2.1, h.2.2.2.2.2⟩
 
-/-- URE chooser 在正输入处为正（EventLocal:748 的 request 子句；`c > 0` 支）。 -/
 theorem ureRequest_pos_C11Q6 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) {c : ℝ}
     (hc : 0 < c) (Cderiv : ℝ≥0) {Aact E rT qD ρ : ℝ} (hE : 0 ≤ E) (hr : 0 < rT)
     (hq : 0 < qD) (hρ : 0 < ρ) :
@@ -74,7 +49,6 @@ theorem ureRequest_pos_C11Q6 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric
     Aact E rT qD ρ hE hr hq hρ
   exact ⟨h.1, h.2.2.1, h.2.2.2.2.2⟩
 
-/-- 块 K3 常数为正且 `R₀ > transitionEnd`。 -/
 theorem k3BlockConsts_pos_C11Q6 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) {Λrec : ℝ}
     (hΛ : 0 < Λrec) (Ctime : ℝ≥0) (m : ℕ) {rad : ℝ} (hr : 0 < rad) :
     0 < (k3BlockConsts_C11Q6 P₀ g₀ Λrec Ctime m rad).1 ∧
@@ -87,10 +61,6 @@ theorem k3BlockConsts_pos_C11Q6 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
     (inv_pos.mpr (pow_pos hr 2)) hΛ one_pos
   exact ⟨h.1, h.2.1, h.2.2.1⟩
 
-/-! ## 2. 块请求策略 -/
-
-/-- **块请求策略**：lookahead 给出 `rNext > 0` 后，join 四个 chooser 得到满足 `RequestReady_C11W` 的请求，
-它支配本块 K3 / event / URE chooser（输入 `rNext`）与上一块 K3 chooser（输入 `X.radius`）。 -/
 theorem budgetChoice_dominating_C11Q6 (P : OrientedThreeStage.{u}) (g : P.Metric) {Λrec : ℝ}
     (hΛ : 0 < Λrec) (Cderiv : ℝ≥0) {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (j : ℕ) (X : BlockState_C11W pBase C P g j) {rNext : ℝ} (hrNext : 0 < rNext) :
@@ -160,11 +130,8 @@ theorem budgetChoice_dominating_C11Q6 (P : OrientedThreeStage.{u}) (g : P.Metric
   · exact (min_le_right _ _).trans (min_le_right _ _)
   · exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
 
-/-! ## 3. 块数据 -/
-
-/-- **块数据存在**：`∀ P g`，策略 tower 的 raw caps 输出给出 G2 端到端的全部块数据前提与 native 数据。 -/
 theorem exists_blockData_C11Q6 (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
       (∀ m, 0 < rad m) ∧ (∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1) ∧
@@ -331,12 +298,8 @@ theorem exists_blockData_C11Q6 (P : OrientedThreeStage.{u}) (g : P.Metric) :
     exact ⟨a1.trans (W m).fine_radius, a2.trans (W m).fine_order, (W m).fine_accuracy.trans a3,
       hcap0.trans a4⟩
 
-/-! ## 4. 端到端 -/
-
-/-- **κ 线端到端（R1，∀ P g）**：存在塔 `F` 与 native 数据 `N`，使 PRE841 种子数据 + `hsmallScale` ⇒
-`Pre841Data_C11K`。 -/
 theorem exists_pre841Data_of_retention_C11Q6 (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)),
       ∀ {A κ' : ℝ}, 0 < A → 0 < κ' →
       (∃ T : ℝ, 0 < T ∧
@@ -409,12 +372,4 @@ theorem exists_pre841Data_of_retention_C11Q6 (P : OrientedThreeStage.{u}) (g : P
     hA hκ' hsmallScale ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR
     hradii hwin hdist
 
-/-- **consumer**：块数据的 `hnr1` 给出 native 数据 `N.params.neckRadius 0 ≤ 1`（与 astra `hRadiusZero` 同值）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)),
-      N.params.neckRadius 0 ≤ 1 := by
-  obtain ⟨F, N, -, -, -, -, -, -, hnr1, -⟩ := exists_blockData_C11Q6 P g
-  exact ⟨F, N, hnr1 0 le_rfl⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

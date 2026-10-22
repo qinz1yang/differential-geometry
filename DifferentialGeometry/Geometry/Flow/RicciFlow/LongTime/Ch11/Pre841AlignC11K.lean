@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Pre841DefsC11K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionAncientLimitTimeControl_P6L
 
-/-!
-# `Pre841` 与 P6B / P6D 的对齐（S-CH11-PRE841 G2，后缀 `_C11K`）
-
-`Pre841Data_C11K`（`Pre841DefsC11K.lean`）与树内两个已有形的关系：
-
-* **(ii) P6D / `TracedRegionAncientLimitTimeControl_P6L` 的 trace-local `hkappa`**
-  （`∀ D T`、eventually、尺度 `≤ ρnc n`、`ρnc n √R n → ∞`）——**同构（只差存在性的 `ρnc`）**：
-  - `Pre841Data_C11K.ofTracedKappa`（Defs）：`hkappa` ⇒ `Pre841`；
-  - `Pre841Data_C11K.exists_tracedKappa`：`Pre841` ⇒ `∃ ρnc, ρnc √R → ∞ ∧ hkappa`，`ρnc` 由对角论证
-    `exists_diagonal_nat_C11K`（`ρnc n = (L n + 1)/√(R n)`，`L n → ∞`）给出，`κ` 原样保留；
-  - `nonempty_pre841_iff_tracedKappa_C11K`：两者互相蕴含；
-  - consumer：`Pre841` 直接喂 P6D 的 `…_of_traced_seed_P6L`。
-* **(i) P6B 的 `hKappaLocal` = `LocalKappaSupply_P6B`**——**单向，且方向是 `hKappaLocal ⇒ Pre841`**
-  （需要额外前提）：`Pre841ConsumerC11K.lean` 的 `pre841Data_of_window_C11K` /
-  `pre841_of_localKappa_C11K` 把 L5 window 形 + L7 survival 的距离结论 `hdist` + 窗口条件
-  `hwin` + `(r n / 200) √(R n) → ∞` 打包成 `Pre841`
-  （就是 `tracedKappa_of_window_P6B` 加 `ofTracedKappa`）。**反向不成立**：`Pre841` 的测试球在
-  `ϱ ≤ L` 的归一化尺度（`≪` 种子尺度 `r n`），`hKappaLocal` 在种子球 `B(p, A r)` 上（`A` 与种子
-  同量级）且 `κ(A)` 依赖 `A`、对一切 `n` 与一切种子成立；`Pre841` 只对一条给定序列、eventually。
-  能证的最强"特化"是 `Pre841Data_C11K.eventually_localKappa_base`：基点时刻（`v = t n`，平凡
-  trace）、半径 `≤ 1/√R n` 的 `LocalKappaAt_P6B` 结论块，沿这条序列 eventually 成立。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,16 +8,13 @@ noncomputable section
 open Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 对角论证 -/
-
-/-- **对角论证**：`∀ k, ∀ᶠ n, p k n` ⇒ 存在 `L n → ∞`，`∀ᶠ n, p (L n) n`。 -/
 theorem exists_diagonal_nat_C11K (p : ℕ → ℕ → Prop) (h : ∀ k, ∀ᶠ n in atTop, p k n) :
     ∃ L : ℕ → ℕ, Tendsto L atTop atTop ∧ ∀ᶠ n in atTop, p (L n) n := by
   choose N hN using fun k => eventually_atTop.1 (h k)
@@ -55,11 +29,6 @@ namespace Pre841Data_C11K
 variable {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
   {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n}
 
-/-! ## (ii) 与 P6D `hkappa` 的对齐 -/
-
-/-- **`Pre841` ⇒ P6D 的 trace-local `hkappa`**【同构，无额外前提】
-（`TracedRegionAncientLimitTimeControl_P6L` 的同名前提，逐字同形）：
-对角 `ρnc n = (L n + 1)/√(R n)`，`L n → ∞`，`κ = d.kappa`。 -/
 theorem exists_tracedKappa (d : Pre841Data_C11K H t y R hR) :
     ∃ ρnc : ℕ → ℝ, Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop ∧
       ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
@@ -106,15 +75,6 @@ theorem exists_tracedKappa (d : Pre841Data_C11K H t y R hR) :
     have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
     exact (le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
-
-/-! ## (i) 与 P6B `hKappaLocal` 的对齐：能证的"特化" -/
-
-/-- **特化（基点时刻、平凡 trace）**【单向：`Pre841 ⇒` `LocalKappaAt_P6B` 结论块的基点版；
-缺 `hKappaLocal` 的 `∀ n`、种子前提、`κ(A)` 在种子尺度，故不是 `Pre841 ⇒ hKappaLocal`】：
-`Pre841` 对每个 `A > 0` 给出 `LocalKappaAt_P6B` 结论块的基点时刻版本：`v = t n`，
-半径 `ρ' ≤ 1/√(R n)`（种子尺度 `r = 1/√(R n)`），`x ∈ B(y n, A r)`，
-`κ = d.kappa` 与 `A` 无关；**只沿这条序列 eventually**，没有 `hKappaLocal` 的 `∀ n`、种子前提与
-`ρ' ≥ nr t/100` 下界——这就是 `Pre841 ⇒ hKappaLocal` 缺的部分（见文件头）。 -/
 theorem eventually_localKappa_base (d : Pre841Data_C11K H t y R hR) (A : ℝ) :
     ∀ᶠ n in atTop,
     ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
@@ -147,8 +107,6 @@ theorem eventually_localKappa_base (d : Pre841Data_C11K H t y R hR) (A : ℝ) :
 
 end Pre841Data_C11K
 
-/-- **【同构】（至多差存在性的 `ρnc` 与 native 内容 `N`）**：`Pre841` 数据存在 ⇔ native 内容存在
-且 P6D 的 `hkappa` 对某个 `κ > 0`、某个 `ρnc`（`ρnc n √R n → ∞`）成立。 -/
 theorem nonempty_pre841_iff_tracedKappa_C11K {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier}
     {R : ℕ → ℝ} (hR : ∀ n, 0 < R n) :
@@ -174,40 +132,4 @@ theorem nonempty_pre841_iff_tracedKappa_C11K {H : ℕ → ObservedHistory.{u}}
   · rintro ⟨⟨N⟩, κ, hκ, ρnc, hradii, hkappa⟩
     exact ⟨Pre841Data_C11K.ofTracedKappa N hκ hradii hkappa⟩
 
-open ObservedHistory in
-/-- **consumer（P6D）**【同构 ⇒ 直接消费，无额外前提；其余前提是 `…_of_traced_seed_P6L` 自己的】：
-`Pre841` 数据直接喂 `TracedRegionAncientLimitTimeControl_P6L` 的
-`…_of_traced_seed_P6L`（`hkappa` / `hradii` 由 `exists_tracedKappa` 给出，`κ = d.kappa`）。 -/
-example {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
-    {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n}
-    (d : Pre841Data_C11K H t y R hR) (hRlim : Tendsto R atTop atTop)
-    (htraced : ∀ A T : ℝ, 0 < A → 0 < T → ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
-      (H n).isTracedRegion (t n) (y n) (A / Real.sqrt (R n)) (T / R n) (K * R n))
-    {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
-    (hseed : ∀ᶠ n in atTop,
-      ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
-          ((H n).stageMetric ((H n).activeStage (t n)) (t n))
-          (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
-            (r₀ / Real.sqrt (R n))))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
-    (hpinch : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
-          (D / Real.sqrt (R n)),
-      ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
-        ((H n).activeStage_mono hvt) x,
-        curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v)
-          (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
-          (metricAlgebraicCurvatureTensorAt ((H n).stageMetric ((H n).activeStage v) v)
-            (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)))
-          (Phi (metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
-            (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))))) :
-    True := by
-  obtain ⟨ρnc, hradii, hkappa⟩ := d.exists_tracedKappa
-  have key := exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_traced_seed_P6L
-    H t y R hR hRlim htraced hr₀ hw hseed d.kappa_pos ρnc hradii hkappa hPhi hpinch
-  obtain ⟨W, h, -⟩ := key
-  trivial
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoiceFull
 
-/-!
-# Consumer of the GAF01 row: (JA) and (JB) in the blueprint's display form
-
-`gaf01_full_row_ja_RFC` reads off `gaf01_full_row_RFC` (one call) the two displays of GAF01
-(B:5709–5711 and B:5757–5765) on the row's single choice:
-
-* (JA) `Σ_j ≤ ε_j/10000` and `c₃ < min{c_adjust, 1/1000, 1/512}`;
-* (JB) `0 < Σ_j < min{1/2, ε_j/10000, Γ_j/200, Γ_j³/(100C_j)}` and
-  `0 < e_j < min{1/100, Γ_jΣ_j/100, Σ_j/1000, 1/(200Ω)}` with the ACTUAL graph moduli
-  `C = (C_TCP, C_EGP, C_SGP)` and `Ω = gafGraphOmega_BAS`;
-* `2e_j < 1/(48Ω)` (B:5791, CGP07's (OS)) and `Γ_j ≤ ... < 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +8,6 @@ open Set Function Metric Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **(JA) and (JB) of GAF01** on the row's single choice, with the actual graph moduli. -/
 theorem gaf01_full_row_ja_RFC (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1)
     (hcadj : 0 < cadj) :
     ∃ (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg : Fin 3 → ℝ),

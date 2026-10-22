@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
@@ -70,6 +70,6 @@ theorem cylinderPointedReference_complete : MetricComplete cylinderPointedRefere
       h0 cylinderReferenceCopy.equiv.symm
   exact hQ.complete
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

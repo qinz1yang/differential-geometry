@@ -7,26 +7,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTheoremM
 
 set_option autoImplicit false
 
-/-!
-# LT-P4: the `hloop` input for the exterior region
-
-No explicit inputs.
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ContDiff Manifold
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 universe u
 
 theorem exists_essential_embedded_null_of_not_injective_LTP4
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) (i : Fin cores.count)
     (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t)
@@ -44,7 +38,7 @@ theorem exists_essential_embedded_null_of_not_injective_LTP4
     ⟨i, q⟩ φ (fun z => by rw [hφ, hzero]) y hn
 
 theorem hloop_LTP4
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) :
     ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior_CPE2 L j hj →
@@ -59,4 +53,4 @@ theorem hloop_LTP4
   exact exists_essential_embedded_null_of_not_injective_LTP4 E i q E.start le_rfl φ
     (fun z => by rw [hφ, portLoopMap_apply_CPH]) y hn
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

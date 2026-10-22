@@ -5,7 +5,6 @@ import Mathlib.Topology.Instances.NNReal.Lemmas
 
 noncomputable section
 
-
 open Set
 open scoped BigOperators NNReal Topology
 

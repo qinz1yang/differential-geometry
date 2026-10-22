@@ -1,7 +1,7 @@
 import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Tactic.Linarith
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 variable {X : Type u} {Y : Type v} {Z : Type w}
@@ -184,4 +184,4 @@ noncomputable def quasiInverse (f : PointedBallApprox p q R ε)
     exact lt_trans h (by linarith [f.error_pos])
 
 end PointedBallApprox
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Conformal
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 import Mathlib.Analysis.Calculus.Gradient.Basic
 
-
-
 noncomputable section
 
 open Bundle Manifold InnerProductSpace
@@ -22,7 +20,6 @@ private local instance conformalBilinearNormedAddCommGroup :
   ContinuousLinearMap.toNormedAddCommGroup
 private local instance conformalBilinearNormedSpace :
     NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-
 
 def conformalEuclideanMetric (f : V → ℝ) (hf : ContDiff ℝ ∞ f) :
     SmoothRiemannianMetric 𝓘(ℝ, V) V :=
@@ -49,7 +46,6 @@ private theorem conformal_bilinear_coercive (f : V → ℝ) (z : V) :
 
 variable [FiniteDimensional ℝ V]
 
-
 def conformalEuclideanCorrection (f : V → ℝ) (z v w : V) : V :=
   fderiv ℝ f z v • w + fderiv ℝ f z w • v - inner ℝ v w • gradient f z
 
@@ -71,9 +67,6 @@ private theorem conformal_koszulVec {f : V → ℝ} {z : V}
   simp only [conformalEuclideanCorrection, inner_sub_left,
     inner_add_left, real_inner_smul_left, inner_gradient_left]
   ring
-
-
-
 
 theorem leviCivita_conformalEuclidean {f : V → ℝ} (hf : ContDiff ℝ ∞ f)
     {Y : V → V} {z : V} (hY : DifferentiableAt ℝ Y z) (v : V) :

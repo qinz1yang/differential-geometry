@@ -8,10 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -139,6 +139,6 @@ theorem exists_standard_unweighted_action_lower_bound_of_ball_exit
       _ ≤ ENNReal.ofReal r + riemannianEDistOf StandardCap.metric (gamma 0) (gamma tau) :=
         add_le_add hstart le_rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

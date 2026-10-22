@@ -2,22 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CircleF
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryGluingUniverseLift
 import DifferentialGeometry.Topology.Manifold.Diffeomorph
 
-/-!
-# Universe lifts of raw presentation reconstructions
-
-The actual lifted gluing and component fibrations reconstruct the same lifted ambient carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawUniverseLift
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
 
 def boundaryTori (C : CompactCarrier.{0}) {n : ℕ} (T : BoundaryTori C n) :
     BoundaryTori (carrier.{u} C) n where
@@ -215,4 +209,4 @@ theorem nonempty_rawGraphPresentation_ulift
     Nonempty (RawGraphPresentation (NoCuts.carrier M.ulift.{0, u})) :=
   ⟨raw.{u} (NoCuts.carrier M) G⟩
 
-end GC.GraphManifold.RawUniverseLift
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift

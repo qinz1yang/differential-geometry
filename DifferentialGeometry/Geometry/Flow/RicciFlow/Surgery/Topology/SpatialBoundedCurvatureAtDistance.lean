@@ -94,10 +94,10 @@ theorem exists_riemannianEDistOf_lt_of_lt_add [T2Space M] (g : SmoothRiemannianM
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -297,11 +297,11 @@ theorem exists_scalar_bound_at_distance_of_spatialCanonicalWitness (hC2 : 1 ≤ 
   exact hz.trans_le (ENNReal.ofReal_le_ofReal
     (div_le_div_of_nonneg_right hn (Real.sqrt_nonneg _)))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -318,4 +318,4 @@ theorem scalar_bounds_of_riemannianEDistOf_lt_of_spatiallyCanonicalBefore
   scalar_bounds_of_riemannianEDistOf_lt_of_spatialCanonicalWitness hq hC2
     (fun x hx => (hG x t ht hx).elim fun W _ => ⟨W⟩) n hy hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Tensor.RSTensor.Defs
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter Function

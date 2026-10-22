@@ -6,7 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -17,7 +18,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -91,7 +92,6 @@ theorem abs_deriv_arcLength_le_of_abs_ricciTensor_le
   have hderiv := pathLength_timeDeriv_of_ricciFlow S hS hab ht gamma hgamma hvel
   rw [hderiv.deriv, Variation.arcLength, ← intervalIntegral.integral_const_mul]
   simpa only [Real.norm_eq_abs, Q, Ric, G, v] using hbound
-
 
 end
 
@@ -972,6 +972,6 @@ theorem exists_scaled_distance_calabi_upper_support_of_solution
     ⟨h.rho, h.eq_at, h.upper_nhds, h.time_diff, h.space_diff_nhds,
       h.grad_diff, h.grad_sq, h.par_lower⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

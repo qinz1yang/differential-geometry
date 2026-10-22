@@ -96,8 +96,6 @@ theorem interior_nonempty_of_maxSliceDim_eq
   exact ⟨z, ((isOpen_maxSliceLocus_of_maxSliceDim (I := I) hEnorm hC
     hdim).subset_interior_iff).2 maxSliceLocus_subset hz⟩
 
-
-
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 private theorem shift_source_tube
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
@@ -245,8 +243,6 @@ private theorem exists_uniform_cone_radius
   rw [minJoin, hvmin] at hjoin
   rw [expMapIntrinsic_def, intrinsicGeodesic_smul]
   exact hjoin
-
-
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 private theorem shift_geodesicSegment_eqOn_intrinsic
@@ -434,8 +430,6 @@ theorem hasOpenCore_relBoundary
   exact hkey s hs (by simp only [sub_self, abs_zero]; assumption)
     (by rw [← hOeq]; exact ⟨hmapsσ s (Ioo_subset_Icc_self hs), hsU⟩)
 
-
-
 theorem hasOrthogonalBoundaryShift_relBoundary
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
@@ -601,8 +595,6 @@ theorem hasOrthogonalBoundaryShift_relBoundary
     _ ≤ |(0 : ℝ) - t₀| := hdistc 0 ⟨le_rfl, hL.le⟩ t₀ ht₀L
     _ = t₀ := by rw [zero_sub, abs_neg, abs_of_nonneg ht₀pos.le]
     _ ≤ l := ht₀Icc.2
-
-
 
 theorem concaveOn_infDist_relBoundary
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)

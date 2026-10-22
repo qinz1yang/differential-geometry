@@ -3,33 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelCircle
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreLevelKernels
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
 
-/-!
-# LFR24: a smooth edge-model core on the finite metric (the row binding)
-
-Row LFR24 (`thm:collapse-finite-edge-model-core`, master207A:26862). On the LFR23 surface (model
-`𝓡 2`, orientable, complete, connected, `C^{r+1}`, `r ≥ 3`, `K ≥ 0`) with an endpoint model of error
-`δ ≤ δ₀(ε) = ε²/24000000`, for every `0 < μ < 1/100`, the function `h = ψ ∘ F` (`F` from LFR02 with
-`Y = {z₀}`, `ψ = edgeSublevelProfile`, W4-F7c's `edgeModelCore`) has every clause of the row.
-
-* `exists_disk_sublevel_of_smoothing`: for an LFR02 smoothing `F` (`|F - r| < μ ≤ 1/100`, smooth near
-  `3/4 ≤ r ≤ 91/10`, `|dF(w) + ⟨v, w⟩| ≤ ε/25 |w|`, `ε ≤ 1`) and `s ∈ [3, 6]`, the sublevel `{F ≤ s}` is a
-  topological closed disk with boundary circle `{F = s}`: the level is a cross-section of the band
-  product of LFR23's outward flow (`strictMonoOn_comp_hittingTime_of_rate`,
-  `exists_embedding_level_of_band_product`), a compact connected regular level hence a Jordan circle,
-  the frontier of the sublevel (`F` grows along the flow), and the Jordan-domain recognition in
-  `S² / ℝ² / S¹ × ℝ` (LFR22; torus excluded by SF-FT2) gives the disk. This replaces the blueprint's
-  "radius-two disk of LFR23 with a collar attached" (same conclusion).
-* `finiteSurface_edge_model_core`: the row. The smooth disk is SF-C's `edgeCoreSublevel_smooth_disk`
-  (Hirsch 9.3.7 replaced), the other clauses are W4-F7c's `EdgeModelCore` kernels, and the SAME field
-  is LFR23's (`exists_endpoint_field`), with `dh(V) > 1/2` on the collar `2.1 ≤ r ≤ 8`.
-
-Deviations (recorded): LFR24.1's gradient clause is the dual form `|dh(w) + ⟨v, w⟩| ≤ (ε/25)|w|`
-(stronger than `‖∇h + v‖ < ε`); the product enclosure (LFR24.2) is stated for every `Δ > 0` with the
-time coordinate scaled by `Δ` and `r = d(z₀, ·)` of the given metric (the physical-scale form applies
-the row to the rescaled metric `Δ⁻¹ k`); the transversality clause is the regularity `dh ≠ 0` on the
-level `h = 4` inside `r < 9`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -56,7 +29,6 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
 
 omit [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
   [CompleteSpace Z] [ConnectedSpace Z] in
-/-- `dF(V) > 1/2` for an LFR02 gradient bound and a field of norm `< 2` with pairing `< -3/4`. -/
 theorem one_half_lt_mvfderiv_of_gradient {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     {F : Z → ℝ} {y : Z} {v V : TangentSpace (𝓡 2) y} {ε : ℝ} (hε : ε ≤ 1)
@@ -75,8 +47,6 @@ theorem one_half_lt_mvfderiv_of_gradient {r : ℕ∞}
     nlinarith
   linarith [h5.1]
 
-/-- **LFR24's topological disk.** For an LFR02 smoothing `F` of `r = d(z₀, ·)` on the LFR23 surface
-and `s ∈ [3, 6]`, the sublevel `{F ≤ s}` is a closed disk with boundary circle `{F = s}`. -/
 theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     (hr : 3 ≤ r)
@@ -104,7 +74,6 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
   set η : Z → ℝ := fun x => infDist x ({z₀} : Set Z) with hη
   have hηd : ∀ x, η x = dist x z₀ := fun x => infDist_singleton
   have hFr' : ∀ x, |F x - η x| < μ := hFr
-  ---------------------------------------------------------------- the outward field and flow
   obtain ⟨V, -, hVR, O, hO, hAO, hOout, Φ, hΦ, hΦ0, hΦadd, hder, hrate, -, hspec, e, he1, -, he3,
     he4, -⟩ := exists_endpoint_field k hr2 hnorm hK hδ hδ' hq0 hqnn hdist hdense
   set W : Set Z := OF ∩ O with hW
@@ -116,7 +85,6 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
     exact (one_half_lt_mvfderiv_of_gradient k hε (hgrad y hy.1 v hv (V y)) (hVR y)
       (hOout y hy.2 v hv)).le
   have hFrate := add_mul_le_comp_flow_of_mvfderiv hWo (hFs.mono inter_subset_left) hΦ0 hder hdFV
-  ---------------------------------------------------------------- the band `1 ≤ r ≤ 9`
   have hC₀W : ∀ x, η x ∈ Icc (1 : ℝ) 9 → x ∈ W ∩ ({z₀} : Set Z)ᶜ := by
     intro x hx
     have hxd : dist x z₀ ∈ Icc (1 : ℝ) 9 := by rw [← hηd]; exact hx
@@ -158,7 +126,6 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
       have h4 := congrArg (fun z : Icc (1 / 2 : ℝ) (37 / 4) => (z : ℝ)) h2
       exact h4
     exact Prod.ext h1 (Subtype.ext h3)
-  ---------------------------------------------------------------- `F` along the fibres
   have hmono : ∀ p, StrictMono (fun t : Icc (1 : ℝ) 9 => F (e₁ (p, t))) := by
     intro p t t' htt'
     have hp : η (p : Z) ∈ Icc (1 : ℝ) 9 := by
@@ -205,14 +172,12 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
       Prod.ext rfl (Subtype.ext (he3 y).symm)
     change (e ((e.symm y).1, ⟨η x, hIcc _ hx19⟩) : Z) = x
     rw [hq, e.apply_symm_apply]
-  ---------------------------------------------------------------- `{F = s}` is a Jordan circle
   have hcpt : IsCompact {x | F x = s} := by rw [← hrange0]; exact isCompact_range hc₀c
   have hconn : IsConnected {x | F x = s} := by rw [← hrange0]; exact isConnected_range hc₀c
   obtain ⟨c₁, hc₁c, hc₁i, hc₁r⟩ := exists_circle_of_regular_level (W := ⟨W, hWo⟩) hdim
     (hFs.mono inter_subset_left) (fun y hy => (hC₀W y (hlev19 y hy)).1)
     (fun y hy => ⟨V y, (lt_of_lt_of_le (by norm_num) (hdFV y (hC₀W y (hlev19 y hy)).1)).ne'⟩)
     hcpt hconn
-  ---------------------------------------------------------------- the sublevel
   have hfr : frontier {x | F x ≤ s} = range c₁ := by
     rw [hc₁r]
     refine Subset.antisymm (frontier_le_subset_eq hFc continuous_const) fun x hx => ?_
@@ -256,13 +221,6 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
       (fun D' hD' hint' c' hc' hinj' hfr'' =>
         exists_disk_of_jordan_frontier_cylinder hD' hint' hc' hinj' hfr'') hD hint hc₁c hc₁i hfr
 
-/-- **LFR24 (the row).** Fix `0 < ε < 1/100`. There is `δ₀ > 0` (namely `ε²/24000000`) such that for
-every LFR23 endpoint model with error `δ ≤ δ₀` and EVERY `0 < μ < 1/100` the function
-`h = edgeModelCore F` (`F` from LFR02) is smooth near `B̄(z₀, 9)`, vanishes near `B̄(z₀, 1/2)`, lies in
-`[0, 2]` on `r ≤ 1`, satisfies (LFR24.1) on `2.1 ≤ r ≤ 9`; every sublevel `D_s`, `s ∈ [3, 6]`, is a
-smooth compact disk with boundary the level, between `B̄(z₀, s - μ)` and `B(z₀, s + μ)`; LFR23's SAME
-outward field has `dh(V) > 1/2` on the collar `2.1 ≤ r ≤ 8`; the level `h = 4` is regular; and the
-product enclosure (LFR24.2) holds. The metric is `k` throughout. -/
 theorem finiteSurface_edge_model_core (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     (hr : 3 ≤ r)
@@ -311,7 +269,6 @@ theorem finiteSurface_edge_model_core (o : ManifoldOrientation (𝓡 2) Z 2) {r 
   have hdim : Module.finrank ℝ E2 = 2 := by simp
   have hε2 : ε ^ 2 ≤ 1 := by nlinarith
   have hδ1 : δ ≤ 1 / 9600 := hδ₀.trans (by linarith)
-  ---------------------------------------------------------------- LFR02 with `ε` and `μ`
   set U : Set Z := {x | 1 / 2 < dist x z₀ ∧ dist x z₀ < 37 / 4} with hU
   set C : Set Z := {x | 3 / 4 ≤ dist x z₀ ∧ dist x z₀ ≤ 91 / 10} with hC
   have hUo : IsOpen U :=
@@ -346,7 +303,6 @@ theorem finiteSurface_edge_model_core (o : ManifoldOrientation (𝓡 2) Z 2) {r 
     rwa [infDist_singleton] at h
   have hA : ∀ x, 3 / 4 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 9 → x ∈ OF :=
     fun x h1 h2 => hCOF ⟨h1, by linarith [h2]⟩
-  ---------------------------------------------------------------- LFR23's field
   obtain ⟨V, hV, hVR, O, hO, hAO, hOout, -⟩ :=
     exists_endpoint_field k hr2 hnorm hK hδ hδ1 hq0 hqnn hdist hdense
   have hdFV : ∀ x, 21 / 10 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 8 →

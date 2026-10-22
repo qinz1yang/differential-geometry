@@ -18,18 +18,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.Flat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciFlowPdeAtZero
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.PDE.RicciFlow.Pullback
-
+open DifferentialGeometry.RicciFlow.Pullback
 
 theorem ricci_flow_short_time_existence
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -52,7 +52,7 @@ theorem ricci_flow_short_time_existence
             DifferentialGeometry.Geometry.Curvature.ricciTensor
               (I := I) (g_fam t) x v w) (Set.Ici 0) t) := by
   obtain ⟨T_DT, g_DT, hDT, hJ⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.deTurckRicci_solution_with_jointRegularity
+    DifferentialGeometry.RicciFlow.deTurckRicci_solution_with_jointRegularity
       (I := I) (M := M) g₀ g₀
   obtain ⟨h_regularity, h_smooth0, h_gram_DT, -, h_gramOnE0_DT, h_C2_DT⟩ :=
     deTurckRicci_chartRegularity_of_jointChartGramSmooth (I := I) g₀ T_DT g_DT hJ
@@ -146,11 +146,10 @@ theorem ricci_flow_short_time_existence
           conjugating_flow_pullback_metric_continuousOn_and_ricci_continuousWithinAt (I := I) g_DT T hT0 Φ_fam
             h_gramOnE0_T h_C2_T hΦ_orbit hΦ_total x v w
         subst_vars
-        exact DifferentialGeometry.PDE.RicciFlow.ricci_flow_pde_at_zero
+        exact DifferentialGeometry.RicciFlow.ricci_flow_pde_at_zero
           (I := I) (fun s => Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) hT0 x v w
           h_cont h_ric_cont (fun s hs => h_interior s hs x v w)
       · exact h_interior t ⟨h0, ht.2⟩ x v w
   exact h_construct
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

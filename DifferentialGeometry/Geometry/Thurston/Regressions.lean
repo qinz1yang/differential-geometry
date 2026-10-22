@@ -9,38 +9,12 @@ import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
-/-!
-# M1d regression tests for the common geometry layer
-
-API tests of blueprint chapter 7 (M1d acceptance tests and the unsigned-chart audit), not
-applications of geometrization.
-
-* `torusThreeGeometry`: the flat torus `T³ = E³ / ℤ³` (`TorusLattice` acting by integer
-  translations, `TorusThree` compact) carries a `.euclidean` `GeometricStructure`, obtained by
-  `GeometricStructure.quotientOfCompact`.
-* Incomplete metrics are rejected for every tag. `HasThurstonAtlas.restrictOpen` keeps the model
-  atlas on an open subset, `not_complete_restrictOpen_of_ray` shows that a ray of finite length
-  leaving through a missing point makes the restriction incomplete, and
-  `not_exists_geometricStructure_of_not_complete` turns this into the absence of a
-  `GeometricStructure`. Each model minus one point keeps its atlas but is not complete:
-  `euclideanModel_puncture_rejected` and `coordinateModel_puncture_rejected` (the five
-  coordinate models) on `E³ \ {0}`, `sphericalProduct_puncture_rejected` on `S² × ℝ` and
-  `sphericalModel_puncture_rejected` on `S³`.
-* `coordinateHyperbolic_volume_eq_top`: the coordinate model of `H³` has infinite volume (it
-  dominates the Euclidean volume on the half-space `z ≤ 0`), so it is not a `.hyperbolic`
-  `GeometricStructure` (`no_geometricStructure_coordinateHyperbolic`).
-* `nilReflectedGeometry`: the Nil model metric pulled back by the orientation-reversing linear
-  diffeomorphism `nilReflection : (x, y, z) ↦ (x, y, -z)` (`det_fderiv_nilReflection`) is again a
-  complete `.nil` structure, although the pullback is the other normal form
-  `dx² + dy² + (dz + x dy)²` and differs from the model metric (`nilReflection_pullback_ne`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry Bundle
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -444,7 +418,7 @@ theorem no_geometricStructure_puncturedModel (g : SmoothRiemannianMetric (𝓡 3
 
 section SphericalProduct
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
@@ -718,4 +692,4 @@ theorem no_geometricStructure_coordinateHyperbolic :
   rw [hmetric, coordinateHyperbolic_volume_eq_top] at h
   exact lt_irrefl _ h
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

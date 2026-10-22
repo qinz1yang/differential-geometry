@@ -1,25 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 
-/-!
-S-CH11-FIX6 patched-at-path（astra `History/PreparedSpatialQueryReserve` 的 elaboration 修补；下游
-`PreparedSpatialPhysicalVolumeEvent` 有 `open private … from` 本路径）。陈述 / 证明思路逐字不变，两处：
-(a) `S.radius_eq_on_activation_band …`（`open private` 进来的 helper，dot-notation 不解析）→
-    opened-private 名 `radius_eq_on_activation_band S …`；
-(b) `hfitj` 里 `rw [hσj]`（目标里是 `let` 变量 `σ`，`hσj` 左端是它的值，rw 看不到）→ 先
-    `have hσj' : σ = (S.state j).radius := hσj` 再 `rw [hσj']`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 namespace PreparedSpatialChain
@@ -28,7 +19,6 @@ open private activation nat_le_activation
   horizon_lt_half_activation radius_eq_on_activation_band from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 
-/-- Select the actual delayed-radius class, with a strict native time buffer. -/
 private theorem exists_query_activation_class
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -98,8 +88,6 @@ private theorem exists_query_activation_class
 
 end PreparedSpatialChain
 
-/-- The actual observation radius fits its own prepared threshold and a strict
-native backward window, including the old side of every activation endpoint. -/
 theorem PreparedSpatialChain.exists_small_test_reserve_in_same_native_class
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {cMax : ℝ}
@@ -185,7 +173,6 @@ theorem PreparedSpatialChain.exists_small_test_reserve_in_same_native_class
   rw [hcsq]
   linarith [hshiftHalf.trans hwindow]
 
-/-- Attach the retained quality of the very same activation-selected native class. -/
 theorem PreparedSpatialChain.exists_small_test_reserve_in_same_native_class_with_reserve_quality
     {Dstar εReserve : ℝ}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -223,4 +210,4 @@ theorem PreparedSpatialChain.exists_small_test_reserve_in_same_native_class_with
     hcMax hfit hshift0 hradius0 hshift hr hT hsmall
   exact ⟨j, hquality j, hj⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

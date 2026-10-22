@@ -5,33 +5,17 @@ import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 import Mathlib.MeasureTheory.Constructions.UnitInterval
 
-/-!
-# Time integrals, moving means and linear ODEs for the potential gauge
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (i) (potential gauge, design D18,
-errata "route change for (i)"). Calculus inputs of the pointwise ODE route:
-* `contMDiffAt_prod_of_chart`: joint smoothness on `ℝ × M` from the chart expression;
-* `contDiffOn_intervalIntegral_param`, `contMDiffOn_intervalIntegral_time`: `∫_{t₀}^t G(s, x) ds`
-  is jointly smooth (substitution `s = t₀ + u (t - t₀)` and
-  `contDiffOn_integral_subtype_of_isCompact` over `u ∈ [0, 1]`);
-* `contDiffOn_integral_of_contMDiffOn_Ioo`, `surfaceFlow_contDiffOn_integral`: `t ↦ ∫_M G(t) dμ`
-  is smooth on `(0, T)` for a fixed finite measure and for `dμ_{g(t)}`
-  (`contDiffOn_integral_of_jointContMDiffOn_Icc`, `riemannianVolumeDensity_family_contMDiffOn`);
-* `eqOn_zero_of_hasDerivAt_mul`: a solution of `P' = k P` on an open interval vanishing at one
-  point vanishes identically.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -186,6 +170,6 @@ theorem eqOn_zero_of_hasDerivAt_mul {a b t₀ : ℝ} (h0 : t₀ ∈ Ioo a b) {P 
   · exact h
   · exact absurd h hpos.ne'
 
-end GC.Geometry
+end DifferentialGeometry.Geometry
 
 end

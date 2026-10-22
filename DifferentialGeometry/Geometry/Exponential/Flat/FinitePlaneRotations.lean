@@ -2,12 +2,6 @@ import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 import Mathlib.RingTheory.IntegralDomain
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-Every faithful positive finite group action by real linear isometries of the complex plane
-is cyclic. Actual positive plane rotations make evaluation at one an injective homomorphism
-to the complex field, where the polynomial root bound proves cyclicity.
--/
-
 set_option autoImplicit false
 
 noncomputable section

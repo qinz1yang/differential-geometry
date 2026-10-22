@@ -1,23 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeImage
 
-/-!
-# Injectivity of the assembled cone fold on the triangle
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5–§6). The map
-`foldE p` is injective on the whole triangle `T` of a one-cone shape (`foldE_injOn`), not only
-outside the Jordan core: by the image regions of `SF/ConeFoldOneConeImage.lean` the four branches
-have pairwise disjoint images, and each branch is injective on its part of `T`:
-* `cornerZero` on `R₂`: the modulus `G(η₀)` fixes the horocycle, along which the angle strictly
-  decreases (`cornerZero_injective`);
-* `cornerCone` on `R₁`: the modulus `coneRadial η₁` fixes the circle about `v₁` (or the vertex),
-  along which the angle strictly decreases (`cornerCone_injective`);
-* `bridgeTwo`: the two moduli fix `η₀, η₁`, hence the Fermi chart point on the side
-  `Re ζ ≤ 0` (`bridgeTwo_injective`);
-* `cornerInfW`: the modulus `outerProfile y` fixes the height, along which the angle strictly
-  increases (`cornerInfW_injective`).
-In every case the angles lie in `[0, π]`, so equal values of `e^{iA}` give equal angles.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +7,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem eq_of_exp_eq_of_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ) * I))
     (ha : 0 ≤ a ∧ a ≤ Real.pi) (hb : 0 ≤ b ∧ b ≤ Real.pi) : a = b := by
@@ -104,8 +86,6 @@ theorem mem_Icc_minmax {a b s : ℝ} (hs : s ∈ Icc (min 0 (b - a)) (max 0 (b -
       rw [max_eq_left (by linarith : b - a ≤ 0)] at h2
       linarith
 
-/-! ### Horocycles at the cusp `0` -/
-
 theorem horoCurve_add {z : ℂ} (hz : 0 < z.im) (s u : ℝ) :
     horoCurve (horoCurve z s) u = horoCurve z (s + u) := by
   have h1 := one_sub_four_mul_ne hz s
@@ -169,8 +149,6 @@ theorem eq_horoCurve {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
 
 theorem cuspZeroHeight_horoCurve' {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
     cuspZeroHeight (horoCurve z t) = cuspZeroHeight z := cuspZeroHeight_horoCurve hz t
-
-/-! ### Circles about `v₁` -/
 
 theorem circleCurve_add (v ω₀ : ℂ) (s u : ℝ) :
     circleCurve v (ω₀ * exp ((s : ℂ) * I)) u = circleCurve v ω₀ (s + u) := by
@@ -360,8 +338,6 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
     exact hAA
   rw [hz't, ht0, hc0]
 
-/-! ### The wall-2 bridge -/
-
 theorem fermiChart_injOn {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
     (h : σ.fermiChart z = σ.fermiChart z') : z = z' := by
   have h1 := σ.rightFoot_sub_ne hz
@@ -448,8 +424,6 @@ theorem bridgeTwo_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tri
     · linarith
     · linarith
   exact σ.fermiChart_injOn hz.1 hz'.1 (Complex.ext hXe hY)
-
-/-! ### The corner at `∞` -/
 
 theorem mem_domOne_of_re_ne {w : ℂ} (hw : 0 < w.im) (hx : w.re ≠ σ.width) : w ∈ σ.domOne := by
   refine ⟨hw, ?_⟩
@@ -574,7 +548,6 @@ theorem cornerInfW_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tr
     exact hAA
   rw [hz't, ht0, ofReal_zero, add_zero]
 
-
 theorem wallSide_two_eq_horoX (hθ : σ.θ₂ = 0) (z : ℂ) :
     σ.wallSide 2 z = normSq z * (1 + 2 * horoX z) := by
   by_cases hz : z = 0
@@ -692,8 +665,6 @@ theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
     simp only [horoCurve_zero, ← hz't]
     exact hAA
   rw [hz't, ht0, horoCurve_zero]
-
-/-! ### Injectivity of `foldE` on the triangle -/
 
 section Inj
 
@@ -818,4 +789,4 @@ end Inj
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

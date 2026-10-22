@@ -28,7 +28,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem IsMinimizingLine.exists_busemann_chartPushedRaw_contDiffOn_ball

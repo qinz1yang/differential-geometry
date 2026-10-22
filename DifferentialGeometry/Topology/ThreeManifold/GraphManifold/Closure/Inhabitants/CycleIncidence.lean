@@ -2,20 +2,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabit
 import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
 
-/-!
-The actual two stereographic vertices meet each of the two polar handles exactly at its
-prescribed ends. The radial incidence calculation uses the true antipodal radius-four image.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold GC.Endpoint
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -254,4 +249,4 @@ theorem cycleS3Handle_ball_inter (b v : Bool) :
   · rintro ⟨x, rfl⟩
     exact ⟨⟨(x, iccEnd false), rfl⟩, cycleS3Handle_ball_true.mpr rfl⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

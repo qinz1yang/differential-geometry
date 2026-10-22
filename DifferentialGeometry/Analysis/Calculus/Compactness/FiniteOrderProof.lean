@@ -1,20 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 
-/-!
-# Finite-order Arzelà–Ascoli extraction for metric coefficients
-
-Proof of the finite-order extraction stated (with `sorry`) in
-`DifferentialGeometry/Analysis/Calculus/Compactness/FiniteOrder.lean` (blueprint LFR14, step 2).
-This file does not import `FiniteOrder.lean`; the statement is reproduced verbatim as
-`exists_bilinear_form_limit_subsequence_of_bounded_derivatives_proved`.
-
-The argument is the finite-order version of `exists_cInf_subseq_on` (`SmoothMap.lean`): the
-jets of order `r < K` are restricted to `U`, are equicontinuous by the bound on the jet of
-order `r + 1 ≤ K`, and are pointwise bounded; Arzelà–Ascoli and Tychonoff give one subsequence
-along which every jet of order `< K` converges locally uniformly on `U`, and the limit jets form
-a Taylor series up to order `K - 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,9 +14,6 @@ variable {E F : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- Finite-order version of `exists_iteratedFDeriv_bound_of_eventually_bounded`: for maps of
-class `C^K` on an open set, eventual bounds on the derivatives of order `≤ K` on compact subsets
-are bounds for all indices. -/
 theorem exists_iteratedFDeriv_bound_of_eventually_bounded_of_le
     {K : ℕ} {U : Set E} (hU : IsOpen U) {Φ : ℕ → E → F}
     (hΦ : ∀ k, ContDiffOn ℝ (K : WithTop ℕ∞) (Φ k) U)
@@ -62,8 +44,6 @@ theorem exists_iteratedFDeriv_bound_of_eventually_bounded_of_le
   · exact (hk₀ k (Nat.le_of_succ_le hk) x hx).trans (le_max_left M (T.max' hTne))
 
 omit [FiniteDimensional ℝ F] in
-/-- The restrictions to `U` of the jets of order `r` of a family of `C^K` maps, `r + 1 ≤ K`,
-are equicontinuous when the jets of order `r + 1` are bounded on compact subsets of `U`. -/
 theorem equicontinuous_iteratedFDerivWithin_of_succ_le
     {K : ℕ} {U : Set E} (hU : IsOpen U) (Φ : ℕ → E → F)
     (hΦ : ∀ k, ContDiffOn ℝ (K : WithTop ℕ∞) (Φ k) U)
@@ -118,10 +98,6 @@ theorem equicontinuous_iteratedFDerivWithin_of_succ_le
         mul_lt_mul_of_pos_right (lt_add_one _) (by positivity)
     _ = ε := by field_simp
 
-/-- Finite-order Arzelà–Ascoli extraction on an open set: a sequence of `C^K` maps (`1 ≤ K`)
-whose derivatives of order `≤ K` are bounded on every compact subset of `U` (uniformly in the
-index) has a subsequence converging in `C^{K-1}` on every compact subset of `U` to a map of
-class `C^{K-1}` on `U`. -/
 theorem exists_cP_subseq_on_of_le
     (K : ℕ) (hK : 1 ≤ K) {U : Set E} (hU : IsOpen U) (Φ : ℕ → E → F)
     (hΦ : ∀ k, ContDiffOn ℝ (K : WithTop ℕ∞) (Φ k) U)
@@ -139,7 +115,6 @@ theorem exists_cP_subseq_on_of_le
     obtain ⟨M, hM⟩ := hbdd r hr S hS hSU
     exact ⟨M, fun k x hx => by
       rw [iteratedFDerivWithin_of_isOpen r hU (hSU hx)]; exact hM k x hx⟩
-  -- the jets of order `r < K`, restricted to `U`; the jets of order `≥ K` are replaced by `0`
   let jet : (r : ℕ) → ℕ → U → ContinuousMultilinearMap ℝ (fun _ : Fin r => E) F :=
     fun r k x => if r < K then iteratedFDerivWithin ℝ r (Φ k) U (x : E) else 0
   have hjet_cont : ∀ r k, Continuous (jet r k) := by
@@ -303,8 +278,6 @@ section BilinearForm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- Finite-order extraction for symmetric, uniformly elliptic bilinear-form fields, without the
-positivity hypothesis on the lower ellipticity constant (which the extraction does not use). -/
 theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives_of_le
     (K : ℕ) (hK : 1 ≤ K) {U : Set E} (hU : IsOpen U)
     (g : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ)
@@ -346,17 +319,7 @@ theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives_of_le
     exact ⟨ge_of_tendsto h (Eventually.of_forall fun k => (helliptic (φ k) x hx v).1),
       le_of_tendsto h (Eventually.of_forall fun k => (helliptic (φ k) x hx v).2)⟩
 
--- `hlower` is part of the mandated drop-in signature but is not needed by the proof; the
--- unused-variable syntax linter is silenced for this one declaration only.
 set_option linter.unusedVariables false in
-/-- **LFR14, step 2** (finite-order Arzelà–Ascoli for metric coefficients). Verbatim statement of
-`exists_bilinear_form_limit_subsequence_of_bounded_derivatives` in `FiniteOrder.lean` (same
-binders, names and order), so that its `sorry` can be replaced by
-`exact exists_bilinear_form_limit_subsequence_of_bounded_derivatives_proved K hK hU g hg hjets
-  lower upper hlower hsymm helliptic`.
-The binders `[CompleteSpace E]` and `hlower` are kept only for this signature identity; the
-content is `exists_bilinear_form_limit_subsequence_of_bounded_derivatives_of_le`, which needs
-neither. -/
 @[nolint unusedArguments]
 theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives_proved
     [CompleteSpace E]

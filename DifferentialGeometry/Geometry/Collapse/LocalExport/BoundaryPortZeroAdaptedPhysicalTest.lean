@@ -16,25 +16,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitati
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ZeroAdaptedPhysicalTest (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ZeroAdaptedPhysicalTest.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`), then hand-patched by
-lane O-PORT-A (`‹_› : @CompleteSpace X mX.toUniformSpace` for the closed `complete_of_compact`).
-Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -68,27 +56,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
   {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ_ZAP_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ_ZAP_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ_ZAP_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The original radial function of a selected zero ball is differentiable at every point of the
-closed shell `R/10 ≤ d(k, x) ≤ 10R` (LC30, `radial_spec`: smooth on an open neighbourhood of
-`3/40 ≤ R⁻¹ d(k, ·) ≤ 11`). -/
 theorem zero_radial_mdifferentiableAt_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
@@ -108,11 +90,6 @@ theorem zero_radial_mdifferentiableAt_KA5_BAUGP
     · rw [inv_mul_le_iff₀ hR]; linarith
   exact (hsm.contMDiffAt (hO.mem_nhds hxO)).mdifferentiableAt (by simp)
 
-/-- **The double-rescale geodesic of LC73 is a physical one.** A geodesic of `R⁻² g` (instances
-`mX.rescale R⁻¹`, `radialScaledBundle g R⁻¹`, …) with velocity `v` reaching `y` at the time
-`R⁻¹ d(x, y)` gives, in the context of the field `zero_adapted` (`(mX.rescale R⁻¹).rescale λ`,
-`radialScaledBundle (R⁻² g) λ`, `h = λ² R⁻² g`), the geodesic of `h` with velocity `λ⁻¹ v` reaching
-`y` at the time `λ R⁻¹ d(x, y)`, for every `IsMetricNorm h`. -/
 theorem zero_double_geodesic_KA5_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {lam : ℝ} (hlam : 0 < lam) {x y : X} (v : TangentSpace 𝓘(ℝ, E3) x)
@@ -172,10 +149,6 @@ private theorem zero_adapted_phys_secant_cancel_KA5_BAUGP
   rw [sub_self, mul_zero, sub_zero]
   field_simp [hR, hlam, hd] <;> ring
 
-/-- **LC73's test in physical form.** At a point `x` of the closed shell of the zero ball at `k`
-(radius `R`), with the ratio `λ = R/r` (`0 < r`, `Λz ≤ R/r`, `0 < ζ`), along a physical unit
-direction `w₀` whose normalized geodesics reach `y` (`r < d(x, y)`, `ζ d(x, y) < r`):
-`|R dη₀(w₀) − (d(k, y) − d(k, x))/d(x, y)| < ζ`. -/
 theorem zero_adapted_test_phys_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
@@ -260,8 +233,6 @@ theorem zero_adapted_test_phys_KA5_BAUGP
   rw [he] at hT'
   exact hT'
 
-/-- **LC73's Lipschitz clause in physical form**: at a point `x` of the closed shell (ratio
-`λ = R/r`, `Λz ≤ R/r`), `|R dη₀(v)| ≤ (1 + ζ)√(g(v, v))` for every tangent vector `v`. -/
 theorem zero_adapted_deriv_bound_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
@@ -313,6 +284,5 @@ theorem zero_adapted_deriv_bound_KA5_BAUGP
     _ = (1 + ζ) * Real.sqrt (g.inner x v v) := by field_simp
 
 end Zero
-
 
 end DifferentialGeometry.Geometry.Collapse

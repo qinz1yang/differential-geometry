@@ -2,59 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSpl
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 import DifferentialGeometry.Topology.Manifold.HalfLine
 
-/-!
-# Linear seams
-
-Lane LS, for the normalization moves of `Seifert/Normalize.lean`. A seam `j` of an elementary
-presentation is linear (`IsLinearSeam`) when its matching, the gluing map in the collar
-coordinates of the two sides, is `linearTorusDiffeomorph` of its own `torusUnit`;
-`HasLinearSeams` asks this of every seam.
-
-Literal facts (tier 1). `crossMap j b` carries the port coordinates of side `b` to those of side
-`!b` (the matching or its inverse), with matrix `crossUnit j b`, and `fillingDistance j b` is
-`|crossUnit j b 0 0|` (`delta_smul_meridianSlope`). For the solid torus on side `b`,
-`meridianCircle j b w` is the boundary circle of the meridian disc at fibre coordinate `w` and
-`hostFibre j b s` the fibre of the host over the boundary point of its base at `s`, both in `W`.
-For a linear seam at distance `0` each meridian circle is exactly one host fibre and each host
-fibre is exactly one meridian circle (`IsLinearSeam.meridianCircle_eq_hostFibre`,
-`exists_hostFibre_eq_meridianCircle`); at distance `1` a meridian circle meets every host fibre
-in exactly one point (`existsUnique_mem_hostFibre`).
-
-Linearization (tier 2). By `TorusMappingClassLinear` the matching `f` is isotopic to its linear
-map `L` through `F` (`linearIsotopy`). With the cutoff `seamCut` (`0` below `1/4`, `1` above
-`1/2`) the right half collar of the seam is reparametrized by
-`(y, s) ↦ (F (seamCut s) (L⁻¹ y), s)` (`collarSlice`), which is `f ∘ L⁻¹` near the torus and the
-identity from height `1/2` on; the seam chart is precomposed with the matching slice
-diffeomorphism `seamSlice`. The cut carrier, its pieces, the gluing, the reconstruction of `W`,
-the left collars, the external collars and the seam regions are unchanged
-(`linearPresentation`); the new matching is `L`. The product structure of each piece is
-corrected by a diffeomorphism of the piece supported in the collars of its right seam sides
-(`exists_chartTwist`, `exists_multiTwist`, from `exists_diffeomorph_family_extension`), so the
-bases and ports stay the same (`linearPiece`). `ElementaryPresentation.linearize` therefore
-has linear seams, the same count, pieces, kinds, slopes, filling distances and move
-predicates (`isSplitSeam_linearize`, `isMergeSeam_linearize`, `isMoveFree_linearize`), and
-`exists_hasLinearSeams` packages this.
-
-The split sphere (tier 3, partial). `IsLinearSeam.seam_junction`: at distance `0` the collar of
-the meridian disc at fibre `w` and the host band over the collar line through `s₀ = w ^ B₀₁`
-are the two halves of one seam-chart annulus `seam j '' (C × (-1, 1))`, `C` a linear circle of
-`T²`; this is where `D_a ∪ γ × S¹ ∪ D_b` is smooth across the seam. Not built: an arc `γ` of the
-pants base with collar-line ends separating the other two boundary circles, a parametrization of
-the disc base compatible with its collar, and the assembly of the three pieces into a smooth
-embedding of the round sphere for `exists_sphereSurgery`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Twist
 
@@ -350,7 +308,7 @@ def linearPresentation (T : TorusPresentation W) : TorusPresentation W where
     change T.seam j (seamTwist hL (T.pairing.matching j) s t, s) =
       T.reconstruction (T.pairing.quotientMap (T.pairing.rightCollar j
         (collarTwist hL (T.pairing.matching j) s
-          (linearTorusDiffeomorph (torusUnit (T.pairing.matching j)) t), halfPoint s hs)))
+          (linearTorusDiffeomorph (torusUnit (T.pairing.matching j)) t), halfSpacePoint s hs)))
     rw [T.seam_positive j _ s hs hs1, apply_seamTwist]
   seam_negative j t s hs hs1 := by
     change T.seam j (seamTwist hL (T.pairing.matching j) s t, s) = _
@@ -812,10 +770,10 @@ theorem leftOfSide_not_crossMap (j : Fin E.toTorus.pairing.count) :
 
 theorem cutMap_sideCollar_eq_seam (j : Fin E.toTorus.pairing.count) :
     ∀ (b : Bool) (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < 1 →
-      E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j b) (t, halfPoint s hs)) =
+      E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j b) (t, halfSpacePoint s hs)) =
         E.toTorus.seam j (E.leftOfSide j b t, sideHeight b s)
-  | true, t, s, hs, hs1 => E.toTorus.cutMap_leftCollar j (p := (t, halfPoint s hs)) hs1
-  | false, t, s, hs, hs1 => E.toTorus.cutMap_rightCollar j (p := (t, halfPoint s hs)) hs1
+  | true, t, s, hs, hs1 => E.toTorus.cutMap_leftCollar j (p := (t, halfSpacePoint s hs)) hs1
+  | false, t, s, hs, hs1 => E.toTorus.cutMap_rightCollar j (p := (t, halfSpacePoint s hs)) hs1
 
 variable {E}
 
@@ -826,13 +784,13 @@ theorem IsLinearSeam.seam_junction {j : Fin E.toTorus.pairing.count} (hlin : E.I
       range (fun z : Circle => E.leftOfSide j b (z, w)) ∧
     (∀ (z : Circle) (s : ℝ) (hs : 0 ≤ s), s < 1 →
       E.toTorus.cutMap ((E.piece (E.seamPiece j b)).trivialization
-        ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfPoint s hs), w) :
+        ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfSpacePoint s hs), w) :
           E.toTorus.cutCarrier.Carrier) =
         E.toTorus.seam j (E.leftOfSide j b (z, w), sideHeight b s)) ∧
     ∀ (v : Circle) (s : ℝ) (hs : 0 ≤ s), s < 1 →
       E.toTorus.cutMap ((E.piece (E.hostPiece j b)).trivialization
         ((E.piece (E.hostPiece j b)).base.collar (E.hostPort j b)
-          (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, halfPoint s hs), v) :
+          (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, halfSpacePoint s hs), v) :
             E.toTorus.cutCarrier.Carrier) =
         E.toTorus.seam j (E.leftOfSide j (!b)
           ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v)), -sideHeight b s) := by
@@ -853,25 +811,25 @@ theorem IsLinearSeam.seam_junction {j : Fin E.toTorus.pairing.count} (hlin : E.I
           congrArg range (funext fun z => by
             rw [← hlin.crossMap_apply b, E.leftOfSide_not_crossMap])
   · have e1 : ((E.piece (E.seamPiece j b)).trivialization
-        ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfPoint s hs), w) :
+        ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfSpacePoint s hs), w) :
           E.toTorus.cutCarrier.Carrier) =
-        E.toTorus.sideCollar (E.seamSide j b) ((z, w), halfPoint s hs) :=
+        E.toTorus.sideCollar (E.seamSide j b) ((z, w), halfSpacePoint s hs) :=
       (E.sideCollar_eq_trivialization _ ⟨E.seamSide j b, E.sidePiece_seamSide j b⟩
-        (p := ((z, w), halfPoint s hs)) hs1).symm
+        (p := ((z, w), halfSpacePoint s hs)) hs1).symm
     rw [e1]
     exact E.cutMap_sideCollar_eq_seam j b (z, w) s hs hs1
   · have e1 : ((E.piece (E.hostPiece j b)).trivialization
         ((E.piece (E.hostPiece j b)).base.collar (E.hostPort j b)
-          (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, halfPoint s hs), v) :
+          (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, halfSpacePoint s hs), v) :
             E.toTorus.cutCarrier.Carrier) =
         E.toTorus.sideCollar (E.seamSide j !b)
-          ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v), halfPoint s hs) :=
+          ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v), halfSpacePoint s hs) :=
       (E.sideCollar_eq_trivialization _ ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩
-        (p := ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v), halfPoint s hs))
+        (p := ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v), halfSpacePoint s hs))
         hs1).symm
     rw [e1, ← sideHeight_not]
     exact E.cutMap_sideCollar_eq_seam j (!b) _ s hs hs1
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

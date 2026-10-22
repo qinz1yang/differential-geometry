@@ -7,7 +7,7 @@ noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem initial_curvature_bound_of_identification
@@ -73,4 +73,4 @@ theorem exists_pos_le_singular_incoming_time_of_initialIdentification
     exact hh.trans ((H.time_strictMono.monotone
       (show j.succ ≤ i.succ from Nat.succ_le_succ (Nat.zero_le _))).trans G.lt.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -12,9 +12,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -52,7 +52,6 @@ private theorem IsSolutionOn.continuousAt_least_curvature_eigenvalue
       leastCurvatureOperatorEigenvalueAt (S.base.metric (p.1 - a + a)) p.2
         (metricAlgebraicCurvatureTensorAt (S.base.metric (p.1 - a + a)) p.2)
   rw [sub_add_cancel]
-
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -120,7 +119,6 @@ theorem eventually_secLower_on_compact_connectedComponent
   apply (secLower_scaleMetric_iff hRp (S.base.metric p.1) U).mpr
   rwa [div_mul_cancel₀ _ hRp.ne']
 
-
 theorem eventually_secLower_on_positiveComponent
     (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular) (x : M)
     {U : Set M} (hU : U = connectedComponent x) (data : PositiveComponent U)
@@ -137,7 +135,7 @@ theorem eventually_secLower_on_positiveComponent
   exact eventually_secLower_on_compact_connectedComponent hS ht x hU
     (isCompact_of_positiveComponent data) hC hQ hc hsec
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -145,9 +143,9 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -182,7 +180,7 @@ theorem IsSolutionOn.eventually_scalar_normalized_volume_bound_on_compact
   filter_upwards [hvol, hbound.eventually (Iio_mem_nhds hv)] with p hp hpb
   exact hpb.trans hp
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -190,10 +188,10 @@ noncomputable section
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -255,7 +253,6 @@ theorem eventually_compact_connectedComponent_reserves
   exact ⟨hpt,hUp,hRp,hradius.1,hradius.2,hout,
     closedBall_subset_compact_component (S.base.metric p.1) p.2 hUp hK,hcurv,hvol,hpd,hsec,hpn,hsecn⟩
 
-
 theorem eventually_positiveComponent_reserves
     (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular) (x : M)
     {U : Set M} (hU : U = connectedComponent x) (data : PositiveComponent U)
@@ -285,19 +282,18 @@ theorem eventually_positiveComponent_reserves
   exact eventually_compact_connectedComponent_reserves hS ht x hU
     (isCompact_of_positiveComponent data) hQ hc hsec hr hrC houter hscalar hrm hvolume
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
-
 
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -344,5 +340,5 @@ theorem isOpen_setOf_positiveComponent_with_reserves
     (fun z hz => ⟨(hqscalar z hz).1,(hqscalar z hz).2.1⟩),
     (fun z hz => (hqscalar z hz).2.2),hqvol,hqderiv⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

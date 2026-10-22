@@ -45,5 +45,4 @@ theorem eq_swap_of_eventually_edist_lt_or_ge
 
 end EMetric
 
-
 end

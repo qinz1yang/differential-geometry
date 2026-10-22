@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
 
@@ -196,4 +196,4 @@ theorem classical_plateau_morrey_iff_has_conformal_minimizing_interior_disk
       HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ :=
   Iff.rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

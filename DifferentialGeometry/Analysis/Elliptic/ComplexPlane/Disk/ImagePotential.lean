@@ -2,8 +2,6 @@ import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametr
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 
-
-
 noncomputable section
 
 open Set MeasureTheory Filter Metric
@@ -11,16 +9,11 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-
 def diskImagePotential (κ : ℂ → ℝ) (z : ℂ) : ℝ :=
   -(1 / (2 * Real.pi)) * ∫ w : ℂ, κ w * diskImageLogKernel w z
 
-
-
 def diskRegularizerPotential (κ : ℂ → ℝ) (z : ℂ) : ℝ :=
   logarithmicPotential κ z + diskImagePotential κ z
-
-
 
 theorem contDiffOn_weighted_diskImageLogKernel {κ : ℂ → ℝ}
     (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -48,8 +41,6 @@ theorem contDiffOn_weighted_diskImageLogKernel {κ : ℂ → ℝ}
       simp only [hk, zero_mul, Pi.zero_apply]
     exact (contDiffAt_const.congr_of_eventuallyEq he).contDiffWithinAt
 
-
-
 theorem contDiffOn_diskImagePotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ}
     (hρ : 0 < ρ) (hρR : ρ * R < 1) (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) :
@@ -63,8 +54,6 @@ theorem contDiffOn_diskImagePotential {κ : ℂ → ℝ}
       simp only [hk, zero_mul])
     (contDiffOn_weighted_diskImageLogKernel hκ hρ hρR hs)
   exact contDiffOn_const.mul hi
-
-
 
 theorem contDiffOn_diskRegularizerPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ}

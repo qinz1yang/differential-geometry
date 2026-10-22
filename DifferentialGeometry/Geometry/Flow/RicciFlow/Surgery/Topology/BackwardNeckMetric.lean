@@ -9,10 +9,10 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -99,7 +99,6 @@ private theorem background_eq_surgery_metric (δ v : ℝ) :
   rw [hp V, hp W, mfderiv_snd]
   rfl
 
-
 theorem TerminalLimitMetric.neckMetric_timeJets
     (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
     (hleft : N.scale⁻¹ ≤ s - a)
@@ -172,7 +171,6 @@ theorem TerminalLimitMetric.neckMetric_timeJets
   exact (DifferentialGeometry.Analysis.iteratedDerivWithin_eq_of_hasDerivWithinAt
     (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) _ E hE hstart q v.2).symm
 
-
 private local instance neckC1 (δ : ℝ) : IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
   IsManifold.of_le (n := ∞) (by decide)
 
@@ -230,7 +228,6 @@ theorem TerminalLimitMetric.neckMetric_jointContMDiffOn
       (chartBasisVecFiber (I := NeckCylinderModel) p j q.2)
   rfl
 
-
 theorem TerminalLimitMetric.neckMetric_smooth
     (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
     (hleft : N.scale⁻¹ ≤ s - a) :
@@ -256,5 +253,4 @@ theorem TerminalLimitMetric.neckMetric_smooth
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun u hu x hx v w => hEq u hu.2 x hx v w⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

@@ -1,37 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierCrossKind74
 
-/-!
-# Draft 74 CL0, G5a: the edge facts of the produced stage geometry at `D_R`
-
-Lane O-CL1 (`_OCL`), group G5a. On `P = S.closedStagesAt_OCL B hT hεr A zero` (G3a) at
-`D_R = S.goodCut_OCL B hT hεr`, three of the five fields of `EdgeCutFacts74 P.A P.cut` are
-PRODUCED; `rank_two` (EDP05 rim rank in abstract form) and `cbase_domain` (FDC02's frontier data
-on the good base) stay explicit arguments of `edgeCutFactsAt_OCL`:
-
-* kernel `edgeSublevelSet_OCL`: for a stage identified with `q` on an open ambient parent
-  (`StageIdentU_LND74`), the restricted sublevel set over `Kc ⊆ V` is
-  `ψ(U ∩ {q ∈ ι(Kc), H ≤ lvl})`;
-* `isSmoothEmbedding_comp_closedModel_OCL`: a smooth embedding of the closed disk into the
-  boundaryless model `X` followed by the carrier diffeomorphism `M.ψ` (either carrier kind: O-CROSS'
-  `diffeomorph_comp_toHalfSpace_OCX` for a carrier with boundary);
-* at `D_R`: `edgeSublevel_at_OCL` (the parent `U₂` drops out: O-CL0 G1's
-  `goodCut_edge_local_OCL`), **`edge_proper_at_OCL`** (`proper`), **`edge_fibre_disk_at_OCL`**
-  (`fibre_disk`: EDP04's whole disk `goodCut_edge_disk_OCL` carried by `M.ψ`),
-  **`edge_cbase_compact_at_OCL`** (`cbase_compact`, from FDC04's `edge_compact` in `Htail`);
-* **`edgeCutFactsAt_OCL`**: `EdgeCutFacts74 P.A P.cut` from `rank_two` and `cbase_domain` only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 universe u v w
 
@@ -40,13 +19,11 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {X : Type v} {Bs : Type w} [TopologicalSpace Bs] {W : CompactCarrier.{u}} {n : ℕ}
   {E : BoundaryTori W n}
 
-/-- **The restricted sublevel set over `Kc`** of a stage identified with `q` on the open ambient
-parent `U`: `val '' {x ∈ q⁻¹(V) | proj x ∈ Kc, H x ≤ lvl} = ψ(U ∩ {q ∈ ι(Kc), Hs ≤ lvl})`. -/
 theorem edgeSublevelSet_OCL {ψ : X ≃ W.Carrier} {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} {q : X → Bs} {ι : A.edge.Base → Bs} {U : Set X} {Hs : X → ℝ}
     {lvl : ℝ} (hid : StageIdentU_LND74 ψ A.edge.toStageProj74 q ι U)
@@ -95,12 +72,10 @@ theorem edgeSublevelSet_OCL {ψ : X ≃ W.Carrier} {A : SmoothStageGeometry74 W 
       change Hs (ψ.symm (ψ u)) ≤ lvl
       rwa [ψ.symm_apply_apply]
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **A smooth embedding of the closed disk into the boundaryless model, followed by a carrier
-diffeomorphism of either kind** (the closed-route `M.ψ`). -/
 theorem isSmoothEmbedding_comp_closedModel_OCL {W : CompactCarrier.{u}} {N₀ : Type*}
     [TopologicalSpace N₀] [ChartedSpace E3 N₀]
     (e : N₀ ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier) {φ : ClosedCell 2 → N₀}
@@ -130,14 +105,12 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- The final edge projection `q₁` is continuous on `X`. -/
 theorem continuous_cutQ1_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
     Continuous (S.chain.toGaf02ChainE.cutQ_R74 1) :=
   (gafStageQ S.F.family.toLocalChartPacketsC14.toLocalChartFamily
     S.F.family.toLocalChartPacketsC14.zero 1).starProjection.continuous.comp
     S.chain.toChain.stage_smooth.2.2.continuous
 
-/-- The rows' height `A/s` is continuous on `X`. -/
 theorem continuous_height_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
     Continuous S.toE_RGC.toRowsSource_RGC.height := by
   have h : S.toE_RGC.toRowsSource_RGC.height = S.edgeHeightW_R74 ∘ M.ψ := by
@@ -147,7 +120,6 @@ theorem continuous_height_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
   rw [h]
   exact S.edgeHeightW_smooth_R74.continuous.comp M.ψ.continuous
 
-/-- The sublevel set of `A/s` over a compact base set is compact. -/
 theorem isCompact_edgeSublevel_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
     {Kb : Set S.blockSpace_R74} (hK : IsCompact Kb) :
     IsCompact {p : M.X | S.chain.toGaf02ChainE.cutQ_R74 1 p ∈ Kb ∧
@@ -161,8 +133,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- **The restricted sublevel set of the produced edge stage over `Kc`**: the parent `U₂` drops
-out (O-CL0 G1: the whole low part of a fibre over the edge base of `D_R` lies in `U₂`). -/
 theorem edgeSublevel_at_OCL (Kc : Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) :
     Subtype.val '' {x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource |
         (S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictProj
@@ -181,7 +151,6 @@ theorem edgeSublevel_at_OCL (Kc : Set (S.closedStagesAt_OCL B hT hεr A zero).cu
   obtain ⟨b, ⟨c, -, rfl⟩, hb⟩ := hp.1
   exact ⟨c.1, c.2, hb⟩
 
-/-- **`proper`** of the edge facts at `D_R`. -/
 theorem edge_proper_at_OCL (Kc : Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen)
     (hK : IsCompact Kc) :
     IsCompact (Subtype.val '' {x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource |
@@ -193,8 +162,6 @@ theorem edge_proper_at_OCL (Kc : Set (S.closedStagesAt_OCL B hT hεr A zero).cut
     ((S.isCompact_edgeSublevel_OCL ((hK.image continuous_subtype_val).image
       (S.closedStagesAt_OCL B hT hεr A zero).edge_ident.emb.continuous)).image M.ψ.continuous)
 
-/-- **`fibre_disk`** of the edge facts at `D_R`: EDP04's whole smooth disk over every point of the
-good edge base, carried to `W` by `M.ψ`. -/
 theorem edge_fibre_disk_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (c : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) :
     ∃ φ : ClosedCell 2 → W.Carrier, IsSmoothEmbedding (𝓡∂ 2) W.model ∞ φ ∧
@@ -214,12 +181,10 @@ theorem edge_fibre_disk_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
   exact (range_comp M.ψ φ).trans
     ((congrArg (fun t : Set M.X => M.ψ '' t) hr).trans h.symm)
 
-/-- `C₂` of `D_R` is compact (FDC04's `edge_compact` and the continuity of `q₁`). -/
 theorem goodCut_C₂_compact_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     IsCompact (S.goodCut_OCL B hT hεr).C₂ :=
   Htail.edge_compact.image S.continuous_cutQ1_OCL
 
-/-- **`cbase_compact`** of the edge facts at `D_R`. -/
 theorem edge_cbase_compact_at_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     IsCompact (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₂ :
       Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) := by
@@ -236,8 +201,6 @@ theorem edge_cbase_compact_at_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT 
     exact ⟨⟨b, hb⟩, rfl⟩
   exact (hι.isInducing.isCompact_preimage_iff hsub).2 (S.goodCut_C₂_compact_OCL B hT hεr Htail)
 
-/-- **The edge facts at `D_R`** from the two remaining fields (EDP05's rim rank two and FDC02's
-frontier data on the good base); `proper`, `fibre_disk` and `cbase_compact` are produced. -/
 theorem edgeCutFactsAt_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (rank_two : ∀ x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource,

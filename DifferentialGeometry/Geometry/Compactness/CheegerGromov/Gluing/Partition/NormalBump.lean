@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
-
-
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

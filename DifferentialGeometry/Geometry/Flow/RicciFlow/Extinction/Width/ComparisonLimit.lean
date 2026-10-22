@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -73,4 +73,4 @@ theorem classWidth_le_liminf_of_lipschitzComparison
     exact ENNReal.ofReal_le_ofReal hw
   exact le_liminf_of_eventually_le_mul hm hbase
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

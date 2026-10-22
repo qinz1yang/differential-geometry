@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
-
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap

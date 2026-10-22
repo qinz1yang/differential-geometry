@@ -6,9 +6,9 @@ import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDeri
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 

@@ -2,20 +2,8 @@ import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCoordinates
 
-/-!
-# Finite presented static caps with radial coordinates
-
-The radial-coordinate declarations are attributed in the original source to
-astra (`chapter11-astra` @ a73e4bdbfd).
-
-The `_C11X` families select caps from the existence theorem that includes radial
-coordinates. They retain the boundary labels, original neck data and window
-equations; the companion theorems expose radial coordinates for those exact caps.
--/
-
 open private terminal_data_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
-
 
 section
 
@@ -25,10 +13,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -186,7 +174,6 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetric
       G.terminalRegularOpen gLimit.metric R c hc x₀ order d₀ d w hδ1 hnontrivial b' hD
   · exact (w b').toStaticCapWitness_hasRadialCoordinates hD
 
-
 theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetricEvent_terminal (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -248,10 +235,6 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetric
   exact exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetricEvent hδ hδ1 f hf hdisj hs R o
     hnontrivial hD oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace
 
-
-/-- Choose the presented static cap family of a finite metric event, retaining the boundary labels,
-original neck data and window equations. `finitePresentedStaticCaps_hasRadialCoordinates` supplies
-radial coordinates for these same selected caps. -/
 def finitePresentedStaticCaps_C11X (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -321,9 +304,6 @@ def finitePresentedStaticCaps_C11X (hD : 0 < D) :
     hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   exact chooseDependentFamilyWithRetainedProperties hex
 
-
-/-- The radial companion belongs to the exact family selected above. No second
-cap family is selected after projecting the constructor conclusion. -/
 theorem finitePresentedStaticCaps_hasRadialCoordinates (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -387,11 +367,6 @@ theorem finitePresentedStaticCaps_hasRadialCoordinates (hD : 0 < D) :
   change ∀ b, ((hex.choose_spec.2 b).choose).witness.HasRadialCoordinates
   exact fun b => (hex.choose_spec.2 b).choose_spec.2.2.2.1
 
-
-/-- Choose the presented static cap family using the specified incoming slab and terminal metric,
-retaining the boundary labels, original neck data and window equations.
-`finitePresentedStaticCapsOfTerminal_hasRadialCoordinates` supplies radial coordinates for the same
-selected caps. -/
 def finitePresentedStaticCapsOfTerminal_C11X (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -464,9 +439,6 @@ def finitePresentedStaticCapsOfTerminal_C11X (hD : 0 < D) :
     hDisc hCap htrace hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   exact chooseDependentFamilyWithRetainedProperties hex
 
-
-/-- The radial companion belongs to the exact family selected above. No second
-cap family is selected after projecting the constructor conclusion. -/
 theorem finitePresentedStaticCapsOfTerminal_hasRadialCoordinates (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -533,8 +505,7 @@ theorem finitePresentedStaticCapsOfTerminal_hasRadialCoordinates (hD : 0 < D) :
   change ∀ b, ((hex.choose_spec.2 b).choose).witness.HasRadialCoordinates
   exact fun b => (hex.choose_spec.2 b).choose_spec.2.2.2.1
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 

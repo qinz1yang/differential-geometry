@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 
-/-!
-# Producer and consumer of the LC84 edge chart
-
-* `exists_edgeCharts_of_strong_edge_family` (LC84 items 1–3, threshold form, family level because
-  the smoothing `F` of `d_A` is SHARED): LFR44's parameter chain (`exists_strong_edge_full_collar_cover`)
-  with one more numerical threshold `b₁(Δ, μ, σ)` (LFR19 at `L = 100Δ`, `T = 1000Δ`, `e = μΔ`) on the
-  strong quality `b`; for every complete manifold, Lipschitz smooth scale `ρ` and finite family `J`
-  of strong edge points with LFR44's curvature hypotheses there is ONE `F ≥ 0`, `(1 + ε)`-Lipschitz,
-  within `μΔρ(p)` of `d_A`, and at every `p ∈ J`, in the normalization `(ρ(p)⁻¹ d, ρ(p)⁻² g)`, an
-  `EdgeChart` with centre `p` for `ρ/ρ(p)` and `F/ρ(p)`. All thresholds are numerical (no
-  dependence on noncollapsing or derivative data), so the producer can be applied at every edge
-  centre of LPA04's tail.
-* consumer `EdgeChart.mem_edgeDiskDomain_center`: the centre lies in its edge disk domain with
-  cutoff one, and `η_p` is within `μΔ` of the splitting coordinate on `B(p, 100Δ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 universe uE uH uM
 
@@ -36,7 +20,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LC84 items 1–3, threshold form (family level).** -/
 theorem exists_edgeCharts_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
@@ -157,8 +140,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Consumer.** Every point of `B(p, 3Δ)` (in particular the centre) lies in the edge disk domain
-`{|η_p| < 4Δ, F/ρ ≤ 4Δ}`, the edge cutoff is one there, and `η_p` vanishes at the centre. -/
 theorem EdgeChart.mem_edgeDiskDomain_center {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm g} {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
     (c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F) (hΔ : 0 < Δ) :

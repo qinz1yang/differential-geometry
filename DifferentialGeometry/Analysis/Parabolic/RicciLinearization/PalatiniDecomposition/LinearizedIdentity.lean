@@ -27,9 +27,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -43,11 +41,11 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -64,7 +62,6 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
     (E := fun y : M => Tensor0SBundle.TensorRSSpace r s I y) x
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -138,7 +135,6 @@ private theorem lrJoint0S_smulFun_local {d : ℕ} {S : Set ℝ}
   · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_smul
       (f p₀.2) (A p₀)
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -210,7 +206,6 @@ private lemma lrFamilyField_eq (g₀ : SmoothRiemannianMetric I M)
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))) := by
   rw [deTurckLieCovariantDerivativeDecompositionPairTraceFamily, Fin.sum_univ_three]
   rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMetric I M)
@@ -440,7 +435,6 @@ private lemma lrWindowOneThree_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {B :
     Finset.sum_range_one, hgrid0, hgrid1, hgrid2]
   nlinarith [hb 1, hB1, hB0, sq_nonneg (b 1 - B)]
 
-
 theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceResidual_order0_bounds
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -582,7 +576,6 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
       have hK_nn : 0 ≤ C i * Kflat i := mul_nonneg (hC_nn i) (hKflat_nn i)
       nlinarith [hwin_nn, hK_nn]
 
-
 theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_decomposition_identity_with_bounds
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -646,7 +639,6 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_decompositi
         Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
       ![(-1 : ℝ), -1, 1] s]
   abel
-
 
 theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bounds
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)

@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEqualityBGR
 
-/-!
-# BCG07 F5 without the zero-domain structure: a cusp front meeting `X₃` is ONE whole slim fibre
-(S-BCG-ROWS2 G28)
-
-G19 / G23 proved F5 (`cuspFront_eq_slimFibre_BGR`) with the structure
-`Z : BoundaryActualZeroDomains_BIFc` as an input, only because the whole slim fibre through a front
-point was shown to lie in the front through the saturation of `∂M₁` (`Z.face_saturated`). The front
-is saturated along EVERY stage map directly (BCG07: every `π_j` retains the WHOLE physical boundary
-block; `cuspFront_saturated_BIF`, BIFACE G3), so the fibre lies in the front with no input from the
-zero domains. This file restates F5 on that route:
-
-* **`cuspFront_fibre_subset_direct_BGR`**: the whole slim fibre through a front point lies in the
-  front;
-* **`cuspFront_eq_slimFibre_direct_BGR`**: F5 — inputs only the v2 bases `Bs`, the whole-fibre
-  layer `WF` and E4's premises (no `Z`, no `face_param`, no `hεr`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,15 +38,11 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The whole slim fibre through a front point of `X₃` lies in the front** (direct: `π_j` retains
-the whole boundary block). -/
 theorem cuspFront_fibre_subset_direct_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (i : Fin S.packet.cusp.count) {p : W.Carrier} (hp : p ∈ C.toChain.cuspFront_BIF i) :
     Bs.fibre 2 (C.toChain.stageMap 2 p) ⊆ C.toChain.cuspFront_BIF i :=
   fun _ hq => C.toChain.cuspFront_saturated_BIF 2 i hp hq.2
 
-/-- **F5 without `Z`: a cusp front meeting `X₃` is ONE whole slim fibre** (frozen v3.1 F5 with the
-premises of E4; the zero domains of `C.E` do not occur). -/
 theorem cuspFront_eq_slimFibre_direct_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

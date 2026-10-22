@@ -11,7 +11,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
 theorem realIsolatedZero_collarExtension_normal {T : ∀ x : M, TangentSpace I x}
     {b : M → ℝ} {x : M} {t : ℝ} (hb : b x ≠ 0)
     (hz : collarExtension T b collarTransition (x, t) = 0) :

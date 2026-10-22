@@ -12,10 +12,10 @@ noncomputable section
 
 open Set Manifold TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u v
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -167,7 +167,7 @@ theorem immersionInducedMetric_eq_of_regularCrossing_chart [IsManifold I ∞ X] 
   simp only [immersionInducedMetric_inner]
   exact (E.regularCrossing_chart_metric_inner φ ψ hφ hdim hcross x v w).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 set_option autoImplicit false
 noncomputable section
@@ -176,7 +176,7 @@ open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u v
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -214,4 +214,4 @@ theorem exists_terminal_chart_of_regularCrossing
     E.isSmoothEmbedding_of_regularCrossing_chart φ ψ hφ hdim hcross,
     E.regularCrossing_chart_metric_inner φ ψ hφ hdim hcross⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

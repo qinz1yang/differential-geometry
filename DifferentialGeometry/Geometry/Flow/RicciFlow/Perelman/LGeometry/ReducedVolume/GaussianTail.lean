@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVo
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Analysis.Measure DifferentialGeometry.Integral.Measure
@@ -74,4 +74,4 @@ theorem lintegral_redDensity_le_gaussianTail
   exact (lintegral_mono_ae (hpoint.mono fun _ h => ENNReal.ofReal_le_ofReal h)).trans
     (hfactor.trans_le (mul_le_mul_right htail (ENNReal.ofReal A)))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

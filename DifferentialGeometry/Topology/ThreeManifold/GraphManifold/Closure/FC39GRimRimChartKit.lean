@@ -4,42 +4,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEndProfile
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimCornerScale
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §3 K4–K7): the rim-chart kit on the slab
-
-Lane FC39-G-RIMBOXc, dispositions D62-3 (b), (d), (e), (g), (i). Abstract pieces of the per-end rim
-chart, stated on a boundaryless manifold `Y` with the transport flow `Fl`, the two-sided collar `C`
-(`κ = 1`) and the unscaled rim parametrization `F = rimParam_GRIM Fl C 1` (G6a):
-
-* `rimParamReparam_props_GRIM` — `G = F ∘ rimReparam_GRIM lam τ b` (ONE scale `lam`, profile `τ`,
-  D62-3 (d)) is a smooth injective immersion of `S¹ × rimBox 3` with `P ∘ G = endCoord b ∘ τ` and
-  `B ∘ G = -(lam x)`;
-* `exists_rimChart_of_param_GRIM` — an injective immersion `G` of `S¹ × rimBox 2` into `Y`, followed by
-  a partial diffeomorphism `ι : Y → M` defined on all of `Y` (here: the slab interior into the
-  carrier, whose model has boundary), is a partial diffeomorphism with source `S¹ × rimBox 2`;
-* `exists_tube_box_GRIM` — the tube lemma at the central rim (D62-3 (g): FIRST shrink into the raw
-  tube by compactness of the central rim);
-* `exists_endProfile_of_curve_GRIM` — the end profile `τ` from a curve `γ` in the edge base read by the
-  axial coordinate (`q = d ∘ γ`, `q 0 = 0`, `q ≥ 0` inward, `dd ≠ 0`; G3 kernel with `a = 3`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 section Param
 
 variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace Y] [ChartedSpace H Y]
 
-/-- **The scaled rim parametrization** `G = F ∘ rimReparam_GRIM lam τ b` on `S¹ × rimBox 3`. -/
 theorem rimParamReparam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P)
     {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (hFl : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × U => Fl q.1 q.2)) {a₀ b₀ r' : ℝ}
@@ -98,7 +78,6 @@ variable {Y M HM : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ Y] [TopologicalSpace HM]
   {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) HM} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- **A rim chart from an injective immersion through a globally defined partial diffeomorphism.** -/
 theorem exists_rimChart_of_param_GRIM (ι : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) J Y M ∞)
     (hι : ι.source = univ) (G : Circle × (ℝ × ℝ) → Y)
     (hG : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ G
@@ -124,8 +103,6 @@ theorem exists_rimChart_of_param_GRIM (ι : PartialDiffeomorph 𝓘(ℝ, Euclide
 
 end Chart
 
-/-- **The tube lemma at the central rim**: a map continuous on an open set containing `S¹ × {z₀}`
-which sends `S¹ × {z₀}` into an open set `T` sends a whole box `S¹ × (z₀ + (-η, η)²)` into `T`. -/
 theorem exists_tube_box_GRIM {Z : Type*} [TopologicalSpace Z] (F : Circle × (ℝ × ℝ) → Z)
     {Ω : Set (Circle × (ℝ × ℝ))} (hΩ : IsOpen Ω) (hF : ContinuousOn F Ω) {T : Set Z}
     (hT : IsOpen T) (z₀ : ℝ × ℝ) (hz₀ : ∀ θ : Circle, (θ, z₀) ∈ Ω ∧ F (θ, z₀) ∈ T) :
@@ -146,9 +123,6 @@ theorem exists_tube_box_GRIM {Z : Type*} [TopologicalSpace Z] (F : Circle × (�
     exact ⟨hX, hs⟩
   exact hUV ⟨hsU (mem_univ θ), hball hmem⟩
 
-/-- **The end profile from a curve in the edge base** (sheet §3 K4, D62-3 (d)): `q = d ∘ γ` with
-`φ ∘ γ` affine of nonzero slope, `q 0 = 0`, `q ≥ 0` inward and `dd ≠ 0` has `q' 0 > 0`; for every
-small scale `l` the profile `τ` with `q ∘ τ = l y` on `[-3, 3]`, `τ' > 0`, `τ ∈ (-η, η)` exists. -/
 theorem exists_endProfile_of_curve_GRIM {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) N] {γ : ℝ → N} {φ d : N → ℝ}
     {Ud : Set N} (hUd : IsOpen Ud) (hd : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ d Ud) (hγ0 : γ 0 ∈ Ud)
@@ -175,14 +149,12 @@ theorem exists_endProfile_of_curve_GRIM {N : Type*} [TopologicalSpace N]
     have h3 : δq ≤ η := min_le_right _ _
     exact ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, abs_lt.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩,
       ⟨by linarith [hs.1], by linarith [hs.2]⟩⟩
-  -- smoothness of `q = d ∘ γ` on `(-δq, δq)`
   have hqm : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun s => d (γ s)) (Ioo (-δq) δq) :=
     hd.comp (hγ.mono fun s hs => (hsub s hs).1) fun s hs => hδ₁U s (hsub s hs).2.1
   have hq : ContDiffOn ℝ ∞ (fun s => d (γ s)) (Ioo (-δq) δq) := contMDiffOn_iff_contDiffOn.mp hqm
   have h0q : (0 : ℝ) ∈ Ioo (-δq) δq := ⟨by linarith, hδq0⟩
   have hqd : DifferentiableAt ℝ (fun s => d (γ s)) 0 :=
     (hq.contDiffAt (isOpen_Ioo.mem_nhds h0q)).differentiableAt (by simp)
-  -- the derivative is nonzero and positive
   have hγd : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 1) γ 0 :=
     ((hγ.contMDiffAt (isOpen_Ioo.mem_nhds h0)).mdifferentiableAt hn)
   have hφd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) φ (γ 0) :=
@@ -198,4 +170,4 @@ theorem exists_endProfile_of_curve_GRIM {N : Type*} [TopologicalSpace N]
   obtain ⟨τ, hτc, hτ0, hτy⟩ := hτ l hl hll
   exact ⟨τ, hτc, hτ0, fun y hy => ⟨(hτy y hy).1, (hτy y hy).2.1, (hsub _ (hτy y hy).2.2).2.2⟩⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

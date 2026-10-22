@@ -2,26 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TowerTransfer_
 
 set_option autoImplicit false
 
-/-! # CH12-S115 G1: uniqueness of flow-lines across different histories `(n, first, last)`
-
-A *flow-line* is a family `w : ∀ r ∈ W, (postStage F.observation r).Carrier` which near a time `s` is the
-survivor-map image `ψ_{act r} y` of ONE point `y` of `backwardSurvivorDomain first last` of the `n`-th history
-(the shape of conjunct 16 of the S8 list, with `φ p = y` fixed, and of `PersistentModelPatch.agrees` at a
-frozen source point).
-
-* `backwardSurvivorMap_eq_range_S115` (one history): two survivor points whose images agree at ONE stage `c`
-  have the same images at every stage of the common range `[max first, min last]` (backward trace uniqueness
-  `point_unique` for `j ≤ c`, forward uniqueness `point_eq_of_point_first_eq` for `c ≤ j`).
-* `flowline_window_S115` (tower coherence): two flow-lines lifted at `s` (possibly in DIFFERENT histories
-  `n₁ ≠ n₂`, different `first / last`) have a common time window `(a, b) ∋ s` in which agreement at one time
-  gives agreement at every time (both are transported to one history `N ≥ max n₀` by `lift_uniform_S55`).
-* `flowline_unique_Icc_S115`: if lifted at every `s ∈ [r₀, t₀]` and equal at `t₀`, then equal on `[r₀, t₀]`
-  (clopen set in the connected `Icc`). -/
 noncomputable section
 open Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem trace_point_eq_of_endpoint_eq_S115 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
@@ -54,7 +39,7 @@ theorem backwardSurvivorMap_eq_range_S115 (K : ObservedHistory.{u})
     exact T₁.point_eq_of_point_first_eq T₂ hc j hcj hj₁' hj₂'
 
 theorem flowline_window_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (W : Set ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (W : Set ℝ)
     (w₁ w₂ : ∀ r : ℝ, r ∈ W → (postStage F.observation r).Carrier) (s : ℝ) (hs0 : 0 < s)
     (h₁ : ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
       (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -152,7 +137,7 @@ theorem flowline_window_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (hy₁ R₂ (hI1 r₂ ha2 hb2) h2).symm.trans (HEq.trans (heq_of_eq hj) (hy₂ R₂ (hI2 r₂ ha2 hb2) h2))
 
 theorem flowline_unique_Icc_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (W : Set ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (W : Set ℝ)
     (w₁ w₂ : ∀ r : ℝ, r ∈ W → (postStage F.observation r).Carrier) (r₀ t₀ : ℝ) (hr₀ : 0 < r₀)
     (hrt : r₀ ≤ t₀) (hW : Icc r₀ t₀ ⊆ W)
     (h₁ : ∀ s ∈ Icc r₀ t₀, ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
@@ -207,4 +192,4 @@ theorem flowline_unique_Icc_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hr' : (⟨r, hr⟩ : Icc r₀ t₀) ∈ A := by rw [this]; trivial
   exact hr'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 noncomputable section
 open Bundle Manifold Set MeasureTheory Topology ContinuousMap Function
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -327,7 +327,6 @@ theorem regularContractibleLoopTopologicalSpace_eq_induced
   rw [induced_compose, induced_compose, induced_compose]
   rfl
 
-
 theorem continuous_regularLeastArea_stdModel
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
@@ -393,9 +392,6 @@ private theorem diskArea_pullbackDiffeoModel
     diskArea (Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
   rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea,
     riemannianDiskArea_pullbackDiffeo]
-
-
-
 
 theorem competitorAreas_pullbackDiffeo
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -477,4 +473,4 @@ theorem continuous_regularLeastArea
   rw [hfun]
   exact hcont'.comp hT
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

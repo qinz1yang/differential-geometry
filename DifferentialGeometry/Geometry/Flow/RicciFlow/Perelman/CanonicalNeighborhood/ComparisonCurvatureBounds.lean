@@ -7,11 +7,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -38,7 +38,6 @@ private theorem comparison_constant_le {eps K : ℝ} (heps : 0 ≤ eps)
   have hstep := mul_le_mul hLsq hsum hsum0 (by norm_num : (0 : ℝ) ≤ 16 / 9)
   rw [Real.sqrt_sq hK]
   linarith
-
 
 theorem MetricComparisonOn.rmNormSq_le_on_closedBall
     (g₀ : SmoothRiemannianMetric I3 N) (hcomplete : RiemannianMetricComplete g₀)
@@ -95,6 +94,6 @@ theorem MetricComparisonOn.rmNormSq_le_on_closedBall
   norm_num at hpull hscale ⊢
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartCovModel_
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
-/-!
-# CH12-O43 chartCov-N / N' and the consumer forms of chartCov
-
-On a compact set `K` of the chart target at `c`, the fibre norm `tensor0SFiberNorm g` and the
-model norm of `tensor0SModelAt s c` are uniformly equivalent (`chartCovNorm_O43`,
-`chartCovNormRev_O43`).  Combined with O35's chartCov-A / A' this gives the consumer forms
-`chartCov_O43` (coordinate jets ≤ covariant fibre norms) and `chartCovRev_O43` (covariant fibre
-norms ≤ coordinate jets, with a constant uniform in the open set `W` where `T` is smooth).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeomet
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -139,9 +129,6 @@ private theorem compact_tensor_fiber_norm_bounds_O43
   exact h
 
 omit [I.Boundaryless] in
-/-- Two-sided comparison of the fibre norm with the model norm (trivialization at `c`) on a
-compact chart set: continuity of the fibre norm in the trivialization + compactness of
-`K × sphere`. -/
 theorem chartFiberNorm_equiv_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s : ℕ) :
     ∃ m C : ℝ, 0 < m ∧ 0 ≤ C ∧ ∀ y ∈ K, ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
@@ -162,7 +149,6 @@ theorem chartFiberNorm_equiv_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : S
   exact ⟨m, C, hm, hC, fun y hy A => h y hy A⟩
 
 omit [I.Boundaryless] in
-/-- **chartCov-N** ([FROZEN] CH12-O35 chartCov-N): model norm ≤ C · fibre norm. -/
 theorem chartCovNorm_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I c).target) (s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
@@ -174,7 +160,6 @@ theorem chartCovNorm_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E} (h
   exact (h y hy A).1
 
 omit [I.Boundaryless] in
-/-- **chartCov-N'** ([FROZEN] CH12-O35 chartCov addendum): fibre norm ≤ C · model norm. -/
 theorem chartCovNormRev_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
@@ -185,8 +170,6 @@ theorem chartCovNormRev_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
 
 variable [T2Space M]
 
-/-- **chartCov** (consumer form A + N, [FROZEN] CH12-O35 chartCov): coordinate jets of the model
-representative ≤ C · Σ covariant fibre norms. -/
 theorem chartCov_O43 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M} (hW : IsOpen W)
     {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s k : ℕ) :
@@ -213,9 +196,6 @@ theorem chartCov_O43 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M} (hW : 
   have hCi : CN i ≤ B := Finset.single_le_sum (fun i _ => hCN i) hi
   exact (hN i y hy _).trans (mul_le_mul_of_nonneg_right hCi hfib)
 
-/-- chartCov-A' with a constant uniform in the open set `W` (induction of
-`chartCovModelRev_within_O35` with `W` quantified after `C`; all derivatives are global since
-`target ∩ symm⁻¹ W` is open). -/
 theorem chartCovModelRevUnif_iter_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s j : ℕ) :
     ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ W : Set M, IsOpen W → K ⊆ (extChartAt I c).symm ⁻¹' W →
@@ -294,7 +274,6 @@ theorem chartCovModelRevUnif_iter_O43 (g : SmoothRiemannianMetric I M) (c : M) {
       _ ≤ Cf (k + 1) * S + b * (A * (MΓ * S)) := add_le_add h1 hbR
       _ = _ := by ring
 
-/-- chartCov-A' (model norms) with a constant uniform in `W`. -/
 theorem chartCovModelRevUnif_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s j : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ W : Set M, IsOpen W → K ⊆ (extChartAt I c).symm ⁻¹' W →
@@ -310,7 +289,6 @@ theorem chartCovModelRevUnif_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : S
   rw [norm_iteratedFDeriv_zero] at h0
   exact h0
 
-/-- **S80 form** (A' + N'): covariant fibre norms ≤ C · Σ coordinate jets, `C` uniform in `W`. -/
 theorem chartCovRev_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s j : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ W : Set M, IsOpen W → K ⊆ (extChartAt I c).symm ⁻¹' W →
@@ -328,4 +306,4 @@ theorem chartCovRev_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (hA W hW hKW T hT y hy) hCN
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

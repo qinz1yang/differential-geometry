@@ -2,25 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ControlledRe
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G5：实际历史抛物受控球的双向重标度
-
-球中所有点、完整 backward trace、时间深度与 crossed-terminal 曲率同时搬运。
-仅需正缩放因子；半径的正性由既有受控球谓词自身要求。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
 variable (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-/-- 对应切片的 canonical point cast 是满射，故不会漏掉重标度球中的测试点。 -/
 theorem castRescale_surjective_CXSP (t : Icc (0 : ℝ) H.toHistory.horizon) :
     Function.Surjective (H.castRescale_P6X hc t) := by
   intro y
@@ -31,7 +23,6 @@ theorem castRescale_surjective_CXSP (t : Icc (0 : ℝ) H.toHistory.horizon) :
   exact (H.heq_castRescale_P6X hc t x).trans (cast_heq _ _)
 
 variable {H} in
-/-- 对应球的精确双向成员关系；无须额外半径正性假设。 -/
 theorem ball_castRescale_iff_CXSP {t : Icc (0 : ℝ) H.toHistory.horizon}
     {p x : (H.toHistory.stageAt t).Carrier} {r : ℝ} :
     H.castRescale_P6X hc t x ∈ riemannianBallOf
@@ -55,7 +46,6 @@ private theorem radius_clock_rescale_CXSP {a t r c : ℝ} (hc : 0 < c) :
   exact div_left_inj' hc.ne'
 
 variable {H} in
-/-- 完整抛物受控球在时间除以 c、半径除以 √c 下严格等价。 -/
 theorem isParabolicallyRmControlledBall_rescale_iff_CXSP
     {t : Icc (0 : ℝ) H.toHistory.horizon} {p : (H.toHistory.stageAt t).Carrier} {r : ℝ} :
     (H.rescale_P6N c hc).toHistory.isParabolicallyRmControlledBall
@@ -86,4 +76,4 @@ theorem isParabolicallyRmControlledBall_rescale_iff_CXSP
     exact ⟨H.rescaleTrace_CXSP hc hat A,
       (isRmControlled_rescaleTrace_iff_CXSP (H := H) hc (A := A) (r := r)).mpr hA⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

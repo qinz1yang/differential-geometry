@@ -7,10 +7,10 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
@@ -32,7 +32,6 @@ namespace CanonicalStaticInsertionWitness
 
 variable (w : CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε)
 
-/-- The actual canonical window realizes the same retained sphere label and height. -/
 theorem window_eq_retainedMap (x : neckRetainedCollar δ)
     (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
     w.window ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩ =
@@ -49,8 +48,6 @@ theorem window_eq_retainedMap (x : neckRetainedCollar δ)
     (radialCapAttachmentHomeomorph_retained transitionEnd_pos
       (inv_pos.mpr d.precision_pos) (x.val.1, ⟨x.val.2, x.property⟩)).symm
 
-/-- Both coordinate equations hold for the very same lifted witness selected by
-`toStaticCapWitness`; no independent chart or cap is chosen. -/
 theorem toStaticCapWitness_hasRadialCoordinates (hD : 0 < D) :
     (w.toStaticCapWitness hD).HasRadialCoordinates := by
   constructor
@@ -63,4 +60,4 @@ theorem toStaticCapWitness_hasRadialCoordinates (hD : 0 < D) :
     exact congrArg ULift.up (w.window_eq_retainedMap x hx)
 
 end CanonicalStaticInsertionWitness
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

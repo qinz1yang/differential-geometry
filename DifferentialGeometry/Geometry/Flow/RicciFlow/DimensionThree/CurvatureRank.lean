@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
 open scoped Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -188,8 +188,6 @@ private theorem intrinsic_curvature_rank_constancy_and_trichotomy
     dsimp only
     rw [← hRank t ht x]
     exact htri t ht x
-
-
 
 theorem curvatureOperatorImageAt_finrank_le_at_later_time
     [ConnectedSpace M]
@@ -374,4 +372,4 @@ theorem curvatureOperatorImageAt_finrank_trichotomy_at_positive_time
     (fun _ hr => hreg ⟨hr.1, hr.2.trans ht.2⟩)
     (fun r hr => hR r ⟨hr.1, hr.2.trans ht.2⟩)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

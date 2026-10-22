@@ -1,29 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataDiagonalP6KD2
 
-/-!
-# nominal-preserving diagonal late-Kdata 联合 witness（CX-KNOM，后缀 `_CXKN`）
-
-D-7：NOMID `exists_lateKdata_of_P5L_antitone_nominal_P6NI`（固定 `1/(n+1)` 档 + nominal /
-reparameterization 合取）与 KDIAG `exists_lateThr_free_diag_P6KD2`（任意 diagonal 档，`Tmin` 与 `ind`
-无关，但结论无 nominal 合取）是两个独立 ∃。本文件在**同一 `recordsK`** 上给联合 witness：
-* `exists_lateKdata_nominal_diag_CXKN`：`hP5L`（对 `D ε m` 一致、对 `k` 全称，**每个 `k` 的 record 族
-  多带 nominal 合取，参考 records `recs k i`**——NOMID 的 binder 形）+ `hδq` + antitone ⇒ 量词序照
-  KDIAG（`S Rn ζ δ₀ m₀` 在 `Tmin` 之前，`Tmin` 在 `T₀`、`ind` 之前）的 `Tmin`；`T₀ ≥ Tmin`、任一 `ind`
-  ⇒ `p recordsK`：KDIAG 六项 ∧ `(p n).delta = q.delta` ∧
-  `(p n).recenterConstant = q.recenterConstant` ∧
-  对参考 `recs (ind n) i` 的 nominalRadius / delta / order / neck / static scale / inclusion∘cap 识别。
-  证法 = NOMID 的构造上参数化精度档（`choose` 的 `hT₁ n := hP5L (Rn n) (ζ n) (m₀ n)`，nominal 合取与
-  `records` 同一个 witness 一起取出），不是两次 ∃。
-* `diagonalPack_nom_CXKN`：`diagonalPack_of_lateKdata_P6KD2` 的 nominal 孪生（同一 `recordsK`）。
-* `hnotK_of_P5L_diagonal_CXKN`：`hnotK_of_P5L_diagonal_P6KD2` 的孪生；`hP5L` 换成带 nominal 合取的形，
-  结论多一个 nominal 合取块（同一 `recordsK`）。
-**NOMID 固定档四项**（`accuracy ≤ 1/(n+1)`、`n+1 ≤ modelRadius`、`n+2 ≤ modelOrder`、
-`(n+1)·max(n+1)(Q n) ≤ scale`）是 diagonal 档的特例，不另列；见文件末 `example`。
-**显式假设（PROVISIONAL 面）**：与 KDIAG 同（`hP5L` 的 nominal 增强、`hδq`、`hanti`、records、
-`hslabK`、(SEP′) `hsep`）。nominal 合取在 `hP5L` 里是 binder——供给侧（astra 链）由
-`P5LNominalSupplyP6NI` 给固定 `n` 档；是否对一致的 `D ε m` 全称给出见 `example` 与 HANDOVER。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,11 +8,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **联合 witness（`_CXKN`）**：见文件头。 -/
 theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
     {q : CutoffParameters}
     (recs : ∀ k (i : Fin (H k).eventCount), GeometricCutoffRecord (H k).toHistory i q)
@@ -47,7 +22,7 @@ theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
         GeometricCutoffRecord (H k).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
         (records i hi).order = (recs k i).order ∧
@@ -106,7 +81,7 @@ theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
   have hle3 : ∀ n s, T₀ n ≤ s → Tρ n ≤ s := fun n s h =>
     (((le_max_right _ _).trans (le_max_right _ _)).trans (hT n)).trans h
   refine ⟨p, fun n i hi => records n i (hle1 n _ hi),
-    fun n i hi b => GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
       ((hlink n).1 i (hle1 n _ hi) b), hpacc, hprad, hpord, ?_, ?_, hpδ, hprc,
     fun n i hi => (hlink n).2 i (hle1 n _ hi)⟩
   · intro n i hi b
@@ -148,8 +123,6 @@ theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
   · intro n i hi
     exact (hTδ n _ (hle2 n _ hi)).trans (min_le_left _ _)
 
-/-- **adapter（`_CXKN`）**：`diagonalPack_of_lateKdata_P6KD2` 的 nominal 孪生——同一 `recordsK` 上
-diagonal 包（`hcanK hδF hacc hrad hord hbirth hbirthA`）∧ `p.delta/recenter` ∧ nominal 识别。 -/
 theorem diagonalPack_nom_CXKN {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (recs : ∀ k (i : Fin (H k).eventCount), GeometricCutoffRecord (H k).toHistory i q)
     (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hCb : ∀ n : ℕ, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -159,7 +132,7 @@ theorem diagonalPack_nom_CXKN {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffP
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
         GeometricCutoffRecord (H k).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
         (records i hi).order = (recs k i).order ∧
@@ -216,23 +189,19 @@ theorem diagonalPack_nom_CXKN {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffP
     calc (1 : ℝ) = a₀ * a₀⁻¹ := (mul_inv_cancel₀ ha₀.ne').symm
       _ ≤ a₀ * ((recordsK n i hi).static b).neck.scale := mul_le_mul_of_nonneg_left h2 ha₀.le
 
-/-- **consumer 孪生（`_CXKN`）**：`hnotK_of_P5L_diagonal_P6KD2` 的 nominal 版。`hP5L` 为带 nominal 合取的
-形（参考 records = `records`，即 `CutoffRecords_C11S F q`）；结论在**同一** `p recordsK` 上先给
-`p.delta/recenter` 与 nominal 识别（对 `records (ind n) i`），再给 `hnotK` 的 `∀ j …`（逐字同
-`_P6KD2`）。J4/J5/J7/J8/J12/J13 取同一 witness。 -/
 theorem hnotK_of_P5L_diagonal_CXKN :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : GC.Interface.RawSurgery P g} {q : CutoffParameters},
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
       Tendsto q.delta atTop (𝓝 0) →
-      ∀ (records : GC.LongTime.Ch11.CutoffRecords_C11S F q),
+      ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q),
       (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
         p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
         p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
         m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
           T ≤ (F.tower.history k).time i.succ →
           GeometricCutoffRecord (F.tower.history k).toHistory i p,
-        (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
+        (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
         ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
           (rs i hi).delta = (records k i).delta ∧
           (rs i hi).order = (records k i).order ∧
@@ -301,47 +270,4 @@ theorem hnotK_of_P5L_diagonal_CXKN :
     (fun n i => records (ind n) i) (a₀ := a₀) (fun n x => hHI (ind n) x) hcan hδF hacc hrad hord
     hslab hbirth hbirthA hRn' hsep
 
-/-- consumer（`exists_lateKdata_nominal_diag_CXKN`）：NOMID 固定档（`Rn n = n+1`、
-`ζ n = δ₀ n = 1/(n+1)`、`m₀ n = n+2`、`S n := (n+1)·max(n+1)(Q n)`）作为特例——
-NOMID 的 accuracy/radius/order/scale 四项 ∧ 联合 nominal 合取（同一 `recordsK`）。 -/
-example {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
-    (recs : ∀ k (i : Fin (H k).eventCount), GeometricCutoffRecord (H k).toHistory i q)
-    (Q : ℕ → ℝ)
-    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
-      p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
-      p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
-      m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
-        GeometricCutoffRecord (H k).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
-      ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
-        (records i hi).delta = (recs k i).delta ∧
-        (records i hi).order = (recs k i).order ∧
-        (∀ α, HEq ((records i hi).neck α) ((recs k i).neck α)) ∧
-        (∀ b, ((records i hi).static b).neck.scale = ((recs k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
-          ((records i hi).static b).inclusion (((records i hi).static b).witness.cap z) =
-            ((recs k i).static b).inclusion (((recs k i).static b).witness.cap z))
-    (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
-    ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
-      ∃ (p : ℕ → CutoffParameters)
-        (recordsK : ∀ n (i : Fin (H (ind n)).eventCount), T₀ n ≤ (H (ind n)).time i.succ →
-          GeometricCutoffRecord (H (ind n)).toHistory i (p n)),
-        (∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
-        (∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) ∧ (∀ n : ℕ, n + 2 ≤ (p n).modelOrder) ∧
-        (∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
-          ((recordsK n i hi).static b).neck.scale) ∧
-        (∀ n (i : Fin (H (ind n)).eventCount) (hi : T₀ n ≤ (H (ind n)).time i.succ),
-          (recordsK n i hi).nominalRadius = (recs (ind n) i).nominalRadius) := by
-  obtain ⟨Tmin, hT⟩ := exists_lateKdata_nominal_diag_CXKN recs
-    (fun n => ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n)) (fun n => (n : ℝ) + 1)
-    (fun n => 1 / ((n : ℝ) + 1)) (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2)
-    (fun n => by
-      have h1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]
-      have h2 : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
-      nlinarith)
-    (fun n => by positivity) (fun n => by positivity) hP5L hδq hρa
-  refine ⟨Tmin, fun T₀ hT₀ ind => ?_⟩
-  obtain ⟨p, recordsK, -, hacc, hrad, hord, hsc, -, -, -, hnom⟩ := hT T₀ hT₀ ind
-  exact ⟨p, recordsK, hacc, hrad, hord, hsc, fun n i hi => (hnom n i hi).1⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

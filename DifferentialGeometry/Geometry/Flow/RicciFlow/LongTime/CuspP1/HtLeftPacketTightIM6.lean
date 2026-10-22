@@ -1,31 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HtLeftPacketIM6
 
-/-!
-# G11 的 tight-window 加强接口（O-W-IMS06 G12，后缀 `_IM6`）
-
-G11 `hpkt_of_window_IM6` 的 `hconfW` 只对窗口给 `τ₀ ∈ J` 与左 tight 子句；S-A14-SURGERY-2 G3′ 的
-`window_event_stages_SG2`（⇒ `∃ i, Fs = i.castSucc ∧ Ls = i.succ`，`exists_window_separation_SG2` 的输入）
-还要 `IsOpen J` 与右 tight 子句。本文件 `hpkt_of_tight_window_IM6` 的 `hconfT` 多给这两条（前提更弱，
-更容易产出），证明从 `exists_tpw_Top_WA` 一并取出。G11 保留。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **left packet（tight window 版）**：`hconfT`（窗口另给 `IsOpen J` 与右 tight 子句）⇒ G3 的 `hpkt`。 -/
 theorem hpkt_of_tight_window_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
     (hconfT : ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (τ₀ : ℝ), M.exterior.start < τ₀ → T₁ ≤ τ₀ → τ₀ ∈ F.observation.eventTimes →
@@ -122,8 +112,4 @@ theorem hpkt_of_tight_window_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
   intro U G γU q hsm hMor hloc htr hW hint himm
   exact hconf s hs (hJab hsab) h2 hhi U G γU q hsm hMor hloc htr hW hint himm
 
-/-- consumer：tight 版输出喂 G3，得到 O-W-ASSEMBLY 的 `hleftE`。 -/
-example (M : PrescribedCuspMeridianTop_CPQ cores) :=
-  fun hconfT => ht_left_at_event_IM6 M (hpkt_of_tight_window_IM6 M hconfT)
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

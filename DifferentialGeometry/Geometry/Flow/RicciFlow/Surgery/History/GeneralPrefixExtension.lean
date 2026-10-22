@@ -1,9 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ConcatenationHorizon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
+
 set_option autoImplicit false
 noncomputable section
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem general_controlled_history_extension
@@ -12,7 +13,7 @@ theorem general_controlled_history_extension
     (hH : HistoryEventControl H) (B : ℝ) (hB : H.horizon < B) :
     ∃ (J : RetainedCoreHistory.{u}) (A' : InitialIdentification P g J.toHistory),
       J.horizon = B ∧ A.IsPrefixOf A' ∧ HistoryEventControl J ∧
-      ∀ i, GC.Surgery.ActualMetricEventGeometry (J.coreEvent i).toMetricCutCapEvent := by
+      ∀ i, DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (J.coreEvent i).toMetricCutCapEvent := by
   let Q := H.stage (Fin.last H.eventCount)
   let m := H.initialMetric (Fin.last H.eventCount)
   let c := H.time (Fin.last H.eventCount)
@@ -34,4 +35,4 @@ theorem general_controlled_history_extension
     marked_finite_history_concatenation H A K hH hK hs hm hbefore
   exact ⟨J,A',hj.trans htarget,ha,hc,hgeom⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

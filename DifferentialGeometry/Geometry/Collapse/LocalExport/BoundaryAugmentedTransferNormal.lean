@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTrans
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelCircle
 
-/-!
-# The transfer layer, field `normal` (lane BAUG-C)
-
-The spec field `normal` of `BoundaryEnhancedPlaneSpecV3` for the port table `portTable_BAUGC`
-(transfer of the port clauses (PRE) and (TG derivative), `PortTargets v3.1`), uniform in the stage:
-at every preimage `q ∈ W°` of a cloud point, the component of `π_j DF_∂(v)` normal to the plane is
-at most `e|v|_g` in the ORIGINAL metric of `W`.
-
-* generic kernel `norm_starProjection_le_of_augDeriv_BAUGC` (interior error `e₁`, one boundary slot
-  error `e₂` ⟹ normal component `≤ e₁ + e₂`) and the derivative slot calculus of augmented maps
-  (`augIntProj_blockRestrict_mvfderiv_BAUGC`, `mvfderiv_boundaryAugmentedMap_inr_BAUGC`);
-* boundary geometry on the stored supply: `exists_pos_scale_lipschitz_BAUGC` (`Λ ≥ 0` replaced by a
-  positive constant for BCG-8b), `four_lt_distanceToBoundary_of_dist_lt_BAUGC` (`D_a ⊆ {D > 4}`, so
-  `ĝ = g°` there; T3B's consumer balls), `notMem_tsupport_block_of_notMem_BAUGC`,
-  `mvfderiv_block_eq_zero_of_notMem_BAUGC` (unlisted components vanish on `D_a`),
-  `boundaryList_facts_BAUGC` (`J_∂(a)` a subsingleton, `ρ(a) ≤ 1`, `D_a` in the collar band);
-* the pointwise estimate `normal_at_preimage_BAUGC` / `normal_at_preimage_original_BAUGC`
-  (interior part from (TG derivative), listed slot from BCG-8b's differential error, abstract plane);
-* **`portTable_normal_BAUGC`**: the field `normal` of the port table;
-* consumer `stage_normal_inputs_BAUGC`: the supply-side hypotheses of `portTable_normal_BAUGC`
-  (centres in `{D > 10}`, rows of norm `≤ 1`, BCG02's (BA) on `D_a`) at the three stages with the
-  stored coordinates and rows.
-
-Heartbeat discipline (protocol: no `set_option`): every declaration that destructs or rewrites works
-with an abstract plane `K` and the membership lemma `portTable_mem_plane_BAUGC`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,10 +26,6 @@ section Kernel
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι κ : Type*} [Fintype ι]
   [Fintype κ] [DecidableEq κ]
 
-/-- **The normal kernel** (transfer of `normal`): if `y` is `e₁`-close to `c • T_int z` in the
-interior part and every boundary slot is `e₂`-close to `c • slot_b(T_b z)`, with at most one slot
-error nonzero, then the component of `y` normal to any plane containing `c • D z`
-(`D = augDeriv T_int T_b`) is at most `e₁ + e₂`. -/
 theorem norm_starProjection_le_of_augDeriv_BAUGC
     (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²)) (Tb : κ → E →L[ℝ] ℝ × ℝ)
     (K : Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) [K.HasOrthogonalProjection]
@@ -87,7 +56,6 @@ theorem norm_starProjection_le_of_augDeriv_BAUGC
     linarith
 
 omit [Fintype ι] [Fintype κ] [DecidableEq κ] in
-/-- `‖ρ⁻¹D − T‖ ≤ e ρ⁻¹N ⟹ ‖D − ρT‖ ≤ eN` (`ρ > 0`). -/
 theorem norm_sub_smul_le_of_inv_smul_BAUGC {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {ρ e N : ℝ} (hρ : 0 < ρ) (D T : F) (h : ‖ρ⁻¹ • D - T‖ ≤ e * (ρ⁻¹ * N)) :
     ‖D - ρ • T‖ ≤ e * N := by
@@ -107,7 +75,6 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 omit [Fintype ι] in
-/-- `pr_int ∘ π_{s ⊕ κ} = π_s ∘ pr_int`. -/
 theorem augIntProj_blockRestrict_disjSum_BAUGC [DecidableEq ι] [DecidableEq κ] (s : Finset ι)
     (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     augIntProjCLM_BAUGC (blockRestrict (s.disjSum Finset.univ) v) =
@@ -119,8 +86,6 @@ theorem augIntProj_blockRestrict_disjSum_BAUGC [DecidableEq ι] [DecidableEq κ]
   · rw [ite_eq_left (Finset.inl_mem_disjSum.mpr hi), ite_eq_left hi]
   · rw [ite_eq_right (fun h => hi (Finset.inl_mem_disjSum.mp h)), ite_eq_right hi]
 
-/-- **The interior part of the stage-projected derivative**: `pr_int π_{s ⊕ κ} DF(v) =
-D(π_s ∘ pr_int ∘ F)(v)`. -/
 theorem augIntProj_blockRestrict_mvfderiv_BAUGC [DecidableEq ι] [DecidableEq κ]
     {F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) F x) (s : Finset ι)
@@ -131,7 +96,6 @@ theorem augIntProj_blockRestrict_mvfderiv_BAUGC [DecidableEq ι] [DecidableEq κ
   simp only [ContinuousLinearMap.comp_apply] at h
   rw [h, augIntProj_blockRestrict_disjSum_BAUGC]
 
-/-- **A boundary slot of the derivative of an augmented map**: `(DF(v))_b = slot(DB_b(v))`. -/
 theorem mvfderiv_boundaryAugmentedMap_inr_BAUGC (Fint : M → BlockSpace (fun _ : ι => ℝ²))
     (Bl : κ → M → ℝ × ℝ) {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²))
@@ -161,8 +125,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- The three reference-domain constants `C_a = 10, 20Δ, 950000Δ` lie in `[0, 950000Δ]` for
-`Δ ≥ 1`. -/
 theorem stageDomain_BIF_bounds_BAUGC {Δ : ℝ} (hΔ : 1 ≤ Δ) (st : Fin 3) :
     0 ≤ stageDomain_BIF Δ st ∧ stageDomain_BIF Δ st ≤ 950000 * Δ := by
   fin_cases st
@@ -173,7 +135,6 @@ theorem stageDomain_BIF_bounds_BAUGC {Δ : ℝ} (hΔ : 1 ≤ Δ) (st : Fin 3) :
   · change (0 : ℝ) ≤ 950000 * Δ ∧ 950000 * Δ ≤ 950000 * Δ
     constructor <;> linarith
 
-/-- A `ĝ`-ball of `W°` whose image is the `g`-ball of the same radius forces `D(j) ≥ R`. -/
 theorem ofReal_le_distanceToBoundary_of_image_ball_BAUGC
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) {j : W.pieceInterior ⊤} {R : ℝ} :
     letI := inducedMetricSpace ĝ
@@ -199,7 +160,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- `d_g ≤ d_ĝ` on `W°`, in the `dist` of `ĝ`. -/
 theorem riemannianEDistOf_le_ofReal_dist_BAUGC (q a : W.pieceInterior ⊤) :
     riemannianEDistOf g q.val a.val ≤
       ENNReal.ofReal (letI := inducedMetricSpace S.completion.metric; dist q a) := by
@@ -208,8 +168,6 @@ theorem riemannianEDistOf_le_ofReal_dist_BAUGC (q a : W.pieceInterior ⊤) :
     S.completion.inner_le q a
   rwa [inducedMetricSpace_hmetric S.completion.metric q a] at h1
 
-/-- **A positive Lipschitz constant of the scale** with BCG-8b's `100ΔΛ' ≤ 10⁻⁶` (replaces
-`Λ ≥ 0` by `Λ' = Λ + 10⁻¹²/Δ > 0`). -/
 theorem exists_pos_scale_lipschitz_BAUGC (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     ∃ Λ' : ℝ, 0 < Λ' ∧ 100 * Δ * Λ' ≤ 1 / 1000000 ∧ Λ' * (950000 * Δ) ≤ 1 / 4 ∧
@@ -226,8 +184,6 @@ theorem exists_pos_scale_lipschitz_BAUGC (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     gcongr
     linarith [show 0 < 1 / (1000000000000 * Δ) by positivity]
 
-/-- **Reference domains stay in `{D > 4}`**: a point of `B_ĝ(a, Cρ(a))`, `C ≤ 950000Δ`, around a
-centre with `D(a) > 10` has `D > 4` (T3B's consumer balls). -/
 theorem four_lt_distanceToBoundary_of_dist_lt_BAUGC (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hΔ : 0 ≤ Δ) {a q : W.pieceInterior ⊤} (ha : ENNReal.ofReal 10 < distanceToBoundary W g a.val)
     {C : ℝ} (hC0 : 0 ≤ C) (hC : C ≤ 950000 * Δ)
@@ -264,8 +220,6 @@ theorem four_lt_distanceToBoundary_of_dist_lt_BAUGC (hV : 0 ≤ V) (hβ1 : 0 < �
   have h3 : C * S.rho a ≤ K₀ * S.rho a := mul_le_mul_of_nonneg_right hK₀C hρa.le
   nlinarith
 
-/-- **Unlisted components vanish near the reference domain**: `i ∉ J_∂(a)` and
-`d_ĝ(q, a) < C_aρ(a)` give `q ∉ tsupport F_i`. -/
 theorem notMem_tsupport_block_of_notMem_BAUGC {st : Fin 3} {a q : W.pieceInterior ⊤}
     {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList_BIF st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
@@ -278,9 +232,6 @@ theorem notMem_tsupport_block_of_notMem_BAUGC {st : Fin 3} {a q : W.pieceInterio
   rw [dist_comm]
   exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt dist_nonneg hq)).mpr hq
 
-/-- **BCG01 at a stage reference domain** (nonproduct branch; `0 ≤ Λ` through
-`exists_pos_scale_lipschitz_BAUGC`): `J_∂(a)` is a subsingleton, and a member `i` has `ρ(a) ≤ 1` and
-the whole `ĝ`-domain `B(a, C_aρ(a))` in the collar band `e_i{19 < z < 91}`. -/
 theorem boundaryList_facts_BAUGC (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hreq : β 1 ^ 3 * (1000000 * Δ) < 1) (st : Fin 3) (a : W.pieceInterior ⊤) :
@@ -318,7 +269,6 @@ theorem boundaryList_facts_BAUGC (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 ≤
     obtain ⟨q', hq', hqx, h19, h91, -, -⟩ := hband q.val hqg
     exact ⟨q', hq', hqx, by linarith, by linarith⟩
 
-/-- An unlisted component has zero derivative on the reference domain. -/
 theorem mvfderiv_block_eq_zero_of_notMem_BAUGC {st : Fin 3} {a q : W.pieceInterior ⊤}
     {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList_BIF st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
@@ -337,12 +287,10 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM}
 
 omit [ConnectedSpace W.Carrier] in
-/-- Every tangent vector of `W` at an interior point is `dval` of a tangent vector of `W°`. -/
 theorem exists_mfderiv_val_eq_BAUGC (q : W.pieceInterior ⊤) (v : TangentSpace W.model q.val) :
     ∃ w : TangentSpace 𝓘(ℝ, E3) q, mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w = v :=
   ((isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv (by simp) q).surjective v
 
-/-- On `{D ≥ 4}`: `g(dval w, dval w) = ĝ(w, w)` for the stored completion. -/
 theorem inner_mfderiv_val_completion_BAUGC (q : W.pieceInterior ⊤)
     (hq : ENNReal.ofReal 4 ≤ distanceToBoundary W g q.val) (w : TangentSpace 𝓘(ℝ, E3) q) :
     g.inner q.val (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w)
@@ -350,7 +298,6 @@ theorem inner_mfderiv_val_completion_BAUGC (q : W.pieceInterior ⊤)
   inner_mfderiv_val_BCG7 W g S.completion.metric (fun y hy =>
     S.completion.inner_eq_on_agree y (S.completion.far_subset_agree hy)) q hq w w
 
-/-- `F_∂ ∘ val` is differentiable on `W°` (BAUG-A's smoothness). -/
 theorem mdifferentiableAt_boundaryOriginalMap_val_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (q : W.pieceInterior ⊤) :
@@ -360,7 +307,6 @@ theorem mdifferentiableAt_boundaryOriginalMap_val_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 :
   ((S.boundaryOriginalMap_smooth hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he q.val).mdifferentiableAt
     (by simp)).comp q (mdifferentiableAt_val_BCG7 W q)
 
-/-- `D(F_∂ ∘ val)(w) = DF_∂(dval w)`. -/
 theorem mvfderiv_boundaryOriginalMap_val_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (q : W.pieceInterior ⊤)
@@ -371,8 +317,6 @@ theorem mvfderiv_boundaryOriginalMap_val_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     ((S.boundaryOriginalMap_smooth hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he q.val).mdifferentiableAt
       (by simp)) w
 
-/-- **The interior part of the stage-projected derivative** through `val`:
-`pr_int π_j DF_∂(dval w) = D(π_{Q_j} ∘ F_int)(w)` on `W°`. -/
 theorem augIntProj_stageProj_mvfderiv_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
@@ -393,8 +337,6 @@ theorem augIntProj_stageProj_mvfderiv_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
         S.interiorMapW_val_BAUGA]
   exact h.trans (congrArg (fun f => mvfderiv 𝓘(ℝ, E3) f q w) hfun)
 
-/-- **Interior part of the normal estimate at one preimage**: (TG derivative) at `q` with error
-`e'` against `T` gives `‖pr_int π_j DF_∂(dval w) − ρ T‖ ≤ e'|w|_ĝ`. -/
 theorem normal_interior_part_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) (q : W.pieceInterior ⊤)
@@ -421,8 +363,6 @@ theorem normal_interior_part_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ �
         mul_le_mul_of_nonneg_left hTG' hρa.le
     _ = e' * Real.sqrt (S.completion.metric.inner q w w) := by field_simp
 
-/-- A boundary slot of the stage-projected derivative of `F_∂` is the plane encoding of the
-derivative of the collar block. -/
 theorem stageProj_mvfderiv_inr_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
@@ -435,7 +375,6 @@ theorem stageProj_mvfderiv_inr_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     ((S.boundaryOriginalMap_smooth hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he p).mdifferentiableAt (by simp)) i
     ((S.packet.toBoundaryCollarPacket.contMDiff_block i p).mdifferentiableAt (by simp)) v
 
-/-- `D(R⁻¹F_b ∘ val)(w) = R⁻¹ DF_b(dval w)`. -/
 theorem mvfderiv_smul_block_val_BAUGC (i : Fin S.packet.cusp.count) (R : ℝ)
     (q : W.pieceInterior ⊤) (w : TangentSpace 𝓘(ℝ, E3) q) :
     mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => R • S.packet.toBoundaryCollarPacket.block i y)
@@ -457,9 +396,6 @@ theorem mvfderiv_smul_block_val_BAUGC (i : Fin S.packet.cusp.count) (R : ℝ)
   simp only [smul_apply, ContinuousLinearMap.id_apply] at h1 h2
   exact h1.trans h2
 
-/-- **The listed slot of the normal estimate** (BCG-8b's differential error at one preimage `q`
-in the band, `ρ(a) ≤ 1`, (BA) on `D_a`, `|Dη_a| ≤ 2|·|`): `‖(π_j DF_∂(dval w))_b − ρ(a) slot(DΦ^∂_b(Dη_a w))‖
-≤ 6P_*θ|w|_ĝ`. -/
 theorem normal_listed_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
@@ -513,7 +449,6 @@ theorem normal_listed_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     field_simp
   linarith
 
-/-- An unlisted slot of the normal estimate vanishes exactly. -/
 theorem normal_unlisted_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) {E : Type}
@@ -531,8 +466,6 @@ theorem normal_unlisted_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ �
     S.mvfderiv_block_eq_zero_of_notMem_BAUGC hi hqa, augmentedBlockDeriv_BAUGC, ite_eq_right hi]
   simp
 
-/-- **Every boundary slot of the normal estimate** at a preimage `q ∈ D_a` with `η_a q = z`:
-error `≤ 6P_*θ|w|_ĝ`. -/
 theorem normal_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
@@ -573,8 +506,6 @@ theorem normal_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 1
     have := one_le_bmConst_BAUGC
     positivity
 
-/-- **The normal estimate at one preimage** (abstract plane `K` containing
-`ρ(a) D(K^∂Φ^∂)(z)(Dη_a w)`): `‖Kᗮ π_j DF_∂(dval w)‖ ≤ (e' + 6P_*θ)|w|_ĝ`. -/
 theorem normal_at_preimage_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
@@ -628,9 +559,6 @@ theorem normal_at_preimage_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ �
     exact h (normal_unlisted_slot_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st _ a q hqa w _ hi)
   exact hsub (hm i₁ h₁) (hm i₂ h₂)
 
-/-- **The normal estimate at one preimage, in the original metric** (abstract plane `K`): with
-`D(q) ≥ 4` (`ĝ = g°` at `q`) and `e' + 6P_*θ ≤ e`, `‖Kᗮ π_j DF_∂(v)‖ ≤ e|v|_g` for every
-`v ∈ T_qW`. -/
 theorem normal_at_preimage_original_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
@@ -705,7 +633,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     (letI := inducedMetricSpace S.completion.metric
      dist (pre x) (ref x) < stageDomain_BIF Δ st * S.rho (ref x)))
 
-/-- Every vector `c • D(K^∂Φ^∂)(η_a(pre x))(u)` lies in the plane of the port table at `x`. -/
 theorem portTable_mem_plane_BAUGC
     (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st)
@@ -729,12 +656,6 @@ theorem portTable_mem_plane_BAUGC
     (hb := portModel_blocks_differentiableAt_BAUGC (S := S) st eta row _ _)]
   exact Submodule.smul_mem _ _ (LinearMap.mem_range_self _ _)
 
-/-- **Field `normal` of the port table** (TCP06 / EGP07 / SGP05 normal estimate, boundary
-version): from (PRE) (every preimage `q` of a cloud point lies in `D_a` with `η_a q = η_a(pre x)`),
-(TG derivative) at `q` with error `e'`, `|Dη_a| ≤ 2|·|_{ρ(a)⁻²ĝ}` at `q`, BCG02's (BA) on `D_a` and
-the stage centres in `{D > 10}`: at every preimage the component of `π_j DF_∂(v)` normal to `L_x` is
-at most `(e' + 6P_*θ)|v|_g ≤ e|v|_g` (`ĝ = g°` on `D_a ⊆ {D > 4}`; `J_∂(a)` a subsingleton; the
-listed slot by BCG-8b's differential error, unlisted slots vanish near `D_a`). -/
 theorem portTable_normal_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
@@ -798,16 +719,11 @@ theorem portTable_normal_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 
 
 end Normal
 
-/-! ### Consumer: the supply-side inputs at the three stages -/
-
 namespace BoundarySupply
 
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- **The supply-side inputs of `portTable_normal_BAUGC` at the circle stage**: circle centres in
-`{D > 10}`, stored rows of norm `≤ 1`, BCG02's (BA) value and differential clauses on
-`D_a = B(a, 10ρ(a))` for the listed components. -/
 theorem circle_normal_inputs_BAUGC :
     (∀ a ∈ S.stageCentres_BIF 0, ENNReal.ofReal 10 < distanceToBoundary W g a.val) ∧
     (∀ a i, ‖S.circleRow_BIF a i‖ ≤ 1) ∧
@@ -831,8 +747,6 @@ theorem circle_normal_inputs_BAUGC :
     fun a ha i hi => S.circleRow_BIF_value_BAUGC ha hi,
     fun a ha i hi => S.circleRow_BIF_deriv_BAUGC ha hi⟩
 
-/-- **The supply-side inputs at the revised-edge stage** (`D_a = B(a, 20Δρ(a))`; `edgeB` centres in
-`{D > 20}`). -/
 theorem edge_normal_inputs_BAUGC :
     (∀ a ∈ S.stageCentres_BIF 1, ENNReal.ofReal 10 < distanceToBoundary W g a.val) ∧
     (∀ a i, ‖S.edgeRow_BIF a i‖ ≤ 1) ∧
@@ -857,7 +771,6 @@ theorem edge_normal_inputs_BAUGC :
     fun a ha i hi => (S.edgeRow_BIF_value_deriv_BAUGC ha hi).1,
     fun a ha i hi => (S.edgeRow_BIF_value_deriv_BAUGC ha hi).2⟩
 
-/-- **The supply-side inputs at the slim stage** (`D_a = B(a, 950000Δρ(a))`). -/
 theorem slim_normal_inputs_BAUGC :
     (∀ a ∈ S.stageCentres_BIF 2, ENNReal.ofReal 10 < distanceToBoundary W g a.val) ∧
     (∀ a i, ‖S.slimRow_BIF a i‖ ≤ 1) ∧

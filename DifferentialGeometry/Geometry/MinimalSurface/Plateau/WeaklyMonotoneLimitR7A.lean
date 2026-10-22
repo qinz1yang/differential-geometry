@@ -5,23 +5,6 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.UniformSpace.UniformConvergence
 
-/-!
-# S-MY-R7A G3：weakly-monotone-once 类在一致极限下封闭（归一化 lift 论证）
-
-外审 D-R-MY3-6：不加 chord-arc；`IsWeaklyMonotoneOnce` 在 `σₙ → σ₀` 一致收敛下封闭，
-**不**把"极限严格单调"当中间结论。
-
-证明（纯 `ε`-论证，不用 Helly / Arzelà–Ascoli）：
-
-1. `σ₀` 连续 ⇒ 有连续 lift `Ψ`（`IsCoveringMap.existsUnique_continuousMap_lifts`，ℝ 单连通）。
-2. 对每个 `σₙ`（`n` 充分大）有 WMO lift `ψₙ`；`σₙ → σ₀` 一致 ⇒ `ψₙ − Ψ` 连续且处处距整数 `< ε`，
-   连通性（IVT）把整数 `mₙ` 定成常数：`|ψₙ t − mₙ − Ψ t| < ε`（"归一化 lift"）。
-3. `ε → 0`：`Ψ` 单调（或反单调）、`Ψ (t + 1) = Ψ t ± 1`。符号由 `∃ᶠ` / `∀ᶠ` 二分，
-   反单调情形套用 `Ψ ↦ −Ψ`。
-
-主定理 `weaklyMonotoneOnce_closed_under_uniform_limit_R7A`；不含新 Prop / structure。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -31,7 +14,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- 连续圆周自映射有连续实 lift（覆盖映射 `ℝ → ℝ/ℤ` + ℝ 单连通）。 -/
 theorem exists_continuous_lift_R7A (σ : C(loopCircle, loopCircle)) :
     ∃ Ψ : ℝ → ℝ, Continuous Ψ ∧ ∀ t : ℝ, (Ψ t : loopCircle) = σ (t : loopCircle) := by
   let p : ℝ → loopCircle := fun t => (t : loopCircle)
@@ -43,13 +25,11 @@ theorem exists_continuous_lift_R7A (σ : C(loopCircle, loopCircle)) :
     exact ha)
   exact ⟨F, F.continuous, fun t => congrFun hFlift t⟩
 
-/-- 圆周范数 `< ε` ⇒ 距某个整数 `< ε`。 -/
 theorem exists_int_abs_lt_of_norm_lt_R7A {x ε : ℝ} (h : ‖(x : loopCircle)‖ < ε) :
     ∃ m : ℤ, |x - m| < ε := by
   refine ⟨round x, ?_⟩
   simpa only [AddCircle.norm_eq, inv_one, one_mul, mul_one] using h
 
-/-- 整数点与半整数点的距离 `≥ 1/2`。 -/
 theorem half_le_abs_int_add_half_R7A (m m' : ℤ) : (1 / 2 : ℝ) ≤ |(m : ℝ) + 1 / 2 - m'| := by
   rcases le_or_gt m' m with h | h
   · have : (m' : ℝ) ≤ m := by exact_mod_cast h
@@ -59,7 +39,6 @@ theorem half_le_abs_int_add_half_R7A (m m' : ℤ) : (1 / 2 : ℝ) ≤ |(m : ℝ)
     rw [abs_of_nonpos (by linarith)]
     linarith
 
-/-- 连续函数处处距整数 `< ε ≤ 1/4` ⇒ 整数可取常数（IVT：不能跨过半整数）。 -/
 theorem exists_int_const_R7A {d : ℝ → ℝ} (hd : Continuous d) {ε : ℝ} (hε : ε ≤ 1 / 4)
     (h : ∀ t, ∃ m : ℤ, |d t - m| < ε) : ∃ m : ℤ, ∀ t, |d t - m| < ε := by
   obtain ⟨m, hm⟩ := h 0
@@ -90,7 +69,6 @@ theorem exists_int_const_R7A {d : ℝ → ℝ} (hd : Continuous d) {ε : ℝ} (h
     rw [← hc] at this
     linarith
 
-/-- 若对每个 `ε` 都有单调、`+1` 周期的 `ψ` 与整数 `m` 使 `ψ − m` `ε`-逼近 `Ψ`，则 `Ψ` 单调且 `+1` 周期。 -/
 theorem monotone_of_approx_R7A {Ψ : ℝ → ℝ}
     (h : ∀ ε : ℝ, 0 < ε → ∃ (ψ : ℝ → ℝ) (m : ℤ), (∀ t, |ψ t - m - Ψ t| < ε) ∧ Monotone ψ ∧
       ∀ t, ψ (t + 1) = ψ t + 1) :
@@ -112,16 +90,12 @@ theorem monotone_of_approx_R7A {Ψ : ℝ → ℝ}
     rw [Real.dist_eq, abs_le]
     constructor <;> linarith
 
-/-- **G3**（R7A）：`IsWeaklyMonotoneOnce` 在圆周自映射的一致极限下封闭。
-`σᵢ`（`i` 沿 `l` 终将）是 weakly monotone once，`σᵢ → σ₀` 于 `loopCircle` 上一致 ⇒ `σ₀` 也是。
-证明用归一化 lift：不把"极限严格单调"当中间结论，不加 chord-arc。 -/
 theorem weaklyMonotoneOnce_closed_under_uniform_limit_R7A {ι : Type*} {l : Filter ι} [l.NeBot]
     {σ : ι → C(loopCircle, loopCircle)} {σ₀ : C(loopCircle, loopCircle)}
     (hσ : ∀ᶠ i in l, IsWeaklyMonotoneOnce (σ i))
     (hlim : TendstoUniformly (fun i => (σ i : loopCircle → loopCircle)) σ₀ l) :
     IsWeaklyMonotoneOnce σ₀ := by
   obtain ⟨Ψ, hΨc, hΨ⟩ := exists_continuous_lift_R7A σ₀
-  -- 归一化 lift：`n` 充分大时任一 lift `ψ` 与 `Ψ` 相差"整数 + `< ε`"，整数是常数
   have key : ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 4 → ∀ᶠ i in l, ∀ ψ : ℝ → ℝ, Continuous ψ →
       (∀ t, (ψ t : loopCircle) = σ i (t : loopCircle)) → ∃ m : ℤ, ∀ t, |ψ t - m - Ψ t| < ε := by
     intro ε hε hε4

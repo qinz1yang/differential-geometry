@@ -72,7 +72,6 @@ private theorem canonicalSourceData_derivNormSupOn_eq_of_source_metric_eqOn
       exact hA x v w),
     canonicalSourceData_derivNormSupOn_eq_of_open_pullback F k U hUsrc A K hKU p hA]
 
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem PointedRiemannianConvergenceMaps.exists_canonical_convergence_of_inner_ball_metric_agreement
     {X : PointedRiemannianSeq.{u, uE, uH} I}
@@ -129,6 +128,5 @@ theorem PointedRiemannianConvergenceMaps.exists_canonical_convergence_of_inner_b
       (fun x hx => hkJ.2 _ hx.2)]
     simpa only [hcanonical k] using hkN.2)
   exact ⟨C', hC'⟩
-
 
 end DifferentialGeometry.CheegerGromovCompactness

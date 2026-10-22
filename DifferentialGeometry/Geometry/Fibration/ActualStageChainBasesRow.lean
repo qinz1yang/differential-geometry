@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainBases
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainERow
 
-/-!
-# GAF02 BASES: the final ordered row `gaf02_bases_row_BAS`
-
-Blueprint `master207B.tex`, GAF02 (B:5797–5870); lead decision 11:1x (the final ordered row builds
-`R` from GAF01's full choice and the three rough-graph rows, LAST group); D66-8; D71-13. The row is
-GAF8b's producer `gaf02_chainE_row_GAF8` (ordered quantifiers verbatim) whose conclusion is
-extended by the bases object `Gaf02Bases Ĉ.toChain Ĉ.rough` (`Gaf02ChainE.bases_BAS`, lane
-C14-BASESc): the producer of the bases needs NO hypothesis besides the chain and its rough data, so
-the row adds no threshold to register V4's slots.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -29,13 +18,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The final ordered row of GAF02 BASES** (lead decision 11:1x; D66-8 "ONE register choice and
-ONE bases object"): with GAF8b's ordered quantifiers verbatim (GAF01 moduli and CHOICE, weight
-constants, first-stage thresholds, `β₂`, `Δ ≥ 1200` with the edge / slim thresholds, every packet of
-the final family with the verbatim hypothesis list and `0 ≤ εr`, every base point `x₀`), the chain
-`Ĉ : Gaf02ChainE` on the SAME choice carries the bases object `Gaf02Bases Ĉ.toChain Ĉ.rough` on its
-OWN rough data (`R := Ĉ.rough`: TCP05 / EGP06 / SGP04 at `e_j` and GAF01's (OS)). No new
-threshold is added to GAF8b's row. -/
 theorem gaf02_bases_row_BAS (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ 0 < Ξ j (Γ j) ∧

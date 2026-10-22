@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 
-/-!
-# Consumer: LFR34's smoothing gives the full collar (LFR38 with the smoothing chosen)
-
-LFR38 (A:28243) says that at a strong edge centre "the distance smoothing can be chosen as in
-LFR34" so that the ORIGINAL pair `(f, F/ρ)` has the full adapted collar. Here the LFR34 producer
-`exists_edge_low_collar_smoothing` is composed with `exists_edge_full_collar_parameters` at the
-real values `γ = 1/1000`, `β₂ = 10⁻⁷`: ONE nonnegative `(1+ε)`-Lipschitz `F`, `μΔ`-close to
-`d_A`, such that for EVERY LFR19-type coordinate `f` the pair `J = (f, F/ρ)` has rank two on the
-own-scale ball `B(x, 100ρ(x))` of every band point `x`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +10,7 @@ open scoped Manifold ContDiff Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -30,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY
 
-/-- LFR34's smoothing, chosen once, gives rank two of the original pair on the whole band. -/
 theorem exists_low_collar_smoothing_with_rankTwo_collar :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧

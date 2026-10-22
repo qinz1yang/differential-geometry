@@ -7,19 +7,16 @@ namespace DifferentialGeometry.LocalDegree
 open DifferentialGeometry.Homology
 variable {d : ℕ}
 
-
 def euclideanSphereDegree (f : C(EuclideanSphere d, EuclideanSphere d)) : ℤ :=
   euclideanSphereTopReducedHomologyEquiv d
     (reducedSingularHomologyMap (ModuleCat.of ℤ ℤ) (TopCat.ofHom f) d
       (euclideanSphereTopGenerator d))
-
 
 theorem euclideanSphereDegree_generator (f : C(EuclideanSphere d, EuclideanSphere d)) :
     reducedSingularHomologyMap (ModuleCat.of ℤ ℤ) (TopCat.ofHom f) d
         (euclideanSphereTopGenerator d) =
       euclideanSphereDegree f • euclideanSphereTopGenerator d :=
   (euclideanSphereTopReducedHomologyEquiv_smul_generator d _).symm
-
 
 theorem euclideanSphereDegree_action (f : C(EuclideanSphere d, EuclideanSphere d))
     (c : reducedSingularHomology (ModuleCat.of ℤ ℤ) (TopCat.of (EuclideanSphere d)) d) :
@@ -31,7 +28,6 @@ theorem euclideanSphereDegree_action (f : C(EuclideanSphere d, EuclideanSphere d
     euclideanSphereTopReducedHomologyEquiv_generator, mul_one]
   ring
 
-
 @[simp]
 theorem euclideanSphereDegree_id :
     euclideanSphereDegree (ContinuousMap.id (EuclideanSphere d)) = 1 := by
@@ -40,7 +36,6 @@ theorem euclideanSphereDegree_id :
     reducedSingularHomologyMap_id]
   exact euclideanSphereTopReducedHomologyEquiv_generator d
 
-
 theorem euclideanSphereDegree_comp (f g : C(EuclideanSphere d, EuclideanSphere d)) :
     euclideanSphereDegree (g.comp f) = euclideanSphereDegree g * euclideanSphereDegree f := by
   unfold euclideanSphereDegree
@@ -48,14 +43,12 @@ theorem euclideanSphereDegree_comp (f g : C(EuclideanSphere d, EuclideanSphere d
     reducedSingularHomologyMap_comp]
   exact euclideanSphereDegree_action g _
 
-
 theorem euclideanSphereDegree_eq_of_homotopy
     {f g : C(EuclideanSphere d, EuclideanSphere d)} (H : f.Homotopy g) :
     euclideanSphereDegree f = euclideanSphereDegree g := by
   unfold euclideanSphereDegree
   rw [reducedSingularHomologyMap_eq_of_homotopy (ModuleCat.of ℤ ℤ) H]
   rfl
-
 
 @[simp]
 theorem euclideanSphereDegree_const (y : EuclideanSphere d) :
@@ -68,7 +61,6 @@ theorem euclideanSphereDegree_const (y : EuclideanSphere d) :
   rw [show TopCat.ofHom (ContinuousMap.const (EuclideanSphere d) y) = p ≫ q from rfl,
     reducedSingularHomologyMap_comp, hp, zero_comp]
   exact map_zero _
-
 
 theorem euclideanSphereDegree_isUnit
     (e : ContinuousMap.HomotopyEquiv (EuclideanSphere d) (EuclideanSphere d)) :

@@ -9,10 +9,10 @@ import Mathlib.Analysis.Convex.PathConnected
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
-namespace GC.LongTime
-open DifferentialGeometry.Geometry.Hyperbolic GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology
 open scoped ContinuousMap
 
 def cuspHeightPath (r s : EuclideanHalfSpace 1) : Path r s where
@@ -38,12 +38,12 @@ def cuspSliceHomotopy (r s : EuclideanHalfSpace 1) :
   map_one_left x := by simp [cuspSlice]
 
 theorem cuspSliceHomotopy_evalAt (r s : EuclideanHalfSpace 1)
-    (x : GC.Endpoint.Torus) (t : unitInterval) :
+    (x : DifferentialGeometry.Topology.Torus) (t : unitInterval) :
     (cuspSliceHomotopy r s).evalAt x t = (x, cuspHeightPath r s t) := rfl
 
 theorem cuspSlice_markedMap_comp {X : Type*} [TopologicalSpace X]
     (j : C(CuspHalfSpace, X)) (r s : EuclideanHalfSpace 1)
-    (x : GC.Endpoint.Torus) (y : X) (α : Path y (j (cuspSlice r x))) :
+    (x : DifferentialGeometry.Topology.Torus) (y : X) (α : Path y (j (cuspSlice r x))) :
     markedMap (j.comp (cuspSlice s)) x
       (α.trans (((ContinuousMap.Homotopy.refl j).comp
         (cuspSliceHomotopy r s)).evalAt x)) =
@@ -52,7 +52,7 @@ theorem cuspSlice_markedMap_comp {X : Type*} [TopologicalSpace X]
     ((ContinuousMap.Homotopy.refl j).comp (cuspSliceHomotopy r s)) x α
 
 theorem cuspSlice_kernel_comp {X : Type*} [TopologicalSpace X]
-    (j : C(CuspHalfSpace, X)) (r s : EuclideanHalfSpace 1) (x : GC.Endpoint.Torus) :
+    (j : C(CuspHalfSpace, X)) (r s : EuclideanHalfSpace 1) (x : DifferentialGeometry.Topology.Torus) :
     (FundamentalGroup.map (j.comp (cuspSlice r)) x).ker =
       (FundamentalGroup.map (j.comp (cuspSlice s)) x).ker :=
   homotopic_kernel _ _
@@ -73,4 +73,4 @@ theorem cuspFundamentalGroupEquiv_changeBasepoint (r s : EuclideanHalfSpace 1)
       FundamentalGroup.map (cuspSlice r) (1, 1) b at ht
   rw [ht, cuspFundamentalGroupEquiv_map, cuspFundamentalGroupEquiv_map]
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

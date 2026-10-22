@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-# LC61 at a fixed normalized scale, with an abstract core coordinate
-
-Master207A, A:23460 (LC61), noncompact branch, at the normalized scale of LC57: the version of
-`eventually_open_ball_bundle_type` in which the normal-flow coordinate `u` is abstract (continuous,
-proper, smooth beyond a level `T₀` with `du(V) > 0`), so that no vector-bundle structure enters.
-One tail has, for every `ρ ∈ [1/5, 2]` and every `ρ'` in a nonempty interval `(T₀, T₁)`, a
-diffeomorphism of the open ball `B(p_i, ρ)` onto the interior of the constant-height core
-`{u ≤ ρ'}` of the model. (For LC54's `u` the latter interior is diffeomorphic to the model itself;
-this is supplied separately, in the original metric.)
-
-The metric-space, Riemannian-bundle and manifold instances carry names so that a caller can supply
-rescaled ones (`m.rescale R⁻¹`, `radialScaledBundle`, …) explicitly.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,11 +32,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [cM : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **LC61 at a fixed normalized scale, abstract core coordinate** (master207A, A:23460). With the
-LC57 noncompact data at the normalized scale (LC50 maps, the model radial function `ζ`, the collar
-field `V`, a proper coordinate `u` with `du(V) > 0` beyond `T₀`, selected source radial functions
-`η i`), there is `T₁ > T₀` such that one tail has, for every `ρ ∈ [1/5, 2]` and `ρ' ∈ (T₀, T₁)`,
-a diffeomorphism of the open ball `B(p_i, ρ)`, `p_i = j i n`, onto `int {u ≤ ρ'}`. -/
 theorem eventually_open_ball_sublevel_type {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)

@@ -2,7 +2,6 @@ import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-
 noncomputable section
 
 open Manifold

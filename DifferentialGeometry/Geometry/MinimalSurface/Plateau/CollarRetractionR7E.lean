@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-/-!
-# O-MY-R7E G3：`K°` 上的 collar retraction（R-MY3 (1) carrier 定稿）
-
-carrier：`N`（用时 `N := ↥U`）、`G`、光滑 `ρ`、`[−b−δ, −b]` 上 `dρ ≠ 0` 且 `Hess_G ρ > 0`、`{ρ ≤ −b+η}` 紧；
-`K` 闭、`K ⊆ {ρ ≤ −b}`、`frontier K ⊆ {ρ = −b}`、`Ko = interior K`（R6a / ADP 的输出形）。
-
-`exists_collar_retraction_R7E`：一族 `r c : C(Ko, Ko)`（`c ∈ [−b−δ, −b]`，`r c = R_c` 的 level projection）
-* `{ρ ≤ c}` 上 `r c = id`（于是 `ρ ∘ Γ ≤ c` 时 trace 不变）；
-* `ρ ∘ r c ≤ c`（`r c (Ko) ⊆ K ∩ {ρ ≤ c}`）；
-* `G`-Lipschitz 盘 `v ↦ r c ∘ v` 仍 `G`-Lipschitz（两支粘合 + 局部—整体）；
-* **面积不增**：对每个 `G`-Lipschitz 盘 `v`，`{c | A(r c ∘ v) > A(v)}` 可数（generic level：
-  `{ρ ∘ v = c}` 零测时成立；interface 上 `r c` 不可微，故取 generic level——R-MY3 记录的偏差）。
-
-不假设 `K` geodesically convex；Γ 在 `K°` 内部，不用 HS 2.9 boundary-embeddedness。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -42,8 +26,6 @@ variable (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Typ
   (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
 
 include hρ hdρ hβ0 hβ1 hβeq in
-/-- level projection 保持 `interior K`：flow 线 `s ↦ D_s y` 落在 `{ρ < hi}` ⊆ `interior K ∪ Kᶜ`
-（`frontier K ⊆ {ρ = hi}`），预连通 ⇒ 不离开 `interior K`。 -/
 theorem collarProj_mem_interior_R7E {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hhib : hi ≤ b)
     (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi}) {c : ℝ} (hac : a ≤ c)
     {y : N} (hy : y ∈ interior K) : collarProj_R7E X hXc ρ c y ∈ interior K := by
@@ -90,7 +72,6 @@ theorem collarProj_mem_Ko_R7E {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hhib :
 
 end Interior
 
-/-- `K°` 上的 level projection `r_c`（`a ≤ c`）。 -/
 def koProj_R7E (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
     (hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x)))
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → ℝ}
@@ -136,12 +117,11 @@ include hKρ hKo in
 theorem rho_le_of_mem_Ko_R7E (y : Ko) : ρ y ≤ hi :=
   hKρ (interior_subset (by rw [← hKo]; exact y.2))
 
-/-- `K°` 上面积不增（generic level，`{ρ ∘ v = c}` 零测）。 -/
 theorem area_koProj_le_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (hperp : ∀ y (w : TangentSpace 𝓘(ℝ, E) y), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y w = 0 →
       G.inner y (X y) w = 0)
     {lo : ℝ} (hlie : ∀ x, lo ≤ ρ x → ρ x ≤ hi → ∀ w : TangentSpace 𝓘(ℝ, E) x,
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → PDE.DeTurck.lieDerivMetric G X x w w ≤ 0)
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0)
     (hhib' : hi < b) {c : ℝ} (hac : a < c) (hlo : lo ≤ c) {v : C(closedDisk, Ko)} {L : ℝ≥0}
     (hv : ∀ z w, riemannianEDistOf (G.restrictOpen Ko) (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w)
     (hnull : volume ({z : ℂ | ρ (diskExtension (Subtype.val ∘ v) z) = c} ∩
@@ -158,8 +138,6 @@ theorem area_koProj_le_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- `r_c ∘ v` 仍 `G`-Lipschitz：`{ρ ≤ c}` 支是 `v`，`{ρ ≥ c}` 支是光滑映射 `y ↦ D_{ρ y − c} y`
-与 `v` 的复合（局部 Lipschitz），在球上粘合（`lipschitzOn_glue_closedDisk_R7E`），再局部—整体。 -/
 theorem lipschitz_koProj_comp_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {c : ℝ} (hac : a ≤ c) {v : C(closedDisk, Ko)} {L : ℝ≥0}
     (hv : ∀ z w, riemannianEDistOf (G.restrictOpen Ko) (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w) :
@@ -246,9 +224,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
 
-/-- **G3**（R-MY3 (1) carrier 形）：`K°` 上的 collar level projection 族 `r c`
-（`c ∈ [−b−δ, −b]`）：`{ρ ≤ c}` 上恒等、`ρ ∘ r c ≤ c`、保 `G`-Lipschitz、对每个 `G`-Lipschitz 盘
-`v` 除可数个 `c` 外 `A_G(r c ∘ v) ≤ A_G(v)`。 -/
 theorem exists_collar_retraction_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {b δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η)
     (hcpt : IsCompact {x | ρ x ≤ -b + η})

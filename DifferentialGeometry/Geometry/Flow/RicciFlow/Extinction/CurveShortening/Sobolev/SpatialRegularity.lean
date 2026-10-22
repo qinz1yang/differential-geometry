@@ -16,7 +16,7 @@ noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -328,7 +328,6 @@ private theorem parameterDerivative_forcing_lift_of_contraction :
 
 end
 
-
 section
 
 variable (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -408,7 +407,6 @@ private theorem exists_pos_parameterDerivative_low_contraction_radius :
   intro ρ T hT hTρ hρδ a₂ hclose hnorm
   obtain ⟨C₂l, hC₂l, hsmalll⟩ := hl hT hTρ hρδ a₂ hclose hnorm
   exact parameterDerivative_normalizedLowContraction_of_raw g₀ a₂ ⟨C₂l, hC₂l, hsmalll⟩
-
 
 private def parameterDerivativeContractionRadiusStatement : Prop :=
     let H := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
@@ -590,7 +588,6 @@ private def ambientParameterDerivativeLiftAtRadius (δ : ℝ) : Prop :=
             tensorHsInclusion (g := g₀) (r := 0) (s := 0)
               (by norm_num : ((0 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ)))).compLpL
                 2 (timeMeasure T) FH
-
 
 private def ambientParameterDerivativeLiftAtControlRadius
     (C : ScalarVectorTimeCoefficients (c₀.pullbackMetric (g 0))
@@ -838,8 +835,6 @@ private theorem ambient_parameterDerivative_forcing_lift_at_small_state :
   exact ambient_parameterDerivative_forcing_lift_for_coefficients c₀ g ht he hr hEU hleft β hG
     hT hTρ hρδ gforce w a₂ b₂ hpa hpb hanorm hbound hJ heq'
 
-
-
 private def ambientParameterDerivativeLiftOfSmallState : Prop :=
   let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
   ∃ δ : ℝ, 0 < δ ∧ δ ≤ (ScalarVectorTimeCoefficients.radius C) ∧ δ ≤ 1 ∧
@@ -986,7 +981,6 @@ private def ambientSobolevSolutionOfCoefficientsWithRadiusLe
     (ScalarVectorTimeCoefficients.diffusion_lipschitz C) (ScalarVectorTimeCoefficients.reaction_lipschitz C)
     (initial_diffusion_coefficients c₀ g he hr hEU hleft β C)
 
-
 private abbrev ambientCappedSobolevSolutionSpec {δ : ℝ} (hδ : 0 < δ) :=
   let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
   let g₀ := c₀.pullbackMetric (g 0)
@@ -1111,7 +1105,6 @@ private theorem ambient_parameterDerivative_lift_of_solution_facts
   exact ⟨FH, hFH, parameterDerivative_field_lift_of_forcing_lift
     (c₀.pullbackMetric (g 0)) hT gforce FH hFH⟩
 
-
 private theorem ambient_sobolev_solution_exists_with_parameterDerivative_lift_of_radius
     {δ : ℝ} (hδ : 0 < δ)
     (hlift : ambientParameterDerivativeLiftAtRadius c₀ g ht he hr hEU hleft β hG δ) :
@@ -1123,7 +1116,6 @@ private theorem ambient_sobolev_solution_exists_with_parameterDerivative_lift_of
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hpacket, ?_⟩
   exact ambient_parameterDerivative_lift_of_solution_facts c₀ g ht he hr hEU hleft β hG
     hT hTρ hρδ u gforce hpacket hlift
-
 
 private theorem ambient_sobolev_solution_exists_with_parameterDerivative_lift :
     ambientSobolevSolutionWithParameterDerivativeLift c₀ g ht he hr hEU hleft β hG := by
@@ -1257,7 +1249,6 @@ private theorem ambient_sobolev_solution_exists_with_contDiff_two :
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, hfour, ?_⟩
   rw [hfacts.1]
   exact ambient_spatial_contDiff_two_of_parameterDerivative_forcing_lift g₀ hT f₀ gforce hlift
-
 
 private theorem circleHsPi_eq_of_inclusion_eq
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1843,7 +1834,6 @@ private theorem ambient_sobolev_solution_exists_with_mem_range [I.Boundaryless] 
   exact ambient_mem_range_of_parameterDerivative_lift
     c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift
 
-
 private theorem ambient_retraction_contMDiff_two_and_immersed_of_parameterDerivative_lift
     [I.Boundaryless] {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
@@ -2365,7 +2355,7 @@ private theorem ambient_retraction_exists_reparametrization_of_contDiffOn [I.Bou
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 open private exists_pos_contraction_radius from
@@ -2375,7 +2365,7 @@ noncomputable section
 open MeasureTheory Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
@@ -2571,13 +2561,13 @@ private theorem exists_pos_parameterDerivative_contraction_threshold {n : ℕ}
   exact parameterDerivativeOperatorBounds_of_margin g₀ a₂ (by norm_num : (3 / 4 : ℝ) < 1)
     (hmargin hT hTρ hρδ a₂ hclose hnorm)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -2718,7 +2708,7 @@ private theorem ambient_coefficients_h2_norm_le_of_translated_state
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left htotal hB
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 open private vectorTensorHsNormedSpace from DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
@@ -2727,7 +2717,7 @@ noncomputable section
 attribute [local instance] vectorTensorHsNormedSpace
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -2740,7 +2730,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
 
 private theorem exists_pos_parameterDerivative_translated_margin_radius
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -2866,13 +2855,13 @@ private theorem ambient_translated_coefficients_h2_and_margin
   rw [hat]
   exact hpoint t htt
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -2948,6 +2937,6 @@ private theorem ambient_original_forcing_higher_equation
   exact AddCircle.exists_timeL2_parabolic_forcing_lift_of_continuousOn
     g₀ (by decide : 1 ≤ 2) hm hT f₀ U F₂ a b ha hb hU hweak
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end

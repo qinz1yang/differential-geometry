@@ -3,22 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX8: volume and compactness inside the survivor ball
-
-The restriction has its intrinsic Riemannian distance. Equality of small-ball volumes is
-proved by the local-isometry ball-image theorem, with a compact buffer inside the open set.
--/
-
 noncomputable section
 open Set Filter TopologicalSpace MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -31,7 +24,6 @@ private local instance {M : Type*} [TopologicalSpace M] (U : Opens M) : BorelSpa
 open private ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-/-- Equality of intrinsic and ambient small-ball volumes, with an explicit compact buffer. -/
 theorem ballVolume_restrictOpen_of_buffer_CX8
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
@@ -53,7 +45,6 @@ theorem ballVolume_restrictOpen_of_buffer_CX8
   rw [himage] at hvol
   exact hvol
 
-/-- The original seed gives uniform small-ball volume in the intrinsic survivor metric. -/
 theorem seed_volume_on_open_ball_CX8 (v : ℝ) (hv : 0 < v) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -92,4 +83,4 @@ theorem seed_volume_on_open_ball_CX8 (v : ℝ) (hv : 0 < v) :
   have h := hvol M g p a ha hsec hseed p hpp x hpx' ρ hρ hρa.le
   simpa only [ballVolume, ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hρ.le] using h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

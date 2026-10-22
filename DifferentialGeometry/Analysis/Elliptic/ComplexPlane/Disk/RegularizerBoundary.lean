@@ -2,17 +2,12 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernelBoundary
 import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
 
-
-
 noncomputable section
 
 open Set MeasureTheory Filter Metric
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
-
 
 theorem contDiffOn_weighted_diskNeumannLogKernel_radial {κ : ℂ → ℝ}
     (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -64,8 +59,6 @@ theorem contDiffOn_weighted_diskNeumannLogKernel_radial {κ : ℂ → ℝ}
       simp only [hk, zero_mul, Pi.zero_apply]
     exact (contDiffAt_const.congr_of_eventuallyEq he).contDiffWithinAt
 
-
-
 theorem diskRegularizerPotential_eq_kernel_integral {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -94,8 +87,6 @@ theorem diskRegularizerPotential_eq_kernel_integral {κ : ℂ → ℝ}
   simp_rw [diskNeumannLogKernel, mul_add]
   rw [integral_add hsing himage]
   ring
-
-
 
 theorem hasDerivAt_diskRegularizerPotential_radial {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
@@ -137,8 +128,6 @@ theorem hasDerivAt_diskRegularizerPotential_radial {κ : ℂ → ℝ}
     rw [mem_ball_zero_iff, norm_smul, hz, mul_one, Real.norm_eq_abs, abs_of_pos hrpos]
     exact hr.2
   exact diskRegularizerPotential_eq_kernel_integral hc hκ hρ hρR hsρ hrball
-
-
 
 theorem hasDerivAt_diskRegularizerPotential_radial_eq_neg_one {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)

@@ -5,7 +5,7 @@ noncomputable section
 open Manifold
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -22,4 +22,4 @@ theorem curve_shortening_local_regularity
     · exact nonempty_curveShorteningRegularityInput_of_bound_neg B (Or.inr (lt_of_not_ge hΘ₀))
   · exact nonempty_curveShorteningRegularityInput_of_bound_neg B (Or.inl (lt_of_not_ge hL₀))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

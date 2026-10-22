@@ -7,10 +7,8 @@ open scoped Topology ContDiff
 namespace DifferentialGeometry.Calculus
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def splice (f g : E → E) (ρ : E → ℝ) (x : E) : E :=
   f x + ρ x • (g x - f x)
-
 
 theorem fderiv_splice_of_eq_zero {f g : E → E} {ρ : E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x)
@@ -19,7 +17,6 @@ theorem fderiv_splice_of_eq_zero {f g : E → E} {ρ : E → ℝ} {x : E}
   have hm : IsLocalMin ρ x := by simpa only [IsLocalMin, IsMinFilter, hz] using hn
   simpa [splice, hz, hm.fderiv_eq_zero] using!
     (hf.hasFDerivAt.add (hρ.hasFDerivAt.smul (hg.hasFDerivAt.sub hf.hasFDerivAt))).fderiv
-
 
 theorem fderiv_splice_of_eq_one {f g : E → E} {ρ : E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x)

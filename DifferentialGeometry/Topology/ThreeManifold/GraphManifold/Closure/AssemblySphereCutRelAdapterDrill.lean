@@ -1,36 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutDrillRaw
 
-/-!
-# Chapter-14 assembly, relative COMPARE side adapters (a): the relative drill with its inverse
-
-Lane ASM-L2f, group G1. The relative physical fibre excision of DRILL-c
-(`exists_relativeRawPhysicalExcision`, `Closure/AssemblySphereCutDrillRawApplications.lean`)
-re-derived from the same public constructions (`relativeFibreExcisionRawPresentation`,
-`exists_rawFibreAmbient`), with the additional ambient data that the side adapters need: the
-boundary of the drilled carrier read in `W` (the old boundary and the new radial torus), and the
-partial inverse `O` of the embedding off the closed unit tube.
-
-* `exists_relativeRawAmbientExcision`: the excision with all these data.
-* `RelativeDrill.symm_apply_of_mem_target`: the inverse of the partial inverse is the embedding.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **Relative physical fibre excision with its ambient inverse.** A raw presentation of a
-connected compact carrier `W` supplies an ambient regular-fibre tube `φ` of `W`, the connected
-drilled carrier `L ↪ W` off the open unit tube, a raw presentation of `L` with `n + 1` ports (the
-old ports after one shrinking `δ`, the radial collar last), the boundary of `L` read in `W`, and the
-partial inverse `O` of the embedding on the complement of the closed unit tube. -/
 theorem exists_relativeRawAmbientExcision (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (G : RawGraphPresentation W) :
     ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model (PlaneLift.{u} × Circle) W.Carrier ∞,
@@ -103,7 +84,6 @@ theorem exists_relativeRawAmbientExcision (W : CompactCarrier.{u}) [ConnectedSpa
 
 namespace RelativeDrill
 
-/-- The inverse of a partial inverse of an embedding is the embedding on its target. -/
 theorem symm_apply_of_mem_target {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
     {E F H H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
     [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H}
@@ -117,4 +97,4 @@ theorem symm_apply_of_mem_target {M N : Type*} [TopologicalSpace M] [Topological
 
 end RelativeDrill
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

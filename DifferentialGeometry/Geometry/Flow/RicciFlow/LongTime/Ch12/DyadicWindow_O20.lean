@@ -7,22 +7,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O20 G2: the static window of one dyadic step (HPI03 step (i)), from `hLTF04`
-(S45 `[FROZEN v2]`, with `InjOn`; `ckErr_S45` written out, defeq) and the inline `Good`
-invariant of `hpi03_discrete_of_step_O20` at a precision `b` that beats the hLTF04
-threshold `δ`.  Output = the window conjuncts of the step binder `hstep`
-(`f t = g₁` on `B(4R)`; smooth, injective, `ckErr < ε` through order `k` on `B(4R)`). -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem dyadic_window_O20 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -103,12 +97,6 @@ theorem dyadic_window_O20 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨fs, fun _ p hp => hfs0 p hp, fun s hs =>
     ⟨(hfs s hs).1, (hfs s hs).2.1, (hfs s hs).2.2.1⟩⟩
 
-/-- Endpoint algebra of one dyadic step (orientation of the transfer isotopy).  With
-`A = invFunOn φ U' ∘ f` (S7 output) and a two-time flow `Ψ` (CX3 output) with
-`Ψ 0 1 = e.symm ∘ A` on `D` (`e` from S1), the isotopy `E μ := Ψ μ 0` starts at the identity,
-is bijective for every `μ` (inverse `Ψ 0 μ`), is the identity off the support `C`, and
-satisfies the S8 endpoint identity `f ∘ E 1 = φ ∘ e` at every `p` with `Ψ 1 0 p ∈ D`.
-(The sheet's `E 1 := e⁻¹ ∘ A` has the wrong orientation: the endpoint needs `(e⁻¹ ∘ A)⁻¹`.) -/
 theorem dyadic_endpoint_algebra_O20 {M M' N : Type*} [Nonempty M'] (f : M → N) (φ : M' → N)
     (U' : Set M') (e : M ≃ M') (Ψ : ℝ → ℝ → M → M) (D C : Set M)
     (hf : ∀ x ∈ D, f x ∈ φ '' U')
@@ -130,4 +118,4 @@ theorem dyadic_endpoint_algebra_O20 {M M' N : Type*} [Nonempty M'] (f : M → N)
     rw [← h1]
     exact (Function.invFunOn_eq (hf _ hp)).symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

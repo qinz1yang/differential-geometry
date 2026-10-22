@@ -1,30 +1,15 @@
 import DifferentialGeometry.Geometry.Metric.ActualCloudCutoffSequence
 
-/-!
-# CFS29/CFS30 for one, two and three explicit stages (unrolled form)
-
-Blueprint `master207B.tex`, CFS31 (B:3783–3855) with CFS29/CFS30, in the form GAF02 (B:5797)
-uses it: the stages are given separately (`Q_k`, `P_k`, `ψ_k`, `S_k`, `sel_k`), the stage
-outputs are `g₁ = Ψ₀ ∘ F`, `g₂ = Ψ₁ ∘ g₁`, `g₃ = Ψ₂ ∘ g₂` with `Ψ_k = adjustmentMap Q_k P_k ψ_k`,
-and the conclusions of `actualCloud_scalar_zero_marker_bound` are stated at these outputs:
-
-* every marker with `R_a < ρ/16` vanishes exactly at every stage output;
-* (AM0) on the segment `[F p, g_n p]` (in particular at `g_n p`) once `‖g_n − F‖ ≤ Eρ`,
-  `E ≤ 1/512`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- **CFS29/CFS30 for one stage** `g₁ = Ψ₀ ∘ F`: small markers vanish at `g₁`, and (AM0) holds on
-`[F p, g₁ p]` when `‖g₁ − F‖ ≤ Eρ`, `E ≤ 1/512`. -/
 theorem stage_markers_one_GAF7 {A X : Type*}
     (v : A → H →L[ℝ] ℝ) (hv : ∀ a, ‖v a‖ ≤ 1) (R : A → ℝ) (hR : ∀ a, 0 < R a)
     (ρ : X → ℝ) (ζ : A → X → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H)
@@ -69,8 +54,6 @@ theorem stage_markers_one_GAF7 {A X : Type*}
   refine ⟨fun q a ha => by simpa using h.1 1 le_rfl q a ha, fun a p hζ z hz => ?_⟩
   exact h.2 a p hζ z (by simpa using hz)
 
-/-- **CFS29/CFS30 for two stages** `g₁ = Ψ₀ ∘ F`, `g₂ = Ψ₁ ∘ g₁`: small markers vanish at `g₁`
-and `g₂`, and (AM0) holds on `[F p, g₂ p]` when `‖g₂ − F‖ ≤ Eρ`, `E ≤ 1/512`. -/
 theorem stage_markers_two_GAF7 {A X : Type*}
     (v : A → H →L[ℝ] ℝ) (hv : ∀ a, ‖v a‖ ≤ 1) (R : A → ℝ) (hR : ∀ a, 0 < R a)
     (ρ : X → ℝ) (ζ : A → X → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H)
@@ -165,9 +148,6 @@ theorem stage_markers_two_GAF7 {A X : Type*}
     fun q a ha => by simpa using h.1 2 le_rfl q a ha, fun a p hζ z hz => ?_⟩
   exact h.2 a p hζ z (by simpa using hz)
 
-/-- **CFS29/CFS30 for three stages** `g₁ = Ψ₀ ∘ F`, `g₂ = Ψ₁ ∘ g₁`, `g₃ = Ψ₂ ∘ g₂`: small markers
-vanish at `g₁`, `g₂`, `g₃`, and (AM0) holds on `[F p, g₃ p]` when `‖g₃ − F‖ ≤ Eρ`,
-`E ≤ 1/512`. -/
 theorem stage_markers_three_GAF7 {A X : Type*}
     (v : A → H →L[ℝ] ℝ) (hv : ∀ a, ‖v a‖ ≤ 1) (R : A → ℝ) (hR : ∀ a, 0 < R a)
     (ρ : X → ℝ) (ζ : A → X → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H)
@@ -295,4 +275,4 @@ theorem stage_markers_three_GAF7 {A X : Type*}
     fun q a ha => by simpa using h.1 3 le_rfl q a ha, fun a p hζ z hz => ?_⟩
   exact h.2 a p hζ z (by simpa using hz)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

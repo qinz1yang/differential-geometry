@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -54,10 +54,10 @@ theorem redVolume_le_one_of_rm
       (metricRm04At (Diffeomorph.pullbackMetricCross (S.base.metric t) Φ.symm) z) ≤ K
     rw [riemannNormSq_cross]
     exact hK t ht z
-  have h := DifferentialGeometry.PDE.RicciFlow.redVolume_le_one_of_rm
+  have h := DifferentialGeometry.RicciFlow.redVolume_le_one_of_rm
     U hU T hcomplete x hRmU tau htau hslab
   change redVolume U T x tau ≤ 1 at h
   rw [redVolume_transContinuousLinearEquiv S e T x tau] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

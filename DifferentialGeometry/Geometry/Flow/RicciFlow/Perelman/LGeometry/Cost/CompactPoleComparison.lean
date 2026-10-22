@@ -10,7 +10,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 
@@ -65,4 +65,4 @@ theorem exists_lCost_basepoint_add_bound_of_compact
   have hb := hbound (alpha 1)
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

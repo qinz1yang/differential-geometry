@@ -4,19 +4,17 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: actual late realizations for the double diagonal -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open GC.LongTime Set Filter TopologicalSpace
+open DifferentialGeometry.RicciFlow.LongTime Set Filter TopologicalSpace
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -26,9 +24,6 @@ attribute [local instance] PointedRiemannianManifold.topology
 theorem model_complete_CX6 (M : FiniteVolumeHyperbolicModel.{u}) :
     MetricComplete (modelPointed_S13 M) := M.complete.complete
 
-/-- Row j is sampled after time j, on radius 4(j+1), through order j,
-with two-sided error 1/(j+2).  Its image captures the actual radius-(j+1)
-ball.  Thus no abstract model is substituted for an actual time slice. -/
 theorem exists_actual_diagonal_CX6 (w : ℝ)
     (models : ℕ → FiniteVolumeHyperbolicModel.{u})
     (hactual : ∀ j, IsActualWThickLimit_S13 F w (models j)) :
@@ -94,4 +89,4 @@ theorem exists_actual_diagonal_CX6 (w : ℝ)
   refine ⟨S, fun j => hrows j (n j), hn, fun j => (Φ j).partialDiffeomorph (n j), U,
     hp, fun j => (Φ j).basepoint_map (n j), hcapture, happrox⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

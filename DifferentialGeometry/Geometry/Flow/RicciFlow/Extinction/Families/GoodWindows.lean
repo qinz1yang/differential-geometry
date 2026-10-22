@@ -5,15 +5,13 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open CurveShortening
 
@@ -211,7 +209,6 @@ theorem rfs_ramp_small_angle (g : SmoothRiemannianMetric I Q)
     (v := fun z => c.speed (fun _ => g) lambda z t) (x₀ := x) (K := K) (ell := ell)
     (lam := lambda) hK hell hucont hvcont hvnn hunonneg hslope hmass hlen
 
-
 def localRegularityDelta (B : RicciBackground (I := I) (M := Q) D a b) (L₀ Theta₀ : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀) : ℝ :=
   K.delta
@@ -223,7 +220,6 @@ def localRegularityRadius (B : RicciBackground (I := I) (M := Q) D a b) (L₀ Th
 def localRegularityCoefficient (B : RicciBackground (I := I) (M := Q) D a b) (L₀ Theta₀ : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀) : ℕ → ℝ :=
   K.coefficient
-
 
 def goodWindowUnion (starts : Finset ℝ) (d : ℝ) : Set ℝ :=
   {t | ∃ w ∈ starts, t ∈ Icc (w + 5 * d / 8) (w + 7 * d / 8)}
@@ -283,7 +279,6 @@ theorem volume_image_add_right (c : ℝ) (B : Set ℝ) :
       exact ⟨v + -c, hv, by ring⟩
   rw [hfun]
   exact measure_preimage_add_right volume (-c) B
-
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
@@ -869,4 +864,4 @@ theorem le_of_lipschitz_integral_bound {u : ℝ → ℝ} {L K lam : ℝ} (hL : 0
     have hterm : 0 ≤ 2 * lam / L := div_nonneg (by linarith) hL.le
     linarith [hstep, hmono, hfour.le, hterm]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

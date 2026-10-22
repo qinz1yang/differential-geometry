@@ -1,28 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# The closed family `LocalChartPacketsC14Z` on the flat torus (S-FIXTURE-C1b, F1, G5 file 2)
-
-`torPacketsC14Z_FXC1 : LocalChartPacketsC14Z (Tor Λ) (torMetric Λ) … oM`: the flat torus
-`T³ = ℝ³/(N R ℤ ⊕ N R ℤ ⊕ L₂ ℤ)` (`L₂ ≤ R β₂`, `8R/β₂ ≤ N R`) at the constant scale `ρ ≡ R`
-with
-
-* the NON-EMPTY circle family (`torCircleFamily_FXC1`: the `R`-spaced net, LC83 charts, formula
-  cutoffs) and, at every centre, the circle adapted centre with the geodesic test
-  (`torCircleAdapted_FXC1`) and the residual enclosure (`torCircle_residual_FXC1`);
-* the slim, edge and zero families EMPTY (every point has rank exactly two: no one-stratum, no
-  zero-stratum, no strong edge point), `sec = 0`;
-* `oM` a PARAMETER (the zero family is empty, so `zero_sublevel_types` holds for every `oM`).
-
-The projections `torPacketsC14_FXC1`, `torPacketsC14D_FXC1` are given for the weaker rows.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle GC.MetricGeometry
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -46,8 +29,6 @@ variable (Λ : TorusPeriods_FXC1) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ
   (hγ : 0 < γ) (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 hγ hb hs hbs in
-/-- **`LocalChartPacketsC14` on the flat torus** (non-empty circle family, empty slim / edge / zero
-families). -/
 def torPacketsC14_FXC1 :
     LocalChartPacketsC14 (Tor_FXC1 Λ) (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz where
@@ -71,7 +52,6 @@ def torPacketsC14_FXC1 :
   edge_section := fun j hj => absurd hj (notMem_empty j)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 hγ hb hs hbs in
-/-- `LocalChartPacketsC14D` on the flat torus (`weak_edge_density` is vacuous: no one-stratum). -/
 def torPacketsC14D_FXC1 :
     LocalChartPacketsC14D (Tor_FXC1 Λ) (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz where
@@ -83,9 +63,6 @@ def torPacketsC14D_FXC1 :
 variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (Tor_FXC1 Λ) 3)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 hγ hb hs hbs in
-/-- **The complete closed family `LocalChartPacketsC14Z` on the flat torus** (`oM` a parameter:
-the zero family is empty). The circle family is NON-EMPTY: the stage clauses of the closed rows
-have actual content on it. -/
 def torPacketsC14Z_FXC1 :
     LocalChartPacketsC14Z (Tor_FXC1 Λ) (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM where

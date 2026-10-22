@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugPunctures
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugMarkedRestoration
 
-/-!
-The same recognised solid and its physical meridional germ restore the actual retained-collar
-quotient. Its whole comparison with the original manifold supplies the puncture factor square.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.RelativeSphereCapping
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 private theorem exists_markedRestorationHomeomorph
     (K S : CompactCarrier.{u}) (hK : K.kind = .withBoundary)
@@ -87,7 +82,6 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3)
     H.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
     Orientation.map (Fin 3) H.toLinearEquiv (K.orientation.orientation x) =
       M.orientation.orientation (ι x))
-
 
 local notation "Sₜ" => E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ
   (fibrePlugCutSideEquiv.symm t)
@@ -159,4 +153,4 @@ theorem exists_plugMarkedFactorRestoration :
   intro θ
   exact (hm θ).trans (E.boundedPlugMeridionalMarking_meridian h hlin εs θ)
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

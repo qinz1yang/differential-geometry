@@ -3,38 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.HistoryCanonicalSupplyC11RD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12OfNarrowTupleC11A
 
-/-!
-# `hfull` and the W1 tuple at the shared strong ceiling, without `hb`（O-CH11-S16CEIL G3）
-
-G2 之后 `PreparedSpatialState` 带 `C1S_le : C1S ≤ strongC1_C11SC C.epsilon C.C1`（Base `1`、Step
-`max` 归纳），`hstrong_of_stateStrong_C11SG S` 不再需要 `hb`，常数是 shared ceiling
-`C1ceil_C11SC C = C1star_C12X C Ccore Cu`、`C2ceil_C11SC C`（`Ccore Cu` = engine 的闭项，在
-`P / g / B / κ` 之前固定）。本文件把它接到：
-
-* `hfull_of_chain_C11SC`：S16C `hfull` 形（`hfull_of_stateStrong_C12X`），`q` 只需满足 GAPTOP 的
-  对角条件 `q.neckRadius = (chainDiagonal_C11A S).neckRadius`（`hpref_of_chainDiagonal_C11SC`
-  从 chain 的 `parameters_past` 推出 narrow tuple 的 `hpref`）；
-* `exists_w1_params_ceiling_C11SC`：`exists_w1_params_strong_C12X` 的结论形，但 `C1 C2` 取 shared
-  ceiling（S4 / S5 用 `canonicalConstantsSupply_mono_C11RD` / `historyCanonicalSupply_mono_C12X`
-  从旧 ceiling 升上来），且**无 `hstrong` 前提**。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- chain 的对角 `neckRadius` 在 `[0, n]` 上等于第 `n` 个观测的 `neckRadius`（chain successor 的
-`parameters_past` + `diagonal_eq_on_prefix`）；故 GAPTOP 的对角条件给出 narrow tuple 的 `hpref`。 -/
 theorem hpref_of_chainDiagonal_C11SC {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (q : CutoffParameters)
@@ -50,10 +32,9 @@ theorem hpref_of_chainDiagonal_C11SC {pBase : CutoffParameters} {C : ClosedBirth
     exact hs.trans (nat_lt_three_pow m).le
   exact (S.successor (m + 1)).parameters_past s hs'
 
-/-- **`hfull` at the shared ceiling, no `hb`**：任一 chain、任一满足对角条件的 `(F, q)`。 -/
 theorem hfull_of_chain_C11SC {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
@@ -70,24 +51,20 @@ theorem hfull_of_chain_C11SC {pBase : CutoffParameters} {C : ClosedBirthConstant
   hfull_of_stateStrong_C12X S F hTower q (hpref_of_chainDiagonal_C11SC S q hdiag) _ _
     (hstrong_of_stateStrong_C11SG S)
 
-/-- S16 v2 supply at the shared ceiling on any diagonal `(F, q)` of the chain, no `hb`. -/
 theorem strongCanonicalSupplyV2_ceiling_C11SC {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) :
     StrongCanonicalSupplyV2_C11E F q.neckRadius C.epsilon (C1ceil_C11SC.{u} C)
       (C2ceil_C11SC.{u} C) :=
   strongCanonicalSupplyV2_of_towerFull_C12X (hfull_of_chain_C11SC S F hTower q hdiag)
 
-/-- **W1 + parameter-level enhanced fields + S16 at the shared ceiling**（无 `hstrong` / `hb`）：
-`exists_w1_params_strong_C12X` 的结论形，`C1 C2 := C1ceil_C11SC C, C2ceil_C11SC C`，即 CONSTANTS-TABLE
-H2 的 hext 共用对。 -/
 theorem exists_w1_params_ceiling_C11SC {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (hP3 : CollarWindowSupply_C11E.{u} pBase)
     (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u}) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ),
       F.tower = S.tower ∧ ε = C.epsilon ∧ C1 = C1ceil_C11SC.{u} C ∧ C2 = C2ceil_C11SC.{u} C ∧
       (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
@@ -118,21 +95,6 @@ theorem exists_w1_params_ceiling_C11SC {pBase : CutoffParameters} {C : ClosedBir
   change q.delta t = ((S.observation (Nat.ceil t)).parameters).delta t
   exact (hpref (Nat.ceil t) t ⟨ht, Nat.le_ceil t⟩).1
 
-/-- **consumer**：W1 tuple 的 S16 合取与 S5 合取落在同一 shared ceiling 上，可直接作 `hext` 的
-S5 / S16 两项（同一 `(F, q, C1, C2)`），中间没有任何显式常数前提。 -/
-example {pBase : CutoffParameters} {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
-    (hP3 : CollarWindowSupply_C11E.{u} pBase)
-    (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u}) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
-      HistoryCanonicalSupply_C11S F q.neckRadius C.epsilon (C1ceil_C11SC.{u} C)
-        (C2ceil_C11SC.{u} C) ∧
-      StrongCanonicalSupplyV2_C11E F q.neckRadius C.epsilon (C1ceil_C11SC.{u} C)
-        (C2ceil_C11SC.{u} C) := by
-  obtain ⟨F, q, -, -, ε, C1, C2, -, rfl, rfl, rfl, -, -, -, -, -, -, -, hcan, -, -, -, -, -, -,
-    -, hS⟩ := exists_w1_params_ceiling_C11SC S hP3 hprof
-  exact ⟨F, q, hcan, hS⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

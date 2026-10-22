@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

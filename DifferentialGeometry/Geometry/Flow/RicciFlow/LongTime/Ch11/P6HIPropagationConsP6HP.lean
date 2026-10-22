@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteNoJ10C
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowT1FinalCoreP6TF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HdistQCWireP6HQ
 
-/-!
-# HIPROP G2：HI 传播 producer 喂三个 consumer（O-CH11-HIPROP，后缀 `_P6HP`）
-
-三条都是 **PROVISIONAL**（目标定理其余 binder 原样保留），本文件只把 HI 类 binder 换成 G1 producer：
-* `ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI_P6HP`：J10GEN G1b driver
-  `kRouteHICond_noJ10_firstExit_P6JG`，删 `phi hphi hpinch a₀X ha₀X hpinX`，加 `ha₀ : ∀ n, 0 < a₀ n`、
-  `{A} hA hAT : ∀ n, A ≤ a₀ n + T₀ n`；`hpinX` ⇐ `hpinX_of_initial_P6HP`（`a₀X := a₀`），`hpinch` ⇐
-  `hpinch_of_initial_P6HP`（`phi := Phi`）。结论逐字。
-* `ObservedHistory.hsliceR_lateHI_core_final_short_initialHI_P6HP`：T1FINAL final 核心
-  `hsliceR_lateHI_core_final_short_P6TF`，删 `phi hphi hpinchK0 hpinchF`，加同上四项；`hpinchF` 的起点度量
-  由 `hG`（`finalSlab.restrictIncoming`）+ `final_initial` 付
-  （`finalSlab_restrictIncoming_initial_P6HP`）。
-* `hdistQC_of_C11G3_initialHI_P6HP`：HDISTQC G1 `hdistQC_of_C11G3_eventually_P6HQ`，其
-  `∀ {a₀}, 0 ≤ a₀ → hpin →` 换成 K 层 `pF recordsF a₀ (0 < a₀ n) hHI`，内部取 `a₀ := 0`、
-  `hpin := hpin_of_initial_P6HP`。
-由 build-logs/scratch/O-CH11-HIPROP/gen/gen_cons.py 从 tracked binder 文本生成（断言删项 = 目标 binder 名集差）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,22 +10,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-
-/-- **G2-1（J10GEN driver consumer，`_P6HP`，PROVISIONAL[G1b 其余 binder]）**：
-`kRouteHICond_noJ10_firstExit_P6JG` 删 HI 类 binder `phi hphi hpinch a₀X ha₀X hpinX`，改由 T1 初始数据付：
-`hpinX` ⇐ `hpinX_of_initial_P6HP`（E 层 extendAt、`a₀X := a₀`；需 `ha₀ : 0 < a₀ n`），`hpinch` ⇐
-`hpinch_of_initial_P6HP`（`phi := Phi`，需 `0 < A ≤ a₀ n + T₀ n`：重标度 frame 无一致下界，必须显式）。
-结论逐字。 -/
 theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI_P6HP
     {Ctime : ℝ≥0}
     {D θcap qcan s t T₀ : ℕ → ℝ}
@@ -214,7 +190,7 @@ theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI_P6HP
     {r : ℝ}
     (hC2 : 0 ≤ C2')
     (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (hRa : ∀ n, 1 ≤ R n * aSeed n)
     (qX : ℕ → CutoffParameters)
@@ -277,10 +253,6 @@ theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI_P6HP
     (a₀X := a₀) (ha₀X := fun n => (ha₀ n).le)
     (hpinX := hpinX_of_initial_P6HP hend G hGi hat hts recordsF ha₀ hHI Hs hHs)
 
-/-- **G2-2（T1FINAL final 核心 consumer，`_P6HP`，PROVISIONAL[核心其余 binder]）**：
-`hsliceR_lateHI_core_final_short_P6TF` 删 `phi hphi hpinchK0 hpinchF`，由 `hpinch_of_initial_P6HP` 一次付
-（同一 `Phi`：event 部分 = `hpinchK0`，final slab 部分 = `hpinchF`，起点度量经 `hG` + `final_initial`）；
-新 binder `ha₀ : 0 < a₀ n`、`0 < A ≤ a₀ n + T₀ n`。结论逐字。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_final_short_initialHI_P6HP
     {θ₀ : ℝ}
     (hθ₀ : 0 < θ₀)
@@ -524,10 +496,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_initialHI_P6HP
   · exact hpinchF (fun n => (K n).horizon) G
       (fun n => finalSlab_restrictIncoming_initial_P6HP (K n) (hfin n) (G n) (hG n))
 
-/-- **G2-3（HDISTQC G1 consumer，`_P6HP`，PROVED 接线；HDISTQC G1 其余前提原样）**：
-`hdistQC_of_C11G3_eventually_P6HQ` 的 `∀ {a₀}, 0 ≤ a₀ → hpin →` 换成 K 层初始数据
-`pF recordsF a₀ (0 < a₀ n) hHI`；内部取固定 `a₀ := 0`，`hpin := hpin_of_initial_P6HP`（`τ' > 0` antitone，
-`τ' = 0` 平凡 HI(0)）。结论逐字。 -/
 theorem hdistQC_of_C11G3_initialHI_P6HP :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
@@ -546,7 +514,7 @@ theorem hdistQC_of_C11G3_initialHI_P6HP :
       (∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ)) →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
       (∀ᶠ n in atTop,
-        GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
+        DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
       (∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ (pF : ℕ → CutoffParameters)
@@ -595,4 +563,4 @@ theorem hdistQC_of_C11G3_initialHI_P6HP :
   exact h K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL hsmall
     hclock hRr le_rfl (hpin_of_initial_P6HP recordsF ha₀ hHI)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -10,7 +10,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : ℕ → Type u} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
@@ -94,4 +94,4 @@ theorem exhaustsByOpen_neckBuffer_of_antitone_tendsto_zero
       exact subset_univ _) (fun n m => ⟨max n m, hmono (le_max_left _ _), hmono (le_max_right _ _)⟩)
   exact ⟨n, fun m hnm => hn.trans (hmono hnm)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

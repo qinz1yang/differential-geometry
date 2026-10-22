@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PresentationUniverseLift
 import DifferentialGeometry.Topology.Attachment.BoundaryGluing
 
-/-!
-# Actual boundary gluing under a universe lift
-
-The faces are literal down preimages and the attaching homeomorphisms are conjugated
-by the actual face restrictions. The same up/down maps descend to a quotient homeomorphism
-with an exact quotient representative square.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +9,7 @@ open Set DifferentialGeometry.Topology
 
 universe u
 
-namespace GC.GraphManifold.RawUniverseLift
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
 
 variable {X : Type} [topX : TopologicalSpace X] {n : ℕ}
 
@@ -83,4 +75,4 @@ theorem quotientDown_mk (G : BoundaryGluing X (Fin n)) (x : X) :
     quotientDown.{u} G (Quotient.mk (boundaryGluing G).setoid (ULift.up x)) =
       Quotient.mk G.setoid x := rfl
 
-end GC.GraphManifold.RawUniverseLift
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift

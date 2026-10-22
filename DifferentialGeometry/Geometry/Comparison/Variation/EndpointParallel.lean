@@ -558,7 +558,6 @@ theorem exists_smooth_parallel_field_with_terminal
   exact ⟨Gamma, V, htotal, hGamma, hGammaGerm, hterminal, hVdiff, hVpar, hVnorm,
     W, hWtotal, hWradial, hWcov, carrier, hcarrierCompact, hWmem⟩
 
-
 end Variation
 end Riemannian
 end Geometry

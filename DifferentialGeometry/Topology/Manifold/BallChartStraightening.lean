@@ -9,7 +9,7 @@ open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -78,4 +78,4 @@ theorem ballChartIsotopicAwayFromCompact_of_matching_refl {U : Type u} [Topologi
   intro x hx
   simpa only [Diffeomorph.coe_refl, id_eq] using hpoint x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,20 +5,12 @@ import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
 
-/-!
-Actual endpoint physical maps preserve buffered ambient ball distances and cover the target
-balls. At a fixed positive sphere scale, arbitrary moving physical heights converging to a
-finite real height give the genuine endpoint pointed limit. Internally chosen partial charts
-have exact anchors, exhaust every model ball and satisfy the original compact native metric
-convergence clause on their actual open pullback domains.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse GC.Endpoint GC.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff NNReal ENNReal
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 attribute [local instance] sphereDimension cylinderDimension
@@ -232,7 +224,7 @@ theorem exists_dihedralEndPointedApprox (ε L R δ : ℝ) (hε : 0 < ε) (hL : 0
     let _targetMetric : MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       inducedMetricSpace (dihedralMetric ε L hε hL)
-    @Nonempty (GC.MetricGeometry.PointedBallApprox (dihedralEndMap.{u} L hL b A p) p R δ) := by
+    @Nonempty (DifferentialGeometry.MetricGeometry.PointedBallApprox (dihedralEndMap.{u} L hL b A p) p R δ) := by
   let gM := dihedralEndMetric ε hε
   let gQ := dihedralMetric.{u} ε L hε hL
   let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace gM
@@ -256,7 +248,7 @@ theorem exists_dihedralEndPointedApprox (ε L R δ : ℝ) (hε : 0 < ε) (hL : 0
   have himage : F '' Metric.ball p (2 * R) = Metric.ball (F p) (2 * R) := by
     rw [inducedMetricSpace_ball gM p, inducedMetricSpace_ball gQ (F p)]
     exact dihedralEnd_ball_image ε L (2 * R) hε hL b A p (by positivity) (by linarith)
-  let f : GC.MetricGeometry.PointedBallApprox p (F p) (2 * R) (δ / 4) := {
+  let f : DifferentialGeometry.MetricGeometry.PointedBallApprox p (F p) (2 * R) (δ / 4) := {
     error_pos := by positivity
     error_lt_radius := by linarith
     toFun := fun x => F x
@@ -285,7 +277,7 @@ theorem dihedralEnd_pointedGH (ε : ℝ) (hε : 0 < ε) (L c : ℕ → ℝ) (hL 
     let targetMetrics : ∀ _i : ℕ, MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       fun i => inducedMetricSpace (dihedralMetric ε (L i) hε (hL i))
-    @GC.MetricGeometry.PointedGHConverges
+    @DifferentialGeometry.MetricGeometry.PointedGHConverges
       (fun _i : ℕ =>
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier)
       targetMetrics dihedralEndCarrier modelMetric

@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedResidualCondP6CD
 
-/-!
-# (SEP) / (SEP′)：neck 识别 + `recent_cutoff_smallness` ⇒ 尺度分离（O-CH11-P6COND G3，后缀 `_P6CD`）
-
-* `static_scale_ge_of_recenter_P6CD`（record 侧，任意参数）：`scale_eq` + `recenter_scale_comparison` +
-  `delta_le` ⇒ `Λ·δ(tᵢ) ≤ 1/2` 时 `(2·nominal²)⁻¹ ≤ static.scale`；
-* `recenter_delta_tail_of_common_P6CD`：P5L 供给形（`p n` 与 `q` 共用 `δ / Λ`，`q.δ → 0`）⇒ (DLT)；
-* `recordsK_smallness_of_native_P6CD`：**neck 识别** `hnomId`（late `recordsK` 与 `d.native.records` 的
-  nominal 半径逐 tube 相同）+ native `recent_cutoff_smallness` ⇒ late records 的新近小性；
-* `sepWK_of_smallness_P6CD`：⇒ 残余形 (SEP) `hsepWK` 体逐字；`sepK_eventually_of_smallness_P6CD`：⇒
-  (SEP′) `hsepK` 体的 eventually 版；
-* consumer `hdistC_of_native_P6CD`：条件形 `hdistC` 只剩 native / 识别输入（无 (SEP) binder）。
-**缺口（精确）**：`hnomId`（数据层 `nominalRadius` 是 record 字段，同一 event 的两个 record 不必相等）、
-④ 里 selector 参数 `q = d.native.params`、`Tn → ∞`、(DLT)。repair target 见 DELIVERIES G3 块。
-由 build-logs/scratch/O-CH11-P6COND/mk_g3.py（+ g3_core.lean.txt）生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,13 +8,10 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **record 侧 neck 尺度下界（`_P6CD`，任意参数）**：`scale_eq`（`neck.scale = nominal⁻²`）+
-`recenter_scale_comparison`（`|static / neck − 1| ≤ Λ δ_α`）+ `delta_le`（`δ_α ≤ p.δ(tᵢ)`）⇒
-`Λ·p.δ(tᵢ) ≤ 1/2` 时 `(2·nominal²)⁻¹ ≤ static.scale`。 -/
 theorem static_scale_ge_of_recenter_P6CD {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (Rec : GeometricCutoffRecord H i p)
     (hδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
@@ -61,8 +42,6 @@ theorem static_scale_ge_of_recenter_P6CD {H : ObservedHistory.{u}} {i : Fin H.ev
   rw [h2]
   exact hS
 
-/-- **(DLT) ⇐ 共同参数**（`_P6CD`）：late 参数 `p n` 与 `q` 共用 `δ`、`Λ`（P5L 供给形
-`hpδ / hprc`）且 `q.δ → 0` ⇒ 存在 `Tδ`，`τ ≥ Tδ` 时 `Λ·δ(τ) ≤ 1/2`（对所有 `n` 一致）。 -/
 theorem recenter_delta_tail_of_common_P6CD {p : ℕ → CutoffParameters} {q : CutoffParameters}
     (hpδ : ∀ n, (p n).delta = q.delta) (hprc : ∀ n, (p n).recenterConstant = q.recenterConstant)
     (hδq : Tendsto q.delta atTop (𝓝 0)) :
@@ -78,14 +57,11 @@ theorem recenter_delta_tail_of_common_P6CD {p : ℕ → CutoffParameters} {q : C
     field_simp
   linarith
 
-/-- **neck 识别 ⇒ late records 的新近小性（`_P6CD`）**：`hnomId`（late `recordsK` 与 native
-`N.records` 的 nominal 半径逐 tube 相同）+ native `recent_cutoff_smallness` ⇒ `recordsK` 的
-新近小性（`tᵢ ∈ [τ/2, τ]` ⇒ `nominal ≤ ε ρ(τ)`，`ρ = N.params.neckRadius`）。 -/
 theorem recordsK_smallness_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
-    (N : GC.LongTime.Ch11.Pre841NativeData_C11K (fun n => (K n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData_C11K (fun n => (K n).toHistory))
     (hnomId : ∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h) :
     ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧ ∀ τ : ℝ, T ≤ τ → ∀ n (i : Fin (K n).eventCount),
@@ -95,10 +71,6 @@ theorem recordsK_smallness_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}} 
   obtain ⟨T, hT, h⟩ := N.recent_cutoff_smallness ε hε
   exact ⟨T, hT, fun τ hτ n i hti hi hh => (hnomId n i hi hh).trans_le (h τ hτ n i hti hh)⟩
 
-/-- **(SEP) ⇐ 新近小性 + selector ④ + (DLT)（`_P6CD`）**：结论 = closed 主形残余形 `hsepWK` 体
-（`s` = 选点时刻）。证明：窗口 `s − T/R < tᵢ ≤ t ≤ Tn` + 半深度 + `R r² → ∞` ⇒ `tᵢ ∈ [Tn/2, Tn]`；
-小性（`t := Tn`）⇒ `nominal ≤ ε ρ(Tn)`；record 下界 ⇒ `scale ≥ (2 nominal²)⁻¹ ≥ (2ε²)⁻¹ ρ(Tn)⁻² ≥
-(2ε²)⁻¹ R`；`3/(r/100)² ≤ R` eventually；取 `ε = 1/(4 max C 1)`。 -/
 theorem sepWK_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -200,9 +172,6 @@ theorem sepWK_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n
     _ < (2 * rn ^ 2)⁻¹ := hlt
     _ ≤ ((recordsK n i hi).static b).neck.scale := hS
 
-/-- **(SEP′) eventually ⇐ 新近小性 + selector ④ + (DLT)（`_P6CD`）**：结论 = 残余形 `hsepK` 体的
-eventually 版（`∀ n` 版经主形对尾子列 `n ↦ n + N` 重新应用）。`t − tᵢ ≤ scale⁻¹ ≤ 1`（`hscaleK`）+
-半深度 + `Tn → ∞` ⇒ `tᵢ ∈ [Tn/2, Tn]`；`ε = min 1 (η/4)` ⇒ `R·2 nominal² ≤ 2ε² < η`。 -/
 theorem sepK_eventually_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -279,16 +248,13 @@ theorem sepK_eventually_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     exact (lt_div_iff₀ hpos2).2 hkey
   exact hlt.trans_le (mul_le_mul_of_nonneg_left hSlow hη.le)
 
-/-- **consumer：条件形 `hdistC` ⇐ native 数据 + neck 识别（`_P6CD`）**：`hdistC_of_sep_P6CD` 的 (SEP)
-`hsepWK` 换成其来源——`hnomId`（neck / nominal 识别）、selector ④ `hsel4`（`ρ = d.native.params`）、
-(DLT) `hδK`、`Tn → ∞`；`d.native.recent_cutoff_smallness` 在证明里取 `t := Tn`。 -/
 theorem hdistC_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : GC.LongTime.Ch11.Pre841Data_C11K (fun n => (K n).toHistory) σ y R
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K (fun n => (K n).toHistory) σ y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -298,7 +264,7 @@ theorem hdistC_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
@@ -348,4 +314,4 @@ theorem hdistC_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     (sepWK_of_smallness_P6CD recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime hRpos hRr hTn
       hsel4 hδK (recordsK_smallness_of_native_P6CD recordsK d.native hnomId))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

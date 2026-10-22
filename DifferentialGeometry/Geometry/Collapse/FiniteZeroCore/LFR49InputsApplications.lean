@@ -5,25 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModel
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 
-/-!
-# Consumers of the LFR49 inputs (lane LFR49, group G2)
-
-* `exists_finite_cone_package_of_limit` (T1 on LFR14's output): the `C^{K-1}` limit metric of LFR14
-  with `sec ≥ 0` has its LC21 cone package.
-* `exists_scale_eventually_compact_model_type_of_finite_limit` (LFR48 + T2): LFR14-shaped `C^K`
-  maps from a COMPACT limit are replaced by LFR48's smooth maps, and every open ball
-  `B(p_i, ρ R)` is eventually the whole source, diffeomorphic to the model.
-* `transportedCarrier_disc_core_data` (T5 on LFR47's carrier): the fibre radius of the carrier
-  map `TransportedCarrier.diffeomorph` is a core coordinate with open cores equal to the carrier.
-* `exists_scale_eventually_open_ball_bundle_type_finite` (T4 + T5): for a finite model whose smooth
-  structure carries a smooth bundle diffeomorphism `D : TotalSpace F V ≃ N` (LFR47's carrier) and a
-  smooth field `W` with `|W| ≤ 2`, the finite point margin beyond `A₂` and `du(W) = 1` beyond `ℓ`
-  (`exists_smooth_carrierFlow`), every open ball `B(p_i, ρ R)` is eventually diffeomorphic to the
-  TOTAL SPACE of the bundle. This is the noncompact branch of LFR49 for a model presented in
-  carrier coordinates.
-* Verbatim frozen forms (G1) of T2 and T5 as `example`s.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -51,8 +32,6 @@ section LimitConsumers
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
 
-/-- **T1 on LFR14's output.** The `C^{K-1}` limit metric (`3 ≤ K`) of a proper limit, whose
-distance is the Riemannian distance of `G`, with `sec_G ≥ 0`, has an LC21 cone package at `q`. -/
 theorem exists_finite_cone_package_of_limit {K : ℕ} (hK : 3 ≤ K)
     {N : Type u} [MetricSpace N] [ProperSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) ((K - 1 : ℕ) : ℕ∞ω) E
@@ -80,9 +59,6 @@ variable {X : ℕ → Type*} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E (
   [∀ i, IsManifold 𝓘(ℝ, E) ∞ (X i)] [∀ i, T2Space (TangentBundle 𝓘(ℝ, E) (X i))]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **Compact branch on LFR14's data (LFR48 + T2).** For LFR14-shaped data (`1 ≤ K`) with a
-COMPACT limit and connected sources: there is `R₀ > 0` such that for every `R ≥ R₀` one tail has
-every open ball `B(p_i, ρ R)`, `ρ ∈ [1/5, 2]`, diffeomorphic to the model. -/
 theorem exists_scale_eventually_compact_model_type_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     [∀ i, ConnectedSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E) (X i))
@@ -126,9 +102,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V] [IsContMDiffRiemannianBundle IB ∞ F V]
 
-/-- **T5 on LFR47's carrier.** For any homeomorphism `e` from the total space of a smooth
-Riemannian bundle over a compact base onto `N`, the fibre radius of the carrier map
-`TransportedCarrier.diffeomorph e` is a core coordinate whose open cores are the whole carrier. -/
 theorem transportedCarrier_disc_core_data [IsManifold (IB.prod 𝓘(ℝ, F)) ∞ (TotalSpace F V)]
     {N : Type*} [TopologicalSpace N] (e : TotalSpace F V ≃ₜ N) :
     let D := TransportedCarrier.diffeomorph (IX := IB.prod 𝓘(ℝ, F)) e
@@ -142,18 +115,6 @@ theorem transportedCarrier_disc_core_data [IsManifold (IB.prod 𝓘(ℝ, F)) ∞
   obtain ⟨h1, h2, -, h4, h5⟩ := bundle_disc_core_data D
   exact ⟨h1, h2, h4, h5⟩
 
-/-- The frozen (G1) statement of T5. -/
-example {EN : Type*} [NormedAddCommGroup EN]
-    [NormedSpace ℝ EN] {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
-    (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) :
-    Continuous (fun y => ‖(D.symm y).2‖) ∧ (∀ T, IsCompact {y | ‖(D.symm y).2‖ ≤ T}) ∧
-      (∀ y, 0 ≤ ‖(D.symm y).2‖) ∧
-      ContMDiffOn IN 𝓘(ℝ, ℝ) ∞ (fun y => ‖(D.symm y).2‖) {y | 0 < ‖(D.symm y).2‖} ∧
-      ∀ T : ℝ, 0 < T → ∃ Ψ : PartialDiffeomorph IN IN N N ∞,
-        Ψ.source = interior {y | ‖(D.symm y).2‖ ≤ T} ∧ Ψ.target = univ :=
-  bundle_disc_core_data D
-
 end Carrier
 
 section Kernels
@@ -164,29 +125,11 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : ℕ → Type} [mM : ∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)] [∀ i, SigmaCompactSpace (M i)]
 
-/-- The frozen (G1) statement of T2 (with the unused instances of the scratch file). -/
-example {N : Type} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [CompactSpace N]
-    [∀ i, ConnectedSpace (M i)] (n : N) (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
-    (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
-    (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball n R, ∀ y ∈ ball n R,
-      |dist (j i x) (j i y) - dist x y| < ε) :
-    ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
-      ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
-        Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ :=
-  exists_scale_eventually_compact_model_type_finite n j hexh hdist
-
 variable [rbM : ∀ i, RiemannianBundle (fun x : M i => TangentSpace I x)]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
 open DifferentialGeometry.Topology.VectorBundle in
-/-- **LFR49 noncompact branch in carrier coordinates (T4 + T5).** A finite-order complete model
-whose smooth structure carries a smooth diffeomorphism `D` from the total space of a smooth
-Riemannian bundle over a compact base (LFR47's carrier), smooth comparison maps in LFR48's shape,
-a supplied cone, the source curvature bounds, and a smooth field `W` with `|W| ≤ 2`, the finite
-point margin `-1/4` beyond `A₂` and `du(W) = 1` beyond `ℓ` for `u = ‖(D⁻¹ ·).2‖`: there is `R₀ > 0`
-such that for every `R ≥ R₀` one tail has every open ball `B(j_i n, ρ R)`, `ρ ∈ [1/5, 2]`,
-diffeomorphic to the TOTAL SPACE of the bundle. -/
 theorem exists_scale_eventually_open_ball_bundle_type_finite {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1)
     {N : Type} [mN : MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [pN : ProperSpace N]

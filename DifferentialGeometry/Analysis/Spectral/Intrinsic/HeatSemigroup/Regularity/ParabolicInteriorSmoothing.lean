@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace

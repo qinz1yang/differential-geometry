@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeUnitLower
 
-/-!
-# A4 / G11 (lane S-BASES-PORT), group G1c (part 2): the edge stage submersion on the boundary chain
-
-Edge half of C14-BASES G5 (`Gaf02Chain.stage_submersion_edge_BAS`) on
-`C : BoundaryGaf02ChainE DP …`, by the chart route of `LE/BoundaryBasesStageSubmersion.lean`
-(circle) and `LE/BoundaryBasesStageSubmersionSlim.lean` (slim), with the derivative lower bound of
-the edge chart from `LE/BoundaryBasesEdgeUnitLower.lean`.
-
-* supply level (`BoundarySupplyCore`): `edgeKappa_BBP` (`κ_j = ρ_j⁻¹ proj₀ u_j`),
-  `norm_edgeKappa_le_BBP`, `edgeEta_eq_coord_fun_BBP`, `edge_plateau_mem_nhds_BBP` (the original
-  threshold-`6` plateau `dist < 100Δρ_j ∧ |η_j| < 6Δ ∧ t_B < 6Δ` is a neighbourhood),
-  `edge_cutoff_eq_one_BBP` (`ζ_j = 1`, from CGP01's edge identity),
-  `edgeKappa_boundaryOriginalMap_eventuallyEq_BBP` (`κ_j ∘ F_∂ = η_j` near the plateau),
-  `four_le_distanceToBoundary_of_edge_plateau_BBP` (`D ≥ 4`), `edge_unit_lower_BBP`;
-* chain level (`BoundaryGaf02ChainE`): `edge_plateau_mem_core_BBP`, `edge_plateau_cutoff_BBP`
-  (binding `ψ₁(g₁ q') = 1` through `g₁_apply_V2_BAUGD`), `chain_c_zero_pos_BBP`,
-  `edge_stage_tube_BBP`, `edgeKappa_stageProj_BBP`, `edgeKappa_mvfderiv_eq_BBP`,
-  `edge_native_mvfderiv_BBP`, `edge_budget_BBP`, `edge_deriv_close_BBP`, `edge_unit_norm_BBP`;
-* **`BoundaryGaf02ChainE.stage_submersion_edge_BBP`** (register premises `σ_c ≤ 1/4`,
-  `b ≤ 1/(1000Δ)`; not in `C.std`): at every point of the original edge plateau
-  `D(κ_j ∘ f₁⁰)` is onto `ℝ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,12 +38,10 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The edge chart coordinate of `H^∂`: `κ_j = ρ_j⁻¹ proj₀ u_j` (the `edgeB` vector block). -/
 def edgeKappa_BBP (j : S.EdgeIdx_BAUGD) :
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
   (S.rho j.1)⁻¹ • ((EuclideanSpace.proj (0 : Fin 2)).comp (S.edgeVector_BAUGD j))
 
-/-- `‖κ_j‖ ≤ ρ_j⁻¹` (edge). -/
 theorem norm_edgeKappa_le_BBP (j : S.EdgeIdx_BAUGD) : ‖S.edgeKappa_BBP j‖ ≤ (S.rho j.1)⁻¹ := by
   have hr := S.rho_pos j.1
   unfold edgeKappa_BBP
@@ -82,7 +57,6 @@ theorem norm_edgeKappa_le_BBP (j : S.EdgeIdx_BAUGD) : ‖S.edgeKappa_BBP j‖ �
       ≤ (S.rho j.1)⁻¹ * 1 := mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
     _ = (S.rho j.1)⁻¹ := mul_one _
 
-/-- The edge coordinate of BIFACE is the edge family's chart coordinate on `W°`. -/
 theorem edgeEta_eq_coord_fun_BBP (j : S.EdgeIdx_BAUGD) :
     S.edgeEta_BIF j.1 =
       (letI := inducedMetricSpace S.completion.metric
@@ -90,7 +64,6 @@ theorem edgeEta_eq_coord_fun_BBP (j : S.EdgeIdx_BAUGD) :
        S.family.edgeB.coord_BAUGA j.1) :=
   funext (S.edgeEta_eq_coord_BAUGP2 j)
 
-/-- **The original threshold-`6` edge plateau is a neighbourhood** of each of its points. -/
 theorem edge_plateau_mem_nhds_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -118,7 +91,6 @@ theorem edge_plateau_mem_nhds_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤
   filter_upwards [hball, hpre, hhpre] with q' h1 h2 h3
   exact ⟨h1, h2, h3⟩
 
-/-- The edge cutoff `ζ_j` is `1` on the threshold-`6` plateau. -/
 theorem edge_cutoff_eq_one_BBP (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -135,7 +107,6 @@ theorem edge_cutoff_eq_one_BBP (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) {q : W.piece
     linarith
   rw [h0, sub_zero]
 
-/-- **On the plateau the edge chart coordinate of `F_∂` is `η_j`** near `q`. -/
 theorem edgeKappa_boundaryOriginalMap_eventuallyEq_BBP (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD)
     {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
@@ -159,7 +130,6 @@ theorem edgeKappa_boundaryOriginalMap_eventuallyEq_BBP (hΔ : 0 < Δ) (j : S.Edg
   rw [hp]
   field_simp
 
-/-- **An edge plateau point is far from `∂W`**: `D(q) ≥ 4`. -/
 theorem four_le_distanceToBoundary_of_edge_plateau_BBP (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (j : S.EdgeIdx_BAUGD)
@@ -189,8 +159,6 @@ theorem four_le_distanceToBoundary_of_edge_plateau_BBP (hΛ : 0 ≤ Λ) (hΔ : 0
   exact (S.four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hne
     (subset_tsupport _ hnz)).le
 
-/-- **The edge derivative lower bound at an edge plateau point** (supply form of
-`EdgeFamilyOn.unit_lower_BBP`): a unit vector `u` of `ρ_j⁻²ĝ` with `1 − (σ_c + b) ≤ dη_j(u)`. -/
 theorem edge_unit_lower_BBP (hΔ1 : 1 ≤ Δ) (hb0 : 0 < b) (hb : b ≤ 1 / (1000 * Δ))
     (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
@@ -215,7 +183,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- A threshold-`6` edge plateau point is a stage-`1` core point. -/
 theorem edge_plateau_mem_core_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -226,7 +193,6 @@ theorem edge_plateau_mem_core_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤
   · linarith
   · linarith
 
-/-- The edge cutoff `ψ₁` is `1` at the stage input `g₁ q'` on the threshold-`6` edge plateau. -/
 theorem edge_plateau_cutoff_BBP (j : S.EdgeIdx_BAUGD) {q' : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q' j.1 < 100 * Δ * S.rho j.1)
@@ -241,15 +207,12 @@ theorem edge_plateau_cutoff_BBP (j : S.EdgeIdx_BAUGD) {q' : W.pieceInterior ⊤}
     (e1.trans (C.toChain.g₁_apply_V2_BAUGD q'.val))).trans h
 
 include C in
-/-- `0 < c₀` from the CHOICE inequalities. -/
 theorem chain_c_zero_pos_BBP : 0 < c 0 := by
   have hN := C.toChain.numbers
   have h0 : 0 < 5 / 3 * Ξ 0 * Sg 0 := by
     have := (hN.1 0).1; have := (hN.1 0).2.1; positivity
   exact lt_trans h0 hN.2.1
 
-/-- **The stage-`1` tube at an edge plateau point**: the plateau is core, and
-`π₁ g₁ q ∈ B(π₁ F_∂ q, r)`. -/
 theorem edge_stage_tube_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -264,7 +227,6 @@ theorem edge_stage_tube_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
       c 0 * S.rho q.val := (C.stage_error_lt_BAUGD 0 q.val).le
   exact C.stage_tube_BBP 1 hcore C.chain_c_zero_pos_BBP.le hN.2.2.2.2.2.1 hyv
 
-/-- `κ_j ∘ π₁ = κ_j` (the edge chart coordinate only reads the edge tag's block). -/
 theorem edgeKappa_stageProj_BBP (j : S.EdgeIdx_BAUGD)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     S.edgeKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 1 y) = S.edgeKappa_BBP j y := by
@@ -276,7 +238,6 @@ theorem edgeKappa_stageProj_BBP (j : S.EdgeIdx_BAUGD)
   rw [blockVector_stageProj_BBP S 1 ht]
 
 include C in
-/-- **The `edgeB` chart derivative of `F_∂` on the plateau is that of `η_j`**. -/
 theorem edgeKappa_mvfderiv_eq_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -300,8 +261,6 @@ theorem edgeKappa_mvfderiv_eq_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤
     (S.edgeKappa_boundaryOriginalMap_eventuallyEq_BBP hΔ j hq hη hh) u
   exact (congrArg (S.edgeKappa_BBP j) f1).symm.trans (f2.symm.trans f3)
 
-/-- **The edge native derivative** on the plateau: `D(κ_j ∘ f₁⁰)(dι u) = κ_j(Da₁(π₁ g₁)(π₁ Dg₁
-(dι u)))`. -/
 theorem edge_native_mvfderiv_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -327,8 +286,6 @@ theorem edge_native_mvfderiv_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (fun q' hq' => C.edge_plateau_cutoff_BBP j hq'.1 hq'.2.1 hq'.2.2) hda u
 
 include C in
-/-- **The CHOICE budget of the edge stage**: `Ξ₁(b_der + H₀) + H₀ + e₁ < 1/512` for the prior
-derivative error `H₀ < c₀` (`C.stage_derivative_lt_BAUGD 0`). -/
 theorem edge_budget_BBP {Hd : ℝ} (hHd : Hd < c 0) (q : W.Carrier) :
     Ξ 1 * (bder + Hd) + Hd + eg 1 < 1 / 512 := by
   have hN := C.toChain.numbers
@@ -342,8 +299,6 @@ theorem edge_budget_BBP {Hd : ℝ} (hHd : Hd < c 0) (q : W.Carrier) :
   have h2 : Ξ 1 * Hd ≤ Ξ 1 * c 0 := mul_le_mul_of_nonneg_left hHd.le hΞ1.le
   linarith [hN.2.2.2.2.2.2.2.1, hN.2.2.2.2.2.2.2.2.1]
 
-/-- **The edge stage derivative error on the plateau**: for `v` with `|v|_g = ρ_j`,
-`‖κ_j(Da₁(π₁ g₁)(π₁ Dg₁ v)) − κ_j(π₁ DF_∂ v)‖ ≤ 1/512`. -/
 theorem edge_deriv_close_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -373,8 +328,6 @@ theorem edge_deriv_close_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
   exact (hcl.trans (le_of_eq hcl')).trans hbud.le
 
 include C in
-/-- **The normalized tangent vector of an edge plateau point**: for the unit `u` of `ρ_j⁻²ĝ`,
-`|dι u|_g = ρ_j` (`ĝ = g` on `D ≥ 4`). -/
 theorem edge_unit_norm_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -398,14 +351,6 @@ theorem edge_unit_norm_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     linarith
   rw [hgv, hI, Real.sqrt_sq hr.le]
 
-/-- **G1c, edge: the stage submersion** (closed twin `Gaf02Chain.stage_submersion_edge_BAS`; chart
-route): at every point `q` of the edge chart `j`'s ORIGINAL threshold-`6` plateau
-(`dist < 100Δρ_j`, `|η_j| < 6Δ`, `t_B < 6Δ`), `D(κ_j ∘ f₁⁰)(q)` is onto `ℝ`
-(`κ_j = ρ_j⁻¹ proj₀ u_j`, `f₁⁰ = π₁ g₂` the native second-stage map). Inputs:
-`EdgeFamilyOn.unit_lower_BBP` (`dη_j(u) ≥ 1 − (σ_c + b)` for a unit `u`), `κ_j ∘ F_∂ = η_j` on
-the plateau, `ψ₁ = 1` on the plateau (`C.cutoff_bindings`), the CFS15 derivative
-`‖Da₁ − π_L‖ ≤ Ξ₁`, V3 `normal`, A3c's prior error `H₀ < c₀` and the CHOICE budget
-`< c₁ ≤ 1/512`. Register premises: `σ_c ≤ 1/4`, `b ≤ 1/(1000Δ)` (neither is in `C.std`). -/
 theorem stage_submersion_edge_BBP (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ))
     (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;

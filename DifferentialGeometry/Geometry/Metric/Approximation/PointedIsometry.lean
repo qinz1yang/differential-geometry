@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -157,4 +157,4 @@ theorem PointedGHConverges.exists_isometryEquiv
   rw [he] at hrestrict
   exact ⟨hrestrict⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

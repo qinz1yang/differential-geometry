@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Tactic
 
-/-!
-# Primitive integer periods of an actual affine deck coordinate
-
-The integer displacement character is constructed from the given invariant covector.
-Its cyclic image has a nonzero generator because the actual translations span. Rescaling
-by that generator gives every integer period while preserving the same hyperplane kernel.
--/
-
 set_option autoImplicit false
 
 noncomputable section

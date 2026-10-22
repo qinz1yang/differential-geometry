@@ -11,7 +11,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -142,7 +141,6 @@ private lemma f_mul_Δ_continuous
       f x * ΔGWithBoundary (I := I) g hh hh_int x) :=
   hf.continuous.mul (Δ_g_with_boundary_continuous (I := I) g hh hh_int)
 
-
 omit hI in
 private lemma f_mul_Δ_hasCompactSupport
     [CompactSpace M]
@@ -244,7 +242,6 @@ theorem green_first_with_boundary
   rw [h_int_eq] at hStokes
   rw [integral_add h_int_fΔh h_int_inner] at hStokes
   linarith
-
 
 theorem green_first_with_boundary_face_sum_eq_zero_of_interior_support
     [T2Space M] [CompactSpace M]

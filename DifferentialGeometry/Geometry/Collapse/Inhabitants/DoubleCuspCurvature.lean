@@ -6,16 +6,11 @@ import DifferentialGeometry.Geometry.Operator.HessianComposition
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-The fixed double cusp log profile controls sectional curvature uniformly in the torus scale.
-The real warped metric supplies the bound before restriction to the actual compact carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open GC.Endpoint GC.GraphManifold Set Filter DifferentialGeometry
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor.Coordinates
@@ -162,7 +157,7 @@ theorem doubleCuspLogProfile_derivatives_bounded :
     rw [htail.1, htail.2]
     constructor <;> apply le_trans _ (le_max_left _ _) <;> norm_num
 
-private theorem real_mixed (a : ℝ) (ha : 0 < a) (p : ℝ × GC.Endpoint.Torus)
+private theorem real_mixed (a : ℝ) (ha : 0 < a) (p : ℝ × DifferentialGeometry.Topology.Torus)
     (u z : ℝ) (v w : TangentSpace torusModel p.2) :
     metricRm04StandardAt (doubleCuspRealMetric a ha) p
       (u, 0) (0, v) (0, w) (z, 0) =
@@ -181,7 +176,7 @@ private theorem real_mixed (a : ℝ) (ha : 0 < a) (p : ℝ × GC.Endpoint.Torus)
   rw [hh]
   ring
 
-private theorem real_vertical (a : ℝ) (ha : 0 < a) (p : ℝ × GC.Endpoint.Torus)
+private theorem real_vertical (a : ℝ) (ha : 0 < a) (p : ℝ × DifferentialGeometry.Topology.Torus)
     (v w : TangentSpace torusModel p.2) (z : ℝ) :
     metricRm04StandardAt (doubleCuspRealMetric a ha) p
       (0, v) (0, w) (0, w) (z, v) =
@@ -245,7 +240,7 @@ private theorem curvature_zero_four {S : Type*} [AddCommGroup S] [Module ℝ S]
   have hh := hR.smul_left 0 z z x y
   simpa only [zero_smul, zero_mul, neg_eq_zero] using hh
 
-private theorem real_triple (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
+private theorem real_triple (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus)
     (v w t : TangentSpace torusModel p.2) :
     metricRm04StandardAt (doubleCuspRealMetric a ha) p (0, v) (0, w) (0, t) (1, 0) = 0 := by
   have hR := mem_algebraicCurvatureTensorSubmodule.mp
@@ -262,7 +257,7 @@ private theorem real_triple (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
   simpa only [map_zero, LinearMap.zero_apply, zero_apply,
     mul_zero, sub_zero, add_zero] using hh
 
-private theorem real_sectional (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
+private theorem real_sectional (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus)
     (v w : ℝ × (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :
     metricRm04StandardAt (doubleCuspRealMetric a ha) p v w w v =
       -(doubleCuspWarp a p.1 * deriv (deriv (doubleCuspWarp a)) p.1) *
@@ -307,7 +302,7 @@ private theorem real_sectional (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
   simpa only [mul_one, neg_mul, sub_eq_add_neg] using
     congrArg₂ (fun x y : ℝ => x + y) hm ht
 
-private theorem real_inner (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
+private theorem real_inner (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus)
     (v w : ℝ × (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :
     (doubleCuspRealMetric a ha).inner p v w =
       v.1 * w.1 + (doubleCuspWarp a p.1) ^ 2 * standardCuspTorusMetric.inner p.2 v.2 w.2 := by
@@ -320,7 +315,7 @@ private theorem real_inner (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
   simp only [RCLike.inner_apply, conj_trivial]
   ring
 
-private theorem real_gram (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
+private theorem real_gram (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus)
     (v w : ℝ × (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :
     (doubleCuspRealMetric a ha).inner p v v * (doubleCuspRealMetric a ha).inner p w w -
       (doubleCuspRealMetric a ha).inner p v w ^ 2 =
@@ -347,7 +342,7 @@ private theorem real_gram (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
   ring
 
 theorem exists_doubleCuspRealMetric_sectionalBound :
-    ∃ C : ℝ, 0 < C ∧ ∀ (a : ℝ) (ha : 0 < a) (p : ℝ × Torus),
+    ∃ C : ℝ, 0 < C ∧ ∀ (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus),
       SectionalBoundedBelowAt (doubleCuspRealMetric a ha) p (-C) := by
   obtain ⟨C, hC, hbound⟩ := doubleCuspLogProfile_derivatives_bounded
   refine ⟨C, hC, ?_⟩

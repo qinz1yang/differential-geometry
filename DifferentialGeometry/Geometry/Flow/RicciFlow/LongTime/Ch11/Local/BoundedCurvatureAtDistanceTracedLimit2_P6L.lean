@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedLimit_P6L
 
-/-!
-# L6-A #10′：`TracedLimit:47_P6L` 的 `rho + 2 ≤ Rad` 导出版（`_rad_P6L`，供 TP:97_P6L）
-
-O-CH11-P6A2 G4 的
-`RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_P6L`
-（`BoundedCurvatureAtDistanceTracedLimit_P6L.lean`，已交，不改）在证明内由 `TCE:166_P6L` 的统一界与
-`hfailure` 推出 escape 半径 `rho ≤ R₀`，但结论没有导出它；TP:97_P6L 调 `BT:137_P6L`（`Rad_BT = rho + 1`）、
-`TSL:170_P6L(m)`、`TC:493_P6L` 时要 `rho + 2 ≤ Rad`（rev1a C4）。本文件照抄其证明（私有辅助同抄），
-结论在 `0 < rho` 后多一项 `rho + 2 ≤ Rad`；其余逐字。末尾 consumer 由本版推回 `TL:47_P6L`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +9,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -39,8 +28,6 @@ private theorem endpoint_scalar_eq_limit_P6L {P : OrientedThreeStage.{u}} {a s :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-/-- 成员关系桥（rev1a C2.1）：若 scaled 终端极限球 `B_{Q·L}(x, Rad)` 的点都在 `U`，且 `√Q·r ≤ Rad`，
-则 closed slab 端点度量球 `B_s(x, r) ⊆ U`（`terminalRegularRegion = univ`，距离相等）。 -/
 private theorem endpoint_ball_subset_of_scaled_limit_ball_P6L {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -68,8 +55,6 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_P6L {P : OrientedThree
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-/-- **`_rad_P6L`**：同 `TL:47_P6L`（`…_of_traced_buffer_P6L`，前提逐字），结论在 `0 < rho` 后多导出
-`rho + 2 ≤ Rad`（证明内 `hrhoR : rho ≤ R₀` 与 `hfailure` 的 `R₀ + 2 ≤ Rad`）。 -/
 theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -349,16 +334,4 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-/-- consumer：`TL:47_P6L`（已交形）由 `_rad_P6L` 丢掉 `rho + 2 ≤ Rad` 推出。 -/
-example :
-  type_of% @RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_P6L.{u}
-    := by
-  intro H time A G L hinit hs Ctime Cgrad q hq U hderiv hfinal hgradient x hQ hqQ Rad hU htrace
-    hfailure Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
-  obtain ⟨rho, hrho, -, h⟩ :=
-    RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_P6L H time
-      A hinit hs Ctime Cgrad q hq U hderiv hfinal hgradient x hQ hqQ Rad hU htrace hfailure Phi hPhi
-      hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
-  exact ⟨rho, hrho, h⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

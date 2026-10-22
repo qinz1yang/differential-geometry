@@ -1,34 +1,18 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Edp06
 
-/-!
-# The inhabited partial record on register V4 with the staged collar requests (lane FC39-VAL6)
-
-The record of `StaticRegisterV4NbCw` (`exists_partialClosedThresholdValidityV4Rows_nbcw_VAL6`) on
-the rows strategy capped by TCP04's request `β₂ < γc/1000` (`ClosedThresholdsV4.withCollarβ₂_VAL6`,
-`StaticRegisterV4Edp06`). At every register of the resulting strategy the stage-2/3 requests of the
-staged contract `C14StagedRequestsSTG` that read only register values hold together: `βc < γc/1000`,
-`3βc ≤ β 2` (EDP06's collar request) and `β₂ < γc/1000` (TCP04, B:5483), with `β 3 ≤` LC18's
-threshold; EDP06's step on every register's tail follows from the record by
-`PartialClosedThresholdValidityV4.edp06_on_tail_VAL6`.
-
-* `ClosedThresholdsV4.withCollarβ₂_below_VAL6`: the cap is below the uncapped strategy.
-* `exists_partialClosedThresholdValidityV4Rows_staged_VAL6`: the consumer.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The cap by TCP04's `β₂ < γc/1000` only lowers `β₂`'s slot. -/
 theorem ClosedThresholdsV4.withCollarβ₂_below_VAL6 {D : ClosedEarlyData}
     (U : ClosedThresholdsV4 D) : ClosedStrategyBelowV4 U.withCollarβ₂_VAL6 U where
   lc18_le := le_rfl
@@ -48,10 +32,6 @@ theorem ClosedThresholdsV4.withCollarβ₂_below_VAL6 {D : ClosedEarlyData}
   LmaxLow_ge := fun _ _ _ _ _ _ => le_rfl
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-/-- **The partial closed validity on register V4 with the staged collar requests**: at the early
-data `earlyDataSharedV4 K`, on every closed standing sequence, one strategy `T` at which the whole
-record `PartialClosedThresholdValidityV4Rows` holds, the `N_b, c_w` slots are PR10's values, and at
-EVERY register `βc < γc/1000`, `3βc ≤ β 2`, `β₂ < γc/1000` (TCP04) and `β 3 ≤` LC18's threshold. -/
 theorem exists_partialClosedThresholdValidityV4Rows_staged_VAL6 (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

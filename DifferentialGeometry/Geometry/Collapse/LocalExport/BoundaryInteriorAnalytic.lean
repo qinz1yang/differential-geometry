@@ -1,26 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 
-/-!
-# LC88 / BCP04, packet P2: the BSA06 → complete-source analytic adapter (lane BDRY-1, G8)
-
-Review 45 §1.6 order: boundary premises ⟹ BSA04/BSA06 data on the ORIGINAL carrier ⟹ local inputs
-of the completion. With the completion at cut height `4` and the BCP04.a budget (G7):
-* `normalizedBall_budget_BDRY1`: at `q ∈ U₀ = {D > 5}` the normalized balls of radius `R ≤ n/8` of
-  `ρ(q)⁻² ĝ` are the normalized balls of `ρ(q)⁻² g` on `W` and lie in `{D > 4}`;
-* `completion_normalized_data_BDRY1`: every sectional lower bound and curvature-derivative bound of
-  `ρ(q)⁻² g` on such a ball (BSA06's clauses) holds verbatim for `ρ(q)⁻² ĝ`, and the normalized
-  ball volumes agree — the LPA01 data of the complete source `(W°, ĝ)` at eligible centres, in the
-  per-fixed-radius form (`R ≤ n/8`) that the pointed-sequence inputs use (review 45 §1.5).
-The scale is the original `ρ` of `W`; no curvature radius is transferred.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold
 open scoped ENNReal Manifold
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,9 +22,6 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-/-- **Normalized balls under the budget.** With the completion at cut height `4` and BCP04.a, at
-`q ∈ U₀ = {D > 5}` every normalized ball of radius `R ≤ n/8` of `ρ(q)⁻² ĝ` is the normalized ball of
-`ρ(q)⁻² g` on `W`, and it lies in `{D > 4}`. -/
 theorem normalizedBall_budget_BDRY1
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -63,11 +46,6 @@ theorem normalizedBall_budget_BDRY1
   exact ⟨himg, riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g
     (mul_nonneg hR (hρ q).le) (by norm_num) hbud.le⟩
 
-/-- **The BSA06 → complete-source analytic adapter (P2).** At `q ∈ U₀`, with the completion at
-cut height `4` and BCP04.a: on the normalized ball of radius `R ≤ n/8` of `ρ(q)⁻² ĝ`, every
-sectional lower bound and every curvature-derivative bound of `ρ(q)⁻² g` on the corresponding ball
-of `W` holds verbatim, and the normalized ball volumes agree. Applied to BSA06's clauses
-(`bsa06_row_eventually`) this gives the LPA01 data of `(W°, ĝ)` at every eligible centre. -/
 theorem completion_normalized_data_BDRY1
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)

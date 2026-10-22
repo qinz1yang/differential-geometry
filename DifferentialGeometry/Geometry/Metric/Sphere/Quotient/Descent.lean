@@ -8,7 +8,6 @@ import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Bundle Manifold Set Metric Module

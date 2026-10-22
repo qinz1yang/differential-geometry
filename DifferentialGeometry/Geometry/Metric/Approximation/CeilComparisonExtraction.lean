@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -67,4 +67,4 @@ theorem exists_geodesic_pointedGHConverges_of_ceil_covering_and_comparison
     exact hconv.exists_internal_finset_net_of_ceil_covering n hR hδ hδone
       (hB (R + 1) (by linarith)) (hcover' (R + 1) (by linarith) (δ / 4) (by positivity))
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -56,7 +56,7 @@ theorem exists_finite_scale_cover_of_ricci_bound
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm p y ▸ Iff.rfl
-  apply GC.MetricGeometry.exists_finite_scale_cover_with_multiplicity μ S hρ hρpos hΔ hC
+  apply DifferentialGeometry.MetricGeometry.exists_finite_scale_cover_with_multiplicity μ S hρ hρpos hΔ hC
     (div_nonneg (hm D (hs.trans_le hsD)).le (hm _ hs).le) hselection hoverlap
   · intro p _
     exact ENNReal.toReal_pos (measure_ball_pos μ p (div_pos (mul_pos hΔ (hρpos p)) (by norm_num))).ne' (measure_ne_top μ _)

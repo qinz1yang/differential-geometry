@@ -8,7 +8,7 @@ open Set Filter MeasureTheory Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -170,4 +170,4 @@ theorem sqrt_mul_unweighted_action_le_lRegularizedAction
       mul_le_mul_of_nonneg_right (by nlinarith [mul_nonneg (sub_nonneg.mpr hr.1.le) hr0]) (hU hr)
     _ = lRegularizedLagrangian S T alpha r := (hdensity hr).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

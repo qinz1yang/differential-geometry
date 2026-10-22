@@ -3,24 +3,6 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-/-!
-# G3-alt′（S-A10-DERIV，Route W 的 HG14 入口）：off-countable 变体
-
-`A : ℝ → ℝ`、可数集 `E`（surgery event 时刻）：
-
-* (i) `A ≥ 0`（`Ici T` 上）；
-* (ii) `hleft`：处处乘法 left-lsc（`A t ≤ exp ε · A s`，`s ↑ t`）；
-* (iii) `hright`：`E` 的点上乘法 right-usc（`A s ≤ exp ε · A t`，`s ↓ t`）；
-* (iv) `hbar`：`Ici T \ E` 上 C¹ barrier（G3alt 的 `∃ U B d` 形状，`d < 3A/(4(t+c)) − π`）
-
-⇒ `False`。陈述冻结于 `docs/geometrization/chapter8/design-IFACE-K-transport-20261006.md` §A.4。
-证明：`Ψ t = A t/(t+c) + b log (t+c)`，先证通用比较原理
-`le_initial_of_left_lsc_off_countable_DV`（比较函数
-`f a + ε (t - a) + ε ∑_{e n < t} 2^{-n}`，上确界点用 left-lsc 闭合，`E` 之外用支撑函数导数 `≤ 0`
-越过，`E` 的点用 right-usc 越过，跳跃被权重 `ε 2^{-n}` 吸收），再套 `Ψ`。
-没有新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,8 +11,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- 权重函数 `W t = ∑' n, [e n < t] (1/2)^n` 的基本性质：非负、`≤ 2`、单调、
-以及在 `e n` 之后跳过 `(1/2)^n`。 -/
 theorem exists_countable_weight_DV (e : ℕ → ℝ) :
     ∃ W : ℝ → ℝ, (∀ t, 0 ≤ W t) ∧ (∀ t, W t ≤ 2) ∧ Monotone W ∧
       ∀ (n : ℕ) (t s : ℝ), t ≤ e n → e n < s → W t + (1 / 2 : ℝ) ^ n ≤ W s := by
@@ -70,9 +50,6 @@ theorem exists_countable_weight_DV (e : ℕ → ℝ) :
       · simp only [h, ite_false]
         exact hind0 s k
 
-/-- 比较原理（左 lsc + 右 usc 于可数集 + 其余点上支撑函数）：
-`f` 在 `[a, ∞)` 上满足 (i) 左半连续（只在 `f s ≤ M` 的点上要求）；(ii) 在可数集 `E` 的点右上半连续；
-(iii) `E` 之外每点有右上支撑函数且其导数 `≤ 0` ⇒ `f t ≤ f a`（`t ≥ a`）。 -/
 theorem le_initial_of_left_lsc_off_countable_DV
     {f : ℝ → ℝ} {a : ℝ} {E : Set ℝ} (hE : E.Countable)
     (hleft : ∀ t : ℝ, a < t → ∀ M η : ℝ, 0 < η → ∃ δ : ℝ, 0 < δ ∧
@@ -94,7 +71,6 @@ theorem le_initial_of_left_lsc_off_countable_DV
     have := hWm hst
     dsimp only [g]
     nlinarith
-  -- `S'`：到 `t` 为止都被 `g` 控制
   let S : Set ℝ := {t | a ≤ t ∧ t ≤ b ∧ ∀ s : ℝ, a ≤ s → s ≤ t → f s ≤ g s}
   have haS : a ∈ S := ⟨le_rfl, hb, fun s has hsa => by
     have : s = a := le_antisymm hsa has
@@ -106,7 +82,6 @@ theorem le_initial_of_left_lsc_off_countable_DV
   let ts := sSup S
   have hts_le : ts ≤ b := csSup_le hSne fun t ht => ht.2.1
   have hats : a ≤ ts := le_csSup hSbdd haS
-  -- Claim A: `ts ∈ S`
   have hlt : ∀ s : ℝ, a ≤ s → s < ts → f s ≤ g s := by
     intro s has hs
     obtain ⟨t', ht', hst'⟩ := exists_lt_of_lt_csSup hSne hs
@@ -130,11 +105,9 @@ theorem le_initial_of_left_lsc_off_countable_DV
     rcases hs.eq_or_lt with h | h
     · rw [h]; exact hA
     · exact hlt s has h⟩
-  -- Claim B: `ts = b`
   have hB : ts = b := by
     by_contra hne
     have hlt_b : ts < b := lt_of_le_of_ne hts_le hne
-    -- 在 `ts` 右侧有一个开区间使得 `f ≤ g`
     have hright_ex : ∃ u : ℝ, ts < u ∧ ∀ s : ℝ, ts < s → s < u → f s ≤ g s := by
       by_cases hmem : ts ∈ E
       · obtain ⟨n, hn⟩ := he hmem
@@ -179,7 +152,6 @@ theorem le_initial_of_left_lsc_off_countable_DV
     nlinarith
   linarith
 
-/-- 辅助：对 `K ≥ 0`、`η > 0`，存在 `ε > 0` 使 `2 * ((exp ε - 1) * K) ≤ η`。 -/
 theorem exists_exp_sub_one_mul_le_DV {K η : ℝ} (hK : 0 ≤ K) (hη : 0 < η) :
     ∃ ε : ℝ, 0 < ε ∧ 2 * ((Real.exp ε - 1) * K) ≤ η := by
   have hq : 0 < η / (2 * (K + 1)) := by positivity
@@ -190,7 +162,6 @@ theorem exists_exp_sub_one_mul_le_DV {K η : ℝ} (hK : 0 ≤ K) (hη : 0 < η) 
     nlinarith
   linarith
 
-/-- 辅助（纯实数算术，无除法）：barrier 比较中单步的不等式。 -/
 theorem aux_step_ineq_DV {x y K E lt ls b r η : ℝ} (hE : 1 ≤ E) (hxy : x ≤ E * y) (hyK : y ≤ K)
     (hεK : 2 * ((E - 1) * K) ≤ η) (hlog : lt - ls ≤ r) (hb : 0 < b) (hbr : 2 * (b * r) = η) :
     x + b * lt ≤ y + b * ls + η := by
@@ -198,7 +169,6 @@ theorem aux_step_ineq_DV {x y K E lt ls b r η : ℝ} (hE : 1 ≤ E) (hxy : x �
   have h2 : b * (lt - ls) ≤ b * r := mul_le_mul_of_nonneg_left hlog hb.le
   nlinarith
 
-/-- 辅助：`log y - log x ≤ (y - x) / x`（`x, y > 0`）。 -/
 theorem log_sub_log_le_div_DV {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     Real.log y - Real.log x ≤ (y - x) / x := by
   have h := Real.log_le_sub_one_of_pos (div_pos hy hx)
@@ -206,7 +176,6 @@ theorem log_sub_log_le_div_DV {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
   have h2 : y / x - 1 = (y - x) / x := by field_simp
   linarith
 
-/-- G3-alt′ 主定理（一般 `k ≤ 1`、`b > 0`）。 -/
 theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
     (A : ℝ → ℝ) (T c k b : ℝ) (E : Set ℝ) (hE : E.Countable) (hT : 0 < T + c)
     (hk : k ≤ 1) (hb : 0 < b) (hn : ∀ t ∈ Ici T, 0 ≤ A t)
@@ -221,7 +190,6 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
   have hpos (t : ℝ) (ht : T ≤ t) : 0 < t + c := by linarith
   have hlogT (s : ℝ) (hs : T ≤ s) : Real.log (T + c) ≤ Real.log (s + c) :=
     Real.log_le_log hT (by linarith)
-  -- 支撑函数
   have hsupp : ∀ t : ℝ, T ≤ t → t ∉ E → ∃ (φ : ℝ → ℝ) (d : ℝ),
       φ t = F t ∧ F ≤ᶠ[𝓝[>] t] φ ∧ HasDerivAt φ d t ∧ d ≤ 0 := by
     intro t ht htE
@@ -251,7 +219,6 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
         field_simp
       rw [hd]
       exact div_nonpos_of_nonpos_of_nonneg hnum (sq_nonneg _)
-  -- 左 lsc（只在 `F s ≤ M` 的点上）
   have hleftF : ∀ t : ℝ, T < t → ∀ M η : ℝ, 0 < η → ∃ δ : ℝ, 0 < δ ∧
       ∀ s : ℝ, T ≤ s → t - δ < s → s < t → F s ≤ M → F t ≤ F s + η := by
     intro t htT M η hη
@@ -289,7 +256,6 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
         linarith
       linarith
     exact aux_step_ineq_DV (Real.one_le_exp hε.le) e1 hAsK hεK e3 hb hbr
-  -- 右 usc（`E` 的点）
   have hrightF : ∀ t ∈ E, T ≤ t → ∀ η : ℝ, 0 < η → ∃ δ : ℝ, 0 < δ ∧
       ∀ s : ℝ, t < s → s < t + δ → F s ≤ F t + η := by
     intro t htE htT η hη
@@ -333,9 +299,6 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
   dsimp only [F] at hlast hlog'
   linarith
 
-/-- G3-alt′ 冻结陈述（O-IFACE design §A.4，`pi_shift` 形状）：
-`A ≥ 0`、乘法 left-lsc、`E` 上乘法 right-usc、`Ici T \ E` 上 C¹ barrier
-（`d < 3A/(4(t+c)) - π`）⇒ `False`。 -/
 theorem not_nonnegative_of_C1_majorants_off_countable_pi_shift_DV
     (A : ℝ → ℝ) (T c : ℝ) (E : Set ℝ) (hE : E.Countable) (hT : 0 < T + c)
     (hn : ∀ t ∈ Ici T, 0 ≤ A t)
@@ -355,7 +318,6 @@ theorem not_nonnegative_of_C1_majorants_off_countable_pi_shift_DV
   rw [div_mul_eq_div_div]
   ring
 
-/-- 辅助：`ContinuousOn A (Ici T)` 与 `A ≥ 0` ⇒ 乘法 left-lsc（`E = ∅` 时的 `hleft`）。 -/
 theorem multiplicative_left_lsc_of_continuousOn_DV {A : ℝ → ℝ} {T : ℝ}
     (hc : ContinuousOn A (Ici T)) (hn : ∀ t ∈ Ici T, 0 ≤ A t) :
     ∀ t ∈ Ici T, ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
@@ -380,8 +342,6 @@ theorem multiplicative_left_lsc_of_continuousOn_DV {A : ℝ → ℝ} {T : ℝ}
     calc A t = Real.exp ε * (Real.exp (-ε) * A t) := by rw [← mul_assoc, h3, one_mul]
       _ ≤ Real.exp ε * A s := mul_le_mul_of_nonneg_left h2 (Real.exp_pos ε).le
 
-/-- Consumer（`E = ∅` 退化）：连续 + C¹ barrier 版 `not_nonnegative_of_C1_majorants_pi_shift_DV`
-是 off-countable 版（`E = ∅`）的特例；用 G3-alt′ 重新证明它。 -/
 theorem not_nonnegative_of_C1_majorants_pi_shift_via_off_countable_DV
     (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
     (hcontinuous : ContinuousOn A (Ici T))

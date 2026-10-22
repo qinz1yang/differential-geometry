@@ -2,13 +2,13 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Metric
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberToModel
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -17,7 +17,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 namespace MetricRealization
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -276,7 +275,6 @@ theorem chartPushedRaw_tensorChartComponentRaw_differentiableAt
     chartTargetEuclid_isOpen (I := I) (M := M) α
   exact (hcd.contDiffAt (hopen.mem_nhds hy')).differentiableAt (by simp)
 
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem toEuclidean_mem_chartTargetEuclid_of_mem_interior
@@ -489,7 +487,6 @@ theorem extChartAt_symm_image_isCompact_subset_chartSource
     have hsrc : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
       (extChartAt I α).map_target (hKtgt hy_mem)
     rwa [extChartAt_source] at hsrc
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem euclidPartial_congr_of_eqOn_isOpen

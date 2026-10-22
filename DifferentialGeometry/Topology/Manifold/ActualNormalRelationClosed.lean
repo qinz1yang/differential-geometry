@@ -1,13 +1,11 @@
 import DifferentialGeometry.Topology.Manifold.NearestNormalDiscCoordinates
 import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
 
-/-! The normal relation of the actual embedding is closed in its native ambient product. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped ContDiff Topology
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
@@ -89,4 +87,4 @@ theorem isClosed_actualNormalRelation
   rw [e.symm_apply_apply] at hh
   exact hh
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicityFamily
 import DifferentialGeometry.Geometry.Metric.LipschitzScalePacketFamily
 
-/-!
-# Finite packet families from pointwise packets (LC87 producer piece P1, Riemannian form)
-
-Blueprint rows LC87 (`def:collapse-local-export`) and LC86, master207A.  On a compact Riemannian
-manifold with a positive `Λ`-Lipschitz scale `ρ`, `Λ a ≤ 1/2`, `Λ C ≤ 1/4` and a common normalized
-lower Ricci bound on the enlarged comparison balls about the points of a stratum `S`: if EVERY point
-`p ∈ S` carries a packet (of an arbitrary type `Pk`) centred at `p` whose plateau contains
-`B(p, 4 a ρ(p))` and whose domain lies in `B(p, C ρ(p))`, then a finite family `F : Fin n → Pk` of
-such packets has distinct centres in `S`, pairwise disjoint selection balls `B(·, a ρ)`, plateaus
-covering `S`, and domain multiplicity at most `V_{-q²}(3C + 2a) / V_{-q²}(a)`: the cover and
-overlap fields of LC87 for one family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +26,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 open _root_.Metric DifferentialGeometry.Integral.Measure
 
-/-- LC87 producer piece P1: finite packet family with cover and multiplicity fields from pointwise
-packets, by the LC86 maximal selection. -/
 theorem exists_fin_packet_family_of_ricci_bound
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (S : Set M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
@@ -79,7 +64,7 @@ theorem exists_fin_packet_family_of_ricci_bound
   obtain ⟨hJfin, hcover, hmult⟩ := hall J hJ
   have hJS : J ⊆ S := hJ.1.1
   obtain ⟨n, F, hFJ, hinj, hdisj, hcov, hm⟩ :=
-    GC.MetricGeometry.exists_fin_packet_family_of_selection center plateau domain pk hJfin
+    DifferentialGeometry.MetricGeometry.exists_fin_packet_family_of_selection center plateau domain pk hJfin
       (fun i hi => (hpk i (hJS hi)).1) hJ.1.2 hcover
       (fun i hi => (hpk i (hJS hi)).2.1) (fun i hi => (hpk i (hJS hi)).2.2) hmult
   exact ⟨n, F, fun k => hJS (hFJ k), hinj, hdisj, hcov, hm⟩

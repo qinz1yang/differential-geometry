@@ -91,5 +91,4 @@ theorem exists_vector_fixed_forcing_of_tame_timeL2
   · rw [← hLF F]
     exact hforce
 
-
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

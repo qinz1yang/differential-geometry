@@ -5,22 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaConsumerAREA
 
-/-!
-# S-MY-AREA G5：3-face 开内部 a.e. disjoint ⇒ `∑_k A(u, α '' τ_k) ≤ A(u, D̄)`，10.3 的面积不等式 / 取等分析
-
-G4 的 multiplicity 恒等式 `A(a) = ∑_k m_k A_k` 要变成 R12 `hcaps` 里的
-`A(a₊) + A(a₋) ≤ 2 A(f)`，还差两步：
-
-* `∑_k A_k ≤ A(f)`：不同 3-face 的开内部两两 a.e. disjoint（单纯复形的交
-  `hull s ∩ hull t ⊆ hull (s ∩ t)`，而 `s ≠ t` 且都是 3 点集 ⇒ `s ∩ t` 至多 2 点，`hull` 在真仿射
-  子空间里，零测）；`α` 在 `|T|` 上单射、Lipschitz 映零测到零测 ⇒ `α '' τ_k` 两两 a.e. disjoint，
-  并含于 `D̄` ⇒ `∑_k A_k ≤ A(u, D̄)`（`sum_faces_area_le_AREA`）。
-* multiplicity 的代数步（D-R-MY3-16）：`m₊,k + m₋,k ≤ 2` ⇒ `A(a₊) + A(a₋) ≤ 2 A(f)`
-  （`caps_area_le_two_AREA`、`caps_diskArea_le_two_AREA`）；取等 ⇒ `∑_k A_k = A(f)` 且每个 `A_k > 0`
-  的 face 有 `m₊,k + m₋,k = 2`（`caps_multiplicity_extremal_AREA`）；
-  **不**推「每 cap 各覆盖一次」（`(2, 0)` / `(0, 2)` 未排除）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,7 +16,6 @@ namespace DifferentialGeometry.Geometry
 
 section Faces
 
-/-- 两个不同的 3-face 的闭 hull 的交零测（`hull s ∩ hull t ⊆ hull (s ∩ t)`，`s ∩ t` 至多 2 点）。 -/
 theorem volume_convexHull_inter_eq_zero_AREA {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
     {s t : Finset ℂ} (hs : s ∈ T.faces) (ht : t ∈ T.faces) (hcs : s.card = 3)
     (hct : t.card = 3) (hne : s ≠ t) :
@@ -61,7 +44,6 @@ theorem volume_convexHull_inter_eq_zero_AREA {T : _root_.Geometry.SimplicialComp
   exact measure_mono_null (hsub.trans (convexHull_subset_affineSpan _))
     (Measure.addHaar_affineSubspace (E := ℂ) volume _ hspan)
 
-/-- 不同的 3-face 的开内部两两 a.e. disjoint。 -/
 theorem aedisjoint_openFace_AREA {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
     {s t : Finset ℂ} (hs : s ∈ T.faces) (ht : t ∈ T.faces) (hcs : s.card = 3)
     (hct : t.card = 3) (hne : s ≠ t) :
@@ -74,8 +56,6 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- **G5a**：互异的 3-face 族 `face : κ → Finset ℂ` 的像面积之和不超过整盘面积：
-`∑_k A(u, α '' τ_k) ≤ A(u, D̄)`。 -/
 theorem sum_faces_area_le_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
@@ -123,8 +103,6 @@ end Faces
 
 section Algebra
 
-/-- **multiplicity 的代数步**（D-R-MY3-16）：`m₊,k + m₋,k ≤ 2`、`A_k ≥ 0`、`∑ A_k ≤ B` ⇒
-`A(a₊) + A(a₋) ≤ 2 B`。 -/
 theorem caps_area_le_two_AREA {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {Xp Xm B : ℝ}
     (hmult : ∀ k, mp k + mm k ≤ 2) (ha : ∀ k, 0 ≤ a k) (hsum : ∑ k, a k ≤ B)
     (hp : Xp = ∑ k, mp k * a k) (hm : Xm = ∑ k, mm k * a k) : Xp + Xm ≤ 2 * B := by
@@ -137,8 +115,6 @@ theorem caps_area_le_two_AREA {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {
     _ = 2 * ∑ k, a k := (Finset.mul_sum _ _ _).symm
     _ ≤ 2 * B := mul_le_mul_of_nonneg_left hsum zero_le_two
 
-/-- **取等分析**（D-R-MY3-16）：`A(a₊) + A(a₋) = 2 B` 时 `∑ A_k = B`，且每个 `A_k > 0` 的 face 有
-`m₊,k + m₋,k = 2`；**不**推「每 cap 各覆盖一次」。 -/
 theorem caps_multiplicity_extremal_AREA {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {Xp Xm B : ℝ}
     (hmult : ∀ k, mp k + mm k ≤ 2) (ha : ∀ k, 0 ≤ a k) (hsum : ∑ k, a k ≤ B)
     (hp : Xp = ∑ k, mp k * a k) (hm : Xm = ∑ k, mm k * a k) (heq : Xp + Xm = 2 * B) :
@@ -175,11 +151,6 @@ universe v
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- **G5 的 consumer（R12 `hcaps` 面积子句）**：`ap, am` 的 `riemannianDiskArea` 满足
-`cap_diskArea_multiplicity_AREA` 的 multiplicity 形（`mp k`, `mm k` 是各自的覆盖次数，
-对互异的 3-face 族 `face`），且 `mp k + mm k ≤ 2`（D-R-MY3-16 的 producer 侧 bound）⇒
-`A(ap) + A(am) ≤ 2 * A(f)`——正是 `top_caps_force_injective_R12` 的
-`riemannianDiskArea g ap + riemannianDiskArea g am ≤ 2 * riemannianDiskArea g f` 子句。 -/
 theorem caps_diskArea_le_two_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}

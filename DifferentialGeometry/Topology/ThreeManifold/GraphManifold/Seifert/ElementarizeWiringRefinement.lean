@@ -1,30 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
 
-/-!
-# The component refinement of one old piece
-
-Lane P1W (P1 wiring), tier T2, assembly.
-
-From `WiringData T i F P` (`nonempty_wiringData`) and `0 < δ ≤ δ₀`: the pieces are indexed by
-`Fin P.pieceCount ⊕ T.OwnedSide i` (`WiringData.base`, `WiringData.map`: the planar pieces with
-bases `(P.base j).shrink δ`, the collar pieces with base `(planarBase 2).shrink (10 δ / ℓ)`), the
-seams by `Fin P.cutCount ⊕ T.OwnedSide i` (sides `wiringSide`, flows `WiringData.flow`), the
-external sides by the owned sides. Each field of the `SyncedData` is one lemma below; the port
-collars are the side collars of `(T.reparam id).shrink δ` (`WiringData.port_collar`), so
-`exists_componentRefinement` gives the frozen tier T2, and
-`exists_componentRefinement_of_orientable` its orientable-base form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 theorem sideCollar_shrink_reparam {W : CompactCarrier.{u}} (T : TorusPresentation W) {δ : ℝ}
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (s : T.Side) (p : Torus × EuclideanHalfSpace 1) :
@@ -87,7 +72,7 @@ theorem cutRange (c : Fin P.cutCount) (b : Bool) :
       F.projection ⁻¹' range (fun θ => P.cut c (θ, 0)) := by
   refine range_sideTorus_eq F _ (P.injective_ι _) (Wd.projΦ _) (Wd.rangeΦ _) _
     (σ := P.cutSigma c b) fun t => ?_
-  rw [show halfZero = halfPoint 0 le_rfl from rfl, P.cutSigma_spec c b t 0 le_rfl one_pos]
+  rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, P.cutSigma_spec c b t 0 le_rfl one_pos]
   cases b <;> simp
 
 theorem collarRange (s : T.OwnedSide i) :
@@ -173,11 +158,11 @@ theorem flow_add (c : Fin P.cutCount ⊕ T.OwnedSide i) (a b : ℝ) (x : T.compo
 theorem sync_left (c : Fin P.cutCount ⊕ T.OwnedSide i) (t v : Circle) (r : ℝ) (hr : 0 ≤ r)
     (hr1 : r < 1) :
     Wd.map hδ hδ1 hδ0 (Wd.side c true).1 ((Wd.base hδ hδ1 hδ0 _).collar (Wd.side c true).2
-      (t, halfPoint r hr), v) = Wd.flow c (-(δ * r)) (Wd.map hδ hδ1 hδ0 (Wd.side c true).1
+      (t, halfSpacePoint r hr), v) = Wd.flow c (-(δ * r)) (Wd.map hδ hδ1 hδ0 (Wd.side c true).1
         ((Wd.base hδ hδ1 hδ0 _).collar (Wd.side c true).2 (t, halfZero), v)) := by
   rcases c with c | s
   · change Wd.Φ (P.cutSide c false).1 (((P.base (P.cutSide c false).1).shrink hδ hδ1).collar
-      (P.cutSide c false).2 (t, halfPoint r hr), v) =
+      (P.cutSide c false).2 (t, halfSpacePoint r hr), v) =
       (PlanarCore.cutLift F P c).flow (-(δ * r)) (Wd.Φ (P.cutSide c false).1
         (((P.base (P.cutSide c false).1).shrink hδ hδ1).collar (P.cutSide c false).2
           (t, halfZero), v))
@@ -193,11 +178,11 @@ theorem sync_left (c : Fin P.cutCount ⊕ T.OwnedSide i) (t v : Circle) (r : ℝ
 theorem sync_right (c : Fin P.cutCount ⊕ T.OwnedSide i) (t v : Circle) (r : ℝ) (hr : 0 ≤ r)
     (hr1 : r < 1) :
     Wd.map hδ hδ1 hδ0 (Wd.side c false).1 ((Wd.base hδ hδ1 hδ0 _).collar (Wd.side c false).2
-      (t, halfPoint r hr), v) = Wd.flow c (δ * r) (Wd.map hδ hδ1 hδ0 (Wd.side c false).1
+      (t, halfSpacePoint r hr), v) = Wd.flow c (δ * r) (Wd.map hδ hδ1 hδ0 (Wd.side c false).1
         ((Wd.base hδ hδ1 hδ0 _).collar (Wd.side c false).2 (t, halfZero), v)) := by
   rcases c with c | s
   · change Wd.Φ (P.cutSide c true).1 (((P.base (P.cutSide c true).1).shrink hδ hδ1).collar
-      (P.cutSide c true).2 (t, halfPoint r hr), v) =
+      (P.cutSide c true).2 (t, halfSpacePoint r hr), v) =
       (PlanarCore.cutLift F P c).flow (δ * r) (Wd.Φ (P.cutSide c true).1
         (((P.base (P.cutSide c true).1).shrink hδ hδ1).collar (P.cutSide c true).2
           (t, halfZero), v))
@@ -207,7 +192,7 @@ theorem sync_right (c : Fin P.cutCount ⊕ T.OwnedSide i) (t v : Circle) (r : �
     simp only [↓reduceIte] at h
     exact h
   · change Wd.Φ (Wd.βj s) (((P.base (Wd.βj s)).shrink hδ hδ1).collar (Wd.βl s)
-      (t, halfPoint r hr), v) =
+      (t, halfSpacePoint r hr), v) =
       (PlanarCore.bottomLift F P (Wd.βj s) (Wd.βl s) (Wd.βh s)).flow (δ * r)
         (Wd.Φ (Wd.βj s) (((P.base (Wd.βj s)).shrink hδ hδ1).collar (Wd.βl s) (t, halfZero), v))
     rw [shrink_collar_halfPoint, shrink_collar_halfZero]
@@ -354,7 +339,7 @@ theorem port_collar (e : T.OwnedSide i) (p : Torus × EuclideanHalfSpace 1)
         e.val p := by
   obtain ⟨⟨t, v⟩, h⟩ := p
   have hr : 0 ≤ h.val 0 := h.2
-  have hh : halfPoint (h.val 0) hr = h := halfPoint_eq_self h hr rfl
+  have hh : halfSpacePoint (h.val 0) hr = h := halfPoint_eq_self h hr rfl
   have hp' : h.val 0 < 1 := hp
   rw [sideCollar_shrink_reparam]
   change (collarPieceMap (D.level 0) (Wd.K e) (((planarBase.{u} 2 (Or.inl rfl)).shrink
@@ -455,4 +440,4 @@ theorem exists_componentRefinement_of_orientable (G : RawGraphPresentation W)
   obtain ⟨D, ⟨P⟩⟩ := CoreDecomposition.exists_planarCore_of_orientable o
   exact exists_componentRefinement G.toTorusPresentation i (G.fibration i) P
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring

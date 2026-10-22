@@ -1,45 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
 
-/-!
-# Blocks with two fillings
-
-Chapter 6, packet K10d: the two-filling case `D²(p₁, p₂)` of `FilledBlockGoodness`.
-
-Algebra. A nonempty reduced word in a free product is not `1` (`neWord_prod_ne_one`, via
-`Monoid.CoprodI.Word.equiv`). In `TwoConeGroup p₁ p₂ = ℤ/p₁ ∗ ℤ/p₂` with generators `x`, `y`
-(`coneX`, `coneY`) and `p₁, p₂ ≥ 2`, the alternating word `(xy)^(n+1)` (`coneWord`) is reduced, so
-`xy` has infinite order (`coneXY_zpow_injective`). `TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂` is the
-iterated `Monoid.PushoutI` over `Bool` given by two applications of `seamVanKampen`. The inner
-pushout `OnceFilledGroup` glues the second solid torus `ℤ` to `F(a, b) × ℤ` (`h` generating `ℤ`)
-along `secondFillingEdge`: meridian `↦ 1` resp. `b^p₂ h^q₂`, longitude `↦` the generator resp.
-`b^r₂ h^s₂`. The outer one glues the first solid torus to it along `firstFillingEdge` (`a^p₁ h^q₁`,
-`a^r₁ h^s₁`). So it is `⟨a, b, h | h central, a^p₁ h^q₁, b^p₂ h^q₂⟩`. `twoFillingAbelian` maps it
-to `ℤ × (ℤ/p₁ ∗ ℤ/p₂)` by `h ↦ (p₁p₂, 1)`, `a ↦ (-q₁p₂, x)`, `b ↦ (-q₂p₁, y)` (`pantsDetect`, well
-defined by `onceFilledDetect_comp`, `twoFillingDetect_comp`). The free port
-`twoFillingPort : (m, n) ↦ (ab)^m h^n` goes to `(-(q₁p₂ + q₂p₁) m + p₁p₂ n, (xy)^m)`, hence
-`twoFillingPort_injective` for all `q, r, s`, and `twistedIBundlePort_injective` for `D²(2, 2)`.
-
-Topology. Every Seifert block is connected (`SeifertBlock.connectedSpace`), and every filling seam
-separates (`isSeparating_seam`). This holds because the solid torus owns only the left side of its
-seam (`pieceImage_inter_pieceComplImage_subset_of_owned`, `isSeparating_of_owned`, without
-`TwoSolidTori`'s hypothesis `count = 1`). So `seamVanKampen` applies to each seam of a
-two-filling block. The identification of π₁ with `TwoFillingGroup` is stated, not proved, as
-`TwoFillingDetection`: a homomorphism from π₁ of `W` at the free port to some
-`TwoFillingGroup` with `p₁, p₂ ≥ 2`, under which the port becomes `twoFillingPort` after an
-injective change of coordinates. From it `isGoodBlock_of_twoFillingDetection` and
-`twistedIBundle_isGoodBlock` follow, and `filledBlockGoodness_of_twoFillingDetection` reduces all
-of `FilledBlockGoodness` to `TwoFillingDetection` for two-filling blocks.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Multiplicative
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Words
 variable {ι : Type*} {M : ι → Type*} [∀ i, Monoid (M i)]
@@ -369,17 +338,17 @@ def TwoFillingDetection (B : SeifertBlock W d) : Prop :=
       TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) (A : SeamGroup →* SeamGroup),
     2 ≤ p₁ ∧ 2 ≤ p₂ ∧ Function.Injective A ∧ ∀ g,
       Φ (FundamentalGroup.map (B.presentation.external.boundaryMap (B.free r)) torusBase g) =
-        twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (A (GC.Topology.torusFundamentalGroup g))
+        twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (A (DifferentialGeometry.Topology.torusFundamentalGroup g))
 
 theorem isGoodBlock_of_twoFillingDetection (B : SeifertBlock W d) (H : B.TwoFillingDetection) :
     B.IsGoodBlock := by
   refine B.isGoodBlock_iff.2 fun r x => ?_
   obtain ⟨p₁, p₂, q₁, r₁, s₁, q₂, r₂, s₂, Φ, A, hp₁, hp₂, hA, hΦ⟩ := H r
-  rw [← GC.Topology.injective_fundamentalGroup_map_iff _ torusBase x]
+  rw [← DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ torusBase x]
   intro g g' h
   have h' := congrArg Φ h
   rw [hΦ, hΦ] at h'
-  exact GC.Topology.torusFundamentalGroup.injective
+  exact DifferentialGeometry.Topology.torusFundamentalGroup.injective
     (hA (twoFillingPort_injective hp₁ hp₂ _ _ _ _ _ _ h'))
 
 theorem twistedIBundle_isGoodBlock (B : TwistedIBundle W) (H : B.TwoFillingDetection) :
@@ -401,4 +370,4 @@ theorem filledBlockGoodness_of_twoFillingDetection
     have hk3 := d.k_le_three
     exact B.isGoodBlock_of_twoFillingDetection (H W d B (by omega))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

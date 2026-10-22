@@ -1,30 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInfMap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
 
-/-!
-# The corner at `∞` with the separating blend weight
-
-Lane A4, tier 2 after review 15 (design
-`docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5 and errata). The corner map
-at the cusp `∞` is `R∞(y) e^{iA}` with `A = (1 - ν) angleZeroInf + ν angleOneInf` for a weight `ν`
-with values in `[0, 1]`; its Jacobian is `-R∞ R∞' ∂ₓA` and
-`∂ₓA = (1 - ν) ∂ₓα + ν ∂ₓΘ₁ + ∂ₓν (Θ₁ - α) > 0` as soon as `∂ₓν ≥ 0`
-(`exists_hasDerivAt_angleInfW`, `det_fderiv_cornerInfW_ne_zero`): any monotone weight works.
-
-The weight of the layout is `blendWeight = coneStep (-1/2) (1/2) ∘ blendFn`
-(`SF/ConeFoldSeparation`):
-* `blendFn` increases along horizontal lines in the strip `0 ≤ x ≤ W` off the vertices
-  (`exists_hasDerivAt_blendFn`), because `η₁` decreases and `η₂` increases there
-  (`exists_hasDerivAt_coneHeight_nonpos`, `exists_hasDerivAt_coneHeight_nonneg`,
-  `exists_hasDerivAt_etaTwo_nonneg`), so `blendWeight` has nonnegative horizontal derivative there
-  (`exists_hasDerivAt_blendWeight`);
-* `blendWeight = 0` on the closed cone disc at `v₂` and near wall 0, `= 1` on the closed cone disc
-  at `v₁` and near wall 1 (from the separation lemmas), so the corner equals the bridges there
-  (`cornerInfW_eq_bridgeZero`, `cornerInfW_eq_bridgeOne`) and is equivariant for the wall
-  reflections where the weight is `0` resp. `1` at both points (`cornerInfW_refl_zero`,
-  `cornerInfW_refl_one`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +8,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem coneDisc_ne_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
     coneDisc v z ≠ 0 :=
@@ -272,4 +248,4 @@ theorem exists_hasDerivAt_blendWeight {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.v
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

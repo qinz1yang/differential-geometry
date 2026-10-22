@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)

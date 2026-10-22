@@ -1,27 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GGlobalFacesOne
 
-/-!
-# FC39 GROUP G, global face functions (F5–F6 kernel): all faces at once, the final shrinking
-
-Lane FC39-G-GFF(b), external draft 58 §二 F5, disposition D58-3. On a boundaryless Hausdorff
-surface `M`: a compact `K`, finitely many closed face traces `B f ⊆ K` (`K \ ⋃ B f ⊆ int K`),
-finitely many corners `p e` (injective) with two distinct labels `a e`, `b e` and a corner chart
-`(X_e, Y_e)` on an open `V e` (`K = {X_e ≥ 0, Y_e ≥ 0}`, `B (a e) = K ∩ {X_e = 0}`,
-`B (b e) = K ∩ {Y_e = 0}`, the other traces off `V e`, `dX_e`, `dY_e ≠ 0`, `(dX_e, dY_e)` onto at
-`p e`, `X_e = Y_e = 0` only at `p e`), every point of two traces a corner, and a regular local
-defining function at every point of exactly one trace. Then
-`exists_globalFaceFunctions_kernel_GGFF` gives an open `base ⊇ K` and smooth functions `fn f` with
-every field of `GlobalFaceFunctionsV2` (regular zeros on `base`, `K = {∀ f, fn f ≤ 0}` exactly on
-`base`, zeros on `K` = the traces, depth `≤ 2`, double zeros only at the corners with their two labels
-and independent differentials, all other functions negative there, and `fn (a e) = −X_e`,
-`fn (b e) = −Y_e` on an open neighbourhood of `p e` inside `base ∩ V e`).
-
-Proof: one face function per label (`exists_faceFunction_GGFF`), then `base := int {c | Good c}`
-where `Good` collects the pointwise fields; `Good` holds near every point of `K`: near a corner by
-the protected germs, near a single-label trace point by the sign and regularity outputs, near an
-interior point because every function is negative there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,12 +7,11 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
   [IsManifold (𝓡 2) ∞ M] [T2Space M]
 
-/-- **F5 kernel: global face functions on a shrunk base.** See the module docstring. -/
 theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Finite ε]
     {K : Set M} (hK : IsCompact K) (B : ι → Set M) (hBc : ∀ f, IsClosed (B f))
     (hBK : ∀ f, B f ⊆ K) (hint : ∀ c ∈ K, (∀ f, c ∉ B f) → c ∈ interior K)
@@ -72,7 +49,6 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
         ∀ c ∈ O, fn (a e) c = -X e c ∧ fn (b e) c = -Y e c) := by
   classical
   have hpK : ∀ e, p e ∈ K := fun e => (hKV e (p e) (hpV e)).2 ⟨(hX0 e).ge, (hY0 e).ge⟩
-  -- one face function per label
   have hFex : ∀ f, ∃ F : M → ℝ, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ F ∧ (∀ c ∈ K, F c ≤ 0) ∧
       (∀ c ∈ K, F c = 0 ↔ c ∈ B f) ∧
       (∀ c ∈ B f, c ∉ range p → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) F c ≠ 0) ∧
@@ -89,7 +65,6 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
   choose F hFsm hFnp hFz hFr hFpos hFa hFb using hFex
   have hFneg : ∀ f, ∀ c ∈ K, c ∉ B f → F f c < 0 := fun f c hcK hcB =>
     lt_of_le_of_ne (hFnp f c hcK) fun h => hcB ((hFz f c hcK).1 h)
-  -- the corner germs on open sets
   have hOa : ∀ e, ∃ O : Set M, IsOpen O ∧ p e ∈ O ∧ O ⊆ V e ∧ ∀ u ∈ O,
       F (a e) u = -X e u ∧ F (b e) u = -Y e u := by
     intro e
@@ -115,7 +90,6 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
       hYd.hasMFDerivAt.neg
     refine h.congr_of_eventuallyEq ?_
     filter_upwards [(hOo e).mem_nhds hc] with u hu using (hOF e u hu).2
-  -- the pointwise fields
   let Good : M → Prop := fun c =>
     (∀ f, F f c = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (F f) c ≠ 0) ∧ (c ∉ K → ∃ f, 0 < F f c) ∧
       Set.ncard {f | F f c = 0} ≤ 2 ∧
@@ -128,7 +102,7 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
   have hgood : ∀ c₀ ∈ K, ∀ᶠ c in 𝓝 c₀, Good c := by
     intro c₀ hc₀
     by_cases hcP : c₀ ∈ range p
-    · -- near a corner: the protected germs
+    ·
       obtain ⟨e, rfl⟩ := hcP
       have hothers : ∀ᶠ c in 𝓝 (p e), ∀ g, g ≠ a e → g ≠ b e → F g c < 0 := by
         rw [Filter.eventually_all]
@@ -247,7 +221,7 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
             · exact h1 h3.symm
             · exact hff' (h3.trans h4.symm)
     · by_cases hcB : ∃ f, c₀ ∈ B f
-      · -- near a single-label trace point
+      ·
         obtain ⟨f, hf⟩ := hcB
         have hsing : ∀ g, g ≠ f → c₀ ∉ B g := fun g hg hcg => hcP (htwo c₀ f g (Ne.symm hg) hf hcg)
         have hothers : ∀ᶠ c in 𝓝 c₀, ∀ g, g ≠ f → F g c < 0 := by
@@ -274,7 +248,7 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
           exact (Set.ncard_le_ncard hsub (Set.toFinite _)).trans (by rw [Set.ncard_singleton]; omega)
         · exact absurd ((hzero g hg).trans (hzero g' hg').symm) hgg'
         · exact absurd ((hzero g hg).trans (hzero g' hg').symm) hgg'
-      · -- near an interior point
+      ·
         push Not at hcB
         have hall : ∀ᶠ c in 𝓝 c₀, ∀ g, F g c < 0 := by
           rw [Filter.eventually_all]
@@ -286,7 +260,6 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
         have hemp : {g | F g c = 0} = ∅ := Set.eq_empty_of_forall_notMem fun g hg => (hc g).ne hg
         rw [hemp, Set.ncard_empty]
         omega
-  -- the final base
   have hKb : K ⊆ interior {c | Good c} := fun c hc =>
     mem_interior_iff_mem_nhds.2 (hgood c hc)
   have hG : ∀ c ∈ interior {c | Good c}, Good c := fun c hc =>
@@ -311,4 +284,4 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
   · refine ⟨⟨interior {c | Good c} ∩ O e, isOpen_interior.inter (hOo e)⟩, ⟨hKb (hpK e), hpO e⟩,
       fun c hc => ⟨hc.1, hOV e hc.2⟩, fun c hc => hOF e c hc.2⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

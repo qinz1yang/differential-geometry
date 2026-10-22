@@ -2,36 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0B
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 
-/-!
-# FC39 external-port regression instance (lane FC39-EXTPORT-INST): radial bands of `T² × I`
-
-The carrier of the external-port instance is the annulus carrier `productCarrier 2`
-(`{1/2 ≤ |z| ≤ 3} × S¹ ⊆ PlaneLift × Circle`). Its pieces are radial bands
-`{(z, θ) : |z| between r₀ and r₁}`, each the regular sublevel `{(|z|² − r₀²)(|z|² − r₁²) ≤ 0}`
-of the boundaryless ambient `PlaneLift × Circle` (the pattern of the X135 cusp piece):
-
-* `bandFn_XPI B`, its regularity, the band atlas and the manifold structure of `BandPiece_XPI B`;
-* the product diffeomorphism `bandProduct_XPI B : Torus × [0, 1] ≃ₘ BandPiece_XPI B`,
-  `(u, θ, s) ↦ ((r₀ + (r₁ − r₀) s) · τ u, θ)` with `τ` the planar twist of the band;
-* the inclusion `bandPiece_XPI B : PieceEmbedding annulusCircleCarrier` (bijective differential from
-  the two inclusion differentials);
-* the model boundary `{|z| = r₀} ∪ {|z| = r₁}`, its two end components `bandModelFace_XPI B b`
-  (the end slices of the product) and the exhaustion `bandModelFace_cases_XPI`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-namespace GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
 
-/-- The parameters of a radial band: the two end radii in `[1/2, 3]`, distinct, and the planar
-twist index of its product parametrization. -/
 structure BandRadii_XPI where
   r0 : ℝ
   r1 : ℝ
@@ -50,11 +31,9 @@ theorem BandRadii_XPI.r1_pos : 0 < B.r1 := by linarith [B.r1_ge]
 
 theorem BandRadii_XPI.sub_ne : B.r1 - B.r0 ≠ 0 := sub_ne_zero.mpr B.ne.symm
 
-/-- The ambient band function `(|z|² − r₀²)(|z|² − r₁²)`. -/
 def bandFn_XPI (p : PlaneLift.{0} × Circle) : ℝ :=
   sqDist 0 B.r0 p.1.down * sqDist 0 B.r1 p.1.down
 
-/-- The band. -/
 def bandSet_XPI : Set (PlaneLift.{0} × Circle) := {p | bandFn_XPI B p ≤ 0}
 
 theorem contDiff_bandProfile_XPI : ContDiff ℝ ∞ (fun z : ℂ => sqDist 0 B.r0 z * sqDist 0 B.r1 z) :=
@@ -69,7 +48,6 @@ theorem sqDist_zero_eq_XPI (r : ℝ) (z : ℂ) : sqDist 0 r z = (‖z‖ - r) * 
   ring
 
 variable {B} in
-/-- The band profile vanishes exactly on the two end circles. -/
 theorem bandProfile_eq_zero_iff_XPI {z : ℂ} :
     sqDist 0 B.r0 z * sqDist 0 B.r1 z = 0 ↔ ‖z‖ = B.r0 ∨ ‖z‖ = B.r1 := by
   rw [sqDist_zero_eq_XPI, sqDist_zero_eq_XPI]
@@ -83,7 +61,6 @@ theorem bandProfile_eq_zero_iff_XPI {z : ℂ} :
   · rintro (h | h) <;> simp [h]
 
 variable {B} in
-/-- The band profile is nonpositive exactly between the two radii. -/
 theorem bandProfile_nonpos_iff_XPI {z : ℂ} :
     sqDist 0 B.r0 z * sqDist 0 B.r1 z ≤ 0 ↔ (‖z‖ - B.r0) * (‖z‖ - B.r1) ≤ 0 := by
   rw [sqDist_zero_eq_XPI, sqDist_zero_eq_XPI]
@@ -99,7 +76,6 @@ theorem mem_bandSet_iff_XPI {p : PlaneLift.{0} × Circle} :
     p ∈ bandSet_XPI B ↔ (‖p.1.down‖ - B.r0) * (‖p.1.down‖ - B.r1) ≤ 0 :=
   bandProfile_nonpos_iff_XPI
 
-/-- A radius between the two band radii lies in `[1/2, 3]`. -/
 theorem between_bounds_XPI {ρ : ℝ} (h : (ρ - B.r0) * (ρ - B.r1) ≤ 0) : 1 / 2 ≤ ρ ∧ ρ ≤ 3 := by
   rcases le_total B.r0 B.r1 with hle | hle
   · have h1 : B.r0 ≤ ρ := by nlinarith
@@ -137,12 +113,10 @@ theorem bandFn_regular_XPI (p : PlaneLift.{0} × Circle) (hp : bandFn_XPI B p = 
   rw [mfderiv_eq_fderiv]
   exact bandProfile_regular_XPI B hp
 
-/-- The band atlas (regular sublevel of the ambient). -/
 def bandAtlas_XPI : SmoothBoundaryAtlas (𝓘(ℝ, ℂ).prod (𝓡 1)) 3 (bandSet_XPI B) :=
   SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) finrank_planeCircleModel
     (contMDiff_bandFn_XPI B) 0 (bandFn_regular_XPI B)
 
-/-- The band as a type. -/
 def BandPiece_XPI : Type := bandSet_XPI B
 
 instance bandTop_XPI : TopologicalSpace (BandPiece_XPI B) :=
@@ -172,7 +146,6 @@ instance bandCompact_XPI : CompactSpace (BandPiece_XPI B) := by
   exact hc.of_isClosed_subset (isClosed_le (contMDiff_bandFn_XPI B).continuous continuous_const)
     (bandSet_subset_XPI B)
 
-/-- The value of a band point in the ambient. -/
 def BandPiece_XPI.val {B : BandRadii_XPI} (p : BandPiece_XPI B) : PlaneLift.{0} × Circle :=
   Subtype.val (p : bandSet_XPI B)
 
@@ -180,10 +153,6 @@ theorem contMDiff_bandVal_XPI :
     ContMDiff (𝓡∂ 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ (BandPiece_XPI.val : BandPiece_XPI B → _) :=
   (bandAtlas_XPI B).contMDiff_subtype_val
 
-
-/-! ## The product parametrization -/
-
-/-- The radius of the slice `s`. -/
 def bandRadius_XPI (s : ℝ) : ℝ := B.r0 + (B.r1 - B.r0) * s
 
 theorem bandRadius_between_XPI (s : Icc (0 : ℝ) 1) :
@@ -204,7 +173,6 @@ theorem norm_bandPoint_XPI (s : Icc (0 : ℝ) 1) (u : Circle) :
   rw [norm_smul, norm_planarTwist, Circle.norm_coe, mul_one,
     Real.norm_of_nonneg (bandRadius_pos_XPI B s).le]
 
-/-- The product map `(u, θ, s) ↦ ((r₀ + (r₁ − r₀) s) · τ u, θ)`. -/
 def bandProductMap_XPI (q : Torus × Icc (0 : ℝ) 1) : BandPiece_XPI B :=
   ⟨(ULift.up ((bandRadius_XPI B q.2) • planarTwist B.twist (q.1.1 : ℂ)), q.1.2), by
     apply (mem_bandSet_iff_XPI (B := B)).mpr
@@ -233,7 +201,6 @@ theorem bandPiece_norm_bounds_XPI (p : BandPiece_XPI B) :
 theorem bandPiece_ne_zero_XPI (p : BandPiece_XPI B) : p.val.1.down ≠ 0 :=
   norm_pos_iff.mp (by linarith [(bandPiece_norm_bounds_XPI B p).1])
 
-/-- The slice coordinate `(|z| − r₀)/(r₁ − r₀)` of a band point lies in `[0, 1]`. -/
 theorem bandCoord_mem_XPI (p : BandPiece_XPI B) :
     (‖p.val.1.down‖ - B.r0) / (B.r1 - B.r0) ∈ Icc (0 : ℝ) 1 := by
   have hb := bandPiece_norm_between_XPI B p
@@ -255,7 +222,6 @@ theorem bandCoord_mem_XPI (p : BandPiece_XPI B) :
     rw [not_le] at h
     nlinarith
 
-/-- The inverse of the product map. -/
 def bandProductInv_XPI (p : BandPiece_XPI B) : Torus × Icc (0 : ℝ) 1 :=
   ((unitOf (planarTwist B.twist p.val.1.down), p.val.2),
     ⟨(‖p.val.1.down‖ - B.r0) / (B.r1 - B.r0), bandCoord_mem_XPI B p⟩)
@@ -331,7 +297,6 @@ theorem bandProductInv_smooth_XPI :
       (hn.sub contMDiff_const).div_const _⟩
   exact (hfirst.prodMk (contMDiff_snd.comp (contMDiff_bandVal_XPI B))).prodMk htime
 
-/-- **The product diffeomorphism of a band.** -/
 def bandProduct_XPI :
     (Torus × Icc (0 : ℝ) 1) ≃ₘ⟮torusModel.prod (𝓡∂ 1), 𝓡∂ 3⟯ BandPiece_XPI B where
   toFun := bandProductMap_XPI B
@@ -348,9 +313,6 @@ theorem bandProduct_apply_XPI (q : Torus × Icc (0 : ℝ) 1) :
 instance bandConnected_XPI : ConnectedSpace (BandPiece_XPI B) :=
   (bandProduct_XPI B).toHomeomorph.connectedSpace_iff.mp inferInstance
 
-
-/-! ## The inclusion into the annulus carrier -/
-
 local instance carrierCharts_XPI :
     ChartedSpace (EuclideanHalfSpace 3) annulusCircleCarrier.{0}.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) (productSet.{0} 2)
@@ -360,7 +322,6 @@ local instance carrierSmooth_XPI : IsManifold (𝓡∂ 3) ∞ annulusCircleCarri
   change IsManifold (𝓡∂ 3) ∞ (productSet.{0} 2)
   exact inferInstance
 
-/-- The inclusion of a band into the carrier. -/
 def bandToCarrier_XPI (p : BandPiece_XPI B) : annulusCircleCarrier.{0}.Carrier :=
   ⟨p.val, bandSet_subset_XPI B (Subtype.property (p : bandSet_XPI B))⟩
 
@@ -402,7 +363,6 @@ theorem bandToCarrier_mfderiv_XPI (p : BandPiece_XPI B) :
       (bandToCarrier_XPI B p))
     (g := mfderiv (𝓡∂ 3) (𝓡∂ 3) (bandToCarrier_XPI B) p) hcomp hw.1
 
-/-- **The band as a piece of the annulus carrier.** -/
 def bandPiece_XPI : PieceEmbedding annulusCircleCarrier.{0} where
   Piece := BandPiece_XPI B
   map := bandToCarrier_XPI B
@@ -413,7 +373,6 @@ def bandPiece_XPI : PieceEmbedding annulusCircleCarrier.{0} where
 theorem bandPiece_map_XPI : (bandPiece_XPI B).map = bandToCarrier_XPI B :=
   rfl
 
-/-- The image of a band: the carrier points whose radius lies between the two radii. -/
 theorem range_bandPiece_XPI :
     range (bandPiece_XPI B).map =
       {x : annulusCircleCarrier.{0}.Carrier |
@@ -426,8 +385,6 @@ theorem range_bandPiece_XPI :
     refine ⟨(⟨x.val, (mem_bandSet_iff_XPI (B := B) (p := x.val)).mpr hx⟩ : bandSet_XPI B), ?_⟩
     exact Subtype.ext rfl
 
-/-! ## The model boundary and its two ends -/
-
 variable {B} in
 theorem band_boundary_iff_XPI {p : BandPiece_XPI B} :
     (𝓡∂ 3).IsBoundaryPoint p ↔ ‖p.val.1.down‖ = B.r0 ∨ ‖p.val.1.down‖ = B.r1 := by
@@ -435,15 +392,13 @@ theorem band_boundary_iff_XPI {p : BandPiece_XPI B} :
     finrank_planeCircleModel (contMDiff_bandFn_XPI B) 0 (bandFn_regular_XPI B)]
   exact bandProfile_eq_zero_iff_XPI
 
-/-- The end radius of the end `b` (`false = r₀`, `true = r₁`). -/
 def bandEndRadius_XPI (b : Bool) : ℝ := if b then B.r1 else B.r0
 
 theorem bandRadius_iccEnd_XPI (b : Bool) :
-    bandRadius_XPI B (Assembly.iccEnd b) = bandEndRadius_XPI B b := by
-  cases b <;> simp [bandRadius_XPI, bandEndRadius_XPI, Assembly.iccEnd]
+    bandRadius_XPI B (GraphManifold.iccEnd b) = bandEndRadius_XPI B b := by
+  cases b <;> simp [bandRadius_XPI, bandEndRadius_XPI, GraphManifold.iccEnd]
 
-/-- The end slice `b` of the product. -/
-def bandEnd_XPI (b : Bool) (t : Torus) : BandPiece_XPI B := bandProduct_XPI B (t, Assembly.iccEnd b)
+def bandEnd_XPI (b : Bool) (t : Torus) : BandPiece_XPI B := bandProduct_XPI B (t, GraphManifold.iccEnd b)
 
 theorem bandEnd_continuous_XPI (b : Bool) : Continuous (bandEnd_XPI B b) :=
   (bandProduct_XPI B).continuous.comp (continuous_id.prodMk continuous_const)
@@ -459,16 +414,16 @@ theorem bandEnd_range_XPI (b : Bool) :
   · rintro ⟨t, rfl⟩
     exact norm_bandEnd_XPI B b t
   · intro hp
-    have ht : (bandProductInv_XPI B p).2 = Assembly.iccEnd b := by
+    have ht : (bandProductInv_XPI B p).2 = GraphManifold.iccEnd b := by
       apply Subtype.ext
-      change (‖p.val.1.down‖ - B.r0) / (B.r1 - B.r0) = (Assembly.iccEnd b).val
+      change (‖p.val.1.down‖ - B.r0) / (B.r1 - B.r0) = (GraphManifold.iccEnd b).val
       have hp' : ‖p.val.1.down‖ = bandEndRadius_XPI B b := hp
       rw [hp']
       cases b
-      · simp [bandEndRadius_XPI, Assembly.iccEnd]
-      · simp [bandEndRadius_XPI, Assembly.iccEnd, div_self B.sub_ne]
+      · simp [bandEndRadius_XPI, GraphManifold.iccEnd]
+      · simp [bandEndRadius_XPI, GraphManifold.iccEnd, div_self B.sub_ne]
     refine ⟨(bandProductInv_XPI B p).1, ?_⟩
-    change bandProductMap_XPI B ((bandProductInv_XPI B p).1, Assembly.iccEnd b) = p
+    change bandProductMap_XPI B ((bandProductInv_XPI B p).1, GraphManifold.iccEnd b) = p
     rw [← ht]
     exact bandProduct_right_inv_XPI B p
 
@@ -486,10 +441,8 @@ theorem bandEnd_in_boundary_XPI (b : Bool) :
   · exact subset_union_left
   · exact subset_union_right
 
-/-- A base point of the end `b`. -/
 def bandEndPoint_XPI (b : Bool) : BandPiece_XPI B := bandEnd_XPI B b (1, 1)
 
-/-- The slice coordinate of a band point. -/
 def bandCoord_XPI (p : BandPiece_XPI B) : ℝ := (‖p.val.1.down‖ - B.r0) / (B.r1 - B.r0)
 
 theorem continuous_bandCoord_XPI : Continuous (bandCoord_XPI B) :=
@@ -580,16 +533,14 @@ theorem bandEnd_component_XPI (b : Bool) :
   · exact (isPreconnected_range (bandEnd_continuous_XPI B b)).subset_connectedComponentIn
       (mem_range_self (1, 1)) (bandEnd_in_boundary_XPI B b)
 
-/-- **The model face `b` of a band**: the end slice `b` of its product. -/
 def bandModelFace_XPI (b : Bool) : ModelBoundaryFace (bandPiece_XPI B) :=
   ⟨range (bandEnd_XPI B b), bandEndPoint_XPI B b,
     bandEnd_in_boundary_XPI B b (mem_range_self (1, 1)), (bandEnd_component_XPI B b).symm⟩
 
 theorem bandModelFace_val_XPI (b : Bool) :
-    (bandModelFace_XPI B b).1 = range fun t => bandProduct_XPI B (t, Assembly.iccEnd b) :=
+    (bandModelFace_XPI B b).1 = range fun t => bandProduct_XPI B (t, GraphManifold.iccEnd b) :=
   rfl
 
-/-- **The two ends exhaust the model faces of a band.** -/
 theorem bandModelFace_cases_XPI (F : ModelBoundaryFace (bandPiece_XPI B)) :
     F = bandModelFace_XPI B false ∨ F = bandModelFace_XPI B true := by
   obtain ⟨p, hp, hF⟩ := F.property
@@ -610,7 +561,6 @@ theorem bandModelFace_cases_XPI (F : ModelBoundaryFace (bandPiece_XPI B)) :
   · exact Or.inl (key false h)
   · exact Or.inr (key true h)
 
-/-- The ambient image of the end slice `b`: the carrier circle-torus of radius `r_b`. -/
 theorem range_bandEnd_map_XPI (b : Bool) :
     (range fun t => (bandPiece_XPI B).map (bandEnd_XPI B b t)) =
       {x : annulusCircleCarrier.{0}.Carrier | ‖x.val.1.down‖ = bandEndRadius_XPI B b} := by
@@ -633,4 +583,4 @@ theorem range_bandEnd_map_XPI (b : Bool) :
     rw [ht]
     exact Subtype.ext rfl
 
-end GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI

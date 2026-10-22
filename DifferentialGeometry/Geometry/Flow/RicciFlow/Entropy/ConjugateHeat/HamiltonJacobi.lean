@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -68,4 +68,4 @@ theorem perelman_bracket_eq_zero_of_conjugate_density_and_hamilton_jacobi
   simp only [potential_density (Module.finrank ℝ E) hspos, hd] at h
   exact h hHJ
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

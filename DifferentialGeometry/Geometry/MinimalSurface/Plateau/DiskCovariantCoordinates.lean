@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
 
-
-
-
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -20,8 +15,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 theorem diskMapCovariantPartial_chart
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -32,8 +25,6 @@ theorem diskMapCovariantPartial_chart
       fderiv ℝ (fun q => fderiv ℝ F q w) z v +
         chartChristoffelContraction g (U z) (fderiv ℝ F z v) (fderiv ℝ F z w) (F z) :=
   sourceCovariantPartial_chart g hs hU hz v w
-
-
 
 theorem diskMapCovariantPartial_symm
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

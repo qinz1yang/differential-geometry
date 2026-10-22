@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.
 
 noncomputable section
 
-
 open Real
 open scoped RealInnerProductSpace
 

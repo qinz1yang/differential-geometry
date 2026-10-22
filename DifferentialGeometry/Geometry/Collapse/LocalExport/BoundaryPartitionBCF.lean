@@ -4,26 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLandingLND
 import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfHalfChartsBCF
 
-/-!
-# BCF03 G7, first conjunct: the embedded face partition of every component of `∂M₂` (lane S-BCF03b)
-
-`BoundaryGaf02ChainE.bcf03_face_partition_part1_BCF`: for every `x ∈ ∂M₂` an
-`EmbeddedFacePartition_BCF (connectedComponentIn (∂M₂) x)` whose disks are `Y ∩` whole horizontal
-edge fibres over `f₂(H_e)` and whose pieces cover `Y ∩ R_c` (the first conjunct of the frozen
-`bcf03_face_partition_BCF03`), on arbitrary `(Bs, WF v2b, Z, Kc, er)`.
-
-Inputs (all of existing shapes; nothing is a conclusion of this theorem):
-* the numerical premises of F4c (`hrd … hθ`), and F1's call numerics `3βc ≤ β₂`, `β₂ < 10⁻⁶` (hence
-  `β₂ < 1`), `0 ≤ γ ≤ 3/4`, `100(bder + 1)(1 + bcut + cw₀/Σ₀)ΛΔ < 10⁻⁶` (`c₂ < 10⁻⁵` is
-  `C.validity.c_two_lt_E4`); F1 is used ONLY through O-F1's
-  `wholeDiskBoundary_eq_wholeCircleFiber_OF1`;
-* BCF02's five remaining conjuncts `hG6` (G6, text v3.1);
-* the corner record of the circle base with its LABEL CLAUSE `hG6c` (G6c strengthened: named
-  revision candidate for text v3.2, "all labels whose face contains the fibre belong to `L`").
-Everything else is proved on this route: saturation of `∂M₂ ∩ R_c` by whole circle fibres, the half
-charts of the base curve, the finiteness and degrees of the disks, the parametrizations.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +11,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,14 +41,12 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The circle-base corner record with its label clause** (G6c strengthened). -/
 theorem circleCornerRecord_unfold_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     circleFaceSet74 Kc = Sum.elim Kc.edgeFaceSet_BIFc (fun _ => Kc.verticalFace) := by
   funext s
   rcases s with ℓ | u <;> rfl
 
-/-- **BCF03 G7, first conjunct** (see the module docstring for the inputs). -/
 theorem bcf03_face_partition_part1_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -131,7 +109,6 @@ theorem bcf03_face_partition_part1_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
   have hF1' : ∀ y ∈ Bs.base 1, ∀ p ∈ Bs.fibre 1 y, C.toChain.heightRatio p = 4 * Δ →
       Bs.fibre 1 y ∩ {q | C.toChain.heightRatio q = 4 * Δ} =
         Bs.fibre 0 (C.toChain.stageMap 0 p) := fun y hy p hp hT => (hF1 y hy p hp hT).2
-  -- the horizontal label over every point of the base curve
   have hsat1 : ∀ p ∈ frontier Kc.M₂ ∩ Kc.remainder, ∃ ℓ,
       Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' {C.toChain.stageMap 0 p} ⊆
         Kc.edgeFaceSet_BIFc ℓ := by
@@ -147,7 +124,6 @@ theorem bcf03_face_partition_part1_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     rcases s with ℓ | u
     · exact ⟨ℓ, hfib⟩
     · exact C.exists_label_of_vertical_fibre_BCF Kc er hF1' hpBd (hRX hpR) hfib
-  -- saturation of `∂M₂ ∩ R_c` by the whole circle fibres
   have hsat : ∀ p ∈ frontier Kc.M₂ ∩ Kc.remainder, ∀ q ∈ Bs.source 0,
       C.toChain.stageMap 0 q = C.toChain.stageMap 0 p → q ∈ frontier Kc.M₂ ∩ Kc.remainder := by
     intro p hp q hq hqp

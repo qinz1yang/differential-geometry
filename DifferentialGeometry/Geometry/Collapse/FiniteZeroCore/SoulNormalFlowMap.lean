@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulStrictOutward
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
 
-/-!
-# The actual normal-flow map of the soul, with its formulas (LFR46, smooth carrier)
-
-Frozen blueprint master207A, lemma `lem:collapse-finite-normal-flow-map` (LFR46, lines
-28884–28973). For the SAME soul `S`, normal bundle `E = νS` and normal tube `Φ` as in LFR45
-(`exists_soul_strict_outward_tube`), there are `ℓ > 0`, a bounded field `V` (`|V| ≤ 2`), its
-complete flow `ϕ` and a diffeomorphism `e : E → M` fixing the zero section with (LFR46.1)
-
-  `e(s, w) = Φ(s, w)` for `|w| ≤ ℓ`,   `e(s, w) = ϕ_{|w| - ℓ}(Φ(s, ℓ w / |w|))` for `|w| > ℓ`,
-
-`V = ∇d_S` on a neighbourhood of a closed tube annulus `{a ≤ d_S ≤ b}` with `a < ℓ < b`, `V`
-strictly outward from `S` on `{d_S ≥ ℓ/3}`, and (LFR46.2) the point margin `g(V, u) ≤ -1/4` for
-every inward unit minimizing direction `u` to `p` once `d(p, q) ≥ A₂`. The field is chosen before
-the map: `e = normalFlowMap … ϕ ℓ` is built from this `V`.
-
-This is LC54 (`exists_point_outward_normalFlow_data`, `SublevelCore/PointOutwardNormalFlow.lean`)
-run again with its internal facts exported, together with LFR45's strict outward directions and
-tube for the same `S`. As in LC54, no LC21 cone is used (the point margin comes from LC52/LC53).
-
-Scope: SMOOTH metric. The row's `C^{m-3}` statement for a `C^m` metric needs the finite-order
-geodesic flow (LFR01), which this tree does not have. Not delivered: the optional inner profile
-`V = a(d_S) ∇d_S` toward `S` (here `V` near `S` is the PC soul's own outward field; the profile is
-used only by LFR47's identification of `V` in the finite carrier).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -53,10 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **LFR46 (smooth carrier).** One PC soul `S` with LFR45's strict outward directions, a bounded
-smooth field `V` (gradient of `d_S` near the seam, soul-outward on `{d_S ≥ ℓ/3}`, point-outward far
-out), its complete flow `ϕ`, a tube `Φ = normalExp` of radius `ε > ℓ`, and the actual normal-flow
-diffeomorphism `e = normalFlowMap … ϕ ℓ` with its two formulas (LFR46.1). -/
 theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
@@ -131,11 +102,9 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
   have hr : 0 < r := lt_min hr₀ hε
   have hrr₀ : r ≤ r₀ := min_le_left _ _
   have hrε : r ≤ ε := min_le_right _ _
-  -- The soul's own bounded radial field and the LC53 two-target field for the same soul.
   obtain ⟨W₀, hW₀bound, hW₀rad, hW₀out⟩ := hfields r hr hrr₀
   obtain ⟨A₀, A₁, hA₀, hA₀₁, -, X, hXbound, -, hXout⟩ :=
     exists_smooth_outward_field_two_targets (I := I) g hEnorm hsec p hScomp
-  -- A ball containing the tube annulus and `B̄(p, A₁)`, and the cutoff `χ`.
   set T : Set M := {q : M | r / 4 ≤ infDist q S ∧ infDist q S ≤ r / 2} with hTdef
   have hT : IsCompact T :=
     (isCompact_infDist_sublevel g hEnorm hScomp hSne (r / 2)).of_isClosed_subset
@@ -153,7 +122,6 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
       isClosed_closedBall isOpen_ball.isClosed_compl hdisj
   have hχ0 : ∀ q ∈ closedBall p R', χ q = 0 := fun q hq => hχzero.self_of_nhdsSet q hq
   have hχ1 : ∀ q ∉ ball p (R' + 1), χ q = 1 := fun q hq => hχone.self_of_nhdsSet q hq
-  -- The patched field.
   have hsmooth : ContMDiff I I.tangent ∞
       (T% fun q => (1 - χ q) • W₀ q + χ q • X q) :=
     ((contMDiff_const.sub χ.contMDiff).smul_section W₀.contMDiff).add_section
@@ -166,7 +134,6 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
   have hVX : ∀ q, χ q = 1 → V q = X q := by
     intro q hq
     rw [hVapply, hq, sub_self, zero_smul, one_smul, zero_add]
-  -- Norm bound by convexity.
   have hVbound : ∀ q, g.inner q (V q) (V q) ≤ 4 := by
     intro q
     have h0 := (hχrange q).1
@@ -182,7 +149,6 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
     have hW := mul_le_mul_of_nonneg_left (hW₀bound q) h1
     have hX := mul_le_mul_of_nonneg_left (hXbound q).le h0
     nlinarith
-  -- Outward from `S` on `{d_S ≥ r/8}`.
   have hVout : ∀ q : M, r / 8 ≤ infDist q S → ∀ u : TangentSpace I q, g.inner q u u = 1 →
       intrinsicGeodesic g hEnorm q u (infDist q S) ∈ S → g.inner q (V q) u < 0 := by
     intro q hq u hu hend
@@ -200,24 +166,20 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
       rw [hVapply]
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul]
       nlinarith [mul_nonpos_of_nonneg_of_nonpos h1 hW.le]
-  -- Point margin far out.
   have hVpoint : ∀ q, R' + 1 ≤ dist p q → ∀ w ∈ inwardMinimizingDirections (I := I) g hEnorm p q,
       g.inner q (V q) w ≤ -(1 / 4) := by
     intro q hq w hw
     rw [hVX q (hχ1 q (by rw [mem_ball, dist_comm]; linarith))]
     exact hXout q (by linarith) w (Or.inl hw)
-  -- `V` is the gradient of `d_S` on a neighbourhood of the closed annulus `T`.
   have hVgrad : ∀ᶠ q in 𝓝ˢ T, V q = gradientFun g (fun x => infDist x S) q := by
     have hχT : ∀ᶠ q in 𝓝ˢ T, χ q = 0 := hχzero.filter_mono (nhdsSet_mono hTR')
     filter_upwards [hχT, hW₀rad] with q hq hqrad
     rw [hVW₀ q hq]
     exact hqrad
-  -- The complete escape flow of `V`.
   have hr8 : 0 < r / 8 := by positivity
   obtain ⟨ϕ, hϕsmooth, hIntegral, -⟩ := exists_complete_infDist_escape_flow g hEnorm hScomp hSne
     V 2 (by norm_num) (fun q => by simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using hVbound q)
     hr8 hVout
-  -- The PC normal-flow gluing with this field.
   let ℓ := 3 * r / 8
   let δ := r / 16
   have hℓ : 0 < ℓ := by dsimp only [ℓ]; positivity

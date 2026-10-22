@@ -6,7 +6,7 @@ noncomputable section
 
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 
@@ -42,4 +42,4 @@ theorem mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale
   simpa only [ENNReal.toReal_ofReal
     (mul_nonneg hkappa.le (pow_nonneg B.radius_pos.le _))] using hreal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

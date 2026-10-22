@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefi
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
 
-/-!
-# BCG07 F3, step Z4 (part 2): smoothness of the linearized definer on `W` and the regularity input
-of the retained ratio on the enhanced chain (lane B-BCG-ROWS)
-
-On `C : BoundaryGaf02ChainE DP …` (register `C.std`, A3c): the inputs of the ported ZSP02 kernel as
-light standalone lemmas (`T_ge_one_BGR`, `delta_zero_lt_E_BGR`, `e_lt_E_BGR`,
-`contMDiff_zeroBindMap_E_BGR`, `contMDiff_cgpGlobalMap_E_BGR`, `derivConstTwo_lt_BGR` (A3c's
-`H₂`, made nonnegative, `< 1/100`), `zeroBind_hder_E_BGR`), and
-
-* **`zeroRatio_regular_BGR`**: the retained ratio `u_k/v_k − 2/5` of `f = pr_int ∘ C.E ∘ val` has
-  nonzero differential on ZSP02's face set (ported `zsp_defining_ZSP35_BGR`);
-* `contMDiff_zspDefiner_E_BGR`, `tsupport_zspDefiner_sub_BGR` (support of `H_k − 1/2` in the closed
-  `ĝ`-ball `B̄(c_k, (1/2 + e)R_k)`);
-* **`contMDiff_zeroDefinerW_BGR`**: G16's linearized definer `zeroDefinerW_BGR` is smooth on ALL of
-  `W` (zero extension from the compact `val '' B̄_ĝ`, `(W°, ĝ)` proper).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,24 +42,20 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- `1 ≤ T` from the register (`1 ≤ Δ`, `1600·10⁶Δ ≤ T`). -/
 theorem T_ge_one_BGR : 1 ≤ T := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, -, hT, -⟩ := C.std
   nlinarith only [hT, hΔ]
 
 include C in
-/-- `δ₀ = 200c₂/T < 1/1000` on the enhanced chain. -/
 theorem delta_zero_lt_E_BGR : 200 * c 2 / T < 1 / 1000 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, -, hT, -⟩ := C.std
   exact C.toChain.delta_zero_lt_BGR hΔ hT
 
 include C in
-/-- `e < 1/40` from the register. -/
 theorem e_lt_E_BGR : e < 1 / 40 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, he, -⟩ := C.std
   exact he
 
-/-- The kernel input map `pr_int ∘ C.E ∘ val` is smooth (register `C.std`). -/
 theorem contMDiff_zeroBindMap_E_BGR :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²)) ∞
       C.toChain.zeroBindMap_BGR := by
@@ -84,7 +63,6 @@ theorem contMDiff_zeroBindMap_E_BGR :
   exact C.toChain.contMDiff_zeroBindMap_BGR hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he10
 
 include C in
-/-- The ported CGP01 map of the active family is smooth on `W°` (register `C.std`). -/
 theorem contMDiff_cgpGlobalMap_E_BGR :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -103,7 +81,6 @@ theorem contMDiff_cgpGlobalMap_E_BGR :
   exact S.contMDiff_interiorMapOn_BAUGP hΛ hΔ0 hμ hτ hΔΛ (by linarith only [he10])
 
 include C in
-/-- A3c's stage-three constant `H₂` (GAF01's `d₂`), made nonnegative, is `< 1/100`. -/
 theorem derivConstTwo_lt_BGR :
     max ((5 / 3 * Ξ 2 * Sg 2 + (1 + Ξ 2) * c 1) * bcut * (bder + c 1) + Ξ 2 * (bder + c 1) +
       eg 2 + 2 * c 1) 0 < 1 / 100 := by
@@ -111,7 +88,6 @@ theorem derivConstTwo_lt_BGR :
   exact (max_lt hN.2.2.2.2.2.2.2.2.2.2.2.2.2 C.toChain.c_two_pos_BCG6K).trans
     (C.validity.c_two_lt.trans (by norm_num))
 
-/-- **The `hder` input with the explicit constant `H₂`** (A3c + G18). -/
 theorem zeroBind_hder_E_BGR :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -127,8 +103,6 @@ theorem zeroBind_hder_E_BGR :
   C.zeroBind_hder_of_BGR (le_max_right _ _) fun p v => (C.deriv_lt_two_BAUGD p v).trans
     (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))
 
-/-- **The retained ratio `u_k/v_k − 2/5` of `f = pr_int ∘ C.E ∘ val` has nonzero differential on
-ZSP02's face set** (ported `zsp_defining_ZSP35_BGR` with the chain's inputs). -/
 theorem zeroRatio_regular_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -159,7 +133,6 @@ theorem zeroRatio_regular_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     hεr C.e_lt_E_BGR).elim
       fun _ hO => hO.2.2.2
 
-/-- ZSP02's linearized definer of `f = pr_int ∘ C.E ∘ val` is smooth on `W°`. -/
 theorem contMDiff_zspDefiner_E_BGR (k : S.ZeroIdx_BAUGC) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -195,8 +168,6 @@ private theorem tsupport_sub_half_subset_closedBall_of_radial_BGR
     rw [inv_mul_lt_iff₀ hR] at h3
     simpa only [mul_comm] using h3.le
 
-/-- **The support of `H_k − 1/2` lies in the closed `ĝ`-ball `B̄(c_k, (1/2 + e)R_k)`** (`H_k = 1/2`
-where `η_k ≥ 1/2`, LC30's `|η_k − d(·, c_k)/R_k| < e`). -/
 theorem tsupport_zspDefiner_sub_BGR (k : S.ZeroIdx_BAUGC) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -224,8 +195,6 @@ theorem tsupport_zspDefiner_sub_BGR (k : S.ZeroIdx_BAUGC) :
   rw [zspPsi_eq_high_ZSP35 hx.le,
     zspChi_eq_zero_ZSP35 (Or.inr (by linarith only [hx])), zero_mul, add_zero]
 
-/-- **The linearized defining function is smooth on `W`** (zero extension of `H_k − 1/2` from the
-compact `val '' B̄_ĝ(c_k, (1/2 + e)R_k)`; `(W°, ĝ)` is proper). -/
 theorem contMDiff_zeroDefinerW_BGR (k : S.ZeroIdx_BAUGC) :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (C.toChain.zeroDefinerW_BGR k) := by
   let _ := inducedMetricSpace S.completion.metric
@@ -246,7 +215,6 @@ theorem contMDiff_zeroDefinerW_BGR (k : S.ZeroIdx_BAUGC) :
     (fun x hx => mem_image_of_mem _ (C.tsupport_zspDefiner_sub_BGR k hx))
     ((C.contMDiff_zspDefiner_E_BGR k).sub contMDiff_const).contMDiffOn
   exact contMDiff_const.add hext
-
 
 end BoundaryGaf02ChainE
 

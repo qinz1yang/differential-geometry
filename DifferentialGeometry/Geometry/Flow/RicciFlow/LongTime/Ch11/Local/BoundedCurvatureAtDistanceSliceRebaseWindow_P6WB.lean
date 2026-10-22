@@ -1,31 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceRebase_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffersWindow_P6WB
 
-/-!
-# P6WIN-B G2：`Slice:246`（rebase chain）的时间窗形（`_P6WB`）
-
-P6CON G2b 窗口 spine 的 B 段补件：`SLT:45/249_P6L` 的 `hgrad` 只经 `exists_rebase_chain_P6L`（再经
-`CB:84` 静态版、`TSB:27`）求值 ⇒ 要让 SLT 窗口版的 `hgrad` 也是窗口形，rebase chain 需窗口版：
-`U` 后加 `(c : ℝ) (hc : c < T)`，`hgradient` 加 guard `c ≤ t →`，叶子换
-`ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static_window_P6WB`
-（`ChainBuffersWindow_P6WB`）。
-`hU`（生成形成员前提）与结论逐字；私有引理（`Slice:229,237`）复制为 `_P6WB`。
-注：`c < T` 是唯一要求——`hgradient` 只在 `t → T⁻` 求值（`TSB:27` 的 `∀ᶠ t in 𝓝[<] T`），
-所以窗口可取任意靠近 `T` 的 `c`。
-consumer：`exists_rebase_chain_P6L`（全 slab 形）⇐ 窗口形取 `c = a`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -46,8 +32,6 @@ private theorem div_ceil_lt_P6WB {ℓ r₀ : ℝ} (hr₀ : 0 < r₀) :
   push_cast
   nlinarith
 
-/-- **`_P6WB`（`Slice:246` rebase chain 窗口形）**：`hgradient` 只在窗口 `[c, T)` 内要（guard
-`c ≤ t`，窗口起点 `c < T` 在 `U` 之后给出；只传给 `CB:84` 静态窗口形）。其余前提、结论、证明体逐字。 -/
 theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_window_P6WB {P : OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)
     (U : Set P.Carrier) (c : ℝ) (hc : c < T)
@@ -146,10 +130,4 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_window_P6WB {P : Orien
       rw [← hNcdef] at h
       linarith
 
-/-- consumer：`exists_rebase_chain_P6L`（全 slab `hgradient`）⇐ 窗口形（`c = a`）。 -/
-example : type_of% @OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L.{0} := by
-  intro P a T A Cgrad q hq U hgradient
-  exact A.exists_rebase_chain_window_P6WB Cgrad hq U a A.lt
-    (fun y hy t ht _ => hgradient y hy t ht)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

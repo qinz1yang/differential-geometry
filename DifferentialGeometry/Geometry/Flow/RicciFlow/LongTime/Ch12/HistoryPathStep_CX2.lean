@@ -5,17 +5,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A concrete constructor for the preceding state. The only event input
-is the single-surgery path lifting theorem, separately proved from records. -/
 theorem pathState_prepend_CX2 {H : ObservedHistory.{u}}
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y x : (H.stageAt t).Carrier}
     {Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y}
@@ -134,4 +132,4 @@ theorem pathState_prepend_CX2 {H : ObservedHistory.{u}}
       have hp := htail k.castSucc hik (k.castSucc_lt_succ.le.trans hl)
       exact (terminalRmNormSq_congr_CX2 H k _ _ hp).trans_le (S.seams k hik hl)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

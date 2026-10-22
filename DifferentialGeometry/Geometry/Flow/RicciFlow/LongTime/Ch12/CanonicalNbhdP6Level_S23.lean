@@ -3,25 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerRi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 
-/-!
-# CH12-S23 / K3, group L: static lemmas
-
-* `scalar_neg_of_defect_S23`: normalised Ricci defect `< 1` forces negative scalar curvature.
-* `exists_level_point_S23`: intermediate value along the (path-connected) ball.
-* `seed_of_witness_S23`: a (non-round) canonical witness at `z` gives a normalised seed of constants
-  depending only on `(ε, C₁, C₂, t R(z))`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Static
@@ -49,7 +40,6 @@ theorem scalar_neg_of_defect_S23 (g : SmoothRiemannianMetric ThreeModel M) (p : 
 
 end Static
 
-/-- Intermediate value along a Riemannian ball. -/
 theorem exists_level_point_S23 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p y : M) {r c : ℝ} (hr : 0 < r)
@@ -66,10 +56,8 @@ theorem exists_level_point_S23 {M : Type*} [TopologicalSpace M] [ChartedSpace Th
   obtain ⟨z, hz, hzc⟩ := this
   exact ⟨z, hz, hzc, hpc.isConnected.isPreconnected.subset_connectedComponent hpm hz⟩
 
-/-- A canonical witness at `z` gives a normalised seed of radius `b`, provided
-`b² C₂ (t R(z)) ≤ 1` and the ball-volume constant `κ` of the witness is available. -/
 theorem seed_of_witness_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} (s : RegularSlice F.observation)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} (s : RegularSlice F.observation)
     (z : s.stage.Carrier) (W : SpatialCanonicalWitness s.metric ε C1 C2 z) {κ b : ℝ}
     (hκ : ∀ r : ℝ, 0 < r → r ^ 4 * normSq0S s.metric z 4 (metricRm04At s.metric z) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤ ballVolume s.metric z r)
@@ -113,4 +101,4 @@ theorem seed_of_witness_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
         have h0 : 0 ≤ ρ ^ 2 * C2 * Q := by positivity
         nlinarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

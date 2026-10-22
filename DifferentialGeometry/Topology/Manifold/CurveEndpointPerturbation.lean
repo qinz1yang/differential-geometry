@@ -248,5 +248,4 @@ theorem exists_contMDiff_two_endpoint_perturbation
     · simpa only [gammaRev, neg_neg] using hleftCenter (-s)
     · exact hrightCenter s
 
-
 end DifferentialGeometry.Geometry

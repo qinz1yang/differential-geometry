@@ -3,25 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StageGlue_S110
 
 set_option autoImplicit false
 
-/-!
-# CH12-S132 / G3c (K-level): the `Ioo` datum from the `Ico` datum, keeping `K` and `b`
-
-`ioo_of_ico_S132` is `hlift_Ioo_core_S89` at `α r := (K.stage (K.activeStage r)).Carrier` and the target
-family `y r _ q := ψ_r (φ q)` of the given datum itself: the output is an `Ioo` datum `(a' < t, same b)` whose
-lifts agree pointwise (`Eq`, not only `HEq`) with those of the input datum on the window `[t, 2t]`.
-(The F-level bridge `hlift_Ioo_of_Ico_S89` forgets that `n` and `b` are unchanged, hence is not used.)
-`defect_pt_eq_S132` : the vector-defect clause is invariant under equality of the base point.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -76,4 +66,4 @@ theorem ioo_of_ico_S132 {X : Type*} [TopologicalSpace X]
   exact ⟨first', last', ordered', a', ha', stages', φ', hφ', fun r hr hr0 hrI p hp =>
     eq_of_heq (hheq' r hr hrI p hp)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

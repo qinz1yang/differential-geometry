@@ -338,7 +338,6 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_h2_sub_le_of_isCompact
   simpa only [hn] using
     exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact g 1 F hF hU hK hKU R
 
-
 theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -425,7 +424,6 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
       apply mul_le_mul_of_nonneg_left _ hH
       nlinarith [mul_nonneg hV hN]
     _ = (H * (V + Q)) * (1 + N) := by ring
-
 
 theorem exists_norm_ccTensorToHs_scalarCompOn_h2_le_of_h1_bound
     {ι : Type*} [Fintype ι]

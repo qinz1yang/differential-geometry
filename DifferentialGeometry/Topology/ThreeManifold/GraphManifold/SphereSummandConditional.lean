@@ -1,22 +1,9 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
 
-/-!
-# Prime summands of graph manifolds, conditionally on structure and uniqueness
-
-A prime summand `P` of a closed oriented `3`-manifold `M` with a raw graph presentation has a raw
-graph presentation, provided two classical inputs: every such `M` is an oriented connected sum of
-prime factors with raw graph presentations (`GraphPrimeStructure`), and the non-sphere prime
-factors of an oriented connected sum decomposition are unique up to oriented diffeomorphism
-(`PrimeDecompositionUnique`), together with a raw graph presentation of the standard sphere. If
-`P` is a sphere the presentation of the sphere is transported. Otherwise, after removing sphere
-factors, `P` followed by the non-sphere prime factors of the remaining summands is a second
-decomposition of `M`, so `P` is orientedly diffeomorphic to a factor of the given structure.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 universe u
@@ -61,12 +48,12 @@ theorem exists_nonsphere_finiteConnectedSum (L : List (ConnectedClosedOrientedMa
 
 end DifferentialGeometry.Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def GraphPrimeStructure : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{u} 3), RawGraphPresentation (NoCuts.carrier M) →
     ∃ L : List (ConnectedClosedOrientedManifold.{u} 3),
-      (∀ Q ∈ L, GC.Endpoint.IsPrime Q ∧
+      (∀ Q ∈ L, DifferentialGeometry.Topology.ThreeManifold.IsPrime Q ∧
         Nonempty (RawGraphPresentation (NoCuts.carrier Q))) ∧
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (finiteConnectedSum L).toClosedOrientedManifold M.toClosedOrientedManifold)
@@ -74,9 +61,9 @@ def GraphPrimeStructure : Prop :=
 def PrimeDecompositionUnique : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
     (L K : List (ConnectedClosedOrientedManifold.{u} 3)),
-    (∀ Q ∈ L, GC.Endpoint.IsPrime Q ∧
+    (∀ Q ∈ L, DifferentialGeometry.Topology.ThreeManifold.IsPrime Q ∧
       ¬ Nonempty (Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)) →
-    (∀ Q ∈ K, GC.Endpoint.IsPrime Q ∧
+    (∀ Q ∈ K, DifferentialGeometry.Topology.ThreeManifold.IsPrime Q ∧
       ¬ Nonempty (Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)) →
     ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum L).toClosedOrientedManifold M.toClosedOrientedManifold →
@@ -89,8 +76,8 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_unique
     (hS : GraphPrimeStructure.{u}) (hU : PrimeDecompositionUnique.{u})
     (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
     {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : GC.Topology.SphereSummand M P)
-    (hP : GC.Endpoint.IsPrime P) :
+    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
+    (hP : DifferentialGeometry.Topology.ThreeManifold.IsPrime P) :
     Nonempty (RawGraphPresentation (NoCuts.carrier P)) := by
   by_cases hsph :
       Nonempty (P.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)
@@ -135,9 +122,9 @@ theorem rawGraphPresentation_of_sphere_summand_of_assumptions
     (hS : GraphPrimeStructure.{u}) (hU : PrimeDecompositionUnique.{u})
     (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
     {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : GC.Topology.SphereSummand M P)
+    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
     (hP : IsPrime P) :
     Nonempty (RawGraphPresentation (NoCuts.carrier P)) :=
   rawGraphPresentation_of_sphere_summand_of_structure_of_unique hS hU G₀ G S hP
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

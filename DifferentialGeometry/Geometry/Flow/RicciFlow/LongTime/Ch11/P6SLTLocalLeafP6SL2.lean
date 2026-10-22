@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistoryS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalCurvatureDerivativeBoundsWindow_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.ParabolicTerminalBallFlowWindow_P6WA
 
-/-!
-# hTPloc 逐层孪生 · 叶子层：HSIC:183 起点球版 + 直接窗口调用者（O-CH11-SLTLOCAL2-B G1，后缀 `_P6SL2`）
-
-背景（state-O-CH11-SLTLOCAL "R-C11-19 Q4"）：TP 窗口引理
-`exists_normalized_scalar_bound_of_chain_traces_window_P6WB`（P6WB:408）的五条导数消费路线全部终于
-HSIC:183 `exists_backwardSurvivorIncomingFootprint_curvature_bound_window_P6WA` 的
-reciprocal-Lipschitz 叶子（→ BTR:139 `inv_max_scalar_sub_incoming_terminal_le_on_time_window`），
-且 HSIC 只在 footprint `K` 的 trace 点上用 `hbound`、
-终端时刻 = `s`（= TP 的 `time i`）。本文件给坏点尺度局部合同（`hTPloc` 的 guard
-`(time i − t)·max(q i, R(time i, z)) ≤ c i`）在叶子层的孪生：
-* guard 统一形：`(s − t) * max q (Rt z) ≤ cg`，`Rt : (H.stage last).Carrier → ℝ` = 终端 scalar（TP 处
-  `fun z => (A i).flow.scalar (time i) z`，与 `metricScalarAt (endpointTerminalLimitMetric).metric`
-  同值）；
-* HSIC:183 孪生：新前提 `hRt : ∀ x ∈ K, Rt x.val ≤ 2Q`（起点界，只在 `K` 上）+ `hcg : 2Q(s − c) ≤ cg`；
-* 直接窗口调用者 HSID / TCDB / HSID2 / PTBF:110 / PTBF:225 的孪生：新前提
-  `hRt : ∀ y ∈ K, Rt y.val ≤ metricScalarAt L.metric y` + 预算（`2θ ≤ cg`；HSID2 `2Aθ ≤ cg`；PTBF:110
-  `2Q(s − c) ≤ cg`）。
-证明模式（全部 PROVED，无 binder）：叶子窗口已是 `s − θ/Q′`（或给定 `c`），故取起点球
-`U′ := U ∩ {Rt ≤ 2Q′}` 重调原引理（`K ⊆ U′` 由 `hRt` + `hscalar`），guard 由
-`guard_le_of_start_bound_P6SL2`：`t ≥ c` ⇒ `(s − t)·max(q, Rt z) ≤ (s − c)·2Q′ ≤ cg`。原文件不改；上层
-（TTC / TTC2 / Cone / Cone2 / Cone3，窗口 `a`、`Q(s − a) → ∞`）的孪生见 G2，在其叶子调用处付 `cg := c n`
-（`c n → ∞` 故 eventually `≥ 2Aθ`）。consumer：文末 example（孪生 ⇒ 原引理，取 `Rt := 0`）。
-生成器 `build-logs/scratch/O-CH11-SLTLOCAL2-B/gen1.py`（从 tracked 文本 assert 替换）。**不声称 J10 已去。**
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,10 +12,8 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-- guard 付法（`_P6SL2`）：`0 < q ≤ Q`、起点界 `Rz ≤ 2Q`、`c ≤ t`、`c ≤ s`、预算 `2Q(s − c) ≤ cg` ⇒
-坏点尺度 guard `(s − t)·max(q, Rz) ≤ cg`。 -/
 theorem guard_le_of_start_bound_P6SL2 {q Q Rz s c t cg : ℝ} (hq : 0 < q) (hqQ : q ≤ Q)
     (hRz : Rz ≤ 2 * Q) (hct : c ≤ t) (hcs : c ≤ s) (hcg : 2 * Q * (s - c) ≤ cg) :
     (s - t) * max q Rz ≤ cg := by
@@ -52,35 +25,31 @@ theorem guard_le_of_start_bound_P6SL2 {q Q Rz s c t cg : ℝ} (hq : 0 < q) (hqQ 
     _ = 2 * Q * (s - c) := by ring
     _ ≤ cg := hcg
 
-/-- 叶子窗口预算（`_P6SL2`）：窗口 `s − θ/Q`、起点界 `2·(A·Q)` ⇒ `2(AQ)·(θ/Q) = 2Aθ`。 -/
 theorem window_budget_P6SL2 {s θ Q A cg : ℝ} (hQ : 0 < Q) (h : 2 * (A * θ) ≤ cg) :
     2 * (A * Q) * (s - (s - θ / Q)) ≤ cg := by
   have heq : 2 * (A * Q) * (s - (s - θ / Q)) = 2 * (A * θ) := by field_simp; ring
   rw [heq]
   exact h
 
-/-- 叶子窗口预算（`_P6SL2`，`A = 1`）：`2Q·(θ/Q) = 2θ`。 -/
 theorem window_budget_one_P6SL2 {s θ Q cg : ℝ} (hQ : 0 < Q) (h : 2 * θ ≤ cg) :
     2 * Q * (s - (s - θ / Q)) ≤ cg := by
   have heq : 2 * Q * (s - (s - θ / Q)) = 2 * θ := by field_simp; ring
   rw [heq]
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-/-- 局部实例（同 P6WA 文件的 private local instance；命名以便审计覆盖）。 -/
 local instance sigmaCompactSpace_terminalRegularOpen_P6SL2 :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- 局部实例（同 P6WA 文件的 private local instance；命名以便审计覆盖）。 -/
 local instance sigmaCompactSpace_footprint_P6SL2 (K : Set G.terminalRegularOpen) :
     SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
@@ -95,14 +64,6 @@ local instance sigmaCompactSpace_footprint_P6SL2 (K : Set G.terminalRegularOpen)
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
-/-- **HSIC:183 起点球版（`_P6SL2`，PROVED）**。原引理
-`ObservedHistory.exists_backwardSurvivorIncomingFootprint_curvature_bound_window_P6WA`
-（`Local/HistorySurvivorIncomingCurvatureWindow_P6WA.lean:183`）→ 孪生：`hbound` 从 "整个 `U`、窗口 `c`" 形
-改为多一句坏点尺度 guard `(s − t) · max q (Rt z) ≤ cg`（`s` = 终端时刻 = TP 的 `time i`，`Rt` = 终端 scalar，
-TP 处取 `fun z => (A i).flow.scalar (time i) z`）。新前提只两条：起点界 `hRt : ∀ x ∈ K, Rt x.val ≤ 2Q`
-（只在 footprint `K` 上）与预算 `hcg : 2Q(s − c) ≤ cg`。guard 付法：原证明只在 `x ∈ K` 的 trace 点上用
-`hbound`，故取 `U′ := U ∩ {Rt ≤ 2Q}`（起点球）重调原引理；`t ≥ c` 时
-`(s − t)·max(q, Rt z) ≤ (s − c)·2Q ≤ cg`（`q ≤ Q`）。结论逐字。 -/
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_loc_P6SL2
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
@@ -156,13 +117,6 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_loc_P6SL
       (guard_le_of_start_bound_P6SL2 hq hqQ hz.2 hct hcs.le hcg))
     hfinal hpinch hpinchFinal hscalar htrace hc hcs htime
 
-/-- **HSID 起点球版（`_P6SL2`，PROVED）**。原引理
-`ObservedHistory.curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_P6WA`
-（`Local/HistorySurvivorIncomingDerivativesWindow_P6WA.lean:49`，HSIC:183 的直接调用者）→ 孪生：`hbound`
-多 guard `(s − t)·max q (Rt z) ≤ cg`；窗口已是叶子窗口 `s − θ/Q`，`K` = 终端球 `B̄_L(x, r/√Q)`。
-guard 付法：`hRt : Rt ≤ metricScalarAt L.metric` 于 `K` 上 + `hscalar`（`R ≤ 2Q`）⇒
-`U′ := U ∩ {Rt ≤ 2Q}` 含 `K`；
-`(θ/Q)·2Q = 2θ ≤ cg`（预算 `hcg`）。结论逐字。 -/
 theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_loc_P6SL2
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r q Q θ : ℝ} {C : ℝ≥0}
@@ -212,11 +166,6 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_loc_P
       (guard_le_of_start_bound_P6SL2 hq hqQ hz.2 hct hcs (window_budget_one_P6SL2 hQpos hcg)))
     hfinal hpinch hpinchFinal hscalar htrace hc htime
 
-/-- **TCDB 起点球版（`_P6SL2`，PROVED）**。原引理
-`curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window_P6WA`
-（`Local/TerminalCurvatureDerivativeBoundsWindow_P6WA.lean:28`）→ 孪生：`hbound` 多 guard
-`(s − t)·max q (Rt z) ≤ cg`；窗口 `s − θ/Q`，`K = B̄_L(x, (a + r)/√Q)`。guard 付法同 HSID
-（`U′ := U ∩ {Rt ≤ 2Q}`、`2θ ≤ cg`）。结论逐字。 -/
 theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window_loc_P6SL2
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {a r q Q θ : ℝ} {C : ℝ≥0}
@@ -267,12 +216,6 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
       (guard_le_of_start_bound_P6SL2 hq hqQ hz.2 hct hcs (window_budget_one_P6SL2 hQpos hcg)))
     hfinal hpinch hpinchFinal hscalar htrace hc htime
 
-/-- **PTBF:110 起点球版（`_P6SL2`，PROVED）**。原引理
-`ObservedHistory.exists_parabolically_controlled_incoming_terminal_ball_window_P6WA`
-（`Local/ParabolicTerminalBallFlowWindow_P6WA.lean:110`，κ 体积下界路线的叶子）→ 孪生：`hbound` 多 guard
-`(s − t)·max q (Rt z) ≤ cg`；`K = B̄_L(x, r)`，窗口 `c`。guard 付法：`U′ := U ∩ {Rt ≤ 2Q}`
-（`hRt` + `hscalar`），
-预算 `2Q(s − c) ≤ cg`。结论逐字。 -/
 theorem exists_parabolically_controlled_incoming_terminal_ball_window_loc_P6SL2
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
@@ -343,11 +286,6 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_window_loc_P6SL2
       (guard_le_of_start_bound_P6SL2 hq hqQ hz.2 hct hcs hcg))
     hfinal hpinch hpinchFinal hscalar htrace hc hcs htime hρ hρr hwindow hscale
 
-/-- **PTBF:225 起点球版（`_P6SL2`，PROVED）**。原引理
-`ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_P6WA`
-（`Local/ParabolicTerminalBallFlowWindow_P6WA.lean:225`；Cone:205 调用处）→ 孪生：`α` 同原引理（在历史之前取），
-`hbound` 多 guard `(s − t)·max q (Rt z) ≤ cg`（`∀ Rt cg` 紧随 `q ≤ Q`），新前提 `Rt ≤ metricScalarAt` 于
-`B̄_L(x, r)` 上 + `2θ ≤ cg`。guard 付法同 HSID。结论逐字。 -/
 theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_loc_P6SL2
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
@@ -431,11 +369,6 @@ variable {E XH M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
   [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **HSID2 起点球版（`_P6SL2`，PROVED；第二层 blow-up 叶子）**。原引理
-`ObservedHistory.curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_P6WA`
-（`Local/HistorySurvivorIncomingDerivatives2Window_P6WA.lean:49`）→ 孪生：`hbound` 多 guard
-`(s − t)·max q (Rt z) ≤ cg`；窗口 `s − θ/Q`，起点界 `R ≤ 2·(A·Q)`（`Q` = 第二层基点尺度 `Q₂`）。guard 付法：
-`U′ := U ∩ {Rt ≤ 2AQ}`（`hRt` + `hscalar`），`(θ/Q)·2AQ = 2Aθ ≤ cg`——深度绑在起点自身尺度 `1/Q`。结论逐字。 -/
 theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_loc_P6SL2
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
@@ -504,34 +437,8 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_l
       (guard_le_of_start_bound_P6SL2 hq hqQ hw.2 hct hcs (window_budget_P6SL2 hQpos hcg)))
     hfinal hpinch hpinchFinal hscalar htrace hc htime
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-universe u in
-open ObservedHistory in
-/-- consumer（sanity）：HSIC 孪生 ⇒ HSIC:183 原引理（取 `Rt := 0`、`cg := 2Q(s − c)`；guard 丢弃）——
-孪生不弱于树内已证叶子。 -/
-example : type_of%
-    @ObservedHistory.exists_backwardSurvivorIncomingFootprint_curvature_bound_window_P6WA.{u} := by
-  intro H first last hle s G L hinit K U hKU c q Q C hq hqQ Phi hPhi hbound hfinal hpinch
-    hpinchFinal hscalar htrace hc hcs htime
-  exact H.exists_backwardSurvivorIncomingFootprint_curvature_bound_window_loc_P6SL2 first last hle
-    G L hinit K U hKU hq hqQ hPhi (fun _ => 0)
-    (fun j hf hl z hz A t ht hct _ => hbound j hf hl z hz A t ht hct) hfinal hpinch hpinchFinal
-    hscalar htrace (fun _ _ => by linarith) le_rfl hc hcs htime
-
-universe u in
-open ObservedHistory Classical in
-/-- consumer（sanity）：HSID 孪生 ⇒ HSID 原引理（`Rt` 取终端 scalar 本身，`cg := 2θ`）。 -/
-example : type_of%
-    @curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_P6WA.{u} := by
-  intro H first last hle s G L hinit x r q Q θ C hr hq hqQ hQ hθ hcompact U hKU Phi hPhi hbound
-    hfinal hpinch hpinchFinal hscalar htrace hc htime
-  exact H.curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_loc_P6SL2 first last
-    hle G L hinit x hr hq hqQ hQ hθ hcompact U hKU hPhi
-    (fun z => if h : z ∈ G.terminalRegularOpen then metricScalarAt L.metric ⟨z, h⟩ else 0)
-    (fun j hf hl z hz A t ht hct _ => hbound j hf hl z hz A t ht hct) hfinal hpinch hpinchFinal
-    hscalar htrace (fun y _ => le_of_eq (by simp [y.property])) le_rfl hc htime
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter DifferentialGeometry
@@ -12,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -46,4 +45,4 @@ theorem exists_pointed_limit_of_original_finite_curvature_bounds
       (metricRm04At (g i) y)) ≤ A R := hcurv R hR i 0 (Nat.zero_le K) y hy'
   exact sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le (g i) y hzero
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedCone_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone3Window_P6WA
 
-/-!
-# L6-B 窗口版：`BoundedCurvatureAtDistanceTracedCone:182 / 380 / 493` 与 `of_radius`（`_P6WA`）
-
-P6WIN 接口约定：`TC:217 / 444 / 575 / 900`（`_P6L` 文件行号）的时间窗形。序列层 `U` 后加
-`(a : ℕ → ℝ) (ha : ∀ i, a i < time i)`，`hqQ` 后加
-`hQa : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * (time i - a i)) atTop atTop`
-（坑 F5）；`hderiv` / `hfinal` / `htested`（`hts` 后）guard `a i ≤ t →`，pinching 取
-`Ico … ∩ Ici (a i)`。
-* TC:182：调 `Cone:365` 窗口版，`c m = a (f (k m))`，`hQc` 由 `Q₂ m ≥ Q (f (k m))`、`a i < time i`、
-  `hQa ∘ (f ∘ k)` 得（`tendsto_atTop_mono`）；`TC:89`（`final_slab_scalar_buffer_…_P6L`）无 hderiv /
-  hfinal，原样复用；
-* TC:380 / TC:493 / `of_radius`：逐层传 `(a, ha, hQa)`；桥 `eventually_unit_ball_subset_of_radius_P6L` 无
-  窗口前提，原样复用。
-结论逐字，证明体照抄 `_P6L`。consumer：四个 `_P6L` 由窗口版推回（`exists_window_start_P6WA`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,9 +10,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -86,7 +70,6 @@ private theorem isCompact_closedBall_of_lt_dist_puncture_window_P6WA {W : Type*}
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
 
-/-- 尺度单调：`a ≤ b` ⇒ `B_{b·g}(p, r) ⊆ B_{a·g}(p, r)`（`edistOf_scale`）。 -/
 private theorem riemannianBallOf_scaleMetric_subset_of_le_window_P6WA {N : Type*}
     [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -101,9 +84,6 @@ private theorem riemannianBallOf_scaleMetric_subset_of_le_window_P6WA {N : Type*
   gcongr
 
 open RetainedCoreHistory in
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`exists_local_backward_limit_at_final_slab_end_of_trace_chains`（TC:182）。
-改动见文件头（`U` 后 `a`、`ha`，`hqQ` 后 `hQa`，guard `a i ≤ t`）。结论逐字。 -/
 theorem
     RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_trace_chains_window_P6WA
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -335,9 +315,6 @@ theorem
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
 open RetainedCoreHistory in
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`exists_local_backward_limit_at_final_slab_end_of_eventual_traces`（TC:380）。
-窗口量同 TC:182。结论逐字。 -/
 theorem
     RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces_window_P6WA
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -523,9 +500,6 @@ private theorem scalar_rescaled_distance_bounds_window_P6WA {R A c B d : ℝ}
     exact Real.le_sqrt_of_sq_le hup
 
 open RetainedCoreHistory in
-/-- **`_window_P6WA`**：`_P6L`（接口 #14 核心形）的时间窗版；原
-`final_slab_punctured_cone_end_exclusion_of_trace_chains`（TC:493）。
-窗口量同 TC:182。结论逐字。 -/
 theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_window_P6WA
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -765,10 +739,6 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
 
 namespace RetainedCoreHistory
 
-/-- **`_window_P6WA`（TP:97 约定的 `Rad` 形，供 TP:55）**：TC:493 窗口版加 `Rad`、
-`hU : ∀ i, ∀ y ∈ B_{Q i·L i}(x i, Rad), y.val ∈ U i`（`hqQ` 后）、极限半径
-`hradial : ∀ z : Pl.M, d(base, z) < rho`（TL:47_P6L 的输出形）与 `hRad : rho + 2 ≤ Rad`；
-xW unit-ball 前提由桥 `eventually_unit_ball_subset_of_radius_P6L` 供给。 -/
 theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_window_P6WA
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -875,68 +845,4 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_window
 
 end RetainedCoreHistory
 
-open RetainedCoreHistory in
-/-- consumer：`_P6L` 版（TC:182）由窗口版推回。 -/
-example : type_of%
-    @exists_local_backward_limit_at_final_slab_end_of_trace_chains_P6L.{u} := by
-  intro H time A hinit hs Ctime q hq U hderiv hfinal x hQ hqQ Phi hPhi hpinch hpinchFinal κ σ₀ σ
-    hκ hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical W xW R₀ hR₀ hQW hQWlim hcompactW θ₂ hθ₂
-    htrace hxWU
-  obtain ⟨a, ha, hQa⟩ :=
-    exists_window_start_P6WA time (fun i => (A i).flow.scalar (time i) (x i).val)
-      (fun i => zero_lt_one.trans_le (hQ i))
-  exact exists_local_backward_limit_at_final_slab_end_of_trace_chains_window_P6WA H time A hinit
-    hs Ctime q hq U a ha (fun i j first hf z hz B t ht _ => hderiv i j first hf z hz B t ht)
-    (fun i y hy t ht _ => hfinal i y hy t ht) x hQ hqQ hQa hPhi
-    (fun i j t ht x => hpinch i j t ht.1 x) (fun i t ht x => hpinchFinal i t ht.1 x) σ hκ hσ₀ hσQ
-    (fun i t ht hts _ => htested i t ht hts) hW hf Pl F M hcanonical W xW hR₀ hQW hQWlim hcompactW
-    hθ₂ htrace hxWU
-
-open RetainedCoreHistory in
-/-- consumer：`_P6L` 版（TC:380）由窗口版推回。 -/
-example : type_of%
-    @exists_local_backward_limit_at_final_slab_end_of_eventual_traces_P6L.{u} := by
-  intro H time A hinit hs Ctime q hq U hderiv hfinal x hQ hqQ Phi hPhi hpinch hpinchFinal κ σ₀ σ
-    hκ hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical W xW R₀ hR₀ hQW hQWlim hcompactW θ₂ hθ₂
-    htrace hxWU
-  obtain ⟨a, ha, hQa⟩ :=
-    exists_window_start_P6WA time (fun i => (A i).flow.scalar (time i) (x i).val)
-      (fun i => zero_lt_one.trans_le (hQ i))
-  exact exists_local_backward_limit_at_final_slab_end_of_eventual_traces_window_P6WA H time A
-    hinit hs Ctime q hq U a ha (fun i j first hf z hz B t ht _ => hderiv i j first hf z hz B t ht)
-    (fun i y hy t ht _ => hfinal i y hy t ht) x hQ hqQ hQa hPhi
-    (fun i j t ht x => hpinch i j t ht.1 x) (fun i t ht x => hpinchFinal i t ht.1 x) σ hκ hσ₀ hσQ
-    (fun i t ht hts _ => htested i t ht hts) hW hf Pl F M hcanonical W xW hR₀ hQW hQWlim hcompactW
-    hθ₂ htrace hxWU
-
-open RetainedCoreHistory in
-/-- consumer：`_P6L` 版（TC:575）由窗口版推回。 -/
-example : type_of%
-    @final_slab_punctured_cone_end_exclusion_of_trace_chains_P6L.{u} := by
-  intro H time A hinit hs Ctime q hq U hderiv hfinal x hQ hqQ Phi hPhi hpinch hpinchFinal κ σ₀ σ
-    hκ hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical W hWc
-  obtain ⟨a, ha, hQa⟩ :=
-    exists_window_start_P6WA time (fun i => (A i).flow.scalar (time i) (x i).val)
-      (fun i => zero_lt_one.trans_le (hQ i))
-  exact final_slab_punctured_cone_end_exclusion_of_trace_chains_window_P6WA H time A hinit hs
-    Ctime q hq U a ha (fun i j first hf z hz B t ht _ => hderiv i j first hf z hz B t ht)
-    (fun i y hy t ht _ => hfinal i y hy t ht) x hQ hqQ hQa hPhi
-    (fun i j t ht x => hpinch i j t ht.1 x) (fun i t ht x => hpinchFinal i t ht.1 x) σ hκ hσ₀ hσQ
-    (fun i t ht hts _ => htested i t ht hts) hW hf Pl F M hcanonical W hWc
-
-open RetainedCoreHistory in
-/-- consumer：`_P6L` 版（TC:900）由窗口版推回。 -/
-example : type_of%
-    @final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_P6L.{u} := by
-  intro H time A hinit hs Ctime q hq U hderiv hfinal x hQ hqQ Rad hU Phi hPhi hpinch hpinchFinal κ
-    σ₀ σ hκ hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical rho hradial hRad W hWc
-  obtain ⟨a, ha, hQa⟩ :=
-    exists_window_start_P6WA time (fun i => (A i).flow.scalar (time i) (x i).val)
-      (fun i => zero_lt_one.trans_le (hQ i))
-  exact final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_window_P6WA H time A
-    hinit hs Ctime q hq U a ha (fun i j first hf z hz B t ht _ => hderiv i j first hf z hz B t ht)
-    (fun i y hy t ht _ => hfinal i y hy t ht) x hQ hqQ hQa Rad hU hPhi
-    (fun i j t ht x => hpinch i j t ht.1 x) (fun i t ht x => hpinchFinal i t ht.1 x) σ hκ hσ₀ hσQ
-    (fun i t ht hts _ => htested i t ht hts) hW hf Pl F M hcanonical hradial hRad W hWc
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

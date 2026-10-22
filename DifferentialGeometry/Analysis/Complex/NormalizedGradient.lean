@@ -19,9 +19,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- The differential of a height composed with inverse multiplication by the
-branched projection differential. At a positive branch order this is zero at
-zero, using the field inverse of zero. -/
 def complexPowerNormalizedGradient (m : ℕ) (H : ℂ → ℝ) (w : ℂ) : ℂ →L[ℝ] ℝ :=
   (fderiv ℝ H w).comp (ContinuousLinearMap.mul ℝ ℂ ((w ^ m)⁻¹))
 
@@ -154,9 +151,6 @@ private theorem lipschitzOnWith_of_radial_and_punctured_derivative_bounds
         have hyK := mul_le_mul_of_nonneg_left htri hK
         nlinarith
 
-/-- A vanishing Hessian controls the actual normalized slope and its punctured
-derivative. The resulting slope is Lipschitz through the branch center; no
-center derivative for the normalized slope is asserted. -/
 theorem exists_normalized_gradient_bounds_of_hessian_order
     {H : ℂ → ℝ} {m : ℕ} (hm : 1 ≤ m)
     (hH : ContDiffAt ℝ 2 H 0) (hD0 : fderiv ℝ H 0 = 0)

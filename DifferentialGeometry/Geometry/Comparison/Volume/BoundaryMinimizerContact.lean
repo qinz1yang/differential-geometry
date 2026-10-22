@@ -5,11 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-!
-An actual unit-speed intrinsic metric segment cannot have interior-time contact with a
-strictly convex defining-function boundary. Its ambient smoothness is derived from distances.
--/
-
 set_option autoImplicit false
 
 noncomputable section

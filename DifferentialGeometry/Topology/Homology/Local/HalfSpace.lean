@@ -7,7 +7,6 @@ open CategoryTheory CategoryTheory.Limits Set Metric
 namespace DifferentialGeometry.Homology
 variable {n : ℕ} [NeZero n] (p : EuclideanHalfSpace n)
 
-
 def puncturedHalfSpaceHomeomorph :
     ({p}ᶜ : Set (EuclideanHalfSpace n)) ≃ₜ
       {v : EuclideanSpace ℝ (Fin n) | 0 ≤ v 0 ∧ v ≠ p.val} where
@@ -18,10 +17,8 @@ def puncturedHalfSpaceHomeomorph :
   continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
 
-
 theorem contractibleSpace_euclideanHalfSpace : ContractibleSpace (EuclideanHalfSpace n) :=
   EuclideanHalfSpace.convex.contractibleSpace ⟨0, by simp⟩
-
 
 theorem contractibleSpace_puncturedHalfSpace (hp : p.val 0 = 0) :
     ContractibleSpace ({p}ᶜ : Set (EuclideanHalfSpace n)) := by
@@ -52,7 +49,6 @@ theorem contractibleSpace_puncturedHalfSpace (hp : p.val 0 = 0) :
 
 variable (k : Type) [Field k]
 
-
 theorem finiteHomologyType_localHalfSpace (hp : p.val 0 = 0) :
     DifferentialGeometry.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of (EuclideanHalfSpace n))
@@ -61,7 +57,6 @@ theorem finiteHomologyType_localHalfSpace (hp : p.val 0 = 0) :
   let := contractibleSpace_puncturedHalfSpace p hp
   exact finiteHomologyType_relativeChainComplex _ _ k
     (finiteHomologyType_of_contractible k) (finiteHomologyType_of_contractible k)
-
 
 theorem relativeEulerChar_localHalfSpace (hp : p.val 0 = 0) :
     relativeEulerChar (TopCat.of (EuclideanHalfSpace n))

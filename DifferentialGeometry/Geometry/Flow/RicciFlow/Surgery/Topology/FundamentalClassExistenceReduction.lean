@@ -7,7 +7,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -137,12 +137,12 @@ theorem not_forall_surjective_absoluteToRelative_of_manifold_t2 :
       Function.Surjective (absoluteToRelative M ({x}ᶜ) 3)) :=
   fun h => not_surjective_absoluteToRelative_threeSpace_compl_origin (h ThreeSpace 0)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
   let decls : List String :=
     ["ClosedThreeManifoldFundamentalClassRealizationInput",
       "ClosedThreeManifoldFundamentalClassLocalizationInjective",

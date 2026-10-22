@@ -2,20 +2,6 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
-/-!
-# Determinant monotonicity in the Loewner order (real positive semidefinite matrices)
-
-* `Matrix.det_le_det_of_posSemidef_of_dotProduct_le`: if `A` and `B` are real positive
-  semidefinite and `x ⬝ A x ≤ x ⬝ B x` for every `x`, then `det A ≤ det B`;
-* `LinearMap.BilinForm.det_toMatrix_le_det_toMatrix`: the same statement for the Gram matrices
-  `BilinForm.toMatrix b B₁`, `BilinForm.toMatrix b B₂` of two positive semidefinite symmetric
-  bilinear forms with `B₁ v v ≤ B₂ v v`.
-
-The positive-definite case follows the (private) argument of
-`Analysis/Integration/Measure/Riemannian/MetricComparison.lean:52` (conjugation by `√B`, eigenvalues
-of a contraction); the singular case uses a null vector of `B`, which is a null vector of `A`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -104,8 +90,6 @@ theorem det_le_det_of_posDef_of_dotProduct_le {A B : Matrix ι ι ℝ} (hA : A.P
   rw [hdetA]
   exact mul_le_of_le_one_right hdetB_pos.le hdetC
 
-/-- **Determinant monotonicity in the Loewner order.** For real positive semidefinite `A`, `B`
-with `x ⬝ A x ≤ x ⬝ B x` for all `x`: `det A ≤ det B`. -/
 theorem det_le_det_of_posSemidef_of_dotProduct_le {A B : Matrix ι ι ℝ} (hA : A.PosSemidef)
     (hB : B.PosSemidef) (hAB : ∀ x : ι → ℝ, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ (B *ᵥ x)) :
     A.det ≤ B.det := by
@@ -133,8 +117,6 @@ namespace LinearMap.BilinForm
 
 variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [Fintype ι] [DecidableEq ι]
 
-/-- The Gram matrix of a symmetric bilinear form with nonnegative diagonal values is positive
-semidefinite. -/
 theorem posSemidef_toMatrix (b : Module.Basis ι ℝ V) (B : LinearMap.BilinForm ℝ V)
     (hsymm : ∀ v w, B v w = B w v) (hpos : ∀ v, 0 ≤ B v v) :
     (toMatrix b B).PosSemidef := by
@@ -145,8 +127,6 @@ theorem posSemidef_toMatrix (b : Module.Basis ι ℝ V) (B : LinearMap.BilinForm
   · rw [star_trivial, dotProduct_toMatrix_mulVec]
     exact hpos _
 
-/-- **Gram determinants are monotone** under the pointwise order of positive semidefinite
-symmetric bilinear forms. -/
 theorem det_toMatrix_le_det_toMatrix (b : Module.Basis ι ℝ V) {B₁ B₂ : LinearMap.BilinForm ℝ V}
     (hsymm₁ : ∀ v w, B₁ v w = B₁ w v) (hsymm₂ : ∀ v w, B₂ v w = B₂ w v)
     (hpos₁ : ∀ v, 0 ≤ B₁ v v) (hle : ∀ v, B₁ v v ≤ B₂ v v) :

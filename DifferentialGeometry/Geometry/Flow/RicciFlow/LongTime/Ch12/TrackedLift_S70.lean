@@ -4,30 +4,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurv
 
 set_option autoImplicit false
 
-/-!
-# CH12-S70 / G1: from forward survival to a smooth survivor lift
-
-If every point `p` of an open set `V ⊆ H.Carrier` is mapped by a smooth `J` into the first stage
-`first` of a history and `J p` is the image of a survivor point of the range `[first, last]`, then
-the survivor points can be chosen smoothly in `p` (`ContMDiffOn φ V`), with
-`backwardSurvivorMap first last hle first (φ p) = J p`.  The lift datum of `hLTF04_lift_k0` is then
-`φ` composed with the stage identification `postStage t = stage (activeStage t)`.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Smooth survivor lift on an open set (global-in-`V` form of
-`exists_backwardSurvivor_chart_of_point_traces`). -/
 theorem exists_lift_on_open_S70 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     (J : H.Carrier → (K.stage first).Carrier) (V : TopologicalSpace.Opens H.Carrier)
@@ -59,4 +47,4 @@ theorem exists_lift_on_open_S70 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obser
     rw [← hφV ⟨p, hp⟩] at this
     exact this
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -7,7 +7,6 @@ import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Trace
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -927,7 +926,6 @@ theorem algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad
   apply Finset.sum_congr rfl
   intro l _
   ring
-
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in

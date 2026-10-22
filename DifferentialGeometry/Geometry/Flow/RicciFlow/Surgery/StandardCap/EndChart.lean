@@ -11,7 +11,7 @@ open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
@@ -100,4 +100,4 @@ theorem cylindricalEnd_metric_inner (q : cylindricalEndDomain)
   rw [cylindricalEnd_apply, cylindricalEnd_mfderiv, cylindricalEnd_mfderiv]
   exact metric_polar_pullback_cylindrical q q.property.le v w
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

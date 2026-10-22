@@ -81,7 +81,7 @@ theorem riemannianBallOf_subset_of_inner_le_mul
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -233,4 +233,4 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_earlier_ball_of_rmNormSq_le
   exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hepos).ne' ENNReal.ofReal_ne_top).mp
     hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

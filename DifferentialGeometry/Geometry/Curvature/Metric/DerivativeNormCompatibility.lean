@@ -61,9 +61,6 @@ private theorem curvCovDeriv_eq_iterCov (g : SmoothRiemannianMetric I M) (k : â„
   | zero => exact curvCovDeriv_eq_iterCov_zero g
   | succ k ih => exact curvCovDeriv_eq_iterCov_succ g k ih
 
-/-- The raw curvature derivative norm and the bundled Cheeger--Gromov norm
-measure the same tensor, with the same metric at the same point. Their slot
-arities differ only by the permutation extended at each derivative step. -/
 theorem curvatureDerivativeNorm_eq_curvDerivNorm
     (g : SmoothRiemannianMetric I M) (k : â„•) (x : M) :
     curvatureDerivativeNorm g k x = curvDerivNorm k g x := by

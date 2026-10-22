@@ -4,38 +4,21 @@ import DifferentialGeometry.Geometry.Curvature.Closure
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamStabilityMorreyWS
 
-/-!
-# c3 闭合：逐盘 IMS05′，`_HC2` 形 Morrey 盘无显式义务（O-W-IMS06 G16，后缀 `_IM6`）
-
-S-W-STAB-2 逐盘版 `IsMorreyDisk.stability_inequality_conformal_planar_WS2`（`U` 上度量 `G`、
-`λ_G = diskMapConformalCoefficient G Q`、`scalarCurv G (Q z)`、全平面积分）经 ambient 换写喂 G9
-`ims05_radius_bound_HC2_of_normStability_IM6`：
-* `λ_G = diskConformalFactor_IM6 g (ι∘q)` 在开盘上（G15），`Δ log λ` 经 `laplacian_congr_nhds`；
-* `scalarCurv G (Q z) = metricScalarAt G (Q z)`（`metricScalar_eq_scal`）
-  `= metricScalarAt (g.restrictOpen U) (Q z)`（`_HC2` locality + `metricScalarAt_eq_of_eqOn_closure`）
-  `= metricScalarAt g (ι (Q z))`（`metricScalarAt_restrictOpen`）；
-* `∫ x` ↔ `∫ x in Ω`（`tsupport ψ ⊆ Ω` 外被积函数为 0）。
-主定理 `ims05_radius_bound_HC2_closed_IM6`：在 postStage 上，`_HC2` 判据的条款（光滑嵌入边界环、
-`IsMorreyDisk G γU q`、locality、`⊆ W`、内部 `⊆ interior W`、内部浸入）⇒ 对一切 `σ > 0`，`ι∘q` 的
-S-W-NECK G4 形 `hIMS05`。**无显式义务。**
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold MeasureTheory TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- `_HC2` locality ⇒ `U` 上 `G` 与 `g.restrictOpen U` 的标量曲率在 `q` 的像上相等。 -/
 theorem metricScalarAt_eq_of_locality_IM6 (t : ℝ)
     {U : Opens (postStage F.observation t).Carrier} (G : SmoothRiemannianMetric (𝓡 3) U)
     {y : U} (hloc : ∀ᶠ y' : U in 𝓝 y,
@@ -55,7 +38,6 @@ theorem metricScalarAt_eq_of_locality_IM6 (t : ℝ)
   have h : y' ∈ S := interior_subset hy'
   exact congrArg (fun A => A v w) h
 
-/-- **c3 闭合（G16 主定理）**：`_HC2` 形 Morrey 盘 ⇒ 对一切 `σ > 0`，`ι∘q` 的 NECK G4 形 `hIMS05`。 -/
 theorem ims05_radius_bound_HC2_closed_IM6 (t : ℝ)
     (U : Opens (postStage F.observation t).Carrier) (G : SmoothRiemannianMetric (𝓡 3) U)
     (γU : freeLoop U) (q : C(closedDisk, U)) (W : Set (postStage F.observation t).Carrier)
@@ -157,8 +139,6 @@ theorem ims05_radius_bound_HC2_closed_IM6 (t : ℝ)
 
 variable {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
-/-- **O-W-ASSEMBLY-2 `h6` 的晚期形（逐字）**：Top meridian、晚期 `s`（实际对一切 `s ≥ start`）、
-HT-L 判据的全部条款（含 `DiskWeakJordanTrace`；c3 本身不用它）⇒ 对一切 `σ > 0` 的 `hIMS05`。 -/
 theorem h6_of_HC2_closed_IM6 (M : PrescribedCuspMeridianTop_CPQ cores) :
     ∃ T₁ : ℝ, ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
     ∀ (U : TopologicalSpace.Opens (postStage F.observation s).Carrier)
@@ -196,4 +176,4 @@ theorem h6_of_HC2_closed_IM6 (M : PrescribedCuspMeridianTop_CPQ cores) :
     ims05_radius_bound_HC2_closed_IM6 s U G γU q (M.exterior.region s) hsm hMor hloc hW hint
       himm hσ⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

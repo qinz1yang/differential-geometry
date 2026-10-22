@@ -14,7 +14,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -109,7 +109,6 @@ private theorem prospective_historical_normalized_pullback_overlap
   simp only [localPullMetric_inner, hd₁, hd₂] at hh
   change N.scale * _ = N.scale * _
   exact congrArg (N.scale * ·) hh
-
 
 end
 
@@ -344,7 +343,6 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
     rw [hNscale]
     exact hpinch n j
 
-
 include hδ hδlim heps horder hprecision hN htrace hinside hstart2 hinit hderivative hfinal
   hphi hpinching hpinchFinal hq hscale in
 private theorem exists_subsequence_prospective_historical_neck_recognition :
@@ -378,7 +376,7 @@ private theorem exists_subsequence_prospective_historical_neck_recognition :
       (∀ A : Set (neckBuffer (δ 0)), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn A p ((S (rho i)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ 0))) (roundCylinderMetric.restrictOpen (neckBuffer (δ 0))) < η) ∧
       ∀ᶠ i in atTop,
         ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
@@ -410,7 +408,7 @@ private theorem exists_subsequence_prospective_historical_neck_recognition :
   have hc : ∀ A : Set (neckBuffer (δ 0)), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
         metricDerivNormSupOn A p ((S 0 (rho i)).base.metric t)
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
             (neckBuffer (δ 0))) (roundCylinderMetric.restrictOpen (neckBuffer (δ 0))) < η := by
     simpa only [hoffset, Nat.sub_zero] using hconv 0
   refine ⟨K,Phi,hPhi,G,S 0,rho,hrho,hmap,hS 0,hzero,hmetric,hslabs,hlast,hc,?_⟩
@@ -422,9 +420,9 @@ private theorem exists_subsequence_prospective_historical_neck_recognition :
   refine ⟨j,fun i hi t ht => hj i hi t ⟨?_,ht.2⟩⟩
   linarith [ht.1]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -498,7 +496,7 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
       (∀ A : Set (neckBuffer δ), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn A p ((S (rho i)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < η) ∧
       ∀ᶠ i in atTop,
         ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
@@ -585,4 +583,4 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
     (fun n j => htrace (j + offset n)) hinside hstart2 C (fun _ => q) hqevent hscale
     hderivative hfinal hphi hpinching hpinchFinal
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

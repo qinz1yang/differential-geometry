@@ -7,9 +7,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -31,7 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem secondCovDeriv_covGrad_antisymm_eq_riemannOp_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
@@ -47,7 +44,6 @@ theorem secondCovDeriv_covGrad_antisymm_eq_riemannOp_covariantTensor
   tensorSecondCovDeriv_antisymm_eq_riemannOp (I := I) g 0 (s + 1)
     (T := fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y)
     hX hY (covGrad (I := I) (M := M) g 0 s S).toSection.contMDiff
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem riemannOp_covGrad_fiberNormSq_le_covariantTensor

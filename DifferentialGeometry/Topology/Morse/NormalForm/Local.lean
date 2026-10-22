@@ -24,7 +24,6 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalInteg
 
 open scoped Filter Interval Topology
 
-
 namespace DifferentialGeometry.Topology.Morse
 
 open Filter QuadraticForm

@@ -2,8 +2,9 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
 set_option autoImplicit false
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 noncomputable def roundReserveBallConstant (κ A B : ℝ) : ℝ :=
   κ * Real.exp (-(18*A*Real.sqrt B)) / (6912*A^3)
 
@@ -26,4 +27,4 @@ theorem same_kappa_bootstrap_impossible {κ A B : ℝ}
     ¬ κ ≤ roundReserveBallConstant κ A B :=
   not_le_of_gt (roundReserveBallConstant_lt hκ hA)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

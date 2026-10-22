@@ -86,7 +86,6 @@ theorem verticalLift_eq_mfderiv_fiberCurve (x : M) (v : TangentSpace I x) :
   change ((0 : E), (fderiv 𝕜 (fun t : 𝕜 => t • w) 0) 1) = (0, w)
   simp [fderiv_fun_smul]
 
-
 theorem mfderiv_zeroSection_apply (x : M) (v : TangentSpace I x) :
     mfderiv I I.tangent (zeroSection E (TangentSpace I)) x v = (v, 0) := by
   exact congrArg (fun p : TangentBundle I.tangent (TangentBundle I M) => p.2)
@@ -130,7 +129,6 @@ def linearizationAtZero {V : ∀ x : M, TangentSpace I x} {x : M}
     (hV : MDifferentiableAt I I.tangent (fun y => (⟨y, V y⟩ : TangentBundle I M)) x)
     (hzero : V x = 0) : TangentSpace I x →L[𝕜] TangentSpace I x :=
   (existsUnique_vertical_linearization hV hzero).exists.choose
-
 
 theorem tangentMap_section_eq_linearizationAtZero
     {V : ∀ x : M, TangentSpace I x} {x : M}

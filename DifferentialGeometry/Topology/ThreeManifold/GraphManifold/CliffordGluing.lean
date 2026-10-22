@@ -1,24 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 
-/-!
-# Gluing two solid tori into the three-sphere
-
-The disjoint union of two copies of the standard solid torus maps to the standard three-sphere by
-the inclusion on the first copy and by the coordinate swap `(z₁, z₂) ↦ (z₂, z₁)` on the second.
-Both maps are smooth embeddings with images `{‖z₁‖ ≤ ‖z₂‖}` and `{‖z₂‖ ≤ ‖z₁‖}`. On the boundary
-tori they agree exactly after swapping the two circle factors, and the induced map from the
-quotient by this boundary gluing is a homeomorphism onto the three-sphere. We also equip the
-disjoint union with the orientation pulled back from the sphere.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 abbrev CliffordCut : Type u := solidTorusSet.{u} ⊕ solidTorusSet.{u}
@@ -164,7 +153,7 @@ theorem exists_cliffordTorusPoint_eq {p : solidTorusSet.{u}} (hp : cliffordHeigh
   refine ⟨(solidTorusCollar.{u}.symm p).1, ?_⟩
   have hinv : solidTorusCollar.{u}.symm p = ((solidTorusCollar.{u}.symm p).1, halfZero) := by
     refine Prod.ext rfl ?_
-    change halfPoint (-cliffordHeight p.val) _ = halfZero
+    change halfSpacePoint (-cliffordHeight p.val) _ = halfZero
     apply Subtype.ext
     ext i
     rw [Subsingleton.elim i 0]
@@ -330,4 +319,4 @@ def cliffordReconstruction : Quotient cliffordGluing.{u}.setoid ≃ₜ SphereCar
 theorem cliffordReconstruction_mk (x : CliffordCut.{u}) :
     cliffordReconstruction (Quotient.mk _ x) = cliffordFold x := rfl
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

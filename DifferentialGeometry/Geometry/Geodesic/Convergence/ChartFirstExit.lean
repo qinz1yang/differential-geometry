@@ -2,13 +2,6 @@ import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
 import DifferentialGeometry.Topology.FirstExit
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
-/-!
-# Native chart confinement from conditional coordinate equations
-
-A compact inverse chart tube and the Lipschitz limit field prevent the original native curves
-from leaving the chart. No confinement of the approximating curves is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -122,7 +115,6 @@ theorem eventually_mapsTo_chart_of_coordinate_ODE
       exact e.left_inv (hprefixSource ⟨htau.1.le, le_rfl⟩)
     exact hfront.2 (hOInt hinside)
   exact fun t ht => hKsource (hstay ht)
-
 
 theorem tendstoUniformlyOn_chart_of_coordinate_ODE
     {X E : Type*} [TopologicalSpace X] [T2Space X]

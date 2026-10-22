@@ -5,7 +5,6 @@ import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
 open DifferentialGeometry.Analysis.Spectral
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 

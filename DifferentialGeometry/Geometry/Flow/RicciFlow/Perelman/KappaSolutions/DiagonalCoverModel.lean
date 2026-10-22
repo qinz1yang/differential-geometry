@@ -11,12 +11,12 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -58,7 +58,7 @@ theorem ShrinkingCylinderCover.exists_diagonal_shrinking_model
   rw [hcompose]
   simpa only [hcomp] using hmetric
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

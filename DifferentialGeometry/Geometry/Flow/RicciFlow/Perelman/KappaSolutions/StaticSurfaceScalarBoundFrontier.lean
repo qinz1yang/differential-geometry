@@ -26,7 +26,7 @@ theorem MetricCompactSeed.hasInjRadiusAt_mu
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -138,6 +138,6 @@ theorem static_surface_scalar_bddAbove_of_local_normalized_jets_and_seedFrontier
   exact false_of_static_surface_scalar_normalized_compactness g hg hdim hsec
     p x hQ hdist hscaled P hcanonical hconnected
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

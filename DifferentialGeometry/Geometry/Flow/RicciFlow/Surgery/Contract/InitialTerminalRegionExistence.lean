@@ -4,14 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSca
 
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 private theorem exists_initialTerminalRegion_of_component_regions
     (D : OneStepIncoming.{u}) {ε r δ : ℝ}
@@ -165,4 +165,4 @@ theorem exists_initialTerminalRegion (D : OneStepIncoming.{u}) {ε : ℝ}
   obtain ⟨_, Λ, _, _, hΛ, R, _⟩ := exists_initialTerminalRegion_with_spatial_necks D hε hε1
   exact ⟨Λ, hΛ, ⟨R⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+end DifferentialGeometry.RicciFlow.Surgery.Contract

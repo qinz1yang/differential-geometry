@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -138,7 +138,7 @@ theorem exists_pointed_full_ambient_quadratic_control
   rw [hchain, hw] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -171,7 +171,7 @@ private theorem tendsto_pullback_inner_self
   rw [Metric.tendsto_atTop]
   intro epsilon hepsilon
   obtain ⟨N, hN⟩ :=
-    PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
       C hreference {x} isCompact_singleton (epsilon / (L.metric.inner x v v + 1))
         (div_pos hepsilon (by linarith))
   refine ⟨N, fun n hn => ?_⟩

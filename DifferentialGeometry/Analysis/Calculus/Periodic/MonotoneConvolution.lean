@@ -1,14 +1,11 @@
 import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 
-
-
 noncomputable section
 
 open MeasureTheory Function ContinuousLinearMap
 open scoped Convolution ContDiff
 
 namespace DifferentialGeometry.Analysis
-
 
 theorem smoothPeriodic_monotone (φ : ContDiffBump (0 : ℝ)) {ψ : ℝ → ℝ}
     (hc : Continuous ψ) (hm : Monotone ψ) : Monotone (smoothPeriodic φ ψ) := by
@@ -19,7 +16,6 @@ theorem smoothPeriodic_monotone (φ : ContDiffBump (0 : ℝ)) {ψ : ℝ → ℝ}
   simp only [smoothPeriodic, convolution_def, lsmul_apply, smul_eq_mul]
   exact integral_mono (hi x) (hi y) (fun t =>
     mul_le_mul_of_nonneg_left (hm (sub_le_sub_right hxy t)) (φ.nonneg_normed t))
-
 
 theorem smoothPeriodic_affinePeriodic (φ : ContDiffBump (0 : ℝ)) {ψ : ℝ → ℝ}
     (hc : Continuous ψ) (hp : ∀ t, ψ (t + 1) = ψ t + 1) :

@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketFamilyLate
 import DifferentialGeometry.Geometry.Collapse.RankStrata
 
-/-!
-# The circle kind of LPA03 and LPA06 on the two-stratum
-
-Blueprint `master207A.tex`, LPA03 (A:30408–30444), the circle bracket of LPA04 (A:30447–30456,
-steps 1, 3, 4 at A:30465–30494) and the circle part of LPA06 (A:30586–30640), for the closed
-standing sequence with the KL standing bound `R_p ≥ α r_p(1/α)` (LC01).
-
-* `hasEuclideanSplitting_of_splittingRank_eq`, `hasEuclideanSplitting_two_of_splittingRank_eq_two`,
-  `hasEuclideanSplitting_of_mem_scaledSplittingStratum_two` (S1): a point of splitting rank
-  `k ≠ 0` (in particular of the LC16 two-stratum) carries an actual `(k, β k)`-splitting.
-* `eventually_circle_packets_two_stratum`: the constants `a₂` (before `γ`), `β₀` (from `γ`), then
-  `β` with `β 2 ≤ β₀`, the collapsed-model error `σ ≤ a₂`, the Lipschitz constant `Λ`, and
-  `w₀` (LC09 for `σ, Λ`) precede the sequence. On ONE late tail there is ONE LC02 scale `ρ` with
-  - the curvature clause for every fixed radius `L ρ(p)` with `2L < α_i` (LPA01's all-radius form),
-  - at EVERY point of the two-stratum `{p | scaledSplittingRank ρ β p = 2}`: LC09's model with
-    an actual KL `σ`-map, an actual `(2, β 2)`-splitting map `F`, and the full LFR07/LC83 circle
-    packet built from `F` at scale `ρ(p)`; its cutoff has closed support inside the bundle domain
-    and inside the physical ball `B(p, 200ρ(p))`, and the physical covering ball `B(p, 2ρ(p))`
-    lies in the bundle domain and in the plateau `{ζ = 1}`;
-  - ONE finite selection `J` of two-stratum points with disjoint `ρ/3`-balls, every two-stratum
-    ball `B(p, ρ(p))` inside some `B(j, 2ρ(j))`, and the numerical multiplicity bound for the
-    balls `B(j, 2·10⁶ρ(j))` (which contain the cutoff supports).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +10,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,18 +19,15 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v
 
-/-- **S1 (general rank).** A point of splitting rank `k ≠ 0` has a `(k, β k)`-splitting. -/
 theorem hasEuclideanSplitting_of_splittingRank_eq {X : Type u} [MetricSpace X] {p : X}
     {β : ℕ → ℝ} {N k : ℕ} (hk : k ≠ 0) (h : splittingRank.{u, v} p β N = k) :
     HasEuclideanSplitting.{u, v} p k (β k) :=
   ((splittingRank_eq_iff p β N k).mp h).2.1 hk
 
-/-- **S1: the rank-two adapter.** -/
 theorem hasEuclideanSplitting_two_of_splittingRank_eq_two {X : Type u} [MetricSpace X] {p : X}
     {β : ℕ → ℝ} (h : splittingRank.{u, 0} p β 3 = 2) : HasEuclideanSplitting.{u, 0} p 2 (β 2) :=
   hasEuclideanSplitting_of_splittingRank_eq (by norm_num) h
 
-/-- **S1 on the LC16 two-stratum at a pointwise scale.** -/
 theorem hasEuclideanSplitting_of_mem_scaledSplittingStratum_two {M : Type u}
     [m : MetricSpace M] {ρ : M → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {p : M}
     (hp : p ∈ scaledSplittingStratum.{u, v} ρ hρ β 2) :
@@ -69,7 +42,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The circle kind of LPA03 / LPA06 on the two-stratum of the standing sequence.** -/
 theorem eventually_circle_packets_two_stratum (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℕ → ℝ, 0 < β 2 → β 2 ≤ β₀ → ∀ σ : ℝ, 0 < σ → σ < 1 → σ ≤ a₂ →

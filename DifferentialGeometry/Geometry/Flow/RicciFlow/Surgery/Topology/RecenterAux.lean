@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -220,4 +220,4 @@ theorem neckShift_neckClosedTest_subset {c δ s : ℝ} (hfit : (c * δ)⁻¹ + 1
         neckClosedTest (c * δ) ⊆ neckClosedTest δ :=
   fun _ ⟨x, hx, hy⟩ => hy ▸ neckShift_mem_neckClosedTest hfit hs x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

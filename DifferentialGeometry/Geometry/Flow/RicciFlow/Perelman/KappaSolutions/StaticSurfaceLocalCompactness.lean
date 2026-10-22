@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Stat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StaticSurfaceLineContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalMetricCompactness
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -38,7 +37,6 @@ variable (g : SmoothRiemannianMetric I M)
         curvDerivNorm (I := I) m (scaleMetric (metricScalarAt (I := I) g q) hQ g) y ≤ C)
 
 include hjets
-
 
 theorem exists_staticScalarNormalized_metric_compactness
     (hg : RiemannianMetricComplete (I := I) g)
@@ -86,7 +84,6 @@ theorem exists_staticScalarNormalized_metric_compactness
       (spatialRescaledPointedSeq_connected g x lam hlam) hinj hlocalJets
   exact ⟨P, hcanonical, hconnected⟩
 
-
 theorem static_surface_scalar_bddAbove_of_local_normalized_jets
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 2)
     (hnonneg : ∀ z, 0 ≤ metricScalarAt (I := I) g z)
@@ -111,6 +108,6 @@ theorem static_surface_scalar_bddAbove_of_local_normalized_jets
   exact false_of_static_surface_scalar_normalized_compactness g hg hdim hsec
     p x hQ hdist hscaled P hcanonical hconnected
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

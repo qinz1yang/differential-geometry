@@ -3,18 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 import DifferentialGeometry.Topology.Manifold.HalfLine
 
-/-!
-The annulus circle carrier carries the actual height 200 truncation of the standard cusp.
-Its height zero end has an embedded collar whose pulled back metric error is zero.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold.Interval
-open GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -71,7 +66,7 @@ private theorem cuspTruncationMap_smooth :
   (contMDiff_id.prodMap truncationHeight_smooth).comp
     torusMonodromyPolarDiffeomorph.{u}.contMDiff
 
-private theorem truncationHeight_prodMap_injective_derivative (p : Torus × unitInterval) :
+private theorem truncationHeight_prodMap_injective_derivative (p : Topology.Torus × unitInterval) :
     Injective (mfderiv torusMonodromyCylinderModel halfCollarModel
       (Prod.map id truncationHeight) p) := by
   rw [mfderiv_prodMap mdifferentiableAt_id
@@ -188,7 +183,7 @@ def cuspTruncationZeroEnd : Set (productSet.{u} 2) :=
   torusMonodromyEnd.{u} 0
 
 private theorem cuspTruncationCollar_boundary_image :
-    Set.range (fun t : Torus => cuspTruncationCollar.{u} (t, halfZero)) =
+    Set.range (fun t : Topology.Torus => cuspTruncationCollar.{u} (t, halfZero)) =
       cuspTruncationZeroEnd.{u} := by
   ext x
   constructor
@@ -199,7 +194,7 @@ private theorem cuspTruncationCollar_boundary_image :
     rw [Diffeomorph.apply_symm_apply]
     apply Subtype.ext
     rw [truncationInterval_val (by change (0 : ℝ) < 100; norm_num)]
-    norm_num [halfZero, halfPoint]
+    norm_num [halfZero, halfSpacePoint]
   · intro hx
     refine ⟨(torusMonodromyPolarDiffeomorph.{u} x).1, ?_⟩
     change torusMonodromyPolarDiffeomorph.{u}.symm
@@ -207,7 +202,7 @@ private theorem cuspTruncationCollar_boundary_image :
     have hz : truncationInterval halfZero = 0 := by
       apply Subtype.ext
       rw [truncationInterval_val (by change (0 : ℝ) < 100; norm_num)]
-      norm_num [halfZero, halfPoint]
+      norm_num [halfZero, halfSpacePoint]
     have hp : ((torusMonodromyPolarDiffeomorph.{u} x).1, truncationInterval halfZero) =
         torusMonodromyPolarDiffeomorph.{u} x := Prod.ext rfl (hz.trans hx.symm)
     exact (congrArg torusMonodromyPolarDiffeomorph.{u}.symm hp).trans
@@ -218,7 +213,7 @@ private theorem cuspTruncationCollar_boundary_preimage {p : CuspHalfSpace}
     (cuspTruncationCollar.{u} p ∈
       (𝓡∂ 3).boundary (productSet.{u} 2) ↔
         p.2.val 0 = 0) := by
-  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Torus ∞)]
+  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Topology.Torus ∞)]
   change cuspTruncationCollar.{u} p ∈
     ⋃ i : Fin 1, (torusMonodromyEnd.{u} 1 ∪ torusMonodromyEnd.{u} 0) ↔ _
   simp only [Set.mem_iUnion, Fin.exists_fin_one]
@@ -304,4 +299,3 @@ theorem exists_standardCuspTruncation :
     ⟨standardCuspTruncation.{u}⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse
-

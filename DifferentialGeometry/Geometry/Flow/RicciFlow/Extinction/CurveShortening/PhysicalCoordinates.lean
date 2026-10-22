@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -67,7 +67,6 @@ theorem physical_chart_arclength_derivative (c : ProductCurve M)
       (c.physicalField lambda (c.unitTangent g lambda) x t))
   rw [← hT, map_smul, map_smul]
   exact congrArg (fun v => (c.speed g lambda x t)⁻¹ • A v) hvel.symm
-
 
 omit [I.Boundaryless] in
 theorem norm_physical_chart_arclength_derivative_le (c : ProductCurve M)
@@ -125,7 +124,6 @@ theorem norm_physical_chart_sub_le_arcLength (c : ProductCurve M)
     (fun y hy => ((hW y (Ioo_subset_Icc_self hy)).differentiableAt (by simp)).differentiableWithinAt)
     (ae_of_all _ hd) hv
   exact h.trans_eq (intervalIntegral.integral_const_mul _ _)
-
 
 theorem norm_physical_chart_second_arclength_derivative_le (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
@@ -211,7 +209,6 @@ theorem norm_physical_chart_second_arclength_derivative_le (c : ProductCurve M)
   rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hv.le)]
   have h := mul_le_mul_of_nonneg_left hbound (inv_nonneg.mpr hv.le)
   simpa only [← mul_assoc, inv_mul_cancel₀ hv.ne', one_mul] using h
-
 
 omit [I.Boundaryless] in
 theorem norm_physical_chart_time_derivative_le (c : ProductCurve M)
@@ -324,7 +321,6 @@ theorem physical_chart_cutoff_derivative_bound (c : ProductCurve M)
   refine (add_le_add htimebound hspatial).trans_eq ?_
   ring
 
-
 theorem physical_axial_cutoff_derivative_bound (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
     {J : Set ℝ} (hc : c.IsSolutionOn g lambda J)
@@ -416,5 +412,4 @@ theorem physical_axial_cutoff_derivative_bound_of_curvatureSq_le (c : ProductCur
     exact add_le_add le_rfl hsmall
   exact h.trans (add_le_add h1 h2)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

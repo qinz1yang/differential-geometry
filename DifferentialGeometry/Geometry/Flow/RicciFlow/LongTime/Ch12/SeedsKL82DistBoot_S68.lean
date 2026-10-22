@@ -1,32 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82DistBootTerminal_S68
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82HistoryDistance_CX11
 
-/-!
-# CH12-S68, Group G3: the distance bootstrap `dist_trace_boot_S68`
-
-The first-exit form of `dist_trace_le_CX11` (KL 82.1, distance of a trace point to the centre
-trace): the Ricci bound `Ric ≤ C/(v−a)` is assumed only on the fixed balls `B_v(X(v), R0)` (what
-claim (C) provides), together with the margin
-`d_t(p,q) + 16√(C/3)√(t−a) + √(3(t−a)/C) < R0`.  The backward Fin-induction over the events is
-CX11's, with the slab step `dist_boot_slab_S68` (inside `incoming_dist_boot_terminal_S68`) in place
-of CX11's, and the margin at every slab end `b ≤ t` coming from
-`budget b + 16√(C/3)√(b−a) = d + 16√(C/3)√(t−a)` and `√(3(b−a)/C) ≤ √(3(t−a)/C)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **G3.**  The G4 distance bound across every event, in extended distance, with the Ricci bound
-only on the fixed balls `B_v(X(v), R0)` and the margin `hR0`.  This is the `hboot` binder of
-`kl82_1_of_claim_O25` ("[FROZEN] CH12-O25 G2" (b)). -/
 theorem dist_trace_boot_S68 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -218,4 +203,4 @@ theorem dist_trace_boot_S68 (H : ObservedHistory.{u})
   intro v hav hvt
   exact hstage (H.activeStage v) v hav hvt rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

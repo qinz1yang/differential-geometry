@@ -1,28 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HbarWTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFluxST2
 
-/-!
-# IMS04 / G5（O-W-CURV, suffix `_CV`）：`hbarW`（Top，O-W-ASSEMBLY G6 逐字）——无条件
-
-G4 `hbarW_of_window_flux_CV` 的 `hwin` 由 S-A14-STATIC-2 G1 的 `window_data_flux_of_no_event_ST2`
-（`window_data_of_no_event_ST` + `hvel`：`Φ` 在 `γ_{t₀}` 上的 `t₀`-速度 = patch track 速度）实例化。
-于是 Route W 的边界/flux 叶子（`hbarW`）关闭：`∫k − f < π` 对 Top meridian 无剩余前提。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G5**：O-W-ASSEMBLY G6 的 `hbarW`（共形版），对每个 Top meridian 无条件成立。 -/
 theorem PrescribedCuspMeridianTop_CPQ.hbarW_CV (M : PrescribedCuspMeridianTop_CPQ cores) :
     ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
@@ -91,10 +82,4 @@ theorem PrescribedCuspMeridianTop_CPQ.hbarW_CV (M : PrescribedCuspMeridianTop_CP
     window_data_flux_of_no_event_ST2 cores M.exterior M.model M.port M.loop M.transported
       M.prescribed ht₀ hreg
 
-/-- consumer：G5 填进 O-W-ASSEMBLY G6 的 `false_of_top_routeW_WA6`（`hbarW` 槽位不再是前提）。 -/
-example {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ) (M : PrescribedCuspMeridianTop_CPQ cores) :
-    True := by
-  have _h := fun hcmp hrightE hleftE => false_of_top_routeW_WA6 H M hcmp M.hbarW_CV hrightE hleftE
-  trivial
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

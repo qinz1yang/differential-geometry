@@ -24,8 +24,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   [TopologicalSpace S] [ChartedSpace G S] [CompactSpace S] {e : S → M}
 
-/-- A strict Hessian lower bound on the compact zero section extends uniformly
-to a closed signed band of the same collar, metric and scalar function. -/
 theorem exists_uniform_hessian_lower_bound_on_closed_band
     (d : SmoothTwoSidedCollar J I e)
     (g : SmoothRiemannianMetric I d.neighborhood) {ρ : d.neighborhood → ℝ}

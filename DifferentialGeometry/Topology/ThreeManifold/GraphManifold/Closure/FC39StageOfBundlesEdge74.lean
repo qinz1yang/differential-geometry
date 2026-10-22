@@ -1,35 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundles74
 
-/-!
-# Draft 74, G5 step 2: the cut-dependent edge facts over `⊤` from an existing edge bundle
-
-Lane S-JUNCTIONS2 (suffix `_JN74`). `edgeCutFacts_ofBundles74`: for the stage geometry and cut
-choice of `FC39StageOfBundles74` the facts `EdgeCutFacts74` (rank two, properness, whole smooth
-disks, compact base, regular boundary function of the base) are the fields of `P : EdgeBundle W`
-carried over the identification of the restricted stage over `⊤` with the stage. Generic helper
-lemmas: the differential of the restricted projection / of a function composed with the inclusion
-of the restricted parent, and the image identity `image_restrictTop_JN74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsEdgeBundlesJN74 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- The differential of the restricted projection is the differential of the projection. -/
 theorem mfderiv_restrictProj_apply_JN74 {k : ℕ} (Q : StageProj74 W k)
     (V : TopologicalSpace.Opens Q.Base) (x : Q.restrictParent V)
     (v : TangentSpace W.model (x : W.Carrier)) :
@@ -47,8 +35,6 @@ theorem mfderiv_restrictProj_apply_JN74 {k : ℕ} (Q : StageProj74 W k)
   rw [hid] at h2
   exact (congrArg (fun L => L v) h1).symm.trans (congrArg (fun L => L v) h2)
 
-/-- The differential of a smooth function of the parent composed with the inclusion of the
-restricted parent. -/
 theorem mfderiv_comp_restrictIncl_apply_JN74 {k : ℕ} (Q : StageProj74 W k)
     (V : TopologicalSpace.Opens Q.Base) {f : Q.parent → ℝ}
     (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f) (x : Q.restrictParent V)
@@ -65,8 +51,6 @@ theorem mfderiv_comp_restrictIncl_apply_JN74 {k : ℕ} (Q : StageProj74 W k)
   rw [hid] at h2
   exact congrArg (fun L => L v) h2
 
-/-- Over `⊤` the image of a predicate on the restricted parent is the image of the predicate on
-the parent. -/
 theorem image_restrictTop_JN74 {k : ℕ} (Q : StageProj74 W k) (Pr : Q.parent → Prop) :
     Subtype.val '' {x : Q.restrictParent ⊤ | Pr (Q.restrictIncl ⊤ x)} =
       Subtype.val '' {y : Q.parent | Pr y} := by
@@ -77,13 +61,10 @@ theorem image_restrictTop_JN74 {k : ℕ} (Q : StageProj74 W k) (Pr : Q.parent �
   · rintro ⟨y, hy, rfl⟩
     exact ⟨⟨y.1, Q.mem_restrictParent_of y.2 (TopologicalSpace.Opens.mem_top _)⟩, hy, rfl⟩
 
-/-! ## Generic facts about the whole open base `⊤` -/
-
 section Top
 
 variable {B : Type u} [TopologicalSpace B]
 
-/-- A compact set of `B` pulled back to the whole open base `⊤` is compact. -/
 theorem isCompact_preimage_top_JN74 {C : Set B} (hC : IsCompact C) :
     IsCompact (Subtype.val ⁻¹' C : Set (⊤ : TopologicalSpace.Opens B)) := by
   refine Topology.IsEmbedding.subtypeVal.isCompact_iff.2 ?_
@@ -93,7 +74,6 @@ theorem isCompact_preimage_top_JN74 {C : Set B} (hC : IsCompact C) :
 
 variable [ChartedSpace (EuclideanSpace ℝ (Fin 1)) B]
 
-/-- The regular boundary function of a compact base (`cbase_domain`) over the whole open base. -/
 theorem cbaseDomain_top_JN74 (C : Set B)
     (h : ∀ c ∈ frontier C, ∃ U : TopologicalSpace.Opens B, c ∈ U ∧
       ∃ φ : B → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
@@ -129,7 +109,6 @@ variable (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
   (hreq : Sl.slabImage ∪ Sl.facePoints ⊆ interior K₃)
   (hfaces : Disjoint (frontier K₃) Sl.facePoints)
 
-/-- **The cut-dependent edge facts of the whole-base cut of an existing edge bundle.** -/
 theorem edgeCutFacts_ofBundles74 :
     EdgeCutFacts74 (SmoothStageGeometry74.ofBundles74 Z C Sl P R)
       (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces) where
@@ -173,4 +152,4 @@ theorem edgeCutFacts_ofBundles74 :
 
 end EdgeFacts
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

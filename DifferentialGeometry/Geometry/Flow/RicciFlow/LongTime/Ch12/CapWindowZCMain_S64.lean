@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapWindowZC_S58
 
-/-!
-# CH12-S64, group 1 (main): `hZC_S64` = `hZC_S48_shape` of `[FROZEN v2] CH12-S48`, verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -12,18 +8,18 @@ open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 private local instance sigmaCompactWindow_S64 (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -51,7 +47,7 @@ private theorem window_inclusion_isSmoothEmbedding_S64 {D D' : ℝ} (hDD : D ≤
   intro x y h
   exact Subtype.ext (congrArg (fun z : standardCapWindow D' => z.val) h)
 
-theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hZC_S64 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hP3 : P3_O2 Hp) (hcompat : CompatibleUpgradedCapRecords_S58 Hp) :
     ∀ Ctime : ℝ≥0, P2_O2 Hp Ctime → ∃ θ : ℝ, 0 < θ ∧
@@ -132,7 +128,6 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   obtain ⟨hL1, hL2⟩ := hTcap s p j R b hpd hpn hpf hpc (hlink j hj b) hTcap' θ hθ hθC hage hts
   rw [hsqE, ← hpn] at hL1
   rw [hsqE] at hL2
-  -- scale facts: q₀ := C₀ q
   have hq₀ : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ C₀ * q := by
     rw [← hpn]
     refine hL1.trans ?_
@@ -207,7 +202,6 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hslab := sliceHistory_eventSlabsDerivative_O3 Hp s Ctime (C₀ * q) hP2 hq₀
   have hfin := slice_hfinal_S53 Hp s Ctime (C₀ * q) hP2 hq₀
   have hmarg : 32 * (Dcap + 1) + 1 + 1 ≤ 32 * (Dcap + 1) + 1 + 1 := le_rfl
-  -- call N = 2
   obtain ⟨Ξ, hΞprops⟩ :=
     hk2 w le_rfl (Nat.add_le_add_right (Nat.le_max_left 2 K) 2) (min_le_left _ _) (sliceHistoryR_O3 F s).toHistory j.succ
       (Fin.last _) hl s.time G L (sliceSlabR_initial_O3 F s) Jbig hJbig q (C₀ * q) a₀ hq
@@ -248,7 +242,6 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     have e0 := metricScalarAt_restrictOpen (I := ThreeModel) (M := s.stage.Carrier) s.metric U x''
     rw [Function.comp_apply, hΞx, hLm] at hlow0
     exact hlow0.trans_eq e0
-  -- call N = max 2 K (same z, x', trace, witness)
   obtain ⟨Ξ', hΞprops'⟩ :=
     hkK w le_rfl (Nat.add_le_add_right (max_le (Nat.le_max_left 2 K) le_rfl) 2) (min_le_left _ _) (sliceHistoryR_O3 F s).toHistory j.succ
       (Fin.last _) hl s.time G L (sliceSlabR_initial_O3 F s) Jbig hJbig q (C₀ * q) a₀ hq
@@ -267,4 +260,4 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   exact curvatureDerivativeNorm_le_of_capJets_S44 s.metric y k q ρ C0 B_K hq hρ hC0
     (zero_le_one.trans hBK) hjet' (capScale_le_of_scalar_S44 hlow hZ0)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

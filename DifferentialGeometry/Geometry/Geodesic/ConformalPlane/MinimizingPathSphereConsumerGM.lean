@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathSphereGM
 
-/-!
-# G1 consumer（O-W-GEO-MIN，后缀 `_GM`）：平坦情形的实例化
-
-`lam = u = 1`、`Ω = ball p R`、`d = ‖· − p‖`（Euclidean 距离，线段 Lipschitz 即三角不等式）：
-`exists_minimizing_path_to_sphere_local_GM`（从而主定理 `exists_minimizing_path_to_sphere_GM`）
-的全部前提可满足（非空洞），结论给出从 `p` 到半径 `r` 的 Euclidean 球面的单位速度光滑路径，长度 `L ≥ r`，且在 `U₀` 内同端点的 `C¹` 曲线中最短。
--/
-
 set_option autoImplicit false
 
 noncomputable section

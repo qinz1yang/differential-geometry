@@ -2,21 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatch
 
 set_option autoImplicit false
 
-/-! # CH12-S55 G1: tower transfer of survivor lifts
-
-A survivor lift `φ : X → backwardSurvivorDomain first last` in the `n`-th history of an
-observation tower gives, for every `N ≥ n`, a survivor lift into the `N`-th history over the
-transported stage range (`towerEmb_CPD6`), with the same actual-flow image at every time
-`r ≤ n` (heterogeneous equality of the survivor-map values).  This is the n-uniform `hlift` of
-`[FROZEN] CH12-S49` F2 / `[FROZEN] CH12-S55`. -/
-
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
-open GC.LongTime.CuspP1
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem contMDiff_carrierHomeo_S55 {A B : OrientedThreeStage.{u}} (h : A = B) :
@@ -30,8 +22,6 @@ theorem contMDiff_domMap_S55 {H K : ObservedHistory.{u}} (E : HistEmb_CPD6 H K)
   refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
   exact (contMDiff_carrierHomeo_S55 (E.stage_eq last)).comp contMDiff_subtype_val
 
-/-- Transport of a survivor lift along an embedding of histories: the lifted map, its smoothness,
-and the survivor-map values at the transported stage `j'` (heterogeneous equality). -/
 theorem embed_lift_heq_S55 {H K : ObservedHistory.{u}} (E : HistEmb_CPD6 H K)
     {first last : Fin (H.eventCount + 1)} (ordered : first ≤ last)
     (j : Fin (H.eventCount + 1)) (hj1 : first ≤ j) (hj2 : j ≤ last)
@@ -45,7 +35,6 @@ theorem embed_lift_heq_S55 {H K : ObservedHistory.{u}} (E : HistEmb_CPD6 H K)
   exact ((E.survivorMap_domMap first last ordered j hj1 hj2 z).symm ▸
     (carrierHomeo_heq_CPD2 (E.stage_eq j) _))
 
-/-- **Tower transfer** (n-uniform lift, F2). -/
 theorem tower_lift_transfer_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) {n N : ℕ} (hnN : n ≤ N)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {S : Set X}
@@ -79,12 +68,7 @@ theorem tower_lift_transfer_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ⟨⟨h1, h2⟩, fun p =>
       embed_lift_heq_S55 E ordered _ hr.1 hr.2 _ hact h1 h2 (φ p)⟩
 
-
-/-- **n-uniform lift** (`hlift` of `[FROZEN] CH12-S55`): a per-time survivor lift in its own history
-`n₀` (the shape of S3 / `hLTF04_S45`) is a survivor lift in every history `N ≥ n₀` on the same
-time window `(a, b)`, with the same actual-flow values.  `w` is the actual-flow family on the
-window `W` (e.g. `f j` on `Icc (2^j T) (2^(j+1) T)`); `B r` its target type (`postStage r`). -/
-theorem lift_uniform_S55 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem lift_uniform_S55 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (S : Set X)
     (W : Set ℝ) (B : ℝ → Type u) (w : ∀ r : ℝ, r ∈ W → X → B r) (s : ℝ)
     (h0 : ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
@@ -130,4 +114,4 @@ theorem lift_uniform_S55 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Int
   obtain ⟨hr', hall⟩ := hT (rr r hr) r rfl (stages (rr r hr) hr)
   exact (hall p).trans (hheq (rr r hr) hr hrW p hp)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

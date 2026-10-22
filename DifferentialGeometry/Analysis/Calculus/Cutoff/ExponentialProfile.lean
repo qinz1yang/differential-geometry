@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Analysis
 private def leftRamp (R r : ℝ) := Real.smoothTransition (4 * r / R + 3)
 private def rightRamp (R r : ℝ) := Real.smoothTransition (3 - 4 * r / R)
 
-/-- A fixed smooth flattening of the original exponential height profile. -/
 def flattenedExponentialProfile (R r : ℝ) : ℝ :=
   leftRamp R r * rightRamp R r * (Real.exp (-r) - 1) +
     (1 - leftRamp R r) * (Real.exp (R / 2) - 1) + (1 - rightRamp R r) * (Real.exp (-R / 2) - 1)

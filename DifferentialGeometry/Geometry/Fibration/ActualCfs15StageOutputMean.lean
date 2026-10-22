@@ -1,39 +1,16 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageMeanShared
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
-/-!
-# CFS15's stage output on the register's modulus, with locality and mean on the SAME output
-
-External draft 59 §2.4 (disposition D59-3): the shared modulus `cfs15_shared_modulus_GAFS4` took
-the jet-order-`K` kernel for FC39's `Ξ_range` and a SEPARATE jet-order-`0` kernel call for the stage
-map and its mean. Here the stage output is extracted from the jet-order-`K` object itself
-(`Cfs15ModulusAtV2`, the register's `Ξ_range` form), and GAF03's locality, (SM) and (SMV) are
-proved on that one `Cfs15StageOutput`; the `0`-kernel conjunct of the shared theorem is not used.
-
-* `cfs15StageOutput_of_modulusAtV2_C15`: from `Cfs15ModulusAtV2 k K (5/3) Ξ Γ` and CFS12's interior
-  condition `Γ((80B + 31)Ξ(Γ)⁻¹ + 2) < 1`, an early `c_w ≥ 0` and, on every cloud with CFS15's
-  hypotheses at quality `Γ`, a `Cfs15StageOutput k K (Ξ Γ) c_w S T r P` (all fields from the
-  register's own jet-order-`K` selection).
-* `exists_cfs15StageOutput_with_mean k K`: the shared modulus `θ₁, Ξ` (same threshold order as
-  `cfs15_shared_modulus_GAFS4`) and, for `0 < Γ < θ₁`, the output together with the three levels
-  of GAF03's locality, (SM) and (SMV), all on the same output.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Manifold Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The stage output from the register's jet-order-`K` object.** If `Ξ` carries CFS15's
-conclusion at `Γ` (`Cfs15ModulusAtV2 k K (5/3) Ξ Γ`, the register's `Ξ_range` form) and CFS12's
-interior condition holds at the buffer `Ξ(Γ)⁻¹`, there is an early weight constant `c_w ≥ 0`
-(depending on `k, Ξ(Γ)` only) such that every cloud with CFS15's hypotheses at quality `Γ` has a
-`Cfs15StageOutput k K (Ξ Γ) c_w S T r P` built from that object's selection. -/
 theorem cfs15StageOutput_of_modulusAtV2_C15 {k K : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (hΓ : 0 < Γ)
     (hat : Cfs15ModulusAtV2 k K (5 / 3) Ξ Γ)
     (hint : Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1) :
@@ -100,15 +77,6 @@ theorem cfs15StageOutput_of_modulusAtV2_C15 {k K : ℕ} {Ξ : ℝ → ℝ} {Γ :
     graph_eq := fun x => (hg x).2.2.2.2.1
     graph_jets := fun x => (hg x).2.2.2.2.2 }⟩
 
-/-- **CFS15's stage output with locality and mean on ONE construction** (draft 59 §2.4). For the
-stage dimension `k` and jet order `K` there are `θ₁ > 0` and `Ξ → 0` (the threshold order of
-`cfs15_shared_modulus_GAFS4`) such that for `0 < Γ < θ₁`: `Ξ(Γ)` is dyadic, CFS15's full
-conclusion `Cfs15ModulusAtV2 k K (5/3) Ξ Γ` and CFS12's interior condition hold, and there is an
-early `c_w ≥ 0` such that every cloud with CFS15's hypotheses at quality `Γ` has an output
-`O : Cfs15StageOutput k K (Ξ Γ) c_w S T r P` (from the jet-order-`K` object) on which hold:
-GAF03's locality at its three levels (section, zero set, ambient nearest map), (SM) on the zero
-set and (SMV) for `a = O.ambient`, each with its hypothesis on the whole closed-support
-contributor list of the cloud. -/
 theorem exists_cfs15StageOutput_with_mean (k K : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧

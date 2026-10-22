@@ -3,26 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G2：high scalar segment 中生产实际 SpatialNeck
-
-末次过阈值给一个 middle point；两端的 scalar gaps 排除 whole-component 分支，
-既有 minimizing-segment theorem 实际处理 canonical cap 的 tube/core 分支。
-输出仍为 spatial neck，不声称由此得到 strong backward flow 或完整 Claim 2。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 同一 minimizing segment 上，从两端 scalar gap 与区域 canonical 数据生产 neck 中心。 -/
 theorem exists_spatialNeck_on_high_segment_CXSP
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -56,7 +47,6 @@ theorem exists_spatialNeck_on_high_segment_CXSP
       (by rw [hRm]; nlinarith)
   exact ⟨m, hm, hRm, hneck, htail⟩
 
-/-- 原 seed 球的 canonical 数据足以供给末段 neck；未要求扩大到 B(p,3ρ)。 -/
 theorem exists_spatialNeck_in_seed_ball_CXSP
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -91,4 +81,4 @@ theorem exists_spatialNeck_in_seed_ball_CXSP
   exact ⟨m, ⟨hs.1.trans hm.1, hm.2⟩,
     hball m ⟨(hs.1.trans hm.1).le, hm.2.le⟩, hRm, hneck, htail⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

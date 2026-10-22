@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 
-/-!
-# complete 度量下的极小测地线（泛型 wrapper）与 `ℂ` 上的共形度量（O-W-GEO-MIN G1，后缀 `_GM`）
-
-* `exists_minimizing_geodesic_of_complete_GM`：泛型流形 `M` 上，`RiemannianMetricComplete g`
-  （树里的 complete 定义，经 `letI` 打开实例）⇒ Hopf–Rinow 极小测地线
-  （`exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne`）：光滑、单位速度、在
-  `ContMDiffOn 1` 曲线里 `arcLength` 极小、`d(p, q) = L`、`d(p, γ t) ≤ t`；
-* `continuous_riemannianEDistOf_GM`：`d(p, ·)` 连续。
-  结论只含 `g.inner` / `mfderiv` / `riemannianEDistOf g`，所以可以特化到自带 Euclidean 实例的 `ℂ`。
-* `t2Space_tangentBundle_complex_GM`、`neZero_finrank_complex_GM`：`ℂ` 上缺的两个实例前提。
-* `mfderiv_curve_complex_GM`：`ℝ → ℂ` 曲线的 `mfderiv … 1 = deriv`。
-* `sqrt_conformalEuclideanMetric_inner_GM`：`√(ĝ(v,v)) = ρ̃ ‖v‖`，`ĝ = e^{2 log ρ̃}|dz|²`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +16,6 @@ open Riemannian Riemannian.Exponential
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Hopf–Rinow wrapper：`RiemannianMetricComplete g` ⇒ `p ≠ q` 之间的光滑单位速度极小测地线，
-`d(p, γ t) ≤ t`（实例全部在证明内部 `letI`）。 -/
 theorem exists_minimizing_geodesic_of_complete_GM {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -86,7 +70,6 @@ theorem exists_minimizing_geodesic_of_complete_GM {E : Type*} [NormedAddCommGrou
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Riemannian 距离 `d_g(p, ·)` 在流形拓扑下连续（不需要 complete）。 -/
 theorem continuous_riemannianEDistOf_GM {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -105,7 +88,6 @@ theorem continuous_riemannianEDistOf_GM {E : Type*} [NormedAddCommGroup E]
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   exact continuous_const.edist continuous_id
 
-/-- `ℂ` 的切丛是 Hausdorff 的（model space：切丛同胚于 `ℂ × ℂ`）。 -/
 theorem t2Space_tangentBundle_complex_GM : T2Space (TangentBundle 𝓘(ℝ, ℂ) ℂ) :=
   haveI : T2Space (ModelProd ℂ ℂ) := inferInstanceAs (T2Space (ℂ × ℂ))
   (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℂ)).isEmbedding.t2Space
@@ -113,13 +95,11 @@ theorem t2Space_tangentBundle_complex_GM : T2Space (TangentBundle 𝓘(ℝ, ℂ)
 theorem neZero_finrank_complex_GM : NeZero (Module.finrank ℝ ℂ) :=
   ⟨(Module.finrank_pos (R := ℝ) (M := ℂ)).ne'⟩
 
-/-- `ℝ → ℂ` 曲线：`mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ t 1 = deriv γ t`。 -/
 theorem mfderiv_curve_complex_GM (γ : ℝ → ℂ) (t : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ t (1 : ℝ) = deriv γ t := by
   rw [mfderiv_eq_fderiv]
   rfl
 
-/-- 共形度量 `e^{2 log ρ̃}|dz|²` 的速度：`√(ĝ(v,v)) = ρ̃ ‖v‖`（`ρ̃ > 0`）。 -/
 theorem sqrt_conformalEuclideanMetric_inner_GM {ρt : ℂ → ℝ} (hρt : ∀ z, 0 < ρt z)
     (hf : ContDiff ℝ ∞ (fun z => Real.log (ρt z))) (z v : ℂ) :
     Real.sqrt ((conformalEuclideanMetric (fun z => Real.log (ρt z)) hf).inner z v v) =

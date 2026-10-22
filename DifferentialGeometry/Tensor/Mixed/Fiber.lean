@@ -5,7 +5,6 @@ import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
 
 noncomputable section
 
-
 open Bundle Set ContinuousLinearMap
 
 open scoped Manifold Topology Bundle ContDiff BigOperators

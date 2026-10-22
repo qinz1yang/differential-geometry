@@ -29,7 +29,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 

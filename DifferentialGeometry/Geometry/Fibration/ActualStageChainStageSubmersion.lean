@@ -4,34 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionInputs
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainReplacement
 
-
-/-!
-# GAF02 BASES, first step: the actual stage submersions (circle, edge)
-
-Blueprint `master207B.tex`, CFS17–CFS20 and GAF02 (B:5797); external draft 59 §4 first step
-("p_j a submersion does NOT make p_j ∘ π_jg_{j−1} one": a transverse rank estimate is needed);
-review 66 D66-7 step 1 (original rank + same-plane normal error + Da_j + CHOICE margin); review 71
-D71-13 (P3). Chart form (as `W_st` in `ActualStageChainFinalBases`): at every point `p` of the chart
-`j`'s ORIGINAL threshold-6 plateau, `D(κ_j ∘ f_st)(p)` is onto, `κ_j = R_j⁻¹u_j`.
-
-* Generic kernels: `surjective_of_pp_tangent_BAS` (rank from (PP) via `rank_ge_of_pp_comparison_BAS`
-  of lane C14-BASES-P, then `surjective_of_rank_le_BAS`), `surjective_of_unit_pp_tangent_BAS`
-  (edge unit-vector form), `coframe_smul_BAS`, numeric budgets `stage_rank_small_BAS`,
-  `stage_rank_small_delta_BAS`.
-* Circle: `Gaf02Chain.circle_stage_core_BAS`, **`Gaf02Chain.stage_submersion_circle_BAS`**.
-* Edge: `Gaf02Chain.mvfderiv_projMap_two_BAS`, `edge_unit_derivative_error_BAS`,
-  `edge_stage_finish_BAS`, `edge_stage_core_BAS`, `edgeAxis_starProjection_two_BAS`,
-  `edge_stage_hasMFDerivAt_BAS`, **`Gaf02Chain.stage_submersion_edge_BAS`**.
-(The slim stage: lane C14-BASES-P, `stage_submersion_slim_BAS`.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,15 +21,10 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The `ContinuousSMul` instance of the block factors, named (protocol pitfall 2026-10-05). -/
 local instance instContinuousSMulPlaneBlock_BAS :
     ContinuousSMul ℝ (WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
-/-- **The stage-submersion kernel** (D66-7 step 1, generic): the plane's (PP) data for `D0`, the
-stage-input derivative `B` `δ`-close to `D0`, the native map's derivative `Q` `Ξ`-close to `π_L`
-with range in a subspace `Tm` of dimension `dim L = dim E`, and a coframe `m‖w‖ ≤ a‖κ w‖` on `Tm`
-(`m > 0`) give: `κ ∘ Q ∘ B` is onto. -/
 theorem surjective_of_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -85,8 +59,6 @@ theorem surjective_of_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Module �
     (hTdim.trans hLdim) (hLdim ▸ hrank)
   exact hs
 
-/-- Numeric budget of the stage-submersion kernel: `δ = 0`, `Ξ < 1/(1000(Ω+1))`, `Cu ≤ 3Ω`,
-`e ≤ 1`. -/
 theorem stage_rank_small_BAS {Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1) :
     0 + Ξ * (Cu + e + 0) < 1 / 2 := by
@@ -97,9 +69,6 @@ theorem stage_rank_small_BAS {Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ �
     linarith
   nlinarith
 
-/-- **The stage-submersion kernel, one-dimensional (edge) form**: the unit-vector (PP) at `w₀`,
-`B` `δ`-close to `D0` at `w₀`, `Q` `Ξ`-close to `π_L` with range in a line `Tm`, `dim E = 1`, and a
-coframe on `Tm` give: `κ ∘ Q ∘ B` is onto. -/
 theorem surjective_of_unit_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -132,8 +101,6 @@ theorem surjective_of_unit_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Modu
     exact hn
   exact surjective_of_rank_le_BAS B (Q : H →ₗ[ℝ] H) Tm hQT (κ : H →ₗ[ℝ] E) hinj hTdim hrank
 
-/-- Numeric budget of the edge kernel: `δ ≤ 1/512`, `Ξ < 1/(1000(Ω+1))`, `Cu ≤ 3Ω`,
-`e ≤ 1`. -/
 theorem stage_rank_small_delta_BAS {Ξ Ω Cu e δ : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1)
     (hδ : δ ≤ 1 / 512) : δ + Ξ * (Cu + e + δ) < 1 / 2 := by
@@ -144,7 +111,6 @@ theorem stage_rank_small_delta_BAS {Ξ Ω Cu e δ : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 
     linarith
   nlinarith
 
-/-- A coframe bound for `u` gives one for `R⁻¹ • u` (`R > 0`). -/
 theorem coframe_smul_BAS {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (u : H →L[ℝ] E) {R m a : ℝ} (hR : 0 < R)
     (Tm : Set H) (h : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖u w‖) :
@@ -167,8 +133,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The circle stage-submersion core** (chain level, at `x = 𝓔⁰ p` with preimage `p` in the
-chart `j`'s plateau): `κ_j ∘ Da(x) ∘ D𝓔⁰(p)` is onto `ℝ²`. -/
 theorem circle_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     (O : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0) (gafCloud P.toLocalChartFamily P.zero 0)
@@ -244,11 +208,6 @@ theorem circle_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
   rw [map_smul]
   exact hv
 
-/-- **Stage submersion, circle stage** (draft 59 §4 step 1, D66-7; chart form): at every point
-`p` of the circle chart `j`'s ORIGINAL threshold-6 plateau, `D(κ_j ∘ f₁)(p)` is onto `ℝ²`
-(`κ_j = R_j⁻¹u_j`, the chart coordinate of `W₁` and of `V_j⁰`). Inputs: the plane's (PP) at
-`x = 𝓔⁰ p` with preimage `p` (`C.test0`), the native map's derivative `Ξ₁`-close to `π_{L_x}`,
-its range in the graph tangent with CGP06's coframe (`cgp06_circle_BAS`), `(OS)`. -/
 theorem stage_submersion_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
@@ -294,7 +253,6 @@ theorem stage_submersion_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
   rw [hcomp.mfderiv]
   exact C.circle_stage_core_BAS R j O hp hη
 
-/-- `π₂𝓔⁰`'s derivative is `π_{Q₂}` of `𝓔⁰`'s. -/
 theorem mvfderiv_projMap_two_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (p : X)
     (w : TangentSpace 𝓘(ℝ, E3) p) :
     mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily
@@ -314,8 +272,6 @@ theorem mvfderiv_projMap_two_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ 
   rw [h.mfderiv]
   rfl
 
-/-- The rescaled derivative error of `g₁` against `π₂𝓔⁰` at a unit vector (reference scale
-`ρ_i`): `‖(ρ_i)⁻¹(π₂ Dg₁(p) w₀ − D(π₂𝓔⁰)(p) w₀)‖ ≤ H` when `‖Dg₁ − D𝓔⁰‖ ≤ H√g`. -/
 theorem edge_unit_derivative_error_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (p : X) {i : X} (w₀ : TangentSpace 𝓘(ℝ, E3) p) (hw₀u : (ρ i)⁻¹ ^ 2 * g.inner p w₀ w₀ = 1)
     {Hd : ℝ} (hder : ‖mvfderiv 𝓘(ℝ, E3) C.g₁ p w₀ -
@@ -353,8 +309,6 @@ theorem edge_unit_derivative_error_BAS (C : Gaf02Chain P.toLocalChartPackets Kj 
     _ = Hd * ((ρ i)⁻¹ * Real.sqrt (g.inner p w₀ w₀)) := by ring
     _ = Hd := by rw [← hsq, mul_one]
 
-/-- The edge stage-submersion core from its prepared data (reference `i`, unit vector `w₀` of the
-plane's (PP) at `p`, derivative budget `Hd`, coframe lower bound on `L_x`). -/
 theorem edge_stage_finish_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
@@ -419,8 +373,6 @@ theorem edge_stage_finish_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
   rw [map_smul, map_smul]
   exact hv
 
-/-- **The edge stage-submersion core** (at `x = π₂𝓔⁰ p`, preimage `p` in the edge chart `j`'s
-plateau, `z = π₂ g₁ p`): `κ_j ∘ Da(z) ∘ π₂ ∘ Dg₁(p)` is onto `ℝ`. -/
 theorem edge_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
@@ -446,15 +398,12 @@ theorem edge_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg 
     (hi.2 p hxp).2.2.1.elim fun w₀ hw₀ => C.edge_stage_finish_BAS R j O hin.1 hin.2.1 w₀ hw₀.1 hw₀.2
       ((hi.2 p hxp).1 w₀ hw₀.1) ((hi.2 p hxp).2.1 w₀ hw₀.1) hHd.1 (hHd.2 p w₀) hm
 
-/-- `κ_j` reads only the edge block, which `π_{Q₂}` keeps. -/
 theorem edgeAxis_starProjection_two_BAS (j : P.edge.finite_centres.toFinset)
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
     ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) = ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) z := by
   rw [clm_smul_apply_BPRE, clm_smul_apply_BPRE, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, gafEdgeVector, gafStageQ_edgeVector_FDC]
 
-/-- The derivative of `κ_j ∘ f₂` at a plateau point of the edge chart `j`:
-`κ_j ∘ Da(z) ∘ π₂ ∘ Dg₁(p)` (`z = π₂ g₁ p`). -/
 theorem edge_stage_hasMFDerivAt_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset)
     {O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
@@ -485,12 +434,6 @@ theorem edge_stage_hasMFDerivAt_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
     (((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))).hasFDerivAt.comp _ (ha.hasFDerivAt.comp _ ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection).hasFDerivAt)
   exact (hg.hasMFDerivAt.comp p hg₁.hasMFDerivAt).congr_of_eventuallyEq hloc'
 
-/-- **Stage submersion, edge stage** (draft 59 §4 step 1, D66-7; chart form): at every point `p`
-of the edge chart `j`'s ORIGINAL threshold-6 plateau, `D(κ_j ∘ f₂)(p)` is onto `ℝ`
-(`κ_j = R_j⁻¹u_j`, the ACTUAL one-dimensional axis coordinate). Inputs: the plane's unit-vector
-(PP) at `x = π₂𝓔⁰ p` with preimage `p` (`C.test1`), `g₁`'s derivative error (`C.stage_derivative_lt`,
-`H < c₁ ≤ 1/512`), the native map's derivative `Ξ₂`-close to `π_{L_x}` with range in the graph
-tangent and CGP06's coframe (`cgp06_edge_BAS`), `(OS)`. -/
 theorem stage_submersion_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 6 * Δ)

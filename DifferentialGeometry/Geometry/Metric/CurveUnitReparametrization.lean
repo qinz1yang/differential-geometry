@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.CurveUnitTangent
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -28,7 +26,6 @@ private theorem velocity_reparam {γ : ℝ → M} {φ : ℝ → ℝ} {t : ℝ}
   change deriv φ t = deriv φ t * (1 : ℝ)
   exact (mul_one _).symm
 
-
 theorem riemannianCurveSpeed_reparam (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {φ : ℝ → ℝ} {t : ℝ}
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ (φ t))
@@ -39,8 +36,6 @@ theorem riemannianCurveSpeed_reparam (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   simp only [map_smul, smul_apply, smul_eq_mul]
   rw [← mul_assoc, ← pow_two, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
   rfl
-
-
 
 theorem riemannianCurveUnitTangent_reparam (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {φ : ℝ → ℝ} {t : ℝ}

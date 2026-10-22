@@ -20,7 +20,6 @@ private theorem inner_toLp_eq_integral_mul
   rw [hfx, hgx, real_inner_comm]
   rfl
 
-
 theorem integral_mul_weak_deriv_snd_add_eq_boundary_of_tendsto
     {K : ℕ → ℝ≥0} {f : ℕ → ℝ × ℝ → ℝ} (hf : ∀ n, LipschitzWith (K n) (f n))
     {a b : ℝ → ℝ} {s : Set ℝ} (ha : Measurable a) (hb : Measurable b)

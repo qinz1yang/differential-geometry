@@ -2,23 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CoresAssembly_
 
 set_option autoImplicit false
 
-/-! CH12-O21 G2 — diagonal choice of the coverage accuracy (blueprint HPI08 "common accuracy").
-
-`exists_diagonal_accuracy_O21`: from `∀ w > 0, ∃ T, ∀ t ≥ T, C w t` build one antitone accuracy
-`β → 0` with `C (β t) t` for all late `t`.  `exists_bufferedCores_of_cover_O21`: the H5 assembly
-with the coverage input in its natural HPI06/HPI07 form (`∀ w ∃ T`, no diagonal). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Diagonal accuracy: `β t = w0 / (N t + 1)`, `N t` = the largest `n ≤ ⌈t⌉` whose first `n`
-thresholds are `≤ t`. -/
 theorem exists_diagonal_accuracy_O21 {w0 : ℝ} (hw0 : 0 < w0) (C : ℝ → ℝ → Prop)
     (hC : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ t, T ≤ t → C w t) :
     ∃ (β : ℝ → ℝ) (Tc : ℝ), (∀ t, Tc ≤ t → 0 < β t) ∧ AntitoneOn β (Ici Tc) ∧
@@ -57,12 +49,8 @@ theorem exists_diagonal_accuracy_O21 {w0 : ℝ} (hw0 : 0 < w0) (C : ℝ → ℝ 
     have hspec : ∀ m ≤ N t, T m ≤ t := by rw [hN]; exact Nat.findGreatest_spec (P := fun n => ∀ m ≤ n, T m ≤ t) (Nat.zero_le _) hP0
     exact hT (N t) t (hspec _ le_rfl)
 
-/-- **H5 assembly, coverage in HPI06/HPI07 form** (sheet S5 conclusion verbatim).  As
-`exists_bufferedCores_of_family_O21`, except that the last clause is
-`∃ w0 > 0, ∀ w > 0, ∃ T, ∀ t ≥ T, ∀ w' ∈ [w, w0], w'-thick ⇒ covered by a model ball of radius w'⁻¹`
-(the diagonal accuracy is built here). -/
 theorem exists_bufferedCores_of_cover_O21 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hfam : ∃ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
       (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -104,4 +92,4 @@ theorem exists_bufferedCores_of_cover_O21 {P : OrientedThreeStage.{u}} {g : P.Me
     hαanti, hαdec, hsmooth, hemb, hball, herr, hpatch, hdisj, w0, hw0, β, Tc, hβ0, hβanti, hβdec,
     fun t ht0 htc w' hw' hw'0 => hβC t htc ht0 w' hw' hw'0⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

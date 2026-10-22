@@ -63,7 +63,6 @@ theorem partialDiffeomorphOfAmbient_symm_apply_val
     ((C.partialDiffeomorphOfAmbient C' φ x₀ y₀ hK).symm y).val = φ.symm y.val :=
   OpenPartialHomeomorph.restrictSubtypes_symm_apply φ.toOpenPartialHomeomorph K K' x₀ y₀ hK y hy
 
-
 def partialDiffeomorphOfBoundaryChart
     (φ : PartialDiffeomorph I (𝓡 n) M (EuclideanSpace ℝ (Fin n)) ∞) (x₀ : K)
     (hK : ∀ x ∈ φ.source, x ∈ K ↔ 0 ≤ φ x 0) :

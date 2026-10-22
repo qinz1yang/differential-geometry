@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldShortening
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
 
-/-!
-# S-MY-R4B G1：外审 R4 `a_fold_gives_a_strictly_better_Lipschitz_competitor` 的 ADAPTER 完整形
-
-IMS03 搬入的 `exists_supported_flow_of_nonzero_fold`（`Variation/NonzeroFoldFlow`）与
-`exists_disk_area_lt_of_fold_divergence_neg`（`Plateau/FoldShortening`）的复合。已有的
-`ShapeAdaptersMYS` example 4 缺外审 R4 的一半：**competitor 与 `f` 在 patch 外相同**。
-`exists_disk_area_lt_of_fold_divergence_neg` 的结论只暴露 `trace`、`range ⊆ W`、面积不等式；
-patch 外 `v = u` 在它的 proof 里（`exists_disk_replacement_of_smooth_map` 的 `houter`）被丢掉。
-
-本文件（只新增，不改 verbatim 文件）：
-* `riemannianDiskArea_replacement_eq_R4B`：`FoldShortening` 里 private 的面积换元恒等式的
-  逐字重证（private 不能引用）。
-* `exists_disk_area_lt_of_fold_divergence_neg_local_R4B`：与 IMS03 同前提（flow 形），结论多一条
-  `∀ z, r ≤ dist z p → v z = u z`。
-* **`exists_better_competitor_of_fold_R4B`**（G1 主定理）：两个闭半盘 sheet 是 conformal harmonic
-  （原极小盘的片，R12/R13 的实际用法），seam 点 `p` 处 outward conormal 和 `≠ 0`，`u p` 在 `W`
-  的内部 ⇒ ∃ metric-Lipschitz `v`、∃ 紧集 `S ⊆ D°`（`S` 是 seam 点 `p` 处半径 `r ≤ R` 的闭 patch
-  圆盘，即 seam 的 regular open subarc `(p - r, p + r)` 的邻域），`S` 外 `v = u`（于是 `∂D`
-  上 `v = u`，trace 相同）、`range v ⊆ W`、`A(v) < A(u)`。competitor 是 map，不要求 embedded；
-  不依赖 analytic。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -38,8 +16,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- `FoldShortening.riemannianDiskArea_replacement_eq`（private）的重证：patch 内换成 `v`、
-patch 外保持 `u` 的 Lipschitz 盘 `w`，其面积 = `A(u) - A_u(ball) + A_v(ball)`。 -/
 private theorem riemannianDiskArea_replacement_eq_R4B
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u w : C(closedDisk, M)) {K L : ℝ≥0}
@@ -104,11 +80,6 @@ private theorem riemannianDiskArea_replacement_eq_R4B
   rw [houtside, hinside, hsu] at hsw
   linarith
 
-/-- IMS03 `exists_disk_area_lt_of_fold_divergence_neg` 的**局部支撑版**：前提逐字相同
-（flow `Φ`、速度场 `Y`、patch 圆 `sphere p r` 固定、两 sheet 的 ambient divergence 积分之和
-`< 0`），结论多暴露「patch 圆盘外 `v = u`」：`∀ z, r ≤ dist z p → v z = u z`（包括 `∂D`）。
-证明 = 原定理的 proof（面积换元 + `exists_disk_replacement_of_smooth_map` 的 `houter`），
-只是不丢 `houter`。 -/
 theorem exists_disk_area_lt_of_fold_divergence_neg_local_R4B
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
@@ -177,16 +148,6 @@ theorem exists_disk_area_lt_of_fold_divergence_neg_local_R4B
   refine ⟨v, K, hvLip, hvtrace, hvW, houter, ?_⟩
   linarith
 
-/-- **外审 R4（G1 主定理）**。`u : closedDisk → M` metric-Lipschitz；seam 是源坐标实轴上的线段，
-两侧 sheet `u|_{上半盘}`、`u∘conj|_{上半盘}` 在 `closedHalfDisk p R` 上 `C¹`、内部 `C^∞`、
-conformal harmonic（= 原极小盘的片）、differential 单射；seam 点 `p` 处两个 inward conormal 的
-和 `≠ 0`（`η₊ + η₋ ≠ 0`，第二个经 `tangentSpaceCast` 搬到同一切空间），`u p ∈ interior W`。
-结论：∃ metric-Lipschitz `v`、∃ 紧集 `S ⊆ D°`（`S = closedBall p r`，`0 < r ≤ R`，是 seam 的
-regular open subarc `(p - r, p + r)` 邻域内的 patch 圆盘）使得
-* `S` 外 `v = u`（因此 `∂D` 上相同）；
-* `diskTrace v = diskTrace u`、`range v ⊆ W`（支撑在 target interior）；
-* `riemannianDiskArea g v < riemannianDiskArea g u`。
-competitor 是 map，不要求 embedded、不要求 seam 外无其它自交。 -/
 theorem exists_better_competitor_of_fold_R4B
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M)) {L : ℝ≥0}
     (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w)

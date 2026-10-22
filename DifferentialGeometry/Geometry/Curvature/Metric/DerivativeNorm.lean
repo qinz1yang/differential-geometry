@@ -67,7 +67,6 @@ theorem continuous_curvatureDerivativeNorm (g : SmoothRiemannianMetric I M) (k :
     (iteratedMetricCovariantDerivative g 4 (metricRm04At g) k x)))
   simpa only [Function.comp_def, iteratedMetricCovariantDerivative_rm04_eq] using h
 
-
 omit [SigmaCompactSpace M] in
 theorem exists_bound_curvatureDerivativeNorm_of_compactSpace [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (K : ℕ) :

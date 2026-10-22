@@ -1,43 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBase
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBasePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.UniformClosedBirthObservationEstimates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.UniformClosedBirthObservationEstimatesPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceBase
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
-
-/-!
-# S-CH11-FIX12 port of astra `PreparedSpatialProviders`（`PortC11P`）
-
-来源：donor `PreparedSpatialProviders.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* 两处陈述里 `PreparedDistanceClassProvider fixed recenter Cdist` 的 universe 被自动成 `u_1`，而
-  证明体全是 `.{u}`（l.105 "Application type mismatch … `.{u}` vs `.{u_1}`"）→ 陈述里写
-  `PreparedDistanceClassProvider.{u}`；
-* 陈述里只出现、证明不引用的 binder（`I` / `IL`）加 `_` 前缀（unusedVariables；binder 名不改变
-  陈述）；
-* 两处孤立 `·`（单独一行后接 tactic）合并成 `· tactic`（风格 linter）。
-
-原路径 `PreparedSpatialProviders` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private reserve_quality_of_same_prepared_class from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 
-/-- Choose the genuine common providers and uniform constants before original
-initial data, then retain the actual capacity-one class and its reserve quality
-in the same marked zero state. -/
 theorem exists_prepared_spatial_initial_state_with_distance_scalars_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
@@ -190,7 +171,6 @@ theorem exists_prepared_spatial_initial_state_with_distance_scalars_with_reserve
   exact ⟨pBase, prepared, S, hquality, hSquality,
     hfixed, hrc, rfl, hprepared, hDistance, hS⟩
 
-/-- Preserve the original provider API by projecting the same strengthened construction. -/
 theorem exists_prepared_spatial_initial_state_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
     ∃ (fixed : StaticCapScaffold) (recenter : ℝ) (C : ClosedBirthConstants),
@@ -240,7 +220,6 @@ theorem exists_prepared_spatial_initial_state_with_distance_scalars :
   obtain ⟨pBase, prepared, S, _, _, hS⟩ := initial P g
   exact ⟨pBase, prepared, S, hS⟩
 
-/-- Forget only the distance certificate from the same genuine initial construction. -/
 theorem exists_prepared_spatial_initial_state :
     ∃ (fixed : StaticCapScaffold) (recenter : ℝ) (C : ClosedBirthConstants),
       4 ≤ recenter ∧
@@ -315,4 +294,4 @@ theorem exists_prepared_spatial_initial_state :
     refine ⟨distanceProjectionfield8, distanceProjectionfield9, distanceProjectionfield10, ?_⟩
     exact (distanceProjectionh11.2).2
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

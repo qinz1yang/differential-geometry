@@ -33,7 +33,6 @@ theorem vertexMap_mem_convexHull_image_iff {v : ι → E} (hv : AffineIndependen
     exact (convex_convexHull ℝ _).sum_mem (fun i _ => x.prop.1 i) hs
       (fun i hi => subset_convexHull ℝ _ ⟨i, (mem_filter.mp hi).2, rfl⟩)
 
-
 theorem vertexMap_mem_proper_face_iff {v : ι → E} (hv : AffineIndependent ℝ v)
     (x : coordinateSet ℝ ι) :
     (∃ s : Finset ι, s ≠ Finset.univ ∧ vertexMap v x ∈ convexHull ℝ (v '' (s : Set ι))) ↔

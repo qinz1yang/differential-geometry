@@ -2,16 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawUniv
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold Set
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold Set
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-/-- **Lift of a universe-`0` raw graph presentation to any universe along an oriented
-diffeomorphism**: the tree's `RawUniverseLift.raw` (ULift) followed by the same-universe
-`RawGraphPresentation.transport`. -/
 def RawGraphPresentation.liftAlong_UL {W₀ : CompactCarrier.{0}} {W : CompactCarrier.{u}}
     (G : RawGraphPresentation.{0} W₀) (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (hψ : ψ.preservesOrientation W₀.orientation W.orientation) :
@@ -44,12 +41,10 @@ theorem RawGraphPresentation.liftAlong_UL_range {W₀ : CompactCarrier.{0}}
   · rintro ⟨_, ⟨t, rfl⟩, rfl⟩
     exact ⟨t, rfl⟩
 
-/-- **Raw presentations transport across universes** along an oriented diffeomorphism
-(external review 82, A3/A4): the corollary of `RawGraphPresentation.liftAlong_UL`. -/
 theorem nonempty_rawGraphPresentation_transport_universe {W₀ : CompactCarrier.{0}}
     {W : CompactCarrier.{u}} (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (hψ : ψ.preservesOrientation W₀.orientation W.orientation)
     (h : Nonempty (RawGraphPresentation.{0} W₀)) : Nonempty (RawGraphPresentation.{u} W) :=
   h.elim fun G => ⟨G.liftAlong_UL ψ hψ⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

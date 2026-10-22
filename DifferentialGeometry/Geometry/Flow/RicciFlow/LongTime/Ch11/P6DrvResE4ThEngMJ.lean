@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResE4ThMJ
 
-/-!
-# MJ G3 观察：θ₀ 尾合取亦可由引擎数据供给（DT 行，后缀 `_MJ`）
-
-θ₀ 尾合取（`hsepρ`）要求：`K` 帧时刻 `≥ Tn − 1/2` 的事件，粗 records（`rescale_P6M`）满足
-`(n+1)·max (n+1) (ρ̃(Tn)²)⁻¹ ≤ scale`。这些事件的 Ho 帧时刻 `≥ c·(Tn − 1/2) ≥ c·aSeed`，故落在 T0K 供给的
-Ho cutoff `c·aSeed` 之内，由 `birthN_aSeed_T0K`（`Nf := n+1`）直接给出（`θ₀ := 1`，析取前提不用）。
-`drvResE4_DT_Th_of_engine_MJ`（PROVED 相对 `hrcs`、`hanti`、`hδq` 与阈值 `recentThrN_HNS (n+1)` /
-`lateLambdaThr_P6HA ≤ T₀`）：`DrvResE4_DT_Th_MJ` 本身可由引擎数据证出。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,23 +9,22 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-/-- **θ₀ 尾核由引擎数据证出（DT 行，`_MJ`，PROVED）**。 -/
 theorem drvResE4_DT_Th_of_engine_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hTr : ∀ n, recentThrN_HNS hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr_P6HA q hδq ≤ T₀ n) :
@@ -78,14 +67,11 @@ theorem drvResE4_DT_Th_of_engine_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hρK n]
   exact key
 
-
-/-- **θ₀ 尾核由引擎数据证出（DT × Cg 行，`_MJ`，PROVED）**：证明与 DT 行逐字（前提段只差 `hsel` / `hgood` 常数，
-本合取都不用）。 -/
 theorem drvResE4_DT_Cg_Th_of_engine_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hTr : ∀ n, recentThrN_HNS hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr_P6HA q hδq ≤ T₀ n) :
@@ -128,4 +114,4 @@ theorem drvResE4_DT_Cg_Th_of_engine_MJ {P : OrientedThreeStage.{u}} {g : P.Metri
   rw [hρK n]
   exact key
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

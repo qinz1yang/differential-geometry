@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle CovariantDerivative
 open scoped Manifold ContDiff RealInnerProductSpace
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
@@ -199,4 +199,4 @@ theorem curvatureOperatorImageAt_finrank_trichotomy_at_right_endpoint
   · exact Or.inr (Or.inl (fun x => (hr x x₀).trans h))
   · exact Or.inr (Or.inr (fun x => (hr x x₀).trans h))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -2,24 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartConnectio
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Prod
 
-/-!
-# CH12-O52 G2a: the chart map solves a first-order system
-
-`w = (Ψ, DΨ)` satisfies `Dw = chartODE_O52 P ((G̃, DG̃), w)` (`secondDeriv_eq_O52`), and
-`chartODE_O52 P` is smooth on `{A invertible} × univ × T × univ` (`[FROZEN] CH12-O52 G2`).
--/
-
 set_option autoImplicit false
 
 open Set
 open scoped ContDiff
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The right-hand side of the first-order system for `(Ψ, DΨ)`. -/
 noncomputable def chartODE_O52 (P : E → E →L[ℝ] E →L[ℝ] ℝ)
     (q : ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) × (E × (E →L[ℝ] E))) :
     E →L[ℝ] (E × (E →L[ℝ] E)) :=
@@ -47,7 +39,6 @@ theorem contDiff_koszul_O52 : ContDiff ℝ ∞ (koszul_O52 (E := E)) := by
   rw [h]
   exact (contDiff_id.add fl.contDiff).sub (contDiff_const.clm_comp fl.contDiff)
 
-/-- `chartODE_O52 P` is smooth on `{A invertible} × univ × T × univ`. -/
 theorem contDiffOn_chartODE_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
     (hT : IsOpen T) (hP : ContDiffOn ℝ ∞ P T) :
     ContDiffOn ℝ ∞ (chartODE_O52 P)
@@ -94,7 +85,6 @@ theorem contDiffOn_chartODE_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ]
       (hN.prodMk hS)
   exact hprod
 
-/-- **The system** `D(Ψ, DΨ) = chartODE_O52 P ((G̃, DG̃), (Ψ, DΨ))` at a point. -/
 theorem fderiv_chartPair_eq_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ}
     {Ψ : E → E} {y : E} (hP : DifferentiableAt ℝ P (Ψ y)) (hΨ : ContDiffAt ℝ ∞ Ψ y)
     (hsym : ∀ v w, P (Ψ y) v w = P (Ψ y) w v)
@@ -113,4 +103,4 @@ theorem fderiv_chartPair_eq_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ]
   rw [chartODE_O52_apply_snd]
   exact secondDeriv_eq_O52 hP hΨ2 hsym hA a b
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

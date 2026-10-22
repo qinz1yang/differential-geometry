@@ -1,18 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingCurvature_P6L
 
-/-!
-# L6-B 叶子：`curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace` 的足迹局部化（`_P6L`）
-
-局部化合同 §2 (D-event)：原 `ST/HistorySurvivorIncomingDerivatives.lean:29` 的 `hbound`（stage 全局）
-只整体传给 `exists_backwardSurvivorIncomingFootprint_curvature_bound`（`HSIC:198`）；这里改 footprint 形
-并调 `…_P6L` 叶子，加 `U`、`hKU`（`K = B(x, r/√Q)`）。证明体照抄；footprint 的 `SigmaCompactSpace`
-私有局部实例一并复制。
--/
-
 set_option autoImplicit false
-
-
 
 noncomputable section
 open Set Filter
@@ -20,7 +9,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -40,9 +29,6 @@ private local instance (K : Set G.terminalRegularOpen) :
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
-/-- **`_P6L`**：原 `ObservedHistory.curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace`
-（`HistorySurvivorIncomingDerivatives:29`）。改动：`hbound` 改 footprint 形，加 `U`、
-`hKU : ∀ y ∈ B(x, r/√Q), y.val ∈ U`。结论逐字。 -/
 theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_P6L
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r q Q θ : ℝ} {C : ℝ≥0}
@@ -124,4 +110,4 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_P6L
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1,25 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EventSurvival_S146
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
 
-/-!
-# CH12-S146, group 2a: the abstract downward survival induction
-
-For an observed history `H`, a trace `B` from stage `j0` to the last stage (ending at `q`), a tube `|Rm| ≤ Kb` of radius
-`Abar` around `B` on every incoming slab, and a "barrier from survival" step `hbar`, every point `y` of stage `m ≥ j0`
-within `a` (`a * exp(9 Kb (T - time m)) < Abar`) of `B.point m` has a forward trace to the last stage ending in `Tgt`.
-Radii: `a_{i.succ} = a_{i.castSucc} * exp(9 Kb (time i.succ - time i.castSucc))` (no compounding, strictness from `ℓ < a`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -83,7 +74,6 @@ theorem surv_induction_S146 {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 
     have hEsplit : Real.exp (9 * Kb * (T - H.time i.castSucc)) =
         c₁ * Real.exp (9 * Kb * (T - H.time i.succ)) := by
       rw [hc₁, ← Real.exp_add]; congr 1; rw [hΔ]; ring
-    -- choose ℓ strictly between the distance and a
     have hy' : riemannianEDistOf ((H.event i).incoming.flow.base.metric (H.time i.castSucc))
         (B.point i.castSucc hm (i.castSucc_lt_succ.le.trans (Fin.le_last _))) y <
         ENNReal.ofReal a := by rw [H.event_initial i]; exact hy
@@ -127,4 +117,4 @@ theorem surv_induction_S146 {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 
     refine ⟨yf, hTgt, A'.prepend y (hA'.symm ▸ hy'c), ?_⟩
     exact BackwardPointTrace.prepend_point_first A' y _
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

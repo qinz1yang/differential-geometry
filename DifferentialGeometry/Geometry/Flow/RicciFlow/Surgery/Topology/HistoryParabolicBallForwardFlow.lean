@@ -7,7 +7,7 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -240,6 +240,6 @@ theorem exists_common_flow_past_time_of_parabolicallyRmControlledBall
   exact riemannianEDistOf_le_restrictOpen
     (H.stageMetric (H.activeStage t) t) U pU x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

@@ -109,7 +109,7 @@ private theorem abs_metricScalarAt_sub_bound_on_chart
       metricScalarAt (I := I) w y =
         ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramOnE (I := I) w α i j z * chartRicciTensor (I := I) w α i j z := by
-    rw [DifferentialGeometry.PDE.RicciFlow.metricScalar_chartTrace_eq (I := I) w α hyg]
+    rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (I := I) w α hyg]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     rw [ricciTensor_chartBasisVec_alpha_eq (I := I) w α i j hyg, hz]
   rw [hscalar u, hscalar u']
@@ -159,7 +159,6 @@ private theorem abs_metricScalarAt_sub_bound_on_chart
       rw [hnR]
       ring
     _ ≤ (nR ^ 2 * Ct + 1) * S := by nlinarith
-
 
 theorem exists_abs_metricScalarAt_sub_le
     (gRef : SmoothRiemannianMetric I M)
@@ -222,14 +221,13 @@ theorem exists_abs_metricScalarAt_sub_le
   exact hloc.trans <| mul_le_mul_of_nonneg_right
     (hCαle.trans (le_add_of_nonneg_right zero_le_one)) hD0
 
-
 end DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Connection
@@ -537,6 +535,6 @@ theorem metricScalar_joint_continuous_onePoint [CompactSpace M]
   | infty => rfl
   | coe k => rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -8,7 +8,6 @@ variable (X : Type*) [TopologicalSpace X]
   {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [ContinuousAdd E] [ContinuousSMul ℝ E] {s : Set E}
 
-
 def productConvex (hs : Convex ℝ s) (c : s) : (X × s) ≃ₕ X where
   toFun := ⟨Prod.fst, continuous_fst⟩
   invFun := (ContinuousMap.id X).prodMk (ContinuousMap.const X c)
@@ -21,11 +20,9 @@ def productConvex (hs : Convex ℝ s) (c : s) : (X × s) ≃ₕ X where
     map_one_left := by intro p; ext <;> simp }⟩
   right_inv := ContinuousMap.Homotopic.refl _
 
-
 @[simp]
 theorem productConvex_apply (hs : Convex ℝ s) (c : s) (p : X × s) :
     productConvex X hs c p = p.1 := rfl
-
 
 @[simp]
 theorem productConvex_symm_apply (hs : Convex ℝ s) (c : s) (x : X) :

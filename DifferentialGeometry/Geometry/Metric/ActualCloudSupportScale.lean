@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.OriginalPacketScaleBindings
 import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 
-/-! CFS26 (master207B, B:3582): the support-scale bounds (AS) hold for EVERY preimage of an image point with a
-positive marker, and every point of the original cores has a full constant marker. Consequently CFS07 applies to
-ALL preimage choices in the actual cloud, and every selection of preimages gives the large-scale control (MCb)
-`r x / (5/3) ≤ r y ≤ (5/3) r x` that the CFS14 kernel requires at its own buffer `L` (e.g. `L = 128 ε⁻¹`). -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- CFS26 + CFS07 on the actual packets: comparison for every pair of cloud preimages and the (MCb) form for every
-selection of preimages over the image of the cloud. -/
 theorem actualCloud_support_scale_all_preimages
     {M H I : Type*} [MetricSpace M] [PseudoMetricSpace H]
     (f : M → H) (ρ : M → ℝ) {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
@@ -56,4 +49,4 @@ theorem actualCloud_support_scale_all_preimages
   have hup := mul_le_mul_of_nonneg_left hc.2 hσ
   constructor <;> nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

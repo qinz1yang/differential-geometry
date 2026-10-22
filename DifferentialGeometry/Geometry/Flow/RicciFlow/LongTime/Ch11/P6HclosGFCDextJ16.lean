@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosGFDextJ16
 
-/-!
-# final 帧 hclosGF ⇐ 条件形 `hdistC` + `hDext` + HI（J16PT G6a，后缀 `_J16`）
-
-G5a `hclosGF_of_depthExt_HI_J16` 的条件形孪生（FCOND R21 / R4 基底：final OPEN 族无无条件 `hdistQ`，
-`hdistC` 由 FINALQ `hdistC_final_of_scaleK_P6FQ` 在 producer 内付）：前提 `hdistQ` 换成 G4 的条件形 `hdistC`
-（traced 沿子列 `φ`，余量 `L/4`；文本逐字取自 G4 / P6HclosCCondP6HC），footprint 在 driver 子列 `φ ∘ ψ` 上用
-`hDext` 的 traced region 喂 `hdistC`（同 G4）。结论 = `hclosGF` 合取逐字。生成器
-`build-logs/scratch/J16PT/gen/gen_g6.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,12 +9,10 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measu
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **hclosGF ⇐ 条件形 `hdistC` + `hDext` + HI（`_J16`，PROVED 相对 `hdistC`、`hDext`、`hpin`）**：结论 =
-KT2c final `hOpenFJ` 的 `hclosGF` 合取逐字。 -/
 theorem ObservedHistory.hclosGF_C_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -243,4 +231,4 @@ theorem ObservedHistory.hclosGF_C_of_depthExt_HI_J16 (Kh : ℕ → ObservedHisto
     exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
   exact hfin
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -14,7 +14,6 @@ namespace DifferentialGeometry.Analysis.Integration
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : Measure α}
 
-
 theorem tendsto_eLpNorm_one_of_two [IsFiniteMeasure μ] {f : ℕ → α → ℝ}
     (hf : ∀ n, AEStronglyMeasurable (f n) μ)
     (hlim : Tendsto (fun n => eLpNorm (f n) 2 μ) atTop (𝓝 0)) :
@@ -38,7 +37,6 @@ private lemma integral_mul_eq_inner_toLp {u v : α → ℝ}
   change u x * v x = v x * u x
   exact mul_comm _ _
 
-
 theorem tendsto_integral_mul_of_eLpNorm_two {f : ℕ → α → ℝ} {u v : α → ℝ}
     (hf : ∀ n, MemLp (f n) 2 μ) (hu : MemLp u 2 μ) (hv : MemLp v 2 μ)
     (hlim : Tendsto (fun n => eLpNorm (fun x => f n x - u x) 2 μ) atTop (𝓝 0)) :
@@ -47,14 +45,12 @@ theorem tendsto_integral_mul_of_eLpNorm_two {f : ℕ → α → ℝ} {u v : α �
   simpa only [← integral_mul_eq_inner_toLp] using
     hLp.inner (𝕜 := ℝ) (tendsto_const_nhds (x := hv.toLp v))
 
-
 theorem tendsto_integral_sq_of_eLpNorm_two {f : ℕ → α → ℝ} {u : α → ℝ}
     (hf : ∀ n, MemLp (f n) 2 μ) (hu : MemLp u 2 μ)
     (hlim : Tendsto (fun n => eLpNorm (fun x => f n x - u x) 2 μ) atTop (𝓝 0)) :
     Tendsto (fun n => ∫ x, f n x ^ 2 ∂μ) atTop (𝓝 (∫ x, u x ^ 2 ∂μ)) := by
   have hLp := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' f hf u hu).2 hlim
   simpa only [← integral_mul_eq_inner_toLp, ← pow_two] using hLp.inner (𝕜 := ℝ) hLp
-
 
 theorem tendsto_integral_mul_of_eLpNorm_two_two
     {f g : ℕ → α → ℝ} {u v : α → ℝ}
@@ -67,7 +63,6 @@ theorem tendsto_integral_mul_of_eLpNorm_two_two
   have hgLp := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' g hg v hv).2 hglim
   simpa only [← integral_mul_eq_inner_toLp] using hfLp.inner (𝕜 := ℝ) hgLp
 
-
 theorem exists_eLpNorm_bound_of_tendsto_two {f : ℕ → α → ℝ} {u : α → ℝ}
     (hf : ∀ n, MemLp (f n) 2 μ) (hu : MemLp u 2 μ)
     (hlim : Tendsto (fun n => eLpNorm (fun x => f n x - u x) 2 μ) atTop (𝓝 0)) :
@@ -79,7 +74,6 @@ theorem exists_eLpNorm_bound_of_tendsto_two {f : ℕ → α → ℝ} {u : α →
     eLpNorm (f n) 2 μ = ENNReal.ofReal ‖(hf n).toLp (f n)‖ := by
       rw [Lp.norm_toLp, ENNReal.ofReal_toReal (hf n).eLpNorm_ne_top]
     _ ≤ ENNReal.ofReal C := ENNReal.ofReal_le_ofReal (hC _ ⟨n, rfl⟩)
-
 
 theorem tendsto_integral_weighted_sq_of_eLpNorm_two
     {f : ℕ → α → ℝ} {u R : α → ℝ}

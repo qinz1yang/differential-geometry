@@ -1,20 +1,12 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
 
-/-!
-# Central elements of free products
-
-A free product with two distinct nontrivial factors has trivial centre. The proof compares the
-first letters of the reduced words of `g * z` and `z * g` for a suitable letter `g`. Consequently
-a group with a nontrivial central element is freely indecomposable.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 universe u v
 
-namespace GC.Group
+namespace DifferentialGeometry.GroupTheory
 
 open Monoid.CoprodI
 
@@ -116,4 +108,4 @@ theorem freelyIndecomposable_of_center_nontrivial (G : Type u) [Group G] (z : G)
     apply e.symm.injective
     simpa only [map_mul, MulEquiv.symm_apply_apply] using hc (e.symm x)
 
-end GC.Group
+end DifferentialGeometry.GroupTheory

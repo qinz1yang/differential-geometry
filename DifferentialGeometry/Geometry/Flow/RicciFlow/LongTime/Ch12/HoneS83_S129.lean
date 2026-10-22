@@ -4,27 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneFin_S72
 
 set_option autoImplicit false
 
-/-! # CH12-S129 G2: `hone_S129` = the `hone` binder of `R3AssemblyV3_S114` (HDd v4), proved.
-
-Proof = `hone_S72`'s proof with (i) `hEP` replaced by `escape_persistence_v4_S101 … (hD Φ)` (gives `ε₀`, `J0`);
-(ii) the S8 data from `hpi03_discrete_from_beta_S129` (= O54 η-sup + the bound `(βη T)⁻¹ ≤ ν j + 1`, G1) with the
-`endS` wrapper of `hpi03_discrete_from_endS_O54` inlined; `T` is taken with `βη T < min ε₀ (min ε₁ (1/3))`, so
-`∀ j, η j ≤ ε₀`, `∀ j, η j ≤ ε₁`, `∀ j, 2 ≤ ν j`; (iii) `hneg` (binder, new conditional all-`j` form) gives the
-scalar sign for every `j`, `hlift0_of_Ico_v2_S97` the all-`j` Ioo lift clause of the HDd v4 conjunction
-(`J₀ := 0` in `singleModelExplicit_S72`).  Binder texts are cut mechanically from `HoneFin_S72.lean` / the hone body from
-`R3AssemblyV3_S114.lean` l.32-135 (script `scratch/s129/gen_g2.py`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hone_S129 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem hone_S129 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (K : ℕ)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -319,4 +309,4 @@ theorem hone_S129 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.
   obtain ⟨T', hT'⟩ := hEPc i'
   exact ⟨T', fun t hn hi ht => by rw [hmap t hn]; exact hT' t (hTs.trans hn) hi ht⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

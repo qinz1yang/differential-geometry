@@ -6,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -67,6 +67,6 @@ theorem solutionOn_of_closed_gram
       exact metric_right_derivative_of_closed_gram hab g hgram hRF x v w
     · exact (hRF t ⟨hlt, ht.2⟩ x v w).hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

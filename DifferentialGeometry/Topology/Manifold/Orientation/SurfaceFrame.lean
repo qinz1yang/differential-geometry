@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set Module
 open scoped Manifold ContDiff Topology
@@ -128,6 +128,6 @@ theorem SurfaceOrientation.frame_orientation_eq_of_loop
     apply neg_injective
     exact hna.symm.trans (ho.trans hnz)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

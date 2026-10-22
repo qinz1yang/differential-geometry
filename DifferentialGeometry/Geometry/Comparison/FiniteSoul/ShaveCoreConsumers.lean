@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
 
-/-!
-# Consumers of R1(i) / R1(ii) (S-SHAVE group 1)
-
-* `exists_segment_mem_interior`: the design's R1(i) in the form "x ∈ int C, y ∈ C ⇒ some
-  minimizing segment `[x, y)` lies in `int C`" (Hopf–Rinow segment + the open core).
-* `expMap_smul_notMem_interior_of_foot`: the supporting half-line at a nearest boundary point —
-  for a vector `ξ ⊥ v_p` (or pointing outward), `exp_p (s ξ) ∉ int C` for every `s ≥ 0`. This is the
-  form consumed by the orthogonal boundary shift (`ShaveOrthogonalShift.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **R1(i), design form.** From a point of `int C` to a point of `C` there is a unit-speed segment
-whose half-open part `[x, y)` lies in `int C`. -/
 theorem exists_segment_mem_interior
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -43,8 +31,6 @@ theorem exists_segment_mem_interior
   obtain ⟨u, hu, -, hend⟩ := g.exists_unit_segment_expMap hr hnorm x y
   exact ⟨u, hu, hend, hC.expMap_smul_mem_interior_of_segment hr hnorm hx hy hend⟩
 
-/-- **The supporting half-line at a nearest boundary point.** For `ξ` with `g(ξ, v_p) ≥ 0` at the
-foot point `p = π φ_l(y, u)`, every `exp_p (s ξ)`, `s ≥ 0`, lies outside `int C`. -/
 theorem expMap_smul_notMem_interior_of_foot
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

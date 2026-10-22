@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiscCoreType
 
-/-!
-# LC54 with its open cores: the interior of every radius core is the whole manifold
-
-Master207A, LC54 (A:22850) as used in LC61 (A:23460): LC54's soul radius `u` (the fibre radius
-`‖(e.symm ·).2‖` of the actual normal-flow diffeomorphism `e : νS ≃ N`) has, for every `T > 0`, an
-open partial diffeomorphism of `N` with source `int {u ≤ T}` and target all of `N`
-(`int {‖·‖ ≤ T} ≃ νS` by `exists_partialDiffeomorph_discCore_interior`, then `e`). The statement is
-bundle-free: the normal bundle appears only inside the proof, so the package can be used in a
-context with rescaled metric instances (the fibre norms of `νS` depend on the ambient Riemannian
-bundle instance).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,11 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **LC54 with open cores, bundle-free.** For a complete noncompact `M` with `sec ≥ 0` and a point
-`p`: LC54's smooth field `V` (`|V| ≤ 2`, pairing `≤ -1/4` with every inward unit minimizing
-direction beyond `A₂`), and a proper continuous coordinate `u ≥ 0`, smooth where positive, with
-`du(V) = 1` beyond `ℓ`, such that for every `T > 0` the interior of `{u ≤ T}` is diffeomorphic to
-`M` (an open partial diffeomorphism of `M` with that source and target everything). -/
 theorem exists_point_outward_normalFlow_openCore [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈

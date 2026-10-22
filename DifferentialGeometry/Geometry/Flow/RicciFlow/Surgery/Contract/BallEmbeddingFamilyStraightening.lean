@@ -10,7 +10,7 @@ open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -157,7 +157,6 @@ theorem BallEmbeddingAmbientIsotopic.trans {ι : Type u} {U : Type u}
       hJmatch i x (Metric.closedBall_subset_closedBall (min_le_left _ _) hx),
       hJ'match i x (Metric.closedBall_subset_closedBall (min_le_right _ _) hx)]
 
-
 private lemma exists_ambientIsotopy_matching_finset
     (h : ballChartStraighteningAwayFromCompact.{u}) {ι : Type u} {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U] (E E' : ι → BallChart 3 (𝓡 3) U)
@@ -300,7 +299,6 @@ theorem ballEmbeddingIsotopy_of_ballChartStraighteningAwayFromCompact
   intro ι _ U _ _ _ _ _ o e e' he he'
   exact ballEmbeddingAmbientIsotopic_of_ballChartStraighteningAwayFromCompact h o e e' he he'
 
-
 theorem ballChartIsotopicAwayFromCompact_self {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] (b : BallChart 3 (𝓡 3) U) :
     ballChartIsotopicAwayFromCompact b b ∅ := by
@@ -326,7 +324,6 @@ theorem ballChartIsotopicAwayFromCompact_affine {U : Type u} [TopologicalSpace U
     (fun t x hx => (hKfix t x hx).2), fun x hx => ?_⟩
   rw [BallChart.affine_apply c 0 (Real.exp (-1)) hr hs x, zero_add]
   exact hJrad 1 x zero_le_one (Metric.closedBall_subset_closedBall (by norm_num) hx)
-
 
 theorem not_ballEmbeddingAmbientIsotopy : ¬ ballEmbeddingAmbientIsotopy.{u} := by
   intro h
@@ -459,4 +456,4 @@ theorem not_ballEmbeddingAmbientIsotopy : ¬ ballEmbeddingAmbientIsotopy.{u} := 
     simp at hc
   exact hne hvec'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

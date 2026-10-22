@@ -2,12 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RiemannianEDis
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Final_S86
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepPieces_O40
 
-/-! CH12-O46 G2 (`[FROZEN] CH12-O46` G2): the comparison step (c) of the P2 producer.  An anchor
-`φ` from `H` centred at `y₀` (with `φ y₀ = f basepoint`) and the step map `f` give, by S7 v3
-(`hpi02_inverse_comparison_S86` at `H' := {H with basepoint := y₀}`) and S1 v3
-(`hps02_Ck_isometry_O26` at `H' := H`, `Tr' := Tr`), an isometry `e` of `H` such that
-`e.symm ∘ φ⁻¹ ∘ f` is `C^k`-close to the identity in the atlas (CX3 input). -/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,15 +9,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set TopologicalSpace
-open Manifold GC.LongTime GC.LongTime.Ch12 DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set TopologicalSpace
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Smoothness of a map into an open subset from smoothness of its composite with `val`. -/
 theorem contMDiff_codRestrict_opens_O46 {M M' : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M']
@@ -37,7 +30,6 @@ theorem contMDiff_codRestrict_opens_O46 {M M' : Type u}
   funext y
   rfl
 
-/-- `φ⁻¹ ∘ f` is a smooth embedding on an open `V ⊆ U` where it is smooth and `f(V) ⊆ φ(U')`. -/
 theorem isSmoothEmbedding_invFunOn_comp_O46 {M M' N : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M'] [IsManifold (𝓡 3) ∞ M']
@@ -66,7 +58,6 @@ theorem isSmoothEmbedding_invFunOn_comp_O46 {M M' N : Type u}
       IsSmoothEmbedding.id
   exact (IsSmoothEmbedding.comp (g := Subtype.val ∘ (id : U' → U')) (f := F') hvalemb hF'emb hn :)
 
-/-- **G2 (c)** `[FROZEN] CH12-O46` verbatim. -/
 theorem comparison_O46
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -152,4 +143,4 @@ theorem comparison_O46
     (fun j hj p hp => hck j hj p (riemannianBallOf_mono H.metric H.basepoint (by linarith) hp))
   exact ⟨e, he, he', hiso, hsmO, hdist, hclose⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

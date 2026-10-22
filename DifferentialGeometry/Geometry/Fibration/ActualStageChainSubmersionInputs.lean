@@ -1,34 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainLater
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 
-/-!
-# GAF02 BASES, stage submersion: the linear-algebra and local inputs (frozen batch 2, (c1)–(c4))
-
-Blueprint `master207B.tex`, GAF02 (B:5797–5870), CGP06 (B:4130); external draft 59 §4 step 1,
-review 66 (D66-7). Frozen statements of lane C14-BASESb (build-logs/scratch/C14-BASES/
-ParallelTargets2.lean), proved verbatim:
-
-* (c1) `surjective_of_rank_le_BAS`: `range Q ⊆ Tm`, `dim Tm = dim E`, `κ` injective on `Tm`,
-  `rank (Q ∘ B) ≥ dim E` ⇒ `κ ∘ Q ∘ B` is onto.
-* (c2) `Cfs15StageOutput.ambient_tangent_coframe_BAS`: for `z ∈ B(x, r_x)` the range of `Da(z)`
-  lies in the tangent plane `Tm` of the local graph `g x` at the coordinate of `a(z)`;
-  `dim Tm = dim P x` and CGP06's coframe bound `(m − ε/3)|w| ≤ (1 + ε/3)|u w|` holds on `Tm`.
-  Route: `a(z) ∈ Z ∩ B(x, 3ε⁻¹r_x)`; near `z`, `a = G ∘ τ ∘ a` with `G(t) = x + (t, g t)` and
-  `τ(w) = π_{P x}(w − x)` (`graph_eq`); chain rule; `coframe_range_fderiv_orthogonalGraph_BPRE`.
-* (c4a) `isOpen_gafStagePlateau_BAS`: the original threshold-6 plateaux are open (circle
-  coordinates Lipschitz on `B(c, 200ρ)`, edge / slim coordinates smooth on their chart balls, the
-  height continuous).
-* (c4b) `Gaf02Chain.stageMap_eventuallyEq_BAS`: for an active slot `O`,
-  `f_st = π_Q ∘ a ∘ π_Q ∘ g_st` near every plateau point (CFS31's plateau + (ADJ)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,8 +18,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **(c1) Surjectivity from rank**: `range Q ⊆ Tm`, `dim Tm = dim E`, `κ` injective on `Tm`, and
-`rank (Q ∘ B) ≥ dim E` ⇒ `κ ∘ Q ∘ B` is onto. -/
 theorem surjective_of_rank_le_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup H]
     [Module ℝ H] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (Bm : V →ₗ[ℝ] H)
     (Q : H →ₗ[ℝ] H) (Tm : Submodule ℝ H) [FiniteDimensional ℝ Tm] (hQ : LinearMap.range Q ≤ Tm)
@@ -64,14 +41,12 @@ theorem surjective_of_rank_le_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V
   rw [LinearMap.comp_apply, hv]
   exact ht
 
-/-- `π_L(t + n) = t` for `t ∈ L`, `n ∈ Lᗮ`. -/
 theorem orthogonalProjectionOnto_add_orthogonal_BASP {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] (t : L) (n : Lᗮ) :
     L.orthogonalProjectionOnto ((t : H) + (n : H)) = t := by
   rw [map_add, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self,
     Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal n.2, add_zero]
 
-/-- The coordinate of a graph point: `π_L(x + (t, n) − x) = t`. -/
 theorem orthogonalProjectionOnto_graph_BASP {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] (x : H) (t : L)
     (n : Lᗮ) :
@@ -79,13 +54,6 @@ theorem orthogonalProjectionOnto_graph_BASP {H : Type*} [NormedAddCommGroup H]
   rw [add_sub_cancel_left]
   exact orthogonalProjectionOnto_add_orthogonal_BASP L t n
 
-/-- **(c2) The tangent of a CFS15 output's zero set along the ambient map, with CGP06's
-coframe**: for `z ∈ B(x, r_x)`, `range Da(z)` lies in a subspace `Tm` (the tangent plane of the
-local graph `g x` at the coordinate of `a(z)`) with `dim Tm = dim P x`, on which a retained
-coordinate `u` with `m‖v‖ ≤ ‖u v‖` on `P x` (`ε/3 < m`) satisfies the coframe bound
-`(m − ε/3)‖w‖ ≤ (1 + ε/3)‖u w‖` (so `u` is injective on `Tm`). Route: `O.value_deriv` puts `a(z)` in
-`B(x, 3ε⁻¹r_x)`, `O.graph_eq` writes it on the graph, `a = G ∘ π_{P x}(a − x)` near `z`
-(chain rule), `coframe_range_fderiv_orthogonalGraph_BPRE` with `O.graph_jets` (slope `ε/3`). -/
 theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
@@ -100,12 +68,10 @@ theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCom
   have hinv : 10 ≤ ε⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hε]
     linarith
-  -- the graph map and the coordinate map
   set L : Submodule ℝ H := P x with hL
   let G : L → H := fun s => (x : H) + orthogonalCoordinateSum L (s, O.g x s)
   let τ : H → L := fun w => L.orthogonalProjectionOnto (w - x)
   have hav := O.ambient_value_deriv x.2 hz
-  -- every zero near `x` is `G (τ w)`
   have hgraph : ∀ w ∈ O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x),
       w = G (τ w) ∧ τ w ∈ ball (0 : L) (4 * ε⁻¹ * r x) := by
     intro w hw
@@ -118,7 +84,6 @@ theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCom
       exact orthogonalProjectionOnto_graph_BASP L x t (O.g x t)
     rw [hτ]
     exact ⟨hwt, ht⟩
-  -- `a(z)` is such a zero, and so is `a(y)` for `y` near `z`
   have hzΩ := mem_cfs15Omega_of_mem_C15 x.2 hz
   have hball : O.ambient z ∈ ball (x : H) (3 * ε⁻¹ * r x) := by
     rw [mem_ball, dist_eq_norm]
@@ -144,7 +109,6 @@ theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCom
       hcont.eventually (isOpen_ball.mem_nhds hball)
     filter_upwards [h1, h2] with y hy1 hy2
     exact (hgraph _ ⟨O.ambient_mem (mem_cfs15Omega_of_mem_C15 x.2 hy1), hy2⟩).1
-  -- the parameter of `a(z)` and the derivatives
   have hz0 := (hgraph _ ⟨O.ambient_mem hzΩ, hball⟩).2
   have hgd : DifferentiableAt ℝ (O.g x) (τ (O.ambient z)) :=
     ((O.graph_smooth x).contDiffAt (isOpen_ball.mem_nhds hz0)).differentiableAt (by simp)
@@ -160,7 +124,6 @@ theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCom
     hev.fderiv_eq.trans hcomp.fderiv
   have hDg := norm_fderiv_le_of_iteratedFDeriv_one_BPRE (O.g x) hr
     (O.graph_jets x _ hz0 1 (by omega))
-  -- the tangent plane of the graph
   refine ⟨LinearMap.range ((L.subtypeL + Lᗮ.subtypeL.comp (fderiv ℝ (O.g x) (τ (O.ambient z))) :
       L →L[ℝ] H) : L →ₗ[ℝ] H), ?_, ?_, ?_⟩
   · rintro w ⟨v, rfl⟩
@@ -189,7 +152,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- The circle plateau `B⁶₁` is open (the circle coordinate is Lipschitz on `B(c, 200ρ(c))`). -/
 theorem isOpen_gafStagePlateau_zero_BASP (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau_BAS P 0) := by
   rw [isOpen_iff_mem_nhds]
@@ -209,8 +171,6 @@ theorem isOpen_gafStagePlateau_zero_BASP (P : LocalChartPackets X g hmetric ρ h
     fun q hq => ?_
   exact ⟨j, hq.1, by simpa [mem_ball_zero_iff] using hq.2⟩
 
-/-- The edge plateau `B⁶₂` is open (the edge coordinate is smooth on `B(c, 100Δρ(c))`, the height
-is continuous). -/
 theorem isOpen_gafStagePlateau_one_BASP (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau_BAS P 1) := by
   rw [isOpen_iff_mem_nhds]
@@ -225,7 +185,6 @@ theorem isOpen_gafStagePlateau_one_BASP (P : LocalChartPackets X g hmetric ρ h�
   refine Filter.mem_of_superset (hU.mem_nhds ⟨⟨hpj, abs_lt.mp hη⟩, ht⟩) fun q hq => ?_
   exact ⟨j, hq.1.1, abs_lt.mpr hq.1.2, hq.2⟩
 
-/-- The slim plateau `B⁶₃` is open (the slim coordinate is smooth on `B(c, 10⁶Δρ(c))`). -/
 theorem isOpen_gafStagePlateau_two_BASP (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau_BAS P 2) := by
   rw [isOpen_iff_mem_nhds]
@@ -241,8 +200,6 @@ theorem isOpen_gafStagePlateau_two_BASP (P : LocalChartPackets X g hmetric ρ h�
   refine Filter.mem_of_superset (hU.mem_nhds ⟨hpj, abs_lt.mp hη⟩) fun q hq => ?_
   exact ⟨j, hq.1, abs_lt.mpr hq.2⟩
 
-/-- **(c4a) The original threshold-6 plateaux are open** (chart coordinates and the height are
-continuous on the chart domains). -/
 theorem isOpen_gafStagePlateau_BAS (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     ε γc βc Lmax τ γ δ εr e T V) (st : Fin 3) : IsOpen (gafStagePlateau_BAS P st) := by
   fin_cases st
@@ -255,8 +212,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **(c4b) The stage map near a plateau point** (CFS31's plateau on an open set + (ADJ)): for an
-active slot `O`, `f_st = π_Q ∘ a ∘ π_Q ∘ g_st` on a neighbourhood of every `p ∈ B⁶_st`. -/
 theorem stageMap_eventuallyEq_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     {st : Fin 3}
     {O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)

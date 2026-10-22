@@ -5,11 +5,11 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.MinimalSurface
 open scoped Manifold ContDiff
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -81,4 +81,4 @@ def hasExteriorDiskMinimizersAfter (O : ObservationTower P g)
     DifferentialGeometry.Geometry.riemannianDiskArea (postMetric O t) u =
       exteriorDiskArea O W T γ t
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

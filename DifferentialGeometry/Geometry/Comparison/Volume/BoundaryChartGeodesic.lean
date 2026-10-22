@@ -4,11 +4,6 @@ import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-/-!
-Ambient geodesic equations for the original chart tensor return to the same metric
-through a diffeomorphism between genuine interior opens, including boundary models.
--/
-
 set_option autoImplicit false
 
 noncomputable section

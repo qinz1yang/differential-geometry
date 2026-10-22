@@ -179,7 +179,6 @@ theorem exists_timeH1_clm_apply_of_contDiffOn
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 theorem exists_timeH1_comp_clm

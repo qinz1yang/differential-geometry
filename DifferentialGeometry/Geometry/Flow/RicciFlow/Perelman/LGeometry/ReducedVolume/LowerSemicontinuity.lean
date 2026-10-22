@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function Manifold Matrix MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Matrix _root_.Topology
@@ -507,4 +507,4 @@ theorem redVolume_lsc
   filter_upwards [hslabnh'] with p hp
   exact (redVolume_chart_sum (I := I) S hS p.1 p.2 tau htau hp).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -1,29 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.ActualCloudZeroMarkerBound
 import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
 
-/-! CFS31 (master207B, B:3783): the sequential cutoff construction without a marker assumption.
-
-* `actualCloud_marker_budget`: the (MB) choices `c₃ ≤ 1/512`, `c₂ ≤ min{t₃, 4κ/5, 1/512}`, `c₁ ≤ min{t₂, 4κ/5, 1/512}`,
-  `κ = 1/(1000(N+1)P²)` give every inequality used below, and `80 N P² ≤ C = 10⁴ (N+1)² P⁴`.
-* `actualCloud_first_stage_localization`: the source first cutoff `ψ₁` localizes the ORIGINAL point to the
-  stage-one core `A₁ = {∃ i, p ∈ U_i, |η_i(p)| < 7}` on its closed support — CFS29's localization hypothesis for
-  stage one (the "first-stage" condition of review 39's §4.2 list).
-* `actualCloud_stage_output_supplies_cutoff_contract`: after any initial segment of stages with CFS29's hypotheses
-  and cumulative error `< c ρ`, CFS30 (scalar markers `v_i`, blocks `(ker v_i)ᗮ`) supplies BOTH boxed fields of the
-  next cutoff contract (review 39 §5.2/§5.3): `|f − F| ≤ (4κ/5) ρ` and `ζ_i = 0 ⇒ |v_i(f)| ≤ R_i/32`, also along
-  the segment, plus the next tube bound `|f − F| ≤ t ρ`. No later cutoff is used.
-* `actualCloud_third_cutoff_of_stages`: the stage outputs feed CFS22 (`cfs22_row`) — the slim cutoff's support,
-  plateau and `C/ρ` derivative conclusions hold WITHOUT assuming (ZM). The edge link (CFS23) consumes the same
-  supply lemma (lane C14-KA). -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- (MB) arithmetic of CFS31. -/
 theorem actualCloud_marker_budget
     {N P : ℝ} (hN : 0 ≤ N) (hP : 1 ≤ P) {c₁ c₂ c₃ t₂ t₃ : ℝ}
     (hc₃ : c₃ ≤ 1 / 512)
@@ -45,9 +29,6 @@ theorem actualCloud_marker_budget
         mul_le_mul_of_nonneg_right hN2 (by positivity)
     _ ≤ 10000 * (N + 1) ^ 2 * P ^ 4 := mul_le_mul_of_nonneg_left hP4 (by positivity)
 
-/-- Stage-one localization: wherever the stage-one adjustment acts (`ψ₁ (F q) ≠ 0`), the ORIGINAL point lies in the
-core `A₁ = {∃ i, q ∈ U_i ∧ |η_i(q)| < 7}` (with the strict buffer `13/2 < 7`); hence its stage image lies in any set
-`S₁ ⊇ π(F(A₁))`. -/
 theorem actualCloud_first_stage_localization {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
     [∀ i, InnerProductSpace ℝ (E i)] {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
@@ -73,9 +54,6 @@ theorem actualCloud_first_stage_localization {H : Type*} [NormedAddCommGroup H] 
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- CFS30 in scalar-marker form (blocks `(ker v_a)ᗮ`, "a scalar marker suffices"): after any initial segment of
-stages with CFS29's hypotheses, every marker with `R_a < ρ/16` vanishes exactly at every stage, and (AZM) holds on
-the segment `[F p, g n p]` once the cumulative error is at most `E ρ`, `E ≤ 1/512`. -/
 theorem actualCloud_scalar_zero_marker_bound {A X : Type*}
     (v : A → H →L[ℝ] ℝ) (hv : ∀ a, ‖v a‖ ≤ 1) (R : A → ℝ) (hR : ∀ a, 0 < R a)
     (ρ : X → ℝ) (ζ : A → X → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H)
@@ -123,8 +101,6 @@ theorem actualCloud_scalar_zero_marker_bound {A X : Type*}
   intro a p hζ z hz
   exact hazm.2 p a (by rw [hvF, hζ, mul_zero]) z hz
 
-/-- CFS31 sequential step: an initial segment of stages (CFS29 hypotheses, scalar markers `v_i`) with cumulative
-error `≤ c ρ`, `c ≤ min{t, 4κ/5, 1/512}`, supplies both boxed fields of the next cutoff contract. -/
 theorem actualCloud_stage_output_supplies_cutoff_contract {I X : Type*}
     (v : I → H →L[ℝ] ℝ) (hv : ∀ i, ‖v i‖ ≤ 1) (R : I → ℝ) (hR : ∀ i, 0 < R i)
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (ζ : I → X → ℝ) (hζ0 : ∀ i p, 0 ≤ ζ i p) (F : X → H)
@@ -158,9 +134,6 @@ theorem actualCloud_stage_output_supplies_cutoff_contract {I X : Type*}
     fun p => (hcum p).trans (mul_le_mul_of_nonneg_right (hcB.trans (min_le_left _ _)) (hρ p).le),
     fun i p hζ => hseg i p hζ _ (right_mem_segment ℝ _ _), hseg⟩
 
-/-- CFS31, third cutoff: the stage outputs (CFS29 hypotheses, cumulative error `≤ c₂ ρ`, (MB)) satisfy CFS22's
-contract, so the slim cutoff has all its support, plateau and derivative conclusions — (ZM) is PROVED, not
-assumed. -/
 theorem actualCloud_third_cutoff_of_stages {I : Type*} [Fintype I] {E : I → Type*}
     [∀ i, NormedAddCommGroup (E i)] [∀ i, InnerProductSpace ℝ (E i)]
     {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1)
@@ -208,4 +181,4 @@ theorem actualCloud_third_cutoff_of_stages {I : Type*} [Fintype I] {E : I → Ty
   exact ⟨htube, cfs22_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F (g n) hζU
     hblock hcount hcomp hplateau hpert hZM⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

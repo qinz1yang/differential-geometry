@@ -1,29 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutDrillBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcisionWithBoundary
 
-/-!
-# Consumer of the drilled ports: drilling a carrier with ports
-
-`exists_drilledCarrier_boundaryTori`: drilling the open unit tube of a regular-fibre chart out of a
-carrier with torus ports `E` (`∂C = E.image`) gives a carrier `K` with `n + 1` ports whose images
-exhaust `∂K`: the old ports, transported after ONE recorded shrinking `p ↦ (p.1, δ • p.2)`, and the
-new radial torus. This is the carrier-level step of the relative drilling (row DRILL), in the form
-needed for the drilled `W` (with `E = G.external`, `G.external_exhausted`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **Drilling a carrier with ports.** -/
 theorem exists_drilledCarrier_boundaryTori (C : CompactCarrier.{u}) {n : ℕ}
     (E : BoundaryTori C n) (hE : C.model.boundary C.Carrier = E.image)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model (PlaneLift.{u} × Circle) C.Carrier ∞)
@@ -129,4 +118,4 @@ theorem exists_drilledCarrier_boundaryTori (C : CompactCarrier.{u}) {n : ℕ}
   · rw [hl]
     exact hΓ p hp
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.ForcingFirstOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.DenseNonlinearity
+
 open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
     DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
     DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -12,14 +13,14 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
@@ -113,7 +114,7 @@ theorem ricciDeTurckRemainderDifference_h1_tame_bound
                   ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖) *
               ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) (T - T')‖ := by
   obtain ⟨ρ, Ctop, Clow, Ccoef, hρ, hCtop, hClow, hCcoef, hrem⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.rem_h1_of_jets
+    DifferentialGeometry.RicciFlow.rem_h1_of_jets
       (I := I) (M := M) hDim g₀ g_bg
   obtain ⟨Z0, Z1, hZ0, hZ1, hzero⟩ :=
     ricciDeTurckRemainderZeroOrderPathIntegral_h1_tame_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_nonneg hδ₀_lt
@@ -405,6 +406,6 @@ theorem deTurckRemainderOnSmoothCore_tame_bound
       _ = _ := by ring
   exact add_le_add (add_le_add htop hlow) hmixed
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

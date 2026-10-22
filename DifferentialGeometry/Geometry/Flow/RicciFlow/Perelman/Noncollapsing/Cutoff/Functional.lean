@@ -7,7 +7,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open MeasureTheory Set Bundle Manifold Function
@@ -319,7 +318,7 @@ theorem exists_cutoff_wform
     (hRcont.mul (hv.continuous.pow 2)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   refine ⟨v, hv, hvsupp, hvmass, hvgradi, ?_⟩
-  exact DifferentialGeometry.PDE.RicciFlow.Entropy.w_form_upper
+  exact DifferentialGeometry.RicciFlow.Entropy.w_form_upper
     (U := U) (v := v) (R := R)
     (gradSq := fun x => g.inner x (gradFun (I := I) g v x)
       (gradFun (I := I) g v x))

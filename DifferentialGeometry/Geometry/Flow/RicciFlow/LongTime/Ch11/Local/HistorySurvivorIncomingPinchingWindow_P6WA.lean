@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 
-/-!
-# L6-B 叶子窗口版：`TerminalPinching:19/45` 与 `HistorySurvivorIncomingPinching:68/113`（`_P6WA`）
-
-P6WIN 接口约定：pinching 前提取窗口集 `Ico … ∩ Ici c`（`c` = 窗口起点），结论逐字。
-* `TPin:19/45`：terminal limit 处用 `Ioo_mem_nhdsLT hcs` 取 `u → s⁻` 且 `c ≤ u`，故加 `hcs : c < s`；
-* `HSIP:68`：`ht : t ∈ Icc c s`（原 `Icc (time first) s`），加 `hc : time first ≤ c`、`hcs : c < s`；
-  old-stage 分支改用严格的 `activeStage_before_next`（`t ∈ Ico`），于是 `hpinch` 只在 `t ≥ c` 求值；
-* `HSIP:113`：`hstart : time first ≤ s - θ / Q` 改 `hc : time first ≤ c`、`hstart : c ≤ s - θ / Q`、
-  `hcs : c < s`。
-consumer：`c = time first` 时的原形（全段 pinching `Ico` 经 `Ico ∩ Ici c ⊆ Ico`）推出，见文末 `example`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
@@ -19,14 +7,13 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s c : ℝ} {G : P.IncomingSlab a s}
 
 namespace TerminalLimitMetric
 
-/-- `TPin:19` 窗口版：pinching 取 `Ico a s ∩ Ici c`，加 `hcs : c < s`。 -/
 theorem curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi) (hcs : c < s)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
@@ -53,7 +40,6 @@ theorem curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA
       Phi (metricScalarAt (G.flow.base.metric t) x.val)
   linarith
 
-/-- `TPin:45` 窗口版：`t ∈ Icc a s`、`c ≤ t`，pinching 取 `Ico a s ∩ Ici c`。 -/
 theorem extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi) (hcs : c < s)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
@@ -70,9 +56,9 @@ theorem extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_win
 
 end TerminalLimitMetric
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 private theorem pinching_localPullMetric_window_P6WA
     {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -125,7 +111,6 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   (hpinchFinal : Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s ∩ Ici c) Phi)
 
 include hslabs hlast hPhi hc hcs hpinch hpinchFinal in
-/-- `HSIP:68` 窗口版。 -/
 theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window_P6WA
     {t : ℝ} (ht : t ∈ Icc c s) :
     ∀ x : H.backwardSurvivorIncomingFootprint first last hle G K,
@@ -176,7 +161,6 @@ private local instance :
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
 include hslabs hlast hPhi hc hcs hpinch hpinchFinal in
-/-- `HSIP:113` 窗口版。 -/
 theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window_P6WA
     {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace J] {I : ModelWithCorners ℝ E J} [I.Boundaryless]
@@ -215,33 +199,8 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
   rw [hmetric v hv]
   exact hp v hv x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-universe u in
-/-- consumer：原 `HSIP:68`（`ht : t ∈ Icc (time first) s`、pinching 取 `Ico`）
-由窗口版（`c = time first`）推出。 -/
-example : type_of%
-    @ObservedHistory.curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint.{u} := by
-  intro H first last hle s G L K gflow hslabs hlast Phi hPhi hpinch hpinchFinal t ht
-  exact H.curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window_P6WA
-    first last hle G L K gflow hslabs hlast hPhi le_rfl
-    ((H.time_strictMono.monotone hle).trans_lt G.lt)
-    (fun j hf hl t ht x => hpinch j hf hl t ht.1 x) (fun t ht x => hpinchFinal t ht.1 x) ht
-
-universe u in
-open ObservedHistory in
-/-- consumer：原 `HSIP:113`。 -/
-example : type_of%
-    @phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback.{u} := by
-  intro H first last hle s G L K gflow hslabs hlast Phi hPhi hpinch hpinchFinal E J M _ _ _ _ I
-    _ _ _ _ _ Q θ hQ hstart f hf D S hmetric
-  exact
-    H.phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window_P6WA
-      first last hle G L K gflow hslabs hlast hPhi le_rfl
-      ((H.time_strictMono.monotone hle).trans_lt G.lt)
-      (fun j hf hl t ht x => hpinch j hf hl t ht.1 x) (fun t ht x => hpinchFinal t ht.1 x)
-      hQ hstart f hf S hmetric
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

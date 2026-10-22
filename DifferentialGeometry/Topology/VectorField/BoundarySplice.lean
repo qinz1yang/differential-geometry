@@ -12,7 +12,6 @@ variable {d : ℕ} {H M : Type*} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [CompactSpace M]
   (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (d + 1))) H) [IsManifold I ∞ M]
 
-
 def affineSection (V W : ∀ x : M, TangentSpace I x) (t : ℝ) (x : M) : TangentSpace I x :=
   (1 - t) • V x + t • W x
 

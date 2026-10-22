@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 open DifferentialGeometry.Geometry.Connection
@@ -359,4 +359,4 @@ theorem chartReading_constLoopFamily {a b t₀ x₀ : ℝ} (m : M) :
   intro p _ _
   exact ⟨mem_chart_source H _, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalCurvatureDerivativeBounds_P6L
 
-/-!
-# L6-B 第 1 层：`TracedTerminalCompactness:170` 的局部化（`_P6L`，合同表 §3 行 9）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §2：
-原 `ST/TracedTerminalCompactness.lean:30`（private）/`:110`/`:170` 的
-* `hderiv`（事件 slab 导数界，stage 全局）→ **footprint 形**：只在 `U n` 中点的 backward trace 点
-  `A.point j.castSucc …` 上要求（`first`、`hle` 一并全称；唯一求值点 `HSIC:271`）；
-* `hfinal`（final slab，last stage 全局）→ `∀ y ∈ U n`（`TTC:30` 只在 buffer 球上用）；
-* 新增区域 `U : ∀ n, Set ((H n).stage (last n)).Carrier` 与
-  `hU : ∀ n, B_{Q n·g}(x n, rho) ⊆ U n`（buffer 球半径 `R + r < rho`，成员关系由
-  `riemannianClosedBallOf_subset_riemannianBallOf_P6L` 给出）。
-pinching（`hpinch`、`hpinchFinal`）保持全局（合同 §1.3）。证明体照抄，叶子换成
-`curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_P6L`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {X : Type*} [TopologicalSpace X] {I : ModelWithCorners ℝ E X}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold I ∞ M]
 
-/-- `_P6L` 辅助：闭球半径 `< ρ` 时含于开球 `B(x, ρ)`（区域成员关系的标准来源）。 -/
 theorem riemannianClosedBallOf_subset_riemannianBallOf_P6L (g : SmoothRiemannianMetric I M)
     (x : M) {c ρ : ℝ} (hc : c < ρ) (hρ : 0 < ρ) :
     riemannianClosedBallOf (I := I) g x c ⊆ riemannianBallOf (I := I) g x ρ :=
@@ -43,14 +27,10 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- **`_P6L` 私有副本**：原 private
-`exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces`
-（`TracedTerminalCompactness:30`）。改动：`hderiv` 改 footprint 形、`hfinal` 限于 `U`，
-加 `∀ U, (B_{Q·g}(x, a + r) ⊆ U) →`。常数 `B` 仍在历史之前取。 -/
 private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_P6L
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {a r A θ : ℝ} {C : ℝ≥0} (ha : 0 ≤ a) (hr : 0 < r) (hA : 1 ≤ A)
@@ -143,9 +123,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- **`_P6L`**：原
-`ObservedHistory.exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces`
-（`TracedTerminalCompactness:110`）。改动：加 `U`、`hU`；`hderiv` footprint 形、`hfinal` 限于 `U`。结论逐字。 -/
 theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_P6L
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
@@ -216,13 +193,6 @@ theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_bac
     (fun j hf hl => hderiv n j first hle hf hl) (hfinal n)
     (fun j _ hj => hpinch n j hj) (hpinchFinal n) hn.2.1 htrace hstart p y hy
 
-
-/-- **`_P6L`（合同 §3 行 9，接口）**：原
-`ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces`
-（`TracedTerminalCompactness:170`）。改动：加 `U : ∀ n, Set ((H n).stage (last n)).Carrier`、
-`hU : ∀ n, B_{Q n·g}(x n, rho) ⊆ U n`；`hderiv` 改 footprint 形（`∀ first hle hf hl, ∀ z ∈ U n,
-∀ A : BackwardPointTrace …`，在 `A.point j.castSucc …` 上），`hfinal` 限于 `U n`。`hvol`、pinching 不变。
-结论逐字。 -/
 theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
@@ -332,4 +302,4 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L
   exact exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     X hrho hcompact hjets hvolX
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

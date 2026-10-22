@@ -5,21 +5,13 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 
 set_option autoImplicit false
 
-/-!
-# CH12-S50 / P2 + P4: distance and curvature comparison for C^2-close metrics
-
-Generic statements on one manifold: (P2) a pointwise inequality `h ≤ c g` of metrics gives
-`d_h ≤ √c d_g`; (P4) a lower sectional bound transfers across a C^2-small metric change with explicit
-constants, and a strictly violated sectional bound persists.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -181,4 +173,4 @@ theorem exists_eps_not_sectionalBoundedBelow_S50 (G : SmoothRiemannianMetric I M
     simp at huv
 
 end Curv
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
-/-!
-# A smooth invariant metric on the unit sphere bundle over a nonnegatively curved surface
-
-Lane LFR54-Q0, group G2. Let `V → B` be a smooth Riemannian line bundle over a closed connected
-surface `B` carrying a `C^n` metric `k` (`n ≥ 2`) with `K ≥ 0`. With the covering atlas of the
-unit sphere bundle `S(V)` (`RankOneQuotient.UnitSphereCover`):
-
-* `exists_unitSphere_metric`: SF1 + SF2 on the BASE give a smooth metric on `B` which is flat or of
-  positive scalar curvature; its pull-back along the local diffeomorphism `proj : S(V) → B` is a
-  smooth metric on `S(V)` with the same property, and the fibre involution `τ z = -z` is an
-  isometry of it (both `proj` and `τ` have identity differential in the covering atlas);
-* `nonempty_unitSphere_diffeomorph_sphere_or_torus` (consumer): when `S(V)` is preconnected and
-  the total space is oriented, `S(V)` is diffeomorphic to the round `S²` or to `ℝ²/ℤ²` (LFR17's
-  smooth classification applied to the pulled back metric and the induced orientation).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,9 +24,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- **T5.** SF1 + SF2 on the base, pulled back to the unit sphere bundle: a smooth metric on
-`S(V)` (covering atlas), invariant under the fibre involution, which is flat or has positive
-scalar curvature. -/
 theorem exists_unitSphere_metric [CompactSpace B] [ConnectedSpace B] [T2Space B]
     (hp : IsLocalHomeomorph (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj))
     {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
@@ -79,9 +60,6 @@ theorem exists_unitSphere_metric [CompactSpace B] [ConnectedSpace B] [T2Space B]
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- **G2 consumer (LFR17 on `S(V)`).** For an oriented total space and a preconnected unit sphere
-bundle over a closed nonnegatively curved surface, `S(V)` with its covering atlas is diffeomorphic
-to the round `S²` or to `ℝ²/ℤ²`. -/
 theorem nonempty_unitSphere_diffeomorph_sphere_or_torus [CompactSpace B] [ConnectedSpace B]
     [T2Space B] (hd : finrank ℝ (E2 × F) = 2 + 1)
     (oN : ManifoldOrientation ((𝓡 2).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)

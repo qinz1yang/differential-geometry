@@ -7,15 +7,15 @@ noncomputable section
 open Set Filter Function TopologicalSpace Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 theorem standard_uniform_initial_cylinder_charts (A : ℝ) (hA : 0 < A) :
-    ∃ D : ℝ, 0 < D ∧ ∀ S : DifferentialGeometry.PDE.RicciFlow.StandardSolution, ∀ x : E3,
+    ∃ D : ℝ, 0 < D ∧ ∀ S : DifferentialGeometry.RicciFlow.StandardSolution, ∀ x : E3,
       D ≤ (riemannianEDistOf (S.val.metric 0) 0 x).toReal →
       ∃ hfit : transitionEnd + (A + 1) ≤ ‖x‖,
         (initialCylinderChart (pointedInitialRotation x) ‖x‖ (A + 1) hfit
@@ -34,7 +34,7 @@ theorem standard_uniform_initial_cylinder_charts (A : ℝ) (hA : 0 < A) :
   exact initialCylinderChart_pullback _ _ _ _
 
 theorem escaping_initial_centers_exhaust
-    (S : ℕ → DifferentialGeometry.PDE.RicciFlow.StandardSolution) (x : ℕ → E3)
+    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → E3)
     (hescape : Tendsto (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal)
       atTop atTop) {K : Set (S2 × ℝ)} (hK : IsCompact K) :
     ∃ L : ℝ, 0 < L ∧ K ⊆ (openCylinder L : Set (S2 × ℝ)) ∧
@@ -53,7 +53,7 @@ theorem escaping_initial_centers_exhaust
   exact initialCylinderChart_pullback _ _ _ _
 
 theorem escaping_initial_centers_growing_subsequence
-    (S : ℕ → DifferentialGeometry.PDE.RicciFlow.StandardSolution) (x : ℕ → E3)
+    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → E3)
     (hescape : Tendsto (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal)
       atTop atTop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ k : ℕ,
@@ -97,6 +97,6 @@ theorem escaping_initial_centers_growing_subsequence
   rw [(S (φ k)).val.initial]
   exact initialCylinderChart_pullback _ _ _ _
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

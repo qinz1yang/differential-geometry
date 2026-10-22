@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFwdChainC11FR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFineNodesC11Q6
 
-/-!
-# 前向种子尺度的 event node 数据与 K5 打包（O-CH11-FRESH G1b，后缀 `_C11FR`）
-
-* `eventNodeDataFwd_of_blocks_C11FR`：`eventNodeData_of_blocks_C11Q6` 的前向版。
-  `nodeR i = rad(blk i+1)/100` 的 `nodeR ≤ r` 改由块子句 `rad(m+1) ≤ nr T`（`T ∈ [τ, 2τ]`，`hev` 第 4 合取，
-  astra `exists_surgery_with_retained_raw_caps` 的 block 子句 = event 块的 new radius，recent 方向）在前向时刻
-  `T ∈ [t, 2t − r²] ⊂ [τ, 2τ]` 处给出；测试尺度 / 导数子句（B 类，`nr t ≤ nr s`）逐字不变。
-* `seedReducedVolumeFwd_of_retention_C11FR`：块数据 ⇒ `∃ v, SeedReducedVolumeFwd_C11FR …`（native `nr`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,19 +9,16 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **event node 数据 ⇐ 块数据（前向种子尺度）**：`eventNodeData_of_blocks_C11Q6` 的证明体逐字，种子尺度
-`nr t/100 ≤ r` 换成前向形 `∃ T ∈ [t, 2t − r²], nr T/100 ≤ r`；唯一改动 = `nodeR ≤ r` 一步改用
-块子句在 `T` 处（`T ∈ [τ, 2τ]`，`τ ≥ t − r²/2`）。 -/
 theorem eventNodeDataFwd_of_blocks_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -124,10 +111,8 @@ theorem eventNodeDataFwd_of_blocks_C11FR {P : OrientedThreeStage.{u}} {g : P.Met
       positivity
     exact mul_le_mul (by linarith) hr3 hr0.le hE0
 
-/-- **前向 K5 ⇐ 块数据**（R1 打包的前向版）：K3 与 URE node 由 `nodes_of_retention_C11Q6`，event node 由
-`eventNodeDataFwd_of_blocks_C11FR`；K4 ⇐ 端点 + K3、K5 ⇐ K4 + URE block（G1a）。 -/
 theorem seedReducedVolumeFwd_of_retention_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -182,14 +167,4 @@ theorem seedReducedVolumeFwd_of_retention_C11FR {P : OrientedThreeStage.{u}} {g 
   exact ⟨_, seedReducedVolumeFwd_of_block_C11FR (fun A _ => ureBlockKappa_pos_C11Q3 A) hK4
     (seedRegularBlock_of_URE_C11Q4 N.params N.records N.Ctime hure)⟩
 
-/-- **consumer**：前向 K5 ⇒ P6B `LocalKappaSupply_P6B`（native `nr`，经
-`seedReducedVolumeScaled_of_fwd_C11FR`）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) {v : ℝ → ℝ}
-    (hK5 : SeedReducedVolumeFwd_C11FR F N.params.delta (diagonalAccuracy_C11S N.params.delta)
-      N.params.neckRadius v) :
-    LocalKappaSupply_P6B F N.params.delta (diagonalAccuracy_C11S N.params.delta)
-      N.params.neckRadius :=
-  localKappaP6B_of_reducedVolumeScaled_C11Q4 (seedReducedVolumeScaled_of_fwd_C11FR hK5)
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

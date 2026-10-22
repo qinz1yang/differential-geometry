@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
 import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -35,7 +36,6 @@ lemma christoffelCorrection_symm_cancel
   rw [chartChristoffel_symm (I := I) g α j i k (extChartAt I α x)]
   congr 1
   ring
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartLeviCivita_torsion_free_on (g : SmoothRiemannianMetric I M) (α : M) :

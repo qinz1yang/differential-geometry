@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianCorrection
 
-/-!
-The actual smooth correction u-Cu² preserves a defining function's sign near its
-zero and turns tangent-negative covariant Hessian into a negative-definite Hessian.
--/
-
 set_option autoImplicit false
 
 noncomputable section

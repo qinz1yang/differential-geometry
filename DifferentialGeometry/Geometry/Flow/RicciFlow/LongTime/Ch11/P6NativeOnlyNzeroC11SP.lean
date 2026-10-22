@@ -3,41 +3,26 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeBddFal
 
 set_option autoImplicit false
 
-/-!
-# native 分支只剩 `hnzero`（O-CH11-SPINE-B G8，后缀 `_C11SP`）
-
-SPINE-A1 G6 `guard_regime_false_final_bdd_C11SP`（= G5 的 `hguardΛ`，`TLbody` 逐字，无 binder）
-落地后：
-* **`native_hnreg_of_hnzero_C11SP`**：G2 / SPINE-C 的 `hnreg` 槽（§3.4 陈述 + RegularSlice 两行）
-  由 `hnzero` 单独付；
-* **`native_regime_false_of_hnzero_C11SP`**：CODEX-C §3.4 `native_regime_false_CXSP` 逐字，
-  PROVISIONAL[`hnzero`]。
-`hnzero` = regular 时刻、`ρ/nr → 0` 的 native 子情形（G4b 的 BLOCKED 合同形）；repair target =
-(D4′) buffer no-shortcut（乘性 `C_buf`，SPINE-A2 在做）+ 窗内大 cap crossing 计数 `≤ n₀`（TimeCore `∀A` 吸收）
-+ SL2（G3 / G6 / G7 已 PROVED）+ NJ 装配。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G8a（PROVISIONAL[hnzero]）**：`hnreg` 槽由 `hnzero` + A1 G6 付。 -/
 theorem native_hnreg_of_hnzero_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hnzero :
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
             {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-            (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+            (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
             (q : CutoffParameters), F.tower = S.tower →
             (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
               q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -67,7 +52,7 @@ theorem native_hnreg_of_hnzero_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -122,14 +107,13 @@ theorem native_hnreg_of_hnzero_C11SP
     exact hz S F q hTower hdiag (hacc.trans (min_le_right _ _)) hrad hord hcore hε hC1 hC2 A hA
       idx t s hs p x r htime hsmall hvol hx hlate hescape hnat hz0 hratio
 
-/-- **G8b（PROVISIONAL[hnzero]）**：native 到 `False`，结论逐字 = CODEX-C §3.4。 -/
 theorem native_regime_false_of_hnzero_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hnzero :
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
             {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-            (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+            (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
             (q : CutoffParameters), F.tower = S.tower →
             (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
               q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -159,7 +143,7 @@ theorem native_regime_false_of_hnzero_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -186,4 +170,4 @@ theorem native_regime_false_of_hnzero_C11SP
       False :=
   native_regime_false_of_ratio_C11SP P g (guard_regime_false_final_bdd_C11SP P g) hnzero
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

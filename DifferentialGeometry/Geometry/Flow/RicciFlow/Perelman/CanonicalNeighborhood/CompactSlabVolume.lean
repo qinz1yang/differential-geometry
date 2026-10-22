@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EarlySlabVolume
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature
@@ -447,7 +446,6 @@ private theorem family_compact_small_ball_lower
           {x : M | riemannianEDistOf (I := I) (g_fam (t : Real)) p x <
             ENNReal.ofReal r} := hmono
 
-
 theorem family_compact_slab_volume
     [T2Space (TangentBundle I M)]
     {D : RealTimeInterval}
@@ -496,4 +494,4 @@ theorem family_compact_slab_volume
       intro x hx
       exact hx.trans_le (ENNReal.ofReal_le_ofReal hcrr)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

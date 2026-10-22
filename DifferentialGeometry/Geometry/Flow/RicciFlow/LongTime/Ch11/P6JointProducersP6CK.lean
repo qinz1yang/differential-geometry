@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizePrefixKappaP6CK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepTnP6SN
 
-/-!
-# 联合主形 gap 喂 producer：`hdistC` ⇐ (SEP) at-Tn 核 + 原尺度 (DLT) / 小性
-（O-CH11-P6CGK G3，后缀 `_P6CK`）
-
-lead 14:2x：联合主形 `hgapJ` 以已交 producer 为输入。本文件接 **`hdistC`**（HDISTC 条件形）：
-* `hdistC_of_sep_pin_P6CK`：P6COND `hdistC_of_sep_P6CD` 的 `d` 换成 pinching 三件
-  `(a₀, 0 ≤ a₀, hpin)`（证明体只消费 `d.native.pinching(Shift_pos)`；逐字副本）；
-* **`hdistC_rescaled_P6CK`**：重标度 frame 的 `hdistC` ⇐ `hpin_rescale_P6X3`（`a₀ = 0`）+ SEPTN
-  `sepWK_of_smallAtTn_P6SN`（`r = 1`、`ρn = ρ̃(Tn)`，`hsel4` = prefix ceiling）+ **原尺度** `hδK`、`hsmO`；
-* **`canonicalLateCore_of_jointP_P6CK`**：`hgapJP` = `hgapJ` 的 `hdistC` 槽换成 `hδK ∧ hsmO`（原尺度、
-  `T₀w` late records；`hsmO` 是 `recordsK_smallness_of_native_P6CD` 的输出形 = native
-    `recent_cutoff_smallness` + `hnomId`，
-  NOMID `hnomId_of_ref_P6NI` 供 `hnomId`；`hδK` 是 P6CD `hdistC_of_native_P6CD` 的同名项）。
-陈述由 build-logs/scratch/O-CH11-P6CGK/mk_g3.py 生成（`hdistC_of_sep_pin` 从 P6COND 文本复制）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,17 +9,16 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **`hdistC_of_sep_P6CD` 的 pinching-only 版（`_P6CK`）**：`d` → `(a₀, ha₀, hpin)`。 -/
 theorem hdistC_of_sep_pin_P6CK {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
@@ -53,7 +36,7 @@ theorem hdistC_of_sep_pin_P6CK {K : ℕ → RetainedCoreHistory.{u}}
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
@@ -123,14 +106,6 @@ theorem hdistC_of_sep_pin_P6CK {K : ℕ → RetainedCoreHistory.{u}}
   refine (eventually_map_shift_P6CD N hφ).2 ?_
   exact key
 
-/-- **`hdistC` 于重标度 history（`_P6CK`）**：HDISTC 条件形 `hdistC`（联合主形 gap 项）由
-* pinching：G3 `hpin_rescale_P6X3`（`recordsF` + `hHI`，单 `a₀ = 0`）——`hdistC_of_sep_pin_P6CK`；
-* (SEP) `hsepWK`：SEPTN at-Tn 核 `sepWK_of_smallAtTn_P6SN`（重标度 frame，`r = 1`、
-  `ρn n = (q.rescale_P6N (c n)).neckRadius (Tn n)`；`hsel4` = prefix ceiling `hQρ`）；
-  其 (DLT) `hδ` 与小性 `hsm` 由**原尺度** `hδK`（`∃ Tδ, ∀ n τ ≥ Tδ, C_rec·δ(τ) ≤ 1/2`）与
-  **原尺度** `hsmO`（`recordsK_smallness_of_native_P6CD` 的输出形：`∀ ε, ∃ T, ∀ τ ≥ T`，原时刻
-  `∈ [τ/2, τ]` 的 late records `nominal ≤ ε·q.neckRadius τ`）在原时刻 `τ = c·Tn → ∞` 处给出
-  （`p̃.delta t = p.delta (c t)`、`nominal̃ = nominal/√c`、`ρ̃(Tn) = ρ(c Tn)/√c`，均定义式）。 -/
 theorem hdistC_rescaled_P6CK {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     {q : CutoffParameters} {T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
@@ -160,7 +135,7 @@ theorem hdistC_rescaled_P6CK {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ →
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature ((Ho n).rescale_P6N (c n) (hc
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature ((Ho n).rescale_P6N (c n) (hc
       n)).toHistory (Tn n) (pT n) 1)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2)
     (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
@@ -271,18 +246,15 @@ theorem hdistC_rescaled_P6CK {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ →
 
 namespace ObservedHistory
 
-/-- **联合主形，`hdistC` 已接 producer（`_P6CK`）**：`canonicalLateCore_of_joint_P6CK` 的 `hdistC` 槽换成原尺度
-(DLT) `hδK` 与小性 `hsmO`（G3 `hdistC_rescaled_P6CK`）。`hgapJP` 逐字：
-build-logs/scratch/O-CH11-P6CGK/hgapJ.txt。 -/
 theorem canonicalLateCore_of_jointP_P6CK :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJP : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -290,7 +262,7 @@ theorem canonicalLateCore_of_jointP_P6CK :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -302,7 +274,7 @@ theorem canonicalLateCore_of_jointP_P6CK :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -476,7 +448,7 @@ theorem canonicalLateCore_of_jointP_P6CK :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -488,7 +460,7 @@ theorem canonicalLateCore_of_jointP_P6CK :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -529,7 +501,7 @@ theorem canonicalLateCore_of_jointP_P6CK :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore_P6X F ε C1 C2 := by
   obtain ⟨epsW, hepsW, hB⟩ := canonicalLateCore_of_joint_P6CK.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
@@ -584,4 +556,4 @@ theorem canonicalLateCore_of_jointP_P6CK :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

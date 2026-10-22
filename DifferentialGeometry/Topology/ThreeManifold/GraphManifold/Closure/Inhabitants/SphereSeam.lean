@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapping
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
 
-/-!
-Actual nonempty standard-model data for the chapter-fourteen assembly interface.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_standardSphereSeam :
     ∃ W : CompactCarrier.{u}, W.kind = .withBoundary ∧ Nonempty (SphereSeam W) := by
@@ -29,4 +25,4 @@ def standardSphereSeamCarrier : CompactCarrier.{u} := exists_standardSphereSeam.
 def standardSphereSeam : SphereSeam standardSphereSeamCarrier.{u} :=
   exists_standardSphereSeam.choose_spec.2.some
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

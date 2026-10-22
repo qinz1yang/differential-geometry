@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-/-!
-# The curvature scale of the finite zero packet (first step of LFR49)
-
-Frozen blueprint master207A, theorem `thm:collapse-finite-joint-zero-packet` (LFR49, lines
-29096–29218), first paragraph of the proof: the supplied bounds `sec_{g_i} ≥ -ε_i` on the
-`L_i`-balls are put in LC57's form by `H_i = min {L_i, ε_i^{-1/2}}` (the second entry read as
-infinity when `ε_i = 0`). Then `H_i → ∞` and `sec_{g_i} ≥ -H_i⁻²` on the `H_i`-ball. This uses the
-separate supplied curvature bounds only.
-
-* `exists_curvature_scale_of_tendsto`: the scalar kernel;
-* `exists_curvature_scale_of_ball_lower_bounds`: the binding to actual smooth Riemannian
-  manifolds (`SectionalBoundedBelowAt` on `riemannianBallOf`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +10,6 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The scale `H = L` if `ε = 0`, and `H = min {L, ε^{-1/2}}` otherwise. -/
 def curvatureScale (L ε : ℝ) : ℝ :=
   if ε = 0 then L else min L (Real.sqrt ε)⁻¹
 
@@ -34,7 +19,6 @@ theorem curvatureScale_le (L ε : ℝ) : curvatureScale L ε ≤ L := by
   · exact le_rfl
   · exact min_le_left _ _
 
-/-- On a positive scale the supplied lower bound `-ε` dominates `-H⁻²`. -/
 theorem le_inv_sq_curvatureScale {L ε : ℝ} (hε : 0 ≤ ε) (hH : 0 < curvatureScale L ε) :
     ε ≤ (curvatureScale L ε ^ 2)⁻¹ := by
   unfold curvatureScale at hH ⊢
@@ -53,8 +37,6 @@ theorem le_inv_sq_curvatureScale {L ε : ℝ} (hε : 0 ≤ ε) (hH : 0 < curvatu
     calc ε = (ε⁻¹)⁻¹ := (inv_inv ε).symm
       _ ≤ (min L (Real.sqrt ε)⁻¹ ^ 2)⁻¹ := inv_anti₀ (pow_pos hH 2) hsq
 
-/-- **LFR49, scalar kernel.** `L → ∞` and `0 ≤ ε → 0` give `H = curvatureScale L ε → ∞`, with
-`H ≤ L` and `ε ≤ H⁻²` wherever `H > 0`. -/
 theorem exists_curvature_scale_of_tendsto {L ε : ℕ → ℝ} (hL : Tendsto L atTop atTop)
     (hε0 : ∀ i, 0 ≤ ε i) (hε : Tendsto ε atTop (𝓝 0)) :
     ∃ Hs : ℕ → ℝ, Tendsto Hs atTop atTop ∧ (∀ i, Hs i ≤ L i) ∧
@@ -88,9 +70,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {X : ℕ → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
   [∀ i, IsManifold I ∞ (X i)]
 
-/-- **LFR49, curvature scale (binding).** Supplied bounds `sec_{g_i} ≥ -ε_i` on the balls
-`B(p_i, L_i)`, with `L_i → ∞` and `0 ≤ ε_i → 0`, give scales `H_i → ∞`, `H_i ≤ L_i`, with
-`sec_{g_i} ≥ -H_i⁻²` on `B(p_i, H_i)` (LC57's form). -/
 theorem exists_curvature_scale_of_ball_lower_bounds (g : ∀ i, SmoothRiemannianMetric I (X i))
     (p : ∀ i, X i) {L ε : ℕ → ℝ} (hL : Tendsto L atTop atTop) (hε0 : ∀ i, 0 ≤ ε i)
     (hε : Tendsto ε atTop (𝓝 0))

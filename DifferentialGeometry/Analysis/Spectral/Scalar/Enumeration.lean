@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

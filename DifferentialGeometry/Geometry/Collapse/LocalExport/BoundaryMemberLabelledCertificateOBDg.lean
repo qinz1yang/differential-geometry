@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadOBDg
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateZQ
 
-/-!
-# The labelled certificate from the member's chain alone, `hlift` produced (lane S-BD2f, `_OBDg`)
-
-`member_separated_to_labelled_certificate_OBDg` (S-HEADPLUG) took, besides the records and the
-register numerics, the two inputs `hrim` and the stage lift `hlift`. Here `hlift` is dropped: the
-decomposition is produced WITH the interior inclusion of its edge parent
-(`exists_boundaryGeometricExports74V32_A4_rim3_interior_OBDg`) and the lift is
-`exists_landingExits_OBDf`; the only non-register input left is `hrim`
-(`hV ∧ hF ∧ hsat` over every v2b decomposition of `C`). The seven register-level numerics that no
-record carries (`hT`, `hσL`, `hbη`, `h3b`, `hbH`, `hLΛ`, `hμΔ`) stay explicit as in `_HP`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,9 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The separated branch of the member output gives the labelled certificate, from the chain
-`C` alone** (`member_separated_to_labelled_certificate_ZQ` with `dec` and `geom` produced): the
-non-register input is `hrim`. -/
 theorem member_separated_to_labelled_certificate_OBDg {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)

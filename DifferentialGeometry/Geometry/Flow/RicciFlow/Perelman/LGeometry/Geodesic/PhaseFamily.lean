@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
@@ -134,13 +134,12 @@ private theorem exists_lRegularizedGeodesicFamily_of_phase_coordinates
         (lVelocity (I := I) gamma s) := by
       rw [hfield.eq_of_nhds]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
-
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Bundle Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
@@ -209,15 +208,13 @@ theorem exists_lRegularizedGeodesicFamily_of_smooth_phase
   rw [← e.continuousLinearMapAt_apply_of_mem ℝ hmem]
   exact e.symmL_continuousLinearMapAt hmem (ζ a).2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
-
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -600,12 +597,12 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow_eqOn
       ((hcurves A (hWV hA)) r hrJ)
   · exact lRegularizedData_congr S T r (hbetaEta r hrK) (hetaRegularity A hA r hrK)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Bundle Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
@@ -785,4 +782,4 @@ theorem exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase
     (hcurves a0 haU).2.2 hγ ((hcurves a0 haU).1.trans hstart.symm)
     ((hcurves a0 haU).2.1.trans hvel.symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

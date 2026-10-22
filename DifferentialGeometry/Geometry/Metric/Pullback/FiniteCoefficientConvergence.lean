@@ -145,5 +145,4 @@ theorem pullbackMetricCoefficients_comp_mapCP_convergence_of_chart_convergence
   filter_upwards [hPeq] with i hi x _
   rw [hi]
 
-
 end DifferentialGeometry.Geometry

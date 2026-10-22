@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 private theorem axial_separation_of_displacement
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -424,4 +424,4 @@ theorem exists_uniform_curvatureSq_improvement
     rw [hunit τ]
     exact hΓ τ ⟨has.trans hτ.1, hτ.2.trans hub⟩ z hz v w
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

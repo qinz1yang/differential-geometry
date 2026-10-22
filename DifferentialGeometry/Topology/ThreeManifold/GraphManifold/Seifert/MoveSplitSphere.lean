@@ -1,50 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
 
-/-!
-# The split move through sphere surgery
-
-Lane N2b, for `MoveSplit` of `Seifert/Normalize.lean` after `Seifert/MoveSplit.lean`.
-
-Sphere surgery (tier 2). Let `X` be a spherical cut-cap transition of a closed connected oriented
-`M` with a single tube `a`. If the two capped sides of `a` lie in different components `A`, `B`
-of the capped manifold, then `M ≅ A # B` (`nonempty_diffeomorph_connectedSum_of_cutCapVertex_ne`):
-the merge step of the paired-ball gluing (`exists_quotient_homeomorph_merge`,
-`exists_smooth_distinct_merge_of_factor_representatives`) followed by the empty gluing, as in
-the loop case `nonempty_diffeomorph_connectedSum_sphereTwoTimesCircle_of_cutCapVertex_eq`, which
-gives `M ≅ A # S² × S¹` when both sides lie in one component `A` (restated with the lifted
-`S² × S¹`). `singleSphereSurgery` is the dichotomy, and the capped manifold has no component
-besides the two sides (`eq_cutCapVertex_of_subsingleton`, from the same gluing: the component
-index of the merged or looped gluing is a singleton since `M` is connected). For a smoothly
-embedded sphere `e` the tube (`sphereTubeExtension`) and the capping (`sphereSystemCapping`)
-exist, so `exists_sphereSurgery` gives a single-tube transition with middle sphere `e` and one of
-the two identifications.
-
-Interface with the normalization. `splitsBelow_of_cutCapVertex_ne` and
-`splitsBelow_of_cutCapVertex_eq`: if a single-tube transition of `Q` has capped sides carrying
-elementary presentations with fewer seams than `E`, then `E.SplitsBelow`. For a split seam the
-sphere of `MoveSplit.lean`, `S = D_a ∪ γ × S¹ ∪ D_b'`, gives counts `n_A + n_B + 1 = n` or
-`n_A + 1 = n`, so these are the inputs `MoveSplit` needs from tiers 1 and 3.
-
-Not built here. Tier 1: the meridians of the solid torus `V` reach the host torus through the
-matching of the seam, an arbitrary diffeomorphism of `T²` with the right matrix, so `S` needs the
-matching isotoped to a linear map (`TorusMappingClassLinear`, unproved), and a parametrization
-of `S` by the round sphere needs a collar of the planar bases compatible with their embeddings.
-Tier 3: the capped sides are known only through the core inclusion and the caps, and no
-constructor gives a torus presentation of such a manifold (nor a smooth assembly of a torus
-gluing of a cut carrier); this is the step from the region of the other pieces
-(`restrictCarrier`) plus two solid tori to a closed elementary presentation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 private theorem nonempty_diffeomorph_sigma_fiber_of_connected
     {M : ConnectedClosedOrientedManifold.{u} 3}
@@ -269,9 +234,9 @@ theorem exists_sphereSurgery (M : ConnectedClosedOrientedManifold.{u} 3)
   obtain ⟨Q, X, rfl⟩ := sphereSystemCapping M T ⟨a⟩
   exact ⟨Q, X, a, hT, rfl, singleSphereSurgery X a⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ElementaryPresentation
 
@@ -299,4 +264,4 @@ theorem splitsBelow_of_cutCapVertex_eq {Q : ConnectedClosedOrientedManifold.{u} 
     ⟨Or.inl seifertFactor_sphereTwoTimesCircle,
       Or.inl seifertFactor_sphereTwoTimesCircle_opposite⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

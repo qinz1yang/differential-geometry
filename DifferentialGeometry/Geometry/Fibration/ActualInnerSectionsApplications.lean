@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 
-/-!
-# CGP03 on the actual LC87 family (G10 with edge disk packets and EGP05 sections)
-
-Blueprint `master207B.tex`, CGP03 (`lem:fibration-actual-inner-sections`, B:4004–4016).
-
-`cgp03_row`: the G10 producer (`eventually_nonempty_localChartPacketsD`, binders verbatim through
-`egp05_row`) whose family `L` has, at EVERY circle, slim and edge centre `j`, a continuous
-section of the block coordinate `η_j` over `B(0, 23ℓ_j/4)` (`ℓ_j = 1, 10⁵Δ, Δ`) into CGP01's
-domain `U_j`, along
-which the original cutoff is one (a FULL `j` marker of `𝓔⁰ = cgpGlobalMap`) and the scale lies in
-`[3ρ(j)/4, 5ρ(j)/4]`; on the edge kind also `t = F/ρ < Δ/100`. Circle and slim sections come from
-the family's own charts (`cgp03_circle_section`, `cgp03_slim_section`), the edge section is EGP05's
-restricted to `B(0, 23Δ/4)` (`cgp03_edge_point`). Concrete consumer of `egp05_row`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -45,13 +30,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The three scale budgets of CGP03 from the producer's `ΔΛ · 2·10⁶ ≤ 1/100`. -/
 theorem cgp03_budgets_KC {Δ Λ : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 < Λ) (h : Δ * Λ * 2000000 ≤ 1 / 100) :
     Λ * 102 ≤ 1 / 4 ∧ Λ * (10 ^ 6 * Δ) ≤ 1 / 4 ∧ Λ * (10 * Δ) ≤ 1 / 4 := by
   have h1 : Λ ≤ Δ * Λ := by nlinarith
   refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
-/-- **CGP03** on the actual LC87 family: see the module docstring. -/
 theorem cgp03_row
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

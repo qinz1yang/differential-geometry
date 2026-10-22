@@ -24,7 +24,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor0SBundle
@@ -10371,4 +10371,4 @@ theorem exists_hamiltonHarnackQuadratic_minimizer
     (hamiltonHarnackQuadratic_continuous
       (I := I) S hS origin hTD horigin).continuousOn
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

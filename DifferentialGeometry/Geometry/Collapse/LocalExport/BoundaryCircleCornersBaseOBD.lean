@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSmoothOBD
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRankTwoEFE
 
-/-!
-# The corner model of the circle base, on the base manifold (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G11b (hlift, `JunctionRimFacts74.local_faces`, the
-part that does not depend on the slim pieces): `geom.circleCorners` (G6c: at every point of `C₁`
-off its relative interior in `B₀`, one or two labelled ambient face functions with independent
-differentials through `f₁`) is transported to the circle base manifold `↥circleBaseOpen` of the
-produced stages:
-
-* `frontier_circle_cbase_OBD`: a frontier point of `C₁` in the circle base lies in `C₁` and its
-  image is NOT in the relative interior of `f₀(R_c)` in `B₀` (`ι_circle` is a topological
-  embedding with range `B₀`);
-* `circle_corners_base_OBD`: at such a point there are an open `U ∋ c` and labelled smooth face
-  functions `φ_f = Φ_f ∘ ι_circle` on `U` (`ContMDiffOn`) with `φ_f c = 0`, zero set in `C₁` the
-  base points whose WHOLE `f₀`-fibre lies in the labelled face, surjective base differential
-  (chain rule through `proj`: the fibre differential of G6c factors through `d(proj)`) and
-  `C₁ ∩ U = {φ_f ≤ 0 ∀ f}`. The labels are `CircleFaceLabel74 dec.slim` of the boundary exports; the
-  translation to the residual-face labels of the actual slim pieces is the remaining step of
-  `local_faces`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -55,7 +34,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-
 section CircleCorners
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -70,13 +48,10 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc)
 
 include C in
-/-- `ι_circle` has range exactly the circle base. -/
 theorem range_ιcircle_OBD : range P.ιcircle = dec.bases.base 0 :=
   Subset.antisymm P.circle_range (C.base_zero_subset_range_OBD P)
 
 include C in
-/-- **A frontier point of `C₁` is a corner candidate**: it lies in `C₁` and its image is not in the
-relative interior of `f₀(R_c)` in `B₀`. -/
 theorem frontier_circle_cbase_OBD
     (hS : IsCompact (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen))
     {c' : P.cut.circleBaseOpen}
@@ -90,7 +65,6 @@ theorem frontier_circle_cbase_OBD
     rw [← P.cut_C₁]
     exact ⟨c'.1, hcS, rfl⟩
   refine ⟨hcS, hmem, fun hri => ?_⟩
-  -- the relative interior pulls back to an open set of the circle base inside `C₁`
   obtain ⟨y', hy', hy'v⟩ := hri
   have hrange : ∀ b : P.circle.Base, P.ιcircle b ∈ dec.bases.base 0 := fun b =>
     P.circle_range ⟨b, rfl⟩
@@ -121,8 +95,6 @@ theorem frontier_circle_cbase_OBD
   exact hc.2 (mem_interior_iff_mem_nhds.2 hnhds)
 
 include C in
-/-- **The base differential of the corner functions is onto**: the fibre differential of G6c at a
-point of the fibre factors through `d(proj)`, so the base differential is onto. -/
 theorem circle_corners_surj_OBD {ι : Type*} (L : Finset ι)
     (φ : ι → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ)
     {O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))} (hO : IsOpen O)
@@ -184,8 +156,6 @@ theorem circle_corners_surj_OBD {ι : Type*} (L : Finset ι)
   exact h2
 
 include C in
-/-- **`local_faces` at the base level, in the labels of the boundary exports**: at a frontier point
-`c'` of `C₁` in the circle base, the corner model of G6c transported by `ι_circle`. -/
 theorem circle_corners_base_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     (hS : IsCompact (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen))
     (hιc : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
@@ -211,7 +181,6 @@ theorem circle_corners_base_OBD (geom : BoundaryGeometricExports74b C.toChain de
     hιc.comp (contMDiff_subtype_val (I := 𝓡 2) (U := P.cut.circleBaseOpen))
   let U : TopologicalSpace.Opens P.cut.circleBaseOpen :=
     ⟨(fun b : P.cut.circleBaseOpen => P.ιcircle b.1) ⁻¹' O, hO.preimage hιV.continuous⟩
-  -- membership in `C₁` is membership of the image in `f₀(R_c)`
   have hZ : ∀ b : P.cut.circleBaseOpen, P.ιcircle b.1 ∈ C.toChain.stageMap 0 ''
       dec.slim.remainder ↔ b.1 ∈ P.cut.C₁ := by
     intro b

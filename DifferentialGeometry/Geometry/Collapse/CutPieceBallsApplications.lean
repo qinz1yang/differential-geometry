@@ -1,50 +1,23 @@
 import DifferentialGeometry.Geometry.Collapse.CutPieceBallsCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
-/-!
-# Consumer: ball tests on the pieces of a late cut family (A7 CPI)
-
-The consumer of A7 is adapter 3 of the merged WBD design
-(`docs/geometrization/chapter13/design-wbd-merged-20261004.md` §6): the ball tests in
-`LateCutFamily.hasEventualDerivativeBounds` (`Geometry/Flow/RicciFlow/LongTime/LateCutGeometry.lean`)
-are stated for the piece metric `L.metric j C i` of a piece of the actual torus decomposition
-`L.decomposition j C` of a component of the late slice, and that metric is induced by the
-normalized slice metric (`L.induced j C i`). For an arbitrary `L` (no extra buffers chosen during
-a construction), the results below read the test on a ball whose radius is below the boundary
-distance in the ambient slice metric:
-
-* `cutPiece_ball_tests`: the intrinsic ball is the ambient ball about the image point, the strict
-  test `r < R_p` is the same test for the ambient curvature scale, the ball volumes agree, and the
-  curvature derivative norms agree pointwise on the ball;
-* `cutPiece_curvatureDerivativeNorm_le_of_ambient`: ambient derivative bounds on the ambient ball
-  give the same bounds on the intrinsic ball;
-* `cutPiece_curvatureRadius_eq_of_lt`: a piece curvature scale below the boundary distance is the
-  ambient curvature scale of the slice component at the image point.
-
-Collar estimates near the boundary (adapter 2) are not part of this lane.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open GC.Endpoint GC.Topology Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.LateCutFamily
+namespace DifferentialGeometry.RicciFlow.LongTime.LateCutFamily
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-  {F : GC.Interface.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
+  {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- Adapter 3, ball part, for an arbitrary late cut family: below the boundary distance of the
-piece, the intrinsic ball is the ambient ball of the normalized slice component, the strict
-curvature-scale test, the ball volume and the curvature derivative norms are those of the slice
-component at the image points. -/
 theorem cutPiece_ball_tests (L : LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
@@ -67,8 +40,6 @@ theorem cutPiece_ball_tests (L : LateCutFamily F K slices) (j : ℕ)
     ballVolume_cutPieceMap_of_le _ _ i _ (L.induced j C i) hd.le,
     fun k _ hq => curvatureDerivativeNorm_cutPieceMap_of_mem_ball _ _ i _ (L.induced j C i) k hd.le hq⟩
 
-/-- Ambient derivative bounds on the ambient ball give the same bounds on the intrinsic ball of a
-late piece, below the boundary distance. -/
 theorem cutPiece_curvatureDerivativeNorm_le_of_ambient (L : LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
@@ -86,8 +57,6 @@ theorem cutPiece_curvatureDerivativeNorm_le_of_ambient (L : LateCutFamily F K sl
   rw [← image_cutPieceMap_riemannianBallOf _ _ i _ (L.induced j C i) hd]
   exact mem_image_of_mem _ hq
 
-/-- A curvature scale of a late piece below the boundary distance is the curvature scale of the
-normalized slice component at the image point. -/
 theorem cutPiece_curvatureRadius_eq_of_lt (L : LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
@@ -98,4 +67,4 @@ theorem cutPiece_curvatureRadius_eq_of_lt (L : LateCutFamily F K slices) (j : �
       curvatureRadius (L.metric j C i) p :=
   curvatureRadius_cutPieceMap_eq_of_lt _ _ i _ (L.induced j C i) hlt
 
-end GC.LongTime.LateCutFamily
+end DifferentialGeometry.RicciFlow.LongTime.LateCutFamily

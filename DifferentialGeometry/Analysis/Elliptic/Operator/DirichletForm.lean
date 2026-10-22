@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Function

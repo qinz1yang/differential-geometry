@@ -34,7 +34,6 @@ theorem triangleSphereMap_natural (g : C(coordinateSet ℝ (Fin 3), X)) (x : X)
   rw [boundarySphereDesc_face, boundarySphereDesc_face]
   fin_cases i <;> rfl
 
-
 theorem genLoopSphereHomeomorph_triangleGenLoop_comp (g : C(coordinateSet ℝ (Fin 3), X))
     (x : X) (hg : ∀ p ∈ boundary (Fin 3), g p = x) :
     (Topology.genLoopSphereHomeomorph 1 x (triangleGenLoop g x hg)).val.comp
@@ -273,7 +272,6 @@ private theorem exists_boundaryHomotopy_preserves_inactiveDisk :
     rw [hKA t p hp]
     exact hz
 
-
 private abbrev B := boundary (Fin 4)
 private abbrev S := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
@@ -388,7 +386,6 @@ private theorem exists_collapseBoundary_homotopyEquiv
       exact congrArg (fun w => collapseBoundary (R (Topology.cubeSphereProjection 1 w))) he
   exact ⟨⟨collapseBoundary, R, hleft, hright⟩, rfl⟩
 
-
 private theorem exists_triangleSphereCollapse_homotopyEquiv_of_contraction
     (K : C(unitInterval × B, B))
     (hzero : ∀ p, K (0, p) = p)
@@ -402,7 +399,6 @@ private theorem exists_triangleSphereCollapse_homotopyEquiv_of_contraction
   change e.toFun.comp (⟨b.symm, b.symm.continuous⟩ : C(S, B)) = triangleSphereCollapse
   rw [he]
   rfl
-
 
 theorem triangleSphereCollapse_homotopyEquiv :
     ∃ e : ContinuousMap.HomotopyEquiv

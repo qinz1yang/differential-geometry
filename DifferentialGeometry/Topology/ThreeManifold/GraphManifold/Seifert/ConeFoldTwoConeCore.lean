@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeInjective
 
-/-!
-# The two-cone fold with its Jordan core replaced
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §7 and
-erratum 7, two-cone shapes). As for one cone (`SF/ConeFoldOneConeCore.lean`, whose chart
-`coreMap`, core circle `‖w‖ = 87/1000` and topology `isPreconnected_coreOut` are shape-independent),
-the assembled fold `foldE₂` composed with `coreInv` is smooth, has nonzero Jacobian and is injective
-on the annulus `85/1000 < ‖w‖ < 89/1000`; for `hout` take the image of the triangle outside the
-closed core disc together with the outward ray from the image of a point high in the cusp `∞`.
-K16f's `exists_core_replacement` gives the plane diffeomorphism `Q`; `F = Q ∘ coreMap` on the open
-core disc and `F = foldE₂` elsewhere (`exists_foldCore₂`). The target is the open half disc
-`{‖u‖ < 3, Im u > 0}` (no hole for two cones), and every point outside it lies on a ray missing it
-(`outside_rayTwo`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ConeLayout
 
@@ -350,4 +335,4 @@ end Core
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

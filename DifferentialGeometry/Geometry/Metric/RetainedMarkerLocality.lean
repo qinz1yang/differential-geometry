@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem nearby_scale_comparison_of_retained_markers {P X A : Type*} [PseudoMetricSpace X]
     (f : P → X) (ρ : P → ℝ) (marker : A → X → ℝ) (R : A → ℝ)
@@ -73,4 +73,4 @@ theorem small_radius_lt_half_reference_of_contributing_support
   have haScale := hsupport a qᵤ (by rw [ha]; exact hR a)
   linarith [hpxScale.2.1, hnear.1, hpuScale.2.1, haScale.2]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

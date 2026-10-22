@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -15,7 +15,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
   {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q]
   [ChartedSpace H P] [ChartedSpace G Q] [IsManifold I ∞ P] [IsManifold J ∞ Q]
-
 
 theorem IsLipschitzLoop.postcompose (g : SmoothRiemannianMetric I P)
     (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
@@ -29,7 +28,6 @@ theorem IsLipschitzLoop.postcompose (g : SmoothRiemannianMetric I P)
     simpa only [ENNReal.coe_mul, mul_assoc] using
       mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV x y))
 
-
 def LipschitzDisk.postcompose (g : SmoothRiemannianMetric I P)
     (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
@@ -42,7 +40,6 @@ def LipschitzDisk.postcompose (g : SmoothRiemannianMetric I P)
     exact (hf (u.map z) (u.map w)).trans (by
       simpa only [ENNReal.coe_mul, mul_assoc] using
         mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV z w))
-
 
 def DiskCompetitor.postcompose (g : SmoothRiemannianMetric I P)
     (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
@@ -287,4 +284,4 @@ theorem rfs_width_lipschitz (g : SmoothRiemannianMetric I P)
       simpa only [mul_comm] using hfamily Γ
     simpa only [mul_comm] using (div_le_iff₀ hpos).mp hdiv
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

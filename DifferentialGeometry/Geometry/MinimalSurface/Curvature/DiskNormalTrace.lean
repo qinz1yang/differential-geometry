@@ -20,9 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The scalar trace of the actual induced second fundamental form in the
-original complex coordinates agrees with every induced orthonormal basis.
-The determinant is positive by immersion; no normality or conformality is needed. -/
 theorem normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)

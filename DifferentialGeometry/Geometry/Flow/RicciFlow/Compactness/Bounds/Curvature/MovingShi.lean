@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -67,6 +67,6 @@ theorem exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
   exact hric.trans (Finset.single_le_sum (fun j _ => hA j)
     (Finset.mem_range.mpr (Nat.lt_succ_of_le hr)))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

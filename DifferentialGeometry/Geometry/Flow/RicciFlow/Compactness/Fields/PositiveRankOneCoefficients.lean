@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 import DifferentialGeometry.Analysis.Matrix.PositiveRankOneField
 
-
 noncomputable section
 
 open Filter Set

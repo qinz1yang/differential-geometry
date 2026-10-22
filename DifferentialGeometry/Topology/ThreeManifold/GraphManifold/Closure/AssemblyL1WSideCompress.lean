@@ -3,43 +3,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.CollarStretch
 import DifferentialGeometry.Topology.Handle.BallTwoDiskExtensionApplications
 
-/-!
-# Chapter-14 assembly, item L1, group G3b: compressing the ball side of a neck
-
-The two-disk normalization G2 realizes the cap germs only on SOME neighbourhood of the caps, while a
-cycle normal form needs a ball to agree with its neck on the whole cap region (depth `2ε`). So the
-ball side of the neck is compressed toward the end disk before the ball is normalized:
-
-* `compress l a`: the increasing profile `τ ↦ -l (G⁻¹ (-τ / l))`, `G = collarStretch a` (the tree's
-  collar stretch, `Manifold/CollarStretch.lean`): the identity for `τ ≥ 0`, above the identity, and
-  the translation by `l a` for `τ ≤ -l (1/2 + a)`; its inverse `compressInv l a` is explicit.
-* `neckCompress N l a`: the neck `N` precomposed with `(z, τ) ↦ (z, compress l a τ)`; the handle
-  side is unchanged.
-* `radialCompress l a`: a radial profile of `ℝ³` equal to `1 + compress l a (r - 1)` for `r ≥ 1/4`
-  and to the identity near `0` and beyond `1`; `radialCompressDiffeo` is the corresponding
-  diffeomorphism of `ℝ³` (it preserves the closed unit ball). On the cap regions it is the cap chart
-  read compression: `capMap b (T x) = ((capMap b x).1, compress l a (capMap b x).2)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open DifferentialGeometry.Topology.Manifold (collarStretch collarStretchIso)
 
-/-! ## The compression profile -/
-
-/-- The compression profile `τ ↦ -l (G⁻¹ (-τ / l))`, `G = collarStretch a`. -/
 def compress (l : ℝ) {a : ℝ} (ha : 0 ≤ a) (τ : ℝ) : ℝ :=
   -l * (collarStretchIso ha).symm (-τ / l)
 
-/-- The inverse of the compression profile. -/
 def compressInv (l a : ℝ) (t : ℝ) : ℝ :=
   -l * collarStretch a (-t / l)
 
@@ -141,7 +119,6 @@ theorem compressInv_deriv_pos (hl : 0 < l) (ha : 0 ≤ a) (t : ℝ) :
   rw [he]
   linarith
 
-/-- The derivative of the compression profile is positive. -/
 theorem hasDerivAt_compress (hl : 0 < l) (ha : 0 ≤ a) (τ : ℝ) :
     ∃ d : ℝ, 0 < d ∧ HasDerivAt (compress l ha) d τ := by
   have hd := hasDerivAt_compressInv (l := l) (a := a) (compress l ha τ)
@@ -150,9 +127,6 @@ theorem hasDerivAt_compress (hl : 0 < l) (ha : 0 ≤ a) (τ : ℝ) :
   apply HasDerivAt.of_local_left_inverse (contDiff_compress ha).continuous.continuousAt hd hpos.ne'
   exact Eventually.of_forall fun t => compressInv_compress hl ha t
 
-/-! ## The compressed neck -/
-
-/-- The diffeomorphism `(z, τ) ↦ (z, compress l a τ)` of the neck space. -/
 def neckCompressDiffeo (hl : 0 < l) (ha : 0 ≤ a) :
     (EuclideanSpace ℝ (Fin 2) × ℝ) ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ),
       𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ)⟯ (EuclideanSpace ℝ (Fin 2) × ℝ) where
@@ -163,7 +137,6 @@ def neckCompressDiffeo (hl : 0 < l) (ha : 0 ≤ a) :
   contMDiff_toFun := (contDiff_fst.prodMk ((contDiff_compress ha).comp contDiff_snd)).contMDiff
   contMDiff_invFun := (contDiff_fst.prodMk (contDiff_compressInv.comp contDiff_snd)).contMDiff
 
-/-- The neck `N` with its ball side compressed: `q ↦ N (q.1, compress l a q.2)`. -/
 def neckCompress {M H' : Type*} [TopologicalSpace H'] [TopologicalSpace M] [ChartedSpace H' M]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H'}
     (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) I (EuclideanSpace ℝ (Fin 2) × ℝ) M ∞)
@@ -226,4 +199,4 @@ theorem neckCompress_mem_neckDomain (hl : 0 < l) (ha : 0 ≤ a) {ε : ℝ}
     rw [abs_of_nonpos h] at h3
     linarith
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

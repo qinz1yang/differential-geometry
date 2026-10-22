@@ -2,33 +2,16 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5GaugeFlow
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
-/-!
-# Rate transfer from the gauge-fixed limit to the normalized surface flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (vii)
-and the time change of (viii)).
-
-* `normalizedFlowMetric S t = g(t) / (2 (T* - t))` for `t < T*` (`flowExtinctionTime`).
-* `normalizedFlowMetric_scalar_rate_of_gauge` (D18 (vii)): if the gauge-fixed normalized metrics
-  `ψₜ* ĝ(t)` and a limit `k∞` with `R(k∞) ≡ 2` share a lower bound and `C²` bounds with respect to
-  `g(0)`, and `ψₜ* ĝ(t) → k∞` in `C²` at the rate `(T* - t)^β`, then
-  `|R(t, ·) · 2 (T* - t) - 2| ≤ C (T* - t)^β`: `exists_abs_metricScalarAt_sub_le` bounds the
-  scalar difference by the `C²` distance, `metricScalarAt_pullback` and the scaling of the scalar
-  curvature identify `R(ψₜ* ĝ(t))(x)` with `2 (T* - t) R(t, ψₜ x)`, and `ψₜ` is onto.
-* `flowExtinctionTime_sub_eq_exp`: with `s = -½ log (1 - t / T*)`, `T* - t = T* e^{-2 s}`; a rate
-  `e^{-β_s s}` in normalized time is the rate `(T* - t)^{β_s / 2}` in `t`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 open Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -108,4 +91,4 @@ theorem flowExtinctionTime_sub_eq_exp (Tst : ℝ) (hTst : 0 < Tst) {t : ℝ} (ht
     Real.exp_log hpos]
   field_simp
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

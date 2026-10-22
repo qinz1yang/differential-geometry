@@ -2,46 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTr
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 
-/-!
-# BCG02 at an edge reference on the LC88 boundary data: value AND differential clause (lane BCG-7/BCG-8, G8)
-
-Blueprint 207B, BCG02 (`B:8822–8958`), edge references, bound to the boundary data of LC88 exactly as
-BCG-2's value binding `bcg02_edge_value_on_BCG2` (collar packet `P` with its OWN height `η_b`, the
-ORIGINAL scale `ρ`, the completion `ĝ = g°` on `{D ≥ 4}`, BCP04.a at `n`, the regionalised packets `F`
-on `(W°, d_ĝ, ρ ∘ val)`, an EXPLICIT edge family `E : EdgeFamilyOn` with centres in `U₁` — the active
-edge rule, instantiated at `F.edgeB`): if the `b`th closed boundary support meets
-`D_a = B_g(j, 20Δρ(j))` at an edge centre `j`, then with `U_b = (η_b − η_b(j))/ρ(j)` there is ONE
-sign `a = ±1` with
-
-* `|U_b − a(η_j − η_j(j))| < θ` on `B_ĝ(j, 20Δρ(j))` (the value clause), and
-* `|DU_b(u) − a·Dη_j(u)| ≤ θ'|u|_{ρ(j)⁻²ĝ}` for some `θ' < θ` at every point of `B_ĝ(j, 20Δρ(j))`
-  (the differential clause), `η_j` the edge chart coordinate `E.coord_BCG1 j hj`.
-
-Extra requests beyond the value binding: `b(2(421Δ + 1)) ≤ 1` in place of `b(2(20Δ + 1)) ≤ 1` (test
-geodesics of length `≤ 400Δ + 1`), `θ < 1`, `0 ≤ σ_c ≤ θ²/10⁷`, `b ≤ θ²/10⁷`,
-`ε_B, w₀ ≤ θ²/(4·10⁷)` (B4's norm error `2(ε_B + w₀)`), `10⁶Δ ≤ L_b` and B5's physical-scale clause
-`2ρ(e_i q)(12L_b + 1000) < θ²/10⁸` on `z ≤ 96` (T3B/BCUSP-1 G5 conjunct at `L = 10⁶Δ`), and
-`32·(106Δ) ≤ n` (consumer balls `B_ĝ(j, 424Δρ(j))` for the test geodesics).
-
-Route: BCG-2's binding (BCG01.b band, BCP02 splitting with coordinate EXACTLY `U_b`, transport to
-`W°`), then BCG-7 G7's abstract step `bcg02_edge_differential_of_split_on_BCG7` with `U = U_b`; its
-two analytic inputs come from BCG-7 G2: `abs_mvfderiv_affineHeight_completion_le_BCG7` (B4 norm on
-`W°`; every point of `D_a` is a band point `19 < z < 91` by BCG01.b, `D > 4` by the consumer-domain
-clause) and `bcg02_taylor_test_BCG7` (B4's Taylor certificate along the normalized test geodesics,
-which stay in `B_ĝ(j, 424Δρ(j)) ⊆ {D > 4}`).
-
-* `bcg02_edge_differential_on_BCG7` (per carrier, explicit `E`); consumer
-  `bcg02_edge_differential_edgeB_BCG8` (the instance at `E = F.edgeB` for an enriched boundary base
-  family `F : LocalPacketsOnB`, whose revised edge centres lie in `U₁` by `edgeB_domain`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,8 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **BCG02 at an edge reference on the LC88 boundary data, explicit edge family: value AND
-differential clause with ONE sign** (see the module docstring). -/
 theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
@@ -119,7 +84,6 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
   have hβ3pos : 0 < β 1 ^ 3 := pow_pos hβ1 3
   have hb2 : β 1 ^ 2 ≤ 1 / 16 := by nlinarith only [hβ1, hβ14]
   have hεB4 : εB ≤ 1 / 4 := by linarith only [hεβ, hb2]
-  -- BCG01.b: the reference centre is a band point of the `bb`th collar, `ρ(j) < 2 r_∂`
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have hcol_bound := hcol i q hq
@@ -132,7 +96,6 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   obtain ⟨q₀, -, hq₀j, hz19, hz91, hη19, hη91⟩ := hband j.val hjD
-  -- BCP02 at `p_a = j` with coordinate EXACTLY `U_b`
   have hρη : ρ j ≤ η ^ 3 / 2000 := by
     have h8 : (2 * β 1) ^ 3 ≤ η ^ 3 := pow_le_pow_left₀ (by positivity) hβη 3
     linarith only [hρ2, h8, (by ring : (2 * β 1) ^ 3 = 8 * β 1 ^ 3), pow_pos hη 3]
@@ -152,10 +115,9 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
   have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
     (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
-  let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
+  let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
-  -- transport to `(W°, R_a⁻¹ d_ĝ)` on the consumer ball
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (hEU hj)
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
@@ -208,7 +170,7 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
     rw [hq₀j]
     exact himg
   let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
-    (WithLp 2 (ℝ × Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
+    (WithLp 2 (ℝ × Topology.Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
     ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
   have hθ2 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
@@ -219,7 +181,6 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
     change (@KleinerLottApprox.toFun W.Carrier _
       ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ f y.val).fst = _
     rw [hf, hq₀j]
-  -- B5: the physical scale bounds `ρ(j)(400Δ + 1)`
   have hρθ : ρ j * (400 * Δ + 1) ≤ θ ^ 2 / 10000000 := by
     have h := hB5 bb q₀ (by linarith only [hz91])
     rw [hq₀j] at h
@@ -233,7 +194,6 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
     linarith only [h1, hρθ, hθ2]
   obtain ⟨-, hdistC'⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := 106 * Δ)
     (by linarith only [hΔ]) hbcp hnC j hj5
-  -- every point of `D_a = B_ĝ(j, 20Δρ(j))` is a band point of the `bb`th collar
   have hpos : ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * ρ j → ∃ p ∈ cuspDomain,
       (P.cusp.collar bb).toFun p = x.val ∧ 19 < p.2.val 0 ∧ p.2.val 0 < 91 := by
     intro x hx
@@ -249,7 +209,7 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
     positivity
   obtain ⟨a, ha, hval, hdiff⟩ := @habs (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ hcN _ ĝ
     (inducedMetricSpace_hmetric ĝ) (fun x => ρ x) (fun x => hρ x) Λ β σs Kf σc μ b s b' s' ε γc
-    βc Lmax τ γ δ εr e T V U₁ U₂ Ue₁ Ue₂ F E hEU hσL h3b hbH hb6 hs6 hμ hσc0 hσcθ hbθ j hj Torus
+    βc Lmax τ γ δ εr e T V U₁ U₂ Ue₁ Ue₂ F E hEU hσL h3b hbH hb6 hs6 hμ hσc0 hσcθ hbθ j hj Topology.Torus
     mT t₀ η hηη₀ φ (fun y : W.pieceInterior ⊤ => (P.height bb y - P.height bb j) / ρ j) hU
     (δN := 2 * (εB + w₀)) hδN0 (by linarith only [hεθ, hwθ]) hρθ
     (fun x hx u => by
@@ -275,9 +235,6 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
         (by linarith only [hz91, hsmall]))
   exact ⟨a, ha, hval, hdiff⟩
 
-/-- **Consumer: BCG02 (value AND differential, ONE sign) at the revised edge references `F.edgeB`** of
-an enriched boundary base family `F : LocalPacketsOnB` (the active edge rule; `F.edgeB.centres ⊆ U₁`
-by the field `edgeB_domain`). -/
 theorem bcg02_edge_differential_edgeB_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧

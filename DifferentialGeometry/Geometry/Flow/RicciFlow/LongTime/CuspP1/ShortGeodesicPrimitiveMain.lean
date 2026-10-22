@@ -2,13 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology Set Function GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **Primitive closed geodesic of a flat torus.** For every flat smooth metric on `Circle × Circle`
-there is an embedded smooth closed geodesic whose degree-one class is a basis element
-`(1, 0)` of `π₁(T²) ≅ ℤ²` for a suitable identification. -/
 theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusModel Torus)
     (hflat : ∀ (x : Torus) (v w : TangentSpace torusModel x),
       DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt g x v w w v = 0) :
@@ -41,7 +38,7 @@ theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusM
     change h _ = h (sl (φC 0))
     rw [hbase]
   refine ⟨loop, ?_, ?_, ?_, ?_⟩
-  · -- embedding
+  ·
     have hin : Function.Injective (sl.comp φC) := by
       intro x y hxy
       have := congrArg Prod.fst hxy
@@ -73,7 +70,7 @@ theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusM
     let e₁ : FundamentalGroup Torus ((1 : Circle), (1 : Circle)) ≃* FundamentalGroup Torus (loop 0) :=
       fundamentalGroupMulEquivOfHomotopyEquiv h.toHomotopyEquiv ((1 : Circle), (1 : Circle))
         (loop 0) hh'
-    refine ⟨e₁.symm.trans GC.Topology.torusFundamentalGroup, ?_⟩
+    refine ⟨e₁.symm.trans DifferentialGeometry.Topology.torusFundamentalGroup, ?_⟩
     have c1 := fundamentalGroup_mapOfEq_comp φC sl hφ0 hs1
     have c2 := fundamentalGroup_mapOfEq_comp (sl.comp φC) hC
       ((congrArg sl hφ0).trans hs1) hh'
@@ -94,7 +91,7 @@ theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusM
       exact h2
     rw [key]
     simp only [MulEquiv.trans_apply, MulEquiv.symm_apply_apply]
-    rw [GC.Topology.torusFundamentalGroup_map_slope, hdeg]
+    rw [DifferentialGeometry.Topology.torusFundamentalGroup_map_slope, hdeg]
     simp
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

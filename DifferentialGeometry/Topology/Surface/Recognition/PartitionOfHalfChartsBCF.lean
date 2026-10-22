@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurveBCF
 
-/-!
-# The embedded face partition from half charts of the base curve (lane S-BCF03b; BCF03 G7 part 1)
-
-`exists_partition_of_halfCharts_BCF`: the abstract assembly `exists_partition_of_components_BCF`
-fed by `exists_components_of_halfCharts_BCF` (G22). The base curve `Γ = f₁ '' (∂M₂ ∩ R_c)` carries a
-half chart `d y` at every point (own base `Bs y`), and the chart coordinate vanishes exactly at the
-rim base points `f₁ '' (He ∩ {T = c})` (`hE`); then every component `Y` of `∂M₂` has an
-`EmbeddedFacePartition_BCF` whose disks are `Y ∩` whole edge fibres over `f₂ '' He` and whose
-pieces cover `Y ∩ R_c`.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -27,8 +16,6 @@ variable {Wt H : Type*} [TopologicalSpace Wt] [T2Space Wt] [NormedAddCommGroup H
   [NormedSpace ℝ H] {fib₀ fib₁ : H → Set Wt} {f₁ f₂ : Wt → H} {T : Wt → ℝ} {c : ℝ}
   {X₁ X₂ Bd Rc : Set Wt} {B₀ : Set H}
 
-/-- **The embedded face partition of every component of `∂M₂` from half charts of the base curve
-whose coordinate vanishes exactly at the rim base points.** -/
 theorem exists_partition_of_halfCharts_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
     (hfib₁ : ∀ y, fib₁ y = X₂ ∩ f₂ ⁻¹' {y}) (hBd : IsClosed Bd) (hRc : IsCompact Rc)
     (hRcX : Rc ⊆ X₁) (hf₁ : ContinuousOn f₁ X₁)

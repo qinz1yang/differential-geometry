@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BcadLateCgP6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVCondCgP6S3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaDriverCondP6KA
 
-/-!
-# 切片二分局部孪生的序列层 consumer 链 ⇒ DEPTH3 hbcadC producer 孪生（O-CH11-SLICEDICH G2，后缀 `_P6SD`）
-
-DEPTH3 §3 `hbcadC_of_hclosC_P6DP3` 吃 `hslabK`（全局 Dt，阈值 `Q n`）+ `hqR : max(n+1, Q n) ≤ R n`
-= J10 残余；源头 = 切片二分（P6LS3:149–157 / :113，经 P6S3:292）。G1 的 L2 已把切片层拆开；本文件把
-序列层逐层孪生，**去掉 `Q n ≤ R n`**，SLT 支的 Dt 改由 U 侧 D2 / D1 合取提供：
-* `deriv_of_stage_P6SD` / `deriv_of_hgood_slab_Cg_P6SD`（PROVED）：hgood 时间分量 ⇒ slab 内
-  `|∂ₜR| ≤ Ctime′R²`。
-* L3 `hsliceR_lateHI_core_local_P6SD` / L4 `hsliceRC_lateHI_of_slice_data_local_P6SD` /
-  L5 `hbcadC_lateHI_of_slice_data_local_P6SD`（PROVED）：P6S3:36 / :308、P6BcadLateCgP6S3:35 逐字孪生，
-  `hqR` → `hRn1 : n + 1 ≤ R n`，U 侧 `hUl` / `hUVC` 多 D2 / D1。
-* L6 `hUVC_of_selection_Cg_local_P6SD`（PROVED ⇐ `hclosC`, `hstaySlC`）：P6HUVCondCgP6S3:35 孪生，
-  D2 ⇐ hgood + `hclosC`，D1 ⇐ hgood + `hstaySlC`（SLTPROD `hstaySl` 体 + `hclosC` 条件前缀，lead 08:0x 裁定）。
-* L7 `hbcadC_of_hclosC_local_P6SD`（PROVISIONAL[`hclosC`, `hstaySlC`, `hdistQC`, `hslabK`@天花板]）：
-  DEPTH3 §3 孪生，**无 `hqR`**。consumer `example` = DEPTH3 E3 孪生（喂 P6KA driver `hbcadC` 槽）。
-不声称 J10 已去：`hstaySlC`（U 点短深度跨 surgery stay）与 `hclosC`（B2）不在本件生产；`hslabK` 留作 cap 输入。
-生成器 `build-logs/scratch/O-CH11-SLICEDICH/gen/gen2.py`（从 tracked / 已交付源逐字切片 + assert 替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,19 +11,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- （`_P6SD`）时间导数 `stageMetric m` → incoming（`m = j.castSucc`；ObservedHistory 版
-`deriv_of_stage_P6JG3H`）。 -/
 theorem deriv_of_stage_P6SD (H : ObservedHistory.{u}) (j : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = j.castSucc) (v : ℝ) {C : ℝ}
     (xm : (H.stage m).Carrier) (x : (H.stage j.castSucc).Carrier) (hx : HEq xm x)
@@ -55,8 +34,6 @@ theorem deriv_of_stage_P6SD (H : ObservedHistory.{u}) (j : Fin H.eventCount)
   simp only [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-/-- **selection `hgood` ⇒ slab 内时间导数（`_P6SD`，阈值 `Cg·R`）**：`witness_of_hgood_slab_Cg_P6LS3` 的副本，
-取 `HasSpatialCanonicalTimeControl` 的**时间分量**（`time (activeStage τ) < τ < horizon`）。 -/
 theorem deriv_of_hgood_slab_Cg_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -116,11 +93,6 @@ theorem deriv_of_hgood_slab_Cg_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg :
 
 end ObservedHistory
 
-/-- **L3 late 切片二分核心形局部孪生（`_P6SD`，PROVED）**：`hsliceR_lateHI_core_P6S3`（P6S3:36）逐字，
-改动：`hqR : max(n+1, Q n) ≤ R n` → `hRn1 : n+1 ≤ R n`（只用于 `R → ∞`；`Q n ≤ R n` 退出）；单切片换
-L2 `slice_dichotomy_local`（不再要 `qcan ≤ Cg·R n`）；U 侧 `hUl` 多 D2（同 slab Dt）/ D1（前 slab trace Dt，
-full-history trace 形，guard `c⋆`）两合取，证明里 D1 经 `Fin.castLE` + `backwardPointTraceOfPrefix` 转成
-L2 的 prefixAt 形。`hslabK`（阈值 `Q n`）只经 `qcan := max(n+1, Q n)` 喂 CWP 支（与 `R n` 无关）。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_local_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -427,8 +399,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_local_P6SD
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-/-- **L4 条件形 late `hsliceRC` 局部孪生（`_P6SD`，PROVED）**：`hsliceRC_lateHI_of_slice_data_P6S3`
-（P6S3:308）逐字，`hqR` → `hRn1`，`hUVC` 多 D2 / D1 两合取，核心换 L3。 -/
 theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_local_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -614,8 +584,6 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_local_P6SD
   rw [sub_eq_add_neg, ← neg_div]
   linarith only [h1, hv]
 
-/-- **L5 条件形 `hbcadC` ⇐ late 数据，局部孪生（`_P6SD`，PROVED）**：`hbcadC_lateHI_of_slice_data_P6S3`
-（P6BcadLateCgP6S3:35）逐字，`hqR` → `hRn1`（`1 ≤ R n` ⇐ `n + 1 ≤ R n`），`hUVC` 多 D2 / D1，切片换 L4。 -/
 theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -780,12 +748,6 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local_P6SD
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
   exact hB Kh σ y R hRpos hR1 hlast hsl
 
-/-- **L6 条件形 `hUVC` 扩展孪生 ⇐ `hgood` + `hclosC` + `hstaySlC`（`_P6SD`，PROVED ⇐ 两条件形 binder）**：
-`hUVC_of_selection_Cg_P6S3`（P6HUVCondCgP6S3:35）逐字，结论多 D2 / D1 两合取（常数 `Ctime′`）：
-D2 ⇐ hgood 时间分量 + `hclosC` 同 slab seed closure（与梯度合取同法）；D1 ⇐ hgood 时间分量 + **`hstaySlC`**
-（= SLTPROD `hstaySl`（P6SP:262）的体，经 prefix → full-history trace 转写、incoming 度量形，`q := Cg·R n`、
-`c := c⋆`、`U := Rad` 球，加 `hclosC` 的同一条件前缀；lead 08:0x 裁定为既有 binder 的条件形）。
-**本件不生产 `hclosC` / `hstaySlC`**：前者 = B2，后者 = U 点短深度跨 surgery stay（见 G3 核查）。 -/
 theorem ObservedHistory.hUVC_of_selection_Cg_local_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -1047,12 +1009,6 @@ theorem ObservedHistory.hUVC_of_selection_Cg_local_P6SD {eps C1' C2' : ℝ} {Cti
       (R n) (L n) (hgood n) i v' hv'.1 hv'.2 ha (hv'v.le.trans hvσ) hLτ h1' h2' _
       (hst' i first hf hij z hz Btr v' hv' hBv' hg hRx h1' h2') hRx.le
 
-/-- **L7 event 支 `hbcadC` producer，局部孪生（`_P6SD`，PROVISIONAL[`hclosC`, `hstaySlC`, `hdistQC`,
-`hslabK`@天花板]）**：DEPTH3 `hbcadC_of_hclosC_P6DP3`（P6HbcadCCondP6DP3:508）逐字，改动：`hqR` → `hRn1`
-（**无 `Q n ≤ R n`**）；`hslabK` 常数 `Ctime` → `Ctime′`（与 hgood 同一常数；selection 的 `Ctime ≤ Ctime′`
-⇒ 天花板供给可单调放大）；加 `hstaySlC`；= L6 ∘ L5。`hslabK` 只经 CWP 支消费，阈值 `Q n` 只受
-`hscaleK`（`(n+1)·max(n+1, Q n) ≤ scale`）约束，取 `Q n := max(n+1, ρ̃(σ n)⁻²)` 即天花板阈值（cap 输入，
-(α′) / HNOT 前缀 Dt 形；`hscaleK` ⇐ (SEP-ρ⁺)，HNOT G3）。 -/
 theorem ObservedHistory.hbcadC_of_hclosC_local_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -1252,282 +1208,4 @@ theorem ObservedHistory.hbcadC_of_hclosC_local_P6SD
     Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR hclosC
     hstaySlC
 
-/-- **consumer（期 4 调用形，`_P6SD`）**：L7 的输出逐字付 κ 条件形 driver
-`exists_subseq_forall_depthExtendable_kappaC_P6KA` 的 `hbcadC` 槽（= DEPTH4A G2 driver 的 hbcadC 槽，
-DEPTH3 E3 的孪生：`hqR` → `hRn1`、加 `hstaySlC`、`hslabK` 常数 `Ctime′`）；driver 其余前提原样。 -/
-example
-    {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
-    {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
-    (htj : ∀ n, t n < (K n).time (j n).succ)
-    {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
-    {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
-    (recordsF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
-    {a₀ : ℕ → ℝ}
-    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
-      -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x)
-    (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
-    (hδF : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      (pF n).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
-    (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
-    (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius)
-    (hord : ∀ n : ℕ, n + 2 ≤ (p n).modelOrder)
-    (hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
-      ((recordsK n i hi).static b).neck.scale)
-    (hbirthA : ∀ᶠ n in atTop, ∀ i hi b,
-      1 ≤ a₀ n * ((recordsK n i hi).static b).neck.scale)
-    (hpinchK0 : ∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
-      ((K n).toHistory.event i).incoming.flow
-      (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀ n)) phi)
-    (hslabK : ∀ n, (K n).EventSlabsDerivative Ctime' (Q n) (Fin.last (K n).eventCount))
-    (Kh : ℕ → ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
-    (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
-    (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (hRn1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
-    (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n)
-    (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
-    (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    (ρV : ℕ → ℝ) (hρV : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop)
-    (hdistQC : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
-      (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
-        (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (D / Real.sqrt (R n)),
-      ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
-        (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
-          ((Kh n).activeStage_mono hvs) x,
-        riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
-              ((Kh n).activeStage_mono (hvs.trans (hsT n))))
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
-    (hC2 : 0 ≤ C2) {Aκ : ℝ} (r : ℕ → ℝ)
-    (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
-      (σ n : ℝ) - L n ^ 2 / R n ≤ (v : ℝ) →
-      ∀ z : ((Kh n).stageAt v).Carrier,
-        riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
-              ((Kh n).activeStage_mono (hvs.trans (hsT n)))) z ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) →
-        Cg * R n ≤ metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
-        (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime' v z)
-    (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
-    (hdistσ : ∀ᶠ n in atTop,
-      riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-          ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-            ((Kh n).activeStage_mono (hsT n))) (y n) +
-        ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) ≤ ENNReal.ofReal (Aκ * r n))
-    (hκR : ∀ᶠ n in atTop, ∀ (j : Fin (Kh n).eventCount) (c : ((Kh n).stage j.castSucc).Carrier)
-      (U : Set ((Kh n).stage j.castSucc).Carrier) (a t ρU : ℝ),
-      (Tn n : ℝ) - r n ^ 2 / 2 ≤ a → t ≤ (Tn n : ℝ) →
-      (∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
-        (Kh n).time j.castSucc < τ → (τ : ℝ) < (Kh n).time j.succ →
-        ∀ z ∈ U, ∀ zz cc : ((Kh n).stageAt τ).Carrier, HEq zz z → HEq cc c →
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) cc zz <
-            ENNReal.ofReal ρU) →
-      (∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
-        (Kh n).time j.castSucc < τ → (τ : ℝ) < (Kh n).time j.succ →
-        ∀ (hav : aSeed n ≤ τ) (hvt : τ ≤ Tn n), ∀ cc : ((Kh n).stageAt τ).Carrier, HEq cc c →
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
-              ((seedTrace n).point ((Kh n).activeStage τ) ((Kh n).activeStage_mono hav)
-                ((Kh n).activeStage_mono hvt)) cc + ENNReal.ofReal ρU ≤
-            ENNReal.ofReal (Aκ * r n)) →
-      ∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
-        (Kh n).time j.castSucc < τ → (τ : ℝ) < (Kh n).time j.succ →
-        ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
-        ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
-          ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
-              ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
-              (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))
-    (hclosC : ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
-      ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
-      (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
-        (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
-        v < (Kh n).time j'.succ → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
-      ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (Dw / Real.sqrt (R n)),
-      ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
-      ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
-        (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
-            ((seedTrace n).point j'.castSucc h1 h2) w ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
-            (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
-        R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-        ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
-            (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
-        ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
-          (Kh n).time j'.castSucc < τ →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
-              ((seedTrace n).point j'.castSucc h1 h2) x ≤
-            riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-                ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                  ((Kh n).activeStage_mono (hsT n))) (y n) +
-              ENNReal.ofReal (L n / Real.sqrt (R n)))
-    (hstaySlC : ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
-      ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
-      (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
-        (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
-        v < (Kh n).time j'.succ → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
-      ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (Dw / Real.sqrt (R n)),
-      ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-        (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
-      ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
-        (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
-            ((seedTrace n).point j'.castSucc h1 h2) w ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
-            (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
-        R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-        ∀ (i : Fin (Kh n).eventCount) (first : Fin ((Kh n).eventCount + 1))
-          (hf : first ≤ i.castSucc) (hij : i.castSucc < j'.castSucc),
-        ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
-            (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
-        ∀ Btr : BackwardPointTrace (Kh n) first j'.castSucc (hf.trans hij.le) z,
-        ∀ v' ∈ Ioo ((Kh n).time i.castSucc) ((Kh n).time i.succ),
-        v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
-        (v - v') * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v z) ≤
-          1 / (2 * max (Ctime' : ℝ) 1) →
-        Cg * R n < ((Kh n).event i).incoming.flow.scalar v' (Btr.point i.castSucc hf hij.le) →
-        ∀ (h1' : (Kh n).activeStage (aSeed n) ≤ i.castSucc)
-          (h2' : i.castSucc ≤ (Kh n).activeStage (Tn n)),
-          riemannianEDistOf (((Kh n).event i).incoming.flow.base.metric v')
-              ((seedTrace n).point i.castSucc h1' h2') (Btr.point i.castSucc hf hij.le) ≤
-            riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-                ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                  ((Kh n).activeStage_mono (hsT n))) (y n) +
-              ENNReal.ofReal (L n / Real.sqrt (R n)))
-    (hRlim : Tendsto R atTop atTop) {Cst : ℝ≥0}
-    (hsurvive : ∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
-      ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
-        (∀ z ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-            (A / Real.sqrt (R n)),
-          metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) z ≤ Q * R n) →
-        (Kh n).isTracedRegion (σ n) (y n) (A / Real.sqrt (R n)) (T / R n) (K * R n))
-    (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (A / Real.sqrt (R n)),
-        metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) z ≤ Q * R n)
-    (hextend : ∀ ψ : ℕ → ℕ, StrictMono ψ → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
-      (∀ T : ℝ, 0 < T → T < Tstar → ObservedHistory.DepthExtendable Kh σ y R ψ T) →
-      (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
-      ∀ x ∈ riemannianBallOf ((Kh (ψ i)).stageMetric
-          ((Kh (ψ i)).activeStage (σ (ψ i))) (σ (ψ i))) (y (ψ i))
-          (A / Real.sqrt (R (ψ i))),
-      ∀ (w : Icc (0 : ℝ) (Kh (ψ i)).horizon),
-        (w : ℝ) = σ (ψ i) - T' / R (ψ i) →
-      ∀ (hwt : w ≤ σ (ψ i))
-        (Bt : BackwardPointTrace (Kh (ψ i)) ((Kh (ψ i)).activeStage w)
-          ((Kh (ψ i)).activeStage (σ (ψ i)))
-          ((Kh (ψ i)).activeStage_mono hwt) x),
-        metricScalarAt ((Kh (ψ i)).stageMetric ((Kh (ψ i)).activeStage w) w)
-          (Bt.point ((Kh (ψ i)).activeStage w) le_rfl
-            ((Kh (ψ i)).activeStage_mono hwt)) ≤
-          M * R (ψ i)) →
-      ObservedHistory.DepthExtendable Kh σ y R ψ (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))))
-    {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
-    (hseed : ∀ᶠ n in atTop,
-        ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
-            ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-            (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-              (r₀ / Real.sqrt (R n))))
-    {κd : ℝ} (hκd : 0 < κd) (ρnc : ℕ → ℝ)
-    (hradii : Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop)
-    (hkappaC : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
-        (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
-          (T / R n) (K * R n)) → ∀ᶠ n in map φ atTop,
-        ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-            (D / Real.sqrt (R n)),
-        ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
-          ((Kh n).activeStage_mono hvt) x,
-        ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc n →
-          (Kh n).isParabolicallyRmControlledBall v
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) r'' →
-          ENNReal.ofReal (κd * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((Kh n).stageMetric ((Kh n).activeStage v) v)
-              (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) r'')
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
-    (hpinch : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
-        ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-            (D / Real.sqrt (R n)),
-        ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
-          ((Kh n).activeStage_mono hvt) x,
-          curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
-            (metricAlgebraicCurvatureTensorAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-              (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))
-            (Phi (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-              (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))))
-    {εd : ℝ} (hεd : 0 < εd) (hεXd : εd ≤ crossingWindowNeckAccuracy.{u})
-    (hεNd : εd ≤ crossingNeckAccuracy.{u}) {C1s C2s Cs : ℝ}
-    {qs : ℕ → ℝ} (hqs : ∀ n, qs n ≤ Cs * R n)
-    (hwitC : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
-        (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
-          (T / R n) (K * R n)) → ∀ᶠ n in map φ atTop,
-        ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-            (D / Real.sqrt (R n)),
-        ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-        (v : ℝ) < σ n → (Kh n).time ((Kh n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
-          ((Kh n).activeStage_mono hvt) x,
-          qs n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-          ∃ Wt : SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) εd C1s C2s
-              (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
-            Wt.capTubeHasNeckChart εd)
-    {Ctimed : ℝ≥0} {Cq : ℝ} {qcan : ℕ → ℝ} (hqcan : ∀ n, qcan n ≤ Cq * R n)
-    (hderivC : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
-        (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
-          (T / R n) (K * R n)) → ∀ᶠ n in map φ atTop,
-        ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-            (D / Real.sqrt (R n)),
-        ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-        (v : ℝ) < σ n → (Kh n).time ((Kh n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
-          ((Kh n).activeStage_mono hvt) x,
-          qcan n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-          |derivWithin (fun v' => metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v')
-              (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))
-            (Iic (v : ℝ)) v| ≤
-            Ctimed * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-              (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R ψ T := by
-  refine ObservedHistory.exists_subseq_forall_depthExtendable_kappaC_P6KA Kh σ y R hRpos hRlim
-    hsurvive hanchor0 hextend hr₀ hw hseed hκd ρnc hradii hkappaC hPhi hpinch hεd hεXd hεNd hqs
-    hwitC hqcan hderivC ?_
-  exact ObservedHistory.hbcadC_of_hclosC_local_P6SD hεle hκ hphi hCg htj recordsF hHI hcanK hδF
-    hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed haT hsT
-    has pT seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR hclosC hstaySlC
-
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
 
-/-!
-Actual velocity lifts agree with native maximal flow on their entire open geodesic interval.
-The translated interval includes backward birth times without assuming completeness or exit data.
--/
-
 set_option autoImplicit false
 
 noncomputable section

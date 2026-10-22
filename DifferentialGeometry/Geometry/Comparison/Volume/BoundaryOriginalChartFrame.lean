@@ -27,9 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem originalChartFrame_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
 omit [CompleteSpace E] in
-/-- The original interior chart is a genuine local isometry into the complete pole chart
-metric; injectivity on the chart domain upgrades it to the partial isometry used for frame
-transport. -/
 theorem boundaryOriginal_chart_partial_isometry
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -102,8 +99,6 @@ variable {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
   [IsManifold 𝓘(ℝ, E₂) ∞ M₂] [T2Space M₂]
 
 omit [I₁.Boundaryless] in
-/-- A metric-preserving partial diffeomorphism has the corresponding inverse metric identity
-on its open source and image, with the genuine inverse differential. -/
 theorem partialIsometry_inverse_inner_on_opens
     (g : SmoothRiemannianMetric I₁ M₁)
     (h : SmoothRiemannianMetric 𝓘(ℝ, E₂) M₂)
@@ -169,8 +164,6 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
   [IsManifold I₂ ∞ M₂] [T2Space M₂]
 
-/-- Parallel fields transfer through a partial local isometry by the actual Levi-Civita
-connection naturality law. -/
 theorem partialIsometry_preserves_parallel
     (g : SmoothRiemannianMetric I₁ M₁) (h : SmoothRiemannianMetric I₂ M₂)
     (Φ : PartialDiffeomorph I₁ I₂ M₁ M₂ ∞)

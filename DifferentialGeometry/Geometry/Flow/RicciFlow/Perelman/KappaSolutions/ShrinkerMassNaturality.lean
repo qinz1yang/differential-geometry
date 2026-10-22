@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -18,4 +18,4 @@ theorem normalizedShrinkerMass_transContinuousLinearEquiv
   rw [← e.toLinearEquiv.finrank_eq,
     DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_transContinuousLinearEquiv]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

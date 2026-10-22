@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorSecond
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteNoJ10FullP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteBridgeP6JA
 
-/-!
-# J10GEN2A G4：ANCHOR5 `hdepthA` 槽的 late_cond event 版去 J10（O-CH11-J10GEN2A，后缀 `_P6JA`）
-
-lead 23:0x 裁定（经 ANCHOR5 转）：`hdepth_toHistory_eventSlab_P6AN2`（`P6AnchorSecondP6AN2.lean:826`，底层旧
-driver `exists_subseq_htraced_extendAt_late_cond_P6CD`，
-J10 用点 :147/:151/:152–163 + `hqR` 透传）的无 J10 版。
-* 删 `hqR`（:860）；结论逐字（`∀ φ ↑, ∃ ψ ↑, ∀ T > 0, DepthExtendable Kh σ y R (φ ∘ ψ) T`）；
-* driver 换 `kRouteHICond_noJ10_full_P6JA`（lateHI 形）：late_cond 数据就地转成 lateHI 数据——`a₀ n := a₀`，
-  `hbirthA` ⇐ `hscale`（`(n+1)·qcan ≥ (n+1)²`）+ `0 < a₀`，窗口 pinching ⇐ 整 slab pinching
-  （`phiAlmostNonnegative_mono_P6N`）；
-* 新 binder（加在结论 `∀ φ` 之前）= full driver 族：`hR hRlim`、E 对象、K seed + `hgood` + `hdistC`、
-  E seed 兼容 `haa`（`aSeed ≤ aE`）/ `hseedC`、J10WIRE (B) 族 + `hsepX` + `hfinX`；
-* 证明 = AN2 遗传重索引（schedule 前提逐字）+ 新族沿 `φ` 复合（条件形取 `φ ∘ φ'`，`haccX` 用 `n ≤ φ n`）。
-final 支（AN2:1474）未做，登记 J10GEN3。由 build-logs/scratch/O-CH11-J10GEN2A/gen_f.py 生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,20 +10,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **G4（`_P6JA`，PROVISIONAL：E seed 兼容 / J10WIRE (B) 族 / `hsepX` / `hfinX`）**：
-`hdepth_toHistory_eventSlab_P6AN2` 的无 J10 孪生（无 `hqR`），结论逐字 = ANCHOR5 `hdepthA` 槽（event 支）
-在 supplies 固定后的形。 -/
 theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -217,7 +198,7 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
       {rX : ℝ} →
       (hC2G : 0 ≤ C2G) →
       (hrX : 0 < rX) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
       (hclock : ∀ n, (aE n : ℝ) = (TnE n : ℝ) - rX ^ 2) →
       (a₀X : ℕ → ℝ) →
       (ha₀X : ∀ n, 0 ≤ a₀X n) →
@@ -256,7 +237,6 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
   obtain rfl := eq_of_heq hts'
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hφn := natCast_le_strictMono_P6AN2 hφ
-  -- schedule 重索引（AN2 逐字）
   have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧
@@ -277,7 +257,6 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
     linarith [hθcap (φ n)]
   have haccX' : ∀ n : ℕ, (qX (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) := fun n =>
     (haccX (φ n)).trans (one_div_le_one_div_of_le (by positivity) (by linarith [hφn n]))
-  -- late_cond → lateHI 数据：`hbirthA` ⇐ hscale + `0 < a₀`；窗口 pinching ⇐ 整 slab pinching
   have hbirthA' : ∀ᶠ n in atTop, ∀ i hi b,
       1 ≤ a₀ * ((records (φ n) i hi).static b).neck.scale := by
     filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop (1 / a₀)] with n hn i hi b
@@ -299,7 +278,6 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
     ⟨fun i => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N ((hpinch (φ n)).1 i)
         inter_subset_left,
       RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch (φ n)).2 inter_subset_left⟩
-  -- E 层（沿 φ）
   let Hs' : ℕ → ObservedHistory.{u} := fun n =>
     ((K (φ n)).eventPrefix (j (φ n)) (t (φ n)) (hjt (φ n)) (htj (φ n))).toHistory
   let ts' : ∀ n, Icc (0 : ℝ) (Hs' n).horizon := fun n =>
@@ -358,4 +336,4 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

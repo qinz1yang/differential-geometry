@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSharedEndOBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimPieceExit74
 
-/-!
-# The end data `ArcEnds74` of a slim arc piece, with the defining function exposed as `e ∘ f₃`
-(lane S-BD2d2, suffix `_OBDd`), group G10e
-
-Lane O-BD1 (by S-BD2d2), hlift, `SlimCutPieces74`. Boundary twin of `arcEnds_of_sets74` /
-`slim_arcEnds_of_product74` (closed route), built END BY END:
-
-* an end `b` whose end value `γ (iccEnd b)` is a face point (`f₃(∂M₁ ∩ X₃)`) is SHARED: its slice
-  (the whole fibre `X₃ ∩ f₃⁻¹{y}`, preconnected) is the `neighbourSet` of a neighbour face (the
-  hypothesis `hface`, supplied by `exists_neighbourFace_of_face_OBDd`);
-* any other end is FREE: `exists_freeEnd_OBDd` gives `fn = a ∘ f₃` with `a` smooth on the whole
-  ambient base space (the descended defining function).
-
-`BoundaryGaf02ChainE.exists_arcEnds_OBDd`: the `ArcEnds74` with the two exposed clauses
-(`rel3`-style, as `exists_slimExit_rel3_OCL`): for a free end `fn b = a ∘ f₃`, `a` smooth; and the
-end is free iff the end value is not a face point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -59,10 +41,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The end data of a slim arc piece**: for the piece `X₃ ∩ f₃⁻¹(γ [0, 1])` with whole
-preconnected end slices `X₃ ∩ f₃⁻¹{γ (iccEnd b)}`, an `ArcEnds74` whose free ends have defining
-function `a ∘ f₃` (`a` smooth on the ambient base space) and whose free ends are exactly those
-whose end value is not a face point. -/
 theorem exists_arcEnds_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))

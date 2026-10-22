@@ -5,23 +5,6 @@ import DifferentialGeometry.Geometry.Metric.LengthPerturbation
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 
-/-!
-# Route W, IMS06′ 的 neck band 估计（S-W-NECK G2，后缀 `_NK`）
-
-从 `NormalizedNeck h δ k`（`δ`-neck：scalar-one 归一化、`C^k`-`δ`-接近标准圆柱 `S² × ℝ`）推出
-band `{|z| < 20}` 上的两个估计：
-
-* `1/2 ≤ metricScalarAt`：`C²` 闭近（`k ≥ 2`）⇒ 圆柱 scalar `1` 的扰动 `|R − 1| ≤ 4323 δ`
-  （`abs_scalar_curvature_restricted_roundCylinder_sub_one_le`），`δ ≤ 1/8646` 时 `R ≥ 1/2`；
-  不需要曲率收敛定理。
-* `(dz w)^2 ≤ 4 g(w, w)`：度量分量的 `C⁰` 闭近 `g ≥ (1 − δ) g₀`，`dz² ≤ g₀`。
-
-度量取 scalar-one 归一化 `scaleMetric N.scale h`（`R = 1` 在 neck 中心）。IAU02 的 δ-neck 的
-`δ < δ*` 对应 `η₀ = 1/8646`（只需 `k ≥ 2`），band 取 neck 自己的坐标 `|z| < 20 ≤ δ⁻¹`。
-`height_NK` 是 `range chart` 上的高度坐标（其余处取 `0`），band 的闭包仍在 `range chart` 内
-（`{|z| ≤ 20}` 的像紧），供 G3 的 first-exit 论证使用。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
@@ -30,7 +13,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
@@ -122,7 +105,6 @@ theorem NormalizedNeck.metricScalarAt_chart_NK (N : NormalizedNeck h δ k) (x : 
   rw [N.normalizedMetric_eq_localPull_NK, metricScalarAt_localPullMetric_scaleMetric,
     metricScalarAt_scaleMetric]
 
-/-- neck 的高度坐标 `z : M → ℝ`（`chart` 像上取圆柱 `S² × ℝ` 的 ℝ 分量，其余处取 `0`）。 -/
 def NormalizedNeck.height_NK (N : NormalizedNeck h δ k) : M → ℝ :=
   Subtype.val.extend (fun y : N.cylindricalChart.target =>
     (N.cylindricalChart.chart.symm y :
@@ -239,9 +221,6 @@ theorem NormalizedNeck.height_dz_sq_le_NK (N : NormalizedNeck h δ k) (hk : 2 �
     ((N.dz_sq_le_NK hk hδ hx v).trans_eq (congrArg (fun a : ℝ => 4 * a) hmetric))
 
 omit [SigmaCompactSpace M] in
-/-- **IMS06′ 的 band 估计（G2）**：`k ≥ 2`、`δ ≤ 1/8646`（于是 `20 ≤ δ⁻¹`）的 `NormalizedNeck`
-给出开集 `range chart`、其上的光滑高度 `height_NK`，band `{|z| < 20}` 的闭包仍在 `range chart` 内，
-且在 band 上（对 scalar-one 归一化度量 `scaleMetric N.scale h`）`R ≥ 1/2`、`|dz|² ≤ 4 g`。 -/
 theorem NormalizedNeck.band_estimates_NK (N : NormalizedNeck h δ k) (hk : 2 ≤ k)
     (hδ : δ ≤ 1 / 8646) :
     IsOpen (Set.range (N.chart : neckBuffer δ → M)) ∧
@@ -269,7 +248,6 @@ theorem NormalizedNeck.band_estimates_NK (N : NormalizedNeck h δ k) (hk : 2 ≤
     exact N.height_dz_sq_le_NK hk (by linarith) h20 hp hz w
 
 omit [SigmaCompactSpace M] in
-/-- 同一个 η₀ 的存在形式（IAU02 的 `δ < δ*` 对应）：`η₀ = 1/8646`，`k ≥ 2`。 -/
 theorem exists_eta_band_estimates_NK :
     ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
       (N : NormalizedNeck h δ k), 2 ≤ k → δ < η₀ →
@@ -286,7 +264,6 @@ theorem exists_eta_band_estimates_NK :
   ⟨1 / 8646, by norm_num, fun N hk hδ => N.band_estimates_NK hk hδ.le⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- consumer：band 估计的平方形式给出 `|dz w| ≤ 2 √(g w w)`（路径长度引理用的 Lipschitz 形式）。 -/
 theorem abs_mfderiv_height_le_NK {g : SmoothRiemannianMetric ThreeModel M} (Z : M → ℝ) {p : M}
     (hdz : ∀ w : TangentSpace ThreeModel p,
       (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ 4 * g.inner p w w)
@@ -297,4 +274,4 @@ theorem abs_mfderiv_height_le_NK {g : SmoothRiemannianMetric ThreeModel M} (Z : 
   rw [← sq_le_sq₀ (abs_nonneg _) (by positivity), sq_abs, mul_pow, Real.sq_sqrt h0]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

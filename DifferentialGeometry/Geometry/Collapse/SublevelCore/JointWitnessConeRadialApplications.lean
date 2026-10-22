@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScaleApplications
 
-/-!
-# Consumer of LC57 (1)–(2): a compact nonnegatively curved model and its constant sequence
-
-For a compact Riemannian manifold `(N, g)` with `sec ≥ 0` (complete, its distance realizing the
-`g`-length distance), the constant sequence with the point cone (LC21 for compact manifolds,
-`exists_riemannian_point_cone_of_compactSpace`), `H_i = i + 1` and LC57 (1)–(2) give `R₀` such
-that at every scale `R ≥ R₀` there are a Kleiner–Lott `δ`-map of `(N, R⁻¹ d, n)` to the point and
-an LC30 radial function `η` with value error `e`, `η n = 0`, whose LC31 cutoff is smooth.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +9,7 @@ open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -30,9 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer of `exists_scale_eventually_cone_radial_witnesses`.** A compact model with
-`sec ≥ 0`, as its own constant sequence: at every scale `R ≥ R₀`, a Kleiner–Lott `δ`-map to the
-point and an LC30 function with value error `e`, vanishing at `n`, with smooth LC31 cutoff. -/
 theorem compact_nonneg_cone_radial_witnesses {N : Type*} [mN : MetricSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [SigmaCompactSpace N] [CompleteSpace N] [CompactSpace N]
     (g : SmoothRiemannianMetric I N)
@@ -48,10 +35,6 @@ theorem compact_nonneg_cone_radial_witnesses {N : Type*} [mN : MetricSpace N] [C
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
   obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_cone_radial_witnesses (M := fun _ : ℕ => N)
     (fun _ => g) (fun _ => hmetric) (pointedGHConverges_const n) RadialConeData.punit
-    -- LC21 for compact manifolds in the Kleiner–Lott form the cone hypothesis needs: this is the
-    -- cone component of `exists_riemannian_point_cone_of_compactSpace` (the LC21 statement for
-    -- compact manifolds), which that lemma itself obtains from
-    -- `exists_kleinerLottApprox_rescale_point_of_compactSpace`.
     (fun τ hτ hτ1 => exists_kleinerLottApprox_rescale_point_of_compactSpace n hτ hτ1)
     (fun i : ℕ => (i : ℝ) + 1) hHb
     (fun _ y _ => (hsec y).mono (neg_nonpos.mpr (sq_nonneg _)))

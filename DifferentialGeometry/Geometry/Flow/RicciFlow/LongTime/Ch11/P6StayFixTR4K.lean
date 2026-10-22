@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StayTRpcP6KA
 
-/-!
-# R4KAP G1：固定 `t` 的跨 slab stay（`hstopE_body_deep_pc_P6KA` 的固定 t 孪生，后缀 `_R4K`）
-
-`hstopE_body_deep_pc_P6KA` 的 `∀ᶠ t ↑ σ` 只来自 (a) `surgery_no_shortcut_C11D` 的平移界（δ = L/(2√R)）
-与 (b) `σ − ¾L²/R < t < time i⁺`、`time i⁻ < t`——都不依赖 `(T, ρb, K, ℓ, β)`。本孪生把 `t` 固定：
-(a) 换成前提 `hdy`（d_t(O, y′) ≤ d_σ(O, y) + L/(2√R)；R4 中心由 E2a′ 的 hcompR 付），(b) 换成三条点态
-前提；端点球界 / 格点界 `hbt` / `hgt` 由 `∀ᶠ t` 内蕴含改为点态前提。去掉 (a) 后 `hscale` 只在
-`hprotC_scalC_CXJP` 处用、且只需 `a < time e.succ`，故收窄到窗口事件 `Tlo < time e.succ`（`Tlo ≤ t − T/R`）。
-其余证明逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,25 +7,24 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **固定 `t` 的 stay 体（`_R4K`，PROVED）**：见模块文档。 -/
 theorem hstopE_body_deep_fixT_R4K :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ ρb β : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) (H : ObservedHistory.{u}) (_ : KH.toHistory = H)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -240,11 +228,6 @@ theorem hstopE_body_deep_fixT_R4K :
     div_le_div_of_nonneg_right (by linarith only [hL]) hsR.le
   exact hres.le.trans ((add_le_add hdy (ENNReal.ofReal_le_ofReal hq)).trans (le_of_eq (hsum _)))
 
-/-- consumer。 -/
-example : True := by
-  have := hstopE_body_deep_fixT_R4K.{0}
-  trivial
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,28 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
 
-/-!
-# The domain of the cone-fold descent
-
-For the one-cone shape (`θ₂ = 0`, `θ₁ p = π`) the descent domain is built from five open patches
-of the upper half-plane: the open triangle `patchInt`, a `σ₀`-stable band `patchZero` about wall 0
-(inside `V 0` and the region where the fibre phase is `1`), a `σ₁`-stable band `patchOne` about
-wall 1 and a `σ₂`-stable band `patchTwo` about wall 2 (inside `V i` and the region where the phase
-is `unitOf ω ^ q`), and the disc `patchDisc = {‖ω_v‖ < r}` about the apex, on which `f` is the
-branched model, the phase is `unitOf ω ^ q` and `Re z > 0` (`discRadius`). Their union `patches`
-contains the closed triangle (`triangle_subset_patches`); `descentBase` adds the mirror image under
-`σ₀`, and `descentDomain` is its preimage in the log coordinates of `ModelCoordinates`. Off the
-disc, every point of `patches` with `Re z ≥ 0` lies in `U`, is not the apex, and `f` maps it into
-the filled base minus the cone point (`patches_good`): it lies in the triangle or is reflected
-into it by `σ₁`, `σ₂` inside `V 1`, `V 2`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -578,4 +562,4 @@ theorem patches_good (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ D.patches c hθ)
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

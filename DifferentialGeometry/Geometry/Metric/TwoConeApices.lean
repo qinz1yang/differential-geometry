@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
@@ -38,7 +38,6 @@ theorem two_apex_cross_dist {q : X} (K : RadialConeData q) (hpq : p ≠ q)
   rw [hh]
   field_simp
   ring
-
 
 def twoApexLine {q : X} (K : RadialConeData q) (r : ℝ) : X :=
   if 0 ≤ r then H.unitRay q r.toNNReal
@@ -103,4 +102,4 @@ theorem exists_line_through_two_apices (H : RadialConeData p) {q : X} (K : Radia
     H.twoApexLine_through K hpq⟩
 
 end RadialConeData
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

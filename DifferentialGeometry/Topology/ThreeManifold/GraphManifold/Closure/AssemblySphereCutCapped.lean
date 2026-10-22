@@ -3,59 +3,24 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
 
-/-!
-# Chapter-14 assembly, L2-relative: the cut-and-capped data of one sphere seam
-
-Lane ASM-L2 (design `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`, §3
-L2-relative; V2 statements `build-logs/scratch/ASM-FIX/AssemblyInterfacesV2.lean:531–537, 867–904`,
-review item 6, disposition D9).
-
-* `PreservesOrientationAt`: the pointwise orientation clause of
-  `RawGraphPresentation.quotient_oriented` for a map between two carriers (V2 §2, verbatim).
-* `SphereCutCapped` (V2, verbatim): the outputs of `exists_sphereCutCarrier`
-  (`SphereCutCarrier.lean:2512`) INCLUDING `kind`, `surjective` and the pointwise orientation
-  `oriented` of the fold, plus a relative capping.
-* `exists_sphereCutCapped` (producer adapter): `exists_sphereCutCarrier` and
-  `exists_relativeSphereCapping` (`SphereCapCapping.lean:82`).
-* `SphereCutCapped.components_count`: the capped carrier of a connected `W` has one or two
-  components. The map sending a cut sphere to the component containing its cap is onto: otherwise
-  the preimage `U` of a missed component under the core is clopen and contains no point of the cut
-  spheres, so by `fold_eq_iff` the images of `U` and of its complement are disjoint closed sets
-  covering `W`; connectedness of `W` empties `U`, and the caps (connected, attached to the cut
-  spheres) give the contradiction.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The pointwise orientation clause of `RawGraphPresentation.quotient_oriented`
-(`Presentation.lean:119–125`), for a map between two carriers. -/
 def PreservesOrientationAt {X Y : CompactCarrier.{u}} (f : X.Carrier → Y.Carrier)
     (x : X.Carrier) : Prop :=
   ∃ L : TangentSpace X.model x ≃ₗ[ℝ] TangentSpace Y.model (f x),
     (∀ v, L v = mfderiv X.model Y.model f x v) ∧
     Orientation.map (Fin 3) L (X.orientation.orientation x) = Y.orientation.orientation (f x)
 
-/-- **V2 (review item 6, D9): the cut-and-capped data of one interior sphere seam.** Exactly the
-outputs of `exists_sphereCutCarrier` (`Closure/SphereCutCarrier.lean:2512`) INCLUDING the three that
-V1 dropped — `kind`, `surjective` and the pointwise orientation `oriented` of the fold (smoothness
-plus exact set fibres do not give a smooth local inverse: a local `x ↦ x³`-type injection away from
-all collars keeps every V1 hypothesis) — and a relative capping (`exists_relativeSphereCapping`,
-`Closure/SphereCapCapping.lean:82`). Fields are data and equalities.
-
-Deviation from the V2 text (no loss of content): the V2 field `fold_eq_iff` (an iff) is replaced by
-its forward half `fold_eq`, because the projection of an iff field always has the structure as an
-explicit variable on both sides and fails the `explicitVarsOfIff` linter. The backward half follows
-from `spheres` at `s = 0`; the full V2 iff is the theorem `SphereCutCapped.fold_eq_iff` below. -/
 structure SphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : ℕ}
     (E : BoundaryTori W n) where
   C : CompactCarrier.{u}
@@ -70,7 +35,7 @@ structure SphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : ℕ}
   tori : ∀ i p, p ∈ halfCollarSource →
     fold (B.tori.collar (Fin.cast hn.symm i) p) = E.collar i p
   spheres : ∀ i z s (hs0 : 0 ≤ s), s < 1 →
-    fold (B.sphere (Fin.cast h2.symm i) (z, halfPoint s hs0)) =
+    fold (B.sphere (Fin.cast h2.symm i) (z, halfSpacePoint s hs0)) =
       S.collar (z, if i.val = 0 then s else -s)
   fold_eq : ∀ {x y}, fold x = fold y → x = y ∨ ∃ z,
     (x = B.sphere (Fin.cast h2.symm 0) (z, halfZero) ∧
@@ -80,8 +45,6 @@ structure SphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : ℕ}
   Q : CompactCarrier.{u}
   capping : RelativeSphereCapping C Q B
 
-/-- Producer adapter of `SphereCutCapped` (from `exists_sphereCutCarrier` and
-`exists_relativeSphereCapping`; no new mathematics). -/
 theorem exists_sphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : ℕ}
     (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
     (havoid : ∀ i, Disjoint (E.collar i).target S.collar.target) :
@@ -91,8 +54,6 @@ theorem exists_sphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : 
   obtain ⟨Q, ⟨K⟩⟩ := exists_relativeSphereCapping C B
   exact ⟨⟨C, B, hn, h2, fold, hk, hsm, hsurj, ho, ht, hf, fun {x y} h => (hrel x y).mp h, Q, K⟩⟩
 
-/-- The V2 field `fold_eq_iff` of `SphereCutCapped`: the forward half is the field `fold_eq`, the
-backward half is the collar equality `spheres` at `s = 0`. -/
 theorem SphereCutCapped.fold_eq_iff {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ}
     {E : BoundaryTori W n} {X : SphereCutCapped W S E} {x y : X.C.Carrier} :
     X.fold x = X.fold y ↔ x = y ∨ ∃ z,
@@ -103,22 +64,20 @@ theorem SphereCutCapped.fold_eq_iff {W : CompactCarrier.{u}} {S : SphereSeam W} 
   refine ⟨X.fold_eq, ?_⟩
   have h0 : ∀ z, X.fold (X.B.sphere (Fin.cast X.h2.symm 0) (z, halfZero)) = S.collar (z, 0) := by
     intro z
-    rw [show halfZero = halfPoint 0 le_rfl from rfl, X.spheres 0 z 0 le_rfl zero_lt_one]
+    rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, X.spheres 0 z 0 le_rfl zero_lt_one]
     simp
   have h1 : ∀ z, X.fold (X.B.sphere (Fin.cast X.h2.symm 1) (z, halfZero)) = S.collar (z, 0) := by
     intro z
-    rw [show halfZero = halfPoint 0 le_rfl from rfl, X.spheres 1 z 0 le_rfl zero_lt_one]
+    rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, X.spheres 1 z 0 le_rfl zero_lt_one]
     simp
   rintro (rfl | ⟨z, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩)
   · rfl
   · rw [h0, h1]
   · rw [h0, h1]
 
-/-- The standard two-sphere of the closure files is connected. -/
 theorem closureSphere_connectedSpace : ConnectedSpace ClosureSphere.{u} :=
   Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
-/-- The closed unit `3`-cell is connected. -/
 theorem closedCell_three_connectedSpace : ConnectedSpace (ClosedCell 3) := by
   have hset : {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
     ext x
@@ -128,12 +87,10 @@ theorem closedCell_three_connectedSpace : ConnectedSpace (ClosedCell 3) := by
     exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
   exact isConnected_iff_connectedSpace.mp hc
 
-/-- Every point of a carrier lies in a piece of a component decomposition. -/
 theorem exists_mem_componentsPiece {Q : CompactCarrier.{u}} (DQ : Q.Components)
     (x : Q.Carrier) : ∃ i, x ∈ DQ.piece i :=
   mem_iUnion.mp (DQ.covers ▸ mem_univ x)
 
-/-- A piece of a component decomposition is clopen. -/
 theorem isClopen_componentsPiece {Q : CompactCarrier.{u}} (DQ : Q.Components)
     (i : Fin DQ.count) : IsClopen (DQ.piece i : Set Q.Carrier) :=
   ⟨DQ.closed i, (DQ.piece i).isOpen⟩
@@ -143,12 +100,10 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- The component of the capped carrier containing the capped cut sphere `j`. -/
 def spherePiece (DQ : X.Q.Components) (j : Fin X.B.sphereCount) : Fin DQ.count :=
   (exists_mem_componentsPiece DQ (X.capping.core (X.B.sphereMap j
     (@Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace))))).choose
 
-/-- The whole cut sphere `j` lies in its component. -/
 theorem sphere_mem_spherePiece (DQ : X.Q.Components) (j : Fin X.B.sphereCount)
     (z : ClosureSphere.{u}) :
     X.capping.core (X.B.sphere j (z, halfZero)) ∈ DQ.piece (X.spherePiece DQ j) := by
@@ -163,7 +118,6 @@ theorem sphere_mem_spherePiece (DQ : X.Q.Components) (j : Fin X.B.sphereCount)
     ⟨_, ⟨z₀, rfl⟩, h₀⟩
   exact hsub ⟨z, rfl⟩
 
-/-- Every component of the capped carrier contains a capped cut sphere. -/
 theorem spherePiece_surjective [ConnectedSpace W.Carrier] (DQ : X.Q.Components) :
     Surjective (X.spherePiece DQ) := by
   have := closureSphere_connectedSpace.{u}
@@ -222,7 +176,6 @@ theorem spherePiece_surjective [ConnectedSpace W.Carrier] (DQ : X.Q.Components) 
     rw [hAB] at hx₁
     exact hx₁ ⟨_, hnot j₀ z₀, rfl⟩
 
-/-- At most two components: one for each cut sphere. -/
 theorem components_count_le [ConnectedSpace W.Carrier] (DQ : X.Q.Components) :
     DQ.count ≤ 2 := by
   have h := Fintype.card_le_of_surjective (X.spherePiece DQ) (X.spherePiece_surjective DQ)
@@ -231,8 +184,6 @@ theorem components_count_le [ConnectedSpace W.Carrier] (DQ : X.Q.Components) :
 
 end SphereCutCapped
 
-/-- **V2 (review item 6, D9): one or two capped components.** The real cut of one sphere gives a
-capped carrier with one component (non-separating sphere) or two (separating sphere). -/
 theorem SphereCutCapped.components_count {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
     {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E)
     (DQ : X.Q.Components) : DQ.count = 1 ∨ DQ.count = 2 := by
@@ -240,4 +191,4 @@ theorem SphereCutCapped.components_count {W : CompactCarrier.{u}} [ConnectedSpac
   have hpos := DQ.count_pos
   omega
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

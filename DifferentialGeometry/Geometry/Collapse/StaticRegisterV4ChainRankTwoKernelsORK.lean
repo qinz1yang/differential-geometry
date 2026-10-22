@@ -1,34 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesCutOCL
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRankTwoEFE
 
-/-!
-# Draft 74, FC39 gate 1A clause (c): three kernels for `rank_two` at `D_R`
-
-Lane O-RANK2 (`_ORK`), group G1. The three pieces that bind S-EDP-FDC4's chain-level rank two
-(`edge_coord_height_surj_EFE`: `(d g_k, dT)` onto `ℝ²` at a rim point of `edgeSource_EFE`) to the
-`rank_two` field of `EdgeCutFacts74` on the closed route (edge stage `q₁ ∘ M.ψ⁻¹` on `W`):
-
-* **`rim_point_symm_ORK`** (the rim points): a point `x` of the edge source of the cut at `D_R`
-  with `T x = 4Δ` comes from a point `M.ψ⁻¹ x` of the chain's edge source `U₂ ∩ π₂E⁻¹(ratio)`
-  (the open edge base of `D_R` lies in EDP02's `B₂ = W₂ ∩ ratio`) on the rim `A/s = 4Δ`;
-* **`exists_descended_functional_W_ORK`** (the base derivative on `W`): over any open `V ⊆ W₂`, the
-  differential of `q₁ ∘ M.ψ⁻¹ : q₁⁻¹(V) → V` (model `𝓡 1`) composed with the linear functional
-  `u = ℓ_k ∘ dι` is the differential of `g_k ∘ M.ψ⁻¹` (`g_k = ℓ_k ∘ π₂E`, `ℓ_k` linear,
-  `ι : W₂ → block space` smooth); with **`edgeHeight_mfderiv_ORK`** for the height;
-* **`pair_realized_of_comp_ORK`** (the cross-model step through `ψ`): if `(d(G₁ ∘ φ), d(G₂ ∘ φ))`
-  realizes every pair of reals at `p`, then `(dG₁, dG₂)` does at `φ p` (chain rule; no inverse of
-  `dφ` is needed).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,8 +17,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Cross-model pair transfer** (chain rule): if the differentials of `f₁ = G₁ ∘ φ` and
-`f₂ = G₂ ∘ φ` realize every pair of reals at `p`, then those of `G₁, G₂` do at `q = φ p`. -/
 theorem pair_realized_of_comp_ORK {E₁ H₁ E₂ H₂ : Type*} [NormedAddCommGroup E₁]
     [NormedSpace ℝ E₁] [TopologicalSpace H₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
     [TopologicalSpace H₂] {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
@@ -94,9 +73,6 @@ section Stage
 
 variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (A : SmoothStageBases74 S)
 
-/-- **The base derivative on `W`** (descended functional): over an open `V ⊆ W₂`, the differential
-of `g_k ∘ M.ψ⁻¹` at a point of `q₁⁻¹(V)` is `u ∘ d(q₁ ∘ M.ψ⁻¹)` for a linear functional `u` on
-the tangent line of `V`. -/
 theorem exists_descended_functional_W_ORK (V : TopologicalSpace.Opens (S.edgeStage74 A).Base)
     (k : S.F.family.toLocalChartPacketsC14.edge.finite_centres.toFinset)
     (x : (S.edgeStage74 A).restrictParent V) :
@@ -161,8 +137,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- The edge height of the cut at `D_R` is the chain's global height `A/s` read through
-`M.ψ⁻¹`. -/
 theorem edgeHeight_at_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource) :
     (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x =
       S.chain.toGaf02ChainE.edgeHeightGlobal_EFE (M.ψ.symm (x : W.Carrier)) := by
@@ -170,8 +144,6 @@ theorem edgeHeight_at_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeS
   rw [S.edgeHeightW_eq_R74]
   rfl
 
-/-- **The height derivative at `D_R`**: the differential of the cut's edge height is that of the
-chain's global height `A/s ∘ M.ψ⁻¹` on `W`. -/
 theorem edgeHeight_mfderiv_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource)
     (w : TangentSpace W.model (x : W.Carrier)) :
     mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x w =
@@ -188,8 +160,6 @@ theorem edgeHeight_mfderiv_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.
     (hG.contMDiffAt.mdifferentiableAt (by simp))
   exact congrArg (fun L => L w) h
 
-/-- **The rim points at `D_R`**: a point `x` of the cut's edge source with `T x = 4Δ` comes from
-the point `M.ψ⁻¹ x` of the chain's edge source `U₂ ∩ π₂E⁻¹(ratio)`, on the rim `A/s = 4Δ`. -/
 theorem rim_point_symm_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource)
     (hx : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x =
       (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level) :

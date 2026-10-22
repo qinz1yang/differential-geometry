@@ -15,15 +15,14 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainde
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermAlgebra
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.RicciContractionKernel
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -37,10 +36,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -154,7 +153,7 @@ private lemma palatiniKoszulCc_unitModel_eq_g1_inner (g₀ g₁ : SmoothRiemanni
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
           tangentSpaceModelContinuousLinearEquiv (I := I) x a,
           tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) c := by
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) c := by
   rw [koszulCovecCc_unitModel (I := I) g₀ P x a b c]
   rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm (I := I) g₀ g₁ P htie x a b c]
   rfl
@@ -435,7 +434,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
     · refine congrArg _ ?_
       funext k
       fin_cases k <;> rfl
-  have hT1 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
+  have hT1 : g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p
       (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)) v1 =
       ∑ e : Fin (Module.finrank ℝ E),
         unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
@@ -457,7 +456,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
       (smoothOrthoFrame (I := I) g₁ x e x)]
     ring
   have hT2 : g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1) =
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1) =
       ∑ e : Fin (Module.finrank ℝ E),
         unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x e x),
@@ -466,19 +465,19 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x e x),
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x v0] := by
     conv_lhs => rw [palatiniOrthoFrame_center_repr (I := I) (M := M) g₁ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
     rw [map_sum]
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [map_smul, smul_eq_mul]
     rw [palatiniInner_sharpKoszul_left (I := I) (M := M) g₀ g₁ S x q v0
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x e x)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
     rw [← palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x p v1
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [← palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q v0
       (smoothOrthoFrame (I := I) g₁ x e x)]
-  have hT3 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
+  have hT3 : g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
       (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)) v1 =
       ∑ e : Fin (Module.finrank ℝ E),
         unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
@@ -500,7 +499,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
       (smoothOrthoFrame (I := I) g₁ x e x)]
     ring
   have hT4 : g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1) =
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1) =
       ∑ e : Fin (Module.finrank ℝ E),
         unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x e x),
@@ -509,14 +508,14 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x e x),
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x p] := by
     conv_lhs => rw [palatiniOrthoFrame_center_repr (I := I) (M := M) g₁ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
     rw [map_sum]
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [map_smul, smul_eq_mul]
     rw [palatiniInner_sharpKoszul_left (I := I) (M := M) g₀ g₁ S x q p
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x e x)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
     rw [← palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0 v1
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [← palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q p
@@ -1058,7 +1057,6 @@ private theorem palatiniTensorProdField_jointContMDiffOn (m k : ℕ) {S : Set �
     exact hpointwise p hx
   · exact hpointwise p₀ (by rw [← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)
 
-
 omit [SigmaCompactSpace M] in
 private lemma palatiniSection_smul_apply (g₀ : SmoothRiemannianMetric I M)
     (r s : ℕ) (c : ℝ) (A : SmoothCcTensor g₀ r s) (x : M) (D : Tensor0SSpace r I x) :
@@ -1237,7 +1235,6 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_co
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) hperY
   refine hCLM.congr (fun p _ => ?_)
   rfl
-
 
 omit [SigmaCompactSpace M] in
 theorem ricciContractionRemainderField_metricPerturbationPath_covariantJetJointSmoothness

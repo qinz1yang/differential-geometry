@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
 
-
 set_option autoImplicit false
 
 noncomputable section

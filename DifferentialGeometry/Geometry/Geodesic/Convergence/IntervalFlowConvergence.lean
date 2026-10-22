@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFlowConfinement
 import Mathlib.Topology.Order.IntermediateValue
 
-/-!
-# Native geodesic-flow convergence on a whole closed interval
-
-Chart confinement propagates the original native initial convergence along the limit curve.
-A supremum argument reaches the endpoint without choosing another metric or tangent bundle.
--/
-
 set_option autoImplicit false
 
 noncomputable section

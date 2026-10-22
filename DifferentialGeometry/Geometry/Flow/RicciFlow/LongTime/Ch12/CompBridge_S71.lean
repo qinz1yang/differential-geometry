@@ -3,22 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
 
 set_option autoImplicit false
 
-/-!
-# CH12-S71 / G3: the `ckErr_S45` bridge for `f ∘ Φ` on `↥U`, `Φ` a partial diffeomorphism
-
-Local version of `ckErr_comp_bridge_S60`: `Φ : PartialDiffeomorph` with `U ⊆ Φ.source` in place of a
-global `e : H.Carrier ≃ₘ H.Carrier`; naturality is `metricDerivNorm_localPullback_S71`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -80,4 +73,4 @@ theorem ckErr_comp_bridge_S71 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     pullbackRestrict_comp_eq_local_S71 H (scaleMetric (I := 𝓡 3) c hc g') f Φ U hU hΦ hf hinj]
   exact key
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

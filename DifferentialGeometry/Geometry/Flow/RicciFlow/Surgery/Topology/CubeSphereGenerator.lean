@@ -45,8 +45,8 @@ theorem exists_cubeSphereFundamentalClass_cover_intersection_chain
           ({v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
           ({-v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
           isOpen_compl_singleton isOpen_compl_singleton (spherePunctures_cover v)
-          (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeClass
-            (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.genLoopPostcompose
+          (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeClass
+            (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose
               (liftedSphereHomeomorph 2).toHomotopyEquiv.toFun (cubeSphereCollapse 2))) =
         (((integralSingularChains (subspaceIntersection
           ({v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
@@ -60,11 +60,11 @@ theorem exists_cubeSphereFundamentalClass_cover_intersection_chain
     ({v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
     ({-v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
     isOpen_compl_singleton isOpen_compl_singleton (spherePunctures_cover v)
-    (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeChain
-      (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.genLoopPostcompose
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeChain
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose
         (liftedSphereHomeomorph 2).toHomotopyEquiv.toFun (cubeSphereCollapse 2)))
-    (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeChain_boundary
-      (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.genLoopPostcompose
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeChain_boundary
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose
         (liftedSphereHomeomorph 2).toHomotopyEquiv.toFun (cubeSphereCollapse 2)))
 
 end DifferentialGeometry.Topology

@@ -1,38 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.DiskPolarRemodel
 
-/-!
-# The both-sides polar collar of a disk fibre
-
-Lane POLAR-1 (the outer side of the polar re-modelling of review 44 item (3); review 46 §2.1:
-"build the radial germ so that the new and the old boundary labels coincide pointwise, then extend
-to the whole disk"). Let `N` be a boundaryless `(m + 1)`-manifold, `j` a chart of `N` (a partial
-diffeomorphism from `ℝᵐ⁺¹`) whose source contains the unit sphere — e.g. the end slice of an edge
-bundle with the fibre's disk model extended across the rim — and `T : N → ℝ` smooth on an open `V`
-containing `j (sphere)`, with `T ∘ j = c` on the sphere, `T ∘ j ≤ c` on the inner side (in `V`) and
-`dT ≠ 0` on `j (sphere)`. Then `exists_diskDiffeomorph_polar_twoSided` gives `δ ∈ (0, η)`, a
-diffeomorphism `ψ` of the closed cell and a partial diffeomorphism `C` from the open annulus
-`{|‖z‖ - 1| < δ}` (BOTH sides of the sphere) into `N` with
-
-* `T (C z) = c + κ (‖z‖ - 1)` on the whole annulus (the collar is polar for `T` on both sides),
-* `C = j` on the sphere (pointwise boundary labels),
-* `C z = j (ψ z)` on the inner side `1 - δ < ‖z‖ ≤ 1` (the same germ re-models the disk),
-* `ψ = id` on the sphere and on `‖z‖ ≤ 1 - η`.
-
-`exists_diskModel_polar_twoSided` is the disk-model form (a fibre `S` with `D₀ : ClosedCell ≃ₘ S`
-and `ι : S → N`, `ι ∘ D₀ = j` on the cell): one construction gives the new disk model `D` and the
-collar `C` with `ι ∘ D = C` near the rim. `exists_polarCollar_twoSided_normSq` is a compiled
-inhabitant (`N = ℝᵐ⁺¹`, `j = id`, `T = ‖·‖²`).
-
-Construction. The kernel `exists_planePolarGerm` is steps 4–6 of
-`exists_closedCellDiffeomorph_polar` on the whole plane, for a function `G` smooth only on an open
-`W ⊇ sphere`: the radial normalization `boundaryPolarMap G c κ` is a partial diffeomorphism near the
-sphere; its inverse `F` on a thin annulus where `|G - c| < κ / 2` satisfies
-`G (F w) = c + κ (‖w‖ - 1)` on its whole (two-sided) source and maps the outside of the ball to the
-outside (by `G ≤ c` inside and injectivity). In the main theorem `G = T ∘ j`, the sphere-germ
-isotopy realizes `F` near the sphere by a diffeomorphism `Φ 1` of the plane preserving the ball,
-`ψ` is its restriction to the cell and `C` is `j ∘ F` restricted to the annulus.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +13,6 @@ section Plane
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The radial normalization is smooth wherever `G` is smooth, away from the origin. -/
 theorem contDiffOn_boundaryPolarMap_of_contDiffOn {G : E → ℝ} {W : Set E} (hW : IsOpen W)
     (hG : ContDiffOn ℝ ∞ G W) (c κ : ℝ) :
     ContDiffOn ℝ ∞ (boundaryPolarMap G c κ) (W ∩ {z | z ≠ 0}) := by
@@ -58,11 +24,6 @@ theorem contDiffOn_boundaryPolarMap_of_contDiffOn {G : E → ℝ} {W : Set E} (h
 
 variable [FiniteDimensional ℝ E] [Nontrivial E]
 
-/-- **Two-sided polar germ on the plane.** Let `G` be smooth on an open `W ⊇ sphere`, equal to `c`
-on the unit sphere, `≤ c` on the inner part of `W` and regular on the sphere. Then a partial
-diffeomorphism `F` of the plane, defined near the sphere and fixing it pointwise, makes `G` radial
-on its whole source (both sides of the sphere): `G (F w) = c + κ (‖w‖ - 1)`; `F` maps the outside of
-the ball to the outside. -/
 theorem exists_planePolarGerm {G : E → ℝ} {W : Set E} (hW : IsOpen W)
     (hSW : sphere (0 : E) 1 ⊆ W) (hG : ContDiffOn ℝ ∞ G W) {c : ℝ}
     (hGc : ∀ y : E, ‖y‖ = 1 → G y = c) (hle : ∀ y ∈ W, ‖y‖ ≤ 1 → G y ≤ c)
@@ -71,7 +32,6 @@ theorem exists_planePolarGerm {G : E → ℝ} {W : Set E} (hW : IsOpen W)
       EqOn F id (sphere (0 : E) 1) ∧
       (∀ w ∈ F.source, F w ∈ W ∧ G (F w) = c + κ * (‖w‖ - 1)) ∧
       MapsTo F ((ball (0 : E) 1)ᶜ ∩ F.source) (ball (0 : E) 1)ᶜ := by
-  -- 1. the radial normalization is a local diffeomorphism at the sphere
   let h := boundaryPolarMap G c κ
   have hW0 : IsOpen (W ∩ {z : E | z ≠ 0}) := hW.inter isOpen_ne
   have hhd : ContDiffOn ℝ ∞ h (W ∩ {z : E | z ≠ 0}) :=
@@ -102,7 +62,6 @@ theorem exists_planePolarGerm {G : E → ℝ} {W : Set E} (hW : IsOpen W)
   obtain ⟨φ, hφs, hφh⟩ :=
     DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
       hloc (isCompact_sphere _ _) (NormedSpace.sphere_nonempty.mpr zero_le_one) hinjS
-  -- 2. the annulus where `|G - c| < κ / 2`, inside `W`
   have hO₁ : IsOpen (W ∩ G ⁻¹' ball c (κ / 2)) :=
     hG.continuousOn.isOpen_inter_preimage hW isOpen_ball
   have hSO₁ : sphere (0 : E) 1 ⊆ W ∩ G ⁻¹' ball c (κ / 2) := by
@@ -144,7 +103,6 @@ theorem exists_planePolarGerm {G : E → ℝ} {W : Set E} (hW : IsOpen W)
     have h3 : -(κ / 2) * κ⁻¹ = -(1 / 2) := by field_simp
     rw [h3] at h2
     linarith [mul_comm (G z - c) κ⁻¹]
-  -- 3. the inverse germ `F`
   let φA := DifferentialGeometry.Topology.PartialDiffeomorph.restrict φ Ann hAnn
   have hφAapp : ∀ z, φA z = h z := fun z => congrFun hφh z
   let F := φA.symm
@@ -217,13 +175,6 @@ section Disk
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **The both-sides polar collar.** Let `j` be a chart of a boundaryless manifold `N` whose source
-contains the unit sphere, and `T : N → ℝ` smooth on an open `V ⊇ j (sphere)` with `T ∘ j = c` on the
-sphere, `T ∘ j ≤ c` on the inner side (in `V`) and `dT ≠ 0` on `j (sphere)`. For every `κ > 0` and
-`0 < η < 1` there are `δ ∈ (0, η)`, a diffeomorphism `ψ` of the closed cell and a partial
-diffeomorphism `C` from the open annulus `{|‖z‖ - 1| < δ}` into `V` with `T (C z) = c + κ (‖z‖ - 1)`
-on BOTH sides of the sphere, `C = j` on the sphere, `C = j ∘ ψ` on the inner side, and `ψ = id` on
-the sphere and on `‖z‖ ≤ 1 - η`. -/
 theorem exists_diskDiffeomorph_polar_twoSided {m : ℕ} {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) N]
     (j : PartialDiffeomorph (𝓡 (m + 1)) (𝓡 (m + 1)) (EuclideanSpace ℝ (Fin (m + 1))) N ∞)
@@ -248,7 +199,6 @@ theorem exists_diskDiffeomorph_polar_twoSided {m : ℕ} {N : Type*} [Topological
         (∀ z : ClosedCell (m + 1), ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ = 1 → ψ z = z) ∧
         (∀ z : ClosedCell (m + 1), ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 - η →
           ψ z = z) := by
-  -- 1. `G = T ∘ j` on `W = j.source ∩ j⁻¹ V`
   set W : Set (EuclideanSpace ℝ (Fin (m + 1))) := j.source ∩ j ⁻¹' V with hWdef
   have hW : IsOpen W := j.contMDiffOn.continuousOn.isOpen_inter_preimage j.open_source hV
   have hSW : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ⊆ W := fun y hy =>
@@ -274,10 +224,8 @@ theorem exists_diskDiffeomorph_polar_twoSided {m : ℕ} {N : Type*} [Topological
     simp only [ContinuousLinearMap.comp_apply, zero_apply] at h1
     rw [← he, ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply] at h1
     rw [h1, zero_apply]
-  -- 2. the two-sided germ
   obtain ⟨F, hSF, hFfix, hFval, hFmap⟩ := exists_planePolarGerm hW hSW hud hTc
     (fun y hy hy1 => hTle y hy1 hy.2) hureg hκ
-  -- 3. the ambient isotopy and the cell diffeomorphism
   have hOo : IsOpen {x : EuclideanSpace ℝ (Fin (m + 1)) | 1 - η < ‖x‖} :=
     isOpen_lt continuous_const continuous_norm
   have hSO : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ⊆
@@ -307,7 +255,6 @@ theorem exists_diskDiffeomorph_polar_twoSided {m : ℕ} {N : Type*} [Topological
       linarith [min_le_right δ₂ (η / 2)]
     exact hthickV (mem_thickening_sphere_of_abs_norm_sub_one_lt hz0
       (hz'.trans_le (min_le_left _ _)))
-  -- 4. the collar `C = j ∘ F` on the annulus
   let C := (DifferentialGeometry.Topology.PartialDiffeomorph.restrict F A hAo).trans j
   have hCapp : ∀ z, C z = j (F z) := fun _ => rfl
   have hCsrc : C.source = A := by
@@ -346,12 +293,6 @@ theorem exists_diskDiffeomorph_polar_twoSided {m : ℕ} {N : Type*} [Topological
       linarith
     exact (hLid 1).1 hzL
 
-/-- **Disk-model form (consumer).** A fibre `S` with a disk model `D₀ : ClosedCell (m + 1) ≃ₘ S`
-and a map `ι : S → N` with `ι ∘ D₀ = j` on the cell (`j` the chart of `N` extending the disk model
-across the rim): ONE construction gives the re-modelled disk model `D` (equal to `D₀` on the rim and
-on `‖z‖ ≤ 1 - η`) and the both-sides polar collar `C` of `exists_diskDiffeomorph_polar_twoSided`,
-with `ι ∘ D = C` on the inner side `1 - δ < ‖z‖` — the handle side and the rim side share the
-germ. -/
 theorem exists_diskModel_polar_twoSided {m : ℕ} {N S : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) N] [TopologicalSpace S]
     [ChartedSpace (EuclideanHalfSpace (m + 1)) S]
@@ -391,10 +332,6 @@ theorem exists_diskModel_polar_twoSided {m : ℕ} {N S : Type*} [TopologicalSpac
     change D₀ (ψ z) = D₀ z
     rw [hψη z hz]
 
-/-- **Compiled inhabitant (consumer): the round sphere.** For `N = ℝᵐ⁺¹`, `j = id` and
-`T = ‖·‖²` (`c = 1`) all hypotheses of `exists_diskDiffeomorph_polar_twoSided` hold, so there is a
-both-sides collar `C` with `‖C z‖² = 1 + κ (‖z‖ - 1)` on the annulus, `C = id` on the sphere and
-`C = ψ` on the inner side. -/
 theorem exists_polarCollar_twoSided_normSq (m : ℕ) {κ : ℝ} (hκ : 0 < κ) {η : ℝ} (hη0 : 0 < η)
     (hη1 : η < 1) :
     ∃ δ : ℝ, 0 < δ ∧ δ < η ∧

@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
 
-/-!
-# Consumer of TCP02: the difference form of (TR) used by TCP03
-
-* `norm_sub_sub_lt_of_affine_KA3`: two affine (TR) bounds subtract to a linear bound.
-* `tcp02_circle_difference`: on `LocalChartPackets`, for every circle centre `i` and every listed
-  circle chart `j`, `‖s_j(u_j x − u_j y) − A_j(u_i x − u_i y)‖ < 2E₀` on `B(p_i, 1000ρ(i))` (the
-  translation `c_j` cancels; TCP03 transfers long gains with exactly this form).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -27,8 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- Two affine bounds `‖s a − A u − c‖ < E`, `‖s a' − A u' − c‖ < E` give
-`‖s (a − a') − A (u − u')‖ < 2E`. -/
 theorem norm_sub_sub_lt_of_affine_KA3 {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (A : F →L[ℝ] G) {s E : ℝ} {a a' c : G} {u u' : F}
     (h : ‖s • a - A u - c‖ < E) (h' : ‖s • a' - A u' - c‖ < E) :
@@ -42,7 +31,6 @@ theorem norm_sub_sub_lt_of_affine_KA3 {F G : Type*} [NormedAddCommGroup F] [Norm
     _ < E + E := add_lt_add h h'
     _ = 2 * E := by ring
 
-/-- **TCP02, difference form for the listed circle charts** on `LocalChartPackets`. -/
 theorem tcp02_circle_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

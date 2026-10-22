@@ -1,24 +1,14 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
-/-!
-# Frozen-warp comparison on the cusp model (foundation F-f, BCP02.b at the metric level)
-
-On the model cusp `H = dz² + e^{-z} q` (`HyperbolicCusp`), at a point of height `z` with
-`|z - z₀| ≤ a` the metric is within the factor `e^{±a}` of the frozen product metric
-`dz² + e^{-z₀} q` (blueprint 207B, BCP02.b, `B:8234–8321`): `HyperbolicCusp.inner_le_exp_frozen`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- F-f.M: at height `z` with `|z - z₀| ≤ a` the cusp metric lies between `e^{-a}` and `e^{a}`
-times the frozen product metric `dz² + e^{-z₀} q`. -/
 theorem HyperbolicCusp.inner_le_exp_frozen (Hc : HyperbolicCusp) {p : CuspHalfSpace}
     {z₀ a : ℝ} (hz : |p.2.val 0 - z₀| ≤ a) (v : TangentSpace halfCollarModel p) :
     Real.exp (-a) * (v.2 0 ^ 2 + Real.exp (-z₀) * Hc.torusMetric.inner p.1 v.1 v.1) ≤

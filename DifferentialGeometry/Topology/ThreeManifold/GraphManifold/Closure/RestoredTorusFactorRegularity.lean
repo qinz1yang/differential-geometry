@@ -1,20 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredTorusCollarCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredTorusCollarCoordinates
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
-
-/-!
-Matching the actual physical half collars to one signed seam gives a local diffeomorphism.
-The conclusion follows at the glued torus from the same two-sided normal scale.
--/
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (M : ConnectedClosedOrientedManifold.{u} 3) {N : CompactCarrier.{u}}
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
@@ -36,10 +30,10 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3) {N : CompactCarrier.{u}}
   (a : ℝ) (ha : 0 < a)
   (η : ℝ) (hη : 0 < η)
   (hL : ∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < η →
-    F (ι (Γ.collar 0 (t, halfPoint s hs))) = q (α t, -(s / a)))
+    F (ι (Γ.collar 0 (t, halfSpacePoint s hs))) = q (α t, -(s / a)))
   (hR : ∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < η →
     F (markedRestorationFill M φ S g ε
-      (E.collar 0 (markedRestorationMatching ψ ε t, halfPoint s hs))) = q (α t, s / a))
+      (E.collar 0 (markedRestorationMatching ψ ε t, halfSpacePoint s hs))) = q (α t, s / a))
 
 include h3 hΓ hσ hσ1 hg hq ha hη hL hR in
 theorem restoredTorusFactor_isLocalDiffeomorphAt (t : Torus) :
@@ -90,4 +84,4 @@ theorem restoredTorusFactor_isLocalDiffeomorphAt (t : Torus) :
   change -1 < (0 : ℝ) ∧ 0 < 1
   norm_num
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff ENNReal Manifold Topology
@@ -198,4 +198,4 @@ theorem lSourceGaussian_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
       simpa only [sU, Fintype.card_fin] using
         htail A (lSourceGram_posDef S T x)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -2,39 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledG
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 
-/-!
-# The pants with one filled hole as a Seifert block
-
-Chapter 6, packet K06c. For a `ConeFilling` `c` (`p ≥ 1`, `p b - a q = 1`) the cut carrier
-`productSet 3 ⊕ solidSet` with the pairing `filledPairing` (solid torus on the left, the hole about
-`3/2` of the pants on the right, `matching = linearTorusDiffeomorph !![-p, a; -q, b]`) and the two
-free tori of the pants is a torus presentation `filledPresentation` of `filledCarrier`. The cut
-carrier is oriented by pulling back along the fold, so `quotient_oriented` holds by construction,
-and the two collars reverse the boundary orientation because, after folding, they are the seam
-composed with `s ↦ -s` and the seam itself (`filledReversing`). The interior of the cut carrier is
-identified with the interior of the filled carrier minus the seam torus
-(`filledInteriorDiffeomorph`).
-
-The pants piece is product fibred over `pantsPlanarBase` (`filledProductPiece`, ports: outer
-circle, filled hole, second hole) and the solid torus over `discPlanarBase p`
-(`filledSolidPiece`). The matrix of `linearTorusDiffeomorph A` is `A`
-(`torusMapMatrix_linearTorusMap`, the named input `TorusMatrixLinear` of K08 for all `A`), so the
-meridian goes to `-(p, q)` and `filledBlock` is a `SeifertBlock` for `oneConeData p q`
-(`k = 3`, two free ports, one cone `(p, q)`, `p ≥ 2`). It is good by `isGoodBlock_of_one_filling`
-(`filledBlock_isGoodBlock`). `oneConeBlock p q` builds it from any coprime `(p, q)`, `p ≥ 2`,
-through Bézout coefficients (`coneFillingOf`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem torusMapMatrix_linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     torusMapMatrix ⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ = A := by
@@ -499,11 +476,11 @@ abbrev filledPresentation : TorusPresentation c.filledCarrier.{u} where
   seam_positive _ t s hs hs1 := by
     apply Subtype.ext
     rw [c.seam_apply_val ⟨by linarith, hs1⟩]
-    exact (c.coneLift_productCollar_matching t (h := halfPoint s hs) hs1).symm
+    exact (c.coneLift_productCollar_matching t (h := halfSpacePoint s hs) hs1).symm
   seam_negative _ t s hs hs1 := by
     apply Subtype.ext
     rw [c.seam_apply_val ⟨hs1, by linarith⟩]
-    change _ = (solidCollar.{u} c.p (t, halfPoint (-s) (neg_nonneg.mpr hs))).val
+    change _ = (solidCollar.{u} c.p (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))).val
     rw [c.solidCollar_val_eq t (by change -s < 1; linarith)]
     change c.seamPoint (t, s) = c.seamPoint (t, -(-s))
     rw [neg_neg]
@@ -705,4 +682,4 @@ theorem oneConeBlock_isGoodBlock (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.g
     (oneConeBlock.{u} p q hp hpq).IsGoodBlock :=
   (coneFillingOf p q hp hpq).filledBlock_isGoodBlock hp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

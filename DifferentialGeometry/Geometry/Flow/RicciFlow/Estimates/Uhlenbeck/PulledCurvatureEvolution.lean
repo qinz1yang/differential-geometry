@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Connection.Laplacian.CovariantTensor
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -168,9 +168,9 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_of_ricci_ode
   riemann_pullback_tensor_hasDerivWithinAt_of_evolution S t x ι
     (riemann_tensor_hasDerivAt_of_solution S hS t x).hasDerivWithinAt hι
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Connection
@@ -395,4 +395,4 @@ theorem exists_uhlenbeck_isometry_with_pulled_curvature_evolution
     ⟨t, hJD ht⟩ ι hιt x (fun v => hderiv x v t ht)
     (h.inner x) (hmetric t ht x) b hInv hinv m
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

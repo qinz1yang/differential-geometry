@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicDeepMain
 
-/-!
-# CP1-A3 (G2, model level): the exterior of a truncation retracts onto the exterior of its
-deepening
-
-For a hyperbolic truncation `T` of a finite-volume model `H` and `b ≥ 2`, the exterior
-`H ∖ ι(int core)` is the disjoint union of the cusp ranges `⋃_q range (cuspMap q)`, and
-`rho_CPA3 T b` pushes every cusp point of height `< b` to height `b` (identity above).
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Raise the height of a cusp point to at least `b`. -/
 def cutoff_CPA3 (b : ℝ) (q : CuspHalfSpace) : CuspHalfSpace :=
   (q.1, halfSpaceOneLift (max (q.2.val 0) b))
 
@@ -49,10 +39,8 @@ theorem cuspMap_eq_CPA3 {q q' : Fin T.count} {c c' : CuspHalfSpace}
   subst hq
   exact ⟨rfl, (T.cuspEmbedding q).isEmbedding.injective h⟩
 
-/-- The exterior of the core: the union of the cusp ranges. -/
 def extSet_CPA3 : Set H.Carrier := ⋃ q, range (T.cuspMap q)
 
-/-- The retraction of the exterior onto the exterior of the `b`-deepening. -/
 def rho_CPA3 (b : ℝ) (p : H.Carrier) : H.Carrier :=
   open Classical in
   if h : ∃ (q : Fin T.count) (c : CuspHalfSpace), T.cuspMap q c = p then
@@ -95,7 +83,6 @@ theorem continuousOn_rho_ext_CPA3 (b : ℝ) : ContinuousOn (rho_CPA3 T b) (extSe
   exact LocallyFinite.continuousOn_iUnion (locallyFinite_of_finite _) hcl
     (continuousOn_rho_range_CPA3 T b)
 
-/-- Points of height zero in the cusp are not in `cuspW`. -/
 theorem cuspMap_not_mem_cuspW_of_height_zero_CPA3 (q : Fin T.count) {c : CuspHalfSpace}
     (hc : ¬ 0 < c.2.val 0) (j : Fin T.count) : T.cuspMap q c ∉ cuspW_CPA2 T j := by
   rintro ⟨c', hc', h⟩
@@ -134,7 +121,6 @@ theorem rho_eq_self_of_deepHeight_nonneg_CPA3 {b : ℝ} (hb : 2 ≤ b) (q : Fin 
     rho_CPA3 T b (T.cuspMap q c) = T.cuspMap q c := by
   rw [rho_cuspMap_CPA3, cutoff_eq_self_CPA3 _ (height_ge_of_deepHeight_nonneg_CPA3 T hb q c h)]
 
-/-- The retraction fixes the points of height `≥ b` and moves the others into the `b`-deepening. -/
 theorem rho_eq_or_mem_deepSet_CPA3 {b : ℝ} (hb : 2 ≤ b) (q : Fin T.count) (c : CuspHalfSpace) :
     rho_CPA3 T b (T.cuspMap q c) = T.cuspMap q c ∨
       rho_CPA3 T b (T.cuspMap q c) ∈ deepSet_CPA2 T b := by
@@ -151,14 +137,12 @@ theorem rho_eq_or_mem_deepSet_CPA3 {b : ℝ} (hb : 2 ≤ b) (q : Fin T.count) (c
       max_eq_right (not_le.mp h).le, lam_eq_CPA2 (by linarith)]
     linarith
 
-/-- A point moved by the retraction lies in a collar of height `< b`. -/
 theorem exists_collar_of_rho_ne_CPA3 {b : ℝ} (q : Fin T.count) (c : CuspHalfSpace)
     (h : rho_CPA3 T b (T.cuspMap q c) ≠ T.cuspMap q c) : c.2.val 0 < b := by
   by_contra hb
   apply h
   rw [rho_cuspMap_CPA3, cutoff_eq_self_CPA3 _ (not_lt.mp hb)]
 
-/-- The exterior of the core is the union of the cusp ranges. -/
 theorem not_mem_interior_image_iff_CPA3 (p : H.Carrier) :
     p ∉ T.inclusion '' (T.core.interior : Set T.core.Carrier) ↔ p ∈ extSet_CPA3 T := by
   constructor
@@ -190,4 +174,4 @@ theorem interior_image_subset_neg_CPA3 {b : ℝ} (hb : 0 < b) :
   rw [deepHeight_of_forall_not_mem_CPA2 T b this]
   linarith
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

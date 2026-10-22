@@ -1,33 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelSeam
 
-/-!
-# Chapter-14 assembly, relative COMPARE shared seams: the width of the seam bands
-
-Lane ASM-L2e3, shared seam group (for G5 SEP and G6 NONSEP). Finitely many tubes
-`φ t : PlaneLift × Circle ⇀ M` whose closed radius-three tubes lie in their sources and whose closed
-UNIT tubes are pairwise disjoint have, for all small `κ > 0`, pairwise disjoint closed tubes of
-radius `1 + κ` (only the closed unit tubes are given disjoint; the tubes may overlap further out).
-Proof: the equalizer `{(p, q) | ‖p‖, ‖q‖ ≤ 2, φ p = φ' q}` is compact, and the larger of the two
-radii has a minimum on it, which is `> 1`.
-
-* `isCompact_tubeDisk`, `isCompact_tubeImage`, `tubeImage_mono`.
-* `exists_tubeImage_disjoint`: one pair of tubes.
-* `eventually_tubeImage_pairwiseDisjoint`: finitely many tubes, for all small `κ > 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The closed disk bundle of radius `ρ` of the tube model is compact. -/
 theorem isCompact_tubeDisk (ρ : ℝ) :
     IsCompact {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ ρ} := by
   have hc : IsCompact {z : PlaneLift.{u} | ‖z.down‖ ≤ ρ} := by
@@ -50,7 +34,6 @@ section Tubes
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A closed tube of radius at most three of a tube chart is compact. -/
 theorem isCompact_tubeImage
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞)
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source) {ρ : ℝ} (hρ : ρ ≤ 3) :
@@ -67,7 +50,6 @@ theorem tubeImage_mono
 
 variable [T2Space M]
 
-/-- **One pair of tubes.** Disjoint closed unit tubes stay disjoint up to some radius `1 + κ₀`. -/
 theorem exists_tubeImage_disjoint
     (φ φ' : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞)
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
@@ -128,8 +110,6 @@ theorem exists_tubeImage_disjoint
   change g z₀ ≤ g z at h
   linarith
 
-/-- **Finitely many tubes.** Pairwise disjoint closed unit tubes have pairwise disjoint closed
-tubes of radius `1 + κ` for all small `κ > 0`. -/
 theorem eventually_tubeImage_pairwiseDisjoint {k : ℕ}
     (φ : Fin k → PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞)
     (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source)
@@ -152,4 +132,4 @@ theorem eventually_tubeImage_pairwiseDisjoint {k : ℕ}
 
 end Tubes
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

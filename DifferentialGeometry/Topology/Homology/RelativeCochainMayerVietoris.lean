@@ -1,7 +1,6 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
 import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Set Module
@@ -181,7 +180,6 @@ end DifferentialGeometry.Topology
 
 end
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Set Module
@@ -261,7 +259,6 @@ end DifferentialGeometry.Topology
 
 end
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Set
@@ -308,7 +305,6 @@ theorem integralRelativeCochainMap_union_excision
 end DifferentialGeometry.Topology
 
 end
-
 
 noncomputable section
 
@@ -440,7 +436,6 @@ end DifferentialGeometry.Topology
 
 end
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Set
@@ -530,7 +525,6 @@ theorem integralRelativeCochainUnionComparison_natural (f : ContinuousMap X Y)
 end DifferentialGeometry.Topology
 
 end
-
 
 noncomputable section
 

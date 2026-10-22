@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02UniformWitnesses
 
-/-!
-# LPA02 for a scale family (consumer)
-
-`lpa02_eventually_model_balls_at_scale`: for LPA01's standing data and ANY positive scale family
-`ρ` that eventually satisfies LPA01's upper bound `ρ_i(p) ≤ 2 r_p(w')` (for instance LC02's
-modified scale on LPA04's tail), there is `V ≥ T` such that eventually every point `p` has a scale
-`s ∈ [T, V]` and a smooth three-manifold `Ns` with every ball `B(p, ρ' s ρ_i(p))`,
-`ρ' ∈ [1/5, 2]`, diffeomorphic to `Ns`, the original buffer on `B(p, 400 s ρ_i(p))`, and `Ns`
-homeomorphic to a complete connected nonnegatively curved model. It instantiates
-`lpa02_uniform_joint_zero_witnesses` at `r = ρ_i(p)` with fixed LC57 ranges.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,11 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA02 at a scale family.** For LPA01's standing data (`10 ≤ K`), `T`, and a positive scale
-family `ρ` eventually below `2 r_p(w')`: there is `V ≥ T` such that eventually every point `p` has
-`s ∈ [T, V]`, the original buffer `sec ≥ -(1/60)² (s ρ)⁻²` on `B(p, 400 s ρ_i(p))`, and a smooth
-manifold `Ns`, homeomorphic to a proper connected model `N`, with `B(p, ρ' s ρ_i(p)) ≃ Ns` for
-every `ρ' ∈ [1/5, 2]`. -/
 theorem lpa02_eventually_model_balls_at_scale
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, CompactSpace (X i)]

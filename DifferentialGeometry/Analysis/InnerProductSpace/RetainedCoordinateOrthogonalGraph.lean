@@ -1,35 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraphRow
 import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 
-/-!
-# CGP06 on the convex graph domain, for graphs in orthogonal-sum form
-
-Blueprint `master207B.tex`, CGP06 (`lem:fibration-retained-coordinate-graph`, B:4130–4174); external
-draft 59 §4, third step ("CGP06, the retained coordinate has a lower bound on the same `L_x`"):
-"integrate the derivative bound over the WHOLE convex graph domain retained by CFS15, and prove that
-the projection is injective on that graph and a local diffeomorphism".
-
-CFS15's local graphs are stored in orthogonal-sum form: `g : L → Lᗮ` on the parameter ball
-`B_L(0, R)` and the graph point `x + orthogonalCoordinateSum L (t, g t)`, with the jet bound
-`‖D^j g‖ ≤ (ε/3) r (r⁻¹)^j` (so `‖Dg‖ ≤ ε/3`). The CGP06 row of the tree
-(`cgp06_retained_coordinate_graph`) is stated for `g : L → H` and the point `x + t + g t`. This module
-carries the row over to the orthogonal-sum form, on naive data (a plane, a convex parameter ball, a
-coordinate projection), and adds the coframe bound on the derivative image of the graph:
-
-* `orthogonalGraph_apply_BPRE`: `x + orthogonalCoordinateSum L (t, g t) = x + t + g t`.
-* `cgp06_orthogonal_graph_BPRE`: injective on the whole ball, invertible differential at every
-  parameter, open image, smooth inverse on the image.
-* `norm_fderiv_le_of_iteratedFDeriv_one_BPRE`: CFS15's jet bound at order one is the slope bound
-  `‖Dg‖ ≤ ε/3`.
-* `hasFDerivAt_orthogonalGraph_BPRE`, `coframe_range_fderiv_orthogonalGraph_BPRE`: the derivative of
-  the graph map is `ι_L + ι_{Lᗮ} ∘ Dg(t)`, and on its range (the tangent plane of the graph)
-  `(m - a)|w| ≤ (1 + a)|π w|`.
-* `cgp06_row_orthogonal_graph_BPRE`: the row with the sufficient criterion `m = 1/(2Ω)`
-  (`retained_coordinate_lower_bound_of_reference_graph`, the plane being any same-dimensional plane
-  with normal error `ν`) and the slope bound `a < 1/(2Ω)`: the four CGP06 assertions plus the
-  tangent-plane coframe bound.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,14 +16,12 @@ variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteD
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 omit [FiniteDimensional ℝ H] in
-/-- The orthogonal-sum graph point is `x + t + g t`. -/
 theorem orthogonalGraph_apply_BPRE (L : Submodule ℝ H) (g : L → Lᗮ) (x : H) (t : L) :
     x + orthogonalCoordinateSum L (t, g t) = x + (t : H) + ((g t : Lᗮ) : H) := by
   change x + ((t : H) + ((g t : Lᗮ) : H)) = _
   rw [add_assoc]
 
 omit [FiniteDimensional ℝ H] in
-/-- The ambient lift `t ↦ (g t : H)` keeps the slope bound. -/
 theorem norm_fderiv_coe_le_BPRE (L : Submodule ℝ H) (g : L → Lᗮ) {t : L}
     (hg : DifferentiableAt ℝ g t) :
     ‖fderiv ℝ (fun s : L => ((g s : Lᗮ) : H)) t‖ ≤ ‖fderiv ℝ g t‖ := by
@@ -63,17 +32,12 @@ theorem norm_fderiv_coe_le_BPRE (L : Submodule ℝ H) (g : L → Lᗮ) {t : L}
     (mul_le_of_le_one_left (norm_nonneg _) (Submodule.norm_subtypeL_le _))
 
 omit [FiniteDimensional ℝ H] in
-/-- CFS15's jet bound at order one is a slope bound. -/
 theorem norm_fderiv_le_of_iteratedFDeriv_one_BPRE {L : Submodule ℝ H} (g : L → Lᗮ) {ε r : ℝ}
     (hr : 0 < r) {t : L} (hjet : ‖iteratedFDeriv ℝ 1 g t‖ ≤ (ε / 3) * r * (r⁻¹) ^ 1) :
     ‖fderiv ℝ g t‖ ≤ ε / 3 := by
   rw [norm_iteratedFDeriv_one, pow_one, mul_assoc, mul_inv_cancel₀ hr.ne', mul_one] at hjet
   exact hjet
 
-/-- **CGP06 for an orthogonal-sum graph.** If `|π v| ≥ m |v|` on `L`, `dim L = dim F`, `‖π‖ ≤ 1`,
-`g : L → Lᗮ` is smooth on the convex ball `B_L(0, R)` with `‖Dg‖ ≤ a < m`, then the retained
-coordinate `t ↦ π (x + orthogonalCoordinateSum L (t, g t))` is injective on the WHOLE ball, has an
-invertible differential at every parameter, has open image and a smooth inverse on it. -/
 theorem cgp06_orthogonal_graph_BPRE (L : Submodule ℝ H) (π : H →L[ℝ] F) (hπ : ‖π‖ ≤ 1)
     {m a R : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m)
     (hdim : Module.finrank ℝ L = Module.finrank ℝ F)
@@ -102,7 +66,6 @@ theorem cgp06_orthogonal_graph_BPRE (L : Submodule ℝ H) (π : H →L[ℝ] F) (
   exact cgp06_retained_coordinate_graph L π hπ hm hma hdim _ hg' hDg' x
 
 omit [FiniteDimensional ℝ H] [FiniteDimensional ℝ F] in
-/-- The derivative of the orthogonal-sum graph map is `ι_L + ι_{Lᗮ} ∘ Dg(t)`. -/
 theorem hasFDerivAt_orthogonalGraph_BPRE (L : Submodule ℝ H) (g : L → Lᗮ) (x : H) {t : L}
     (hg : DifferentiableAt ℝ g t) :
     HasFDerivAt (fun s : L => x + orthogonalCoordinateSum L (s, g s))
@@ -119,9 +82,6 @@ theorem hasFDerivAt_orthogonalGraph_BPRE (L : Submodule ℝ H) (g : L → Lᗮ) 
   exact h1.add (Lᗮ.subtypeL.hasFDerivAt.comp t hg.hasFDerivAt)
 
 omit [FiniteDimensional ℝ H] [FiniteDimensional ℝ F] in
-/-- **Coframe bound on the tangent plane of the graph.** On the range of the derivative of the graph
-map at a parameter with `‖Dg(t)‖ ≤ a ≤ m`, the retained coordinate satisfies
-`(m - a)|w| ≤ (1 + a)|π w|`. -/
 theorem coframe_range_fderiv_orthogonalGraph_BPRE (L : Submodule ℝ H) (π : H →L[ℝ] F)
     (hπ : ‖π‖ ≤ 1) {m a : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a ≤ m)
     (g : L → Lᗮ) (x : H) {t : L} (hg : DifferentiableAt ℝ g t) (hDg : ‖fderiv ℝ g t‖ ≤ a) :
@@ -156,13 +116,6 @@ variable {X E H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- **CGP06 (row, orthogonal-sum graph, with its sufficient criterion and the tangent coframe).**
-For the reference derivative `T` (`π T = I`, `‖T‖ ≤ Ω`, `Ω ≥ 1`), `‖D - T Dη‖ ≤ e` with a right
-inverse of `Dη` of norm `≤ 2`, a plane `L` with `dim L = dim E` and normal error
-`‖(I - Π_L) D‖ ≤ ν`, `ν + e ≤ 1/(48Ω)`, and a smooth orthogonal-sum graph `g : L → Lᗮ` with
-`‖Dg‖ ≤ a < 1/(2Ω)` over the convex ball `B_L(0, R)`: the retained coordinate is injective on the
-whole ball, has invertible differentials, open image and a smooth inverse on it; and on the tangent
-plane of the graph at every parameter, `(1/(2Ω) - a)|w| ≤ (1 + a)|π w|`. -/
 theorem cgp06_row_orthogonal_graph_BPRE (π : H →L[ℝ] E) (hπ : ‖π‖ ≤ 1)
     (T : E →L[ℝ] H) (hπT : π.comp T = ContinuousLinearMap.id ℝ E) {Ω e ν : ℝ} (hT : ‖T‖ ≤ Ω)
     (D : X →L[ℝ] H) (Dη : X →L[ℝ] E) (B : E →L[ℝ] X)

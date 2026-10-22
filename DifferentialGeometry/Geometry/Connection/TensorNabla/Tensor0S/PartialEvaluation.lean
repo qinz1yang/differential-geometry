@@ -1,9 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 
-
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open Bundle

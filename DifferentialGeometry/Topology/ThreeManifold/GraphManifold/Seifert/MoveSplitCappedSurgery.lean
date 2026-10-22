@@ -1,32 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 
-/-!
-# Sphere surgery along the split sphere
-
-Lane N2c, tier 2 (first step). The cut-cap constructor `sphereSystemCapping` applied to the
-explicit split tube `splitSeamTube` gives a spherical cut-cap transition of `Q` whose tube system
-is that tube on the nose, with middle sphere `splitSeamSphere`, and the dichotomy of
-`singleSphereSurgery`: `Q ≅ A # B` for the two capped sides when they lie in different
-components, `Q ≅ A # S² × S¹` otherwise (`exists_splitSeamSurgery`). Unlike
-`exists_sphereSurgery`, the tube is the explicit one, so the cores and caps of the transition
-are related to the presentation through `SplitTube.SplitCharts`.
-
-The tube avoids every piece other than the solid torus and the host (`tubeMap_ne_cutMap`): its
-points are reconstruction images of interior points of the two pieces or of points of the seam
-torus `j`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -120,4 +104,4 @@ theorem tubeMap_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

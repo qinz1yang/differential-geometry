@@ -11,7 +11,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H M : Type} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M]
 
-
 theorem exists_open_isolated_criticalPoint {f : M → ℝ} {x : M}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hx : I.IsInteriorPoint x)
     (hnd : IsNondegenerateCriticalPointAt I f x) :
@@ -49,7 +48,6 @@ theorem exists_open_isolated_criticalPoint {f : M → ℝ} {x : M}
   apply d.injOn hy.2 hxd
   exact (hzero y hy.1 hcy).trans (hzero x hxc hnd.1).symm
 
-
 theorem exists_open_noncriticalPoint {f : M → ℝ} {x : M}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hx : I.IsInteriorPoint x)
     (hcrit : ¬ IsCriticalPointAt I f x) :
@@ -68,7 +66,6 @@ theorem exists_open_noncriticalPoint {f : M → ℝ} {x : M}
     exact (congrArg D (finitePerturbation_zero f φ)).trans hc
   obtain ⟨V,hV,hopen,hxV⟩ := mem_nhds_iff.mp hnear
   exact ⟨V,hopen,hxV,hV⟩
-
 
 theorem finite_criticalPoints_of_isCompact {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {C : Set M} (hC : IsCompact C)

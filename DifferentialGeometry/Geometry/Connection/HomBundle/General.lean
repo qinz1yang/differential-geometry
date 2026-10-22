@@ -6,11 +6,10 @@ import DifferentialGeometry.Geometry.Connection.Subbundle
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+
 open DifferentialGeometry.Geometry.Connection.Realization
 
-
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative

@@ -1,27 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionGraph
 
-/-!
-# Consumers of the complete cycle partition (FC42 packet H2)
-
-* `exists_complete_cycle_partition`: the B6 output in the exact form of review 40 §3.5 (index
-  equivalences with the ball vertices and with `Fin D.handleCount`, orientation, `hends`);
-* `CyclePartition.builderData`: for every cycle, the hypotheses `hlen`, `hbinj`, `hv`, `hinj`,
-  `hends` of the dry builder `dry_cycleOfCertificate` (review 40 §4.6: B12 needs them);
-* counting: `CyclePartition.sum_len_eq_handleCount` and `natCard_isBall_eq_handleCount` (as many
-  ball vertices as handles).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsA_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -33,9 +22,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **B6, corrected output (review 40 §3.5).** Without sphere seams and with no bad vertex, the
-ball–handle multigraph has a complete cycle partition: index equivalences with the ball vertices
-and with all handles, a traversal orientation and the builder identity. -/
 theorem exists_complete_cycle_partition (hsph : D.sphereSeamCount = 0)
     (hball : ∀ f, D.faceKind f = .partitioned →
       (∃ e : D.face f ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, D.faceModel f = .inl e) →
@@ -52,8 +38,6 @@ namespace CyclePartition
 
 variable {D} (P : D.CyclePartition)
 
-/-- **The dry builder's hypotheses, per cycle** (`dry_cycleOfCertificate`: `hlen`, `hbinj`, `hv`,
-`hinj`, `hends`). -/
 theorem builderData (j : Fin P.cnt) :
     0 < P.len j ∧ Injective (P.ball j) ∧
       (∀ k, D.vertex (P.ball j k) = .zero (P.ballPiece j k) (.ball (P.ballModel j k))) ∧
@@ -62,13 +46,11 @@ theorem builderData (j : Fin P.cnt) :
         P.ball j (rimBall (P.len j) k b) :=
   ⟨P.len_pos j, P.ball_injective j, P.vertex_ball j, P.handle_injective j, P.handleEnd_handle j⟩
 
-/-- The cycle lengths add up to the number of handles. -/
 theorem sum_len_eq_handleCount : ∑ j, P.len j = D.handleCount := by
   have h := Fintype.card_congr P.handleIdx
   rw [Fintype.card_sigma, Fintype.card_fin] at h
   simpa using h
 
-/-- As many ball vertices as cycle positions. -/
 theorem natCard_isBall_eq_sum_len :
     Nat.card {k : Fin D.vertexCount // (D.vertex k).IsBall} = ∑ j, P.len j := by
   rw [← Nat.card_congr P.ballIdx, Nat.card_eq_fintype_card, Fintype.card_sigma]
@@ -76,7 +58,6 @@ theorem natCard_isBall_eq_sum_len :
 
 end CyclePartition
 
-/-- **As many ball vertices as handles** (no sphere seams, no bad vertex). -/
 theorem natCard_isBall_eq_handleCount (hsph : D.sphereSeamCount = 0)
     (hball : ∀ f, D.faceKind f = .partitioned →
       (∃ e : D.face f ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, D.faceModel f = .inl e) →
@@ -87,4 +68,4 @@ theorem natCard_isBall_eq_handleCount (hsph : D.sphereSeamCount = 0)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

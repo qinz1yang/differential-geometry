@@ -5,11 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Surf
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -36,7 +35,6 @@ private local instance staticSurfaceLimitCharted : ChartedSpace H L.M := L.chart
 private local instance staticSurfaceLimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance staticSurfaceLimitT2 : T2Space L.M := L.t2
 
-
 theorem staticScalarNormalized_limit_scalar_one
     (g : SmoothRiemannianMetric I M) (x : ℕ → M)
     (hQ : ∀ i, 0 < metricScalarAt (I := I) g (x i))
@@ -55,7 +53,6 @@ theorem staticScalarNormalized_limit_scalar_one
   exact inv_mul_cancel₀ (hQ (subseq k)).ne'
 
 end ScalarNormalization
-
 
 theorem false_of_static_surface_scalar_normalized_compactness
     [ConnectedSpace M]
@@ -127,4 +124,4 @@ theorem false_of_static_surface_scalar_normalized_compactness
   exact not_intrinsic_line_of_surface_scalar_pos L.metric hcompleteLimit hdim hRic
     L.basepoint hpos ⟨gamma, hline⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

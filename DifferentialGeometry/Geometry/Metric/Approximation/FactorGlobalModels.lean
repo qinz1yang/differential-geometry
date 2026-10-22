@@ -7,7 +7,7 @@ open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 variable {X : ℕ → Type u} {Y : Type v} {Z : Type w}
@@ -70,4 +70,4 @@ theorem PointedGHConverges.exists_product_model_of_growing_local_geometry
     (h.fourPointComparison_zero_of_eventual_comparison hκ hκzero (fun R hR =>
       eventual_fourPointComparison_of_growing_local_geometry p hcurves hκ hρ hdim hlocal hR)) e
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,10 +1,11 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteProductPresentation
 import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFull
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u
-namespace GC.Group
+namespace DifferentialGeometry.GroupTheory
 
 theorem rank_lt_of_nontrivial_split {G A B : Type u}
     [Group G] [Group A] [Group B] [Group.FG G] [Group.FG A] [Group.FG B]
@@ -44,4 +45,4 @@ theorem finiteIndecomposablePresentation_of_fg (G : Type u)
         (ih (Group.rank A) hra A rfl) (ih (Group.rank B) hrb B rfl)
   exact aux (Group.rank G) G rfl
 
-end GC.Group
+end DifferentialGeometry.GroupTheory

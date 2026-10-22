@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialStrainer
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialAnchors
 
-/-!
-# Annular splitting with the original radial function
-
-LC70 preserves the signed centered distance to the original cone center on every source point.
-The thresholds are uniform in the geometry and allow every larger normalization factor.
--/
-
 set_option autoImplicit false
 
 open Set Metric Real
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -134,4 +127,4 @@ theorem exists_original_radial_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
   intro x
   simpa only [MetricSpace.rescale_dist, ← mul_sub] using hG x
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

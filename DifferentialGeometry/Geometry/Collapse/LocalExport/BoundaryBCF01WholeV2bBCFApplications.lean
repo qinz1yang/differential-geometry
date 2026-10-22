@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF01WholeV2bBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RowBCFApplications
 
-/-!
-# Consumer of G30 + G31: the V32 exports with A4 produced and G7, `hdisk` DISCHARGED (lane S-BCF03c)
-
-`exists_boundaryGeometricExports74V32_A4_BCF`: `∃ dec : BoundaryActualDecompositionV2b C.toChain,
-BoundaryGeometricExports74V32 C.toChain dec`, where `(Bs, WF v2b, Z, Kc)` is produced by
-`exists_bcf01_of_A4_BCF` (A4 whole + F3 + BCF01), `er` by `hG4`, and the two fields `partition` and
-`cuspFace` by the BCF03 whole row (`boundaryGeometricExports74V32_of_rows_BCF`). Compared with
-`exists_boundaryGeometricExports74b_A4_OBD` (O-BD2b G5) the quantified inputs `hG7` and `hdisk` are
-gone; the remaining row inputs are `hG4` (G4 / G4s), `hG6` (G6) and `hG6c` (G6c, V32 record), each
-quantified over the produced objects, plus F1's numerics.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The V32 exports with A4 produced, G7 and `hdisk` discharged by the BCF03 row.** -/
 theorem exists_boundaryGeometricExports74V32_A4_BCF
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

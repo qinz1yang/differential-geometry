@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory
@@ -10,14 +8,12 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-
 def cylinderLift {Q : Type*} (H : ℝ × loopCircle → Q) (z : ℂ) : Q :=
   H (z.re, (z.im : loopCircle))
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
-
 
 def cylinderArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (H : ℝ × loopCircle → M) : ℝ :=
   riemannianArea g (cylinderLift H) unitSquare
@@ -37,7 +33,6 @@ theorem cylinderLift_riemannian_lipschitz
   have hH' : LipschitzWith K H := hH
   exact ⟨_, hH'.comp (Complex.reCLM.lipschitzWith.prodMk
     (loopCircle_projection_lipschitz.comp Complex.imCLM.lipschitzWith))⟩
-
 
 theorem geodesicAnnulusArea_eq_cylinderArea
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ₀ γ₁ : loopCircle → M) :

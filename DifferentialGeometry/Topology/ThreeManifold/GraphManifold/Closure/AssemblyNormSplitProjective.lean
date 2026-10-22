@@ -1,40 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRP3Pieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRimShrinkApplications
 
-/-!
-# FC42 normalization, packet N2a: the split of a bad punctured `ℝP³` vertex
-
-Lane ASM-NRM4 (frozen statement `stub_N2a_split`, `build-logs/scratch/ASM-NRM/Targets.lean` v2;
-design of lane ASM-NRM3, approved by main). A bad vertex `k = .zero P (.puncturedRP3 c f hf hr)`
-of a certificate without sphere seams is split along the sphere of chart radius `1 + η`
-(`η = 1 / (4 max B 1)`, `B` a bound of the derivative of the smooth transition):
-
-* `V₁` = the shell `S² × [0, 1]` between chart radii `1` and `1 + η` (`shellVertex`, a slim
-  `sphereInterval` vertex owning the old faces of `k`);
-* `V₂` = the pushed punctured `ℝP³` (`pushedVertex`: the same model, `P.map` replaced by
-  `Ψ ∘ chartPush c η ∘ f`), whose model boundary is the seam sphere;
-* the seam `pushSeam` with collar `(z, s) ↦ Ψ (c ((1 + η + η s / 4) z))`.
-
-N1 (`exists_shrinkRims_avoiding_interior`) first shrinks the rim charts off the compact zone of
-heights `[1 + η/2, 1 + 3η/2]` (`pushZone`); then ONE call of the generic split
-`exists_vsplit_output` gives the output.
-
-* `DecompositionCertificate.exists_splitPuncturedRP3` (**N2a**). Deviation from the frozen text: the
-  instance argument `[ConnectedSpace W.Carrier]` is not used and is dropped (strengthening); the
-  verbatim form is kept as an `example`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace PieceEmbedding
 
@@ -44,23 +21,17 @@ variable {W : CompactCarrier.{u}} {P : PieceEmbedding W}
   (hr : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
   {η : ℝ} (hη : 0 < η) (hη4 : η ≤ 1 / 4)
 
-/-- **The shell vertex** `V₁` of the split: the slim `S² × [0, 1]` vertex between chart radii `1`
-and `1 + η`. -/
 def shellVertex : Vertex W :=
   .slim (P.shellPiece hf c.closedBall_subset_source hr hη hη4)
     (.sphereInterval (P.shellPieceDiffeo hf c.closedBall_subset_source hr hη hη4))
 
-/-- **The pushed vertex** `V₂` of the split: the punctured `ℝP³` model of `k`, mapped by
-`Ψ ∘ chartPush c η ∘ f`. -/
 def pushedVertex {B : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hηB : η * B ≤ 1 / 4) :
     Vertex W :=
   .zero (P.pushedPiece hf c.closedBall_subset_source hr hB hη hηB hη4) (.puncturedRP3 c f hf hr)
 
-/-- The seam of the split. -/
 def projectiveSeam : SphereSeam W :=
   pushSeam hf c.closedBall_subset_source hr hη hη4
 
-/-- The compact zone of heights `[1 + η/2, 1 + 3η/2]`. -/
 def pushZone (P : PieceEmbedding W) (f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier)
     (η : ℝ) : Set W.Carrier :=
   range P.map ∩ P.pushHeight f c.chart ⁻¹' Icc (1 + η / 2) (1 + 3 * η / 2)
@@ -136,7 +107,6 @@ theorem boundaryImage_eq_of_puncturedRP3 (hv : D.vertex k = .zero P (.puncturedR
   rw [hv]
   rfl
 
-/-- The model boundary of a punctured `ℝP³` vertex is the bottom sphere of any thin shell. -/
 theorem boundaryImage_eq_sphereLevel_of_puncturedRP3
     (hv : D.vertex k = .zero P (.puncturedRP3 c f hf hr)) {η : ℝ} (hη : 0 < η) (hη4 : η ≤ 1 / 4) :
     (D.vertex k).boundaryImage =
@@ -146,7 +116,6 @@ theorem boundaryImage_eq_sphereLevel_of_puncturedRP3
     P.image_boundary_eq_shellMap_zero hf c.closedBall_subset_source hr hη hη4]
   rfl
 
-/-- **The faces of a punctured `ℝP³` vertex**: each is its whole boundary sphere. -/
 theorem face_eq_sphereLevel_of_puncturedRP3
     (hv : D.vertex k = .zero P (.puncturedRP3 c f hf hr)) {η : ℝ} (hη : 0 < η) (hη4 : η ≤ 1 / 4)
     (f' : Fin D.faceCount) (hf' : D.faceOwner f' = k) :
@@ -158,7 +127,6 @@ theorem face_eq_sphereLevel_of_puncturedRP3
     exact PieceEmbedding.isPreconnected_sphereLevel _ _ _
   rw [D.face_eq_boundaryImage_of_isPreconnected hpre f' hf', hB]
 
-/-- A punctured `ℝP³` vertex is no torus side. -/
 theorem torusSide_ne_of_puncturedRP3 (hv : D.vertex k = .zero P (.puncturedRP3 c f hf hr))
     (c' : Fin D.torusSeamCount) (b : Bool) : D.torusSide c' b ≠ some k := by
   intro hs
@@ -176,7 +144,6 @@ theorem torusSide_ne_of_puncturedRP3 (hv : D.vertex k = .zero P (.puncturedRP3 c
     ((face_eq_sphereLevel_of_puncturedRP3 hv (η := 1 / 4) (by norm_num) le_rfl f' hfo).symm.trans
       hface)
 
-/-- A punctured `ℝP³` vertex owns no external port. -/
 theorem externalOwner_ne_of_puncturedRP3 (hv : D.vertex k = .zero P (.puncturedRP3 c f hf hr))
     (i : Fin n) : D.externalOwner i ≠ k := by
   intro hi
@@ -193,7 +160,6 @@ variable (hv : D.vertex k = .zero P (.puncturedRP3 c f hf hr)) {η : ℝ} (hη :
   (hη4 : η ≤ 1 / 4) {B : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hηB : η * B ≤ 1 / 4)
 
 include hv hB hηB in
-/-- The two vertices of the split cover the old vertex. -/
 theorem shellVertex_union_pushedVertex :
     (PieceEmbedding.shellVertex c hf hr hη hη4).image ∪
         (PieceEmbedding.pushedVertex c hf hr hη hη4 hB hηB).image = (D.vertex k).image := by
@@ -210,7 +176,6 @@ theorem shellVertex_union_pushedVertex :
     · exact Or.inr ⟨hx, h⟩
 
 include hB hηB in
-/-- The interiors of the two vertices of the split are disjoint. -/
 theorem disjoint_interior_shellVertex_pushedVertex :
     Disjoint (interior (PieceEmbedding.shellVertex c hf hr hη hη4).image)
       (interior (PieceEmbedding.pushedVertex c hf hr hη hη4 hB hηB).image) := by
@@ -307,7 +272,6 @@ theorem boundaryImage_pushedVertex :
   exact PieceEmbedding.image_boundary_pushedMap hf c.closedBall_subset_source hr
 
 include hv in
-/-- No face meets the seam sphere. -/
 theorem disjoint_face_projectiveSeam (f' : Fin D.faceCount) :
     Disjoint (D.face f') (PieceEmbedding.projectiveSeam c hf hr hη hη4).zeroSphere := by
   by_cases hf' : D.faceOwner f' = k
@@ -328,8 +292,6 @@ theorem disjoint_face_projectiveSeam (f' : Fin D.faceCount) :
     exact ((D.disjoint_interior_image_vertex hf').mono hS hsub).symm
 
 include hv in
-/-- **The vertex side of a rim chart at the split vertex stays in the shell**, when the rim chart
-target avoids the zone of heights `[1 + η/2, 1 + 3η/2]`. -/
 theorem rimChart_mem_shellVertex {h : Fin D.handleCount} {b : Bool} (hk : D.handleEnd h b = k)
     (hrim : Disjoint (D.rimChart h b).target (PieceEmbedding.pushZone c P f η))
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ (D.rimChart h b).source) (hp2 : p.2.2 ≤ 0) :
@@ -389,10 +351,6 @@ end Split
 
 end Projective
 
-/-- **N2a. The split of a bad punctured `ℝP³` vertex** along the parallel sphere of chart radius
-`1 + η` (after N1): a certificate on the same `W, E` with one sphere seam whose non-side bad
-vertices are at most the bad vertices of `D` other than `k`, without closed zero vertices,
-inheriting the rim-product clause. -/
 theorem exists_splitPuncturedRP3 (D : DecompositionCertificate W E)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (hσ : D.sphereSeamCount = 0)
     {k : Fin D.vertexCount} (hk : k ∈ D.badVertexSet)
@@ -448,24 +406,6 @@ theorem exists_splitPuncturedRP3 (D : DecompositionCertificate W E)
   exact ⟨D'', c'', h1, hcount.trans_eq (D.badVertexCount_shrinkRims ε hε hε1), hnz'',
     fun hD => hrp'' (hrp hD)⟩
 
-/-- The frozen form of N2a (`stub_N2a_split`), with its unused connectedness instance. -/
-example [ConnectedSpace W.Carrier] (D : DecompositionCertificate W E)
-    (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (hσ : D.sphereSeamCount = 0)
-    {k : Fin D.vertexCount} (hk : k ∈ D.badVertexSet)
-    {P : PieceEmbedding W}
-    {c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
-    {f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier} {hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f}
-    {hr : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}}
-    (hv : D.vertex k = .zero P (.puncturedRP3 c f hf hr)) :
-    ∃ (D'' : DecompositionCertificate W E) (c'' : Fin D''.sphereSeamCount),
-      D''.sphereSeamCount = 1 ∧
-      (D''.badVertexSet.filter fun k => ∀ b, k ≠ D''.sphereSide c'' b).card + 1 ≤ D.badVertexCount ∧
-      (∀ k C, D''.vertex k ≠ .closedZero C) ∧ (D.RimProduct → D''.RimProduct) :=
-  D.exists_splitPuncturedRP3 hnz hσ hk hv
-
-/-- **Consumer: the split step without sphere seams.** With no sphere seam, no closed zero vertex
-and positive measure, a split certificate with one sphere seam and fewer non-side bad vertices
-exists (N2a at a bad punctured `ℝP³` vertex, N3a at a bad `S² × I` vertex). -/
 theorem exists_split_of_sphereMeasure_pos (D : DecompositionCertificate W E)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (hσ : D.sphereSeamCount = 0)
     (hμ : 0 < D.sphereMeasure) :
@@ -481,4 +421,4 @@ theorem exists_split_of_sphereMeasure_pos (D : DecompositionCertificate W E)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

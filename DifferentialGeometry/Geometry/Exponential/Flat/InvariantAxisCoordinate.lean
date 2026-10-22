@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
-/-!
-A common nonzero fixed vector of the finite actual linear group produces an invariant
-integer covector. Finite averaging of actual lattice coordinates is nonzero on that vector.
-Multiplication by the group cardinality makes every affine increment integral. Neither a
-coordinate nor cyclic holonomy is supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section

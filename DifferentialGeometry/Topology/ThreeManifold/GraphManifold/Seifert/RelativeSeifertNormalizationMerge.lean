@@ -1,20 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationRaw
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationRaw
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
-
-/-!
-# The separating single-sphere reconstruction with its core formula
-
-Lane BR, tier R7 (review 26 §7). For a single-tube spherical cut-cap transition `E` of a closed
-connected oriented `M` whose two capped sides lie in different components `A`, `B`, the proof of
-`MoveSplitSphere.nonempty_diffeomorph_connectedSum_of_cutCapVertex_ne` composes the paired-ball
-uncapping diffeomorphism, the merge quotient step, the empty-gluing step and the sigma fibre
-over the merged factor, and forgets all formulas. `exists_mergeDiffeomorph_core` re-runs the same
-construction and keeps them: the diffeomorphism `K` from `M` onto the smooth connected sum of `A`
-and `B` along the cap ball charts sends a core point `y` whose core image lies in `A` outside the
-unit cap ball to `interiorLeft` of that core image. Core points avoid every cap ball of radius
-`2` (`flagMap_ne_core`).
--/
 
 set_option autoImplicit false
 
@@ -25,7 +10,7 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -194,4 +179,4 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     rw [h4, hzv, hy'2]
     rfl
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

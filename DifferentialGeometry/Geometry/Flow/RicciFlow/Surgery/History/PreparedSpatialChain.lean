@@ -1,19 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialState
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ScaffoldData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHistoryRestriction.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHistoryRestriction.BasicPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- The full histories leave a strict buffer after every integer observation. -/
 def preparedSpatialHorizon : ℕ → ℝ
   | 0 => 0
   | n + 1 => (3 : ℝ) ^ n
@@ -26,9 +25,6 @@ theorem nat_lt_three_pow (n : ℕ) : (n : ℝ) < (3 : ℝ) ^ n := by
     rw [Nat.cast_add, Nat.cast_one, pow_succ]
     nlinarith
 
-/-- This is the actual selected recursive family, including its prescribed fine
-accuracy and delayed radius activation. Its existence is supplied by the base
-and prepared spatial successor; it is not a replacement geometric hypothesis. -/
 structure PreparedSpatialChain (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (P : OrientedThreeStage.{u}) (g : P.Metric) where
   state : ∀ n : ℕ, PreparedSpatialState pBase C P g
@@ -47,7 +43,6 @@ variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
   (S : PreparedSpatialChain pBase C P g)
 
-/-- Observe the same full history at the integer, strictly before its horizon. -/
 def observationTime (n : ℕ) : Icc (0 : ℝ) (S.state (n + 1)).history.horizon :=
   ⟨n, Nat.cast_nonneg n, by
     rw [(S.state (n + 1)).horizon_eq]
@@ -111,8 +106,6 @@ theorem observation_successor (n : ℕ) :
   exact (S.successor (n + 1)).parameters_past t
     (ht.trans (nat_lt_three_pow n).le)
 
-/-- Integer observations are restrictions of this chain, with its original
-marking. No independently constructed scaffold history is selected. -/
 def tower : RetainedCoreObservationTower P g where
   history := fun n => (S.observation n).history
   horizon_eq := fun n => (S.observation n).horizon_eq
@@ -126,8 +119,6 @@ open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq
   overlap_spatialWitness_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
-/-- The strict full-history buffer supplies the closed endpoint of each actual
-integer observation, including a surgery birth at that integer. -/
 theorem observation_canonical (n : ℕ)
     (t : Icc (0 : ℝ) (S.observation n).history.toHistory.horizon)
     (x : ((S.observation n).history.toHistory.stageAt t).Carrier)
@@ -164,4 +155,4 @@ theorem observation_canonical (n : ℕ)
   exact ⟨W', hW'⟩
 
 end PreparedSpatialChain
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

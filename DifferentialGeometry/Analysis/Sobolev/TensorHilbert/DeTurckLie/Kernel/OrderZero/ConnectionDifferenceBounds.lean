@@ -18,7 +18,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -303,15 +303,15 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem exists_fixed_connectionDifference_sqrt_bound (g₀ g_bg : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (x : M) (v w : TangentSpace I x),
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x v w)
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x v w)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w)) ≤
         C * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
   classical
   obtain ⟨K, hK0, hK⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M)
     g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀)
   refine ⟨Real.sqrt K, Real.sqrt_nonneg _, ?_⟩
   intro x v w
-  set cd : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x v w with hcd_def
+  set cd : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w with hcd_def
   set W : TensorRSSpace 1 2 I x := connectionDifferenceFib (I := I) g_bg g₀ x with hW_def
   have hval : Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
@@ -330,9 +330,9 @@ theorem exists_fixed_connectionDifference_sqrt_bound (g₀ g_bg : SmoothRiemanni
     rw [connectionDifferenceFib_apply_eval (I := I) g_bg g₀ x (g0FlatCLM (I := I) g₀ x cd) ![v, w]]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [show (g0FlatCLM (I := I) g₀ x cd)
-          (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x v w) =
+          (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w) =
         cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x cd)
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x v w) from
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w) from
       (cotangentToDual_apply (I := I) (x := x) _ _).symm]
     rw [cotangentToDual_g0FlatCLM (I := I) g₀ x cd]
   have habs := abs_tensor12_flat_eval_le_fibreNorm_mul_sqrt_local (I := I) (M := M)

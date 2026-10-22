@@ -95,7 +95,6 @@ theorem ContinuousLinearEquiv.continuousOn_bundle_apply_of_symm
     (congrFun (t.continuousLinearEquivAt_apply k p.proj hp') p.snd).symm
   rw [hpval, ContinuousLinearEquiv.symm_apply_apply]
 
-
 theorem ContinuousLinearEquiv.continuousOn_bundle_trans_of_symm
     (q r : ∀ x, V x ≃L[k] W) {U U' : Set B}
     (hq : ∀ w : W, ContinuousOn (fun x => (⟨x, (q x).symm w⟩ : TotalSpace F V)) U)

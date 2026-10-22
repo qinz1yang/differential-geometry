@@ -1,21 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldObservation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.AffineJoinNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldObservationPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.AffineJoinNoncollapsePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
-
-/-!
-# S-CH11-FIX11 port of astra `CommonScaffoldExtension`（`PortC11P`）
-
-来源：donor `CommonScaffoldExtension.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 3 处陈述里的 `StandardCap.transitionEnd` unknown identifier（本树此处 `StandardCap` 不解析到
-  `PDE.RicciFlow.StandardCap`）→ 全名 `DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd`；
-* 5 个只在 `∃` 陈述里出现、证明不引用的 binder（`I` ×2、`hp` ×3）加 `_` 前缀
-  （unusedVariables；binder 名不改变陈述）。
-
-原路径 `CommonScaffoldExtension` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -23,9 +11,9 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,23 +23,18 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- Extend an actual marked history to any later observation time, retaining
-its selected records and parameter functions. Only the new tail's static view
-is restricted; its fine records, noncollapse and compact debits are also kept.
-The positive local and joined coefficients precede the requested quality.
-The raw initial prefix is the one from the same final concatenation. -/
 theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
     ∃ (fixed : StaticCapScaffold) (recenter : ℝ),
     (4 ≤ recenter ∧ ∃ (A : ℝ) (hA : 0 < A),
       fixed = StaticCapScaffold.ofCollarLength A hA ∧
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
+      DifferentialGeometry.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
       (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (pH : CutoffParameters)
       (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH),
       pH.fixed = fixed → pH.recenterConstant = recenter →
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
+      DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
       HistoryEventControl H → (∀ i b, ((old i).static b).hasCanonicalWindow) →
     ∀ (εH κH : ℝ), 0 < εH → 0 < κH →
       H.NoncollapsedBefore κH εH H.horizon →
@@ -188,7 +171,6 @@ theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
   intro i
   exact hTail i
 
-/-- Forget only the native distance certificate from this actual producer. -/
 theorem exists_common_scaffold_extension_with_raw_prefix :
     ∃ (fixed : StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -196,7 +178,7 @@ theorem exists_common_scaffold_extension_with_raw_prefix :
       (pH : CutoffParameters)
       (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH),
       pH.fixed = fixed → pH.recenterConstant = recenter →
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
+      DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
       HistoryEventControl H → (∀ i b, ((old i).static b).hasCanonicalWindow) →
     ∀ (εH κH : ℝ), 0 < εH → 0 < κH →
       H.NoncollapsedBefore κH εH H.horizon →
@@ -296,8 +278,6 @@ theorem exists_common_scaffold_extension_with_raw_prefix :
   refine ⟨nativeProjectionfield26, nativeProjectionfield27, ?_⟩
   exact nativeProjectionh28.2
 
-/-- Compatibility projection of the same selected extension, omitting only
-its raw initial-prefix witness. All original output data are retained. -/
 theorem exists_common_scaffold_extension :
     ∃ (fixed : StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -305,7 +285,7 @@ theorem exists_common_scaffold_extension :
       (pH : CutoffParameters)
       (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH),
       pH.fixed = fixed → pH.recenterConstant = recenter →
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
+      DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
       HistoryEventControl H → (∀ i b, ((old i).static b).hasCanonicalWindow) →
     ∀ (εH κH : ℝ), 0 < εH → 0 < κH →
       H.NoncollapsedBefore κH εH H.horizon →
@@ -393,4 +373,4 @@ theorem exists_common_scaffold_extension :
   obtain ⟨J, A, _, hn, records, hp, IJ, hresult⟩ := hjoined
   exact ⟨J, A, hn, records, hp, IJ, hresult⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

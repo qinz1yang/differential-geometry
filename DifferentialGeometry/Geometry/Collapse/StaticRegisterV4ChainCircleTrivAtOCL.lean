@@ -1,33 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCircleFactsAtOCL
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
 
-/-!
-# Draft 74 CL0, G8b: the local circle trivializations at `D_R` (clause (f), second part)
-
-Lane O-CL1 (`_OCL`), group G8b. The four trivialization fields of `CircleCutFacts74 P.A P.cut`
-(`neighborhood`, `mem_neighborhood`, `trivialization`, `projection_trivialization`) for the
-produced stage geometry `P` at `D_R`, from lane S-EDP-FDC2's `circleProj_trivial_EFE` on the actual
-chain, carried to `W` by `M.ψ`:
-
-* generic: `Diffeomorph.opensCongr_OCL` (cast along `U = U'`), `Diffeomorph.opensTop_OCL`
-  (`⊤ ≃ₘ N`), and **`trivPullback_OCL`**: a local trivialization of `πX` over `Q` pulled back along
-  diffeomorphisms `α` (total spaces) and `β` (bases) with `πX ∘ α = β ∘ πW`, with
-  `trivPullback_OCL_proj` (the first coordinate is `πW`);
-* at `D_R`: `circleParent_eq_OCL` (the carried circle source is `M.ψ(circleDomain_EFE)`),
-  `circleTotal_OCL` (`α`), `circleTotal_comm_OCL`;
-* **`circleCutFactsAt2_OCL`**: `CircleCutFacts74 P.A P.cut` from FDC03's saturation
-  `M₃ = q₀⁻¹(C₁)` ALONE (with G8a's `proper` and `cbase_compact`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,7 +20,6 @@ variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [T
   {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'} {N : Type*}
   [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- The diffeomorphism along an equality of open sets. -/
 def _root_.Diffeomorph.opensCongr_OCL {U U' : Opens N} (h : U = U') : U ≃ₘ⟮I, I⟯ U' where
   toFun x := ⟨x.1, by rw [← h]; exact x.2⟩
   invFun y := ⟨y.1, by rw [h]; exact y.2⟩
@@ -47,7 +28,6 @@ def _root_.Diffeomorph.opensCongr_OCL {U U' : Opens N} (h : U = U') : U ≃ₘ�
   contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff U' _).mp contMDiff_subtype_val
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_subtype_val
 
-/-- The top open set is diffeomorphic to the space. -/
 def _root_.Diffeomorph.opensTop_OCL : (⊤ : Opens N) ≃ₘ⟮I, I⟯ N where
   toFun x := x.1
   invFun y := ⟨y, trivial⟩
@@ -61,8 +41,6 @@ variable {Dw Dx Bw Bx : Type*} [TopologicalSpace Dw] [ChartedSpace HN Dw]
   [TopologicalSpace Bw] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) Bw]
   [TopologicalSpace Bx] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) Bx]
 
-/-- **A local trivialization pulled back** along diffeomorphisms of the total spaces (`α`) and of
-the bases (`β`) commuting with the projections. -/
 def trivPullback_OCL (πw : C(Dw, Bw)) (πx : C(Dx, Bx)) (α : Dw ≃ₘ⟮I, I'⟯ Dx)
     (β : Bw ≃ₘ⟮𝓡 2, 𝓡 2⟯ Bx) (hcomm : ∀ x, πx (α x) = β (πw x)) (Q : Opens Bx)
     (Ψ : (Opens.comap πx Q) ≃ₘ⟮I', (𝓡 2).prod (𝓡 1)⟯ (Q × Circle)) :
@@ -76,7 +54,6 @@ def trivPullback_OCL (πw : C(Dw, Bw)) (πx : C(Dx, Bx)) (α : Dw ≃ₘ⟮I, I'
     ((α.restrictPreimage74 (Opens.comap πx Q)).trans
       (Ψ.trans ((β.restrictPreimage74 Q).symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))))
 
-/-- The pulled-back trivialization has first coordinate `πw`. -/
 theorem trivPullback_OCL_proj (πw : C(Dw, Bw)) (πx : C(Dx, Bx)) (α : Dw ≃ₘ⟮I, I'⟯ Dx)
     (β : Bw ≃ₘ⟮𝓡 2, 𝓡 2⟯ Bx) (hcomm : ∀ x, πx (α x) = β (πw x)) (Q : Opens Bx)
     (Ψ : (Opens.comap πx Q) ≃ₘ⟮I', (𝓡 2).prod (𝓡 1)⟯ (Q × Circle))
@@ -104,7 +81,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- The carried circle source of the produced stage geometry is `M.ψ(circleDomain_EFE)`. -/
 theorem circleParent_eq_OCL :
     (S.closedStagesAt_OCL B hT hεr A zero).A.circle.restrictParent
         (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen =
@@ -133,8 +109,6 @@ theorem circleParent_eq_OCL :
     exact hpx ▸ (S.closedStagesAt_OCL B hT hεr A zero).A.circle.mem_restrictParent_of
       ((S.circleStage74 A).mem_restrictParent_of hq hR) trivial
 
-/-- The total-space diffeomorphism `α`: the carried circle source to `circleDomain_EFE` by
-`M.ψ⁻¹`. -/
 def circleTotal_OCL :
     (S.closedStagesAt_OCL B hT hεr A zero).A.circle.restrictParent
         (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen
@@ -142,7 +116,6 @@ def circleTotal_OCL :
   (Diffeomorph.opensCongr_OCL (S.circleParent_eq_OCL B hT hεr A zero)).trans
     (M.ψ.restrictOpens74 S.chain.circleDomain_EFE)
 
-/-- `α` commutes with the projections (`q₀` read on both sides). -/
 theorem circleTotal_comm_OCL
     (x : (S.closedStagesAt_OCL B hT hεr A zero).A.circle.restrictParent
       (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen) :
@@ -153,9 +126,6 @@ theorem circleTotal_comm_OCL
         (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen x) := by
   rfl
 
-/-- **The circle facts at `D_R` from FDC03's saturation alone**: the local trivializations are
-S-EDP-FDC2's `circleProj_trivial_EFE` pulled back along `M.ψ` (`trivPullback_OCL`); `proper` and
-`cbase_compact` from G8a. -/
 def circleCutFactsAt2_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (hsat : (S.closedStagesAt_OCL B hT hεr A zero).cut.M₃ =
       (S.closedStagesAt_OCL B hT hεr A zero).cut.circleRegion) :
@@ -184,7 +154,6 @@ def circleCutFactsAt2_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
       (Classical.choose (Classical.choose_spec (htriv (β c))).2)
       (Classical.choose_spec (Classical.choose_spec (htriv (β c))).2) x)
     hsat
-
 
 end At
 

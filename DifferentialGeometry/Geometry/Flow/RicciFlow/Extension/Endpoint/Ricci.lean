@@ -4,13 +4,14 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology BigOperators
@@ -245,4 +246,4 @@ theorem ricci_tendsto_left
   refine ⟨fun k => phi k + n0, ?_⟩
   simpa [gSeq, qShift, qSeq, Function.comp_apply] using hRicLim
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

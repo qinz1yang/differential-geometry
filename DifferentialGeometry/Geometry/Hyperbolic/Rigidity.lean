@@ -21,5 +21,4 @@ def hasConstantSectionalCurvature (g : SmoothRiemannianMetric (𝓡 3) M) (K : �
   ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
     LinearIndependent ℝ ![v, w] → Geometry.Riemannian.sectionalCurvature g p v w = K
 
-
 end DifferentialGeometry.Geometry.Hyperbolic

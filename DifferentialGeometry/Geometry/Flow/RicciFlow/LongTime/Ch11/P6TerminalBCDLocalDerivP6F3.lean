@@ -1,34 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalBCDLocalP6F3
 
-/-!
-# BCDT 局域 `hderivL` 的 ∂ₜ 分量 ⇐ hgood 时间分量 + `hstayΩ`（O-CH11-FOOT3 G3，后缀 `_P6F3`）
-
-R-C11-15 D-7："hderiv 改为 Ω_k 内 R > Cg·R_k 的 hgood 时间分量形"。本文件证明 G2 的 `hderivL`
-（`Cg = 4`、`Cder = Ctime`）可由 selected-family 前缀里的 `hgood`（`HasSpatialCanonicalTimeControl` 的
-时间分量）加一条距离合同 `hstayΩ` 得到：
-* `ObservedHistory.deriv_incoming_of_hgood_P6F3`（PROVED，单点核）：slab `i` 内部时刻 `v`、点
-  `x ∈ stage i⁻`，`(stageAt v)` 中与 `x` HEq 的点满足 HSCTC ⇒ incoming flow 形的
-  `|∂ₜR(·, x)| ≤ Ctime·R²`（slab 桥：`stageMetric_castSucc_apply` + `activeStage` 在 slab 内部 = `i⁻`）。
-* `ObservedHistory.deriv_incoming_of_hgood_stay_P6F3`（PROVED）：单点核 ∘ hgood（距离由 `hstay` 给，
-  `σ − L²/R ≤ a ≤ v′ ≤ b ≤ σ`、阈值 `4R < R(v′, x)`）。
-* **`hderivL_of_hgood_P6F3`**（PROVISIONAL，binder `hstayΩ`）：结论 = G2 `hderivL` binder 逐字（`Cg := 4`，
-  `Cder := Ctime`）。早先 slab 合取用 `hstayΩ` 在 trace 点上；当前 slab 合取用 singleton trace。
-**`hstayΩ`（距离合同）与 J10T0 / CXJT0 的差异**（lead 要求逐字相同，否则写出差异）：
-* 内容相同：trace 点在使用时刻 `v` 落在 selected 邻域 Ω_k，即
-  `d_v(seedTrace(v), ·) ≤ d_σ(seedTrace(σ), y) + L/√R`，与 CXJT0
-  `timeFootprint_of_hgood_stopped_CXJT0` 的单 n `hstop` 体逐字同一不等式（左右两边逐字）。
-* 索引不同：`hstop` 对固定 `(a, t)` 与 activeStage 索引的 trace `A : activeStage a → activeStage t`
-  量化 `A.point (activeStage v)`；BCDT 消费端（P6WB `hslabs`）的 trace 是 event 索引
-  `B : first → (i k)⁻`，时刻在 incoming slab 内（`v < σ = time (i k).succ`），故 `hstayΩ` 量化
-  `∀ U_t 点 z、∀ B、∀ m（first ≤ m ≤ (i k)⁻）、∀ v ∈ [t − T/R_k, t]`（`activeStage v = m`）、
-  `∀ zz HEq B.point m`。
-* CXJT0 序列形 `hdistW`（= P6CD `hgrad_of_selection_sameSlab_Cg_P6CD` 的 `hdistW`）带
-  `activeStage v = activeStage σ`，指 σ 所在（event 之后的）slab；BCDT 窗口在 event 之前的 incoming
-  slab，序列形 `hdistW` 不适用（`v < σ` 时同 slab 条件只剩 `v = σ`）。
-非循环：只用前缀里的 `hgood`、`haS`、`hL`；不含 HU / hclosG / hscalU / CanonicalLateCore / hspine /
-`hderivKC` / 全局 `EventSlabsDerivative`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,24 +7,22 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- `l = m` 的 stage 之间取 HEq 代表。 -/
 private theorem exists_heq_of_stage_eq_P6F3 (H : ObservedHistory.{u})
     {l m : Fin (H.eventCount + 1)} (h : l = m) (x : (H.stage l).Carrier) :
     ∃ z : (H.stage m).Carrier, HEq z x := by
   subst h
   exact ⟨x, HEq.rfl⟩
 
-/-- 标量 `stageMetric m` ↔ incoming（`m = i⁻`）。 -/
 private theorem scalar_of_stage_P6F3 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ)
     (x : (H.stage i.castSucc).Carrier) (z : (H.stage m).Carrier) (hz : HEq z x) :
@@ -63,7 +32,6 @@ private theorem scalar_of_stage_P6F3 (H : ObservedHistory.{u}) (i : Fin H.eventC
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-/-- 时间导数 `stageMetric m` → incoming（`m = i⁻`）。 -/
 private theorem deriv_of_stage_P6F3 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ) (Ctime : ℝ≥0)
     (x : (H.stage i.castSucc).Carrier) (z : (H.stage m).Carrier) (hz : HEq z x)
@@ -76,7 +44,6 @@ private theorem deriv_of_stage_P6F3 (H : ObservedHistory.{u}) (i : Fin H.eventCo
   simp only [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-/-- slab 内部时刻的 `activeStage`（ObservedHistory 版）。 -/
 theorem ObservedHistory.activeStage_eq_of_mem_slab_P6F3 (H : ObservedHistory.{u})
     (j : Fin H.eventCount) (τ : Icc (0 : ℝ) H.horizon)
     (h1 : H.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time j.succ) :
@@ -85,8 +52,6 @@ theorem ObservedHistory.activeStage_eq_of_mem_slab_P6F3 (H : ObservedHistory.{u}
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨h1, h2⟩))
 
-/-- **单点核（PROVED，`_P6F3`）**：slab `i` 内部时刻 `v`、`x ∈ stage i⁻`；`stageAt v` 中与 `x` HEq 且
-标量 `≥ q` 的点满足 HSCTC，且 `q ≤ R(v, x)` ⇒ incoming flow 形 `|∂ₜR(·, x)| ≤ Ctime·R²`。 -/
 theorem ObservedHistory.deriv_incoming_of_hgood_P6F3 {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (H : ObservedHistory.{u}) (i : Fin H.eventCount) (x : (H.stage i.castSucc).Carrier)
     (v : Icc (0 : ℝ) H.horizon) (hv1 : H.time i.castSucc < v) (hv2 : (v : ℝ) < H.time i.succ)
@@ -103,9 +68,6 @@ theorem ObservedHistory.deriv_incoming_of_hgood_P6F3 {eps C1 C2 : ℝ} {Ctime : 
   have hd := hctl'.2 (by rw [hact]; exact hv1) (hv2.trans_le (H.time_le_horizon_at _))
   exact deriv_of_stage_P6F3 H i hact.symm (v : ℝ) Ctime x zz hzz hd
 
-/-- **单点核 ∘ hgood（PROVED，`_P6F3`）**：hgood（单条 history，阈值 `4R`）+ `hstay`（`[a, b]` 内、
-`activeStage v = i⁻` 的时刻，与 `x` HEq 的点在 Ω 内）+ `σ − L²/R ≤ a ≤ v′ ≤ b ≤ σ`、`aSeed ≤ a`、
-`4R < R(v′, x)` ⇒ incoming flow 形 `|∂ₜR(·, x)| ≤ Ctime·R²`。 -/
 theorem ObservedHistory.deriv_incoming_of_hgood_stay_P6F3 {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (H.stageAt Tn).Carrier}
@@ -150,10 +112,8 @@ theorem ObservedHistory.deriv_incoming_of_hgood_stay_P6F3 {eps C1 C2 : ℝ} {Cti
     (fun zz hzz hq4 => hgood v hav hvs (haL.trans hav') zz
       (hstay v hav hvs hav' hvb hact zz hzz) hq4)
 
-/-- **`hderivL` ⇐ hgood + `hstayΩ`（PROVISIONAL，`_P6F3`）**：结论 = G2 `hderivL` binder 逐字
-（`Cg := 4`、`Cder := Ctime`）；binder `hstayΩ`（与 CXJT0 `hstop` 的差异见文件头）。 -/
 theorem hderivL_of_hgood_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hstayΩ :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -163,7 +123,7 @@ theorem hderivL_of_hgood_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -217,7 +177,7 @@ theorem hderivL_of_hgood_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -312,4 +272,4 @@ theorem hderivL_of_hgood_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hstt (i k).castSucc le_rfl z hz (BackwardPointTrace.singleton (Kh k) (i k).castSucc z)
         (i k).castSucc le_rfl le_rfl)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05ModelMetric
 import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 
-/-!
-# LPA05 with the carrier: the selected zero packets keep their closed cores
-
-`lpa05_selected_zero_packets_with_witnesses` (row LPA05) on the witnesses of
-`lpa02_uniform_joint_zero_witnesses_withCarrier`: the SAME selection, zero-model family, buffers,
-shell splittings, coordinates and cutoffs, and in addition, with the witnesses fixed ONCE at every
-point before the selection:
-
-* for every model `b` a core coordinate `u b` and its type: `u b = 0` on a compact model, or the
-  fibre radius of the soul bundle `D : TotalSpace F V ≃ N b` (point, circle or `𝓡 2`-surface base
-  with `sec ≥ 0`);
-* at every selected centre `c`, for the SAME radial function `η_c` of the zero-model ball and every
-  `ρ ∈ [1/5, 2]`: a level `T > 0` and an ambient partial diffeomorphism `Ψ : X ⇀ N_c` with
-  `{η_c ≤ ρ} ⊆ dom Ψ` and `Ψ '' {η_c ≤ ρ} = {u_c ≤ T}` (closed LC38: the actual sublevel is the
-  pulled-back model core; `Ψ⁻¹` is the isotopy-modified comparison map).
-
-The LCP04/LC73 tolerance is decreased to `ε ≤ 1/64` (the closed LC38 margin).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +21,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -49,14 +30,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **LPA05 (row).** After `β 1 < ζ < 1`: constants `ε, δ', Λ'`; then for `T ≥ 20 Λ'`,
-`0 < e < 1/40` and LPA01's standing data (`10 ≤ K`) there are `V ≥ T` (last), one cone error
-`δ < δ'` and a tail on which, for EVERY continuous positive scale `ρ ≤ 2 r_p(w')`, the LPA02
-witnesses fixed once at every point give one LC87 zero-model family at `ρ` (models: the smooth
-LPA02 models with the pulled-back limit metric, isometric to complete nonnegative `C^{K-1}`
-manifolds) with, at every selected centre, the original buffer, LC66's shell splitting, X82's
-original radial coordinate, LC73's adapted coordinates from the SAME radial function, and LPA06's
-zero cutoffs with pairwise disjoint supports. -/
 theorem lpa05_selected_zero_packets_with_witnesses_withCarrier
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -241,7 +214,6 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrier
   choose C mC o hRCD hCp hcone hsmooth using hcones
   choose Ns tNs cNs hNs hhom u hbuf hKL hη hball hcases using hsmooth
   clear hi
-  -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
   have hlower : ∀ p, T * ρ p ≤ r p := fun p => mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -258,12 +230,10 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrier
     rw [@Metric.infDist_singleton (X i)
       ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace] at h
     exact h
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
-  -- LCP04 (aligned) on ONE selection
   obtain ⟨J, hfin, hdisj, hmeet, -, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
@@ -274,7 +244,6 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrier
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right ((min_le_left _ _).trans (min_le_left _ _))
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
   clear himp
-  -- LPA06's zero cutoffs on the same selection
   obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1) (fun j _ => (hO j).1)

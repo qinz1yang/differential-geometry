@@ -7,38 +7,12 @@ import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 
-/-!
-# The BSA05 envelope at all pairs of a nearly cuspidal carrier (statement H)
-
-Blueprint 207B, BSA05 (`B:7915`), first paragraph of the proof; route R3, statement H of
-`design-boundary-geometry-20261004.md` (errata E8 = disposition D8, review §8). With
-`S = 1 + 2/Λ`, `w' = w/(2S³)`, `a = b₀/(2S)`, `b₀ = 1/100`, on the uniform tail
-(`3 ≤ n`, `2S < n`, `1/n ≤ w'`, `δ·16n⁴ ≤ 1`, `1000δ² < w'a²`) the envelope
-`r_p(w) - (Λ/2) d(p, q) ≤ r_q(w')` holds for ALL `p, q`, boundary points included.
-
-A violation gives `0 < u < l`, `d < (S - 1) l` (`l = r_p(w)`, `u = r_q(w')`), hence
-`B(p, l) ⊆ B(q, Sl)` and `V_q(Sl) ≥ w l³ = 2S³ w' l³`, while BSA04.a and `n > 2S` give `4Sl < R_p`.
-* Interior branch, `Sl < d(q, ∂W)`: B2 (`localBishopGromov_real_cross_of_distanceToBoundary`)
-  at the centre `q` with outer radius `Sl`, inner radius `u`, `κ = (4Sl)⁻²` gives the relative
-  comparison with constant `e^{1/2} < 2`
-  (`ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary`).
-* Near branch, `d(q, ∂W) ≤ Sl`: then `d(p, ∂W) < 2Sl`; `d(p, ∂W) > 10` is excluded by
-  `R_p ≤ d(p, ∂W) + 3`; G's volume bound at `p` gives `l ≤ r_p(w') < a`, so `d(q, ∂W) ≤ Sl < b₀/2`
-  and Q (`NearlyCuspidalBoundary.collar_comparison`) on `[u, Sl]` gives the constant `< 3/2 < 2`.
-
-BSA02 (Bishop–Gromov up to a convex boundary) is NOT used and stays open (disposition D5).
-
-* `NearlyCuspidalBoundary.firstVolumeScale_sub_le`: the envelope at one pair, with G's two
-  consumer clauses as hypotheses;
-* `H_envelope`: the frozen interface, verbatim, with `δStar = min δ_G (1/1000)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal Topology
@@ -47,9 +21,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- Relative volume comparison below the boundary distance with the buffer constant `e^{1/2}`:
-if `R < d(q, ∂W)` and `sec ≥ -(4R)⁻²` on `B(q, R)`, then `V_q(R) s³ ≤ e^{1/2} R³ V_q(s)` for
-`0 < s ≤ R` (B2 and the crude model bounds `c₃ t³ ≤ V_{-k²}(t) ≤ c₃ t³ e^{2kt}`). -/
 theorem ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (q : W.Carrier) {s R : ℝ} (hs : 0 < s)
     (hsR : s ≤ R) (hdepth : ENNReal.ofReal R < distanceToBoundary W g q)
@@ -85,10 +56,6 @@ theorem ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary (W : Compac
           ring
   exact le_of_mul_le_mul_left key hc
 
-/-- **BSA05 envelope at one pair** (statement H, kernel). On a connected compact carrier with a
-nearly cuspidal boundary, `0 ≤ δ ≤ 1/1000`, the static collapse beyond distance `10`, and G's two
-consumer clauses (near data within `10` of `∂W`; `R_p ≤ d(p, ∂W) + 3`), on the uniform tail the
-envelope `r_p(w) - (Λ/2) d(p, q) ≤ r_q(w')` holds at the pair `p, q` (boundary points allowed). -/
 theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000)
@@ -135,10 +102,8 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     linarith only [hΛd, h2]
   have hSl0 : 0 < S * l := mul_pos hS0 hl
   have huSl : u ≤ S * l := hul.le.trans (le_mul_of_one_le_left hl.le hS1.le)
-  -- the distance is finite (connected carrier)
   have hdfin : riemannianEDistOf g p q ≠ ⊤ := riemannianEDistOf_ne_top g p q
   have hdeq : riemannianEDistOf g p q = ENNReal.ofReal d := (ENNReal.ofReal_toReal hdfin).symm
-  -- `B(p, l) ⊆ B(q, Sl)` and `V_q(Sl) ≥ w l³`
   have hincl1 : riemannianBallOf g p l ⊆ riemannianBallOf g q (S * l) := by
     intro y hy
     change riemannianEDistOf g p y < ENNReal.ofReal l at hy
@@ -153,7 +118,6 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
   have hVSl : w * l ^ 3 ≤ (ballVolume g q (S * l)).toReal := by
     rw [← hVl]
     exact ENNReal.toReal_mono (ballVolume_ne_top g q _) (MeasureTheory.measure_mono hincl1)
-  -- BSA04.a and `n > 2S`: `4Sl < R_p`
   have hstand :=
     ofReal_two_mul_firstVolumeScale_lt_curvatureRadius_of_boundary_data W g hn hδ0 hδn hcoll
       hnear p
@@ -165,7 +129,6 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
       mul_le_mul_of_nonneg_left hlr (mul_nonneg two_pos.le hn0.le)]
   have hR4 : ENNReal.ofReal (4 * (S * l)) < curvatureRadius g p :=
     (ENNReal.ofReal_le_ofReal h4).trans_lt hstand
-  -- the common contradiction: a relative comparison on `[u, Sl]` with a constant `< 2`
   have hfinal : ∀ C : ℝ, C < 2 →
       (ballVolume g q (S * l)).toReal * u ^ 3 ≤ C * (S * l) ^ 3 * (ballVolume g q u).toReal →
         False := by
@@ -182,7 +145,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     have h3 := le_of_mul_le_mul_right h2 hP
     exact not_lt_of_ge h3 hC
   rcases lt_or_ge (ENNReal.ofReal (S * l)) (distanceToBoundary W g q) with hint | hnearq
-  · -- interior branch: B2 at `q` with outer radius `Sl`
+  ·
     have hincl2 : riemannianBallOf g q (S * l) ⊆ riemannianBallOf g p (4 * (S * l)) := by
       intro y hy
       change riemannianEDistOf g q y < ENNReal.ofReal (S * l) at hy
@@ -199,7 +162,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     exact hfinal (Real.exp (1 / 2)) exp_half_lt_two
       (ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary W g q hu huSl hint
         fun y hy => hsec y (hincl2 hy))
-  · -- near branch: Q at `q` on `[u, Sl]`
+  ·
     have hDp : distanceToBoundary W g p ≤ ENNReal.ofReal (S * l + d) := by
       refine (distanceToBoundary_le_add W g p q).trans ?_
       rw [hdeq, ENNReal.ofReal_add hSl0.le hd0]
@@ -244,9 +207,6 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     rwa [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hu.le 3),
       ENNReal.toReal_ofReal hC0] at hreal
 
-/-- **H (BSA05 envelope at all pairs).** On the uniform tail of the BSA04 sequence,
-`r_p(w) - (Λ/2) d(p, q) ≤ r_q(w')` for ALL `p, q` (boundary included), `S = 1 + 2/Λ`,
-`w' = w/(2S³)`, `a = b₀/(2S)`. The frozen interface, verbatim; `δStar = min δ_G (1/1000)`. -/
 theorem H_envelope :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),

@@ -1,21 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 
-/-!
-# Uniform inverse radius under `C¹` convergence (LFR09 kernel, step (b)–(c))
-
-W4-F7b's smallest failing statement for LFR09 was a radius `b > 0`, uniform in `i`, on which the
-maps `w ↦ exp_x^{h_i}(w)` are uniformly close in `C¹` to an isomorphism, so that the contraction
-argument solves `exp_x^{h_i}(w) = y` for all `y` close to `x`. Abstract form, for any parametrised
-family `G i : P × E → E` converging in `C¹` on a box around `(x₀, w₀)`:
-
-* `exists_uniform_surjOn_of_mapCPConvergenceOn_one`: if the partial derivative in `w` of the limit at
-  `(x₀, w₀)` is an isomorphism `A` and the limit has a derivative continuous at `(x₀, w₀)`, there are
-  `b, c, K > 0` such that for a tail of `i`, every `x ∈ closedBall x₀ b` and every `y` with
-  `‖y - G i (x, w₀)‖ ≤ c` there is `w ∈ closedBall w₀ b` with `G i (x, w) = y` and
-  `‖w - w₀‖ ≤ K ‖y - G i (x, w₀)‖`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +12,6 @@ namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-/-- **Uniform inverse radius under `C¹` convergence.** -/
 theorem exists_uniform_surjOn_of_mapCPConvergenceOn_one
     {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

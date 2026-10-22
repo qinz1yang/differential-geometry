@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -43,7 +42,7 @@ theorem normGradSqFun_gSeqExt_of_chi_eq_one
   have heq := gSeqExt_inner_of_mem Phi R bf hsrc htgt k t x hx v w
   rw [hchi, one_smul, sub_self, zero_smul, add_zero] at heq
   exact heq.trans
-    (PDE.RicciFlow.Perelman.KappaSolutions.pointed_srcMetric_inner_eq_pullback
+    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointed_srcMetric_inner_eq_pullback
       Phi hsrc htgt k t x hx v w)
 
 theorem eventually_normGradSqFun_gSeqExt_eq_on_compact

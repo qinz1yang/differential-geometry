@@ -5,7 +5,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

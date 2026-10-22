@@ -1,42 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdcFacts74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEPbrZ
 
-/-!
-# The register's FDC head at ONE strategy, with the old PBR02 static fields kept
-
-Lane S-FC-WRAP5 (suffix `_FCW`), group G15a. Review 78 Q12 (§12.2–12.3, D78-12): the closed rows
-producer's sequence head must come from ONE strengthened implementation. The two heads of the tree
-cannot be spliced: `pbr02_staticEZ_RGC` keeps the validity record
-`PartialClosedThresholdValidityV4Rows`, the non-emptiness of the register and the model
-identification `M.gX = pullbackMetricCross`, but its strategy is not the FDC-capped one;
-`register_yields_fdcFacts_RNUM` produces the FDC facts `Htail` on the capped strategy, but its
-public conclusion drops the validity record, the non-emptiness of the register, the model
-identification and the fact that `n` lies beyond `R.later.tail`.
-
-`register_yields_fdcFacts_head_FCW` is the body of `register_yields_fdcFacts_RNUM` (one strategy:
-FDC caps, chain strategy, realization; then `R`, the common `ε_r, δ, Λ_z`, the realized models of
-the tail, the FDC tail `n_good = max n R.later.tail`, then the member and its base point `x₀`)
-with the conclusion enlarged by
-
-* `PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataSharedV4 K) T` (the derivation of
-  `register_yields_chainEJAZ_RGC`, from the realization's `T.H`, `T.lc18`, `ClosedFamilyAtC14ZV4`);
-* `Nonempty (ClosedRegisterV4 (earlyDataSharedV4 K) T)` (`exists_closedRegisterV4`);
-* the model identification `M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ` on every member;
-* `R.later.tail ≤ n` (the actual `n_good`), before the members and before `x₀`.
-
-The quantifier order is the one of review 78: strategy ≺ register ≺ `(ε_r, δ, Λ_z)` and `n` ≺
-member ≺ base point `x₀`; `n` does not depend on `x₀`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,7 +18,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The register's FDC head with the PBR02 static fields** (module header). -/
 theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -63,14 +35,12 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
             Nonempty (ClosedRowsNumericsAt74 S) ∧ ∀ B : ClosedBases74 S,
               ClosedFdcMemberFacts74 S B := by
   classical
-  -- the FDC triples at `(Δ, β₂, Λ₀)`, FIRST (D74-18: `Δ, β₂, Λ₀`, then `Lc, η₀, w₀`)
   have h2 := fun (Δ β₂ Λ : ℝ) (h : 100 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < Λ) =>
     eventually_fdc02_M1_C14Z_EFC h.1 h.2.1 h.2.2.1 h.2.2.2
   choose! Lc₂ η₂ hLc₂ hη₂ w₂ hw₂ ht₂ using h2
   have h4 := fun (Δ β₂ Λ : ℝ) (h : 100 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < Λ) =>
     eventually_fdc04_M1_C14Z_EFC h.1 h.2.1 h.2.2.1 h.2.2.2
   choose! Lc₄ η₄ hLc₄ hη₄ w₄ hw₄ ht₄ using h4
-  -- ONE strategy: the complete one with the FDC caps, then the chain strategy, then the realization
   obtain ⟨U', hU'U, hchain⟩ := exists_chainEStrategy_RGC K
     ((closedStrategyCompleteV4C (earlyDataSharedV4 K)).withFdcCaps_RNUM
       (fun Δ β₂ Λ => max (Lc₂ Δ β₂ Λ) (Lc₄ Δ β₂ Λ))
@@ -80,7 +50,6 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
     exists_closed_realization_C14Z_RGC K hK A hA Wseq gseq hf hg U'
   have hTU := hTU'.trans_RGC hU'U
   have hT0 := hTU.trans_RGC (ClosedThresholdsV4.withFdcCaps_refines_RNUM _ _ _ _)
-  -- the validity record at THIS T (the same derivation as `register_yields_chainEJAZ_RGC`)
   obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataSharedV4_fields_VAL6 K
   have hb : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)) :=
     hT0.below_VAL6
@@ -102,7 +71,6 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
   generalize ΛzF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
     R.later.split.β₁ = Λz at hΛz ht
   refine ⟨εr, δc, Λz, hεr0, hεr14, ?_⟩
-  -- numerics from the register and the FDC caps (all read BEFORE the member)
   have hΔ100 : 100 ≤ R.later.excl.Δ := R.later.hundred_lt_Δ_VAL6.le
   have hβ₂1 : R.later.excl.β₂ < 1 / 1000000 := by
     have := R.later.β₂_lt_audit_VAL6
@@ -117,7 +85,6 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
       (w₄ R.later.excl.Δ R.later.excl.β₂ R.later.scale.Λ) :=
     lt_min (hw₂ _ _ _ hcond) (hw₄ _ _ _ hcond)
   obtain ⟨hμΔ, hw, hb, hβ1, hLcT⟩ := R.fdcCaps_RNUM hTU.below_VAL6 hη₀p hw₀p
-  -- the realized models of the register's tail: ONE sequence (chosen from `ht`, after `R`)
   have hne : ∀ m, Nonempty (ClosedModel (Wseq m) (gseq m)) := fun m =>
     nonempty_closedModel_VAL (Wseq m) (gseq m) (hf m)
   let M' : ∀ m, ClosedModel (Wseq m) (gseq m) := fun m =>
@@ -153,7 +120,6 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
     hΛz x₀
   refine ⟨⟨F, C⟩, hCx, ⟨closedRowsNumerics_of_register_RNUM hT0.below_VAL6 hT0.Nb_eq hT0.cw_eq
     (by linarith only [hεr14]) ⟨F, C⟩⟩, fun B => ⟨fun D => ?_⟩⟩
-  -- the register values entering the FDC premises
   have hεr2 : εr < 1 / 2 := by linarith only [hεr14]
   have he : R.later.err.co.e₀ ≤ 1 / 1000 := (R.later.e₀_lt.trans_le (min_le_left _ _)).le
   have hwin : ∀ p, firstVolumeScale (M' m).gX p R.later.scale.w / 2 ≤ F.ρ p ∧
@@ -189,7 +155,6 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
       rw [div_le_iff₀ (by norm_num)]
       nlinarith only [h2, h3]
     exact h1.le.trans h4
-  -- ZSP05's slim facts for THIS cut choice (every cut choice has them)
   obtain ⟨hSeq, -, hSreg, hScollar, -⟩ :=
     Gaf02ChainEJA.cutChoice_slim_spec_RNUM (P := F.family) C hεr2 D.toCutChoiceOn74
   have hSfar : ∀ q ∈ D.M₂, ∀ k (hk : k ∈ F.family.slim.centres),
@@ -198,7 +163,6 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
     C.toGaf02ChainE.slim_far_of_relint_EFC (subset_union_left.trans D.K₃_req)
       (M₁ := C.toGaf02ChainE.cutM1_R74) (Msl := D.slimSet)
       (fun p hp hpK => by rw [hSeq]; exact ⟨hp, hpK⟩) (by rwa [D.M₂_eq] at hq) hk hd
-  -- FDC02 and FDC04 at the member (the tail is taken from the realized models)
   have K2 := hn2 F.ρ F.ρ_pos hwin R.later.scale.Λ R.β R.later.err.co.qs K R.later.err.co.qe
     R.later.err.bd.μ R.later.split.b R.later.err.s R.later.err.wk.b' R.later.err.wk.s'
     R.later.err.co.ε R.later.circle.γc R.later.circle.βc R.later.Lmax R.later.err.bd.τ

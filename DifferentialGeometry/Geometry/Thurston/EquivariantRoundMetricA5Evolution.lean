@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
 
-/-!
-# The evolution of the traceless Hessian of the potential along a surface Ricci flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (ii-T),
-§5 of D18 and review 18 §1.2).
-
-Let `f` be the potential, `Δ_{g(t)} f = R - r` with `r = 1 / (T* - t)`, `∂ₜ f = R + r f + a(t)`,
-and `M = ∇²f - ½ (Δf) g` (`tracelessHessAt`). Then
-`surfaceFlow_tracelessHess_tensor_evolution` (D18 (ii-T), frozen): `(∂ₜ - Δ) M = (r - 2 R) M`,
-with `∂ₜ` the plain time derivative of the components and `Δ` the rough Laplacian
-`roughLap0STensor g (iterCov g 2 M 2)`.
-
-* time side: `∂ₜ ∇²f = ∇²R + r ∇²f + 𝔅` (`surfaceFlow_hessFun_hasDerivAt`), `∂ₜ R = ΔR + R²`,
-  `∂ₜ r = r²`, `∂ₜ g = -R g`;
-* space side: `M = ∇²f - P` with `P = (Δf / 2) g`; `ΔP = (ΔR / 2) g`
-  (`covStep_two_of_eq_smul_metric`, `covStep_three_of_eq_dsmul_metric`) and
-  `Δ∇²f = ∇²Δf + 2 R ∇²f - R (Δf) g + 𝔅` (`roughLap_iterCov_hessian`).
-* `hessFun_add_mul_add_const`, `hessFun_mul_add_const`: linearity of `hessFun` on smooth functions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,11 +8,11 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -197,4 +177,4 @@ theorem surfaceFlow_tracelessHess_tensor_evolution [NeZero (Module.finrank ℝ E
   simp only [Pi.sub_apply, hgdef, hRf, hRx]
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -1,44 +1,26 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70C1Neck_O48
 
-/-!
-# CH12-S116, group 1: CAP-EX, ray continuity and positive / round exclusion (`[FROZEN] CH12-S116`)
-
-Abstract sequence setting: `N k` (the slice carriers), `g k`, `y k`, `φ k : LM → N k`, limit `(LM, gL)`,
-isometric ray `γ` (`riemannianEDistOf gL (γ s) (γ s') = |s - s'|`).
-
-* `ray_continuousOn_S116`: an isometric ray is continuous for the manifold topology
-  (`PseudoEMetricSpace.ofRiemannianMetric`).
-* `path_data_S116`: LIMP v2 (scalar + *radial* clause on `γ '' [0, t']`, `K ⊆ src k` eventually)
-  gives eventual control of continuity, scalar ratios and radial distances along `φ k ∘ γ`.
-* `preconnected_meets_frontier_S116`, `edist_sep_S116`: separator inequality for the Riemannian
-  distance (a near-minimal path from outside `C` to `interior C` crosses `frontier C`), used by the
-  cap exclusion (`¬ cap`) in `HANDOVER`.
-* `noWhole_eventually_S116`: `φ k ∘ γ |[t, t']` is connected, so if `R_L(γ t') > C2 (R_L(γ t) + 1) + 1`
-  the witness at `φ k (γ t)` is not a whole-component alternative (positive / round).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Bundle
 open scoped Manifold ContDiff ENNReal NNReal BigOperators
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-/-- An isometric ray is continuous for the manifold topology. -/
 theorem ray_continuousOn_S116 {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM]
     [IsManifold ThreeModel ∞ LM] [T2Space LM] (gL : SmoothRiemannianMetric ThreeModel LM)
     {γ : ℝ → LM} {ρ : ℝ}
@@ -60,7 +42,6 @@ theorem ray_continuousOn_S116 {LM : Type u} [TopologicalSpace LM] [ChartedSpace 
   have hc : Continuous (fun t : Ico (0 : ℝ) ρ => γ t) := hiso.continuous
   exact continuousOn_iff_continuous_domRestrict.mpr hc
 
-/-- A preconnected set meeting `interior C` and the complement of `closure C` meets `frontier C`. -/
 theorem preconnected_meets_frontier_S116 {X : Type*} [TopologicalSpace X] {S C : Set X}
     (hS : IsPreconnected S) {a b : X} (haS : a ∈ S) (hbS : b ∈ S) (ha : a ∈ interior C)
     (hb : b ∉ closure C) : ∃ x ∈ S, x ∈ frontier C := by
@@ -76,9 +57,6 @@ theorem preconnected_meets_frontier_S116 {X : Type*} [TopologicalSpace X] {S C :
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Separator inequality.**  A near-minimal path from `y ∉ closure C` to `p ∈ interior C` crosses
-`frontier C` (Mathlib `exists_lt_of_riemannianEDist_lt`, `riemannianEDist_le_pathELength`,
-`pathELength_add`): for every `r > d(y,p)` there is `a ∈ frontier C` with `d(y,a) + d(a,p) < r`. -/
 theorem edist_sep_S116 {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) {C : Set N} {y p : N}
     (hy : y ∉ closure C) (hp : p ∈ interior C) {r : ℝ≥0∞}
@@ -105,9 +83,6 @@ variable {N : ℕ → Type u} [∀ k, TopologicalSpace (N k)] [∀ k, ChartedSpa
   [∀ k, IsManifold ThreeModel ∞ (N k)]
   {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM] [IsManifold ThreeModel ∞ LM]
 
-/-- Eventual control along `φ k ∘ γ` on `[0, t']` from LIMP v2 (`[FROZEN v2] CH12-O55 LIMP`):
-continuity (`K ⊆ src k` eventually, `φ k` continuous on `src k`), scalar ratios, and the *radial*
-distance `√R(y k) · d(y k, φ k (γ s)) ≈ s` (no pair clause is used). -/
 theorem path_data_S116 (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y : ∀ k, N k)
     (hy : Tendsto (fun k => metricScalarAt (g k) (y k)) atTop atTop)
     (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (φ : ∀ k, LM → N k)
@@ -137,9 +112,6 @@ theorem path_data_S116 (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y :
   rwa [← hx₀, hγd 0 ⟨le_rfl, hs.1.trans hs.2⟩ s hs, zero_sub, abs_neg,
     abs_of_nonneg hs.1, ENNReal.toReal_ofReal hs.1] at h
 
-/-- **Positive / round exclusion.**  If `R_L(γ t') > C2 (R_L(γ t) + 1) + 1`, then for large `k` no
-witness at `φ k (γ t)` is a whole-component alternative: the connected curve `φ k ∘ γ |[t, t']`
-would stay in the whole component `= W.domain`, where `R ≤ C2 R(φ k (γ t))`. -/
 theorem noWhole_eventually_S116 [∀ k, T2Space (N k)] [∀ k, SigmaCompactSpace (N k)]
     (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y : ∀ k, N k)
     (hy : Tendsto (fun k => metricScalarAt (g k) (y k)) atTop atTop)
@@ -181,4 +153,4 @@ theorem noWhole_eventually_S116 [∀ k, T2Space (N k)] [∀ k, SigmaCompactSpace
   have hle := (W.scalar_bounds _ (hD ▸ hmem)).2
   nlinarith [mul_lt_mul_of_pos_left hp' hC2]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

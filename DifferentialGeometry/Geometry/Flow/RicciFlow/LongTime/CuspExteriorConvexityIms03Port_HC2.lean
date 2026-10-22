@@ -3,30 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorCollars
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorCollarsIms03Port_HC2
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
 import DifferentialGeometry.Geometry.Metric.PullbackScaling
 import DifferentialGeometry.Geometry.Operator.HessianAlgebra
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Geometry.Operator.JetComparison
-
-/-!
-# S-MIRRORS port of IMS03 `CuspExteriorConvexity` (`_HC2`)
-
-This is `DifferentialGeometry/Geometry/Flow/RicciFlow/LongTime/CuspExteriorConvexity.lean` of branch
-`gc/juihuichung/ims03-astra-20261005` (tip `f49e541fb`), with six local repairs of elaboration
-details (no statement, no definition and no proof idea is altered):
-* `DifferentialGeometry.isLocalDiffeomorphAt_of_comp` with named arguments `(f := ...) (x := ...)`
-  (this tree also has `DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_comp`);
-* `rw [le_inv_comm₀ two_pos _]` instead of the nonexistent `le_inv_iff₀`;
-* `let` instead of `letI`, `_hU` for two unused binders, `mem_ofPred_eq` for the deprecated
-  `mem_setOf_eq` (lint cleanups).
-The main theorem is `GC.LongTime.PersistentCuspExterior.exists_eventual_convex_profiles`.
-The module `CuspExteriorConvexity` (the IMS03 path) is a shim re-exporting this file; this file
-imports the module `CuspExteriorCollars`, itself a shim of the port of the IMS03 file.
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -38,11 +21,9 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold ContDiff
 
-
-
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Topology
 
 set_option autoImplicit false
@@ -54,20 +35,18 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 namespace PersistentHyperbolicCores
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-  {F : GC.Interface.RawSurgery P g} {K : ℕ}
+  {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- Restricting the original persistent core map to an open subset of its
-actual domain gives a local diffeomorphism. -/
 theorem map_isLocalDiffeomorph_on_open
     (C : PersistentHyperbolicCores F K) (i : Fin C.count)
     (t : ℝ) (ht : C.start ≤ t) (U : Opens (C.model i).Carrier)
@@ -85,8 +64,6 @@ theorem map_isLocalDiffeomorph_on_open
     (hfull ⟨x, hU x.property⟩)
     (isLocalDiffeomorph_subtype_val (C.domain i t) ⟨x, hU x.property⟩)
 
-/-- The actual persistent raw metric error is the derivative norm of the
-normalized original `postMetric` on the same fixed open source. -/
 theorem metricDerivNorm_normalized_pullback_lt
     (C : PersistentHyperbolicCores F K) (i : Fin C.count)
     (t : ℝ) (ht : C.start ≤ t) (U : Opens (C.model i).Carrier)
@@ -109,8 +86,6 @@ theorem metricDerivNorm_normalized_pullback_lt
     t⁻¹ (inv_pos.mpr (C.start_pos.trans_le ht)) k x]
   exact C.metric_error i t ht k hk x hx
 
-/-- All orders through two are supplied at late times, independently of the
-fixed value of `K`. The open set and the point remain unchanged. -/
 theorem metricDerivNorm_normalized_pullback_lt_of_le_two
     (C : PersistentHyperbolicCores F K) (i : Fin C.count)
     (t : ℝ) (ht : C.start ≤ t) (U : Opens (C.model i).Carrier)
@@ -136,8 +111,6 @@ theorem metricDerivNorm_normalized_pullback_lt_of_le_two
   exact C.metricDerivNorm_normalized_pullback_lt i t ht U hU x hx k
     (hk.trans (hnat.trans (le_max_right _ _)))
 
-/-- Multiplying the normalized pullback by the same physical time recovers
-the pullback of the original `postMetric`, as an equality of metrics. -/
 theorem scale_normalized_pullback_eq
     (C : PersistentHyperbolicCores F K) (i : Fin C.count)
     (t : ℝ) (ht : C.start ≤ t) (U : Opens (C.model i).Carrier)
@@ -157,8 +130,6 @@ theorem scale_normalized_pullback_eq
   simp only [scaleMetric_inner]
   rw [← mul_assoc, mul_inv_cancel₀ (C.start_pos.trans_le ht).ne', one_mul]
 
-/-- Constant positive time normalization does not change the covariant
-Hessian of any scalar on this same open source. -/
 theorem hessFun_normalized_pullback_eq
     (C : PersistentHyperbolicCores F K) (i : Fin C.count)
     (t : ℝ) (ht : C.start ≤ t) (U : Opens (C.model i).Carrier)
@@ -175,10 +146,6 @@ theorem hessFun_normalized_pullback_eq
         (C.map_isLocalDiffeomorph_on_open i t ht U hU)) ρ x := by
   rw [localPullMetric_scaleMetric, hessFun_scaleMetric]
 
-
-/-- The scalar germ on the fixed open buffer has exactly the physical
-covariant Hessian after applying the derivative of the original core map.
-Positive time normalization introduces no factor in this identity. -/
 theorem hessFun_postMetric_eq_normalized_pullback_of_germ
     (C : PersistentHyperbolicCores F K) (i : Fin C.count)
     (t : ℝ) (ht : C.start ≤ t) (U : Opens (C.model i).Carrier)
@@ -204,9 +171,6 @@ theorem hessFun_postMetric_eq_normalized_pullback_of_germ
     (fun y : U => C.map i t ht y)
     (C.map_isLocalDiffeomorph_on_open i t ht U hU) ρ x v w).symm
 
-/-- Full positivity on a fixed normalized buffer transfers to the original
-physical metric at its image point. The scalar germ and the derivative
-isomorphism both use the same original persistent core map. -/
 theorem hessFun_postMetric_pos_of_normalized_pullback_germ
     (C : PersistentHyperbolicCores F K) (i : Fin C.count)
     (t : ℝ) (ht : C.start ≤ t) (U : Opens (C.model i).Carrier)
@@ -242,31 +206,26 @@ theorem hessFun_postMetric_pos_of_normalized_pullback_germ
 
 end PersistentHyperbolicCores
 
-end GC.LongTime
-
+end DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
 open DifferentialGeometry.Topology
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The original cusp collar supplies a compact signed band and a positive
-raw-metric tolerance before time is introduced. At a point of that same band,
-the actual persistent metric error and the profile germ imply full Hessian
-positivity for the original physical `postMetric`. -/
 theorem PersistentCuspExterior.exists_compact_cusp_postMetric_hessian_tolerance
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {C : PersistentHyperbolicCores F K} (E : PersistentCuspExterior C)
     (i : Fin C.count) (j : Fin (E.truncation i).count)
     (d : SmoothTwoSidedCollar torusModel (𝓡 3)
       (fun s => (E.truncation i).cuspMap j (s, halfZero)))
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = (E.truncation i).cuspMap j (p.1, halfPoint p.2.val hp)) :
+      d.toFun p = (E.truncation i).cuspMap j (p.1, halfSpacePoint p.2.val hp)) :
     ∃ δ ε : ℝ, 0 < δ ∧ δ < d.radius ∧ 0 < ε ∧ ε ≤ 1 / 2 ∧
       let B : Set d.neighborhood :=
         {q | |collarHeight (C.model i) (E.truncation i) j d q| ≤ δ}
@@ -320,29 +279,25 @@ theorem PersistentCuspExterior.exists_compact_cusp_postMetric_hessian_tolerance
   change (1 / 4 : ℝ) * g₀.inner x v v < hessFun g₀ σ x v v at hmarginx
   linarith
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
 open Filter
 open scoped Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A finite family of the original cusp collars admits one profile radius and
-one positive metric-error tolerance before physical time is introduced. The
-compact bands and the physical Hessian conclusions come from the same per-port
-supplier. The statement also permits an empty family of cusp ports. -/
 theorem PersistentCuspExterior.exists_uniform_cusp_postMetric_hessian_tolerance
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {C : PersistentHyperbolicCores F K} (E : PersistentCuspExterior C)
     (d : ∀ p : Σ i : Fin C.count, Fin (E.truncation i).count,
       SmoothTwoSidedCollar torusModel (𝓡 3)
         (fun s => (E.truncation p.1).cuspMap p.2 (s, halfZero)))
     (heq : ∀ (p : Σ i : Fin C.count, Fin (E.truncation i).count)
       (q : Torus × symmetricOpenInterval (d p).radius) (hq : 0 ≤ q.2.val),
-      (d p).toFun q = (E.truncation p.1).cuspMap p.2 (q.1, halfPoint q.2.val hq))
+      (d p).toFun q = (E.truncation p.1).cuspMap p.2 (q.1, halfSpacePoint q.2.val hq))
     (R : ℝ) (hR : 0 < R) :
     ∃ δ : (Σ i : Fin C.count, Fin (E.truncation i).count) → ℝ,
       ∃ r ε : ℝ, 0 < r ∧ r ≤ R ∧ 0 < ε ∧ ε ≤ 1 / 2 ∧
@@ -400,23 +355,18 @@ theorem PersistentCuspExterior.exists_uniform_cusp_postMetric_hessian_tolerance
   · intro t ht hU haccuracy ρ x hx hxball hρ V hV
     exact hsign t ht hU (haccuracy.trans (hεη p)) ρ x hx hxball hρ V hV
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
 open Filter
 open scoped Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The original persistent cusp exterior has a fixed positive profile width
-and a common late-time threshold. Every resulting profile has positive full
-Hessian in the original physical metric on its entire nonnegative strip.
-The same exterior is its zero sublevel, and its positive domain has compact
-closure. No Hessian sign or replacement metric is assumed. -/
 theorem PersistentCuspExterior.exists_eventual_convex_profiles
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (C : PersistentHyperbolicCores F K) (E : PersistentCuspExterior C) (tmin : ℝ) :
     ∃ a : ℝ, 0 < a ∧ ∃ T : ℝ, ∃ hstart : E.start ≤ T,
       tmin ≤ T ∧ 1 ≤ T ∧ ∀ (t : ℝ) (ht : T ≤ t),
@@ -497,4 +447,4 @@ theorem PersistentCuspExterior.exists_eventual_convex_profiles
   rw [← hmap, ← hqz]
   exact hphysical
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

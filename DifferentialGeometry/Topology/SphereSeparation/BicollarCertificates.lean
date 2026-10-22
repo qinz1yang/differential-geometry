@@ -9,7 +9,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 noncomputable def axialRecenterRadius {a : ℝ} (c : AxialInterval a) : ℝ :=
   min ((c : ℝ) + a) (a - (c : ℝ)) / 2
 
@@ -55,7 +54,6 @@ theorem axialRecenter_coe {a : ℝ} (c : AxialInterval a)
     (axialRecenter c t : ℝ) = (c : ℝ) + (t : ℝ) :=
   rfl
 
-
 theorem axialRecenter_isOpenEmbedding {a : ℝ} (c : AxialInterval a) :
     IsOpenEmbedding (axialRecenter c) := by
   let g : AxialInterval (axialRecenterRadius c) → ℝ :=
@@ -69,13 +67,11 @@ theorem axialRecenter_isOpenEmbedding {a : ℝ} (c : AxialInterval a) :
   funext t
   rfl
 
-
 def recenteredBicollar
     {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (c : AxialInterval a) :
     SphereTwo × AxialInterval (axialRecenterRadius c) → N :=
   fun x ↦ Φ (x.1, axialRecenter c x.2)
-
 
 theorem recenteredBicollar_isOpenEmbedding
     {N : Type*} [TopologicalSpace N] {a : ℝ}

@@ -4,38 +4,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugComponentCapCollarGerm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugComponentCapCharts
 
-/-!
-# Chapter-14 assembly, relative COMPARE G4: the bounded fibre plug is a solid-cap plug
-
-Lane ASM-L2e, group G4. The bounded fibre plug of the tree (`exists_connectedFibrePlug`: a pants
-product filled along its fibre, `Raw` by `ElementaryPresentation.toRaw`, connected, with boundary),
-cut along its bounded split sphere (`exists_boundedSplitSignedTube`), is an inhabitant of
-`SolidCapPlug` (`exists_fibreSolidCapPlug`):
-
-* the cut is the concrete bounded cut (`boundedSphereCutCapped`), its pieces the two capped
-  components `fibrePlugCapComponents`;
-* the solid tori are `exists_boundedPlugMeridionalDiffeomorph` (true side = component `0`);
-* the cap ball charts are the plug cap charts `plugCapAmbientChart` precomposed with the linear
-  extension of their attaching map (`capBallAmbientExtension`, the identity or `-id`), which turns
-  the collar germ `exists_plugComponentCapCollarGerm` into the germ without attaching map;
-* the ports are `fibrePlugSideExternalEquiv`, the markings `boundedPlugMeridionalMarking`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The linear extension of the attaching map of a cap is an involution. -/
 theorem capBallAmbientExtension_involutive {C : CompactCarrier.{u}}
     (B : MixedBoundaryCertificate C) (i : Fin B.sphereCount) (x : E3) :
     B.capBallAmbientExtension i (B.capBallAmbientExtension i x) = x := by
@@ -63,11 +45,11 @@ theorem capBallAmbientExtension_sphere {C : CompactCarrier.{u}}
   rw [B.sphereCapOrientationData.boundary] at hv
   exact hv
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-open GC.GraphManifold.Assembly
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -86,13 +68,11 @@ theorem fibrePlug_boundary_eq :
     W.model.boundary W.Carrier = (E.toTorus.external.shrink hρ hρ1).image :=
   E.toTorus.external_exhausted.trans (E.toTorus.external.shrink_image hρ hρ1).symm
 
-/-- The bounded fibre plug cut along its split sphere. -/
 abbrev fibrePlugSphereCut : SphereCutCapped W (boundedSphereSeam d hs hI)
     (E.toTorus.external.shrink hρ hρ1) :=
   boundedSphereCutCapped d hs hI (E.toTorus.external.shrink hρ hρ1)
     (E.fibrePlug_boundary_eq hρ hρ1) havρ
 
-/-- The normalized cap ball chart of side `i` (no attaching map). -/
 def fibrePlugCapChart (i : Fin 2) :
     PartialDiffeomorph (𝓡 3) (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapCarrier.model
       E3 (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapCarrier.Carrier ∞ :=
@@ -155,12 +135,12 @@ theorem fibrePlugCapChart_germ {η : ℝ} (hη : η ≤ 1 / 4)
         (E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i).core
           ((E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i).sphere 0
             ((E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i).attaching 0 z,
-              halfPoint (2 * r - 2) (by linarith))))
+              halfSpacePoint (2 * r - 2) (by linarith))))
     (i : Fin 2) (z : sphere (0 : E3) 1) (r : ℝ) (hr : 1 ≤ r) (hrη : r < 1 + η) :
     E.fibrePlugCapChart h hlin d hs hI heq hρ hρ1 havρ i (r • (z : E3)) =
       (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapCore
         ((E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphere i
-          (ULift.up z, halfPoint (2 * r - 2) (by linarith))) := by
+          (ULift.up z, halfSpacePoint (2 * r - 2) (by linarith))) := by
   let B := E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ
   let R := B.capBallAmbientExtension i
   have hRz : ‖R (z : E3)‖ = 1 :=
@@ -175,7 +155,7 @@ theorem fibrePlugCapChart_germ {η : ℝ} (hη : η ≤ 1 / 4)
     rw [mem_ball_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith),
       show ‖z'.down.val‖ = 1 from hRz]
     linarith
-  have hhalf : (B.sphereCapOrientationData.attaching i z', halfPoint (2 * r - 2) (by linarith)) ∈
+  have hhalf : (B.sphereCapOrientationData.attaching i z', halfSpacePoint (2 * r - 2) (by linarith)) ∈
       sphereHalfCollarSource := by
     change 2 * r - 2 < 1
     linarith
@@ -192,11 +172,10 @@ theorem fibrePlugCapChart_germ {η : ℝ} (hη : η ≤ 1 / 4)
     rw [hR]
   exact h2.trans h1
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **The bounded fibre plug is a solid-cap plug** (producer of `SolidCapPlug`). -/
 theorem exists_fibreSolidCapPlug :
     ∃ (P : CompactCarrier.{u}) (_ : SolidCapPlug P), Nonempty (RawGraphPresentation P) ∧
       P.kind = .withBoundary ∧ ConnectedSpace P.Carrier := by
@@ -287,4 +266,4 @@ theorem exists_fibreSolidCapPlug :
   · have h1 := hc₁ p s hs0 (lt_of_lt_of_le hsd (min_le_right _ _))
     cases ε₁ <;> exact h1
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

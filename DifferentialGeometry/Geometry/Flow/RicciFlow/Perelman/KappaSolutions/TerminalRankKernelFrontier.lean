@@ -9,12 +9,11 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorE
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -40,20 +39,16 @@ local instance terminalRankFrontierC1 : IsManifold I 1 F.M :=
 local instance terminalRankFrontierT2 : T2Space F.M := F.t2
 local instance terminalRankFrontierSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 local instance terminalRankFrontierInhabited : Inhabited F.M := ⟨F.basepoint⟩
-
 
 local instance terminalRankFrontierLocallyPathConnected : LocallyPathConnectedSpace F.M := by
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
 
-
 local instance terminalRankFrontierSemilocallySimplyConnected :
     SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-
 
 noncomputable abbrev terminalCurvatureEndomorphismAt (x : F.M) :
     (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) →L[ℝ] (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
@@ -61,13 +56,11 @@ noncomputable abbrev terminalCurvatureEndomorphismAt (x : F.M) :
     ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
 
-
 noncomputable abbrev terminalCurvatureImageAt (x : F.M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
   curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
     ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
-
 
 noncomputable abbrev terminalCurvatureKernelAt (x : F.M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
@@ -75,16 +68,13 @@ noncomputable abbrev terminalCurvatureKernelAt (x : F.M) :
     ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
 
-
 noncomputable abbrev terminalCurvatureRankAt (x : F.M) : ℕ :=
   Module.finrank ℝ (terminalCurvatureImageAt (I := I) F x)
-
 
 noncomputable abbrev terminalSliceCurvatureRankAt (t : ℝ) (x : F.M) : ℕ :=
   Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.family.metric t) x
     ⟨metricRm04At (I := I) (F.S.family.metric t) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.family.metric t) x⟩)
-
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_le_three (hdim : Module.finrank ℝ E = 3) (x : F.M) :
@@ -96,7 +86,6 @@ theorem terminalCurvatureRankAt_le_three (hdim : Module.finrank ℝ E = 3) (x : 
     rw [hfin]
     norm_num
   exact (Submodule.finrank_le (terminalCurvatureImageAt (I := I) F x)).trans_eq hfiber
-
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureTensorAt_mem_nonnegativeCone {kappa : ℝ}
@@ -112,7 +101,6 @@ theorem terminalCurvatureTensorAt_mem_nonnegativeCone {kappa : ℝ}
   have h := hK.nonnegativeCurvatureOperator 0 h0 x n c v w
   simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
     tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
-
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureKernelAnnihilation_of_rank_ne_two
@@ -136,7 +124,6 @@ theorem terminalCurvatureKernelAnnihilation_of_rank_ne_two
   intro a ha
   exact DimensionThree.curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_range_ne_two
     hdim₂ (terminalCurvatureEndomorphismAt (I := I) F x).toLinearMap hrank' ha
-
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_ne_two_of_kernelAnnihilation
@@ -164,7 +151,6 @@ theorem terminalCurvatureRankAt_ne_two_of_kernelAnnihilation
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩) = 2
     exact htwo)
 
-
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_ne_two_iff_kernelAnnihilation
     {kappa : ℝ} (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
@@ -178,7 +164,6 @@ theorem terminalCurvatureRankAt_ne_two_iff_kernelAnnihilation
     exact terminalCurvatureKernelAnnihilation_of_rank_ne_two F hdim x (h x)
   · intro h
     exact terminalCurvatureRankAt_ne_two_of_kernelAnnihilation F hK hdim h
-
 
 theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank
     {kappa : ℝ} (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -211,11 +196,10 @@ theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank
     intro r hr x
     rw [SolutionOn.family_metric F.S]
     exact hR r hr x
-  have hpar := DifferentialGeometry.PDE.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
+  have hpar := DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
     (I := I) (M := F.M) F.S F.isSolution hdim (a := a) (b := b) (t := 0) h0 hreg hR' q
     (fun r hr x => hrank r hr x)
   exact hpar
-
 
 omit [I.Boundaryless] in
 theorem rmNormSq_eq_zero_of_terminalCurvatureRankAt_eq_zero
@@ -250,22 +234,18 @@ theorem rmNormSq_eq_zero_of_terminalCurvatureRankAt_eq_zero
   simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S, Tensor0SBundle.MetricFiberData.inner,
     map_zero]
 
-
 def KLimTerminalRankNeTwo (F : PointedFlowData.{u, uE, uH} (I := I) D) (kappa : ℝ) : Prop :=
   KLim (I := I) kappa F → Module.finrank ℝ E = 3 →
     ∀ x : F.M, terminalCurvatureRankAt (I := I) F x ≠ 2
-
 
 def KLimTerminalConstantRank (F : PointedFlowData.{u, uE, uH} (I := I) D) (kappa : ℝ) : Prop :=
   KLim (I := I) kappa F → Module.finrank ℝ E = 3 →
     ∃ q : ℕ, ∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q
 
-
 def KLimTerminalParallelKernel (F : PointedFlowData.{u, uE, uH} (I := I) D) (kappa : ℝ) : Prop :=
   KLim (I := I) kappa F → Module.finrank ℝ E = 3 →
     IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
       (fun x => terminalCurvatureKernelAt (I := I) F x)
-
 
 def KLimTerminalRankOneSplitting (F : PointedFlowData.{u, uE, uH} (I := I) D)
     (kappa : ℝ) : Prop :=
@@ -274,7 +254,6 @@ def KLimTerminalRankOneSplitting (F : PointedFlowData.{u, uE, uH} (I := I) D)
     IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
       (fun x => terminalCurvatureKernelAt (I := I) F x) →
     Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))
-
 
 theorem terminalNullPlaneSplitting_of_terminalRankFrontier {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -337,7 +316,6 @@ theorem terminalNullPlaneSplitting_of_terminalRankFrontier {kappa : ℝ}
     rw [hnull] at hop04
     exact lt_irrefl 0 hop04
 
-
 theorem klim_terminal_curvature_trichotomy_of_terminalRankFrontier {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hG2 : ∀ x : F.M, terminalCurvatureRankAt (I := I) F x ≠ 2)
@@ -349,7 +327,6 @@ theorem klim_terminal_curvature_trichotomy_of_terminalRankFrontier {kappa : ℝ}
       Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :=
   klim_terminal_curvature_trichotomy_of_nullPlaneSplitting F
     (terminalNullPlaneSplitting_of_terminalRankFrontier F hK hdim hG2 hG3 hsplit) hK hdim
-
 
 theorem klim_terminal_curvature_trichotomy_of_namedFrontiers {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -363,7 +340,6 @@ theorem klim_terminal_curvature_trichotomy_of_namedFrontiers {kappa : ℝ}
   klim_terminal_curvature_trichotomy_of_terminalRankFrontier F hK hdim
     (hG2 hK hdim) (hG3 hK hdim)
     (fun _q hq h1 => hsplit hK hdim (fun x => (hq x).trans h1) (hG4 hK hdim))
-
 
 theorem terminalRankFrontier_not_constantRank_countermodel :
     ∃ A : ℝ → (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ),
@@ -394,7 +370,6 @@ theorem terminalRankFrontier_not_constantRank_countermodel :
     rw [htop] at h1
     omega
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 section Differential
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -120,4 +120,4 @@ theorem diskJacobian_pullbackMetricCross_ae
   by_cases hw : w ∈ Metric.closedBall (0 : ℂ) 1 <;>
     simp only [diskExtension, hw, ↓reduceDIte]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

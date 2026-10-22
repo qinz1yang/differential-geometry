@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Bundle _root_.Manifold Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -28,4 +28,4 @@ theorem solution_metric_tensor_contMDiffOn_closed
       (Icc c b ×ˢ (univ : Set M)) := by
   exact solution_metricCLMSection_contMDiffOn_closed S hS hac hcb hslab hregular
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

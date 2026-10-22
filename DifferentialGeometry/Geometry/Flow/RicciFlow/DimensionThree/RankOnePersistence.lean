@@ -22,7 +22,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ProductRankPe
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -967,4 +967,4 @@ theorem exists_right_interval_common_parallel_unit_section_of_complete_existence
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

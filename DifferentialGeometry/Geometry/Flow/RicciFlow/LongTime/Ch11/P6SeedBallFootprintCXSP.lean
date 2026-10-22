@@ -2,24 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedUnif
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G28：实际 terminal closed ball 的 seed 距离范围
-
-Q=H0/r² 时，归一化半径 R 对应物理半径 (R/sqrt H0)*r。
-真实 seed-to-center 距离与显式 radius 余量经 triangle 控制球内全部点；不制造 κ 域。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 正比例缩放的 terminal 闭球准确等于原 metric 上半径 R/sqrt Q 的闭球。 -/
 theorem scaled_seed_closedBall_eq_CXSP
     {P : OrientedThreeStage.{u}} (g : P.Metric) (y : P.Carrier)
     {Q : ℝ} (hQ : 0 < Q) (R : ℝ) :
@@ -28,7 +20,6 @@ theorem scaled_seed_closedBall_eq_CXSP
   conv_lhs => rw [show R = Real.sqrt Q * (R / Real.sqrt Q) by field_simp]
   exact riemannianClosedBallOf_scaleMetric Q hQ g y _
 
-/-- 同一实际 terminal 闭球中的全部点落在固定 seed 距离范围内。 -/
 theorem seed_closedBall_distance_CXSP
     {P : OrientedThreeStage.{u}} (g : P.Metric) {p y : P.Carrier}
     {H0 r R dCenter d0 : ℝ} (hH : 0 < H0) (hr : 0 < r)
@@ -58,4 +49,4 @@ theorem seed_closedBall_distance_CXSP
     _ ≤ ENNReal.ofReal (d0 * r) :=
       ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hfit hr.le)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -12,9 +12,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -442,6 +440,5 @@ theorem deTurckVF_apply_eq_chartDeTurckVFComp_sum_self
     (self_mem_chartLeviCivitaGoodSet (I := I) (α := x))]
   exact Finset.sum_congr rfl (fun p _ ↦ congrArg _ (chartBasisVecFiber_self (I := I) x p))
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

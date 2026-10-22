@@ -5,7 +5,7 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -67,6 +67,5 @@ theorem pullbackTensor02FieldCross_eq_iteratedDerivWithin
   rw [iteratedDerivWithin_pullbackTensor02FieldCross Φ A b x hs ht]
   ext v
   rw [pullbackTensor02FieldCross_apply, tensor02PullbackEquiv_apply, hA]
-
 
 end DifferentialGeometry.CheegerGromovCompactness

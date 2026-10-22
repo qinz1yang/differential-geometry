@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopComplement
 
-/-!
-The actual annular shell between the same rounded loop solid torus and its deep solid core.
-Every base point retains its complete first-Clifford circle orbit.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopShellBase : Set (EuclideanSpace ℝ (Fin 2)) :=
   {z | 1 / 8 ≤ ‖z‖ ^ 2 ∧ ‖z‖ ^ 2 ≤ 1 / 2}
@@ -62,4 +57,4 @@ theorem loopRoundedShell_cover :
     · exact Or.inl (Or.inr ⟨(not_le.mp hl).le, hu⟩)
     · exact Or.inr (not_le.mp hu).le
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

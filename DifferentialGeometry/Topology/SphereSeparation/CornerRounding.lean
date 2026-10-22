@@ -95,5 +95,4 @@ theorem closure_compactSide_smoothAbs_reflex
       exact frontier_interior_subset
   rw [← hi, hreg, hHreflex _ hraw]
 
-
 end DifferentialGeometry.Topology.SphereSeparation.SphereSides

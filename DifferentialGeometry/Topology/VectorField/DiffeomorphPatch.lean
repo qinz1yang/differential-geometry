@@ -17,16 +17,13 @@ variable {E F H H' M N : Type*}
   (U : TopologicalSpace.Opens M) (e : Diffeomorph J I N U ∞)
   (V : ∀ x : M, TangentSpace I x) (W : ∀ q : N, TangentSpace J q)
 
-
 def patchThroughDiffeomorph (x : M) : TangentSpace I x :=
   patchOnOpen U V (_root_.VectorField.mpullback I J e.symm W) x
-
 
 theorem patchThroughDiffeomorph_apply (q : N) :
     patchThroughDiffeomorph U e V W (e q).val = mfderiv J I e q (W q) := by
   rw [patchThroughDiffeomorph, patchOnOpen_of_mem U V _ (e q).property]
   exact mpullback_symm_partialDiffeomorph_apply e.toPartialDiffeomorph (by simp) W (by trivial)
-
 
 theorem patchThroughDiffeomorph_eq_zero_iff (q : N) :
     patchThroughDiffeomorph U e V W (e q).val = 0 ↔ W q = 0 := by
@@ -52,7 +49,6 @@ private theorem pushed_section_eq_original_off {C : Set N}
   erw [e.apply_symm_apply]
   exact (isInvertible_mfderiv_diffeomorph e (by simp) (e.symm y)).self_apply_inverse _
 
-
 theorem contMDiff_patchThroughDiffeomorph [IsManifold I 1 M] [IsManifold J 1 N] [T2Space M]
     (hV : ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)))
     (hW : ContMDiff J J.tangent ∞ (fun q => (⟨q, W q⟩ : TangentBundle J N)))
@@ -69,7 +65,6 @@ theorem contMDiff_patchThroughDiffeomorph [IsManifold I 1 M] [IsManifold J 1 N] 
     exact (e q).property
   · exact pushed_section_eq_original_off U e V W hagree
 
-
 theorem patchThroughDiffeomorph_eventuallyEq_self [T2Space M]
     {C : Set N} (hC : IsCompact C)
     (hagree : ∀ q ∉ C, W q = _root_.VectorField.mpullback J I e (fun y : U => V y.val) q)
@@ -79,7 +74,6 @@ theorem patchThroughDiffeomorph_eventuallyEq_self [T2Space M]
   patchOnOpen_eventuallyEq_self U V _
     (hC.image (continuous_subtype_val.comp e.contMDiff.continuous)).isClosed
     (pushed_section_eq_original_off U e V W hagree) hx
-
 
 theorem patchThroughDiffeomorph_zeroSet :
     {x | patchThroughDiffeomorph U e V W x = 0} =

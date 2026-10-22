@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -27,9 +27,7 @@ local instance terminalRankOneProductC1 : IsManifold I 1 F.M :=
 local instance terminalRankOneProductT2 : T2Space F.M := F.t2
 local instance terminalRankOneProductSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 local instance terminalRankOneProductInhabited : Inhabited F.M := ⟨F.basepoint⟩
-
 
 local instance terminalRankOneProductLocallyPathConnected :
     LocallyPathConnectedSpace F.M := by
@@ -37,11 +35,9 @@ local instance terminalRankOneProductLocallyPathConnected :
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
 
-
 local instance terminalRankOneProductSemilocallySimplyConnected :
     SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-
 
 def KLimTerminalRankOneProduct (F : PointedFlowData.{u, uE, uH} (I := I) D)
     (kappa : ℝ) : Prop :=
@@ -91,6 +87,6 @@ theorem klim_terminal_curvature_trichotomy_of_namedFrontiers_of_rankOneProduct {
   klim_terminal_curvature_trichotomy_of_rankOneProductNamedFrontier (I := I) F hK hdim hG2 hG3
     (kLimTerminalRankOneProduct_of_rankOneSplitting (I := I) F hsplit hpar)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

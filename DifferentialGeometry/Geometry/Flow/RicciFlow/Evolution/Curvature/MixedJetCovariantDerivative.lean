@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle
@@ -130,7 +130,6 @@ private theorem eval_covariantDerivativePolynomial {n N r : ℕ}
   refine Finset.sum_congr rfl fun t _ => ?_
   rw [hd k t, hstep k t, MvPolynomial.eval_mul, MvPolynomial.eval_X]
   ring
-
 
 section MatrixSmoothness
 
@@ -384,7 +383,6 @@ theorem component0S_totalNabla_curvatureJetPolynomial
             (fun a => hd0 a)
             (fun k ts => hd k ts)
 
-
 omit [I.Boundaryless] in
 theorem exists_covariantDerivativePolynomial (n N r : ℕ)
     (P : (Fin r → Fin n) → MvPolynomial (CurvatureJetPolynomialVariable n N) ℝ) :
@@ -409,6 +407,6 @@ theorem exists_covariantDerivativePolynomial (n N r : ℕ)
   intro D S t ht A nablaA hreal hA x basis slots
   exact component0S_totalNabla_curvatureJetPolynomial S ht P A nablaA hreal hA basis slots
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

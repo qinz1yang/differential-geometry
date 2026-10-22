@@ -23,7 +23,6 @@ theorem hadamard_factorization_of_contDiffOn {f : ℝ → F} {a x : ℝ}
 
 end DifferentialGeometry.Analysis.Calculus
 
-
 end
 
 section

@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvJ10HelpJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResJ10RXHSX
 
-/-!
-# J10PAY G2：`J10ResE2_DJ`（更小残余）与 `j10ResE_of_2_JP`（PROVED）
-
-`J10ResE_DJ`（`P6DrvResJ10DJ`）的 (A) 类项在桥内付清，残余 `J10ResE2_DJ`：
-* (A′) `0 < a₀K n`（`hpin_kernel_A6K` / HI 传播的正性前提；`DrvResE_DW` 的 `a₀K` 只带 HI）；
-* (B) `hDmX`（K 帧 `transitionEnd + 10 < modelRadius`）、`hT₀X`（K 帧 `T₀K n ≤ σ n − (1/100)²`）：
-  `∀ᶠ → ∀` 尾平移缺口（与 HFIN 同机制）；
-* (C) `hsepX`（K 帧形，窗口 `σ − 10⁻⁴`）、`hnot`（prefix 帧，`D := n + 1`、`θcap := 1 − 1/(n+2)`、
-  records = `prefixLateRecords_P6N recordsK`）：留给 HSEPX / HNOTF。
-`j10ResE_of_2_JP`：K 帧数据（records 包、Q / a₀K / phi 同元组、seed、hgood）+ `J10ResE2_DJ` ⇒ `J10ResE_DJ`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,16 +10,15 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **更小残余（`_JP`，逐字缩写 def，非合同 Prop）**：见文件头。 -/
 def J10ResE2_DJ (K : ℕ → RetainedCoreHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -58,8 +45,6 @@ def J10ResE2_DJ (K : ℕ → RetainedCoreHistory.{u})
           (1 - 1 / ((n : ℝ) + 2)) *
             ((((K n).prefixLateRecords_P6N (j n).castSucc (recordsK n) i hi).static b).neck.scale)⁻¹
 
-/-- **`j10ResE_of_2_JP`（PROVED）**：K 帧数据（records 包、Q / a₀K / phi 同元组、seed、`hgood`）+
-`J10ResE2_DJ` ⇒ `J10ResE_DJ`。 -/
 theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
@@ -94,7 +79,7 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
         (min ((K n).time i.succ) (Tn n : ℝ)))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) (h1 : ∀ n, 1 ≤ (aSeed n : ℝ))
-    (hsm : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) 1)
+    (hsm : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) 1)
     (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n)
     {L : ℕ → ℝ} (hL : Tendsto L atTop atTop)
     (hgoodK : ∀ n, ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v)
@@ -131,7 +116,6 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     fun _ => rfl
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hysK : ∀ n, HEq (ys n) (yK n) := fun n => (hys n).trans (hyG n).symm
-  -- E seed
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedE, hsmE, hclockE⟩ :=
     ObservedHistory.exists_seedSeq_hsmall_eventPrefix_P6JA hHs' hσ' Tn aSeed haT hsT has pT
       seedTrace hclock hsm hhalf
@@ -141,7 +125,6 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     hHs' hσ' hysK haa hseedE hgoodK
   have hwinE := ObservedHistory.hwinE_of_clock_P6JA (TnE := ts) (aE := aE)
     (fun _ => le_rfl) (fun _ => rfl) (by norm_num : (0 : ℝ) < 1 / 100) hclockE hRlim
-  -- base-point scalar
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
@@ -177,7 +160,7 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     hnotK, ?_, ?_, ε, C1, C2, Cg, Ctime, ts, aE, haTE, fun _ => le_rfl, haTE, pTE, seedE, L, hL,
     hgoodE, hwinE, 1 / 100, hC2, by norm_num, hsmE, hclockE, a₀K, fun n => (ha₀pos n).le, ?_, ?_,
     ?_, fun n e _ => rfl, hDmK, ?_, trivial⟩
-  · -- hT₀
+  ·
     intro B
     filter_upwards [hT₀K (max B 1) (lt_of_lt_of_le one_pos (le_max_right _ _))] with n hn
     change T₀K n ≤ (σ n : ℝ) -
@@ -186,7 +169,7 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     have : B / R n ≤ max B 1 / R n :=
       div_le_div_of_nonneg_right (le_max_left _ _) (hRpos n).le
     linarith
-  · -- hRt
+  ·
     change Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) *
       (σ n : ℝ)) atTop atTop
     have hfun : (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) *
@@ -195,25 +178,25 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     refine tendsto_atTop_mono (fun n => ?_) hRlim
     have := hRpos n; have := hσ1 n
     nlinarith
-  · -- hpinX
+  ·
     intro n τ x
     exact (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n)
       (ObservedHistory.hpin_kernel_A6K K recordsFK ha₀pos hHIK n) τ x
-  · -- hRa
+  ·
     intro n
     have h1' : (1 : ℝ) ≤ aE n := (h1 n).trans (haa n)
     have hR1 : (1 : ℝ) ≤ R n := by
       have : (0 : ℝ) ≤ n := n.cast_nonneg
       linarith [hRr n]
     exact one_le_mul_of_one_le_of_one_le hR1 h1'
-  · -- hT₀X
+  ·
     intro n
     rw [hclockE n]
     exact hT₀Kσ n
-  · -- hfinX
+  ·
     intro n
     exact (K n).hfinX_of_eventPrefix_JP (j n) (hjt n) (htj n) (Hs n) (hHs' n) (ts n) (σ n) (hσ' n)
       (ys n) (yK n) (hysK n) (Tn n) (aSeed n) (haT n) (hsT n) (has n) (pT n) (seedTrace n)
       (aE n) (haTE n) le_rfl (haTE n) (pTE n) (seedE n) (hseedE n) (hfinK n)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

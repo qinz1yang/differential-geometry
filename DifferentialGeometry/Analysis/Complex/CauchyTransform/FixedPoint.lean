@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Analysis.CauchyTransform
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
-/-- A genuinely constructed continuous matrix solution of the integral equation. -/
 theorem exists_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
     (A : C(closedBall a R, V →L[ℂ] V)) (hk : 4 * R * ‖A‖ < 1) :
     ∃ P : C(closedBall a R, V →L[ℂ] V),
@@ -67,7 +66,6 @@ theorem exists_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
   simpa only [T, ContinuousMap.add_apply, ContinuousMap.one_apply,
     diskCauchyTransform_apply, ContinuousMap.mul_apply] using hz
 
-/-- Smallness yields actual pointwise units, rather than an assumed invertible matrix field. -/
 theorem exists_unit_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
     (A : C(closedBall a R, V →L[ℂ] V)) (hk : 4 * R * ‖A‖ < 1 / 2) :
     ∃ P : C(closedBall a R, V →L[ℂ] V),

@@ -7,7 +7,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Real
 open scoped ContDiff RealInnerProductSpace
 

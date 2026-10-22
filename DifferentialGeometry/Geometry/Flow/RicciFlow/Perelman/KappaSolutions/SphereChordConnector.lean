@@ -7,7 +7,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
@@ -15,7 +15,6 @@ private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The short round-sphere connector retains the chord bound for its own angle. -/
 theorem sphere2_exists_chord_controlled_curve (p q : SpatialNeckSphere) :
     ∃ (L : ℝ) (γ : ℝ → SpatialNeckSphere),
       L ∈ Icc 0 Real.pi ∧ L ≤ Real.pi / 2 * ‖(p : EuclideanSpace ℝ (Fin 3)) - q‖ ∧
@@ -88,4 +87,4 @@ theorem sphere2_exists_chord_controlled_curve (p q : SpatialNeckSphere) :
   · intro t
     exact sphere2_greatCircle_rescaled_speed p v hv hpv L t
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

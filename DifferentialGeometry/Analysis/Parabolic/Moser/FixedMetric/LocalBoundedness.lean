@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Iteration
 import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
 import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
 
-
 set_option autoImplicit false
 
 noncomputable section

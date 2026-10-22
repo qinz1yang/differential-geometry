@@ -15,7 +15,6 @@ import Mathlib.Topology.Algebra.Support
 import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Compactness.LocallyCompact
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

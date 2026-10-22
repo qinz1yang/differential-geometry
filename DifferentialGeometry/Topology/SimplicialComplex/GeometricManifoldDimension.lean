@@ -12,7 +12,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
 
-
 theorem exists_maximalFace_above (s : Finset E) (hs : s ∈ K.faces) :
     ∃ (t : Finset E) (ht : t ∈ K.faces), s ⊆ t ∧ IsMax (⟨t, ht⟩ : K.faces) := by
   obtain ⟨t, hst, ht⟩ := (Set.toFinite K.faces).exists_le_maximal hs

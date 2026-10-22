@@ -4,41 +4,13 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Gram
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4VolumeExit
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4WholeSupportCountInstance
 
-/-!
-# Register V4: ONE strategy carrying every native exit of lane FC39-V4C(b) on ONE strong C14D
-realization (review 57, §7.1–§7.3; dispositions items 3, 4, 6, 7)
-
-`closedStrategyCompleteV4C D` = the rows strategy with PR10's maxima `N_b, c_w` (G3), with the
-pre-`β_c` `β₂` caps of TCP02's raw buffer (`β₂ < δ_raw/3`, G2), TCP01's Gram request
-(`β₂ ≤ min (γ/2) 10⁻⁷`, `γ < 1/100`, G6), TCP04's `β₂ < γ_c/1000` (lane FC39-VAL6), and the LFR29.1
-cap (`lfr29W ≤ W(Δ, τ)`, `splitUp ≤ s/10⁵`, G4). All `β₂` requests sit in `β₂Up` (read at the circle
-prefix and `β₃`), so the merge order of G1 holds for it.
-
-`exists_closed_complete_V4C` (the final consumer): at the early data `earlyDataSharedV4 K`, on every
-closed standing sequence, ONE strategy `T` refining it with
-* the record `PartialClosedThresholdValidityV4Rows` (the same realization's family projected),
-* the STRONG package `ClosedFamilyAtC14DV4` (final family with LFR44 item 2, one LPA02 witness),
-* `T.Nb = maxNb_V4C`, `T.cw = maxCw_V4C` (ONE cloud-cover `N_b`, G3),
-and at EVERY register: `3β_c < β₂`, `β₂ < γ_c/1000`, `3β₂ < δ_raw`, LFR29.1, the Gram request,
-`C_ρ ΔΛ < 10⁻⁶` with `C_ρ` from that `N_b` dominating every stage; and ONE cone error
-`δ_cone < δ'_cone` with, on every member of the tail, ONE instance `F` of the final family carrying
-TCP02's raw buffer at `δ_raw` (G2), TCP01's Gram form at `3γ` (G6), the volume exit
-`v_* ≤ vol B(p, ρ(p))/ρ(p)³` (G7), TCP01's whole support-list counts `≤ N` (lane C14-COUNTb's
-`ClosedFamilyInstanceC14DV4.wholeSupportCounts_CNTb`, called, not re-proved; `N` is the early whole
-count, distinct from the cloud-cover `N_b`), and at every edge centre ONE pair of actual strong
-maps carrying LFR32's output (G4) and LFR31's explicit recentering (G5).
-
-The name of the record stays `Partial…` (review 57 §7: `RowsAt`, the Δ-stage short-buffer radii and
-the boundary validity are not part of this lane).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,12 +24,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The combined strategy**: PR10's maxima, then the raw, LFR29.1, Gram and TCP04 caps. -/
 def closedStrategyCompleteV4C (D : ClosedEarlyData) : ClosedThresholdsV4 D :=
   ((((rowsStrategyNbMaxV4C D).withRawβ₂_V4C).withLfr29_V4C).withGram_V4C).withCollarβ₂_VAL6
 
-/-- A strategy below the combined one is below each cap in the form its lemmas read, and below the
-11-row strategy. -/
 theorem ClosedStrategyBelowV4.complete_caps_V4C {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
     (h : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D)) :
     ClosedStrategyBelowV4 T ((rowsStrategyNbMaxV4C D).withRawβ₂_V4C) ∧
@@ -71,7 +40,6 @@ theorem ClosedStrategyBelowV4.complete_caps_V4C {D : ClosedEarlyData} {T : Close
   exact ⟨h1, h2, h3, (h1.trans_VAL6 (ClosedThresholdsV4.withRawβ₂_below_V4C _)).trans_VAL6
     (rowsStrategyNbMaxV4C_below_V4C D)⟩
 
-/-- `Δ ≥ 1` at every register. -/
 theorem ClosedRegisterV4.one_le_Δ_V4C {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
     (R : ClosedRegisterV4 D T) : 1 ≤ R.later.excl.Δ := by
   have h1 := R.later.Δ_gt
@@ -80,10 +48,6 @@ theorem ClosedRegisterV4.one_le_Δ_V4C {D : ClosedEarlyData} {T : ClosedThreshol
   have h3 : (1 : ℝ) ≤ 10 ^ 6 := by norm_num
   linarith
 
-/-- **ONE pair of actual strong maps at an edge centre carrying LFR32 and LFR31 together**: at a
-register below the LFR29.1 cap, every edge centre of every C14D instance has actual strong maps
-(`edge.strong j`, `C > 200Δ`) satisfying LFR32's output and, at every `a` with
-`d(a, j) ≤ 101Δρ(j)`, `d(v(a), y₀) < 2b`, LFR31's explicit own-scale recentering. -/
 theorem ClosedFamilyInstanceC14DV4.edge_maps_V4C {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withLfr29_V4C)
     {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
@@ -111,10 +75,6 @@ theorem ClosedFamilyInstanceC14DV4.edge_maps_V4C {K : ℕ} {D : ClosedEarlyData}
     (@lfr31Out_physical_V4C M.X M.mX Y mY j a q _ _ _ _ _ _ _ _ F.ρ (R.lfr29_numeric_of_below_V4C h)
       F.family.lipschitz_scale F.ρ_pos R.one_le_Δ_V4C hC Fj Gj hCl.le ha hqa).1⟩
 
-/-- **The final consumer of lane FC39-V4C(b)** (see the module header): ONE strategy, the record,
-the strong C14D package, ONE `N_b`, every register-level request and, on every member of every
-register's tail, ONE instance of the final family carrying every native exit of this lane and
-lane C14-COUNTb's whole support-list counts. -/
 theorem exists_closed_complete_V4C (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

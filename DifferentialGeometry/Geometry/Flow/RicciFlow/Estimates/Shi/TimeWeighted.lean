@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -93,4 +93,4 @@ theorem exists_time_weighted_curvature_derivative_bound
   exact time_weighted_curvature_derivative_bound_of_complete S hS hcarrier hregular
     hcomplete hC hcurv k
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

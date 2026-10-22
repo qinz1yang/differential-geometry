@@ -2,8 +2,6 @@ import DifferentialGeometry.Topology.LoopSpace.RegularContractible
 import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
 import DifferentialGeometry.Topology.LoopSpace.SmoothRepresentatives
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -15,9 +13,6 @@ variable {K E : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M] [Nonempty M]
-
-
-
 
 theorem exists_regular_contractible_representative
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}

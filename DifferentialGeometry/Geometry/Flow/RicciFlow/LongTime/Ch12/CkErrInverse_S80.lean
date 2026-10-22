@@ -3,28 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThreeMetric_S7
 
 set_option autoImplicit false
 
-/-!
-# CH12-S80 / G2a: `ckErr` of a global diffeomorphism from `ckErr` of its inverse
-
-`ckErr_inverse_S80`: if `e` is a global diffeomorphism of `H.Carrier` and `ckErr_S45 H H.metric 1 e.symm`
-is `< δ` on `e '' U` (orders `≤ m`), then `ckErr_S45 H H.metric 1 e < ε` on `U` (orders `≤ m`).
-Route: the bridge `ckErr_S45 = metricDerivNorm` on `↥U` (S57), naturality of `metricDerivNorm` under the
-fixed-domain pull-back by `e`, and the three-metric lemma of S76 with `g₁ = h|_U`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `e^*(e.symm^* h) = h` on `↥U`, in the fixed-domain form. -/
 theorem fixedPullback_inverse_eq_S80 (H : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier) (U : Opens H.Carrier)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e.symm : H.Carrier → H.Carrier)
@@ -111,4 +101,4 @@ theorem ckErr_inverse_S80 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Car
     j ⟨x, hx⟩]
   exact key
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

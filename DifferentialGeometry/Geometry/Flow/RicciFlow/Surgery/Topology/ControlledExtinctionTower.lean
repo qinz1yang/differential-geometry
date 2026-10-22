@@ -3,10 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExt
 noncomputable section
 
 open Bundle Manifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -68,4 +68,4 @@ theorem towerExtinct_iff_exists_pos {P : OrientedThreeStage.{u}} {g : P.Metric}
   · rintro ⟨b, hb, h⟩
     exact ⟨b, hb.le, h⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

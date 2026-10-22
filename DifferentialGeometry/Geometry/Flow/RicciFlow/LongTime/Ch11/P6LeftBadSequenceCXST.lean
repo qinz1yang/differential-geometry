@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LeftBadLocalizationCXST
 
-/-!
-# Localized bad-point sequence 与实际 history 消费（CX-STAGE）
-
-从已显式给定的 localization 规格，选择同一批 points，同时支付 scaled-time limit、
-curvature-ratio limit、seed-distance 与 rerun window。弱层只能支付第一个 limit，见前文件。
-`localized_bad_rerun_geometry_CXST` 用实际 history 的 scalar 与 seed distances，调用已有
-`leftShift_params_P6S2` / `rerun_dist_le_P6S2`；它不生产 localization、κ 或 witness transfer。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,12 +8,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-/-- 同一 diagonal choice 保留两个 limits 与每个 n 的 rerun 数值条件。
-`h` 仍是独立 geometric obligation，不能由 `LeftBadAt_CXST` 反向取得。 -/
 theorem localized_left_bad_sequence_CXST {T : ℕ → Type u} {X : ∀ n, T n → Type v}
     {time : ∀ n, T n → ℝ} {Bad : ∀ n t, X n t → Prop}
     {scalar : ∀ n t, X n t → ℝ} {seedDistance : ∀ n t, X n t → ℝ≥0∞}
@@ -79,11 +68,8 @@ theorem localized_left_bad_sequence_CXST {T : ℕ → Type u} {X : ∀ n, T n �
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- 原 `stage_class_left_bad_P6S2` 的直接 consumer：保留同一 `hcapW` / 未闭合 `hstab`，
-把时间预算改成 `1 / ((n + 1) Qₙ)`，得到任意指定正尺度 Q 的 scaled-time limit。
-没有从这些旧假设推出 curvature ratio 或 seed-distance control。 -/
 theorem scaled_left_bad_of_stage_class_CXST {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {i : ∀ n, Fin (Kh n).eventCount} {pp : ℕ → CutoffParameters}
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
@@ -115,9 +101,6 @@ theorem scaled_left_bad_of_stage_class_CXST {Kh : ℕ → ObservedHistory.{u}}
   exact scaled_left_bad_sequence_CXST h
     (fun n => (Kh n).time_strictMono (Fin.castSucc_lt_succ (i := i n))) hQ
 
-/-- 实际 history consumer：localized 坏点给出 `leftShift_rerun_P6S2` 的三个几何输入，
-并验证窗口、阈值与距离域的 inclusion。`seed` 可实例化为已有 seed trace 的逐时刻点；
-这里不把任意 seed family 当作已证明存在的 trace。 -/
 theorem localized_bad_rerun_geometry_CXST {H : ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {a σ : Icc (0 : ℝ) H.horizon}
     (seed : ∀ t : Icc (0 : ℝ) H.horizon, (H.stageAt t).Carrier)
@@ -148,4 +131,4 @@ theorem localized_bad_rerun_geometry_CXST {H : ObservedHistory.{u}}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

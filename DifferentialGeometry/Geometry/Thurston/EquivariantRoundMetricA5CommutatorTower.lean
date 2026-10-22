@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Commutator
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionNorm
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Background
 
-/-!
-# Decay of all derivatives of the traceless Hessian along the surface flow
-
-Chapter 7, surface lemma U1, route (a), step a5.2 (iii) (lane U1C2; design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`, review 18 §2).
-
-* `ricciTimeCorrection_eq_smul_of_finrank_two`: in dimension two `Ric♯ = (R / 2) id`, so the
-  Ricci correction of a covariant `k`-tensor is `(k R / 2) A`; hence
-  `surfaceFlow_normSq0S_hasDerivAt`: `∂ₜ |A|² = 2 ⟨∂ₜ A, A⟩ + k R |A|²`.
-* `surfaceFlow_tracelessHess_derivative_decay` (D18 (iii), frozen statement): with
-  `u_q = (2 (T* - t))^(2 + q) |∇^q M|²`, the heat-defect calculus of
-  `EquivariantRoundMetricA5CommutatorEvolution` (`∂ₜ ∇^q M = Δ ∇^q M + errField q`,
-  `errField q ∈ IterCovCtl (q + 4) q`) and the bound `2 (T* - t) R ≤ C` give the linear tower
-  `∂ₜ u_q ≤ Δ u_q + (-2 u_{q+1} + C_q Σ_{j ≤ q} u_j) / (2 (T* - t))`; the joint smoothness of
-  `u_q` is `tracelessHess_iterCov_normSq_contMDiffOn`. `flow_linear_tower_decay` then propagates
-  the decay `u_0 ≤ 4 C₀ (T* - t)^c` of (ii′) to every order with the same exponent `γ = c`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,12 +10,12 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open Bundle Set Filter Topology
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 section Helpers
 
@@ -408,4 +390,4 @@ theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E 
 
 end Frozen
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

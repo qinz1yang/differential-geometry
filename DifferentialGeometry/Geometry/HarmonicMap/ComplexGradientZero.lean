@@ -14,8 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The actual complex coordinate gradient vanishes precisely where the map's
-manifold differential vanishes. This does not require conformality or immersion. -/
 theorem chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
     {U : ℂ → M} {z : ℂ} (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U z)
     {p : M} (hsrc : U z ∈ (chartAt E p).source) :
@@ -94,8 +92,6 @@ theorem chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
     simp
     rfl
 
-/-- For the original Morrey disk, chart-gradient zeros are exactly zeros of the
-original disk extension's differential, including at possible branch points. -/
 theorem IsMorreyDisk.chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

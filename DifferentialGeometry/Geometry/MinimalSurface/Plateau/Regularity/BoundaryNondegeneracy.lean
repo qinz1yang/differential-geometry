@@ -12,15 +12,11 @@ noncomputable section
 open Set Filter Metric InnerProductSpace
 open scoped Topology ContDiff
 
-
 open Manifold DifferentialGeometry.Topology DifferentialGeometry.Geometry.Operator
 open scoped Manifold
 
 namespace DifferentialGeometry.Geometry
 
-/-- A smooth conformal harmonic disk has injective boundary differential when a
-scalar function has nonnegative target Hessian on an annular collar, is negative
-on its inner circle, and vanishes on its outer circle. -/
 theorem SmoothDiskExtension.boundary_immersion_of_convex_collar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -84,9 +80,6 @@ theorem SmoothDiskExtension.boundary_immersion_of_convex_collar
     simpa using hinner.symm
   exact sub_eq_zero.mp (inner_self_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left hc))
 
-
-/-- The convex-collar boundary rank criterion for a smooth extension of the same
-Morrey disk. Harmonicity and boundary conformality come from that disk. -/
 theorem IsMorreyDisk.boundary_immersion_of_convex_collar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -137,12 +130,9 @@ private theorem exists_annulus_mapsTo_of_boundary
     by_contra hnot
     exact hnonempty ⟨z, hnot⟩
 
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M]
 
-/-- An open target neighborhood of the boundary image contains the image of one
-closed annulus of the same disk extension. -/
 private theorem SmoothDiskExtension.exists_annulus_mapsTo
     {u : C(closedDisk, M)} {U : ℂ → M}
     (hU : SmoothDiskExtension (E := E) u U)
@@ -164,9 +154,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Strict confinement and a nonnegative original-metric Hessian in an open
-neighborhood of the boundary image give boundary rank for the same Morrey disk
-and its same smooth extension. The required annulus is derived by compactness. -/
 theorem IsMorreyDisk.boundary_immersion_of_hessian_nonneg_near_boundary
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {U : ℂ → M}
@@ -209,8 +196,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Boundary rank makes the supplied signed trace lift regular. The real lift is
-retained, as are the disk, its smooth extension and its circle phase. -/
 theorem SmoothDiskExtension.regular_signed_trace_lift
     {γ : freeLoop M} {u : C(closedDisk, M)} {U : ℂ → M}
     (hU : SmoothDiskExtension (E := E) u U) (hγ : IsSmoothEmbeddedLoop (E := E) γ)

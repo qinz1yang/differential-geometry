@@ -4,18 +4,6 @@ import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcPointR3AW
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalRootR3AW
 import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
 
-/-!
-# R3a-ω（`_R3AW`）F4c：notion `IsNodalHalfArcsAt_R3AW` 与 G3（half-arcs）
-
-* `IsNodalHalfArcsAt_R3AW`：`MYD3/R03R05.lean:36` 的修正版——`V = p + T (ball 0 ρ)`（开集），
-  `2k` 条 embedded `C¹` half-arcs `Γ_m : [0, ρ] → ℂ`，`MapsTo` 与零集覆盖改用 `Ico 0 ρ`
-  （原陈述的 `Icc 0 ρ` 使外端点仍在开集 `V` 内却是 regular zero，零曲线必须继续延伸，不可满足；
-  修正 (i) 让外端点落在 `∂V` 上）。其余条款不变：方向 `T e^{i(θ₀ + mπ/k)}`（正规化坐标等角），
-  两两只在 `p` 相交，`V` 内中心外零点 `dw ≠ 0`。
-* `nodal_half_arcs_R3AW`（G3）：角函数形 `A₀ sin (k t)` + 正规化 `T` ⇒ 弧（极坐标 blow-up + IFT）。
-* `exists_regular_zero_near_of_nodal_R3AW`（G3 consumer）：切点任意近处存在 regular 零点。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +13,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- R3a-ω 的结论（修正版，D-R-MY2-3 + R-MY3）：`V = p + T (ball 0 ρ)`，`2k` 条 embedded `C¹` half-arcs
-`Γ_m` 在 `Icc 0 ρ` 上正则，`MapsTo` 与零集覆盖改用 `Ico 0 ρ`（外端点落在 `∂V` 上）。 -/
 def IsNodalHalfArcsAt_R3AW (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (w : ℂ → ℝ) (p : ℂ) : Prop :=
   ∃ k : ℕ, 1 ≤ k ∧ (∀ j < k, iteratedFDeriv ℝ j w p = 0) ∧ iteratedFDeriv ℝ k w p ≠ 0 ∧
     ∃ (V : Set ℂ) (T : ℂ ≃L[ℝ] ℂ) (lam θ₀ ρ : ℝ) (Γ : Fin (2 * k) → ℝ → ℂ),
@@ -44,8 +30,6 @@ def IsNodalHalfArcsAt_R3AW (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (
       (∀ z ∈ V, w z = 0 ↔ ∃ m, ∃ r ∈ Ico 0 ρ, z = Γ m r) ∧
       ∀ z ∈ V, w z = 0 → z ≠ p → fderiv ℝ w z ≠ 0
 
-/-- G3：已知 `k` 阶 jet 的角函数形 `A₀ sin (k t)`（G2 的结论）与正规化 `T`，
-由极坐标 blow-up + IFT 得到 `2k` 条 embedded `C¹` half-arcs。 -/
 theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     (hwa : AnalyticOnNhd ℝ w O) {a : Fin 2 → Fin 2 → ℂ → ℝ} {p : ℂ} (hp : p ∈ O) {k : ℕ}
     (hk : 1 ≤ k) (hjet : ∀ j < k, iteratedFDeriv ℝ j w p = 0)
@@ -121,7 +105,6 @@ theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     fun m r hr => hasDerivAt_arcPoint_R3AW T p (hϑat m r hr)
   have hΓnorm : ∀ m r, ‖T.symm (Γ m r - p)‖ = |r| := fun m r => norm_symm_arcPoint_R3AW T p r _
   have hΓ0 : ∀ m, Γ m 0 = p := fun m => arcPoint_zero_R3AW T p _
-  -- 零点的弧分解
   have hdecomp : ∀ z ∈ V, w z = 0 → z ≠ p → ∃ m, ∃ r ∈ Ioo 0 ρ, z = Γ m r := by
     intro z hz hwz hzp
     set y : ℂ := T.symm (z - p) with hy
@@ -256,7 +239,6 @@ theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     simp only [zero_apply] at huniq
     exact mul_ne_zero (pow_ne_zero _ hr.1.ne') hndeg huniq.symm
 
-/-- consumer：`IsNodalHalfArcsAt_R3AW` ⇒ 切点任意近处存在 regular（transverse）零点——R10.4 / R14 要用的推论。 -/
 theorem exists_regular_zero_near_of_nodal_R3AW {O : Set ℂ} {a : Fin 2 → Fin 2 → ℂ → ℝ}
     {w : ℂ → ℝ} {p : ℂ} (h : IsNodalHalfArcsAt_R3AW O a w p) {ε : ℝ} (hε : 0 < ε) :
     ∃ z ∈ O, z ≠ p ∧ dist z p < ε ∧ w z = 0 ∧ fderiv ℝ w z ≠ 0 := by

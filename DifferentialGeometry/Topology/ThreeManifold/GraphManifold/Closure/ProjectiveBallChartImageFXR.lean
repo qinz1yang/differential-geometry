@@ -1,31 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ProjectiveBallChartFXR
 
-/-!
-# The ball chart of `ℝP³` and the image of its open unit ball
-
-Lane S-FIX-REG2 (suffix `_FXR`), G4 part 3. Continues `ProjectiveBallChartFXR`:
-
-* `exists_rp3BallChart_FXR`: a `BallChart` `d` of `ℝP³` with `d x = [amb_true ((2/3) x)]` on the
-  closed ball of radius `2`;
-* `rp3BallChart_image_FXR`: `d '' ball 0 1 = {p₀² > 16/25}`;
-* `exists_rp3OrientedBallChart_FXR`: an `OrientedBallChart` of `ℝP³` with the same image.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-/-- A ball chart of `ℝP³`: the rescaled stereographic chart composed with the covering map. -/
 theorem exists_rp3BallChart_FXR :
     ∃ d : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{0}.Carrier,
       ∀ x ∈ closedBall (0 : E3) 2,
@@ -53,7 +41,6 @@ theorem exists_rp3BallChart_FXR :
     rp3Hemisphere_FXR _ hf hinj hU
   exact ⟨d, fun x hx => (hd x hx).trans (congrArg rp3Cover_FXR (rp3SphereChart_apply_FXR x))⟩
 
-/-- **The image of the open unit ball** under the ball chart is `{p₀² > 16/25}`. -/
 theorem rp3BallChart_image_FXR (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{0}.Carrier)
     (hd : ∀ x ∈ closedBall (0 : E3) 2,
       d.chart x = rp3Cover_FXR (cycleBallAmbient true ((2 / 3 : ℝ) • x))) :
@@ -76,7 +63,6 @@ theorem rp3BallChart_image_FXR (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLif
   · intro hy
     obtain ⟨p, rfl⟩ := rp3Cover_surjective_FXR y
     have hp : 16 / 25 < sphereHeight p ^ 2 := hy
-    -- a representative with positive height
     obtain ⟨p', hp'c, hp'h⟩ : ∃ p' : sphereW.Carrier, rp3Cover_FXR p' = rp3Cover_FXR p ∧
         4 / 5 < sphereHeight p' := by
       rcases lt_or_gt_of_ne (show sphereHeight p ≠ 0 by
@@ -106,7 +92,6 @@ theorem rp3BallChart_image_FXR (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLif
         linarith
       rw [hd _ hxc, smul_smul, show (2 / 3 : ℝ) * (3 / 2) = 1 by norm_num, one_smul, hy', hp'c]
 
-/-- **An oriented ball chart of `ℝP³`** whose open unit-ball image is `{p₀² > 16/25}`. -/
 theorem exists_rp3OrientedBallChart_FXR :
     ∃ c : OrientedBallChart projectiveThreeSpaceLift.{0}.toClosedOrientedManifold,
       c.chart '' ball (0 : E3) 1 = {y | 16 / 25 < rp3Height2_FXR y} := by
@@ -127,4 +112,4 @@ theorem exists_rp3OrientedBallChart_FXR :
       rw [← hset]
       exact image_congr (fun x _ => by rw [OrientedBallChart.reflect_apply, hc])
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

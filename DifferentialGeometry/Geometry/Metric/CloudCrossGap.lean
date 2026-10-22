@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.CloudCrossTests
 
-/-!
-Two coordinate normal projections cannot approximate the same arbitrary real linear operator.
-The actual cross cloud puts every sufficiently close coverage witness in both full-radius balls.
-An isometric orthonormal coordinate change verifies the same obstruction in the ordinary
-Euclidean real plane, and preserves the cloud rather than changing its norm.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry.CloudCounterexample
+namespace DifferentialGeometry.MetricGeometry.CloudCounterexample
 
 theorem horizontalNormal_one : horizontalNormal 1 = 0 := by
   apply Submodule.starProjection_orthogonal_apply_eq_zero
@@ -137,4 +130,4 @@ theorem no_full_ball_operator_field {δ : ℝ} (hδ : 0 < δ) :
   have hbound := max_le (h0 crossPoint hm.2) (hp crossPoint hm.1)
   linarith
 
-end GC.MetricGeometry.CloudCounterexample
+end DifferentialGeometry.MetricGeometry.CloudCounterexample

@@ -24,7 +24,6 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
   [IsManifold I₂ ∞ M₂] [T2Space M₂]
 
-/-- A local metric isometry reflects parallel transport to its source metric. -/
 theorem partialIsometry_reflects_parallel
     (g : SmoothRiemannianMetric I₁ M₁) (h : SmoothRiemannianMetric I₂ M₂)
     (Φ : PartialDiffeomorph I₁ I₂ M₁ M₂ ∞)

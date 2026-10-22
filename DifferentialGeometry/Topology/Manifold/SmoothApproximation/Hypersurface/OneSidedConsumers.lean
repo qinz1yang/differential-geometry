@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
 
-/-!
-# Consumers of the one-sided hypersurface smoothing (W-SUB, O)
-
-* `exists_smooth_carrier_one_sided`: the form LFR47 consumes in the one-sided case — a compact
-  smooth manifold `Ŝ` (an embedded slice of `M` inside the tube) with a `C^n` diffeomorphism onto
-  the `C^n` base `S`, together with the antisymmetric graph function over the double cover.
-* `lifted_tube_smooth_data`: the lifted smooth structure on `Sc × (-ε, ε)` (O1) — a smooth
-  manifold on which the normal exponential map is smooth, the deck involution is smooth and the
-  identity tube is a `C^n` partial diffeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {HS' : Type*} [TopologicalSpace HS'] {IS' : ModelWithCorners ℝ ES' HS'}
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS' S]
 
-/-- **The compatible smooth carrier of LFR47 (one-sided case).** -/
 theorem exists_smooth_carrier_one_sided {d : ℕ} (hdim : Module.finrank ℝ E = d + 1) {n : ℕ}
     (hn : 1 ≤ n) {Φ : Sc × ℝ → M} {σ : Sc → Sc} {π : Sc → S} {ε : ℝ} (hε : 0 < ε)
     (hloc : IsLocalDiffeomorphOn (IS.prod 𝓘(ℝ, ℝ)) I n Φ (univ ×ˢ Ioo (-ε) ε))
@@ -63,10 +51,6 @@ theorem exists_smooth_carrier_one_sided {d : ℕ} (hdim : Module.finrank ℝ E =
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompleteSpace ES] [IS.Boundaryless]
   [CompactSpace Sc] [T2Space Sc] in
-/-- **The lifted smooth structure on the tube cover (O1).** For a `C^n` local diffeomorphism
-`Φ : Sc × (-ε, ε) → M` commuting with the involution `(v, t) ↦ (σ v, -t)`, the open set
-`W = Sc × (-ε, ε)` carries a smooth manifold structure (model of `M`) in which `Φ` is smooth, the
-involution is smooth, and the identity tube is a `C^n` partial diffeomorphism. -/
 theorem lifted_tube_smooth_data {n : ℕ} {Φ : Sc × ℝ → M} {σ : Sc → Sc} {ε : ℝ}
     (hloc : IsLocalDiffeomorphOn (IS.prod 𝓘(ℝ, ℝ)) I n Φ (univ ×ˢ Ioo (-ε) ε))
     (hσ : Continuous σ) (hequiv : ∀ v t, Φ (σ v, -t) = Φ (v, t)) :

@@ -7,9 +7,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 
 open DifferentialGeometry.Geometry.Connection.Realization
 
-
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative

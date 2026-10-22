@@ -6,7 +6,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Analysis.InnerProductSpace.Basic
 
-
 noncomputable section
 
 open Set Function Filter Bundle Manifold

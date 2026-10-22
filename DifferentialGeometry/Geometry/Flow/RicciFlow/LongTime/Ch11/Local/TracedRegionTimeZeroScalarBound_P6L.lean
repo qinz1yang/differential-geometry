@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionAncientLimitNeckAlternatives_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
 
-/-!
-# 基点时刻一致曲率界（深度 schedule 极限）的局部化副本（O-CH11-P6D2 G2，后缀 `_P6L`）
-
-原定理：`ObservedHistory.exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule`
-（`ST/TracedRegionTimeZeroScalarBound.lean:113`）：traced regions（深度 schedule `τ k ≤ 1`）⇒ 子列上
-基点时刻 `B(y, A/√R)` 内 `R ≤ C₀ R(y)`，`C₀` **与 `A` 无关**（极限 `R ≤ C'` 的回拉）。这是 L7 任意深度
-驱动里"初始正深度"（`CrossingTimeZeroBound:276` 的 `exists_subseq_depthExtendable_pos`）的唯一非数据
-输入。改动（与 G1 同法）：
-* 极限底座 → G1 `exists_local_pointed_flow_limits_of_depth_schedule_P6L`（`hseed` + trace-local
-  `hkappa` / `hpinch` 代替全局 `hnc` / `hsliver` / `hpinch`）；
-* 全局 `hwit` → trace-local（P6D G2 逐字同形），经 `exists_backwardPointTrace_of_survivor_maps_P6L`
-  转成 P6D G1 `exists_neckAlternatives_of_survivor_maps_P6L` 的 survivor 点形；
-* `t₀ := t n`：例外集 `E' = {0} ∪ event 时刻`，`ζ = 0`。
-其余（Rm ≥ 0 极限、neck alternatives 于 shifted times、`exists_scalar_bound_of_…` 的切片界、回拉）逐字照抄；
-private `closedBall_one_subset_of_ball_eq`、`eventually_scalar_le_on_ball_of_limit_scalar_le`
-照抄为 `_P6L`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +11,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.scaleMetric_restrictOpen
   ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
@@ -113,8 +95,6 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.t2
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-/-- **基点时刻一致曲率界（局部化）**：深度 schedule traced regions + 基点种子体积 + trace-local
-κ / pinching / witness ⇒ 子列上 `B(y, A/√R)` 内 `R ≤ C₀ R`（`C₀` 与 `A` 无关）。 -/
 theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -305,7 +285,6 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
       ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
     have hqs' : qs m ≤ R m * qW :=
       (hqs m).trans (mul_le_mul_of_nonneg_left hqWs (hR m).le)
-    -- 局部化：survivor 点形 witness 由 trace-local `hwit` 经 survivor maps 的 backward trace 给出
     have hWset' : (W k m : Set ((H m).stageAt (t m)).Carrier) =
         riemannianBallOf (scaleMetric (R m) (hR m)
           ((H m).stageMetric ((H m).activeStage (t m)) (t m))) (y m) ((k + 3 : ℕ) : ℝ) := hWset
@@ -369,4 +348,4 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

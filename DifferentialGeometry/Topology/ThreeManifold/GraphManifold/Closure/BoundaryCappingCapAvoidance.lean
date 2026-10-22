@@ -1,22 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingFactorMaps
 
-/-!
-Every physical point of the original left factor avoids the closed sphere caps in the same
-capped torus quotient. The cross relation is excluded by the actual sphere and torus collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RelativeSphereCapping
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 
 private theorem capAvoidanceTori_map {C : CompactCarrier.{u}} {n m : ℕ}
     (hn : n = m) (E : BoundaryTori C n) (i : Fin m) (t : Torus) :
@@ -93,4 +88,4 @@ theorem boundaryCappingLeft_memChartInterior
     mem_iUnion.mpr ⟨i, hxy ▸ hy⟩
   exact boundaryCappingLeft_avoidsClosedCaps C1 C2 S hC1 hC2 hS B ht K E1 f hr0 hr1 x hm
 
-end GC.GraphManifold.RelativeSphereCapping
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping

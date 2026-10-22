@@ -6,7 +6,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -80,4 +80,4 @@ def _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.stat
     intro t ht y _hy
     exact hi t (hcarrier i ⟨(neg_le_neg hwd.le).trans ht.1, ht.2⟩) (F.map i y)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

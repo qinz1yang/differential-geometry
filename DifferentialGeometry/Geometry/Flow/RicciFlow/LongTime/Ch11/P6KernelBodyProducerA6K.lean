@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelRowsGu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyAnchorA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCBodyTruncA6K
 
-/-!
-# kernel body producer（event exp，O-CH11-KERNB-A6 / W7 G3e，`_A6K`）
-
-`notKBodyT_producer_noJ10_exp_A6K` = G2b `…_notK_noJ10_exp_A6K` 陈述**删去三槽** `hWBloc` / `hslabsLoc` /
-`hbcadC`，在 `hslabK` 后加 selection 常数约束 `hCtt : Ctime ≤ Ctime′`（lead 裁定 (a)，SELECTORS.md）。
-证明：event-interior 数据（`eventInterior_data_P6X`）后
-* anchor ⇐ G3c `hanchor0_body_A6K`（A2B guarded G9″，FRESH → body `hvolK`，∀n 平移）；
-* slice ⇐ G3d `hbcadC_of_guarded_A6K`（HARNACK 无 `hclosC` 链的截断孪生；`hdistQC` ⇐ body `hdistC`）；
-* rings ⇐ G2b `…_closed_rings_noJ10_exp_A6K`（guarded 驱动链）。
-PROVISIONAL[`hCtt`（selection 常数），(B) 行 `hclock hsmall hhalf ha₀ hRa hRQ`]；body 其余字段即前提。
-生成：`build-logs/scratch/O-CH11-KERNB-A6/gen/gen3d.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,14 +10,14 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -38,7 +25,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 namespace ObservedHistory
 
-/-- **event exp kernel body producer（`_A6K`）**：见文件头。 -/
 theorem notKBodyT_producer_noJ10_exp_A6K :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -309,7 +295,7 @@ theorem notKBodyT_producer_noJ10_exp_A6K :
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hRa : ∀ n, 1 ≤ (aSeed n : ℝ)) →
@@ -378,4 +364,4 @@ theorem notKBodyT_producer_noJ10_exp_A6K :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

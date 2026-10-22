@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCGuardedP6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSlabsCaseP6SB2
 
-/-!
-# slice 槽 `hbcadC` 的截断孪生（O-CH11-KERNB-A6 / W7 G3d，`_A6K`）
-
-HARNACK A1 G2 `hbcadC_of_guarded_P6HK`（无 `hclosC`）链的截断孪生：`hslabK` 全形
-`EventSlabsDerivative C (Q n) (Fin.last)` 换 kernel body 截断形（终点 `min (time j.succ) (tK n)`），
-加 `{tK}` 与连接行 `hTnK : ∀ n, Tn n ≤ tK n`（KTRUNC1 同法）。使用点核查：只有两处——
-`hUVC` 的 (A) 天花板支（时刻 `v′ < v ≤ σ ≤ Tn ≤ tK`）与 core 的 CWP 支前缀 slab / 当前 slab
-（时刻 `< v ≤ σ`）；两处改为 `lt_min`，其余三个定理逐字转发。生成：`gen/gen3c.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,16 +9,15 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- 前缀 slab 时刻（`_A6K`，PROVED）。 -/
 theorem time_succ_le_of_castSucc_lt_A6K (H : RetainedCoreHistory.{u}) {i j : Fin H.eventCount}
     (h : i.castSucc < j.castSucc) : H.time i.succ ≤ H.time j.castSucc :=
   H.time_strictMono.monotone (Fin.le_def.2 (by
@@ -38,7 +27,6 @@ theorem time_succ_le_of_castSucc_lt_A6K (H : RetainedCoreHistory.{u}) {i j : Fin
 
 namespace RetainedCoreHistory
 
-/-- `hbound_of_eventSlabs_P6SB2` 截断孪生（`_A6K`）。 -/
 theorem hbound_of_eventSlabsT_A6K (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
     {tK : ℝ} (hslab : ∀ e : Fin K.eventCount,
       (K.toHistory.event e).incoming.DerivativeBoundBefore C q (min (K.time e.succ) tK))
@@ -86,7 +74,6 @@ theorem hbound_of_eventSlabsT_A6K (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q
     exact hslab e _ v ⟨htm, lt_min hv2 (lt_of_le_of_lt hvt htK)⟩ hqm
   exact hgen _ he _ _ htv hq
 
-/-- `scalar_gt_of_slabs_prefix_P6SB2` 截断孪生（`_A6K`）。 -/
 theorem scalar_gt_of_slabs_prefixT_A6K (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q : ℝ}
     (hQ : 0 < Q) {tK : ℝ} (hslab : ∀ e : Fin K.eventCount,
       (K.toHistory.event e).incoming.DerivativeBoundBefore C Q (min (K.time e.succ) tK))
@@ -164,7 +151,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
       (∀ e : Fin K.eventCount, (K.toHistory.event e).incoming.DerivativeBoundBefore
         Ctime' Q (min (K.time e.succ) tK)) →
       ∀ (rX : ℝ), 0 < rX →
-      GC.LongTime.hasSmallParabolicCurvature H Tn pT rX →
+      DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT rX →
       (aSeed : ℝ) = (Tn : ℝ) - rX ^ 2 →
       ∀ (aP : ℝ), 0 ≤ aP →
       (∀ (s : Icc (0 : ℝ) H.horizon) (x : (H.stageAt s).Carrier),
@@ -262,7 +249,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
   subst hH
   by_cases hA : max ((n : ℝ) + 1) Q <
       (K.toHistory.event i).incoming.flow.scalar v' (Btr.point i.castSucc hf hij.le)
-  · -- (A) 天花板以上：先验供给逐点
+  ·
     exact hslabK i _ v' ⟨hv'.1, lt_min hv'.2 (hv'v.trans hvtK)⟩
       ((le_max_right _ _).trans_lt hA)
   have hA := le_of_not_gt hA
@@ -285,7 +272,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
   let Btrp := K.prefixTraceOfHistory_P6SD j'.castSucc (first := fp) Btr
   by_cases hB : 2 * max ((n : ℝ) + 1) Q <
       (K.toHistory.event j').incoming.flow.scalar v z
-  · -- (B) 不可能：trace 下界（clipped reciprocal）
+  ·
     exfalso
     have hRz : (v - v') * (K.toHistory.event j').incoming.flow.scalar v z ≤
         1 / (2 * max (Ctime' : ℝ) 1) :=
@@ -305,7 +292,6 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
       hv'.1 hv'.2 hvIJ hvtK hB htime
     exact absurd hgt (not_lt.mpr hA)
   have hB := le_of_not_gt hB
-  -- (C) 天花板以下：CXJD stay 以 (v, w, L/2) 重新锚定 + hgood
   obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max
       ((K.toHistory.event j').incoming.flow.scalar v z / R) Cg) 1 := ⟨_, rfl⟩
   obtain ⟨Tt, hTdef⟩ : ∃ Tt : ℝ, Tt = 1 / (2 * max (Ctime' : ℝ) 1) / Qb := ⟨_, rfl⟩
@@ -408,8 +394,6 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
     (Btrp.point ip.castSucc hfp (Fin.le_last _)) vI hvIa (hvIJ.trans hvJσ) hv'.1 hv'.2 hLτ
     (fun x hx => (hstay x hx).trans hbud) hRx
 
-
-/-- **`hUVC_of_selection_Cg_guarded_P6HK` 的截断孪生（`_A6K`）**：见文件头。 -/
 theorem ObservedHistory.hUVC_of_selection_Cg_guarded_A6K {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -478,7 +462,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_A6K {eps C1' C2' : ℝ} {Ct
     (hTnK : ∀ n, (Tn n : ℝ) ≤ tK n)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n)
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -763,7 +747,6 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_A6K {eps C1' C2' : ℝ} {Ct
       j' v hv1 hv2 hvσ1 hvσ hwin0.1 hvtK h1 h2 w hRw hwseed2 hrrx hdfn
       i first hf hij z hz Btr v' hv' ha hLτ hT₀v' hg hRx
 
-/-- **`hsliceR_lateHI_core_localG_P6HK` 的截断孪生（`_A6K`）**：见文件头。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_localG_A6K
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -1076,7 +1059,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_A6K
   have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 (hRpos n)
   rw [← add_div]
 
-/-- **`hsliceRC_lateHI_of_slice_data_localG_P6HK` 的截断孪生（`_A6K`）**：见文件头。 -/
 theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_A6K
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -1267,7 +1249,6 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_A6K
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-/-- **`hbcadC_lateHI_of_slice_data_localG_P6HK` 的截断孪生（`_A6K`）**：见文件头。 -/
 theorem ObservedHistory.hbcadC_lateHI_of_slice_data_localG_A6K
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -1442,7 +1423,6 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_localG_A6K
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
   exact hB Kh σ y R hRpos hR1 hlast hsl
 
-/-- **`hbcadC_of_guarded_P6HK` 的截断孪生（`_A6K`）**：见文件头。 -/
 theorem ObservedHistory.hbcadC_of_guarded_A6K
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -1545,7 +1525,7 @@ theorem ObservedHistory.hbcadC_of_guarded_A6K
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -1586,4 +1566,4 @@ theorem ObservedHistory.hbcadC_of_guarded_A6K
     hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed
     haT hsT hTnK has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

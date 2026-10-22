@@ -7,7 +7,6 @@ import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Bundle Function Manifold Metric Module

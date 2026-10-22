@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.PrefixTra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointRadiusC11G2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.DistanceAssemblyC11D
 
-/-!
-# P6 prefix transport G3：eventPrefix 层 `hgeom`（S-CH11-P6PFX，后缀 `_C11G2`）
-
-`exists_hgeom_eventPrefix_C11G2 ℓ₀ hℓ₀`：P6GEO `exists_hgeom_of_K0_pinching_C11G` 的半径参数化变体
-（G4）在 `Hs n := ((K n).eventPrefix (j n) (t n) _ _).toHistory` 上，前提里 K0 / pinching / late
-records / scale 分离取 K 层（`PrefixTransportC11G2` 的 G1 / G2 搬运），其余（`hscal` 等）逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,19 +9,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **G3：`hgeom` 在 `K.eventPrefix` 上（`_C11G2`）**：`exists_hgeom_of_K0_pinching_radius_C11G2` 在
-`Hs n := ((K n).eventPrefix (j n) (t n) _ _).toHistory`（`let`）上实例化；K0 / pinching / late records
-取 **K 层**（G1/G2 搬运），`records` 的 `static` 与 K 层 `recordsK` 逐点 `rfl`（结论 (ii) 直接写
-`recordsK n (castLE e)`）；scale 分离只对 `i.val < j n` 的事件（E 的事件）要求；`hscal`（E 层
-trace，半径 `ℓ₀/√R`）、`hwin` / `hlate` 逐字不变。`Tk n`、`pk n` 是 K0 的 K 层种子（`(Te n : ℝ) = Tk n`、
-`HEq`）。 -/
 theorem exists_hgeom_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -45,7 +31,7 @@ theorem exists_hgeom_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ 
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ Te n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
       (∀ n, (Te n : ℝ) = Tk n) → (∀ n, HEq (pe n) (pk n)) →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tk n) (pk n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tk n) (pk n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Te n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ (s n : ℝ) - T / R n) →
@@ -158,9 +144,6 @@ theorem exists_hgeom_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ 
     (fun C hC T hT => (hsepWK C hC T hT).mono fun n hn e he b hwe =>
       hn (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) e) e.isLt he b hwe)
 
-/-- **G3 consumer：`hrate` 在 `K.eventPrefix` 上（`_C11G2`）**：`exists_hgeom_eventPrefix_C11G2` ⇒ DIST
-`hrate_of_endpoint_bounds_C11D`（`Hs n := ((K n).eventPrefix …).toHistory`，records 取 K 层的搬运；
-`hOld` 用 record 字段 `old_eq_retained`，`hacc : ≤ 1/2` 由 `ε₀ := min ε₀' (1/2)`）。 -/
 theorem hrate_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -176,7 +159,7 @@ theorem hrate_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ 
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ Te n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
       (∀ n, (Te n : ℝ) = Tk n) → (∀ n, HEq (pe n) (pk n)) →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tk n) (pk n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tk n) (pk n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Te n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ (s n : ℝ) - T / R n) →
@@ -264,4 +247,4 @@ theorem hrate_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ 
     (fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     (fun n => (hacc0 n).trans (min_le_right _ _)) hDm hT₀ hgeom
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

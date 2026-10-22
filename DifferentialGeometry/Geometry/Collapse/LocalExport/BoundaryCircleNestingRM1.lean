@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF1
 
-/-!
-# BCF02 rim clauses, G3: the circle nesting on the actual slot as access lemmas (lane S-RIM81)
-
-External review 81 (d), D81-8: on `actualSlotsV2_BAUGD` one has `π₀ = id`, hence `f₁ = E`, and
-`f₂ = π₁ ∘ f₁`, `f₃ = π₂ ∘ f₁`, `T` is a function of `E`: NO nesting field is added to the BASES
-exits, only access theorems on the actual chain. (`T` is NOT asked to factor through `f₂`.)
-
-* `BoundaryGaf02Chain.circle_stage_eq_E_RM1`: `f₁ = E`;
-* `BoundaryGaf02Chain.final_data_eq_of_circle_eq_RM1`: on one `f₁`-fibre all three stage maps and
-  the height ratio `T` agree (stage `1` and `T` are `edgeData_eq_of_stageMap_zero_eq_OF1`, stage `2`
-  is new);
-* `BoundaryGaf02Chain.stageMap_eq_proj_E_RM1`: every stage map is `π_st ∘ E` (definition).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,16 +36,13 @@ namespace BoundaryGaf02Chain
 
 variable (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- Every stage map is `π_st ∘ E`. -/
 theorem stageMap_eq_proj_E_RM1 (st : Fin 3) (p : W.Carrier) :
     C.stageMap st p = (actualSlotsV2_BAUGD S).stageProj st (C.E p) :=
   rfl
 
-/-- **`f₁ = E` on the actual slot** (`π₀ = id`, `stageProj_zero_V2_BAUGD`). -/
 theorem circle_stage_eq_E_RM1 (p : W.Carrier) : C.stageMap 0 p = C.E p :=
   C.stageMap_zero_eq_E_OF1 p
 
-/-- **The nesting**: on one `f₁`-fibre all three stage maps and the height ratio `T` agree. -/
 theorem final_data_eq_of_circle_eq_RM1 {p q : W.Carrier}
     (h : C.stageMap 0 p = C.stageMap 0 q) :
     (∀ st : Fin 3, C.stageMap st p = C.stageMap st q) ∧

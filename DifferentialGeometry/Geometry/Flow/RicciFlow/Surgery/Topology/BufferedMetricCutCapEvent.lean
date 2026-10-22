@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -37,7 +37,6 @@ local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 private local instance : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
 local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded hL hδ f hf hdisj R
-
 
 variable {t₀ t₁ : ℝ}
   (G : (OrientedThreeStage.ofSmoothOrientation M o).IncomingSlab t₀ t₁)
@@ -228,7 +227,7 @@ theorem exists_metricCutCapEvent_boundaryFrameReversing_of_buffered_finite_caps 
   exact ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB,
     E, hD, hN, ht.trans (heq_of_eq htrace), hG, hLimit, hOutput, hOld, hEboundary⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -239,7 +238,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -360,4 +359,4 @@ theorem MetricCutCapEvent.range_oldOutput_eq_of_buffered_trace :
   refine hh.trans ?_
   exact retainedOutputSet_of_buffered_finite_caps hL hδ hδ1 f hf hdisj R hnontrivial
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

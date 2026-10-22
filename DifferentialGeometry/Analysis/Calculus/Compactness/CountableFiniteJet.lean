@@ -42,7 +42,7 @@ theorem exists_countable_family_finite_order_subsequence
     rintro _ ⟨k, rfl⟩
     exact ⟨ρ i (q i) k, rfl⟩
   obtain ⟨φ, hφ, htail⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_strictMono_diagonal_of_nested_ranges
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_strictMono_diagonal_of_nested_ranges
       (fun i => (q i).1) (fun i => (q i).2) hnest
   refine ⟨φ, fun i => L i (q i), hφ, fun i => ⟨hL i (q i), ?_⟩⟩
   intro S hS hSU
@@ -61,7 +61,6 @@ theorem exists_countable_family_finite_order_subsequence
   change mapDerivNorm j (f i (φ k)) (L i (q i)) x ≤ ε
   rw [heq']
   exact hb
-
 
 theorem exists_countable_family_finite_order_bilinear_limits
     (E : ℕ → Type u)

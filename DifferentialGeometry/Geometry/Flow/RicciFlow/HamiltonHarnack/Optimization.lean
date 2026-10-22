@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -339,4 +339,4 @@ theorem hamilton_trace_semidefinite_optimized_of_symmetric
     exact (ricci_quadratic_eq_of_preimages Ric dR Y Z hsym hY hZ).symm
   · exact hamilton_trace_semidefinite_optimized_of_preimage c Ric dR Y htrace hY
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

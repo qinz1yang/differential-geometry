@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 
-
 open Filter Set
 open scoped Topology
 

@@ -2,31 +2,6 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 
-/-!
-# LFR37: buffered stability of the vector adapted conditions and of rank two (kernels)
-
-Blueprint 207A, LFR37 (`lem:collapse-buffered-vector-adapted-stability`, A:28210–28241), and the
-operator-norm step of LFR38 (A:28293–28298). The adapted contract (LFR35.1, A:27928–27942) of a map
-`J : B(x,100) → ℝ²` relative to a two-splitting `Φ` has three clauses: ambient Lipschitz constant
-`≤ 1 + γ`; image within Hausdorff distance `100γ` of `B(J(x), 100)` (both inclusions, by infimum
-distances); and the derivative test against `(Φ_{ℝ²}(z) - Φ_{ℝ²}(y))/d(y,z)`. As in the rank-one
-kernels (`AdaptedCoordinateTransfer.lean`) no definition of adaptedness is introduced: the clauses
-are written out.
-
-* `adjoint_lower_bound_of_gram` / `surjective_of_gram_perturbation` (rank two): if
-  `‖A A* - 1‖ < γ/4` and `‖B - A‖ < γ/100` with `γ < 1/100`, then
-  `‖B* a‖ ≥ (√(1 - γ/4) - γ/100) ‖a‖ > 0`, so `B` is onto `ℝ²`.
-* `vector_adapted_metric_clauses_of_perturbation`: the Lipschitz and image clauses pass from `χ`
-  (quality `γ/4`, `χ(x) = 0`) to `J` (quality `γ`, centred at `J(x)`) when `J - χ` is
-  `γ/100`-Lipschitz on `B(x, 100)`.
-* `norm_sub_lt_of_derivative_perturbation`: the derivative clause, `γ/4 + γ/100 < γ`.
-* `opNorm_le_of_components` (LFR38): if both components of `L : V →L ℝ²` have norm `≤ c`, then
-  `‖L‖ ≤ √2 c`.
-
-The Riemannian step (integration of `D(J - χ)` along minimizing segments inside `B(x, 300)`) is the
-binding, not part of these kernels.
--/
-
 set_option autoImplicit false
 
 open Set Metric ContinuousLinearMap
@@ -38,7 +13,6 @@ section Rank
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
-/-- Lower bound for the adjoint of a perturbation of an almost co-isometry. -/
 theorem adjoint_lower_bound_of_gram {A B : V →L[ℝ] EuclideanSpace ℝ (Fin 2)} {γ : ℝ}
     (hA : ‖A ∘L adjoint A - 1‖ < γ / 4) (hB : ‖B - A‖ < γ / 100)
     (a : EuclideanSpace ℝ (Fin 2)) :
@@ -70,7 +44,6 @@ theorem adjoint_lower_bound_of_gram {A B : V →L[ℝ] EuclideanSpace ℝ (Fin 2
   rw [sub_sub_cancel, norm_sub_rev] at htri
   nlinarith
 
-/-- **LFR37, rank two.** -/
 theorem surjective_of_gram_perturbation [FiniteDimensional ℝ V]
     {A B : V →L[ℝ] EuclideanSpace ℝ (Fin 2)} {γ : ℝ}
     (hγ : γ < 1 / 100) (hA : ‖A ∘L adjoint A - 1‖ < γ / 4) (hB : ‖B - A‖ < γ / 100) :
@@ -101,7 +74,6 @@ theorem surjective_of_gram_perturbation [FiniteDimensional ℝ V]
   exact ⟨v, hv⟩
 
 omit [CompleteSpace V] in
-/-- **LFR38, operator norm from components.** -/
 theorem opNorm_le_of_components {L : V →L[ℝ] EuclideanSpace ℝ (Fin 2)} {c : ℝ} (hc : 0 ≤ c)
     (h0 : ∀ v, |L v 0| ≤ c * ‖v‖) (h1 : ∀ v, |L v 1| ≤ c * ‖v‖) :
     ‖L‖ ≤ Real.sqrt 2 * c := by
@@ -123,7 +95,6 @@ section Clauses
 
 variable {X : Type*} [MetricSpace X] {F : Type*} [NormedAddCommGroup F]
 
-/-- **LFR37, Lipschitz and image clauses.** -/
 theorem vector_adapted_metric_clauses_of_perturbation {x : X} {J χ : X → F} {γ : ℝ}
     (hχx : χ x = 0)
     (hχL : ∀ y ∈ ball x 100, ∀ z ∈ ball x 100, dist (χ y) (χ z) ≤ (1 + γ / 4) * dist y z)
@@ -139,7 +110,6 @@ theorem vector_adapted_metric_clauses_of_perturbation {x : X} {J χ : X → F} {
     have h := hχI' 0 (mem_ball_self (by norm_num))
     have h0 : (0 : ℝ) ≤ infDist (0 : F) (χ '' ball x 100) := infDist_nonneg
     linarith
-  -- `J - J(x) - χ` is small on the ball
   have hsmall (y : X) (hy : y ∈ ball x 100) : ‖J y - (J x + χ y)‖ ≤ γ := by
     have h := hdiff y hy x hx
     rw [hχx, sub_zero] at h
@@ -184,7 +154,6 @@ theorem vector_adapted_metric_clauses_of_perturbation {x : X} {J χ : X → F} {
     calc infDist w (J '' ball x 100) ≤ dist w (J y) := infDist_le_dist_of_mem (mem_image_of_mem _ hy)
       _ < 100 * γ + ε := by linarith [hsmall y hy]
 
-/-- **LFR37, derivative clause**: `γ/4 + γ/100 < γ`. -/
 theorem norm_sub_lt_of_derivative_perturbation {a c t : F} {γ : ℝ} (hγ : 0 < γ)
     (hac : ‖a - c‖ ≤ γ / 100) (hct : ‖c - t‖ < γ / 4) : ‖a - t‖ < γ := by
   have e : a - t = (a - c) + (c - t) := by abel

@@ -2,23 +2,6 @@ import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasOfImmersionB
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponentsBCF
 import Mathlib.Analysis.Calculus.MeanValue
 
-/-!
-# Half charts of an embedded smooth arc (lane S-BCF03; transfer step of the circle-base curve)
-
-For a smooth injective immersion `τ : J → H` of an open interval `J ∋ 0` into a normed space which
-is a topological embedding of `J` (the curve `σ ∘ c` of `PlaneCurveBCF`) and a set `T ⊆ H` which
-near `τ 0` is `τ (J ∩ Iic 0)` (a corner) or `τ J` (an interior point) there is a half chart of `T`
-at `τ 0` in the sense of `HalfChart_BCF.ofData_BCF` (affine coordinate `L z + κ` with a continuous
-linear `L`); the embedding hypothesis is `hloc`: every open `U ⊆ J` is `τ⁻¹ G ∩ J` for an open `G`:
-
-* `exists_graph_data_of_arc_BCF`: the graph chart of the arc (a continuous linear `ℓ` with
-  `ℓ (τ' 0) = 1`, the local inverse of `ℓ ∘ τ`) with the monotonicity window used below;
-* `exists_halfChart_data_corner_BCF`: `T ∩ O₀ = τ (J ∩ Iic 0) ∩ O₀` gives raw half chart data with
-  coordinate `0` at `τ 0`;
-* `exists_halfChart_data_interior_BCF`: `T ∩ O₀ = τ J ∩ O₀` gives raw data with positive
-  coordinate at `τ 0`.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -30,7 +13,6 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **The graph data of an embedded arc**: see the module docstring. -/
 theorem exists_graph_data_of_arc_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)
     (hτ : ContDiffOn ℝ ∞ τ J) (hd : deriv τ 0 ≠ 0)
     {O₀ : Set H} (hO₀ : IsOpen O₀) (h0 : τ 0 ∈ O₀) :
@@ -72,7 +54,6 @@ theorem exists_graph_data_of_arc_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen
   set e' := e.restrOpen V hVo with he'
   have he'0 : (0 : ℝ) ∈ e'.source := ⟨he0, hV0⟩
   have he'coe : ∀ t, e' t = ℓ (τ t) := fun t => rfl
-  -- a window `(−ρ, ρ)` inside the source, where `ℓ ∘ τ` increases and `τ` stays in `O₀`
   have hWo : IsOpen (e'.source ∩ τ ⁻¹' O₀) := by
     have h1 : IsOpen (J ∩ τ ⁻¹' O₀) := hτ.continuousOn.isOpen_inter_preimage hJ hO₀
     have h2 : e'.source ∩ τ ⁻¹' O₀ = e'.source ∩ (J ∩ τ ⁻¹' O₀) := by
@@ -135,7 +116,6 @@ theorem exists_graph_data_of_arc_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen
     obtain ⟨t, ht, rfl⟩ := this
     exact ⟨t, ht, rfl⟩
 
-/-- **A corner of `T` at an embedded arc: raw half chart data** (coordinate `0` at `τ 0`). -/
 theorem exists_halfChart_data_corner_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J)
     (h0J : (0 : ℝ) ∈ J) (hτ : ContDiffOn ℝ ∞ τ J)
     (hloc : ∀ U : Set ℝ, IsOpen U → U ⊆ J → ∃ G : Set H, IsOpen G ∧ τ ⁻¹' G ∩ J = U)
@@ -212,8 +192,6 @@ theorem exists_halfChart_data_corner_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : Is
       exact ⟨hmemT.1, hmemT.2, (hGt t (hρJ htQ.1)).mpr htQ⟩
   · simp [hb₀]
 
-/-- **An interior point of `T` on an embedded arc: raw half chart data** (positive coordinate at
-`τ 0`). -/
 theorem exists_halfChart_data_interior_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J)
     (h0J : (0 : ℝ) ∈ J) (hτ : ContDiffOn ℝ ∞ τ J)
     (hloc : ∀ U : Set ℝ, IsOpen U → U ⊆ J → ∃ G : Set H, IsOpen G ∧ τ ⁻¹' G ∩ J = U)

@@ -12,7 +12,7 @@ noncomputable section
 open scoped Manifold ContDiff
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -48,9 +48,9 @@ theorem exists_smooth_parametric_curve_of_graph
   exact SmoothImmersion.exists_parametric_solution_prod_of_compact c₀ (fun _ => g)
     (mem_univ 0) hg
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -70,9 +70,9 @@ private theorem parabolic_equation_congr
   rw [htime, hs, h x t ht] at heq
   exact heq
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
@@ -144,9 +144,9 @@ theorem exists_graph_curve_shortening_reparametrization_of_smooth
   obtain ⟨φ, hφ, hsol⟩ := hgeo.exists_reparametrization_isSolutionOn hg hT (subset_univ _)
   exact ⟨T, hT, f, hinit, hc, hi, heq, φ, hφ, hsol⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open DifferentialGeometry.Analysis.Parabolic
 
@@ -206,7 +206,6 @@ private theorem smooth_graph_lift_classical_facts
     rw [hderiv] at hwithin
     exact hwithin.hasDerivAt (Icc_mem_nhds ht.1 ht.2)
 
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
@@ -236,8 +235,6 @@ private theorem reparametrization_isSolutionOn_congr_on_interval
   intro x t ht
   exact congrArg (fun y => (φ.map t (x : AddCircle (1 : ℝ)), y))
     (heq (φ.map t (x : AddCircle (1 : ℝ))) t ht)
-
-
 
 theorem exists_smooth_graph_reparametrization_of_classical_solution
     (F₀ : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, E), E⟯)
@@ -321,4 +318,4 @@ theorem exists_smooth_graph_reparametrization_of_classical_solution
   · intro t ht
     exact (ψ.map t).surjective.range_comp (fun z => graph c z t)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

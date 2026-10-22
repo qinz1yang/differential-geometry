@@ -3,32 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6MovingSpatia
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G22：同一 moving spatial 供给消费任意 S 的 seed first-exit
-
-未退出后缀给两条 trace 的当前距离，真实三角包含将局部梯度测试点放回同一ρ球。
-standard C1P6/C2P6 原样保持；不从空间 witness 反推中心的完整时间 Good。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 同一 moving spatial witness 支付 G21 的局部梯度，保留真实中心时间 Good。 -/
 theorem exists_prepared_spatial_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -95,4 +87,4 @@ theorem exists_prepared_spatial_firstExit_CXSP (P : OrientedThreeStage.{u}) (g :
     (hstay w haw hwt hvw hwtlt) hregion
     (fun y hy hyR => hspatial w haw hwt (hav.trans_lt hvw) hwtlt hage y hy hyR) z hz hR ξ
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

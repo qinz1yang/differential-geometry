@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.ParallelLatticePeriods
 import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourPeriodCorrection
 import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 
-/-!
-An actual fourfold rotation and a reversing half-turn in a free oriented lattice affine
-group force torsion. Their actual square periods provide a lattice correction internally.
--/
-
 set_option autoImplicit false
 
 noncomputable section

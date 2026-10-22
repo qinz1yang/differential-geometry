@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameLinear
 
-/-!
-# Actual real-line consumers of the linear splitting frame
-
-The finite-order Euclidean metric and original real-line product isometry instantiate both
-the metric identity and the exponential identity without additional geometric inputs.
--/
-
 set_option autoImplicit false
 
 noncomputable section

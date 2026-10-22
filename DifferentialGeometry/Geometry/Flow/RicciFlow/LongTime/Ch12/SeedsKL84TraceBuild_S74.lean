@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
 
-/-!
-# CH12-S74 G2 (b1'), pure-logic part: building a backward point trace under a one-event step
-
-`exists_backwardTrace_of_step_S74`: if a predicate `Good j q` on the points of the stages holds at
-the endpoint `y` and every event `i` of the window `first ≤ i.castSucc`, `i.succ ≤ last` can be
-inverted (`Good i.succ q → ∃ p, RegularCrossing p q ∧ Good i.castSucc p`), then the backward trace of
-`y` down to `first` exists and `Good` holds at every point of it.  (The step is where the cap
-exclusion and the backward barrier of the S63 constants table enter.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -70,4 +60,4 @@ theorem exists_backwardTrace_of_step_S74 (H : ObservedHistory.{u})
           exact hA j hsucc hl
   exact key first le_rfl hle
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

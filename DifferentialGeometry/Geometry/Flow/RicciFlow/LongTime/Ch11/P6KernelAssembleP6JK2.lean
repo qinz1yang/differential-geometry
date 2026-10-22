@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelPrefix
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalP6SL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestNoJ10P6JB
 
-/-!
-# J10KERNEL G3：event notK kernel 的四环装配（无 J10；O-CH11-J10KERNEL，`_P6JK2`）
-
-* `false_of_selection_eventSlab_lateHI_closed_noJ10_P6JK2`（PROVISIONAL）：closed-kappa 全孪生 =
-  anchor 环（SLTLOCAL `hanchor0_eventSlab_local_P6SL`：槽 `hWBloc`[WBADAPT] + `hslabsLoc`[SLTPROD]）
-  + G1 rings（prefix + hctrl，J10GEN2A）+ slice 结论槽 `hbcadC`（SLTPROD G2 (i) + birth (ii)）+ (B) K 层行。
-* `false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6JK2`（PROVISIONAL）：
-  **冻结 Prop `NotKKernelNoJ10_P6JB` 的 body 逐字**（`P6HrestNoJ10P6JB:42`，生成器切片）在 `hsel` 前追加
-  已登记槽：anchor `hslabsLoc`（对 event-interior 表示 `j yG` 全称化，`t := σ`）、slice `hbcadC`
-  （以 kernel 的 slice 专用输入 `hκ hρV hroom hdistσ hκR hclosG` 为前提）、(B) 行逐项。
-  这是定理，**不是**新 Prop、**不替换**冻结 kernel 槽：冻结 kernel 形不含 E 帧 (B) 族
-  （`hclockK hsmallK hhalf` 对 kernel 的 seed 数据无任何约束 ⇒ 不能由 kernel binder 推出），
-  故 `NotKKernelNoJ10_P6JB` 本身仍 BLOCKED，真实义务 = 四 kernel 槽 + (B) 行（state 逐项表）。
-* kernel body 中只服务 slice 的 binder（`hκ hρV hroom hdistσ hκR hclosG`）只经 slice 槽 `hbcadC` 使用
-  （slice 环 = SLTPROD G2 (i) + birth (ii) 的 producer 以这些输入生产 `hbcadC`）。
-生成器 `build-logs/scratch/O-CH11-J10KERNEL/gen/gen3.py`（closed-kappa / kernel def / SLTLOCAL 切片）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,20 +10,17 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **G3a（`_P6JK2`，PROVISIONAL[`hWBloc` `hslabsLoc` | `hbcadC` | (B) 行]）**：closed-kappa
-`false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_P6CK` 的无 J10 全孪生（删 `hqR`，加 `hRlt`）；
-四环 = anchor（SLTLOCAL 局部槽）+ prefix / hctrl（G1）+ slice（结论槽）。结论逐字（`False`）。 -/
 theorem false_of_selection_eventSlab_lateHI_closed_noJ10_P6JK2
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -272,7 +251,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_P6JK2
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (p n).modelRadius) →
@@ -296,7 +275,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_P6JK2
     hbcadC hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel
   have hC20 : 0 ≤ C2' := by linarith
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
-  -- anchor 环：SLTLOCAL `hanchor0_eventSlab_local_P6SL`（prefix 形参数照 closed-kappa 原文）
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
@@ -338,14 +316,11 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_P6JK2
   have hanchor0 := hanchor0_eventSlab_local_P6SL hWBloc hεcone hC20 hphi hjt htj hcan hpar hθcap
     hpinch hnot' hT₀' hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT
     seedTrace L hL hCg hgood hwin hdistW hslabsLoc
-  -- prefix / hctrl 环：G1
   exact hB' hC1 hC2 hCt hphi hjt htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
     hpinchK0 hslabK hnotK Kh hKh σ y R hσ hyG hRn hRpos hRlt hκd hvolK haP hpinL hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL Cg hgood hwin hdistC hanchor0 hbcadC hclock hsmall hhalf ha₀
     hDmX hT₀X hRa hsepX hfinX hsel
 
-/-- **G3b（`_P6JK2`，PROVISIONAL[`hWBloc` `hslabsLoc` | `hbcadC` | (B) 行]）**：`NotKKernelNoJ10_P6JB`
-body 逐字 + 追加槽；证明 = P6CK notK 路由（`eventInterior_data_P6X` 取 `j yG`，`t := σ`）→ G3a。 -/
 theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6JK2
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -703,7 +678,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6JK2
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (p n).modelRadius) →
@@ -740,4 +715,4 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6JK2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

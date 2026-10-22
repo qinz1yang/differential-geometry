@@ -2,20 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NearIso_S128
 
 set_option autoImplicit false
 
-/-! # CH12-S128 G1b: `OLD_of_drift_S128` — the old half `OLD_S128` from the model-drift lemma `hdrift`
-
-`OLD_S128` (frozen v2): `∀ L > 0, ∃ T0, ∀ r ≤ t ≤ 2 r (r ≥ T0), q ∈ B(Rold-L), 0 < δ ≤ L/4, w` a flow-line lifted at every
-`s ∈ [r,t]` with `d_t(mold t q, w t) < δ` : `d_r(mold r q, w r) < 2 δ + L/16`.
-Split: (cover + two-sided near-isometry, `nearIso_S128`) `w t = mold t q'`, `q' ∈ B(Rold)`, `d_r(mold r q, mold r q') < 2δ`;
-(drift, the ONLY remaining input `hdrift`) `d_r(mold r q', w r) < L/16`; then the triangle inequality. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem mul_lt_ofReal_S128 {c δ : ℝ} (hc : 0 < c) {d : ℝ≥0∞} (hd : d < ENNReal.ofReal δ) :
@@ -24,7 +17,7 @@ theorem mul_lt_ofReal_S128 {c δ : ℝ} (hc : 0 < c) {d : ℝ≥0∞} (hd : d < 
     mul_comm (ENNReal.ofReal c) (ENNReal.ofReal δ)]
   exact ENNReal.mul_lt_mul_left (ENNReal.ofReal_pos.mpr hc).ne' ENNReal.ofReal_ne_top hd
 
-theorem OLD_of_drift_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem OLD_of_drift_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (start : ℝ) (hstart : 0 < start)
     (mold : (t : ℝ) → start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
@@ -119,4 +112,4 @@ theorem OLD_of_drift_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.In
     _ < ENNReal.ofReal (2 * δ) + ENNReal.ofReal (L / 16) := ENNReal.add_lt_add hd2 hd3
     _ = ENNReal.ofReal (2 * δ + L / 16) := (ENNReal.ofReal_add (by positivity) (by positivity)).symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

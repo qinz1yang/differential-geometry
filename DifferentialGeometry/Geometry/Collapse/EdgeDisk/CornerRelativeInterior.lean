@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-/-!
-# FDC03 at the horizontal faces: the relative interior of `M^edge` in a whole corner tube
-
-Blueprint `master207B.tex`, FDC03 (B:7341–7344: "For a point of `M^edge` the relative interior in
-(Last) is characterized by `T < 4Δ`") and draft 74 D74-14 (fourth layer: in the local model
-`M₂ = {y ≥ 0}`, `int_{M₂}(M^edge) = {y ≥ 0, x < 0}` — "the points `x < 0, y = 0` of the horizontal
-face are removed by the relative removal; the ambient interior gives the wrong remainder"). Lane
-C14-EDP-FDCd's G2 proved the characterization at AMBIENT interior points of `M₂`
-(`fdc03_relative_removal_C14Z_EFC`); here it is proved at EVERY point of a whole corner tube, the
-horizontal face included, from the sign model of R1:
-
-* `relInterior_edge_iff_of_cornerTube_EFC` (kernel): on an open `U` where a continuous, locally open
-  `F = (x, y)` gives `M₂ = {y ≥ 0}` and `M^edge = {y ≥ 0, x ≤ 0}`, a point of `U` is in
-  `int_{M₂} M^edge` iff `y ≥ 0` and `x < 0`, and in `M₃ = M₂ \ int_{M₂} M^edge` iff `x ≥ 0`,
-  `y ≥ 0`;
-* `fdc03_relInterior_of_wholeCornerTube_EFC`: the same on the WHOLE tube over an open base
-  neighbourhood of the rim base point, from R1's inputs (`exists_whole_corner_tube74`) and an open
-  circle map, with `x = T - level`, `y = h_F`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,10 +12,6 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
 open DifferentialGeometry.Topology
 
-/-- **FDC03's relative interior in a corner model.** On an open `U` where `F = (x, y)` is continuous
-and maps neighbourhoods of points of `U` onto neighbourhoods, with `M₂ = {y ≥ 0}` and
-`M^edge = {y ≥ 0, x ≤ 0}` on `U`: for `p ∈ U`, `p ∈ int_{M₂} M^edge ↔ y(p) ≥ 0 ∧ x(p) < 0`, and
-`p ∈ M₂ \ int_{M₂} M^edge ↔ x(p) ≥ 0 ∧ y(p) ≥ 0`. -/
 theorem relInterior_edge_iff_of_cornerTube_EFC {Y : Type*} [TopologicalSpace Y]
     {M₂ Medge U : Set Y} (hU : IsOpen U) {F : Y → ℝ × ℝ} (hF : ContinuousOn F U)
     (hopen : ∀ p ∈ U, ∀ W ∈ 𝓝 p, F '' W ∈ 𝓝 (F p))
@@ -88,11 +64,6 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
   [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]
 
-/-- **FDC03 on the whole corner tube** (R1 + an open circle map): with R1's inputs (`f` continuous,
-closed and open; descent of `(T, h)` over `V ∋ c₀`; centre values zero; rank two at a point of the
-centre fibre; an open `N ⊇ f⁻¹(c₀)` on which `M₂ = {h ≥ 0}` and `M^edge = {h ≥ 0, T ≤ 0}`), there is
-an open `U ∋ c₀` such that on the WHOLE tube `f⁻¹(U)`: `p ∈ int_{M₂} M^edge ↔ h(p) ≥ 0 ∧ T(p) < 0`
-and `p ∈ M₃ = M₂ \ int_{M₂} M^edge ↔ T(p) ≥ 0 ∧ h(p) ≥ 0`. -/
 theorem fdc03_relInterior_of_wholeCornerTube_EFC (hEB : Module.finrank ℝ EB = 2) {f : Y → B}
     (hfc : Continuous f) (hfcl : IsClosedMap f) (hfo : IsOpenMap f) {c₀ : B} {T h : Y → ℝ}
     {V : TopologicalSpace.Opens B} (hc₀ : c₀ ∈ V) {Tb hb : B → ℝ}

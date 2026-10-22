@@ -7,19 +7,19 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace Pullback
 
 open Bundle
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -109,5 +109,4 @@ theorem hasDerivAt_deTurck_pullback_eval_form
 
 end Pullback
 end RicciFlow
-end PDE
 end DifferentialGeometry

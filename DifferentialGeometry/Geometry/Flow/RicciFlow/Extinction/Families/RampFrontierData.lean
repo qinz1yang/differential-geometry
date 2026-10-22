@@ -1,13 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -72,4 +71,4 @@ theorem rfs_preparedFamilyFlowData_of_frontier
       (hinit lambda hlambda hlambda_one prepared hsmooth)
       (fun p => (hdata p).1) (fun p z => (hdata p).2.2.2 z)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

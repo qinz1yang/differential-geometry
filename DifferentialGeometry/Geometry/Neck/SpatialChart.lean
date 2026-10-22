@@ -10,11 +10,11 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
@@ -96,7 +96,6 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
   have hceil : 2 ≤ Nat.ceil eps⁻¹ := by exact_mod_cast hinv.trans (Nat.le_ceil eps⁻¹)
   simpa only [add_zero, mul_zero] using ha.trans hceil
 
-
 omit [T2Space M] in
 @[simp] theorem SpatialNeck.cylindricalChart_region_univ (nk : SpatialNeck g eps p) :
     nk.cylindricalChart.region univ = nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
@@ -107,14 +106,14 @@ omit [T2Space M] in
   · rintro ⟨z, hz, rfl⟩
     exact ⟨nk.cylindricalChart.chart ⟨z, hz⟩, ⟨⟨z, hz⟩, mem_univ _, rfl⟩, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
 noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
@@ -151,7 +150,7 @@ theorem SpatialNeck.scalar_ratio_of_common_point {p₀ p₁ : M}
   · simpa only [nk₀.cylindricalChart_region_univ] using hx₀
   · simpa only [nk₁.cylindricalChart_region_univ] using hx₁
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -160,10 +159,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private instance spatialNeckChartSphereDimension :
     Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
@@ -214,6 +213,6 @@ theorem SpatialNeck.not_mem_image_window_of_ricci_lower_bound
   exact nk.cylindricalChart.not_mem_region_of_ricci_lower_bound g (nk.eps_small.le.trans (by norm_num))
     nk.cylindricalChart_metricCloseOn hRic hκ
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

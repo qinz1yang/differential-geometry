@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -59,4 +59,4 @@ theorem hasDerivAt_chartDensity_of_isSolutionOn
   convert hd using 1
   ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

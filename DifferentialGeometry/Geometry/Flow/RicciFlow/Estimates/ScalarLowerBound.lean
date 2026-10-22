@@ -15,7 +15,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -72,7 +72,6 @@ theorem scalar_parabolic_inequality_of_isSolution
     2 * (1 / (Module.finrank ℝ E : ℝ)) by ring]
   nlinarith only [hscaled]
 
-
 private theorem scalar_curvature_lower_bound_of_compactly_supported_cutoff
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -126,7 +125,7 @@ private theorem scalar_curvature_lower_bound_of_compactly_supported_cutoff
   rw [← hcoef]
   exact hbound t ht x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -140,7 +139,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -194,7 +193,6 @@ private theorem scalar_curvature_distance_cutoff_bound
     exact Analysis.CutoffProfile.evalue_one_of_le (by norm_num)
   simpa only [hself, one_mul, δ, ε] using hbound T ⟨hT, le_rfl⟩ O
 
-
 private theorem scalar_curvature_lower_bound_of_local_ricci_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) {T R K : ℝ} (hT : 0 ≤ T)
@@ -228,7 +226,6 @@ private theorem scalar_curvature_lower_bound_of_local_ricci_bound
         (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)
   exact le_of_tendsto hlim hbound
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem scalar_curvature_lower_bound_of_regular_endpoint
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -247,7 +244,6 @@ private theorem scalar_curvature_lower_bound_of_regular_endpoint
     exact scalar_curvature_lower_bound_of_local_ricci_bound S hS hT hslab hregular hcomplete
       x (show (0 : ℝ) < 1 by norm_num) hK
       (fun t ht y hy v => (le_abs_self _).trans (hRic t ⟨ht.1.le, ht.2⟩ y hy.le v))
-
 
 private theorem scalar_product_bound_at_right_endpoint
     {M : Type*} [TopologicalSpace M] (u : ℝ → M → ℝ)
@@ -290,7 +286,6 @@ theorem scalar_curvature_lower_bound_of_complete
       (fun s hs => hcomplete s ⟨hs.1, hs.2.trans ht.2.le⟩) x
   exact scalar_product_bound_at_right_endpoint S.scalar hS.scalarCont hTpos hslab x _ hbound
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalar_curvature_lower_bound_on_interval_of_complete
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -328,6 +323,6 @@ theorem scalar_curvature_ge_neg_dim_div_two_time_of_complete
   apply (div_le_iff₀ (mul_pos two_pos (sub_pos.mpr hab))).2
   linarith only [h]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

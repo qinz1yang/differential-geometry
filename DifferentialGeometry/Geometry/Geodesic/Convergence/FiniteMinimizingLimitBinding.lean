@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 
-/-!
-# LC50′ bound to T0 (LFR14's finite-order Cheeger–Gromov limit)
-
-The data of T0 (`exists_finite_cheeger_gromov_limit`, CheegerGromovLimit.lean) for `3 ≤ K` are
-LC50′-shaped: the limit metric `G` of class `C^{K-1}` is read as `C^{r+1}` with
-`r = K - 2 ≥ 1`, the chart convergence of order `K - 1` is used at order one, the bundle norm of
-`G.toRiemannianMetric` is the `G`-norm, and the coverage around `p (φ i) = j i q` is the coverage
-around `j i q`.
-
-* `exists_subseq_minimizing_direction_limit_of_finite_cheeger_gromov`: T0's output clauses (as
-  hypotheses) give LC50′ with moving endpoints.
-* `exists_finite_cheeger_gromov_limit_with_direction_limits`: the closed form, T0's hypotheses give
-  T0's package together with LC50′ for every compact set of base points, endpoint sequence and
-  minimizing directions. The oriented T1 has the same clauses, so the binding applies to it too.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,17 +12,13 @@ namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 universe u
 
-/-- **LC50′ for T0's data.** T0's output clauses for `3 ≤ K` (the limit `(N, G, q)`, the maps
-`j i : N → X (φ i)` pointed at `p (φ i)`, exhaustion, chart convergence of order `K - 1`,
-distortion, coverage around `p (φ i)`, and `G` realising the distance) give the conclusion of
-`exists_subseq_minimizing_direction_limit_finite`. -/
 theorem exists_subseq_minimizing_direction_limit_of_finite_cheeger_gromov {n K : ℕ} (hK : 3 ≤ K)
     {X : ℕ → Type*} [∀ i, MetricSpace (X i)]
     [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (X i)]
@@ -103,11 +83,6 @@ theorem exists_subseq_minimizing_direction_limit_of_finite_cheeger_gromov {n K :
       exact hi)
     hC x hx y hy w hw
 
-/-- **T0 with LC50′ (closed form).** Under T0's hypotheses with `3 ≤ K`, T0's package holds
-together with LC50′: for every compact set `C` of base points, every endpoint sequence
-`y i → yInf` and every choice of minimizing `g (φ i)`-unit directions `w i` from `j i (x i)` to
-`j i (y i)`, a subsequence of the inverse lifts converges to a minimizing `G`-direction towards
-`yInf` whose radial geodesic is a segment. -/
 theorem exists_finite_cheeger_gromov_limit_with_direction_limits
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

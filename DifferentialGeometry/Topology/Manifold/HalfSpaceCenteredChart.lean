@@ -53,7 +53,6 @@ namespace Manifold
 variable {n : ℕ} {N : Type*} [TopologicalSpace N]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) N] [IsManifold (𝓡∂ (n + 1)) ∞ N]
 
-
 theorem exists_centered_halfSpace_chart (y : N)
     (hy : (𝓡∂ (n + 1)).IsBoundaryPoint y) :
     ∃ c : OpenPartialHomeomorph N (EuclideanHalfSpace (n + 1)),
@@ -83,8 +82,6 @@ theorem exists_centered_halfSpace_chart (y : N)
   · change (c y).val + -((c y).val) = 0
     exact add_neg_cancel _
 
-
-
 theorem isSmoothEmbedding_prodMk_boundary_point
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -93,8 +90,6 @@ theorem isSmoothEmbedding_prodMk_boundary_point
     IsSmoothEmbedding I (I.prod (𝓡∂ (n + 1))) ∞ (fun x : M => (x, y)) := by
   obtain ⟨c, hcy, hc, hz⟩ := exists_centered_halfSpace_chart y hy
   exact isSmoothEmbedding_prodMk_const_of_centered_chart y c hcy hc hz
-
-
 
 theorem isSmoothEmbedding_const_prodMk_boundary_point
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -3,18 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX3: all finite orders of the transfer-isotopy displacement
-
-The atlas is fixed before either the smallness threshold or the vector field.
-The estimates concern the actual chart expression of `exp_p(t X p)`.
--/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -25,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The displacement of an actual map in one fixed chart. -/
 def chartDisplacement_CX3 (c : M) (Φ : M → M) : E → E :=
   fun x => extChartAt I c (Φ ((extChartAt I c).symm x)) - x
 
@@ -37,8 +29,6 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-/-- **H1-D(iii), every finite order.**  The estimate is linear in the input
-smallness and uniform in the chart, the point, and `|t| ≤ 2`. -/
 theorem transfer_isotopy_Ck_bound_CX3 (A : CkAtlas_S15 I M) (k : ℕ) :
     ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧
       ∀ X : (∀ p : M, TangentSpace I p),
@@ -120,4 +110,4 @@ theorem transfer_isotopy_Ck_bound_CX3 (A : CkAtlas_S15 I M) (k : ℕ) :
     nlinarith
 
 end Complete
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

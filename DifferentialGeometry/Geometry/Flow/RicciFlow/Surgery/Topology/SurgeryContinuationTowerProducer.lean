@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -184,4 +184,4 @@ theorem hasSurgeryContinuationTower_of_isEmpty_eventFree (P : OrientedThreeStage
     [IsEmpty P.Carrier] (g : P.Metric) : HasSurgeryContinuationTower P g :=
   hasSurgeryContinuationTower_of_eventFree (hasEventFreeSurgeryTower_of_isEmpty P g)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -4,32 +4,16 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 
-/-!
-# Folds through the product chart of a charted Seifert block
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3,
-with the errata after review 21). For charts `C` of a Seifert block, `C.chartProductMap` is the
-product chart `planarOpen d.k × S¹ → W.pieceInterior ⊤`, read in the interior atlas of the block
-(model `𝓡 3`): a local diffeomorphism, injective, with range the product region. A map
-`G : X → ℂ × S¹` whose first coordinate stays in `planarOpen d.k` is pushed into the block as
-`C.throughProduct G hG`; it is a local diffeomorphism as soon as `G` is one
-(`isLocalDiffeomorph_throughProduct`), and two points have the same image iff they have the same
-`G`-value. On an open `N` of a model manifold `X` this gives the fold `C.foldThroughProduct N G hG`,
-and a same-image normal form for `G` (an ambient isometry `γ` carrying `y` to `y'` and preserving
-`G` near `y`) gives the fibre compatibility required by `GeometricStructure.ofFold`
-(`metricFiberCompatible_foldThroughProduct`, through `metricFiberCompatible_of_foldPairs`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
@@ -178,4 +162,4 @@ end Fold
 
 end SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

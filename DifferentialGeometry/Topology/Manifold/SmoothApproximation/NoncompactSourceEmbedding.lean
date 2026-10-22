@@ -4,36 +4,6 @@ import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDer
 import DifferentialGeometry.Topology.Manifold.CompactCoreEmbedding
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-/-!
-# Smooth partial diffeomorphisms near a `C^s` partial diffeomorphism (LFR48, tier T2)
-
-LFR48 (A:29037) replaces the `C^s` comparison embeddings of LFR14 by SMOOTH ones. Tier T1
-(`exists_smooth_seq_chart_tendsto_near_isCompact`) produces smooth maps `hs n` near a compact set
-of a noncompact source, `C^k` close to a given map in charts. This file shows that maps which are
-chartwise `C¹` close to a `C^s` partial diffeomorphism `j` (`1 ≤ s`) on an open `W ⊆ j.source` are
-eventually SMOOTH partial diffeomorphisms on any open `O` with compact closure in `W`.
-
-* `contDiffOn_one_chartRep_of_contMDiffOn`, `isInvertible_fderiv_chartRep_iff_of_mdifferentiableAt`:
-  local forms (maps defined on an open set only) of the chart lemmas of W2
-  (`SmoothApproximation/ChartConvergence.lean`).
-* `exists_isOpen_eventually_injOn_isInvertible_mfderiv_of_contMDiffOn`: local step. Near a point
-  of `W` where `mfderiv h` is invertible, one fixed open neighbourhood inside `W` on which
-  eventually every `hs n` is injective with invertible `mfderiv`.
-* `eventually_exists_smooth_partialDiffeomorph_of_chart_tendsto` (T2 kernel): `hs n` smooth on `W`,
-  locally uniformly convergent to `j` on `W` and chartwise `C^m` convergent (`1 ≤ m`) on compact chart
-  pieces over `W` ⇒ eventually `hs n` is a smooth `PartialDiffeomorph` with source `O`.
-* `exists_smooth_partialDiffeomorph_seq_near_isCompact` (T1 + T2): a `C^k` partial diffeomorphism
-  (`1 ≤ k`), a compact `C ⊆ j.source` and `x₀ ∈ C` give an open `O ⊇ C` with compact closure in
-  `j.source` and pointed smooth maps, `C^k` close to `j` in charts over `O`, eventually smooth
-  partial diffeomorphisms with source `O`.
-
-Route: the local step is W2's (`exists_isOpen_eventually_injOn_isInvertible_mfderiv`) on the open
-chart domain cut by `W`; the inverse function theorem
-`ContMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv` (order `∞`); global injectivity on the
-compact `closure O` from local injectivity and the uniform limit `j`, injective on its source
-(`Topology.Manifold.eventually_exists_partialDiffeomorph_of_local_diffeomorphs`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -56,8 +26,6 @@ section Local
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ E'] [J.Boundaryless] in
-/-- The coordinate expression of a map that is `C¹` on an open set `W` is `C¹` on the (open)
-chart domain cut by `W`. -/
 theorem contDiffOn_one_chartRep_of_contMDiffOn {f : A → B} {W : Set A}
     (hf : ContMDiffOn I J 1 f W) (p : A) (q : B) :
     ContDiffOn ℝ 1 (fun y => extChartAt J q (f ((extChartAt I p).symm y)))
@@ -74,8 +42,6 @@ theorem contDiffOn_one_chartRep_of_contMDiffOn {f : A → B} {W : Set A}
   exact h
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [J.Boundaryless] in
-/-- Invertibility of the derivative of a coordinate expression is invertibility of `mfderiv`, for
-a map that is only differentiable at the point (local form of `isInvertible_fderiv_chartRep_iff`). -/
 theorem isInvertible_fderiv_chartRep_iff_of_mdifferentiableAt {f : A → B} {p : A} {q : B}
     {y : E} (hf : MDifferentiableAt I J f ((extChartAt I p).symm y))
     (hy : y ∈ (extChartAt I p).target)
@@ -113,10 +79,6 @@ theorem isInvertible_fderiv_chartRep_iff_of_mdifferentiableAt {f : A → B} {p :
   exact hiff1.symm.trans hiff2
 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] in
-/-- **Local step of T2.** Let `h` and every `hs n` be `C¹` on an open set `W`, with chartwise
-`C^m` convergence `hs n → h` (`1 ≤ m`) on compact chart pieces over `W`. If `mfderiv h a` is
-invertible at `a ∈ W`, there is an open `N`, `a ∈ N ⊆ W`, on which eventually every `hs n` is
-injective with invertible `mfderiv`. -/
 theorem exists_isOpen_eventually_injOn_isInvertible_mfderiv_of_contMDiffOn {m : ℕ}
     (hm : 1 ≤ m) {W : Set A} (hW : IsOpen W) {h : A → B} (hh : ContMDiffOn I J 1 h W)
     {hs : ℕ → A → B} (hsm : ∀ n, ContMDiffOn I J 1 (hs n) W)
@@ -216,12 +178,6 @@ end Local
 variable {B : Type*} [MetricSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
 omit [FiniteDimensional ℝ E'] in
-/-- **LFR48 T2: smooth partial diffeomorphisms near a `C^s` partial diffeomorphism.** Let
-`j : A → B` be a `C^s` partial diffeomorphism (`1 ≤ s`), `W ⊆ j.source` open, and `hs n` smooth on
-`W`, converging to `j` locally uniformly on `W` and chartwise in `C^m` (`1 ≤ m`) on every compact
-chart piece over `W` (the conclusion of T1, `exists_smooth_seq_chart_tendsto_near_isCompact`). For
-every open `O` with compact closure inside `W`, eventually `hs n` is a SMOOTH partial
-diffeomorphism with source `O` and target `hs n '' O`. -/
 theorem eventually_exists_smooth_partialDiffeomorph_of_chart_tendsto [Nonempty A] {s : ℕ∞ω}
     (hs1 : 1 ≤ s) (j : PartialDiffeomorph I J A B s) {m : ℕ} (hm : 1 ≤ m) {W : Set A}
     (hW : IsOpen W) (hWj : W ⊆ j.source) {hs : ℕ → A → B}
@@ -255,12 +211,6 @@ theorem eventually_exists_smooth_partialDiffeomorph_of_chart_tendsto [Nonempty A
   · exact j.contMDiffOn.continuousOn.mono (hOW.trans hWj)
   · exact j.toPartialEquiv.injOn.mono (hOW.trans hWj)
 
-/-- **LFR48 T1 + T2: pointed smooth partial diffeomorphisms near a compact set.** Let `j` be a
-`C^k` partial diffeomorphism (`1 ≤ k`) of boundaryless manifolds, `A` Hausdorff (no compactness),
-`B` metric, `C ⊆ j.source` compact and `x₀ ∈ C`. There are an open `O ⊇ C` with compact closure in
-`j.source` and maps `hs n : A → B`, smooth on `O`, with `hs n x₀ = j x₀`, `hs n → j` uniformly on
-`closure O`, chartwise `C^k` convergence (with eventual chart capture) on every compact chart piece
-over `closure O`, and eventually every `hs n` is a smooth partial diffeomorphism with source `O`. -/
 theorem exists_smooth_partialDiffeomorph_seq_near_isCompact [T2Space A] {k : ℕ} (hk : 1 ≤ k)
     (j : PartialDiffeomorph I J A B k) {C : Set A} (hC : IsCompact C) (hCj : C ⊆ j.source)
     {x₀ : A} (hx₀ : x₀ ∈ C) :

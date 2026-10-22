@@ -1,21 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierLinear
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
 
-/-!
-# Extendable arithmetic normal forms for genus-one lens parameters
-
-A nonzero lower-left entry gives a positive lens parameter. The coordinate change on the source
-solid torus preserves its meridian and is upper triangular; the new matching matrix is A U.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_meridianPreserving_lens_normalForm (A : GL (Fin 2) ℤ)
     (hc : A.val 1 0 ≠ 0) :
@@ -115,4 +108,4 @@ theorem lensIdentityMatrix_distances :
   rw [delta_smul_meridian_fiber, delta_smul_fiber_meridian, delta_smul_meridian_meridian]
   norm_num
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

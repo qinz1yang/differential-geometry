@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StayTRpcP6KA
 
-/-!
-# interior stay：hPN 中心自身的 traced region ⇒ 跨 slab footprint（O-CH11-J11STAY G1，后缀 `_J11S`）
-
-hgap J11 的 footprint 半边与 driver 在 hPN 中心的 `hkappaC` 是同一件 interior stay（J8KAPPA 判定）。
-crossing 帧孪生 `hstopE_deep_tower_pc_P6KA` 的中心是 `p′`（`t ↑ σ = time i⁺`），trace 从 `tt < σ` 出发，
-要 no-shortcut 平移 + grid bootstrap；interior 中心 `(σ, y)` **自身**带 traced region，于是：
-* `hscalC`（CXJP 的条件标量前提）**无条件**成立：`point_unique` ⇒ 任意 trace 即 traced region 的
-  Rm-bounded trace，`hgrid_of_isTracedRegion_P6BB` 给沿 trace `R ≤ 9K·R ≤ Q_b·R`
-  （`Q_b := max (max (9K) 4) 1`）；
-* `hprotC` ⇐ `hprotC_scalC_CXJP`（records + C11G 的 cap 内区标量下界 + `hscale`）；
-* 整窗定位 ⇐ `hgoodV_scalC_CXJP`（跨 event first-exit：I.8.3(b) + (D4) + `surgery_no_shortcut_C11D`），
-  trace 起点取 `a := v` 本身；`hUSCtop` 由 `σ < horizon` 空真。
-`hgood` 用 `4·R` 形（`Cg = 4`），与 J11 / driver 前提逐字；不涉 `Q_n`（traced-region 常数 `K` 是固定数）。
-* `hstay_interior_body_J11S`（PROVED，单 history）；
-* `hstay_interior_tower_J11S`（PROVED ⇐ `hfamT` 等，前提块 = `hstopE_deep_tower_pc_P6KA` 逐字去掉
-  grid / ball 常数；中心换 interior：`σ < horizon`；traced region 常数 `K` 在 `∀ᶠ` 之前任取）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,28 +7,24 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **interior stay 体（`_J11S`，PROVED）**：`(σ, y)` 的 traced region
-`isTracedRegion σ y (ρb/√R) (T/R) (K·R)`
-⇒ 从 `B_σ(y, ρb/√R)` 出发、起点 `v ∈ [σ − T/R, σ]` 的任意 trace 在 `v` 处
-`d_v(O_v, tr(v)) < d_σ(O, y) + L/(2√R)`。 -/
 theorem hstay_interior_body_J11S :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {K Qb T ℓ Kℓ ρb : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn) (KH.toHistory.activeStage_mono haT) pT)
@@ -158,13 +136,9 @@ theorem hstay_interior_body_J11S :
 
 end ObservedHistory
 
-/-- **塔层 interior stay（`_J11S`，PROVED ⇐ `hfamT` + cap 参数）**：前提块 = `hstopE_deep_tower_pc_P6KA`
-逐字（删 `Cball / Cgrid / β / Ktr` 与其约束）；中心换 interior（`σ k < horizon`，无 crossing `i`）。
-`∀ T r > 0`、`∀ K ≥ 0`，`∀ᶠ k`：`(σ k, y k)` 的 traced region `(r/√R, T/R, K·R)` ⇒ 从 `B_σ(y, r/√R)`
-出发、起点 `v ∈ [σ − T/R, σ]` 的任意 trace 在 `v` 处 `d_v(O_v, tr(v)) ≤ d_σ(O, y) + L/√R`。 -/
 theorem hstay_interior_tower_J11S :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {qp : CutoffParameters},
     0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -176,7 +150,7 @@ theorem hstay_interior_tower_J11S :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -228,7 +202,7 @@ theorem hstay_interior_tower_J11S :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -322,4 +296,4 @@ theorem hstay_interior_tower_J11S :
     div_le_div_of_nonneg_right (by linarith) hsR.le
   exact h.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hq))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

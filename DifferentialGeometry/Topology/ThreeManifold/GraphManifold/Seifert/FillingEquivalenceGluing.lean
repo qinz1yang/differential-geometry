@@ -1,24 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
-
-/-!
-# Comparing actual torus quotients across universes
-
-The cut-carrier diffeomorphism preserves the actual gluing relation and agrees with signed
-seams on a common positive germ. Its quotient homeomorphism is smooth in both directions.
-The comparison constructions generalize the proved selected-filling comparison interfaces.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}}
 
 theorem fillingContMDiff_of_cutMap_seams (T : TorusPresentation W) (f : W.Carrier → W'.Carrier)
@@ -98,8 +89,8 @@ theorem fillingCutRelation_iff_of_params (T : TorusPresentation W) (D : TorusPre
       (D.pairing.rightParam (e k) (D.pairing.matching (e k) (A k t))).val)
     (x y : T.cutCarrier.Carrier) :
     T.pairing.gluing.rel x y ↔ D.pairing.gluing.rel (F x) (F y) := by
-  rw [GC.Seifert.TorusPairing.rel_iff_params T.pairing,
-    GC.Seifert.TorusPairing.rel_iff_params D.pairing]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params T.pairing,
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params D.pairing]
   constructor
   · rintro (rfl | ⟨k, t, ht | ht⟩)
     · exact Or.inl rfl
@@ -188,12 +179,12 @@ theorem fillingCutComparisonHomeomorph_seam_of_collars (T : TorusPresentation W)
     (A : Fin T.pairing.count → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (δ : ℝ) (hδ : δ ≤ 1)
     (hl : ∀ k t r (hr0 : 0 ≤ r), r < δ →
-      F (T.pairing.leftCollar k (t, halfPoint r hr0)) =
-        D.pairing.leftCollar (e k) (A k t, halfPoint r hr0))
+      F (T.pairing.leftCollar k (t, halfSpacePoint r hr0)) =
+        D.pairing.leftCollar (e k) (A k t, halfSpacePoint r hr0))
     (hr : ∀ k t r (hr0 : 0 ≤ r), r < δ →
-      F (T.pairing.rightCollar k (T.pairing.matching k t, halfPoint r hr0)) =
+      F (T.pairing.rightCollar k (T.pairing.matching k t, halfSpacePoint r hr0)) =
         D.pairing.rightCollar (e k)
-          (D.pairing.matching (e k) (A k t), halfPoint r hr0))
+          (D.pairing.matching (e k) (A k t), halfSpacePoint r hr0))
     (k : Fin T.pairing.count) (t : Torus) {s : ℝ} (hs : |s| < δ) :
     T.fillingCutComparisonHomeomorph D F hrel (T.seam k (t, s)) = D.seam (e k) (A k t, s) := by
   have hs1 : |s| < 1 := lt_of_lt_of_le hs hδ
@@ -251,7 +242,6 @@ def fillingCutComparisonDiffeomorph_of_seamGerms (T : TorusPresentation W)
     rw [Diffeomorph.apply_symm_apply, show e l = k from e.apply_symm_apply k] at hg
     exact (congrArg (T.fillingCutComparisonHomeomorph D F hrel).symm hg).symm.trans
       ((T.fillingCutComparisonHomeomorph D F hrel).symm_apply_apply _)
-
 
 theorem fillingComparison_preservesOrientation (T : TorusPresentation W)
     (D : TorusPresentation W')
@@ -314,17 +304,17 @@ variable (T : TorusPresentation W) (D : TorusPresentation W')
     (A : Fin T.pairing.count → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hl : ∀ k t r (hr0 : 0 ≤ r), r < δ →
-      H (T.pairing.leftCollar k (t, halfPoint r hr0)) =
-        D.pairing.leftCollar (e k) (A k t, halfPoint r hr0))
+      H (T.pairing.leftCollar k (t, halfSpacePoint r hr0)) =
+        D.pairing.leftCollar (e k) (A k t, halfSpacePoint r hr0))
     (hr : ∀ k t r (hr0 : 0 ≤ r), r < δ →
-      H (T.pairing.rightCollar k (T.pairing.matching k t, halfPoint r hr0)) =
+      H (T.pairing.rightCollar k (T.pairing.matching k t, halfSpacePoint r hr0)) =
         D.pairing.rightCollar (e k)
-          (D.pairing.matching (e k) (A k t), halfPoint r hr0))
+          (D.pairing.matching (e k) (A k t), halfSpacePoint r hr0))
 
 include hδ hl hr in
 theorem fillingRelation_of_collarGerms (x y : T.cutCarrier.Carrier) :
     T.pairing.gluing.rel x y ↔ D.pairing.gluing.rel (H x) (H y) := by
-  have hz : halfPoint 0 (le_refl 0) = halfZero := by
+  have hz : halfSpacePoint 0 (le_refl 0) = halfZero := by
     apply Subtype.ext
     ext i
     rfl
@@ -379,4 +369,4 @@ theorem fillingComparisonDiffeomorph_free_germ
 
 end CollarGerms
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

@@ -18,7 +18,6 @@ import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap Bornology

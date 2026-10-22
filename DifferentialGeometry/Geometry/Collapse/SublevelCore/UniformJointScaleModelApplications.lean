@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleModel
 
-/-!
-# Consumer of the LC58 binding: a uniformly bounded ball radius with the model's smooth type
-
-From `exists_uniform_scale_interval_joint_witnesses` (with `ρ' = 1`): for `α > α₀` every point `p`
-has an open ball `B(p, r)` with `T ρ_α(p) ≤ r ≤ V ρ_α(p)` diffeomorphic to one of the models.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +9,7 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,8 +22,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer of `exists_uniform_scale_interval_joint_witnesses`.** For `α > α₀` every point
-`p ∈ M^α` has a radius `r ∈ [T ρ_α(p), V ρ_α(p)]` and a model `N_b` with `B(p, r) ≃ N_b`. -/
 theorem exists_uniform_radius_ball_model_type {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1)
     {M : ℕ → Type} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]

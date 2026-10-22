@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateCgP6S3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaRegionalCenterC11Q4
 
-/-!
-# P6 closed-Cg 主形的实际 regional-kappa 接线（CX-REST）
-
-保留原主形的常数顺序，在同一 raw tower 子序列上用 window κ 与实际 seed K0 数据
-生产原 `hκR`，并在证明体内直接消费；`ρV := r/200` 与原 `hradii` 对齐。
-没有导入未提交 P6R WIP，也没有新增 regional-kappa 假设的包装。
-`hroom / hdistσ / hdistQ / hclosG / hnotK` 仍明示保留，window κ 也仍须由 κ 线供给。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,18 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- 实际 closed-Cg consumer：原 `hκR` 由 tracked window theorem 与同源 seed 数据支付。 -/
 theorem false_of_selection_eventSlab_window_CXRE :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -70,7 +60,7 @@ theorem false_of_selection_eventSlab_window_CXRE :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -116,13 +106,13 @@ theorem false_of_selection_eventSlab_window_CXRE :
               ((Kh n).activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) ≤ ENNReal.ofReal (Aκ * r n)) →
       (P : OrientedThreeStage.{u}) → (g : P.Metric) →
-      (F : GC.Interface.RawSurgery P g) → (m : ℕ → ℕ) →
+      (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) → (m : ℕ → ℕ) →
       (hK : K = fun n => F.tower.history (m n)) →
-      (hW : GC.LongTime.Ch11.LocalKappaWindowAt_P6B F (fun _ => 0) Aκ κ) →
+      (hW : DifferentialGeometry.RicciFlow.LongTime.LocalKappaWindowAt_P6B F (fun _ => 0) Aκ κ) →
       (hTn : Tendsto (fun n => (Tn n : ℝ)) atTop atTop) →
       (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ)) →
       (hsmallSeed : ∀ n,
-        GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+        DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (hvol : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r n ^ 3) ≤
         Geometry.Collapse.ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n))
           (pT n) (r n)) →
@@ -173,7 +163,7 @@ theorem false_of_selection_eventSlab_window_CXRE :
   subst hKh
   subst hK
   obtain ⟨T, -, hregion⟩ :=
-    GC.LongTime.Ch11.regionalKappa_of_window_center_half_C11Q4 hκ.le hW
+    DifferentialGeometry.RicciFlow.LongTime.regionalKappa_of_window_center_half_C11Q4 hκ.le hW
   filter_upwards [hTn.eventually_ge_atTop T] with n hn
   intro j' c U a v ρU ha hv hUc hdistV τ haτ hτv hs1 hs2 z hz zz hzz b hb hbr hball
   exact hregion (m n) (Tn n) (pT n) (r n) hn (htime n) (hsmallSeed n) (hvol n) (aSeed n)
@@ -182,4 +172,4 @@ theorem false_of_selection_eventSlab_window_CXRE :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

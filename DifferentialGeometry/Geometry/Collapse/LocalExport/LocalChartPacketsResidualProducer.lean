@@ -3,18 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskP
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparison
 
-/-!
-# Producer of the final family with the two TCP01 chart fields (`LocalChartPacketsR`)
-
-* `eventually_nonempty_localChartFamilyEADR`: `eventually_nonempty_localChartFamilyEAD` (same
-  statement plus the residual enclosure of every circle chart of the family), the circle charts now
-  produced by `exists_circleChart_with_tests_residual_at_scale_LC87` (same chart clauses, thresholds
-  folded with LFR07's residual threshold).
-* `eventually_nonempty_localChartPacketsR`: the statement of the G10 producer
-  `eventually_nonempty_localChartPacketsD` with `LocalChartPacketsR`; the zero family comes from
-  `lpa05_selected_zero_packets_with_local_comparison` (LPA05 keeping LC62's local comparison).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +13,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -44,14 +32,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **A slim centre with the formula cutoff (threshold form).** The slim block of
-`eventually_nonempty_localChartFamilyEAD` as a separate lemma (its own elaboration budget): for
-`Δ ≥ 1`, `0 < σs ≤ 1/100`, `K ≥ 5`, `v > 0` and `𝒜` there is `β₀ > 0` such that for `0 < β₁ < β₀`, at a
-point `j` of a closed oriented three-manifold with an actual Kleiner–Lott map of `(X, ρ(j)⁻¹ d, j)` to
-`ℝ × Z` (`Z` bounded, `diam Z < 1000Δ`), `sec ≥ -(β₁/ρ(j))²` on `B(j, β₁⁻¹ρ(j))` and LPA01's normalized
-analytic data at `j` with scale `a > 4β₁⁻¹ + 4`, there is an LC87 `SlimCentre` at `j` (slim chart
-`exists_slimChart_at_centre` with the formula cutoff, LC85 packet `exists_slimPacket_threshold`, LC81
-model `slimChart_model_embedding_threshold`) whose packet cutoff is the formula cutoff. -/
 theorem exists_slimCentre_with_formula_threshold_LC87 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {v : ℝ} (hv : 0 < v) (𝒜 : ℝ → ℝ) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β₁ : ℝ, 0 < β₁ → β₁ < β₀ →
@@ -166,12 +146,6 @@ theorem exists_slimCentre_with_formula_threshold_LC87 {Δ σs : ℝ} (hΔ1 : 1 �
   exact ⟨@SlimCentre.mk X mX _ _ _ g hmetric ρ hρpos β₁ Δ σs K j Z mZ z hD αs
     P (hPc ▸ Mod), hcut⟩
 
-/-- **Producer of `LocalChartFamilyE` with circle adapted-coordinate packets, LFR07's residual
-enclosure of every circle chart AND an LC84 edge disk packet at every edge centre.** The proof of
-`eventually_nonempty_localChartFamilyEAD` with the circle charts produced by
-`exists_circleChart_with_tests_residual_at_scale_LC87`. The re-chain `eventually_nonempty_localChartFamilyEA` with the edge
-family rebuilt from `exists_edgeDiskPackets_of_strong_edge_family` (its threshold `bd₀` after `w`,
-LFR28's universal smallness `ε, μ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`). See the module docstring. -/
 theorem eventually_nonempty_localChartFamilyEADR
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -290,7 +264,6 @@ theorem eventually_nonempty_localChartFamilyEADR
     (by rw [hΛc]; exact hΛ44) (by rw [hΛc]; exact hend) (by rw [hΛc]; exact hΛ8)
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
   refine ⟨w₀, hw₀, fun w hw hww hwc => ?_⟩
-  -- LPA01's `v_*` and `𝒜` for this `w`, fixed BEFORE `bd₀` and `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
     linarith only [h]
@@ -332,7 +305,6 @@ theorem eventually_nonempty_localChartFamilyEADR
   obtain ⟨-, -, -, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-  -- the circle family: charts with their original tests, rebuilt at the tail's own centres
   have hβ2pos : 0 < β 2 := by rw [hβ2]; exact hβ₂
   have hcdata : ∀ j ∈ J, ∃ c : (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
@@ -407,7 +379,6 @@ theorem eventually_nonempty_localChartFamilyEADR
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  -- the slim centres (as in `eventually_simultaneous_slim_packets_with_models_reordered`)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
       let P := S.packet
       letI := S.instZ
@@ -431,7 +402,6 @@ theorem eventually_nonempty_localChartFamilyEADR
       rwa [he] at hs
     exact hslim (β 1) hβ1 hβS1 (X i) (g i) (hmetric i) (o i) ρ hρpos j (α i) hαβ (hJsS hj).2 hsecj
       (hdata j (ρ j) (hρpos j) (hρb j).2.le)
-  -- the edge family with the recorded coarse-border composite
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κe / ρ p) ^ 2) := by
     intro p _ z hz
@@ -506,13 +476,6 @@ theorem eventually_nonempty_localChartFamilyEADR
       lipschitz := (hFc j hj).2.1
       test := (hFc j hj).2.2 }⟩, fun j hj => (hcc j hj).1.2.2.2.2.2, fun j hj => (hec j hj).2.2⟩
 
-
-/-- **Producer of the final family with the two TCP01 chart fields.** The statement of
-`eventually_nonempty_localChartPacketsD` (LFR28's threshold `bd₀` after `w`, the universal
-tolerances `ε, μ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`) with `LocalChartPacketsR`: on ONE tail the final family
-carries, in addition, LFR07's residual enclosure of every circle chart and LC62's local comparison at
-every zero centre. The proof is that of the G10 producer with
-`eventually_nonempty_localChartFamilyEADR` and `lpa05_selected_zero_packets_with_local_comparison`. -/
 theorem eventually_nonempty_localChartPacketsR
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
 
-/-!
-# O-WF G5a: the BASES sources lie in the rank region `{D > 5}` (v2b's `source_buffered`)
-
-The named revision for text v3.2 (`source_buffered`: `D > 5`, lead decision 2026-10-05 20:4x).
-A source point `p ∈ X_st = C.baseSource_BBP st` lies in the chart ball `B(j, Rρ_j)` of a centre
-`j` of its stage (circle `R = 200`, edge `R = 100Δ`, slim `R = 10⁶Δ`; the whole-preimage
-localization of S-BASES-PORT2), every centre has `D(j) > 10` (the region `U₁`, the edge region
-`{D > 20}`), and BCP04.a at `j` with `13R ≤ 5n` gives `D(p) > 5`
-(`ofReal_lt_of_near_centre_BCG2`, `c₁ = 10`, `c₀ = 5`, `d_g ≤ d_ĝ`).
-
-* `ofReal_five_lt_of_near_centre_OWF` (chain-free): the arithmetic step at one centre;
-* **`BoundaryGaf02ChainE.source_buffered_OWF`**: `∀ st, X_st ⊆ {D > 5}`, under the register
-  clause `32·10⁶Δ ≤ n` (already a premise of `BoundaryAffineHeightSlimDifferential`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,9 +8,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -50,7 +35,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **One centre**: `D(j) > 10`, `d_ĝ(q, j) < Rρ_j` and `13R ≤ 5n` give `D(q) > 5`. -/
 theorem ofReal_five_lt_of_near_centre_OWF (j q : W.pieceInterior ⊤)
     (hj : ENNReal.ofReal 10 < distanceToBoundary W g j) {R : ℝ} (hR : 13 * R ≤ 5 * (n : ℝ))
     (hd : (letI := inducedMetricSpace S.completion.metric; dist q j) < R * S.rho j) :
@@ -77,7 +61,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The BASES sources lie in `{D > 5}`** (v2b's `source_buffered`; see the module docstring). -/
 theorem source_buffered_OWF (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) :
     ∀ st, C.baseSource_BBP st ⊆ {p | ENNReal.ofReal 5 < distanceToBoundary W g p} := by
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, h1Δ, -⟩ := C.std

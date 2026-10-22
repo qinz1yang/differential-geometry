@@ -9,14 +9,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem bufferedMap_image_volume_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
     {R : ℝ} (hRn : R ≤ (B.accuracy t)⁻¹) (hδ : B.accuracy t ≤ 1 / 4) :
@@ -82,7 +82,7 @@ theorem bufferedMap_image_volume_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metr
     have hδ' : (1 + B.accuracy t) ≤ 5 / 4 := by linarith
     calc _ ≤ (1 + B.accuracy t) * (B.model i).metric.inner x.val v v := hup
       _ ≤ _ := mul_le_mul_of_nonneg_right hδ' hnn
-  have hle := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on ((B.model i).metric.restrictOpen (B.domain i t)) gp
+  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on ((B.model i).metric.restrictOpen (B.domain i t)) gp
     hSclosed.measurableSet (by norm_num : (0 : ℝ) < 5 / 4) hcomp
   rw [hS2] at hle
   refine hle.trans (mul_le_mul' ?_ le_rfl)
@@ -93,10 +93,8 @@ theorem bufferedMap_image_volume_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metr
   rw [this]
   norm_num
 
-/-- **(S4)** Volume comparison: `vol B_ḡ(φ y, r) ≤ 2 · vol B_H(y, 4)` for `r² ≤ 8`, `y ∈ B(x_i, n)`,
-`δ ≤ 1/4`. -/
 theorem bufferedMap_ballVolume_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
     (hδ : B.accuracy t ≤ 1 / 4) {r : ℝ} (hr : 0 < r) (hr8 : r ^ 2 ≤ 8) :
@@ -131,4 +129,4 @@ theorem bufferedMap_ballVolume_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metric
     _ ≤ _ := hvol
     _ ≤ _ := mul_le_mul' le_rfl (MeasureTheory.measure_mono hclosed)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

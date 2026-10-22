@@ -11,13 +11,13 @@ import DifferentialGeometry.Geometry.Curvature.Product
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-def HyperbolicCusp.ofFlatMetric (q : SmoothRiemannianMetric torusModel Torus)
-    (hq : ∀ (p : Torus) (v w : TangentSpace torusModel p),
+def HyperbolicCusp.ofFlatMetric (q : SmoothRiemannianMetric torusModel Topology.Torus)
+    (hq : ∀ (p : Topology.Torus) (v w : TangentSpace torusModel p),
       metricRm04StandardAt q p v w w v = 0) : HyperbolicCusp where
   torusMetric := q
   torus_flat := hq
@@ -27,8 +27,8 @@ def HyperbolicCusp.ofFlatMetric (q : SmoothRiemannianMetric torusModel Torus)
     norm_num
 
 @[simp] theorem HyperbolicCusp.ofFlatMetric_torusMetric
-    (q : SmoothRiemannianMetric torusModel Torus)
-    (hq : ∀ (p : Torus) (v w : TangentSpace torusModel p),
+    (q : SmoothRiemannianMetric torusModel Topology.Torus)
+    (hq : ∀ (p : Topology.Torus) (v w : TangentSpace torusModel p),
       metricRm04StandardAt q p v w w v = 0) :
     (HyperbolicCusp.ofFlatMetric q hq).torusMetric = q := rfl
 
@@ -40,7 +40,7 @@ theorem HyperbolicCusp.metric_eq_exponentialWarpedEnd (H : HyperbolicCusp) :
   norm_num
 
 private theorem circle_product_flat
-    (g h : SmoothRiemannianMetric (𝓡 1) Circle) (p : Torus)
+    (g h : SmoothRiemannianMetric (𝓡 1) Circle) (p : Topology.Torus)
     (v w : TangentSpace torusModel p) :
     metricRm04StandardAt (g.prod h) p v w w v = 0 := by
   change metricRm04At (g.prod h) p (vec4 v w w v) = 0

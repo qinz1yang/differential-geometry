@@ -2,45 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FirstVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FamilyContinuity
 
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Perelman.LGeometry.Action.Regularized.FiniteJointFirstVariation`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (11 errors in the two theorems; the heartbeat
-timeouts reported at the donor lines 144 and 232 are the same failing unification as below, not a
-genuine budget problem: the repaired file compiles in a few seconds with the default budget and
-no budget option).  Elaboration-level repairs:
-* `open scoped _root_.Topology` instead of `open scoped Topology` (namespace clash, `𝓝` unknown).
-* `hline` (line theorem): `hcont : Continuous (fun u : ℝ => u • ξ)` stated first, then
-  `hcont.tendsto 0`.  `hjoinBeta`: `hline.eventually hjoin` for `hjoin.comp_tendsto hline`.
-* `hvel`: `simpa only [left, beta, zero_smul] using hvelocity i` becomes
-  `simp only [left, beta]; rw [zero_smul]; exact hvelocity i` (`zero_smul` is not a `simp` step
-  inside the dependent `mfderiv` arguments; `rw` abstracts all occurrences at once).
-* `hmatch`: a closing `rfl` after the `rw [..]` (the two sides differ in `TangentSpace`/`E`
-  instance paths only).  Final step of the line theorem: `simpa only [pair, beta, zero_smul]
-  using hresult` becomes `have h := hresult; simp only [pair, beta] at h; rw [zero_smul] at h;
-  exact h`.
-* `hspace`: `simpa only [one_smul, id_eq]` in `hline`; `hlineAct := hbase.comp_hasDerivAt_of_eq ..`
-  by `exact` (the `simpa` check saw `Real.instAddCommGroup` vs `normedAddCommGroup` paths as
-  different); `hendAt` by `rw [zero_smul]; exact ..`; `hcomp` gets its type
-  `HasMFDerivAt 𝓘(ℝ, ℝ) I (fun u => f last (u • ξ, v)) 0 _` and `HasMFDerivAt.comp` gets
-  `(g := endMap) (f := fun u : ℝ => u • ξ)` (the same repair as `FiniteJointRayTrace`, so that
-  `rw [hcomp.mfderiv]` finds the syntactic form).
-* `hlagK`: `hcomp := hlag.comp (f := fun r : ℝ => ((0 : P), r)) ..` then `exact hcomp` (the one-term
-  `exact` made the unifier expand `lRegularizedLagrangian` until the heartbeat limit).
-* `hfd`: `refine ContinuousLinearMap.ext fun z => ?_` replaces `ext z` (the current `ext` lemma
-  splits `P × ℝ` and introduces `z : P`).
-No statement, definition or proof idea is altered.  The module
-`Perelman.LGeometry.Action.Regularized.FiniteJointFirstVariation` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -58,8 +24,6 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
   {D : Fin (n + 1) → RealTimeInterval}
 
-/-- First variation of the same finite action along a parameter line.
-Only endpoint parameter germs and genuine vector transmission are used at seams. -/
 theorem hasDerivAt_finiteJointAction_line
     (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
     (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
@@ -181,9 +145,6 @@ theorem hasDerivAt_finiteJointAction_line
   rw [zero_smul] at h
   exact h
 
-/-- Joint first derivative of the same finite action. The clock derivative is
-its actual terminal Lagrangian, and the parameter derivative is its actual
-terminal momentum. -/
 theorem hasFDerivAt_finiteJointAction
     (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
     (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
@@ -310,4 +271,4 @@ theorem hasFDerivAt_finiteJointAction
   rw [hfd] at hbase
   exact hbase
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StayFixTR4K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6R4DriverGateHTP
 
-/-!
-# R4KAP G2：R4 帧（固定 `t k`、`ρnc = 1/200`、`∀ φ D T K`）的 driver `hkappaC` 体（后缀 `_R4K`）
-
-`hTR_of_driver_gate_HTP` 的 hkappaC 残余要在 E2a′ 选出的**固定** R4 中心 `(t k, y′ k ≍ pm k)` 上、对
-**一切** `φ D T K` 成立（κ 固定、ρnc = 1/200）。`hkappaC_tower_of_fresh_P6KA` 给的是 `∃ ρ`、`∀ᶠ t ↑ σ` 形
-且要 `hfamT`。本文件直接在固定 `t k` 上证 hkappaC 的体：
-* stay：G1 `hstopE_body_deep_fixT_R4K`（`hdy` ⇐ E2a′ 的 hcompR，`L ≥ 2`；`σ − ¾L²/R < t` ⇐ hclose；
-  端点 / 格点界 ⇐ 当前 `(2D, T, K)` traced region（`ballAt_of_TRat_P6KA` / `gridAt_of_TRat_P6KA`））；
-* 塔层供给全用 driver 实际元组：records（pF，`rescale_P6M`，`T₀ = 0`）、hcanF / hacc / hord / hrad、
-  hpin（`hpin_rescaled_of_records_P6HI`，`a₀ = 0`）、hscale ⇐ hsepWK′（窗 `T + 1`、`C = 2Qb`）、
-  hgood（`Cg = 4`）、hfin ⇐ hgateP；
-* κ：FRESH `KappaSeedWindowFwd_C11PK`（driver `hsupA Aseed hA` 的 κA，F-24-8 同元组），footprint
-  `d_v ≤ d_σ + L/√R ≤ Aseed + 3 < Aseed + 7`（hgateP），`ρ″ ≤ 1/200 < 1/100`。
-邻域核查：所用 `t` 条件（slab、hclose、hcompR）与 `(D, T, K)` 无关；`(D, T, K)` 只进 `∀ᶠ k`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,21 +9,19 @@ open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **R4 帧固定 `t` 的 hkappaC 体（`_R4K`，PROVED ⇐ driver 实际元组 + FRESH）**：见模块文档。结论 =
-`hTR_of_driver_gate_HTP` 的 hkappaC 前提体逐字（κ := FRESH κ）。 -/
 theorem hkappaC_R4frame_of_fresh_R4K :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters} {ε C1 : ℝ}
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -57,7 +39,7 @@ theorem hkappaC_R4frame_of_fresh_R4K :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -281,9 +263,4 @@ theorem hkappaC_R4frame_of_fresh_R4K :
       (by linarith only [hbρ]) hctrl
   exact (hTRev.and (hφ.tendsto_atTop hmain)).mono fun n hn => hn.2 hn.1
 
-/-- consumer。 -/
-example : True := by
-  have := hkappaC_R4frame_of_fresh_R4K.{0}
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

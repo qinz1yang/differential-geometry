@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 
-/-!
-# LPA02, first paragraph: LFR14's hypotheses for EVERY normalized sequence
-
-Frozen blueprint master207A, LPA02 (A:30349): "LPA01 gives noncollapse at radius one by `v_* > 0`,
-eventual bounds by the FIXED `𝒜(R)`, and expanding lower-curvature balls `H_{α_i} → ∞`." For the
-standing data of LPA01 (`eventually_simultaneous_analytic_data`) and ANY sequence of indices
-`a j → ∞`, radii `r_j ≤ 2 r_{z_j}(w')` and centres `z_j`, the normalized sources
-`(M^{a j}, h_j = r_j^{-2} g, z_j)` — with the rescaled distance `r_j⁻¹ d`, which is the distance of
-`h_j` — satisfy LFR14's eventual hypotheses (the form of
-`exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bounds`):
-* volume `≥ v_*` of the unit `h_j`-ball;
-* `|∇^k Rm|_{h_j} ≤ 2^{K+2} A(2R+2, w')` on `h_j`-balls of radius `R`, for every `R`, eventually;
-* `sec_{h_j} ≥ -H_j⁻²` on the `h_j`-ball of radius `H_j = α_{a j}/4 → ∞`.
-
-`lpa02_normalized_sequence_hypotheses` is this binding.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsManifold I ∞ (X i)] [∀ i, CompactSpace (X i)]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The normalized metric `(r²)⁻¹ g` in the `scaleMetric (r⁻¹ ^ 2)` form of the LC57/LC58 kernels. -/
 theorem normalizedCenterMetric_eq_scaleMetric {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M) {r : ℝ} (hr : 0 < r) :
     normalizedCenterMetric g r hr = scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g := by
@@ -52,7 +34,6 @@ theorem normalizedCenterMetric_eq_scaleMetric {M : Type*} [TopologicalSpace M]
   rw [inv_pow]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The distance of the normalized metric `r⁻² g` is the rescaled distance `r⁻¹ d`. -/
 theorem riemannianEDistOf_normalizedCenterMetric {M : Type*} [m : MetricSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {r : ℝ} (hr : 0 < r)
@@ -62,8 +43,6 @@ theorem riemannianEDistOf_normalizedCenterMetric {M : Type*} [m : MetricSpace M]
   rw [normalizedCenterMetric_eq_scaleMetric]
   exact riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hr a b
 
-/-- **LPA02, first paragraph.** LFR14's eventual hypotheses for every normalized sequence of
-LPA01's standing data. -/
 theorem lpa02_normalized_sequence_hypotheses (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))

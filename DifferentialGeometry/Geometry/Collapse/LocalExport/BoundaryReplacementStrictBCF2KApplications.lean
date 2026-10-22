@@ -1,27 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Consumer: (Repl_∂) on the trivial chain `E = F_∂` (identity adjustment)
-
-The chain clauses of `LocalPacketsOnBFRZ.bcf02_strict_replacement_BCF2K` hold for the unadjusted
-edge block of the original map: `Y = (X → ℝ × ℝ)`, `E x j = (ρ_j η_j(x)ζ_j(x), ρ_j ζ_j(x))`,
-`π₂ = id`, `u_j y = (y j).1`, `v_j y = (y j).2`. Then (ERR) holds with error `0 < c₃ρ(x)` and (FM)
-holds because `ζ_j = 1` on the threshold-6 plateau (FC27).
-
-* `LocalPacketsOnB.trivialChain_err_fm_BCF2K`: (ERR) and (FM) for the trivial chain (`c₃ > 0`);
-* `LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_BCF2K`: (Repl_∂), EC-conditional, for the
-  trivial chain on the final boundary family — the original block itself has the strict full marker
-  `ρ_j` and the strict base coordinate `< 3Δ` at the replacement index; `Δ ≥ 2` (review 68, A2) is
-  taken from the T3B register's clauses `0 < β₂`, `100/β₂ < Δ` (`bcf02_register_delta_BCF2K`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,9 +25,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The trivial chain satisfies (ERR) and (FM)**: for the unadjusted edge blocks
-`E x j = (ρ_j η_j(x)ζ_j(x), ρ_j ζ_j(x))`, `π₂ = id`, the stage error vanishes (`< c₃ρ(x)` for
-`c₃ > 0`) and the marker is exactly `ρ_j` on the threshold-6 plateau. -/
 theorem LocalPacketsOnB.trivialChain_err_fm_BCF2K
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) {c₃ : ℝ} (hc₃ : 0 < c₃) :
@@ -73,11 +55,6 @@ section Carrier
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **(Repl_∂) on the trivial chain** (consumer, EC-conditional): on the final boundary family over
-`(W°, d_ĝ)`, for the unadjusted edge blocks, a point with the contract's premises has a revised
-replacement centre `j` at which — given EGP04's value clause on `D_i` — the original block has
-marker exactly `ρ_j` and normalized vector `< 3Δ`; `Δ ≥ 2` comes from the register's
-`100/β₂ < Δ`. -/
 theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_BCF2K (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))

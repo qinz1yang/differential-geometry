@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 
-/-!
-# Consumer of the LFR20 comparison export: SGP01's plateau enclosure
-
-Blueprint SGP01 (master207B:4396–4403), last assertion: "use the SAME slim product map … Choose its
-distortion below `Δ/100` and the smooth coordinate value error below `Δ/100`. Pointed product
-distance gives `R_i⁻¹ d(p_i, q) ≤ √((8ℓ + Δ/100)² + (1000Δ)²) + Δ/100 < .81L`" for every `q` with
-`|η(q)| ≤ 8ℓ`, `ℓ = 10⁵Δ`.
-
-* `SlimProductModel.dist_lt_of_abs_coord_le`: for ANY product model whose embedding has distortion
-  `< Δ/100` on the cylinder `{|t| ≤ 19L/20}`, every point of `B(p, L)` with `|η| ≤ 8·10⁵Δ` lies in
-  `B(p, 81L/100)` (deterministic; the model's own fibre and value clauses and the factor diameter).
-* `slimChart_plateau_dist_lt_threshold`: with the threshold of
-  `slimChart_model_comparison_threshold` at `ε = Δ/100`, `R = 0`, this holds for the SAME model.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Integral.Measure
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -56,7 +41,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **SGP01's plateau enclosure through the same product model.** -/
 theorem SlimProductModel.dist_lt_of_abs_coord_le {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm g} {Δ σ : ℝ} {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β} {c : SlimChart g hEnorm Δ σ α}
@@ -90,9 +74,6 @@ theorem SlimProductModel.dist_lt_of_abs_coord_le {g : SmoothRiemannianMetric I M
 
 end Deterministic
 
-/-- **SGP01's plateau enclosure for the threshold model.** With LFR20's comparison tolerance
-`Δ/100` fixed before `β₀`, the SAME model `P` has distortion `< Δ/100` on its cylinder and every
-point of `B(p, L)` with `|η| ≤ 8·10⁵Δ` lies in `B(p, 81L/100)`. -/
 theorem slimChart_plateau_dist_lt_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) :

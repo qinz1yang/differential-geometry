@@ -3,7 +3,6 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 import DifferentialGeometry.Geometry.Metric.WarpedProduct
 import DifferentialGeometry.Geometry.Metric.Euclidean
@@ -25,15 +24,12 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold ContDiff
 
-
-
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
-
 
 section Model
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,7 +40,6 @@ private theorem smooth_warp : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞
     (fun r : ℝ => Real.exp (-r / 2)) :=
   Real.contDiff_exp.contMDiff.comp (contMDiff_id.neg.div_const 2)
 
-/-- The canonical signed model metric, constructed from the actual base metric. -/
 private def signedModelMetric (h : SmoothRiemannianMetric I M) :
     SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ) :=
   Diffeomorph.pullbackMetricCross
@@ -78,7 +73,6 @@ section ActualCollar
 variable (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
   (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)))
 
-/-- The literal signed source strip of the actual collar. -/
 private def sourceStrip : TopologicalSpace.Opens (Torus × ℝ) :=
   ⟨{p | p.2 ∈ Ioo (-d.radius) d.radius},
     isOpen_Ioo.preimage continuous_snd⟩
@@ -105,12 +99,10 @@ private def stripCoordinates :
       (fun q => q.2.property)
       ((contMDiff_fst.prodMk (contMDiff_subtype_val.comp contMDiff_snd)).contMDiffAt)
 
-/-- Same actual collar, expressed on the open subset of the signed cylinder. -/
 private def collarCoordinates :
     (sourceStrip H T i d) ≃ₘ⟮signedCollarModel, 𝓡 3⟯ d.neighborhood :=
   (stripCoordinates H T i d).trans d.toDiffeomorph
 
-/-- The actual ambient defining height is read from the inverse of that same collar. -/
 def collarHeight (q : d.neighborhood) : ℝ := (d.toDiffeomorph.symm q).2.val
 
 def collarRho (q : d.neighborhood) : ℝ := Real.exp (-collarHeight H T i d q) - 1
@@ -142,11 +134,10 @@ private theorem mem_closure_positiveStrip (p : sourceStrip H T i d) (hp : 0 ≤ 
   apply hopen.preimage_closure_subset_closure_preimage (s := Ioi (0 : ℝ))
   simpa only [closure_Ioi, mem_preimage, mem_Ici] using hp
 
-
 private abbrev TorusE := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
 private theorem halfSpaceOneLift_eq_halfPoint {r : ℝ} (hr : 0 ≤ r) :
-    halfSpaceOneLift r = halfPoint r hr := by
+    halfSpaceOneLift r = halfSpacePoint r hr := by
   apply Subtype.ext
   apply (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).injective
   change max r 0 = r
@@ -181,11 +172,9 @@ private def actualPullbackMetric : SmoothRiemannianMetric signedCollarModel (sou
   Diffeomorph.pullbackMetricCross (H.metric.restrictOpen d.neighborhood)
     (collarCoordinates H T i d)
 
-/-- The collar's actual metric formula is derived only on the genuine positive
-half-strip, from the original cusp map and the original cusp isometry. -/
 private theorem actualPullbackMetric_inner_pos
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp))
+      d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp))
     (p : sourceStrip H T i d) (hp : 0 < p.val.2)
     (v w : TangentSpace signedCollarModel p) :
     (actualPullbackMetric H T i d).inner p v w =
@@ -271,10 +260,9 @@ private theorem actualPullbackMetric_inner_pos
       (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P w₀) hA)).trans
       (hisom.trans hformula))
 
-
 private theorem actualPullback_barrier_data
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp))
+      d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp))
     (p : sourceStrip H T i d) (hp : 0 ≤ p.val.2) :
     (∀ v w : TangentSpace signedCollarModel p,
       hessFun (actualPullbackMetric H T i d)
@@ -334,7 +322,6 @@ private theorem actualPullback_barrier_data
             (T.cusp i).torusMetric G
             (signedModelMetric_inner (T.cusp i).torusMetric) p.val)))
 
-/-- Transport the signed-height identities through a collar diffeomorphism. -/
 private theorem actual_barrier_data_pullback
     (g : SmoothRiemannianMetric (𝓡 3) d.neighborhood)
     (Φ : (sourceStrip H T i d) ≃ₘ⟮signedCollarModel, 𝓡 3⟯ d.neighborhood)
@@ -407,12 +394,9 @@ private theorem actual_barrier_data_pullback
       ρ (ρ.contMDiff.mdifferentiableAt (by simp))
     exact hn.symm.trans hnorm
 
-/-- The exact Hessian and gradient norm of the original cusp-height profile on
-the actual ambient collar, including the original boundary. The metric and
-function are those of the same collar; no halfspace Boundaryless instance is used. -/
 theorem actual_cusp_barrier_data
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp))
+      d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp))
     (q : d.neighborhood) (hq : 0 ≤ collarHeight H T i d q) :
     (∀ v w : TangentSpace (𝓡 3) q,
       hessFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q v w =
@@ -441,18 +425,16 @@ theorem actual_cusp_barrier_data
 
 end ActualCollar
 
-/-- A genuine signed collar agreeing with the original cusp map is constructed
-from that map's actual smooth embedding, without any Hessian prerequisite. -/
 theorem exists_actual_cusp_signed_collar
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (w : ℝ) (hw : 0 < w) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)),
       d.radius ≤ w ∧
       ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-        d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp) := by
+        d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp) := by
   let := halfClosedIntervalChartedSpace hw
   let := halfClosedInterval_isManifold hw
-  let e : Ico (0 : ℝ) w → EuclideanHalfSpace 1 := fun r => halfPoint r.val r.property.1
+  let e : Ico (0 : ℝ) w → EuclideanHalfSpace 1 := fun r => halfSpacePoint r.val r.property.1
   let j : Torus × Ico (0 : ℝ) w → CuspHalfSpace := Prod.map id e
   let c : Torus × Ico (0 : ℝ) w → H.Carrier := T.cuspMap i ∘ j
   have hval := isSmoothEmbedding_halfClosedInterval_inclusion hw
@@ -505,16 +487,13 @@ theorem exists_actual_cusp_signed_collar
   obtain ⟨d, hdwidth, hd⟩ := exists_smoothTwoSidedCollar_of_halfClosedInterval hw c hc hcinj hcderiv
   exact ⟨d, hdwidth, hd⟩
 
-
-/-- Actual cusp embeddings supply an actual ambient boundary defining function
-with the exact model Hessian and gradient norm on the nonnegative collar. -/
 theorem exists_actual_cusp_barrier
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (w : ℝ) (hw : 0 < w) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)),
       d.radius ≤ w ∧
       (∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-        d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp)) ∧
+        d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp)) ∧
       ∀ q : d.neighborhood, 0 ≤ collarHeight H T i d q →
         (∀ v w : TangentSpace (𝓡 3) q,
           hessFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q v w =
@@ -562,15 +541,11 @@ private theorem isCompact_collar_height_band
   rw [heq] at himage
   exact himage
 
-/-- The original cusp metric has one compact signed band and one positive
-metric-jet tolerance. Both are chosen from the same original collar before any
-perturbed metric or physical time is introduced. No model formula is used at
-negative heights. -/
 theorem exists_compact_cusp_hessian_margin
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)))
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp)) :
+      d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp)) :
     ∃ δ ε : ℝ, 0 < δ ∧ δ < d.radius ∧ 0 < ε ∧ ε ≤ 1 / 2 ∧
       let K : Set d.neighborhood := {q | |collarHeight H T i d q| ≤ δ}
       IsCompact K ∧ ∀ q ∈ K, ∀ v : TangentSpace (𝓡 3) q, v ≠ 0 →

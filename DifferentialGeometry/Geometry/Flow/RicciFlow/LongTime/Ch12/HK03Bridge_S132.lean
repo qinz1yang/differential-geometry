@@ -8,27 +8,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.FixedRadiusDis
 
 set_option autoImplicit false
 
-/-!
-# CH12-S132 / G3a: the `hK03` input of `hreg_S117` from the late LTF03 threshold, and the `J`, `B` facts
-
-* `mem_eventTimes_history_iff_S132`, `seed_transport_S132`: plumbing between a regular slice of
-  `F.observation` at time `u ≤ n` and the active stage of the history `n`.
-* `hK03_bridge_S132` : the `hK` binder of `hreg_S117` (all `n`, all regular `s' ≥ T'`) from
-  `ltf03_vector_threshold_S45` (RegularSlice at `s'`, `postStage_regularSlice`, `postMetric_regularSlice`,
-  `postMetric_heq_stageMetric_S65`).
-* `jb_facts_S132`: `J = cast ∘ f` is smooth / injective / has open preconnected image on `B = ball (2R)`.
-* `exists_v_S132`: the volume constant `v` of `hreg_S117`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse GC.LongTime GC.LongTime.CuspP1
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -52,7 +40,6 @@ theorem mem_eventTimes_history_iff_S132 {T : ObservationTower P g} (n : ℕ) {u 
     rw [← h2, ← h1] at h3
     exact h3.1
 
-/-- The `hK`-shape statement transports along an equality of stages with `HEq` metrics. -/
 theorem seed_transport_S132 {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric) (gB : B.Metric)
     (hg : HEq gA gB) {c : ℝ} (hc : 0 < c) (a v L ε : ℝ)
     (HA : ∀ p : A.Carrier,
@@ -72,10 +59,8 @@ theorem seed_transport_S132 {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.M
   subst h'
   exact HA
 
-variable {F : GC.Interface.RawSurgery P g}
+variable {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- The `hK` binder of `hreg_S117` (all histories `n`, all regular times `s' ≥ T'`), from the late
-LTF03 vector-defect threshold on regular slices. -/
 theorem hK03_bridge_S132 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -177,4 +162,4 @@ theorem exists_v_S132 (H : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 < 
 
 end JB
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

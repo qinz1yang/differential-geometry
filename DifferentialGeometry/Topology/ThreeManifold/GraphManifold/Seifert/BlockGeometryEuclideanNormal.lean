@@ -1,7 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
@@ -9,25 +7,18 @@ import Mathlib.Analysis.Calculus.FDeriv.Norm
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
 
-/-!
-# Absorbing normal fillings in two-port Seifert blocks
-
-The shape bound leaves at most one normal filling. Its integral fibre twist is absorbed by a
-smooth fibre shear on the punctured product and an extending solid-torus basis change.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def normalT2IntervalDatum (q : ℤ) : SeifertData where
   k := 3
@@ -821,7 +812,6 @@ theorem normalOuterTubeRadius_deriv_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 
   rw [hder]
   exact div_pos (normalOuterRadialDenominator_deriv_margin hr) (sq_pos_of_pos hH)
 
-
 def normalOuterRadialNormalize (z : ℂ) : ℂ :=
   (normalOuterRadialDenominator ‖z‖)⁻¹ • z
 
@@ -1066,7 +1056,6 @@ theorem normalOuterRadialMap_injective :
   exact (normalOuterMobius (3 / 2 : ℂ)).toPartialEquiv.injOn
     (normalOuterRadialNormalize_mobiusSource hz) (normalOuterRadialNormalize_mobiusSource hw) he
 
-
 theorem normalPlanarOpen_nonempty (k : ℕ) : Nonempty (planarOpen k) := by
   let U : Set ℂ := {z | ‖z‖ < 3 ∧ 1 / 2 < |z.im|}
   have hU : IsOpen U :=
@@ -1284,7 +1273,6 @@ def SeifertBlockCharts.compareInterior (C : SeifertBlockCharts W d)
     exact D.comparisonPatch_forward C hport.symm (fun m => (hmatrix m).symm) i j y hi hj
 
 end Compare
-
 
 def normalInnerOneInteriorDiffeomorph {W : CompactCarrier.{u}} {q : ℤ}
     (C : SeifertBlockCharts W (normalT2IntervalDatum q)) (hport : C.port (.inr 0) = (1 : Fin 3)) :
@@ -3244,7 +3232,6 @@ theorem normalOuterTubeAtlas_product_overlap (q a : ℤ) :
       ((normalOuterTubeAtlas_source.{u} q a).symm ▸ hy.2),
       (normalOuterTubeAtlas_product_iff q a y hy.2).mpr hy.1⟩
 
-
 theorem normalOuterAnnulusHost_target (q : ℤ) (x : annulusCircleCarrier.{u}.Carrier) :
     x ∈ (normalOuterAnnulusHost.{u} q).target ↔
       normalOuterAnnulusModelDiffeomorph.{u}.symm x ∈ (normalOuterHostAtlas.{u} q).target := by
@@ -3578,4 +3565,4 @@ theorem normalT2IntervalGeometry_model {W : CompactCarrier.{u}} {d : SeifertData
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (normalT2IntervalGeometry C h).model = ThurstonModel.euclidean := rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

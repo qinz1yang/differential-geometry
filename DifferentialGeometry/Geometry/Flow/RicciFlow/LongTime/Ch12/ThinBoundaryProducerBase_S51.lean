@@ -1,29 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NoLeftNonCore_S51
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryPieceLift_S34
 
-/-!
-# CH12-S51 G2a: the stage-level collar `φ i` of the non-core block data, `hsm` and `hcol`
-
-For the seam index `idx = (cidxEquiv_S19 D ht C).symm i` (core `c`, cusp `q`), the collar
-`φ i = (cores.map c t ht ∘ (D.truncation c).cuspMap q)` corestricted to the component `C`
-(its `val` equals the stage map on `cuspDomain`), is smooth on `cuspDomain` (`hsm`) and agrees with
-the seam collar `(componentFamily_S19 D ht C).collar i` below height one (`hcol`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Corestriction of a smooth map on `cuspDomain` to a connected component of the stage. -/
 theorem exists_compLift_S51 {Q : OrientedThreeStage.{u}} (C : ConnectedComponents Q.toClosedOrientedManifold.Carrier)
     (L : CuspHalfSpace → Q.toClosedOrientedManifold.Carrier) (hL : ContMDiffOn halfCollarModel (𝓡 3) ∞ L cuspDomain)
     (q₀ : CuspHalfSpace) (hq₀ : q₀ ∈ cuspDomain)
@@ -55,11 +45,10 @@ theorem exists_compLift_S51 {Q : OrientedThreeStage.{u}} (C : ConnectedComponent
 
 section Producer
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} {t : ℝ}
   (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
 
-/-- The stage collar map of the seam index `x`: `cores.map c t ∘ cuspMap q` is smooth on `cuspDomain`. -/
 theorem contMDiffOn_stageCusp_S51 (x : SliceIdx_S19 D) :
     ContMDiffOn halfCollarModel (𝓡 3) ∞
       (fun p => cores.map x.1 t ht ((D.truncation x.1).cuspMap x.2 p)) cuspDomain := by
@@ -69,10 +58,9 @@ theorem contMDiffOn_stageCusp_S51 (x : SliceIdx_S19 D) :
   have h := D.deep_domain x.1 x.2 (p.1, halfSpaceOneLift (p.2.val 0 + D.level)) (by
     have h1 : p.2.val 0 < 100 := hp
     have h2 : 0 ≤ p.2.val 0 + D.level := by linarith [p.2.2, D.two_le]
-    rw [GC.LongTime.CuspP1.lift_height_CPA2 h2]; linarith)
+    rw [DifferentialGeometry.RicciFlow.LongTime.lift_height_CPA2 h2]; linarith)
   exact h
 
-/-- **G2a (hsm).**  The collar `φ i`, corestricted to the component `C`. -/
 theorem exists_phi_S51
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (x : CIdx_S19 D ht C) :
@@ -89,7 +77,6 @@ theorem exists_phi_S51
   rw [h0] at hmem
   exact hmem.trans x.2
 
-/-- **G2a (hcol).**  Below height one, the collar `φ i` is the seam collar of the family. -/
 theorem phi_col_S51
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (i : Fin (componentFamily_S19 D ht C).count)
@@ -110,18 +97,16 @@ theorem phi_col_S51
       stageCollar_S19 D ht ((cidxEquiv_S19 D ht C).symm i).1 (p.1, p.2.val 0) :=
     restrictCollar_apply_S19 _ _ _ (cidx_target_subset_S19 D ht _) (p.1, p.2.val 0) hsrc
   rw [h1, stageCollar_pos_S19 D ht _ p.1 (p.2.val 0) hp0 hp]
-  have h2 : halfPoint (p.2.val 0) hp0 = p.2 := GC.GraphManifold.halfPoint_coord_eq p.2
+  have h2 : halfSpacePoint (p.2.val 0) hp0 = p.2 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq p.2
   rw [h2]
 
-/-- The cusp collar over `cuspDomain` lies in the domain of `cores.map`. -/
 theorem stageCusp_mem_domain_S51 (x : SliceIdx_S19 D) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
     (D.truncation x.1).cuspMap x.2 p ∈ (cores.domain x.1 t : Set (cores.model x.1).Carrier) := by
   have h1 : p.2.val 0 < 100 := hp
   have h2 : 0 ≤ p.2.val 0 + D.level := by linarith [p.2.2, D.two_le]
   exact D.deep_domain x.1 x.2 (p.1, halfSpaceOneLift (p.2.val 0 + D.level)) (by
-    rw [GC.LongTime.CuspP1.lift_height_CPA2 h2]; linarith)
+    rw [DifferentialGeometry.RicciFlow.LongTime.lift_height_CPA2 h2]; linarith)
 
-/-- **G2a (hemb).**  The corestricted collar is an embedding of `cuspDomain`. -/
 theorem phi_emb_S51
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (x : CIdx_S19 D ht C) (φ : CuspHalfSpace → (sliceM_S28 C).Carrier)
@@ -149,7 +134,6 @@ theorem phi_emb_S51
   exact (heq.symm ▸ hG : _root_.Topology.IsEmbedding
     (fun p : cuspDomain => ((φ p.val).val : (postStage F.observation t).Carrier)))
 
-/-- **G2a (himm).**  The corestricted collar is an immersion on `cuspDomain`. -/
 theorem phi_imm_S51
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (x : CIdx_S19 D ht C) (φ : CuspHalfSpace → (sliceM_S28 C).Carrier)
@@ -200,4 +184,4 @@ theorem phi_imm_S51
 
 end Producer
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcsR3AW
 
-/-!
-# R3a-ω（`_R3AW`）F4d：合同本体 `two_sheet_nodal_structure_analytic_R3AW`（G4）
-
-平面实解析两片差 `w` 满足 smooth 系数齐次一致椭圆方程、在 `p` 处为零且芽非零 ⇒ `2k` 条 embedded
-`C¹` half-arcs 的零点结构（含中心外 regular zeros）。证明 = G1 有限阶 + G2 主部调和（正规化坐标
-`T Tᵀ = A(p)` 由 Cholesky 给出）+ G3 极坐标 IFT。不需要 SUCP；系数只要 `C^∞`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +9,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- G4（合同本体，R3a-ω）：平面实解析两片差 `w` 满足 smooth 系数齐次一致椭圆方程、在 `p` 处为零且芽非零 ⇒
-`2k` 条 embedded `C¹` half-arcs 的零点结构（`IsNodalHalfArcsAt_R3AW`，已含中心外 regular zeros）。 -/
 theorem two_sheet_nodal_structure_analytic_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     {a : Fin 2 → Fin 2 → ℂ → ℝ} {β : Fin 2 → ℂ → ℝ} {c : ℂ → ℝ}
     (ha : ∀ i j, ContDiffOn ℝ ∞ (a i j) O) (hβ : ∀ i, ContDiffOn ℝ ∞ (β i) O)
@@ -35,7 +25,6 @@ theorem two_sheet_nodal_structure_analytic_R3AW {O : Set ℂ} (hO : IsOpen O) {w
   have hβ' : ∀ i, ContDiffAt ℝ ∞ (β i) p := fun i => (hβ i).contDiffAt (hO.mem_nhds hp)
   have hc' : ContDiffAt ℝ ∞ c p := hc.contDiffAt (hO.mem_nhds hp)
   have heq' := Filter.eventually_of_mem (hO.mem_nhds hp) heq
-  -- `A(p)` 正定对称
   have h00 : 0 < a 0 0 p := by
     have := hell p hp ![1, 0] (by
       intro h

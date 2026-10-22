@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalCurvatureDerivativeBoundsWindow_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceChainCaptureLateRecords_P6N
 
-/-!
-# L6-B 第 1 层窗口版：`TracedTerminalCompactness:54p/149/226`（`_P6WA`）
-
-P6WIN 接口约定（`state-O-CH11-P6CON.md` 02:3x）：
-* 私有 `TTC:54p`：窗口起点即 `s - θ / Q`（guard `s - θ / Q ≤ t`，pinching `Ici (s - θ / Q)`），调
-  `TCDB:27` 窗口版；
-* 序列层 `TTC:149/226`：加 `(a : ℕ → ℝ)`（窗口起点）紧随 `U`，`hderiv` / `hfinal` guard `a n ≤ t →`，
-  pinching 取 `Ico … ∩ Ici (a n)`；`hbuffer` 的 `θ` 是存在量，故加 `hQa : Tendsto (Q n * (s n - a n))`
-  （坑 F5：给 `∀ᶠ n, a n ≤ s n - θ / Q n`），内部 `phiAlmostNonnegative_mono_P6N` 降到 `s - θ / Q`。
-结论逐字，证明体照抄 `_P6L`。consumer：`_P6L`（无 guard）由窗口版推回（取 `a n = s n - (n + 1) / Q n`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,14 +13,10 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- **`_window_P6WA` 私有副本**：`_P6L` 的时间窗版；原 private
-`exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces`
-（`TracedTerminalCompactness:30`）。改动：窗口 guard `s - θ / Q ≤ t`，pinching 取
-`Ici (s - θ / Q)`。常数 `B` 仍在历史之前取。 -/
 private theorem
     exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_window_P6WA
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -129,10 +113,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces`
-（`TracedTerminalCompactness:110`）。改动：加 `a`、`hQa`；guard `a n ≤ t`，pinching 取
-`Ici (a n)`。结论逐字。 -/
 theorem
     exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_window_P6WA
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -215,11 +195,6 @@ theorem
       (inter_subset_inter_right _ hsub)) hn.2.1
     htrace hstart p y hy
 
-
-/-- **`_window_P6WA`**：`_P6L`（合同 §3 行 9，接口）的时间窗版；原
-`ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces`
-（`TracedTerminalCompactness:170`）。改动：`U` 后加 `a`、`hQa`；`hderiv` / `hfinal` guard `a n ≤ t`，
-pinching 取 `Ici (a n)`。`hvol` 不变。结论逐字。 -/
 theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_window_P6WA
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
@@ -330,12 +305,10 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_window_P
   exact exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     X hrho hcompact hjets hvolX
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-- 窗口起点的存在性（consumer 用）：任意 `Q n > 0`、`s n` 都有 `a n < s n` 使
-`Q n * (s n - a n) → ∞`（取 `a n = s n - (n + 1) / Q n`）。 -/
 theorem exists_window_start_P6WA (s Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) :
     ∃ a : ℕ → ℝ, (∀ n, a n < s n) ∧ Tendsto (fun n => Q n * (s n - a n)) atTop atTop := by
   refine ⟨fun n => s n - ((n : ℝ) + 1) / Q n, fun n => ?_, ?_⟩
@@ -350,34 +323,4 @@ theorem exists_window_start_P6WA (s Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) :
     rw [heq]
     exact tendsto_atTop_add_const_right atTop (1 : ℝ) (tendsto_natCast_atTop_atTop (R := ℝ))
 
-universe u in
-open ObservedHistory in
-/-- consumer：`_P6L`（`TTC:110`）由窗口版推回（取 `a n = s n - (n + 1) / Q n`）。 -/
-example : type_of%
-    @exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_P6L.{u}
-    := by
-  intro Phi hPhi C H last s G L hinit x q Q hq hqQ hQ U hderiv hfinal hpinch hpinchFinal rho hU
-    hbuffer
-  obtain ⟨a, -, hQa⟩ := exists_window_start_P6WA s Q (fun n => zero_lt_one.trans_le (hQ n))
-  exact
-    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_window_P6WA
-    Phi hPhi H last s G L hinit x q Q hq hqQ hQ U a hQa
-    (fun n j first hle hf hl z hz A t ht _ => hderiv n j first hle hf hl z hz A t ht)
-    (fun n y hy t ht _ => hfinal n y hy t ht) (fun n j hj t ht x => hpinch n j hj t ht.1 x)
-    (fun n t ht x => hpinchFinal n t ht.1 x) hU hbuffer
-
-universe u in
-open ObservedHistory in
-/-- consumer：`_P6L`（`TTC:170`）由窗口版推回。 -/
-example : type_of%
-    @exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L.{u} := by
-  intro Phi hPhi C H last s G L hinit x q Q hq hqQ hQ U hderiv hfinal hpinch hpinchFinal rho hrho
-    hU hbuffer hvol
-  obtain ⟨a, -, hQa⟩ := exists_window_start_P6WA s Q (fun n => zero_lt_one.trans_le (hQ n))
-  exact exists_terminal_pointed_convergence_of_buffered_backward_traces_window_P6WA Phi hPhi H
-    last s G L hinit x q Q hq hqQ hQ U a hQa
-    (fun n j first hle hf hl z hz A t ht _ => hderiv n j first hle hf hl z hz A t ht)
-    (fun n y hy t ht _ => hfinal n y hy t ht) (fun n j hj t ht x => hpinch n j hj t ht.1 x)
-    (fun n t ht x => hpinchFinal n t ht.1 x) hrho hU hbuffer hvol
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

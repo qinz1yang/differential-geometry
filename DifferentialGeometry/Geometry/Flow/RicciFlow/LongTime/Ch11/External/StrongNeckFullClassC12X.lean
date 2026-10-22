@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullCanonicalC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongNecksOfCutoffClass
 
-/-!
-# Strong necks of the cutoff class without truncation (C12X, S16 G2g)
-
-`strong_necks_full_of_cutoff_class_C12X P₀ g₀ : StrongNecksFullOfCutoffClass_C12X P₀ g₀` is
-`strong_necks_of_cutoff_class` (`Surgery/Neck/Cutoff`) re-threaded through the full branches:
-old points (G2c, slab `CanonicalBefore`), cap-window points (G2c, non-neck witness) and young
-crossing points (G2f).  Same hypotheses as the tree statement; the only change in the constants is
-the diagonal choice `ε₁ := ε`, admissible under the new explicit constraint `ε ≤ εStrong_C12X`.
-The conclusion carries `HistoryStrongNeckFull_C12X` (depth-one `StrongNeck` on the survivor flow,
-accuracy `ε`).  `strongNecksOfCutoffClass_of_full_C12X` re-derives the tree theorem from it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +9,10 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- `StrongNecksOfCutoffClass` on the diagonal `ε₁ := ε` with full history necks; the accuracy
-constraint is the explicit binder `ε ≤ εStrong_C12X` (other binders and hypotheses verbatim). -/
 def StrongNecksFullOfCutoffClass_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε ≤ εStrong_C12X.{u} →
   ∀ (C1 C2 C1s C2s qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ) (phi : ℝ → ℝ),
@@ -55,8 +41,6 @@ def StrongNecksFullOfCutoffClass_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P�
         H.TerminalNoncollapsedBefore hH.2.1 G hG.2 κ ε t₀) →
       H.StronglyCanonicalBeforeFull_C12X (Fin.last H.eventCount) G ε ε C1h C2h qh s
 
-/-- **S16 main theorem (G2)**: `strong_necks_of_cutoff_class` without truncation, on the
-diagonal `ε₁ := ε`, under the constant constraint `ε ≤ εStrong_C12X`. -/
 theorem strong_necks_full_of_cutoff_class_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     StrongNecksFullOfCutoffClass_C12X P₀ g₀ := by
   intro B ε hB hε hεb
@@ -162,8 +146,6 @@ theorem strong_necks_full_of_cutoff_class_C12X (P₀ : OrientedThreeStage.{u}) (
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
 
-/-- Projection check: the tree theorem `strong_necks_of_cutoff_class` re-derived from the full
-diagonal one (`εbar := min ε₁ εStrong_C12X`, then `mono_eps` and truncation to depth `1 / 5`). -/
 theorem strongNecksOfCutoffClass_of_full_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     StrongNecksOfCutoffClass P₀ g₀ := by
   intro ε₁ hε₁ hε₁'
@@ -181,6 +163,6 @@ theorem strongNecksOfCutoffClass_of_full_C12X (P₀ : OrientedThreeStage.{u}) (g
     fun s G hG c₁ c₂ c₃ c₄ c₅ c₆ =>
       ((hterm s G hG c₁ c₂ c₃ c₄ c₅ c₆).mono_eps hεε₁ hε₁').toStronglyCanonicalBefore⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

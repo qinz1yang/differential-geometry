@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function

@@ -1,16 +1,11 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
-
-
 noncomputable section
 
 open InnerProductSpace Laplacian
 open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
-
 
 theorem continuous_laplacian {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]

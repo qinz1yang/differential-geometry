@@ -1,19 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
-
-/-!
-# Wall images and the sign of the fold on a flat triangle
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§3 step 3, with review 27: the image domains of the certificate). For a fold datum `D` on a flat
-triangle `σ` the fold is real on the walls (`im_f_of_wall`), `f v₁ = 3/2`, `f v₂ = -3/2`, and the
-open walls go to the three disjoint real segments: wall `1` (from `0` to `v₁`) into `(3/2, 7/2)`,
-wall `0` (from `0` to `v₂`) into `(-7/2, -3/2)`, wall `2` (from `v₁` to `v₂`) into `(-3/2, 3/2)`
-(`re_f_wallOne`, `re_f_wallZero`, `re_f_wallTwo`; intermediate value argument on the open segments,
-anchored by the outer and apex germs). By the open mapping property at points of positive
-Jacobian, `Im f > 0` on the open triangle (`im_f_pos_of_intT`), hence `Im f < 0` on the part of a
-patch outside the triangle.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 
 set_option autoImplicit false
 
@@ -21,7 +6,7 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -530,4 +515,4 @@ theorem im_f_neg_of_patchZero {z : ℂ} (hz : z ∈ patchZero D) (hT : z ∉ σ.
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

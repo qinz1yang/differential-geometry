@@ -1,36 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformBirthSpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformBirthSpatialCanonicalWitnessPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NativeObservationCertificates
-
-/-!
-# S-CH11-FIX11 port of astra `UniformClosedBirthObservationEstimates`（`PortC11P`）
-
-来源：donor `UniformClosedBirthObservationEstimates.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* l.43 陈述里 `metricScalarAt` unknown identifier → 加 `open DifferentialGeometry.Geometry.Curvature`
-  （定义在 `Geometry/Curvature/Metric/Defs.lean`）；
-* 陈述 binder `I` 不被引用 → `_I`（unusedVariables）。
-
-原路径 `UniformClosedBirthObservationEstimates` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- Select the complete native analytic packet and nonzero-birth spatial
-control before the fine class. The original estimates, outgoing slab, pinching,
-marking, and cutoff records all belong to the same supplied history. -/
 theorem exists_uniform_closed_birth_observation_estimate_packet :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -105,4 +89,4 @@ theorem exists_uniform_closed_birth_observation_estimate_packet :
     K I p records hrec hpinch.1 hpinch.2 t htop hbirth hne hspat hder hgrad hnct
     s G hG hdGQ hgGQ y hRy
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

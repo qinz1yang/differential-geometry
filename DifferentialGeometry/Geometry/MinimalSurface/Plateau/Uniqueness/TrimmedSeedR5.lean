@@ -6,20 +6,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryArcADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollarMR1
 
-/-!
-# O-MY-R5 G4（上）：R5 的输入胶水与 seed（S0–S3）
-
-R5 合同（scratch `MYD3/R03R05.lean:90`）的输入：`q` Morrey（trace `γ`）、`SmoothDiskExtension q Q`、闭盘 rank、
-collar `hcol`（`ρ₀ < ‖z‖ ⇒ q z = q w ⇒ z = w`）、`0 < ρ₀ < r₂ < 1`、`u` 是
-`Γ₂ := diskTrace (affineSubdisk q 0 r₂)`
-的 Morrey 盘。本文件生产 G3 / G2 所需的全部输入：
-* S0：`q` 的 R3b 前提（边界单射、内部不碰边界——均由 `hcol`）、`coincidentGermPairs q = ∅`、开盘 rank、
-  fiber 有限、`diskExtension q` 全局 Lipschitz；`Γ₂` smooth embedded（`isSmoothEmbeddedLoop_trim_R8`）；
-  `q⁻¹(Γ₂) ⊆ r₂S¹`；`diskTrace q₂` 单射；
-* S1：`A(U, D°) ≤ A(V, D_{r₂})`（splice 给出的 `A(u) = A(V, closedBall 0 r₂)`，球与闭球差零测）；
-* S2–S3：splice → seam chart → scalar continuation ⇒ seed germ pair（`exists_trimmed_seed_R5`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,7 +15,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 闭盘内 `affineSubdisk q 0 r` 的延拓是 `diskExtension q` 的缩放。 -/
 theorem diskExtension_affineSubdisk_R5 {Y : Type*} [TopologicalSpace Y] (q : C(closedDisk, Y))
     (r : ℝ) {w : ℂ} (hw : w ∈ closedBall (0 : ℂ) 1) :
     diskExtension (affineSubdisk q 0 r) w = diskExtension q ((r : ℂ) * w) := by
@@ -39,7 +24,6 @@ theorem diskExtension_affineSubdisk_R5 {Y : Type*} [TopologicalSpace Y] (q : C(c
   change diskExtension q (0 + r • w) = _
   rw [zero_add, Complex.real_smul]
 
-/-- 闭盘上的 Lipschitz ⇒ `diskExtension` 全局 Lipschitz。 -/
 theorem diskExtension_lipschitz_R5 {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)} {L : ℝ≥0}
@@ -53,7 +37,6 @@ theorem diskExtension_lipschitz_R5 {E M : Type*} [NormedAddCommGroup E] [NormedS
       gcongr
       simpa using diskRetraction_lipschitz.edist_le_mul x y
 
-/-- 开球与闭球上的面积相同（球面零测）。 -/
 theorem riemannianArea_ball_eq_closedBall_R5 {E M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (r : ℝ) :
@@ -71,7 +54,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- 闭盘 rank ⇒ 开盘内 `diskExtension q` rank 2。 -/
 theorem diskExtension_rank_of_closed_rank_R5 {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hrank : ∀ z ∈ closedBall (0 : ℂ) 1, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) :
@@ -85,7 +67,6 @@ theorem diskExtension_rank_of_closed_rank_R5 {q : C(closedDisk, M)} {Q : ℂ →
   rw [heq.mfderiv_eq]
   exact hrank W (ball_subset_closedBall hW)
 
-/-- collar 的推论：`q` 边界单射、内部像不碰边界像、`Γ₂` 的 fiber 在 `r₂S¹` 上、`diskTrace q₂` 单射。 -/
 theorem collar_consequences_R5 {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
     (hcol : ∀ z w : closedDisk, ρ₀ < ‖(z : ℂ)‖ → q z = q w → z = w) (hr : ρ₀ < r₂)
     (hr1 : r₂ < 1) (hr0 : 0 < r₂) :
@@ -96,7 +77,6 @@ theorem collar_consequences_R5 {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
     Injective (diskTrace (affineSubdisk q 0 r₂)) := by
   have hρ1 : ρ₀ < 1 := hr.trans hr1
   have hbn : ∀ θ : loopCircle, ‖((diskBoundary θ : closedDisk) : ℂ)‖ = 1 := norm_diskBoundary_R5
-  -- `Γ₂ θ = q ⟨r₂ ∂θ⟩`
   have hmemr : ∀ θ : loopCircle, (r₂ : ℂ) * (diskBoundary θ : ℂ) ∈ closedBall (0 : ℂ) 1 := by
     intro θ
     rw [mem_closedBall_zero_iff, norm_mul, Complex.norm_real, Real.norm_eq_abs,
@@ -135,7 +115,6 @@ theorem collar_consequences_R5 {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
     exact diskBoundary_coe_injective_R5 (mul_left_cancel₀ hr0' hv)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- trimmed trace 的 rank：`w ↦ diskExtension q (r₂ • w)` 在单位圆上 rank 2。 -/
 theorem trimmed_trace_rank_R5 {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hrank : ∀ z ∈ closedBall (0 : ℂ) 1, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
@@ -170,8 +149,6 @@ theorem trimmed_trace_rank_R5 {q : C(closedDisk, M)} {Q : ℂ → M}
   have hr0' : r₂ ≠ 0 := hr0.ne'
   exact smul_right_injective ℂ hr0' h2
 
-/-- `Γ₂ := diskTrace (affineSubdisk q 0 r₂)` 是 smooth embedded loop
-（`isSmoothEmbeddedLoop_trim_R8`）。 -/
 theorem trimmed_trace_embedded_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ : freeLoop M} {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q) {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -204,8 +181,6 @@ theorem trimmed_trace_embedded_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(�
   have hr0' : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr0.ne'
   exact Subtype.ext (mul_left_cancel₀ hr0' h)
 
-/-- **seed（S1–S3）**：splice → seam chart → scalar continuation。给出 R2 等面积
-`A(u) = A(V, closedBall 0 r₂)` 与 `q₂`、`u` 的一对 image germ 相等的内点。 -/
 theorem exists_trimmed_seed_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hd3 : Module.finrank ℝ E = 3) {γ : freeLoop M} {q : C(closedDisk, M)}
     (hq : IsMorreyDisk g γ q) {Q : ℂ → M} (hQ : SmoothDiskExtension (E := E) q Q)

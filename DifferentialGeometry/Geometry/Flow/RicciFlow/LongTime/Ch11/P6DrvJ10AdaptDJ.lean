@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRoutePrefixNoJ10P6JG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.PrefixTracedC11G3
 
-/-!
-# DRV-J10F G1：driver `hsurvive` / `hextend` 槽的 E 帧 → K 帧适配（`_DJ`）
-
-guarded2 driver（`exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_P6HK`）在 DRVWIRE 帧
-`Hs := (K n).toHistory`、`ts := σ`（事件内部 `time (j n).castSucc < σ n < time (j n).succ`）吃
-`hsurvive` / `hextend`；J10CORE / CXJP / J10GEN producer 的结论在
-`E n := (K n).eventPrefix (j n) (σ n)`（= `(K n).prefixAt (j n).castSucc` 的 `extendAt`，定义等）。
-本文件（全部 PROVED，无新前提）：
-* 逐 n：K → E 的球上标量界 `ballScalar_eventPrefix_DJ`、K → E 的 backward-trace 标量界
-  `traceScalar_eventPrefix_DJ`（E trace 经 `forall_trace_eventPrefix_P6M` 上推）、K → E traced region
-  `isTracedRegion_eventPrefix'_DJ`（`isTracedRegion_eventPrefix_C11G3` 的 E 抽象形）；
-* 序列：`depthExtendable_eventPrefix_DJ`（K → E，`depthExtendable_of_eventPrefix_P6M` 的反向）；
-* 槽：`hsurvive_K_of_eventPrefix_DJ` / `hextend_K_of_eventPrefix_DJ`——E 帧槽（driver 形逐字，`Hs ts ys`）
-  ⇒ K 帧槽（`(K n).toHistory`、`σ`、`y`，DrvResE_DW 文本逐字），同一 `Cst`、同一 `R`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -34,8 +18,6 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- **K → E 球上标量界（`_DJ`）**：K 在实时刻 `τ'`、中心 `p'` 的球上 `scalar ≤ B` ⇒ E 在同一实时刻
-`τ`、`HEq` 中心的同半径球上 `scalar ≤ B`。 -/
 theorem ballScalar_eventPrefix_DJ (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -58,8 +40,6 @@ theorem ballScalar_eventPrefix_DJ (j : Fin K.eventCount) {T : ℝ}
   rw [ObservedHistory.scalar_eq_of_eventPrefix_P6JGH K j hjT hTj τ τ' hττ z z' hzz]
   exact h z' hz'
 
-/-- **K → E trace 标量界（`_DJ`）**：K 层"球内每点、每条 `[w', τ']` backward trace 在 `w'` 处
-`scalar ≤ B`（`w' = τ' − δ`）" ⇒ E 层同形（同实时刻、`HEq` 中心）。 -/
 theorem traceScalar_eventPrefix_DJ (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -102,7 +82,6 @@ theorem traceScalar_eventPrefix_DJ (j : Fin K.eventCount) {T : ℝ}
   rw [K.eventPrefix_stageMetric j hjT hTj]
   exact hres
 
-/-- **K → E traced region（`_DJ`，E 抽象形）**：`isTracedRegion_eventPrefix_C11G3` 加 `E = …` 等式。 -/
 theorem isTracedRegion_eventPrefix'_DJ (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -122,7 +101,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-/-- **K → E `DepthExtendable`（`_DJ`）**：`depthExtendable_of_eventPrefix_P6M` 的反向（同子列、同深度）。 -/
 theorem depthExtendable_eventPrefix_DJ
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ψ : ℕ → ℕ} {T : ℝ}
@@ -135,8 +113,6 @@ theorem depthExtendable_eventPrefix_DJ
   exact (K (ψ i)).isTracedRegion_eventPrefix'_DJ (j (ψ i)) (hjt (ψ i)) (htj (ψ i)) (Hs (ψ i))
     (hHs (ψ i)) (ts (ψ i)) (σ (ψ i)) (hσ (ψ i)) (ys (ψ i)) (y (ψ i)) (hys (ψ i)) hi
 
-/-- **`hsurvive` 槽 E → K（`_DJ`，PROVED）**：E 帧 driver 槽（`Hs ts ys`）⇒ K 帧槽
-（DrvResE_DW `hsurvive` 文本逐字，`Kh n = (K n).toHistory`），同一 `Cst`。 -/
 theorem hsurvive_K_of_eventPrefix_DJ
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {Cst : ℝ≥0}
@@ -163,9 +139,6 @@ theorem hsurvive_K_of_eventPrefix_DJ
     (hn ((K n).ballScalar_eventPrefix_DJ (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
       (hσ n) (ys n) (y n) (hys n) _ _ hball))
 
-/-- **`hextend` 槽 E → K（`_DJ`，PROVED）**：E 帧 driver 槽 ⇒ K 帧槽（DrvResE_DW `hextend` 文本逐字），
-同一 `Cst`。前提 `DepthExtendable` 经 `depthExtendable_eventPrefix_DJ`（K → E），anchor 经
-`traceScalar_eventPrefix_DJ`（K → E），结论经 `depthExtendable_of_eventPrefix_P6M`（E → K）。 -/
 theorem hextend_K_of_eventPrefix_DJ
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {Cst : ℝ≥0}
@@ -219,4 +192,4 @@ theorem hextend_K_of_eventPrefix_DJ
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

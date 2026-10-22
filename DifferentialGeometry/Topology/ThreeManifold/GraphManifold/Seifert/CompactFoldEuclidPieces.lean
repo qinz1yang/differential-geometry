@@ -1,28 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidLayout
 
-/-!
-# The pieces of the flat compact fold
-
-Lane CF, tier 3, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, with review 23 §6.1: a gluing certificate made
-of open sets on which the fold is given by one smooth formula with positive Jacobian).
-
-The bridges are polar maps about one of their centres with a radius depending on the distance to
-one vertex only, so the polar Jacobian formula along the circles about that vertex gives positive
-Jacobians (`det_fderiv_bridgeOne_pos`, `det_fderiv_bridgeTwo_pos`, `det_fderiv_bridgeZero_pos`).
-The angle order needed by the corner Jacobians follows from the signs of the real parts of the two
-bridge points relative to the centre (`halfArg_lt_negHalfArg_of_re`).
-
-The fold before the core replacement is the piecewise map `preFold`: the apex models on the germ
-discs about `v₁`, `v₂` (radius `germRadius = ρ/3`) and the outer germ on the punctured disc about
-`v₃ = 0` (radius `outerGermRadius = ρ/16`), the corners `cornerOne`, `cornerTwo` on the corner discs
-`dⱼ < rⱼ - δ`, the bridge `bridgeTwo` on the lens `|wallSide 2| < β`, and `cornerThree` elsewhere,
-with radial blends on `[ρ/2, 3ρ/4]` (inner) and `[ρ/8, ρ/4]` (outer), lens switch `[β, β']` and the
-outer weight `nuThree 1 δ`. Nine open pieces (`pieceApexOne`, …, `pieceJunctionTwo`) carry one
-formula each: on each piece `preFold` equals the formula (`preFold_eq_*`), the formula is smooth
-and has positive Jacobian off `v₁, v₂` (`contDiffAt_*`, `det_*`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem halfArg_lt_negHalfArg_of_re {S R J R' J' : ℝ} (hS : 0 < S) (hR : 0 < R) (hR' : R' < 0)
     (h : R ^ 2 + J ^ 2 = S ^ 2) (h' : R' ^ 2 + J' ^ 2 = S ^ 2) :
@@ -147,7 +124,6 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ σ.domZero)
   exact det_polar_bridge h2 hev (σ.modTwo_pos z)
     ((σ.contDiffAt_angleZeroAtTwo hz hpos).differentiableAt (by simp)) hD hΘγ
 
-
 def germRadius : ℝ := σ.inradius / 3
 
 def blendStart : ℝ := σ.inradius / 2
@@ -232,7 +208,6 @@ def pieceJunctionTwo : Set ℂ :=
     σ.switchTop < σ.wallSide 2 z ∧ σ.outerBlendEnd < ‖z‖ ∧ σ.foldBlend z < -1} ∩
     σ.validJunctionTwo
 
-
 theorem params :
     0 < σ.inradius ∧ σ.germRadius < σ.blendStart ∧ σ.blendStart < σ.blendEnd ∧
       σ.blendEnd < σ.radOne - σ.cornerShrink ∧ σ.blendEnd < σ.radTwo - σ.cornerShrink ∧
@@ -293,7 +268,6 @@ theorem norm_ge_of_lens {z : ℂ} (h : |σ.wallSide 2 z| < σ.lensWidth) :
   unfold outerGermRadius
   unfold lensWidth at h
   linarith [hl.1]
-
 
 theorem radThree_add : σ.radTwo + σ.radThree = Real.sin σ.θ₁ := σ.radTwo_add_radThree
 
@@ -386,7 +360,6 @@ theorem preFold_eq_cornerTwo {z : ℂ} (hz : z ∈ σ.pieceCornerTwo) :
       (by linarith [hp.2.1]) (Or.inr (σ.psiTwo_pos_of_domTwo hv.1))).symm
   · have h2' : ¬ ‖z - σ.vertexTwo‖ < σ.germRadius := not_lt.2 h2
     simp only [preFold, hc1, h2', hc3, hc4, hr, ↓reduceIte]
-
 
 theorem germ_lt_blendEnd : σ.germRadius < σ.blendEnd := by
   have hp := σ.params
@@ -486,7 +459,6 @@ theorem preFold_eq_junctionTwo {z : ℂ} (hz : z ∈ σ.pieceJunctionTwo) :
     exact σ.cornerThree_eq_bridgeZero hp.2.2.2.2.2.2.2.2.1 one_pos hv.1
       (by linarith [hv.2, σ.modThree_pos hv.1.2.2]) hn.le hb.le
 
-
 theorem sq_of_bridgeOne_one {z : ℂ} (hz : z ∈ σ.domOne) :
     ((σ.bridgeOne z).re - 3 / 2) ^ 2 + (σ.bridgeOne z).im ^ 2 = σ.modOne z ^ 2 := by
   have h := polar_of_norm_sub (σ.bridgeOne z) (3 / 2) (by simp) (σ.norm_bridgeOne hz).2
@@ -576,7 +548,6 @@ theorem good_cornerThree {z : ℂ} (hz : z ∈ σ.pieceCornerThree) :
   · exact Or.inl ⟨a.le, b.le⟩
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr h)
-
 
 theorem ev_lt {f : ℂ → ℝ} {z : ℂ} {a : ℝ} (hf : ContinuousAt f z) (h : a < f z) :
     ∀ᶠ u in 𝓝 z, a < f u := hf.eventually (lt_mem_nhds h)
@@ -715,7 +686,6 @@ theorem isOpen_pieceJunctionTwo : IsOpen σ.pieceJunctionTwo := by
     u c1 c2 c3 c4 c5 c6 c7
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7⟩
 
-
 theorem good_apexOne {z : ℂ} (hz : z ≠ σ.vertexOne) :
     ContDiffAt ℝ ∞ σ.apexOne z ∧ 0 < (fderiv ℝ σ.apexOne z).det :=
   ⟨σ.contDiff_apexOne.contDiffAt, σ.det_fderiv_apexOne_pos hz⟩
@@ -822,4 +792,4 @@ theorem contDiffAt_preFold {z : ℂ} (hz : z ∈ σ.goodSet) : ContDiffAt ℝ �
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

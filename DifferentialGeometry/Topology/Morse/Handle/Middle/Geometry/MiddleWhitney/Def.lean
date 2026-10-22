@@ -26,35 +26,27 @@ def whitneyDom (m : ℕ) (η : ℝ) : Set (Fin m → ℝ) :=
   {y | coordN y 0 ^ 2 + coordN y 1 ^ 2 < (1 + η) ^ 2 ∧ -η < coordN y 1 ∧
     ∀ j, 2 ≤ j → |coordN y j| < η}
 
-
 def whitneyA (m r : ℕ) : Set (Fin m → ℝ) :=
   {y | coordN y 1 = 0 ∧ ∀ j, r + 1 ≤ j → coordN y j = 0}
-
 
 def whitneyB (m r : ℕ) : Set (Fin m → ℝ) :=
   {y | coordN y 0 ^ 2 + coordN y 1 ^ 2 = 1 ∧ ∀ j, 2 ≤ j → j ≤ r → coordN y j = 0}
 
-
 def whitneyPt (m : ℕ) (σ : ℝ) : Fin m → ℝ := fun i => if (i : ℕ) = 0 then σ else 0
-
 
 def whitneyHalf : Set (Fin 2 → ℝ) := {y | y 0 ^ 2 + y 1 ^ 2 ≤ 1 ∧ 0 ≤ y 1}
 
-
 def whitneyBand (r : ℝ) : Set (Fin 2 → ℝ) :=
   {y | y ∈ whitneyHalf ∧ (y 1 ≤ r ∨ (1 - r) ^ 2 ≤ y 0 ^ 2 + y 1 ^ 2)}
-
 
 def blockMat {m ℓ : ℕ} (A : Fin ℓ → Fin m → ℝ) (B : Fin (m - ℓ) → Fin m → ℝ) :
     Matrix (Fin m) (Fin m) ℝ :=
   Matrix.of fun i j => if h : (j : ℕ) < ℓ then A ⟨j, h⟩ i
     else B ⟨(j : ℕ) - ℓ, by have := j.isLt; omega⟩ i
 
-
 def frameVec {d r N : ℕ} (E : (Fin d → ℝ) → Fin r → (Fin N → ℝ)) (y : Fin d → ℝ)
     (c : Fin r → ℝ) : Fin N → ℝ :=
   ∑ k, c k • E y k
-
 
 structure IsWhitneyFrame {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : ℓ + 2 ≤ m)
     (T : (Fin 2 → ℝ) → Fin 2 → (Fin m → ℝ)) (SL : (Fin 2 → ℝ) → Fin ℓ → (Fin m → ℝ))
@@ -73,15 +65,12 @@ structure IsWhitneyFrame {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : ℓ + 2 ≤ m
     -SignType.sign (blockMat (SL ![1, 0]) (SR ![1, 0])).det
   det_ne : (blockMat (SL ![-1, 0]) (SR ![-1, 0])).det ≠ 0
 
-
 def whitneyAngle (y : Fin 2 → ℝ) : ℝ :=
   Real.pi / 2 - 2 * Real.arctan (y 0 / (Real.sqrt (y 0 ^ 2 + y 1 ^ 2) + y 1))
-
 
 def isInjImmersionOn (I : ModelWithCorners ℝ (Fin n → ℝ) H) {m : ℕ} (ψ : (Fin m → ℝ) → M)
     (Q : Set (Fin m → ℝ)) : Prop :=
   (∀ y ∈ Q, Function.Injective (mfderiv 𝓘(ℝ, Fin m → ℝ) I ψ y)) ∧ InjOn ψ Q
-
 
 namespace GradientLikeStrip
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
@@ -107,7 +96,6 @@ structure WhitneyDisc (D : GradientLikeStrip I f a b crit) (c : ℝ) {p q : M} (
   corner₁ : ψ ![-1, 0] = x₁
   corner₂ : ψ ![1, 0] = x₂
 
-
 structure IsWhitneyCollar (D : GradientLikeStrip I f a b crit) (c : ℝ) {p q : M} (hp : p ∈ crit)
     (hq : q ∈ crit) (ε : ℝ) (x₁ x₂ : M) (N : Set (Fin 2 → ℝ)) (ψ : (Fin 2 → ℝ) → M) : Prop where
   isOpen_N : IsOpen N
@@ -122,7 +110,6 @@ structure IsWhitneyCollar (D : GradientLikeStrip I f a b crit) (c : ℝ) {p q : 
   transB : ∀ y ∈ N, y 0 ^ 2 + y 1 ^ 2 = 1 → fderiv ℝ (fun y => D.rightCoord p hp ε (ψ y)) y y ≠ 0
   corner₁ : ψ ![-1, 0] = x₁
   corner₂ : ψ ![1, 0] = x₂
-
 
 structure IsCornerChart (D : GradientLikeStrip I f a b crit) (c : ℝ) {p q : M} (hp : p ∈ crit)
     (hq : q ∈ crit) (ε : ℝ) (ℓ : ℕ) (x : M) (U : Set (Fin (n - 1) → ℝ))
@@ -139,7 +126,6 @@ structure IsCornerChart (D : GradientLikeStrip I f a b crit) (c : ℝ) {p q : M}
   memL : ∀ y ∈ U, φ y ∈ D.leftSphere q hq ε c ↔ ∀ j, ℓ ≤ j → coordN y j = 0
   memR : ∀ y ∈ U, φ y ∈ D.rightSphere p hp ε c ↔ ∀ j, j < ℓ → coordN y j = 0
   open_image : ∀ V ⊆ U, IsOpen V → ∃ G : Set M, IsOpen G ∧ φ '' V = G ∩ f ⁻¹' {c}
-
 
 structure IsWhitneyArcs (D : GradientLikeStrip I f a b crit) (c : ℝ) {p q : M} (hp : p ∈ crit)
     (hq : q ∈ crit) (ε : ℝ) (ℓ : ℕ) (φ₁ φ₂ : (Fin (n - 1) → ℝ) → M) (U₁ U₂ : Set (Fin (n - 1) → ℝ))
@@ -161,7 +147,6 @@ structure IsWhitneyArcs (D : GradientLikeStrip I f a b crit) (c : ℝ) {p q : M}
   endA₂ : ∀ t, |t - 1| < δ → (1 - t) • a₂ ∈ U₂ ∧ γA t = φ₂ ((1 - t) • a₂)
   endB₂ : ∀ t, |t| < δ → t • b₂ ∈ U₂ ∧ γB t = φ₂ (t • b₂)
   endB₁ : ∀ t, |t - Real.pi| < δ → (Real.pi - t) • b₁ ∈ U₁ ∧ γB t = φ₁ ((Real.pi - t) • b₁)
-
 
 end GradientLikeStrip
 

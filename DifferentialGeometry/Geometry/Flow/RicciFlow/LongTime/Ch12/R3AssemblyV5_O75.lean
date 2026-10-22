@@ -7,23 +7,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HRRF_O82
 
 set_option autoImplicit false
 
-/-! # CH12-O75 G3c: \`exists_disjoint_family_of_steps_v5_O75\` = \`exists_disjoint_family_of_steps_O80\` (O80 slack; text
-generated from \`R3AssemblyV3_O80.lean\` by scratchpad gen_g3c.py) with the \`[FROZEN v5] CH12-O75\` hone premises
-\`OLDGOOD → hRRlate →\` (after \`S\`).  At the hone call they are discharged from the family's Single clauses:
-OLDGOOD by \`oldGood_of_single_O66\` (clauses 2, 4–8), hRRlate by \`hRRlate_of_hRRF_O75 F (hRRF_O82 F)\` (clauses 1–9). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set MeasureTheory
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness Function
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness Function
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- R3 (S114 text, O80 slack, O75 v5 hone premises) with the slack hone premise `IsWThickSequence_S13 S (Kth * wstar)`; greedy step at a stabilised level. -/
 theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -495,7 +489,6 @@ theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g :
             ((fam i).2.2.2.2 _ hj '' riemannianBallOf (fam i).1.metric (fam i).1.basepoint R) := by
       by_contra hc
       exact hD fun w hw S hS he => hc ⟨w, hw, S, hS, he⟩
-    -- O80: level stabilisation (slack premise; hMIN at `wstar`, sequence at `Kth * wstar ≤ w`)
     obtain ⟨wstar, hwstar, hKw, hstab⟩ := exists_stable_level_O80
       (fun ℓ m => ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
         IsWThickSequence_S13 S' ℓ ∧ PointedSmoothConverges_S13 S' H' ∧
@@ -551,4 +544,4 @@ theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g :
     disj n fam hg, hDn⟩
   run_tac do Lean.logInfo m!"PTR_BODY_EXIT_MS {← IO.monoMsNow}"
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

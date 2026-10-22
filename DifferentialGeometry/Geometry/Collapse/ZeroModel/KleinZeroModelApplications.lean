@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModel
 
-/-!
-# Consumer of Q2: the Klein disc bundle and its boundary torus
-
-Lane LFR54-QUOT. The diffeomorphism of `nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map`
-carries the boundary unit sphere bundle `‖z‖ = 1` of `D(V)` exactly onto the boundary torus
-`{Q = 0}` of the fixed model (`exists_mobiusBundleSet_diffeomorph_boundary_of_klein_unit_map`):
-the twisted `I`-bundle zero model with its single torus boundary (LFR52, ZSP02 boundary type).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +23,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- **Klein zero model with boundary.** `D(V) ≅ {Q ≤ 0}`, the boundary sphere bundle going onto the
-boundary torus `{Q = 0}`. -/
 theorem exists_mobiusBundleSet_diffeomorph_boundary_of_klein_unit_map
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
     (ν : T2 → TotalSpace F V) (hν : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ ν)
@@ -44,18 +33,18 @@ theorem exists_mobiusBundleSet_diffeomorph_boundary_of_klein_unit_map
     (hνloc : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj)) :
     letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-        {z : TotalSpace F V // ‖z.2‖ ≤ 1} GC.Seifert.mobiusBundleSet.{u} ∞,
-      ∀ z, ‖z.val.2‖ = 1 ↔ GC.Seifert.mobiusBundleFunction (Φ z).val = 0 := by
+        {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
+      ∀ z, ‖z.val.2‖ = 1 ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ z).val = 0 := by
   let := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
   let := normClosedDiscBundle_isManifold (IB := 𝓡 2) (V := V) hd 1 one_pos
   obtain ⟨D⟩ := nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map.{u} hd ν hν hνS hνinj
     hνsurj hνneg hνloc
   let Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-      {z : TotalSpace F V // ‖z.2‖ ≤ 1} GC.Seifert.mobiusBundleSet.{u} ∞ := D.symm
+      {z : TotalSpace F V // ‖z.2‖ ≤ 1} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞ := D.symm
   refine ⟨Φ, fun z => ?_⟩
   have h1 : (morseModelWithCornersHalfSpace 2).IsBoundaryPoint z ↔ ‖z.val.2‖ = 1 :=
     normClosedDiscBundle_boundary_iff (IB := 𝓡 2) hd 1 one_pos z
-  rw [← h1, ← GC.Seifert.mobiusBundleSet_isBoundaryPoint_iff]
+  rw [← h1, ← DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff]
   exact (Φ.isLocalDiffeomorph z).isBoundaryPoint_iff (by simp)
 
 end DifferentialGeometry.Topology.VectorBundle

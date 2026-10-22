@@ -1,29 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HUParts_O71
 
-/-!
-# CH12-O71 G3: `hU_of_parts_O71` in the exact `[FROZEN v2b] CH12-O69 hU` text
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `hU_of_parts_O71` in the exact text of `[FROZEN v2b] CH12-O69 hU`
-(`frozen_hU_v2b_O69`, scratch/FrozenO69v2b.lean): the last conjunct (new-strip `R ≤ B/r²`) is
-dropped. -/
 theorem hU_v2b_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBig : ∀ σ ℓ wst A : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst → 0 < A →
       ∃ B T₁ b₁ : ℝ, 0 < B ∧ 0 < T₁ ∧ 0 < b₁ ∧
       ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
@@ -132,4 +125,4 @@ theorem hU_v2b_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     H s u hTu hus x r hr hrb a hau X hua hbud h1a h1b h1c y hy hseed
   exact ⟨ae, haa, Z, he, ha, hb, hc'⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

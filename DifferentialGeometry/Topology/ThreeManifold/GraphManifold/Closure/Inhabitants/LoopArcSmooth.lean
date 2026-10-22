@@ -1,16 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcOrbit
 
-/-!
-The actual original annulus projects to a smooth base arc through both endpoints.
-Its unwrapped second-coordinate phase recovers height and proves injectivity.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopBallArcHeight_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ loopBallArcHeight :=
   contMDiff_const.add (contMDiff_const.mul contMDiff_subtypeVal_Icc)
@@ -133,4 +128,4 @@ theorem loopBallArcBase_injective : Function.Injective loopBallArcBase := by
   unfold loopBallArcHeight at hheight
   linarith only [hheight]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

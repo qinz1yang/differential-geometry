@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
@@ -78,4 +78,4 @@ theorem lLength_ge_of_scalar_lower_bound
     _ ≤ ∫ s in a..b, lDensity S T gamma s := hmono
     _ = lLength S T gamma a b := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -12,14 +12,11 @@ variable {B ι : Type*} [Fintype ι] {F : B → Type*}
   [∀ x, AddCommGroup (F x)] [∀ x, Module ℝ (F x)]
   (V : ∀ x, F x) (A : ι → ∀ x, F x)
 
-
 def parameterFamily (p : ι → ℝ) (x : B) : F x := V x + ∑ i, p i • A i x
-
 
 @[simp]
 theorem parameterFamily_zero (x : B) : parameterFamily V A 0 x = V x := by
   simp [parameterFamily]
-
 
 theorem parameterFamily_eq_self (p : ι → ℝ) (x : B) (hA : ∀ i, A i x = 0) :
     parameterFamily V A p x = V x := by
@@ -28,10 +25,8 @@ theorem parameterFamily_eq_self (p : ι → ℝ) (x : B) (hA : ∀ i, A i x = 0)
 variable [∀ x, TopologicalSpace (F x)] [∀ x, IsTopologicalAddGroup (F x)]
   [∀ x, ContinuousSMul ℝ (F x)]
 
-
 def parameterDerivative (x : B) : (ι → ℝ) →L[ℝ] F x :=
   ∑ i, (ContinuousLinearMap.proj i : (ι → ℝ) →L[ℝ] ℝ).smulRight (A i x)
-
 
 @[simp]
 theorem parameterDerivative_apply (x : B) (b : ι → ℝ) :

@@ -1,39 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
 
-/-!
-# Torus curves: the first circle inside the cut annulus
-
-Chapter 6, packet K08, lane MC4 of the `TorusMappingClassLinear` programme, stage (ii)
-(review 12, §4.2). Let `φ` have matrix `1` and let `φ (α)` miss the level `α_s`, so that in the
-lift `γ t = Φ (t, 0)` the height `ζ = γ.2` stays in an open interval `(b, b + 1)`.
-
-Order argument in the lift. Cut along a regular vertical circle `β_θ`. The horizontal coordinate
-`ξ = γ.1` satisfies `ξ (t + 1) = ξ t + 1`. Without same-side arcs (consecutive crossings of the
-same vertical line) all crossings have the same sign, and `ξ (t + 1) = ξ t + 1` forces exactly one
-crossing `t₀` per period, upward, with `ξ ∈ (θ', θ' + 1)` on `(t₀, t₀ + 1)`
-(`exists_unique_cross_of_add_one`): the finite cut-arc model consists of the single arc
-`γ [t₀, t₀ + 1]`, whose two ends are the two copies of the crossing point, and connectedness of
-the curve is built into the lift parametrisation.
-
-Straightening. A periodic reparametrisation `X` of the horizontal coordinate agrees with
-`ξ (t₀ + ·)` near the integers and is strictly increasing (`exists_reparam_of_cross`: the
-interpolation with the line `θ' + 1/4 + v/2` is monotone because the line lies above `ξ` where
-the cutoff rises and below it where the second cutoff rises). The curved square chart
-`M (u + i v) = (X v, sqShift b (ζ (t₀ + v)) u)` sends the vertical middle line onto
-`v ↦ (X v, ζ (t₀ + v))`, which is `γ (t₀ + v)` near both ends, so the cut arc read in the chart
-is the standard segment near its ends. The square-arc isotopy of MC3 moves the graph
-`{(X v, ζ (t₀ + v))}` onto `φ (α)`, and the vertical shear `(x, y) ↦ (x, y - ζ (t₀ + X⁻¹ x))`,
-isotopic to the identity, moves the graph onto `α`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -796,4 +770,4 @@ theorem exists_isotopic_height_one_of_forall_ne_of_push
       · exact exists_isotopic_height_one_of_not_hasSameSideArc φ h hs hθ hss
   exact key _ φ h hs hθ rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

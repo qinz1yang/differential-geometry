@@ -9,21 +9,6 @@ import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-/-!
-# S-MY-AREA G3：分块 Lipschitz ⇒ 全局 Lipschitz（沿线段分段估计）
-
-外审 R-MY3 Q4(a)（D-R-MY3-11）：R10.3 的 cap `a± = f ∘ α ∘ λ±` 里 `λ±` 允许跨 sheet 跳变，
-但复合后的 cap 连续；global Lipschitz 没有面积公式那样的障碍——有限闭凸分块上各自 Lipschitz，
-沿源盘（凸）里的线段分段估计即可。
-
-* `lipschitzOnWith_Icc_of_closed_cover_AREA`：实轴版。有限个**闭 ordConnected** 区间覆盖 `[a, b]`，
-  `g` 在每块上 `K`-Lipschitz ⇒ 在 `[a, b]` 上 `K`-Lipschitz（对覆盖块数 strong induction：取含 `a`
-  的块，最大延伸点 `c = sSup`，剩余块覆盖 `[c, b]`，在 `c` 处拼接）。
-* `lipschitz_of_piecewise_lipschitz_AREA`：任意赋范空间版。`D` 凸、被有限个闭凸块覆盖、
-  `f` 在每块上 `K`-Lipschitz ⇒ `f` 在 `D` 上 `K`-Lipschitz。**不需要**额外的连续性前提
-  （连续性由有限闭覆盖上的 Lipschitz 自动得到）。
--/
-
 set_option autoImplicit false
 
 open Set
@@ -35,7 +20,6 @@ section Real
 
 variable {F : Type*} [PseudoEMetricSpace F]
 
-/-- 实轴上两段在公共点 `c` 处拼接：`s ≤ c ≤ t` 时 `edist s t = edist s c + edist c t`。 -/
 theorem edist_eq_add_of_between_AREA {s c t : ℝ} (h₁ : s ≤ c) (h₂ : c ≤ t) :
     edist s t = edist s c + edist c t := by
   rw [edist_dist, edist_dist, edist_dist, ← ENNReal.ofReal_add dist_nonneg dist_nonneg,
@@ -44,7 +28,6 @@ theorem edist_eq_add_of_between_AREA {s c t : ℝ} (h₁ : s ≤ c) (h₂ : c �
   congr 1
   ring
 
-/-- 两段 Lipschitz 在公共点拼接：`g` 在 `[a, c]` 与 `[c, b]` 上都 `K`-Lipschitz ⇒ 在 `[a, b]` 上 `K`-Lipschitz。 -/
 theorem lipschitzOnWith_Icc_glue_AREA {g : ℝ → F} {K : ℝ≥0} {a c b : ℝ}
     (hA : LipschitzOnWith K g (Icc a c)) (hB : LipschitzOnWith K g (Icc c b)) :
     LipschitzOnWith K g (Icc a b) := by
@@ -65,8 +48,6 @@ theorem lipschitzOnWith_Icc_glue_AREA {g : ℝ → F} {K : ℝ≥0} {a c b : ℝ
   · rw [edist_comm (g s), edist_comm s]
     exact key t ht s hs hts
 
-/-- 实轴版：有限个闭 `ordConnected` 块覆盖 `[a, b]`，`g` 在每块上 `K`-Lipschitz ⇒ 在 `[a, b]` 上
-`K`-Lipschitz。对覆盖用到的块数 strong induction。 -/
 theorem lipschitzOnWith_Icc_of_closed_cover_AREA {ι : Type*} {J : ι → Set ℝ}
     (hJc : ∀ i, IsClosed (J i)) (hJo : ∀ i, (J i).OrdConnected) {g : ℝ → F} {K : ℝ≥0}
     (hg : ∀ i, LipschitzOnWith K g (J i)) (S : Finset ι) :
@@ -113,9 +94,6 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [PseudoEMetricSpace F]
 
-/-- **G3**（`lipschitz_of_piecewise_lipschitz_AREA`）：凸集 `D` 被有限个闭凸块 `s i` 覆盖，
-`f` 在每块上 `K`-Lipschitz ⇒ `f` 在 `D` 上 `K`-Lipschitz。沿 `D` 内线段 `[x, y]` 把
-`f ∘ lineMap x y` 回拉到 `[0, 1]`，用实轴版（块的原像仍闭且 ordConnected）。 -/
 theorem lipschitz_of_piecewise_lipschitz_AREA {f : E → F} {D : Set E} (hD : Convex ℝ D)
     {ι : Type*} [Finite ι] {s : ι → Set E} (hs_closed : ∀ i, IsClosed (s i))
     (hs_convex : ∀ i, Convex ℝ (s i)) (hcover : D ⊆ ⋃ i, s i) {K : ℝ≥0}

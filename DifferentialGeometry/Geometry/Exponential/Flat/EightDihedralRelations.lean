@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.EightAxisSubgroup
 import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
 
-/-!
-An actual eight-element affine point subgroup has actual dihedral generators: a fourfold
-axis rotation and an involutive axis reversal conjugating it to its inverse. Their subgroup
-is the whole actual point subgroup, obtained from the constructed index-two stabilizer.
--/
-
 set_option autoImplicit false
 
 noncomputable section

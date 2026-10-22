@@ -1,30 +1,19 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksAssets
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksGroup
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
-
-/-!
-# Finite actual grouping with protected seams and frozen compact pieces
-
-A grouping stores actual disjoint selected stars and compact transports of the frozen
-pieces. Each contraction absorbs exactly one arm family, preserves every protected signed
-seam, and composes the full compact transports of the frozen pieces.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksAssets
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksGroup
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 structure RelativeGrouping {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
     (T : TorusPresentation (NoCuts.carrier Q)) (n : ℕ) where
@@ -284,4 +273,4 @@ theorem RelativeGrouping.exists_groupedPresentation
   | 0, _, Γ => ⟨Γ.finish⟩
   | n + 1, _, Γ => RelativeGrouping.exists_groupedPresentation n Γ.nextGrouping
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

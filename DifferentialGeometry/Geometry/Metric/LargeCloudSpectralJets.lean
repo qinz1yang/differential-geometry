@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_large_cloud_spectral_projection_jets
@@ -162,4 +162,4 @@ theorem exists_uniform_large_cloud_spectral_projection_jets
       nlinarith
     · exact fun m j hj z hz => hselected m i hi j hj z hz
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

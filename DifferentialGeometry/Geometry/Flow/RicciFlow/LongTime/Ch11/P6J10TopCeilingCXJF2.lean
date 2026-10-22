@@ -1,24 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10HRicCTopCXJF2
 
-/-!
-# σ ≤ horizon：`hstop` / ceiling / 条件保护（CX-J10FIN2 G3，后缀 `_CXJF2`）
-
-CXJF G3 的 σ ≤ horizon 版：`hσH : σ < horizon` 换成 `hUSCtop`（仅在 `σ = horizon` 时要：final slab
-度量下距离在 horizon 处的左连续；`σ < horizon` 时空真）。其余逐字。
-* `hstop_top_CXJF2` / `scalar_le_two_mul_top_ceiling_CXJF2` / `hprotC_top_of_ceiling_CXJF2`；
-* `exists_top_ceiling_CXJF2`：`exists_finalSlab_ceiling_CXJF` 的结论逐字，`σ < horizon` → `hUSCtop`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -42,15 +33,11 @@ private theorem activeStage_eq_of_mem_CXJF25 (H : ObservedHistory.{u}) (e : Fin 
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-/-- **条件保护 `hprotC` 的生产（`_CXJF`）**：`[time e⁺, σ]` 上 Good ⇒ CXJT0 stopped ceiling 在 `time e⁺`
-给 trace 点 `R_out ≤ 2·Q_b·R`；种子端 K0 `R ≤ 3/r²`；scale 分离 `2·max{3/r², 2Q_bR} < scale_b` ⇒ 两点都
-`< scale_b/2` ⇒（`hnc`：树内 `exists_not_ageZeroCapPoint_of_scalar_lt_C11G` 的单 record 形）
-不在 cap window 内区。 -/
 theorem hprotC_top_of_ceiling_CXJF2
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
       (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -167,12 +154,11 @@ theorem hprotC_top_of_ceiling_CXJF2
   · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
     linarith
 
-/-- **跨 slab `hstop`（`_CXJF`）**：first-exit bootstrap 的整窗定位。 -/
 theorem hstop_top_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
       (KH.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -304,13 +290,11 @@ theorem hstop_top_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   exact hv.trans ((add_le_add le_rfl (ENNReal.ofReal_le_ofReal hdv)).trans
     (hmargin.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hL))))
 
-/-- **consumer：跨 slab ceiling（`_CXJF`）**：`hstop_top_CXJF2` 喂 CXJT0
-`scalar_le_two_mul_stopped_ceiling_CXJT0` ⇒ 沿 trace `[a, σ]`（跨 slab）`R ≤ 2·Q_b·R`。 -/
 theorem scalar_le_two_mul_top_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
       (KH.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -397,16 +381,13 @@ theorem scalar_le_two_mul_top_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥
       records hOld hcan hacc hDm
       hprotC hzy hdσ hnum)
 
-/-- **跨 slab ceiling，ε₀ 形（`_CXJF`）**：存在绝对常数 `ε₀ > 0`（树内 cap window 标量下界的常数），
-records 精度 `≤ ε₀`、阶 `≥ 2`、scale 分离 `2·max{3/r², 2Q_bR} < scale_b` ⇒ 条件保护由 ceiling 自付，
-`scalar_le_two_mul_top_ceiling_CXJF2` 无 `hprotC` 前提。 -/
 theorem exists_top_ceiling_CXJF2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed
       ≤ Tn)
     {pT : (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -504,4 +485,4 @@ theorem exists_top_ceiling_CXJF2 :
       haS haσ haL hdepth hz A records hDm hnc hscale)
     hzy hdσ hnum
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

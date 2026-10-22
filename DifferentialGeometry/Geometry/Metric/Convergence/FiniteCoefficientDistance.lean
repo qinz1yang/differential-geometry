@@ -4,20 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -486,7 +472,7 @@ theorem edist_eq_of_uniform_pullbackMetricCoefficients
     (hlower : ∀ᶠ i in l, ∀ x ∈ Metric.ball 0 R, ∀ v : E,
       c * ‖v‖ ^ 2 ≤ pullbackMetricCoefficients (g i) (Φ i) x v v)
     {X : Type*} [MetricSpace X] (o : ∀ i, M i) (p : X) {r ε : ι → ℝ}
-    (A : ∀ i, GC.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
+    (A : ∀ i, DifferentialGeometry.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
     (hε : Tendsto ε l (𝓝 0)) (G : E → X)
     (hdom : ∀ᶠ i in l, ∀ w ∈ Metric.closedBall (0 : E) (R / 4),
       Φ i w ∈ Metric.closedBall (o i) (r i))

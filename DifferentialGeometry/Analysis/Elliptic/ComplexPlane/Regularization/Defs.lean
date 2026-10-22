@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.LogSumAtZeros
 
-
-
 noncomputable section
 
 open InnerProductSpace Filter
@@ -9,14 +7,11 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-
 def regularizedConformalCoefficient (a f : ℂ → ℝ) (ε : ℝ) (z : ℂ) : ℝ :=
   a z + ε ^ 2 * Real.exp (2 * f z)
 
-
 def regularizedConformalWeight (a f : ℂ → ℝ) (ε : ℝ) (z : ℂ) : ℝ :=
   a z / regularizedConformalCoefficient a f ε z
-
 
 def regularizedConformalLogFactor (a f : ℂ → ℝ) (ε : ℝ) (z : ℂ) : ℝ :=
   (1 / 2 : ℝ) * Real.log (regularizedConformalCoefficient a f ε z)
@@ -32,16 +27,12 @@ theorem regularizedConformalWeight_mem_Icc {a f : ℂ → ℝ} {ε : ℝ} {z : �
   change a z ≤ a z + ε ^ 2 * Real.exp (2 * f z)
   exact le_add_of_nonneg_right (by positivity)
 
-
-
 theorem contDiff_regularizedConformalLogFactor {a f : ℂ → ℝ}
     (ha : ContDiff ℝ ∞ a) (hf : ContDiff ℝ ∞ f) (han : ∀ z, 0 ≤ a z)
     {ε : ℝ} (hε : ε ≠ 0) : ContDiff ℝ ∞ (regularizedConformalLogFactor a f ε) := by
   apply contDiff_const.mul
   exact (ha.add (contDiff_const.mul ((contDiff_const.mul hf).exp))).log
     (fun z => (regularizedConformalCoefficient_pos (f := f) (han z) hε).ne')
-
-
 
 theorem exp_two_regularizedConformalLogFactor {a f : ℂ → ℝ} {z : ℂ}
     (ha : 0 ≤ a z) {ε : ℝ} (hε : ε ≠ 0) :
@@ -51,8 +42,6 @@ theorem exp_two_regularizedConformalLogFactor {a f : ℂ → ℝ} {z : ℂ}
   rw [show 2 * ((1 / 2 : ℝ) * Real.log (regularizedConformalCoefficient a f ε z)) =
       Real.log (regularizedConformalCoefficient a f ε z) by ring]
   exact Real.exp_log (regularizedConformalCoefficient_pos ha hε)
-
-
 
 theorem laplacian_regularizedConformalLogFactor {a f : ℂ → ℝ} {z : ℂ}
     (ha : ContDiffAt ℝ 2 a z) (hf : ContDiffAt ℝ 2 f z) (han : 0 ≤ a z)
@@ -66,7 +55,6 @@ theorem laplacian_regularizedConformalLogFactor {a f : ℂ → ℝ} {z : ℂ}
   change Laplacian.laplacian ((1 / 2 : ℝ) •
     (fun q => Real.log (regularizedConformalCoefficient a f ε q))) z = _
   exact laplacian_smul (1 / 2 : ℝ) hl
-
 
 theorem neg_half_laplacian_log_const_mul_exp {f : ℂ → ℝ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f z) {c : ℝ} (hc : c ≠ 0) :
@@ -84,8 +72,6 @@ theorem neg_half_laplacian_log_const_mul_exp {f : ℂ → ℝ} {z : ℂ}
   change -(1 / 2 : ℝ) * (0 + 2 * Laplacian.laplacian f z) = _
   ring
 
-
-
 theorem regularizedConformal_curvature_at_zero {a f : ℂ → ℝ} {z : ℂ}
     (ha : ContDiffAt ℝ 2 a z) (hf : ContDiffAt ℝ 2 f z)
     (han : ∀ᶠ q in 𝓝 z, 0 ≤ a q) (ha0 : a z = 0) {ε : ℝ} (hε : ε ≠ 0) :
@@ -98,8 +84,6 @@ theorem regularizedConformal_curvature_at_zero {a f : ℂ → ℝ} {z : ℂ}
   rw [neg_half_laplacian_log_add_at_zero ha hb han ha0 (by positivity),
     neg_half_laplacian_log_const_mul_exp hf (pow_ne_zero 2 hε)]
   ring
-
-
 
 theorem regularizedConformal_curvature_le {a f : ℂ → ℝ} {z : ℂ}
     (ha : ContDiffAt ℝ 2 a z) (hf : ContDiffAt ℝ 2 f z)

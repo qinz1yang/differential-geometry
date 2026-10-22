@@ -9,9 +9,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [TopologicalSpace F]
   (a : E) {r : ℝ} (hr : 0 ≤ r)
 
-
 def extension (f : C(closedBall a r, F)) : C(E, F) := f.comp (retraction a hr)
-
 
 theorem extension_apply (f : C(closedBall a r, F)) (x : E) :
     extension a hr f x = f (retraction a hr x) := rfl
@@ -72,7 +70,6 @@ theorem extension_preimage_singleton (f : C(closedBall a r, F)) {z : F}
   · rintro ⟨y, hy, rfl⟩
     exact (extension_coe a hr f y).trans hy
 
-
 theorem extension_preimage_singleton_subset_ball (f : C(closedBall a r, F)) {z : F}
     (hb : ∀ y : closedBall a r, (y : E) ∈ sphere a r → f y ≠ z) :
     (extension a hr f) ⁻¹' {z} ⊆ ball a r := by
@@ -80,7 +77,6 @@ theorem extension_preimage_singleton_subset_ball (f : C(closedBall a r, F)) {z :
   exact lt_of_not_ge (fun hle => extension_ne_of_le a hr f hb hle hx)
 
 variable [Zero F]
-
 
 theorem extension_ne_zero_of_not_mem (f : C(closedBall a r, F))
     (hb : ∀ y : closedBall a r, (y : E) ∈ sphere a r → f y ≠ 0)

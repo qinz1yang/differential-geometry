@@ -93,7 +93,6 @@ theorem monotoneOn_integral_norm_sub_average_sq_ball
   exact setIntegral_mono_set (hfs.sub (memLp_const m)).norm.integrable_sq
     (Filter.Eventually.of_forall fun x => sq_nonneg _) (Filter.Eventually.of_forall hrs')
 
-
 end DifferentialGeometry.Analysis
 
 end

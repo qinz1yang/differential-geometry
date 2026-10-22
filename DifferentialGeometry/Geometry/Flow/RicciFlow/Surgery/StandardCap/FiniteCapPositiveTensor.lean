@@ -7,7 +7,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev TensorE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev TensorIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance staticChartedSpace {B : ℝ} {hB : 0 < B} : ChartedSpace TensorE3 (InsertionQuotient hB) :=
@@ -112,4 +112,4 @@ theorem finiteCapWitnessMetric_positive_inner :
   dsimp only [TangentSpace] at hv hz ⊢
   erw [hv, hz, hpoint]
   exact staticWitness_openRetained d w (i q) q.property.1.le v z
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

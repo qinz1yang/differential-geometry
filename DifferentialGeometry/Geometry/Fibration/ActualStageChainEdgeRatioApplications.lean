@@ -1,34 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRatio
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseApplications
 
-/-!
-# Consumer: FDC02 — `M₂ ∩ X₂` is compact, on the final closed family
-
-Blueprint `master207B.tex`, FDC02 (B:7246–7283): "The set `M^edge = M₂ ∩ X₂` is compact. … Its
-continuous image `C₂` is compact." For an enhanced chain `Ĉ : Gaf02ChainE` on the final closed
-family `LocalChartPacketsC14Z` (projection `P.toLocalChartPacketsC14D.toLocalChartPacketsC14`;
-`Gaf02ChainEJA` projects to it), with BASES' `W₂ = Ĉ.toChain.finalBase_BAS 1`, EDP02's (ED)
-`X₂ = (π₂E)⁻¹(B₂) ∩ V`, `B₂ = ⋃_i {w ∈ W₂ : v_i(w) > .9R_i, |u_i(w)| < 4Δ v_i(w)}` written out.
-
-* `eventually_fdc02_actual_C14Z_FDC` (LC20's tail): for every closed `M₂` outside the selected
-  `.38`-zero balls and slim regions (the original-coordinate consequences of the actual `M₂`,
-  ZSP02 / GAF07), `M₂ ∩ X₂` is EQUAL to the witnessed piece
-  `S = M₂ ∩ V ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}`, it is compact, and its base
-  `C₂ = π₂E(M₂ ∩ X₂)` is compact. `⊆`: (ELoc) for every ratio preimage
-  (`Gaf02Chain.edgePiece_eq_witnessed_FDC`) and FDC01 with the exact marker
-  (`eventually_fdc01_exact_C14Z_FDC`); compactness: `eventually_fdc02_C14Z_FDC`.
-
-NOT here: the actual `M₂` (ZSP02, GAF07), `C₂`'s smooth one-manifold structure and the disk bundle
-(EDP04–EDP05, FC34).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,10 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC02 on the final closed family** (LC20's tail): for an enhanced chain `Ĉ` and every closed
-`M₂` outside the selected `.38`-zero balls and slim regions, `M₂ ∩ X₂` equals the witnessed piece
-`M₂ ∩ V ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}`, is compact, and has compact base
-`π₂E(M₂ ∩ X₂)`. -/
 theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

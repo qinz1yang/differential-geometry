@@ -7,10 +7,10 @@ noncomputable section
 open Set Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -121,7 +121,6 @@ private theorem rmNorm_footprint_of_closed_stage_bounds
     · exact H.backwardSurvivorMap_eq_point first i.castSucc hle j.castSucc hf hl z.val.val A
     · exact htj
     · exact hct
-
 
 private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
     SigmaCompactSpace (H.backwardSurvivorFootprintInterior first i hle K) := by
@@ -243,5 +242,4 @@ theorem ObservedHistory.metricScalarAt_backwardSurvivorFootprint
       (H.event j).terminal.extendedMetric_before ht.2, CheegerGromovCompactness.metricScalarAt_restrictOpen]
     rfl
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

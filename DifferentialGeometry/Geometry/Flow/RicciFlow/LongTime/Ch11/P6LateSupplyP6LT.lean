@@ -1,40 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureLateP6LT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.EnhancedProfileDefsC11E
 
-/-!
-# late 主形 K 层数据的 P5L 形供给（O-CH11-P6LATE G2，后缀 `_P6LT`）
-
-* `inv_two_mul_sq_lt_static_scale_record_P6LT`：
-  `IsCanonicalCutoffRecordFamily.inv_two_mul_sq_lt_static_scale` 的单 record 版（只要该 record
-  所在 event 的 `p.delta / p.neckRadius` 界）；
-* `exists_lateKdata_of_P5L_P6LT`：ch12 S14 P5Linked 形（`LateLinkedRecordsSupply_C11E F q` 的 `K` 版，
-  见文件末 `example`）+ `q.delta → 0`、`q.neckRadius → 0` ⇒ 主形 (a) 组的 late 数据
-  `T₀ p recordsK hcanK hacc hrad hord hscaleK` 与 hybrid 的 `hδF`（`pF = q`）。`T₀ n` = P5L 在
-  `(D, ζ, m) = (n+1, 1/(n+1), n+2)` 的阈值与 delta / neckRadius 阈值的 max；
-* `false_of_selection_eventSlab_late_supplied_P6LT`：主形 `false_of_selection_eventSlab_late_P6LT` 的
-  (a) 组由上面供给：`∀ K q recordsF … hP5L hδq hρq, ∃ T₀ p recordsK, ∀ (selection 侧) → False`——
-  selection（`j t yG hqR hnotK … hT₀`）在 late 数据**之后**取（`hT₀` / `hnotK` 对给出的 `T₀ / recordsK`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-- 单 record 的 static neck scale 下界：`p.recenterConstant · δ₀ ≤ 1/2`、该 event 的
-`p.delta ≤ δ₀`、`p.neckRadius ≤ ρ₀` ⇒ `(2ρ₀²)⁻¹ < scale`（证明同 family 版，逐字改为单 record）。 -/
 theorem inv_two_mul_sq_lt_static_scale_record_P6LT {H : RetainedCoreHistory.{u}}
     {p : CutoffParameters} {i : Fin H.eventCount} (R : GeometricCutoffRecord H.toHistory i p)
     {δ₀ ρ₀ : ℝ} (hΛδ : p.recenterConstant * δ₀ ≤ 1 / 2) (hδ : p.delta (H.time i.succ) ≤ δ₀)
@@ -79,7 +62,6 @@ theorem inv_two_mul_sq_lt_static_scale_record_P6LT {H : RetainedCoreHistory.{u}}
   rw [h2]
   linarith
 
-/-- **P5L 形 ⇒ late 主形 (a) 组**：见文件头。 -/
 theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (Q : ℕ → ℝ)
     (hP5L : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -87,7 +69,7 @@ theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : 
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
         GeometricCutoffRecord (K n).toHistory i p,
-      ∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b))
+      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρq : Tendsto q.neckRadius atTop (𝓝 0)) :
     ∃ (T₀ : ℕ → ℝ) (p : ℕ → CutoffParameters)
       (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -106,7 +88,7 @@ theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : 
       n + 2 ≤ p.modelOrder ∧
       ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
         GeometricCutoffRecord (K n).toHistory i p,
-      ∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b) := by
+      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b) := by
     intro n
     have hζ : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
     obtain ⟨T, hT⟩ := hP5L ((n : ℝ) + 1) (1 / ((n : ℝ) + 1)) (n + 2) hζ
@@ -139,7 +121,7 @@ theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : 
     ((le_max_right _ _).trans (le_max_right _ _)).trans h
   refine ⟨fun n => max (T₁ n) (max (Tδ n) (Tρ n)), p,
     fun n i hi => records n i (hle1 n _ hi),
-    fun n i hi b => GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
       (hlink n i (hle1 n _ hi) b), hpacc, hprad, hpord, ?_, ?_⟩
   · intro n i hi b
     have hδs := hTδ n _ (hle2 n _ hi)
@@ -164,25 +146,10 @@ theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : 
   · intro n i hi
     exact (hTδ n _ (hle2 n _ hi)).trans (min_le_left _ _)
 
-/-- `LateLinkedRecordsSupply_C11E F q`（ch12 S14 P5Linked 体）就是 `exists_lateKdata_of_P5L_P6LT` 的
-`hP5L`（`K n := F.tower.history n`）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
-    (q : CutoffParameters) (h : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q) :
-    ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T : ℝ, ∀ n, ∃ p : CutoffParameters,
-      p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
-      p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧
-      m ≤ p.modelOrder ∧
-      ∃ records : ∀ i : Fin (F.tower.history n).eventCount,
-          T ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
-        ∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b) :=
-  h
-
 end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **P6 收口 late 主形，(a) 组由 P5L 形供给**：见文件头。 -/
 theorem false_of_selection_eventSlab_late_supplied_P6LT :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -198,7 +165,7 @@ theorem false_of_selection_eventSlab_late_supplied_P6LT :
         p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧
         m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
           GeometricCutoffRecord (K n).toHistory i p,
-        ∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b)) →
+        ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) →
       (hδq : Tendsto q.delta atTop (𝓝 0)) → (hρq : Tendsto q.neckRadius atTop (𝓝 0)) →
       (hpinchK0 : ∀ n, (K n).EventSlabsPinched phi) →
       (hslabK : ∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount)) →
@@ -224,7 +191,7 @@ theorem false_of_selection_eventSlab_late_supplied_P6LT :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -297,4 +264,4 @@ theorem false_of_selection_eventSlab_late_supplied_P6LT :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

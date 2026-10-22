@@ -3,43 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HclosFir
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BallContainmentSameSlab_P6L2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceScalarControl_P6L
 
-/-!
-# 窗口 seed closure 的 first-exit producer（O-CH11-SEEDCL G1，后缀 `_C11SC`）
-
-PICKBALL G4 的 **hseed** `PickedBallWindowSeed_C11PB β Rad qthr K j v w O D` 与 G5 的无阈值形
-**hseedAll** `PickedBallWindowSeedAll_C11PB β Rad K j v w O D`（`x ∈ B_v(w, Rad/√q)`、窗口
-`[v − β/q, v]` ∩ slab ⇒ `d_τ(O, x) ≤ D`）在 **picked-ball** 处（hpick 门控）的生产：
-* 核 = 单 history `seed_closure_firstExit_P6L4`（`Q := q = R(v, w)`、`B := β`；K0 种子端
-  `|Rm| ≤ r⁻²`；I.8.3(b) 首出时刻；漂移 `8√K β/√R_n` 由 `L ≥ 2Rad⁺ + 16√K β⁺` 吸收）；初始余量
-  = 中心 ExitGuard L/2（`d_v(O, w) ≤ dσ + (L/2)/√R_n`）+ 球半径 `Rad/√q`。
-* 核的 U 端标量界 `hscal`（`B_s(x, 1/√(Cq))` 上 `R ≤ Cq`）**无条件**由 picked-ball 数据给出
-  （`ObservedHistory.windowScal_of_pickedTop_C11SC`）：
-  1. hpick：`Ω := B_v(w, A/√q)` 上 `R(v, ·) ≤ Λq`；
-  2. slab 内单点 ODE（event `j` 的 `DerivativeBoundBefore`，`qcan ≤ Λq`，预算
-     `Ctime·Λ·β ≤ 1/2`）⇒ `Ω × [v − β/q, v]` 上 `R ≤ 2Λq`
-     （`scalar_le_two_mul_of_derivativeBound_C11SC`；slab 内 label 不动）；
-  3. Hamilton–Ivey（`sqrt_rmNormSq_le_of_HI_scalar_C11G`）⇒ `|Rm| ≤ Kr q`，
-     `Kr := 2√3(2Λ/2 + max (2Λ) (2e⁴))`；
-  4. 度量比较 `g(v) ≤ e^{18 Kr β} g(s)` 于 `Ω` + first-exit 球包含
-     （`riemannianBallOf_subset_of_inner_le_mul_on_P6L2`）：`Rad + e^{9 Kr β} ≤ A` ⇒
-     `B_s(x, 1/√(Cq)) ⊆ Ω`；
-  5. `2Λ ≤ C` ⇒ `R(s, z) ≤ Cq`。
-* **G1a `pickedBallWindowSeedAll_of_firstExit_C11SC`** ⇒ hseedAll 逐字；**G1
-  `pickedBallWindowSeed_of_firstExit_C11SC`** ⇒ hseed 逐字（`.toWindowSeed`，阈值 `qthr` 任意）。
-  `O = seedTrace.point j⁻`、`D = dσ + L/√R_n`。唯一非 supply 输入 = PICKBALL 已登记的 hpick
-  `PickedBallTop_C11PB Λ A`（PROVISIONAL，owner selection / point-picking）；不用 hgood。
-* consumer `pickedBallGrad_of_firstExit_C11SC`：G1 + PICKBALL G4 `pickedBallGrad_of_hgood_C11PB`
-  ⇒ picked-ball 的 hgrad（`PickedBallGrad_C11PB`）⇐ hgood + hpick + K0 种子 + 导数界 + HI + 算术。
-
-**G2（BLOCKED，lead 裁定 (a)）**：`shallowSliceRC_of_pickedBall_seed_C11PB` 的 `hseedPB` 对**每个**
-合格 `w` 与**每个** `Rad` 要窗口 closure；本文件只在 hpick 成立处生产（任意 `w` 的 hpick ≈ T1 自身的
-slice 标量结论 ⇒ 循环；`Λ` 被 `θ₀` 预算钉死而 `Rad` 任意）。repair target = T1 壳
-`hsliceR_lateHI_core_short_C11KS` 改 point-picking 形（lead 登记 PICKT1，另开）。
-非循环：import PICKBALL G5（→ G4、G1–G3、KSW2、`HUVKappaClosure_P6L3`）、`HclosFirstExit_P6L4`、
-`BallContainmentSameSlab_P6L2`、`BackwardTraceScalarControl_P6L`；不经 hscalU / hclosG / hclosC /
-hUVC 生产者 / CanonicalLateCore / hspine（审计做传递依赖名字扫描）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,14 +11,12 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section WindowScal
 
-/-- `BackwardTraceScalarControl_P6L` 私有引理 `le_two_mul_of_abs_inv_max_sub_le_P6L` 的公开副本（`_C11SC`）：
-`|1/max(M, R) − 1/max(M, Rt)| ≤ C Δ`、`Rt ≤ M`、`C M Δ ≤ 1/2` ⇒ `R ≤ 2M`。 -/
 theorem le_two_mul_of_abs_inv_max_sub_le_C11SC {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
     (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
     (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
@@ -69,8 +30,6 @@ theorem le_two_mul_of_abs_inv_max_sub_le_C11SC {M R Rt Δ : ℝ} {C : ℝ≥0} (
   exact (le_max_right M R).trans
     ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
 
-/-- **slab 内单点 ODE（`_C11SC`）**：event `j` 的 `DerivativeBoundBefore Ctime qcan`（`qcan ≤ M`）、
-`R(v, y) ≤ M`、`time j⁻ ≤ s ≤ v < time j⁺`、`Ctime · M · (v − s) ≤ 1/2` ⇒ `R(s, y) ≤ 2M`。 -/
 theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound_C11SC (H : ObservedHistory.{u})
     (j : Fin H.eventCount) {Ctime : ℝ≥0} {qcan : ℝ}
     (hder : (H.event j).incoming.DerivativeBoundBefore Ctime qcan (H.time j.succ))
@@ -87,11 +46,6 @@ theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound_C11SC (H : Observed
   rw [Real.dist_eq, Real.dist_eq, hsv'] at hd
   exact le_two_mul_of_abs_inv_max_sub_le_C11SC hM hy hd hbud
 
-/-- **U 端窗口标量界 ⇐ picked-ball 球顶（`_C11SC`，PROVED）**：`Ω := B_v(w, A/√q)` 上 `R(v, ·) ≤ Λq`（hpick）、
-event `j` 导数界（`qcan ≤ Λq`）、预算 `Ctime Λ β ≤ 1/2`、Hamilton–Ivey、`Rad + e^{9 Kr β} ≤ A`
-（`Kr := 2√3(2Λ/2 + max (2Λ) (2e⁴))`）、`1 ≤ C`、`2Λ ≤ C`；`x ∈ B_v(w, Rad/√q)`、`s ∈ [v − β/q, v]`
-（`time j⁻ < s`、`q s ≥ 1`）⇒ `B_s(x, 1/√(Cq))` 上 `R(s, ·) ≤ Cq`
-（= `seed_closure_firstExit_P6L4` 的 `hscal`，无 seed-Good 条件）。 -/
 theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
@@ -120,7 +74,6 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
   have hΛq : 0 < Λ * q := mul_pos hΛ hq
   have hCq : 0 < C * q := mul_pos (zero_lt_one.trans_le hC1) hq
   have hsq : 0 < Real.sqrt q := Real.sqrt_pos.2 hq
-  -- 时间：`q (v − s) ≤ β`
   have hqvs : q * (v - s) ≤ β := by
     have hvs : v - s ≤ β / q := by linarith only [hs1]
     have h := mul_le_mul_of_nonneg_left hvs hq.le
@@ -129,7 +82,6 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     by_contra hneg
     have hle := not_lt.mp hneg
     nlinarith only [hq, hqs, hle]
-  -- (2) ODE：`Ω × [s, v]` 上 `R ≤ 2Λq`
   have hode : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
       (A / Real.sqrt q), ∀ r ∈ Icc s v, (H.event j).incoming.flow.scalar r y ≤ 2 * (Λ * q) := by
     intro y hy r hr
@@ -141,7 +93,6 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     calc (Ctime : ℝ) * (Λ * q) * (v - r) = Ctime * Λ * (q * (v - r)) := by ring
       _ ≤ Ctime * Λ * β := mul_le_mul_of_nonneg_left hvr (by positivity)
       _ ≤ 1 / 2 := hbud
-  -- (3) Hamilton–Ivey：`|Rm|² ≤ (Kr q)²`
   have hrm : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
       (A / Real.sqrt q), ∀ r ∈ Icc s v,
       normSq0S (H.stageMetric j.castSucc r) y 4 (metricRm04At (H.stageMetric j.castSucc r) y) ≤
@@ -169,7 +120,6 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     · rw [← Real.sq_sqrt h0]
       exact pow_le_pow_left₀ hN h' 2
     · exact (lt_of_not_ge h0).le.trans (sq_nonneg (Kr * q))
-  -- (4) 度量比较 `g(v) ≤ e^{18 Kr β} g(s)` 于 `Ω`
   have hnext : ∀ i : Fin H.eventCount, j.castSucc = i.castSucc → v < H.time i.succ := by
     intro i hi
     obtain rfl := Fin.castSucc_injective _ hi
@@ -192,7 +142,6 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     apply Real.exp_le_exp.2
     have h18 := mul_le_mul_of_nonneg_left hqvs (by positivity : (0 : ℝ) ≤ 18 * Kr)
     nlinarith only [h18]
-  -- (4′) first-exit 球包含：`B_s(x, ℓ) ⊆ B_v(x, e^{9Krβ} ℓ) ⊆ Ω`
   have hr0 : 0 < Rad / Real.sqrt q :=
     ENNReal.ofReal_pos.mp (lt_of_le_of_lt (zero_le (α := ENNReal)) hxw)
   have hℓ : 0 < 1 / Real.sqrt (C * q) := by
@@ -237,7 +186,6 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
   have hzΩ := hΩ (DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul_on_P6L2
     ((H.event j).incoming.flow.base.metric s) ((H.event j).incoming.flow.base.metric v) x
     (by positivity) hℓ _ hΩ hQ hz)
-  -- (5) `R(s, z) ≤ 2Λq ≤ Cq`
   have hzs := hode z hzΩ s ⟨le_rfl, hsv⟩
   have hCq' := mul_le_mul_of_nonneg_right hΛC hq.le
   linarith only [hzs, hCq']
@@ -246,14 +194,10 @@ end WindowScal
 
 section SeedClosure
 
-/-- **G1a：picked-ball 窗口 seed closure，无阈值形 hseedAll（`_C11SC`，PROVISIONAL：binder = hpick）**：
-`pickedBallWindowSeed_of_firstExit_C11SC` 的同一组输入 ⇒ PICKBALL G5 的 `PickedBallWindowSeedAll_C11PB` 逐字
-（闭窗 `τ ∈ [v − β/q, v]`、`time j⁻ < τ`，无曲率阈值）。核 = `seed_closure_firstExit_P6L4`，`hscal` =
-`windowScal_of_pickedTop_C11SC`（无 seed-Good 条件）。 -/
 theorem pickedBallWindowSeedAll_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -306,17 +250,10 @@ theorem pickedBallWindowSeedAll_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
     (fun s hs1 hsv hs0 _ z hz => K.toHistory.windowScal_of_pickedTop_C11SC ha₀ hpin j hder hv2 hq
       hΛ hqcan hbud hC1 hΛC hrad w x htop hx s hs1 hsv hs0 (hlate' s hs1) z hz)
 
-/-- **G1：picked-ball 窗口 seed closure（`_C11SC`，PROVISIONAL：binder = hpick
-`PickedBallTop_C11PB Λ A`）**。
-K0 种子（`hsmall` / `hclock` / `seedTrace`）+ Hamilton–Ivey `hpin` + event `j` 导数界 `hder`（`qcan ≤ Λq`）
-+ 预算 `Ctime Λ β ≤ 1/2` + 中心 ExitGuard `d_v(O, w) ≤ dσ + (L/2)/√R`（`R ≤ q := R(v, w)`）+ 算术
-（`Rad + e^{9 Kr β} ≤ A`、`1 ≤ C`、`2Λ ≤ C`、`2500 K ≤ R r²`、`L ≥ 2Rad⁺ + 16√K β⁺`，`K` 同核）+ 时间域
-（`aSeed ≤ v − β/q`、`v ≤ Tn`、`1 ≤ R (v − β/q)`）+ **hpick** ⇒ `PickedBallWindowSeed_C11PB` 逐字
-（`O = seedTrace.point j⁻`、`D = dσ + L/√R`，阈值 `qthr` 任意）。 -/
 theorem pickedBallWindowSeed_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -348,10 +285,6 @@ theorem pickedBallWindowSeed_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
   (pickedBallWindowSeedAll_of_firstExit_C11SC K haT hsmall hclock seedTrace ha₀ hpin j h1 h2 hder v
     hv2 w hR hRq hΛ hqcan hbud hC1 hΛC hrad hRr hL hav hvT hlate hwv htop).toWindowSeed
 
-/-- **consumer（`_C11SC`）：picked-ball hgrad ⇐ hgood + G1**。PICKBALL G4
-`pickedBallGrad_of_hgood_C11PB` 的 binder `hseed`（`D = d_σ(O_σ, y) + L/√R_n`，阈值 `Cg R_n`）
-由 G1 在选点处供给：hgrad `PickedBallGrad_C11PB β Rad (Cg R_n) Cgrad` ⇐ hgood + `C2 ≤ Cgrad`
-+ 时间域 + K0 种子（index `n`）+ HI + 导数界 + 预算 + ExitGuard L/2 + 算术 + hpick。 -/
 theorem pickedBallGrad_of_firstExit_C11SC {Cg β : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -364,7 +297,7 @@ theorem pickedBallGrad_of_firstExit_C11SC {Cg β : ℝ} {Cgrad : ℝ≥0}
     (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ)) (n : ℕ) {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) (K n).toHistory.horizon)
       (x : ((K n).toHistory.stageAt t).Carrier),
@@ -405,4 +338,4 @@ theorem pickedBallGrad_of_firstExit_C11SC {Cg β : ℝ} {Cgrad : ℝ≥0}
 
 end SeedClosure
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

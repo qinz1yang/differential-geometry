@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Real
 
-
 open Set Filter MeasureTheory
 open scoped _root_.Topology Interval
 

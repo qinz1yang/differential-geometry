@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideSolid
 
-/-!
-The complete native lift and produced cap map cover the actual bounded fibre plug components.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -68,9 +64,9 @@ theorem boundedPlugSideSolidMap_host_boundary (τ : Torus) :
   have e0 := E.cutMap_sideCollar_eq_seam j b τ 0 le_rfl zero_lt_one
   have e1 := E.cutMap_sideCollar_eq_seam j (!b) (E.crossMap j b τ) 0 le_rfl zero_lt_one
   rw [E.leftOfSide_not_crossMap, sideHeight_not] at e1
-  change E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j b) (τ, halfPoint 0 le_rfl)) =
+  change E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j b) (τ, halfSpacePoint 0 le_rfl)) =
     E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j !b)
-      (E.crossMap j b τ, halfPoint 0 le_rfl))
+      (E.crossMap j b τ, halfSpacePoint 0 le_rfl))
   rw [e0, e1]
   cases b <;> simp [sideHeight]
 
@@ -471,4 +467,4 @@ theorem boundedPlugSideCanonicalMap_image (t : Bool) :
         t x (by have hh := mem_closedBall_zero_iff.mp hx; linarith)
       exact ⟨q, hq, he.trans hm⟩
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

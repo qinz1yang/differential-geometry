@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.LocalRetraction
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter Function Manifold Metric

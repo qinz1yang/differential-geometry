@@ -1,36 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormBoxBlend
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
 
-/-!
-# FC42 normalization, packet N1 (c): the circle region with shrunk corner charts
-
-Lane ASM-NRM (frozen text `build-logs/scratch/ASM-NRM/Targets.lean`, section N1 (c)). For
-`0 < ε ≤ 1/2`, `CircleRegion.shrink R ε` has the same base, domain, projection, trivializations,
-defining functions and cornered base as `R` (hence the same cornered region, `region_shrink`), and
-
-* the corner charts `cornerChart' k = cornerChart k ∘ (ε • ·)` on `rimBox 2`
-  (image `cornerChart k '' rimBox (2 ε)`, `shrink_cornerChart_target`), scales `ε λₖ`;
-* the re-chosen common rounding `shrinkRounding ε`: `-(λₖ g_ε (cornerChart k)⁻¹)` on the target of
-  corner chart `k` (`g_ε = boxBlend ε`), the old rounding elsewhere. It equals the old rounding off
-  the compact sets `cornerChart k '' closedBox (3/2)` (`shrink_rounding_eq_of_not_mem`), is smooth,
-  regular at its zero level (`fderiv_boxBlend_ne_zero` and the bijective chart differential), is
-  `-(ε λₖ ψ_std)` on the new charts, agrees with the cornered base off the new unit boxes
-  (`boxBlend_nonneg_iff` and the chart description of the cornered base) and has compact sublevel.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The closed box `|x|, |y| ≤ 3/2`, the support of the change of rounding. -/
 def changeBox : Set (ℝ × ℝ) :=
   {v | |v.1| ≤ 3 / 2 ∧ |v.2| ≤ 3 / 2}
 
@@ -50,8 +32,6 @@ theorem rimBox_three_halves_subset_changeBox : rimBox (3 / 2) ⊆ changeBox :=
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
-
-/-! ## Chart facts of the circle region -/
 
 theorem cornerChart_target_eq {k k' : Fin R.cornerCount} {b : R.Base}
     (hk : b ∈ (R.cornerChart k).target) (hk' : b ∈ (R.cornerChart k').target) : k = k' := by
@@ -81,7 +61,6 @@ theorem isCompact_chart_image (k : Fin R.cornerCount) {A : Set (ℝ × ℝ)} (hA
   hA.image_of_continuousOn ((R.cornerChart k).contMDiffOn.continuousOn.mono
     (hA2.trans (R.cornerChart_source k).symm.subset))
 
-/-- In a corner chart, the cornered base is the closed quadrant. -/
 theorem cornerChart_mem_cornerBase_iff {k : Fin R.cornerCount} {w : ℝ × ℝ} (hw : w ∈ rimBox 2) :
     R.cornerChart k w ∈ R.cornerBase ↔ (0 ≤ w.1 ∧ 0 ≤ w.2) := by
   rw [R.cornerBase_eq, mem_ofPred_eq]
@@ -102,11 +81,7 @@ theorem cornerChart_mem_cornerBase_iff {k : Fin R.cornerCount} {w : ℝ × ℝ} 
       nlinarith
     exact (R.chart_other k l w hl1 hl2 hw).le
 
-/-! ## The re-chosen rounding -/
-
 open Classical in
-/-- The re-chosen rounding: `-(λₖ g_ε(chartₖ⁻¹ b))` on the target of corner chart `k`, the old
-rounding elsewhere. -/
 def shrinkRounding (ε : ℝ) (b : R.Base) : ℝ :=
   if h : ∃ k, b ∈ (R.cornerChart k).target then
     -(R.cornerScale h.choose * boxBlend ε ((R.cornerChart h.choose).symm b))
@@ -122,7 +97,6 @@ theorem shrinkRounding_of_not_mem (ε : ℝ) {b : R.Base} (hb : ∀ k, b ∉ (R.
     R.shrinkRounding ε b = R.rounding b := by
   rw [shrinkRounding, dite_eq_right (fun ⟨k, hk⟩ => hb k hk)]
 
-/-- Off the compact change sets, the re-chosen rounding is the old one. -/
 theorem shrinkRounding_eq_of_not_mem (ε : ℝ) {b : R.Base}
     (hb : b ∉ ⋃ k, R.cornerChart k '' changeBox) : R.shrinkRounding ε b = R.rounding b := by
   by_cases h : ∃ k, b ∈ (R.cornerChart k).target
@@ -179,7 +153,6 @@ theorem contMDiff_shrinkRounding (ε : ℝ) : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) 
 theorem continuous_shrinkRounding (ε : ℝ) : Continuous (R.shrinkRounding ε) :=
   (R.contMDiff_shrinkRounding ε).continuous
 
-/-- Regularity of the re-chosen rounding inside a corner chart. -/
 theorem mfderiv_chartRounding_ne_zero {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2)
     {k : Fin R.cornerCount} {b : R.Base} (hb : b ∈ (R.cornerChart k).target)
     (hzero : boxBlend ε ((R.cornerChart k).symm b) = 0) :
@@ -226,9 +199,6 @@ theorem shrinkRounding_regular {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (
     rw [R.shrinkRounding_eq_of_not_mem ε hb'] at hb
     exact R.rounding_regular b hb
 
-/-! ## The shrunk corner charts -/
-
-/-- The shrunk corner chart `cornerChart k ∘ (ε • ·)`. -/
 def shrinkChart (ε : ℝ) (hε : 0 < ε) (k : Fin R.cornerCount) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) R.Base ∞ :=
   (boxScaling ε hε).trans (R.cornerChart k)
@@ -277,8 +247,6 @@ theorem shrinkChart_image_rimBox_one {ε : ℝ} (hε : 0 < ε) (k : Fin R.corner
       exact hw
     · change R.cornerChart k (ε • ε⁻¹ • w) = _
       rw [smul_inv_smul₀ hε.ne']
-
-/-! ## The fields of the shrunk circle region -/
 
 variable {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2)
 include hε hε1
@@ -398,12 +366,6 @@ theorem shrink_cornerScale_pos (k : Fin R.cornerCount) : 0 < ε * R.cornerScale 
 
 omit hε hε1
 
-/-! ## The shrunk circle region -/
-
-/-- **N1. The circle region with shrunk corner charts and re-chosen rounding.** CHANGES: the corner
-charts (`cornerChart ∘ (ε •)`, a common linear scaling), the scales `ε λ` and the rounding
-function `shrinkRounding ε` (hence the rounded region). UNCHANGED: base, domain, projection,
-trivializations, defining functions, cornered base (hence the cornered region). -/
 def shrink (ε : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) : CircleRegion W :=
   { R with
     cornerChart := R.shrinkChart ε hε
@@ -454,7 +416,6 @@ theorem shrink_rounding_eq_of_not_mem {b : R.Base}
     (R.shrink ε hε hε1).rounding b = R.rounding b :=
   R.shrinkRounding_eq_of_not_mem ε hb
 
-/-- **The cornered region does not change.** -/
 theorem region_shrink : (R.shrink ε hε hε1).region = R.region :=
   rfl
 
@@ -465,4 +426,4 @@ theorem roundingSupport_shrink (k : Fin R.cornerCount) :
 
 end CircleRegion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -2,25 +2,14 @@ import Mathlib
 
 set_option autoImplicit false
 
-/-!
-# CH12-S66: Landau–Kolmogorov interpolation (pure real analysis)
-
-* G1 `landau_1d_S66`: on `Icc a b` (length `ℓ = b - a`), `‖f'‖ ≤ 4 (√(M0 M2) + M0 / ℓ)` where
-  `‖f‖ ≤ M0`, `‖f''‖ ≤ M2` (vector-valued, hypotheses by `HasDerivWithinAt`).
-* G2 `iterate_interp_S66`: the discrete iteration `a_j ≤ C (√(a_{j-1} a_{j+1}) + a_{j-1})`
-  ⇒ `a_j ≤ C' ε^(1 - j/(N+1))`.
-* G3 `landau_ball_S66`: a weighted version on a ball for `iteratedFDeriv`.
--/
-
 noncomputable section
 open Set Metric
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section OneD
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Second-order Taylor remainder bound (with the non-sharp constant `M2 * |y - x|²`). -/
 theorem taylor_lite_S66 {f f' f'' : ℝ → E} {a b M2 : ℝ}
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
@@ -45,7 +34,6 @@ theorem taylor_lite_S66 {f f' f'' : ℝ → E} {a b M2 : ℝ}
     (left_mem_uIcc) (right_mem_uIcc)
   simpa [pow_two, mul_assoc] using this
 
-/-- pointwise two-point estimate `‖f' x‖ ≤ 2 M0 / h + M2 h` for `0 < h`, `2 h ≤ b - a`. -/
 theorem landau_1d_aux_S66 {f f' f'' : ℝ → E} {a b M0 M2 : ℝ}
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
@@ -71,7 +59,6 @@ theorem landau_1d_aux_S66 {f f' f'' : ℝ → E} {a b M0 M2 : ℝ}
   rw [div_add' _ _ _ hh.ne', le_div_iff₀ hh]
   nlinarith
 
-/-- the elementary optimisation in `h`. -/
 theorem landau_opt_S66 {D M0 M2 ℓ : ℝ} (hℓ : 0 < ℓ) (hM0 : 0 ≤ M0) (hM2 : 0 ≤ M2)
     (hD : ∀ h : ℝ, 0 < h → 2 * h ≤ ℓ → D ≤ 2 * M0 / h + M2 * h) :
     D ≤ 4 * (√(M0 * M2) + M0 / ℓ) := by
@@ -122,7 +109,6 @@ theorem landau_opt_S66 {D M0 M2 ℓ : ℝ} (hℓ : 0 < ℓ) (hM0 : 0 ≤ M0) (hM
       rw [e] at this
       linarith
 
-/-- **G1** Landau–Kolmogorov on an interval: `‖f'‖ ≤ 4 (√(M0 M2) + M0 / (b - a))`. -/
 theorem landau_1d_S66 {f f' f'' : ℝ → E} {a b M0 M2 : ℝ} (hab : a < b)
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
@@ -136,4 +122,4 @@ theorem landau_1d_S66 {f f' f'' : ℝ → E} {a b M0 M2 : ℝ} (hab : a < b)
 
 end OneD
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

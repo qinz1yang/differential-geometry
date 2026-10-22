@@ -1,18 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.CalibratedCoordinates
 
-/-!
-# Original radial coordinates from two calibrated prefixes
-
-Fixed-length positive and negative prefixes calibrate the original centered distance.
-The errors tend to zero after the length is fixed; no endpoint distance coordinate replaces it.
--/
-
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -72,4 +65,4 @@ theorem eventually_original_radial_error_lt
     hfp hfm hxB hTB
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

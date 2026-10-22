@@ -3,15 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationBall
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
-  DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-/-- Uniform distance constant: core and all cusp points are within `A + height` of `x`, and `x`
-lies below height `A` in every cusp. -/
 theorem exists_distance_constant_S29 (x : H.Carrier) :
     ∃ A : ℝ, 0 ≤ A ∧ (∀ i, x ∉ T.cuspMap i '' {q : CuspHalfSpace | A < q.2.val 0}) ∧
       (∀ p ∈ range T.inclusion, riemannianEDistOf H.metric x p ≤ ENNReal.ofReal A) ∧
@@ -31,7 +29,6 @@ theorem exists_distance_constant_S29 (x : H.Carrier) :
   · exact (hDc p hp).trans (ENNReal.ofReal_le_ofReal hADc)
   · exact (hDi i q).trans (ENNReal.ofReal_le_ofReal (by linarith [hADi i]))
 
-/-- The distance-constant facts are monotone in `A`. -/
 theorem distance_constant_mono_S29 (x : H.Carrier) {A A' : ℝ} (hle : A ≤ A')
     (hxA : ∀ i, x ∉ T.cuspMap i '' {q : CuspHalfSpace | A < q.2.val 0})
     (hcore : ∀ p ∈ range T.inclusion, riemannianEDistOf H.metric x p ≤ ENNReal.ofReal A)
@@ -43,9 +40,6 @@ theorem distance_constant_mono_S29 (x : H.Carrier) {A A' : ℝ} (hle : A ≤ A')
     fun p hp => (hcore p hp).trans (ENNReal.ofReal_le_ofReal hle),
     fun i q => (hcusp i q).trans (ENNReal.ofReal_le_ofReal (by linarith))⟩
 
-/-- **G1 (level form).** For any level `S ≥ 2` with `n/2 + A + 1 ≤ S` and `S + A + 201 ≤ n`:
-`closedBall (x, n/2) ⊆ int C(S)`, `C(S) ⊆ closedBall (x, n-1)`, and the base cusp up to height
-`S + 200` (the depth-200 collar of the level-`S` truncation) lies in `closedBall (x, n-1)`. -/
 theorem truncation_ball_sandwich_level_S29 (x : H.Carrier) {A : ℝ} (hA0 : 0 ≤ A)
     (hxA : ∀ i, x ∉ T.cuspMap i '' {q : CuspHalfSpace | A < q.2.val 0})
     (hcore : ∀ p ∈ range T.inclusion, riemannianEDistOf H.metric x p ≤ ENNReal.ofReal A)
@@ -94,7 +88,6 @@ theorem truncation_ball_sandwich_level_S29 (x : H.Carrier) {A : ℝ} (hA0 : 0 �
     change riemannianEDistOf H.metric x (T.cuspMap i q) ≤ ENNReal.ofReal (n - 1)
     exact (hcusp i q).trans (ENNReal.ofReal_le_ofReal (by linarith))
 
-/-- **G1.** Explicit choice `S_n = n/2 + A + 1` for `n ≥ 4A + 404`. -/
 theorem truncation_ball_sandwich_S29 (x : H.Carrier) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ n : ℝ, 4 * A + 404 ≤ n → ∃ hS : 2 ≤ levelOf_S29 A n,
       riemannianClosedBallOf H.metric x (n / 2) ⊆
@@ -108,4 +101,4 @@ theorem truncation_ball_sandwich_S29 (x : H.Carrier) :
   exact ⟨hS, truncation_ball_sandwich_level_S29 T x hA0 hxA hcore hcusp hS
     (by unfold levelOf_S29; linarith) (by unfold levelOf_S29; linarith)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

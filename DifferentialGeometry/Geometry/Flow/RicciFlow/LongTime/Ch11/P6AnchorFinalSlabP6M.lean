@@ -1,46 +1,30 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorSelectionP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeFinalP6M
 
-/-!
-# SLT 的 `hnc` / `hW` / `hgrad`（final-slab 情形）⇐ `Pre841` κ / selection（O-CH11-P6ANCH G3g，`_P6M`）
-
-event 版 `P6AnchorKappaP6M`（`hnc_window_of_tracedKappa_P6M`）与 `P6AnchorSelectionP6M`
-（`hW_of_selection_P6M`、`hgrad_of_selection_P6M`）的 final-slab 对应。坏点 `σ n = t n` 落在 final slab
-（`time (Fin.last _) < t n`），SLT adapter-q `hanchor0_of_closure_data_window_q_P6M` 的数据取
-`H n := (K n).prefixAt (Fin.last _)`、`G n := ((K n).finalSlab _).restrictIncoming le_rfl _ le_rfl`、
-`s n := (K n).horizon`。与 event 版的差别只在 last stage 的识别：
-* `activeStage τ = Fin.last _`（`time (Fin.last _) ≤ τ`，`stageDomain` 的 last 分支 `Icc`）；
-* `stageMetric (Fin.last _) v = (K.finalSlab hfin).flow.base.metric v`（`stageMetric_last_of_lt`），
-  与 `restrictIncoming` 的度量定义等；
-* `hnc` 经 final 版桥 `tested_noncollapse_final_P6M`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-- 首末 stage 指标相等时的单点 trace（trace 点 `HEq` 端点）。 -/
 private theorem exists_trace_of_stage_eq_fs_P6M (H : ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
   exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
 
-/-- final slab 内（`time (Fin.last _) ≤ τ`）时刻的 `activeStage` 是 last stage。 -/
 private theorem activeStage_eq_last_fs_P6M (K : RetainedCoreHistory.{u})
     (τ : Icc (0 : ℝ) K.toHistory.horizon) (h1 : K.time (Fin.last K.eventCount) ≤ τ) :
     K.toHistory.activeStage τ = Fin.last K.eventCount :=
@@ -48,7 +32,6 @@ private theorem activeStage_eq_last_fs_P6M (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_last] using
       (show (τ : ℝ) ∈ Icc (K.time (Fin.last K.eventCount)) K.horizon from ⟨h1, τ.2.2⟩))
 
-/-- 球成员：final slab incoming 度量 → `stageMetric m`（`m = Fin.last _`，`HEq` 搬运）。 -/
 private theorem mem_ball_final_fs_P6M (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -64,7 +47,6 @@ private theorem mem_ball_final_fs_P6M (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   exact h
 
-/-- 标量 `stageMetric m` ↔ final slab incoming（`m = Fin.last _`）。 -/
 private theorem scalar_final_fs_P6M (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -78,7 +60,6 @@ private theorem scalar_final_fs_P6M (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   rfl
 
-/-- witness `stageMetric m` → final slab incoming（`m = Fin.last _`）。 -/
 private theorem witness_final_fs_P6M (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -94,9 +75,6 @@ private theorem witness_final_fs_P6M (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
   exact h
 
-/-- **`_P6M`（单 history，final slab）**：K 层 trace-local κ（基点 `(σ, y)`、半径 `Rad`、深度 `θ`、
-`r'' ≤ ρ`）⇒ final 版桥 `tested_noncollapse_final_P6M` 所需的 K 层窗口 tested κ
-（`U = B_G(t)(yG, Rad)`、`a = t − θ`）。 -/
 theorem tested_kappa_window_final_P6M (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -153,9 +131,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **`_P6M`（序列 `hnc`，窗口形，final slab）**：K 层 trace-local κ（`hkappa`，`ρnc`）⇒ adapter-q
-`hanchor0_of_closure_data_window_q_P6M` 的窗口 `hnc`（`H n := (K n).prefixAt (Fin.last _)`、
-`G n := ((K n).finalSlab _).restrictIncoming le_rfl _ le_rfl`、`s n := (K n).horizon`、`ρ := ρnc`）。 -/
 theorem hnc_window_final_P6M
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -231,8 +206,6 @@ theorem hnc_window_final_P6M
   have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le
   linarith
 
-/-- **`_P6M`（selection ⇒ SLT 终端 `hW`，final slab，阈值 `4R`）**：L11 + last stage 识别 ⇒
-adapter-q 的 `hW`（final slab incoming 形，witness 常数 = selection 的 `C1' C2'`）。 -/
 theorem hW_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -297,8 +270,6 @@ theorem hW_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   rw [hσ n] at hw
   exact hw
 
-/-- **`_P6M`（selection ⇒ SLT 窗口 `hgrad`，final slab，阈值 `4R`）**：L9（窗口时刻与基点同在 final
-slab ⇒ 单点 trace）+ witness `gradient` 字段 ⇒ adapter-q 的 `hgrad`（`Cgrad = C2'.toNNReal`）。 -/
 theorem hgrad_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -408,4 +379,4 @@ theorem hgrad_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

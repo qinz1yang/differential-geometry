@@ -4,52 +4,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SurgerySupplie
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaNoEventWindowC11Q3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialLargerBallAccuracyPortC11P
 
-/-!
-# R1 打包三件套（O-CH11-FINEPACK G1，后缀 `_C11Q6`）
-
-FINECAP gap（`docs/geometrization/chapter8/gap-C11-finecap-hact-20261007.md`）的 R1 路线：astra retention
-`PreparedSpatialStepRetention` 的 `fineRecords` 按块给出 fine tuple 上带 canonical window 的 static caps，
-要把它们变成 κ 线的 cap 供给（K3 的 `FineCapRealization_C11Q5`、`EventNodeData_C11Q4` /
-`UREBlockNodeData_C11Q4` 的 cap 子句）。设计见 `build-logs/resume/state-O-CH11-FINEPACK.md` G0。
-
-* **translate 保持**：`translate_presented_static_cap_scale_C11Q6`（`neck.scale`）、
-  `translate_presented_static_cap_capPoint_C11Q6`（`inclusion ∘ witness.cap`）；底层是两条 HEq 引理
-  （terminal open 相等 + 度量 HEq ⇒ 字段相等）。event 层 R1：`fineCapRealization_of_retention_C11Q6`——
-  retention 的粗 static cap（`translate ∘ restrictModelWindow`，即 `full_records` 的形）在 fine tuple 上有
-  fine realization。
-* **raw ⇒ cap 子句**：`fineCapRealization_of_raw_C11Q6`（K3 形，sameCap + mono）、
-  `uniformCaps_of_raw_C11Q6`（`EventNodeData_C11Q4` 的 uniform 族子句逐字形）、`blockCaps_of_raw_C11Q6`
-  （`UREBlockNodeData_C11Q4` 的逐 boundary 子句逐字形）。raw 来自 astra
-  `PreparedSpatialChain.exists_surgery_with_retained_raw_caps` 的 block 子句。
-* **对角支配**：`joinRequest_C11Q6`（`(ε, D, m, δ)` 的 join）及两侧支配；`k3Request_C11Q6`（K3 常数
-  `(δ₀, ε₀, R₀, m₀)` 转请求形）。
-* **A-guard**：`diagonalLargerBallAccuracy_eq_C11Q6`（astra 的 α 与 `diagonalAccuracy_C11S q.delta`
-  逐点相等）
-  ⇒ `lt_of_accuracyGuard_C11Q6`（窗口 event 的 guard 给 `A < 12·3^m`）；level 单调
-  `cutoffBarrierConst_mono_C11Q6`。
-* **策略 tower**：`tower_of_blockSteps_policy_C11Q6`（`tower_of_blockSteps_pred_C11GT` 同证明，谓词看
-  `X ℓ req`，所以请求可依赖 lookahead 的 `rNext`——"nr 先定、再定请求"）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. translate 保持 -/
-
 section Translate
 
-/-- terminal open 相等、度量 HEq、精度 / 阶相等时，HEq 的 normalized neck 有相同尺度。 -/
 theorem normalizedNeck_scale_eq_of_heq_C11Q6 {P : OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
@@ -61,7 +31,6 @@ theorem normalizedNeck_scale_eq_of_heq_C11Q6 {P : OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hN
   rfl
 
-/-- 同上条件下，HEq 的 witness 与 inclusion 给出同一实际帽点 `inclusion (witness.cap z)`。 -/
 theorem capPoint_eq_of_heq_C11Q6 {P Q : OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
@@ -78,7 +47,6 @@ theorem capPoint_eq_of_heq_C11Q6 {P Q : OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hf
   rfl
 
-/-- 平移 event 的 terminal 度量与原 terminal 度量 HEq（沿 `translated_terminal_open` 的 cast）。 -/
 theorem translate_terminal_metric_heq_C11Q6 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     HEq (translate_retained_event E c).terminal.metric E.terminal.metric := by
@@ -93,7 +61,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
   {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
 
-/-- **translate 保 neck 尺度**。 -/
 theorem translate_presented_static_cap_scale_C11Q6
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) :
     (translate_presented_static_cap E c S).neck.scale = S.neck.scale := by
@@ -101,7 +68,6 @@ theorem translate_presented_static_cap_scale_C11Q6
   exact normalizedNeck_scale_eq_of_heq_C11Q6 (translated_terminal_open E.incoming c)
     (translate_terminal_metric_heq_C11Q6 E c) hδ hk hN
 
-/-- **translate 保实际帽点** `inclusion ∘ witness.cap`。 -/
 theorem translate_presented_static_cap_capPoint_C11Q6
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) (z : ThreeBall) :
     (translate_presented_static_cap E c S).inclusion
@@ -113,9 +79,6 @@ theorem translate_presented_static_cap_capPoint_C11Q6
 
 end Translate
 
-/-- **event 层 R1**：retention 的粗 static cap（`full_records` 的形 `translate ∘ restrictModelWindow`）在
-fine tuple `(W.fineParameters.modelRadius, modelOrder, modelAccuracy)` 上有 fine realization——取同一平移下的
-fine static cap 作 `S'`（canonical 由 `translate_presented_static_cap_canonical`，同尺度 / 同帽点由 §1）。 -/
 theorem fineCapRealization_of_retention_C11Q6 {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext : ℝ}
     {L : PreparedSpatialState pBase C P g E B} {R : PreparedSpatialState pBase C P g B Bnext}
@@ -146,15 +109,11 @@ theorem fineCapRealization_of_retention_C11Q6 {pBase : CutoffParameters}
     (translate_presented_static_cap_canonical _ _ _ (W.fineWindows i b)) (h2.trans h1.symm)
     (fun z => (hc2 z).trans (hc1 z).symm)
 
-/-! ## 2. raw ⇒ cap 子句 -/
-
 section Raw
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold}
 
-/-- **K3 形**：同 event 的 raw cap（fine tuple `(Df, mf, εf)`、canonical、同尺度、同帽点）支配请求
-`(R₀, m₀, ε₀)` ⇒ 粗 static cap `S` 在请求上有 fine realization。 -/
 theorem fineCapRealization_of_raw_C11Q6 {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) {Df εf : ℝ} {mf : ℕ}
     (raw : E.PresentedStaticCap fixed Df mf εf b) (hcan : raw.hasCanonicalWindow)
@@ -165,8 +124,6 @@ theorem fineCapRealization_of_raw_C11Q6 {D ε : ℝ} {m : ℕ} {b : E.RetainedBo
   (fineCapRealization_of_sameCap_C11Q5 S raw hcan hscale hcap).mono
     (StandardCap.transitionEnd_pos.trans hR₀) hD (by linarith) hm hε
 
-/-- **event node 形**（`EventNodeData_C11Q4` 的 cap 子句逐字形）：每个 retained boundary 有同一 fine tuple
-`(Df, mf, εf)` 上的 canonical raw cap（与粗 static cap 同尺度），且该 tuple 支配请求 `req` ⇒ uniform 族。 -/
 theorem uniformCaps_of_raw_C11Q6 {D₀ ε₀ : ℝ} {m₀ : ℕ}
     (S₀ : ∀ c : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D₀ m₀ ε₀ c)
     {Df εf : ℝ} {mf : ℕ}
@@ -180,7 +137,6 @@ theorem uniformCaps_of_raw_C11Q6 {D₀ ε₀ : ℝ} {m₀ : ℕ}
   choose raw hcan hsc using hraw
   exact ⟨Df, εf, mf, raw, hD, hm, hε, hcan, hsc⟩
 
-/-- **URE node 形**（`UREBlockNodeData_C11Q4` 的逐 boundary cap 子句逐字形）。 -/
 theorem blockCaps_of_raw_C11Q6 {D₀ ε₀ : ℝ} {m₀ : ℕ}
     (S₀ : ∀ c : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D₀ m₀ ε₀ c)
     {Df εf : ℝ} {mf : ℕ}
@@ -197,13 +153,9 @@ theorem blockCaps_of_raw_C11Q6 {D₀ ε₀ : ℝ} {m₀ : ℕ}
 
 end Raw
 
-/-! ## 3. 请求的 join 与支配 -/
-
-/-- 两个请求 `(ε, D, m, δ)` 的 join（更强者）：精度 / δ 取 min，半径 / 阶取 max。 -/
 def joinRequest_C11Q6 (r₁ r₂ : ℝ × ℝ × ℕ × ℝ) : ℝ × ℝ × ℕ × ℝ :=
   (min r₁.1 r₂.1, max r₁.2.1 r₂.2.1, max r₁.2.2.1 r₂.2.2.1, min r₁.2.2.2 r₂.2.2.2)
 
-/-- K3 常数 `(δ₀, ε₀, R₀, m₀)` 转成请求形 `(ε₀, R₀, m₀, δ₀)`。 -/
 def k3Request_C11Q6 (c : ℝ × ℝ × ℝ × ℕ) : ℝ × ℝ × ℕ × ℝ :=
   (c.2.1, c.2.2.1, c.2.2.2, c.1)
 
@@ -224,10 +176,6 @@ theorem joinRequest_pos_C11Q6 {r₁ r₂ : ℝ × ℝ × ℕ × ℝ} (h₁ : 0 <
     0 < (joinRequest_C11Q6 r₁ r₂).1 ∧ 0 < (joinRequest_C11Q6 r₁ r₂).2.2.2 :=
   ⟨lt_min h₁.1 h₂.1, lt_min h₁.2 h₂.2⟩
 
-/-! ## 4. A-guard 与 level 单调 -/
-
-/-- astra 的 `S.diagonalLargerBallAccuracy` 与 `diagonalAccuracy_C11S q.delta` 逐点相等（只要
-`q.delta = diag.delta` on `[0, ∞)`，即 raw caps 定理的对角等式）。 -/
 theorem diagonalLargerBallAccuracy_eq_C11Q6 {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
@@ -237,8 +185,6 @@ theorem diagonalLargerBallAccuracy_eq_C11Q6 {pBase : CutoffParameters}
   unfold PreparedSpatialChain.diagonalLargerBallAccuracy diagonalAccuracy_C11S
   rw [hq _ (le_max_left 0 _)]
 
-/-- **A-guard**：m-i 子句的 `q.delta s < S.diagonalLargerBallAccuracy A s → A < 12·3^m` 在 κ 线的
-`α = diagonalAccuracy_C11S q.delta` 下的形。 -/
 theorem lt_of_accuracyGuard_C11Q6 {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
@@ -250,9 +196,6 @@ theorem lt_of_accuracyGuard_C11Q6 {pBase : CutoffParameters}
     (hguard : q.delta s < diagonalAccuracy_C11S q.delta A s) : A < 12 * (3 : ℝ) ^ m :=
   hguardS A hA (by rwa [diagonalLargerBallAccuracy_eq_C11Q6 S q hq])
 
-/-- level 单调：`cutoffBarrierConst_C11Q3`（`= SingularBarrier.bound (2A + c)`，
-`bound D = 76800 + 640D + D²`）
-在 `A ≥ 0` 上单调。 -/
 theorem cutoffBarrierConst_mono_C11Q6 {A A' : ℝ} (hA : 0 ≤ A) (hAA : A ≤ A') :
     cutoffBarrierConst_C11Q3 A ≤ cutoffBarrierConst_C11Q3 A' := by
   unfold cutoffBarrierConst_C11Q3 DifferentialGeometry.Analysis.SingularBarrier.bound
@@ -260,14 +203,9 @@ theorem cutoffBarrierConst_mono_C11Q6 {A A' : ℝ} (hA : 0 ≤ A) (hAA : A ≤ A
     positivity
   nlinarith
 
-/-! ## 5. 策略 tower -/
-
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- **策略 tower**：`tower_of_blockSteps_pred_C11GT` 同证明，但谓词 `Q j X ℓ req` 看块状态与 lookahead，
-所以块请求可依赖 `ℓ.rNext`（= 下一块半径，先于请求选定）。多交 `∀ j, Q j (T.block j) (T.lookahead j)
-(T.request j)`。 -/
 theorem tower_of_blockSteps_policy_C11Q6 {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (Q : ∀ j (X : BlockState_C11W pBase C P g j), BlockLookahead_C11W X → BlockRequest_C11W →
       Prop)
@@ -309,24 +247,4 @@ theorem tower_of_blockSteps_policy_C11Q6 {Cdist : ℝ≥0} {cMax Dstar εReserve
            initial_history := hhist
            initial_radius_le := hrad }, rfl, fun n => (req_spec n (chain n)).2⟩
 
-/-! ## 6. consumer -/
-
-/-- **consumer**：retention 的粗 static cap 的 fine realization 在任一被 fine tuple 支配的 K3 请求上成立
-（event 层 R1 ∘ mono）。 -/
-example {E B Bnext : ℝ} {L : PreparedSpatialState pBase C P g E B}
-    {R : PreparedSpatialState pBase C P g B Bnext} {d eta εcut Dcut : ℝ} {mcut : ℕ}
-    (W : PreparedSpatialStepRetention L R d eta εcut Dcut mcut) (i : Fin R.native.eventCount)
-    (b : (R.native.toHistory.event i).RetainedBoundaryIndex) (c : ℝ × ℝ × ℝ × ℕ)
-    (hR : StandardCap.transitionEnd < c.2.2.1) (hD : c.2.2.1 ≤ Dcut) (hm : c.2.2.2 ≤ mcut)
-    (hε : εcut ≤ c.2.1) :
-    FineCapRealization_C11Q5
-      (translate_presented_static_cap (R.native.coreEvent i) R.shift
-        (((W.fineRecords i).restrictModelWindow (W.fineWindows i)
-          L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b))
-      (k3Request_C11Q6 c).2.1 (k3Request_C11Q6 c).2.2.1 (k3Request_C11Q6 c).1 :=
-  (fineCapRealization_of_retention_C11Q6 W i b).mono
-    (StandardCap.transitionEnd_pos.trans hR) (hD.trans W.fine_radius) (by
-      change StandardCap.transitionEnd < c.2.2.1 + 1
-      linarith) (hm.trans W.fine_order) (W.fine_accuracy.trans hε)
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

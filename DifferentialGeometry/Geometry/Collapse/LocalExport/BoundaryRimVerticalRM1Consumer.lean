@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVerticalRM1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRestBC2
 
-/-!
-# Consumer of G2 (lane S-RIM81): BCF02's `hG6` with `hV` and `hF` produced
-
-`bcf02_pieces_of_rest_BC2` (S-BCF02) takes the four atomic inclusions `hX1`, `hV`, `hF`, `hsat`. On
-the actual chain `hV` and `hF` are now theorems (`verticalFace_subset_remainder_RM1`,
-`remainder_inter_frontier_subset_RM1`), so `hG6` needs only `hX1` (a theorem of S-BCF02:
-`remainder_subset_source_BC2`) and `hsat`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF02's `hG6` from `hX1` and `hsat` alone** (`hV`, `hF` are `_RM1` theorems). -/
 theorem bcf02_pieces_of_hX1_hsat_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (er : BoundaryRelativeEdgeRestrictionV2 Kc) (hX1 : Kc.remainder ⊆ Bs.source 0)

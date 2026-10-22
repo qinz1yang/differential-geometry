@@ -1,27 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldFinal
 
-/-!
-# Pants blocks are `H² × ℝ`, unconditionally
-
-Chapter 6, packet K16c with K16f. Lane K16f proved the named input `PantsQuotientDiffeo` as
-`pantsQuotientDiffeo` (`Seifert/PantsFoldFinal.lean`). Feeding it to the consumers of
-`Seifert/PantsBlockGeometry.lean` gives the pants geometries without hypothesis: the interior
-identification `pantsCircleInteriorDiffeo'` of the product pants carrier with `PantsQuotient`, the
-geometry `productPantsInteriorGeometry'`, its transport `ProductFibredPiece.pantsInteriorGeometry'`
-to any product-fibred piece over a `PlanarBase 3`, and `pantsBlockInteriorGeometry'` on the
-unfilled pants piece of a Seifert block with `d.k = 3`, all of model `.hyperbolicProduct`.
--/
-
 set_option autoImplicit false
 
 universe u
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def pantsCircleInteriorDiffeo' :
     pantsCircleCarrier.{u}.pieceInterior ⊤ ≃ₘ⟮pantsCircleCarrier.{u}.model, 𝓡 3⟯
@@ -80,4 +68,4 @@ theorem pantsBlockInteriorGeometry'_model {W : CompactCarrier.{u}} {d : SeifertD
     (pantsBlockInteriorGeometry' B hk).model = ThurstonModel.hyperbolicProduct :=
   pantsBlockInteriorGeometry_model B hk pantsQuotientDiffeo
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -4,25 +4,6 @@ import Mathlib.GroupTheory.Archimedean
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Algebra.Module.ZLattice.Basic
 
-/-!
-# Glide reflections of a plane lattice: the affine glide–lattice normal form
-
-Lane LFR54-Q0, group G3 (lattice algebra; the form frozen by external review 41, §5.3). Let `E`
-be a two-dimensional real inner product space, `Λ ⊆ E` a discrete full-rank `ℤ`-lattice and
-`σ z = A z + b` with `A` orthogonal, `A Λ ⊆ Λ`, `A² = 1`, `det A < 0`, `A b + b ∈ Λ` (so `σ²` is a
-lattice translation) and `σ` free MODULO `Λ`: `A z + b - z ∉ Λ` for every `z`. Then
-(`exists_glide_lattice_normal_form`) `Λ = ℤ u ⊕ ℤ v` for an orthogonal pair `u, v` with
-`A u = u`, `A v = -v`, and `A q + b - q = (j + ½) u` for some `q` and some integer `j`.
-
-The proof is the projection argument of §5.4: `P₊ λ = ⟪u₀, λ⟫ u₀` lies in `½ (Λ ∩ E₊)`, freeness
-is `P₊ b ∉ P₊ Λ`, and with `2 P₊ b ∈ Λ ∩ E₊` this forces `P₊ Λ = Λ ∩ E₊` and the splitting
-`Λ = (Λ ∩ E₊) ⊕ (Λ ∩ E₋)`; the two line lattices are cyclic
-(`AddSubgroup.cyclic_of_isolated_zero`, `exists_pos_mem_iff_of_isolated_zero`).
-
-`glide_free_plane_not_free_quotient` is the negative test of §5.5: fixed-point freeness in the
-plane does not give freeness on the quotient.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +13,6 @@ open scoped InnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
-/-- A uniformly discrete nonzero additive subgroup of `ℝ` is `ℤ a` for some `a > 0`. -/
 theorem exists_pos_mem_iff_of_isolated_zero (P : AddSubgroup ℝ) {ε : ℝ} (hε : 0 < ε)
     (hdisc : ∀ t ∈ P, |t| < ε → t = 0) {t₀ : ℝ} (ht₀ : t₀ ∈ P) (ht₀0 : t₀ ≠ 0) :
     ∃ a : ℝ, 0 < a ∧ ∀ t, t ∈ P ↔ ∃ m : ℤ, t = m * a := by
@@ -65,7 +45,6 @@ section Plane
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- In a two-dimensional inner product space, an orthonormal pair decomposes every vector. -/
 theorem eq_inner_smul_add_inner_smul_of_orthonormal (hV : finrank ℝ V = 2) {u w : V}
     (hu : ‖u‖ = 1) (hw : ‖w‖ = 1) (huw : ⟪u, w⟫_ℝ = 0) (v : V) :
     v = ⟪u, v⟫_ℝ • u + ⟪w, v⟫_ℝ • w := by
@@ -82,16 +61,6 @@ theorem eq_inner_smul_add_inner_smul_of_orthonormal (hV : finrank ℝ V = 2) {u 
   simp only [bo, OrthonormalBasis.coe_mk, Matrix.cons_val_zero, Matrix.cons_val_one] at h
   exact h.symm
 
-/-- **Affine glide–lattice normal form** (review 41, §5.3). Let `Λ` be a discrete full-rank
-lattice of a two-dimensional inner product space `E`, `A` an orthogonal involution with
-`A Λ ⊆ Λ` and `det A < 0`, and `b` with `A b + b ∈ Λ` such that `z ↦ A z + b` has no fixed point
-modulo `Λ`. Then `Λ = ℤ u ⊕ ℤ v` for an orthogonal pair with `A u = u`, `A v = -v`, and
-`A q + b - q = (j + ½) u` for some `q` and some integer `j`.
-
-Proof (§5.4): `u` spans `ℤ`-generator of `Λ ∩ E₊`; every `λ + A λ = 2 P₊ λ` lies in `Λ ∩ E₊`, so
-`P₊ Λ ⊆ ½ ℤ u`; freeness says `P₊ b ∉ P₊ Λ` (the `E₋`-component of `A z + b - z` is arbitrary),
-which together with `2 P₊ b ∈ ℤ u` forces `P₊ b ∈ (ℤ + ½) u` and `P₊ Λ = ℤ u`; then
-`P₋ λ = λ - P₊ λ ∈ Λ ∩ E₋ = ℤ v`. -/
 theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodule ℤ V)
     [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (A : V ≃ₗᵢ[ℝ] V) (b : V) (hAΛ : ∀ l ∈ Λ, A l ∈ Λ) (hA2 : ∀ z, A (A z) = z)
@@ -100,7 +69,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
     ∃ (u v q : V) (j : ℤ), LinearIndependent ℝ ![u, v] ∧ ⟪u, v⟫_ℝ = 0 ∧
       (∀ z, z ∈ Λ ↔ ∃ m n : ℤ, z = m • u + n • v) ∧ A u = u ∧ A v = -v ∧
       A q + b - q = ((j : ℝ) + 1 / 2) • u := by
-  -- uniform discreteness
   obtain ⟨ε, hε, hdisc0⟩ := Metric.isOpen_singleton_iff.mp (isOpen_discrete ({0} : Set Λ))
   have hdisc : ∀ l ∈ Λ, ‖l‖ < ε → l = 0 := fun l hl hlt => by
     have h := hdisc0 ⟨l, hl⟩ (by rw [dist_zero_right]; exact hlt)
@@ -111,7 +79,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
     have hid : (A.toLinearEquiv : V →ₗ[ℝ] V) = LinearMap.id := LinearMap.ext hcon
     rw [hid, LinearMap.det_id] at hdet
     exact absurd hdet (by norm_num)
-  -- the axis
   have hnotneg : ∃ x, x + A x ≠ 0 := by
     by_contra hcon
     push Not at hcon
@@ -142,7 +109,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
     rw [hLu, hLw, inner_neg_right] at h
     linarith
   have hdec := eq_inner_smul_add_inner_smul_of_orthonormal hV hu hw huw
-  -- `A` in the frame `(u, w)`
   have hLv : ∀ v, A v = ⟪u, v⟫_ℝ • u - ⟪w, v⟫_ℝ • w := fun v => by
     conv_lhs => rw [hdec v]
     rw [map_add, LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, hLu, hLw, smul_neg,
@@ -162,7 +128,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
   obtain ⟨β, hβ⟩ : ∃ β : ℝ, β = ⟪u, b⟫_ℝ := ⟨_, rfl⟩
   obtain ⟨γ, hγ⟩ : ∃ γ : ℝ, γ = ⟪w, b⟫_ℝ := ⟨_, rfl⟩
   have hbdec : b = β • u + γ • w := by rw [hβ, hγ]; exact hdec b
-  -- freeness along the normal line: `P₊ b ∉ P₊ Λ`
   have hfree' : ∀ t : ℝ, β • u + t • w ∉ Λ := by
     intro t ht
     apply hfree (((γ - t) / 2) • w)
@@ -174,7 +139,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
       abel
     rw [h]
     exact ht
-  -- the two line subgroups `Λ ∩ E₊`, `Λ ∩ E₋`
   let Pu : AddSubgroup ℝ := Λ.toAddSubgroup.comap (LinearMap.toSpanSingleton ℝ V u).toAddMonoidHom
   let Pw : AddSubgroup ℝ := Λ.toAddSubgroup.comap (LinearMap.toSpanSingleton ℝ V w).toAddMonoidHom
   have hPu : ∀ t, t ∈ Pu ↔ t • u ∈ Λ := fun t => Iff.rfl
@@ -203,7 +167,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
     exact Λ.zero_mem
   obtain ⟨a, ha, hPu_iff⟩ :=
     exists_pos_mem_iff_of_isolated_zero Pu hε hdiscu h2β (mul_ne_zero two_ne_zero hβ0)
-  -- full rank: a lattice point off the axis
   have hl₀ : ∃ l ∈ Λ, ⟪w, l⟫_ℝ ≠ 0 := by
     by_contra hcon
     push Not at hcon
@@ -221,7 +184,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
     exact Λ.sub_mem hl₀ (hAΛ l₀ hl₀)
   obtain ⟨d, hd, hPw_iff⟩ :=
     exists_pos_mem_iff_of_isolated_zero Pw hε hdiscw h2w (mul_ne_zero two_ne_zero hl₀w)
-  -- parity: `P₊ b ∈ (ℤ + ½) a u`
   obtain ⟨m₀, hm₀⟩ := (hPu_iff _).mp h2β
   have hodd : ∀ j : ℤ, β ≠ j * a := by
     intro j hj
@@ -239,7 +201,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
       rw [hj] at hm₀
       push_cast at hm₀
       linarith
-  -- `P₊ Λ = ℤ a u` and `P₋ Λ = ℤ d w`
   have hcoordu : ∀ l ∈ Λ, ∃ m : ℤ, ⟪u, l⟫_ℝ = m * a := by
     intro l hl
     have h2 : 2 * ⟪u, l⟫_ℝ ∈ Pu := by
@@ -277,7 +238,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
         calc l - ⟪u, l⟫_ℝ • u = (⟪u, l⟫_ℝ • u + ⟪w, l⟫_ℝ • w) - ⟪u, l⟫_ℝ • u := by rw [← hl']
           _ = ⟪w, l⟫_ℝ • w := by abel] at h
     exact (hPw_iff _).mp ((hPw _).mpr hw')
-  -- the normal form
   have hau : a • u ∈ Λ := (hPu _).mp ((hPu_iff _).mpr ⟨1, by rw [Int.cast_one, one_mul]⟩)
   have hdw : d • w ∈ Λ := (hPw _).mp ((hPw_iff _).mpr ⟨1, by rw [Int.cast_one, one_mul]⟩)
   refine ⟨a • u, d • w, (γ / 2) • w, k, ?_, ?_, fun z => ⟨fun hz => ?_, ?_⟩, ?_, ?_, ?_⟩
@@ -309,10 +269,6 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
 
 end Plane
 
-/-- **Negative test (review 41, §5.5).** For `Λ = ℤ (1, 0) + ℤ (½, 1)`, `A = diag (1, -1)` and
-`b = (½, 0)`: `A Λ ⊆ Λ`, `A b + b ∈ Λ`, and `z ↦ A z + b` has no fixed point in the plane, but it
-has one modulo `Λ`: `A z + b - z ∈ Λ` at `z = (0, -½)`. So the freeness hypothesis of
-`exists_glide_lattice_normal_form` cannot be weakened to plane fixed-point freeness. -/
 theorem glide_free_plane_not_free_quotient :
     let Λ : Submodule ℤ (ℝ × ℝ) := Submodule.span ℤ {((1 : ℝ), (0 : ℝ)), ((1 / 2 : ℝ), (1 : ℝ))}
     let A : ℝ × ℝ → ℝ × ℝ := fun z => (z.1, -z.2)

@@ -1,33 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsE
 
-/-!
-# EDP-E's numeric hypotheses at the register (one lemma) and the rows' rim rank
-
-Lane C14-REG-CHAIN, G7 part c (review 66 D66-8: the rows read EDP02–EDP06 on the chain's final map;
-"闭链各行在 register 的 stage 数据上成立"). Lane C14-EDP-E's chain theorems
-(`Gaf02Chain.edge_height_EH_EDPE`, `edge_homotopy_conorm_EDPE`, `edge_trace_EDPE`,
-`edge_vertical_rank_EDPE`) carry the numeric hypotheses `0 ≤ c_w(1)`, `Σ₁ ≤ ε₁/10⁴`,
-`c₃ < 10⁻⁵`, `C_ρ^chainΛΔ < 10⁻⁶`, `0 ≤ ε < 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`. At every register of
-a strategy below `closedStrategyCompleteV4C` (with PR10's binding) they are ALL consequences of the
-register's own choices:
-
-* `ClosedRegisterV4.collar_le_RGC`: `γc < 1/100` (TCP01's Gram cap in `circleUp`) and
-  `βc < 10⁻⁵` (`3βc < β₂ < 10⁻⁶`);
-* `ClosedRegisterV4.eps_lt_RGC`: `ε < γc/2000 < 1` (the scale budget);
-* `ClosedRegisterV4.edpE_numerics_RGC`: the nine hypotheses at the chain parameters of the
-  register (`c_w = stageCwAt_V4C R.stage`, `Σ = R.stage.Sig`, `Ξ_j = Ξ_j(Γ_j)`, `c = R.stage.c`);
-* consumer `ClosedChainERowsSource_RGC.rim_rank_RGC`: EDP05's face rank for the rows' source at the
-  register — at every rim point `T = 4Δ` of the edge buffer (`|g| < 4Δ`), the pair `(g, T)` of the
-  rows' final edge coordinate and height is a submersion.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,8 +22,6 @@ namespace ClosedRegisterV4
 
 variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
 
-/-- The collar parameters at a register below the complete strategy: `0 < γc < 1/100` (TCP01's
-Gram cap on `circleUp`) and `βc < 10⁻⁵` (`3βc < β₂ < 10⁻⁶`). -/
 theorem collar_le_RGC
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
@@ -59,7 +36,6 @@ theorem collar_le_RGC
   norm_num at h6 ⊢
   linarith only [h3, h6]
 
-/-- `ε < γc/2000 < 1` at a register below the complete strategy (the scale budget). -/
 theorem eps_lt_RGC
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
@@ -76,7 +52,6 @@ theorem eps_lt_RGC
   have hγc := (collar_le_RGC (K := K) (T := T) hT R).2.1
   constructor <;> linarith only [hb, hΔΛ, hsq, hε, hγc]
 
-/-- **EDP-E's nine numeric hypotheses at the register** (see the module header). -/
 theorem edpE_numerics_RGC
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
@@ -103,10 +78,6 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- **EDP05's face rank for the rows' source at the register** (consumer): at every edge centre
-`j` and every point `p` of the edge buffer with `|g_j(p)| < 4Δ` on the rim `T(p) = 4Δ` (`T` the
-rows' height `A/s`, `g_j = u_j(E)/ρ_j` the final edge coordinate), the differential of `(g_j, T)`
-is onto. -/
 theorem rim_rank_RGC
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)

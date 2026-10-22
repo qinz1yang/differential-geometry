@@ -4,27 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TrackedRestric
 
 set_option autoImplicit false
 
-/-!
-# CH12-S93 / G2a: the K-level bootstrap on `[t, 2t]` and the survivor lift from `Strong`
-
-* `weak_bootstrap_S93` : `first_failure_bootstrap_S56` for `Strong := WeakAt (η/2)`, `Weak := WeakAt η` on
-  `[t, 2t]`; the `hclosed` step is `weak_closed_regular_S85` at regular times and the inline binder `hev`
-  at event times (discharged by `weak_closed_event_S93`); `hopen`, `himprove` are inline binders
-  (frozen in DELIVERIES, `[FROZEN] CH12-S93`).
-* `exists_lift_of_surv_S93` : survival at `s` gives a smooth lift `φ` on an open set with tracked values.
-* `defect_clause_of_weak_S93` : `WeakAt` at `r` gives the vector-defect clause of the frozen hWA (v3)
-  at the survivor image of `φ p`.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -72,9 +60,6 @@ theorem exists_lift_of_surv_S93 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obser
     exact ⟨x, hxJ⟩)
   exact ⟨h, φ, hφ, fun p hp => ⟨hφJ p hp, φ p, rfl, hφJ p hp⟩⟩
 
-/-- The vector-defect clause of the frozen hWA (v3): at a time `r` with `WeakAt η r`, the survivor image
-`q = backwardSurvivorMap j0 last h (actS r) _ _ (φ p)` of the lift `φ p` (restricted to the active stage of `r`)
-satisfies `|2 r Ric(V,V) + g_r(V,V)| ≤ η g_r(V,V)`. -/
 theorem defect_clause_of_weak_S93 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η r : ℝ} (hW : WeakAt_S85 K j0 J B η r)
     (last : Fin (K.eventCount + 1)) (hle : j0 ≤ last) (hr1 : j0 ≤ actS_S70 K r)
@@ -95,9 +80,6 @@ theorem actS_eq_activeStage_S93 (K : ObservedHistory.{u}) (r : Icc (0 : ℝ) K.h
   congr 1
   exact Subtype.ext (clampT_val_S70 K r.2)
 
-/-- The window `[t, 2t]` of an observed history sits inside one stage range `[actS t, actS (2t)]`:
-there are `a ≤ t < 2t < b ≤ horizon` with `actS t ≤ actS r ≤ actS (2t)` for all `r ∈ [a, b)` (the `stages`
-datum of the frozen hWA with `first := actS t`, `last := actS (2t)`, `a := time (actS t)`). -/
 theorem window_stages_S93 (K : ObservedHistory.{u}) {t : ℝ} (ht0 : 0 < t) (h2t : 2 * t < K.horizon) :
     ∃ a b : ℝ, a ≤ t ∧ 2 * t < b ∧ b ≤ K.horizon ∧ ∀ r ∈ Icc (0 : ℝ) K.horizon, r ∈ Ico a b →
       actS_S70 K t ≤ actS_S70 K r ∧ actS_S70 K r ≤ actS_S70 K (2 * t) := by
@@ -110,8 +92,6 @@ theorem window_stages_S93 (K : ObservedHistory.{u}) {t : ℝ} (ht0 : 0 < t) (h2t
   · exact actS_mono_S70 K hr h2 h
   · exact (hact r ⟨h.le, hrab.2.le⟩).le
 
-/-- Survival at the start time: if `actS t = j0`, every point of `J '' B` is tracked at time `t` by itself
-(the singleton trace); this is the survival half of `h0 : WeakAt (η/2) t`. -/
 theorem survAt_start_S93 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {t : ℝ} (h : actS_S70 K t = j0) :
     SurvAt_S85 K j0 J B t :=
@@ -119,4 +99,4 @@ theorem survAt_start_S93 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1))
     ⟨J x, ⟨J x, K.mem_backwardSurvivorDomain_self j0 (J x)⟩, rfl,
       K.backwardSurvivorMap_last j0 j0 le_rfl ⟨J x, K.mem_backwardSurvivorDomain_self j0 (J x)⟩⟩)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

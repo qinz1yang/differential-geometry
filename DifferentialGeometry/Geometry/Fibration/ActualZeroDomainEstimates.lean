@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroBlockIsolation
 import DifferentialGeometry.Geometry.Metric.ZeroDomainEstimates
 
-/-!
-# ZSP02's estimates on the zero blocks of the actual original map
-
-Blueprint `master207B.tex`, ZSP02 (`thm:fibration-actual-zero-domains`, B:6374–6479), first two
-paragraphs of the proof, bound to CGP01's actual `𝓔⁰ = F = cgpGlobalMap L Z`. For a zero tag `k`
-the whole zero block of `F` is `(R ζ η e₀, R ζ)` with `R = R_k` the selected zero radius,
-`η = η_k` the actual radial coordinate (`ZeroModelBall.radial`) and `ζ = ζ_k` LC31's annular cutoff
-of it (FC01, `rfl`). The adjusted map `f` (GAF02's `E`, or any intermediate map) carries exactly
-ZSP01's output (ZE): `|J_k(f p - F p)| < δ₀ R_k` for every `p`, `δ₀ < 1/1000`. The scalar
-components are `u = ⟨(J_k f)_vec, e₀⟩` and `v = (J_k f)_mark`.
-
-* `cgpGlobalMap_zeroBlock_GAF2`: the original zero block in coordinates.
-* `zsp02_original_radial` ((ZR)): `v ≥ .9R` forces `ζ_k > .899`; with `u ≤ .4v` also `η_k < .402`;
-  with `u = .4v` also `|η_k − .4| < .002` — at EVERY point of the carrier (remote components
-  included).
-* `zsp02_original_annulus`: on `.3 ≤ η_k < .381` (where `ζ_k = 1`) the adjusted marker exceeds
-  `.999R` and the ratio is below `.4`, with strict slack.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,12 +20,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The first coordinate of the axis vector is the scalar. -/
 theorem planeAxis_apply_zero_GAF2 (t : ℝ) : (planeAxis t : ℝ²) 0 = t := by
   rw [planeAxis_apply]
   simp
 
-/-- A block difference controls both scalar components of the zero block. -/
 theorem abs_block_components_le_GAF2 (w : WithLp 2 (ℝ² × ℝ)) :
     |(w.fst : ℝ²) 0| ≤ ‖w‖ ∧ |w.snd| ≤ ‖w‖ := by
   refine ⟨?_, ?_⟩
@@ -63,7 +42,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- FC01's zero block of `𝓔⁰` in coordinates: `⟨(J_k F)_vec, e₀⟩ = R ζ η` and `(J_k F)_mark = R ζ`. -/
 theorem cgpGlobalMap_zeroBlock_GAF2
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
@@ -84,10 +62,6 @@ theorem cgpGlobalMap_zeroBlock_GAF2
       planeAxis ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p) : ℝ²) 0 = _
   rw [PiLp.smul_apply, planeAxis_apply_zero_GAF2, smul_eq_mul]
 
-/-- **ZSP02 (ZR)** on the actual zero blocks: for every map `f` with ZSP01's (ZE)
-`|J_k(f p - F p)| < δ₀R_k` (`δ₀ < 1/1000`) and every point `p` of the carrier, an adjusted marker
-`v ≥ .9R_k` forces `ζ_k(p) > .899`; with `u ≤ .4v` also `η_k(p) < .402`; with `u = .4v` also
-`|η_k(p) − .4| < .002`. -/
 theorem zsp02_original_radial
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
@@ -114,9 +88,6 @@ theorem zsp02_original_radial
   rw [WithLp.sub_snd, hF2] at hc2
   exact zero_domain_radial_bounds hR hδ₀ (hc1.trans_lt (hZE p)) (hc2.trans_lt (hZE p)) hv9
 
-/-- **ZSP02, the enclosing annulus** on the actual zero blocks: on `.3 ≤ η_k(p) < .381` the
-original annular cutoff is one, and for every `f` with (ZE) the adjusted marker exceeds `.999R_k`
-and the ratio `u/v` is below `.4`. -/
 theorem zsp02_original_annulus
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)

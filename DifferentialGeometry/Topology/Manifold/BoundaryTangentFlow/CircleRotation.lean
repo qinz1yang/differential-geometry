@@ -1,18 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
 
-/-!
-# Integral curves of a lift of the rotation cover the rotation
-
-If `p : M → S¹` is differentiable and the vector field `X` satisfies `dp (X q)` = the velocity of the
-rotation `t ↦ e^{it} p q` at `t = 0`, then along every integral curve `γ` of `X`,
-`p (γ t) = e^{it} p (γ 0)` (`circle_apply_eq_circleExp_mul_of_isMIntegralCurve`).
-
-Proof in `ℂ`: `u (t) = p (γ t)` satisfies `u' = i u` (`mfderiv_coe_rotation`), so `u (t) e^{-it}` is
-constant. The smoothness of `S¹ → ℂ` exists as `GC.GraphManifold.contMDiff_circle_coe`
-(`GraphManifold/CliffordCoordinates.lean:183`); it is re-derived inline from Mathlib's
-`contMDiff_coe_sphere` to keep this general file free of 3-manifold imports.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +9,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold.BoundaryTangentFlow
 
-/-- The rotation velocity at `z ∈ S¹`, seen in `ℂ`, is `i z`. -/
 theorem mfderiv_coe_rotation (z : Circle) :
     mfderiv (𝓡 1) 𝓘(ℝ, ℂ) (fun w : Circle => (w : ℂ)) z
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (fun t : ℝ => Circle.exp t * z) 0 1) = Complex.I * (z : ℂ) := by
@@ -66,7 +52,6 @@ theorem mfderiv_coe_rotation (z : Circle) :
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Integral curves of a rotation lift cover the rotation.** -/
 theorem circle_apply_eq_circleExp_mul_of_isMIntegralCurve {p : M → Circle}
     (hp : MDifferentiable I (𝓡 1) p) {X : (q : M) → TangentSpace I q}
     (hXp : ∀ q, mfderiv I (𝓡 1) p q (X q) =

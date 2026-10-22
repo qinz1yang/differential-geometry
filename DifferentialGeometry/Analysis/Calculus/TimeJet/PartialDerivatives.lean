@@ -28,7 +28,6 @@ theorem contDiffWithinAt_derivWithin_snd {Φ : E × ℝ → F} {U : Set E} {J : 
     (g := fun p : E × ℝ => p.2) (k := fun _ => (1 : ℝ))
     contDiffWithinAt_snd contDiffWithinAt_const hJ hmn hz (fun _ hp => hp.2)
 
-
 theorem deriv_deriv_time_comm_on_open {G : ℝ → ℝ → F} {U V : Set ℝ}
     (hU : IsOpen U) (hV : IsOpen V)
     (hG : ContDiffOn ℝ ∞ (Function.uncurry G) (U ×ˢ V))

@@ -3,34 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBarrierTra
 
 set_option autoImplicit false
 
-/-! # CH12-S114 G1b: the HLOW producer.
-
-`HLOW_S114 F K` is the `HLOW` binder of `hstep_O44` / `hfam_O44` ([FROZEN] CH12-O44), verbatim:
-image-thickness lower bound at fixed radius `R` for a hyperbolic-model datum with the hpi07 inputs.
-Steps: (a) `hTrans_of_curv_O27` + `exists_curvatureRadius_real_S114` (real radius `r ∈ [c₀, √8]`);
-(b) `mapH '' B_H(y, r/2) ⊆ ball(mapH y, r)` (`image_closedBall_subset_ball_of_metric_upper_on_opens`, `L = 3/2 < 2`);
-(c) `image_volume_lower_S100`; (d) `exists_uniform_ball_volume_S114`; (e) `w := (2/3) v / 27`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Image
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {st : ℝ} {acc : ℝ → ℝ}
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
 
-/-- Image of the model ball `B(y, r/2)` lies in the physical ball `B(mp y, r)`, and the model ball has
-volume at most `3/2` times the physical ball volume. -/
 theorem ball_image_volume_lower_S114 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
@@ -95,9 +85,8 @@ theorem ball_image_volume_lower_S114 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t
 
 end Image
 
-/-- **G1.**  The `HLOW` binder of `hstep_O44` / `hfam_O44` ([FROZEN] CH12-O44), proved. -/
 theorem HLOW_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (sH : ℝ) (hsH : 0 < sH) (αH : ℝ → ℝ)
       (ΩH : TopologicalSpace.Opens (ℝ × H.Carrier))
       (mapH : (t : ℝ) → sH ≤ t → H.Carrier → (postStage F.observation t).Carrier),
@@ -163,4 +152,4 @@ theorem HLOW_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
     _ ≤ ENNReal.ofReal (2 / 3) * _ :=
         mul_le_mul' le_rfl ((hvol y hy).trans (MeasureTheory.measure_mono hmono))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

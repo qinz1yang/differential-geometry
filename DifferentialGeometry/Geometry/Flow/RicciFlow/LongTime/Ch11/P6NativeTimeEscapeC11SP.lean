@@ -2,32 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TimeScalarEs
 
 set_option autoImplicit false
 
-/-!
-# native 版 G48（O-CH11-NATIVE-NJ G2，后缀 `_C11SP`）
-
-`native_scalarEscape_of_NJ_C11SP`（PROVISIONAL[hNJ]）= CXSP G48
-`exists_prepared_time_scalar_escape_CXSP` 的 native 孪生：前提 `q.neckRadius (time i) ≤ r i`
-换成 `r i < q.neckRadius (time i)`，escape 步的 jets
-（原由 G46 bounded-ball traced region + `exists_inner_jets_of_traced_region_CXSP` 付）改由 binder `hNJ`
-付。`hNJ` = NJ 的 **G48 槽形**：`Haux` 由 NJ 给（取代 G46 的 `H0`），对每个 `R < Rwide ≤ Rad` 与
-`Qbase` 尺度下 `B_{Qbase}(anchor, Rwide)` 上的标量界 `B`，给出 `B_{Qbase}(anchor, R)` 上 k 阶 jets
-（`HasLocalCurvDerivBound`）。其余证明逐行同 G48；输出的 `m0` 取 `1/2`（G48 下游不用）。
-`hNJ` 的 repair：alive patch = G1 `native_boundedBall_of_SL1_C11SP` + G1b；
-born patch = SL2-c（state §G1）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -43,14 +29,13 @@ private theorem escape_scaled_ball_eq_NJ_C11SP
   have h := riemannianBallOf_scaleMetric Q hQ g x (R / Real.sqrt Q)
   rwa [mul_div_cancel₀ R (Real.sqrt_pos.mpr hQ).ne'] at h
 
-/-- **G2（PROVISIONAL[hNJ]）**：native G48；jets 由 NJ（G48 槽形）付，前提为 native `r < nr`。 -/
 theorem native_scalarEscape_of_NJ_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hNJ :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -96,7 +81,7 @@ theorem native_scalarEscape_of_NJ_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -270,4 +255,4 @@ theorem native_scalarEscape_of_NJ_C11SP
     hradial, hcompact, hcapture, hmetric, fun n => hfinite (f n),
     hdist.comp hf.tendsto_atTop, hescape.comp hf.tendsto_atTop⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

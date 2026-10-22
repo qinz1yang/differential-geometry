@@ -4,37 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Smo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothSurvivorJoins
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.InterleavedJoins
 
-/-!
-# S-CH11-FIX8 port of astra `SmoothCollarGeometry`（`PortC11P`）
-
-来源：donor `SmoothCollarGeometry.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（主定理 `unknown free variable`）。
-
-本 port 只有 elaboration 层面修补（no statement / definition / proof idea altered）：
-* 所有 `x ^ 2` 写成 `x ^ (2 : ℕ)`（同一个项）：`.metric (T - r ^ 2)` 这类实参里默认 `2 : ℕ`
-  的 postponed 实例问题会让整条声明报 `unknown free variable`。
-
-* `choose … using hraw` 在本树 Mathlib 里会清掉 `hraw`（后面还要用）：改 `using id hraw`；
-* 4 处 `simpa only [(hjoin i).1] using …`（及 `hhi`、`hTLlit` 同类）：simp 不会展开 `jn i` / `N`
-  这类 let 变量，匹配不上 → 改成 `rw [← …] at h; exact h`（`exact` 用 defeq 展开 let）；
-* 第一个 `obtain ⟨… 50 个名字 …⟩ := H.exists_physical_collar_reserve_of_attained_action …` 一次拆
-  ∃ 链要 ~29 s（整条定理超 200000 heartbeat）：拆成三段 `obtain`（同一模式，分段命名），
-  且三个 `obtain … := H.exists_…` 都改成 `have h0 := H.exists_…; obtain … := h0`（大上下文里
-  项的 elaboration 与模式拆解分开），整条定理 elaboration 46 s → ~12 s，不用 `set_option`；
-* `hg0` 里 `rw [hg0eq, hgeq]` 之后 `rfl` 多余（rw 已用 `rfl` 关掉目标）。
-
-原路径 `SmoothCollarGeometry` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP
@@ -50,10 +28,6 @@ private theorem smoothCollar_oldIndex_lt {n : ℕ} (k : Fin n) :
     2 * k.val + 2 < 2 * n + 3 := by
   omega
 
-/-- Produce the actual smooth collar geometry of the original attained curve.
-The survivor representatives and positive reserve precede the prefix cutoff.
-The resulting interleaved joins retain the physical metrics and original
-velocity, and decode pointwise for the same arbitrary-parameter family. -/
 theorem exists_smooth_physical_collar_geometry_of_attained_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T B v : ℝ} (hv : 0 < v)
@@ -604,4 +578,4 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
       exact eq_of_heq ((congr_arg_heq
         (fun x => ordinary x (z, hi jf)) hjLast.symm).trans hh)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

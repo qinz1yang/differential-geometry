@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Metric.CompactTangentBall
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Geometry.Metric.ParameterDerivative
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -16,10 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
-
-
 
 theorem exists_metricFamily_quadratic_deriv_bound
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -72,8 +66,6 @@ theorem exists_metricFamily_quadratic_deriv_bound
     exact deriv_const_mul _ hd
   rw [he', norm_mul, Real.norm_eq_abs, abs_of_pos ((G t₀).pos x v hv)]
   simpa only [mul_comm] using mul_le_mul_of_nonneg_left hu ((G t₀).pos x v hv).le
-
-
 
 theorem exists_metricFamily_quadratic_time_bounds
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

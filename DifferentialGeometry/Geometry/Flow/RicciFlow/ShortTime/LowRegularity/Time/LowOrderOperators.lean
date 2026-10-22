@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity
@@ -1725,6 +1725,6 @@ theorem lowCore_split
         (zeroBound (I := I) (M := M) g hδ0) by rfl]
   exact hs.1
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

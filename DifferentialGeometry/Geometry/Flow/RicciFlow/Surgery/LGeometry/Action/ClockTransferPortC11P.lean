@@ -1,50 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransfer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransferPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
-
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Surgery.LGeometry.Action.ClockTransfer`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (6 errors).  `LocalClockTransfer` is now a shim
-over `LocalClockTransferPortC11P`; private declarations are mangled in the port module, so the
-`open private` has to name the port module.  Elaboration-level repairs:
-* `open private DifferentialGeometry.PDE.RicciFlow.Perelman.eventually_exists_contDiff_clock_warp_
-  action_le from ..LocalClockTransferPortC11P` (was `.. from ..LocalClockTransfer`), and the call
-  `hwarp := ..` uses the full name `DifferentialGeometry.PDE.RicciFlow.Perelman.eventually_..`.
-* `hend` (donor l.63): `H.regularizedStageEnd_eq_of_same_stage hw hv k ..` becomes
-  `regularizedStageEnd_eq_of_same_stage H hw hv k ..` (field notation no longer finds an
-  `open private` name).
-* `huppercc` (donor l.141): `And.intro ..` becomes `Set.mem_Icc.mpr (And.intro ..)`.
-* `hnonneg` (donor l.147-149): `norm_num at hm ⊢; linarith` becomes `norm_num at hm ⊢` (the goal is
-  now closed by `norm_num`, `linarith` had no goal).
-* `hbox` (donor l.168-171): `obtain ⟨hs1, hs2⟩ := hs` before `constructor <;> linarith ..`
-  (`s ∈ Icc a b` is not seen by `linarith`).
-* `hlagEq` (donor l.226 and l.230): `rw [hθid hz.le]` becomes
-  `rw [hθid (Set.mem_Iic.mpr (Set.mem_Iio.mp hz).le)]`; the closing `simp only [..]` is followed by
-  `rw [heval]; rfl` (`tangentSpaceCast` is the identity but `simp` cannot rewrite the dependent
-  point `γ s`).
-No statement, definition or proof idea is altered.  The module
-`Surgery.LGeometry.Action.ClockTransfer` is a shim re-exporting this file.
--/
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open private regularizedStageEnd_eq_of_same_stage from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
 open private sum_stageInterval_self from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
-open private DifferentialGeometry.PDE.RicciFlow.Perelman.eventually_exists_contDiff_clock_warp_action_le from
+open private DifferentialGeometry.RicciFlow.Perelman.eventually_exists_contDiff_clock_warp_action_le from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransferPortC11P
 
 universe u
@@ -144,8 +116,6 @@ private theorem exists_regularizedC1ActionValues_of_first_stage_replacement_two_
     rw [hBsum] at hh
     exact hh.trans_eq (congrArg (fun z => z + B) hsum)
 
-/-- Uniform transfer of an actual bounded-action competitor to a nearby fixed
-clock. Only its first curve changes; every original event node is retained. -/
 private theorem eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B a b : ℝ) (ha : 0 < a) (hab : a ≤ b)
@@ -217,7 +187,7 @@ private theorem eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
       lRegularizedAction G.flow T α l u = H.stageRegularizedAction first T α l u := by
     simp only [lRegularizedAction, stageRegularizedAction, hlag]
   have hwarp :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.eventually_exists_contDiff_clock_warp_action_le
+    DifferentialGeometry.RicciFlow.Perelman.eventually_exists_contDiff_clock_warp_action_le
       G.flow G.equation hc0 hcv hvd hreg (E + (2 * B / 3) * c ^ 3) ε hε
   filter_upwards [nhdsWithin_le_nhds hwarp, self_mem_nhdsWithin] with w hw hwab
   obtain ⟨hcw, hwd, θ, hθ, hθid, hθv, hθaction⟩ := hw
@@ -297,4 +267,4 @@ private theorem eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
     (by change α k₀ (θ v) = q; rw [hθv]; exact hq)
     hγaction
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

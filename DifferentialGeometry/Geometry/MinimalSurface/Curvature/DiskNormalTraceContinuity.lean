@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
 import Mathlib.Topology.VectorBundle.Hom
 
-/-! # Continuity of the original disk's normal scalar trace
-
-The metric is the actual induced metric of the same complex immersion. Local
-ambient trivializations establish continuity without a global tangent frame or
-an extension of the normal section beyond its original open source.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -69,9 +62,6 @@ private theorem continuous_restricted_diskMapCovariantPartial
   exact (Trivialization.continuousLinearMapAt_apply_of_mem ℝ e hb
     (diskMapCovariantPartial g U q v w)).symm
 
-/-- The unnormalized normal scalar trace is continuous for the same original
-immersion and its induced metric. Bundle continuity of the genuine normal
-section suffices; no unit length, conformality or global frame is assumed. -/
 theorem continuous_normal_scalar_secondFundamentalForm_disk_trace
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)

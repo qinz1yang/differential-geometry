@@ -1,17 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Analysis.InnerProductSpace.Continuous
 
-
-
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open scoped InnerProductSpace
@@ -20,7 +9,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-
 
 def twoJacobian (v w : E) : ℝ :=
   Real.sqrt (⟪v, v⟫_ℝ * ⟪w, w⟫_ℝ - ⟪v, w⟫_ℝ ^ 2)
@@ -58,7 +46,6 @@ theorem twoJacobian_of_orthogonal {v w : E} (h : ⟪v, w⟫_ℝ = 0) :
     real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, ← mul_pow]
   exact Real.sqrt_sq (mul_nonneg (norm_nonneg _) (norm_nonneg _))
 
-
 theorem twoJacobian_sub_smul (v w : E) (c : ℝ) :
     twoJacobian v (w - c • v) = twoJacobian v w := by
   unfold twoJacobian
@@ -70,7 +57,6 @@ theorem twoJacobian_sub_smul (v w : E) (c : ℝ) :
 @[simp] theorem twoJacobian_smul_self (v : E) (c : ℝ) : twoJacobian v (c • v) = 0 := by
   rw [← twoJacobian_sub_smul v (c • v) c, sub_self, twoJacobian_zero_right]
 
-
 theorem twoJacobian_smul (v w : E) (c d : ℝ) :
     twoJacobian (c • v) (d • w) = |c * d| * twoJacobian v w := by
   unfold twoJacobian
@@ -78,8 +64,6 @@ theorem twoJacobian_smul (v w : E) (c d : ℝ) :
   have h : (c * (c * ⟪v, v⟫_ℝ)) * (d * (d * ⟪w, w⟫_ℝ)) - (d * (c * ⟪v, w⟫_ℝ)) ^ 2 =
       (c * d) ^ 2 * (⟪v, v⟫_ℝ * ⟪w, w⟫_ℝ - ⟪v, w⟫_ℝ ^ 2) := by ring
   rw [h, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
-
-
 
 theorem twoJacobian_le_of_norm_combinations_le {v w : E} {v' w' : F} {L : ℝ}
     (hL : 0 ≤ L) (h : ∀ a b : ℝ, ‖a • v' + b • w'‖ ≤ L * ‖a • v + b • w‖) :
@@ -103,7 +87,6 @@ theorem twoJacobian_le_of_norm_combinations_le {v w : E} {v' w' : F} {L : ℝ}
     _ = L ^ 2 * (‖v‖ * ‖w - c • v‖) := by ring
     _ = L ^ 2 * twoJacobian v (w - c • v) := by rw [twoJacobian_of_orthogonal horth]
     _ = L ^ 2 * twoJacobian v w := by rw [twoJacobian_sub_smul]
-
 
 theorem twoJacobian_linearMap_le {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : V →ₗ[ℝ] E) (B : V →ₗ[ℝ] F) {L : ℝ} (hL : 0 ≤ L)

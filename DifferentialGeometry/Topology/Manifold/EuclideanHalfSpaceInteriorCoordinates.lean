@@ -11,12 +11,10 @@ private abbrev E1 := EuclideanSpace ℝ (Fin 1)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
-
 def halfSpaceThreeSplit : E3 ≃L[ℝ] ℝ × E2 :=
   EuclideanSpace.finAddEquivProd.trans
     ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).prodCongr
       (ContinuousLinearEquiv.refl ℝ E2))
-
 
 def halfSpaceThreeInteriorChart (a : ℝ) : OpenPartialHomeomorph E3 (EuclideanHalfSpace 3) :=
   (halfSpaceThreeSplit.toHomeomorph.toOpenPartialHomeomorph.trans
@@ -36,7 +34,6 @@ theorem halfSpaceThreeInteriorChart_height (a : ℝ) (x : E3)
     (halfSpaceThreeInteriorChart a x).val 0 = (halfSpaceThreeSplit x).1 - a := by
   change (halfSpaceInteriorChart a (halfSpaceThreeSplit x).1).val 0 = _
   exact halfSpaceInteriorChart_apply a _ hx
-
 
 def halfSpaceThreeInteriorOffset (R : ℝ) : ℝ := -‖halfSpaceThreeSplit.toContinuousLinearMap‖ * R - 1
 
@@ -60,7 +57,6 @@ theorem halfSpaceThreeInteriorChart_bounded_height {R : ℝ} {x : E3} (hx : ‖x
   rw [Real.norm_eq_abs] at hnorm
   unfold halfSpaceThreeInteriorOffset
   linarith
-
 
 theorem halfSpaceThreeInteriorChart_trans_source {Q : Type*} [TopologicalSpace Q]
     (e : OpenPartialHomeomorph Q E3) (R : ℝ) (hR : ∀ x ∈ e.target, ‖x‖ ≤ R) :

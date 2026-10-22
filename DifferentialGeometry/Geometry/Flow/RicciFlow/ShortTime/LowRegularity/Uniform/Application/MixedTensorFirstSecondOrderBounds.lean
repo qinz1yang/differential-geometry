@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -52,16 +52,16 @@ theorem operatorFieldComposition_h1_uniform_bound
               SmoothCcTensorH1 g p c)‖ ≤ C * A * B := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.morreyRS_uniform
+    DifferentialGeometry.RicciFlow.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ p r
   obtain ⟨CΦ, hCΦ, hΦ6⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.h1Lp6RS_uniform
+    DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
       (I := I) (M := M) hDim gBase hΛ r c
   obtain ⟨CG6, hCG6, hG6⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.h1Lp6RS_uniform
+    DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
       (I := I) (M := M) hDim gBase hΛ p (r + 1)
   obtain ⟨CV, hCV, h63⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.fiber_lp_three_le_uniform_constant_mul_lp_six
+    DifferentialGeometry.RicciFlow.fiber_lp_three_le_uniform_constant_mul_lp_six
       (I := I) (M := M) gBase Λ
   let CG3 : ℝ := CV * CG6
   let C : ℝ :=
@@ -124,16 +124,16 @@ theorem operatorFieldComposition_h2_uniform_bound
               SmoothCcTensorH1 g p c)‖ ≤ C * A * B := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.morreyRS_uniform
+    DifferentialGeometry.RicciFlow.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ r c
   obtain ⟨CG, hCG, hG6⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.h1Lp6RS_uniform
+    DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
       (I := I) (M := M) hDim gBase hΛ r (c + 1)
   obtain ⟨CW, hCW, hW6⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.h1Lp6RS_uniform
+    DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
       (I := I) (M := M) hDim gBase hΛ p r
   obtain ⟨CV, hCV, h63⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.fiber_lp_three_le_uniform_constant_mul_lp_six
+    DifferentialGeometry.RicciFlow.fiber_lp_three_le_uniform_constant_mul_lp_six
       (I := I) (M := M) gBase Λ
   let CW3 : ℝ := CV * CW
   let C : ℝ :=
@@ -177,6 +177,6 @@ theorem operatorFieldComposition_h2_uniform_bound
     Φ W A B hA hB hΦjet hWjet
   simpa only [C] using hlocal
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

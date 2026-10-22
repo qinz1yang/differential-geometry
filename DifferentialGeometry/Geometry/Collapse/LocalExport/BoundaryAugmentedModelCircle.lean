@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelBinding
 
-/-!
-# BCG03 (BM) at the circle references (lane BCG-8b, G14)
-
-Blueprint 207B, BCG03 (`B:8960–9010`); external draft 61 §2.5, disposition D61-5. G13 bound the
-augmented model of G12 to the actual normalized block `R_a⁻¹F_b` at the slim and edge references
-(one-dimensional coordinates, sign rows). At a circle reference the coordinate `η_a` is `ℝ²`-valued
-and BCG02 (BCG-7 G6, BCG-8 G10) supplies ONE coisometry `A_b : ℝ² → ℝ¹`; the row of (BA) is
-`A = proj₀ ∘ A_b`.
-
-* `norm_mvfderiv_circle_coord_le_BCG8b`: the circle coordinate has `‖Dη(u)‖ ≤ (1 + γ)|u|_{ρ(j)⁻²g}`
-  on `B(j, 200ρ(j))` (the adapted packet's `(1 + γ)`-Lipschitz bound on the normalized ball
-  `B(j, 200)`; differentiable there as a chart coordinate);
-* `norm_circleRow_le_one_BCG8b`: `‖proj₀ ∘ A_b‖ ≤ 1` for a coisometry;
-* `bcg03_model_errors_row_BCG8b`: G13's one-point step for a coordinate in any normed space and any
-  row `‖A‖ ≤ 1` (value `≤ P_*θ`, differential `≤ 3P_*θ|u|`);
-* consumer `bcg03_model_errors_circle_BCG8b`: the circle references of `F : LocalPacketsOn`
-  (`D = B(j, 10ρ(j))`, `0 ≤ γ ≤ 1`, `b ∈ J_∂`, T3B's consumer-domain clause), with BCG-8 G10's
-  circle
-  clause shape as input: value `≤ P_*θ` and differential `≤ 3P_*θ|u|` on all of `D`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
-  GC.MetricGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+  DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,8 +24,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-/-- The circle reference coordinate has `‖Dη(u)‖ ≤ (1 + γ)|u|_{ρ(j)⁻²g}` on `B(j, 200ρ(j))` (the
-circle adapted packet's `(1 + γ)`-Lipschitz bound on the normalized ball `B(j, 200)`). -/
 theorem norm_mvfderiv_circle_coord_le_BCG8b {β : ℕ → ℝ} {γ : ℝ} {U₁ U₂ : Set X}
     (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {j : X} (hj : j ∈ C.centres)
     (ad : CircleAdaptedCentreOn X g hmetric ρ hρ β γ U₁ U₂ C j hj) (hγ : 0 ≤ γ) {x : X}
@@ -92,7 +69,6 @@ theorem norm_mvfderiv_circle_coord_le_BCG8b {β : ℕ → ℝ} {γ : ℝ} {U₁ 
 
 end ChartBound
 
-/-- The circle row `A = proj₀ ∘ A_b : ℝ² → ℝ` of a coisometry `A_b : ℝ² → ℝ¹` has norm `≤ 1`. -/
 theorem norm_circleRow_le_one_BCG8b (Ab : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1))
     (hAb : Ab.comp (ContinuousLinearMap.adjoint Ab) = ContinuousLinearMap.id ℝ _) :
     ‖(EuclideanSpace.proj (0 : Fin 1)).comp Ab‖ ≤ 1 := by
@@ -110,11 +86,6 @@ theorem norm_circleRow_le_one_BCG8b (Ab : ℝ² →L[ℝ] EuclideanSpace ℝ (Fi
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **(BM) at one point for a reference coordinate in any normed space** (row `A`, `‖A‖ ≤ 1`). At a
-point `x` of `W°` in the collar band, with `0 < ρ(j) ≤ 1`, the value clause
-`|U(x) − A(η(x) − η(j))| < θ`, the differential clause `|DU(u) − A(Dη(u))| ≤ θ'|u|`, `θ' < θ`, and
-`‖Dη(u)‖ ≤ 2|u|`: the actual normalized block and `Φ = boundaryModel (η_b(j)) ρ(j) A (η(j))` have
-value error `≤ P_*θ` and differential error `≤ 3P_*θ|u|`. -/
 theorem bcg03_model_errors_row_BCG8b {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ}
     {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
@@ -155,15 +126,6 @@ theorem bcg03_model_errors_row_BCG8b {E : Type*} [NormedAddCommGroup E] [NormedS
     exact boundaryModel_differential_error_BCG8b hP hP2 _ hρj hρ1 hA _ hval (hθ'u u) hθ'.le
       (hη u)
 
-/-- **Consumer: (BM) at the circle references of a boundary family.** For `F : LocalPacketsOn`
-on `(W°, d_ĝ, ρ)` with `0 ≤ γ ≤ 1` (the circle adapted packets' Lipschitz quality) and the LC88
-data of T3B's tail (nonproduct, the hypotheses of `boundarySupportList_subsingleton_BCG8b`, `1 ≤
-Δ`):
-at a circle centre `j` (`D = B(j, 10ρ(j))`, `d_g = d_ĝ` on `B(j, K₀ρ(j))`, `10 ≤ K₀`), for every
-`b ∈ J_∂` and BCG02's circle clauses on `D` with ONE coisometry `A_b : ℝ² → ℝ¹` (BCG-7 G6 / BCG-8
-G10
-shape), the actual normalized block and the model with the row `proj₀ ∘ A_b` have value error
-`≤ P_*θ` and differential error `≤ 3P_*θ|u|` on `D`. -/
 theorem bcg03_model_errors_circle_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
     (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)

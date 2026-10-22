@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# POINT: a bounded smooth field outward for a point and a compact set, finite-order metric
-(lane CMS3-FLOW, G2)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §0.9, §3 "POINT", §4 §11;
-frozen statement `exists_outward_field_two_targets_finite`
-(`build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean` §11), confirmed by the external review (§12).
-Finite LC52 + LC53 without the LC21 cone.
-
-Route: the finite LC52 (`exists_common_outward_direction_finite`) gives unit vectors with margin
-`−1/2` against both direction families far out; S-PATCH (`exists_contMDiff_outward_field`, CMS-H) for the
-union of the two (closed) direction families on `{d(p, ·) ≥ A₁}` gives one smooth field `V` with
-`g(V, V) < 4` and margin `< −1/4` there; a smooth cutoff vanishing on `B̄(p, A₀)` and equal to `1` on
-`{d(p, ·) ≥ A₁}` gives the field `Xf = χ V`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +22,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- The union of the minimizing-direction families of `{p}` and of a closed `S` is closed in `TM`. -/
 theorem mem_union_finiteMinimizingDirectionsTo_of_tendsto
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -61,9 +44,6 @@ theorem mem_union_finiteMinimizingDirectionsTo_of_tendsto
     exact Or.inr (g.mem_finiteMinimizingDirectionsTo_of_tendsto hr hnorm hS hφk
       (hlim.comp hφ.tendsto_atTop))
 
-/-- **POINT** (finite LC52 + LC53; `2 ≤ r`, `sec ≥ 0`). A smooth field, zero near `p`, with norm `< 2` and
-margin `−1/4` against all minimizing directions to `p` AND to the compact `S` far out. Route: W3-F5b's
-two-hinge real kernel (no cone) + finite hinge (CMS-B `dist_sq_le_hinge_finite`) + S-PATCH (CMS-H). -/
 theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -93,7 +73,6 @@ theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
     linarith [le_max_right A (D + 1)]
   set Afar : Set M := {q | A₁ ≤ dist p q} with hAfar
   have hAfarc : IsClosed Afar := isClosed_le continuous_const (continuous_const.dist continuous_id)
-  -- pointwise outward unit vectors far out
   set v : (x : M) → TangentSpace I x := fun x =>
     if h : A ≤ dist p x then Classical.choose (hout x h) else 0 with hvdef
   have hvspec : ∀ x, A ≤ dist p x → g.inner x (v x) (v x) = 1 ∧
@@ -116,7 +95,6 @@ theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
     hAfarc (R := 2) (c := 1 / 4) two_pos v
     (fun x hx => by rw [(hvspec x (hfar x hx)).1]; norm_num)
     (fun x hx u hu => ((hvspec x (hfar x hx)).2 u hu).trans (by norm_num))
-  -- the cutoff
   have hdisj : Disjoint (closedBall p A₀) Afar := by
     rw [Set.disjoint_left]
     intro x hx hx'

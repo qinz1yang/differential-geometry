@@ -2,33 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LargeCapCros
 
 set_option autoImplicit false
 
-/-!
-# 乘性 first-exit（O-CH11-NATIVE-WINDOW G1a，后缀 `_C11SP`）
-
-CXSP `pair_distance_of_unexited_suffix_CXSP` / `exists_left_pair_distance_window_CXSP` 的乘性孪生。
-原件在 crossing 处要求两端点受保护（(D4)，左极限不增）；native 下大 cap buffer crossing 只有
-(D4′) 左极限形 `∀ δ > 0, ∀ᶠ s ↑ τ_e, d_{e⁻,s} ≤ c·d_{e⁺,τ_e} + δ`（`c = C_buf ≥ 1`），
-故左延拓要求严格余量 `c·d_v < X`（`exists_left_pair_distance_window_mul_C11SP`），
-first-exit 的余量改为 `c·K·(d_t + Λ(t − a)) < X`，条件链为乘性 `d_v ≤ K·(d_t + Λ(t − v))`
-（`pair_distance_of_unexited_suffix_mul_C11SP`；`K = C_buf^{2n₀}` 由 CC 计数给出）。
-两个定理都是纯 first-exit 拓扑论证，**PROVED**，0 合同 binder。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
-/-- **乘性左延拓（PROVED）**：`v` 处若是 crossing 出生时刻，用 (D4′) 左极限形 `hev`（因子 `c ≥ 1`）；
-严格余量 `c·d_v < X` ⇒ `v` 左侧一小段上 `d < X`。slab 内部点同原件（`d_v ≤ c·d_v`）。 -/
 theorem exists_left_pair_distance_window_mul_C11SP
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -101,9 +87,6 @@ theorem exists_left_pair_distance_window_mul_C11SP
     rw [ENNReal.ofReal_coe_nnreal]
     exact hrX
 
-/-- **乘性 first-exit（PROVED）**：条件链 `hbound`（`(v, t)` 上 `d < X` ⇒ `d_v ≤ K·(d_t + Λ(t − v))`）
-+ crossing 出生时刻的 (D4′) 左极限 `hev`（条件化在 stay 上）+ 余量 `c·K·(d_t + Λ(t − a)) < X`
-⇒ 整窗 `d_v < X` 且乘性链成立。 -/
 theorem pair_distance_of_unexited_suffix_mul_C11SP
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -225,4 +208,4 @@ theorem pair_distance_of_unexited_suffix_mul_C11SP
     rw [← hDval w haw hwt]
     exact hstay w ⟨haw, hwt⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -44,4 +44,4 @@ theorem hasUniformRecordsSurgeryTower_of_hasMorganTianExtinctionInput_of_uniform
   obtain ⟨A, hA, hrec⟩ := hw T parameters cutoff c hc hscalar
   exact ⟨T, c, A, hbfr, hctrl, hrec⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

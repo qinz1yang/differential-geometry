@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

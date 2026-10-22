@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficien
 import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 
-/-!
-# S-W-STAB-2 G1：共形坐标 ℂ 形式的 stability inequality
-
-`stability_inequality_gauss_WS` 在 `N` 的流形结构上陈述（`gN`-梯度、`μ_{gN}`）。`U` 在 `N` 上共形
-（Morrey disk）时 `gN = λ |dz|²`（`λ = diskMapConformalCoefficient g U = |∂_x U|²_g`），于是
-`dμ_{gN} = λ dx dy`、`|∇φ|²_{gN} dμ_{gN} = ‖dψ‖² dx dy`，把它换成 `ℂ` 上的平面形式（`W := λ·VJ`）：
-
-* `stability_inequality_conformal_WS2`：`∃ VJ : ℂ → ℝ`（`C^∞(N)`，`= K_Σ − q̃`，`≤ K_Σ − R/2`），
-  `∀ ψ ∈ C_c^∞(ℂ), tsupport ψ ⊆ N → 0 ≤ ∫ ‖dψ‖² + λ·VJ·ψ²`（`‖dψ‖² = ψ_x² + ψ_y²`）；
-* `stability_inequality_scalar_lower_conformal_WS2`：`R ≥ σ` ⇒ `(σ/2)∫ λψ² ≤ ∫ ‖dψ‖² + λ·K_Σ·ψ²`；
-* `IsMorreyDisk` 版（`hmin hmean hconf` 自动）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,7 +20,6 @@ private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N 
   N.isOpen.locallyCompactSpace
 private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
 
-/-- `ℂ →L[ℝ] ℝ` 的算子范数平方 = `L(1)² + L(i)²`（Euclidean 梯度的模平方）。 -/
 theorem norm_sq_complex_clm_WS2 (L : ℂ →L[ℝ] ℝ) : ‖L‖ ^ 2 = L 1 ^ 2 + L Complex.I ^ 2 := by
   have hL : ∀ z : ℂ, L z = z.re * L 1 + z.im * L Complex.I := by
     intro z
@@ -83,7 +69,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- 共形因子在 `N` 上为正（`U` 在 `N` 上 immersion + 共形）。 -/
 theorem diskMapConformalCoefficient_pos_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hiN : ∀ q : N, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
@@ -106,7 +91,6 @@ theorem diskMapConformalCoefficient_pos_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ
     exact one_ne_zero h01
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
-/-- `U` 在 `N` 上光滑（子类型版 ⇒ 开集上的 `ContMDiffOn`）。 -/
 theorem contMDiffOn_of_subtype_WS2 {U : ℂ → M} (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q)) :
     ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := by
@@ -115,7 +99,6 @@ theorem contMDiffOn_of_subtype_WS2 {U : ℂ → M} (N : TopologicalSpace.Opens �
     (hUN.contMDiffAt (x := (⟨z, hz⟩ : N)))).contMDiffWithinAt
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- 共形因子在 `N` 上光滑、为正。 -/
 theorem conformalFactor_data_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -127,7 +110,6 @@ theorem conformalFactor_data_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U 
     fun z hz => diskMapConformalCoefficient_pos_WS2 g N hiN hconf ⟨z, hz⟩⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- 共形时诱导度量 `gN = λ · 欧氏内积`。 -/
 theorem pullback_inner_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -142,7 +124,6 @@ theorem pullback_inner_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   exact (hconf q q.2).inner_partials v w
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- 共形时面积密度 = 共形因子。 -/
 theorem riemannianAreaDensity_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     {z : ℂ} (h : DiskMapConformalAt g U z) :
     riemannianAreaDensity g U z = diskMapConformalCoefficient g U z := by
@@ -156,7 +137,6 @@ theorem riemannianAreaDensity_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ
   rw [show ∀ a : ℝ, a * a - 0 ^ 2 = a ^ 2 from fun a => by ring, Real.sqrt_sq hnn]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- `λ · |∇φ|²_{gN} = ‖dψ‖²`（`φ = ψ|_N`）。 -/
 theorem lam_mul_gradSq_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -196,7 +176,6 @@ theorem lam_mul_gradSq_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ 
   ring
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- 共形时：`∫_N F dμ_{gN} = ∫_{N} H dx dy`（`λ F = H` 在 `N` 上）。 -/
 theorem integral_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -231,7 +210,6 @@ theorem integral_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E)
   rw [ENNReal.toReal_ofReal (diskMapConformalCoefficient_nonneg g U q), smul_eq_mul]
   exact hFH q
 
-/-- `ψ` 在 `ℂ` 上的紧支集（含于 `N`）限制到 `N` 仍是紧支集。 -/
 theorem hasCompactSupport_comp_val_WS2 (N : TopologicalSpace.Opens ℂ) {ψ : ℂ → ℝ}
     (hc : HasCompactSupport ψ) (hsub : tsupport ψ ⊆ (N : Set ℂ)) :
     HasCompactSupport (fun q : N => ψ q) := by
@@ -244,13 +222,11 @@ theorem hasCompactSupport_comp_val_WS2 (N : TopologicalSpace.Opens ℂ) {ψ : �
   exact (isClosed_tsupport ψ).preimage continuous_subtype_val
 
 open scoped Classical in
-/-- 延拓函数在 `N` 内与原函数一致。 -/
 theorem dite_mem_WS2 (N : TopologicalSpace.Opens ℂ) (f : N → ℝ) (q : N) :
     (if hz : (q : ℂ) ∈ N then f ⟨q, hz⟩ else 0) = f q := by
   simp [q.2]
 
 open scoped Classical in
-/-- `N` 上的 `C^∞` 函数延拓为 `ℂ` 上的函数（`N` 外取 `0`），在 `N` 上 `ContDiffOn`。 -/
 theorem contDiffOn_extend_WS2 (N : TopologicalSpace.Opens ℂ) (f : N → ℝ)
     (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ f) :
     ContDiffOn ℝ ∞ (fun z : ℂ => if hz : z ∈ N then f ⟨z, hz⟩ else 0) (N : Set ℂ) := by
@@ -267,7 +243,6 @@ theorem contDiffOn_extend_WS2 (N : TopologicalSpace.Opens ℂ) (f : N → ℝ)
     (f := fun z : ℂ => if hz : z ∈ N then f ⟨z, hz⟩ else 0) (x := ⟨z, hz⟩)).mp
       h1).contMDiffWithinAt
 
-/-- 紧集上连续、紧集外为零 ⇒ 可积。 -/
 theorem integrable_of_continuousOn_WS2 {f : ℂ → ℝ} {K : Set ℂ} (hK : IsCompact K)
     (hf : ContinuousOn f K) (hz : ∀ x, x ∉ K → f x = 0) : Integrable f := by
   refine (integrableOn_iff_integrable_of_support_subset (s := K) ?_).mp
@@ -276,7 +251,6 @@ theorem integrable_of_continuousOn_WS2 {f : ℂ → ℝ} {K : Set ℂ} (hK : IsC
   by_contra h
   exact hx (hz x h)
 
-/-- `tsupport ψ` 外 `ψ` 与 `dψ` 为零。 -/
 theorem fderiv_eq_zero_of_notMem_tsupport_WS2 {ψ : ℂ → ℝ} {x : ℂ} (hx : x ∉ tsupport ψ) :
     ψ x = 0 ∧ fderiv ℝ ψ x = 0 := by
   refine ⟨?_, ?_⟩
@@ -285,7 +259,6 @@ theorem fderiv_eq_zero_of_notMem_tsupport_WS2 {ψ : ℂ → ℝ} {x : ℂ} (hx :
   · by_contra h
     exact hx (support_fderiv_subset ℝ h)
 
-/-- `h`（在 `N` 上连续）下 `h·ψ²` 可积。 -/
 theorem integrable_weight_sq_WS2 {N : TopologicalSpace.Opens ℂ} {ψ : ℂ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) (hsub : tsupport ψ ⊆ (N : Set ℂ))
     {h : ℂ → ℝ} (hh : ContinuousOn h (N : Set ℂ)) : Integrable (fun x => h x * ψ x ^ 2) := by
@@ -294,7 +267,6 @@ theorem integrable_weight_sq_WS2 {N : TopologicalSpace.Opens ℂ} {ψ : ℂ → 
   intro x hx
   simp [(fderiv_eq_zero_of_notMem_tsupport_WS2 hx).1]
 
-/-- `‖dψ‖²` 可积。 -/
 theorem integrable_gradSq_WS2 {ψ : ℂ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) :
     Integrable (fun x => ‖fderiv ℝ ψ x‖ ^ 2) := by
   refine integrable_of_continuousOn_WS2 hc
@@ -302,17 +274,12 @@ theorem integrable_gradSq_WS2 {ψ : ℂ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hc
   intro x hx
   simp [(fderiv_eq_zero_of_notMem_tsupport_WS2 hx).2]
 
-/-- 权 `h`（在 `N` 上连续）下 `‖dψ‖² + h·ψ²` 可积。 -/
 theorem integrable_energy_WS2 {N : TopologicalSpace.Opens ℂ} {ψ : ℂ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hc : HasCompactSupport ψ) (hsub : tsupport ψ ⊆ (N : Set ℂ)) {h : ℂ → ℝ}
     (hh : ContinuousOn h (N : Set ℂ)) :
     Integrable (fun x => ‖fderiv ℝ ψ x‖ ^ 2 + h x * ψ x ^ 2) :=
   (integrable_gradSq_WS2 hψ hc).add (integrable_weight_sq_WS2 hψ hc hsub hh)
 
-/-- **G1a `stability_inequality_conformal_WS2`.**  Morrey 型共形盘（`hconf`：`U` 在 `N` 上共形）的
-regular part `N` 上的 stability inequality 的平面形式：存在 `VJ ∈ C^∞(N)`（`= K_Σ − q̃`，
-`≤ K_Σ − R/2`），对一切 `ψ ∈ C_c^∞(ℂ)`、`tsupport ψ ⊆ N`：
-`0 ≤ ∫_ℂ ‖dψ‖² + λ·VJ·ψ² dx dy`，`λ = diskMapConformalCoefficient g U`（EIG 的 `W = λ·VJ`）。 -/
 theorem stability_inequality_conformal_WS2 (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
@@ -384,8 +351,6 @@ theorem stability_inequality_conformal_WS2 (hdim : Module.finrank ℝ E = 3)
       obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport_WS2 hx'
       simp [h1, h2]
 
-/-- **G1b `stability_inequality_scalar_lower_conformal_WS2`.**  `R∘U ≥ σ`（在 `ψ ≠ 0` 处）⇒
-`(σ/2) ∫ λψ² ≤ ∫ ‖dψ‖² + λ·K_Σ·ψ²`，`K_Σ = scalarCurv gN / 2`。 -/
 theorem stability_inequality_scalar_lower_conformal_WS2 (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
@@ -464,8 +429,6 @@ theorem stability_inequality_scalar_lower_conformal_WS2 (hdim : Module.finrank �
   refine ⟨hI1, hI2, ?_⟩
   linarith
 
-/-- **G1 `IsMorreyDisk` 版（共形 stability）.**  `hmin`、`hmean`、`hconf` 自动
-（`IsMorreyDisk.area_eq_morreyLeastAreaS`、harmonic + conformal）。 -/
 theorem IsMorreyDisk.stability_inequality_conformal_WS2 [T3Space M]
     (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
@@ -514,9 +477,6 @@ theorem IsMorreyDisk.stability_inequality_conformal_WS2 [T3Space M]
     hu.trace hmin N hNball hUN hiN hint ν hν hunit hnormal hmean
     (fun z hz => hu.conformal_of_extension hExt z (hNball hz))
 
-/-- **G1 consumer：EIG 的 Rayleigh 商输入形状.**  `IsMorreyDisk` 的 regular part `N` 上：
-权 `ρ = λ`（`C^∞(N)`，`> 0`）与势 `Wt = λ·VJ`（`C^∞(N)`）使得对一切开子集 `Ω ⊆ N` 与
-`ψ ∈ C_c^∞(Ω)`：`0 ≤ ∫_Ω ‖dψ‖² + Wt ψ²`。 -/
 theorem IsMorreyDisk.planar_stability_WS2 [T3Space M] (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

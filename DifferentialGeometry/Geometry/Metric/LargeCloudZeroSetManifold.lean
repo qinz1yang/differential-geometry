@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudDisplacementJets
 import DifferentialGeometry.Topology.Manifold.SectionZeroSetManifold
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_large_cloud_zero_set_manifold
@@ -150,4 +149,4 @@ theorem exists_uniform_large_cloud_zero_set_manifold
   rw [hVU] at hman
   exact hman
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

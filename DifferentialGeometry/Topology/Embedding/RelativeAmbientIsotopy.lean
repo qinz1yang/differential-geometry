@@ -192,7 +192,6 @@ theorem exists_contDiff_compact_ambient_isotopy_halfspace_eqOn_integralCurve
     (fun x => (he.comp (contMDiff_id.prodMk contMDiff_const)).contDiff)
     X hX hXc hXO hXe (fun _ hz => hXW.self_of_nhdsSet hz) hγ hγ' hγC
 
-
 theorem exists_contDiff_compact_ambient_isotopy_Icc_eqOn_integralCurve_family
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -500,6 +499,5 @@ theorem exists_contDiff_compact_ambient_isotopy_halfspace_parametric_eqOn_integr
       (fun t _ p _ x => by simp only [one_smul]; rfl) hO heO hU hC hCU hW hWe hγ
       (fun q t ht => by simpa only [one_smul] using hγ' q t ht) hγC
   exact ⟨Φ, hΦ, hΦi, hΦa, hΦp, hΦe, hΦγ, hsupport⟩
-
 
 end Manifold

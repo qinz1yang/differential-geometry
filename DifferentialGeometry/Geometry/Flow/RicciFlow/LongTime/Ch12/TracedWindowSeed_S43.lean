@@ -1,36 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceG3b_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedPath_CX2
 
-/-!
-# CH12-S43, group 2: the traced backward region from seeds, with the cutoff-radius hypotheses
-restricted to the backward window
-
-CX2's `slice_seed_tracedRegion_CX2` asks `δ ≤ 1/8646` and `Λ · nominalRadius ≤ r` for ALL events
-with time in `[t/2, t]`.  At micro test balls that is false (`ρ < Λ_micro · nominalRadius` of a
-recent event).  Only events CROSSED by the trace, i.e. with time in `(t - τ r², t]`, enter the
-proof (`record_seed_tracedRegion_CX2` takes `hδ`, `hnom` exactly for crossed events), so here both
-hypotheses are asked for events with time in `Ioc (t - τ r²) t`.
-* `slice_seed_tracedRegion_window_S43`: the window-restricted form of `slice_seed_tracedRegion_CX2`
-  (same proof).
-* `traced_of_seeds_S43`: per-time seeds along the window (the CX2 / G2 shape of
-  `enlarged_rm_bound_along_seed_trace_CX2`) ⇒ the traced region `isTracedRegion t y (2r) (τ r²) (K₀/r²)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem slice_seed_tracedRegion_window_S43
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     {a : Icc (0 : ℝ) s.history.horizon} {τ r K Λ : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hΛ : 1 ≤ Λ)
@@ -78,4 +63,4 @@ theorem slice_seed_tracedRegion_window_S43
     (fun i hf hl => hnom (sliceTowerIndex_CX2 s) i (hevent i hf hl))
   exact (slice_isTracedRegion_iff_CX2 s (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (K / r ^ 2)).mpr htr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

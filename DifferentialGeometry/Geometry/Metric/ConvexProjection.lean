@@ -1,15 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open scoped InnerProductSpace NNReal
@@ -18,7 +9,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {s : Set E} (hne : s.Nonempty) (hs : IsComplete s) (hc : Convex ℝ s)
-
 
 def convexProjection (x : E) : s :=
   ⟨(exists_norm_eq_iInf_of_complete_convex hne hs hc x).choose,
@@ -32,7 +22,6 @@ theorem convexProjection_variational (x : E) (y : s) :
 @[simp] theorem convexProjection_of_mem (x : s) : convexProjection hne hs hc x = x := by
   apply Subtype.ext
   exact (sub_eq_zero.mp (real_inner_self_nonpos.mp (convexProjection_variational hne hs hc x x))).symm
-
 
 theorem convexProjection_lipschitz : LipschitzWith 1 (convexProjection hne hs hc) := by
   apply LipschitzWith.of_dist_le_mul

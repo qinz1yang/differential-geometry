@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
 
-/-!
-# LFR49 noncompact branch, item (a): chart transfer of the coefficient convergence to a carrier
-
-Frozen blueprint master207A, LFR49 (A:29096): "At this FIXED `R`, restrict LFR48's maps to a
-neighborhood of the closed radius-`10R` model ball. LC50's minimizing-direction argument uses only
-`C¹` metric convergence … It applies to this `C^{K-5}` metric". The comparison maps `j_i : N → Y_i`
-converge in the charts of `N`; read on a carrier `Nc` through a `C^s` diffeomorphism `Φ : Nc ≃ N`
-(LFR47's identity of the points), the maps `j_i ∘ Φ` converge in the charts of `Nc` to the
-transported metric `Φ^* G`, with the order `m` kept as long as `m + 1 ≤ s` (one derivative of `Φ`
-enters the metric coefficients).
-
-* `chartCoeff_eqOn_of_diffeomorph`: on an open set `U` of a chart target of `Nc` whose image lies in
-  one chart domain of `N`, the chart coefficients of `Φ^* G` are `τ^*` of those of `G`,
-  `τ = chart_N ∘ Φ ∘ chart_Nc⁻¹`;
-* `mapCPConvergenceOn_chartCoeff_of_diffeomorph` (kernel): the transfer of the `C^m` convergence;
-  pieces are compact subsets of the open overlaps
-  `target ∩ (Φ ∘ chart⁻¹)⁻¹ (chart_x.source ∩ ball (Φ y) k)` (`ProperSpace N` gives a common
-  regularity tail on `closedBall (Φ y) k`), composed by
-  `mapCPConvergenceOn_pullbackMetricCoefficients_comp`;
-* `CarrierRechart.mapCPConvergenceOn_chartCoeff`: the kernel on the re-charted carrier, `Φ` the
-  identity of the points, `Φ^* G = CarrierRechart.metric`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,15 +12,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Chart coefficients through a diffeomorphism.** If `Gc = Φ^* G` for a differentiable
-diffeomorphism `Φ : Nc ≃ N`, then on every open set `U` of the target of the extended chart at
-`y : Nc` on which `Φ ∘ chart⁻¹` lands in the chart domain at `x : N`, the chart coefficients of
-`Gc` are `τ^*` of those of `G`, `τ = chart_x ∘ Φ ∘ chart_y⁻¹`, provided `τ` is differentiable
-on `U`. -/
 theorem chartCoeff_eqOn_of_diffeomorph
     {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
     {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace E Nc] [IsManifold 𝓘(ℝ, E) ∞ Nc]
@@ -68,7 +40,6 @@ theorem chartCoeff_eqOn_of_diffeomorph
   have hcu : Φ (cy.symm u) ∈ c.source := hUx hu
   have hτu : τ u ∈ c.target := c.map_source hcu
   have hcτ : c.symm (τ u) = Φ (cy.symm u) := c.left_inv hcu
-  -- `Φ ∘ chart_y⁻¹ = chart_x⁻¹ ∘ τ` near `u`
   have hgerm : (⇑Φ ∘ cy.symm) =ᶠ[𝓝 u] c.symm ∘ τ := by
     filter_upwards [hU.mem_nhds hu] with u' hu'
     exact (c.left_inv (hUx hu')).symm
@@ -99,13 +70,6 @@ theorem chartCoeff_eqOn_of_diffeomorph
   rw [chartCoeff_apply, ContinuousLinearMap.bilinearComp_apply, chartCoeff_apply, hGc, hD, hD]
   exact key _ _ hcτ.symm _ _
 
-/-- **Chart transfer of the coefficient convergence along a `C^s` diffeomorphism (kernel).**
-Let `N` be proper, `Φ : Nc ≃ N` a `C^s` diffeomorphism, `Gc = Φ^* G`, and `j i : N → Y i` partial
-diffeomorphisms of order `k ≥ m + 1` whose sources eventually contain every compact set and whose
-pulled-back coefficients converge in `C^m` to the chart coefficients of `G` on the compacts of every
-extended chart of `N`. If `m + 1 ≤ s` and `m ≤ n`, then the coefficients of `g i` pulled back along
-`j i ∘ Φ ∘ chart⁻¹` converge in `C^m` to the chart coefficients of `Gc` on every compact subset of
-every extended chart target of `Nc`. -/
 theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
     {N : Type*} [MetricSpace N] [ProperSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
     {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace E Nc] [IsManifold 𝓘(ℝ, E) ∞ Nc]
@@ -140,7 +104,6 @@ theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
   have : IsManifold 𝓘(ℝ, E) ((m + 1 : ℕ) : ℕ∞ω) Nc := IsManifold.of_le hle
   set cy := extChartAt 𝓘(ℝ, E) y with hcy
   set p₀ : N := Φ y with hp₀
-  -- the open overlaps
   let U : N × ℕ → Set E := fun xk =>
     cy.target ∩ (⇑Φ ∘ cy.symm) ⁻¹' ((extChartAt 𝓘(ℝ, E) xk.1).source ∩ ball p₀ (xk.2 : ℝ))
   have hΦcy : ContinuousOn (⇑Φ ∘ cy.symm) cy.target :=
@@ -158,7 +121,6 @@ theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
       (continuousOn_extChartAt_symm x).isOpen_inter_preimage (isOpen_extChartAt_target x)
         isOpen_ball
     have hUx : MapsTo (⇑Φ ∘ cy.symm) (U (x, r)) c.source := fun u hu => hu.2.1
-    -- the coordinate change is `C^{m+1}` on the open overlap
     have hτs : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ((m + 1 : ℕ) : ℕ∞ω) τ (U (x, r)) := by
       have h1 : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ((m + 1 : ℕ) : ℕ∞ω) (⇑Φ ∘ cy.symm) (U (x, r)) :=
         (Φ.contMDiff.of_le (by rw [hm1]; exact hms)).comp_contMDiffOn
@@ -176,7 +138,6 @@ theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
       change c.symm (c (Φ (cy.symm u))) ∈ ball p₀ (r : ℝ)
       rw [c.left_inv hcu]
       exact hu.2.2
-    -- the common regularity tail, from the compact `closedBall p₀ r`
     have hf : ∀ᶠ i in atTop, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ((m + 1 : ℕ) : ℕ∞ω)
         ((j i : N → Y i) ∘ c.symm) V := by
       filter_upwards [hexh _ (isCompact_closedBall p₀ (r : ℝ))] with i hi
@@ -190,7 +151,7 @@ theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
       (fun i => (j i : N → Y i) ∘ c.symm) τ (hUo (x, r)) hVo hτ hτUV hf (chartCoeff G x) hB
       (fun S hS hSV => hconv x S hS (hSV.trans inter_subset_left)) hQ hQU
     refine hmain.congr (hUo (x, r)) hQU (fun i u hu => ?_) ?_
-    · -- the maps agree on the open overlap, hence their coefficients agree there
+    ·
       have hgerm : ((j i : N → Y i) ∘ ⇑Φ ∘ cy.symm) =ᶠ[𝓝 u]
           (((j i : N → Y i) ∘ c.symm) ∘ τ) := by
         filter_upwards [(hUo (x, r)).mem_nhds hu] with u' hu'
@@ -205,9 +166,6 @@ theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
     exact ⟨U (Φ (cy.symm u), r), ⟨(Φ (cy.symm u), r), rfl⟩, hLt hu,
       mem_extChartAt_source _, mem_ball.mpr hr⟩
 
-/-- **The transfer on the re-charted carrier.** For `N' = CarrierRechart e Λ`, `Φ` the `C^s`
-identity of the points and `G' = CarrierRechart.metric`: the coefficients of `g i` pulled back along
-`j i ∘ Φ ∘ chart⁻¹` converge in `C^m` to the chart coefficients of `G'` (`m + 1 ≤ s`, `m ≤ n`). -/
 theorem CarrierRechart.mapCPConvergenceOn_chartCoeff [FiniteDimensional ℝ E]
     {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {X : Type*} [TopologicalSpace X] [ChartedSpace (ModelProd EB F) X]

@@ -2,32 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperboli
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 
-/-!
-# IMS04 / G1（S-A10-BOUNDARY, suffix `_BD`）：`metric_error` 的 k = 0 项 ⇒ 度量 comparison
-
-`PersistentHyperbolicCores.metric_error` 在 `k = 0` 给出：对 `p ∈ ball`，2-tensor
-`t⁻¹ • (map i t)^* g(t) - h` 的 `h`-fiber norm `< accuracy t`。本文件把它转成逐向量的 comparison：
-
-* `abs_pullback_inner_sub_le_BD`：`|t⁻¹ g(t)(D v, D w) - h(v, w)| ≤ acc · |v|_h |w|_h`；
-* `inner_comparison_of_metric_error_BD`：
-  `(1 - acc) h(v,v) ≤ t⁻¹ g(t)(D v, D v) ≤ (1 + acc) h(v,v)`；
-* `pullback_inner_le_BD`：`g(t)(D v, D v) ≤ t (1 + acc) h(v,v)`；
-* `sqrt_pullback_inner_le_BD`：`|D v|_{g(t)} ≤ √(t (1 + acc)) |v|_h`。
-
-证明路线与 `Collapse/BoundaryScale/CuspMetricEquivalence.lean` 的
-`CuspEmbedding.abs_pullback_inner_sub_le` 完全同型
-（`exists_orthonormal_basis` + `abs_apply_le_sqrt_normSq0S`），只是误差 tensor 带 `t⁻¹` 缩放。
-无新增假设：只用 `cores.metric_error`、`cores.start_pos`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Algebra
@@ -36,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- 2-tensor 的 `tensor0SFiberNorm` 界 ⇒ 双线性型在 `(v, w)` 上的逐点界（经 `vec2` 求值）。 -/
 theorem abs_apply_le_of_tensor0SFiberNorm_lt_BD (h : SmoothRiemannianMetric I M) (p : M)
     (A : TangentSpace I p →L[ℝ] TangentSpace I p →L[ℝ] ℝ) (δ : ℝ)
     (hδ : tensor0SFiberNorm h p 2
@@ -58,9 +39,8 @@ theorem abs_apply_le_of_tensor0SFiberNorm_lt_BD (h : SmoothRiemannianMetric I M)
 
 end Algebra
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- **G1 基础形式**：`metric_error`（k = 0）⇒ `|t⁻¹ g(t)(D v, D w) - h(v, w)| ≤ acc · |v|_h |w|_h`。 -/
 theorem PersistentHyperbolicCores.abs_pullback_inner_sub_le_BD
     (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
     (ht : cores.start ≤ t) {p : (cores.model i).Carrier}
@@ -78,7 +58,6 @@ theorem PersistentHyperbolicCores.abs_pullback_inner_sub_le_BD
       (cores.model i).metric.inner p) (cores.accuracy t) h0 v w
   simpa [localPullInner_apply] using hA
 
-/-- **G1 主定理**：`(1 - acc) h(v,v) ≤ t⁻¹ g(t)(D v, D v) ≤ (1 + acc) h(v,v)`（`p ∈ ball`）。 -/
 theorem PersistentHyperbolicCores.inner_comparison_of_metric_error_BD
     (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
     (ht : cores.start ≤ t) {p : (cores.model i).Carrier}
@@ -97,7 +76,6 @@ theorem PersistentHyperbolicCores.inner_comparison_of_metric_error_BD
   obtain ⟨h1, h2⟩ := abs_le.mp h
   exact ⟨by linarith, by linarith⟩
 
-/-- `g(t)(D v, D v) ≤ t (1 + acc) h(v,v)`：不带 `t⁻¹` 的上界（用 `0 < t`）。 -/
 theorem PersistentHyperbolicCores.pullback_inner_le_BD
     (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
     (ht : cores.start ≤ t) {p : (cores.model i).Carrier}
@@ -111,7 +89,6 @@ theorem PersistentHyperbolicCores.pullback_inner_le_BD
   have h := (cores.inner_comparison_of_metric_error_BD i t ht hp v).2
   exact (inv_mul_le_iff₀ htpos).mp h
 
-/-- **consumer**：`|D v|_{g(t)} ≤ √(t (1 + acc)) · |v|_h`（G2 逐点 speed 界的核心）。 -/
 theorem PersistentHyperbolicCores.sqrt_pullback_inner_le_BD
     (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
     (ht : cores.start ≤ t) {p : (cores.model i).Carrier}
@@ -130,7 +107,6 @@ theorem PersistentHyperbolicCores.sqrt_pullback_inner_le_BD
   rw [mul_assoc]
   exact this
 
-/-- **consumer（下界）**：`acc t < 1` 时 `D(map i t)` 在 ball 上单射，且 `|D v|_{g(t)}² ≥ t(1-acc)|v|_h²`。 -/
 theorem PersistentHyperbolicCores.pullback_inner_pos_BD
     (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
     (ht : cores.start ≤ t) (hacc : cores.accuracy t < 1) {p : (cores.model i).Carrier}
@@ -149,4 +125,4 @@ theorem PersistentHyperbolicCores.pullback_inner_pos_BD
       (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v) := lt_of_lt_of_le hlow h1
   exact (mul_pos_iff_of_pos_left (inv_pos.mpr htpos)).mp this
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

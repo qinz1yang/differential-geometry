@@ -41,7 +41,7 @@ theorem exists_smooth_cylinder_annulus_parametrization
   have hClocal : IsLocalDiffeomorph SphereCylinderModel (𝓡 3) ∞ C :=
     fun q => C.isLocalDiffeomorphAt _ _ _ (hCs ▸ mem_univ q)
   have hC : IsSmoothEmbedding SphereCylinderModel (𝓡 3) ∞ C :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective
       hClocal hCinj
   have hCo : _root_.Topology.IsOpenEmbedding C :=
     hClocal.isLocalHomeomorph.isOpenEmbedding_of_injective hCinj

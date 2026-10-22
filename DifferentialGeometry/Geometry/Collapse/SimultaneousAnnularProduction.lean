@@ -1,20 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 
-/-!
-# One produced radial smoothing on every annular normalized ball
-
-The LC67 function is chosen once before all shell points and rescalings. Every adapted
-coordinate uses that same function and the original distance coordinate of the same cone.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential

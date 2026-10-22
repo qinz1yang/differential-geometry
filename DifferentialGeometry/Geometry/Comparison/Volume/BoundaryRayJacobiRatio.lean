@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAmbientRay
 
-/-!
-Actual intrinsic Jacobi density in dimension three has nonincreasing model-radius ratio
-on its alive minimizing domain under Ricci ≥ -2κ²g; no conjugacy or ratio conclusion is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section

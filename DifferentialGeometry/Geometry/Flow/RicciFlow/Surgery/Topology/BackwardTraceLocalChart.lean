@@ -8,7 +8,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {last : Fin (H.eventCount + 1)}
@@ -32,7 +32,6 @@ def restrictLast {first next : Fin (H.eventCount + 1)} {hfirst : first ≤ last}
     (A : BackwardPointTrace H first last hfirst endpoint) (hfn : first ≤ next) (hnl : next ≤ last)
     (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hj : j ≤ next) :
     (A.restrictLast hfn hnl).point j hf hj = A.point j hf (hj.trans hnl) := rfl
-
 
 def prepend (A : BackwardPointTrace H i.succ last hle endpoint)
     (p : (H.stage i.castSucc).Carrier)
@@ -76,7 +75,7 @@ def prepend (A : BackwardPointTrace H i.succ last hle endpoint)
     (A.prepend p hcross).point i.castSucc le_rfl (i.castSucc_lt_succ.le.trans hle) = p := by
   simp [prepend]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 set_option autoImplicit false
 noncomputable section
@@ -85,7 +84,7 @@ open Set Manifold
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -123,7 +122,7 @@ theorem RegularCrossing.exists_ambient_partialDiffeomorph
     change E.RegularCrossing x (F (inc.symm x))
     rwa [hincl] at h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 set_option autoImplicit false
 noncomputable section
@@ -131,7 +130,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -237,13 +236,13 @@ theorem exists_smooth_stage_charts
     have h := B.crossing i hf hl
     simpa only [hB] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 set_option autoImplicit false
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -258,5 +257,4 @@ theorem isOpen_setOf_nonempty (first last : Fin (H.eventCount + 1)) (hle : first
   obtain ⟨B, _⟩ := htrace x hx
   exact ⟨B⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

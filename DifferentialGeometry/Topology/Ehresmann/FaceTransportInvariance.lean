@@ -52,7 +52,6 @@ private theorem forall_Icc_of_closed_of_local
   have hmem : (⟨t, ht⟩ : J) ∈ S := by rw [hSuniv]; trivial
   exact hmem
 
-/-- Open-neighbourhood total derivative equations preserve the actual face and its boundary. -/
 theorem face_invariant_on_Icc_of_neighborhood_derivatives
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (H : ℝ → F) (R : ℝ → ℝ) (hH : Continuous H) (hR : Continuous R)

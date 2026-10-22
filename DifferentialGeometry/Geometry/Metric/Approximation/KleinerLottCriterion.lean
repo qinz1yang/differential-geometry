@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 open Filter
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 theorem of_eventually_kleinerLott_approx
     {X : ℕ → Type*} {Y : Type*} [∀ n, MetricSpace (X n)] [MetricSpace Y]
@@ -28,4 +28,4 @@ theorem of_eventually_kleinerLott_approx
   obtain ⟨f⟩ := hn
   exact ⟨(f.toClosedBall (by linarith) hRinv).enlargeError (by linarith) hεR⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

@@ -5,7 +5,6 @@ import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
 set_option autoImplicit false
 
-
 open Set Metric Real
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
@@ -109,7 +108,6 @@ theorem radial_contraction_of_chosen_isometries_intrinsic_8_buffer
       (by positivity : 0 < 2 * R) t.property (cos_le_one θ) hbigLaw hsmallLaw.ge
     rw [htR] at hlower
     exact hlower.trans hmodel
-
 
 theorem exists_radial_contraction_of_intrinsic_8_buffer
     {q : X} (hq : q ∈ ball o (R / 2)) {δ : ℝ} (hδ : δ ∈ Ioo 0 R) :

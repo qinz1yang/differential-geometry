@@ -6,7 +6,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

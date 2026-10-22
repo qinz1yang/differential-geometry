@@ -127,7 +127,6 @@ theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
       (hpot.mono_measure hmeasure)
   exact ⟨F, hR.toLp _, hR.coeFn_toLp, hF⟩
 
-
 theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_density
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -206,7 +205,6 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_density
       fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, L p * φ p ∂ν at hbase
   have hdiv := hF φ hφ hφc (hφs.trans (Set.prod_mono (subset_univ _) Subset.rfl))
   linarith only [hbase, hdiv, hLint]
-
 
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
@@ -308,7 +306,6 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv
   apply integral_congr_ae
   filter_upwards [hF.coeFn_toLp] with p hp
   exact congrArg (fun r => r * φ p) hp.symm
-
 
 private theorem exists_lp_chartInverse_eq_uncurry
     (q : SmoothRiemannianMetric I_hs M) (α : M)

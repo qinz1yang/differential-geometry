@@ -111,7 +111,6 @@ theorem sphereChartEquiv_norm_sq {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
       simpa only [← sq] using norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ ho
     _ = _ := by simp [Submodule.norm_coe, norm_smul, sq_abs]
 
-
 private theorem sphereChartEquiv_apply_zero {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
     (v : Metric.sphere (0 : E) 1) (u : EuclideanSpace ℝ (Fin n)) :
     sphereChartEquiv v (u, 0) =

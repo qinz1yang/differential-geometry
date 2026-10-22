@@ -1,44 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RestrictCarrier
 
-/-!
-# Contracting a set of pieces of a torus presentation
-
-Chapter 6, P2a (the contract half of the relative replacement P2). For a torus presentation `T`
-of `W`, a finset `S` of pieces owning no external torus of `W` (`hext`, automatic when `W` is
-closed), a cut carrier with boundary (`hk : T.cutCarrier.kind = .withBoundary`) and an S region
-whose interior `range \ crossingSurface` is connected (`hconn`), `T.contract S hext hk hconn` is a
-torus presentation of the same `W` in which the pieces of `S` are merged into one piece.
-
-The new cut carrier `contractCut` is the disjoint sum of the cut pieces not in `S`
-(`subCarrier Sᶜ`) and the S region of K22b (`restrictCarrier`, recast to the kind of the cut
-carrier by `recastCarrier`), oriented by pullback along the fold map `contractFold` (the cut map
-on the first summand, the inclusion on the second), whose differential is bijective everywhere
-(`mfderiv_contractFold_bijective`). The pieces are those not in `S` and the S region
-(`contractComponents`, the region last); a piece is connected because its interior is
-(`range_subset_closure_diff_crossing`). `contractMap` sends the cut carrier of `T` to the new
-one (identity off `S`, the cut map on `S`), and `contractFold ∘ contractMap` is the cut map.
-
-The seams are those of `T` not internal to `S` (`NonInternal`); a side in `S` has as collar the
-half collar of the crossing seam in seam coordinates (K22b), a side not in `S` keeps its collar
-(`contractLeftCollar`, `contractRightCollar`, `sumInlPD`, `sumInrPD`). The boundary reversal is
-transferred from `T` through the two orientation-compatible fold maps
-(`collar_orientation_transfer`). The external tori are those of `T`. The gluing is equivariant
-for `contractMap` (`contractMap_flip`), so `contractFold` descends to a homeomorphism from the
-quotient onto `W` (`contractReconstruction`), and the interior diffeomorphism is the fold map on
-the interior, an injective local diffeomorphism (`isLocalDiffeomorph_contractInteriorFold`).
-Counts: `contract_components_count`, `contract_pairing_count`, `contract_externalCount`; the
-reconstruction is unchanged (`contract_reconstruction_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def recastCarrier (C : CompactCarrier.{u}) (k : CarrierModel) (h : C.kind = k) :
     CompactCarrier.{u} where
@@ -1422,11 +1392,11 @@ theorem contract_seam_positive (hext : ∀ i, T.externalPiece i ∉ S)
     (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h : s < 1) :
     T.seam (T.nonInternal S j).val (t, s) = T.contractReconstruction S hext hk
       ((T.contractPairing S hext hk).quotientMap ((T.contractPairing S hext hk).rightCollar j
-        ((T.contractPairing S hext hk).matching j t, halfPoint s hs))) := by
+        ((T.contractPairing S hext hk).matching j t, halfSpacePoint s hs))) := by
   rw [contractReconstruction_quotientMap]
   change _ = T.contractFold S hext hk (T.contractRightCollar S hext hk j
-    (T.pairing.matching _ t, halfPoint s hs))
-  rw [T.contractRightCollar_apply S hext hk j (show (T.pairing.matching _ t, halfPoint s hs) ∈
+    (T.pairing.matching _ t, halfSpacePoint s hs))
+  rw [T.contractRightCollar_apply S hext hk j (show (T.pairing.matching _ t, halfSpacePoint s hs) ∈
     halfCollarSource from h), contractFold_contractMap]
   exact T.seam_positive _ t s hs h
 
@@ -1435,11 +1405,11 @@ theorem contract_seam_negative (hext : ∀ i, T.externalPiece i ∉ S)
     (t : Torus) (s : ℝ) (hs : s ≤ 0) (h : -1 < s) :
     T.seam (T.nonInternal S j).val (t, s) = T.contractReconstruction S hext hk
       ((T.contractPairing S hext hk).quotientMap ((T.contractPairing S hext hk).leftCollar j
-        (t, halfPoint (-s) (neg_nonneg.mpr hs)))) := by
+        (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))) := by
   rw [contractReconstruction_quotientMap]
   change _ = T.contractFold S hext hk (T.contractLeftCollar S hext hk j
-    (t, halfPoint (-s) (neg_nonneg.mpr hs)))
-  rw [T.contractLeftCollar_apply S hext hk j (show (t, halfPoint (-s) (neg_nonneg.mpr hs)) ∈
+    (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))
+  rw [T.contractLeftCollar_apply S hext hk j (show (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)) ∈
     halfCollarSource from show -s < 1 by linarith), contractFold_contractMap]
   exact T.seam_negative _ t s hs h
 
@@ -1745,4 +1715,4 @@ end Contract
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

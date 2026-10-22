@@ -2,37 +2,16 @@ import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 
-/-!
-# Order-zero metric error of a cusp embedding (F-a, binding at order 0)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` (`Geometry/Collapse/CuspBoundary.lean`) the field
-`metric_error` bounds the `H`-norms of `∇_H^k (e*g - H)` by `δ`, `H = dz² + e^{-z} q` the model
-cusp metric. Its order-zero part alone gives, at EVERY point of `cuspDomain` (boundary included):
-
-* `CuspEmbedding.abs_pullback_inner_sub_le`: `|g(De v, De w) - H(v, w)| ≤ δ |v|_H |w|_H`;
-* `CuspEmbedding.abs_height_deriv_le`: `|dz(v)| ≤ (1 - δ)^{-1/2} |De v|_g`,
-  i.e. `|dz|_g ≤ (1-δ)^{-1/2}`;
-* `CuspEmbedding.pullback_inner_vertical_le`: a vertical vector (`v.1 = 0`) has
-  `|De v|_g² ≤ (1 + δ) dz(v)²`, i.e. `|dz|_g ≥ (1+δ)^{-1/2}`;
-* the BSA01 numbers (blueprint 207B, B:7591): for `δ ≤ 1/100`, `|dz(v)| ≤ 1.01 |De v|_g` and
-  `|De v|_g ≤ 1.01 |dz(v)|` on vertical vectors (`…_le_of_le_hundredth`).
-
-The curvature (order-two) part of the binding needs a finite-order transfer through the `C^{K+1}`
-map `e.toFun`; it is not attempted here (lane B-1 sheet, item F-a.C).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
-open GC.Endpoint Bundle
+open DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-/-- The cusp metric error evaluated on a pair of vectors is the difference of the pulled-back
-inner product and the model inner product. -/
 theorem cuspMetricError_apply_vec2 {W : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W.model W.Carrier) (H : HyperbolicCusp)
     (f : CuspHalfSpace → W.Carrier) (p : CuspHalfSpace)
@@ -43,7 +22,6 @@ theorem cuspMetricError_apply_vec2 {W : CompactCarrier.{u}}
   rw [← localPullInner_apply (I := halfCollarModel) (J := W.model) g f p v w]
   rfl
 
-/-- The model cusp metric dominates the square of the height derivative. -/
 theorem sq_height_le_cusp_inner (H : HyperbolicCusp) (p : CuspHalfSpace)
     (v : TangentSpace halfCollarModel p) :
     (v.2 0) ^ 2 ≤ H.metric.inner p v v := by
@@ -51,7 +29,6 @@ theorem sq_height_le_cusp_inner (H : HyperbolicCusp) (p : CuspHalfSpace)
   have hq : 0 ≤ H.torusMetric.inner p.1 v.1 v.1 := metric_inner_self_nonneg _ _ _
   nlinarith [Real.exp_pos (-p.2.val 0)]
 
-/-- On vertical vectors the model cusp metric is the square of the height derivative. -/
 theorem cusp_inner_vertical (H : HyperbolicCusp) (p : CuspHalfSpace)
     (v : TangentSpace halfCollarModel p) (hv : v.1 = 0) :
     H.metric.inner p v v = (v.2 0) ^ 2 := by
@@ -63,8 +40,6 @@ theorem cusp_inner_vertical (H : HyperbolicCusp) (p : CuspHalfSpace)
     rfl
   rw [H.metric_formula, hq, mul_zero, add_zero, sq]
 
-/-- Order-zero binding of the metric error of a cusp embedding: at every point of the cusp
-domain the pulled-back inner product is `δ`-close to the model one, relative to the model norms. -/
 theorem CuspEmbedding.abs_pullback_inner_sub_le {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -83,7 +58,6 @@ theorem CuspEmbedding.abs_pullback_inner_sub_le {W : CompactCarrier.{u}}
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_right h0 (by positivity)
 
-/-- The pulled-back metric dominates `(1 - δ)` times the model metric on the cusp domain. -/
 theorem CuspEmbedding.one_sub_mul_le_pullback_inner {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -95,7 +69,6 @@ theorem CuspEmbedding.one_sub_mul_le_pullback_inner {W : CompactCarrier.{u}}
   rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at h
   linarith [(abs_le.mp h).1]
 
-/-- The pulled-back metric is at most `(1 + δ)` times the model metric on the cusp domain. -/
 theorem CuspEmbedding.pullback_inner_le_one_add_mul {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -107,7 +80,6 @@ theorem CuspEmbedding.pullback_inner_le_one_add_mul {W : CompactCarrier.{u}}
   rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at h
   linarith [(abs_le.mp h).2]
 
-/-- Upper bound of the height derivative (`|dz|_g ≤ (1-δ)^{-1/2}`) on the cusp domain. -/
 theorem CuspEmbedding.abs_height_deriv_le {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hδ : δ < 1) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -129,8 +101,6 @@ theorem CuspEmbedding.abs_height_deriv_le {W : CompactCarrier.{u}}
       (mfderiv halfCollarModel W.model e.toFun p v)) := Real.sqrt_le_sqrt hsq
     _ = _ := by rw [Real.sqrt_mul (inv_nonneg.mpr hpos.le), Real.sqrt_inv]
 
-/-- On vertical vectors the pulled-back length is controlled by the height derivative
-(`|dz|_g ≥ (1+δ)^{-1/2}`). -/
 theorem CuspEmbedding.pullback_inner_vertical_le {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -140,7 +110,6 @@ theorem CuspEmbedding.pullback_inner_vertical_le {W : CompactCarrier.{u}}
   have h := e.pullback_inner_le_one_add_mul hp v
   rwa [cusp_inner_vertical e.cusp p v hv] at h
 
-/-- BSA01's `|dz| ≤ 1.01` on the collar, at the level of the embedding: for `δ ≤ 1/100`. -/
 theorem CuspEmbedding.abs_height_deriv_le_of_le_hundredth {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hδ : δ ≤ 1 / 100) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -155,8 +124,6 @@ theorem CuspEmbedding.abs_height_deriv_le_of_le_hundredth {W : CompactCarrier.{u
   rw [inv_le_comm₀ (Real.sqrt_pos.mpr (by linarith)) (by norm_num)]
   simpa [one_div] using hs
 
-/-- BSA01's `|dz| ≥ 1/1.01` on the collar, at the level of the embedding: for `δ ≤ 1/100`, a
-vertical vector has `|De v|_g ≤ 1.01 |dz(v)|`. -/
 theorem CuspEmbedding.sqrt_pullback_inner_vertical_le_of_le_hundredth {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hδ : δ ≤ 1 / 100) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)

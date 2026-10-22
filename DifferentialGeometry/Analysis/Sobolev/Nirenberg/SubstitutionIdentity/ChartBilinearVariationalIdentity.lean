@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.Su
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionGradTendsto
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.ChartBilinearTrivialCases
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -40,7 +39,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private theorem exists_chart_target_cutoff_strong
@@ -87,7 +85,6 @@ private lemma fderiv_chi_zero_on_cthickening
     (fderiv ℝ χ x) (EuclideanSpace.single i 1) = 0 :=
   DifferentialGeometry.Analysis.Sobolev.Euclidean.fderiv_cutoff_apply_zero_on_cthickening
     (d := Module.finrank ℝ E) hδ hχ_one hx i
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma chi_eq_one_on_cthickening
@@ -636,7 +633,6 @@ private lemma nirenbergTestFunction_uChart_memLp_cthickening
   rw [h_test_eq]
   exact h_restrict_lp
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_at_v_h_of_compact_support
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -749,7 +745,6 @@ theorem variational_identity_at_v_h_of_compact_support
     hK_0_compact hη hη_support k hh h_thick
     wpv hv_h_lp hv_h_grad_lp uSeq hu_seq_smooth h_v_seq_support
     h_v_seq_l2 h_v_seq_grad_l2
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_v_h_expanded_of_compact_support
@@ -1047,7 +1042,6 @@ private lemma diffQuot_uChart_memLp_K_0
     intro y hy
     exact (h_pt_eq y hy).symm
   exact MemLp.ae_eq h_ae_eq hdq_u_ext_lp_restrict
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma translate_weightedInvGramOnEuclid_continuousOn_K_0
@@ -1360,7 +1354,6 @@ private lemma diffQuotCoeff_cutoffDeriv_partial_diffQuotUChart_integrable_K_0
     funext y; ring
   rw [← h_eq]
   exact h_int
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma principal_post_ibp_integral_eq_symbolic
@@ -1731,7 +1724,6 @@ private lemma principal_post_ibp_integral_eq_symbolic
     rw [integral_finsetSum _ (fun j _ => hT4_ij_int i j)]
   rw [h_int_expand, h_thick_to_K_0, h_split, h_principalTerm, h_cross1,
     h_cross2, h_cross3]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_after_product_rule_of_compact_support

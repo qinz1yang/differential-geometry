@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamilyB
 
-/-!
-# The enriched regional kernel exporting the rank bound (lane BCG-5)
-
-`exists_regional_chartFamilyEABR_BCG5` is lane BCG-2's enriched regional kernel
-`exists_regional_chartFamilyEAB_BCG2` (same prefix, same proof) whose conclusion also exports the
-rank bound the kernel proves from the model hypothesis, `∀ x ∈ U₁, scaledSplittingRank ρ hρ β x ≤ 2`
-(conjunct placed right before `∃ E`), for the SAME scale: the producer gap found by lane BCG-4
-(BCG01's edge-collar cover needs no 3-splitting at the collar points `B(j, 100Δρ_j) ⊆ U₁`).
-Every other clause is verbatim. The consumer is the binding twin
-`exists_interior_chartFamilyEABR_BCG5` (LE/BoundaryRegionalBindingBR.lean).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,20 +40,6 @@ private theorem regional_chartFamilyEABR_scale_bounds (Δ κ b β₁ β₂ : ℝ
   · exact (le_add_of_nonneg_left (add_nonneg hbase.le hbi)).trans
       (le_add_of_nonneg_right hβ₂i)
 
-/-- **The enriched regional kernel with the rank bound** (lane BCG-5): BCG-2's
-`exists_regional_chartFamilyEAB_BCG2` whose conclusion also carries
-`∀ x ∈ U₁, scaledSplittingRank ρ hρ β x ≤ 2` (right before `∃ E`). Text of BCG-2:
-(review 51; twin of `exists_regional_chartFamilyEA_BDRY4`).
-Prefix = the kernel's, with `σs, vs` after `b` (immediately before `∃ b₀`). On the carrier, besides
-`(U₁, U₂, Kc)` and its margin: revised edge regions `Ue₂ ⊆ Ue₁` with their margin
-`p ∈ Ue₂, d(a, p) < Δρ(a) ⇒ a ∈ Ue₁` and the domain clause `B(a, 1000Δρ(a)) ⊆ U₁` for `a ∈ Ue₁`.
-Output (ONE existence statement): a `ChartFamilyEOn … U₁ U₂` with circle adapted packets whose
-slim centres carry the value clause `|η_j − u_j| < vs` on `B(j, 10⁶Δρ(j))` (ONE choose, inside the
-slim producer), and a revised edge family `E` on `(Ue₁, Ue₂)` — the SAME edge threshold chain called
-a second time at the carrier level — with its coarse-border composite, its LC84 disk packets and
-EGP05 sections (BE-1's edge kernel), the domain clause at its centres and the four-family cover of
-`Ue₂` with `E`; the circle family carries LFR07's residual enclosure (BE-1's circle kernel). Extra
-requests of BE-1's kernels: `ε, μ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`, and `∃ bd₀` after `v, A` (`b < bd₀`). -/
 theorem exists_regional_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
@@ -232,7 +206,6 @@ theorem exists_regional_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) :
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R :=
     fun p hp R hR hRb => hder p hp R hR (hRb.le.trans hbL)
-  -- the circle half
   have hΛ2 : Λ * 2000000 ≤ 1 / 100 := by
     have h := mul_le_mul_of_nonneg_right hΔ1
       (mul_nonneg hΛ.le (by norm_num : (0 : ℝ) ≤ 2000000))
@@ -241,18 +214,15 @@ theorem exists_regional_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) :
   have hβ2b : β 2 ≤ β₀ := by rw [hβ2]; exact hβ₂β₀
   obtain ⟨circle, hcut, ⟨hAd⟩, hres⟩ := hC X g hmetric ρ hρpos hΛ.le hρlip hΛ2 β hσa hβ2b U₁ U₂ Kc
     hKc hU₁ hmodel (fun p hp => (hforms p hp).1) (fun p hp => (hforms p hp).2.1)
-  -- the slim half
   have hder' : ∀ p ∈ U₁, ∀ R, 0 < R → R < (β 1)⁻¹ → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R :=
     fun p hp R hR hRβ => hder p hp R hR (hRβ.le.trans hβ1L)
   obtain ⟨slim, hslimcv⟩ := hS X g hmetric o ρ hρpos hΛ.le hρlip hΛΔ β hβ1 hβ1S U₁ U₂ Kc hKc hU₁
     (fun p hp => (hforms p hp).2.2.1) hvol hder' (fun p hp => (hforms p hp).2.2.2.1)
-  -- the edge half
   obtain ⟨edge, hcoarse, -, -⟩ := hE X g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1e hσa₀ U₁ U₂ Kc hKc
     hU₁ hU₂ hmargin (fun p hp => hmodel p (hU₂ hp)) (fun p hp => (hforms p hp).2.2.2.2.1)
     (fun p hp => (hforms p hp).2.2.2.2.2.1) (fun p hp => (hforms p hp).2.2.2.2.2.2) hvol hderb
-  -- the revised edge half: the SAME threshold chain, called on `(Ue₁, Ue₂)`
   have hUe1 : Ue₁ ⊆ U₁ := fun a ha =>
     hdomE a ha (mem_ball_self (mul_pos (mul_pos (by norm_num) hΔpos) (hρpos a)))
   obtain ⟨edgeB, hcoarseB, hdiskB, hsecB⟩ := hE X g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1e hσa₀
@@ -260,7 +230,6 @@ theorem exists_regional_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) :
     (fun p hp => (hforms p (hUe1 hp)).2.2.2.2.1) (fun p hp => (hforms p (hUe1 hp)).2.2.2.2.2.1)
     (fun p hp => (hforms p (hUe1 hp)).2.2.2.2.2.2) (fun p hp => hvol p (hUe1 hp))
     (fun p hp => hderb p (hUe1 hp))
-  -- the rank bound `≤ 2` on `U₁` (from the model)
   have hrank : ∀ x ∈ U₁, scaledSplittingRank.{0, 0} ρ hρpos β x ≤ 2 := by
     intro x hx1
     obtain ⟨C, mC, c, hCc, -, hCdim, hCcomp, hCseg, ⟨f⟩⟩ := hmodel x hx1

@@ -8,16 +8,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **(S1)** The buffered core map restricted to its open domain is an injective local
-diffeomorphism (the hypotheses shape of `ball_subset_image_of_metric_lower_on_opens`). -/
 theorem bufferedMap_localDiffeo_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : B.domain i t => B.map i t ht x) ∧
       Function.Injective (fun x : B.domain i t => B.map i t ht x) := by
@@ -27,11 +25,8 @@ theorem bufferedMap_localDiffeo_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun q => injective_mfderiv_of_isImmersionAt _ _ _ q
       (hemb.isImmersion.isImmersionAt q)) rfl
 
-/-- **(S3)** First exit: with the C⁰ lower comparison on the closed `h`-ball of radius `R`
-(inside the domain), the ambient ball of radius `R / L` about `φ y` lies in `φ` of that closed
-ball. -/
 theorem ambient_ball_subset_image_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation t).Carrier)
     (y : (B.model i).Carrier) (hy : y ∈ B.domain i t) {R L : ℝ} (hR : 0 < R) (hL : 0 < L)
@@ -60,4 +55,4 @@ theorem ambient_ball_subset_image_S35 {P : OrientedThreeStage.{u}} {g : P.Metric
   obtain ⟨x, hx, rfl⟩ := hcap hz
   exact ⟨x.val, hx, rfl⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

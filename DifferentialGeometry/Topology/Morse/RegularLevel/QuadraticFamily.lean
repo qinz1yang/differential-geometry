@@ -103,5 +103,4 @@ theorem exists_diffeomorph_family_level_transport_radial
   have h := hradial Unit.unit x hx a t ⟨by linarith [ht.2], by linarith [ht.1]⟩
   simpa only [hΦa, Diffeomorph.symm_refl, Diffeomorph.coe_refl, id_eq] using h
 
-
 end DifferentialGeometry.Topology.Morse

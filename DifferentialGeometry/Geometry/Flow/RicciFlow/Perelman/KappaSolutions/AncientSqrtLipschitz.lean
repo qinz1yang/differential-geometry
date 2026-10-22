@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Comparison.Distance.SqrtSupport
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness
@@ -92,13 +92,13 @@ theorem sqrt_redLength_sub_le_distance_of_continuous_and_minimizers
     rw [hfactor]
     exact hbound'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -257,4 +257,4 @@ theorem rmNorm_le_of_rescaled_distance_le
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * D) ^ 2) := by
   exact rmNorm_le_on_past_of_rescaled_distance_le F hF p q x htau hD hbase hdist le_rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

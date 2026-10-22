@@ -3,21 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0J
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SlimCircle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonLayers
 
-/-!
-The X136 singleton row data: actual closed-zero domain on the whole round sphere and honest
-empty cusp, slim, edge and circle families. No nonempty handle or port is represented here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
 def zeroDomains : ZeroDomains zeroW where
   count := 1
@@ -83,7 +78,6 @@ def zeroSlim : SlimPiecesV2 zeroW zeroDomains zeroCusps where
   endFn_regular e := e.1.1.1.elim0
   endFn_level e := e.1.1.1.elim0
   endFn_eq e := e.1.1.1.elim0
-
 
 theorem noWholeFace (Q : ConnectedClosedOrientedManifold.{0} 3)
     (F : ModelBoundaryFace (wholePiece Q)) : False := by
@@ -173,7 +167,6 @@ def emptyCircles (Q : ConnectedClosedOrientedManifold.{0} 3) :
   cbase := ∅
   cbase_compact := isCompact_empty
 
-
 def zeroEdges := emptyEdges standardThreeSphere
 
 def zeroCircles := emptyCircles standardThreeSphere
@@ -233,7 +226,6 @@ def emptyEdgeModels (Q : ConnectedClosedOrientedManifold.{0} 3) :
   circleTriv_proj j := j.elim0
   circleTriv_disk j := j.elim0
   circleTriv_rim j := j.elim0
-
 
 def configurationZero : (b : Bool) → ZeroDomains (configurationW b)
   | false => zeroDomains
@@ -433,4 +425,4 @@ def configurationRows (b : Bool) : FC39RowsV2 (configurationW b)
   junctions := configurationJunctions b
   labelledTubes := configurationTubes b
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

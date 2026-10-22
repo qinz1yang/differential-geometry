@@ -1,28 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesZeroJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndOfArcOCL
 
-/-!
-# Draft 74, the zero and the new part of `∂M₂` at `D_R` (exit `slimExitAt3_OCL`)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G30 (suffix `_JN74`). On the slim pieces `Pc` of the chosen
-exit `slimExitAt3_OCL` (G4/G5 of S-REG-CHAIN6: end values, end classification):
-
-* `zeroPart_fwd_JN74` / `zeroPart_bwd_JN74`: a point `x` of `∂M₁` outside the slim piece lies in
-  an UNSHARED zero face, and conversely;
-* `newPart_fwd_JN74` / `newPart_bwd_JN74`: a point of `∂(slim piece) ∖ ∂M₁` lies in a NEW end,
-  and conversely.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,13 +29,10 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
 
-/-- The slim pieces of the chosen exit `slimExitAt3_OCL`. -/
 abbrev slimPieces3_JN74 : SlimPiecesV2 W (S.zsp02SmoothExit74 hεr).rows M.cusp_R74 :=
   slimPiecesOfExits74 (S.slimExitAt3_OCL B hT hεr A hK).exit
     (S.slimExitAt3_OCL B hT hεr A hK).disjoint
 
-/-- **The end set of an end of the pieces of `slimExitAt3_OCL` is the image of the slim piece
-part**: every point of an end set is `ψ` of a point of the slim piece. -/
 theorem endSet_mem_slimPiece_JN74 (e : (S.slimPieces3_JN74 B hT hεr A hK).End) {z : W.Carrier}
     (hz : z ∈ (S.slimPieces3_JN74 B hT hεr A hK).endSet e) :
     ∃ y : M.X, M.ψ y = z ∧
@@ -61,7 +46,6 @@ theorem endSet_mem_slimPiece_JN74 (e : (S.slimPieces3_JN74 B hT hεr A hK).End) 
   obtain ⟨y, hy, rfl⟩ := hU'
   exact ⟨y, rfl, (S.goodCut_OCL B hT hεr).slimSet_eq ▸ hy⟩
 
-/-- **A point of `∂M₁` outside the slim piece lies in an unshared zero face.** -/
 theorem zeroPart_fwd_JN74 {x : M.X}
     (hxM : x ∈ frontier (interior S.chain.zeroUnion_ZSP35)ᶜ)
     (hxS : x ∉ S.chain.slimPiece_ZSP35 (S.goodCut_OCL B hT hεr).K₃.carrier) :
@@ -78,7 +62,6 @@ theorem zeroPart_fwd_JN74 {x : M.X}
   rw [M.ψ.injective hy] at hyS
   exact hxS hyS
 
-/-- **A point of an unshared zero face lies on `∂M₁` outside the slim piece.** -/
 theorem zeroPart_bwd_JN74 {x : M.X}
     (F : {F : NeighbourFace (S.zsp02SmoothExit74 hεr).rows M.cusp_R74 //
       ∀ e, (S.slimPieces3_JN74 B hT hεr A hK).endKind e ≠ some F})
@@ -115,7 +98,6 @@ theorem zeroPart_bwd_JN74 {x : M.X}
     exact hF' e hF''
   · exact disjoint_left.1 ((S.zsp02SmoothExit74 hεr).rows.disjoint hii) ⟨p', hpx'⟩ ⟨p, hpx⟩
 
-/-- **A point of `∂(slim piece)` off `∂M₁` lies in a NEW end.** -/
 theorem newPart_fwd_JN74 {x : M.X}
     (hxS : x ∈ frontier (S.chain.slimPiece_ZSP35 (S.goodCut_OCL B hT hεr).K₃.carrier))
     (hxM : x ∉ frontier (interior S.chain.zeroUnion_ZSP35)ᶜ) :
@@ -138,7 +120,6 @@ theorem newPart_fwd_JN74 {x : M.X}
         S.frontier_of_zeroFace_JN74 hεr (S.zsp02SmoothExit74 hεr) i' Fm' hxn)
     · exact (IsEmpty.false b').elim
 
-/-- **A point of a NEW end lies on `∂(slim piece)` and off `∂M₁`.** -/
 theorem newPart_bwd_JN74 {x : M.X}
     (en : (S.slimPieces3_JN74 B hT hεr A hK).NewEnd)
     (hxe : M.ψ x ∈ (S.slimPieces3_JN74 B hT hεr A hK).endSet en.1) :

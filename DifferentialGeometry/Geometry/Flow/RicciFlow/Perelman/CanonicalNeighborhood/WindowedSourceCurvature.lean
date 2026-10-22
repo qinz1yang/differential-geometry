@@ -1,19 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonCurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -45,7 +44,6 @@ theorem WindowedModelWitness.source_curvature_bound_at_of_model
     (by have hh := five_le_modelOrder W.eps_pos heps4; omega) hK hs
     (W.buffered_ball (riemannianClosedBallOf_mono (W.model.S.base.metric 0)
       W.model.basepoint (le_add_of_nonneg_right zero_le_one) hy)) hy hrm
-
 
 theorem WindowedModelWitness.source_curvature_bound_of_model
     {eps kappa K : ℝ} {x : M} {t : ℝ}
@@ -118,7 +116,6 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
   exact ⟨himageCompact.of_isClosed_subset
     (isClosed_le (continuous_riemannianEDist (ghat s) (W.embedding p)) continuous_const) hcapture, hcapture⟩
 
-
 theorem WindowedModelWitness.source_closedBall_compact_subset
     {eps kappa R r : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t)
@@ -131,7 +128,6 @@ theorem WindowedModelWitness.source_closedBall_compact_subset
   have h := W.source_closedBall_compact_subset_image W.model.basepoint hR
     (riemannianClosedBallOf_mono _ _ hRfull) hr hs
   simpa only [W.base_map] using h
-
 
 theorem WindowedModelWitness.source_unitBall_compact_subset
     {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -152,7 +148,6 @@ theorem WindowedModelWitness.source_unitBall_compact_subset
     linarith
   exact W.source_closedBall_compact_subset (by norm_num) hRtwo
     (by nlinarith) ⟨by linarith [hs.1], hs.2⟩
-
 
 theorem WindowedModelWitness.closedBall_compact_curvature_bound
     {eps kappa K R r a b tau : ℝ} {x : M} {t : ℝ}
@@ -179,7 +174,6 @@ theorem WindowedModelWitness.closedBall_compact_curvature_bound
   exact W.source_curvature_bound_at_of_model heps4 hK (hwindow hs)
     (riemannianClosedBallOf_mono _ _ hRfull hy) (hmodel s hs y hy)
 
-
 theorem WindowedModelWitness.unitBall_compact_curvature_bound
     {eps kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
@@ -196,6 +190,6 @@ theorem WindowedModelWitness.unitBall_compact_curvature_bound
   obtain ⟨hcompact, hcapture⟩ := W.source_unitBall_compact_subset heps4 ha
   exact ⟨hcompact, fun s hs z hz => W.source_curvature_bound_of_model heps4 hK hmodel hs (hcapture hz)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

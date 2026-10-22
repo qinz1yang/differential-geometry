@@ -3,61 +3,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HclosFir
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallKappaC11PK
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-/-!
-# 短窗距离畸变的 witness 局域 producer（O-CH11-DISTLA G1，后缀 `_P6DL`）
-
-三处端点 Ricci（FOOT4 `hdistL`/`hdistLA`、PBKAPPA `PickedBallEndpointRicci_C11PK`、PICKSEL 中心 `hRic`）
-都是 `ricci_seed_or_scal_P6L4` 的结论形（窗口时刻 `t`，两端 `ℓ`-球 `Ric ≤ 3/ℓ²`）：seed 端 K0 已付，
-U 端只缺 `hscal`（`B_t(x, ℓ)` 上 `R ≤ C·Q`）。本文件用 hgood 的 **witness 球**（`SpatialCanonicalWitness`：
-`radius ≥ R^{-1/2}`、domain 上 `C2`-可比）付 `hscal`：
-* **G1a `scalar_spread_local_P6DL`（PROVED）**：局域 clopen spread（Ch12 `cn_scalar_spread_S63` 的局域版，
-  witness 只在 `B(x, ρ)` 内、只在 `R > N` 处要）：`R(x) ≤ Mb`、`N ≤ Mb`、`ρ²·2C2·Mb ≤ 1` ⇒
-  `B(x, ρ)` 上 `R < 2C2·Mb`。球 path-connected + `R` 连续；`R = 2C2·Mb` 的点的 witness 球
-  （半径 `≥ (2C2Mb)^{-1/2} ≥ ρ`）上 `R ≥ 2Mb > R(x)`，故不含 `x`，矛盾。
-* **G1b `pickedBallTop_of_witness_spread_P6DL`（PROVED）**：hpick `PickedBallTop_C11PB (2C2Λ₀) Rad`
-  ⇐ `PickedBallWitness_C11PB Rad qthr` + G1a，条件 `qthr ≤ Λ₀·q`、`1 ≤ Λ₀`、`1 ≤ C2`、
-  **`Rad²·2C2Λ₀ ≤ 1`**（即 `Rad ≤ (2C2Λ₀)^{-1/2}`，`Λ = 2C2Λ₀`）。family 形
-  `pickedBallTop_of_hgood_P6DL`：hgood（`HgoodCg_C11SH`）+ 中心 Good(L/2) + `Rad ≤ L/2` +
-  `Cg·R_n ≤ Λ₀·q` ⇒ hpick，**无 binder**。
-* **G1 单时刻**：`scalar_ball_of_hgood_P6DL`（hscal ⇐ hgood witness + 点值 `R_s(x) ≤ Mb` + Good 余量
-  `d_s(O, x) + ℓ ≤ d_σ + L/√R`）；`endpointRicci_of_witness_P6DL`（+ K0 + HI ⇒ 两端 `ℓ`-球 Ricci，
-  `ricci_seed_or_scal_P6L4`）。
-* **G1c `hdistL_of_witness_P6DL`（PROVED，短窗）**：slab `j` 内 `[τ, v]`，顶时刻点值 `R_v(x) ≤ M`、
-  `Ctime′·M·(v − τ) ≤ 1/2`（worldline ODE `scalar_le_two_mul_of_localDeriv_C11SC2`，导数 = hgood 时间分量）、
-  `ℓ²·4C2′M ≤ 1`、顶时刻余量 `d_v(O, x) + (8/ℓ)(v − τ) < d_σ + Lc/√R`、`Lc/√R + ℓ ≤ L/√R` ⇒
-  `∀ s ∈ [τ, v]`，`d_s(O, x) ≤ d_v(O, x) + (8/ℓ)(v − s)`。Good 停止由 `firstExit_distance_stopped_C11SC2`
-  内部闭合（不是 hstop）。
-* **G2 `footprint_of_witness_P6DL`**：G1c + 顶时刻距离 ⇒ 窗口 footprint `d_s(O, x) < D`。
-
-**尺度**：witness 尺度 `ℓ = ℓ₀/√Q`（`ℓ₀² · 4C2′ · M/Q ≤ 1`）；深度 `θ/Q` 受 ODE 限
-`Ctime′·(M/Q)·θ ≤ 1/2`；U 球半径受 spread 限 `r ≤ (2C2Λ₀)^{-1/2}`。∀`r`、∀`T` 大形
-（FOOT4 `hdistL`、J10WIRE2 `hballT`）= bounded curvature at bounded distance / 深窗格点 anchor，
-witness 链给不出（见 state HANDOVER 的 BLOCKED 精确缺口）。
-
-非循环：只用 hgood（witness 空间分量 + 时间分量）+ K0 seed + HI `hpin` + 算术；不经 hstop / hstopE /
-hclosG / hscalU / BCBD / CanonicalLateCore / hspine；hpick 是 **G1b 的结论**，不作输入。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness I3)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness I3)
 
 section Spread
 
-/-- **G1a 局域 clopen spread（`_P6DL`，PROVED）**：`B(x, ρ)` 内 `R > N` 处有 `SpatialCanonicalWitness`，
-`R(x) ≤ Mb`、`N ≤ Mb`、`ρ²·(2C2·Mb) ≤ 1` ⇒ `B(x, ρ)` 上 `R < 2C2·Mb`（Ch12 `cn_scalar_spread_S63`
-的局域版：witness 只在球内要）。 -/
 theorem scalar_spread_local_P6DL {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I3 M) {ε C1 C2 N Mb ρ : ℝ} (hC2 : 1 ≤ C2) (hMb : 0 < Mb)
@@ -123,10 +85,6 @@ end Spread
 
 section PickedTop
 
-/-- **G1b：hpick ⇐ witness + 局域 spread（`_P6DL`，PROVED）**。`q := R(v, w)`；
-`PickedBallWitness_C11PB Rad qthr`（球 `B_v(w, Rad/√q)` 上 `R > qthr` 处 witness）、`qthr ≤ Λ₀·q`、
-`1 ≤ Λ₀`、`1 ≤ C2`、`Rad²·(2C2Λ₀) ≤ 1` ⇒ `PickedBallTop_C11PB (2C2Λ₀) Rad`（`B_v(w, Rad/√q)` 上
-`R ≤ 2C2Λ₀·q`）。Rad 上限 = `(2C2Λ₀)^{-1/2}`，输出常数 `Λ = 2C2Λ₀`。 -/
 theorem pickedBallTop_of_witness_spread_P6DL {Rad qthr ε C1 C2 Λ₀ : ℝ}
     (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier)
@@ -171,8 +129,6 @@ theorem pickedBallTop_of_witness_spread_P6DL {Rad qthr ε C1 C2 Λ₀ : ℝ}
     rw [ENNReal.ofReal_of_nonpos hle] at hx'
     exact (ENNReal.not_lt_zero hx')
 
-/-- **G1b family 形：hpick ⇐ hgood（`_P6DL`，PROVED，无 binder）**：`pickedBallWitness_of_hgood_C11PB`
-（中心 Good(L/2)、`Rad ≤ L/2`、`R_n ≤ q`）+ G1b，阈值 `Cg·R_n ≤ Λ₀·q`。 -/
 theorem pickedBallTop_of_hgood_P6DL {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -211,10 +167,6 @@ end PickedTop
 
 section Single
 
-/-- **G1 单时刻 hscal（`_P6DL`，PROVED）**：slab `j` 内时刻 `s`（hgood 时间窗内）、U 端点 `x`：点值
-`R_s(x) ≤ Mb`、`Cg·R ≤ Mb`、Good 余量 `d_s(O, x) + ℓ ≤ d_σ + L/√R`、`ℓ²·(2C2′·Mb) ≤ 1` ⇒
-`B_s(x, ℓ)` 上 `R ≤ 2C2′·Mb`（= `ricci_seed_or_scal_P6L4` 的 `hscal`，`C·Q = 2C2′·Mb`）。
-witness 只在球内 `R > Cg·R` 处由 hgood 给（`witness_of_hgood_slab_Cg_P6LS3`），再 G1a spread。 -/
 theorem ObservedHistory.scalar_ball_of_hgood_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -269,14 +221,10 @@ theorem ObservedHistory.scalar_ball_of_hgood_P6DL {eps C1' C2' : ℝ} {Ctime' : 
   exact (scalar_spread_local_P6DL ((H.event j).incoming.flow.base.metric s) hC2 hMb hCgM x hxs
     hℓ hℓM hcn z hz).le
 
-/-- **G1 `endpointRicci_of_witness_P6DL`（`_P6DL`，PROVED）**：单时刻 `s`，seed 端 K0（`ℓ ≤ r/50`、
-`r⁻² ≤ K`）+ U 端 hscal（`scalar_ball_of_hgood_P6DL`，`C = 2C2′`、`Q` = 点值上界）+ HI pinching
-（`2√3(C/2 + max C (2e⁴))Q ≤ K`）、`Kℓ² ≤ 1` ⇒ 两端 `ℓ`-球 `Ric ≤ (3/ℓ²) g`
-（= `ricci_seed_or_scal_P6L4` 结论逐字 = PBKAPPA / PICKSEL / FOOT4 端点 Ricci 的点形）。 -/
 theorem ObservedHistory.endpointRicci_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -328,18 +276,10 @@ end Single
 
 section Window
 
-/-- **G1c `hdistL_of_witness_P6DL`（`_P6DL`，PROVED，短窗）**：slab `j` 内 `[τ, v]`（hgood 时间窗内），
-U 端点 `x`：顶时刻点值 `R_v(x) ≤ M`、`Cg·R ≤ M`、ODE 预算 `Ctime′·M·(v − τ) ≤ 1/2`、witness 尺度
-`ℓ²·2C2′·(2M) ≤ 1`、P6L4 常数（`Q = 2M`、`C = 2C2′`）、顶时刻余量
-`d_v(O, x) + (8/ℓ)(v − τ) < d_σ + Lc/√R`、`Lc/√R + ℓ ≤ L/√R` ⇒ `∀ s ∈ [τ, v]`，
-`d_s(O, x) ≤ d_v(O, x) + (8/ℓ)(v − s)`（I.8.3(b)）。
-证明：`firstExit_distance_stopped_C11SC2`（`d < d_σ + Lc/√R` 停止）；停止区间内 (1) worldline ODE
-`scalar_le_two_mul_of_localDeriv_C11SC2`（导数 = hgood 时间分量 `deriv_of_hgood_slab_Cg_C11SC2`）给
-`R_s(x) ≤ 2M`；(2) G1 `endpointRicci_of_witness_P6DL`。 -/
 theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -441,14 +381,10 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
     haT hsT has hsmall hclock seedTrace ha₀ hpin y hgood j
     hs1 hs2 haS hsσ hLs h1 h2 x h2M hCg2M hC2 hxs hℓ hℓM hℓr hKℓ hKr hKC hQs hGx
 
-/-- **G2 `footprint_of_witness_P6DL`（`_P6DL`，PROVED）**：G1c + 顶时刻距离
-`d_v(O, x) ≤ d_σ + Lv/√R`、漂移 `Lv/√R + (8/ℓ)(v − τ) < Lc/√R`、`d_σ < ⊤` ⇒ 窗口 footprint
-`∀ s ∈ [τ, v]`，`d_s(O, x) ≤ d_σ + Lc/√R`（PBKAPPA `PickedBallFootprint_C11PK` /
-PICKSEL 中心 footprint / FOOT4 `hfpL` 的公共核；配 top gate `hdσ` 即 `< A·r`）。 -/
 theorem ObservedHistory.footprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -527,4 +463,4 @@ theorem ObservedHistory.footprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : 
 
 end Window
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

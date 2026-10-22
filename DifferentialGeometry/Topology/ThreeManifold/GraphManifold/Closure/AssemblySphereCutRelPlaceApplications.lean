@@ -1,33 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlace
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutDrillRawApplications
 
-/-!
-# Consumer of the placement: drill a fibre and place a ball chart into the drilled tube
-
-`exists_drilledSolidPlacement`: in a connected compact carrier with a raw presentation, the
-relative physical fibre excision of DRILL-c (`exists_relativeRawPhysicalExcision`) supplies a
-fibre tube `φ` and the drilled carrier `L ↪ Q` (raw, connected, `n + 1` ports, the new port the
-radial collar of the tube); the placement G2 (`exists_solidPlacement`) then carries any interior
-ball chart `c` onto the fill of a given solid-torus ball chart in that same tube, by an
-interior-supported diffeomorphism of `Q`. This is the per-component input of the relative
-reverse-connected-sum comparison.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **Drill and place.** -/
 theorem exists_drilledSolidPlacement (Q : CompactCarrier.{u}) [ConnectedSpace Q.Carrier]
     (G : RawGraphPresentation Q)
     (c : PartialDiffeomorph (𝓡 3) Q.model E3 Q.Carrier ∞) (hc : closedBall 0 2 ⊆ c.source)
@@ -58,4 +45,4 @@ theorem exists_drilledSolidPlacement (Q : CompactCarrier.{u}) [ConnectedSpace Q.
   exact ⟨φ, L, η, R, he, ε, Ψ, Θ, K, r, h3, hI, hLkind, hconn, hη, hrange, hbij, hnew, hK, hKI,
     hfix, hr, hΘ, hmatch⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

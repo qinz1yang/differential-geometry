@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Mass
 
 noncomputable section
 
-
 open MeasureTheory Real
 open scoped RealInnerProductSpace
 

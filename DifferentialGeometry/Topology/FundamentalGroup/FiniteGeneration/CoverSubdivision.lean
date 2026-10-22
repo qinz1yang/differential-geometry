@@ -1,12 +1,13 @@
 import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteLocalCover
 import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Set Metric CategoryTheory
 open scoped unitInterval
 open DifferentialGeometry.Topology.VanKampen
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v w
 
 theorem exists_indexed_covered_subdivision {X : Type u} [TopologicalSpace X]
@@ -96,4 +97,4 @@ theorem functor_path_mem_of_cover {X : Type u} [TopologicalSpace X]
     exact hc.symm ▸ hchain
   exact he ▸ hstd
 
-end GC.Topology
+end DifferentialGeometry.Topology

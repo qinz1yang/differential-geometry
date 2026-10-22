@@ -3,25 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNe
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-REPROVE-B (G3)：record 层 model window 限制
-
-按 reference 重证 astra `ST/CutoffRecordModelRestriction/Basic.lean`（SKIP：依赖 FAIL 的
-`PresentedStaticCapRestriction`）。依赖本车道 G2 `restrictCanonicalWindow_C11RB`。
-`restrictModelWindow_C11RB`：给 selected record 换成更粗的 static model `(D, m, ε)`
-（`D ≤ modelRadius`、`m ≤ modelOrder`、`modelAccuracy ≤ ε`），保持 necks / backward 数据；
-`IsCanonicalCutoffRecordFamily.restrictModelWindow_C11RB`：canonical family 的 model 限制。
--/
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace CutoffParameters
 
-/-- Change the static model estimate without changing any time-dependent cutoff scale. -/
 def withModelWindow_C11RB (p : CutoffParameters) (D : ℝ) (m : ℕ) (ε : ℝ)
     (hD : 0 < D) (hε : 0 < ε) : CutoffParameters := {
   p with
@@ -64,7 +53,6 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
   {D ε : ℝ} {m : ℕ}
 
-/-- Give the selected record a coarser static model view, retaining its necks and backward data. -/
 def restrictModelWindow_C11RB (R : GeometricCutoffRecord H i p)
     (hR : ∀ b, (R.static b).hasCanonicalWindow)
     (hD : 0 < D) (hDp : D ≤ p.modelRadius) (hm : m ≤ p.modelOrder)
@@ -141,7 +129,6 @@ theorem restrictModelWindow_C11RB_static_windowMetric
         (fun _ hx => hx.trans_le (add_le_add hDp (le_refl 1)) :
           standardCapWindow D ≤ standardCapWindow p.modelRadius) := rfl
 
-/-- The same selected caps retain canonical coverage in a window containing the cap core. -/
 theorem hasCanonicalWindow_restrictModelWindow_C11RB
     (hcap : StandardCap.transitionEnd < D + 1) (b : (H.event i).RetainedBoundaryIndex) :
     ((R.restrictModelWindow_C11RB hR hD hDp hm hε).static b).hasCanonicalWindow :=
@@ -151,7 +138,6 @@ end GeometricCutoffRecord
 
 namespace RetainedCoreHistory
 
-/-- Restrict the selected family's static model while retaining its eventwise cutoff bounds. -/
 theorem IsCanonicalCutoffRecordFamily.restrictModelWindow_C11RB
     {H : RetainedCoreHistory.{u}} {p₀ p : CutoffParameters} {δbound ρbound : ℝ}
     {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
@@ -169,4 +155,4 @@ theorem IsCanonicalCutoffRecordFamily.restrictModelWindow_C11RB
     (hrec.2.2.2.2.2.1 i) hD hDp hm hε hcap b
 
 end RetainedCoreHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -119,13 +119,11 @@ private theorem simplexSupportedChainIso_inv_naturality {n m : ℕ} (f : ⦋n⦌
   rw [← Category.assoc]
   exact (Iso.eq_comp_inv _).mpr (simplexSupportedChainIso_naturality R f)
 
-
 def simplexSubdivision (n : ℕ) :
     (TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌)).chainComplex R ⟶
       (TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌)).chainComplex R :=
   (simplexSupportedChainIso R n).hom ≫
     smallAffineSubdivision (convex_simplexRegion n) R ≫ (simplexSupportedChainIso R n).inv
-
 
 def simplexStraightening (n : ℕ) :
     (TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌)).chainComplex R ⟶
@@ -133,7 +131,6 @@ def simplexStraightening (n : ℕ) :
   (simplexSupportedChainIso R n).hom ≫
     SSet.chainComplexMap (smallAffineStraightening (convex_simplexRegion n)) R ≫
       (simplexSupportedChainIso R n).inv
-
 
 def simplexSubdivisionHomotopy (n : ℕ) :
     Homotopy (simplexSubdivision R n) (simplexStraightening R n) :=
@@ -161,7 +158,6 @@ theorem simplexSubdivision_naturality {n m : ℕ} (f : ⦋n⦌ ⟶ ⦋m⦌) :
     ← simplexSupportedChainIso_naturality]
   simp only [Category.assoc]
 
-
 theorem simplexSubdivisionHomotopy_naturality {n m : ℕ} (f : ⦋n⦌ ⟶ ⦋m⦌) (d : ℕ) :
     (simplexSubdivisionHomotopy R n).hom d (d + 1) ≫
         (SSet.chainComplexMap (TopCat.toSSet.map (SimplexCategory.toTop.map f)) R).f (d + 1) =
@@ -185,27 +181,22 @@ theorem simplexSubdivisionHomotopy_naturality {n m : ℕ} (f : ⦋n⦌ ⟶ ⦋m�
   rw [← Category.assoc ((simplexSupportedChainIso R n).hom.f d), ← h]
   simp only [Category.assoc]
 
-
 def fundamentalSingularSimplex (n : ℕ) :
     TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌) _⦋n⦌ :=
   ULift.up (𝟙 _)
-
 
 def fundamentalSimplexChain (n : ℕ) :
     R ⟶ ((TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌)).chainComplex R).X n :=
   (TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌)).ιChainComplex
     (fundamentalSingularSimplex n)
 
-
 def barycentricSimplexChain (n : ℕ) :
     R ⟶ ((TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌)).chainComplex R).X n :=
   fundamentalSimplexChain R n ≫ (simplexSubdivision R n).f n
 
-
 def barycentricSimplexHomotopyChain (n : ℕ) :
     R ⟶ ((TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌)).chainComplex R).X (n + 1) :=
   fundamentalSimplexChain R n ≫ (simplexSubdivisionHomotopy R n).hom n (n + 1)
-
 
 theorem fundamentalSimplexChain_boundary (n : ℕ) :
     fundamentalSimplexChain R (n + 1) ≫
@@ -219,7 +210,6 @@ theorem fundamentalSimplexChain_boundary (n : ℕ) :
   intro i _
   rw [fundamentalSimplexChain, SSet.ι_chainComplexMap_f]
   rfl
-
 
 theorem barycentricSimplexChain_boundary (n : ℕ) :
     barycentricSimplexChain R (n + 1) ≫
@@ -255,7 +245,6 @@ private theorem simplexEmbedding_fundamental (n : ℕ) :
   ext i
   simp [Finset.sum_apply, Pi.single_apply]
 
-
 theorem fundamentalSimplexChain_straightening (n : ℕ) :
     fundamentalSimplexChain R n ≫ (simplexStraightening R n).f n =
       fundamentalSimplexChain R n := by
@@ -284,7 +273,6 @@ theorem fundamentalSimplexChain_straightening (n : ℕ) :
   simpa only [Category.assoc, hid, Category.comp_id] using
     congrArg (fun q ↦ q ≫ (simplexSupportedChainIso R n).inv.f n) h
 
-
 @[simp]
 theorem barycentricSimplexChain_zero :
     barycentricSimplexChain R 0 = fundamentalSimplexChain R 0 := by
@@ -294,13 +282,11 @@ theorem barycentricSimplexChain_zero :
     smallAffineSubdivision_f, smallAffineSubdivisionMap_zero, Category.id_comp,
     hid, Category.comp_id]
 
-
 @[simp]
 theorem barycentricSimplexHomotopyChain_zero : barycentricSimplexHomotopyChain R 0 = 0 := by
   simp only [barycentricSimplexHomotopyChain, simplexSubdivisionHomotopy,
     Homotopy.compRight_hom, Homotopy.compLeft_hom, smallAffineSubdivisionHomotopy_hom,
     smallAffineSubdivisionHomotopyMap_zero, comp_zero, zero_comp]
-
 
 theorem barycentricSimplexHomotopyChain_boundary (n : ℕ) :
     barycentricSimplexChain R (n + 1) - fundamentalSimplexChain R (n + 1) =

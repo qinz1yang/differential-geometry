@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

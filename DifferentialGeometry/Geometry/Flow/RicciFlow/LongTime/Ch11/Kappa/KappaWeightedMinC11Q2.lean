@@ -1,32 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaBarrierWindowC11Q2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPortC11P
 
-/-!
-# K1 / K2 对接合同：astra weighted-minimum 链的积分形（O-CH11-KAPPA2 G2，后缀 `_C11Q2`）
-
-astra 的 weighted-minimum 链（donor `…/Action/{PhysicalWeightedTemporalSupport,
-DistinctPoleWeightedTemporalSupport:177, ClosedEventWeightedMinimum:415}` → orphan
-`HalfClockActionEndpoint:17` 的前提 `hbound`）给的是**积分形**：
-`tracedPhysicalWeightedMinimum … (3/a₀) r A w ≤ 2rw·exp(C w²/r² + 32w/r)`（`0 < w ≤ r/√2`，
-`C = SingularBarrier.bound(2A + 160·CutoffProfile.derivBound² + 3/40)`）。合同 K2
-（`LocalizedLCutoffInequality_C11Q`）是**导数形**（`N` 连续 + 右上支撑导数 `≤ ε`），积分形推不出
-导数形；而 K2 在强链里只用来产 K4。故本组：
-* `WeightedMinBound_C11Q2 F δ α nr C`：积分形的显式前提，按本链对象（`cutoffMin_C11Q`，任一真实地板
-  `Bf`）陈述；`weightedMinBound_of_traced_C11Q2`：astra 的原形（`tracedPhysicalWeightedMinimum`，地板
-  `3/a₀`）⇒ 本形（逐种子；实际定理落地后直接喂这里）。
-* **K4 ⇐ WeightedMinBound + K3**（`boundedReducedLength_of_weightedMinBound_C11Q2`，跳过 K2；照
-  donor `HalfClockActionEndpoint` 的终点论证 + K3 的 regular 化）：`v₁ = r/√2` 处 `M(v₁) ≤ 2rv₁E`
-  （`E = e^{C/2 + 32/√2}`），K3 子句 2 取可达点 `q`，截断区（`shift = 0`）⇒ `q ∈ B(O₁, r/10)`，
-  `φ ≥ 1` ⇒ `𝓛(q) ≤ (E − 1)r`，K3 子句 1 ⇒ regular；`C₄ = (E − 1)/√2`，屏障要求 `Λ ≥ E + 1`。
-* 新强链 `localKappa_of_weightedMinBound_C11Q2`：WeightedMinBound + K3 + K5a ⇒
-  `LocalKappaWideSupply_C11Q`（**不再要 K1、K2**）；与 G1 窗口 K3 合成
-  `localKappa_of_weightedMinBound_window_C11Q2`。
-* K1：(a) 拼接在树内只有 event 处的 DP（`regularizedCost_dynamic_programming_at_event`），一般中间时刻
-  的三角不等式无树内引理；(b) producer = donor `exists_physical_cost_upper_support_of_attained_action`
-  （`AttainedPhysicalSupport:28`，03:3x 未落地，另要 `ContMDiffAt` 端点 C¹、可积性、`T ∈ Ioc`）。新强链
-  不经 K1，K1 只剩 K5a 合同的形式输入（URE producer 不用它）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,20 +9,15 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. 积分形前提 -/
-
-/-- **WeightedMinBound**（astra weighted-minimum 链的结论形，显式前提）：在 accuracy 下、每个种子
-`(p, t, r)`、种子 trace、基点 `x ∈ B_t(p, Ar)`（受控测试球 `ϱ₀ ≥ nr(t)/100`）与真实地板 `Bf`，半时钟
-`0 < w ≤ r/√2` 上 cutoff 最小值 `M(w) ≤ 2rw·exp(C(A) w²/r² + 32w/r)`。 -/
 def WeightedMinBound_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C : ℝ → ℝ) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -65,9 +34,6 @@ def WeightedMinBound_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       cutoffMin_C11Q R Bf r A hbt seedTrace x w ≤
         ((2 * r * w * Real.exp (C A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) : WithTop ℝ)
 
-/-! ## 2. 与 astra 原形对齐（`tracedPhysicalWeightedMinimum`，地板 `3/a₀`） -/
-
-/-- 切片相等时加权极小相等（依赖类型里的切片换元）。 -/
 theorem sInf_physicalWeightedCost_congr_slice_C11Q2 (H : ObservedHistory.{u})
     {t b : Icc (0 : ℝ) H.horizon} (hbt : b ≤ t) {p : (H.stageAt t).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
@@ -84,7 +50,6 @@ theorem sInf_physicalWeightedCost_congr_slice_C11Q2 (H : ObservedHistory.{u})
   subst hss
   rfl
 
-/-- 地板换算：两真实地板下的加权 cutoff 值相等。 -/
 theorem physicalWeightedCost_eq_of_floor_C11Q2 {H : ObservedHistory.{u}} {b : ℝ}
     (hfloor : ∀ (j : Fin (H.eventCount + 1)), ∀ t ∈ H.stageDomain j,
       ∀ x : (H.stage j).Carrier, -b ≤ metricScalarAt (H.stageMetric j t) x)
@@ -97,8 +62,6 @@ theorem physicalWeightedCost_eq_of_floor_C11Q2 {H : ObservedHistory.{u}} {b : �
   rw [ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor first last hle T hB hC
     0 v p q]
 
-/-- **对齐**：半时钟 `0 < w`、`w² ≤ r²/2`、`2r² < t` 时，本链的 cutoff 最小值（地板 `Bf`）等于 astra 的
-`tracedPhysicalWeightedMinimum`（地板 `3/a₀`，`a₀` 来自初始数据的 Hamilton–Ivey 区域）。 -/
 theorem cutoffMin_eq_traced_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (identification : InitialIdentification P g R.toHistory)
     {params : CutoffParameters} (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
@@ -145,8 +108,6 @@ theorem cutoffMin_eq_traced_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact sInf_physicalWeightedCost_congr_slice_C11Q2 R.toHistory hbt seedTrace x (3 / a₀) r A w
     (Subtype.ext hval) hslice.1 hslice.2 htime (sub_le_self (t : ℝ) (sq_nonneg w))
 
-/-- **astra 原形 ⇒ 本形**（逐种子）：astra 的 `hbound`（`tracedPhysicalWeightedMinimum`，地板 `3/a₀`）
-在任一真实地板 `Bf` 下给本链 `M(w)` 的同一上界。实际定理落地后经此喂 `WeightedMinBound_C11Q2`。 -/
 theorem weightedMinBound_of_traced_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (identification : InitialIdentification P g R.toHistory)
     {params : CutoffParameters} (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
@@ -170,9 +131,6 @@ theorem weightedMinBound_of_traced_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Met
   rw [cutoffMin_eq_traced_C11Q2 R identification records ha₀ hinit hBf hbt seedTrace hb x hT hw]
   exact hbound w hw
 
-/-! ## 3. K4 ⇐ WeightedMinBound + K3（跳过 K2） -/
-
-/-- WeightedMinBound 下 K3 需要的屏障高度 `Λ_A = e^{C(A)/2 + 32/√2} + 1`。 -/
 def weightedMinLevel_C11Q2 (C : ℝ → ℝ) (A : ℝ) : ℝ :=
   Real.exp (C A / 2 + 32 / Real.sqrt 2) + 1
 
@@ -180,14 +138,11 @@ theorem weightedMinLevel_pos_C11Q2 (C : ℝ → ℝ) (A : ℝ) : 0 < weightedMin
   unfold weightedMinLevel_C11Q2
   positivity
 
-/-- K4 常数（WeightedMinBound 形）：`C₄(A) = (e^{C(A)/2 + 32/√2} − 1)/√2`（donor `HalfClockActionEndpoint`
-的 `L ≤ (D − 1) r`，`D = e^{C/2+32/√2} + 1`，换成 reduced length `l = 𝓛/(2v₁)`）。 -/
 def weightedMinLengthConst_C11Q2 (C : ℝ → ℝ) (A : ℝ) : ℝ :=
   (Real.exp (C A / 2 + 32 / Real.sqrt 2) - 1) / Real.sqrt 2
 
-/-- **K4 ⇐ WeightedMinBound + K3**（跳过导数形 K2）。 -/
 theorem boundedReducedLength_of_weightedMinBound_C11Q2 {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     {nr C Λ : ℝ → ℝ} (hW : WeightedMinBound_C11Q2 F δ α nr C)
     (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
     (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A) :
@@ -258,12 +213,8 @@ theorem boundedReducedLength_of_weightedMinBound_C11Q2 {P : OrientedThreeStage.{
     rw [hconst]
     exact hLb
 
-/-! ## 4. 新强链（不经 K1 / K2） -/
-
-/-- **新强链**：WeightedMinBound（积分形）+ K3（`Λ ≥ e^{C/2+32/√2} + 1`）+ K5a ⇒
-`LocalKappaWideSupply_C11Q`（K0 / K4 / K5 / K6 已证；**不要 K1、K2**）。 -/
 theorem localKappa_of_weightedMinBound_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C Λ C₅ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C Λ C₅ : ℝ → ℝ}
     (hW : WeightedMinBound_C11Q2 F δ α nr C) (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
     (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A)
     (hK5a : SeedPatchLowAction_C11Q F δ α nr (weightedMinLengthConst_C11Q2 C) C₅) :
@@ -272,10 +223,8 @@ theorem localKappa_of_weightedMinBound_C11Q2 {P : OrientedThreeStage.{u}} {g : P
     (seedReducedVolumeLower_of_patch_C11Q seedPatchTransport_C11Q
       (boundedReducedLength_of_weightedMinBound_C11Q2 hW hK3 hΛ) hK5a)
 
-/-- **新强链 + G1 窗口 K3**（`Λ := weightedMinLevel_C11Q2 C`，取等号）：剩余前提 = WeightedMinBound、K5a、
-K3 的显式数据与尺度前提 `KappaWindowScale_C11Q2`（在该 `Λ` 处）。 -/
 theorem localKappa_of_weightedMinBound_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C C₅ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C C₅ : ℝ → ℝ}
     (hW : WeightedMinBound_C11Q2 F δ α nr C)
     (hK5a : SeedPatchLowAction_C11Q F δ α nr (weightedMinLengthConst_C11Q2 C) C₅)
     (params : CutoffParameters)
@@ -304,13 +253,4 @@ theorem localKappa_of_weightedMinBound_window_C11Q2 {P : OrientedThreeStage.{u}}
       hscale)
     (fun _ _ => le_rfl) hK5a
 
-/-- **consumer（G2）**：新强链 ⇒ P6B `hKappaLocal`（`L = 1`，同一 `nr`），与 G1 强链同一终点。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C Λ C₅ : ℝ → ℝ}
-    (hW : WeightedMinBound_C11Q2 F δ α nr C) (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A)
-    (hK5a : SeedPatchLowAction_C11Q F δ α nr (weightedMinLengthConst_C11Q2 C) C₅) :
-    LocalKappaSupply_P6B F δ α nr :=
-  (localKappa_of_weightedMinBound_C11Q2 hW hK3 hΛ hK5a).toP6B
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

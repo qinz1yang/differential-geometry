@@ -4,28 +4,17 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 set_option autoImplicit false
 
-/-! # H2 gluing in a common unscathed chart
-
-`f j` is the static representative of the actual `f_j(t)` in a common
-survivor carrier. Thus equality at the endpoint identifies the same static
-curves. Choosing such a carrier and identifying it with the observation tower
-are explicit history inputs, not consequences of small endpoint distances.
-The source domain `U` is open and independent of any stepwise accuracy function.
--/
-
 noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M N : Type*}
 
-/-- In a fixed survivor chart the static map has no time dependence. -/
 def smoothingPiece_CX5 (θ : ℝ → ℝ) (a : ℝ) (f : M → N)
     (E : ℝ × M → M) (q : ℝ × M) : N := f (E (θ (q.1 / a), q.2))
 
-/-- The actual dyadic formula, with a fixed choice of the interval at a seam. -/
 def dyadicSmoothing_CX5 (T : ℝ) (θ : ℝ → ℝ) (f : ℕ → M → N)
     (E : ℕ → ℝ × M → M) (q : ℝ × M) : N :=
   let j := dyadicIndex_CX5 T q.1
@@ -38,7 +27,6 @@ theorem dyadicSmoothing_eq_CX5 {T : ℝ} (hT : 0 < T) (θ : ℝ → ℝ)
       smoothingPiece_CX5 θ (dyadicTime_CX5 T j) (f j) (E j) q := by
   simp only [dyadicSmoothing_CX5, dyadicIndex_eq_CX5 hT ht]
 
-/-- The entire seam strip is the next static map, not merely a nearby map. -/
 theorem dyadicSmoothing_eqOn_seam_CX5 {T : ℝ} (hT : 0 < T) (θ : ℝ → ℝ)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0)
     (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
@@ -63,7 +51,6 @@ theorem dyadicSmoothing_eqOn_seam_CX5 {T : ℝ} (hT : 0 < T) (θ : ℝ → ℝ)
     unfold smoothingPiece_CX5
     rw [hθ0 _ ((div_le_iff₀ hb).mpr (by linarith [hq.1.2])), hE0 _ _ hq.2]
 
-/-- The entire seam strip is the next static map, not merely a nearby map. -/
 theorem dyadicSmoothing_eqOn_seam_of_adjacent_CX5 {T : ℝ} (hT : 0 < T) (θ : ℝ → ℝ)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0)
     (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
@@ -88,7 +75,6 @@ theorem dyadicSmoothing_eqOn_seam_of_adjacent_CX5 {T : ℝ} (hT : 0 < T) (θ : �
     unfold smoothingPiece_CX5
     rw [hθ0 _ ((div_le_iff₀ hb).mpr (by linarith [hq.1.2])), hE0 _ hq.2]
 
-/-- The two formulas themselves agree on a space-time neighbourhood of a seam. -/
 theorem smoothingPieces_eqOn_seam_CX5 {T : ℝ} (hT : 0 < T) (θ : ℝ → ℝ)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0)
     (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
@@ -108,8 +94,6 @@ theorem smoothingPieces_eqOn_seam_CX5 {T : ℝ} (hT : 0 < T) (θ : ℝ → ℝ)
 section Germ
 variable [TopologicalSpace M]
 
-/-- Even at a joining time, the glued map has the germ of its selected formula.
-This permits differentiation in any fixed target stage of an actual history. -/
 theorem dyadicSmoothing_eventuallyEq_piece_CX5 {T : ℝ} (hT : 0 < T) (θ : ℝ → ℝ)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0) (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
     (f : ℕ → M → N) (E : ℕ → ℝ × M → M) {U : Set M} (hU : IsOpen U)
@@ -144,9 +128,6 @@ theorem dyadicSmoothing_eventuallyEq_piece_CX5 {T : ℝ} (hT : 0 < T) (θ : ℝ 
     rw [hθ0 _ ((div_le_iff₀ (dyadicTime_pos_CX5 hT (k + 1))).mpr
       (by linarith [hz.1.2])), hE0 _ _ hz.2]
 
-
-/-- Local version requiring zero/end matching only for the finitely many
-windows meeting the prescribed history box. -/
 theorem dyadicSmoothing_eventuallyEq_localPiece_CX5 {T a b : ℝ} (hT : 0 < T)
     (ha : T ≤ a) (θ : ℝ → ℝ)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0) (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
@@ -211,8 +192,6 @@ theorem contMDiffOn_smoothingPiece_CX5 {θ : ℝ → ℝ} (hθ : ContDiff ℝ �
   exact hf.comp (hE.comp (hp.prodMk contMDiff_snd)).contMDiffOn
     (fun q hq => himage _ (hθrange _) _ hq.2)
 
-/-- H2's joint smoothness theorem. Only the static maps, the H1 isotopies, their
-source-domain inclusion, and their exact endpoint relation are inputs. -/
 theorem contMDiffOn_dyadicSmoothing_CX5 {T : ℝ} (hT : 0 < T)
     {θ : ℝ → ℝ} (hθ : ContDiff ℝ ∞ θ) (hθrange : ∀ s, θ s ∈ Icc (0 : ℝ) 1)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0) (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
@@ -260,9 +239,6 @@ theorem contMDiffOn_dyadicSmoothing_CX5 {T : ℝ} (hT : 0 < T)
         |>.comp q contMDiffAt_snd
     exact (hs.congr_of_eventuallyEq heq).contMDiffWithinAt
 
-
-/-- Joint smoothing on a finite history window. No smoothness or matching
-conditions are imposed on discrete windows disjoint from `(a,b)`. -/
 theorem contMDiffOn_windowSmoothing_CX5 {T a b : ℝ} (hT : 0 < T) (ha : T ≤ a)
     {θ : ℝ → ℝ} (hθ : ContDiff ℝ ∞ θ) (hθrange : ∀ s, θ s ∈ Icc (0 : ℝ) 1)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0) (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
@@ -290,8 +266,6 @@ theorem contMDiffOn_windowSmoothing_CX5 {T a b : ℝ} (hT : 0 < T) (ha : T ≤ a
 
 end Smooth
 
-/-- All time jets match after any fixed coordinate map on the target. This is a
-consequence of equality on an open seam interval; no limit of close maps is used. -/
 theorem smoothingPieces_timeJets_CX5 {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {T : ℝ} (hT : 0 < T) (θ : ℝ → ℝ)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0) (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
@@ -312,4 +286,4 @@ theorem smoothingPieces_timeJets_CX5 {W : Type*} [NormedAddCommGroup W] [NormedS
   filter_upwards [Ioo_mem_nhds hleft hright] with t ht
   exact congrArg χ (smoothingPieces_eqOn_seam_CX5 hT θ hθ0 hθ1 f E U hE0 hjoin j ⟨ht, hp⟩)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

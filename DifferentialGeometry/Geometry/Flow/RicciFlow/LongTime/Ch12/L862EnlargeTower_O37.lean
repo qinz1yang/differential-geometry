@@ -1,37 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Enlargement_CX12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84PrefixTransfer_S74
 
-/-!
-# CH12-O37 G1: the KL84.1(c) enlargement in tower-history form (FINDING 3 of CH12-O34)
-
-`enlarged_rm_of_traced_family_CX12` is stated on a regular slice at its top time. The restarted
-balls of Sublemma 86.6 live in the slice's own tower history `N := sliceTowerHistory_CX2 s` at
-an arbitrary earlier time `u ≤ s.time`. The local seed step `seeds_of_traced_family_CX12` is
-already generic in the history, and the enlargement `enlarged_rm_bound_of_seed_O4` is already
-stated on tower histories; the only slice-specific input is the Hamilton–Ivey pinching, which is
-transported to the whole prefix `v ≤ s.time` of `N` here (`pinching_prefix_O37`, by
-`restrict_stageAt` / `restrict_sliceMetric`, as `canonical_prefix_S74`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Hamilton–Ivey pinching (one admissible pinching function for all slices) on the whole prefix
-`v ≤ s.time` of the slice's own tower history. -/
 theorem pinching_prefix_O37
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon,
@@ -92,12 +78,8 @@ variable (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ�
 
 include hKL82
 
-/-- `enlarged_rm_of_traced_family_CX12` in tower-history form: the traced family lives in the
-slice's own tower history `N` at an arbitrary top time `u ≤ s.time` (no slice at time `u` is
-needed). Same constants `c T ρ B` as the slice form (they depend only on `A w K τ₁ τ₂`, `hKL82`
-and the profile). -/
 theorem enlarged_rm_tower_O37
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (A : ℝ) (hA : 0 < A) {w K τ₁ τ₂ : ℝ}
     (hw : 0 < w) (hK : 0 < K) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ c T ρ B : ℝ, 0 < c ∧ c ≤ τ₁ ∧ 0 < T ∧ 0 < ρ ∧ 0 < B ∧
@@ -161,4 +143,4 @@ theorem enlarged_rm_tower_O37
   have hnorm : B / (A * r) ^ 2 = B / A ^ 2 / r ^ 2 := by rw [mul_pow, div_mul_eq_div_div]
   exact h.trans_eq hnorm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

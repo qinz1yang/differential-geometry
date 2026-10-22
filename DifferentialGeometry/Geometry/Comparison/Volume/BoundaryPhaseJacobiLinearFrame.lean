@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
 
-/-!
-The actual velocity derivative of a native phase-flow point map is a linear Jacobi family.
-Each direction field is smooth and Jacobi along the same existing central ray.
--/
-
 set_option autoImplicit false
 
 noncomputable section

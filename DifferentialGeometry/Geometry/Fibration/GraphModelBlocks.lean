@@ -4,28 +4,6 @@ import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 
-/-!
-# The shared model blocks of SGP04 and EGP06 (slim and zero blocks)
-
-Blueprint `master207B.tex`, SGP04 (B:4602) and EGP06 (B:5088): the model graph `Φ_i` has, for a
-listed slim chart `j`, the block `(λ f(λ/(sℓ)), s f(λ/(sℓ)))` with the slim profile `f` and
-`ℓ = 10⁵Δ`, and for the possible zero block FC05's `F_{s₀}(λ) = (λ Φ(λ/s₀), s₀ Φ(λ/s₀))` with the
-annular cutoff `Φ`. The actual slim cutoff is LC87's `slimCutoffProfile_LC87` (plateau `[−8, 8]`,
-support in `[−8.9, 8.9]`; CGP01 deviation (1)), so the slim model block uses THAT profile; the
-actual zero cutoff is LC31's `annularCutoff cutoffProfile ∘ radial`. Shared module (lead's decision
-2026-10-05): SGP04 (C14-SGP3) and EGP06 (C14-KC3) both import it; names and signatures are those
-frozen in `sheet-C14-SGP.md` / `state-C14-SGP2.md`.
-
-* `sgpProfile ℓ z = slimCutoffProfile_LC87 (z/ℓ)`, its early `C²` constant `sgpProfileBound ≥ 1`
-  and `sgpProfile_bounds` (values in `[0, 1]`, support in `[−9ℓ, 9ℓ]`, derivatives `≤ P/ℓ, P/ℓ²`).
-* `sgpModelBlock ℓ s = scaledCutoffBlock s (sgpProfile ℓ)`, `sgpModelBlock_derivative_bounds`
-  (`≤ 50(P + 1)` for `ℓ ≥ 1`, `s ≥ 99/100`), `sgpModelBlock_c1_comp_sub_le` (`≤ 200(P + 1)θ`).
-* `zeroModelBlock s = scaledCutoffBlock s (annularCutoff cutoffProfile)`, `zeroProfileBound`,
-  `zeroModelBlock_derivative_bounds` (`≤ 50(P₀ + 1)` for `s ≥ 1`), `zeroModelBlock_c1_comp_sub_le`.
-* `modelBlock_pointwise_c1_sub_le`: the pointwise (directional) form of the composition error, for
-  derivatives along one tangent vector of a manifold source (`du = dU(w)`, `dv = dV(w)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,10 +17,6 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
 
 section Pointwise
 
-/-- **The directional composition error of a model block.** If `W : ℝ → ℝ × ℝ` has first and
-second derivatives at most `B`, then for reals `u, v, du, dv` with `|u − v| ≤ θ`,
-`|du − dv| ≤ θ`, `|dv| ≤ 2` and `θ ≤ 1`: `‖W u − W v‖ ≤ 4Bθ` and
-`‖W'(u) du − W'(v) dv‖ ≤ 4Bθ`. -/
 theorem modelBlock_pointwise_c1_sub_le {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W)
     {B θ u v du dv : ℝ} (hB : 0 ≤ B) (hfirst : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
     (hsecond : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1) (huv : |u - v| ≤ θ)
@@ -88,7 +62,6 @@ end Pointwise
 
 section Slim
 
-/-- The early `C²` constant of LC87's slim profile exists (flat tails). -/
 theorem exists_sgpProfileBound : ∃ P : ℝ, 1 ≤ P ∧
     (∀ t, ‖fderiv ℝ slimCutoffProfile_LC87 t‖ ≤ P) ∧
       ∀ t, ‖fderiv ℝ (fderiv ℝ slimCutoffProfile_LC87) t‖ ≤ P :=
@@ -100,7 +73,6 @@ theorem exists_sgpProfileBound : ∃ P : ℝ, 1 ≤ P ∧
     (fun x hx => intervalPlateauProfile_zero_right (a := (-89 / 10 : ℝ)) (b := -8) (c := 8)
       (d := 89 / 10) (by norm_num) hx)
 
-/-- `P_*`: the early `C²` constant of LC87's slim profile (`≥ 1`). -/
 def sgpProfileBound : ℝ := Classical.choose exists_sgpProfileBound
 
 theorem sgpProfileBound_spec : 1 ≤ sgpProfileBound ∧
@@ -108,7 +80,6 @@ theorem sgpProfileBound_spec : 1 ≤ sgpProfileBound ∧
       ∀ t, ‖fderiv ℝ (fderiv ℝ slimCutoffProfile_LC87) t‖ ≤ sgpProfileBound :=
   Classical.choose_spec exists_sgpProfileBound
 
-/-- The slim tangential profile `z ↦ f(z/ℓ)` at scale `ℓ` (LC87's profile `f`). -/
 def sgpProfile (ℓ z : ℝ) : ℝ := slimCutoffProfile_LC87 (z / ℓ)
 
 theorem sgpProfile_eq_comp (ℓ : ℝ) :
@@ -121,7 +92,6 @@ theorem contDiff_sgpProfile (ℓ : ℝ) : ContDiff ℝ ∞ (sgpProfile ℓ) := b
   exact (contDiff_intervalPlateauProfile (-89 / 10 : ℝ) (-8) 8 (89 / 10)).comp
     (ContinuousLinearMap.contDiff _)
 
-/-- The slim profile is one on its plateau `|z| ≤ 8ℓ`. -/
 theorem sgpProfile_eq_one {ℓ z : ℝ} (hℓ : 0 < ℓ) (hz : |z| ≤ 8 * ℓ) : sgpProfile ℓ z = 1 := by
   have h : |z / ℓ| ≤ 8 := by
     rw [abs_div, abs_of_pos hℓ, div_le_iff₀ hℓ]
@@ -129,8 +99,6 @@ theorem sgpProfile_eq_one {ℓ z : ℝ} (hℓ : 0 < ℓ) (hz : |z| ≤ 8 * ℓ) 
   exact intervalPlateauProfile_one (by norm_num) (by norm_num)
     ⟨by linarith [neg_abs_le (z / ℓ)], by linarith [le_abs_self (z / ℓ)]⟩
 
-/-- Bounds of the slim profile at scale `ℓ`: values in `[0, 1]`, support in `[−9ℓ, 9ℓ]`,
-first and second derivatives at most `P/ℓ` and `P/ℓ²`. -/
 theorem sgpProfile_bounds {ℓ : ℝ} (hℓ : 0 < ℓ) :
     (∀ x, sgpProfile ℓ x ∈ Icc 0 1) ∧
     tsupport (sgpProfile ℓ) ⊆ Metric.closedBall 0 (9 * ℓ) ∧
@@ -164,7 +132,6 @@ theorem sgpProfile_bounds {ℓ : ℝ} (hℓ : 0 < ℓ) :
     rw [sgpProfile_eq_comp]
     exact (hd x).2
 
-/-- The slim model block `(λ f(λ/(sℓ)), s f(λ/(sℓ)))` of SGP04 / EGP06 (LC87's slim profile). -/
 def sgpModelBlock (ℓ s : ℝ) : ℝ → WithLp 2 (ℝ × ℝ) :=
   scaledCutoffBlock s (sgpProfile ℓ)
 
@@ -179,8 +146,6 @@ theorem sgpModelBlock_apply (ℓ s x : ℝ) :
 theorem contDiff_sgpModelBlock (ℓ s : ℝ) : ContDiff ℝ ∞ (sgpModelBlock ℓ s) :=
   contDiff_scaledCutoffBlock (contDiff_sgpProfile ℓ) s
 
-/-- SGP04 / EGP06: the slim model block has first and second derivatives at most `50(P + 1)`
-for `ℓ ≥ 1` and `s ≥ 99/100`. -/
 theorem sgpModelBlock_derivative_bounds {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s) (x : ℝ) :
     ‖fderiv ℝ (sgpModelBlock ℓ s) x‖ ≤ 50 * (sgpProfileBound + 1) ∧
       ‖fderiv ℝ (fderiv ℝ (sgpModelBlock ℓ s)) x‖ ≤ 50 * (sgpProfileBound + 1) := by
@@ -214,9 +179,6 @@ theorem sgpModelBlock_derivative_bounds {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs : 9
       nlinarith [mul_le_mul hinv hinv hinv0 (by norm_num : (0:ℝ) ≤ 1)]
     nlinarith
 
-/-- SGP04 / EGP06: per-block `C¹` composition error of the slim model block: if the actual and
-affine inputs are `θ`-close in `C¹` at `x` and the affine input has derivative at most two, the
-model blocks differ by at most `200(P + 1)θ` in value and derivative. -/
 theorem sgpModelBlock_c1_comp_sub_le {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s) {U V : X → ℝ} {x : X}
     (hU : DifferentiableAt ℝ U x) (hV : DifferentiableAt ℝ V x) {θ : ℝ} (hθ : 0 ≤ θ)
@@ -240,7 +202,6 @@ end Slim
 
 section Zero
 
-/-- The early `C²` constant of LC31's annular cutoff exists (flat tails). -/
 theorem exists_zeroProfileBound : ∃ P : ℝ, 1 ≤ P ∧
     (∀ t, ‖fderiv ℝ (annularCutoff cutoffProfile) t‖ ≤ P) ∧
       ∀ t, ‖fderiv ℝ (fderiv ℝ (annularCutoff cutoffProfile)) t‖ ≤ P :=
@@ -249,7 +210,6 @@ theorem exists_zeroProfileBound : ∃ P : ℝ, 1 ≤ P ∧
     (fun x hx => annularCutoff_eq_zero_of_le (fun t ht => cutoffProfile_eq_zero ht) hx)
     (fun x hx => annularCutoff_eq_zero_of_ge (fun t ht => cutoffProfile_eq_zero ht) hx)
 
-/-- The early `C²` constant of LC31's annular cutoff (`≥ 1`). -/
 def zeroProfileBound : ℝ := Classical.choose exists_zeroProfileBound
 
 theorem zeroProfileBound_spec : 1 ≤ zeroProfileBound ∧
@@ -257,7 +217,6 @@ theorem zeroProfileBound_spec : 1 ≤ zeroProfileBound ∧
       ∀ t, ‖fderiv ℝ (fderiv ℝ (annularCutoff cutoffProfile)) t‖ ≤ zeroProfileBound :=
   Classical.choose_spec exists_zeroProfileBound
 
-/-- The support of LC31's annular cutoff lies in the unit ball. -/
 theorem tsupport_annularCutoff_subset_closedBall :
     tsupport (annularCutoff cutoffProfile) ⊆ Metric.closedBall 0 1 := by
   apply closure_minimal _ Metric.isClosed_closedBall
@@ -269,7 +228,6 @@ theorem tsupport_annularCutoff_subset_closedBall :
   · exact annularCutoff_eq_zero_of_ge (fun t ht => cutoffProfile_eq_zero ht) (by linarith)
   · exact annularCutoff_eq_zero_of_le (fun t ht => cutoffProfile_eq_zero ht) (by linarith)
 
-/-- FC05's zero model block `F_s(λ) = (λ Φ(λ/s), s Φ(λ/s))` with LC31's annular cutoff `Φ`. -/
 def zeroModelBlock (s : ℝ) : ℝ → WithLp 2 (ℝ × ℝ) :=
   scaledCutoffBlock s (annularCutoff cutoffProfile)
 
@@ -282,8 +240,6 @@ theorem zeroModelBlock_apply (s x : ℝ) :
 theorem contDiff_zeroModelBlock (s : ℝ) : ContDiff ℝ ∞ (zeroModelBlock s) :=
   contDiff_scaledCutoffBlock (annularCutoff_contDiff cutoffProfile_contDiff) s
 
-/-- FC05 / SGP04 / EGP06: the zero model block has first and second derivatives at most
-`50(P₀ + 1)` for `s ≥ 1` (its Hessian bound only improves as `s` grows). -/
 theorem zeroModelBlock_derivative_bounds {s : ℝ} (hs : 1 ≤ s) (x : ℝ) :
     ‖fderiv ℝ (zeroModelBlock s) x‖ ≤ 50 * (zeroProfileBound + 1) ∧
       ‖fderiv ℝ (fderiv ℝ (zeroModelBlock s)) x‖ ≤ 50 * (zeroProfileBound + 1) := by
@@ -301,8 +257,6 @@ theorem zeroModelBlock_derivative_bounds {s : ℝ} (hs : 1 ≤ s) (x : ℝ) :
     rw [div_le_iff₀ hs0]
     nlinarith
 
-/-- FC05 / SGP04 / EGP06: per-block `C¹` composition error of the zero model block (`s ≥ 1`):
-at most `200(P₀ + 1)θ` in value and derivative. -/
 theorem zeroModelBlock_c1_comp_sub_le {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {s : ℝ} (hs : 1 ≤ s) {U V : X → ℝ} {x : X}
     (hU : DifferentiableAt ℝ U x) (hV : DifferentiableAt ℝ V x) {θ : ℝ} (hθ : 0 ≤ θ)

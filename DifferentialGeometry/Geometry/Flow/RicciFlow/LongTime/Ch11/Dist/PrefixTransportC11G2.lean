@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistory
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointAssemblyC11G
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceRecords_P6N
 
-/-!
-# P6 prefix transport G1/G2：K0 / pinching / records 沿 `K.eventPrefix j T`（`_C11G2`）
-
-K-route 的 `E := K.eventPrefix j T = (K.prefixAt j.castSucc).extendHorizon T …` 与 `K` 在
-`[0, T] ⊆ (time j.castSucc, time j.succ)` 上有**相同**的 stage / metric / event（`Fin.castLE` 指标；
-树内 `eventPrefix_activeStage_val` / `eventPrefix_stageMetric`）。本文件把 P6GEO
-`exists_hgeom_of_K0_pinching_C11G` 在 `Hs := E.toHistory` 上要的三类 K 层输入搬到 E：
-
-* **trace 限制**（G1 的底层）`exists_eventPrefixTrace_C11G2`：K 的 trace（stage 指标 `f' = eIdx f`、
-  `l' = eIdx l`）⇒ E 的 trace（`point` 逐点相等）；K 层 `K.activeStage a'` 与 E 层
-  `eIdx (E.activeStage a)` 只是命题等（`Fin.ext eventPrefix_activeStage_val`），经 `subst` 对齐。
-* **G1 K0** `hasSmallParabolicCurvature_eventPrefix_C11G2`：K 的 `hasSmallParabolicCurvature`（中心 `p'`、
-  时刻 `τ'`）⇒ E 的同形（`HEq` 中心、同一实时刻 `τ ≤ T`）。球成员用树内 `mem_ball_of_eventPrefix_P6M`，
-  trace 用上面的限制，`isRmControlled` 逐 stage / 逐 event 搬运（stage 指标 `subst`）。
-* **G1 pinching** `inFixedHI_eventPrefix_C11G2`：Pre841 native 形 `InFixedHamiltonIveyRegion`
-  （`K.activeStage τ'` 包装）⇒ E 的同形（`τ ≤ T`；`inFixedHI_stage_C11G` + `eventPrefix_stageMetric`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +10,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -36,7 +18,6 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- E 的 stage 指标 ↦ K 的 stage 指标（`Fin.castLE`；与 `eventPrefix_stageMetric` 同一写法）。 -/
 abbrev eIdx_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ)
     (m : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)) : Fin (K.eventCount + 1) :=
@@ -48,9 +29,6 @@ theorem eIdx_mono_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSuc
     K.eIdx_C11G2 j hjT hTj f ≤ K.eIdx_C11G2 j hjT hTj m :=
   Fin.le_def.mpr (Fin.le_def.mp h)
 
-/-- **trace 限制（`_C11G2`）**：K 的 trace（stage 指标 `f' = eIdx f`、`l' = eIdx l`，端点 `HEq`）
-⇒ E 的 trace，`point` 逐点相等（`subst` 对齐 K 层 `K.activeStage a'` 与 E 层 `eIdx (E.activeStage a)`
-的命题等）。 -/
 theorem exists_eventPrefixTrace_C11G2 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     {f l : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)}
@@ -74,7 +52,6 @@ theorem exists_eventPrefixTrace_C11G2 (j : Fin K.eventCount) {T : ℝ}
   intro m h1 h2 h1' h2'
   rfl
 
-/-- stage 指标推广（`m' = m`）：`r⁴ |Rm|² ≤ 1` 在两种指标写法间搬运。 -/
 private theorem rm_bound_congr_C11G2 {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (B : BackwardPointTrace H first last hle x) {m m' : Fin (H.eventCount + 1)} (hm : m' = m)
@@ -86,17 +63,14 @@ private theorem rm_bound_congr_C11G2 {H : ObservedHistory.{u}}
   subst hm
   exact h
 
-/-- **G1：K0 沿 eventPrefix（`_C11G2`）**：K 的 `hasSmallParabolicCurvature`（中心 `p'`、时刻 `τ'`、
-半径 `r`）⇒ E 的同形（`HEq` 中心、同一实时刻 `τ ≤ T`）。球成员用 `mem_ball_of_eventPrefix_P6M`，
-trace 用 `exists_eventPrefixTrace_C11G2`，`isRmControlled` 逐 stage / 逐 event 搬运。 -/
 theorem hasSmallParabolicCurvature_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
     (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : ((K.eventPrefix j T hjT hTj).toHistory.stageAt τ).Carrier)
     (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p') {r : ℝ}
-    (h : GC.LongTime.hasSmallParabolicCurvature K.toHistory τ' p' r) :
-    GC.LongTime.hasSmallParabolicCurvature (K.eventPrefix j T hjT hTj).toHistory τ p r := by
+    (h : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory τ' p' r) :
+    DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K.eventPrefix j T hjT hTj).toHistory τ p r := by
   obtain ⟨hr, a', hat', hclock', htr⟩ := h
   have hτT : (τ : ℝ) ≤ T := τ.2.2
   have ha'T : (a' : ℝ) ≤ T :=
@@ -164,9 +138,6 @@ theorem hasSmallParabolicCurvature_eventPrefix_C11G2 (j : Fin K.eventCount) {T :
     rw [hx]
     exact hb
 
-/-- **G1：pinching 沿 eventPrefix（`_C11G2`）**：K 层 Pre841 native 形
-`InFixedHamiltonIveyRegion (K.stageMetric (K.activeStage τ') τ') (a₀ + τ') x`（对所有 `τ'`）⇒ E 的同形
-（对所有 `τ ≤ T`；`E.horizon = T`）。 -/
 theorem inFixedHI_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ) {a₀ : ℝ}
     (hpin : ∀ (τ' : Icc (0 : ℝ) K.toHistory.horizon) (x : (K.toHistory.stageAt τ').Carrier),
@@ -185,12 +156,6 @@ theorem inFixedHI_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ}
   rw [K.eventPrefix_stageMetric j hjT hTj]
   exact h
 
-/-! ## G2：records 沿 eventPrefix -/
-
-/-- **G2：record adapter（`_C11G2`）**：K 的 `GeometricCutoffRecord`（事件 `castLE e`）⇒
-`K.eventPrefix j T` 的 record（事件 `e`）。`eventPrefix = (prefixAt j.castSucc).extendHorizon T …`：
-先 `geometricCutoffRecordOfPrefix`（树内，`prefixLateRecords_P6N` 同款）再
-`GeometricCutoffRecord.extendHorizon`（树内，`CutoffRecordHorizonExtension`）。 -/
 def eventPrefixRecord_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ) {p : CutoffParameters}
     (e : Fin (K.eventPrefix j T hjT hTj).toHistory.eventCount)
@@ -200,8 +165,6 @@ def eventPrefixRecord_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.cas
     ((K.toHistory.event j).incoming.closedPrefix T hjT hTj) (K.event_initial j)
     (K.geometricCutoffRecordOfPrefix j.castSucc R)
 
-/-- **G2：late records 沿 eventPrefix（`_C11G2`）**：K 的 late records（阈值 `T₀`）⇒ E 的
-late records。 -/
 def eventPrefixRecords_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ) {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p) :
@@ -211,7 +174,6 @@ def eventPrefixRecords_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.ca
   fun e he => K.eventPrefixRecord_C11G2 j hjT hTj e
     (records (Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) e) he)
 
-/-- `static` 字段逐点相等（`window` / `neck.scale` / `hasCanonicalWindow` 全部原样）。 -/
 theorem eventPrefixRecords_static_C11G2 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ) {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
@@ -221,8 +183,6 @@ theorem eventPrefixRecords_static_C11G2 (j : Fin K.eventCount) {T : ℝ}
       (records (Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) e) he).static :=
   rfl
 
-/-- 与 P6CON `prefixLateRecords_P6N`（`K.prefixAt j.castSucc` 上）的 `static` 一致——P6N 的
-`not_capWindowPoint_prefix_of_late_P6N` 等对 E 的 records 同样适用。 -/
 theorem eventPrefixRecords_static_eq_prefixLate_C11G2 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ) {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
@@ -232,7 +192,6 @@ theorem eventPrefixRecords_static_eq_prefixLate_C11G2 (j : Fin K.eventCount) {T 
       (K.prefixLateRecords_P6N j.castSucc records e he).static :=
   rfl
 
-/-- `hcan`（canonical window）沿 eventPrefix 原样。 -/
 theorem eventPrefixRecords_hcan_C11G2 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ) {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
@@ -242,7 +201,6 @@ theorem eventPrefixRecords_hcan_C11G2 (j : Fin K.eventCount) {T : ℝ}
       (((K.eventPrefixRecords_C11G2 j hjT hTj records) e he).static b).hasCanonicalWindow :=
   fun e he b => hcan (Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) e) he b
 
-/-- scale 分离沿 eventPrefix：K 层只要求 E 的事件（`i = castLE e`，即 `i < j`）。 -/
 theorem eventPrefixRecords_scale_C11G2 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ) {p : CutoffParameters} {T₀ B : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
@@ -255,50 +213,4 @@ theorem eventPrefixRecords_scale_C11G2 (j : Fin K.eventCount) {T : ℝ}
 
 end RetainedCoreHistory
 
-/-! ## consumer：喂 P6GEO `exists_hgeom_of_K0_pinching_C11G` 的 `hsmall` / `hpin` / `records` / `hcan`
-
-`Hs n := ((K n).eventPrefix (j n) (t n) _ _).toHistory`；K 层输入（K0、Pre841 native pinching、
-late records）⇒ 序列层 hgeom 在 `Hs` 上的同名前提（类型逐字对上）。 -/
-
-/-- G1 consumer：K 层 K0 + pinching ⇒ `exists_hgeom_of_K0_pinching_C11G` 的 `hsmall` 与 `hpin`
-（`Hs n = ((K n).eventPrefix (j n) (t n) _ _).toHistory`）。 -/
-example (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
-    (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
-    (Hs : ℕ → ObservedHistory.{u})
-    (hHs : Hs = fun n => ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
-    (tE : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (pE : ∀ n, ((Hs n).stageAt (tE n)).Carrier)
-    (tK : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
-    (pK : ∀ n, ((K n).toHistory.stageAt (tK n)).Carrier) (r : ℕ → ℝ)
-    (htK : ∀ n, (tE n : ℝ) = tK n) (hpK : ∀ n, HEq (pE n) (pK n))
-    (hsmallK : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (tK n) (pK n) (r n))
-    {a₀ : ℝ}
-    (hpinK : ∀ n (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
-      (x : ((K n).toHistory.stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
-        (a₀ + τ') x) :
-    (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (tE n) (pE n) (r n)) ∧
-    (∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
-      InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ + τ) x) := by
-  subst hHs
-  exact ⟨fun n => (K n).hasSmallParabolicCurvature_eventPrefix_C11G2 (j n) (hjt n) (htj n)
-      (tE n) (tK n) (htK n) (pE n) (pK n) (hpK n) (hsmallK n),
-    fun n => (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n) (hpinK n)⟩
-
-/-- G2 consumer：K 层 late records + canonical window ⇒ `Hs` 上的 `records` / `hcan`
-（`exists_hgeom_of_K0_pinching_C11G` 的 `records`、`hcan` 逐字类型）。 -/
-example (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
-    (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
-    (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
-    (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (q n))
-    (hcanK : ∀ n i (hi : T₀ n ≤ (K n).time i.succ) b,
-      ((recordsK n i hi).static b).hasCanonicalWindow) :
-    ∃ records : ∀ n (e : Fin ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory.eventCount),
-        T₀ n ≤ ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory.time e.succ →
-        GeometricCutoffRecord ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory e (q n),
-      ∀ n e (he : T₀ n ≤ ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory.time e.succ) b,
-        ((records n e he).static b).hasCanonicalWindow :=
-  ⟨fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n),
-    fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recordsK n) (hcanK n)⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

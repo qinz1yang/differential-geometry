@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
 open scoped ContDiff Manifold Topology
@@ -251,4 +250,4 @@ theorem exists_gradient_lRegularizedAction_endpointBranch
       congrArg (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y)) hcast
     _ = _ := ContinuousLinearEquiv.apply_symm_apply _ _
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -1,22 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
-
-/-!
-# The fibre gauge of the `SL₂~` connection model in the disc chart
-
-Lane B3b (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §2 (H3)
-and §4). For the connection model `SL₂~` (`hyperbolicProfile 1`) the fibre coordinate of the
-hyperboloid chart is shifted by `γ(Z) = 2 arctan(Re Z/(Im Z + 1))` of the upper half-plane
-coordinate `Z = uhp x` (`hyperboloidInv_one_two`, `hyperboloidMap_one_two`). X14's recentring at
-`v` acts on `Z` by `Z ↦ A Z + B` (`A = hypShiftA v > 0`, `B = hypShiftB v`,
-`uhp_recentre_universalSL2`) and on the fibre by `t ↦ t + v₂ - γ(uhp v) - γ(Z) + γ(A Z + B)`
-(`recentre_universalSL2_two`). Hence the inverse recentring lowers the fibre coordinate by the
-gauge `gaugeU v Z = γ Z - γ((Z - B)/A) - γ(uhp v) + v₂` of the base point
-(`recentre_symm_universalSL2_two`), and the clockwise screw about the fibre over `v` raises it by
-the gauge difference (`screwAt_universalSL2_two_gaugeU`, `screwAt_universalSL2_two_gauge`), with
-`gauge v w = gaugeU v (cayInv w)` on the disc (`gauge_hb`). The gauge is smooth on the open disc
-(`contDiffOn_gauge`) and vanishes at the base point of a centre of zero height (`gauge_hb_self`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
 
 set_option autoImplicit false
 
@@ -25,13 +7,13 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
 namespace Hyp
 
-open GC.Geometry
+open DifferentialGeometry.Geometry
 
 def gam (Z : ℂ) : ℝ := 2 * Real.arctan (Z.re / (Z.im + 1))
 
@@ -238,4 +220,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

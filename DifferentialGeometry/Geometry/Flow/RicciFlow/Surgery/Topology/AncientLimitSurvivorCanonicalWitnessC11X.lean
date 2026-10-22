@@ -1,16 +1,6 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitSurvivorCanonicalWitness
 
-/-!
-# AncientLimitSurvivorCanonicalWitnessC11X（S-CH11-EXT2，extension of 已跟踪宿主
-`Topology/AncientLimitSurvivorCanonicalWitness.lean`）
-
-astra 新增 `eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit`
-（只需 normalized endpoint metric，ambient point 不必严格晚于 surgery birth），并把旧
-`…_of_ancient_pointed_flow_limit` 改写成它的推论。W8 宿主保持不变（旧定理保留原证明）；
-本文件逐字抄写 donor 的新增定理（证明体不改）。直接用户：`CrossingAncientLimitSpatialC11X`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +8,10 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 open KappaSolutions
 
@@ -42,10 +32,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- Canonical witnesses on the actual closed local comparison flows need only
-normalized endpoint metrics on the ambient pointed spaces. In particular, the
-ambient point need not lie strictly after its stage's surgery birth. The local
-flows still solve Ricci flow on the full closed backward windows. -/
 theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧
@@ -278,4 +264,4 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
 
 end Limit
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

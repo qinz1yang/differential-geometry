@@ -15,7 +15,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open scoped ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 
@@ -199,4 +199,4 @@ theorem historyReducedVolumeMonotone_holds :
     (H.mem_Ico_extendHorizon_of_mem_stageDomain hT' G hG hT)
     (H.stageDomain_extendHorizon hT'.le G hG k hT) hv₁ h12 hv₂T
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

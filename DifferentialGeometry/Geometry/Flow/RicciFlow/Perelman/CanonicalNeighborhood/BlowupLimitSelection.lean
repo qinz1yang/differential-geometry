@@ -6,10 +6,10 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -102,7 +102,7 @@ theorem pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges {T : ℝ} 
       (CanonicalMetricCompactness.canonicalSourceData (I := I3) F) K 2) :
     PointedFlowScalarAtBase (I := I3) L 1 := by
   have hlim :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
       (I := I3)
       (X := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0)
       (L := L.atTime (I := I3) 0) (subseq := phi) (Phi := F) hconv L.basepoint
@@ -189,6 +189,6 @@ theorem maximal_point_singularity_model_of_blowupLimitSelection
   maximal_point_singularity_model_of_maximalPointSlabCompactness hT S hS o
     (maximalPointSlabCompactness_of_blowupLimitSelection hT S hS o hkappa h)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

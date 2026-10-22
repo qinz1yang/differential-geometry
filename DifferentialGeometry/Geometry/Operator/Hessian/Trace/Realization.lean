@@ -14,6 +14,7 @@ import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
 import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -23,7 +24,6 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
-
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -35,7 +35,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 def differential1FormFun (u : M -> Real) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
   dualToCotangent (I := I) (mvfderiv (I := I) u x).toLinearMap
@@ -43,7 +42,6 @@ def differential1FormFun (u : M -> Real) (x : M) :
 def duField (u : M -> Real) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
   differential1FormFun (I := I) u x
-
 
 def DuFieldRealizes (u : M -> Real)
     (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -139,7 +137,6 @@ theorem duSec_apply
     duSec (I := I) u hu x = differential1FormFun (I := I) u x := by
   rfl
 
-
 theorem duSec_realizes
     (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u) :
     DuFieldRealizes (I := I) u (duSec (I := I) u hu) := by
@@ -178,7 +175,6 @@ theorem dphi_apply_mdiffAt
     MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => mvfderiv (I := I) u p (Y p)) x :=
   (dphi_apply_smooth (I := I) u hu Y).contMDiffAt.mdifferentiableAt (by simp)
-
 
 theorem differential1FormFun_apply_eq_inner_gradientFun
     (g : SmoothRiemannianMetric I M) (u : M -> Real)
@@ -357,7 +353,6 @@ theorem hess_sub_conn
       (fun _ : Fin 1 => Y x)).symm
   · simp [vec2, hupdate, Tensor0SSpace.eval_eq]
 
-
 theorem hessianSec_realizesAt
     [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -532,7 +527,6 @@ theorem freezeFirst_elim0 {x : M}
   funext a
   fin_cases a <;> rfl
 
-
 theorem traceFirstTwo_elim0
     (g : SmoothRiemannianMetric I M) {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
@@ -604,7 +598,6 @@ theorem scalar_laplacian_trace_of_hessian
     ScalarLaplacianRealizesTraceAt (I := I) cov g f hessF :=
   htrace
 
-
 theorem scalar_laplacian_trace_of_pair
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
@@ -671,7 +664,6 @@ theorem lapTrace_of_slots
     rw [metricTraceFirstTwo0SAt, hfreeze, scalarLapTraceAt]
   exact htrace.trans
     ((ScalarLaplacianRealizesTraceAt.eq_trace (I := I) cov g f hessF hlap).symm)
-
 
 theorem ScalarLaplacianRealizesTraceAt.toInBasis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -810,7 +802,6 @@ theorem scalarLaplacianRealizesTraceAt_of_nablaDu
   rw [hessian_component_eq_inner_cov_gradient
     (I := I) cov g hmc basis f duSec hessF X hfields hdu hHess hgrad i j]
   rfl
-
 
 theorem scalarLapTraceAt_of_nablaDu
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]

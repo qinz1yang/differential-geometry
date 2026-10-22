@@ -1,31 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolid
-
-/-!
-# The capped solid torus of one side: local diffeomorphism and collar
-
-Lane N2f, side model, step 5 (solid torus, local part). On the level set `sgnR(t) · level = 2` of
-the model the filling `G` is the shell map, so `G⁻¹ (torusPD q)` lies in the shell neighbourhood
-`V` of the unit sphere (`symm_mem_V_of_level`). The fake formula `fakeMap q = Φ (2 G⁻¹ (torusPD q))`
-is a local diffeomorphism wherever `‖2 G⁻¹ (torusPD q)‖ < 5/2`, and it agrees with `solMap` near
-every point whose filling preimage lies in `V`. Hence `solMap` is a local diffeomorphism on the open
-model solid torus (`isLocalDiffeomorphAt_solMap`). Beyond radius `5/2` the model point is real and
-`solMap` reads the host collar of the port `sidePort` at depth `collarDepth ‖ζ‖`
-(`solMap_collar`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolid
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -142,4 +128,4 @@ theorem solMap_collar {q : ℂ × Circle} (h1 : 5 / 2 ≤ ‖q.1‖) (h3 : ‖q.
 
 end SideCap
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

@@ -9,9 +9,9 @@ open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -482,7 +482,6 @@ theorem exists_uniform_incoming_cap_window_flow_with_curvature_derivative_bounds
       (by linarith : (2 : ℝ) ≤ eps⁻¹).trans (Nat.le_ceil _))
   exact hflow w (by omega)
 
-
 theorem exists_uniform_incoming_cap_curvature_derivative_bound
     (N : ℕ) (D r eps C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -554,4 +553,4 @@ theorem exists_uniform_incoming_cap_curvature_derivative_bound
       hzero hscalar parameters records hfixed hlower hδ hderiv hfinal htime z x Atrace hanchor
   exact ⟨Ξ, hΞs, hbirth, hpoint, hcontrol, hjets⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

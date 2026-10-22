@@ -10,15 +10,13 @@ set_option autoImplicit false
 
 open Set Topology DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 section
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A preconnected subset of `K \ L` lies in `R` or misses `R`, when `R` is closed and `R \ L`
-is open in `K`. -/
 theorem subset_or_disjoint_LTP3 {K L R S : Set E} (hRc : IsClosed R)
     (hopen : ∀ x ∈ R \ L, R ∈ 𝓝[K] x)
     (hS : IsPreconnected S) (hSK : S ⊆ K) (hSL : Disjoint S L) :
@@ -46,9 +44,7 @@ theorem subset_or_disjoint_LTP3 {K L R S : Set E} (hRc : IsClosed R)
     exact disjoint_iff_inter_eq_empty.mpr (not_nonempty_iff_eq_empty.mp hmeet)
 end
 
-
 open Classical in
-/-- Local one-sided ball pair at a point `p ∈ L ∩ R`. -/
 theorem exists_side_ball_pair_LTP3
     {K L R : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] [Finite R.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
@@ -79,7 +75,6 @@ theorem exists_side_ball_pair_LTP3
   have hpL := hp.1
   have hpR := hp.2
   have hpX := hclmeet.symm.subset ⟨mem_of_mem_nhdsWithin (hLK hpL) hWnhds, hpL⟩
-  -- a point of `R \ L` near `p` lies in `X ∪ Y`
   have hnear : ∀ {z : E}, z ∈ W → z ∈ K.space → z ∉ L.space → z ∈ X ∪ Y := fun hz hzK hzL =>
     hcover.symm.subset ⟨hz, hzL⟩
   obtain ⟨O, hO, hpO, hOW⟩ := mem_nhdsWithin.mp hWnhds
@@ -92,7 +87,6 @@ theorem exists_side_ball_pair_LTP3
   obtain ⟨q, hqO, hqR, hqL⟩ := hdn
   obtain ⟨q', hq'O, hq'K, hq'R⟩ := hon
   have hqXY := hnear (hOW ⟨hqO, hRK hqR⟩) (hRK hqR) hqL
-  -- one of the two sides is in `R`
   have hKc : IsClosed K.space := (isPolyhedron_space K).isClosed
   have hpW : p ∈ W := mem_of_mem_nhdsWithin (hLK hpL) hWnhds
   have hcl : closure X ∩ closure Y = W ∩ L.space := hclmeet
@@ -136,10 +130,6 @@ theorem exists_side_ball_pair_LTP3
       hXK hYR hXd hY hX
 
 open Classical in
-/-- **P3 core.** A one-sided closed piece `R` of a 3-manifold complex `K` cut along a
-2-manifold polyhedron `L ⊆ int K` is a combinatorial 3-manifold with boundary
-`(L ∩ R) ∪ (R ∩ ∂K)`.  The three side hypotheses are exactly what a bicollar with
-`σ p ∈ W ↔ 0 ≤ s`, `W` closed, `W \ torus ⊆ interior W` provides (LT-P1/LT-P2). -/
 theorem isCombinatorialManifoldWithBoundary_of_oneSided_LTP3
     {K L R : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] [Finite R.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
@@ -185,8 +175,6 @@ theorem isCombinatorialManifoldWithBoundary_of_oneSided_LTP3
     · exact inter_boundaryComplex_space_subset_of_subset K R hK hman hRK ⟨hpR, hpB⟩
 
 open Classical in
-/-- A closed subset `W` of `K` that is open away from `L` and the closure of its part off `L`
-is a polyhedron. -/
 theorem isPolyhedron_of_clopen_sdiff_LTP3
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]
     (hLK : L.space ⊆ K.space) {W : Set E} (hWK : W ⊆ K.space) (hWc : IsClosed W)
@@ -227,11 +215,6 @@ theorem isPolyhedron_of_clopen_sdiff_LTP3
   exact this ▸ isPolyhedron_space Z
 
 open Classical in
-/-- **P3 (cutting lemma, subset form).**  Let `K` be a finite combinatorial 3-manifold complex,
-`L ⊆ K` a combinatorial 2-manifold polyhedron missing `∂K`, and `W ⊆ K` closed with
-(i) `W \ L` open in `K`, (ii) `L ∩ W ⊆ closure (W \ L)`, (iii) `L ∩ W ⊆ closure (K \ W)`.
-Then `W` is the space of a finite combinatorial 3-manifold with boundary
-`(L ∩ W) ∪ (W ∩ ∂K)`, orientable if `K` is. -/
 theorem exists_manifold_of_oneSided_LTP3
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
@@ -252,4 +235,4 @@ theorem exists_manifold_of_oneSided_LTP3
     hopen hdense hone
   exact ⟨R, hRfin, rfl, hman, hbd, fun h => IsOrientable.of_space_subset K R hWK hK hman h⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

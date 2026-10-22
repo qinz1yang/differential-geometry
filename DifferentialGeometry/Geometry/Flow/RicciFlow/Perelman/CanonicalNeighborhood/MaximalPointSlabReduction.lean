@@ -6,10 +6,10 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -213,7 +213,7 @@ theorem maximal_point_singularity_model_of_atPastMaximum
     intro t' ht' y
     refine ⟨?_, ?_⟩
     · have ht0 : t' ≤ 0 := by simpa only [hanc.carrier_eq, Set.mem_Iic] using ht'
-      exact DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientKappa_scalar_nonneg
+      exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_scalar_nonneg
         (I := I3) L hanc ht0 y
     · have ht0 : t' ≤ 0 := by simpa only [hanc.carrier_eq, Set.mem_Iic] using ht'
       obtain ⟨Ft, hFt⟩ := hconvT t' ht0
@@ -272,6 +272,6 @@ theorem exists_pastMaximumSequence {T : ℝ} (hT : 0 < T) {theta t0 : ℝ}
     fun _ => ⟨le_trans htheta.le htheta0, ht0T⟩, fun _ => hpos0,
     fun _ s hs y => hmax0 s hs y⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

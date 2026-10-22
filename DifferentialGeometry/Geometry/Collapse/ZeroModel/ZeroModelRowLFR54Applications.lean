@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR54
 
-/-!
-# Consumer of row LFR54: zero models paired with their boundary types (ZSP02)
-
-Lane LFR54-ROW, group G4. Chapter 14, ZSP02 (master207B:6374–6400) uses LFR54 as "each [core] has its
-LPA05/LFR54 smooth type, including the boundary … Every nonempty boundary is a connected `S²` or
-`T²`." On every actual disc core `D_T` of a finite soul carrier `e` (`T > 0`):
-
-* `discCoreBoundaryHomeomorph`: the boundary level `{‖(e⁻¹ x).2‖ = T}` is the unit sphere bundle,
-  `z ↦ e (T • z)`;
-* `lfr54_discCore_types_with_boundary`: the LFR54 type of `D_T` (the SAME diffeomorphism/embedding
-  as in the row, boundary onto the model boundary) together with the boundary type: `S²` for `D³`
-  (the restriction of the row's `Ψ` to the boundary sphere) and for `ℝP³ ∖ int D³`, a torus for
-  `S¹ × D²` (`S¹ × S¹` through the isometric trivialization) and for `D(o(K))` (`T²`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,11 +20,9 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-/-- The boundary charts of the closed ball `ClosedCell 3` (`𝓡∂ 3`). -/
 local instance ballChartsBd_LFR54ROW : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-/-- The closed ball is a smooth manifold with boundary. -/
 local instance ballSmoothBd_LFR54ROW : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
@@ -54,7 +37,6 @@ variable {B : Type*} [TopologicalSpace B]
 
 omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V]
   [VectorBundle ℝ F V] in
-/-- `‖e⁻¹ (e (T • z))‖ = T` for a unit vector `z`. -/
 theorem norm_symm_apply_smul_unit (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 0 < T)
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     ‖(e.symm (e ⟨z.val.proj, T • z.val.2⟩)).2‖ = T := by
@@ -64,7 +46,6 @@ theorem norm_symm_apply_smul_unit (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 
 
 omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V]
   [VectorBundle ℝ F V] in
-/-- `‖T⁻¹ • e⁻¹ x‖ = 1` on the boundary level `T`. -/
 theorem norm_inv_smul_symm_eq_one (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 0 < T)
     (x : {x : N // ‖(e.symm x).2‖ = T}) :
     ‖((⟨(e.symm x.val).proj, T⁻¹ • (e.symm x.val).2⟩ : TotalSpace F V)).2‖ = 1 := by
@@ -72,8 +53,6 @@ theorem norm_inv_smul_symm_eq_one (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 
   rw [norm_smul, x.property, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hT),
     inv_mul_cancel₀ hT.ne']
 
-/-- The boundary level `{‖(e⁻¹ x).2‖ = T}` of a disc core is the unit sphere bundle, through
-`z ↦ e (T • z)`. -/
 def discCoreBoundaryHomeomorph (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 0 < T) :
     {z : TotalSpace F V // ‖z.2‖ = 1} ≃ₜ {x : N // ‖(e.symm x).2‖ = T} where
   toFun z := ⟨e ⟨z.val.proj, T • z.val.2⟩, norm_symm_apply_smul_unit e hT z⟩
@@ -103,8 +82,6 @@ def discCoreBoundaryHomeomorph (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 0 <
 
 omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- A continuous bijection from a compact space onto the unit sphere bundle of a bundle with
-Hausdorff total space is a homeomorphism onto it. -/
 theorem nonempty_homeomorph_unitSphere_of_unit_map [T2Space (TotalSpace F V)] {X : Type*}
     [TopologicalSpace X] [CompactSpace X] (ν : X → TotalSpace F V) (hν : Continuous ν)
     (hνS : ∀ p, ‖(ν p).2‖ = 1) (hνinj : Injective ν)
@@ -120,13 +97,6 @@ theorem nonempty_homeomorph_unitSphere_of_unit_map [T2Space (TotalSpace F V)] {X
 
 end Boundary
 
-/-- **Consumer of LFR54 (ZSP02's boundary types).** On every actual disc core `D_T`, `T > 0`, the
-LFR54 type with its boundary correspondence, paired with the type of the boundary
-`∂D_T = {‖(e⁻¹ x).2‖ = T}`:
-1. point soul: `D_T ≅ ClosedCell 3`, and `∂D_T ≃ₜ S²` (the row's `Ψ` on the boundary);
-2. circle soul: `solidTorusCarrier ≅ D_T`, and `∂D_T ≃ₜ S¹ × S¹` (`AddCircle 1 × unit circle`);
-3. surface soul with LC77: `D_T ↪ ℝP³` onto `ℝP³ ∖ (open ball)` with `∂D_T ≃ₜ S²`, or
-   `D_T ≅ {Q ≤ 0}` with `∂D_T ≃ₜ T²`. -/
 theorem lfr54_discCore_types_with_boundary :
     (∀ {EB : Type uEB} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       {HB : Type uHB} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
@@ -157,11 +127,11 @@ theorem lfr54_discCore_types_with_boundary :
       (hF : finrank ℝ F = 2), SmoothOrientation (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) (TotalSpace F V) →
       ∀ (e : Diffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) (T : ℝ) (hT : 0 < T),
       letI := discCoreChartedSpace e (finrank_real_prod_eq_three hF) T hT
-      (∃ Φ : Diffeomorph GC.GraphManifold.solidTorusCarrier.{u}.model
-          (morseModelWithCornersHalfSpace 2) GC.GraphManifold.solidTorusCarrier.{u}.Carrier
+      (∃ Φ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.model
+          (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier
           {x : N // ‖(e.symm x).2‖ ≤ T} ∞,
-        ∀ x : GC.GraphManifold.solidTorusCarrier.{u}.Carrier,
-          GC.GraphManifold.cliffordHeight (x : GC.GraphManifold.solidTorusSet.{u}).val = 0 ↔
+        ∀ x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier,
+          DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
             ‖(e.symm (Φ x).val).2‖ = T) ∧
       Nonempty ({x : N // ‖(e.symm x).2‖ = T} ≃ₜ
         (AddCircle (1 : ℝ) × Metric.sphere (0 : E2) 1))) ∧
@@ -193,8 +163,8 @@ theorem lfr54_discCore_types_with_boundary :
         ∀ x, f x ∈ c.chart '' Metric.sphere (0 : E3) 1 ↔ ‖(e.symm x.val).2‖ = T) ∧
         Nonempty ({x : N // ‖(e.symm x).2‖ = T} ≃ₜ S2)) ∨
       ((∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {x : N // ‖(e.symm x).2‖ ≤ T} GC.Seifert.mobiusBundleSet.{u} ∞,
-        ∀ x, ‖(e.symm x.val).2‖ = T ↔ GC.Seifert.mobiusBundleFunction (Φ x).val = 0) ∧
+          {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
+        ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) ∧
         Nonempty ({x : N // ‖(e.symm x).2‖ = T} ≃ₜ T2))) := by
   obtain ⟨hP, hC, -, -⟩ := lfr54_classified_finite_zero_packet.{u, uEB, uHB, uB, uF, uV, uEN, uHN, uN}
   refine ⟨?_, ?_, ?_⟩
@@ -202,7 +172,6 @@ theorem lfr54_discCore_types_with_boundary :
     let csCore_LFR54ROW := discCoreChartedSpace e hd T hT
     obtain ⟨Ψ, -, hbd⟩ := hP (IB := IB) (V := V) hd h0 e T hT
     refine ⟨Ψ, hbd, ?_⟩
-    -- the boundary of the core is carried onto the boundary sphere by the same `Ψ`
     let incl : {x : N // ‖(e.symm x).2‖ = T} → {x : N // ‖(e.symm x).2‖ ≤ T} :=
       fun x => ⟨x.val, x.property.le⟩
     have hincl : Continuous incl := continuous_subtype_val.subtype_mk _
@@ -237,7 +206,6 @@ theorem lfr54_discCore_types_with_boundary :
   · intro F _ _ _ V _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hF oV e T hT
     refine ⟨hC hF oV e T hT, ?_⟩
     obtain ⟨⟨Φ, -, hΦn⟩, -⟩ := exists_circle_soul_bundle_type.{u} hF oV
-    -- `S(V) ≃ₜ S¹ × S¹` through the isometric trivialization
     let p : {z : TotalSpace F V // ‖z.2‖ = 1} → AddCircle (1 : ℝ) × Metric.sphere (0 : E2) 1 :=
       fun z => ((Φ.symm z.val).1, ⟨(Φ.symm z.val).2, by
         rw [mem_sphere_zero_iff_norm, ← hΦn, Diffeomorph.apply_symm_apply]

@@ -1,41 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 
-/-!
-# FC39 producer, packet P0 (gate 1), §2: seams and faces jointly
-
-Task-47 draft §2 (disposition D5). The dry `SeamLayer` / `SeamLink` allowed a pseudo-seam inside a
-vertex (regression test B). Here:
-
-* `FC39RowsV2.rowVertex` and `VertexModelLink` (open choice 4: the vertex IS the row vertex with
-  the row model — an equality in `Vertex W`, from which the piece equality follows), `PortModelLink`
-  (the port `i` is owned by the cusp core `i`);
-* the actual shared faces `FC39RowsV2.SharedFace` with their ambient set, shape and neighbour;
-* `SharedSafe` — prescribed safe open neighbourhoods of the shared faces;
-* `SeamFacesLink` — the seam indices in bijection with the actual shared spheres / tori; for EACH
-  side of every seam an actual model boundary component of the owner with a smooth embedded
-  parametrization of the standard face whose image under the owner's piece map is the zero slice of
-  the seam collar (the common inclusion); the two owners are the slim piece of the shared end and
-  the neighbour of `endKind`; the zero slice is both the slim end and the neighbour face; every
-  torus side is a vertex; the closed collar lies in the prescribed neighbourhood; the face catalog
-  `Fin faceCount ≃ Σ v, ModelBoundaryFace (vertex v).piece` with owners and images, and the kind
-  rule (seam sides ⇔ `.sphereSeam` / `.torusSeam`, external model faces ⇔ `.external`, every other
-  face `.partitioned` — a whole vertex–circle torus included, D5).
-
-The joint stub `exists_seams_faces` is a TARGET (`build-logs/scratch/FC39-P0/Targets.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -43,7 +19,6 @@ namespace FC39RowsV2
 
 variable (Rw : FC39RowsV2 W E)
 
-/-- The vertex of a row index, with the row's model. -/
 def rowVertex : Rw.slim.RowIndex → Vertex W
   | .inl i =>
     match Rw.zero.model i with
@@ -52,7 +27,6 @@ def rowVertex : Rw.slim.RowIndex → Vertex W
   | .inr (.inl b) => .cuspCore (Rw.cusp.piece b) (Rw.cusp.product b)
   | .inr (.inr j) => .slim (Rw.slim.piece j) (Rw.slim.model j)
 
-/-- The piece of a row index. -/
 def rowPiece : Rw.slim.RowIndex → PieceEmbedding W
   | .inl i => Rw.zero.piece i
   | .inr (.inl b) => Rw.cusp.piece b
@@ -77,36 +51,27 @@ theorem rowVertex_image (a : Rw.slim.RowIndex) : (Rw.rowVertex a).image = Rw.sli
   · rfl
   · rfl
 
-/-- The actual shared faces of the rows. -/
 abbrev SharedFace : Type :=
   ActualSharedFace Rw.slim
 
-/-- The ambient set of a shared face (the whole slim end). -/
 def sharedSet (σ : Rw.SharedFace) : Set W.Carrier :=
   Rw.slim.endSet σ.1
 
-/-- The shape of a shared face. -/
 def sharedShape (σ : Rw.SharedFace) : FaceShape :=
   Rw.slim.endShape σ.1
 
-/-- The neighbour model face of a shared face. -/
 def sharedNeighbour (σ : Rw.SharedFace) : NeighbourFace Rw.zero Rw.cusp :=
   (Rw.slim.endKind σ.1).get σ.2
 
-/-- The row index of the owner of a neighbour face. -/
 def neighbourIndex : NeighbourFace Rw.zero Rw.cusp → Rw.slim.RowIndex
   | .inl F => .inl F.1
   | .inr F => .inr (.inl F.1)
 
-/-- The row index of the slim owner of a shared face. -/
 def slimIndex (σ : Rw.SharedFace) : Rw.slim.RowIndex :=
   .inr (.inr σ.1.1.1)
 
 end FC39RowsV2
 
-/-- **§2.1 `VertexModelLink`** (strengthening of the dry `VertexLink`): a bijection of the vertex
-indices with the row indices, and every vertex IS the row vertex with the row's model (open choice
-4: equality of vertices, hence of pieces — `vertex_piece` — not only of ambient images). -/
 structure VertexModelLink (Rw : FC39RowsV2 W E) (V : VertexLayer W) where
   index : Fin V.vertexCount ≃ Rw.slim.RowIndex
   vertex_eq : ∀ k, V.vertex k = Rw.rowVertex (index k)
@@ -116,14 +81,10 @@ theorem VertexModelLink.vertex_piece {Rw : FC39RowsV2 W E} {V : VertexLayer W}
     (V.vertex k).piece = Rw.rowPiece (VL.index k) := by
   rw [VL.vertex_eq k, Rw.rowVertex_piece]
 
-/-- The port `i` is owned by the vertex of the cusp core `i`. -/
 structure PortModelLink (Rw : FC39RowsV2 W E) {V : VertexLayer W} (VL : VertexModelLink Rw V)
     (O : PortLayer W E V) : Prop where
   owner_index : ∀ i, VL.index (O.externalOwner i) = .inr (.inl i)
 
-/-- **Prescribed safe neighbourhoods of the shared faces** (§2.3): each shared face lies in its
-open neighbourhood (a compact set in an open one), the closures are pairwise disjoint, and avoid the
-edge piece, the circle region and the external collars. -/
 structure SharedSafe (Rw : FC39RowsV2 W E) (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier) :
     Prop where
   face_subset : ∀ σ, Rw.sharedSet σ ⊆ N σ
@@ -133,7 +94,6 @@ structure SharedSafe (Rw : FC39RowsV2 W E) (N : Rw.SharedFace → TopologicalSpa
   off_region : ∀ σ, Disjoint (closure (N σ : Set W.Carrier)) Rw.circle.region
   off_external : ∀ σ i, Disjoint (closure (N σ : Set W.Carrier)) (E.collar i).target
 
-/-- **§2.2–§2.3 The joint seam–face link.** -/
 structure SeamFacesLink (Rw : FC39RowsV2 W E) (V : VertexLayer W) (VL : VertexModelLink Rw V)
     (O : PortLayer W E V) {circ : CircleRegion W} (S : SeamLayer W V circ)
     (F : FaceLayer W E V S O) (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier) where
@@ -183,4 +143,4 @@ structure SeamFacesLink (Rw : FC39RowsV2 W E) (V : VertexLayer W) (VL : VertexMo
   kind_external : ∀ {f i},
     F.faceKind f = .external i ↔ faceEquiv f = ⟨O.externalOwner i, externalSideFace i⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

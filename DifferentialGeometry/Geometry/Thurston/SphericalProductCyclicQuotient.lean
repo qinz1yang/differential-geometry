@@ -7,31 +7,15 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 import Mathlib.Topology.Homeomorph.Quotient
 
-/-!
-# The cyclic `S² × ℝ` quotient is `S² × S¹`
-
-Chapter 7, packet P8, tier 2. Let `A` be an orthogonal map of `ℝ³` with `det A = 1` and
-`c ≠ 0`. The rotation of `S²` by `A⁻¹` has degree one, hence is smoothly isotopic to the
-identity through an isotopy `J` that is flat near the ends. Extending `J` periodically,
-`twist t = J (t - ⌊t⌋) ∘ A ^ (-⌊t⌋)` untwists the generator `(x, s) ↦ (A x, s + c)`, and
-`cylinderUntwist (x, s) = (twist (s / c) x, e (s / c))` is a surjective local diffeomorphism
-`S² × ℝ → S² × S¹` whose fibres are the orbits of the cyclic group. Comparing with any
-presentation of `Z` by the same group gives `Z ≃ S² × S¹`
-(`cyclicCylinderQuotientIsSphereTwoTimesCircle`), discharging the named input
-`CyclicCylinderQuotientIsSphereTwoTimesCircle`; the closed `S² × ℝ` case then needs only
-`SphericalProductUniversalCover` and `DihedralCylinderQuotientIsProjectiveSum`
-(`sphericalProductStandardConnectedSum_of_universalCover_of_dihedral`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
@@ -353,7 +337,7 @@ theorem cyclicCylinderQuotientIsSphereTwoTimesCircle :
 theorem sphericalProductStandardConnectedSum_of_universalCover_of_dihedral
     (hU : SphericalProductUniversalCover.{u})
     (hD : DihedralCylinderQuotientIsProjectiveSum.{u}) :
-    GC.Endpoint.SphericalProductStandardConnectedSum.{u} :=
+    DifferentialGeometry.Topology.ThreeManifold.SphericalProductStandardConnectedSum.{u} :=
   sphericalProductStandardConnectedSum_of_universalCover hU
     cyclicCylinderQuotientIsSphereTwoTimesCircle hD
 
@@ -362,8 +346,8 @@ theorem geometrizes_of_sphericalProductStructure_of_universalCover_of_dihedral
     (hD : DihedralCylinderQuotientIsProjectiveSum.{u})
     (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    GC.Endpoint.Geometrizes P :=
-  GC.Endpoint.geometrizes_of_sphericalProductStructure
+    DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
+  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_sphericalProductStructure
     (sphericalProductStandardConnectedSum_of_universalCover_of_dihedral hU hD) P g hg
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

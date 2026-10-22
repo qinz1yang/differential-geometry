@@ -1,29 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationEngine
-
-/-!
-# The incidence cycle rank and the single-sphere step of the relative normalisation
-
-Lane BR, tier R2 (design `handoffs/20261004-design-br-relative-normalisation.md` §0.3, §3.4.5;
-review 20 §1.3). A finite multigraph is a map `ends : I → Sym2 V` (loops and parallel edges
-allowed); `cycleRank V I = |I| + 1 − |V|`. When the graph is connected, `|V| ≤ |I| + 1`
-and `cycleRank V I + |V| = |I| + 1` (`cycleRank_add_card`), so the subtraction is honest. Two
-parallel non-separating spheres of `S² × S¹` (two vertices, two parallel edges) have cycle rank
-`1` (`cycleRank_parallel_two`): the correction counts the actual capped components, not the
-spheres that look non-separating one at a time.
-
-For a spherical cut-cap transition `X` the incidence graph has the actual capped components as
-vertices (retained and discarded alike), the tubes as edges, and ends `X.cutCapVertex a false`,
-`X.cutCapVertex a true` (`cutCapEnds`). For one tube it is connected
-(`cutCapGraph_connected_of_subsingleton`, from `eq_cutCapVertex_of_subsingleton`), with cycle rank
-`0` when the two sides lie in different components and `1` otherwise
-(`cutCapCycleRank_of_ne`, `cutCapCycleRank_of_eq`). `exists_singleTubeExpansion` turns an oriented
-form of the single-sphere dichotomy (`M ≅⁺ A # B`, resp. `M ≅⁺ A # S`) and stages realising the
-capped components into an engine expansion indexed by ALL capped components, with exactly
-`cutCapCycleRank X` extra summands `S`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationEngine
 
 set_option autoImplicit false
 
@@ -32,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 
 universe u v w
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 local macro "OIso " A:term:max ppSpace B:term:max : term =>
   `(Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
@@ -101,7 +78,7 @@ theorem cutCapGraph_connected_of_subsingleton [Subsingleton X.tubes.Index] (a : 
     (incidenceGraph (cutCapEnds X)).Connected := by
   have hr : ∀ K, (incidenceGraph (cutCapEnds X)).Reachable (X.cutCapVertex a false) K := by
     intro K
-    rcases GC.Endpoint.eq_cutCapVertex_of_subsingleton X a K with rfl | rfl
+    rcases DifferentialGeometry.Topology.ThreeManifold.eq_cutCapVertex_of_subsingleton X a K with rfl | rfl
     · exact _root_.SimpleGraph.Reachable.refl _
     · by_cases h : X.cutCapVertex a false = X.cutCapVertex a true
       · rw [h]
@@ -123,7 +100,7 @@ theorem cutCapCycleRank_of_ne [Subsingleton X.tubes.Index] (a : X.tubes.Index)
     refine ⟨X.cutCapVertex a false, X.cutCapVertex a true, h, ?_⟩
     ext K
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_univ, iff_true]
-    exact GC.Endpoint.eq_cutCapVertex_of_subsingleton X a K
+    exact DifferentialGeometry.Topology.ThreeManifold.eq_cutCapVertex_of_subsingleton X a K
   rw [cutCapCycleRank, cycleRank, hV, card_index_eq_one X a]
 
 theorem cutCapCycleRank_of_eq [Subsingleton X.tubes.Index] (a : X.tubes.Index)
@@ -131,7 +108,7 @@ theorem cutCapCycleRank_of_eq [Subsingleton X.tubes.Index] (a : X.tubes.Index)
   have hV : Nat.card (ConnectedComponents X.capped.Carrier) = 1 := by
     have : Unique (ConnectedComponents X.capped.Carrier) :=
       ⟨⟨X.cutCapVertex a false⟩, fun K => by
-        rcases GC.Endpoint.eq_cutCapVertex_of_subsingleton X a K with rfl | rfl
+        rcases DifferentialGeometry.Topology.ThreeManifold.eq_cutCapVertex_of_subsingleton X a K with rfl | rfl
         · rfl
         · exact h.symm⟩
     exact Nat.card_unique
@@ -173,7 +150,7 @@ theorem exists_singleTubeExpansion {S : Type v}
         reconstruction := ?_
         seam := seam
         seam_pred := hseam }, (cutCapCycleRank_of_eq X a h).symm⟩
-    · rcases GC.Endpoint.eq_cutCapVertex_of_subsingleton X a K with rfl | rfl
+    · rcases DifferentialGeometry.Topology.ThreeManifold.eq_cutCapVertex_of_subsingleton X a K with rfl | rfl
       · exact List.mem_singleton_self _
       · rw [← h]
         exact List.mem_singleton_self _
@@ -189,11 +166,11 @@ theorem exists_singleTubeExpansion {S : Type v}
         reconstruction := ?_
         seam := seam
         seam_pred := hseam }, (cutCapCycleRank_of_ne X a h).symm⟩
-    · rcases GC.Endpoint.eq_cutCapVertex_of_subsingleton X a K with rfl | rfl
+    · rcases DifferentialGeometry.Topology.ThreeManifold.eq_cutCapVertex_of_subsingleton X a K with rfl | rfl
       · exact List.mem_cons_self
       · exact List.mem_cons_of_mem _ (List.mem_singleton_self _)
     · exact tr (tr (cs (hc _) (hc _)) (hsep h)) hs
 
 end Transition
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

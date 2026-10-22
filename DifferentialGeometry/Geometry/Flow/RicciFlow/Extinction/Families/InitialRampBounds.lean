@@ -6,7 +6,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -96,4 +96,4 @@ theorem initialRamp_smoothOn {γ : Surgery.Topology.Circle → Q}
     simpa only [Set.univ_prod_univ] using
       (contDiff_fst : ContDiff ℝ ∞ (fun p : ℝ × ℝ => p.1)).contDiffOn
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

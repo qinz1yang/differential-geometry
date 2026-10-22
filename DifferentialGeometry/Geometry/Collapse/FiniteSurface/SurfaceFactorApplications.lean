@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 
-/-!
-# Consumers of the LFR16 surface clause
-
-* `surfaceFactor_diam_le`: the surface factor of a finite limit is a nonempty compact set of
-  diameter at most `D` (the form used by the slim-packet constants of LFR20);
-* `surfaceFactor_isometric_residual`: the same factor is isometric to the residual factor `W`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +23,6 @@ local instance nezero_finrank_euclidean_three_app_F7LFR11b :
 variable {N W : Type*} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N]
   [MetricSpace W]
 
-/-- The surface factor of a finite limit is nonempty, compact, of diameter at most `D`. -/
 theorem surfaceFactor_diam_le [ProperSpace N] [ConnectedSpace N] [CompactSpace W]
     (K : ℕ) (hK : 4 ≤ K)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((K - 1 : ℕ) : ℕ∞ω) E3
@@ -50,7 +41,6 @@ theorem surfaceFactor_diam_le [ProperSpace N] [ConnectedSpace N] [CompactSpace W
   exact ⟨⟨z⟩, isCompact_univ, Metric.diam_le_of_forall_dist_le hD0 fun a _ b _ => hdiam a b⟩
 
 omit [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] in
-/-- The surface factor is isometric to the residual factor. -/
 theorem surfaceFactor_isometric_residual (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
     Nonempty (W ≃ᵢ {x : N // (e x).fst = 0}) :=
   ⟨splittingFactorEquiv e⟩

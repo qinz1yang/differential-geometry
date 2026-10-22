@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 import DifferentialGeometry.Geometry.Metric.L2Product
 
-/-!
-# LFR20: the clauses that hold for EVERY coordinate `η` of LFR19
-
-Blueprint LFR20 (master207A:26358), items 2 and 4 and the enclosure (LFR20.2) of step 3. Let
-`α = (u, v) : M → ℝ × Y` be a normalized `(1, β)`-splitting (`KleinerLottApprox`) with
-`d(v, y₀) ≤ D`, and let `η` be any function with LFR19's displayed estimates on `B(p, L)`:
-`|η - u| < e` and the all-direction estimate (LFR19.1). Then, with no limit argument:
-
-* `dist_le_of_abs_fst_le`, `dist_le_of_abs_coord_le`: (LFR20.2) `|η x| ≤ c` forces
-  `d(p, x) ≤ √((c + e)² + D²) + β`;
-* `exists_unit_lt_mvfderiv_of_rankOne`: at every `x ∈ B(p, r)` some unit `w` has
-  `dη_x(w) > (2L - 2β)/(2L + 3β) - σ` (the shifted test point `α(x) + (2L, 0)` and (LFR19.1));
-* `isPreconnected_ball_of_complete`, `Icc_subset_image_ball_of_rankOne`: `η(B(p, L))` contains
-  `[-(c - 2β - e), c - 2β - e]` whenever `c + 3β < L`;
-* `isProperMap_slabCoord`: `η : {x ∈ B(p, L) | |η x| < a} → (-a, a)` is proper once the slab is
-  enclosed in a compact ball `B̄(p, r)`, `r < L`;
-* `contMDiff_indicator_comp_of_enclosure`: item 4, a smooth profile `ψ` of `η` vanishing for
-  `|s| > c` extends by zero from `B(p, L)` to a smooth compactly supported function on `M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +12,7 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,14 +21,12 @@ section L2
 
 variable {Y : Type*} [MetricSpace Y]
 
-/-- The first coordinate of an `ℓ²` product with `ℝ` is `1`-Lipschitz. -/
 theorem abs_fst_sub_le_dist_withLp (u v : WithLp 2 (ℝ × Y)) : |u.fst - v.fst| ≤ dist u v := by
   have h := WithLp.prod_dist_sq_eq_add_sq u v
   rw [← Real.dist_eq]
   have h0 : 0 ≤ dist u.snd v.snd ^ 2 := sq_nonneg _
   nlinarith [dist_nonneg (x := u) (y := v), dist_nonneg (x := u.fst) (y := v.fst)]
 
-/-- An `ℓ²` distance bound from bounds on the two coordinates. -/
 theorem dist_withLp_le_sqrt {u v : WithLp 2 (ℝ × Y)} {c D : ℝ} (hc : |u.fst - v.fst| ≤ c)
     (hD : dist u.snd v.snd ≤ D) : dist u v ≤ Real.sqrt (c ^ 2 + D ^ 2) := by
   have h := WithLp.prod_dist_sq_eq_add_sq u v
@@ -66,8 +44,6 @@ section Metric
 
 variable {X : Type*} [MetricSpace X] {Y : Type*} [MetricSpace Y]
 
-/-- **(LFR20.2), metric kernel.** For a normalized splitting `α` with factor within `D` of `y₀`,
-`|u(x)| ≤ c` forces `d(x, p) ≤ √(c² + D²) + β`. -/
 theorem dist_le_of_abs_fst_le {p : X} {y₀ : Y} {β D c : ℝ}
     (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β) (hD : ∀ y : Y, dist y y₀ ≤ D)
     {x : X} (hx : x ∈ ball p β⁻¹) (hc : |(α.toFun x).fst| ≤ c) :
@@ -80,7 +56,6 @@ theorem dist_le_of_abs_fst_le {p : X} {y₀ : Y} {β D c : ℝ}
   have := (abs_le.mp hrad).1
   linarith
 
-/-- **(LFR20.2) for a coordinate `η` with value error `e`.** -/
 theorem dist_le_of_abs_coord_le {p : X} {y₀ : Y} {β D c e L : ℝ}
     (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β) (hD : ∀ y : Y, dist y y₀ ≤ D)
     {η : X → ℝ} (hval : ∀ x ∈ ball p L, |η x - (α.toFun x).fst| < e) (hLβ : L ≤ β⁻¹)
@@ -92,8 +67,6 @@ theorem dist_le_of_abs_coord_le {p : X} {y₀ : Y} {β D c e L : ℝ}
   rw [abs_sub_comm] at h2
   linarith
 
-/-- **LFR20 properness, kernel.** If the slab `{x ∈ B(p, L) | |η x| < a}` lies in a compact ball
-`B̄(p, r)`, `r < L`, then `η` restricted to it is a proper map onto `(-a, a)`. -/
 theorem isProperMap_slabCoord {η : X → ℝ} (hη : Continuous η) {p : X} {L a r : ℝ}
     (hr : r < L) (hcpt : IsCompact (closedBall p r))
     (hencl : ∀ x ∈ ball p L, |η x| < a → dist x p ≤ r) :
@@ -141,10 +114,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] 
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- **Item 4, kernel.** A smooth profile `ψ` vanishing for `|s| > c`, composed with a coordinate
-`η` smooth on a neighbourhood of `B(p, L)` whose `c`-slab is enclosed in a compact ball
-`B̄(p, r)`, `r < L`, extends by zero to a smooth compactly supported function on `M`, with
-topological support in the enclosed slab. -/
 theorem contMDiff_indicator_comp_of_enclosure {η : M → ℝ} {O : Set M} (hO : IsOpen O)
     {p : M} {L c r : ℝ} (hLO : ball p L ⊆ O) (hη : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η O)
     (hηc : Continuous η) {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : ∀ s, c < |s| → ψ s = 0)
@@ -181,7 +150,6 @@ theorem contMDiff_indicator_comp_of_enclosure {η : M → ℝ} {O : Set M} (hO :
   · exact IsCompact.of_isClosed_subset hcpt (isClosed_tsupport χ)
       (hts.trans fun x hx => mem_closedBall.mpr hx.1)
 
-/-- A metric ball of a complete Riemannian manifold is preconnected (radial geodesics). -/
 theorem isPreconnected_ball_of_complete (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (p : M) (L : ℝ) : IsPreconnected (ball p L) := by
   refine isPreconnected_of_forall p fun y hy => ?_
@@ -203,10 +171,6 @@ theorem isPreconnected_ball_of_complete (g : SmoothRiemannianMetric I M) (hEnorm
   rw [mem_ball, dist_comm]
   exact h.trans_lt ((ht.2.trans_eq (dist_comm p y)).trans_lt (mem_ball.mp hy))
 
-/-- **LFR20, the derivative clause.** For any `η` with LFR19's all-direction estimate (LFR19.1)
-(tested segments from `B(p, L)` to `B(p, T)` of length `> L`), every `x ∈ B(p, r)`, `r ≤ L`, has a
-unit direction `w` (towards a source point over `α(x) + (2L, 0)`) with
-`dη_x(w) > (2L - 2β)/(2L + 3β) - σ`. -/
 theorem exists_unit_lt_mvfderiv_of_rankOne (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β L T σ r : ℝ}
     (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β) {η : M → ℝ}
@@ -271,8 +235,6 @@ theorem exists_unit_lt_mvfderiv_of_rankOne (g : SmoothRiemannianMetric I M)
       _ ≤ ((α.toFun x').fst - (α.toFun x).fst) / dist x x' := by gcongr
   linarith [(abs_lt.mp h).1]
 
-/-- **LFR20, surjectivity.** For any continuous `η` within `e` of `u` on `B(p, L)`, the image
-`η(B(p, L))` contains `[-(c - 2β - e), c - 2β - e]` once `c + 3β < L`. -/
 theorem Icc_subset_image_ball_of_rankOne (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β L c e : ℝ}
     (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β) {η : M → ℝ} (hηc : Continuous η)

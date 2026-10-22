@@ -1,20 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageCutoffs
 
-/-!
-# Consumers of GAF02's stage-two and stage-three cutoffs: stages leave far points alone
-
-* `gaf02_stageTwo_vanishing`: for any `f` with CFS31's contract, `ψ₂(f p) = 0` unless the ORIGINAL
-  point lies in the threshold-`7Δ` edge core (closed-support localization of `gaf02_stageTwo_cutoff`).
-* `gaf02_stageThree_vanishing`: the same for `ψ₃` and the threshold-`7·10⁵Δ` slim core.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,26 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNSTA_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNSTA_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCSTA_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Stage two leaves far points alone**: `ψ₂(f p) = 0` unless the original point is in the
-threshold-`7Δ` edge core. -/
 theorem gaf02_stageTwo_vanishing
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -71,8 +58,6 @@ theorem gaf02_stageTwo_vanishing
     hpert hZM).2.2.2.1 p hmem
   exact absurd ht (not_lt.mpr (hp j hj hη))
 
-/-- **Stage three leaves far points alone**: `ψ₃(f p) = 0` unless the original point is in the
-threshold-`7·10⁵Δ` slim core. -/
 theorem gaf02_stageThree_vanishing
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

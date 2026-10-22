@@ -443,7 +443,6 @@ theorem exists_contMDiff_boundary_tangent_vector_field
         htangent i.val m d hd y ⟨(hρs i (subset_tsupport (ρ i) hzero)).1, hyD⟩ hyd
       rw [hi0, smul_zero]
 
-
 private theorem exists_contMDiff_collar_velocity
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -746,6 +745,5 @@ theorem exists_contMDiff_boundary_tangent_vector_field_eq_collar_velocity
   · intro y hy
     rw [hXV hy]
     exact (hVcoord y (hPW hy).1.1).1
-
 
 end Manifold

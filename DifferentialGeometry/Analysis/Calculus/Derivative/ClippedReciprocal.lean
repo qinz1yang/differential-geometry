@@ -93,7 +93,6 @@ theorem lipschitzOnWith_inv_max_of_quadratic_deriv_bound
   · rw [abs_of_nonneg (sub_nonneg.mpr hvu)]
     exact hordered hv hu hvu
 
-
 theorem lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc
     {r r' : ℝ → ℝ} {a b q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hc : ContinuousOn r (Icc a b))

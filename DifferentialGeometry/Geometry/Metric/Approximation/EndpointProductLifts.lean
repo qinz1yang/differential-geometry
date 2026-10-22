@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
@@ -54,4 +54,4 @@ theorem exists_nearby_product_lift {p : X} {q : Y} {β Δ : ℝ}
   obtain ⟨a, ha, hclose, hfactor⟩ := F.exists_product_lift_radius t z (hrad.trans hsource)
   exact ⟨a, ha, ha.trans hrad, hclose, hfactor⟩
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

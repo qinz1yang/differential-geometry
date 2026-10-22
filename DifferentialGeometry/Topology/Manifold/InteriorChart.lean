@@ -30,21 +30,17 @@ def interiorChart (x : M) : PartialDiffeomorph I 𝓘(𝕜, E) M E n where
   contMDiffOn_toFun := contMDiffOn_extChartAt.mono inter_subset_left
   contMDiffOn_invFun := (contMDiffOn_extChartAt_symm x).mono interior_subset
 
-
 @[simp]
 theorem interiorChart_apply (x y : M) : interiorChart I n x y = extChartAt I x y := rfl
-
 
 @[simp]
 theorem interiorChart_symm_apply (x : M) (y : E) :
     (interiorChart I n x).symm y = (extChartAt I x).symm y := rfl
 
-
 @[simp]
 theorem interiorChart_source (x : M) :
     (interiorChart I n x).source =
       (chartAt H x).source ∩ (extChartAt I x) ⁻¹' interior (extChartAt I x).target := rfl
-
 
 @[simp]
 theorem interiorChart_target (x : M) :
@@ -54,7 +50,6 @@ theorem mem_interiorChart_source_iff (x : M) :
     x ∈ (interiorChart I n x).source ↔ I.IsInteriorPoint x := by
   simp only [interiorChart_source, mem_inter_iff, mem_chart_source, true_and, mem_preimage]
   exact I.isInteriorPoint_iff.symm
-
 
 theorem isInteriorPoint_of_mem_interiorChart_source (hn : n ≠ 0) {x y : M}
     (hy : y ∈ (interiorChart I n x).source) : I.IsInteriorPoint y :=

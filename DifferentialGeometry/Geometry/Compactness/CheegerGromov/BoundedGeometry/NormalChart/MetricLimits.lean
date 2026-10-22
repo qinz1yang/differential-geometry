@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Defs
-
 import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 
@@ -22,7 +21,6 @@ variable [InnerProductSpace Real E] [FiniteDimensional Real E]
 variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-
 
 omit [CompleteSpace E] in
 theorem exists_chart_metric_limit_subsequence
@@ -80,7 +78,6 @@ theorem exists_chart_metric_limit_subsequence
       simpa only [d.radius_eq k (c k)] using hsub k
     simpa only [BoundedGeometryNormalChartData.chartMetric] using
       d.metric_equiv k (c k) z (hrad hz) v
-
 
 omit [CompleteSpace E] in
 theorem exists_finite_chart_metric_limit_subsequence

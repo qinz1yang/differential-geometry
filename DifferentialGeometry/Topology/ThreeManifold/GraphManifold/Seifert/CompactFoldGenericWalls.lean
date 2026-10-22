@@ -1,28 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 
-/-!
-# Wall images and the sign of a compact fold, for every curvature
-
-Lane CF, tier 4 (design `docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`,
-§0 and §7; the generic deliverables of `CompactFoldSpec`, with the statements requested by lane
-B3 for its curved families). For any `σ : CompactShape` and any fold datum `D : σ.FoldData`:
-* `f v₁ = 3/2`, `f v₂ = -3/2` (`f_vertexOne`, `f_vertexTwo`: the vertices lie in their apex
-  discs, where `f` is the apex model, and the rotated disc coordinate vanishes there);
-* `f` is real on the walls minus `v₃ = 0` (`im_f_of_wall`, from the reflection identity and
-  `σ.refl_eq_self`) and has positive imaginary part on the open triangle (`im_f_pos`: the image of
-  the open triangle is open by the inverse function theorem and lies in `Im ≥ 0`), so a point of
-  `T \ {0}` with real image lies on a wall (`wall_of_im_f_eq_zero`);
-* the open walls go to three disjoint real segments: wall `1` into `(3/2, 7/2)`, wall `0` into
-  `(-7/2, -3/2)`, wall `2` into `(-3/2, 3/2)` (`re_f_wallOne`, `re_f_wallZero`,
-  `re_f_wallTwo`). Walls `1` and `0` are the segments `[0, v₁]`, `[0, v₂]`
-  (`CompactFoldGenericShape`); near `0` the fold is the outer germ, real of modulus
-  `7/2 - t^{p₃}/2` on both, so every value between `±3/2` and `±7/2` is attained on them by the
-  intermediate value theorem (`exists_ray_eq`, `exists_real_eq`), and injectivity of `f` on
-  `T \ {0}` together with `f v₁ = 3/2`, `f v₂ = -3/2` and the wall intersections
-  `wall 1 ∩ wall 2 = {v₁}`, `wall 0 ∩ wall 2 = {v₂}` places each wall in its segment.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +8,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem im_pos_of_mem_nhds {u : ℂ} (h : {v : ℂ | 0 ≤ v.im} ∈ 𝓝 u) : 0 < u.im := by
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 h
@@ -305,4 +283,4 @@ end FoldData
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

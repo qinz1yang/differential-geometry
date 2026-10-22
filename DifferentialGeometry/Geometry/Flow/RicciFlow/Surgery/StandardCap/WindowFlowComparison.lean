@@ -17,9 +17,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -186,7 +186,6 @@ private theorem exists_standard_solution_limit_of_growing_insertion_window_flows
     restrict_metric_eq_of_index_eq (fun k => (S k).base.metric t) (Nat.add_sub_of_le hnidx) _ _
   exact heq ▸ hh
 
-
 theorem exists_uniform_standard_cap_comparison_of_curvature_bound
     (T K r ε : ℝ) (hT : 0 < T) (hε : 0 < ε) (p : ℕ) :
     ∃ R : ℝ, 0 < R ∧ r < R ∧ ∃ m₀ : ℕ, ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -269,7 +268,6 @@ theorem exists_uniform_standard_cap_comparison_of_curvature_bound
     rw [SmoothRiemannianMetric.restrictOpen_flat, SmoothRiemannianMetric.restrictOpen_flat] at heq
     exact (heq ▸ hpoint).le
   exact (not_le_of_gt (half_lt_self hε)) (hbad.trans hbound)
-
 
 private theorem exists_standard_cap_comparison_on_closed_interval_at_fixed_time
     (T K r ε : ℝ) (hT : 0 < T) (hT1 : T < 1) (hε : 0 < ε) (p : ℕ) :
@@ -789,4 +787,4 @@ theorem exists_uniform_standard_cap_comparison_on_closed_interval_of_curvature_b
   intro M _ _ _ _ g x₀ δ k d A hA D m ζ w hRD hm hζ S hS hzero hgram hcurv
   exact hcompare w hRD hm hζ T hT le_rfl S hS hzero hgram hcurv
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

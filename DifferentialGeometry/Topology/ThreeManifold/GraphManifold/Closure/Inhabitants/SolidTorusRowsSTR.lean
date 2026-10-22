@@ -1,32 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCircleFactsSTR
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeModelsSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G5: the slim pieces, the rows and the cover facts
-
-The solid torus instance has no slim band (`D₃ = ∅`): the slim pieces are the empty family
-(`slimPieces_STR`, `slimCut_STR`), and the four cut-dependent row structures
-`rows_STR : StageCutRows74 A D` are assembled from the slim cut, the edge facts of G2, the circle
-facts of G4 and the edge component models of G2. The cover facts `cover_STR : CutCoverFacts74 A D`
-come from `unionZC_STR` (zero ∪ cusp = `{u ≥ κ} ∪ {h ≥ -1/4}`), `M2_eq_STR`, `edgeSet_eq_STR` and
-`slimSet_eq_STR`, and the disjointness of the ball and the cusp (`ball_cusp_disjoint_STI`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCircleFactsSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeModelsSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- **The slim pieces of the solid torus instance**: none (`D₃ = ∅`, no slim band). -/
 def slimPieces_STR : SlimPiecesV2 Wc ballZeroDomainsL_STR X135Radial.radialCuspCores where
   count := 0
   piece j := j.elim0
@@ -44,7 +30,6 @@ def slimPieces_STR : SlimPiecesV2 Wc ballZeroDomainsL_STR X135Radial.radialCuspC
   endFn_level e := e.1.1.1.elim0
   endFn_eq e := e.1.1.1.elim0
 
-/-- **The slim cut pieces**: the empty family over the empty `D₃`. -/
 def slimCut_STR : SlimCutPieces74 (stageGeometry_STR ballZeroDomainsL_STR)
     (cutChoice_STR ballZeroDomainsL_STR) where
   pieces := slimPieces_STR
@@ -60,13 +45,10 @@ def slimCut_STR : SlimCutPieces74 (stageGeometry_STR ballZeroDomainsL_STR)
   piece_range := fun j => j.elim0
   shared_eq := fun e => e.1.1.elim0
 
-/-- **The cut-dependent row structures of the solid torus instance** (slim, edge facts, circle
-facts, edge component models). -/
 def rows_STR : StageCutRows74 (stageGeometry_STR ballZeroDomainsL_STR)
     (cutChoice_STR ballZeroDomainsL_STR) :=
   ⟨slimCut_STR, edgeFacts_STR _, circleFacts_STR, edgeComponentModels_STR _⟩
 
-/-- **The cover facts** (FDC04) of the solid torus cut. -/
 theorem cover_STR : CutCoverFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
     (cutChoice_STR ballZeroDomainsL_STR) where
   cover := by
@@ -96,4 +78,4 @@ theorem cover_STR : CutCoverFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
     subst hb
     exact ball_cusp_disjoint_STI
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

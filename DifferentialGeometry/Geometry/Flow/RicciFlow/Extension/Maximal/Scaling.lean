@@ -9,7 +9,7 @@ open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H]
@@ -66,4 +66,4 @@ def FlowTo.scale {g₀ : SmoothRiemannianMetric I M} {T : ℝ}
     (F : FlowTo g₀ T) (c : ℝ) (hc : 0 < c) (t : ℝ) :
     (F.scale c hc).S.base.metric t = scaleMetric c hc (F.S.base.metric (t / c)) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

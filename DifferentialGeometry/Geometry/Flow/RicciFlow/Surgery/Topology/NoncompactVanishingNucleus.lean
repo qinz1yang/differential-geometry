@@ -8,7 +8,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set
 open scoped Simplicial Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -95,12 +95,12 @@ theorem not_forall_subsingleton_integralHomology_three_of_isManifold :
   fun h => not_subsingleton_integralSingularHomology_three_sphereThree
     (h DifferentialGeometry.Topology.SphereThree)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
   let decls : List String :=
     ["noncompactPoincareDualityTopHomology_iff_noncompactThreeManifoldTopHomologyVanishing",
       "noncompactThreeManifoldTopHomologyVanishing_iff_forall_isCompact_subset",

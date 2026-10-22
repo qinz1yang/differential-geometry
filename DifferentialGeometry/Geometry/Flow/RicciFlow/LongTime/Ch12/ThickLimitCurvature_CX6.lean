@@ -4,19 +4,17 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: canonical limits of late slices are hyperbolic, using LTF03 -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -41,7 +39,7 @@ theorem ricci_of_canonical_defect_CX6 (S : LatePointSequence_S13 F) (σ : ℕ �
   let B := L.metric.inner x v v
   have hB : 0 ≤ B := metric_inner_self_nonneg L.metric x v
   have ha : Tendsto a atTop (𝓝 A) :=
-    PDE.RicciFlow.Perelman.KappaSolutions.pointedRicci_tendsto_of_metricCG_canonical_domains C hcan x v
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedRicci_tendsto_of_metricCG_canonical_domains C hcan x v
   have hb : Tendsto b atTop (𝓝 B) := by
     apply pointed_metric_inner_tendsto (Phi := Φ) _ x v v
     intro K hK
@@ -70,8 +68,6 @@ theorem ricci_of_canonical_defect_CX6 (S : LatePointSequence_S13 F) (σ : ℕ �
   change A = -(1 / 2 : ℝ) * B
   linarith
 
-/-- Repointing the actual sequence at the image of a limit point permits LTF03
-to use the S18 seed.  Both the time sequence and the maps are the actual ones. -/
 theorem canonical_limit_hyperbolic_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -109,4 +105,4 @@ theorem canonical_limit_hyperbolic_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryP
   convert ricciEq_constSec_O5 L.metric (-(1 / 2 : ℝ)) hric using 1
   norm_num
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

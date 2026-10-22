@@ -54,7 +54,7 @@ theorem rawBundleConnLap_multilinear_eq_roughLap0STensor
 
 end DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -74,4 +74,4 @@ theorem rawBundleConnLap_multilinear_eq_roughLap0SField
   exact rawBundleConnLap_multilinear_eq_roughLap0STensor g A
     (totalNabla0S_regularity s (metricCov g) (metricCov_smooth g) A) x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

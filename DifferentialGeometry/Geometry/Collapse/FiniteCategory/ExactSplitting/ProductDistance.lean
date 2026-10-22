@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Spli
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
 import DifferentialGeometry.Geometry.Metric.Path.Composition
 
-/-!
-# R2: the finite-order product metric on `F × Z` with the product distance
-
-For an exact metric splitting `e : M ≃ᵢ ℓ²(F × Y)` (tiers T1–T3), the finite-order product metric
-`du² + h` on `F × Z` (`splittingProductMetric`, of class `C^K`) is a finite-order Riemannian metric
-whose Riemannian distance is the `ℓ²` product distance (`splittingProductMetric_riemannianEDist`).
-The vertical coordinate field `∂_u = (a, 0)` is carried by the product map to the splitting
-frame (`mfderiv_splittingProductDiffeomorph_fst`), and the vertical lines are its geodesics
-(`splittingProductDiffeomorph_vertical`).
-
-The cross-model length lemma `riemannianEDist_comp_le_of_enorm_mfderiv_eq_cross` is general.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +20,6 @@ variable {V E H H' M N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [∀ x : M, ENorm (TangentSpace I x)] [∀ y : N, ENorm (TangentSpace J y)]
   [∀ y : N, ENormSMulClass ℝ (TangentSpace J y)]
 
-/-- A `C¹` map whose differential preserves the norms does not increase Riemannian distance
-(the two manifolds may have different models). -/
 theorem riemannianEDist_comp_le_of_enorm_mfderiv_eq_cross (f : M → N) (hf : ContMDiff I J 1 f)
     (hiso : ∀ (x : M) (v : TangentSpace I x), ‖mfderiv I J f x v‖ₑ = ‖v‖ₑ) (x y : M) :
     riemannianEDist J (f x) (f y) ≤ riemannianEDist I x y := by
@@ -94,7 +79,6 @@ theorem splittingProductDiffeomorph_apply
   rw [splittingProductDiffeomorph_toEquiv]
   rfl
 
-/-- The product map preserves the norms of `du² + h` and `g`. -/
 theorem splittingProductMetric_enorm_mfderiv
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -116,7 +100,6 @@ theorem splittingProductMetric_enorm_mfderiv
     ← splittingProductMetric_inner g hr hnorm e p v v, ← ofReal_norm, norm_eq_sqrt_real_inner]
   rfl
 
-/-- The inverse product map preserves the norms of `g` and `du² + h`. -/
 theorem splittingProductMetric_enorm_mfderiv_symm
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -151,8 +134,6 @@ theorem splittingProductMetric_enorm_mfderiv_symm
   congr 2
   exact congrArg (fun y => g.inner y w w) (Ψ.apply_symm_apply x)
 
-/-- **R2.** The Riemannian distance of the finite-order product metric `du² + h` on `F × Z` is
-the `ℓ²` product distance. -/
 theorem splittingProductMetric_riemannianEDist
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -190,8 +171,6 @@ theorem splittingProductMetric_riemannianEDist
       (Ψ.contMDiff.of_le one_le_add_two_F7LFR11b)
       (splittingProductMetric_enorm_mfderiv g hr hnorm e) p q
 
-/-- **R2 (vertical lines).** The vertical lines of `F × Z` are carried to the geodesics of the
-splitting frame. -/
 theorem splittingProductDiffeomorph_vertical
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -213,8 +192,6 @@ theorem splittingProductDiffeomorph_vertical
     splittingFactorProductEquiv_apply, e.apply_symm_apply]
   rfl
 
-/-- **R2 (the vertical field).** The coordinate field `∂_u = (a, 0)` of `F × Z` is carried by the
-product map to the splitting frame. -/
 theorem mfderiv_splittingProductDiffeomorph_fst
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

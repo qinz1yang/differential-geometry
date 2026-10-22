@@ -4,37 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
 import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 
-/-!
-# CGP01: the actual original global block map `𝓔⁰`
-
-Blueprint `master207B.tex`, CGP01 (`prop:fibration-source-profile-binding`, B:3879–3955), on the
-actual LC87 local chart family `L : LocalChartFamily` and the LC80 zero family
-`Z : ZeroModelFamily` (LC87 item 1), with FC01's block map (`FiniteBlockMap.lean`).
-
-* `lc87EdgeTransition` (`χ_E(y) = 1 − value(1 + y)`): a smooth nondecreasing profile with the CFS22
-  properties; the LC87 edge profiles ARE CGP01's: `edgeHeightProfile = 1 − χ_{8,9}`
-  (`edgeHeightProfile_eq_one_sub_cfsRamp`), `edgeCoordinateProfile s = 1 − χ_{8,9}(|s|)`
-  (`edgeCoordinateProfile_eq_one_sub_cfsRamp_abs`).
-* `EdgeFamily.contMDiff_cutoff_of_margin`: an actual edge cutoff is smooth once its closed support is
-  in the OPEN chart ball (its height factor is smooth through LFR38's collar charts,
-  `EdgeFamily.contMDiffAt_height_of_collar`).
-* `cgpGlobalMap L Z` (`𝓔⁰`, defined ONCE): tags = circle, slim, edge, zero centres and the two
-  special tags `ρ`, `E'`; every coordinate space is `ℝ²` (scalar coordinates on the axis
-  `planeAxis`, an isometry; FC01 has `ℝ¹` for these blocks); radii `ρ(j)` / zero radii / `ρ`;
-  cutoffs = LC87's actual cutoffs, LC31's annular cutoffs `Φ ∘ radial`, `1`, and
-  `z₀ = h(t/Δ) χ_{1/2,1}(Σ_{I_e} ζ_i)` (`cgpEdgeMarker`), `t = F/ρ` (`cgpHeight`),
-  `h = χ_{1/5,3/10} · (1 − χ_{8,9})` (`cgpEdgeH`). `cgpGlobalMap'` is the same map on
-  `LocalChartFamilyWithZero` (through `toLocalChartFamily` and `zero`).
-* `cgp01_row`: smoothness (`contMDiff_cgpGlobalMap`, FC01's construction check on the actual
-  domains) and CFS23's original identities on the original domains.
-
-Deviations: (1) circle and slim cutoffs are LC87's own profiles (plateau `8`, support `< 9`, resp.
-`< 8.9` in `η/(10⁵Δ)`), not the blueprint's `1 − χ_{8,9}(|η|)` (accepted by the lead); the edge
-profiles coincide with the blueprint's for `χ = χ_E`. (2) All coordinate spaces are `ℝ²`.
-Input beyond the families: `hmargin` (closed edge supports inside the OPEN chart balls, LC87 packet
-(iv) through `fc18_edge_row`'s enclosure) and the zero-shell tolerance `e ≤ 1/8`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +11,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -50,7 +19,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 section Transition
 
-/-- The increasing profile `χ_E(y) = 1 − value(1 + y)` of the LC87 edge profiles. -/
 def lc87EdgeTransition (y : ℝ) : ℝ := 1 - CutoffProfile.value (1 + y)
 
 theorem lc87EdgeTransition_contDiff : ContDiff ℝ ∞ lc87EdgeTransition :=
@@ -85,12 +53,10 @@ theorem descendingIntervalProfile_eq_one_sub_cfsRamp (a b x : ℝ) :
     descendingIntervalProfile a b x = 1 - cfsRamp lc87EdgeTransition a b x := by
   rw [descendingIntervalProfile, cfsRamp, lc87EdgeTransition, sub_sub_cancel]
 
-/-- The LC87 edge height profile is `g = 1 − χ_{8,9}` for `χ = χ_E`. -/
 theorem edgeHeightProfile_eq_one_sub_cfsRamp (x : ℝ) :
     edgeHeightProfile x = 1 - cfsRamp lc87EdgeTransition 8 9 x :=
   descendingIntervalProfile_eq_one_sub_cfsRamp 8 9 x
 
-/-- The LC87 edge coordinate profile is `f(s) = 1 − χ_{8,9}(|s|)` for `χ = χ_E`. -/
 theorem edgeCoordinateProfile_eq_one_sub_cfsRamp_abs (s : ℝ) :
     edgeCoordinateProfile s = 1 - cfsRamp lc87EdgeTransition 8 9 |s| := by
   have h0 : ∀ t : ℝ, t ≤ 8 → cfsRamp lc87EdgeTransition 8 9 t = 0 := fun t ht =>
@@ -122,7 +88,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- The actual edge coordinate is smooth on the physical chart ball `B(j, 100Δρ(j))`. -/
 theorem EdgeFamily.contMDiffOn_coord
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X} (hj : j ∈ F.centres) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (F.coord j) (ball j (100 * Δ * ρ j)) := by
@@ -147,8 +112,6 @@ theorem EdgeFamily.contMDiffOn_coord
   rw [hc']
   exact hsub x hx
 
-/-- On the physical chart ball the actual edge cutoff is its formula
-`f(η_j/Δ) · g(F/(ρΔ))`. -/
 theorem EdgeFamily.cutoff_eq_formula
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X} (hj : j ∈ F.centres)
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
@@ -186,8 +149,6 @@ theorem EdgeFamily.cutoff_eq_formula
   rw [Subtype.val_injective.extend_apply]
   simp only [hq]
 
-/-- The actual normalized height `F/ρ` is smooth near every collar point of an edge chart
-(LFR38's collar recorded in `EdgeChart.collar`). -/
 theorem EdgeFamily.contMDiffAt_height_of_collar
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X} (hj : j ∈ F.centres)
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord j x| ≤ 10 * Δ)
@@ -230,9 +191,6 @@ theorem EdgeFamily.contMDiffAt_height_of_collar
   change Fs y / ρ y = Fs y / ρ j / (ρ y / ρ j)
   exact (hq y).symm
 
-/-- **The actual edge cutoff is smooth** as soon as its closed support lies in the OPEN chart ball
-`B(j, 100Δρ(j))` (the zero-extension margin of LC87 packet (iv)); the height factor is smooth
-through the collar charts where it varies. -/
 theorem EdgeFamily.contMDiff_cutoff_of_margin
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hρc : Continuous ρ) {j : X} (hm : tsupport (F.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
@@ -319,7 +277,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The isometric axis `s ↦ (s, 0)` of `ℝ²` (scalar coordinates of FC01's blocks). -/
 def planeAxis : ℝ →L[ℝ] ℝ² :=
   (ContinuousLinearMap.id ℝ ℝ).smulRight (EuclideanSpace.single (0 : Fin 2) (1 : ℝ))
 
@@ -331,7 +288,6 @@ theorem norm_planeAxis (t : ℝ) : ‖planeAxis t‖ = |t| := by
     rw [PiLp.norm_single, norm_one]
   rw [planeAxis_apply, norm_smul, h1, mul_one, Real.norm_eq_abs]
 
-/-- The `E'` height profile `h(u) = χ_{1/5,3/10}(u) (1 − χ_{8,9}(u))` of CGP01 (for `χ = χ_E`). -/
 def cgpEdgeH (u : ℝ) : ℝ :=
   cfsRamp lc87EdgeTransition (1 / 5) (3 / 10) u * (1 - cfsRamp lc87EdgeTransition 8 9 u)
 
@@ -343,29 +299,23 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- The tags of `𝓔⁰`: circle, slim, edge and zero centres, and the two special tags
-(`false` = `ρ`, `true` = `E'`). -/
 abbrev CGPTag (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edge.finite_centres.toFinset ⊕ Z.finite_centres.toFinset ⊕ Bool
 
-/-- The normalized edge height `t = F/ρ` of the ONE shared smoothing. -/
 def cgpHeight (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (x : X) : ℝ :=
   L.edge.smoothing x / ρ x
 
-/-- The sum `Σ_{i ∈ I_e} ζ_i` of the actual edge cutoffs. -/
 def cgpEdgeSum (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (x : X) : ℝ :=
   ∑ j : L.edge.finite_centres.toFinset, L.edge.cutoff j x
 
-/-- The `E'` marker `z₀ = h(t/Δ) χ_{1/2,1}(Σ_{I_e} ζ_i)` of CGP01. -/
 def cgpEdgeMarker (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (x : X) : ℝ :=
   cgpEdgeH (cgpHeight L x / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L x)
 
-/-- The block radii `R_i`. -/
 def cgpRadius (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : CGPTag L Z → X → ℝ
   | .inl j => fun _ => ρ j
@@ -375,7 +325,6 @@ def cgpRadius (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s
       (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius
   | .inr (.inr (.inr (.inr _))) => ρ
 
-/-- The block cutoffs `ζ_i` (LC87's actual cutoffs, LC31's annular cutoffs, `1`, `z₀`). -/
 def cgpCutoff (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : CGPTag L Z → X → ℝ
   | .inl j => L.circle.cutoff j
@@ -386,7 +335,6 @@ def cgpCutoff (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s
   | .inr (.inr (.inr (.inr false))) => fun _ => 1
   | .inr (.inr (.inr (.inr true))) => cgpEdgeMarker L
 
-/-- The block coordinates `η_i` (scalar coordinates on the axis of `ℝ²`). -/
 def cgpCoord (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : CGPTag L Z → X → ℝ²
   | .inl j =>
@@ -401,9 +349,6 @@ def cgpCoord (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
   | .inr (.inr (.inr (.inr false))) => fun _ => 0
   | .inr (.inr (.inr (.inr true))) => fun x => planeAxis (cgpHeight L x)
 
-/-- **CGP01: the actual original global block map `𝓔⁰ = F`** (FC01's block map on the actual LC87
-families and the LC80 zero family, with the source profiles). Defined ONCE on the pair
-`(L, Z)`; `cgpGlobalMap'` is the same map on `LocalChartFamilyWithZero`. -/
 def cgpGlobalMap (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) :
     X → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
@@ -414,12 +359,10 @@ section Domains
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The open collar region where the `E'` height is smooth. -/
 def cgpEdgeDomain : Set X :=
   {x | ∃ j ∈ L.edge.centres, x ∈ ball j (100 * Δ * ρ j) ∧ |L.edge.coord j x| < 10 * Δ ∧
     Δ / 10 < cgpHeight L x ∧ cgpHeight L x < 10 * Δ}
 
-/-- The open smooth domains `U_i` of the blocks. -/
 def cgpDomain : CGPTag L Z → Set X
   | .inl j => ball j.1 (200 * ρ j.1)
   | .inr (.inl j) => ball j.1 (10 ^ 6 * Δ * ρ j.1)
@@ -463,7 +406,6 @@ theorem continuous_cgpEdgeSum (hΔ : 0 < Δ)
   exact L.edge.contMDiff_cutoff_of_margin hΔ L.contMDiff_scale.continuous
     (hmargin j.1 ((Set.Finite.mem_toFinset _).mp j.2))
 
-/-- Where the edge sum is at least `1/2`, some actual edge cutoff is nonzero. -/
 theorem exists_edge_cutoff_ne_zero_of_half_le {x : X} (hx : 1 / 2 ≤ cgpEdgeSum L x) :
     ∃ j ∈ L.edge.centres, L.edge.cutoff j x ≠ 0 := by
   have hne : cgpEdgeSum L x ≠ 0 := by linarith
@@ -482,7 +424,6 @@ theorem cgpEdgeH_eq_zero_of_ge {u : ℝ} (hu : 9 ≤ u) : cgpEdgeH u = 0 := by
   rw [cgpEdgeH, cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hu,
     sub_self, mul_zero]
 
-/-- A point with an active edge cutoff and height in `[Δ/5, 9Δ]` lies in the collar domain. -/
 theorem mem_cgpEdgeDomain_of (hΔ : 0 < Δ) {j x : X} (hjx : L.edge.cutoff j x ≠ 0)
     (h1 : Δ / 5 ≤ cgpHeight L x) (h2 : cgpHeight L x ≤ 9 * Δ) : x ∈ cgpEdgeDomain L := by
   obtain ⟨hj, hball, hcoord, -⟩ := L.edge.mem_of_cutoff_ne_zero hΔ hjx
@@ -492,8 +433,6 @@ theorem mem_cgpEdgeDomain_of (hΔ : 0 < Δ) {j x : X} (hjx : L.edge.cutoff j x �
   rw [mem_ball]
   linarith
 
-/-- The `E'` marker `z₀` is smooth on all of `X` and its closed support lies in the collar
-domain. -/
 theorem contMDiff_cgpEdgeMarker (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (cgpEdgeMarker L) := by
@@ -573,9 +512,6 @@ theorem tsupport_cgpEdgeMarker_subset (hΔ : 0 < Δ)
 
 end Pieces
 
-/-- **CGP01, smoothness**: with LC87's packet-(iv) margin `hmargin` (closed edge supports inside the
-OPEN chart balls) and the zero-shell tolerance `e ≤ 1/8`, the actual global block map is smooth;
-every block's closed support lies in its open smooth domain (FC01's construction check). -/
 theorem contMDiff_cgpGlobalMap
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
@@ -584,7 +520,7 @@ theorem contMDiff_cgpGlobalMap
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine contMDiff_blockMap (U := cgpDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
     (fun i => ?_) (fun i => ?_)
-  · -- open domains
+  ·
     rcases i with j | j | j | i | bb
     · exact isOpen_ball
     · exact isOpen_ball
@@ -594,7 +530,7 @@ theorem contMDiff_cgpGlobalMap
     · cases bb
       · exact isOpen_univ
       · exact isOpen_cgpEdgeDomain L
-  · -- smooth coordinates
+  ·
     rcases i with j | j | j | i | bb
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
       have hc := L.circle.chart_center j.1 hj
@@ -621,7 +557,7 @@ theorem contMDiff_cgpGlobalMap
       · refine hplane.comp_contMDiffOn fun x hx => ?_
         obtain ⟨k, hk, hxk, hck, h1, h2⟩ := hx
         exact (L.edge.contMDiffAt_height_of_collar hk hxk hck.le h1.le h2.le).contMDiffWithinAt
-  · -- smooth cutoffs
+  ·
     rcases i with j | j | j | i | bb
     · exact L.circle.contMDiff_cutoff j.1 ((Set.Finite.mem_toFinset _).mp j.2)
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -637,7 +573,7 @@ theorem contMDiff_cgpGlobalMap
     · cases bb
       · exact contMDiff_const
       · exact contMDiff_cgpEdgeMarker L hΔ hmargin
-  · -- smooth radii
+  ·
     rcases i with j | j | j | i | bb
     · exact contMDiff_const
     · exact contMDiff_const
@@ -646,7 +582,7 @@ theorem contMDiff_cgpGlobalMap
     · cases bb
       · exact L.contMDiff_scale
       · exact L.contMDiff_scale
-  · -- closed supports inside the domains
+  ·
     rcases i with j | j | j | i | bb
     · exact L.circle.tsupport_subset_ball j.1 ((Set.Finite.mem_toFinset _).mp j.2)
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -670,13 +606,10 @@ section Identities
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The tag of the scale block. -/
 abbrev cgpScaleTag : CGPTag L Z := .inr (.inr (.inr (.inr false)))
 
-/-- The tag of the `E'` block. -/
 abbrev cgpEdgeTag : CGPTag L Z := .inr (.inr (.inr (.inr true)))
 
-/-- The tag of the edge block at `j`. -/
 abbrev cgpEdgeBlockTag (j : L.edge.finite_centres.toFinset) : CGPTag L Z := .inr (.inr (.inl j))
 
 theorem cgpGlobalMap_scale (p : X) : (cgpGlobalMap L Z p (cgpScaleTag L Z)).snd = ρ p := by
@@ -707,7 +640,6 @@ theorem cgpEdgeH_mem_Icc (u : ℝ) : cgpEdgeH u ∈ Icc (0 : ℝ) 1 := by
   rw [cgpEdgeH]
   constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
 
-/-- `h = g = 1 − χ_{8,9}` on `[3/10, ∞)`. -/
 theorem cgpEdgeH_eq_of_le {u : ℝ} (hu : 3 / 10 ≤ u) :
     cgpEdgeH u = 1 - cfsRamp lc87EdgeTransition 8 9 u := by
   rw [cgpEdgeH, cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hu,
@@ -735,7 +667,6 @@ theorem cgpEdgeMarker_mem_Icc (p : X) : cgpEdgeMarker L p ∈ Icc (0 : ℝ) 1 :=
   rw [cgpEdgeMarker]
   constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
 
-/-- The `E'` block of `𝓔⁰` is `(ρ t z₀, ρ z₀)` with `‖x'‖ = ρ t z₀` (CFS23's block identity). -/
 theorem norm_cgpGlobalMap_edgeCoord (p : X) :
     ‖(cgpGlobalMap L Z p (cgpEdgeTag L Z)).fst‖ = ρ p * cgpHeight L p * cgpEdgeMarker L p := by
   rw [cgpGlobalMap_edgeCoord, norm_smul, norm_planeAxis, Real.norm_eq_abs,
@@ -743,8 +674,6 @@ theorem norm_cgpGlobalMap_edgeCoord (p : X) :
     abs_of_nonneg (cgpHeight_nonneg L p)]
   ring
 
-/-- **CFS23's joint edge identity on the original domain**: on the chart ball, where
-`|η_j| < 8Δ`, the actual edge cutoff is `g(t/Δ) = 1 − χ_{8,9}(t/Δ)`. -/
 theorem cgp01_edge_identity {j : X} (hj : j ∈ L.edge.centres) {p : X}
     (hp : p ∈ ball j (100 * Δ * ρ j)) (hη : |L.edge.coord j p| < 8 * Δ) (hΔ : 0 < Δ) :
     L.edge.cutoff j p = 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight L p / Δ) := by
@@ -757,7 +686,6 @@ theorem cgp01_edge_identity {j : X} (hj : j ∈ L.edge.centres) {p : X}
   rw [h0, sub_zero, one_mul]
   rfl
 
-/-- Outside the chart ball the actual edge cutoff vanishes (CFS23's `ζ_i = 0` off `U_i`). -/
 theorem edgeCutoff_eq_zero_of_not_mem (hΔ : 0 < Δ) {j p : X}
     (hp : p ∉ ball j (100 * Δ * ρ j)) : L.edge.cutoff j p = 0 := by
   by_contra h
@@ -769,14 +697,6 @@ theorem edgeCutoff_eq_zero_of_not_mem (hΔ : 0 < Δ) {j p : X}
 
 end Identities
 
-/-- **CGP01** (`prop:fibration-source-profile-binding`) on the actual LC87 families and LC80 zero
-family: the global block map `𝓔⁰ = cgpGlobalMap L Z` (FC01 with the source profiles) is smooth,
-its scale block is `ρ`, its `E'` block is `(ρ t z₀, ρ z₀)` with `t = F/ρ ≥ 0` and
-`z₀ = h(t/Δ) χ_{1/2,1}(Σ_{I_e} ζ_i) ∈ [0, 1]`, `h ∈ [0, 1]`, `h = 1 − χ_{8,9}` on `[3/10, ∞)`,
-every edge block is `(R_j ζ_j η_j, R_j ζ_j)` with `ζ_j ∈ [0, 1]` zero off its chart ball, and on the
-chart ball where `|η_j| < 8Δ` the joint identity `ζ_j = 1 − χ_{8,9}(t/Δ)` holds (`χ = χ_E`, the
-increasing profile of CFS22). Input beyond the families: the edge zero-extension margin `hmargin`
-(LC87 packet (iv)) and the zero-shell tolerance `e ≤ 1/8`. -/
 theorem cgp01_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
@@ -824,31 +744,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc δ εr e T V : ℝ}
 
-/-- The model metrics of the zero kind, as a named local instance. -/
 local instance instMetricN_C14KA
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
     (a : X) : MetricSpace (W.N a) :=
   W.instMetricN a
 
-/-- The model charts of the zero kind, as a named local instance. -/
 local instance instChartedN_C14KA
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
     (a : X) : ChartedSpace E3 (W.N a) :=
   W.instChartedN a
 
-/-- The cone metrics of the zero kind, as a named local instance. -/
 local instance instMetricC_C14KA
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
     (a : X) : MetricSpace (W.C a) :=
   W.instMetricC a
 
-/-- The SAME map `𝓔⁰` on `LocalChartFamilyWithZero` (through its two projections). -/
 abbrev cgpGlobalMap'
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V) :
     X → BlockSpace (fun _ : CGPTag W.toLocalChartFamily W.zero => ℝ²) :=
   cgpGlobalMap W.toLocalChartFamily W.zero
 
-/-- CGP01's smoothness on `LocalChartFamilyWithZero`. -/
 theorem contMDiff_cgpGlobalMap'
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
     (hΔ : 0 < Δ) (he : e ≤ 1 / 8)

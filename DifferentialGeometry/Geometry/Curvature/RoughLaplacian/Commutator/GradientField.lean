@@ -4,9 +4,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -630,7 +628,6 @@ theorem tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval
         (T := (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
           (LeviCivita (I := I) g)).toFun W x (X x)) (v0 := Y x) (vs := m)).symm
     _ = _ := congrArg (fun T : Tensor0SSpace s I x => Tensor0SSpace.eval T m) hSecond
-
 
 end Curvature
 end Geometry

@@ -4,7 +4,7 @@ import Mathlib.Topology.Covering.AddCircle
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {M : Type*}
 
@@ -20,7 +20,7 @@ theorem deriv_y_eq_of_snd_map_eq
         change (c.y z s : AddCircle (1 : ℝ)) = (d.y z t : AddCircle (1 : ℝ))
         rw [c.lift_eq z s, d.lift_eq z t, hmap]))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 end
 
@@ -28,7 +28,7 @@ section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 theorem degree_eq_of_snd_map_eq {M N : Type*} (c : ProductCurve M) (d : ProductCurve N)
     {s t : ℝ} (hc : ContinuousOn (fun x => c.y x s) (Icc (0 : ℝ) 1))
@@ -46,6 +46,6 @@ theorem degree_eq_of_snd_map_eq {M N : Type*} (c : ProductCurve M) (d : ProductC
   have hcast : (c.degree : ℝ) = (d.degree : ℝ) := by linarith
   exact_mod_cast hcast
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 end

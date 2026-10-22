@@ -1,32 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryComplete
 
-/-!
-# The gradient bound and properness for the two-cone fold
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §4,
-with review 21 §4.4–§4.5). Every point of the fold domain is `FoldRel`-related to a point over the
-doubled triangle with fibre coordinate in `[0, 1)` (`exists_foldRel_unit`), and `FoldRel` preserves
-the pulled-back exhaustion near the first point (`exhaustFn_comp_eventuallyEq`). Over the doubled
-triangle the exhaustion is the coordinate `p 1` high in the outer cusp, and the remaining points lie
-in the compact set `midSet σ Y` (the doubled triangle is closed and bounded below in height,
-`isClosed_domain`), so the derivative is bounded by the `.hyperbolicProduct` norm on the whole fold
-domain (`exists_bound_fderiv_exhaustFn`); the bound is transported to every point by the isometries
-of the relation, as review 21 asks. On the interior of the block the exhaustion `twoConeExhaust` is
-smooth because the fold is a surjective local diffeomorphism (`contMDiff_twoConeExhaust`) and proper
-because each sublevel set is a closed subset of the image of a set `midSet σ Y`
-(`isProperMap_twoConeExhaust`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -305,4 +288,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

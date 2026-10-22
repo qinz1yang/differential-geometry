@@ -92,8 +92,6 @@ private theorem global_polar_blowup (g : ℂ → ℝ) (hg : ContDiff ℝ ∞ g)
     dsimp [W, f]
     rw [hcperiod]
 
-/-- A smooth function whose lower jets vanish has a smooth signed polar blowup.
-The value at radius zero is its centered leading Taylor term, with the exact factorial factor. -/
 theorem exists_smooth_polar_blowup_of_vanishing_jets
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
     {n : ℕ} (hn : 1 ≤ n) {v : ℂ → ℝ} (hv : ContDiffOn ℝ ∞ v Ω)

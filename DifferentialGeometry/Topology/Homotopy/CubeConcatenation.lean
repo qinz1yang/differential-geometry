@@ -2,8 +2,6 @@ import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Topology.Piecewise
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -13,16 +11,12 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-
-
 def cubeConcatValue (n : ℕ) (i : Fin (n + 1))
     (F G : C(unitInterval × (Fin (n + 1) → unitInterval), X))
     (z : unitInterval × (Fin (n + 1) → unitInterval)) : X :=
   if (z.2 i).val ≤ 1 / 2 then
     F (z.1, Function.update z.2 i (Set.projIcc 0 1 zero_le_one (2 * (z.2 i).val)))
   else G (z.1, Function.update z.2 i (Set.projIcc 0 1 zero_le_one (2 * (z.2 i).val - 1)))
-
-
 
 theorem continuous_cubeConcatValue (n : ℕ) (i : Fin (n + 1)) (p : Path x y)
     (F G : C(unitInterval × (Fin (n + 1) → unitInterval), X))
@@ -54,7 +48,6 @@ theorem continuous_cubeConcatValue (n : ℕ) (i : Fin (n + 1)) (p : Path x y)
         ((continuous_const.mul (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd))).sub
           continuous_const))))
 
-
 theorem cubeConcatValue_eq_transAt (n : ℕ) (i : Fin (n + 1))
     (F G : C(unitInterval × (Fin (n + 1) → unitInterval), X))
     (t : unitInterval) (a : X) (Γ Δ : GenLoop (Fin (n + 1)) X a)
@@ -65,8 +58,6 @@ theorem cubeConcatValue_eq_transAt (n : ℕ) (i : Fin (n + 1))
   split_ifs
   · exact hF _
   · exact hG _
-
-
 
 theorem cubeConcatValue_boundary (n : ℕ) (i : Fin (n + 1)) (p : Path x y)
     (F G : C(unitInterval × (Fin (n + 1) → unitInterval), X))

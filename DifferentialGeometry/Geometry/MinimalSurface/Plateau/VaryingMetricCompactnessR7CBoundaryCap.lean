@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompact
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicBoundaryCap
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
 
-/-!
-# R7C L5（一）：quasi-minimal 盘的边界 cap 能量界（competitor 形，无 defect）
-
-树内 `exists_local_reconstructed_disk_cap_energy_bound` 与
-`exists_uniform_intrinsic_boundary_cap_energy_bound`（`Energy/IntrinsicBoundaryCap.lean`）的结论
-带全局 minimizing defect `E(u) − inf`；这里把最后一步
-`disk_cap_energy_le_add_minimizing_defect` 换成**局部 quasi-minimality 前提**（对一切在 `B̄_s(c)` 外与 `u`
-相同、trace 类为 `γ` 的 Lipschitz competitor `w`：`E(u, D ∩ B̄_s(c)) ≤ Λ E(w, D ∩ B̄_s(c))`），得
-`E(u, lens ρ) ≤ Λ · C · ∫ speed²(crosscut)`，常数 `ε, C` 只依赖 `(g, γ)`。证明其余部分逐字照搬树内
-（cap 构造：`exists_boundary_cap_in_ball_of_short_lift_increment` + 管状邻域 retraction）。
-R7C 中 `(g, γ) = (Ĝ, Γ')` 取 completion buffer，quasi-minimality 由
-`local_quasi_minimality_R7C`（`Λ = 4`）给出。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +20,6 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [T3Space M]
 
-/-- 局部 reconstructed cap 的 quasi-minimal 版（R7C）：见文件头。 -/
 theorem local_reconstructed_disk_cap_energy_bound_qm_R7C
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {r : F → M} {U K : Set F}
     (hU : IsOpen U) (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
@@ -159,9 +144,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- 边界 cap 能量界的 quasi-minimal 版（R7C）：`ε, C` 只依赖 `(g, γ)`；对一切 Lipschitz、trace 由单调 lift
-`ψ`（`ψ` 的 lens 增量 `≤ 2/3`）给出、在 `lens ρ` 上局部 `Λ`-quasi-minimal 的盘 `u`：
-`E(u, lens ρ) ≤ Λ · C · ∫ speed²`。 -/
 theorem boundary_cap_energy_bound_qm_R7C
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) :
@@ -361,12 +343,6 @@ theorem integral_annulus_closedDisk_eq_boundaryLens_sdiff_R7C (f : ℂ → ℝ) 
   · rintro ⟨⟨hb, hD⟩, hn⟩
     exact ⟨⟨le_of_not_ge (fun h => hn ⟨h, hD⟩), hb⟩, hD⟩
 
-
-/-- 边界 lens hole-filling 的 quasi-minimal 版（R7C）：`ε₀, C` 只依赖 `(g, γ)`；若环形 lens 能量
-`≤ ε₀`、lift 增量条件对 `ρ ∈ (s, 2s)` 成立、且 `u` 在每个 `B̄_ρ(−1)`（`ρ ∈ (s, 2s)`）上局部 `Λ`-quasi-minimal，
-则 `E(u, lens s) ≤ Λ C (E(u, lens 2s) − E(u, lens s))`。证明照搬树内
-`exists_uniform_intrinsic_boundary_energy_contraction`，cap 一步换
-`boundary_cap_energy_bound_qm_R7C`。 -/
 theorem boundary_lens_hole_filling_qm_R7C
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) :

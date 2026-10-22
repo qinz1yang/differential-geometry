@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
 import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
 
-/-!
-# CFS04 complete: (SE), (DE) and the span clause for the same selection
-
-Blueprint `master207B.tex`, CFS04 (`lem:fibration-cloud-neighborhood-spectral`, lines 1922–1965).
-`cfs04_row` is the existing kernel `exists_uniform_cloud_displacement_jets` (weights, spectral
-projector `Q`, displacement `η = Q(z)(z − μ(z))` with their (SE) and (DE) jet bounds on every CFS02
-neighbourhood `B(v, λ r₀)`) together with the last display of the row for the SAME selection,
-weights and projector: with `V = span{x_i − x₀, L_{x_i} : i ∈ J}`, `Q|_{V⊥} = I` and
-`proj_{V⊥} η(z) = proj_{V⊥}(z − x₀)` (`cfs04_orthogonal_span_clause`). The bound
-`dim V ≤ N(k + 1)` of the row is not restated (it is the count `|J| ≤ N` of CFS02 times `k + 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,11 +8,10 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-/-- CFS04 (`lem:fibration-cloud-neighborhood-spectral`), all clauses for one selection. -/
 theorem cfs04_row
     (k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
     ∃ B E : ℕ → ℝ≥0,
@@ -100,4 +87,4 @@ theorem cfs04_row
     (fun i hi => hrmin.trans_le (hlower i (hIS (hI.mem_toFinset.mp hi)))) P hℓ
     (hI.mem_toFinset.mpr hx₀) hv
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

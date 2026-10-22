@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 
-/-!
-# Consumers of LFR19
-
-* `rankOne_coordinate_derivative_lower`: on a fixed complete smooth manifold, the LFR19
-  coordinate has derivative at least `1 - κ - σ` along every minimizing direction of a tested
-  segment whose coordinate slope is at least `1 - κ` (the form used in LFR20.1 and in the
-  tangential half of LFR36.2).
-* `exists_edge_tangential_coordinate`: LFR19 with the LFR36 parameters `L = 100Δ`,
-  `T = 1000Δ`, value error `μΔ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +8,7 @@ open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,8 +25,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The LFR19 coordinate has derivative at least `1 - κ - σ` along every minimizing direction
-of a tested segment of coordinate slope at least `1 - κ`. -/
 theorem rankOne_coordinate_derivative_lower (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {Y : Type*} [MetricSpace Y] (p : M) (y₀ : Y)
     {L T e σ : ℝ} (hL : 0 < L) (hT : 2 * L < T) (he : 0 < e) (hσ : 0 < σ) (hσone : σ < 1) :
@@ -60,8 +47,6 @@ theorem rankOne_coordinate_derivative_lower (g : SmoothRiemannianMetric I M)
 
 universe uE uH u v
 
-/-- LFR19 with the parameters of LFR36: `L = 100Δ`, `T = 1000Δ`, value error `μΔ`, quality
-`σ`. -/
 theorem exists_edge_tangential_coordinate {Δ μ σ : ℝ} (hΔ : 1 ≤ Δ) (hμ : 0 < μ)
     (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ β₀ : ℝ, 0 < β₀ ∧

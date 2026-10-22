@@ -12,10 +12,10 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -188,9 +188,9 @@ theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
 
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] [ChartedSpace ThreeSpace M]
@@ -234,9 +234,9 @@ theorem cylinder_subset_image_compl_retainedCore
   intro z hz
   exact ⟨⟨z, hcore hz⟩, hdiscard hz, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -308,9 +308,9 @@ theorem exists_late_not_closedBand_subset_canonical_of_discarded_frontier
     rwa [← mul_assoc, mul_inv_cancel₀ hC2.ne', one_mul] at hh
   exact (not_lt_of_ge hbound') hyscalar
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -370,11 +370,11 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder
     rw [hRone, κ.apply_symm_apply]
   · exact Or.inr (Or.inr hside)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 open Filter
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -465,9 +465,9 @@ theorem exists_late_not_closedBand_subset_canonical_of_cutting_scale
   exact (W.scalar_le_sq_mul_at_mem_domain (hKW hz) y (hKW hy)).trans
     (mul_le_mul_of_nonneg_right hC2square hzpos.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -527,9 +527,9 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder_of_cutting
     rw [hRone, κ.apply_symm_apply]
   · exact Or.inr (Or.inr hside)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -682,4 +682,4 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_cutting_scale
         exact hz.trans_le (ENNReal.ofReal_le_ofReal
           (div_le_div_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _)))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

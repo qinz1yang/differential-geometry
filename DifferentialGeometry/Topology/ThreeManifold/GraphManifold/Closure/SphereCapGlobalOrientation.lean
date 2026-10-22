@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapOrientations
 
-/-!
-The actual spherical cap quotient carries an orientation preserving the original core and the
-coherent signed and ball patch orientations. Standard-oriented caps use the same chosen ball maps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -59,7 +54,6 @@ structure SphereCapOrientationData {C : CompactCarrier.{u}} (B : MixedBoundaryCe
 namespace MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
-
 
 local instance sphereCapGlobalCorePatchSmooth (x : B.sphereCapCoreOpen) :
     IsManifold (B.sphereCapPatchModel (.inl x)) ∞ (B.SphereCapPatchSpace (.inl x)) :=
@@ -209,7 +203,6 @@ end OrientationTransitions
 namespace MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
-
 
 attribute [local instance] sphereCapGlobalCharts sphereCapGlobalSmooth
   sphereCapGlobalCorePatchSmooth sphereCapGlobalBallPatchSmooth sphereCapGlobalSignedPatchSmooth
@@ -581,4 +574,4 @@ theorem sphereCapReparameterizedCap_positive (i : Fin B.sphereCount) (x : Closed
 
 end MixedBoundaryCertificate
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

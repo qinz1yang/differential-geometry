@@ -1,12 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-
-
-
-
-
-
 noncomputable section
 
 open Filter MeasureTheory
@@ -14,13 +8,10 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-
 theorem regularizedConformalWeight_zero (a f : ℂ → ℝ) (z : ℂ) :
     regularizedConformalWeight a f 0 z = if a z = 0 then 0 else 1 := by
   by_cases ha : a z = 0 <;>
     simp [regularizedConformalWeight, regularizedConformalCoefficient, ha]
-
-
 
 theorem regularizedConformalWeight_mem_Icc_all {a f : ℂ → ℝ} {z : ℂ}
     (ha : 0 ≤ a z) (ε : ℝ) : regularizedConformalWeight a f ε z ∈ Set.Icc 0 1 := by
@@ -29,8 +20,6 @@ theorem regularizedConformalWeight_mem_Icc_all {a f : ℂ → ℝ} {z : ℂ}
     rw [regularizedConformalWeight_zero]
     split_ifs <;> constructor <;> norm_num
   · exact regularizedConformalWeight_mem_Icc ha hε
-
-
 
 theorem tendsto_regularizedConformalWeight (a f : ℂ → ℝ) (z : ℂ) :
     Tendsto (fun ε : ℝ => regularizedConformalWeight a f ε z) (𝓝 0)
@@ -43,9 +32,6 @@ theorem tendsto_regularizedConformalWeight (a f : ℂ → ℝ) (z : ℂ) :
         (continuousAt_const.add ((continuousAt_id.pow 2).mul continuousAt_const)) (by simpa)
     change Tendsto _ _ (𝓝 (regularizedConformalWeight a f 0 z)) at h
     simpa only [regularizedConformalWeight_zero] using h
-
-
-
 
 theorem tendsto_integral_regularizedConformalWeight_comp
     {X : Type*} [MeasurableSpace X] {μ : Measure X} {c : X → ℂ} {a f : ℂ → ℝ} {b : X → ℝ}
@@ -70,8 +56,6 @@ theorem tendsto_integral_regularizedConformalWeight_comp
     intro z
     simpa only [ite_mul, zero_mul, one_mul] using
       (tendsto_regularizedConformalWeight a f (c z)).mul_const (b z)
-
-
 
 theorem tendsto_integral_regularizedConformalWeight
     {μ : Measure ℂ} {a f b : ℂ → ℝ}

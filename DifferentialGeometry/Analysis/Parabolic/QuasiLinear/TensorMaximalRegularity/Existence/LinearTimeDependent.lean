@@ -199,7 +199,6 @@ theorem exists_unique_vector_forcing_of_l2_coefficients
     rw [hout, Pi.add_apply, hadd, Pi.add_apply, h2, h1, hfield]
     exact ht
 
-
 theorem vector_forcing_norm_le_of_l2_coefficients
     (hT : 0 < T)
     (A2 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
@@ -292,7 +291,6 @@ theorem memLp_affine_heatVectorField
         (Lp.aestronglyMeasurable (heatVectorField a T u₀))) ‖w t₁‖₊ hbound
   exact ((memLp_timeOp A2 hA2 C2 hC2 (heatVectorField a T u₀)).add h1).add (Lp.memLp f0)
 
-
 theorem exists_heat_vector_residual
     (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -332,7 +330,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
-
 
 theorem exists_unique_heat_vector_forcing_of_l2_coefficients
     (hT : 0 < T)

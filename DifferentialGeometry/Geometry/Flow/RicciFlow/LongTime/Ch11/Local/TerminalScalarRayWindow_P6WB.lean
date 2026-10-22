@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalScalarRay_P6L
 
-/-!
-# P6WIN-B G1：`TerminalScalarRay:24/343/490` 的时间窗形（`_P6WB`）
-
-P6CON G2b 窗口 spine 的 B 段（hgradient 链）：`TSR_P6L` 的 `hgradient` 只经 `TSB:27`（`…_on_time_window`，
-已是窗口形）求值 ⇒ 收窄为窗口形：`U` 后加窗口起点 `c : ℕ → ℝ`、`hc : ∀ n, c n < s n`（F6），
-`hgradient` 加 guard `c n ≤ t →`。链：`:490 → :343 → :24`（子列时 `c ∘ σ ∘ φ`）。
-`:104`（pointed 形）不在 hgradient 链上，未复制。`hU`（移动球）与其余前提、结论逐字。
-consumer：每层 `_P6L`（全 slab 形）⇐ 窗口形取 `c n = a n`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,15 +7,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`_P6WB`（`TSR:24` 窗口形）**：`hgradient` 只在窗口 `[c n, s n)` 内要（guard `c n ≤ t`，
-窗口起点 `c n < s n` 在 `U` 之后给出）。叶子换 `TSB:27` 窗口形 `…_on_time_window_P6L`。其余前提、结论、证明体逐字。 -/
 theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_window_P6WB
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -125,8 +113,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_P6WB`（`TSR:343` 窗口形）**：`hgradient` 只在窗口 `[c n, s n)` 内要（guard `c n ≤ t`，
-窗口起点 `c n < s n` 在 `U` 之后给出）。末尾调 `:24` 的窗口形。其余前提、结论、证明体逐字。 -/
 theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_window_P6WB
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -265,8 +251,6 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_win
     (hhigh.comp hφ.tendsto_atTop) rho (ell ∘ φ) (hellconv.comp hφ.tendsto_atTop)
     (fun n t => γ (φ n) t) hdist (fun t => metricScalarAt limit.metric (g t)) hlimit hUφ
 
-/-- **`_P6WB`（`TSR:490` 窗口形）**：`hgradient` 只在窗口 `[c n, s n)` 内要（guard `c n ≤ t`，
-窗口起点 `c n < s n` 在 `U` 之后给出）。调 `:343` 的窗口形。其余前提、结论、证明体逐字。 -/
 theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window_P6WB
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -395,25 +379,4 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window_P6
     hends, hγ, hbelow, hbound, hmin, φ, g, hφ, hg, hbase, hconv, hstay, hscalar,
     hescape, hmissing, hblowup⟩
 
-/-- consumer：`TSR:24_P6L`（全 slab `hgradient`）⇐ 窗口形（`c n = a n`）。 -/
-example : type_of% @terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L.{0} :=
-  fun P a s G L Q hQ q qbar hq C U hgradient =>
-    terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_window_P6WB P a s G L Q hQ q qbar hq C U
-      a (fun n => (G n).lt) (fun n x hx t ht _ => hgradient n x hx t ht)
-
-/-- consumer：`TSR:343_P6L` ⇐ 窗口形（`c n = a n`）。 -/
-example :
-    type_of% @exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L.{0} :=
-  fun P a s G L Q hQ q qbar hq C U hgradient =>
-    exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_window_P6WB
-      P a s G L Q hQ q qbar hq C U a (fun n => (G n).lt)
-      (fun n x hx t ht _ => hgradient n x hx t ht)
-
-/-- consumer：`TSR:490_P6L` ⇐ 窗口形（`c n = a n`）。 -/
-example : type_of% @exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_P6L.{0} :=
-  fun P a s G L Q hQ q qbar hq C U hgradient =>
-    exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window_P6WB
-      P a s G L Q hQ q qbar hq C U a (fun n => (G n).lt)
-      (fun n x hx t ht _ => hgradient n x hx t ht)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

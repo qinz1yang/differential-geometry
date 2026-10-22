@@ -7,17 +7,6 @@ import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-/-!
-# Generalised Cartan norm comparison (S-HG-INTAKE, suffix `_HGI`)
-
-Verbatim lines 1-496 of `Geometry/Exponential/Cartan/Norm.lean` on the donor branch
-`codex/della-mostow-smooth-adapter-20261004` (467465bc6c): the two theorems
-`expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature` and
-`expMapIntrinsic_mfderiv_inner_self_eq_of_constant_curvature`, which generalise the
-tracked `expDiff_sq_xfer` (still in the tracked `Cartan/Norm.lean`, whose donor-side copy at the
-end of the file is omitted here to avoid a duplicate declaration).
--/
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

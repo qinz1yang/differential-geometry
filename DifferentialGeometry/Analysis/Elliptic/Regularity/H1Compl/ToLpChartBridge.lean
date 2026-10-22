@@ -10,7 +10,6 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.MeasureTheory.Measure.WithDensity
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

@@ -250,5 +250,4 @@ theorem exists_isotopy_cylinderCap_translation_in_chart
       rw [(hfix t).2 hinv]
       exact Ψ.apply_symm_apply z
 
-
 end Diffeomorph

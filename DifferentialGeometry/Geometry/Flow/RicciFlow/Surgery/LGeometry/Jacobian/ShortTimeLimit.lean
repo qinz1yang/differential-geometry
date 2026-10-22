@@ -10,10 +10,10 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure (paramDensity)
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
@@ -746,4 +746,4 @@ theorem exists_pos_historyReducedJacobian_le_gaussian (hT : H.time last < T) {B 
 
 end Limit
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

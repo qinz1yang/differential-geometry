@@ -6,10 +6,10 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -23,7 +23,6 @@ private theorem exists_scalar_time_derivative_bound (G : P.IncomingSlab a s) :
   refine ⟨q, hq, ⟨C2, zero_le_one.trans hC2⟩, ?_⟩
   intro x t ht hx
   exact (hc x t ⟨ht.1.le, ht.2⟩ hx.le).some.time_derivative
-
 
 theorem TerminalLimitMetric.isCompact_scalar_sublevel
     (L : G.TerminalLimitMetric) (A : ℝ) :
@@ -91,4 +90,4 @@ theorem TerminalLimitMetric.finite_components_meeting_scalar_sublevel
   obtain ⟨q, hq, C, hbound⟩ := exists_scalar_time_derivative_bound G
   exact L.finite_components_meeting_scalar_sublevel_of_time_derivative_bound hq hbound A
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

@@ -9,7 +9,7 @@ open Bundle Manifold Set Function Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -78,7 +78,7 @@ theorem TerminalCorePresentation.tendsto_axial_of_tendsto_scalar_atTop {ε Λ : 
     (p : ℕ → HalfNeckCylinder)
     (hR : Tendsto (fun n : ℕ => metricScalarAt D.terminal.metric (P.horn c e (p n).1)) atTop atTop) :
     Tendsto (fun n : ℕ => (p n).1.2) atTop atTop :=
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.tendsto_axial_of_tendsto_scalar_atTop
+  DifferentialGeometry.RicciFlow.Surgery.Topology.tendsto_axial_of_tendsto_scalar_atTop
     P c e (fun n : ℕ => (p n).1) (fun n : ℕ => (p n).2) hR
 
 theorem TerminalCorePresentation.exists_horn_scalar_gt {ε Λ : ℝ}
@@ -118,7 +118,7 @@ theorem TerminalCorePresentation.not_bddAbove_horn_scalar {ε Λ : ℝ}
   obtain ⟨p, hp⟩ := P.exists_horn_scalar_gt c e B
   exact absurd (hB ⟨p, rfl⟩) (not_le.mpr hp)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -126,7 +126,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 variable {D : OneStepIncoming.{u}} {eps Lambda : ℝ} (P : TerminalCorePresentation D eps Lambda)
@@ -184,4 +184,4 @@ theorem exists_horn_point_distance_gt_of_isCompact_closedBall
       ((continuous_const.prodMk NNReal.continuous_coe).subtype_mk (fun u => u.property))
   exact riemannianEDistOf_ne_top_of_continuous_nnreal D.terminal.metric f hf ⟨s, hs⟩ ⟨t, ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

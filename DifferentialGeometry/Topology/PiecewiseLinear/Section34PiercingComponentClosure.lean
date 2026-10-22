@@ -39,7 +39,6 @@ private theorem closure_component_eq_of_local_sides
     · exact (Set.disjoint_left.mp hdisj (subset_closure (mem_connectedComponentIn hx))
         (h (mem_connectedComponentIn (hUD hx)))).elim
 
-
 universe u
 
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]

@@ -438,7 +438,6 @@ theorem exists_quadraticCapsule_cap_intervals {c₀ c₁ r η : ℝ}
     convert heq using 1
     ring
 
-
 theorem exists_diffeomorph_quadraticCapsule_eq_radius (n : ℕ) {ε r h : ℝ}
     (hε : 0 < ε) (hr : ε < r ^ 2) (hh : ε < h) (m : ℝ) :
     ∃ D : (EuclideanSpace ℝ (Fin (n + 1))) ≃ₘ[ℝ] (EuclideanSpace ℝ (Fin n) × ℝ),

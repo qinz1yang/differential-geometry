@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Bounds
 import DifferentialGeometry.Geometry.Geodesic.Local
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CompactBounds
 
-
 noncomputable section
 
 open Bundle Filter Manifold Set

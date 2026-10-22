@@ -2,52 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateSides
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# FC42 packet G2: no third piece, the full rim chart, corner fibres
-
-Lane ASM-CYC2, review 40 §4.1–§4.2 (packet G2).
-
-* **No third piece** (`false_of_entering_entering_frequently`, abstract, and its ambient form
-  `false_of_two_entering_and_piece`): at a point where two sets enter along half-spaces (the
-  half-space normal form of G1, or the depth-one circle region) with disjoint interiors, no third
-  set whose interior reaches the point along a NON-flat direction can have interior disjoint from
-  both. The two entering half-spaces are forced to be opposite (`κ_B = -c κ_A`), and the third set
-  comes in along a direction with `|κ_A| > ε ‖·‖`.
-* **Corner germs** (`exists_frequently_mem_interior_range`): the image of ANY full-rank map of a
-  three-manifold with corners (a vertex piece, a handle with its corners, an edge circle piece)
-  reaches each of its points along every non-flat direction: only differentiability along a ray
-  into the interior of the convex model range is used.
-* **The circle region at depth one** (`CircleRegion.exists_entering`) and at depth zero
-  (`CircleRegion.mem_interior_region_of_defining_neg`); the depth trichotomy `depth_cases`.
-* **The full rim chart excludes other pieces** (`disjoint_rimChart_target_of_interior`, and the
-  certificate forms `disjoint_vertex_rimChart_target`, `disjoint_handle_rimChart_target`,
-  `disjoint_edgeCircle_rimChart_target`): the three closed sectors of a rim chart are its own
-  vertex, handle and the circle region, so a set whose interior avoids those three interiors and
-  which reaches its interior from every point (`exists_mem_inter_interior_range`) avoids the target.
-* **Corner fibres are rim circles** (`exists_rimCircle_of_proj_eq_corner`).
-* **Rim whole-fibre saturation** `rimChart_target_eq`: EXISTS in the tree as
-  `roundingSupport_handleCorner` (`AssemblyCertificateSides.lean`); restated in the review's form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## The abstract no-third-piece lemma -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Abstract
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Two half-space entering cones with disjoint targets point in opposite directions. -/
 theorem not_pos_pos_of_entering {y₀ : F} {SA SB : Set F} {κA κB : F →L[ℝ] ℝ}
     (hA : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κA (y - y₀) → y ∈ SA)
     (hB : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κB (y - y₀) → y ∈ SB)
@@ -79,7 +49,6 @@ theorem not_pos_pos_of_entering {y₀ : F} {SA SB : Set F} {κA κB : F →L[ℝ
     nlinarith
   exact Set.disjoint_left.mp hAB (htA hkA) (htB hkB)
 
-/-- Two nonzero functionals with no common positive direction are negatively proportional. -/
 theorem exists_neg_mul_of_not_pos_pos {κA κB : F →L[ℝ] ℝ} (hκB : κB ≠ 0) (hA0 : κA ≠ 0)
     (h : ∀ w, 0 < κA w → κB w ≤ 0) : ∃ c : ℝ, 0 < c ∧ ∀ w, κB w = -(c * κA w) := by
   obtain ⟨v, hv⟩ : ∃ v, κA v ≠ 0 := by
@@ -94,7 +63,7 @@ theorem exists_neg_mul_of_not_pos_pos {κA κB : F →L[ℝ] ℝ} (hκB : κB �
     intro w' hw'
     by_contra hne
     rcases lt_or_gt_of_ne hne with hneg | hpos
-    · -- go along `w₀ - t • w'`
+    ·
       set t : ℝ := (|κB w₀| + 1) / (-κB w')
       have ht : 0 < t := div_pos (by positivity) (by linarith)
       have h1 : 0 < κA (w₀ - t • w') := by simp [hw₀1, hw']
@@ -133,9 +102,6 @@ theorem exists_neg_mul_of_not_pos_pos {κA κB : F →L[ℝ] ℝ} (hκB : κB �
   rw [hform w]
   ring
 
-/-- **No third piece (abstract).** Two sets entering at `y₀` along half-spaces, with disjoint
-targets, and a third set reached at `y₀` along non-flat directions for `κ_A`: the third set meets
-one of the first two. -/
 theorem false_of_entering_entering_frequently {y₀ : F} {SA SB SC : Set F}
     {κA κB : F →L[ℝ] ℝ} (hκA : κA ≠ 0) (hκB : κB ≠ 0)
     (hA : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κA (y - y₀) → y ∈ SA)
@@ -157,8 +123,6 @@ theorem false_of_entering_entering_frequently {y₀ : F} {SA SB SC : Set F}
     exact Set.disjoint_left.mp hBC (hyB this) hyC2
 
 end Abstract
-
-/-! ## Corner germs of full-rank maps -/
 
 section Germ
 
@@ -219,10 +183,6 @@ private theorem corner_germ_cone_estimate {G : Type*} [NormedAddCommGroup G]
     _ < 3 / 4 * (s * a) := by linarith only [mul_pos hs hapos]
     _ ≤ |μ w| := hμlow
 
-/-- **Corner germ.** The image of a full-rank map of a three-manifold with corners (any convex
-model) reaches each of its points, in the ambient chart, along every non-flat direction: for every
-nonzero `μ` there are ambient interior points of the image arbitrarily close to `y₀ = ψ (F q)` with
-`|μ (y - y₀)| > ε ‖y - y₀‖`. -/
 theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) (q : M)
     {μ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ} (hμ : μ ≠ 0) :
@@ -240,7 +200,6 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
     exact hasFDerivWithinAt_writtenInExtChartAt hF q
   have hgx₀ : g x₀ = y₀ := writtenInExtChartAt_self q
   have hx₀I : x₀ ∈ range I := extChartAt_target_subset_range q (mem_extChartAt_target q)
-  -- a direction into the interior of the model range, not flat for `μ ∘ A`
   obtain ⟨v₀, hv₀⟩ : ∃ v₀, μ (A v₀) ≠ 0 := by
     obtain ⟨w, hw⟩ : ∃ w, μ w ≠ 0 := by
       by_contra hc
@@ -277,7 +236,6 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
     nlinarith only [hδpos]
   set ε : ℝ := a / (2 * (b + a + 1)) with hε
   have hεpos : 0 < ε := by positivity
-  -- the ray `x₀ + s • v`
   set p : ℝ → E := fun s => x₀ + s • v with hp
   have hpc : Continuous p := by fun_prop
   have hp0 : p 0 = x₀ := by simp [p]
@@ -291,7 +249,6 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
       exact h0.mono_left nhdsWithin_le_nhds
     · filter_upwards [hev01] with s hs
       exact interior_subset (hpint s hs)
-  -- the chart domain
   obtain ⟨V, hVo, hx₀V, hVsub⟩ := exists_isOpen_chart_nhds (I := I) hF.continuous q
   have hpV : ∀ᶠ s in 𝓝[>] (0 : ℝ), p s ∈ V := by
     have h0 := hpc.tendsto 0
@@ -306,7 +263,7 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
   filter_upwards [hev01, hpV, hlo] with s hs hsV hsl
   have hs0 : 0 < s := hs.1
   refine ⟨?_, ?_⟩
-  · -- the quantitative estimate
+  ·
     have hpx : p s - x₀ = s • v := by simp [p]
     rw [hpx, hgx₀] at hsl
     set r' := g (p s) - y₀ - (A : E →L[ℝ] EuclideanSpace ℝ (Fin 3)) (s • v) with hr'
@@ -325,9 +282,6 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
   · obtain ⟨hxT, hxS⟩ := hVsub (p s) ⟨hsV, interior_subset (hpint s hs)⟩
     exact symm_writtenInExtChartAt_mem_interior_range hdim hF hbij hxT hxS (hpint s hs)
 
-/-- **No third piece (ambient form).** At a point `x` of `W` where two sets `A`, `B` enter along
-half-spaces (in the ambient chart at `x`) with disjoint interiors, the image of a full-rank map of a
-three-manifold with corners cannot pass through `x` with interior disjoint from both. -/
 theorem false_of_two_entering_and_piece (hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) (q : M)
     {A B : Set W.Carrier}
@@ -351,8 +305,6 @@ theorem false_of_two_entering_and_piece (hdim : Module.finrank ℝ E = 3)
 
 end Germ
 
-/-! ## Full-rank images reach their interior from every point -/
-
 section Reach
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -360,8 +312,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {W : CompactCarrier.{u}} {F : M → W.Carrier}
 
-/-- An open set meeting a full-rank image meets its ambient interior
-(`exists_mem_inter_interior_range`, `AssemblyRimQuadrantProducer.lean`). -/
 theorem inter_interior_range_nonempty (hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q))
     {O : Set W.Carrier} (hO : IsOpen O) (hne : (O ∩ range F).Nonempty) :
@@ -371,13 +321,10 @@ theorem inter_interior_range_nonempty (hdim : Module.finrank ℝ E = 3)
 
 end Reach
 
-/-! ## The circle region at depth zero and one -/
-
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- The points of the domain where every defining function is negative. -/
 theorem isOpen_negPart :
     IsOpen (Subtype.val '' (R.proj ⁻¹' {b | ∀ l, R.defining l b < 0})) := by
   apply R.domain.isOpen.isOpenMap_subtype_val
@@ -394,14 +341,10 @@ theorem negPart_subset_region :
   rw [R.cornerBase_eq]
   exact fun l => (hz l).le
 
-/-- **Depth zero.** A domain point over which every defining function is negative is an ambient
-interior point of the region. -/
 theorem mem_interior_region_of_defining_neg {x : W.Carrier} (hx : x ∈ R.domain)
     (h : ∀ l, R.defining l (R.proj ⟨x, hx⟩) < 0) : x ∈ interior R.region :=
   interior_maximal R.negPart_subset_region R.isOpen_negPart ⟨⟨x, hx⟩, h, rfl⟩
 
-/-- **Depth trichotomy** of a point of the cornered base: depth zero, depth one, or a corner (the
-centre of a corner chart). -/
 theorem depth_cases {b : R.Base} (hb : b ∈ R.cornerBase) :
     (∀ l, R.defining l b < 0) ∨
       (∃ l, R.defining l b = 0 ∧ ∀ l', l' ≠ l → R.defining l' b < 0) ∨
@@ -416,10 +359,6 @@ theorem depth_cases {b : R.Base} (hb : b ∈ R.cornerBase) :
         lt_of_le_of_ne (hb l') fun h => h1 ⟨l', hne, h⟩⟩)
   · exact Or.inl fun l => lt_of_le_of_ne (hb l) fun h => h0 ⟨l, h⟩
 
-/-- **The circle region at depth one enters along a half-space.** At a domain point over which
-exactly the defining function `l` vanishes, the region contains, in the ambient chart, every point
-of the cone `κ (y - y₀) > ε ‖y - y₀‖` near `y₀` in its ambient interior (`κ` = minus the
-differential of `defining l ∘ proj`). -/
 theorem exists_entering {x : W.Carrier} (hx : x ∈ R.domain) {l : Fin R.definingCount}
     (hl : R.defining l (R.proj ⟨x, hx⟩) = 0)
     (hother : ∀ l', l' ≠ l → R.defining l' (R.proj ⟨x, hx⟩) < 0) :
@@ -442,7 +381,6 @@ theorem exists_entering {x : W.Carrier} (hx : x ∈ R.domain) {l : Fin R.definin
       exact hsm _
     exact contMDiffAt_subtype_iff.mp h1
   have hMD : MDifferentiableAt W.model 𝓘(ℝ, ℝ) G x := hGat.mdifferentiableAt (by simp)
-  -- the differential is not zero
   have hL : mfderiv W.model 𝓘(ℝ, ℝ) G x ≠ 0 := by
     intro h0
     have hval : MDifferentiableAt W.model W.model (Subtype.val : R.domain → W.Carrier) ⟨x, hx⟩ :=
@@ -471,7 +409,6 @@ theorem exists_entering {x : W.Carrier} (hx : x ∈ R.domain) {l : Fin R.definin
       rw [hc2, ContinuousLinearMap.comp_apply, hv]
     rw [← e2, e1]
     rfl
-  -- the chart expression and its derivative
   have hint : W.model.IsInteriorPoint x := R.domain_interior hx
   have hFW : HasFDerivWithinAt (writtenInExtChartAt W.model 𝓘(ℝ, ℝ) x G)
       (mfderiv W.model 𝓘(ℝ, ℝ) G x) (range W.model) y₀ := by
@@ -513,8 +450,6 @@ theorem exists_entering {x : W.Carrier} (hx : x ∈ R.domain) {l : Fin R.definin
 
 end CircleRegion
 
-/-! ## The full rim chart, corner fibres, rim saturation -/
-
 namespace DecompositionCertificate
 
 local instance diskChartsG2_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
@@ -525,14 +460,11 @@ local instance diskSmoothG2_ASMCYC2 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) 
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **Rim whole-fibre saturation** (review 40 §4.2; the tree's `roundingSupport_handleCorner`). -/
 theorem rimChart_target_eq (h : Fin D.handleCount) (b : Bool) :
     (D.rimChart h b).target =
       Subtype.val '' (D.circ.proj ⁻¹' (D.circ.cornerChart (D.handleCorner h b)).target) :=
   (D.roundingSupport_handleCorner h b).symm
 
-/-- A point of a rim chart image of an open set of chart coordinates lies in the ambient interior
-of any set containing that image. -/
 theorem rimChart_mem_interior {h : Fin D.handleCount} {b : Bool} {T : Set W.Carrier}
     {O : Set (ℝ × ℝ)} (hO : IsOpen O)
     (hT : ∀ q, q ∈ (D.rimChart h b).source → q.2 ∈ O → D.rimChart h b q ∈ T)
@@ -545,9 +477,6 @@ theorem rimChart_mem_interior {h : Fin D.handleCount} {b : Bool} {T : Set W.Carr
   · exact (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source
       ((D.rimChart h b).open_source.inter (hO.preimage continuous_snd)) inter_subset_left
 
-/-- **The full rim chart excludes other pieces.** A set reaching its interior from each of its
-points, whose interior avoids the interiors of the rim's vertex, handle and circle region, avoids
-the rim chart target (the three closed sectors cover the chart). -/
 theorem disjoint_rimChart_target_of_interior {S : Set W.Carrier}
     (hS : ∀ O : Set W.Carrier, IsOpen O → (O ∩ S).Nonempty → (O ∩ interior S).Nonempty)
     (h : Fin D.handleCount) (b : Bool)
@@ -594,7 +523,6 @@ theorem disjoint_rimChart_target_of_interior {S : Set W.Carrier}
         (fun q hq hqO => (D.rim_region h b hq).mpr ⟨hqO.1.le, hqO.2.le⟩) hpsrc ⟨hx, hy⟩
       exact Set.disjoint_left.mp hR hpS hmem
 
-/-- **G2.** Any vertex other than the rim's own end vertex avoids the rim chart target. -/
 theorem disjoint_vertex_rimChart_target (h : Fin D.handleCount) (b : Bool) (k : Fin D.vertexCount)
     (hk : k ≠ D.handleEnd h b) : Disjoint (D.vertex k).image (D.rimChart h b).target := by
   have hreach : ∀ O : Set W.Carrier, IsOpen O → (O ∩ (D.vertex k).image).Nonempty →
@@ -606,7 +534,6 @@ theorem disjoint_vertex_rimChart_target (h : Fin D.handleCount) (b : Bool) (k : 
   exact D.disjoint_rimChart_target_of_interior hreach h b (D.vertex_disjoint hk)
     (D.vertex_handle_disjoint k h) (D.circ_vertex_disjoint k).symm
 
-/-- **G2.** Any handle other than the rim's own handle avoids the rim chart target. -/
 theorem disjoint_handle_rimChart_target (h : Fin D.handleCount) (b : Bool) (h' : Fin D.handleCount)
     (hh' : h' ≠ h) : Disjoint (range (D.handle h').map) (D.rimChart h b).target := by
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = 3 :=
@@ -617,7 +544,6 @@ theorem disjoint_handle_rimChart_target (h : Fin D.handleCount) (b : Bool) (h' :
     (D.vertex_handle_disjoint (D.handleEnd h b) h').symm (D.handle_disjoint hh')
     (D.circ_handle_disjoint h').symm
 
-/-- **G2.** Every edge circle piece avoids every rim chart target. -/
 theorem disjoint_edgeCircle_rimChart_target (h : Fin D.handleCount) (b : Bool)
     (e : Fin D.edgeCircleCount) :
     Disjoint (range (D.edgeCircle e).piece.map) (D.rimChart h b).target :=
@@ -627,8 +553,6 @@ theorem disjoint_edgeCircle_rimChart_target (h : Fin D.handleCount) (b : Bool)
     (D.edgeCircle_vertex_disjoint e _) (D.edgeCircle_handle_disjoint e h)
     (D.circ_edgeCircle_disjoint e).symm
 
-/-- **Corner fibres are rim circles.** A domain point over the centre of a corner chart lies on the
-rim circle of the handle end with that corner, inside its rim chart target. -/
 theorem exists_rimCircle_of_proj_eq_corner {x : W.Carrier} (hx : x ∈ D.circ.domain)
     {k : Fin D.circ.cornerCount} (hk : D.circ.proj ⟨x, hx⟩ = D.circ.cornerChart k (0, 0)) :
     ∃ h b, D.handleCorner h b = k ∧
@@ -664,4 +588,4 @@ theorem exists_rimCircle_of_proj_eq_corner {x : W.Carrier} (hx : x ∈ D.circ.do
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

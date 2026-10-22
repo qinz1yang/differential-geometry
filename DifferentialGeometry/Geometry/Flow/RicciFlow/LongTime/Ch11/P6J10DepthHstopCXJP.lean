@@ -1,26 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10TopCeilingCXJF2
 
-/-!
-# hextend 深度步 G1：抽象标量源的 first-exit 定位（CX-J10DEPTH，后缀 `_CXJP`）
-
-CXJF2 G2/G3（`hRicC_top_of_hgood_ceiling_CXJF2` / `hprotC_top_of_ceiling_CXJF2` / `hstop_top_CXJF2`）的
-"trace 点标量上界"抽象版：原文由 ceiling-from-σ（CXJT0 stopped ceiling，深度受 `2·Ctime′·Q_b·T ≤ 1` 限制）
-给 `R(t′, A(t′)) ≤ 2·Q_b·R`；此处换成**条件**前提 `hscalC`（`[t′, σ]` 上 trace 在 Ω′ 内时
-`R(t′, A(t′)) ≤ 2·Q_b·R`），其余（hgood 梯度局部传播、K0 + pinching 端点 Ricci、first-exit、(D4) 保护）逐字。
-hextend 中 `hscalC` 由已有 traced region（`[a, t]`）+ anchor 出发的 ceiling ODE（`[w, a)`）给（G2）。
-* `hRicC_scalC_CXJP` / `hprotC_scalC_CXJP` / `hgoodV_scalC_CXJP`（整窗严格定位）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -51,12 +40,11 @@ private theorem activeStage_eq_of_mem_CXJF25 (H : ObservedHistory.{u}) (e : Fin 
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-/-- **`hRicC`，trace 点标量由 `hscalC` 给（`_CXJP`）**：CXJF2 G2 的 ceiling-from-σ 换成条件形 `hscalC`。 -/
 theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb K ℓ : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT : (KH.toHistory.stageAt
       Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -160,7 +148,6 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
     congr 1
     ring
-  -- (1) stopped ceiling on `[t, σ]`（slab 无关）
   have hceil := hscalC tI hatI htIσ (fun v hav hvσ hv => hgoodF v hav hvσ hv)
   have hceilk : ∀ (m : Fin (KH.toHistory.eventCount + 1)) (hm : KH.toHistory.activeStage tI = m)
       (h3 : KH.toHistory.activeStage a ≤ m) (h4 : m ≤ KH.toHistory.activeStage σ),
@@ -178,7 +165,6 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     exact hgoodF tI hatI htIσ le_rfl
   have hσL : (σ : ℝ) - L ^ 2 / R ≤ t := haL.trans hat.le
   have hRt : 1 ≤ R * t := hRa.trans (mul_le_mul_of_nonneg_left hat.le hR.le)
-  -- 三角不等式：`2ρ/√Q₀` 球落在 Ω 内（度量 `g` 抽象）
   have htri : ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) (p x w : M),
       riemannianEDistOf g p x < dσ + ENNReal.ofReal (L / 2 / Real.sqrt R) →
@@ -197,7 +183,7 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     have hterm : 0 ≤ C * s * Real.sqrt s * Real.sqrt g := by positivity
     nlinarith only [hterm, hd]
   rcases Fin.eq_castSucc_or_eq_last k with ⟨e, rfl⟩ | rfl
-  · -- event slab `e`
+  ·
     have hte := hnext e rfl
     have hact : KH.toHistory.activeStage tI = e.castSucc :=
       activeStage_eq_of_mem_CXJF2b KH.toHistory e tI hkt.le hte
@@ -245,7 +231,7 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       hkt hte (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt hscal
     rw [stageMetric_castSucc_apply] at hw ⊢
     exact hric w ξ hw
-  · -- final slab
+  ·
     have hfin : KH.time (Fin.last KH.eventCount) < KH.horizon :=
       hkt.trans (htσ.trans_le σ.2.2)
     have hact : KH.toHistory.activeStage tI = Fin.last KH.toHistory.eventCount :=
@@ -310,15 +296,11 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (by linarith only [hQ1]) hKC hkt (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt
       hscal w ξ hw
 
-/-- **条件保护 `hprotC` 的生产（`_CXJF`）**：`[time e⁺, σ]` 上 Good ⇒ CXJT0 stopped ceiling 在 `time e⁺`
-给 trace 点 `R_out ≤ 2·Q_b·R`；种子端 K0 `R ≤ 3/r²`；scale 分离 `2·max{3/r², 2Q_bR} < scale_b` ⇒ 两点都
-`< scale_b/2` ⇒（`hnc`：树内 `exists_not_ageZeroCapPoint_of_scalar_lt_C11G` 的单 record 形）
-不在 cap window 内区。 -/
 theorem hprotC_scalC_CXJP
     {Qb : ℝ} (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
       (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -423,14 +405,11 @@ theorem hprotC_scalC_CXJP
   · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
     linarith
 
-
-/-- **整窗严格定位（`_CXJP`）**：first-exit ⇒ `[a, σ]` 上 `d_v(seed, A(v)) < d_σ(O, y) + L/(2√R)`（预算 Ω′，
-供 `hscalC` 的 Good 前提；CXJF2 `hstop_top` 的抽象标量、严格版）。 -/
 theorem hgoodV_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
       (KH.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -568,5 +547,4 @@ theorem hgoodV_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     mul_le_mul_of_nonneg_left (by linarith [show (a : ℝ) ≤ v from hav]) h8
   exact lt_of_le_of_lt (hv.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hdv))) hmargin
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

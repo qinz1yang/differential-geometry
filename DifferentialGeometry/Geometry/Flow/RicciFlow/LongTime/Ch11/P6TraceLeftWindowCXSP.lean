@@ -4,26 +4,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointC
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G18：已有 trace pair 的真实跨 stage 左邻域
-
-正 age 使用 actual closedPrefix 终端距离，birth 使用同一 trace 的 regular crossing
-和仅当前 birth 时刻的 protected no-shortcut。输出保留 postmetric 顶点与严格 incoming 左窗，不制造 trace。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
-/-- 同一完整时间窗上两条实际 trace 的切片距离，使用各时刻的 active-stage metric。 -/
 def pairEDist_CXSP
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -43,7 +35,6 @@ private theorem pairEDist_eq_stage_CXSP
   subst j
   rfl
 
-/-- 受保护的实际 crossings 使任意严格 post 距离界向左延拓，允许顶点是 birth 或 horizon。 -/
 theorem exists_left_pair_distance_window_CXSP
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -112,4 +103,4 @@ theorem exists_left_pair_distance_window_CXSP
     rw [pairEDist_eq_stage_CXSP (hat := hat) A B w haw hwt _ _ _ hact]
     exact hnear w ⟨hdw', hwτ⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

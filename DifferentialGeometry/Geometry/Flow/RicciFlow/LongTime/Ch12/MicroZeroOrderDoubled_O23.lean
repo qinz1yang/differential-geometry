@@ -1,35 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroZeroOrderKcanV2_O14
 
-/-!
-# CH12-O23, group 1: A-indexed split of `hKcan_v2` and the doubled-ball zero-order bound
-
-* `hKcan_v2_of_branchesA_O23`: the K-core / K-cap split of `hKcan_v2` (`[FROZEN v2] CH12-O14`)
-  with a split predicate `capPt A` that may depend on `A` (lead ruling to O23: the kernel constants
-  `Dcap`, `θ` are chosen after `A`).
-* `micro_zero_order_doubled_v2_O23`: the zero-order bound of WBD02 on the DOUBLED ball
-  `B(p, 2ρ)`, exactly the `hZ0` input of `hptK_of_Z0_ZT_ZC_S43`, from `hZ1` and `hKcan_v2`
-  (level point in `B(p, 2ρ)`, `hKcan_v2` at `A = 4√D`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **A-indexed split of `hKcan_v2`.**  The split predicate may depend on `A`. -/
-theorem hKcan_v2_of_branchesA_O23 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKcan_v2_of_branchesA_O23 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hcore : ∀ A : ℝ, 0 < A → ∃ Q Λ T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,
@@ -66,9 +54,7 @@ theorem hKcan_v2_of_branchesA_O23 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       (le_trans (le_max_left _ _) hΛy) hc z hz).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hR0)
 
-/-- **Z0 on the doubled ball** (the `hZ0` input of `hptK_of_Z0_ZT_ZC_S43`) from `hZ1` and the
-test-ball-free kernel `hKcan_v2`. -/
-theorem micro_zero_order_doubled_v2_O23 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_zero_order_doubled_v2_O23 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hZ1 : ∀ w : ℝ, 0 < w → ∃ D : ℝ, 1 ≤ D ∧
       ∀ s : RegularSlice F.observation, ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         ρ ≤ Hp.parameters.neckRadius s.time →
@@ -178,4 +164,4 @@ theorem micro_zero_order_doubled_v2_O23 (Hp : GC.LongTime.AnalyticSurgeryProfile
     calc metricScalarAt s.metric q ≤ Q * (D / ρ ^ 2) := hb
       _ = Q * D / ρ ^ 2 := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -19,11 +19,11 @@ open Bundle Filter Function MeasureTheory Set Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -270,13 +270,13 @@ theorem redVolume_initial_le_liminf_of_rm
       normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
     (tau : ℕ → ℝ) (htau : ∀ j, 0 < tau j ∧ tau j < T)
     (hlim : Tendsto tau atTop (𝓝 T)) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x T ≤
-      liminf (fun j ↦ DifferentialGeometry.PDE.RicciFlow.redVolume S T x (tau j)) atTop := by
+    DifferentialGeometry.RicciFlow.redVolume S T x T ≤
+      liminf (fun j ↦ DifferentialGeometry.RicciFlow.redVolume S T x (tau j)) atTop := by
   let mu0 := riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0)
   let F : ℝ → M → ℝ≥0∞ := fun r y ↦ ENNReal.ofReal (redDensity S T x y r)
   let c : ℝ := (Module.finrank ℝ E : ℝ) ^ 3 * Real.sqrt B
   let q : ℕ → ℝ≥0∞ := fun j ↦ ENNReal.ofReal (Real.exp (c * (T - tau j)))
-  let V : ℕ → ℝ≥0∞ := fun j ↦ DifferentialGeometry.PDE.RicciFlow.redVolume S T x (tau j)
+  let V : ℕ → ℝ≥0∞ := fun j ↦ DifferentialGeometry.RicciFlow.redVolume S T x (tau j)
   have hmeas (j : ℕ) : Measurable (F (tau j)) :=
     original_redDensity_measurable_of_rm S hS B T hg x (tau j) (htau j).1
       (fun t ht ↦ hreg ⟨(sub_pos.mpr (htau j).2).trans_le ht.1, ht.2⟩)
@@ -308,7 +308,7 @@ theorem redVolume_initial_le_liminf_of_rm
     rw [hq.limsup_eq, one_mul] at hmul
     exact hmul
   calc
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x T = ∫⁻ y : M, F T y ∂mu0 := by
+    DifferentialGeometry.RicciFlow.redVolume S T x T = ∫⁻ y : M, F T y ∂mu0 := by
       change (∫⁻ y : M, F T y ∂riemannianVolumeMeasure (I := I) (M := M)
         (S.base.metric (T - T))) = _
       rw [sub_self]
@@ -329,8 +329,8 @@ theorem redVolume_initial_le_of_rm
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
         normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau) (htauT : tau < T) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x T ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau := by
+    DifferentialGeometry.RicciFlow.redVolume S T x T ≤
+      DifferentialGeometry.RicciFlow.redVolume S T x tau := by
   let u : ℕ → ℝ := fun j ↦ T - (T - tau) * (1 / ((j : ℝ) + 1))
   have hu (j : ℕ) : tau ≤ u j ∧ u j < T := by
     have hden : (0 : ℝ) < (j : ℝ) + 1 := by positivity
@@ -346,8 +346,8 @@ theorem redVolume_initial_le_of_rm
     simpa only [u, mul_zero, sub_zero] using
       (tendsto_const_nhds.sub (tendsto_const_nhds.mul
         (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))))
-  have hanti (j : ℕ) : DifferentialGeometry.PDE.RicciFlow.redVolume S T x (u j) ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau := by
+  have hanti (j : ℕ) : DifferentialGeometry.RicciFlow.redVolume S T x (u j) ≤
+      DifferentialGeometry.RicciFlow.redVolume S T x tau := by
     apply redVolume_anti_of_rm S hS T hg x hRmQual htau (hu j).1
     intro t ht
     exact hreg ⟨(sub_pos.mpr (hu j).2).trans_le ht.1, ht.2⟩
@@ -364,8 +364,8 @@ theorem redVolume_initial_le_of_bounded_rm_on_nonnegative_carrier
     (hRm : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
       normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
     (tau : ℝ) (htau : 0 < tau) (htauT : tau < T) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x T ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau := by
+    DifferentialGeometry.RicciFlow.redVolume S T x T ≤
+      DifferentialGeometry.RicciFlow.redVolume S T x tau := by
   obtain ⟨B, hB⟩ := hRm
   apply redVolume_initial_le_of_rm S hS B T (htau.trans htauT) hg x hcarrier hreg hB
     ?_ tau htau htauT
@@ -374,6 +374,6 @@ theorem redVolume_initial_le_of_bounded_rm_on_nonnegative_carrier
   intro t ht z
   exact hB t ⟨hnonneg (D.regular_subset (hslab ht)), ht.2⟩ z
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

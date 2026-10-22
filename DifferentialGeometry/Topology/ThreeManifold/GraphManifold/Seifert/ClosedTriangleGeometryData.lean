@@ -2,31 +2,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCh
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 
-/-!
-# Closed triangle blocks: cone data by hole and the model
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§0). Seifert data with no port and three cones have no normal filling, `k = 3` and three fillings
-(`normals_eq_nil_of_closedTriangle`, `k_eq_three_of_closedTriangle`). For charts `C` of such a
-block, `C.closedHoleEquiv` names the fillings by their holes (`port_closedHoleEquiv`): hole `0` is
-the outer circle, holes `1`, `2` are centred at `3/2`, `-3/2`. The hole data `holeOrder`,
-`holeTwist`, `holeA`, `holeB` satisfy `2 ≤ p`, `gcd (p, q) = 1` and the Bézout identity of the
-chart matrix, and `orbChi = ∑ 1/pⱼ - 1`, `euler = -∑ qⱼ/pⱼ` (`orbChi_eq_holes`,
-`euler_eq_holes`). `closedConnectionModel` reads the sign of `orbChi` and whether `euler = 0`;
-its Thurston model is `closedTable` (`closedConnectionModel_thurston`), it is never hyperbolic, and
-its base is flat exactly when `orbChi = 0`, in which case the hole orders give CF's
-`EuclidShape` with the outer cone third (`closedEuclidShape`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open GC.Geometry GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace SeifertData
 
@@ -200,4 +184,4 @@ def closedEuclidShape (h0 : d.orbChi = 0) : EuclidShape where
 
 end SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

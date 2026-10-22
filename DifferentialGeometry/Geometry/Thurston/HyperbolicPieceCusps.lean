@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceEnds
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 import Mathlib.Topology.Homotopy.Product
 
-/-!
-# Cusp pieces in the universal cover
-
-Tier T3 of lane BHD (`handoffs/20261004-design-bhd-relative-hyperbolic-pieces.md`, §1).
-Let `p : ℝ³ → N` be a surjective covering, `Γ` its deck group, and `φ : T² × (0, 1) → N` an open
-embedding (a collar region `W` of a boundary torus of a compact piece whose interior is `N`).
-Fix a lift `ẽ` of `φ (t₀, s₀)` and let `Z̃` be the component of `p⁻¹ W` containing it.
-
-* Deck transformations permute the components of `p⁻¹ W` (`smul_connectedComponentIn`), and lifts
-  of paths in `W` stay in one component (`liftPath_mem_connectedComponentIn`).
-* The monodromy image `Ψ` of `π₁(T², t₀)` through the torus `t ↦ φ (t, s₀)` is exactly the
-  stabiliser of `Z̃` (`range_collarDeckHom`): a loop in `W` lifts into `Z̃`; conversely a path in
-  `Z̃` projects to a loop in `W ≅ T² × (0, 1)`, homotopic rel endpoints to a loop in the torus
-  because `(0, 1)` is simply connected. If the torus is π₁-injective in `N`, the stabiliser is
-  isomorphic to `π₁(T²)`, so freely indecomposable and not cyclic (`collarStabilizerEquiv`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,9 +10,9 @@ noncomputable section
 open Set Function Topology
 open scoped Pointwise unitInterval
 
-namespace GC.Geometry.HyperbolicPiece
+namespace DifferentialGeometry.Geometry.HyperbolicPiece
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -100,17 +83,17 @@ theorem monodromy_val_of_lift (hp : IsCoveringMap p) {x y : N} (γ : Path x y) (
 section Collar
 
 variable (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
-  {φ : Torus × Ioo (0 : ℝ) 1 → N} (hφ : IsOpenEmbedding φ) (s₀ : Ioo (0 : ℝ) 1) (t₀ : Torus)
+  {φ : Topology.Torus × Ioo (0 : ℝ) 1 → N} (hφ : IsOpenEmbedding φ) (s₀ : Ioo (0 : ℝ) 1) (t₀ : Topology.Torus)
 
-def collarTorus : C(Torus, N) :=
+def collarTorus : C(Topology.Torus, N) :=
   ⟨fun t => φ (t, s₀), hφ.continuous.comp (continuous_id.prodMk continuous_const)⟩
 
 def collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) :
-    FundamentalGroup Torus t₀ →* coveringDeckGroup p :=
+    FundamentalGroup Topology.Torus t₀ →* coveringDeckGroup p :=
   (fundamentalGroupEquivDeck' hp hsurj e).toMonoidHom.comp
     (FundamentalGroup.map (collarTorus hφ s₀) t₀)
 
-theorem collarDeckHom_inv_smul (e : p ⁻¹' {φ (t₀, s₀)}) (a : FundamentalGroup Torus t₀) :
+theorem collarDeckHom_inv_smul (e : p ⁻¹' {φ (t₀, s₀)}) (a : FundamentalGroup Topology.Torus t₀) :
     (collarDeckHom hp hsurj hφ s₀ t₀ e a)⁻¹ • (e : E3) =
       hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a) e :=
   fundamentalGroupEquivDeck'_smul hp hsurj e _
@@ -118,7 +101,7 @@ theorem collarDeckHom_inv_smul (e : p ⁻¹' {φ (t₀, s₀)}) (a : Fundamental
 private theorem connectedSpace_ioo : ContractibleSpace (Ioo (0 : ℝ) 1) :=
   (convex_Ioo (0 : ℝ) 1).contractibleSpace ⟨1 / 2, by norm_num, by norm_num⟩
 
-theorem collarDeckHom_mem_stabilizer (e : p ⁻¹' {φ (t₀, s₀)}) (a : FundamentalGroup Torus t₀) :
+theorem collarDeckHom_mem_stabilizer (e : p ⁻¹' {φ (t₀, s₀)}) (a : FundamentalGroup Topology.Torus t₀) :
     collarDeckHom hp hsurj hφ s₀ t₀ e a ∈
       MulAction.stabilizer (coveringDeckGroup p) (connectedComponentIn (p ⁻¹' range φ) e) := by
   apply inv_mem_iff.mp
@@ -166,7 +149,7 @@ theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDe
         rw [coveringDeckGroup_map (p := p)]
         exact e.2 }
   let H := hφ.isEmbedding.toHomeomorph
-  have hH : ∀ q : Torus × Ioo (0 : ℝ) 1, H.symm ⟨φ q, ⟨q, rfl⟩⟩ = q :=
+  have hH : ∀ q : Topology.Torus × Ioo (0 : ℝ) 1, H.symm ⟨φ q, ⟨q, rfl⟩⟩ = q :=
     hφ.isEmbedding.toHomeomorph_symm_apply
   let γ' : Path (t₀, s₀) (t₀, s₀) :=
     { toFun := fun t => H.symm ⟨β t, hδW t⟩
@@ -179,7 +162,7 @@ theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDe
     change φ (H.symm ⟨β t, hδW t⟩) = β t
     have h := congrArg Subtype.val (H.apply_symm_apply ⟨β t, hδW t⟩)
     exact h
-  let a : FundamentalGroup Torus t₀ :=
+  let a : FundamentalGroup Topology.Torus t₀ :=
     Path.Homotopic.Quotient.mk (γ'.map continuous_fst)
   refine ⟨a, ?_⟩
   have hβ : (Path.Homotopic.Quotient.mk β : Path.Homotopic.Quotient _ _) =
@@ -239,12 +222,12 @@ theorem exists_smul_eq_of_map_eq (hp : IsCoveringMap p) {e₁ e₂ : E3} (h : p 
   (coveringDeckGroup_apply_eq_iff hp).mp h
 
 variable (hp : IsCoveringMap p) (hsurj : Function.Surjective p) {κ : Type*}
-  (φ : κ → Torus × Ioo (0 : ℝ) 1 → N) (hφ : ∀ k, IsOpenEmbedding (φ k)) (s₀ : Ioo (0 : ℝ) 1)
-  (t₀ : Torus)
+  (φ : κ → Topology.Torus × Ioo (0 : ℝ) 1 → N) (hφ : ∀ k, IsOpenEmbedding (φ k)) (s₀ : Ioo (0 : ℝ) 1)
+  (t₀ : Topology.Torus)
 
-def collarHalf : Set (Torus × Ioo (0 : ℝ) 1) := {q | (q.2 : ℝ) ≤ 1 / 2}
+def collarHalf : Set (Topology.Torus × Ioo (0 : ℝ) 1) := {q | (q.2 : ℝ) ≤ 1 / 2}
 
-def collarOpenHalf : Set (Torus × Ioo (0 : ℝ) 1) := {q | (q.2 : ℝ) < 1 / 2}
+def collarOpenHalf : Set (Topology.Torus × Ioo (0 : ℝ) 1) := {q | (q.2 : ℝ) < 1 / 2}
 
 include hsurj in
 omit [TopologicalSpace N] in
@@ -513,17 +496,17 @@ theorem exists_compact_lift [T2Space N] {K : Set N} (hK : IsCompact K) :
 
 def collarStabilizerEquiv (k : κ)
     (hinj : Function.Injective (FundamentalGroup.map (collarTorus (hφ k) s₀) t₀)) :
-    FundamentalGroup Torus t₀ ≃*
+    FundamentalGroup Topology.Torus t₀ ≃*
       MulAction.stabilizer (coveringDeckGroup p) (collarComponent hsurj φ s₀ t₀ k) :=
   (MonoidHom.ofInjective (f := collarDeckHom hp hsurj (hφ k) s₀ t₀ (collarLift hsurj φ s₀ t₀ k))
     ((fundamentalGroupEquivDeck' hp hsurj _).injective.comp hinj)).trans
     (MulEquiv.subgroupCongr (range_collarDeckHom hp hsurj (hφ k) s₀ t₀ _))
 
-theorem infinite_fundamentalGroup_torus : Infinite (FundamentalGroup Torus (1, 1)) := by
+theorem infinite_fundamentalGroup_torus : Infinite (FundamentalGroup Topology.Torus (1, 1)) := by
   have : Infinite (Multiplicative ℤ × Multiplicative ℤ) :=
     Infinite.of_injective (fun n : ℤ => (Multiplicative.ofAdd n, (1 : Multiplicative ℤ)))
       fun a b h => Multiplicative.ofAdd.injective (congrArg Prod.fst h)
-  exact Infinite.of_injective _ GC.Topology.torusFundamentalGroup.symm.injective
+  exact Infinite.of_injective _ DifferentialGeometry.Topology.torusFundamentalGroup.symm.injective
 
 end Family
 
@@ -535,12 +518,12 @@ theorem one_lt_rank_euclideanSpace_three : 1 < Module.rank ℝ E3 := by
 
 theorem freelyIndecomposable_of_cuspCollars [T2Space N] (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) {κ : Type*} [Finite κ] [Nonempty κ]
-    (φ : κ → Torus × Ioo (0 : ℝ) 1 → N) (hφ : ∀ k, IsOpenEmbedding (φ k))
+    (φ : κ → Topology.Torus × Ioo (0 : ℝ) 1 → N) (hφ : ∀ k, IsOpenEmbedding (φ k))
     (hdisjR : Pairwise fun k k' => Disjoint (range (φ k)) (range (φ k')))
     (hclosed : ∀ k, IsClosed (φ k '' collarHalf))
     (hcore : IsCompact (⋃ k, φ k '' collarOpenHalf)ᶜ) (s₀ : Ioo (0 : ℝ) 1)
     (hinj : ∀ k, Function.Injective (FundamentalGroup.map (collarTorus (hφ k) s₀) (1, 1)))
-    (y : N) : GC.Group.FreelyIndecomposable (FundamentalGroup N y) := by
+    (y : N) : DifferentialGeometry.GroupTheory.FreelyIndecomposable (FundamentalGroup N y) := by
   have := properlyDiscontinuousSMul_deck hp hsurj
   obtain ⟨F, hF, hFne, hFK⟩ := exists_compact_lift hp hsurj hcore
   obtain ⟨k₀⟩ := (inferInstance : Nonempty κ)
@@ -551,7 +534,7 @@ theorem freelyIndecomposable_of_cuspCollars [T2Space N] (hp : IsCoveringMap p)
       Infinite.of_injective _ (collarStabilizerEquiv hp hsurj φ hφ s₀ (1, 1) k₀ (hinj k₀)).injective
     exact Infinite.of_injective (fun x : MulAction.stabilizer (coveringDeckGroup p)
       (collarComponent hsurj φ s₀ (1, 1) k₀) => (x : coveringDeckGroup p)) Subtype.val_injective
-  have hΓ : GC.Group.FreelyIndecomposable (coveringDeckGroup p) :=
+  have hΓ : DifferentialGeometry.GroupTheory.FreelyIndecomposable (coveringDeckGroup p) :=
     freelyIndecomposable_of_cuspedAction one_lt_rank_euclideanSpace_three hF hFne
       (cuspPiece hsurj φ s₀ (1, 1))
       (fun k => isClosed_cuspPiece hp hsurj φ hφ s₀ (1, 1) k (hclosed k))
@@ -563,11 +546,11 @@ theorem freelyIndecomposable_of_cuspCollars [T2Space N] (hp : IsCoveringMap p)
       (cuspPiece_disj hsurj φ s₀ (1, 1) hdisjR)
       (cuspPiece_locfin hp hsurj φ hφ s₀ (1, 1) hclosed)
       (fun k => cuspPiece_type hp hsurj φ hφ s₀ (1, 1) k (hclosed k) hF)
-      (fun k => (GC.Seifert.indecomposableNoncyclic_torus (1, 1)).of_mulEquiv
+      (fun k => (DifferentialGeometry.Topology.ThreeManifold.Seifert.indecomposableNoncyclic_torus (1, 1)).of_mulEquiv
         (collarStabilizerEquiv hp hsurj φ hφ s₀ (1, 1) k (hinj k)))
   obtain ⟨e⟩ := exists_lift hsurj y
   exact hΓ.of_mulEquiv (fundamentalGroupEquivDeck' hp hsurj e).symm
 
 end Main
 
-end GC.Geometry.HyperbolicPiece
+end DifferentialGeometry.Geometry.HyperbolicPiece

@@ -1,10 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFold
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 
-/-!
-Actual radial factor formulas supply the full smooth local collar of the same connected-sum fold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private abbrev Sphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 private abbrev CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
@@ -172,4 +168,4 @@ theorem connectedSumFoldCollar_isLocalDiffeomorph :
     · exact foldCollar_local_right M N Q c d a fL fR hsR p hneg
     · exact foldCollar_local_left M N Q c d a fL fR hsL p hpos
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

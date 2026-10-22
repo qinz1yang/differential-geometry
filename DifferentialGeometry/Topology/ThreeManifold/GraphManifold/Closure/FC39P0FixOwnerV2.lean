@@ -1,48 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0HandleFaceResidual
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0AdaptedV2
 
-/-!
-# FC39 GROUP G over the prepared rows V2: owner agreement and the handle face (D58-1, G1b)
-
-Lane FC39-G-GFF(b). The Pr-indexed consumer theorems of `FC39P0FixOwner.lean` (review 49, owner
-agreement of every handle-end layer) and `FC39P0HandleFaceResidual.lean` (review 56, D56-3: the
-handle face IS the residual face) restated for `LabelledCornerCompatibilityV2` /
-`AdaptedEdgeRimDataV2` over `Pr : FC39PreparedV2 W E`. The proofs are the accepted ones: they read
-only `Pr.rows`, the edge link and the rim charts (never `Pr.globalFaces`), so they go through
-verbatim; the generic lemmas of those files (row-level, not Pr-indexed) are reused.
-
-Same short names inside the V2 namespaces:
-
-* `LabelledCornerCompatibilityV2.handleEnd_index_eq`, `AdaptedEdgeRimDataV2.handleEnd_index_eq`,
-  `LabelledCornerCompatibilityV2.handleEnd_eq_of_handleEndLayers`;
-* `LabelledCornerCompatibilityV2.endDisk_subset_residualSet`, `.face_handleFace_eq_residualSet`,
-  `.eq_handleFace_of_meet`, `.existsUnique_face_residualSet`, `.faceEquiv_handleFace`, and the
-  adapted forms `AdaptedEdgeRimDataV2.face_handleFace_eq_residualSet`,
-  `.existsUnique_face_residualSet`, `.eq_handleFace_of_meet`;
-* `LabelledCornerCompatibility.toV2_handleEnd_index_eq` — on the forgetful image of an old
-  compatibility the V2 owner agreement is the old one (consumer of the forgetful map).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-! ## Owner agreement (review 49) over V2 -/
-
-/-- **Owner agreement (review 49, derived), V2.** For every handle-end layer `HE` over any face
-layer and every vertex link, the vertex of the end `b` of the handle `h` is the owner of the actual
-horizontal face of that end. -/
 theorem LabelledCornerCompatibilityV2.handleEnd_index_eq {Pr : FC39PreparedV2 W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibilityV2 Pr H circ K) {V : VertexLayer W}
@@ -54,7 +27,6 @@ theorem LabelledCornerCompatibilityV2.handleEnd_index_eq {Pr : FC39PreparedV2 W 
   set e := L.edgeLink.endOfHandle h b with he
   set T := Pr.rows.labelledTubes with hT
   set R := Pr.rows.circle with hR
-  -- the rim point of the end disk, inside the raw tube
   have hp : ((1 : Circle), ((0 : ℝ), (0 : ℝ))) ∈ (K.rimChart h b).source :=
     (K.rim_source h b).2 (by simp [rimBox])
   have hyT : K.rimChart h b ((1 : Circle), ((0 : ℝ), (0 : ℝ))) ∈ T.tube e :=
@@ -70,7 +42,6 @@ theorem LabelledCornerCompatibilityV2.handleEnd_index_eq {Pr : FC39PreparedV2 W 
     rw [← F.face_exhausted]
     exact mem_iUnion₂.2 ⟨HE.handleFace h b, HE.handleFace_owner h b, HE.handleEnd_face h b hyD⟩
   obtain ⟨m, -, hm⟩ := hyB
-  -- an interior point of the owner piece inside the tube
   have hTopen : IsOpen (T.tube e) := R.isOpen_tube (T.base e).isOpen
   obtain ⟨z, hzT, hzI⟩ := exists_mem_inter_interior_range (finrank_euclideanSpace_fin)
     (V.vertex (HE.handleEnd h b)).piece.smooth (V.vertex (HE.handleEnd h b)).piece.mfderiv_bijective
@@ -81,7 +52,6 @@ theorem LabelledCornerCompatibilityV2.handleEnd_index_eq {Pr : FC39PreparedV2 W 
   by_contra hne
   have hne' : (Sum.inl (vlink.index (HE.handleEnd h b)) : Pr.rows.slim.RowIndex ⊕ Bool) ≠
       Sum.inl (L.handleEndOwner h b) := fun h' => hne (Sum.inl_injective h')
-  -- the tube is covered by the horizontal owner, the edge piece and the region
   have hcover : T.tube e ∩ interior (Pr.rows.slim.rowSet (vlink.index (HE.handleEnd h b))) ⊆
       Pr.rows.slim.rowSet (L.handleEndOwner h b) ∪ Pr.rows.edge.edgePiece ∪ R.region := by
     rintro _ ⟨⟨x, hxB, rfl⟩, -⟩
@@ -106,7 +76,6 @@ theorem LabelledCornerCompatibilityV2.handleEnd_index_eq {Pr : FC39PreparedV2 W 
   rw [hU] at hmem
   exact hmem
 
-/-- **Owner agreement for the adapted data V2** (the form of the assembly targets over V2). -/
 theorem AdaptedEdgeRimDataV2.handleEnd_index_eq {Pr : FC39PreparedV2 W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimDataV2 Pr safe)
     {V : VertexLayer W} (vlink : VertexModelLink Pr.rows V) {circ' : CircleRegion W}
@@ -115,7 +84,6 @@ theorem AdaptedEdgeRimDataV2.handleEnd_index_eq {Pr : FC39PreparedV2 W E}
     vlink.index (HE.handleEnd h b) = A.labelled.handleEndOwner h b :=
   A.labelled.handleEnd_index_eq vlink HE h b
 
-/-- Two handle-end layers (over any face layers) have the same end vertices (V2). -/
 theorem LabelledCornerCompatibilityV2.handleEnd_eq_of_handleEndLayers {Pr : FC39PreparedV2 W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibilityV2 Pr H circ K) {V : VertexLayer W}
@@ -126,8 +94,6 @@ theorem LabelledCornerCompatibilityV2.handleEnd_eq_of_handleEndLayers {Pr : FC39
   vlink.index.injective
     ((L.handleEnd_index_eq vlink HE₁ h b).trans (L.handleEnd_index_eq vlink HE₂ h b).symm)
 
-/-- On the forgetful image of an old compatibility, the V2 owner agreement is the old one (both are
-equations in the same type; consumer of `LabelledCornerCompatibility.toV2`). -/
 theorem LabelledCornerCompatibility.toV2_handleEnd_index_eq {Pr : FC39Prepared W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibility Pr H circ K) {V : VertexLayer W}
@@ -138,14 +104,11 @@ theorem LabelledCornerCompatibility.toV2_handleEnd_index_eq {Pr : FC39Prepared W
       L.toV2.handleEndOwner h b = L.handleEndOwner h b :=
   ⟨L.toV2.handleEnd_index_eq vlink HE h b, L.toV2_handleEndOwner h b⟩
 
-/-! ## The handle face of every handle-end layer (review 56, D56-3) over V2 -/
-
 section Labelled
 
 variable {Pr : FC39PreparedV2 W E} {H : EdgeLayer W} {circ : CircleRegion W}
   {K : RimChartLayer W H circ}
 
-/-- The end disk of `(h, b)` lies in the actual residual face of its horizontal label (V2). -/
 theorem LabelledCornerCompatibilityV2.endDisk_subset_residualSet
     (L : LabelledCornerCompatibilityV2 Pr H circ K) (h : Fin H.handleCount) (b : Bool) :
     (H.handle h).endDisk b ⊆
@@ -157,8 +120,6 @@ variable {V : VertexLayer W} {circ' : CircleRegion W} {S : SeamLayer W V circ'}
   {O : PortLayer W E V} {F : FaceLayer W E V S O}
   {N : Pr.rows.SharedFace → TopologicalSpace.Opens W.Carrier}
 
-/-- **D56-3 over V2: the face of `HE` at `(h, b)` IS the actual residual face** of the horizontal
-label of that end. -/
 theorem LabelledCornerCompatibilityV2.face_handleFace_eq_residualSet
     (L : LabelledCornerCompatibilityV2 Pr H circ K) (vlink : VertexModelLink Pr.rows V)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V H F)
@@ -181,7 +142,6 @@ theorem LabelledCornerCompatibilityV2.face_handleFace_eq_residualSet
   · rw [← hm₂]
     exact L.endDisk_subset_residualSet h b hx
 
-/-- **D56-3 over V2: `HE.handleFace h b` is THE catalogue index of the residual face.** -/
 theorem LabelledCornerCompatibilityV2.eq_handleFace_of_meet
     (L : LabelledCornerCompatibilityV2 Pr H circ K) (vlink : VertexModelLink Pr.rows V)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V H F)
@@ -196,7 +156,6 @@ theorem LabelledCornerCompatibilityV2.eq_handleFace_of_meet
   · rw [L.face_handleFace_eq_residualSet vlink sf HE h b]
     exact hmeet
 
-/-- **The catalogue index of the residual face, unique (V2).** -/
 theorem LabelledCornerCompatibilityV2.existsUnique_face_residualSet
     (L : LabelledCornerCompatibilityV2 Pr H circ K) (vlink : VertexModelLink Pr.rows V)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V H F)
@@ -213,7 +172,6 @@ theorem LabelledCornerCompatibilityV2.existsUnique_face_residualSet
     obtain ⟨x, hx⟩ : ((H.handle h).endDisk b).Nonempty := ⟨_, ⟨⟨0, by simp⟩, rfl⟩⟩
     exact ⟨x, L.endDisk_subset_residualSet h b hx⟩
 
-/-- **The catalogue entry of the handle face (V2).** -/
 theorem LabelledCornerCompatibilityV2.faceEquiv_handleFace
     (L : LabelledCornerCompatibilityV2 Pr H circ K) (vlink : VertexModelLink Pr.rows V)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V H F)
@@ -233,8 +191,6 @@ theorem LabelledCornerCompatibilityV2.faceEquiv_handleFace
 
 end Labelled
 
-/-! ## The forms on the adapted data V2 (GROUP G arc lane) -/
-
 section Adapted
 
 variable {Pr : FC39PreparedV2 W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
@@ -242,7 +198,6 @@ variable {Pr : FC39PreparedV2 W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
   {O : PortLayer W E V} {F : FaceLayer W E V S O}
   {N : Pr.rows.SharedFace → TopologicalSpace.Opens W.Carrier}
 
-/-- The handle face of `HE` is the residual face (adapted form, V2). -/
 theorem AdaptedEdgeRimDataV2.face_handleFace_eq_residualSet (A : AdaptedEdgeRimDataV2 Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F N)
     (HE : HandleEndLayer W V A.edges F) (h : Fin A.edges.handleCount) (b : Bool) :
@@ -250,7 +205,6 @@ theorem AdaptedEdgeRimDataV2.face_handleFace_eq_residualSet (A : AdaptedEdgeRimD
       (Pr.rows.junctions.horizontal (A.labelled.edgeLink.endOfHandle h b)) :=
   A.labelled.face_handleFace_eq_residualSet vlink sf HE h b
 
-/-- `HE.handleFace h b` is the unique catalogue index of the residual face (adapted form, V2). -/
 theorem AdaptedEdgeRimDataV2.existsUnique_face_residualSet (A : AdaptedEdgeRimDataV2 Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F N)
     (HE : HandleEndLayer W V A.edges F) (h : Fin A.edges.handleCount) (b : Bool) :
@@ -259,8 +213,6 @@ theorem AdaptedEdgeRimDataV2.existsUnique_face_residualSet (A : AdaptedEdgeRimDa
         (Pr.rows.junctions.horizontal (A.labelled.edgeLink.endOfHandle h b)) :=
   A.labelled.existsUnique_face_residualSet vlink sf HE h b
 
-/-- A face index with the actual horizontal owner meeting the residual face is the handle face
-(adapted form, V2). -/
 theorem AdaptedEdgeRimDataV2.eq_handleFace_of_meet (A : AdaptedEdgeRimDataV2 Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F N)
     (HE : HandleEndLayer W V A.edges F) (h : Fin A.edges.handleCount) (b : Bool)
@@ -272,4 +224,4 @@ theorem AdaptedEdgeRimDataV2.eq_handleFace_of_meet (A : AdaptedEdgeRimDataV2 Pr 
 
 end Adapted
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

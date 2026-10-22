@@ -3,34 +3,18 @@ import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 
-/-!
-# FC42 packet T4a §0: with `μ = 0`, the non-ball vertices are torus-faced
-
-A vertex of a V4 certificate is a ball, a solid torus, a twisted `I`-bundle, a punctured `ℝP³`, a
-closed zero piece, a slim `S² × I`, `T² × I` or closed piece over the circle, or a cusp core. With
-no sphere seam and no bad vertex (`μ(D) = 0`), a face of a NON-ball vertex is never a two-sphere
-(`false_of_face_homeomorph_sphereTwo`: external and torus-seam faces are tori, a partitioned
-two-sphere face makes the owner bad, and a torus model is not a sphere). The punctured `ℝP³` and the
-`S² × I` models have a two-sphere boundary component (`exists_sphereTwo_boundary_of_puncturedRP3`,
-`exists_sphereTwo_boundary_of_sphereInterval`), which would be a face
-(`false_of_sphereTwo_boundary_component`). With the closed zero and closed slim branches excluded
-(they are the other branches of the dry FC42), the non-ball vertices are the four torus-faced models
-(`torusFaced_of_not_isBall`), the input of `Vertex.rawPiece_of_torusFaced`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **The boundary of a punctured `ℝP³` piece is a two-sphere.** -/
 theorem PieceEmbedding.exists_sphereTwo_boundary_of_puncturedRP3 {W : CompactCarrier.{u}}
     (P : PieceEmbedding W)
     (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
@@ -81,7 +65,6 @@ theorem PieceEmbedding.exists_sphereTwo_boundary_of_puncturedRP3 {W : CompactCar
       have hlq : l ⟨y, hy⟩ = q := hf.isEmbedding.injective ((hl _).trans hyq)
       exact ⟨⟨y, hy⟩, congrArg P.map hlq⟩
 
-/-- **The boundary of an `S² × I` piece is two disjoint two-spheres.** -/
 theorem PieceEmbedding.exists_sphereTwo_boundary_of_sphereInterval {W : CompactCarrier.{u}}
     (P : PieceEmbedding W)
     (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece) :
@@ -125,7 +108,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **With `μ = 0`, a face of a non-ball vertex is not a two-sphere.** -/
 theorem false_of_face_homeomorph_sphereTwo (hsph : D.sphereSeamCount = 0)
     (hbad : D.badVertexCount = 0) {f : Fin D.faceCount}
     (hf : ¬ (D.vertex (D.faceOwner f)).IsBall) (φ : D.face f ≃ₜ SphereTwo) : False := by
@@ -152,8 +134,6 @@ theorem false_of_face_homeomorph_sphereTwo (hsph : D.sphereSeamCount = 0)
     · exact hf (D.partitionedSphereFace_ball_of_badVertexCount_eq_zero hbad f hkind ⟨e, hm⟩)
     · exact false_of_homeomorph_sphereTwo_of_homeomorph_torus φ ψ
 
-/-- **With `μ = 0`, a non-ball vertex has no two-sphere boundary component.** A two-sphere in the
-model-boundary image that is separated from the rest of it by a closed set would be a whole face. -/
 theorem false_of_sphereTwo_boundary_component (hsph : D.sphereSeamCount = 0)
     (hbad : D.badVertexCount = 0) (k : Fin D.vertexCount) (hk : ¬ (D.vertex k).IsBall)
     {g : SphereTwo → W.Carrier} (hg : Continuous g) (hinj : Injective g)
@@ -182,8 +162,6 @@ theorem false_of_sphereTwo_boundary_component (hsph : D.sphereSeamCount = 0)
     ((Homeomorph.setCongr (hfg.antisymm hgf)).trans
       ((hg.isClosedEmbedding hinj).isEmbedding.toHomeomorph).symm)
 
-/-- **T4a §0: with `μ = 0`, the non-ball vertices are torus-faced** (closed zero pieces and closed
-slim pieces over the circle excluded). -/
 theorem torusFaced_of_not_isBall (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (hslim : ¬ ∃ (k : Fin D.vertexCount) (P : PieceEmbedding W) (p : P.Piece → Circle)
@@ -221,4 +199,4 @@ theorem torusFaced_of_not_isBall (hsph : D.sphereSeamCount = 0) (hbad : D.badVer
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

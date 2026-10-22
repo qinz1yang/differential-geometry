@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -73,4 +73,4 @@ theorem subsingleton_zero_supports_meeting_ball {ι : Type*} {ρ : X → ℝ} {�
   have hp : p ∈ ball p (L * ρ p) := mem_ball_self (mul_pos hL (hpos p))
   exact Set.disjoint_left.mp (hdisjoint hij) (hsub i hi hp) (hsub j hj hp)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

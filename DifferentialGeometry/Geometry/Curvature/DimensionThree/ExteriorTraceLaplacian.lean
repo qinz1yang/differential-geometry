@@ -67,15 +67,6 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
       (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map hιinv.clm_bundle_map (LeviCivita g)
   have hc : cov.IsMetricCompatible :=
     CovariantDerivative.isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
-  /-
-  Performance structure of this proof: the curvature-endomorphism smoothness
-  is established directly at level 2, the level required by the
-  metric-compatibility identity, so no `ContMDiff.of_le` coercion is
-  elaborated.  The covariant-derivative smoothness of the exterior power is
-  passed explicitly, avoiding a local instance search.  The trace identity is
-  inlined at its single use site, and the six exterior-power instance bindings
-  retain their original local `let` form.
-  -/
   exact
     (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
       (F := ⋀[ℝ]^2 F) (V := fun y => ⋀[ℝ]^2 (V y)) g

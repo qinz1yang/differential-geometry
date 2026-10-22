@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -62,7 +62,6 @@ theorem metric_inner_hasDerivWithinAt_on_closed_interval
               fun s hs => (hint s hs).deriv).symm)
       exact hleft.mono Icc_subset_Iic_self
 
-
 omit [T2Space M] in
 theorem norm_ricci_pairing_le_of_metric_le
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -108,4 +107,4 @@ theorem norm_ricci_pairing_le_of_metric_le
     _ ≤ 2 * (C * (B * (Rv * Rw))) := mul_le_mul_of_nonneg_left heval' (by norm_num)
     _ = _ := by ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

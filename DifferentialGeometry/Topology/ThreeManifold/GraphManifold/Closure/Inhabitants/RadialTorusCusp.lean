@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusHeight
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusHeight
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 
 set_option autoImplicit false
@@ -8,14 +7,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance sphereSecondCountable_X135 : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
-
 
 local instance carrierCharts_CuspX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -194,7 +192,7 @@ def cuspProduct :
 instance cuspConnected : ConnectedSpace cuspSet :=
   cuspProduct.toHomeomorph.connectedSpace_iff.mp inferInstance
 
-def cuspPiece : Assembly.PieceEmbedding carrier where
+def cuspPiece : GraphManifold.PieceEmbedding carrier where
   Piece := cuspSet
   map := cuspToCarrier
   smooth := cuspToCarrier_smooth
@@ -205,4 +203,4 @@ def cuspPieceProduct :
     (Torus × Icc (0 : ℝ) 1) ≃ₘ⟮torusModel.prod (𝓡∂ 1), 𝓡∂ 3⟯ cuspPiece.Piece :=
   cuspProduct
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

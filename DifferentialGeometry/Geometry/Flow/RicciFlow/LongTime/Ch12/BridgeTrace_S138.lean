@@ -2,24 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CentreTrace_S1
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TraceRestrictionBack_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MacroWholeBallWbd01
 
-/-!
-# CH12-S138, group 2a: slice <-> tower bridges for the centre trace
-
-* `top_scalar_S138`: the scalar of `s.metric` at `q` equals the tower top scalar at `restrictPoint q'` (`HEq q' q`);
-* `toRestriction_scalar_S138`: the scalar along the trace `traceAtToRestriction_CX2 A` of the restricted history
-  equals the scalar along the tower trace `A` (so the pointwise bound of `centreTrace_S138` transports to `s.history`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -29,7 +21,7 @@ theorem metricScalarAt_heq_S138 {A B : OrientedThreeStage.{u}} (h : A = B) (gA :
   subst h
   rw [eq_of_heq hg, eq_of_heq hxy]
 
-theorem top_scalar_S138 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem top_scalar_S138 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) (q' : (s.history.stageAt (sliceTop_S8 s)).Carrier)
     (q : s.stage.Carrier) (hq : HEq q' q) :
     metricScalarAt s.metric q = metricScalarAt ((sliceTowerHistory_CX2 s).stageMetric
@@ -87,4 +79,4 @@ theorem toRestriction_scalar_S138 (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ)
   metricScalarAt_heq_S138 (H.restrict_stageAt cut v) _ _ (H.restrict_sliceMetric cut v) _ _
     (toRestriction_point_heq_S138 H cut A v hav hvt)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

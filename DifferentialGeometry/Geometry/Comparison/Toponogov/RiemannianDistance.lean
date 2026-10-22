@@ -55,13 +55,11 @@ theorem riemannianEDistOf_triangle (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_triangle (I := I) (x := x) (y := y) (z := z)
 
-
 @[simp] theorem riemannianDistance_self (g : SmoothRiemannianMetric I M)
     (x : M) : riemannianDistance (I := I) g x x = 0 := by
   unfold riemannianDistance
   rw [riemannianEDistOf_self]
   rfl
-
 
 theorem riemannianDistance_comm (g : SmoothRiemannianMetric I M)
     (x y : M) :

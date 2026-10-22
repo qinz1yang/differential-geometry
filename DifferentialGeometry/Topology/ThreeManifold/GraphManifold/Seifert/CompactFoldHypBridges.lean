@@ -1,29 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypRadii
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 
-/-!
-# Profile and bridges of the hyperbolic compact fold
-
-Lane CF-H, tier 2 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §3, curvature `-1`).
-The moduli are linear in the canonical coordinates `canon j = tanh ((dⱼ - rⱼ)/2)` with the slope
-`compactProfileSlope = 2/5`: `modOne = 3/2 + κ canon 0`, `modTwo = 3/2 + κ canon 1`,
-`modThree = 3 - κ canon 2`. Since `|canon j| < 1` on the whole disc, `modOne, modTwo ∈ (11/10,
-19/10)` and `modThree ∈ (13/5, 17/5)` there (`modOne_mem`, …).
-
-The bridges are A4's `twoCircle` with the cofactors of `CompactFoldHypRadii`: `bridgeOne` (wall 1,
-side function `wallSide 1`), `bridgeZero` (wall 0, `wallSide 0`) and `bridgeTwo` (wall 2, side
-coordinate `sideTwo = Im rotTwo`, a positive multiple of `wallSide 2`). The cofactor domains
-`domOneThree`, `domZeroThree`, `domOneTwo` are open (`isOpen_pairDom`), contain the triangle minus
-the two vertices of the wall (`mem_dom*` of `CompactFoldHypRadii`), and on them each bridge is
-smooth (`contDiffAt_bridge*`, via `contDiffAt_pairCof`), lies on its two circles
-(`norm_bridge*`) and has the sign of its side function as the sign of its imaginary part.
-Reflection invariance of the pseudo-hyperbolic distances (`hd_refl_*`) and of the cofactors
-(`pairCof_conj`) gives the wall identities `bridge ∘ refl = conj ∘ bridge`. On the disc
-`Re bridgeOne > 0`, `Re bridgeZero < 0`, and on the domains `‖bridgeTwo‖ < 3/2`,
-`‖bridgeOne‖, ‖bridgeZero‖ > 13/5`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +8,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -611,4 +588,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

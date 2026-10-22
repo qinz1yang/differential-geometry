@@ -17,11 +17,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry.IMS03ConsumerAudit
 
-/-- Extend the retained orientation, equal-area splice and seam tuple by
-conormal cancellation. The branch and seam hypotheses are literal projections
-of the preceding actual consumers; no new phase, filling or source chart is
-chosen. The original alternate disk supplies the harmonic map `A`, even in the
-reflected branch, where reflection remains in its source reparametrization. -/
 theorem actual_morrey_forward_phase_conormal_cancellation
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

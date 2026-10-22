@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter MeasureTheory Set
 open scoped ContDiff Manifold Topology NNReal
@@ -331,6 +331,6 @@ theorem lRampAct_slab
     rw [Real.norm_eq_abs] at hb
     exact hb.trans (le_max_left Cs0 0)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

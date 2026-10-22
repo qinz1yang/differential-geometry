@@ -29,7 +29,6 @@ theorem exists_uniform_separation
   exact ⟨ε, hε, fun x hx y hy hlow hhigh => by
     simpa only [dist_eq_norm, Pi.sub_apply, Function.comp_apply] using hbound (x, y) ⟨⟨hx, hy⟩, hlow, hhigh⟩⟩
 
-
 private theorem exists_positive_projection_margin
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {v : ℝ → E} (hv : ContinuousOn v (Icc 0 2))

@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexSubdivFIX2
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 
-/-!
-# S-MY-FIX2 G3：revolve 模型的 **planar interface**（`IsPlanarInterface_FIX2`，S1–S4、S6–S8）
-
-`IsPlanarInterface_FIX2 f F T α` 是 `IsPreparedSheetComplex_FIX2` 去掉 S5（thickening `A`、`φ`、`h`）
-与两个 rev3 字段（`local_product`、`ambient_collar`）后剩下的 14 个字段
-（`IsPreparedSheetComplex_FIX2.toPlanarInterface` 证它确实是 notion 的前缀）。
-对 revolve 模型 `curve2_FIX2`，取 `T` = G3 的分层剖分 `R`（level 三角形 `g = 1/2`、`g = 3/4`
-是子复形）、`α = radialGrid_FIX`，14 个字段全证（`curve2_planar_interface_FIX2`），
-S6 的 `α(子复形)` 形是真的：`α '' |S| = {半径 1/2 与 3/4 的两个圆}`，非空。
-consumer：R12 总装的 `|vertexCollisionPairs T (f ∘ α)| ≥ 1`（card ≥ 1 情形的陈述对齐），
-因为 `(1/2) • V₁` 与 `(3/4) • V₁` 是 `R` 的顶点且 `F ∘ α` 把它们粘在一起。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,7 +20,6 @@ section Generic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- `IsPreparedSheetComplex_FIX2` 的前缀：S1–S4 与 S6–S8（不含 thickening 与 rev3 字段）。 -/
 structure IsPlanarInterface_FIX2 (f : C(closedDisk, M)) (F : ℂ → M)
     (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) : Prop where
   faces_finite : T.faces.Finite
@@ -60,7 +46,6 @@ structure IsPlanarInterface_FIX2 (f : C(closedDisk, M)) (F : ℂ → M)
     IsCollisionNodal_FIX2 (E := E) F z w
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- notion 的前缀：任意 prepared 数据给出 planar interface。 -/
 theorem IsPreparedSheetComplex_FIX2.toPlanarInterface {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
@@ -84,7 +69,6 @@ theorem IsPreparedSheetComplex_FIX2.toPlanarInterface {f : C(closedDisk, M)} {F 
 
 end Generic
 
-/-- `α '' (g = 1/2 或 3/4) = 闭盘内半径 1/2 或 3/4 的圆`。 -/
 theorem radialGrid_image_levelSet_FIX2 :
     radialGrid_FIX '' levelSet_FIX2 =
       {z : ℂ | z ∈ closedBall (0 : ℂ) 1 ∧ (‖z‖ = 1 / 2 ∨ ‖z‖ = 3 / 4)} := by
@@ -103,7 +87,6 @@ theorem radialGrid_image_levelSet_FIX2 :
                  · exact Or.inl (hg.trans h)
                  · exact Or.inr (hg.trans h), hzw⟩
 
-/-- `radialGrid` 对非负标量齐次。 -/
 theorem radialGrid_smul_FIX2 {c : ℝ} (hc : 0 < c) (z : ℂ) :
     radialGrid_FIX (c • z) = c • radialGrid_FIX z := by
   by_cases hz : z = 0
@@ -114,8 +97,6 @@ theorem radialGrid_smul_FIX2 {c : ℝ} (hc : 0 < c) (z : ℂ) :
   congr 1
   field_simp
 
-/-- **G3 主定理**：revolve 模型的 planar interface——存在 `T`（分层剖分）使 `IsPlanarInterface_FIX2` 成立，
-且 `|vertexCollisionPairs T (f ∘ α)| ≥ 1`（R12 总装 card ≥ 1 情形的陈述对齐）。 -/
 theorem curve2_planar_interface_FIX2 :
     ∃ (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (_ : Finite T.faces),
       IsPlanarInterface_FIX2 (E := EcR_FIX2) curve2Disk_FIX2 curve2_FIX2 T radialGrid_FIX ∧
@@ -136,7 +117,7 @@ theorem curve2_planar_interface_FIX2 :
   · refine ⟨{s | s ∈ R.faces ∧ convexHull ℝ (s : Set ℂ) ⊆ levelSet_FIX2},
       fun s hs => hs.1, ?_⟩
     rw [hlev, radialGrid_image_levelSet_FIX2, ← curve2_collision_set_FIX2]
-  · -- 顶点碰撞对：`(1/2) • V₁`、`(3/4) • V₁`
+  ·
     have hV1 : triV1_FIX ≠ 0 := by
       intro h
       have := congrArg Complex.re h

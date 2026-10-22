@@ -24,7 +24,6 @@ theorem exists_smooth_disk_reparametrization
   rw [A.symm_apply_apply]
   exact hA (ψ θ)
 
-
 theorem isExteriorSpanningDisk.comp_smooth_disk_reparametrization
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {W : Set M} {γ : freeLoop M} {u : C(closedDisk, M)}

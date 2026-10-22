@@ -3,20 +3,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Euclidean
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
-/-!
-# Ball volumes of the flat lattice torus (lane S-RHOBOUNDS, finding F-REG-1, G2)
-
-The covering map `torPi_FXC1 : ℝ³ → T³` preserves the Riemannian volume on every Borel set on which
-it is injective (`torVolume_image_eq_RHB`) and does not increase it on compact sets
-(`torVolume_image_le_RHB`).  With the Lebesgue volume of a coordinate box (`volume_box_RHB`):
-
-* `ballVolume_torMetric_ge_RHB`: for `0 < t ≤ r`, `0.9 r < L₀, L₁`, `0.9 t < L₂`:
-  `0.729 · t · r² ≤ vol B(p, r)` (a box of sides `0.9 r, 0.9 r, 0.9 t` injects and lies in the
-  ball);
-* `ballVolume_torMetric_toReal_le_slab_RHB`: `vol B(p, r) ≤ 4 r² L₂`;
-* `ballVolume_torMetric_toReal_le_total_RHB`: `vol B(p, r) ≤ L₀ L₁ L₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,13 +18,9 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-! ### Lebesgue volume of a coordinate box -/
-
-/-- The closed coordinate box of centre `x` and sides `s`. -/
 def torBox_RHB (x : E3) (s : Fin 3 → ℝ) : Set E3 :=
   {y : E3 | ∀ i, x i - s i / 2 ≤ y i ∧ y i ≤ x i + s i / 2}
 
-/-- The Lebesgue volume of a coordinate box of `ℝ³`. -/
 theorem volume_box_RHB (x : E3) (s : Fin 3 → ℝ) :
     (volume : Measure E3) (torBox_RHB x s) =
       ENNReal.ofReal (s 0) * ENNReal.ofReal (s 1) * ENNReal.ofReal (s 2) := by
@@ -51,7 +33,6 @@ theorem volume_box_RHB (x : E3) (s : Fin 3 → ℝ) :
   have e : ∀ i, x i + s i / 2 - (x i - s i / 2) = s i := fun i => by ring
   simp only [e]
 
-/-- The coordinate box is compact. -/
 theorem isCompact_torBox_RHB (x : E3) (s : Fin 3 → ℝ) : IsCompact (torBox_RHB x s) := by
   have h : torBox_RHB x s = (WithLp.toLp 2 : (Fin 3 → ℝ) → E3) ''
       Set.Icc (fun i => x i - s i / 2) (fun i => x i + s i / 2) := by
@@ -64,7 +45,6 @@ theorem isCompact_torBox_RHB (x : E3) (s : Fin 3 → ℝ) : IsCompact (torBox_RH
   rw [h]
   exact isCompact_Icc.image (PiLp.continuous_toLp 2 _)
 
-/-- The volume measure of `ℝ³` does not depend on the Borel structure used to build it. -/
 theorem volume_instance_irrel_RHB (m₁ m₂ : MeasurableSpace E3) (h₁ : @BorelSpace E3 _ m₁)
     (h₂ : @BorelSpace E3 _ m₂) (K : Set E3) :
     (@volume E3 (@measureSpaceOfInnerProductSpace E3 _ _ _ m₁ h₁)) K =
@@ -72,8 +52,6 @@ theorem volume_instance_irrel_RHB (m₁ m₂ : MeasurableSpace E3) (h₁ : @Bore
   have h : m₁ = m₂ := h₁.measurable_eq.trans h₂.measurable_eq.symm
   subst h
   rfl
-
-/-! ### The covering map and the Riemannian volume -/
 
 section Borel
 
@@ -135,15 +113,12 @@ private theorem torVolume_eq_aux_RHB (Λ : TorusPeriods_FXC1) {K : Set E3} (hK :
 
 end Borel
 
-/-- **The covering map does not increase the Riemannian volume of a compact set.** -/
 theorem torVolume_image_le_RHB (Λ : TorusPeriods_FXC1) {K : Set E3} (hK : IsCompact K) :
     riemannianVolumeMeasure 𝓘(ℝ, E3) (Tor_FXC1 Λ) (torMetric_FXC1 Λ) (torPi_FXC1 Λ '' K) ≤
       (volume : Measure E3) K :=
   (torVolume_le_aux_RHB Λ hK).trans (le_of_eq
     (volume_instance_irrel_RHB borelE3_RHB _ borelE3Borel_RHB _ K))
 
-/-- **The covering map preserves the Riemannian volume of a compact set on which it is
-injective.** -/
 theorem torVolume_image_eq_RHB (Λ : TorusPeriods_FXC1) {K : Set E3} (hK : IsCompact K)
     (hinj : InjOn (torPi_FXC1 Λ) K) :
     riemannianVolumeMeasure 𝓘(ℝ, E3) (Tor_FXC1 Λ) (torMetric_FXC1 Λ) (torPi_FXC1 Λ '' K) =
@@ -151,10 +126,6 @@ theorem torVolume_image_eq_RHB (Λ : TorusPeriods_FXC1) {K : Set E3} (hK : IsCom
   (torVolume_eq_aux_RHB Λ hK hinj).trans
     (volume_instance_irrel_RHB borelE3_RHB _ borelE3Borel_RHB _ K)
 
-/-! ### Balls of the torus -/
-
-/-- **A box that injects fills part of every large enough ball**: a closed coordinate box of
-sides `sᵢ < Lᵢ` and circumscribed radius `< r` has its volume below `vol B(π x, r)`. -/
 theorem ballVolume_torMetric_ge_box_RHB (Λ : TorusPeriods_FXC1) (x : E3) (s : Fin 3 → ℝ)
     (hs : ∀ i, 0 ≤ s i) (hsL : ∀ i, s i < Λ.L i) {r : ℝ} (hr0 : 0 < r)
     (hr : s 0 ^ 2 + s 1 ^ 2 + s 2 ^ 2 < 4 * r ^ 2) :
@@ -208,8 +179,6 @@ theorem ballVolume_torMetric_ge_box_RHB (Λ : TorusPeriods_FXC1) (x : E3) (s : F
         (torVolume_image_eq_RHB Λ (isCompact_torBox_RHB x s) hinj).symm
     _ ≤ ballVolume (torMetric_FXC1 Λ) (torPi_FXC1 Λ x) r := measure_mono hsub
 
-/-- **Lower ball-volume bound `0.729 · t · r²`** (a box of sides `0.9 r, 0.9 r, 0.9 t` with
-`t ≤ r`). -/
 theorem ballVolume_torMetric_ge_RHB (Λ : TorusPeriods_FXC1) (x : E3) {r t : ℝ} (hr : 0 < r)
     (ht : 0 < t) (htr : t ≤ r) (h0 : 9 / 10 * r < Λ.L 0) (h1 : 9 / 10 * r < Λ.L 1)
     (h2 : 9 / 10 * t < Λ.L 2) :
@@ -231,7 +200,6 @@ theorem ballVolume_torMetric_ge_RHB (Λ : TorusPeriods_FXC1) (x : E3) {r t : ℝ
     Matrix.tail_cons] at this
   nlinarith
 
-/-- **Total volume bound**: every ball of the torus has volume at most `L₀ L₁ L₂`. -/
 theorem ballVolume_torMetric_toReal_le_total_RHB (Λ : TorusPeriods_FXC1) (p : Tor_FXC1 Λ)
     (r : ℝ) :
     (ballVolume (torMetric_FXC1 Λ) p r).toReal ≤ Λ.L 0 * Λ.L 1 * Λ.L 2 := by
@@ -270,8 +238,6 @@ section Slab
 
 attribute [local instance] torMS_FXC1
 
-/-- **Slab volume bound**: `vol B(p, r) ≤ 4 r² L₂` (every point of the ball has a lift in the box of
-sides `2r, 2r, L₂` around a lift of the centre). -/
 theorem ballVolume_torMetric_toReal_le_slab_RHB (Λ : TorusPeriods_FXC1) (p : Tor_FXC1 Λ)
     {r : ℝ} (hr : 0 < r) :
     (ballVolume (torMetric_FXC1 Λ) p r).toReal ≤ 4 * r ^ 2 * Λ.L 2 := by

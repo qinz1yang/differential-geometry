@@ -150,7 +150,6 @@ def embeddedSliceChart (hS : IsEmbeddedSlice I d S) (p : S) :
     OpenPartialHomeomorph S (Fin d → ℝ) :=
   (sliceChartData hS p).toChart
 
-
 theorem mem_embeddedSliceChart_source (hS : IsEmbeddedSlice I d S) (p : S) :
     p ∈ (embeddedSliceChart hS p).source :=
   (sliceChartData hS p).mem_source

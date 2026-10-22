@@ -4,21 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportI
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
 
-/-!
-# T2B on the extended final boundary family, index-corrected (lane BDRY-IDX2)
-
-`eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2` is lane BCG-5's T2B
-`eventually_nonempty_boundaryPacketsBFR_BCG5` (same prefix, same tail, same ONE family
-`F : LocalPacketsOnBFR …`, same proof) for a sequence at the ratios
-`boundaryCounterexampleRatio δ₀ (n + 1)` — exactly the sequence BBR03 produces
-(`exists_boundary_counterexample_sequence_of_no_threshold`). The accepted statement takes the
-sequence at `boundaryCounterexampleRatio δ₀ n`; at `n = 0` that ratio is `0` and
-`NearlyCuspidalBoundary … 0` is empty, so its hypothesis cannot be supplied for any sequence.
-The two sequence-level suppliers are the index-corrected strict BSA06 row
-(`bsa06_row_eventually_strict_BDRY4_IDX`, lane BDRY-IDX) and the index-corrected final zero producer
-(`eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2`); BCP04.a stays at the index `n`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +11,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 
@@ -45,21 +30,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T2B on the extended final boundary family, index-corrected** (lane BDRY-IDX2): BCG-5's
-T2B for a sequence at `boundaryCounterexampleRatio δ₀ (n + 1)` (BBR03's sequence).
-Text of BCG-5: BCG-3's T2B v2 with
-`F : LocalPacketsOnBFR …` (new field `rank_le_two` on `{D > 10}`). Text of BCG-3:
-(review 51 P0-B, P0-C(i), Q5; ONE family).
-BCG-2's T2B with (1) the requested zero cap `εr < cap` chosen right after `ζ, cap`, before `T`, the
-sequence, the joint zero witness and `V`; (2) `∀ Lmax` after `∃ V, ∃ δ`; (3) ONE
-`F : LocalPacketsOnBF … vs ζ Λ' …` whose fields carry LFR07's residual on `F.circle`, LC84 disk
-packets and EGP05 sections on `F.edgeB`, and on `F.zero` LC62, X82, LC73 (`λ ≥ Λ'`) and
-`sec_ĝ ≥ -(1/60)² r_c⁻²` on `B_ĝ(c, 400 r_c)`; on the same tail T2B's ρ / ĝ / O clauses, BCP04.a at
-`n`, and about the same `F`: ranks on `{D > 5}`, consumer domains as `g`-balls, zero balls as
-`g`-balls, weak-edge locality for `edge` AND `edgeB`, and BZ-1's original-metric certificates
-(A6') `sec_g ≥ -(1/60)² r_c⁻²` on `B_g(c, 400 r_c)`; (I) `val '' B_ĝ(c, 400 r_c) = B_g(c, 400 r_c)`
-with the distances of `W`; (TD) the shell test domains inside `B(c, 11 r_c)`; (A3') LC62 for the
-points of `W` with `d_g(c, q) ≤ 10 r_c`. -/
 theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -122,14 +92,12 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x},
-              -- ranks on U₀ = {D > 5}
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
                 scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
                   @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
-              -- every per-centre consumer domain is an actual g-ball with the distances of W
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
@@ -139,14 +107,12 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
                 ∀ y ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                   ∀ z ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- the zero balls are actual g-balls of W
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               ∀ z (hz : z ∈ F.zero.centres),
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
-              -- weak-edge distance locality on the active edge domains
               (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -155,7 +121,6 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- weak-edge distance locality on the revised (active) edge domains
               (∀ j ∈ F.edgeB.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -164,23 +129,19 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- BZ-1: the original-metric zero certificates of the producer v2 on `F.zero`
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
-              -- (A6') enlarged zero curvature of the ORIGINAL metric
               (∀ c (hc : c ∈ F.zero.centres),
                 ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius),
                 SectionalBoundedBelowAt (g n) y
                   (-((1 / 60) ^ 2 * ((F.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
-              -- (I) `ĝ` is `g` on the enlarged zero balls
               (∀ c (hc : c ∈ F.zero.centres),
                 Subtype.val '' Metric.ball c (400 * (F.zero.zero c hc).radius) =
                   riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius) ∧
                 ∀ y ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
                   ∀ z ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- (TD) test domains inside `B(c, 11 r_c)`
               (∀ c (hc : c ∈ F.zero.centres), ∀ q, (F.zero.zero c hc).radius / 10 ≤ dist c q →
                 dist c q ≤ 10 * (F.zero.zero c hc).radius →
                 (∀ x ∈ @Metric.ball _ ((inducedMetricSpace ĝ).rescale (ρ q)⁻¹
@@ -192,13 +153,10 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
                       (inv_pos.mpr (F.zero.zero c hc).radius_pos)).rescale lam
                       hlam).toPseudoMetricSpace q ζ⁻¹,
                     x ∈ Metric.ball c (11 * (F.zero.zero c hc).radius)) ∧
-              -- (A3') LC62 for the points of `W`
               ∀ c (hc : c ∈ F.zero.centres), ∀ q : (W n).Carrier,
                 riemannianEDistOf (g n) c.val q ≤
                   ENNReal.ofReal (10 * (F.zero.zero c hc).radius) →
                 T / 20 ≤ (F.zero.zero c hc).radius / ρ q) := by
-  -- `obtain`/`rintro` would re-check the (large) goal in every `cases` motive: destructure every
-  -- supplier by `Exists.elim` and projections instead
   refine eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2.elim fun δZ hZ => ?_
   refine (bsa06_row_eventually_strict_BDRY4_IDX.{0}).elim fun δR hR => ?_
   refine (exists_interior_chartFamilyEABR_BCG5 K (by omega) A).elim fun a₂ k1 => ?_
@@ -229,13 +187,11 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
   refine ⟨bd₀, k10.1, fun b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs => ?_⟩
   refine (k10.2 b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs).elim fun b₀ k11 => ?_
   refine ⟨b₀, k11.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hβζ hζone hcap => ?_⟩
-  -- the requested cap enters the zero producer before the joint witness and `V`
   refine (hZ.2 K hK A hA hβ1 hβ11 hβζ hζone hcap).elim fun εr z1 => ?_
   refine z1.elim fun δ' z2 => ?_
   refine z2.elim fun Λ' z3 => ?_
   refine ⟨εr, δ', Λ', z3.1, z3.2.1, z3.2.2.1, z3.2.2.2.1, z3.2.2.2.2.1, fun T hT hTΛ e he he1 δ₀
     hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
-  -- ONE completion at cut height `4` for every `n`, before `V`
   have hT1 := fun n => exists_interior_completion_cut_BDRY1 (W n) (g n) (a := 4) (by norm_num)
   let ĝ := fun n => (hT1 n).choose
   let O := fun n => (hT1 n).choose_spec.choose
@@ -249,14 +205,11 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
       ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
         (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x :=
     fun n x hx => heqO n x (hKO n hx)
-  -- the ORIGINAL scale (strict BSA05 / BSA06)
   refine (hR.2 hδ₀ (hδ₀S.trans (min_le_right _ _)) K (by omega) A hA W g B hcoll hder hΛ hw
     (hww.trans_le (min_le_right _ _))).elim fun ρ hρ => ?_
-  -- the certified zero family on the completion (BZ-1's producer v2)
   refine (z3.2.2.2.2.2 hT hTΛ he he1 hΛ hw hwc hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder
     ĝ hcomp heq4 hle).elim fun V v1 => ?_
   refine v1.2.elim fun δ v2 => ?_
-  -- `Lmax` after `V`: `V` comes from the zero producer alone; the chart binding takes `Lmax` now
   refine ⟨V, v1.1, δ, v2.1, v2.2.1, fun Lmax _ => ?_⟩
   refine (k11.2 β hβ2 hβ1 hβ1b hβ3 Lmax).elim fun L₀ l1 => ?_
   have hbind := l1.2
@@ -264,10 +217,8 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
   have hβi1 : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
   have hbi : 0 < b⁻¹ := inv_pos.mpr hb
   have hb'i : 0 < b'⁻¹ := inv_pos.mpr hb'pos
-  -- no `set` here: abstracting a subterm of the (large) goal times out
   have hCb0 : 0 ≤ 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by positivity
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  -- `filter_upwards` would `dsimp` the (large) goal: combine the tail facts by hand instead
   have hev := hρ.1.and ((hρ.2 (β 1 ^ 3 / 2000) (by positivity)).and (v2.2.2.and
     ((hnR.eventually_ge_atTop (8 * max L₀ Lmax)).and ((hnR.eventually_ge_atTop (2300 * Δ)).and
     ((hnR.eventually_ge_atTop 16).and
@@ -310,7 +261,6 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
         ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x := fun x hx =>
     lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 20)).mpr
       (by norm_num : (5 : ℝ) < 20)) hx
-  -- the family of the regionalised kernel on `(W°, ĝ)`
   refine (hbind (max L₀ Lmax) (le_max_left _ _) (le_max_right _ _) (W n) (g n) (ĝ n)
     (hcomp n) (heq4 n) (hle n) (ρ n) hρpos hsm hlip (fun p => (hlc p).1) (n : ℝ)
     (by linarith only [h8]) (by linarith only [h2300]) h16
@@ -319,7 +269,6 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
   refine e1.elim fun L e2 => ?_
   refine e2.1.elim fun hAd => ?_
   refine e2.2.2.2.2.elim fun edgeB e3 => ?_
-  -- the zero family for THIS scale
   refine (hzn (ρ n) hρpos hsm.continuous (fun p => (hlc' p).2) hcn').elim fun N y1 => ?_
   refine y1.elim fun C y2 => ?_
   refine y2.elim fun mN y3 => ?_

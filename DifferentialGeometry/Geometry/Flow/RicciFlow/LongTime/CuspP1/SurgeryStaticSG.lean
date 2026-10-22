@@ -1,39 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowBuild
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryKernelHistory
 
-/-!
-# 手术时刻的 static identification（IMS07 / IAU02 的 Lean 落点，G1，S-A14-SURGERY）
-
-`exists_smoothWindow_CPD7`（`ExteriorWindowBuild.lean`）把有限个 `PersistentModelPatch`
-（`cores.static_patches`）粘成一个窗口：固定 history `N`、stage 区间 `[Fs, Ls]`、开时间集 `J`
-（`τ₀ ∈ J`，`τ₀` 可以是 event 时刻）、`z i : ℝ × model → D`，其中
-`D = backwardSurvivorDomain Fs Ls`（`stage Ls` 的开子集，与 `t` 无关）。本文件把它改写成
-IMS07 需要的 "同一个 `D` 开嵌入到每个 `postStage t`" 的形状：
-
-* `windowEmbed_SG`：`ι_t : D → (postStage t).Carrier`，`ι_t = (stage/slice 恒等) ∘ Φ_{active t}`；
-* `windowEmbed_isOpenEmbedding_SG` / `_contMDiff_SG` / `_isLocalDiffeomorph_SG`；
-* `exists_partialDiffeomorph_of_open_embeddings_SG`：两个开嵌入给出 `PartialDiffeomorph ψ`，
-  `ψ ∘ f = g`，`source = range f`，`target = range g`；
-* `exists_static_identification_SG`：主定理（`ι_t (z i (t, y)) = cores.map i t y`，
-  `ψ_{t₁ t₂}`；事件时刻 `t₀` 两侧 `postStage` 的类型不同，`ψ` 正是跨 event 的 identification）。
-
-度量方面只有 `windowEmbed_metric_crossing_SG`（事件处的等距，直接来自
-`backwardSurvivorMap_metric_crossing`）；t 方向的连续性不在本文件。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u v w
 
 section Generic
 
-/-- 两个（光滑、单射的）local diffeomorphism `f : X → M`、`g : X → N` 给出
-`M ⊃ range f` 到 `N ⊃ range g` 的 `PartialDiffeomorph ψ`，`ψ ∘ f = g`。 -/
 theorem exists_partialDiffeomorph_of_open_embeddings_SG
     {X : Type u} {M : Type v} {N : Type w}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [Nonempty X]
@@ -91,8 +69,6 @@ section Window
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- 窗口里的开嵌入 `ι_t : D → (postStage t).Carrier`：`D = backwardSurvivorDomain Fs Ls`
-（与 `t` 无关），`ι_t = (stage active t = postStage t 的恒等) ∘ Φ_{active t}`。 -/
 def windowEmbed_SG (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -138,7 +114,6 @@ theorem windowEmbed_contMDiff_SG (t : ℝ) (ht : t ∈ J) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) :=
   (windowEmbed_isLocalDiffeomorph_SG T N Fs Ls hFL J hJh hst t ht).contMDiff
 
-/-- `ι_t` 把窗口里的点族 `z (t, y)` 送到实际的 `m t y`（`m = cores.map i`）。 -/
 theorem windowEmbed_agrees_SG {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ}
     (m : ∀ t : ℝ, T₀ ≤ t → H.Carrier → (postStage T t).Carrier) {U : Set H.Carrier}
     (D : LocalDatum_CPD6 T T₀ m N J U Fs Ls hFL) (t : ℝ) (ht : t ∈ J) (y : H.Carrier)
@@ -146,10 +121,6 @@ theorem windowEmbed_agrees_SG {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ}
     windowEmbed_SG T N Fs Ls hFL J hJh hst t ht (D.z (t, y)) = m t (D.hJ t ht).1 y :=
   carrierHomeo_eq_of_heq_CPD2 _ _ _ (D.agrees t ht y hy)
 
-/-- 任意两个窗口时刻 `t₁ t₂ ∈ J`：`ι_{t₁}`、`ι_{t₂}` 给出 `postStage t₁ ⊃ range ι_{t₁}` 到
-`postStage t₂ ⊃ range ι_{t₂}` 的 `PartialDiffeomorph ψ`（`D` 非空时），`ψ ∘ ι_{t₁} = ι_{t₂}`。
-跨 event（`t₁ < t₀ ≤ t₂`）时两个 `postStage` 是不同的 3-流形，`ψ` 就是 "unscathed 区域" 上的
-static identification。 -/
 theorem exists_window_partialDiffeomorph_SG
     (hD : Nonempty ((T.history N).backwardSurvivorDomain Fs Ls hFL))
     (t₁ t₂ : ℝ) (h₁ : t₁ ∈ J) (h₂ : t₂ ∈ J) :
@@ -168,14 +139,8 @@ end Window
 
 section Main
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- **手术时刻的 static identification（G1 主定理）。** 对任意 `τ₀ > cores.start`（`τ₀` 可以是
-event 时刻）与 `domain i τ₀` 里的紧集族 `S i`，存在 history `N`、stage 区间 `[Fs, Ls]`、开的
-OrdConnected 时间集 `J ∋ τ₀`、开集 `U i ⊇ S i`、光滑点族 `z i : J × U i → D`
-（`D = backwardSurvivorDomain Fs Ls`，与 `t` 无关），使得对每个 `t ∈ J`：
-`ι_t : D → postStage t` 是光滑开嵌入，`ι_t (z i (t, y)) = cores.map i t y`（`y ∈ U i`），并且
-`D` 非空时任意 `t₁ t₂ ∈ J` 之间有 `PartialDiffeomorph ψ`，`ψ ∘ ι_{t₁} = ι_{t₂}`。 -/
 theorem exists_static_identification_SG (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
     (hτ₀ : cores.start < τ₀) (S : ∀ i, Set (cores.model i).Carrier)
     (hS : ∀ i, IsCompact (S i)) (hdom : ∀ i, S i ⊆ cores.domain i τ₀) :
@@ -217,8 +182,6 @@ theorem exists_static_identification_SG (cores : PersistentHyperbolicCores F K) 
   · intro hD t₁ t₂ h₁ h₂
     exact exists_window_partialDiffeomorph_SG F.observation N Fs Ls hFL J hJh hst hD t₁ t₂ h₁ h₂
 
-/-- consumer（G2 的 `hinj` 的原料）：窗口点族在每个固定时刻 `t ∈ J` 于 `U i` 上单射：
-`ι_t` 单射 + `ι_t ∘ z = cores.map i t` + `cores.embedding`。 -/
 theorem windowPoint_injOn_SG (cores : PersistentHyperbolicCores F K) (i : Fin cores.count)
     (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
     (J : Set ℝ) (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (F.observation.history N).horizon)
@@ -239,7 +202,6 @@ theorem windowPoint_injOn_SG (cores : PersistentHyperbolicCores F K) (i : Fin co
   exact congrArg Subtype.val ((cores.embedding i t hts).isEmbedding.injective
     (a₁ := ⟨y, hUd hy⟩) (a₂ := ⟨y', hUd hy'⟩) h1)
 
-/-- consumer（使用 `exists_static_identification_SG` 的结论）：窗口点族在 `U i` 上逐时刻单射。 -/
 theorem exists_static_identification_injOn_SG (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
     (hτ₀ : cores.start < τ₀) (S : ∀ i, Set (cores.model i).Carrier)
     (hS : ∀ i, IsCompact (S i)) (hdom : ∀ i, S i ⊆ cores.domain i τ₀) :
@@ -258,4 +220,4 @@ theorem exists_static_identification_injOn_SG (cores : PersistentHyperbolicCores
 
 end Main
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

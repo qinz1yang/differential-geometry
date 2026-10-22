@@ -340,10 +340,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The literal slit filling returned by `exists_actual_branch_slit_filling`
-has exactly the original source-patch area. The same disk, source chart,
-straightening and metric are retained. No differentiability at the center of
-the straightening or membership in its declared partial domains is needed. -/
 theorem riemannianDiskArea_actual_branch_slit_filling
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u d : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
@@ -457,8 +453,6 @@ theorem riemannianDiskArea_actual_branch_slit_filling
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- One call to the actual slit-filling producer, retaining every returned
-map, trace, range and Lipschitz property, now with both exact area equalities. -/
 theorem exists_actual_branch_slit_filling_same_area
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤

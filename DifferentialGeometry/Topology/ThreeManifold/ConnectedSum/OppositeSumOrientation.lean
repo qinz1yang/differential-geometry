@@ -181,7 +181,6 @@ theorem reflectDiffeomorph_preservesOrientation :
   exact Diffeomorph.preservesOrientation_of_eq_at F (S.orientation.opposite) S'.orientation
     (IL x) hpoint
 
-
 theorem connectedSumOpposite_holds : connectedSumOpposite.{u} := fun X Y => by
   have e₀ : ClosedOrientedManifold.OrientedDiffeomorph
       (connectedSum X Y).opposite.toClosedOrientedManifold

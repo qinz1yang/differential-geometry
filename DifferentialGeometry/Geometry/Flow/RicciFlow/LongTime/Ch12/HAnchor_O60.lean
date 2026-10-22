@@ -2,34 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.AnchorCore_O60
 
 set_option autoImplicit false
 
-/-! # CH12-O60 G2: `hanchor_O60 : anchor_shape_O46` (old core = B', new patch = min-count limit)
-
-`[FROZEN] CH12-O60` (scratch/FrozenO60.lean).  Case split at the radius `(α i t₂)⁻¹/2 → ∞`:
-* old core (`q bp ∈ mold i t₂ '' B((α i t₂)⁻¹/2)`): `old_case_levels_O60` (B': old GOOD maps +
-  old-core rigidity + `core_anchor_O60`);
-* new patch (contradiction): a bad sequence `(t m, q m)` outside the old cores escapes every old
-  core (radii `→ ∞`); `hNewLim` gives a limit `H'` with an ESC w-thick regular-slice sequence `S'`
-  and convergence maps `ψ m`; `hMIN` gives `count H ≤ count H'`; S1 v3 (`hHG06`) gives `H ≅ H'`;
-  `ψ I ∘ e` (`good_transport_O60`) is an anchor of `q (σ I)` — contradiction.
-`anchor_of_levels_O60` assembles `βw`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G2: `hanchor_O60 : anchor_shape_O46` (body verbatim). -/
 theorem hanchor_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
@@ -130,7 +118,6 @@ theorem hanchor_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (lt_of_lt_of_le hRO (le_max_left _ _)) (fun n₀ => ?_)
   obtain ⟨TO, hTO1, hTO⟩ := hOld n₀
   by_contra hfail
-  -- a bad admissible map at every late time
   have hbad : ∀ m : ℕ, ∃ t₂ : ℝ, max TO (m : ℝ) ≤ t₂ ∧
       ∃ (q : H.Carrier → (postStage F.observation t₂).Carrier) (R'' : ℝ), max RO RN ≤ R'' ∧
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
@@ -153,7 +140,6 @@ theorem hanchor_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
     by_contra hq'
     exact hm ⟨t₂, ht₂, q, R'', hR, hq, hinj, herr, hq'⟩
   choose t ht q R hR hq hinj herr hno using hbad
-  -- bad maps are not in an old core (old-core case = `old_case_levels_O60`)
   have hnotold : ∀ m (i : Fin old) (hi : sold i ≤ t m), q m H.basepoint ∉
       mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ((α i (t m))⁻¹ / 2) := by
     rintro m i hi ⟨z, hz, hzq⟩
@@ -163,7 +149,6 @@ theorem hanchor_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (min_le_left _ _)) i hi z hz hzq)
   have htend : Tendsto t atTop atTop :=
     tendsto_atTop_mono (fun m => (le_max_right _ _).trans (ht m)) tendsto_natCast_atTop_atTop
-  -- hence they escape every old core (radii `(α i (t m))⁻¹ / 2 → ∞`)
   have hesc : ∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
       q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ := by
     intro i ρ
@@ -178,7 +163,6 @@ theorem hanchor_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
       rwa [one_div, inv_inv] at this
     have := le_abs_self ρ
     linarith
-  -- new patch: the limit, min count, S1 v3 rigidity
   obtain ⟨σ, -, H', S', hW', hconv', hESC', ψ, hψbp, hψconv, U, f, hball, hfs, hfemb, hferr⟩ :=
     hNew t htend q (fun m => ⟨R m, (le_max_right _ _).trans (hR m), hq m, hinj m,
       fun k'' hk p hp => (herr m k'' (hk.trans (le_max_right _ _)) p hp).trans_le
@@ -198,4 +182,4 @@ theorem hanchor_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hno (σ I) ⟨fun x => ψ I (e x), U', e.symm H'.basepoint, hU', hφs, hφemb, hφerr,
     by simp [hψbp I]⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TowerFinitePrefixes
 
-namespace GC.Surgery
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 set_option autoImplicit false
 universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -51,4 +51,4 @@ theorem no_event_strictly_after_empty (T : ObservationTower P g)
   intro he
   exact (not_lt_of_ge (T.empty_no_later_events a ha t he)) hat
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

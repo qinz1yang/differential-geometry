@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem bernstein_scaled_coefficient_step
     (m : ℕ) (A α ρ : ℝ) (hA : 0 ≤ A) (hα : 0 ≤ α) (hρ : 0 < ρ) :
@@ -282,4 +282,4 @@ theorem iteratedDs_curvature_bernstein_bound_of_normSq_le_div
   ring
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

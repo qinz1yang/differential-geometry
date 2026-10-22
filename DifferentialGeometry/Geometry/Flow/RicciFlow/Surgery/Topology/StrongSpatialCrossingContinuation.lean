@@ -6,10 +6,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -111,6 +111,6 @@ theorem spatialCrossingContinuation_of_strongSpatialCrossingContinuation
       ⟨hη.1, hη.2.1, hη.2.2.1, fun y t g₁ g₂ g₃ g₄ g₅ g₆ g₇ =>
         (hη.2.2.2 y t g₁ g₂ g₃ g₄ g₅ g₆ g₇).imp fun _ hW => hW.1⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

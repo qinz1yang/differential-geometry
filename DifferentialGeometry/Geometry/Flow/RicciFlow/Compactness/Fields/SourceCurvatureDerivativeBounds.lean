@@ -3,14 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH

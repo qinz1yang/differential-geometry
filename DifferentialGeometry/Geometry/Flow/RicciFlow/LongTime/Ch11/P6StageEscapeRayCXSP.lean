@@ -6,30 +6,16 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：实际原 stage escape 数据组装 scalar-blowup ray
-
-每条新段连接本 stage 的 anchor 与本次 scalar-escape 点 z。
-原 p 到旧坏点的段不参与本构造。
-紧 stage 的 finite-edist component 生产真实 minimizing segment，允许退化长度零。
-公共 Curves:355 生产 ray；公共 Scalar:172 从 inverse convergence
-生产逐点 scalar 收敛。
-同 Awork 的整段包含由 anchor-seed 距离、ell -> rho 和明确 fit margin 证明。
-最后调用 P6StageScalarRay 的 IVT/canonical-radius 论证，不索取 Good/Dt/gradient。
-所有几何都在原 history 的实际查询 stage 上，包括 birth/horizon。
-Awork 为本次 TimeCore 与 seed-volume 参数；没有查询或扩大 kappa window。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -75,10 +61,8 @@ private theorem stage_segment_of_finite_edist_CXSP
     subst len
     exact ⟨γ, hzero, hend, hsmooth, hmin⟩
 
-/-- 实际 first-level metric convergence 与新 escape 点生产 scalar-blowup ray；
-完整段的 Awork footprint 由明确 anchor/radius margin 实证。 -/
 theorem exists_stage_escape_scalar_ray_CXSP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
@@ -267,6 +251,6 @@ theorem exists_stage_escape_scalar_ray_CXSP
     (fun n => hmin (φ n)) (hφ.tendsto_atTop.eventually hsegment)
     (hhigh'.comp hφ.tendsto_atTop) (fun v => metricScalarAt Pl.metric (ray v)) hlimit
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitDerivativeCutoff
 
-/-!
-# `abs_derivWithin_scalar_le_of_survivor_maps_of_lt` 的局部化副本（O-CH11-P6D G1，后缀 `_P6L`）
-
-原定理：`ObservedHistory.abs_derivWithin_scalar_le_of_survivor_maps_of_lt`
-（`ST/TracedRegionAncientLimitDerivativeCutoff.lean:19`）。
-
-**唯一改动**：全局时间导数前提 `hstage`（`∀ v < t₀`, 非 event, `∀ p : (H.stageAt v).Carrier`）换成
-**survivor 点形**：只在 `f ⟨H.activeStage v, _, _⟩ z`（`a ≤ v ≤ t`、`z : W`）上要
-`|∂ₜ⁻ R| ≤ C R²`。原证明只在 `f j z` 一点求值（[V] 原文 `hstage v hst₀ hreg' (f j z) hqz`），
-证明体照抄，使用点补 `hav` / `hvt`（原证明已构造）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,15 +8,14 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- `abs_derivWithin_scalar_le_of_survivor_maps_of_lt` 的局部化：`hstage` 只在 survivor 点上要求。 -/
 theorem abs_derivWithin_scalar_le_of_survivor_maps_of_lt_P6L (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {R θ t₀ q qD C : ℝ} (hR : 0 < R) (hC : 0 ≤ C)
     (hqD : q ≤ R * qD) {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
@@ -92,12 +79,11 @@ theorem abs_derivWithin_scalar_le_of_survivor_maps_of_lt_P6L (H : ObservedHistor
     have h1 : R * qD < R * metricScalarAt (h s) z := mul_lt_mul_of_pos_left hz hR
     rw [hRz, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
     exact hqD.trans_lt h1
-  -- 局部化：导数界只在 survivor 点 `f j z` 取
   exact abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
     (hstage v hst₀ hreg' hav hvt z hqz)
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

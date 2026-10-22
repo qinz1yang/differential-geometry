@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.ChartFrame
+
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -10,13 +11,11 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,7 +34,7 @@ theorem chartLieDerivMetricMatrix_eq_lieDerivMetric_chartFrame
         lieDerivMetric (I := I) g W x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) :=
-  DifferentialGeometry.PDE.DeTurck.chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis
+  DifferentialGeometry.RicciFlow.DeTurck.chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis
     (I := I) g W α i j
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -152,5 +151,4 @@ theorem lieDerivMetric_pairing_contMDiff
   exact (h_pair_on_chart b₀ hb₀_chartSource).contMDiffAt h_chart_nhd
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

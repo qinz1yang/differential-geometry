@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WBAdaptStarP6WA2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomyLateCg_P6LS3
 
-/-!
-# 切片二分的局部化孪生：去 `hqR`，SLT 支 Dt 进 U 侧（O-CH11-SLICEDICH G1，后缀 `_P6SD`）
-
-J10 残余（DEPTH4C / DEPTH3 更正）：DEPTH3 hbcadC producer 吃 `hslabK`（全局 Dt，阈值 `Q n`）+
-`hqR : max(n+1, Q n) ≤ R n`，源头 = `slice_dichotomy_late_Cg_window_P6LS3`（P6LS3:130）的 `hslab` / `hder`
-（阈值 `qcan`）+ `qcan ≤ Cg·Rn`。G0 逐行清单（state-O-CH11-SLICEDICH）：
-* D1（P6LS3:102/:112–113）SLT 支前 slab trace Dt ⇒ guarded ShortSLT 缩到 guard 深度（L1）+ U 侧合取；
-* D2（:114）SLT 支同 slab Dt ⇒ U 侧合取（与梯度同形，producer = hgood 时间分量 + hclosC）；
-* D3（:266）CWP 支 Dt（阈值 `qcan`，约束只有 `qcan ≤ Cbirth·scale`）⇒ 原样保留，与 `Rn` 脱钩；
-* D4（:157）`qcan ≤ Cg·Rn` ⇒ 删。
-本文件：
-* L1 `slice_scalar_bound_of_not_capWindowPoint_window_local_star_P6SD`（PROVED，无 binder）：
-  SLTPROD G2 slice 孪生（P6SP:50）去 `hWBloc`、guard 固定 `c⋆`，由
-  `hWBlocStar_of_shortSLT_guarded_P6WA2` 付。
-* L2 `slice_dichotomy_late_Cg_window_local_P6SD`（PROVED，无 binder）：P6LS3:130 孪生，无 `qcan ≤ Cg·Rn`，
-  U 侧多 D2 / D1 两合取（阈值 `Cg·Rn`）。
-* consumer `example`：原前提（全局 Dt + `qcan ≤ Cg·Rn`）⇒ D1 / D2 合取（孪生前提不强于原定理）。
-不声称 J10 已去：D1 合取的 producer 需要 U 点短深度跨 surgery 的 stay（G2 的 `hstaySlC`）。
-生成器 `build-logs/scratch/O-CH11-SLICEDICH/gen/gen1.py`（从 tracked P6SP / P6LS3 逐字切片 + assert 替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,20 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **L1 单切片 SLT star 孪生（`_P6SD`，PROVED，无 binder）**：SLTPROD G2
-`slice_scalar_bound_of_not_capWindowPoint_window_local_P6SP`（P6SP:50）的陈述去掉 `hWBloc` binder，
-`∃ … c` 去掉、前 slab guard 右端固定为 `c⋆ = 1/(2·max(Ctime, 1))`；由 WBADAPT G3
-`hWBlocStar_of_shortSLT_guarded_P6WA2`（PROVED，guarded ShortSLT，`θ = Bw = 1/2`）支付。
-D1（前 slab trace Dt）只在 guard 深度 `c⋆/max(q, R(v, z))` 内要；D2（同 slab Dt）为 U 形 `q` 阈值槽。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_star_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -140,15 +114,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
 
-/-- **L2 切片二分局部孪生（`_P6SD`，PROVED，无 binder）**：`slice_dichotomy_late_Cg_window_P6LS3`
-（P6LS3:130）逐字，改动三处：
-1. 删 `qcan ≤ Cg * Rn`（hqR）：原证明只在 :259（`0 < q`）与 :262（`qd ≤ q`，把 `qcan` 阈值全局 Dt 降到
-   `q = Cg·Rn`）用它；现 `0 < q` ⇐ `mul_pos hCg hRn`，SLT 支 Dt 直接在阈值 `q` 上要。
-2. 非 CWP 分支换 L1 star 孪生（guarded ShortSLT）；SLT 支的 Dt 从全局 `hslab` / `hder` 移进 U 侧合取（与
-   witness / 梯度 / 区域 κ 同位置、同阈值 `Cg·Rn`）：D2 同 slab Dt（`Rad` 球 × 窗口）、D1 前 slab trace Dt
-   （guard `(v − v')·max(Cg·Rn, R(v, z)) ≤ c⋆`，`c⋆ = 1/(2·max(Ctime, 1))`）。
-3. `hslab` / `hder`（阈值 `qcan`，全局形）只喂 CWP 分支 `capWindow_branch_late_P6L3`，后者只约束
-   `qcan ≤ Cbirth·scale`——与 `Rn` 脱钩（cap 输入，(α′) / HNOT 前缀 Dt 形）。 -/
 theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
     (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -312,48 +277,4 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_P6SD
       (hacc.trans (min_le_right _ _)) recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow hbirth
       j hslab v hv1 hv2 hder w hcw
 
-/-- **consumer（`_P6SD`）**：L2 孪生 ⇒ 原 `slice_dichotomy_late_Cg_window_P6LS3` 的单实例用法——原前提
-（全局 `hslab` / `hder` 于 `qcan` + `qcan ≤ Cg·Rn`）给出 U 侧 D1 / D2 合取（`eventSlabsDerivative_prefixAt`
-+ `qcan ≤ Cg·Rn < R`），故孪生的前提不强于原定理（健全性方向）。 -/
-example {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    (Cg : ℝ) (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
-    {η₃ Lc : ℝ} (hη₃ : 0 < η₃) (hLc : 0 < Lc) (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
-    (qcan Rn v : ℝ) (hqR : qcan ≤ Cg * Rn)
-    (hslab : K.EventSlabsDerivative Ctime qcan j.castSucc)
-    (hder : (K.toHistory.event j).incoming.DerivativeBoundBefore Ctime qcan v)
-    (w : (K.stage j.castSucc).Carrier) (Rad Bw : ℝ) :
-    (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
-          (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
-      ∀ v' ∈ Ioo (K.time j.castSucc) v,
-      v - Bw / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
-      Cg * Rn < (K.toHistory.event j).incoming.flow.scalar v' x →
-      |derivWithin (fun s => (K.toHistory.event j).incoming.flow.scalar s x) (Iic v') v'| ≤
-        Ctime * (K.toHistory.event j).incoming.flow.scalar v' x ^ 2) ∧
-    (∀ i : Fin (K.prefixAt j.castSucc).eventCount,
-      ∀ (first : Fin ((K.prefixAt j.castSucc).eventCount + 1)) (hf : first ≤ i.castSucc),
-      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
-          (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
-      ∀ Btr : BackwardPointTrace (K.prefixAt j.castSucc).toHistory first
-        (Fin.last (K.prefixAt j.castSucc).eventCount) (Fin.le_last first) z,
-      ∀ v' ∈ Ioo ((K.prefixAt j.castSucc).time i.castSucc)
-        ((K.prefixAt j.castSucc).time i.succ),
-      v - Bw / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
-      (v - v') * max (Cg * Rn) ((K.toHistory.event j).incoming.flow.scalar v z) ≤
-        1 / (2 * max (Ctime : ℝ) 1) →
-      Cg * Rn < ((K.prefixAt j.castSucc).toHistory.event i).incoming.flow.scalar v'
-        (Btr.point i.castSucc hf (Fin.le_last _)) →
-      |derivWithin (fun s =>
-          ((K.prefixAt j.castSucc).toHistory.event i).incoming.flow.scalar s
-            (Btr.point i.castSucc hf (Fin.le_last _))) (Iic v') v'| ≤
-        Ctime * ((K.prefixAt j.castSucc).toHistory.event i).incoming.flow.scalar v'
-          (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2) ∧
-    ∃ Cbirth : ℝ, 0 < Cbirth := by
-  have hslabP := K.eventSlabsDerivative_prefixAt j.castSucc (fun i hi => hslab i hi)
-  refine ⟨fun x _ v' hv' _ hR => hder x v' hv' (lt_of_le_of_lt hqR hR),
-    fun i first hf z _ Btr v' hv' _ _ hR =>
-      hslabP i (Fin.castSucc_lt_last i) _ v' hv' (lt_of_le_of_lt hqR hR), ?_⟩
-  obtain ⟨Cbirth, hCbirth, -⟩ := RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_P6SD.{u}
-    hεle κ C1 C2 hκ Ctime Cgrad Cg hCg hphi hη₃ hLc
-  exact ⟨Cbirth, hCbirth⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

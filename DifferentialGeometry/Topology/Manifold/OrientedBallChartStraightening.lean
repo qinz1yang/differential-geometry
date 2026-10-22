@@ -12,7 +12,7 @@ open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -491,11 +491,11 @@ theorem orientedBallChartStraighteningAwayFromCompact_hypotheses_satisfiable {U 
   ⟨b, ∅, isCompact_empty, by simp, by simp,
     orientedBallChartIsotopicAwayFromCompact_self b ∅⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem isotopyPreservesOrientation_satisfiable {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
@@ -521,4 +521,4 @@ theorem isotopyPreservesOrientation_of_eqOn_compl_of_isCompact {U : Type u} [Top
   refine Diffeomorph.preservesOrientation_of_eventuallyEq_id (x₀ := x) (J t) ?_
   exact Filter.eventuallyEq_of_mem hmem fun y hy => hfix t hy
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

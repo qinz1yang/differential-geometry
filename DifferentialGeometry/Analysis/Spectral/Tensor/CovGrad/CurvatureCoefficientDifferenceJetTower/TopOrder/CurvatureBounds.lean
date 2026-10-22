@@ -17,7 +17,6 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -28,7 +27,7 @@ namespace Spectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
   (gFibreOpBound ccTensorBilinSymm ccTensorBilin ccTensorBilin_apply ccTensorModel
     ccTensorMultilinear ccTensorBilinSymm_contMDiff ccTensorBilinSymm_apply ccTensorBilinSymm_symm)
@@ -51,8 +50,6 @@ end CurvatureCoefficientDifferenceJetTower
 open CurvatureCoefficientDifferenceJetTower
 
 section TopOrderSeparatedRungSlotInsert
-
-
 
 namespace CurvatureCoefficientDifferenceJetTower
 
@@ -816,8 +813,6 @@ end TopOrderSeparatedRungSlotInsert
 
 section TopOrderSeparatedRungLoweringSplit
 
-
-
 theorem riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_topOrderSeparated_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
@@ -1164,8 +1159,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_topOrd
 end TopOrderSeparatedRungLoweringSplit
 
 section TopOrderSeparatedRungCurvCoeff
-
-
 
 namespace CurvatureCoefficientDifferenceJetTower
 
@@ -1528,8 +1521,6 @@ theorem exists_ricciOrderZeroCurvCoeff_sub_top_order_split
 end TopOrderSeparatedRungCurvCoeff
 
 section TopOrderSeparatedRungRiemannCoeff
-
-
 
 private lemma ts_two_mul_add_mul_factor (a b x : ℝ) :
     2 * (a * x) + 2 * (b * x) = (2 * a + 2 * b) * x := by

@@ -16,11 +16,9 @@ import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Topology.VectorBundle.Riemannian
-
 import Mathlib.Topology.Compactness.Compact
 import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SpeedDerivative
-
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -1062,7 +1060,6 @@ theorem halfSq_deriv_length [PseudoMetricSpace M]
   have hd := dist_deriv_of_length (I := I) g γ f L hf hL hγ hfc hfixL hUnit hdist
   have hsq := (hd.pow 2).const_mul (1 / 2 : ℝ)
   simpa [hdist0, pow_two, mul_assoc, mul_left_comm, mul_comm] using hsq
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

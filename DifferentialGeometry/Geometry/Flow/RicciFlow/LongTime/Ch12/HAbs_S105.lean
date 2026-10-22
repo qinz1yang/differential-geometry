@@ -1,32 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapWindowTransfer_S105
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileHypotheses
 
-/-!
-# CH12-S105, group 2 (history level): `hAbs` (S95 binder form), constants, birth shift; RFC-b reduction
-
-* `hAbs_S105`: the absorption clause `hAbs` of `located_barrier_of_noCAP_S95`, for an arbitrary
-  predicate `CAPat`, from the event-level `cap_of_lowscalar_S105` and the glue clause `hglue`
-  (window point + age clause for the centre `c i hW` of event `i` ⇒ `CAPat i`; for the S64 CAP clause
-  it is the trace-point glue, which only has to produce a trace `B` with `B.point = c i hW`).
-* `hscale_of_record_S105`: `hscale` (cap scalar lower bound at every window point) from the record fields.
-* `shift_le_of_birth_S105`: `40 r √q ≤ 1` from the birth bound `q ≤ 16 C₀/ρ²`, `r = a ρ`.
-* `rfcB_of_collar_dist_S105`: RFC-b from the (still to be proved) collar-distance clause `hdist`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `hAbs` of `located_barrier_of_noCAP_S95` (window point of a low-scalar set in the 20 r-ball ⇒ `CAPat i`). -/
 theorem hAbs_S105 {H : ObservedHistory.{u}} {pp : CutoffParameters}
     (T₀ θ Dc r K Tc τ c₀ : ℝ) (W : Fin H.eventCount → Prop)
     (records : ∀ i : Fin H.eventCount, T₀ - θ ≤ H.time i.succ → GeometricCutoffRecord H i pp)
@@ -57,8 +44,6 @@ theorem hAbs_S105 {H : ObservedHistory.{u}} {pp : CutoffParameters}
     (hscale i hi b) (hshift i hi hW b) (hage i hW) hτK hUb hs hx hxU
   exact hglue i hi hW ⟨b, w', hw', he, hag⟩
 
-/-- `hscale` from the record fields: constants `ε₀ c₀` (absolute) such that accuracy `≤ ε₀` and order `≥ 4`
-give `c₀ q ≤ scalar_out (window x)` for every `‖x‖ < modelRadius`. -/
 theorem hscale_of_record_S105 : ∃ ε₀ c₀ : ℝ, 0 < ε₀ ∧ 0 < c₀ ∧
     ∀ {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
       pp.modelAccuracy ≤ ε₀ → 4 ≤ pp.modelOrder → ∀ (R : GeometricCutoffRecord H i pp)
@@ -68,7 +53,6 @@ theorem hscale_of_record_S105 : ∃ ε₀ c₀ : ℝ, 0 < ε₀ ∧ 0 < c₀ ∧
   obtain ⟨ε₀, c₀, hε₀, hc₀, h⟩ := window_scalar_lower_S105.{u}
   exact ⟨ε₀, c₀, hε₀, hc₀, fun hε hm R b x hx => h (R.static b) hε hm x hx⟩
 
-/-- The birth shift: `q ≤ 16 C₀ / ρ²`, `r = a ρ`, `160 a √C₀ ≤ 1` give `40 r √q ≤ 1`. -/
 theorem shift_le_of_birth_S105 {q ρ r a C₀ : ℝ} (hρ : 0 < ρ) (hC₀ : 0 ≤ C₀) (ha : 0 ≤ a)
     (hq : q ≤ 16 * C₀ / ρ ^ 2) (hr : r = a * ρ) (ha' : a * (160 * Real.sqrt C₀) ≤ 1) :
     40 * r * Real.sqrt q ≤ 1 := by
@@ -89,8 +73,6 @@ theorem shift_le_of_birth_S105 {q ρ r a C₀ : ℝ} (hρ : 0 < ρ) (hC₀ : 0 �
   rw [this]
   exact ha'
 
-/-- RFC-b from the collar-distance clause `hdist` (every retained collar point with `z' ≤ 1` is within
-`3/(2√q)` of the image of a cap point) and the linked canonical window (`‖x₀‖ ≤ transitionEnd` for cap points). -/
 theorem rfcB_of_collar_dist_S105 {H : ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp)
     (b : (H.event i).RetainedBoundaryIndex) {Dc : ℝ}
@@ -130,4 +112,4 @@ theorem rfcB_of_collar_dist_S105 {H : ObservedHistory.{u}} {pp : CutoffParameter
   rw [hmul] at hw'
   linarith only [hw', hx₀, hDc]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

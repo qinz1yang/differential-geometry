@@ -41,7 +41,6 @@ private theorem compact_support_cap_bijective_preimage_subtypeVal
   exact integralCompactlySupportedCohomology_cap_bijective_of_homeomorph
     k m e.symm c hc hp hTcap D hD
 
-
 private theorem compact_support_cap_bijective_of_directed_sUnion
     {X : Type} [TopologicalSpace X] [T2Space X]
     (k m : ℕ) (S : Set (Set X))
@@ -88,8 +87,6 @@ private theorem compact_support_cap_bijective_of_directed_sUnion
       (by simpa only [Subtype.range_val] using subset_sUnion_of_mem i.property)
   exact integralCompactlySupportedCohomology_cap_bijective_of_homeomorph
     k m e.symm ci hi hgi (hlocal i i.property) Di hDi
-
-
 
 theorem integralCompactlySupportedCohomology_cap_bijective_of_basis
     {X : Type} [TopologicalSpace X] [T2Space X]

@@ -8,9 +8,8 @@ noncomputable section
 open Set Function DifferentialGeometry DifferentialGeometry.Analysis
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Shift the supplied half-line stretch so that the finite endpoint is zero. -/
 theorem exists_negative_stretch_CX1 {r : ℝ} (hr : 0 < r) :
     ∃ D : Diffeomorph 𝓘(ℝ) 𝓘(ℝ)
       (⟨Iio (0 : ℝ), isOpen_Iio⟩ : TopologicalSpace.Opens ℝ) ℝ ∞,
@@ -104,4 +103,4 @@ theorem compressHeight_surjective_negative_CX1 {r : ℝ} (hr : 0 < r)
     rwa [Diffeomorph.symm_apply_apply]
   · exact congrArg Subtype.val ((negativeStretch_CX1 hr).symm_apply_apply x)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

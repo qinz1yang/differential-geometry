@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.TensorMetric
@@ -50,7 +50,6 @@ private theorem tensor02_expand_eval {Idx : Type*} [Fintype Idx] {x : M}
     ∑ k, b.repr W k *
       Tensor0SSpace.eval q (fun a : Fin 2 => if a = 0 then b k else Z) at h
   exact h
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem repr_inner {Idx : Type*} [Finite Idx] [DecidableEq Idx]
@@ -140,7 +139,6 @@ theorem connectionDifferenceLow_eq_lower (g₁ g₂ : SmoothRiemannianMetric I M
   rw [connectionDifferenceLowAt_apply, lowerBilin_apply, metricTensorField_eval]
   simp
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem comp_lowerBilin {Idx : Type*} {x : M}
     (b : Module.Basis Idx Real (TangentSpace I x))
@@ -156,7 +154,6 @@ private theorem comp_lowerBilin {Idx : Type*} {x : M}
       (fun a : Fin 3 => b (if a = 0 then i else if a = 1 then j else k)) = _
   rw [lowerBilin_apply]
   congr 1
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem lowerBilin_normSq_le (g : SmoothRiemannianMetric I M) (x : M)
@@ -543,7 +540,6 @@ theorem lower_raise_cancel [DecidableEq Idx]
   rw [Finset.sum_congr rfl fun l _ => hcol l]
   simp
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem lowerBilin_basis
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -553,7 +549,6 @@ private theorem lowerBilin_basis
       ∑ m : Idx, b.repr ((A (b (v 1))) (b (v 0))) m *
         Tensor0SSpace.eval q (fun a : Fin 2 => if a = 0 then b m else b (v 2)) := by
   rw [lowerBilin_apply, tensor02_expand_eval (I := I) q b _ (b (v 2))]
-
 
 omit [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
 private theorem repr_bilinOfComp
@@ -649,7 +644,6 @@ theorem connSpeedLow_eq
     Tensor0SSpace.eval_sub, metricTensorField_eval, metricTensorField_eval]
   simp only []
   ring
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem lowerHamRHS_comp [DecidableEq Idx]
@@ -832,7 +826,6 @@ theorem hamiltonConnectionDifferenceCombination_norm_sq_le (g : SmoothRiemannian
 end Hamilton
 
 section MetricCompare
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem inner_le_sum_sq {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -1250,6 +1243,6 @@ theorem connectionDifferenceDot_normSq_le
 
 end MainBound
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

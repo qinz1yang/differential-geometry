@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeSurger
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardNeckedRayCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TriangularMappedJetsCXSP
 
-/-!
-# SPINE-A1 G6：native (N-bdd) 的 Λ 穿线——G46 → G48 → G55 → G60 与 G42 → G43 → G44 → G53 → G64
-
-SPINE-B 分工（23:3x）：native 有界 ratio 子情形 `ρ < nr(τ) ≤ Λ ρ` 下，guard 链里 `nr ≤ r` 只经 G21
-（record-scale 分离）被消费，SPINE-B 已给 Λ 版，G5 已给 time window 的 Λ 孪生。本文件把 guard 链
-其余各叶（只把 `nr ≤ r` 往下传）逐字复制成 Λ 孪生：生成器 `build-logs/scratch/O-CH11-SPINE-A1/gen/`
-（`twin.py` + `mk_x1.py`），只做三类断言计数过的替换：
-* 陈述：`∀ Afac, 1 < Afac →` / `∀ A, 0 < A →` 之后插 `∀ Λ : ℝ, 1 ≤ Λ →`；guard 行
-  `q.neckRadius _ ≤ r _` ↦ `q.neckRadius _ ≤ Λ * r _`；
-* 证明：intro / 上游调用处补 `Λ hΛ`（只对被孪生的上游；G56 / G58 等无 guard 叶不动）；
-* 名字：`foo_CXSP` ↦ `foo_bdd_C11SP`（含 private helper），上游引用随之改名。
-`Λ = 1` 时各叶陈述退回原 guard 叶。不消费 hw / κ'' / Budget / SCRS⁺；不经 RegularSlice。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,19 +12,18 @@ section P6TimeBoundedBallCXSP
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 原 seed footprint 中的 terminal 球标量界，生产精确同球的 bounded-Rm traced region。 -/
 theorem exists_prepared_time_bounded_ball_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -201,7 +186,7 @@ theorem exists_prepared_time_bounded_ball_bdd_C11SP
       (fun v hav hvt =>
         (hcontrol v hav hvt).trans (le_of_eq (mul_assoc 2 m Q).symm))
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6TimeBoundedBallCXSP
 
@@ -210,13 +195,13 @@ section P6TimeScalarEscapeCXSP
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -251,14 +236,12 @@ private theorem escape_primary_traced_region_bdd_C11SP
   rw [ht, hk, ← hr]
   exact h
 
-/-- TimeCore 与实际 prepared chain 在原 stage carrier 生产 scalar-escape pointed limit
-的完整数据；辅助常数先于 sequence 及其 primary-scale multiplier 选取。 -/
 theorem exists_prepared_time_scalar_escape_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -489,7 +472,7 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
     hradial, hcompact, hcapture, hmetric, fun n => hfinite (f n),
     hdist.comp hf.tendsto_atTop, hescape.comp hf.tendsto_atTop⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6TimeScalarEscapeCXSP
 
@@ -498,11 +481,11 @@ section P6GuardScalarEscapeCXSP
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -515,14 +498,12 @@ private theorem guard_scaleMetric_congr_bdd_C11SP
   subst d
   rfl
 
-/-- 原 scalar 坏序列的 guard 分支直接产生完整 first-level pointed escape；所有尺度常数
-先于该序列选取，anchor、fit、scalar failure 和几何紧性供给均在证明内完成。 -/
 theorem exists_guard_scalar_escape_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -709,7 +690,7 @@ theorem exists_guard_scalar_escape_bdd_C11SP
       (htlim.comp hφ.tendsto_atTop) hanchorPrimary hanchorDist hfailurePrimary
     exact hout
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6GuardScalarEscapeCXSP
 
@@ -718,24 +699,23 @@ section P6GuardNeckedRayCXSP
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 从原坏序列直接生产原归一化极限中的非负曲率、有限缺端 ray 与末端 spatial necks。 -/
 theorem exists_guard_necked_missing_ray_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -873,7 +853,7 @@ theorem exists_guard_necked_missing_ray_bdd_C11SP
   exact ⟨rho, hrho, hrhoBound, Pl, ray, hbaseR, hnonnegative, hradial, hcompact,
     hray, hrayBase, hrayEscape, hmissing, hblow, hnecks.2⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6GuardNeckedRayCXSP
 
@@ -881,20 +861,18 @@ section P6TimeSecondaryBallCXSP
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
-/-- TimeCore 与实际 chain 在精确 secondary 开球上生产共同 a、全部 traces，
-以及独立于 L 的 secondary depth。 -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 theorem exists_prepared_time_secondary_ball_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -1102,7 +1080,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
   exact ⟨B, fun v hav hvt =>
     ⟨(hdistance v hav hvt).1, (hdistance v hav hvt).2, hcontrol v hav hvt⟩⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6TimeSecondaryBallCXSP
 
@@ -1110,19 +1088,18 @@ section P6TimeTracedRegionCXSP
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 原 history 上的实际有界曲率 traced region；不是目标 Good/Dt 的 conditional wrapper。 -/
 theorem exists_prepared_time_traced_region_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -1215,7 +1192,7 @@ theorem exists_prepared_time_traced_region_bdd_C11SP
     (fun v z => hHI F n (records n) v z)
     (fun v hbv hvt => ((hB v (hab.trans hbv) hvt).2.2).trans hscalarCompare)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6TimeTracedRegionCXSP
 
@@ -1223,14 +1200,13 @@ section P6TracedSecondaryJetsCXSP
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 原 history 的 traced unit ball 给物理半球及其 normalized metric 的统一 jets。 -/
 theorem exists_secondary_jets_of_traced_region_bdd_C11SP
     (θ K0 : ℝ) (hθ : 0 < θ) (hK0 : 0 < K0) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
@@ -1296,13 +1272,12 @@ theorem exists_secondary_jets_of_traced_region_bdd_C11SP
       rw [pow_add, Real.sq_sqrt hRn.le]
       ring
 
-/-- 从新 TimeCore 与实际 chain 直接生产 normalized secondary jets；J 先于 L。 -/
 theorem exists_prepared_time_secondary_jets_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -1349,7 +1324,7 @@ theorem exists_prepared_time_secondary_jets_bdd_C11SP
     y dCenter hdCenter hfit hcenter hlower hupper
   exact ⟨htr, fun hRn m z hz => (hJ H t y Rn hRn htr m z hz).2⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6TracedSecondaryJetsCXSP
 
@@ -1357,23 +1332,22 @@ section P6TimeMappedJetsCXSP
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 固定高 level 的 limit 点产生原 history 的 traced region 与 normalized jets。 -/
 theorem exists_prepared_time_mapped_jets_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -1474,7 +1448,7 @@ theorem exists_prepared_time_mapped_jets_bdd_C11SP
     (htime (f n)) (hsmall (f n)) (hvol (f n)) (hguard (f n))
     (Phi.map n z) (dAnchor + rho / Real.sqrt (χ * H0)) hdCenter hfit hdn hbn.1 hbn.2
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6TimeMappedJetsCXSP
 
@@ -1482,17 +1456,16 @@ section P6TriangularMappedJetsCXSP
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- exists_strictMono_ge 的前缀 sup 构造同时支配先前各项的 eventual threshold。 -/
 private theorem exists_triangular_subsequence_bdd_C11SP (Paid : ℕ → ℕ → Prop)
     (hPaid : ∀ m, ∀ᶠ n in atTop, Paid m n) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n m : ℕ, m ≤ n → Paid m (ψ n) := by
@@ -1503,13 +1476,12 @@ private theorem exists_triangular_subsequence_bdd_C11SP (Paid : ℕ → ℕ → 
   intro n m hmn
   exact hN m (ψ n) ((hψN m).trans (hψ.monotone hmn))
 
-/-- 同一真实 first-level maps 上的三角形付款；最后一项是任意严格后续子列的实际 consumer。 -/
 theorem exists_prepared_time_triangular_mapped_jets_bdd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -1590,6 +1562,6 @@ theorem exists_prepared_time_triangular_mapped_jets_bdd_C11SP
   intro k hk m
   exact htriangle (k m) m (hk.id_le m)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end P6TriangularMappedJetsCXSP

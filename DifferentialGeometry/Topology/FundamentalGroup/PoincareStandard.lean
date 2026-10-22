@@ -20,7 +20,6 @@ abbrev poincareStandardSpaceFactor {a : ℕ} (Gamma : Fin a → Type u)
   | Sum.inl j => MulActionOrbitQuotient (Gamma j) SphereThree
   | Sum.inr _ => SphereTwo × Circle
 
-
 noncomputable def poincareStandardSpaceFactorBasepoint
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, MulAction (Gamma j) SphereThree]
@@ -35,7 +34,6 @@ noncomputable instance poincareStandardSpaceFactorTopologicalSpace
     TopologicalSpace (poincareStandardSpaceFactor Gamma b i) := by
   cases i <;> simp only [poincareStandardSpaceFactor] <;> infer_instance
 
-
 abbrev poincareStandardFundamentalGroupFactors
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, MulAction (Gamma j) SphereThree]
@@ -49,7 +47,6 @@ noncomputable instance poincareStandardFundamentalGroupFactorsGroup
     (b : ℕ) (i : Sum (Fin a) (Fin b)) :
     Group (poincareStandardFundamentalGroupFactors Gamma b i) := by
   infer_instance
-
 
 noncomputable def poincareStandardFactorEquiv
     {a : ℕ} (Gamma : Fin a → Type u)
@@ -77,7 +74,6 @@ noncomputable def poincareStandardFactorEquivOfIsometric
       poincareStandardGroupFactors Gamma b i :=
   poincareStandardFactorEquiv Gamma b
 
-
 noncomputable def poincareStandardFactorFreeProductEquiv
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, Finite (Gamma j)]
@@ -92,7 +88,6 @@ noncomputable def poincareStandardFactorFreeProductEquiv
     (poincareStandardGroupFactors Gamma b)
     (poincareStandardFactorEquiv Gamma b)
 
-
 noncomputable def poincareStandardFactorFreeProductEquivOfIsometric
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, Finite (Gamma j)]
@@ -103,7 +98,6 @@ noncomputable def poincareStandardFactorFreeProductEquivOfIsometric
     Monoid.CoprodI (poincareStandardFundamentalGroupFactors Gamma b) ≃*
       poincareStandardFreeProduct Gamma b :=
   poincareStandardFactorFreeProductEquiv Gamma b
-
 
 @[simp]
 theorem poincareStandardFactorFreeProductEquiv_comp_of

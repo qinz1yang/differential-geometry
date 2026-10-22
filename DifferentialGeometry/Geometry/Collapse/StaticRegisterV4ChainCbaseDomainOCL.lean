@@ -1,36 +1,17 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeSetEqOCL
 
-/-!
-# Draft 74 CL0, G7a: FDC02's frontier data on the good edge base at `D_R` (clause (d))
-
-Lane O-CL1 (`_OCL`), group G7a. The `cbase_domain` field of `EdgeCutFacts74 P.A P.cut` for the
-produced stage geometry `P` at `D_R` (clause (d) of the gate-1A table), from lane S-EDP-FDC3's E1
-head `edgeCompactDomain_EFE` on the actual chain with `D_R`'s `K₃, D₃`:
-
-* `cbaseDomain_congr_OCL`: the frontier-data statement transported along an equality of open
-  bases and a pointwise equality of the compact base sets (abstract);
-* `goodCut_edgeSet_EFE_OCL`: `M₂ ∩ {x ∈ U₂ ∩ q₁⁻¹(ratio) | A/s ≤ 4Δ} = M^edge` at `D_R`, hence
-  `goodCut_hcpt_OCL` (E1's compactness input = FDC04's `edge_compact`);
-* **`edge_cbase_domain_at_OCL`**: the field itself (vacuous when `C₂ = ∅`; otherwise the good
-  base of `D_R` IS `edgeBaseOpens_EFE` and the compact base `C₂` is E1's `π₂E(M₂ ∩ X₂)`), with
-  the regularity inputs of G6a;
-* **`edgeCutFactsAt2_OCL`**: `EdgeCutFacts74 P.A P.cut` from `rank_two` ALONE.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Transport of FDC02's frontier data** along an equality of open bases `V = V'` and a pointwise
-equality of the compact base sets. -/
 theorem cbaseDomain_congr_OCL {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y] {V V' : TopologicalSpace.Opens Y} (hV : V = V')
     {C : Set V} {C' : Set V'}
@@ -63,7 +44,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- E1's edge piece `M₂ ∩ {x ∈ U₂ ∩ q₁⁻¹(ratio) | A/s ≤ 4Δ}` is `M^edge` of `D_R`. -/
 theorem goodCut_edgeSet_EFE_OCL :
     S.chain.toGaf02ChainE.cutM2_R74 (S.goodCut_OCL B hT hεr).K₃.carrier ∩
         Subtype.val '' {x : S.chain.toGaf02ChainE.edgeSource_EFE |
@@ -86,7 +66,6 @@ theorem goodCut_edgeSet_EFE_OCL :
       ((S.goodCut_OCL B hT hεr).edgeBaseOpen_sub ⟨x, hx, rfl⟩) hh
     exact ⟨hx.1, ⟨x, ⟨hU, hx2.1.2⟩⟩, hx2.2, rfl⟩
 
-/-- E1's compactness input at `D_R` (FDC04's `edge_compact`). -/
 theorem goodCut_hcpt_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     IsCompact (S.chain.toGaf02ChainE.cutM2_R74 (S.goodCut_OCL B hT hεr).K₃.carrier ∩
       Subtype.val '' {x : S.chain.toGaf02ChainE.edgeSource_EFE |
@@ -96,8 +75,6 @@ theorem goodCut_hcpt_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
 
 variable (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- The compact edge base of the carried cut, read on `edgeBaseOpens_EFE`, is E1's
-`π₂E(M₂ ∩ X₂)`. -/
 theorem cut_C₂_EFE_OCL {S : ClosedChainEZRowsSource_RGC K R M δ εr Λz} {B : ClosedBases74 S}
     {hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K))}
     {hεr : εr < 1 / 2} {y : ↥(S.chain.toChain.finalBase_BAS 1)}
@@ -122,7 +99,6 @@ theorem cut_C₂_EFE_OCL {S : ClosedChainEZRowsSource_RGC K R M δ εr Λz} {B :
       ((c : ↥(S.chain.toChain.finalBase_BAS 1)) : S.blockSpace_R74)) hzy
     exact h1
 
-/-- **`cbase_domain`** of the edge facts at `D_R` (clause (d)). -/
 theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     ∀ c ∈ frontier (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₂ :
@@ -165,7 +141,6 @@ theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4
     exact cbaseDomain_congr_OCL hV
       (fun y hy => cut_C₂_EFE_OCL (S := S) (B := B) (hT := hT) (hεr := hεr) (hV ▸ hy)) h.2.2
 
-/-- **The edge facts at `D_R` from `rank_two` alone** (`cbase_domain`: clause (d) produced). -/
 theorem edgeCutFactsAt2_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (rank_two : ∀ x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource,

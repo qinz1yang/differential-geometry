@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Function Manifold Set Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
@@ -84,4 +84,4 @@ theorem isometricImmersionPullbackConnection_of_isRiemannianIsometricImmersion [
   simp only [immersionSecondFundamental] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

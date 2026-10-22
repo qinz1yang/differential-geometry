@@ -6,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology (SmoothTwoSidedCollar symmetricOpenInterval)
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 universe u
 variable {D : OneStepIncoming.{u}} {W : SmoothSphericalRegion D.stage} {ε : ℝ}
 
@@ -146,4 +146,4 @@ noncomputable def TerminalNeckFrontier.ofUniformSmoothRegionData
   refine ⟨chart b, level b, (hlevel b).1, (hlevel b).2.1, (hlevel b).2.2.1, ?_⟩
   exact ⟨η, hη, (hlevel b).2.2.2.1, (hlevel b).2.2.2.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+end DifferentialGeometry.RicciFlow.Surgery.Contract

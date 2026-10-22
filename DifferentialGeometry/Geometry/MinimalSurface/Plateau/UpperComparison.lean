@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
 import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
@@ -23,9 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M]
 
-
-
-
 theorem SmoothDiskExtension.leastSpanningArea_le
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : lipschitzContractibleLoop g}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ.val.val (t : loopCircle)))
@@ -37,9 +26,6 @@ theorem SmoothDiskExtension.leastSpanningArea_le
     exists_spanning_disk_competitor_area_eq_of_smooth_positive_trace
       g hγ hσ htrace (hu.lipschitz g)
   exact (leastSpanningArea_le_competitor g γ hv).trans_eq harea
-
-
-
 
 theorem IsConformalMinimizingDisk.isotopy_upper_comparison
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

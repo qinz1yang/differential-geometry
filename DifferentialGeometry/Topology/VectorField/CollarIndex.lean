@@ -12,7 +12,6 @@ namespace DifferentialGeometry.VectorField
 open DifferentialGeometry.LocalDegree
 variable {d : ℕ}
 
-
 def euclideanCollarExtension
     (T : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))
     (b : EuclideanSpace ℝ (Fin (d + 1)) → ℝ) (ρ : ℝ → ℝ)

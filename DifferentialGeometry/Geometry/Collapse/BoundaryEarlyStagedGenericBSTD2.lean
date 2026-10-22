@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtBSTD2
 
-/-!
-# Staged inhabitants over ANY threshold record (lane BSTD2, G2-pre)
-
-Lane BSTG-D1's staged inhabitant of the early choices (`exists_boundaryEarlyChoices_staged_BSTD1`)
-and lane BSTD2's inhabitant of the extended early choices (`nonempty_boundaryEarlyChoicesX_BSTD2`)
-are stated over the exported T3B-BFRZ thresholds; their proofs use only the threshold chain
-`BoundaryProducerThresholds_BSTD1.chain_BSTD1` of the record. Here they are restated for ANY record
-`Θ` (in particular the T3B-shaped part of the joint (BA) thresholds), the extended one meeting a
-further request record:
-
-* `exists_boundaryEarlyOver_staged_BSTD2 Θ t ϑ … Rq` (proof of BSTG-D1's, `Θ` free);
-* `exists_boundaryEarlyOverX_staged_layer_BSTD2 Θ χ θ₀ … Rq` (proof of BSTD2 G1's, requests
-  `chiRequests_BSTD2 χ ⊓ Rq`, the early boundary layer `ϑ ≡ θ₀` for any `0 < θ₀ < 1/100`,
-  `θ₀ ≤ ϑ₀`: a number fixed before the thresholds, e.g. the (BA) error);
-  `exists_boundaryEarlyOverX_staged_BSTD2 Θ χ Rq` (the layer `min(1/200, ϑ₀)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,12 +12,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Staged inhabitants of the early choices over ANY threshold record `Θ`** (lane BSTG-D1's
-`exists_boundaryEarlyChoices_staged_BSTD1` with `Θ` free): for every early tolerance
-record `t`, every early boundary layer (`ϑ`, `c₃ ≥ 0`, `P_* ≥ 1`, `N ≥ N_TCP + 1`) and every
-interior request record `Rq`, there is an early choice with exactly this layer whose parameters are
-those of ONE admissible staged prefix `P` meeting `Rq` (each request at its STG prefix) with
-`3βc ≤ β 2`. -/
 theorem exists_boundaryEarlyOver_staged_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1) (t : C14Tol)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)
     (N : ℕ) (hN : tcp01SupportBound + 1 ≤ N) (Rq : C14StagedRequestsSTG) :
@@ -171,12 +148,6 @@ theorem exists_boundaryEarlyOver_staged_BSTD2 (Θ : BoundaryProducerThresholds_B
             vs_lt_ϑ := hvs8.trans_lt (by linarith only [hϑ2]) }, rfl, rfl, rfl, rfl, P, rfl, hMR,
     by rw [P.β_two]; exact h3βc, rfl⟩
 
-/-- **Staged inhabitants of the extended early choices over ANY threshold record `Θ`** with the
-early boundary layer `ϑ ≡ θ₀` (any `0 < θ₀ < 1/100` with `θ₀ ≤ ϑ₀`), meeting any further request
-record `Rq`: lane BSTG-D1's staged inhabitant (here for `Θ` free,
-`exists_boundaryEarlyOver_staged_BSTD2`) at the requests `chiRequests_BSTD2 χ ⊓ Rq` and the layer
-`ϑ ≡ θ₀` carries every clause of the extension (as `nonempty_boundaryEarlyChoicesX_BSTD2`), and
-its prefix meets `Rq`. -/
 theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1)
     (χ : BoundaryChainThresholds_BSTD2) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1 / 100)
     (hθ₀ϑ : θ₀ ≤ χ.ϑ₀) (Rq : C14StagedRequestsSTG) :
@@ -233,7 +204,6 @@ theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThres
   have he2 := χ.eg_pos 2
   have hθs := χ.θs_pos P.β₂ P.Δ
   have hθt := χ.θt_pos
-  -- the requests met by `P`, unfolded
   have hγ : P.γ ≤ χ.γ₀ := hM.γ_le
   have hγc : P.γc ≤ χ.γ₀ := hM.γc_le
   have hβc : P.βc ≤ χ.ηc := hM.βc_le
@@ -257,7 +227,6 @@ theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThres
   have hβ₁ : P.β 1 ≤ min (χ.η₁ P.β₂ P.Δ) (min (χ.η₀₁ P.β₂ P.Δ) (χ.η₀₂ P.β₂ P.Δ)) := hM.β₁_le
   have hcap : P.cap ≤ min (χ.θt / 100) (min (χ.eg 1 / (20 * egpGraphConst) /
       (100 * (1000000 * P.Δ))) (χ.θs P.β₂ P.Δ / (100 * (1000000 * P.Δ)))) := hM.cap_le
-  -- the products `μΔ` and `CΔΛ`
   have hμΔ1 : P.μ * P.Δ ≤ 1 / 100000 := by
     have h := mul_le_mul_of_nonneg_right (hμ.trans (min_le_left _ _)) hΔ0.le
     have e : 1 / (100000 * P.Δ) * P.Δ = 1 / 100000 := by
@@ -377,8 +346,6 @@ theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThres
               rw [hϑ0, hϑ1, hϑ2, hϑmin]
               exact hθ₀ϑ }, hEϑ, P, hMR, hEP⟩
 
-/-- **Staged inhabitants of the extended early choices over ANY threshold record `Θ`** (the layer
-`ϑ ≡ min(1/200, ϑ₀)`), meeting any further request record `Rq`. -/
 theorem exists_boundaryEarlyOverX_staged_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1)
     (χ : BoundaryChainThresholds_BSTD2) (Rq : C14StagedRequestsSTG) :
     ∃ E : BoundaryEarlyOverX_BSTD2 Θ χ, ∃ P : C14PreFinal, Rq.toC14.Meets P ∧

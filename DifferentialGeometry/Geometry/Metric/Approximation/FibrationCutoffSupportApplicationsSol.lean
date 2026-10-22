@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry.X81Sol
+namespace DifferentialGeometry.MetricGeometry.X81Sol
 
 variable {X : Type*} [MetricSpace X]
 
@@ -52,4 +52,4 @@ theorem slim_actual_cutoff_original_domain_buffer {Z : Type*} [MetricSpace Z]
     (by simpa using hmeet)
   simpa using hb.1.trans hb.2.1
 
-end GC.MetricGeometry.X81Sol
+end DifferentialGeometry.MetricGeometry.X81Sol

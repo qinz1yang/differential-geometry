@@ -4,28 +4,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LocationFinal_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssembly_S113
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSBarrierEvent_S113
 
-/-!
-# CH12-S146, group 2d: `hsurv_core_S146` -- survival of a cap-window point to the slice (tube-aware hsurv)
-
-The conclusion is the `hsurvT` of S137 (`hbirth_of_hsurvT_S137` hypothesis, `[FROZEN] CH12-S137 tube`) with two changes
-(findings F-S146-1/2, see `[FROZEN] CH12-S146 G1/G2`): the tube has radius `60 * (θ' * ρ)` (not `20 *`) and the `τ`-clause
-reads `9 K τ ≤ 1 → 9 K τ ≤ c₀ θ →`, where `(ε₀', c₀, hscaleR)` is the body of `hscale_of_record_S105`.
-Proof: downward induction `surv_induction_S146` (hslab := `slab_forward_ball_S147`, tube := `tube_slab_S146`, last stage :=
-`final_location_S146`, barrier step := `barrier_event_S113` + `hbirth_pt_S146` + `hno.restrictFirst`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -43,8 +33,8 @@ private theorem hsurv_core_S146_mul_scaled_square (K τ r : ℝ) (hr : r ≠ 0) 
     K / r ^ 2 * (τ * r ^ 2) = K * τ := by
   field_simp
 
-theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -313,4 +303,4 @@ theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inte
     exact this
   exact key j.succ le_rfl (20 * (θ' * ρ)) (mul_pos (by norm_num) hr₀) hae0 _ hmem'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

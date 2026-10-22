@@ -1,18 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialExport
 
-/-!
-# Original radial splittings on the chosen zero-stratum core cover
-
-LC64 chooses one finite disjoint family from the original radius functions. The LC80 item 3
-consumer supplies exact original radial splittings on its closed shells and excludes rank zero.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -123,4 +116,4 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
   intro i hi z hz hshellz
   exact hrank i hi z hshellz.1 hshellz.2 hz
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

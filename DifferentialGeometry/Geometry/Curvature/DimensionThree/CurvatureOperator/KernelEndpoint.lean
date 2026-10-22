@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -70,6 +70,6 @@ theorem curvatureKernel_endpoint_of_rank_stable
   exact ⟨hkernel, hnullb,
     curvatureOperator_rank_trichotomy_of_null_reaction (A b) hself hnullb⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

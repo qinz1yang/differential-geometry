@@ -10,7 +10,6 @@ namespace DifferentialGeometry.LocalDegree
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-
 def poleComplement (v : sphere (0 : E) 1) : TopologicalSpace.Opens (sphere (0 : E) 1) :=
   ⟨{v}ᶜ, isOpen_compl_singleton⟩
 
@@ -22,7 +21,6 @@ private theorem pole_ne_neg (v : sphere (0 : E) 1) : v ≠ -v := by
   rw [inner_neg_right, hi] at hh
   norm_num at hh
 
-
 theorem poleComplement_sup (v : sphere (0 : E) 1) :
     poleComplement v ⊔ poleComplement (-v) = ⊤ := by
   ext x
@@ -32,17 +30,14 @@ theorem poleComplement_sup (v : sphere (0 : E) 1) :
   · exact Or.inr (h ▸ pole_ne_neg v)
   · exact Or.inl h
 
-
 def puncturedSphereHomeomorph (v : sphere (0 : E) 1) :
     poleComplement v ≃ₜ (ℝ ∙ (v : E))ᗮ :=
   (stereographic (norm_eq_of_mem_sphere v)).toHomeomorphSourceTarget.trans
     (Homeomorph.Set.univ _)
 
-
 theorem puncturedSphereHomeomorph_apply (v : sphere (0 : E) 1) (x : poleComplement v) :
     puncturedSphereHomeomorph v x =
       (2 / (1 - ⟪(v : E), (x.val : E)⟫)) • (ℝ ∙ (v : E))ᗮ.orthogonalProjectionOnto x.val := rfl
-
 
 theorem contractibleSpace_poleComplement (v : sphere (0 : E) 1) :
     ContractibleSpace (poleComplement v) :=
@@ -59,10 +54,8 @@ private theorem stereographic_eq_zero_iff (v x : sphere (0 : E) 1)
     rw [h]
     exact stereographic_apply_neg v
 
-
 def poleIntersection (v : sphere (0 : E) 1) : TopologicalSpace.Opens (sphere (0 : E) 1) :=
   poleComplement v ⊓ poleComplement (-v)
-
 
 abbrev EquatorialSphere (v : sphere (0 : E) 1) :=
   sphere (0 : (ℝ ∙ (v : E))ᗮ) 1
@@ -86,14 +79,12 @@ def poleIntersectionHomeomorph (v : sphere (0 : E) 1) :
     poleIntersection v ≃ₜ (EquatorialSphere v × Ioi (0 : ℝ)) :=
   (poleIntersectionPuncturedHomeomorph v).trans (homeomorphUnitSphereProd _)
 
-
 theorem poleIntersectionHomeomorph_direction (v : sphere (0 : E) 1)
     (x : poleIntersection v) :
     ((poleIntersectionHomeomorph v x).1 : (ℝ ∙ (v : E))ᗮ) =
       ‖stereographic (norm_eq_of_mem_sphere v) x.val‖⁻¹ •
         stereographic (norm_eq_of_mem_sphere v) x.val :=
   homeomorphUnitSphereProd_apply_fst_coe _ _
-
 
 theorem poleIntersectionHomeomorph_radius (v : sphere (0 : E) 1)
     (x : poleIntersection v) :
@@ -133,7 +124,6 @@ def poleIntersectionHomotopyEquiv (v : sphere (0 : E) 1) :
     poleIntersection v ≃ₕ EquatorialSphere v :=
   (poleIntersectionHomeomorph v).toHomotopyEquiv.trans (productPositiveHomotopyEquiv _)
 
-
 theorem poleIntersectionHomotopyEquiv_apply (v : sphere (0 : E) 1)
     (x : poleIntersection v) :
     (poleIntersectionHomotopyEquiv v x : (ℝ ∙ (v : E))ᗮ) =
@@ -170,7 +160,6 @@ def poleIntersectionRetractionHomotopy (v : sphere (0 : E) 1) :
     congr 1
     ext <;> simp
 
-
 theorem poleIntersectionRetractionHomotopy_coordinates (v : sphere (0 : E) 1)
     (t : I) (x : poleIntersection v) :
     poleIntersectionHomeomorph v (poleIntersectionRetractionHomotopy v (t, x)) =
@@ -180,7 +169,6 @@ theorem poleIntersectionRetractionHomotopy_coordinates (v : sphere (0 : E) 1)
             (show (2 : ℝ) ∈ Ioi (0 : ℝ) by norm_num)
             (sub_nonneg.mpr t.property.2) t.property.1 (sub_add_cancel 1 (t : ℝ))⟩) :=
   (poleIntersectionHomeomorph v).apply_symm_apply _
-
 
 theorem poleIntersectionRetractionHomotopy_fixed (v : sphere (0 : E) 1)
     (t : I) (e : EquatorialSphere v) :
@@ -212,10 +200,8 @@ theorem isEmpty_poleIntersection_of_finrank_one [Fact (finrank ℝ E = 1)]
   have : Fact (finrank ℝ E = 0 + 1) := ⟨Fact.out⟩
   exact ⟨fun x ↦ isEmptyElim (equatorialSphereHomeomorph 0 v ((poleIntersectionHomeomorph v x).1))⟩
 
-
 def euclideanNorth (n : ℕ) : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 :=
   ⟨EuclideanSpace.single 0 1, by simp⟩
-
 
 theorem euclidean_poleCover (n : ℕ) :
     poleComplement (euclideanNorth n) ⊔ poleComplement (-(euclideanNorth n)) = ⊤ :=
@@ -226,7 +212,6 @@ def euclideanPoleIntersectionHomotopyEquiv (n : ℕ) :
   letI : Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) := ⟨by simp⟩
   exact (poleIntersectionHomotopyEquiv _).trans
     (equatorialSphereHomeomorph n _).toHomotopyEquiv
-
 
 theorem isEmpty_euclideanZeroSphereIntersection : IsEmpty (poleIntersection (euclideanNorth 0)) := by
   let : Fact (finrank ℝ (EuclideanSpace ℝ (Fin (0 + 1))) = 1) := ⟨by simp⟩

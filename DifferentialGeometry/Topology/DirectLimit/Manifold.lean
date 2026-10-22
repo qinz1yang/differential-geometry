@@ -56,12 +56,10 @@ theorem mem_limChart_source (k : ℕ) (a : A k) :
     rw [inclHomeo_symm_apply]
     exact mem_chart_source H a
 
-
 omit [∀ (k : ℕ), Nonempty (A k)] in
 theorem exists_sigma_incl (z : S.Lim) : ∃ p : Σ k, A k, S.incl p.1 p.2 = z := by
   obtain ⟨k, x, hx⟩ := S.exists_incl_eq z
   exact ⟨⟨k, x⟩, hx⟩
-
 
 def rep (z : S.Lim) : Σ k, A k := (S.exists_sigma_incl z).choose
 
@@ -93,10 +91,8 @@ theorem mem_atlas_iff {e : OpenPartialHomeomorph S.Lim H} :
   change e ∈ ⋃ (k : ℕ) (a : A k), {S.limChart k a} ↔ _
   simp only [mem_iUnion, mem_singleton_iff]
 
-
 instance instSigmaCompactSpaceLim [∀ k, SigmaCompactSpace (A k)] :
     SigmaCompactSpace S.Lim := S.sigmaCompact
-
 
 instance instT2SpaceLim [∀ k, T2Space (A k)] : T2Space S.Lim := S.t2Space
 
@@ -190,7 +186,6 @@ variable {A : ℕ → Type u} [∀ k, TopologicalSpace (A k)] [∀ k, ChartedSpa
   [∀ k, IsManifold I ∞ (A k)] [∀ k, Nonempty (A k)]
 variable (S : SmoothSeqSystem I A)
 
-
 omit [∀ (k : ℕ), IsManifold I ∞ (A k)] [∀ (k : ℕ), Nonempty (A k)] in
 theorem succMap_contMDiff (f : ∀ k, A k → A (k + 1))
     (hf : ∀ k, ContMDiff I I ∞ (f k)) {k ℓ : ℕ} (h : k ≤ ℓ) :
@@ -268,7 +263,6 @@ def ofSucc (f : ∀ k, A k → A (k + 1))
   toSeqSystem := SeqSystem.ofSucc f hemb
   contMDiff_map h := succMap_contMDiff f hf h
   contMDiffOn_invFun_map h := succMap_inv_mdiff f hemb hfInv h
-
 
 @[simp] theorem ofSucc_map_succ (f : ∀ k, A k → A (k + 1))
     (hemb : ∀ k, IsOpenEmbedding (f k))

@@ -16,9 +16,6 @@ open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-/-- A real-angular inward sector contains an ambient neighborhood of its marked
-circle point, after intersecting with the closed disk. The angle is centered at
-that same point, so there is no branch-cut or changed-phase choice. -/
 private theorem exists_neighborhood_in_radial_sector (s₀ : ℝ) {η : ℝ} (hη : 0 < η) :
     ∃ V : Set ℂ, IsOpen V ∧ (diskBoundary (s₀ : loopCircle) : ℂ) ∈ V ∧
       ∀ z ∈ V ∩ Metric.closedBall (0 : ℂ) 1,
@@ -104,8 +101,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Rank at the original seam point gives an open regular neighborhood, also
-on the outside of the selected patch. -/
 private theorem exists_open_original_rank_neighborhood
     {Q : ℂ → M} (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q (Metric.ball 0 1))
     {a : ℂ} (ha : a ∈ Metric.ball (0 : ℂ) 1)
@@ -147,11 +142,6 @@ private theorem seam_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
   simpa only [ContinuousLinearMap.comp_apply] using!
     congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
-/-- One scaled Cayley chart places the literal corrected inner sheet and the
-unchanged original outer sheet in a common regular half-disk. The same selected
-phase point and disk diffeomorphism are retained. Only a genuine preserved
-radial sector is used; the correction annulus is never asserted to be minimal.
--/
 theorem exists_regular_replacement_seam_chart
     (u d qAlt : C(closedDisk, M))
     (hU : DiskSmoothInterior (E := E) u)

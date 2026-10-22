@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Sobolev
 import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set

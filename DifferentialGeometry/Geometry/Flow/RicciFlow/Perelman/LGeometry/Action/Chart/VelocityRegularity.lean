@@ -10,7 +10,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -154,7 +154,7 @@ theorem lChartAction_minimizer_contDiffOn_one
   obtain ⟨hc1, hderiv⟩ := toFun_c1_of_rep hL u q hq hqtime
   exact ⟨q, hq, hqtime, hc1, hderiv⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -165,7 +165,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -304,6 +304,6 @@ theorem lChartAction_minimizer_contDiffOn_one_of_spatial_derivatives
   exact exists_contDiffOn_one_of_weak_euler_of_carrier hS.smoothMetric p hL τ
     hτc hτcarrier hKchart u huK hA C hC F hF hEuler
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

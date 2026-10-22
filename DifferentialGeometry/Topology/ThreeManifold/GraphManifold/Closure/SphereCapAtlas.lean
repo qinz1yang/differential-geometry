@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCompatibility
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapPatchCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapPatchCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
-
-/-!
-The genuine half-space smooth atlas on the compact quotient capping every spherical face.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 
@@ -60,4 +55,4 @@ def sphereCapPatchDiffeomorph (a : B.SphereCapPatchIndex) :
 
 end Installed
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

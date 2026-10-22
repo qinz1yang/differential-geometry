@@ -75,7 +75,6 @@ theorem exists_strict_circle_subfamily_after_local_pair_cancellation
     exact disjoint_left.mpr fun x hxK hxi =>
       disjoint_left.mp hKC hxK (hretained hxi (hKS hxK))
 
-
 theorem exists_strict_circle_subfamily_after_deleting_region
     {ι κ : Type*} [Finite ι] [Nonempty κ] {J : ι → Set E} {C : κ → Set E} {S : Set E}
     (hJ : ∀ i, IsPLSphere 1 (J i)) (hC : ∀ k, IsPLSphere 1 (C k))

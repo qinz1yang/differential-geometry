@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
 
-/-!
-# Cross-model immersions, part 4: composition with a PARTIAL diffeomorphism (lane O-CROSS, G4)
-
-Variants of the composition kernels of `CrossModelLinearOCX` / `CrossModelHalfSpaceOCX` where the
-second map is only a partial diffeomorphism `Θ` whose source contains the image of the immersion
-(e.g. the inclusion of the interior `W° → W` of a carrier, `interiorInclusion_BDRY1`):
-
-* `IsImmersionAtOfComplement.partialDiffeomorph_comp_OCX` (one model `J`): the code chart is
-  `Θ⁻¹` followed by the old code chart;
-* `IsImmersionAtOfComplement.partialDiffeomorph_comp_toHalfSpace_OCX` (`𝓘(ℝ, ℝⁿ) → 𝓡∂ n`): the
-  vector chart `Θ⁻¹ ≫ B` and the affine vector-chart kernel;
-* global forms `IsImmersion.partialDiffeomorph_comp_OCX`,
-  `IsImmersion.partialDiffeomorph_comp_toHalfSpace_OCX`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +19,6 @@ variable {E' G : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologica
   {J : ModelWithCorners ℝ E' G} {N₀ N : Type*} [TopologicalSpace N₀] [ChartedSpace G N₀]
   [TopologicalSpace N] [ChartedSpace G N]
 
-/-- **An immersion followed by a partial diffeomorphism of one model** (source of `Θ` containing
-the image) is an immersion. -/
 theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_OCX [IsManifold J ∞ N]
     {f : M → N₀} {x : M} (hf : IsImmersionAtOfComplement F I J ∞ f x)
     (Θ : PartialDiffeomorph J J N₀ N ∞) (hsrc : ∀ y, f y ∈ Θ.source) :
@@ -56,7 +39,6 @@ theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_OCX [IsManifold J ∞ 
   rw [hleft]
   exact hf.writtenInCharts hu
 
-/-- Global form of `IsImmersionAtOfComplement.partialDiffeomorph_comp_OCX`. -/
 theorem IsImmersion.partialDiffeomorph_comp_OCX [IsManifold J ∞ N] {f : M → N₀}
     (hf : IsImmersion I J ∞ f) (Θ : PartialDiffeomorph J J N₀ N ∞)
     (hsrc : ∀ y, f y ∈ Θ.source) : IsImmersion I J ∞ (Θ ∘ f) := by
@@ -74,8 +56,6 @@ variable {n : ℕ} [NeZero n]
   {N₀ : Type*} [TopologicalSpace N₀] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N₀]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
 
-/-- **An immersion into an `𝓘(ℝ, ℝⁿ)`-manifold followed by a partial diffeomorphism onto an
-`𝓡∂ n`-manifold** (source containing the image) is an immersion. -/
 theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
     [IsManifold (𝓡∂ n) ∞ N] (s₀ : E) (hs₀ : s₀ ≠ 0)
     (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N₀} {x : M}
@@ -97,7 +77,6 @@ theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_toHalfSpace_OCX [IsMan
     rw [hleft, add_zero]
     exact hf.writtenInCharts hu
 
-/-- Global form of `IsImmersionAtOfComplement.partialDiffeomorph_comp_toHalfSpace_OCX`. -/
 theorem IsImmersion.partialDiffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
     [IsManifold (𝓡∂ n) ∞ N] (s₀ : E) (hs₀ : s₀ ≠ 0)
     (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N₀}

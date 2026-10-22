@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponentBCF
 
-/-!
-# Consumer: BCF03's cusp dichotomy (G7 part 2) from its two geometric inputs (lane S-BCF134c)
-
-`BoundaryGaf02ChainE.cuspDichotomy_BCF03`: the second conjunct of the frozen
-`bcf03_face_partition_BCF03` on the arc form `Kc`, with the left branch from BCF01's cusp-torus
-clause (G17, F5) and the right branch from `cuspFront_component_frontier_remainder_BCF` (L2). The
-ONLY inputs not supplied by delivered rows are BCF02's compactness of the edge piece (`hPe`) and
-the disk count of a torus face for fronts off `X₃` (`hdisk`, FC40 on the BCF03 partition).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,10 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF03's cusp dichotomy** (the second conjunct of the frozen G7): every cusp front is either
-one whole slim fibre inside `S`, or a whole connected component of `∂R_c` inside `R_c`, disjoint
-from `P_e`. Inputs: WF, Z, E4's premises, closedness of `P_e` (BCF02) and the disk count of a torus
-face (for the fronts off `X₃`). -/
 theorem cuspDichotomy_BCF03 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

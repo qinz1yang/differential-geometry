@@ -3,32 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProjection
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.BijectiveDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
 
-/-!
-# LFR20 item 2: the zero fibre is SMOOTHLY the factor, hence `S²` or `T²`
-
-Blueprint LFR20 (master207A:26358), item 2: "Its connected fiber is smoothly `S²` or `T²`"; proof
-step 4 (A:26477–26490): "the whole fiber is the `C^K` graph over `Z` … LFR04 upgrades its `C^K`
-diffeomorphism with the compatible smooth `Z` to a smooth diffeomorphism, since `K ≥ 5`". Lane
-LFR20-CMP, packet 3 (review 43, row LFR20 (iii)).
-
-`slimSurfaceFactor_zeroFibre_diffeomorph` (deterministic, no limit): for a slim chart `c`, ANY
-LC81 product model `P : SlimProductModel c K` (`K ≥ 5`) and ANY surface factor
-`Q : SlimSurfaceFactor P`, the entire zero fibre `{x : slab // η x = 0}` of `η` on the slab
-`{x ∈ B(p, L) | |η x| < 905·10³Δ}`, with the regular-fibre smooth structure used by
-`SlimChart.trivial`, is smoothly diffeomorphic to the surface `Q.S` of the SAME model, and hence to
-the round `S²` or to `AddCircle 1 × AddCircle 1` (LFR17 on `Q`).
-
-Route. The map `g : y ↦ ψ⁻¹((e (j⁻¹ y))_W)` (projection of the actual fibre to the factor through
-the SAME `j` and the SAME splitting) is `C^K`; it is bijective — every fibre point is `j` of a
-cylinder point (`P.fibres`), `η ∘ j` is strictly increasing along the coordinate lines (LFR20.1 and
-`strictMonoOn_comp_splitting_line`) and changes sign on `[-b, b]` (value clause) — and its
-differential is injective: the projection kills exactly the vertical line `ℝ V`
-(`mfderiv_vertical_eq_zero_of_const_on_lines` and the inverse product map) while
-`d(η ∘ j)(V) > 3/4` and `η` is constant on the fibre. By the finite-order inverse function theorem
-it is a `C^K` diffeomorphism (`exists_diffeomorph_of_bijective_mfderiv`), and LFR04
-(`nonempty_diffeomorph_of_diffeomorph`) makes it smooth.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.SmoothApproximation
-open DifferentialGeometry.Coordinates GC.MetricGeometry
+open DifferentialGeometry.Coordinates DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -66,7 +40,6 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-/-- **LFR20 item 2, smooth type.** See the module docstring. -/
 theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
@@ -98,7 +71,6 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
   have hK0 : (K : ℕ∞ω) ≠ 0 := by exact_mod_cast (show K ≠ 0 by omega)
   have hK1 : (1 : ℕ∞ω) ≤ K := by exact_mod_cast (show 1 ≤ K by omega)
   have hKinf : (K : ℕ∞ω) ≤ ∞ := by exact_mod_cast le_top
-  -- the inclusion of the fibre
   let ι : F → M := fun y => (((y : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
     c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ))) : M)
   have hι : ContMDiff 𝓘(ℝ, P2) 𝓘(ℝ, E3) ∞ ι :=
@@ -111,7 +83,6 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
     exact h
   have hιtarget : ∀ y : F, ι y ∈ P.j.target := fun y =>
     (P.exists_cylinder_of_coord_eq_zero hΔ0 (hιmem y).1 (hιmem y).2).choose_spec.2.2.2.1
-  -- the projection of the fibre to the factor
   let G : F → Q.S := fun y => Q.ψ.symm (P.e (P.j.symm (ι y))).snd
   have hG : ContMDiff 𝓘(ℝ, P2) (𝓡 2) K G := by
     intro y
@@ -127,7 +98,6 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
         c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) :=
       mem_realSlabOpens_iff.mpr ⟨hm, by rw [h0, abs_zero]; positivity⟩
     exact ⟨⟨⟨m, hmU⟩, Subtype.ext (by rw [realSlabMap_coe]; exact h0)⟩, hs⟩
-  -- the differential of `G` is bijective
   have hDG : ∀ y : F, Bijective (mfderiv 𝓘(ℝ, P2) (𝓡 2) G y) := by
     intro y
     have hιd : MDifferentiableAt 𝓘(ℝ, P2) 𝓘(ℝ, E3) ι y := (hι y).mdifferentiableAt (by simp)
@@ -179,7 +149,6 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
         Module.finrank ℝ (TangentSpace (𝓡 2) (G y)) := finrank_splittingSurfaceModel_eq
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin
       (f := (mfderiv 𝓘(ℝ, P2) (𝓡 2) G y).toLinearMap)).mp hinj
-  -- conclusion
   have hFcpt : CompactSpace F :=
     isCompact_iff_compactSpace.mp (c.isProperMap.isCompact_preimage isCompact_singleton)
   have _ := Q.compactSpace

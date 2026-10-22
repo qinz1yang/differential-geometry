@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaWeightedMinC11Q2
 
-/-!
-# K5 的 block 形对接（O-CH11-KAPPA2 G3，后缀 `_C11Q2`）
-
-donor orphan `exists_uniform_regular_endpoint_block_of_half_clock_action`
-（`…/Action/UniformRegularEndpointBlock:126`，03:4x 未落地）的结论是 **block 形**：时钟
-`v = √3 r/2`（深度 `3r²/4`）切片上 `U = B(O, r/100)`，`vol U ≥ κ₀ v³`（`κ₀ = A⁻¹e⁻⁵⁷/(512·100³)`），
-`U` 每点是非 barely admissible 极小端点且 `𝓛 ≤ 2·Dfull·v`；输入是半时钟端点 `qHalf ∈ B(O_half, r/10)`
-（作用量 `< factor(A)·r`）——即 K4 的产物。它的 patch 半径 `r/100` **小于** K5a 合同的 `r/20`，所以 URE
-**不能**实例化 `SeedPatchLowAction_C11Q`（K5a）；正确的接口是直接产 K5：
-* `SeedRegularBlock_C11Q2 F δ α nr C₄ D κ`：URE 结论形的显式前提（输入 = K4 的低作用量点）；
-* `seedReducedVolumeLower_of_block_C11Q2`：K4 + block ⇒ `SeedReducedVolumeLower_C11Q`
-  （`v_A = κ(A) e^{−D(A)} (4π)^{−3/2}`，用已证的 K5 体积解释 `redVolume_ge_of_lowActionPatch_C11Q`）；
-  **K0 / K5a 都不再需要**；
-* 链：WeightedMinBound + K3（或 G1 窗口 K3）+ block ⇒ `LocalKappaWideSupply_C11Q`。
-URE 落地后的实例化目标形见 state 文件（`D = factor + e^{9/2} + 4`、`κ = κ₀`、`C₄ = weightedMinLengthConst`
-在 `C = SingularBarrier.bound(2A + 160·derivBound² + 3/40)` 时 `factor = weightedMinLevel`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +8,10 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -38,12 +20,8 @@ private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier 
 
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-/-- **种子 regular-endpoint block**（URE 结论形，显式前提）：在 accuracy 下、每个种子 / trace / 基点
-（受控测试球 `ϱ₀ ≥ nr(t)/100`）/ 真实地板 `Bf`，若半时钟切片 `s₁ = t − r²/2` 上 `B(O₁, r/10)` 内有
-`l ≤ C₄(A)` 的非 barely admissible 极小端点（K4 的产物），则时钟 `w = √(3/4)·r` 的切片上有开集 `U`，
-`vol U ≥ κ(A) w³`，`U` 每点非 barely admissible 极小且 `l ≤ D(A)`。 -/
 def SeedRegularBlock_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
     (C₄ D κ : ℝ → ℝ) : Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -72,13 +50,11 @@ def SeedRegularBlock_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ y ∈ U,
           IsLowActionEndpoint_C11Q R Bf t (clockSlice_C11Q R t (Real.sqrt (3 / 4) * r)) x (D A) y
 
-/-- K5（block 形）的 `v_A = κ(A) e^{−D(A)} (4π)^{−3/2}`。 -/
 def seedBlockVolumeConst_C11Q2 (D κ : ℝ → ℝ) (A : ℝ) : ℝ :=
   κ A * Real.exp (-D A) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))
 
-/-- **K5 ⇐ K4 + block**（不经 K0 / K5a）：block 的开集 + 已证的 K5 体积解释。 -/
 theorem seedReducedVolumeLower_of_block_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
     (hκ : ∀ A, 0 < A → 0 < κ A)
     (hK4 : BoundedReducedLengthNearSeed_C11Q F δ α nr C₄)
     (hB : SeedRegularBlock_C11Q2 F δ α nr C₄ D κ) :
@@ -140,10 +116,8 @@ theorem seedReducedVolumeLower_of_block_C11Q2 {P : OrientedThreeStage.{u}} {g : 
   rw [show 3 / 4 * r ^ 2 = w ^ 2 from hw2.symm, Real.sqrt_sq hw.le]
   exact hfinal
 
-/-- **链（block 形 K5）**：WeightedMinBound + K3（`Λ ≥ e^{C/2+32/√2} + 1`）+ block ⇒
-`LocalKappaWideSupply_C11Q`（K0、K1、K2、K5a 都不要）。 -/
 theorem localKappa_of_weightedMinBound_block_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C Λ D κ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C Λ D κ : ℝ → ℝ}
     (hW : WeightedMinBound_C11Q2 F δ α nr C) (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
     (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A)
     (hB : SeedRegularBlock_C11Q2 F δ α nr (weightedMinLengthConst_C11Q2 C) D κ)
@@ -153,10 +127,8 @@ theorem localKappa_of_weightedMinBound_block_C11Q2 {P : OrientedThreeStage.{u}} 
     (seedReducedVolumeLower_of_block_C11Q2 hκ
       (boundedReducedLength_of_weightedMinBound_C11Q2 hW hK3 hΛ) hB)
 
-/-- **链（block 形 K5 + G1 窗口 K3）**：剩余前提 = WeightedMinBound、block、K3 的显式数据与尺度前提
-（在 `Λ = weightedMinLevel_C11Q2 C` 处）。 -/
 theorem localKappa_of_weightedMinBound_block_window_C11Q2 {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     {nr C D κ : ℝ → ℝ}
     (hW : WeightedMinBound_C11Q2 F δ α nr C)
     (hB : SeedRegularBlock_C11Q2 F δ α nr (weightedMinLengthConst_C11Q2 C) D κ)
@@ -187,14 +159,4 @@ theorem localKappa_of_weightedMinBound_block_window_C11Q2 {P : OrientedThreeStag
       hscale)
     (fun _ _ => le_rfl) hB hκ
 
-/-- **consumer（G3）**：block 链 ⇒ P6B `hKappaLocal`（`L = 1`）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C Λ D κ : ℝ → ℝ}
-    (hW : WeightedMinBound_C11Q2 F δ α nr C) (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A)
-    (hB : SeedRegularBlock_C11Q2 F δ α nr (weightedMinLengthConst_C11Q2 C) D κ)
-    (hκ : ∀ A, 0 < A → 0 < κ A) :
-    LocalKappaSupply_P6B F δ α nr :=
-  (localKappa_of_weightedMinBound_block_C11Q2 hW hK3 hΛ hB hκ).toP6B
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

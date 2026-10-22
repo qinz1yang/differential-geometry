@@ -147,5 +147,4 @@ theorem fderiv_nirenbergTestFunction_apply
     exact fderiv_eta_sq_times_diffQuot_apply (d := d) hη hu k j hh y
   rw [h_pointwise]
 
-
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction

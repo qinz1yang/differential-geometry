@@ -1,26 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRegister
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJARow
 
-/-!
-# The counted chain row `gaf02_chainEJA_row_GAFC` runs on the sphere loop packet
-(S-FIXTURE-C2c, R2, G5 file 2)
-
-`loopChainEJA_regression_FXC2`: one explicit legal register for the production statement of
-GAF01 (JA) / GAF02 (`ν = 1/100`, `c_adj = 1`, `K_j = 5`, `β₂ < 10⁻⁶`, `Δ = 1200`): after the row's
-numeric choice (`θ, Ξ, c, Γ, S, eg, c_w`, `σ, η₂, γ₀, η_c, θ_t`, then `η₁, L_{c,1}, η_{0,1}, θ_s,
-L_{c,2}, η_{0,2}`) the C2 packet `loopPacketsC14_FXC2` (with its NON-EMPTY slim family) satisfies
-all fifty-one hypotheses of the row, so the row delivers a chain `Ĉ : Gaf02ChainEJA` over it at
-every base point `x₀`, and on this chain the slim stage RUNS: a slim centre `j` lies in the slim
-stage core and the stage-2 slot of the chain is ACTIVE (`slot_two_active_FXC2`).
-
-The proof is split in three: the numbers (`SphereLoopChainRegister`: `loopBeta2_FXC2`,
-`loopSmall_FXC2`, `loopLmax_FXC2`), the packet (`loopPacket_register_FXC2`) and the single
-application of the row below.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle Manifold Filter GC.MetricGeometry
+open Set Function Metric Bundle Manifold Filter DifferentialGeometry.MetricGeometry
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
@@ -38,13 +21,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **The production chain row runs on the C2 packet.** `gaf02_chainEJA_row_GAFC` (GAF01 (JA) /
-GAF02, `ν = 1/100`, `K_j = 5`, `c_adj = 1`) is applied at `Δ = 1200` to the sphere loop packet
-`loopPacketsC14_FXC2` with a non-empty slim family: a legal register (`Λ = σ_c = μ = b = s = 0`,
-`σs = vs = ζ` below the nine caps, `β 1` below `η₁, η₀₁, η₀₂` and the slim threshold `β₀`)
-satisfies all fifty-one hypotheses, the row gives a chain at every base point `x₀`, and on it the
-slim stage runs: a slim centre `j` lies in the slim stage core and the stage-2 slot of the chain
-is active. -/
 theorem loopChainEJA_regression_FXC2 :
     ∃ (Kj : ℕ) (Ξ : Fin 3 → ℝ → ℝ) (Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ) (R : ℝ) (hR : 0 < R)
       (ℓ : LoopLen_FXC2) (β : ℕ → ℝ) (Δ σs vs : ℝ) (K : ℕ)

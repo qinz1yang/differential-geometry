@@ -7,7 +7,6 @@ import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import Mathlib.Topology.LocallyConstant.Basic
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real

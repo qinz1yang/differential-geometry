@@ -3,44 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEst
 
 set_option autoImplicit false
 
-/-!
-# `hlook` 的树内 no-go（O-C12X-RSUP G2，后缀 `_C12X`）
-
-design：`docs/geometrization/chapter8/out/CH12X-RSUPPLY-design.md` §2。
-
-**Lemma B**（`exists_output_scalar_ge_of_record_C12X`）：带 `GeometricCutoffRecord` 的事件、
-任一保留边界 `b`、精度 `δ_b ≤ 1/8646` ⇒ 手术后度量（`H.initialMetric i.succ`）上存在点 `q` 使
-`R(q) ≥ nominal⁻²/2`。取点：静态 neck 的保留领口点 `(ω, 1/2)`（原 neck 坐标 `z = ±3/2`），
-`old` 节点；它不在任何 cap 里（`core_cap_intersection`：cap 只在 `z = ±1` 的边界球上碰 core），
-故 `regularCrossing_or_cap_of_admissible_node` 给 `RegularCrossing`，`RegularCrossing.scalar_eq`
-把手术后标量换成 terminal 标量；后者由 `NormalizedNeck.scalar_lower_NK`（`k ≥ 2`、
-`δ ≤ 1/8646`）与 `scale = nominal⁻²` 给出。
-
-**tower 形**（`recent_surgery_ratio_C12X`）：块 `j+1` 的末事件在新块内（时间 `> b_j`）且有保留
-边界、`j + 2 ≥ 8646` ⇒ `(j+2)²·rad_{j+2}² < 2·rad_{j+1}²`（`rad_{j+2} = ℓ_{j+1}.rNext`）。来源：
-`recent_records`（`nominal ≤ rad_{j+1}/(j+2)`）、精度 `δ ≤ d_j ≤ 1/(j+2)`、Lemma B、
-restart datum = 块 `j+1` 末 stage（`AffineEventPrefix`），G1 的引理 A
-（`restart_scalar_lt_rNext_C12X`）。
-
-**no-go**：`eventually_no_recent_surgery_of_hlook_C12X`（hlook ⇒ 某 `N` 之后每个块 `j+1`
-的末事件若在新块内则无保留边界）与 `not_hlook_of_frequently_recent_surgery_C12X`（对无穷多个
-`j`，块 `j+1` 的末事件在新块内且有保留边界 ⇒ `¬ hlook`，hlook 与
-`nrDoubling_of_lookahead_C11ND` 的前提逐字同形）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
-/-! ## Lemma B：手术后度量上的标量下界 -/
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **Lemma B**：手术后度量上存在点 `q`，`R(q) ≥ nominal⁻²/2`。 -/
 theorem exists_output_scalar_ge_of_record_C12X {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hδ : R.delta b.1.1 ≤ 1 / 8646) :
@@ -145,20 +117,17 @@ theorem exists_output_scalar_ge_of_record_C12X {H : ObservedHistory.{u}} {i : Fi
     · exact Set.disjoint_left.mp ((H.event i).transition.trace.tubes.disjoint hα)
         ⟨_, rfl⟩ ⟨w, h5.symm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-! ## tower 形与 no-go -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime.Ch11
-
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- 纯实数：`0 < n ≤ r/J`、`nominal⁻²/2 < ρ⁻²` ⇒ `J²ρ² < 2r²`。 -/
 theorem ratio_of_scalar_bounds_C12X {n r ρ J : ℝ} (hn : 0 < n) (hρ : 0 < ρ) (hJ : 0 < J)
     (hnr : n ≤ 1 / J * r) (hsc : (n ^ 2)⁻¹ / 2 < (ρ ^ 2)⁻¹) : J ^ 2 * ρ ^ 2 < 2 * r ^ 2 := by
   have hn2 : 0 < 2 * n ^ 2 := by positivity
@@ -176,7 +145,6 @@ theorem ratio_of_scalar_bounds_C12X {n r ρ J : ℝ} (hn : 0 < n) (hρ : 0 < ρ)
     _ = 2 * (n * J) ^ 2 := by ring
     _ ≤ 2 * r ^ 2 := by linarith
 
-/-- 纯实数：比值界与 `r ≤ C'ρ` 在 `J > 2C'²`、`J ≥ 1` 时矛盾。 -/
 theorem false_of_ratio_and_look_C12X {J ρ r C' : ℝ} (hρ : 0 < ρ) (hr : 0 < r) (hJ1 : 1 ≤ J)
     (hJC : 2 * C' ^ 2 < J) (hratio : J ^ 2 * ρ ^ 2 < 2 * r ^ 2) (hlook : r ≤ C' * ρ) :
     False := by
@@ -189,7 +157,6 @@ theorem false_of_ratio_and_look_C12X {J ρ r C' : ℝ} (hρ : 0 < ρ) (hr : 0 < 
   have h3 : J ^ 2 < 2 * C' ^ 2 := lt_of_mul_lt_mul_right h2 hρ2.le
   nlinarith
 
-/-- 末 stage 对齐：`AffineEventPrefix` 到 `Fin.last` 时，两段历史的末 stage 与初始度量一致。 -/
 theorem affine_last_stage_C12X {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) :
     J.stage (Fin.last J.eventCount) = K.stage (Fin.last K.eventCount) ∧
@@ -205,7 +172,6 @@ theorem affine_last_stage_C12X {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset
   exact ⟨h1.symm.trans (A.stage_eq (Fin.last K.eventCount)),
     h2.symm.trans (A.initialMetric_heq (Fin.last K.eventCount))⟩
 
-/-- 标量下界沿 stage 等式 + 度量 HEq 运输。 -/
 theorem exists_scalar_ge_transport_C12X {A B : OrientedThreeStage.{u}} (hAB : A = B)
     {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {c : ℝ}
     (h : ∃ y : A.Carrier, c ≤ metricScalarAt gA y) : ∃ y : B.Carrier, c ≤ metricScalarAt gB y := by
@@ -213,7 +179,6 @@ theorem exists_scalar_ge_transport_C12X {A B : OrientedThreeStage.{u}} (hAB : A 
   obtain rfl := eq_of_heq hg
   exact h
 
-/-- 标量下界沿 stage 下标等式运输。 -/
 theorem exists_scalar_ge_index_C12X {H : ObservedHistory.{u}} {a b : Fin (H.eventCount + 1)}
     (hab : a = b) {c : ℝ}
     (h : ∃ y : (H.stage a).Carrier, c ≤ metricScalarAt (H.initialMetric a) y) :
@@ -221,8 +186,6 @@ theorem exists_scalar_ge_index_C12X {H : ObservedHistory.{u}} {a b : Fin (H.even
   subst hab
   exact h
 
-/-- **tower 形**：块 `j+1` 的末事件在新块内且有保留边界、`j + 2 ≥ 8646` ⇒
-`(j+2)²·rNext_{j+1}² < 2·rad_{j+1}²`（`rNext_{j+1} = rad_{j+2}`）。 -/
 theorem recent_surgery_ratio_C12X {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve) {j : ℕ}
     (hj : (8646 : ℝ) ≤ (j : ℝ) + 2) (i : Fin (T.block (j + 1)).history.eventCount)
@@ -255,8 +218,6 @@ theorem recent_surgery_ratio_C12X {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
   exact ratio_of_scalar_bounds_C12X hnpos (T.ready (j + 1)).lookahead.rNext_pos hJ hnom
     (hy.trans_lt hA)
 
-/-- **no-go（全称形）**：hlook ⇒ 存在 `N`，对一切 `j ≥ N`，块 `j+1` 的末事件若在新块内
-（时间 `> b_j`），则该事件没有保留边界（不是带 cap 的手术）。 -/
 theorem eventually_no_recent_surgery_of_hlook_C12X {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve)
     (hlook : ∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j →
@@ -276,8 +237,6 @@ theorem eventually_no_recent_surgery_of_hlook_C12X {Cdist : ℝ≥0} {cMax Dstar
   exact false_of_ratio_and_look_C12X (T.ready (j + 1)).lookahead.rNext_pos
     (T.block (j + 1)).radius_pos (by linarith) (by linarith) hratio (hC (j + 1) (by omega))
 
-/-- **no-go（存在形）**：对无穷多个 `j`，块 `j+1` 的末事件在新块内且有保留边界 ⇒ `¬ hlook`
-（hlook 与 `nrDoubling_of_lookahead_C11ND` 的前提逐字同形）。 -/
 theorem not_hlook_of_frequently_recent_surgery_C12X {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve)
     (hfreq : ∀ N : ℕ, ∃ j : ℕ, N ≤ j ∧ ∃ i : Fin (T.block (j + 1)).history.eventCount,
@@ -291,4 +250,4 @@ theorem not_hlook_of_frequently_recent_surgery_C12X {Cdist : ℝ≥0} {cMax Dsta
   obtain ⟨j, hNj, i, hlast, hrec, ⟨b⟩⟩ := hfreq N
   exact (hN j hNj i hlast hrec).false b
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

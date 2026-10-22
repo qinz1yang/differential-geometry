@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-
 namespace DifferentialGeometry.Analysis.Calculus
 
 open scoped ContDiff

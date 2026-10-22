@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.FirstJet
-
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Bounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
 
@@ -9,7 +8,6 @@ open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundl
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 open DifferentialGeometry.Integral.Connection
@@ -110,7 +108,6 @@ theorem uniformCurvAction3_of
     iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero, zero_add] using h
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

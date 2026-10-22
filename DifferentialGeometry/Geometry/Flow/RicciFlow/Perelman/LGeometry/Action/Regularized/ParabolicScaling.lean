@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Curve.VelocityScaling
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
@@ -48,7 +48,6 @@ theorem lRegularizedLagrangian_parabolic
   rw [hsq]
   ring
 
-
 theorem lRegularizedAction_parabolic
     (S : SolutionOn (I := I) (M := M) D)
     (t0 R T a b : ℝ) (hR : 0 < R) (ht0 : t0 ∈ D.carrier)
@@ -63,4 +62,4 @@ theorem lRegularizedAction_parabolic
   rw [intervalIntegral.integral_comp_mul_left _ (inv_ne_zero hsqrt)]
   simp only [inv_inv, inv_mul_cancel_left₀ hsqrt, smul_eq_mul]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

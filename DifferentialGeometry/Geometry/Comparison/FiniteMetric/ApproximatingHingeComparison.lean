@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.BufferedSmoothHinge
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
 import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
 
-/-!
-Smooth approximant arms and local hyperbolic hinges retain the original ambient ball by
-transporting minimizing lenses through the actual bilipschitz induced metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section

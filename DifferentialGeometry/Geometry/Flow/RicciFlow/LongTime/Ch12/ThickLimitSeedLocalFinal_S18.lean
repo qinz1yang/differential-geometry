@@ -1,33 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitSeedLocalCore_S18
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
 
-/-!
-# CH12-S18 / V1a, group F: the seed at limit points of an actual parabolic limit
-
-For an actual unscathed parabolic limit `Q` and a *canonical* pointed convergence `Φ` of
-`t_j⁻¹ g(t_j s)` to `Q.metric s`, every limit point `x` has a seed of fixed constants `(a, v)` at
-`Φ_j x` for the normalised slices `ḡ = (t_j s)⁻¹ g(t_j s)`, for all large `j`.  No completeness of
-`Q` is used.  This is exactly the input `hseed` of `ricci_of_center_O5`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 attribute [local instance] ActualUnscathedParabolicLimit_S13.topology
   ActualUnscathedParabolicLimit_S13.charts ActualUnscathedParabolicLimit_S13.smooth
   ActualUnscathedParabolicLimit_S13.hausdorff ActualUnscathedParabolicLimit_S13.sigmaCompact
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- **V1a.** Seed of fixed constants at `Φ_j x` for all large `j`, from canonical convergence. -/
 theorem hasNormalizedSeed_of_canonical_S18 (Q : ActualUnscathedParabolicLimit_S13 F) (s : ℝ)
     (hs : s ∈ Q.timeInterval)
     (Φ : PointedRiemannianConvergenceMaps (Q.seqAt_O5 s hs) (Q.limitAt_O5 s) id)
@@ -54,8 +44,6 @@ theorem hasNormalizedSeed_of_canonical_S18 (Q : ActualUnscathedParabolicLimit_S1
   rw [hmet]
   exact hj
 
-/-- **LTF01b (canonical form, seed discharged).** `ricci_of_center_O5` with `hseed` supplied by
-`hasNormalizedSeed_of_canonical_S18`: only C1 (`hcenter`) and canonical convergence remain. -/
 theorem ricci_of_center_canonical_S18
     (hcenter : ∀ (S : LatePointSequence_S13 F) (a v : ℝ), 0 < a → 0 < v →
       (∀ j, HasNormalizedSeed_S13 (S.slices j) (S.point j) a v) →
@@ -68,4 +56,4 @@ theorem ricci_of_center_canonical_S18
       hasConstantSectionalCurvature (Q.metric s) (-(4 * s)⁻¹) :=
   ricci_of_center_O5 hcenter Q s hs Φ C hcan (hasNormalizedSeed_of_canonical_S18 Q s hs Φ C hcan)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

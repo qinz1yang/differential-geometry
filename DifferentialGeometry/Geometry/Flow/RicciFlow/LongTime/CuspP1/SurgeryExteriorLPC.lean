@@ -2,22 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopCollarSt
 
 set_option autoImplicit false
 
-/-!
-# CP1-D8 (G3): the exterior region is locally path connected (from the P1b bicollar)
--/
-
 noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- local path connectedness is local: an open cover by locally path connected pieces -/
 theorem locallyPathConnectedSpace_of_open_cover_CPD8 {X : Type*} [TopologicalSpace X]
     {κ : Type*} (V : κ → Set X) (hV : ∀ k, IsOpen (V k)) (hcov : ∀ x, ∃ k, x ∈ V k)
     (hlpc : ∀ k, LocallyPathConnectedSpace ↥(V k)) : LocallyPathConnectedSpace X where
@@ -36,7 +31,7 @@ theorem locallyPathConnectedSpace_of_open_cover_CPD8 {X : Type*} [TopologicalSpa
       exact hNt hy
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
 theorem locallyPathConnectedSpace_region_CPD8 (E : PersistentCuspExterior cores)
     (i : Fin cores.count) (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) :
@@ -56,7 +51,6 @@ theorem locallyPathConnectedSpace_region_CPD8 (E : PersistentCuspExterior cores)
       continuous_id.prodMk continuous_const
     exact σ.continuousOn.comp_continuous this (fun x => hsm _ (by norm_num) (by norm_num))
   have hR0 : IsClosed (range σ0) := (isCompact_range hσ0c).isClosed
-  -- piece 1: points off the boundary tori
   let V₁ : Set ↥W := {w | w.1 ∉ range σ0}
   have hV₁ : IsOpen V₁ := hR0.isOpen_compl.preimage continuous_subtype_val
   have hV₁l : LocallyPathConnectedSpace ↥V₁ := by
@@ -73,7 +67,6 @@ theorem locallyPathConnectedSpace_region_CPD8 (E : PersistentCuspExterior cores)
     have hfo : Topology.IsOpenEmbedding f :=
       ⟨hfe, by rw [hrange]; exact isOpen_interior.sdiff hR0⟩
     exact hfo.locallyPathConnectedSpace
-  -- piece 2: the collar side
   let Y₂ := (ι × Torus) × Set.Ico (0 : ℝ) 1
   have hmem : ∀ p : Y₂, σ (p.1, p.2.1) ∈ W := fun p =>
     (hside _ (hsm _ (by linarith [p.2.2.1]) p.2.2.2)).mpr p.2.2.1
@@ -130,4 +123,4 @@ theorem locallyPathConnectedSpace_region_CPD8 (E : PersistentCuspExterior cores)
     · exact hV₂l
     · exact hV₁l
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

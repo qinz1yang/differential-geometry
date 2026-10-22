@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.In
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Geometry.Riemannian
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem initialReducedVolumeLowerCoeff_antitoneOn (n : ℕ) (K c : ℝ)
     (hK : 0 < K) (hc : 0 < c) :
@@ -23,5 +23,5 @@ theorem initialReducedVolumeLowerCoeff_antitoneOn (n : ℕ) (K c : ℝ)
   apply min_le_min ?_ le_rfl
   exact mul_le_mul_of_nonneg_left hG (pow_nonneg hr n)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

@@ -5,7 +5,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -102,4 +102,4 @@ theorem poleEndpoint_lintegral_pole_redLength
   unfold redLength
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

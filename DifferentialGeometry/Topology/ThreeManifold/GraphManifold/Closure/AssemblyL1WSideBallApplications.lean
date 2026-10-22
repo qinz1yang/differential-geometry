@@ -1,26 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideBall
 
-/-!
-# Consumers of the ball step T3′ (lane ASM-L1b, group G2)
-
-* `compress_nonpos_iff`, `neckCompress_mem_range_iff`: the compressed neck keeps the ball side
-  `{τ ≤ 0}` of the neck;
-* `PieceEmbedding.exists_ballReparam_eq_neckCompress`: T3′ in the form the cycle normal form uses —
-  the reparametrized ball agrees, on the cap region `b`, with the COMPRESSED neck
-  `neckCompress (N b)` read through the cap chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1bU : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -34,7 +24,6 @@ theorem compress_nonpos_iff {l a : ℝ} (hl : 0 < l) (ha : 0 ≤ a) {τ : ℝ} :
     exact hτ h
   · exact compress_nonpos hl ha
 
-/-- The compressed neck has the same ball side. -/
 theorem neckCompress_mem_range_iff {W : CompactCarrier.{u}} {B : PieceEmbedding W}
     {N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞}
@@ -44,7 +33,6 @@ theorem neckCompress_mem_range_iff {W : CompactCarrier.{u}} {B : PieceEmbedding 
   rw [neckCompress_apply, hside ((mem_neckCompress_source hl).mp hq)]
   exact compress_nonpos_iff hl ha
 
-/-- **T3′, compressed-neck form.** -/
 theorem PieceEmbedding.exists_ballReparam_eq_neckCompress {W : CompactCarrier.{u}}
     (B : PieceEmbedding W) (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) {ε : ℝ} (hε : 0 < ε)
     (hε' : ε ≤ 1 / 8)
@@ -67,4 +55,4 @@ theorem PieceEmbedding.exists_ballReparam_eq_neckCompress {W : CompactCarrier.{u
     rw [neckCompress_apply]
     exact hβc b x hx⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

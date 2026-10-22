@@ -1,24 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLocalFacesVertJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesClassJN74
 
-/-!
-# Draft 74, `local_faces` at `D_R`: the classification of the frontier points of `C₁`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G25 consumer (suffix `_JN74`). `frontier_classification_JN74`
-on the actual rows of `closedStagesAt_OCL` with `edge_region`
-(`cut_edgeSet_inter_M₃_eq_vertical_JN74`) and `edgeSet ⊆ M₂` (`cover_at_OCL`) produced.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,7 +29,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **The classification of the frontier points of `C₁` on the actual rows at `D_R`.** -/
 theorem frontier_classification_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A

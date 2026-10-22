@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Bounds
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import Mathlib.Topology.Order.Compact
 
-
 noncomputable section
 
 open Manifold Set

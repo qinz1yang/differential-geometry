@@ -3,32 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitCent
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX8: the parabolic centre theorem, in O5's exact C1 shape
-
-The only extra analytic input is the unchanged W2 hypothesis from S8. A bad subsequence
-retains its fixed seed constants and lies beyond the uniform traced-window threshold.
-Its survivor flows have a linked local parabolic limit; O7's deficit argument and the
-centre-defect transport contradict the lower bound on the bad subsequence.
--/
-
 noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- C1 (`hcenter`) with O5's seed constants, quantifiers and strict defect bound unchanged. -/
 theorem hcenter_CX8 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -63,4 +53,4 @@ theorem hcenter_CX8 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hseed' W h hW hsol hzero hcurv hreal hε
   exact (hφn n).1 hn
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

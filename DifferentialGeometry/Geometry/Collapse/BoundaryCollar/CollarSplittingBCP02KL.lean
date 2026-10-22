@@ -2,28 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP0
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
 
-/-!
-# BCP02 with the Euclidean coordinate EXACTLY the physical height (lane BCG-1)
-
-BCG02's proof (`B:8847–8852`): "BCP02 supplies an arbitrarily accurate actual rank-one splitting
-there, whose Euclidean coordinate is exactly `U_b`". `CuspEmbedding.bcp02_of_contract` records
-BCP02.a only as `HasEuclideanSplitting` (an unnamed splitting). Here the same bi-Lipschitz and
-coverage bounds are packed with `PointedBallApprox.exists_kleinerLott_with_first_coordinate_BCG1`:
-
-* `CuspEmbedding.exists_kleinerLott_of_contract_BCG1`: for a height `η` with the Z contract, at a
-  band point `q₀` (`2 ≤ z₀ ≤ 98`, `5 ≤ η(e q₀) ≤ 95`) and a scale `0 < r ≤ β³/2000`
-  (`δ, ε ≤ β²/1000`), a Kleiner–Lott `β`-approximation of `(W, r⁻¹ d_g, e q₀)` to
-  `ℝ ×₂ (T², r⁻¹ e^{−z₀/2} d_{g_T})` whose real coordinate is `(η − η(e q₀))/r` everywhere.
-* `BoundaryCollarPacket.exists_kleinerLott_height_BCG1`: the same for the LC88 collar packet's
-  own height `η_i` (tolerance `ε ≤ 1/1000`, `1 ≤ K`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
 open scoped Manifold ENNReal ContDiff
 
@@ -34,7 +18,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- **BCP02.a with the coordinate `U = (η − η(e q₀))/r`.** -/
 theorem CuspEmbedding.exists_kleinerLott_of_contract_BCG1 [ConnectedSpace W.Carrier]
     (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000)
@@ -58,7 +41,7 @@ theorem CuspEmbedding.exists_kleinerLott_of_contract_BCG1 [ConnectedSpace W.Carr
     letI := (inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)
     letI := (inducedMetricSpace e.cusp.torusMetric).rescale (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
       (mul_pos (inv_pos.mpr hr) (Real.exp_pos _))
-    ∃ t₀ : Torus, ∃ f : KleinerLottApprox (e.toFun q₀) (WithLp.toLp 2 ((0 : ℝ), t₀)) β,
+    ∃ t₀ : Topology.Torus, ∃ f : KleinerLottApprox (e.toFun q₀) (WithLp.toLp 2 ((0 : ℝ), t₀)) β,
       ∀ x, (f.toFun x).fst = (η x - η (e.toFun q₀)) / r := by
   have hb := fun p (hp : p ∈ cuspDomain) (h2 : 2 ≤ p.2.val 0) (h98 : p.2.val 0 ≤ 98) =>
     e.bcp01_band_of_contract hK hδ0 hδ hε hε1 hη hZ hp h2 h98
@@ -122,7 +105,7 @@ theorem CuspEmbedding.exists_kleinerLott_of_contract_BCG1 [ConnectedSpace W.Carr
       _ < β / 4 := by linarith only [h3, hβ]
   obtain ⟨f, hf⟩ := @PointedBallApprox.exists_kleinerLott_with_first_coordinate_BCG1 W.Carrier
     ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
-    (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) herr Torus
+    (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) herr Topology.Torus
     (fun x => (η x - η p₀) / r) (fun x => (invFunOn e.toFun cuspDomain x).1)
     (fun t t' => (riemannianEDistOf e.cusp.torusMetric t t').toReal) (by simp)
     (fun x x' hx hx' => by
@@ -135,7 +118,7 @@ theorem CuspEmbedding.exists_kleinerLott_of_contract_BCG1 [ConnectedSpace W.Carr
       rw [hinv₀] at hst
       exact e.bcp02_coverage hq₀ hβ hβ1 hr hδ0 hδβ hρ0 hρ
         (mul_le_mul_of_nonneg_left hRle hr.le) hRle hz4 hz96 hε'0.le hε'b hΔlip s t hst)
-    Torus ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id
+    Topology.Torus ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id
     (fun _ _ => rfl)
   exact ⟨_, f, hf⟩
 
@@ -143,10 +126,6 @@ namespace BoundaryCollarPacket
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- **The packet's own height as the exact Euclidean coordinate of a BCP02 splitting.** For the
-LC88 collar packet (`1 ≤ K`, tolerance `ε ≤ 1/1000`), at a band point `q₀` of component `i` and a
-scale `0 < r ≤ β³/2000` (`w₀, ε ≤ β²/1000`): a Kleiner–Lott `β`-approximation of
-`(W, r⁻¹ d_g, e_i q₀)` whose real coordinate is `(η_i − η_i(e_i q₀))/r`. -/
 theorem exists_kleinerLott_height_BCG1 [ConnectedSpace W.Carrier]
     (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (i : Fin P.cusp.count) {β r : ℝ} (q₀ : CuspHalfSpace) (hr : 0 < r) (hβ : 0 < β)
@@ -157,7 +136,7 @@ theorem exists_kleinerLott_height_BCG1 [ConnectedSpace W.Carrier]
     letI := (inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)
     letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
       (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hr) (Real.exp_pos _))
-    ∃ t₀ : Torus, ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+    ∃ t₀ : Topology.Torus, ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
         (WithLp.toLp 2 ((0 : ℝ), t₀)) β,
       ∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) / r :=
   (P.cusp.collar i).exists_kleinerLott_of_contract_BCG1 hK (P.cusp.collar i).delta_nonneg

@@ -1,19 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRawExclusion
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCornerSublevel
-
-/-!
-The actual original compact cornered base equals the genuine global common defining sublevels.
-Its true first-Clifford lift follows from the whole ambient cover and the entire deep core face.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRawExclusion
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCornerSublevel
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem sublevelExact_coreClosed : IsClosed (Set.range loopComplementVertex.map) :=
   loopComplementVertex.isClosedEmbedding_map.isClosed_range
@@ -53,4 +46,4 @@ theorem loopCircleCornerBase_sublevel {z : loopCircleBase} :
     rw [loopCircleSection_projection] at hq
     exact hq
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -15,9 +15,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -66,7 +66,7 @@ theorem hasExtinctObservationNucleusOfCutCapCompletion_of_hasExtinctRetainedCore
 theorem hasExtinctObservationNucleusOfCutCapCompletion_of_hasExtinctObservationTower
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : DifferentialGeometry.PDE.RicciFlow.Surgery.hasExtinctObservationTower M g) :
+    (h : DifferentialGeometry.RicciFlow.Surgery.hasExtinctObservationTower M g) :
     HasExtinctObservationNucleusOfCutCapCompletion
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g := by
   obtain ⟨T, hc, hout, hctrl, hextinct⟩ := h
@@ -77,11 +77,11 @@ theorem hasExtinctObservationNucleusOfCutCapCompletion_of_hasExtinctObservationT
 theorem hasExtinctObservationNucleusOfCutCapCompletion_of_hasCoreCompatibleObservationTower
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : DifferentialGeometry.PDE.RicciFlow.Surgery.hasCoreCompatibleObservationTower M g) :
+    (h : DifferentialGeometry.RicciFlow.Surgery.hasCoreCompatibleObservationTower M g) :
     HasExtinctObservationNucleusOfCutCapCompletion
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g :=
   hasExtinctObservationNucleusOfCutCapCompletion_of_hasExtinctObservationTower M g
-    (DifferentialGeometry.PDE.RicciFlow.Surgery.hasExtinctObservationTower_of_coreCompatible
+    (DifferentialGeometry.RicciFlow.Surgery.hasExtinctObservationTower_of_coreCompatible
       M g h)
 
 theorem hasExtinctObservationNucleusOfCutCapCompletion_of_hasEmbeddedCoreObservationTower
@@ -275,4 +275,4 @@ theorem exists_extinctBy_not_extinctByLevelWithin (P : OrientedThreeStage.{u})
     (ObservationTower.extinctBy_half_empty_not_extinctByLevelWithin P g).1,
     (ObservationTower.extinctBy_half_empty_not_extinctByLevelWithin P g).2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

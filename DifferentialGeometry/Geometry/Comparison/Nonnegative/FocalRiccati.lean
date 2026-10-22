@@ -27,8 +27,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-
-
 def HasFocalJacobiBound (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) : Prop :=
   ∀ (x : M) (r : ℝ), ∃ ρ : ℝ, 0 < ρ ∧
@@ -44,8 +42,6 @@ def HasFocalJacobiBound (g : SmoothRiemannianMetric I M)
           ∀ h : ℝ, 0 ≤ h → h < ρ →
             g.inner (σ h) (J h) (J h) ≤ g.inner (σ 0) (J 0) (J 0)
 
-
-
 omit [ConnectedSpace M] in
 theorem dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
@@ -60,8 +56,6 @@ theorem dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
     (fun s _ => le_of_eq (inner_velocity_intrinsicGeodesic (I := I) g hEnorm y u hu s))
   rw [intrinsicGeodesic_zero (I := I) g hEnorm y u] at h1
   linarith
-
-
 
 omit [ConnectedSpace M] in
 theorem hasParallelVariationFocalBound_of_focalJacobiBound

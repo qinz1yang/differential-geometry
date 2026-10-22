@@ -1,14 +1,14 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
-
 import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
@@ -146,4 +146,4 @@ theorem metric_tower_convergence
       B a)
     (congrFun herr_eq n).symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

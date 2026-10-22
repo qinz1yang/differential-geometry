@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoresCollarHCOL
 
-/-!
-# Consumer of the BD0 collar synthesis (lane S-COLLAR, G3, suffix `_HCOL`)
-
-`cuspCoresCollar_embedded_HCOL`: on the enhanced chain, from the premises of E4b alone, there is a
-`BoundaryTori` `Et` with a `CuspCores W Et`, every port torus `Et.torusMap i : T² → W` a topological
-embedding (`BoundaryTori.torusMap_isEmbedding`), `∂W = ⋃ᵢ range (Et.torusMap i)` (the `ports` field
-of `CuspCores`) and `range (Et.torusMap i)` the actual boundary component `component i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 open DifferentialGeometry.Topology.HalfCollarHCOL
 
@@ -51,8 +42,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The actual port tori of the enhanced chain**: embedded, exhausting `∂W`, labelled by the
-cusp components, together with `CuspCores W Et`. -/
 theorem cuspCoresCollar_embedded_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

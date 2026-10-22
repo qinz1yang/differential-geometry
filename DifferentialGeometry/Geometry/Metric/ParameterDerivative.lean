@@ -1,8 +1,6 @@
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold
@@ -13,9 +11,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
-
 
 theorem contMDiffAt_deriv_fst {f : ℝ × M → ℝ} {q : ℝ × M}
     (hf : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ f q) :
@@ -40,8 +35,6 @@ theorem contMDiffAt_deriv_fst {f : ℝ × M → ℝ} {q : ℝ × M}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p.1).symm 1))))
   simp only [ContinuousLinearEquiv.apply_symm_apply]
   rfl
-
-
 
 theorem contDiffAt_deriv_fst {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {f : ℝ × V → ℝ} {q : ℝ × V} (hf : ContDiffAt ℝ ∞ f q) :

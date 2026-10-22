@@ -6,7 +6,6 @@ import Mathlib.Analysis.Normed.Lp.SmoothApprox
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.MeasureTheory.Function.L2Space
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function

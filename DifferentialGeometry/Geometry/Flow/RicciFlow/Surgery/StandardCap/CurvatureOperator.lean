@@ -6,7 +6,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold InnerProductSpace
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem metric_curvatureOperator_nonnegative (x : E3) :
@@ -29,4 +29,4 @@ theorem metric_curvatureOperator_nonnegative (x : E3) :
       (warpingFunction_pos (norm_pos_iff.mpr hx))
       (deriv_deriv_warpingFunction_nonpos (norm_nonneg x)) hslope
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

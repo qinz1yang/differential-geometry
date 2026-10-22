@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle _root_.Manifold Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -257,13 +257,13 @@ theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_referenc
     hregular₁ hregular₂ hcomplete₂ hR₁ hR₂ hcurv₁ hcurv₂ hinit
   exact fun t ht => heq t (Ioo_subset_Icc_self ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -309,4 +309,4 @@ theorem forward_unique_on_closedOpen_of_complete_bounded_curvature_of_buffered_r
     (fun q hq => hUbound q ⟨hq.1, hq.2.trans_lt hvc⟩)
     hcurv hinit t ⟨ht.1, htv.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

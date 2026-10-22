@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -163,4 +163,4 @@ theorem exists_cap_capture (H : ObservedHistory.{u}) {p : CutoffParameters}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

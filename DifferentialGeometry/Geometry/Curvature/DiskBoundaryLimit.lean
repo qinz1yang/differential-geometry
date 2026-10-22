@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Vanishing
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
@@ -14,9 +12,6 @@ open DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
 
 theorem tendsto_intervalIntegral_diskMapTraceBoundaryDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

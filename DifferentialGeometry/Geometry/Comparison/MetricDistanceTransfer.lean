@@ -3,7 +3,7 @@ import Mathlib.Analysis.Normed.Module.Connected
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle Filter Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Riemannian
@@ -110,7 +110,6 @@ private theorem metricPathELength_congr_curve (g : SmoothRiemannianMetric I M)
     metricPathELength (I := I) g gamma a b = metricPathELength (I := I) g gamma' a b := by
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.pathELength_congr heq
-
 
 private theorem edistOf_le_of_mem_closedBall (h : SmoothRiemannianMetric J N) (p : N)
     {rho : ℝ} (hrho : 0 ≤ rho) {a b : N}
@@ -463,4 +462,4 @@ theorem crossModel_toReal_transfer [FiniteDimensional ℝ E'] [T2Space M] [T2Spa
 
 end CrossModel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

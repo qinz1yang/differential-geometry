@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarSingularMargin
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# The collar singular margin on the edge charts of the LC87 family
-
-Lane C14-FAM, register R8 (design `build-logs/resume/design-C14-FAM.md` (e)).
-`EdgeFamily.collar_singular_margin_FAM`: for the edge chart `c` of an LC87 edge family at a
-centre `j` (normalized at `j`: metric `ρ(j)⁻² g`, scale `ρ/ρ(j)`, smoothing `F/ρ(j)`), at every
-collar point `x` and every `y ∈ B(x, 100ρ(x)/ρ(j))`, the pair
-`J = (η_j, (F/ρ(j))/(ρ/ρ(j))) = (η_j, F/ρ)` has least singular value `> 9/10` after the factor
-`ρ(x)/ρ(j)` (TCP04, EDP03), as soon as the family's collar quality `γc ≤ 1/100` and plane-map
-quality `βc ≤ 10⁻⁵` (both hold in the producers: `γc < 1/100`, `βc < γc/1000`). Applies to the
-edge family of `LocalChartPacketsC14` (`P.edge`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,9 +24,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **The collar singular margin of an LC87 edge chart** (R8; TCP04, EDP03), normalized at the
-centre `j`: at a collar point `x` and every `y ∈ B(x, 100ρ(x)/ρ(j))`, every unit `ξ ∈ ℝ²` has a
-`ρ(j)⁻²g`-unit `W` with `⟨(ρ(x)/ρ(j)) DJ(y) W, ξ⟩ > 9/10`. -/
 theorem EdgeFamily.collar_singular_margin_FAM
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) {j : X} (hj : j ∈ Fe.centres) :

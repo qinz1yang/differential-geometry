@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Scalar
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
 import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
 import Mathlib.Topology.UniformSpace.CompactConvergence
@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 
@@ -182,6 +182,6 @@ theorem metric_integrals_tendsto_of_metricCInf [Nonempty M]
   · exact (OnePoint.continuous_iff_from_nat
       (fun p : OnePoint ℕ => surfaceEntropy (p.elim g gSeq))).mp hN
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

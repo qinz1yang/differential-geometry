@@ -8,20 +8,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BallCompact_S9
 
 set_option autoImplicit false
 
-/-!
-# CH12-S122 / G2a: initial `∇^j Rm` from the metric jets (`∃ C_j`, `δ' ≤ 1`, `η₀ ≤ 1/2`), the reference-bundle bound
-for the hyperbolic metric on a compact ball, and compactness of the scaled closed balls in `↥(ball 2R)`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Init
 
@@ -67,7 +62,6 @@ section Ref
 
 variable (H : FiniteVolumeHyperbolicModel.{u})
 
-/-- the hyperbolic reference metric has bounded curvature derivatives (`∇^s Rm`, `s ≤ j`) on the compact ball. -/
 theorem exists_refCurv_S122 (ρ : ℝ) (j : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ z : H.Carrier, riemannianEDistOf H.metric H.basepoint z ≤ ENNReal.ofReal ρ →
       ∀ s ≤ j, curvDerivNorm s H.metric z ≤ A := by
@@ -93,7 +87,6 @@ section Ball
 
 variable (H : FiniteVolumeHyperbolicModel.{u})
 
-/-- the closed `g`-ball of radius `ρ/4` about a point of `ball (2R - ρ)` is compact in `↥(ball 2R)` when `g ≥ G/2`. -/
 theorem isCompact_closedBall_scaled_S122 {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
     (g : SmoothRiemannianMetric (𝓡 3) (ballU_S98 H R))
     (hcomp : ∀ (y : ballU_S98 H R) (v : TangentSpace (𝓡 3) y),
@@ -142,4 +135,4 @@ theorem isCompact_closedBall_scaled_S122 {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ
 
 end Ball
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

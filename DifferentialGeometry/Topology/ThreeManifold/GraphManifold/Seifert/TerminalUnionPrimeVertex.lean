@@ -2,41 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Termina
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
 import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
 
-/-!
-# Vertex groups of good blocks
-
-Chapter 5 plan P4, the vertex condition of T2 for good Seifert blocks with a free port.
-
-Loops of a self-homotopy. For a homotopy `H` from the identity of `X` to itself, the trajectory
-loop `turnLoop H x` commutes with every loop at `x` (`commute_turnLoop`, from
-`Path.Homotopic.map_trans_evalAt`), and the trajectories at two points are conjugate along any
-path, also after pushing forward (`turnLoop_naturality`). Hence an element conjugate to it is
-central, resp. trivial, as soon as it is (`commute_iff_of_conj`, `eq_one_of_conj`).
-
-Fibre loops. On a product-fibred piece the fibre rotation `ProductFibredPiece.turn` (rotating the
-circle factor of the trivialization once) is such a homotopy. On a port it rotates the second
-torus coordinate (`turn_portMap`), whose loop `torusTurnLoop` is nontrivial in π₁ of the torus
-(`torusTurnLoop_ne_one`, through the generator of π₁ of the unit circle).
-
-Blocks. `SeifertBlock.fibreClass p` is the fibre loop at a point `p` of the product piece, pushed
-into the block. On a free port it is nontrivial when the block is good
-(`fibreClass_freePort_ne_one`), and the free port makes π₁ non-cyclic. It is central: without
-fillings the product piece is the whole block; with one filling by van Kampen along the filling
-seam (`commute_of_openCover`), the solid-torus region having cyclic π₁ and the product region
-being π₁-isomorphic to the product piece (K10b's region retractions). A central nontrivial fibre
-makes π₁ freely indecomposable (`indecomposableNoncyclic_of_commute`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Turn
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -344,7 +319,7 @@ theorem injective_freePort (hB : B.IsGoodBlock) (r : Fin d.ports) (x : Torus) :
       (B.product.portMap (B.port (.inl r)) x)).comp
         (FundamentalGroup.map (B.product.portMap (B.port (.inl r))) x)) := by
   have hinj := (B.isGoodBlock_iff.mp hB) r x
-  rw [B.external_boundaryMap_free r, GC.Topology.fundamentalGroup_map_comp] at hinj
+  rw [B.external_boundaryMap_free r, DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hinj
   exact hinj
 
 theorem fibreClass_freePort_ne_one (hB : B.IsGoodBlock) (r : Fin d.ports) (x : Torus) :
@@ -420,7 +395,7 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_one (h1 : d.fillingCount = 
   have hid : Function.Bijective (FundamentalGroup.map (fR.comp incl) p₀) := by
     rw [hcomp]
     exact bijective_map_homeomorph (Homeomorph.refl _) p₀
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
   have hincl : Function.Bijective (FundamentalGroup.map incl p₀) :=
     (Function.Bijective.of_comp_iff' (hfRb _) _).mp hid
   have hl : G.leftPiece j = B.piece (some m0) := B.leftPiece_seam m0
@@ -474,7 +449,7 @@ theorem indecomposableNoncyclic_of_commute (hB : B.IsGoodBlock) (hp : d.ports �
     not_isCyclic_of_injective _ (B.injective_freePort hB r (1, 1))
       (indecomposableNoncyclic_torus _).2
   have hq' : IndecomposableNoncyclic (FundamentalGroup W.Carrier (B.productToCarrier q)) :=
-    ⟨GC.Group.freelyIndecomposable_of_center_nontrivial _ _ hz hq, hnc⟩
+    ⟨DifferentialGeometry.GroupTheory.freelyIndecomposable_of_center_nontrivial _ _ hz hq, hnc⟩
   have := B.connectedSpace
   have := Manifold.locallyPathConnectedSpace_of_modelWithCorners (M := W.Carrier) W.model
   have : PathConnectedSpace W.Carrier := PathConnectedSpace.of_locallyPathConnectedSpace
@@ -482,4 +457,4 @@ theorem indecomposableNoncyclic_of_commute (hB : B.IsGoodBlock) (hp : d.ports �
 
 end SeifertBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

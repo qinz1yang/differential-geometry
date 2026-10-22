@@ -82,9 +82,6 @@ private theorem norm_second_fderiv_symm_le
         (D.le_opNorm w) (norm_nonneg _) (by positivity)
     _ = _ := by ring
 
-/-- For the supplied coordinate homeomorphism, a bounded punctured forward
-Hessian gives a bounded punctured inverse Hessian. The inverse is unchanged,
-and no second derivative at the center is assumed in either direction. -/
 theorem exists_eventually_norm_second_fderiv_symm_le
     (e : OpenPartialHomeomorph ℂ ℂ) {a : ℂ}
     (ha : a ∈ e.source) (hea : e a = 0)

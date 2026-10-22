@@ -12,24 +12,20 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (K : Geometry.SimplicialComplex ℝ E) {s : Finset E}
 
-
 def geometricFaceCellMap (hs : s ∈ K.faces) :
     TopCat.of (Convexity.StdSimplex.coordinateSet ℝ s) ⟶ TopCat.of K.space :=
   (TopCat.isoOfHomeo (geometricFaceHomeomorphism K hs)).hom ≫
     DifferentialGeometry.TopCat.subspaceInclusion (Geometry.SimplicialComplex.convexHull_subset_space hs)
-
 
 def geometricFaceAttachingMap (hs : s ∈ K.faces) :
     TopCat.of (DifferentialGeometry.Simplex.boundary s) ⟶ TopCat.of (geometricFaceCostar K s).space :=
   (TopCat.isoOfHomeo (geometricFaceBoundaryHomeomorphism K hs)).hom ≫
     DifferentialGeometry.TopCat.subspaceInclusion inter_subset_right
 
-
 @[simp]
 theorem geometricFaceCellMap_apply (hs : s ∈ K.faces) (x : Convexity.StdSimplex.coordinateSet ℝ s) :
     (geometricFaceCellMap K hs x : E) =
       DifferentialGeometry.Simplex.vertexMap (fun i : s => (i : E)) x := rfl
-
 
 @[simp]
 theorem geometricFaceAttachingMap_apply (hs : s ∈ K.faces) (x : DifferentialGeometry.Simplex.boundary s) :

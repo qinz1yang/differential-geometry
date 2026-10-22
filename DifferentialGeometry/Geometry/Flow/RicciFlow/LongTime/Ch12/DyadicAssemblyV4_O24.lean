@@ -7,23 +7,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O24 G1: the dyadic assembly of HPI03 in the v4 form (`[FROZEN v4] CH12-O20/O24`):
-the step contract `hstep` has the "frequently" initial conjunct of `[FROZEN v3] CH12-O20` and
-an extra `C^k` closeness clause for the isotopy `E` (`|∇^i (E_μ^* h - h)| < ε`, `i ≤ k`, on
-`B(4R)`), and the output S8 v4 carries it as `|∇^k (E_j(μ)^* h - h)| < η_j` for `k ≤ ν_j` on
-`B(4ρ_j)`.  Same recursion as `hpi03_discrete_of_step_O20`; the base time is a "frequent" time
-`T ≥ Th 0`. -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hstep : ∃ β : ℝ → ℝ, (∀ t, 0 < β t) ∧
       (∀ T' : ℝ, ∃ t : ℝ, T' ≤ t ∧ 0 < t ∧
         ∃ g₀ : H.Carrier → (postStage F.observation t).Carrier,
@@ -276,4 +269,4 @@ theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric
   rw [← hst j]
   exact e2.symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

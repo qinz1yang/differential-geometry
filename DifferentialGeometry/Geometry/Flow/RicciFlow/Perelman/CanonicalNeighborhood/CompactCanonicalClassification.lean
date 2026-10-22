@@ -5,9 +5,9 @@ noncomputable section
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -27,7 +27,6 @@ theorem exists_compact_canonical_poincareStandard_tolerance :
   · obtain ⟨z, hr⟩ := hr
     exact Or.inr (Or.inl (admitsConstantPositiveSectionalCurvature_of_roundComponent M hr.some))
   · exact Or.inr (Or.inr hc)
-
 
 theorem exists_compact_component_canonical_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
@@ -57,4 +56,4 @@ theorem exists_compact_component_canonical_poincareStandard_tolerance :
       (admitsConstantPositiveSectionalCurvature_of_roundComponent (M.component c) hr.some))
   · exact Or.inr (Or.inr hc)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

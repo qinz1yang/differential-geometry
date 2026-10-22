@@ -1,22 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
 
-/-!
-# The Clifford torus pairing reverses boundary orientation
-
-We put the half collars of the two boundary tori of the disjoint union of two solid tori into the
-form required by a torus pairing, and prove that the two collars induce opposite boundary
-orientations from the orientation pulled back from the three-sphere. The proof writes both
-collars, after folding into the sphere, through the signed Clifford collar: one through the
-reflection `s ↦ -s` and one directly, so the comparison map is conjugate to that reflection.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 theorem orientation_map_symm_eq_neg_of_det_neg {V W : Type*} [AddCommGroup V] [Module ℝ V]
@@ -420,4 +410,4 @@ theorem cliffordReversing :
         (key.trans (congrArg (fun z => -Orientation.map (Fin 3) R.symm z) hOR).symm)
     exact result
   exact closed
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

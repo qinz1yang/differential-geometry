@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HPS02CkIsometr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrNaturalitySource_O19
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
-/-!
-# CH12-O26 G1: distance invariance under isometries; HPS02 S1 v3
-
-* `riemannianEDistOf_isometry_O26`: a smooth isometric equivalence `e : H ≃ H'`
-  (`localPullInner H'.metric e = H.metric.inner`) preserves `riemannianEDistOf`.
-* `hps02_Ck_isometry_O26`: S1 v3 = S1 v2 with the edist clauses in `riemannianEDistOf H.metric`
-  (`[FROZEN] CH12-O26`: the `Manifold.riemannianEDist (𝓡 3)` of S1 v2 elaborates with the
-  model-space norm on the tangent spaces, not with `H.metric`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,15 +10,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Distance invariance.**  A smooth isometric equivalence preserves `riemannianEDistOf`. -/
 theorem riemannianEDistOf_isometry_O26 (H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
@@ -49,9 +38,6 @@ theorem riemannianEDistOf_isometry_O26 (H H' : FiniteVolumeHyperbolicModel.{u})
     simp only [hinner]
   exact h1.symm.trans h2
 
-/-- **HPS02 (S1 v3).**  `hHG06` = sheet S0 verbatim; `hHPS01` = hHPS01 v3 of `[FROZEN] CH12-O26`.
-Conclusion = S1 v2 (`hps02_Ck_isometry_O19`) with both edist clauses measured by
-`riemannianEDistOf H.metric` (the distance consumed by `transfer_isotopy_of_Ck_close_CX3`). -/
 theorem hps02_Ck_isometry_O26
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -143,4 +129,4 @@ theorem hps02_Ck_isometry_O26
     hOR.trans ((riemannianBallOf_mono H.metric o (by linarith)).trans (hball2.trans hU))
   exact ⟨e, he, he', hiso, he'.comp_contMDiffOn (hf.mono hOU), h1, h2, h3, h4, h5, h6⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

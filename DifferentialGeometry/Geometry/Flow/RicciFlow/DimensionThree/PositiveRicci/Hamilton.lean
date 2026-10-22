@@ -7,7 +7,6 @@ noncomputable section
 universe u uE uH
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace HamiltonPositiveRicci
 
@@ -42,8 +41,6 @@ theorem hamilton_positive_ricci
     (constant_positive_sectional_curvature_iff_spherical_space_form
       (I := I) (M := M) hM).1 hconst⟩
 
-
 end HamiltonPositiveRicci
 end RicciFlow
-end PDE
 end DifferentialGeometry

@@ -1,33 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceData
-
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedOverlapClosedBirth`
-
-来源：donor `PreparedOverlapClosedBirth.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）。patched-at-path：下游 `PreparedOverlapClosedSeam` 对它做
-`open private … from` 原路径，故不做 PortC11P + shim（原路径文本 = 本文件）：
-* 陈述里 `PreparedDistanceClassProvider fixed recenter Cdist` 的 universe 被自动成 `u_1`，而证明体
-  里 `exists_prepared_two_overlap_extension_with_closed_birth_with_native_certificate` 要 `.{u}`
-  （l.1052 "Application type mismatch … `PreparedClassProviderWithNative.{u_1}` vs `.{u}`"）→ 陈述里
-  写 `PreparedDistanceClassProvider.{u}`；
-* 陈述里只出现、证明不引用的 binder（`I` / `IV` / `IL` / `hbuffer`）加 `_` 前缀
-  （unusedVariables；binder 名不改变陈述）；
-* 两处孤立 `·`（单独一行后接 `exact` / `obtain`）合并成 `· tactic`（风格 linter）。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPortC11P
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open private exists_prepared_closed_birth_class_before_quality_with_native_certificate_with_reserve_quality from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
@@ -37,9 +21,6 @@ open private exists_ready_two_overlap_geometric_extension
   exists_ready_two_overlap_geometric_extension_with_native_certificate from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapExtension
 
-/-- Retain the exact paid birth callback through the prepared future class and
-one fine-tail construction. The whole geometric result comes from the shared
-ready-class core; neither the old class nor either actual join is reselected. -/
 private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_native_certificate_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
@@ -362,7 +343,6 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
     AK AJ hKhor hJhor hfinalKplus hfinalJ hestKplus hqsBirthOld hbirthKplus
     T hbuffer t hbt x hx
 
-/-- Forget only the four reserve-quality bounds from the same selected native extension. -/
 private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
     (fixed : StaticCapScaffold) (recenter : ℝ)
@@ -602,7 +582,6 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
   exact ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew,
     QzeroNew, QbirthNew, QallNew, r, κJ, hAll.2.2.2.2.2⟩
 
-/-- Compatibility projection of the same generic native construction. -/
 theorem exists_prepared_two_overlap_extension_with_closed_birth
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass :
@@ -893,7 +872,6 @@ theorem exists_prepared_two_overlap_extension_with_closed_birth
     nativeProjectionh33.2.2.2.1, nativeProjectionh33.2.2.2.2.1, nativeProjectionh33.2.2.2.2.2.1,
     nativeProjectionh33.2.2.2.2.2.2.2⟩
 
-/-- The same native construction retaining the actual event distance certificate. -/
 theorem exists_prepared_two_overlap_extension_with_closed_birth_with_distance_scalars
     (Cdist : ℝ≥0)
     (fixed : StaticCapScaffold) (recenter : ℝ)
@@ -1127,4 +1105,4 @@ theorem exists_prepared_two_overlap_extension_with_closed_birth_with_distance_sc
     κOld qOld qsOld QbirthOld hQbirthOld pK recordsK hclassK hfixedOld hrcOld hcontrolK
     oldExtension.toNative oldControl c offset Aold hHhor hKB Bfuture R hBfuture hR
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

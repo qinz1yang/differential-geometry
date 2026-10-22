@@ -1,28 +1,16 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullLeafDefsC12X
 
-/-!
-# Strong spatial crossing continuation with full necks (C12X, S16 G2f)
-
-`strongSpatialCrossingContinuationFull_holds_C12X` proves
-`StrongSpatialCrossingContinuationFull_C12X P₀ g₀` by the tree proof of
-`strongSpatialCrossingContinuation_holds` (`Surgery/Topology/StrongSpatialCrossingContinuationLeaf`)
-re-threaded: the blow-up lemma is the full one (G2d), the event branch transports along
-`prefixAt` by G2b, the terminal branch uses `strong_clause_full_of_extendAt_C12X` (G2e), and the
-accuracy is diagonal (`ε₁ := ε`, admissible because `ε ≤ εStrong_C12X`).  Private Leaf lemmas
-are reused via `open private`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private RetainedCoreHistory.exists_spatial_crossing_bad_point
   RetainedCoreHistory.le_static_scale_of_neckRadius_le
@@ -31,7 +19,6 @@ open private RetainedCoreHistory.exists_spatial_crossing_bad_point
 
 universe u
 
-/-- Untruncated `strongSpatialCrossingContinuation_holds` on the diagonal (`ε₁ := ε`). -/
 theorem strongSpatialCrossingContinuationFull_holds_C12X (P₀ : OrientedThreeStage.{u})
     (g₀ : P₀.Metric) : StrongSpatialCrossingContinuationFull_C12X P₀ g₀ := by
   intro ε hε hεbar
@@ -280,6 +267,6 @@ theorem strongSpatialCrossingContinuationFull_holds_C12X (P₀ : OrientedThreeSt
       (fun n => (hbad n).2.2.2.1) (fun n => (hbad n).2.2.2.2.2) hRt (hσ.comp hψ₂) hT hM ŷ hŷ
       (fun T hT0 hTT => ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

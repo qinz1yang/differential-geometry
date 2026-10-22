@@ -11,27 +11,6 @@ import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Surface.Recognition.DiskAnnulusSphere
 
-/-!
-# LFR24's smooth disk: a topological-disk sublevel with a regular band is a smooth disk (SF6)
-
-Let `f` be smooth on an open set `W` of a boundaryless smooth surface `Z`, `s < s'`, with a smooth
-field `Y` on `W` such that `df(Y) > 0` on the compact band `f⁻¹[s, s']`, and suppose the sublevel
-`D_s = {f ≤ s}` is a topological closed disk with boundary circle `{f = s}`.  Then `D_s` is the image
-of a smooth embedding of the closed unit disk `ClosedCell 2`, with boundary circle onto `{f = s}`.
-
-This is the clause "D_s is a smooth compact disk" of LFR24 (blueprint master207A:26862; Hirsch 9.3.7 in
-the blueprint), proved without the classification of surfaces (lane SF-C, route of its sheet):
-
-1. the collar of the band makes `D_{s'}` a topological disk (`exists_disk_sublevel_of_field`);
-2. the rounded fibre `Σ = {(x,t) ∈ W × ℝ | f x + t² = s'}` is a regular level set, homeomorphic to
-   `S²` (its two halves are copies of `D_{s'}`, `twisted_sphere_homeomorph`), hence diffeomorphic to `S²`
-   (`nonempty_diffeomorph_sphereTwo_of_homeomorph`);
-3. the level `{f = s}` is a compact connected regular level, a smooth circle (lane N1), embedded in
-   the upper half of `Σ`, where the projection to `Z` is a local diffeomorphism (no fold over `D_s`);
-4. smooth Schoenflies on `S²` (`exists_two_smooth_disks_sphere_of_circle`) gives two smooth disks; the
-   one on the side of `D_s` (`union_eq_range_or_range`) is projected back to `Z`.
--/
-
 set_option autoImplicit false
 
 open Set Metric Function Topology
@@ -49,8 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Z : Type*} [TopologicalSpace Z] [ChartedSpace H Z] [IsManifold I ∞ Z]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ Z] in
-/-- A function smooth on an open set `W` with a nonzero differential at `x ∈ W` restricts to a
-submersion at `x` on the open submanifold `W`. -/
 theorem surjective_mfderiv_restrict_opens {W : TopologicalSpace.Opens Z} {f : Z → ℝ}
     (hfW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f W) (x : W) (hx : ∃ v, mvfderiv (I := I) f x v ≠ 0) :
     Surjective (mfderiv I 𝓘(ℝ, ℝ) (fun y : W => f y) x) := by
@@ -68,7 +45,6 @@ theorem surjective_mfderiv_restrict_opens {W : TopologicalSpace.Opens Z} {f : Z 
   exact div_mul_cancel₀ y hv
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ Z] in
-/-- The open unit disk inside `Disk n` is connected. -/
 theorem isConnected_diskInterior (n : ℕ) : IsConnected (diskInterior n) := by
   have himage : (Subtype.val : Disk n → EuclideanSpace ℝ (Fin n)) '' diskInterior n =
       ball (0 : EuclideanSpace ℝ (Fin n)) 1 := by
@@ -86,7 +62,6 @@ theorem isConnected_diskInterior (n : ℕ) : IsConnected (diskInterior n) := by
   exact (convex_ball (0 : EuclideanSpace ℝ (Fin n)) 1).isPreconnected
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ Z] in
-/-- The boundary circle of `Disk 2` is connected. -/
 theorem isConnected_diskSphere_two : IsConnected (diskSphere 2) := by
   have himage : (Subtype.val : Disk 2 → EuclideanSpace ℝ (Fin 2)) '' diskSphere 2 =
       sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
@@ -109,11 +84,6 @@ theorem isConnected_diskSphere_two : IsConnected (diskSphere 2) := by
     rw [himage]
     exact hc.isPreconnected
 
-/-- **SF6 (LFR24's smooth disk).** On a boundaryless smooth surface, let `f` be smooth on an open set
-`W ⊇ {f ≤ s'}` (compact), with a smooth field `Y` on an open `W' ⊇ f⁻¹[s, s']` such that `df(Y) > 0` on
-`f⁻¹[s, s']`, `s < s'`.
-If `{f ≤ s}` is a topological closed disk with boundary circle `{f = s}`, it is a smooth closed disk:
-the image of a smooth embedding of `ClosedCell 2` carrying the boundary circle onto `{f = s}`. -/
 theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     (hE : Module.finrank ℝ E = 2) {f : Z → ℝ} (hf : Continuous f) {W : Set Z} (hW : IsOpen W)
     (hfW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f W) {s s' : ℝ} (hss' : s < s')
@@ -126,7 +96,6 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     ∃ b : ClosedCell 2 → Z, Manifold.IsSmoothEmbedding (𝓡∂ 2) I ∞ b ∧ range b = {x | f x ≤ s} ∧
       range (b ∘ cellBoundaryInclusion 2) = {x | f x = s} := by
   classical
-  ------------------------------------------------------------------ step 1: `D_{s'}` is a disk
   have hK : IsCompact (f ⁻¹' Icc s s') :=
     hcpt.of_isClosed_subset (isClosed_Icc.preimage hf) fun x hx => hx.2
   have hKW : f ⁻¹' Icc s s' ⊆ W := fun x hx => hsub hx.2
@@ -135,7 +104,6 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
       (fun x hx => ⟨hKW hx, hKW' hx⟩) Y (hY.mono inter_subset_right) hpos hφ hφ' hrange hbd
   have hdf : ∀ x, f x ∈ Icc s s' → ∃ v, mvfderiv (I := I) f x v ≠ 0 :=
     fun x hx => ⟨Y x, (hpos x hx).ne'⟩
-  ------------------------------------------------------------------ step 2: the rounded fibre
   let Wo : TopologicalSpace.Opens Z := ⟨W, hW⟩
   have hfWo : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f (Wo : Set Z) := hfW
   let G : Wo × ℝ → ℝ := roundedHeight Wo f
@@ -156,7 +124,6 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     DifferentialGeometry.Topology.Manifold.regularFiberChartedSpace G s' hG hGreg
   have _ : IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ ℝ) → ℝ) ∞ S :=
     DifferentialGeometry.Topology.Manifold.regularFiberIsManifold G s' hG hGreg
-  -- the two halves of `S` are copies of `D_{s'}`
   have hφ'le : ∀ x, f (φ' x) ≤ s' := fun x => by
     have hx : φ' x ∈ range φ' := mem_range_self x
     rw [hφ'r] at hx
@@ -231,7 +198,6 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   have hk : Module.finrank ℝ (E × ℝ) - Module.finrank ℝ ℝ = 2 := by
     simp [Module.finrank_prod, hE]
   obtain ⟨Ψ⟩ := nonempty_diffeomorph_sphereTwo_of_homeomorph hk hS
-  ------------------------------------------------------------------ step 3: the level circle
   let fW : Wo → ℝ := fun x => f x
   have hfWs : ContMDiff I 𝓘(ℝ, ℝ) ∞ fW := hfWo.comp_contMDiff contMDiff_subtype_val fun x => x.2
   have hLreg : ∀ x : Wo, fW x = s → Surjective (mfderiv I 𝓘(ℝ, ℝ) fW x) := fun x hx =>
@@ -339,10 +305,8 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   have hγ : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) (𝓡 2) ∞ γ :=
     ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv (by simp) hγc hγinj,
       (hγc.continuous.isClosedEmbedding hγi).isEmbedding⟩
-  ------------------------------------------------------------------ step 4: Schoenflies on `S²`
   obtain ⟨b₀, b₁, hb₀, hb₁, hb₀C, hb₁C, hcov', hint'⟩ :=
     Handle.exists_two_smooth_disks_sphere_of_circle hγ
-  ------------------------------------------------------------------ step 5: the side of `D_s`
   have hφW : ∀ x, φ x ∈ W := fun x => hsub ((hφle x).trans hss'.le)
   let hφt : Disk 2 → ℝ := fun x => √(s' - f (φ x))
   have hφpos : ∀ x, 0 < hφt x := fun x =>
@@ -447,7 +411,6 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     rcases hside with h | h
     · exact ⟨b₀, hb₀, hb₀C, h.symm.trans hPC_eq⟩
     · exact ⟨b₁, hb₁, hb₁C, h.symm.trans hPC_eq⟩
-  ------------------------------------------------------------------ step 6: back to `Z`
   let π : S → Z := fun p => (p.1.1 : Z)
   have hπ : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ ℝ) → ℝ) I ∞ π :=
     contMDiff_subtype_val.comp (contMDiff_fst.comp hSval)

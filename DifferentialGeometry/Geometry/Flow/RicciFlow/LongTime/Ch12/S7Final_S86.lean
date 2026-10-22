@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLiftMain_S86
 
-/-!
-# CH12-S86 G3: S7 v3 (`hpi02_inverse_comparison_S86`)
-S7 v2 ([FROZEN] CH12-O19) with `[T2Space N]` ([FROZEN v2] CH12-S76).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -12,7 +7,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Manifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -46,4 +41,4 @@ theorem hpi02_inverse_comparison_S86 : ∀ (H : FiniteVolumeHyperbolicModel.{u})
       (fun p hp => lt_of_lt_of_le (hck 0 (Nat.zero_le _) p hp) hδ8)
       (fun q hq => lt_of_lt_of_le (hck' 0 (Nat.zero_le _) q hq) hδ8))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

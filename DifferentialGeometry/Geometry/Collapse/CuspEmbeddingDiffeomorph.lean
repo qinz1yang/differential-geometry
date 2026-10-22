@@ -4,7 +4,7 @@ import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegul
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint Set
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -15,8 +15,6 @@ variable {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
 
-/-- The actual cusp immersion has invertible derivative because both tangent
-spaces have dimension three. No metric-error smallness is needed. -/
 theorem CuspEmbedding.isInvertible_mfderiv_at
     (e : CuspEmbedding W g K δ X) (p : CuspHalfSpace) (hp : p ∈ cuspDomain) :
     (mfderiv halfCollarModel W.model e.toFun p).IsInvertible := by
@@ -30,8 +28,6 @@ theorem CuspEmbedding.isInvertible_mfderiv_at
   let L := (A.toLinearMap.linearEquivOfInjective (e.immersion p hp) hdim).toContinuousLinearEquiv
   exact ⟨L, rfl⟩
 
-/-- Package the given finite-order cusp embedding and its actual image as a
-partial diffeomorphism, retaining its total forward map and controlled domain. -/
 def CuspEmbedding.toPartialDiffeomorph
     (e : CuspEmbedding W g K δ X) :
     PartialDiffeomorph halfCollarModel W.model CuspHalfSpace W.Carrier (K + 1) := by

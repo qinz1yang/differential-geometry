@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Set Metric Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w z
 variable {X : ℕ → Type u} {E : ℕ → Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -67,4 +67,4 @@ theorem PointedGHConverges.exists_factor_limit_of_approximate_products
       (h.eventual_factor_nets_of_approximate_products f hδ)
   exact ⟨W, m, w, φ, hφ, hproper, hconv.complete_space, hconv, h.subsequence hφ⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -10,7 +10,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -123,7 +123,6 @@ theorem exists_common_flow_of_normalized_incoming_window
       rw [hlast₀ s ⟨G.lt.le, le_rfl⟩, H.backwardSurvivorIncomingMetric_terminal]
       exact localPullMetric_comp L.metric (H.backwardSurvivorIncomingMap first last hle G) Ξ
         (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) hΞ hΦ
-
 
 universe uE uH uM
 
@@ -399,5 +398,4 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
   exact hmarked.trans (H.backwardSurvivorMap_eq_point first (H.activeStage stop) hfs
     last hle hla y Atr).symm
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

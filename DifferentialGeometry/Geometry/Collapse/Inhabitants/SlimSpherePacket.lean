@@ -11,17 +11,12 @@ import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
-/-!
-The actual recharted round cylinder has an intrinsic metric, a slim packet and a product
-model for the same chosen chart. All geometric data precede the common threshold choice.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse GC.MetricGeometry
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -104,7 +99,7 @@ theorem exists_slimSphereThree_curvature_bounds (K : ℕ) :
       CheegerGromovCompactness.curvDerivNorm k slimSphereThreeMetric x ≤ A := by
   obtain ⟨A, hA⟩ := exists_slimSphere_curvature_bounds K
   refine ⟨A, fun k hk x => ?_⟩
-  exact (PDE.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross
+  exact (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross
     slimSphereMetric sphereCylinderRechartDiffeomorph.symm k x).trans_le
       (hA k hk (sphereCylinderRechartDiffeomorph.symm x))
 

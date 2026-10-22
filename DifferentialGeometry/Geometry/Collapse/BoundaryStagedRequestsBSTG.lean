@@ -2,47 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14St
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 
-/-!
-# The boundary staged requests and ONE staged boundary assignment (lane BSTG)
-
-Review 53 §6.2 / §8 (dispositions "Staged interface": a BOUNDARY staged adapter did not exist).
-The index-corrected boundary producer T3B_IDX2 (`lc88_boundary_packets_BFR_BCG5_IDX2`; here through
-its per-member form `lc88_boundary_packets_BFR_out_BQ_IDX4`, the same prefix and the same family)
-has, after its first output `δStar`, literally the binder groups of the closed producer
-(`a₂ | γ, β₀ | βc γc, σ₀ Δ₀ | β₂ Δ, τ₀ bc₀ | σc ε μ τ s b' s', a₀ b₁ | σ | Λ, w₀ | w, bd₀ | b |
-σs vs, b₀ | β | ζ cap, εr δ' Λ' | T e`), so the closed admissible prefixes
-`C14PreCirc … C14PreFinal` and the stage lemmas of the closed STG contract apply verbatim
-(`β₂`'s request is read before `βc`, and `3βc ≤ β 2` is kept). After `e` the boundary producer
-quantifies the sequence, outputs `V ≥ T` and `δ < δ'`, and takes `Lmax` and the cusp requests
-`βd, εN` right before the tail.
-
-* `C14StagedRequestsSTG.withBdryCaps_BSTG`: the boundary caps of the interior requests: `w`'s
-  request is intersected with `ω₃/8` at the `w` stage (B:10445–10447, `w < w_cap = ω₃/4`; `w` is
-  never re-chosen after `b`), `vs`'s request with `ϑ₃/8` (BCG02's value estimate needs the slim
-  value error below `ϑ₃/4`, B:8887–8889; review 57 §3.4: the boundary PR14–PR17 block, `ϑ₃` an
-  early boundary tolerance). `.meets_of_withBdryCaps_BSTG`.
-* `C14BdryStagedRequestsBSTG`: an STG record for the interior requests and the boundary requests
-  read AFTER `V` (the prefix `P` contains `β₁`): `βd, εN` (BR24's cusp quality and norm error,
-  upper), `rd` (the physical scale `r∂`, upper, reading `βd, εN`) and `H` (the cusp test /
-  Taylor length, LOWER). `.trivial`, `.inf`.
-* `bdryβd_BSTG = min(Rq.βd, β₁/2)` (BR24: below `β₁`), `bdryεN_BSTG`, `bdryH_BSTG = max(1, Rq.H)`,
-  `bdryRd_BSTG = min(Rq.rd, 1/(200 H∂))` (BRegPhysical's entry `1/(100H∂)`).
-* `eventually_bdry_ratio_sq_lt_BSTG`, `bdry_premise_mono_BSTG`: the certificate premise
-  `1000 δ_{n+1}² < w'·min(1/2, r/4)²` holds on a tail for a fixed `r > 0` and is monotone in `r`.
-* `exists_bdry_staged_assignment_BSTG`: for every early tolerance record `t`, boundary tolerance
-  `ϑ₃ > 0` and boundary request record `Rq`, ONE admissible prefix meeting `Rq`'s interior
-  requests with `3βc ≤ β 2`, `w < ω₃/4`, `vs < ϑ₃/4`, such that on every boundary sequence (BBR03's
-  ratios `δ_{n+1}`) with the outputs `V ≥ T`, `δ < δ'`, `Lmax = c14Lmax`, the cusp requests
-  `βd < β₁`, `εN` and the physical data `r∂, H∂` (`100 H∂ r∂ < 1`), every late member satisfies the
-  per-member conclusion `BoundaryPacketsOutBFR_BQ` of T3B_IDX2 at exactly these parameters AND the
-  premise at `r∂` — ONE common tail on which every conditional certificate of the member (late `ρ`
-  certificate, B3, B4 at lengths `≤ H∂`, B5) holds at every radius `≥ r∂`.
-
-No `Δ > 100/β₂` together with `β₂⁻¹ > 10⁶Δ` is added (only the producer's `100/β₂ < Δ`), and
-`r∂` is read only after `V` (no `1/r∂` in an early constant): review 53 §9's two forbidden
-additions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -70,12 +29,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-! ### The boundary caps of the interior requests -/
-
-/-- **The boundary caps of the interior requests** (lane BSTG): `w`'s request (read at
-`C14PreLip`) is intersected with `ω₃/8` (`w < w_cap = ω₃/4`, B:10445–10447) and `vs`'s request (read
-at `C14PreSplit`) with `ϑ₃/8` (BCG02's slim value error `< ϑ₃/4`, B:8887–8889); every other
-request unchanged. -/
 def C14StagedRequestsSTG.withBdryCaps_BSTG (R : C14StagedRequestsSTG) (ϑ₃ : ℝ) (hϑ₃ : 0 < ϑ₃) :
     C14StagedRequestsSTG :=
   { R with
@@ -84,7 +37,6 @@ def C14StagedRequestsSTG.withBdryCaps_BSTG (R : C14StagedRequestsSTG) (ϑ₃ : �
     vs := fun p => min (R.vs p) (ϑ₃ / 8)
     vs_pos := fun p => lt_min (R.vs_pos p) (by positivity) }
 
-/-- A prefix meeting the capped record meets the record, with `w ≤ ω₃/8` and `vs ≤ ϑ₃/8`. -/
 theorem C14StagedRequestsSTG.meets_of_withBdryCaps_BSTG {R : C14StagedRequestsSTG} {ϑ₃ : ℝ}
     {hϑ₃ : 0 < ϑ₃} {P : C14PreFinal} (h : (R.withBdryCaps_BSTG ϑ₃ hϑ₃).toC14.Meets P) :
     R.toC14.Meets P ∧ P.w ≤ boundaryVolumeCap / 2 ∧ P.vs ≤ ϑ₃ / 8 :=
@@ -93,13 +45,6 @@ theorem C14StagedRequestsSTG.meets_of_withBdryCaps_BSTG {R : C14StagedRequestsST
     h.vs_le.trans (min_le_left _ _), h.ζ_le, h.β₁_le, h.cap_le, h.T_ge, h.e_le⟩,
     h.w_le.trans (min_le_right _ _), h.vs_le.trans (min_le_right _ _)⟩
 
-/-! ### The boundary request record -/
-
-/-- **The boundary staged requests** (lane BSTG; review 53 §6.2): the interior requests as an STG
-record (each read at its STG prefix; `β₂`'s before `βc`), and the boundary requests read AFTER the
-joint output `V` (the prefix `P` contains `β₁`): BR24's cusp splitting quality `βd` and norm error
-`εN` (upper), the physical scale `r∂` (upper; it reads `βd, εN`) and the cusp test / Taylor length
-`H` (lower). -/
 structure C14BdryStagedRequestsBSTG where
   toSTG : C14StagedRequestsSTG
   βd : C14PreFinal → ℝ → ℝ
@@ -110,7 +55,6 @@ structure C14BdryStagedRequestsBSTG where
   εN_pos : ∀ P V, 0 < εN P V
   rd_pos : ∀ P V a e, 0 < rd P V a e
 
-/-- The trivial boundary requests. -/
 def C14BdryStagedRequestsBSTG.trivial : C14BdryStagedRequestsBSTG where
   toSTG := C14StagedRequestsSTG.trivial
   βd _ _ := 1
@@ -121,8 +65,6 @@ def C14BdryStagedRequestsBSTG.trivial : C14BdryStagedRequestsBSTG where
   εN_pos _ _ := one_pos
   rd_pos _ _ _ _ := one_pos
 
-/-- **The common boundary requests of two records**: the STG `inf` of the interior requests, the
-minimum of every upper boundary request and the maximum of the lower one. -/
 def C14BdryStagedRequestsBSTG.inf (R₁ R₂ : C14BdryStagedRequestsBSTG) :
     C14BdryStagedRequestsBSTG where
   toSTG := R₁.toSTG.inf R₂.toSTG
@@ -134,21 +76,15 @@ def C14BdryStagedRequestsBSTG.inf (R₁ R₂ : C14BdryStagedRequestsBSTG) :
   εN_pos P V := lt_min (R₁.εN_pos P V) (R₂.εN_pos P V)
   rd_pos P V a e := lt_min (R₁.rd_pos P V a e) (R₂.rd_pos P V a e)
 
-/-! ### The boundary values read after `V` -/
-
-/-- The cusp splitting quality: `min(Rq.βd, β₁/2)` (BR24: below `β₁`). -/
 def bdryβd_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14PreFinal) (V : ℝ) : ℝ :=
   min (Rq.βd P V) (P.β 1 / 2)
 
-/-- The cusp norm error: the request itself. -/
 def bdryεN_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14PreFinal) (V : ℝ) : ℝ :=
   Rq.εN P V
 
-/-- The cusp test / Taylor length `H∂ = max(1, Rq.H)`. -/
 def bdryH_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14PreFinal) (V : ℝ) : ℝ :=
   max 1 (Rq.H P V (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V))
 
-/-- The physical scale `r∂ = min(Rq.rd, 1/(200 H∂))`. -/
 def bdryRd_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14PreFinal) (V : ℝ) : ℝ :=
   min (Rq.rd P V (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V)) (1 / (200 * bdryH_BSTG Rq P V))
 
@@ -173,7 +109,6 @@ theorem bdryRd_pos_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14PreFinal) (V : 
   have hH : 0 < bdryH_BSTG Rq P V := one_pos.trans_le (one_le_bdryH_BSTG Rq P V)
   exact lt_min (Rq.rd_pos _ _ _ _) (div_pos one_pos (mul_pos (by norm_num) hH))
 
-/-- BRegPhysical's entry `r∂ < 1/(100H∂)`: `100 H∂ r∂ < 1`. -/
 theorem bdryH_mul_bdryRd_lt_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14PreFinal) (V : ℝ) :
     100 * bdryH_BSTG Rq P V * bdryRd_BSTG Rq P V < 1 := by
   have hH : 0 < bdryH_BSTG Rq P V := one_pos.trans_le (one_le_bdryH_BSTG Rq P V)
@@ -187,10 +122,6 @@ theorem bdryH_mul_bdryRd_lt_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14PreFin
     _ = 1 / 2 := h2
     _ < 1 := by norm_num
 
-/-! ### The certificate premise on one tail -/
-
-/-- **The certificate premise holds on a tail** for every fixed positive bound `X`:
-`1000 δ_{n+1}² < X` for all late `n` (BBR03's ratios tend to zero). -/
 theorem eventually_bdry_ratio_sq_lt_BSTG {δ₀ X : ℝ} (hδ₀ : 0 < δ₀) (hX : 0 < X) :
     ∀ᶠ n : ℕ in atTop, 1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 < X := by
   have hc : 0 < min 1 (X / 2000) := lt_min one_pos (div_pos hX (by norm_num))
@@ -209,8 +140,6 @@ theorem eventually_bdry_ratio_sq_lt_BSTG {δ₀ X : ℝ} (hδ₀ : 0 < δ₀) (h
   rw [pow_two]
   linarith
 
-/-- **The certificate premise is monotone in the radius**: if it holds at `r ≥ 0`, it holds at
-every `r' ≥ r` (so the premise at `r∂` gives every conditional certificate at radii `≥ r∂`). -/
 theorem bdry_premise_mono_BSTG {δn w' r r' : ℝ} (hw' : 0 ≤ w') (hr : 0 ≤ r) (hrr : r ≤ r')
     (h : 1000 * δn ^ 2 < w' * min (1 / 2) (r / 4) ^ 2) :
     1000 * δn ^ 2 < w' * min (1 / 2) (r' / 4) ^ 2 := by
@@ -219,11 +148,6 @@ theorem bdry_premise_mono_BSTG {δn w' r r' : ℝ} (hw' : 0 ≤ w') (hr : 0 ≤ 
   have hsq : min (1 / 2 : ℝ) (r / 4) ^ 2 ≤ min (1 / 2) (r' / 4) ^ 2 := pow_le_pow_left₀ h0 hm 2
   exact h.trans_le (mul_le_mul_of_nonneg_left hsq hw')
 
-/-! ### ONE staged boundary assignment -/
-
-/-- The boundary sequence conclusion of the staged assignment (performance helper: keeps the
-working goal small while the staged prefix is built; its body is definitionally the tail of the
-headline statement). -/
 private def BdrySeqTail_BSTG (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ) (Rq : C14BdryStagedRequestsBSTG)
     (P : C14PreFinal) : Prop :=
       ∀ δ₀ : ℝ, 0 < δ₀ → δ₀ ≤ δStar →
@@ -246,18 +170,6 @@ private def BdrySeqTail_BSTG (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ) (Rq : C1
           1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 <
             P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) * min (1 / 2) (bdryRd_BSTG Rq P V / 4) ^ 2
 
-/-- **ONE staged boundary assignment on T3B_IDX2's prefix order** (lane BSTG; review 53 §6.2 / §8,
-the boundary staged adapter): there is `δStar > 0` such that for the early tolerances `t`, every
-boundary tolerance `ϑ₃ > 0` and every boundary request record `Rq` there is ONE admissible prefix
-`P` (every parameter of the boundary producer before the sequence, with the producer's threshold
-outputs) meeting `Rq`'s interior requests (each at the STG prefix before its stage), with
-`3βc ≤ β 2`, `w < ω₃/4` (at the `w` stage) and `vs < ϑ₃/4` (at the `vs` stage), such that for every
-boundary sequence at BBR03's ratios `δ_{n+1}` (`δ₀ ≤ δStar`), with the outputs `V ≥ T`, `δ < δ'`,
-`Lmax := c14Lmax` (above `400V` and `Rq`'s `Lmax` request), the cusp requests read after `V`
-(`βd ≤ Rq.βd`, `βd < β₁`, `εN = Rq.εN`) and the physical data (`H∂ ≥ Rq.H`, `r∂ ≤ Rq.rd`,
-`100 H∂ r∂ < 1`), every late member satisfies T3B_IDX2's per-member conclusion
-`BoundaryPacketsOutBFR_BQ` at exactly these parameters (BCP04.a at the member's index `n + 1`),
-together with the certificate premise at `r∂` on the SAME tail. -/
 theorem exists_bdry_staged_assignment_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ (t : C14Tol) (ϑ₃ : ℝ), 0 < ϑ₃ → ∀ Rq : C14BdryStagedRequestsBSTG,

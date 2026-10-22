@@ -19,17 +19,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstGraphTags (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstGraphTags.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +28,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -50,8 +39,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA6T_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -66,28 +53,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The circle coordinate has `‖dη_i(w)‖ ≤ 2|w|` on `B(i, 200R)` (`|w|` of `R⁻²g`). -/
 theorem norm_mvfderiv_circleCoord_le_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -107,8 +90,6 @@ theorem norm_mvfderiv_circleCoord_le_KA6_BAUGP
   calc _ ≤ 2 / ρ i * Real.sqrt (g.inner x w w) := h
     _ = 2 * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
 
-/-- A circle block of `𝓔⁰` where its cutoff is `ψ ∘ η_j`:
-`R • scaledCutoffBlock s_j ψ (s_j η_j)`. -/
 theorem cgpGlobalMap_circle_eq_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -136,9 +117,6 @@ theorem cgpGlobalMap_circle_eq_KA6_BAUGP
     fun c u t => rfl
   rw [hy, scaledCutoffBlock, hinv, hsm, smul_smul, smul_smul, e1, e2]
 
-/-- **(TG) for a listed circle block** at a point `x` of `B(j, 200ρ(j)) ∩ B(i, 200R)`: from
-TCP03's comparison `‖s_jη_j − Aη_i − c‖ ≤ ε`, `‖s_j dη_j − A dη_i‖ ≤ ε|·|` (`‖A‖ ≤ 1`,
-`s_j ∈ [1/2, 2]`) against the model block `scaledCutoffBlock s_j ψ (A a + c)`. -/
 theorem tg_circle_tag_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -197,8 +175,6 @@ theorem tg_circle_tag_KA6_BAUGP
           mul_le_mul hA h2 (norm_nonneg _) zero_le_one
       _ = 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := one_mul _
 
-/-- A slim block of `𝓔⁰` where its cutoff is `f(η_j/(10⁵Δ))`:
-`R • blockLift (sgpModelBlock (10⁵Δ) s_j (s_j η_j))`. -/
 theorem cgpGlobalMap_slim_eq_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -217,7 +193,6 @@ theorem cgpGlobalMap_slim_eq_KA6_BAUGP
     field_simp
   rw [hy, sgpModelBlock_apply, hq, scalar_block_eq_KA6 R _ _ η hR.ne']
 
-/-- A zero block of `𝓔⁰`: `R • blockLift (zeroModelBlock s₀ (s₀ η₀))`, `s₀ = R₀/R`. -/
 theorem cgpGlobalMap_zero_eq_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -236,6 +211,5 @@ theorem cgpGlobalMap_zero_eq_KA6_BAUGP
   have hq : (Zb.radius / R)⁻¹ * (Zb.radius / R * η) = η := by
     field_simp
   rw [zeroModelBlock_apply, hq, scalar_block_eq_KA6 R _ _ η hR.ne']
-
 
 end DifferentialGeometry.Geometry.Collapse

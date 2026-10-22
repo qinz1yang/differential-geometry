@@ -1,26 +1,20 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import DifferentialGeometry.Topology.Manifold.StereographicChart
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
-/-!
-The standard disk times interval embeds through the whole stereographic chart into the closed
-three-sphere. Its actual inclusion derivative is bijective, including all corner points.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 attribute [local instance] uliftChartedSpace isManifold_ulift
@@ -130,4 +124,4 @@ theorem standardEdgeHandle_endDisks_disjoint :
   have hend := congrArg (fun z : ClosedCell 2 × Icc (0 : ℝ) 1 => z.2.val) heq
   norm_num [iccEnd] at hend
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

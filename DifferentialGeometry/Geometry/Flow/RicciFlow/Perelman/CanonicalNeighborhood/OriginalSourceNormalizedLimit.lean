@@ -9,10 +9,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -86,7 +86,6 @@ private theorem secLower_zero_of_metricCInf_admissible_pinching
     funext i
     fin_cases i <;> simp [vec4]
   simpa only [P, zero_mul, metricRm04StandardAt_apply, hvec] using h
-
 
 end
 
@@ -290,4 +289,4 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
   exact ⟨rho, hrho, horiginalFinal, g, hg0, hflow,
     fun _ => hnormalized, hsec, hconv⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -1,45 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10DepthScalCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireStayProdP6JW
 
-/-!
-# BCD 时间 bootstrap：深窗格点 anchor ⇒ 深窗 first-exit（O-CH11-BCDBOOT，后缀 `_P6BB`）
-
-J10WIRE2 勘误 / FOOT4 G3 BLOCKED 的 repair target：深窗（`T = 3·B_w`）的 `hstopE` / `hderivL` 不能由单一
-anchor 的 ODE ceiling 给（每段 ceiling 翻倍，`ode_budget_geometric_P6F4`：总深度 `< 2β`）。
-**口径修正**：只给 base `hballσ`（`t ↑ σ` 的端点球控制）的“深度归纳”**不闭合**——若第 `j+1` 格 anchor 取
-第 `j` 段 ceiling 的输出，常数逐段翻倍；CX-J10DEPTH 的“独立 anchor”`hanc`（`crossingDepthHI_extend_noJ10_CXJP`
-的前提）同样是外给的。故每个格点 `s_j = t − j·β/R`（`j ≥ 1`）需要**独立的固定常数 anchor** `hballGrid`。
-* **G1 `hballT_grid_of_depthInduction_P6BB`**（PROVED）：格点 anchor 族（trace 形，`R(s_j, A(s_j)) ≤ M·R`，
-  所有 `j`）+ Good 前提 ⇒ CXJT0 `scalar_le_two_mul_stopped_ceiling_CXJT0` 在每段 `[v, s_j]`（`s_j − v ≤ β/R`）
-  上从**本段** anchor 起算 ⇒ 整个深窗的条件形 `hscalC`（常数 `2·Q_b` 与 `j` 无关；无几何收缩）。
-* **G2a `ObservedHistory.hstopE_body_deep_P6BB`**（PROVISIONAL：J10WIRE G4 族 + `hball` + 格点 anchor）：
-  J10WIRE G4 `hstopE_body_of_firstExit_P6JW` 的结论逐字，**无 `2·Ctime′·Q_b·T ≤ 1`**（换成网格步长
-  `2·Ctime′·Q_b·β ≤ 1`）；CXJD `hstop_of_firstExit_CXJD` / `hprotC_of_ceiling_CXJD` 换成 CXJP
-  `hgoodV_scalC_CXJP` / `hprotC_scalC_CXJP`，`hscalC` 由 G1 付（`j = 0` 的 anchor = `hball`，`j ≥ 1` =
-  `hgrid`）；深度只受 `L → ∞` 的数值约束（`ρ_b/√R + 8/ℓ·T/R < L/(4√R)`）。`hUSCtop` 空真（`tt < time i⁺ ≤
-  horizon`）。
-**owner（`hballGrid`）**：BCD 时间 bootstrap 本体 = DepthExtendable 深度 `T` 的 maximal-depth 极限论证
-（`depthExtendable_add_of_windowAnchorBound` +
-`exists_uniform_scalar_bound_of_local_flow_limit_on_window`），
-adapter `isRmBoundedBy (K·R) ⇒ R ≤ 9K·R`（`scalar_le_of_isRmBounded_CXJP`）。这与 CXJP 的 `hanc`、
-KRouteHICond 的 `hextend` 是**同一义务**（都由 driver 的 maximal-depth 极限论证提供）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- **格点下标（`_P6BB`，PROVED，算术）**：`v ≤ σ`、`0 < β`、`0 < R` ⇒ 存在 `j` 使
-`v ≤ σ − j·β/R` 且 `(σ − j·β/R) − v ≤ β/R`（`j = ⌊(σ − v)·R/β⌋₊`）。 -/
 theorem exists_grid_le_P6BB {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ : v ≤ σ) :
     ∃ j : ℕ, v ≤ σ - j * β / R ∧ σ - j * β / R - v ≤ β / R := by
   have h0 : 0 ≤ (σ - v) * R / β := div_nonneg (mul_nonneg (by linarith) hR.le) hβ.le
@@ -59,11 +33,6 @@ theorem exists_grid_le_P6BB {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ 
         (⌊(σ - v) * R / β⌋₊ : ℝ) * β / R + β / R := by ring
     linarith
 
-/-- **G1（`_P6BB`，PROVED）格点 anchor ⇒ 深窗条件标量界 `hscalC`**：trace `A`（`a → σ`），格点
-`w = σ − j·β/R`（`a ≤ w`）上 `R(w, A(w)) ≤ M·R`（**每格独立**，同一常数 `M`），网格步长
-`2·Ctime′·Q_b·β ≤ 1`，`max(M, Cg, 1) ≤ Q_b`。对 `v ∈ [a, σ]`：取 `j = ⌊(σ − v)R/β⌋₊`，在 `[v, s_j]` 上从
-`s_j` 的 anchor 跑 CXJT0 stopped ceiling（Good 前提由 `hscalC` 的条件给）⇒ `R(v, A(v)) ≤ 2·Q_b·R`。
-不读上一段的 ODE 输出 ⇒ 无翻倍；深度 `σ − a` 不受 `β` 限制。 -/
 theorem hballT_grid_of_depthInduction_P6BB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M Qb β : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
@@ -129,19 +98,13 @@ theorem hballT_grid_of_depthInduction_P6BB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0
     refine hg.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
 
-/-- **G2a（`_P6BB`，PROVISIONAL：J10WIRE G4 族 + `hball` + 格点 anchor `hgrid`）**：J10WIRE G4
-`hstopE_body_of_firstExit_P6JW` 的结论**逐字**，去掉深度条件 `2·Ctime′·Q_b·T ≤ 1`（换成网格步长
-`2·Ctime′·Q_b·β ≤ 1`）。`KH.toHistory = H` 只为调用 CXJP（`RetainedCoreHistory` 形）。证明 = G4 的
-crossing 平移 / hgood 迁移逐字 + CXJP `hgoodV_scalC_CXJP`（first-exit 整窗严格定位）、`hprotC_scalC_CXJP`，
-`hscalC` 由 G1 付（`M := Q_b`；`j = 0`：`hball` + `endpoint_eq`，`Cball ≤ Q_b`；
-`j ≥ 1`：`hgrid`，常数 `Q_b`）。 -/
 theorem hstopE_body_deep_P6BB :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ ρb β : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) (H : ObservedHistory.{u}) (_ : KH.toHistory = H)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -241,7 +204,6 @@ theorem hstopE_body_deep_P6BB :
     obtain ⟨x, hx, hzx⟩ := hmem
     have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
     exact hnc e he w hw ⟨b, x, hzx.symm, lt_of_le_of_lt hx' hDm⟩
-  -- σ = time i⁺
   have hσact : H.activeStage σ = i.succ := by
     refine le_antisymm ?_ (H.le_activeStage σ i.succ (le_of_eq hσi.symm))
     by_contra hlt
@@ -265,7 +227,6 @@ theorem hstopE_body_deep_P6BB :
   have hiT₀ : T₀ ≤ H.time i.succ := hT₀.trans (le_of_lt (by simpa only [hσi] using haσ))
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hscI := fun b => hscale i hiT₀ b (by simpa only [hσi] using haσ)
-  -- 两点保护
   have hseedS := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace σ has hsT
     i.succ hσact h1s h2i
   have hseedO : metricScalarAt (H.event i).outputMetric (seedTrace.point i.succ h1s h2i) ≤
@@ -395,4 +356,4 @@ theorem hstopE_body_deep_P6BB :
     div_le_div_of_nonneg_right (by linarith only [hL]) hsR.le
   exact hres.le.trans ((add_le_add hdy (ENNReal.ofReal_le_ofReal hq)).trans (le_of_eq (hsum _)))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

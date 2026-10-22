@@ -1,74 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCoarseBadTopP6FK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SmallDeltaRecordsP6HD
 
-/-!
-# htube 退役：hrestP 装配的 htransE 由 CXHB2 + P6HD 内付（O-CH11-HTUBERET G1/G2，后缀 `_P6HR`）
-
-**G1** `hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR`：FINCOARSE G3
-`hrestP_of_jointPrefix_bad_coarse_P6FK` 的孪生。陈述 = FINCOARSE G3 逐字（结论、`∃` 前缀、其余七个槽
-`hgapJ8 hgapJF hgapJF8 hcapWL hcenE hfootE hcan₁` 与 `hCt₁` 逐字，`{C1f C2f m}` 仍通用 ⇒ 槽形不变），
-只把 `htransE` binder 换成 supply 前提 `hP5L : LateLinkedRecordsSupply_C11E F q`、
-`hδq : Tendsto q.delta atTop (𝓝 0)`
-（顶层同一 `(F, q)` 由 SCRS 第 5 / 4 组付，见 P6HD `smallDeltaLateRecords_of_SCRS_P6HD`）与六个数值前提
-`max cb 9 + √cb ≤ C1f`、`1200 cb ≤ C2f`、`m ≤ 1/20`、`m ≤ 1/(10 cb √cb)`、`2 C1f ≤ C1`、`1000 C2f ≤ C2`
-（即 `htrans_event_record_CXHB2` 在 `(η₁, C1₁, C2₁) = (ηf, cb, cb)` 处的 margin 门槛）。
-证明 = 调 FINCOARSE G3，`htransE` 槽由 HRECDELTA `htransE_of_P5L_P6HD` @ `(ηf, cb, cb)` 付
-（`13000 ηf ≤ ηN`、`ηf ≤ bJS` 由 CEIL3，`1 ≤ cb` 由 `Cf ≤ cb`）。**无 htube。**
-
-**R-C11-17 Q4.2 对账**（δ 支付的出处，逐条）：
-* **同一个 `pp` / `Rc`**：合同 `SmallDeltaLateRecords_CXHB2 F eps` 的见证是
-  `∃ pp (_ : GeometricCutoffRecord (Kh k) (i k) pp), pp.delta ((Kh k).time (i k).succ) ≤ eps`
-  ——record 与 δ 界共用同一个 `pp`。P6HD G1
-  `smallDeltaLateRecords_of_P5L_P6HD` 给出的就是 supplier 输出的那一对：`pp := p.rescale_P6N (c k)`、
-  `Rc := (records (i k) _).rescale_P6M (c k)`（`GeometricCutoffRecord.rescale_P6M :
-  … → GeometricCutoffRecord (H.rescale μ) i (p.rescale_P6N μ)`，`Local/AdapterAgeRecord_P6M.lean`），
-  其中 `(p, records)` 取自 P5L supply
-  `hP5L (ind k)`，且 supply 自带 `p.delta = q.delta`；δ 由 late cutoff `q.delta → 0`（`hδq`）控制。
-* **时间识别**（原时间 `c_k · s_k` ↔ 重标度时间 `s_k`）：`CutoffParameters.rescale_P6N` 定义
-  `pp.delta t := p.delta (μ · t)`（`Local/AdapterAgeObject_P6N.lean`，定义性，P6HD 证明里的 `change`）；
-  `RetainedCoreHistory.rescale_P6N_time`（`Local/HistoryRescale_P6N.lean`，`rfl`）给
-  `(Ho.rescale_P6N c).time j = Ho.time j / c`；二者在 `smallDeltaLateRecords_of_P5L_P6HD` 内由
-  `mul_div_cancel₀`
-  （`c k * (Kh k).time (i k).succ = (Ho k).time (i k).succ`）接上，于是
-  `pp.delta (s_k) = p.delta (c_k s_k) = q.delta (Ho 时间)`，lateness `c_k s_k → ∞` 即 Ho 时间 `→ ∞`。
-* **eps**：G1 用 P6HD G1 的 `∀ eps > 0` 形，在
-  `eps := smallDeltaEps_P6HD cb cb = min (1/12) (1/(10 cb √cb))`
-  （`< 1/11`、`eps · 10 cb √cb ≤ 1`）处取；**不**用 `smallDeltaLateRecords_one_CXHB2`（`eps = 1` 只是非空性检查，
-  不满足 `eps < 1/11`，不算支付）。Γ 处 `cb = c(Γ)` 时 `eps = epsDeltaBad_P6HD Γ`（HRECDELTA G2 同值）。
-
-**G2** htube 退役清单（`grep htube`，Ch11 树内；逐项）：
-* 已可由 CXHB2 + P6HD 替换（在 htransE 层）：
-  - `hrestP_of_jointPrefix_bad_coarse_P6FK`（FINCOARSE G3）/ `hrestP_of_jointPrefix_bad_C11G7B`
-    （GAPTOP7B G4b″(c)）的 `htransE` binder：本文件 G1（G4b″(c) 是 G3 的 `∃` 弱化，FINCOARSE consumer (i)）。
-  - `hbd_stage_late_P6HB4`（SFPFIX3 rev4）、`hrestP_of_slots_P6HP3` / `hrestP_of_jointPrefix_P6HP3`、
-    `P6HrestPlusAssembleP6HB4` 的 `htransE` binder：CXHB2 `hbd_stage_late_smallDelta_CXHB2` / P6HD
-    `hbd_stage_late_of_P5L_P6HD`、`htransE_of_P5L_P6HD`。
-  - `htrans_bad_C11G7B`（GAPTOP7B G4a，经桥 `htransE_of_htrans_P6HB4`）：本文件 `htrans_bad_noHtube_P6HR`
-    （htransE / late 形；与桥输出同型，consumer 验证）。
-  - `htrans_D15_CXHT`、`htrans_of_transfers_CXHT` / `htrans_history_CXHT`（tower 全事件形，唯一下游用途 =
-    经桥出 htransE）：同上，在 htransE 层由 `htransE_of_P5L_P6HD` 替换。
-  - `htrans_event_CXHT`（event 层）：CXHB2 `htrans_event_record_CXHB2`（record + δ 门槛内付 htube）。
-* 仍需 htube（原因）：
-  - **全事件形 `htrans`**（`htrans_of_transfers_CXHT` / `htrans_D15_CXHT` / `htrans_bad_C11G7B` 的结论本身）：
-    δ-small 只对 **late** records 成立（`hδq` 是 `atTop` 极限），早期带切口的 event 上 CXHB
-    `htube_tower_refuted_CXHB` 证明 tower 形 htube 为假 ⇒ 全事件形没有 htube-free 孪生；
-    故 `htrans_bad_noHtube_P6HR` 只给 late（htransE）形。
-  - 旧一代全事件 `(htrans : …)` binder：`P6HbdLateP6HB` / `HB2` / `HB3`、`P6HbdAssembleP6HB`、
-    `P6HrestPlusAssembleP6HB` / `HB2` / `HB3`、`P6HrestJointPrefix{,Assemble,Top}P6HP` / `HP2`、
-    `P6RerunHbd8P6R8`：
-    已被 rev4（HB4 / HP3，htransE 形）取代、不在装配链上，不给孪生。
-* 保留（不是 open binder）：event 层 kernel 前提 `htube : ∀ i, Disjoint (connectedComponent p) …`——
-  `connectedComponent_subset_interior_old_P6ST4`、`wholeComponent_positive_transfer_P6ST4`、
-  `wholeComponent_round_transfer_P6SF` / `wholeComponent_transfer_P6SF` /
-  `frequently_not_wholeComponent_P6SF`、`frequently_not_wholeComponent_C11CW` /
-  `wholeComponent_positive_C11CW`（`CutTubeDisjoint_C11CW`）：由 CXHB2
-  `cutTubeDisjoint_of_wholeComponent_CXHB2` 在 record + δ-small 下当场付清；诊断定理
-  `htube_tower_refuted_CXHB` / `htrans_of_transfers_noCut_CXHB` / `htube_forces_noCrossing_CXHB` /
-  `cutTubeDisjoint_iff_noCut_CXHB` 与旧 consumer `example`（`P6HtransConsumerCXHT`、`P6BadInstC11G7B`、
-  P6HD 同型对照）不是消费点。Ch12 / External 的 `htube` 是 slice-tower barrier，含义不同，不在范围。
-生成器：build-logs/scratch/O-CH11-HTUBERET/gen.py（从 FINCOARSE G3 源文本逐字抽取并断言）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -77,22 +9,20 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 p6FineEta_le_C11GT6)
-open GC.LongTime.Ch11 (epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 p6FineEta_le_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2)
 
 namespace ObservedHistory
 
-/-- **G1（PROVISIONAL：七槽仍开，htransE 已付）**：FINCOARSE G3 孪生，`htransE` binder 换成
-`hP5L` + `hδq` + 六个数值前提（文件头），由 `htransE_of_P5L_P6HD` @ `(ηf, cb, cb)` 内付；其余逐字。 -/
 theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) ∧
@@ -105,7 +35,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
     1 ≤ p6CoarseC_C11GT6.{u} ε ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
       p6CoarseC_C11GT6.{u} ε ≤ C1 → p6CoarseC_C11GT6.{u} ε ≤ C2 →
       (p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} {C1f C2f m : ℝ} {kk : ℕ} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ),
       let ηf : ℝ := p6FineEta_C11GT6 ε
       let Cf : ℝ := p6CoarseC_C11GT6.{u} ηf
@@ -118,7 +48,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ (2 : ℕ) < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ (3 : ℕ)) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ (2 : ℕ)
@@ -130,7 +60,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -304,7 +234,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ (2 : ℕ) < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ (3 : ℕ)) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ (2 : ℕ)
@@ -316,7 +246,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -547,7 +477,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ (2 : ℕ) < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ (3 : ℕ)) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ (2 : ℕ)
@@ -559,7 +489,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -804,7 +734,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
             (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -852,7 +782,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
             (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -883,12 +813,12 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
             (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
             ((Kh k).event (i k)).RegularCrossing p' q →
             Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)) →
-      (hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q) →
+      (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q) →
       (hδq : Tendsto q.delta atTop (𝓝 0)) →
       (hC1f : max cb 9 + Real.sqrt cb ≤ C1f) → (hC2f : 1200 * cb ≤ C2f) → (hm : m ≤ 1 / 20) →
       (hm' : m ≤ 1 / (10 * cb * Real.sqrt cb)) → (hC1d : 2 * C1f ≤ C1) →
       (hC2d : 1000 * C2f ≤ C2) →
-      (hcan₁ : GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ηf cb cb) →
+      (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ηf cb cb) →
       (hCt₁ : (p6CoarseC_C11GT6.{u} ηf).toNNReal ≤ Ctime) →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -896,7 +826,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ (2 : ℕ) < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ (3 : ℕ)) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ (2 : ℕ)
@@ -908,7 +838,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -967,69 +897,29 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
   refine ⟨hB₁.1, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8
     hcapWL hcenE hfootE hP5L hδq hC1f hC2f hm hm' hC1d hC2d hcan₁ hCt₁
-  have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
+  have hcb1 : 1 ≤ cb := (DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
   have hE := htransE_of_P5L_P6HD (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2)
     (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb)
     (kk := kk) hP5L hδq hε (p6FineEta_pos_C11GT6 hε)
-    (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε) (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε)
+    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le_C11CL3 ε) (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS_C11CL3 ε)
     hcb1 hcb1 hC1f hC2f hm hm' hC1d hC2d
   exact hB₁.2 hC1 hC2 hCt (P := P) (g := g) (F := F) (q := q) (C1f := C1f) (C2f := C2f) (m := m)
     (kk := kk) Ctime₀ T₀ Qt (cb := cb) hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL
     hcenE hfootE hE hcan₁ hCt₁
 
-/-- consumer（G1，Γ 处，同 FINCOARSE consumer (ii)）：outer 常数恰为 `(C1P6 std Γ, C2P6 std Γ, C_t*(Γ))`、
-`cb := c(Γ)`、margin 元组 `(C1f, C2f, m) := (max c 9 + √c, 1200 c, htransMBad_C11G7B Γ)`（GAPTOP7B G4a /
-HRECDELTA G2 同元组）；六个数值前提由 `le_rfl` / `min_le_left` / `min_le_right` / `hdomL_bad_C11G7B` 付，
-`hP5L` / `hδq` 是顶层 supply（同 `(F, q)`）。 -/
-example (Γ : GC.GeneralFlow.ClosedBirthConstants) (hεW : Γ.epsilon ≤ epsW_CXOU2.{u})
-    (hεX : Γ.epsilon ≤ crossingWindowNeckAccuracy.{u})
-    (hεN : Γ.epsilon ≤ crossingNeckAccuracy.{u}) (hεcone : Γ.epsilon ≤ coneAccuracy)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {q : CutoffParameters} (hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q)
-    (hδq : Tendsto q.delta atTop (𝓝 0)) {kk : ℕ} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) : True := by
-  obtain ⟨_c₀, -, _Cb, _Rn, _ζ, _δ₀, _m₀, -, -, -, -, -, -, hB⟩ :=
-    hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR.{u}
-  obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics_C11G7B.{u} Γ
-    (C1 := GC.LongTime.Ch11.C1P6_C11GT6.{u} GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ)
-    (C2 := GC.LongTime.Ch11.C2P6_C11GT6.{u} GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ)
-    (Ctime := GC.LongTime.Ch11.p6Ctime_C11G7B.{u} Γ) le_rfl le_rfl le_rfl
-  have hdom := GC.LongTime.Ch11.hdomL_bad_C11G7B.{u} Γ
-  have _h := (hB Γ.epsilon Γ.epsilon_pos (GC.LongTime.Ch11.epsilon_mem_C11GT6 Γ).2 hεW hεW hεX hεN
-    hεcone).2
-    (C1 := GC.LongTime.Ch11.C1P6_C11GT6.{u} GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ)
-    (C2 := GC.LongTime.Ch11.C2P6_C11GT6.{u} GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ)
-    (Ctime := GC.LongTime.Ch11.p6Ctime_C11G7B.{u} Γ)
-    (GC.LongTime.Ch11.coarse_le_C1P6std_C11GT6.{u} Γ)
-    (GC.LongTime.Ch11.coarse_le_C2P6std_C11GT6.{u} Γ)
-    (GC.LongTime.Ch11.coarseTime_le_p6Ctime_C11G7B.{u} Γ)
-    (P := P) (g := g) (F := F) (q := q)
-    (C1f := max (GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ) 9 +
-      Real.sqrt (GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ))
-    (C2f := 1200 * GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ)
-    (m := GC.LongTime.Ch11.htransMBad_C11G7B.{u} Γ) (kk := kk) Ctime₀ T₀ Qt
-    (cb := GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ) hcb hL1 hL2
-    (hP5L := hP5L) (hδq := hδq) (hC1f := le_rfl) (hC2f := le_rfl) (hm := min_le_left _ _)
-    (hm' := min_le_right _ _) (hC1d := hdom.1) (hC2d := by linarith [hdom.2])
-    (hCt₁ := (GC.LongTime.Ch11.hdomF_twoLevel_C11G7B.{u} Γ).2.2)
-  trivial
-
-/-- **G2（PROVED）`htrans_bad_noHtube_P6HR`**：`htrans_bad_C11G7B` 的无 htube 孪生，**late（htransE）形**——
-结论 = `htransE_of_htrans_P6HB4` 在 GAPTOP7B 的 c(Γ) 元组处的输出（`ε := Γ.ε`、`C1 / C2 := C1P6 / C2P6 std Γ`、
-`(C1f, C2f, m) := (max c 9 + √c, 1200 c, htransMBad Γ)`、`(η₁, C1₁, C2₁) := (ηf, c, c)`，`c := c(Γ)`），
-htube 换成顶层 supply `hP5L` + `hδq`。全事件形无 htube-free 孪生（文件头 G2：δ-small 只对 late records）。 -/
-theorem htrans_bad_noHtube_P6HR (Γ : GC.GeneralFlow.ClosedBirthConstants)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem htrans_bad_noHtube_P6HR (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {kk : ℕ} {Ctime : ℝ≥0}
-    (hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q)
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) :
     let ε : ℝ := Γ.epsilon
-    let C1 : ℝ := GC.LongTime.Ch11.C1P6_C11GT6.{u} GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ
-    let C2 : ℝ := GC.LongTime.Ch11.C2P6_C11GT6.{u} GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ
-    let cb : ℝ := GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ
+    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C1P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ
+    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C2P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ
+    let cb : ℝ := DifferentialGeometry.RicciFlow.LongTime.p6BadC_C11G2.{u} Γ
     let ηf : ℝ := p6FineEta_C11GT6 ε
     let C1f : ℝ := max cb 9 + Real.sqrt cb
     let C2f : ℝ := 1200 * cb
-    let m : ℝ := GC.LongTime.Ch11.htransMBad_C11G7B.{u} Γ
+    let m : ℝ := DifferentialGeometry.RicciFlow.LongTime.htransMBad_C11G7B.{u} Γ
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
           let Kh : ℕ → ObservedHistory.{u} := fun k =>
             ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
@@ -1037,7 +927,7 @@ theorem htrans_bad_noHtube_P6HR (Γ : GC.GeneralFlow.ClosedBirthConstants)
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
             (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -1074,32 +964,14 @@ theorem htrans_bad_noHtube_P6HR (Γ : GC.GeneralFlow.ClosedBirthConstants)
               (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) ηf cb cb p',
               W.capTubeHasNeckChart ηf := by
   intro ε C1 C2 cb ηf C1f C2f m
-  have hdom := GC.LongTime.Ch11.hdomL_bad_C11G7B.{u} Γ
+  have hdom := DifferentialGeometry.RicciFlow.LongTime.hdomL_bad_C11G7B.{u} Γ
   exact htransE_of_P5L_P6HD (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (C1f := C1f) (C2f := C2f) (m := m) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (kk := kk) hP5L hδq
     Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
-    (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε) (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε)
-    (GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ) (GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le_C11CL3 ε) (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS_C11CL3 ε)
+    (DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadC_C11G7B.{u} Γ) (DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadC_C11G7B.{u} Γ)
     le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith [hdom.2])
-
-/-- consumer（G2）：`htrans_bad_noHtube_P6HR` 与 `htrans_bad_C11G7B` 经桥 `htransE_of_htrans_P6HB4` 的输出
-**同型**（桥的结论 = 本孪生的类型，由同一 `X : Prop` 统一；不引入 htube）。 -/
-example (Γ : GC.GeneralFlow.ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {kk : ℕ} {Ctime : ℝ≥0}
-    (hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q)
-    (hδq : Tendsto q.delta atTop (𝓝 0)) : True := by
-  have hN := htrans_bad_noHtube_P6HR.{u} Γ (F := F) (kk := kk) (Ctime := Ctime) hP5L hδq
-  have hB := htransE_of_htrans_P6HB4 (F := F) (Ctime := Ctime) (ε := Γ.epsilon)
-    (C1 := GC.LongTime.Ch11.C1P6_C11GT6.{u} GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ)
-    (C2 := GC.LongTime.Ch11.C2P6_C11GT6.{u} GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ)
-    (C1f := max (GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ) 9 +
-      Real.sqrt (GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ))
-    (C2f := 1200 * GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ)
-    (m := GC.LongTime.Ch11.htransMBad_C11G7B.{u} Γ) (η₁ := p6FineEta_C11GT6 Γ.epsilon)
-    (C1₁ := GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ) (C2₁ := GC.LongTime.Ch11.p6BadC_C11G2.{u} Γ)
-    (kk := kk)
-  exact (fun (X Y : Prop) (_ : X) (_ : Y → X) => trivial) _ _ hN hB
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

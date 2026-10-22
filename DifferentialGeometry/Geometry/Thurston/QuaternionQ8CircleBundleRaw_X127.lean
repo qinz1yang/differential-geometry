@@ -8,9 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Geometry GC.GraphManifold
-open GC.Geometry.QuaternionAmbientHopfX127 GC.Geometry.QuaternionHopfBaseSignX127
-open GC.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.QuaternionAmbientHopfX127 DifferentialGeometry.Geometry.QuaternionHopfBaseSignX127
+open DifferentialGeometry.Geometry.QuaternionProjectiveX127
 open scoped Manifold ContDiff Topology
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
@@ -156,7 +156,6 @@ theorem hopfMap_mfderiv_surjective_X127 (x : SphereCarrier.{0}) :
       Eq.trans hcoe_v hv
     exact hc.symm.trans hv'
 
-
 private theorem mfderiv_comp_surjective_X127
     {E F G H H' H'' M N P : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -272,7 +271,6 @@ theorem quaternionEightProjectedHopf_isProper_X127 :
   intro K hK
   exact isCompact_univ.of_isClosed_subset (hK.isClosed.preimage hcont)
     (by intro x hx; exact Set.mem_univ x)
-
 
 private theorem quaternionEightHopfMap_a1_flips_X127
     (x : Metric.sphere (0 : E4) 1) :
@@ -414,14 +412,12 @@ theorem quaternionEightProjectedHopf_fiber_connected_X127
       refine ⟨unitOf (sphereFirst x), ?_⟩
       simpa only [q, hopfUpperSection] using (eq_hopfUpperPoint hb' hbase).symm
 
-
 theorem quaternionEightProjectedHopf_mfderiv_surjective_all_X127
     (x : quaternionEightSpaceForm.Orbit) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
       quaternionEightProjectedHopf_X127 x) := by
   obtain ⟨z, rfl⟩ := quaternionEightSpaceForm.projection_surjective x
   exact quaternionEightProjectedHopf_mfderiv_surjective_X127 z
-
 
 private def quaternionEightProjectedHopfTopMap_X127 :
     C((⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit),

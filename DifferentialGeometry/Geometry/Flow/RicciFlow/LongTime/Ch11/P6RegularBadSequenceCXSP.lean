@@ -3,37 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ScalarRegime
 
 set_option autoImplicit false
 
-/-!
-# 原 P6(c) 坏序列的实际正则化 / Regularization of the actual P6(c) bad sequence
-
-输入逐项 bad inequality 正是 P6ScalarBadSequenceCXSP 的原产物；scalar 正性在体内证明。
-每项调用 same-F forward producer，取 eta=1/(i+1)，半径 rho=r/2。
-原点、原 stage、history index 与新 observation 的识别均保留。
-统一 Anew=32768*exp(3)*A 只用于新 seed 的体积和空间球，不冒领原 hw(A)。
-
-The three limits are proved for these actual new queries. The optional ratio
-subsequence is selected using q.neckRadius at their new times, with no continuity
-assumption. Neither kappa nor the old alpha accuracy condition is transported.
-This is an intermediate producer, not a proof of the full hspine contract.
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The original counterexamples produce regular counterexamples on the same F.
-All geometric data come from the actual forward seed theorem. The final ratio
-dichotomy is evaluated at tau, and does not inherit the original nr regime. -/
 theorem exists_regularized_scalar_bad_sequence_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {A : ℝ} (hA : 0 < A)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {A : ℝ} (hA : 0 < A)
     (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
     (p x : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
@@ -151,4 +134,4 @@ theorem exists_regularized_scalar_bad_sequence_CXSP
   exact seed_ratio_regime_subsequence_CXSP ρ (fun i => q.neckRadius (τ i))
     (fun i => q.neckRadius_pos _ (τ i).2.1)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

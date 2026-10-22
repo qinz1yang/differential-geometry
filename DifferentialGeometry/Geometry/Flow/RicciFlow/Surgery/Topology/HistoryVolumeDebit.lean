@@ -11,7 +11,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
 open scoped BigOperators ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -200,4 +200,4 @@ theorem exists_pos_volume_debit_of_finite_scales
   apply ENNReal.ofReal_le_ofReal
   exact mul_le_mul_of_nonneg_left (hle (bin i)) (Nat.cast_nonneg _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

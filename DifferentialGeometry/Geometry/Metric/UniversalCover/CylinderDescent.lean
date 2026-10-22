@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -103,6 +103,6 @@ theorem cylinderCover_projection_bijective_of_simplyConnected [SimplyConnectedSp
     Function.Bijective (fun p : SphereTwo × ℝ => UniversalCover.proj (Psi p)) :=
   (UniversalCover.proj_isCoveringMap (X := M)).bijective_sc.comp Psi.bijective
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

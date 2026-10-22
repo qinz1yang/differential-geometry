@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.LpEnergyBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.Bound
 import DifferentialGeometry.Analysis.Estimates.WeightedSums
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
 open DifferentialGeometry.Geometry.Curvature
@@ -41,7 +42,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 section MainResults
 
-
 omit [CompleteSpace E] in
 private lemma vec_norm_eq_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -68,14 +68,12 @@ private lemma eigenvalue_pos
       rw [h_zero, norm_zero] at h_norm
       exact one_ne_zero h_norm.symm)).1
 
-
 private lemma energy_sum_const_bound {ι : Type*}
     (S : Finset ι) (f : ι → ℝ≥0∞) (c : ℝ) (Rhs : ℝ≥0∞)
     (hc : 0 ≤ c) (hf : ∀ x ∈ S, f x ≤ ENNReal.ofReal c * Rhs) :
     (∑ x ∈ S, f x) ≤ ENNReal.ofReal ((S.card : ℝ) * c) * Rhs := by
   simpa only [Finset.sum_const, nsmul_eq_mul] using
     sum_le_of_le_ofReal_mul S f (fun _ => c) Rhs (fun _ _ => hc) hf
-
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHS_wkpNorm_le_energy_uniform

@@ -7,11 +7,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -181,7 +181,6 @@ theorem exists_common_solution_subsequence_on_terminal_maps_of_terminal_converge
           (hslab n) (hreg n) Q.metric hK p
         exact ⟨L, fun s hs t ht q hq x hx => hb q hq s hs t ht x hx⟩)
 
-
 theorem exists_ancient_solution_subsequence_on_terminal_maps_of_terminal_convergence
     (X : FlowSequence.{u}) (P : MetricCompactLimit (X.atTime 0))
     (U : ℕ → TopologicalSpace.Opens P.limit.M) (hU : Monotone U)
@@ -239,4 +238,4 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_terminal_converg
     rw [hG n t ht]
     exact hj i hi t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

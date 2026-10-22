@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -27,7 +28,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -660,7 +661,7 @@ private theorem local_norm_le
       (e (s 0)) (e (s 1))]
     with_unfolding_all
       rfl
-  have hres := DifferentialGeometry.PDE.RicciFlow.iterCovComp_restrict
+  have hres := DifferentialGeometry.RicciFlow.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   calc
     |iterCovComp (I := 𝓘(Real, E)) (M := V)
@@ -682,7 +683,6 @@ private theorem local_norm_le
     _ = |iterCovComp (I := 𝓘(Real, E)) (fun i _ ↦ e i)
         Gamma base a (z : E) slots| := congrArg abs hres
     _ ≤ bnd := by simpa only [B, Gamma, base] using hcomp slots
-
 
 theorem HasStageJetConvergence.cov_comp_tail
     (inp : MetricCompactnessAssumptions (I := I) X)

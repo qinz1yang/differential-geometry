@@ -4,16 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FiniteDepthC
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G3：固定正深度的 trace-local bounded-curvature-at-distance 内核
-
-源证明：Local/BoundedCurvatureAtDistanceTracedPositiveWindow_P6WB:59–302。
-替换第一层 scalar escape compactness 与第二次 blow-up cone exclusion 的深度条件；
-最终只需 eventually β≤Rbase(time-a)，β>0，而非该深度趋无穷。
-保留原低阈值窗口导数/梯度、空间 canonical、pinching、κ测试、trace chains、实际Q→∞
-与Qt→∞。因此这是新的实际分析内核，尚不是 spatial (b) 单独推出 Claim2/hspine 的 producer。
--/
-
 noncomputable section
 
 open Set Filter
@@ -21,9 +11,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -41,8 +31,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-
-/-- 固定正第一层深度与实际 trace-chain 数据给任意合法有限归一距离上的统一 scalar bound。 -/
 theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains_CXSP
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -293,5 +281,4 @@ theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains_CXSP
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

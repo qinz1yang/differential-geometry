@@ -1,29 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFibreTestsSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFibreTestsSTR
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankKernel74
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7 part 5: the labelled local faces of `C₁`
-
-The three labels of the faces of `C₁` (`labCusp_STR`, `labVert_STR`, `labBall_STR`), the face
-function `phiL_STR` of a label, and `local_faces_STR` (the FDC03 corner model): at a frontier point
-exactly the active faces are used, with the other faces strictly negative on the neighbourhood.
-The corner points (both `labVert_STR` and `labBall_STR` active) keep the explicit label set
-`{labVert_STR, labBall_STR}` (`localFaces_corner_STR`); there the two differentials are independent
-because `Im q ≠ 0`.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_LocalFacesSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -33,9 +21,6 @@ local instance carrierSmooth_LocalFacesSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carri
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-! ## Labels and face functions -/
-
-/-- The labels of the faces of the circle base of the rows. -/
 abbrev Lab_STR : Type := CircleFaceLabel rows_STR.slimPieces.ResidualFace
   rows_STR.edge.EdgeBaseComponent
 
@@ -45,7 +30,6 @@ def labCusp_STR : Lab_STR := .horizontal cuspRes_STR
 
 def labVert_STR : Lab_STR := .vertical cbaseComp_STR
 
-/-- The face function of a label (the new slim ends do not exist, so their value is arbitrary). -/
 def phiL_STR : Lab_STR → rows_STR.circle.Base → ℝ
   | .horizontal (.inl ⟨.inl _, _⟩) => phiBall_STR
   | .horizontal (.inl ⟨.inr _, _⟩) => phiCusp_STR
@@ -91,8 +75,6 @@ theorem fibre_iff_STR {f : Lab_STR} {c : rows_STR.circle.Base}
     exact fibre_cusp_iff_STR
   · rw [phiL_vert_STR]
     exact fibre_vert_iff_STR hc cbaseComp_STR
-
-/-! ## The differentials -/
 
 theorem norm_v_pos_STR (c : rows_STR.circle.Base) : (1 / 2 : ℝ) < ‖vOf_STR c‖ ^ 2 := c.val.property
 
@@ -150,4 +132,4 @@ theorem mfderiv_phiBall_ne_STR (c : rows_STR.circle.Base) :
   rw [reL_apply_STR, zero_apply] at h1
   simp at h1
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

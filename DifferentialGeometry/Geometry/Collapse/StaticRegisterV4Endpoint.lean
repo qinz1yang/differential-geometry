@@ -1,47 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Lfr29
 
-/-!
-# Register V4: the endpoint model and end buffer as a projection theorem — LFR31's own-scale
-recentering with `L = max {λC, 200Δ + s'/100}` (lane FC39-V4C(b); review 57, §6.2)
-
-Review 57 asks for the endpoint slot's NATIVE content (B:10169–10170, BP-A LFR29–LFR31): the actual
-pointed maps `F_p = (u, v) : (M, d_p, p) → ℝ × (Y, y₀)`, `G_p : (Y, y₀) → ([0, C], 0)`, the strong
-and weak qualities, and LFR31 as a real output: if `d_p(p, a) ≤ 101Δ` and `d_Y(v(a), y₀) < 2b`, then
-in `a`'s OWN normalization there are actual weak maps of qualities `b', s'` whose endpoint interval
-has length `L = max {λC, 200Δ + s'/100} > 200Δ` (`λ = ρ(p)/ρ(a)`), the endpoint map being the
-whole-space map with the basepoint repair `G_a(v(a)) = 0`, `G_a(z) = λ G(z)` (`z ≠ v(a)`).
-
-* `Lfr31OutV4C hC F G a c hc Δ b' s'` (`c = λ`): the recentered rank-one map
-  `F_a(x) = (c (u(x) − u(a)), v(x))` is a KL `b'`-approximation at `a` (source and residual factor
-  rescaled by `c`), and there is `L = max {cC, 200Δ + s'/100} > 200Δ` with a KL `s'`-approximation
-  `G_a : (Y, v(a)) → [0, L]` with `G_a(v(a)) = 0` and `G_a(z) = c G(z)` for `z ≠ v(a)` (LFR31.1).
-* `lfr31Out_of_numeric_V4C`: LFR31 in normalized units (`ρ(p) = 1`), from LFR29.1
-  (`Lfr29NumericV4C`), `C ≥ 200Δ`, `d(a, p) ≤ 101Δ`, `d(v(a), y₀) < 2b`; route of
-  `isEdgePoint_of_lipschitz_scale`
-  (`edge_recenter_rescale_budgets`, `recenterRescaleRealProduct`,
-  `exists_recenterRescaleInterval_strict`) with the maps kept explicit. No continuity of the
-  residual map and no upper bound on `C` are used.
-* `lfr31Out_physical_V4C`: the same in physical units (maps in `d_p = d/ρ(p)`, `λ = ρ(p)/ρ(a)`);
-  the new source metric `(d/ρ(p))·λ` IS `a`'s own normalization `d/ρ(a)` (`rescale_inv_ratio`).
-* `ClosedFamilyInstanceV4.endpoint_V4C` / `ClosedFamilyInstanceC14DV4.endpoint_V4C` (projection
-  from the final family's fields): at every register below the LFR29.1 cap, at every edge centre
-  `j`, the family's strong maps (`edge.strong j`, `C > 200Δ`) exist, and for EVERY such pair and
-  every `a` with `d(a, j) ≤ 101Δρ(j)`, `d(v(a), y₀) < 2b` the explicit LFR31 output holds at
-  `λ = ρ(j)/ρ(a)` with the register's `Δ, b', s'`.
-* Consumer `exists_closed_realization_endpoint_V4C`.
-
-The slot `endpointUp` keeps its role as a free upper slot for `s`; its NATIVE consumers (LFR31's end
-buffer `Δ²Λ ≪ s'`, i.e. `Λ < s'/(10⁸Δ²)`, and `s < 10⁻⁵ min {b', s'}`) are the register displays
-used here, so no endpoint statement depends on `endpointUp > 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- LFR29.1 in the numeral forms of the edge-recentering kernels. -/
 theorem lfr29_kernel_forms_V4C {Δ τ b' s' s Λ b : ℝ} (hnum : Lfr29NumericV4C Δ τ b' s' s Λ b) :
     0 < b' ∧ 0 < s' ∧ b' < 1 / 10000 ∧ s' < 1 / 10000 ∧ Λ < 1 / (1000000 * Δ) ∧
       Λ < s' / (100000000 * Δ ^ 2) ∧ b' < 1 / (1000000 * Δ) ∧ s < b' / 100000 ∧
@@ -85,11 +49,6 @@ section Out
 
 variable {X : Type} [mX : MetricSpace X] {Y : Type} [mY : MetricSpace Y]
 
-/-- **LFR31's explicit output** (A:27627–27688) at the rescaling factor `c = λ`: the recentered
-rank-one map is a KL `b'`-approximation at `a` (source and residual factor rescaled by `c`), and the
-repaired endpoint map is a KL `s'`-approximation onto `[0, L]`,
-`L = max {cC, 200Δ + s'/100} > 200Δ`, with `G_a(v(a)) = 0` and `G_a(z) = c G(z)` off `v(a)`
-(LFR31.1). -/
 def Lfr31OutV4C {p : X} {q : Y} {C β σ : ℝ} (hC : 0 ≤ C)
     (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
     (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ) (a : X) (c : ℝ) (hc : 0 < c)
@@ -109,8 +68,6 @@ def Lfr31OutV4C {p : X} {q : Y} {C β σ : ℝ} (hC : 0 ≤ C)
             (@KleinerLottApprox.toFun Y (Icc (0 : ℝ) L) (mY.rescale c hc) _ _ _ σ' Ga z).val =
               c * (G.toFun z).val
 
-/-- **LFR31 in normalized units** (`ρ(p) = 1`, `λ = ρ(a)⁻¹`): from LFR29.1, `C ≥ 200Δ`,
-`d(a, p) ≤ 101Δ` and `d(v(a), y₀) < 2b`, the explicit own-scale weak maps of `Lfr31OutV4C`. -/
 theorem lfr31Out_of_numeric_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
     (hnum : Lfr29NumericV4C Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
     (hρp : ρ p = 1) (hρa : 0 < ρ a) (hΔ : 1 ≤ Δ) (hC : 0 ≤ C)
@@ -135,9 +92,6 @@ theorem lfr31Out_of_numeric_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {
   exact ⟨F.recenterRescaleRealProduct a (inv_pos.mpr hρa) hFerror (by linarith) hFdomain,
     fun x => rfl, L, hL, hstrict, hLeq, Ga, hGa0, hGav⟩
 
-/-- **LFR31 in physical units**: strong maps in `d_p = d/ρ(p)`, `λ = (ρ(a)/ρ(p))⁻¹ = ρ(p)/ρ(a)`;
-the explicit own-scale output of `Lfr31OutV4C` at `λ`, and the new source metric `(d/ρ(p))·λ` is
-`a`'s own normalization `d/ρ(a)`. -/
 theorem lfr31Out_physical_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
     (hnum : Lfr29NumericV4C Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
     (hρpos : ∀ x, 0 < ρ x) (hΔ : 1 ≤ Δ) (hC : 0 ≤ C)
@@ -163,12 +117,6 @@ theorem lfr31Out_physical_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ
 
 end Out
 
-/-- **The endpoint model on every instance of the final family** (projection theorem, review 57
-§6.2): at every register of a strategy below the LFR29.1 cap, at every edge centre `j`, the family's
-own strong maps exist (`edge.strong j`: target `ℝ × Y`, `C > 200Δ`, qualities `b, s`), and for EVERY
-such pair `(F_j, G_j)` and every `a` with `d(a, j) ≤ 101Δρ(j)` and `d(v(a), y₀) < 2b`, LFR31's
-explicit output holds at `λ = ρ(j)/ρ(a)` with the register's `Δ, b', s'`, in `a`'s own
-normalization. -/
 theorem ClosedFamilyInstanceV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withLfr29_V4C)
     {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
@@ -203,7 +151,6 @@ theorem ClosedFamilyInstanceV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
     (@lfr31Out_physical_V4C M.X M.mX Y mY j a q _ _ _ _ _ _ _ _ F.ρ (R.lfr29_numeric_of_below_V4C h)
       F.family.lipschitz_scale F.ρ_pos hΔ hC Fj Gj hCl.le ha hqa).1⟩
 
-/-- The same on every C14D instance. -/
 theorem ClosedFamilyInstanceC14DV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withLfr29_V4C)
     {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
@@ -229,10 +176,6 @@ theorem ClosedFamilyInstanceC14DV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
           R.later.err.wk.s' :=
   F.toC14_VAL6.endpoint_V4C h j hj
 
-/-- **Consumer: the endpoint model realized.** For every threshold strategy `U`, the complete C14D
-realization of `U` with the LFR29.1 cap gives a common strategy `T` such that at every register, on
-every member of the tail, every edge centre of the final family carries actual strong maps for
-which LFR31's explicit own-scale recentering holds at every admissible point `a`. -/
 theorem exists_closed_realization_endpoint_V4C (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

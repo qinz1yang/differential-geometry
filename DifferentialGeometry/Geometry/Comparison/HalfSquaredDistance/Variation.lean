@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Set Function Filter Manifold Bundle
 open scoped Manifold Topology ContDiff ENNReal

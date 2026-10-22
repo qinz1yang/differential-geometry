@@ -1,32 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapping
 
-/-!
-# Consumers of `SphereCutCapped`
-
-Two concrete consumers of `AssemblySphereCutCapped.lean`.
-
-* `exists_fibrePlug_sphereCutCapped`: the actual bounded fibre plug (`FibrePlugCapping.lean:23`)
-  with its canonical sphere seam carries a `SphereCutCapped` record over its two retained ports.
-* `SphereCutCapped.components_count_eq_one_iff`: the case split of `components_count` is decided
-  by the two cut spheres: one capped component exactly when both capped cut spheres lie in the
-  same component (the non-separating case of L2-relative).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The bounded fibre plug, cut along its canonical sphere seam and capped, is a
-`SphereCutCapped` record over two ports. -/
 theorem exists_fibrePlug_sphereCutCapped :
     ∃ (W : CompactCarrier.{u}) (S : SphereSeam W) (n : ℕ) (E : BoundaryTori W n),
       W.kind = .withBoundary ∧ n = 2 ∧ Nonempty (SphereCutCapped W S E) := by
@@ -35,7 +21,6 @@ theorem exists_fibrePlug_sphereCutCapped :
   exact ⟨W, ⟨d, hs, hI⟩, P.toTorus.externalCount, P.toTorus.external.shrink hδ hδ1, hW, hE,
     ⟨⟨C, B, hn, h2, fold, hk, hsm, hsurj, ho, ht, hf, fun {x y} h => (hrel x y).mp h, _, K⟩⟩⟩
 
-/-- One capped component exactly when the two capped cut spheres lie in the same component. -/
 theorem SphereCutCapped.components_count_eq_one_iff {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
     {X : SphereCutCapped W S E} {DQ : X.Q.Components} :
@@ -66,4 +51,4 @@ theorem SphereCutCapped.components_count_eq_one_iff {W : CompactCarrier.{u}}
     have hpos := DQ.count_pos
     omega
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

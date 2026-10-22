@@ -675,5 +675,4 @@ theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_ran
   exact DFunLike.coe_injective (by
     simpa only [map_zero, Finsupp.coe_zero] using hcoord.symm.trans hR)
 
-
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

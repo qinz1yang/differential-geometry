@@ -4,7 +4,7 @@ import DifferentialGeometry.Topology.SigmaCompactOpen
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Connection
@@ -85,6 +85,6 @@ theorem exists_local_product_from_common_parallel_unit_section
     intro b hb
     simpa only [H, dite_eq_left hb] using hmetric ⟨b, hb⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

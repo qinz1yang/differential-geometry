@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Cons
 import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

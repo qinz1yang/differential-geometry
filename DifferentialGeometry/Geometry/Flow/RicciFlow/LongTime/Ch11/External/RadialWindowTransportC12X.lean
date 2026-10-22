@@ -5,27 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedSt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 
-/-!
-# Radial windows: transports for the native record family (C12X, S16 round 3, O-C12X-S16K G4)
-
-New-file lemmas L1–L4 of the G2b RADIAL-DIFF (DELIVERIES), mirrors of S10HORN2's linked-window
-transports (`LinkedWindowTransportC11SL`) for `StaticCapWitness.HasRadialCoordinates`:
-
-* L1 `hasRadialCoordinates_restrictCanonicalWindow_C12X`,
-  `GeometricCutoffRecord.radial_restrictModelWindow_C12X`, `radialWindows_restrictModelWindow_C12X`
-  (the reserved native records of the step are a model-window restriction);
-* L2 `translate_presented_static_cap_radial_C12X` (translated tail of a joined history; private
-  `TerminalStaticPresentation` through `open private`);
-* L3 `radial_of_record_static_heq_C12X` (two records of the same event with `HEq` statics);
-* L4 `cover_events_C12X`, `joined_static_radial_C12X`, `radialWindows_joined_C12X`: radial windows
-  of a concatenated record family from the old prefix and the translated, model-restricted tail,
-  given the `HEq` facts exposed by the class extension.
-
-The radial identities only involve the static witness (`window`, `capChart`, `retained`), which
-these operations keep (restriction precomposes the window with the inclusion; translation is an
-open-set cast).
--/
-
 open private TerminalStaticPresentation TerminalStaticPresentation.ofPresented
   TerminalStaticPresentation.toPresented TerminalStaticPresentation.castOpen
   TerminalStaticPresentation.witness metric_event_heq_of_retained_event_heq from
@@ -38,7 +17,7 @@ noncomputable section
 open Set Function Manifold DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -48,7 +27,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
   {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
   {b : E.RetainedBoundaryIndex}
 
-/-- L1 (static form): restricting the canonical window keeps the radial identities. -/
 theorem hasRadialCoordinates_restrictCanonicalWindow_C12X
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hD' : 0 < D') (hD'D : D' ≤ D) (hm : m' ≤ m) (hε : ε ≤ ε')
@@ -65,7 +43,6 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
   {D ε : ℝ} {m : ℕ}
 
-/-- L1 (record form). -/
 theorem radial_restrictModelWindow_C12X (R : GeometricCutoffRecord H i p)
     (hR : ∀ b, (R.static b).hasCanonicalWindow)
     (hD : 0 < D) (hDp : D ≤ p.modelRadius) (hm : m ≤ p.modelOrder)
@@ -77,7 +54,6 @@ theorem radial_restrictModelWindow_C12X (R : GeometricCutoffRecord H i p)
 
 end GeometricCutoffRecord
 
-/-- L1 (family form, `RadialWindows_C12X`): the reserved native records of the step. -/
 theorem radialWindows_restrictModelWindow_C12X {H : RetainedCoreHistory.{u}}
     {p : CutoffParameters} {D ε : ℝ} {m : ℕ}
     (R : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
@@ -87,8 +63,6 @@ theorem radialWindows_restrictModelWindow_C12X {H : RetainedCoreHistory.{u}}
     RadialWindows_C12X H (fun i => (R i).restrictModelWindow (hR i) hD hDp hm hε) :=
   fun i b => (R i).radial_restrictModelWindow_C12X (hR i) hD hDp hm hε (h i) b
 
-/-- L3: radial windows transfer along `HEq` of the static families of two records of the same
-event (parameters equal on the static model fields). -/
 theorem radial_of_record_static_heq_C12X {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p p' : CutoffParameters} (R : GeometricCutoffRecord H i p) (R' : GeometricCutoffRecord H i p')
     (hf : p'.fixed = p.fixed) (hD : p'.modelRadius = p.modelRadius)
@@ -98,11 +72,11 @@ theorem radial_of_record_static_heq_C12X {H : ObservedHistory.{u}} {i : Fin H.ev
   MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
     rfl rfl rfl rfl HEq.rfl hf hD hm hε R.static R'.static hS h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe v
 
@@ -120,7 +94,6 @@ private theorem TerminalStaticPresentation.castOpen_radial_C12X
   cases hUV
   exact hS
 
-/-- L2: translating a presented static cap to a shifted event keeps the radial identities. -/
 theorem translate_presented_static_cap_radial_C12X
     {P Q : OrientedThreeStage.{v}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
@@ -134,7 +107,6 @@ theorem translate_presented_static_cap_radial_C12X
     (translated_terminal_open E.incoming c).symm
     (TerminalStaticPresentation.ofPresented S) hS
 
-/-- Every event of a concatenated history is an old-prefix or a translated-tail event. -/
 theorem cover_events_C12X {K J : RetainedCoreHistory.{v}} {c : ℝ} {n : ℕ}
     (A : AffineEventPrefix K J c n (Fin.last K.eventCount)) (hn : n ≤ J.eventCount)
     {Pr : Fin J.eventCount → Prop} (hold : ∀ i : Fin n, Pr (i.castLE hn))
@@ -153,8 +125,6 @@ theorem cover_events_C12X {K J : RetainedCoreHistory.{v}} {c : ℝ} {n : ℕ}
     rw [← hji]
     exact htail i
 
-/-- L4: radial windows of a concatenated record family from the old prefix and the translated,
-model-restricted tail, given the `HEq` facts exposed by the class extension. -/
 theorem joined_static_radial_C12X
     {H K J : RetainedCoreHistory.{v}} {c : ℝ} (I : RawInitialPrefix H J)
     (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
@@ -196,6 +166,6 @@ theorem joined_static_radial_C12X
       (fun b => translate_presented_static_cap_radial_C12X (K.coreEvent i) c
         ((coarse i).static b) (hradCoarse i b))
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

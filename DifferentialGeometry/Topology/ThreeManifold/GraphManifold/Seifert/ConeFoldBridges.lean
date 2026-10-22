@@ -1,27 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 
-/-!
-# The two kinds of bridges of the cone fold
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §4).
-With the profile `G = coneProfile K`:
-
-* `outerBridge K b y η w q` is the point `u` with `|u| = 3/2 + G y`, `|u - b| = G η` (`b = ±3/2`)
-  and `Im u` of the sign of `w`, given the factorisation `η - y = w² q` of the defect between the
-  virtual height `η` of the vertex family and the height `y` of the cusp `∞`: the circles are
-  internally tangent where `w = 0` and the Heron product is `w²` times the explicit
-  `outerCofactor` (`outerBridge_heron`), positive when `q > 0` (`outerCofactor_pos`);
-* `innerBridge K η₂ η₁ w q` is the point with `|u - 3/2| = G η₂`, `|u + 3/2| = G η₁`, for the wall
-  between the two vertex families, given `η₁ η₂ - K = w² q`: the circles are externally tangent
-  where `w = 0`, by the inversion identity of `G`.
-
-The moduli (`norm_outerBridge`, `norm_outerBridge_sub`, `norm_innerBridge_sub`,
-`norm_innerBridge_add`) and the reflection identity (`outerBridge_neg`, `innerBridge_neg`: changing
-`w` into `-w` conjugates the point) follow from the generic `twoCircle`. Global facts used for the
-separation of images: `Re` of an outer bridge has the sign of `b` and its modulus is `> 2`
-(`outerBridge_re_mul_pos`), an inner bridge has modulus `< 2` (`norm_innerBridge_lt_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {K : ℝ}
 
@@ -227,4 +205,4 @@ theorem contDiffAt_innerBridge (hK : 0 < K) {fη₂ fη₁ fw fq : ℂ → ℝ} 
         ((hη₂.pow 2 |>.add contDiffAt_const).mul (hη₁.pow 2 |>.add contDiffAt_const)) (hd z)))
   exact contDiffAt_twoCircle hA hB hw hP (innerCofactor_pos hK hη₂0 hη₁0 hq0) (by norm_num)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

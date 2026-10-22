@@ -1,25 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
 
-/-!
-# The numeric register and the packet of the chain row on the sphere loop
-(S-FIXTURE-C2c, R2, G5 file 1)
-
-The production row `gaf02_chainEJA_row_GAFC` is applied to the C2 packet in
-`SphereLoopChainRow.lean`. Its big hypothesis context makes every arithmetic tactic slow, so all
-numbers are chosen HERE, in lemmas with a clean context:
-
-* `loopBeta2_FXC2`: the row's `β₂ < 10⁻⁶`, `3 β₂ ≤ σ`, `β₂ ≤ η₂`;
-* `loopSmall_FXC2`: one small number `m > 0` below the nine caps of the row (`σs = vs = ζ = m`);
-* `loopLmax_FXC2`: `L_max` above the four lower bounds of the row;
-* `loopPacket_register_FXC2`: for ANY values of the free packet parameters with `b + s ≤ 1/100`
-  and any positive `σs, vs, η₁, η₀₁, η₀₂` and `β₂ < 1/10`: the C2 packet `loopPacketsC14_FXC2` at
-  `Δ = 1200`, `K = 5`, `R = 200 (D₀ + 1)` with `β 1 ≤ min(η₁, η₀₁, η₀₂, 1/200, β₀/2)`, `β 2 = β₂`,
-  `β 3 = 3/100`, together with a slim centre in the slim stage core.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle GC.MetricGeometry Filter
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry Filter
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
@@ -38,7 +21,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The row's `β₂`: below `10⁻⁶`, `3 β₂ ≤ σ`, `β₂ ≤ η₂`. -/
 theorem loopBeta2_FXC2 {σ η₂ : ℝ} (hσ : 0 < σ) (hη₂ : 0 < η₂) :
     ∃ β₂ : ℝ, 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 3 * β₂ ≤ σ ∧ β₂ ≤ η₂ := by
   have h1 : (0 : ℝ) < σ / 3 := by positivity
@@ -48,7 +30,6 @@ theorem loopBeta2_FXC2 {σ η₂ : ℝ} (hσ : 0 < σ) (hη₂ : 0 < η₂) :
     linarith
   · exact (min_le_right _ _).trans (min_le_right _ _)
 
-/-- One small number below the nine caps of the row (`c₁ = eg 1 / (20 C₁)`, `Δ > 0`). -/
 theorem loopSmall_FXC2 {θt θs c₁ Δ : ℝ} (hθt : 0 < θt) (hθs : 0 < θs) (hc₁ : 0 < c₁)
     (hΔ : 0 < Δ) :
     ∃ m : ℝ, 0 < m ∧ m ≤ 1 / 100 ∧ m ≤ θt ^ 2 / 1000 ∧ m ≤ c₁ ^ 2 / 10 ^ 8 ∧
@@ -71,19 +52,12 @@ theorem loopSmall_FXC2 {θt θs c₁ Δ : ℝ} (hθt : 0 < θt) (hθs : 0 < θs)
   obtain ⟨x, ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩, h0⟩ := (hev.and self_mem_nhdsWithin).exists
   exact ⟨x, h0, h1.le, h2.le, h3.le, h4, h5.le, h6, h7, h8.le, h9⟩
 
-/-- `L_max` above the four lower bounds of the row. -/
 theorem loopLmax_FXC2 {σ L₁ L₂ Δ : ℝ} (hσ : 0 < σ) (h₁ : 0 < L₁) (h₂ : 0 < L₂) (hΔ : 0 < Δ) :
     ∃ L : ℝ, 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ L ∧ σ⁻¹ ≤ L ∧ L₁ ≤ L ∧ L₂ ≤ L := by
   have hA : 0 < 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) := by positivity
   have hσ' : 0 < σ⁻¹ := inv_pos.mpr hσ
   refine ⟨4 * (10 + 2 * (2000000 * Δ) + Δ / 3) + σ⁻¹ + L₁ + L₂, ?_, ?_, ?_, ?_⟩ <;> linarith
 
-/-- **The C2 packet at the register of the row.** For any values of the free packet parameters
-with `b + s ≤ 1/100` and any positive `σs, vs, η₁, η₀₁, η₀₂` and `β₂ < 1/10`: at `Δ = 1200`,
-`K = 5` and
-`R = 200 (D₀ + 1)` there are `ℓ`, a scale function `β` with `β 1 ≤ η₁, η₀₁, η₀₂`, `β 2 = β₂`,
-`β 3 = 3/100`, and the packet `loopPacketsC14_FXC2` (non-empty slim family) whose slim centre
-`j` lies in the slim stage core. -/
 theorem loopPacket_register_FXC2 {σs vs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100)
     (hvs : 0 < vs) {β₂ η₁ η₀₁ η₀₂ : ℝ} (hβ₂1 : β₂ < 1 / 10) (hη₁ : 0 < η₁)
     (hη₀₁ : 0 < η₀₁) (hη₀₂ : 0 < η₀₂)

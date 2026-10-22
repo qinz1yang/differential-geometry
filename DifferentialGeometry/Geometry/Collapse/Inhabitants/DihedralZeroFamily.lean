@@ -3,14 +3,11 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-/-! Actual connected dihedral zero-model families with original LC58 moving limits,
-internal cone/model data, and at least two distinct centres from two genuine rank-zero tips. -/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse GC.Endpoint GC.Geometry.SphericalProduct
-open DifferentialGeometry.Geometry.Riemannian Bundle GC.MetricGeometry
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Riemannian Bundle DifferentialGeometry.MetricGeometry
 open Filter Set
 open scoped Topology Manifold ContDiff
 attribute [local instance] sphereDimension cylinderDimension
@@ -43,7 +40,6 @@ theorem dihedralZeroConeProper (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     ProperSpace (dihedralZeroConeCarrier ε hε b) := (dihedralZeroConeClauses ε hε b).2.1
 abbrev dihedralZeroSource :=
   (connectedSum projectiveThreeSpaceLift.{0} projectiveThreeSpaceLift.{0}).Carrier
-
 
 theorem dihedralZeroScaleMetricUnit (g : SmoothRiemannianMetric (𝓡 3) dihedralZeroSource) :
     scaleMetric ((1 : ℝ)⁻¹ ^ 2) (by positivity) g = g := by
@@ -155,7 +151,6 @@ theorem exists_dihedralZeroModelFamily :
     (fun b => dihedralModelSectional ε hε b) dihedralModelBase (dihedralZeroConeBase ε hε)
     (dihedralZeroConeRadial ε hε) (fun b => (dihedralZeroConeClauses ε hε b).2.2) hmodel
     (e := (1 / 1000 : ℝ)) (by norm_num) (by norm_num)
-
 
 theorem exists_dihedralZeroModelFamily_twoCentres :
   ∃ (ε : ℝ) (hε : 0 < ε),

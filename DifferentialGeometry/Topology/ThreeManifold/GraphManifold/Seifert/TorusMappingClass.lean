@@ -1,54 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 
-/-!
-# Torus mapping classes: reduction, lifts, fibre-preserving maps
-
-Chapter 6, packet K08, lane MC0 of the `TorusMappingClassLinear` programme
-(`docs/geometrization/handoffs/20261004-survey-torus-mapping-class.md`, corrected by review 12).
-
-Common vocabulary: `TDiff` (diffeomorphisms of `Torus`), `torusRefl`, the axes `alphaCircle`,
-`betaCircle`, `heightOnCircle φ z = (φ (z, 1)).2`, and the covering
-`torusCover (x, y) = (exp 2πix, exp 2πiy)`, a surjective local diffeomorphism and an open quotient
-map, with the section `torusSection`.
-
-(1) Reduction. `torusMappingClassLinear_of_isotopic_refl`: if every `φ` with `torusMatrix φ = 1` is
-isotopic to the identity, then `TorusMappingClassLinear` (compose with `L⁻¹`, `L` linear).
-
-(2) Lift dictionary. Every `φ` has a smooth lift `Φ : ℝ² → ℝ²` (`exists_torusLift`); for ANY
-continuous lift the deck translations are the columns of `torusMatrix φ`, in the column/`mulVec`
-convention of `Slope` and `Adapters`: `Φ (p + (m, n)) = Φ p + A (m, n)` (`torusLift_add_int`).
-The matrix is identified by the straight-line homotopy from `Φ` to the linear map `A`, which
-descends to a homotopy from `φ` to `Circle.matrixContinuousMap A`. Lifts are unique up to `ℤ²`
-(`exists_int_of_torusCover_eq`, `eq_of_torusCover_eq`); a lift can be normalised to take a
-prescribed value at a chosen point (`exists_torusLift_apply_eq`); no lift is asked to fix `0`.
-The normalised lift is a global diffeomorphism of `ℝ²` whose inverse lifts `φ.symm`
-(`exists_torusLiftDiffeomorph`): the composite of the two lifts lifts the identity and agrees with
-it at one point.
-
-(3) Isotopies from lifts. `torusFamily` descends a jointly smooth family `G` on `ℝ × ℝ²`, with a
-jointly smooth inverse family `Ginv`, both `ℤ²`-periodic modulo `ℤ²`, to a family of torus
-diffeomorphisms; `isotopicDiffeomorph_of_lift` turns it into `IsotopicDiffeomorph` (the parameter
-ranges over all of `ℝ`, the inverse is jointly smooth by construction).
-
-(4) Easy layer. If `(φ (u, v)).1` does not depend on `v`, then `φ` lifts to
-`(x, y) ↦ (a x, b (x, y))` with `A 0 1 = 0`, `A 0 0, A 1 1 ∈ {±1}`, and `A 0 0 · a' > 0`,
-`A 1 1 · ∂_y b > 0` everywhere: the base map and every fibre map are circle diffeomorphisms, of
-either degree sign (`exists_fibrePreserving_lift`; the signs come from the invertibility of the
-Jacobian of the global lift). The straight lines `(1 - τ) a + τ A₀₀ x` and
-`(1 - τ) b + τ (A₁₀ x + A₁₁ y)`, `τ = cutoff 0 1 t`, keep both signs; their inverses are
-parametrised inverses of one-variable families (`exists_contDiff_inverse_of_sign`). This gives
-`isotopicDiffeomorph_linear_of_fst_eq`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -824,4 +784,4 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
 
 end EasyLayer
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

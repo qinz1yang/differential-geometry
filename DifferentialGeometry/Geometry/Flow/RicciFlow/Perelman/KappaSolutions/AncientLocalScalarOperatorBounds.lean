@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCoefficientBounds
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -69,7 +68,6 @@ private theorem chart_laplacian_continuous
   exact (connection_coeff_continuous S hS hcarrier hregular p i j k).mul
     ((hfirst k).continuousOn.comp continuousOn_snd (fun q hq => hq.2))
 
-
 theorem solution_laplacian_continuousOn_carrier
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -104,7 +102,6 @@ theorem solution_laplacian_continuousOn_carrier
   · intro z hz
     exact ⟨hz.1.1, hz.2.2⟩
 
-
 theorem exists_uniform_solution_laplacian_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -119,4 +116,4 @@ theorem exists_uniform_solution_laplacian_bound
   intro t ht x hx
   exact (hC ⟨(t, x), ⟨ht, hx⟩, rfl⟩).trans (le_max_left _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

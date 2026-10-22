@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.HolderNorm
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -12,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff NNReal ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 open DifferentialGeometry.CheegerGromovCompactness
@@ -111,4 +110,4 @@ theorem metricDifference_c2_holder_half_uniform_bound
     have hhalf1 : (1 / 2 : ℝ≥0) ≤ 1 := by norm_num
     simpa only [max_self] using hzero.of_le_of_le hone hhalf0 hhalf1
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

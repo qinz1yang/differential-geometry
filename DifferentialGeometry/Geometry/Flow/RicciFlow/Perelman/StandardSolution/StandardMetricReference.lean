@@ -10,7 +10,7 @@ open Set Filter Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal BigOperators Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance (U : Opens E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -81,4 +81,4 @@ theorem exists_uniform_standard_metric_deriv_norm_reference_bound
     ((heq t ht).2) (fun y _ j _ hj => hjet y j hj) A' B' r hr x.val (mem_univ _)
   simpa only [hnorm] using hh
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

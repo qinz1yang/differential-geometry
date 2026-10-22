@@ -35,7 +35,6 @@ instance instIsManifoldRealUnitAddCircle : IsManifold 𝓘(ℝ, ℝ) ∞ (AddCir
     euclideanSpaceFinOneHomeomorphReal euclideanSpaceFinOneContinuousLinearEquivReal
     (fun _ => rfl)
 
-
 private lemma homeomorphCircle_coe (t : ℝ) :
     homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ))
       = Circle.exp (2 * Real.pi * t) := by

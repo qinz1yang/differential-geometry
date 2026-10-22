@@ -22,7 +22,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [T2Space M] [I.Boundaryless]
 
-
 theorem MemW1pIntrinsicLp.memLp_subcritical [NeZero (Module.finrank ℝ E)]
     {g : SmoothRiemannianMetric I M} {p : ℝ} (hp : 1 ≤ p)
     (hpdim : p < (Module.finrank ℝ E : ℝ)) {u : M → ℝ}
@@ -46,7 +45,6 @@ theorem MemW1pIntrinsicLp.memLp_subcritical [NeZero (Module.finrank ℝ E)]
     exact (hbound hvmeas hchart).trans_lt
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (Chart.wkpNormChart_lt_top_of_memWkpChart hpE hchart))
   exact hvLp.ae_eq huv.symm
-
 
 theorem MemW1pIntrinsicLp.exists_memLp_gt_two
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)
@@ -79,7 +77,6 @@ theorem MemW1pIntrinsicLp.exists_memLp_gt_two
   have hup : MemW1pIntrinsicLp g (ENNReal.ofReal p) u :=
     ⟨hu.mono_exponent hpE, G, hG, hGn.mono_exponent hpE⟩
   exact ⟨_, hq, hup.memLp_subcritical hp hpdim⟩
-
 
 theorem MemW1pIntrinsicLp.integrable_sq_mul_log_sq
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)

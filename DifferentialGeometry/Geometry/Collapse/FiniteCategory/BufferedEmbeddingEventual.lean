@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbeddingBinding
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
 
-/-!
-# LFR10 under the eventual curvature bounds of LFR16
-
-Blueprint 207A, LFR16 (`lem:collapse-finite-compact-factor`, A:26159–26203): with the curvature
-bounds of orders `0, …, K` by `A(R)` on `B(q i, R)` holding only for `i ≥ i_R`, "the conclusions
-of LFR14–LFR15 still hold". For the buffered-embedding conclusion (LFR10) this follows from
-W4-F7b's reduction `GC.MetricGeometry.exists_uniform_curvature_bound_of_eventual` (a modified
-bound function valid for every member) and the LFR10 row
-`eventually_buffered_embedding_of_basepoint_volume`; only the order-`0` bound is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,11 +20,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LFR10 under LFR16's eventual bounds.** The hypotheses of
-`eventually_buffered_embedding_of_basepoint_volume`, with the curvature bound replaced by LFR16's
-eventual version (orders `0, …, K` bounded by `A R` on `B(q i, R)` for `i ≥ i_R`). Then for
-`r < R`, eventually `f i` restricts to a `C^m` diffeomorphism of `B(p, R)` onto its open image and
-`B(q i, r) ⊆ f i (B(p, R))`. -/
 theorem eventually_buffered_embedding_of_eventual_curvature_bounds (k : ℕ) (hk : 2 ≤ k)
     {N : Type*} [MetricSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin k)) N]
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) ∞ N] [CompleteSpace N]
@@ -83,7 +67,7 @@ theorem eventually_buffered_embedding_of_eventual_curvature_bounds (k : ℕ) (hk
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) :=
     ⟨by simpa using (show k ≠ 0 by omega)⟩
   obtain ⟨A', hA'pos, -, hA'⟩ :=
-    GC.MetricGeometry.exists_uniform_curvature_bound_of_eventual K g hmetric q A hev
+    DifferentialGeometry.MetricGeometry.exists_uniform_curvature_bound_of_eventual K g hmetric q A hev
   refine eventually_buffered_embedding_of_basepoint_volume k hk G hn hG hr₀ hv₀ g hmetric q hvol
     ?_ f p hp U hUo hUK hm hf hconv hdist hrR
   intro S

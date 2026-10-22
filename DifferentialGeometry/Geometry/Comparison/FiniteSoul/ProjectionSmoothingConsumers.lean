@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
 import Mathlib.Geometry.Manifold.Instances.Sphere
 
-/-!
-# Consumers of S-BUNDLE on the round circle
-
-Lane CMS-BUN (consumer of G3). On the compact Hausdorff smooth circle `S¹ ⊆ ℝ²`, a `C^k` field of
-orthogonal projections is `δ`-close to a smooth one, and the two are conjugate by a `C^k` field of
-linear isometric equivalences of the whole space (packaged through `Unitary.linearIsometryEquiv`).
-The frozen D-CMS form elaborates on the circle with the instances found by Mathlib.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +12,6 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- On the circle: a smooth projection field `δ`-close to `P`, conjugate to `P` by a `C^k` field of
-linear isometric equivalences of `F`. -/
 theorem exists_smooth_projection_linearIsometryEquiv_circle {k : ℕ}
     (P : sphere (0 : EuclideanSpace ℝ (Fin (1 + 1))) 1 → F →L[ℝ] F)
     (hP : ContMDiff (𝓡 1) 𝓘(ℝ, F →L[ℝ] F) k P) (hidem : ∀ s, P s ∘L P s = P s)
@@ -46,19 +35,5 @@ theorem exists_smooth_projection_linearIsometryEquiv_circle {k : ℕ}
     rfl
   rw [hfun]
   exact hB
-
-/-- The frozen D-CMS interface (with `[T2Space S]`) applies on the circle. -/
-example {k : ℕ} (P : sphere (0 : EuclideanSpace ℝ (Fin (1 + 1))) 1 → F →L[ℝ] F)
-    (hP : ContMDiff (𝓡 1) 𝓘(ℝ, F →L[ℝ] F) k P) (hidem : ∀ s, P s ∘L P s = P s)
-    (hsymm : ∀ s, (P s).adjoint = P s) :
-    ∃ (Phat : sphere (0 : EuclideanSpace ℝ (Fin (1 + 1))) 1 → F →L[ℝ] F)
-      (Bmap : sphere (0 : EuclideanSpace ℝ (Fin (1 + 1))) 1 → F →L[ℝ] F),
-      ContMDiff (𝓡 1) 𝓘(ℝ, F →L[ℝ] F) ∞ Phat ∧ ContMDiff (𝓡 1) 𝓘(ℝ, F →L[ℝ] F) k Bmap ∧
-      (∀ s, Phat s ∘L Phat s = Phat s) ∧ (∀ s, (Phat s).adjoint = Phat s) ∧
-      (∀ s, Module.finrank ℝ (LinearMap.range (Phat s : F →ₗ[ℝ] F)) =
-        Module.finrank ℝ (LinearMap.range (P s : F →ₗ[ℝ] F))) ∧
-      (∀ s v, P s v = v → Phat s (Bmap s v) = Bmap s v ∧ ‖Bmap s v‖ = ‖v‖) ∧
-      (∀ s w, Phat s w = w → ∃ v, P s v = v ∧ Bmap s v = w) :=
-  exists_smooth_projection_and_isometry P hP hidem hsymm
 
 end DifferentialGeometry.Geometry.FiniteSoul

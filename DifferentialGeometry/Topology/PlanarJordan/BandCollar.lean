@@ -124,7 +124,6 @@ theorem exists_band_edge_region_collar
     intro z hz
     simpa only [mem_ofPred_eq, g, B.symm_apply_apply, sub_neg] using hs (B z) ⟨z, hz, rfl⟩
 
-
 theorem exists_band_attaching_collars
     {γ : AddCircle (1 : ℝ) → Schoenflies.Plane}
     (hγ : _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, Schoenflies.Plane) ∞ γ)

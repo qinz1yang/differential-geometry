@@ -26,8 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [ConnectedSpace M] [FiniteDimensional ℝ E] in
 theorem arcLength_le_of_speed_le (g : SmoothRiemannianMetric I M) {η : ℝ → M}
@@ -56,8 +54,6 @@ theorem arcLength_le_of_speed_le (g : SmoothRiemannianMetric I M) {η : ℝ → 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-
 
 omit [ConnectedSpace M] in
 theorem parallelShift_eq_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
@@ -123,8 +119,6 @@ theorem exists_smooth_eq_of_isParallelPerpUnitField
     (intrinsicGeodesic (I := I) g hEnorm y u) (N := 2) le_rfl hsm2
     V ξ (fun t ht => hVdiff t (hsub ht)) hξ.1
     (fun t ht => hVpar t (hsub ht)) hξ.2.1 ⟨le_rfl, hL.le⟩ hV0
-
-
 
 omit [ConnectedSpace M] in
 theorem isJacobiAlong_parallelShift_velocity (g : SmoothRiemannianMetric I M)
@@ -233,8 +227,6 @@ theorem covDerivAlong_parallelShift_velocity_zero (g : SmoothRiemannianMetric I 
     rw [hξ.2.1 t₀ ht₀]
     rfl
   exact hcong.trans hzero
-
-
 
 def HasParallelVariationSpeedBound (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) : Prop :=

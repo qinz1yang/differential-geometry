@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse GC.Endpoint MeasureTheory
+open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold MeasureTheory
 open scoped ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u

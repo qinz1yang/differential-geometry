@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (crossModel_edist_le_of_metric_upper crossModel_toReal_transfer)
 
 variable {E E' E'' H H' H'' M N : Type*}
@@ -226,7 +226,7 @@ private theorem exists_inverse_composition_domain_of_tendsto_marks
     have hyR : y ∈ riemannianClosedBallOf gInf p Rsrc :=
       riemannianClosedBallOf_mono gInf p hs2.le hy
     have hd : riemannianEDistOf (hSeq n) (A n p) (A n y) ≤ ENNReal.ofReal (4 * s) := by
-      have hb := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      have hb := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
         gInf (hSeq n) (A n) p y hRsrc (by norm_num : (0 : ℝ) < 2) hAs
         (fun z hz v => by
           rw [← hAm z hz v]
@@ -273,7 +273,6 @@ private theorem exists_inverse_composition_domain_of_tendsto_marks
   change riemannianEDistOf (hend n) (x n) (x n) ≤ _
   rw [riemannianEDistOf_self]
   exact bot_le
-
 
 theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
     (gInf gRef : SmoothRiemannianMetric I M) (gSeq : ℕ → SmoothRiemannianMetric I M)
@@ -369,7 +368,7 @@ theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
       ENNReal.ofReal 2 * riemannianEDistOf gInf p (u n) := by
     filter_upwards [hdomain, hmetricC 1 zero_lt_one, hsmall] with n hn hmn hun
     rw [← hn.2.2.2]
-    apply PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
       gInf (hend n) (C n) p (u n) (by positivity) (by norm_num) hn.1 _ hun
     intro y hy v
     have hb := (hmn y hy v).2
@@ -383,7 +382,6 @@ theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
     (Eventually.of_forall fun _ => bot_le) hbound
 
 end DifferentialGeometry.CheegerGromovCompactness
-
 
 section
 open Manifold
@@ -516,7 +514,7 @@ theorem exists_inverse_composition_of_localPullMetric
     have hn := metric_inner_self_nonneg gW z v
     nlinarith [(hbound z hz v).2]
   have hAsource (z : W) (hz : z ∈ riemannianClosedBallOf gW w (R / 4)) : A z ∈ B.source := by
-    have hd := PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.crossModel_edist_le_of_metric_upper
+    have hd := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.crossModel_edist_le_of_metric_upper
       gW gN A w (L := 2) (by norm_num) (by positivity : 0 ≤ R / 4)
       (by linarith : 3 * (R / 4) < R) hsource hupper hw hz
     have hAz : A z ∈ riemannianClosedBallOf gN (f p) (r / 8) := by
@@ -567,7 +565,6 @@ theorem exists_inverse_composition_of_localPullMetric
     rw [hAv,hBf]
 
 end
-
 
 end DifferentialGeometry.Geometry.Metric
 

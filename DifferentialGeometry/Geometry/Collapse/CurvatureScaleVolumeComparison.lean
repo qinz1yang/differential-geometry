@@ -77,10 +77,7 @@ theorem ballVolume_ratio_at_curvature_scale [I.Boundaryless]
     ring
   simpa only [hdim, Nat.reduceSub, Nat.cast_ofNat, hexp, ballVolume] using h
 
-
 omit [CompleteSpace E] in
-/-- A small ball-volume ratio controls the entire original curvature-scale ball.
-Only a positive finite real comparison factor is cancelled. -/
 theorem ballVolume_le_of_small_ball_at_curvature_scale [I.Boundaryless]
     [T2Space (TangentBundle I M)]
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3)

@@ -8,7 +8,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem distance_drop_le_sqrt_of_interval_bound
     {a t b C : ℝ} (hat : a < t) (htb : t ≤ b) (hC : 0 ≤ C)
@@ -63,7 +63,6 @@ private theorem distance_drop_le_sqrt_of_interval_bound
   refine ⟨(hstep t ⟨le_rfl, htb⟩ b ⟨htb, le_rfl⟩ htb).1, ?_⟩
   dsimp [f, B] at hb
   linarith
-
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 
@@ -152,7 +151,7 @@ theorem ricciFlow_additive_distance_bound_of_finite_left_endpoint
   rw [hconst]
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -161,7 +160,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 
@@ -246,6 +245,6 @@ theorem ricciFlow_additive_distance_bound_of_terminal_scalar
       (ge_of_tendsto hlimit hmajor)
   · exact hinterior t ⟨hat, ht.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

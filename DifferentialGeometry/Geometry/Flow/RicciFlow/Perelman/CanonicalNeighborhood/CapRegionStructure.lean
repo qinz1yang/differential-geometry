@@ -9,11 +9,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle _root_.MeasureTheory
 
 universe u
@@ -76,7 +76,6 @@ theorem CapCore.closure_interior_carrier {X : Set M} (cap : CapCore X) :
         closure_compl, hbint]
     rw [← hX] at hXclosed ⊢
     exact F.toOpenPartialHomeomorph.closure_interior_image_of_subset_source hF hbreg hXclosed
-
 
 omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem CapCore.nonempty_carrier {X : Set M} (c : CapCore X) : X.Nonempty := by
@@ -163,7 +162,6 @@ theorem CapCore.nonempty_preimage_open {X : Set M} (cap : CapCore X)
   intro y hy
   change y ∈ inc.target
   exact hinc_target.symm ▸ hXO hy
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem metricDistance_ge_of_not_mem_riemannianBallOf [PreconnectedSpace M]
@@ -334,7 +332,7 @@ theorem LocalCap.isCompact_carrier {eps t : ℝ} {x : M} {U : Set M}
 
 end NeckChain
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -343,10 +341,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
@@ -365,16 +363,15 @@ theorem LocalCap.tube_depth_of_ball_subset_core_interior
   have hfront : y ∈ frontier cap.core.carrier := cap.overlap_eq ▸ hboth
   exact disjoint_interior_frontier.le_bot ⟨hball hnear, hfront⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
 end
 
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -438,16 +435,16 @@ theorem CapCore.ne_univ {K : Set M} (cap : CapCore K) : K ≠ univ := by
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 section
 
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
@@ -457,6 +454,6 @@ theorem CapCore.nonempty_image_open {O : TopologicalSpace.Opens M} {U : Set O}
   let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) O ⟨x⟩
   exact cap.image_of_partialDiffeomorph inc (subset_univ U)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

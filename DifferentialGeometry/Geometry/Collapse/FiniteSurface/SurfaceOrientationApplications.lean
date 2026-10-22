@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
 
-/-!
-# Consumer: LFR16 orientable clause and LFR17 for a finite Cheeger–Gromov limit
-
-`surfaceFactor_sphere_or_flat_torus_of_finite_limit`: an oriented finite limit in the L-CONS shape
-(metric of natural order `K - 1`, `K ≥ 4`, carried by `⟨G.toRiemannianMetric⟩`, proper, connected)
-with `sec ≥ 0` and an exact line splitting with compact residual factor of diameter `≤ D`: the
-surface factor has an oriented compact connected smooth carrier on `𝓡 2`, homeomorphic to the
-factor, which is diffeomorphic to the round `S²` or to a flat `ℝ²/ℤ²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +19,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 universe u
 
-/-- LFR16 (orientable surface factor) and LFR17 (its smooth type) for an oriented finite limit. -/
 theorem surfaceFactor_sphere_or_flat_torus_of_finite_limit {N W : Type u} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N] [ConnectedSpace N]
     [MetricSpace W] [CompactSpace W] (K : ℕ) (hK : 4 ≤ K)

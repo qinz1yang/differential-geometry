@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersCornerCuspG6CApplications
 import DifferentialGeometry.Topology.Ehresmann.SlimEndChartG6C
 
-/-!
-# G6c, slim ends: the side function of a NEW slim end (lane O-G6C, G2l)
-
-`BoundaryGaf02ChainE.exists_slimEnd_side_G6C`: at the end `a = arc_j(e)` of an arc of `K₃` there is
-a smooth (affine) `χ : H → ℝ` with `χ a = 0` and an open `N ∋ a` such that on `B₃ ∩ N`,
-`K₃ = {χ ≥ 0}` and `χ = 0` only at `a`; every point of the slim fibre over `a` is a limit of points
-of `X₃` with `χ ∘ f₃ < 0`, and `d(χ ∘ f₃) ≠ 0` along the slim fibre over `a` (slim chart
-`WF.slim_chart`, `slimEnd_side_of_chart_G6C`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The side function of a new slim end.** -/
 theorem exists_slimEnd_side_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (j : Fin Kc.arcCount) (e : Bool) :
@@ -66,7 +55,6 @@ theorem exists_slimEnd_side_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
           C.toChain.stageMap 2 p = Kc.arc j (BoundaryCompactSlimChoiceV2.arcEnd_BIFc e) →
           mfderiv W.model 𝓘(ℝ, ℝ) (fun q => χ (C.toChain.stageMap 2 q)) p ≠ 0 := by
   set a := Kc.arc j (BoundaryCompactSlimChoiceV2.arcEnd_BIFc e) with hadef
-  -- the arc reparametrized to start at `a`
   set τ : ℝ → ℝ := fun t => if e then 1 - t else t with hτdef
   have hτc : Continuous τ := by
     cases e
@@ -101,7 +89,6 @@ theorem exists_slimEnd_side_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   have hγ0 : γ 0 = a := by
     simp only [hγdef, hτdef, hadef, BoundaryCompactSlimChoiceV2.arcEnd_BIFc]
     cases e <;> simp
-  -- the other arcs are far from `a`
   have hcl : ∀ k : {k : Fin Kc.arcCount // k ≠ j}, IsClosed (Kc.arc k.1 '' Icc 0 1) := fun k =>
     (isCompact_Icc.image_of_continuousOn (Kc.arc_smooth k.1).continuousOn).isClosed
   set N₀ := (⋃ k : {k : Fin Kc.arcCount // k ≠ j}, Kc.arc k.1 '' Icc 0 1)ᶜ with hN₀def

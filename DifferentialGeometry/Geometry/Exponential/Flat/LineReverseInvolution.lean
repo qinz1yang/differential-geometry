@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
 
-/-!
-A crystallographic positive rotation with a nonzero fixed vector can reverse a nonzero
-vector only when it is an involution. Actual free lattice deck motions supply the fixed
-screw vector internally, so every line-reversing point motion has square one.
--/
-
 set_option autoImplicit false
 
 noncomputable section

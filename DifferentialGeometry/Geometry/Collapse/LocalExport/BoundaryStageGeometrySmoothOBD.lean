@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsSmoothOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
 
-/-!
-# The stage geometry with smooth edge inclusion (lane S-BD2, suffix `_OBD`)
-
-`exists_stageGeometry74b_OBD` (G7b) rebuilt on `exists_edgeStage_smooth_OBD`, so that the produced
-stage geometry also carries `ContMDiff (𝓡 1) 𝓘(ℝ, H) ∞ P.ιedge`
-(`exists_stageGeometry74b_smooth_OBD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -32,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
-
 
 open Set Function Metric Topology
 
@@ -47,15 +38,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The stage geometry of the boundary landing, without the cut facts** (G7b): for every
-zero / cusp exit `zc`, the three stages of G7a, the slim base sets, the cut choice and all the
-identification fields of `BoundaryStageGeometry74b zc`. -/
 theorem exists_stageGeometry74b_smooth_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier))

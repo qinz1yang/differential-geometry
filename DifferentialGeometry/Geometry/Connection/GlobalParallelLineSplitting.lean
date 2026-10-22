@@ -249,7 +249,7 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y r) x v)
         (mfderiv I I
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y r) x w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g X
         (DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x t)
         (mfderiv I I
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y t) x v)
@@ -300,7 +300,7 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) x)
         (mfderiv I I (fam u : M → M) x v)
         (mfderiv I I (fam u : M → M) x w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g X
         ((fam 1 : M → M) x)
         (mfderiv I I (fam 1 : M → M) x v)
         (mfderiv I I (fam 1 : M → M) x w)) 1 :=
@@ -312,7 +312,7 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) x)
         (mfderiv I I (fam u : M → M) x v)
         (mfderiv I I (fam u : M → M) x w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g X
         ((fam 1 : M → M) x)
         (mfderiv I I (fam 1 : M → M) x v)
         (mfderiv I I (fam 1 : M → M) x w)) (t - t + 1) := by
@@ -381,7 +381,7 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
     have h := globalIntegralCurve_pairing_hasDerivAt
       g X hcomplete r x v w
     apply h.congr_deriv
-    rw [DifferentialGeometry.PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+    rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
     rw [hparallel, hparallel]
     simp
   have hzero : DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x 0 = x :=

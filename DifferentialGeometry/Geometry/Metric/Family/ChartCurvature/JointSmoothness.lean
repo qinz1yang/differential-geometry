@@ -4,15 +4,12 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Set Function Bundle
 open scoped Topology Manifold BigOperators ContDiff Matrix
 
 namespace DifferentialGeometry.Geometry.Curvature
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem

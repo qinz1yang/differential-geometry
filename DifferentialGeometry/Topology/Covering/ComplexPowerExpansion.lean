@@ -18,9 +18,6 @@ namespace DifferentialGeometry.Topology.Covering
 
 open DifferentialGeometry.LocalDegree
 
-/-- A real continuously differentiable perturbation of a normalized complex
-power, regular off its center, has exactly the predicted number of sheets
-over one punctured target disk. Both radii are fixed before the target point. -/
 theorem exists_nsheeted_covering_of_complex_power_expansion
     {F : ℂ → ℂ} {a : ℂ} {n : ℕ} {C R0 : ℝ}
     (hn : 0 < n) (hR0 : 0 < R0) (hC : 0 ≤ C)

@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckIsometries
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckRestriction
 
-/-!
-# Deep backward necks: neck-level transports (C12X, S16 round 3, O-C12X-S16K G1c)
-
-The record necks of CT/PreparedHistoryCutoff and CT/HornCutoffRecord are obtained from the
-selected neck by `monoDelta`, `rotatedDatum`, `oriented` and `lowerOrder`; the backward necks
-follow by the corresponding operations on `IncomingBackwardNeck`
-(ST/IncomingBackwardNeckIsometries, ST/IncomingBackwardNeckRestriction).  This file gives the deep
-analogues for `IncomingBackwardNeckDeep_C12X` (depth factor `θ`), each extending the depth-one
-operation (`toIncomingBackwardNeck` is the depth-one transport):
-
-* `IncomingBackwardNeckDeep_C12X.pullback_C12X` (neck-buffer isometry fixing the model family),
-  `rotatedDatum_C12X`, `oriented_C12X`;
-* `IncomingBackwardNeckDeep_C12X.monoDelta_C12X` (restriction to a smaller buffer),
-  `lowerOrder_C12X`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +10,10 @@ open Bundle Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -96,7 +80,6 @@ private theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep_
         ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
           (D.deepChart j hj ha (Φ x)) V' W') hV.symm hW.symm))
 
-/-- Deep analogue of `IncomingBackwardNeck.pullback`. -/
 def IncomingBackwardNeckDeep_C12X.pullback_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
     (hchart : ∀ x, N'.chart x = N.chart (Φ x))
@@ -170,7 +153,6 @@ private local instance deepTransportFinrank_C12X :
 
 open DifferentialGeometry.Geometry.Neck
 
-/-- Deep analogue of `IncomingBackwardNeck.rotatedDatum`. -/
 def IncomingBackwardNeckDeep_C12X.rotatedDatum_C12X
     (D : IncomingBackwardNeckDeep_C12X H i N r θ)
     (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
@@ -187,7 +169,6 @@ def IncomingBackwardNeckDeep_C12X.rotatedDatum_C12X
     rw [← image_bufferedCylinderRotation_neckClosedTest δ e]
     exact mem_image_of_mem _ hx
 
-/-- Deep analogue of `IncomingBackwardNeck.oriented`. -/
 def IncomingBackwardNeckDeep_C12X.oriented_C12X
     {x : (H.event i).incoming.terminalRegularOpen}
     (d : normalizedDatum (I := ThreeModel) (H.event i).terminal.metric x δ k)
@@ -270,7 +251,6 @@ private theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep_C12
     tensor02CovDerivNormWith_restrictOpenOfSubset hle]
   exact hh
 
-/-- Deep analogue of `IncomingBackwardNeck.monoDelta`. -/
 def IncomingBackwardNeckDeep_C12X.monoDelta_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
     (h : δ ≤ δ') (h' : δ' < 1) : IncomingBackwardNeckDeep_C12X H i (N.monoDelta h h') r θ := by
   have hθ : -θ < (0 : ℝ) := by linarith [D.one_le_depth]
@@ -329,7 +309,6 @@ def IncomingBackwardNeckDeep_C12X.monoDelta_C12X (D : IncomingBackwardNeckDeep_C
 
 variable {j : ℕ}
 
-/-- Deep analogue of `IncomingBackwardNeck.lowerOrder`. -/
 def IncomingBackwardNeckDeep_C12X.lowerOrder_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
     (hjk : j ≤ k) : IncomingBackwardNeckDeep_C12X H i (N.lowerOrder hjk) r θ where
   toIncomingBackwardNeck := D.toIncomingBackwardNeck.lowerOrder hjk
@@ -349,6 +328,6 @@ def IncomingBackwardNeckDeep_C12X.lowerOrder_C12X (D : IncomingBackwardNeckDeep_
 
 end Restriction
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

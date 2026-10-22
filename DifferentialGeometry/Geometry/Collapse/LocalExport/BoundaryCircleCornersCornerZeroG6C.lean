@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerDi
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersInteriorConfigG6CApplications
 import DifferentialGeometry.Topology.Manifold.CornerEscapeG6C
 
-/-!
-# G6c, corner configuration on a zero face: edge disks and the local sublevel (lane O-G6C, G2j)
-
-* `BoundaryGaf02ChainE.edgeDisk_subset_edgeFace_G6C`: the WHOLE edge disk through a point of
-  `M₂ ∩ X₂` on a labelled face lies in that face (horizontal face saturation + complete labels);
-* `BoundaryGaf02ChainE.surjective_zeroDefFn_height_at_corner_G6C`: at every point of
-  `M₂ ∩ X₂ ∩ {T = 4Δ}` on the zero face `k`, `(d defFn_k, dT)` is onto `ℝ²`;
-* **`BoundaryGaf02ChainE.remainder_inter_eq_corner_G6C`**: on an open set `U ⊆ U₂^amb` missing the
-  slim piece on which `M₁ = {defFn_k ≥ 0}`, `R_c ∩ U = {defFn_k ≥ 0, T ≥ 4Δ} ∩ U` (below the rim:
-  `int_{M₂} P_e`; on the rim off the face: `T` not locally maximal; at a corner: escape along a
-  curve with `d defFn_k (v) = dT (v) = 1`, `exists_escape_of_surjective_G6C`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +41,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The whole edge disk through a face point of `M₂ ∩ X₂` lies in the face.** -/
 theorem edgeDisk_subset_edgeFace_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -78,7 +64,6 @@ theorem edgeDisk_subset_edgeFace_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   rw [← hℓℓ']
   exact er.face_label ℓ' q ⟨hqM, hqX⟩ hℓ'
 
-/-- **Corner independence on a zero face, everywhere on the corner.** -/
 theorem surjective_zeroDefFn_height_at_corner_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -92,7 +77,6 @@ theorem surjective_zeroDefFn_height_at_corner_G6C {Bs : BoundaryGaf02BasesV2 C.t
   C.surjective_zeroDefFn_height_of_disk_G6C WF Z k hpX hT
     (C.edgeDisk_subset_edgeFace_G6C Z hrd hrd4 hrdc hprem hθ Kc er (ℓ := Sum.inl k) hpX hpM hpk)
 
-/-- **The remainder near a zero-face corner.** -/
 theorem remainder_inter_eq_corner_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
     {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
@@ -106,7 +90,6 @@ theorem remainder_inter_eq_corner_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcu
     p ∈ Kc.remainder ↔ 0 ≤ Z.defFn k p ∧ 4 * Δ ≤ C.toChain.heightRatio p := by
   have hTc : Continuous C.toChain.heightRatio := (C.heightRatio_contMDiff_BAUGD).continuous
   have hgc : Continuous (Z.defFn k) := (Z.defFn_smooth k).continuous
-  -- on `U`, `M₂ = {defFn_k ≥ 0}`
   have hM₂ : ∀ q ∈ U, q ∈ Kc.M₂ ↔ 0 ≤ Z.defFn k q := by
     intro q hq
     constructor
@@ -139,7 +122,7 @@ theorem remainder_inter_eq_corner_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcu
       (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
         (not_isBoundaryPoint_of_mem_source_G6C WF hpX)
     rcases eq_or_lt_of_le h0 with hg0 | hgpos
-    · -- a corner point: escape along a curve
+    ·
       have hpk : p ∈ C.toChain.actualZeroFace_BIFc k := by
         rw [Z.face_eq k]
         exact hg0.symm
@@ -155,7 +138,7 @@ theorem remainder_inter_eq_corner_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcu
       have hqM : q ∈ Kc.M₂ := (hM₂ q hqU).mpr (by linarith)
       have := hPe q (hNsub ⟨hqN, hqM⟩)
       linarith
-    · -- on the rim off the face: `T` would be locally maximal
+    ·
       have hmax : IsLocalMax C.toChain.heightRatio p := by
         refine Filter.eventually_of_mem
           ((hN.inter (hU.inter (isOpen_lt continuous_const hgc))).mem_nhds ⟨hpN, hpU, hgpos⟩)
@@ -172,7 +155,6 @@ theorem remainder_inter_eq_corner_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcu
       exact not_isBoundaryPoint_of_mem_source_G6C WF hpX
         (isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero hmax hreg)
 
-/-- **The local description in the zero-face corner configuration.** -/
 theorem cornerZero_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -210,7 +192,6 @@ theorem cornerZero_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     mem_circleLabelsAt_G6C.mpr hk
   have hvL : (Sum.inr () : CircleFaceLabel74 Kc) ∈ circleLabelsAt_G6C Kc y :=
     mem_circleLabelsAt_G6C.mpr hV
-  -- open sets
   obtain ⟨OW, hOW, hfOW, hOWr⟩ := Z.ratio_near k
   obtain ⟨Uk, hUk, hfUk, hUkM⟩ := C.exists_open_M₁_zeroFace_G6C Z hrd hrd4 hrdc hprem hθ k
   have hSc : IsClosed Kc.piece := by

@@ -1,32 +1,12 @@
 import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
 import Mathlib.Analysis.Calculus.MeanValue
 
-/-!
-# Monotonicity of the model angle in the curvature
-
-`comparisonAngleNegCurvature κ a b c` is the angle opposite the side `c` in the model plane of
-constant curvature `-κ`. For fixed side lengths it is antitone in `κ ∈ [0, ∞)`: a more negative
-model curvature gives a smaller comparison angle.
-
-The hypotheses are only `0 ≤ κ ≤ κ'` and `0 < a`, `0 < b` (or `0 ≤ a * b` in the general form);
-no triangle inequality is needed, because outside `|a - b| ≤ |c| ≤ a + b` the clamped `arccos`
-is `0` or `π` at every curvature. Both hypotheses are necessary for the definition as written:
-for `κ < 0` the value is `π / 2` for all sides, and for `a < 0 < b` the angle is
-`π` minus the angle of `(|a|, b, c)`, hence monotone in the other direction.
-
-Proof: with `s = √κ`, `P = (c + a - b) / 2`, `Q = (c - a + b) / 2`,
-`1 - cos θ = 2 (sinh (sP) / sinh (sa)) (sinh (sQ) / sinh (sb))`, and `s ↦ sinh (s p) / sinh (s a)`
-is antitone for `0 ≤ p ≤ a` because `u ↦ u coth u` is monotone. The Euclidean endpoint is
-`comparisonAngleNegCurvature_le_comparisonAngle`.
--/
-
 set_option autoImplicit false
 
 open Set
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-/-- `u ↦ u cosh u / sinh u` is monotone on `(0, ∞)`. -/
 private theorem monotoneOn_mul_cosh_div_sinh :
     MonotoneOn (fun u : ℝ => u * Real.cosh u / Real.sinh u) (Ioi 0) := by
   have hderiv : ∀ u ∈ Ioi (0 : ℝ), HasDerivAt (fun u : ℝ => u * Real.cosh u / Real.sinh u)
@@ -66,7 +46,6 @@ private theorem mul_cosh_mul_sinh_le {p a s : ℝ} (hp : 0 ≤ p) (hpa : p ≤ a
       s * (a * Real.cosh (s * a) * Real.sinh (s * p)) := by linarith
   exact le_of_mul_le_mul_left h hs
 
-/-- For `0 ≤ p ≤ a` with `0 < a`, `s ↦ sinh (s p) / sinh (s a)` is antitone on `(0, ∞)`. -/
 private theorem antitoneOn_sinh_mul_div_sinh_mul {p a : ℝ} (hp : 0 ≤ p) (hpa : p ≤ a)
     (ha : 0 < a) :
     AntitoneOn (fun s : ℝ => Real.sinh (s * p) / Real.sinh (s * a)) (Ioi 0) := by
@@ -116,8 +95,6 @@ private theorem hyperbolicCosine_eq_one_sub {s a b c : ℝ} (hs : 0 < s) (ha : 0
   rw [div_eq_iff (mul_ne_zero hA hB), halg]
   linear_combination e2 - e1
 
-/-- The hyperbolic cosine expression of the model angle is monotone in the scale `s = √κ`
-for side lengths satisfying the triangle inequalities. -/
 private theorem hyperbolicCosine_le_of_le {s t a b c : ℝ} (hs : 0 < s) (hst : s ≤ t)
     (ha : 0 < a) (hb : 0 < b) (hlower : |a - b| ≤ c) (hupper : c ≤ a + b) :
     (Real.cosh (s * a) * Real.cosh (s * b) - Real.cosh (s * c)) /
@@ -141,7 +118,6 @@ private theorem hyperbolicCosine_le_of_le {s t a b c : ℝ} (hs : 0 < s) (hst : 
   have h := mul_le_mul hrP hrQ (hnonneg ht hQ hb) (hnonneg hs hP ha)
   linarith
 
-/-- The model angle only depends on `|c|`. -/
 theorem comparisonAngleNegCurvature_abs (κ a b c : ℝ) :
     comparisonAngleNegCurvature κ a b |c| = comparisonAngleNegCurvature κ a b c := by
   unfold comparisonAngleNegCurvature
@@ -151,7 +127,6 @@ theorem comparisonAngleNegCurvature_abs (κ a b c : ℝ) :
       rw [← Real.cosh_abs (Real.sqrt κ * c), abs_mul, abs_of_nonneg (Real.sqrt_nonneg κ)]
     rw [h]
 
-/-- A degenerate triangle with `a + b ≤ c` has model angle `π` at every curvature `-κ ≤ 0`. -/
 theorem comparisonAngleNegCurvature_eq_pi_of_add_le {κ a b c : ℝ} (hκ : 0 ≤ κ)
     (ha : 0 < a) (hb : 0 < b) (hc : a + b ≤ c) :
     comparisonAngleNegCurvature κ a b c = Real.pi := by
@@ -171,8 +146,6 @@ theorem comparisonAngleNegCurvature_eq_pi_of_add_le {κ a b c : ℝ} (hκ : 0 �
     rw [Real.cosh_add] at hcosh
     linarith
 
-/-- A degenerate triangle with `0 ≤ c ≤ |a - b|` has model angle `0` at every curvature
-`-κ ≤ 0`. -/
 theorem comparisonAngleNegCurvature_eq_zero_of_le_abs_sub {κ a b c : ℝ} (hκ : 0 ≤ κ)
     (ha : 0 < a) (hb : 0 < b) (hc0 : 0 ≤ c) (hc : c ≤ |a - b|) :
     comparisonAngleNegCurvature κ a b c = 0 := by
@@ -191,9 +164,6 @@ theorem comparisonAngleNegCurvature_eq_zero_of_le_abs_sub {κ a b c : ℝ} (hκ 
     rw [Real.cosh_sub] at hcosh
     linarith
 
-/-- **Monotonicity of the model angle in the curvature.** For `0 ≤ κ ≤ κ'` and positive sides
-`a`, `b`, the comparison angle in curvature `-κ'` is at most the one in curvature `-κ`, for every
-`c` (no triangle inequality needed). -/
 theorem comparisonAngleNegCurvature_le_of_le {κ κ' a b c : ℝ} (hκ : 0 ≤ κ) (hκκ' : κ ≤ κ')
     (ha : 0 < a) (hb : 0 < b) :
     comparisonAngleNegCurvature κ' a b c ≤ comparisonAngleNegCurvature κ a b c := by
@@ -216,7 +186,6 @@ theorem comparisonAngleNegCurvature_le_of_le {κ κ' a b c : ℝ} (hκ : 0 ≤ �
     exact Real.arccos_le_arccos (hyperbolicCosine_le_of_le (Real.sqrt_pos.2 hκpos)
       (Real.sqrt_le_sqrt hκκ') ha hb hlo.le hup.le)
 
-/-- The model angle with sides `a`, `b > 0` is antitone in `κ` on `[0, ∞)`. -/
 theorem antitoneOn_comparisonAngleNegCurvature {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (c : ℝ) :
     AntitoneOn (fun κ => comparisonAngleNegCurvature κ a b c) (Ici 0) :=
   fun _ hκ _ _ hκκ' => comparisonAngleNegCurvature_le_of_le hκ hκκ' ha hb
@@ -237,8 +206,6 @@ private theorem comparisonAngleNegCurvature_neg_neg (κ a b c : ℝ) :
     ring
   · simp only [mul_neg, neg_mul, neg_neg, Real.cosh_neg, Real.sinh_neg]
 
-/-- **Monotonicity of the model angle, sharp form.** The comparison angle is antitone in
-`κ ∈ [0, ∞)` whenever `a` and `b` do not have opposite signs; for `a < 0 < b` it fails. -/
 theorem comparisonAngleNegCurvature_le_of_le_of_mul_nonneg {κ κ' a b c : ℝ} (hκ : 0 ≤ κ)
     (hκκ' : κ ≤ κ') (hab : 0 ≤ a * b) :
     comparisonAngleNegCurvature κ' a b c ≤ comparisonAngleNegCurvature κ a b c := by

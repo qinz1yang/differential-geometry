@@ -18,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless]
 
-
 theorem parallelTransportSectionOnIcc_derivAlongWithin
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
@@ -31,7 +30,6 @@ theorem parallelTransportSectionOnIcc_derivAlongWithin
     (parallelTransportSectionOnIcc_mdifferentiableAt g γ hγ hL v₀ ht)
     BoundarylessManifold.isInteriorPoint]
   exact parallelTransportSectionOnIcc_covDerivAlong g γ hγ hL v₀ ht
-
 
 private instance tangentT2Space (x : M) : T2Space (TangentSpace I x) :=
   FiberBundle.t2Space E (TangentSpace I) x
@@ -115,7 +113,6 @@ private theorem parallelTransportFamilyOnIcc_derivAlongWithin
   exact parallelTransportSectionOnIcc_derivAlongWithin g γ hγ hL v ht
     (uniqueDiffOn_Icc hL t ht)
 
-
 theorem exists_parallel_alternating_transport_on_Icc
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
@@ -154,7 +151,6 @@ theorem exists_parallel_alternating_transport_on_Icc
     change (T L).continuousAlternatingMapCongrLeft a₀ = _
     rw [hTL]
 
-
 theorem parallel_alternating_section_endpoint_eq
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
@@ -174,9 +170,7 @@ theorem parallel_alternating_section_endpoint_eq
     (left_mem_Icc.mpr hL.le) (hγ.contMDiffOn.of_le (by norm_num)) hA hB hpar hBpar hB₀.symm
     L (right_mem_Icc.mpr hL.le)).trans hBL
 
-
 end DifferentialGeometry.Geometry.Riemannian.Variation
-
 
 namespace ContMDiffVectorSubbundle
 
@@ -236,7 +230,5 @@ theorem map_parallelTransportLinearEquivBetween_alternating
   dsimp only [e, δ, L] at hm
   rw [zero_add, sub_add_cancel] at hm
   exact hm
-
-
 
 end ContMDiffVectorSubbundle

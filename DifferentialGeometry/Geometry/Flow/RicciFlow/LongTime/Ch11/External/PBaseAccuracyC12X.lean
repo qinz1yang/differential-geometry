@@ -3,39 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Close
 
 set_option autoImplicit false
 
-/-!
-# S-C12X-DIAG (G4)：`pBase.modelAccuracy ≤ εR` 依赖 `C`、`(P, g)`（GAP-2，后缀 `_C12X`）
-
-`exists_prepared_spatial_chains_from_initial_pBase_C12X`（PBaseC12X）用 `εReserve := εProf_C11E`，
-常数，在 `∃ C` 之前。SMALLVOL3 的 `localKappaWindow_zero_of_narrowTuple_records_C11V3` 要的是
-`q.modelAccuracy ≤ ε₀(D, C.epsilon, C1, C2, N(P))`——依赖 `C` 与 `P`（`N = N(P, g)`）。
-
-做法同 O-CH11-OUTER G6（`Outer/ReserveByPointC11W6`）：先在 `εReserve₀ = 1` 处实例化 Providers 的
-reserve-quality 初态定理，只取 `Cdist fixed recenter C prepareClass analytic`（它们与 `εReserve` 无关，
-证明体里先于 `εReserve` 被选出）；对每个 `(P, g)` 直接调 PCBC
-（`exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality`），
-取 `εReserve := min εProf_C11E (εR C P g)`，照 Providers 的 record 字面量重组 capacity 1 的 class，
-再接 `exists_prepared_spatial_base_with_distance_scalars` 与
-`exists_prepared_spatial_chain_with_distance_scalars`（与 astra existence 同一条链）。
-
-**[FROZEN v2]** 量词顺序：`∃ fixed C, ∀ P g, …`——`fixed` 与 `C` 先于 `P g`，`εR` 是定理参数，可依赖
-`C`（取值时用 `C` 本身）与 `(P, g)`。简报的 `εR : ∀ P, ℝ` 是特例 `fun _ P _ => εR P`。
-`C` 的构造不依赖 `εReserve`，所以这是最强顺序（`εR` 不能依赖 `pBase`：`pBase` 在 `εR` 之后选出）。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **astra existence 的逐字加强（按点 accuracy）**：`exists_prepared_spatial_chains_from_initial_pBase_C12X`
-的全部结论，另加 `pBase.modelAccuracy ≤ εR C P g`；`εR` 任意正（可依赖 `C`、`P`、`g`）。 -/
 theorem exists_prepared_spatial_chains_from_initial_pBase_acc_C12X
     (εR : ClosedBirthConstants → ∀ P : OrientedThreeStage.{u}, P.Metric → ℝ)
     (hεR : ∀ C P g, 0 < εR C P g) :
@@ -62,7 +40,7 @@ theorem exists_prepared_spatial_chains_from_initial_pBase_acc_C12X
         0 < r ∧ (S.state (n + 1)).radius = r ∧
         HEq (S.state (n + 1)).prepared future ∧ S.accuracy n ≤ budget n (S.state n) future r := by
   have hD : 0 < capWindowRadius_C11E + 1 := by
-    have hte := DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd_pos
+    have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
     positivity
   obtain ⟨Cdist, hCdist, fixed, recenter, C, hεs, -, prepareClass, analytic, -⟩ :=
@@ -139,4 +117,4 @@ theorem exists_prepared_spatial_chains_from_initial_pBase_acc_C12X
     hprep analytic base hbase hDistance hrbase budget hbudget
   exact ⟨S, hS0, hfut⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

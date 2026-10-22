@@ -8,9 +8,9 @@ noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Width
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -283,4 +283,4 @@ theorem exists_poincare_controlled_extinction_of_singular_events
   exact ⟨Q, E, hE, q, hincoming, trivial, hqfixed, hqradius, hqorder, hqaccuracy,
     hqrecenter, hnew, hbfrE, hctrlE, F, hF, hvol⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

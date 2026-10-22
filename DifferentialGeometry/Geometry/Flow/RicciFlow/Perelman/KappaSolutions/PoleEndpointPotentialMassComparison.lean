@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Redu
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -29,7 +29,6 @@ private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
-
 
 private theorem measurable_redLength_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -124,4 +123,4 @@ theorem poleEndpoint_integral_exp_redLength_sub_tendsto_zero
     · exact hpair.mono fun i hi => Eventually.of_forall fun x => (hi x).1
     · exact hpair.mono fun i hi => Eventually.of_forall fun x => (hi x).2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

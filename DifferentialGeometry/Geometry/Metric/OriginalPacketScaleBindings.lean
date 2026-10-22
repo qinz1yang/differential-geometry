@@ -4,7 +4,7 @@ import Mathlib.Topology.Algebra.Support
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem original_packet_marker_scale_binding
     {M H I : Type*} [MetricSpace M]
@@ -92,4 +92,4 @@ theorem original_small_packet_block_zero
     linarith
   exact ⟨hz, by rw [hz, zero_smul]⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -14,6 +14,7 @@ import DifferentialGeometry.Analysis.Estimates.IteratedApproximationError
 import DifferentialGeometry.Analysis.Estimates.GeometricTail
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -699,7 +700,6 @@ private theorem exists_directed_approximations_on_buffered_balls
       exact ⟨⟨by simpa [Rnext] using hLeftOpen⟩, fun m hm => by
         cases hm
         exact ⟨by simpa [Rnext] using hRightOpen⟩⟩
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_directed_approximate_isometry_subsequence (P : ∀ k, ProperMetricOn (I := I) (X.obj k))

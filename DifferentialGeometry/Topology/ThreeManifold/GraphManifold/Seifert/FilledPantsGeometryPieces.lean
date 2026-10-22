@@ -1,27 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
 
-/-!
-# Combinatorics of the pieces of the two-cone domain
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.3,
-with review 21 §4.2–§4.4). Facts about the open pieces of `Seifert/FilledPantsGeometryDomain`
-used by the fold and by the same-image analysis: the closed triangle minus its cone vertices lies
-in `mainSet` (`triangle_diff_subset_mainSet`); each wall patch reflects into the triangle
-(`patchZero_cases`, `patchOne_cases`, `patchTwo_cases`), so `|f| < 3` on `mainSet`
-(`norm_f_lt_three_of_mainSet`); the cone discs and the mirrored pieces are separated by the real
-part (`discOne ⊆ {x > W/2}`, `mirror discOne ⊆ {x < -W/2}`, `discTwo ⊆ {|x| < W/2}`,
-`mainSet ⊆ {x > -W/2}`), the main piece meets its mirror only in `patchZero`
-(`mainSet_inter_mirror_subset`), and `discTwo` is mirror symmetric (`refl_zero_mem_discTwo`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -263,4 +249,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

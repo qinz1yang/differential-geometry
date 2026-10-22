@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceDichoto
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceAnchor_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeWindowContinuity
 
-/-!
-# `hbcad` ⇐ `hsliceR`（开 slab 切片二分 + event 时刻切片右移；O-CH11-P6ANCH2 G3b，后缀 `_P6L2`）
-
-`hbcad_of_slice_dichotomy_P6L`（O-CH11-P6ANCH G2）吃 Kdata 形 `hslice`（所有切片 `v = σ + σ'/R`，含 event 时刻）；
-SLT 窗口版要正年龄（`time last < t`），故 G3 只在**开 slab** 切片产生二分（`hsliceR`，且 `σ'` 取区间一致形）。
-本文件（R-C11-5 D-11 / O3）：
-* 开 slab 切片（`time (activeStage v) < v`）：`hsliceR`（区间 `[σ', σ']`）+ rebase 二分
-  `scalar_le_of_rebase_capWindow_dichotomy_P6L`，常数 `max A 1 · (QB₁ + 2Cup + 1)`；
-* event 时刻切片（`v = time (activeStage v)`，`activeStage v = i.castSucc`，`σ < time last` 保证非末 stage）：
-  incoming slab `S := (event i).incoming` 上右移 `scalar_le_of_right_shift_P6L2`（树内 private
-  `ST/BoundedCurvatureAtDistanceAnchor:325` 的局部化副本，`hbound` 只在基点 `z` 处要求），右移切片
-  `τ ∈ (v, v + e)`、`e = −σ'/(2R)` ⇒ `τ ≤ σ + σ'/(2R)`，落在 `hsliceR` 的区间 `[σ', σ'/2]` 内（开 slab），
-  其上 cap / non-cap 二分（rebase）给统一上界 `(A'+1)(QB₂ + 2Cup + 1)`（`A' = max A 1`、半径 `Dd + 1`）；
-  stage 指标与 slab 度量的对齐 = `scalar_stage_eq_P6L2` / `edist_stage_eq_P6L2`（`subst` + `HEq`）。
-结论与 `hbcad_of_slice_dichotomy_P6L` 的 `hbcad` 逐字（`η₃ Cup Lc` 同取自
-`exists_scalar_metric_comparison_of_standard_close (1/2)`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,13 +9,12 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
-/-- slab 内 stage 指标对齐：`m = i.castSucc`、`HEq` 点 ⇒ stage 度量标量 = incoming slab 标量。 -/
 theorem scalar_stage_eq_P6L2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = i.castSucc) (τ : ℝ) (pm : (H.stage m).Carrier)
     (pS : (H.stage i.castSucc).Carrier) (hp : HEq pm pS) :
@@ -43,7 +24,6 @@ theorem scalar_stage_eq_P6L2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-/-- slab 内 stage 指标对齐：距离版。 -/
 theorem edist_stage_eq_P6L2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = i.castSucc) (τ : ℝ) (pm qm : (H.stage m).Carrier)
     (pS qS : (H.stage i.castSucc).Carrier) (hp : HEq pm pS) (hq : HEq qm qS) :
@@ -54,8 +34,6 @@ theorem edist_stage_eq_P6L2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
   obtain rfl := eq_of_heq hq
   rw [ObservedHistory.stageMetric_castSucc_apply]
 
-/-- 树内 private `scalar_le_of_right_shift`（`ST/BoundedCurvatureAtDistanceAnchor:325`）的局部化副本：
-`hbound` 只在固定基点 `z` 处要求（证明里本来只用这一处）。 -/
 theorem scalar_le_of_right_shift_P6L2 {P : OrientedThreeStage.{u}} {a b : ℝ}
     (S : P.IncomingSlab a b) {v Rn A A' Dd D' C₁ e : ℝ} (hv : v ∈ Ico a b) (hRn : 1 ≤ Rn)
     (hA : A + 1 ≤ A') (hD : 0 < Dd) (hD' : Dd + 1 ≤ D') (he : 0 < e) (z : P.Carrier)
@@ -105,8 +83,6 @@ theorem scalar_le_of_right_shift_P6L2 {P : OrientedThreeStage.{u}} {a b : ℝ}
   rw [abs_le] at h
   nlinarith
 
-/-- **`hbcad` ⇐ `hsliceR`（开 slab 二分 + event 时刻右移，`_P6L2`）**：前提多 `R ≥ 1`（eventually）与
-`σ < time last`（K-route：`σ = t < time (j n).succ`）。 -/
 theorem ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2 :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -189,12 +165,12 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2 :
   have hsA' : 0 ≤ 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) := by positivity
   have hsL' : 0 ≤ 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) := by positivity
   rcases lt_or_eq_of_le (ObservedHistory.activeStage_time_le (Kh n) v) with hopen | hevent
-  · -- 开 slab：直接用 `hsliceR`（区间 `[σ', σ']`）+ rebase 二分
+  ·
     obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
     have h := scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
       (by linarith) (by linarith) hD₂₁ hB3e hP1 hP3 _ hA1' hD
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
-  · -- event 时刻：`v = time (activeStage v)`，在 incoming slab 上右移
+  ·
     have hne : (Kh n).activeStage v ≠ Fin.last (Kh n).eventCount := by
       intro h
       rw [h] at hevent
@@ -237,7 +213,6 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2 :
       le_rfl he zS ?_ xS hzA hzx
     · exact (scalar_stage_eq_P6L2 i hi.symm v _ xS hxS).trans_le
         (key.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn0.le))
-    -- 右移切片 `τ ∈ (v, v + e)` 上的统一界（hsliceR 区间 `[σ', σ'/2]` + rebase）
     intro τ hvτ hτe hτb hzτ x hx
     have hvσ : (v : ℝ) = σ n + σ' / R n := hv
     have hτσ2 : τ ≤ σ n + σ' / 2 / R n := by
@@ -281,4 +256,4 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2 :
       (by linarith) (by linarith) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
     exact (scalar_stage_eq_P6L2 i hτact τ xm x hxm).symm.trans_le h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

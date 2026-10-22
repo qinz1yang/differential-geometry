@@ -5,19 +5,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# Curvature and volume of the sphere loop, uniformly in the length (S-FIXTURE-C2b, K2, G2 file 2)
-
-All constants come from the cylinder `S² × ℝ` through the shifted coverings of
-`SphereLoopShift`, so none of them depends on the length `ℓ` or on the shift:
-
-* `loopMetric_sectional_FXC2`: `sec ≥ 0` at every point (local pullback of the cylinder);
-* `exists_loop_curvature_bounds_FXC2`: `∃ A, ∀ ℓ, ∀ k ≤ K, |∇ᵏ Rm| ≤ A` everywhere;
-* `loopVolume_ge_cyl_FXC2`: the volume of the loop ball of radius `ε ≤ ℓ/2` at `π_a (z, 0)` is at
-  least the volume of the cylinder ball at `(z, 0)` (the covering is injective on the ball);
-* `exists_loop_volume_FXC2`: `∃ w > 0, ∀ ℓ ≥ 2ε, ∀ a, w ≤ vol B(π_a (z, 0), ε)`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
@@ -37,7 +24,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-/-- A local diffeomorphism of every order is one of order `1`. -/
 theorem isLocalDiffeomorph_one_of_top_FXC2 {E F H G M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     [TopologicalSpace G] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}

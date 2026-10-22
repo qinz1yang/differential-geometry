@@ -6,49 +6,26 @@ import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
 import DifferentialGeometry.Topology.Manifold.LinearRechart
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 
-/-!
-# FC42 packet T3, part 1: an oriented regular level fibred over the circle is a torus
-
-Review 42 §4.4 (binding point 1 of the lead message). The orientation of a level torus is obtained
-from the AMBIENT orientation, "normal first", with a transversal field `ν` (here the unit-speed field
-`df(ν) = -1` of the flow-collar kernel, `RegularLevel/Collar/ManifoldField.lean`); no orientability
-of the base and no orientation of the fibres is assumed. Then B2-param
-(`exists_torus_param_of_circle_fibred_surface`) identifies the level with the torus.
-
-* `isSmoothEmbedding_val_interiorSeamModel`: the inclusion of an open subset of the interior of a
-  carrier, with the boundaryless recharted interior model of B2 (`interiorSeamModel`,
-  `Closure/AssemblySeamCollar.lean`), is a smooth embedding into the carrier (whose model may have
-  boundary);
-* `exists_torus_embedding_of_oriented_level`: on a boundaryless oriented `3`-manifold with model
-  over `MorseModel 3`, a compact regular level `{f = 0}` with a submersion to the circle with
-  connected fibres is the image of a smooth torus embedding, compatible with the submersion.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## The interior inclusion is a smooth embedding -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section InteriorInclusion
 
 variable (W : CompactCarrier.{u}) (O : TopologicalSpace.Opens W.Carrier)
 
-/-- The linear identification `MorseModel 3 × {0} ≃ ℝ³` written by the interior inclusion. -/
 def interiorSeamInclusionEquiv : (MorseModel 3 × PUnit.{1}) ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
   (ContinuousLinearEquiv.prodUnique ℝ (MorseModel 3) PUnit.{1}).trans interiorSeamRechart.symm
 
-/-- The inclusion of an open subset of the interior of a carrier, with the recharted interior model,
-is a smooth embedding into the carrier. -/
 theorem isSmoothEmbedding_val_interiorSeamModel :
     letI := interiorSeamCharts W O
     IsSmoothEmbedding interiorSeamModel W.model ∞
@@ -74,8 +51,6 @@ theorem isSmoothEmbedding_val_interiorSeamModel :
 
 end InteriorInclusion
 
-/-! ## The torus of an oriented level fibred over the circle -/
-
 section LevelTorus
 
 open DifferentialGeometry.Manifold.RegularLevel DifferentialGeometry.Topology.Manifold
@@ -84,7 +59,6 @@ variable {H : Type*} [TopologicalSpace H] {M : Type u} [TopologicalSpace M] [Cha
   (I : ModelWithCorners ℝ (MorseModel 3) H) [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-/-- The linear identification of the level model with `ℝ²`. -/
 abbrev levelRechart : MorseModel 2 ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (EuclideanSpace.equiv (Fin 2) ℝ).symm
 
@@ -92,11 +66,6 @@ theorem finrank_one_add_euclidean_two :
     1 + Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = Module.finrank ℝ (MorseModel 3) := by
   simp [MorseModel]
 
-/-- **An oriented regular level fibred over the circle is a torus.** On a boundaryless oriented
-`3`-manifold (model over `MorseModel 3`), a compact regular level `{f = 0}` with a smooth submersion
-`p` to the circle whose fibres are connected is the image of a smooth torus embedding `e` with
-`p ∘ e = fst`. The orientation of the level is induced "normal first" by the ambient orientation and
-the unit-speed transversal field of the flow-collar kernel; B2-param then gives the torus. -/
 theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = 0 → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) (hK : IsCompact {x | f x = 0})
@@ -117,7 +86,6 @@ theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
   have hS2 : IsManifold (𝓡 2) ∞ {x : M // f x = 0} :=
     linearRechart_isManifold (M := {x : M // f x = 0}) levelRechart ∞
   let Φ := linearRechartDiffeomorph (M := {x : M // f x = 0}) levelRechart ∞
-  -- the inclusion, in the `ℝ²` charts
   let ι : {x : M // f x = 0} → M := Subtype.val
   have hemb := isSmoothEmbedding_level_inclusion (m := 2) I hf hr
   have hιM : ContMDiff 𝓘(ℝ, MorseModel 2) I ∞ ι := hemb.contMDiff
@@ -136,7 +104,6 @@ theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
     intro x v w hvw
     rw [hdι, hdι] at hvw
     exact hΦinj x (hιinjM (Φ.symm x) hvw)
-  -- the transversal field
   obtain ⟨O, -, hKO, V, hV, -, hdf⟩ :=
     exists_unitSpeed_near_compact_regularSet_manifold I hf hK (fun x hx => hr x hx)
   let ν : ∀ x : {x : M // f x = 0}, ℝ →L[ℝ] TangentSpace I (ι x) := fun x =>
@@ -196,7 +163,6 @@ theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
   have h2 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2 := by simp
   let O2 : ManifoldOrientation (𝓡 2) {x : M // f x = 0} 2 :=
     cast (congrArg (fun k => ManifoldOrientation (𝓡 2) {x : M // f x = 0} k) h2) O0
-  -- the submersion in the `ℝ²` charts
   have hp2 : ContMDiff (𝓡 2) (𝓡 1) ∞ p := hp.comp Φ.symm.contMDiff
   have hsub2 : ∀ x, Surjective (mfderiv (𝓡 2) (𝓡 1) p x) := by
     intro x v
@@ -236,4 +202,4 @@ theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
 
 end LevelTorus
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

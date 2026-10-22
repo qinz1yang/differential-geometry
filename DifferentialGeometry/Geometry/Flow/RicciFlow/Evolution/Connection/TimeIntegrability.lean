@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open MeasureTheory Filter Set
@@ -83,7 +83,7 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_metric_comparison
         dsimp [C]
         ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -91,7 +91,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open MeasureTheory Set
@@ -166,6 +166,6 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
     exact (hsqrt hupper).trans (mul_le_mul_of_nonneg_right
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hs.2 hL)) (Real.sqrt_nonneg _))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

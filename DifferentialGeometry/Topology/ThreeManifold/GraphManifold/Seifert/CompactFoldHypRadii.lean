@@ -1,29 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 
-/-!
-# Canonical radii and the bracket factorisation of the hyperbolic compact triangle
-
-Lane CF-H, tier 1 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §2, curvature `-1`).
-Half-distance tangents add by `oplus a b = (a + b)/(1 + a b)`, which the Cayley ratio
-`cay t = (1 + t)/(1 - t)` turns into a product (`cay_mul_cay`, inverse `uncay`, `oplus_uncay`).
-The canonical radii (incircle tangent lengths) have half-tangents
-`radTan a b c = uncay √(cay a · cay b / cay c)` (`tauOne`, `tauTwo`, `tauThree`), positive by the
-strict triangle inequalities of `CompactFoldHypShape` and adding up to the side tangents:
-`τ₁ ⊕ τ₃ = t₁₃`, `τ₂ ⊕ τ₃ = t₂₃`, `τ₁ ⊕ τ₂ = t₁₂` (`oplus_tauOne_tauThree`, …).
-
-With the pseudo-hyperbolic distances `hd j z = ‖mob vⱼ z‖` (`v₃ = 0`) the canonical coordinates are
-`canon j = (hd j - τⱼ)/(1 - hd j · τⱼ) = tanh ((dⱼ - rⱼ)/2)`, of absolute value `< 1` on the disc
-(`abs_canon_lt_one`). The sum over the two vertices of a wall factorises exactly:
-`canon i + canon j = (1 + τᵢτⱼ)/((1 - ϖᵢτᵢ)(1 - ϖⱼτⱼ)) · (ϖᵢ + ϖⱼ - t(1 + ϖᵢϖⱼ))` and, in a disc
-coordinate `W = X + iY` with the two vertices at `0` and `t`, the bracket is
-`Y² · bracketCof` (`bracket_identity_real`), the cofactor being positive on `pairDom t`, the disc
-minus the two real rays beyond the vertices (`bracketCof_pos`, `mem_pairDom`). For the three walls
-(`W = z`, `e^{-iθ₃} z`, `rotTwo z`) this gives `canon 1 + canon 2 = wallSide 0 ² · cofZeroThree`,
-`canon 0 + canon 2 = wallSide 1 ² · cofOneThree`, `canon 0 + canon 1 = wallSide 2 ² · cofOneTwo`
-with positive cofactors on the domains `domZeroThree`, `domOneThree`, `domOneTwo`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -124,7 +100,6 @@ theorem radTan_pos {a b c : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb
   apply uncay_pos
   rw [Real.lt_sqrt zero_le_one, one_pow, one_lt_div pc, cay_mul_cay ha0 ha1 hb0 hb1]
   exact cay_lt_cay hab1 h
-
 
 def bracketCof (t X Y r m : ℝ) : ℝ :=
   (1 - t * m) / (r + X) +
@@ -226,7 +201,6 @@ theorem norm_add_re_pos {W : ℂ} (h : W.im ≠ 0 ∨ 0 < W.re) : 0 < ‖W‖ + 
     linarith [neg_abs_le W.re]
   · linarith [le_abs_self W.re]
 
-
 theorem oplus_lt_one {a b : ℝ} (ha1 : a < 1) (hb1 : b < 1) (hab : 0 < 1 + a * b) :
     oplus a b < 1 := by
   rw [oplus, div_lt_one hab]
@@ -321,7 +295,6 @@ theorem mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W�
   · exact bracket_den_pos_of_im ht0 ht1 hX h2 hm0
       (by linear_combination norm_mob_ofReal_sq (one_sub_ofReal_mul_ne_zero ht0 ht1 hW))
   · exact bracket_den_pos_of_re ht0 ht1 hX h2 hm0
-
 
 variable (σ : CompactShape)
 
@@ -451,7 +424,6 @@ theorem abs_canon_lt_one (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : |canon σ j 
   rw [canon, abs_lt, lt_div_iff₀ hD, div_lt_one hD]
   constructor <;> nlinarith
 
-
 omit h in
 theorem mob_ofReal_ofReal (t x : ℝ) :
     mob (t : ℂ) (x : ℂ) = (((x - t) / (1 - t * x) : ℝ) : ℂ) := by
@@ -516,7 +488,6 @@ theorem cofOneTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ) : 0 < cofOneTwo σ z :
     (tauOne_pos h) tauOne_lt_one hz.2
   unfold cofOneTwo
   positivity
-
 
 omit h in
 theorem re_nonneg_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re :=
@@ -606,7 +577,6 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
       · exact h1 (by rw [ez, hx, vertexOne_eq, hc, mul_comm])
     · exact Or.inl hi
 
-
 theorem rotTwo_injOn {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (e : σ.rotTwo z = σ.rotTwo w) :
     z = w := by
   rw [rotTwo_eq_mul_mob h, rotTwo_eq_mul_mob h] at e
@@ -662,4 +632,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,24 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleSmooth
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelopeApplications
 
-/-!
-# Consumer of BSA05: the smooth scale along the boundary counterexample sequence
-
-Blueprint 207B, BSA05 in its sequence form: "on one sufficiently late tail there is a smooth
-positive `Λ`-Lipschitz `ρ` ... for every fixed `ε > 0`, on a further tail it also satisfies
-`ρ < ε` throughout all collar regions; the tail is uniform over components". Along any sequence of
-connected nearly cuspidal carriers with static collapse at the ratios
-`δ_n = boundaryCounterexampleRatio δ₀ n` (`0 < δ₀ ≤ δStar`, `K ≥ 2`), `H_bsa05_eventually`
-chooses ONE `ρ_n` per member, with the BSA05.a properties on one tail and, for every `ε > 0`,
-`ρ_n < ε` on all collar regions `0 ≤ z ≤ 96` on a further tail.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -26,9 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- **BSA05 along the boundary counterexample sequence.** One smooth scale `ρ_n` per member:
-smooth, positive, `Λ`-Lipschitz, `r_p(w)/2 ≤ ρ_n(p) ≤ 2 r_p(w')` on one tail, and for every
-`ε > 0`, `ρ_n < ε` on all collar regions `0 ≤ z ≤ 96` of all components on a further tail. -/
 theorem H_bsa05_eventually :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]

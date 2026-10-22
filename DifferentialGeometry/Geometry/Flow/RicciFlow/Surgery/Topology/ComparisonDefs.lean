@@ -3,14 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
 
-
-
 noncomputable section
 
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -31,7 +29,6 @@ abbrev transition (_G : GeometricCutoffRecord H i parameters) := (H.event i).tra
 abbrev Parent := (H.stage i.castSucc).component (G.transition.childParent c)
 abbrev Child (_G : GeometricCutoffRecord H i parameters)
     (c : ConnectedComponents (H.stage i.succ).Carrier) := (H.stage i.succ).component c
-
 
 abbrev ChildBoundary := {b : (H.event i).RetainedBoundaryIndex // ∀ y : Sphere 2,
   ConnectedComponents.mk (G.transition.trace.tubes.coreBoundarySphere b.1 y) =
@@ -282,4 +279,4 @@ theorem collarMap_terminal (b : G.ChildBoundary c)
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

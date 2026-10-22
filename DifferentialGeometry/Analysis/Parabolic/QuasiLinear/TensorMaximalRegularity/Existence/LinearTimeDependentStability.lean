@@ -531,7 +531,6 @@ theorem heatVectorForcingResidualL_eq_iff_tensorHsInclusion
   rw [hcomm]
   exact ⟨congrArg J, fun h => hJ h⟩
 
-
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 end

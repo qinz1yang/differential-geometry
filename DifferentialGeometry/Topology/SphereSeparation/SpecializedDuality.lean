@@ -17,13 +17,10 @@ open scoped Manifold ContDiff Topology Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
 noncomputable abbrev integerSingularChainComplex (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
     (ModuleCat.of ℤ ℤ)).obj X)
-
 
 noncomputable def integerSingularChainMap {X Y : TopCat} (f : X ⟶ Y) :
     integerSingularChainComplex X ⟶ integerSingularChainComplex Y :=
@@ -49,7 +46,6 @@ noncomputable abbrev relativeSingularChainComplex {A X : TopCat} (i : A ⟶ X) :
 noncomputable abbrev relativeSingularHomology {A X : TopCat} (i : A ⟶ X)
     (n : ℕ) : ModuleCat ℤ :=
   (relativeSingularChainComplex i).homology n
-
 
 noncomputable abbrev relativeSingularChainProjection {A X : TopCat} (i : A ⟶ X) :
     integerSingularChainComplex X ⟶ relativeSingularChainComplex i :=
@@ -84,7 +80,6 @@ theorem relativeSingularChainMap_id {A X : TopCat} (i : A ⟶ X) :
     relativeSingularChainMap i i (𝟙 A) (𝟙 X) (by simp) =
       𝟙 (relativeSingularChainComplex i) := by
   simp [relativeSingularChainMap]
-
 
 theorem relativeSingularChainMap_comp
     {A X B Y C Z : TopCat}
@@ -123,12 +118,10 @@ theorem isIso_relativeSingularHomologyMap
   exact (HomologicalComplex.homologyMapIso
     (asIso (relativeSingularChainMap i j fA fX h)) n).isIso_hom
 
-
 def topologicalSubspaceInclusion
     {X : Type} [TopologicalSpace X] (A : Set X) :
     TopCat.of A ⟶ TopCat.of X :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
-
 
 noncomputable abbrev relativeSingularHomologyOfSubspace
     {X : Type} [TopologicalSpace X] (A : Set X) (n : ℕ) : ModuleCat ℤ :=
@@ -162,7 +155,6 @@ noncomputable def relativeSingularChainMapOfSubspaces
     (topologicalSubspaceMap f A B h) (TopCat.ofHom f)
     (topologicalSubspaceMap_comm f A B h)
 
-
 noncomputable def relativeSingularHomologyMapOfSubspaces
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) (A : Set X) (B : Set Y)
@@ -188,7 +180,6 @@ theorem isIso_relativeSingularHomologyMapOfSubspaces
     (topologicalSubspaceMap f A B h) (TopCat.ofHom f)
     (topologicalSubspaceMap_comm f A B h) n
 
-
 def subspaceOutside
     {X : Type} (A U : Set X) : Set (Uᶜ : Set X) :=
   {x | x.1 ∈ A}
@@ -211,7 +202,6 @@ noncomputable def excisionRelativeSingularChainMap
     relativeSingularChainMapOfSubspaces
     ⟨(Subtype.val : (Uᶜ : Set X) → X), continuous_subtype_val⟩
     (subspaceOutside A U) A (fun _ hx ↦ hx)
-
 
 noncomputable def excisionRelativeSingularHomologyMap
     {X : Type} [TopologicalSpace X] (A U : Set X) (n : ℕ) :
@@ -294,7 +284,6 @@ theorem singularZeroSimplex_smallFor_excisionCover
     SingularSimplexSmallFor (excisionCoverNear A) (excisionCoverFar U) s :=
   singularZeroSimplex_smallFor_twoSetCover (excisionCover_union h) s
 
-
 def singularSimplexExcisionPullbackCover
     {X : Type} [TopologicalSpace X] {n : ℕ}
     (A U : Set X) (s : TopologicalSingularSimplex X n) :
@@ -363,8 +352,6 @@ theorem singularSimplexSmallFor_excisionCover_factor
       hs.trans (excisionCoverFar_subset U)
     exact ⟨topologicalSingularSimplexLift s Uᶜ hU, fun _ ↦ rfl⟩
 
-
-
 noncomputable def smallSingularSubcomplex
     (X : TopCat) (V W : Set X) : (TopCat.toSSet.obj X).Subcomplex :=
   SSet.Subcomplex.range
@@ -415,19 +402,16 @@ theorem isIso_smallSingularSubcomplex_inclusion_app_zero
     rw [smallSingularSubcomplex_obj_zero_eq_univ X V W hcover]
     exact Set.mem_univ x
 
-
 noncomputable abbrev smallSingularChainComplex
     (X : TopCat) (V W : Set X) : ChainComplex (ModuleCat ℤ) ℕ :=
   (smallSingularSubcomplex X V W : SSet).chainComplex
     (ModuleCat.of ℤ ℤ)
-
 
 noncomputable def smallSingularChainInclusion
     (X : TopCat) (V W : Set X) :
     smallSingularChainComplex X V W ⟶ integerSingularChainComplex X :=
   SSet.chainComplexMap (smallSingularSubcomplex X V W).ι
     (ModuleCat.of ℤ ℤ)
-
 
 theorem mono_smallSingularChainInclusion
     (X : TopCat) (V W : Set X) :
@@ -518,14 +502,12 @@ theorem mono_integerSingularChainMap_subspace
       (ModuleCat.of ℤ ℤ)).map i)
   infer_instance
 
-
 noncomputable abbrev relativeSingularChainSequenceOfMap
     {A X : TopCat} (i : A ⟶ X) :
     ShortComplex (ChainComplex (ModuleCat ℤ) ℕ) :=
   ShortComplex.mk (integerSingularChainMap i)
     (relativeSingularChainProjection i)
     (integerSingularChainMap_comp_relativeProjection i)
-
 
 noncomputable abbrev relativeSingularChainSequence
     {X : Type} [TopologicalSpace X] (A : Set X) :
@@ -557,7 +539,6 @@ noncomputable def relativeSingularChainSequenceMap
     rw [← integerSingularChainMap_comp, ← integerSingularChainMap_comp, h]
   comm₂₃ := by
     exact (relativeSingularChainProjection_naturality i j fA fX h).symm
-
 
 noncomputable abbrev cokernelChainSequence
     {A X : ChainComplex (ModuleCat ℤ) ℕ} (i : A ⟶ X) :
@@ -598,7 +579,6 @@ theorem quasiIso_cokernelMap
   exact HomologicalComplex.HomologySequence.quasiIso_τ₃
     (cokernelChainSequenceMap i j fA fX h) hi hj hA hX
 
-
 theorem isIso_homologyMap_cokernelMap
     {A X B Y : ChainComplex (ModuleCat ℤ) ℕ}
     (i : A ⟶ X) (j : B ⟶ Y)
@@ -630,7 +610,6 @@ theorem quasiIso_relativeSingularChainMap
     (relativeSingularChainSequence_shortExact A)
     (relativeSingularChainSequence_shortExact B) hA hX
 
-
 theorem isIso_relativeSingularHomologyMapOfSubspaces_of_quasiIso
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) (A : Set X) (B : Set Y)
@@ -652,14 +631,12 @@ noncomputable abbrev integerSingularHomology (X : TopCat) (n : ℕ) :
     ModuleCat ℤ :=
   (integerSingularChainComplex X).homology n
 
-
 noncomputable def subspaceSingularHomologyMap
     {X : Type} [TopologicalSpace X] (A : Set X) (n : ℕ) :
     integerSingularHomology (TopCat.of A) n ⟶
       integerSingularHomology (TopCat.of X) n :=
   HomologicalComplex.homologyMap
     (integerSingularChainMap (topologicalSubspaceInclusion A)) n
-
 
 noncomputable def absoluteToRelativeSingularHomology
     {X : Type} [TopologicalSpace X] (A : Set X) (n : ℕ) :
@@ -690,7 +667,6 @@ theorem relativeSingularBoundary_naturality
   exact (HomologicalComplex.HomologySequence.δ_naturality φ
     (relativeSingularChainSequence_shortExact A)
     (relativeSingularChainSequence_shortExact B) (n + 1) n (by simp)).symm
-
 
 theorem relativeSingularHomology_exact_at_absolute
     {X : Type} [TopologicalSpace X] (A : Set X) (n : ℕ) :
@@ -726,7 +702,6 @@ theorem relativeSingularHomology_exact_at_relative
     (relativeSingularChainSequence_shortExact A).homology_exact₃
       (n + 1) n (by simp)
 
-
 theorem relativeSingularHomology_exact_at_subspace
     {X : Type} [TopologicalSpace X] (A : Set X) (n : ℕ) :
     (ShortComplex.mk
@@ -742,7 +717,6 @@ theorem relativeSingularHomology_exact_at_subspace
     (relativeSingularChainSequence_shortExact A).homology_exact₁
       (n + 1) n (by simp)
 
-
 def zerothHomotopyMapOfContinuousMap
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) : ZerothHomotopy X → ZerothHomotopy Y :=
@@ -756,7 +730,6 @@ theorem zerothHomotopyMapOfContinuousMap_mk
     zerothHomotopyMapOfContinuousMap f (ZerothHomotopy.mk x) =
       ZerothHomotopy.mk (f x) :=
   rfl
-
 
 noncomputable def zerothHomotopyEquivOfHomeomorph
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]

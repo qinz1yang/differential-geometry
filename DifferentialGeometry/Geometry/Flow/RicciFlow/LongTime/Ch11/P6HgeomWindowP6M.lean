@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointAssemblyC11G
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceAnchorWindow_P6L
 
-/-!
-# consumer（G2w ⇒ P6GEO）：DIST `hgeom` 的 BCAD 输入换成窗口切片二分（O-CH11-P6ANCH，后缀 `_P6M`）
-
-P6GEO `exists_hgeom_of_K0_pinching_C11G` 的 BCAD 形 `hscal` 由本车道 G2w
-`ObservedHistory.hscal_of_window_dichotomy_P6L` 从窗口切片二分前提 `hW`（中心曲率 `≤ A·R_n` + 切片 SLT
-有界曲率 + cap-window 嵌入）给出；标准解比较常数 `η₃ Cup Lc` 提到最前，其余前提逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,14 +8,13 @@ noncomputable section
 open Set Filter Manifold Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **consumer（G2w ⇒ P6GEO `hgeom`）**：`hscal` 换成窗口切片二分 `hW`。 -/
 theorem exists_hgeom_of_window_dichotomy_P6M :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧ ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
@@ -33,7 +24,7 @@ theorem exists_hgeom_of_window_dichotomy_P6M :
         ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ (s n : ℝ) - T / R n) →
@@ -177,4 +168,4 @@ theorem exists_hgeom_of_window_dichotomy_P6M :
   exact hG Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin
     (hscalW Hs s y aSeed R hR hW)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

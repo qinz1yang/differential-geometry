@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskSectionProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
 
-/-!
-# EGP05: an exact edge section for cloud coverage, on the actual LC87 family
-
-Blueprint `master207B.tex`, EGP05 (`lem:fibration-edge-cloud-section`, B:5042–5053): "At the
-initial construction the common local packets may also be required to have a continuous section
-`s_i : (-8.5Δ, 8.5Δ) → U_i`, `η_i s_i(a) = a`, `0 ≤ t s_i(a) < Δ/100`. Its image lies in
-`B_g(p_i, 10ΔR_i)`. The threshold for this augmented conclusion has the same permitted dependencies
-as LFR28. No disk bundle over a larger base is asserted."
-
-* `EdgeFamily.physical_section_KC`: the passage from the chart's normalized data
-  (`(F/ρ(j))/(ρ/ρ(j))`, distance `d/ρ(j)`) to the family's physical form (`t = F/ρ ≥ 0`,
-  `d < 10Δρ(j)`).
-* `egp05_row`: the G10 producer `eventually_nonempty_localChartPacketsD` (binders verbatim, LFR28's
-  threshold `bd₀` in the same slot) whose family carries at EVERY edge centre `j` a continuous
-  section of `η_j = L.edge.coord j` over `(-8.5Δ, 8.5Δ)` with `0 ≤ t < Δ/100` (`t = F/ρ`, the
-  shared height of CGP01) inside `B(j, 10Δρ(j)) ⊆ U_j = B(j, 100Δρ(j))`. The section and the disk
-  packet come from the SAME chart and smoothing (`eventually_nonempty_localChartFamilyEADS`).
-
-Universe: `X i : Type` as in the suppliers (LFR28 threshold forms, `LocalChartPacketsD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -60,7 +39,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- From the chart's normalized section data to the family's physical form. -/
 theorem EdgeFamily.physical_section_KC
     (EF : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X}
     {x : X} (hheight : EF.smoothing x / ρ j / (ρ x / ρ j) < Δ / 100)
@@ -77,7 +55,6 @@ theorem EdgeFamily.physical_section_KC
 
 end Physical
 
-/-- **EGP05** on the actual LC87 family (G10 with edge disk packets): see the module docstring. -/
 theorem egp05_row
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

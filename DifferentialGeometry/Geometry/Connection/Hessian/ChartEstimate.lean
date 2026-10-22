@@ -4,24 +4,6 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
-/-!
-# The Hessian of a `C²` scalar in a chart, and chart bounds (boundary allowed)
-
-Let `g` be a smooth Riemannian metric on `M` (the model may have boundary) and `α : M`, with
-`ψ = extChartAt I α`. At a point `x` of the Levi-Civita good set of the chart at `α` (chart source,
-`ψ x` in the interior of the chart target) and for `f` of class `C²` at `x`, with `F = f ∘ ψ⁻¹`:
-
-* `hessian_chartConstField`: for the field `chartConstField I α w` with constant chart vector `w`,
-  `Hess f (X, w) = D²F(ψ x)(ψ_* X, w) - DF(ψ x)(Γ_x(w, X))`, where `Γ_x = christoffelCorrection`
-  and `Hess = (CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g)` is the EXISTING Hessian
-  (`Geometry/Connection/Hessian.lean`);
-* `abs_hessian_le_chart`: `|Hess f (X, Y)| ≤ (‖D²F‖ + ‖DF‖ · CΓ(ψ x)) ‖ψ_* X‖ ‖ψ_* Y‖`, with the
-  explicit `CΓ = christoffelBound g α`, continuous on the interior of the chart target;
-* `abs_mvfderiv_le_chart`: `|df (X)| ≤ ‖DF‖ ‖ψ_* X‖`;
-* `exists_norm_trivToE_le_sqrt_inner`: on a compact subset of the chart source,
-  `‖ψ_* X‖ ≤ C √(g(X, X))` (positive definite Gram matrix, compactness).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-/-- A scalar `C²` at a point of a chart whose image lies in the interior of the chart target has a
-`C²` coordinate expression there. -/
 theorem contDiffAt_comp_extChartAt_symm {α x : M} (hx : x ∈ (chartAt H α).source)
     (hint : extChartAt I α x ∈ interior (extChartAt I α).target) {f : M → ℝ}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) :
@@ -59,7 +39,6 @@ theorem mvfderiv_eq_of_eventuallyEq {x : M} {h₁ h₂ : M → ℝ} (hh : h₁ =
   rfl
 
 variable (I) in
-/-- The vector field whose coordinate vector in the chart at `α` is the constant `w`. -/
 def chartConstField (α : M) (w : E) : Π y : M, TangentSpace I y :=
   fun y => trivFromE I α y w
 
@@ -90,7 +69,6 @@ theorem mdifferentiableAt_chartConstField {α x : M}
     (chartESectionRepr_chartConstField_eventuallyEq
       (chartLeviCivitaGoodSet_extChartAt_mem_interior hx) w)
 
-/-- The Levi-Civita derivative of a chart-constant field is the Christoffel correction. -/
 theorem leviCivita_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) (w : E) (X : TangentSpace I x) :
     (LeviCivita g) (chartConstField I α w) x X =
@@ -102,9 +80,6 @@ theorem leviCivita_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) 
     chartESectionRepr_chartConstField (chartLeviCivitaGoodSet_mem_baseSet hx)]
   simp
 
-/-- **The Hessian in a chart.** For `f` of class `C²` at a point of the good set of the chart at
-`α`, the EXISTING Hessian evaluated on a chart-constant second slot is the coordinate second
-derivative minus the Christoffel term. -/
 theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) {f : M → ℝ}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (X : TangentSpace I x) (w : E) :
@@ -129,7 +104,6 @@ theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α
   rw [leviCivita_chartConstField g hx w X, mfderiv_scalar_eq_chart_fderiv I α f hsrc hint hfd,
     trivToE_trivFromE I α hbase]
   congr 1
-  -- the first term: `y ↦ df_y (w)` is `G ∘ ψ` near `x`, `G z = DF(z) w`
   set G : E → ℝ := fun z => fderiv ℝ F z w with hG
   have hGd : DifferentiableAt ℝ G (ψ x) := hdF.clm_apply (differentiableAt_const w)
   have hFev : ∀ᶠ y in 𝓝 x, y ∈ chartLeviCivitaGoodSet (I := I) α ∧
@@ -166,9 +140,6 @@ theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α
     hG, fderiv_clm_apply hdF (differentiableAt_const w)]
   simp
 
-/-! ### Bounds -/
-
-/-- The Christoffel weight `Σ ‖e_i*‖ ‖e_j*‖ |Γ_ij^k| ‖e_k‖` of the chart at `α`. -/
 def christoffelBound (g : SmoothRiemannianMetric I M) (α : M) (z : E) : ℝ :=
   ∑ i, ∑ j, ∑ k, ‖((chartModelBasis E).coord i).toContinuousLinearMap‖ *
     ‖((chartModelBasis E).coord j).toContinuousLinearMap‖ *
@@ -232,7 +203,6 @@ theorem norm_christoffelCorrection_le (g : SmoothRiemannianMetric I M) (α x : M
           _ = _ := by ring
     _ = _ := by simp only [christoffelBound, Finset.sum_mul]
 
-/-- **Chart bound for the Hessian.** -/
 theorem abs_hessian_le_chart [T2Space M] (g : SmoothRiemannianMetric I M) {α x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) {f : M → ℝ}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (X Y : TangentSpace I x) :
@@ -264,7 +234,6 @@ theorem abs_hessian_le_chart [T2Space M] (g : SmoothRiemannianMetric I M) {α x 
     _ = (‖D2‖ + ‖D1‖ * CΓ) * ‖a‖ * ‖b‖ := by ring
 
 omit [FiniteDimensional ℝ E] in
-/-- **Chart bound for the differential.** -/
 theorem abs_mvfderiv_le_chart {α x : M} (hx : x ∈ (chartAt H α).source)
     (hint : extChartAt I α x ∈ interior (extChartAt I α).target) {f : M → ℝ}
     (hf : MDiffAt f x) (X : TangentSpace I x) :
@@ -273,8 +242,6 @@ theorem abs_mvfderiv_le_chart {α x : M} (hx : x ∈ (chartAt H α).source)
   rw [mfderiv_scalar_eq_chart_fderiv I α f hx hint hf, ← Real.norm_eq_abs]
   exact ContinuousLinearMap.le_opNorm _ _
 
-/-- **The chart norm is controlled by the metric on compact sets.** On a compact subset of the
-chart source at `α`, `‖ψ_* X‖ ≤ C √(g(X, X))`. -/
 theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α : M) {S : Set M}
     (hS : IsCompact S) (hSb : S ⊆ (chartAt H α).source) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ S, ∀ X : TangentSpace I y,
@@ -311,7 +278,6 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
     have hpd := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef g α
       (hbase ▸ hSb hy)
     exact hpd.dotProduct_mulVec_pos hc
-  -- a uniform quadratic lower bound
   obtain ⟨lam, hlam, hQ⟩ : ∃ lam : ℝ, 0 < lam ∧ ∀ y ∈ S, ∀ c : Fin n → ℝ,
       lam * ‖c‖ ^ 2 ≤ Q (y, c) := by
     have hT : IsCompact (S ×ˢ Metric.sphere (0 : Fin n → ℝ) 1) :=
@@ -347,7 +313,6 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
         calc Q p₀ * ‖c‖ ^ 2 ≤ ‖c‖ ^ 2 * Q (y, ‖c‖⁻¹ • c) := by
               rw [mul_comm]; exact mul_le_mul_of_nonneg_left h1 (by positivity)
           _ = Q (y, c) := by rw [← hQsmul, ← h2]
-  -- the bound
   set Bsum : ℝ := ∑ i, ‖b i‖ with hBsum
   have hB0 : 0 ≤ Bsum := Finset.sum_nonneg fun i _ => norm_nonneg _
   refine ⟨Bsum / Real.sqrt lam, div_nonneg hB0 (Real.sqrt_nonneg _), fun y hy X => ?_⟩

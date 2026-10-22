@@ -69,8 +69,6 @@ private theorem normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
 
 variable [T2Space M] [I.Boundaryless] [BoundarylessManifold I M]
 
-/-- In dimension three, a sectional lower bound and a scalar upper bound control
-the norm of the curvature tensor at the same point. -/
 theorem sqrt_normSq0S_le_of_sectional_lower_scalar_upper
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     {k B : ℝ} (hk : 0 ≤ k) (hsec : SectionalBoundedBelowAt g x (-k))
@@ -83,7 +81,7 @@ theorem sqrt_normSq0S_le_of_sectional_lower_scalar_upper
   have hoperator : curvatureOperatorLowerBoundAt g x A k := by
     intro n c v w
     obtain ⟨a, b, hgram, hvalue⟩ :=
-      DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.three_bivector_quadratic_realized
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.three_bivector_quadratic_realized
         g x hdim A c v w
     have hab := hsec a b
     change -k * (g.inner x a a * g.inner x b b - g.inner x a b ^ 2) ≤

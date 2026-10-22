@@ -11,10 +11,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem mem_unit_slab_of_edist_le
     {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -380,7 +380,6 @@ theorem exists_spatial_neck_chain_with_shared_collars :
   · exact (hdisj j.castSucc k hk).mono_left hsub
   · exact (hdisj k j.castSucc hk).symm.mono_left hsub
 
-
 section
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -422,7 +421,6 @@ private theorem scalar_le_pow_two_of_neck_chain
           ring
   exact hb (Fin.last n)
 
-
 theorem exists_long_spatial_neck_chain_of_scalar_ratio
     {C : Set M} (hC : IsPreconnected C)
     (neck : ∀ p ∈ C, SpatialNeck g eps p) (heps : eps ≤ 1 / 20000)
@@ -449,7 +447,6 @@ theorem exists_long_spatial_neck_chain_of_scalar_ratio
     exact (not_lt_of_ge (hratio.trans hscale)) hmul
   exact ⟨n, hN, p, hp0, hpn, hinj, hmeet, hdisj⟩
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

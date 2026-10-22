@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.Regular
 import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
 import DifferentialGeometry.Analysis.Elliptic.Planar.SmoothNodalArcs
 
-/-!
-# O-MY-R3B port 3/4：去 minimizer 的 `RegularCollisionNodalArcs`
-
-W8 `Plateau/Embeddedness/RegularCollisionNodalArcs.lean` 的 port：`hu : IsMorreyDisk g γ u` →
-`hsmI`、`hconfI`、`hharmI`，结论与证明逐字不变（两行超宽的 rcases pattern 折行）；
-改名 `morrey_regular_collision_zero_germ_or_smooth_nodal_arcs` →
-`confHarm_zero_germ_or_smooth_nodal_arcs_R3B`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +12,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-/-- The same actual nontransverse Morrey collision supplies an analytic inverse-
-gauge section and either a zero germ or a complete finite smooth radial nodal
-cover for its original isothermal graph difference. Every original witness and
-its metric, PDE, contact, zero-set transport and weak equation are retained.
-The finite angle index may duplicate an endpoint ray; no simultaneous sheet
-cellularity or global embedding conclusion is asserted. -/
 theorem CuspIncompressibility.ConsumerAudit.confHarm_zero_germ_or_smooth_nodal_arcs_R3B
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

@@ -11,7 +11,6 @@ open Convexity.StdSimplex
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 def adjacentPositionSwap {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 2))) (i : Fin (n + 1)) :
     Equiv.Perm (Fin (n + 2)) :=
@@ -93,7 +92,6 @@ theorem barycentricPrefix_castSucc_eq_image_eraseLast {n : ℕ}
       simp
     rw [heq]
     simpa using hb
-
 
 theorem sign_adjacentPositionSwap {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 2))) (i : Fin (n + 1)) :

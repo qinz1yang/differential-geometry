@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 
-/-!
-# Consumers of the noncompact surface carrier (LFR28 blocker B2)
-
-* `surfaceFactor_smoothCarrier_of_finite_limit_noncompact`: a finite Cheeger–Gromov limit in the
-  L-CONS shape (metric of natural order `K - 1`, `K ≥ 4`, carried by `⟨G.toRiemannianMetric⟩`,
-  proper, connected) with `sec ≥ 0` and an exact line splitting with ANY residual factor `W`: the
-  surface factor has a complete connected smooth carrier isometric to `W`, carrying a
-  nonnegatively curved metric for which it is a Riemannian manifold.
-* `surfaceFactor_edge_model_disks_of_finite_limit_noncompact`: the same limit, oriented, with
-  `K ≥ 5`: LFR24 (`finiteSurface_edge_model_core`) runs on the oriented carrier, i.e. every LFR23
-  endpoint model on the carrier of small error yields the smooth edge-core disks `D_s`,
-  `s ∈ [3, 6]` — the use LFR28 makes of B2.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,9 +23,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 universe u
 
-/-- **B2 in the L-CONS shape.** The noncompact surface factor of a finite limit has a complete
-connected smooth carrier, isometric to the residual factor `W`, with a nonnegatively curved
-`C^{K-1}` metric for which it is a Riemannian manifold. -/
 theorem surfaceFactor_smoothCarrier_of_finite_limit_noncompact {N W : Type u} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N] [ConnectedSpace N]
     [MetricSpace W] (K : ℕ) (hK : 4 ≤ K)
@@ -66,12 +49,6 @@ theorem surfaceFactor_smoothCarrier_of_finite_limit_noncompact {N W : Type u} [M
       (finiteMetricReindex_enorm K hK G) hsec' e
   exact ⟨S, mS, cS, iS, hc, hconn, ⟨ψ⟩, κ, hsecS, hR⟩
 
-/-- **LFR24 on the oriented noncompact carrier (the LFR28 use of B2).** For an oriented finite
-limit (`K ≥ 5`) with `sec ≥ 0` and an exact line splitting with any residual factor `W`, the
-oriented carrier `S ≃ᵢ W` of the surface factor carries LFR24: there is `δ₀ > 0` such that every
-endpoint model `q` around `z₀` of error `δ ≤ δ₀` and every `0 < μ < 1/100` give a function `h`
-whose sublevels `D_s` (`s ∈ [3, 6]`, inside `r < 9`) are smooth closed disks with boundary the
-level, between `B̄(z₀, s - μ)` and `B(z₀, s + μ)`. -/
 theorem surfaceFactor_edge_model_disks_of_finite_limit_noncompact {N W : Type u} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N] [ConnectedSpace N]
     [MetricSpace W] (K : ℕ) (hK : 5 ≤ K)

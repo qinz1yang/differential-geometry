@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Set CovariantDerivative
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -288,4 +288,4 @@ theorem curvatureOperatorImageAt_finrank_eq_at_right_endpoint
   have hTc : T + c = b := sub_add_cancel b c
   simpa only [hTc] using heq
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

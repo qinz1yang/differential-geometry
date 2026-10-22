@@ -2,33 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Annulus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 import Mathlib.Geometry.Manifold.Instances.Icc
 
-/-!
-# Collar pieces as products over the planar annulus
-
-Lane P1W, tier T1 (collar-piece adapter).
-
-The planar annulus `planarSet 2` (`1/2 ≤ ‖z‖ ≤ 3`) is diffeomorphic to `S¹ × [0, L]` by the polar
-coordinates `annulusRadial L : z ↦ (z / ‖z‖, 2L(3 - ‖z‖)/5)`, with inverse
-`(t, r) ↦ (3 - 5r/(2L)) t`. Along the planar collar of the outer circle it reads `(t, Ls/10)`, along
-the planar collar of the inner circle `(t⁻¹, L - Ls/10)`.
-
-A collar piece `K : T² × [0, L] → X` is then the map `collarPieceMap L K` on
-`planarSet 2 × S¹`, the composition of `K` with the diffeomorphism
-`(q, v) ↦ ((annulusRadial L q).1, v, (annulusRadial L q).2)`. It is smooth with bijective
-differential wherever `K` is, injective if `K` is, has the same range as `K`, and reads `K` on the
-two planar collars (`collarPieceMap_collar_zero`, `collarPieceMap_collar_one`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 theorem norm_planarSet_two_bounds (x : planarSet.{u} 2) :
     1 / 2 ≤ ‖x.val.down‖ ∧ ‖x.val.down‖ ≤ 3 := by
@@ -130,9 +113,9 @@ theorem annulusRadial_apply_snd (x : planarSet.{u} 2) :
   rfl
 
 theorem planarBase_two_collar_val (j : Fin 2) (t : Circle) {s : ℝ} (hs : 0 ≤ s) (h1 : s < 1) :
-    ((planarBase.{u} 2 (Or.inl rfl)).collar j (t, halfPoint s hs)).val.down =
+    ((planarBase.{u} 2 (Or.inl rfl)).collar j (t, halfSpacePoint s hs)).val.down =
       planarCollarFormula 2 j ((t : ℂ), s) :=
-  planarCollarMap_val.{u} (Or.inl rfl) j (p := (t, halfPoint s hs)) h1
+  planarCollarMap_val.{u} (Or.inl rfl) j (p := (t, halfSpacePoint s hs)) h1
 
 theorem annulusRadial_of_down (x : planarSet.{u} 2) {a : ℝ} (ha : 0 < a) (w : Circle)
     (hx : x.val.down = a • (w : ℂ)) :
@@ -142,8 +125,8 @@ theorem annulusRadial_of_down (x : planarSet.{u} 2) {a : ℝ} (ha : 0 < a) (w : 
   exact ⟨unitOf_smul ha w, rfl⟩
 
 theorem annulusRadial_collar_zero (t : Circle) {s : ℝ} (hs : 0 ≤ s) (h1 : s < 1) :
-    (annulusRadial L ((planarBase.{u} 2 (Or.inl rfl)).collar 0 (t, halfPoint s hs))).1 = t ∧
-      ((annulusRadial L ((planarBase.{u} 2 (Or.inl rfl)).collar 0 (t, halfPoint s hs))).2 : ℝ) =
+    (annulusRadial L ((planarBase.{u} 2 (Or.inl rfl)).collar 0 (t, halfSpacePoint s hs))).1 = t ∧
+      ((annulusRadial L ((planarBase.{u} 2 (Or.inl rfl)).collar 0 (t, halfSpacePoint s hs))).2 : ℝ) =
         L * s / 10 := by
   have he : planarCollarFormula 2 0 ((t : ℂ), s) = (3 - s / 4) • (t : ℂ) := by
     simp only [planarCollarFormula, planarCenter_two, planarRadius, planarSign, planarTwist,
@@ -155,8 +138,8 @@ theorem annulusRadial_collar_zero (t : Circle) {s : ℝ} (hs : 0 ≤ s) (h1 : s 
   exact ⟨h.1, h.2.trans (by ring)⟩
 
 theorem annulusRadial_collar_one (t : Circle) {s : ℝ} (hs : 0 ≤ s) (h1 : s < 1) :
-    (annulusRadial L ((planarBase.{u} 2 (Or.inl rfl)).collar 1 (t, halfPoint s hs))).1 = t⁻¹ ∧
-      ((annulusRadial L ((planarBase.{u} 2 (Or.inl rfl)).collar 1 (t, halfPoint s hs))).2 : ℝ) =
+    (annulusRadial L ((planarBase.{u} 2 (Or.inl rfl)).collar 1 (t, halfSpacePoint s hs))).1 = t⁻¹ ∧
+      ((annulusRadial L ((planarBase.{u} 2 (Or.inl rfl)).collar 1 (t, halfSpacePoint s hs))).2 : ℝ) =
         L - L * s / 10 := by
   have he : planarCollarFormula 2 1 ((t : ℂ), s) = (1 / 2 + s / 4) • ((t⁻¹ : Circle) : ℂ) := by
     simp only [planarCollarFormula, planarCenter_two, planarRadius, planarSign, planarTwist,
@@ -221,7 +204,7 @@ theorem range_collarPieceMap (K : Torus × Set.Icc (0 : ℝ) L → X) :
 omit [TopologicalSpace X] in
 theorem collarPieceMap_collar_zero (K : Torus × Set.Icc (0 : ℝ) L → X) (t v : Circle) {s : ℝ}
     (hs : 0 ≤ s) (h1 : s < 1) :
-    collarPieceMap L K ((planarBase.{u} 2 (Or.inl rfl)).collar 0 (t, halfPoint s hs), v) =
+    collarPieceMap L K ((planarBase.{u} 2 (Or.inl rfl)).collar 0 (t, halfSpacePoint s hs), v) =
       K ((t, v), Set.projIcc 0 L (Fact.out : (0 : ℝ) < L).le (L * s / 10)) := by
   have hL : 0 < L := Fact.out
   obtain ⟨h1', h2'⟩ := annulusRadial_collar_zero L t hs h1
@@ -235,7 +218,7 @@ theorem collarPieceMap_collar_zero (K : Torus × Set.Icc (0 : ℝ) L → X) (t v
 omit [TopologicalSpace X] in
 theorem collarPieceMap_collar_one (K : Torus × Set.Icc (0 : ℝ) L → X) (t v : Circle) {s : ℝ}
     (hs : 0 ≤ s) (h1 : s < 1) :
-    collarPieceMap L K ((planarBase.{u} 2 (Or.inl rfl)).collar 1 (t, halfPoint s hs), v) =
+    collarPieceMap L K ((planarBase.{u} 2 (Or.inl rfl)).collar 1 (t, halfSpacePoint s hs), v) =
       K ((t⁻¹, v), Set.projIcc 0 L (Fact.out : (0 : ℝ) < L).le (L - L * s / 10)) := by
   have hL : 0 < L := Fact.out
   obtain ⟨h1', h2'⟩ := annulusRadial_collar_one L t hs h1
@@ -245,4 +228,4 @@ theorem collarPieceMap_collar_one (K : Torus × Set.Icc (0 : ℝ) L → X) (t v 
   congr
   exact Subtype.ext h2'
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring

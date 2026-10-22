@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
 
-/-!
-# The v3.2 corner model `CircleBaseCornersV32` and the exports `BoundaryGeometricExports74V32`
-
-Lane O-BD1 (by O-BD2b, suffix `_OBD`), group G4 (review 77 D77-2 / D77-10: "V32 exports saved, G7
-and landing consume; old → new exports only forgetful"; owner O-BD2b). The two records of the
-frozen text v3.2 (`evidence/boundary/TargetsBoundary-v3.2.lean.txt`, section "Labels of the
-circle-base faces and the corner model V32 (R9)" and §R), VERBATIM:
-
-* `CircleBaseCornersV32 Kc` = `CircleBaseCorners74 Kc` (S-LANDING G3) plus the label completeness
-  clause `∀ f, whole circle fibre of y ⊆ face f → f ∈ L` (R9); `CircleBaseCornersV32.toCorners74`;
-* `BoundaryGeometricExports74V32 C dec` = `BoundaryGeometricExports74b C dec` (O-BD1 G1) with
-  `circleCorners : CircleBaseCornersV32 dec.slim`; `.toExports74b` (forgetful), and
-  `BoundaryGeometricExports74V32.ofExports74b_OBD` (the v2b exports AND a V32 corner proof — the
-  only way up, never from the old corners alone);
-* `circleBaseCornersV32_of_remainder_empty_OBD`: compiled inhabitant of the corner record (empty
-  remaining circle piece).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,12 +36,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-/-- **The corner model of the circle base, v3.2** (R9, CANDIDATE; G6c's conclusion; FC39
-`JunctionsV2.local_faces`, draft 74 §3.6 "`C₁` corners"): `CircleBaseCorners74` (production,
-`LE/BoundaryRowsLandingLND.lean`; labels `CircleFaceLabel74`, faces `circleFaceSet74`) PLUS the
-clause `∀ f, whole circle fibre of `y` ⊆ face `f` → `f ∈ L``: the labels at `y` contain every face
-that contains the whole circle fibre of `y` ("the horizontal label is forced at a vertical
-meeting"). -/
 def CircleBaseCornersV32 {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {Bs : BoundaryGaf02BasesV2 C} (Kc : BoundaryCompactSlimChoiceV2 Bs) : Prop :=
   ∀ y ∈ C.stageMap 0 '' Kc.remainder,
@@ -77,8 +53,6 @@ def CircleBaseCornersV32 {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ
       (C.stageMap 0 '' Kc.remainder) ∩ O = {y' | y' ∈ O ∩ Bs.base 0 ∧ ∀ f ∈ L, φ f y' ≤ 0} ∧
       (∀ f : CircleFaceLabel74 Kc, Bs.fibre 0 y ⊆ circleFaceSet74 Kc f → f ∈ L)
 
-/-- V32 corners are the production corners with one more clause (so the delivered records keep
-working). -/
 theorem CircleBaseCornersV32.toCorners74 {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {Bs : BoundaryGaf02BasesV2 C} {Kc : BoundaryCompactSlimChoiceV2 Bs}
     (h : CircleBaseCornersV32 Kc) : CircleBaseCorners74 Kc := by
@@ -86,14 +60,6 @@ theorem CircleBaseCornersV32.toCorners74 {C : BoundaryGaf02Chain D Kj Ξ Sg eg c
   obtain ⟨O, L, φ, hO, hyO, h1, h2, hf, hs, hc, -⟩ := h y hy hyr
   exact ⟨O, L, φ, hO, hyO, h1, h2, hf, hs, hc⟩
 
-/-- **`BoundaryGeometricExports74V32 C dec`** (R2, R9): `BoundaryGeometricExports74b` (production,
-O-BD1 G1: the §R record of v3.1 on `dec : BoundaryActualDecompositionV2b C`) with `circleCorners :
-CircleBaseCornersV32 dec.slim`. Four groups: (1) the actual smooth stage restrictions ARE `dec` plus
-G4s; (2) the same-chain ZSP02 zero cores ARE `dec.zero` plus F5z; (3) the same-product BCG06 cusp
-cores: E4b, E4c and the collar shrink; (4) smooth `K₃`, whole fibres, EDP–BCF faces and corners: F1,
-F4b, F4c, F5, G3, G6, G6c, G7. NEVER `∀ dec, Nonempty (BoundaryGeometricExports74V32 C dec)`: the
-producer chooses `dec` and `geom` together (`exists_boundaryGeometricExports74b_OBD` is the
-delivered conditional form). -/
 structure BoundaryGeometricExports74V32 (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
     (dec : BoundaryActualDecompositionV2b C) : Prop where
   edgeFacesSmooth : ∀ ℓ, ∀ y ∈ dec.bases.base 1, dec.edge.faceFun ℓ y = 0 →
@@ -145,7 +111,6 @@ structure BoundaryGeometricExports74V32 (C : BoundaryGaf02Chain D Kj Ξ Sg eg c 
         connectedComponentIn (frontier dec.slim.remainder) x ∧
       Disjoint (C.cuspFront_BIF i) dec.slim.edgePiece)
 
-/-- The V32 exports give the delivered v2b exports (forget the corner clause). -/
 theorem BoundaryGeometricExports74V32.toExports74b
     {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryActualDecompositionV2b C}
     (geom : BoundaryGeometricExports74V32 C dec) : BoundaryGeometricExports74b C dec where
@@ -164,8 +129,6 @@ theorem BoundaryGeometricExports74V32.toExports74b
   partition := geom.partition
   cuspFace := geom.cuspFace
 
-/-- **Constructor** (the only way from the v2b exports up to V32): the v2b exports and a proof of
-the V32 corner model of the SAME slim choice. -/
 theorem BoundaryGeometricExports74V32.ofExports74b_OBD
     {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryActualDecompositionV2b C}
     (geom : BoundaryGeometricExports74b C dec) (hV32 : CircleBaseCornersV32 dec.slim) :
@@ -185,8 +148,6 @@ theorem BoundaryGeometricExports74V32.ofExports74b_OBD
   partition := geom.partition
   cuspFace := geom.cuspFace
 
-/-- **Inhabitant of the V32 corner record**: with an empty remaining circle piece the corner model
-holds vacuously. -/
 theorem circleBaseCornersV32_of_remainder_empty_OBD
     {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
     {Kc : BoundaryCompactSlimChoiceV2 Bs} (h : Kc.remainder = ∅) : CircleBaseCornersV32 Kc := by

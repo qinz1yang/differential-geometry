@@ -1,45 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
 
-/-!
-# `SliceTerminal:336` 序列形的局部化（`_P6L`，O-CH11-P6ANCH G1）：P6 基点 anchor `hanchor0`
-
-原 `ST/BoundedCurvatureAtDistanceSliceTerminal.lean:336`
-`RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal`
-是 `:249` 的 `filter_upwards` 序列包装。本文件照抄其证明，底层改调 P6A3 G4 的
-`…_terminal_P6L`（`Local/BoundedCurvatureAtDistanceSliceTerminal_P6L.lean`）。改动：
-* 区域序列 `U n`（last stage carrier）与 **任意尺度吸收** 前提
-  `hU : ∀ Rad, ∀ᶠ n, B_{t n}(y n, Rad/√R_n) ⊆ U n`（`_P6L` 的 `Rad` 依赖 `A`，在 history 之前取，
-  故序列层要求 `U n` eventually 吞下每个固定尺度球；selection 的 `U n = B(y n, L n/√Q n)`、`L n → ∞`
-  正是此形）；
-* `U` 相关前提（`hW` / `hslabs` footprint / `hder` / `hgrad` / `hnc` tested-ball）改成 **eventually**
-  形（逐 n 透传进 `filter_upwards`；`∀ n` 形由 `Eventually.of_forall` 给）；
-* 其余（records / canonical family / 参数极限 / pinching / `hR` / `hRt` / `hρ` / `D, θ` / `hnot`）逐字。
-结论逐字（`∀ A > 0, ∃ Q ≥ 1, ∀ᶠ n, …`）。
-
-consumer `hanchor0_of_closure_data_P6L`：从 `ObservedHistory.false_of_not_good_extendAt_P6D2`
-（`Ch11/P6ClosureP6D2.lean`）的数据前提（`hpar` / `hqcan` / `hθcap` / `hpinch` / `hslab` / `hderG` /
-`hqR` / `hnot` / `hRt`）+ SLT 的 `U` 侧前提，输出该定理 `hanchor0` 的**逐字**形（`Q ≥ 2`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`_P6L`（SLT:336 序列形，局部化）**：原
-`RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal`。
-区域 `U n` + `hU`（每个固定尺度球 eventually 含于 `U n`）；`hW` / `hslabs` / `hder` / `hgrad` / `hnc`
-限于 `U n` 且只要 eventually。其余前提与结论逐字。 -/
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal_P6L
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -128,30 +103,6 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     hn8 hn9 hn10 hn11 (hpinch n) (hpinchG n) hn12 hn5
     (fun hcw => hnot n (hcw.mono hn6 (hθ n)))
 
-/-- consumer：原 `SLT:336`（carrier 全局前提）由 `_P6L` 序列形取 `U n = univ` 推出。 -/
-example : type_of%
-    @RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal.{u}
-    := by
-  intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G hG p₀ δb ρb p records hrec
-    hradius horder hacc t ht hts y q ρ hq hqy hR hRt hW hslabs hder hgrad hpinch hpinchG hnc hρ
-    D θ hD hθ hnot
-  exact RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal_P6L
-    hεle hκ hphi hθ₀ H hend s G hG p₀ δb ρb records hrec hradius horder hacc t ht hts y q ρ hq hqy
-    hR hRt (fun _ => univ) (fun _ => Eventually.of_forall fun _ _ _ => trivial)
-    (Eventually.of_forall fun n x _ => hW n x)
-    (Eventually.of_forall fun n j _ _ _ _ B v hv hRv =>
-      hslabs n j (Fin.castSucc_lt_last j) _ v hv hRv)
-    (Eventually.of_forall fun n x _ v hv hRv => hder n x v hv hRv)
-    (Eventually.of_forall fun n x _ v hv hRv w => hgrad n x v hv hRv w) hpinch hpinchG
-    (Eventually.of_forall fun n T hT hTs hTt => by
-      intro _ tm _ _ yy _ b _ hbρ hball
-      exact hnc n T hT hTs hTt tm yy b le_rfl hbρ hball) hρ D θ hD hθ hnot
-
-/-- **consumer（喂 `P6ClosureP6D2` 的 `hanchor0`）**：`ObservedHistory.false_of_not_good_extendAt_P6D2`
-的数据前提（`hqcan` / `hpar` / `hθcap` / `hpinch` / `hslab` / `hat` / `hts` / `hderG` / `hqR` / `hnot` /
-`hRt`）+ SLT 的 `U` 侧前提（阈值 `q = 2·qcan`、`Ctime' = 2·Ctime`、`Cq = 2`、`θ₀ = 1/2`）⇒ 该定理
-`hanchor0` 的逐字形（`Q ≥ 2`）。全局 `hslab`（`EventSlabsDerivative Ctime qcan`）直接给 footprint
-`hslabs`，`hderG` 直接给 `hder`；`U` 侧只剩 `hU` / `hW` / `hgrad` / `hnc` / `hρ`。 -/
 theorem RetainedCoreHistory.hanchor0_of_closure_data_P6L
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -259,4 +210,4 @@ theorem RetainedCoreHistory.hanchor0_of_closure_data_P6L
   refine (hn z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)
   exact ((hq0 n).trans (hqR n)).le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

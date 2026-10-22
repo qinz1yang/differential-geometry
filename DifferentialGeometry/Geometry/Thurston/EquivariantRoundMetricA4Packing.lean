@@ -2,30 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Surf
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 
-/-!
-# Diameter from a lower bound on ball volumes
-
-Chapter 7, packet P8, surface lemma U1, route (a), lane a4 (review 17 §4.5).
-`riemannianEDistOf_toReal_lt_of_ball_volume`: on a compact connected manifold, if every `g`-ball of
-radius `r` has volume at least `v > 0`, then every distance is less than `2 r · Area / v`.
-
-For `x`, `y` at distance `L`, the distance from `x` is continuous and takes every value in `[0, L]`
-on the connected manifold, so there are points `z₀, …, z_m` with `d(x, z_i) = 2 r i`,
-`m = ⌊L / (2r)⌋`. These points are `2r`-separated, hence their `r`-balls are pairwise disjoint and
-`(m + 1) v ≤ Area`, while `L < 2 r (m + 1)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -107,4 +94,4 @@ theorem riemannianEDistOf_toReal_lt_of_ball_volume (g : SmoothRiemannianMetric I
   calc L < 2 * r * (m + 1) := h1
     _ ≤ 2 * r * (surfaceArea g / v) := by gcongr
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

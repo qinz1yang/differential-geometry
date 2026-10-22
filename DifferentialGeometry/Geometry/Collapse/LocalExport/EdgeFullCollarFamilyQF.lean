@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 
-/-!
-# The edge full-collar family with LFR27's clauses of the shared smoothing exported (QF re-chain)
-
-F7-EDGE's `exists_edge_full_collar_family` (`EdgeFullCollarFamily.lean`, frozen) builds ONE
-smoothing `F` of the distance to the closed weak edge set with `exists_shared_low_collar_smoothing`
-and keeps only its value clause. The LFR28 row (`exists_edgeDiskPacket_threshold`) needs, at every
-centre `p` and in its normalization `(ρ(p)⁻¹ d, ρ(p)⁻² g)` with `F_p = F/ρ(p)`, `ρ_p = ρ/ρ(p)`, the
-LFR27 clauses L1–L5 of lane LC87's list (`build-logs/resume/state-LC87.md`):
-
-* `normalized_edge_lfr27_clauses_QF` (kernel): the physical low-collar output at one centre gives
-  L1 `|F_p - d_A| < μΔ`, L2 an open `O ⊇ B̄(p, 20Δ) ∩ {3Δ/4 ≤ d_A ≤ 21Δ/2}` with `F_p` smooth on it,
-  L3 the gradient clause against every minimizing direction (finite-order vocabulary, through
-  `minimizingDirectionsTo_eq_setOf_expMap`), L4 the quotient clause `≤ 100ΔΛ` (from the Lipschitz
-  bounds, `sqrt_gInner_gradFun_div_sub_le`), L5 the smooth core of `edgeRowHeight Δ F_p ρ_p`.
-* `exists_edge_full_collar_family_QF`: `exists_edge_full_collar_family` (same binders, same proof)
-  with L1–L5 added to the per-centre conclusion.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,8 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **QF kernel.** The physical low-collar clauses of a smoothing `F` at one centre `p` give
-LC87's normalized clauses L1–L5 for `F_p = F/ρ(p)`, `ρ_p = ρ/ρ(p)`. -/
 theorem normalized_edge_lfr27_clauses_QF (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {A O : Set M} {F ρ : M → ℝ} {p : M}
     {Δ ε μ : ℝ} {Λ : ℝ≥0} (hρpos : ∀ x, 0 < ρ x) (hΔ : 0 < Δ) (hε : 0 < ε) (hε1 : ε < 1 / 100)
@@ -115,23 +95,22 @@ theorem normalized_edge_lfr27_clauses_QF (g : SmoothRiemannianMetric I M)
   have hinfR : ∀ x : M, infDist x A = (ρ p)⁻¹ * @infDist M m.toPseudoMetricSpace x A :=
     fun x => infDist_rescale m (ρ p)⁻¹ hri x A
   have hdR : ∀ x y : M, dist x y = (ρ p)⁻¹ * @dist M m.toDist x y := fun _ _ => rfl
-  -- the normalized band lies in the normalized low collar
   have hband : ∀ y ∈ closedBall p (20 * Δ) ∩ {y | 3 / 4 * Δ ≤ infDist y A ∧
       infDist y A ≤ 21 / 2 * Δ}, y ∈ closedBall p (20 * Δ) ∩ {y | Δ / 25 ≤ infDist y A ∧
       infDist y A ≤ 21 / 2 * Δ} := fun y hy => ⟨hy.1, by linarith [hy.2.1], hy.2.2⟩
   refine ⟨fun x => ?_, ⟨O, hO, fun y hy => hCOR (hband y hy), hFO.div_const _⟩,
     fun y hy u hu => ?_, fun y hy => ?_, fun x hx hxA => ?_⟩
-  · -- L1
+  ·
     rw [hinfR, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos hri, ← div_eq_inv_mul,
       div_lt_iff₀ hr]
     have h := hval x
     linarith
-  · -- L3
+  ·
     have hu' : u ∈ minimizingDirectionsTo gR hnR A y := by
       rw [Bundle.ContMDiffRiemannianMetric.minimizingDirectionsTo_eq_setOf_expMap gR hnR A y]
       exact hu
     exact hgradR y (hCC (hband y hy)) u hu'
-  · -- L4
+  ·
     have hyO : y ∈ O := hCOR (hband y hy)
     have hFd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun x => F x / ρ p) y :=
       (((hFO.div_const (ρ p)) y hyO).contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
@@ -161,7 +140,7 @@ theorem normalized_edge_lfr27_clauses_QF (g : SmoothRiemannianMetric I M)
         have hΛ0 : (0 : ℝ) ≤ Λ := Λ.coe_nonneg
         have hk := mul_nonneg (mul_nonneg hΔ.le hΛ0) (by linarith : (0 : ℝ) ≤ 16 - 40 * ε)
         nlinarith
-  · -- L5
+  ·
     have hx' : x ∈ @ball M m.toPseudoMetricSpace p (20 * (Δ * ρ p)) := by
       have h : (ρ p)⁻¹ * @dist M m.toDist x p < 20 * Δ := hx
       change @dist M m.toDist x p < 20 * (Δ * ρ p)
@@ -184,15 +163,6 @@ section Family
 
 universe uE uH uM uY
 
-/-- **LFR38, finite family, with LFR27's clauses (QF).** `exists_edge_full_collar_family` with LC87's
-clauses L1–L5 of the shared smoothing at every centre (`normalized_edge_lfr27_clauses_QF`).
-The original statement: With the ordered parameters of `exists_edge_full_collar_parameters`
-(the strong tolerance `b₀` is fixed BEFORE the family), a finite family `P` of centres with
-coarse-border charts for the SAME closed set at their physical scales `Δρ(p)` and the normalized
-curvature bound gets ONE smoothing `F`: `0 ≤ F`, `(1+ε)`-Lipschitz, `μΔρ(p)`-close to `d_A`; and at
-every centre, in its normalization `(ρ(p)⁻¹ d, ρ(p)⁻² g)`, for every actual `(1, b)`-splitting `α`
-whose first coordinate is the chart's and every LFR19-type `f` for `α`, the original pair
-`(f, (F/ρ(p))/(ρ/ρ(p))) = (f, F/ρ)` has the full adapted collar of quality `γ` on the whole band. -/
 theorem exists_edge_full_collar_family_QF {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →

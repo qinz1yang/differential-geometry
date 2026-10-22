@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeHIP6X2
 
-/-!
-# hrest 的 final-interior 支（O-CH11-HREST G1，后缀 `_P6HR`）
-
-P6SEL2 `hPN_of_pureClass_lateHI_P6X2` 的显式 binder `hrest` 的第一支（重标度 history 上坏点整条落在
-final slab 内部：`time last < σ k < horizon`）。
-设计见 docs/geometrization/chapter8/design-C11-hrest-20261007.md §2。
-* `RetainedCoreHistory.finalInterior_data_P6HR`：位置识别（`activeStage σ = last`，`y ≍ yG`，标量 = final slab
-  `G := (finalSlab hfin).restrictIncoming le_rfl hfin le_rfl` 的标量；`timeRestrict` 不改 `base`）。
-* **`finalBranch_lateHI_P6HR`**（P6SEL2 G1a `false_of_selected_eventInterior_lateHI_P6X2` 与
-  `eventBranch_lateHI_P6X2` 的 final 孪生，合成一步）：下标平移 `k ↦ k+1`（`k+1 ≤ R` ⇒ `k+1 < R`）、
-  `hqR ⇐ hRlt + hQR`、`hnotK ⇐ hcwpLF + hsel`、`hT₀ ⇐ hwin + hT₀a`，其余逐字透传。
-显式 binder：**`hcloseF`** = P6CG `false_of_selection_eventSlab_lateHI_closed_Cg_P6S3` 的 final 孪生
-（event `j` 的三处换成 final slab：位置 `htl htK`、incoming ↦ `G`（`hG`）并多 `hpinchF` / `hderF`、
-trace 终点 `Fin.last`；未被引用的 binder 名改 `_`）——**repair target**：把 P6LT/P6S3 的 K→prefix 桥接层按
-`P6SliceHistoryBridgeFinalP6M` 做 final 版（kernel `P6TracedDepthHIP6LT` 对 `(H, G)` 泛型，直接复用）。
-**`hgapF`** = `hgapN` 孪生（结论多 final slab 的 `hpinchF` / `hderF`，`hcwpL` 换 trace 终点 `Fin.last` 形）。
-陈述由 build-logs/scratch/O-CH11-HREST/mk_g1.py 从上述源文件 binder 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,19 +7,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-- 标量 `stageMetric m` ↔ final slab（`m = last`，`time last < horizon`）。 -/
 theorem scalar_of_final_P6HR (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v : ℝ)
@@ -50,8 +30,6 @@ theorem scalar_of_final_P6HR (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v]
   rfl
 
-/-- **final 内部类的位置识别（`_P6HR`）**：子列整条落在 final slab 内部时，给出 final 孪生主形的
-`yG hyG hRn`（`t := σ`）。 -/
 theorem finalInterior_data_P6HR {K : ℕ → RetainedCoreHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -74,7 +52,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **hrest 的 final-interior 支 ⇐ `hcloseF`（P6CG 收口 final 孪生）+ `hgapF`**：见文件头。 -/
 theorem finalBranch_lateHI_P6HR
     (hcloseF :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -129,7 +106,7 @@ theorem finalBranch_lateHI_P6HR
       (R : ℕ → ℝ) → (_ : ∀ n, (σ n : ℝ) = t n) → (_ : ∀ n, HEq (y n) (yG n)) →
       (_ : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (_ : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (_ : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (_ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -231,7 +208,7 @@ theorem finalBranch_lateHI_P6HR
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g},
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g},
       (hgapF : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
           (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
@@ -310,7 +287,7 @@ theorem finalBranch_lateHI_P6HR
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) ∧
-          Nonempty (GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -520,4 +497,4 @@ theorem finalBranch_lateHI_P6HR
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

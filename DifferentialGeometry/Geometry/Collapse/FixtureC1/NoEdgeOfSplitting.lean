@@ -2,23 +2,11 @@ import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 import DifferentialGeometry.Geometry.Metric.L2Product
 
-/-!
-# A point with a two-splitting is not a strong edge point (S-FIXTURE-C1, K1, file 7)
-
-`isEdgePoint p Δ b s` gives a `b`-approximation `F` of `X` near `p` by `ℝ ×₂ Y` and an
-`s`-approximation `G` of `Y` near `q` by the interval `[0, C]`, with `q ↦ 0`; hence a map
-`π(x) = (F(x).fst, G(F(x).snd)) : X → H` (closed upper half plane) with additive distortion
-`≤ b + s`
-on `B(p, 6)` and `π p = (0, 0)`. A `β`-splitting of rank two at `p` contradicts the pointed
-half-plane obstruction (`not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR`, review 75
-section C.5).
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -45,9 +33,6 @@ theorem abs_sub_le_of_sq_FXC1 {P Q A d e : ℝ} (hP : 0 ≤ P) (hQ : 0 ≤ Q) (h
     rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
     linarith
 
-
-/-- **A point with a rank-two splitting at tolerance `β ≤ 3/20` is not a strong edge point**
-(for `b ≤ 1/6`, `s ≤ 1/7`, `b + s ≤ 1/100`). -/
 theorem not_isEdgePoint_of_hasEuclideanSplitting_two_FXC1 {X : Type u} [MetricSpace X] {p : X}
     {β Δ b s : ℝ} (hβ : β ≤ 3 / 20) (h2 : HasEuclideanSplitting.{u, v} p 2 β) (hb : b ≤ 1 / 6)
     (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) : ¬ isEdgePoint.{u, v} p Δ b s := by
@@ -125,4 +110,4 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two_FXC1 {X : Type u} [MetricSp
   exact not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR hβ (by linarith) π hπ hH hp0
     (n := 2) le_rfl q' ⟨f⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

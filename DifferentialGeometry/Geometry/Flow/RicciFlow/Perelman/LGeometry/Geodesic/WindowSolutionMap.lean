@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
@@ -437,4 +437,4 @@ theorem lPhaseState_eq_coordChange (S : SolutionOn (I := I) (M := M) D)
     eventuallyEq_of_mem ((hK₀.inter hK₁).mem_nhds hs) fun r hr => hfst r hr
   exact (hasDerivAt_lPhase_fst S T x1 (hz₁ s hs.2).1).unique (hd.congr_of_eventuallyEq heq)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

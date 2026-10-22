@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedInter
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -42,4 +42,4 @@ theorem ricciSharp_family_contMDiffOn_closed
       (fun t ht => hslab ⟨hac.le.trans ht.1, ht.2⟩)
       (fun t ht => hregular ⟨hac.trans ht.1, ht.2⟩) hp.1 p.2 v w
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

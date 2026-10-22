@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -93,7 +93,6 @@ private theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_r
   exact riemannOp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt (S.family.metric s) x
     (mem_curvatureOperatorImageAnnihilatorAt_of_finrank_eq_zero
       (S.family.metric s) x (hzeroPast s hs le_rfl x) w) u v
-
 
 theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete_forward_uniqueness
     [ConnectedSpace M]
@@ -189,7 +188,6 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete_
     (mem_curvatureOperatorImageAnnihilatorAt_of_finrank_eq_zero
       (S.family.metric s) x (hzeroPast s hs le_rfl x) w) u v
 
-
 section
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -228,7 +226,6 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete
     S hS hu hv huv hreg hcomplete hbound hRicci
 
 end
-
 
 omit [SigmaCompactSpace M] in
 theorem metric_eq_on_of_curvatureOperatorImageAt_finrank_eq_zero
@@ -331,4 +328,4 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_compact
     (mem_curvatureOperatorImageAnnihilatorAt_of_finrank_eq_zero
       (S.family.metric s) x (hzeroPast s hs le_rfl x) w) u v
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

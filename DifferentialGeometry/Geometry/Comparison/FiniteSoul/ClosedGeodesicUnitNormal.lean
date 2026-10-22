@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalExists
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
 
-/-!
-# A continuous unit normal along a closed geodesic of a surface (S-SOUL2 adapter SA6)
-
-`exists_unitNormal_closedGeodesic_dim_two`: along a closed unit geodesic `Φ_ℓ p = p` of a
-complete finite surface there is a unit normal field `ν : ℝ → E`, continuous along the geodesic in
-the tangent bundle, on the whole line. This is the input of lane CMS-T's holonomy and tube
-theorems (`exists_unitNormal_holonomy`, `exists_closedGeodesic_tube`), which take `ν` on `ℝ`.
-
-Route: a unit normal `w` at `p` (Gram–Schmidt in `g_p`); CMS-J's `exists_unitNormal_dim_two`
-gives a continuous unit normal `ξ` on `[0, ℓ]` with `ξ 0 = w`; since `Φ_ℓ p = p`, `ξ ℓ = σ w` with
-`σ ∈ ℤˣ` (two unit normals in dimension two); then `ν t = σ^k ξ (t - k ℓ)` on `[k ℓ, k ℓ + ℓ]`,
-`k = ⌊t / ℓ⌋`, agrees at the seams and is continuous (closed pieces, fibrewise `±1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +24,6 @@ variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- `g_z(c a, b) = c g_z(a, b)`. -/
 theorem inner_smul_left_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (z : M) (c : ℝ) (a b : E) : g.inner z (c • a) b = c * g.inner z a b := by
@@ -48,7 +33,6 @@ theorem inner_smul_left_finite
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- A unit normal to a unit vector exists in dimension two. -/
 theorem exists_unit_orthogonal_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hdim : Module.finrank ℝ E = 2) (z : M) {U : E} (hU : g.inner z U U = 1) :
@@ -77,8 +61,6 @@ theorem exists_unit_orthogonal_dim_two
   obtain ⟨h1, h2⟩ := gramSchmidt_unit B hsymm hU hd
   exact ⟨_, h2, h1⟩
 
-/-- **SA6.** A continuous unit normal field on the whole line along a closed unit geodesic of a
-complete finite surface. -/
 theorem exists_unitNormal_closedGeodesic_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -99,12 +81,10 @@ theorem exists_unitNormal_closedGeodesic_dim_two
     have h := geodesicFlow_add_int_mul g hr1 hD hper (t - k * ℓ) k
     rw [sub_add_cancel] at h
     exact h.symm
-  -- a unit normal at `p` and CMS-J's normal on `[0, ℓ]`
   set U : E := p.snd with hUdef
   obtain ⟨w, hw, hwU⟩ := exists_unit_orthogonal_dim_two g hdim p.proj (U := U) hunit
   obtain ⟨ξ, hξc, hξ, hξ0⟩ := exists_unitNormal_dim_two g hr1 hdim p (fun t => hmem p t) hunit
     hw hwU (a := 0) (b := ℓ) le_rfl hℓ.le
-  -- the holonomy sign
   obtain ⟨σ, hσ⟩ : ∃ σ : ℤˣ, ξ ℓ = (((σ : ℤ) : ℝ)) • w := by
     have hℓmem : ℓ ∈ Icc (0 : ℝ) ℓ := ⟨hℓ.le, le_rfl⟩
     have h1 := (hξ ℓ hℓmem).1
@@ -142,12 +122,11 @@ theorem exists_unitNormal_closedGeodesic_dim_two
     · left; simp only [c, h]; norm_num
     · right; simp only [c, h]; norm_num
   set ν : ℝ → E := fun t => c ⌊t / ℓ⌋ • ξ (t - ⌊t / ℓ⌋ * ℓ) with hνdef
-  -- on each closed piece `[k ℓ, k ℓ + ℓ]`, `ν t = c k • ξ (t - k ℓ)`
   have hpiece : ∀ (k : ℤ) (t : ℝ), t ∈ Icc ((k : ℝ) * ℓ) (k * ℓ + ℓ) →
       ν t = c k • ξ (t - k * ℓ) := by
     intro k t ht
     rcases eq_or_lt_of_le ht.2 with htop | hlt
-    · -- the right end: `⌊t / ℓ⌋ = k + 1`
+    ·
       have hfl : ⌊t / ℓ⌋ = k + 1 := by
         rw [Int.floor_eq_iff, htop]
         constructor
@@ -163,7 +142,6 @@ theorem exists_unitNormal_closedGeodesic_dim_two
         · rw [le_div_iff₀ hℓ]; exact ht.1
         · rw [div_lt_iff₀ hℓ]; linarith
       simp only [ν, hfl]
-  -- continuity on each closed piece
   have hpiece_cont : ∀ k : ℤ, ContinuousOn
       (fun t => (⟨(g.geodesicFlow p t).proj, ν t⟩ : TangentBundle I M))
       (Icc ((k : ℝ) * ℓ) (k * ℓ + ℓ)) := by
@@ -183,7 +161,6 @@ theorem exists_unitNormal_closedGeodesic_dim_two
     refine hsigned.congr fun t ht => ?_
     simp only []
     rw [hpiece k t ht, hshift k t]
-  -- global continuity
   refine ⟨ν, ?_, ?_, ?_⟩
   · refine continuous_iff_continuousAt.2 fun t => ?_
     set k : ℤ := ⌊t / ℓ⌋ with hkdef

@@ -1,34 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Step866V3_O63
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HbsPack_O57
 
-/-!
-# CH12-O63 G2: `hG2c` (κ-cert form) from the two production contracts
-
-`hG2c_v3_O63 Hp hdec hP2 hscale hSeed hU := hG2c_O57 Hp hdec hP2 hscale
-(step866_v3_of_contracts_O63 Hp hSeed hU)`: the conclusion is the `[FROZEN v3] CH12-O28` κ-cert
-target (= `hG2c` binder of `A13_of_supplies_S124`); `hSeed` / `hU` are the binder types of
-`frozen_seedStrip_O57` / `frozen_hU_O57` (`[FROZEN] CH12-O57 G2`), verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `hG2c` in κ-cert form from Sublemma 86.3 (S94 inputs) and the two production contracts
-`child_to_seedStrip866` (`hSeed`) and `hUnscathed866` (`hU`) of `[FROZEN] CH12-O57 G2`. -/
 theorem hG2c_v3_O63 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
@@ -147,4 +136,4 @@ theorem hG2c_v3_O63 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
   hG2c_O57 Hp hdec hP2 hscale (step866_v3_of_contracts_O63 Hp hSeed hU)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

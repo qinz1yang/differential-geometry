@@ -4,35 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-/-!
-# LFR38's last sentence: with LC20's exclusion the full-collar points are two-stratum points
-
-Blueprint 207A, LFR38 (`thm:collapse-full-edge-collar-packet`, A:28243–28270): "If LC20's
-three-stratum exclusion is supplied, these are two-stratum points in the sense of LC16/KL7.1", and
-the proof (A:28296–28298): "To identify the stratum, use the exhibited two-splitting and the
-SUPPLIED absence of three-splittings; rank two alone would not supply that absence."
-
-The accepted LFR38 theorems (lane F7-EDGE) exhibit at every band point `x` an actual KL
-`β₂`-map `Φ_x` from `(M, d/ρ(x), x)` to the plane, but do not state the stratum. Here:
-
-* `mem_scaledSplittingStratum_two_of_plane_approx` (kernel): a plane KL `(β 2)`-map at the scale
-  `ρ(x)` and no `(3, β 3)`-splitting at that scale put `x` in the LC16 two-stratum
-  `scaledSplittingStratum ρ hρ β 2` (the plane map gives the `(2, β 2)`-splitting by
-  `hasEuclideanSplitting_two_of_plane_approximation`);
-* `eventually_mem_scaledSplittingStratum_two_of_plane_approx` (LC20 binding): on LC20's eventual
-  tail of the standing closed sequence (`exists_eventual_rank_exclusion`), for EVERY scale function
-  with LC02's bounds at `x` and LC16 thresholds with `β 3` below LC18's threshold, the exclusion is
-  supplied, so every point with a plane `(β 2)`-map at its own scale is a two-stratum point;
-* `exists_edge_full_collar_parameters_two_stratum` (single centre, `ρ(p) = 1`) and
-  `exists_edge_full_collar_family_two_stratum` (finite family, physical scale `ρ`): the accepted
-  conclusions of `exists_edge_full_collar_parameters` / `exists_edge_full_collar_family`, verbatim,
-  extended by the sentence: for every positive scale function (single centre: `ρ` itself, once it is
-  positive everywhere) and all LC16 thresholds `βs` with `βs 2 = β₂`, if the three-splitting at
-  `x` (scale `ρ(x)`, tolerance `βs 3`) is excluded, then `x ∈ scaledSplittingStratum ρ _ βs 2`.
-  In the family form the stratum is that of the PHYSICAL metric and scale `(d, ρ)`: the normalized
-  pair `(ρ(p)⁻¹ d, ρ/ρ(p))` has the same own-scale metric at `x` (`MetricSpace.rescale_inv_ratio`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +15,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open ContinuousLinearMap
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,8 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY uS
 
-/-- **The stratum step of LFR38** (kernel). A point with an actual plane Kleiner–Lott `(β 2)`-map at
-its own scale `ρ(x)` and no `(3, β 3)`-splitting at that scale lies in the LC16 two-stratum. -/
 theorem mem_scaledSplittingStratum_two_of_plane_approx {M : Type uM} [m : MetricSpace M]
     {ρ : M → ℝ} (hρ : ∀ y, 0 < ρ y) {β : ℕ → ℝ} {x : M}
     (hΦ : Nonempty (@KleinerLottApprox M (WithLp 2 (ℝ × ℝ))
@@ -76,11 +45,6 @@ section LC20
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The stratum step on LC20's tail.** For the standing closed sequence (LC20's hypotheses) there
-is `w₀` such that for `w < w₀` one tail has: for every scale function `ρ > 0`, all LC16 thresholds
-`β` with `β 3` at most LC18's threshold, every point `x` whose scale `ρ(x)` satisfies LC02's bounds
-and which carries an actual plane Kleiner–Lott `(β 2)`-map at the scale `ρ(x)` is a two-stratum
-point. The three-splitting exclusion is LC20's (`exists_eventual_rank_exclusion`). -/
 theorem eventually_mem_scaledSplittingStratum_two_of_plane_approx
     (hdim : Module.finrank ℝ E = 3) {Λ : ℝ} (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -109,10 +73,6 @@ theorem eventually_mem_scaledSplittingStratum_two_of_plane_approx
 
 end LC20
 
-/-- **LFR38 with its last sentence** (single centre, `ρ(p) = 1`): the conclusions of
-`exists_edge_full_collar_parameters`, and in addition every band point `x` is a two-stratum point
-of `(M, d, ρ)` for all LC16 thresholds `βs` with `βs 2 = β₂` as soon as `ρ > 0` everywhere and the
-three-splitting at `x` (scale `ρ(x)`, tolerance `βs 3`) is excluded (LC20's exclusion, supplied). -/
 theorem exists_edge_full_collar_parameters_two_stratum {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
@@ -197,11 +157,6 @@ theorem exists_edge_full_collar_parameters_two_stratum {β γ : ℝ} (hβ : 0 < 
   rw [hβs]
   exact ⟨Φ⟩
 
-/-- **LFR38 with its last sentence** (finite family): the conclusions of
-`exists_edge_full_collar_family`, and in addition at every centre every band point `x` is a
-two-stratum point of the PHYSICAL `(M, d, ρ)` for all LC16 thresholds `βs` with `βs 2 = β₂` as
-soon as the three-splitting at `x` (physical scale `ρ(x)`, tolerance `βs 3`) is excluded (LC20's
-exclusion, supplied). -/
 theorem exists_edge_full_collar_family_two_stratum {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →

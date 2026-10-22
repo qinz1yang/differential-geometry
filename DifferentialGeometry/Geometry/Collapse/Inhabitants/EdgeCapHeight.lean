@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
 import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
-/-! Actual smooth capped height, internal scale and complete slab bounds. -/
 
 set_option autoImplicit false
 noncomputable section
@@ -64,7 +63,7 @@ theorem capCollarHeight_sublevel {ε : ℝ} (hε : 0 < ε) {R : ℝ} (hR : 9 * �
         mul_nonneg (mul_nonneg hε.le (norm_nonneg x)) hp.1]
     exact ⟨fun _ => hd, fun _ => hu.trans hd⟩
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 
 def capExampleDelta : ℝ := 100000000 + 10000 * capExampleEpsilon * (transitionEnd + 1)
 theorem capExampleDelta_large : 100000000 ≤ capExampleDelta := by

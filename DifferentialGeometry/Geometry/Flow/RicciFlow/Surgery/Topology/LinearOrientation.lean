@@ -7,11 +7,10 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Orientation
 import Mathlib.Tactic.NormNum
 
-
 noncomputable section
 open Set Submodule InnerProductSpace
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section Pair
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -67,7 +66,6 @@ private theorem reflection_pair_homotopy
   intro t z
   change ‖(ℝ ∙ u)ᗮ.reflection ((ℝ ∙ γ t)ᗮ.reflection z)‖ = ‖z‖
   rw [LinearIsometryEquiv.norm_map, LinearIsometryEquiv.norm_map]
-
 
 private theorem hyperplane_reflection_det (u : E) (hu : u ≠ 0) :
     LinearMap.det (ℝ ∙ u)ᗮ.reflection.toLinearMap = -1 := by
@@ -388,4 +386,4 @@ theorem positive_linear_homotopy
           le_mul_of_one_le_left (norm_nonneg z) (le_max_right CH 1)
 end PositiveLinear
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

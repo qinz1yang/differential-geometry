@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Sh
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open Perelman.KappaSolutions
@@ -71,7 +71,7 @@ theorem metric_eq_shrinkingCylinderMetric_of_terminal_roundCylinderMetric
     (hzero : S.family.metric 0 = Geometry.Metric.roundCylinderMetric
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) :
     ∀ t ∈ Icc a 0, S.family.metric t =
-      DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric
         (E := EuclideanSpace ℝ (Fin 3)) t := by
   intro t ht
   rw [metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetric
@@ -79,7 +79,7 @@ theorem metric_eq_shrinkingCylinderMetric_of_terminal_roundCylinderMetric
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y,z⟩ ⟨v,c⟩ ⟨w,d⟩
   erw [scalarOneShrinkingCylinderMetric_inner,
-    DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric_inner
+    DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner
       (ht.2.trans_lt zero_lt_one)]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

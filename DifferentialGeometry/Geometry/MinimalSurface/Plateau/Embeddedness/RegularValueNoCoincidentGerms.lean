@@ -18,8 +18,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DiskRegularity.ConsumerAudit
 
--- Private receiving mechanics for the supplied original disk and extension.
--- The final profile consumer discharges both rank and singleton assumptions.
 private theorem isLocallyInjective_regular_value_restriction
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -185,11 +183,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- The same original profile disk, restricted over its regular values, is proper
-and has no distinct coincident image germs. All removed fibers are finite;
-rank, analytic closure, openness and connectedness are derived for this literal
-restriction. No assertion of global rank or exclusion of transverse collisions
-is made. -/
 theorem profile_regular_value_restriction_no_coincident_germs
     (hd3 : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a)

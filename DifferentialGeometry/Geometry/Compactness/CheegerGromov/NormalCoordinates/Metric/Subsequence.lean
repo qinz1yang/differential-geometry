@@ -1,8 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
-
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

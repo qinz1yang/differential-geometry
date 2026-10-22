@@ -22,8 +22,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [I.Boundaryless] [T2Space M]
 
-/-- The covariant acceleration of the actual compact-support flow is the self
-covariant derivative of its generating field, at the same flow point. -/
 theorem covariantAcceleration_compactSupportFlow
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x)
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -49,8 +47,6 @@ theorem covariantAcceleration_compactSupportFlow
     (hX.mdifferentiableAt (by simp)) (Eventually.of_forall hvelocity)
   exact hacc.trans (congrArg ((LeviCivita (I := I) g).toFun X (γ t)) (hvelocity t))
 
-/-- Restricting the same flow to an arbitrary source curve identifies its central
-variation acceleration. No spatial smoothness of the source curve is needed. -/
 theorem centralVariationAcceleration_compactSupportFlow
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x)
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -65,8 +61,6 @@ theorem centralVariationAcceleration_compactSupportFlow
   exact hacc.trans (congrArg
     (fun p : M => ((LeviCivita (I := I) g).toFun X p (X p) : E)) hzero)
 
-/-- The acceleration derivative occurring in the actual second Gram formula is
-the covariant derivative of the ambient acceleration along the original source. -/
 theorem covDerivAlong_centralAcceleration_compactSupportFlow
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x)
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞

@@ -4,39 +4,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 
-/-!
-# S-CH11-FIX5 port of astra `FirstCurvatureContactVolume`（`PortC11P`）
-
-来源：donor `FirstCurvatureContactVolume.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 6 处 elaboration error；本 port 只做下面 6 处 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `exists_first_rm_contact_or_large_ball_control`：`(fun y hy => hy.le)` 改为
-  `(fun y hy => le_of_lt (show f y < 1 from hy))`（`hy : y ∈ {y | f y < 1}` 的 dot-notation
-  `.le` 在本树找不到 `LT.lt.le` 的目标，先 `show` 成 `<` 形）。
-* 两处 `add_le_add_right hzw _` / `add_le_add_right hwz _`（`hseedInside`、`hdomain` 的 calc）
-  改为 `add_le_add hzw le_rfl` / `add_le_add hwz le_rfl`（Mathlib 里 `add_le_add_right` 的
-  左右加法约定与 donor 相反）。
-* `hK`：`norm_num` 之后的 `nlinarith only [hh']` 改为两个 `ring` 等式（`h81`、`h162`）把目标
-  两侧改写成 `hh'` 的两侧再 `linarith only`（同 `WholeCanonicalComponentSeedVolume`：`norm_num` 之后
-  `9 * (9 * C2 / r ^ 2)` 与 `hh'` 里的 `81 * C2 / r ^ 2` 被 `linarith` 当作不同原子）。
-* `hv`（第二次 `volume_lower_of_scaled_rm_bound`）：`hball y hy.le` 改为
-  `hball y (show riemannianEDistOf g x y < ENNReal.ofReal D from hy).le`。
-* `round` 分支：`rw [hAlt]; trivial` 改为 `trivial`（`cases hAlt : V.alternative` 已把目标里的
-  `V.alternative` 换成 `round …`，`rw [hAlt]` 找不到模式）。
-
-原路径 `FirstCurvatureContactVolume` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private local instance firstContactThreeSpaceNeZero :
@@ -45,7 +22,6 @@ private local instance firstContactThreeSpaceNeZero :
 open private exists_closest_level_in_complete_extension nearest_level_edist_le from
   DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 
-/-- The nearest curvature level controls the entire original-metric closed ball. -/
 private theorem exists_first_rm_contact_or_large_ball_control
     {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
     (A r : ℝ) (hA : 0 < A) (hr : 0 < r)
@@ -112,7 +88,6 @@ private theorem exists_first_rm_contact_or_large_ball_control
     g (isClosed_le hf continuous_const) hxint ENNReal.ofReal_ne_top hfront
   exact Or.inr ⟨D, w, hrD, hDR, hD, hw, fun y hy => hball hy⟩
 
-/-- Square-root form of the actual curvature normalization. -/
 private theorem sqrt_rm_le_of_scaled_bound {P : OrientedThreeStage.{u}}
     (g : P.Metric) (y : P.Carrier) {r : ℝ} (hr : 0 < r)
     (h : r ^ 4 * normSq0S g y 4 (metricRm04At g y) ≤ 1) :
@@ -126,7 +101,6 @@ private theorem sqrt_rm_le_of_scaled_bound {P : OrientedThreeStage.{u}}
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   simpa only [mul_comm] using hprod
 
-/-- General Bishop transfer on the original metric, with an upper radius bound. -/
 private theorem volume_lower_of_rm_bound {P : OrientedThreeStage.{u}}
     (g : P.Metric) (x : P.Carrier) {q K D R ρ v : ℝ}
     (hq : 0 ≤ q) (hρ : 0 < ρ) (hρD : ρ ≤ D) (hDR : D ≤ R)
@@ -172,7 +146,6 @@ private theorem volume_lower_of_rm_bound {P : OrientedThreeStage.{u}}
   rw [ENNReal.ofReal_mul (by positivity)]
   exact (mul_le_mul' (ENNReal.ofReal_le_ofReal hc) hvol).trans hmain
 
-/-- Scale cancellation for the preceding original-metric comparison. -/
 private theorem volume_lower_of_scaled_rm_bound {P : OrientedThreeStage.{u}}
     (g : P.Metric) (x : P.Carrier) {c k α r ρ D v : ℝ}
     (hc : 0 ≤ c) (hα : 0 < α) (hr : 0 < r) (hρ : 0 < ρ)
@@ -196,8 +169,6 @@ private theorem volume_lower_of_scaled_rm_bound {P : OrientedThreeStage.{u}}
     field_simp [hr.ne', hα.ne'] <;> ring
   rwa [ha] at hh
 
-/-- Actual seed volume survives the first spatial curvature contact, using its
-canonical domain and an inward ball in the same original metric. -/
 theorem exists_ball_volume_lower_of_seed_and_canonical_first_contacts
     (ε C1 C2 A : ℝ) (hA : 0 < A) :
     ∃ κ : ℝ, 0 < κ ∧
@@ -416,4 +387,4 @@ theorem exists_ball_volume_lower_of_seed_and_canonical_first_contacts
       field_simp [hA.ne', hA1.ne'] <;> ring
     simpa only [he] using hv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

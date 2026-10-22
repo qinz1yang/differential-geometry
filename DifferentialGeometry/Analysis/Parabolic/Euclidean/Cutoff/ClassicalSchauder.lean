@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Classical
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Estimate
 import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Basic
 
-
 noncomputable section
 
 open Matrix Real Set

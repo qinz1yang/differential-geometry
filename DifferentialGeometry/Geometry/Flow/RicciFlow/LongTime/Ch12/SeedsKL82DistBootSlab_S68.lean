@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ComponentDistance_CX11
 
-/-!
-# CH12-S68, Group G1: the slab distance estimate with a Ricci bound on a fixed ball only
-
-CX11's `dist_le_of_ricci_inv_time_component_CX11` needs `Ric ≤ C/(v−a)` around both `x` and `y`
-on balls of radius `√(3(v−a)/C)`.  Claim (C) of KL 82.1 only controls a fixed ball `B_v(x, R0)`
-around the centre trace `x`.  Here the Ricci bound is assumed on `B_v(x, R0)` only, together with
-the margin `d_{v1}(x,y) + 16√(C/3)√(v1−a) + √(3(v1−a)/C) < R0`; the second point `y` then stays
-inside by a first-exit (continuous induction downwards in `v`) argument:
-
-* `downward_bootstrap_S68`: abstract downward continuous induction on `[v0, v1]`;
-* `dist_boot_slab_S68`: the good set `{u : the slab inequality holds on [u, v1]}` is closed
-  (continuity of `d_v(x,y)`) and open downwards (the margin is strict, and CX11's slab inequality
-  on `[u − δ, v1]`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,15 +7,13 @@ noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Downward continuous induction: if `Q` is closed on `[v0, v1]`, holds at `v1`, and propagates
-a little to the left of every `u` such that it holds on `[u, v1]`, then it holds on `[v0, v1]`. -/
 theorem downward_bootstrap_S68 {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Prop)
     (hclosed : IsClosed (Icc v0 v1 ∩ {v | Q v})) (h1 : Q v1)
     (hstep : ∀ u ∈ Ioc v0 v1, (∀ v ∈ Icc u v1, Q v) →
@@ -70,7 +53,6 @@ theorem downward_bootstrap_S68 {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Pro
   intro v hv
   exact hu0G.2 v ⟨hv0 ▸ hv.1, hv.2⟩
 
-/-- Two points in the same connected component are at finite Riemannian distance. -/
 theorem edist_ne_top_component_S68 {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (x y : M) (hy : y ∈ connectedComponent x) :
@@ -82,8 +64,6 @@ theorem edist_ne_top_component_S68 {M : Type u} [TopologicalSpace M]
   have h := riemannianEDistOf_ne_top (g.restrictOpen U) xU yU
   rwa [edistOf_restrictOpen_connCompOpen g x xU yU] at h
 
-/-- Continuity of `v ↦ d_v(x, y)` on one component of a possibly disconnected manifold
-(derived from the solution and completeness, as in CX11's component slab). -/
 theorem continuousOn_dist_component_S68
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -117,9 +97,6 @@ theorem continuousOn_dist_component_S68
       (f := fun r => riemannianEDistOf (S'.base.metric r) xU yU) (hc' v hv)
   simpa only [hd] using hcR
 
-/-- **G1 (slab, ball form).**  CX11's component slab estimate with the Ricci bound
-`Ric ≤ C/(v−a)` assumed only on `B_v(x, R0)`; the margin keeps `y`'s `√(3(v−a)/C)`-ball inside it.
-The conclusion holds for every `v ∈ [v0, v1]`. -/
 theorem dist_boot_slab_S68
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -155,7 +132,6 @@ theorem dist_boot_slab_S68
     apply Real.sqrt_le_sqrt
     have := div_le_div_of_nonneg_right (by linarith : 3 * (v - a) ≤ 3 * (v1 - a)) hC.le
     exact this
-  -- the Ricci bound on `x`'s `R0`-ball gives it on both balls of radius `r v`, if `d v + r v < R0`
   have hcover : ∀ v ∈ Ioc v0 v1, d v + r v < R0 → ∀ z : M, ∀ w : TangentSpace ThreeModel z,
       (riemannianEDistOf (S.base.metric v) x z < ENNReal.ofReal (r v) ∨
         riemannianEDistOf (S.base.metric v) y z < ENNReal.ofReal (r v)) →
@@ -217,4 +193,4 @@ theorem dist_boot_slab_S68
   exact downward_bootstrap_S68 hv01 Q
     (hcQ.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) le_rfl hstep
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

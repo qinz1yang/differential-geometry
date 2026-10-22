@@ -20,9 +20,10 @@ import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
+
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -31,8 +32,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
-
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor0SBundle
@@ -3059,7 +3059,6 @@ theorem ricciCoordReact_eq_actual
             c i j * L i j
   exact sum_coord_react_cancel c L R Q
 
-
 theorem ricciCoordReact_eq_reaction3
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
@@ -3294,4 +3293,4 @@ theorem shiftNRaw_pinchCoordReact
       SolutionOn.scalar_eq_metricTrace, vec2, DifferentialGeometry.Geometry.Curvature.vec2]
     ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

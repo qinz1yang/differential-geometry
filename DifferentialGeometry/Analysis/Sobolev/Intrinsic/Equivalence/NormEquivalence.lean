@@ -14,6 +14,7 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrin
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.GradientPartition
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section

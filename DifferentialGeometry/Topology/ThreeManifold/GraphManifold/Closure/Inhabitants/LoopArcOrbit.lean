@@ -1,17 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallLatitude
-
-/-!
-The actual original ball annulus retains the true complete first-Clifford circle at every time.
-Its genuine base arc is the native projection, with no missing angles or substituted action.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallLatitude
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopBallArcHeight (t : Set.Icc (0 : ℝ) 1) : ℝ := -3 / 5 + (6 / 5) * t.val
 
@@ -164,4 +158,4 @@ theorem loopBallAnnulus_fibre (t : Set.Icc (0 : ℝ) 1) :
     exact (loopCircleCoordinates.right_inv (loopBallAnnulus_domain θ t)).symm.trans
       (congrArg loopCircleCoordinates (loopBallAnnulus_orbit_inverse θ t))
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

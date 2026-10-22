@@ -1,25 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparison
 
-/-!
-# The complete rows EGP03 and EGP04 (edge, slim and zero blocks under one threshold choice)
-
-* `egp03_full_row`: EGP03 complete — (ER) for every `j ∈ J_e ∪ J_s` (`egp03_row`) and (ER0) for
-  every zero support meeting `D_i` (`egp03_zero_supplier_egpRaw_ZERO`), under ONE choice of
-  `Lc, η₀`,
-  on every actual `LocalChartPacketsZ`.
-* `egp04_row_RVZ`: EGP04 complete — `egp04_row`'s (EC) for `J_e ∪ J_s` and the zero block
-  (`egp04_zero_row`) under ONE choice of thresholds, on every actual `LocalChartPacketsRVZ` (the
-  smallest family carrying LFR19's slim tolerance and LC73's zero clauses; `LocalChartPacketsC14`
-  projects to it).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -31,7 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -41,7 +27,6 @@ local instance instMetricNZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -51,7 +36,6 @@ local instance instChartedNZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -61,7 +45,6 @@ local instance instMetricCZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -71,7 +54,6 @@ local instance instMetricNRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -81,7 +63,6 @@ local instance instChartedNRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -91,9 +72,6 @@ local instance instMetricCRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EGP03 complete on the actual family**: (ER) for every `j ∈ J_e ∪ J_s` and (ER0) for every
-zero support meeting `D_i`, under ONE choice of the curvature radius `Lc` and the raw quality
-`η₀`, on every actual `LocalChartPacketsZ`. -/
 theorem egp03_full_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -132,10 +110,6 @@ theorem egp03_full_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) 
     (hb.trans (min_le_right _ _)) hs (hβ1.trans (min_le_right _ _))
     ((le_max_right _ _).trans hLmax) hΛ hLΛ he hT i hi⟩
 
-/-- **EGP04 complete on the actual family**: for `0 < θ < 1` there are ONE curvature radius `Lc`
-and ONE raw quality `η₀` such that on every actual `LocalChartPacketsRVZ` with the hypotheses of
-`egp04_row` and of `egp04_zero_row`, at every edge centre `i`: (EC) for every `j ∈ J_e`, for
-every slim chart meeting `D_i`, and for every zero support meeting `D_i`. -/
 theorem egp04_row_RVZ {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

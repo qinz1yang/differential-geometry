@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.CloudCoverBindings
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphAllJets
 
-/-!
-# Abstract chapter 14 cloud rows: CFS02, CFS03, CFS09 (row-named wrappers)
-
-Blueprint `master207B.tex`: the cloud convention (CS) (lines 1768–1782), CFS02
-(`lem:fibration-cloud-small-cover`, 1826–1850), CFS03 (`lem:fibration-cloud-plane-coherence`,
-1884–1921), CFS09 (`lem:fibration-buffered-graph-nearest-projection`, 2262–2290).
-
-* `cfs02_cfs03_row`: for a nonempty-or-not bounded cloud `S ⊆ S̃` in a finite-dimensional inner
-  product space `H`, planes `L_x` of dimension `k`, a radius `r` bounded above and away from zero
-  on `S` with the radius inequality, and the truncated-set bounds (CS), the greedy selection `T`
-  of CFS02 exists: disjoint balls `B(x, λ r x)`, the cover `N_{λ r}(S) ⊆ ⋃ B(x, 5λ r x)` and, for
-  every `v ∈ B(x₀, 5λ r₀)`, the comparisons (NC) `A⁻¹ r₀ ≤ r_i ≤ A r₀`, `|x_i − x₀| ≤ Dλ r₀`,
-  `|J| ≤ N = ⌈(1 + 2AD)ᵏ⌉`, and CFS03's (PC) `|P₀(x_i − x₀)| ≤ δ r₀`,
-  `‖P_i − P₀‖ ≤ 6(A + 1)δ` for the normal projectors (no further reduction of `δ` is needed).
-  `cfs02_row` is the CFS02 part alone.
-* `cfs09_row`: nearest points to a buffered graph, with all derivatives, in the row's
-  coordinates (`o = 0`, `H = E ⊕ E⊥`, (IS) as the set equality
-  `W ∩ B(0, 3R) = G ∩ B(0, 3R)`); the derivative clause is `‖DP − π_E‖ ≤ 7a` (row: `8a`).
-
-Kernels: Codex X80 Sol `exists_coherent_cloud_cover`, X63
-`exists_uniform_buffered_normal_graph_nearest_all_jets`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,13 +8,12 @@ noncomputable section
 open Set Metric
 open scoped ContDiff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 section CFS0203
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- CFS02 and CFS03 for the same selection. -/
 theorem cfs02_cfs03_row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBounded S)
     (r : H → ℝ) (L : S → Submodule ℝ H) (k : ℕ) (hdim : ∀ x : S, Module.finrank ℝ (L x) = k)
     (rmin R C δ : ℝ) (hrmin : 0 < rmin)
@@ -69,7 +45,6 @@ theorem cfs02_cfs03_row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBound
   obtain ⟨hcard, hrest⟩ := hloc x₀ v hv
   exact ⟨by exact_mod_cast hcard.trans (Nat.le_ceil _), hrest⟩
 
-/-- CFS02 (`lem:fibration-cloud-small-cover`) alone. -/
 theorem cfs02_row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBounded S)
     (r : H → ℝ) (L : S → Submodule ℝ H) (k : ℕ) (hdim : ∀ x : S, Module.finrank ℝ (L x) = k)
     (rmin R C δ : ℝ) (hrmin : 0 < rmin)
@@ -104,9 +79,6 @@ open DifferentialGeometry.Analysis
 
 universe u
 
-/-- CFS09 (`lem:fibration-buffered-graph-nearest-projection`) in the row's coordinates: `H`
-complete, `E ≤ H` finite-dimensional, `g : B_E(0, 4R) → E⊥` with (GB), the graph `G` of `g`,
-`G ⊆ W` and `W ∩ B(0, 3R) = G ∩ B(0, 3R)` (IS). -/
 theorem cfs09_row :
     ∃ c : ℕ → ℝ, (∀ q, 0 ≤ c q) ∧
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -144,4 +116,4 @@ theorem cfs09_row :
 
 end CFS09
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,28 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionBCFApplications
 
-/-!
-# The sphere face of the solid-torus acceptance configuration B-L (lane BIFACEd; D69-11, D75-4/5)
-
-Review 69 D69-11 / draft 75 D75-4 configuration B-L (solid torus `D² × S¹`): a ball zero core `B`, ONE
-interval edge handle whose two end disks lie on the SAME sphere face `∂B` (the loop incidence counted
-twice), the circle remainder and one cusp collar. This file is the MODEL-LEVEL (D75-1 layer (i)) check
-of the face output of BCF03 / G7 (`EmbeddedFacePartition_BCF`, lane B-BCF134) on that configuration;
-layers (ii)–(iii) (an actual non-empty boundary chain and FAMZ's returned packet) are D75-12's
-mixed-regression fixtures and wait for the boundary chain producer (A2-mk, lane BAUG-Dc).
-
-* `solidTorusSphereFace_BIF : EmbeddedFacePartition_BCF SphereTwo`: the face `∂B = S²` with the two
-  closed polar caps `{∓z ≥ 1/2}` as the two end disks of the one handle and the closed equatorial band
-  `{|z| ≤ 1/2}` as the ONE circle-bundle piece (the arc annulus), with explicit parametrizations
-  `capParam_BIF` (`D² → cap`, boundary circle onto `cap ∩ band`) and `bandParam_BIF`
-  (`S¹ × [0, 1] → band`, the end circles `t = 0, 1` onto the two cap circles). It is the first
-  NON-VACUOUS inhabitant of the sphere branch of FC40 (`torusFacePartition_BCF` covers the torus
-  branch; `no_diskFree_sphere_partition_BCF` only excludes disk-free partitions).
-* Consumers: `solidTorusSphereFace_diskCount_BIF` (FC40's general sphere count applies and agrees),
-  `solidTorusHandleEnd_BIF` (the two ends of the one handle ↔ the two disks) and `solidTorusFaces_BIF`
-  (the B-L face catalogue: sphere face with two disks, both ends of ONE handle on the same side piece,
-  one piece; cusp-front torus face with no disk and one whole piece).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -62,14 +39,12 @@ theorem ext_two_BIF {v w : E2} (h0 : v 0 = w 0) (h1 : v 1 = w 1) : v = w := by
   ext i
   fin_cases i <;> assumption
 
-/-- The height `z = x₂` of a point of `S²`. -/
 def sphereHeight_BIF (p : SphereTwo) : ℝ :=
   (p : E3) 2
 
 theorem continuous_sphereHeight_BIF : Continuous sphereHeight_BIF :=
   (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).continuous.comp continuous_subtype_val
 
-/-- The side of a polar cap: `-1` (south, index `0`) or `1` (north, index `1`). -/
 def capSign_BIF (i : Fin 2) : ℝ :=
   if i = 0 then -1 else 1
 
@@ -80,15 +55,12 @@ theorem capSign_sq_BIF (i : Fin 2) : capSign_BIF i ^ 2 = 1 := by
 theorem capSign_mul_self_BIF (i : Fin 2) : capSign_BIF i * capSign_BIF i = 1 := by
   rw [← sq, capSign_sq_BIF]
 
-/-- The polar cap `{s_i z ≥ 1/2}` of `S²`. -/
 def sphereCap_BIF (i : Fin 2) : Set SphereTwo :=
   {p | 1 / 2 ≤ capSign_BIF i * sphereHeight_BIF p}
 
-/-- The equatorial band `{|z| ≤ 1/2}` of `S²`. -/
 def sphereBand_BIF : Set SphereTwo :=
   {p | |sphereHeight_BIF p| ≤ 1 / 2}
 
-/-- The cap parametrization `v ↦ (r v, s_i √(1 − r²|v|²))`, `r = √3/2`. -/
 def capVec_BIF (i : Fin 2) (v : E2) : E3 :=
   !₂[Real.sqrt 3 / 2 * v 0, Real.sqrt 3 / 2 * v 1,
     capSign_BIF i * Real.sqrt (1 - 3 / 4 * (v 0 ^ 2 + v 1 ^ 2))]
@@ -114,7 +86,6 @@ theorem capVec_mem_BIF (i : Fin 2) (v : Disk 2) :
     Real.sq_sqrt (by nlinarith)]
   ring
 
-/-- The cap parametrization as a map `D² → S²`. -/
 def capParam_BIF (i : Fin 2) (v : Disk 2) : SphereTwo :=
   ⟨capVec_BIF i v, capVec_mem_BIF i v⟩
 
@@ -164,14 +135,12 @@ theorem disk_sq_le_BIF (v : Disk 2) : (v : E2) 0 ^ 2 + (v : E2) 1 ^ 2 ≤ 1 := b
   have := mem_closedBall_zero_iff.mp v.2
   nlinarith [norm_nonneg (v : E2)]
 
-/-- `s_i · z ∘ capParam = √(1 − 3|v|²/4)`. -/
 theorem capSign_mul_height_capParam_BIF (i : Fin 2) (v : Disk 2) :
     capSign_BIF i * sphereHeight_BIF (capParam_BIF i v) =
       Real.sqrt (1 - 3 / 4 * ((v : E2) 0 ^ 2 + (v : E2) 1 ^ 2)) := by
   change capSign_BIF i * capVec_BIF i v 2 = _
   rw [(capVec_apply_BIF i v).2.2, ← mul_assoc, capSign_mul_self_BIF, one_mul]
 
-/-- The preimage candidate `(x₀/r, x₁/r)` of a point of a cap. -/
 def capPre_BIF (p : SphereTwo) : E2 :=
   !₂[(p : E3) 0 / (Real.sqrt 3 / 2), (p : E3) 1 / (Real.sqrt 3 / 2)]
 
@@ -274,9 +243,6 @@ theorem capParam_diskSphere_BIF (i : Fin 2) :
       norm_num
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h2
 
-/-! ## The band parametrization `S¹ × [0, 1] → {|z| ≤ 1/2}` -/
-
-/-- `(θ, t) ↦ (√(1 − z²) θ, z)`, `z = t − 1/2`. -/
 def bandVec_BIF (θ : E2) (t : ℝ) : E3 :=
   !₂[Real.sqrt (1 - (t - 1 / 2) ^ 2) * θ 0, Real.sqrt (1 - (t - 1 / 2) ^ 2) * θ 1, t - 1 / 2]
 
@@ -295,7 +261,6 @@ theorem bandVec_mem_BIF (q : sphere (0 : E2) 1 × Icc (0 : ℝ) 1) :
   rw [a0, a1, a2, mul_pow, mul_pow, Real.sq_sqrt (by nlinarith)]
   linear_combination (1 - ((q.2 : ℝ) - 1 / 2) ^ 2) * hθ
 
-/-- The band parametrization. -/
 def bandParam_BIF (q : sphere (0 : E2) 1 × Icc (0 : ℝ) 1) : SphereTwo :=
   ⟨bandVec_BIF q.1 q.2, bandVec_mem_BIF q⟩
 
@@ -350,7 +315,6 @@ theorem injective_bandParam_BIF : Injective bandParam_BIF := by
   · exact mul_left_cancel₀ hr h0
   · exact mul_left_cancel₀ hr h1
 
-/-- The preimage candidate of a band point: `θ = (x₀, x₁)/√(1 − z²)`. -/
 def bandPreθ_BIF (p : SphereTwo) : E2 :=
   !₂[(p : E3) 0 / Real.sqrt (1 - sphereHeight_BIF p ^ 2),
     (p : E3) 1 / Real.sqrt (1 - sphereHeight_BIF p ^ 2)]
@@ -427,7 +391,6 @@ theorem mem_cap_inter_band_iff_BIF {i : Fin 2} {p : SphereTwo} :
       rw [h, abs_div, capSign_abs_BIF]
       norm_num
 
-/-- The end parameter of the cap `i` on the band: `t = 0` (south) or `t = 1` (north). -/
 def capEndT_BIF (i : Fin 2) : ℝ :=
   capSign_BIF i / 2 + 1 / 2
 
@@ -459,16 +422,9 @@ theorem capEndT_cases_BIF (i : Fin 2) : capEndT_BIF i = 0 ∨ capEndT_BIF i = 1 
   · right
     norm_num
 
-/-- The equator point `(1, 0, 0)`. -/
 def equatorPoint_BIF : SphereTwo :=
   ⟨!₂[1, 0, 0], by rw [mem_sphere_three_iff_BIF]; simp⟩
 
-/-- **Inhabitant (the sphere face of the solid torus B-L, D69-11 / D75-4)**: the sphere `S²` as the
-boundary `∂B` of the ball zero core of B-L — two closed polar caps `{∓z ≥ 1/2}` (the two END DISKS of
-the ONE interval edge handle, both on this face: the loop incidence counted twice) and ONE closed
-equatorial band `{|z| ≤ 1/2}` (the arc annulus of the circle remainder), with the cap
-parametrizations `v ↦ (√3/2 · v, ±√(1 − 3|v|²/4))` and the band parametrization
-`(θ, t) ↦ (√(1 − (t − 1/2)²) θ, t − 1/2)`. -/
 def solidTorusSphereFace_BIF : EmbeddedFacePartition_BCF SphereTwo where
   diskCount := 2
   pieceCount := 1
@@ -526,20 +482,12 @@ def solidTorusSphereFace_BIF : EmbeddedFacePartition_BCF SphereTwo where
         rw [h]⟩
   circle_base := fun j h => absurd h (by rw [show j = 0 from Subsingleton.elim _ _]; simp)
 
-/-- **Consumer (FC40 on the B-L sphere face, non-vacuously)**: the general sphere count
-`diskCount_eq_two_of_sphere` applies to the B-L sphere face and agrees with its two end disks. -/
 theorem solidTorusSphereFace_diskCount_BIF : solidTorusSphereFace_BIF.diskCount = 2 :=
   solidTorusSphereFace_BIF.diskCount_eq_two_of_sphere (Homeomorph.refl _)
 
-/-- The two ends of the ONE interval edge handle of B-L, as the two disks of its sphere face (end
-`false` ↦ the south cap, end `true` ↦ the north cap). -/
 def solidTorusHandleEnd_BIF : Bool ≃ Fin solidTorusSphereFace_BIF.diskCount :=
   finTwoEquiv.symm
 
-/-- **Consumer (the face catalogue of B-L, model level)**: the sphere face `∂B` carries exactly two
-disks, which are the two ends of the one handle (the loop incidence counted twice), both with the
-same side piece (the arc annulus); the cusp-front torus face (`torusFacePartition_BCF`) carries none
-and is one whole circle-bundle piece (FC40, BCF03's cusp branch). -/
 theorem solidTorusFaces_BIF :
     solidTorusSphereFace_BIF.diskCount = 2 ∧
       solidTorusSphereFace_BIF.side (solidTorusHandleEnd_BIF false) =

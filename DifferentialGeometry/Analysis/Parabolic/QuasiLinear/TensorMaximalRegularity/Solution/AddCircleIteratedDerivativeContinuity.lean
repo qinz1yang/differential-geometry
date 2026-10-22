@@ -147,7 +147,6 @@ private theorem iteratedDerivativeRegularityProjection_compLpL_eq
       A, iteratedDerivativeStateNormalization, ContinuousLinearMap.piLpMap_apply,
     ← tensorHsInclusion_trans_apply] using hi
 
-
 private theorem exists_timeL2_tensorHsInclusion_eq_of_iteratedParameterDerivative_field_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (m : ℕ)
     {T : ℝ}
@@ -1195,7 +1194,6 @@ private theorem compLpL_tensorHsInclusion_nat_one
 end
 
 section
-
 
 private theorem exists_tendsto_duhamel_successor_states_nat
     {ι X : Type*} [Fintype ι] {l : Filter X}

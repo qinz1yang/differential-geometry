@@ -8,7 +8,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -157,12 +157,12 @@ theorem not_forall_injective_absoluteToRelative_compl_singleton_of_compactSpace 
   fun h => not_injective_absoluteToRelative_compl_singleton_sum_inl sphereThreeNorth
     (h (SphereThree ⊕ SphereThree) (Sum.inl sphereThreeNorth))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
   let decls : List String :=
     ["ClosedConnectedFundamentalClassLocalizationBijective",
       "localizationBijective_iff_surjective_and_subsingleton_punctured",

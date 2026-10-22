@@ -5,12 +5,12 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem exists_homeo_of_eq_CPG {X Y : OrientedThreeStage.{u}} (h : X = Y) :
@@ -22,15 +22,12 @@ theorem exists_homeo_of_eq_CPG {X Y : OrientedThreeStage.{u}} (h : X = Y) :
     subst this
     simp⟩
 
-/-- Homeomorphism between the `postStage` at the slice time and the slice stage, compatible with
-`HEq` of subsets. -/
 theorem exists_slicePhi_CPG (s : RegularSlice F.observation) :
     ∃ φ : (postStage F.observation s.time).Carrier ≃ₜ s.stage.Carrier,
       ∀ (S : Set (postStage F.observation s.time).Carrier) (T : Set s.stage.Carrier),
         HEq S T → φ '' S = T :=
   exists_homeo_of_eq_CPG (postStage_regularSlice F.observation s)
 
-/-- Continuous map of the `i`-th truncated core into the stage at the slice time. -/
 def coreMap_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (i : Fin L.cores.count) : C((L.truncation j i).core.Carrier, (postStage F.observation (slices j).time).Carrier) :=
   ⟨fun c => L.cores.map i (slices j).time (L.time_late j hj) ((L.truncation j i).inclusion c), by
@@ -67,8 +64,6 @@ theorem portPoint_isEmbedding_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj :
   rw [this]
   exact (coreMap_isEmbedding_CPG L j hj i).comp ((L.truncation j i).boundary.torusMap_isEmbedding q)
 
-/-- The seam torus of the decomposition and the cusp torus of its port agree up to a homeomorphism
-of `Torus`. -/
 theorem exists_seam_reparam_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (s : Fin (L.decomposition j C).boundary.count)
@@ -98,4 +93,4 @@ theorem exists_seam_reparam_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L
     ((Homeomorph.setCongr hr.symm) (hg.toHomeomorph x))
   exact (congrArg Subtype.val hx).symm
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

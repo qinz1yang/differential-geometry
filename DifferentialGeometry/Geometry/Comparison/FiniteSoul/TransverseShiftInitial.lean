@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
 
-/-!
-# Initial values of the transverse speed (S-SHIFT2)
-
-Along the geodesic itself (`h = 0`) the transverse speed is `G(t, 0) = |γ'|² = 1`
-(`transverseSpeedSq_zero`), and it is stationary: `∂ₕG(t, 0) = 0` (`hasDerivAt_transverseSpeedSq_zero`)
-because `ξ ⊥ γ'` and `γ` is a geodesic (chart kernel `MetricKoszul.hasDerivAt_transverse_speed_chart`).
-Hence `j = √G(t, ·)` has `j(0) = 1`, `j'(0) = 0` (`deriv_sqrt_transverseSpeedSq_zero`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- Chart reading of the partial velocities of a differentiable two-parameter map. -/
 theorem fderiv_chart_comp_slice {F : ℝ × ℝ → M} {z : ℝ × ℝ} {x₀ : M}
     (hF : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I F z) (hz : F z ∈ (chartAt H x₀).source) :
     fderiv ℝ (fun w => extChartAt I x₀ (F w)) z ((1 : ℝ), (0 : ℝ)) =
@@ -57,14 +47,12 @@ variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
 omit [T2Space M] in
-/-- Along `h = 0` the transverse shift is the geodesic. -/
 theorem transverseShift_zero (hr : 1 ≤ r) (p : TangentBundle I M) (ξ : ℝ → E) :
     (fun s => transverseShift g p ξ (s, 0)) = fun s => (g.geodesicFlow p s).proj := by
   funext s
   simp only [transverseShift]
   rw [g.geodesicFlow_zero hr]
 
-/-- **`G(t, 0) = 1`.** -/
 theorem transverseSpeedSq_zero (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) (hp : g.inner p.proj p.snd p.snd = 1) (ξ : ℝ → E) (t : ℝ) :
     transverseSpeedSq g p ξ (t, 0) = 1 := by
@@ -95,7 +83,6 @@ theorem transverseSpeedSq_zero (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = uni
         hkey2 _ _ _ _ hpt hvel
     _ = 1 := by rw [g.inner_geodesicFlow_eq hr p t (hmem _), hp]
 
-/-- **`∂ₕG(t₀, 0) = 0`.** -/
 theorem hasDerivAt_transverseSpeedSq_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)
     (hV : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -124,7 +111,6 @@ theorem hasDerivAt_transverseSpeedSq_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowD
     have h := (contMDiffAt_extChartAt' (I := I) (n := r) hx₀src).comp ((t₀, 0) : ℝ × ℝ)
       (hαc (t₀, 0) ht₀)
     exact (contMDiffAt_iff_contDiffAt.mp h).of_le (WithTop.coe_le_coe.mpr hr)
-  -- the times near `t₀` where everything is read in the chart
   have hγc : ContinuousAt (fun t => (g.geodesicFlow p t).proj) t₀ :=
     (g.hasMFDerivAt_geodesicFlow_proj hr1 (hmem _)).continuousAt
   have hS : ∀ᶠ t in 𝓝 t₀, t ∈ J ∧ (g.geodesicFlow p t).proj ∈ (chartAt H x₀).source :=
@@ -182,7 +168,6 @@ theorem hasDerivAt_transverseSpeedSq_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowD
       (by exact_mod_cast (zero_lt_one.trans_le hr1).ne')
   have hker := DifferentialGeometry.MetricKoszul.hasDerivAt_transverse_speed_chart hYc hgeo
     hperp' hB (g.isCoercive_chartInner x₀ hy₀) (fun v w => g.chartInner_symm x₀ _ v w)
-  -- identification with `G(t₀, ·)` near `h = 0`
   apply hker.congr_of_eventuallyEq
   have hαh : ContinuousAt (fun h : ℝ => transverseShift g p ξ (t₀, h)) 0 :=
     (hαc (t₀, 0) ht₀).continuousAt.comp (continuous_const.prodMk continuous_id).continuousAt
@@ -193,7 +178,6 @@ theorem hasDerivAt_transverseSpeedSq_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowD
       (mfderiv 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, h)) t₀ 1) = _
   rw [g.inner_eq_chartInner hh, ← h1]
 
-/-- **`j(0) = 1` and `j'(0) = 0`** for `j = √G(t₀, ·)`. -/
 theorem deriv_sqrt_transverseSpeedSq_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) (hp : g.inner p.proj p.snd p.snd = 1) {ξ : ℝ → E} {J : Set ℝ}
     (hJ : IsOpen J)

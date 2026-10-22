@@ -36,7 +36,6 @@ theorem diskAutomorphism_diskBoundary (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖
     (AddCircle.toCircle (diskAutomorphismBoundary a η ha hη θ) : ℂ)
   rw [diskAutomorphismBoundary_toCircle, Complex.coe_diskAutomorphismCircle_apply]
 
-
 private theorem strictMono_of_continuous_circle_lift
     (δ : loopCircle ≃ₜ loopCircle) (f : ℝ → ℝ) (hf : Continuous f)
     (hp : ∀ t, f (t + 1) = f t + 1)
@@ -79,7 +78,6 @@ theorem diskBoundaryArgumentLift_coe (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖�
   simp only [Circle.coe_exp, div_one]
   exact Complex.exp_diskBoundaryArgumentLift ha hη t
 
-
 theorem exists_smooth_circleDeg1Lift_diskAutomorphismBoundary
     (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
     ∃ h : CircleDeg1Lift, ContDiff ℝ ∞ h ∧ StrictMono h ∧
@@ -109,8 +107,6 @@ noncomputable section
 
 open Set
 open scoped ComplexConjugate
-
-
 
 namespace DifferentialGeometry.Topology
 

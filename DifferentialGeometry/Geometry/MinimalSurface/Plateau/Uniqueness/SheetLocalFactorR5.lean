@@ -5,19 +5,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
-/-!
-# O-MY-R5：R5-B(i) 的局部 sheet 因子（inverse germ 的单步延拓）
-
-两张盘 `U V : ℂ → M`（R5 中 `U = diskExtension u`、`V = diskExtension q`）。若在 `(z, W)` 处
-`U z = V W`、image germ `map U (𝓝 z) ≤ map V (𝓝 W)`、`V` 在 `W` 处 rank 2，则存在光滑局部因子
-`Φ`（`Φ z = W`，`U = V ∘ Φ` 于 `z` 的开邻域）——这就是 D-3 的 "germ continuation" 的局部一步：
-始终用 `V` 在 `W` 附近的**同一个** inverse germ（光滑左逆 `r`，`exists_smooth_local_leftInverse`）。
-* `exists_local_factor_R5`：局部因子；
-* `map_nhds_eq_of_local_factor_R5`：`dΦ` 可逆处 image germ 相等（germ 沿因子传播）；
-* `conformalAt_of_local_factor_R5`：`U`、`V` 都 conformal 且 rank 2 ⇒ `Φ` 是 `ConformalAt`
-  （`G(Bv, Bw) = λ⟨v, w⟩` 的双线性展开 + `ℂ` 上"正交等长 ⇒ 复线性 ∨ 共轭线性"）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -26,9 +13,6 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-/-! ## `ℂ` 上的共形线性代数 -/
-
-/-- 正交等长：`⟨a, b⟩ = 0`、`|a| = |b|` ⇒ `b = I a` 或 `b = −I a`。 -/
 theorem eq_I_mul_or_eq_neg_I_mul_of_orth_R5 {a b : ℂ}
     (horth : a.re * b.re + a.im * b.im = 0)
     (hnorm : a.re ^ 2 + a.im ^ 2 = b.re ^ 2 + b.im ^ 2) :
@@ -48,7 +32,6 @@ theorem eq_I_mul_or_eq_neg_I_mul_of_orth_R5 {a b : ℂ}
     have h2 : b.im + a.re = 0 := by nlinarith [sq_nonneg (b.re - a.im), sq_nonneg (b.im + a.re)]
     apply Complex.ext <;> simp <;> linarith
 
-/-- 实线性 `A : ℂ → ℂ`：`A v = v.re • A 1 + v.im • A I`。 -/
 theorem clm_apply_eq_re_im_R5 (A : ℂ →L[ℝ] ℂ) (v : ℂ) :
     A v = v.re • A 1 + v.im • A Complex.I := by
   conv_lhs => rw [← Complex.re_add_im v]
@@ -56,7 +39,6 @@ theorem clm_apply_eq_re_im_R5 (A : ℂ →L[ℝ] ℂ) (v : ℂ) :
     simp [Complex.real_smul]]
   rw [map_add, map_smul, map_smul]
 
-/-- 正交等长且非零 ⇒ `IsConformalMap A`。 -/
 theorem isConformalMap_of_orth_R5 (A : ℂ →L[ℝ] ℂ) (h1 : A 1 ≠ 0)
     (horth : (A 1).re * (A Complex.I).re + (A 1).im * (A Complex.I).im = 0)
     (hnorm : (A 1).re ^ 2 + (A 1).im ^ 2 = (A Complex.I).re ^ 2 + (A Complex.I).im ^ 2) :
@@ -92,8 +74,6 @@ theorem isConformalMap_of_orth_R5 (A : ℂ →L[ℝ] ℂ) (h1 : A 1 ≠ 0)
     rw [hA]
     exact isConformalMap_complex_linear_conj hmap
 
-/-- 双线性展开：`G p q = G q p = 0`、`G p p = G q q` ⇒
-`G (x p + y q) (x' p + y' q) = G p p · (x x' + y y')`。 -/
 theorem bilin_expand_R5 {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
     (G : F →L[ℝ] F →L[ℝ] ℝ) {p q : F} (hpq : G p q = 0) (hqp : G q p = 0)
     (hpp : G p p = G q q) (x y x' y' : ℝ) :
@@ -103,7 +83,6 @@ theorem bilin_expand_R5 {F : Type*} [AddCommGroup F] [Module ℝ F] [Topological
   rw [← hpp]
   ring
 
-/-- 共形的抽象版本：`B` 单射且对 `G` 共形，`B ∘ A` 对 `G` 共形，`A` 单射 ⇒ `IsConformalMap A`。 -/
 theorem isConformalMap_of_comp_bilin_R5 {F : Type*} [AddCommGroup F] [Module ℝ F]
     [TopologicalSpace F] (G : F →L[ℝ] F →L[ℝ] ℝ) (hsymm : ∀ v w, G v w = G w v)
     (hpos : ∀ v, v ≠ 0 → 0 < G v v) (B : ℂ →L[ℝ] F) (A : ℂ →L[ℝ] ℂ)
@@ -138,13 +117,10 @@ theorem isConformalMap_of_comp_bilin_R5 {F : Type*} [AddCommGroup F] [Module ℝ
   · have := mul_left_cancel₀ hlam.ne' hBA2
     nlinarith [this]
 
-/-! ## 局部因子 -/
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-/-- 光滑映射在 chart 中的坐标表示是 `C^∞` 的。 -/
 theorem contDiffOn_extChartAt_comp_R5 {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) (p : M) :
     IsOpen (s ∩ U ⁻¹' (chartAt E p).source) ∧
@@ -157,7 +133,6 @@ theorem contDiffOn_extChartAt_comp_R5 {U : ℂ → M} {s : Set ℂ} (hs : IsOpen
     hzU).contDiffAt).contDiffWithinAt
 
 omit [FiniteDimensional ℝ E] in
-/-- rank 在 chart 中保持。 -/
 theorem injective_fderiv_extChartAt_comp_R5 {U : ℂ → M} {z : ℂ} {p : M}
     (hz : U z ∈ (chartAt E p).source) (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U z)
     (hi : Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
@@ -174,9 +149,6 @@ theorem injective_fderiv_extChartAt_comp_R5 {U : ℂ → M} {z : ℂ} {p : M}
     (show U z ∈ (extChartAt 𝓘(ℝ, E) p).source by
       simpa only [extChartAt_source] using hz)).injective.comp hi
 
-/-- **局部因子（germ continuation 的一步）**：`U` 在开集 `s ∋ z` 上光滑，`V` 在开集 `t ∋ W` 上光滑且
-`W` 处 rank 2，`U z = V W`，`map U (𝓝 z) ≤ map V (𝓝 W)` ⇒ 对任意 `O ∈ 𝓝 W`，存在开 `N ∋ z` 与
-`C^∞` 的 `Φ`，`Φ z = W`、`Φ(N) ⊆ O ∩ t`、`U = V ∘ Φ` on `N`。 -/
 theorem exists_local_factor_R5 {U V : ℂ → M} {s t : Set ℂ} (hs : IsOpen s) (ht : IsOpen t)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) (hV : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ V t)
     {z W : ℂ} (hz : z ∈ s) (hW : W ∈ t)
@@ -198,14 +170,12 @@ theorem exists_local_factor_R5 {U V : ℂ → M} {s t : Set ℂ} (hs : IsOpen s)
       (hV.contMDiffAt (ht.mem_nhds hW)) hVi
   obtain ⟨r, Ur, Vr, hUr, hXWUr, hVr, hWVr, hVrsub, hr, hleft, hrW⟩ :=
     exists_smooth_local_leftInverse htV hXV hWt' hXVi
-  -- 目标 sheet：`O'' := Vr ∩ interior O`
   set O'' : Set ℂ := Vr ∩ interior O with hO''
   have hO''o : IsOpen O'' := hVr.inter isOpen_interior
   have hWO'' : W ∈ O'' := ⟨hWVr, mem_interior_iff_mem_nhds.mpr hO⟩
   have himg : V '' O'' ∈ Filter.map V (𝓝 W) :=
     Filter.mem_map.mpr (Filter.mem_of_superset (hO''o.mem_nhds hWO'') (subset_preimage_image V _))
   have hpre : U ⁻¹' (V '' O'') ∈ 𝓝 z := hgerm himg
-  -- chart 坐标里 `X_U` 连续 ⇒ 落在 `Ur`
   have hXUz : extChartAt 𝓘(ℝ, E) p (U z) ∈ Ur := by rw [hval]; exact hXWUr
   have hXUcont : ContinuousAt (fun w => extChartAt 𝓘(ℝ, E) p (U w)) z :=
     (hXU.continuousOn.continuousAt (hsU.mem_nhds hzs'))
@@ -237,8 +207,6 @@ theorem exists_local_factor_R5 {U V : ℂ → M} {s t : Set ℂ} (hs : IsOpen s)
     rw [hΦ, hwU]
 
 omit [TopologicalSpace M] in
-/-- **germ 沿因子传播**：`U = V ∘ Φ` 于开 `N ∋ z`、`Φ` 在 `z` 处 `C¹` 且 `dΦ(z)` 单射 ⇒
-`map U (𝓝 z) = map V (𝓝 (Φ z))`。 -/
 theorem map_nhds_eq_of_local_factor_R5 {U V : ℂ → M} {Φ : ℂ → ℂ} {N : Set ℂ} (hN : IsOpen N)
     {z : ℂ} (hz : z ∈ N) (hΦ : ContDiffOn ℝ ∞ Φ N) (hfac : ∀ z' ∈ N, U z' = V (Φ z'))
     (hinj : Injective (fderiv ℝ Φ z)) :
@@ -259,7 +227,6 @@ theorem map_nhds_eq_of_local_factor_R5 {U V : ℂ → M} {Φ : ℂ → ℂ} {N :
   rw [Filter.map_congr heq, ← Filter.map_map, hmap]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- 因子的链式法则：`mfderiv U z = mfderiv V (Φ z) ∘ dΦ(z)`。 -/
 theorem mfderiv_eq_comp_of_local_factor_R5 {U V : ℂ → M} {Φ : ℂ → ℂ} {N : Set ℂ}
     (hN : IsOpen N) {z : ℂ} (hz : z ∈ N) (hΦ : ContDiffOn ℝ ∞ Φ N)
     (hfac : ∀ z' ∈ N, U z' = V (Φ z'))
@@ -276,7 +243,6 @@ theorem mfderiv_eq_comp_of_local_factor_R5 {U V : ℂ → M} {Φ : ℂ → ℂ} 
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- 因子的 rank：`U` 在 `z` 处 rank 2 ⇒ `dΦ(z)` 单射。 -/
 theorem injective_fderiv_of_local_factor_R5 {U V : ℂ → M} {Φ : ℂ → ℂ} {N : Set ℂ}
     (hN : IsOpen N) {z : ℂ} (hz : z ∈ N) (hΦ : ContDiffOn ℝ ∞ Φ N)
     (hfac : ∀ z' ∈ N, U z' = V (Φ z'))
@@ -294,7 +260,6 @@ theorem injective_fderiv_of_local_factor_R5 {U V : ℂ → M} {Φ : ℂ → ℂ}
   rw [hDA, hDA, hvw]
 
 omit [FiniteDimensional ℝ E] in
-/-- **因子共形**：`U`、`V` 在对应点 conformal 且 rank 2 ⇒ `Φ` 在 `z` 处 `ConformalAt`。 -/
 theorem conformalAt_of_local_factor_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U V : ℂ → M} {Φ : ℂ → ℂ} {N : Set ℂ} (hN : IsOpen N) {z : ℂ} (hz : z ∈ N)
     (hΦ : ContDiffOn ℝ ∞ Φ N) (hfac : ∀ z' ∈ N, U z' = V (Φ z'))

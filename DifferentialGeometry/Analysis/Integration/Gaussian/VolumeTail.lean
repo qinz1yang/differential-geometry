@@ -2,15 +2,13 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open scoped Topology
-
 
 def collapsedVolumeChi : ℝ := 1 / (576 * (3 + 1) ^ 2)
 
@@ -59,7 +57,6 @@ private theorem gaussian_tail_factor {b theta : ℝ}
   rw [add_mul, div_mul_cancel₀ _ htheta.ne']
   nlinarith
 
-
 theorem collapsedVolumeTail_summable {theta : ℝ} (htheta : 0 < theta) :
     Summable (fun j : ℕ => ((j : ℝ) + 2) ^ 3 *
       Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta)) := by
@@ -68,7 +65,6 @@ theorem collapsedVolumeTail_summable {theta : ℝ} (htheta : 0 < theta) :
   ext j
   congr 2
   ring
-
 
 def collapsedReducedVolumeTail (a theta : ℝ) : ℝ :=
   Real.exp (1 + a * theta / 3) * (4 * Real.pi * theta) ^ (-(3 / 2 : ℝ)) *
@@ -103,7 +99,6 @@ private theorem collapsedVolumeTail_series_le {theta : ℝ}
     _ = Real.exp (-(collapsedVolumeChi / 2) / theta) *
         (((j : ℝ) + 2) ^ 3 * Real.exp (-(collapsedVolumeChi / 2) * ((j : ℝ) + 1) ^ 2)) := by
       ring
-
 
 theorem collapsedReducedVolumeTail_tendsto_zero (a : ℝ) :
     Tendsto (collapsedReducedVolumeTail a) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
@@ -147,7 +142,6 @@ theorem collapsedReducedVolumeTail_tendsto_zero (a : ℝ) :
     dsimp only [K]
     ring
 
-
 theorem exists_collapsedVolumeTail_small (a : ℝ) :
     ∃ theta : ℝ, 0 < theta ∧ theta ≤ 1 ∧
       collapsedReducedVolumeTail a theta < Real.exp (-1) / 4 := by
@@ -160,4 +154,4 @@ theorem exists_collapsedVolumeTail_small (a : ℝ) :
   obtain ⟨theta, htheta, htheta1, htail⟩ := (hpos.and (hlt.and hsmall)).exists
   exact ⟨theta, htheta, htheta1.le, htail⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

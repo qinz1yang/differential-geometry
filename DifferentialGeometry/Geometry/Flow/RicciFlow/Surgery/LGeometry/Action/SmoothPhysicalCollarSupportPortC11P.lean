@@ -1,47 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarTraceEnergy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarTraceEnergyPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalClockSupport
-
-/-!
-# S-CH11-FIX9 port of astra `SmoothPhysicalCollarSupport`（`PortC11P`）
-
-来源：donor `SmoothPhysicalCollarSupport.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`；思路沿 S-CH11-FIX8 对 `SmoothCollarTraceEnergy` 的修补）：
-* `/-- docstring -/ attribute [-instance] … in theorem` 的顺序对调（docstring 不能放在
-  `attribute … in` 前面）；
-* 陈述里所有 `x ^ 2` 写成 `x ^ (2 : ℕ)`（同一个项）：陈述里 `.metric (T - v ^ 2)` 等实参的默认 `2 : ℕ`
-  postponed 实例让整条声明的 elaboration 用尽 200000 heartbeat（`synthesize pending MVars`；
-  FIX7 / FIX8 对同族 `SmoothCollarSupportJets` / `SmoothCollarTraceEnergy` 的同一修法）。
-* `𝓝` 写成 `nhds`（`=ᶠ[𝓝 …]` 与 `(𝓝 r)`；同 FIX8 对 TraceEnergy 的处理）；
-* 陈述里 `hindexInt` 的 `fun r => ((r - s 0) / (v - s 0)) • Pframe i k r`（两处）与 `hfield` 的
-  `fun t => (((t - s 0) / (v - s 0)) • Pframe i k t : ThreeSpace)`：`•` 在
-  `Pframe i k r : TangentSpace ThreeModel (alpha i r)` 上触发 `unknown free variable`
-  （FIX8 对 TraceEnergy 逐 binder 二分定位的同一处）→ 写成 `SMul.smul (…) (Pframe i k r : ThreeSpace)`；
-* `H.interleaved_actual_flow_joint_families …` 的隐式 `P` 推不出（`typeclass instance problem is
-  stuck NormedSpace ℝ ?m`）→ 显式 `(P := P)`，并先 `have hjoint0 := …` 再 `obtain`（同 FIX8）；
-* `hTailVelocity`：`calc _ = … := by unfold lVelocity; rw […]` 的首项 `_` 不再由目标确定（`Trans Eq Eq ?m`）
-  → 先 `have h1 : … = lVelocity alphaT v`（`rw [germ.mfderiv_eq]` 之后剩 `tangentSpaceCast` 的恒等，补 `rfl`，
-  同 FIX8 对 TraceEnergy 的处理），`exact h1.trans hvelocityT`；
-* `hgradientOriginal` / `hclockOriginal` 的 `simpa only [… hTailVelocity] using h…`：simp 把
-  `tail`（let）展开成 `(Equiv.piCongrLeft' …).symm f …` 后 `hTailVelocity`（用 `tail` 陈述）匹配不上 → 先把
-  `hgradient` / `hclock` 写成 `tail` 形的显式类型（defeq，`have this := …; this` 与 `tail` 都是 let），
-  再 `rw [hTailVelocity]`，其余沿用原 simp 集；
-* 末尾 `field_simp [hv.ne'] <;> ring`：`field_simp` 已关掉目标，`ring` 永不执行 → 删去 `<;> ring`；
-* 陈述里 31 个只在 `intro` 里引用的 binder 名（`hs hsCut hslo hshi hsnew hsold hstail hsv hf hgeoO
-  hgeoS hgeoT hcenter hmetric hjoin hvelocity hfirst hloCut hboundsCut hLag hHam hregFrame
-  halphaFrame hP hDP hONframe hindexInt hscalarJoin hlagJoin hfield hvelocityT`）→ 加 `_` 前缀
-  （unusedVariables；binder 名不改变陈述）。
-* `Woriginal` 积分里的叶子 `1`（未定类型数字字面量）→ `(1 : ℝ)`。
-
-原路径 `SmoothPhysicalCollarSupport` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Bundle Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -49,17 +14,13 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Choose the trace error and positive prefix before the actual collar family,
-then use one original-history support in physical time. Its metric and endpoint
-velocity remain the original ones. This receives an actual minimizing family;
-it does not construct that family or assume that its endpoint velocity vanishes. -/
 theorem exists_smooth_physical_collar_cost_support
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -433,4 +394,4 @@ theorem exists_smooth_physical_collar_cost_support
   rw [hepsilonCancel] at hphysical
   exact hphysical
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

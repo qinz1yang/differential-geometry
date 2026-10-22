@@ -1,30 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf05
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainE
 
-/-!
-# GAF04 and GAF05's plateau clause on the enhanced chain `Gaf02ChainE`
-
-Blueprint `master207B.tex`, GAF04 (B:5896–5970), GAF05 (B:5971–6006); review 66, D66-8 (GAF04 as a
-consumer of `C` + the same-plane FM certificate, FM\* source = ChainE). `Gaf02ChainE` (lane
-C14-GAF8b) carries exactly the certificate data of `ActualStageChainGaf04.lean` /
-`ActualStageChainGaf05.lean`: the enhanced planes `planes_j`, the base point `x₀`, the binding
-equations `sel_eq`, `plane_eq`, and in `rough` GAF01's `Σ_j < ε_j/10000` (`sigma_le`). The theorems
-below therefore take ONLY `C : Gaf02ChainE …` (no further hypothesis) and are the chain theorems of
-`C.toChain` instantiated with these fields.
-
-* `Gaf02ChainE.gaf04_first_G47`, `gaf04_edge_G47`, `gaf04_slim_G47`: (FM) and GAF03's consequence.
-* `Gaf02ChainE.gaf05_first_plateau_G47`, `gaf05_edge_plateau_G47`, `gaf05_slim_plateau_G47`: the
-  final image has marker `R_i` on the original threshold-`6` plateaux.
-* Consumer `Gaf02ChainE.gaf05_plateau_markers_G47`: the three plateau clauses at one point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,11 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-/-- **GAF04 on `Gaf02ChainE`, circle (first) stage** (B:5896): (FM) for every window contributor of
-the
-chain's own radius — `v_i(y) = R_i`, `C.toChain.plane 0 y ≤ ker v_i` — and GAF03's consequence
-`v_i(a z) = R_i` on `B(x, r_x)`; the FM certificate is `C.planes₀` (FM\* = its `full_marker`),
-bound by `C.sel_eq`, `C.plane_eq`, and `Σ ≤ Ξ/10000` is `C.rough.sigma_le`. -/
 theorem gaf04_first_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1))
@@ -80,10 +58,6 @@ theorem gaf04_first_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   C.toChain.gaf04_first_G47 C.planes₀ C.x₀ C.sel_eq.1 C.plane_eq.1 (C.rough.sigma_le 0).le i
     hpi hηp
 
-/-- **GAF04 on `Gaf02ChainE`, edge stage** (B:5896): (FM) for every window contributor of the
-chain's own radius — `v_i(y) = R_i`, `C.toChain.plane 1 y ≤ ker v_i` — and GAF03's consequence
-`v_i(a z) = R_i` on `B(x, r_x)`; the FM certificate is `C.planes₁` (FM\* = its `full_marker`),
-bound by `C.sel_eq`, `C.plane_eq`, and `Σ ≤ Ξ/10000` is `C.rough.sigma_le`. -/
 theorem gaf04_edge_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.edge.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hηp : |P.edge.coord i.1 p| ≤ 7 * Δ)
@@ -110,10 +84,6 @@ theorem gaf04_edge_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   C.toChain.gaf04_edge_G47 C.planes₁ C.x₀ C.sel_eq.2.1 C.plane_eq.2.1 (C.rough.sigma_le 1).le i
     hpi hηp htp
 
-/-- **GAF04 on `Gaf02ChainE`, slim stage** (B:5896): (FM) for every window contributor of the
-chain's own radius — `v_i(y) = R_i`, `C.toChain.plane 2 y ≤ ker v_i` — and GAF03's consequence
-`v_i(a z) = R_i` on `B(x, r_x)`; the FM certificate is `C.planes₂` (FM\* = its `full_marker`),
-bound by `C.sel_eq`, `C.plane_eq`, and `Σ ≤ Ξ/10000` is `C.rough.sigma_le`. -/
 theorem gaf04_slim_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
@@ -140,9 +110,6 @@ theorem gaf04_slim_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   C.toChain.gaf04_slim_G47 C.planes₂ C.x₀ C.sel_eq.2.2 C.plane_eq.2.2 (C.rough.sigma_le 2).le i
     hpi hηp
 
-/-- **GAF05's source-plateau clause on `Gaf02ChainE`, circle plateau** (B:5998–6005): the final
-image `C.E p` has marker EXACTLY `R_i` (certificate `C.planes₀`, `C.sel_eq`, `C.plane_eq`,
-`C.rough.sigma_le`). -/
 theorem gaf05_first_plateau_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1))
@@ -152,9 +119,6 @@ theorem gaf05_first_plateau_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   (C.toChain.gaf05_first_plateau_G47 C.planes₀ C.x₀ C.sel_eq.1 C.plane_eq.1
     (C.rough.sigma_le 0).le i hpi hη).2.2.2
 
-/-- **GAF05's source-plateau clause on `Gaf02ChainE`, edge plateau** (B:5998–6005): the final
-image `C.E p` has marker EXACTLY `R_i` (certificate `C.planes₁`, `C.sel_eq`, `C.plane_eq`,
-`C.rough.sigma_le`). -/
 theorem gaf05_edge_plateau_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.edge.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hη : |P.edge.coord i.1 p| < 6 * Δ)
@@ -164,9 +128,6 @@ theorem gaf05_edge_plateau_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   (C.toChain.gaf05_edge_plateau_G47 C.planes₁ C.x₀ C.sel_eq.2.1 C.plane_eq.2.1
     (C.rough.sigma_le 1).le i hpi hη ht).2.2.2
 
-/-- **GAF05's source-plateau clause on `Gaf02ChainE`, slim plateau** (B:5998–6005): the final
-image `C.E p` has marker EXACTLY `R_i` (certificate `C.planes₂`, `C.sel_eq`, `C.plane_eq`,
-`C.rough.sigma_le`). -/
 theorem gaf05_slim_plateau_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
@@ -176,9 +137,6 @@ theorem gaf05_slim_plateau_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   (C.toChain.gaf05_slim_plateau_G47 C.planes₂ C.x₀ C.sel_eq.2.2 C.plane_eq.2.2
     (C.rough.sigma_le 2).le i hpi hη).2.2
 
-/-- **Consumer: GAF05's plateau clauses at one point** for a chain on the enhanced planes: on
-every original threshold-`6` plateau through `p` (circle, edge with `t < 6Δ`, slim) the final image
-`C.E p` has marker exactly `R_i`. -/
 theorem gaf05_plateau_markers_G47 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (p : X) :
     (∀ i : P.toLocalChartFamily.circle.finite_centres.toFinset, p ∈ ball i.1 (200 * ρ i.1) →
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 6 →

@@ -2,34 +2,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.FwdPersist_S13
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HAbs_S105
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
 
-/-!
-# CH12-S134, groups 2-3: `hbirth` from the survival/location clause `hsurv` (forward persistence = P2 half)
-
-`hbirth_of_hsurv_S134 Hp Ctime hP2 hsurv : <S131 hbirth verbatim>`.  `hsurv` is the hbirth binder with the conclusion
-replaced by: the cap point `w = window x` has a forward trace `A` (a `BackwardPointTrace` from stage `j.succ` to the last
-stage, passing through `w`) ending at a point `yf ∈ B(p, 2ρ)` of the slice.  The P2 half (`fwd_scalar_lower_S134`)
-and the comparison with `R ≤ C0/ρ²` on `B(p,2ρ)` are proved here: `Cb := (1 + Ctime) max C0 1 / c₀`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {δ : ℝ → ℝ}
 
-theorem hbirth_of_hsurv_S134 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+theorem hbirth_of_hsurv_S134 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hsurv : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
       StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
@@ -145,7 +136,6 @@ theorem hbirth_of_hsurv_S134 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC
   have hacc2 : pp.modelAccuracy ≤ ε₀' := hacc.trans (min_le_right _ _)
   obtain ⟨yf, hyf, A, hA⟩ := h s hsTH T₀ hTH₀ hT₀s pp records e1 e2 e3 e4 hmr hacc1 hord hlink p ρ hρ hρb h2
     h3 h4 h5 h6 q hq hno θ' hθ' hθ'H τ hτ hτK j hj B b x hx hmem hsc hage
-  -- the threshold q₀ := max C0 1 / ρ²
   have hρ' : ρ ≤ Hp.parameters.neckRadius s.time := by simpa using hmic s hsT₁ ρ h2
   have hnr : 0 < Hp.parameters.neckRadius s.time := Hp.parameters.neckRadius_pos _ s.positive.le
   have hρ2 : 0 < ρ ^ 2 := by positivity
@@ -200,4 +190,4 @@ theorem hbirth_of_hsurv_S134 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC
   have := mul_le_mul_of_nonneg_right hc hρ2.le
   nlinarith only [this]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

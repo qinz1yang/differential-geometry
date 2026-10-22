@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -1073,4 +1073,4 @@ theorem hamiltonMAt_symm
   simp only [hamiltonMAt, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply]
   rw [hamiltonMbarAt_symm (I := I), hRic]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

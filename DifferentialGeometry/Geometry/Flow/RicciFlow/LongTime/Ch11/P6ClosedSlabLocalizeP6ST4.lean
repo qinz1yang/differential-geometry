@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LeftBadLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
-/-!
-# S-c 无 surgery 特例：闭 slab 端点的 localized bad points（O-CH11-STAB4 G5，后缀 `_P6ST4`）
-
-HREST2 binder `hlocH`（final slab 闭端点 `σ = horizon`）= S-c 的 **`J = id`** 特例：没有 surgery，buffer =
-整个（紧）流形，footprint 平凡，comparison = 闭 slab 光滑到端点的 `C^k` 连续。本文件（event-free，
-`S : P.ClosedSlab u σ`，`g t := S.flow.base.metric t`）：
-* `closedSlab_eventually_comparison_P6ST4`：`∀ k δ>0, t → σ⁻` eventually
-  `MetricComparisonOn (g t) (g σ) id univ {0} k δ`（树内 `MetricSmoothUpTo.terminal_convergence` +
-  reference change + `MapMetricApproximationOn.ofMetricDerivNorm`）。
-* **`spatialWitness_of_closedSlab_P6ST4`**（D-10 局部扰动的 `J = id` 版，0 binder）：`t → σ⁻` eventually 的
-  fine-margin witness `(ηfine, C1, C2, m)` at `(g t, y)` + `R_{g σ}(y) > 0` ⇒ `(g σ, y)` 处
-  `(ηout, C1out, C2out)` witness（树内 `exists_uniform_comparison_transport_tolerance`，`F = id`、
-  `U = univ`）。
-* `closedSlab_eventually_edist_le_P6ST4`：`d_{g t}(o, y) ≤ d_{g σ}(o, y) + η` eventually（seed 点不动）。
-* **`closedSlab_localizedBad_P6ST4`**：`(g σ, y)` 处 `¬witness(ηout, C1out, C2out)` ⇒ CX-STAGE
-  `LeftLocalizedBadAt_CXST`（time = `t`，Bad = fine-margin 坏，scalar 比，seed distance `d_{g t}(o, ·)`，
-  `z = y`）——HREST2 `hlocH` 的 event-free 核。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +10,10 @@ noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -40,7 +21,6 @@ namespace OrientedThreeStage.ClosedSlab
 
 variable {P : OrientedThreeStage.{u}} {u σ : ℝ}
 
-/-- 闭 slab 端点的 `C^k` comparison（`F = id`、`U = univ`）。 -/
 theorem closedSlab_eventually_comparison_P6ST4 (S : P.ClosedSlab u σ) (k : ℕ) {δ : ℝ}
     (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] σ, Nonempty (MetricComparisonOn (fun _ => S.flow.base.metric t)
@@ -92,14 +72,12 @@ theorem closedSlab_eventually_comparison_P6ST4 (S : P.ClosedSlab u σ) (k : ℕ)
   exact ⟨(MetricComparisonOn.ofMapMetricApproximation D {0}).mono subset_rfl le_rfl
     (min_le_left _ _)⟩
 
-/-- 闭 slab 中 `y` 属于 restrict 后的 incoming slab 的 terminal regular open（region = univ）。 -/
 theorem mem_terminalRegularOpen_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrier) :
     y ∈ (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen := by
   change y ∈ (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularRegion
   rw [S.terminalRegularRegion_eq_univ P]
   trivial
 
-/-- 端点处 scalar 左连续：`R_{g t}(y) → R_{g σ}(y)`（`t → σ⁻`）。 -/
 theorem tendsto_scalar_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrier) :
     Tendsto (fun t => metricScalarAt (S.flow.base.metric t) y) (𝓝[<] σ)
       (𝓝 (metricScalarAt (S.flow.base.metric σ) y)) := by
@@ -111,8 +89,6 @@ theorem tendsto_scalar_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrier) :
   rw [he] at h
   exact h
 
-/-- 端点处梯度界的真极限：`t → σ⁻` eventually `|dR_{g t}(y) u| ≤ C2 R √R |u|` ⇒ 端点同式
-（`C2 ≤ C2'`）。 -/
 theorem gradient_bound_of_eventually_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrier) {C2 C2' : ℝ}
     (hC : C2 ≤ C2') (hQ : 0 ≤ metricScalarAt (S.flow.base.metric σ) y)
     (hev : ∀ u' : TangentSpace ThreeModel y, ∀ᶠ t in 𝓝[<] σ,
@@ -149,7 +125,6 @@ theorem gradient_bound_of_eventually_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrie
   exact hlim.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC hQ) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-/-- **`J = id` 局部扰动 transfer**：eventually 的 fine-margin witness ⇒ 端点 witness。 -/
 theorem spatialWitness_of_closedSlab_P6ST4 (S : P.ClosedSlab u σ) {y : P.Carrier}
     {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
@@ -194,7 +169,6 @@ theorem spatialWitness_of_closedSlab_P6ST4 (S : P.ClosedSlab u σ) {y : P.Carrie
   rw [← h2α]
   exact ⟨Wo.enlargeConstants h1 le_rfl, hWo.enlarge_constants h1 le_rfl⟩
 
-/-- seed 点不动时的距离左上半连续：`d_{g t}(o, y) ≤ d_{g σ}(o, y) + η` eventually。 -/
 theorem closedSlab_eventually_edist_le_P6ST4 (S : P.ClosedSlab u σ) (o y : P.Carrier) {η : ℝ}
     (hη : 0 < η) :
     ∀ᶠ t in 𝓝[<] σ, riemannianEDistOf (I := ThreeModel) (S.flow.base.metric t) o y ≤
@@ -247,9 +221,6 @@ theorem closedSlab_eventually_edist_le_P6ST4 (S : P.ClosedSlab u σ) (o y : P.Ca
   refine hz'.trans ?_
   rw [hd, ENNReal.ofReal_add hd0 hη.le]
 
-/-- **`hlocH` 的 event-free 核**：`(g σ, y)` 处 `¬witness(ηout, C1out, C2out)`、`R_{g σ}(y) > 0` ⇒
-`LeftLocalizedBadAt_CXST`（time = `t`，fine-margin 坏 `(ηfine, C1, C2, m)`，scalar 比，seed distance
-`d_{g t}(o, ·)`，余量 `L/(4√R)`；局部化点取 `z = y`）。 -/
 theorem closedSlab_localizedBad_P6ST4 (S : P.ClosedSlab u σ) {y o : P.Carrier}
     {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
@@ -286,4 +257,4 @@ theorem closedSlab_localizedBad_P6ST4 (S : P.ClosedSlab u σ) {y o : P.Carrier}
 
 end OrientedThreeStage.ClosedSlab
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

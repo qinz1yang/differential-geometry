@@ -1,17 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardMixedJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardUniformJets
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
-
 
 theorem backwardForwardErrorJet_control
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (c : ℝ) (hc : (1 : ℝ) / 2 ≤ c)
@@ -52,7 +50,6 @@ theorem backwardForwardErrorJet_control
   exact (backwardForwardErrorJet_covNorm_le epsilon c hc J a q s hs x).trans
     ((add_le_add hfirst hmodel).trans_eq (by ring))
 
-
 theorem backwardForwardErrorJet_eventually_control
     (epsilon : ℝ) (hepsilon : 0 < epsilon)
     (J : ℕ → ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel)
@@ -91,4 +88,4 @@ theorem backwardForwardErrorJet_eventually_control
   intro q hq
   exact hcoeff_i q (Finset.mem_range.mpr (by dsimp only [order]; omega))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

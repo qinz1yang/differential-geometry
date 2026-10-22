@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
 
-/-!
-# SF4(b): a translation shifting a metric segment (producer for LFR23's torus exclusion)
-
-On a complete flat orientable surface, for a metric segment `γ` of length `2s` there is an isometry
-`τ` with `τ (γ 0) = γ s` and `τ (γ s) = γ (2s)` (`flat_exists_isometryEquiv_shift_segment`, and the
-`dist` form `flat_exists_isometryEquiv_shift_segment_dist` for a metric space carrier). This is the
-hypothesis of W4-F7c's `false_of_translation_of_lt` (`Collapse/FiniteSurface/TranslationExclusion.lean`).
-
-Proof: lift `γ s` to `a` with `‖a‖ = s` (Hopf–Rinow at `p = γ 0`), let `τ` be the translation by `a`;
-lift `τ⁻¹ (γ 2s)` to `b` with `‖b‖ = s`. Then `exp_p (a + b) = γ (2s)` and `exp_p` is `1`-Lipschitz,
-so `2s ≤ ‖a + b‖ ≤ ‖a‖ + ‖b‖ = 2s`; strict convexity forces `b = a`, so `τ (γ s) = exp_p (2a) = γ (2s)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +26,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- SF4(b), producer: on a complete flat orientable surface a metric segment of length `2s` is
-shifted by `s` by an isometry. -/
 theorem flat_exists_isometryEquiv_shift_segment (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -99,7 +84,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- SF4(b), producer, `dist` form (the shape of `false_of_translation_of_lt`). -/
 theorem flat_exists_isometryEquiv_shift_segment_dist (hdim : Module.finrank ℝ E = 2)
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

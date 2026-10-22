@@ -4,42 +4,20 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-/-!
-# A product chart of a circle stage is a local trivialization (lane S-BD2d, suffix `_OBDd`)
-
-Lane O-BD1 (by S-BD2d), group G9, kernel. For a stage `Q : StageProj74 W 2` (smooth submersion
-`q : parent → Base`) and a base point `b`, a smooth embedding `φ : ℝ² × S¹ → W` onto the WHOLE
-`q`-preimage of the image of an injective `σ' : ℝ² → Base` with `q (φ (x, z)) = σ' x` is a local
-trivialization of `q`: neither the manifold structure of the base nor the base inclusion enters.
-
-* `exists_stageTrivialization_of_chart_OBDd`: `σ'` is `q ∘ φ ∘ (·, z₀)`, hence smooth; the
-  composite `q ∘ φ = σ' ∘ fst` of two submersive maps and the bijective differential of the
-  full-dimensional embedding `φ` make `dσ'` surjective, hence an isomorphism; `σ'` is a
-  diffeomorphism onto the open set `N = range σ'`; the two smooth embeddings
-  `φ ∘ (σ'⁻¹ × id) : N × S¹ → parent` and the inclusion `q⁻¹(N) → parent` have the same range, so
-  `IsSmoothEmbedding.diffeomorphOfRangeEq` gives the diffeomorphism `q⁻¹(N) ≃ₘ N × S¹` over `N`
-  (no interior atlas, whatever the carrier's boundary);
-* `exists_circleCutTriv_of_charts_OBDd`: from such charts at every base point, the four
-  trivialization fields of `CircleCutFacts74` over ANY open set `V` of the base (the restriction
-  kit `CircleBundle.stageTrivialization_JN74` applied to the circle bundle with `cbase = ∅`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- **A product chart of a circle stage is a local trivialization over the image of its base
-parametrization.** -/
 theorem exists_stageTrivialization_of_chart_OBDd {W : CompactCarrier.{u}} (Q : StageProj74 W 2)
     (σ' : ℝ² → Q.Base) (φ : ℝ² × Circle → W.Carrier) (hσinj : Injective σ')
     (hφ : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) W.model ∞ φ)
@@ -128,10 +106,6 @@ theorem exists_stageTrivialization_of_chart_OBDd {W : CompactCarrier.{u}} (Q : S
   rw [h2]
   exact (hΨ' (E.symm x).1).symm
 
-/-- **The four trivialization fields of `CircleCutFacts74` over ANY open set `V` of the base**, from
-local trivializations of the stage's projection over a neighbourhood of every base point (the
-restriction kit of `CircleBundle.stageTrivialization_JN74` applied to the circle bundle with
-`cbase = ∅` that has the stage as its underlying stage). -/
 theorem exists_circleCutTriv_of_charts_OBDd {W : CompactCarrier.{u}} (Q : StageProj74 W 2)
     (htriv : ∀ b : Q.Base, ∃ N : TopologicalSpace.Opens Q.Base, b ∈ N ∧
       ∃ T : (TopologicalSpace.Opens.comap Q.proj N)
@@ -158,4 +132,4 @@ theorem exists_circleCutTriv_of_charts_OBDd {W : CompactCarrier.{u}} (Q : StageP
   exact ⟨R.stageNeighborhood_JN74 V, R.mem_stageNeighborhood_JN74 V,
     R.stageTrivialization_JN74 V, R.stageProjection_trivialization_JN74 V⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

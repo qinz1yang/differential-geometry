@@ -23,24 +23,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualZeroConstantComparison (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualZeroConstantComparison.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -62,28 +51,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
   {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ_TCP03Z_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ_TCP03Z_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ_TCP03Z_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP03, zero block saturation.** At `x ∈ D_i` in the closed shell of the zero ball at `k`
-(radius `R`, `Λz ≤ R/ρ(i)`, `0 < ζ ≤ 1/1000`, `β₂ ≤ 1/1000`), with (TR0)
-`‖ρ(i)⁻¹(d(k, z) − d(k, i)) e₀ − A₀ u_i(z)‖ < E₀` on `B(i, 1000ρ(i))`, some `g`-unit `w₀` has
-`R dη₀(w₀) ≥ 1 − ε` and `(A₀(ρ(i) dη_i(w₀)))₀ ≥ 1 − ε`, `ε = γ + ζ + E₀ + β₂`. -/
 theorem zero_component_saturation_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
@@ -128,13 +110,11 @@ theorem zero_component_saturation_KA5_BAUGP
   have hq : 1 / (400 + 3 * β 2) ≤ ρ i / dist x y := by
     rw [div_le_div_iff₀ (by linarith) hdpos]
     linarith
-  -- reference side
   obtain ⟨r₁, hr₁, hc₁⟩ := reference_component_vector_KA4 hξ1 hlift hT
   have href : 1 - (γ + 0 + β 2) ≤
       A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w₀) 0 := by
     rw [hin]
     exact saturation_scalar_KA4 hq hβ0 hβ le_rfl zero_le_one (by linarith) hc₁
-  -- own side
   have hown0 := zero_adapted_test_phys_KA5_BAUGP P hk h1 h2 hri hΛi hζ (by linarith)
     (by nlinarith) w₀ hw₀ hgy
   have hg := zero_gain_KA5 A hA hAξ (hTR y (by linarith)) (hTR x (by linarith)) hlift
@@ -147,11 +127,6 @@ theorem zero_component_saturation_KA5_BAUGP
   have hown := saturation_scalar_KA4 hq hβ0 hβ hE0 hE hg hown0.le
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
-/-- **TCP03, zero derivative clause** (FC15 with `k = 1` on the normalized tangent space of
-`ρ(i)⁻² g`): under the hypotheses of `zero_component_saturation_KA5_BAUGP`, with `ε = γ + ζ + E₀ +
-β₂`,
-every tangent vector `w` at `x` has
-`‖s₀ dη₀(w) e₀ − A₀ dη_i(w)‖ ≤ 2√(4ε + ε²) · √(ρ(i)⁻² g(w, w))`, `s₀ = R/ρ(i)`. -/
 theorem zero_derivative_comparison_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
@@ -285,8 +260,6 @@ theorem zero_derivative_comparison_KA5_BAUGP
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hRz (Real.sqrt_nonneg _))
 
-/-- **LC67's centred difference-Lipschitz error** of the radial coordinate (`radial_spec`, constant
-`εr`), in reference units `r`: `|(R/r)(η₀ x − η₀ y) − r⁻¹(d(k, x) − d(k, y))| ≤ εr r⁻¹ d(x, y)`. -/
 theorem zero_value_lc67_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {r : ℝ} (hr : 0 < r) (x y : X) :
@@ -325,9 +298,6 @@ theorem zero_value_lc67_KA5_BAUGP
         mul_le_mul_of_nonneg_left h hlam.le
     _ = εr * (r⁻¹ * dist x y) := by field_simp
 
-/-- **TCP03, zero value clause**: `‖s₀(η₀ x − η₀ i) e₀ − A₀ η_i(x)‖ < εr ρ(i)⁻¹ d(x, i) + E₀ + γ`
-from LC67's centred error, (TR0) at `x` and the circle adaptation error
-(`λ₀(a) = A₀a + s₀η₀(p_i)`). -/
 theorem zero_value_comparison_KA5_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (hγ : 0 ≤ γ) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈
@@ -384,16 +354,6 @@ theorem zero_value_comparison_KA5_BAUGP
         gcongr; exact norm_add_le _ _
     _ < εr * ((ρ i)⁻¹ * dist x i) + E₀ + γ := by linarith only [hn1, hTR, h3]
 
-/-- **TCP03 (zero block)** (`lem:fibration-first-constant-comparison`, B:5370, B:5383) on
-`LocalChartPacketsZ … ζ Λz`: for an early `0 < θ < 1` (and `ν`, `3ν ≤ β₃ < 1`) there are an early
-`σ`, an early circle quality bound `η₂`, an early adaptation bound `γ₀` and a zero quality bound
-`η₁` (all independent of `Δ`) such that, with the zero ranges (`0 ≤ Λ`, `1 ≤ Δ`, `LΛ < 10⁻⁵`,
-`e < 1/40`, `T ≥ 1600L`), `3β₂ ≤ σ`, `β₂ ≤ η₂`, `γ ≤ γ₀`, `β₁ ≤ η₁`, the zero adapted quality
-`0 < ζ ≤ θ²/1000`, the radial difference-Lipschitz constant `εr ≤ θ/100`, `20Λz ≤ T` and
-`σ⁻¹ ≤ Lmax`: at every circle centre `i`, every zero ball (centre `k`, radius `R`) whose support
-meets `D_i` has ONE unit row `A₀ : ℝ² → ℝ¹` with TCP02's (TR0) at accuracy `θ²/2000` on
-`B(i, 1000ρ(i))` and (TC) on `D_i` for `λ₀(a) = A₀a + s₀η₀(p_i)`, `s₀ = R/ρ(i)`: value `≤ θ/2`
-and differential `≤ (θ/2)|w|` in the norm of `ρ(i)⁻² g`. -/
 theorem tcp03_zero_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -467,6 +427,5 @@ theorem tcp03_zero_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
       have := Real.sqrt_le_sqrt this
       linarith only [this]
     exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hbud) (Real.sqrt_nonneg _))
-
 
 end DifferentialGeometry.Geometry.Collapse

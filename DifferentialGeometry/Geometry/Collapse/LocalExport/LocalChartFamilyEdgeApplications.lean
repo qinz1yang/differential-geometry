@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
 
-/-!
-# The edge link of the local chart family (packet (iv) consumers)
-
-* `LocalChartFamilyE.edge_coord_sub_Qn_fst`: at normalized scale, the chart coordinate is within
-  `μΔ ≤ Δ/100` of the first coordinate of the chart's recorded coarse-border composite `Q_j = Qn`
-  on `B(j, 100Δ)` (`EdgeChart.value` and `EdgeChart.Qn_fst`).
-* `LocalChartFamilyE.exists_edge_link`: the same link in the physical form of chapter 14's FC17/FC18
-  rows (`ActualEdgeSupportRows.lean`): a plane map `Q` (the composite `Q_j` with its second coordinate
-  truncated at `0`, equal to `Q_j` on `B(j, 200Δ)`) with `Q(j) = 0`, `Q₂ ≥ 0`, distortion `≤ τΔ`
-  against `ρ(j)⁻¹ d` on `B(j, 200Δρ(j))`, the closed weak edge set at height `< Δ/10` on
-  `B(j, 120Δρ(j))`, and `|η_j − Q₁| ≤ Δ/100` on `B(j, 100Δρ(j))` for `η_j = L.edge.coord j`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,7 +29,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-/-- **The edge link at normalized scale.** -/
 theorem edge_coord_sub_Qn_fst
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) {j : X} (hj : j ∈ L.edge.centres) :
@@ -74,7 +60,6 @@ theorem edge_coord_sub_Qn_fst
   have hμΔ : μ * Δ ≤ Δ / 100 := by nlinarith
   linarith
 
-/-- **The edge link in the physical form of FC17/FC18.** -/
 theorem exists_edge_link
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ < 1 / 10) {j : X} (hj : j ∈ L.edge.centres) :

@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Connection.ModelNorm
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -185,7 +185,6 @@ theorem curvatureOperatorImageAnnihilatorAt_eq_and_inner_eq_of_constant_rank
       (contMDiff_id : ContMDiff I I ∞ (fun y : M => y)).clm_bundle_id)
     (fun _ _ _ => rfl) hR q hrank s hs t ht x
 
-
 omit [I.Boundaryless] in
 private theorem tensor04StdAt_continuousAt_of_solution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -290,4 +289,4 @@ theorem curvatureOperatorImageAnnihilatorAt_eq_and_inner_eq_of_rank_one_on_inter
     intro v hv w
     exact (hinner v (heq.symm ▸ hv) w).symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

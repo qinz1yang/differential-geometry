@@ -9,13 +9,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Function MeasureTheory Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped BigOperators ContDiff Manifold Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -423,6 +423,6 @@ theorem exists_lRegAction_join_lt_on_carrier
   · exact (hdeltab n).trans (heqTail ⟨hcb.le, le_rfl⟩)
   · simpa only [hAction] using hn
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

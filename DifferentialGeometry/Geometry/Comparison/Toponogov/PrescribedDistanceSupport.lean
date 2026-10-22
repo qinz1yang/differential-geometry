@@ -21,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
 theorem curveVelocity_affine
     (γ : ℝ → M) (c d t : ℝ)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ (c * t + d)) :

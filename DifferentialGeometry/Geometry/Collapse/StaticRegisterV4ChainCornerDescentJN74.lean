@@ -1,31 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHorizontalDisksJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerDescentJN74
 
-/-!
-# Draft 74, the corner descent at `D_R`: `T − 4Δ` is constant on the circle fibres
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G19 (suffix `_JN74`). On the produced stage geometry
-`P = S.closedStagesAt_OCL B hT hεr A zero` and any rows `Rw : StageCutRows74 P.A P.cut`:
-
-* `zero_ratio_fibreConst_JN74`: the ratio of a zero domain is a function of `E` on its
-  neighbourhood (`ZeroLink_LND74`: `ratio = u_k(E)/v_k(E) − 2/5`): the face function of a ZERO face
-  is constant on the `q₀`-fibres (the input `hconstH` of `cornerDescent_ofFibreConst_JN74` for zero
-  labels; slim labels need the clause of HANDOVER ADDENDUM 3);
-* `cornerT_fibreConst_at_JN74`: two points `x, y` of the circle domain inside the edge source on
-  the same `q₀`-fibre have the same `cornerT` (`T = A/s` is determined by `E`, and `q₀ = E`):
-  the input `hconstT` of `cornerDescent_ofFibreConst_JN74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,7 +29,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **`cornerT` is constant on the `q₀`-fibres** (inside the edge source). -/
 theorem cornerT_fibreConst_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -86,7 +70,6 @@ theorem cornerT_fibreConst_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smoot
     exact hTT
   exact sub_left_inj.2 hHx
 
-/-- **The ratio of a zero domain is a function of `E` near the zero domain** (`ZeroLink_LND74`). -/
 theorem zero_ratio_fibreConst_JN74 (zero : ZSP02SmoothExit74 S) (i : Fin zero.rows.count)
     {x y : W.Carrier} (hx : x ∈ (zero.rows.near i : Set W.Carrier))
     (hy : y ∈ (zero.rows.near i : Set W.Carrier))

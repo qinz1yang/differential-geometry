@@ -1,34 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPunctured
 
-/-!
-# The two-cone fold through the charts of a block
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.1,
-tier T1, with review 21 §4.1–§4.2). Let `C` be charts of a block with `d.k = 3`, all fillings at
-inner holes, two fillings `m₁` (centre `3/2`) and `m₂` (centre `-3/2`) exhausting the fillings, and
-let `D` be a fold datum for a shape with `θ₁ = π/p₁`, `θ₂ = π/p₂`, `pᵢ` the orders of the
-fillings. The fold `foldMap : ModelCoordinates → W.pieceInterior ⊤` is the tube chart of `m₁`
-composed with `tubeOne` on the cone disc about `v₁` (and its mirror), the tube chart of `m₂`
-composed with `tubeTwo` on the cone disc about `v₂`, and the punctured chart composed with the
-base lifts `liftT`, `liftS` on the main piece and its mirror. By the overlap identities of
-`Seifert/FilledPantsGeometryOverlap` it equals each of these formulas on the whole corresponding
-open piece (`foldMap_of_main`, `foldMap_of_mirrorMain`, ...), so it is a local diffeomorphism on
-the open domain `foldDomain` (`isLocalDiffeomorphAt_foldMap`), and it is onto the interior
-(`surjective_foldMap`: product and collar points from the doubled triangle via A4Q's
-`foldExt_surjOn`, central fibres from the cone vertices).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -112,7 +94,6 @@ theorem mem_puncturedDomain_of (hc₁ : C.tubeCentre m₁ = ((3 / 2 : ℝ) : ℂ
         push_cast; rw [sub_neg_eq_add]; push Not at h; exact h
       linarith [C.half_lt_collarRadius (hp m₂)]
     · rw [hc₂]; push_cast; exact h2
-
 
 section Map
 
@@ -494,4 +475,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

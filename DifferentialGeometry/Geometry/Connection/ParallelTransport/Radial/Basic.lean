@@ -15,7 +15,6 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDeriv
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
 import Mathlib.Geometry.Manifold.BumpFunction
 
-
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
@@ -794,7 +793,6 @@ theorem radialParallelTransportSection_rescale (g : SmoothRiemannianMetric I M) 
   exact hsec
 
 end RadialParallelTransport
-
 
 section RadialTransportSection
 
@@ -2239,7 +2237,6 @@ theorem radialTransportSection_nabla2_center_zero
   have hW'0 : (LeviCivita (I := I) g).toFun W' p w = 0 :=
     (smul_eq_zero.mp hc0).resolve_left hc_ne
   simpa [hW', hσ, coordExtensionTangent_self] using hW'0
-
 
 end SecondOrderFlatness
 

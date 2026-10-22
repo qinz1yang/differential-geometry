@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
 
-/-!
-# Consumer of FDC03's circle bundle (G6): the final closed family
-
-Lane S-EDP-FDC2, group G6. `gaf07_circle_bundle_C14Z_EFE`: on the final closed family
-`LocalChartPacketsC14Z`, for every enhanced chain with (JA), the clauses of the rows' `CircleBundle`
-over the abstract base `W₁ ∩ R₁` (the manifold structure of the adapter
-`Gaf02Bases.toSmoothStageBases74` applied to the chain's own BASES object `bases_BAS`): smooth,
-submersion, proper, onto, and the local trivializations with the circle as fibre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,8 +24,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainEJA
 
-/-- **FDC03's circle bundle on the final closed family** (the clauses of `CircleBundle` over
-`W₁ ∩ R₁`, the abstract smooth base of the chain's own bases object). -/
 theorem gaf07_circle_bundle_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (PZ : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}

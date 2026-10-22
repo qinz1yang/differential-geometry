@@ -9,7 +9,7 @@ open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeome
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology InnerProductSpace
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem radialBilinearField_gram (a : ℝ → ℝ) {x : E3} (hx : x ≠ 0) (u v : E3) :
@@ -183,4 +183,4 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
   dsimp only [c]
   field_simp [hG, hQ.ne', hη.ne']
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbeddedOBD
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
-/-!
-# The rim base is smooth (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G11a (hlift, `JunctionRimFacts74.rimBase_smooth`).
-For the produced stages with embedded base inclusions (G7f), every map `rimBase` with
-`rim c = fibre (rimBase c)` on `C₂` is smooth on `C₂`:
-
-* `contMDiffAt_invFun_comp_OBD`: a map into a manifold that is smooth after composition with a
-  smooth embedding `σ` and takes values in the range of `σ` near `x₀` is smooth at `x₀` (through
-  `Function.invFun σ`; `ContMDiffAt.iff_comp_isImmersionAt`);
-* `isSmoothEmbedding_of_fderiv_inj_OBD`: a smooth topological embedding of finite-dimensional
-  vector spaces with injective differentials is a smooth embedding;
-* `rimBase_contMDiffOn_OBD`: the rim point section `x ↦ φ(x, w₁)` of the disk chart at the point,
-  `κ = σ⁻¹ ∘ ι_edge` (smooth through the chart embedding `σ`), and `ι_circle⁻¹ ∘ f₀ ∘ section ∘ κ`
-  (smooth through the embedding `ι_circle`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -52,8 +35,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-
-/-- A smooth map into a manifold factors smoothly through a smooth embedding (local form). -/
 theorem contMDiffAt_invFun_comp_OBD {𝕜 : Type*} [RCLike 𝕜] {EM EY EZ : Type*}
     [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] [NormedAddCommGroup EY] [NormedSpace 𝕜 EY]
     [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ] {HM HY HZ : Type*} [TopologicalSpace HM]
@@ -73,7 +54,6 @@ theorem contMDiffAt_invFun_comp_OBD {𝕜 : Type*} [RCLike 𝕜] {EM EY EZ : Typ
   exact (ContMDiffAt.iff_comp_isImmersionAt (hσ.isImmersion.isImmersionAt _)).2
     ⟨hcont, hf.congr_of_eventuallyEq heq⟩
 
-/-- A smooth injective-differential embedding of finite-dimensional vector spaces. -/
 theorem isSmoothEmbedding_of_fderiv_inj_OBD {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {σ : E → F} (hs : ContDiff ℝ ∞ σ) (he : IsEmbedding σ)
@@ -102,7 +82,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc)
 
 include C in
-/-- A point of the level `≤ 4Δ` over the edge base lies in the edge parent. -/
 theorem edge_parent_of_OBD {y : W.Carrier}
     (hy : C.toChain.stageMap 1 y ∈ P.ιedge '' ((P.cut.edgeBaseOpen : Set P.edge.Base)))
     (hT : C.toChain.heightRatio y ≤ 4 * Δ) : y ∈ P.edge.parent := by
@@ -117,7 +96,6 @@ theorem edge_parent_of_OBD {y : W.Carrier}
   exact hS.1
 
 include C in
-/-- A point over the circle base lies in the circle parent. -/
 theorem circle_parent_of_OBD {y : W.Carrier}
     (hy : C.toChain.stageMap 0 y ∈ range P.ιcircle) : y ∈ P.circle.parent := by
   obtain ⟨b, hb⟩ := hy
@@ -128,7 +106,6 @@ theorem circle_parent_of_OBD {y : W.Carrier}
   exact hS
 
 include C in
-/-- The circle base is the range of `ι_circle`. -/
 theorem base_zero_subset_range_OBD : dec.bases.base 0 ⊆ range P.ιcircle := by
   intro z hz
   rw [← dec.bases.image_eq 0] at hz
@@ -139,7 +116,6 @@ theorem base_zero_subset_range_OBD : dec.bases.base 0 ⊆ range P.ιcircle := by
   exact ⟨P.circle.proj ⟨p, hpar⟩, P.circle_ident.proj_eq ⟨p, hpar⟩⟩
 
 include C in
-/-- The rim of the restricted edge bundle as a set of `W`. -/
 theorem edgeRim_set_OBD (F : EdgeCutFacts74 P.stageGeometry P.cut) (c' : P.cut.edgeBaseOpen) :
     (edgeBundle74 P.stageGeometry P.cut F).rim c' =
       {y | C.toChain.stageMap 1 y = P.ιedge c'.1 ∧
@@ -156,7 +132,6 @@ theorem edgeRim_set_OBD (F : EdgeCutFacts74 P.stageGeometry P.cut) (c' : P.cut.e
   simp
 
 include C in
-/-- The circle fibre of the restricted circle bundle as a set of `W`. -/
 theorem circleFibre_set_OBD (G : CircleCutFacts74 P.stageGeometry P.cut)
     (b' : P.cut.circleBaseOpen) :
     (circleBundle74 P.stageGeometry P.cut G).fibre b' =
@@ -169,9 +144,6 @@ theorem circleFibre_set_OBD (G : CircleCutFacts74 P.stageGeometry P.cut)
   simp
 
 include C in
-/-- **The rim base is smooth on `C₂`** (`rimBase_smooth` of `JunctionRimFacts74`): every map
-`rimBase` of the edge base into the circle base with `rim c = fibre (rimBase c)` on `C₂` is smooth
-on `C₂`. -/
 theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     (F : EdgeCutFacts74 P.stageGeometry P.cut) (G : CircleCutFacts74 P.stageGeometry P.cut)
     (hιe : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
@@ -196,7 +168,6 @@ theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain de
       (Fin S.packet.cusp.count)) ∞ σ := isSmoothEmbedding_of_fderiv_inj_OBD hσs hσe hσi
   have : Nonempty P.circle.Base := ⟨(rimBase c₀).1⟩
   let w₁ : ClosedCell 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  -- the rim point section
   have hsecS : ∀ x, φ (x, w₁) ∈ dec.bases.source 1 := by
     intro x
     exact (hrange.subset (mem_range_self (x, w₁))).1
@@ -214,7 +185,6 @@ theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain de
       (Fin S.packet.cusp.count)) ∞ secMap :=
     (C.contMDiff_stageMap_OBD 0).comp
       (hφ.contMDiff.comp (contMDiff_id.prodMk contMDiff_const))
-  -- the chart coordinate of the edge base near `c₀`
   let ιV : P.cut.edgeBaseOpen → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
     fun c' => P.ιedge c'.1
   have hιV : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
@@ -241,7 +211,6 @@ theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain de
     fun c' => Function.invFun P.ιcircle (secMap (coord c'))
   have hR : ContMDiffAt (𝓡 1) (𝓡 2) ∞ liftMap c₀ :=
     contMDiffAt_invFun_comp_OBD hιc hĜ hev2
-  -- agreement with `rimBase` on `C₂` near `c₀`
   have hagree : ∀ᶠ c' in 𝓝[rimSet] c₀,
       liftMap c' = (rimBase c').1 := by
     filter_upwards [self_mem_nhdsWithin, hN.filter_mono nhdsWithin_le_nhds]

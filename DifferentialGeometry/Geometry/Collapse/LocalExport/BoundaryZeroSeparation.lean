@@ -4,21 +4,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
 
-/-!
-# Selected zero balls avoid the actual cusp collars
-
-The same packet height is used at every point of a selected ball. Curvature pinching bounds
-its radius, and first exit gives the whole-ball band needed for BCP02. Selection only requires
-the ball to meet rank zero. Its centre is not assumed rank zero, and the sequence index is
-chosen after the finite upper factor.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 

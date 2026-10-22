@@ -12,8 +12,6 @@ variable {𝕜 E F H K : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [TopologicalSpace H] [TopologicalSpace K]
 
-
-
 def modelLinearHomeomorphDiffeomorph
     (I : ModelWithCorners 𝕜 E H) (J : ModelWithCorners 𝕜 F K)
     (e : H ≃ₜ K) (L : E ≃L[𝕜] F) (hc : ∀ x, J (e x) = L (I x)) :

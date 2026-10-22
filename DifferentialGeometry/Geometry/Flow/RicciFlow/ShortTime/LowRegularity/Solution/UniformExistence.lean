@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 
@@ -33,6 +33,6 @@ structure HasUniformLowRegularityEnergyGate
       MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
     HasEnergyLadderAbsorptionConstants (I := I) (M := M) g K.top K.rad
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

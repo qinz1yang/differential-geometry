@@ -1,31 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
-/-!
-# Matching two families of boundary tori, and elementary presentations with given ports
-
-Lane BR, tier R6, first step (review 26 §2.2). Two families of boundary tori of one compact carrier
-that both exhaust its boundary are the same tori: there is a bijection `σ` of their indices and
-torus diffeomorphisms `ψ` with `B₀.collar i (t, 0) = B₁.collar (σ i) (ψ i t, 0)`
-(`exists_boundaryTori_match`); each torus of one family is connected, the tori of the other are
-closed and pairwise disjoint, so each lies in exactly one torus of the other family, and the two
-inclusions give the diffeomorphism. Hence an elementary presentation of a compact carrier can be
-moved, by an orientation-preserving diffeomorphism straightening the collars (CS2's
-`exists_transport_subCollar`), to one whose external collars are those of any exhausting family
-`P`, up to the bijection `σ` and torus diffeomorphisms, on a sub-collar
-(`exists_elementary_subCollar_of_boundaryTori`). `reindexBoundaryTori` renumbers a family along an
-equivalence.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 def reindexBoundaryTori {C : CompactCarrier.{u}} {n m : ℕ} (B : BoundaryTori C m)
     (σ : Fin n ≃ Fin m) : BoundaryTori C n where
@@ -159,4 +143,4 @@ theorem exists_elementary_subCollar_of_boundaryTori {C : CompactCarrier.{u}} {m 
     (fun i t => h₀ i t)
   exact ⟨E.transport Φ hΦ, σ, ψ, δ, hδ, fun l p hp hlt => hagree l p hp hlt⟩
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

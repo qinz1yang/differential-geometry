@@ -84,13 +84,10 @@ private theorem IsWeaklyMonotoneOnce.surjective_and_connected_fibers
       rw [← heq]
       exact hconnected (-θ)
 
-/-- A weakly monotone circle phase of either signed degree one is surjective. -/
 theorem IsWeaklyMonotoneOnce.surjective
     {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ) : Surjective σ :=
   hσ.surjective_and_connected_fibers.1
 
-/-- Every fiber of the same weakly monotone phase is connected, including plateau
-fibers and either signed orientation. -/
 theorem IsWeaklyMonotoneOnce.isConnected_fiber
     {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ) (θ : loopCircle) :
     IsConnected (σ ⁻¹' {θ}) :=

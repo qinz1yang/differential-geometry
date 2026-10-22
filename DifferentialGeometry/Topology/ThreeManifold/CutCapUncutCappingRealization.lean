@@ -418,7 +418,6 @@ theorem exists_core_presentation_eq_inr_component_of_isEmpty_index [IsEmpty E.tu
   exact ⟨x, d, hd, hxd, (ClosedOrientedManifold.mem_componentSet M _ _).mpr rfl,
     E.exists_cutIndices_eq_empty_of_isEmpty_index _⟩
 
-
 theorem isPoincareStandard_discardedComponent_of_cutIndices_eq_empty
     (C : ConnectedComponents M.Carrier) (hC : E.cutIndices C = ∅)
     (x : E.tubes.core) (hx : x ∈ E.coreComponentSet C)
@@ -429,7 +428,6 @@ theorem isPoincareStandard_discardedComponent_of_cutIndices_eq_empty
   obtain ⟨e⟩ := E.uncutCappingRealization C hC x hx
   obtain ⟨f⟩ := E.cappedDiscardedPresentationRealization x d hd
   exact isPoincareStandard_of_diffeomorph (e.val.trans f.val).symm hstd
-
 
 end SphericalCutCapTransition
 

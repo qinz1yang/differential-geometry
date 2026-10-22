@@ -1,14 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.PullbackGeodesics
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffelApplications
 
-/-!
-# Consumer of the LC50 binding kernel: moving chart transitions
-
-Euclidean metrics on both sides, chart transitions `ψ i = (· + a i)` with `a i → 0`, source geodesics
-`t ↦ p i + t • v i`. `tendstoUniformlyOn_of_pullback_geodesics` gives the convergence of the pushed-forward
-lines and velocities to `t ↦ pInf + t • vInf` and `vInf`.
--/
-
 set_option autoImplicit false
 
 noncomputable section

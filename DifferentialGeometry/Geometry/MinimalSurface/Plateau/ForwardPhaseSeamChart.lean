@@ -85,9 +85,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-/-- A regular parametrized trace prevents the differential of the same conformal
-map from vanishing. The source curve can be the unit circle lift or its radial
-scaling; its derivative need not be computed explicitly. -/
 private theorem injective_mfderiv_of_regular_curve_trace
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Q : ℂ → M} {N : Set ℂ}
     (hN : IsOpen N) (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q N)
@@ -141,9 +138,6 @@ private theorem injective_mfderiv_of_regular_curve_trace
   have hγnonzero : Dγ 1 ≠ 0 := hγ.immersed (φ t₀)
   exact (smul_ne_zero (ne_of_gt hspeed) hγnonzero) (hscale.symm.trans hDderiv)
 
-/-- Finite-dimensional rank persists on an open neighborhood within the actual
-smooth domain. This is the open-subtype argument from ReplacementSeamChart,
-with an arbitrary open domain in place of the original unit disk. -/
 private theorem exists_open_rank_neighborhood
     {Q : ℂ → M} {N : Set ℂ} (hN : IsOpen N)
     (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q N)
@@ -178,7 +172,6 @@ private theorem exists_open_rank_neighborhood
   rw [DifferentialGeometry.mfderiv_restrict_open] at hd
   exact hd
 
-
 end RankHelpers
 
 private theorem forward_chart_bijective_fderiv
@@ -212,9 +205,6 @@ private theorem forward_sheet_injective_mfderivWithin
   exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψ z)).symm.injective.comp
     (hbij.injective.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).injective)
 
-/-- The literal forward-phase splice has one common regular seam chart at a
-positive-speed point. Its outer sheet retains the supplied forward map. Rank
-of the alternate sheet is derived from its trace and same-metric conformality. -/
 theorem exists_regular_forward_phase_seam_chart
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

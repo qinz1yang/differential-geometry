@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.SelectedZeroSupportRows
 
-/-!
-# Consumers of the FC09 / FC13 selected-zero-ball rows
-
-* `fc13_radial_contMDiffOn_test_ball`: on a manifold with a distance, a radial function of a
-  maximal doubling zero ball, smooth on the open shell and with FC13's value error on a support
-  meeting `D = B(p, L ρ p)`, is smooth on `D` (FC13 conclusion + its "in particular" clause).
-* `fc09_selected_points_unit_interval`: on the compact interval `[0, 1]` with constant scale, LC64's
-  selection has at most one centre in every unit ball (FC09 with the point supports `{i}`).
--/
-
 set_option autoImplicit false
 
 open Set Metric
 open scoped Manifold ContDiff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- FC13 with its smoothness clause, on a manifold with a distance. -/
 theorem fc13_radial_contMDiffOn_test_ball {X : Type*} [MetricSpace X] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [ChartedSpace H X] {n : WithTop ℕ∞}
@@ -35,8 +24,6 @@ theorem fc13_radial_contMDiffOn_test_ball {X : Type*} [MetricSpace X] {E : Type*
     he herror hvalue hmeet
   exact ⟨hratio, fc13_contMDiffOn_of_shell hshell hsmooth⟩
 
-/-- FC09 on `[0, 1]`: LC64's selection with radius `2000` and scale `1` has at most one centre in
-every unit ball. -/
 theorem fc09_selected_points_unit_interval :
     ∃ J : Set (Icc (0 : ℝ) 1), J.Finite ∧
       ∀ p : Icc (0 : ℝ) 1,
@@ -52,4 +39,4 @@ theorem fc09_selected_points_unit_interval :
       exact mem_closedBall_self (by norm_num))
   simpa only [mul_one] using h
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

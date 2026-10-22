@@ -430,7 +430,6 @@ private theorem dualAlternatingConst_exactAt_two :
         simp [show Even 2 by exact ⟨1, by norm_num⟩]]
     rfl)
 
-
 theorem isZero_singularCohomology_punit_two :
     IsZero (singularCohomology (TopCat.of PUnit) 2) := by
   have hexact : (singularCochainComplex (TopCat.of PUnit)).ExactAt 2 :=
@@ -459,8 +458,6 @@ noncomputable def sphereTwoSumPUnitCohomologyIsoSphereTwo :
       singularCohomology (TopCat.of SphereTwo) 2 := by
   letI : Inhabited SphereTwo := ⟨sphereTwoBasepoint⟩
   exact singularCohomologySumPUnitTwoIso (TopCat.of SphereTwo)
-
-
 
 noncomputable def sphereTwoCellularCochainComplex :
     CochainComplex (ModuleCat ℤ) ℕ :=

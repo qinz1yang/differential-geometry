@@ -24,10 +24,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
-/-- A lift of the original minimizing disk retains its full weak-Jordan-trace
-Lipschitz comparison law for the metric pulled back by the given immersion.
-Both the lifted disk and lifted boundary loop are tied to the original ones by
-their projection equations. -/
 theorem IsMorreyDisk.minimizesLipschitz_of_immersion_lift
     {g : SmoothRiemannianMetric 𝓘(ℝ, F) N}
     {γ : freeLoop N} {u : C(closedDisk, N)} (hu : IsMorreyDisk g γ u)

@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.VolumeDistortion
 
-/-!
-# Diameter and volume of a curvature-controlled compact flow at positive time
-
-For a Ricci flow `P : FlowTo g₀ τ` on a closed manifold with `T < τ` and `|Rm| ≤ B` on `[0, T]`
-(the part-B output shape of the merged LFR50 design), the metrics on `[0, T]` are uniformly
-equivalent (the Ricci tensor is bounded by `n² B g`, `n = dim M`, and the metric evolves by
-`∂ₜ g = -2 Ric`). Hence an initial diameter bound `d` and an initial total-volume bound `v` give,
-at every `t ∈ [0, T]`,
-
-* `riemannianEDistOf_le_of_flowTo`: diameter `≤ e^{n² B t} (max d 0 + 1)`;
-* `ofReal_le_volume_univ_of_flowTo`: total volume `≥ v e^{-n³ B t}`;
-
-with constants depending only on `n`, `B`, `t`, `d`, `v`. The suppliers are the existing flow
-comparisons `inner_le_exp_mul_inner_of_rmNormSq_le` (`Perelman/Noncollapsing/ForwardTransfer.lean`,
-built on the Ricci quadratic-form bound and the PDE of the solution) and
-`riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le` (`…/VolumeDistortion.lean`), at the scale
-`ρ = 1/√B`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u uE uH
 
@@ -55,7 +36,6 @@ private theorem flowTo_regular (hTτ : T < τ) :
   fun _ ht => ⟨ht.1, lt_trans ht.2 hTτ⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M] in
-/-- `|Rm| ≤ B` in the scale-`ρ = 1/√B` form `ρ⁴ |Rm|² ≤ 1` of the Perelman flow comparisons. -/
 private theorem flowTo_rmNormSq_scaled (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
@@ -71,8 +51,6 @@ private theorem flowTo_rmNormSq_scaled (hB : 0 < B)
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] in
-/-- Uniform equivalence of the metrics on `[0, T]`:
-`g(s₁) ≤ e^{2 n² B |s₁ - s₂|} g(s₂)`. -/
 theorem inner_le_exp_mul_inner_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
@@ -92,8 +70,6 @@ theorem inner_le_exp_mul_inner_of_flowTo (hTτ : T < τ) (hB : 0 < B)
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] in
-/-- **Diameter at positive time.** If `g₀` has diameter `≤ d`, then `g(t)`, `t ∈ [0, T]`, has
-diameter `≤ e^{n² B t} (max d 0 + 1)`. -/
 theorem riemannianEDistOf_le_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
@@ -126,8 +102,6 @@ theorem riemannianEDistOf_le_of_flowTo (hTτ : T < τ) (hB : 0 < B)
   exact hmem.le
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-/-- **Volume at positive time.** If `g₀` has total volume `≥ v`, then `g(t)`, `t ∈ [0, T]`, has
-total volume `≥ v e^{-n³ B t}`. -/
 theorem ofReal_le_volume_univ_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
@@ -161,4 +135,4 @@ theorem ofReal_le_volume_univ_of_flowTo (hTτ : T < τ) (hB : 0 < B)
 
 end Slab
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

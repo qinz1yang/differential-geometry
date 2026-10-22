@@ -7,7 +7,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -83,16 +83,16 @@ theorem not_preconnectedSpace_disjointUnion_sphereThree :
     obtain ⟨b, hb⟩ := hm
     exact Sum.inl_ne_inr hb.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_ne_zero_integralSingularHomology_three_sphereThree,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.not_subsingleton_integralSingularHomology_three_compl_singleton_disjointUnion,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.not_subsingleton_integralHomology_three_compl_singleton_disjointUnion,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.not_forall_subsingleton_integralHomology_three_compl_singleton_disjointUnion,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.not_preconnectedSpace_disjointUnion_sphereThree] do
+  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_ne_zero_integralSingularHomology_three_sphereThree,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.not_subsingleton_integralSingularHomology_three_compl_singleton_disjointUnion,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.not_subsingleton_integralHomology_three_compl_singleton_disjointUnion,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.not_forall_subsingleton_integralHomology_three_compl_singleton_disjointUnion,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.not_preconnectedSpace_disjointUnion_sphereThree] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 theorem exists_decaying_commonProfile_sq_mul_lt
     {b : ℕ → ℝ} (hb : ∀ n, 0 < b n)
@@ -57,4 +57,4 @@ theorem exists_decaying_commonProfile_sq_mul_lt
         div_le_div_of_nonneg_left (hr _ h2u).le (by positivity)
           (add_le_add huN.le (le_refl (1 : ℝ)))
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

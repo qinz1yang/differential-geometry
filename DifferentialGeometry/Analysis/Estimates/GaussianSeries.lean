@@ -7,13 +7,11 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis
 
-
 theorem summable_exp_neg_mul_sq (c : ℝ) (hc : 0 < c) :
     Summable (fun k : ℕ ↦ Real.exp (-c * (k : ℝ) ^ 2)) := by
   exact Real.summable_exp_nat_mul_of_ge (c := -c) (neg_lt_zero.mpr hc)
     (f := fun k : ℕ ↦ (k : ℝ) ^ 2) fun k ↦ by
       exact_mod_cast Nat.le_pow (a := k) (b := 2) (by omega)
-
 
 theorem summable_exp_neg_mul_sq_add_mul (c C : ℝ) (hc : 0 < c) :
     Summable (fun k : ℕ ↦ Real.exp (-c * (k : ℝ) ^ 2 + C * (k : ℝ))) := by

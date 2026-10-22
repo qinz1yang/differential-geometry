@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
 import DifferentialGeometry.Geometry.Metric.OpenAtlasGluing
 
-
-
-
-
-
-
-
-
-
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter
@@ -61,7 +51,7 @@ theorem exists_unique_contMDiffMetric_of_pointed_atlas_limits
         (fderiv ℝ ((e a).symm.trans (e d)) u)
         (fderiv ℝ ((e a).symm.trans (e d)) u))
     (o : ∀ i, M i) (p : X) {r ε : ι → ℝ}
-    (A : ∀ i, GC.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
+    (A : ∀ i, DifferentialGeometry.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
     (hε : Tendsto ε l (𝓝 0)) (L : α → E → X)
     (hdom : ∀ a, ∀ᶠ i in l, ∀ w ∈ Metric.closedBall (0 : E) (R a / 4),
       Φ a i w ∈ Metric.closedBall (o i) (r i))

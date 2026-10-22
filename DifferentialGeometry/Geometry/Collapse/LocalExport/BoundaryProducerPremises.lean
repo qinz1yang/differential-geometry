@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtBSTD2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedDataPV3
 
-/-!
-# The ProducerDP premises and the certificate `ValidDPThresholds` (BAUG-C, G8a; D76-2)
-
-D76-2 (review 76 §H): the early package must store, with the CHI record `χ`, a certificate that
-`χ` can call ProducerDP:
-`ValidDPThresholds(ch, χ) : ∀ S, ProducerPremises_χ(S) → S.Separated →
-  Nonempty (DP(S, ch.Γ, ch.Sg, ch.eg))`
-with ProducerDP's full quantifier prefix (`∀ β₂ ∈ (0, 10⁻⁶), ∀ Δ ≥ 1200`, the thresholds read from
-`χ` at `(β₂, Δ)`); `χ` and the certificate are chosen before the register parameters.
-
-* `ProducerPremises_BAUGC χ eg β₂ …` — the union block of `exists_boundaryAugmentedDataP_BAUGC`
-  (ProducerDP v3.1) with the thresholds read from `χ`, as a predicate on the supply's parameters:
-  the fifty-one clauses of the closed CHI block (`BoundaryRegisterOverX_BSTD2.chi_block_BSTD2`),
-  with the graph tolerances HALVED against the DP's `eg` (N76-1: `eg 0 / 2`, `eg 1 / 2 / (20 C†)`),
-  the six register facts the stage tables read besides, and the boundary layer `0 ≤ θ ≤ ϑ₀`
-  (which gives (R1) `16 P_* θ ≤ eg j` once `ϑ₀ ≤ min_j eg j / (16 P_*)`; N76-7 `0 ≤ θ`).
-* `ValidDPThresholds_BAUGC Γ Sg eg χ` — `χ.eg = eg / 2` (the CHI graph errors of the register are
-  the DP's halved ones: the way to read N76-1 off the un-halved `chi_block_BSTD2` without a new
-  register clause) and the certificate proper (named `Prop`, as decided by D76-2).
-* Register consumer `BoundaryRegisterOverX_BSTD2.producerPremises_BAUGC` (every premise from
-  `R.chi_block_BSTD2` and `R.register_block_BSTD2`; only `0 ≤ θ ≤ ϑ₀` of the supply is an input — it
-  is the stored (BA) error `EW.θ`) and `BoundaryRegisterOverX_BSTD2.nonempty_dp_BAUGC` (the
-  certificate applied at the register's supply).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,11 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The producer premises `ProducerPremises_χ`** (D76-2): the numerical premises of
-`exists_boundaryAugmentedDataP_BAUGC` (ProducerDP v3.1) on a supply with the parameters listed,
-the thresholds read from `χ` at `(β₂, Δ)` (`Lc = max (Lc₁, Lc₂)` and `η₀ = min (η₀₁, η₀₂)` enter
-only through their stage-wise use), the graph tolerances halved against the DP's graph errors `eg`
-(N76-1), and `0 ≤ θ ≤ ϑ₀` (N76-7 and (R1)). -/
 def ProducerPremises_BAUGC (χ : BoundaryChainThresholds_BSTD2) (eg : Fin 3 → ℝ) (β₂ : ℝ)
     (β : ℕ → ℝ) (Λ μ τ Δ Lmax e T ε σc γ γc βc b s σs vs ζ εr Λz V θ : ℝ) : Prop :=
   (0 ≤ Λ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
@@ -76,10 +46,6 @@ def ProducerPremises_BAUGC (χ : BoundaryChainThresholds_BSTD2) (eg : Fin 3 → 
   (0 < Δ ∧ 100 * Δ * Λ ≤ 1 / 100 ∧ 0 ≤ V ∧ 0 < β 1 ∧ 0 < b ∧ e ≤ 1 / 10) ∧
   (0 ≤ θ ∧ θ ≤ χ.ϑ₀)
 
-/-- **`ValidDPThresholds(ch, χ)`** (D76-2) at the choice `(Γ, Σ, eg)`: the CHI graph errors are the
-DP's halved errors (`χ.eg = eg / 2`, N76-1) and, with ProducerDP's quantifier prefix, every supply
-meeting `ProducerPremises_χ` and the separated branch carries the augmented data `DP` at
-`(Γ, Σ, eg)`. -/
 def ValidDPThresholds_BAUGC (Γ Sg eg : Fin 3 → ℝ) (χ : BoundaryChainThresholds_BSTD2) : Prop :=
   (∀ j, χ.eg j = eg j / 2) ∧
   ∀ β₂ : ℝ, 0 < β₂ → β₂ < 1 / 1000000 → ∀ Δ : ℝ, 1200 ≤ Δ →
@@ -100,9 +66,6 @@ namespace BoundaryRegisterOverX_BSTD2
 variable {Θ : BoundaryProducerThresholds_BSTD1} {χ : BoundaryChainThresholds_BSTD2}
   {E : BoundaryEarlyOverX_BSTD2 Θ χ} {V : ℝ} (R : BoundaryRegisterOverX_BSTD2 E V)
 
-/-- **Every producer premise at the extended register** (consumer of `chi_block_BSTD2` and
-`register_block_BSTD2`): with the CHI graph errors the halves of the DP's, and the supply's `θ`
-nonnegative and below `ϑ₀`. -/
 theorem producerPremises_BAUGC {eg : Fin 3 → ℝ} (hχeg : ∀ j, χ.eg j = eg j / 2) {θ : ℝ}
     (hθ0 : 0 ≤ θ) (hθ : θ ≤ χ.ϑ₀) :
     ProducerPremises_BAUGC χ eg E.β₂ E.β E.Λ E.μ E.τ E.Δ R.Lmax E.e E.T E.ε E.σc E.γ E.γc E.βc
@@ -114,9 +77,6 @@ theorem producerPremises_BAUGC {eg : Fin 3 → ℝ} (hχeg : ∀ j, χ.eg j = eg
   simpa only [ProducerPremises_BAUGC, and_assoc, hχeg] using
     And.intro R.chi_block_BSTD2 htail
 
-/-- **The certificate at the register's supply** (the consumer of `ValidDPThresholds`): on every
-supply at the extended register's parameters, with `0 ≤ θ ≤ ϑ₀` and the separated branch, the
-augmented data `DP` exist at the certified choice. -/
 theorem nonempty_dp_BAUGC {Γ Sg eg : Fin 3 → ℝ} (hv : ValidDPThresholds_BAUGC Γ Sg eg χ)
     {K : ℕ} {A : ℝ → ℝ} {θ : ℝ} {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
     {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}

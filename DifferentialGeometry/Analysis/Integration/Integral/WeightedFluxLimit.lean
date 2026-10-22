@@ -1,7 +1,6 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 
-
 noncomputable section
 
 namespace MeasureTheory

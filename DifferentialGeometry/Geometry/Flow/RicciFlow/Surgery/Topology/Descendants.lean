@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 namespace DescendantInterior
@@ -117,11 +117,9 @@ namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-
 theorem childCore_nonempty (c : ConnectedComponents Q.Carrier) : Nonempty (E.ChildCore c) := by
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
   exact ⟨⟨x, hx⟩⟩
-
 
 theorem childCore_compact (c : ConnectedComponents Q.Carrier) : CompactSpace (E.ChildCore c) := by
   let := E.core_compact
@@ -135,7 +133,6 @@ theorem childCore_compact (c : ConnectedComponents Q.Carrier) : CompactSpace (E.
   change IsCompact {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c}
   rw [he]
   exact isClosed_connectedComponent.isCompact
-
 
 theorem childCore_connected (c : ConnectedComponents Q.Carrier) : ConnectedSpace (E.ChildCore c) := by
   apply isConnected_iff_connectedSpace.mp
@@ -161,7 +158,6 @@ theorem childCore_isOpen (c : ConnectedComponents Q.Carrier) :
   rw [he]
   exact isOpen_connectedComponent
 
-
 def childCoreOpen (c : ConnectedComponents Q.Carrier) : TopologicalSpace.Opens E.trace.tubes.core :=
   ⟨{x | ConnectedComponents.mk x = E.childCoreComponent c}, E.childCore_isOpen c⟩
 
@@ -169,7 +165,6 @@ def childCoreOpen (c : ConnectedComponents Q.Carrier) : TopologicalSpace.Opens E
     ChartedSpace (EuclideanHalfSpace 3) (E.ChildCore c) :=
   let := E.coreCharts
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 3) (E.childCoreOpen c))
-
 
 theorem childCore_isManifold (c : ConnectedComponents Q.Carrier) :
     let := E.childCoreCharts c
@@ -229,4 +224,4 @@ theorem rfs_actual_descendants (c : ConnectedComponents Q.Carrier) :
     E.childCore_isManifold c, E.childCore_interior_connected c⟩
 
 end SmoothCutCapTransition
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

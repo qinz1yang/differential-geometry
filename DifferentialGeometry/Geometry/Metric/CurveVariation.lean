@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 import DifferentialGeometry.Geometry.Metric.CurveDistance
 import DifferentialGeometry.Analysis.Calculus.Variation.Comparison
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory Filter
@@ -20,13 +13,10 @@ namespace DifferentialGeometry.Geometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
 variable [FiniteDimensional ℝ E] [CompactSpace M] [PreconnectedSpace M]
-
-
 
 theorem riemannianCurveVariation_eq_elength (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0}
@@ -93,7 +83,6 @@ theorem riemannianCurveVariation_eq_elength (g : SmoothRiemannianMetric 𝓘(ℝ
         (eVariationOn_Icc_ne_top_of_lipschitz hγ' a b)).mp hle
   · simp only [riemannianCurveELength, Icc_eq_empty_of_lt (lt_of_not_ge hab),
       eVariationOn.subsingleton γ Set.subsingleton_empty, Measure.restrict_empty, lintegral_zero_measure]
-
 
 theorem riemannianCurveLength_eq_variation (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0}

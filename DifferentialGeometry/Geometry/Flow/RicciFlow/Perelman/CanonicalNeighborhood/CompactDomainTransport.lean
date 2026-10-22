@@ -2,15 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -26,7 +25,6 @@ private theorem compactDomain_isImage (U : CompactDomain M)
     rintro _ ⟨x, hx, rfl⟩
     exact F.map_source' (hU hx)
   rw [inter_eq_right.mpr hU, inter_eq_right.mpr htarget]
-
 
 theorem CompactDomain.image_interior (U : CompactDomain M)
     (F : PartialDiffeomorph I3 I3 M N ∞) (hU : U.carrier ⊆ F.source) :
@@ -107,9 +105,7 @@ theorem CompactDomain.frontier_restrictOpen_carrier (K : CompactDomain M)
   (O.isOpenEmbedding'.isOpenMap.preimage_frontier_eq_frontier_preimage
     O.isOpenEmbedding'.continuous K.carrier).symm
 
-
 variable [T2Space M] [T2Space N]
-
 
 theorem CompactDomain.image_frontier (U : CompactDomain M)
     (F : PartialDiffeomorph I3 I3 M N ∞) (hU : U.carrier ⊆ F.source) :
@@ -131,7 +127,6 @@ theorem CompactDomain.image_frontier (U : CompactDomain M)
   change F '' (F.source ∩ frontier U.carrier) =
     F.target ∩ frontier (F '' U.carrier) at h
   simpa only [inter_eq_right.mpr hs, inter_eq_right.mpr ht] using h
-
 
 def CompactDomain.map (U : CompactDomain M)
     (F : PartialDiffeomorph I3 I3 M N ∞) (hU : U.carrier ⊆ F.source) :
@@ -171,11 +166,10 @@ def CompactDomain.map (U : CompactDomain M)
       exact ((compactDomain_isImage U F hU).symm_apply_mem_iff hz.1).symm.trans
         (hdomain (F.symm z) hz.2)
 
-
 @[simp] theorem CompactDomain.map_carrier (U : CompactDomain M)
     (F : PartialDiffeomorph I3 I3 M N ∞) (hU : U.carrier ⊆ F.source) :
     (U.map F hU).carrier = F '' U.carrier := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

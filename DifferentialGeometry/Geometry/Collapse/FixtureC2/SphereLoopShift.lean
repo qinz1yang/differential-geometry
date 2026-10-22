@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCover
 
-/-!
-# The shifted covering of the sphere loop (S-FIXTURE-C2b, K2, G2 file 1)
-
-`loopCoverS_FXC2 ℓ a (z, t) = (z, (t + a) / ℓ mod 1)`: the covering of `SphereLoop_FXC2` by the
-round cylinder, with the circle coordinate shifted by `a`. Every lemma of `SphereLoopCover` holds
-verbatim with the shift (the derivative is unchanged). Reason for the shift: the base point
-`(z, 0)` of the cylinder is sent to the point `(z, a / ℓ)` of the loop, so the cylinder ball at
-`(z, 0)` serves as the lift of the loop ball at every centre `(z, a / ℓ)` and the volume and the
-curvature constants never depend on `a` or on `ℓ`.
-
-* `loopCoverS_isCoveringMap_FXC2`, `localPull_loopMetricS_FXC2`: the shifted cover is a covering
-  and a local isometry from the cylinder;
-* `loopCoverS_eq_iff_FXC2`: the fibres are `ℓ`-translates;
-* `loopDist_eq_cylS_of_close_FXC2`: exact loop distance of two points with lifts at height
-  difference at most `ℓ / 2`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric

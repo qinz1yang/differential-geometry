@@ -2,35 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
 
-/-!
-# CGP02 (b): the Riemannian block budgets of the actual global map `𝓔⁰`
-
-Blueprint `master207B.tex`, CGP02 (`prop:fibration-actual-global-derivative`, B:3956–4002), the
-block budgets of its proof, on the ACTUAL blocks of CGP01's `𝓔⁰ = cgpGlobalMap L Z`
-(`ActualGlobalBlockMap.lean`), in the physical Riemannian norm `ν = √(g_x(v, v))`, at a point of
-the block's closed support. Every bound is `(a + (C + 1)(b + l)) ν` of FC02's one-block lemma
-`norm_mvfderiv_block_apply_le` with `R|dη| ≤ a ν`, `R|dζ| ≤ b ν`, `|dR| ≤ l ν`, `|η| ≤ C`.
-
-* `cgpProfileBound` (`P₀ ≥ 1`): one numerical constant bounding the first derivatives of the fixed
-  profiles of `𝓔⁰` (circle bump, slim profile, the two edge profiles, LC31's annular profile, the
-  `E'` profile `h`, the edge-sum ramp `χ_{1/2,1}`), fixed before every parameter.
-* circle (`circle_block_budget_KA2`, `L : LocalChartFamilyQ`): `(2 + 20P₀) ν`.
-* slim (`slim_block_budget_KA2`): `((1 + σ) + (89·10⁴Δ + 1) P₀(1 + σ)/(10⁵Δ)) ν`.
-* zero (`zero_block_budget_KA2`, any zero-model ball, `e ≤ 1/8`):
-  `((1 + ε) + (9/10 + 2e + 1) P₀(1 + ε)) ν`.
-* edge (`edge_block_budget_KA2`, with the zero-extension margin): `((1 + σ) + (9Δ + 1) K) ν`,
-  `K = P₀((1 + σ) + (100/99)(1 + γ))/Δ` (`EdgeFamily.cutoff_deriv_budget_KA2`: the actual cutoff
-  `f(η/Δ) g(t/Δ)`; where `g` varies the point is a collar point, `ρ|dt| ≤ 1 + γ`,
-  `ρ(x) ≥ (99/100)ρ(j)`, `EdgeFamily.height_lipschitz_of_collar_KA2`).
-* `E'` (`edgeMarker_block_budget_KA2`): `((1 + γ) + (10Δ + 1)(b_E + Λ)) ν`,
-  `b_E = P₀(1 + γ)/Δ + P₀ n (1 + 100ΔΛ) K`, `n` the number of edge cutoffs whose closed support
-  contains the point.
-The scale block is `norm_mvfderiv_scaleBlock_le_riemannian` (`ManifoldBlockDerivativeApplications`).
-Tools: `RiemannianDerivativeTools.lean` (local Lipschitz ⇒ Riemannian derivative bound, chain
-rules) and the generic lemmas `mvfderiv_apply_congr_KA2`, `mvfderiv_sum_apply_KA2`,
-`mvfderiv_mul_apply_KA2`, `abs_mvfderiv_profile_div_le_KA2`, `le_of_mem_tsupport_KA2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +9,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Profiles
 
-/-- One constant `P₀ ≥ 1` bounding the first derivatives of every fixed profile of `𝓔⁰`. -/
 theorem exists_cgpProfileBound : ∃ P : ℝ, 1 ≤ P ∧
     (∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v‖ ≤ P) ∧
     (∀ t, |deriv slimCutoffProfile_LC87 t| ≤ P) ∧
@@ -91,9 +61,6 @@ theorem exists_cgpProfileBound : ∃ P : ℝ, 1 ≤ P ∧
     fun t => (h4 t).trans ?_, fun t => (h5 t).trans ?_, fun t => (h6 t).trans ?_,
     fun t => (h7 t).trans ?_⟩ <;> simp only [le_max_iff, le_refl, true_or, or_true]
 
-/-- **The profile constant `P₀`** of CGP02: one number `≥ 1` bounding the first derivatives of the
-circle bump, the slim profile, the two edge profiles, LC31's annular profile, the `E'` height profile
-`h` and the edge-sum ramp `χ_{1/2,1}` (all fixed before every parameter). -/
 def cgpProfileBound : ℝ := Classical.choose exists_cgpProfileBound
 
 theorem cgpProfileBound_spec : 1 ≤ cgpProfileBound ∧
@@ -115,14 +82,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Two functions equal near `x` have the same derivative at `x`. -/
 theorem mvfderiv_apply_congr_KA2 {f f' : M → F} {x : M} (h : f =ᶠ[𝓝 x] f')
     (v : TangentSpace I x) : mvfderiv I f x v = mvfderiv I f' x v := by
   rw [mvfderiv_apply_LC, mvfderiv_apply_LC, h.mfderiv_eq]
   rfl
 
-/-- A function continuous at a point of the closed support of `f` where `f ≠ 0 ⇒ u < c` has
-`u ≤ c` there. -/
 theorem le_of_mem_tsupport_KA2 {Y : Type*} [TopologicalSpace Y] {f : Y → ℝ} {u : Y → ℝ} {c : ℝ}
     {x : Y} (hx : x ∈ tsupport f) (hu : ContinuousAt u x) (hf : ∀ y, f y ≠ 0 → u y < c) :
     u x ≤ c := by
@@ -135,7 +99,6 @@ theorem le_of_mem_tsupport_KA2 {Y : Type*} [TopologicalSpace Y] {f : Y → ℝ} 
     exact absurd (hf y hne) (not_lt.mpr hy.le)
   exact (notMem_tsupport_iff_eventuallyEq.mpr h0) hx
 
-/-- The derivative of a finite sum of real functions is the sum of the derivatives. -/
 theorem mvfderiv_sum_apply_KA2 {ι : Type*} (t : Finset ι) {f : ι → M → ℝ} {x : M}
     (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) x) (v : TangentSpace I x) :
     mvfderiv I (fun y => ∑ i ∈ t, f i y) x v = ∑ i ∈ t, mvfderiv I (f i) x v := by
@@ -157,7 +120,6 @@ theorem mvfderiv_sum_apply_KA2 {ι : Type*} (t : Finset ι) {f : ι → M → �
     rw [mvfderiv_fun_add (hf i (Finset.mem_insert_self i t)) hsum, add_apply,
       IH hft]
 
-/-- The derivative of a product of two real functions (Leibniz rule, applied to `v`). -/
 theorem mvfderiv_mul_apply_KA2 {f f' : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (hf' : MDifferentiableAt I 𝓘(ℝ, ℝ) f' x) (v : TangentSpace I x) :
     mvfderiv I (fun y => f y * f' y) x v =
@@ -165,12 +127,10 @@ theorem mvfderiv_mul_apply_KA2 {f f' : M → ℝ} {x : M} (hf : MDifferentiableA
   rw [mvfderiv_fun_mul hf hf']
   rfl
 
-/-- The derivative of `t ↦ f(t/c)` for a differentiable profile `f`. -/
 theorem hasDerivAt_comp_div_KA2 {f : ℝ → ℝ} (hf : Differentiable ℝ f) (c t : ℝ) :
     HasDerivAt (fun s => f (s / c)) (deriv f (t / c) * (1 / c)) t :=
   (hf (t / c)).hasDerivAt.comp t ((hasDerivAt_id' t).div_const c)
 
-/-- A profile `f` with `|f'| ≤ P` after `u/c`: `|d(f(u/c))(v)| ≤ (P/c)|du(v)|`. -/
 theorem abs_mvfderiv_profile_div_le_KA2 {f : ℝ → ℝ} (hf : Differentiable ℝ f) {P : ℝ}
     (hP : ∀ s, |deriv f s| ≤ P) {c : ℝ} (hc : 0 < c) {u : M → ℝ} {x : M}
     (hu : MDifferentiableAt I 𝓘(ℝ, ℝ) u x) (v : TangentSpace I x) :
@@ -195,15 +155,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
 
-/-- The circle chart coordinate `η_j : X → ℝ²` of the family (normalized at `j`); the coordinate
-of the circle block of `𝓔⁰`. -/
 def cgpCircleCoord (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (j : X) (hj : j ∈ L.circle.centres) : X → ℝ² :=
   let c := L.circle.chart j hj
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   c.coord
 
-/-- The circle coordinate `η_j` is `2/ρ(j)`-Lipschitz on the physical ball `B(j, 200ρ(j))`. -/
 theorem cgpCircleCoord_lipschitz
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.circle.centres) :
@@ -235,7 +192,6 @@ theorem cgpCircleCoord_lipschitz
   rw [← dist_eq_norm]
   linarith
 
-/-- The circle coordinate is smooth on the physical ball `B(j, 200ρ(j))`. -/
 theorem cgpCircleCoord_contMDiffOn
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.circle.centres) :
@@ -251,8 +207,6 @@ theorem cgpCircleCoord_contMDiffOn
   rw [hc']
   exact hd
 
-/-- Near a point of the physical ball `B(j, 200ρ(j))` the circle cutoff is `ψ ∘ η_j`
-(LC87 packet (ii)). -/
 theorem circle_cutoff_eventuallyEq_KA2
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
@@ -264,9 +218,6 @@ theorem circle_cutoff_eventuallyEq_KA2
     L.circle_cutoff_apply hj y
   simp only [h, mem_ball.mp hy, ↓reduceIte]
 
-/-- **CGP02 (b), circle block.** At a point of the closed support of the circle cutoff `ζ_j`, the
-circle block `(ρ(j) ζ_j η_j, ρ(j) ζ_j)` has Riemannian derivative at most `(2 + 20P₀) ν`
-(`R|dη| ≤ 2`, `R|dζ| ≤ 2P₀`, `‖η‖ ≤ 9`). -/
 theorem circle_block_budget_KA2
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ tsupport (L.circle.cutoff j))
@@ -320,7 +271,6 @@ theorem circle_block_budget_KA2
   rw [he] at h
   exact h
 
-/-- The slim coordinate is `(1 + σ)/ρ(j)`-Lipschitz for the physical distance. -/
 theorem slimCentre_coord_lipschitz_KA2 {β₁ : ℝ} {j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ 1 + σs) (y z : X) :
     |c.coord y - c.coord z| ≤ (1 + σs) / ρ j * dist y z := by
@@ -345,7 +295,6 @@ theorem slimCentre_coord_lipschitz_KA2 {β₁ : ℝ} {j : X}
   change |P.coord y - P.coord z| ≤ (1 + σs) / ρ j * @dist X mX.toDist y z
   linarith
 
-/-- Where the slim cutoff is nonzero, `|η_j| < 89·10⁴Δ`. -/
 theorem slimCentre_abs_coord_lt_of_cutoff_ne_zero_KA2 {β₁ : ℝ} {j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff y ≠ 0) :
     |c.coord y| < 89 * 10 ^ 4 * Δ := by
@@ -367,8 +316,6 @@ theorem slimFamily_cutoff_eq_KA2
   unfold SlimFamily.cutoff
   rw [dite_eq_left hj]
 
-/-- Near a point of the physical ball `B(j, 10⁶Δρ(j))` the slim cutoff is `φ(η_j/(10⁵Δ))`
-(LC87 packet (ii)). -/
 theorem slim_cutoff_eventuallyEq_KA2
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax) {j : X}
     (hj : j ∈ L.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
@@ -378,10 +325,6 @@ theorem slim_cutoff_eventuallyEq_KA2
   rw [slimFamily_cutoff_eq_KA2 L.toLocalChartFamily hj, L.slim_cutoff_apply hj y]
   simp only [mem_ball.mp hy, ↓reduceIte]
 
-/-- **CGP02 (b), slim block.** At a point of the closed support of the slim cutoff `ζ_j`, the slim
-block `(ρ(j) ζ_j η_j, ρ(j) ζ_j)` (`η_j` on the axis of `ℝ²`) has Riemannian derivative at most
-`((1 + σ) + (89·10⁴Δ + 1)·P₀(1 + σ)/(10⁵Δ)) ν` (`ℓ = 10⁵Δ`: `R|dη| ≤ 1 + σ`,
-`R|dζ| ≤ P₀(1 + σ)/ℓ`, `|η| ≤ 8.9ℓ`). -/
 theorem slim_block_budget_KA2
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΔ : 0 < Δ) (hσs : 0 ≤ σs) {j : X} (hj : j ∈ L.slim.centres) {x : X}
@@ -450,8 +393,6 @@ theorem slim_block_budget_KA2
   exact h
 
 omit [CompactSpace X] in
-/-- Physical facts of the original radial function of a zero-model ball (from its LC30 clauses at
-the scale `radius`). -/
 theorem zeroModelBall_radial_facts_KA2 {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
     [∀ a, ChartedSpace E3 (N' a)] [∀ a, MetricSpace (C' a)] {o' : ∀ a, C' a} {δ' εr e : ℝ}
     (Zb : ZeroModelBall 𝓘(ℝ, E3) X g N' C' o' δ' εr e) (hεr : 0 ≤ 1 + εr) :
@@ -482,11 +423,6 @@ theorem zeroModelBall_radial_facts_KA2 {N' C' : X → Type} [∀ a, MetricSpace 
       (mX.rescale Zb.radius⁻¹ (inv_pos.mpr Zb.radius_pos)).toPseudoMetricSpace] at h
     exact h
 
-/-- **CGP02 (b), zero block.** At a point of the closed support of LC31's annular cutoff
-`Φ ∘ r` of a zero-model ball (`e ≤ 1/8`), the zero block `(R Φ(r) r, R Φ(r))` (`r` on the axis of
-`ℝ²`, `R` the ball's radius) has Riemannian derivative at most
-`((1 + ε) + (9/10 + 2e + 1)·P₀(1 + ε)) ν` (`R|dr| ≤ 1 + ε`, `R|dζ| ≤ P₀(1 + ε)`,
-`|r| ≤ 9/10 + 2e`). -/
 theorem zero_block_budget_KA2 {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
     [∀ a, ChartedSpace E3 (N' a)] [∀ a, MetricSpace (C' a)] {o' : ∀ a, C' a} {δ' εr e : ℝ}
     (Zb : ZeroModelBall 𝓘(ℝ, E3) X g N' C' o' δ' εr e)
@@ -557,7 +493,6 @@ theorem zero_block_budget_KA2 {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
   rw [add_zero] at h
   exact h
 
-/-- The edge coordinate `η_j` is `(1 + σ)/ρ(j)`-Lipschitz for the physical distance. -/
 theorem EdgeFamily.coord_lipschitz_KA2 {β : ℕ → ℝ}
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hσc : 0 ≤ 1 + σc) {j : X}
     (hj : j ∈ F.centres) (y z : X) :
@@ -589,9 +524,6 @@ theorem abs_euclid_one_sub_le_KA2 (u w : ℝ²) : |u 1 - w 1| ≤ ‖u - w‖ :=
   rw [Real.norm_eq_abs] at h
   exact h
 
-/-- **The edge height near a collar point** (LFR38's collar, LC84 item 3): at a collar point `x` of
-the chart at `j`, `ρ(x)/ρ(j) ≥ 99/100` and `t = F/ρ` is `(1 + γ)/ρ(x)`-Lipschitz on the physical
-ball `B(x, 100ρ(x))`. -/
 theorem EdgeFamily.height_lipschitz_of_collar_KA2 {β : ℕ → ℝ}
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X} (hj : j ∈ F.centres)
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord j x| ≤ 10 * Δ)
@@ -643,10 +575,6 @@ theorem EdgeFamily.height_lipschitz_of_collar_KA2 {β : ℕ → ℝ}
   rw [hq y, hq z, hlipeq y z] at h
   exact h
 
-/-- **The actual edge cutoff's derivative budget** on the physical chart ball (CGP02's
-`R|dζ| ≤ 5P₀/Δ`, here `P₀((1 + σ) + (100/99)(1 + γ))/Δ`): the cutoff is
-`f(η_j/Δ) g(t/Δ)`; where `g` varies the point is a collar point (`ρ(x) ≥ (99/100)ρ(j)`,
-`ρ|dt| ≤ 1 + γ`). -/
 theorem EdgeFamily.cutoff_deriv_budget_KA2 {β : ℕ → ℝ}
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) (hσc : 0 ≤ σc)
     (hγc : 0 ≤ γc) (hρc : Continuous ρ) {j : X} (hj : j ∈ F.centres) {x : X}
@@ -686,7 +614,6 @@ theorem EdgeFamily.cutoff_deriv_budget_KA2 {β : ℕ → ℝ}
     rw [mvfderiv_apply_congr_KA2 h0 v, mvfderiv_const]
     simpa using hK
   rw [mvfderiv_apply_congr_KA2 heq v]
-  -- case analysis
   by_cases hcx : 9 * Δ < |u x|
   · have hA0 : (fun y => edgeCoordinateProfile (u y / Δ)) =ᶠ[𝓝 x] fun _ => 0 := by
       have hcc : ContinuousAt u x := hud.continuousAt
@@ -735,7 +662,6 @@ theorem EdgeFamily.cutoff_deriv_budget_KA2 {β : ℕ → ℝ}
                 cgpProfileBound * (100 / 99 * (1 + γc)) / Δ * ν := by ring
           linarith
   rw [not_lt] at h8
-  -- collar case
   have htx : t x = Δ * (t x / Δ) := by field_simp
   have hc1 : Δ / 10 ≤ F.smoothing x / ρ x := by
     change Δ / 10 ≤ t x
@@ -802,7 +728,6 @@ theorem EdgeFamily.cutoff_deriv_budget_KA2 {β : ℕ → ℝ}
           cgpProfileBound * (1 + σc) / Δ * ν := by gcongr
     _ = cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν := by ring
 
-/-- The actual edge cutoff takes values in `[0, 1]`. -/
 theorem EdgeFamily.cutoff_mem_Icc_KA2 {β : ℕ → ℝ}
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) (j x : X) :
     F.cutoff j x ∈ Icc (0 : ℝ) 1 := by
@@ -819,10 +744,6 @@ theorem EdgeFamily.cutoff_mem_Icc_KA2 {β : ℕ → ℝ}
   have h2 := (edgeProfiles_mem_Icc (F.smoothing x / ρ x / Δ)).2.1
   constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
 
-/-- **CGP02 (b), edge block.** At a point of the closed support of the actual edge cutoff `ζ_j`
-(with the zero-extension margin), the edge block `(ρ(j) ζ_j η_j, ρ(j) ζ_j)` has Riemannian
-derivative at most `((1 + σ) + (9Δ + 1) K) ν`, `K = P₀((1 + σ) + (100/99)(1 + γ))/Δ`
-(`R|dη| ≤ 1 + σ`, `R|dζ| ≤ K`, `|η| ≤ 9Δ`). -/
 theorem edge_block_budget_KA2 {β : ℕ → ℝ}
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) (hσc : 0 ≤ σc)
     (hγc : 0 ≤ γc) (hρc : Continuous ρ) {j : X} (hj : j ∈ F.centres)
@@ -867,12 +788,6 @@ theorem edge_block_budget_KA2 {β : ℕ → ℝ}
   exact h
 
 open Classical in
-/-- **CGP02 (b), the `E'` block** `(ρ z₀ t, ρ z₀)`, `z₀ = h(t/Δ) χ_{1/2,1}(Σ_{I_e} ζ_i)`, at a point of
-its closed support (with the edge zero-extension margin): its Riemannian derivative is at most
-`((1 + γ) + (10Δ + 1)(b_E + Λ)) ν` with
-`b_E = P₀(1 + γ)/Δ + P₀ n (1 + 100ΔΛ) K` (`n` = number of edge cutoffs whose closed support contains
-the point, `K` the edge budget): `ρ|dt| ≤ 1 + γ` (collar), `|dρ| ≤ Λ`, `t ≤ 10Δ`,
-`ρ(x) ≤ (1 + 100ΔΛ)ρ(i)` on `B̄(i, 100Δρ(i))`. -/
 theorem edgeMarker_block_budget_KA2
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hσc : 0 ≤ σc) (hγc : 0 ≤ γc)
@@ -907,7 +822,6 @@ theorem edgeMarker_block_budget_KA2
   have hρv : |mvfderiv 𝓘(ℝ, E3) ρ x v| ≤ Λ * ν :=
     Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric hΛ L.lipschitz_scale
       hρd v
-  -- the edge sum
   have hcut_d : ∀ i : L.edge.finite_centres.toFinset,
       MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.edge.cutoff i) x := fun i =>
     (L.edge.contMDiff_cutoff_of_margin hΔ hρc (hmargin i.1 ((Set.Finite.mem_toFinset _).mp i.2))
@@ -958,7 +872,6 @@ theorem edgeMarker_block_budget_KA2
             (1 + 100 * Δ * Λ) * Kb * ν else 0) := Finset.sum_le_sum fun i _ => hterm i
       _ = n * ((1 + 100 * Δ * Λ) * Kb * ν) := by
           rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-  -- the marker
   obtain ⟨hAd, hA⟩ := abs_mvfderiv_profile_div_le_KA2 (cgpEdgeH_contDiff.differentiable (by simp))
     hH hΔ htd v
   have hRd : HasDerivAt (cfsRamp lc87EdgeTransition (1 / 2) 1)
@@ -1024,7 +937,6 @@ theorem edgeMarker_block_budget_KA2
           gcongr
       _ = (cgpProfileBound * (1 + γc) / Δ + cgpProfileBound * n * ((1 + 100 * Δ * Λ) * Kb)) *
             ν := by ring
-  -- the block
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (cgpHeight L y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt htd
   have ha : ρ x * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (cgpHeight L y)) x v‖ ≤

@@ -10,7 +10,7 @@ open Set Function Topology Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -174,7 +174,6 @@ def staticCapQuotientHomeomorphAdjunction (δ : ℝ) (hδ : 0 < δ) :
     (quotientEqvGenHomeomorph
       (adjunctionRel (radialCapBoundary (L := 1) one_pos)
         (retainedBoundary (B := δ⁻¹) (inv_pos.mpr hδ)))).symm
-
 
 @[instance_reducible] def staticCapQuotientChartedSpace (δ : ℝ) (hδ : 0 < δ) :
     ChartedSpace ThreeSpace (StaticCapQuotient δ (Homeomorph.refl (Sphere 2))) :=
@@ -354,11 +353,11 @@ theorem not_nonempty_presentedStaticCap_of_attaching_not_diffeomorph {H : Observ
     IsEmpty (PresentedStaticCap H i fixed D m η b) :=
   ⟨fun S => (PresentedStaticCap.exists_attaching_diffeomorph S).elim fun γ hγ => h γ hγ⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.Handle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
@@ -410,4 +409,4 @@ theorem staticCapQuotientDiffeomorphInsertionQuotient_cap {δ : ℝ} (hδ : 0 < 
           nlinarith [StandardCap.transitionEnd_pos]⟩ := by
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.Smoo
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffSq metricDiffSq_def reLower reLowerDefSq_le reLowerPair
@@ -888,4 +888,4 @@ theorem forward_uniqueness_remainder_norm_sq_le
       linarith
     _ = C_rem * d := by dsimp only [C_rem]; ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

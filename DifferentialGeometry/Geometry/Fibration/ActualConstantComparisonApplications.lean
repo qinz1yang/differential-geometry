@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualConstantComparison
 
-/-!
-# Consumer of TCP03 (circle blocks): the strict `C¹` form with the native operator norm
-
-* `opNorm_lt_of_pointwise_KA4`: a pointwise bound `‖F w‖ ≤ c √(R⁻² g(w, w))` with `c < θ` is an
-  operator-norm bound `‖F‖ < θ` for the tangent norm of the bundle `R⁻² g`.
-* `tcp03_circle_c1_lt`: TCP03's literal `‖s_j η_j − λ_j η_i‖_{C¹(D_i)} < θ` for every listed circle
-  chart: value `< θ` and `‖s_j Dη_j − A_j Dη_i‖ < θ` in the operator norm of `ρ(i)⁻² g`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -27,8 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- A pointwise bound `‖F w‖ ≤ c √(R⁻² g(w, w))` with `0 ≤ c < θ` gives `‖F‖ < θ` for the tangent
-norm of the bundle `R⁻² g`. -/
 theorem opNorm_lt_of_pointwise_KA4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {R : ℝ} (hR : 0 < R)
     {x : X} {k : ℕ} (F : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] EuclideanSpace ℝ (Fin k)) {c θ : ℝ}
@@ -45,9 +34,6 @@ theorem opNorm_lt_of_pointwise_KA4 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     exact hF w
   exact hle.trans_lt hcθ
 
-/-- **TCP03 (circle blocks), literal `C¹` form**: for every listed circle chart `j` at a circle
-centre `i`, one coisometry `A_j` with `|s_j η_j − λ_j(η_i)| < θ` on `D_i` and
-`‖s_j Dη_j − A_j Dη_i‖ < θ` in the operator norm of `ρ(i)⁻² g`. -/
 theorem tcp03_circle_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

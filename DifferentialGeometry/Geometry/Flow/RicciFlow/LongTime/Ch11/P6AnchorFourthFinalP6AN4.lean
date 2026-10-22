@@ -1,35 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorThirdP6AN3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeFinalP6M
 
-/-!
-# ANCHOR 第四轮 G2：final 支 top `hlocal` producer（O-CH11-ANCHOR4，后缀 `_P6AN4`）
-
-ANCHOR3 HANDOVER 第 8 项：C11PB picked-ball 合同只有 event 形（flow = `(K.event j).incoming`），final 构形
-（`H n = (K n).prefixAt last`、`G n = ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl`、
-`s n = horizon`、top `t n ∈ (time last, horizon)`）的 `TopAnchorInputs_P6AN2`
-（`hscalW_finalSlab_to_hdistW_P6AN3` 的 `hin`）仍是 binder。
-* **合同 `PickedBallShortWindow_final_P6AN4`（PROVISIONAL，lead 简报登记）**：C11PB 合同的 final 形，σ 在 final
-  slab：flow 换成 `(K.finalSlab h).restrictIncoming`，窗口 `(time last, v)`；三个字段 = witness（top 时刻 `v`）/
-  梯度（窗口）/ κ（K 层 tested 形，`τ ∈ [v − β/q, v] ∩ (time last, horizon)`）。**不含** hpick（`PickedBallTop`）：
-  它不进 `hlocal` / ShortSLT 输入面，且 top 点用它循环（ANCHOR3 G3 发现）。
-* `hlocal_final_of_pickedBall_top_P6AN4`（PROVED ⇐ 显式输入）：`topAnchorInputs_of_local_P6AN2` 的 residual
-  `hlocal` **逐字**（对构形 `(H, s, G, y)` 通用；final 实例见下）。输入 = witness / 梯度（`G` 形，阈值 `qthr`）、
-  κ（extendHorizon 形，`U := B_t(y, Rad/√R)`）、导数（`hslab` 前缀 + `hderG` on `G`，合用 `2·Ctime`）、pinching
-  （`∩ Ici (t − β/R)` 形，eventually）、`hradii`。
-* `topAnchorInputs_final_of_pickedBall_P6AN4`（PROVISIONAL：binder = 合同 `hpb`）：FINCOND 层 supplies（与
-  `hscalW_finalSlab_to_hdistW_P6AN3` 同名同形：`records / hcan / hqcan / hpar / hscale / hθcap /
-  hpinch(∩ Ici T₀) / hslab / hderG / hqR / hnot / hT₀ / hRt`）+ `hpb` ⇒ final 构形
-  `TopAnchorInputs_P6AN2 β`。κ 经树内
-  `tested_noncollapse_final_P6M`（K 层 → extendHorizon 层），pinching 由 `T₀ ≤ t − β/R`（`hT₀ β`）缩窗。
-* 全链 `hdistW_finalSlab_of_pickedBall_P6AN4`（PROVISIONAL）：`hscalW_finalSlab_to_hdistW_P6AN3` 的 `hin`
-  换成 `hpb`（+ 合同常数），喂 ANCHOR2 final 孪生 `hscalW_final_finalSlab_of_topInputs_P6AN2` →
-  `hdistW_of_firstExit_final_P6DW2`；结论 = `hdistW` 槽逐字（final 支）。
-各字段来源（同 event 支）：witness ⇐ hgood（σ = t 在 final slab，`activeStage = last`）；κ ⇐ final `hkappa`
-（同 stage 平凡 trace，照 ANCHOR3 G4）；梯度 ⇐ hgood + hseedTop（同 G1，BLOCKED 同因）。本文件只做合同 → `hlocal` 接线。
-非循环：前提中无 `hdistW` 槽 / `HU` / `hgapJ` / `hclosG` / `CanonicalLateCore` / `hspine` /
-`GradientBoundBefore`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,27 +9,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section FinalContract
 
-/-- **合同 `PickedBallShortWindow_final_P6AN4`（`_P6AN4`，PROVISIONAL；lead 简报登记）**：C11PB
-`PickedBallShortWindow_C11PB` 的 final 形（σ 在 final slab）。记
-`G := (K.finalSlab h).restrictIncoming le_rfl h le_rfl`、`q := R_G(v, w)`、
-球 `B_v(w, Rad/√q)`（`G` 的度量）。
-三个字段：
-(1) witness：球上 `R(v, ·) > qthr` 处 spatial canonical witness（neck chart）；
-(2) 梯度：窗口 `v′ ∈ (time last, v)`、`v − β/q ≤ v′`、`R(v′, x) > qthr` 处 `|∇R| ≤ Cgrad R^{3/2}`；
-(3) κ：`τ ∈ [v − β/q, v] ∩ (time last, horizon)`、球中心点、半径 `≤ ρ` 的 parabolically controlled ball
-κ-noncollapsed（K 层 tested 形 = `tested_noncollapse_final_P6M` 的 `hK`）。
-不含 hpick（不进 `hlocal` 输入面；top 点循环）。 -/
 def PickedBallShortWindow_final_P6AN4 (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
     (w : (K.stage (Fin.last K.eventCount)).Carrier) : Prop :=
@@ -92,7 +53,6 @@ def PickedBallShortWindow_final_P6AN4 (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad 
           (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
           (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
-/-- **inhabitant（`_P6AN4`）**：`Rad = 0` 时三个字段都在空球上，平凡成立（定义一致性检查）。 -/
 theorem pickedBallShortWindow_final_zero_P6AN4 (β qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
     (w : (K.stage (Fin.last K.eventCount)).Carrier) :
@@ -106,13 +66,6 @@ end FinalContract
 
 section FinalLocal
 
-/-- **`hlocal_final_of_pickedBall_top_P6AN4`（G2，PROVED ⇐ 显式输入）**：`topAnchorInputs_of_local_P6AN2` 的
-residual `hlocal` **逐字**，对构形 `(H, s, G, y)` 通用（final 实例 `topAnchorInputs_final_of_pickedBall_P6AN4`
-取 `H n = prefixAt last`、`G n = finalSlab.restrictIncoming`、`s n = horizon`）。逐分量：
-`U := B_t(y, Rad/√R)`、`q := max (qthr n) (2 qcan n)`、`ρ := ρnc n`、`Ctime′ := 2 Ctime`、
-`Cq′ := max Cq 2`；
-witness / 梯度 ⇐ `hwg`（阈值 `qthr ≤ q` 单调）；前缀 event slab 导数 ⇐ `hslab`（`qcan ≤ q`，系数加倍）；
-incoming 导数 ⇐ `hderG`（`2 qcan ≤ q`）；pinching ⇐ `hpin`；κ ⇐ `hkap`（`U` = 球）；`Λ ≤ ρ √R` ⇐ `hradii`。 -/
 theorem hlocal_final_of_pickedBall_top_P6AN4 {β : ℝ} {s t : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -248,14 +201,6 @@ end FinalLocal
 
 section FinalTop
 
-/-- **`topAnchorInputs_final_of_pickedBall_P6AN4`（G2 组合，PROVISIONAL：binder = final 合同 `hpb`；
-导数 supplies `hslab / hderG` 为旧全域背景，J10GEN 迁移义务）**：FINCOND 层 supplies
-（与 `hscalW_finalSlab_to_hdistW_P6AN3`
-同名同形）+ `hpb`（`v := t n`、`w := yG n`、阈值 `qthr`）⇒ final 构形 `TopAnchorInputs_P6AN2 β`（= 该链的 `hin`
-逐字）。= `topAnchorInputs_of_local_P6AN2`（schedule 部分经 `selectionSchedule_P6AN2`）∘
-`hlocal_final_of_pickedBall_top_P6AN4`；κ 经 `tested_noncollapse_final_P6M`
-（窗口 `a := t − β/R`、`U` = 球），
-pinching 由 `hT₀ β`（`T₀ ≤ t − β/R`）把 `∩ Ici T₀` 缩到 `∩ Ici (t − β/R)`。 -/
 theorem topAnchorInputs_final_of_pickedBall_P6AN4 {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
@@ -354,13 +299,6 @@ end FinalTop
 
 section FinalChain
 
-/-- **`hdistW_finalSlab_of_pickedBall_P6AN4`（G2 全链 final 支，PROVISIONAL：binder = final 合同 `hpb`
-（+ 合同常数 `εp κp C1p C2p Cqp Cgradp qthr ρp`）+ `hbcadC` + FINCOND 层 supplies + K0 / HI 数据；
-导数 `hslab / hderG` 是旧全域背景，J10GEN 迁移义务）**：= `hscalW_finalSlab_to_hdistW_P6AN3`，其 `hin`
-（final 构形 `TopAnchorInputs_P6AN2 β`）由 `topAnchorInputs_final_of_pickedBall_P6AN4` 从 `hpb` 供
-（同一组 FINCOND supplies：`hcan / hqcan / hpar / hscale / hθcap / hpinch / hslab / hderG / hqR / hnot /
-hT₀ / hRt`）；之后经 ANCHOR2 final 孪生 `hscalW_final_finalSlab_of_topInputs_P6AN2` 与
-`hdistW_of_firstExit_final_P6DW2`。结论 = `hdistW` 槽逐字（final 支）。 -/
 theorem hdistW_finalSlab_of_pickedBall_P6AN4 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -503,7 +441,7 @@ theorem hdistW_finalSlab_of_pickedBall_P6AN4 :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -540,14 +478,6 @@ theorem hdistW_finalSlab_of_pickedBall_P6AN4 :
     ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r hL
     hsmall hclock hRr hwin a₁ ha₁ hpin
 
-/-- consumer（G2，`_P6AN4`）：final 合同在 `Rad = 0` 处由 inhabitant 付——`hpb` 的形与
-`pickedBallShortWindow_final_zero_P6AN4` 同型（只作定义一致性；实际 `hpb` 需对所有 `Rad`）。 -/
-example (β qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0) (K : RetainedCoreHistory.{u})
-    (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
-    (w : (K.stage (Fin.last K.eventCount)).Carrier) :
-    PickedBallShortWindow_final_P6AN4 β 0 qthr ρ κ ε C1 C2 Cgrad K h v w :=
-  pickedBallShortWindow_final_zero_P6AN4 β qthr ρ κ ε C1 C2 Cgrad K h v w
-
 end FinalChain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,39 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainPiecesFD4
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgePiecesFD4
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainHorizontalDisksFD4
 
-/-!
-# FDC04: the row candidate on the actual chain (G3, chain form)
-
-Lane S-FDC04 (`_FD4`), group G3. Blueprint `master207B.tex`, FDC04
-(`thm:fibration-actual-closed-decomposition`, B:7367-7435). On the final family
-`LocalChartPacketsC14Z`, for a chain `C : Gaf02ChainEJA ...` with (JA), the smooth stage bases `A`,
-ANY admissible `K₃, D₃` (the five properties of `zsp04_D3_ZSP35`) and `hcpt` (FDC02's compactness
-of `M^edge`; the tail form `eventually_fdc04_row_C14Z_FD4` of the next file discharges it),
-`Gaf02ChainEJA.fdc04_row_FD4` is the conjunction of
-
-1. the zero pieces (`zero_pieces_FD4`: finite list, compact, ZSP02 strong row, `Z` compact);
-2. the slim pieces (`slim_pieces_FD4`: ZSP04's full row on this `K₃, D₃`, finite list of arcs and
-   loops, compact pieces, `S² × I` / `T² × I` products, circle submersions over the loops);
-3. the four-piece cover (`fdc04_cover_FD4`: `M^edge`, `M₃` compact, `M₂ = M^edge ∪ M₃`, cover,
-   pairwise disjoint ambient interiors);
-4. the edge pieces (`edge_pieces_FD4`: finite compact components of `C₂`, compact pieces of
-   `M^edge`);
-5. the whole FDC02 / EDP05 row (`edgeRow_EFE`, already delivered: smooth base domain, components,
-   `EdgeBundle` data, faces (EF));
-6. the horizontal disks (`edge_horizontal_disks_FD4`: whole smooth disks in `∂M₂`, disjoint or
-   equal, in one component of `∂M₂`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -67,7 +44,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **FDC04, the row candidate on the actual chain** (see the module docstring). -/
 theorem fdc04_row_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

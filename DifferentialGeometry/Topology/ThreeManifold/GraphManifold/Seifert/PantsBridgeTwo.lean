@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCollars
 
-/-!
-# The bridge between the cusps `0` and `1/2` of the pants map
-
-Packet K16f, tier 3. Properties of `bridgeTwo` and `angleTwoHole` from
-`Seifert/PantsBridges.lean` on the upper half-plane. Both are smooth where `Im z > 0`
-(`contDiffAt_bridgeTwo`, `contDiffAt_angleTwoHole`): the radicand `bridgeQ2` is positive and
-`3/2 - bridgeRe2` does not vanish. The mirror `z ↦ 1/2 - z̄` fixes `wallTwo` and `bridgeQ2` and
-reverses `bridgeRe2` (`bridgeTwo_mirror`). The reflection in the semicircle wall preserves the
-heights of the cusps `0` and `1/2` and reverses the sign of `wallTwo`, so it conjugates the
-bridge (`bridgeTwo_wallReflection`) and reflects the angle (`angleTwoHole_wallReflection`).
-`bridgeTwo z - 3/2` has modulus `bridgeSigma (heightOne z.re z.im)` and argument `angleTwoHole`
-(`bridgeTwo_sub_eq_polar`). Along the horocycle `t ↦ (holeInvRe t Y, holeInvIm t Y)` of the
-cusp `0` this modulus is constant and the angle strictly decreases
-(`exists_hasDerivAt_angleTwoHole`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +8,7 @@ noncomputable section
 open UpperHalfPlane
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Smooth
 
@@ -355,4 +339,4 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
       field_simp]
     positivity
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

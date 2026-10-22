@@ -12,9 +12,9 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Manifold
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Manifold
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
@@ -101,11 +101,11 @@ theorem MetricCutCapEvent.exists_controlled_restart_of_finiteFullPreparedMetric
   simpa only [Nat.add_zero, Nat.cast_zero, zero_div, add_zero, Real.rpow_one,
     iterCov, Nat.rec_zero, mul_left_comm (C 0) 2 Qmax, mul_assoc] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
@@ -259,4 +259,4 @@ theorem exists_uniform_metricCutCapEvent_controlled_restart :
         hOriginal hrec d hmap hside w hw (fun j _ => (hCpos j).le) hratio K Qmax hQmax hin hscale oRet event
         hbody.2.2.2.2.2.1).elim fun S hS => ⟨S, hS.1.trans hbody.2.2.2.2.2.1, hS.2⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

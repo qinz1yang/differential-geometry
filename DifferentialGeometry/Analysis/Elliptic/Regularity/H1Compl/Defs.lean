@@ -5,7 +5,6 @@ import Mathlib.Analysis.Normed.Group.Completion
 import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Analysis.InnerProductSpace.Completion
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

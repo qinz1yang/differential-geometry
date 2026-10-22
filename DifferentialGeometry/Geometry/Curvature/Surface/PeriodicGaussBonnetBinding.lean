@@ -5,18 +5,6 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-/-!
-# Periodic Gauss–Bonnet, binding: a `C²` metric with `K ≥ 0` on a periodic surface is flat
-
-SF5 binding (LFR17's torus clause). For a `C^n` (`n ≥ 2`) Riemannian metric `k` on a surface `M`
-modelled on a two-dimensional space `E`, and a smooth local diffeomorphism `cov : E → M` which is
-onto and periodic along a basis `(v₁, v₂)`, nonnegative sectional curvature forces `K ≡ 0`: the
-pulled-back coefficient field is `C²`, positive, symmetric and doubly periodic, its chart curvature
-is the sectional curvature of `k` (`sectionalCurvature_comp_eq_coefficientSectional`, valid for any
-local diffeomorphism from the model space), and the kernel
-`coefficientSectional_eq_zero_of_periodic_of_nonneg` applies.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,9 +31,6 @@ private theorem coefficientSectional_congr_of_eventuallyEq
     DifferentialGeometry.Analysis.coefficientRm04
   rw [DifferentialGeometry.Analysis.jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
 
-/-- **Chart curvature along a local diffeomorphism.** For a local diffeomorphism `f` from the
-model space into `M`, the sectional curvature of `k` at `f y` on the image of a pair under `df_y`
-is the chart curvature of the pulled-back coefficient field at `y`. -/
 theorem sectionalCurvature_comp_eq_coefficientSectional
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     {m : ℕ∞ω} (hm : (3 : ℕ∞ω) ≤ m) {f : E → M} {y : E}
@@ -63,7 +48,6 @@ theorem sectionalCurvature_comp_eq_coefficientSectional
   have hes : ∀ z, e.symm z = Ψ.symm z := fun _ => rfl
   have hp : f y ∈ e.source := hf.localInverse_mem_source
   have hey : e (f y) = y := hf.localInverse_left_inv hf.localInverse_mem_target
-  -- `e.symm` agrees with `f` on the open set `Ψ.target ∋ y`
   have hsymm_eq : ∀ z ∈ Ψ.target, e.symm z = f z := by
     intro z hz
     have hz' : Ψ.symm z ∈ Ψ.source := Ψ.map_target hz
@@ -113,9 +97,6 @@ private theorem mfderiv_add_period {f : E → M} (hf : ContMDiff 𝓘(ℝ, E) I 
   rw [hfun, htr] at hcomp
   exact hcomp.symm
 
-/-- **SF5 binding, periodic cover form.** A `C^n` (`n ≥ 2`) metric with nonnegative sectional
-curvature on a surface admitting a smooth onto local diffeomorphism from its model plane, periodic
-along a basis, is flat. -/
 theorem sectionalCurvature_eq_zero_of_periodic_cover (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     {cov : E → M} (hcov : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov) (hsurj : Surjective cov)
@@ -226,8 +207,6 @@ private theorem injective_mfderiv_addCircle_pair (T : E ≃L[ℝ] ℝ × ℝ) (y
 variable [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
-/-- **SF5 binding, LFR17's torus clause.** A `C^n` (`n ≥ 2`) metric with nonnegative sectional
-curvature on a surface diffeomorphic to `ℝ²/ℤ²` is flat. -/
 theorem sectionalCurvature_eq_zero_of_diffeomorph_addCircle_prod (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M)

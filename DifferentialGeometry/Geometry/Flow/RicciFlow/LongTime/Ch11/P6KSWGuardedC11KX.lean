@@ -1,56 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminalWindow_C11KS2
 
-/-!
-# KSW-EXIT G1：guarded ShortSLT 合同 + KSW2 反证核的 guarded 壳（O-CH11-KSWEXIT，后缀 `_C11KX`）
-
-ANCHOR4 HANDOVER 1 / R-C11-18 Q4(b)：hseedTop 的三条已知来源都循环（hdistW 槽自身、CXJD hstop 要半径
-`Rad` 的 `hanchor0`、SEEDCL2 hpick 门控 = `hanchor0`）。repair target = **证更强的 ShortSLT**：U 侧窗口数据
-只在 guard 集上要求，first-exit 在 KSW 证明内部完成（不是把新假设传给旧定理）。
-**G0 发现**：KSW2 证明（`shortSLT_C11KS2` ← SLT 反证核 ← TP / TL2 / TC / TTC / Cone）对 U 侧数据的每个
-用点都落在"已知 top ceiling 的局部柱"里——要么 `v → t⁻`（top 切片局部传播，`TSB:27` 的 `∀ᶠ t in 𝓝[<] T`），
-要么链球 / 局部球上 `R(t) ≤ M`、深度 `τ` 满足 `Ctime·M·τ ≤ 1/2`。full-window cylinder
-（top 球 × `[t − θ/R(t, y), t)`）从不需要。
-## guard（逐点 worldline-ODE 预算）
-`GuardKX_C11KX (R(t, ·)) q Ctime t v z := 2·Ctime·max(R(t, z), q)·(t − v) ≤ 1`。
-## 五要素（R-C11-18 Q4(b) 要求显式写明）
-1. **轨迹与后缀**：guard 作用于终端 stage 点 `z` 的 worldline（event slab 上的 `hslabs` 沿 backward trace
-   `B.point`，guard 仍按其终端点 `z` 计）在 `[v, t]` 上的后缀；`GuardKX_C11KX.mono`：guard 对 `v` 向上封闭
-   ⇒ 每条轨迹上的 guard 集是一个后缀 `[t − 1/(2·Ctime·max(R(t, z), q)), t]`。
-2. **首次触边等号**：guard 用 `≤`（闭）；触边时刻 `2·Ctime·max(R, q)·(t − v) = 1` 属于 guard。consumer 的
-   stopped closure 在闭窗 `[v − β/q, v]` 上给界（SEEDCL2 / WSBASE point-anchor 版，`Ctime·Λ·β ≤ 1/2` 取等号可用）。
-3. **局部传播邻域**：top 时刻的梯度传播（L1 rebase chain、TL2 escape radius、moving ball）只在 `t → T⁻`
-   求值；carrier compact ⇒ `R(t, ·)` 有界 ⇒ `v` 足够靠近 `t` 时 guard 在整个传播球上一致成立。时间方向传播
-   （L2 chain traces、TTC）在链球 ceiling `R(t) ≤ M`（`qcan ≤ M`）上深度 `Ctime·M·τ ≤ 1/2` ⇒ guard 成立。
-   故局部传播所需邻域整体落在 guard 内（逐叶证书 G2…）。
-4. **κ 数据**：`hnc` 的测试点 `(T, z)` 加同一 guard；测试半径 `b ≤ ρ`、`isParabolicallyRmControlledBall` 与
-   `Λ ≤ ρ·√R(t, y)` 逐字。定位 = guard 后缀上的点；测试尺度 = 原合同的 `ρ`（consumer 由 FOOT / PBKAPPA 在
-   guard 后缀上付）。
-5. **event / final 两构形**：合同形 = final slab 形（`H` 末事件后的 incoming slab `G`）；event 构形（top 点在
-   event slab `j`）照 ANCHOR2 `hanchor0_event_of_shortSLT_top_P6AN2` 的 prefix 化进入同一合同；event slab 上的
-   数据沿 trace 计、guard 用终端点 ⇒ 两构形同一 guard，无需第二份合同。
-## 本文件（G1 壳，PROVISIONAL[L1, L2, L3]）
-* `GuardKX_C11KX` + `guardKX_self_C11KX`（inhabitant）+ `GuardKX_C11KX.mono`（后缀性）。
-* `ShortSLTGuarded_C11KX θ`（合同）+ `ShortSLTGuarded_C11KX.toShortSLT`（更强：推回 `ShortSLT_C11KS θ`）。
-* 叶 binder：`GuardedRebaseLeaf_C11KX`（L1）、`GuardedChainTracesLeaf_C11KX`（L2）、`GuardedTPLeaf_C11KX`
-  （L3 = TP 复合叶，G3 再拆 TL2 / TC / TTC / Cone）。
-* `false_of_terminal_counterexamples_guarded_C11KX`（SLT 反证核 guarded 副本，私有 helper 逐字复制改名）、
-  `shortSLT_guarded_of_leaves_C11KX`（主壳：L1 ∧ L2 ∧ L3 ⇒ `ShortSLTGuarded_C11KX θ`，任意 `θ > 0`）。
-非循环：只 import KSW2 SLT 文件（→ `P6KSWShortWindowC11KS`、TP 链、P6WB / P6N 叶）；无 hdistW / HU /
-hgapJ / hclosG / CanonicalLateCore / hspine / hseedTop。不声称闭合。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -71,12 +32,10 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
-/-- 性能辅助（`_C11KX`）：把 `IsManifold … 1` 的实例搜索固定到 `∞` 情形；语句/实例项逐字不变。 -/
 private local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-/-- 性能辅助（`_C11KX`）：开子流形 `↥U` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
 private local instance opensTopology {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
@@ -90,18 +49,14 @@ private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-/-- **guard（`_C11KX`）**：逐点 worldline-ODE 预算 `2·Ct·max(R(t, z), q)·(t − v) ≤ 1`（`Rt = R(t, ·)`
-为 top 切片标量曲率，`q` 为 U 侧阈值，`Ct` 为时间导数常数）。 -/
 def GuardKX_C11KX {M : Type*} (Rt : M → ℝ) (q Ct t v : ℝ) (z : M) : Prop :=
   2 * Ct * max (Rt z) q * (t - v) ≤ 1
 
-/-- inhabitant：`v = t` 时 guard 平凡成立。 -/
 theorem guardKX_self_C11KX {M : Type*} (Rt : M → ℝ) (q Ct t : ℝ) (z : M) :
     GuardKX_C11KX Rt q Ct t t z := by
   unfold GuardKX_C11KX
   simp
 
-/-- **后缀性（五要素 1）**：`0 ≤ Ct`、`0 ≤ q` 时 guard 对 `v` 向上封闭。 -/
 theorem GuardKX_C11KX.mono {M : Type*} {Rt : M → ℝ} {q Ct t v v' : ℝ} {z : M}
     (hCt : 0 ≤ Ct) (hq : 0 ≤ q) (h : GuardKX_C11KX Rt q Ct t v z) (hv : v ≤ v') :
     GuardKX_C11KX Rt q Ct t v' z := by
@@ -110,11 +65,6 @@ theorem GuardKX_C11KX.mono {M : Type*} {Rt : M → ℝ} {q Ct t v v' : ℝ} {z :
   have h0 : 0 ≤ 2 * Ct * max (Rt z) q := by positivity
   nlinarith [mul_le_mul_of_nonneg_left (sub_le_sub_left hv t) h0]
 
-/-- **guarded ShortSLT 合同（`_C11KX`，R-C11-18 Q4(b) repair target）**：`ShortSLT_C11KS θ` 的陈述逐字，
-只把 U 侧窗口数据 `hslabs` / `hder` / `hgrad` / `hnc` 的每个求值点 `(v, z)`（`z ∈ U` 为终端 stage 点，
-`hslabs` 的 trace 点按其终端点 `z` 计）加 guard `GuardKX_C11KX (R(t, ·)) q Ctime t v z`
-（`2·Ctime·max(R(t, z), q)·(t − v) ≤ 1`）。`hW`（top 切片 witness）不加 guard。常数与结论逐字。
-**更强**：`ShortSLTGuarded_C11KX.toShortSLT` 推回旧合同。五要素见模块文档。 -/
 def ShortSLTGuarded_C11KX (θ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
     Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
@@ -187,7 +137,6 @@ def ShortSLTGuarded_C11KX (θ : ℝ) : Prop :=
       ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y
 
-/-- **更强（`_C11KX`）**：guarded 合同 ⇒ 旧合同 `ShortSLT_C11KS θ`（丢掉 guard）。 -/
 theorem ShortSLTGuarded_C11KX.toShortSLT {θ : ℝ} (h : ShortSLTGuarded_C11KX.{u} θ) :
     ShortSLT_C11KS.{u} θ := by
   intro ε hε κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
@@ -204,8 +153,6 @@ theorem ShortSLTGuarded_C11KX.toShortSLT {θ : ℝ} (h : ShortSLTGuarded_C11KX.{
   intro T hT hTs hTt haT _ _ z hz _
   exact hnc T hT hTs hTt haT z hz
 
-/-- **叶 L1（`_C11KX`，binder）**：`ClosedSlab.exists_rebase_chain_window_P6WB` 逐字，`hgradient` 加 guard
-`GuardKX_C11KX (A.flow.scalar T) q Ct T t y`（新增 `Ct : ℝ≥0`）。用点 = `t → T⁻`（`TSB:27`）。 -/
 def GuardedRebaseLeaf_C11KX : Prop :=
   ∀ {P : OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad Ct : ℝ≥0) {q : ℝ} (_ : 0 < q)
@@ -237,10 +184,6 @@ def GuardedRebaseLeaf_C11KX : Prop :=
         2 * r + 2 * (localPropagationRadius Cgrad /
           (2 * Real.sqrt (2 * max q (A.flow.scalar T y))))
 
-/-- **叶 L2（`_C11KX`，binder）**：
-`RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N` 逐字，
-`hslabs` / `hderG` 加 guard `GuardKX_C11KX (G.flow.scalar t) qcan Ctime t v ·`。用点 = 链球（`R(t) ≤ M`）上
-深度 `τ`（`Ctime·M·τ ≤ 1/2`、`qcan ≤ M`）⇒ guard 自动成立。 -/
 def GuardedChainTracesLeaf_C11KX : Prop :=
   ∀
     (H : RetainedCoreHistory.{u}) (_ : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -315,10 +258,6 @@ def GuardedChainTracesLeaf_C11KX : Prop :=
           Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
             (Fin.le_last first) z)
 
-/-- **叶 L3（`_C11KX`，binder；TP 复合叶 = TL2 / TC / TTC / Cone）**：
-`RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age_C11KS2` 逐字，
-`hderiv` / `hfinal` / `hgradient` / `htested` 加 guard
-`GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t ·`。 -/
 def GuardedTPLeaf_C11KX : Prop :=
   ∀
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -419,7 +358,6 @@ def GuardedTPLeaf_C11KX : Prop :=
           ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric y /
             (A i).flow.scalar (time i) (x i).val ≤ B
 
-/-- 成员关系辅助：`d(y, w) ≤ a`、`d(w, v) < b`、`a + b ≤ r`、`B(y, r) ⊆ U` ⇒ `v ∈ U`。 -/
 private theorem mem_of_edist_le_of_lt_C11KX {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y w v : M) {a b r : ℝ}
@@ -435,7 +373,6 @@ private theorem mem_of_edist_le_of_lt_C11KX {M : Type*} [TopologicalSpace M]
     _ = ENNReal.ofReal (a + b) := (ENNReal.ofReal_add ha hb).symm
     _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hab
 
-/-- 链距离：`p (k+1) ∈ B(p k, r₀)`（`k < N`）⇒ `d(p 0, p k) ≤ k·r₀`（`k ≤ N`）。 -/
 private theorem edist_chain_le_C11KX {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
@@ -460,8 +397,6 @@ private theorem edist_chain_le_C11KX {M : Type*} [TopologicalSpace M]
           push_cast
           ring_nf
 
-/-- rebase 链生成形成员（SliceRebase_P6L 的 `hU`）：`B(y, Rad/√R) ⊆ U`、`A + 1 ≤ Rad`、`R ≤ m`、
-`c ≤ 1/20` ⇒ `d(y, w) < A/√R` 时 `B(w, 4c/√(2m)) ⊆ U`。 -/
 private theorem rebase_ball_subset_C11KX {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
@@ -485,8 +420,6 @@ private theorem rebase_ball_subset_C11KX {M : Type*} [TopologicalSpace M]
     ring
   linarith
 
-/-- rebase 链球成员（SL:73_P6L 的 `hchainUc`）：链距离 `k·r₀ ≤ N·r₀ ≤ 2A/√R + 2r₀`、
-`r₀ = c/(2√(2m)) ≤ (1/20)/√R`、`2A + 1 ≤ Rad` ⇒ `B(pc k, r₀) ⊆ B(y, Rad/√R) ⊆ U`。 -/
 private theorem chain_ball_subset_C11KX {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) (pc : ℕ → M)
@@ -520,8 +453,6 @@ private theorem chain_ball_subset_C11KX {M : Type*} [TopologicalSpace M]
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
   linarith
 
-/-- TP:97_P6L 的 `hU` 来源：`d_s(y, x) < A/√R`、`R ≤ Q`、`B_s(y, Rad/√R) ⊆ U`、`A + Rtp ≤ Rad`
-⇒ `B_{Q·L}(x, Rtp) ⊆ U`（scaled 球换端点度量球，`riemannianBallOf_scaleMetric`）。 -/
 private theorem scaled_ball_subset_of_base_ball_C11KX {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s) {Q R Ar Rtp Rad : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hRQ : R ≤ Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (y : P.Carrier)
@@ -630,8 +561,6 @@ private theorem terminal_scalar_contradiction_C11KX {n K R Q Z B : ℝ} (hn : 0 
     linarith only [hle, hbad, h1, hR, mul_nonneg (zero_le_one.trans hK) hR.le,
       mul_nonneg hn hR.le]
 
-/-- **反证核（`_C11KX`，壳）**：`false_of_terminal_counterexamples_age_C11KS2` 逐字，U 侧四槽换 guarded 形，
-三个叶子调用换 binder `hL1` / `hL2` / `hL3`（guard 原样透传，叶内消费）。 -/
 theorem false_of_terminal_counterexamples_guarded_C11KX
     (hL1 : GuardedRebaseLeaf_C11KX.{u}) (hL2 : GuardedChainTracesLeaf_C11KX.{u})
     (hL3 : GuardedTPLeaf_C11KX.{u}) {ε : ℝ}
@@ -901,7 +830,6 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
   exact terminal_scalar_contradiction_C11KX (hn0 n) hK1 (hRpos n) (hQy n) (hQK n)
     hceil hle (hbad n)
 
-/-- **G1 壳主定理（`_C11KX`，PROVISIONAL[L1, L2, L3]）**：`shortSLT_C11KS2` 的证明逐字，反证核换 guarded 版。 -/
 theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
     (hL2 : GuardedChainTracesLeaf_C11KX.{u}) (hL3 : GuardedTPLeaf_C11KX.{u}) {θ : ℝ}
     (hθ : 0 < θ) : ShortSLTGuarded_C11KX.{u} θ := by
@@ -1000,11 +928,4 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
     hρ hnot z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-/-- consumer（G1）：壳 ⇒ 旧合同 ⇒ K-SW（`ksw_of_shortSLT_C11KS`，`0 < θ₀ ≤ 1/2`）。 -/
-example (hL1 : GuardedRebaseLeaf_C11KX.{u}) (hL2 : GuardedChainTracesLeaf_C11KX.{u})
-    (hL3 : GuardedTPLeaf_C11KX.{u}) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) :
-    KSW_C11KS.{u} θ₀ :=
-  ksw_of_shortSLT_C11KS.{u} hθ₀ hθ₀2
-    (ShortSLTGuarded_C11KX.toShortSLT.{u} (shortSLT_guarded_of_leaves_C11KX.{u} hL1 hL2 hL3 hθ₀))
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

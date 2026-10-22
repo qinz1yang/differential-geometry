@@ -58,7 +58,6 @@ def singularHomologyIso (e : X ≃ₕ Y) (n : ℕ) :
       ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (ModuleCat.of k k)).map (𝟙 Y) at h
     exact h.trans (CategoryTheory.Functor.map_id _ Y)
 
-
 @[simp]
 theorem singularHomologyIso_refl (X : TopCat.{u}) (n : ℕ) :
     singularHomologyIso k (ContinuousMap.HomotopyEquiv.refl X) n = Iso.refl _ := by
@@ -66,11 +65,9 @@ theorem singularHomologyIso_refl (X : TopCat.{u}) (n : ℕ) :
   exact CategoryTheory.Functor.map_id
     ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (ModuleCat.of k k)) X
 
-
 @[simp]
 theorem singularHomologyIso_symm (e : X ≃ₕ Y) (n : ℕ) :
     singularHomologyIso k e.symm n = (singularHomologyIso k e n).symm := rfl
-
 
 @[simp]
 theorem singularHomologyIso_trans {Z : TopCat.{u}} (e : X ≃ₕ Y) (f : Y ≃ₕ Z) (n : ℕ) :
@@ -80,7 +77,6 @@ theorem singularHomologyIso_trans {Z : TopCat.{u}} (e : X ≃ₕ Y) (f : Y ≃�
   exact CategoryTheory.Functor.map_comp
     ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (ModuleCat.of k k))
       (TopCat.ofHom e.toFun) (TopCat.ofHom f.toFun)
-
 
 theorem finiteHomologyType_iff_of_homotopyEquiv (e : X ≃ₕ Y) :
     finiteHomologyType k X ↔ finiteHomologyType k Y := by
@@ -94,18 +90,15 @@ theorem finiteHomologyType_iff_of_homotopyEquiv (e : X ≃ₕ Y) :
   · obtain ⟨N, hN⟩ := hA.2
     exact ⟨N, fun n hn ↦ (hN n hn).of_iso (singularHomologyIso k e n).symm⟩
 
-
 theorem finiteHomologyType_iff_of_homeomorph (e : X ≃ₜ Y) :
     finiteHomologyType k X ↔ finiteHomologyType k Y :=
   finiteHomologyType_iff_of_homotopyEquiv k e.toHomotopyEquiv
-
 
 theorem eulerChar_eq_of_homotopyEquiv (e : X ≃ₕ Y) :
     eulerChar k X = eulerChar k Y := by
   apply finsum_congr
   intro n
   rw [(singularHomologyIso k e n).toLinearEquiv.finrank_eq]
-
 
 theorem eulerChar_eq_of_homeomorph (e : X ≃ₜ Y) :
     eulerChar k X = eulerChar k Y :=
@@ -127,7 +120,6 @@ theorem eulerChar_eq_sum (N : ℕ)
     have hz := hN n (by simpa [Finset.mem_range] using hn)
     have := ModuleCat.subsingleton_of_isZero hz
     exact Module.finrank_zero_of_subsingleton
-
 
 theorem isZero_singularHomology_of_isEmpty [IsEmpty X] (n : ℕ) :
     IsZero (((singularHomologyFunctor (ModuleCat.{u} k) n).obj (ModuleCat.of k k)).obj X) := by
@@ -175,28 +167,23 @@ theorem eulerChar_of_finite_totallyDisconnected [Finite X] [TotallyDisconnectedS
       (ModuleCat.{u} k) n (ModuleCat.of k k) X hn.ne')]
   simp [(homologyZeroEquivPi k (X := X)).finrank_eq, Nat.card_eq_fintype_card]
 
-
 theorem finiteHomologyType_of_subsingleton [Subsingleton X] : finiteHomologyType k X :=
   finiteHomologyType_of_finite_totallyDisconnected k
-
 
 @[simp]
 theorem eulerChar_of_isEmpty [IsEmpty X] : eulerChar k X = 0 := by
   rw [eulerChar_of_finite_totallyDisconnected k]
   simp
 
-
 @[simp]
 theorem eulerChar_of_unique [Unique X] : eulerChar k X = 1 := by
   rw [eulerChar_of_finite_totallyDisconnected k]
   simp
 
-
 theorem finiteHomologyType_of_contractible [ContractibleSpace X] : finiteHomologyType k X := by
   obtain ⟨e⟩ := ContractibleSpace.hequiv X PUnit.{u + 1}
   exact (finiteHomologyType_iff_of_homotopyEquiv k
     (Y := TopCat.of PUnit.{u + 1}) e).mpr (finiteHomologyType_of_subsingleton k)
-
 
 theorem eulerChar_of_contractible [ContractibleSpace X] : eulerChar k X = 1 := by
   obtain ⟨e⟩ := ContractibleSpace.hequiv X PUnit.{u + 1}

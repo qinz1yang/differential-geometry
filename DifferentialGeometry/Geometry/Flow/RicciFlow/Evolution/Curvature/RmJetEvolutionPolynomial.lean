@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 
 universe u uE uH
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -245,6 +245,6 @@ theorem exists_curvatureJetRm_evolution_polynomial (n : ℕ) :
     MvPolynomial.eval_mul, MvPolynomial.eval_C, ← h1, ← h2, ← h3]
   simp only [SolutionOn.family_metric]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
 
-
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff ENNReal Topology
 

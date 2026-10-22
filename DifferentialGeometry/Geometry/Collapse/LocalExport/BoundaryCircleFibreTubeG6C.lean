@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleBaseFacesBCF
 import DifferentialGeometry.Topology.Ehresmann.FibreTubeG6C
 
-/-!
-# The tube lemma on the actual circle base (lane O-G6C, G2 step L1)
-
-`BoundaryGaf02ChainE.exists_open_circleFibre_subset_G6C`: on the whole-fibre layer v2b, every open
-set of `W` containing the whole circle fibre of `y ∈ B₀` contains the whole circle fibres of all
-base points near `y` (circle charts `WF.circle_chart`, compact fibre `Circle`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,8 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Tube lemma on the circle base**: whole fibres over base points near `y` stay in any open
-neighbourhood of the whole fibre of `y`. -/
 theorem exists_open_circleFibre_subset_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 0)

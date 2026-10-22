@@ -130,7 +130,6 @@ private def nirenbergTestLinear
   map_add' := nirenbergTest_add q α hΩ hΩc hΩs hη hηc k h hηs
   map_smul' := nirenbergTest_smul q α hΩ hΩc hΩs hη hηc k h hηs
 
-
 private theorem exists_norm_nirenbergTest_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -184,7 +183,6 @@ def dirichletNirenbergTest
   (nirenbergTestLinear q α hΩ hΩc hΩs hη hηc k h hηs).mkContinuous
     ((exists_norm_nirenbergTest_le q α hΩ hΩc hΩs hη hηc hηs).choose * |h⁻¹| ^ 2)
     (fun u => (exists_norm_nirenbergTest_le q α hΩ hΩc hΩs hη hηc hηs).choose_spec.2 k h le_rfl u)
-
 
 theorem dirichletNirenbergTest_coeFn
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -273,7 +271,6 @@ theorem dirichletNirenbergTest_zero_h
   rw [hx, hz, nirenbergTestFunction_zero_h]
   simp only [chartPullback]
   split_ifs <;> rfl
-
 
 theorem dirichletNirenbergTest_compLpL_coeFn
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}

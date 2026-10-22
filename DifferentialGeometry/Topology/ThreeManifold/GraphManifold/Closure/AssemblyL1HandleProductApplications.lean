@@ -1,26 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1HandleProduct
 
-/-!
-# Consumers of T2′ (handles in product form; lane ASM-L1b3)
-
-* `BallHandleCycle.exists_handleReparams_of_product`: from the product clause of T1′ (the handle
-  side of both necks of every handle is a product), the family of handle reparametrizations in the
-  exact form of the hypothesis `hh` of T4 (`BallHandleCycle.cycleNormalForm_of_necks`).
-* `exists_handleProductProfiles`: the profile hypotheses of T2′ are jointly satisfiable (constant
-  radial profile `1`, identity height profile), so T2′ is not vacuous on the profile side.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1b3A : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -28,7 +18,6 @@ local instance diskCharts_ASML1b3A : ChartedSpace (EuclideanHalfSpace 2) (Closed
 local instance diskSmooth_ASML1b3A : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- **T2′ for every handle of a cycle**, in the form of the hypothesis `hh` of T4. -/
 theorem BallHandleCycle.exists_handleReparams_of_product {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     (N : Fin C.len → Bool → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
@@ -66,8 +55,6 @@ theorem BallHandleCycle.exists_handleReparams_of_product {W : CompactCarrier.{u}
   choose h hh using hH
   exact ⟨h, hh⟩
 
-/-- The profile hypotheses of T2′ are jointly satisfiable: radial profile `1`, height profile
-`s ↦ s`. -/
 theorem exists_handleProductProfiles {ε : ℝ} (hε' : ε ≤ 1 / 8) :
     ∃ P T : Bool → ℝ → ℝ, (∀ b, ContDiff ℝ ∞ (P b)) ∧ (∀ b, ContDiff ℝ ∞ (T b)) ∧
       (∀ b, P b 1 = 1) ∧ (∀ b s, 0 ≤ s → s ≤ 1 → 0 < P b s) ∧
@@ -80,4 +67,4 @@ theorem exists_handleProductProfiles {ε : ℝ} (hε' : ε ≤ 1 / 8) :
   · simp
   · simp
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

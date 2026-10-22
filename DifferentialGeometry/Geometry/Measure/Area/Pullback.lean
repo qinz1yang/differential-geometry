@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory
@@ -15,8 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-
-
 theorem riemannianAreaDensity_pullback
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Φ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M) {U : ℂ → M} {z : ℂ}
@@ -27,8 +23,6 @@ theorem riemannianAreaDensity_pullback
   simp only [riemannianAreaDensity, tangentTwoJacobian, Diffeomorph.pullbackMetric_inner,
     hd]
   rfl
-
-
 
 theorem SmoothDiskExtension.area_pullback
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)

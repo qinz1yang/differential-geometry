@@ -12,10 +12,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -217,7 +217,6 @@ theorem riemannNorm_backwardSurvivorTerminal_le_of_initial_scalar_bound
     exact hpinch j (he.symm.le.trans hf) hl t ht
   · exact htime
 
-
 private theorem normalized_hamiltonIvey_curvature_bound
     {C₀ q a₀ : ℝ} (hq : 0 < q) (haq : 1 ≤ a₀ * q) :
     (2 * Real.sqrt 3 * (C₀ * q + max (2 * (C₀ * q)) (Real.exp 4 / a₀))) / q ≤
@@ -357,7 +356,6 @@ theorem curvature_bound_normalized_backwardSurvivor_chart_of_initial_scalar_boun
     (fun x j hf hl t ht _ => hpinch x j (he.symm.le.trans hf) hl t ht)
     htime L (by simpa only [sub_self, mul_zero] using hmetric)
   simpa only [sub_self, mul_zero] using hnormalized
-
 
 theorem curvature_bound_normalized_backwardSurvivor_chart_of_initial_fixedHamiltonIveyRegion
     {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -787,12 +785,11 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
 
 end Incoming
 end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {H : ObservedHistory.{u}}
-
 
 namespace ObservedHistory
 
@@ -983,7 +980,6 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_boun
       (normalized_hamiltonIvey_curvature_bound hq haq)
   exact (Real.sqrt_le_iff.mp hn).2
 
-
 theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
     {E XH X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
@@ -1074,7 +1070,6 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_boun
     exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) (Ξ x).val.val).mp hregion)
 
-
 theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scalar_bound_at_time
     {E XH X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
@@ -1143,7 +1138,6 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scala
       (normalized_hamiltonIvey_curvature_bound hq haq)
   exact (Real.sqrt_le_iff.mp hn).2
 
-
 theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
     {E XH X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
@@ -1211,12 +1205,11 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scala
   exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀+t) (by linarith)
     ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀+t) (Ξ x).val.val).mp hregion)
 
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
   {s τ : ℝ}
@@ -1446,10 +1439,9 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
       (hpast t ⟨ht.1,hbefore⟩) (hcp.trans (le_max_left _ _))
   · exact (hlate t ⟨(lt_of_not_ge hbefore).le,ht.2⟩ x).trans (le_max_right _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
   {s τ : ℝ}
@@ -1545,4 +1537,4 @@ theorem exists_normalized_backwardSurvivorIncoming_embedding_solution_curvature_
   exact H.backwardSurvivorIncomingMap_eq_of_initial_point_eq first last hle G
     J Ξ hbirth' p A z hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

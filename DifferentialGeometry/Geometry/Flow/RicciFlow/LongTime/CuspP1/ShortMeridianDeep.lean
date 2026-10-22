@@ -1,17 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortMeridianClassMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicDeepCusp
 
-/-!
-# CP1-A3 (G1, deep cusp): closed geodesic of a prescribed class, short at depth, and the kernel
-transfer along a basepoint change
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
-  GC.Endpoint Set
+  DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem quotient_map_trans_CPA3 {A : Type*} {C : Type*} [TopologicalSpace A] [TopologicalSpace C]
     {a₀ a₁ a₂ : A} (p : Path.Homotopic.Quotient a₀ a₁)
@@ -40,7 +35,6 @@ theorem changeBasepoint_map_CPA3 {A : Type*} {C : Type*} [TopologicalSpace A] [T
   rw [quotient_map_trans_CPA3, quotient_map_trans_CPA3, quotient_map_symm_CPA3,
     Path.Homotopic.Quotient.mk_map]
 
-/-- Kernel membership of a loop class transfers along a basepoint change of loop classes. -/
 theorem mem_ker_of_changeBasepoint_CPA3 {Y : Type*} [TopologicalSpace Y] (φ : C(Torus, Y))
     (u v : freeLoop Torus) (β : Path (v 0) (u 0))
     (h : fundamentalGroupChangeBasepoint β (loopDegreeClass u 1) = loopDegreeClass v 1)
@@ -49,7 +43,6 @@ theorem mem_ker_of_changeBasepoint_CPA3 {Y : Type*} [TopologicalSpace Y] (φ : C
   rw [MonoidHom.mem_ker] at hk ⊢
   rw [← h, ← changeBasepoint_map_CPA3 φ β, hk, map_one]
 
-/-- **Cusp-level content of `PrescribedCuspMeridian` for a prescribed class.** -/
 theorem exists_meridian_deepCusp_of_class_CPA3 (H : HyperbolicCusp) (γ : freeLoop Torus)
     (hprim : ∃ e : FundamentalGroup Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
       e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1)) :
@@ -76,4 +69,4 @@ theorem exists_meridian_deepCusp_of_class_CPA3 (H : HyperbolicCusp) (γ : freeLo
       _ = c₀ := Real.exp_log hc₀
   exact hc (Real.exp (-b)) (Real.exp_pos _) hle
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

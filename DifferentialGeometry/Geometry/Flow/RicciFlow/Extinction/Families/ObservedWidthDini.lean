@@ -6,10 +6,10 @@ noncomputable section
 open Set Filter
 open Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe u
 
@@ -38,11 +38,11 @@ theorem historyWidth_final (H : ObservedHistory.{u})
   rw [historyStageAt_eq_last H t ht]
   simp only [historyStageMetric, Fin.lastCases_last, dite_eq_left hfin]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe u
 
@@ -134,12 +134,12 @@ theorem componentHalfScalar_le_of_scalarLowerBound_final {H : ObservedHistory.{u
   intro s
   simp only [historyStageMetric, Fin.lastCases_last, dite_eq_left hfin]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe u
 
@@ -397,4 +397,4 @@ theorem observedComparisonRecord_of_historyWidth_of_scalarLowerBound
   observedComparisonRecord_of_historyWidth H h0 terminal hc hHpos hinitial hcont hrcont hjump
     (observedHistoryWidthValue_upperRightDiniLE_of_historyIncoming H h0 terminal hc hscalar)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

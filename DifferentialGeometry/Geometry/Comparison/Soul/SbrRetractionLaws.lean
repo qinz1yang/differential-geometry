@@ -161,12 +161,10 @@ def sharafutdinovStrongDeformationRetract {s : ℝ} (hs : s ∈ Icc 0 m) :
     apply sharafutdinovLevelMap_of_le g hEnorm F L hF hconc hC hmax
     exact (show (t : ℝ) * s ≤ s by nlinarith [t.2.2, hs.1]).trans hx
 
-
 theorem sharafutdinovStrongDeformationRetract_retraction_apply
     {s : ℝ} (hs : s ∈ Icc 0 m) (x : {z : M // 0 ≤ F z}) :
     (((sharafutdinovStrongDeformationRetract
       g hEnorm F L hF hconc hC hmax hs).retraction x).1).1 = R s x.1 := rfl
-
 
 theorem sharafutdinovStrongDeformationRetract_homotopy_apply
     {s : ℝ} (hs : s ∈ Icc 0 m) (t : unitInterval) (x : {z : M // 0 ≤ F z}) :

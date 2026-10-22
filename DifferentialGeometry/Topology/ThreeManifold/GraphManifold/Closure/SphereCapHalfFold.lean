@@ -1,22 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 import DifferentialGeometry.Topology.Manifold.HalfLine
 
-/-!
-Smooth full-height spherical half-to-signed coordinates, with bijective actual differentials.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def sphereCapHalfSignedCoordinate (σ : ℝ)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) : ClosureSphere.{u} × ℝ :=
@@ -53,4 +49,4 @@ theorem sphereCapHalfSignedCoordinate_mem {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
   · exact ⟨trivial, by change -1 < -1 * p.2.val 0; linarith,
       by change -1 * p.2.val 0 < 1; linarith⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

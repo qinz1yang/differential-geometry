@@ -1,11 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ActualEventGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
-namespace GC.GeneralFlow
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Set Manifold
-open scoped Manifold ContDiff ENNReal NNReal
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal NNReal
 set_option autoImplicit false
 noncomputable section
 universe u
@@ -53,7 +54,7 @@ def GeometricHorizonProduction (P : OrientedThreeStage.{u}) (g : P.Metric) : Pro
             Nonempty (GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
               (Fin.last H.eventCount) q) ∧ E.transition.boundaryFrameReversing ∧
             E.toMetricCutCapEvent.poincareStandardDiscarded ∧
-            GC.Surgery.ActualMetricEventGeometry E.toMetricCutCapEvent ∧
+            DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry E.toMetricCutCapEvent ∧
             ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
               riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
@@ -105,7 +106,7 @@ theorem geometric_horizon_production_of_strong
       (G.spatiallyCanonicalBefore_of_threshold_le (le_max_right _ _) hspatG) hncG
   exact ⟨Q, E, hinitE, q, hEG, hInvK, hqf.trans hpf.symm, hqD.trans hpD.symm,
     hqm.trans hpm.symm, hqε.trans hpε.symm, hqc.trans hpc.symm, hrec, hbfr, hctrl,
-    GC.Surgery.actual_metric_event_geometry E.toMetricCutCapEvent hbfr hctrl, hdebit⟩
+    DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry E.toMetricCutCapEvent hbfr hctrl, hdebit⟩
 
 theorem geometric_horizon_production
     (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -114,4 +115,4 @@ theorem geometric_horizon_production
   geometric_horizon_production_of_strong P g (uniform_debit_surgery_step P g) hcn
 
 end
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

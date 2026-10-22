@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
 
-/-!
-# Consumers of EGP06's model graph
-
-* `egpModelGraph_lower_bound`: the own block `(a, 1)` gives the model derivative `T = DΦ_i(a)` the
-  lower bound `|x| ≤ ‖T x‖` — EGP07's "the identity component of `T_x` gives lower norm one" — and
-  `egp06_model` gives the upper bound `‖T x‖ ≤ C†|x|`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +16,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The derivative of a continuous linear map after a differentiable curve. -/
 theorem fderiv_clm_comp_apply_KC3 {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] (L : G →L[ℝ] H) {h : ℝ → G} {a : ℝ}
     (hh : DifferentiableAt ℝ h a) (x : ℝ) : fderiv ℝ (L ∘ h) a x = L (fderiv ℝ h a x) := by
@@ -39,8 +30,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **The model derivative is bounded below by the own block**: `|x| ≤ ‖DΦ_i(a) x‖` for every
-`a, x` (the own edge tag `i` carries `(a, 1)`). -/
 theorem egpModelGraph_lower_bound
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X}

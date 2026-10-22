@@ -5,10 +5,10 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -18,8 +18,6 @@ open private RetainedCoreHistory.exists_spatial_crossing_bad_point
   RetainedCoreHistory.exists_spatialCanonicalWitness_of_extendAt from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
 
-/-- The crossing accuracy ceiling and spatial coefficient precede the initial
-metric. The later finite-horizon packet retains all original records and bounds. -/
 theorem exists_uniform_spatialCrossingContinuation :
   ∃ εbar : ℝ, 0 < εbar ∧ εbar ≤ coneAccuracy ∧
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -312,7 +310,6 @@ theorem exists_uniform_spatialCrossingContinuation :
       (fun n => (hbad n).2.2.2.1) (fun n => (hbad n).2.2.2.2.2) hRt (hσ.comp hψ₂) hT hM ŷ hŷ
       (fun T hT0 hTT => ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

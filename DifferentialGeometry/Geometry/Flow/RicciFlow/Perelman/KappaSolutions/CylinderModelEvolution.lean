@@ -13,7 +13,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
@@ -185,7 +185,7 @@ theorem pullback_antipodalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_r
   exact localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci h hflow'
     cylinderAntipodalQuotientMap cylinderAntipodalQuotientMap_isLocalDiffeomorph hzero' t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

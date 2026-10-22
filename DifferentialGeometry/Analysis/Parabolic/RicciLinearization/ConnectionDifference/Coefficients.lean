@@ -6,13 +6,12 @@ import DifferentialGeometry.Tensor.Multilinear.Bundle.ModelProduct
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.FibreOperators
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.CoefficientFields
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.LichnerowiczVelocity
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators Matrix Interval
@@ -26,10 +25,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -42,7 +41,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -339,9 +337,9 @@ lemma bridge02_eval (gA gB : SmoothRiemannianMetric I M)
           (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) gB) W x v)
           ![p, q]
         - Tensor0SBundle.Tensor0SSpace.toModel (W x)
-            ![PDE.DeTurck.connectionDifference (I := I) gA gB x p v, q]
+            ![RicciFlow.DeTurck.connectionDifference (I := I) gA gB x p v, q]
         - Tensor0SBundle.Tensor0SSpace.toModel (W x)
-            ![p, PDE.DeTurck.connectionDifference (I := I) gA gB x q v] := by
+            ![p, RicciFlow.DeTurck.connectionDifference (I := I) gA gB x q v] := by
   classical
   obtain ⟨Yf, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x p
@@ -349,23 +347,23 @@ lemma bridge02_eval (gA gB : SmoothRiemannianMetric I M)
     (F := E) (V := (TangentSpace I : M → Type _)) x q
   have hA := tensor0SCovariantDerivative_two_toModel (I := I) (M := M) gA W hW Yf Zf v
   have hB := tensor0SCovariantDerivative_two_toModel (I := I) (M := M) gB W hW Yf Zf v
-  have hcdY := PDE.DeTurck.connectionDifference_apply (I := I) gA gB (σ := fun y => Yf y)
+  have hcdY := RicciFlow.DeTurck.connectionDifference_apply (I := I) gA gB (σ := fun y => Yf y)
     Yf.mdifferentiableAt v
-  have hcdZ := PDE.DeTurck.connectionDifference_apply (I := I) gA gB (σ := fun y => Zf y)
+  have hcdZ := RicciFlow.DeTurck.connectionDifference_apply (I := I) gA gB (σ := fun y => Zf y)
     Zf.mdifferentiableAt v
   have hsplitY : Tensor0SBundle.Tensor0SSpace.toModel (W x)
       ![(LeviCivita (I := I) gA).toFun (fun y => Yf y) x v, Zf x] =
       Tensor0SBundle.Tensor0SSpace.toModel (W x)
         ![(LeviCivita (I := I) gB).toFun (fun y => Yf y) x v, Zf x]
       + Tensor0SBundle.Tensor0SSpace.toModel (W x)
-        ![PDE.DeTurck.connectionDifference (I := I) gA gB x (Yf x) v, Zf x] := by
+        ![RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Yf x) v, Zf x] := by
     with_unfolding_all
       change (W x) ![(LeviCivita (I := I) gA).toFun (fun y => Yf y) x v, Zf x] =
         (W x) ![(LeviCivita (I := I) gB).toFun (fun y => Yf y) x v, Zf x] +
-          (W x) ![PDE.DeTurck.connectionDifference (I := I) gA gB x (Yf x) v, Zf x]
+          (W x) ![RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Yf x) v, Zf x]
     have hAB : (LeviCivita (I := I) gA).toFun (fun y => Yf y) x v =
         (LeviCivita (I := I) gB).toFun (fun y => Yf y) x v
-          + PDE.DeTurck.connectionDifference (I := I) gA gB x (Yf x) v := by
+          + RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Yf x) v := by
       rw [hcdY]; abel
     rw [hAB]
     have hupd : ∀ z : TangentSpace I x,
@@ -375,21 +373,21 @@ lemma bridge02_eval (gA gB : SmoothRiemannianMetric I M)
       fin_cases i <;> simp [Function.update]
     with_unfolding_all
       rw [hupd, hupd ((LeviCivita (I := I) gB).toFun (fun y => Yf y) x v),
-        hupd (PDE.DeTurck.connectionDifference (I := I) gA gB x (Yf x) v)]
+        hupd (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Yf x) v)]
     exact ContinuousMultilinearMap.map_update_add _ _ 0 _ _
   have hsplitZ : Tensor0SBundle.Tensor0SSpace.toModel (W x)
       ![Yf x, (LeviCivita (I := I) gA).toFun (fun y => Zf y) x v] =
       Tensor0SBundle.Tensor0SSpace.toModel (W x)
         ![Yf x, (LeviCivita (I := I) gB).toFun (fun y => Zf y) x v]
       + Tensor0SBundle.Tensor0SSpace.toModel (W x)
-        ![Yf x, PDE.DeTurck.connectionDifference (I := I) gA gB x (Zf x) v] := by
+        ![Yf x, RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Zf x) v] := by
     with_unfolding_all
       change (W x) ![Yf x, (LeviCivita (I := I) gA).toFun (fun y => Zf y) x v] =
         (W x) ![Yf x, (LeviCivita (I := I) gB).toFun (fun y => Zf y) x v] +
-          (W x) ![Yf x, PDE.DeTurck.connectionDifference (I := I) gA gB x (Zf x) v]
+          (W x) ![Yf x, RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Zf x) v]
     have hAB : (LeviCivita (I := I) gA).toFun (fun y => Zf y) x v =
         (LeviCivita (I := I) gB).toFun (fun y => Zf y) x v
-          + PDE.DeTurck.connectionDifference (I := I) gA gB x (Zf x) v := by
+          + RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Zf x) v := by
       rw [hcdZ]; abel
     rw [hAB]
     have hupd : ∀ z : TangentSpace I x,
@@ -399,7 +397,7 @@ lemma bridge02_eval (gA gB : SmoothRiemannianMetric I M)
       fin_cases i <;> simp [Function.update]
     with_unfolding_all
       rw [hupd, hupd ((LeviCivita (I := I) gB).toFun (fun y => Zf y) x v),
-        hupd (PDE.DeTurck.connectionDifference (I := I) gA gB x (Zf x) v)]
+        hupd (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Zf x) v)]
     exact ContinuousMultilinearMap.map_update_add _ _ 1 _ _
   rw [← hYx, ← hZx]
   rw [hA, hB, hsplitY, hsplitZ]
@@ -441,19 +439,19 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma covDerivConnectionDifference_expand (g₁ g₀ : SmoothRiemannianMetric I M)
     (Xf Yf Zf : Cₛ^(⊤ : ℕ∞)⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     (LeviCivita (I := I) g₀).toFun
-        (fun y : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y)) x (Xf x) =
+        (fun y : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y)) x (Xf x) =
       covDerivConnectionDifference (I := I) g₀ g₁ (fun y => Xf y) (fun y => Zf y) (fun y => Yf y) x
-        + PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Yf x)
+        + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Yf x)
             ((LeviCivita (I := I) g₀).toFun (fun y => Zf y) x (Xf x))
-        + PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((LeviCivita (I := I) g₀).toFun (fun y => Yf y) x (Xf x)) (Zf x) := by
   have hexpand : covDerivConnectionDifference (I := I) g₀ g₁
       (fun y => Xf y) (fun y => Zf y) (fun y => Yf y) x =
       (LeviCivita (I := I) g₀).toFun
-          (fun y : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y)) x (Xf x)
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Yf x)
+          (fun y : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y)) x (Xf x)
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Yf x)
             ((LeviCivita (I := I) g₀).toFun (fun y => Zf y) x (Xf x))
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((LeviCivita (I := I) g₀).toFun (fun y => Yf y) x (Xf x)) (Zf x) := rfl
   rw [hexpand]
   abel
@@ -468,36 +466,36 @@ lemma covDerivConnectionDifference_symm23 (g₁ g₀ : SmoothRiemannianMetric I 
   have h1 : covDerivConnectionDifference (I := I) g₀ g₁
       (fun y => Xf y) (fun y => Zf y) (fun y => Yf y) x =
       (LeviCivita (I := I) g₀).toFun
-          (fun y : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y)) x (Xf x)
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Yf x)
+          (fun y : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y)) x (Xf x)
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Yf x)
             ((LeviCivita (I := I) g₀).toFun (fun y => Zf y) x (Xf x))
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((LeviCivita (I := I) g₀).toFun (fun y => Yf y) x (Xf x)) (Zf x) := rfl
   have h2 : covDerivConnectionDifference (I := I) g₀ g₁
       (fun y => Xf y) (fun y => Yf y) (fun y => Zf y) x =
       (LeviCivita (I := I) g₀).toFun
-          (fun y : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y (Zf y) (Yf y)) x (Xf x)
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Zf x)
+          (fun y : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y (Zf y) (Yf y)) x (Xf x)
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Zf x)
             ((LeviCivita (I := I) g₀).toFun (fun y => Yf y) x (Xf x))
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((LeviCivita (I := I) g₀).toFun (fun y => Zf y) x (Xf x)) (Yf x) := rfl
   rw [h1, h2]
-  have hsec : (fun y : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y (Zf y) (Yf y)) =
-      (fun y : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y)) := by
+  have hsec : (fun y : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y (Zf y) (Yf y)) =
+      (fun y : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y)) := by
     funext y
-    exact PDE.DeTurck.connectionDifference_symm (I := I) g₁ g₀ y (Zf y) (Yf y)
+    exact RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ g₀ y (Zf y) (Yf y)
   rw [hsec]
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x (Zf x)
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x (Zf x)
     ((LeviCivita (I := I) g₀).toFun (fun y => Yf y) x (Xf x))]
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x
     ((LeviCivita (I := I) g₀).toFun (fun y => Zf y) x (Xf x)) (Yf x)]
   abel
 
 def connectionDifferenceVecField (g₁ g₀ : SmoothRiemannianMetric I M)
     (Yf Zf : Cₛ^(⊤ : ℕ∞)⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Cₛ^(⊤ : ℕ∞)⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-  ⟨fun y : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y),
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ Yf.contMDiff Zf.contMDiff⟩
+  ⟨fun y : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y),
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ Yf.contMDiff Zf.contMDiff⟩
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -505,7 +503,7 @@ omit [SigmaCompactSpace M] in
 @[simp] lemma connectionDifferenceVecField_apply (g₁ g₀ : SmoothRiemannianMetric I M)
     (Yf Zf : Cₛ^(⊤ : ℕ∞)⟮I; E, (TangentSpace I : M → Type _)⟯) (y : M) :
     connectionDifferenceVecField (I := I) (M := M) g₁ g₀ Yf Zf y =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y) := rfl
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y (Yf y) (Zf y) := rfl
 
 section NormedContractionCoordinates
 
@@ -670,7 +668,7 @@ lemma connectionDifference_model_coeff (g₁ g₀ : SmoothRiemannianMetric I M) 
         (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
           ((Module.finBasis ℝ E).cDualBasis i))) w =
       ((Module.finBasis ℝ E).cDualBasis i)
-        ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x ((w 0 : E)) ((w 1 : E)) : TangentSpace I x) :
+        ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((w 0 : E)) ((w 1 : E)) : TangentSpace I x) :
           E) := by
   classical
   set β := Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -697,16 +695,16 @@ lemma connectionDifference_model_coeff (g₁ g₀ : SmoothRiemannianMetric I M) 
         (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x) β))
       (fun j => ((w j : E) : TangentSpace I x)) =
       (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x) β)
-        (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((w 0 : E)) ((w 1 : E))) from rfl]
   rw [show (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x) β)
-      (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x ((w 0 : E)) ((w 1 : E))) =
+      (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((w 0 : E)) ((w 1 : E))) =
       Tensor0SBundle.Tensor0SSpace.toModel
         (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x) β)
-        (fun _ : Fin 1 => ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (fun _ : Fin 1 => ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((w 0 : E)) ((w 1 : E)) : TangentSpace I x) : E)) from rfl]
   rw [Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
-  let z : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+  let z : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
   let zE : E := tangentSpaceModelContinuousLinearEquiv (I := I) x z
@@ -779,7 +777,7 @@ lemma connContr21_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
         (connContrCLM (I := I) 2 1 x
           ((connectionDifferenceSection (I := I) g₁ g₀).toSection x) D) u =
       Tensor0SBundle.Tensor0SSpace.toModel D
-        ![((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 2 : E)) ((u 3 : E)) :
+        ![((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 2 : E)) ((u 3 : E)) :
             TangentSpace I x) : E), u 0, u 1] := by
   classical
   rw [connContrCLM_toModel_apply (I := I) (M := M) 2 1 x _ D u]
@@ -795,14 +793,14 @@ lemma connContr21_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
       Tensor0SBundle.Tensor0SSpace.toModel D
           (Fin.cons ((Module.finBasis ℝ E) i) ![u 0, u 1]) *
         ((Module.finBasis ℝ E).cDualBasis i)
-          ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 2 : E)) ((u 3 : E)) :
+          ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 2 : E)) ((u 3 : E)) :
             TangentSpace I x) : E) := by
     intro i
     rw [consCast21, consNat21, connectionDifference_model_coeff (I := I) (M := M) g₁ g₀ x i (![u 2, u 3])]
     rfl
   rw [Finset.sum_congr rfl (fun i _ => hterm i)]
   rw [sum_cons_cDual_collapse (I := I) (M := M) D ![u 0, u 1]
-    ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 2 : E)) ((u 3 : E)) : TangentSpace I x) : E)]
+    ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 2 : E)) ((u 3 : E)) : TangentSpace I x) : E)]
   rfl
 
 end NormedConnContr21
@@ -827,7 +825,7 @@ lemma connContr11_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
         (connContrCLM (I := I) 1 1 x
           ((connectionDifferenceSection (I := I) g₁ g₀).toSection x) D) u =
       Tensor0SBundle.Tensor0SSpace.toModel D
-        ![((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 1 : E)) ((u 2 : E)) :
+        ![((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 1 : E)) ((u 2 : E)) :
             TangentSpace I x) : E), u 0] := by
   classical
   rw [connContrCLM_toModel_apply (I := I) (M := M) 1 1 x _ D u]
@@ -843,14 +841,14 @@ lemma connContr11_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
       Tensor0SBundle.Tensor0SSpace.toModel D
           (Fin.cons ((Module.finBasis ℝ E) i) ![u 0]) *
         ((Module.finBasis ℝ E).cDualBasis i)
-          ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 1 : E)) ((u 2 : E)) :
+          ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 1 : E)) ((u 2 : E)) :
             TangentSpace I x) : E) := by
     intro i
     rw [consCast11, consNat11, connectionDifference_model_coeff (I := I) (M := M) g₁ g₀ x i (![u 1, u 2])]
     rfl
   rw [Finset.sum_congr rfl (fun i _ => hterm i)]
   rw [sum_cons_cDual_collapse (I := I) (M := M) D ![u 0]
-    ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 1 : E)) ((u 2 : E)) : TangentSpace I x) : E)]
+    ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 1 : E)) ((u 2 : E)) : TangentSpace I x) : E)]
   rfl
 
 def rs13ContrVec (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
@@ -1144,7 +1142,7 @@ lemma connContr21_insert_apply (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
         (connContrCLM (I := I) 2 1 x
           ((connectionDifferenceSection (I := I) g₁ g₀).toSection x) D) ![p, q, r, s] =
       Tensor0SBundle.Tensor0SSpace.toModel D
-        ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s, p, q] :=
+        ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x r s, p, q] :=
   connContr21_insert (I := I) (M := M) g₁ g₀ x D ![p, q, r, s]
 
 omit [I.Boundaryless] in
@@ -1156,7 +1154,7 @@ lemma connContr11_insert_apply (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
         (connContrCLM (I := I) 1 1 x
           ((connectionDifferenceSection (I := I) g₁ g₀).toSection x) D) ![p, q, r] =
       Tensor0SBundle.Tensor0SSpace.toModel D
-        ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q r, p] :=
+        ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q r, p] :=
   connContr11_insert (I := I) (M := M) g₁ g₀ x D ![p, q, r]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -1177,15 +1175,15 @@ private lemma order1CLM_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x
         (linearizedRicciConnectionDifferenceOrder1CLM (I := I) x
           ((connectionDifferenceSection (I := I) g₁ g₀).toSection x) Z) ![a, b, c, d] =
       -(Tensor0SBundle.Tensor0SSpace.toModel Z
-          ![a, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x b c, d]
+          ![a, RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x b c, d]
         + Tensor0SBundle.Tensor0SSpace.toModel Z
-            ![a, c, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x b d]
+            ![a, c, RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x b d]
         + Tensor0SBundle.Tensor0SSpace.toModel Z
-            ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b, c, d]
+            ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b, c, d]
         + Tensor0SBundle.Tensor0SSpace.toModel Z
-            ![b, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a c, d]
+            ![b, RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a c, d]
         + Tensor0SBundle.Tensor0SSpace.toModel Z
-            ![b, c, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a d]) := by
+            ![b, c, RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a d]) := by
   rw [linearizedRicciConnectionDifferenceOrder1CLM]
   rw [neg_apply, add_apply,
     add_apply, add_apply,
@@ -1216,23 +1214,23 @@ private lemma order0CLM_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x
           ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
           hT) ![a, b, c, d] =
       (Tensor0SBundle.Tensor0SSpace.toModel hT
-          ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) c, d]
+          ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) c, d]
         + Tensor0SBundle.Tensor0SSpace.toModel hT
-            ![c, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) d]
+            ![c, RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) d]
         + Tensor0SBundle.Tensor0SSpace.toModel hT
-            ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x b
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a c), d]
+            ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x b
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a c), d]
         + Tensor0SBundle.Tensor0SSpace.toModel hT
-            ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a c,
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x b d]
+            ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a c,
+              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x b d]
         + Tensor0SBundle.Tensor0SSpace.toModel hT
-            ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x b c,
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a d]
+            ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x b c,
+              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a d]
         + Tensor0SBundle.Tensor0SSpace.toModel hT
-            ![c, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x b
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a d)])
+            ![c, RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x b
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a d)])
       - Tensor0SBundle.Tensor0SSpace.toModel hT
           ![rs13ContrVec (I := I) (M := M) x
             ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
@@ -1412,9 +1410,9 @@ private lemma kSec_bridge (g₀ : SmoothRiemannianMetric I M)
       Tensor0SBundle.Tensor0SSpace.toModel
         (symmVelocityDiffCovGradBaseSec (I := I) (M := M) g₀ T T' y) ![p, q, r]
         - Tensor0SBundle.Tensor0SSpace.toModel (symmVelocityDiffSec (I := I) (M := M) g₀ T T' y)
-            ![PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y q p, r]
+            ![RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y q p, r]
         - Tensor0SBundle.Tensor0SSpace.toModel (symmVelocityDiffSec (I := I) (M := M) g₀ T T' y)
-            ![q, PDE.DeTurck.connectionDifference (I := I)
+            ![q, RicciFlow.DeTurck.connectionDifference (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y r p] := by
   rw [kOneSec_eval (I := I) (M := M) g₀ T T' hδ hδ' s y p q r,
     kZeroSec_eval (I := I) (M := M) g₀ T T' y p q r]
@@ -1630,42 +1628,42 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
   have hDB : (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
       (fun y => Bf y) x (Af x) =
       (LeviCivita (I := I) g₀).toFun (fun y => Bf y) x (Af x)
-        + PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+        + RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
             (Bf x) (Af x) := by
-    rw [PDE.DeTurck.connectionDifference_apply (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
+    rw [RicciFlow.DeTurck.connectionDifference_apply (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
       (σ := fun y => Bf y) Bf.mdifferentiableAt (Af x)]
     abel
   have hDC : (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
       (fun y => Cf y) x (Af x) =
       (LeviCivita (I := I) g₀).toFun (fun y => Cf y) x (Af x)
-        + PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+        + RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
             (Cf x) (Af x) := by
-    rw [PDE.DeTurck.connectionDifference_apply (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
+    rw [RicciFlow.DeTurck.connectionDifference_apply (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
       (σ := fun y => Cf y) Cf.mdifferentiableAt (Af x)]
     abel
   have hDD : (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
       (fun y => Df y) x (Af x) =
       (LeviCivita (I := I) g₀).toFun (fun y => Df y) x (Af x)
-        + PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+        + RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
             (Df x) (Af x) := by
-    rw [PDE.DeTurck.connectionDifference_apply (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
+    rw [RicciFlow.DeTurck.connectionDifference_apply (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
       (σ := fun y => Df y) Df.mdifferentiableAt (Af x)]
     abel
   rw [hDB, hDC, hDD, toModel3_add_slot0, toModel3_add_slot1, toModel3_add_slot2] at hL
   rw [kSec_bridge (I := I) (M := M) g₀ T T' hδ hδ' s x
       ((LeviCivita (I := I) g₀).toFun (fun y => Bf y) x (Af x)) (Cf x) (Df x),
     kSec_bridge (I := I) (M := M) g₀ T T' hδ hδ' s x
-      (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
         (Bf x) (Af x)) (Cf x) (Df x),
     kSec_bridge (I := I) (M := M) g₀ T T' hδ hδ' s x
       (Bf x) ((LeviCivita (I := I) g₀).toFun (fun y => Cf y) x (Af x)) (Df x),
     kSec_bridge (I := I) (M := M) g₀ T T' hδ hδ' s x
-      (Bf x) (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+      (Bf x) (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
         (Cf x) (Af x)) (Df x),
     kSec_bridge (I := I) (M := M) g₀ T T' hδ hδ' s x
       (Bf x) (Cf x) ((LeviCivita (I := I) g₀).toFun (fun y => Df y) x (Af x)),
     kSec_bridge (I := I) (M := M) g₀ T T' hδ hδ' s x
-      (Bf x) (Cf x) (PDE.DeTurck.connectionDifference (I := I)
+      (Bf x) (Cf x) (RicciFlow.DeTurck.connectionDifference (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Df x) (Af x))] at hL
   have hexpC1 := tensor0SCovariantDerivative_two_toModel (I := I) (M := M) g₀
     (symmVelocityDiffSec (I := I) (M := M) g₀ T T')
@@ -1680,58 +1678,58 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
   rw [show (fun y : M =>
       (connectionDifferenceVecField (I := I) (M := M)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Cf Bf) y) =
-      (fun y : M => PDE.DeTurck.connectionDifference (I := I)
+      (fun y : M => RicciFlow.DeTurck.connectionDifference (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y (Cf y) (Bf y)) from rfl] at hexpC1
   rw [covDerivConnectionDifference_expand (I := I) (M := M)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Cf Bf x] at hexpC1
   rw [show ((connectionDifferenceVecField (I := I) (M := M)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Cf Bf) x : TangentSpace I x) =
-      PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+      RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
         (Cf x) (Bf x) from rfl] at hexpC1
   rw [toModel2_add_slot0, toModel2_add_slot0] at hexpC1
   rw [← kZeroSec_eval (I := I) (M := M) g₀ T T' x (Af x)
-    (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+    (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
       (Cf x) (Bf x)) (Df x)] at hexpC1
   rw [show (fun y : M =>
       (connectionDifferenceVecField (I := I) (M := M)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Df Bf) y) =
-      (fun y : M => PDE.DeTurck.connectionDifference (I := I)
+      (fun y : M => RicciFlow.DeTurck.connectionDifference (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y (Df y) (Bf y)) from rfl] at hexpC2
   rw [covDerivConnectionDifference_expand (I := I) (M := M)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Df Bf x] at hexpC2
   rw [show ((connectionDifferenceVecField (I := I) (M := M)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Df Bf) x : TangentSpace I x) =
-      PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+      RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
         (Df x) (Bf x) from rfl] at hexpC2
   rw [toModel2_add_slot1, toModel2_add_slot1] at hexpC2
   rw [← kZeroSec_eval (I := I) (M := M) g₀ T T' x (Af x) (Cf x)
-    (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+    (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
       (Df x) (Bf x))] at hexpC2
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Bf x) (Af x)]
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Bf x) (Af x)]
     at hL
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Cf x) (Af x)]
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Cf x) (Af x)]
     at hL
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Df x) (Af x)]
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Df x) (Af x)]
     at hL
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
     x (Cf x) (Bf x)] at hL
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
     x (Cf x) (Bf x)] at hexpC1
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
     x (Df x) (Bf x)] at hL
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀
     x (Df x) (Bf x)] at hexpC2
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Cf x)
-    (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Cf x)
+    (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
       (Af x) (Bf x))] at hL
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Df x)
-    (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x (Df x)
+    (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
       (Af x) (Bf x))] at hL
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
-    (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+    (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
       (Af x) (Cf x)) (Bf x)] at hL
-  rw [PDE.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
-    (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+  rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
+    (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
       (Af x) (Df x)) (Bf x)] at hL
   rw [covDerivConnectionDifference_symm23 (I := I) (M := M)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Cf Bf x] at hexpC1
@@ -1777,11 +1775,11 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Df Bf) y]
     rw [show ((connectionDifferenceVecField (I := I) (M := M)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Cf Bf) y : TangentSpace I y) =
-        PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y
+        RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y
           (Cf y) (Bf y) from rfl]
     rw [show ((connectionDifferenceVecField (I := I) (M := M)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Df Bf) y : TangentSpace I y) =
-        PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y
+        RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ y
           (Df y) (Bf y) from rfl]
     rw [kSec_bridge (I := I) (M := M) g₀ T T' hδ hδ' s y (Bf y) (Cf y) (Df y)]
   have hMD0 : MDifferentiableAt I 𝓘(ℝ)

@@ -8,14 +8,13 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDiffe
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.KoszulSecondCovariantDerivative
+
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -29,7 +28,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 
@@ -320,17 +319,17 @@ private def alignedPrincipalCorrectionVec (g₀ g₁ : SmoothRiemannianMetric I 
       (-(LinearMap.toContinuousLinearMap
         { toFun := fun w => cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)
           map_add' := by
             intro w w'
-            rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (w + w') v =
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v +
-                PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w' v from by rw [map_add]; rfl]
+            rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (w + w') v =
+              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v +
+                RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w' v from by rw [map_add]; rfl]
             rw [map_add]
           map_smul' := by
             intro c w
-            rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • w) v =
-              c • PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v from by rw [map_smul]; rfl]
+            rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • w) v =
+              c • RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v from by rw [map_smul]; rfl]
             rw [map_smul]; rfl } : TangentSpace I x →L[ℝ] ℝ)))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -379,22 +378,22 @@ private lemma g1Principal_splitC
   rw [show ((-(LinearMap.toContinuousLinearMap
         { toFun := fun w => cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)
           map_add' := by
             intro w w'
-            rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (w + w') v =
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v +
-                PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w' v from by rw [map_add]; rfl]
+            rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (w + w') v =
+              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v +
+                RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w' v from by rw [map_add]; rfl]
             rw [map_add]
           map_smul' := by
             intro c w
-            rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • w) v =
-              c • PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v from by rw [map_smul]; rfl]
+            rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • w) v =
+              c • RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v from by rw [map_smul]; rfl]
             rw [map_smul]; rfl } : TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x)) w)
               =
       -(cotangentToCLM (I := I)
         (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)) from rfl]
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)) from rfl]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
@@ -622,7 +621,6 @@ def koszulZSlotPerm2 : Equiv.Perm (Fin 4) :=
 def koszulZSlotPerm3 : Equiv.Perm (Fin 4) :=
   Equiv.swap (0 : Fin 4) 2
 
-
 private theorem zSlotPerm_apply :
     (koszulZSlotPerm1 0 = 2 ∧ koszulZSlotPerm1 1 = 0 ∧ koszulZSlotPerm1 2 = 3 ∧ koszulZSlotPerm1 3 =
       1) ∧
@@ -646,7 +644,6 @@ noncomputable def combinedTrace42ModelZSlot
       - (modelDoubleTrace (E := E) 2 L).comp
           ((ContinuousMultilinearMap.domDomCongrₗᵢ ℝ E ℝ
             koszulZSlotPerm3).toContinuousLinearEquiv.toContinuousLinearMap))
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem combinedTrace42ModelZ_apply
@@ -726,7 +723,6 @@ noncomputable def ricciDeTurckPrincipalCoefficientZSlotFib (g₁ : SmoothRiemann
   (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) 2 x).symm.toContinuousLinearMap.comp
     ((combinedTrace42ModelZSlot (E := E) (cometricLmodel (I := I) g₁ x)).comp
       (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) 4 x).toContinuousLinearMap)
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -843,14 +839,12 @@ noncomputable def ricciDeTurckPrincipalCoefficientZSlot (g₀ g₁ : SmoothRiema
       contMDiff_toFun := ricciDeTurckPrincipalCoefficientZFib_contMDiff (I := I) g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 @[simp] theorem ricciDeTurckPrincipalCoefficientZ_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁).toSection x =
       (show Tensor0SBundle.TensorRSSpace 4 2 I x from ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x)
         := rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -978,7 +972,6 @@ private def secondCovGradZSlotCovec (g₀ : SmoothRiemannianMetric I M) (S : Smo
         simp only [smul_eq_mul, RingHom.id_apply]
         ring }
 
-
 omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma zPrincipalCovec_apply (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -991,7 +984,6 @@ private lemma zPrincipalCovec_apply (g₀ : SmoothRiemannianMetric I M) (S : Smo
             (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ]
           - unitModelTangent (I := I) (M := M) g₀ 4
             (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x]) := rfl
-
 
 omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1049,7 +1041,6 @@ private lemma zPrincipalCovec_add (g₀ : SmoothRiemannianMetric I M) (S : Smoot
         from by
         funext j; fin_cases j <;> rfl]
   rw [h1, h2, h3]; ring
-
 
 omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1146,7 +1137,6 @@ def alignedPrincipalEndoZSlot (g₀ g₁ : SmoothRiemannianMetric I M) (S : Smoo
           (zPrincipalCovec_smul (I := I) (M := M) g₀ S V W x c (m.symm e)),
       dualToCotangent_smulC, map_smul, map_smul]
 
-
 omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma alignedPrincipalEndoCZ_inner (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -1170,7 +1160,6 @@ private lemma alignedPrincipalEndoCZ_inner (g₀ g₁ : SmoothRiemannianMetric I
   rw [inverseMetricSharpFib_inner (I := I) g₁ x _ ζ, cotangentToDualLinear_apply,
     cotangentToDual_dualToCotangent]
   exact zPrincipalCovec_apply (I := I) (M := M) g₀ S V W x e ζ
-
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1199,7 +1188,6 @@ lemma alignedPrincipalEndoCZ_trace_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (e.symm d) (e.symm b)
   convert h using 1
   all_goals with_unfolding_all rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem alignedPrincipalEndoC_sub_endoCZ_inner (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -1274,7 +1262,6 @@ def palatiniTracedPrincipalZRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
             smoothExtensionTangent_contMDiff (I := I) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))⟩)
           W x (V x))) i)
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace

@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResJ10CgD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotPrefixProdHNF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KDataSupplyP6D
 
-/-!
-# J10TAIL G4：hnot 由 HNOTRES 组合付清（DW / Cg 线，`_JT`）
-
-* `j10ResE3_of_seq_JT`（PROVED）：序列形 hnot + `hev` ⇒ 逐点形 `J10ResE3_JT`；
-* `DrvResE_DJ3_HNR_JT` / `DrvResE_Cg_DJ3_HNR_JT`：DJ3 孪生的 HNOTRES `_HNR` 档参数化版，无 J10 hnot 合取；
-* `drvDJ3_of_HNR_JT` / `drvCgDJ3_of_HNR_JT`（PROVISIONAL[常数约束 `Cs ≤ C1, C2`、`Ctime₀ ≤ Ctime`]）：
-  `hnotK_seq_a0_HNF` 取档（`drvRX_HNO_of_HNR` 同法）⇒ DJ3 孪生（hnot 合取付清）。
-DT 线不做（Dt 来自先验 TDS，HNOTRES 同）。无新顶层 binder。生成器 `build-logs/scratch/J10TAIL/gen/g4.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,30 +11,17 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-/- Performance-only file-local instance caches (optimisation round 03, module
-`P6DrvResJ10HnrJT`).  `metricScalarAt`, `riemannianEDistOf` and
-`curvatureOperatorLowerBoundAt` require `IsManifold ThreeModel infinity/1/2/3` (and
-`T2Space` / `SigmaCompactSpace`) on the carriers `((Kh k).stage j).Carrier` and on the
-`stageAt` / `castSucc` / `succ` instances of that carrier.  Without a syntactic match the
-level-1/2/3 search routes through `IsManifold.of_le` with an unresolved source level and
-explores every `IsManifold` instance in the environment (~1-3 s per occurrence).  Each
-cached term is exactly the instance that instance search already returns
-(`inferInstance`, or `IsManifold.of_le (n := infinity) (by decide)` for the levels
-derived from infinity); `IsManifold`/`T2Space`/`SigmaCompactSpace` are Prop-valued, so the
-cached instances are proof-irrelevant and definitionally equal to the synthesised ones.
-No declaration, statement, binder, universe, visibility, attribute, priority,
-computational body, producer, import, option or attribution byte is changed. -/
 private local instance stageSmoothInf_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
 
@@ -85,8 +62,6 @@ private theorem j10ResE3_transport_JT {ι : Sort _} {X : ι → Sort _}
   cases hxy
   exact hx
 
-/-- **序列形 hnot ⇒ 逐点形（`_JT`，PROVED）**：`J10ResE2_DJ` / HNOTRES 的 `∀ j : ∀ n, …` 形 + `hev` ⇒
-`J10ResE3_JT`（`Function.update` 把给定 `jn` 拼进 `hev` 选出的序列，`yG` 经 activeStage cast 重建）。 -/
 theorem j10ResE3_of_seq_JT {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
@@ -145,11 +120,8 @@ theorem j10ResE3_of_seq_JT {K : ℕ → RetainedCoreHistory.{u}}
   cases hy
   exact hnot
 
-/-- **`DrvResE_DJ3_JT` 的档参数化孪生（`_JT`，逐字缩写 def，非合同 Prop）**：HNOTRES `_HNR` 同款四改
-（预给 `Nf ζ Rn δ₀ m₀`、records 档换序列、birth 因子 `max (n+1) (Nf n)`、`1 ≤ a₀K·scale` ∀ n），
-并删去 `J10ResE3_JT` 合取（hnot 由 `hnotK_seq_a0_HNF` 付）。 -/
-def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
-    (q : CutoffParameters) (records : GC.LongTime.Ch11.CutoffRecords_C11S F q) (ε C1 C2 : ℝ)
+def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
     (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) → (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) →
@@ -160,7 +132,7 @@ def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inter
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -172,7 +144,7 @@ def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inter
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -332,10 +304,9 @@ def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inter
                     ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
 
-/-- **`DrvResE_Cg_DJ3_JT` 的档参数化孪生（`_JT`，逐字缩写 def，非合同 Prop）**：同上。 -/
 def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
-    (q : CutoffParameters) (records : GC.LongTime.Ch11.CutoffRecords_C11S F q) (Cg ε C1 C2 : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (a₀ : ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
@@ -347,7 +318,7 @@ def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -359,7 +330,7 @@ def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -519,13 +490,10 @@ def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
                     ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
 
-/-- **hnot 由 hnotK producer 付（`_JT`，PROVISIONAL[`DrvResE_DJ3_HNR_JT` 残余；
-常数约束 `Cs ≤ C1`、`Cs ≤ C2`、`Ctime₀ ≤ Ctime`（HNOTRES G-c）]）**：
-`hnotK_seq_a0_HNF` + HNOTRES `drvRX_HNO_of_HNR` 同法取档，`j10ResE3_of_seq_JT` 落到逐点形。 -/
 theorem drvDJ3_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-      {q : CutoffParameters} {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
       {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ},
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       DrvResE_DJ3_HNR_JT F q records ε C1 C2 Ctime T₀ Qt a₀ →
@@ -579,13 +547,10 @@ theorem drvDJ3_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       exact (inv_mul_le_iff₀ (hCb n)).mp h2)
     (fun n i hi b _ _ => hbA n i hi b) y hyG hsel
 
-/-- **hnot 由 hnotK producer 付（`_JT`，PROVISIONAL[`DrvResE_Cg_DJ3_HNR_JT` 残余；
-常数约束 `Cs ≤ C1b`、`Cs ≤ C2b`、`Ctime₀ ≤ Ctimeb`（HNOTRES G-c）]）**：
-`hnotK_seq_a0_HNF` + HNOTRES `drvRX_HNO_of_HNR` 同法取档，`j10ResE3_of_seq_JT` 落到逐点形。 -/
 theorem drvCgDJ3_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-      {q : CutoffParameters} {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
       {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1b C2b : ℝ} {Ctimeb : ℝ≥0}
       {T₀ Qt : ℕ → ℝ} {a₀ : ℝ},
       Cs ≤ C1b → Cs ≤ C2b → Ctime₀ ≤ Ctimeb →
@@ -640,12 +605,10 @@ theorem drvCgDJ3_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
       exact (inv_mul_le_iff₀ (hCb n)).mp h2)
     (fun n i hi b _ _ => hbA n i hi b) y hyG hsel
 
-/-- **组合 consumer（`_JT`，PROVISIONAL[`DrvResE_DJ3_HNR_JT` 残余；`Cs ≤ C1, C2`、`Ctime₀ ≤ Ctime`]）**：
-HNR 档参数化孪生 ⇒ DRVWIRE 核 `DrvResE_DW`（再接既有全局桥 `hDrvJ/hDext_of_drvRes_DW`）；`ha₀` 引擎级。 -/
 theorem drvDW_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-      {q : CutoffParameters} {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
       {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}, 0 < a₀ → 0 ≤ C2 →
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       DrvResE_DJ3_HNR_JT F q records ε C1 C2 Ctime T₀ Qt a₀ →
@@ -654,11 +617,10 @@ theorem drvDW_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   exact ⟨Ct₀, Cs, hCt₀, hCs, fun ha₀ hC2 h1 h2 h3 h =>
     drvResE_DW_of_DJ3_JT ha₀ hC2 (hall h1 h2 h3 h)⟩
 
-/-- **组合 consumer Cg 线（`_JT`，PROVISIONAL[同上，常数取 `C1b C2b Ctimeb`]）**：⇒ `DrvResE_Cg_DC`。 -/
 theorem drvCgDC_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-      {q : CutoffParameters} {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
       {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1b C2b : ℝ} {Ctimeb : ℝ≥0}
       {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}, 0 < a₀ → 0 ≤ C2 →
       Cs ≤ C1b → Cs ≤ C2b → Ctime₀ ≤ Ctimeb →
@@ -668,4 +630,4 @@ theorem drvCgDC_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
   exact ⟨Ct₀, Cs, hCt₀, hCs, fun ha₀ hC2 h1 h2 h3 h =>
     drvResE_Cg_DC_of_DJ3_JT ha₀ hC2 (hall h1 h2 h3 h)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -4,9 +4,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.Endpoint GC.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
@@ -82,8 +82,6 @@ theorem bcFun_injOn_LTP1 : InjOn (bcFun_LTP1 T q) bcSource_LTP1 := by
     rw [max_eq_left (not_le.1 h1).le, max_eq_left (not_le.1 h2).le] at h4
     exact Prod.ext (Prod.mk.inj h3).1 h4
 
-/-- The two-sided collar of the `q`-th boundary torus of a hyperbolic truncation: the
-inner collar of the core (`s ≤ 0`) glued with the cusp-side map `cuspMap q` (`s ≥ 0`). -/
 def bicollar_LTP1 : OpenPartialHomeomorph (Torus × ℝ) H.Carrier :=
   ofInjOnTorusLine_LTP1 (bcFun_LTP1 T q) bcSource_LTP1 isOpen_bcSource_LTP1
     (continuousOn_bcFun_LTP1 T q) (bcFun_injOn_LTP1 T q)
@@ -93,12 +91,12 @@ theorem bicollar_source_LTP1 : (bicollar_LTP1 T q).source = {p | -1 < p.2 ∧ p.
 theorem bicollar_apply_LTP1 (p : Torus × ℝ) : bicollar_LTP1 T q p = bcFun_LTP1 T q p := rfl
 
 theorem bicollar_apply_of_nonpos_LTP1 (t : Torus) {s : ℝ} (hs : s ≤ 0) (hs' : 0 ≤ -s) :
-    bicollar_LTP1 T q (t, s) = T.inclusion (T.boundary.collar q (t, halfPoint (-s) hs')) := by
+    bicollar_LTP1 T q (t, s) = T.inclusion (T.boundary.collar q (t, halfSpacePoint (-s) hs')) := by
   rw [bicollar_apply_LTP1, bcFun_of_nonpos_LTP1 T q hs]
   simp only [bcInner_LTP1, hpt_of_nonneg_LTP1 hs']
 
 theorem bicollar_apply_of_nonneg_LTP1 (t : Torus) {s : ℝ} (hs : 0 ≤ s) :
-    bicollar_LTP1 T q (t, s) = T.cuspMap q (t, halfPoint s hs) := by
+    bicollar_LTP1 T q (t, s) = T.cuspMap q (t, halfSpacePoint s hs) := by
   rw [bicollar_apply_LTP1, bcFun_of_nonneg_LTP1 T q hs]
   simp only [bcOuter_LTP1, hpt_of_nonneg_LTP1 hs]
 
@@ -155,4 +153,4 @@ theorem bicollar_disjoint_LTP1 {q q' : Fin T.count} (hq : q ≠ q') :
   · rw [bcFun_of_pos_LTP1 T q (not_le.1 h1), bcFun_of_pos_LTP1 T q' (not_le.1 h2)] at h
     exact Set.disjoint_left.mp (T.cusp_disjoint hq) ⟨_, rfl⟩ ⟨_, h⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

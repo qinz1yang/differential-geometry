@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Pair
 
-/-!
-# The glued map between two one-saddle slabs
-
-Lane RG03c. For strips `D`, `D'` with the same model, a level matching `ψ` and a map `h` of the
-lower levels, `glue D D' ψ h` is defined by three formulas:
-* on `regI D = χ (openBox 2ε)` it is the chart identity `mapI = χ' ∘ χ⁻¹`;
-* on `regII D`, the points above level `f p + ε / 2` whose flow line meets the level `f p + ε` in
-  `χ (topBox ε)`, it is `mapII`: flow down to level `f p + ε`, apply `χ' ∘ χ⁻¹`, flow up to level
-  `ψ (f x)`;
-* elsewhere it is `mapIII`: flow down to the lower level, apply `h`, flow up to level `ψ (f x)`.
-`mem_regions`: every point of the slab lies in one of `regI D`, `regII D`, `lowDomain D`.
-On their overlaps the formulas agree (`mapIII_eq_mapI`, `mapII_eq_mapI`, `mapII_eq_mapIII`)
-as soon as `h (arc D σ t) = arc D' σ t` for the bottom points with `t² ≤ 2ε`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +9,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 def topBox (ε : ℝ) : Set (MorseModel 2) := {y | |saddleQ y - ε| < ε / 2 ∧ |saddleK y| < 2 * ε}
 
@@ -521,4 +506,4 @@ theorem contMDiffWithinAt_glue (D : GradientLikeStrip I f a b {p})
     exact hIII'.congr_of_eventuallyEq heq (glue_eq_mapIII D D' hf hk hk' hr hrm hrm' ha hb hψ hH
       hx hIII)
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

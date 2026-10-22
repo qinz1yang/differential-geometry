@@ -1,38 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 
-/-!
-# The pants with one filled hole as a regular sublevel set
-
-Chapter 6, packet K06c, second part. A `ConeFilling` is `p ≥ 1` with integers `q, a, b`,
-`p b - a q = 1`. In `PlaneLift × S¹` with coordinates `(z, w)` the base point is
-`conePoint (z, w) = 3/2 + (z/3)^p w^(-a) / 2`, constant along the circle action
-`λ (z, w) = (λ^a z, λ^p w)`; the fibre `z = 0` is the cone fibre over `3/2`. The carrier
-`filledCarrier` is the regular sublevel set `filledFunction (conePoint x) ≤ 0`, where
-`filledFunction` cuts out the disc of radius `3` minus the hole about `-3/2`, so its preimage is the
-pants with the hole about `3/2` filled. The value `0` is regular because `conePoint` is a
-submersion off `z = 0` (`filledFunction_conePoint_regular`).
-
-The lift `coneLift (ζ, λ) = (seamRadius p (4 ‖ζ - 3/2‖ - 2) T₁, T₂)`,
-`T = linearTorusMap !![b, a; q, p] (unit (ζ - 3/2), λ)`, and the chart
-`coneChart (z, w) = (conePoint (z, w), (linearTorusMap !![p, -a; -q, b] (unit z, w)).2)` are
-inverse (`coneLiftPartialDiffeomorph`, from `ζ ≠ 3/2` to `z ≠ 0`), and `conePoint ∘ coneLift` is the
-first projection. The fold `filledFold` is `coneLift` on the pants `productSet 3` and the
-inclusion on the solid torus `solidSet = {‖z‖ ≤ 3}`; it is smooth with bijective differential,
-and the cut carrier `filledCutCarrier = productSet 3 ⊕ solidSet` is oriented by pulling back the
-orientation of the filled carrier along it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure ConeFilling where
   p : ℕ
@@ -573,4 +551,4 @@ abbrev filledCutCarrier : CompactCarrier.{u} where
 
 end ConeFilling
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

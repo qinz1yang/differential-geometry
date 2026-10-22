@@ -8,10 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -19,9 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-/-- A compact terminal ball protects any strictly smaller moving closed ball on
-some positive interval ending at the terminal time. The interval depends on the
-actual flow and the two radii; no global compactness or completeness is assumed. -/
 theorem exists_pos_moving_closedBall_subset_terminal_ball
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b ρ R : ℝ} (hab : a < b)
@@ -106,4 +103,4 @@ theorem exists_pos_moving_closedBall_subset_terminal_ball
   exact ⟨hstay.trans hsource, hcompact₁.of_isClosed_subset
     (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hstay⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

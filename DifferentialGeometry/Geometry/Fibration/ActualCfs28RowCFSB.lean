@@ -3,35 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneZeroBlock
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 import DifferentialGeometry.Geometry.Fibration.ActualCfs26RowCFSB
 
-/-!
-# CFS28 on the enhanced chain: every contributing centre and plane has WHOLE-block locality
-
-Blueprint `master207B.tex`, CFS28 (`lem:fibration-all-contributors-locality`, B:3686–3731). On the
-chain `C : Gaf02ChainE P …` (final family `LocalChartPacketsC14`), stage `st`: the planes are the
-(PP)/(PDEF) planes `L_x = im D(K_a Φ_a)(η_a(q(x)))` of the enhanced plane witnesses (reference `a`
-with a full marker at the model preimage `q(x)` in its core; stage `0` pruned by CFS27's `K_a`,
-stages `1, 2` with EGP06 / SGP04 models), `b = Ξ_st⁻¹`, `128 b Σ_st ≤ 1/5`
-(i.e. `Σ_st ≤ 1/(640b)`), the radii `r = Σ_st ρ ∘ sel_st` at ARBITRARY selected radius preimages.
-
-For `x = π_st 𝓔⁰(p) ∈ S_st` and ANY retained block `i` with `R_i < ρ(p)/16`, every selected centre
-`u ∈ S_st` whose closed `80 b r(u)` ball meets `B(x, 8 b r(x))` has (AL): the WHOLE `i` block of
-`u` vanishes and the WHOLE `i` block of every vector of `L_u` vanishes. The radius preimage
-(`sel`) and the model preimage (`q(u)`) at `u` may differ.
-
-* `ratio_chain_CFSB`: (AM)'s scale chain `ρ(q) ≥ (27/125)ρ(p)` under `128 b Σ ≤ 1/5`.
-* `block_fderiv_eq_zero_of_zero_CFSB`: a block that is identically zero has zero derivative block.
-* `egpModel_smallBlock_CFSB`, `sgpFull_smallBlock_CFSB`: the WHOLE small blocks of the EGP06 / SGP04
-  models are zero (`ρ(c_i) ≤ (99/100)ρ(a)`).
-* **`Gaf02ChainE.cfs28_row_CFSB`**.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +28,6 @@ section Generic
 variable {κ : Type*} [Finite κ] {W : κ → Type*} [∀ i, NormedAddCommGroup (W i)]
   [∀ i, InnerProductSpace ℝ (W i)]
 
-/-- A block of `Φ` that is identically zero has zero derivative block: `(DΦ(a)h)_t = 0`. -/
 theorem block_fderiv_eq_zero_of_zero_CFSB {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Φ : E → BlockSpace W) (t : κ) (hc : ∀ u, Φ u t = 0) (a h : E) :
     fderiv ℝ Φ a h t = 0 := by
@@ -84,8 +61,6 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-/-- **The whole small blocks of EGP06's model vanish**: `ρ(c_i) ≤ (99/100)ρ(a)` ⇒ the `i` block of
-`egpModelGraph a` is identically zero. -/
 theorem egpModel_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : X) (sgn c : CGPTag L Z → ℝ) (i : CGPMarkerIndex L)
     (hi : ρ (cgpMarkerCentre L i) ≤ 99 / 100 * ρ a) (u : ℝ) :
@@ -116,8 +91,6 @@ theorem egpModel_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000
     rfl
 
 open Classical in
-/-- **The whole small blocks of SGP04's full model vanish**: `ρ(c_i) ≤ (99/100)ρ(a)` ⇒ the `i`
-block of `sgpFullGraph a` is identically zero. -/
 theorem sgpFull_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (i : CGPMarkerIndex L)
     (hi : ρ (cgpMarkerCentre L i) ≤ 99 / 100 * ρ a.1) (u : ℝ) :
@@ -140,8 +113,6 @@ theorem sgpFull_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
     rw [ite_eq_right hja, ite_eq_right hS]
   · rfl
 
-/-- **(AM)'s scale chain** under the blueprint's `128 b Σ ≤ 1/5` (`b = ε_c⁻¹`): if `x = π_st𝓔⁰(p)`
-and `y = π_st𝓔⁰(q)` are points of `S_st` whose windows meet, then `ρ(q) ≥ (27/125)ρ(p)`. -/
 theorem ratio_chain_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (st : Fin 3) (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
@@ -183,7 +154,6 @@ theorem ratio_chain_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (10000
     (hsel y hyT) hqy).1
   linarith only [h5, h7, h8]
 
-/-- The whole retained block of `π_st𝓔⁰(q)` vanishes where the cutoff vanishes. -/
 theorem projMap_block_eq_zero_CFSB (st : Fin 3) (i : CGPMarkerIndex L) (q : X)
     (h0 : cgpMarkerCutoff L i q = 0) :
     cgpProjMap L Z (gafStageTags L Z st) q (cgpMarkerTag L Z i) = 0 := by
@@ -207,8 +177,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The model preimage of a reference chart lies within the (AS) range of the reference:
-`ρ(a) ≥ (4/5)ρ(q)` for `q ∈ B(a, D_a ρ(a))`. -/
 theorem ref_ge_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (a : CGPMarkerIndex P.toLocalChartFamily) {q : X}
     (hq : q ∈ ball (cgpMarkerCentre P.toLocalChartFamily a)
@@ -218,11 +186,6 @@ theorem ref_ge_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * 
     (ball_subset_closedBall hq)
   linarith [h.2]
 
-/-- **CFS28** (`lem:fibration-all-contributors-locality`) on the enhanced chain, stage `st`. For
-`x = π_st𝓔⁰(p) ∈ S_st`, every centre `u ∈ S_st` whose closed `80b r(u)` ball meets `B(x, 8b r(x))`
-(`b = Ξ_st⁻¹`, `r = Σ_st ρ ∘ sel_st`, arbitrary radius preimages), and every retained block `i`
-with `R_i < ρ(p)/16`: the WHOLE `i` block of `u` is zero and `L_u` lies in the kernel of the WHOLE
-`i` block (AL). -/
 theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : X}
     {x u : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) p =
@@ -241,7 +204,6 @@ theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : 
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := C.toChain.small_BAS
   have hΔ0 : 0 < Δ := by linarith
   have hdat := gafMarker_data_GAF7 P.toLocalChartPackets hΛ hΔ hLΛ hσs hσs1
-  -- the model preimage `q` of `u` and the scale chain
   have key : ∀ q : X, cgpProjMap P.toLocalChartFamily P.zero
       (gafStageTags P.toLocalChartFamily P.zero st) q = u →
       27 / 125 * ρ p ≤ ρ q ∧ cgpMarkerCutoff P.toLocalChartFamily i q = 0 := by

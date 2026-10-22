@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import Mathlib.GroupTheory.Subgroup.Center
 
-/-!
-The unique displacement vector of a central nonidentity free affine deck motion is nonzero
-and fixed by the whole actual linear group. Conjugation constructs the transformed axis and
-uniqueness identifies its vector, without a supplied invariant direction or holonomy type.
--/
-
 set_option autoImplicit false
 
 noncomputable section

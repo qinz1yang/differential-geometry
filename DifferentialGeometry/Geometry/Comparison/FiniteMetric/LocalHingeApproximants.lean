@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
 
-/-!
-A single smooth approximation sequence and a single increasing subsequence control curvature
-on a fixed compact buffer inside the original local curvature ball. The buffer is chosen
-before the common tail, and the chart convergence and global metric bounds retain that sequence.
--/
-
 set_option autoImplicit false
 
 noncomputable section

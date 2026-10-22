@@ -1,16 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallFace
 
-/-!
-The actual original ball sphere contains a genuine full-circle latitude annulus.
-The native coordinate inverse constructs each point and proves continuous injective parametrization.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private local instance latitudeBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -138,4 +133,4 @@ theorem loopBallAnnulus_face : Set.range loopBallAnnulus ⊆ loopBallWholeFace :
     DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2]
   exact loopBallLatitudePoint_norm q.1 q.2
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

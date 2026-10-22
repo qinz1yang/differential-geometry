@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Quotient
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -56,7 +56,6 @@ theorem hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric_of_eventuallyEq
   · filter_upwards [hpull] with s hs
     exact heq s hs
   · exact heq t hpullt
-
 
 omit [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric
@@ -125,9 +124,9 @@ theorem isSolutionOn_of_surjective_localPullMetric
     (metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
       S.family.metric D.carrier hg g f hf hsurj hpull) hpull
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -158,7 +157,6 @@ theorem isSolutionOn_descendedMetric
         SolutionOn (I := I) (M := N) D) :=
   isSolutionOn_of_surjective_localPullMetric S hS f hf hsurj _ hD hg
     (fun t _ => localPullMetric_descendedMetric (S.family.metric t) f hf hsurj (hcompat t))
-
 
 omit [SigmaCompactSpace M] in
 theorem exists_isSolutionOn_of_metricFiberCompatible
@@ -236,4 +234,4 @@ theorem exists_ricciFlow_of_metricFiberCompatible
       mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds ht.2)] with s hs hslt
     exact hpull s ⟨hs, hslt⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

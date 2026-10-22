@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFineTowerC11Q6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaBlockRadiusC11ND
 
-/-!
-# 块数据 + `nr(3^k) = rad(k+1)` 桥（S-CH11-DOUBLE G2 接线，后缀 `_C11ND`）
-
-`exists_blockData_C11Q6`（FINEPACK）同证明，多交一个合取项
-`∀ k, N.params.neckRadius (3^k) = rad (k+1)`（`rad m = (TW.block m).radius`，来自
-`neckRadius_pow_eq_stateRadius_C11ND` ∘ `exists_surgery_with_retained_raw_caps` 的 `hpref`）。
-其余 6 项与原定理逐字相同；原定理本身不改（它的 `∃ rad` 不带 nr 与 rad 的联系）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,22 +9,21 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory renaming
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory renaming
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles
     → closedPoleSupport_C11Q6,
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests
     → ureSupport_C11Q6
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **块数据 + 桥**：`exists_blockData_C11Q6` 加 `N.params.neckRadius (3^k) = rad (k+1)`。 -/
 theorem exists_blockData_nrBridge_C11ND (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
       (∀ m, 0 < rad m) ∧ (∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1) ∧
@@ -203,5 +193,4 @@ theorem exists_blockData_nrBridge_C11ND (P : OrientedThreeStage.{u}) (g : P.Metr
   · intro k
     exact neckRadius_pow_eq_stateRadius_C11ND TW.toChain q (fun n t ht => (hpref n t ht).2.1) k
 
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

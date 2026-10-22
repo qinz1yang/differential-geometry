@@ -1,31 +1,18 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
-/-!
-# Consumer: FDC03's relative interior on the whole corner tube of the rows' circle bundle
-
-`fdc03_relInterior_circleTube_EFC`: for the row circle bundle `R` (`FC39P0Base.lean`) with an open,
-closed projection, R1's inputs at a rim base point `c₀`, and the local model `M₂ = {h_F ≥ 0}`,
-`M^edge = {h_F ≥ 0, T ≤ 0}` on an open neighbourhood of the whole rim fibre, there is an open
-`U ∋ c₀` such that at EVERY point `x` of the whole tube over `U` — the horizontal face included —
-the relative interior of `M^edge` in `M₂` (computed in the carrier) is `{h_F ≥ 0, T < 0}` and the
-remainder `M₃ = M₂ \ int_{M₂} M^edge` is `{T ≥ 0, h_F ≥ 0}` (FDC03, B:7341–7344; D74-14).
-`relInterior_val_iff_EFC` transfers relative interiors between an open subset and the ambient space.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 universe u
 
-/-- Relative interiors at points of an open subset `O` agree with those computed inside `O`. -/
 theorem relInterior_val_iff_EFC {Y : Type*} [TopologicalSpace Y] {O : Set Y} (hO : IsOpen O)
     {S A : Set Y} {p : O} :
     (p : Y) ∈ Subtype.val '' interior (Subtype.val ⁻¹' A : Set S) ↔
@@ -41,8 +28,6 @@ theorem relInterior_val_iff_EFC {Y : Type*} [TopologicalSpace Y] {O : Set Y} (hO
     rintro _ ⟨⟨q, hq, rfl⟩, hqS⟩
     exact hO''A ⟨hq, hqS⟩
 
-/-- **FDC03 on the whole corner tube of the row circle bundle** (relative interior in the carrier,
-horizontal face included). -/
 theorem fdc03_relInterior_circleTube_EFC (W : CompactCarrier.{u}) (R : CircleBundle W)
     (hcl : IsClosedMap R.proj) (hop : IsOpenMap R.proj) (c₀ : R.Base) {T res : R.domain → ℝ}
     {V : TopologicalSpace.Opens R.Base} (hc₀ : c₀ ∈ V) {Tb hb : R.Base → ℝ}
@@ -75,4 +60,4 @@ theorem fdc03_relInterior_circleTube_EFC (W : CompactCarrier.{u}) (R : CircleBun
     rw [Set.mem_sdiff]
     exact (and_congr Iff.rfl (not_congr (relInterior_val_iff_EFC R.domain.isOpen (p := x)))).trans h
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

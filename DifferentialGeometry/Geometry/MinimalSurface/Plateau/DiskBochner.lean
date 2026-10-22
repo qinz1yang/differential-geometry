@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCommutation
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -17,8 +15,6 @@ open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem second_fderiv_diskMapConformalCoefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -72,8 +68,6 @@ theorem second_fderiv_diskMapConformalCoefficient
   rw [heq]
   exact mul_add _ _ _
 
-
-
 theorem diskMapCovariantThirdPartial_symm_right
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -86,8 +80,6 @@ theorem diskMapCovariantThirdPartial_symm_right
     simpa only [ContinuousAt, zero_smul, add_zero] using h.continuousAt (x := (0 : ℝ))
   filter_upwards [hl.eventually (hs.mem_nhds hz)] with t ht
   exact diskMapCovariantPartial_symm g hs hU ht w x
-
-
 
 theorem diskMapCovariantThirdPartial_trace_eq_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -117,8 +109,6 @@ theorem diskMapCovariantThirdPartial_trace_eq_zero
   rw [covDerivAlong_congr_of_eventuallyEq g (U ∘ line) hzero, covDerivAlong_zero] at hadd
   exact hadd.symm
 
-
-
 theorem diskMapCovariantThirdPartial_harmonic_trace [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -136,8 +126,6 @@ theorem diskMapCovariantThirdPartial_harmonic_trace [T2Space M]
     _ = diskMapCovariantThirdPartial g U z 1 1 1 +
         diskMapCovariantThirdPartial g U z 1 Complex.I Complex.I := by abel
     _ = 0 := diskMapCovariantThirdPartial_trace_eq_zero g hs hU hharm hz 1
-
-
 
 theorem laplacian_diskMapConformalCoefficient_of_harmonic [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

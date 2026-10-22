@@ -10,7 +10,7 @@ open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundl
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -115,7 +115,6 @@ theorem lt_uniformStandardLifetime_of_uniform_scalar_bound
     exact hRm S t htdom (ht.2.trans_lt hθH) x
   exact ((ENNReal.ofReal_lt_ofReal_iff hH).mpr hTH).trans_le (le_uniformStandardLifetime H hcommon)
 
-
 theorem standard_family_scalar_unbounded_before_uniform_lifetime
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hLifetime : uniformStandardLifetime = ENNReal.ofReal T)
@@ -187,4 +186,4 @@ theorem standard_family_scalar_blowup_sequence
   exact tendsto_atTop_mono (fun n => (show (n : ℝ) ≤ (n : ℝ) + 1 by linarith).trans (hx n).le)
     (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

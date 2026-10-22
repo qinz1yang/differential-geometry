@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonJordan
 
-/-!
-# Innermost bigons of a periodic curve family
-
-A height function `g : ℝ → ℝ` of period one crosses the integer levels at the points of
-`crossSet g`. An upper arc is a pair of consecutive crossings at the same level `k` with the
-heights in `(k, k + 1)` in between. If the crossings are transverse and some crossing exists,
-an upper arc exists: around a global maximum of `g` the largest attained integer level is left
-and re-entered. Transversality also makes the crossings in a period finite, so among the upper
-arcs (up to integer shifts) one with minimal horizontal extent exists.
-
-For a lift `Φ` of a torus diffeomorphism with matrix one, `γ t = Φ (t, 0)` and the lifted curve
-family `Φ '' (ℝ × ℤ)`, the bigon of a minimal upper arc is empty (it meets the family only in its
-own arc) and is disjoint from all its non-zero integer translates.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def crossSet (g : ℝ → ℝ) : Set ℝ := {t | ∃ k : ℤ, g t = k}
 
@@ -242,4 +227,4 @@ theorem exists_minimal_upperArc (hg : Continuous g) (hper : ∀ t, g (t + 1) = g
 
 end Periodic
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

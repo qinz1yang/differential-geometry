@@ -230,7 +230,6 @@ theorem edist_distance_cutoff_le
   let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   exact Analysis.CutoffProfile.lipschitzWith_edist a o x y
 
-
 end
 
 end DifferentialGeometry.Geometry.Riemannian

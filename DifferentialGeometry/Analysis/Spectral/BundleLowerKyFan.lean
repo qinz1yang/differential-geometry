@@ -213,5 +213,4 @@ theorem ContinuousOn.iInf_rayleighQuotient_bundle
       (A z).rayleighQuotient v) s :=
   fun z hz => (hA z hz).iInf_rayleighQuotient_bundle
 
-
 end

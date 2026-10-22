@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -30,7 +30,6 @@ def trace2
     {ι : Type*} [Fintype ι]
     (gInv T : ι -> ι -> Real) : Real :=
   ∑ i : ι, ∑ j : ι, gInv i j * T i j
-
 
 theorem trace2_deriv
     {ι : Type*} [Fintype ι]
@@ -197,7 +196,6 @@ def gammaCovCoordAt
       DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 dir j a *
         gammaDot x0 k i a)
 
-
 def gammaTraceCovAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (gammaDot :
@@ -206,7 +204,6 @@ def gammaTraceCovAt
     (x0 : M) (dir j : CoordinateIdx (𝕜 := Real) E) : Real :=
   ∑ p : CoordinateIdx (𝕜 := Real) E,
     gammaCovCoordAt (I := I) cov gammaDot x0 dir p p j
-
 
 def ricciVarCoordRHS
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -412,7 +409,6 @@ theorem lcRicciVarCoord
   refine hsum.congr_deriv ?_
   simp [ricciVarCoordRHS, gammaTraceCovAt, Finset.sum_sub_distrib]
 
-
 def scalarCoordDerivAt
     (f : M -> Real) (x0 : M) (i : CoordinateIdx (𝕜 := Real) E) : Real :=
   mvfderiv (I := I) f x0 (coordinateFrameAt (I := I) x0 i x0)
@@ -421,7 +417,6 @@ def scalarCoordDerivFun
     (f : M -> Real) (x0 : M) (j : CoordinateIdx (𝕜 := Real) E)
     (x : M) : Real :=
   mvfderiv (I := I) f x (coordinateFrameAt (I := I) x0 j x)
-
 
 def scalarCoordSecondAt
     (f : M -> Real) (x0 : M)

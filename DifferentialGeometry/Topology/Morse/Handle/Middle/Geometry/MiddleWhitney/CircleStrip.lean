@@ -180,7 +180,6 @@ theorem circleStrip_middle (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
     rw [hψy] at h0
     exact h0
 
-
 theorem exists_circleStrip (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
     (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
@@ -699,7 +698,6 @@ theorem exists_circleStrip (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
     refine ⟨η', hη', fun y _ h1 h2 h3 => ?_⟩
     have hJ : whitneyAngle y ∈ Icc κ' (Real.pi - κ') := ⟨by linarith only [h2, hκ'], by linarith only [h3, hκ']⟩
     exact hη'O _ _ hJ (by rw [sub_self, abs_zero]; exact hη') _ h1
-
 
 end GradientLikeStrip
 

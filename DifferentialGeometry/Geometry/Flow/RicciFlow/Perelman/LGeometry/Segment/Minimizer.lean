@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Mi
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -114,4 +114,4 @@ theorem exists_isLSegmentMinimizer_of_complete_bounded_curvature
       ⟨hS.scalarCont⟩ T _ a b ha hab.le hR hregBack x y gamma hgamma).mpr
       ⟨hga, hgb, hcost⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

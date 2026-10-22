@@ -2,13 +2,11 @@ import DifferentialGeometry.Topology.Manifold.ActualNormalProjectorSmooth
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-/-! Actual varying orthogonal normal frames with smooth inverse coordinates. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped ContDiff Topology
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ H] {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
@@ -208,4 +206,4 @@ theorem contMDiffOn_actualNormalFrame_transition
   exact ((contMDiffAt_actualNormalFrameCoordinates hemb q x hx.2).clm_comp
     (contMDiff_actualNormalFrameSynthesis hemb p x)).contMDiffWithinAt
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

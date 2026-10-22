@@ -120,7 +120,6 @@ theorem isolatedZero_affineCoordinate (A : E ≃L[ℝ] F) (x : E) (y : F)
 
 variable {d : ℕ}
 
-
 theorem euclideanSphereDegree_linear_inverse
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     euclideanSphereDegree (linearSphereMap A.symm) *

@@ -4,7 +4,6 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Topology.UniformSpace.HeineCantor
 
@@ -95,8 +94,6 @@ theorem iteratedDeriv_rescale_time (q Q s τ v : ℝ) {k : ℕ} (hk : 2 ≤ k) :
   simp_rw [funext (deriv_rescale_time _ _ _ _)]
   simp [iteratedDeriv_const]
 
-
-
 def clippedAffineTime (s τ q Q v : ℝ) : ℝ :=
   τ + max (-1) (min (q * (s + v / Q - τ)) 0) / q
 
@@ -164,7 +161,6 @@ theorem tendstoUniformlyOn_clippedAffineTime {ι : Type*} {l : Filter ι}
   rw [Real.dist_eq, abs_sub_comm]
   exact (abs_clippedAffineTime_sub_le (hqpos i) hv).trans_lt hi
 
-
 theorem tendstoUniformlyOn_comp_clippedAffineTime
     {ι X Y : Type*} {l : Filter ι} [PseudoMetricSpace X] [PseudoMetricSpace Y]
     {q τ : ι → ℝ} {Q s a b : ℝ} (hq : Tendsto q l (𝓝 Q))
@@ -187,6 +183,5 @@ theorem tendstoUniformlyOn_comp_clippedAffineTime
     (clippedAffineTime s (τ i) (q i) Q p.1, p.2)
     ⟨hi (clippedAffineTime_mem_source (hqpos i)), hp.2⟩
   simpa only [Prod.dist_eq, dist_self, max_eq_left (dist_nonneg)] using ht p.1 hp.1
-
 
 end Real

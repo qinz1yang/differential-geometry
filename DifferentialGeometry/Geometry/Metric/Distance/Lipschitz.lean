@@ -11,7 +11,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 theorem riemannianDistance_toReal_lipschitz
     [PreconnectedSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) :

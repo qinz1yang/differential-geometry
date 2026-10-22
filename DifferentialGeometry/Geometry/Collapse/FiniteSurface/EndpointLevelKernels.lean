@@ -3,23 +3,6 @@ import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
 
-/-!
-# Topological kernels for the levels of LFR23 (flow bands)
-
-Pure topology, for a continuous flow `Φ` and a continuous height `η` that increases at a positive
-rate along orbit segments inside an open set `U` (the situation of LFR23 with `η = d(z₀, ·)` and the
-outward field's flow):
-* `mem_closure_lt_of_rate`, `mem_frontier_le_of_rate`: every point of `U` is a limit of points of
-  larger height, so a level point in `U` lies on the frontier of the sublevel;
-* `lt_of_rate_of_lt`: the height strictly increases along orbit segments inside `U`;
-* `isPathConnected_level_of_hittingTime`: a level is path connected when any two of its points are
-  joined inside the band (project the joining path to the level by the hitting time);
-* `exists_embedding_level_of_band_product`: in a band product `e : P × [a, b] → X` (`P` compact
-  Hausdorff), a continuous `F` strictly increasing along every fibre and crossing `s₀` between the
-  two ends has the level `{F = s₀} ∩ range e` as the image of an embedding of `P` (a cross-section
-  homeomorphic to the base level).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +15,6 @@ open DifferentialGeometry.Geometry.FiniteSoul (hittingTime)
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A point of `U` is a limit of points of strictly larger height (flow forward a little). -/
 theorem mem_closure_lt_of_rate {Φ : ℝ → X → X} (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) {η : X → ℝ} {U : Set X} (hU : IsOpen U) {κ : ℝ} (hκ : 0 < κ)
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x))
@@ -54,7 +36,6 @@ theorem mem_closure_lt_of_rate {Φ : ℝ → X → X} (hΦ : Continuous (fun p :
   change η x < η (Φ t x)
   nlinarith [ht.1]
 
-/-- A level point inside `U` lies on the frontier of the sublevel. -/
 theorem mem_frontier_le_of_rate {Φ : ℝ → X → X} (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) {η : X → ℝ} {U : Set X} (hU : IsOpen U) {κ : ℝ} (hκ : 0 < κ)
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x))
@@ -67,7 +48,6 @@ theorem mem_frontier_le_of_rate {Φ : ℝ → X → X} (hΦ : Continuous (fun p 
   linarith
 
 omit [TopologicalSpace X] in
-/-- The height strictly increases along orbit segments inside `U`. -/
 theorem lt_of_rate_of_lt {Φ : ℝ → X → X} (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     {η : X → ℝ} {U : Set X} {κ : ℝ} (hκ : 0 < κ)
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x))
@@ -79,9 +59,6 @@ theorem lt_of_rate_of_lt {Φ : ℝ → X → X} (hΦadd : ∀ s t x, Φ (s + t) 
   rw [← hΦadd, sub_add_cancel] at h
   nlinarith
 
-/-- **Level connectivity.** A level `{η = c}` is path connected if it is nonempty, any two of its
-points are joined inside the band `η⁻¹[a, b]`, and the hitting time of level `c` is continuous on
-the band with the usual specification. -/
 theorem isPathConnected_level_of_hittingTime {Φ : ℝ → X → X}
     (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2)) (hΦ0 : ∀ x, Φ 0 x = x) {η : X → ℝ}
     {a b c : ℝ} (hc : c ∈ Icc a b)
@@ -105,11 +82,6 @@ theorem isPathConnected_level_of_hittingTime {Φ : ℝ → X → X}
   · change Φ (hittingTime Φ η (γ 1) c) (γ 1) = y
     rw [γ.target, hself y hy, hΦ0]
 
-/-- **A cross-section of a band product.** Let `e : P × [a, b] → X` be continuous and injective,
-`P` compact and Hausdorff, and let `F : X → ℝ` be continuous, strictly increasing
-along every fibre `s ↦ e (p, s)`, below `s₀` on the bottom and above `s₀` on the top. Then some
-continuous injective `c : P → X` has range `{x ∈ range e | F x = s₀}` (hence is an embedding onto
-the level). -/
 theorem exists_embedding_level_of_band_product {P : Type*} [TopologicalSpace P] [CompactSpace P]
     [T2Space P] {a b : ℝ} (hab : a ≤ b) {e : P × Icc a b → X} (he : Continuous e)
     (heinj : Function.Injective e) {F : X → ℝ} (hF : Continuous F) {s₀ : ℝ}
@@ -121,7 +93,6 @@ theorem exists_embedding_level_of_band_product {P : Type*} [TopologicalSpace P] 
   set G : Set (P × Icc a b) := {q | F (e q) = s₀} with hG
   have hGc : IsClosed G := isClosed_eq (hF.comp he) continuous_const
   have : CompactSpace G := isCompact_iff_compactSpace.1 hGc.isCompact
-  -- existence of a root on every fibre
   have hex : ∀ p, ∃ s : Icc a b, F (e (p, s)) = s₀ := by
     intro p
     set f : ℝ → ℝ := fun s => F (e (p, projIcc a b hab s)) with hf
@@ -134,7 +105,6 @@ theorem exists_embedding_level_of_band_product {P : Type*} [TopologicalSpace P] 
     refine ⟨⟨s, hs⟩, ?_⟩
     rw [← hfs, hf]
     simp only [projIcc_of_mem hab hs]
-  -- the projection `G → P` is a continuous bijection
   set π : G → P := fun q => q.1.1 with hπ
   have hπc : Continuous π := continuous_fst.comp continuous_subtype_val
   have hπbij : Function.Bijective π := by

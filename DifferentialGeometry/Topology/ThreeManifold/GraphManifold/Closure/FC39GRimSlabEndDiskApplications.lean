@@ -1,26 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimSlabEndDisk
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimAxialCoordinateApplications
 
-/-!
-# FC39 GROUP G, RIMBOX route B: consumer of the slab end disk
-
-Lane FC39-G-RIMBOX. Every interval component of the edge export has, in the edge slab of its
-two-sided axial coordinate, a polar new end disk with the same image as the old one and height equal
-to the level exactly on the rim (`EdgeComponentModels.exists_slabPolarEndDisk_GRIM`, `κ = 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsSEDA_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -30,7 +22,6 @@ local instance diskSmoothSEDA_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :
 
 variable {W : CompactCarrier.{u}}
 
-/-- **The polar new end disk of every interval component.** -/
 theorem EdgeComponentModels.exists_slabPolarEndDisk_GRIM {P : EdgeBundle W}
     (M : EdgeComponentModels P) (i : Fin M.intervalCount) :
     ∃ (V : Set P.Base) (hV : IsOpen V) (φ : P.Base → ℝ),
@@ -65,4 +56,4 @@ theorem EdgeComponentModels.exists_slabPolarEndDisk_GRIM {P : EdgeBundle W}
   refine ⟨δ, hδ0, D, hD, hDinj, hDimm, fun w hw => ?_, hrim⟩
   rw [hpol w hw, one_mul]
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

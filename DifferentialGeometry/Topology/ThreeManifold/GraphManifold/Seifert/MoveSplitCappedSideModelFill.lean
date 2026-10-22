@@ -1,24 +1,10 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelShell
-
-/-!
-# Filling the fake region by a ball
-
-Lane N2d, side model, step 4 (fill). The fake region `D t` of the model solid torus (level
-`sgnR(t) · level < 2`) is open and preconnected: in the plane of the nested circles it is the part
-of a disc on one side of a graph over the imaginary axis (`isPreconnected_levelDisc`), and the
-nested parametrisation is an embedding on the compact annulus. Its image in `ℝ³` under the torus of
-revolution has the image of the unit sphere under the shell diffeomorphism as frontier, so the
-ball filling `exists_ballFill_of_shell` gives a diffeomorphism `G` of `ℝ³` carrying the closed unit
-ball onto the closure of the fake region and agreeing with the shell map near the unit sphere
-(`exists_capFill`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelShell
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,7 +12,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 theorem le_norm_sub_of_level (l : Fin 3) (t : Bool) {w : ℂ} (hw : sgnR t * stripLevel l w < 3) :
     (sideData l t).famR 3 ≤ ‖w - (sideData l t).famC 3‖ := by
@@ -222,9 +208,9 @@ theorem isPreconnected_levelPoints (l : Fin 3) (t : Bool) :
   · rintro ⟨k, hk, rfl⟩
     exact ⟨k.2.2, hk⟩
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -420,4 +406,4 @@ theorem exists_capFill (t : Bool) :
 
 end Lift
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

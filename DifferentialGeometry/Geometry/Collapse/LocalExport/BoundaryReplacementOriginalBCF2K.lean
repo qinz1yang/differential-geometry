@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictECBCF2KApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 
-/-!
-# BCF02: the E-free replacement and the edge piece through the BASES localization (kernel)
-
-Lane BCF2-K, group G5a (toward the frozen `bcf02_pieces_BCF02`, compactness of `P_e`). The BASES
-exit of the boundary chain (`BoundaryGaf02Bases`) states EDP02's (ELoc) — every point of `X₂` lies
-in an ORIGINAL domain `{q ∈ U_i, |η_i| < 4.01Δ, t_B < 4.01Δ}` — so the closedness of the edge piece
-can be run in ORIGINAL coordinates (the closed-side route of FDC02,
-`fdc02_limit_original_inputs_C14`): the limit inequalities are weak, the E-free part of (Repl_∂)
-returns a strict original index `j` (`|η_j| < 2Δ`), and an (ENTRY) clause of the BASES exit (EDP02's
-threshold-5 step: an original point with `|η_j| ≤ 3.5Δ`, `t_B < 5Δ` and `T ≤ 4Δ` lies in `X₂`) puts
-the limit back into the piece. The final-coordinate route (review 68 A3: AM0, LIM, EZ) is the one
-the BASES producer uses to prove (ELoc) itself (`LocalPacketsOnB.bcf02_limit_inputs_BCF2K`).
-
-* `isClosed_of_finite_cover_BCF2K` (topological): `P` described by a finite family of closed sets
-  inside closed `M ∩ V` (base) with re-entry ⟹ `P` closed.
-* `LocalPacketsOnB.isClosed_edgeOriginalDomain_BCF2K`: `{d(·, i) ≤ cρ_i, |η_i| ≤ a, t_B ≤ a}` is
-  closed (`η_i` Lipschitz, `edgeB.smoothing` Lipschitz, `ρ` Lipschitz).
-* `LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K`: the E-free (Repl_∂) on the final family
-  (EGP04 instantiated): `∃ j ∈ I_e^B, q ∈ U_j, |η_j(q)| < 2Δ, ζ_j(q) = 1`.
-* `LocalPacketsOnBFRZ.bcf02_isCompact_edgePiece_localized_BCF2K`: on `(W°, d_ĝ)`, a set `P` inside
-  closed `M₂ ∩ V` with (ELoc) and (ENTRY), `M₂` with its original-coordinate consequences, is closed
-  and compact (`M₂ ⊆ {D ≥ 35}`, compact by `isCompact_le_distanceToBoundary_BDRY1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,10 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Closedness from a finite closed cover with re-entry** (topological kernel): a finite index
-set `I`, closed sets `M`, `V`, `A_i`, and a set `P` with the base description (`x ∈ P` ⟹
-`x ∈ M ∩ V ∩ A_i` for some `i ∈ I`) and the re-entry (`x ∈ M ∩ V ∩ A_i` ⟹ `x ∈ P`):
-`P = ⋃_i M ∩ V ∩ A_i` is closed. -/
 theorem isClosed_of_finite_cover_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} {A : ι → Set X} (hM : IsClosed M) (hV : IsClosed V)
     (hA : ∀ i ∈ I, IsClosed (A i)) (hbase : ∀ x ∈ P, x ∈ M ∧ x ∈ V ∧ ∃ i ∈ I, x ∈ A i)
@@ -72,8 +44,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The original edge domain is closed**: for a revised edge centre `i`,
-`{p | d(p, i) ≤ cρ_i, |η_i(p)| ≤ a, t_B(p) ≤ a}` is closed. -/
 theorem LocalPacketsOnB.isClosed_edgeOriginalDomain_BCF2K
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {i : X} (hi : i ∈ F.edgeB.centres) (a c : ℝ) :
@@ -98,11 +68,6 @@ section Carrier
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The E-free strict replacement (Repl_∂) on the final boundary family**: for `Δ ≥ 2`, EGP04's
-early constants `σ, η`; on every final family with the step-one–three bounds and EGP04's tail
-requests, a point `q` with `D(q) ≥ 35`, outside the `.38`-zero balls and the slim regions, `q ∈
-U_i`, `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ` has a revised centre `j` with `q ∈ U_j`, `|η_j(q)| < 2Δ`
-and `ζ_j(q) = 1` (G4's theorem on the unadjusted blocks; no map `E` enters). -/
 theorem LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -165,13 +130,6 @@ theorem LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K {Δ : ℝ} (hΔ : 2 
   rw [mem_ball]
   linarith only [h, mul_pos hΔ0 hrj]
 
-/-- **The edge piece through the BASES localization is closed and compact** (kernel on
-`(W°, d_ĝ)`). For `Δ ≥ 2`, EGP04's early constants `σ, η`; on every final family with the
-step-one–three bounds and EGP04's tail requests: for closed `M₂, V ⊆ W°`, `M₂` with its
-original-coordinate consequences, and `P` with (ELoc) (`x ∈ P` ⟹ `x ∈ M₂ ∩ V` and `x ∈ U_i`,
-`|η_i(x)| < 4.01Δ`, `t(x) < 4.01Δ` for some `i ∈ I_e^B`) and (ENTRY) (`x ∈ M₂ ∩ V`, `x ∈ U_j`,
-`|η_j(x)| ≤ 3.5Δ`, `t(x) < 5Δ` ⟹ `x ∈ P`): `P` is the finite union `⋃_i M₂ ∩ V ∩ {d(·, i) ≤ 6Δρ_i,
-|η_i| ≤ 4.01Δ, t ≤ 4.01Δ}`, closed and compact. -/
 theorem LocalPacketsOnBFRZ.bcf02_isCompact_edgePiece_localized_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]

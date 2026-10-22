@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformCoreC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformCrossingC12X
 
-/-!
-# Uniform witness constants, window input only at young points (C12X, S16F G6)
-
-Strengthening of `strong_necks_full_uniform_of_window_C12X` (G4): the window input `hwin` is
-needed only at **young** points `R (t - time k) < τw`.  Every point with
-`τmin ≤ R (t - time k)` is already covered by the native `CanonicalBefore` with the uniform
-constants `C1 C2` (old-point branch), whether or not it lies in a cap window.  Heuristically (not
-proved here) this removes the late part of the window born at the current event, where the
-standard-solution scalar lower bound `c₀ / (1 - T)` makes `R (t - time k)` large.  The open input
-now concerns young window points away from the core only (design §6 (b)(c)).  Same conclusion and
-same uniform pair `C1* = max C1 (max Ccore Cu)`, `C2* = max C2 (max (max Ccore Cu) Cgrad)`; G4's
-input implies this one by forgetting youngness.  Conditional on `hwin`: not counted as S16
-supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,12 +8,10 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **Uniform witness constants** for the full strong-neck class theorem, conditional on the
-window-minus-core input at young points `hwin` (stated inline, an explicit hypothesis). -/
 theorem strong_necks_full_uniform_of_youngWindow_C12X (ε : ℝ) (hε : 0 < ε)
     (hεS : ε ≤ εStrong_C12X.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
     ∃ Ccore : ℝ, 1 ≤ Ccore ∧ ∀ Cu : ℝ,
@@ -210,6 +193,6 @@ theorem strong_necks_full_uniform_of_youngWindow_C12X (ε : ℝ) (hε : 0 < ε)
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin' y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

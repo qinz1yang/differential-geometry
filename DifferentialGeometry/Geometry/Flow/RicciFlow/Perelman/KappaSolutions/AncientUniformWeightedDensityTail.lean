@@ -9,7 +9,7 @@ open DifferentialGeometry.Analysis.Measure
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff Manifold ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -155,4 +155,4 @@ theorem exists_uniform_ancient_sqrt_redLength_mul_redDensity_integral_bound
     ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ *
       ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

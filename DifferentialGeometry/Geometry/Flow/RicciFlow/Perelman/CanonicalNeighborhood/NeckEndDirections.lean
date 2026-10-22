@@ -9,9 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
 
 private theorem sqrt_mul_gt_fourteen {a d : ℝ} (ha : 0 < a) (hd : 0 ≤ d)
@@ -174,11 +174,11 @@ theorem exists_card_bound_of_separated_radial_segments
   have hcard := hpack nk hmetric S hS hSsep
   simpa only [S, Finset.card_image_of_injective _ hyinj, Finset.card_univ, Nat.card_eq_fintype_card] using hcard
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
 
 theorem totallyBounded_limiting_directions_of_convergent_neck_separators
@@ -233,4 +233,4 @@ theorem totallyBounded_limiting_directions_of_convergent_neck_separators
     (fun i => hdist (rep i)) hsep
   simpa only [Nat.card_eq_fintype_card, Fintype.card_coe] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

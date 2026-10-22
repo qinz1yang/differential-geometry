@@ -6,11 +6,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -119,7 +119,6 @@ theorem exists_good_point_neck_arm_bounds
     (fun w hw => hano w ⟨hsa'.2.trans ((hafteri 0).trans hw.1), hw.2⟩)
   exact hbno w ⟨hsb'.2.trans ((hafteri 1).trans hw.1), hw.2⟩ hwin
 
-
 theorem good_point_neck_arm_bounds
     (kappa : ℝ) {alpha theta : ℝ} (halpha : 0 < alpha) (hsmall : alpha < 1 / 44)
     (htheta : 0 < theta) :
@@ -152,4 +151,4 @@ theorem good_point_neck_arm_bounds
   let P : PointedFlowData.{u, 0, 0} I3 D := { M := M, basepoint := x, S := S, isSolution := hS }
   exact hbody D P o epsStar x t hW.choose le_rfl hreg
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

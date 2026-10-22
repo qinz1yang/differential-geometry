@@ -9,7 +9,6 @@ namespace DifferentialGeometry.VectorField
 variable {d : ℕ} {g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ}
   {a : EuclideanSpace ℝ (Fin (d + 1))}
 
-
 theorem hasContinuousIsolatedZero_gradient_of_hessian_nondegenerate
     (hg : ContDiffAt ℝ 2 g a) (hcrit : fderiv ℝ g a = 0)
     (hnd : (QuadraticMap.associated
@@ -20,7 +19,6 @@ theorem hasContinuousIsolatedZero_gradient_of_hessian_nondegenerate
     ((gradient_eq_zero_iff (f := g) (x := a)).mpr hcrit)
   erw [linearizationAtZero_modelSpace_eq_fderiv]
   exact det_fderiv_gradient_ne_zero hg hnd
-
 
 theorem index_gradient_eq_neg_one_pow_sigNeg
     (hg : ContDiffAt ℝ 2 g a)
@@ -38,7 +36,6 @@ theorem index_gradient_eq_neg_one_pow_sigNeg
   erw [linearizationAtZero_modelSpace_eq_fderiv]
   exact sign_det_fderiv_gradient hg hnd
 
-
 theorem exists_index_gradient_eq_neg_one_pow_sigNeg
     (hg : ContDiffAt ℝ 2 g a) (hcrit : fderiv ℝ g a = 0)
     (hnd : (QuadraticMap.associated
@@ -48,7 +45,6 @@ theorem exists_index_gradient_eq_neg_one_pow_sigNeg
         (-1 : ℤ) ^ sigNeg (DifferentialGeometry.Topology.Morse.chartHessianAt g a) :=
   ⟨hasContinuousIsolatedZero_gradient_of_hessian_nondegenerate hg hcrit hnd,
     index_gradient_eq_neg_one_pow_sigNeg hg hnd _⟩
-
 
 theorem exists_index_gradient_of_isNondegenerateCriticalPointAt
     (hg : ContDiffAt ℝ 2 g a)

@@ -36,7 +36,6 @@ private theorem fderiv_fderiv_fun_mul_apply
     ContinuousLinearMap.smulRight_apply, smul_eq_mul]
   ring
 
-
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 local notation "V" => EuclideanSpace ℝ ι
 
@@ -45,7 +44,6 @@ def scalarEllipticOperator (A : V → Matrix ι ι ℝ) (b : V → ι → ℝ)
   (∑ i, ∑ j, A x i j * fderiv ℝ (fderiv ℝ u) x
       (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) +
     ∑ i, b x i * fderiv ℝ u x (EuclideanSpace.single i 1)
-
 
 theorem scalarEllipticOperator_mul
     (A : V → Matrix ι ι ℝ) (b : V → ι → ℝ) {f g : V → ℝ} {x : V}
@@ -190,7 +188,6 @@ theorem scalarEllipticOperator_sum {κ : Type*}
       rw [scalarEllipticOperator_add A b (hf k (Finset.mem_insert_self k s))
         (ContDiffAt.sum fun j hj => hf j (Finset.mem_insert_of_mem hj))]
       rw [ih (fun j hj => hf j (Finset.mem_insert_of_mem hj))]
-
 
 end DifferentialGeometry.Analysis
 

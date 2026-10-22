@@ -1,38 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamilySection
 
-/-!
-# Review 51, A1 + A7 + P2: the regional edge kernel with disk packets and sections (lane BE-1)
-
-External review 51 (P0-B, items A1 and A7; P2): the boundary base family must carry, for the
-ACTIVE edge family, the closed route's same-chart certificates — LC84's `EdgeDiskPacket` over the
-family's own chart with the height on the family's own smoothing (`LocalChartPacketsD.edgeDisk`)
-and EGP05's section over `(−8.5Δ, 8.5Δ)` (`LocalChartPacketsC14.edge_section`, blueprint 207B,
-B:5042–5053), both produced by the SAME construction; the regional edge kernel is unfolded ONCE and
-called at the carrier/region level for each region (old `{D > 10}`, new `{D > 20}`).
-
-* `normalized_volume_and_derivatives_BE1`: LPA01's normalized analytic data at a point in the form
-  of the disk kernel's hypotheses (`ρ(p)⁻² g`, volume of the unit ball, derivative bounds on balls of
-  radius `< b⁻¹`); `normalized_volume_and_derivatives_LC87` without `[CompactSpace X]` and with the
-  radius bound `R < b⁻¹` itself.
-* `exists_regional_edgeDiskFamily_BE1`: the regional edge kernel. Threshold chain = the chain of
-  `exists_regional_edgeFamily_BDRY4` with the disk/section kernel's smallness folded in (`σ₀ ≤ 10⁻¹⁰`,
-  `τ₀ ≤ 10⁻³⁰` by `min`; `ε, μ ≤ 10⁻⁸` and `100ΔΛ ≤ 10⁻⁸` as hypotheses, as in the closed producer
-  `eventually_nonempty_localChartFamilyEADS`) and the disk threshold `bd₀` after `(K, v, A)` and before
-  `b`; every threshold is chosen before the carrier and the regions. On a complete, proper,
-  σ-compact, connected, oriented carrier, for regions `U₂ ⊆ U₁ ⊆ Kc`: ONE `EdgeFamilyOn … U₁ U₂`
-  (the family of `exists_regional_edgeFamily_BDRY4`: LFR44 witnesses, BDRY3's selection, ONE global
-  smoothing) together with, for THAT family, at every centre `j`:
-  (coarse) the recorded coarse-border composite,
-  (disk) an `EdgeDiskPacket P` (normalized at `j`, height on the family's smoothing) with
-  `P.toEdgeChart = F.chart j hj`,
-  (section) a continuous `s : (−8.5Δ, 8.5Δ) → X` with `η_j(s a) = a`, `t(s a) < Δ/100` and
-  normalized distance `d(s a, j) < 10Δ` (i.e. `< 10Δρ(j)`).
-  The disk packet and the section come from ONE call of
-  `exists_edgeDiskPackets_sections_of_strong_edge_family` on the selected centres (the same call
-  that produces the smoothing and the charts).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -62,8 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- LPA01's normalized analytic data at a point in the form of the disk kernel's threshold
-hypotheses (`ρ(p)⁻² g`, derivative bounds on balls of radius `< b⁻¹`); no compactness. -/
 theorem normalized_volume_and_derivatives_BE1 {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [SigmaCompactSpace X]
     [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) X]
@@ -114,11 +80,6 @@ theorem normalized_volume_and_derivatives_BE1 {X : Type} [mX : MetricSpace X] [C
     rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
     exact hd
 
-/-- **The regional edge kernel with LC84 disk packets and EGP05 sections on the SAME family.** See
-the module docstring. Parameter order: the prefix of `exists_regional_edgeFamily_BDRY4` (edge-chart
-constants `βc, γc → σ₀, Δ₀`; `Δ → τ₀, κ₀, bc₀`; `σc, ε, μ, τ, s, b', s' → a₀, b₁`; `Λ`) with
-`ε, μ ≤ 10⁻⁸` and `100ΔΛ ≤ 10⁻⁸`; then the analytic data `v, A → bd₀`; the strong quality `b`
-(`b < bd₀`); LFR44's `b₀`; then the carrier, the scale, `β`, `σ` and the regions. -/
 theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc < γc / 1000)
     (hγc : 0 < γc) (hγc1 : γc < 1 / 100) (K : ℕ) (hK : 5 ≤ K) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
@@ -252,7 +213,6 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
   obtain ⟨b₀, hb₀, hdens⟩ := hdens b hb hb100
   refine ⟨b₀, hb₀, fun X mX _ _ _ _ _ _ g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1 σ hσa₀ U₁ U₂ Kc
     hKc hU₁ hU₂ hmargin hmodel hsecκ hsecb hsecM hvol0 hder0 => ?_⟩
-  -- the Riemannian instances of the aligned metric
   let instRB : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have instCRB : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric g
@@ -267,7 +227,6 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
   have hsmall : ((Real.toNNReal Λ : NNReal) : ℝ) * Δ ≤ 1 / 100 := by
     rw [hΛc]
     linarith only [hΛΔ]
-  -- LFR44's strong-edge selection: candidates the strong edges of `U₁`
   let Es : Set X := {a | a ∈ U₁ ∧
     @isEdgePoint.{0, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s}
   let N : Set X := {p | p ∈ U₂ ∧ p ∈ scaledSplittingStratum.{0, 0} ρ hρpos β 1 ∧
@@ -294,11 +253,9 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
   have hJeS : ∀ j ∈ Je,
       @isEdgePoint.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) j Δ b s :=
     fun j hj => (hJeE hj).2
-  -- the multiplicity
   have hbudgetM : ((Real.toNNReal Λ : NNReal) : ℝ) * (2000000 * Δ) ≤ 1 / 4 := by
     rw [hΛc]
     linarith only [hΛΔ]
-  -- Separate the vacuous case before elaborating the disk/section producer's result.
   rcases Je.eq_empty_or_nonempty with hJe | hJne
   · subst Je
     exact ⟨{ centres := ∅
@@ -320,7 +277,6 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
       fun j hj => (notMem_empty j hj).elim,
       fun j hj => (notMem_empty j hj).elim,
       fun j hj => (notMem_empty j hj).elim⟩
-  -- ONE call gives ONE smoothing, the charts, disk packets and sections at each selected centre.
   have hcentre := fun p (hp : p ∈ hJefin.toFinset) =>
     normalized_volume_and_derivatives_BE1 g hEnorm (p := p) (b := b) (hρpos p) (K := K) Aprof
       (hvol0 p (hJeU p (hJefin.mem_toFinset.mp hp)))

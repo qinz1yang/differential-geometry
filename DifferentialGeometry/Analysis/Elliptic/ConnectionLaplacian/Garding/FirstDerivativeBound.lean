@@ -1,11 +1,10 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Basic
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
 import DifferentialGeometry.Analysis.Integration.L2.Pairing.CauchySchwarz
+
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -33,7 +32,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma tensorL2Norm_sq_toFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) :
@@ -41,7 +39,6 @@ lemma tensorL2Norm_sq_toFun
       tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun := by
   rw [tensorL2Norm_def]
   exact Real.sq_sqrt (tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun)
-
 
 lemma tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
@@ -51,7 +48,6 @@ lemma tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner
       - tensorL2Inner (I := I) (M := M) g 0 2
           (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun T.toFun :=
   green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed (I := I) (M := M) g T T
-
 
 theorem covGrad_l2NormSq_le_rawConnLap_mul_self
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
@@ -79,7 +75,6 @@ theorem covGrad_l2NormSq_le_rawConnLap_mul_self
         |tensorL2Inner (I := I) (M := M) g 0 2 ΔT.toFun T.toFun| :=
     neg_le_abs _
   exact le_trans hneg_le hcs
-
 
 theorem covGrad_l2Norm_le_geomMean
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :

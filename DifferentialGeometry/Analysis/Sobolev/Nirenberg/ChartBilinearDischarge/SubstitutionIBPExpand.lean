@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionSmoothApprox
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -147,7 +146,6 @@ theorem chart_bilinear_identity_h1_0_smooth_seq
     h_thick_compact h_thick ψ weak_partial_ψ hψ_lp hψ_grad_lp ψ_seq
     hψ_seq_smooth hψ_seq_cs hψ_seq_support hψ_seq_l2 hψ_seq_grad_l2
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_at_v_h
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -216,7 +214,6 @@ theorem variational_identity_at_v_h
     h_thick_compact h_thick v_h weak_partial_v_h hv_h_lp hv_h_grad_lp
     v_h_seq h_v_seq_smooth h_v_seq_cs h_v_seq_support h_v_seq_l2
     h_v_seq_grad_l2
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_v_h_expanded
@@ -334,7 +331,6 @@ theorem variational_identity_v_h_expanded
     rw [hy j]
   rw [← h_principal_eq]
   exact h_var_id_at_v_h
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_after_ibp
@@ -552,7 +548,6 @@ theorem variational_identity_after_ibp
     exact h_ibp_per_ij i j
   rw [h_int_swap_before, h_per_ij_eq, ← h_int_swap_after] at h_expanded
   exact h_expanded
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_after_product_rule

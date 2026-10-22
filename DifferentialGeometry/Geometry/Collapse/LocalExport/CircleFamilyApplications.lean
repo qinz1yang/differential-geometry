@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
 
-/-!
-# Consumers of the LC87 circle family
-
-* `CircleFamily.exists_cutoff_eq_one`: stratum exhaustion — every point of the two-stratum lies in
-  the plateau of the cutoff of some selected circle chart.
-* `CircleFamily.nonempty_circle_diffeomorph`: in dimension three every fibre of every selected
-  chart is diffeomorphic to the circle (fibre type, LC83).
-* `eventually_two_stratum_exhausted_by_circle_family`: on one late tail of the closed standing
-  sequence, the family of `eventually_nonempty_circleFamily` exhausts the two-stratum by plateaus.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -33,14 +22,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {X : Type u} [mX : MetricSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ}
 
-/-- Stratum exhaustion: every two-stratum point lies in the plateau of a selected cutoff. -/
 theorem exists_cutoff_eq_one (F : CircleFamily I X ρ hρ β) {p : X}
     (hp : p ∈ scaledSplittingStratum.{u, 0} ρ hρ β 2) :
     ∃ j ∈ F.centres, F.cutoff j p = 1 := by
   obtain ⟨j, hj, hsub⟩ := F.covers p hp
   exact ⟨j, hj, F.plateau j hj p (hsub (mem_ball_self (hρ p)))⟩
 
-/-- Fibre type: in dimension three every fibre of a selected circle chart is a circle. -/
 theorem nonempty_circle_diffeomorph (F : CircleFamily I X ρ hρ β)
     (hdim : Module.finrank ℝ E = 3) {j : X} (hj : j ∈ F.centres) :
     let c := F.chart j hj
@@ -68,8 +55,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- On one late tail of the closed standing sequence, the circle family of
-`eventually_nonempty_circleFamily` exhausts the two-stratum of its scale by cutoff plateaus. -/
 theorem eventually_two_stratum_exhausted_by_circle_family (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℕ → ℝ, 0 < β 2 → β 2 ≤ β₀ → ∀ σ : ℝ, 0 < σ → σ < 1 → σ ≤ a₂ →

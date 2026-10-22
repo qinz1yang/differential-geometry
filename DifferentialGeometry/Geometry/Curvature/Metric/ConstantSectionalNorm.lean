@@ -45,8 +45,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-/-- The actual Hilbert--Schmidt square of a constant-sectional curvature tensor.
-The hypothesis and conclusion are pointwise and include boundary points. -/
 theorem normSq0S_metricRm04At_eq_of_constant_sectional_numerator
     (g : SmoothRiemannianMetric I M) (x : M) (κ : ℝ)
     (hsec : ∀ u v : TangentSpace I x,
@@ -78,7 +76,6 @@ theorem normSq0S_metricRm04At_eq_of_constant_sectional_numerator
   simpa only [Fintype.card_fin] using
     sum_sq_constant_curvature_coefficients (Idx := Fin (Module.finrank ℝ E)) κ
 
-/-- The same pointwise identity for the existing squared curvature-jet norm. -/
 theorem curvDerivNormSq_zero_eq_of_constant_sectional_numerator
     (g : SmoothRiemannianMetric I M) (x : M) (κ : ℝ)
     (hsec : ∀ u v : TangentSpace I x,
@@ -89,7 +86,6 @@ theorem curvDerivNormSq_zero_eq_of_constant_sectional_numerator
   change normSq0S g x 4 (metricRm04At g x) = _
   exact normSq0S_metricRm04At_eq_of_constant_sectional_numerator g x κ hsec
 
-/-- The actual curvature derivative norm at order zero has the same square. -/
 theorem curvatureDerivativeNorm_zero_sq_eq_of_constant_sectional_numerator
     (g : SmoothRiemannianMetric I M) (x : M) (κ : ℝ)
     (hsec : ∀ u v : TangentSpace I x,
@@ -100,7 +96,6 @@ theorem curvatureDerivativeNorm_zero_sq_eq_of_constant_sectional_numerator
   rw [curvatureDerivativeNorm_sq_eq_normSq0S]
   exact normSq0S_metricRm04At_eq_of_constant_sectional_numerator g x κ hsec
 
-/-- In dimension three, sectional curvature `-1/4` has tensor norm square `3/4`. -/
 theorem curvatureDerivativeNorm_zero_sq_eq_three_quarters_of_constant_sectional_neg_quarter
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (hsec : ∀ u v : TangentSpace I x,
@@ -111,8 +106,6 @@ theorem curvatureDerivativeNorm_zero_sq_eq_three_quarters_of_constant_sectional_
     g x (-(1 / 4 : ℝ)) hsec, hdim]
   norm_num
 
-/-- A uniform order-zero reference bound for any three-dimensional metric
-with sectional curvature `-1/4`, including at boundary points. -/
 theorem curvatureDerivativeNorm_zero_le_one_of_constant_sectional_neg_quarter
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (hsec : ∀ u v : TangentSpace I x,

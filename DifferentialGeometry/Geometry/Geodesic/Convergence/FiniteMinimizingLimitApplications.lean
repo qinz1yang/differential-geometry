@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimitBinding
 
-/-!
-# LC50′ consumers: the base-point form for T0's data (LFR49's shape)
-
-LFR49 (A:29154–29158) uses LC50's minimizing-direction argument with the FIXED endpoint
-`p_i = j_i q`, the base points of T0. With T0's pointing clause `j i q = p (φ i)`, minimizing
-directions towards `p (φ i)` converge to minimizing `G`-directions towards `q`.
-
-* `exists_subseq_basepoint_direction_limit_of_finite_cheeger_gromov`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,9 +15,6 @@ open DifferentialGeometry.Geometry.MetricSmoothing
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LC50′ towards the base points of T0.** For T0's data (`3 ≤ K`), minimizing
-`g (φ i)`-unit directions from `j i (x i)` to the base point `p (φ i)` have, after extraction,
-inverse lifts converging to a minimizing `G`-direction from `v.proj ∈ C` to `q`. -/
 theorem exists_subseq_basepoint_direction_limit_of_finite_cheeger_gromov {n K : ℕ} (hK : 3 ≤ K)
     {X : ℕ → Type*} [∀ i, MetricSpace (X i)]
     [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (X i)]

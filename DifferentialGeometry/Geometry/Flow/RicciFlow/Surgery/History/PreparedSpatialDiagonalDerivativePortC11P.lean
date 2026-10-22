@@ -1,35 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluing
-
-/-!
-# S-CH11-FIX9 port of astra `PreparedSpatialDiagonalDerivative`（`PortC11P`）
-
-来源：donor `PreparedSpatialDiagonalDerivative.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `hv` 的 `last` 情形：`simpa only [hj, stageEndTime_last] using htop` 的 `htop` 是
-  `(S.tower.history n).horizon`，目标是 `H.horizon`（`H` 为 let），simpa 的收尾不通过 →
-  `simp only [H.stageEndTime_last]` 后 `exact htop`（defeq）；
-* `hv` 的 `cast` 情形：`change … ∈ Ico (H.time i.castSucc) (H.time i.succ) at hd` 不是 defeq
-  （`stageDomain` 经 `Fin.lastCases`，只有 `Fin.lastCases_castSucc` 的命题等式）→
-  `simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hd`；
-* 2 处 `S.quality_state_prefix …`：`open private PreparedSpatialChain.quality_state_prefix from …`
-  只开放全名，点记号 `S.quality_state_prefix` 找不到 private 声明 → 写全名
-  `PreparedSpatialChain.quality_state_prefix S …`。
-
-原路径 `PreparedSpatialDiagonalDerivative` 是只 import 本文件的 re-export shim（无 donor 下游）。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private quality_prefix_stage quality_common_prefix_open_stage
@@ -88,8 +69,6 @@ private theorem exists_geometric_open_band (s : ℝ) (hs : 0 ≤ s) :
 
 end PreparedSpatialChain
 
-/-- The retained old native estimates control the same observation flow at its
-current diagonal radius, on genuine positive-age interior stage germs. -/
 theorem PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -100,7 +79,7 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower)
     (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hdiagonal : ∀ v : ℝ, 0 ≤ v → q.neckRadius v =
       (CutoffParameters.diagonal (fun m => (S.observation m).parameters)).neckRadius v) :
@@ -198,4 +177,4 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold
   rw [hGerm.derivWithin_eq_of_nhds, hGerm.eq_of_nhds]
   exact hbound
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

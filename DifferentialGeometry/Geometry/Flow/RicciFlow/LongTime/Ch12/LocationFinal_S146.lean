@@ -1,29 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SlabForward_S147
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HBirthPt_S146
 
-/-!
-# CH12-S146, group 2c: the last stage of the survival induction (location in `B(p, 2ρ)`)
-
-`final_location_S146`: a point `y` of the last stage with `d_{initialMetric last}(q, y) < a`, `a e^{9 Kb (s.time - time last)} < Abar ≤ ρ`,
-and the tube `|Rm| ≤ Kb` on `B_t(q, Abar)` for `t ∈ [time last, s.time]` (final slab), lies in `B_{s.metric}(p, 2ρ)`.
-Proof: the final slab as an `IncomingSlab` (`restrictIncoming`, as in `fwd_scalar_lower_S134`) + `slab_forward_ball_S147`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem final_location_S146 (s : RegularSlice F.observation) {p q : s.stage.Carrier}
     {ρ Kb Abar a : ℝ} (hK : 0 ≤ Kb) (ha : 0 < a)
@@ -89,4 +81,4 @@ theorem final_location_S146 (s : RegularSlice F.observation) {p q : s.stage.Carr
   change riemannianEDistOf s.metric p y < ENNReal.ofReal (2 * ρ)
   rwa [two_mul, ENNReal.ofReal_add hρ hρ]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

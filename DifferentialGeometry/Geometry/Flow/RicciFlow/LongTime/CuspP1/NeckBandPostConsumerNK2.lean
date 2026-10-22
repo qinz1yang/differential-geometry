@@ -1,27 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandPostNK2
 
-/-!
-# G3 的 consumer（S-W-NECK-2，后缀 `_NK2`）
-
-R3 全链：SURGERY-2 `exists_window_separation_SG2`（分离 `(KD, U, V)`）+ G3
-`scalar_nonneg_on_retained_slab_NK2`（`{0 ≤ z_s ≤ 50}` 上 `R_post ≥ 0`）+ IMS06 G10 的集合版 ⑧
-（collar `R_post < 0`）：`γ_s ⊆ range ι_s` 且 `hneg` 时 `γ_s ⊆ U`。`hneg` 是唯一剩下的显式前提
-（`cores.metric_error` 的 `C²` 推论，O-W-IMS06 的 ⑧ 余项）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **R3 全链（modulo `hneg`）**：`∃ KD`（紧，与 `s` 无关）、`∃ d > 0`，`s ∈ J ∩ [τ₀ − d, τ₀)` 时存在开不交
-`U V ⊆ M_s`，`M_s ∖ ⋃_b e_s '' Σ_b ⊆ U ∪ V`，`U ⊆ ι_s '' interior KD`，且 `γ_s ⊆ U`。 -/
 theorem exists_window_separation_gamma_NK2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (N : ℕ) (i : Fin (F.observation.history N).eventCount) {p : CutoffParameters}
     (R : GeometricCutoffRecord (F.observation.history N) i p)
     (hcol : ∀ b : ((F.observation.history N).event i).RetainedBoundaryIndex,
@@ -61,4 +50,4 @@ theorem exists_window_separation_gamma_NK2 {P : OrientedThreeStage.{u}} {g : P.M
       neckSlab_SG2 R b (Icc 0 50))
     (fun b => hnn s (hJh s hs).1 (hJh s hs).2 hact hs1 hs2 b) θ
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

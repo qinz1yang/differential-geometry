@@ -15,7 +15,6 @@ namespace DeGiorgi
 variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-
 theorem IsHomogeneousWeakSolution.ae_le_of_memH01_sub
     {Ω : Set E} (hd : 2 ≤ d) (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     {A : EllipticCoeff d Ω} {u h : E → ℝ} (hh : IsHomogeneousWeakSolution A h)
@@ -215,7 +214,6 @@ private theorem memW01p_pos_part
       (MeasureTheory.Lp.lipschitzWith_pos_part.dist_le_mul (φ n x) (u x))
   exact (exists_weakly_convergent_gradients_of_tendsto_L2 hΩ hp0 hpLp hbound hlim).1
 
-
 theorem IsSubsolution.ae_le_zero_of_memH01
     {Ω : Set V} (hd : 2 ≤ d) (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     {A : EllipticCoeff d Ω} {u : V → ℝ} (hu : IsSubsolution A u)
@@ -254,7 +252,6 @@ theorem IsSubsolution.ae_le_zero_of_memH01
   have hzero := ae_eq_zero_of_memH01_of_gradLpOfWitness_eq_zero hd hΩ hΩb hp0 hpw hLp
   filter_upwards [hzero] with x hx
   exact (le_max_left (u x) 0).trans (le_of_eq hx)
-
 
 theorem IsSubsolution.ae_le_of_memH01_sub
     {Ω : Set V} (hd : 2 ≤ d) (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)

@@ -2,12 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
 import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
 
-/-!
-The fixed round cylinder supplies a packet, a product model and its surface factor at one
-arbitrarily small common approximation scale. The geometric splitting and curvature bounds
-are reused from the cylinder factory; both thresholds are imposed on the same approximation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

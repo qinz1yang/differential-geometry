@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff

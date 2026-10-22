@@ -1,14 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialEdgeBundle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialEdgeBundle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Edges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 local instance carrierCharts_RegistryX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -81,16 +80,16 @@ theorem radialCircleTriv_fibre (c : Circle) (x : ClosedCell 2) :
 
 theorem radialCircleTriv_height (q : ClosedCell 2 × Circle) :
     height (radialCircleTriv q) =
-      ‖(GC.Seifert.unitDiscClosedCell.{0}.symm q.1).down.val‖ ^ 2 / 4 - 1 :=
-  edgeHalfCarrier_height (GC.Seifert.unitDiscClosedCell.{0}.symm q.1, q.2)
+      ‖(DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm q.1).down.val‖ ^ 2 / 4 - 1 :=
+  edgeHalfCarrier_height (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm q.1, q.2)
 
 theorem radialCircleTriv_boundary (c : Circle) {x : ClosedCell 2} :
     x ∈ diskRim ↔ height (radialCircleTriv (x, c)) = -(3 / 4 : ℝ) := by
-  have hi := (GC.Seifert.unitDiscClosedCell.{0}.symm.isLocalDiffeomorph x).isBoundaryPoint_iff
+  have hi := (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm.isLocalDiffeomorph x).isBoundaryPoint_iff
     (by simp)
   rw [radialCircleTriv_height]
   change (𝓡∂ 2).IsBoundaryPoint x ↔ _
-  rw [hi, GC.Seifert.unitDisc_isBoundaryPoint_iff]
+  rw [hi, DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDisc_isBoundaryPoint_iff]
   constructor <;> intro h <;> linarith only [h]
 
 theorem radialCircleTriv_range :
@@ -179,4 +178,4 @@ def radialEdgeComponentModels : EdgeComponentModels radialEdgeBundle where
   circleTriv_disk _ := radialCircleTriv_disk
   circleTriv_rim _ := radialCircleTriv_rim
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

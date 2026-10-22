@@ -3,7 +3,7 @@ import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -32,4 +32,4 @@ theorem norm_coordinate_sub_lt_of_block_dist {u v : E} {ζ ε A : ℝ}
   · exact (WithLp.dist_snd_le _ _).trans_lt hblock
   · simpa only [WithLp.toLp_fst, dist_eq_norm] using (WithLp.dist_fst_le _ _).trans_lt hblock
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

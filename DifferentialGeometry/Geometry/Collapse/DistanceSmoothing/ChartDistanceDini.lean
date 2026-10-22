@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 
-/-!
-# Minimizing directions to a closed set, read in a chart (LC28, tier T2)
-
-Let `Y` be a closed nonempty set, `V_z(Y) = minimizingDirectionsTo g hEnorm Y z` (initial unit
-velocities of minimizing geodesics from `z` to nearest points of `Y`), `b` a chart centre and
-`e = trivializationAt E (TangentSpace I) b`.
-
-* `infDist_upper_support_of_isClosed`: at every `q ∉ Y` the distance `d_Y` has a smooth upper
-  support function whose gradient is `-u` for some `u ∈ V_q(Y)` (nearest points exist because the
-  closed balls are compact).
-* `eventually_minimizingDirectionsTo_chart_close` (upper semicontinuity of `V(Y)` in a chart): if
-  every `u ∈ V_b(Y)` is within `a` of a fixed `u₀` in `g_b`, then near `b`, for every `u ∈ V_z(Y)`
-  and every `w ∈ E`, `|g_z(u, e.symmL z w) - g_b(u₀, w)| ≤ a N_b(w)`.
-* `eventually_infDist_chart_increment_le` (directional upper bound): the right difference
-  quotients of `t ↦ d_Y(φ.symm(φ z + t w))` at `0` are eventually below any `c` exceeding
-  `-g_z(u, e.symmL z w)` for all `u ∈ V_z(Y)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +27,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Smooth upper support of the distance to a closed set, with gradient `-u`, `u ∈ V_q(Y)`. -/
 theorem infDist_upper_support_of_isClosed (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Set M} (hY : IsClosed Y) (hYne : Y.Nonempty) {q : M}
     (hq : 0 < Metric.infDist q Y) :
@@ -91,7 +72,6 @@ theorem continuous_tangentBundle_smul
   filter_upwards [he] with y hy
   exact (e.linear ℝ hy).map_smul (f y) (v y)
 
-/-- Upper semicontinuity of the minimizing directions, read through the chart at `b`. -/
 theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Set M} (hY : IsClosed Y) (b : M) {u₀ : TangentSpace I b}
     {a : ℝ}
@@ -198,7 +178,6 @@ theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetri
     rw [hlin, abs_mul, abs_of_pos hspos, mul_comm a s]
     exact mul_le_mul_of_nonneg_left h1.le hspos.le
 
-/-- Directional upper bound for the distance to a closed set read through the chart at `b`. -/
 theorem eventually_infDist_chart_increment_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Set M} (hY : IsClosed Y) (hYne : Y.Nonempty) (b : M) {z : M}
     (hz : z ∈ (chartAt H b).source) (hzY : 0 < Metric.infDist z Y) (w : E) {c : ℝ}

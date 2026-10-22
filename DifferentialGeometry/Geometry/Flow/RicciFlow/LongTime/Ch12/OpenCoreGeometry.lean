@@ -7,15 +7,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-  GC.Endpoint GC.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Transport a complete finite-volume hyperbolic model onto the actual interior
-of a compact piece. The input is an actual smooth diffeomorphism, not a model tag. -/
 theorem hyperbolicInteriorGeometry_of_diffeomorph_CX1
     (H : FiniteVolumeHyperbolicModel.{u}) {C : CompactCarrier.{u}}
     {U : TopologicalSpace.Opens C.Carrier}
@@ -28,12 +26,10 @@ theorem hyperbolicInteriorGeometry_of_diffeomorph_CX1
   exact ⟨(hyperbolicGeometricStructure H.metric H.curvature H.complete H.finite_volume).pullback E,
     rfl⟩
 
-/-- The transported witness has exactly the shape consumed by the hyperbolic
-alternative for a specified cut component. -/
 theorem hyperbolicAlternative_of_diffeomorph_CX1
     (H : FiniteVolumeHyperbolicModel.{u})
     {P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3}
-    (D : GC.Topology.TorusDecomposition P)
+    (D : DifferentialGeometry.Topology.TorusDecomposition P)
     (metric : ∀ i, SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (thin : Fin D.components.count → Prop) (K : ℕ) (w : ℝ)
     (i : Fin D.components.count) (hnot : ¬ thin i)
@@ -43,4 +39,4 @@ theorem hyperbolicAlternative_of_diffeomorph_CX1
   obtain ⟨geometry, hgeometry⟩ := hyperbolicInteriorGeometry_of_diffeomorph_CX1 H E
   exact ⟨.hyperbolic hnot geometry hgeometry⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

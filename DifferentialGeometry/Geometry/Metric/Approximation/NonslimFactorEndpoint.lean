@@ -5,7 +5,7 @@ import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 set_option autoImplicit false
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -46,4 +46,4 @@ theorem exists_nearby_endpoint_of_no_bounded_factor
   exact exists_nearby_endpoint_of_no_plane_approximation H hβ₂ hβ₂small hΔ he hnoplane
     (arbitrarily_short_curves_of_metric_segments hYsegments) hcomp hdim hlarge
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

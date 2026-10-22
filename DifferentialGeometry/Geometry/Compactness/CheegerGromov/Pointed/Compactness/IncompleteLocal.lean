@@ -76,7 +76,6 @@ private theorem exists_growing_complete_extensions
   rw [hopen n R hn.le] at hy
   exact hsame n y (hKU n (hy.le.trans (ENNReal.ofReal_le_ofReal hn.le)))
 
-
 end DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -92,7 +91,6 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 open private exists_uniform_injectivity_of_complete_metric_extension from
   DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricExtension
-
 
 private theorem exists_complete_extensions_with_inner_bounds
     (X : PointedRiemannianSeq.{u, uE, uH} I) {rho : ℝ} (hrho : 0 < rho)
@@ -157,7 +155,6 @@ private theorem exists_complete_extensions_with_inner_bounds
     exact hinj (X.obj (sigma n)) (g n) (U n) (hc n) (hU n) hr.le ha hra hac
       (fun z hz => hKU n (riemannianClosedBallOf_mono _ _ hRn.le hz)) (heq n) (hmono n)
       hn hvn x hxg
-
 
 private theorem exists_pointed_limit_for_complete_extensions
     (X : PointedRiemannianSeq.{u, uE, uH} I) (hconn : ∀ n, ConnectedSpace (X.obj n).M)
@@ -272,7 +269,6 @@ private theorem exists_pointed_limit_for_complete_extensions
   · intro R hR hRrho
     exact hf.tendsto_atTop.eventually (hagree R hR hRrho)
 
-
 theorem exists_pointed_convergence_of_eventually_compact_inner_balls
     (X : PointedRiemannianSeq.{u, uE, uH} I) (hconn : ∀ n, ConnectedSpace (X.obj n).M)
     {rho : ℝ} (hrho : 0 < rho)
@@ -325,7 +321,6 @@ theorem exists_pointed_convergence_of_eventually_compact_inner_balls
     rw [← hn.1]
     intro y hy
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (hr n).1).mpr hrn)
-
 
 theorem exists_pointed_convergence_with_uniform_metric_bounds_of_compact_inner_balls
     (X : PointedRiemannianSeq.{u, uE, uH} I) (hconn : ∀ n, ConnectedSpace (X.obj n).M)

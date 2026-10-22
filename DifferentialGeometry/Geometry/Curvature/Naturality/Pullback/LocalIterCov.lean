@@ -84,9 +84,6 @@ theorem iter_cov_localPullMetric
   rw [hgoal, hpt] at hmain
   exact hmain
 
-
-
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -150,9 +147,6 @@ theorem normSq0S_iterCov_localPullMetric
   rw [hpt] at hmain
   exact hmain
 
-
-
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -196,6 +190,5 @@ theorem metricRicciAt_localPullMetric [I.Boundaryless] [J.Boundaryless]
   rw [hv']
   rw [metricRicciAt_apply_eq_ricciTensor, metricRicciAt_apply_eq_ricciTensor]
   exact ricciTensor_localPull g f hf x (v 0) (v 1)
-
 
 end DifferentialGeometry.Geometry.Tensor

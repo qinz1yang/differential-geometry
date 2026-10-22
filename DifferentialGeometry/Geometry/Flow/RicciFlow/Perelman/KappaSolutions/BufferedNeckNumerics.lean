@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -79,6 +79,6 @@ theorem bufferedNeck_metricComparisonAngle_lt_pi_div_six
     metricComparisonAngle z₁ y z₂ < Real.pi / 6 :=
   bufferedNeck_comparisonAngle_lt_pi_div_six ha h₁ h₂ dist_nonneg hw
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

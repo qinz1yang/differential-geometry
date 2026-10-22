@@ -10,10 +10,10 @@ noncomputable section
 open Set Bundle Manifold Filter
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -296,7 +296,6 @@ private theorem RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_
   rw [hkey] at hmul
   exact hmul.trans (le_of_eq (by ring))
 
-
 theorem exists_pointed_convergence_of_tested_incomingFootprint_flows
     {R θ C σ κ : ℝ} (hR : 0 < R) (hθ : 0 < θ) (hC : 0 < C) (hσ : 0 < σ) (hκ : 0 < κ)
     (H : ℕ → RetainedCoreHistory.{u})
@@ -469,4 +468,4 @@ theorem tested_incomingFootprint_flow_rescaled_cone_exclusion
     (by rw [← hz]; exact hcompact n) (hroom n)
     (fun v hv z => hcurv n v ⟨hv.1, hv.2.le⟩ z) (htested n) x (by simpa only [X, hz] using hx)
   simpa only [X, hz] using hh
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

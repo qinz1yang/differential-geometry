@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
 
-/-!
-# Conservation of speed along the geodesic flow of a finite-regularity metric (CM1.b)
-
-Chart kernel: along a solution of the metric spray `Z' = metricSpray B Z` the quadratic quantity
-`B (Z.1) (Z.2) (Z.2)` has zero derivative (`hasDerivAt_quadratic_metricSpray`), by the Koszul
-identity `B (Γ(u,u)) w = D_u B (u, w) - ½ D_w B (u, u)` (`metricSpray_snd_apply`).
-Binding: the chart reading of `g.inner` along `g.geodesicFlow p` (`inner_eq_chart`), whence
-`inner_geodesicFlow_eq`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +18,6 @@ local instance speedBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[�
 local instance speedBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- The Koszul identity for the acceleration of the metric spray. -/
 theorem metricSpray_snd_apply (B : E → E →L[ℝ] E →L[ℝ] ℝ) (y u w : E)
     (hco : IsCoercive (B y)) :
     B y (metricSpray B (y, u)).2 w =
@@ -40,8 +29,6 @@ theorem metricSpray_snd_apply (B : E → E →L[ℝ] E →L[ℝ] ℝ) (y u w : E
   rw [raisedKoszulOp_eq hco, map_neg, neg_apply, h']
   ring
 
-/-- **Speed kernel.** Along a solution of the metric spray, the quadratic form of the coefficients
-is constant to first order. -/
 theorem hasDerivAt_quadratic_metricSpray {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ → E × E} {τ : ℝ}
     (hZ : HasDerivAt Z (metricSpray B (Z τ)) τ) (hB : DifferentiableAt ℝ B (Z τ).1)
     (hco : IsCoercive (B (Z τ).1)) (hsym : ∀ v w, B (Z τ).1 v w = B (Z τ).1 w v) :
@@ -71,8 +58,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The coefficients of `g` read in the chart at `x₀` (the coefficient field of the chart equation
-`hasDerivAt_geodesicFlow_chart`). -/
 def chartInner {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (x₀ : M) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
   (g.inner ((extChartAt I x₀).symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E)
@@ -81,7 +66,6 @@ def chartInner {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace
     (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y : E →L[ℝ] E)
 
 omit [FiniteDimensional ℝ E] in
-/-- The metric read through a chart. -/
 theorem inner_eq_chartInner {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     {x₀ z : M} (hz : z ∈ (chartAt H x₀).source) (v w : TangentSpace I z) :
@@ -102,7 +86,6 @@ theorem inner_eq_chartInner {n : ℕ∞ω}
   rw [hv, hw, (extChartAt I x₀).left_inv hz']
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The chart coefficients are symmetric. -/
 theorem chartInner_symm {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x₀ : M) (y v w : E) :
     g.chartInner x₀ y v w = g.chartInner x₀ y w v := by
@@ -111,7 +94,6 @@ theorem chartInner_symm {n : ℕ∞ω}
     (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y w)
   exact h
 
-/-- The chart coefficients are coercive on the chart target. -/
 theorem isCoercive_chartInner {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x₀ : M) {y : E}
     (hy : y ∈ (extChartAt I x₀).target) : IsCoercive (g.chartInner x₀ y) := by
@@ -132,7 +114,6 @@ theorem isCoercive_chartInner {n : ℕ∞ω}
   exact g.pos _ _ hinj
 
 omit [FiniteDimensional ℝ E] in
-/-- The chart coefficients of a `C^(r+1)` metric are `C^r` on the chart target. -/
 theorem contDiffOn_chartInner {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (x₀ : M) :
     ContDiffOn ℝ r (g.chartInner x₀) (extChartAt I x₀).target := by
@@ -143,7 +124,6 @@ theorem contDiffOn_chartInner {r : ℕ∞}
 variable [T2Space M] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- The squared speed along the geodesic flow has zero derivative. -/
 theorem hasDerivAt_inner_geodesicFlow (hr : 1 ≤ r) {p : TangentBundle I M} {τ : ℝ}
     (hτ : (p, τ) ∈ g.geodesicFlowDomain) :
     HasDerivAt (fun σ => g.inner (g.geodesicFlow p σ).proj (g.geodesicFlow p σ).snd
@@ -179,7 +159,6 @@ theorem hasDerivAt_inner_geodesicFlow (hr : 1 ≤ r) {p : TangentBundle I M} {τ
   rw [h1, h2]
   exact g.inner_eq_chartInner hσ _ _
 
-/-- **CM1.b** Conservation of speed along the geodesic flow. -/
 theorem inner_geodesicFlow_eq (hr : 1 ≤ r) (p : TangentBundle I M) (t : ℝ)
     (ht : (p, t) ∈ g.geodesicFlowDomain) :
     g.inner (g.geodesicFlow p t).proj (g.geodesicFlow p t).snd (g.geodesicFlow p t).snd =

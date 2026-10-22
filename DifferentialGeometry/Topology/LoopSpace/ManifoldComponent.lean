@@ -2,19 +2,10 @@ import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Spanni
 import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 
-
-
-
-
-
-
-
 namespace DifferentialGeometry.Topology
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-
 
 def loopComponentOpen (γ : freeLoop M) : TopologicalSpace.Opens M := by
   let : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace E M

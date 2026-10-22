@@ -1,31 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectedLateHIP6X2
 
-/-!
-# P6CG lateHI closed 主形的 κ-only 变体（O-CH11-P6CGK G1，后缀 `_P6CK`）
-
-P6SEL3 G5 的 S3 BLOCKED：`false_of_selection_eventSlab_lateHI_closed_Cg_P6S3`
-（`P6CloseLateHICgP6S3`）收整个
-`d : Pre841Data_C11K Kh σ y R hRpos`，而重标度族的 native `params` 随 `n` 变，不可由原尺度 `d` 搬运。G0 清单
-（build-logs/resume/state-O-CH11-P6CGK.md）：证明体只消费 `d` 的 κ 部分与 native pinching——
-* C1 `exists_tracedKappa_of_kseq_P6D2 d.volume_ge`、C6 `hseed_of_pre841_P6M d`
-  （`kappa` + `volume_ge`）；
-* C3–C5 `d.kappa_pos`（`hnc_window_of_tracedKappa_P6M`、`hanchor0_lateW_P6LT`、prefix kernel 两处）；
-* C2 `exists_tracedPinching_of_pre841_P6M d`（`native.pinchingShift_pos` + `native.pinching`）。
-native 其余字段零消费。于是 `d` 换成 **κ-only 三件套**：
-* `(κd, hκd : 0 < κd)`；
-* `hvolK`：`Pre841Data_C11K.volume_ge` 逐字（`κd` 代 `d.kappa`；尺度不变形
-  `ballVolume (scaleMetric (R n) …) ϱ`）；
-* 迟窗 pinching `(aP, haP : 0 < aP, hpinL)`：`∀ T > 0, ∀ᶠ n, ∀ v ≤ σ n, σ n − T/R n ≤ v →`
-  每点在**某个**年龄 `a ≥ aP` 的 fixed Hamilton–Ivey 区域（`exists_tracedPinching_of_late_P6CK`，同 P6M 证明）。
-C6 改用 `hseed_of_tracedKappa_P6M`（`w = κd`）。
-* `false_of_selection_eventSlab_lateHI_closed_kappaOnly_P6CK`：主形，其余 binder 与证明体逐字。
-* `false_of_selected_eventInterior_lateHI_kappaOnly_P6CK`：P6SEL2 G1a
-  `false_of_selected_eventInterior_lateHI_P6X2`
-  的 κ-only 版，且 `hT₀a : T₀ ≤ aSeed` 换成主形自己的 `hT₀`（∀ B eventually；更一般，供 G2 窗口化 `T₀`）。
-* `hpinL_of_pre841_P6CK`：原 `d` ⇒ `hpinL`（`a := pinchingShift + v`）；两个 `example` = 旧 ⇐ 新。
-陈述由 build-logs/scratch/O-CH11-P6CGK/mk_g1.py 从 P6S3 / P6X2 源文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,21 +8,17 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **迟窗 pinching ⇒ trace-local pinching（`_P6CK`）**：`exists_tracedPinching_of_pre841_P6M` 的
-κ-only 版——`Pre841` native pinching（年龄 `pinchingShift + v`）换成 `hpinL`（迟窗内每点在某个年龄 `a ≥ aP > 0` 的
-fixed HI 区域）；树内 `exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion`
-（`a₀ := aP`）。 -/
 theorem exists_tracedPinching_of_late_P6CK {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ}
     {aP : ℝ} (haP : 0 < aP)
@@ -91,11 +61,9 @@ theorem exists_tracedPinching_of_late_P6CK {H : ℕ → ObservedHistory.{u}}
   · linarith
   · linarith
 
-/-- **原 `d` ⇒ 迟窗 pinching**（方向：`Pre841` ⇒ κ-only 三件套的 pinching 项）：`aP := pinchingShift`、
-`a := pinchingShift + v`（`v ≥ 0`），处处成立故平凡 eventually。 -/
 theorem hpinL_of_pre841_P6CK {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ}
-    {hR : ∀ n, 0 < R n} (d : GC.LongTime.Ch11.Pre841Data_C11K H t y R hR) :
+    {hR : ∀ n, 0 < R n} (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K H t y R hR) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
       ∀ (v : Icc (0 : ℝ) (H n).horizon), v ≤ t n → (t n : ℝ) - T / R n ≤ v →
       ∀ x : ((H n).stageAt v).Carrier, ∃ a : ℝ, d.native.pinchingShift ≤ a ∧
@@ -103,8 +71,6 @@ theorem hpinL_of_pre841_P6CK {H : ℕ → ObservedHistory.{u}}
   fun _ _ => Eventually.of_forall fun n v _ _ x =>
     ⟨d.native.pinchingShift + (v : ℝ), le_add_of_nonneg_right v.2.1, d.native.pinching n v x⟩
 
-/-- **P6 收口 late 主形，κ-only（`_P6CK`）**：`false_of_selection_eventSlab_lateHI_closed_Cg_P6S3` 的 `d`
-换成 κ-only 三件套 `hκd hvolK haP hpinL`（见文件头），其余 binder 与证明体逐字。 -/
 theorem false_of_selection_eventSlab_lateHI_closed_kappaOnly_P6CK :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -306,7 +272,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_kappaOnly_P6CK :
     hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
-  -- K 层 → prefix 形
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
@@ -384,7 +349,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_kappaOnly_P6CK :
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
       (pF n).delta (((K n).prefixAt (j n).castSucc).time i.succ) ≤ 1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi
-  -- selection / κ-only 侧（C1 `hvolK`、C2 迟窗 pinching）
   have hk := exists_tracedKappa_of_kseq_P6D2 hvolK
   obtain ⟨ρnc, hradii, hkappa⟩ := hk
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
@@ -435,8 +399,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_kappaOnly_P6CK :
     (qd := fun n => Cg * R n)
     (fun _ => le_rfl) (fun _ => le_rfl) hwit hderivK hbcad hsel
 
-/-- **event 内部类 selected 坏序列 ⇒ κ-only 收口主形 ⇒ False（`_P6CK`）**：P6SEL2 G1a
-`false_of_selected_eventInterior_lateHI_P6X2` 的 `d` → κ-only 三件套、`hT₀a` → `hT₀`（见文件头）。 -/
 theorem false_of_selected_eventInterior_lateHI_kappaOnly_P6CK :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -627,48 +589,6 @@ theorem false_of_selected_eventInterior_lateHI_kappaOnly_P6CK :
     r ρV hρV
     hroom hdistσ hκR hclosG hsel
 
-/-- **consumer（旧 ⇐ 新）**：P6CG 主形 `false_of_selection_eventSlab_lateHI_closed_Cg_P6S3` 由 κ-only 形推出
-（`d` ⇒ 三件套：`hκd := d.kappa_pos`、`hvolK := d.volume_ge`、`aP := d.native.pinchingShift`、
-`hpinL := hpinL_of_pre841_P6CK d`）——κ-only 形严格更强。 -/
-example : type_of% @false_of_selection_eventSlab_lateHI_closed_Cg_P6S3.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_lateHI_closed_kappaOnly_P6CK.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K j t hjt htj Q T₀ p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hbirthA hpinchK0 hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed
-    haT hsT has pT seedTrace L hL Cg hCg hgood hwin hdistQ κ Aκ hκ r ρV hρV hroom hdistσ hκR
-    hclosG hsel
-  exact hB' hC1 hC2 hCt hphi hjt htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0
-    hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d.kappa_pos d.volume_ge
-    d.native.pinchingShift_pos (hpinL_of_pre841_P6CK d) hT₀ Tn aSeed haT hsT has pT seedTrace L hL
-    Cg hCg hgood hwin hdistQ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-
-/-- **consumer（旧 ⇐ 新）**：P6SEL2 G1a `false_of_selected_eventInterior_lateHI_P6X2` 由 κ-only
-selected 形推出
-（`d` ⇒ 三件套；`hT₀a : T₀ ≤ aSeed` + `hwin` ⇒ `hT₀`，同 P6X2 证明体）。 -/
-example : type_of% @false_of_selected_eventInterior_lateHI_P6X2.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_eventInterior_lateHI_kappaOnly_P6CK.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hscaleK
-    hbirthA hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hQR hcwpL d Tn aSeed haT hsT has
-    hT₀a pT seedTrace L hL Cg hCg hgood hwin hdistQ κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-  have hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n := by
-    intro B
-    rcases le_or_gt B 0 with hB0 | hB0
-    · refine Eventually.of_forall fun n => ?_
-      have h1 : (aSeed n : ℝ) ≤ σ n := has n
-      have h2 : B / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos n).le
-      linarith [hT₀a n]
-    · filter_upwards [hwin B hB0] with n hn
-      linarith [hT₀a n]
-  exact hB' hC1 hC2 hCt hphi recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0
-    hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hQR hcwpL d.kappa_pos d.volume_ge
-    d.native.pinchingShift_pos (hpinL_of_pre841_P6CK d) Tn aSeed haT hsT has hT₀ pT seedTrace L hL
-    Cg hCg hgood hwin hdistQ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

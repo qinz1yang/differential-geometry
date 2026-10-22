@@ -1,46 +1,26 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionAssemblyLevel
 
-/-!
-# FC42 packet T4a §2: how the final pieces meet
-
-For a certificate with `μ(D) = 0` (no sphere seam, no bad vertex) and a complete cycle partition
-`P` (ASM-CYC3), the final pieces of review 40 §3.6 are the cycle unions `P.roundedUnion j`, the
-non-ball vertices, the edge-circle pieces and the rounded circle-region pieces. This file proves the
-intersection laws among the first three (the "positive side" family):
-
-* `handleEnd_ne_of_not_isBall`: with `μ = 0` every handle end is a ball;
-* `disjoint_roundedUnion_vertex`, `disjoint_roundedUnion_edgeCircle`: a cycle union meets no
-  non-ball vertex and no edge circle (balls: ASM-CYC2's H1 with the partitioned face of the ball;
-  handles: the handle–vertex incidence; fillets: the full rim chart excludes other pieces, G2);
-* `false_of_mem_vertex_region_piece` (no third piece at a region point of a vertex, G2) and
-  `disjoint_vertex_edgeCircle`: a non-ball vertex meets no edge circle;
-* `vertex_inter_vertex_subset_seamTorus`: two different vertices meet only along vertex–vertex seam
-  tori (V4 `face_disjoint`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- With no bad vertex, every handle end is a ball, so no handle ends on a non-ball vertex. -/
 theorem handleEnd_ne_of_not_isBall (hbad : D.badVertexCount = 0) {k : Fin D.vertexCount}
     (hk : ¬ (D.vertex k).IsBall) (h : Fin D.handleCount) (b : Bool) : D.handleEnd h b ≠ k :=
   fun heq => hk (heq ▸ D.isBall_handleEnd
     (fun f hf hS => D.partitionedSphereFace_ball_of_badVertexCount_eq_zero hbad f hf hS) h b)
 
-/-- **A cycle union meets no non-ball vertex.** -/
 theorem disjoint_roundedUnion_vertex (hbad : D.badVertexCount = 0) (P : D.CyclePartition)
     (j : Fin P.cnt) (k : Fin D.vertexCount) (hk : ¬ (D.vertex k).IsBall) :
     Disjoint (range (P.roundedUnion j).map) (D.vertex k).image := by
@@ -62,7 +42,6 @@ theorem disjoint_roundedUnion_vertex (hbad : D.badVertexCount = 0) (P : D.CycleP
     exact Set.disjoint_left.mp (D.disjoint_vertex_rimChart_target _ _ k
       (D.handleEnd_ne_of_not_isBall hbad hk _ _).symm) hxk hT
 
-/-- **A cycle union meets no edge circle.** -/
 theorem disjoint_roundedUnion_edgeCircle (P : D.CyclePartition) (j : Fin P.cnt)
     (e : Fin D.edgeCircleCount) :
     Disjoint (range (P.roundedUnion j).map) (range (D.edgeCircle e).piece.map) := by
@@ -80,9 +59,6 @@ theorem disjoint_roundedUnion_edgeCircle (P : D.CyclePartition) (j : Fin P.cnt)
   · obtain ⟨k', b, hT⟩ := mem_iUnion₂.mp hr
     exact Set.disjoint_left.mp (D.disjoint_edgeCircle_rimChart_target _ _ e) hxe hT
 
-/-- **No third piece at a region point of a vertex.** At a point of a vertex (not a handle end)
-lying in the circle region, the region and the vertex enter along half-spaces, so no full-rank
-image with interior disjoint from both can pass through the point. -/
 theorem false_of_mem_vertex_region_piece (k : Fin D.vertexCount)
     (hk : ∀ h b, D.handleEnd h b ≠ k) {x : W.Carrier} (hxk : x ∈ (D.vertex k).image)
     (hxR : x ∈ D.circ.region)
@@ -116,7 +92,6 @@ theorem false_of_mem_vertex_region_piece (k : Fin D.vertexCount)
   exact false_of_two_entering_and_piece hdim hF hbij q hA (Vertex.exists_entering hxb)
     (D.circ_vertex_disjoint k) hFR hFk
 
-/-- **A non-ball vertex meets no edge circle.** -/
 theorem disjoint_vertex_edgeCircle (hbad : D.badVertexCount = 0) (k : Fin D.vertexCount)
     (hk : ¬ (D.vertex k).IsBall) (e : Fin D.edgeCircleCount) :
     Disjoint (D.vertex k).image (range (D.edgeCircle e).piece.map) := by
@@ -137,7 +112,6 @@ theorem disjoint_vertex_edgeCircle (hbad : D.badVertexCount = 0) (k : Fin D.vert
       (D.edgeCircle e).piece.mfderiv_bijective rfl (D.circ_edgeCircle_disjoint e)
       (D.edgeCircle_vertex_disjoint e k).symm
 
-/-- **Two vertices meet only along vertex–vertex seam tori.** -/
 theorem vertex_inter_vertex_subset_seamTorus (hsph : D.sphereSeamCount = 0)
     {k k' : Fin D.vertexCount} (hkk' : k ≠ k') :
     (D.vertex k).image ∩ (D.vertex k').image ⊆
@@ -170,4 +144,4 @@ theorem vertex_inter_vertex_subset_seamTorus (hsph : D.sphereSeamCount = 0)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

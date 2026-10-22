@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -1206,7 +1206,6 @@ theorem exists_second_order_solution_with_all_order_spectral_jet_control_of_comp
       hA2sq hFComm hT ucs.lowRegularity hballU ucs.highRegularity ucs.link fHi hfid0 fc hf_smooth
       hf_mass hpin hf_id F hδ_lt hδ' h_pin
 
-
 theorem exists_jointly_smooth_metric_solution_of_spectral_data (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
     (F_RHS : SmoothRiemannianMetric I M →
@@ -1284,7 +1283,6 @@ theorem exists_jointly_smooth_metric_solution_of_spectral_data (hDim : Module.fi
   exact maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
     (I := I) (M := M) g 2 F_RHS Nsec hRepr hT hT1 u htrace fc hf_smooth hf_mass
     hf_id _ hC_pos hC hstate hball_full hForce
-
 
 theorem exists_jointly_smooth_metric_solution_of_compatible_second_order_solution (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
@@ -1456,6 +1454,6 @@ theorem exists_jointly_smooth_metric_solution_for_short_time (hDim : Module.finr
   exact exists_jointly_smooth_metric_solution_of_compatible_second_order_solution (I := I) (M := M) hDim g F_RHS hRepr hρ hδ.le hδ_le
     hreal' hT hT1 f hre fLo hfLo hlo hRcapC
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

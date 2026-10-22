@@ -151,9 +151,6 @@ private theorem exists_stream_function_of_uniform_smooth_approximation
     simpa only [t, sub_self] using (tendsto_const_nhds (x := (0 : ℝ)))
   exact tendsto_nhds_unique (hts a (mem_ball_self hr)) hz
 
-/-- A continuous weakly divergence-free planar flux admits a normalized C¹ stream
-function on the concentric half-ball. Its derivative is the form of the original
-flux, including at its zeroes. -/
 theorem exists_contDiff_one_stream_function_of_continuousOn_hasWeakDiv_zero
     (a : V) (R : ℝ) (hR : 0 < R) {F : V → V}
     (hF : ContinuousOn F (ball a R)) (hdiv : DeGiorgi.HasWeakDiv 0 F (ball a R)) :

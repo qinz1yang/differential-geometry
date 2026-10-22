@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamilySection
 
-/-!
-# EGP05 on the tail: the LC87 family with edge disk packets AND their core sections
-
-Blueprint 207B, EGP05 (`lem:fibration-edge-cloud-section`, B:5042–5053): "At the initial
-construction the common local packets may also be required to have a continuous section ... The
-threshold for this augmented conclusion has the same permitted dependencies as LFR28."
-
-* `edgeDiskFamily_sections_on_tail_KC`: `edgeDiskFamily_on_tail_LC87` with the family kernel with
-  sections (`exists_edgeDiskPackets_sections_of_strong_edge_family`) as `hE`.
-* `eventually_nonempty_localChartFamilyEADS`: `eventually_nonempty_localChartFamilyEAD` (same
-  binders, same parameter order; the edge kernel's threshold `bd₀` after `w`) whose edge clause
-  carries, next to the LC84 packet over the family's chart `c`, a continuous section of `c.coord`
-  over `(-8.5Δ, 8.5Δ)` with `(F/ρ(j))/(ρ/ρ(j)) < Δ/100` and normalized distance to `j` below `10Δ`.
-  The proof is the proof of `eventually_nonempty_localChartFamilyEAD` with the two edge suppliers
-  replaced (the shared smoothing, the charts and the packets are the SAME objects as before).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -47,9 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The edge block of the augmented producer on one tail member: the family kernel with sections
-(`exists_edgeDiskPackets_sections_of_strong_edge_family`, after `b`, as the hypothesis `hE`)
-applied to the tail's edge centres. -/
 theorem edgeDiskFamily_sections_on_tail_KC {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K : ℕ} {Λ : ℝ≥0}
     (Acurv : ℝ → ℝ)
     (hE :
@@ -188,9 +168,6 @@ theorem edgeDiskFamily_sections_on_tail_KC {Δ σ μ b γ β ε τ κ b' s' s v 
       (fun p hp => hsecb p (hJefin.mem_toFinset.mp hp)) hρlip hρsm hcentre
     exact ⟨F, hF0, hFL, fun p hp => hFc p (hJefin.mem_toFinset.mpr hp)⟩
 
-/-- **`eventually_nonempty_localChartFamilyEAD` with EGP05's sections**: the same statement whose
-edge clause carries, next to the LC84 disk packet over the family's chart, a continuous section of
-the chart's coordinate over `(-8.5Δ, 8.5Δ)` (normalized at the centre). See the module docstring. -/
 theorem eventually_nonempty_localChartFamilyEADS
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -311,7 +288,6 @@ theorem eventually_nonempty_localChartFamilyEADS
     (by rw [hΛc]; exact hΛ44) (by rw [hΛc]; exact hend) (by rw [hΛc]; exact hΛ8)
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
   refine ⟨w₀, hw₀, fun w hw hww hwc => ?_⟩
-  -- LPA01's `v_*` and `𝒜` for this `w`, fixed BEFORE `bd₀` and `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
     linarith only [h]
@@ -383,7 +359,6 @@ theorem eventually_nonempty_localChartFamilyEADS
   obtain ⟨-, -, -, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-  -- the circle family: charts with their original tests, rebuilt at the tail's own centres
   have hβ2pos : 0 < β 2 := by rw [hβ2]; exact hβ₂
   have hcdata : ∀ j ∈ J, ∃ c : (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
@@ -457,7 +432,6 @@ theorem eventually_nonempty_localChartFamilyEADS
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  -- the slim centres (as in `eventually_simultaneous_slim_packets_with_models_reordered`)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
       let P := S.packet
       letI := S.instZ
@@ -549,7 +523,6 @@ theorem eventually_nonempty_localChartFamilyEADS
       rfl
     exact ⟨@SlimCentre.mk (X i) (mX i) _ _ _ (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j Z mZ z hD αs
       P (hPc ▸ Mod), hcut⟩
-  -- the edge family with the recorded coarse-border composite
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κe / ρ p) ^ 2) := by
     intro p _ z hz

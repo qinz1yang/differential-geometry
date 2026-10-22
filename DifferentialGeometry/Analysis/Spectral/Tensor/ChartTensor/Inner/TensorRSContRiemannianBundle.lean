@@ -10,9 +10,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.Riemannian
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -104,7 +102,6 @@ def chartTensorInnerRSCLM
       chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T S := rfl
 
-
 lemma chartTensorInnerRSCLM_continuousAt_of_baseSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {b₀ : M} (hb₀ : b₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
@@ -135,7 +132,6 @@ lemma chartTensorInnerRSCLM_continuousAt_of_baseSet
   have hOpen : IsOpen (trivializationAt E (TangentSpace I) α).baseSet :=
     (trivializationAt E (TangentSpace I) α).open_baseSet
   exact hCont.continuousAt (hOpen.mem_nhds hb₀)
-
 
 private lemma toModel_trivAt_symm_eq_chartRSTwist
     (r s : ℕ) (α : M) {b : M}
@@ -264,7 +260,6 @@ private lemma toModel_trivAt_symm_eq_chartRSTwist
       ((es.symmL ℝ b) Tβ) = chartRSTwist (I := I) (M := M) α b r s v α'
   rw [h_lhs_simplify, chartRSTwist_apply]
 
-
 private lemma tensorRSRiemannianInnerCLM_at_trivAt_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
@@ -281,7 +276,6 @@ private lemma tensorRSRiemannianInnerCLM_at_trivAt_symm
   rw [toModel_trivAt_symm_eq_chartRSTwist (I := I) (M := M) (E := E) r s α hb w]
   exact (chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
     (I := I) (M := M) g r s α hb v w).symm
-
 
 lemma tensorRSRiemannianInnerCLM_inCoordinates_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -326,7 +320,6 @@ lemma tensorRSRiemannianInnerCLM_inCoordinates_apply
     (I := I) (M := M) g r s α hb v w]
   rfl
 
-
 theorem tensorRSRiemannianInnerCLM_continuousOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ContinuousOn (fun b : M =>
@@ -361,7 +354,6 @@ theorem tensorRSRiemannianInnerCLM_continuousOn
   exact (tensorRSRiemannianInnerCLM_inCoordinates_apply
     (I := I) (M := M) g r s b₀ hx v w).symm
 
-
 theorem tensorRSRiemannianInnerCLM_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     Continuous (fun b : M =>
@@ -380,8 +372,6 @@ end Analysis
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Tensor.TensorRSRiemannianBundleContinuous
-
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Tensor0SRiemannian

@@ -624,7 +624,6 @@ private theorem exists_diffeomorph_corner_rounding_of_carrier_eq_triangle
     rw [hsource, hsource', ← htgt, ← htgt'] at himage
     simpa only [hcar] using himage
 
-
 private theorem exists_diffeomorph_corner_replacement_of_carrier_eq_triangle
     {m : ℕ} (P : PrePolygon m) (Q : PrePolygon 0) (hcar : P.carrier = Q.carrier)
     (e : {i : ZMod (m + 3) //
@@ -688,7 +687,6 @@ private theorem exists_diffeomorph_corner_replacement_of_carrier_eq_triangle
   change (fun x => H 1 (A x)) '' closedBall 0 1 = _
   rw [← image_image, hA]
   simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, one_mul] using himage
-
 
 private theorem exists_triangle_carrier_eq_of_closure_inside_eq_convexHull
     {m : ℕ} (P : PrePolygon m) (b : AffineBasis (Fin 3) ℝ Plane)

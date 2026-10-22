@@ -7,16 +7,15 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- CH12-R1 §5.1 (verbatim, D-R1-5): persistent cores with a factor-two buffer. -/
 structure BufferedPersistentCores
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     extends PersistentHyperbolicCores F K where
   buffer_domain :
     ∀ i t, start ≤ t →
@@ -41,9 +40,9 @@ structure BufferedPersistentCores
 
 def BufferedPersistentCores.toCores
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (B : BufferedPersistentCores F K) :
     PersistentHyperbolicCores F K :=
   B.toPersistentHyperbolicCores
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
 
-/-!
-# The plane chart `ell` of the lattice torus (S-FIXTURE-C1, K1, file 4)
-
-For a lift `pt ∈ ℝ³` of a point `p`, `ell_FXC1 Λ pt : T³ → ℝ²` is the planar coordinate relative to
-`pt`, defined on the planar slab `ellDom = {y | ‖planeL(y - pt)‖ < Lp/2}` (a fundamental domain of
-the planar periods; the third coordinate is free) by `ell (π y) = planeL(y - pt)`. It is
-well defined (planar uniqueness of the lift), smooth on `π(ellDom)` with surjective differential,
-and satisfies the two-sided distance bound of file 3.
-
-* `exists_lift_of_dist_lt_FXC1`: a point of the torus within `r` of `π x` has a lift within `r` of
-  `x`;
-* `ell_torPi_FXC1`, `contMDiffOn_ell_FXC1`, `surjective_mfderiv_ell_FXC1`;
-* `ell_dist_bounds_FXC1`: for `q, q'` within `Lp/4` of `p`:
-  `‖ell q - ell q'‖ ≤ d(q, q') ≤ ‖ell q - ell q'‖ + L₂/2`;
-* `exists_ell_eq_FXC1`: every `u ∈ ℝ²` with `‖u‖ < Lp/2` is the chart value of a point at
-  distance `≤ ‖u‖` from `p`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +17,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torMS_FXC1
 
-/-- A point of the torus at distance `< r` from `π x` has a lift at distance `< r` from `x`. -/
 theorem exists_lift_of_dist_lt_FXC1 (Λ : TorusPeriods_FXC1) (x : E3) (q : Tor_FXC1 Λ) {r : ℝ}
     (h : dist (torPi_FXC1 Λ x) q < r) : ∃ y, torPi_FXC1 Λ y = q ∧ ‖x - y‖ < r := by
   by_contra hcon
@@ -46,7 +27,6 @@ theorem exists_lift_of_dist_lt_FXC1 (Λ : TorusPeriods_FXC1) (x : E3) (q : Tor_F
       hcon (y₀ + latticeVec_FXC1 Λ n) (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm)
   exact absurd h (not_lt.mpr hle)
 
-/-- The planar slab around the lift `pt`. -/
 def ellDom_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) : Set E3 :=
   {y | ‖planeL_FXC1 (y - pt)‖ < planePeriod_FXC1 Λ / 2}
 
@@ -54,7 +34,6 @@ theorem isOpen_ellDom_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) : IsOpen (ellDom_F
   isOpen_lt (planeL_FXC1.continuous.comp (continuous_id.sub continuous_const)).norm
     continuous_const
 
-/-- Planar uniqueness: two lifts of the same point in the slab have the same plane part. -/
 theorem planeL_eq_of_torPi_eq_FXC1 (Λ : TorusPeriods_FXC1) {pt y y' : E3}
     (hy : y ∈ ellDom_FXC1 Λ pt) (hy' : y' ∈ ellDom_FXC1 Λ pt)
     (h : torPi_FXC1 Λ y = torPi_FXC1 Λ y') : planeL_FXC1 y = planeL_FXC1 y' := by
@@ -74,7 +53,6 @@ theorem planeL_eq_of_torPi_eq_FXC1 (Λ : TorusPeriods_FXC1) {pt y y' : E3}
     linarith
 
 open scoped Classical in
-/-- The plane chart at the lift `pt` (value `0` outside the image of the slab). -/
 def ell_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) (q : Tor_FXC1 Λ) : ℝ² :=
   if h : ∃ y ∈ ellDom_FXC1 Λ pt, torPi_FXC1 Λ y = q then planeL_FXC1 (h.choose - pt) else 0
 
@@ -135,8 +113,6 @@ theorem surjective_mfderiv_ell_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) {y : E3}
   rw [hD] at h2
   exact h2.symm.trans hu
 
-
-/-- **Two-sided distance bound of the plane chart** on the ball of radius `Lp/4` around `π pt`. -/
 theorem ell_dist_bounds_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) (q q' : Tor_FXC1 Λ) {r : ℝ}
     (hr : r ≤ planePeriod_FXC1 Λ / 4) (hq : dist (torPi_FXC1 Λ pt) q < r)
     (hq' : dist (torPi_FXC1 Λ pt) q' < r) :
@@ -167,8 +143,6 @@ theorem ell_dist_bounds_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) (q q' : Tor_FXC1
     linarith
   exact ⟨norm_planeL_le_dist_torPi_FXC1 Λ y y' hsep, dist_torPi_le_FXC1 Λ y y'⟩
 
-/-- **Coverage of the plane chart**: every `u` of norm `< Lp/2` is a chart value, at distance
-`≤ ‖u‖` from `π pt`. -/
 theorem exists_ell_eq_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) (u : ℝ²)
     (hu : ‖u‖ < planePeriod_FXC1 Λ / 2) :
     ∃ q : Tor_FXC1 Λ, ell_FXC1 Λ pt q = u ∧ dist (torPi_FXC1 Λ pt) q ≤ ‖u‖ := by

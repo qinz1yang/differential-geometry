@@ -41,7 +41,6 @@ theorem IsCombinatorialManifoldWithBoundary.exists_adapted_polyhedral_collar_bas
     exact derivedNeighborhood_mem_nhdsWithin hΓR (hΓspace.symm.subset hx)
   · exact exists_selected_dual_cells_of_derived_neighborhood R Γ hΓR
 
-
 open Classical in
 theorem exists_relative_collar_extension_of_polyhedral_mark
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -96,7 +95,6 @@ theorem exists_relative_collar_extension_of_polyhedral_mark
   rw [hH'H.space_eq] at hρ hbottom htrace hpositive
   exact ⟨L, W, ρ, R, hLfin, hL, hLP, hLnhds, hW, hWK, hρ, hfix, hbottom, htrace,
     hpositive, hRfin, hR, hRspace, hWR, hBR⟩
-
 
 open Classical in
 theorem exists_relative_collar_extension_of_polyhedral_mark_with_support

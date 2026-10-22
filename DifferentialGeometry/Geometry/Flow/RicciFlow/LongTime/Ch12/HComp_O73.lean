@@ -6,33 +6,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompImmersion_
 
 set_option autoImplicit false
 
-/-! # CH12-O73 G1: `hComp_O73 : <[FROZEN v2] CH12-O73 hComp>`
-
-The composite near-isometry `f := (ψ|U')⁻¹ ∘ q : H → H'` of the `hComp` binder of
-`newLimReg_O68` (H fixed, `[FROZEN v2] CH12-O73`).  Route (as in `holdRig_O66`):
-`0 < t` from the order-0 error of `q` at the basepoint (`ckErr0_immersion_S60`); `q` is a smooth
-embedding of `B(4R'')` (`isSmoothEmbedding_phi_S110`); S7 v3 `hpi02_inverse_comparison_S86` at
-`R := ξ⁻¹ + 1`, `ε := min (ξ/3) 1`, `j₀ := n' + 1` for the target metric `t⁻¹ g(t)`
-(`ckErr_eq_scale_O19`); `f` is a smooth embedding on `B(ξ⁻¹+1)` by
-`isSmoothEmbedding_invFunOn_comp_O46`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G1 (`[FROZEN v2] CH12-O73` hComp). -/
 theorem hComp_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) :
     ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
       ∃ (δ r : ℝ) (m' : ℕ), 0 < δ ∧ 0 < r ∧
       ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (t : ℝ)
@@ -97,4 +86,4 @@ theorem hComp_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro k hk p hp
   exact (hck' k hk p (hcb hp)).trans_le (min_le_left _ _)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

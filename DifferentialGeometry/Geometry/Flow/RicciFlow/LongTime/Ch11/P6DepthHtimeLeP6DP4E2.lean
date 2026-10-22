@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthPreP6DP4
 
-/-!
-# GAP[htime-boundary] 修法 (i)：driver 种子链的 htime ≤ 孪生（O-CH11-DEPTH4E2 G3，后缀 `_P6DP4E2`）
-
-DEPTH4A anyPos 链的 `htime : 2·r² < Tn` 只在 `earlier_seed_on_half_depth_P6B` 末行用到（推 `2·(r/100)² < v`）。
-由 `v ≥ T − r²/2` 与 `r > 0`，非严格 `2r² ≤ T` 已足够（`v ≥ 1.5 r² > 2r²/10⁴`）。本文件把这条链逐字孪生，
-只改不等号：
-* `earlier_seed_on_half_depth_le_P6DP4E2`（P6SeedShiftP6B 孪生；末行 nlinarith 加 `mul_pos hr hr`）；
-* `earlier_seed_on_half_depth_le_C11G3_P6DP4E2` / `earlier_seed_small_on_half_depth_le_P6DP4E2`
-  （Dist/EarlierSeedC11G3 孪生）；
-* `hdistC_anyPos_le_P6DP4E2` /
-  `hwitC_hderivC_of_hPN_anyPos_le_P6DP4E2`（P6DepthPreP6DP4 (b1)/(b2) 孪生）。
-源段 sha256 由生成器 `build-logs/scratch/O-CH11-DEPTH4E2/gen/gen_g3.py` 断言并打印。PROVED，无新数学，无新 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,17 +7,13 @@ noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **seed shift**（L5 的几何核心）：种子 `(p, t, r)`（`A > 1`）在任意 `v ∈ [t − r²/2, t]` 给出以
-种子 trace 点 `O_v` 为中心、半径 `R = r/100` 的种子：`hasSmallParabolicCurvature H v O_v R`、
-`vol B(O_v, R) ≥ (A⁻¹ e⁻⁵⁷/512) R³`，且 `2R² < v`。
-（htime ≤ 孪生，`_P6DP4E2`：原文逐字，只把 `2·r² < T` 改为 `2·r² ≤ T`。） -/
 theorem earlier_seed_on_half_depth_le_P6DP4E2
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
@@ -153,11 +135,6 @@ theorem earlier_seed_on_half_depth_le_P6DP4E2
   · dsimp only [R]
     nlinarith [sq_nonneg r, mul_pos hr hr]
 
-/-- **半深度种子回推，带新时钟与新 trace（`_C11G3`）**：种子 `(p, T, r)`（时钟 `aSeed = T − r²`、
-`2r² < T`、体积 `≥ A⁻¹ r³`、种子 trace）在 `v ∈ [T − r²/2, T]`（`aSeed ≤ v`）给出：新时钟 `a' = v − (r/100)²`
-（`aSeed ≤ a' ≤ v`）、新 trace（`a'` → `v`，终点 `O_v := seedTrace.point v`，逐点等于原 trace）、
-新种子 `hasSmallParabolicCurvature H v O_v (r/100)`、体积 `≥ (A⁻¹ e⁻⁵⁷/512)(r/100)³`、`2(r/100)² < v`。
-（htime ≤ 孪生，`_P6DP4E2`：原文逐字，只把 `2·r² < T` 改为 `2·r² ≤ T`。） -/
 theorem earlier_seed_on_half_depth_le_C11G3_P6DP4E2
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
@@ -209,9 +186,6 @@ theorem earlier_seed_on_half_depth_le_C11G3_P6DP4E2
       (H.activeStage_mono (hav'.trans hvT))).restrictLast (H.activeStage_mono hav')
       (H.activeStage_mono hvT), rfl, hsmall, hvol, hR2, fun u hau huv => rfl⟩
 
-/-- **体积无关版（`_C11G3`）**：`hasSmallParabolicCurvature` 种子的半深度回推（新时钟 / 新 trace / 种子
-`(O_v, r/100)` / `2(r/100)² < v`），不要体积前提（取 `A := 0`，`0⁻¹ = 0` 使体积前提平凡）。
-（htime ≤ 孪生，`_P6DP4E2`：原文逐字，只把 `2·r² < T` 改为 `2·r² ≤ T`。） -/
 theorem earlier_seed_small_on_half_depth_le_P6DP4E2
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r : ℝ)
@@ -239,22 +213,18 @@ theorem earlier_seed_small_on_half_depth_le_P6DP4E2
       v hav hvT hv
   exact ⟨a', haa', hav', tr, hclk, hsmall, hR2, hpt⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **(b1) 位置无关 hdistC（`_P6DP4`）**：`hdistC_final_P6DC2`（P6DistCFinalP6DC2:125）逐字，删去其未用的
-final 位置参数 `t` / `_htl` / `_htK` / `σ ≤ t`（DC2 证明 `intro K _t _htl _htK … _hσt` 不消费它们；G0 孪生
-`hdistC_of_traced_final_P6DC2` 本即无位置）。(SEP) 对全部 event。证明逐字。
-（htime ≤ 孪生，`_P6DP4E2`：原文逐字，只把 `2·r² < T` 改为 `2·r² ≤ T`。） -/
 theorem hdistC_anyPos_le_P6DP4E2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),
@@ -267,7 +237,7 @@ theorem hdistC_anyPos_le_P6DP4E2 :
         ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)),
       (∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ)) → (∀ n, 2 * r n ^ 2 ≤ (Tn n : ℝ)) →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -308,7 +278,7 @@ theorem hdistC_anyPos_le_P6DP4E2 :
     hsmallK hclockK hRr a₀ ha₀ hpinK q T₀ recordsK hcanK hacc0 hm hDm hsepWK hT₀ φ hφ D T Kc hD hT
     hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hshift := fun n => GC.LongTime.Ch11.earlier_seed_small_on_half_depth_le_P6DP4E2 (haT n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_le_P6DP4E2 (haT n)
     (pT n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTrace n) (σ n) (has n) (hsT n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
@@ -345,10 +315,6 @@ theorem hdistC_anyPos_le_P6DP4E2 :
   rw [hpt' n v hav'' hvs, hpt' n (σ n) (hav' n) le_rfl] at h
   exact h
 
-/-- **(b2) 位置无关的条件形 hwitC / hderivC（`_P6DP4`，PROVISIONAL[hsepWK（全部 event）, hpin]）**：
-DEPTH1 final 支（`hwitC_hderivC_of_hPN_final_C11G3`）删去位置前提的同构版，内部改调 (b1)；对任意 σ
-（含 σ = horizon）成立。用于 `time last ≤ σ` 的子列（此时全部 event 都在 σ 之前）。
-（htime ≤ 孪生，`_P6DP4E2`：原文逐字，只把 `2·r² < T` 改为 `2·r² ≤ T`。） -/
 theorem hwitC_hderivC_of_hPN_anyPos_le_P6DP4E2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
@@ -366,7 +332,7 @@ theorem hwitC_hderivC_of_hPN_anyPos_le_P6DP4E2 :
       (∀ᶠ n in atTop, 2 * r n ^ 2 ≤ (Tn n : ℝ)) →
       (∀ n, 0 < R n) → Tendsto L atTop atTop →
       (∀ᶠ n in atTop,
-        GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
+        DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
       (∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -454,4 +420,4 @@ theorem hwitC_hderivC_of_hPN_anyPos_le_P6DP4E2 :
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
     (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

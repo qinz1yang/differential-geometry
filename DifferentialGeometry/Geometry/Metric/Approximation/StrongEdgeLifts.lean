@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem exists_endpoint_lift_data {X : Type*} [MetricSpace X]
     {p : X} {S : Set ℝ} {o : S} {Δ e θ : ℝ} {Λ : NNReal} {ρ : X → ℝ}
@@ -100,4 +100,4 @@ theorem exists_strong_edge_ray_lift {o : Ici (0 : ℝ)}
   exact isEdgePoint_of_ray_model F G hΔ hβE hβsmall hβdomain hs hssmall
     hηs hηΔ hc ha.le ho he hθ hheight
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

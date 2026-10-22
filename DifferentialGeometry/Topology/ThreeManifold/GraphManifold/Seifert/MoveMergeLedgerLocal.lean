@@ -1,23 +1,12 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
-
-/-!
-# The actual two-piece restriction of an inner mixed seam
-
-An inner seam has two non-frozen endpoint pieces. Restricting their cut carrier and gluing only
-that seam gives an actual elementary local presentation without assigning product structures
-to any unrelated frozen piece. Omitted seams remain actual external boundary sides, including
-the two sides of a host self seam. Product certificates are transferred by the real selected
-local piece diffeomorphisms and their full half-collar equations.
--/
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 namespace MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -227,4 +216,4 @@ def selectedRegionDiffeomorph (j : Fin σ.toTorus.pairing.count)
   exact d.symm
 
 end MixedStage
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

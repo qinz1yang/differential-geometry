@@ -2,35 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedPositiveWindow_C11KS2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWShortWindowC11KS
 
-/-!
-# KSW2 G3 / F6：SLT-W 的固定窗短窗版 = `ShortSLT_C11KS θ` 的 producer（O-CH11-KSW2，`_C11KS2`）
-
-R-C11-12 D-4：`ShortSLT_C11KS θ`（KSW G1 的 binder X）**不是** SLT-W
-（`…_terminal_window_P6WB`）的 `Bw := θ` 直接实例化——SLT-W 把 `Bw` 放在存在量里，反证取
-`Bw n = n + 1 + θ`，旧 `hQa : Q n (t n − a n) → ∞` 在固定窗下一般不成立。本文件的正确改造：
-* 反证的反例窗口取**常数** `Bw n := θ`（`a n = t n − θ / R(t n, y n)`）；删去 `hBw1 : n + 1 ≤ Bw n`；
-* 第一层改供 **Age_β**（`β = θ`）：rebase 后 `Q n = max (q n) (R(t n, y n)) ≥ R(t n, y n)` ⇒
-  `θ ≤ Q n (t n − a n)`，交 F5（`TP:55` 的 Age 版；其下 F3 / F1 / F2 截短 buffer，F4 在锥点尺度
-  `Q₂ = q_k Q` 恢复发散年龄）；
-* SL 层 `a n ≤ t n − τ` 照旧由 `4 M τ ≤ θ`、`6 R ≤ M`、`θ ≤ Bw n` 给（D-5：`htrace` 仍是整条被选球链的
-  真实 trace 定理，不以中心一条 trace 代替）。
-参数：`β = θ_cap = θ`（CWP 年龄即核窗口），`θ_buf` 在 F1 / F2 内部缩小。
-私有 helper 逐字复制（改名 `_C11KS2`）。主定理 `shortSLT_C11KS2 (hθ : 0 < θ) : ShortSLT_C11KS θ`。
-consumer：SLT-W（`∃ Bw`）由 `shortSLT_C11KS2` 取 `Bw := θ` 推回。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -39,7 +22,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- 成员关系辅助：`d(y, w) ≤ a`、`d(w, v) < b`、`a + b ≤ r`、`B(y, r) ⊆ U` ⇒ `v ∈ U`。 -/
 private theorem mem_of_edist_le_of_lt_C11KS2 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y w v : M) {a b r : ℝ}
@@ -55,7 +37,6 @@ private theorem mem_of_edist_le_of_lt_C11KS2 {M : Type*} [TopologicalSpace M]
     _ = ENNReal.ofReal (a + b) := (ENNReal.ofReal_add ha hb).symm
     _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hab
 
-/-- 链距离：`p (k+1) ∈ B(p k, r₀)`（`k < N`）⇒ `d(p 0, p k) ≤ k·r₀`（`k ≤ N`）。 -/
 private theorem edist_chain_le_C11KS2 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
@@ -80,8 +61,6 @@ private theorem edist_chain_le_C11KS2 {M : Type*} [TopologicalSpace M]
           push_cast
           ring_nf
 
-/-- rebase 链生成形成员（SliceRebase_P6L 的 `hU`）：`B(y, Rad/√R) ⊆ U`、`A + 1 ≤ Rad`、`R ≤ m`、
-`c ≤ 1/20` ⇒ `d(y, w) < A/√R` 时 `B(w, 4c/√(2m)) ⊆ U`。 -/
 private theorem rebase_ball_subset_C11KS2 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
@@ -105,8 +84,6 @@ private theorem rebase_ball_subset_C11KS2 {M : Type*} [TopologicalSpace M]
     ring
   linarith
 
-/-- rebase 链球成员（SL:73_P6L 的 `hchainUc`）：链距离 `k·r₀ ≤ N·r₀ ≤ 2A/√R + 2r₀`、
-`r₀ = c/(2√(2m)) ≤ (1/20)/√R`、`2A + 1 ≤ Rad` ⇒ `B(pc k, r₀) ⊆ B(y, Rad/√R) ⊆ U`。 -/
 private theorem chain_ball_subset_C11KS2 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) (pc : ℕ → M)
@@ -140,8 +117,6 @@ private theorem chain_ball_subset_C11KS2 {M : Type*} [TopologicalSpace M]
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
   linarith
 
-/-- TP:97_P6L 的 `hU` 来源：`d_s(y, x) < A/√R`、`R ≤ Q`、`B_s(y, Rad/√R) ⊆ U`、`A + Rtp ≤ Rad`
-⇒ `B_{Q·L}(x, Rtp) ⊆ U`（scaled 球换端点度量球，`riemannianBallOf_scaleMetric`）。 -/
 private theorem scaled_ball_subset_of_base_ball_C11KS2 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s) {Q R Ar Rtp Rad : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hRQ : R ≤ Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (y : P.Carrier)
@@ -192,8 +167,6 @@ private theorem rebase_lam_bound_C11KS2 {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK 
     _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by linarith
     _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
 
-/-- **反例序列 ⇒ False（Age_β 形，`_age_C11KS2`）**：SLT-W 私有 `false_of_terminal_counterexamples_window_P6WB`
-的副本：删 `hBw1`（只留 `θ ≤ Bw n`），`hQa` 改为 Age_β（`β = θ`，由 `Q n ≥ R(t n, y n)`），交 F5。 -/
 private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (heps : 13000 * (13000 * ε) ≤
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
@@ -504,9 +477,6 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     linarith only [hle, hbig, h1, hRyn,
       mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
-/-- **`ShortSLT_C11KS θ` 的 producer（`_C11KS2`，G3，PROVED）**：任意固定 `θ > 0`，SLT 窗口版主定理在
-**固定**窗口 `[t − θ/R(t, y), t]`（CWP 年龄同为 `θ`）上成立，常数 `Q Λ Dcap Rrad ζ₀ Rad` 只依赖开头参数
-与 `θ`。证明 = SLT-W 证明，反例窗口 `Bw n := θ` 常数，第一层 Age_β（`β = θ`）走 F5 → F3 / F4。 -/
 theorem shortSLT_C11KS2 {θ : ℝ} (hθ : 0 < θ) : ShortSLT_C11KS.{u} θ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   have heps : 13000 * (13000 * ε) ≤
@@ -550,13 +520,4 @@ theorem shortSLT_C11KS2 {θ : ℝ} (hθ : 0 < θ) : ShortSLT_C11KS.{u} θ := by
       exact absurd h3 (not_le.mpr (hnot n j hT hl B b x h1 h2))) z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-open RetainedCoreHistory in
-/-- consumer（新版推出旧版）：SLT-W（`∃ Bw > 0`）由 `shortSLT_C11KS2` 取 `Bw := θ` 推回。 -/
-example : type_of%
-    @exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB.{u} := by
-  intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
-  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ, hmain⟩ :=
-    shortSLT_C11KS2 hθ hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
-  exact ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, θ, hQ, hΛ, hD, hDR, hζ, hθ, hmain⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

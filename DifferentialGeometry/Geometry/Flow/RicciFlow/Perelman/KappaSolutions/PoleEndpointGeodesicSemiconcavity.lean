@@ -10,8 +10,8 @@ open Filter Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -124,7 +124,6 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time
     · simpa only [gamma, zero_add] using htouch
     · filter_upwards [hupper] with r hr
       simpa only [gamma, add_comm] using hr
-
 
 end FlowMetricConvergenceData
 

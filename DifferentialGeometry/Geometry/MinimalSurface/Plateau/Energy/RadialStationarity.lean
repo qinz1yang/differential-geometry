@@ -75,7 +75,6 @@ theorem exists_circle_variation_of_periodic_lipschitz
   · refine ⟨e, e.continuous, (fun _ => rfl), Or.inl ⟨hemono, hep⟩⟩
   · exact affineCircleHomeomorph_lipschitz e hep heLip hL
 
-
 end DifferentialGeometry.Geometry
 
 end
@@ -175,7 +174,6 @@ open DifferentialGeometry.Topology DifferentialGeometry.Analysis
 open scoped Topology NNReal ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
-
 
 private theorem isWeaklyMonotoneOnce_symm_of_circle_variation
     {ψ : ℝ → ℝ} {C : ℝ≥0} (hψ : LipschitzWith C ψ) (hper : Periodic ψ 1)

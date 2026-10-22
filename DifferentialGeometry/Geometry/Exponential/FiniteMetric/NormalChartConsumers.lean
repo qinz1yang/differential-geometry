@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 import DifferentialGeometry.Geometry.Metric.Basic
 
-/-!
-# Consumers of the uniform normal charts (CM1.d)
-
-The smooth case (`r = ⊤`, a `SmoothRiemannianMetric` regarded as finite-order, definitionally)
-and the lowest covered order (`C³`, `r = 2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +18,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- Uniform normal charts for a smooth metric, through the finite-order theory. -/
 theorem exists_uniform_normal_charts_of_smooth
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -38,7 +30,6 @@ theorem exists_uniform_normal_charts_of_smooth
       ∀ v ∈ e.source, dist x (e v) = Real.sqrt (g.inner x v v) :=
   exists_uniform_normal_charts (r := ⊤) g (by exact_mod_cast le_top) hnorm hK
 
-/-- Uniform normal charts for a `C³` metric. -/
 theorem exists_uniform_normal_charts_of_C3
     (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

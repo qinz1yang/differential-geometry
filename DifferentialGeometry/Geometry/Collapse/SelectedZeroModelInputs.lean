@@ -4,25 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-/-!
-# LCP04's model clauses and original buffer from LC58's data (LC80 item 2, obligations (ii), (iii))
-
-Master207A, LC80 (A:24719) and LCP04 (A:30123). LCP04
-(`exists_selected_zero_packets_of_original_buffer`) asks, at every selected center `i`, for
-(ii) a model `N i` that is proper, geodesic and nonnegatively curved in the four-point sense, and
-(iii) the ORIGINAL curvature buffer `sec_g ≥ -(1/60)² r_i⁻²` on `B_g(i, 400 r_i)`. The LC58 binding
-(`exists_uniform_scale_interval_joint_witnesses`) supplies smooth complete models with `sec ≥ 0`
-and, in its sequential hypothesis, expanding normalized curvature bounds along subsequences.
-
-* `model_lcp04_clauses_of_sectional_nonneg` (ii): a complete Riemannian model with `sec ≥ 0`
-  (metric = length distance through `IsRiemannianManifold` and `IsMetricNorm`) is proper, has
-  nonnegative four-point comparison on all of `N`, and constant-speed minimizing segments.
-* `eventually_original_buffer_of_sequential_curvature` (iii): if along every sequence of indices
-  tending to infinity and every choice of points some subsequence has `sec_{ρ⁻² g} ≥ -H_j⁻²` on
-  `B_{ρ⁻¹ d}(z_j, H_j)` with `H_j → ∞`, then for every `V` there is `α₁` such that for `α > α₁`,
-  every `p` and every `0 < s ≤ V` the original buffer holds at the scale `s ρ_α(p)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +12,7 @@ open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,10 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LCP04's model clauses (obligation (ii)).** A complete Riemannian manifold with `sec ≥ 0`,
-whose distance is the length distance of its bundle metric `gN` (`IsRiemannianManifold`,
-`IsMetricNorm gN`), is proper, satisfies nonnegative four-point comparison on all of `N`, and has
-constant-speed minimizing segments between any two points. -/
 theorem model_lcp04_clauses_of_sectional_nonneg {N : Type*} [MetricSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [SigmaCompactSpace N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
@@ -64,10 +41,6 @@ theorem model_lcp04_clauses_of_sectional_nonneg {N : Type*} [MetricSpace N] [Cha
     segments_of_riemannianEDistOf_eq gN hmetric⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- **The original buffer at every scale `s ρ_α(p)`, `s ≤ V` (obligation (iii)).** From the
-sequential normalized curvature bounds of LC56 item (4) (as they enter LC58's hypothesis): for every
-`V` there is `α₁` with `sec_g ≥ -(1/60)² (s ρ_α(p))⁻²` on `B(p, 400 s ρ_α(p))` for all `α > α₁`,
-all `p ∈ M^α` and all `0 < s ≤ V`. -/
 theorem eventually_original_buffer_of_sequential_curvature
     {M : ℕ → Type*} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]
     [∀ α, IsManifold I ∞ (M α)]

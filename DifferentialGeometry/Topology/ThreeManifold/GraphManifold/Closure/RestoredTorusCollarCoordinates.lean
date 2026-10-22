@@ -1,24 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MarkedRestorationOrientation
-
-/-!
-Actual compressed marked collars on both sides have the same regular-fibre signed coordinates.
-The inverse coordinates follow from the source of that same signed tube.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MarkedRestorationOrientation
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.Seifert.ElementaryPresentation
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem restoredCompressedCollar_eq (S : CompactCarrier.{u})
     (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier)
@@ -28,9 +22,9 @@ private theorem restoredCompressedCollar_eq (S : CompactCarrier.{u})
       g (solidCollar.{u} 1 (p.1, halfSpaceScale hσ p.2)) =
         E.collar 0 (ψ p.1, halfSpaceScale hσ p.2))
     (t : Torus) (s : ℝ) (hs : 0 ≤ s) (hsσ : s < σ) :
-    g (solidCollar.{u} 1 (t, halfPoint s hs)) = E.collar 0 (ψ t, halfPoint s hs) := by
-  let q := (halfSpaceScale hσ).symm (halfPoint s hs)
-  have hq : halfSpaceScale hσ q = halfPoint s hs :=
+    g (solidCollar.{u} 1 (t, halfSpacePoint s hs)) = E.collar 0 (ψ t, halfSpacePoint s hs) := by
+  let q := (halfSpaceScale hσ).symm (halfSpacePoint s hs)
+  have hq : halfSpaceScale hσ q = halfSpacePoint s hs :=
     (halfSpaceScale hσ).apply_symm_apply _
   have hcoord : σ * q.val 0 = s := by
     rw [← halfSpaceScale_coord hσ, hq]
@@ -51,9 +45,9 @@ theorem restoredTorusCollar_positive (M : ConnectedClosedOrientedManifold.{u} 3)
     (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
     (t : Torus) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
-    ι (Γ.collar 0 (t, halfPoint s hs)) =
+    ι (Γ.collar 0 (t, halfSpacePoint s hs)) =
       regularFibreRestorationSignedTube M φ (t, s) := by
-  exact (hΓ (t, halfPoint s hs) hs1).trans
+  exact (hΓ (t, halfSpacePoint s hs) hs1).trans
     (regularFibreRestorationSignedTube_apply M φ (t, s)).symm
 
 theorem restoredTorusCollar_negative (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -67,24 +61,24 @@ theorem restoredTorusCollar_negative (M : ConnectedClosedOrientedManifold.{u} 3)
         E.collar 0 (ψ p.1, halfSpaceScale hσ p.2))
     (t : Torus) (s : ℝ) (hs : 0 ≤ s) (hsσ : s < σ) :
     markedRestorationFill M φ S g ε
-        (E.collar 0 (markedRestorationMatching ψ ε t, halfPoint s hs)) =
+        (E.collar 0 (markedRestorationMatching ψ ε t, halfSpacePoint s hs)) =
       regularFibreRestorationSignedTube M φ (t, -s) := by
-  have hp : (t, halfPoint s hs) ∈ halfCollarSource := hsσ.trans_le hσ1
-  have he : markedRestorationSolidMap S g ε (solidCollar.{u} 1 (t, halfPoint s hs)) =
-      E.collar 0 (markedRestorationMatching ψ ε t, halfPoint s hs) := by
+  have hp : (t, halfSpacePoint s hs) ∈ halfCollarSource := hsσ.trans_le hσ1
+  have he : markedRestorationSolidMap S g ε (solidCollar.{u} 1 (t, halfSpacePoint s hs)) =
+      E.collar 0 (markedRestorationMatching ψ ε t, halfSpacePoint s hs) := by
     cases ε
     · exact restoredCompressedCollar_eq S g ψ E σ hσ hg t s hs hsσ
     · have hψ : boundaryPortMarkedReflection ψ (ψ t) = ψ (t.1, t.2⁻¹) := by
         rw [boundaryPortMarkedReflection_apply, ψ.symm_apply_apply]
-      exact ((congrArg g (boundedPlugSolidReflection_collar (t, halfPoint s hs))).trans
+      exact ((congrArg g (boundedPlugSolidReflection_collar (t, halfSpacePoint s hs))).trans
         (restoredCompressedCollar_eq S g ψ E σ hσ hg (t.1, t.2⁻¹) s hs hsσ)).trans
-        (congrArg (fun a : Torus => E.collar 0 (a, halfPoint s hs)) hψ.symm)
+        (congrArg (fun a : Torus => E.collar 0 (a, halfSpacePoint s hs)) hψ.symm)
   have h1 : markedRestorationFill M φ S g ε
-        (E.collar 0 (markedRestorationMatching ψ ε t, halfPoint s hs)) =
-      regularFibreRestorationFill M φ (solidCollar.{u} 1 (t, halfPoint s hs)) := by
+        (E.collar 0 (markedRestorationMatching ψ ε t, halfSpacePoint s hs)) =
+      regularFibreRestorationFill M φ (solidCollar.{u} 1 (t, halfSpacePoint s hs)) := by
     unfold markedRestorationFill
     rw [← he, (markedRestorationSolidMap S g ε).symm_apply_apply]
-  have h2 : regularFibreRestorationFill M φ (solidCollar.{u} 1 (t, halfPoint s hs)) =
+  have h2 : regularFibreRestorationFill M φ (solidCollar.{u} 1 (t, halfSpacePoint s hs)) =
       φ (ULift.up ((1 - s / 2) • (t.1 : ℂ)), t.2) :=
     regularFibreRestorationFill_collar M φ hp
   have h3 : (1 - s / 2) • (t.1 : ℂ) = (1 + -s / 2) • (t.1 : ℂ) := by
@@ -109,16 +103,16 @@ theorem exists_restoredTorusCollarCoordinates (M : ConnectedClosedOrientedManifo
       g (solidCollar.{u} 1 (p.1, halfSpaceScale hσ p.2)) =
         E.collar 0 (ψ p.1, halfSpaceScale hσ p.2)) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < δ →
-      ι (Γ.collar 0 (t, halfPoint s hs)) =
+      ι (Γ.collar 0 (t, halfSpacePoint s hs)) =
           regularFibreRestorationSignedTube M φ (t, s) ∧
       markedRestorationFill M φ S g ε
-          (E.collar 0 (markedRestorationMatching ψ ε t, halfPoint s hs)) =
+          (E.collar 0 (markedRestorationMatching ψ ε t, halfSpacePoint s hs)) =
         regularFibreRestorationSignedTube M φ (t, -s) ∧
       (regularFibreRestorationSignedTube M φ).symm
-          (ι (Γ.collar 0 (t, halfPoint s hs))) = (t, s) ∧
+          (ι (Γ.collar 0 (t, halfSpacePoint s hs))) = (t, s) ∧
       (regularFibreRestorationSignedTube M φ).symm
           (markedRestorationFill M φ S g ε
-            (E.collar 0 (markedRestorationMatching ψ ε t, halfPoint s hs))) = (t, -s) := by
+            (E.collar 0 (markedRestorationMatching ψ ε t, halfSpacePoint s hs))) = (t, -s) := by
   refine ⟨σ, hσ, hσ1, ?_⟩
   intro t s hs hsσ
   have hs1 := hsσ.trans_le hσ1
@@ -149,19 +143,19 @@ theorem restoredTorusNativeSolidCoordinates
     let g := Diffeomorph.refl (𝓡∂ 3) solidSet.{u} ∞
     let ψ := Diffeomorph.refl torusModel Torus ∞
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < δ →
-      ι (Γ.collar 0 (t, halfPoint s hs)) =
+      ι (Γ.collar 0 (t, halfSpacePoint s hs)) =
           regularFibreRestorationSignedTube M φ (t, s) ∧
       markedRestorationFill M φ S g true
-          (E.collar 0 (markedRestorationMatching ψ true t, halfPoint s hs)) =
+          (E.collar 0 (markedRestorationMatching ψ true t, halfSpacePoint s hs)) =
         regularFibreRestorationSignedTube M φ (t, -s) ∧
       (regularFibreRestorationSignedTube M φ).symm
-          (ι (Γ.collar 0 (t, halfPoint s hs))) = (t, s) ∧
+          (ι (Γ.collar 0 (t, halfSpacePoint s hs))) = (t, s) ∧
       (regularFibreRestorationSignedTube M φ).symm
           (markedRestorationFill M φ S g true
-            (E.collar 0 (markedRestorationMatching ψ true t, halfPoint s hs))) = (t, -s) := by
+            (E.collar 0 (markedRestorationMatching ψ true t, halfSpacePoint s hs))) = (t, -s) := by
   apply exists_restoredTorusCollarCoordinates M φ h3 K ι Γ hΓ _ _ _ true _
     (1 / 2) (by norm_num) (by norm_num)
   intro p hp
   rfl
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

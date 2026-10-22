@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingDerivatives2Window_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactnessWindow_P6WA
 
-/-!
-# CX-SPINE：固定正深度的局部 backward flow 与 Shi 控制
-
-来源：`Local/TracedTerminalCompactness2Window_P6WA.lean:79–268`。
-保留原 theorem 的全部几何输入及输出，把子列层归一深度趋于无穷换成固定正下界。
-唯一新增数学步骤是缩短 buffer 时间；Shi 常数和输出解的时间域均使用缩短后的深度。
-源文件的 private centered-ball helper 在本文件改名重证；不引用 private 声明。
-
-本文件不生产 buffer、traces、低阈值导数、pinching 或 Claim 2；它从真实局部数据
-生产历史 Ricci-flow pullback 解与逐阶曲率导数界。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -61,7 +49,7 @@ private theorem centered_ball_in_scaled_buffer_CXSP (g : SmoothRiemannianMetric 
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -72,13 +60,6 @@ private local instance {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- 固定正归一深度的局部 backward Ricci-flow producer。
-
-复用 `TracedTerminalCompactness2Window_P6WA:79` 的公开几何与曲率叶子。
-唯一输入变化：`Q (phi i) * (s (phi i) - c (phi i)) → ∞` 改为某个固定
-`β > 0` 的 eventual 下界。先取空间 buffer 的 `θ₀`，再用 `θ = min θ₀ (β/2)`；
-trace 保留原来的 `first`，但时间起点要求放宽到 `s - θ/Q`，并在该 `θ` 上重取 Shi 常数。
-原结论及其余导数、pinching、footprint、buffer 输入保持不变。 -/
 theorem exists_historical_flow_of_fixed_depth_CXSP
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
@@ -299,6 +280,6 @@ theorem exists_historical_flow_of_fixed_depth_CXSP
     (by nlinarith [htime])
   exact h m t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

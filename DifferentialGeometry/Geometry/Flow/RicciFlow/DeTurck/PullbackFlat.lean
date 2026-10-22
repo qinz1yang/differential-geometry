@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
+
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -7,14 +8,13 @@ open DifferentialGeometry.Geometry.Connection
 noncomputable section
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 open Bundle Set
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.RicciFlow.Pullback
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -135,5 +135,4 @@ theorem hamiltonDeTurck_pullback_ricciFlow_family_flat
     g_bg g_DT T hDT_deriv Φ_fam T' P' hv_flat hcorr hbase h_total_eval t ht x v w
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

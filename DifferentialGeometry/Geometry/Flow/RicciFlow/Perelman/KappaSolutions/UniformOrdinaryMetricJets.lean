@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -24,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance uniformOrdinaryC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 omit [BoundarylessManifold I M] in
 theorem uniform_metric_time_jets_on_compact_closedWindow
@@ -59,4 +58,4 @@ theorem uniform_metric_time_jets_on_compact_closedWindow
     hac hcb rfl Subset.rfl hJ hJb p hU hUt hgram hK hKU r q slots
 
 end Geometry
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

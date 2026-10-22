@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.IntervalFlowConvergence
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
-/-!
-# Original geodesic-flow convergence at moving times
-
-The native closed-interval propagation and one actual chart near the limit time control the
-original moving states. The conclusion retains the native tangent bundle and original metrics.
--/
-
 set_option autoImplicit false
 
 noncomputable section

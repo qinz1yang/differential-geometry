@@ -1,18 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 universe u uE uH
 
 open scoped _root_.Manifold ContDiff
-
-
 
 theorem floor_div_lt_floor_div_of_two_mul_le {K R R' : Real}
     (hR : 0 < R) (hRR : 2 * R ≤ R') (hRK : R' ≤ K) :
@@ -37,8 +36,6 @@ theorem floor_div_lt_floor_div_of_two_mul_le {K R R' : Real}
     push_cast
     linarith
   omega
-
-
 
 section PerFlow
 
@@ -180,8 +177,6 @@ theorem window_subset_carrier_of_two_mul_scalar_le
 
 end PerFlow
 
-
-
 def selectionDepth (Q : Real) : Real := min (Real.sqrt Q) (Q / 4)
 
 theorem selectionDepth_le_div_four (Q : Real) : selectionDepth Q ≤ Q / 4 := min_le_right _ _
@@ -234,4 +229,4 @@ end Sequence
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

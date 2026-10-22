@@ -6,7 +6,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Topology unitInterval Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -295,4 +295,4 @@ theorem positiveHomotopyClass_degree_one_to_basepoint (oM : TangentOrientationSe
       positiveHomotopyClass oN q := by
   rw [rfs_degree_class_transport, hf, zpow_one, positiveHomotopyClass_pathTransport]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

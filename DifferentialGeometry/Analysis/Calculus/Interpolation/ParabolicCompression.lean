@@ -107,7 +107,6 @@ theorem exists_contDiff_interval_compression {ε β : ℝ} (hε : 0 < ε) (hβ :
   intro x hx
   exact Function.IsFixedPt.iterate (hfix hx) n
 
-
 private theorem exists_contDiff_unit_lens_compression
     {K : Set (ℝ × ℝ)} (hK : IsCompact K)
     (hinner : ∀ p ∈ K, 0 < p.1 ∧ p.1 < 1 - p.2 ^ 2)

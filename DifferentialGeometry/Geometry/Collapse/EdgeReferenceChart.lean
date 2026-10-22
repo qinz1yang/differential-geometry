@@ -4,14 +4,6 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
 import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-/-!
-# Smooth reference coordinates from the actual prescribed long anchors
-
-The distance smoothings use the same supplied rank-two anchors. Their gradients
-are close to every genuine minimizing direction throughout the closed buffer,
-and their values and derivatives retain the original splitting coordinates.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +15,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -291,7 +283,6 @@ theorem rankTwo_operator_bound_of_gram (L : V →L[ℝ] EuclideanSpace ℝ (Fin 
     ContinuousLinearMap.norm_id_le
   have hs := Real.sq_sqrt (by positivity : 0 ≤ 1 + c)
   nlinarith [Real.sqrt_nonneg (1 + c), norm_nonneg L]
-
 
 end LinearGram
 

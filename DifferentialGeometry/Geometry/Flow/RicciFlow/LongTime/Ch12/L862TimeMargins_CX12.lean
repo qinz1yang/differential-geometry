@@ -5,17 +5,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- On a fixed finite initial time interval, a sufficiently small normalized
-radius lies below the profile's neck radius. Antitonicity supplies the
-positive scale floor needed for the bad-configuration selection. -/
 theorem radius_le_neck_on_bounded_time_CX12
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {b r t U : ℝ} (hb : 0 ≤ b) (ht : 0 ≤ t) (htU : t ≤ U)
     (hscale : r ≤ b * Real.sqrt t) (hcap : b * Real.sqrt U ≤ Hp.parameters.neckRadius U) :
@@ -25,10 +22,8 @@ theorem radius_le_neck_on_bounded_time_CX12
     _ ≤ Hp.parameters.neckRadius U := hcap
     _ ≤ Hp.parameters.neckRadius t := Hp.radius_antitone ht (ht.trans htU) htU
 
-/-- The cutoff requirement for a restarted subball is discharged at its
-own time, when its radius is a fixed fraction of the neck scale there. -/
 theorem eventually_recent_nominal_below_neck_fraction_CX12
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {C θ : ℝ} (hC : 0 < C) (hθ : 0 < θ) :
     ∃ T : ℝ, 0 < T ∧ ∀ t : ℝ, T ≤ t → ∀ r : ℝ,
@@ -44,9 +39,6 @@ theorem eventually_recent_nominal_below_neck_fraction_CX12
     _ = θ * Hp.parameters.neckRadius t := by field_simp
     _ ≤ r := hr
 
-/-- Time and normalized-radius slack for a smaller ball at an earlier
-time. This is used after choosing the bad time beyond twice the initial
-threshold. -/
 theorem earlier_smaller_normalized_radius_CX12 {b r q t v : ℝ}
     (hb : 0 ≤ b) (hq : 0 ≤ q) (ht : 0 ≤ t) (hv : 0 ≤ v) (htv : t / 2 ≤ v)
     (hr : r ≤ b * Real.sqrt t) (hqr : q ≤ r / 2) :
@@ -62,4 +54,4 @@ theorem earlier_smaller_normalized_radius_CX12 {b r q t v : ℝ}
   have hpos : 0 ≤ b * Real.sqrt v := mul_nonneg hb (Real.sqrt_nonneg _)
   nlinarith [mul_nonneg (sq_nonneg b) hv]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

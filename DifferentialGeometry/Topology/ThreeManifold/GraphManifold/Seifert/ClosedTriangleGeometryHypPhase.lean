@@ -1,31 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 
-/-!
-# The fibre phase of a closed triangle block with abstract local gauges
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3–4, with
-review 33 §4.1 and §5.4: the phase algebra is reused, but curvature-free, with the local gauges
-as data). A `HypPhase` collects the twists `kⱼ`, a nonzero signed fibre step `ℓ` and two local
-gauges `ψ₁ ψ₂ : ℂ → ℝ`; its phase is B3's phase with connection curvature `0` (`base`) plus the
-blended gauge term `(2π/ℓ)(χ₁(u) ψ₁ z + χ₂(u) ψ₂ z)`. The wall rules become
-`theta_wallOne` (if `ψ₁ z' = -ψ₁ z`), `theta_wallZero` (if `ψ₂ z' = -ψ₂ z`) and `theta_wallTwo`:
-on the wall-2 region (`χ = 0`, `η = 1`) the sum of the phases at `z` and `z'` is
-`2πk₁ + (2π/ℓ)(ψ₂ z + ψ₂ z') + (2π/ℓ) step(u) E`, `E = (ψ₁ - ψ₂)(z) + (ψ₁ - ψ₂)(z') - ℓ e`
-(`theta_wallTwo_error`, the error formula of review 33 §5.4), which is `2πk₁ + (2π/ℓ)(ψ₂ z + ψ₂ z')`
-exactly when the real period identity `E = 0` holds (`theta_wallTwo`). Near the vertices the
-gauge of the vertex enters with weight one (`theta_vertexOne`, `theta_vertexTwo`), at the outer
-cone not at all (`theta_outer`), and the phase is smooth where the gauges are (`contDiffAt_theta`).
-For `ψ₁ = ψ₂ = 0` this is the `H² × ℝ` phase; for `SL₂~` the gauges are the recentring gauges.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Complex GC.Geometry
+open Complex DifferentialGeometry.Geometry
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -204,4 +186,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

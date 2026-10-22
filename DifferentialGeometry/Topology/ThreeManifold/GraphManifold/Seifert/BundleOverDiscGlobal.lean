@@ -8,53 +8,16 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Circle bundles over a disc: the global case and restriction to sub-surfaces
-
-Chapter 6, lane RG01b, continuing `Seifert/BundleOverDisc.lean` (RG01a).
-
-(B) `discCircleCocycleTrivial` proves `DiscCircleCocycleTrivial`: on a compact surface `B`
-diffeomorphic to a `PlanarBase 1`, every finite smooth `Circle`-valued Čech cocycle is a smooth
-coboundary on the same cover. `CircleCocycleTrivialOn I V g S` says the cocycle is a smooth
-coboundary over `S`. It holds over any set inside one `V m`, and over `S ∪ T` for open `S`, `T`
-when it holds over both, every smooth circle-valued map on `S ∩ T` has a smooth real lift
-(`Circle.exp`), and a smooth `ρ` is `0` near `S \ T` and `1` near `T \ S`
-(`CircleCocycleTrivialOn.union`: correct by `exp (ρ f)` and `exp ((ρ - 1) f)` for a lift `f` of
-the discrepancy). Lifts exist over preimages of convex open sets under a smooth embedding
-`ε : B → ℂ` with convex range: such a preimage is contractible, a continuous logarithm exists
-(`Complex.exists_continuousOn_eqOn_exp_comp`), and a continuous lift of a smooth map is smooth
-(`contMDiffOn_of_circleExp_eq`, by the branch `arg` near each point). Sweeping a linear
-coordinate across slabs (`CircleCocycleTrivialOn.sweep`), first across small rectangles inside a
-Lebesgue ball of the cover, then across horizontal strips, gives the coboundary on all of `B`
-(`circleCocycleTrivialOn_univ`); `ε` is the planar embedding of the `PlanarBase 1`. Hence a
-circle fibration over a disc with a principal atlas is a product
-(`PrincipalAtlas.isGloballyTrivial_of_planarBase`), and `CircleBundlesOverDiscStandard` is
-equivalent to the existence of principal atlases unconditionally
-(`circleBundlesOverDiscStandard_iff_nonempty_principalAtlas`).
-
-(A) Restriction. For a circle fibration `F` and a closed connected subset `K` of its base with a
-`SmoothBoundaryAtlas` `A` (a compact sub-surface with boundary in the interior of the base, for
-instance a closed sub-disc), `CircleFibration.restrict F A hK` is a circle fibration of the
-compact carrier `restrictTotal F A hK` (the subtype `π⁻¹ K` of `U`, with the boundary atlas
-`totalAtlas` whose charts are `A`'s charts times circle charts through the trivialisations, and
-the restricted orientation) over `restrictBase F A hK` (the subtype `K`). Its projection is `π`
-(`restrict_projection_val`) and its charts are those of `F` (`restrict_trivialization_snd`).
-The restriction is a product when `K` lies in one chart domain `neighborhood k`, `k ∈ K`
-(`restrict_isGloballyTrivial_of_subset`, the disc piece around an extremum of RG01a). Principal
-atlases restrict (`PrincipalAtlas.restrict`), so over any sub-disc the restriction of a principal
-circle bundle is a product (`CircleFibration.restrict_isGloballyTrivial`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Cocycle
 
@@ -271,7 +234,6 @@ theorem exists_contMDiffOn_circleExp_lift_of_convex [LocallyPathConnectedSpace M
   exact ⟨F, contMDiffOn_of_circleExp_eq hKo hφ hFc hF, hF⟩
 
 end Lift
-
 
 section Sweep
 
@@ -822,4 +784,4 @@ theorem CircleFibration.restrict_isGloballyTrivial_of_subset (k : K)
 
 end Restrict
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

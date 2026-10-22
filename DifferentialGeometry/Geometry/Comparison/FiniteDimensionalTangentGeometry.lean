@@ -8,7 +8,7 @@ open Set Metric Filter Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 theorem tangent_geometry_and_blowup_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]

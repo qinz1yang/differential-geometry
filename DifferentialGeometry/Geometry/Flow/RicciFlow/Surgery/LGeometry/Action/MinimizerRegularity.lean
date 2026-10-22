@@ -11,7 +11,7 @@ noncomputable section
 open Set MeasureTheory
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -96,12 +96,12 @@ theorem existsUnique_eqOn_lRegularizedCurve_of_lRegularizedAction_le
   rintro Z' ⟨-, hZ'⟩
   exact eq_of_eqOn_lRegularizedCurve S hS hT hb (γ 0) fun s hs => (hZ' hs).trans (hZ hs).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.LWindow
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.LWindow
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 variable {H : ObservedHistory.{u}} {lo hi : Fin (H.eventCount + 1)} {T : ℝ}
@@ -391,4 +391,4 @@ theorem exists_stage_initialVector_of_regularizedCost_eq
     W.existsUnique_eqOn_lRegularizedCurve_of_regularizedCost_eq hle hle le_rfl ha hbv hupper
       hlower hfloor α hα hnode hmin hfin γ hγc hγ heq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.LWindow
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.LWindow

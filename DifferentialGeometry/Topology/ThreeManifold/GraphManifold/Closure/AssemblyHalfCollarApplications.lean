@@ -1,32 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyHalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 
-/-!
-# Consumer of B2-side: half collars of a regular torus level inside its sublevel piece
-
-The B1-interior output shape (pieces with union `{x ∈ U | f x ≤ c}` and pairwise disjoint ranges,
-`AssemblyInteriorSublevel.lean:107`) and the B2 torus seam of the same function
-(`AssemblySeamCollar.lean`) feed B2-side directly: the piece containing one point of the torus meets
-the seam target exactly in the negative half collar (`halfCollar_range_eq_of_sublevelPieces`), so
-it carries the half collar with `map (L (t, s)) = seam (t, -s)` (`exists_halfCollar_of_sublevelPieces`).
-This is the `lift` / `lift_eq` input of B3's `RegularCutData` for a seam whose negative side is a
-sublevel piece.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The sublevel piece containing a point of the zero section of a seam of the same function
-meets the seam target exactly in the negative half collar. -/
 theorem halfCollar_range_eq_of_sublevelPieces {W : CompactCarrier.{u}} {U : Set W.Carrier}
     {f : W.Carrier → ℝ} {c : ℝ} {m : ℕ} (P : Fin m → PieceEmbedding W)
     (hunion : (⋃ k, range (P k).map) = {x | x ∈ U ∧ f x ≤ c})
@@ -97,9 +83,6 @@ theorem halfCollar_range_eq_of_sublevelPieces {W : CompactCarrier.{u}} {U : Set 
     obtain ⟨k', hk', hzk'⟩ := mem_iUnion₂.mp hzt
     exact (hdisj (show k ≠ k' from fun h => hk' (h ▸ rfl))).le_bot ⟨hzk, hzk'⟩
 
-/-- **Pipeline B1 → B2 → B2-side.** For sublevel pieces of `f` (the B1-interior output shape) and a
-regular torus component of the level `{f = c}` inside `U`, the B2 seam and the piece containing the
-torus give an actual half collar in that piece over the negative side of the seam. -/
 theorem exists_halfCollar_of_sublevelPieces {W : CompactCarrier.{u}}
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -114,7 +97,7 @@ theorem exists_halfCollar_of_sublevelPieces {W : CompactCarrier.{u}}
     ∃ (S : TorusSeam W) (k : Fin m)
       (L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) (P k).Piece ∞),
       (∀ t, S.collar (t, 0) = param t) ∧ L.source = halfCollarSource ∧
-      ∀ t s (hs : 0 ≤ s), s < 1 → (P k).map (L (t, halfPoint s hs)) = S.collar (t, -s) := by
+      ∀ t s (hs : 0 ≤ s), s < 1 → (P k).map (L (t, halfSpacePoint s hs)) = S.collar (t, -s) := by
   obtain ⟨δ, hδ, S, hT, hzero, hval⟩ := exists_torusSeam_of_regular_level W U hU f c hf param
     hparam hSU hlev hreg hiso univ isOpen_univ (subset_univ _)
   let t₀ : Torus := (1, 1)
@@ -127,4 +110,4 @@ theorem exists_halfCollar_of_sublevelPieces {W : CompactCarrier.{u}}
   obtain ⟨L, hsrc, heq⟩ := exists_halfCollar_of_torusSeam S (P k) true hrange
   exact ⟨S, k, L, hzero, hsrc, fun t s hs hs1 => heq t s hs hs1⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -6,7 +6,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 noncomputable section
 
-
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 

@@ -326,7 +326,6 @@ theorem HasCurvDerivBound.curvature_along_le_local
     (HasCurvDerivBound.riemann_op_le_local (I := I) P p hP
       (γ t) ht (X t) (Y t) (Z t))
 
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem localLaunchSpeed_le
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I))

@@ -48,7 +48,7 @@ theorem exists_contDiffOn_addCircle_lift_of_contMDiffOn {s : Set ℝ} (hs : Conv
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -65,7 +65,7 @@ private theorem iterCov_metricRicci_one_eq_totalNabla0SFun [T2Space M]
       (I := I) g).ContMDiffCovariantDerivativeLocally (∞ : WithTop ℕ∞) :=
     DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
       (I := I) g
-  have h1 := DifferentialGeometry.PDE.RicciFlow.iterCov_realizes (I := I) g
+  have h1 := DifferentialGeometry.RicciFlow.iterCov_realizes (I := I) g
     (metricRicci (I := I) g) 0
   have h2 := totalNabla0S_realizes (𝕜 := ℝ) 2
     (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
@@ -142,7 +142,7 @@ private theorem ricciTensor_scaleEuclideanReal_eq_zero (lambda : ℝ) (hlambda :
   rw [← DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor
     (g := DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (lambda ^ 2) (pow_pos hlambda 2)
       (DifferentialGeometry.euclideanMetric (E := ℝ))) (x := y) v w]
-  exact DifferentialGeometry.PDE.RicciFlow.metricRicciAt_scaleMetric_euclideanMetric (lambda ^ 2)
+  exact DifferentialGeometry.RicciFlow.metricRicciAt_scaleMetric_euclideanMetric (lambda ^ 2)
     (pow_pos hlambda 2) y (vec2 (I := 𝓘(ℝ, ℝ)) (x := y) v w)
 
 omit [CompleteSpace E] in
@@ -183,9 +183,9 @@ theorem isSolutionOn_const_quotientProductFamily_of_ricciTensor_eq_zero [T2Space
           (show SolutionFamily (I := I) (M := M) from ⟨fun _ => g⟩) lambda hlambda⟩) := by
   let := A.charts
   let := A.smoothManifold
-  exact DifferentialGeometry.PDE.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero
+  exact DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero
     (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
     (quotientProductMetric A g lambda hlambda)
     (fun q X Y => ricciTensor_quotientProductMetric_eq_zero A g hflat lambda hlambda q X Y) D
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

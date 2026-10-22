@@ -14,8 +14,8 @@ namespace DifferentialGeometry.Topology.SphericalCapping
 
 open Set Metric
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
@@ -40,7 +40,6 @@ theorem nonempty_capCore_image_coreInclusion
       exact ⟨z.val,hz,hF z⟩
   rw [← heq]
   exact cap.image_of_partialDiffeomorph F (hK.trans hFs)
-
 
 theorem isPoincareStandard_component_of_capCore_union_cap
     {K : Set N.Carrier} (cap : CapCore K) (b : T.Boundary)
@@ -88,7 +87,6 @@ theorem isPoincareStandard_component_of_capCore_union_cap
   obtain ⟨W⟩ := nonempty_positiveComponent_of_ball_cap_cover B hB capU hcov
   exact isPoincareStandard_of_positiveComponent W
 
-
 theorem isPoincareStandard_component_of_capCore_and_cap_cover
     {K : Set M.Carrier} (cap : CapCore K) (hK : K ⊆ T.core)
     (b : T.Boundary) (c : ConnectedComponents N.Carrier)
@@ -97,7 +95,6 @@ theorem isPoincareStandard_component_of_capCore_and_cap_cover
     isPoincareStandard (N.component c).Carrier := by
   obtain ⟨capA⟩ := C.nonempty_capCore_image_coreInclusion cap hK
   exact C.isPoincareStandard_component_of_capCore_union_cap capA b c hcover
-
 
 theorem exists_cap_partialDiffeomorph (b : T.Boundary) :
     ∃ G : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace N.Carrier ∞,

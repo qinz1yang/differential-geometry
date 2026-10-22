@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Set Filter MeasureTheory
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -51,5 +51,4 @@ theorem lRegularizedAction_le_mul_of_metric_le_of_scalar_le
     ((hUR.intervalIntegrable_of_Icc ha).const_mul A) hpoint
   simpa only [lRegularizedAction, intervalIntegral.integral_const_mul] using h
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

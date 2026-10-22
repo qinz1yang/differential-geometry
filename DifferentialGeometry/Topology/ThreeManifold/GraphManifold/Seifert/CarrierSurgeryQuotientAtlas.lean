@@ -3,25 +3,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
 import DifferentialGeometry.Topology.Manifold.ULift
 
-/-!
-The smooth half-space atlas on the actual abstract torus quotient, assembled from its interior,
-signed seam and retained half-collar patches. All source coordinates and transitions are actual.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section LiftTransitions
 
@@ -61,9 +56,9 @@ private theorem contMDiffOn_surgeryLiftedTransition
 
 end LiftTransitions
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -324,4 +319,4 @@ theorem exists_surgeryClosedQuotientAtlas (P : TorusPairing C) (D : C.Components
     (P.surgeryPatch_cover D E hd he hb) (P.surgeryPatch_compatible D E hd he hb)
     (P.surgeryPatch_closed_coordinates D E hd he hb)
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

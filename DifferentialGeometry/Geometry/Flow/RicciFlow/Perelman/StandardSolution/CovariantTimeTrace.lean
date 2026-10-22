@@ -9,7 +9,7 @@ open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundl
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem trace_ricStar {ι : Type*} [Fintype ι] {s : ℕ}
     (R : ι → ι → ℝ) (hR : ∀ i j, R i j = R j i)
@@ -214,4 +214,4 @@ theorem covariantTimeDerivWithin_metricTrace {ι : Type*} [Finite ι] [Decidable
     _ = metricTraceFirstTwo0STensor (g t) (Tdot + ricciTimeCorrection (g t) (T t)) := (ha _ _).symm
     _ = _ := congrArg (fun V : Tensor0SSpace (s + 2) I x =>
       metricTraceFirstTwo0STensor (g t) (V + ricciTimeCorrection (g t) (T t))) hd.symm
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

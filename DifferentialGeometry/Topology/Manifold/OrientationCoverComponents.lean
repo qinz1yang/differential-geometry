@@ -4,8 +4,6 @@ import DifferentialGeometry.Topology.Covering.SectionSplit
 import DifferentialGeometry.Topology.FiberBundle.FiniteClosed
 import DifferentialGeometry.Bundle.Orientation.CompatibleSection
 
-
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
@@ -16,7 +14,6 @@ variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
-
 
 theorem tangentOrientation_fiber_cases (hdim : Module.finrank ℝ E = n)
     (x y : tangentOrientationCover (M := M) hdim)

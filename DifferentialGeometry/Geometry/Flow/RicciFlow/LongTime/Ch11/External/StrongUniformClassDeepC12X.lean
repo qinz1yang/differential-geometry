@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowAssemblyDeepC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.RecordHypFarC12X
 
-/-!
-# Uniform Full producer with the record hypothesis threaded (C12X, S16 round 3, O-C12X-S16K G1b)
-
-Lead ruling (S16 round 3): `Deep` is a construction-time property of the record family, so the
-global form `hwinYoung_of_deep_C12X` (Deep for every record family) is no interface.  Instead the
-uniform producer of S16F G6 is restated for the S16G v2 window input
-`HwinYoungDeep_C12X Deep`, with the class conclusion for an explicit canonical record family that
-satisfies `Deep` (the record family is no longer extracted from `InCutoffClass`).
-
-* `strong_necks_full_uniform_of_youngWindowDeep_C12X`: the v2 uniform producer (same constants
-  `C1* = max C1 (max Ccore Cu)`, `C2* = max C2 (max (max Ccore Cu) Cgrad)`).
-* `HwinYoungDeep_C12X.mono_C12X`: a stronger record hypothesis weakens the window input; e.g. the
-  window input for `DeepBackwardNecks_C12X θ` (S16G G5) ⇒ for `RecordHypFar_C12X θ`
-  (Deep ∧ Radial, the class antecedent).
-
-Conditional on the window input: not counted as S16 supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,11 +9,10 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- A stronger record hypothesis weakens the v2 window input. -/
 theorem HwinYoungDeep_C12X.mono_C12X {Deep Deep' : RecordHyp_C12X.{u}}
     (hD : ∀ (H : RetainedCoreHistory.{u}) (p : CutoffParameters)
       (records : ∀ i, GeometricCutoffRecord H.toHistory i p), Deep' H records → Deep H records)
@@ -46,23 +27,16 @@ theorem HwinYoungDeep_C12X.mono_C12X {Deep Deep' : RecordHyp_C12X.{u}}
   exact h p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec
     (hD H p records hdeep)
 
-/-- `RecordHypFar_C12X θ` contains `DeepBackwardNecks_C12X θ` (definitionally its first part). -/
 theorem deepBackwardNecks_of_recordHypFar_C12X {θ : ℝ} (H : RetainedCoreHistory.{u})
     (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p)
     (h : RecordHypFar_C12X θ H records) : DeepBackwardNecks_C12X θ H records :=
   h.1
 
-/-- The S16G G5 window input (record hypothesis `DeepBackwardNecks_C12X θ`) gives the window input
-for the class antecedent `RecordHypFar_C12X θ`. -/
 theorem HwinYoungDeep_C12X.toRecordHypFar_C12X {θ ε D₀ θ₀ Cu : ℝ}
     (h : HwinYoungDeep_C12X (DeepBackwardNecks_C12X.{u} θ) ε D₀ θ₀ Cu) :
     HwinYoungDeep_C12X (fun H _ records => RecordHypFar_C12X.{u} θ H records) ε D₀ θ₀ Cu :=
   h.mono_C12X fun H p records hR => deepBackwardNecks_of_recordHypFar_C12X H p records hR
 
-/-- **Uniform witness constants, record-hypothesis form (v2).**  As
-`strong_necks_full_uniform_of_youngWindow_C12X`, with the window input in the S16G v2 form
-`HwinYoungDeep_C12X Deep` and the class conclusion stated for an explicit canonical record family
-satisfying `Deep`. -/
 theorem strong_necks_full_uniform_of_youngWindowDeep_C12X (Deep : RecordHyp_C12X.{u})
     (ε : ℝ) (hε : 0 < ε)
     (hεS : ε ≤ εStrong_C12X.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
@@ -228,6 +202,6 @@ theorem strong_necks_full_uniform_of_youngWindowDeep_C12X (Deep : RecordHyp_C12X
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin' y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

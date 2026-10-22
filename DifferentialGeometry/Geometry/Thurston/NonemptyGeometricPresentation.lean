@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 noncomputable section
 universe u
@@ -37,11 +37,11 @@ theorem nonemptyStandardPresentation_properties
   cases L <;> exact ⟨rfl, List.cons_ne_nil _ _, HEq.rfl⟩
 
 end
-end GC.Topology
+end DifferentialGeometry.Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 noncomputable section
 universe u
@@ -58,13 +58,13 @@ theorem standard_geometric_presentation
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (P : PoincareStandardPresentation M.Carrier) :
     ∃ G : StandardGeometricPresentation M.toClosedOrientedManifold,
-      G.presentation.factors = GC.Topology.nonemptyStandardFactors P.factors ∨
-      G.presentation.factors = (GC.Topology.nonemptyStandardFactors P.factors).map
+      G.presentation.factors = DifferentialGeometry.Topology.nonemptyStandardFactors P.factors ∨
+      G.presentation.factors = (DifferentialGeometry.Topology.nonemptyStandardFactors P.factors).map
         ConnectedClosedOrientedManifold.opposite := by
   classical
-  obtain ⟨hlist,hnonempty,hmap⟩ := GC.Topology.nonemptyStandardPresentation_properties P
+  obtain ⟨hlist,hnonempty,hmap⟩ := DifferentialGeometry.Topology.nonemptyStandardPresentation_properties P
   obtain ⟨Q,hQ,hg⟩ := oriented_standard_presentation_geometry M
-    (GC.Topology.nonemptyStandardPresentation P)
+    (DifferentialGeometry.Topology.nonemptyStandardPresentation P)
   have hne : Q.factors ≠ [] := by
     rcases hQ with h | h
     · simpa only [h] using hnonempty
@@ -110,4 +110,4 @@ theorem sphere_unit_geometric_presentation :
   exact standard_geometric_presentation standardThreeSphereLift P
 
 end
-end GC.Geometry
+end DifferentialGeometry.Geometry

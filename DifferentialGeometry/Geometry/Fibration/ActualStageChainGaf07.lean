@@ -1,47 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf06
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf05
 
-/-!
-# GAF07 on the chain object: the interface (ratio bases, whole proper restrictions)
-
-Blueprint `master207B.tex`, GAF07 (`thm:fibration-whole-closed-fiber-bundles`, B:6049–6165);
-review 66, disposition D66-8: "GAF07 interface now, parametrized by chain + bases"; no
-whole-fibre equality is claimed before GAF06/BASES exclude all extra preimages.
-
-For `j = 1, 3` (stages `st = 0, 2`, circle and slim) GAF07's base is `B_j = W_j ∩ R_j`, where
-`W_j` is the embedded base of `Gaf02Bases` (lane C14-BASES) and `R_j` the RATIO set
-`⋃_i {v_i > .9R_i, |u_i| < 4ℓ_i v_i}` (`gaf07CircleRatio_G47`, `gaf07SlimRatio_G47`, `ℓ_i = 1`,
-`10⁵Δ`); `X_j = (π_jE)⁻¹(B_j)`. Everything below holds for EVERY base set `W` (so for `W = W_j`
-once BASES provides it) and is about ONE chain `C`, with GAF01's `c₃ = c 2 < 1/1000`:
-
-* no extra base points (`Gaf02Chain.gaf07_marker_bounds_G47`): `v_i(E p) > .9R_i` ⇒
-  `v_i(E p) < (1 + 1/800)R_i`, and the ratio threshold puts `u_i(E p)` in the `5.5ℓR_i` ball;
-* the first inclusion up to `W` (`gaf07_circle_first_inclusion_G47`,
-`gaf07_slim_first_inclusion_G47`):
-  `|η_i(p)| ≤ 3.5ℓ_i` ⇒ `π_jE p ∈ R_j` (direct estimate `(3.5ℓ + δ)/(1 − δ) < 4ℓ`, `δ < 1/800`);
-* `X_j ⊂ U_j` (`gaf07_circle_total_subset_G47`, `gaf07_slim_total_subset_G47`): EVERY point of the
-  whole preimage of `R_j` has, for a witnessing index, original cutoff one and
-  `|η_i| < 4.01ℓ_i < 5ℓ_i`;
-* properness of the WHOLE restriction (`gaf07_proper_G47`): for every base set `B`,
-  `π_jE : (π_jE)⁻¹(B) → B` is a proper map, and preimages of compact sets are compact;
-* the coordinate comparison on `Y_i = {|η_i| < 5ℓ_i}` (`gaf07_circle_coordinate_G47`,
-  `gaf07_slim_coordinate_G47`): `g_i = u_i(π_jE)/R_i` has `|g_i − η_i| < 1/800`, and every level
-  point `h_τ(p) = a`, `|a| < 4ℓ_i`, of `h_τ = (1 − τ)η_i + τg_i` lies in `{|η_i| < 4.01ℓ_i}`.
-
-NOT here (interface for later lanes, recorded in `state-C14-GAF47.md`): openness of `B_j`, ontoness
-(CGP07–CGP08), the submersion of `π_jE` on `X_j` onto `W_j` and its local trivializations (BASES),
-the fibre type and the isotopy (FC34 on the compact whole slab `Q_i`, FIBRE-PRE's
-`circle_gaf07_buffer_FPRE` / `slim_gaf07_buffer_FPRE`, least singular value of `Dη_i`, smooth slim
-fibre type), and the whole stage/final fibre equality (CGP08's `Θ_j`, then GAF06).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,9 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **The first-inclusion estimate** (GAF07, B:6086–6089, without GAF05): at a full-marker block
-`(u, v)(F) = (Rη, R)` with `|η| ≤ 3.5ℓ`, a point `E` with `|E − F| < c₃ρ`, `ρ ≤ 5R/4`,
-`c₃ < 1/1000`, `ℓ ≥ 1` satisfies `v(E) > .9R` and `|u(E)| < 4ℓ v(E)`. -/
 theorem ratio_lt_of_full_block_G47 {H W : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup W] [NormedSpace ℝ W] (u : H →L[ℝ] W) (v : H →L[ℝ] ℝ) (hu : ‖u‖ ≤ 1)
     (hv : ‖v‖ ≤ 1) {F E : H} {η : W} {R ρ c₃ ℓ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
@@ -98,9 +61,6 @@ theorem ratio_lt_of_full_block_G47 {H W : Type*} [NormedAddCommGroup H] [NormedS
     mul_le_mul_of_nonneg_left hv1 (by linarith)
   nlinarith
 
-/-- **The coordinate comparison** (GAF07, B:6111–6125): at a full-marker block `(u, v)(F) = (Rη, R)`
-with `|E − F| < c₃ρ`, `ρ ≤ 5R/4`, `c₃ < 1/1000`: `|R⁻¹u(E) − η| < 1/800`; hence a level point
-`(1 − τ)η + τR⁻¹u(E) = a`, `|a| < 4ℓ`, `τ ∈ [0, 1]`, has `|η| < 4.01ℓ` (`ℓ ≥ 1`). -/
 theorem coordinate_close_of_full_block_G47 {H W : Type*} [NormedAddCommGroup H]
     [NormedSpace ℝ H] [NormedAddCommGroup W] [NormedSpace ℝ W] (u : H →L[ℝ] W) (hu : ‖u‖ ≤ 1)
     {F E : H} {η : W} {R ρ c₃ ℓ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ) (hc₃ : c₃ < 1 / 1000)
@@ -148,7 +108,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 open Classical in
-/-- A block vector of a tag retained by the stage target `Q_st` is unchanged by `π_{Q_st}`. -/
 theorem vector_stageQ_G47 {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
@@ -159,8 +118,6 @@ theorem vector_stageQ_G47 {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, 
   simp only [gafStageQ_starProjection L Z st, blockVectorCLM_apply, blockRestrict_apply,
     if_pos ht]
 
-/-- GAF07's RATIO set of the circle stage (`j = 1`, `ℓ_i = 1`):
-`⋃_i {w | v_i(w) > .9R_i, |u_i(w)| < 4 v_i(w)}`; GAF07's base is `B₁ = W₁ ∩` this set. -/
 def gaf07CircleRatio_G47 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   ⋃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
@@ -169,8 +126,6 @@ def gaf07CircleRatio_G47 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs 
       ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w‖ <
         4 * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w}
 
-/-- GAF07's RATIO set of the slim stage (`j = 3`, `ℓ_i = 10⁵Δ`):
-`⋃_i {w | v_i(w) > .9R_i, |u_i(w)| < 4·10⁵Δ v_i(w)}`; GAF07's base is `B₃ = W₃ ∩` this set. -/
 def gaf07SlimRatio_G47 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   ⋃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
@@ -186,9 +141,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **GAF07, no extra base points, on the chain** (B:6077–6082): for every retained index `i` and
-`ℓ ≥ 1`, `v_i(C.E p) > .9R_i` forces `v_i(C.E p) < (1 + 1/800)R_i`, and the ratio threshold `4ℓ`
-puts `u_i(C.E p)` in the `5.5ℓR_i` ball (the chain's (AM0) at `E` and strict error). -/
 theorem gaf07_marker_bounds_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (i : CGPMarkerIndex P.toLocalChartFamily) :
     ∀ p, 9 / 10 * ρ (cgpMarkerCentre P.toLocalChartFamily i) <
@@ -208,10 +160,6 @@ theorem gaf07_marker_bounds_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 
   exact gaf07_marker_bounds P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ C.small_range_G47 C.E hc
     hℓ i (C.prefix_am0.2.2 i) C.stage_error_lt.2.2
 
-/-- **GAF07, properness of the WHOLE restriction, on the chain** (B:6097–6102): for every stage
-`st` and EVERY base set `B` (in particular GAF07's `B_j = W_j ∩ R_j` once BASES provides `W_j`),
-`π_st ∘ C.E : (π_st ∘ C.E)⁻¹(B) → B` is a proper map, and the whole preimage of every compact set
-is compact (`C.E` is continuous on the compact manifold). -/
 theorem gaf07_proper_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (B : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     IsProperMap (B.restrictPreimage
@@ -226,8 +174,6 @@ theorem gaf07_proper_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
   have hp := hcont.isProperMap
   exact ⟨hp.restrictPreimage B, fun Kc hK => hp.isCompact_preimage hK⟩
 
-/-- The circle block of `𝓔⁰` on the circle plateau `‖η_i‖ ≤ 8`: cutoff one, `u_i = R_iη_i`,
-`v_i = R_i`, and `ρ ≤ 5R_i/4`. -/
 theorem circle_full_block_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 8)
@@ -249,8 +195,6 @@ theorem circle_full_block_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     C.small_range_G47 (.inl i) p (by rw [hcut']; exact one_pos)
   exact ⟨hcut, hu, hv, hsc.2⟩
 
-/-- The slim block of `𝓔⁰` on the slim plateau `|η_i| ≤ 8·10⁵Δ`: cutoff one,
-`u_i = R_i·axis(η_i)`, `v_i = R_i`, and `ρ ≤ 5R_i/4`. -/
 theorem slim_full_block_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
@@ -277,9 +221,6 @@ theorem slim_full_block_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     C.small_range_G47 (.inr (.inl i)) p (by rw [hcut']; exact one_pos)
   exact ⟨hcut, hu, hv, hsc.2⟩
 
-/-- **GAF07, first inclusion up to the base, circle stage** (B:6086–6089): at a circle point with
-`‖η_i(p)‖ ≤ 3.5`, the final image `π₁E p` lies in the ratio set `R₁` (marker `> .9R_i`, ratio
-`< 4`), by the direct estimate `(3.5 + δ)/(1 − δ) < 4`, `δ = (5/4)c₃ < 1/800` (no GAF05 needed). -/
 theorem gaf07_circle_first_inclusion_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1))
@@ -300,8 +241,6 @@ theorem gaf07_circle_first_inclusion_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (
   rw [mul_one] at key
   exact key
 
-/-- **GAF07, first inclusion up to the base, slim stage** (B:6086–6089): at a slim point with
-`|η_i(p)| ≤ 3.5·10⁵Δ`, the final image `π₃E p` lies in the ratio set `R₃`. -/
 theorem gaf07_slim_first_inclusion_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
@@ -324,10 +263,6 @@ theorem gaf07_slim_first_inclusion_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
   rw [mem_ofPred_eq, hm, hw]
   exact key
 
-/-- **GAF07, `X₁ ⊂ U₁`, on the chain** (B:6090–6094): EVERY point of the WHOLE preimage of the
-circle
-ratio set under `π₁E` has, for a witnessing index, `p ∈ B(c_i, 200ρ(c_i))`, `‖η_i(p)‖ < 4.01 < 5`
-and original cutoff one (GAF06 at `τ = 1`); no source component is discarded. -/
 theorem gaf07_circle_total_subset_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (p : X)
     (hp : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈ gaf07CircleRatio_G47
@@ -347,9 +282,6 @@ theorem gaf07_circle_total_subset_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc 
   exact ⟨i, C.gaf06_circle_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩ (by rw [h1]; exact hi.1)
     (by rw [h1]; exact hi.2.le)⟩
 
-/-- **GAF07, `X₃ ⊂ U₃`, on the chain** (B:6090–6094): EVERY point of the WHOLE preimage of the slim
-ratio set under `π₃E` has, for a witnessing index, `p ∈ B(c_i, 10⁶Δρ(c_i))`,
-`|η_i(p)| < 4.01·10⁵Δ < 5·10⁵Δ` and original cutoff one. -/
 theorem gaf07_slim_total_subset_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (p : X)
     (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ gaf07SlimRatio_G47 P) :
@@ -369,10 +301,6 @@ theorem gaf07_slim_total_subset_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : 
   exact ⟨i, C.gaf06_slim_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩ (by rw [h1]; exact hi.1)
     (by rw [h1]; exact hi.2.le)⟩
 
-/-- **GAF07, coordinate comparison on `Y_i`, circle stage** (B:6111–6125): on
-`Y_i = {‖η_i‖ < 5} ∩ B(c_i, 200ρ(c_i))` the adjusted coordinate `g_i = R_i⁻¹u_i(π₁E)` satisfies
-`‖g_i − η_i‖ < 1/800`, and every level point `h_τ(p) = a`, `‖a‖ < 4`, of
-`h_τ = (1 − τ)η_i + τg_i` lies in `{‖η_i‖ < 4.01}`. -/
 theorem gaf07_circle_coordinate_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 5)
@@ -396,11 +324,6 @@ theorem gaf07_circle_coordinate_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : 
   have h := k2 t ht a (by linarith) hlev
   linarith
 
-/-- **GAF07, coordinate comparison on `Y_i`, slim stage** (B:6111–6125): on
-`Y_i = {|η_i| < 5·10⁵Δ} ∩ B(c_i, 10⁶Δρ(c_i))` the adjusted coordinate `g_i = R_i⁻¹u_i(π₃E)`
-satisfies
-`‖g_i − axis(η_i)‖ < 1/800`, and every level point `h_τ(p) = a`, `‖a‖ < 4·10⁵Δ`, lies in
-`{|η_i| < 4.01·10⁵Δ}`. -/
 theorem gaf07_slim_coordinate_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
@@ -428,9 +351,6 @@ theorem gaf07_slim_coordinate_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 
   have h := k2 t ht a ha hlev
   rwa [norm_planeAxis] at h
 
-/-- **GAF07's interface, circle stage, for EVERY base set `W`** (to be instantiated with BASES'
-embedded base `W₁`): with `B₁ = W ∩ R₁` and `X₁ = (π₁E)⁻¹(B₁)`, the slab `{‖η_i‖ ≤ 3.5}` lies in
-`X₁` up to `π₁E p ∈ W`, `X₁ ⊂ U₁` (cutoff one, `‖η_i‖ < 4.01`), and `π₁E : X₁ → B₁` is proper. -/
 theorem gaf07_circle_interface_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
@@ -450,10 +370,6 @@ theorem gaf07_circle_interface_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
       exact ⟨hW, C.gaf07_circle_first_inclusion_G47 (p := p) hc i hpi hη⟩,
     fun p hp => C.gaf07_circle_total_subset_G47 hc p hp.2, (C.gaf07_proper_G47 0 _).1⟩
 
-/-- **GAF07's interface, slim stage, for EVERY base set `W`** (to be instantiated with BASES'
-embedded base `W₃`): with `B₃ = W ∩ R₃` and `X₃ = (π₃E)⁻¹(B₃)`, the slab `{|η_i| ≤ 3.5·10⁵Δ}` lies
-in `X₃` up to `π₃E p ∈ W`, `X₃ ⊂ U₃` (cutoff one, `|η_i| < 4.01·10⁵Δ`), and `π₃E : X₃ → B₃` is
-proper. -/
 theorem gaf07_slim_interface_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
@@ -479,10 +395,6 @@ theorem gaf07_slim_interface_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2
 
 end Gaf02Chain
 
-/-- **Consumer: GAF07's interface for a chain on the final family** `LocalChartPacketsC14Z`
-(projection `toLocalChartPackets`), for EVERY pair of base sets `W₁, W₃` (BASES' embedded bases):
-the whole preimages `X₁ = (π₁E)⁻¹(W₁ ∩ R₁)`, `X₃ = (π₃E)⁻¹(W₃ ∩ R₃)` lie in the original threshold-5
-domains with cutoff one, and contain the `3.5`-slabs over `W_j`. -/
 theorem gaf07_final_family_interface_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}

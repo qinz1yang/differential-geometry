@@ -3,18 +3,12 @@ import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 set_option autoImplicit false
 
-/-! # CH12-S136 G1a: `edist_curve_log_S136` — the distance along a `C¹` curve with `h`-speed `≤ K / σ`
-
-If `c : ℝ → M` is `C¹` on `[s1, s2]` (`0 < s1 ≤ s2`) with `√ h(c', c') ≤ K / σ` on `(s1, s2)`, then
-`d_h (c s1) (c s2) ≤ K · log (s2 / s1)` (reparametrise `u = log σ`: constant speed `≤ K`; the bound telescopes
-exactly in `log`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry
 open Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem lin_apply_S136 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (L : ℝ →L[ℝ] V) (a : ℝ) :
@@ -91,4 +85,4 @@ theorem edist_curve_log_S136 {M : Type u} [TopologicalSpace M]
           mul_le_mul_of_nonneg_left hσ (Real.exp_pos u).le
       _ = K := by field_simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

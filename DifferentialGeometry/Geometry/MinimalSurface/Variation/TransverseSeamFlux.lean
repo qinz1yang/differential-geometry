@@ -43,14 +43,6 @@ private theorem continuous_compact_indicator_Icc
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Choose the source seam patch using the uncut local field first. Every later
-nonnegative target cutoff with positive center and vanishing patch endpoints
-then gives strictly negative total outward flux. The factor `sqrt (g(T,T))`
-is the actual seam-speed measure, shared by both inward conormals.
-
-The indicator is source localization: target compact support does not imply
-that its preimage under a possibly returning seam is compact. No individual
-half-sheet sign, derivative at the seam, or strict area-decrease law is assumed. -/
 theorem exists_patch_for_strict_negative_outward_seam_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : ℝ → M)
     (T Y νPlus νMinus : ∀ s, TangentSpace 𝓘(ℝ, E) (γ s))
@@ -159,7 +151,6 @@ theorem exists_patch_for_strict_negative_outward_seam_flux
   change -(∫ s : ℝ, S.indicator _ s) - (∫ s : ℝ, S.indicator _ s) < 0
   rw [heqPlus, heqMinus, sub_eq_add_neg, ← neg_add, ← integral_add hiPlus hiMinus]
   exact neg_lt_zero.mpr hsumpos
-
 
 private theorem uniqueDiffOn_seam_halfdisk {r : ℝ} (hr : 0 < r) :
     UniqueDiffOn ℝ (closedHalfDisk 0 r) := by
@@ -306,9 +297,6 @@ private theorem paired_seam_tangent_speed
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-/-- One compactly supported ambient field realizes the PLUS conormal sum and
-has strictly negative total outward flux on the original paired half-disks.
-The literal seam parameter, both endpoint tangents and both speeds are retained. -/
 theorem exists_compactSupport_vectorField_negative_paired_seam_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {S : Set ℂ} {a b : ℂ}
@@ -391,7 +379,6 @@ theorem exists_compactSupport_vectorField_negative_paired_seam_flux
     paired_halfdisk_inward_conormals_ne_zero_of_transverse g hS hU heq hia hib
       htrans hdim hr ψ₁ ψ₂ hcenter₁ hcenter₂ hbuffer htarget₁ htarget₂
       hψ₁sm hψ₂sm hψ₁bij hψ₂bij hseam
-  -- The uncut field is chosen before the smaller scalar positivity interval.
   obtain ⟨Y₀, hY₀center⟩ :=
     ContMDiffSection.exists_eq_at (I := 𝓘(ℝ, E)) (F := E)
       (V := TangentSpace 𝓘(ℝ, E)) (n := (⊤ : ℕ∞)) (F₁ 0)
@@ -442,7 +429,6 @@ theorem exists_compactSupport_vectorField_negative_paired_seam_flux
   have hρr : ρ ≤ r := hρδ.trans hδr
   let K : Set ℝ := Icc (-ρ) ρ
   have hKJ : K ⊆ J := Icc_subset_Icc (neg_le_neg hρr) hρr
-  -- Both curved edges and every remaining real-seam point are excluded.
   let A : Set ℂ := (upperClosed ∩ Metric.sphere (0 : ℂ) r) ∪
     (fun s : ℝ => (s : ℂ)) '' (Icc (-r) (-ρ) ∪ Icc ρ r)
   have hAc : IsCompact A :=

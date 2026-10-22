@@ -1,50 +1,31 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutFoldMap
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
 
-/-!
-# Chapter-14 assembly, L2 COMPARE A6-c, part 3: the fold factor maps of the connected sum
-
-Lane ASM-L2d. For a ball chart `β` of the closed model of the component of the cut sphere `j` whose
-values on the closed ball of radius `2` are those of the shell chart precomposed with a linear
-isometry `A`, `foldFactor β a` is the fold on the punctured model `β.Punctured`, with values in the
-closed model `targetModel` of `W`:
-
-* `foldFactor_injective`, `isLocalDiffeomorph_foldFactor` (on the interior of `β`),
-  `foldFactor_radialMap` (the collar near the unit sphere: the seam collar at height `± a s`),
-  `exists_foldFactor_orientation` (positivity at a point, closed-model orientations);
-* `foldFactor_cross`, `foldFactor_cover`: for the left chart (`j = 0`, `A = id`) and the right chart
-  (`j = 1`, `A = -id`), the two factor maps meet exactly along the antipodally attached boundary
-  spheres and cover `W`;
-* `foldCollarChart`: the seam collar at heights `(a/2) u`, the collar chart of the regularity lemma.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier] {S : SphereSeam W}
   {E : BoundaryTori W 0} (X : SphereCutCapped W S E)
 
-/-- The closed oriented model (B0) of `W`. -/
 abbrev targetModel : ConnectedClosedOrientedManifold.{u} 3 :=
   boundaryEmptyClosedModel W X.boundary_eq_empty
 
 variable (DQ : X.Q.Components)
-  (hQ : ∀ i, (GC.Topology.componentCarrier X.Q DQ i).model.boundary
-    (GC.Topology.componentCarrier X.Q DQ i).Carrier = ∅)
+  (hQ : ∀ i, (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
+    (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier = ∅)
 
-/-- **The fold factor map** on the punctured closed model of the component of the cut sphere `j`. -/
 def foldFactor {j : Fin 2}
     (β : BallChart 3 (𝓡 3)
       (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier) (a : ℝ) :
@@ -85,12 +66,11 @@ theorem foldFactor_injective : Injective (X.foldFactor DQ hQ β a) := by
   exact Subtype.ext (Subtype.ext h)
 
 include h2 ha haμ hβ in
-/-- The fold factor map is a local diffeomorphism on the interior of `β`. -/
 theorem isLocalDiffeomorph_foldFactor :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (X.foldFactor DQ hQ β a ∘ β.interiorToPunctured) := by
   intro x
   let p := X.spherePiece DQ (Fin.cast X.h2.symm j)
-  let Qp := GC.Topology.componentCarrier X.Q DQ p
+  let Qp := DifferentialGeometry.Topology.componentCarrier X.Q DQ p
   let _ := boundaryEmptyChartedSpace Qp (hQ p)
   have _ := boundaryEmptyIsManifold Qp (hQ p)
   let bQ : (componentModel X.Q DQ hQ p).Carrier ≃ₘ⟮𝓡 3, X.Q.model⟯ DQ.piece p :=
@@ -107,8 +87,6 @@ theorem isLocalDiffeomorph_foldFactor :
   exact hc
 
 include ha haμ hβ in
-/-- Near the unit sphere of `β`, the fold factor map is the seam collar at the signed height
-`± a s`. -/
 theorem foldFactor_radialMap (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {s : ℝ}
     (hs : 0 ≤ s) (hlt : s < 1 / 4) (hr : 1 + s ∈ Icc (1 : ℝ) 2) :
     X.foldFactor DQ hQ β a (β.radialMap z (1 + s) hr) =
@@ -119,15 +97,12 @@ theorem foldFactor_radialMap (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3))
   exact h
 
 include ha haμ hβ in
-/-- On the boundary sphere of `β`, the fold factor map is the seam. -/
 theorem foldFactor_boundaryMap (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     X.foldFactor DQ hQ β a (β.boundaryMap z) = S.collar (ULift.up ⟨A z, by simp⟩, 0) := by
   rw [foldFactor_apply, boundaryMap_val_of_isometry hβ z]
   exact X.foldMap_unit j ha haμ ⟨A z, by simp⟩
 
 include hβ in
-/-- **Positivity of the fold factor map** at a point of the interior of `β` (closed-model
-orientations). -/
 theorem exists_foldFactor_orientation :
     ∃ x : β.interior, ∀ hs : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (X.foldFactor DQ hQ β a ∘ β.interiorToPunctured) x,
@@ -173,7 +148,6 @@ variable {DQ hQ} (h2 : DQ.count = 2) {a : ℝ} (ha : 0 < a) (ha0 : a ≤ X.shell
 
 include h2 ha ha0 ha1 hβL hβR in
 variable {X} in
-/-- **The fold factor maps meet exactly along the antipodally attached boundary spheres.** -/
 theorem foldFactor_cross {x : βL.Punctured} {y : βR.Punctured} :
     X.foldFactor DQ hQ βL a x = X.foldFactor DQ hQ βR a y ↔
       ∃ z, βL.boundaryMap z = x ∧ βR.boundaryMap (boundaryAttachment.1 z) = y := by
@@ -198,7 +172,6 @@ theorem foldFactor_cross {x : βL.Punctured} {y : βR.Punctured} :
     exact ⟨z, boundaryMap_val_of_isometry hβL z, hR z⟩
 
 include ha ha0 ha1 hβL hβR in
-/-- **The fold factor maps cover `W`.** -/
 theorem foldFactor_cover : ∀ w : X.targetModel.Carrier,
     (∃ x, X.foldFactor DQ hQ βL a x = w) ∨ ∃ x, X.foldFactor DQ hQ βR a x = w := by
   intro w
@@ -210,8 +183,6 @@ theorem foldFactor_cover : ∀ w : X.targetModel.Carrier,
 
 end TwoSides
 
-/-- The seam collar at heights `(a/2) u`, as a chart of the closed model of `W`: the collar chart of
-the regularity lemma `connectedSumFoldCollar_isLocalDiffeomorph`. -/
 def foldCollarChart (a : ℝ) (ha : 0 < a) :
     PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3)
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) X.targetModel.Carrier ∞ :=
@@ -246,7 +217,6 @@ variable {DQ hQ} {a : ℝ} (ha : 0 < a) (ha0 : a ≤ X.shellSlope 0) (ha1 : a �
     (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm 1))).Carrier}
 
 include ha0 in
-/-- The left collar formula of the regularity lemma, with the collar chart `foldCollarChart`. -/
 theorem foldFactor_left_collar
     (hβL : ∀ x ∈ Metric.closedBall 0 2, (Subtype.val (βL.chart x) : X.Q.Carrier) =
       X.shellChart 0 (LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3)) x))
@@ -262,7 +232,6 @@ theorem foldFactor_left_collar
   ring
 
 include ha1 in
-/-- The right collar formula of the regularity lemma (antipodal angle). -/
 theorem foldFactor_right_collar
     (hβR : ∀ x ∈ Metric.closedBall 0 2, (Subtype.val (βR.chart x) : X.Q.Carrier) =
       X.shellChart 1 (LinearIsometryEquiv.neg ℝ x))
@@ -281,4 +250,4 @@ end Collars
 
 end SphereCutCapped
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

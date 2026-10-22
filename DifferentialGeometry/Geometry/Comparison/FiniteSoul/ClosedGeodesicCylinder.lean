@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeCon
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicOrientation
 import DifferentialGeometry.Topology.Manifold.AddCircle
 
-/-!
-# The orientable tube: `S¹ × (−ε, ε)` (S-TUBE, D3, σ = 1)
-
-Package CM-S (finite soul), lane CMS-T.
-
-* `normalLineBundleOneHomeomorph`: for trivial holonomy the normal line bundle is the cylinder,
-  `NormalLineBundle 1 ≃ₜ AddCircle 1 × ℝ`, `[t, h] ↦ (t mod 1, h)`, with `fiberAbs = |·.2|`.
-* `exists_closedGeodesic_cylinderTube_of_orientation`: on an oriented complete surface a
-  continuous unit normal along a simple closed unit geodesic is periodic, and for some `ε > 0`
-  the map `(t mod 1, h) ↦ exp_{γ(ℓ t)}(h ν(ℓ t))` is a calibrated homeomorphism from
-  `S¹ × (−ε, ε)` onto `{d_S < ε}` (the form consumed by S6).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +16,6 @@ theorem holonomyPow_one_left (k : ℤ) : holonomyPow 1 k = 1 := by
 
 namespace NormalLineBundle
 
-/-- The projection of the trivial line bundle to the cylinder. -/
 def toCylinder : NormalLineBundle 1 → AddCircle (1 : ℝ) × ℝ :=
   Quotient.lift (fun z : NormalCover 1 =>
     (((NormalCover.time 1 z : ℝ) : AddCircle (1 : ℝ)), NormalCover.fiber 1 z)) (by
@@ -81,7 +67,6 @@ theorem isOpenMap_toCylinder : IsOpenMap toCylinder := by
   · rintro ⟨⟨t, h'⟩, hq, hqc⟩
     exact ⟨mk 1 t h', hq, hqc⟩
 
-/-- **For trivial holonomy the normal line bundle is the cylinder** `AddCircle 1 × ℝ`. -/
 def toCylinderHomeomorph : NormalLineBundle 1 ≃ₜ AddCircle (1 : ℝ) × ℝ :=
   (Equiv.ofBijective toCylinder bijective_toCylinder).toHomeomorphOfContinuousOpen
     continuous_toCylinder isOpenMap_toCylinder
@@ -105,9 +90,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **The orientable tube** `S¹ × (−ε, ε) ≃ₜ {d_S < ε}` around a simple closed unit geodesic of an
-oriented complete surface: the unit normal is periodic (σ = 1) and the tube map
-`(t mod 1, h) ↦ exp_{γ(ℓ t)}(h ν(ℓ t))` is a calibrated homeomorphism. -/
 theorem exists_closedGeodesic_cylinderTube_of_orientation [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

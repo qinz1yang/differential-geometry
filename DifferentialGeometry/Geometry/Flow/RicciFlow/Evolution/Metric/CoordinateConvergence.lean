@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
@@ -90,12 +90,12 @@ theorem tendstoUniformlyOn_chartGramOnE_right_endpoint
     (fun s hs x hx v => ((hmetric s hs).2 x hx v).2) hShi t (Ioo_subset_Icc_self ht)
     ((extChartAt I α).symm y) (hU hy) i j).trans_lt hsmall
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.CheegerGromovCompactness
@@ -147,6 +147,6 @@ theorem tendstoUniformlyOn_chartGramOnE_left_endpoint
     ⟨le_rfl, ht.1.le⟩ ((extChartAt I α).symm y) (hU hy) i j
   simpa only [chartGramOnE, dist_comm] using hbound.trans_lt hsmall
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

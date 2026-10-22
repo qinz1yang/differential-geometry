@@ -1,13 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabUniqueness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem singular_time_gt_closed_end {P : OrientedThreeStage.{u}} {a b s : ℝ}
@@ -121,4 +122,4 @@ theorem actual_closed_extension_preserves_prefix
     H.toHistory.IsPrefixOf (H.extendHorizon T hT S hi).toHistory :=
   H.extendHorizon_isPrefixOf T hT S hi (actual_closed_extension_compatible H hT S hi)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

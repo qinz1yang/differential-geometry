@@ -36,9 +36,6 @@ private theorem contMDiff_metric_pairing_along
 
 variable [FiniteDimensional ℝ E] [T2Space S]
 
-/-- A smooth field transverse to a smooth immersion gives a smooth unit normal
-for the actual ambient metric. The construction projects using the induced
-metric and works in arbitrary codimension. -/
 theorem exists_contMDiff_unit_normal_of_transverse
     (g : SmoothRiemannianMetric J M) {f : S → M}
     (hf : ContMDiff I J ∞ f)

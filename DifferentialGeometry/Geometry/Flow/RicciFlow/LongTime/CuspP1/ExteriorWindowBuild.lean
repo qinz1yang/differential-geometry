@@ -1,28 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowDatum
 
-/-!
-# CP1-D7 (4): one smooth window for finitely many patches around compact sets
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Lemma1
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
   {τ₀ : ℝ}
 
-/-- patches around the points `c k`, restricted to a common time set `J` and a common stage range
-`[F', L']` of the `N`-th history, glue to one smooth datum over the union of the neighbourhoods. -/
 def smoothDatum_ofPatches_CPD7 {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
     (p : ∀ k, PersistentModelPatch F Hm T₀ α domain f τ₀ (c k)) (N : ℕ)
     (hN : ∀ k, (p k).n ≤ N) (J : Set ℝ) (hJo : IsOpen J)
@@ -45,10 +39,9 @@ def smoothDatum_ofPatches_CPD7 {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier
 
 end Lemma1
 
-
 section Global
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem basepoint_mem_domain_CPD7 (cores : PersistentHyperbolicCores F K) (i : Fin cores.count)
     {t : ℝ} (ht : cores.start ≤ t) : (cores.model i).basepoint ∈ cores.domain i t := by
@@ -58,7 +51,6 @@ theorem basepoint_mem_domain_CPD7 (cores : PersistentHyperbolicCores F K) (i : F
   simp only [Set.mem_ofPred_eq]
   rw [riemannianEDistOf_self]
   exact ENNReal.ofReal_pos.mpr hpos
-
 
 theorem exists_smoothWindow_CPD7 (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
     (hτ₀ : cores.start < τ₀) (S : ∀ i, Set (cores.model i).Carrier) (hS : ∀ i, IsCompact (S i))
@@ -155,4 +147,4 @@ theorem exists_smoothWindow_CPD7 (cores : PersistentHyperbolicCores F K) {τ₀ 
 
 end Global
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

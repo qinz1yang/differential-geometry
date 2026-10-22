@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MobiusOnePiece
 
-/-!
-The actual one-piece Möbius bundle exports its regular base and the native cover projection.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_mobiusWholeCircleFibration_marked :
     ∃ F : CircleFibration mobiusBundleCarrier.{u} ⊤,
@@ -66,4 +62,4 @@ theorem mobiusSinglePieceRaw_of_marked :
     exists_mobiusSinglePieceRaw_marked.{u}
   exact ⟨G, hc, hp, he⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -12,7 +12,6 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -28,7 +27,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
@@ -1116,7 +1115,7 @@ theorem HasMoserTameBounds.lieDecomposition2 (g : SmoothRiemannianMetric I M)
             (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
           {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral.lieDecomposition2
+          (DifferentialGeometry.RicciFlow.IntrinsicSpectral.lieDecomposition2
             (I := I) (M := M) g T hδg hδZ s) := by
   obtain ⟨AY, SY, hY⟩ := HasMoserTameBounds.symmetrization (I := I) (M := M) g hδ₀0
   obtain ⟨AM, SM, hM⟩ :=
@@ -1159,7 +1158,7 @@ theorem HasMoserTameBounds.lieDecomposition2 (g : SmoothRiemannianMetric I M)
         (hmono (lieDecompositionQ i))) (fun n => ?_) ?_
     · nlinarith [hAM n]
     · nlinarith [hSM, abs_nonneg (lieDecompositionEps i)]
-  rw [DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral.lieDecomposition2,
+  rw [DifferentialGeometry.RicciFlow.IntrinsicSpectral.lieDecomposition2,
     deTurckLieCovariantDerivativeDecompositionC2Family_eq_ccTensor02Symm_weight,
     Fin.sum_univ_three]
   have hsum := HasMoserTameBounds.add (I := I) (M := M)
@@ -1177,5 +1176,4 @@ end LieDecomposition
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry

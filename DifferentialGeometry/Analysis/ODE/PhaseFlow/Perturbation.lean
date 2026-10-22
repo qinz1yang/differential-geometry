@@ -15,14 +15,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def phaseField (a : E × E → E) (z : E × E) : E × E :=
   (z.2, a z)
 
-
 def freeEnd : (E × E) →L[ℝ] E :=
   ContinuousLinearMap.fst ℝ E E + ContinuousLinearMap.snd ℝ E E
 
-
 def freeDiag : (E × E) →L[ℝ] E × E :=
   (ContinuousLinearMap.fst ℝ E E).prod freeEnd
-
 
 def freeDiagCLE : (E × E) ≃L[ℝ] (E × E) :=
   ContinuousLinearEquiv.equivOfInverse freeDiag
@@ -43,7 +40,6 @@ theorem freeDiagCLE_apply (z : E × E) : freeDiagCLE z = (z.1, z.1 + z.2) := by
 theorem freeDiagInv_apply (z : E × E) :
     (freeDiagCLE (E := E)).symm z = (z.1, z.2 - z.1) := by
   rfl
-
 
 theorem freeDiagCLE_coe :
     (freeDiagCLE (E := E) : (E × E) →L[ℝ] (E × E)) = freeDiag := rfl

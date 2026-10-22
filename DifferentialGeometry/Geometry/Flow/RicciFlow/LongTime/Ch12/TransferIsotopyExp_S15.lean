@@ -2,19 +2,11 @@ import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Exponential.Trivialization
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 
-/-!
-# CH12-S15, H1 group B: joint smoothness of `(λ, p) ↦ exp_p (a(λ,p) · V(p))`
-
-On a complete manifold, `expMapIntrinsic` is smooth on `TM` (`intrinsicExp_smooth`).  Composing
-with a smooth scaling of a smooth tangent-bundle map gives the smooth family
-`E(λ,p) = exp_p(λ χ(p) v(p))` of HPS03 once `a(λ,p) = λ χ(p)`, `V = v`.
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Bundle Filter
 noncomputable section
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -29,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {HN : Type*} [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- smooth scalar multiple of a tangent-bundle map is smooth at a point. -/
 theorem contMDiffAt_smul_tangent_S15 (V : N → TangentBundle I M) (a : N → ℝ) {p₀ : N}
     (hV : ContMDiffAt J I.tangent ∞ V p₀) (ha : ContMDiffAt J 𝓘(ℝ, ℝ) ∞ a p₀) :
     ContMDiffAt J I.tangent ∞
@@ -59,7 +50,6 @@ theorem contMDiffAt_smul_tangent_S15 (V : N → TangentBundle I M) (a : N → �
         ℝ (V p).proj hp]
   exact map_smul _ _ _
 
-/-- smooth scalar multiple of a smooth tangent-bundle map is smooth. -/
 theorem contMDiff_smul_tangent_S15 (V : N → TangentBundle I M) (a : N → ℝ)
     (hV : ContMDiff J I.tangent ∞ V) (ha : ContMDiff J 𝓘(ℝ, ℝ) ∞ a) :
     ContMDiff J I.tangent ∞ (fun p : N => (⟨(V p).proj, a p • (V p).snd⟩ : TangentBundle I M)) :=
@@ -71,9 +61,6 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **H1-B.** The scaled-exponential family `p ↦ exp_{(V p).proj}(a p • (V p).snd)` is jointly
-smooth on a complete manifold.  With `N = ℝ × M`, `a(λ,p) = λ χ(p)`, `V(λ,p) = v(p)` this is
-the smoothness of `E_λ(p) = exp_p(λ χ(p) v(p))`. -/
 theorem contMDiff_scaledExp_S15 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (V : N → TangentBundle I M) (a : N → ℝ)
     (hV : ContMDiff J I.tangent ∞ V) (ha : ContMDiff J 𝓘(ℝ, ℝ) ∞ a) :
@@ -81,8 +68,6 @@ theorem contMDiff_scaledExp_S15 (g : SmoothRiemannianMetric I M) (hEnorm : IsMet
       expMapIntrinsic g hEnorm (V p).proj (a p • (V p).snd)) :=
   (intrinsicExp_smooth (I := I) g hEnorm).comp (contMDiff_smul_tangent_S15 V a hV ha)
 
-/-- the isotopy `E_λ(p) = exp_p(λ χ(p) v(p))`, for a smooth section `v` (a tangent-bundle map
-over the identity) and smooth cutoff `χ`. -/
 def transferIsotopy_S15 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (v : M → TangentBundle I M) (χ : M → ℝ) : ℝ × M → M := fun q : ℝ × M =>
   expMapIntrinsic g hEnorm (v q.2).proj ((q.1 * χ q.2) • (v q.2).snd)
@@ -94,7 +79,6 @@ theorem contMDiff_transferIsotopy_S15 (g : SmoothRiemannianMetric I M) (hEnorm :
   contMDiff_scaledExp_S15 (J := 𝓘(ℝ, ℝ).prod I) g hEnorm (fun q : ℝ × M => v q.2) (fun q : ℝ × M => q.1 * χ q.2)
     (hv.comp contMDiff_snd) (contMDiff_fst.mul (hχ.comp contMDiff_snd))
 
-/-- `E_0 = id` when `v` is a section. -/
 theorem transferIsotopy_zero_S15 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (v : M → TangentBundle I M) (χ : M → ℝ) (hsec : ∀ p, (v p).proj = p) (p : M) :
     transferIsotopy_S15 g hEnorm v χ (0, p) = p := by
@@ -105,4 +89,4 @@ theorem transferIsotopy_zero_S15 (g : SmoothRiemannianMetric I M) (hEnorm : IsMe
   exact this
 
 end Complete
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

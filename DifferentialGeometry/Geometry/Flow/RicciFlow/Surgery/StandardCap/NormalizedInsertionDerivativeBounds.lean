@@ -13,7 +13,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Tensor DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
@@ -230,4 +230,4 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds
   · have hn := actual_isometry_curvature_jets (d.positiveSideInsertionMetric hA hAB) out D hmetric 0 q
     exact (congrArg abs hn.2).le.trans hs
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

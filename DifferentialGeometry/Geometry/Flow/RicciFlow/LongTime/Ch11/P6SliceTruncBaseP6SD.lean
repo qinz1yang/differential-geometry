@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceFinalCenterP6SD
 
-/-!
-# SLICEDICH 链截断孪生 G6a：基础件（O-CH11-SLICEDICH G6a，后缀 `_P6SD`）
-
-F7 的 `hslabK`（`EventSlabsDerivative … (Fin.last)`）与 `hderF`（`… horizon`）是**全形**；kernel body 只给
-**截断形**（终点 `min (time j.succ) (tK n)` / `min horizon (tK n)`，`Tn ≤ tK`）。本文件给出 F7 链底层
-三类消费者的截断孪生，使用点全部在 `v < t ≤ σ ≤ Tn ≤ tK`：
-* `inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD` / `scalar_gt_…_lt_P6SD`：SB2 件逐字，
-  导数界只在 `v < t` 要求（原件的 hbound 只在 `Ioo` 内部点被取用；端点 `t` 不取）；
-* `hbound_of_eventSlabsT_P6SD` / `hbound_final_T_P6SD`：截断 `hslab` / `hderF` ⇒ 逐点导数界（`v < t`）；
-* `scalar_gt_of_slabs_prefix_T_P6SD`：SB2 情形 (B) 排除的截断孪生。
-生成器 `build-logs/scratch/O-CH11-SLICEDICH/gen/gen6a.py`。无新 binder / Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,20 +8,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace BackwardPointTrace
 
-/-- **clipped reciprocal 沿 trace 的 Lipschitz 估计，`hbound` 只在 `v < t` 要求（`_P6SD`，PROVED）**：TimeLocal
-`scalar_le_two_mul_of_time_local_derivative_control` 证明中的中间结论 `hrec` 单独陈述——导数界只在
-`{R > M}` 上要求，`|(max M R(v))⁻¹ − (max M R(t, y))⁻¹| ≤ C·(t − v)`（跨 surgery，crossing 处标量相等）。 -/
 theorem inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -176,9 +160,6 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD
     simpa only [Real.dist_eq, abs_sub_comm (v : ℝ) (t : ℝ),
       abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
 
-/-- **trace 上的标量下界（bootstrap，`hbound` 只在 `v < t` 要求，`_P6SD`，PROVED）**：导数界只在 `{R > M}` 上要求；端点
-`R(t, y) > 2M` 且 `Ctime·R(t, y)·(t − a) ≤ 1/2` ⇒ 整段 `[a, t]` 上 trace 点 `R > M`（实际
-`(max M R(v))⁻¹ ≤ (3/2)/R(t, y)`）。 -/
 theorem scalar_gt_of_time_local_derivative_control_lt_P6SD
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -235,8 +216,6 @@ end BackwardPointTrace
 
 namespace RetainedCoreHistory
 
-/-- **截断 `hslab` ⇒ 逐点导数界（`_P6SD`，PROVED）**：`hbound_of_eventSlabs_P6SB2` 的截断孪生，终点
-`min (time e.succ) tK`，`t ≤ tK`，只在 `v < t` 取。 -/
 theorem hbound_of_eventSlabsT_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : ℝ}
     (hslab : ∀ e : Fin K.eventCount, (K.toHistory.event e).incoming.DerivativeBoundBefore C q
       (min (K.time e.succ) tK))
@@ -284,8 +263,6 @@ theorem hbound_of_eventSlabsT_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {
     exact hslab e _ v ⟨htm, lt_min hv2 (lt_of_lt_of_le hvl htK)⟩ hqm
   exact hgen _ he _ _ htv hq
 
-/-- **final slab 内的 `hbound`，截断形（`_P6SD`，PROVED）**：`hbound_final_P6SD` 的截断孪生——event slab 段
-终点 `min (time e.succ) tK`，final slab 段 `min horizon tK`，`t ≤ tK`，只在 `v < t` 取。 -/
 theorem hbound_final_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : ℝ}
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (hslab : ∀ e : Fin K.eventCount, (K.toHistory.event e).incoming.DerivativeBoundBefore C q
@@ -348,9 +325,6 @@ theorem hbound_final_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : 
       exact hslab e _ v ⟨htm, lt_min hv2 (lt_of_lt_of_le hvl htK)⟩ hqm
     exact hgen _ he _ _ htv hq
 
-
-/-- **情形 (B) 排除，截断形（`_P6SD`，PROVED）**：截断先验供给（阈值 `Q`，终点 `min … tK`，`σ ≤ tK`）+ 端点 `R(σ, z) > 2Q` +
-`Ctime·R(σ, z)·(σ − v′) ≤ 1/2` ⇒ prefix trace 点 `R(v′, x) > Q`。 -/
 theorem scalar_gt_of_slabs_prefix_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q tK : ℝ}
     (hQ : 0 < Q) (hslab : ∀ e : Fin K.eventCount,
       (K.toHistory.event e).incoming.DerivativeBoundBefore C Q (min (K.time e.succ) tK))
@@ -386,4 +360,4 @@ theorem scalar_gt_of_slabs_prefix_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ�
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

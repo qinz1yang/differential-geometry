@@ -6,12 +6,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -52,7 +51,6 @@ private local instance uniformCovMetricSmooth
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
 private local instance uniformCovMetricT2
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space P.M := P.t2
-
 
 theorem exists_pointed_uniform_positive_covariant_bound
     (hdim : Module.finrank ℝ E = 3)
@@ -195,4 +193,4 @@ theorem exists_pointed_uniform_positive_covariant_bound
   have h := (hCw (i - N0) t ht x hx).trans (le_max_right 0 Cw)
   simpa only [gSeq, Nat.sub_add_cancel hi] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

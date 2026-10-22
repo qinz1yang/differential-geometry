@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry
@@ -42,7 +35,6 @@ theorem continuousOn_metric_mfderiv_norm (g : SmoothRiemannianMetric 𝓘(ℝ, E
   exact (hcont.inner_bundle hcont).sqrt
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem exists_compact_source_mfderiv_bound [FiniteDimensional ℝ V]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U S : Set V}

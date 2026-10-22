@@ -28,8 +28,6 @@ private theorem locallyIntegrable_cauchyKernel_zero :
         abs_of_pos Real.pi_pos, Real.rpow_neg_one, mul_inv_rev, mul_comm, le_refl]
   · exact (measurable_const.mul measurable_id).inv.aestronglyMeasurable
 
-/-- The actual translated planar Cauchy kernel is locally Bochner integrable.
-The totalized inverse at its single singular point does not affect the integral. -/
 theorem locallyIntegrable_cauchyKernel (w : ℂ) :
     LocallyIntegrable (fun z : ℂ => ((Real.pi : ℂ) * (z - w))⁻¹) := by
   rw [locallyIntegrable_iff]
@@ -252,10 +250,6 @@ private theorem integral_kernel_realTestDbar_zero {φ : ℂ → ℝ}
   push_cast
   field_simp [Real.pi_ne_zero]
 
-/-- The translated Cauchy kernel tested against the genuine real-test
-Wirtinger derivative is integrable and has value minus the test at the pole.
-This is the weak fundamental-solution identity for `∂bar = (∂x + i∂y)/2`;
-no distributional equation or differentiability of a Cauchy integral is assumed. -/
 theorem integrable_and_integral_cauchyKernel_mul_realTestDbar
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ) (w : ℂ) :
     Integrable (fun z : ℂ => ((Real.pi : ℂ) * (z - w))⁻¹ *

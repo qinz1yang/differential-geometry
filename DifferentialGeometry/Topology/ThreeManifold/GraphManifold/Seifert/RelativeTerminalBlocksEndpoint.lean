@@ -1,32 +1,20 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksInitial
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksPorts
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksVertices
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksInitial
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksPorts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksVertices
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
-
-/-!
-# Actual relative terminal blocks for the mixed endpoint
-
-The finite actual grouping preserves the protected signed seams and frozen compact pieces.
-Every remaining port is incompressible, every vertex group is freely indecomposable and
-noncyclic at every basepoint, and every remaining seam is injective in the ambient group.
-The main existence theorem has the exact terminal-theory type consumed by lane BE.
--/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 namespace RelativeGroupedPresentation
 
@@ -153,4 +141,4 @@ theorem relativeTerminal_exists_preservedPresentation
   exact ⟨B, B.ports_incompressible hInc, B.vertex_indecomposableNoncyclic hInc hp,
     B.remaining_seam_injective hInc⟩
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

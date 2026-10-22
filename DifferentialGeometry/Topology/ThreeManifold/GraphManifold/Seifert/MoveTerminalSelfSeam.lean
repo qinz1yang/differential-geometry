@@ -2,25 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
 
-/-!
-# The centre with a self-seam
-
-The three sides of a pants with one solid arm and one self-seam exhaust its ports. Connectedness
-then forces these two pieces to exhaust the closed presentation. Selected contraction glues the
-arm while preserving the two sides of the self-seam. The cone order is at least two, and the
-corresponding annulus with one cone is good by filled-block detection.
--/
-
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -407,23 +398,23 @@ def selectedLocal_presentation (hS : S.Nonempty) :
       (show (t, a) ∈ signedCollarSource by exact ⟨by linarith, h1⟩)
     change T.cutMap (((T.restrictPairing S).rightCollar
       (T.alongKeptIndex S K hK j)
-      ((T.restrictAlongPairing S K hK).matching j t, halfPoint a ha)).val) = _
+      ((T.restrictAlongPairing S K hK).matching j t, halfSpacePoint a ha)).val) = _
     rw [T.restrictPairing_rightCollar_apply S (T.alongKeptIndex S K hK j)
-      (show ((T.restrictAlongPairing S K hK).matching j t, halfPoint a ha) ∈
+      (show ((T.restrictAlongPairing S K hK).matching j t, halfSpacePoint a ha) ∈
         halfCollarSource from h1)]
     change T.cutMap (T.pairing.rightCollar
       (T.keptSeam S (T.alongKeptIndex S K hK j)).val
       (T.pairing.matching (T.keptSeam S (T.alongKeptIndex S K hK j)).val t,
-        halfPoint a ha)) = _
+        halfSpacePoint a ha)) = _
     rw [T.keptSeam_alongKeptIndex S K hK]
     exact (T.seam_positive (T.alongSeam K j).val t a ha h1).symm
   · intro j t a ha h1
     apply T.selectedLocal_seam_eq_quotient S K hK hext (T.alongSeam K j).property
       (show (t, a) ∈ signedCollarSource by exact ⟨h1, by linarith⟩)
     change T.cutMap (((T.restrictPairing S).leftCollar
-      (T.alongKeptIndex S K hK j) (t, halfPoint (-a) (neg_nonneg.mpr ha))).val) = _
+      (T.alongKeptIndex S K hK j) (t, halfSpacePoint (-a) (neg_nonneg.mpr ha))).val) = _
     rw [T.restrictPairing_leftCollar_apply S (T.alongKeptIndex S K hK j)
-      (show (t, halfPoint (-a) (neg_nonneg.mpr ha)) ∈ halfCollarSource by
+      (show (t, halfSpacePoint (-a) (neg_nonneg.mpr ha)) ∈ halfCollarSource by
         change -a < 1
         linarith)]
     rw [T.keptSeam_alongKeptIndex S K hK]
@@ -621,7 +612,6 @@ def selectedLocal_transfer :
     rw [h1, T.selectedLocal_sideCollar_val S K hK hext hS _ hp,
       selectedLocal_liftSide_selectedLocal_ownedSideEquiv_symm]
 
-
 theorem selectedLocal_ownedSideEquiv_symm_val (s : T.OwnedSide i)
     (s' : (T.selectedLocal_presentation S K hK hext hS).Side)
     (hs : T.selectedLocal_liftSide S K hK hext hS s' = s.val) :
@@ -630,9 +620,9 @@ theorem selectedLocal_ownedSideEquiv_symm_val (s : T.OwnedSide i)
   exact (T.selectedLocal_liftSide_selectedLocal_ownedSideEquiv_symm
     S K hK hext hS hi s).trans hs.symm
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure SelectedStarGroup {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (d : SeifertData) where
@@ -977,9 +967,9 @@ theorem exists_centreSingleArmBlock (hc3 : E.kind c = 3)
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
   (E : ElementaryPresentation (NoCuts.carrier Q))
@@ -1133,7 +1123,6 @@ theorem selfSeam_centreData_good (hE : E.IsMoveFree)
   · change ¬ (3 - E.armCount c = 1 ∧ _)
     omega
 
-
 def selfSeamSet (c : Fin E.toTorus.components.count) (j : Fin E.toTorus.pairing.count) :
     Finset (Fin E.toTorus.components.count) := {c, E.toTorus.leftPiece j}
 
@@ -1239,7 +1228,6 @@ theorem selfSeam_selected_interior_connected (hj : E.IsArm c j) :
   exact ⟨Manifold.dense_manifold_interior.nonempty,
     Manifold.isPreconnected_manifold_interior⟩
 
-
 def selfSeamContracted (hj : E.IsArm c j) : TorusPresentation (NoCuts.carrier Q) :=
   E.toTorus.contractAlong (E.selfSeamSet c j) (E.selfSeamSelected j)
     (E.selfSeam_selected_internal hj)
@@ -1325,7 +1313,6 @@ theorem selfSeamBoundarySide_card (hj : E.IsArm c j) (hc3 : E.kind c = 3)
       (E.selfSeamSelected j)) = 2 :=
   (Fintype.card_congr (E.selfSeamBoundarySideEquiv hj hc3 hl hr)).symm
 
-
 theorem selfSeam_good_blockedPresentation (hE : E.IsMoveFree)
     (hR : ∀ a, E.kind (E.toTorus.rightPiece a) ≠ 1) (hc : 0 < E.armCount c)
     (hj : E.IsArm c j) (hc3 : E.kind c = 3)
@@ -1349,9 +1336,9 @@ theorem selfSeam_good_blockedPresentation (hE : E.IsMoveFree)
   subst i
   exact hg
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
   (E : ElementaryPresentation (NoCuts.carrier Q))
@@ -1457,26 +1444,26 @@ def selfSeamOneCutSystem : EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary :=
     exact Set.mem_iUnion.mpr ⟨0, ⟨(E.toTorus.restrictAlongPairing S K hK).quotientMap
       ⟨x, hxS⟩, hy⟩⟩
   · intro a t s hs h1
-    have hp : (t, halfPoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource := by
+    have hp : (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource := by
       change -s < 1
       linarith
     change E.toTorus.seam k (t, s) = E.toTorus.restrictAlongMap S K hK
       (E.toTorus.restrictAlongHalfCollar S K hK
         (E.toTorus.alongBoundarySide S K
           (Fintype.equivFin _ (E.selfSeamBoundarySide hj hc3 hl hr true)))
-            (t, halfPoint (-s) (neg_nonneg.mpr hs)))
+            (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))
     rw [E.toTorus.alongBoundarySide_equivFin,
       E.toTorus.restrictAlongHalfCollar_apply S K hK _ hp,
       E.toTorus.restrictAlongMap_quotientMap,
       E.toTorus.subCollar_apply S _ _ hp]
     exact E.toTorus.seam_negative k t s hs h1
   · intro a t s hs h1
-    have hp : (E.toTorus.pairing.matching k t, halfPoint s hs) ∈ halfCollarSource := h1
+    have hp : (E.toTorus.pairing.matching k t, halfSpacePoint s hs) ∈ halfCollarSource := h1
     change E.toTorus.seam k (t, s) = E.toTorus.restrictAlongMap S K hK
       (E.toTorus.restrictAlongHalfCollar S K hK
         (E.toTorus.alongBoundarySide S K
           (Fintype.equivFin _ (E.selfSeamBoundarySide hj hc3 hl hr false)))
-            (E.toTorus.pairing.matching k t, halfPoint s hs))
+            (E.toTorus.pairing.matching k t, halfSpacePoint s hs))
     rw [E.toTorus.alongBoundarySide_equivFin,
       E.toTorus.restrictAlongHalfCollar_apply S K hK _ hp,
       E.toTorus.restrictAlongMap_quotientMap,
@@ -1497,7 +1484,6 @@ def selfSeamOneCutSystem : EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary :=
         · exact (r.property (hj' ▸ Finset.mem_singleton_self j)).elim
         · exact hk'
       exact Or.inr ⟨0, t, hrk ▸ hrt⟩
-
 
 def selfSeamOneIndex : Fin (E.selfSeamOneCutSystem hj hc3 hl hr).count :=
   ⟨0, by change 0 < 1; omega⟩
@@ -1522,7 +1508,7 @@ local instance selfSeamOnePieceSmooth :
     IsManifold (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier.model ∞
       ((E.selfSeamOneCutSystem hj hc3 hl hr).components.piece
         (E.selfSeamOneIndex hj hc3 hl hr)) :=
-  (GC.Topology.componentCarrier (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier
+  (DifferentialGeometry.Topology.componentCarrier (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier
     (E.selfSeamOneCutSystem hj hc3 hl hr).components
     (E.selfSeamOneIndex hj hc3 hl hr)).smooth
 
@@ -1533,7 +1519,7 @@ theorem selfSeamOnePieceDiffeomorph_preservesOrientation :
         (E.selfSeam_selected_internal hj)
         (Grouping.hext_of_externalCount E.toTorus.externalCount_eq_zero
           (E.selfSeamSet c j))).orientation
-      (GC.Topology.componentCarrier (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier
+      (DifferentialGeometry.Topology.componentCarrier (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier
         (E.selfSeamOneCutSystem hj hc3 hl hr).components
         (E.selfSeamOneIndex hj hc3 hl hr)).orientation := by
   let := E.selfSeamOnePieceSmooth hj hc3 hl hr
@@ -1597,9 +1583,9 @@ def selfSeamOnePieceBlock {d : SeifertData}
     rw [he r p hp]
     exact E.selfSeamOnePieceDiffeomorph_collar hj hc3 hl hr (e r) p hp
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 theorem seifertFactor_of_centre_selfSeam_proved {Q : ConnectedClosedOrientedManifold.{u} 3}
     (E : ElementaryPresentation (NoCuts.carrier Q)) (hE : E.IsMoveFree)
@@ -1625,4 +1611,4 @@ theorem seifertFactor_of_centre_selfSeam_proved {Q : ConnectedClosedOrientedMani
   subst i
   exact hP
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

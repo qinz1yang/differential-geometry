@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDBodyFinalKFP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyAnchorA6K
 
-/-!
-# final kernel body 帧 anchor producer（O-CH11-KFPROD G4b，`_KFP`）
-
-final rings 层 `hanchor0` 槽（逐字形）⇐ final kernel body 字段 + (B) 行 + selection 常数约束
-`Ctime ≤ Ctime′`（R33：`fine_Ctime_le_p6Ctime_A6K` 付）。KERNB `hanchor0_body_A6K` 的 final 帧对应，经 G4a
-`sliceBCBD_final_body_sep_alignedG_ev_KFP`（G9SHIFT final G9″ guarded，无 `hdistW`；
-FRESH 换 body `hvolK`；∀n 平移）：
-* `ρs n _ := (√(Q n))⁻¹` ⇒ 天花板 `hceil` = 行 `hRQ`，(SEP-ρ⁺) `hsepρ` = body `hscaleK`；
-* 前缀 Dt `hpre1` ⇐ body 截断 `hslabK`（event 段终点 `time e.succ ≤ time last < t ≤ tK`），
-  `hpre2` ⇐ body 截断 `hderF`（`t ≤ min horizon tK`）+ 阈值单调 + 常数单调；
-* CXJD 族 ⇐ KERNB G1：`T₀X := 0`、`hOldX := rfl`、`hpin` ⇐ `recordsF / hHI / 0 < a₀`、
-  `hRa` ⇐ `1 ≤ aSeed`；
-  `hdσ` ⇐ body `hdistσ`（eventually）；`r := 1`、`θ₀ := 1`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,18 +8,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **final body 帧 `hanchor0`（`_KFP`，PROVISIONAL[selection 常数约束 `Ctime ≤ Ctime′`；行 `hclock
-hsmall ha₀ hRa1 hRQ`]）**：结论 = final rings 层 `hanchor0` 槽逐字。 -/
 theorem hanchor0_body_final_KFP {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hεcone : ε ≤ coneAccuracy)
     (hC20 : 0 ≤ C2') (hCt : Ctime ≤ Ctime')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -116,7 +99,7 @@ theorem hanchor0_body_final_KFP {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hε
             ((Kh n).activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) ≤ ENNReal.ofReal (Aκ * r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1)
     (ha₀ : ∀ n, 0 < a₀ n) (hRa1 : ∀ n, 1 ≤ (aSeed n : ℝ)) (hRQ : ∀ n, R n ≤ Q n) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
       ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
@@ -169,4 +152,4 @@ theorem hanchor0_body_final_KFP {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hε
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

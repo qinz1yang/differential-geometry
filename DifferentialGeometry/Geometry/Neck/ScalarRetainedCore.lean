@@ -47,7 +47,6 @@ theorem retainedCore_component_meets_scalar_sublevel_of_image_subset
   rw [hqp'] at heq
   exact heq.trans hpc
 
-
 theorem scalarSublevelComponents_protected [Finite ι]
     (U : Opens M) (g : SmoothRiemannianMetric I U)
     (x₀ : ι → U) (order : ι → ℕ)
@@ -80,7 +79,6 @@ theorem scalarSublevelComponents_protected [Finite ι]
     change ConnectedComponents.mk p ∈ R at hr
     rw [hp] at hr
     exact hr
-
 
 theorem scalarSublevelComponents_protected_of_common_radius [Finite ι]
     (U : Opens M) (g : SmoothRiemannianMetric I U)

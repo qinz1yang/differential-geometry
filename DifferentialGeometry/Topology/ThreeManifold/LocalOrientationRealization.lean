@@ -7,7 +7,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits Set ContinuousMap
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -27,7 +27,6 @@ private theorem localOrientationClass_chart_normalization_of_chart_eq
         (localOrientationClass o x)) = euclideanStandardSimplexClass.{u} := by
   subst e
   exact S.localOrientationClass_chart_normalization
-
 
 private theorem localOrientationClass_locally_realized_of_chart_neighborhood
     (o : TangentOrientationSection M) (p : M)
@@ -83,5 +82,4 @@ theorem localOrientationClass_locally_realized (o : TangentOrientationSection M)
   obtain ⟨e, U, hU, hpU, hchart⟩ := exists_open_orientedChartSimplex o p
   exact localOrientationClass_locally_realized_of_chart_neighborhood o p e U hU hpU hchart
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopGeom
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleFibredSurface
 
-/-!
-# The sphere loop as a three-dimensional carrier (S-FIXTURE-C2b, K2, G2 file 3)
-
-`LoopC_FXC2 ℓ = CarrierRechart (loopLabel ℓ) (productModelEquiv 2)`: the points of the sphere loop
-`S² × AddCircle 1`, with the smooth structure transported to the model `ℝ³` exactly as for
-`sphereCylinderRechart`. The labelling homeomorphism `loopLabel ℓ` (a rotation of the circle by
-`ℓ`) only makes the type depend on the length, so that the intrinsic metric space of the length-`ℓ`
-loop can be a local instance.
-
-* `loopMetric3_FXC2 ℓ`: the metric of `loopMetric_FXC2 ℓ` pulled back along the rechart;
-  `loopMS3_FXC2 ℓ` its induced metric space (distance = length distance);
-* `loopOrientation_FXC2`: an orientation (product of the sphere and circle orientations);
-* `loopMetric3_sectional_FXC2`, `exists_loopMetric3_curvature_bounds_FXC2`,
-  `exists_loopMetric3_volume_FXC2`: sectional curvature `≥ 0`, curvature-derivative bounds and a
-  volume lower bound of the radius `ε` ball at `π_a (z, 0)`, all uniform in `ℓ` and the shift.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
@@ -37,17 +20,14 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-/-- Positive lengths. -/
 abbrev LoopLen_FXC2 := {ℓ : ℝ // 0 < ℓ}
 
 instance : ConnectedSpace SphereLoop_FXC2 := inferInstance
 
-/-- The rotation of the circle by the length (a labelling only). -/
 def loopLabel_FXC2 (ℓ : LoopLen_FXC2) : SphereLoop_FXC2 ≃ₜ SphereLoop_FXC2 :=
   Homeomorph.prodCongr (Homeomorph.refl _)
     (Homeomorph.addRight (((ℓ.1 : ℝ) : AddCircle (1 : ℝ))))
 
-/-- The three-dimensional carrier of the length-`ℓ` sphere loop. -/
 abbrev LoopC_FXC2 (ℓ : LoopLen_FXC2) :=
   CarrierRechart (loopLabel_FXC2 ℓ) (DifferentialGeometry.Topology.productModelEquiv 2)
 
@@ -62,7 +42,6 @@ instance (ℓ : LoopLen_FXC2) : CompactSpace (LoopC_FXC2 ℓ) :=
 def loopMetric3_FXC2 (ℓ : LoopLen_FXC2) : SmoothRiemannianMetric (𝓡 3) (LoopC_FXC2 ℓ) :=
   Diffeomorph.pullbackMetricCross (loopMetric_FXC2 ℓ.1 ℓ.2) (loopDiffeo_FXC2 ℓ).symm
 
-/-- The induced length metric space of the three-dimensional sphere loop (a local instance). -/
 @[reducible] def loopMS3_FXC2 (ℓ : LoopLen_FXC2) : MetricSpace (LoopC_FXC2 ℓ) :=
   inducedMetricSpace (loopMetric3_FXC2 ℓ)
 
@@ -91,14 +70,14 @@ theorem exists_loopMetric3_curvature_bounds_FXC2 (K : ℕ) :
       curvDerivNorm k (loopMetric3_FXC2 ℓ) x ≤ A := by
   obtain ⟨A, hA⟩ := exists_loop_curvature_bounds_FXC2 K
   refine ⟨A, fun ℓ k hk x => ?_⟩
-  exact (PDE.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross
+  exact (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross
     (loopMetric_FXC2 ℓ.1 ℓ.2) (loopDiffeo_FXC2 ℓ).symm k x).trans_le
       (hA ℓ.1 ℓ.2 k hk ((loopDiffeo_FXC2 ℓ).symm x))
 
 theorem loopOrientation_FXC2 (ℓ : LoopLen_FXC2) :
     Nonempty (ManifoldOrientation (𝓡 3) (LoopC_FXC2 ℓ) 3) := by
   let product := productOrientation (𝓡 2) 𝓘(ℝ, ℝ) (by decide) (by decide)
-    (sphereOrientation 2 (by decide)) GC.GraphManifold.Assembly.addCircleOrientation
+    (sphereOrientation 2 (by decide)) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.addCircleOrientation
   let sourceSmooth := Topology.Manifold.smoothOrientationOfManifoldOrientation IC
     (by simpa using product)
   let targetSmooth := Topology.Manifold.pullbackSmoothOrientation (𝓡 3) IC

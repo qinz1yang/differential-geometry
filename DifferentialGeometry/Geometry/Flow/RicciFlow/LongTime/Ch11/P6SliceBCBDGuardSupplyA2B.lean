@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDAlignedP6SB3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalStaySeqP6SP
 
-/-!
-# guarded 槽的 producer：同 slab c⋆ stay 付 hder / hgrad / hnc（O-CH11-BCBD-A2 G5，后缀 `_A2B`）
-
-G4 的 guarded 核只在逐点短窗 `(t − v)·max(Cg·R, R(t, x)) ≤ c⋆` 上要 hder / hgrad / hnc。本文件给 G9″ 帧的 producer，
-**不用 `hdistW`**：
-* `hdistWStar_of_firstExit_A2B`（PROVED ⇐ hgood + CXJD 结构输入族）：
-  SLTPROD G3 `stay_cstar_of_firstExit_P6SP` 的同 slab 实例（`hprotC` 空真），结论 = G9″ `hdistW` 体加同一 guard；
-* `hderSelG_… / hgradG_… / hkappaSG_… / tested_kappaG_…`、
-  `hnc_window_sameStageG_… / hnc_window_of_freshG_…`
-  （PROVED ⇐ 槽前提）：原 producer 逐字（生成器断言替换），`hdistW` 换 guarded 形，结论加 guard。
-生成器 `build-logs/scratch/O-CH11-BCBD-A2/gen/gen5.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,19 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **同 slab c⋆ stay ⇒ guarded `hdistW⋆`（`_A2B`，PROVED ⇐ CXJD 结构输入族）**：SLTPROD G3
-`stay_cstar_of_firstExit_P6SP`（任意 trace）在 `activeStage v = activeStage σ` 时取用，`hprotC` 空真
-（不存在 `activeStage v ≤ e⁻ < e⁺ ≤ activeStage σ`）；records 取 `T₀′ := max T₀ T₀X`；数值同 G3c
-`cstar_numerics_P6SP`。结论 = G9″ `hdistW` 体加 c⋆ guard `(σ − v)·max(Cg·R, R(σ, x)) ≤ c⋆`。 -/
 theorem ObservedHistory.hdistWStar_of_firstExit_A2B {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -63,7 +46,7 @@ theorem ObservedHistory.hdistWStar_of_firstExit_A2B {eps C1' C2' : ℝ} {Ctime' 
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -172,9 +155,6 @@ theorem ObservedHistory.hdistWStar_of_firstExit_A2B {eps C1' C2' : ℝ} {Ctime' 
     (fun e _ _ h3 h4 _ _ b => absurd (h4.trans (hst ▸ h3)) (not_le.mpr e.castSucc_lt_succ))
     hx (hdσ n) hnum v le_rfl hvs
 
-
-/-- **guarded `hder` 槽（`_A2B`，PROVED ⇐ hgood + `hdistWG`）**：
-`hderSel_of_selection_sameSlab_Cg_P6JG3` 逐字，`hdistW` 与结论都加 c⋆ guard。 -/
 theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg_A2B
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -291,8 +271,6 @@ theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg_A2B
     exact hv.1
   exact (K n).deriv_of_stage_P6JG3H (j n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
 
-/-- **guarded `hgrad` 槽（`_A2B`，PROVED ⇐ hgood + `hdistWG`）**：
-`hgrad_of_selection_sameSlab_Cg_P6CD` 逐字，`hdistW` 与结论都加 c⋆ guard。 -/
 theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg_A2B
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
@@ -412,8 +390,6 @@ theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg_A2B
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-/-- **guarded 同 stage trace-κ（`_A2B`，PROVED ⇐ FRESH + `hdistWG`）**：
-`hkappaS_of_fresh_P6SB` 逐字加 guard。 -/
 theorem ObservedHistory.hkappaSG_of_fresh_A2B {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0}
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ}
@@ -426,7 +402,7 @@ theorem ObservedHistory.hkappaSG_of_fresh_A2B {H : ℕ → ObservedHistory.{u}} 
     (y : ∀ n, ((H n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hRpos : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((H n).stageMetric
       ((H n).activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
@@ -499,8 +475,6 @@ theorem ObservedHistory.hkappaSG_of_fresh_A2B {H : ℕ → ObservedHistory.{u}} 
   exact hWK n (Tn n) (pT n) r (hTκ n) (htimeS n) (hsmallS n) (hvolS n) (hnrS n) (aSeed n)
     (haT n) (hclock n) (seedTrace n) v hav hvTn hTv _ hmem r'' hr''.le (by linarith) hball
 
-/-- **单 history 同 stage tested κ，guarded（`_A2B`，PROVED）**：
-`tested_kappa_window_sameStage_P6SB` 逐字加 guard。 -/
 theorem RetainedCoreHistory.tested_kappaG_window_sameStage_A2B (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ : (σ : ℝ) = t)
@@ -557,9 +531,6 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage_A2B (K : RetainedCore
   rw [hpt, ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-/-- **guarded kernel `hnc`（同 stage，`_A2B`，PROVED）**：`hnc_window_sameStage_P6SB` 加 guard；
-证明对每个测试时刻 `T` 取 `U_T := {z ∈ 球 | guard(T, z)}`、窗口起点 `a := T` 调
-`tested_noncollapse_eventPrefix_P6M`（guard 对 `τ ≥ T` 单调）。 -/
 theorem ObservedHistory.hnc_window_sameStageG_A2B {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -647,9 +618,6 @@ theorem ObservedHistory.hnc_window_sameStageG_A2B {K : ℕ → RetainedCoreHisto
   intro Bh tm z hz hg
   exact hbridge T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-
-/-- **guarded kernel `hnc` ⇐ FRESH + `hdistWG`（`_A2B`，PROVED）**：
-`hnc_window_of_fresh_P6SB` 加 guard。 -/
 theorem ObservedHistory.hnc_window_of_freshG_A2B {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -667,7 +635,7 @@ theorem ObservedHistory.hnc_window_of_freshG_A2B {K : ℕ → RetainedCoreHistor
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
@@ -736,4 +704,4 @@ theorem ObservedHistory.hnc_window_of_freshG_A2B {K : ℕ → RetainedCoreHistor
       (hkappaSG_of_fresh_A2B hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

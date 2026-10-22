@@ -2,7 +2,6 @@ import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Path
 
-
 open Set
 
 namespace DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation

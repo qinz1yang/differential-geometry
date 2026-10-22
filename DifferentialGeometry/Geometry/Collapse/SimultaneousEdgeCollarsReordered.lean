@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeletonReordered
 
-/-!
-# The edge bracket of LPA04/LPA06 (one smoothing, disk domains, full collars), blueprint order
-
-`eventually_simultaneous_local_cover_with_edge_collars_reordered` is
-`eventually_simultaneous_local_cover_with_edge_collars` (`SimultaneousEdgeCollars.lean`) with the
-parameters in the order of LPA04 (A:30461–30515): after LFR44's `a₀`, the collapsed-model error
-`σ`, the Lipschitz constant `Λ` (with the collar budgets), LC09's `w₀` and ONE `w`; THEN the strong
-quality `b`, `b₀`, the tolerances `β`, `ζ`, the zero constants and `T, V`.
-
-The proof re-chains the same lemmas (`eventually_simultaneous_local_cover_reordered`,
-`exists_edge_collars_of_aligned_family`, cited); the old theorem's tail (curvature at the edge
-centres, the collar family) is inline and copied unchanged.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -49,7 +35,6 @@ private theorem preserve_conjunction_tail {P Q R : Prop} (h : P ∧ Q) (f : Q �
     P ∧ R :=
   ⟨h.1, f h.2⟩
 
-/-- **The edge bracket on LPA04's tail, blueprint parameter order.** See the module docstring. -/
 theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
     (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

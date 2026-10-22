@@ -3,12 +3,6 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Ring.Periodic
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Function
@@ -17,7 +11,6 @@ open scoped ENNReal
 namespace DifferentialGeometry.Analysis
 
 variable {X : Type*} [PseudoEMetricSpace X]
-
 
 theorem eVariationOn_comp_add (f : ℝ → X) {a b : ℝ} (hab : a ≤ b) (c : ℝ) :
     eVariationOn (fun x => f (x + c)) (Icc a b) = eVariationOn f (Icc (a + c) (b + c)) := by
@@ -28,15 +21,12 @@ theorem eVariationOn_comp_add (f : ℝ → X) {a b : ℝ} (hab : a ≤ b) (c : �
   rw [hi] at h
   exact h
 
-
 theorem eVariationOn_add_period {f : ℝ → X} {c : ℝ} (hf : Periodic f c)
     {a b : ℝ} (hab : a ≤ b) :
     eVariationOn f (Icc (a + c) (b + c)) = eVariationOn f (Icc a b) := by
   rw [← eVariationOn_comp_add f hab c]
   congr 1
   exact funext hf
-
-
 
 theorem eVariationOn_unit_period {f : ℝ → X} (hf : Periodic f 1) (a : ℝ) :
     eVariationOn f (Icc a (a + 1)) = eVariationOn f (Icc 0 1) := by
@@ -56,8 +46,6 @@ theorem eVariationOn_unit_period {f : ℝ → X} (hf : Periodic f 1) (a : ℝ) :
   have hb : Int.fract a + 1 + (⌊a⌋ : ℝ) = a + 1 := by linarith
   rw [ha, hb] at h
   exact h.trans (hbase _ ⟨Int.fract_nonneg a, (Int.fract_lt_one a).le⟩)
-
-
 
 theorem eVariationOn_comp_monotone_lift {f : ℝ → X} (hf : Periodic f 1)
     {ψ : ℝ → ℝ} (hψ : Continuous ψ) (hm : Monotone ψ)

@@ -4,12 +4,12 @@ import DifferentialGeometry.Bundle.VectorField.Pushforward
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace Pullback
 
@@ -17,7 +17,7 @@ open Bundle
 open scoped Manifold Topology ContDiff
 open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -167,5 +167,4 @@ theorem deTurck_pullback_cartan_cancellation
 
 end Pullback
 end RicciFlow
-end PDE
 end DifferentialGeometry

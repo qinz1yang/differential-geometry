@@ -11,12 +11,12 @@ open Bundle Manifold Set MeasureTheory Module
 open scoped Manifold ContDiff ENNReal Matrix
 open DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
 
-open GC.Endpoint DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Integral.Measure
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-private local instance : MeasurableSpace Torus := borel Torus
-private local instance : BorelSpace Torus := ⟨rfl⟩
+private local instance : MeasurableSpace Topology.Torus := borel Topology.Torus
+private local instance : BorelSpace Topology.Torus := ⟨rfl⟩
 private local instance : MeasurableSpace (EuclideanHalfSpace 1) := borel (EuclideanHalfSpace 1)
 private local instance : BorelSpace (EuclideanHalfSpace 1) := ⟨rfl⟩
 
@@ -71,11 +71,11 @@ private theorem halfLine_exp_closed_tail {a : ℝ} (ha : 0 ≤ a) :
 private theorem cusp_volume_depth_set (H : HyperbolicCusp)
     (t : Set (EuclideanHalfSpace 1)) (ht : MeasurableSet t) :
     riemannianVolumeMeasure halfCollarModel CuspHalfSpace H.metric {p | p.2 ∈ t} =
-      riemannianVolumeMeasure torusModel Torus H.torusMetric Set.univ *
+      riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric Set.univ *
         ∫⁻ r in t, ENNReal.ofReal (Real.exp (-r.val 0))
           ∂riemannianVolumeMeasure (𝓡∂ 1) (EuclideanHalfSpace 1)
             (euclideanHalfSpaceMetric 1) := by
-  let μ := riemannianVolumeMeasure torusModel Torus H.torusMetric
+  let μ := riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric
   let ν := riemannianVolumeMeasure (𝓡∂ 1) (EuclideanHalfSpace 1) (euclideanHalfSpaceMetric 1)
   let : SigmaFinite ν := riemannianVolumeMeasure_sigmaFinite (euclideanHalfSpaceMetric 1)
   let f : EuclideanHalfSpace 1 → ℝ≥0∞ := fun r => ENNReal.ofReal (Real.exp (-r.val 0))
@@ -84,11 +84,11 @@ private theorem cusp_volume_depth_set (H : HyperbolicCusp)
       continuous_subtype_val).borel_measurable
   have hf : Measurable f := ENNReal.measurable_ofReal.comp
     (Real.measurable_exp.comp hd.neg)
-  have hm : @Prod.instMeasurableSpace Torus (EuclideanHalfSpace 1)
-      (borel Torus) (borel (EuclideanHalfSpace 1)) = borel CuspHalfSpace :=
+  have hm : @Prod.instMeasurableSpace Topology.Torus (EuclideanHalfSpace 1)
+      (borel Topology.Torus) (borel (EuclideanHalfSpace 1)) = borel CuspHalfSpace :=
     @BorelSpace.measurable_eq CuspHalfSpace _
-      (@Prod.instMeasurableSpace Torus (EuclideanHalfSpace 1)
-        (borel Torus) (borel (EuclideanHalfSpace 1))) inferInstance
+      (@Prod.instMeasurableSpace Topology.Torus (EuclideanHalfSpace 1)
+        (borel Topology.Torus) (borel (EuclideanHalfSpace 1))) inferInstance
   have hp : riemannianVolumeMeasure halfCollarModel CuspHalfSpace
       (H.torusMetric.exponentialWarpedEnd 0) =
       cast (congrArg (fun m : MeasurableSpace CuspHalfSpace => @Measure CuspHalfSpace m) hm)
@@ -111,7 +111,7 @@ private theorem cusp_volume_depth_set (H : HyperbolicCusp)
 theorem HyperbolicCusp.volume_tail (H : HyperbolicCusp) {a : ℝ} (ha : 0 ≤ a) :
     riemannianVolumeMeasure halfCollarModel CuspHalfSpace H.metric
       {p | a < p.2.val 0} =
-      riemannianVolumeMeasure torusModel Torus H.torusMetric Set.univ *
+      riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric Set.univ *
         ENNReal.ofReal (Real.exp (-a)) := by
   have hd : Measurable (fun r : EuclideanHalfSpace 1 => r.val 0) :=
     ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)).continuous.comp
@@ -125,7 +125,7 @@ theorem HyperbolicCusp.volume_tail (H : HyperbolicCusp) {a : ℝ} (ha : 0 ≤ a)
 theorem HyperbolicCusp.volume_closed_tail (H : HyperbolicCusp) {a : ℝ} (ha : 0 ≤ a) :
     riemannianVolumeMeasure halfCollarModel CuspHalfSpace H.metric
       {p | a ≤ p.2.val 0} =
-      riemannianVolumeMeasure torusModel Torus H.torusMetric Set.univ *
+      riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric Set.univ *
         ENNReal.ofReal (Real.exp (-a)) := by
   have hd : Measurable (fun r : EuclideanHalfSpace 1 => r.val 0) :=
     ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)).continuous.comp
@@ -138,7 +138,7 @@ theorem HyperbolicCusp.volume_closed_tail (H : HyperbolicCusp) {a : ℝ} (ha : 0
 
 theorem HyperbolicCusp.volume_univ (H : HyperbolicCusp) :
     riemannianVolumeMeasure halfCollarModel CuspHalfSpace H.metric Set.univ =
-      riemannianVolumeMeasure torusModel Torus H.torusMetric Set.univ := by
+      riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric Set.univ := by
   have h := HyperbolicCusp.volume_closed_tail H (a := 0) le_rfl
   have hs : ({p : CuspHalfSpace | 0 ≤ p.2.val 0}) = Set.univ := by
     apply Set.eq_univ_of_forall
@@ -160,7 +160,7 @@ theorem HyperbolicCusp.volume_closed_tail_tendsto_zero (H : HyperbolicCusp) :
     Tendsto (fun a : ℝ =>
       riemannianVolumeMeasure halfCollarModel CuspHalfSpace H.metric
         {p | a ≤ p.2.val 0}) atTop (𝓝 0) := by
-  let μ := riemannianVolumeMeasure torusModel Torus H.torusMetric
+  let μ := riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric
   let h := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace H.torusMetric
   have hf : Tendsto (fun a : ℝ => ENNReal.ofReal (Real.exp (-a))) atTop (𝓝 0) := by
     convert! (ENNReal.continuous_ofReal.tendsto 0).comp

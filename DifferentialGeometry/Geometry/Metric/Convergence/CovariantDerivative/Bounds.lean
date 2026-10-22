@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Fram
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
 
-
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 

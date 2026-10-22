@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 
-/-!
-# Completeness of the geodesic flow of a complete finite-regularity metric (CM2.b, flow part)
-
-For `g : ContMDiffRiemannianMetric I (r + 1)` with `1 ≤ r` on a manifold whose distance is the
-Riemannian distance of a bundle metric with the norm of `g` (`hnorm`), completeness of the distance
-implies that the ported geodesic flow is defined for all times
-(`geodesicFlowDomain_eq_univ_of_one_le`; frozen-regularity form `geodesicFlowDomain_eq_univ`).
-
-Escape argument: if the maximal interval of an orbit had a finite supremum `b`, the orbit would stay
-on `[0, b)` in a compact ball (`Manifold.properSpace_of_isRiemannianManifold`, speed bound
-`dist_proj_geodesicFlow_le`) with constant speed (CM1.b); in the tangent chart at a limit point the
-velocity coordinates are bounded (uniform coercivity of the chart coefficients,
-`exists_pos_eventually_le_of_isCoercive`), so the orbit has a cluster point in `TM` at `b⁻`, which
-TauCeti's escape lemma `not_mapClusterPt_nhdsLT_maximalIntegralCurve` forbids. No normal charts are
-needed. Corollary: the Lipschitz bound `dist_expMap_smul_le_of_completeSpace`.
-Lane CM-H, 2026-10-04.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +18,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 local instance completeFlowBilinNormedGroup : NormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-/-- Coercivity is uniform near a point of continuity. -/
 theorem exists_pos_eventually_le_of_isCoercive {X : Type*} [TopologicalSpace X] {b : X → F →L[ℝ] F →L[ℝ] ℝ} {y : X}
     (hb : ContinuousAt b y) (hco : IsCoercive (b y)) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ y' in 𝓝 y, ∀ v : F, C * ‖v‖ ^ 2 ≤ b y' v v := by
@@ -64,7 +45,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- Reading of the tangent-bundle chart. -/
 theorem extChartAt_tangent_apply_eq (a p : TangentBundle I M)
     (hp : p.proj ∈ (chartAt H a.proj).source) :
     extChartAt I.tangent a p =
@@ -79,10 +59,6 @@ variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- **The flow of a complete finite metric is complete forward in time.** The maximal interval
-of every orbit is unbounded above: on a bounded interval the orbit stays in a compact ball with
-constant speed, so it has a cluster point in `TM` (uniform coercivity of the chart coefficients),
-which the escape lemma forbids. Only `C²` regularity is used. -/
 theorem not_bddAbove_maximalIntegralCurveInterval [CompleteSpace M] (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (p : TangentBundle I M) :
@@ -189,8 +165,6 @@ theorem not_bddAbove_maximalIntegralCurveInterval [CompleteSpace M] (hr : 1 ≤ 
       (Tendsto.mapClusterPt hqz)
   exact not_mapClusterPt_nhdsLT_maximalIntegralCurve hv h0 hlub z hcl
 
-/-- **CM2.b, completeness of the flow** (`C²` metrics suffice): the ported geodesic flow of a
-complete finite metric is defined for all times. -/
 theorem geodesicFlowDomain_eq_univ_of_one_le [CompleteSpace M] (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))) :
     g.geodesicFlowDomain = univ := by
@@ -211,15 +185,11 @@ theorem geodesicFlowDomain_eq_univ_of_one_le [CompleteSpace M] (hr : 1 ≤ r)
   rw [huniv]
   exact mem_univ t
 
-/-- **CM2.b, completeness of the flow**, frozen regularity (`hr : 2 ≤ r`). -/
 theorem geodesicFlowDomain_eq_univ [CompleteSpace M] (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))) :
     g.geodesicFlowDomain = univ :=
   g.geodesicFlowDomain_eq_univ_of_one_le (one_le_two.trans hr) hnorm
 
-/-- Lipschitz bound for radial geodesics of a complete finite metric:
-`d(exp_x (s v), exp_x (t v)) ≤ |v|_g |t - s|` (finite-order form of the smooth
-`maximalGeodesic_edist_le_speed_mul_time`). -/
 theorem dist_expMap_smul_le_of_completeSpace [CompleteSpace M] (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {x : M} (v : TangentSpace I x) (s t : ℝ) :

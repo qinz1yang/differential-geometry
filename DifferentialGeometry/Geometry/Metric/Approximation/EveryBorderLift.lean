@@ -1,27 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
 
-/-!
-# LFR43 for every border lift
-
-Blueprint 207A, LFR43 (`lem:collapse-strong-border-lift`, A:28535–28612): "For EVERY `|t| ≤ 12Δ`,
-choose an actual `F`-lift `q` of `(t,0)` with error `< 2e`. Then `d_p(p,q) < 13Δ`, and `q` has strong
-`(b_E,s)` edge maps at its OWN scale". The accepted `exists_strong_edge_interval_lift` and
-`exists_strong_edge_ray_lift` produce one such lift. Here the conclusion is proved for EVERY actual
-lift: every point `a` of the tested ball `B(p, e⁻¹)` (AC49's open-ball convention, where coverage
-witnesses live) whose image is within `2e` of `(t, 0)`.
-
-The ambient manifold structure of the row is not used: the statements hold on any metric space
-with a positive `Λ`-Lipschitz scale (a strengthening).
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- The radius, scale and model-height estimates at an arbitrary actual lift of `(t, z)`, `z` the
-model endpoint. -/
 theorem endpoint_lift_estimates_of_mem_ball {X : Type*} [MetricSpace X]
     {p : X} {S : Set ℝ} {o : S} {Δ e θ t : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
@@ -73,8 +57,6 @@ universe u v
 variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {Δ β βE s η e θ t : ℝ} {Λ : NNReal} {ρ : X → ℝ}
 
-/-- **LFR43**, finite interval model: EVERY actual lift `a` of `(t, 0)`, `|t| ≤ 12Δ`, is within
-`|t| + o + 3e < 13Δ` of `p` and is a strong edge point at its own scale. -/
 theorem isEdgePoint_of_every_interval_lift {C : ℝ} {o : Icc (0 : ℝ) C}
     (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
     (G : KleinerLottApprox q o η)
@@ -104,8 +86,6 @@ theorem isEdgePoint_of_every_interval_lift {C : ℝ} {o : Icc (0 : ℝ) C}
   exact isEdgePoint_of_marked_interval_model F G hΔ hC hβE hβsmall hβdomain hs hssmall
     hηs hηΔ hc h13.le ho he hθ hheight
 
-/-- **LFR43**, ray model: EVERY actual lift `a` of `(t, 0)`, `|t| ≤ 12Δ`, is within
-`|t| + o + 3e < 13Δ` of `p` and is a strong edge point at its own scale. -/
 theorem isEdgePoint_of_every_ray_lift {o : Ici (0 : ℝ)}
     (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
     (G : KleinerLottApprox q o η)
@@ -135,4 +115,4 @@ theorem isEdgePoint_of_every_ray_lift {o : Ici (0 : ℝ)}
   exact isEdgePoint_of_ray_model F G hΔ hβE hβsmall hβdomain hs hssmall
     hηs hηΔ hc h13.le ho he hθ hheight
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -13,12 +13,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 def orthonormalPairCurvature (g : SmoothRiemannianMetric I M) (p : OrthonormalTangentPair g) : ℝ :=
   metricRm04StandardAt g (SameBaseUnitTangentPair.base g p.val)
     (SameBaseUnitTangentPair.first g p.val) (SameBaseUnitTangentPair.second g p.val)
     (SameBaseUnitTangentPair.second g p.val) (SameBaseUnitTangentPair.first g p.val)
-
 
 theorem orthonormalPairCurvature_continuous (g : SmoothRiemannianMetric I M) :
     Continuous (orthonormalPairCurvature g) :=

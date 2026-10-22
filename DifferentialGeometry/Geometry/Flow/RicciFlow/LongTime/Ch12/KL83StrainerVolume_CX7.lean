@@ -5,15 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83BallMeasur
 import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
-/-!
-# CH12-CX7, package P4: sharp strainer volume (SSV)
-
-A paired packet of quality `δ` on `B(q, 2r)` in a complete Riemannian 3-manifold with
-`sec ≥ -1` (on a buffer) has distance coordinates `f = distanceCoordinates 2 a` which are
-`(1 + θ)`-Lipschitz on `B(q, s)` and satisfy `f(B(q, s)) ⊇ B(f q, (1 - 2θ) s)` for small `s`;
-hence `𝓗³(B(q, s)) ≥ (1 - 9θ) ω₃ s³` (`strainer_volume_CX7`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +17,7 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem euclidean_norm_three_CX7 (v : EuclideanSpace ℝ (Fin 3)) :
     ‖v‖ = Real.sqrt (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) := by
@@ -63,7 +54,6 @@ section Packet
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g) (o : M)
   {R δ a₀ A₀ : ℝ} {W : Set M} {a b : Fin 3 → M}
 
-/-- Minimizing unit directions toward the three `a j` from a point of `W`. -/
 theorem exists_dirs_CX7
     (hbounds : ∀ z ∈ W, ∀ j, dist z (a j) ∈ Icc a₀ A₀ ∧ dist z (b j) ∈ Icc a₀ A₀)
     (ha₀ : 0 < a₀) {x : M} (hx : x ∈ W) :
@@ -76,7 +66,6 @@ theorem exists_dirs_CX7
   exact ⟨U, hU⟩
 
 include hEnorm in
-/-- **Sharp Lipschitz bound** for distance coordinates. -/
 theorem lip_CX7
     (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
@@ -99,7 +88,6 @@ theorem lip_CX7
       2 * δ * t + 3 * K * t ^ 2 := fun j =>
     ke_O8 g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hx hy j ht1 hta (U j) V
       (hU j).1 hV (hU j).2 hVy
-  -- vectors
   let cv : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 (fun j => t * g.inner x (U j) V)
   let ev : EuclideanSpace ℝ (Fin 3) :=
     WithLp.toLp 2 (fun j => dist y (a j) - dist x (a j) + t * g.inner x (U j) V)
@@ -107,7 +95,6 @@ theorem lip_CX7
     ext j; simp [ev, cv]
   have hev : ‖ev‖ ≤ Real.sqrt 3 * (2 * δ * t + 3 * K * t ^ 2) :=
     norm_le_sqrt3_of_abs_le_CX7 ev (fun j => by simpa [ev] using hke j)
-  -- `‖cv‖ ≤ t √(1 + 4δ)` from the upper Bessel bound
   have hUn : ∀ j, ‖U j‖ = 1 := fun j => by
     have h : ‖U j‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, hEnorm.inner_eq, (hU j).1]
@@ -143,7 +130,6 @@ theorem lip_CX7
     _ = (Real.sqrt (1 + 4 * δ) + Real.sqrt 3 * (2 * δ + 3 * K * t)) * t := by ring
 
 include hEnorm in
-/-- **Local descent** for `‖f z - w‖`. -/
 theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
     (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
@@ -188,7 +174,6 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
     exact neg_eq_zero.mp hj.symm
   have hV₀pos : 0 < ‖V₀‖ := norm_pos_iff.mpr hV₀ne
   set N := ‖V₀‖ with hN
-  -- `N √(1-4δ) ≤ ‖R‖`
   have hNR : N * Real.sqrt (1 - 4 * δ) ≤ ‖Rv‖ := by
     have h1 : (N * Real.sqrt (1 - 4 * δ)) ^ 2 ≤ ‖Rv‖ ^ 2 := by
       rw [mul_pow, Real.sq_sqrt hq.le]
@@ -241,7 +226,6 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
   set lam := s / N with hlam
   have hlam1 : lam ≤ 1 := by rw [hlam, div_le_one hV₀pos]; exact hsN
   have hlam0 : 0 ≤ lam := by positivity
-  -- decomposition `f y - w = ev - (1 - lam) • Rv`
   let ev : EuclideanSpace ℝ (Fin 3) :=
     WithLp.toLp 2 (fun j => dist y (a j) - dist z (a j) + s * g.inner z (U j) V)
   have hdec : f y - w = ev - (1 - lam) • Rv := by
@@ -262,7 +246,6 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
     calc ‖ev - (1 - lam) • Rv‖ ≤ ‖ev‖ + ‖(1 - lam) • Rv‖ := norm_sub_le _ _
       _ = ‖ev‖ + (1 - lam) * ‖Rv‖ := by
           rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith only [hlam1])]
-  -- `3√3 K s ≤ gap * (3√3K)/(3√3K+1) < gap`
   have hKs : 3 * Real.sqrt 3 * K * s < gap := by
     have hden : 0 < 3 * Real.sqrt 3 * K + 1 := by positivity
     have := (le_div_iff₀ hden).mp hsg
@@ -272,7 +255,6 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
   dsimp only [gap] at hstrict
   nlinarith only [hn, hev, hlamR, hstrict]
 
-/-- The explicit constants in the sharp strainer estimate. -/
 theorem strainer_constants_CX7 {θ δ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1 / 10)
     (hδ : 0 < δ) (hδθ : δ ≤ θ / 10) :
     Real.sqrt (1 + 4 * δ) ≤ 1 + 2 * δ ∧
@@ -292,9 +274,6 @@ theorem strainer_constants_CX7 {θ δ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1 / 1
     linarith
 
 include hEnorm in
-/-- **Sharp strainer volume bound.** The packet is uniform on a neighborhood of the
-closed ball. Its anchor bounds and the smallness of `s` make the image radius and
-Lipschitz constant arbitrarily close to one. -/
 theorem strainer_volume_CX7 (hdim : Module.finrank ℝ E = 3)
     (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
@@ -385,4 +364,4 @@ theorem strainer_volume_CX7 (hdim : Module.finrank ℝ E = 3)
 
 end Packet
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

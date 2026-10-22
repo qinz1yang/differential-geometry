@@ -11,11 +11,9 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.LinearAlgebra.Trace
 
-
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 

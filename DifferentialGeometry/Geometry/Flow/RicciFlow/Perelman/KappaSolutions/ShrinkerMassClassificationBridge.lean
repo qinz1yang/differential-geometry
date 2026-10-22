@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -41,4 +41,4 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_classification
   normalized_nonflat_three_shrinker_classification L hdim hcomplete hconnected hnonflat
     hnco f hsoliton hnormal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

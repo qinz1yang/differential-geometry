@@ -2,22 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInte
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
-/-!
-# CH12-O5 / LTF01b, group A: three-dimensional Einstein algebra
-
-* `ricciEq_constSec_O5`: in dimension three, `Ric = c g` forces sectional curvature `c / 2`.
-* `volumeDeficit_of_ricci_O5`: the `VolumeDeficitHyperbolicLimit_S13` shape follows from its Ricci
-  half alone (`-(2 s)⁻¹ / 2 = -(4 s)⁻¹`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Algebra
@@ -25,7 +17,6 @@ section Algebra
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- The scalar curvature of a three-dimensional metric with `Ric = c g` is `3 c`. -/
 theorem scalar_of_ricciEq_O5 (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
     (h : RicciEqualsMetricMultiple_S13 g c) (p : M) :
     metricScalarAt g p = 3 * c := by
@@ -40,8 +31,6 @@ theorem scalar_of_ricciEq_O5 (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
   simp only [ite_true]
   ring
 
-/-- **A1.** Three-dimensional Einstein algebra: `Ric = c g` gives constant sectional curvature
-`c / 2`. -/
 theorem ricciEq_constSec_O5 (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
     (h : RicciEqualsMetricMultiple_S13 g c) :
     hasConstantSectionalCurvature g (c / 2) := by
@@ -62,9 +51,8 @@ theorem ricciEq_constSec_O5 (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
 
 end Algebra
 
-/-- **A2.** The LTF01b shape reduces to its Ricci half. -/
 theorem volumeDeficit_of_ricci_O5 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
     (hric : ∀ Q : ActualUnscathedParabolicLimit_S13 F, ∀ s ∈ Q.timeInterval,
@@ -88,4 +76,4 @@ theorem volumeDeficit_of_ricci_O5 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [neg_div, div_eq_mul_inv, ← mul_inv, show 2 * s * 2 = 4 * s by ring]
   rwa [he] at hc
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

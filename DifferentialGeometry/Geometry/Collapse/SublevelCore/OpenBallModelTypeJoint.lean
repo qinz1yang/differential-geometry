@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtSc
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
 
-/-!
-# LC57/LC61 from LC56 at one fixed scale, either model branch
-
-Master207A, A:23106 (LC57) and A:23460 (LC61): with LC56's data (A1 maps), for EITHER a compact or
-a noncompact model `(N, g, n)` with `sec ≥ 0`, there is `R₀ > 0` such that for every `R ≥ R₀` one
-tail has every open ball `B(p_i, ρ R)`, `ρ ∈ [1/5, 2]`, diffeomorphic to `N`.
-* noncompact: `exists_scale_eventually_open_ball_model_type`;
-* compact: the A1 maps are eventually global (the ball `B(n, D + 1)` is all of `N`), the `C⁰`
-  convergence gives `j_i^* g_i ≤ 4 g`, so `j_i` is a diffeomorphism `N ≃ M_i`
-  (`exists_diffeomorph_of_compactSpace`) and `d_i(p_i, ·) ≤ 2 D < ρ R` (`riemannianEDistOf_map_le_two_mul`):
-  every such ball is all of `M_i`.
-
-The instances of the sources carry names (`mM`, `rbM`, `rmM`, `hMc`, `crM`) so that a caller can pass
-the normalized ones (`(mM i).rescale ρ_i⁻¹`, `radialScaledBundle`, …).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +15,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -50,9 +34,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **LC57/LC61 from LC56 at a fixed scale, either branch.** For a complete connected model with
-`sec ≥ 0` (compact or not), LC56's data give `R₀ > 0` such that for every `R ≥ R₀` one tail has
-every open ball `B(p_i, ρ R)`, `ρ ∈ [1/5, 2]`, diffeomorphic to `N`. -/
 theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
     (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
@@ -76,7 +57,7 @@ theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
   by_cases hcpt : CompactSpace N
-  · -- compact model: the maps are eventually global diffeomorphisms
+  ·
     obtain ⟨D₀, hD₀⟩ := (isCompact_univ (X := N)).isBounded.subset_closedBall n
     set D : ℝ := max D₀ 0 with hDdef
     have hD0 : 0 ≤ D := le_max_right _ _

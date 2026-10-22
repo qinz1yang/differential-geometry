@@ -1,30 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
-
-/-!
-# Euclidean geometry for whole solid-torus blocks
-
-Whole interior identifications use the covering chart package and preserve the actual interior
-carrier. Compact product collar permutations and normal absorption reduce two fillings to one
-on the same carrier before transport to a fibred solid torus.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem solidTorusShape_counts (d : SeifertData) (h : d.IsSolidTorus) :
     (d.k = 1 ∧ d.cones.length = 0 ∧ d.normals.length = 0) ∨
@@ -818,7 +807,6 @@ theorem solidTorusShape_normal_of_three (d : SeifertData) (h : d.IsSolidTorus)
   have he := d.ports_add_length_add_length
   omega
 
-
 section AbsorbedTubeLedger
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
@@ -915,7 +903,6 @@ theorem SeifertBlockCharts.solidRetainedTube_covers (C : SeifertBlockCharts W d)
         rw [← C.tube_product_overlap n] at hmem
         exact Or.inl (Or.inl hmem.2)
 
-
 end AbsorbedTubeLedger
 
 section AbsorptionRadius
@@ -1000,7 +987,6 @@ theorem solidRetainedSlopeDatum_fillingSlope (s : ℤ × ℤ) (hp : 0 < s.1)
       exact Prod.ext hs.symm rfl
     · have hj : j.val < 0 := by simpa [solidRetainedSlopeDatum, hs] using j.isLt
       omega
-
 
 end AbsorptionRadius
 
@@ -1804,7 +1790,6 @@ theorem exists_normalConeAnnulus_outer_standard_germ (c : ConeFilling) (hp : c.p
   intro p hsource hsmall
   exact hagree p.1 p.2 hsmall
 
-
 end SolidOuterGerm
 
 theorem solidReferenceProduct_outer_collar (c : ConeFilling) (z : planarOpen 3 × Circle)
@@ -1822,7 +1807,6 @@ theorem solidReferenceProduct_outer_collar (c : ConeFilling) (z : planarOpen 3 �
     exact congrArg Prod.fst hz
   · change z.2 = p.1.2
     exact congrArg Prod.snd hz
-
 
 theorem solidRemainingOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
     (hk : d.k = 3) (j : Fin d.k) (hj : Fin.cast hk j = (0 : Fin 3))
@@ -1846,7 +1830,6 @@ theorem solidRemainingOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount
     push_cast
     ring
   · rfl
-
 
 theorem SeifertBlockCharts.solidInnerAbsorbedProduct_transition_outer
     (C : SeifertBlockCharts W d) (hk : d.k = 3)
@@ -1922,7 +1905,6 @@ theorem SeifertBlockCharts.solidInnerAbsorbedProduct_transition_outer
     exact P.symm_apply_apply x
   exact (congrArg Subtype.val hQ).trans hx
 
-
 theorem solidRetainedOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
     (a : Fin (solidRetainedSlopeDatum (d.fillingSlope n)
       (d.fillingSlope_fst_pos n) (d.isPrimitive_fillingSlope n)).fillingCount)
@@ -1949,7 +1931,6 @@ theorem solidRetainedOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
     push_cast
     ring
   · rfl
-
 
 theorem SeifertBlockCharts.exists_solidInnerOuterAbsorbedCharts
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
@@ -2056,7 +2037,6 @@ theorem SeifertBlockCharts.exists_solidInnerOuterAbsorbedCharts
         · exact Or.inl hU
         · exact Or.inr ⟨⟨0, by omega⟩, hT⟩ }
   exact ⟨R, rfl, solidRetainedSlopeDatum_solid _ _ _, ⟨D⟩⟩
-
 
 def solidPantsSwap (hk : d.k = 3) : Fin d.k ≃ Fin d.k :=
   (finCongr hk).trans ((Equiv.swap (1 : Fin 3) 2).trans (finCongr hk).symm)
@@ -2236,7 +2216,6 @@ def SeifertBlockCharts.solidPantsReflected (C : SeifertBlockCharts W d) (hk : d.
     · exact Or.inl hp
     · exact Or.inr ⟨m, C.solidPantsTranslatedTube_target m ▸ hm⟩
 
-
 theorem SeifertBlockCharts.solidPantsReflected_port_cast (C : SeifertBlockCharts W d)
     (hk : d.k = 3) (m : Fin d.fillingCount) :
     Fin.cast hk ((C.solidPantsReflected hk).port (.inr m)) =
@@ -2353,8 +2332,6 @@ theorem solidPantsInteriorProduct_val (z : planarOpen 3 × Circle) :
   rw [hval] at hraw
   exact hraw
 
-
-
 def solidPantsInteriorPermutation
     (P : (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) :
@@ -2433,7 +2410,6 @@ theorem solidPantsSeam_collar (hk : d.k = 3) (m : Fin d.fillingCount) (j : Fin d
     split_ifs <;> push_cast <;> ring
   · rfl
 
-
 theorem SeifertBlockCharts.solidRetainedTube_product_overlap
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount) {η : ℝ} (hη : η ≤ C.ε) :
     (C.solidRetainedTube m η).target ∩ (C.productRegion : Set W.Carrier) =
@@ -2511,7 +2487,6 @@ def SeifertBlockCharts.shrinkTubeWidth (C : SeifertBlockCharts W d)
           ⟨(C.tube m).symm x, htrans, (C.tube m).apply_symm_apply hm⟩
         rw [← C.tube_product_overlap m] at hmem
         exact Or.inl hmem.2
-
 
 def SeifertBlockCharts.reindexPantsProduct (C : SeifertBlockCharts W d)
     (Q : (planarOpen d.k × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
@@ -2624,7 +2599,6 @@ theorem solidPantsInteriorPermutationCast_seam (C : SeifertBlockCharts W d)
   exact (solidPantsSeam_collar.{u} hk m (solidPantsPortReindex hk ρ (C.port (.inr m)))
     (C.matrix m) y hy1 hs1).symm
 
-
 theorem SeifertBlockCharts.exists_reindexedPantsCharts
     (C : SeifertBlockCharts W d) (hk : d.k = 3) {δ : ℝ} (hδ : 0 < δ)
     (P : (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
@@ -2674,7 +2648,6 @@ theorem SeifertBlockCharts.exists_pantsOuterHoleReindexedCharts
   obtain ⟨δ, hδ, P, hgerm⟩ := exists_pantsOuterHoleIdentityGermPermutation.{u}
   exact C.exists_reindexedPantsCharts hk hδ P (Equiv.swap 0 1) hgerm
 
-
 theorem SeifertBlockCharts.exists_solidThreeAbsorbedCharts
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3) :
     ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
@@ -2707,5 +2680,4 @@ theorem solidTorusShapeGeometry_model (C : SeifertBlockCharts W d) (h : d.IsSoli
   · rw [solidTorusShapeGeometry, dite_eq_right hk]
     exact solidTorusShapeGeometryOfReduction_model _
 
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

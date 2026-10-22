@@ -1,22 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
-
-/-!
-# Native compact pieces in a cut-cap assembly
-
-A native piece has its actual compact carrier and the orientation pulled back from its canonical
-map into the assembled cut carrier. The native-to-component diffeomorphism is positive. Explicit
-surface products construct circle fibrations without assuming a Raw descendant presentation.
--/
 
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 variable {W : CompactCarrier.{u}} {kind : CarrierModel}
 
 def relativeCapNativePieceCarrier (S : EmbeddedCutSystem W kind) (i : Fin S.count) :
@@ -100,4 +91,4 @@ theorem relativeCapTransportInteriorGeometry_model {C D : CompactCarrier.{u}}
     letI := Manifold.interiorIsManifold D.model ∞ (M := D.pieceInterior V)
     (transportInteriorGeometry e g).model = g.model := rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

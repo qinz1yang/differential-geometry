@@ -18,10 +18,10 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinat
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
 import DifferentialGeometry.Tensor.RSTensor.Defs
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev
@@ -58,9 +58,6 @@ open DifferentialGeometry.Tensor0SBundle
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 section CentredFrameCoordExpansion
-
-
-
 
 private noncomputable def centredOrthoFrameCoordMatrix
     (g : SmoothRiemannianMetric I M) (α c : M)
@@ -808,9 +805,6 @@ private lemma chartProjCLM_covApply_chartBasis_eq_euclidPartial_add_lowerOrder
 end CentredFrameCoordExpansion
 
 section B4Bridge
-
-
-
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma centredFrame_proj_summand_expand

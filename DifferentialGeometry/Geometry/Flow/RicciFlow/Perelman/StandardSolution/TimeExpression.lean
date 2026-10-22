@@ -8,9 +8,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow Bundle.continuousMultilinearMap
+open DifferentialGeometry.RicciFlow Bundle.continuousMultilinearMap
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def CurvatureExpression.timeDerivative : {s : ℕ} → CurvatureExpression s → CurvatureExpression s
   | _, .curvature k => timeLeaf k
@@ -139,4 +139,4 @@ theorem CurvatureExpression.eval_timeIter {D : RealTimeInterval}
         congrArg₂ (fun W Z : Tensor0SSpace s I x => W + ricciTimeCorrection (S.base.metric (t : ℝ)) Z)
           hd (ih t)
       exact hc.trans ((A.timeIter b).eval_timeDerivative S hS t x)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

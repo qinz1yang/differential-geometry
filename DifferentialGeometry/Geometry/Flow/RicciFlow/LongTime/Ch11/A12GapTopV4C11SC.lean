@@ -3,46 +3,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 
 set_option autoImplicit false
 
-/-!
-# A12′ 顶层缺口定理第四版：`hfull` 在 shared strong ceiling 上（O-CH11-S16CEIL G4，后缀 `_C11SC`）
-
-v3（`a12EnhancedFull_of_gaps_v3_C11GT3`，不改）的 `hfull` binder 常数是旧 ceiling
-`max Γ.C1s Γ.Cbirth` / `max Γ.C2s (max Γ.Cbirth Γ.Cgrad)`。S16 uniform engine 的 strong 常数只被
-shared ceiling `C1ceil_C11SC Γ = C1star_C12X Γ Ccore Cu`（`Ccore Cu` = engine 的闭项，只依赖 `Γ.epsilon`，
-在 `P / g / B / κ` 之前固定）支配，旧 ceiling 上的 `hfull` 不可得（常数只能升）。所以：
-
-* `a12EnhancedFull_of_gaps_v4_C11SC`：binder `hK hspine hP6b hfull`，**前三个与 v3 逐字相同**，`hfull`
-  只把两个常数换成 `C1ceil_C11SC Γ` / `C2ceil_C11SC Γ`（其余字段逐字，不放宽）。证明 = v2 证明体
-  （`hpbase` / `hlinkfine` 按 v3 实例化），`hext` 的共用对取 shared ceiling：S4 / S5 / S15 用
-  `canonicalConstantsSupply_mono_C11RD` / `historyCanonicalSupply_mono_C12X` /
-  `largerBallCanonicalLateSupply_mono_C12X` 从旧 ceiling 升上来（`oldC1_le_C1ceil_C11SC`），S16 直接在
-  ceiling 上；`hS8` 仍在旧 ceiling 上消费 `hP6`（不变）。
-* `hfull_ceiling_C11SC`：v4 的 `hfull` binder 对一切 `P g` 成立（`hfull_of_chain_C11SC`，`εfull := 1`），
-  依赖 G2 的 state 字段 `C1S_le / C2S_le`；于是
-* `a12EnhancedFull_of_gaps_v4_noFull_C11SC`：binder 只剩 `hK hspine hP6b`（3 个）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **A12′ v4 顶层缺口定理**：binder `hK hspine hP6b hfull`；前三个与 v3 逐字相同，`hfull` 的常数是
-shared ceiling `C1ceil_C11SC Γ` / `C2ceil_C11SC Γ`。 -/
 theorem a12EnhancedFull_of_gaps_v4_C11SC (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hK : ∃ εκ : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εκ Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       (∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
@@ -54,7 +33,7 @@ theorem a12EnhancedFull_of_gaps_v4_C11SC (P : OrientedThreeStage.{u}) (g : P.Met
       LocalKappaWideSupply_C11Q F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -65,7 +44,7 @@ theorem a12EnhancedFull_of_gaps_v4_C11SC (P : OrientedThreeStage.{u}) (g : P.Met
         LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -74,7 +53,7 @@ theorem a12EnhancedFull_of_gaps_v4_C11SC (P : OrientedThreeStage.{u}) (g : P.Met
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))))
     (hfull : ∃ εfull : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εfull Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -189,12 +168,10 @@ theorem a12EnhancedFull_of_gaps_v4_C11SC (P : OrientedThreeStage.{u}) (g : P.Met
       (oldC2_le_C2ceil_C11SC.{u} Γ), hStrong, hS17,
     frontierCollarSupplyFull_C12X F q⟩
 
-
-/-- **v4 的 `hfull` binder 无条件成立**（G2 之后）：`εfull := 1`，`hfull_of_chain_C11SC`。 -/
 theorem hfull_ceiling_C11SC (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ εfull : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εfull Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -215,14 +192,13 @@ theorem hfull_ceiling_C11SC (P : OrientedThreeStage.{u}) (g : P.Metric) :
   ⟨fun _ => 1, fun _ => one_pos, fun S F q hTower hdiag _ _ _ =>
     hfull_of_chain_C11SC S F hTower q (fun t ht => (hdiag t ht).2)⟩
 
-/-- **A12′ v4，`hfull` 已付**：binder 只剩 `hK hspine hP6b`（类型与 v3 逐字相同）。 -/
 theorem a12EnhancedFull_of_gaps_v4_noFull_C11SC (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hK : ∃ εκ : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εκ Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       (∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
@@ -234,7 +210,7 @@ theorem a12EnhancedFull_of_gaps_v4_noFull_C11SC (P : OrientedThreeStage.{u}) (g 
       LocalKappaWideSupply_C11Q F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -245,7 +221,7 @@ theorem a12EnhancedFull_of_gaps_v4_noFull_C11SC (P : OrientedThreeStage.{u}) (g 
         LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -255,17 +231,4 @@ theorem a12EnhancedFull_of_gaps_v4_noFull_C11SC (P : OrientedThreeStage.{u}) (g 
     A12EnhancedFullConclusion_C11F P g :=
   a12EnhancedFull_of_gaps_v4_C11SC P g hK hspine hP6b (hfull_ceiling_C11SC P g)
 
-/-- consumer：v4（`hfull` 已付）的结论（A12′）⇒ 晚期共同 neck accuracy 与 A12 的
-`hasCommonNeckAccuracy`（与 v1 / v2 / v3 同一结论类型）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} (h : A12EnhancedFullConclusion_C11F P g) :
-    ∃ (δ : ℝ → ℝ) (F : GC.Interface.RawSurgery P g),
-      (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧ hasCommonNeckAccuracy F δ := by
-  obtain ⟨δ, F, -, hdec, ⟨E⟩⟩ := h
-  exact ⟨δ, F, hdec, E.toAnalyticSurgeryProfile.commonNeckAccuracy⟩
-
-/-- consumer：v4 的签名稳定（binder 列表即 `type_of%`），`hfull` 已付版同。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (a12EnhancedFull_of_gaps_v4_noFull_C11SC P g) :=
-  a12EnhancedFull_of_gaps_v4_noFull_C11SC P g
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

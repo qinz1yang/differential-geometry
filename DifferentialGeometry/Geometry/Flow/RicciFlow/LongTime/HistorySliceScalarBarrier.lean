@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialScalarBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureBound
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter
@@ -9,10 +10,9 @@ namespace FILL910
 universe u
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 
-/-- Transport a metric assertion along the actual stage and metric identifications. -/
 theorem stageMetricAssertion_of_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric}
     {h : Q.Metric} (hP : P = Q) (hg : HEq g h)
     (A : (S : OrientedThreeStage.{u}) → S.Metric → Prop) (ha : A P g) : A Q h := by
@@ -22,7 +22,7 @@ theorem stageMetricAssertion_of_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric
 
 theorem postStage_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
     (O : ObservationTower P g) (t : ℝ) (ht : 0 ≤ t) :
-    GC.LongTime.postStage O t = (O.history (Nat.ceil t)).stage
+    DifferentialGeometry.RicciFlow.LongTime.postStage O t = (O.history (Nat.ceil t)).stage
       ((O.history (Nat.ceil t)).activeStage
         ⟨t, ht, by rw [O.horizon_eq]; exact Nat.le_ceil t⟩) := by
   have he : O.observe (max t 0) (le_max_right t 0) = O.observe t ht := by
@@ -38,7 +38,7 @@ theorem postStage_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem postMetric_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
     (O : ObservationTower P g) (t : ℝ) (ht : 0 ≤ t) :
-    HEq (GC.LongTime.postMetric O t) ((O.history (Nat.ceil t)).stageMetric
+    HEq (DifferentialGeometry.RicciFlow.LongTime.postMetric O t) ((O.history (Nat.ceil t)).stageMetric
       ((O.history (Nat.ceil t)).activeStage
         ⟨t, ht, by rw [O.horizon_eq]; exact Nat.le_ceil t⟩) t) := by
   let H := O.history (Nat.ceil t)
@@ -100,12 +100,12 @@ theorem A03a_stageMetric_scalar_lower (H : ObservedHistory.{u}) {p : CutoffParam
     · simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
 
 theorem A03b_postMetric_scalar_lower {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (p : ℕ → CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (records : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
     {c : ℝ} (hc : 0 < c) (h0 : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt g x) :
-    ∀ t : ℝ, 0 ≤ t → ∀ x : (GC.LongTime.postStage F.observation t).Carrier,
-      -3 / (2 * (t + c)) ≤ metricScalarAt (GC.LongTime.postMetric F.observation t) x := by
+    ∀ t : ℝ, 0 ≤ t → ∀ x : (DifferentialGeometry.RicciFlow.LongTime.postStage F.observation t).Carrier,
+      -3 / (2 * (t + c)) ≤ metricScalarAt (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) x := by
   intro t ht
   let O := F.observation
   let H := O.history (Nat.ceil t)

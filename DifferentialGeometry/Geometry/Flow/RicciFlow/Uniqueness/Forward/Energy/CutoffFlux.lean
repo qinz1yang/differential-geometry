@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
@@ -82,4 +82,4 @@ theorem forward_uniqueness_cutoff_flux_le
       2 * normSq0S (I := I) (g₁ t) x 5 B
   nlinarith only [hmain, hboundary, hflux_bound]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -5,35 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDAli
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageStabP6ST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterAgeRecord_P6M
 
-/-!
-# 深度归纳期 4 / R4 E2a′（O-CH11-DEPTH4E2，后缀 `_P6DP4E2`）：hTR 合同否定 ⇒ 对角族上的 R4 中心
-
-BCDBOOT hTR 合同按 `∀ T r, 0 < T → 0 < r → ∃ Kt, 0 ≤ Kt ∧ BODY(Kt)` 的量词序使用。`BODY` 是
-`P6BCDBootstrapBallP6BB:601–641`（`hgridTr_of_tracedRegion_P6BB` 的 `hTR` 前提）的逐字内联，只把
-`Ktr r T * R k` 换成 `Kt * R k`（生成器 `build-logs/scratch/O-CH11-DEPTH4E2/gen/common.py` 带 sha256 断言：
-源段 :600–641 = 743f7edc…e8d1，与 :949–990 逐字相同；换后 body = d2de7b2f…601e）。不另立 def / Prop。
-
-* `exists_R4_center_family_of_notTR_P6DP4E2`（PROVED，相对已登记环境前提）：固定 `(T, r)`，若对每个
-  `m : ℕ` 都有 `¬ BODY(m)`，则依次做：
-  - 推开否定：`simp only [not_forall, Filter.not_eventually, exists_prop]`，再 `choose` 出 31 个
-    分量（ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL
-    hsel hgood haS hTnS hroom hradii i hi hbad）；
-  - 对角：`exists_diag_pick_P6DP4E2`，其中 E = {haS, hTnS}，Fd = {L ≥ T+1, R(σ−(Tn−½)) ≥ T, √R/200 ≥ T,
-    塔帧 hsepWK 在 `C = 1`、event `i k` 处}；
-  - 调 E1 `exists_R4_center_family_P6DP4E`：Bad 并入 crossing 见证、slab 成员、中心可比性
-    `R/2 < R(t, y′) < 2R`（`eventually_centerScalar_lt_of_regularCrossing_P6SB2` 与本文件下界孪生
-    `eventually_centerScalar_gt_of_regularCrossing_P6DP4E2`，与坏时刻 `∃ᶠ` 相交）。
-  得到对角族（仍满足 hTR 前缀）+ R4 中心 `(pm, t, y′)` + R4 帧事实 + 坏性 `¬TR(k·R)`，以 CPS 形交给
-  `hcont`（其前缀 = hTR 前缀逐字 + R4 中心数据；也是 E2b 中 driver binder 的 R4 帧闭合前缀）。
-  环境前提：塔 records（CXSP `exists_records_of_prepared_chain_CXSP` 形）、全部 static cap 的
-  canonical window、`pF` 的精度 / 阶 / 半径、以及**塔帧 hsepWK**（(SEP-ρ)，owner HNOT-LOCALDT；对 hTR
-  前缀全称闭合，先例 = KAPPA-ADAPT `hkappaC_tower_of_fresh_P6KA` 的环境前提）。hOld 由 records 字段
-  `old_eq_retained` 给出；两端标量由 hsepWK 经 `scalar_lt_half_scale_of_sep*`、
-  `towerScale_eq_output_P6SB2`、`seed_scalar_le_of_smallParabolic_C11G` 给出。
-* `false_of_depthExtendable_of_bad_P6DP4E2`（PROVED，K₀ 收尾）：driver 子列上的 `DepthExtendable` 在
-  `A := r` 处给出 `K₀`，与 `¬TR(n·R)` 在 `σ i ≥ ⌈K₀⌉` 处用 `isTracedRegion.mono_bound` 相矛盾。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,19 +12,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **crossing 中心标量的 terminal 连续性，下界孪生（`_P6DP4E2`，PROVED）**：
-`eventually_centerScalar_lt_of_regularCrossing_P6SB2` 的对称形：`C < R_out(q)` ⇒ `t ↑ time i⁺` 时
-`stageAt t` 中与 `p′` HEq 的点标量 `> C`（供 R4 中心 `R(t, y′) > R/2 > 0`，即 hanchor0 产出所需的 `hRc`）。 -/
 theorem eventually_centerScalar_gt_of_regularCrossing_P6DP4E2 (H : ObservedHistory.{u})
     (i : Fin H.eventCount) {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier}
     (hcross : (H.event i).RegularCrossing p' q) {C : ℝ}
@@ -78,9 +46,6 @@ theorem eventually_centerScalar_gt_of_regularCrossing_P6DP4E2 (H : ObservedHisto
   rw [H.scalar_stage_castSucc_of_heq_P6SB2 i hact.symm tt p' y' hy', htt]
   exact ht
 
-/-- **K₀ 收尾（`_P6DP4E2`，PROVED）**：driver 子列 `σ` 上 `DepthExtendable … T` 与逐 `n` 的坏性
-`¬ isTracedRegion (ts n) (ys n) (r/√R) (T/R) (n·R)` 矛盾（`A := r` 取 `K₀`，`σ i ≥ i ≥ ⌈K₀⌉`，
-`isTracedRegion.mono_bound`）。 -/
 theorem false_of_depthExtendable_of_bad_P6DP4E2 {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
     {R : ℕ → ℝ} {σ : ℕ → ℕ} {T r : ℝ} (hσ : StrictMono σ) (hr : 0 < r) (hR : ∀ n, 0 < R n)
@@ -94,11 +59,9 @@ theorem false_of_depthExtendable_of_bad_P6DP4E2 {Hs : ℕ → ObservedHistory.{u
   exact hbad (σ i) (hTR.mono_bound (mul_nonneg hK₀ (hR _).le)
     (mul_le_mul_of_nonneg_right (hN.trans hσi) (hR _).le))
 
-/-- **E2a′（`_P6DP4E2`，PROVED 相对已登记环境前提）**：hTR 合同在固定 `(T, r)` 处对一切 `Kt = m` 失败 ⇒
-对角族上的 R4 中心（CPS 形：任何吃「hTR 前缀 + R4 中心数据 + 坏性 `¬TR(k·R)`」的推理都给出 `False`）。 -/
 theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -113,7 +76,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -153,7 +116,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
             (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -195,7 +158,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -258,7 +221,6 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
   simp only [not_forall, Filter.not_eventually, exists_prop] at h0
   choose ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr
     hL hsel hgood haS hTnS hroom hradii i hi hbad using h0
-  -- tower-frame hsepWK at the selection event, `C = 1`, threshold `T = 1`
   have hsep1 : ∀ m, ∀ᶠ k in atTop, ∀ b, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (1 * R m k) <
       (((records (ind m k) (i m k)).rescale_P6M (c m k) (hc m k)).static b).neck.scale := by
     intro m
@@ -269,8 +231,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     refine hk (i m k) b ?_
     rw [← hi m k]
     exact sub_lt_self _ (one_div_pos.mpr (hRpos m k))
-  -- diagonal pick
-  obtain ⟨κ, hκ⟩ := GC.LongTime.Ch11.exists_diag_pick_P6DP4E2 hbad
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_diag_pick_P6DP4E2 hbad
     (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k ∧
       (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
     (Fd := fun m T k => T + 1 ≤ L m k ∧
@@ -281,7 +242,6 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     (fun m T hT => (haS m T hT).and (hTnS m T hT))
     (fun m T => ((hL m).eventually_ge_atTop (T + 1)).and (((hroom m).eventually_ge_atTop T).and
       (((hradii m).eventually_ge_atTop T).and (hsep1 m))))
-  -- the diagonal family satisfies the hTR prefix
   have hmk : ∀ m : ℕ, (m : ℝ) ≤ (κ m : ℝ) := fun m => Nat.cast_le.mpr (hκ m).2.2.2
   have hRpos' : ∀ m, 0 < R m (κ m) := fun m => hRpos m (κ m)
   have hTc' : ∀ m : ℕ, (m : ℝ) + 1 ≤ c m (κ m) * (Tn m (κ m) : ℝ) := fun m =>
@@ -289,31 +249,30 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
   have hRr' : ∀ m : ℕ, (m : ℝ) + 1 ≤ R m (κ m) := fun m =>
     le_trans (add_le_add (hmk m) (le_refl (1 : ℝ))) (hRr m (κ m))
   have hL' : Tendsto (fun m => L m (κ m)) atTop atTop :=
-    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2 fun m =>
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2 fun m =>
       (le_add_of_nonneg_right (zero_le_one : (0 : ℝ) ≤ 1)).trans (hκ m).2.2.1.1
   have hroom' : Tendsto (fun m => R m (κ m) * ((σ m (κ m) : ℝ) -
       ((Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop :=
-    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2
       (L := fun m k => R m k * ((σ m k : ℝ) - ((Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2)))
       fun m => (hκ m).2.2.1.2.1
   have hradii' : Tendsto (fun m => 1 / 200 * Real.sqrt (R m (κ m))) atTop atTop :=
-    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2 (L := fun m k => 1 / 200 * Real.sqrt (R m k))
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2 (L := fun m k => 1 / 200 * Real.sqrt (R m k))
       fun m => (hκ m).2.2.1.2.2.1
   have haS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (aSeed m (κ m) : ℝ) ≤ σ m (κ m) - T / R m (κ m) :=
-    GC.LongTime.Ch11.eventually_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag_P6DP4E2
       (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k)
       (fun m T T' k hTT' h =>
         le_trans h (sub_le_sub_left (div_le_div_of_nonneg_right hTT' (hRpos m k).le) _))
       fun m => (hκ m).2.1.1
   have hTnS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m (κ m) : ℝ) - T / R m (κ m) :=
-    GC.LongTime.Ch11.eventually_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag_P6DP4E2
       (E := fun m T k => (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
       (fun m T T' k hTT' h =>
         le_trans h (sub_le_sub_left (div_le_div_of_nonneg_right hTT' (hRpos m k).le) _))
       fun m => (hκ m).2.1.2
-  -- E1 environment on the diagonal family
   let K : ℕ → RetainedCoreHistory.{u} := fun m =>
     (F.tower.history (ind m (κ m))).rescale_P6N (c m (κ m)) (hc m (κ m))
   have hasl : ∀ m, (aSeed m (κ m) : ℝ) < σ m (κ m) := fun m => by
@@ -421,4 +380,4 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     (fun m => hgood m (κ m)) haS' hTnS' hroom' hradii' (fun m => i m (κ m))
     (fun m => hi m (κ m)) pm t y' hat hts hy' hcross hslab hclose hcmp hcmpL hgood' hbadTR
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

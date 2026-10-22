@@ -20,7 +20,6 @@ theorem ball_subset_of_le
   rw [Metric.mem_ball] at hy ⊢
   exact lt_of_lt_of_le hy hr
 
-
 theorem cball_subset_of_le
     {X : Type*} [PseudoMetricSpace X] {x : X} {r R : Real}
     (hr : r ≤ R) :

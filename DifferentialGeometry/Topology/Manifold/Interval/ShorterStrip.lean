@@ -7,7 +7,6 @@ open Set Manifold TopologicalSpace
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Manifold.Interval
 
-
 def shorterStripDiffeomorph
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace B] [ChartedSpace H B]

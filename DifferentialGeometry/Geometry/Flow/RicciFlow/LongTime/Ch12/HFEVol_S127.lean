@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanVolumeChai
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Pinching_CX12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MacroWholeBallWbd01
 
-/-!
-# CH12-S127, group 1: hFE-vol (the centre-volume conjunct of hFE) from the terminal volume premise at `p`
-
-`[FROZEN v3] CH12-S127 hFE`: hFE v3 = hFE v2 (NO new binder).  The "hvol" of the lead's ruling is the premise
-`ofReal (w ρ³) ≤ ballVolume s.metric p ρ` that hFE v2 already carries (= the terminal's hT2 volume at `r := ρ`).
-The F-S96-1 claim "not derivable at `q ∈ B(p,ρ) \ B(p,ρ/2)`" is WITHDRAWN: Bishop–Gromov at `q` directly would need
-curvature control on `B(q, 2ρ) ⊄ B(p, 2ρ)`, but a midpoint `m` of a short path `p ⇝ q` removes this
-(`d(p,m) ≤ ρ/2`, `d(m,q) < ρ/2`; `B(p,ρ) ⊆ B(m,3ρ/2) ⊆ B(p,2ρ)`, `B(m,ρ/2) ⊆ B(q,ρ) ⊆ B(p,2ρ)`):
-
-* `centre_volume_S127`: `sec ≥ -ρ⁻²` on `B(p,2ρ)` and `vol B(p,ρ) ≥ wρ³` ⇒ `vol B(q,ρ') ≥ w/(27 e⁵) ρ'³` for
-  `q ∈ B(p,ρ)`, `ρ' ≤ ρ` (three local Bishop–Gromov steps `m`, `q`, `ballVolume_small_of_sec_component_CX11`);
-* `hFEvol_S127`: the slice form (history metric at the top stage, `HEq q' q`): `sec ≥ -ρ⁻²` on `B(p,2ρ)` from
-  `R ≤ C0/ρ²` there by `slice_history_sectional_of_scalar_CX12` (needs `ρ ≤ b √s.time`, `b` depending on `C0` only).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,10 +10,10 @@ noncomputable section
 open Set Manifold DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -38,7 +23,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- Ball inclusion by the triangle inequality: `d(x,y) ≤ a` (or `< a`), `r + a ≤ R` ⇒ `B(y,r) ⊆ B(x,R)`. -/
 theorem ball_subset_of_edist_S127 (g : SmoothRiemannianMetric ThreeModel M) {x y : M} {a r R : ℝ}
     (ha : 0 ≤ a) (hr : 0 ≤ r) (hxy : riemannianEDistOf g x y ≤ ENNReal.ofReal a) (hR : r + a ≤ R) :
     riemannianBallOf g y r ⊆ riemannianBallOf g x R := by
@@ -52,7 +36,6 @@ theorem ball_subset_of_edist_S127 (g : SmoothRiemannianMetric ThreeModel M) {x y
     _ = ENNReal.ofReal (a + r) := (ENNReal.ofReal_add ha hr).symm
     _ ≤ ENNReal.ofReal R := ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- **Centre volume at `q ∈ B(p,ρ)` from the volume of `B(p,ρ)`** (two-step Bishop–Gromov through a midpoint). -/
 theorem centre_volume_S127 (g : SmoothRiemannianMetric ThreeModel M) (hg : RiemannianMetricComplete g)
     {p q : M} {ρ w ρ' : ℝ} (hρ : 0 < ρ)
     (hsec : ∀ z ∈ riemannianBallOf g p (2 * ρ), SectionalBoundedBelowAt g z (-(ρ ^ 2)⁻¹))
@@ -63,7 +46,6 @@ theorem centre_volume_S127 (g : SmoothRiemannianMetric ThreeModel M) (hg : Riema
     intro z hz
     simpa only [inv_pow] using hsec z hz
   have hq0 : 0 ≤ ρ⁻¹ := inv_nonneg.mpr hρ.le
-  -- midpoint `m`
   have hq' : riemannianEDistOf g p q < ENNReal.ofReal ρ := hq
   obtain ⟨m, hpm, hmq⟩ := exists_intermediate_point_O14 g (c := ρ / 2) (D := ρ) (by positivity)
     (by linarith) hq'
@@ -74,7 +56,6 @@ theorem centre_volume_S127 (g : SmoothRiemannianMetric ThreeModel M) (hg : Riema
   have hqm : riemannianEDistOf g q m ≤ ENNReal.ofReal (ρ / 2) := hmq'.le
   have hmp : riemannianEDistOf g m p ≤ ENNReal.ofReal (ρ / 2) := by
     rw [riemannianEDistOf_comm]; exact hpm
-  -- `B(p,ρ) ⊆ B(m,3ρ/2) ⊆ B(p,2ρ)`
   have h1 : riemannianBallOf g p ρ ⊆ riemannianBallOf g m (3 * ρ / 2) :=
     ball_subset_of_edist_S127 g (a := ρ / 2) (by positivity) hρ.le hmp (by linarith)
   have h2 : riemannianBallOf g m (3 * ρ / 2) ⊆ riemannianBallOf g p (2 * ρ) :=
@@ -86,7 +67,6 @@ theorem centre_volume_S127 (g : SmoothRiemannianMetric ThreeModel M) (hg : Riema
     hq0 (by positivity) (by linarith) (fun z hz => hsecq z (h2 hz)) hv1
   have he1 : 2 * ρ⁻¹ * (3 * ρ / 2) = (3 : ℝ) := by field_simp
   rw [he1] at hb1
-  -- `B(m,ρ/2) ⊆ B(q,ρ) ⊆ B(p,2ρ)`
   have h3 : riemannianBallOf g m (ρ / 2) ⊆ riemannianBallOf g q ρ :=
     ball_subset_of_edist_S127 g (a := ρ / 2) (by positivity) (by positivity) hqm (by linarith)
   have h4 : riemannianBallOf g q ρ ⊆ riemannianBallOf g p (2 * ρ) := by
@@ -110,13 +90,9 @@ end Abstract
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-/-- **hFE-vol (slice form).**  For `0 ≤ C0` there is `b > 0` (depending on `C0` and `Hp` only) such that, on a slice,
-`ρ ≤ b √s.time`, `vol B(p,ρ) ≥ wρ³` and `R ≤ C0/ρ²` on `B(p,2ρ)` give, for every `q ∈ B(p,ρ)`, `q'` with
-`HEq q' q` and `ρ' ≤ ρ`: `vol B(q',ρ') ≥ w/(27 e⁵) ρ'³` in the history metric at the top stage (the form of the
-last conjunct of hFE v2 with `w₁ := w/(27 e⁵)`, valid for all `ρ' ≤ ρ`, in particular `ρ' ≤ θ'ρ`, `θ' ≤ 1`). -/
-theorem hFEvol_S127 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {C0 : ℝ} (hC0 : 0 ≤ C0) :
+theorem hFEvol_S127 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {C0 : ℝ} (hC0 : 0 ≤ C0) :
     ∃ b : ℝ, 0 < b ∧ ∀ (s : RegularSlice F.observation) (p : s.stage.Carrier) (ρ w : ℝ), 0 < ρ →
       ρ ≤ b * Real.sqrt s.time →
       ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
@@ -150,15 +126,11 @@ end Slice
 section Assembly
 
 open DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-/-- **`hFE v3` from `hFE-core` and the centre volume.**  `hcore` = hFE v2 (`hFE` binder of `hZT_of_kl82_S113`) with the
-produced constant `w₁` and the last conjunct (centre volume) removed -- the exact statement of the hFE-core lane
-(G2/G3); the conclusion is the hFE v2 binder verbatim (= `[FROZEN v3] CH12-S127 hFE`, no new binder), with
-`w₁ := w / (27 e⁵)`, `bF := min bF_core b_vol`, `θ₁ := min θ₁_core 1`. -/
-theorem hFE_of_core_S127 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hFE_of_core_S127 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hcore : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
           ∃ (bF TF K τ₁ τ₂ θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
@@ -269,4 +241,4 @@ theorem hFE_of_core_S127 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
 
 end Assembly
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

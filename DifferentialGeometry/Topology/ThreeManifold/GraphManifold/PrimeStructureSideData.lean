@@ -1,21 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.NormalizationConsequences
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
 
-/-!
-# The prime structure and Endpoint A modulo the four open inputs
-
-Chapter 5 plan P0. The strengthened split move follows from the capped solid tori of N2c's
-surgery (`moveSplitTerminalRaw_of_sideData`), so `GraphPrimeStructure` and the prime
-decomposition with raw factors of Endpoint A hold modulo exactly four inputs, all explicit:
-the ledger item N4 (`hN4`, the statement of `exists_sideData`), the elementarization `hE` of P1,
-and the two three-cone certificates `hfin`, `hnon` of P5.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -58,4 +48,4 @@ theorem endpoint_prime_decomposition_of_sideData
         Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) :=
   endpoint_prime_decomposition (moveSplitTerminalRaw_of_sideData hN4) hE hfin hnon M G
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -42,8 +42,6 @@ private theorem abstractHessian_contMDiff_section
   filter_upwards with y
   rfl
 
-/-- A strict lower bound for the Hessian relative to the original metric is an
-open condition, for any real coefficient. -/
 theorem isOpen_hessFun_gt_mul_inner
     (g : SmoothRiemannianMetric I M) {ρ : M → ℝ}
     (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (c : ℝ) :

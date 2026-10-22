@@ -4,37 +4,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0B
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusIntervalPiece74
 import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 
-/-!
-# Draft 74, D74-10 / package S0 on the member: the `S² × [0, 1]` slim piece of an interval product
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN2), G29 (kernel). A smooth injective full-rank map
-`m : S² × [0, 1] → X` into a closed three-manifold `X` (model `𝓡 3`; the output of the interval
-product kernel `exists_standard_surface_interval_product_EFE`) carried by the closed-route
-identification `e : X ≃ₘ W` (`M.ψ`) is a slim piece of `W` with the model
-`SlimModel.sphereInterval`:
-
-* `sphereArcPiece74 e m …`: the piece `sphereIntervalPiece (e ∘ m)` (the product atlas
-  transported to the half-space model); the differential of `e ∘ m` is bijective because `dm` is
-  injective between spaces of equal dimension `3` (`sphereArc_bijective_mfderiv_R74`);
-* `sphereArcModel74`: its `SlimModel.sphereInterval`, with `range_sphereArcPiece74` (`e (range m)`)
-  and `image_end_sphereArcModel74` (the two end slices are `e` of the end fibres `m (·, b)`);
-* the same for `T² × [0, 1]` (`torusArcPiece74`, `torusArcModel74`, `SlimModel.torusInterval`)
-  through `torusIntervalPiece` (`TorusIntervalPiece74`).
-
-Universe: the piece types `ClosureSphere.{0}`, `Torus : Type 0`, so `W : CompactCarrier.{0}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly.FC39P0 (slimModelEnd slimModelIsInterval slimModelEndShape FaceShape)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0 (slimModelEnd slimModelIsInterval slimModelEndShape FaceShape)
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -42,9 +22,6 @@ section Sphere
 
 variable {W : CompactCarrier.{0}} {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X]
 
-
-/-- A full-rank map from the three-dimensional product model into `X` has bijective differential
-(dimensions `2 + 1 = 3`). -/
 theorem sphereArc_bijective_mfderiv_R74 {m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X}
     (hmi : ∀ z, Injective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) m z))
     (z : ClosureSphere.{0} × Icc (0 : ℝ) 1) :
@@ -54,7 +31,6 @@ theorem sphereArc_bijective_mfderiv_R74 {m : ClosureSphere.{0} × Icc (0 : ℝ) 
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
     simp)).mp (hmi z)⟩
 
-/-- The differential of `e ∘ m` is bijective. -/
 theorem sphereArc_bijective_comp_R74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     {m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X}
     (hm : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ m)
@@ -67,7 +43,6 @@ theorem sphereArc_bijective_comp_R74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrie
   rw [mfderiv_comp z he hd]
   exact (mfderiv_diffeo_bijective_R74 e (m z)).comp (sphereArc_bijective_mfderiv_R74 hmi z)
 
-/-- **The slim piece of an `S² × [0, 1]` product map** carried to `W` by `e`. -/
 def sphereArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ m)
@@ -76,7 +51,6 @@ def sphereArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
   sphereIntervalPiece (e ∘ m) (e.contMDiff.comp hm) (sphereArc_bijective_comp_R74 e hm hmi)
     (e.injective.comp hinj)
 
-/-- The slim model `sphereInterval` of the carried product piece. -/
 def sphereArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ m)
@@ -85,7 +59,6 @@ def sphereArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
   .sphereInterval (sphereIntervalPieceDiffeo (e ∘ m) (e.contMDiff.comp hm)
     (sphereArc_bijective_comp_R74 e hm hmi) (e.injective.comp hinj))
 
-/-- The carried piece has range `e (range m)`. -/
 theorem range_sphereArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ m)
@@ -93,7 +66,6 @@ theorem range_sphereArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     range (sphereArcPiece74 e m hm hmi hinj).map = e '' range m :=
   range_comp e m
 
-/-- The end slices of the carried piece are the `e`-images of the end fibres of `m`. -/
 theorem image_end_sphereArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ m)
@@ -112,9 +84,6 @@ section Torus
 
 variable {W : CompactCarrier.{0}} {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X]
 
-
-/-- A full-rank map from the three-dimensional torus-interval model into `X` has bijective
-differential (dimensions `1 + 1 + 1 = 3`). -/
 theorem torusArc_bijective_mfderiv_R74 {m : Torus × Icc (0 : ℝ) 1 → X}
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z))
     (z : Torus × Icc (0 : ℝ) 1) :
@@ -124,7 +93,6 @@ theorem torusArc_bijective_mfderiv_R74 {m : Torus × Icc (0 : ℝ) 1 → X}
       EuclideanSpace ℝ (Fin 1)) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
     simp)).mp (hmi z)⟩
 
-/-- The differential of `e ∘ m` is bijective. -/
 theorem torusArc_bijective_comp_R74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     {m : Torus × Icc (0 : ℝ) 1 → X}
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
@@ -137,7 +105,6 @@ theorem torusArc_bijective_comp_R74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier
   rw [mfderiv_comp z he hd]
   exact (mfderiv_diffeo_bijective_R74 e (m z)).comp (torusArc_bijective_mfderiv_R74 hmi z)
 
-/-- **The slim piece of a `T² × [0, 1]` product map** carried to `W` by `e`. -/
 def torusArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m) :
@@ -145,7 +112,6 @@ def torusArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × 
   torusIntervalPiece (e ∘ m) (e.contMDiff.comp hm) (torusArc_bijective_comp_R74 e hm hmi)
     (e.injective.comp hinj)
 
-/-- The slim model `torusInterval` of the carried product piece. -/
 def torusArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m) :
@@ -153,14 +119,12 @@ def torusArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × 
   .torusInterval (torusIntervalPieceDiffeo (e ∘ m) (e.contMDiff.comp hm)
     (torusArc_bijective_comp_R74 e hm hmi) (e.injective.comp hinj))
 
-/-- The carried piece has range `e (range m)`. -/
 theorem range_torusArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m) :
     range (torusArcPiece74 e m hm hmi hinj).map = e '' range m :=
   range_comp e m
 
-/-- The end slices of the carried piece are the `e`-images of the end fibres of `m`. -/
 theorem image_end_torusArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : Torus × Icc (0 : ℝ) 1 → X) (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m)
@@ -174,12 +138,11 @@ theorem image_end_torusArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
 
 end Torus
 
-
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-open GC.GraphManifold.Assembly
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -190,10 +153,6 @@ variable {W : CompactCarrier.{0}} {X : Type*} [TopologicalSpace X] [ChartedSpace
   {Bs : Set H} {Pr : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) X ι Bs}
   {γ : SmoothEmbeddedBaseArc_EFE Bs}
 
-/-- **The slim piece of a whole `S² × I` interval product** (the output contract of D74-10 /
-`exists_standard_surface_interval_product_EFE`) carried to `W` by `e`: the piece with the model
-`sphereInterval`, range the `e`-image of the whole preimage of the arc, and the two end slices the
-`e`-images of the WHOLE end fibres over `γ 0`, `γ 1`. -/
 theorem WholeSurfaceIntervalProduct_EFE.exists_slimPiece_sphere74
     {F₀ : StandardWholeSurfaceFibre_EFE Pr (𝓡 2) ClosureSphere.{0} (γ.toFun 0)}
     (Wp : WholeSurfaceIntervalProduct_EFE Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
@@ -212,7 +171,6 @@ theorem WholeSurfaceIntervalProduct_EFE.exists_slimPiece_sphere74
       exact F₀.range_eq
     · exact Wp.end_range
 
-/-- **The slim piece of a whole `T² × I` interval product** carried to `W` by `e`. -/
 theorem WholeSurfaceIntervalProduct_EFE.exists_slimPiece_torus74
     {F₀ : StandardWholeSurfaceFibre_EFE Pr torusModel Torus (γ.toFun 0)}
     (Wp : WholeSurfaceIntervalProduct_EFE Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :

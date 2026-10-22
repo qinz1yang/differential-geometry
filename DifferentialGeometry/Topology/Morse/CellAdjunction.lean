@@ -15,7 +15,6 @@ variable {n k : ℕ} {H M : Type} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (MorseModel n) H}
   {f : M → ℝ} {c : ℝ} {hk : k ≤ n} (data : MorseChart n k hk c I f)
 
-
 theorem cellEmbedding_value (z : ClosedCell k) :
     f (cellEmbedding hk c data z) = c - data.ε * ‖(z : EuclideanSpace ℝ (Fin k))‖ ^ 2 := by
   rw [cellEmbedding, data.normalForm_on _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ z.2),
@@ -55,7 +54,6 @@ def cellAdjunctionHomeomorphLowerUnion (hf : Continuous f) :
     linarith
   · exact isClosed_Iic.preimage hf
 
-
 @[simp]
 theorem cellAdjunctionHomeomorphLowerUnion_lower (hf : Continuous f)
     (x : SublevelSpace f (c - data.ε)) :
@@ -63,7 +61,6 @@ theorem cellAdjunctionHomeomorphLowerUnion_lower (hf : Continuous f)
       (adjunctionLower (i := cellBoundaryInclusion k) (cellAttachingMap hk c data) x) =
       ⟨x.1, Or.inl x.2⟩ := by
   rfl
-
 
 @[simp]
 theorem cellAdjunctionHomeomorphLowerUnion_cell (hf : Continuous f) (x : ClosedCell k) :

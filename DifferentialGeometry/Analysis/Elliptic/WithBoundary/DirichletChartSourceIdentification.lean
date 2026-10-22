@@ -8,7 +8,6 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
 
-
 open Bundle Manifold
 open scoped ContDiff Manifold NNReal
 namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
@@ -137,7 +136,6 @@ theorem integral_chart_source_dual_of_smooth_tensor_test
     exact (htest τ hτ hτc v).trans hpair.symm
   exact heq ▸ hℓvar
 
-
 omit [T2Space M] [CompactSpace M] in
 private theorem smoothScalarDirichlet_chartInverse_bounds
     {q : SmoothRiemannianMetric I_hs M}
@@ -206,7 +204,6 @@ theorem integral_chart_source_dual_eq_of_compact_flux
       (hB.locallyIntegrable (by norm_num)) hS hP htest hψ hτ hτc
       (hint f (Lp.memLp f)) (hint B hB)
   exact (hβ τ hτ hτc v).trans h.symm
-
 
 theorem integral_chart_source_dual_eq_of_compact_flux_pairing
     {q : SmoothRiemannianMetric I_hs M} (α : M) {Ω K : Set EuStd}

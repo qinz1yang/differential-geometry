@@ -4,37 +4,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCapProjectiveShell
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitTools
 
-/-!
-# FC39 GROUP G, target `stub_exists_seams_faces` (lane FC39-G-SF): the faces of every vertex
-
-Step G7 of the lane sheet (`build-logs/resume/sheet-FC39-G-SF.md`): for an ARBITRARY vertex
-`v : Vertex W` the model boundary of `v.piece` has finitely many actual components, and the image of
-each one in `W` is a two-sphere or a two-torus. Route:
-
-* the kernel `faces_of_family_GSF` (pure topology): if a set `B` is the union of the ranges of a
-  finite family of continuous injective maps of ONE compact connected space `S`, with pairwise
-  disjoint ranges, then every actual component of `B` is one of the ranges (the ranges are closed,
-  a component is preconnected), so there are finitely many, and the image of each under a continuous
-  injective map into a Hausdorff space is homeomorphic to `S`;
-* the boundary families of the vertex models: the ball (the unit sphere through the model
-  diffeomorphism), the punctured `RP³` (the chart sphere `c (S²)`, `isBoundaryPoint_iff_mem_image_sphere`),
-  `S² × I` (the two end spheres, `isBoundaryPoint_sphereIcc_iff`), the four torus-faced models
-  (the raw presentations of `Vertex.rawPiece_of_torusFaced`: the external tori), and the two closed
-  models (`ClosedZeroPiece.boundary_empty`, `overCircle … hclosed`: no face).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance ballChartsBoundary_GSF : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -42,10 +23,6 @@ local instance ballChartsBoundary_GSF : ChartedSpace (EuclideanHalfSpace 3) (Clo
 local instance ballSmoothBoundary_GSF : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-/-! ## The kernel -/
-
-/-- **G7 kernel.** An actual component of a finite disjoint union of compact connected images is
-one of the images. -/
 theorem actualComponent_eq_range_GSF {X : Type*} [TopologicalSpace X] [T2Space X] {B : Set X}
     {ι : Type*} [Finite ι] {S : Type*} [TopologicalSpace S] [CompactSpace S] [ConnectedSpace S]
     (g : ι → S → X) (hg : ∀ i, Continuous (g i))
@@ -81,8 +58,6 @@ theorem actualComponent_eq_range_GSF {X : Type*} [TopologicalSpace X] [T2Space X
     · exact (Set.disjoint_left.1 hdAR hxi (h (mem_connectedComponentIn hxB))).elim
   · exact (isConnected_range (hg i)).isPreconnected.subset_connectedComponentIn hxi hsubB
 
-/-- **G7 kernel, consequences.** Finitely many actual components, each with image homeomorphic to
-the common source `S` under a continuous injective map into a Hausdorff space. -/
 theorem faces_of_family_GSF {X Y : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace Y]
     [T2Space Y] {B : Set X} {ι : Type*} [Finite ι] {S : Type*} [TopologicalSpace S]
     [CompactSpace S] [ConnectedSpace S] (g : ι → S → X) (hg : ∀ i, Continuous (g i))
@@ -101,15 +76,11 @@ theorem faces_of_family_GSF {X Y : Type*} [TopologicalSpace X] [T2Space X] [Topo
     exact ⟨(Homeomorph.setCongr heq).trans
       ((hcont.isClosedEmbedding hinj).isEmbedding.toHomeomorph).symm⟩
 
-/-! ## The boundary families of the vertex models -/
-
-/-- The unit sphere of `ℝ³` is connected. -/
 theorem connectedSpace_sphereThree_GSF :
     ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   isConnected_iff_connectedSpace.mp (isConnected_sphere (by
     rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
 
-/-- The two closed models have no model boundary face. -/
 theorem isEmpty_actualComponent_of_boundary_empty_GSF {X : Type*} [TopologicalSpace X]
     {B : Set X} (hB : B = ∅) : IsEmpty (ActualComponent B) := by
   refine ⟨fun C => ?_⟩
@@ -117,7 +88,6 @@ theorem isEmpty_actualComponent_of_boundary_empty_GSF {X : Type*} [TopologicalSp
   rw [hB] at hx
   exact hx
 
-/-- **G7 for the ball model.** -/
 theorem faces_ball_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (e : P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) :
     Finite (ModelBoundaryFace P) ∧ ∀ m : ModelBoundaryFace P,
@@ -145,7 +115,6 @@ theorem faces_ball_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     change e.symm ⟨(e q).1, _⟩ = q
     rw [show (⟨(e q).1, _⟩ : ClosedCell 3) = e q from rfl, Diffeomorph.symm_apply_apply]
 
-/-- **G7 for the punctured `RP³` model.** -/
 theorem faces_puncturedRP3_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
     (f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier) (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
@@ -188,7 +157,6 @@ theorem faces_puncturedRP3_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
       rw [hfg]
       exact hvq
 
-/-- **G7 for the `S² × I` model.** -/
 theorem faces_sphereInterval_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece) :
     Finite (ModelBoundaryFace P) ∧ ∀ m : ModelBoundaryFace P,
@@ -231,8 +199,6 @@ theorem faces_sphereInterval_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
         rw [decide_eq_false hne, h0, hp]
       · rw [decide_eq_true hp, h1, hp]
 
-/-- **G7 for the torus-faced models** (zero solid torus, zero twisted `I`-bundle, slim `T² × I`,
-cusp core): through their raw presentations, the faces are the external tori. -/
 theorem faces_torusFaced_GSF {W : CompactCarrier.{u}} (v : Vertex W)
     (hv : (∃ P e, v = .zero P (.solidTorus e)) ∨ (∃ P e, v = .zero P (.twistedIBundle e)) ∨
       (∃ P e, v = .slim P (.torusInterval e)) ∨ (∃ P e, v = .cuspCore P e)) :
@@ -271,8 +237,6 @@ theorem faces_torusFaced_GSF {W : CompactCarrier.{u}} (v : Vertex W)
       change ψ (R.external.torusMap i t) = q
       rw [ht, Diffeomorph.apply_symm_apply]
 
-/-- **G7.** The model boundary of every vertex has finitely many actual components, each with
-image a two-sphere or a two-torus. -/
 theorem vertex_faces_GSF {W : CompactCarrier.{u}} (v : Vertex W) :
     Finite (ModelBoundaryFace v.piece) ∧ ∀ m : ModelBoundaryFace v.piece,
       Nonempty (v.piece.map '' m.1 ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∨
@@ -313,8 +277,6 @@ theorem vertex_faces_GSF {W : CompactCarrier.{u}} (v : Vertex W) :
   · rw [← hk]
     exact htor (faces_torusFaced_GSF v (Or.inr (Or.inr (Or.inr ⟨P, e, hk⟩))))
 
-/-! ## The catalogue -/
-
 instance finite_modelBoundaryFace_GSF {W : CompactCarrier.{u}} (v : Vertex W) :
     Finite (ModelBoundaryFace v.piece) :=
   (vertex_faces_GSF v).1
@@ -323,14 +285,12 @@ instance finite_catalogue_GSF {W : CompactCarrier.{u}} (V : VertexLayer W) :
     Finite (Catalogue_GSF V) :=
   inferInstance
 
-/-- **The face model of a catalogue entry**: a two-sphere or a two-torus. -/
 theorem catImage_model_GSF {W : CompactCarrier.{u}} {V : VertexLayer W} (p : Catalogue_GSF V) :
     Nonempty (catImage_GSF p ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∨
       Nonempty (catImage_GSF p ≃ₜ Circle × Circle) :=
   (vertex_faces_GSF (V.vertex p.1)).2 p.2
 
 open Classical in
-/-- The chosen face model of a catalogue entry. -/
 def catModel_GSF {W : CompactCarrier.{u}} {V : VertexLayer W} (p : Catalogue_GSF V) :
     (catImage_GSF p ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ⊕
       (catImage_GSF p ≃ₜ Circle × Circle) :=
@@ -338,9 +298,8 @@ def catModel_GSF {W : CompactCarrier.{u}} {V : VertexLayer W} (p : Catalogue_GSF
     .inl h.some
   else .inr (Classical.choice ((catImage_model_GSF p).resolve_left h))
 
-/-- The catalogue numbering. -/
 def catEquiv_GSF {W : CompactCarrier.{u}} (V : VertexLayer W) :
     Fin (Nat.card (Catalogue_GSF V)) ≃ Catalogue_GSF V :=
   (Finite.equivFin _).symm
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -3,8 +3,6 @@ import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainderAllJe
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalEquationCorrectionJets
 import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
 
-/-! All finite normal-equation jets with a single smallness threshold on the first two jets. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric
@@ -83,7 +81,6 @@ theorem norm_iteratedFDeriv_nearest_normal_equation_remainder_le_linear_error
     ((C * δ + 2) * 4 ^ j) * (C * δ) * R * (R⁻¹) ^ j =
         ((C * δ + 2) * C * 4 ^ j) * δ * R * (R⁻¹) ^ j := by ring
     _ ≤ _ := by gcongr
-
 
 end Remainder
 

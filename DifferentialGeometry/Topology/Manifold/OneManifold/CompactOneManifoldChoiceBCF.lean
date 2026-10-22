@@ -1,28 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverGenericBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
 
-/-!
-# The shared `K₃` kernel (review 74, D74-9, package K0; lane B-BCF134)
-
-`exists_compact_oneManifold_choice74` on a one-dimensional base in graph-chart form
-(`GraphAtlas1_BCF`, the closed `finalBase_slim_chart_BAS` shape agreed with C14-ZSP35c):
-
-* `GraphAtlas1_BCF.halfChart_BCF`: a graph chart read with a sign `σ = ±1` and an origin `u`
-  (`t ↦ param j (u + σ t)`) is a half chart of any `T` it cuts out correctly;
-* `GraphAtlas1_BCF.exists_halfChart_of_cover_BCF`: the union `T` of finitely many closed chart
-  intervals with GENERIC endpoints has a half chart at each of its points (an interior chart at a point
-  of an open interval; a one-sided chart at an endpoint covered by no open interval, the other closed
-  intervals being at positive distance);
-* `GraphAtlas1_BCF.exists_compact_oneManifold_choice_BCF` (K0): for compact `Kset ⊆ Bs`, finite
-  `Fset` and a regular `Dset` with relative frontier in `Kset`, a compact smooth one-dimensional domain
-  `D` (arcs AND loops, `SmoothCompactOneDomain_BCF`) with `Kset ⊆ int_{Bs} D`, relative frontier
-  disjoint from `Fset`, and `D ∩ Dset` regular in `Bs`;
-* `GraphAtlas1_BCF.exists_compact_oneManifold_choice74_BCF`: the D74-9 form (no `Dset`).
-
-Circle components are KEPT (D74-9); the boundary route removes them in its binding
-(`no_closed_base_component_BCF`).
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -37,12 +15,9 @@ namespace GraphAtlas1_BCF
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
   (At : GraphAtlas1_BCF ι Bs)
 
-/-- `param j` is injective on `dom j`. -/
 theorem injOn_param_BCF (j : ι) : InjOn (At.param j) (At.dom j) := fun s hs t ht hst => by
   rw [← At.coord_param j s hs, ← At.coord_param j t ht, hst]
 
-/-- **A graph chart read with sign `σ` and origin `u`** as a half chart of `T`, given the
-cut-out identity `T ∩ O = π '' (V ∩ [0, ∞))` for `π t = param j (u + σ t)`. -/
 def halfChart_BCF {T : Set H} (j : ι) (σ u : ℝ) (hσ : σ * σ = 1) (V : Set ℝ) (O : Set H)
     (hV : IsOpen V) (hVW : ∀ t ∈ V, u + σ * t ∈ At.dom j) (hO : IsOpen O)
     (hTO : T ∩ O = (fun t => At.param j (u + σ * t)) '' (V ∩ Ici 0)) : HalfChart_BCF Bs T where
@@ -83,8 +58,6 @@ theorem halfChart_O_BCF {T : Set H} (j : ι) (σ u : ℝ) (hσ : σ * σ = 1) (V
     (hTO : T ∩ O = (fun t => At.param j (u + σ * t)) '' (V ∩ Ici 0)) :
     (At.halfChart_BCF j σ u hσ V O hV hVW hO hTO).O = O := rfl
 
-/-- **Half charts of a generic finite union of closed chart intervals**: every point of
-`T = ⋃ r, param (c r) '' [a r, b r]` lies in the open set of some half chart of `T`. -/
 theorem exists_halfChart_of_cover_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n → ℝ}
     (hab : ∀ r, a r < b r ∧ Icc (a r) (b r) ⊆ At.dom (c r)) (hgen : At.GenericEndpoints_BCF c a b)
     {y : H} (hy : y ∈ ⋃ r, At.param (c r) '' Icc (a r) (b r)) :
@@ -94,7 +67,7 @@ theorem exists_halfChart_of_cover_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n 
     rintro _ ⟨t, ht, rfl⟩
     exact At.param_mem_BCF ((hab r).2 ht)
   by_cases hAc : ∃ r, y ∈ At.param (c r) '' Ioo (a r) (b r)
-  · -- an interior chart on the open interval `(a r, b r)`
+  ·
     obtain ⟨r, hr⟩ := hAc
     obtain ⟨G, hG, hGB⟩ := At.image_relOpen_BCF isOpen_Ioo (Ioo_subset_Icc_self.trans (hab r).2)
     have hσ : (1 : ℝ) * 1 = 1 := one_mul 1
@@ -118,14 +91,13 @@ theorem exists_halfChart_of_cover_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n 
     rw [halfChart_O_BCF]
     have : y ∈ G ∩ Bs := hGB ▸ hr
     exact this.1
-  · -- an uncovered endpoint: a one-sided chart
+  ·
     obtain ⟨r, e, he, rfl⟩ := mem_iUnion.mp hy
     have hend : e = a r ∨ e = b r := by
       by_contra h
       push Not at h
       exact hAc ⟨r, e, ⟨lt_of_le_of_ne he.1 (Ne.symm h.1), lt_of_le_of_ne he.2 h.2⟩, rfl⟩
     set j := c r with hj
-    -- the other closed intervals avoid the endpoint
     set Q : Set H := ⋃ s, ⋃ _ : s ≠ r, At.param (c s) '' Icc (a s) (b s) with hQ
     have hQc : IsClosed Q :=
       (isCompact_iUnion fun s => isCompact_iUnion fun _ => At.isCompact_image_Icc_BCF (hab s).2).isClosed
@@ -149,7 +121,6 @@ theorem exists_halfChart_of_cover_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n 
           · exact Or.inl hus.symm
           · exact Or.inr hus.symm
         exact hgen.2 r s (Ne.symm hs) _ hmem_r hmem_s
-    -- a radius `η`
     have hedom : e ∈ At.dom j := (hab r).2 he
     have hcont : ContinuousAt (At.param j) e :=
       (At.continuousOn_param_BCF j).continuousAt ((At.isOpen_dom j).mem_nhds hedom)
@@ -173,7 +144,6 @@ theorem exists_halfChart_of_cover_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n 
       hball (by rw [Metric.mem_ball, Real.dist_eq]; exact hv)
     obtain ⟨G, hG, hGB⟩ := At.image_relOpen_BCF (j := j) (O := Ioo (e - η) (e + η)) isOpen_Ioo
       fun v hv => (hball' v (by rw [abs_lt]; constructor <;> linarith [hv.1, hv.2])).1
-    -- the sign: `σ = 1` at `a r`, `σ = -1` at `b r`
     obtain ⟨σ, hσ, h1, h2⟩ : ∃ σ : ℝ, σ * σ = 1 ∧
         (∀ t ∈ Ico (0 : ℝ) η, e + σ * t ∈ Icc (a r) (b r)) ∧
         (∀ u ∈ Icc (a r) (b r), u ∈ Ioo (e - η) (e + η) → σ * (u - e) ∈ Ico (0 : ℝ) η) := by
@@ -230,10 +200,6 @@ theorem exists_halfChart_of_cover_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n 
     exact this.1
 
 include At in
-/-- **K0 (D74-9): the shared `K₃` kernel.** For a compact `Kset ⊆ Bs`, a finite `Fset` (the face
-points `∂C₃`) and a regular `Dset ⊆ Bs` (`C₃`) whose relative frontier lies in `Kset`, there is a
-compact smooth one-dimensional domain `D` of `Bs` — finitely many smooth regular arcs AND loops — with
-`Kset ⊆ int_{Bs} D`, relative frontier of `D` disjoint from `Fset`, and `D ∩ Dset` regular in `Bs`. -/
 theorem exists_compact_oneManifold_choice_BCF {Kset Fset Dset : Set H} (hK : IsCompact Kset)
     (hKB : Kset ⊆ Bs) (hF : Fset.Finite)
     (hDreg : Dset ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' Dset : Set Bs)))
@@ -266,9 +232,6 @@ theorem exists_compact_oneManifold_choice_BCF {Kset Fset Dset : Set H} (hK : IsC
     · exact (hab r).2.2.2 hyF
 
 include At in
-/-- **K0 in the D74-9 form** `exists_compact_oneManifold_choice74`: a compact `Q ⊆ Bs` and a finite
-`F` admit a compact smooth one-dimensional domain `K` (arcs AND loops) with `Q ⊆ int_{Bs} K` and
-`∂_{Bs} K ∩ F = ∅`. -/
 theorem exists_compact_oneManifold_choice74_BCF {Q F : Set H} (hQ : IsCompact Q) (hQB : Q ⊆ Bs)
     (hF : F.Finite) :
     ∃ K : SmoothCompactOneDomain_BCF Bs,

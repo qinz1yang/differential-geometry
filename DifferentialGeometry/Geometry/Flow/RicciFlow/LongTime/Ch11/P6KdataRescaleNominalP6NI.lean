@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescaleP6X3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepNeckP6CD
 
-/-!
-# 重标度下的 reparameterization / nominal 识别（S-CH11-NOMID G2，后缀 `_P6NI`）
-
-`KdataRescale_P6X3` 把原尺度 K 层数据搬到重标度 history `K̃ = Ko.rescale_P6N c`，late records 取
-`recordsKRescale_P6X3`（`GeometricCutoffRecord.rescale_P6M`）。本文件：识别在重标度下的保持——
-lead R-C11-8 裁定 (2)：**关系带因子**，不是无因子 equality：
-* `nominalRadius̃ = nominalRadius_native / √c`；
-* tube `neck.scalẽ = c · neck.scale_native`、static `neck.scalẽ = c · static.neck.scale_native`；
-* `delta`、`order` 不变。
-（`rescale_P6M`：`nominalRadius h := R.nominalRadius h / √μ`；`rescale_P6M_scale`：`scale ↦ μ · scale`。）
-内容：
-* `recordsKRescale_factor_P6NI`：原尺度 reparameterization 合取（`P6LateKdataNominalP6NI` 的输出形，
-  inline）⇒ 上述五条因子关系（对参考 records `recs`）；
-* `KdataRescale_nominal_P6NI`：`KdataRescale_P6X3` 的原结论 ∧ 因子关系（多一个原尺度前提
-  `hrp`；参考族取 `recordsF`，它本来就是该定理的前提）；
-* `hnomId_rescale_P6NI`：`hdistC_of_native_P6CD` 的 `hnomId` 槽在 `K̃` 上的来源——native 重标度数据
-  `recsN`（`d.native.records`）与原尺度参考族 `recsO` 的关系**也按因子形** `nominal_N = nominal_O / √c` 给；
-* consumer `hdistC_of_native_rescale_P6NI`：`hdistC_of_native_P6CD` 在 `K := Ko.rescale_P6N c`、
-  `recordsK := recordsKRescale_P6X3`、`T₀ := max 1 (T₀/c)`、`p := p.rescale_P6N c` 上，`hnomId` 由上面给，
-  其余输入（`hT₀ hTn hsel4 hδK` 与 `HDISTC` 数据）逐字保留。
-**不在本文件解决**：`hTn : Tn̂ → ∞` 与 `d.native.params` 的 `n` 无关（rescaled 参数
-`q.rescale_P6N (c n)` 随 `n` 变，P6SEL3 G5 S3 BLOCKED）——见 DELIVERIES G2 块的 repair 说明。
-由 build-logs/scratch/S-CH11-NOMID/mk_b.py 生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,15 +9,12 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- **重标度的因子关系（`_P6NI`）**：原尺度 reparameterization 合取（`recordsK` 对参考 `recs`）⇒
-重标度 late record 对**原尺度** `recs` 的带因子关系：`nominal̃ = nominal / √c`、tube / static
-`neck.scalẽ = c · neck.scale`、`delta / order` 不变。 -/
 theorem recordsKRescale_factor_P6NI (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
     {p q : CutoffParameters} {T₀ : ℝ}
     (recordsK : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
@@ -87,9 +59,6 @@ theorem recordsKRescale_factor_P6NI (K : RetainedCoreHistory.{u}) {c : ℝ} (hc 
 
 end RetainedCoreHistory
 
-/-- **`hnomId` 槽在重标度 history 上（`_P6NI`）**：late `recordsKRescale` 的 nominal 半径等于 native 重标度
-records `recsN` 的，条件：原尺度 reparameterization 合取（`recordsK` 对 `recsO`）+ **因子形**的
-`nominal_N = nominal_O / √c`（不是无因子 equality）。 -/
 theorem hnomId_rescale_P6NI {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} {hc : ∀ n, 0 < c n}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters} {q q' : CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
@@ -121,9 +90,6 @@ theorem hnomId_rescale_P6NI {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → 
   ((Ko n).recordsKRescale_factor_P6NI (hc n) (recordsK n) (recsO n) (hrp n) i hi).1 h |>.trans
     (hrecsN n i h).symm
 
-/-- **`KdataRescale_P6X3` ∧ 因子关系（`_P6NI`）**：多一个原尺度前提——`recordsK` 是参考族 `recordsF` 的
-reparameterization 合取；多一个结论——重标度 late records 对**原尺度** `recordsF` 的带因子关系
-（`nominal̃ = nominal/√c`、tube / static `neck.scalẽ = c · neck.scale`、`delta / order` 不变）。 -/
 theorem KdataRescale_nominal_P6NI :
     ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
     ∀ (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
@@ -195,10 +161,6 @@ theorem KdataRescale_nominal_P6NI :
   exact ⟨h1, h2, h3, h4, h5, h6, h7,
     fun n i hi => (Ko n).recordsKRescale_factor_P6NI (hc n) (recordsK n) (recordsF n) (hrp n) i hi⟩
 
-/-- **consumer：`hdistC_of_native_P6CD` 在重标度 history 上（`_P6NI`）**：`K := Ko.rescale_P6N c`、
-`recordsK := recordsKRescale_P6X3`、`T₀ := max 1 (T₀/c)`、`p := p.rescale_P6N c`；`hnomId` 由
-`hnomId_rescale_P6NI` 给（原尺度 reparameterization 合取 + 因子形 `hdS`），其余输入
-（`hcanK hacc hrad hord hT₀ hTn hsel4 hδK` 与 `HDISTC` 数据）逐字（`hT₀ hδK` 写在重标度侧）。 -/
 theorem hdistC_of_native_rescale_P6NI (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ)
     (hc : ∀ n, 0 < c n) {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters} {q : CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
@@ -226,7 +188,7 @@ theorem hdistC_of_native_rescale_P6NI (Ko : ℕ → RetainedCoreHistory.{u}) (c 
       n).rescale_P6N (c n) (hc n)).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : GC.LongTime.Ch11.Pre841Data_C11K (fun n => ((Ko n).rescale_P6N (c n) (hc n)).toHistory) σ
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K (fun n => ((Ko n).rescale_P6N (c n) (hc n)).toHistory) σ
       y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) ((Ko n).rescale_P6N (c n) (hc n)).toHistory.horizon) (haT : ∀ n,
@@ -240,7 +202,7 @@ theorem hdistC_of_native_rescale_P6NI (Ko : ℕ → RetainedCoreHistory.{u}) (c 
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature ((Ko n).rescale_P6N (c n) (hc
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature ((Ko n).rescale_P6N (c n) (hc
       n)).toHistory (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
@@ -294,4 +256,4 @@ theorem hdistC_of_native_rescale_P6NI (Ko : ℕ → RetainedCoreHistory.{u}) (c 
     hcanK hacc hrad hord hT₀ hTn hsel4 hδK
     (hnomId_rescale_P6NI recordsK recsO hrp (fun n i => d.native.records n i) hdS)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

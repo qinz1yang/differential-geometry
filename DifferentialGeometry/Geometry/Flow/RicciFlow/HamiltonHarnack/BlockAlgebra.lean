@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 open DifferentialGeometry.Analysis.Spectral
@@ -176,4 +176,4 @@ theorem hamiltonBlockSigma_eq_zero_of_gram_quadratic_eq_zero
     Y X U W] at hblock
   exact hblock
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

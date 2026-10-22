@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 
-/-!
-# Consumer: LFR17 on the surface factor of a finite Cheeger–Gromov limit
-
-`surfaceFactor_smoothCarrier_of_finite_limit`: for a finite limit in the L-CONS shape (metric of
-natural order `K - 1`, `K ≥ 4`, carried by `⟨G.toRiemannianMetric⟩`, proper, connected), with
-`sec ≥ 0` and an exact line splitting with compact residual factor of diameter `≤ D`, the surface
-factor has a compact connected smooth carrier on `𝓡 2` with a nonnegatively curved metric, which
-is `S²` or a flat `T²` as soon as it is orientable.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +23,6 @@ local instance nezero_finrank_euclidean_three_carrier_app_F7LFR11b :
 
 universe u
 
-/-- LFR17 on the surface factor of a finite limit, for every orientation of its carrier. -/
 theorem surfaceFactor_smoothCarrier_of_finite_limit {N W : Type u} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N] [ConnectedSpace N]
     [MetricSpace W] [CompactSpace W] (K : ℕ) (hK : 4 ≤ K)

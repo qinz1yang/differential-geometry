@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem one_le_uniformStandardLifetime : 1 ≤ uniformStandardLifetime := by
   by_contra hnot
@@ -34,7 +34,6 @@ theorem uniformStandardLifetime_eq_one : uniformStandardLifetime = 1 :=
 theorem StandardSolution.one_le_lifetime (S : StandardSolution) : 1 ≤ S.val.lifetime := by
   rw [← uniformStandardLifetime_eq_one]
   exact uniformStandardLifetime_le_lifetime S
-
 
 theorem StandardSolution.lifetime_le_one (S : StandardSolution) : S.val.lifetime ≤ 1 := by
   by_contra hnot
@@ -81,4 +80,4 @@ theorem StandardSolution.lifetime_le_one (S : StandardSolution) : S.val.lifetime
 theorem StandardSolution.lifetime_eq_one (S : StandardSolution) : S.val.lifetime = 1 :=
   le_antisymm S.lifetime_le_one S.one_le_lifetime
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

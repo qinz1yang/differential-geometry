@@ -4,40 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpHeight
 import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-/-!
-# EDP02 / FDC03: the ambient interior of the actual `X₂` is `{T < 4Δ}` on the witnessed set
-
-Blueprint `master207B.tex`, EDP02 (B:6748–6775: "(ED) `X₂ = (π₂E)⁻¹(B₂) ∩ V`", "all original closed
-smaller sets `{|η_i| ≤ 3.5Δ, t ≤ 3.5Δ}` lie in the ambient interior of `X₂`") and FDC03
-(B:7341–7344: "For a point of `M^edge` the relative interior in (Last) is characterized by
-`T < 4Δ`"), for an enhanced chain `Ĉ : Gaf02ChainE L` (conventions of lanes C14-EDP-E / C14-FDCb:
-`A = proj₀(gafHeightVector E)`, `s = C.scale`, `T = A/s`, `W₂ = C.finalBase_BAS 1`, `B₂` the
-FULL-norm ratio set, `V` the union of (ED)).
-
-* `Gaf02ChainE.height_lt_of_mem_interior_EFC`: on ANY set `Y` whose points satisfy `T ≤ 4Δ` and a
-  ratio condition `v_k(E y) > .9R_k`, `|u_k(E y)| < 4Δ v_k(E y)`, an interior point has
-  `T < 4Δ`. At `T = 4Δ`, (ELoc) (`ratio_localization_FDC`) and GAF05's plateau put the point in
-  `Y_k` with `|g_k| < 4Δ`, so EDP-E's rim rank (`edge_vertical_rank_EDPE`) gives `dT ≠ 0`,
-  contradicting the local maximum of `T` on the interior.
-* `Gaf02ChainE.interior_edgeBase_eq_EFC`: `int X₂ = {T < 4Δ} ∩ {∃k, v_k(E) = R_k, |u_k(E)| < 4ΔR_k}`
-  (= lane C14-FDCb's open edge candidate `X₂°`), for the ACTUAL `X₂` (with `W₂`).
-* `Gaf02ChainE.smaller_set_interior_X2_EFC`: EDP02's interior clause for the actual `X₂`.
-* `mem_relInterior_iff_of_mem_interior_EFC` (with `interior_edgeBase_eq_EFC`): at a point of the
-  ambient interior of `M₂`, membership in `int_{M₂}(M₂ ∩ X₂)` is `x ∈ X₂, T(x) < 4Δ` (FDC03's
-  characterization away from `∂M₂`; at the horizontal faces it needs EDP05's face charts).
-
-Numeric hypotheses (parameters only, as `edge_vertical_rank_EDPE`): `Δ ≥ 2`, `c₃ < 10⁻⁵`,
-`κΔ < 10⁻⁶`, `0 ≤ ε < 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`; `0 ≤ c_w(1)`, `Σ₁ ≤ Ξ₁/10⁴` come from the
-rough data `Ĉ.rough`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,14 +30,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- `|v₀| ≤ ‖v‖` in the plane. -/
 theorem abs_proj_zero_le_norm_EFC (v : ℝ²) : |EuclideanSpace.proj (0 : Fin 2) v| ≤ ‖v‖ := by
   have h := PiLp.norm_apply_le v (0 : Fin 2)
   rw [Real.norm_eq_abs] at h
   exact h
 
-/-- **Relative interior at an ambient interior point**: if `x ∈ int M₂`, then
-`x ∈ int_{M₂}(M₂ ∩ X')` iff `x ∈ int X'`. -/
 theorem mem_relInterior_iff_of_mem_interior_EFC {M : Type*} [TopologicalSpace M] {M₂ X' : Set M}
     {x : M} (hx : x ∈ interior M₂) :
     x ∈ Subtype.val '' interior (Subtype.val ⁻¹' (M₂ ∩ X') : Set M₂) ↔ x ∈ interior X' := by
@@ -79,8 +49,6 @@ theorem mem_relInterior_iff_of_mem_interior_EFC {M : Type*} [TopologicalSpace M]
 
 namespace Gaf02ChainE
 
-/-- **An interior point of a ratio set below the rim has `T < 4Δ`** (EDP04's rank at `T = 4Δ`
-excludes a local maximum of `T`). -/
 theorem height_lt_of_mem_interior_EFC
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
@@ -137,7 +105,6 @@ theorem height_lt_of_mem_interior_EFC
   rw [hmax.mvfderiv_eq_zero (I := 𝓘(ℝ, E3)) BoundarylessManifold.isInteriorPoint] at hW2
   exact zero_ne_one hW2
 
-/-- The points of the actual `X₂` satisfy the hypotheses of `height_lt_of_mem_interior_EFC`. -/
 theorem edgeBase_ratio_EFC
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) {y : X}
@@ -172,9 +139,6 @@ theorem edgeBase_ratio_EFC
   rw [gafStageQ_edgeVector_FDC] at hu
   exact ⟨hV, k, hv, hu⟩
 
-/-- **The ambient interior of the actual `X₂`** (EDP02 / FDC03, ambient form): with
-`X₂ = (π₂E)⁻¹(B₂) ∩ V` (`W₂ = C.finalBase_BAS 1`),
-`int X₂ = {T < 4Δ} ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}`. -/
 theorem interior_edgeBase_eq_EFC
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
@@ -232,8 +196,6 @@ theorem interior_edgeBase_eq_EFC
     obtain ⟨hW, h9, h4⟩ := Ĉ.toChain.stageTwo_mem_base_FDC k hv hu hV
     exact ⟨⟨hW, k, h9, h4⟩, hV⟩
 
-/-- **The open edge candidate lies in the interior of the actual `X₂`** (no numeric hypothesis):
-`X₂° = {T < 4Δ} ∩ {∃ k, v_k(E) = R_k, |u_k(E)| < 4ΔR_k}` is open and contained in `X₂`. -/
 theorem edgeCandidate_subset_interior_EFC
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
@@ -270,8 +232,6 @@ theorem edgeCandidate_subset_interior_EFC
   obtain ⟨hW, h9, h4⟩ := Ĉ.toChain.stageTwo_mem_base_FDC k hv hu hV
   exact ⟨⟨hW, k, h9, h4⟩, hV⟩
 
-/-- **EDP02's interior clause for the actual `X₂`** (B:6768–6770, with `W₂`):
-`{|η_k| ≤ 3.5Δ, t ≤ 3.5Δ} ∩ U_k ⊆ int X₂`. -/
 theorem smaller_set_interior_X2_EFC
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)

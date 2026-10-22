@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-/-!
-# The normal-flow fibre radius of LC54's diffeomorphism (LC45 / LC55 radius data)
-
-For LC54's actual normal-flow diffeomorphism `e : νS ≃ M` (`e = normalFlowMap … ϕ ℓ`), the
-fibre radius `u x = ‖(e.symm x).2‖` (fibre norm = `g`, `NormalBundleRiemannian`) is continuous,
-has compact sublevels, is smooth off the soul, and is translated at unit speed by the flow `ϕ` of
-the field `V` beyond `ℓ`, so `du(V) = 1` on `{u > ℓ}`. These are exactly the `u`-hypotheses of the
-LC55 kernel `point_distance_core_isotopy`.
-
-The generic part is stated for any smooth Riemannian vector bundle over a manifold and any
-diffeomorphism of its total space: a flow satisfying the ray identity
-`e (q, t v) = ϕ (t - ℓ) (e (q, ℓ v))` (`‖v‖ = 1`, `t > ℓ`) translates the radius,
-`discCoreRadius_flow_eq_add`, and its generator has `du(W) = 1` beyond `ℓ`,
-`mvfderiv_discCoreRadius_eq_one_of_ray`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,9 +28,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
 omit [VectorBundle ℝ F Vb] in
-/-- **The ray identity translates the fibre radius.** If a flow `ϕ` satisfies
-`e (q, t v) = ϕ (t - ℓ) (e (q, ℓ v))` for unit `v` and `t > ℓ ≥ 0`, then beyond `ℓ` the transported
-fibre radius increases at unit speed along `ϕ`. -/
 theorem discCoreRadius_flow_eq_add
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F Vb) N ∞) {ϕ : Flow ℝ N} {ℓ : ℝ}
     (hℓ : 0 ≤ ℓ)
@@ -78,15 +59,12 @@ theorem discCoreRadius_flow_eq_add
 
 variable [IsContMDiffRiemannianBundle IB ∞ F Vb]
 
-/-- The transported fibre radius is continuous. -/
 theorem continuous_discCoreRadius_of_isContMDiffRiemannianBundle
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F Vb) N ∞) :
     Continuous (fun x : N => ‖(e.symm x).2‖) := by
   have h := (contMDiff_fiberRadiusSquared.comp e.symm.contMDiff).continuous.sqrt
   simpa only [Function.comp_def, fiberRadiusSquared, ← norm_eq_sqrt_real_inner] using h
 
-/-- **`du(W) = 1` beyond `ℓ` (LC45 flow clause, generic).** For a flow `ϕ` with the ray identity
-and generator `W`, the transported fibre radius `u` has `du(W) = 1` on `{u > ℓ}`. -/
 theorem mvfderiv_discCoreRadius_eq_one_of_ray
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F Vb) N ∞) {ϕ : Flow ℝ N} {ℓ : ℝ}
     (hℓ : 0 ≤ ℓ)
@@ -131,9 +109,6 @@ omit [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)] in
-/-- The total space of the soul's normal bundle has the dimension of `M`: the model
-`(Fin d → ℝ) × (Fin (n - d) → ℝ)` has rank `(n - 1) + 1`. This is the dimension input of the
-disc-core diffeomorphisms (`unitDiscCoreDiffeomorph`). -/
 theorem normalBundle_totalSpace_finrank (S : Set M) :
     Module.finrank ℝ ((Fin (maxSliceDim I S) → ℝ) ×
       (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)) = (Module.finrank ℝ E - 1) + 1 := by
@@ -142,9 +117,6 @@ theorem normalBundle_totalSpace_finrank (S : Set M) :
   have h2 := Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
   omega
 
-/-- **Radius data of LC54's normal-flow diffeomorphism.** For the actual normal-flow map
-`e = normalFlowMap … ϕ ℓ` of a field `V` with flow `ϕ`, the fibre radius `u x = ‖(e.symm x).2‖`
-is continuous, has compact sublevels, is smooth off the soul, and has `du(V) = 1` on `{u > ℓ}`. -/
 theorem normalFlow_radius_core_data (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {S : Set M} (hconv : IsTotallyConvex g S)
     (hB : relBoundary I S = ∅) (hScomp : IsCompact S) (V : Cₛ^∞⟮I; E, TangentSpace I⟯)
@@ -187,10 +159,6 @@ theorem normalFlow_radius_core_data (g : SmoothRiemannianMetric I M)
   rw [hV] at h
   exact h
 
-/-- **LC54 with its radius data, unbundled.** One PC soul `S`, LC54's field `V`, flow `ϕ`, radius
-`ℓ`, margin `A₂`, and a function `u : M → ℝ` (the fibre radius of the actual normal-flow
-diffeomorphism `e`) that is continuous, has compact sublevels, vanishes on `S`, is smooth off the
-soul, and has `du(V) = 1` on `{u > ℓ}`; `e` is retained with `u = ‖(e.symm ·).2‖`. -/
 theorem exists_point_outward_normalFlow_radius [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈

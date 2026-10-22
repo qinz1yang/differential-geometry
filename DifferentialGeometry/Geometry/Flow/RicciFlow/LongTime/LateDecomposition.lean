@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspIncompressibility
@@ -13,19 +16,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.WR.A13OfEnhanc
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.MinimalSurface
-open GC.Endpoint GC.GraphManifold Set
-open GC.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Set
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 def hasExteriorAreaObstructionAfter {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {M : ConnectedClosedOrientedManifold.{u} 3}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) : Prop :=
-  ∀ i : Fin D.boundary.count, ∀ x : GC.Endpoint.Torus,
+  ∀ i : Fin D.boundary.count, ∀ x : DifferentialGeometry.Topology.Torus,
     ¬ Function.Injective
       (FundamentalGroup.map (D.reconstructionAtlas.torusInPrime D.reconstruction i) x) →
     ∃ (T c : ℝ) (W : (t : ℝ) → Set (postStage F.observation t).Carrier)
@@ -37,9 +40,9 @@ def hasExteriorAreaObstructionAfter {P : OrientedThreeStage.{u}} {g : P.Metric}
           (3 * exteriorDiskArea F.observation W T γ t / (4 * (t + c)) - Real.pi)
 
 def hasAttainedExteriorAreaObstructionAfter {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {M : ConnectedClosedOrientedManifold.{u} 3}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) : Prop :=
-  ∀ i : Fin D.boundary.count, ∀ x : GC.Endpoint.Torus,
+  ∀ i : Fin D.boundary.count, ∀ x : DifferentialGeometry.Topology.Torus,
     ¬ Function.Injective
       (FundamentalGroup.map (D.reconstructionAtlas.torusInPrime D.reconstruction i) x) →
     ∃ (T c : ℝ) (W : (t : ℝ) → Set (postStage F.observation t).Carrier)
@@ -53,7 +56,7 @@ def hasAttainedExteriorAreaObstructionAfter {P : OrientedThreeStage.{u}} {g : P.
 
 theorem hasAttainedExteriorAreaObstructionAfter.toObstruction
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {M : ConnectedClosedOrientedManifold.{u} 3}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {M : ConnectedClosedOrientedManifold.{u} 3}
     {D : TorusDecomposition M} (h : hasAttainedExteriorAreaObstructionAfter F D) :
     hasExteriorAreaObstructionAfter F D := by
   intro i x hi
@@ -62,12 +65,12 @@ theorem hasAttainedExteriorAreaObstructionAfter.toObstruction
 
 theorem hasExteriorAreaObstructionAfter_iff
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {M : ConnectedClosedOrientedManifold.{u} 3}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {M : ConnectedClosedOrientedManifold.{u} 3}
     {D : TorusDecomposition M} :
     hasExteriorAreaObstructionAfter F D ↔ D.reconstructionAtlas.Incompressible D.reconstruction := by
   constructor
   · intro h
-    apply GC.LongTime.incompressible_of_shifted_area_barriers
+    apply DifferentialGeometry.RicciFlow.LongTime.incompressible_of_shifted_area_barriers
     intro i x hi
     obtain ⟨T, c, W, γ, hT, hc, hcont, hb⟩ := h i x hi
     exact ⟨T, c, exteriorDiskArea F.observation W T γ, hT, hc, hcont,
@@ -76,7 +79,7 @@ theorem hasExteriorAreaObstructionAfter_iff
     exact False.elim (hi (h i x))
 
 def hasLateSequenceTests {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) : Prop :=
   ∀ slices : ℕ → RegularSlice F.observation,
     (∀ j : ℕ, (j : ℝ) < (slices j).time) →
     (∀ j : ℕ, Nonempty (slices j).stage.Carrier) →
@@ -90,44 +93,36 @@ def hasLateSequenceTests {P : OrientedThreeStage.{u}} {g : P.Metric}
                 HyperbolicOrCollapsed ((slices j).componentMetric C) D K A w₀ i) ∧
               hasAttainedExteriorAreaObstructionAfter F D
 
-/-! The original contracts remain here to avoid an import cycle. Their proved public
-implementations are in `LateDecompositionProved`, downstream of Route W. -/
-
-/-- Original public contract, kept independent of downstream proved implementations. -/
 def ExteriorAreaObstructionStatement : Prop :=
-  ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+  ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier),
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C)
 
-/-- Original public contract, kept independent of downstream proved implementations. -/
 def LateSequenceTestsFromEnhancedStatement : Prop :=
   ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (henh : Ch11.hasEnhancedAdmissibilityFull_C11F F δ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (henh : LongTime.hasEnhancedAdmissibilityFull_C11F F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε),
     hasLateSequenceTests F K
 
-/-- Original public contract, kept independent of downstream proved implementations. -/
 def AdmissibleLateSequenceExistenceStatement : Prop :=
   ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K),
-    ∃ (δ : ℝ → ℝ) (F : GC.Interface.RawSurgery P g),
+    ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ ∧ hasLateSequenceTests F K
 
-/-- Original public contract, kept independent of downstream proved implementations. -/
 def SurgeryLateSequenceExistenceStatement : Prop :=
   ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K),
-    ∃ (δ : ℝ → ℝ) (F : GC.Interface.RawSurgery P g),
+    ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       (∀ t : ℝ, 0 ≤ t → 0 < δ t ∧ δ t < 1) ∧
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasCommonNeckAccuracy F δ ∧ hasLateSequenceTests F K
 
-/-- Original public contract, kept independent of downstream proved implementations. -/
 def GeometrizationFromMetricStatement : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric),
@@ -135,7 +130,7 @@ def GeometrizationFromMetricStatement : Prop :=
 
 theorem components_geometrize_of_late_sequence_tests
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : staticDerivativeOrder ≤ K)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : staticDerivativeOrder ≤ K)
     (hregions : hasLateSequenceTests F K) :
     ∃ B : ℝ, ∀ s : RegularSlice F.observation,
       B < s.time → Nonempty s.stage.Carrier →
@@ -157,4 +152,4 @@ theorem components_geometrize_of_late_sequence_tests
     D K A w₀ collapse _ pieces
   exact hasExteriorAreaObstructionAfter_iff.mp area.toObstruction
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

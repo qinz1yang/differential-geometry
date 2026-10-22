@@ -1,29 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamilyB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
 
-/-!
-# Binding of the enriched regional kernel to `(W°, d_ĝ)` (lane BCG-2, review 51)
-
-The kernel `exists_regional_chartFamilyEAB_BCG2` (two edge families from ONE edge threshold chain,
-slim value clause, BE-1's circle residual and edge disk packets / sections) applied to the interior
-carrier `W° = W.pieceInterior ⊤` exactly as `exists_interior_chartFamilyEA_BDRY5` applies the
-BDRY4 kernel: interior atlas, the completed metric `ĝ` (`= g°` on `{D ≥ 4}`, `≥ g°`), the ORIGINAL
-scale `ρ ∘ val`, regions `U₁ = {D > 10}`, `U₂ = {D ≥ 20}`, revised edge regions `Ue₁ = {D > 20}`,
-`Ue₂ = {D ≥ 35}`, envelope `{D ≥ 10}`. Every radius is budgeted by BCP04.a at ONE `n`
-(review 51 Q3): `8 Lbig ≤ n`, `16 ≤ n`, `2300 Δ ≤ n` (margins `13Δ ≤ 10n`, `23Δ ≤ 15n` and the
-domain lemma `B_ĝ(a, 1000Δρ(a)) ⊆ {D > 10}`, LE/BoundaryLevelMargins.lean).
-
-* `exists_interior_chartFamilyEAB_BCG2` (see its docstring).
-The consumer is the producer of the enriched base family (LE/BoundaryPacketsBProducer.lean).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -73,15 +57,6 @@ private theorem bindingB_ofReal_10_lt_20 : ENNReal.ofReal (10 : ℝ) < ENNReal.o
 private theorem bindingB_ofReal_20_lt_35 : ENNReal.ofReal (20 : ℝ) < ENNReal.ofReal 35 :=
   (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 35)).mpr (by norm_num)
 
-/-- **Binding of the enriched regional kernel to `(W°, d_ĝ)`** (review 51; twin of
-`exists_interior_chartFamilyEA_BDRY5`). The kernel `exists_regional_chartFamilyEAB_BCG2` on the
-interior carrier `W°` with the ORIGINAL scale `ρ ∘ val`, the regions `U₁ = {D > 10}`,
-`U₂ = {D ≥ 20}`, the revised edge regions `Ue₁ = {D > 20}`, `Ue₂ = {D ≥ 35}`, the candidate
-envelope `{D ≥ 10}`, and BSA06's clauses at ONE `n` with `8 Lbig ≤ n`, `2300 Δ ≤ n`, `16 ≤ n`
-(`2300Δ ≤ n` budgets both margins — `13Δ ≤ 10n` for `(U₁, U₂)`, `23Δ ≤ 15n` for `(Ue₁, Ue₂)` — and
-the domain `B_ĝ(a, 1000Δρ(a)) ⊆ {D > 10}` for `a ∈ {D > 20}`). Parameter prefix = the binding's,
-with `σs, vs` after `b`, and BE-1's requests (`ε, μ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`, `∃ bd₀` after `w`): the
-output also carries the circle residual and the revised edge family's disk packets and sections. -/
 theorem exists_interior_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →

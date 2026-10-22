@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireT1P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedCenterSelP6PS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WindowSeedBaseC11WB
 
-/-!
-# GUARDWIRE G3c：PICKSEL 中心邻域 producer 的 guarded 版（O-CH11-GUARDWIRE，后缀 `_P6GW`）
-
-`pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW`：PICKSEL
-`pickedCenterNeighborhood_of_hgood_fresh_P6PS` 的孪生，
-产出 G3b 的 `PickedCenterNeighborhoodGuarded_P6GW`；**`hWS` → WSBASE
-`pickedCenterWindowSeed_guardKX_C11WB`**（PROVED）。
-κ 字段仍走原 `hRic` 路线（OPEN owner DIST）；改走 `pickedCenterFootprint_twoScale_C11WB` 去 `hRic` =
-DESIGN（state）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,14 +10,14 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section GuardedPickSel
 
@@ -41,11 +30,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
-/-- **guard 点 κ footprint（`_P6GW`，PROVED，无 `hRic`）**：中心区域点 `x` 在 guard 点 `τ`
-（`GuardKX_C11KX (R(v, ·)) qthr Ct v τ x`）处 `d_τ(O, x) < A·r`。`τ = v`：slice 时刻 seed 距离
-（`seedDist_slice_P6PS`）+ top gate `hdσ`；`τ < v`：guard ⇒ WSBASE 双尺度窗 `v − θw / max(R_n, R(v, x)/Λ)
-≤ τ`
-（`Λ·R_n ≤ qthr`、`1 ≤ 2·Ctime·Λ·θw`、`Ctime ≤ Ct`）⇒ `pickedCenterFootprint_twoScale_C11WB`。 -/
 theorem pickedCenterFootprintGuarded_P6GW
     (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
@@ -55,7 +39,7 @@ theorem pickedCenterFootprintGuarded_P6GW
       (x : ((K n).toHistory.stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
         (a₀ + τ') x)
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (hθw : 0 ≤ θw) (hDcL : L n / 4 + Dc ≤ Lc / 2) (hTLw : Tc + θw ≤ L n ^ 2)
     (haSw : (aSeed n : ℝ) ≤ (σ n : ℝ) - (Tc + θw) / R n)
@@ -178,9 +162,6 @@ theorem pickedCenterFootprintGuarded_P6GW
     rw [hO j' h1 h2] at hf
     exact hf
 
-/-- **中心 κ 字段 guarded（`_P6GW`，PROVED ⇐ FRESH supply + WSBASE 双尺度 footprint，无 `hRic`）**：PICKSEL
-`pickedCenterKappa_of_fresh_P6PS` 的孪生，测试点 `(τ, x)` 加 guard；footprint 由
-`pickedCenterFootprintGuarded_P6GW`（不经 I.8.3(b) / 端点 Ricci）给。其余证明体逐字。 -/
 theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ qthr : ℝ}
     {Ct : ℝ≥0}
     {nr : ℝ → ℝ} (hRn : 0 < R n) (hDc : 0 ≤ Dc)
@@ -234,7 +215,7 @@ theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r 
       O j' = (seedTrace n).point j'.castSucc h1 h2)
     (hW : KappaSeedWindowFwd_C11PK nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnr : ∀ w : ℝ, (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
@@ -305,18 +286,6 @@ theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r 
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-/-- **G3c `pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW`（`_P6GW`，PROVISIONAL[WSBASE
-point-anchor 数值前提 +
-PICKSEL 原输入（hgood、`hdl`、FRESH `hW` / `hsmall` / `hvol` / `hnr` / `hclock` / `hwinF`、`hdσ`）]；**无
-`hWS`、无
-`hRic`**）**：PICKSEL `pickedCenterNeighborhood_of_hgood_fresh_P6PS` 的 guarded 孪生，结论 =
-`PickedCenterNeighborhoodGuarded_P6GW`。(1) witness 逐字；(2)
-梯度：`hWS`（`PickedCenterWindowSeed_C11PT`）换成 WSBASE
-`pickedCenterWindowSeed_guardKX_C11WB`（guard 点 seed localization）——合同 guard 常数 `Ct ≥ Ctime`；(3)
-κ：footprint 由
-`pickedCenterFootprintGuarded_P6GW`（WSBASE `pickedCenterFootprint_twoScale_C11WB`）给，端点 Ricci
-`hRic`（OPEN owner DIST）
-在 guard 集上退役。 -/
 theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
     (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
@@ -366,7 +335,7 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
     (hCt : (Ctime : ℝ) ≤ Ct)
     (hW : KappaSeedWindowFwd_C11PK nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnr : ∀ w : ℝ, (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
@@ -455,7 +424,4 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
 
 end GuardedPickSel
 
-/-- consumer（G3c，`_P6GW`）：guarded producer 的输出即 G3b guarded T1 核心形的合同族形。 -/
-example := @pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

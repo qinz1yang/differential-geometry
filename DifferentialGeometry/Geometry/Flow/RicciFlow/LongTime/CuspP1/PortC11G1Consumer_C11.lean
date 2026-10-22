@@ -7,21 +7,6 @@ import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyUniqueness
 import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
 import DifferentialGeometry.Geometry.HarmonicMap.TwoMapGraphContact
 
-/-!
-# S-MY-C11 G1 consumer：C11 F2 链（IMS03 tip `66cbb8d61`）整包搬入后的使用面
-
-G1 = 17 个 verbatim 文件（`Embeddedness/TwoMapGermClosure` 闭包 + `Restriction/
-ForwardPhaseScalarContinuationConsumer` 闭包；两个根的并集；搬入后归我们所有）。
-
-* 十个 `example := @…`：对 C11 的公共定理做逐字型检查（陈述与 IMS03 完全一致），含两个根
-  `actual_morrey_forward_phase_scalar_continuation` 与
-  `IsMorreyDisk.image_germs_eq_of_regular_interior_limit`。
-* `forward_phase_image_germ_pair_C11`：把 scalar continuation 的巨大结论压成 R5 链条下一步真正
-  要的形状——原盘 `q` 的 trimmed 子盘 `affineSubdisk q 0 r` 与 alternate 盘 `aOrig` 在某一对内部点
-  `(a, b)` 处取值相同且 image germ 相等（open coincidence patch 的 `yStar` 见证）。
-  假设逐字取自 IMS03 定理，不加任何新前提。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,51 +17,8 @@ open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 逐字型检查（根 1）：actual forward-phase seam 上的 scalar continuation，给出 open coincidence patch
-与 image germ。 -/
-example :=
-  @IMS03ConsumerAudit.actual_morrey_forward_phase_scalar_continuation
-
-/-- 逐字型检查（根 2）：两个 Morrey 盘的 image germ 相等在 regular interior 极限点处保持。 -/
-example :=
-  @IsMorreyDisk.image_germs_eq_of_regular_interior_limit
-
-/-- 逐字型检查：forward-phase seam 的 graph Cauchy data。 -/
-example :=
-  @IMS03ConsumerAudit.actual_morrey_forward_phase_graph_cauchy_data
-
-/-- 逐字型检查：forward-phase seam 的 conormal cancellation。 -/
-example :=
-  @IMS03ConsumerAudit.actual_morrey_forward_phase_conormal_cancellation
-
-/-- 逐字型检查：等面积两叶在 regular arc 上 conormal sum 为零（fold arc）。 -/
-example :=
-  @IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
-
-/-- 逐字型检查：conormal cancellation ⇒ graph side reversal。 -/
-example :=
-  @exists_graph_side_reversal_of_trace_conormal_cancellation
-
-/-- 逐字型检查：conormal cancellation ⇒ 固定 graph 的 frontier Cauchy data。 -/
-example :=
-  @exists_fixed_graph_frontier_cauchy_data_of_conormal_cancellation
-
-/-- 逐字型检查：同一 isothermal 坐标下 regular side 的 boundary Cauchy 零 germ。 -/
-example :=
-  @planar_boundary_cauchy_zero_germ_on_regular_side_in_same_isothermal_coordinates
-
-/-- 逐字型检查：两张映射的 common-projection inverse germs。 -/
-example :=
-  @exists_two_map_common_projection_inverse_germs
-
-/-- 逐字型检查：同 tangent range 时 chart height 的 value / fderiv 相等。 -/
-example :=
-  @chart_height_value_fderiv_eq_of_tangent_range_le
-
-/-- 原盘 `q` 的 trimmed 子盘 `affineSubdisk q 0 r` 与 alternate 盘 `aOrig` 在某一对内部点
-`(a, b)` 处取值相同、image germ 相等：scalar continuation 的 `yStar` 见证。 -/
 theorem forward_phase_image_germ_pair_C11
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -153,4 +95,4 @@ theorem forward_phase_image_germ_pair_C11
   obtain ⟨_, -, -, h2, h3, h4, h5⟩ := hI
   exact ⟨_, _, h2, h3, h4, h5⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

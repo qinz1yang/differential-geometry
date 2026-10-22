@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedExtensionTimeJets
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
@@ -26,7 +25,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private local instance errorJetFlowC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-
 
 theorem exists_pointed_metric_error_time_jets
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -84,4 +82,4 @@ theorem tensor_time_tower_derivWithin_Icc {r : ℕ}
 
 end ClosedWindow
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

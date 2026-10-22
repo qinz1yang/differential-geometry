@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDoma
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovedRegionBufferBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
 
-/-!
-# BCG07: the whole row on the enhanced boundary chain with an A4 output (S-BCG-ROWS3, G34)
-
-BCG07 (blueprint `thm:fibration-actual-retained-internal-torus-faces`, B:9471–9580) is the
-conjunction of the frozen targets F1–F5 of `TargetsBoundary-v3.1`, here on the enhanced chain `C`
-(A2 v3: `exists_boundaryGaf02ChainE_v3_BAUGD`) and an A4 output `(Bs, WF)` (v2 bases and the
-whole-fibre layer v2b; `Bs` and `WF` are explicit data). The pieces are the delivered theorems of
-O-F1 (F1), BIFACE (F2, F4a), S-BCG-ROWS (F4b, F4c, F4d, F5, F3).
-
-* **`BoundaryGaf02ChainE.bcg07_row_BGR`**: F1 ∧ F2 ∧ F3 ∧ F4a ∧ F4b ∧ F4c ∧ F4d ∧ F5 in this order;
-* **`BoundaryGaf02ChainE.bcg07_row_extras_BGR`**: the consequences used by BCF01 (the slim base
-  domain `D₃`: `X₃ ∩ f₃⁻¹(D₃) = M₁ ∩ X₃`, its relative frontier, F5z, the one base point of a cusp
-  front, the finiteness of `f₃(∂M₁ ∩ X₃)`, `∂M₁ ⊆ {D ≥ 35}` (no external boundary component
-  remains), and the relative closedness of the circle and slim base domains).
-
-Deviations from the frozen v3.1 text: `ZC.M₁` of the v1 interface `BoundaryInitialCoresSpec` is
-`C.toChain.M₁_BIFc` (the removed region of the ACTUAL zero domains and the cusp cores of the SAME
-chain); F3 is `Nonempty (BoundaryActualZeroDomains_BIFc C.toChain Bs)` (the v2 form of the frozen
-`Nonempty (BoundaryInitialCoresSpec C)`). Numerical premises (parameters only, discharged at the
-register layer): F1's six (`3βc ≤ β 2 < 1`, `0 ≤ γ ≤ 3/4`, `c₃ < 10⁻⁵`, `C_ρΛΔ < 10⁻⁶`),
-F3's `εr < 1/2` and `e ≤ 1/1000`, and E4's `r_∂` block with `θ < 1/100`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,9 +36,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **The base image of a closed set under a proper restriction is relatively closed**
-(generic): for `f` continuous on `U`, proper over `Bs = f(U)` and `M` closed, the set
-`f(M ∩ U)` is closed in the subspace `Bs`. -/
 theorem isClosed_relImage_of_proper_BGR {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
     {f : X → Y} {U : Set X} {Bs : Set Y} (hcont : ContinuousOn f U) (himg : f '' U = Bs)
     (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {M : Set X}
@@ -99,8 +73,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCG07, the whole row** (F1 ∧ F2 ∧ F3 ∧ F4a ∧ F4b ∧ F4c ∧ F4d ∧ F5) on the enhanced chain
-`C` and an A4 output `(Bs, WF)`. -/
 theorem bcg07_row_BGR (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ) (hγ34 : γ ≤ 3 / 4)
     (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
@@ -109,29 +81,21 @@ theorem bcg07_row_BGR (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ 
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) :
-    -- F1: the rim of every whole edge disk is ONE whole circle fibre
     (∀ y ∈ Bs.base 1, ∀ p ∈ Bs.fibre 1 y, C.toChain.heightRatio p = 4 * Δ →
       p ∈ Bs.source 0 ∧
         Bs.fibre 1 y ∩ {q | C.toChain.heightRatio q = 4 * Δ} =
           Bs.fibre 0 (C.toChain.stageMap 0 p)) ∧
-    -- F2 (Sat): cusp fronts are saturated for every stage projection
     (∀ (st : Fin 3) (i : Fin S.packet.cusp.count) (p q : W.Carrier),
       p ∈ C.toChain.cuspFront_BIF i → C.toChain.stageMap st q = C.toChain.stageMap st p →
         q ∈ C.toChain.cuspFront_BIF i) ∧
-    -- F3: the actual zero domains of `C.E`
     Nonempty (BoundaryActualZeroDomains_BIFc C.toChain Bs) ∧
-    -- F4a: `M₁` is compact
     IsCompact C.toChain.M₁_BIFc ∧
-    -- F4b: `M₁ ⊆ {D ≥ 35}`
     C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
-    -- F4c: the faces of `M₁`
     frontier C.toChain.M₁_BIFc =
       (⋃ k, C.toChain.actualZeroFace_BIFc k) ∪ ⋃ i, C.toChain.cuspFront_BIF i ∧
-    -- F4d: saturation of `M₁` on the circle and slim sources
     (∀ st : Fin 3, st ≠ 1 → C.toChain.M₁_BIFc ∩ Bs.source st =
       Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
         Bs.source st))) ∧
-    -- F5: a cusp front meeting `X₃` is ONE whole slim fibre
     (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront_BIF i ∩ Bs.source 2).Nonempty →
       ∃ y ∈ Bs.base 2, C.toChain.cuspFront_BIF i = Bs.fibre 2 y) :=
   ⟨C.wholeDiskBoundary_eq_wholeCircleFiber_OF1 h3βc hβ2 hγ hγ34 hc hC WF,
@@ -143,11 +107,6 @@ theorem bcg07_row_BGR (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ 
     C.M₁_saturated_unconditional_V2b_BGR WF hεr hrd hrd4 hrdc hprem hθ,
     C.cuspFront_eq_slimFibre_direct_V2b_BGR WF hrd hrd4 hrdc hprem hθ⟩
 
-/-- **BCG07, the complement used by BCF01** on the same data: the slim base domain
-`D₃ = f₃(M₁ ∩ X₃)` satisfies `X₃ ∩ f₃⁻¹(D₃) = M₁ ∩ X₃`, its relative frontier lies in
-`f₃(∂M₁ ∩ X₃)`, a zero face meeting `X₃` is ONE whole slim fibre (F5z), a cusp front meeting `X₃`
-has ONE base point, `f₃(∂M₁ ∩ X₃)` is finite, `∂M₁ ⊆ {D ≥ 35}`, and the base images
-`D_j = f_j(M₁ ∩ X_j)` (`j ≠ 1`) are relatively closed in `B_j`. -/
 theorem bcg07_row_extras_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

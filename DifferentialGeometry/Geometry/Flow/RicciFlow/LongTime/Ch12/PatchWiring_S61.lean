@@ -3,24 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TowerTransfer_
 
 set_option autoImplicit false
 
-/-! # CH12-S61 G1c: `persistentModelPatch_of_windows_S61` (frozen shape of `[FROZEN] CH12-S55` G3)
-
-`Ω := exhaustionSpaceTime_CX5 (B(m)) (t_{max(N₀ m, J_η)})`; at a point `(t, x) ∈ Ω' ≤ Ω` the window
-index `j` of `t` is fixed, the per-time lifts `hlift0` are taken at `s = t` (window `j`; and, at a
-junction `t = t_{j+1}`, window `j+1` as well, transferred to one common history by
-`lift_uniform_S55` and brought to one stage range by `survivorRestrict_S49`), and
-`patch_core_S61` finishes. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- window data: the window index `j` of `t` is the one of `exists_windows_S49`, with `a` above `t_{N'}`. -/
 theorem window_data_S61 {T : ℝ} (hT : 0 < T) (N' : ℕ) {t : ℝ} (htN : dyadicTime_CX5 T N' < t)
     (j : ℕ) (htj : dyadicTime_CX5 T j < t) (htj1 : t ≤ dyadicTime_CX5 T (j + 1)) {a₀ b₀ : ℝ}
     (ha₀ : a₀ < t) (hb₀ : t < b₀) :
@@ -47,7 +38,7 @@ theorem window_data_S61 {T : ℝ} (hT : 0 < T) (N' : ℕ) {t : ℝ} (htN : dyadi
   have h := hmono.lt_iff_lt.1 (((le_max_right _ _).trans ha0).trans_lt hk)
   omega
 
-theorem persistentModelPatch_of_windows_S61 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem persistentModelPatch_of_windows_S61 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (H : FiniteVolumeHyperbolicModel.{u}) {T start : ℝ} (hT : 0 < T) (hTs : T ≤ start)
     (α θ : ℝ → ℝ) (B : ℝ) (hB : 0 ≤ B) (hθ : ContDiff ℝ ∞ θ)
     (hθrange : ∀ s, θ s ∈ Icc (0 : ℝ) 1) (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0)
@@ -204,4 +195,4 @@ theorem persistentModelPatch_of_windows_S61 {P : OrientedThreeStage.{u}} {g : P.
           (le_max_right _ _) (min_le_right _ _) _ _ _ (φ₂ p))).trans
           (hheq₂ r (hw2 r.1 hr) hrs p hp)⟩)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -13,60 +13,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# Embedded piece systems
-
-Lane MD6 of `20261003-survey-p1-morse-decomposition.md`: the constructor of a torus presentation
-of a given compact carrier `W` from embedded pieces, layered as asked by review 8.
-
-`EmbeddedCutSystem W k` is the general input: finitely many compact connected smooth 3-manifolds
-`Piece j` modelled on `k.model`, smooth maps `map j : Piece j → W` with bijective differential
-whose images cover `W`, half collars of finitely many boundary tori of each piece exhausting its
-boundary, and a bijection from all these tori to the sides of seams and the external tori. Seam
-`c` is a signed collar of `W` in the interior of `W` reading the half collar of its left side for
-`s ≤ 0` and, through `matching c`, the half collar of its right side for `s ≥ 0`. The two sides of
-a seam may lie on the same piece: an old self-seam has two distinct ports. Near the external tori
-the maps are local diffeomorphisms (`external_local`). Two points of `Cut = Σ j, Piece j` with the
-same image are equal or lie over a seam torus (`overlap`, a comparison of `Σ`-points).
-
-From this weak overlap the exact fibres of the fold `Cut → W` follow (`fold_eq_fold`): a fibre is
-a point or the two sides of one seam over one torus point, so there are no triple overlaps. The
-proof runs the inverse function theorem at interior points
-(`isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective`) and uses that the seam tori have empty
-interior. `toTorusPresentation` is the torus presentation: the cut carrier is the `Σ` with the
-orientation pulled back along the fold, the gluing identifies the two side tori of every seam,
-the reconstruction is the fold on the quotient, the interior diffeomorphism is the bijective
-local diffeomorphism induced by the fold, the external collars of `W` are the fold of the
-external side collars, and `reversing` is proved from the tangent-space equality, the left side
-reading `seam ∘ reflection ∘ height` and the right side `seam ∘ height`. Disjointness of all seams
-and external collars comes from `fold_sideCollar_eq`.
-
-A `ProductCertificate` exhibits every piece as `Pₖ × S¹` with the piece collars equal to the base
-collars, and gives `toElementaryPresentation`. `EmbeddedPieceSystem W` is the product form of the
-plan (pieces `Pₖ × S¹` over planar bases mapped into `W`); `toCutSystem` replaces each product by
-the model `cutModelPiece k`, a regular sublevel set in `PlaneLift × S¹`, through the embedding of
-the base. It differs from the frozen text in three fields: in `overlap` the ill-typed alternative
-`j = j' ∧ q = q'` is replaced by the equality of `Σ`-points; `injective` is dropped, since it
-excludes self-seams and follows from `overlap` away from them; `external_boundary` is replaced by
-`external_local`, from which it follows, because the tree has no inverse function theorem at
-boundary points.
-
-Every torus presentation is a cut system (`TorusPresentation.cutSystem`, pieces the components),
-and the constructor gives it back: the external collars agree on the whole collar
-(`cutSystem_toTorusPresentation_external_collar`) and seams, matchings and owning pieces agree by
-definition. `productPieceSystem k` rebuilds `productPresentation k` as a one-piece system.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section InteriorInverse
 
@@ -234,13 +190,13 @@ theorem halfCollarModel_isInteriorPoint' {p : Torus × EuclideanHalfSpace 1}
     exact ⟨h2, h1⟩
   exact h3
 
-def clampHalf (s : ℝ) : EuclideanHalfSpace 1 := halfPoint (max s 0) (le_max_right s 0)
+def clampHalf (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
 
 theorem continuous_clampHalf : Continuous clampHalf :=
   Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
     (continuous_pi fun _ => continuous_id.max continuous_const)) _
 
-theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : clampHalf s = halfPoint s hs :=
+theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : clampHalf s = halfSpacePoint s hs :=
   (halfPoint_eq_self (clampHalf s) hs (max_eq_left hs).symm).symm
 
 theorem clampHalf_zero : clampHalf 0 = halfZero := clampHalf_of_nonneg le_rfl
@@ -288,9 +244,9 @@ structure EmbeddedCutSystem (W : CompactCarrier.{u}) (kind : CarrierModel) where
   seam : Fin seamCount → PartialDiffeomorph signedCollarModel W.model (Torus × ℝ) W.Carrier ∞
   seam_source : ∀ c, (seam c).source = signedCollarSource
   seam_neg : ∀ c (t : Torus) s (hs : s ≤ 0), -1 < s → seam c (t, s) =
-    map (side c true).1 (collar _ (side c true).2 (t, halfPoint (-s) (neg_nonneg.2 hs)))
+    map (side c true).1 (collar _ (side c true).2 (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
   seam_pos : ∀ c (t : Torus) s (hs : 0 ≤ s), s < 1 → seam c (t, s) =
-    map (side c false).1 (collar _ (side c false).2 (matching c t, halfPoint s hs))
+    map (side c false).1 (collar _ (side c false).2 (matching c t, halfSpacePoint s hs))
   seam_interior : ∀ c, (seam c).target ⊆ W.interior
   external_local : ∀ i (t : Torus), IsLocalDiffeomorphAt kind.model W.model ∞
     (map (externalSide i).1) (collar _ (externalSide i).2 (t, halfZero))
@@ -1031,7 +987,6 @@ def pairing : TorusPairing S.cutCarrier where
 
 end EmbeddedCutSystem
 
-
 namespace EmbeddedCutSystem
 
 variable {W : CompactCarrier.{u}} {k : CarrierModel} (S : EmbeddedCutSystem W k)
@@ -1266,12 +1221,12 @@ theorem exists_seamSide {c : Fin S.seamCount} {w : W.Carrier} (hw : w ∈ (S.sea
     exact (S.seam c).map_target hw
   have hw' : S.seam c y = w := (S.seam c).right_inv hw
   rcases le_total y.2 0 with h0 | h0
-  · refine ⟨true, (y.1, halfPoint (-y.2) (neg_nonneg.2 h0)), ?_, ?_⟩
+  · refine ⟨true, (y.1, halfSpacePoint (-y.2) (neg_nonneg.2 h0)), ?_, ?_⟩
     · change -y.2 < 1
       linarith [hy.1]
     · rw [S.fold_sideCollar, ← S.seam_neg c y.1 y.2 h0 hy.1]
       exact hw'.symm
-  · refine ⟨false, (S.matching c y.1, halfPoint y.2 h0), hy.2, ?_⟩
+  · refine ⟨false, (S.matching c y.1, halfSpacePoint y.2 h0), hy.2, ?_⟩
     rw [S.fold_sideCollar, ← S.seam_pos c y.1 y.2 h0 hy.2]
     exact hw'.symm
 
@@ -1338,7 +1293,6 @@ def toTorusPresentation : TorusPresentation W where
     exact ⟨_, (S.sideCollar_apply _ _).symm⟩
 
 end EmbeddedCutSystem
-
 
 namespace EmbeddedCutSystem
 
@@ -1482,7 +1436,6 @@ theorem toElementaryPresentation_toTorus (C : S.ProductCertificate) :
 
 end EmbeddedCutSystem
 
-
 structure EmbeddedPieceSystem (W : CompactCarrier.{u}) where
   count : ℕ
   count_pos : 0 < count
@@ -1505,10 +1458,10 @@ structure EmbeddedPieceSystem (W : CompactCarrier.{u}) where
   seam_source : ∀ c, (seam c).source = signedCollarSource
   seam_neg : ∀ c t s (hs : s ≤ 0), -1 < s → seam c (t, s) =
     map (side c true).1 ((base _).collar (side c true).2
-      (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)
+      (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)
   seam_pos : ∀ c t s (hs : 0 ≤ s), s < 1 → seam c (t, s) =
     map (side c false).1 ((base _).collar (side c false).2
-      ((matching c t).1, halfPoint s hs), (matching c t).2)
+      ((matching c t).1, halfSpacePoint s hs), (matching c t).2)
   seam_interior : ∀ c, (seam c).target ⊆ W.interior
   external_local : ∀ i (t : Torus), IsLocalDiffeomorphAt
     ((SurfaceModel.model (base (externalSide i).1).surface.kind).prod (𝓡 1)) W.model ∞
@@ -1963,10 +1916,10 @@ def cutSystem : EmbeddedCutSystem W T.cutCarrier.kind where
   seam := T.seam
   seam_source := T.seam_source
   seam_neg c t s hs h1 := (T.seam_negative c t s hs h1).trans (congrArg T.cutMap
-    (T.pieceCollar_sideEquiv (.inl c) (p := (t, halfPoint (-s) (neg_nonneg.2 hs)))
+    (T.pieceCollar_sideEquiv (.inl c) (p := (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
       (show -s < 1 by linarith)).symm)
   seam_pos c t s hs h1 := (T.seam_positive c t s hs h1).trans (congrArg T.cutMap
-    (T.pieceCollar_sideEquiv (.inr (.inl c)) (p := (T.pairing.matching c t, halfPoint s hs))
+    (T.pieceCollar_sideEquiv (.inr (.inl c)) (p := (T.pairing.matching c t, halfSpacePoint s hs))
       h1).symm)
   seam_interior := T.seam_interior
   external_local i t := by
@@ -2151,11 +2104,11 @@ def toPieceSystem : EmbeddedPieceSystem W where
   seam := E.toTorus.seam
   seam_source := E.toTorus.seam_source
   seam_neg c t s hs h1 := (E.toTorus.seam_negative c t s hs h1).trans
-    (E.pieceMap_collar (.inl c) (p := (t, halfPoint (-s) (neg_nonneg.2 hs)))
+    (E.pieceMap_collar (.inl c) (p := (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
       (show -s < 1 by linarith)).symm
   seam_pos c t s hs h1 := (E.toTorus.seam_positive c t s hs h1).trans
     (E.pieceMap_collar (.inr (.inl c))
-      (p := (E.toTorus.pairing.matching c t, halfPoint s hs)) h1).symm
+      (p := (E.toTorus.pairing.matching c t, halfSpacePoint s hs)) h1).symm
   seam_interior := E.toTorus.seam_interior
   external_local m t := E.isLocalDiffeomorphAt_pieceMap_external m t
   overlap j j' q q' h := by
@@ -2249,4 +2202,4 @@ theorem productPieceSystem_components_count (k : ℕ) (hk : k = 2 ∨ k = 3) :
     (productPieceSystem.{u} k hk).toElementaryPresentation.toTorus.components.count = 1 :=
   rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

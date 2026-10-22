@@ -4,27 +4,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CoresAssembly_
 
 set_option autoImplicit false
 
-/-! CH12-O27 G1 — **HPI04 thin cusp band** (`[FROZEN] CH12-O27` R1 v2 = `[FROZEN] CH12-O21 R1` + `hsmooth`).
-For one model datum with the S4 fields, cusp points of height in `[s0, s0 + L]` are eventually
-mapped to `w`-thin points of the normalized flow.  Proof: count-free S35/S40/S41 transfer
-(`hTrans_of_curv_O27`: curvature radius in `[c₀, √8]`, `vol ≤ 2 vol_H(y, 4)`) + S26 cusp window volume. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **HPI04 (R1 v2).**  Thin cusp band: for every `w > 0` there is a height `s0` such that for every
-band length `L ≥ 0`, eventually every cusp point of height in `[s0, s0 + L]` is mapped to a point
-whose normalized ball at its curvature radius `r` has volume `< w r³`. -/
 theorem hpi04_thin_barrier_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H) (start : ℝ)
     (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
     (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier)
@@ -128,4 +120,4 @@ theorem hpi04_thin_barrier_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
     _ < ENNReal.ofReal (w * r ^ 3) :=
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 hnum
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

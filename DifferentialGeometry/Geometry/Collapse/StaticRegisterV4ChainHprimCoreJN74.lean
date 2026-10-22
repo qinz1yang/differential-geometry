@@ -1,26 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesAssembleJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHprimJN74
 
-/-!
-# Draft 74, the endpoint primitives at `D_R`: the edge coordinate, the disks and `C₂`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G32 (suffix `_JN74`). On the stage geometry at `D_R`:
-
-* `edgeBlockProj_of_proj_JN74`: `ι(q₁ x) = π₂E(ψ⁻¹ x)` on the edge source of the rows;
-* `disk_eq_image_JN74`: the end disk is `ψ` of the chain's `{q₁ = ι c, T ≤ level}`;
-* `mem_cbase_iff_disk_JN74`: a point of the edge base is in `C₂` iff its disk meets `M₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,7 +32,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- **`ι(q₁ x) = π₂E(ψ⁻¹ x)` on the edge source of the rows.** -/
 theorem edgeBlockProj_of_proj_JN74
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -56,8 +45,6 @@ theorem edgeBlockProj_of_proj_JN74
   (S.closedStagesAt_OCL B hT hεr A zero).edge_ident.proj_eq
     ⟨x.1, (S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictParent_le _ x.2⟩
 
-/-- **A point over the good edge base below the level lies in the chain's edge source and region
-`X₂`** (`T ≤ 4Δ`). -/
 theorem edgeSource_of_fibre_JN74
     (c : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) {y : M.X}
     (hq : S.chain.toGaf02ChainE.cutQ_R74 1 y = (S.closedStagesAt_OCL B hT hεr A zero).ιedge c.1)
@@ -81,7 +68,6 @@ theorem edgeSource_of_fibre_JN74
     S.chain.toGaf02ChainE.mem_edgeSource_EFE R.two_le_Δ_EDP23 hR hyT
   exact ⟨hysrc, hyT, S.chain.mem_edgeRegion_of_source_JN74 hysrc hyT⟩
 
-/-- **The end disk is `ψ` of the chain's `{q₁ = ι c, T ≤ level}`.** -/
 theorem disk_eq_image_JN74
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -102,7 +88,6 @@ theorem disk_eq_image_JN74
     (S.closedStagesAt_OCL B hT hεr A zero).edge_height c
 
 variable {S B hT hεr A zero} in
-/-- **A point of the edge base lies in `C₂` iff its disk meets `M₂`.** -/
 theorem mem_cbase_iff_disk_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     {Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut} {c : Rw.edge.Base} :
@@ -138,7 +123,6 @@ theorem mem_cbase_iff_disk_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C
     rw [hzz, hz'c] at hzc
     exact hzc
 
-/-- **The edge coordinate on the good edge base**: `c ↦ ι c` into the block space. -/
 def edgeVal_JN74
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut) :
@@ -147,7 +131,6 @@ def edgeVal_JN74
   fun c => S.chain.toGaf02ChainE.edgeValB_EFE
     (TopologicalSpace.Opens.inclusion (S.edgeBaseOpen_le_JN74 B hT hεr) c)
 
-/-- **The edge coordinate is smooth.** -/
 theorem contMDiff_edgeVal_JN74
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut) :
@@ -158,7 +141,6 @@ theorem contMDiff_edgeVal_JN74
   exact (S.chain.toGaf02ChainE.contMDiff_edgeValB_EFE A).comp
     (contMDiff_inclusion (n := ∞) (S.edgeBaseOpen_le_JN74 B hT hεr))
 
-/-- **`ι(q₁ x) = π₂E(ψ⁻¹ x)`** for the edge coordinate. -/
 theorem edgeVal_proj_JN74
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)

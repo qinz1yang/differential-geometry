@@ -1,27 +1,17 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
-
-/-!
-# Solid vertices in relative terminal stages
-
-A solid product piece has one actual owned side. Its incident seam cannot be protected:
-incompressibility would inject the noncyclic torus group into its cyclic fundamental group.
-At an inner seam, terminality excludes an annulus host and filling distances zero and one
-on a pants host. The argument uses only actual local pieces and the protected seam ledger.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -120,7 +110,7 @@ theorem solid_incident_seam_not_injective
     simpa only [m, Equiv.symm_apply_apply] using hs t
   have hport : Function.Injective
       (FundamentalGroup.map ((T.pieceBoundaryTori i).boundaryMap m) (1, 1)) := by
-    apply GC.Topology.injective_inner_of_composite _ (T.pieceToCarrier i) (1, 1)
+    apply DifferentialGeometry.Topology.injective_inner_of_composite _ (T.pieceToCarrier i) (1, 1)
     rw [heq]
     exact hf (1, 1)
   exact (not_isCyclic_of_injective _ hport (indecomposableNoncyclic_torus (1, 1)).2)
@@ -141,4 +131,4 @@ theorem terminal_inner_solid_distance_ge_two (ht : σ.IsTerminal)
     fun h => (ht j b).1 ⟨hj, hk, by omega, h⟩
   omega
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

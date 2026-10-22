@@ -595,7 +595,6 @@ theorem exists_weakly_monotone_disks_tendsto_energy_in_embedding_neighborhood
     change (ψ₀ (2 / 3) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)
     rw [hψ2]
 
-
 end DifferentialGeometry.Geometry
 
 end

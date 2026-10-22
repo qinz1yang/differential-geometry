@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# Sectional curvature under a small C² metric error: upper bounds and pinching (F-a, general)
-
-Foundation F-a of the chapter 14 boundary rows (design D-FOUND, BDRY; WBD Adapter 2), general part.
-The tree already transfers LOWER sectional bounds from a reference metric `G` to a metric `g` whose
-`G`-covariant derivatives of `g - G` of orders `≤ 2` are at most `ε` at a point
-(`metricRm04StandardAt_lower_bound_on_range_of_small_metric_derivatives`,
-`Geometry/Curvature/SectionalPerturbation.lean`, constants `240` and `360`). This file adds the
-UPPER transfer (`metricRm04StandardAt_upper_bound_of_small_metric_derivatives`), the lower transfer
-to a NONPOSITIVE bound (`metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives`; the
-tree's lower transfer needs `0 ≤ c'`), and the two-sided pinching at the cusp value `-1/4`:
-`ε ≤ 1/4000` and `|R_G| ≤ 10` give `-1/2 ≤ sec_g ≤ -1/8`
-(`cusp_sectional_pinching_of_small_metric_derivatives`), in the forms consumed by
-`SectionalBoundedBelowAt` and by the negative-plane kernels of
-`BoundaryScale/CurvatureBuffers.lean`.
-All constants depend on nothing but the stated numbers.
--/
-
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
@@ -84,10 +66,6 @@ private theorem sectional_upper_bound_of_scalar_estimates
     _ ≤ -Rg := neg_le_neg
       ((sub_le_iff_le_add.mp herr).trans (add_le_add le_rfl hupper))
 
-/-- Upper transfer of sectional bounds (F-a.G1): if `Rm_G(u,v,v,u) ≤ -c·gram_G(u,v)` and the
-`G`-jets of `g - G` of orders `≤ 2` are at most `ε ≤ 1/2` at `x`, then
-`Rm_g(u,v,v,u) ≤ -c'·gram_g(u,v)` as soon as `ε (360 + K) + (1 + ε)² c' ≤ c`, where `K` bounds
-the Riemann operator of `G`. The mirror of the tree's lower transfer (whose budget has `4 c'`). -/
 theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (x : M) {ε K c c' : ℝ}
     (hε : ε ≤ 1 / 2) (hc' : 0 ≤ c')
@@ -165,9 +143,6 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
     -metricRm04StandardAt g x u v v u at h
   simpa only [neg_neg] using neg_le_neg h
 
-/-- Lower transfer to a nonpositive bound (F-a.G2): if `c·gram_G ≤ Rm_G(u,v,v,u)` and the
-`G`-jets of `g - G` of orders `≤ 2` are at most `ε ≤ 1/2` at `x`, then `c'·gram_g ≤ Rm_g(u,v,v,u)`
-for every `c' ≤ 0` with `c' (1 - 2ε) + ε (360 + K) ≤ c`. -/
 theorem metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (x : M) {ε K c c' : ℝ}
     (hε : ε ≤ 1 / 2) (hc' : c' ≤ 0)
@@ -250,10 +225,6 @@ theorem metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives
   have h3 := mul_le_mul_of_nonneg_right hbudget hP
   nlinarith only [h1, h2, h3, herr', hlo]
 
-/-- Pinching at the cusp value (F-a.G2, cusp numbers of BSA01 / WBD Adapter 2): if the reference
-metric has `Rm_G(u,v,v,u) = -¼·gram_G(u,v)` at `x`, its Riemann operator is bounded by `K ≤ 10`, and
-the `G`-jets of `g - G` of orders `≤ 2` are at most `ε ≤ 1/4000`, then `sec_g ≥ -1/2` and
-`Rm_g(u,v,v,u) ≤ -⅛·gram_g(u,v)` at `x`. -/
 theorem cusp_sectional_pinching_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (x : M) {ε K : ℝ}
     (hε : ε ≤ 1 / 4000) (hK : K ≤ 10)

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -289,7 +289,6 @@ theorem exists_hamilton_test_jets_in_fixed_bundle
     simp only [hv, Wt, e, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
       ContinuousLinearEquiv.symm_apply_apply, hiso]
 
-
 theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S)
@@ -418,4 +417,4 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
     rw [((hWt v).hasDerivAt hJnhds).deriv]
     exact add_sub_cancel_left _ _
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

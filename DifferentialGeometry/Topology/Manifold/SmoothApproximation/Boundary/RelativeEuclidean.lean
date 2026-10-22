@@ -5,24 +5,6 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# Relative smooth approximation of normed-space-valued maps on a manifold with boundary
-
-`exists_smooth_seq_rel_chart_tendsto_normedSpace`: let `A` be a compact Hausdorff manifold whose
-model may have boundary, `u : A → F` a `C^k` map into a finite-dimensional normed space which is
-already smooth on an open `O`, and `O'` an open neighbourhood of `∂A` with `closure O' ⊆ O`.
-Then there are smooth maps `us j` with `us j = u` on `O'` (exactly, for every `j`), `us j → u`
-uniformly, and in every extended chart the coordinate expressions converge in `C^k` on every
-compact subset of the chart target that lies in the interior of the model range.
-
-Route: a smooth cutoff splits `u = u₀ + u₁` with `u₀` smooth and `u₁` of class `C^k` supported in
-a compact subset `C₁` of `int A` away from `O'`; a Whitney embedding `e` of `A` (boundary allowed),
-a smooth retraction near `e '' C₁` (`exists_smooth_retraction_near_interior_compact`) and a
-cutoff extend `u₁` to a compactly supported `C^k` map `G` on `ℝ^N` with `u₁ = G ∘ e`; one
-mollification supported away from `e '' closure O'` gives `g j → G`, and `us j = u₀ + g j ∘ e`.
-Hence `us j - u = (g j - G) ∘ e` everywhere.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +16,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-/-- `C^p` convergence on `K` only depends on the differences `Φ j - Φinf`. -/
 theorem mapCPConvergenceOn_of_sub_eq {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {K : Set E} {p : ℕ}
     {Φ Ψ : ℕ → E → F} {Φinf Ψinf : E → F} (h : MapCPConvergenceOn K p Ψ Ψinf)
@@ -53,7 +34,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {A : Type*} [TopologicalSpace A] [ChartedSpace H A] [IsManifold I ∞ A]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ A] in
-/-- The part of an extended chart target lying in the interior of the model range is open. -/
 theorem isOpen_extChartAt_target_inter_interior (p : A) :
     IsOpen ((extChartAt I p).target ∩ interior (range I)) := by
   have hset : (extChartAt I p).target ∩ interior (range I) =
@@ -70,10 +50,6 @@ theorem isOpen_extChartAt_target_inter_interior (p : A) :
 
 variable [T2Space A] [CompactSpace A]
 
-/-- **Relative smooth approximation (normed-space values, boundary allowed).** A `C^k` map
-`u : A → F` that is smooth on an open `O ⊇ closure O'`, `O' ⊇ ∂A` open, is the uniform limit of
-smooth maps equal to `u` on `O'`, whose coordinate expressions converge in `C^k` on compact subsets
-of chart targets inside the interior of the model range. -/
 theorem exists_smooth_seq_rel_chart_tendsto_normedSpace
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (k : ℕ) {u : A → F} (hu : ContMDiff I 𝓘(ℝ, F) k u)
@@ -124,7 +100,7 @@ theorem exists_smooth_seq_rel_chart_tendsto_normedSpace
     rw [I.isInteriorPoint_iff_not_isBoundaryPoint]
     exact fun hb => hC₁O₂ x (hO'O₂' (hbO' hb)) hx
   rcases (tsupport u₁).eq_empty_or_nonempty with hempty | hne
-  · -- `u₁ = 0`, so `u = u₀` is already smooth
+  ·
     have hu₁0 : ∀ x, u₁ x = 0 := fun x =>
       image_eq_zero_of_notMem_tsupport (by rw [hempty]; exact notMem_empty x)
     have huu₀ : u = u₀ := funext fun x => by rw [← hsum x, hu₁0 x, add_zero]

@@ -127,7 +127,6 @@ theorem isOpen_setOf_regular_values [IsManifold I 1 M] {f : M → ℝ}
   · intro ha x hfx hx
     exact ha ⟨x, hx, hfx⟩
 
-
 theorem IsNondegenerateCriticalPointAt.isolated [FiniteDimensional ℝ E] [IsManifold I 2 M]
     {f : M → ℝ} {p : M} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f p)
     (hnd : IsNondegenerateCriticalPointAt I f p) :

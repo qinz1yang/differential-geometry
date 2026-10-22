@@ -6,7 +6,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev FullMetricE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev FullMetricIC := (𝓡 2).prod 𝓘(ℝ)
 
@@ -91,4 +91,4 @@ theorem finiteCapFullWitnessMetric_inverse_inner :
   rw [finiteCapFullWitnessMetric_eq]
   exact pullbackCross_inverse_inner w.data.outMetric D q v z
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

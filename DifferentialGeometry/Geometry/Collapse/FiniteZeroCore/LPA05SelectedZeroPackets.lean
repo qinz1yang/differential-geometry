@@ -3,39 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05ModelMetric
 import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 
-/-!
-# LPA05 (row): the selected zero packets keep all their witnesses
-
-Frozen blueprint master207A, LPA05 (A:30548): "Use LPA04's single assignment and tail. At every
-center fix ONCE one LPA02 witness with `r(p) = s(p) ρ(p)`, `s(p) ∈ [T, V]`. LC80 then produces its
-finite disjoint zero-ball family, tenth-radius cover, prescribed annular adapted coordinates and
-same-model at-most-one-end conclusions. [...] its open distance balls retain LC61's smooth
-identifications. No continuity of the chosen pointwise witnesses is required."
-
-`lpa05_selected_zero_packets_with_witnesses`: LCP04's constants (aligned form,
-`exists_selected_zero_packets_of_aligned_metric`) and LC73's (`selected_center_adapted_coordinate_of_original_buffer`)
-are fixed after `β 1 < ζ < 1` (the reordered chain's step 12); then `T ≥ 20 Λ'`, `e`, LPA01's
-standing data, and LPA02's `V` LAST. On one tail, for EVERY continuous positive scale `ρ` below
-LPA01's bound `2 r_p(w')` (in particular the tail's OWN modified scale, chosen after the tail), the
-witnesses of LPA02 are fixed ONCE at every point (`choose`, no continuity), and ONE LC64 selection
-carries:
-* an LC87 zero-model family `ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V` (radii
-  `s(p) ρ(p) ∈ [Tρ, Vρ]`, disjoint balls meeting the zero stratum, tenth-radius cover, Kleiner–Lott
-  `δ`-maps, the ORIGINAL LC67 radial functions, LC61's ball identifications `B(c, ρ' r_c) ≃ N_c`,
-  and at most one end of every model);
-* the models: `N_b` is the SMOOTH model `Ns` of LPA02 with the metric of the `C^{K-1}` limit
-  pulled back (`homeomorphComapMetric`): proper, with its cone `(C_b, o_b)` (proper, radial cone
-  data, Kleiner–Lott maps from every blow-down) and ISOMETRIC to a complete connected nonnegatively
-  curved `C^{K-1}` Riemannian three-manifold;
-* at every centre: the original buffer, LC66's shell splitting, X82's original radial coordinate,
-  LC73's prescribed annular adapted coordinate from the SAME radial function at every shell point
-  and every `λ ≥ Λ'`, and LPA06's LC31 cutoffs (one `L`, supports strictly inside the selected
-  balls, pairwise disjoint supports).
-
-The sublevel types (LFR54) are not part of this statement: the LFR54 classification is not
-available (state-LPA02.md, G3).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -54,7 +21,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -62,14 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA05 (row).** After `β 1 < ζ < 1`: constants `ε, δ', Λ'`; then for `T ≥ 20 Λ'`,
-`0 < e < 1/40` and LPA01's standing data (`10 ≤ K`) there are `V ≥ T` (last), one cone error
-`δ < δ'` and a tail on which, for EVERY continuous positive scale `ρ ≤ 2 r_p(w')`, the LPA02
-witnesses fixed once at every point give one LC87 zero-model family at `ρ` (models: the smooth
-LPA02 models with the pulled-back limit metric, isometric to complete nonnegative `C^{K-1}`
-manifolds) with, at every selected centre, the original buffer, LC66's shell splitting, X82's
-original radial coordinate, LC73's adapted coordinates from the SAME radial function, and LPA06's
-zero cutoffs with pairwise disjoint supports. -/
 theorem lpa05_selected_zero_packets_with_witnesses
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -261,7 +220,6 @@ theorem lpa05_selected_zero_packets_with_witnesses
   have hη := fun p => (hhKLRest p).1
   have hhηRest := fun p => (hhKLRest p).2
   have hball := hhηRest
-  -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
   have hlower : ∀ p, T * ρ p ≤ r p := fun p => mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -281,12 +239,10 @@ theorem lpa05_selected_zero_packets_with_witnesses
       rfl
     rw [heq]
     exact h
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
-  -- LCP04 (aligned) on ONE selection
   obtain ⟨J, hfin, hdisj, hmeet, -, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
@@ -295,7 +251,6 @@ theorem lpa05_selected_zero_packets_with_witnesses
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right (min_le_left _ _)
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
-  -- LPA06's zero cutoffs on the same selection
   obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1) (fun j _ => (hO j).1)

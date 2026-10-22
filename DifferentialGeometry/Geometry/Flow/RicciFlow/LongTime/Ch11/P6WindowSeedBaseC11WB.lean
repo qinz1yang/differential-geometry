@@ -1,72 +1,25 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedCenterProducerC11PT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallSeedClosureLocalC11SC2
 
-/-!
-# WindowSeed base case：双尺度 closure + first-failure（O-CH11-WSBASE，后缀 `_C11WB`）
-
-PICKT1 真缺口 `PickedCenterWindowSeed_C11PT`（`P6PickedCenterProducerC11PT.lean:103`）：driver 中心区域点 `x`
-（slice 时刻 `v`、`x ∈ B_v(tr x₁, Dc/√R_n)`）在公共窗 `[v − θ/R_n, v]` 上 `d_{v′}(O, x) ≤ dσ + L/√R_n`。
-SEEDCL2 G3 判中心尺度实例 = 路线 (i) 的归纳步（输入 slice 界 `R(v, ·) ≤ ΛR_n` = 正在追求的 BCBD），R-C11-18 Q4(a)
-确认路线 (i) OPEN。
-
-## G0：first-failure 的精确形（与 SEEDCL2 内部 first-exit 同构）
-固定 slice 数据 `(j′, v, x₁, tr, x)`，`v* := inf{s : ∀ r ∈ [s, v], d_r(O, x) ≤ dσ + Lc/√R_n}`
-（= `seed_closure_firstExit_stopped_C11SC2` 的停止时刻）。`[v*, v]` 上可用：hgood 时间分量
-`|∂ₜR(·, x)| ≤ Ctime R²`（`R > Cg R_n`）、空间分量 witness / 梯度、K0 seed、HI；要导出：drift `≲ (L − Lc)/√R_n`。
-**关键观察**：SEEDCL2 两核里 slice 界只在 `x` 点被用（G3 example 的 `hslice x hx`），且对窗口尺度 `q` 泛型。
-
-## G1（PROVED，无 binder）
-* `ObservedHistory.windowSeed_pointAnchor_C11WB`：逐点 anchor `R(v, x) ≤ Λq` ⇒
-  窗 `[v − β/q, v]` closure。
-* `pickedCenterWindowSeed_twoScale_C11WB`（主定理）：`q_x := max(R_n, R(v, x)/Λ)` ⇒ anchor 恒真 ⇒ 区域内**每个**
-  `x` 在点自身窗 `[v − θ/q_x, v]` 上 closure；低点（`R(v, x) ≤ ΛR_n`）即整个公共窗。
-* `pickedCenterWindowSeed_ceilCyl_C11WB` / `pickedCenterWindowSeed_guardKX_C11WB`：KSWEXIT guard
-  `2·Ctime·max(R(t, z), q)·(t − v) ≤ 1` 的 seed localization（`Λ R_n ≤ q`、`θ = 1/(2 Ctime Λ)`）。
-* consumer `pickedCenterFootprint_twoScale_C11WB`：κ 宏观 footprint 在点自身窗上 ⇐ closure + `hdσ`，
-  **无端点 Ricci**。
-## G1 合同（PROVISIONAL[base]）
-`WindowSeedBase_C11WB` = 双尺度定理没付的那块（高点 `R(v, x) > ΛR_n`、`v′ ∈ [v − θ/R_n, v − θ/q_x)`）；
-`pickedCenterWindowSeed_of_base_C11WB`：`PickedCenterWindowSeed_C11PT` ⇐ 双尺度 + base。
-## G2（条件定理 PROVED；缺口 BLOCKED）
-`windowSeedBase_of_firstFailure_C11WB`：base ⇐ `hceil`（first-failure guarded worldline ceiling：
-`x` 仍 Good 时
-`R(s, x) ≤ Λ_L R_n`，`Λ_L ~ L²/θ²` 可任意大）。`hceil` 不可局部推出——**Bryant-tip 情景**：`R(·, x) ≡ M ≫ L²R_n`
-（steady-soliton cap 尖端）与 hgood / ODE / 梯度 / witness 全部相容，8.3(b) drift `~ θ√M/R_n ≫ L/√R_n`；
-排除它 = 中心尺度 BCBD（T1）⇒ 循环；路线 (i) 是 `T1(σ₁) ⇐ T1(σ₁ − θ)` 的无穷后退。repair target = 路线 (ii)：
-KSWEXIT guarded ShortSLT 只在 guard 后缀消费 U 数据，seed localization 由本文件 guardKX / pointAnchor 付，公共窗
-base 退役（不再需要 `PickedCenterWindowSeed_C11PT` 全形）。
-
-非循环：只 import PICKT1 G2 合同文件与 SEEDCL2；无 hstop / hstopE / hstopX / hstayΩ、无 `DerivativeBoundBefore`、
-无 `qcan`、无 hpick / `PickedBallTop_C11PB`、无 hUVC M4 链 / hclosG / hscalU / CanonicalLateCore / hspine。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section PointAnchor
 
-/-- **point-anchor 窗口 seed closure（`_C11WB`，PROVED，无 binder）**：SEEDCL2 两条核
-（`seed_closure_firstExit_stopped_C11SC2` + `windowScal_of_pickedTop_local_C11SC2`）的逐点形。
-窗口尺度 `q` 泛型（`R ≤ q`、`Cg·R ≤ Λq`、`Ctime′ Λ β ≤ 1/2`）；**anchor 只在 `x` 一点**：`R(v, x) ≤ Λq`
-（不要 hpick 整球——SEEDCL2 G3 的 `hslice` 只在 `x` 处被用，球心取 `x` 自身、`Rad := 1`）；ExitGuard 也只在 `x`：
-`d_v(O, x) ≤ dσ + (Lc/2)/√R`。结论：`v′ ∈ [v − β/q, v]`（slab `j` 内）⇒ `d_{v′}(O, x) ≤ dσ + L/√R`。
-first-failure 结构（= 本车道 G0 的 `v*`）在核内部：`v* := inf{s : ∀ r ∈ [s, v], d_r(O, x) ≤ dσ + Lc/√R}`，
-`[v*, v]` 上 `x` Good ⇒ hgood 时间分量给 worldline ceiling（`R(·, x) ≤ 2Λq`，导数只在 `R > Λq`）、
-空间分量给 `B_s(x, ρ/√(2Λq))` 上 `R ≤ 6Λq` ⇒ 8.3(b) 端点 Ricci ⇒ drift 吃进 `L − Lc` 余量 ⇒ `v*` 推不上去。 -/
 theorem ObservedHistory.windowSeed_pointAnchor_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -160,9 +113,6 @@ end PointAnchor
 
 section TwoScale
 
-/-- **slice 时刻区域点的 seed 距离（`_C11WB`，PROVED：hdistQC + 三角不等式）**：PICKSEL
-`seedDist_slice_P6PS` 的单 history 副本（PICKSEL 未入 SNAP，不 import）。`hdl`（T1 壳 `hdistQC` 在固定
-`n` 处的体，traced 点余量 `L/4`）+ `x ∈ B_v(tr x₁, Dc/√R_n)` ⇒ `d_v(O, x) ≤ dσ + (L/4 + Dc)/√R_n`。 -/
 theorem seedDist_slice_C11WB (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
@@ -248,23 +198,11 @@ theorem seedDist_slice_C11WB (K : RetainedCoreHistory.{u})
           ENNReal.ofReal ((L / 4 + Dc) / Real.sqrt Rn) := by
         rw [add_assoc, ← ENNReal.ofReal_add ha0 hb0, ← add_div]
 
-/-- **双尺度窗口 seed closure（`_C11WB`，G1 主定理，PROVED，无 binder）**。driver 中心区域（PICKT1
-`PickedCenterWindowSeed_C11PT` 的同一量词前缀：slice 时刻 `v ∈ [σ − Tc/R_n, σ]`、`x₁ ∈ B_σ(y, Dw/√R_n)` 的 trace
-`tr`、`x ∈ B_v(tr x₁, Dc/√R_n)`）里**每个** `x`，取**点自身窗口尺度** `q_x := max(R_n, R(v, x)/Λ)`：
-窗口 `v′ ∈ (time j′⁻, v)`、`v − θ/q_x ≤ v′` ⇒ `d_{v′}(O j′, x) ≤ dσ + L/√R_n`（无曲率阈值）。
-* 低点 `R(v, x) ≤ Λ R_n`：`q_x = R_n`，即**公共窗** `[v − θ/R_n, v]`——SEEDCL2 G3 的 `hslice` 在这里就是分支条件
-  本身（只在 `x` 点用），不循环；
-* 高点 `R(v, x) > Λ R_n`：`q_x = R(v, x)/Λ`，窗口 `θΛ/R(v, x)`（点自身尺度，路线 (ii) 的窗口形）。
-anchor `R(v, x) ≤ Λ q_x` 恒真 ⇒ 不要任何 slice 曲率界 / hpick / BCBD。输入：selection hgood（区域 `L/√R_n`、阈值
-`Cg R_n`）+ K0 seed + HI `hpin` + `hdl`（= T1 `hdistQC`，`L/4` 余量）+ 算术（`Cg ≤ Λ`、`Ctime′ Λ θ ≤ 1/2`、
-`L/4 + Dc ≤ Lc/2`、`Lc + 2ρ/√(2Λ) ≤ L`、`2 + 16√K(C) θ ≤ Lc`、`Tc + θ ≤ L²`）+ 时间域。
-**无** hstop / hstopE / hstopX / hstayΩ、无 `DerivativeBoundBefore`、无 `qcan`、
-无 hpick / `PickedBallTop_C11PB`。 -/
 theorem pickedCenterWindowSeed_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -388,15 +326,11 @@ end TwoScale
 
 section CeilCyl
 
-/-- **ceiling 柱形接口（`_C11WB`，PROVED，无 binder；KSWEXIT `TopCeilCyl_C11KX` 的 localization 用）**：
-双尺度定理的推论。区域点 `x` 若 slice 时刻 `R(v, x) ≤ M`、`Λ R_n ≤ M`，则在深度 `θΛ/M` 的窗口
-`[v − θΛ/M, v]` 上 `d_{v′}(O j′, x) ≤ dσ + L/√R_n`（`q_x ≤ M/Λ` ⇒ `θ/q_x ≥ θΛ/M`）。即"已知 top ceiling `M`
-的局部柱（深度 `c/M`，`c ≤ θΛ`）"上的窗口 seed closure 逐点付清——不要 hpick 整球，只要 `x` 点的 ceiling。 -/
 theorem pickedCenterWindowSeed_ceilCyl_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -479,10 +413,6 @@ end CeilCyl
 
 section BaseContract
 
-/-- **base 合同（`_C11WB`，PROVISIONAL[合同]；本身 BLOCKED，repair target 见 G2 docstring）**：
-`PickedCenterWindowSeed_C11PT` 里双尺度定理**没有**付的那一块——区域点 `x`、窗口时刻 `v′` 在公共窗内
-（`v − θ/R_n ≤ v′`）但**早于点自身窗** `v′ < v − θ/q_x`（`q_x = max(R_n, R(v, x)/Λ)`；只在高点
-`R(v, x) > Λ R_n` 时非空）、`R(v′, x) > qthr` ⇒ `d_{v′}(O j′, x) ≤ D`。 -/
 def WindowSeedBase_C11WB (Dw Dc Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreHistory.{u})
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (y : (K.toHistory.stageAt σ).Carrier)
     (O : ∀ j' : Fin K.eventCount, (K.stage j'.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
@@ -499,7 +429,6 @@ def WindowSeedBase_C11WB (Dw Dc Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreHistory
     qthr < (K.toHistory.event j').incoming.flow.scalar v' x →
     riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v') (O j') x ≤ D
 
-/-- **inhabitant（`_C11WB`）**：`Dc = 0` 时区域球空，base 合同平凡成立。 -/
 theorem windowSeedBase_zero_C11WB (Dw Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreHistory.{u})
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (y : (K.toHistory.stageAt σ).Carrier)
     (O : ∀ j' : Fin K.eventCount, (K.stage j'.castSucc).Carrier) (D : ℝ≥0∞) :
@@ -511,15 +440,11 @@ theorem windowSeedBase_zero_C11WB (Dw Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreH
   rw [zero_div, ENNReal.ofReal_zero] at hx'
   exact ENNReal.not_lt_zero hx'
 
-/-- **G1 归约（`_C11WB`，PROVISIONAL[`WindowSeedBase_C11WB`]）**：PICKT1 真缺口
-`PickedCenterWindowSeed_C11PT`（`D = dσ + L/√R_n`）⇐ 双尺度定理（PROVED）+ base 合同。证明 = 按
-`v − θ/q_x ≤ v′` 分支：是 ⇒ `pickedCenterWindowSeed_twoScale_C11WB`；否 ⇒ `hbase`。
-低点（`R(v, x) ≤ Λ R_n`）整个公共窗都走第一支，base 只在高点的 `[v − θ/R_n, v − θ/q_x)` 上被调用。 -/
 theorem pickedCenterWindowSeed_of_base_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -585,32 +510,11 @@ end BaseContract
 
 section FirstFailure
 
-/-- **G2：base ⇐ first-failure guarded worldline ceiling（`_C11WB`，PROVED 条件形；`hceil` 本身 BLOCKED）**。
-first-failure：对高点 `x`（`Λ R_n < R(v, x)`）在公共窗 `[v − θ/R_n, v]` 上跑核内 stopped first-exit，
-`v* := inf{s : ∀ r ∈ [s, v], d_r(O, x) ≤ dσ + Lc/√R_n}`；`[v*, v]` 上 `x` Good ⇒ hgood 空间分量 + 局部传播把
-`x` 点的标量界变成球界 `B_s(x, 1/√(C R_n))` 上 `R ≤ C R_n`（`windowScal_of_pickedTop_local_C11SC2` 以 `s` 自身为
-anchor、`β = 0`），8.3(b) drift `≲ 16√K(C)·θ/√R_n ≤ Lc/√R_n` ⇒ `v*` 不在窗内 ⇒ closure。**在 `v*` 处缺的唯一一样**
-= `hceil`：**x 仍 Good 的时刻 `s` 上 `R(s, x) ≤ Λ_L R_n`**（first-failure guarded worldline ceiling）。
-`Λ_L` 只受
-`6Λ_L ≤ C`、`2 + 16√K(C) θ ≤ Lc` 约束 ⇒ 可取 `Λ_L ~ c·Lc²/θ²`（`L → ∞` 时任意大），比 lead 原写的 (b)
-（全球 slice 界、固定 `Λ` 且 `Ctime Λ θ ≤ 1/2`）弱得多；但在 `s = v` 处它仍含 slice 界 `R(v, x) ≤ Λ_L R_n`。
-
-**为何 `hceil` 不能由局部结构推出（Bryant-tip 情景，R-C11-18/19 用）**：在 `[v*, v]` 上可用的全部局部数据——
-hgood 时间分量 `|∂ₜR(·, x)| ≤ Ctime R²`（只在 `R > Cg R_n`）、空间分量 witness / `|∇R| ≤ C₂ R^{3/2}`、K0 seed、HI——
-都与 `R(r, x) ≡ M`（`M ≫ L² R_n/θ²`，整个公共窗）相容：ODE 只把 `1/R` 的 Lipschitz 常数限为 `Ctime`，不给下降；
-witness 是 ε-cap（steady soliton 尖端在固定点上 `R` 不随时间变），梯度界只在 `d ≲ 1/(C₂√(Cg R_n))` 内传播，
-够不到区域半径 `Dc/√R_n`。此时 8.3(b) 给的 backward drift 速率 `~ √M`（cap 尖端径向 Ricci 积分 `~ √M`，
-实际可达），在公共窗上累计 `~ θ√M/R_n ≫ L/√R_n` ⇒ closure 真的失败。排除该情景 = "距 `tr x₁`（`R ≤ A R_n`）
-`Dc/√R_n` 之内没有 `R ≫ L² R_n` 的点" = 中心尺度 BCBD（Perelman 12.1 Step 2 / T1 结论）⇒ 循环。
-用 T1 在较早 slice 付 `hceil` 是路线 (i)：T1(σ₁) 的 U 数据要 T1(σ₁ − θ) ⇒ 无穷后退，base 只能来自
-per-slice 局部化的 T1 + slice 时刻 first-failure（取最早失败 slice，KSW 把 `Λ_L` 改进到 `QB·A ≪ Λ_L` 再用连续性），
-而 hgood 时间域 `[σ − L²/R_n, σ]` 的底部没有起点 ⇒ OPEN。**repair target**：不付 `hceil`，改由 KSWEXIT guarded
-ShortSLT 只在 ceiling 柱上消费 U 数据（`pickedCenterWindowSeed_ceilCyl_C11WB` 逐点付清），公共窗 base 退役（路线 (ii)）。 -/
 theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -689,7 +593,6 @@ theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
   have hLcL : Lc / Real.sqrt Rn ≤ L / Real.sqrt Rn := by
     have : 0 ≤ 2 * (localPropagationRadius C2' / Real.sqrt (2 * ΛL)) := by positivity
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
-  -- 高点：`v′ < v − θ/q_x` 且 `v − θ/R_n ≤ v′` ⇒ `q_x > R_n` ⇒ `Λ R_n < R(v, x)`
   have hhigh : Λ * Rn < (K.toHistory.event j').incoming.flow.scalar v x := by
     have hq : Rn < max Rn ((K.toHistory.event j').incoming.flow.scalar v x / Λ) := by
       by_contra hne
@@ -769,14 +672,11 @@ theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
   rw [hO j' h1 h2]
   exact hcl.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLcL))
 
-/-- **consumer（`_C11WB`）：G2 ∘ G1**——first-failure guarded ceiling `hceil` ⇒ PICKT1 真缺口
-`PickedCenterWindowSeed_C11PT`（`D = dσ + L/√R_n`）。双尺度部分用 `Λ`（`Ctime Λ θ ≤ 1/2`）、`hceil` 部分用 `Λ_L`
-（可 `~ L²`）；两组常数各自独立。 -/
 theorem pickedCenterWindowSeed_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -857,16 +757,11 @@ end FirstFailure
 
 section GuardForm
 
-/-- **KSWEXIT guard 形接口（`_C11WB`，PROVED，无 binder）**：KSWEXIT 的逐点 guard
-`2·Ctime·max(R(v, x), q)·(v − v′) ≤ 1`（top 时刻 = slice 时刻 `v`；`GuardKX_C11KX`，不 import，内联同式）+
-`Λ R_n ≤ q` + `1 ≤ 2·Ctime·Λ·θ`（与 `Ctime Λ θ ≤ 1/2` 合起来即 `θ = 1/(2 Ctime Λ)`）⇒ 区域点 `x` 在 `v′` 处
-`d_{v′}(O j′, x) ≤ dσ + L/√R_n`。= `pickedCenterWindowSeed_ceilCyl_C11WB` 取 `M := max(R(v, x), q)`。
-分工（与 KSWEXIT 22:5x 对齐）：GuardKX 的 seed localization 由本定理 / `windowSeed_pointAnchor_C11WB` 付。 -/
 theorem pickedCenterWindowSeed_guardKX_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -956,15 +851,11 @@ end GuardForm
 
 section Footprint
 
-/-- **consumer（`_C11WB`，PROVED）：κ 宏观 footprint ⇐ 双尺度 closure + top gate `hdσ`，无端点 Ricci**。
-PICKSEL `pickedCenterFootprint_P6PS` 的 footprint `d_τ(O, x) < A·r` 原本经 I.8.3(b) + 端点 Ricci `hRic`
-（OPEN owner DIST）得到；在点自身窗口 `τ ∈ [v − θ/q_x, v]` 上（路线 (ii) / KSWEXIT guard 后缀 ⊆ 此窗），
-双尺度定理直接给 `d_τ(O, x) ≤ dσ + L/√R_n < dσ + (L+1)/√R_n ≤ A·r`——`hRic` 在 guard 集上退役。 -/
 theorem pickedCenterFootprint_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -1048,4 +939,4 @@ theorem pickedCenterFootprint_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
 
 end Footprint
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

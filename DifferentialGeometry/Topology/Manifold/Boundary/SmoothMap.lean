@@ -44,18 +44,15 @@ theorem contMDiffWithinAt_boundary_iff {k : ℕ∞ω} (hk : k ≤ ∞)
       exact extChartAt_boundary_eq_proj (f x) (f y) hy
     · exact extChartAt_boundary_eq_proj (f x) (f x) (mem_chart_source _ _)
 
-
 theorem contMDiffAt_boundary_iff {k : ℕ∞ω} (hk : k ≤ ∞)
     {f : X → BoundaryManifold I M} {x : X} :
     ContMDiffAt J hI.boundaryI k f x ↔ ContMDiffAt J I k (fun y => (f y : M)) x :=
   contMDiffWithinAt_boundary_iff hk
 
-
 theorem contMDiffOn_boundary_iff {k : ℕ∞ω} (hk : k ≤ ∞)
     {f : X → BoundaryManifold I M} {s : Set X} :
     ContMDiffOn J hI.boundaryI k f s ↔ ContMDiffOn J I k (fun y => (f y : M)) s := by
   exact forall₂_congr fun _ _ => contMDiffWithinAt_boundary_iff hk
-
 
 theorem contMDiff_boundary_iff {k : ℕ∞ω} (hk : k ≤ ∞)
     {f : X → BoundaryManifold I M} :

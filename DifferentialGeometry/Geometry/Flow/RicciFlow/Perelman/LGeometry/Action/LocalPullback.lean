@@ -11,7 +11,7 @@ noncomputable section
 open Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -160,14 +160,14 @@ theorem exists_contMDiff_curve_lift_preserving_action
     rw [lLength_squareRootReparametrization_localPullback S p hp T hbs, hcomp]
 
 end Perelman
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 noncomputable section
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} {F : Type*} {H : Type*} {G : Type*} {M : Type*} {N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -213,6 +213,6 @@ theorem lRegularizedLagrangian_ae_eq_of_metric_eqOn_localPullback
       simp only [lRegularizedLagrangian]
       rw [heq.self_of_nhds, hvel]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

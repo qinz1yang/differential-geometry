@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Int
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -221,4 +221,4 @@ theorem lRegularizedAction_second_variation_moving_endpoints
     2 * ((1 / 2 : ℝ) * (B b - B a - ∫ s in a..b, J s)) + A b - A a
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

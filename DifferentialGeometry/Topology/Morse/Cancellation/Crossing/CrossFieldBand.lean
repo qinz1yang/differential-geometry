@@ -158,8 +158,6 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     (hbC.continuousOn_fderiv_of_isOpen hWo (by simp)).continuousAt (hWo.mem_nhds hy₀W)
   have hdN : ContinuousAt (fun y => fderiv ℝ (morseNormalForm c.dp.hk (f p)) y) c.y₀ :=
     ((ModelField.contDiff_nf c.dp.hk (f p)).continuous_fderiv (by simp)).continuousAt
-  -- Bundle the three components as a product map whose definition *is* the composition
-  -- with `ContinuousLinearMap.prodₗᵢ`, so that continuity in `y` is definitional.
   let Lm : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ]
       ℝ × EuclideanSpace ℝ (Fin c.dp.k) × EuclideanSpace ℝ (Fin (n - c.dq.k))) :=
     fun y => ContinuousLinearMap.prodₗᵢ ℝ
@@ -167,7 +165,6 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
         ContinuousLinearMap.prodₗᵢ ℝ
           (ModelField.negPartL c.dp.hk,
             fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y))
-  -- Pointwise, `Lm` is the expected triple of derivatives.
   have hLm_eq : ∀ y : Fin n → ℝ, Lm y =
       (fderiv ℝ (morseNormalForm c.dp.hk (f p)) y).prod
         ((ModelField.negPartL c.dp.hk).prod
@@ -313,9 +310,6 @@ theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ �
         ‖y - c.pRayAt (morseNormalForm c.dp.hk (f p) y)‖ ≤ r' →
           ‖φ y‖ ≤ L * ‖y - c.pRayAt (morseNormalForm c.dp.hk (f p) y)‖ := by
     intro m φ hφ hφ0
-    -- A `C¹` function is locally Lipschitz, hence Lipschitz on a compact thickening of
-    -- the ray segment.  This replaces the Taylor estimate by the standard compactness
-    -- argument for locally Lipschitz functions.
     obtain ⟨r', hr', hr'W⟩ := hK.exists_cthickening_subset_open hWo hKW
     have hlocW : LocallyLipschitzOn W φ := by
       intro x hx

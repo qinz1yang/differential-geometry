@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximati
 import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 import Mathlib.Analysis.SpecificLimits.Basic
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 open Filter
 open scoped Topology
@@ -64,4 +64,4 @@ theorem iff_exists_kleinerLott_sequence [CompleteSpace Y] :
   ⟨exists_kleinerLott_sequence, fun ⟨_, _, hzero, happrox⟩ =>
     of_kleinerLott_sequence hzero happrox⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

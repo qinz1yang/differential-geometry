@@ -9,18 +9,14 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- CH12-S91: hLTF04 v3 (`Ico` form, S70) from the binders `hWA` (hWA v3 of S85 with output ball `2R`; lead ruling A) and
-`hWB` = hWB' (S91: Einstein-defect clause, data on `ball (2R)`, conclusion `ball R`).
-S121 FIX (lead rulings O1 and A): the window clause of `hWA` / `hWB` is `a < t` (was `a ≤ t`: `Icc t (2t) ⊆ D.regular` needs
-a flow before `t`), and `hWB` takes the initial errors `j ≤ k + 3` (was `k + 2`; `∇^{k+1}Ric` at `r = t`). -/
-theorem hLTF04Ico_S91 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hLTF04Ico_S91 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -28,7 +24,7 @@ theorem hLTF04Ico_S91 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interf
       SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v L)
     (_hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -226,4 +222,4 @@ theorem hLTF04Ico_S91 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interf
     stages φ (hφ.mono hball) (fun r hr hrt p hp => hIC r hr hrt p (hball hp))
     (fun r hr hrs j hj p hp => hk r hr hrs j hj p hp)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

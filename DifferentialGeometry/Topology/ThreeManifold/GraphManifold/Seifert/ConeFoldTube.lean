@@ -3,43 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledC
 import DifferentialGeometry.Geometry.Thurston.ScrewLift
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 
-/-!
-# The tube map at a cone vertex
-
-Lane A4, tier 4 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §9 and
-erratum 9). For a `ConeFilling c` (`p b - a q = 1`) and the disc coordinate `w` at a cone vertex,
-the tube map is `tubeOf w s = (3 w e(a s), e(p s))` with `e(t) = Circle.exp (2π t)`, in the
-`(z, w)` coordinates of `filledSet`; `coneTube v z s = tubeOf (coneDisc v z) s`. The phases
-cancel in `conePoint`, so `conePoint (tubeOf w s) = 3/2 + w^p/2` exactly (`conePoint_tubeOf`),
-which is `coneApexOne` at `v = σ.vertexOne` (`conePoint_coneTube_vertexOne`). The map is
-`tubeLift ∘ untwist ∘ ofPlane` for X14's untwist map of the screw group with `θ = 2π(-a)/p`,
-`ℓ = 1/p`, hence a local diffeomorphism everywhere (`isLocalDiffeomorph_tubeOf`); composed with
-`(z, s) ↦ (coneDisc v z, s)`, which is a local diffeomorphism on `{Im z > 0} × ℝ` by the
-nonvanishing derivative of `coneDisc`, the tube map `(z, s) ↦ coneTube v z s` is a local
-diffeomorphism there (`isLocalDiffeomorphAt_coneTube`, `isLocalDiffeomorphOn_coneTube`). The
-deck transformations `(w, s) ↦ (e(k/p) w, s + (k q + n p)/p)` leave it invariant
-(`tubeOf_rotate`), and two points have the same image exactly when they differ by one
-(`tubeOf_eq_tubeOf_iff`, with witnesses `k = a m`, `n = -b m` from `e(p s) = e(p s')`); on the
-central fibre this is `s' - s ∈ (1/p) ℤ` (`tubeOf_zero_eq_iff`). In `ModelCoordinates` the deck
-transformations are X14's screws (`tubeModel_screwGenerator`, `tubeModel_fibreTranslation`,
-`tubeModel_screwBase`, the last being the inner factor of `screwAt`), and after the radial
-adaptation `discMap` the tube map is `(3·, id) ∘ scaledScrewTubeDiffeomorph p a 1` on the screw
-quotient (`tubeOf_discMap_eq`). Off the central fibre, `coneChart (tubeOf w s) =
-(3/2 + w^p/2, e(s) (unitOf w)^(-q))`, so `coneLift` of that point is `tubeOf w s`
-(`coneChart_tubeOf`, `coneLift_tubeOf`); the phase unit `Ψ = unitOf w ^ q` of the design is
-`tubePhase`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Complex GC.Geometry GC.GraphManifold
+open Complex DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem unitOf_mul' {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
     unitOf (x * y) = unitOf x * unitOf y := by
@@ -474,4 +447,4 @@ theorem tubeOf_discMap_eq [Fact ((0 : ℝ) < 1)] (x : ModelCoordinates) :
 
 end ConeFilling
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

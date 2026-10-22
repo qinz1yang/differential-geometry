@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open Filter Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem false_of_hamiltonIvey_lower_bound_for_all_ages
     (scalar q : Real)
@@ -189,4 +189,4 @@ theorem nonnegative_of_hamilton_ivey_rescaled_limit
   · exact hT
   · exact hbound
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

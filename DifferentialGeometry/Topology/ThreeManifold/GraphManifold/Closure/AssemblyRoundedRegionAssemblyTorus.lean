@@ -3,48 +3,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutRaw
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionApplications
 
-/-!
-# FC42 packet T4b: the regular cut over the shrunk ports and the torus assembly
-
-For a V4 certificate `D` with `μ(D) = 0`, no closed zero vertex and no closed slim piece over the
-circle, `exists_regularCutData_of_badVertexCount_eq_zero` builds a `RegularCutData` over a recorded
-shrink `E.shrink δ` of the ports (review 42, lead disposition 5(a)):
-
-* pieces: the cycle unions `P.roundedUnion j`, the non-ball vertices, the edge circles (the positive
-  family `posPiece`, §3) and the rounded circle-region pieces (T2);
-* seams: the vertex–vertex certificate seams, shrunk to half width so that their closed bands miss
-  the new zero level `Z_R`, and the boundary tori of the rounded region (T3), whose collars are
-  chosen inside the protected neighbourhood of `Z_R` (G3) away from those bands. The `some / none`
-  certificate seams are boundary tori of the rounded region and are not listed again; the
-  `none / none` seams lie inside the open circle region and are dropped (G5, §1);
-* sides: the two vertices of a vertex–vertex seam; for a level torus the rounded piece containing it
-  (negative side) and its positive owner (`exists_posPiece_owner`, G6);
-* ports: each shrunk port lifts to its owner vertex (`exists_halfCollar_of_target_subset_range`).
-
-Every piece other than a cycle union is Raw (torus-faced vertices: §0 and B13; edge circles: D2S1;
-rounded pieces: T3). `nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_L1` is the torus
-assembly (the corrected `dry_torusAssembly`) with L1 as ONE plain hypothesis in the frozen L1 text and
-the rim-product clause `hprodD : D.RimProduct` explicit.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- The rounded piece containing a point of the zero torus of a level collar meets the collar
-exactly in the closed negative half collar. -/
 theorem range_roundedRegionPiece_inter_target (S : TorusSeam W) {δ : ℝ} (hδ : 0 < δ)
     (hSd : S.collar.target ⊆ R.domain)
     (hval : ∀ p ∈ signedCollarSource, R.roundedFunction (S.collar p) = δ * p.2)
@@ -72,7 +46,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- The vertex on side `b` of a vertex–vertex seam. -/
 def vertexSeamSide (c : {c : Fin D.torusSeamCount // D.IsVertexSeam c}) (b : Bool) :
     Fin D.vertexCount :=
   (D.torusSide c.1 b).get (by cases b with | false => exact c.2.2 | true => exact c.2.1)
@@ -81,15 +54,12 @@ theorem torusSide_vertexSide (c : {c : Fin D.torusSeamCount // D.IsVertexSeam c}
     D.torusSide c.1 b = some (D.vertexSeamSide c b) :=
   (Option.some_get _).symm
 
-/-- A vertex on a side of a torus seam is not a ball. -/
 theorem not_isBall_of_torusSide {c : Fin D.torusSeamCount} {b : Bool} {k : Fin D.vertexCount}
     (hk : D.torusSide c b = some k) : ¬ (D.vertex k).IsBall := by
   intro hb
   obtain ⟨f, hfo, hfk⟩ := D.torusSeam_face c b k hk
   exact D.faceKind_ne_torusSeam_of_isBall hb hfo c b hfk
 
-/-- **T4b (regular cut data).** Every final piece is a cycle union, a torus-faced vertex, an edge
-circle piece (solid torus, D2S1), or a rounded circle-region piece (Raw, T3). -/
 theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
     (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
@@ -108,7 +78,6 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
   obtain ⟨δ₀, hδ₀, hδ₁, V₀, hV₀, hZV₀, hV₀E, -⟩ := D.exists_shrinkPorts_protectedNhds
   have h12 : (0 : ℝ) < 1 / 2 := by norm_num
   have h12' : (1 / 2 : ℝ) ≤ 1 := by norm_num
-  -- the closed half-width bands of the vertex–vertex seams avoid the new zero level
   let K : Set W.Carrier := ⋃ (c : Fin D.torusSeamCount) (_ : D.IsVertexSeam c),
     (D.torusSeam c).collar '' (univ ×ˢ Icc (-(1 / 2 : ℝ)) (1 / 2))
   have hK : IsClosed K := isClosed_iUnion_of_finite fun c => isClosed_iUnion_of_finite fun _ =>
@@ -134,7 +103,6 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
   have hzero : ∀ l (t : Torus), (t, (0 : ℝ)) ∈ (Sl l).collar.source := fun l t => by
     rw [(Sl l).source_eq]
     exact ⟨by norm_num, by norm_num⟩
-  -- the owners of the level tori
   have hpos : ∀ l, ∃ a, range (D.posPiece P a).map ∩ (Sl l).collar.target =
       (Sl l).collar '' {p | p ∈ signedCollarSource ∧ (if false then p.2 ≤ 0 else 0 ≤ p.2)} :=
     fun l => D.exists_posPiece_owner hsph hbad P (Sl l) (hδl l) (hSlU l) (hvall l)
@@ -158,7 +126,6 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
       rw [hposOwner l]
       exact ⟨(t, 0), ⟨(Sl l).source_eq ▸ hzero l t, by simp⟩, rfl⟩
     exact (hSlU l hT).2 (D.posPiece_inter_subset_vertexSeamSet hsph hbad P hne ⟨hmem.1, ha⟩)
-  -- pieces, seams, sides and port owners
   let ι := D.PosIdx P ⊕ ConnectedComponents D.circ.roundedBase
   let Q : ι → PieceEmbedding W := Sum.elim (D.posPiece P) D.circ.roundedRegionPiece
   let σ := {c : Fin D.torusSeamCount // D.IsVertexSeam c} ⊕ ConnectedComponents D.circ.BaseLevel
@@ -171,14 +138,12 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
     | .inr l, false => .inl (posOwner l)
   let own : Fin n → ι := fun i =>
     .inl (.inr (.inl ⟨D.externalOwner i, D.not_isBall_externalOwner i⟩))
-  -- cover
   have hcov : ⋃ j, range (Q j).map = univ := by
     rw [iUnion_sum]
     change (⋃ a, range (D.posPiece P a).map) ∪ (⋃ j, range (D.circ.roundedRegionPiece j).map) =
       univ
     rw [D.iUnion_range_posPiece P, D.circ.iUnion_range_roundedRegionPiece]
     exact D.cover_finalPieces P
-  -- seams
   have hshrinkK : ∀ c : {c : Fin D.torusSeamCount // D.IsVertexSeam c},
       (S (.inl c)).collar.target ⊆ K := fun c x hx =>
     mem_iUnion₂.mpr ⟨c.1, c.2, (D.torusSeam c.1).shrink_target_subset_image h12 h12' hx⟩
@@ -194,7 +159,6 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
       intro x hx hx'
       exact (hSl l hx).1.2 (hshrinkK d hx')
     · exact hdisjl fun h => hcd (congrArg Sum.inr h)
-  -- sides
   have hside : ∀ c b, range (Q (side c b)).map ∩ (S c).collar.target =
       (S c).collar '' {p | p ∈ signedCollarSource ∧ if b then p.2 ≤ 0 else 0 ≤ p.2} := by
     rintro (c | l) b
@@ -207,12 +171,10 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
           exact mem_range_self _
         exact D.circ.range_roundedRegionPiece_inter_target (Sl l) (hδl l)
           (fun x hx => (hSl l hx).2) (hvall l) (negOwner l) (1, 1) (hnegOwner l hz)
-  -- ports
   have hown : ∀ i, ((E.shrink hδ₀ hδ₁).collar i).target ⊆ range (Q (own i)).map := fun i => by
     change _ ⊆ range (D.vertex (D.externalOwner i)).piece.map
     rw [← Vertex.image_eq_range_piece]
     exact (shrinkHalfCollar_target_subset hδ₀ (E.collar i)).trans (D.external_owned i)
-  -- boundaries
   have hbd : ∀ j (q : (Q j).Piece), (𝓡∂ 3).IsBoundaryPoint q →
       (∃ c b t, side c b = j ∧ (Q j).map q = (S c).collar (t, 0)) ∨
         (∃ i t, own i = j ∧ (Q j).map q = (E.shrink hδ₀ hδ₁).torusMap i t) := by
@@ -251,7 +213,6 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
       by_contra hne
       exact Set.disjoint_left.mp (D.circ.pairwise_disjoint_range_roundedRegionPiece
         fun h => hne (congrArg Sum.inr h)) hx1 hx2
-  -- overlaps
   have hZcover : D.circ.roundedLevel ⊆ ⋃ c, range fun t => (S c).collar (t, 0) := fun x hx => by
     obtain ⟨l, t, rfl⟩ := hlevel x hx
     exact mem_iUnion.mpr ⟨.inr l, t, rfl⟩
@@ -303,8 +264,6 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
     rw [hj']
     exact D.circ.rawPiece_of_roundedRegionPiece j₀
 
-/-- **T4b (torus assembly; the corrected `dry_torusAssembly`), with L1 as one plain hypothesis.**
-The hypothesis `hL1` is the frozen L1 text (`exists_solidTorus_of_ballHandleCycle_of_rimProduct`). -/
 theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_L1 [Nonempty W.Carrier]
     (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
@@ -330,4 +289,4 @@ theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_L1 [Nonempty 
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

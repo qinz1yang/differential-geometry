@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -141,7 +141,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
-
 def RetainedBoundary (b : E.transition.trace.tubes.Boundary) : Prop :=
   ∀ y, E.transition.trace.tubes.coreBoundarySphere b y ∈ E.transition.trace.retainedCore
 
@@ -270,9 +269,9 @@ structure GeometricCutoffRecord (parameters : CutoffParameters) where
       L ≤ metricScalarAt (H.event i).terminal.metric x) →
     ∀ x : (H.stage i.succ).Carrier, L ≤ metricScalarAt (H.event i).outputMetric x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -419,12 +418,10 @@ theorem congrParameters_static_heq {p q : CutoffParameters} (R : GeometricCutoff
   cases hrecenter
   rfl
 
-
 end GeometricCutoffRecord
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace CutoffParameters
 
@@ -477,7 +474,6 @@ def spliceParametersAt {p q : CutoffParameters} (R : GeometricCutoffRecord H i q
     (p.spliceAt_neckRadius_self q _).symm (p.spliceAt_protectedRadius_self q _).symm
     hfixed hradius horder haccuracy hrecenter
 
-
 @[simp] theorem spliceParametersOfNe_static {p q : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {s : ℝ} (hs : H.time i.succ ≠ s) :
     (R.spliceParametersOfNe (q := q) hs).static = R.static := by
@@ -506,7 +502,6 @@ theorem spliceParametersAt_neck_heq {p q : CutoffParameters} (R : GeometricCutof
     (hrecenter : q.recenterConstant = p.recenterConstant) :
     HEq (R.spliceParametersAt hfixed hradius horder haccuracy hrecenter).neck R.neck := by
   exact R.congrParameters_neck_heq _ _ _ _ _ _ _ _
-
 
 def spliceParametersAtEvent {p q : CutoffParameters} (j : Fin H.eventCount)
     (old : ∀ i : Fin H.eventCount, i ≠ j → GeometricCutoffRecord H i p)
@@ -539,11 +534,10 @@ def spliceEarlierRecords
   apply (records i).spliceParametersOfNe
   exact ne_of_lt ((H.time_strictMono.monotone (Fin.le_last i.succ)).trans_lt hs)
 
-
 end CutoffParameters
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -579,9 +573,9 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   unfold spliceParametersAt
   apply congrParameters_order
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem exists_small_cutoff_precision
@@ -649,4 +643,4 @@ theorem exists_uniform_static_cap_scale_lower_bound
   have hlow := (le_div_iff₀ (R.neck b.val.1).scale_pos).mp hratio
   linarith only [hscale, hlow]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

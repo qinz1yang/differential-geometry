@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 
-/-!
-# S-SHAVE: hinge and foot-point toolkit for the boundary concavity (finite metric)
-
-Lane CMS-B. Helpers for `ShaveConcavity.lean`, for a complete metric `g` of class `C^{r+1}`
-(`2 ≤ r`, `hnorm`):
-
-* algebra of `g_x` on model vectors (`shaveInner_*`), stated on `E` so that they rewrite terms built
-  from model vectors;
-* `dist_sq_le_hinge_finite`: the Euclidean hinge in squared-distance form, both legs minimizing, from
-  CM5.b `comparisonAngle_le_arccos_inner_finite` (`sec ≥ 0`);
-* `exists_radial_dist_eq`: short radial geodesics are segments (`d(x, exp_x (s e)) = s`, CM1.d);
-* `dist_infDist_expMap_smul_of_foot`: along the unit geodesic from `x` to a nearest point of a set
-  `B`, `d(x, ·) = t` and `d(·, B) = d(x, B) - t`;
-* `inner_eq_zero_of_isLocalMin_dist`: at an interior local minimum of `s ↦ d(z, exp_o (s V))` the
-  minimizing direction from `o` to `z` is `g_o`-orthogonal to `V` (via the hinge).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -67,7 +50,6 @@ theorem shaveInner_symm (a b : E) : g.inner x a b = g.inner x b a := g.symm x a 
 
 end Algebra
 
-/-- **Hinge comparison, squared-distance form** (CM5.b with both legs minimizing). -/
 theorem dist_sq_le_hinge_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -105,7 +87,6 @@ theorem dist_sq_le_hinge_finite [NeZero (Module.finrank ℝ E)]
   linarith
 
 omit [CompleteSpace M] in
-/-- **Short radial geodesics are segments**: `d(x, exp_x (s e)) = s` for unit `e` and `0 ≤ s < ρ`. -/
 theorem exists_radial_dist_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -126,9 +107,6 @@ theorem exists_radial_dist_eq
   have h2 : dist x (φ (s • e)) = s := by rw [hdist _ hmem, hsm, Real.sqrt_sq hs.1]
   exact (congrArg (dist x) (hexp _ hmem).2).symm.trans h2
 
-/-- **Along a segment to a nearest point of `B`.** If the unit geodesic from `x` in direction `u`
-reaches `B` at time `d(x, B)`, then for `t ∈ [0, d(x, B)]`: `d(x, exp_x (t u)) = t`,
-`d(exp_x (t u), B) = d(x, B) - t`, and the geodesic is a segment on `[0, d(x, B)]`. -/
 theorem dist_infDist_expMap_smul_of_foot
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -164,9 +142,6 @@ theorem dist_infDist_expMap_smul_of_foot
     rw [hrad t ht] at h1
     linarith
 
-/-- **First-order condition at an interior local minimum of the distance** (via the hinge): if `W`
-is the unit initial vector of a segment of length `d > 0` from `o` to `z`, and
-`s ↦ d(z, exp_o (s V))` has a local minimum at `0`, then `g_o(W, V) = 0`. -/
 theorem inner_eq_zero_of_isLocalMin_dist [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

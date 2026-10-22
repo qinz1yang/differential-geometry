@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.BasedRotations
 import DifferentialGeometry.Geometry.Exponential.Flat.NearConjugateAxes
 
-/-!
-# Translation restriction for small rotations in free Euclidean actions
-
-Actual axes and their distances give a contraction argument for a discrete cocompact free
-Euclidean action. The translation conclusion is derived from the action, rather than supplied
-as a small-rotation assumption.
--/
-
 set_option autoImplicit false
 
 noncomputable section

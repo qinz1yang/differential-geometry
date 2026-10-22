@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingOCX
 
-/-!
-# BCG06 E4c with the level identity of the product (lane O-CROSS, G2b)
-
-Request of S-BCG-ROWS2 (port half-collar from the SAME product): the concrete E4c of
-`BoundaryCuspCoreProductEmbeddingOCX` together with the affine level identity
-`G_i (D p) = a + (40 - a) p₂` (`a = levelBase i < 40`) of BCG6-K's modified level `G_i`, for which
-`C_i = {G_i ≤ 40}`.
-
-* `BoundaryCollarPacket.cuspCore_labelled_product_embedding_level_BCG6K_OCX` (kernel);
-* **`BoundaryGaf02ChainE.bcg06_labelled_product_embedding_level_on_chain_OCX`** (chain, E4b's
-  premises).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,9 +7,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,10 +30,6 @@ namespace BoundaryCollarPacket
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ} {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
 
-/-- **E4c kernel, concrete form with the level identity**: as
-`cuspCore_labelled_product_embedding_BCG6K_OCX`, and the modified level `G` of BCG6-K
-(`C_b = {G ≤ 40}`) is affine along the product: `G (D p) = a + (40 - a) p₂` with
-`a = levelBase b < 40`. -/
 theorem cuspCore_labelled_product_embedding_level_BCG6K_OCX (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -61,7 +44,7 @@ theorem cuspCore_labelled_product_embedding_level_BCG6K_OCX (hε : ε ≤ 1 / 10
       ContMDiff (𝓡∂ 3) W.model ∞ (fun y : P.cuspCore_BCG6K b u v => (y : W.Carrier)) ∧
       (∀ y : P.cuspCore_BCG6K b u v, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ P.cusp.component b ∨ (y : W.Carrier) ∈ P.cuspFront_BCG6K b u v)) ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc (0 : ℝ) 1)
           (P.cuspCore_BCG6K b u v) ∞,
         (∀ p, (D p : W.Carrier) ∈ P.cusp.component b ↔ (p.2 : ℝ) = 0) ∧
         (∀ p, (D p : W.Carrier) ∈ P.cuspFront_BCG6K b u v ↔ (p.2 : ℝ) = 1) ∧
@@ -87,7 +70,7 @@ theorem cuspCore_labelled_product_embedding_level_BCG6K_OCX (hε : ε ≤ 1 / 10
   let cs' : ChartedSpace (EuclideanHalfSpace 3) {x | P.coreLevel_BCG6K b (u b) x ≤ 40} := cs
   let := cs'
   refine ⟨cs', hman, hval, hbdy,
-    unitCylinderDiffeomorphOfProduct (P.levelBase b) 40 (Diffeomorph.refl torusModel Torus _) D,
+    unitCylinderDiffeomorphOfProduct (P.levelBase b) 40 (Diffeomorph.refl torusModel Topology.Torus _) D,
     fun p => ?_, fun p => ?_, ?_, P.levelBase b, har, fun p => ?_⟩
   · rw [unitCylinderDiffeomorphOfProduct_apply, hDX, affineIntervalDiffeomorph_apply]
     constructor
@@ -110,7 +93,7 @@ theorem cuspCore_labelled_product_embedding_level_BCG6K_OCX (hε : ε ≤ 1 / 10
     · intro h
       rw [h]
       ring
-  · exact hemb.comp_diffeomorph ((Diffeomorph.refl torusModel Torus ∞).prodCongr
+  · exact hemb.comp_diffeomorph ((Diffeomorph.refl torusModel Topology.Torus ∞).prodCongr
       (affineIntervalDiffeomorph (P.levelBase b) 40))
   · rw [unitCylinderDiffeomorphOfProduct_apply, hDF, affineIntervalDiffeomorph_apply]
     ring
@@ -131,10 +114,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **E4c on the enhanced chain, concrete form with the level identity**: as
-`bcg06_labelled_product_embedding_on_chain_OCX`, and BCG6-K's level `G_i` (`C_i = {G_i ≤ 40}`) is
-affine along the SAME product `D`: `G_i (D p) = a + (40 - a) p₂`, `a < 40` (input of the port
-half-collar `Φ(T² × [0, 1/2)) = {G_i < (a + 40)/2}`). Premises of E4b. -/
 theorem bcg06_labelled_product_embedding_level_on_chain_OCX {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -147,7 +126,7 @@ theorem bcg06_labelled_product_embedding_level_on_chain_OCX {rd : ℝ} (hrd : 0 
       (∀ y : C.toChain.cuspCore_BIF i, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ S.packet.cusp.component i ∨
           (y : W.Carrier) ∈ C.toChain.cuspFront_BIF i)) ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc (0 : ℝ) 1)
           (C.toChain.cuspCore_BIF i) ∞,
         (∀ p, (D p : W.Carrier) ∈ S.packet.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
         (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront_BIF i ↔ (p.2 : ℝ) = 1) ∧

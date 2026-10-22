@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MorreyIntegr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MorreyAreaHCAT
 import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransportK8
 
-/-!
-# G6′（S-A10-DERIV，Route W）：G6 的 degree-one 版——`hbdry` 带 `φ (θ + 2π) = φ θ + 1`
-
-与 `MorreyBarrierHbDV.lean`（G6）完全相同，唯一区别：`exists_angle_parameter` 的第 3 个输出
-（degree one：`∀ θ, φ (θ + 2 * Real.pi) = φ θ + 1`）不再被丢弃——
-
-* `IsMorreyDisk.exists_ambient_window_bound_deg_DV` 多输出这一条；
-* `morreyAreaS_barrier_of_confined_morrey_HC_deg_DV` 的 `hbdry` 量化里加前提
-  `(∀ θ, φ (θ + 2 * Real.pi) = φ θ + 1)`（S-A10-BOUNDARY 的 `boundary_integral_le_BD` 需要
-  degree one，否则积分是 `deg · L`）。所以 `hbdry` 比 G6 弱（更容易满足），G6′ 严格强于 G6；
-  consumer `morreyAreaS_barrier_of_confined_morrey_HC_of_deg_DV` 用 G6′ 重新证明 G6 的陈述。
-
-结论仍是 `false_of_morreyAreaS_transport_IF` 的 `hbar` 子句逐字。不引入新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
   [CompactSpace N] [T2Space N]
 
-/-- G6 的 `exists_ambient_window_bound_DV` 加上 degree one 输出 `φ (θ + 2π) = φ θ + 1`。 -/
 theorem IsMorreyDisk.exists_ambient_window_bound_deg_DV
     (hdim : Module.finrank ℝ E = 3) (Ω : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) Ω) (Gfam : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) N)
@@ -71,7 +55,6 @@ theorem IsMorreyDisk.exists_ambient_window_bound_deg_DV
   have htr := hCMD.extension.angle_trace hCMD.trace hl
   obtain ⟨hQv, N₀, hN₀, hDN₀, hQsm⟩ := hCMD.extension
   have hext : SmoothDiskExtension (E := E) v Q := ⟨hQv, N₀, hN₀, hDN₀, hQsm⟩
-  -- 像集与 local metric clause 对 `v`
   have hvq : ∀ w : closedDisk, ∃ w' : closedDisk, v w = q w' := by
     rcases hv with rfl | rfl
     · exact fun w => ⟨w, rfl⟩
@@ -185,28 +168,16 @@ theorem IsMorreyDisk.exists_ambient_window_bound_deg_DV
 
 end DifferentialGeometry.Geometry
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open TopologicalSpace DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ' : ℝ → ℝ}
 
-/-- **G6′ 主定理（degree-one 版 `hb` 端到端）.**  `t₀ ∉ E`（`T ≤ t₀`）处的 barrier 子句，逐字为
-`false_of_morreyAreaS_transport_IF` 的 `hbar`（`c = H.scalarShift`）。
-
-输入：
-* `H : AnalyticSurgeryProfile F δ'`（`scalar_lower`）；
-* window 数据（O-IFACE A.5 rev3，与 `morreyAreaS_barrier_of_window_IF` 的参数逐个相同）；
-* `hder`：window 度量族 `Gw` 在 `t₀` 满足 `∂_t Gw = −2 Ric(Gw t₀)`（逐点，所有 `x`）；
-* `_HC` 的 confined Morrey 盘（`let U δ hδ hU G` 与 `_HC` / GAUSS G4 同形；只取需要的条款
-  `hγγ hsm hMor hrange hloc`）；
-* `hbdry`：对每个精确光滑迹 `(v, Q, φ)`（`v = q` 或其反射，`Q` 光滑延拓，`φ` 光滑单调，
-  `φ (θ + 2π) = φ θ + 1`（degree one），`Q ∘ circleMap = γU ∘ φ`），边界曲率项减 flux 项 `< π`
-  （BOUNDARY G5：`∫k < D/4`、`|f| < D/4`，经 G6 的 `sub_lt_pi_of_boundary_bounds_DV`）。 -/
 theorem morreyAreaS_barrier_of_confined_morrey_HC_deg_DV
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
@@ -317,9 +288,6 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_deg_DV
   rw [hAreaEq]
   linarith [hbound]
 
-/-- Consumer：G6（`MorreyBarrierHbDV.lean`）的陈述——`hbdry` **不带** degree-one 前提——由 G6′
-重新得到：此时 `hbdry` 更强，调用 G6′ 时丢弃 degree 前提即可（`fun v Q φ hv hext hφ hm _ htr`）。
-结论同 G6：`false_of_morreyAreaS_transport_IF` 的 `hbar` 子句。 -/
 theorem morreyAreaS_barrier_of_confined_morrey_HC_of_deg_DV
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
@@ -389,4 +357,4 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_of_deg_DV
     hι hder a ha ρ hρ hW γU q hγγ hsm hMor hrange hloc
     (fun v Q φ hv hext hφ hm _ htr => hbdry v Q φ hv hext hφ hm htr)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

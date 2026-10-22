@@ -1,31 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionSet
 
-/-!
-# Consumers of the rounded union as a set (FC42 packet H3a, parts 1–2)
-
-* `vertex_image_union_handles_subset_roundedComplement`: all vertices and all handles lie in the
-  closed complement of the open rounded circle region (the ball–handle side of the common rounding);
-* `CyclePartition.unionSet_spec`: the rounded union of a cycle is a compact connected subset of
-  `W.interior ∩ roundedComplement`, equal to the `ψ_std ≤ 0` side in each of its rim charts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- Every vertex and every handle lies on the closed side `ρ ≥ 0` of the common rounding. -/
 theorem vertex_image_union_handles_subset_roundedComplement :
     (⋃ k, (D.vertex k).image) ∪ (⋃ h, range (D.handle h).map) ⊆ D.roundedComplement := by
   rintro x (hx | hx)
@@ -42,7 +32,6 @@ namespace CyclePartition
 
 variable {D} (P : D.CyclePartition)
 
-/-- **The rounded union of a cycle, as a set.** -/
 theorem unionSet_spec (j : Fin P.cnt) :
     IsCompact (P.unionSet j) ∧ IsConnected (P.unionSet j) ∧
       P.unionSet j ⊆ (W.interior : Set W.Carrier) ∩ D.roundedComplement ∧
@@ -56,4 +45,4 @@ end CyclePartition
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

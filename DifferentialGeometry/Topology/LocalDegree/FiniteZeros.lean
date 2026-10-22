@@ -31,7 +31,6 @@ theorem closedBall_zeroSet_subset_ball {a : E} {r : ℝ}
   intro x hx
   exact lt_of_le_of_ne hx.1 (fun he => hb x (mem_sphere.mpr he) hx.2)
 
-
 theorem isolatedZero_of_finite_closedBall_zeroSet {a : E} {r : ℝ}
     (hf : ContinuousOn f (closedBall a r)) (hZ : {x ∈ closedBall a r | f x = 0}.Finite)
     (hb : ∀ x ∈ sphere a r, f x ≠ 0) (hp : p ∈ closedBall a r) (hz : f p = 0) :

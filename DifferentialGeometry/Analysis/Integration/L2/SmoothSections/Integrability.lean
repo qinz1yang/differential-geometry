@@ -26,9 +26,7 @@ import Mathlib.Topology.Algebra.Support
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_zero_left)
 
-
 noncomputable section
-
 
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -53,12 +51,10 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 namespace SmoothCcTensor
 
-
 theorem hasCompactSupport_toFun
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) : HasCompactSupport S.toFun :=
   S.hasCompactSupport
-
 
 theorem hasCompactSupport_inner_self
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -74,7 +70,6 @@ theorem hasCompactSupport_inner_self
   change tensorInnerPointwise (I := I) (M := M) g r s x (S.toFun x) (S.toFun x) = 0
   rw [hSx_zero]
   exact tensorInnerPointwise_zero_left (I := I) (M := M) g r s x 0
-
 
 theorem hasCompactSupport_inner_cross
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -246,7 +241,6 @@ private lemma inner_cross_eq_zero_off_S_support
   rw [hSx_zero]
   exact tensorInnerPointwise_zero_left (I := I) (M := M) g r s x (T.toFun x)
 
-
 theorem continuous_inner_self
     {g : SmoothRiemannianMetric I M} {r s : ℕ} (S : SmoothCcTensor g r s) :
     Continuous (fun b : M =>
@@ -261,7 +255,6 @@ theorem continuous_inner_self
     (fun α : M =>
       TensorMetricLowering.continuous_loweredCompose
         (I := I) (M := M) g r s S.toSection α)
-
 
 theorem continuous_inner_cross
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -279,7 +272,6 @@ theorem continuous_inner_cross
       TensorMetricLowering.continuous_loweredCompose
         (I := I) (M := M) g r s T.toSection α)
 
-
 theorem aestronglyMeasurable_inner_self
     [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ} (S : SmoothCcTensor g r s) :
@@ -288,7 +280,6 @@ theorem aestronglyMeasurable_inner_self
         (S.toFun x) (S.toFun x))
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
   (continuous_inner_self (I := I) (M := M) S).aestronglyMeasurable
-
 
 theorem aestronglyMeasurable_inner_cross
     [T2Space M] [SigmaCompactSpace M]
@@ -299,7 +290,6 @@ theorem aestronglyMeasurable_inner_cross
         (S.toFun x) (T.toFun x))
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
   (continuous_inner_cross (I := I) (M := M) S T).aestronglyMeasurable
-
 
 theorem integrable_inner_cross
     [T2Space M] [SigmaCompactSpace M]
@@ -314,7 +304,6 @@ theorem integrable_inner_cross
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
   exact (continuous_inner_cross (I := I) (M := M) S T).integrable_of_hasCompactSupport
     (hasCompactSupport_inner_cross (I := I) (M := M) S T)
-
 
 theorem memL2_toFun
     [T2Space M] [SigmaCompactSpace M]

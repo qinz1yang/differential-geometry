@@ -8,9 +8,7 @@ universe u
 namespace DifferentialGeometry.Homology
 variable (X : TopCat.{u}) (s t : Set X)
 
-
 def twoSetFamily : Bool → Set X := fun b => if b then s else t
-
 
 theorem smallSingularSimplices_inter :
     smallSingularSimplices X (fun _ : Unit => s ∩ t) =
@@ -21,7 +19,6 @@ theorem smallSingularSimplices_inter :
     ((∃ _ : Unit, Set.range (X.toSSetObjEquiv n σ) ⊆ s) ∧
       (∃ _ : Unit, Set.range (X.toSSetObjEquiv n σ) ⊆ t))
   simp only [exists_const, Set.subset_inter_iff]
-
 
 theorem smallSingularSimplices_twoSet :
     smallSingularSimplices X (twoSetFamily X s t) =
@@ -34,10 +31,8 @@ theorem smallSingularSimplices_twoSet :
   simp only [exists_const, Bool.exists_bool, twoSetFamily, Bool.false_eq_true,
     ite_false, ite_true, or_comm]
 
-
 def subspaceInclusion {s t : Set X} (h : s ⊆ t) : TopCat.of s ⟶ TopCat.of t :=
   TopCat.ofHom ⟨Set.inclusion h, continuous_inclusion h⟩
-
 
 def firstSubspaceToSmall : TopCat.toSSet.obj (TopCat.of s) ⟶
     (smallSingularSimplices X (twoSetFamily X s t) : SSet) :=
@@ -45,25 +40,21 @@ def firstSubspaceToSmall : TopCat.toSSet.obj (TopCat.of s) ⟶
     (smallSingularSimplices_le X (fun _ : Unit => s) (twoSetFamily X s t)
       (fun _ => ⟨true, Set.Subset.rfl⟩))
 
-
 def secondSubspaceToSmall : TopCat.toSSet.obj (TopCat.of t) ⟶
     (smallSingularSimplices X (twoSetFamily X s t) : SSet) :=
   (singularSubspaceIso X t).hom ≫ SSet.Subcomplex.homOfLE
     (smallSingularSimplices_le X (fun _ : Unit => t) (twoSetFamily X s t)
       (fun _ => ⟨false, Set.Subset.rfl⟩))
 
-
 @[reassoc (attr := simp)]
 theorem firstSubspaceToSmall_ι :
     firstSubspaceToSmall X s t ≫ (smallSingularSimplices X (twoSetFamily X s t)).ι =
       TopCat.toSSet.map (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(s, X))) := rfl
 
-
 @[reassoc (attr := simp)]
 theorem secondSubspaceToSmall_ι :
     secondSubspaceToSmall X s t ≫ (smallSingularSimplices X (twoSetFamily X s t)).ι =
       TopCat.toSSet.map (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(t, X))) := rfl
-
 
 theorem subspaceSmallSquare :
     IsPushout (TopCat.toSSet.map (subspaceInclusion X (show s ∩ t ⊆ s from Set.inter_subset_left)))
@@ -83,7 +74,6 @@ theorem subspaceSmallSquare :
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
 theorem subspaceSmallChainSquare :
     IsPushout
       (SSet.chainComplexMap (TopCat.toSSet.map
@@ -94,10 +84,8 @@ theorem subspaceSmallChainSquare :
       (SSet.chainComplexMap (secondSubspaceToSmall X s t) R) :=
   ((SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R).map_isPushout (subspaceSmallSquare X s t)
 
-
 abbrev subspaceSmallShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
   DifferentialGeometry.ShortComplex.pushoutShortComplex (subspaceSmallChainSquare X s t R)
-
 
 theorem subspaceSmallShortExact : (subspaceSmallShortComplex X s t R).ShortExact := by
   have : Mono (subspaceInclusion X (show s ∩ t ⊆ s from Set.inter_subset_left)) :=

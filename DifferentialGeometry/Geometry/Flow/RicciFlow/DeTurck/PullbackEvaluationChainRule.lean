@@ -6,19 +6,19 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Real
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace Pullback
 
 open Bundle Set
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -209,12 +209,11 @@ theorem deTurck_pullback_h_total_eval
               (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
               (mfderiv I I (Φ_fam t : M → M) x v)
               (mfderiv I I (Φ_fam t : M → M) x w))) (Set.Ici 0) t := by
-  have h_metric := DifferentialGeometry.PDE.RicciFlow.deTurck_metric_slot_hasDerivWithinAt
+  have h_metric := DifferentialGeometry.RicciFlow.deTurck_metric_slot_hasDerivWithinAt
     (I := I) g_bg g_DT T hDT_deriv Φ_fam t ht x v w
   exact deTurck_evalForm_chain_hasDerivWithinAt (I := I) g_DT Φ_fam t ht.1 x v w _ _
     h_metric h_push_moving h_joint
 
 end Pullback
 end RicciFlow
-end PDE
 end DifferentialGeometry

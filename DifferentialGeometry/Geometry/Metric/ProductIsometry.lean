@@ -120,7 +120,6 @@ private theorem mfderiv_prod_real_horizontal_snd_eq_zero
   rw [hz] at hsq
   norm_num at hsq
 
-
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_prod_isometries_of_scalar_ne_zero [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)

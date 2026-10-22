@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.ODE.Gronwall
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -1022,7 +1023,6 @@ theorem chartGramAlongCurve_hasDerivAt_covariant
 
 end MetricCompatibilityAlongCurve
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1156,8 +1156,6 @@ theorem chartGramAlongCurve_hasDerivWithinAt
     rw [Finset.sum_apply]
   rw [hfun] at hsum
   exact hsum
-
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramAlongCurve_hasDerivWithinAt_covariant

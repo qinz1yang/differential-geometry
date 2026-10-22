@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.SourceTangent
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold
@@ -14,8 +12,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
-
-
 
 theorem contMDiffOn_source_tangentMap {r : V → M} {U : Set V}
     {m n : WithTop ℕ∞} (hU : IsOpen U)
@@ -36,8 +32,6 @@ theorem contMDiffOn_source_tangentMap {r : V → M} {U : Set V}
   intro p hp
   dsimp only [comp_apply, tangentMapWithin]
   rw [mfderivWithin_of_mem_nhds (hU.mem_nhds hp.1)]
-
-
 
 theorem contMDiffOn_source_partial {r : V → M} {U : Set V}
     {m n : WithTop ℕ∞} (hU : IsOpen U)

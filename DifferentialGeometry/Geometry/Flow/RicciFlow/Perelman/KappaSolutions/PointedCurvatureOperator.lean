@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -107,6 +107,6 @@ theorem curvatureOperator_nonnegative_of_canonical_metricCGConvergence
     exact ht
   exact curvatureOperator_nonnegative_of_pointed_canonical_convergence hc hoperator
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

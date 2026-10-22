@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
 
 set_option autoImplicit false
 
-/-!
-# CH12-S60 / G3 (aux): order-0 smallness of `ckErr_S45` forces `0 < c` and an injective differential
-
-If `ckErr_S45 H g' c f 0 q < 1` then `c > 0` and `mfderiv f q` is injective
-(Cauchy-Schwarz `abs_tensor02_apply_le_norm_mul` on the error tensor `c f^*g' - h`).
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
@@ -18,11 +11,10 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundl
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- no direction `v ≠ 0` has `c * g'(df v, df v) ≤ 0` when the order-0 error is `< 1`. -/
 theorem ckErr0_no_degenerate_S60 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (q : H.Carrier)
@@ -78,4 +70,4 @@ theorem ckErr0_immersion_S60 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     rw [map_sub, hvw, sub_self]
     simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

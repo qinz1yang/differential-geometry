@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedRecenterPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteBridgeP6JA
 
-/-!
-# J10GEN2A G5：R1 修复——合同 seed 的 `hsmall@Tn` ⇒ E 帧 `hsmall@σ`（O-CH11-J10GEN2A，后缀 `_P6JA`）
-
-R1：E 帧 horizon = `ts` 迫使 `Tn^E = ts`，J10WIRE (B) 族的 `hsmall` / `hclock` 落在选点 σ；合同只给
-`hsmall@(Tn, pT, 1)`、`aSeed = Tn − 1`、`Tn − 1/2 ≤ σ`。本文件（lead 23:4x 裁定方案 (a)）：
-* `GC.LongTime.hasSmallParabolicCurvature_shift_P6JA`（PROVED）：`hsmall@(T, p, r)` + seed clock
-  `aSeed = T − r²` + seedTrace ⇒ 对 `v ∈ [T − r²/2, T]`，`hsmall@(v, seedTrace 点@v, r/100)`。证明 = 树内
-  `hasSmallParabolicCurvature.earlier_seed_on_half_depth`（`ParabolicSeedRecenterPortC11P`）的
-  hsmall 半逐字
-  （不需要其 `hvolume` / `htime` / `1 < A`；trace 位移界由私有
-  `exists_past_seed_core_traces_of_metric_distortion` 的度量畸变 `exp(2·(3/r²)·(r²/2)) ≤ 10²` 给出）；
-* `hsmall_of_eventPrefix_P6JA`（PROVED）：K 层 `hsmall@(τ', p', r)` ⇒ event 帧 E 层 `hsmall@(τ, p, r)`
-  （K trace 按 `Fin.castLE` 限制到 E，`isRmControlled` 两部分逐指标搬运）；
-* `exists_seed_hsmall_eventPrefix_P6JA`（PROVED）：合同 seed（`hsmall@(Tn, pT, r)`、`aSeed = Tn − r²`、
-  `Tn − r²/2 ≤ σ ≤ Tn`）⇒ **∃** 兼容 E seed（`Tn^E := ts`、起点 `aE := σ − (r/100)²`）满足 G1 的 `haa` /
-  `hseed` **且** (B) 族 `hsmall@(ts, pT^E, r/100)` / `hclock : aE = ts − (r/100)²`。常数：`rX := r/100`
-  （合同 `r = 1` ⇒ `rX = 1/100 ≤ 1/√2`）；
-* final 截断帧孪生 `hsmall_final_P6JA` / `exists_seed_hsmall_final_P6JA`（`gen_h.py` 由 event 段变换）；
-* 序列形 `exists_seedSeq_hsmall_{eventPrefix,final}_P6JA`（`choose`）：G2 twins / 合成 driver 的
-  `haa` / `hseedC` / `hsmall` / `hclock` 四个 binder 由合同 seed 付清（`Tn^E := ts`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,19 +8,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 open private ObservedHistory.exists_past_seed_core_traces_of_metric_distortion from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPortC11P
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G5-1（`_P6JA`，PROVED）**：强 seed `hsmall@(T, p, r)`（clock `aSeed = T − r²`）沿 seedTrace 平移到
-后半深度任一时刻 `v ∈ [T − r²/2, T]`：`hsmall@(v, seedTrace 点@v, r/100)`。
-`hasSmallParabolicCurvature.earlier_seed_on_half_depth` 的 hsmall 半逐字（去掉体积 / `htime` / `A`）。 -/
 theorem hasSmallParabolicCurvature_shift_P6JA
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r : ℝ)
@@ -137,9 +112,9 @@ theorem hasSmallParabolicCurvature_shift_P6JA
   exact ⟨A.restrictFirst (H.activeStage_mono hab) (H.activeStage_mono hbv),
     hA.restrictFirst A (by positivity) hstrongScale hab hbv⟩
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -147,16 +122,13 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- **G5-2（`_P6JA`，PROVED）**：K 层 `hsmall@(τ', p', r)` ⇒ event 帧 E 层 `hsmall@(τ, p, r)`（同实时刻、
-`HEq` 点）：K 的 controlled trace 按 `Fin.castLE` 限制到 E（端点 = 原点），`isRmControlled` 的 slab 部分经
-`eventPrefix_stageMetric` + 指标 `subst` 搬运，seam 部分定义等。 -/
 theorem hsmall_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p') {r : ℝ}
-    (h : GC.LongTime.hasSmallParabolicCurvature K.toHistory τ' p' r) :
-    GC.LongTime.hasSmallParabolicCurvature E τ p r := by
+    (h : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory τ' p' r) :
+    DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature E τ p r := by
   subst hE
   obtain ⟨hr, a', hat', ha', htr⟩ := h
   have hTH : T ≤ K.horizon := hTj.le.trans (K.toHistory.time_le_horizon_at j.succ)
@@ -250,11 +222,6 @@ theorem hsmall_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
         simp only [Fin.val_succ] at this
         omega))
 
-
-/-- **G5-3（`_P6JA`，PROVED）**：合同 seed（K 帧：`hsmall@(TnK, pTK, r)`、clock `aK = TnK − r²`、seedTrace、
-选点 `τ' ∈ [TnK − r²/2, TnK]`）⇒ **∃** event 帧 E seed（`Tn^E := τ`、起点 `aE = τ − (r/100)²`、端点 `pTE`）
-满足 G1 桥的兼容前提（`aK ≤ aE`、`hseed`）**且** J10WIRE (B) 族的 `hsmall@(τ, pTE, r/100)` 与
-`hclock : aE = τ − (r/100)²`。合同 `r = 1` ⇒ `rX = 1/100`。 -/
 theorem exists_seed_hsmall_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -264,7 +231,7 @@ theorem exists_seed_hsmall_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     (seedK : BackwardPointTrace K.toHistory (K.toHistory.activeStage aK)
       (K.toHistory.activeStage TnK) (K.toHistory.activeStage_mono haTK) pTK)
     {r : ℝ} (hclockK : (aK : ℝ) = (TnK : ℝ) - r ^ 2)
-    (hsmallK : GC.LongTime.hasSmallParabolicCurvature K.toHistory TnK pTK r)
+    (hsmallK : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory TnK pTK r)
     (hhalf : (TnK : ℝ) - r ^ 2 / 2 ≤ τ') :
     ∃ (aE : Icc (0 : ℝ) E.horizon) (haTE : aE ≤ τ) (pTE : (E.stageAt τ).Carrier)
       (seedE : BackwardPointTrace E (E.activeStage aE) (E.activeStage τ)
@@ -276,7 +243,7 @@ theorem exists_seed_hsmall_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
           (h2' : K.toHistory.activeStage v' ≤ K.toHistory.activeStage TnK),
           HEq (seedE.point (E.activeStage v) h1 h2)
             (seedK.point (K.toHistory.activeStage v') h1' h2')) ∧
-      GC.LongTime.hasSmallParabolicCurvature E τ pTE (r / 100) ∧
+      DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature E τ pTE (r / 100) ∧
       (aE : ℝ) = (τ : ℝ) - (r / 100) ^ 2 := by
   have ha1 : (aK : ℝ) ≤ (τ : ℝ) - (r / 100) ^ 2 := by
     rw [hclockK, hττ]
@@ -284,7 +251,7 @@ theorem exists_seed_hsmall_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
   have ha2 : (τ : ℝ) - (r / 100) ^ 2 ≤ τ := sub_le_self _ (sq_nonneg _)
   obtain ⟨aE, haTE, pTE, seedE, haa, hseed⟩ :=
     K.exists_seed_eventPrefix_P6JA j hjT hTj E hE τ τ' hττ TnK aK haTK hsTK pTK seedK _ ha1 ha2
-  have hsh := GC.LongTime.hasSmallParabolicCurvature_shift_P6JA haTK pTK r hclockK hsmallK seedK
+  have hsh := DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature_shift_P6JA haTK pTK r hclockK hsmallK seedK
     τ' hasK hsTK hhalf
   have hp : HEq pTE (seedK.point (K.toHistory.activeStage τ') (K.toHistory.activeStage_mono hasK)
       (K.toHistory.activeStage_mono hsTK)) :=
@@ -294,13 +261,6 @@ theorem exists_seed_hsmall_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
   exact ⟨aE, haTE, pTE, seedE, ha1.trans_eq haa.symm, hseed,
     K.hsmall_of_eventPrefix_P6JA j hjT hTj E hE τ τ' hττ pTE _ hp hsh, haa⟩
 
-
-
-/-! ### final 帧（`gen_h.py` 生成） -/
-
-/-- **G5-2f（`_P6JA`，PROVED）**：K 层 `hsmall@(τ', p', r)` ⇒ final 截断帧 E 层 `hsmall@(τ, p, r)`（同实时刻、
-`HEq` 点）：K 的 controlled trace 限制到 E（指标同型）（端点 = 原点），`isRmControlled` 的 slab 部分经
-`stageMetric_final_P6M` + 指标 `subst` 搬运，seam 部分定义等。 -/
 theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
@@ -309,8 +269,8 @@ theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
       hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p') {r : ℝ}
-    (h : GC.LongTime.hasSmallParabolicCurvature K.toHistory τ' p' r) :
-    GC.LongTime.hasSmallParabolicCurvature E τ p r := by
+    (h : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory τ' p' r) :
+    DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature E τ p r := by
   subst hE
   obtain ⟨hr, a', hat', ha', htr⟩ := h
   have hTH : T ≤ K.horizon := hTs.le
@@ -434,11 +394,6 @@ theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
         simp only [Fin.val_succ] at this
         omega))
 
-
-/-- **G5-3f（`_P6JA`，PROVED）**：合同 seed（K 帧：`hsmall@(TnK, pTK, r)`、clock `aK = TnK − r²`、seedTrace、
-选点 `τ' ∈ [TnK − r²/2, TnK]`）⇒ **∃** final 截断帧 E seed（`Tn^E := τ`、起点 `aE = τ − (r/100)²`、端点 `pTE`）
-满足 G1 桥的兼容前提（`aK ≤ aE`、`hseed`）**且** J10WIRE (B) 族的 `hsmall@(τ, pTE, r/100)` 与
-`hclock : aE = τ − (r/100)²`。合同 `r = 1` ⇒ `rX = 1/100`。 -/
 theorem exists_seed_hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
@@ -451,7 +406,7 @@ theorem exists_seed_hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K
     (seedK : BackwardPointTrace K.toHistory (K.toHistory.activeStage aK)
       (K.toHistory.activeStage TnK) (K.toHistory.activeStage_mono haTK) pTK)
     {r : ℝ} (hclockK : (aK : ℝ) = (TnK : ℝ) - r ^ 2)
-    (hsmallK : GC.LongTime.hasSmallParabolicCurvature K.toHistory TnK pTK r)
+    (hsmallK : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory TnK pTK r)
     (hhalf : (TnK : ℝ) - r ^ 2 / 2 ≤ τ') :
     ∃ (aE : Icc (0 : ℝ) E.horizon) (haTE : aE ≤ τ) (pTE : (E.stageAt τ).Carrier)
       (seedE : BackwardPointTrace E (E.activeStage aE) (E.activeStage τ)
@@ -463,7 +418,7 @@ theorem exists_seed_hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K
           (h2' : K.toHistory.activeStage v' ≤ K.toHistory.activeStage TnK),
           HEq (seedE.point (E.activeStage v) h1 h2)
             (seedK.point (K.toHistory.activeStage v') h1' h2')) ∧
-      GC.LongTime.hasSmallParabolicCurvature E τ pTE (r / 100) ∧
+      DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature E τ pTE (r / 100) ∧
       (aE : ℝ) = (τ : ℝ) - (r / 100) ^ 2 := by
   have ha1 : (aK : ℝ) ≤ (τ : ℝ) - (r / 100) ^ 2 := by
     rw [hclockK, hττ]
@@ -471,7 +426,7 @@ theorem exists_seed_hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K
   have ha2 : (τ : ℝ) - (r / 100) ^ 2 ≤ τ := sub_le_self _ (sq_nonneg _)
   obtain ⟨aE, haTE, pTE, seedE, haa, hseed⟩ :=
     K.exists_seed_final_P6JA hfin hT hTs E hE τ τ' hττ TnK aK haTK hsTK pTK seedK _ ha1 ha2
-  have hsh := GC.LongTime.hasSmallParabolicCurvature_shift_P6JA haTK pTK r hclockK hsmallK seedK
+  have hsh := DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature_shift_P6JA haTK pTK r hclockK hsmallK seedK
     τ' hasK hsTK hhalf
   have hp : HEq pTE (seedK.point (K.toHistory.activeStage τ') (K.toHistory.activeStage_mono hasK)
       (K.toHistory.activeStage_mono hsTK)) :=
@@ -481,14 +436,10 @@ theorem exists_seed_hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K
   exact ⟨aE, haTE, pTE, seedE, ha1.trans_eq haa.symm, hseed,
     K.hsmall_final_P6JA hfin hT hTs E hE τ τ' hττ pTE _ hp hsh, haa⟩
 
-
 end RetainedCoreHistory
-
 
 namespace ObservedHistory
 
-/-- **G5-4（`_P6JA`，PROVED；序列，event 帧）**：合同 seed 族 ⇒ 存在 E seed 族（`Tn^E := ts`）满足 G2 twins 的
-`haa` / `hseedC` 与 J10WIRE (B) 族的 `hsmall` / `hclock`（`rX := r/100`）——twins 的这四个 binder 由合同付清。 -/
 theorem exists_seedSeq_hsmall_eventPrefix_P6JA {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {hjt : ∀ n, (K n).time (j n).castSucc < t n} {htj : ∀ n, t n < (K n).time (j n).succ}
@@ -502,7 +453,7 @@ theorem exists_seedSeq_hsmall_eventPrefix_P6JA {K : ℕ → RetainedCoreHistory.
     (seedK : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aK n))
       ((K n).toHistory.activeStage (TnK n)) ((K n).toHistory.activeStage_mono (haTK n)) (pTK n))
     {r : ℝ} (hclockK : ∀ n, (aK n : ℝ) = (TnK n : ℝ) - r ^ 2)
-    (hsmallK : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (TnK n) (pTK n) r)
+    (hsmallK : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (TnK n) (pTK n) r)
     (hhalf : ∀ n, (TnK n : ℝ) - r ^ 2 / 2 ≤ σ n) :
     ∃ (aE : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haTE : ∀ n, aE n ≤ ts n)
       (pTE : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
@@ -517,7 +468,7 @@ theorem exists_seedSeq_hsmall_eventPrefix_P6JA {K : ℕ → RetainedCoreHistory.
           (h2' : (K n).toHistory.activeStage v' ≤ (K n).toHistory.activeStage (TnK n)),
           HEq ((seedE n).point ((Hs n).activeStage v) h1 h2)
             ((seedK n).point ((K n).toHistory.activeStage v') h1' h2')) ∧
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (ts n) (pTE n) (r / 100)) ∧
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (ts n) (pTE n) (r / 100)) ∧
       (∀ n, (aE n : ℝ) = (ts n : ℝ) - (r / 100) ^ 2) := by
   choose aE haTE pTE seedE h using fun n =>
     (K n).exists_seed_hsmall_eventPrefix_P6JA (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
@@ -526,7 +477,6 @@ theorem exists_seedSeq_hsmall_eventPrefix_P6JA {K : ℕ → RetainedCoreHistory.
   exact ⟨aE, haTE, pTE, seedE, fun n => (h n).1, fun n => (h n).2.1, fun n => (h n).2.2.1,
     fun n => (h n).2.2.2⟩
 
-/-- **G5-4f（`_P6JA`，PROVED；序列，final 截断帧）**：同 G5-4。 -/
 theorem exists_seedSeq_hsmall_final_P6JA {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     {htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n} {htK : ∀ n, t n < (K n).horizon}
     {Hs : ℕ → ObservedHistory.{u}}
@@ -542,7 +492,7 @@ theorem exists_seedSeq_hsmall_final_P6JA {K : ℕ → RetainedCoreHistory.{u}} {
     (seedK : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aK n))
       ((K n).toHistory.activeStage (TnK n)) ((K n).toHistory.activeStage_mono (haTK n)) (pTK n))
     {r : ℝ} (hclockK : ∀ n, (aK n : ℝ) = (TnK n : ℝ) - r ^ 2)
-    (hsmallK : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (TnK n) (pTK n) r)
+    (hsmallK : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (TnK n) (pTK n) r)
     (hhalf : ∀ n, (TnK n : ℝ) - r ^ 2 / 2 ≤ σ n) :
     ∃ (aE : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haTE : ∀ n, aE n ≤ ts n)
       (pTE : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
@@ -557,7 +507,7 @@ theorem exists_seedSeq_hsmall_final_P6JA {K : ℕ → RetainedCoreHistory.{u}} {
           (h2' : (K n).toHistory.activeStage v' ≤ (K n).toHistory.activeStage (TnK n)),
           HEq ((seedE n).point ((Hs n).activeStage v) h1 h2)
             ((seedK n).point ((K n).toHistory.activeStage v') h1' h2')) ∧
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (ts n) (pTE n) (r / 100)) ∧
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (ts n) (pTE n) (r / 100)) ∧
       (∀ n, (aE n : ℝ) = (ts n : ℝ) - (r / 100) ^ 2) := by
   choose aE haTE pTE seedE h using fun n =>
     (K n).exists_seed_hsmall_final_P6JA ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
@@ -568,4 +518,4 @@ theorem exists_seedSeq_hsmall_final_P6JA {K : ℕ → RetainedCoreHistory.{u}} {
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

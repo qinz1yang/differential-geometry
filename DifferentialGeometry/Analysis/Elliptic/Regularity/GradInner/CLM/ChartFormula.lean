@@ -4,8 +4,8 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.V
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 

@@ -5,7 +5,7 @@ noncomputable section
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -66,4 +66,4 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball_of_ope
     closure_Ioo (by linarith : (0 : ℝ) ≠ θ)
   exact le_on_closure hshort (hcl.symm ▸ hc) continuousOn_const (hcl.symm ▸ ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

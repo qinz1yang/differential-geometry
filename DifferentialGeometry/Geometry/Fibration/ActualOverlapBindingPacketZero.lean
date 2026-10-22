@@ -2,34 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualOverlapBindingPacket
 import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClausesApplications
 import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
 
-/-!
-# FC23 items 1–2 at the two-stratum base: the zero radial block
-
-Blueprint `master207B.tex`, FC23 (B:1505–1538), binding matrix row "Zero radial: FC13's original
-shell and LC73 | original radial directional estimate, `R₀/r` retained; no bounded translation
-assumption". On `LocalChartPacketsZ`, at a circle centre `i` and a zero ball (centre `k`, radius
-`R₀`) whose cutoff support meets `D_i = B(i, 10ρ(i))`:
-
-* item 1: every `x ∈ D_i` lies in FC13's original shell `R₀/10 ≤ d(k, x) ≤ 10R₀`, and the scale
-  ratio `Λ_z ≤ R₀/ρ(i)` of LC73's adapted test holds (`R₀/r` retained, no bound on it);
-* item 2: for every unit `ξ`, a long endpoint `y` (the reference lift of length `400ρ(i)` in
-  direction `ξ`) and a `g`-unit `w₀` reaching it, with the reference circle's original tests
-  (near ball, far ball, separation `201ρ(i)`, (TR0) ball `B(i, 1000ρ(i))`) and LC73's original
-  radial test domain at scale `r = ρ(i)`: separation `ρ(i) < d(x, y)` and far ball
-  `ζ d(x, y) < ρ(i)`.
-
-* ROW `fc23_items12_zero_RFC`; consumer `fc23_zero_far_ball_RFC` (the radial test applies along
-  `w₀`: `|R₀ dη₀(w₀) − (d(k, y) − d(k, x))/d(x, y)| < ζ`, LC73's own conclusion via
-  `zero_adapted_test_phys_KA5`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -49,30 +28,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ_RFC23
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ_RFC23
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ_RFC23
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC23 items 1–2 for the zero radial block** (B:1505–1538, zero row of the binding matrix) on
-`LocalChartPacketsZ`, with `0 ≤ Λ`, `Δ ≥ 1`, `10⁶ΔΛ < 10⁻⁵`, `e < 1/40`, `1600·10⁶Δ ≤ T`,
-`20Λ_z ≤ T`, `0 < ζ ≤ 1/1000`, `β₂ ≤ 1/1000`: at a circle centre `i` and a zero ball meeting
-`D_i`, FC13's shell and LC73's scale ratio at every `x ∈ D_i`, and for every unit `ξ` the long
-endpoint `y` with the reference circle's original tests and LC73's original radial test domain
-at scale `ρ(i)`. -/
 theorem fc23_items12_zero_RFC
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
@@ -117,10 +87,6 @@ theorem fc23_items12_zero_RFC
     linarith
   exact ⟨y, w₀, hw₀, hgy, hD1, hD2, hlift, hxi, hyi, hsep, hTR, by linarith, hfar⟩
 
-/-- **Consumer: LC73's original radial test applies on FC23's configuration**: under the
-hypotheses of `fc23_items12_zero_RFC`, at every `x ∈ D_i` and unit `ξ` the long endpoint `y` and
-direction `w₀` of item 2 satisfy LC73's test at scale `ρ(i)`:
-`|R₀ dη₀(w₀) − (d(k, y) − d(k, x))/d(x, y)| < ζ`. -/
 theorem fc23_zero_far_ball_RFC
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)

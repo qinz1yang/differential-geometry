@@ -2,22 +2,12 @@ import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 import DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 
-/-!
-# Length-parametrised screw lifts and solid-torus marks
-
-The four connection models with nonpositive base curvature have fibre-preserving isometric
-recentering maps. Smooth screw diffeomorphisms are accompanied by their permutation groups,
-whose multiplication applies the right factor first. Positive fibre length scales the actual
-solid-torus quotient chart. The marked clockwise section and fibre satisfy exact Bezout
-identities and the filling matrix sends the meridian to the negative filling slope.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 private def screwLiftTranslate (v : ModelCoordinates) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
@@ -576,4 +566,4 @@ theorem screwLift_regressions :
         (-2 : ℤ) % 5 = 3 ∧ (3 : ℤ) ≠ 2 := by
   norm_num
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

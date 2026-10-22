@@ -1,22 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-/-!
-# A raw graph presentation of the standard three-sphere
-
-The standard three-sphere is the union of the two solid tori `‖z₁‖ ≤ ‖z₂‖` and `‖z₂‖ ≤ ‖z₁‖`
-glued along the Clifford torus by the map exchanging the two circle factors. Each solid torus is
-the trivial circle bundle over the closed disc. This gives a raw graph presentation of the
-standard three-sphere with two pieces, one pairing torus and no external tori.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 def sumInlRangeDiffeomorph {E H M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -399,12 +390,12 @@ def standardThreeSphereLiftRawGraphPresentation :
   seam_zero _ t := (cliffordTorusPoint_val t).symm
   seam_positive _ t s hs hs1 := by
     change cliffordSeamMap (t, s) =
-      sphereSwap (cliffordSeamMap (((cliffordMatching t), -(halfPoint s hs).val 0)))
+      sphereSwap (cliffordSeamMap (((cliffordMatching t), -(halfSpacePoint s hs).val 0)))
     rw [halfPoint_val_zero, cliffordMatching_apply]
     exact (sphereSwap_cliffordSeamMap_swap t (by linarith) hs1.le).symm
   seam_negative _ t s hs hs1 := by
     change cliffordSeamMap (t, s) =
-      cliffordSeamMap (t, -(halfPoint (-s) (neg_nonneg.mpr hs)).val 0)
+      cliffordSeamMap (t, -(halfSpacePoint (-s) (neg_nonneg.mpr hs)).val 0)
     rw [halfPoint_val_zero, neg_neg]
   seam_interior _ _ _ := BoundarylessManifold.isInteriorPoint
   seam_disjoint i j h := (h (Subsingleton.elim i j)).elim
@@ -421,4 +412,4 @@ def standardThreeSphereLiftRawGraphPresentation :
   externalPiece i := i.elim0
   external_owned i := i.elim0
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

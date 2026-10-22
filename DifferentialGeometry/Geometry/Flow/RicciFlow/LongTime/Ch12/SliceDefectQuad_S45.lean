@@ -3,21 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.GronwallLog_S4
 
 set_option autoImplicit false
 
-/-!
-# CH12-S45 / G1: from the LTF03 Ricci defect of a slice to the vector form used by the window
-
-`slice_defect_quad_S45`: on a regular slice at time `s`, `|2 s Ric(V,V) + g(V,V)| ≤ D g(V,V)` for
-every tangent vector `V`, where `D = NormalizedRicciDefect_S13 s q` (physical metric, no
-normalization left).  Together with `metric_variation_S45` this is the hypothesis `hdef` of the
-order-zero Grönwall step.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem slice_defect_quad_S45 {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -45,4 +36,4 @@ theorem slice_defect_quad_S45 {P : OrientedThreeStage.{u}} {g : P.Metric}
         mul_le_mul_of_nonneg_left hq hs.le
     _ = NormalizedRicciDefect_S13 s q * s.metric.inner q V V := by field_simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

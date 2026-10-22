@@ -1,47 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusSystem
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
-
-/-!
-# The component refinement of one old piece with Möbius core pieces
-
-Lane P1X2 (P1 wiring, the Möbius branch), assembly.
-
-Let `S` be a piece system of `mobiusBundleCarrier` with one external side `e₀`, whose collar is
-`mobiusExternalCollar` (for instance `E.toPieceSystem` for the elementary presentation `E` of
-the frozen hypothesis `hE`). From `MixedWiringData T i F P` and `0 < δ ≤ δ₀` the `BlockData` of
-the component is:
-
-* pieces `PI ⊕ (MI × Fin S.count) ⊕ T.OwnedSide i`: the planar pieces `Φ j` with base
-  `(P.pieces.base j).shrink δ`, for every Möbius piece `m` the pieces of `S` carried over along
-  `χ m` (`χ m ∘ S.map a`, base `(S.base a).shrink δ`), and the collar pieces;
-* synchronised seams `Fin P.cutCount ⊕ T.OwnedSide i`, as in P1W's wiring: the cuts and the tops of
-  the collar pieces. A side of the core is a side of a planar piece or the external side of the
-  carried-over `S` (`toSide`); the synchronisation on the external side of `S` is the
-  synchronisation of `χ m` with the flow of the side (`MixedWiringData.cutSyncχ`, `bottomSyncχ`),
-  read through `mobiusExternalCollar`;
-* given seams `MI × Fin S.seamCount`: the seams of `S` carried over along `χ m` and shrunk by `δ`
-  (`gseam`, a partial diffeomorphism because `χ m` is an injective local diffeomorphism at the
-  interior points of `mobiusBundleCarrier`);
-* external sides: the ports `0` of the collar pieces, equal to the old side collars of
-  `(T.reparam id).shrink δ`.
-
-`exists_componentRefinement_mobius` is the resulting component refinement for every small `δ`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusSystem
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 section Index
 
@@ -191,7 +161,7 @@ theorem flow_add (c : Fin P.cutCount ⊕ T.OwnedSide i) (a b : ℝ) (x : T.compo
 
 theorem halfSpace_ext {h h' : EuclideanHalfSpace 1} (e : h.val 0 = h'.val 0) : h = h' := by
   rw [← halfPoint_eq_self h h.2 rfl, ← halfPoint_eq_self h' h'.2 rfl]
-  have key : ∀ (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b), a = b → halfPoint a ha = halfPoint b hb := by
+  have key : ∀ (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b), a = b → halfSpacePoint a ha = halfSpacePoint b hb := by
     rintro a _ ha hb rfl
     rfl
   exact key _ _ _ _ e
@@ -200,12 +170,12 @@ include hSc in
 theorem mob_collar (m : P.pieces.MI) (t v : Circle) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
     Wd.map S hδ hδ1 hδ0 (.inr (.inl (m, (S.externalSide e₀).1)))
       (((S.base (S.externalSide e₀).1).shrink hδ hδ1).collar (S.externalSide e₀).2
-        (t, halfPoint r hr), v) =
-      Wd.χ m (mobiusExternalCollar ((t, v), halfPoint (δ * r) (mul_nonneg hδ.le hr))) := by
+        (t, halfSpacePoint r hr), v) =
+      Wd.χ m (mobiusExternalCollar ((t, v), halfSpacePoint (δ * r) (mul_nonneg hδ.le hr))) := by
   change Wd.χ m (S.map (S.externalSide e₀).1 (((S.base (S.externalSide e₀).1).shrink hδ hδ1).collar
-    (S.externalSide e₀).2 (t, halfPoint r hr), v)) = _
+    (S.externalSide e₀).2 (t, halfSpacePoint r hr), v)) = _
   rw [shrink_collar_halfPoint]
-  exact congrArg (Wd.χ m) (hSc ((t, v), halfPoint (δ * r) (mul_nonneg hδ.le hr))
+  exact congrArg (Wd.χ m) (hSc ((t, v), halfSpacePoint (δ * r) (mul_nonneg hδ.le hr))
     (show δ * r < 1 by nlinarith))
 
 include hSc in
@@ -222,13 +192,13 @@ include hSc in
 theorem sync_toSide_cut (w : P.pieces.Side) (c : Fin P.cutCount) (b : Bool)
     (h : P.cutSide c b = w) (t v : Circle) (r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1) :
     Wd.map S hδ hδ1 hδ0 (toSide T i P S e₀ w).1 ((Wd.base S hδ hδ1 hδ0 _).collar
-      (toSide T i P S e₀ w).2 (t, halfPoint r hr), v) =
+      (toSide T i P S e₀ w).2 (t, halfSpacePoint r hr), v) =
       (MobiusCore.cutLift F P c).flow (if b then δ * r else -(δ * r))
         (Wd.map S hδ hδ1 hδ0 (toSide T i P S e₀ w).1 ((Wd.base S hδ hδ1 hδ0 _).collar
           (toSide T i P S e₀ w).2 (t, halfZero), v)) := by
   have hlt : δ * r < Wd.δ₀ := by nlinarith [Wd.δ₀_pos]
   rcases w with ⟨j, l⟩ | m
-  · change Wd.Φ j (((P.pieces.base j).shrink hδ hδ1).collar l (t, halfPoint r hr), v) =
+  · change Wd.Φ j (((P.pieces.base j).shrink hδ hδ1).collar l (t, halfSpacePoint r hr), v) =
       (MobiusCore.cutLift F P c).flow (if b then δ * r else -(δ * r))
         (Wd.Φ j (((P.pieces.base j).shrink hδ hδ1).collar l (t, halfZero), v))
     rw [shrink_collar_halfPoint, shrink_collar_halfZero]
@@ -241,13 +211,13 @@ include hSc in
 theorem sync_toSide_bottom (w : P.pieces.Side) (h : P.IsBottom w) (t v : Circle) (r : ℝ)
     (hr : 0 ≤ r) (hr1 : r < 1) :
     Wd.map S hδ hδ1 hδ0 (toSide T i P S e₀ w).1 ((Wd.base S hδ hδ1 hδ0 _).collar
-      (toSide T i P S e₀ w).2 (t, halfPoint r hr), v) =
+      (toSide T i P S e₀ w).2 (t, halfSpacePoint r hr), v) =
       (MobiusCore.bottomLift F P w h).flow (δ * r)
         (Wd.map S hδ hδ1 hδ0 (toSide T i P S e₀ w).1 ((Wd.base S hδ hδ1 hδ0 _).collar
           (toSide T i P S e₀ w).2 (t, halfZero), v)) := by
   have hlt : δ * r < Wd.δ₀ := by nlinarith [Wd.δ₀_pos]
   rcases w with ⟨j, l⟩ | m
-  · change Wd.Φ j (((P.pieces.base j).shrink hδ hδ1).collar l (t, halfPoint r hr), v) =
+  · change Wd.Φ j (((P.pieces.base j).shrink hδ hδ1).collar l (t, halfSpacePoint r hr), v) =
       (MobiusCore.bottomLift F P _ h).flow (δ * r)
         (Wd.Φ j (((P.pieces.base j).shrink hδ hδ1).collar l (t, halfZero), v))
     rw [shrink_collar_halfPoint, shrink_collar_halfZero]
@@ -343,13 +313,13 @@ theorem gseam_neg (a : P.pieces.MI × Fin S.seamCount) (t : Torus) (s : ℝ) (hs
     (h1 : -1 < s) :
     Wd.gseam S hδ hδ1 a (t, s) = Wd.map S hδ hδ1 hδ0 (.inr (.inl (a.1, (S.side a.2 true).1)))
       (((S.base (S.side a.2 true).1).shrink hδ hδ1).collar (S.side a.2 true).2
-        (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2) := by
+        (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2) := by
   rw [Wd.gseam_apply, S.seam_neg a.2 t (δ * s) (by nlinarith) (by nlinarith)]
   change _ = Wd.χ a.1 (S.map (S.side a.2 true).1 (((S.base (S.side a.2 true).1).shrink hδ
-    hδ1).collar (S.side a.2 true).2 (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2))
+    hδ1).collar (S.side a.2 true).2 (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2))
   rw [shrink_collar_halfPoint]
-  have e : halfPoint (-(δ * s)) (neg_nonneg.2 (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) =
-      halfPoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.2 hs)) :=
+  have e : halfSpacePoint (-(δ * s)) (neg_nonneg.2 (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) =
+      halfSpacePoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.2 hs)) :=
     halfSpace_ext (by change -(δ * s) = δ * -s; ring)
   rw [e]
 
@@ -357,10 +327,10 @@ theorem gseam_pos (a : P.pieces.MI × Fin S.seamCount) (t : Torus) (s : ℝ) (hs
     (h1 : s < 1) :
     Wd.gseam S hδ hδ1 a (t, s) = Wd.map S hδ hδ1 hδ0 (.inr (.inl (a.1, (S.side a.2 false).1)))
       (((S.base (S.side a.2 false).1).shrink hδ hδ1).collar (S.side a.2 false).2
-        ((S.matching a.2 t).1, halfPoint s hs), (S.matching a.2 t).2) := by
+        ((S.matching a.2 t).1, halfSpacePoint s hs), (S.matching a.2 t).2) := by
   rw [Wd.gseam_apply, S.seam_pos a.2 t (δ * s) (mul_nonneg hδ.le hs) (by nlinarith)]
   change _ = Wd.χ a.1 (S.map (S.side a.2 false).1 (((S.base (S.side a.2 false).1).shrink hδ
-    hδ1).collar (S.side a.2 false).2 ((S.matching a.2 t).1, halfPoint s hs), (S.matching a.2 t).2))
+    hδ1).collar (S.side a.2 false).2 ((S.matching a.2 t).1, halfSpacePoint s hs), (S.matching a.2 t).2))
   rw [shrink_collar_halfPoint]
 
 include hS1 in
@@ -534,7 +504,7 @@ theorem port_collar (e : T.OwnedSide i) (p : Torus × EuclideanHalfSpace 1)
         e.val p := by
   obtain ⟨⟨t, v⟩, h⟩ := p
   have hr : 0 ≤ h.val 0 := h.2
-  have hh : halfPoint (h.val 0) hr = h := halfPoint_eq_self h hr rfl
+  have hh : halfSpacePoint (h.val 0) hr = h := halfPoint_eq_self h hr rfl
   have hp' : h.val 0 < 1 := hp
   rw [sideCollar_shrink_reparam]
   change (collarPieceMap (D.level 0) (Wd.K e) (((planarBase.{u} 2 (Or.inl rfl)).shrink
@@ -601,7 +571,7 @@ include hSc in
 theorem sync_left (c : Fin P.cutCount ⊕ T.OwnedSide i) (t v : Circle) (r : ℝ) (hr : 0 ≤ r)
     (hr1 : r < 1) :
     Wd.map S hδ hδ1 hδ0 (Wd.side S e₀ c true).1 ((Wd.base S hδ hδ1 hδ0 _).collar
-      (Wd.side S e₀ c true).2 (t, halfPoint r hr), v) =
+      (Wd.side S e₀ c true).2 (t, halfSpacePoint r hr), v) =
       Wd.flow c (-(δ * r)) (Wd.map S hδ hδ1 hδ0 (Wd.side S e₀ c true).1
         ((Wd.base S hδ hδ1 hδ0 _).collar (Wd.side S e₀ c true).2 (t, halfZero), v)) := by
   rcases c with c | s
@@ -617,7 +587,7 @@ include hSc in
 theorem sync_right (c : Fin P.cutCount ⊕ T.OwnedSide i) (t v : Circle) (r : ℝ) (hr : 0 ≤ r)
     (hr1 : r < 1) :
     Wd.map S hδ hδ1 hδ0 (Wd.side S e₀ c false).1 ((Wd.base S hδ hδ1 hδ0 _).collar
-      (Wd.side S e₀ c false).2 (t, halfPoint r hr), v) =
+      (Wd.side S e₀ c false).2 (t, halfSpacePoint r hr), v) =
       Wd.flow c (δ * r) (Wd.map S hδ hδ1 hδ0 (Wd.side S e₀ c false).1
         ((Wd.base S hδ hδ1 hδ0 _).collar (Wd.side S e₀ c false).2 (t, halfZero), v)) := by
   rcases c with c | s
@@ -823,9 +793,9 @@ def blockData :
 
 end MixedWiringData
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 variable {W : CompactCarrier.{u}}
 
@@ -843,7 +813,7 @@ theorem exists_componentRefinement_mobius (T : TorusPresentation W) (i : Fin T.c
         F.base.Carrier ∞)
       (_hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
       (_hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
-        ι (M.collar (t, halfPoint s hs)) = c (σ t, if b then s else -s))
+        ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
       (_hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
       (L : LiftedBicollar F c),
       ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
@@ -852,7 +822,7 @@ theorem exists_componentRefinement_mobius (T : TorusPresentation W) (i : Fin T.c
         range χ = F.projection ⁻¹' range ι ∧
         range (fun t => χ (mobiusExternalCollar (t, halfZero))) =
           F.projection ⁻¹' range (fun θ => c (θ, 0)) ∧
-        ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfPoint s hs)) =
+        ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfSpacePoint s hs)) =
           L.flow (if b then s else -s) (χ (mobiusExternalCollar (t, halfZero)))) :
     ∃ δ₀ > 0, ∀ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1), δ ≤ δ₀ →
       Nonempty (((T.reparam fun _ => Diffeomorph.refl torusModel Torus ∞).shrink hδ hδ1)
@@ -863,4 +833,4 @@ theorem exists_componentRefinement_mobius (T : TorusPresentation W) (i : Fin T.c
     ⟨(Wd.blockData S e₀ hS1 hSc hδ hδ1 hδ0).toComponentRefinement (portEquiv T i hδ hδ1)
       fun e p hp => Wd.port_collar hδ hδ1 hδ0 e p hp⟩⟩
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring

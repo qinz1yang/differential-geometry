@@ -1,39 +1,16 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowEdp02
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeComponentsFCW
 
-/-!
-# FC37 (proper edge disk bundles with faces): the row candidate, v2
-
-Lane S-FC-WRAP2, group G7 (suffix `_FCW`). Blueprint `master207B.tex`, FC37
-(`found:fibration-edge-bundles`, B:6260–6285) with EDP04 (B:6949–7038), EDP05 (B:7040–7090) and
-FDC02 (B:7246–7283). `Gaf02ChainEJA.fc37_row_edp05_FCW` (final family `LocalChartPacketsC14Z`,
-chain with (JA), the smooth stage bases `A` of D74-2, ZSP04's `K₃, D₃`) is the conjunction of
-
-1. `fc37_row_edp02_FCW` (the earlier delivered row: the whole EDP02 row, whole smooth disk over
-   every point of `B₂` with its rim, ontoness, properness over the height sublevel, FDC02
-   compactness reduced to FDC01);
-2. E1 (`edgeCompactDomain_EFE`, EDP05 / FDC02): the edge base `C₂ = π₂E(M₂ ∩ X₂)` is compact,
-   `M₂ ∩ X₂ = f₂⁻¹(C₂) ∩ X₂` (saturation), and at every frontier point of `C₂` a smooth local
-   defining function with nonzero differential, `C₂ = {φ ≥ 0}` locally (zero faces by ZSP03's
-   descent, free slim faces by the slim end tube);
-3. FDC02's finite components (`fc37_components_FCW`, E2 of S-EDGE-INT): `C₂` is a finite union of
-   smoothly embedded arcs and circles, the arc endpoints being exactly its frontier.
-
-The hypothesis `hcpt` is FDC02's compactness of `M^edge = M₂ ∩ X₂` (the tail form discharging it
-is `eventually_fc37_row_C14Z_FCW`, same file family); the numerics are the register's.
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open GC.GraphManifold.Assembly.FC39P0 DifferentialGeometry.Topology.Manifold.OneManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0 DifferentialGeometry.Topology.Manifold.OneManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -66,7 +43,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **FC37, the row candidate on the final family** (see the module docstring). -/
 theorem fc37_row_edp05_FCW
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)

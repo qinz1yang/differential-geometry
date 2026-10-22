@@ -8,8 +8,6 @@ noncomputable section
 open Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-
-
 namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Geometry (diskExtension diskExtension_coe)

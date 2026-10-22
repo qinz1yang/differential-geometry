@@ -5,31 +5,6 @@ import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Standard surface interval products over base arcs (draft 74 §5.2 D, D74-10, package S0)
-
-Lane C14-EDP-FDCe. Review 74 D74-10: the whole `S² × I` / `T² × I` product over an arc of the slim
-base needs proper-submersion flow transport; SLIM-STD only gives the standard type of ONE fibre.
-The interfaces of draft 74 §5.2 D (names `…74` there, `…_EFE` here; FROZEN in
-`build-logs/resume/state-C14-EDP-FDCe.md`):
-
-* `ProperSmoothSurfaceSubmersion_EFE I M ι Bs`: a smooth map `f : M → H` with open source
-  `f⁻¹(Bs)`, compact preimages of compact subsets of `Bs`, a graph atlas of `Bs`
-  (`GraphAtlas1_BCF`, lane B-BCF134) and open regions covering `Bs`, inside the chart pieces, on
-  whose preimages the chart coordinate `κ_i ∘ f` is a submersion.
-* `SmoothEmbeddedBaseArc_EFE Bs`: a smooth regular injective arc `[0, 1] → Bs` (the arc fields of
-  `SmoothCompactOneDomain_BCF`; constructors `SmoothCompactOneDomain_BCF.arc_EFE`, `loopArc_EFE`).
-* `StandardWholeSurfaceFibre_EFE P IF F w`: a smooth embedding of a model surface `F` onto the WHOLE
-  fibre `f⁻¹(w)`.
-* `WholeSurfaceIntervalProduct_EFE P γ F₀`: the output contract — a smooth full-rank injective map
-  `F × [0, 1] → M` with whole range `f⁻¹(γ[0, 1])`, `f ∘ map = γ ∘ pr₂`, equal to `F₀` on the first
-  end, onto the whole fibre over `γ 1` on the second end.
-* `exists_standard_surface_interval_product_EFE`: the kernel. Route (no global base coordinate):
-  a Lebesgue subdivision of `[0, 1]` into windows inside single regions, one global level
-  transport per window (`exists_global_interval_transport_EFE`), the composite
-  `Ψ_t = D_n(a_n t) ∘ ⋯ ∘ D_1(a_1 t)` with smooth clamps `λ_k`, and `map (x, t) = Ψ_t (F₀ x)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,20 +24,13 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF]
   {IF : ModelWithCorners ℝ EF HF} {F : Type*} [TopologicalSpace F] [ChartedSpace HF F]
 
-/-- **A proper smooth submersion over a one-dimensional graph-atlas base** (draft 74 §5.2 D,
-`ProperSmoothSurfaceSubmersion74`): `f : M → H` smooth, `f⁻¹(Bs)` open, compact preimages of
-compact subsets of `Bs`, a graph atlas of `Bs`, and open regions covering `Bs`, inside the chart
-pieces, over which the chart coordinate `κ_i ∘ f` is a submersion. -/
 structure ProperSmoothSurfaceSubmersion_EFE (I : ModelWithCorners ℝ E HM) (M : Type*)
     [TopologicalSpace M] [ChartedSpace HM M] (ι : Type*) (Bs : Set H) where
-  /-- The projection. -/
   toFun : M → H
   smooth : ContMDiff I 𝓘(ℝ, H) ∞ toFun
   isOpen_source : IsOpen (toFun ⁻¹' Bs)
   proper : ∀ K : Set H, IsCompact K → K ⊆ Bs → IsCompact (toFun ⁻¹' K)
-  /-- The graph atlas of the base. -/
   atlas : GraphAtlas1_BCF ι Bs
-  /-- The submersion regions. -/
   region : ι → Set H
   isOpen_region : ∀ i, IsOpen (region i)
   region_cover : Bs ⊆ ⋃ i, region i
@@ -70,33 +38,23 @@ structure ProperSmoothSurfaceSubmersion_EFE (I : ModelWithCorners ℝ E HM) (M :
   submersion : ∀ i x, toFun x ∈ region i ∩ Bs →
     Function.Surjective (mfderiv I 𝓘(ℝ, ℝ) (fun y => atlas.coord i (toFun y)) x)
 
-/-- **A smooth regular embedded base arc** (draft 74 §5.2 D, `SmoothEmbeddedBaseArc74`): the arc
-fields of `SmoothCompactOneDomain_BCF`. -/
 structure SmoothEmbeddedBaseArc_EFE (Bs : Set H) where
-  /-- The parametrization on `[0, 1]`. -/
   toFun : ℝ → H
   smooth : ContDiffOn ℝ ∞ toFun (Icc 0 1)
   injOn : InjOn toFun (Icc 0 1)
   deriv_ne : ∀ t ∈ Icc (0 : ℝ) 1, derivWithin toFun (Icc 0 1) t ≠ 0
   mapsTo : MapsTo toFun (Icc 0 1) Bs
 
-/-- **A standard whole fibre** (draft 74 §5.2 D, `StandardWholeSurfaceFibre74`): a smooth
-embedding of the model surface `F` onto the WHOLE fibre over `w`. -/
 structure StandardWholeSurfaceFibre_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
     (IF : ModelWithCorners ℝ EF HF) (F : Type*) [TopologicalSpace F] [ChartedSpace HF F]
     (w : H) where
-  /-- The embedding. -/
   emb : F → M
   isSmoothEmbedding : IsSmoothEmbedding IF I ∞ emb
   range_eq : range emb = P.toFun ⁻¹' {w}
 
-/-- **The whole interval product** (draft 74 §5.2 D, `WholeSurfaceIntervalProduct74`, output
-contract of D74-10): a smooth full-rank injective map `F × [0, 1] → M` with whole range, over the
-arc, equal to the given standard fibre on the first end and onto the whole fibre on the second. -/
 structure WholeSurfaceIntervalProduct_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
     (γ : SmoothEmbeddedBaseArc_EFE Bs) (F₀ : StandardWholeSurfaceFibre_EFE P IF F (γ.toFun 0))
     where
-  /-- The product map. -/
   map : F × Icc (0 : ℝ) 1 → M
   smooth : ContMDiff (IF.prod (𝓡∂ 1)) I ∞ map
   injective : Function.Injective map
@@ -111,7 +69,6 @@ end Structures
 
 section Arcs
 
-/-- A `1`-periodic function injective on `[0, 1)` is injective on every `[t₀, t₀ + 1)`. -/
 theorem injOn_Ico_of_periodic_EFE {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
     (hinj : InjOn φ (Ico 0 1))
     (t₀ : ℝ) : InjOn φ (Ico t₀ (t₀ + 1)) := by
@@ -142,8 +99,6 @@ theorem injOn_Ico_of_periodic_EFE {α : Type*} {φ : ℝ → α} (hper : Periodi
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
 
-
-/-- The arc `k` of a compact smooth one-dimensional domain as a base arc. -/
 def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF.arc_EFE
     (D : SmoothCompactOneDomain_BCF Bs) (k : Fin D.m) : SmoothEmbeddedBaseArc_EFE Bs where
   toFun := D.arc k
@@ -154,7 +109,6 @@ def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF.arc_EFE
     rw [D.carrier_eq]
     exact Or.inl (mem_iUnion.mpr ⟨k, t, ht, rfl⟩))
 
-/-- A proper sub-arc `s ↦ loop j (t₀ + ℓ s)`, `0 < ℓ < 1`, of a loop component as a base arc. -/
 def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF.loopArc_EFE
     (D : SmoothCompactOneDomain_BCF Bs) (j : Fin D.l) (t₀ ℓ : ℝ) (hℓ : ℓ ∈ Ioo (0 : ℝ) 1) :
     SmoothEmbeddedBaseArc_EFE Bs where
@@ -187,8 +141,6 @@ end Arcs
 
 section Clamp
 
-/-- The smooth clamp at `c` of width `δ`: `= t` for `t ≤ c - δ`, `= c` for `t ≥ c`, with values in
-`[c - δ, c]` for `t ≥ c - δ`. -/
 def clamp_EFE (c δ t : ℝ) : ℝ :=
   c - δ + δ * ((t - (c - δ)) / δ + (1 - (t - (c - δ)) / δ) *
     Real.smoothTransition ((t - (c - δ)) / δ))
@@ -226,8 +178,6 @@ theorem clamp_mem_EFE {c δ t : ℝ} (hδ : 0 < δ) (ht : c - δ ≤ t) :
       constructor <;> linarith
   constructor <;> nlinarith [hζ.1, hζ.2]
 
-/-- The clamps of the composite transport: `λ_0 = 0`, `λ_k` the clamp at `k/n` of width `1/n` for
-`0 < k < n`, `λ_k = id` for `k ≥ n`. -/
 def lam_EFE (n k : ℕ) : ℝ → ℝ :=
   if k = 0 then fun _ => 0 else if k < n then clamp_EFE ((k : ℝ) / n) (1 / n) else id
 
@@ -271,9 +221,6 @@ theorem lam_self_EFE {n : ℕ} (hn : 0 < n) : lam_EFE n n = id := by
   unfold lam_EFE
   simp [hn.ne']
 
-/-- **The step property of the clamps**: for `k < n` and `t ∈ [0, 1]`, either
-`λ_k t = λ_{k+1} t`, or
-both lie in the window `[(k-1)/n, (k+1)/n] ∩ [0, 1]`. -/
 theorem lam_step_EFE {n k : ℕ} (hkn : k < n) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     lam_EFE n k t = lam_EFE n (k + 1) t ∨
       (lam_EFE n k t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1 ∧
@@ -284,7 +231,6 @@ theorem lam_step_EFE {n k : ℕ} (hkn : k < n) {t : ℝ} (ht : t ∈ Icc (0 : �
   have hkn' : (k : ℝ) + 1 ≤ n := by exact_mod_cast hkn
   have hm0 := lam_mem_EFE (k := k) hn ht
   have hm1 := lam_mem_EFE (k := k + 1) hn ht
-  -- the next clamp, as a function of `t`
   have hnext : ∀ {t : ℝ}, t ∈ Icc (0 : ℝ) 1 → (k : ℝ) / n - 1 / n ≤ t →
       lam_EFE n (k + 1) t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) := by
     intro t ht hkt
@@ -344,14 +290,11 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
 
 namespace ProperSmoothSurfaceSubmersion_EFE
 
-/-- The open set of chart parameters whose image lies in the submersion region. -/
 theorem isOpen_good_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (i : ι) :
     IsOpen (P.atlas.dom i ∩ P.atlas.param i ⁻¹' P.region i) :=
   (P.atlas.param_smooth i).continuousOn.isOpen_inter_preimage (P.atlas.isOpen_dom i)
     (P.isOpen_region i)
 
-/-- **A window of an arc inside one region** has chart parameters in a closed interval of good
-parameters, and the arc is the chart parametrization of its parameters there. -/
 theorem arc_window_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
     (γ : SmoothEmbeddedBaseArc_EFE Bs) (i : ι) {W : Set ℝ} (hWc : IsCompact W)
     (hWp : IsPreconnected W) (hWne : W.Nonempty) (hW01 : W ⊆ Icc 0 1)
@@ -379,8 +322,6 @@ theorem arc_window_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
   rw [(hpt u hu).2]
   exact hreg u hu
 
-/-- **A Lebesgue subdivision** of `[0, 1]` for an arc: there are `n > 0` and regions `c k` with
-`γ ([(k - 1)/n, (k + 1)/n] ∩ [0, 1]) ⊆ region (c k)` for every `k`. -/
 theorem exists_subdivision_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
     (γ : SmoothEmbeddedBaseArc_EFE Bs) :
     ∃ n : ℕ, 0 < n ∧ ∃ c : ℕ → ι, ∀ k : ℕ,
@@ -429,10 +370,6 @@ theorem exists_subdivision_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SecondCountableTopology M]
 
-/-- **Level transport in one chart** (from `exists_global_interval_transport_EFE` on the open set
-`f⁻¹(ψ_i(a', b'))`): for a closed interval `[α, β]` of good parameters there is a jointly smooth
-family of diffeomorphisms of `M` with `D 0 = id`, `(D s)⁻¹ = D (-s)`, moving the whole fibre over
-`ψ_i b` onto the whole fibre over `ψ_i t` by `D (t - b)`, for `b, t ∈ [α, β]`. -/
 theorem exists_chart_transport_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (i : ι)
     {α β : ℝ} (hαβ : α ≤ β) (hI : Icc α β ⊆ P.atlas.dom i ∩ P.atlas.param i ⁻¹' P.region i) :
     ∃ D : ℝ → M ≃ₘ⟮I, I⟯ M,
@@ -521,7 +458,6 @@ section ArcCalculus
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
 
-/-- A function smooth within `[0, 1]` is smooth on the manifold with boundary `[0, 1]`. -/
 theorem contMDiff_Icc_of_contDiffOn_EFE {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {g : ℝ → G} (hg : ContDiffOn ℝ ∞ g (Icc 0 1)) :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, G) ∞ (fun s : Icc (0 : ℝ) 1 => g s) := by
@@ -530,12 +466,10 @@ theorem contMDiff_Icc_of_contDiffOn_EFE {G : Type*} [NormedAddCommGroup G] [Norm
   intro z hz
   simp [projIcc_of_mem zero_le_one hz]
 
-/-- The arc on the manifold with boundary `[0, 1]` is smooth. -/
 theorem contMDiff_arc_EFE (γ : SmoothEmbeddedBaseArc_EFE Bs) :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ (fun s : Icc (0 : ℝ) 1 => γ.toFun s) :=
   contMDiff_Icc_of_contDiffOn_EFE γ.smooth
 
-/-- The differential of the arc on `[0, 1]` sends `1` to the derivative within `[0, 1]`. -/
 theorem mfderiv_arc_one_EFE (γ : SmoothEmbeddedBaseArc_EFE Bs) (t : Icc (0 : ℝ) 1) :
     mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) t 1 =
       derivWithin γ.toFun (Icc 0 1) t := by
@@ -550,7 +484,6 @@ theorem mfderiv_arc_one_EFE (γ : SmoothEmbeddedBaseArc_EFE Bs) (t : Icc (0 : �
   rw [A, mfderivWithin_eq_fderivWithin]
   rfl
 
-/-- **The arc is an immersion of `[0, 1]`**: its differential is injective. -/
 theorem mfderiv_arc_injective_EFE (γ : SmoothEmbeddedBaseArc_EFE Bs) (t : Icc (0 : ℝ) 1) :
     Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) t) := by
   rw [injective_iff_map_eq_zero]
@@ -579,11 +512,9 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- The shift of step `k` at time `t`: `κ_k (γ (λ_{k+1} t)) - κ_k (γ (λ_k t))`. -/
 def stepShift_EFE (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) (t : ℝ) : ℝ :=
   κ k (γ (lam_EFE n (k + 1) t)) - κ k (γ (lam_EFE n k t))
 
-/-- The composite transport `Ψ_k t = D_{k-1} (a_{k-1} t) ∘ ⋯ ∘ D_0 (a_0 t)`. -/
 def compTransport_EFE (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M) (γ : ℝ → H) :
     ℕ → ℝ → M ≃ₘ⟮I, I⟯ M
   | 0, _ => Diffeomorph.refl I M ∞
@@ -599,7 +530,6 @@ theorem compTransport_succ_apply_EFE (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D
       D k (stepShift_EFE n κ γ k t) (compTransport_EFE n κ D γ k t y) :=
   rfl
 
-/-- The step shifts are smooth within `[0, 1]`. -/
 theorem contDiffOn_stepShift_EFE {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) {γ : ℝ → H}
     (hγ : ContDiffOn ℝ ∞ γ (Icc 0 1)) (k : ℕ) :
     ContDiffOn ℝ ∞ (stepShift_EFE n κ γ k) (Icc 0 1) := by
@@ -607,13 +537,11 @@ theorem contDiffOn_stepShift_EFE {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ
     hγ.comp (contDiff_lam_EFE n j).contDiffOn (fun t ht => lam_mem_EFE hn ht)
   exact ((κ k).contDiff.comp_contDiffOn (hl (k + 1))).sub ((κ k).contDiff.comp_contDiffOn (hl k))
 
-/-- At time `0` all step shifts vanish. -/
 theorem stepShift_zero_EFE {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) :
     stepShift_EFE n κ γ k 0 = 0 := by
   unfold stepShift_EFE
   rw [lam_zero_EFE hn, lam_zero_EFE hn, sub_self]
 
-/-- At time `0` the composite transport is the identity. -/
 theorem compTransport_at_zero_EFE {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ)
     {D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M} (hD0 : ∀ k y, D k 0 y = y) (γ : ℝ → H) (k : ℕ) (y : M) :
     compTransport_EFE n κ D γ k 0 y = y := by
@@ -621,7 +549,6 @@ theorem compTransport_at_zero_EFE {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[�
   | zero => rfl
   | succ k ih => rw [compTransport_succ_apply_EFE, stepShift_zero_EFE hn, hD0, ih]
 
-/-- **Joint smoothness of the composite transport** applied to a smooth map `e : F → M`. -/
 theorem contMDiff_compTransport_EFE {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF]
     [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} {F : Type*} [TopologicalSpace F]
     [ChartedSpace HF F] {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) {D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M}
@@ -642,10 +569,6 @@ namespace ProperSmoothSurfaceSubmersion_EFE
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SecondCountableTopology M]
 
-/-- **Step transports along an arc**: a subdivision `n > 0`, chart coordinates `κ k` and global
-level transports `D k` (jointly smooth, `D k 0 = id`, `(D k s)⁻¹ = D k (-s)`) such that for `k < n`
-and `u, v ∈ {λ_k t, λ_{k+1} t}` the diffeomorphism `D k (κ k (γ v) - κ k (γ u))` carries the
-fibre over `γ u` into the fibre over `γ v`. -/
 theorem exists_step_transports_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
     (γ : SmoothEmbeddedBaseArc_EFE Bs) :
     ∃ n : ℕ, 0 < n ∧ ∃ (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M),
@@ -718,12 +641,6 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF]
   {IF : ModelWithCorners ℝ EF HF} {F : Type*} [TopologicalSpace F] [ChartedSpace HF F]
 
-/-- **Standard surface interval product over a base arc** (draft 74 §5.2 D, D74-10, kernel S0):
-for a proper smooth submersion over a graph-atlas base, a smooth regular embedded base arc `γ` and
-a smooth embedding `F₀` of a model manifold onto the whole fibre over `γ 0`, the composite level
-transport `map (x, t) = Ψ_t (F₀ x)` is a smooth full-rank injective map `F × [0, 1] → M` onto the
-whole preimage of `γ [0, 1]`, over `γ`, equal to `F₀` on the first end and onto the whole fibre over
-`γ 1` on the second end. (The frozen instance `[IsManifold IF ∞ F]` is not needed and dropped.) -/
 theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M] [SecondCountableTopology M]
     (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (γ : SmoothEmbeddedBaseArc_EFE Bs)
@@ -734,7 +651,6 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
     have h := mem_range_self (f := F₀.emb) x
     rw [F₀.range_eq] at h
     exact h
-  -- forward fibre bookkeeping
   have hfwd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ k ≤ n, ∀ x, P.toFun x = γ.toFun 0 →
       P.toFun (compTransport_EFE n κ D γ.toFun k t x) = γ.toFun (lam_EFE n k t) := by
     intro t ht k
@@ -747,7 +663,6 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
       intro hk x hx
       rw [compTransport_succ_apply_EFE]
       exact hstep k (by omega) t ht _ _ (Or.inl rfl) (Or.inr rfl) _ (ih (by omega) x hx)
-  -- backward fibre bookkeeping
   have hbwd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ k ≤ n, ∀ y, P.toFun y = γ.toFun (lam_EFE n k t) →
       P.toFun ((compTransport_EFE n κ D γ.toFun k t).symm y) = γ.toFun 0 := by
     intro t ht k
@@ -794,7 +709,7 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
     rw [show map = fun z => compTransport_EFE n κ D γ.toFun n z.2 (F₀.emb z.1) from funext hmap]
     exact contMDiff_compTransport_EFE hn κ hDj γ.smooth F₀.isSmoothEmbedding.contMDiff n
   refine ⟨⟨map, hsm, ?_, ?_, ?_, hproj, ?_, ?_⟩⟩
-  · -- injective
+  ·
     intro z z' h
     have ht : z.2 = z'.2 :=
       Subtype.ext (γ.injOn z.2.2 z'.2.2 (by rw [← hproj z, ← hproj z', h]))
@@ -803,13 +718,12 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
       rw [← hmap, h, hmap, ht]
     exact Prod.ext (F₀.isSmoothEmbedding.isEmbedding.injective
       ((compTransport_EFE n κ D γ.toFun n z.2).injective h')) ht
-  · -- injective differential
+  ·
     intro z
     have hn0 : (∞ : WithTop ℕ∞) ≠ 0 := by simp
     have hmd : MDifferentiableAt (IF.prod (𝓡∂ 1)) I map z := (hsm z).mdifferentiableAt hn0
     rw [injective_iff_map_eq_zero]
     intro v hv
-    -- (i) the interval component vanishes
     have hPd : MDifferentiableAt I 𝓘(ℝ, H) P.toFun (map z) :=
       (P.smooth (map z)).mdifferentiableAt hn0
     have hcomp : P.toFun ∘ map = (fun s : Icc (0 : ℝ) 1 => γ.toFun s) ∘ Prod.snd := funext hproj
@@ -823,7 +737,6 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
     rw [mfderiv_comp z hγd hsndd, mfderiv_snd] at h1
     change mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) z.2 v.2 = 0 at h1
     have hv2 : v.2 = 0 := mfderiv_arc_injective_EFE γ z.2 (h1.trans (map_zero _).symm)
-    -- (ii) the fibre component vanishes
     let j : F → F × Icc (0 : ℝ) 1 := fun x => (x, z.2)
     have hjD : HasMFDerivAt IF (IF.prod (𝓡∂ 1)) j z.1
         ((ContinuousLinearMap.id ℝ (TangentSpace IF z.1)).prod 0) :=
@@ -853,7 +766,7 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
     have hv1 : v.1 = 0 :=
       F₀.isSmoothEmbedding.isImmersion.mfderiv_injective hn0 z.1 (h4.trans (map_zero _).symm)
     exact Prod.ext hv1 hv2
-  · -- whole range
+  ·
     ext y
     constructor
     · rintro ⟨z, rfl⟩
@@ -861,11 +774,11 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
     · rintro ⟨t, ht, hty⟩
       obtain ⟨x, hx⟩ := hsurj t ht y hty.symm
       exact ⟨_, hx⟩
-  · -- the first end
+  ·
     intro x
     rw [hmap]
     exact compTransport_at_zero_EFE hn κ hD0 γ.toFun n (F₀.emb x)
-  · -- the second end
+  ·
     ext y
     constructor
     · rintro ⟨x, rfl⟩

@@ -1,31 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.CurvatureAssembly
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.BoundaryAssembly
 
-/-!
-# IMS04 / G6（S-A10-BOUNDARY, suffix `_BD`）：边界项 `< π` 的最终组装（曲率输入为 `↥ball` 上的性质参数）
-
-`BoundaryAssembly.boundary_integral_le_BD`（`|∫ density| ≤ Kc · √(t(1+acc))·L`）+
-`CurvatureAssembly.sqrt_curvature_transported_eq_BD`（stage 曲率 = `(√t)⁻¹ ·` ball 上 `ĝ_t` 曲率）：
-
-`ĝ_t`-曲率 `≤ κ₁` ⇒ `Kc = κ₁ (√t)⁻¹` ⇒ `|∫ density| ≤ κ₁ · √(1 + acc t) · L`。
-
-`↥ball` 上的曲率界（O-W-CURV：`horocycle` 模型曲率 `1/2` + `metric_error` k=1）用显式性质参数 `hcurv`
-（对每个 `s` 的数值不等式）进入，不引入新结构；O-W-CURV 交付后 `hcurv` 用其定理实例化。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology MeasureTheory
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff Real
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G6（逐 `t`）**：`ĝ_t`-曲率 `≤ κ₁`（`β_B` 沿 `s`）⇒ 边界项 `≤ κ₁·√(1+acc t)·L`。 -/
 theorem PrescribedCuspMeridian.boundary_integral_le_of_ball_curvature_BD
     (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (hacc : cores.accuracy t < 1)
@@ -63,8 +50,6 @@ theorem PrescribedCuspMeridian.boundary_integral_le_of_ball_curvature_BD
   rw [Real.sqrt_mul htpos.le]
   field_simp
 
-/-- **G6 consumer（边界项 `< π`）**：若 `↥ball` 上 `ĝ_t`-曲率 `≤ 3`（`acc t < 1/12` 时），则 `t` 够大时
-`|∫_{-π..π} diskMapTraceBoundaryDensity| < π`——`-2π + 边界项` 与 barrier 的 `-π` 之差。 -/
 theorem PrescribedCuspMeridian.boundary_integral_lt_pi_BD (M : PrescribedCuspMeridian cores)
     (hcurv : ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (hacc : cores.accuracy t < 1),
       cores.accuracy t < 1 / 12 → ∀ x,
@@ -103,4 +88,4 @@ theorem PrescribedCuspMeridian.boundary_integral_lt_pi_BD (M : PrescribedCuspMer
       exact mul_lt_mul'' hsq hL1 (Real.sqrt_nonneg _) hL0.le
     _ < π := by linarith
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,14 +1,14 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
@@ -277,4 +277,4 @@ theorem iter_comp_zero
       (fun (_ : E) (_ : Fin r → Idx) ↦ (0 : Real))
       hchr hbase hchr_cd hchrInf_cd hbase_cd contDiffOn_const a
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

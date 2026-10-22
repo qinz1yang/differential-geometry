@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceSeeds_CX2
 
-/-!
-# CH12-S74: regular times of the slice's tower history (R4 D-R4-5 (1))
-
-`regular_iff_not_mem_eventTimes_S74`: for a positive time `u` of an observed history `H`,
-`H.time (H.activeStage u) < u ↔ u ∉ H.eventTimes`.
-`regular_iff_slice_S74`: for `0 < u ≤ s.time` and `N := sliceTowerHistory_CX2 s`,
-`N.time (N.activeStage u) < u ↔ u ∉ F.observation.eventTimes` (prefix hypothesis `u ≤ s.time`:
-the event times of the tower observation in `(0, s.time]` are those of `N`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -40,7 +30,7 @@ theorem regular_iff_not_mem_eventTimes_S74 {H : ObservedHistory.{u}} {t : Icc (0
       change H.time j.succ = (t : ℝ)
       rw [hj]; exact heq⟩
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem mem_eventTimes_slice_iff_S74 {s : RegularSlice F.observation}
     {t : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon} (ht : 0 < (t : ℝ))
@@ -72,4 +62,4 @@ theorem regular_iff_slice_S74 {s : RegularSlice F.observation}
   rw [regular_iff_not_mem_eventTimes_S74 ht]
   exact not_congr (mem_eventTimes_slice_iff_S74 ht hts).symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

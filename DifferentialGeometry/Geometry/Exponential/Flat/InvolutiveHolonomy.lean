@@ -4,13 +4,6 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
-/-!
-An actual finite positive three-dimensional rotation group in which every element squares
-to one has cardinality at most four. Its faithful orthogonal matrix representation has
-identity trace three and other traces minus one; the finite average bounds its cardinality.
-Its actual exponent and cardinality then give a cyclic group or a Klein-four equivalence.
--/
-
 set_option autoImplicit false
 
 noncomputable section

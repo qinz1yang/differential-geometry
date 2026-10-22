@@ -7,32 +7,6 @@ import DifferentialGeometry.Topology.Manifold.ModelHomeomorph
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Flow.Circle
 
-/-!
-# Compact connected one-manifolds are circles
-
-Every compact connected boundaryless smooth one-manifold `F` (model `J : ModelWithCorners ℝ E H`
-with `finrank ℝ E = 1`) is diffeomorphic to `Circle`:
-`nonempty_circle_diffeomorph_of_finrank_eq_one` has exactly the shape of
-`GC.Seifert.CircleClassification`.
-
-Route. In a line `V` a vector `w` is positive for `o : Orientation ℝ V (Fin 1)` when some basis
-`b` has `b 0 = w` and `b.orientation = o`; positive vectors form a convex set
-(`convex_basis_orientation`). The convex local-to-global principle for sections then turns a
-compatible orientation into a smooth positive, hence nowhere vanishing, vector field
-(`exists_positive_vectorField`).
-
-Orientability (`not_connectedSpace_tangentOrientationCover`). Suppose the orientation double
-cover `N` of a compact one-manifold `M` (model `𝓘(ℝ, E)`) is connected. Let `v` be a positive
-field for the canonical orientation of `N` and `τ` the deck involution, which reverses that
-orientation. Then `u = v - τ^* v` is a smooth nowhere vanishing field with `dτ (u z) = -u (τ z)`.
-Its flow `ψ` satisfies `τ (ψ z (-t)) = ψ (τ z) t`; the orbit of `z` is open, so it is all of `N`,
-whence `τ z = ψ z s` for some `s`, and `ψ z (s / 2)` is a fixed point of `τ`, which is
-impossible. Hence `M` carries a compatible orientation and a nowhere vanishing vector field, and
-the flow theorem `exists_addCircle_diffeomorph_of_nonvanishing_vectorField` identifies `M` with
-`AddCircle 1`, hence with `Circle`. A general boundaryless model `J` is reduced to `𝓘(ℝ, E)`
-through `J.toHomeomorph`.
--/
-
 set_option autoImplicit false
 
 noncomputable section

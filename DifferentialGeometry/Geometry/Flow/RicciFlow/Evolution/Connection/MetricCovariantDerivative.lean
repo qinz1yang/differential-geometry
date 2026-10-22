@@ -2,14 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evoluti
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.RegularityHypotheses
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter
 open scoped Manifold ContDiff BigOperators Topology
@@ -180,4 +181,4 @@ theorem christoffelEvolution_of_solution
     hmetricFrame
     (connectionVariationDataOfSolution (I := I) S hS frame hSmooth hFdiff hFtdiff)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

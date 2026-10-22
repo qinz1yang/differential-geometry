@@ -68,7 +68,6 @@ def closedDiskPositiveOrientation : ManifoldOrientation (𝓡∂ 2) (ClosedCell 
     (Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡∂ 2)
       (closedCellSmoothOrientation 1 diskEuclideanOrientation)))
 
-
 theorem closedDiskPositiveOrientation_inclusion (x : ClosedCell 2) :
     Orientation.map (Fin 2)
       (differentialEquivOfBijective (𝓡∂ 2) (𝓡 2)

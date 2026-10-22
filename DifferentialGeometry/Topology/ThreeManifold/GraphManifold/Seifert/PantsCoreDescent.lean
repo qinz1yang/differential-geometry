@@ -1,35 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDiffeo
 
-/-!
-# The pants quotient from an arbitrary core map of the ideal triangle
-
-Packet K16f. The descent of `Seifert/PantsFold.lean` and `Seifert/PantsFoldDiffeo.lean`, redone
-for an arbitrary core map `F : ℂ → ℂ`, smooth on an open neighbourhood `U` of the closed ideal
-triangle, in place of `foldCore`. The wall hypothesis `F (σᵢ • z) = conj (F z)` near `wall i`
-makes `F` real on the walls (`core_conj_of_mem_wall`), so `coreFold F z = κ(w) (F (w • z))` is
-well defined (`coreFold_eq`), invariant under `pantsGroup` (`coreFold_smul`) and given near every
-point by one such formula (`coreFold_eventuallyEq`), hence smooth
-(`contDiffAt_coreFold_ofComplex`); its derivative is injective where `det F' ≠ 0`
-(`injective_fderiv_coreFold`).
-
-By the inverse function theorem a point of the triangle where `F` is real lies on a wall
-(`core_exists_mem_wall_of_im_eq_zero`: otherwise `F` would map an interior neighbourhood onto a
-neighbourhood of a real point, against `0 ≤ im F`). With the bijection of the triangle onto the
-closed upper half of the open pants this gives injectivity modulo `pantsGroup`
-(`exists_mem_pantsGroup_smul_eq_of_coreFold_eq`) and `range_coreFold`. The map
-`coreFoldMap F p = (coreFold F (logPoint p), exp (2πi p₂))` descends to `coreQuotientMap`, an
-injective local diffeomorphism `PantsQuotient → ℂ × S¹` with range `pantsImage`, and
-`pantsQuotientDiffeo_of_core` proves `PantsQuotientDiffeo` exactly as `pantsQuotientDiffeo_of_fold`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open UpperHalfPlane Matrix GC.Geometry
+open UpperHalfPlane Matrix DifferentialGeometry.Geometry
 open scoped MatrixGroups ComplexConjugate ContDiff Topology Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -569,4 +547,4 @@ theorem pantsQuotientDiffeo_of_core {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen
   exact ⟨himg ▸ DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage
     (coreQuotientMap hreal) hloc (injective_coreQuotientMap hreal hbij.injOn him hwim)⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

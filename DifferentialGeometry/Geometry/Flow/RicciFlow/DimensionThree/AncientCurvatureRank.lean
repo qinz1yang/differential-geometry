@@ -12,7 +12,7 @@ open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -155,7 +155,6 @@ theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
       (hcomplete t ht) (hbound t s hts hs) hflat s ⟨hts.le, le_rfl⟩ y
     exact hy ((normSq0S_eq_zero_iff _ y 4 _).mp hz)
 
-
 theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_nonflat_null_plane
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3) {T : ℝ}
@@ -215,4 +214,4 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_nonflat_null
 
 end Nonflat
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

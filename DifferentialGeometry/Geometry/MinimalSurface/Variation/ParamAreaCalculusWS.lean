@@ -3,14 +3,6 @@ import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-/-!
-# S-W-STAB G1：局部极小 + 光滑积分的一阶 / 二阶导数检验
-
-`a(t) = C + ∫_K f(t, z) dz`（`K` 紧、`f` 在含 `T × K` 的开集 `Ω` 上 `C^∞`）在 `0` 取局部极小 ⇒
-`∫_K ∂_t f(0, z) = 0` 且 `0 ≤ ∫_K ∂_t² f(0, z)`。两次对参数积分求导沿用
-`SecondIntegralDerivative` 的紧源积分论证（该处引理 `private`，此处重写并同时给出一阶导数）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -53,7 +45,6 @@ private theorem hasDerivAt_slice_WS {Ω : Set (ℝ × ℂ)} (hΩ : IsOpen Ω) {f
     (hasDerivAt_id t).prodMk (hasDerivAt_const t z)
   exact h.comp_hasDerivAt t h2
 
-/-- 光滑密度在紧集 `K` 上的积分关于参数两次可导，且一阶导数是被积函数一阶导数的积分。 -/
 theorem hasDerivAt_deriv_setIntegral_of_smooth_WS
     {K : Set ℂ} (hK : IsCompact K) {T : Set ℝ} {Ω : Set (ℝ × ℂ)}
     (hT : IsOpen T) (hΩ : IsOpen Ω) (hsub : T ×ˢ K ⊆ Ω)
@@ -144,7 +135,6 @@ theorem hasDerivAt_deriv_setIntegral_of_smooth_WS
   · rw [harea, hcoeff2] at hsecond'
     exact hsecond'
 
-/-- 二阶导数检验：`a` 在 `0` 局部极小，`a'` 在 `0` 处可导 ⇒ `a'(0) = 0`、`a''(0) ≥ 0`。 -/
 theorem second_deriv_nonneg_of_isLocalMin_WS {a : ℝ → ℝ} {a₁ a₂ : ℝ}
     (hmin : IsLocalMin a 0) (h1 : HasDerivAt a a₁ 0) (h2 : HasDerivAt (deriv a) a₂ 0) :
     a₁ = 0 ∧ 0 ≤ a₂ := by
@@ -165,7 +155,6 @@ theorem second_deriv_nonneg_of_isLocalMin_WS {a : ℝ → ℝ} {a₁ a₂ : ℝ}
     simp
   linarith
 
-/-- `a(t) = C + ∫_K f(t, z)` 在 `0` 局部极小 ⇒ `∫_K ∂_t f(0, ·) = 0`、`0 ≤ ∫_K ∂_t² f(0, ·)`。 -/
 theorem integral_second_nonneg_of_isLocalMin_WS
     {K : Set ℂ} (hK : IsCompact K) {T : Set ℝ} {Ω : Set (ℝ × ℂ)}
     (hT : IsOpen T) (hΩ : IsOpen Ω) (hsub : T ×ˢ K ⊆ Ω)

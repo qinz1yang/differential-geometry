@@ -10,7 +10,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -18,7 +18,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 theorem terminalRegularOpen_eq :
     G.terminalRegularOpen =
-      DifferentialGeometry.PDE.RicciFlow.terminalRegularRegion G.flow.base.metric a s := by
+      DifferentialGeometry.RicciFlow.terminalRegularRegion G.flow.base.metric a s := by
   apply TopologicalSpace.Opens.ext
   ext x
   constructor
@@ -49,7 +49,7 @@ theorem terminalMetricConverges_of_tendsto
   exact metricDerivNorm_lt_of_sup_lt K j _ g g
     (hbound ⟨lt_of_le_of_lt (le_max_right a d) ht.1, ht.2⟩) le_rfl hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -63,7 +63,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -89,19 +89,19 @@ private theorem terminalLimitMetricOfOpenEq_metric_heq {U : TopologicalSpace.Ope
 
 def terminalLimitMetricOfIsTerminalLimitMetric
     (gBar : SmoothRiemannianMetric ThreeModel
-      (DifferentialGeometry.PDE.RicciFlow.terminalRegularRegion G.flow.base.metric a s))
-    (hBar : DifferentialGeometry.PDE.RicciFlow.IsTerminalLimitMetric G.flow.base.metric a s gBar) :
+      (DifferentialGeometry.RicciFlow.terminalRegularRegion G.flow.base.metric a s))
+    (hBar : DifferentialGeometry.RicciFlow.IsTerminalLimitMetric G.flow.base.metric a s gBar) :
     G.TerminalLimitMetric :=
   terminalLimitMetricOfOpenEq G G.terminalRegularOpen_eq gBar hBar
 
 theorem terminalLimitMetricOfIsTerminalLimitMetric_metric_heq
     (gBar : SmoothRiemannianMetric ThreeModel
-      (DifferentialGeometry.PDE.RicciFlow.terminalRegularRegion G.flow.base.metric a s))
-    (hBar : DifferentialGeometry.PDE.RicciFlow.IsTerminalLimitMetric G.flow.base.metric a s gBar) :
+      (DifferentialGeometry.RicciFlow.terminalRegularRegion G.flow.base.metric a s))
+    (hBar : DifferentialGeometry.RicciFlow.IsTerminalLimitMetric G.flow.base.metric a s gBar) :
     HEq (G.terminalLimitMetricOfIsTerminalLimitMetric gBar hBar).metric gBar :=
   terminalLimitMetricOfOpenEq_metric_heq G G.terminalRegularOpen_eq gBar hBar
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 

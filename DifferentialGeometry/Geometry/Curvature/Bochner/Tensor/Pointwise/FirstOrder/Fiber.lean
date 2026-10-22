@@ -14,9 +14,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -158,7 +156,6 @@ noncomputable def tensorSlotZeroEvalFib (x : M) (s : ℕ)
           smul_apply, tensor0SAsRS_smul_local (I := I) (M := M) x]
         rfl }
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
 lemma slot0SliceFib_apply (x : M) (s : ℕ) (v : TangentSpace I x)
@@ -214,7 +211,6 @@ lemma slot0SliceFib_covGrad_eq (g : SmoothRiemannianMetric I M) (s : ℕ) (S : S
   exact tensor0SAsRS_unit_recover (I := I) (M := M) s x
     ((tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x v)
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
 lemma slot0SliceFib_dir_add (x : M) (s : ℕ) (v v' : TangentSpace I x)
@@ -227,7 +223,6 @@ lemma slot0SliceFib_dir_add (x : M) (s : ℕ) (v v' : TangentSpace I x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from Wx)
       (unitZeroSec (I := I) (M := M) x)))]
   rw [tensor0SAsRS_add_local (I := I) (M := M) x]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
@@ -358,7 +353,6 @@ noncomputable def curvatureGradContractionFib
         rw [gradTermDirCLM_value_smul (I := I) (M := M) g s B x c W, map_smul]
         rfl }
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma gradTermFib_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -416,7 +410,6 @@ lemma gradTermFib_covGrad_slice_eq
   · refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [hWx, slot0SliceFib_covGrad_eq (I := I) (M := M) g s S x
       (riemannOp (LeviCivita (I := I) g) x (B i x) (B a x) (B i x))]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in

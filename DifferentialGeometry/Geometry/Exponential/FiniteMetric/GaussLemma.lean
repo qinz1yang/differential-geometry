@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussKernel
 
-/-!
-# The Gauss lemma for a finite-regularity metric
-
-For `g` of class `C^(r+1)` with `2 ≤ r` and `v` in the domain of `exp_x`,
-`g (d exp_x(v) v, d exp_x(v) w) = g_x (v, w)` (`inner_mfderiv_expMap_radial`).
-
-Proof: the pairing `P(t) = g(∂ₜF, ∂ₛF)` of the variation `F(s, t) = exp_x(t (v + s w))` has
-derivative `g_x(v, w)` (chart kernel `MetricKoszul.hasDerivAt_gauss_chart`, applied in the chart at
-the current point, with the speed conservation `inner_geodesicFlow_eq`), and `P(0) = 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +15,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- A curve read in a chart: its derivative is the chart differential of its velocity. -/
 theorem hasDerivAt_chart_comp_curve {γ : ℝ → M} {t : ℝ} {x₀ : M}
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t) (hx : γ t ∈ (chartAt H x₀).source) :
     HasDerivAt (fun s => extChartAt I x₀ (γ s))
@@ -39,7 +27,6 @@ theorem hasDerivAt_chart_comp_curve {γ : ℝ → M} {t : ℝ} {x₀ : M}
 variable [T2Space M] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- The two-parameter variation `(s, t) ↦ φ(⟨x, v + s w⟩, t)` is `C^r` on its open domain. -/
 theorem contMDiffAt_geodesicFlow_variation (hr : 1 ≤ r) (x : M) (v w : E) {p : ℝ × ℝ}
     (hp : ((⟨x, v + p.1 • w⟩ : TangentBundle I M), p.2) ∈ g.geodesicFlowDomain) :
     ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r
@@ -53,7 +40,6 @@ theorem contMDiffAt_geodesicFlow_variation (hr : 1 ≤ r) (x : M) (v w : E) {p :
   exact ((g.contMDiffOn_geodesicFlow hr).contMDiffAt
     ((g.isOpen_geodesicFlowDomain hr).mem_nhds hp)).comp p (hin p |>.of_le (by exact_mod_cast le_top))
 
-/-- The velocity of the radial geodesic is the radial derivative of `exp_x`. -/
 theorem mfderiv_expMap_smul_apply (hr : 1 ≤ r) (x : M) (v : E) {t : ℝ}
     (ht : ((⟨x, v⟩ : TangentBundle I M), t) ∈ g.geodesicFlowDomain) :
     mfderiv 𝓘(ℝ, E) I (fun u : E => g.expMap (⟨x, u⟩ : TangentBundle I M)) (t • v) v =
@@ -87,7 +73,6 @@ theorem mfderiv_expMap_smul_apply (hr : 1 ≤ r) (x : M) (v : E) {t : ℝ}
   exact hw.symm
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- The initial data of the variation depend smoothly on the parameters. -/
 theorem contMDiff_variation_initial (x : M) (v w : E) :
     ContMDiff 𝓘(ℝ, ℝ × ℝ) (I.tangent.prod 𝓘(ℝ, ℝ)) ∞
       (fun p : ℝ × ℝ => ((⟨x, v + p.1 • w⟩ : TangentBundle I M), p.2)) := by
@@ -96,8 +81,6 @@ theorem contMDiff_variation_initial (x : M) (v w : E) :
       ((contDiff_const.add (contDiff_fst.smul contDiff_const)).contMDiff)
   · exact contDiff_snd.contMDiff
 
-/-- **Gauss pairing.** Along the radial geodesic from `v`, the pairing of the velocity with the
-variation field in the direction `w` has derivative `g_x(v, w)`. -/
 theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
     (ht₀ : ((⟨x, v⟩ : TangentBundle I M), t₀) ∈ g.geodesicFlowDomain) :
     HasDerivAt (fun t => g.inner (g.geodesicFlow (⟨x, v⟩ : TangentBundle I M) t).proj
@@ -146,7 +129,6 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
     ((g.contDiffOn_chartInner q₀.proj).contDiffAt
       ((isOpen_extChartAt_target q₀.proj).mem_nhds htarget)).differentiableAt
       (by exact_mod_cast (zero_lt_one.trans_le hr1).ne')
-  -- chart reading of the metric along the variation
   have hread : ∀ p, (Φ p).proj ∈ (chartAt H q₀.proj).source →
       g.inner (Φ p).proj (Φ p).snd (Φ p).snd =
         g.chartInner q₀.proj (Z p).1 (Z p).2 (Z p).2 := by
@@ -157,7 +139,6 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
     simp only [hZdef]
     rw [h1, h2]
     exact g.inner_eq_chartInner hp _ _
-  -- the speed
   have hslice_s : Tendsto (fun s : ℝ => (s, t₀)) (𝓝 0) (𝓝 ((0 : ℝ), t₀)) :=
     (continuous_id.prodMk continuous_const).tendsto' _ _ rfl
   have hspeed : (fun s => g.chartInner q₀.proj (Z (s, t₀)).1 (Z (s, t₀)).2 (Z (s, t₀)).2)
@@ -181,7 +162,6 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
     ring
   rw [hval] at hker
   apply hker.congr_of_eventuallyEq
-  -- identification of the chart pairing with the intrinsic one
   have hslice_t : Tendsto (fun t : ℝ => ((0 : ℝ), t)) (𝓝 t₀) (𝓝 ((0 : ℝ), t₀)) :=
     (continuous_const.prodMk continuous_id).tendsto' _ _ rfl
   have hZd : ∀ᶠ p in 𝓝 ((0 : ℝ), t₀), DifferentiableAt ℝ Z p :=
@@ -221,8 +201,6 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
   rw [h1, h2]
   rfl
 
-/-- **The Gauss lemma** for a finite-regularity metric: `d exp_x` at `v` is isometric on the radial
-direction, `g (d exp_x(v) v, d exp_x(v) w) = g_x (v, w)`. -/
 theorem inner_mfderiv_expMap_radial (hr : 2 ≤ r) (x : M) {v : E}
     (hv : (⟨x, v⟩ : TangentBundle I M) ∈ g.expDomain) (w : E) :
     g.inner (g.expMap (⟨x, v⟩ : TangentBundle I M))
@@ -253,7 +231,6 @@ theorem inner_mfderiv_expMap_radial (hr : 2 ≤ r) (x : M) {v : E}
     (fun t ht => (hderiv t ht).differentiableAt.differentiableWithinAt)
     (fun t ht => (hderiv t ht).deriv)
     ((hJ 1).mpr hv) ((hJ 0).mpr (g.mem_geodesicFlowDomain_zero hr1 _))
-  -- the value at `0`
   have hP0 : P 0 = 0 := by
     have hconstfun : (fun s : ℝ => (g.geodesicFlow (⟨x, v + s • w⟩ : TangentBundle I M) 0).proj) =
         fun _ => x := by
@@ -269,7 +246,6 @@ theorem inner_mfderiv_expMap_radial (hr : 2 ≤ r) (x : M) {v : E}
     simp only [hP]
     rw [hm]
     exact map_zero _
-  -- the value at `1`
   have hvel : (g.geodesicFlow (⟨x, v⟩ : TangentBundle I M) 1).snd = mfderiv 𝓘(ℝ, E) I f v v := by
     have h := g.mfderiv_expMap_smul_apply hr1 x v hv
     have key : ∀ y : E, y = v → mfderiv 𝓘(ℝ, E) I f y v =

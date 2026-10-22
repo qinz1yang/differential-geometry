@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -59,5 +59,5 @@ theorem exists_ancient_solution_of_compatible_open_cover
       (sub_le_self _ (Nat.cast_nonneg _))) hcar hreg
   exact hlocal.congr_metric (fun t ht => (hG (n + k) t ht.2 (hcar ht)).symm)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

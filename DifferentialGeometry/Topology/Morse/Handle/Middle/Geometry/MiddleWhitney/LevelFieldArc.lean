@@ -218,7 +218,6 @@ theorem exists_levelField_at (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s : ℕ}
       (by rw [mfderiv_const]; rfl)
     exact tail k Ys Sᶜ hS.isOpen_compl hz₀S (fun z hz => absurd hz.1 hz.2) hc
 
-
 theorem exists_levelField_approx (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s : ℕ}
     {G : M → EuclideanSpace ℝ (Fin s)} {O S : Set M} (hO : IsOpen O)
     (hG : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin s)) ∞ G O) (hS : IsClosed S) (hSO : S ⊆ O)
@@ -344,7 +343,6 @@ theorem exists_levelField_approx (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s : �
           · exact mul_lt_mul_of_pos_left (hlt j₀ hj₀.ne') hj₀
         _ = η := by rw [← Finset.sum_mul, h1, one_mul]
 
-
 theorem exists_levelField_along_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s : ℕ} {γ : ℝ → M}
     (hγ : Continuous γ) {t₀ t₁ : ℝ} (hinj : InjOn γ (Icc t₀ t₁))
     (hreg : ∀ t ∈ Icc t₀ t₁, mfderiv I 𝓘(ℝ, ℝ) f (γ t) ≠ 0)
@@ -453,7 +451,6 @@ theorem exists_levelField_along_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s :
     rw [norm_smul, Real.norm_of_nonneg (hχ0 i₀ _)]
     exact mul_lt_mul_of_pos_left (hV i₀ t ht (hχV i₀ (subset_tsupport _ (ne_of_gt hi₀p)))) hi₀p
   rwa [← Finset.sum_mul, hsum1, one_mul] at hlt
-
 
 theorem exists_levelField_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s : ℕ} (hs : 2 ≤ s)
     {γ : ℝ → M} (hγ : Continuous γ) {t₀ t₁ δ : ℝ} (hδ : 0 < δ) (ht : t₀ + δ < t₁ - δ)
@@ -642,7 +639,6 @@ theorem exists_levelField_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s : ℕ} 
     change χ₂ x = 1 at hx1
     rw [hXe, hx1, hx2]
     simp
-
 
 end DifferentialGeometry.Topology
 end

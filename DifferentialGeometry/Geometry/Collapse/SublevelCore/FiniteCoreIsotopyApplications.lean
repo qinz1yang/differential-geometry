@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCoreIsotopy
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 
-/-!
-# Consumer: LC51′ on LFR14 data through LFR48's smooth comparison maps
-
-`exists_smooth_core_isotopy_of_finite_limit`: T0-shaped data (a `C^{K-1}` limit metric `G`,
-`4 ≤ K`, pointed `C^K` partial diffeomorphisms `j i`, exhaustion, chart convergence of order
-`K - 1`, distortion) are first replaced by LFR48's SMOOTH comparison maps `jt i`
-(`exists_smooth_comparison_maps_of_finite_limit`), `C⁰`-close to `j i`; LC51′ then carries the
-model core `jt i (D)` onto every radial sublevel `{η i ≤ ρ}`, `ρ ∈ [1/5, 2]`, on one tail. This
-is the collar step of LFR49 (A:29154–29170) on the finite carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsManifold 𝓘(ℝ, E) ∞ (X i)] [∀ i, T2Space (TangentBundle 𝓘(ℝ, E) (X i))]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **LC51′ on LFR14 data via LFR48.** -/
 theorem exists_smooth_core_isotopy_of_finite_limit {K : ℕ} (hK : 4 ≤ K)
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E) (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) (p : ∀ i, X i)

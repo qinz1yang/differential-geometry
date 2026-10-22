@@ -1,23 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 
-/-!
-# Descending compactly supported plane isotopies to the torus
-
-A compactly supported isotopy `H` of `ℝ²` whose support `K` meets none of its non-zero
-`ℤ²`-translates is periodised to `p ↦ p + ∑ᶠ k, (H t (p - k) - (p - k))`; the family of translated
-supports is locally finite, so the periodisation is jointly smooth, commutes with `ℤ²`, and has the
-periodisation of `(H t).symm` as inverse. `torusFamily` descends it to an isotopy of `T²`
-(`exists_torus_push`). `isotopicDiffeomorph_trans_of_refl` precomposes such an isotopy with `φ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private def intVec (k : ℤ × ℤ) : ℝ × ℝ := ((k.1 : ℝ), (k.2 : ℝ))
 
@@ -221,4 +211,4 @@ theorem isotopicDiffeomorph_trans_of_refl (φ : TDiff) {Q : TDiff}
   · change φ.trans (F 1) = φ.trans Q
     rw [h1]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

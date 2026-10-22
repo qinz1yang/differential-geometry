@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 
-/-!
-# The Riemann operator from a pointwise bound on sectional numerators
-
-If `|Rm(u,w,w,u)| ≤ κ |u|² |w|²` at a point, polarization of the algebraic curvature form bounds
-every component of `Rm` in an orthonormal basis by `18 κ`, hence `|Rm| ≤ n² · 18 κ` and the
-Riemann operator by the same constant (`n = dim`). This supplies the model bound `hmodel` of the
-perturbation estimates for a metric of constant sectional curvature.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- A pointwise bound `|Rm(u,w,w,u)| ≤ κ |u|²|w|²` bounds the full curvature norm by `n² · 18 κ`. -/
 theorem sqrt_normSq0S_metricRm04At_le_of_abs_sectional_le (G : SmoothRiemannianMetric I M)
     (x : M) {κ : ℝ} (hκ : 0 ≤ κ)
     (hk : ∀ u w : TangentSpace I x,
@@ -78,8 +68,6 @@ theorem sqrt_normSq0S_metricRm04At_le_of_abs_sectional_le (G : SmoothRiemannianM
     rw [this, Real.sqrt_sq (by positivity)]
   rwa [hcard] at hbound
 
-/-- **Model bound from sectional numerators.** On a manifold without boundary, a pointwise bound
-`|Rm(u,w,w,u)| ≤ κ |u|²|w|²` bounds the Riemann operator: `|R(u,v)w| ≤ n² · 18 κ |u||v||w|`. -/
 theorem sqrt_inner_riemannOp_le_of_abs_sectional_le [BoundarylessManifold I M]
     (G : SmoothRiemannianMetric I M) (x : M) {κ : ℝ} (hκ : 0 ≤ κ)
     (hk : ∀ u w : TangentSpace I x,

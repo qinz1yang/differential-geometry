@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 
-/-!
-An actual ambient geodesic with nonzero velocity cannot have an interior zero contact
-with a tangent-negative smooth defining function while remaining on its positive side.
--/
-
 set_option autoImplicit false
 
 noncomputable section

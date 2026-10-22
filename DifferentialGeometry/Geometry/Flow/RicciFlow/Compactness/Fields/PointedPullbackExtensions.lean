@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -37,7 +37,6 @@ private local instance pullbackExtensionFlowSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
 private local instance pullbackExtensionFlowSigma {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-
 
 theorem pointed_srcMetric_inner_eq_pullback
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -78,7 +77,6 @@ theorem pointed_srcMetric_inner_eq_pullback
     (congrArg₂ (fun v' w' => ((X.term (phi i)).S.base.metric t).inner
       (Phi.map i x) v' w') (hderiv v) (hderiv w))
 
-
 theorem exists_pointed_pullback_metric_extensions
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
@@ -109,7 +107,7 @@ theorem exists_pointed_pullback_metric_extensions
   rw [hchi x hx.1, one_smul, sub_self, zero_smul, add_zero] at heq
   exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc htgt i t x hx.2 v w)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -119,7 +117,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -161,6 +159,6 @@ theorem eventually_gSeqExt_eq_pullback
   rw [hchi x hx.1, one_smul, sub_self, zero_smul, add_zero] at heq
   exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc htgt i t x hx.2 v w)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

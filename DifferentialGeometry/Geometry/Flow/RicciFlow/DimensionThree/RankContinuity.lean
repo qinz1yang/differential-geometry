@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -111,4 +111,4 @@ theorem isClosed_curvatureOperatorImageAt_finrank_le_on_Icc
   exact isClosed_curvatureOperatorImageAt_finrank_le_on_closed_set S hS hdim x k
     isClosed_Icc hcar
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

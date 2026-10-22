@@ -3,28 +3,12 @@ import Mathlib.GroupTheory.HNNExtension
 
 set_option autoImplicit false
 
-/-!
-# Finite graph of groups: vertex groups inject (algebraic core of P1b)
-
-Frozen shape (see `build-logs/ch15/DELIVERIES.md`, lane CP1-B).  A finite graph of groups is
-given by vertex groups `Gv : Fin (n+1) → Type u`, a spanning tree encoded by a parent function
-(`par k < k.succ`, tree-edge groups `T k` with injections `ta k` into the parent vertex group and
-`tb k` into the vertex group of `k.succ`), and finitely many further edges `e : N` (self-loops
-allowed) with edge groups `E e` and injections `ea e`, `eb e` into the vertex groups of `src e`,
-`tgt e`.  A group `G` with vertex maps `ι v` that is *weakly universal* (every compatible family
-`f v`, `x e` in a group `K` factors through `ι`) has all `ι v` injective.
-
-Tree-edge relation: `f (par k) (ta k a) = f k.succ (tb k a)`.
-Non-tree relation:  `x e * f (src e) (ea e a) = f (tgt e) (eb e a) * x e`.
--/
-
 universe u w
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open Monoid
 
-/-- Amalgam step (two pieces): injective edge maps give injective vertex maps. -/
 theorem amalgam_injective_CPB {P Q A : Type u} [Group P] [Group Q] [Group A]
     (f : A →* P) (g : A →* Q) (hf : Function.Injective f) (hg : Function.Injective g) :
     ∃ (R : Type u) (_ : Group R) (p : P →* R) (q : Q →* R),
@@ -40,7 +24,6 @@ theorem amalgam_injective_CPB {P Q A : Type u} [Group P] [Group Q] [Group A]
   have h2 := PushoutI.of_apply_eq_base φ true a
   exact h1.trans h2.symm
 
-/-- HNN step: the base group injects into the HNN extension, and the stable letter conjugates. -/
 theorem hnn_injective_CPB {P : Type u} [Group P] (A B : Subgroup P) (φ : A ≃* B) :
     ∃ (R : Type u) (_ : Group R) (p : P →* R) (x : R),
       Function.Injective p ∧ ∀ a : A, x * p (a : P) = p (φ a : P) * x :=
@@ -53,7 +36,6 @@ variable {n : ℕ} (Gv : Fin (n + 1) → Type u) [∀ v, Group (Gv v)]
   (T : Fin n → Type u) [∀ k, Group (T k)] (par : Fin n → Fin (n + 1))
   (ta : ∀ k, T k →* Gv (par k)) (tb : ∀ k, T k →* Gv k.succ)
 
-/-- Stage 1: the tree part, by induction on the number of vertices placed. -/
 theorem tree_model_CPB (hpar : ∀ k, par k < k.succ)
     (hta : ∀ k, Function.Injective (ta k)) (htb : ∀ k, Function.Injective (tb k)) :
     ∀ m : ℕ, m ≤ n + 1 → ∃ (P : Type u) (_ : Group P) (ι : ∀ v, Gv v →* P),
@@ -107,7 +89,7 @@ theorem tree_model_CPB (hpar : ∀ k, par k < k.succ)
           rw [Function.update_of_ne hpk, Function.update_of_ne h]
           simp [hrel k hlt a]
     by_cases h0 : m = 0
-    · -- first vertex: amalgamate over the trivial group
+    ·
       let w : Fin (n + 1) := ⟨m, hm⟩
       obtain ⟨Q, instQ, p, q, hp, hq, _⟩ := amalgam_injective_CPB
         (A := PUnit) (1 : PUnit →* P) (1 : PUnit →* Gv w)
@@ -132,7 +114,6 @@ theorem tree_model_CPB (hpar : ∀ k, par k < k.succ)
       have := congrArg (fun φ => φ a) hc
       simpa using this
 
-/-- Stage 2: non-tree edges (including self-loops) by HNN extensions, by `Finset` induction. -/
 theorem nontree_model_CPB {N : Type*} [DecidableEq N]
     (E : N → Type u) [∀ e, Group (E e)] (src tgt : N → Fin (n + 1))
     (ea : ∀ e, E e →* Gv (src e)) (eb : ∀ e, E e →* Gv (tgt e))
@@ -177,7 +158,6 @@ theorem nontree_model_CPB {N : Type*} [DecidableEq N]
         simp only [hee, ite_false, MonoidHom.comp_apply]
         rw [← map_mul, ← map_mul, hrel e he' a]
 
-/-- A faithful model of the finite graph of groups: vertex maps injective, all relations hold. -/
 theorem exists_faithful_model_CPB (hpar : ∀ k, par k < k.succ)
     (hta : ∀ k, Function.Injective (ta k)) (htb : ∀ k, Function.Injective (tb k))
     {N : Type*} [Finite N]
@@ -199,9 +179,6 @@ theorem exists_faithful_model_CPB (hpar : ∀ k, par k < k.succ)
   exact ⟨Q, instQ, ι', x, h1, fun k a => h2 k a (hrel' k a),
     fun e a => h3 e (Finset.mem_univ e) a⟩
 
-/-- **Frozen deliverable.**  If `G` with vertex maps `ι` is weakly universal for the finite
-graph of groups (every relation-satisfying family in a group `K : Type u` factors through `ι`),
-and all edge maps are injective, then every vertex map `ι v` is injective. -/
 theorem vertex_injective_CPB (hpar : ∀ k, par k < k.succ)
     (hta : ∀ k, Function.Injective (ta k)) (htb : ∀ k, Function.Injective (tb k))
     {N : Type*} [Finite N]
@@ -222,4 +199,4 @@ theorem vertex_injective_CPB (hpar : ∀ k, par k < k.succ)
 
 end Model
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

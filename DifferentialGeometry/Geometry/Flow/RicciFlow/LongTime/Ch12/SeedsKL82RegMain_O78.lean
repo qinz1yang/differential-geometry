@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82RegDatum_O78
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimMain_O36
 
-/-!
-# CH12-O78, G3c: regional KL82 — claim (C), KL82.1 and the improved-region `|Rm|` bound
-
-Regional entry of the `kl82_claim_O36` chain (review CH12-R6 Q1.4; dispositions D-R6-1/D-R6-3):
-the input is the Reg-input frozen in "[FROZEN] CH12-O78 Reg-input" (centre trace, (Reg-ev r0),
-(Reg-fin K), (Reg-sec)) — no clause "every point of `B_v(X v, r0)` traces back to `a`";
-`isTracedRegion` is unchanged.
-* `kl82_claim_R_O78`: claim (C) (`kl82_claim_O36`'s contradiction argument, with
-  `kl82_blowup_datum_R_O78`; `blowup_core_local_O25` unchanged).
-* `kl82_1_R_O78`: conclusion of `kl82_1_O36` verbatim; Part 1 = `kl82_1_part1_of_claim_O11`,
-  Part 2 = `kl82_window_volume_R_O78` (the tree's `w`-form of the bottom volume, not the
-  `w`-independent number of PDF 82.1(2): flat-torus counterexample, review R6 Q1.4).
-* `kl82_improved_rm_R_O78`: `τ₈₂ = τ₀`, `K₈₂ = K₀`, `D = τ₈₂/2`, improved region
-  `[top − D r0²/2, top] × B(X v, r0/4)`, `|Rm| ≤ M_ε r0⁻²`, `M_ε = 2√3 (K₈₂/τ₈₂ + 2)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,16 +8,14 @@ noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G3c-1. Claim (C) from the Reg-input** (`kl82_claim_O36`'s proof with
-`kl82_blowup_datum_R_O78`). -/
 theorem kl82_claim_R_O78 :
     ∀ w : ℝ, 0 < w → ∃ τc C₀ B₀ : ℝ, 0 < τc ∧ 0 ≤ C₀ ∧ 0 ≤ B₀ ∧
           ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -135,8 +117,6 @@ theorem kl82_claim_R_O78 :
     filter_upwards [hlarge (1024 * D ^ 2)] with n h1
     exact hvl n D (hQ n) hD h1.le
 
-/-- **G3c-2. Regional KL82.1**: Reg-input ⇒ the conclusion of `kl82_1_O36` verbatim (upper 3/4
-window, `r0/4`-ball scalar bound, and the tree's `w`-dependent bottom volume). -/
 theorem kl82_1_R_O78 :
   ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
     ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -185,9 +165,6 @@ theorem kl82_1_R_O78 :
       ≤ (C₀ + 4 * B₀) * τ⁻¹ * (r0 ^ 2)⁻¹ := h1
     _ ≤ (C₀ + 4 * B₀ + 1) * τ⁻¹ * (r0 ^ 2)⁻¹ := by nlinarith
 
-/-- **G3c-3. Improved region** (for O79): with `D = τ₈₂/2` and `a = top − D r0²`, on
-`[top − D r0²/2, top] × B(X v, r0/4)` the bound `R ≤ K₈₂ D⁻¹ r0⁻²` and `sec ≥ −r0⁻²` give
-`|Rm| ≤ M_ε r0⁻²`, `M_ε = 2√3 (K₈₂/τ₈₂ + 2)` (`rm_normSq_le_of_sec_O30`); bottom volume kept. -/
 theorem kl82_improved_rm_R_O78 :
   ∀ w : ℝ, 0 < w → ∃ τ₈₂ K₈₂ M : ℝ, 0 < τ₈₂ ∧ τ₈₂ ≤ 1 ∧ 0 < K₈₂ ∧
     M = 2 * Real.sqrt 3 * (K₈₂ / τ₈₂ + 2) ∧
@@ -245,4 +222,4 @@ theorem kl82_improved_rm_R_O78 :
   have hr0' : r0 ≠ 0 := hr0.ne'
   field_simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

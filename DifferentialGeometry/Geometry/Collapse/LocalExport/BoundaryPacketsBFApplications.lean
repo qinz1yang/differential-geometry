@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBProducerT3
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeOn
 
-/-!
-# Consumers of the final boundary family (lane BCG-3, review 51)
-
-Consumers of `LocalPacketsOnBF` (the family produced by T3B, `lc88_boundary_packets_BF_BCG3`, on
-the regions `U₁ = {D > 10}`, `U₂ = {D ≥ 20}`, `Ue₁ = {D > 20}`, `Ue₂ = {D ≥ 35}`), every edge
-statement on the REVISED edge family `F.edgeB` (review 51 P0-A):
-
-* `LocalPacketsOnBF.edgeB_centres_subset_BCG3`: the revised edge centres lie in `U₁` (from
-  `edgeB_domain`);
-* `LocalPacketsOnBF.bcg01_cover_BCG3`: BCG01's four-family cover of `Ue₂` — every point of `Ue₂`
-  lies in a tenth zero ball, a circle ball `B(j, 2ρ_j)`, a slim ball `B(j, 2Δρ_j)` or a revised
-  edge ball `B(j, 2Δρ_j)` (`exhaustionB` + the zero family's cover of `U₁ ∩ Z₀`, `Ue₂ ⊆ U₁`);
-  `boundary_cover_regions_BCG3`: `{D ≥ 35} ⊆ {D > 10}` (the boundary instance of `Ue₂ ⊆ U₁`);
-* `LocalPacketsOnBF.edgeB_collar_eligible_BCG3`: edge-collar ELIGIBILITY (review 51 Q2: eligibility
-  only, not the collar cover) — every revised edge centre has `D > 20` and its packet domain
-  `B(j, 1000Δρ_j)` lies in `{D > 10}`;
-* `bcg02_edge_value_edgeB_BCG3`: BCG02's edge value clause at the revised edge family `F.edgeB` of a
-  final boundary family (instantiation of `bcg02_edge_value_on_BCG2`);
-* `LocalPacketsOnBF.slim_value_readoff_BCG3`: the slim value read-off `|η_j − u_j| < ϑ/4` on
-  `B(j, 10⁶Δρ_j)` for `vs ≤ ϑ/4` (BCG02 slim value clause).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,15 +27,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The revised edge centres of a final boundary family lie in `U₁` (their packet domains do). -/
 theorem LocalPacketsOnBF.edgeB_centres_subset_BCG3
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) :
     F.edgeB.centres ⊆ U₁ := fun j hj =>
   F.edgeB_domain j hj (mem_ball_self (by have := hρ j; positivity))
 
-/-- **BCG01's four-family cover of `Ue₂`** on a final boundary family (`Ue₂ ⊆ U₁`): every point of
-`Ue₂` lies in a tenth zero ball, a circle ball, a slim ball or a REVISED edge ball. -/
 theorem LocalPacketsOnBF.bcg01_cover_BCG3
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hU : Ue₂ ⊆ U₁) :
@@ -80,16 +55,12 @@ theorem LocalPacketsOnBF.bcg01_cover_BCG3
     exact ⟨c, hc, hxc⟩
   · exact Or.inr hrest
 
-/-- **Edge-collar eligibility** (review 51 Q2; eligibility only): every revised edge centre lies in
-`Ue₁` and its packet domain `B(j, 1000Δρ_j)` in `U₁`. -/
 theorem LocalPacketsOnBF.edgeB_collar_eligible_BCG3
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) :
     ∀ j ∈ F.edgeB.centres, j ∈ Ue₁ ∧ ∀ x ∈ ball j (1000 * Δ * ρ j), x ∈ U₁ := fun j hj =>
   ⟨F.edgeB.centres_subset hj, fun _ hx => F.edgeB_domain j hj hx⟩
 
-/-- **The slim value read-off** (BCG02 slim value clause): for `vs ≤ ϑ/4`, at every slim centre the
-slim coordinate and the real coordinate of the stored split differ by `< ϑ/4` on `B(j, 10⁶Δρ_j)`. -/
 theorem LocalPacketsOnBF.slim_value_readoff_BCG3
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) {ϑ : ℝ} (hvs : vs ≤ ϑ / 4) :
@@ -106,13 +77,10 @@ end Abstract
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The boundary instance of `Ue₂ ⊆ U₁`: `{D ≥ 35} ⊆ {D > 10}`. -/
 theorem boundary_cover_regions_BCG3 {Y : Type} (D : Y → ℝ≥0∞) :
     {x | ENNReal.ofReal 35 ≤ D x} ⊆ {x | ENNReal.ofReal 10 < D x} := fun _ hx =>
   lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)) hx
 
-/-- **BCG02's edge value at the REVISED edge family of a final boundary family** (review 51 P0-A):
-`bcg02_edge_value_on_BCG2` at `E = F.edgeB` (centres in `U₁` by `edgeB_domain`). -/
 theorem bcg02_edge_value_edgeB_BCG3 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧

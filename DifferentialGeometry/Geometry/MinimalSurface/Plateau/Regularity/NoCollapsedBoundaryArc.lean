@@ -335,9 +335,6 @@ private theorem not_constant_boundaryChart [T2Space M]
   rw [hw, ContinuousLinearMap.comp_zero] at heq
   exact heq
 
-/-- The original Morrey disk cannot collapse any nonempty boundary parameter
-interval. Its supplied smooth extension is an extension of this same disk;
-no boundary rank, strict boundary phase, or replacement disk is assumed. -/
 theorem IsMorreyDisk.not_constant_boundary_interval [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {a : C(closedDisk, M)} (ha : IsMorreyDisk g γ a)

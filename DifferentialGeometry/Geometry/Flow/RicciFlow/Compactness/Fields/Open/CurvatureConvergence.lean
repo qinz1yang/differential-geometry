@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -106,7 +106,6 @@ theorem ricci_convergence
       (fun k s hs ↦ hbound n k s hs) (fun q ↦ hcovTail n q)
       (OpenMetricConvergenceData.atWindow Φ co n) htWin x v w using 1
   all_goals rfl
-
 
 theorem scalar_convergence
     {R : letI : TopologicalSpace P.M := P.topology
@@ -243,7 +242,7 @@ theorem ricNorm_convergence
           (X.term ((subseq ∘ co.φ) k)).sigmaCompact
         letI : T2Space (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).t2
-        DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+        DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (X.term ((subseq ∘ co.φ) k)).S t x)
       (fun t x ↦
         letI : TopologicalSpace P.M := P.topology

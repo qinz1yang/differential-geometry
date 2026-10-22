@@ -1,41 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
 
-/-!
-# Draft 74, the labelled rim base (fields `rimBase`, `rim_fibre` of `JunctionRimFacts74`)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G13 (suffix `_JN74`). A plain-data transport of EDP06's
-equality "the whole rim over a point of `C₂` is a whole circle fibre" to the rows' bundles:
-
-* `edgeBundle74_rim_eq_JN74`: the rim of the restricted edge bundle over `c` is
-  `ψ({q₁ = ι c, H = level})`, from the identification of the edge stage with `q₁`
-  (`ι ∘ proj = q₁ ∘ ψ⁻¹` on the parent, `ι` injective, points below the level over the edge base
-  lie in the parent);
-* `circleBundle74_fibre_eq_JN74`: the circle fibre over `b` is `ψ(q₀⁻¹(ι b))`;
-* **`exists_rimBase_JN74`**: if over every point of `C₂` the rim set `{q₁ = ι c, H = level}` is a
-  whole fibre `q₀⁻¹(ι b)` (EDP06, G5's `edp06_rim_eq_whole_fibre_EFE`), there is a map `rimBase`
-  with `rim c = fibre (rimBase c)` on `cbase`; for `C₂ = ∅` the edge base is empty so no choice is
-  needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A)
   {X Bs : Type*} (ψ : X ≃ W.Carrier) (q1 q0 : X → Bs) (ιe : A.edge.Base → Bs)
   (ιc : A.circle.Base → Bs) (H : X → ℝ)
 
-/-- **The rim of the restricted edge bundle over `c` is `ψ({q₁ = ι c, H = level})`.** -/
 theorem edgeBundle74_rim_eq_JN74 (F : EdgeCutFacts74 A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
@@ -66,7 +48,6 @@ theorem edgeBundle74_rim_eq_JN74 (F : EdgeCutFacts74 A D)
     rw [hH ⟨ψ y, hpy⟩, ψ.symm_apply_apply]
     exact h2
 
-/-- **The circle fibre of the restricted circle bundle over `b` is `ψ(q₀⁻¹(ι b))`.** -/
 theorem circleBundle74_fibre_eq_JN74 (G : CircleCutFacts74 A D)
     (hproj : ∀ x : A.circle.parent, ιc (A.circle.proj x) = q0 (ψ.symm x))
     (hinj : Function.Injective ιc)
@@ -89,9 +70,6 @@ theorem circleBundle74_fibre_eq_JN74 (G : CircleCutFacts74 A D)
       A.circle.mem_restrictParent_of hpy (by rw [hproj']; exact b.2)
     exact ⟨⟨ψ y, hsrc⟩, Subtype.ext hproj', rfl⟩
 
-/-- **The labelled rim base**: if over every point of `C₂` the rim `{q₁ = ι c, H = level}` is a
-whole `q₀`-fibre `q₀⁻¹(ι b)` with `b` in the circle base, there is `rimBase` with
-`rim c = fibre (rimBase c)` for `c ∈ cbase`. -/
 theorem exists_rimBase_JN74 (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
     (hprojE : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinjE : Function.Injective ιe)
@@ -133,4 +111,4 @@ theorem exists_rimBase_JN74 (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
     refine h2.symm.trans ?_
     exact congrArg (circleBundle74 A D G).fibre hdef.symm
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,36 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotP5LSeqP6HN
 
-/-!
-# final 帧 (CWW) hnotK：坏点在 final slab（O-CH11-HNOT-LOCALDT / HNOT-A3 G9，后缀 `_P6HN`）
-
-A12′ 顶层 `hgapJF` / `hgapJF8` 槽结论里的 cap-window 合取项是 final 帧形：坏点 `σ n` 在 final slab
-（`time last < σ < horizon`），trace 终点 stage `Fin.last`，`HEq (y n) yG'`，年龄 `≤ (1 − 1/(n+2))/scale`，
-窗口 `‖x‖ < n + 2`。本文件给它的 (CWW) producer：
-* 时间半 ⇐ G1 `capWindow_trace_localDt_P6HN`（`k := Fin.last`、`Gk := (finalSlab _).restrictIncoming …`、
-  `final_initial`）；Dt 前提取槽结论自带的截断形 (D1)(D2)（终点 `min … Tn`，`σ ≤ Tn`）；
-* witness ⇐ G7 `capWindow_trace_spatialWitness_P6HN`（同一 `Gk`）；
-* `hsel`（`¬ HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)`）是槽自身前提。
-diagonal 参数（`Cb Rn ζ δ₀ m₀`）落在 `1/(n+1)²`、`n+1`、`1/(n+1)`、`1/(n+1)`、`n+2` 档之内（与
-`P6FinalCondP6FCCws` 同形），HI 常数 `a₀ n` 逐 `n`（重标度帧 `a₀/c n`）。
-常数约束：`Cs ≤ C1`、`Cs ≤ C2`、`Ctime₀ ≤ Ctime`（`Cs, Ctime₀` 只依赖 `ε`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- final stage 度量 = final slab（restrictIncoming）度量（`_P6HN`）。 -/
 theorem stageMetric_last_eq_P6HN (K : RetainedCoreHistory.{u})
     (hK : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ) :
     K.toHistory.stageMetric (Fin.last K.eventCount) v =
@@ -38,7 +22,6 @@ theorem stageMetric_last_eq_P6HN (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hK]
   rfl
 
-/-- final slab witness ⇒ `stageMetric m` 形（`m = Fin.last`，`HEq z zG`；`_P6HN`）。 -/
 theorem spatialWitness_stage_of_final_P6HN (K : RetainedCoreHistory.{u})
     (hK : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : Fin.last K.eventCount = m) (v : ℝ) (z : (K.stage m).Carrier)
@@ -53,7 +36,6 @@ theorem spatialWitness_stage_of_final_P6HN (K : RetainedCoreHistory.{u})
   rw [K.stageMetric_last_eq_P6HN hK]
   exact h
 
-/-- final slab 点态 Dt ⇒ `stageMetric m` 形（`_P6HN`）。 -/
 theorem stageDerivative_of_final_P6HN (K : RetainedCoreHistory.{u})
     (hK : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : Fin.last K.eventCount = m) (v : ℝ) (z : (K.stage m).Carrier)
@@ -72,8 +54,6 @@ theorem stageDerivative_of_final_P6HN (K : RetainedCoreHistory.{u})
   simp only [hfun]
   exact h
 
-/-- **final 帧 (CWW) hnotK（`_P6HN`，PROVED）**：见文件头。结论 = `hgapJF` 槽 cap-window 合取项的形
-（`Kh n := (K n).toHistory`，年龄 `1 − 1/(n+2)`，`‖x‖ < n+2`）。 -/
 theorem hnotK_final_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧ ∀ C : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
@@ -188,4 +168,4 @@ theorem hnotK_final_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

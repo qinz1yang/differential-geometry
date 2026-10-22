@@ -4,54 +4,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StatementP6A
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-ENHSUP (G2)：enhanced 字段（`_C11E`）← 已落地 astra 模块 / narrow tuple 的对齐（后缀 `_C11P2`）
-
-producer 盘点表见 `docs/geometrization/chapter8/CH11-ENHSUP-20261007.md`。这里只写**现在就能对齐**的部分
-（0 sorry，无新具名 Prop）：
-
-* S13 / P4 ⇐ `ClosedBirthConstants.epsilon_cone`（`coneEpsilonSupply_of_closedBirth_C11P2`）；
-* S12 / P3、S18 / hprof ⇐ narrow tuple 的 `q.fixed / modelRadius / modelOrder / modelAccuracy
-  = pBase.·`
-  （`collarWindowSupply_of_static_C11P2`、`modelConstraintsSupply_of_static_C11P2`、
-  `w1_params_of_preparedSpatialChain_C11P2`：W1 十合取项 + 这三个字段落在同一个 `(F, q, records)` 上）；
-* S11 / P2 ⇐ astra `PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold`
-  （`SH/PreparedSpatialDiagonalDerivative:74`，**未落地**：verbatim overlay 4 error）的结论形：
-  `timeDerivativeSupply_of_diagonal_C11P2` 把它的 `stageMetric / activeStage` 形换成 P2 的
-  `incoming.flow.scalar / finalSlab` 形（binder 逐字取自 astra 陈述，ASM G2 同口径）；
-* S16 hStrong v2 的结构部分：`RegularOpenBackwardTrace_C11E H first U` ⇔ `U ≤ H.backwardSurvivorDomain …`
-  （`regularOpenBackwardTrace_iff_le_survivorDomain_C11P2`）——`_C11E` 的 trace 结构在树内
-  `HistorySurvivorDomain` 里**逐字存在**，不是新内容；
-* S15 / P6：`LargerBallCanonicalLateSupply_C11E ↔ P6LateSupply_P6A`（`Iff.rfl`）；
-* consumer：`∃ S` + 公共参数 P3 / hprof + "扩充 outer tuple" 的剩余字段 ⇒ `A12EnhancedConclusion_C11E`
-  （`a12Enhanced_of_chain_C11P2`，剩余字段清单 = 它的 `hext` 的最后 8 个合取项）。
-
-不在这里的字段（P1 的 link 子句、P5Linked、S17 Compat、S19 RFC-a、S16 的 `StrongNeck` 部分、S15 的 `A > 1`）
-没有 astra 同义陈述，见 docs 表的 (c)/(d) 行。
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter TopologicalSpace
 open scoped Topology NNReal ContDiff Manifold
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## S13 / P4 ⇐ `ClosedBirthConstants.epsilon_cone` -/
-
-/-- **S13**（P4）⇐ astra `ClosedBirthConstants.epsilon_cone : epsilon ≤ coneAccuracy`（DIGEST C3）；
-`w1_of_preparedSpatialChain_C11A` 里的 `ε` 就是 `C.epsilon`。 -/
-theorem coneEpsilonSupply_of_closedBirth_C11P2 (C : GC.GeneralFlow.ClosedBirthConstants) :
+theorem coneEpsilonSupply_of_closedBirth_C11P2 (C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) :
     ConeEpsilonSupply_C11E C.epsilon :=
   coneEpsilonSupply_of_le_coneAccuracy_C11E C.epsilon_cone
 
-/-! ## S12 / P3、S18 / hprof ⇐ narrow tuple 的 `q.· = pBase.·` -/
-
-/-- **S12**（P3）沿 `q.fixed = p.fixed`、`q.modelRadius = p.modelRadius` 传递。 -/
 theorem collarWindowSupply_of_static_C11P2 {q p : CutoffParameters}
     (hfixed : q.fixed = p.fixed) (hrad : q.modelRadius = p.modelRadius)
     (h : CollarWindowSupply_C11E.{u} p) : CollarWindowSupply_C11E.{u} q := by
@@ -64,7 +31,6 @@ theorem collarWindowSupply_of_static_C11P2 {q p : CutoffParameters}
   rw [hrad]
   exact h.2
 
-/-- **S18**（hprof）沿 `q.modelAccuracy / modelOrder / modelRadius = p.·` 传递。 -/
 theorem modelConstraintsSupply_of_static_C11P2 {q p : CutoffParameters} {ε₀ : ℝ}
     (hacc : q.modelAccuracy = p.modelAccuracy) (hord : q.modelOrder = p.modelOrder)
     (hrad : q.modelRadius = p.modelRadius) (h : ModelConstraintsSupply_C11E p ε₀) :
@@ -73,16 +39,12 @@ theorem modelConstraintsSupply_of_static_C11P2 {q p : CutoffParameters} {ε₀ :
   rw [hacc, hord, hrad]
   exact h
 
-/-- **W1 + 参数级 enhanced 字段**：`S : PreparedSpatialChain pBase C P g` 且 `pBase` 满足 P3 / hprof
-（参数选择，树内 `sampleEnhancedParameters_C11E` 是 inhabitant），则 narrow tuple 的同一个
-`(F, q, κ, records)` 上，W1 的十个合取项（同 `w1_of_preparedSpatialChain_C11A`）与 P3、hprof、
-`ε = C.epsilon` 的 P4 同时成立。 -/
 theorem w1_params_of_preparedSpatialChain_C11P2 {pBase : CutoffParameters}
-    {C : GC.GeneralFlow.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : GC.GeneralFlow.PreparedSpatialChain pBase C P g)
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
     (hP3 : CollarWindowSupply_C11E.{u} pBase)
     (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u}) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ),
       F.tower = S.tower ∧ ε = C.epsilon ∧
       (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
@@ -109,16 +71,8 @@ theorem w1_params_of_preparedSpatialChain_C11P2 {pBase : CutoffParameters}
   change q.delta t = ((S.observation (Nat.ceil t)).parameters).delta t
   exact (hpref (Nat.ceil t) t ⟨ht, Nat.le_ceil t⟩).1
 
-/-! ## S11 / P2 ⇐ astra `scalar_time_derivative_at_diagonal_threshold` 的结论形 -/
-
-/-- **S11**（P2）⇐ astra `PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold`
-（`SH/PreparedSpatialDiagonalDerivative:74`）的结论：`hdiag` 逐字取自它（`q.neckRadius → ρ`，
-`C.Ctime → Ctime`，`F.tower.history n` 上的 active-stage 形）。P2 的形是 event slab 的
-`incoming.flow.scalar` 与 final slab 的 `finalSlab.flow.scalar`；二者在 `stageMetric` 的定义里
-是 `Fin.lastCases` 的两支（`stageMetric_castSucc_apply`、`stageMetric_last_of_lt`），本定理做这个换形。
-`hdiag` 的 producer = astra 该定理（输入 outer tuple 的 `W / hshift / hoffset`），目前未落地。 -/
 theorem timeDerivativeSupply_of_diagonal_C11P2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (ρ : ℝ → ℝ) (Ctime : ℝ≥0)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (Ctime : ℝ≥0)
     (hdiag : ∀ (n : ℕ) (v : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
       (z : ((F.tower.history n).toHistory.stageAt v).Carrier),
       (F.tower.history n).time ((F.tower.history n).toHistory.activeStage v) < (v : ℝ) →
@@ -170,12 +124,6 @@ theorem timeDerivativeSupply_of_diagonal_C11P2 {P : OrientedThreeStage.{u}} {g :
     simp only [ObservedHistory.stageMetric_last_of_lt (h := h')] at hmain
     exact hmain hR
 
-/-! ## S16 hStrong v2 的 trace 结构 ⇔ 树内 `backwardSurvivorDomain` -/
-
-/-- **S16 的结构部分**：`RegularOpenBackwardTrace_C11E H first U` 存在 ⇔ `U` 落在树内
-`H.backwardSurvivorDomain first (last) _` 里。⇒：`survive` 就是 domain 的成员条件；⇐：local diffeo
-由树内 `backwardSurvivorMap_isLocalDiffeomorph`（`HistorySurvivorDomain:127`）复合开集包含。
-所以 hStrong v2 里的 `E` 不是新内容；新内容全在 `StrongNeck S ε ⟨x, hxU⟩ s.time`。 -/
 theorem regularOpenBackwardTrace_iff_le_survivorDomain_C11P2 {H : ObservedHistory.{u}}
     {first : Fin (H.eventCount + 1)} {U : Opens (H.stage (Fin.last H.eventCount)).Carrier} :
     Nonempty (RegularOpenBackwardTrace_C11E H first U) ↔
@@ -195,34 +143,12 @@ theorem regularOpenBackwardTrace_iff_le_survivorDomain_C11P2 {H : ObservedHistor
       (H.backwardSurvivorMap_isLocalDiffeomorph first (Fin.last H.eventCount)
         (Fin.le_last first) j hj hl) hinc
 
-/-- consumer：`first = last` 时任意开集都在 domain 里（`regularOpenBackwardTrace_last_C11E` 的另一证法）。 -/
-example (H : ObservedHistory.{u})
-    (U : Opens (H.stage (Fin.last H.eventCount)).Carrier) :
-    Nonempty (RegularOpenBackwardTrace_C11E H (Fin.last H.eventCount) U) :=
-  regularOpenBackwardTrace_iff_le_survivorDomain_C11P2.2
-    fun x _ => H.mem_backwardSurvivorDomain_self _ x
-
-/-! ## S15 / P6：statement 对齐 -/
-
-/-- `P6_C11E` 的数据级体与 P6A 的 `P6LateSupply_P6A` 逐字同（design §8 预期的 `Iff.rfl`）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
-    (ε C1 C2 : ℝ) :
-    LargerBallCanonicalLateSupply_C11E F ε C1 C2 ↔ P6LateSupply_P6A F ε C1 C2 :=
-  Iff.rfl
-
-/-! ## consumer：`∃ S` + 公共参数 + 缺的字段 ⇒ A12′ -/
-
-/-- **consumer / 缺口清单**：`pBase` 满足 P3 / hprof（参数选择）、`C.epsilon_cone`（P4）已由 astra 给；
-`hext` 是**扩充后的 outer tuple 应当输出的形状**——同一个 `(F, q, κ, records)` 上，W1 的核心合取项
-（narrow tuple 已给）再加上 astra **没有**的 8 项：S8（P6 的 `A > 1`）、S10（P1 的 link）、
-S11（P2，producer = astra DiagonalDerivative，未落地）、S14（P5Linked）、S15（P6 `(b)`）、
-S16（hStrong v2）、S17（Compat）、S19（RFC-a）。给定这些即得 `A12EnhancedConclusion_C11E`。 -/
 theorem a12Enhanced_of_chain_C11P2 {pBase : CutoffParameters}
-    {C : GC.GeneralFlow.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply_C11E.{u} pBase)
     (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u})
-    (hext : ∃ S : GC.GeneralFlow.PreparedSpatialChain pBase C P g,
-      ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+      ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧
         (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
@@ -251,4 +177,4 @@ theorem a12Enhanced_of_chain_C11P2 {pBase : CutoffParameters}
       coneEpsilonSupply_of_closedBirth_C11P2 C, hP5, hP6, hStrong, hCompat,
       modelConstraintsSupply_of_static_C11P2 hacc hord hrad hprof, hRFC⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

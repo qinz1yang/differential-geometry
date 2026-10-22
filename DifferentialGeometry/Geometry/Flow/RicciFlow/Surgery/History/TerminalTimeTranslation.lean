@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeTranslation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem translated_terminal_region {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -57,4 +58,4 @@ def translate_terminal_metric {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G.timeTranslate c).terminalRegularOpen (translated_terminal_open G c).symm
     G.flow.base.metric L.metric a s c L.converges
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

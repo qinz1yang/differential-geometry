@@ -1,18 +1,19 @@
 import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 import DifferentialGeometry.Topology.FundamentalGroup.Circle
 import Mathlib.Tactic.Continuity
-namespace GC.Topology
+
+namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology
 open scoped ContinuousMap
 noncomputable section
 
 abbrev Torus := Circle × Circle
-abbrev TorusCylinder := Torus × ℝ
+abbrev TorusCylinder := DifferentialGeometry.Topology.Torus × ℝ
 
-def torusAt (r : ℝ) : C(Torus, TorusCylinder) :=
+def torusAt (r : ℝ) : C(DifferentialGeometry.Topology.Torus, TorusCylinder) :=
   ⟨fun x => (x, r), continuous_id.prodMk continuous_const⟩
 
-theorem torusAt_piOne_injective (r : ℝ) (p : Torus) :
+theorem torusAt_piOne_injective (r : ℝ) (p : DifferentialGeometry.Topology.Torus) :
     Function.Injective (FundamentalGroup.map (torusAt r) p) :=
   injective_fundamentalGroup_map_of_leftInverse (torusAt r) ContinuousMap.fst
     (fun _ => rfl) p
@@ -23,7 +24,7 @@ def torusSlide (r s : ℝ) : (torusAt r).Homotopy (torusAt s) where
   map_zero_left x := by simp [torusAt]
   map_one_left x := by simp [torusAt]
 
-theorem torusSlide_tracks (r s : ℝ) (p : Torus) :
+theorem torusSlide_tracks (r s : ℝ) (p : DifferentialGeometry.Topology.Torus) :
     markedMap (torusAt s) p ((torusSlide r s).evalAt p) =
       FundamentalGroup.map (torusAt r) p :=
   homotopy_track _ _ (torusSlide r s) p
@@ -34,16 +35,16 @@ theorem torus_two_sides_disjoint (r s : ℝ) (h : r ≠ s) :
   rintro _ ⟨a, rfl⟩ ⟨b, hab⟩
   exact h (congrArg Prod.snd hab).symm
 
-theorem torus_common_core_kernel (r s : ℝ) (p : Torus) :
-    (FundamentalGroup.map ((torusAt r).comp (ContinuousMap.id Torus)) p).ker =
-      (FundamentalGroup.map ((torusAt s).comp (ContinuousMap.id Torus)) p).ker :=
+theorem torus_common_core_kernel (r s : ℝ) (p : DifferentialGeometry.Topology.Torus) :
+    (FundamentalGroup.map ((torusAt r).comp (ContinuousMap.id DifferentialGeometry.Topology.Torus)) p).ker =
+      (FundamentalGroup.map ((torusAt s).comp (ContinuousMap.id DifferentialGeometry.Topology.Torus)) p).ker :=
   common_core_kernel _ _ _ p (torusAt_piOne_injective r p) (torusAt_piOne_injective s p)
 
-def torusFundamentalGroup : FundamentalGroup Torus (1, 1) ≃* Multiplicative ℤ × Multiplicative ℤ :=
+def torusFundamentalGroup : FundamentalGroup DifferentialGeometry.Topology.Torus (1, 1) ≃* Multiplicative ℤ × Multiplicative ℤ :=
   (fundamentalGroupProdEquiv (1 : Circle) (1 : Circle)).trans
     (fundamentalGroupCircleEquivInt.prodCongr fundamentalGroupCircleEquivInt)
 
-theorem torus_has_nontrivial_loop : ∃ p : FundamentalGroup Torus (1, 1), p ≠ 1 := by
+theorem torus_has_nontrivial_loop : ∃ p : FundamentalGroup DifferentialGeometry.Topology.Torus (1, 1), p ≠ 1 := by
   refine ⟨torusFundamentalGroup.symm (Multiplicative.ofAdd (1 : ℤ), 1), ?_⟩
   intro h
   have he := congrArg torusFundamentalGroup h
@@ -52,4 +53,4 @@ theorem torus_has_nontrivial_loop : ∃ p : FundamentalGroup Torus (1, 1), p ≠
   exact one_ne_zero hc
 
 end
-end GC.Topology
+end DifferentialGeometry.Topology

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -8,7 +9,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
@@ -16,8 +17,6 @@ universe u uE uH
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
-
-
 
 def scalarComparisonC (n : ℕ) (eps Kb : ℝ) : ℝ :=
   (n : ℝ) ^ 2 * witnessLambda eps * witnessRiemannC eps +
@@ -101,8 +100,6 @@ variable [T2Space M'] [BoundarylessManifold I M']
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
-
 private theorem sum_diagonalInvMetric_mul {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (μ : Idx → ℝ) (i : Idx) (F : Idx → ℝ) :
     (∑ k : Idx, diagonalInvMetric μ i k * F k) = μ i * F i := by
@@ -141,7 +138,6 @@ theorem metricScalarAt_eq_sum_ricciTensor_diagonal
   exact Finset.sum_congr rfl fun i _ =>
     sum_diagonalInvMetric_mul μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
 
-
 theorem metricScalarAt_eq_sum_ricciTensor_orthonormal
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M') {z : M'}
@@ -156,8 +152,6 @@ theorem metricScalarAt_eq_sum_ricciTensor_orthonormal
   rw [metricScalarAt_eq_sum_ricciTensor_diagonal (I := I) g basis
     (fun _ : Idx => (1 : ℝ)) hinv]
   exact Finset.sum_congr rfl fun i _ => one_mul _
-
-
 
 private theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
@@ -320,8 +314,6 @@ theorem abs_ricciTensor_le_of_riemannOp_le
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-
-
 def ScalarCurvatureComparisonOfRicciBound (I : ModelWithCorners ℝ E H)
     (scalarC : ℝ → ℝ → ℝ) : Prop :=
   ∀ (N' : Type u) [TopologicalSpace N'] [ChartedSpace H N'] [IsManifold I ∞ N']
@@ -452,7 +444,6 @@ theorem abs_metricScalarAt_sub_le_of_jetBounds
         rw [hn]
         ring
 
-
 theorem scalarCurvatureComparison :
     ScalarCurvatureComparisonOfRicciBound.{u, uE, uH} I
       (scalarComparisonC (Module.finrank ℝ E)) := by
@@ -462,8 +453,6 @@ theorem scalarCurvatureComparison :
   exact hmain
 
 end General
-
-
 
 section Transport
 
@@ -555,4 +544,4 @@ end Transport
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

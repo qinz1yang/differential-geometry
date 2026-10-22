@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowSurviveBC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 
-/-!
-# Splice post part, band tools (C12X, S16 `hwin` far branch; O-C12X-S16J G3)
-
-Tools for the post-surgery comparison `RetainedCoreHistory.exists_splicePost_C12X` (G4e-post,
-`StrongWindowSplicePostCC12X`):
-
-* radial window coordinates: a window point beyond the transition radius is the retained collar
-  point `(x / ‖x‖, ‖x‖ - standardCapL)` (`HasRadialCoordinates`, the cover and the window
-  embedding);
-* `RetainedCoreHistory.splicePost_band_points_C12X`: every buffer point of the deep neck in the
-  band `|z - z_u| < L + 1` lies in the survivor pull-in domain `Sv.U` (maximality, collar crossing
-  `collar_regularCrossing_SG`, `recenter_chart`), and `Ψ` there is `Ξ` of the radial window point;
-* `RetainedCoreHistory.splicePost_band_transfer_C12X`: abstract metric transfer from the radial
-  band `cylBand_C12X L` to the band of `Sv.U` through the cylinder isometry `cylIso_C12X`, with the
-  post-surgery identification `metric_post` as input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,11 +10,11 @@ noncomputable section
 open Set Function TopologicalSpace
 open scoped NNReal Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
@@ -46,7 +29,6 @@ section Window
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-/-- A window point beyond the transition radius is not a cap point. -/
 private theorem s16j_window_ne_cap (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
     (hx : StandardCap.transitionEnd < ‖x.val‖) (z : ThreeBall) :
@@ -62,7 +44,6 @@ private theorem s16j_window_ne_cap (S : E.PresentedStaticCap fixed D m ε b)
   rw [h2] at hx'
   linarith
 
-/-- The radial direction of a nonzero point, on the unit sphere. -/
 private def s16j_dir (x : ThreeSpace) (hx : x ≠ 0) : Sphere 2 :=
   ⟨‖x‖⁻¹ • x, by
     rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
@@ -72,8 +53,6 @@ private theorem s16j_polar_norm {r : ℝ} (hr : 0 ≤ r) (om : Sphere 2) :
     ‖r • (om : ThreeSpace)‖ = r := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr, norm_eq_of_mem_sphere, mul_one]
 
-/-- **Radial window coordinates.**  A window point beyond the transition radius is the retained
-collar point with radial coordinates `(x / ‖x‖, ‖x‖ - standardCapL)`. -/
 private theorem s16j_window_radial (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) (hcoord : S.witness.HasRadialCoordinates)
     {x : standardCapWindow D} (hx : StandardCap.transitionEnd < ‖x.val‖) :
@@ -151,8 +130,6 @@ end PullCongr
 
 namespace RetainedCoreHistory
 
-/-- Band points of the survivor pull-in: every buffer point `w'` with `|z_{w'} - z_u| < L + 1`
-lies in `Sv.U`, and `Ψ w'` is `Ξ` of the radial window point `(‖x‖ + σ (z_{w'} - z_u)) • ω_{w'}`. -/
 theorem splicePost_band_points_C12X {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {records : ∀ i, GeometricCutoffRecord H.toHistory i p} {k : Fin (H.eventCount + 1)}
     {y : (H.stage k).Carrier} {t Dw θw : ℝ} (d : H.WindowDatum_C12X records k y t Dw θw)
@@ -256,9 +233,6 @@ theorem splicePost_band_points_C12X {H : RetainedCoreHistory.{u}} {p : CutoffPar
   obtain ⟨hw'U, hΨ⟩ := Sv.maximal w' (Ξ ⟨_, hv⟩).val hcross
   exact ⟨hv, hw'U, hΨ⟩
 
-/-- Abstract band transfer: on the band `|z - u₂| < L + 1` of the pull-in domain `U`, a metric
-read through `ι ∘ Ψ = Ξ ∘ f ∘ J` is as close to `cylFam τ` as its `f`-pullback on the radial
-band. -/
 theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ) (hq : 0 < q) (hτ1 : τ < 1)
     (hσ2 : σ ^ 2 = 1) (hσabs : |σ| = 1) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
     {U : Opens (neckBuffer δ)} {Nf N : Type*} [TopologicalSpace Nf] [ChartedSpace ThreeSpace Nf]
@@ -395,8 +369,6 @@ theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ
   rw [h] at h2
   exact h2
 
-
 end RetainedCoreHistory
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -382,4 +382,4 @@ theorem mem_lRegularizedDomain_of_time_slab
   exact mem_lRegularizedDomain_of_isCompact_range_of_speed_le S hS T x Z B hB hslab univ
     isCompact_univ Q (fun _ _ _ => mem_univ _) hspeed
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

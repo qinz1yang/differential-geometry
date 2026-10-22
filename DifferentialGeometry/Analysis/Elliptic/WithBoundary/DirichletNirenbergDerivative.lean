@@ -29,7 +29,6 @@ private local instance : MeasurableSpace EuStd :=
 open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
-
 theorem dirichletLocalWeakPartialLp_dirichletNirenbergTest_expanded
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))

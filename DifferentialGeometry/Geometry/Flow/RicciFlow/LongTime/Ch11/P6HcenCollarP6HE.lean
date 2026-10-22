@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CapWindowWitnessP6CW
 
-/-!
-# collar 扩展 `hcapW`：窗口内区 `‖x‖ ≤ transitionEnd + 10` 的 canonical witness（O-CH11-HCENP G1，后缀 `_P6HE`）
-
-HCAPW `exists_capWitness_of_standardClose_P6CW`（`P6CapWindowWitnessP6CW.lean:72`）只给 cap 点
-`S.inclusion (S.witness.cap x)`（`‖u‖ ≤ transitionEnd`）。`surgery_no_shortcut_C11D` 的端点保护要的是
-**窗口内区** `S.window '' {‖x‖ ≤ transitionEnd + 10}` 之外，因此坏点不在内区需要 `hsel` ⇒ 内区点是 canonical
-witness 点（collar 点）。本文件把 HCAPW 的证明逐字搬到窗口点：
-
-* 唯一改动 1：`r := transitionEnd + 11`（模板 `r := transitionEnd + 1`；底层
-  `exists_window_cap_spatialCanonicalWitness_of_standard_close` 本来就对任意 `r` 成立）；
-* 唯一改动 2：去掉模板的 "cap 点落在 window 像里" 一步（`hasCanonicalWindow` 的 cover 分量），直接取窗口点
-  `z := x`，`‖x‖ ≤ transitionEnd + 10 < r < Dw`；其余（`restrictCanonicalWindow`、`hclose`、`hlow'`、
-  `hplace`、梯度界、push 回 output）对任意窗口点成立，原样复制。
-* 额外导出 `transitionEnd + 10 < Rcap`（`Rcap = Dw + 1`，`hrD : r + Λ(L+1) < Dw`），供
-  `surgery_no_shortcut_C11D` 的 `hD`。
-
-常数 `Cs′ = max Cw′ Cgrad`（`Cw′ = 1000·Cs(r)` 随 `r` 变，`Cgrad` 同 HCAPW）。`capCollarCs_P6HE ε` 是闭项
-（`Classical.choose`，同 `p6CapCs_C11GT6` 的写法），`capCollarCs_spec_P6HE` 是 spec。**`capCollarCs ε` 与
-`p6CapCs ε` 是两个 `∃` 的 choice，没有大小关系**（见 `state-O-CH11-HCENP.md` G0 R1）。
-无新 structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,13 +7,13 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance capCollarSigmaCompact_P6HE (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -44,10 +22,6 @@ private local instance capCollarSigmaCompact_P6HE (D : ℝ) :
 
 namespace MetricCutCapEvent.PresentedStaticCap
 
-/-- **collar 扩展 hcapW（event 层，`_P6HE`）**：存在只依赖 `ε` 的常数 `Cs ≥ 1` 与参数阈值
-`Rcap, mcap, εcap`（`transitionEnd + 10 < Rcap`），使得任一带 `hasCanonicalWindow` 的 presented static cap
-（窗口半径 `≥ Rcap`、阶 `≥ mcap`、精度 `≤ εcap`）的每个窗口内区点 `‖x‖ ≤ transitionEnd + 10` 在 output
-metric 下都有 `SpatialCanonicalWitness ε C1 C2`（`Cs ≤ C1, C2`）且带 `capTubeHasNeckChart ε`。 -/
 theorem exists_collarWitness_of_standardClose_P6HE {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Cs Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ Cs ∧ 0 < εcap ∧
     StandardCap.transitionEnd + 10 < Rcap ∧
@@ -94,7 +68,6 @@ theorem exists_collarWitness_of_standardClose_P6HE {ε : ℝ} (hε : 0 < ε) (h�
   have hzS : S'.window z = S.window x := by
     rw [hS'def, restrictCanonicalWindow_window]
   have hq : 0 < S'.neck.scale := S'.neck.scale_pos
-  -- 整窗 closeness（T = 0，标准解初值 = 标准帽）
   have hclose : ∀ i ≤ m, ∀ v : standardCapWindow Dw,
       metricDerivNorm i S'.witness.windowMetric
         ((S₀.val.metric 0).restrictOpen (standardCapWindow Dw))
@@ -120,14 +93,12 @@ theorem exists_collarWitness_of_standardClose_P6HE {ε : ℝ} (hε : 0 < ε) (h�
     linarith
   obtain ⟨hcpt, -⟩ := hplace Dw L z hL0 hzr S₀ 0 ⟨le_rfl, le_rfl⟩ S'.witness.windowMetric
     (fun y v => (hlow' y).1 v)
-  -- window metric = output metric 的 scaled local pull
   have hg : S'.witness.windowMetric = localPullMetric (scaleMetric S'.neck.scale hq E.outputMetric)
       S'.window S'.window_isLocalDiffeomorph := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     rw [localPullMetric_inner, scaleMetric_inner]
     exact S'.window_inner y v w
-  -- 梯度界（output metric，静态 jet）
   obtain ⟨hRout, hjout⟩ := hjet S' hεjet h4m z (show ‖z.val‖ < Dw by linarith)
   have hgradOut : ∀ w : TangentSpace I3 (S'.window z),
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
@@ -146,7 +117,6 @@ theorem exists_collarWitness_of_standardClose_P6HE {ε : ℝ} (hε : 0 < ε) (h�
       (mul_le_mul_of_nonneg_right hCgC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   have hgradG := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le E.outputMetric
     S'.window S'.window_isLocalDiffeomorph hq z hgradOut
-  -- 标准帽 witness（window metric 上）
   have key : ∃ W : SpatialCanonicalWitness (localPullMetric (scaleMetric S'.neck.scale hq
       E.outputMetric) S'.window S'.window_isLocalDiffeomorph) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
@@ -195,21 +165,16 @@ theorem exists_collarWitness_of_standardClose_P6HE {ε : ℝ} (hε : 0 < ε) (h�
 
 end MetricCutCapEvent.PresentedStaticCap
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-! ## 闭项常数 `capCollarCs_P6HE` 与 record 层 -/
-
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- **collar 常数** `Cs′(η) = max Cw′ Cgrad`：`exists_collarWitness_of_standardClose_P6HE` 的 `∃ Cs`
-（只依赖 `η`；`η ∉ (0, 1/11)` 时取 `1`）。与 `p6CapCs_C11GT6` 是**不同的** `Classical.choose`，
-二者没有大小关系。 -/
 def capCollarCs_P6HE (η : ℝ) : ℝ :=
   if h : 0 < η ∧ η < 1 / 11 then
     Classical.choose
@@ -217,7 +182,6 @@ def capCollarCs_P6HE (η : ℝ) : ℝ :=
         h.1 h.2)
   else 1
 
-/-- **collar spec（event 层）**：`Cs := capCollarCs_P6HE ε` 时 `exists_collarWitness_…` 的结论成立。 -/
 theorem capCollarCs_spec_P6HE {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ capCollarCs_P6HE.{u} ε ∧ 0 < εcap ∧
     StandardCap.transitionEnd + 10 < Rcap ∧
@@ -234,10 +198,6 @@ theorem capCollarCs_spec_P6HE {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   exact Classical.choose_spec
     (MetricCutCapEvent.PresentedStaticCap.exists_collarWitness_of_standardClose_P6HE.{u} hε hε')
 
-/-- **collar spec（record 层，G1 主定理）**：常数取闭项 `capCollarCs_P6HE ε`；任一 record `R`
-（`∀ b, (R.static b).hasCanonicalWindow`，参数满足三阈值）与 `C1, C2 ≥ capCollarCs_P6HE ε`，
-每个 static cap 的窗口内区点 `‖x‖ ≤ transitionEnd + 10` 在 `outputMetric` 下有 canonical witness
-且带 `capTubeHasNeckChart ε`。 -/
 theorem capCollar_of_record_P6HE {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ capCollarCs_P6HE.{u} ε ∧ 0 < εcap ∧
     StandardCap.transitionEnd + 10 < Rcap ∧
@@ -254,4 +214,4 @@ theorem capCollar_of_record_P6HE {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) 
     fun R hcan hacc hrad hord C1 C2 h1 h2 b x hx =>
       hev (R.static b) (hcan b) hacc hrad hord C1 C2 h1 h2 x hx⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

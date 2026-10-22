@@ -3,33 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 import DifferentialGeometry.Topology.Ehresmann.Interval
 
-/-!
-# BCG06, G4a: the labelled smooth product, the core spec and the geometric output (lane BCG6-K)
-
-Draft 61 §4.1, §4.4–§4.5, dispositions D61-9, D65-2..D65-5. KERNEL form; the binding to the chain
-map uses BCG7-COLLAR's block coordinates `J_b = augmentedBoundaryCoord_BC7C b`:
-`(u_b, v_b) := J_b ∘ E` (`chainBoundaryU_BCG6K`, `chainBoundaryV_BCG6K`), so the front is literally
-the set of BC7C's saturation exits (`cuspFront_chain_eq_BCG6K`).
-
-* `cuspCore_labelled_product_BCG6K`: the tree's E6 kernel
-  (`CuspEmbedding.exists_sublevel_diffeomorph_torus_Icc`) applied to the modified level `G` with its
-  six inputs exported separately (`a < 40`, `G` smooth, no critical point on the whole `{G ≤ 40}`,
-  `G = 40` attained, `G = a` on `∂_b W`, boundary points of `{G ≤ 40}` in `∂_b W`), transported to
-  `↥C_b` by the global identities: `C_b` is a compact smooth manifold with boundary, its manifold
-  boundary is `∂_b W ∪ H_b`, and `(C_b, ∂_b W, H_b) ≅ (T² × [0, 1], T² × {0}, T² × {1})`. The cusp
-  embedding is never promoted to `C^∞` (E6 uses the `C^{K+1}` boundary parametrisation).
-* `BoundaryCuspCoreSpec_BCG6K` (output structure, separated branch) and
-  `boundaryCuspCoreSpec_BCG6K`; `BoundaryGeometricOutput_BCG6K` (`product` — no cores — or
-  `separated` with the spec) and `boundaryGeometricOutput_BCG6K`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
 
@@ -43,11 +23,9 @@ section Binding
 
 variable {M : Type*} {ι κ : Type*}
 
-/-- `u_b := (J_b ∘ E).1` with BCG7-COLLAR's block coordinates. -/
 def chainBoundaryU_BCG6K (E : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) (x : M) : ℝ :=
   (augmentedBoundaryCoord_BC7C b (E x)).1
 
-/-- `v_b := (J_b ∘ E).2` with BCG7-COLLAR's block coordinates. -/
 def chainBoundaryV_BCG6K (E : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) (x : M) : ℝ :=
   (augmentedBoundaryCoord_BC7C b (E x)).2
 
@@ -58,7 +36,6 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 
 namespace BoundaryCollarPacket
 
-/-- The front of `J_b ∘ E` is exactly the set of BCG7-COLLAR's saturation exits. -/
 theorem cuspFront_chain_eq_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) {ι : Type*}
     (E : W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count) :
     P.cuspFront_BCG6K b (chainBoundaryU_BCG6K E) (chainBoundaryV_BCG6K E) =
@@ -66,8 +43,6 @@ theorem cuspFront_chain_eq_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) {ι 
         (augmentedBoundaryCoord_BC7C b (E x)).1 = 40 * (augmentedBoundaryCoord_BC7C b (E x)).2} :=
   rfl
 
-/-- (BI) for `J_b ∘ E` from the slot errors against BAUG-A's original augmented map
-(`J_b ∘ F_∂ = P.block b`). -/
 theorem chain_BI_of_original_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) {ι : Type*}
     (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²))
     (E : W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count)
@@ -83,13 +58,10 @@ theorem chain_BI_of_original_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) {�
 
 variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
 
-/-- The registered condition (R) of review 65 from the blueprint thresholds. -/
 theorem register_R_BCG6K {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : c₃ < 1 / 100000) :
     80 * εd + 102 / 100 * c₃ < 1 := by
   linarith
 
-/-- **The labelled smooth product (G4a, E6)**: `C_b` is a compact smooth manifold with boundary
-`∂_b W ∪ H_b`, diffeomorphic to `T² × [0, 1]` with `∂_b W ↦ T² × {0}` and `H_b ↦ T² × {1}`. -/
 theorem cuspCore_labelled_product_BCG6K (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -104,7 +76,7 @@ theorem cuspCore_labelled_product_BCG6K (hε : ε ≤ 1 / 1000)
       ContMDiff (𝓡∂ 3) W.model ∞ (fun y : P.cuspCore_BCG6K b u v => (y : W.Carrier)) ∧
       (∀ y : P.cuspCore_BCG6K b u v, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ P.cusp.component b ∨ (y : W.Carrier) ∈ P.cuspFront_BCG6K b u v)) ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc (0 : ℝ) 1)
           (P.cuspCore_BCG6K b u v) ∞,
         (∀ p, (D p : W.Carrier) ∈ P.cusp.component b ↔ (p.2 : ℝ) = 0) ∧
         ∀ p, (D p : W.Carrier) ∈ P.cuspFront_BCG6K b u v ↔ (p.2 : ℝ) = 1 := by
@@ -128,7 +100,7 @@ theorem cuspCore_labelled_product_BCG6K (hε : ε ≤ 1 / 1000)
   let := cs'
   refine ⟨cs', hman, hval, hbdy,
     DifferentialGeometry.Topology.Ehresmann.unitCylinderDiffeomorphOfProduct (P.levelBase b) 40
-      (Diffeomorph.refl torusModel Torus _) D, fun p => ?_, fun p => ?_⟩
+      (Diffeomorph.refl torusModel Topology.Torus _) D, fun p => ?_, fun p => ?_⟩
   · rw [DifferentialGeometry.Topology.Ehresmann.unitCylinderDiffeomorphOfProduct_apply, hDX,
       DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph_apply]
     constructor
@@ -152,8 +124,6 @@ theorem cuspCore_labelled_product_BCG6K (hε : ε ≤ 1 / 1000)
       rw [h]
       ring
 
-/-- The core lies in the collar below height `42` (`N₃₅` below `35.01`, the marked branch below
-`η_b < 40.001`). -/
 theorem cuspCore_subset_collar_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd) :
@@ -171,7 +141,6 @@ theorem cuspCore_subset_collar_BCG6K {u v : Fin P.cusp.count → W.Carrier → �
     have hε1 := P.tolerance_le_one
     exact ⟨p, by change p.2.val 0 < 42; linarith, rfl⟩
 
-/-- **The marker is identically one near the front** (BCG05 on the open safe band). -/
 theorem marker_eq_one_near_front_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -186,8 +155,6 @@ theorem marker_eq_one_near_front_BCG6K {u v : Fin P.cusp.count → W.Carrier →
   filter_upwards [hO.mem_nhds ⟨hsafe.1, by linarith, by linarith⟩] with y hy
   exact hBFM y ⟨hy.1, hy.2.1.le, hy.2.2.le⟩
 
-/-- **The defining differential of the front is nonzero** (review 65 M4): near a front point
-`v ≡ 1` and `u = G`, so `d(u - 40 v) = dG ≠ 0`. -/
 theorem defining_differential_ne_zero_BCG6K (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -226,8 +193,6 @@ theorem defining_differential_ne_zero_BCG6K (hε : ε ≤ 1 / 1000)
   exact hreg
 
 variable (P) in
-/-- **BCG06 output on the separated branch** (draft 61 §4.1, review 65 M4), for the boundary pairs
-`(u_b, v_b)` of all components and an indexed family `Zb` of original selected zero balls. -/
 structure BoundaryCuspCoreSpec_BCG6K (u v : Fin P.cusp.count → W.Carrier → ℝ) {ζ : Type*}
     (Zb : ζ → Set W.Carrier) : Prop where
   compact_core : ∀ b, IsCompact (P.cuspCore_BCG6K b u v)
@@ -244,7 +209,7 @@ structure BoundaryCuspCoreSpec_BCG6K (u v : Fin P.cusp.count → W.Carrier → �
       ContMDiff (𝓡∂ 3) W.model ∞ (fun y : P.cuspCore_BCG6K b u v => (y : W.Carrier)) ∧
       (∀ y : P.cuspCore_BCG6K b u v, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ P.cusp.component b ∨ (y : W.Carrier) ∈ P.cuspFront_BCG6K b u v)) ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc (0 : ℝ) 1)
           (P.cuspCore_BCG6K b u v) ∞,
         (∀ p, (D p : W.Carrier) ∈ P.cusp.component b ↔ (p.2 : ℝ) = 0) ∧
         ∀ p, (D p : W.Carrier) ∈ P.cuspFront_BCG6K b u v ↔ (p.2 : ℝ) = 1
@@ -259,9 +224,6 @@ structure BoundaryCuspCoreSpec_BCG6K (u v : Fin P.cusp.count → W.Carrier → �
         P.cuspNbhd35_BCG6K b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} ∧
       P.cuspFront_BCG6K b u v = {x | (9 / 10 : ℝ) < v b x ∧ u b x = 40 * v b x}
 
-/-- **BCG06 (kernel, separated branch)**: with the BCG04 / BCG05 conclusions as explicit
-premises for every component (`ε∂ < 10⁻⁶`, `c₃ < 10⁻⁵`), the enlarged-collar separation and the
-separation of the original zero balls from the enlarged collars, the cores satisfy the spec. -/
 theorem boundaryCuspCoreSpec_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ∀ b, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
@@ -307,12 +269,10 @@ theorem boundaryCuspCoreSpec_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) (h
       P.cuspFront_eq_strict_BCG6K hεd (hBI b) (hBFM b)⟩
 
 variable (P) in
-/-- **The geometric output of the boundary branch** (draft 61 §4.5): the labelled whole product
-(no cores are constructed) OR the separated branch with the core spec. -/
 inductive BoundaryGeometricOutput_BCG6K (u v : Fin P.cusp.count → W.Carrier → ℝ) {ζ : Type*}
     (Zb : ζ → Set W.Carrier) : Prop where
   | product (h : ∃ (i j : Fin P.cusp.count), i ≠ j ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
         (∀ p, D p ∈ P.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
           ∀ p, D p ∈ P.cusp.component j ↔ (p.2 : ℝ) = 1)
   | separated
@@ -321,9 +281,6 @@ inductive BoundaryGeometricOutput_BCG6K (u v : Fin P.cusp.count → W.Carrier �
           ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
       (spec : BoundaryCuspCoreSpec_BCG6K P u v Zb)
 
-/-- **BCG06 (kernel)**: T3's alternative (labelled product, OR enlarged-collar separation with
-the separation of the original zero balls) and the BCG04 / BCG05 premises give the geometric
-output. -/
 theorem boundaryGeometricOutput_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.Carrier → ℝ}
     (hu : ∀ b, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
@@ -335,7 +292,7 @@ theorem boundaryGeometricOutput_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
         c₃ * Real.sqrt (g.inner x w w))
     {ζ : Type*} (Zb : ζ → Set W.Carrier)
     (halt : (∃ (i j : Fin P.cusp.count), i ≠ j ∧
-        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
+        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
           (∀ p, D p ∈ P.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
             ∀ p, D p ∈ P.cusp.component j ↔ (p.2 : ℝ) = 1) ∨
       ((∀ i j : Fin P.cusp.count, i ≠ j →

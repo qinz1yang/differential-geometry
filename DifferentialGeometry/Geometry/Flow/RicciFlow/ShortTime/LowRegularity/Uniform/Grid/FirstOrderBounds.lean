@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -101,7 +101,7 @@ theorem h1_low_uniform
             ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ (B R) ^ 2 := by
   classical
   let K : ℝ → ℕ → ℝ := fun R k ↦
-    DifferentialGeometry.PDE.RicciFlow.h2GridC
+    DifferentialGeometry.RicciFlow.h2GridC
       (E := E) (I := I) (M := M) gBase Λ R k
   let Q : ℝ → ℝ := fun R ↦ ∑ i ∈ Finset.range 2,
     C i * ∑ k ∈ Finset.range (i + 2), K R k
@@ -109,7 +109,7 @@ theorem h1_low_uniform
   have hK : ∀ R : ℝ, 0 ≤ R → ∀ k, 0 ≤ K R k := by
     intro R _ k
     simpa only [K] using
-      (DifferentialGeometry.PDE.RicciFlow.h2_grid_nonneg
+      (DifferentialGeometry.RicciFlow.h2_grid_nonneg
         (E := E) (I := I) (M := M) gBase Λ R k)
   have hQ : ∀ R : ℝ, 0 ≤ R → 0 ≤ Q R := by
     intro R hR
@@ -117,7 +117,7 @@ theorem h1_low_uniform
       (Finset.sum_nonneg fun k _ ↦ hK R hR k)
   refine ⟨B, fun R _ ↦ Real.sqrt_nonneg _, ?_⟩
   intro g hEq hjet1 hjet2 P Φ R hR hP hΦ
-  have hgrid := DifferentialGeometry.PDE.RicciFlow.h2_grid_uniform
+  have hgrid := DifferentialGeometry.RicciFlow.h2_grid_uniform
     (E := E) (I := I) (M := M) hDim gBase hΛ
     g hEq hjet1 hjet2 P R hR hP
   have hgr : ∀ k : ℕ, k ≤ 2 →
@@ -141,6 +141,6 @@ theorem h1_low_uniform
     simp only [B, Real.sq_sqrt (hQ R hR)]]
   exact hle
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

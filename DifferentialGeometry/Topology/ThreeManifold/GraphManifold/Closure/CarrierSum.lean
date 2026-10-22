@@ -2,10 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
 
-/-!
-Actual oriented bounded carrier sums, their full summand charts and finite component ledger.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Endpoint.CompactCarrier
+namespace DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 
 private abbrev sumHalfCharts (C : CompactCarrier.{u}) (hC : C.kind = .withBoundary) :
     ChartedSpace (EuclideanHalfSpace 3) C.Carrier := by
@@ -41,7 +37,6 @@ private def sumHalfOrientation (C : CompactCarrier.{u}) (hC : C.kind = .withBoun
   | mk k A O =>
     cases hC
     exact O
-
 
 def withBoundarySum (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
     (hD : D.kind = .withBoundary) : CompactCarrier.{u} := by
@@ -114,7 +109,6 @@ private theorem withBoundarySum_right_exists [Nonempty D.Carrier] :
   refine ⟨e, hs, ?_, he⟩
   exact ht.trans (image_univ)
 
-
 def withBoundarySumLeft [Nonempty C.Carrier] :
     PartialDiffeomorph C.model (withBoundarySum C D hC hD).model
       C.Carrier (withBoundarySum C D hC hD).Carrier ∞ :=
@@ -170,7 +164,6 @@ theorem withBoundarySum_interior :
       cases hC
       cases hD
       exact ModelWithCorners.interior_disjointUnion (I := 𝓡∂ 3) (M := A) (M' := B)
-
 
 def withBoundarySumInlTangentEquiv (x : C.Carrier) :
     TangentSpace C.model x ≃L[ℝ]
@@ -446,7 +439,6 @@ theorem withBoundarySumComponents_piece_right (DC : C.Components) (DD : D.Compon
   rw [Equiv.symm_apply_apply]
   rfl
 
-
 theorem withBoundarySumComponents_mem_left (DC : C.Components) (DD : D.Components)
     (i : Fin DC.count) (x : C.Carrier) :
     Sum.inl x ∈ (withBoundarySumComponents C D hC hD DC DD).piece
@@ -493,4 +485,4 @@ theorem withBoundarySumComponents_inl_not_right (DC : C.Components) (DD : D.Comp
   rintro ⟨y, hy, heq⟩
   exact Sum.inr_ne_inl heq
 
-end GC.Endpoint.CompactCarrier
+end DifferentialGeometry.Topology.ThreeManifold.CompactCarrier

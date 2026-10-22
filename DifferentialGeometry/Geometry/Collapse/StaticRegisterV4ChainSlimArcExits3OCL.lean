@@ -3,30 +3,17 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds2O
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds3OCL
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSlimDescentEFE
 
-/-!
-# Draft 74, S0 on the chain: the slim arc exit with the classification of every end
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN6), G4 (chain part, suffix `_OCL`). `slim_arc_exit3_OCL` (G1,
-untouched) with ONE more clause: the end of an arc is FREE iff its end value is not a slim face
-point, `a.ends.kind b = none ↔ arc k (iccEnd b) ∉ C.slimFacePoints_ZSP35` (the end classification
-`slim_arc_end_kinds_ZSP35` that G39 already splits on, now exposed; `hKF` separates the free ends
-from the face points).
-
-* `slim_arcEnd3_OCL`, `slim_arcEnds_of_product3_OCL`, `slim_arc_exit3_OCL` as in G1 with the
-  extra clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -53,10 +40,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The end datum of one end of an arc of `D₃`, with the descent clause and the classification**:
-as `slim_arcEnd74` (a zero-face end is a whole neighbour face by `hz`; a free end carries a
-defining function `fn` on `near = φ(U')`), for a free end `fn = a ∘ f₃ ∘ φ⁻¹` with `a` smooth on
-the block space, and the end is free iff its end value is not a slim face point. -/
 theorem slim_arcEnd3_OCL
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
@@ -171,10 +154,6 @@ theorem slim_arcEnd3_OCL
       fun _ => ⟨a, ha, fun y => hha _⟩,
       ⟨fun _ => fun hF => Set.disjoint_left.mp hKF hyKb hF, fun _ => rfl⟩⟩
 
-/-- **The end data of an arc exit from a whole interval product, with the descent clause and the
-classification** (sphere and torus alike): the end fibres are the images of the connected standard
-fibre, the end function of every free end is `a ∘ f₃ ∘ φ⁻¹` for a smooth `a` on the block space,
-and an end is free iff its end value is not a slim face point. -/
 theorem slim_arcEnds_of_product3_OCL
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
@@ -227,11 +206,6 @@ theorem slim_arcEnds_of_product3_OCL
   exact ⟨kd, fn, near, fun F' hF' => (hrange b).trans (h1 F' hF'), h2, h3, h4,
     fun h => (hrange b).trans (h5 h), fun h => hp ▸ h6 h, h7, h8⟩
 
-/-- **The slim piece exit over an arc of `D₃`, with the end coordinate of every free end and the
-end classification** (`slim_arc_exit74` of G39; for every free end `b` of the arc a smooth `e` on
-an open `Ne` with `a.ends.fn b y = e (f₃ (φ⁻¹ y))` on `a.ends.near b`, the `e` being the descent
-coordinate `a` of the tube `slim_free_end_tube_descent_EFE` with `Ne` the whole block space; and
-`a.ends.kind b = none ↔ arc k (iccEnd b) ∉ C.slimFacePoints_ZSP35`). -/
 theorem slim_arc_exit3_OCL
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) {W : CompactCarrier.{0}}

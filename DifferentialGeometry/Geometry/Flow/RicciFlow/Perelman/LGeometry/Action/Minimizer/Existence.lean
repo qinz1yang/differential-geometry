@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 open scoped ContDiff Manifold Topology
@@ -91,6 +91,6 @@ theorem exists_lMinimizer
       lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T delta tau htau.le]
     exact hmin delta hdelta hd0 hdt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

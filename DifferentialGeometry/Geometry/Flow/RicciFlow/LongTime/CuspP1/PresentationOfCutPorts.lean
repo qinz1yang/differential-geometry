@@ -4,12 +4,12 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.Topology GC.Seifert Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem hports_of_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
@@ -29,7 +29,6 @@ theorem hports_of_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤
     (slicePhi_spec_CPG (slices j))
   let port_m : C(Torus, (componentCarrier G.cutCarrier G.components i).Carrier) :=
     (G.pieceBoundaryTori i).boundaryMap m
-  -- value of psi on the port
   have hpsi : ∀ t, psi_CPG L j C (port_m t).val =
       portPoint_CPE L j hj (L.port j hj ⟨C, j'⟩).1 (L.port j hj ⟨C, j'⟩).2 (e (ν t)) := by
     intro t
@@ -85,4 +84,4 @@ theorem hports_of_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤
       exact (hE j' _).comp (fundamentalGroup_map_homeomorph_injective ε y)
     exact key x
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

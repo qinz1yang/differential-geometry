@@ -8,15 +8,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry GC.GraphManifold
-open GC.Geometry.QuaternionPrismX127R3
-open GC.Geometry.QuaternionPrismAxisSignX127
-open GC.Geometry.QuaternionPrismHopfRotateX127
-open GC.Geometry.QuaternionProjectiveX127
-open GC.Geometry.QuaternionAmbientHopfX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
+open DifferentialGeometry.Geometry.QuaternionPrismHopfRotateX127
+open DifferentialGeometry.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry.Geometry.QuaternionAmbientHopfX127
 open scoped Manifold ContDiff
 
-namespace GC.Geometry.QuaternionPrismHopfInvarianceX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismHopfInvarianceX127
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -144,4 +144,4 @@ theorem prismProjectedHopfCover_invariant_X127 (n : ℕ) [NeZero n]
     rw [rotatedHopfVector_X127, rotatedHopfVector_X127, hact]
     exact hbase
 
-end GC.Geometry.QuaternionPrismHopfInvarianceX127
+end DifferentialGeometry.Geometry.QuaternionPrismHopfInvarianceX127

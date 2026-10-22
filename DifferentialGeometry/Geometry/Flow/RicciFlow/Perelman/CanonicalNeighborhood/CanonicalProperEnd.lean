@@ -7,10 +7,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private RecordedNeckSphere RecordedNeckSphere.map RecordedNeckSphere.range_map
   RecordedNeckSphere.point RecordedNeckSphere.neck RecordedNeckSphere.level
@@ -189,7 +189,6 @@ private theorem canonical_scheduled_frontier_process [NoncompactSpace M]
     exact hgap x (fun h => hx (interior_mono (states n).property.1 h))
   · intro n hn
     exact ite_eq_left hn
-
 
 private theorem canonical_frontier_process [NoncompactSpace M]
     (W₀ : NeckFrontierState (S.base.metric t) eps ι)
@@ -479,4 +478,4 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
   · rw [hindices]
     exact hfull
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

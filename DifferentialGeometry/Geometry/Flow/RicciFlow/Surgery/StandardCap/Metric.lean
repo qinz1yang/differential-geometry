@@ -10,7 +10,7 @@ open Bundle Set Filter Topology DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
@@ -160,4 +160,4 @@ theorem metric_inner_polar {e : E3} (he : ‖e‖ = 1)
   rw [metric_inner_of_ne_zero (smul_ne_zero hr.ne' he0)]
   exact radialBilinearField_polar _ he hv hw hr s t
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

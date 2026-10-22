@@ -70,7 +70,6 @@ private theorem branch_hessian_pos
       rw [hspeed]
       ring
 
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
@@ -283,7 +282,6 @@ private theorem exists_jensen_of_pullback_extension
   rw [hderiv, hd2]
   simpa only [curveVelocity] using hpos
 
-
 end PositiveRank
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -351,6 +349,5 @@ theorem exists_geodesic_join_strictMidJensenOn_of_pullback_extension
     intro x hx y hy
     have h := hjoin x hx y hy
     exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, fun _ => h.2.2.2.2.2⟩
-
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates

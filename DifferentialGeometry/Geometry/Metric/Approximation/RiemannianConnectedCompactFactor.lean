@@ -2,25 +2,13 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ConnectedCompactFactor
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 
-/-!
-# LFR16, metric part, for actual Riemannian sources
-
-Blueprint 207A, LFR16 (A:26159–26203). Complete smooth Riemannian manifolds in the aligned block
-(`g i`, `hmetric`) with sectional curvature `≥ -κ i` on `B(p i, ρ i)`, `κ i → 0`, `ρ i → ∞`, and
-Kleiner–Lott approximations of the sources by `ℝ × Z i` with errors tending to zero and residual
-factors of diameter at most `D`: a subsequence has a complete proper pointed limit `Y`, connected,
-isometric to `ℝ × W` with `W` the limit of the residual factors, compact, connected and of
-diameter at most `D`. The limit producer is X71's `exists_pointed_limit_of_growing_sectional_lower_bound`;
-the almost minimizing curves are `exists_arbitrarily_short_riemannian_curve`.
--/
-
 set_option autoImplicit false
 
 open Set Metric Filter DifferentialGeometry
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
@@ -31,7 +19,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, T2Space (TangentBundle I (X i))]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **LFR16, metric part, Riemannian binding.** -/
 theorem exists_connected_compact_factor_of_growing_sectional_lower_bound
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -63,4 +50,4 @@ theorem exists_connected_compact_factor_of_growing_sectional_lower_bound
     hconv.connectedSpace_of_short_curves (X := fun n => X (φ n)) (Y := Y) hcurves,
     hx, hcpt, hconnW, hdiam, hb, e, he⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

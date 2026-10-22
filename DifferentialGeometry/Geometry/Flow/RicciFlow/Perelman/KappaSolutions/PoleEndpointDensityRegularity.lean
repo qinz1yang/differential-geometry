@@ -290,8 +290,8 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter _root_.Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
   (spatial_fderiv_exp_gaussian_normalization_ae_of_locallyLipschitzOn)

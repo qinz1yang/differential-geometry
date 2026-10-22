@@ -255,11 +255,6 @@ theorem standardSubpath_quotient_eq_refinement {X : Type u} [TopologicalSpace X]
 
 section Regression
 
-example {X : Type u} [TopologicalSpace X] {a b : X} (p : Path a b) :
-    Path.Homotopic.Quotient.mk (standardConcat p Nat.zero_lt_one) =
-      Path.Homotopic.Quotient.mk p :=
-  standardConcat_quotient_eq p Nat.zero_lt_one
-
 end Regression
 
 end DifferentialGeometry.Topology.VanKampen

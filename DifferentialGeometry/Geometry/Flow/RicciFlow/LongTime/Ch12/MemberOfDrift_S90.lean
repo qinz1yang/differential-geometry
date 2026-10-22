@@ -2,19 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CoverCkErr_S90
 
 set_option autoImplicit false
 
-/-! # CH12-S90 G2: a point within `A < L √(1-δ)` of the image of `B(R - L)` lies in the image of `B(R)`
-
-`member_of_drift_S90`: `f` smooth + injective on the open `U ⊇ B̄(base, R)` with `(1-δ) h ≤ f^*G`;
-if `y` is `G`-closer than `A` to `f q` for some `q ∈ B(base, R - L)` and `A < L √(1-δ)`, then
-`y ∈ f '' B(base, R)` (the open ball).  This is the covering half of the slow-patch drift
-statement `HDd` of `[FROZEN v3] CH12-S72 NEWESC-fin`: drift (a distance statement) ⇒ membership. -/
-
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open Manifold GC.LongTime
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem member_of_drift_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -57,4 +50,4 @@ theorem member_of_drift_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hR0 : 0 < R := by linarith
   exact lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff hR0).mpr hR2)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

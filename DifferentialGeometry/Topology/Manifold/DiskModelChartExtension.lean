@@ -6,28 +6,6 @@ import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Embedding.Extension
 import DifferentialGeometry.Topology.Handle.Embedding
 
-/-!
-# A disk model extended across the rim: the chart of the fibre in the slice
-
-Lane POLAR-2 (the row-side input of the both-sides polar collar of lane POLAR-1). Let `S` be a
-manifold with boundary with a disk model `D₀ : ClosedCell (m + 1) ≃ₘ S`, and `ι : S → N` an
-injective immersion into a boundaryless `(m + 1)`-manifold `N` (e.g. the fibre of an edge disk
-packet inside the slice `{η_p = 0}` of its slab). Then:
-
-* `exists_contMDiffOn_extension_of_closedCell`: every smooth map out of the closed cell into a
-  boundaryless manifold extends smoothly to an open neighbourhood of the closed ball (local
-  half-space extensions in a chart of the target, glued by
-  `DifferentialGeometry.Topology.exists_contMDiffOn_extension_closedBall`);
-* `exists_partialDiffeomorph_extend_diskModel`: a partial diffeomorphism `j` from an open
-  neighbourhood of the closed unit ball into `N` with `j = ι ∘ D₀` on the cell (the extension of
-  `ι ∘ D₀` has bijective differential on the closed ball because `ι` is an immersion and `D₀` a
-  diffeomorphism; inverse function theorem and injectivity on the compact ball);
-* `exists_diskModel_polar_twoSided_of_immersion`: with this `j`, POLAR-1's
-  `exists_diskModel_polar_twoSided`, the hypotheses stated on `∂S` instead of on `j`;
-* `exists_partialDiffeomorph_extend_closedCell_inclusion`: compiled inhabitant (`S` = cell,
-  `N = ℝᵐ⁺¹`, `ι` = inclusion).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +17,6 @@ namespace DifferentialGeometry.Topology.Manifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- Local step of `exists_contMDiffOn_extension_of_closedCell`: near every point of the closed ball
-the map extends smoothly (a cut-off chart expression extended along the cell inclusion). -/
 private theorem local_extension_closedCell_POLAR2 {m : ℕ} {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpace E'] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E' H'} [I.Boundaryless] [TopologicalSpace N] [ChartedSpace H' N]
@@ -53,7 +29,6 @@ private theorem local_extension_closedCell_POLAR2 {m : ℕ} {E' H' N : Type*}
   have hval : ContMDiff (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞
       (Subtype.val : ClosedCell (m + 1) → EuclideanSpace ℝ (Fin (m + 1))) :=
     Handle.closedCellInclusion_contMDiff m
-  -- the chart of `N` at `h x` and a ball of the cell mapped into its source
   let xc : ClosedCell (m + 1) := ⟨x, mem_closedBall_zero_iff.mp x.2⟩
   let p : N := h xc
   have hW : IsOpen (h ⁻¹' (chartAt H' p).source) :=
@@ -70,7 +45,6 @@ private theorem local_extension_closedCell_POLAR2 {m : ℕ} {E' H' N : Type*}
     have hy' : y ∈ Subtype.val ⁻¹' O' := hrO' (mem_ball.mpr hy)
     rw [hO'] at hy'
     exact hy'
-  -- the cut-off chart expression of `h`
   let χ : ContDiffBump (x : EuclideanSpace ℝ (Fin (m + 1))) :=
     ⟨r / 4, r / 2, by positivity, by linarith⟩
   let gl : ClosedCell (m + 1) → E' :=
@@ -102,7 +76,6 @@ private theorem local_extension_closedCell_POLAR2 {m : ℕ} {E' H' N : Type*}
     have h1 := hG₀g xc hxU
     change G₀ x = χ x • extChartAt I p (h xc) at h1
     rw [h1, χ.one_of_mem_closedBall (mem_closedBall_self (by positivity)), one_smul]
-  -- the local extension `e.symm ∘ G₀`
   refine ⟨fun y => (extChartAt I p).symm (G₀ y),
     (U ∩ ball (x : EuclideanSpace ℝ (Fin (m + 1))) (r / 4)) ∩ G₀ ⁻¹' (extChartAt I p).target,
     ?_, ?_, ?_, ?_⟩
@@ -126,9 +99,6 @@ private theorem local_extension_closedCell_POLAR2 {m : ℕ} {E' H' N : Type*}
       rw [extChartAt_source]
       exact hsrc yc (by linarith))
 
-/-- **Smooth maps out of the closed cell extend across the rim.** A smooth map from the closed cell
-into a boundaryless manifold is the restriction of a map that is smooth on an open neighbourhood of
-the closed unit ball. -/
 theorem exists_contMDiffOn_extension_of_closedCell {m : ℕ} {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpace E'] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E' H'} [I.Boundaryless] [TopologicalSpace N] [ChartedSpace H' N]
@@ -153,10 +123,6 @@ theorem exists_contMDiffOn_extension_of_closedCell {m : ℕ} {E' H' N : Type*}
       (0 : EuclideanSpace ℝ (Fin (m + 1))) zero_le_one u hloc
   exact ⟨G, fun z => hGu ⟨z, mem_closedBall_zero_iff.mpr z.2⟩, O, hO, hBO, hGO⟩
 
-/-- **The chart of a disk model extended across the rim.** Let `D₀ : ClosedCell (m + 1) ≃ₘ S` be
-a disk model and `ι : S → N` an injective immersion into a boundaryless `(m + 1)`-manifold. Then a
-partial diffeomorphism `j` of `ℝᵐ⁺¹` into `N`, defined on an open neighbourhood of the closed unit
-ball, extends `ι ∘ D₀`. -/
 theorem exists_partialDiffeomorph_extend_diskModel {m : ℕ} {N S : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) N] [IsManifold (𝓡 (m + 1)) ∞ N] [T2Space N]
     [TopologicalSpace S] [ChartedSpace (EuclideanHalfSpace (m + 1)) S]
@@ -175,7 +141,6 @@ theorem exists_partialDiffeomorph_extend_diskModel {m : ℕ} {N S : Type*} [Topo
       ι ∘ D₀ := funext hG
   have hGd : ∀ x ∈ O, MDifferentiableAt (𝓡 (m + 1)) (𝓡 (m + 1)) G x := fun x hx =>
     ((hGO x hx).contMDiffAt (hO.mem_nhds hx)).mdifferentiableAt (by simp)
-  -- 1. the differential of `G` is bijective on the closed ball
   have hbij : ∀ x : EuclideanSpace ℝ (Fin (m + 1)), ‖x‖ ≤ 1 →
       Bijective (mfderiv (𝓡 (m + 1)) (𝓡 (m + 1)) G x) := by
     intro x hx
@@ -213,7 +178,6 @@ theorem exists_partialDiffeomorph_extend_diskModel {m : ℕ} {N S : Type*} [Topo
           (Subtype.val : ClosedCell (m + 1) → EuclideanSpace ℝ (Fin (m + 1))) xc) hs
     exact ⟨(LinearMap.injective_iff_surjective
       (f := (mfderiv (𝓡 (m + 1)) (𝓡 (m + 1)) G x).toLinearMap)).mpr hGs, hGs⟩
-  -- 2. inverse function theorem on the closed ball, injectivity, compactness
   have hloc : IsLocalDiffeomorphOn (𝓡 (m + 1)) (𝓡 (m + 1)) ∞ G
       (closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) := by
     intro x
@@ -239,12 +203,6 @@ theorem exists_partialDiffeomorph_extend_diskModel {m : ℕ} {N S : Type*} [Topo
   rw [h1, hG]
   rfl
 
-/-- **The both-sides polar collar of an immersed disk.** For a disk model `D₀ : ClosedCell ≃ₘ S`
-and an injective immersion `ι : S → N` into a boundaryless manifold, and `T : N → ℝ` smooth on an
-open `V ⊇ ι (∂S)` with `T ∘ ι = c` on `∂S`, `T ∘ ι ≤ c` on `ι⁻¹ V` and `dT ≠ 0` on `ι (∂S)`: one
-construction gives the re-modelled disk model `D` (equal to `D₀` on the rim and on `‖z‖ ≤ 1 - η`)
-and the both-sides polar collar `C` of `exists_diskDiffeomorph_polar_twoSided` in `N`, with
-`C = ι ∘ D₀` on the sphere and `ι ∘ D = C` on the inner side `1 - δ < ‖z‖`. -/
 theorem exists_diskModel_polar_twoSided_of_immersion {m : ℕ} {N S : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) N] [IsManifold (𝓡 (m + 1)) ∞ N] [T2Space N]
     [TopologicalSpace S] [ChartedSpace (EuclideanHalfSpace (m + 1)) S]
@@ -289,9 +247,6 @@ theorem exists_diskModel_polar_twoSided_of_immersion {m : ℕ} {N S : Type*} [To
   refine ⟨δ, hδ0, hδη, D, C, hCs, hCT, fun z hz => ?_, hCD, hDS, hDη⟩
   rw [hCS z hz, hjD]
 
-/-- **Compiled inhabitant: the closed cell in `ℝᵐ⁺¹`.** For `S` the closed cell, `D₀ = id` and
-`ι` the inclusion into `N = ℝᵐ⁺¹` all hypotheses of `exists_partialDiffeomorph_extend_diskModel`
-hold: there is a chart `j` on a neighbourhood of the closed ball with `j = id` on the cell. -/
 theorem exists_partialDiffeomorph_extend_closedCell_inclusion (m : ℕ) :
     ∃ j : PartialDiffeomorph (𝓡 (m + 1)) (𝓡 (m + 1)) (EuclideanSpace ℝ (Fin (m + 1)))
         (EuclideanSpace ℝ (Fin (m + 1))) ∞,

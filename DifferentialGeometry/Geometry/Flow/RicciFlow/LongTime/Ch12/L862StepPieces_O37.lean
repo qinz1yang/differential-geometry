@@ -1,31 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862ChildBall_O34
 
-/-!
-# CH12-O37 G2a: two pieces of the STEP clause (KL Sublemma 86.6)
-
-* `center_rm_of_tracedRegion_O37`: a traced region bounds the curvature at its own center (the
-  trace of the center at its own time is the center). Applied along the trace of a child's
-  `Good` family this is the a-priori curvature bound that feeds the trace hypothesis of `hKL82`.
-* `children_at_parent_time_O37`: the restart at the parent's own time (`v = u`, `r' = θ r`): the
-  Child induction hypothesis of the STEP clause of `[FROZEN v4] CH12-O34` (verbatim) gives a
-  `Good` family at every `z ∈ B_u(x, r/2)` (`child_ball_O34` for sec/vol of the sub-ball).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A traced region bounds `|Rm|² ≤ K²` at its center, at its own time. -/
 theorem center_rm_of_tracedRegion_O37 {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {ρ τ K : ℝ} (h : H.isTracedRegion t p ρ τ K) :
     normSq0S (H.stageMetric (H.activeStage t) t) p 4
@@ -42,10 +30,8 @@ theorem center_rm_of_tracedRegion_O37 {H : ObservedHistory.{u}} {t : Icc (0 : �
   rw [he] at hb
   exact hb
 
-/-- STEP restart at the parent's time: every `z ∈ B_u(x, r/2)` carries a `Good` family at radius
-`θ r` (Child premises at `v = u`, `y = z`, `r' = θ r`). -/
 theorem children_at_parent_time_O37 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (u : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon)
     (x : ((sliceTowerHistory_CX2 s).stageAt u).Carrier) {ε θ K τ₁ τ₂ κ Λ b r : ℝ}
     (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2) (hΛ : 0 ≤ Λ) (hr : 0 < r)
@@ -108,4 +94,4 @@ theorem children_at_parent_time_O37 {P : OrientedThreeStage.{u}} {g : P.Metric}
     mul_le_mul_of_nonneg_left hneck.le hθ.le
   exact IH u z (θ * r) le_rfl hwin hfloor le_rfl hreg (hθr.trans hrb) hsec' hvol'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

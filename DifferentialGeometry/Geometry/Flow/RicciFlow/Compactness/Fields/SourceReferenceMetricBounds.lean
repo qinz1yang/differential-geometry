@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactE
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometryDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -86,7 +85,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_reference_metric_boun
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
       Φ R bf hsrc htgt co hK hL hlimit
   have hevent := co.strictMono.tendsto_atTop.eventually
-    (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
+    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
       Φ R bf hsrc htgt K hK)
   obtain ⟨N₃, hN₃⟩ := eventually_atTop.mp hevent
   let A : ℝ := 3 / 2 * (2 * L) ^ 3 * J

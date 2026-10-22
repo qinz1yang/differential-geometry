@@ -2,10 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergen
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -17,7 +17,7 @@ open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness

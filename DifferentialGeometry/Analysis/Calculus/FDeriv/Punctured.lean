@@ -67,8 +67,6 @@ private theorem norm_sub_le_of_punctured_hasFDerivAt_bound
     continuousWithinAt_const hkey
   simpa only [Pi.sub_apply, g, hp0, hp1, v] using hlimit
 
-/-- A continuous map with derivatives tending to zero off one point has zero derivative there.
--/
 theorem hasFDerivAt_zero_of_punctured_tendsto
     {f : E → F} {D : E → E →L[ℝ] F} {a : E}
     (hD : ∀ᶠ y in 𝓝[≠] a, HasFDerivAt f (D y) y)

@@ -3,24 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLTF04Strong_S
 
 set_option autoImplicit false
 
-/-!
-# CH12-S121 / G3b: `hLTF04Ico_strong_S121` = `hLTF04Ico_S91` (hWA v4 with `a < t`, hWB'' with `a < t`, `h0 : j ≤ k + 3`) with the
-per-`s` datum `(_ : a ≤ t)` of `hLTF04Ico_strong_S93` exposed in the conclusion ([FROZEN v4] CH12-S97 hLTF04 shape, i.e. the binder of O24/O32).
-Generated from the two files by script; the proof is `hLTF04Ico_S91`'s with the last step `exists_fs_of_global_lift_strong_S93`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hLTF04Ico_strong_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hLTF04Ico_strong_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -28,7 +22,7 @@ theorem hLTF04Ico_strong_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : G
       SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v L)
     (_hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -226,6 +220,6 @@ theorem hLTF04Ico_strong_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : G
     stages φ (hφ.mono hball) (fun r hr hrt p hp => hIC r hr hrt p (hball hp))
     (fun r hr hrs j hj p hp => hk r hr hrs j hj p hp)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

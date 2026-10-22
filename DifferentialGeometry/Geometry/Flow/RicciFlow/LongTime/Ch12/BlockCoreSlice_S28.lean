@@ -5,24 +5,22 @@ import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Core
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} {t : ℝ}
   (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
 
-/-- The stage image of the `c`-th truncated core: `cores.map c t ∘ inclusion`. -/
 def corePhi_S28 (c : Fin cores.count) :
     (D.truncation c).core.Carrier → (postStage F.observation t).Carrier :=
   fun x => cores.map c t ht ((D.truncation c).inclusion x)
 
-/-- The connected component of the slice stage containing the `c`-th truncated core. -/
 def coreComp_S28 (c : Fin cores.count) :
     ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier :=
   ConnectedComponents.mk (corePhi_S28 D ht c
@@ -80,29 +78,23 @@ end Core
 
 section Block
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} {t : ℝ}
   (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
 
-/-- The connected component `C` of the slice stage, as a connected closed oriented manifold. -/
 abbrev sliceM_S28
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier) :=
   (postStage F.observation t).toClosedOrientedManifold.component C
 
-/-- **The real cut of the component `C`**: the S12 cut presentation of the seam family
-`componentFamily_S19 D ht C`.  Its carrier is `cutCarrier_C2a (componentFamily_S19 D ht C)`
-(`rfl`), its seam `torusInPrime e = σ_e(·,0)`. -/
 def sliceDec_S28
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier) :
-    GC.Topology.TorusDecomposition (sliceM_S28 C) :=
+    DifferentialGeometry.Topology.TorusDecomposition (sliceM_S28 C) :=
   (cutPresentation_S12 (sliceM_S28 C) (componentFamily_S19 D ht C)).toTorusDecomposition
 
 theorem sliceDec_carrier_S28
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier) :
     (sliceDec_S28 D ht C).carrier = cutCarrier_C2a (componentFamily_S19 D ht C) := rfl
 
-/-- The cut tori `zeroSet` of the component family are exactly the seam tori
-`cores.map i t (cuspMap q (p, 0))` of the collars lying in the component `C`. -/
 theorem mem_zeroSet_S28
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (z : (sliceM_S28 C).Carrier) :
@@ -130,7 +122,6 @@ theorem mem_zeroSet_S28
     rw [Equiv.symm_apply_apply] at h
     exact h.trans ((stageCollar_zero_S19 D ht x p).trans hz.symm)
 
-/-- The image in the slice stage of the interior of the `j`-th block of the real cut of `C`. -/
 def blockImage_S28
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (j : Fin (sliceDec_S28 D ht C).components.count) : Set (postStage F.observation t).Carrier :=
@@ -141,7 +132,6 @@ def blockImage_S28
 variable (hdom : ∀ i, range (D.truncation i).inclusion ⊆
   (cores.domain i t : Set (cores.model i).Carrier))
 
-/-- The core, as a map into the component `C` it lies in. -/
 def corePhiComp_S28 (c : Fin cores.count) (x : (D.truncation c).core.Carrier) :
     (sliceM_S28 (coreComp_S28 D ht c)).Carrier :=
   ⟨corePhi_S28 D ht c x, corePhi_comp_S28 D ht hdom c x⟩
@@ -187,11 +177,6 @@ theorem corePhi_boundary_zeroSet_S28 (c : Fin cores.count) {y : (D.truncation c)
   · exact congrArg _ ((D.truncation c).cusp_zero q p).symm
 
 include hdom in
-/-- **Block = core (S28).**  For the real cut `sliceDec_S28` of the component `C` containing the
-`c`-th truncated core `D.truncation c`, exactly one block `j` contains the core: its interior is
-diffeomorphic to the interior of `(D.truncation c).core` (the `∃ c, Nonempty (Diffeomorph …)`
-branch of S24's `hthin`), its stage image is `cores.map c t '' inclusion '' core°`, and all other
-blocks of `C` have interior image disjoint from it. -/
 theorem blockCoreIdentification_S28 (c : Fin cores.count) :
     ∃ j : Fin (sliceDec_S28 D ht (coreComp_S28 D ht c)).components.count,
       Nonempty (Diffeomorph (sliceDec_S28 D ht (coreComp_S28 D ht c)).carrier.model
@@ -237,4 +222,4 @@ theorem blockCoreIdentification_S28 (c : Fin cores.count) :
 
 end Block
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

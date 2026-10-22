@@ -7,43 +7,17 @@ import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleThirdPiece
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionRounding
 
-/-!
-# FC42 normalization, packets N2–N3 (tools): splitting an `S² × I` vertex at its middle sphere
-
-Lane ASM-NRM3 (route of `build-logs/resume/state-ASM-NRM.md`, "D″ for N3a"). For an injective piece
-`P` with `e : S² × [0, 1] ≅ P` (the data of an `S² × I` vertex):
-
-* `isLocalDiffeomorphAt_of_interior_bijective_on`: the inverse function theorem between interior
-  points of manifolds that may have boundary, for a map smooth on an open neighbourhood;
-* the halves: `iccHalfMap` (`t ↦ t / 2`, `t ↦ (1 + t) / 2`), `PieceEmbedding.sphereHalf` (same piece
-  type, map reparametrized), their images (`mem_range_sphereHalf_true_iff`, …, `range_sphereHalf_union`)
-  through the height `PieceEmbedding.sphereHeight`, their model boundaries
-  (`image_boundary_sphereHalf_true/false`) through the level spheres `PieceEmbedding.sphereLevel`, and
-  `disjoint_interior_sphereHalf`;
-* the middle seam `PieceEmbedding.middleSeam` (collar `(z, s) ↦ P (e (z, 1/2 + s/4))`, an injective
-  local diffeomorphism on `S² × (-1, 1)`), its target inside the compact middle zone
-  `PieceEmbedding.middleZone` (`S² × [1/4, 3/4]`), which lies in `interior (range P.map) ∩ W.interior`;
-* the circle region is the closure of its interior in the open-set form
-  `CircleRegion.inter_interior_region_nonempty` (depth zero; depth one: a regular defining function
-  has no local minimum; a corner: the diagonal of its corner chart);
-* certificate level: the ambient interior of a vertex image meets no other vertex, handle, region
-  point, or (if the vertex is no torus side) torus seam collar; the faces of an `S² × I` vertex are
-  its end spheres (`face_eq_sphereLevel_of_sphereInterval`, `exists_face_eq_sphereLevel`), so it is no
-  torus side and owns no port; the middle sphere meets no face; the vertex side of a rim chart
-  avoiding the middle zone stays in the half of its end sphere (`rimChart_mem_sphereHalf`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASMNRM3 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -127,9 +101,6 @@ private theorem isLocalDiffeomorphAt_of_bijective_in_charts {f : S → M} {U : S
     (cS.toPartialEquiv y))))
   rw [ey, eM]
 
-/-- **Inverse function theorem between interior points** (both models may have boundary): a map
-smooth on an open neighbourhood of an interior point, with bijective differential there and an
-interior image point, is a local diffeomorphism there. -/
 theorem isLocalDiffeomorphAt_of_interior_bijective_on {f : S → M} {U : Set S} (hU : IsOpen U)
     (hf : ContMDiffOn I J ∞ f U) {x : S} (hxU : x ∈ U)
     (hx : I.IsInteriorPoint x) (hfx : J.IsInteriorPoint (f x))
@@ -143,10 +114,6 @@ theorem isLocalDiffeomorphAt_of_interior_bijective_on {f : S → M} {U : Set S} 
 
 end IFT
 
-/-! ## The halves of the unit interval -/
-
-/-- The two halves of `[0, 1]`: `t ↦ t / 2` (`b = true`, the lower half) and `t ↦ (1 + t) / 2`
-(`b = false`, the upper half). -/
 def iccHalfMap (b : Bool) (t : Icc (0 : ℝ) 1) : Icc (0 : ℝ) 1 :=
   ⟨((t : ℝ) + cond b 0 1) / 2, by
     cases b
@@ -219,7 +186,6 @@ theorem injective_iccHalfMap (b : Bool) : Injective (iccHalfMap b) := by
   rw [iccHalfMap_val, iccHalfMap_val] at h'
   exact Subtype.ext (by linarith)
 
-/-- The midpoint of `[0, 1]`. -/
 def iccMid : Icc (0 : ℝ) 1 :=
   ⟨1 / 2, by norm_num, by norm_num⟩
 
@@ -235,7 +201,6 @@ theorem iccHalfMap_false_zero : iccHalfMap false iccZero = iccMid :=
 theorem iccHalfMap_false_one : iccHalfMap false iccOne = iccOne :=
   Subtype.ext (by norm_num [iccHalfMap_val, iccOne])
 
-/-- The boundary points of `S² × [0, 1]` are the two ends. -/
 theorem isBoundaryPoint_sphereIcc_iff {p : ClosureSphere.{u} × Icc (0 : ℝ) 1} :
     ((𝓡 2).prod (𝓡∂ 1)).IsBoundaryPoint p ↔ p.2 = iccZero ∨ p.2 = iccOne := by
   change p ∈ ((𝓡 2).prod (𝓡∂ 1)).boundary (ClosureSphere.{u} × Icc (0 : ℝ) 1) ↔ _
@@ -244,14 +209,11 @@ theorem isBoundaryPoint_sphereIcc_iff {p : ClosureSphere.{u} × Icc (0 : ℝ) 1}
   rw [boundary_product, h0, h1]
   exact ⟨fun h => h.2, fun h => ⟨mem_univ _, h⟩⟩
 
-/-! ## The halves of an `S² × I` piece -/
-
 section Halves
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X]
   (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ X)
 
-/-- The reparametrization of an `S² × I` piece by a half of the interval. -/
 def sphereHalfReparam (b : Bool) (q : X) : X :=
   e (Prod.map id (iccHalfMap b) (e.symm q))
 
@@ -293,8 +255,6 @@ namespace PieceEmbedding
 variable {W : CompactCarrier.{u}} (P : PieceEmbedding W)
   (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece)
 
-/-- **A half of an `S² × I` piece**: the same piece type, the map reparametrized by
-`t ↦ t / 2` (`b = true`) or `t ↦ (1 + t) / 2` (`b = false`). -/
 def sphereHalf (b : Bool) : PieceEmbedding W :=
   { P with
     map := P.map ∘ sphereHalfReparam e b
@@ -310,11 +270,9 @@ theorem sphereHalf_map_apply (b : Bool) (p : ClosureSphere.{u} × Icc (0 : ℝ) 
   change P.map (sphereHalfReparam e b (e p)) = _
   rw [sphereHalfReparam_apply]
 
-/-- The level sphere at height `t` of an `S² × I` piece. -/
 def sphereLevel (t : Icc (0 : ℝ) 1) : Set W.Carrier :=
   range fun z : ClosureSphere.{u} => P.map (e (z, t))
 
-/-- The height (the interval coordinate) of a point of an `S² × I` piece. -/
 def sphereHeight (x : W.Carrier) : ℝ :=
   ((e.symm (invFun P.map x)).2 : ℝ)
 
@@ -411,7 +369,6 @@ theorem sphereLevel_sphereHalf (b : Bool) (t : Icc (0 : ℝ) 1) :
   funext z
   exact P.sphereHalf_map_apply e b (z, t)
 
-/-- The model boundary of an `S² × I` piece is the union of its two end spheres. -/
 theorem image_boundary_sphereInterval :
     P.map '' (𝓡∂ 3).boundary P.Piece = P.sphereLevel e iccZero ∪ P.sphereLevel e iccOne := by
   ext x
@@ -445,9 +402,6 @@ theorem image_boundary_sphereHalf_false :
 
 end PieceEmbedding
 
-/-! ## The middle collar parameter -/
-
-/-- The collar parameter `s ↦ 1/2 + s/4` of the middle sphere, clipped to `[0, 1]`. -/
 def middleCollarParam (s : ℝ) : Icc (0 : ℝ) 1 :=
   projIcc 0 1 zero_le_one (1 / 2 + s / 4)
 
@@ -507,7 +461,6 @@ theorem mfderiv_middleCollarParam_bijective {s : ℝ} (hs : s ∈ Ioo (-1 : ℝ)
   have hd : Module.finrank ℝ ℝ = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) := by simp
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).mp hinj⟩
 
-/-- An interior point of `S² × [0, 1]`: the height lies in the open interval. -/
 theorem isInteriorPoint_sphereIcc {p : ClosureSphere.{u} × Icc (0 : ℝ) 1}
     (h0 : 0 < (p.2 : ℝ)) (h1 : (p.2 : ℝ) < 1) : ((𝓡 2).prod (𝓡∂ 1)).IsInteriorPoint p := by
   rcases ((𝓡 2).prod (𝓡∂ 1)).isInteriorPoint_or_isBoundaryPoint p with h | h
@@ -523,7 +476,6 @@ namespace PieceEmbedding
 variable {W : CompactCarrier.{u}} (P : PieceEmbedding W)
   (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece)
 
-/-- The middle collar map `(z, s) ↦ P (e (z, 1/2 + s/4))`. -/
 def middleCollarMap (p : ClosureSphere.{u} × ℝ) : W.Carrier :=
   P.map (e (p.1, middleCollarParam p.2))
 
@@ -586,7 +538,6 @@ theorem middleCollarMap_mem_interior {p : ClosureSphere.{u} × ℝ}
     (hp : p ∈ sphereSignedCollarSource) : P.middleCollarMap e p ∈ W.interior :=
   P.isInteriorPoint_map (P.isInteriorPoint_middle e hp)
 
-/-- **The middle sphere seam** of an `S² × I` piece: the collar `(z, s) ↦ P (e (z, 1/2 + s/4))`. -/
 def middleSeam : SphereSeam W where
   collar := (P.exists_middleCollar e).choose
   source_eq := (P.exists_middleCollar e).choose_spec.1
@@ -622,7 +573,6 @@ theorem sphereHeight_middleSeam_collar {p : ClosureSphere.{u} × ℝ}
     P.sphereHeight e ((P.middleSeam e).collar p) = 1 / 2 + p.2 / 4 := by
   rw [middleSeam_collar_apply, sphereHeight_map, middleCollarParam_val hp]
 
-/-- The compact middle zone `P (e (S² × [1/4, 3/4]))`. -/
 def middleZone : Set W.Carrier :=
   (fun p => P.map (e p)) '' {p : ClosureSphere.{u} × Icc (0 : ℝ) 1 | (p.2 : ℝ) ∈ Icc (1 / 4) (3 / 4)}
 
@@ -662,7 +612,6 @@ theorem middleSeam_target_subset :
     (P.middleSeam e).collar.target ⊆ interior (range P.map) ∩ W.interior :=
   (P.middleSeam_target_subset_middleZone e).trans (P.middleZone_subset e)
 
-/-- **The interiors of the two halves are disjoint.** -/
 theorem disjoint_interior_sphereHalf :
     Disjoint (interior (range (P.sphereHalf e true).map))
       (interior (range (P.sphereHalf e false).map)) := by
@@ -692,7 +641,6 @@ theorem disjoint_interior_sphereHalf :
   simp only [g, sphereHeight_map, middleCollarParam_val ⟨by linarith, hs1⟩] at hle'
   linarith
 
-/-- The level map of an `S² × I` piece is continuous. -/
 theorem continuous_sphereLevelMap (t : Icc (0 : ℝ) 1) :
     Continuous fun z : ClosureSphere.{u} => P.map (e (z, t)) :=
   P.continuous_map.comp (e.continuous.comp (continuous_id.prodMk continuous_const))
@@ -733,7 +681,6 @@ theorem middleSeam_collar_mem_sphereHalf_false (z : ClosureSphere.{u}) {s : ℝ}
   rw [sphereHeight_middleSeam_collar _ _ ⟨by linarith, hs1⟩]
   linarith
 
-/-- A level sphere is a two-sphere. -/
 def sphereLevelHomeomorph (t : Icc (0 : ℝ) 1) :
     P.sphereLevel e t ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
   (((P.continuous_sphereLevelMap e t).isClosedEmbedding
@@ -745,7 +692,6 @@ theorem sphereLevel_mid_subset_middleZone : P.sphereLevel e iccMid ⊆ P.middleZ
   change (1 / 2 : ℝ) ∈ Icc (1 / 4 : ℝ) (3 / 4)
   constructor <;> norm_num
 
-/-- A level sphere is not a torus. -/
 theorem false_of_sphereLevel_eq_range_torus {t : Icc (0 : ℝ) 1} {g : Circle × Circle → W.Carrier}
     (hg : Continuous g) (hginj : Injective g) (h : P.sphereLevel e t = range g) : False := by
   let φ : P.sphereLevel e t ≃ₜ SphereTwo := P.sphereLevelHomeomorph e t
@@ -755,15 +701,10 @@ theorem false_of_sphereLevel_eq_range_torus {t : Icc (0 : ℝ) 1} {g : Circle ×
 
 end PieceEmbedding
 
-/-! ## The circle region is the closure of its interior (open-set form) -/
-
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- **Every point of the cornered base is a limit of depth-zero points**: depth zero trivially,
-depth one since the regular defining function has no local minimum, a corner along the diagonal of
-its corner chart. -/
 theorem cornerBase_subset_closure_negBase :
     R.cornerBase ⊆ closure {b | ∀ l, R.defining l b < 0} := by
   intro b hb
@@ -815,7 +756,6 @@ theorem cornerBase_subset_closure_negBase :
       linarith
     exact R.chart_other k l _ h1 h2 hbox
 
-/-- **An open set meeting the cornered region meets its ambient interior.** -/
 theorem inter_interior_region_nonempty {O : Set W.Carrier} (hO : IsOpen O)
     (hne : (O ∩ R.region).Nonempty) : (O ∩ interior R.region).Nonempty := by
   obtain ⟨_, hxO, z, hz, rfl⟩ := hne
@@ -828,13 +768,10 @@ theorem inter_interior_region_nonempty {O : Set W.Carrier} (hO : IsOpen O)
 
 end CircleRegion
 
-/-! ## Certificate level: what the interior of a vertex image avoids; faces of an `S² × I` vertex -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- The ambient interior of a vertex image meets no other vertex image. -/
 theorem disjoint_interior_image_vertex {j k : Fin D.vertexCount} (hjk : j ≠ k) :
     Disjoint (interior (D.vertex k).image) (D.vertex j).image := by
   rw [Set.disjoint_left]
@@ -846,7 +783,6 @@ theorem disjoint_interior_image_vertex {j k : Fin D.vertexCount} (hjk : j ≠ k)
   rw [← Vertex.image_eq_range_piece] at hwV
   exact Set.disjoint_left.mp (D.vertex_disjoint hjk) hwV hwO
 
-/-- The ambient interior of a vertex image meets no handle. -/
 theorem disjoint_interior_image_handle (k : Fin D.vertexCount) (h : Fin D.handleCount) :
     Disjoint (interior (D.vertex k).image) (range (D.handle h).map) := by
   rw [Set.disjoint_left]
@@ -857,7 +793,6 @@ theorem disjoint_interior_image_handle (k : Fin D.vertexCount) (h : Fin D.handle
     (D.handle h).smooth (D.handle h).mfderiv_bijective isOpen_interior hxk
   exact Set.disjoint_left.mp (D.vertex_handle_disjoint k h) hwO hwH
 
-/-- The ambient interior of a vertex image meets no point of the cornered circle region. -/
 theorem disjoint_interior_image_region (k : Fin D.vertexCount) :
     Disjoint (interior (D.vertex k).image) D.circ.region := by
   rw [Set.disjoint_left]
@@ -865,7 +800,6 @@ theorem disjoint_interior_image_region (k : Fin D.vertexCount) :
   obtain ⟨y, hyO, hyR⟩ := D.circ.inter_interior_region_nonempty isOpen_interior ⟨x, hx, hxR⟩
   exact Set.disjoint_left.mp (D.circ_vertex_disjoint k) hyR hyO
 
-/-- The ambient interior of a vertex image that is no torus side meets no torus seam collar. -/
 theorem disjoint_interior_image_torusSeam {k : Fin D.vertexCount}
     (hk : ∀ c b, D.torusSide c b ≠ some k) (c : Fin D.torusSeamCount) :
     Disjoint (interior (D.vertex k).image) (D.torusSeam c).collar.target := by
@@ -880,7 +814,6 @@ theorem disjoint_interior_image_torusSeam {k : Fin D.vertexCount}
   set V : Set (Torus × ℝ) := χ.source ∩ χ ⁻¹' interior (D.vertex k).image with hVdef
   have hV : IsOpen V := χ.contMDiffOn.continuousOn.isOpen_inter_preimage χ.open_source isOpen_interior
   have hpV : χ.symm x ∈ V := ⟨hp, by rw [mem_preimage, hpx]; exact hxO⟩
-  -- a parameter of nonzero height in `V`
   obtain ⟨q, hqV, hq0⟩ : ∃ q ∈ V, q.2 ≠ 0 := by
     by_cases h0 : (χ.symm x).2 = 0
     · have hN : (fun s : ℝ => ((χ.symm x).1, s)) ⁻¹' V ∈ 𝓝 (0 : ℝ) := by
@@ -892,7 +825,6 @@ theorem disjoint_interior_image_torusSeam {k : Fin D.vertexCount}
         change b / 2 ≠ 0
         linarith⟩
     · exact ⟨χ.symm x, hpV, h0⟩
-  -- the open image of the parameters of one sign lies on one side
   have key : ∀ (β : Bool) (V' : Set (Torus × ℝ)), IsOpen V' → V' ⊆ V → q ∈ V' →
       (∀ r ∈ V', χ r ∈ (D.torusSide c β).elim D.circ.region fun j => (D.vertex j).image) →
       False := by
@@ -949,7 +881,6 @@ theorem boundaryImage_eq_of_sphereInterval (hv : D.vertex k = .slim P (.sphereIn
   rw [hv]
   exact P.image_boundary_sphereInterval e
 
-/-- **The faces of an `S² × I` vertex are its two end spheres.** -/
 theorem face_eq_sphereLevel_of_sphereInterval (hv : D.vertex k = .slim P (.sphereInterval e))
     (f : Fin D.faceCount) (hf : D.faceOwner f = k) :
     D.face f = P.sphereLevel e iccZero ∨ D.face f = P.sphereLevel e iccOne := by
@@ -983,7 +914,6 @@ theorem face_eq_sphereLevel_of_sphereInterval (hv : D.vertex k = .slim P (.spher
   · exact Or.inl (hfill _ subset_union_left h)
   · exact Or.inr (hfill _ subset_union_right h)
 
-/-- Each end sphere of an `S² × I` vertex is one of its faces. -/
 theorem exists_face_eq_sphereLevel (hv : D.vertex k = .slim P (.sphereInterval e))
     {t : Icc (0 : ℝ) 1} (ht : t = iccZero ∨ t = iccOne) :
     ∃ f, D.faceOwner f = k ∧ D.face f = P.sphereLevel e t := by
@@ -1010,7 +940,6 @@ theorem exists_face_eq_sphereLevel (hv : D.vertex k = .slim P (.sphereInterval e
       exact (Set.disjoint_left.mp (P.disjoint_sphereLevel e h01) hx hxf).elim
     · exact h
 
-/-- An `S² × I` vertex is no torus side. -/
 theorem torusSide_ne_of_sphereInterval (hv : D.vertex k = .slim P (.sphereInterval e))
     (c : Fin D.torusSeamCount) (b : Bool) : D.torusSide c b ≠ some k := by
   intro hs
@@ -1028,7 +957,6 @@ theorem torusSide_ne_of_sphereInterval (hv : D.vertex k = .slim P (.sphereInterv
   · exact P.false_of_sphereLevel_eq_range_torus e hcont hinj (h.symm.trans hface)
   · exact P.false_of_sphereLevel_eq_range_torus e hcont hinj (h.symm.trans hface)
 
-/-- An `S² × I` vertex owns no external port. -/
 theorem externalOwner_ne_of_sphereInterval (hv : D.vertex k = .slim P (.sphereInterval e))
     (i : Fin n) : D.externalOwner i ≠ k := by
   intro hi
@@ -1040,7 +968,6 @@ theorem externalOwner_ne_of_sphereInterval (hv : D.vertex k = .slim P (.sphereIn
   · exact P.false_of_sphereLevel_eq_range_torus e hcont hinj (h.symm.trans hface)
   · exact P.false_of_sphereLevel_eq_range_torus e hcont hinj (h.symm.trans hface)
 
-/-- **The middle sphere of an `S² × I` vertex meets no face.** -/
 theorem disjoint_face_sphereLevel_mid (hv : D.vertex k = .slim P (.sphereInterval e))
     (f : Fin D.faceCount) : Disjoint (D.face f) (P.sphereLevel e iccMid) := by
   by_cases hf : D.faceOwner f = k
@@ -1064,9 +991,6 @@ theorem disjoint_face_sphereLevel_mid (hv : D.vertex k = .slim P (.sphereInterva
       exact fun x hx => (P.middleZone_subset e (P.sphereLevel_mid_subset_middleZone e hx)).1
     exact ((D.disjoint_interior_image_vertex hf).mono hmid hsub).symm
 
-/-- **The rim chart of a handle end at an `S² × I` vertex stays in one half.** If the rim chart
-target avoids the middle zone, the vertex side `{y ≤ 0}` of the rim chart (a connected set through
-the rim circle, which lies on the end sphere of the handle face) lies in the half of that end. -/
 theorem rimChart_mem_sphereHalf (hv : D.vertex k = .slim P (.sphereInterval e))
     {h : Fin D.handleCount} {b : Bool} (hk : D.handleEnd h b = k)
     (hrim : Disjoint (D.rimChart h b).target (P.middleZone e)) (β : Bool)
@@ -1128,15 +1052,11 @@ theorem rimChart_mem_sphereHalf (hv : D.vertex k = .slim P (.sphereInterval e))
     rw [h0] at hin₀
     exact hH.Icc_subset hin₀ hinp ⟨by norm_num, hlt.le⟩
 
-/-- The middle seam of an `S² × I` vertex lies in the ambient interior of the vertex image. -/
 theorem middleSeam_target_subset_interior (hv : D.vertex k = .slim P (.sphereInterval e)) :
     (P.middleSeam e).collar.target ⊆ interior (D.vertex k).image := by
   rw [image_eq_of_sphereInterval hv]
   exact fun x hx => (P.middleSeam_target_subset e hx).1
 
-/-- **Consumer: the middle seam of an `S² × I` vertex is protected.** Its collar target lies in
-`W.interior` and meets no other vertex, no handle, no point of the cornered circle region and no
-torus seam collar. -/
 theorem middleSeam_target_disjoint (hv : D.vertex k = .slim P (.sphereInterval e)) :
     (P.middleSeam e).collar.target ⊆ W.interior ∧
       (∀ j, j ≠ k → Disjoint (P.middleSeam e).collar.target (D.vertex j).image) ∧
@@ -1155,4 +1075,4 @@ end SphereInterval
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

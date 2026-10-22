@@ -21,7 +21,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [T2Space M] [I.Boundaryless]
 
-
 theorem eLpNorm_subcritical_le_metricL2_smooth [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M) {p : ℝ} (hp : 1 ≤ p) (hp2 : p ≤ 2)
     (hpdim : p < (Module.finrank ℝ E : ℝ)) :
@@ -74,7 +73,6 @@ theorem eLpNorm_subcritical_le_metricL2_smooth [NeZero (Module.finrank ℝ E)]
           (g.inner x (gradFun g u x) (gradFun g u x))) 2 μ * V)) :=
       mul_le_mul_right (mul_le_mul_right (add_le_add hscalar hgradient) _) _
     _ = _ := by rw [← add_mul]; ac_rfl
-
 
 theorem exists_eLpNorm_gt_two_bound_smooth
     (g : SmoothRiemannianMetric I M) (hdim : 2 ≤ Module.finrank ℝ E) :

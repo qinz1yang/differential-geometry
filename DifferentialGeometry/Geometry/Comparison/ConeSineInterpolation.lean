@@ -30,7 +30,6 @@ private theorem sine_interpolation_cos {a b : ℝ}
   field_simp
   linear_combination Real.sin b * Real.sin_sq_add_cos_sq a
 
-
 theorem exists_sine_interpolating_cone_point
     {Y : Type*} [MetricSpace Y] {q u x : Y}
     (ha : 0 < dist q u) (hb : 0 < dist u x)
@@ -95,7 +94,6 @@ theorem exists_sine_interpolating_cone_point
       (Real.sin b / D)^2 * (2-2*Real.cos (a+b)) at hh
     rw [hbweight] at hh
     exact hh
-
 
 theorem sine_weighted_cosine_comparison_of_cone_comparison
     {Y : Type*} [MetricSpace Y]

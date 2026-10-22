@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
 
-/-!
-The actual pole angular derivative has zero Jacobi Wronskian at every existing ray time.
-Its initial zero values and genuine smooth Jacobi equation supply the invariant directly.
--/
-
 set_option autoImplicit false
 
 noncomputable section

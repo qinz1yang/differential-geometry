@@ -2,33 +2,21 @@ import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-/-!
-# Distance windows in the cusps of a hyperbolic truncation (S26)
-
-For a truncation `T` of a finite-volume hyperbolic model `H` and a cusp `φ = T.cuspMap i`
-(an exact isometry from `dz² + e^{-z} q`):
-
-* `isOpen_image_height_gt_S26`: `φ(T² × (a, ∞))` is open for `a ≥ 0`;
-* `ofReal_height_sub_le_edist_S26`: leaving `φ(T² × (a, ∞))` from `φ q` costs `z(q) - a`;
-* `ball_subset_window_S26`: the ball `B(φ q, r)`, `r < z(q)`, lies in `φ{|z - z(q)| < r}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) (i : Fin T.count)
 
-/-- The positive-height part of the half collar. -/
 def cuspPos_S26 : Set CuspHalfSpace := {q | 0 < q.2.val 0}
 
 theorem isOpen_cuspPos_S26 : IsOpen cuspPos_S26 :=
@@ -55,7 +43,6 @@ theorem isInvertible_mfderiv_cuspMap_S26 (p : CuspHalfSpace) :
   exact ⟨(L.toLinearMap.linearEquivOfInjective (injective_mfderiv_cuspMap_S26 T i p)
     hdim).toContinuousLinearEquiv, ContinuousLinearMap.ext fun v => rfl⟩
 
-/-- Open subsets of positive height have open images. -/
 theorem isOpen_image_of_subset_pos_S26 {V : Set CuspHalfSpace} (hV : IsOpen V)
     (hVp : V ⊆ cuspPos_S26) : IsOpen (T.cuspMap i '' V) := by
   rw [isOpen_iff_mem_nhds]
@@ -72,7 +59,6 @@ theorem isOpen_image_of_subset_pos_S26 {V : Set CuspHalfSpace} (hV : IsOpen V)
   have hsource := Φ.map_target hzΦ
   exact ⟨Φ.symm z, hΦV hsource, (heq hsource).trans (Φ.right_inv' hzΦ)⟩
 
-/-- **(1)** The part of a cusp above height `a ≥ 0` is open. -/
 theorem isOpen_image_height_gt_S26 {a : ℝ} (ha : 0 ≤ a) :
     IsOpen (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0}) :=
   isOpen_image_of_subset_pos_S26 T i (isOpen_lt continuous_const continuous_cusp_height)
@@ -86,7 +72,6 @@ theorem contMDiffOn_invFunOn_S26 :
     (fun _ hV hVo => isOpen_image_of_subset_pos_S26 T i hVo hV)
     fun p _ => isInvertible_mfderiv_cuspMap_S26 T i p
 
-/-- Curve lifting through the positive-height part of the cusp. -/
 theorem exists_lift_S26 {γ : ℝ → H.Carrier} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ s) (hγU : MapsTo γ s (T.cuspMap i '' cuspPos_S26)) :
     ∃ c : ℝ → CuspHalfSpace, ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c s ∧
@@ -96,7 +81,6 @@ theorem exists_lift_S26 {γ : ℝ → H.Carrier} {s : Set ℝ}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Height changes by at most the length along a lifted `C¹` curve. -/
 theorem ofReal_abs_height_sub_le_pathELength_S26 {c : ℝ → CuspHalfSpace} {a b : ℝ}
     (hab : a ≤ b) (hc : ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c (Icc a b)) :
     letI : RiemannianBundle (fun x : H.Carrier => TangentSpace (𝓡 3) x) :=
@@ -145,11 +129,10 @@ theorem ofReal_abs_height_sub_le_pathELength_S26 {c : ℝ → CuspHalfSpace} {a 
   rw [pathELength_eq_lintegral_mfderiv_Ioo]
   exact hheight.trans (setLIntegral_mono' measurableSet_Ioo hpt)
 
-/-- A closed height band of the cusp has compact image. -/
 theorem isCompact_image_band_S26 (α β : ℝ) :
     IsCompact (T.cuspMap i '' {p : CuspHalfSpace | α ≤ p.2.val 0 ∧ p.2.val 0 ≤ β}) := by
   have hset : {p : CuspHalfSpace | α ≤ p.2.val 0 ∧ p.2.val 0 ≤ β} =
-      (fun p : Torus × ℝ => ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace)) ''
+      (fun p : Topology.Torus × ℝ => ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace)) ''
         (univ ×ˢ Icc (max α 0) β) := by
     ext q
     constructor
@@ -162,9 +145,9 @@ theorem isCompact_image_band_S26 (α β : ℝ) :
       change α ≤ (halfSpaceOneLift p.2).1 0 ∧ (halfSpaceOneLift p.2).1 0 ≤ β
       rw [h0]
       exact ⟨(le_max_left α 0).trans hp1, hp2⟩
-  have hK : IsCompact ((univ : Set Torus) ×ˢ Icc (max α 0) β) :=
+  have hK : IsCompact ((univ : Set Topology.Torus) ×ˢ Icc (max α 0) β) :=
     isCompact_univ.prod isCompact_Icc
-  have hPc : ContinuousOn (fun p : Torus × ℝ => ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace))
+  have hPc : ContinuousOn (fun p : Topology.Torus × ℝ => ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace))
       (univ ×ˢ Icc (max α 0) β) :=
     contMDiffOn_cuspVertical.continuousOn.mono
       (prod_mono subset_rfl fun s hs => (le_max_right α 0).trans hs.1)
@@ -175,8 +158,6 @@ theorem isCompact_image_band_S26 (α β : ℝ) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **First exit.** A `C¹` curve on `[0, b]` from `φ q` ending outside `φ{z > a}` (`a ≥ 0`,
-`a < z(q)`) has length at least `z(q) - a`. -/
 theorem ofReal_height_sub_le_pathELength_S26 {γ : ℝ → H.Carrier} {b : ℝ} (hb : 0 ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ (Icc 0 b)) (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
     (hq : a < q.2.val 0) (h0 : γ 0 = T.cuspMap i q)
@@ -198,7 +179,6 @@ theorem ofReal_height_sub_le_pathELength_S26 {γ : ℝ → H.Carrier} {b : ℝ} 
   have hℓa : ℓ < q.2.val 0 - a := by
     rw [← hℓeq] at hcon
     exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg).mp hcon
-  -- the first exit time
   set A : Set ℝ := Icc 0 b ∩ γ ⁻¹' (T.cuspMap i '' V)ᶜ with hA
   have hAc : IsClosed A := hγc.preimage_isClosed_of_isClosed isClosed_Icc hU.isClosed_compl
   have hbA : b ∈ A := ⟨⟨hb, le_rfl⟩, h1⟩
@@ -218,7 +198,6 @@ theorem ofReal_height_sub_le_pathELength_S26 {γ : ℝ → H.Carrier} {b : ℝ} 
       apply hsA.2
       rw [← heq, h0]
       exact ⟨q, hq, rfl⟩
-  -- before the exit time the curve stays in a compact band
   set Kb := T.cuspMap i '' {p : CuspHalfSpace | q.2.val 0 - ℓ ≤ p.2.val 0 ∧
     p.2.val 0 ≤ q.2.val 0 + ℓ} with hKb
   have hKc : IsClosed Kb := (isCompact_image_band_S26 T i _ _).isClosed
@@ -255,7 +234,6 @@ theorem ofReal_height_sub_le_pathELength_S26 {γ : ℝ → H.Carrier} {b : ℝ} 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **(2)** Leaving the part of a cusp above height `a ≥ 0` from `φ q` costs `z(q) - a`. -/
 theorem ofReal_height_sub_le_edist_S26 (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
     (hq : a < q.2.val 0) {y : H.Carrier}
     (hy : y ∉ T.cuspMap i '' {q' : CuspHalfSpace | a < q'.2.val 0}) :
@@ -270,7 +248,6 @@ theorem ofReal_height_sub_le_edist_S26 (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **(3)** A ball of radius `r < z(q)` about `φ q` lies in the height window `|z - z(q)| < r`. -/
 theorem ball_subset_window_S26 (q : CuspHalfSpace) {r : ℝ} (hr : 0 < r) (hq : r < q.2.val 0) :
     riemannianBallOf H.metric (T.cuspMap i q) r ⊆
       T.cuspMap i '' {q' : CuspHalfSpace | |q'.2.val 0 - q.2.val 0| < r} := by
@@ -300,4 +277,4 @@ theorem ball_subset_window_S26 (q : CuspHalfSpace) {r : ℝ} (hr : 0 < r) (hq : 
   refine ⟨c 1, ?_, (hce 1 ⟨zero_le_one, le_rfl⟩).trans hγ1⟩
   exact (ENNReal.ofReal_lt_ofReal_iff hr).mp (lt_of_le_of_lt hlen' hlen)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

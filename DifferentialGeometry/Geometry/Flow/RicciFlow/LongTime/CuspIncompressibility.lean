@@ -8,13 +8,13 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis Set
 open scoped Manifold ContDiff
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem incompressible_of_shifted_area_barriers
-    {C : GC.Endpoint.CompactCarrier} {G : GC.Endpoint.TorusGluing C}
-    (S : GC.Endpoint.SmoothAssembly G)
+    {C : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier} {G : DifferentialGeometry.Topology.ThreeManifold.TorusGluing C}
+    (S : DifferentialGeometry.Topology.ThreeManifold.SmoothAssembly G)
     {P : ConnectedClosedOrientedManifold 3} (r : S.Reconstruction P)
-    (harea : ∀ i : Fin G.count, ∀ x : GC.Endpoint.Torus,
+    (harea : ∀ i : Fin G.count, ∀ x : DifferentialGeometry.Topology.Torus,
       ¬ Function.Injective (FundamentalGroup.map (S.torusInPrime r i) x) →
       ∃ (T c : ℝ) (A : ℝ → ℝ), 0 ≤ T ∧ 0 < c ∧
         ContinuousOn A (Ici T) ∧ (∀ t ∈ Ici T, 0 ≤ A t) ∧
@@ -26,4 +26,4 @@ theorem incompressible_of_shifted_area_barriers
   obtain ⟨T, c, A, hT, hc, hcont, hn, hb⟩ := harea i x h
   exact not_nonnegative_area_upper_barriers_pi_shift A T c (by linarith) hcont hn hb
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

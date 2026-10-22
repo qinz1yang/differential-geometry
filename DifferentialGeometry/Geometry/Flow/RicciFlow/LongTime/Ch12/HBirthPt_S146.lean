@@ -1,30 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HBirthReduce_S134
 
-/-!
-# CH12-S146, group 1b: the per-point P2 half of `hbirth_of_hsurv_S134`
-
-`hbirth_pt_S146`: if a point `A.point first` of a forward trace ending at `yf` has scalar bounded below by
-`c₀ q` (`q` = the neck scale of a cap window) and `scalar · (s.time - time first) ≤ 1`, and the end `yf` has scalar
-`≤ C0/ρ²` with `ρ ≤ neckRadius s.time`, then `q ≤ (1+Ctime) max C0 1 / c₀ / ρ²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hbirth_pt_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
+theorem hbirth_pt_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) {ρ C0 c₀ q : ℝ} (hρ : 0 < ρ) (hc₀ : 0 < c₀) (hq : 0 < q)
     (hρN : ρ ≤ Hp.parameters.neckRadius s.time)
     (first : Fin ((sliceHistoryR_O3 F s).eventCount + 1))
@@ -64,4 +56,4 @@ theorem hbirth_pt_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inter
   have := mul_le_mul_of_nonneg_right hc hρ2.le
   nlinarith only [this]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

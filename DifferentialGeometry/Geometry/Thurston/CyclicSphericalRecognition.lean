@@ -3,22 +3,16 @@ import DifferentialGeometry.Geometry.Thurston.CyclicRotationLens
 import DifferentialGeometry.Geometry.Thurston.CyclicRootLens
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
-/-!
-Every finite free cyclic orthogonal action is conjugate to an actual lens action. Its lifted sphere
-quotient receives the two-solid-torus Raw presentation through its constructed quotient
-diffeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Seifert GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Geometry.SphericalCyclic
+namespace DifferentialGeometry.Geometry.SphericalCyclic
 
 private theorem group_ext (G H : SphericalSpaceFormGroup) (h : G.group = H.group) : G = H := by
   cases G
@@ -54,9 +48,9 @@ theorem exists_cyclic_lens_group_conjugacy (G : SphericalSpaceFormGroup)
       MonoidHom.map_zpowers (MulAut.conj φ).toMonoidHom γ.val
     _ = (lensSpaceFormGroup (orderOf γ) q hpq).group := by rw [hc', hroots]
 
-end GC.Geometry.SphericalCyclic
+end DifferentialGeometry.Geometry.SphericalCyclic
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
@@ -65,7 +59,7 @@ theorem exists_rawGraphPresentation_spherical_cyclic (G : SphericalSpaceFormGrou
     ∃ R : RawGraphPresentation (NoCuts.carrier G.manifold.ulift.{0, u}),
       R.components.count = 2 ∧ R.pairing.count = 1 ∧ R.externalCount = 0 := by
   obtain ⟨p, hp, q, hpq, φ, hc⟩ :=
-    GC.Geometry.SphericalCyclic.exists_cyclic_lens_group_conjugacy G
+    DifferentialGeometry.Geometry.SphericalCyclic.exists_cyclic_lens_group_conjugacy G
   have lensOrderNonzero : NeZero p := hp
   let d : G.manifold.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (lensSpaceFormGroup p q hpq).manifold.Carrier := by
     rw [← hc]
@@ -81,4 +75,4 @@ theorem rawGraphPresentation_of_sphericalSpaceForm_cyclic (G : SphericalSpaceFor
   obtain ⟨R, hR⟩ := exists_rawGraphPresentation_spherical_cyclic.{u} G
   exact ⟨R⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

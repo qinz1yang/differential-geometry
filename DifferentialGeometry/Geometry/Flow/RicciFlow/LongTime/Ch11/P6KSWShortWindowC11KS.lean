@@ -1,35 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomyLateCg_P6LS3
 
-/-!
-# K-SW：自身尺度短窗的 slice dichotomy（O-CH11-KSW G1，后缀 `_C11KS`）
-
-SHALLOW 设计（`docs/geometrization/chapter8/design-C11-shallow-20261007.md` §3 I4）把 K-SW 标 BLOCKED，
-理由是"需要 Rm 版 strong maximum principle + metric-cone 刚性，树内未见"。本车道 G0 核查结论：
-* **锥刚性已在树**：`solution_cone_terminal_exclusion`（`Perelman/CanonicalNeighborhood/
-  ConeTerminalExclusion.lean:60`）——cone chart 上的 concurrent field `Z`（`∇Z = Id`）满足
-  `Ric(Z, Z) = 0`（终端时刻）且 `sec ≥ 0` 给 `Ric(Z, Z) ≥ 0`（`[a, b]` 上），终端一阶极值 + Ricci 演化
-  ⇒ `2R ≤ 0`，与非平坦矛盾；**任意短窗 `a < b`** 即可，不需要 Hamilton SMP。经
-  `rescaled_end_cone_exclusion`（`Compactness/ConeExclusion.lean:172`）接入 SLT 链（Perelman I.12.1
-  Step 2 形）。SNAP root64 审计：standard axioms only。
-* **"深窗 `Bw`" 是 F5 伪影**：SLT 窗口链里 `hQa : Q (t − a) → ∞` 只以 `eventually_ge_atTop θ` 被消费，
-  `θ` 是 base 尺度 buffer 的存在量（可收缩）；锥点层 `Q₂ = qk · Q`、`qk → ∞` 自动变深。证据表见
-  `build-logs/resume/state-O-CH11-KSW.md`。
-本文件（无占位证明）：
-* `ShortSLT_C11KS θ`（**binder / repair target X**）：SLT 窗口版主定理
-  `exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB` 的陈述逐字，只把
-  存在量 `Bw` 换成 CWP 年龄参数 `θ` 本身（窗口 `t − θ/R(t, y)`）。
-* `slice_scalar_bound_of_not_capWindowPoint_short_C11KS`：LS3 非 CWP 包装的短窗副本（PROVED ⇐ X）。
-* `KSW_C11KS θ₀`（**K-SW 合同**）：`slice_dichotomy_late_Cg_window_P6LS3` 的陈述逐字，`Bw` 换固定 `θ₀`
-  （U 侧梯度 / 区域 κ 窗 `[v − θ₀/R(v, w), v]`，`T₀ ≤ v − θ₀/R_n`；`Cg` 参数照旧，覆盖 `Cg ∈ {4, 8}`）。
-* `ksw_of_shortSLT_C11KS`（主定理，PROVISIONAL，binder = `ShortSLT_C11KS θ₀`，`0 < θ₀ ≤ 1/2`）：
-  CWP 谓词取年龄 `θ₀`；CWP 分支 = `capWindow_branch_late_P6L3`（年龄 `θ₀ ≤ 1/2`）。
-* `KSW_C11KS.mono`：`θ₀ ≤ θ₁` ⇒ `KSW θ₀ → KSW θ₁`（短窗版更强）。
-* X 的机械替换件（PROVED）：`window_start_le_of_buffer_C11KS`、`tendsto_coneScale_window_C11KS`、
-  `buffer_time_mono_C11KS`、`exists_buffer_le_C11KS`、`window_depth_eq_C11KS`。
-非循环（D-19）：只 import LS3（SLT 窗口链 + CWP late 分支）；无 hscalU / hclosG / hclosC /
-CanonicalLateCore / hspine。不声称闭合。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,20 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **binder X（`_C11KS`）**：
-`exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB` 的陈述逐字，
-只把存在量窗口深度 `Bw` 换成 CWP 年龄参数 `θ`（树内版的 SL 层只要 `θ ≤ Bw`）。
-repair target：base 层窗口链（TTC:110 / Cone:108 / TL2 / TP:97 / TC×4 / SLT core）的短窗副本，
-`hQa : Q (t − a) → ∞` 换 `θ ≤ Q (t − a)` + buffer `min` 收缩；锥点层原样复用。 -/
 def ShortSLT_C11KS (θ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
     Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
@@ -121,8 +86,6 @@ def ShortSLT_C11KS (θ : ℝ) : Prop :=
       ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y
 
-/-- **非 CWP 分支（短窗，`_C11KS`）**：`slice_scalar_bound_of_not_capWindowPoint_window_pinch_P6LS3`
-的副本，SLT 换 binder `ShortSLT_C11KS θ`：窗口 `v − θ/R(v, w)`、`hnot` 的 CWP 年龄 `θ`。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_C11KS
     {θ : ℝ} (hS : ShortSLT_C11KS.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -206,9 +169,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_C11KS
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
 
-/-- **K-SW 合同（`_C11KS`）**：`slice_dichotomy_late_Cg_window_P6LS3` 的陈述逐字，只把存在量 `Bw`
-换成固定 `θ₀`：U 侧梯度 / 区域 κ 只在坏点自身尺度短窗 `[v − θ₀/R(v, w), v]` 上要求，
-`T₀ ≤ v − θ₀/R_n`。常数 `QB Dcap D₂ Λ Rad …` 只依赖 `(A, Dd)` 与开头参数（含 `Cg`）。 -/
 def KSW_C11KS (θ₀ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
@@ -298,10 +258,6 @@ def KSW_C11KS (θ₀ : ℝ) : Prop :=
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-/-- **K-SW ⇐ X（`_C11KS`，PROVISIONAL：binder `ShortSLT_C11KS θ₀`）**：
-`slice_dichotomy_late_Cg_window_P6LS3` 的证明副本；非 CWP 分支 =
-`slice_scalar_bound_of_not_capWindowPoint_short_C11KS`，CWP 谓词取年龄 `θ₀`，
-CWP 分支 = `capWindow_branch_late_P6L3`（`θ₀ ≤ 1/2` ⇒ 年龄 `≤ 1/2`）。 -/
 theorem ksw_of_shortSLT_C11KS {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     (hS : ShortSLT_C11KS.{u} θ₀) : KSW_C11KS.{u} θ₀ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
@@ -358,8 +314,6 @@ theorem ksw_of_shortSLT_C11KS {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ�
         (mul_le_mul_of_nonneg_right hθ₀2
           (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 
-/-- **短窗单调（`_C11KS`）**：`θ₀ ≤ θ₁` ⇒ `KSW_C11KS θ₀ → KSW_C11KS θ₁`（窗越短，前提越弱、定理越强）。
-故取 `θ₀ := θ_* = 1/(2 max(Ctime, 1))`（SHALLOW §2.4）即覆盖更长的窗。 -/
 theorem KSW_C11KS.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : KSW_C11KS.{u} θ₀) : KSW_C11KS.{u} θ₁ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
   obtain ⟨Cbirth, hCbirth, hP⟩ := h hεle κ C1 C2 hκ Ctime Cgrad Cg hCg hphi hη₃ hLc
@@ -380,16 +334,11 @@ theorem KSW_C11KS.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : KSW_C11K
   exact ⟨h1, fun x hx v' hv' hle => h2 x hx v' hv' (by linarith),
     fun τ hτ => h3 τ (by linarith)⟩
 
-/-- **X 替换件（a，`_C11KS`）**：`θ ≤ θa ≤ Q (s − a)` ⇒ `a ≤ s − θ/Q`。短窗副本里代替
-`hQa.eventually_ge_atTop θ` + `hwn`（`TracedTerminalCompactnessWindow_P6WA.lean:198–203` 型）。 -/
 theorem window_start_le_of_buffer_C11KS {Q s a θ θa : ℝ} (hQ : 0 < Q) (hθ : θ ≤ θa)
     (ha : θa ≤ Q * (s - a)) : a ≤ s - θ / Q := by
   have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)
   linarith
 
-/-- **X 替换件（b，`_C11KS`）**：base 层固定窗 `θa ≤ Q (t − a)` + 锥点比 `qk → ∞` ⇒ 锥点层
-`(qk · Q)(t − a) → ∞`。代替 `BoundedCurvatureAtDistanceTracedConeWindow_P6WA.lean:275–277` 的 `hQc₂`
-（那里 `Q₂ m = qk m * Q (f (k m))`、`hqklim : qk → ∞`，:230 / :244），锥点层文件原样复用。 -/
 theorem tendsto_coneScale_window_C11KS {qk Qb d : ℕ → ℝ} {θa : ℝ} (hθa : 0 < θa)
     (hqk : Tendsto qk atTop atTop) (hQd : ∀ m, θa ≤ Qb m * d m) :
     Tendsto (fun m => qk m * Qb m * d m) atTop atTop := by
@@ -398,23 +347,19 @@ theorem tendsto_coneScale_window_C11KS {qk Qb d : ℕ → ℝ} {θa : ℝ} (hθa
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (hQd m) hm
 
-/-- **X 替换件（c，`_C11KS`）**：buffer 起点对 `θ` 单调：`tf ≤ s − θ/Q`、`θ′ ≤ θ` ⇒ `tf ≤ s − θ′/Q`。 -/
 theorem buffer_time_mono_C11KS {tf s θ θ' Q : ℝ} (hQ : 0 < Q) (hθ' : θ' ≤ θ)
     (h : tf ≤ s - θ / Q) : tf ≤ s - θ' / Q := by
   have := div_le_div_of_nonneg_right hθ' hQ.le
   linarith
 
-/-- **X 替换件（d，`_C11KS`）**：对 `θ` 向下封闭的 buffer 性质，存在量 `θ` 可收缩到 `≤ θa`。 -/
 theorem exists_buffer_le_C11KS {P : ℝ → Prop} (hP : ∀ θ θ', 0 < θ' → θ' ≤ θ → P θ → P θ')
     (h : ∃ θ, 0 < θ ∧ P θ) {θa : ℝ} (hθa : 0 < θa) : ∃ θ, 0 < θ ∧ θ ≤ θa ∧ P θ := by
   obtain ⟨θ, hθ, hPθ⟩ := h
   exact ⟨min θ θa, lt_min hθ hθa, min_le_right _ _,
     hP θ _ (lt_min hθ hθa) (min_le_left _ _) hPθ⟩
 
-/-- **X 替换件（e，`_C11KS`）**：SLT 反证里窗口起点 `a = t − θ/R` 的深度恒为 `θ`（代替
-`BoundedCurvatureAtDistanceSliceTerminalWindow_P6WB.lean:397` 的 `hQa`，`Bw n = n + 1 + θ` 不再需要）。 -/
 theorem window_depth_eq_C11KS {R t θ : ℝ} (hR : 0 < R) : R * (t - (t - θ / R)) = θ := by
   rw [sub_sub_cancel]
   field_simp
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

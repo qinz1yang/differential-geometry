@@ -188,7 +188,6 @@ end Orientation
 
 end DifferentialGeometry.Topology
 
-
 namespace DifferentialGeometry.Topology
 
 universe u v
@@ -231,7 +230,6 @@ theorem isSmoothEmbedding_sigmaMk (i : ι) :
 end SigmaEmbedding
 
 end DifferentialGeometry.Topology
-
 
 namespace DifferentialGeometry.Topology
 

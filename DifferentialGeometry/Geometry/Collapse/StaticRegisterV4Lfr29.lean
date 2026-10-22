@@ -1,49 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Staged
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
 
-/-!
-# Register V4: LFR29.1's `W(Δ, τ)`, its numeric conditions at every register, and LFR32's
-geometric output on the final family (lane FC39-V4C(b); review 57, §6.1, dispositions item 6)
-
-**The numeric function** (BP-A LFR29.1, A:27523–27530; B:10168):
-`W(Δ, τ) = min {τΔ/10⁹, (10⁶Δ)⁻¹, 10⁻⁴}` (`lfr29WV4C`), and the whole group of conditions
-`Lfr29NumericV4C Δ τ b' s' s Λ b`:
-`0 < b', s' < W`; `0 < s < 10⁻⁵ min {b', s'}`; `0 < Λ < min {(10⁶Δ)⁻¹, s'/(10⁸Δ²)}`;
-`0 < b < 10⁻⁵ min {s, b', s'}`.
-
-**The register.** `b', s'` sit below the slot `lfr29W` (and `10⁻⁸`), `s < 10⁻⁵ min {b', s'}` is a
-display, `100ΔΛ < 10⁻⁸` and `Λ < s'/(10⁸Δ²)` are displays (RegScale, `lfr29_Λ`), `b` sits below the
-slot `splitUp`. The cap `ClosedThresholdsV4.withLfr29_V4C U` puts `W(Δ, τ)` into `lfr29W` and
-`s/10⁵` into `splitUp`; at EVERY register of a strategy below the cap the four lines hold
-(`ClosedRegisterV4.lfr29_numeric_of_below_V4C`). The slot `lfr29W` stays (it may carry further
-requests); it is now bounded by the native `W`.
-
-**The geometric output** (LFR30–LFR32, A:27579–27768): the numeric conditions are used on the ACTUAL
-strong edge maps. `Lfr32OutV4C hC ρ hρ F G Δ τ b' s'` is the full conclusion of LFR32 in physical
-units
-(`coarse_border_of_physical_lipschitz_scale`) for the actual composite `Q_p = (u, G v) =
-F.stripMap G`: the closed set `A = closure E'` of the weak edge points (each at its own scale
-`d/ρ(x)`, qualities `b', s'`) is closed and contains `p`, `Q_p(p) = 0`, `Q_p₂ ≥ 0`, distortion
-`≤ τΔ` on `B_{d_p}(p, 200Δ)`, actual coverage of `[-100Δ, 100Δ] × [0, 100Δ]` within `τΔ`,
-`b_p(a) ≤ τΔ` on `A ∩ B(p, 190Δ)` (LFR32.1), and every `(t, 0)` with `|t| ≤ 100Δ` has a witness in
-the ACTUAL `E' ∩ B(p, 190Δ)` of image error `< τΔ`.
-
-* `ClosedRegisterV4.lfr32_of_below_V4C`: at every register below the cap, for EVERY Λ-Lipschitz
-  scale and every actual pair of strong maps `F` (quality `b`), `G` (quality `s`, `C ≥ 200Δ`) at
-  the register's values, `Lfr32OutV4C` holds;
-* `ClosedFamilyInstanceV4.lfr32_V4C` (and the C14D version): on every instance of the final family
-  at such a register, at every edge centre `j`, the family's own strong maps (`edge.strong j`,
-  `C > 200Δ`) exist and EVERY such pair satisfies `Lfr32OutV4C` with the family's `ρ`.
-* Consumer `exists_closed_realization_lfr29_V4C`: the C14D realization of any strategy with the cap.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,9 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ### The numeric function and conditions -/
-
-/-- LFR29.1's `W(Δ, τ) = min {τΔ/10⁹, (10⁶Δ)⁻¹, 10⁻⁴}` (A:27524). -/
 def lfr29WV4C (Δ τ : ℝ) : ℝ :=
   min (min (τ * Δ / 10 ^ 9) (1 / (10 ^ 6 * Δ))) (1 / 10 ^ 4)
 
@@ -67,17 +28,12 @@ theorem lfr29WV4C_pos {Δ τ : ℝ} (hΔ : 0 < Δ) (hτ : 0 < τ) : 0 < lfr29WV4
   unfold lfr29WV4C
   exact lt_min (lt_min (by positivity) (by positivity)) (by norm_num)
 
-/-- **LFR29.1** (A:27525–27530), the whole group of numeric conditions. -/
 def Lfr29NumericV4C (Δ τ b' s' s Λ b : ℝ) : Prop :=
   (0 < b' ∧ b' < lfr29WV4C Δ τ ∧ 0 < s' ∧ s' < lfr29WV4C Δ τ) ∧
     (0 < s ∧ s < 1 / 10 ^ 5 * min b' s') ∧
     (0 < Λ ∧ Λ < min (1 / (10 ^ 6 * Δ)) (s' / (10 ^ 8 * Δ ^ 2))) ∧
     (0 < b ∧ b < 1 / 10 ^ 5 * min s (min b' s'))
 
-/-! ### The cap and the conditions at every register -/
-
-/-- **LFR29.1 as a strategy cap**: `lfr29W ≤ W(Δ, τ)` (read at `Δ, τ`, before `b', s'`) and
-`splitUp ≤ s/10⁵` (read at `s`, before `b`). -/
 def ClosedThresholdsV4.withLfr29_V4C {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
     ClosedThresholdsV4 D :=
   { U with
@@ -86,7 +42,6 @@ def ClosedThresholdsV4.withLfr29_V4C {D : ClosedEarlyData} (U : ClosedThresholds
     splitUp := fun st ci ex er sc => min (U.splitUp st ci ex er sc) (posOr_VAL3 (er.s / 10 ^ 5))
     splitUp_pos := fun st ci ex er sc => lt_min (U.splitUp_pos st ci ex er sc) (posOr_pos_VAL3 _) }
 
-/-- The LFR29.1 cap only lowers two upper slots. -/
 theorem ClosedThresholdsV4.withLfr29_below_V4C {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
     ClosedStrategyBelowV4 U.withLfr29_V4C U where
   lc18_le := le_rfl
@@ -106,8 +61,6 @@ theorem ClosedThresholdsV4.withLfr29_below_V4C {D : ClosedEarlyData} (U : Closed
   LmaxLow_ge := fun _ _ _ _ _ _ => le_rfl
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-/-- **LFR29.1 at every register of a strategy below the cap**, at the register's
-`Δ, τ, b', s', s, Λ, b`. -/
 theorem ClosedRegisterV4.lfr29_numeric_of_below_V4C {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withLfr29_V4C)
     (R : ClosedRegisterV4 D T) :
@@ -147,15 +100,10 @@ theorem ClosedRegisterV4.lfr29_numeric_of_below_V4C {D : ClosedEarlyData}
     have := (R.later.b_lt.trans_le (min_le_left _ _)).trans_le hsplit
     linarith
 
-/-! ### LFR32's output for the actual composite -/
-
 section Out
 
 variable {X : Type} [mX : MetricSpace X] {Y : Type} [MetricSpace Y]
 
-/-- **LFR32's conclusion** (A:27695–27716) in physical units, for the actual composite
-`Q_p = F.stripMap G = (u, G v)` of a strong point `p` (maps in `d_p = d/ρ(p)`) and the closure of
-the weak edge set `E'` (each point at its own scale `d/ρ(x)`, qualities `b', s'`). -/
 def Lfr32OutV4C {p : X} {q : Y} {C b s : ℝ} (hC : 0 ≤ C) (ρ : X → ℝ) (hρpos : ∀ x, 0 < ρ x)
     (F : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
       p (WithLp.toLp 2 ((0 : ℝ), q)) b)
@@ -173,8 +121,6 @@ def Lfr32OutV4C {p : X} {q : Y} {C b s : ℝ} (hC : 0 ≤ C) (ρ : X → ℝ) (h
     ∀ t : ℝ, |t| ≤ 100 * Δ → ∃ a ∈ E ∩ ball p (190 * Δ),
       dist (F.stripMap G a) (WithLp.toLp 2 (t, (0 : ℝ))) < τ * Δ
 
-/-- **LFR32 from LFR29.1** (kernel binding): the numeric conditions, `Δ ≥ 1`, `0 < τ < 10⁻⁴` and
-`C ≥ 200Δ` give `Lfr32OutV4C` for every `Λ`-Lipschitz scale and every actual strong pair. -/
 theorem lfr32Out_of_numeric_V4C {p : X} {q : Y} {C : ℝ} {hC : 0 ≤ C}
     {Δ τ b' s' s Λ b : ℝ} (hnum : Lfr29NumericV4C Δ τ b' s' s Λ b) (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτs : τ < 1 / 10 ^ 4) {ρ : X → ℝ} (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
@@ -210,10 +156,6 @@ theorem lfr32Out_of_numeric_V4C {p : X} {q : Y} {C : ℝ} {hC : 0 ≤ C}
 
 end Out
 
-/-- **LFR32 at every register below the cap**: for EVERY scale that is `Λ`-Lipschitz for the
-register's `Λ` and every actual strong pair at the register's qualities `b, s` with `C ≥ 200Δ`, the
-actual composite and the weak set at the register's `b', s'` satisfy LFR32 with the register's
-`Δ, τ`. -/
 theorem ClosedRegisterV4.lfr32_of_below_V4C {D : ClosedEarlyData} {T U : ClosedThresholdsV4 D}
     (h : ClosedStrategyBelowV4 T U.withLfr29_V4C) (R : ClosedRegisterV4 D T) {X : Type}
     [mX : MetricSpace X] {Y : Type} [MetricSpace Y] {p : X} {q : Y} {C : ℝ} {hC : 0 ≤ C}
@@ -231,10 +173,6 @@ theorem ClosedRegisterV4.lfr32_of_below_V4C {D : ClosedEarlyData} {T U : ClosedT
     R.later.τ_pos (R.later.τ_lt.trans_le (min_le_left _ _) |>.trans (by norm_num)) hρ hρpos F G
     hlength
 
-/-- **LFR32 on every instance of the final family** at a register below the cap: at every edge
-centre `j` the family's own strong maps exist (`edge.strong j`: target `ℝ × Y`, endpoint length
-`C > 200Δ`, qualities `b, s`), and EVERY such actual pair satisfies `Lfr32OutV4C` with the family's
-scale `ρ` and the register's `Δ, τ, b', s'`. -/
 theorem ClosedFamilyInstanceV4.lfr32_V4C {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withLfr29_V4C)
     {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
@@ -256,7 +194,6 @@ theorem ClosedFamilyInstanceV4.lfr32_V4C {K : ℕ} {D : ClosedEarlyData}
   exact ⟨Y, mY, q, C, hC, hCl, hF, hG, fun Fj Gj =>
     R.lfr32_of_below_V4C h F.family.lipschitz_scale F.ρ_pos Fj Gj hCl.le⟩
 
-/-- The same on every C14D instance. -/
 theorem ClosedFamilyInstanceC14DV4.lfr32_V4C {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withLfr29_V4C)
     {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
@@ -276,10 +213,6 @@ theorem ClosedFamilyInstanceC14DV4.lfr32_V4C {K : ℕ} {D : ClosedEarlyData}
           R.later.err.wk.s' :=
   F.toC14_VAL6.lfr32_V4C h j hj
 
-/-- **Consumer: LFR29.1 and LFR32 realized.** For every threshold strategy `U`, the complete C14D
-realization of `U` with the LFR29.1 cap gives a common strategy `T` at which every register meets
-LFR29.1 at its own values, and on every member of the tail the final family's edge centres carry
-LFR32's output for their actual strong maps. -/
 theorem exists_closed_realization_lfr29_V4C (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

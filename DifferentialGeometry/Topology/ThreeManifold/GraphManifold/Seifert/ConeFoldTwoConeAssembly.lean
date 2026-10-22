@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCornerInf
 
-/-!
-# The assembled cone fold `E` of the two-cone shapes
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §6 and the
-errata after review 15, two-cone shapes `(p₁, p₂, ⊤)`). Before the final mirror `u ↦ -ū` the fold
-`foldE₂ hθ p₁ p₂` is
-* the corner at `v₂`, `regionTwoC` (the swap of the cone region), on `R₂ = {η₂ < h}`,
-* the cone region `coneRegion p₁` (apex model and corner at `v₁`) on `R₁ = {η₁ < h}`,
-* the two-cone wall-2 bridge `bridgeTwoC` on the lens `|sinh n| < 1/10` outside `R₁ ∪ R₂`,
-* the corner at `∞`, `cornerInfC blendWeight`, elsewhere.
-The layout of `SF/ConeFoldLayout.lean` applies with both uniform parameters `t₁, t₂ ≤ 2/3`: in
-the Fermi chart `R₂` is `regionTwo t₂ < 0` (`regionTwo_nonneg_iffC`), and the lens arc and both
-switch windows lie in the inner core (`inner_core_of_lensC`, `inner_core_of_windowTwoC`). At every
-point of the triangle outside the inner core `foldE₂` agrees near the point with a map smooth on
-an open neighbourhood with nonzero Jacobian off the vertices (`foldE₂_local`): on `∂R₂` and `∂R₁`
-the corners equal the adjacent bridges (J1/J2), on the lens `bridgeTwoC` equals the corner
-`cornerConeC` at `v₁` (`foldPhiB_lt_of_lens`), and near the vertices the map is the apex model
-(`foldE₂_eventually_apexOne`, `foldE₂_eventually_apexTwo`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +7,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -38,8 +18,6 @@ def foldE₂ (hθ : 0 < σ.θ₂) (p q : ℕ) (z : ℂ) : ℂ :=
   else if σ.etaOne z < σ.foldH then σ.coneRegion p z
   else if |σ.sinhN z| < 1 / 10 then σ.bridgeTwoC z
   else σ.cornerInfC σ.blendWeight σ.foldY₁ σ.foldY₂ z
-
-/-! ### The layout at the second cone -/
 
 section Layout
 
@@ -188,8 +166,6 @@ theorem im_le_etaTwoC {z : ℂ} (hz : z ∈ σ.domZeroC) : z.im ≤ σ.etaTwoC z
   nlinarith [sq_nonneg (σ.wallZeroC z)]
 
 end Layout
-
-/-! ### Branches and local forms -/
 
 section Local
 
@@ -483,4 +459,4 @@ end Local
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

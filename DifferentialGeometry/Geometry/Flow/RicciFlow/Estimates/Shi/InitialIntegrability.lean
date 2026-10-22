@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open MeasureTheory Set
@@ -59,4 +59,4 @@ theorem exists_integrable_nablaRic_bound_on_initial_interval
         rw [Real.sqrt_div' B hpos.le, Real.rpow_neg hpos.le, ← Real.sqrt_eq_rpow,
           div_eq_mul_inv]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

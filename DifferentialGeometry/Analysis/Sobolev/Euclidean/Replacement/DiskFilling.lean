@@ -82,7 +82,6 @@ private theorem integral_norm_sub_start_sq_le_integral_deriv_sq
   simpa only [setIntegral_const, Measure.real, Real.volume_Icc, sub_zero,
     ENNReal.ofReal_one, ENNReal.toReal_one, one_smul] using h
 
-
 private theorem integrableOn_plane_energy_of_lipschitz {f : ℂ → F} {C : ℝ≥0}
     (hf : LipschitzWith C f) (R : ℝ) :
     IntegrableOn (fun z => (‖fderiv ℝ f z 1‖ ^ 2 + ‖fderiv ℝ f z Complex.I‖ ^ 2) / 2)
@@ -281,7 +280,6 @@ theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
           (1/4) * ∫ t in Icc (0 : ℝ) 1, ‖deriv b t‖ ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hgap le_rfl) hcoef
     _ = _ := by ring
-
 
 section Sobolev
 

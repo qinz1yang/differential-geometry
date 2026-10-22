@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowT1FinalKernelP6TF
 
-/-!
-# late 切片二分序列层的 final 孪生，短窗版（O-CH11-T1FINAL G1 core，后缀 `_P6TF`）
-
-`P6SliceLateCgFinalP6HF.hsliceR_lateHI_core_final_P6HF`（深窗 `Bw`）的短窗副本：单切片换
-`slice_dichotomy_short_both_P6TF`（`0 < θ₀ ≤ 1/2`），输出不含 `Bw`，U 侧两块（event 块 `hUl`、final slab 块
-`hUFl`）窗口 `v − θ₀/R(v, w)`、`T₀` 门槛 `hT₀ (θ₀ − σ₁)`。证明体逐字（`by_cases activeStage v = last`：final slab
-内部切片走第二合取项，否则走 event 第一合取项）。
-**σ 的位置**：本定理**无** `σ n < time last` / `htj`（C11KS 壳里唯一用它的步 `hlast` 由 `by_cases` 取代）；
-final slab 切片 `v < horizon` 由 `v ≤ σ + σ₂/R < σ ≤ horizon`（`σ₂ < 0`、`σ n ∈ Icc 0 horizon`）得，
-**不需要** top ceiling（CXJF2 / CXUT）。新增 final 背景 binder 与 P6HF final 核心同形：`hfin G hG hpinchF hderF`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,19 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **短窗 late 切片二分核心形（final 孪生，`_P6TF`）**：`hsliceR_lateHI_core_final_P6HF` 逐字，`Bw ↦ θ₀`
-（固定短窗；输出 `∃ QB Dcap D₂ Rad`，无 `Bw`），单切片 = `slice_dichotomy_short_both_P6TF`。坏点 `σ` 可在 final slab
-内（无 `σ < time last`）；开 slab 切片 `v` 若 `activeStage v = last` 走 final 单切片（U 侧 = final slab 块 `hUFl`），
-否则走 event 单切片（U 侧 = event 块 `hUl`）。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -329,7 +313,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
     rw [← add_div]
     exact div_le_div_of_nonneg_right hLadd (Real.sqrt_nonneg _)
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-  · -- final slab 内部切片：final 单切片二分
+  ·
     have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
@@ -414,5 +398,4 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
   rw [add_assoc]
   exact add_le_add le_rfl hLdistance
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

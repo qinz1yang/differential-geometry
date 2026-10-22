@@ -6,10 +6,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -46,9 +46,6 @@ private theorem min_le_mul_min {d e R A : ℝ≥0∞} (hde : d ≤ A * e) (hA : 
     exact (min_le_right _ _).trans (by
       simpa only [one_mul] using mul_le_mul' hA (le_refl R))
 
-/-- A fixed compact protective set gives joint continuity of the original
-ambient distance clipped at the protected radius, including both time endpoints.
-The radius may be nonpositive, in which case the clipped function is zero. -/
 theorem continuousOn_min_edist_of_compact_protected_domain
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
@@ -154,4 +151,4 @@ theorem continuousOn_min_edist_toReal_of_compact_protected_domain
   intro q _
   exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top (min_le_right _ _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

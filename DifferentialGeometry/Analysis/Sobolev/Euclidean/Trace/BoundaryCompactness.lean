@@ -103,7 +103,6 @@ private theorem exists_pos_boundary_oscillation_lt_of_energy_bound_at
   exact hηbound σ hσ h0 h1 h2 (d + a / Real.pi) (d + (1 - a / Real.pi)) hab hend s
     hsin t htin
 
-
 theorem exists_pos_boundary_oscillation_lt_of_energy_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (γ : C(loopCircle, E)) (hγ : _root_.Topology.IsEmbedding γ)
@@ -147,7 +146,6 @@ theorem uniform_equicontinuous_boundary_trace_of_energy_bound
   obtain ⟨δ, hδ, hbound⟩ := exists_pos_boundary_oscillation_lt_of_energy_bound γ hγ hB hε
   exact ⟨δ, hδ, fun x y hxy i =>
     hbound (f i) (K i) (hf i) (henergy i) (σ i) (hσ i) (h0 i) (h1 i) (h2 i) (htrace i) x y hxy⟩
-
 
 theorem uniform_equicontinuous_circle_restriction_of_normalized_trace_energy_bound
     {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

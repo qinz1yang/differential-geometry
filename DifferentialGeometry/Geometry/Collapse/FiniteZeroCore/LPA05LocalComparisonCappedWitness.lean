@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCapped
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
 
-/-!
-# LPA05 (capped) EXPORTING LPA02's joint witness and the zero-ball selection (lane FC39-WIT)
-
-External review 52, §3.2 (`docs/geometrization/chapter14/out/review-52-fc39-threshold-validity.md`):
-the validity slot `lpa02V` keeps LPA02's FULL joint witness
-`∀ p, ∀ 0 < r ≤ 2 r_p(w'), ∃ s ∈ [T, V], …` in the SAME producer chain as the final family, with a
-proof that the finite zero family is SELECTED from it; a second, independent call of LPA02 is not
-accepted.
-
-`lpa05_selected_zero_packets_capped_WIT`: the statement of `lpa05_selected_zero_packets_capped_FAM`
-(LPA05 with LC62's local comparison and a requested cap; every clause verbatim) with two more
-outputs on the SAME tail, from the SAME call of `lpa02_uniform_joint_zero_witnesses`:
-* `Lpa02WitnessV2 (g i) K Λ w ε e T V δ` — the per-member joint witness itself;
-* the selection: every zero ball at `c` has radius `t ρ(c)` for a scale `t ∈ [T, V]` at which the
-  joint witness at `(c, ρ(c))` holds (`Lpa02WitnessAtV2`), exactly the `selected` field of
-  `ClosedFamilyInstanceV2`.
-The proof is the accepted one (generated from `LPA05LocalComparisonCapped.lean` by
-`build-logs/scratch/FC39-WIT/gen_g1.py`): the joint witness of the tail is passed on, and the single
-`choose` of the witnesses is split into the choice of the scale `s(p)` with its witness and the
-choice of the witness data, so that the selected radius `s(c) ρ(c)` comes with its witness.
-
-Consumer: `lpa05_selected_zero_packets_capped_of_WIT` (the old statement follows).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -51,11 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA05 (capped) exporting LPA02's joint witness and the selection.** The statement of
-`lpa05_selected_zero_packets_capped_FAM` (every clause verbatim) with, on the same tail, the
-per-member joint witness `Lpa02WitnessV2 (g i) K Λ w ε e T V δ` of the ONE LPA02 call and, for every
-scale `ρ`, the selection of every zero ball from it: radius `t ρ(c)`, `t ∈ [T, V]`, with
-`Lpa02WitnessAtV2 (g i) K ε e δ c (ρ c) t`. -/
 theorem lpa05_selected_zero_packets_capped_WIT
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {cap : ℝ} (hcap : 0 < cap) :
@@ -228,7 +199,6 @@ theorem lpa05_selected_zero_packets_capped_WIT
   have hKL := fun p => (hNsSpec p).2.1
   have hη := fun p => (hNsSpec p).2.2.1
   have hball := fun p => (hNsSpec p).2.2.2
-  -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
   have hlower : ∀ p, T * ρ p ≤ r p := fun p => mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -244,12 +214,10 @@ theorem lpa05_selected_zero_packets_capped_WIT
     rw [@Metric.infDist_singleton (X i)
       ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace] at h
     exact h
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
-  -- LCP04 (aligned) on ONE selection
   obtain ⟨J, hfin, hdisj, hmeet, hloc, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
@@ -258,7 +226,6 @@ theorem lpa05_selected_zero_packets_capped_WIT
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right hεa'
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
-  -- LPA06's zero cutoffs on the same selection
   obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1)
@@ -301,9 +268,6 @@ theorem lpa05_selected_zero_packets_capped_WIT
       (mul_nonneg (inv_nonneg.mpr (hr c).le) dist_nonneg)))
     q' hq1 hq2 lam hlam ((le_max_right _ _).trans hΛ')
 
-
-/-- **Consumer: the old statement follows.** `lpa05_selected_zero_packets_capped_WIT` implies the
-statement of `lpa05_selected_zero_packets_capped_FAM` (drop the witness and the selection). -/
 theorem lpa05_selected_zero_packets_capped_of_WIT
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {cap : ℝ} (hcap : 0 < cap) :

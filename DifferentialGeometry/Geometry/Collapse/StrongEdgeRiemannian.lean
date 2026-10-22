@@ -4,26 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
 import DifferentialGeometry.Geometry.Metric.Approximation.NoTwoSplittingEndpoint
 import DifferentialGeometry.Geometry.Metric.Approximation.BoundedFactorRestriction
 
-/-!
-# Riemannian bindings of LFR41, LFR42 and LFR44 (strong-edge density and the finite cover)
-
-Blueprint 207A, LFR41 (`lem:collapse-empty-annulus-slim-producer`, A:28455–28494), LFR42
-(`lem:collapse-nonslim-endpoint-model`, A:28496–28533) and LFR44
-(`thm:collapse-strong-edge-density-cover`, A:28614–28752). The manifold `M` carries a complete metric
-space structure whose distance is the length distance of a smooth metric `g` (`hmetric`; this covers
-`inducedMetricSpace g` and the standing sequences of LC08–LC09). All geometric hypotheses of the
-metric kernels are discharged from `g`:
-
-* minimizing segments of every rescaled distance (`segments_of_riemannianEDistOf_eq`, Hopf–Rinow);
-* the rank-one stratum of LC16 (`scaledSplittingStratum ρ hρ β 1`) supplies the actual
-  `(1, β 1)`-splitting and the absence of `(2, β 2)`-splittings.
-
-The remaining inputs are those of the rows: the nonslim condition at the ORIGINAL threshold `β 1`
-(written out), and, for LFR44, the collapsed-model approximation at quality `≤ a₀` (supplied on a
-tail of a standing sequence by LC09, see `StrongEdgeTail.lean`). The disk-packet clause of LFR44
-(one smoothing, proper disk bundles, adapted collars) needs LFR33/LFR38 and is not claimed here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,11 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LFR41 on a complete Riemannian manifold.** In the distance `c · d_g`, an actual
-`(1,b)`-splitting whose factor admits a KL `η`-map to a bounded space of diameter `≤ 500Δ`, with
-`900Δ < η⁻¹` (implied by the row's `η < (10⁴Δ)⁻¹`), gives an actual `(1,b)`-splitting with the SAME
-`b`, the same first coordinate, the same residual coordinate on the tested ball, and residual factor
-`B(x₀, 600Δ)` of diameter `< 1000Δ`. The row's `b < (1000Δ)⁻¹` is not needed. -/
 theorem exists_slim_splitting_of_bounded_factor_riemannian
     {M : Type u} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [CompleteSpace M] (g : SmoothRiemannianMetric I M)
@@ -73,30 +48,6 @@ theorem exists_slim_splitting_of_bounded_factor_riemannian
       obtain ⟨γ, _, h0, h1, hd⟩ := hseg x y
       exact ⟨γ, h0, h1, hd⟩) hY hD hΔ hη
 
-/-- LFR41 verbatim (`b < (1000Δ)⁻¹`, `η < (10⁴Δ)⁻¹`): the original slim predicate at quality `b`. -/
-example {M : Type u} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [CompleteSpace M] (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b : M, riemannianEDistOf (I := I) g a b = ENNReal.ofReal (dist a b))
-    {c : ℝ} (hc : 0 < c) {X : Type v} {Y : Type w} [MetricSpace X] [MetricSpace Y]
-    {p : M} {x₀ : X} {y₀ : Y} {b η Δ : ℝ} (hΔ : 1 ≤ Δ) (_hb : b < 1 / (1000 * Δ))
-    (hηpos : 0 < η) (hη : η < 1 / (10000 * Δ)) (G : KleinerLottApprox x₀ y₀ η)
-    (hY : Bornology.IsBounded (univ : Set Y)) (hD : diam (univ : Set Y) ≤ 500 * Δ) :
-    letI := m.rescale c hc
-    ∀ _f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), x₀)) b,
-    ∃ (A : Type v) (_ : MetricSpace A) (a : A), Bornology.IsBounded (univ : Set A) ∧
-      diam (univ : Set A) < 1000 * Δ ∧
-      Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) b) := by
-  have hη' : 900 * Δ < η⁻¹ := by
-    have h := (lt_div_iff₀ (by positivity : (0 : ℝ) < 10000 * Δ)).mp hη
-    rw [← one_div]
-    exact (lt_div_iff₀ hηpos).mpr (by nlinarith)
-  intro f
-  obtain ⟨F, _, _, hbd, hdiam⟩ :=
-    exists_slim_splitting_of_bounded_factor_riemannian g hmetric hc hY hD hΔ hη' G f
-  exact ⟨_, inferInstance, _, hbd, hdiam, ⟨F⟩⟩
-
-/-- **LFR42 at a rank-one point** of a complete Riemannian manifold (LC16 stratum, own scale): an
-actual `(1,e)`-splitting onto an LFR39 model with two points `> 500Δ` apart has a nearby endpoint. -/
 theorem exists_nearby_endpoint_of_mem_scaledSplittingStratum_one
     {M : Type u} [m : MetricSpace M] {ρ : M → ℝ} {hρ : ∀ x, 0 < ρ x} {β : ℕ → ℝ} {p : M}
     (hp : p ∈ scaledSplittingStratum.{u, w} ρ hρ β 1)
@@ -116,13 +67,6 @@ theorem exists_nearby_endpoint_of_mem_scaledSplittingStratum_one
   exact exists_nearby_endpoint_of_no_two_splitting F hβ₂ hβ₂small hΔ he hno hsegments hcomp hdim
     hlarge
 
-/-- **LFR44, items 1–2, on a complete Riemannian manifold.** The collapsed-model tolerance `a₀` is
-chosen from `Δ, β₂, s` only; the rank-one threshold `b₀` also from the strong quality `βE`. At a
-point `p` of the LC16 rank-one stratum (with `β 2 = β₂`, `β 1 < b₀`), nonslim at the ORIGINAL
-threshold `β 1`, carrying a KL `σ`-map (`σ ≤ a₀`) to a complete geodesic nonnegative model of
-dimension `≤ 2` (all in the scale `ρ(p)`): (1) some strong edge `a` (own scale) has
-`d(a,p) < Δρ(a)`; (2) every weak edge `q` (own scale, qualities `< 10⁻⁸`) with `d(q,p) < 10Δρ(p)`
-has a strong edge `a` with `d(q,a) < ρ(a)`. Distances are the original ones of `g`. -/
 theorem exists_strong_edge_density_riemannian
     {Δ β₂ s : ℝ} (hβ₂ : 0 < β₂) (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ)
     (hs : 0 < s) (hssmall : s < 1 / 100) :
@@ -173,12 +117,6 @@ theorem exists_strong_edge_density_riemannian
       obtain ⟨γ, _, h0, h1, hd⟩ := hseg x y
       exact ⟨γ, h0, h1, hd⟩) hnoplane hnonslim
 
-/-- **LFR44, finite cover, on a closed Riemannian manifold.** Same parameter order as
-`exists_strong_edge_density_riemannian`; the family is chosen AFTER all tolerances. A finite set `I`
-of strong edges (own scale) with pairwise disjoint `B(q_i, Δρ(q_i)/3)` such that `B(q_i, 2Δρ(q_i))`
-cover every model-carrying nonslim rank-one point and every weak edge (qualities `b', s' < 10⁻⁸`)
-within `10Δρ(p)` of such a point (the blueprint's radius `3Δρ(q_i)`, with its remarked constant
-`2`), and `B(q_i, Δρ(q_i))` cover all strong edges. -/
 theorem exists_finite_strong_edge_cover_riemannian
     {Δ β₂ s : ℝ} (hβ₂ : 0 < β₂) (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ)
     (hs : 0 < s) (hssmall : s < 1 / 100) :

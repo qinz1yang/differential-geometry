@@ -1,31 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 
-/-!
-# LFR44: the selected strong-edge family has ONE smoothing, disk domains AND full collars
-
-Blueprint 207A, LFR44 (`thm:collapse-strong-edge-density-cover`, A:28614–28752), last sentence of
-the statement and last paragraph of the proof: "If the common analytic/curvature hypotheses and
-parameter bounds of LFR33 and LFR38 are supplied at these centers, the SAME family has ONE distance
-smoothing, actual proper smooth disk bundles and full adapted collars, and those actual disk
-domains cover these sets. Their cutoffs equal one there. No choice of a new strong tolerance is
-made after the family is selected."
-
-For a finite family `J` of strong edge points (each in its own normalization), LFR29.1's edge
-parameter relations, and the normalized curvature bounds at the centres:
-
-* `exists_physical_coarse_border_chart_with_splitting`: F7-MISC's physical LFR32 chart, now also
-  recording that its first coordinate is `ρ(p)` times that of the strong edge's ACTUAL splitting
-  (the chart is `ρ(p)` times the strip map of that splitting);
-* `exists_strong_edge_full_collar_cover`: ONE smoothing `F` of the distance to the closed weak
-  edge set (`exists_edge_full_collar_family`), and at every centre, in its normalization, for EVERY
-  LFR19-type coordinate `f` of the strong edge's splitting: `B(p, 3Δ)` lies in the actual edge disk
-  domain `{|f| < 4Δ, F/ρ ≤ 4Δ}` with the edge cutoff equal to one there
-  (`ball_subset_edgeDiskDomain_and_cutoff_one`), AND the pair `(f, F/ρ)` has the full adapted
-  collar on the whole band (LFR38).
-
-The proper disk BUNDLES of LFR28 remain blocked (LFR28: LFR14 data and LFR23/LFR24/LFR26).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,13 +10,12 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 universe u w uE uH uM
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- F7-MISC's `exists_physical_coarse_border_chart` with the strong edge's splitting recorded. -/
 theorem exists_physical_coarse_border_chart_with_splitting {X : Type u} [mX : MetricSpace X]
     {Δ τ b s b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x)
@@ -150,7 +123,6 @@ theorem exists_physical_coarse_border_chart_with_splitting {X : Type u} [mX : Me
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LFR44, collars and disk domains on the SAME smoothing.** See the module docstring. -/
 theorem exists_strong_edge_full_collar_cover {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →

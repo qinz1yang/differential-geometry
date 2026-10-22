@@ -2,11 +2,6 @@ import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic
 
-/-!
-A nontrivial cubic automorphism of an actual four-element group cycles its three nonidentity
-members. The cycle exhausts the group by a faithful four-label enumeration and cardinality.
--/
-
 set_option autoImplicit false
 
 noncomputable section

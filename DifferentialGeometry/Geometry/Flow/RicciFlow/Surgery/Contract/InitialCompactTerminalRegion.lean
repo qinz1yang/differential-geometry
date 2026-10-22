@@ -6,12 +6,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFiel
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 theorem exists_initialTerminalRegion_with_empty_boundary_of_compact_low_components
     (D : OneStepIncoming.{u}) {ε Λ r : ℝ}
@@ -152,4 +152,4 @@ theorem exists_terminalCorePresentation_of_compact_low_components
   obtain ⟨P, _, _, _, hhorns⟩ := R.exists_terminalCorePresentation_of_isEmpty_boundary hboundary
   exact ⟨P.monoEpsilon (min_le_left _ _), hhorns⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+end DifferentialGeometry.RicciFlow.Surgery.Contract

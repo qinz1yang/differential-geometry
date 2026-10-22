@@ -1,16 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.LensSpaceAction
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
 
-/-!
-# Lens space groups `L(p, q)`
-
-For `p ≥ 1` and an integer `q` coprime to `p`, the cyclic group `ℤ/p` acts on
-`S³ ⊂ ℂ²` by `(z, w) ↦ (ζ z, ζ^q w)` with `ζ = exp (2πi/p)`. The action is free, so its
-image is a `SphericalSpaceFormGroup` (`lensSpaceFormGroup p q hpq`) of order `p` whose
-quotient is the lens space `L(p, q)`; for `q = 1` it is the group `lensSpaceGroup p` of
-`L(p, 1)`. The quotient is a standard factor, hence prime.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +8,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Metric
 open scoped Manifold ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def lensCoordinates : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] WithLp 2 (ℂ × ℂ) :=
   (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finSumFinEquiv (m := 2) (n := 2)).symm).trans
@@ -235,7 +225,7 @@ theorem isStandardFactor_lensSpaceFormGroup (p : ℕ) [NeZero p] (q : ℤ)
   isStandardFactor_spherical _
 
 theorem isPrime_lensSpaceFormGroup (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q) :
-    GC.Endpoint.IsPrime (lensSpaceFormGroup p q hpq).manifold :=
-  GC.Endpoint.isPrime_of_isStandardFactor _ (isStandardFactor_lensSpaceFormGroup p q hpq)
+    DifferentialGeometry.Topology.ThreeManifold.IsPrime (lensSpaceFormGroup p q hpq).manifold :=
+  DifferentialGeometry.Topology.ThreeManifold.isPrime_of_isStandardFactor _ (isStandardFactor_lensSpaceFormGroup p q hpq)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

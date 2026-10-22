@@ -3,12 +3,6 @@ import Mathlib.Topology.Order.Lattice
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Tactic.Linarith
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Function
@@ -16,10 +10,8 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology
 
-
 def cubeRadius (n : ℕ) (v : Fin (n + 1) → unitInterval) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty (fun i => |2 * (v i).val - 1|)
-
 
 theorem cubeRadius_coordinate_le (n : ℕ) (v : Fin (n + 1) → unitInterval) (i : Fin (n + 1)) :
     |2 * (v i).val - 1| ≤ cubeRadius n v :=
@@ -33,20 +25,17 @@ theorem cubeRadius_le_one (n : ℕ) (v : Fin (n + 1) → unitInterval) : cubeRad
   intro i _
   exact abs_le.mpr ⟨by linarith [(v i).property.1], by linarith [(v i).property.2]⟩
 
-
 theorem continuous_cubeRadius (n : ℕ) : Continuous (cubeRadius n) := by
   apply Continuous.finset_sup'_apply
   intro i _
   exact ((continuous_const.mul (continuous_subtype_val.comp (continuous_apply i))).sub
     continuous_const).abs
 
-
 theorem cubeRadius_attained (n : ℕ) (v : Fin (n + 1) → unitInterval) :
     ∃ i : Fin (n + 1), cubeRadius n v = |2 * (v i).val - 1| := by
   obtain ⟨i, _, hi⟩ := Finset.exists_mem_eq_sup' (s := Finset.univ) Finset.univ_nonempty
     (fun i => |2 * (v i).val - 1|)
   exact ⟨i, hi⟩
-
 
 theorem cubeRadius_eq_one_iff (n : ℕ) (v : Fin (n + 1) → unitInterval) :
     cubeRadius n v = 1 ↔ v ∈ Cube.boundary (Fin (n + 1)) := by

@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
-/-!
-# The actual components of a smooth compact one-dimensional domain are its arcs and loops
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN5), G39 (kernel). For a `SmoothCompactOneDomain_BCF` `D` the
-carrier is the disjoint union of the finitely many compact connected arc images and loop ranges
-(`piece74`), so the actual connected components of the carrier (`ActualComponent D.carrier`) are
-exactly these pieces:
-
-* `connectedComponentIn_piece74`: `connectedComponentIn D.carrier x = piece74 i` for
-  `x ∈ piece74 i`;
-* `componentEquiv74 : Fin D.m ⊕ Fin D.l ≃ ActualComponent D.carrier` with
-  `(componentEquiv74 i).1 = piece74 i`;
-* `isClosed_others74`: the union of the pieces other than `i` is closed (used to shrink free-end
-  tubes away from the other components).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,12 +9,11 @@ open Set Function
 
 namespace DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF
 
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
   (D : SmoothCompactOneDomain_BCF Bs)
 
-/-- The component pieces of the domain: the arc images (`inl`) and the loop ranges (`inr`). -/
 def piece74 : Fin D.m ⊕ Fin D.l → Set H
   | .inl k => D.arc k '' Icc 0 1
   | .inr j => range (D.loop j)
@@ -74,12 +57,10 @@ theorem carrier_eq_iUnion_piece74 : D.carrier = ⋃ i, D.piece74 i := by
     · exact Or.inl ⟨i, hi⟩
     · exact Or.inr ⟨j, hi⟩
 
-/-- The union of the pieces other than `i` is closed. -/
 theorem isClosed_others74 (i : Fin D.m ⊕ Fin D.l) :
     IsClosed (⋃ i' ∈ ({i}ᶜ : Set (Fin D.m ⊕ Fin D.l)), D.piece74 i') :=
   (Set.toFinite _).isClosed_biUnion fun i' _ => (D.isCompact_piece74 i').isClosed
 
-/-- **The actual component of a point of a piece is the piece.** -/
 theorem connectedComponentIn_piece74 {i : Fin D.m ⊕ Fin D.l} {x : H} (hx : x ∈ D.piece74 i) :
     connectedComponentIn D.carrier x = D.piece74 i := by
   have hsub : D.piece74 i ⊆ D.carrier := by
@@ -110,8 +91,6 @@ theorem connectedComponentIn_piece74 {i : Fin D.m ⊕ Fin D.l} {x : H} (hx : x �
   obtain ⟨i', hmem, hw'⟩ := mem_iUnion₂.mp hwo
   exact Set.disjoint_left.mp (D.disjoint_piece74 (Ne.symm hmem)) hwi hw'
 
-/-- **The components of `D₃`**: the arcs and loops are in bijection with the actual connected
-components of the carrier. -/
 def componentEquiv74 : (Fin D.m ⊕ Fin D.l) ≃ ActualComponent D.carrier :=
   Equiv.ofBijective
     (fun i => ⟨D.piece74 i, (D.nonempty_piece74 i).some,

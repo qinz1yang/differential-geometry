@@ -45,8 +45,6 @@ private theorem x124_normal_frame_inner_cast
 
 private theorem x124_normal_frame_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
-/-- A normal parallel orthonormal frame in a pole-chart extension pulls back to a genuine
-parallel normal frame for the original metric on its true interior. -/
 theorem originalCorner_extension_normal_frame
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)

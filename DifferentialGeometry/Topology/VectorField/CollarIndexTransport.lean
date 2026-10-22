@@ -86,7 +86,6 @@ theorem localDegree_mpullback_collarParametrization
   exact he.trans ((euclideanLocalDegree_collarExtension hi hb' hb0 hz').trans
     (interiorIndex_eq_localDegree I f hx hT).symm)
 
-
 theorem isolatedZero_mpullback_collarInteriorChart
     {T : ∀ x : M, TangentSpace I x} {b : M → ℝ} {x : M} {t : ℝ}
     (hT : HasContinuousIsolatedZero I T x) (hx : I.IsInteriorPoint x)

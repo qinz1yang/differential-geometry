@@ -4,31 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageNearMarkers
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputsApplications
 import DifferentialGeometry.Geometry.Metric.ActualCloudStagePreservation
 
-/-!
-# CFS29 on the actual stage maps of the GAF02 chain
-
-Blueprint `master207B.tex`, CFS29 (`lem:fibration-small-marker-preservation`, B:3733–3755). Each
-stage of the chain `C : Gaf02Chain P …` is constructed with the (PP) planes of the stage tests,
-the CFS15 smoothing (the slot's native output), `128 Ξ_st⁻¹ Σ_st ≤ 1/5` (so
-`Σ_st ≤ 1/(640 b_st)`, `b_st = Ξ_st⁻¹`), and its blended adjustment is
-`Ψ_st = adjustmentMap Q_st (π_{Q_st} ∘ a_st) ψ_st`. For an ARBITRARY input map `f` whose cutoff
-localizes the original point to the stage cloud on its closed support and whose value error is at
-most `3Σ_stρ(p)/10`: if `f` has zero `a` marker whenever `ζ_a(p) = 0` and `R_a < ρ(p)/16`, so has
-`Ψ_st ∘ f` (threshold with the ORIGINAL `ρ(p)`; no condition on the scale coordinate of `f`).
-
-* `starProjection_kerOrth_eq_zero_iff_CFSB`: `π_{(ker v)ᗮ} w = 0 ↔ v w = 0` (scalar markers).
-* `cfs29_scalar_step_CFSB`: the scalar-marker form of `actualCloud_stage_small_marker_preservation`.
-* **`Gaf02Chain.cfs29_row_CFSB`** (the row on the chain's stage maps, any input `f`).
-* `Gaf02Chain.cfs29_chain_CFSB`: the induction along the chain's own `g₀ = 𝓔⁰, g₁, g₂, E`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,16 +28,12 @@ section Kernel
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- The projection onto the line `(ker v)ᗮ` of a scalar marker `v` vanishes iff `v` does. -/
 theorem starProjection_kerOrth_eq_zero_iff_CFSB {v : H →L[ℝ] ℝ} {w : H} :
     (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w = 0 ↔ v w = 0 := by
   rw [Submodule.starProjection_apply_eq_zero_iff, Submodule.orthogonal_orthogonal,
     LinearMap.mem_ker]
   rfl
 
-/-- **CFS29, one stage, scalar markers** (kernel form): a stage `adjustmentMap Q Pst ψ` with CFS16's
-data and the stage projection's small-marker locality `hnear` keeps every small marker
-(`R_i < ρ(q)/16`, original `ρ`) of an input `f` equal to zero. -/
 theorem cfs29_scalar_step_CFSB {M A : Type*}
     (Q : Submodule ℝ H) (Pst : H → H) (hP : ∀ z, Pst z ∈ Q) (ψ : H → ℝ)
     (F f : M → H) (ρ : M → ℝ) (v : A → H →L[ℝ] ℝ) (R : A → ℝ) (hR : ∀ i, 0 < R i)
@@ -93,7 +71,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- A retained marker with `R_a < ρ(p)/16` has `ζ_a(p) = 0` (positive markers obey (AS)). -/
 theorem small_cutoff_eq_zero_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (a : CGPMarkerIndex P.toLocalChartFamily) (p : X)
     (ha : ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ p / 16) :
@@ -106,11 +83,6 @@ theorem small_cutoff_eq_zero_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hR := hρ (cgpMarkerCentre P.toLocalChartFamily a)
   linarith [h.2]
 
-/-- **CFS29** (`lem:fibration-small-marker-preservation`) on the actual stage `st` of the chain.
-For ANY input map `f` such that (i) the stage cutoff localizes the original point on its closed
-support (`f p ∈ tsupport ψ_st ⇒ π_st 𝓔⁰ p ∈ S_st`), (ii) the preceding value error is at most
-`3Σ_stρ(p)/10`, and (iii) `v_a(f p) = 0` whenever `ζ_a(p) = 0` and `R_a < ρ(p)/16`: the blended
-adjustment `Ψ_st ∘ f` has the same property (threshold with the original `ρ(p)`). -/
 theorem cfs29_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (hloc : ∀ p, f p ∈ tsupport (gafStageCutoff_BAS P st) →
@@ -149,8 +121,6 @@ theorem cfs29_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (C.sel st) hin'.2.2.2 hsg le_rfl (fun q hq => hloc q (hsupp q hq)) (fun q _ => herr q)
     hnear hin'.1 (fun q b hb => hin q b (C.small_cutoff_eq_zero_CFSB b q hb) hb) p a ha
 
-/-- **CFS29 along the chain** (the induction of CFS30 / CFS31 started from the original zero
-markers): the small markers (`ζ_a(p) = 0`, `R_a < ρ(p)/16`) vanish at `𝓔⁰`, `g₁`, `g₂` and `E`. -/
 theorem cfs29_chain_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∀ p (a : CGPMarkerIndex P.toLocalChartFamily),
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →

@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Connection
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
@@ -186,6 +186,6 @@ theorem deTurck_rem_repr
   exact deTurckRHSSection_ccTensorBilinSymm_eq_deTurckRicciRHS
     (I := I) g_bg gDT x v w
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

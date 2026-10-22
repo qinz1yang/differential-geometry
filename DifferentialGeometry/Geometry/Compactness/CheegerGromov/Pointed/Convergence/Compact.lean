@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 open Filter Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

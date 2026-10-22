@@ -6,44 +6,26 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCu
 
 set_option autoImplicit false
 
-/-!
-# Actual linked birth-window jets / 同一插帽的任意固定阶出生 jets
-
-S10 的 linked datum 保留实际 insertion formula 和增长的 neck order。
-固定 collar length、model radius D 和阶数 j 后，将证书提升为 j+2 阶、误差 1/2。
-新 witness 的 window metric 与 domain 完全相同，不改变 surgery metric 或任何 κ-window。
-
-Sources: ModelWindow.exists_normalizedDatum_modelWindow_error_lt;
-StaticWitness.StaticInsertionProperties.outMetric_eq/windowMap_eq;
-InitialWindowBounds.exists_uniform_window_curvature_derivative_bounds;
-StaticCapCurvatureJets.curvDerivNormSq_output_window.
-
-chain consumer 从同一 narrow tuple 保留 linked；每固定 j 先选 T_j，
-再量化全部 observation/event/cap/point。此处仅证明 birth jets，
-还需后续接入正年龄 smoothing 与 whole-ball compactness。
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-/-- 保持固定 domain，以 linked precision 实付实际 output window 的任意固定阶数。 -/
 theorem exists_linked_window_birth_jets_CXSP
     (fixed : StaticCapScaffold) (D : ℝ) (hD : 0 < D) (j : ℕ) :
     ∃ C δstar : ℝ, 0 < C ∧ 0 < δstar ∧
-      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
         {m : ℕ} {ε : ℝ} {b : E.RetainedBoundaryIndex}
         (S : E.PresentedStaticCap fixed D m ε b),
         S.hasLinkedCanonicalWindow_C12X → S.delta ≤ δstar →
@@ -102,12 +84,10 @@ theorem exists_linked_window_birth_jets_CXSP
   exact (mul_le_mul_of_nonneg_left hsquare
     (pow_nonneg S.neck.scale_pos.le _)).trans_eq (mul_comm _ _)
 
-/-- 同 prepared chain、同 F、同实际 records；固定 model window 覆盖所有 born cap。
-每阶 late threshold 对所有 history indices 统一，linked/δ-smallness 在证明内支付。 -/
 theorem exists_prepared_linked_birth_jets_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
       q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
@@ -192,6 +172,6 @@ theorem exists_prepared_linked_birth_jets_CXSP
   have h := hfull x (hx.trans_lt hcore)
   rwa [hpoint] at h
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

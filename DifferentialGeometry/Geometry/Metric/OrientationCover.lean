@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
 import DifferentialGeometry.Geometry.Metric.CoveringPullback
 
-
-
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
@@ -14,7 +12,6 @@ namespace DifferentialGeometry.Geometry.Riemannian
 variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
-
 
 def tangentOrientationMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hdim : Module.finrank ℝ E = n) :
@@ -41,7 +38,6 @@ theorem tangentOrientationMetric_inner (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   let := tangentOrientationCover_t2Space (M := M) hdim
   exact localPullMetric_inner g (tangentOrientationProjection hdim)
     (tangentOrientationProjection_isLocalDiffeomorph hdim)
-
 
 theorem tangentOrientationDeck_isometry (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hdim : Module.finrank ℝ E = n) :

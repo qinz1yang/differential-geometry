@@ -1,14 +1,11 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
 
-
-
 noncomputable section
 
 open Filter
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
 
 theorem fderiv_regularizedConformalCoefficient {a f : ℂ → ℝ} {z : ℂ}
     (ha : DifferentiableAt ℝ a z) (hf : DifferentiableAt ℝ f z) (ε : ℝ) (v : ℂ) :
@@ -20,10 +17,6 @@ theorem fderiv_regularizedConformalCoefficient {a f : ℂ → ℝ} {z : ℂ}
   rw [h]
   simp only [_root_.add_apply, _root_.smul_apply, smul_eq_mul]
   ring
-
-
-
-
 
 theorem regularizedConformal_boundary_density {a f : ℂ → ℝ} {z v : ℂ}
     (ha : DifferentiableAt ℝ a z) (hf : DifferentiableAt ℝ f z)

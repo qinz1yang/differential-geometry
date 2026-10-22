@@ -8,9 +8,9 @@ noncomputable section
 open Set Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
   [IsManifold I3 ∞ Z]
@@ -51,4 +51,4 @@ theorem ProjectivePresentation.exists_realProjectiveThree_diffeomorph
     f pr.isLocalDiffeomorph d hd
   exact ⟨D, fun a => (congrFun hD (realProjectiveSpaceQuotientMap a)).trans (hd a)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

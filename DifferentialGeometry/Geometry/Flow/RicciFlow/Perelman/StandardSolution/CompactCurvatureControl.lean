@@ -8,10 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def compactCurvatureControlTime (n : ℕ) (K : ℝ) : ℝ :=
   1 / (2 * (rmTowerCost n 0 + 1) * (K ^ 2 + 1))
@@ -153,4 +153,4 @@ theorem curvature_bound_from_initial_compact (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
       simpa only [Real.sqrt_sq_eq_abs] using
         Real.sqrt_le_sqrt (show K ^ 2 ≤ 2 * K ^ 2 + 1 by nlinarith [sq_nonneg K])
     exact (hinit x).trans ((le_abs_self K).trans hh)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

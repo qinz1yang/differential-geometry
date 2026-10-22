@@ -8,7 +8,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -161,7 +161,6 @@ theorem reparametrizeHorns_eq_neck_on_collar
   rw [reparametrizeHorns_horn, hF]
   exact hΘ q
 
-
 theorem reparametrizeHorns_eq_at_base
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     (q : NeckCylinder) (hq : q.2 ≤ (P.hornCollar c e).radius) :
@@ -188,7 +187,6 @@ theorem reparametrizeHorns_eq_neck_retainedCollar
   have hq : q.val ∈ neckCentralOpen δ :=
     ⟨mem_univ _, by linarith [q.property.1, inv_pos.mpr N.delta_pos], q.property.2⟩
   exact P.reparametrizeHorns_eq_neck_on_collar F hfix b htail c e N Θ hΘ a hF ⟨q.val, hq⟩
-
 
 def reparametrizeHornsOfCompactSupport
     (K : ∀ c, P.hornIndex c → Set NeckCylinder)
@@ -236,4 +234,4 @@ theorem reparametrizeHornsOfCompactSupport_eq_neck_retainedCollar
   rw [reparametrizeHornsOfCompactSupport_horn, hF ⟨q.val, hq⟩]
   exact hΘ ⟨q.val, hq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

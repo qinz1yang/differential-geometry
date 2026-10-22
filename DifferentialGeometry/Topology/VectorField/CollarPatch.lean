@@ -43,7 +43,6 @@ variable {E F H H' B M : Type*}
 
 include hS hR hmatch
 
-
 theorem contMDiff_patchThroughCollar
     (hV : ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)))
     (hG : ContMDiff (J.prod (𝓡∂ 1)) (J.prod (𝓡∂ 1)).tangent ∞

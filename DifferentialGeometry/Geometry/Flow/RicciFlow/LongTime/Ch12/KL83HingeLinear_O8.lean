@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHing
 import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
 import DifferentialGeometry.Geometry.Comparison.PairedPacket
 
-/-!
-# CH12-O8, package P1: linear Riemannian hinge bound and packet inner products
-
-On a complete Riemannian manifold with `sec ≥ -1` on `B(o, 8R)`:
-* `hinge_linear_O8`: for unit `U` toward `A` (minimizing) and unit `V` toward `y` (minimizing),
-  `d(y, A) ≤ d(x, A) - t ⟨U, V⟩ + K t²`, `t = d(x, y)`, `K = 4 cosh(A₀+1)/sinh a₀`, when
-  `a₀ ≤ d(x, A) ≤ A₀`, `t ≤ 1`, `t ≤ a₀/2`.
-* `packet_opposite_inner_O8`, `packet_cross_inner_O8`: a paired comparison packet of quality `δ`
-  at `x` forces `⟨U_a, U_b⟩ < -cos δ` and `⟨U_u, U_v⟩ < sin δ` for ALL minimizing unit directions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem cos_comparisonAngle_one_eq_O8 {X : Type*} [MetricSpace X] (x A y : X)
     (hA : A ≠ x) (hy : y ≠ x) :
@@ -50,8 +39,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Inner product of minimizing unit directions is at most the cosine of the comparison angle
-(curvature `-1`). -/
 theorem inner_le_cos_comparisonAngle_O8
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (o x A B : M) {R : ℝ}
@@ -66,7 +53,6 @@ theorem inner_le_cos_comparisonAngle_O8
   exact inner_le_hyperbolicComparisonCosine_of_sectional_lower_bound_on_eight_ball
     g hEnorm o x A B one_pos hx hA hB hAx hBx U V hU hV hUA hVB hsec
 
-/-- **Linear hinge bound.** -/
 theorem hinge_linear_O8
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (o x A y : M) {R a₀ A₀ : ℝ}
@@ -143,4 +129,4 @@ theorem packet_cross_inner_O8
 
 end Packet
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

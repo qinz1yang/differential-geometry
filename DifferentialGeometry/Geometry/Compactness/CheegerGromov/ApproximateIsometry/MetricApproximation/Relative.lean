@@ -106,7 +106,6 @@ theorem exists_relative_partial_diffeomorph_metric_approximation_of_pullback_bou
     h g GΨ GΦ hGΨ hGΦ hRK' hRinterior hRsrc hRcapture heps heps1 hreverse
   exact ⟨{ source_sub := hKK.trans hsrc, forward := hfwd, reverse := hrev }⟩
 
-
 theorem MetricCInfConvergenceOnCompacts.eventually_relative_partial_diffeomorph_metric_approximation
     {Y : ℕ → Type u} [∀ k, TopologicalSpace (Y k)] [∀ k, ChartedSpace H' (Y k)]
     [∀ k, T2Space (Y k)] [∀ k, IsManifold J ∞ (Y k)] [∀ k, SigmaCompactSpace (Y k)]

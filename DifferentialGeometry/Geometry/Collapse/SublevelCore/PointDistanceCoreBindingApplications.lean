@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
 
-/-!
-# Consumer of the LC55 binding: `D ≅ D(νS)` as manifolds with boundary
-
-For LC54's normal-flow diffeomorphism and the normalized-scale LC55 inputs, every core
-`D = {ζ ≤ 1}` is, for `ρ ∈ (T₀, T₁)`, the disc core `{‖(e'.symm ·).2‖ ≤ ρ}` of a diffeomorphism
-`e' : νS ≃ M`, and X84's `unitDiscCoreDiffeomorph e'` is an actual diffeomorphism of manifolds with
-boundary from the unit disc bundle `D(νS)` onto that disc core.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **LC55's core is diffeomorphic to `D(νS)`** (normalized scale). -/
 theorem point_distance_core_unitDisc_diffeomorph
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     {S : Set M} (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) (hScomp : IsCompact S)

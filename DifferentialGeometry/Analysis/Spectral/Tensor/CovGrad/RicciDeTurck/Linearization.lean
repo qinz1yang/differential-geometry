@@ -21,7 +21,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
@@ -166,7 +165,6 @@ noncomputable def domDomCongrSection (g : SmoothRiemannianMetric I M) {s : ℕ}
     MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
       (E := (TangentSpace I : M → Type _)) ∞ (domDomCongrField (I := I) g σ S)
   hasCompactSupport := HasCompactSupport.of_compactSpace _
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

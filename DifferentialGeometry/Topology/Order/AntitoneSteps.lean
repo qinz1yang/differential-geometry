@@ -23,7 +23,6 @@ end Antitone
 
 namespace DifferentialGeometry.Topology
 
-
 theorem exists_eventually_eq_of_antitone_surviving
     {ι : Type*} {alive active : ℕ → Set ι}
     (hfinite : (alive 0).Finite) (halive : Antitone alive)
@@ -58,6 +57,5 @@ theorem exists_eventually_eq_of_antitone_surviving
     by_contra hxn
     exact (hi ▸ ⟨ha.symm ▸ hactive _ hx, hxn⟩ :
       x ∈ alive (max N₁ N₂) \ active (max N₁ N₂)).2 hx
-
 
 end DifferentialGeometry.Topology

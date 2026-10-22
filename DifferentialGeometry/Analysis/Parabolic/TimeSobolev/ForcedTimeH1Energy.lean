@@ -23,8 +23,6 @@ private theorem measurePreserving_sub_timeMeasure (a b : ℝ) :
     (Homeomorph.addRight (-a)).isClosedEmbedding.measurableEmbedding (Icc a b)
   simpa only [timeMeasure, image_add_const_Icc, add_neg_cancel, sub_eq_add_neg] using h
 
-
-
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
 theorem timeL2.integral_mul_bilinear_le_of_forced_timeH1_test_identity
@@ -191,8 +189,6 @@ theorem timeL2.integral_mul_bilinear_le_of_timeH1_mass_dual_integral
   rw [hm, hd] at h
   linarith only [h]
 
-
-
 theorem integral_mul_bilinear_le_of_timeH1_mass_dual_integral_on
     {a b : ℝ} (hab : a ≤ b) (μ : Measure ℝ) (hμ : μ = volume.restrict (Icc a b))
     (F : ℝ → X →L[ℝ] X →L[ℝ] ℝ)
@@ -272,8 +268,6 @@ theorem integral_mul_bilinear_le_of_timeH1_mass_dual_integral_on
     exact congrArg₂ (fun L x => ζ s * L x) hs hu
   rw [hleft, hmass, hsource] at h
   exact h
-
-
 
 theorem timeL2.integral_mul_bilinear_comp_le_of_forced_timeH1_test_identity
     {T : ℝ} (hT : 0 ≤ T) (F : ℝ → X →L[ℝ] X →L[ℝ] ℝ)
@@ -363,7 +357,6 @@ theorem timeL2.integral_mul_bilinear_comp_le_of_forced_timeH1_test_identity
     rfl
   rw [hsource] at henergy
   exact henergy
-
 
 theorem integral_neg_bilinear_comp_le_of_timeH1_mass_dual_integral_on
     {a b : ℝ} (hab : a ≤ b) (μ : Measure ℝ) (hμ : μ = volume.restrict (Icc a b))
@@ -455,7 +448,6 @@ theorem integral_neg_bilinear_comp_le_of_timeH1_mass_dual_integral_on
     rfl
   rw [hsource] at h
   exact h
-
 
 theorem timeL2.integral_mul_bilinear_comp_le_of_timeH1_mass_dual
     {T : ℝ} (hT : 0 ≤ T) (F : ℝ → X →L[ℝ] X →L[ℝ] ℝ)

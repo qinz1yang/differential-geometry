@@ -7,23 +7,6 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-/-!
-# Euclidean tier of localized distance smoothing (LC28, tier T1)
-
-Pure analysis on a finite-dimensional real normed space `F`, with Lipschitz control measured by an
-arbitrary seminorm `N` (in the manifold tier `N` is the norm of the metric at the chart centre).
-
-* `sub_le_mul_sub_of_eventually_increment_le`: a continuous function on `[a, b]` whose right
-  increments are eventually bounded by `c (s - t)` for every `c > B` satisfies
-  `φ b - φ a ≤ B (b - a)` (one-dimensional Dini comparison).
-* `sub_le_seminorm_of_eventually_increment_le`: directional control of a function on a convex set
-  (every right difference quotient in direction `w` eventually below any `c > a N w`) implies the
-  Lipschitz bound `h y' - h y ≤ a N (y' - y)`.
-* `exists_contDiff_seminorm_lipschitz_approx`: mollification preserves an `a`-Lipschitz bound with
-  respect to `N` on the `r`-interior of the set and moves values by at most `a · sup_{‖z‖ ≤ r} N z`.
-* `exists_contDiff_approx_of_directional_control`: the two combined.
--/
-
 set_option autoImplicit false
 
 open Set Filter MeasureTheory Metric
@@ -33,8 +16,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-/-- One-dimensional Dini comparison: right increments eventually below every slope `c > B`
-force the increment over `[a, b]` to be at most `B (b - a)`. -/
 theorem sub_le_mul_sub_of_eventually_increment_le {φ : ℝ → ℝ} {a b B : ℝ} (hab : a ≤ b)
     (hφ : ContinuousOn φ (Icc a b))
     (hdini : ∀ t ∈ Ico a b, ∀ c, B < c → ∀ᶠ s in 𝓝[>] t, φ s - φ t ≤ c * (s - t)) :
@@ -59,7 +40,6 @@ theorem sub_le_mul_sub_of_eventually_increment_le {φ : ℝ → ℝ} {a b B : �
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Directional control on a convex set gives a one-sided Lipschitz bound for the seminorm `N`. -/
 theorem sub_le_seminorm_of_eventually_increment_le (N : Seminorm ℝ F) {S : Set F}
     (hS : Convex ℝ S) {h : F → ℝ} (hh : ContinuousOn h S) {a : ℝ}
     (hdini : ∀ y ∈ S, ∀ w : F, ∀ c, a * N w < c →
@@ -98,7 +78,6 @@ theorem sub_le_seminorm_of_eventually_increment_le (N : Seminorm ℝ F) {S : Set
       linarith)
   simpa [φ] using h1
 
-/-- Two-sided form of `sub_le_seminorm_of_eventually_increment_le`. -/
 theorem abs_sub_le_seminorm_of_eventually_increment_le (N : Seminorm ℝ F) {S : Set F}
     (hS : Convex ℝ S) {h : F → ℝ} (hh : ContinuousOn h S) {a : ℝ}
     (hdini : ∀ y ∈ S, ∀ w : F, ∀ c, a * N w < c →
@@ -114,10 +93,6 @@ theorem abs_sub_le_seminorm_of_eventually_increment_le (N : Seminorm ℝ F) {S :
 
 variable [FiniteDimensional ℝ F]
 
-/-- Mollification with Lipschitz control for a seminorm. If `h` is `a`-Lipschitz for `N` on `S`
-and `N` is bounded by a multiple of the norm, then for every radius `r > 0` there is a smooth `h'`
-which is `a`-Lipschitz for `N` between points whose closed `r`-balls lie in `S`, and which differs
-from `h` at such points by at most `a δ`, where `δ` bounds `N` on the closed `r`-ball. -/
 theorem exists_contDiff_seminorm_lipschitz_approx (N : Seminorm ℝ F) {C : ℝ}
     (hNC : ∀ v, N v ≤ C * ‖v‖) {a : ℝ} (ha : 0 ≤ a) {S : Set F} {h : F → ℝ}
     (hh : ∀ y ∈ S, ∀ y' ∈ S, |h y - h y'| ≤ a * N (y - y')) {r δ : ℝ} (hr : 0 < r)
@@ -128,7 +103,6 @@ theorem exists_contDiff_seminorm_lipschitz_approx (N : Seminorm ℝ F) {C : ℝ}
   let _ : MeasurableSpace F := borel F
   have _ : BorelSpace F := ⟨rfl⟩
   let μ : Measure F := Measure.addHaar
-  -- McShane extension in the ambient norm, for local integrability only.
   have hLip : LipschitzOnWith (Real.toNNReal (a * C)) h S := by
     refine LipschitzOnWith.of_dist_le_mul fun y hy y' hy' => ?_
     rw [Real.dist_eq, dist_eq_norm]
@@ -202,10 +176,6 @@ theorem exists_contDiff_seminorm_lipschitz_approx (N : Seminorm ℝ F) {C : ℝ}
             (Eventually.of_forall hbound)
       _ = a * δ := by rw [integral_mul_const, hρ_int, one_mul]
 
-/-- T1: Euclidean smoothing with directional control. A function on a convex set whose right
-difference quotients in every direction `w` are eventually below every `c > a N w` is approximated,
-on the `r`-interior, by a smooth function that keeps the same `N`-Lipschitz bound and moves values by
-at most `a δ`; the difference of the two is therefore `2a`-Lipschitz for `N` there. -/
 theorem exists_contDiff_approx_of_directional_control (N : Seminorm ℝ F) {C : ℝ}
     (hNC : ∀ v, N v ≤ C * ‖v‖) {a : ℝ} (ha : 0 ≤ a) {S : Set F} (hS : Convex ℝ S)
     {h : F → ℝ} (hh : ContinuousOn h S)

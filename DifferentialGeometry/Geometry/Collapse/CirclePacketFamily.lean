@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
 import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 
-/-!
-# The circle packet family at the physical scale (LPA06, circle kind)
-
-Blueprint `master207A.tex`, LPA03 (A:30408) and the circle part of LPA06 (A:30586–30610).
-Consumers of Codex X77's public theorems `exists_early_simultaneous_circle_packet_parameters`
-(`SimultaneousCircleProduction.lean`) and `exists_simultaneous_support_cover`
-(`SimultaneousProductionApplications.lean`); nothing of X77 is edited or copied.
-
-* `exists_circle_packet_at_scale` (CF1): X77's normalized circle packet at an ARBITRARY physical
-  scale `r`, i.e. for the metric space `(M, r⁻¹ d)` with tensor `r⁻² g`, from the sectional bound
-  `sec_g ≥ -β² r⁻²` on `B(q, β⁻¹ r)`; moreover the covering ball `B_{r⁻¹d}(q, 2)` lies in the
-  plateau `‖η‖ ≤ 8` of the cutoff (A:30610: "On the circle covering ball |η| < 2 < 8").
-* `exists_circle_packet_family` (CF2): on a closed connected Riemannian three-manifold with a
-  Lipschitz scale `ρ`, data at every point of a set `S` (an actual KL map to a nonnegative model
-  of dimension at most two and an actual `(2, β)`-splitting at scale `ρ(p)`, with the sectional
-  bounds) give ONE finite selection `J ⊆ S` with disjoint `ρ/3`-balls, the balls `B(i, 2ρ_i)`
-  covering `S`, the support-ball multiplicity bound with a numerical constant, and at every
-  selected center the full X77 packet at scale `ρ_i` built from the SAME splitting map, whose
-  cutoff equals one on `B(i, 2ρ_i)` and is supported in `B(i, 200ρ_i)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +12,7 @@ open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,10 +24,6 @@ universe uE uH u v w
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **CF1: X77's circle packet at a physical scale `r`.** The constants `a₂` (before `γ`) and
-`β₀` (depending on `γ` only) precede every manifold, model, map and scale. The conclusion is
-X77's for the metric space `(M, r⁻¹ d)` with tensor `r⁻² g`, plus the plateau clause on the
-normalized ball of radius `2`. -/
 theorem exists_circle_packet_at_scale :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
       ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -165,14 +140,6 @@ theorem exists_circle_packet_at_scale :
     _ ≤ (2 + 1 / 4) + 1 / 10 := add_le_add (add_le_add hx2.le hβq) hγone.le
     _ ≤ 8 := by norm_num
 
-/-- **CF2: the finite circle packet family on a closed manifold (LPA06, circle kind).** Data at
-every point `p` of a set `S`, indexed by `S` (an actual KL `σ_p`-map from `(M, ρ(p)⁻¹ d, p)` to a
-complete length space of dimension at most two with nonnegative four-point comparison, an actual
-`(2, β_p)`-splitting `F p` at the same scale, `sec_g ≥ -β_p² ρ(p)⁻²` on `B(p, β_p⁻¹ ρ(p))` and the
-enlarged-ball bound for the multiplicity) give ONE finite selection `J ⊆ S`: disjoint
-`ρ/3`-balls, the balls `B(i, 2ρ_i)` cover `S`, at most a numerical number of the balls
-`B(i, 2·10⁶ ρ_i)` contain any point, and at every selected center the full CF1 packet at scale
-`ρ_i` built from the SAME splitting map `F i`. The constants precede every manifold and datum. -/
 theorem exists_circle_packet_family :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
       ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

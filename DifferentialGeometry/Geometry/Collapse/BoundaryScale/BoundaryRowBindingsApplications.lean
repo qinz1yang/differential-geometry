@@ -1,24 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
 
-/-!
-# Consumers of the chapter 14 boundary row bindings
-
-* `bsa01_curvatureRadius_le_thirteen_of_near`: on a connected carrier, every point within `10` of
-  the boundary has curvature scale in `[1, 13]` (BSA01 localisation, (b) and (c)).
-* `bsa04_standing_eventually`: the standing inequality at every point on a tail of the
-  counterexample sequence (BSA04.a, filter form).
-* `bsa06_scaled_ball_interior_eventually`: for a fixed buffer `b`, on one tail every scaled ball
-  `B(p, b ρ_n(p))` at a center with `d > 10` lies in the interior (BSA06 exhaustion).
-* `bcp05a_zeroBall_radius_lt_hundredth`: with `n > 300 V`, a zero ball meeting a collar at height
-  `≤ 98` has radius `< 1/100` (the choice of `n` in the proof of BCP05).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -26,8 +13,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- BSA01 consumer: on a connected carrier with nearly cuspidal boundary (`K ≥ 2`, small `δ`),
-every point within `10` of the boundary has `1 ≤ R_p ≤ 13`. -/
 theorem bsa01_curvatureRadius_le_thirteen_of_near :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ →
@@ -51,8 +36,6 @@ theorem bsa01_curvatureRadius_le_thirteen_of_near :
       rw [← ENNReal.ofReal_add (by norm_num) (by norm_num)]
       norm_num
 
-/-- BSA04.a consumer: along the counterexample ratios, the standing inequality holds at every
-point on a tail. -/
 theorem bsa04_standing_eventually :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
@@ -68,8 +51,6 @@ theorem bsa04_standing_eventually :
   filter_upwards [eventually_ge_atTop 3] with n hn p
   exact (h4 hδ₀ hδ₀S K hK A W g B hcoll hder n hn p).1
 
-/-- BSA06 consumer: for a fixed buffer `b`, on one tail of the counterexample sequence every
-scaled ball `B(p, b ρ_n(p))` at a center with `d(p, ∂W) > 10` lies in the interior. -/
 theorem bsa06_scaled_ball_interior_eventually :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -94,8 +75,6 @@ theorem bsa06_scaled_ball_interior_eventually :
   have hn' : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn.2
   linarith only [hN, hn']
 
-/-- BCP05.a consumer: with `n > 300 V`, a ball `B(z, R⁰)`, `R⁰ ≤ V ρ(z)`, meeting a collar at
-height `≤ 98` has radius `< 1/100`. -/
 theorem bcp05a_zeroBall_radius_lt_hundredth :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,

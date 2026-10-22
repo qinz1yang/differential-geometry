@@ -6,7 +6,7 @@ open scoped Manifold ContDiff
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -91,7 +91,7 @@ theorem isSolutionOn_ancient_of_open_interval_restrictions
   have hmem : t ∈ Set.Ioo (t - 1) T := ⟨by linarith, htT⟩
   refine ⟨t - 1, T, hmem, hloc (t - 1) T t hmem ?_⟩
   exact fun _ hs => hs.2
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -99,7 +99,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -195,6 +195,6 @@ theorem isSolutionOn_of_closed_backward_windows
   · exact fun s hs => ⟨hs.2.le, hcarrier hs.1⟩
   · exact fun s hs => ⟨hs.2, hregular hs.1⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

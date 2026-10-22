@@ -1,23 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedSlab
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecompositionOrientable
 
-/-!
-# Decomposition of the core with one-sided pieces
-
-Lane MD3, T5.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function TopologicalSpace Topology Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
 
 variable {B : CompactSurface.{u}}
 
@@ -28,7 +22,7 @@ variable (D : BaseMorseData B)
 structure SplitData (i : Fin D.m) (x₀ : Ambient B) where
   e : letI := (shiftAtlas (pieceAtlas D.smooth (level_castSucc_lt_succ D i) (slab_regular D i)
         x₀)).toChartedSpace
-      letI := GC.Seifert.mobiusSlabAtlas.toChartedSpace
+      letI := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace
       slabSet (pieceFun D.f (slabOpens D i x₀)) (D.level i.castSucc) (D.level i.succ) ≃ₘ⟮𝓡∂ 2,
         𝓡∂ 2⟯ slabSet mobiusHeight 0 2
   he : ∀ x : slabSet (pieceFun D.f (slabOpens D i x₀)) (D.level i.castSucc) (D.level i.succ),
@@ -82,7 +76,7 @@ theorem nonempty_slabPiece_or_split (i : Fin D.m) (x₀ : Ambient B) (hx₀ : x�
             Cs.toChartedSpace _ Dsh
           exact ⟨⟨@Diffeomorph.trans _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
             Cs.toChartedSpace _ _ Cp.toChartedSpace _ _
-            GC.Seifert.mobiusSlabAtlas.toChartedSpace _ DshInv e, he⟩⟩
+            DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace _ DshInv e, he⟩⟩
     · exact Or.inl (nonempty_slabPiece_of_extremum D i hx₀ hp hidx hpK)
   · refine Or.inl (nonempty_slabPiece_of_regular D i hx₀ fun y hy hz =>
       hcrit ⟨ambientVal y, ?_, ?_⟩)
@@ -312,7 +306,7 @@ def SplitData.levelCircles {i : Fin D.m} {x₀ : Ambient B} (sd : SplitData D i 
     LevelCircles D i x₀ :=
   letI := (shiftAtlas (pieceAtlas D.smooth (level_castSucc_lt_succ D i) (slab_regular D i)
     x₀)).toChartedSpace
-  letI := GC.Seifert.mobiusSlabAtlas.toChartedSpace
+  letI := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace
   { k := 2
     lev := fun l => decide (l.val = 1)
     γ := fun l t => sd.e.symm (kCircle l t)
@@ -697,12 +691,12 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
         D.f y.val < D.level i.succ - D.κ) ∧
       (∀ y ∈ cc.target, y.val ∈ connectedComponentIn
         (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x₀)) ∧
-      (∀ t s (hs : 0 ≤ s), s < 1 → ιM (mobiusBase.{u}.collar (t, halfPoint s hs)) = cc (t, s)) ∧
+      (∀ t s (hs : 0 ≤ s), s < 1 → ιM (mobiusBase.{u}.collar (t, halfSpacePoint s hs)) = cc (t, s)) ∧
       (∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-        ιQ (Q.collar jc (t, halfPoint s hs)) = cc (σ t, -s)) ∧
+        ιQ (Q.collar jc (t, halfSpacePoint s hs)) = cc (σ t, -s)) ∧
       (∀ l, jl l ≠ jc) ∧ Injective jl ∧ (∀ j, j = jc ∨ ∃ l, jl l = j) ∧
       (∀ l, ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-        (ιQ (Q.collar (jl l) (t, halfPoint s hs))).val = c l (σ t, lvlEps l * s)) ∧
+        (ιQ (Q.collar (jl l) (t, halfSpacePoint s hs))).val = c l (σ t, lvlEps l * s)) ∧
       (∀ x, (ιM x).val ∈ connectedComponentIn
         (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x₀)) ∧
       (∀ x, (ιQ x).val ∈ connectedComponentIn
@@ -719,8 +713,8 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
   have ha : D.level 0 ≤ D.level i.castSucc := D.level_strictMono.monotone (Fin.zero_le _)
   let Cp := pieceAtlas D.smooth hab hreg x₀
   let Cs := shiftAtlas Cp
-  let := GC.Seifert.mobiusSlabAtlas.toChartedSpace
-  have := GC.Seifert.mobiusSlabAtlas.isManifold
+  let := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.toChartedSpace
+  have := DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlabAtlas.isManifold
   let := Cs.toChartedSpace
   have := Cs.isManifold
   let lc := sd.levelCircles
@@ -831,7 +825,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     exact ⟨t', by rw [hcolapp, hy', hxe]⟩
   obtain ⟨ιM₀, Q, ιQ₀, cK, jc, lv, hkind, hembM, hembQ, hcKs, hband, hKcov, hov, hMcol,
     ⟨σc, hσc⟩, hQlev, hlvinj, hbdry, W, hW, hWlev, ψ, hψ, hψι⟩ :=
-    GC.Seifert.mobiusSlab_split_quarter.{u} col hsrcC hlevC htgtC hcovC
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusSlab_split_quarter.{u} col hsrcC hlevC htgtC hcovC
   let z₀ : compSet D i x₀ := sd.e.symm (kCircle 0 1)
   let G : slabSet mobiusHeight 0 2 → D.core.Carrier := fun y =>
     pieceToCore D hab hreg x₀ ha (sd.e.symm y)
@@ -1001,10 +995,10 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     obtain ⟨σ, hσ⟩ := hQlev (jl l) (hjl l).1
     refine ⟨σ, fun t s hs hs1 => ?_⟩
     have hlv : lvlOf (lv (jl l)) = l := by rw [(hjl l).2, hlvlOf]
-    change (G (ιQ₀ (Q.collar (jl l) (t, halfPoint s hs)))).val = _
+    change (G (ιQ₀ (Q.collar (jl l) (t, halfSpacePoint s hs)))).val = _
     rw [hσ t s hs hs1, hcolapp, hGval, sd.e.symm_apply_apply, hcval]
-    have hcl : collarClamp (σ t, halfPoint s hs) = s := by
-      rw [collarClamp_of_mem (show (σ t, halfPoint s hs) ∈ circleCollarSource from hs1)]
+    have hcl : collarClamp (σ t, halfSpacePoint s hs) = s := by
+      rw [collarClamp_of_mem (show (σ t, halfSpacePoint s hs) ∈ circleCollarSource from hs1)]
       rfl
     rw [hcl, hlv]
   · exact fun x => hGK _
@@ -1046,4 +1040,4 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
 
 end SplitPieces
 
-end GC.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition

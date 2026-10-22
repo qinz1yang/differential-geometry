@@ -16,9 +16,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -47,7 +45,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
 
 theorem exists_secondCovGrad_l2NormSq_le_rawConnLap_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
@@ -202,7 +199,6 @@ theorem exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le
     (fun x => by simpa only [hriemannianFiberNormSqS_def] using hpt x)
   simpa only using hL2
 
-
 private theorem iteratedRoughLapGrad_commutator_l2Norm_le
     (g : SmoothRiemannianMetric I M) (m : ℕ) :
     ∀ s : ℕ, ∃ Cfun : ℕ → ℝ, (∀ p, 0 ≤ Cfun p) ∧
@@ -348,7 +344,6 @@ private theorem rawTensorConnLapIter_rawTensorConnLapSmooth
           (rawTensorConnLapSmooth (I := I) g 0 s S),
         ih, rawTensorConnLapIter_succ (I := I) g 0 s (n + 1) S]
 
-
 private theorem exists_iteratedCovGrad_rawConnLap_l2Norm_le
     (g : SmoothRiemannianMetric I M) (a : ℕ) :
     ∀ s : ℕ, ∃ C : ℝ, 0 ≤ C ∧
@@ -423,7 +418,6 @@ private theorem exists_iteratedCovGrad_rawConnLap_l2Norm_le
           (mul_le_mul_of_nonneg_left hsub_le (hCfun_nn 0))
     _ = (K + Cfun 0) * FULL := by ring
 
-
 theorem exists_iteratedCovGrad_rawConnLapIter_l2Norm_le
     (g : SmoothRiemannianMetric I M) (i : ℕ) :
     ∀ s : ℕ, ∃ Cfun : ℕ → ℝ, (∀ p, 0 ≤ Cfun p) ∧
@@ -486,7 +480,6 @@ theorem exists_iteratedCovGrad_rawConnLapIter_l2Norm_le
         _ ≤ Cfun p * ((∑ a ∈ Finset.range (2 * i + p + 1), coef a) * FULL) :=
             mul_le_mul_of_nonneg_left hinner (hCfun_nn p)
         _ = (Cfun p * ∑ a ∈ Finset.range (2 * i + p + 1), coef a) * FULL := by ring
-
 
 private theorem exists_rawConnLapIter_covGrad_commutator_l2Norm_le_aux
     (g : SmoothRiemannianMetric I M) (s : ℕ) (i : ℕ) :
@@ -642,7 +635,6 @@ private theorem exists_rawConnLapIter_covGrad_commutator_l2Norm_le_aux
             add_le_add htermA htermB
         _ = (Kcurv p * (∑ a ∈ Finset.range (p + 2), Cmaster a) +
               coefB p * (∑ q ∈ Finset.range (p + 3), Cfun q)) * FULL := by ring
-
 
 theorem exists_rawConnLapIter_covGrad_commutator_l2Norm_le
     (g : SmoothRiemannianMetric I M) (s i : ℕ) :
@@ -871,7 +863,6 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
       (covGrad_norm_sq_le_rawConnLap_mul_self (I := I) (M := M) g (s + 2 * n)
         (iteratedCovGrad g 0 s (2 * n) S))
       (hgard (iteratedCovGrad g 0 s (2 * n) S)) j hj
-
 
 theorem exists_tensorPouSobolevHsNorm_k_le_sum_rawConnLapIter
     (g : SmoothRiemannianMetric I M) (s k : ℕ) :

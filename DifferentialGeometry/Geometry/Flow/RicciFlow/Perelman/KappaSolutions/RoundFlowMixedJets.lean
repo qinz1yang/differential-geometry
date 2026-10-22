@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Bundle
 open DifferentialGeometry.Geometry
@@ -15,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -45,7 +44,6 @@ private local instance roundJetSigma {D : RealTimeInterval}
 private local instance roundJetTangentT2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-
 
 theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa : ℝ} (hK : KLim kappa F)
@@ -93,7 +91,6 @@ theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : RealTimeInterval}
   change curvDerivNorm (I := I) m (F.S.base.metric s) y ≤
     shiLocalUniformBound 3 m K (Real.sqrt K) * K
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
-
 
 theorem exists_mixed_jet_bound_of_rmNormSq_bound
     (hdim : Module.finrank ℝ E = 3) {K : ℝ} (hKpos : 0 < K) (p q : ℕ) :
@@ -158,7 +155,6 @@ private local instance roundThreeSpace_finrank_neZero :
     NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by rw [roundThreeSpace_finrank]; norm_num⟩
 
-
 theorem exists_roundSphereQuotient_metricScalarAt_const
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :
     ∃ R : ℝ, 0 < R ∧ ∀ x : Dq.Q, metricScalarAt (I := 𝓡 3) Dq.gQuot x = R := by
@@ -188,7 +184,6 @@ theorem exists_roundSphereQuotient_metricScalarAt_const
 
 variable (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
 
-
 theorem sphericalSpaceFormFlow_scalar_eq
     (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) F)
     {t : ℝ} (ht : t ≤ 0) (y z : F.M) :
@@ -206,7 +201,6 @@ theorem sphericalSpaceFormFlow_scalar_eq
     rw [h0, hm, metricScalarAt_scaleMetric, metricScalar_cross, hR (e w)]
   rw [key y, key z]
 
-
 theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F)
     (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) F)
@@ -222,7 +216,6 @@ theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
     exact h
   rw [hval, sphericalSpaceFormFlow_scalar_eq F hround ht z x]
   exact inv_mul_cancel₀ hQ.ne'
-
 
 theorem exists_round_mixed_jet_bound (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ RoundMixedJetBound.{u} a b C := by
@@ -258,15 +251,13 @@ theorem exists_round_mixed_jet_bound (a b : ℕ) :
   have hfinal := (inv_mul_le_iff₀ hw).1 hnorm'
   linarith [hfinal]
 
-
 theorem exists_universal_mixed_jet_bound_unconditional (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ UniversalMixedJetBound.{u} a b C := by
   obtain ⟨C₁, _, hround⟩ := exists_round_mixed_jet_bound.{u} a b
   exact exists_universal_mixed_jet_bound a b hround
 
-
 end RoundBranch
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

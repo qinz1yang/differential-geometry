@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Collapse.EdgeRowThresholdHpreserving
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 
-/-!
-# LC84: the edge disk packet (an edge chart with LFR28.1's proper disk bundle)
-
-Blueprint LC84 (`def:collapse-edge-packet`, master207A:30874), item 4–5 and the local output: the
-proper disk bundle `η_p : {|η_p| < 4Δ, η_{E'} ≤ 4Δ} → (-4Δ, 4Δ)`, fibre `D²`, boundary exactly the
-level `η_{E'} = 4Δ`. `EdgeDiskPacket extends EdgeChart` (F7-LFR20b's `EdgeChart`, LC84 items 1–3,
-normalized scale) with, for the height `H = edgeRowHeight Δ F ρ = Δψ((F/ρ)/Δ)`:
-
-* `slabOpen`: an open `O ⊆ B(center, 20Δ)` containing the whole closed slab
-  `{y ∈ B(center, 100Δ) : |η_p y| ≤ 4Δ, H y ≤ 4Δ}`; on `O` (re-charted on `ModelProd ℝ E2` along
-  `E3 ≃ ℝ × E2`) `η_p` and `4Δ - H` are smooth and regular on the fibre (rank two of `(η_p, H)` on
-  its boundary), which defines the regular-sublevel structure of the fibre `{η_p = 0, H ≤ 4Δ}`;
-* `diskModel`: a diffeomorphism `ClosedCell 2 ≃ₘ` fibre (DATA, so that it can be re-modelled), and
-  `boundary_level`: the boundary of the fibre is exactly `{H = 4Δ}` (both inclusions);
-* `trivial`: over every `(a₀, b₀) ∋ 0` inside `(-4Δ, 4Δ)` a smooth injective trivialization `Θ'`
-  with `η_p ∘ Θ' = pr₂` (so the end disks are the slices), a smooth retraction, and the rim
-  product clause R2 (lane ASM-L1b): `H ∘ Θ' = H` near the rim, `Θ'` the restriction of a smooth
-  flow `D` translating `η_p` on `{η_p = 0, H ≤ 4Δ + r'}` and preserving `H` on `{|H - 4Δ| < r'}`;
-* `tsupport_cutoff_subset` (LC87's domain margin): the edge cutoff of the chart is supported in
-  `B̄(center, 12.9Δ)`, well inside the coordinate domain `⊇ B̄(center, 100Δ)`.
-
-Producer: `exists_edgeDiskPacket_threshold` (threshold form, LFR28 row with the `H`-preserving
-trivialization + (LFR28.6) with `9` for the margin): for `b` below the threshold, every edge
-chart at an oriented manifold point with the noncollapse, curvature and LFR27 data extends to a
-packet.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,7 +20,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -67,15 +40,11 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-/-- **LC84 edge disk packet.** An edge chart with LFR28.1's proper disk bundle, the rim product
-clause R2 and LC87's domain margin. See the module docstring. -/
 structure EdgeDiskPacket (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : IsMetricNorm g)
     (Δ σ μ b γ β : ℝ) (A : Set M) (ρ F : M → ℝ)
     extends EdgeChart g hEnorm Δ σ μ b γ β A ρ F where
-  /-- The open set carrying the slab. -/
   slabOpen : TopologicalSpace.Opens M
   slabOpen_subset : (slabOpen : Set M) ⊆ ball center (20 * Δ)
-  /-- The whole closed slab of `B(center, 100Δ)` lies in `slabOpen`. -/
   slab_subset : ∀ y ∈ ball center (100 * Δ), |coord y| ≤ 4 * Δ →
     edgeRowHeight Δ F ρ y ≤ 4 * Δ → y ∈ slabOpen
   contMDiff_coord_slab :
@@ -93,7 +62,6 @@ structure EdgeDiskPacket (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : 
     ∀ y : slabOpen, coord y = 0 → 4 * Δ - edgeRowHeight Δ F ρ y = 0 →
       Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
         (fun y : slabOpen => ((coord y, 4 * Δ - edgeRowHeight Δ F ρ y) : ℝ × ℝ)) y)
-  /-- The disk model of the fibre `{coord = 0, H ≤ 4Δ}` (regular-sublevel structure). -/
   diskModel :
     letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
     letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := edgeSource_isManifold
@@ -101,7 +69,6 @@ structure EdgeDiskPacket (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : 
       contMDiff_height_slab regular_fibre regular_boundary
     ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯
       {y : slabOpen // coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y}
-  /-- The boundary of the fibre is exactly `{H = 4Δ}` (both inclusions). -/
   boundary_level :
     letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
     letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := edgeSource_isManifold
@@ -111,7 +78,6 @@ structure EdgeDiskPacket (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : 
       (𝓡∂ (1 + 1)).IsBoundaryPoint y → edgeRowHeight Δ F ρ y = 4 * Δ) ∧
     ∀ y : {y : slabOpen // coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y},
       edgeRowHeight Δ F ρ y = 4 * Δ → (𝓡∂ (1 + 1)).IsBoundaryPoint y
-  /-- Triviality over every `(a₀, b₀) ∋ 0` in `(-4Δ, 4Δ)`, with the rim product clause R2. -/
   trivial :
     letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
     letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := edgeSource_isManifold
@@ -142,15 +108,12 @@ structure EdgeDiskPacket (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : 
               0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y →
               ∃ hR : coord (R y) = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ (R y),
                 Θ' (⟨R y, hR⟩, ⟨coord y, hy⟩) = y
-  /-- LC87's domain margin: the edge cutoff is supported in `B̄(center, 12.9Δ)`. -/
   tsupport_cutoff_subset : tsupport ((Subtype.val : ball center (100 * Δ) → M).extend
     (fun x => edgeCoordinateProfile (coord x.val / Δ) *
       edgeHeightProfile (F x.val / (Δ * ρ x.val))) 0) ⊆ closedBall center (129 / 10 * Δ)
 
 end Packet
 
-/-- **LC84's producer, threshold form.** For `b` below the threshold, every edge chart at an
-oriented manifold point with LFR28's data extends to an edge disk packet. -/
 theorem exists_edgeDiskPacket_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)
@@ -210,7 +173,6 @@ theorem exists_edgeDiskPacket_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (h
   have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
   obtain ⟨hdisk, -, -, -, hbd⟩ := hrest
-  -- the scale on `B(p, 100Δ)`
   have hρb : ∀ x ∈ ball c.center (100 * Δ), 0 < ρ x ∧ ρ x ≤ 1 + 1 / 10 ^ 6 := by
     intro x hx
     have h1 := hρL.dist_le_mul x c.center
@@ -219,7 +181,6 @@ theorem exists_edgeDiskPacket_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (h
       mul_le_mul_of_nonneg_left (mem_ball.mp hx).le Λ.coe_nonneg
     have h3 := abs_le.mp h1
     constructor <;> linarith [h3.1, h3.2]
-  -- LC87's margin: the edge cutoff is supported in `B̄(p, 12.9Δ)`
   have hnine : ∀ x ∈ ball c.center (100 * Δ), |c.coord x| ≤ 9 * Δ → F x / ρ x ≤ 9 * Δ →
       dist x c.center < 129 / 10 * Δ := fun x hx hfx hηx =>
     coarseBorder_source_slab_nine_subset_ball hΔ0 (by linarith) (by linarith)

@@ -1,7 +1,9 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 
 set_option autoImplicit false
 
@@ -11,7 +13,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -30,7 +32,7 @@ private theorem le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0}
 
 private theorem lipschitzOnWith_inv_max_scalar_Icc {P : OrientedThreeStage.{u}}
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
       |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
@@ -51,8 +53,6 @@ namespace BackwardPointTrace
 
 variable {K : ObservedHistory.{u}}
 
-/-- The first reciprocal piece starts at the actual cut clock; subsequent pieces
-are the original trace and use only later derivative data. -/
 private theorem inv_max_scalar_sub_endpoint_le_on_time_window
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {endpoint : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle endpoint)
@@ -94,8 +94,6 @@ private theorem inv_max_scalar_sub_endpoint_le_on_time_window
   dsimp only [B, restrictFirst] at htail
   nlinarith
 
-/-- Scalar control along an existing trace from a derivative estimate only on its
-actual time interval, with no derivative demanded at surgery births or the horizon. -/
 theorem scalar_le_two_mul_of_time_local_derivative_control
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -245,4 +243,4 @@ theorem scalar_le_two_mul_of_time_local_derivative_control
 
 end BackwardPointTrace
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

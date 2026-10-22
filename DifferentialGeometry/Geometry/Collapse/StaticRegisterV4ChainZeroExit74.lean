@@ -3,28 +3,15 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExports74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsLink74
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZSelectedCores74
 
-/-!
-# Draft 74, G32: the closed-route zero exit `ZSP02SmoothExit74 S` without the cores as data
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN3), G32. Z2 (`zeroDomainsOfExits74` on the zero exits of the
-source's chain) with the selected cores PRODUCED by the LFR54 bridge
-(`LocalChartPacketsC14Z.nonempty_selectedCore74`, G27b) instead of taken as data, and the whole
-`ZeroLink_LND74` (ranges and boundaries `M.ψ(Z_k)`, `M.ψ(∂Z_k)` with `∂Z_k = frontier Z_k`,
-(ZB) from `e₀ ≤ 1/1000`, the buffer ratio `u/v − 2/5`, the global ratio `F_k ∘ M.ψ⁻¹`):
-
-* `ClosedChainEZRowsSource_RGC.nonempty_zsp02SmoothExit74 S hεr : Nonempty (ZSP02SmoothExit74 S)`;
-* `ClosedChainEZRowsSource_RGC.zsp02SmoothExit74 S hεr : ZSP02SmoothExit74 S`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
-open GC.GraphManifold.Assembly.FC39P0 (pieceBoundary)
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0 (pieceBoundary)
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -35,8 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- The link's retained ratio `zeroUV74` is the buffer expression of ZSP02's exits (the chain's
-`E` is the underlying chain's `E`). -/
 theorem ClosedChainEZRowsSource_RGC.zeroUV74_eq_R74 {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} {R : ClosedRegisterV4 (earlyDataSharedV4 K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -47,8 +32,6 @@ theorem ClosedChainEZRowsSource_RGC.zeroUV74_eq_R74 {K : ℕ}
   unfold ClosedChainEZRowsSource_RGC.zeroUV74 Gaf02ChainE.E
   rfl
 
-/-- **The zero table from the exits** (abstract kernel): `Zr` with its pieces, boundaries, buffer
-and ratio read back from Z0's definers `F` and buffers `N` is `ZeroLink_LND74`. -/
 theorem zeroLink_of_exits74 {X : Type} [TopologicalSpace X] {W : CompactCarrier.{0}}
     (ψ : X ≃ W.Carrier) (Zr : ZeroDomains W) {ι : Type} (dom inner outer : ι → Set X) (uv : ι → X → ℝ)
     (σ : Fin Zr.count ≃ ι) (F : ι → X → ℝ) (N : ι → Set X)
@@ -70,8 +53,6 @@ theorem zeroLink_of_exits74 {X : Type} [TopologicalSpace X] {W : CompactCarrier.
     exact (hratio i (ψ z)).trans (huv (σ i) (ψ.symm (ψ z))
       ((ψ.symm_apply_apply z).symm ▸ hz))
 
-/-- **The `ZSP02SmoothExit74` assembler**: the exits of the zero stratum written on the link's own
-tables `zeroDom74 / zeroInner74 / zeroOuter74 / zeroUV74` give the exit. -/
 def ClosedChainEZRowsSource_RGC.zsp02SmoothExit_of_exits74 {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} {R : ClosedRegisterV4 (earlyDataSharedV4 K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -109,8 +90,6 @@ def ClosedChainEZRowsSource_RGC.zsp02SmoothExit_of_exits74 {K : ℕ}
     rw [← hfr k]
     exact hzn k
 
-/-- **The closed-route zero exit** (clause (a) of the FC39 gate): ZSP02's zero domains carried by
-`M.ψ`, the cores from LFR54, the full `ZeroLink`. -/
 theorem ClosedChainEZRowsSource_RGC.nonempty_zsp02SmoothExit74 {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} {R : ClosedRegisterV4 (earlyDataSharedV4 K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -130,7 +109,6 @@ theorem ClosedChainEZRowsSource_RGC.nonempty_zsp02SmoothExit74 {K : ℕ}
     (fun k => (hZB k).1)
     (fun k => (hZB k).2)⟩
 
-/-- **The closed-route zero exit `ZSP02SmoothExit74 S`** as a term. -/
 def ClosedChainEZRowsSource_RGC.zsp02SmoothExit74 {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} {R : ClosedRegisterV4 (earlyDataSharedV4 K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}

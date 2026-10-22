@@ -4,13 +4,12 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
-open GC.Endpoint DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- A conjugate of a null-homotopic loop is null-homotopic. -/
 theorem conj_homotopic_refl_CPF3 {X : Type*} [TopologicalSpace X] {a b : X} (wv : Path a b)
     (γ : Path a a) (h : γ.Homotopic (Path.refl a)) :
     (wv.symm.trans (γ.trans wv)).Homotopic (Path.refl b) := by
@@ -20,9 +19,8 @@ theorem conj_homotopic_refl_CPF3 {X : Type*} [TopologicalSpace X] {a b : X} (wv 
   have h3 : (wv.symm.trans wv).Homotopic (Path.refl b) := Path.Homotopic.symm ⟨Path.Homotopy.reflSymmTrans wv⟩
   exact h1.trans ((Path.Homotopic.hcomp (Path.Homotopic.refl _) h2).trans h3)
 
-
 theorem semicircle_nullhomotopic_CPF3 {X : Type*} [TopologicalSpace X]
-    (ψ : CuspHalfSpace → X) (hψ : Continuous ψ) {cov : E2 → Torus} (hcov : Continuous cov)
+    (ψ : CuspHalfSpace → X) (hψ : Continuous ψ) {cov : E2 → Topology.Torus} (hcov : Continuous cov)
     (x0 x1 : E2) (Lp : Path x0 x1) (hxx : cov x1 = cov x0)
     (hnull : ∀ Γ : C(unitInterval, X), (∀ s, Γ s = ψ (cov (Lp s), halfZero)) →
       Γ.HomotopicRel (ContinuousMap.const unitInterval (ψ (cov x0, halfZero))) {0, 1})
@@ -84,7 +82,6 @@ theorem semicircle_nullhomotopic_CPF3 {X : Type*} [TopologicalSpace X]
   rw [h3] at h2
   exact h1.trans (h2.trans h4)
 
-
 universe u
 
 theorem continuous_scCurve (x0 x1 : E2) (R : ℝ) : Continuous (scCurve x0 x1 R) := by
@@ -93,16 +90,13 @@ theorem continuous_scCurve (x0 x1 : E2) (R : ℝ) : Continuous (scCurve x0 x1 R)
   have h2 : Continuous (scH R) := continuous_iff_continuousAt.mpr fun τ => (hasDerivAt_scH R τ).continuousAt
   fun_prop
 
-/-- **Key contradiction.**  If a lift `Lp` of a loop of the cusp cross-section ends at a different
-point of the plane (same point of the torus) and its image under the cusp map is null-homotopic,
-then we get a null-homotopic nonconstant geodesic loop in the hyperbolic manifold. -/
 theorem loop_false_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCusp)
     (ψ : CuspHalfSpace → Hm.Carrier) (hψ : ContMDiff halfCollarModel (𝓡 3) ∞ ψ)
     (hψinj : Function.Injective ψ)
     (hiso : ∀ p (v w : TangentSpace halfCollarModel p),
       Hm.metric.inner (ψ p) (mfderiv halfCollarModel (𝓡 3) ψ p v)
         (mfderiv halfCollarModel (𝓡 3) ψ p w) = C.metric.inner p v w)
-    {cov : E2 → Torus} (hcov : ContMDiff 𝓘(ℝ, E2) torusModel ∞ cov)
+    {cov : E2 → Topology.Torus} (hcov : ContMDiff 𝓘(ℝ, E2) torusModel ∞ cov)
     (hcovm : ∀ (x v w : E2), C.torusMetric.inner (cov x) (mfderiv 𝓘(ℝ, E2) torusModel cov x v)
         (mfderiv 𝓘(ℝ, E2) torusModel cov x w) = inner ℝ v w)
     (x0 x1 : E2) (Lp : Path x0 x1) (hxx : cov x1 = cov x0) (hne : x1 ≠ x0)
@@ -146,10 +140,10 @@ theorem loop_false_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCu
     rw [h3] at h2
     exact h2
   have hv := congrArg (fun p : EuclideanHalfSpace 1 => p.val.ofLp 0) hdepth
-  simp only [hp, halfPoint] at hv
+  simp only [hp, halfSpacePoint] at hv
   have hmax : max (scH R 0) 0 = scH R 0 := max_eq_left (by linarith)
   rw [hmax] at hv
   simp at hv
   linarith
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

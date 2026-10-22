@@ -1,25 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
-
-/-!
-# Actual piece maps for filling equivalence
-
-The canonical product piece map is straightened by an orientation preserving collar correction.
-Its genuine host orientation is retained, and all ports share one positive collar germ width.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W W' : CompactCarrier.{u}} {T : TorusPresentation W} {D : TorusPresentation W'}
     {i : Fin T.components.count} {i' : Fin D.components.count} {k : ℕ}
@@ -142,4 +134,4 @@ theorem SolidTorusPiece.exists_comparison_germ_of_mappingClassLinear
 
 end SolidPieces
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

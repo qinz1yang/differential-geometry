@@ -3,30 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryH2InstanceHB
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainEReadyRNUM
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42SequenceBindings
 
-/-!
-# The boundary endpoint input A01 at universe 0 from `hrim` and `hint` (lane S-A01BMAP, `_A01B`)
-
-Group G1c. The X132 ledger's A01 is `exists_boundary_graph_threshold`
-(`Geometry/Collapse/GraphManifold.lean:116`): a static threshold `w₀` below which every connected
-carrier with nearly cuspidal boundary data and the two collapse hypotheses has a raw graph
-presentation whose external tori are the boundary components.
-
-`exists_boundary_graph_threshold_of_rim_hint_A01B` proves exactly that statement, at
-`CompactCarrier.{0}`, from
-
-* `boundary_graph_threshold_of_sequence_binding_rimProduct_BQ` (BBR03: by contradiction with the
-  boundary counterexample sequence at the ratios `δ_{n+1}`; FC42's form-(b) consumer),
-* `exists_boundaryChainE_register_stored_ready_RNUM` (the stored choice, the register of every
-  standing sequence, the member output and the chain of every separated supply on a tail),
-* `member_output_to_labelled_certificate_A01B` (G1a: product bridge, the V32 / A4 head with the
-  stage lift produced, label transport),
-
-with exactly TWO non-register inputs, verbatim the binders `hrim` and `hint` of
-`boundary_strongCertificate_V32_A4_OBDf`, quantified over every chain of the ready theorem's data
-(`hrimint`). The standing sequence is the one of the contradiction argument: no standing-sequence
-production (F77-1S) is used. The universe is `0` (the boundary supply is on `CompactCarrier.{0}`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -53,11 +29,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **A01 at universe 0, modulo `hrim` and `hint`**: the statement of the admitted
-`exists_boundary_graph_threshold` at `CompactCarrier.{0}`. The hypothesis `hrimint` is the pair
-`hrim ∧ hint` of `boundary_strongCertificate_V32_A4_OBDf` for every chain of the stored choice's
-register data (jet order `0`, `c_adj = 1`), given the member output and the three row-readiness
-records of the ready theorem. -/
 theorem exists_boundary_graph_threshold_of_rim_hint_A01B (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
     (hrimint : ∀ (Ξ Γ Sg eg c cw : Fin 3 → ℝ)

@@ -10,7 +10,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -29,7 +29,7 @@ theorem exists_uniform_initial_closedSlab_ball_volume_lower_bound
               riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.base.metric t)
                 (riemannianBallOf (G.flow.base.metric t) x r) := by
   obtain ⟨τ, ρ, κ, hτ, hρ, hκ, hbound⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_uniform_initial_ball_volume_lower_bound g
+    DifferentialGeometry.RicciFlow.exists_uniform_initial_ball_volume_lower_bound g
   refine ⟨τ, ρ, κ, hτ, hρ, hκ, ?_⟩
   intro Q b G φ hmetric t ht htτ x r hr hrρ
   let S := G.flow.pullback φ
@@ -149,4 +149,4 @@ theorem exists_initial_layer_noncollapsed (P₀ : OrientedThreeStage.{u}) (g₀ 
     _ ≤ _ := hv
     _ ≤ _ := MeasureTheory.measure_mono (riemannianBallOf_mono _ _ (min_le_left _ _))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

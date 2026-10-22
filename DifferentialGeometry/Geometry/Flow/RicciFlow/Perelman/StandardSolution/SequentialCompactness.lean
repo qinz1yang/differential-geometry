@@ -9,7 +9,7 @@ open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_standard_solution_subsequence_on_shorter_interval
@@ -81,4 +81,4 @@ theorem exists_standard_solution_subsequence_on_shorter_interval
   rw [hQ t ht]
   exact hN i hi t (Ico_subset_Icc_self ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

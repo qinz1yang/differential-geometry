@@ -1,49 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallSeedClosureLocalC11SC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVFinalP6HF
 
-/-!
-# GUARDWIRE-FINAL G3：U 端窗口标量界（局域导数版）的 final-slab 孪生（`_P6GWF`）
-
-GUARDWIRE G2b `hseedG` 的 repair target 第 3 项：SEEDCL2
-`windowScal_of_pickedTop_local_C11SC2`（+ `deriv_of_hgood_slab_Cg_C11SC2`、
-`ObservedHistory.scalar_le_two_mul_of_localDeriv_C11SC2`）→ final slab 形
-（flow = `(K.finalSlab h).restrictIncoming le_rfl h le_rfl`，`time last < s ≤ v < horizon`，点在
-`K.stage last`）。hgood 的 stage 桥由 `stageMetric_castSucc_apply` + `activeStage_eq_castSucc` 换成
-`activeStage_eq_last_of_time_last_le` + `stageMetric_last_restrict_P6HF`
-（= `stageMetric_last_of_lt` + 定义等；ANCHOR5 final 文件已用的两条），点对齐用 P6HF 的
-`edist_stage_eq_last_P6HF` / `scalar_stage_eq_last_P6HF`。
-
-* `scalar_le_two_mul_of_localDeriv_final_P6GWF`：worldline ceiling ODE，
-  `(H.event j).incoming.equation` → restrict final slab `equation`（定义域 `Ico (time last) horizon`），
-  证明体逐字。
-* `deriv_of_stage_last_P6GWF` / `deriv_of_hgood_final_P6GWF`：hgood 时间分量
-  （`HasSpatialCanonicalTimeControl.2`）的 final 形；`τ < horizon` 直接是 final slab 的上端。
-* `windowScal_of_pickedTop_local_final_P6GWF`（主定理）：证明体逐字；梯度核 =
-  `RetainedCoreHistory.gradient_of_hgood_final_P6HF`（树内已有），局部传播
-  `scalar_le_on_ball_of_gradient_bound_P6L` 对 flow 通用。
-
-无额外前提；无 `DerivativeBoundBefore` / `qcan` / hstop / Hamilton–Ivey（与 SEEDCL2 同一防循环证书）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- **worldline ceiling ODE（final slab，`_P6GWF`，PROVED）**：SEEDCL2
-`scalar_le_two_mul_of_localDeriv_C11SC2` 的 final 孪生。`[s, v] ⊆ [time last, horizon)`、点 `y` 不动；
-导数只在 `M < R(r, y)` 处要；`R(v, y) ≤ M`、`Ctime · M · (v − s) ≤ 1/2` ⇒ `[s, v]` 上 `R(·, y) ≤ 2M`。
-证明体逐字。 -/
 theorem scalar_le_two_mul_of_localDeriv_final_P6GWF (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {Ctime : ℝ≥0} {s v M : ℝ} (hM : 0 < M)
     (hs0 : K.time (Fin.last K.eventCount) ≤ s) (hsv : s ≤ v) (hv2 : v < K.horizon)
@@ -70,8 +42,6 @@ theorem scalar_le_two_mul_of_localDeriv_final_P6GWF (K : RetainedCoreHistory.{u}
         mul_le_mul_of_nonneg_left (by linarith [hr.1]) hCM
     _ ≤ 1 / 2 := hbud
 
-/-- 时间导数 `stageMetric m` → restrict final slab（`m = last`；`_P6GWF`，SEEDCL2 `deriv_of_stage_C11SC2` 的
-final 孪生）。 -/
 theorem deriv_of_stage_last_P6GWF (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : m = Fin.last K.eventCount) (v : ℝ) (Ctime : ℝ≥0)
@@ -86,9 +56,6 @@ theorem deriv_of_stage_last_P6GWF (K : RetainedCoreHistory.{u})
   simp only [K.stageMetric_last_restrict_P6HF h] at hd
   exact hd
 
-/-- **selection `hgood` ⇒ final slab 内时间导数界（`_P6GWF`，阈值 `Cg·R`，PROVED）**：SEEDCL2
-`deriv_of_hgood_slab_Cg_C11SC2` 的 final 孪生（`activeStage τ = last` ⇐ `time last < τ`；P6HF
-`witness_of_hgood_final_P6HF` 的同一桥，取 `HasSpatialCanonicalTimeControl` 的时间分量）。 -/
 theorem deriv_of_hgood_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
@@ -152,12 +119,6 @@ end RetainedCoreHistory
 
 section WindowScalLocalFinal
 
-/-- **U 端窗口标量界的局域导数版（final slab，`_P6GWF`，PROVED）**：SEEDCL2
-`windowScal_of_pickedTop_local_C11SC2` 的 final 孪生，结论逐字（`B_s(x, 1/√(Cq))` 上 `R(s, ·) ≤ Cq`，
-restrict final slab flow）。前提逐字：hgood（区域 `L/√R`、阈值 `Cg·R`）、`Cg·R ≤ Λq`、`Ctime′ Λ β ≤ 1/2`、
-`6Λ ≤ C`、`2Λ ≤ ρ² C`、`Lc + 2ρ/√(2Λ) ≤ L`、`R ≤ q`、`x` 处 anchor `R(v, x) ≤ Λq`、时间域
-（`time last < s ≤ v < horizon`）、first-exit 停止 `hGx`（`[s, v]` 上 `d_r(O, x) ≤ d_σ + Lc/√R`）。
-证明体逐字（导数核 / 梯度核换 final 孪生）。 -/
 theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon)
@@ -208,7 +169,6 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
   have hΛq : 0 < Λ * q := mul_pos hΛ hq
   have hQ0 : 0 < 2 * (Λ * q) := mul_pos (by norm_num) hΛq
   have hs2Λ : 0 < Real.sqrt (2 * Λ) := Real.sqrt_pos.2 (mul_pos (by norm_num) hΛ)
-  -- 半径：`2ρ/√(2Λq) ≤ 2ρ/(√(2Λ)√R)`
   have hsplit : Real.sqrt (2 * (Λ * q)) = Real.sqrt (2 * Λ) * Real.sqrt q := by
     rw [← mul_assoc, Real.sqrt_mul (mul_nonneg (by norm_num) hΛ.le)]
   have hradR : 2 * (ρ / Real.sqrt (2 * (Λ * q))) ≤
@@ -227,7 +187,6 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
   have hLcL : Lc / Real.sqrt R ≤ L / Real.sqrt R := by
     have : 0 ≤ 2 * (ρ / Real.sqrt (2 * (Λ * q))) := by positivity
     exact (le_add_of_nonneg_right this).trans hLcL'
-  -- (1) worldline ceiling：`[s, v]` 上 `R(·, x) ≤ 2Λq`
   have hqvs : q * (v - s) ≤ β := by
     have hvs : v - s ≤ β / q := by linarith only [hs1]
     have h' := mul_le_mul_of_nonneg_left hvs hq.le
@@ -245,7 +204,6 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
         _ ≤ 1 / 2 := hbud)
   have hxs : ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s x ≤ 2 * (Λ * q) :=
     hwl s ⟨le_rfl, hsv⟩
-  -- (2) 时刻 `s` 的局部传播（hgood 空间分量）
   let U : Set (K.stage (Fin.last K.eventCount)).Carrier := {w | riemannianEDistOf
     (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s)
       (seedTrace.point (Fin.last K.eventCount) h1 h2) w ≤
@@ -298,7 +256,6 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
             s).inner w ξ ξ)) := by simp only [mul_assoc]
       rw [hring]
       linarith only [hg, hterm]) hxs hw0
-  -- (3) `1/√(Cq) ≤ ρ/√(2Λq)` 且 `6Λq ≤ Cq`
   have hC0 : 0 < C := by linarith only [hΛ, hΛC]
   have hCq : 0 < C * q := mul_pos hC0 hq
   have hℓ : 1 / Real.sqrt (C * q) ≤ ρ / Real.sqrt (2 * (Λ * q)) := by
@@ -320,14 +277,4 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
 
 end WindowScalLocalFinal
 
-/-- consumer（G3，`_P6GWF`）：final worldline ceiling 在零长度窗口（`s = v`）的实例——`hloc` 空真，
-`R(v, y) ≤ M` ⇒ `R(v, y) ≤ 2M`。 -/
-example (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) {v M : ℝ}
-    (hM : 0 < M) (hv1 : K.time (Fin.last K.eventCount) ≤ v) (hv2 : v < K.horizon)
-    (y : (K.stage (Fin.last K.eventCount)).Carrier)
-    (hy : ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y ≤ M) :
-    ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y ≤ 2 * M :=
-  K.scalar_le_two_mul_of_localDeriv_final_P6GWF h (Ctime := 0) hM hv1 le_rfl hv2 y
-    (fun _ hr => absurd (hr.1.trans hr.2) (lt_irrefl v)) hy (by simp) v ⟨le_rfl, le_rfl⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

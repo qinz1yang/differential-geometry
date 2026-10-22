@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurject
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExitsBC7C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
 
-/-!
-# BCG07 F1, conjunct 1: the rim of the edge source lies in `X₁` (lane O-F1, G1)
-
-Boundary twin of EDP06's first clause (blueprint `master207B.tex`, B:7102–7108; closed lanes
-S-EDP-FDC `rim_localization_EFC`, C14-EDP-E `eventually_edp06_final_rim_circle_EDPE`, C14-FDCb
-`circle_ball_mem_X₁_FDC`). On the enhanced boundary chain `C` and ANY v2 BASES exit `Bs` of it:
-
-* (ELoc) `Bs.edge_localization`: a point `p ∈ X₂` has a revised edge centre `j` with
-  `d(q, j) < 100Δρ_j`, `|η_j| < 4.01Δ`, `t < 4.01Δ` (`q = p` in `W°`);
-* EDP04/(EH) `BoundaryGaf02ChainE.rim_region_BAUGD`: with `T(p) = 4Δ`, `3.9Δ < t < 4.1Δ`;
-* BCG7-COLLAR exit 3 `LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle_BC7C` on the SAME stored
-  family `S.family` (the LFR38 band `Δ/10 ≤ t ≤ 10Δ`, `|η_j| ≤ 10Δ`): a circle centre `a` with
-  `d(q, a) < 2ρ_a`, `‖η_a(q)‖ < 2(1 + γ)`;
-* GAF07 `Bs.circle_original_subset` (`2ρ_a ≤ 200ρ_a`, `2(1 + γ) ≤ 7/2`): `p ∈ X₁`.
-
-**`BoundaryGaf02ChainE.rim_mem_source_zero_OF1`**: `p ∈ X₂`, `T(p) = 4Δ` ⟹ `p ∈ X₁`.
-Numerical premises (parameters only): `3βc ≤ β 2 < 1`, `0 ≤ γ ≤ 3/4` (EDP06 side of register V4,
-`BoundaryRegisterV4.edp06_side_BC7C`, and LPA06's `γ`), `c₃ < 10⁻⁵`, `C_ρΛΔ < 10⁻⁶`
-(`rim_region_BAUGD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,8 +39,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **EDP06's first clause on the boundary: the rim of `X₂` lies in `X₁`.** A point `p` of the
-edge source `X₂` with `T(p) = 4Δ` lies in the circle source `X₁` of the SAME v2 BASES exit. -/
 theorem rim_mem_source_zero_OF1 (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ)
     (hγ34 : γ ≤ 3 / 4) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)

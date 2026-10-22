@@ -2,40 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862StripR_O79
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HU_O69
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862RegEvent_O77
 
-/-!
-# CH12-O79 G3a: `hUR_O79 : (U-R)` (`[FROZEN] CH12-O77 U-R`, verbatim)
-
-Statement = binder type of `frozen_UR_O77` (`build-logs/ch12/scratch/FrozenO77.lean`).
-No inline input beyond `hdec`, `hprof`: the region is produced by O77's `reg_of_outgoing_O77`
-(sectional clause + finite scalar bound + outgoing inclusions at the events of `(a, u]` ⇒ `Reg_O77`;
-its event clause is O77's incoming/outgoing adapter `regEvent_of_outgoing_O77`).
-Proof: `strip_R_O79` (O79 G1, closed from `Hp hdec hprof` by `seedStrip_big_O69`,
-`hscale_of_prof_S119`, `hrc_of_hdec_S118`) gives the new centre line `Z` on `[a − c r², a]` ending
-at `X(a)` with `|Rm|, R ≤ B/r²`, `sec ≥ −r⁻²` on `B_v(Z v, 20 r)` and the outgoing `20r`-ball
-inclusion at its events.  `reg_of_outgoing_O77` is applied to the WHOLE concatenated trace `X.concat Z` on
-`[ae, u]`: sec / finite scalar bound / outgoing inclusion on `[ae, a]` from the strip, on `[a, u]`
-from `Reg_O77 N hau X r` (its event clause carries the outgoing `r`-ball inclusion); no separate
-concatenation lemma for `Reg` is needed.  The new-strip scalar bound is the strip's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G3a**: the `(U-R)` producer (`[FROZEN] CH12-O77 U-R`), closed from `Hp hdec hprof`. -/
 theorem hUR_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hprof : Hp.parameters.modelAccuracy ≤ (hscale_of_prof_S119.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
@@ -118,4 +101,4 @@ theorem hUR_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [BackwardPointTrace.concat_point_of_le X Z _ _ _ (N.activeStage_mono hva)] at hq
     exact (hZr v hav hva q hq).2.1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

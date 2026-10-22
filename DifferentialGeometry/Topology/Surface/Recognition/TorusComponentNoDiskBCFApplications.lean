@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDiskBCF
 
-/-!
-# Consumer of the torus no-disk kernel (lane S-BCF03b)
-
-The torus `Bd = S¹ × S¹` (one component `Y = Bd`, `R_c = Bd`, no horizontal disk, `X₂ = ∅`): the
-partition of `Y` built by the family transport (one piece `Y`, projection `fst`) and the torus
-homeomorphism `Y ≃ₜ S¹ × S¹` feed `component_inter_source_eq_empty_of_torus_BCF`; the count `0`
-of FC40 is `diskCount_eq_zero_of_torus` on that partition.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology

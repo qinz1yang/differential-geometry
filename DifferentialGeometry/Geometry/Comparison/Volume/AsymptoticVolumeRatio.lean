@@ -31,11 +31,9 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-
 def ballVolume (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) : ℝ≥0∞ :=
   riemannianVolumeMeasure (I := I) (M := M) g
     {x : M | riemannianEDist I p x < ENNReal.ofReal r}
-
 
 def normalizedBallVolume (g : SmoothRiemannianMetric I M) (p : M)
     (R : Set.Ioi (0 : ℝ)) : ℝ≥0∞ :=
@@ -45,7 +43,6 @@ def normalizedBallVolume (g : SmoothRiemannianMetric I M) (p : M)
 
 def asymptoticVolumeRatio (g : SmoothRiemannianMetric I M) (p : M) : ℝ≥0∞ :=
   ⨅ R : Set.Ioi (0 : ℝ), normalizedBallVolume g p R
-
 
 theorem normalizedBallVolume_antitone [ConnectedSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -165,7 +162,6 @@ theorem ballVolume_le_euclidean [ConnectedSpace M] [CompleteSpace M]
     rw [modelVolume_zero n R hn]
   exact hupper.trans_eq hmodel
 
-
 theorem normalizedBallVolume_le_one [ConnectedSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -179,7 +175,6 @@ theorem normalizedBallVolume_le_one [ConnectedSpace M] [CompleteSpace M]
     ENNReal.ofReal_pos.mpr (mul_pos hω (pow_pos R.2 n))
   apply (ENNReal.div_le_iff hden.ne' ENNReal.ofReal_ne_top).2
   simpa only [one_mul] using ballVolume_le_euclidean g hEnorm p hRic R.2
-
 
 theorem asymptoticVolumeRatio_mem_Icc [ConnectedSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)

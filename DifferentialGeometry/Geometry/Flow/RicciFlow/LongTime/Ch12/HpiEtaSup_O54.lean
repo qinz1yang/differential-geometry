@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HpiEndS_O32
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -8,21 +7,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O54: η-sup copies of `hpi03_discrete_from_beta_O32` / `hpi03_discrete_from_endS_O32`
-(same statements and proofs, plus an output bound `∀ j, η j ≤ βη T` with `βη → 0`; the level
-index is `ν j := findGreatest (Th n ≤ 2 ^ j T) (j + n(T))`, `n(T) := findGreatest (Th n ≤ T) ⌊T⌋₊`).
-Needed by S101 HDd v4 (`∀ j, η j ≤ ε₀` for large slices). -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hpi03_discrete_from_beta_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (β : ℝ → ℝ)
     (hreq :
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ Tth : ℝ,
@@ -233,9 +227,8 @@ theorem hpi03_discrete_from_beta_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro h0 p hp
     exact ((hSj 0).2.1 h0 p hp).trans (congrFun hst0 p)
 
-
 theorem hpi03_discrete_from_endS_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
@@ -398,5 +391,4 @@ theorem hpi03_discrete_from_endS_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hTth (S.slices i).time hTpos hTth' g₁ hg₁
   exact ⟨f, E, η, ρ, ν, hη, h, fun h0 p hp => (heq_of_eq (hstart h0 p hp)).trans (hheq p)⟩
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

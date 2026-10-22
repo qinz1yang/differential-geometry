@@ -2,21 +2,11 @@ import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.Order.Compact
 
-/-!
-# CH12-O8, package P4a: openness from a local descent inequality (compact minimisation)
-
-If `f : X → V` is continuous on a compact closed ball `closedBall q ρ` and at every point
-`z` of the open ball with `f z ≠ w` there is a point `y` of the open ball with
-`‖f y - w‖ + κ d(z, y) < ‖f z - w‖`, then `w` has a preimage within `‖f q - w‖ / κ` of `q`,
-provided `‖f q - w‖ < κ ρ`.  (Minimise `‖f z - w‖ + κ d(z, q)` on the closed ball.)
-This replaces the Lyusternik iteration for the sharp `(1 - τ)` image bound in KL 83.1.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_preimage_of_local_descent_O8 {X V : Type*} [MetricSpace X]
     [NormedAddCommGroup V] {f : X → V} {q : X} {ρ κ : ℝ} {w : V}
@@ -59,4 +49,4 @@ theorem exists_preimage_of_local_descent_O8 {X V : Type*} [MetricSpace X]
   rw [dist_comm, le_div_iff₀ hκ, mul_comm]
   exact hdist
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

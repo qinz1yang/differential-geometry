@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Topology
 
 variable {X : Type*} [MetricSpace X]
 
-
 def busemannApprox (c : ℝ≥0 → X) (t : ℝ≥0) (x : X) : ℝ :=
   (t : ℝ) - dist x (c t)
 
@@ -31,7 +30,6 @@ private theorem ray_dist_of_le {c : ℝ≥0 → X} (hc : Isometry c)
   change (s : ℝ) ≤ t at hst
   rw [abs_of_nonpos (sub_nonpos.mpr hst), neg_sub]
 
-
 theorem busemannApprox_monotone {c : ℝ≥0 → X} (hc : Isometry c) (x : X) :
     Monotone (fun t => busemannApprox c t x) := by
   intro s t hst
@@ -39,7 +37,6 @@ theorem busemannApprox_monotone {c : ℝ≥0 → X} (hc : Isometry c) (x : X) :
   rw [ray_dist_of_le hc hst] at h
   dsimp only [busemannApprox]
   linarith
-
 
 theorem abs_busemannApprox_le {c : ℝ≥0 → X} (hc : Isometry c) (t : ℝ≥0) (x : X) :
     |busemannApprox c t x| ≤ dist x (c 0) := by
@@ -60,11 +57,9 @@ private theorem busemannApprox_bddAbove {c : ℝ≥0 → X} (hc : Isometry c) (x
   rintro _ ⟨t, rfl⟩
   exact (abs_le.mp (abs_busemannApprox_le hc t x)).2
 
-
 theorem busemannApprox_le_busemann {c : ℝ≥0 → X} (hc : Isometry c) (t : ℝ≥0) (x : X) :
     busemannApprox c t x ≤ busemann c x :=
   le_ciSup (busemannApprox_bddAbove hc x) t
-
 
 theorem tendsto_busemannApprox {c : ℝ≥0 → X} (hc : Isometry c) (x : X) :
     Tendsto (fun t => busemannApprox c t x) atTop (𝓝 (busemann c x)) :=
@@ -81,7 +76,6 @@ theorem lipschitzWith_busemannApprox (c : ℝ≥0 → X) (t : ℝ≥0) :
     ring
   rw [heq]
   exact (abs_dist_sub_le y x (c t)).trans_eq (dist_comm y x)
-
 
 theorem lipschitzWith_busemann {c : ℝ≥0 → X} (hc : Isometry c) :
     LipschitzWith 1 (busemann c) := by
@@ -105,7 +99,6 @@ theorem abs_busemann_le {c : ℝ≥0 → X} (hc : Isometry c) (x : X) :
     |busemann c x| ≤ dist x (c 0) :=
   le_of_tendsto (tendsto_busemannApprox hc x).abs
     (Filter.Eventually.of_forall fun t => abs_busemannApprox_le hc t x)
-
 
 theorem busemann_ray {c : ℝ≥0 → X} (hc : Isometry c) (s : ℝ≥0) :
     busemann c (c s) = (s : ℝ) := by

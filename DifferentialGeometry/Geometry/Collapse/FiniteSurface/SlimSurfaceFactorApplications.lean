@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorPro
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
 
-/-!
-# Consumers of the slim surface factor: LFR17 on the factor of the SAME model
-
-* `SlimSurfaceFactor.sphere_or_flat_torus`: the surface of a `SlimSurfaceFactor P` (`K ≥ 3`) is
-  diffeomorphic to the round `S²`, or to `ℝ²/ℤ²` with `κ` flat (LFR17,
-  `finiteSurface_sphere_or_flat_torus`, with the factor's own orientation and metric).
-* `slimChart_model_surface_threshold`: LFR20 item 3 in full, threshold form — every slim chart
-  has a product model `P` with the comparison clauses of `slimChart_model_comparison_threshold`
-  (tolerance `ε` and buffer `R` fixed before `β₀`) and a surface factor `Q : SlimSurfaceFactor P`
-  whose surface is `S²` or a flat `T²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Integral.Measure
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -55,7 +43,6 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-/-- **LFR17 on the surface factor of a slim product model.** -/
 theorem SlimSurfaceFactor.sphere_or_flat_torus {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : IsMetricNorm g} {Δ σ : ℝ} {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β} {c : SlimChart g hEnorm Δ σ α}
@@ -70,9 +57,6 @@ theorem SlimSurfaceFactor.sphere_or_flat_torus {g : SmoothRiemannianMetric 𝓘(
 
 end Deterministic
 
-/-- **LFR20 item 3 in full, threshold form.** The comparison tolerance `ε` and the buffer radius
-`R` are fixed before `β₀`; the model has the comparison clauses for its own `j` and its compact
-factor is a smooth surface (`SlimSurfaceFactor`) diffeomorphic to `S²` or to a flat `T²`. -/
 theorem slimChart_model_surface_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) (R : ℝ) :

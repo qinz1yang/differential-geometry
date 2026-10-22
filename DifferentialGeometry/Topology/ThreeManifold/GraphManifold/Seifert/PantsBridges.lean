@@ -2,36 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFo
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-!
-# Bipolar bridges between the cusp families of the pants map
-
-Packet K16f, tier 2 (definitions and algebra). In real coordinates `z = x + iy` of the upper
-half-plane, `heightOne x y = y / (4 |z|²)` is the height of the cusp `0` (the imaginary part of
-`-1/(4z)`, whose real part is `holeX x y`), `heightOne (1/2 - x) y` that of the cusp `1/2`, and
-`y` that of the cusp `∞`; `holeInvRe`, `holeInvIm` invert `z ↦ -1/(4z)`. The radial profiles
-`bridgeSigma t = 1/2 + 2/(1 + 4t²)` (holes) and `bridgeRho t = 4 - 2/(1 + 4t²)` (outer end)
-satisfy `bridgeRho y = 3/2 + bridgeSigma (1/(4y))` and `bridgeSigma t + bridgeSigma (1/(4t)) = 3`.
-
-The bridge `bridgeZero` is the point `u` with `|u| = bridgeRho y` and
-`|u - 3/2| = bridgeSigma (heightOne x y)`, of imaginary part of the sign of `x`: since
-`3/2 - bridgeRho y + bridgeSigma (heightOne x y) = x² bridgeP0 x y` with `bridgeP0 > 0`
-(`bridge_identity_zero`), its imaginary part is `x √(bridgeQ0 x y)` with `bridgeQ0 > 0`
-explicit, so it is given by an explicit smooth formula. Likewise `bridgeTwo` is the point with
-`|u ∓ 3/2| = bridgeSigma (heightOne x y), bridgeSigma (heightOne (1/2 - x) y)`, of imaginary
-part `wallTwo x y √(bridgeQ2 x y)` (`bridge_identity_two`), `wallTwo` the side function of the
-semicircle wall. `angleZero`, `angleZeroHole` and `angleTwoHole` are the arguments of
-`bridgeZero`, `bridgeZero - 3/2` and `bridgeTwo - 3/2`, written with `arctan`; the derivative of
-such an angle along a line on which the modulus is constant is computed in
-`hasDerivAt_arctan_div` and `arctan_div_deriv_eq`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def bridgeSigma (t : ℝ) : ℝ := 1 / 2 + 2 / (1 + 4 * t ^ 2)
 
@@ -268,4 +245,4 @@ theorem arctan_div_deriv_eq {R I : ℝ → ℝ} {R' I' t K : ℝ} (hR : HasDeriv
   rw [div_eq_div_iff hpos hI0]
   linear_combination (R t / 2) * h0
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

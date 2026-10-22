@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -163,7 +163,7 @@ theorem lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior
   exact halpha.congr_of_eventuallyEq
     (heqOn.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hs))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -172,7 +172,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -339,7 +339,7 @@ theorem lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior
     exact ((extChartAt I (p i)).left_inv hqsrc).symm
   exact halpha.congr_of_eventuallyEq
     (heqOn.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hs))
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 

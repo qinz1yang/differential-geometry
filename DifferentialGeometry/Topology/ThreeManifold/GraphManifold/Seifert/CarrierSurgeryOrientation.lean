@@ -3,20 +3,13 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
-/-!+# Gluing orientations along actual smooth quotient patches
-
-Actual partial diffeomorphisms transport the given patch orientations to their open targets.
-Compatibility of the actual transition differentials makes these local orientations agree.
-Their smooth gluing orients the covered manifold, preserving every original patch orientation.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Differential
 
@@ -191,4 +184,4 @@ theorem exists_carrierSurgeryOrientation_of_openCover
 
 end Gluing
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

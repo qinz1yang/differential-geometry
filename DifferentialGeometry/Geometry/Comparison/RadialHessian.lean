@@ -141,7 +141,6 @@ private theorem intrinsicJacobi_endpoint_deriv_le
   rw [halg] at hmono
   exact hbound'.trans hmono
 
-
 private theorem branchHess_perp_le_of_minimizing
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)

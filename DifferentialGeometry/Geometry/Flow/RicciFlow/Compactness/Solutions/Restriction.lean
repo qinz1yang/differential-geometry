@@ -10,7 +10,7 @@ universe u uE uH
 namespace DifferentialGeometry.CheegerGromovCompactness.PointedFlowData
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

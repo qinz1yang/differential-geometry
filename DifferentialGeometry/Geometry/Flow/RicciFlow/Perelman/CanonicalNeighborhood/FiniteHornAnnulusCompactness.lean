@@ -5,9 +5,9 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
@@ -93,4 +93,4 @@ theorem finiteHorn_exists_isCompact_closedBall_endpoint (g : SmoothRiemannianMet
   exact ⟨(x : UniformSpace.Completion W), ⟨x, hball x hxend, rfl⟩,
     hx.trans_le (min_le_left _ _)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

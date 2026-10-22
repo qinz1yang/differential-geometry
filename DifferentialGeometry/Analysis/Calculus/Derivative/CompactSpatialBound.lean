@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 import Mathlib.Topology.Compactness.Compact
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.Calculus

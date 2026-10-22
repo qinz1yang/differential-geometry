@@ -1,25 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreBaseWithBoundaryExcision
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreBaseWithBoundaryExcision
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRestriction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-
-/-!
-A chosen saturated regular tube and its actual excision retain the old component indices.
-Embedding lifts give the punctured selected fibration; retained patches give all other fibres.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (i : Fin G.components.count)
@@ -258,4 +252,4 @@ theorem exists_rawFibreComponents :
         (G.rawFibrePreimagePiece K ι hι j) (hc j) }
   exact ⟨D, ⟨hF⟩, rfl, fun j x => Iff.rfl⟩
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

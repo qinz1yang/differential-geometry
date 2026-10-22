@@ -9,7 +9,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -87,7 +87,6 @@ theorem continuousOn_lVelocity_family
   exact heq_of_eq (by
     simpa only [lVelocity, hzero, zero_add] using hsplit.symm)
 
-
 variable [FiniteDimensional ℝ E] [T2Space M]
 
 theorem continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
@@ -144,7 +143,7 @@ theorem continuousOn_lRegularizedAction_family_of_contMDiffOn_one
     S hS T hVopen hKopen halpha hslab hcarrier
   exact intervalIntegral.continuousOn_integral_of_continuousOn_prod hVopen hlag
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -153,7 +152,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -202,7 +201,7 @@ theorem exists_open_endpoint_family_of_lRegularizedAction_lt
   · intro y hy
     exact (hUsub hy).1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -212,7 +211,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -280,4 +279,4 @@ theorem exists_open_two_endpoint_family_of_lRegularizedAction_lt
   · intro x hx y hy
     exact (hmem x hx y hy).1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

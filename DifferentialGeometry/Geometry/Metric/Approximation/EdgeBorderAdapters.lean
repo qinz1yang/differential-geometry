@@ -3,33 +3,12 @@ import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtensio
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCoarseBorder
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-/-!
-# Edge border producer: adapters for LFR29–LFR32
-
-Blueprint 207A, `sec:collapse-edge-border-producer` (A:27499–27768). The metric kernels of these rows are
-already in the tree; this module states them in the rows' own form.
-
-* LFR29 (`lem:collapse-half-plane-four-point-obstruction`, A:27551): `not_four_half_plane_border_directions`,
-  the four named points, from `WithLp.not_approximate_orthogonal_cross_in_half_plane`.
-* LFR30 (`lem:collapse-composite-edge-chart`, A:27579), last assertion: `exists_endpoint_extension_strict`, the
-  SAME point function into `[0, max C (200Δ + s)]` is a KL `4s`-map with length `> 200Δ`
-  (from `enlargeIntervalTarget`; the row's `s < 1/8` is relaxed to `s < 1/4`). (LFR30.1) is
-  `stripMap_estimates`/`product_factor_composition_estimates`, (LFR30.2) is `exists_strip_border_lift`.
-* LFR31 (`lem:collapse-edge-rescale-recenter`, A:27627) in physical units:
-  `isEdgePoint_of_physical_lipschitz_scale` (the kernel `isEdgePoint_of_lipschitz_scale` has `ρ p = 1`).
-* LFR32 (`thm:collapse-edge-coarse-border-producer`, A:27695) in physical units:
-  `coarse_border_of_physical_lipschitz_scale`; the weak set uses every point's OWN physical scale
-  `d / ρ(x)` and the chart lives in `d_p = d / ρ(p)`, exactly as in the row.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- LFR29, verbatim: no four points of the closed upper half-plane form an approximate orthogonal
-cross of unit vectors (all four cross distances tested). -/
 theorem not_four_half_plane_border_directions {q₁p q₁m q₂p q₂m : WithLp 2 (ℝ × ℝ)} {e : ℝ}
     (he : 0 ≤ e) (hesmall : e ≤ 1 / 1000)
     (h₁p : 0 ≤ q₁p.snd) (h₁m : 0 ≤ q₁m.snd) (h₂p : 0 ≤ q₂p.snd) (h₂m : 0 ≤ q₂m.snd)
@@ -53,9 +32,6 @@ namespace KleinerLottApprox
 
 variable {Y : Type*} [MetricSpace Y] {q : Y} {C s Δ : ℝ}
 
-/-- LFR30, last assertion: if `C ≥ 200Δ` and `0 < s < 1/4`, the SAME point function `G`, regarded as
-taking values in `[0, max C (200Δ + s)]`, is a KL `4s`-approximation whose target has length strictly
-greater than `200Δ`. -/
 theorem exists_endpoint_extension_strict (hC : 0 ≤ C)
     (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
     (hlength : 200 * Δ ≤ C) (hs : s < 1 / 4) :
@@ -74,9 +50,6 @@ end KleinerLottApprox
 universe u v
 variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
 
-/-- LFR31 in physical units. The strong maps at `p` live in `d_p = d / ρ(p)`; a point `a` with
-`d(a,p) ≤ 101 Δ ρ(p)` whose residual image is `2b`-close to the residual basepoint is a weak edge
-point in its OWN normalization `d / ρ(a)`, with endpoint length `> 200Δ`. -/
 theorem isEdgePoint_of_physical_lipschitz_scale {p a : X} {q : Y}
     {Δ C β σ β' σ' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x)
@@ -109,9 +82,6 @@ theorem isEdgePoint_of_physical_lipschitz_scale {p a : X} {q : Y}
   rw [heq] at h
   exact h
 
-/-- LFR32 in physical units: for a strong edge point `p` (maps in `d_p = d / ρ(p)`), the actual composite
-`Q_p = stripMap F G` and the closure of the weak edge set `E'` (each point at its own scale `d / ρ(x)`)
-satisfy every clause of the coarse-border hypothesis LFR25.1, with all distances in `d_p`. -/
 theorem coarse_border_of_physical_lipschitz_scale {p : X} {q : Y} {C b s : ℝ} {hC : 0 ≤ C}
     {Δ τ b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x)
@@ -153,4 +123,4 @@ theorem coarse_border_of_physical_lipschitz_scale {p : X} {q : Y} {C b s : ℝ} 
   rw [hE] at h
   exact h
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

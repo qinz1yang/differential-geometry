@@ -5,6 +5,7 @@ import DifferentialGeometry.Tensor.SlotAlgebra
 import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.CurvatureAction
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

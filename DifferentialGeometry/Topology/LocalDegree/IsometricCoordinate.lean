@@ -9,7 +9,6 @@ namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-
 theorem IsolatingRadius.isometry_conjugate (A : E ≃ₗᵢ[ℝ] F)
     {f : F → F} {x : E} {R : ℝ} (h : IsolatingRadius f (A x) R) :
     IsolatingRadius (fun y => A.symm (f (A y))) x R where

@@ -4,50 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonList
 import DifferentialGeometry.Geometry.Fibration.ActualSlimComparisonList
 
-/-!
-# FC23 items 1–2 for the projected analogues (edge base EGP04, slim base SGP03)
-
-Blueprint `master207B.tex`, FC23 (B:1505–1508): "For each local model used in FC07 OR ITS
-PROJECTED ANALOGUES, produce a FINITE collection of constant affine comparisons on the same
-buffered source domain." The projected analogues are the edge base (EGP, `D_i = B(i, 20ΔR_i)`,
-EGP04 B:4943–5040) and the slim base (SGP, `D_i = B(i, .95LR_i)`, `L = 10⁶Δ`, SGP03 B:4483–4560).
-
-Item 1 at these bases is the accepted comparison-list rows: `egp02_row` (EGP02: count of the edge
-and slim lists, ratios, `d(i, j)`, `D_i ⊆` chart balls with smooth coordinates, zero clauses) and
-`sgp01_row` (SGP01: the slim list, ratios, `d(i, j) < 2LR_i`, zero clauses). Items 3–4 are EGP03 /
-EGP04 and SGP02 / SGP03 (accepted). This module restates item 2 — the test configurations used in
-the accepted EGP04 / SGP03 proofs (same lifts, same lengths, same original domains), with the
-common direction in the form `ScaledGeodesicReaches_RFC`:
-
-* `fc23_edgebase_lift_RFC`: at the edge base `i`, `x ∈ D_i`, sign `a`: the reference raw-offset lift
-  of length `400ΔR_i` (gain `400Δa` up to `2b`), its original edge test domains (near
-  `B(i, 100ΔR_i)`, far `B(i, 1000ΔR_i)`, separation `100ΔR_i`) and the (ER) ball `B(i, 600ΔR_i)`.
-* `fc23_edgebase_edge_tests_RFC` (`j ∈ J_e`, FC19 route): the same endpoint also in `j`'s original
-  edge test domains.
-* `fc23_edgebase_slim_tests_RFC` (`j ∈ J_s`, FC22 route, B:5019–5033): the slim chart's own lift of
-  length `10LR_j`, its original slim test domains, the short point `z` at `t = 200ΔR_i` on the SAME
-  segment in `B(i, 220ΔR_i)` (edge far ball and (ER) ball), `100ΔR_i < t < ℓ₀ = (10L − 3β₁)R_j`.
-* `fc23_edgebase_zero_tests_RFC` (zero block): the reference lift of length `400ΔR_i` with sign
-  `a₀` and LC73's test domain at scale `ρ(x)`: `ρ(x) < d(x, y) < ζ⁻¹ρ(x)`.
-* `fc23_slimbase_lift_RFC`: at the slim base `i`, `x ∈ D_i`, sign `a`: the reference lift of length
-  `10LR_i` (SGP03's `sgp03_reference_lift_SGP2`), the original slim test domains at `i` and the
-  (RA) ball `B(i, 30LR_i)`.
-* `fc23_slimbase_slim_tests_RFC` (`j ∈ J_i`, FC19 route): the same endpoint in `j`'s original slim
-  test domains.
-* `fc23_slimbase_zero_tests_RFC`: LC73's test domain at scale `ρ(x)` for the same lift.
-* ROWS `fc23_items12_edgebase_RFC` (on `LocalChartPackets`: every listed edge chart of EGP02's list
-  and every slim chart meeting `D_i`, list bounds from `egp02_row`) and `fc23_items12_slimbase_RFC`
-  (on `LocalChartPacketsR`: every chart of SGP01's list, list bounds from `sgp01_row`).
-* Consumer `fc23_edgebase_slim_short_long_RFC` (FC22's `0 < t < ℓ₀ ≤ ℓ` at the edge base).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -69,10 +32,6 @@ section EdgeBase
 
 variable {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **FC23 item 2 at the edge base: the reference lift** (EGP04 B:4975–4985). At `x ∈ D_i =
-B(i, 20Δρ(i))` and a sign `a`, the lift `y` of `(u_i(x) + 400Δa, v_i(x))` through the reference
-edge splitting, a `g`-unit `w₀` reaching it, the gain, the length, and the original edge test
-domains of `i` and the (ER) ball. -/
 theorem fc23_edgebase_lift_RFC (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     (hΔ : 1 ≤ Δ) (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ F.centres) {x : X}
     (hx : x ∈ ball i (20 * Δ * ρ i)) {a : ℝ} (ha : a = 1 ∨ a = -1) :
@@ -132,9 +91,6 @@ theorem fc23_edgebase_lift_RFC (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b
   exact ⟨y, w₀, hw₀, hgy, hyu, hd1, hd2, hyi, mem_ball.mpr (by linarith),
     mem_ball.mpr (by linarith), hsep, mem_ball.mpr (by linarith), mem_ball.mpr (by linarith)⟩
 
-/-- **FC23 item 2 at the edge base, edge chart `j ∈ J_e`** (FC19 route, EGP04 B:4975–4993): with
-EGP02's list bounds (`.99 < ρ(j)/ρ(i) < 1.01`, `d(i, j) < 36Δρ(i)`, `D_i ⊆ B(j, 57Δρ(j))`), the
-reference lift is a COMMON endpoint of both original edge tests. -/
 theorem fc23_edgebase_edge_tests_RFC
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     (hΔ : 1 ≤ Δ) (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i j : X} (hi : i ∈ F.centres)
@@ -178,11 +134,6 @@ theorem fc23_edgebase_edge_tests_RFC
   · have h' := mul_lt_mul_of_pos_left hρji hΔ0
     nlinarith
 
-/-- **FC23 item 2 at the edge base, slim chart `j ∈ J_s`** (FC22 route, EGP04 B:5019–5033): the
-slim chart's OWN lift of length `10Lρ(j)` (`L = 10⁶Δ`; gain `10L` up to `2β₁`), its original slim
-test domains (near `B(j, Lρ(j))`, far `B(j, (L/σ_s)ρ(j))`, separation `Lρ(j)`), and on the SAME
-minimizing segment the short point `z` at `t = 200Δρ(i)` with `z ∈ B(i, 220Δρ(i))` (the reference
-edge test's far ball and the (ER) ball), `100Δρ(i) < t < ℓ₀ = (10L − 3β₁)ρ(j) ≤ d(x, y)`. -/
 theorem fc23_edgebase_slim_tests_RFC {Λ : ℝ} {σs : ℝ} {K : ℕ}
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (hβL : β 1 ≤ 1 / (1000 * (10 ^ 6 * Δ))) (hσs0 : 0 < σs) (hσs12 : σs ≤ 1 / 12) {i j : X}
@@ -256,10 +207,6 @@ theorem fc23_edgebase_slim_tests_RFC {Λ : ℝ} {σs : ℝ} {K : ℕ}
   refine ⟨y, w₀, hw₀, hgy, hlift, hD1, hD2, hxL, hyL, by nlinarith,
     mem_ball.mpr (by linarith), by linarith, ht, z, hxz, hzy, hzi, hgz⟩
 
-/-- **FC23 item 2 at the edge base, zero block** (EGP04's zero block): the reference lift of
-length `400Δρ(i)` with sign `a₀` (`fc23_edgebase_lift_RFC`) also lies in LC73's original radial
-test domain at the scale `ρ(x)` of the point: `ρ(x) < d(x, y) < ζ⁻¹ρ(x)` (for `.99ρ(i) < ρ(x) <
-1.01ρ(i)` and `0 < ζ ≤ 1/(1000·10⁶Δ)`). -/
 theorem fc23_edgebase_zero_tests_RFC
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {ζ : ℝ}
     (hΔ : 1 ≤ Δ) (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) (hζ0 : 0 < ζ)
@@ -296,8 +243,6 @@ theorem fc23_edgebase_zero_tests_RFC
       mul_le_mul hζinv hρx1.le (by positivity) (by positivity)
     nlinarith
 
-/-- **Consumer: FC22's length data at the edge base** (slim charts): `0 < t < ℓ₀ ≤ ℓ` with
-`t = 200Δρ(i)`, `ℓ₀ = (10L − 3β₁)ρ(j)`, `ℓ = d(x, y)` (B:1527 "Require `ℓ₀ > t`"). -/
 theorem fc23_edgebase_slim_short_long_RFC {Λ : ℝ} {σs : ℝ} {K : ℕ}
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (hβL : β 1 ≤ 1 / (1000 * (10 ^ 6 * Δ))) (hσs0 : 0 < σs) (hσs12 : σs ≤ 1 / 12) {i j : X}
@@ -316,11 +261,6 @@ section SlimBase
 
 variable {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
 
-/-- **FC23 item 2 at the slim base: the reference lift** (SGP03 B:4523–4531, `L = 10⁶Δ`). At
-`x ∈ D_i = B(i, .95Lρ(i))` and a sign `a`, SGP03's reference lift `y` of `(u_i(x) + 10La, v_i(x))`
-(`sgp03_reference_lift_SGP2`), a `g`-unit `w₀` reaching it, the original slim test domains of `i`
-(near `B(i, Lρ(i))`, far `B(i, (L/σ_s)ρ(i))`, separation `Lρ(i)`) and the (RA) ball
-`B(i, 30Lρ(i))`. -/
 theorem fc23_slimbase_lift_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100))
     (hσs : 0 < σs) (hσs24 : σs * 24 ≤ 1) {i : X} (hi : i ∈ S.centres) {x : X}
@@ -366,9 +306,6 @@ theorem fc23_slimbase_lift_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {
     ball_subset_ball (mul_mul_le_mul_mul_SGP2 (by norm_num) hLpos.le hri.le) hxi,
     ball_subset_ball (mul_mul_le_mul_mul_SGP2 (by norm_num) hLpos.le hri.le) hy21⟩
 
-/-- **FC23 item 2 at the slim base, slim chart `j ∈ J_i`** (FC19 route, SGP03 B:4525–4535): with
-SGP01's list bounds (`.99 < ρ(j)/ρ(i) < 1.01`, `d(i, j) < 2Lρ(i)`) and `x ∈ B(j, Lρ(j))`, the
-reference lift is a COMMON endpoint of both original slim tests. -/
 theorem fc23_slimbase_slim_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100))
     (hσs : 0 < σs) (hσs24 : σs * 24 ≤ 1) {i j : X} (hi : i ∈ S.centres)
@@ -414,9 +351,6 @@ theorem fc23_slimbase_slim_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σ
     exact sgp03_num_far_SGP2 hL6 hδ1 hri hji.le hr1
   exact ⟨y, w₀, hw₀, hgy, hdxy, hay, hxLi, hyLi, hxyi, hxLj, hyLj, hxyj, hx30, hy30⟩
 
-/-- **FC23 item 2 at the slim base, zero block** (SGP03 B:4549–4556): the reference lift with sign
-`a₀` lies in LC73's original radial test domain at the scale `ρ(x)`:
-`ρ(x) < d(x, y) < ζ⁻¹ρ(x)` (for `.99ρ(i) < ρ(x) < 1.01ρ(i)`, `0 < ζ < 1/(100L)`). -/
 theorem fc23_slimbase_zero_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ ζ : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100))
     (hσs : 0 < σs) (hσs24 : σs * 24 ≤ 1) (hζ : 0 < ζ) (hζL : ζ < 1 / (100 * (1000000 * Δ)))
@@ -451,40 +385,31 @@ section Rows
 variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_RFC23P
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_RFC23P
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_RFC23P
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNR_RFC23P
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCR_RFC23P
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC23 item 2 at the edge base** (projected analogue, EGP04's base `D_i = B(i, 20Δρ(i))`) on
-`LocalChartPackets`: for every listed edge chart `j` of EGP02's list, every `x ∈ D_i` and sign `a`,
-the FC19-route configuration; for every slim chart whose support meets `D_i` and every `x ∈ D_i`,
-the FC22-route configuration (item 1 = `egp02_row`). -/
 theorem fc23_items12_edgebase_RFC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -523,9 +448,6 @@ theorem fc23_items12_edgebase_RFC
     have hxj : x ∈ ball j (92 / 100 * (10 ^ 6 * Δ) * ρ j) := by rw [h106]; exact hsub hx
     exact fc23_edgebase_slim_tests_RFC P.toLocalChartFamily hΔ hβL hσs0 hσs12 hj hs1 hx hxj
 
-/-- **FC23 item 2 at the slim base** (projected analogue, SGP03's base `D_i = B(i, .95Lρ(i))`) on
-`LocalChartPacketsR`: for every chart `j` of SGP01's list, every `x ∈ D_i ∩ B(j, Lρ(j))` and sign
-`a`, the FC19-route configuration (item 1 = `sgp01_row`). -/
 theorem fc23_items12_slimbase_RFC
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)

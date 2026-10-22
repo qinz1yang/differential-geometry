@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -75,7 +75,7 @@ def InitialIdentification.toFiniteSurgeryHistory
     {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
     (A : InitialIdentification P g H) (hn : 0 < H.eventCount)
     (bridge : (i : Fin H.eventCount) →
-      DifferentialGeometry.PDE.RicciFlow.Surgery.MetricCutCapEvent
+      DifferentialGeometry.RicciFlow.Surgery.MetricCutCapEvent
         (H.stage i.castSucc).toClosedOrientedManifold
         (H.stage i.succ).toClosedOrientedManifold
         (H.time i.castSucc) (H.time i.succ))
@@ -117,4 +117,4 @@ theorem exists_poincare_controlled_extinction_of_observedHistory
       (H.event i).transition (hc i) (hctrl i)
   · exact ⟨rfl, hempty⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

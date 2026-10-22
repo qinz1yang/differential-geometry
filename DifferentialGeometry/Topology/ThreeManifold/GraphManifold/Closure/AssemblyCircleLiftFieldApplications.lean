@@ -1,26 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleLiftField
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
-/-!
-# Consumer of D2S1 input (a2): the lift field of an edge circle piece
-
-The fields `proj_smooth`, `proj_submersion` and `boundary_submersion` of an `EdgeCirclePiece`
-(`Closure/AssemblyCertificateParts.lean`) are exactly the hypotheses of
-`exists_circleLiftField_of_boundary_submersion`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold GC.Endpoint
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The rotation lifts to a boundary-tangent smooth field on every edge circle piece. -/
 theorem exists_circleLiftField_of_edgeCirclePiece {W : CompactCarrier.{u}}
     (P : EdgeCirclePiece W) :
     ∃ X : (q : P.piece.Piece) → TangentSpace (𝓡∂ 3) q,
@@ -34,4 +25,4 @@ theorem exists_circleLiftField_of_edgeCirclePiece {W : CompactCarrier.{u}}
   exists_circleLiftField_of_boundary_submersion P.proj P.proj_smooth P.proj_submersion
     P.boundary_submersion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

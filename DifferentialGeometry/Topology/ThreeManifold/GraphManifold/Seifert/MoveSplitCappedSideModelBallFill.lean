@@ -5,24 +5,6 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Embedding.Sphere
 
-/-!
-# Ball filling of a smooth shell in `ℝ³`
-
-Lane N2e (helper of N2d, route A′ of the side data). A partial diffeomorphism `F` of `ℝ³` defined
-near the unit sphere, whose image sphere `F '' S²` is the frontier of a bounded open connected set
-`U` with `F` sending the inside of the sphere into `U` and the outside away from `closure U`,
-extends near the sphere to a global diffeomorphism `G` of `ℝ³` carrying the unit ball onto `U`
-(`exists_ballFill_of_shell`).
-
-Proof: the smooth Schoenflies theorem `smooth_schoenflies_three` applied to `F ∘ coe` gives `Φ`
-with `Φ '' S² = F '' S²`; a bounded open connected set with frontier the unit sphere is the unit
-ball (`eq_ball_of_frontier_eq_sphere`), so `U = Φ '' ball`; the partial diffeomorphism
-`Φ⁻¹ ∘ F` preserves the sphere and its outside, so the sphere germ extension theorem
-`exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph_of_compl_ball`
-(Smale's isotopy on the sphere and a collar isotopy) gives a diffeomorphism `D` preserving the
-closed ball and equal to `Φ⁻¹ ∘ F` near the sphere; `G := Φ ∘ D`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +12,7 @@ open Set Function Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -167,4 +149,4 @@ theorem exists_ballFill_of_shell (F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ,
     rw [hDA hx]
     exact Φ.apply_symm_apply (F x)
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

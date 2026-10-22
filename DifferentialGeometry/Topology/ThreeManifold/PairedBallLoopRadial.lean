@@ -54,7 +54,6 @@ variable {V : Type v} {E : Type w}
   (hR : ∀ (v : {v // v ≠ endpoint s false}) (x : PuncturedFactor N endpoint chart v.val),
     loopPuncturedFactorHomeomorphSplit N endpoint chart s b hloop (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
-
 include hH in
 theorem loop_homeomorph_selected (x : PuncturedFactor N endpoint chart (endpoint s false)) :
     ∃ y : PuncturedFactor (loopFactor N endpoint s)
@@ -139,8 +138,6 @@ variable {V : Type v} {E : Type w}
         (loopPuncturedFactorHomeomorph N endpoint chart s hloop x).val))
   (hR : ∀ (v : {v // v ≠ endpoint s false}) (x : PuncturedFactor N endpoint chart v.val),
     loopPuncturedFactorHomeomorphSplit N endpoint chart s b hloop (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
-
-
 
 private theorem radialPoint_cast_sigma (e : E) (t : Bool) (v : V) (hv : endpoint e t = v)
     (z : sphere (0 : E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :

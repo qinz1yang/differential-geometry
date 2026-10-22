@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullCanonicalC12X
 
-/-!
-# Uniform core constant for the cap-window branch (C12X, S16F G2)
-
-`exists_capWindowPoint_nonNeck_spatialCanonicalWitness` (`Surgery/Topology/CapWindowCapWitness`)
-chooses the non-neck witness constant `Cs` after `P₀ g₀ Ctime Cgrad`, although its proof takes
-`Cs := Cw` from `exists_window_cap_spatialCanonicalWitness_of_standard_close` with
-`r = Dw + 1`, `Θ = max θcap (1/2)` only; the Hamilton–Ivey constant of `P₀ g₀` enters `ρmax`.
-
-`exists_capWindowCore_nonNeck_uniform_C12X` re-proves it with `∃ Cs` moved in front of
-`P₀ g₀ Ctime Cgrad` (the dependence on the window `Dw θcap` stays).  For a fixed core
-`(D₀, θ₀)` this is the uniform non-neck constant of design `out/CH12X-S16-uniform-design.md` §3.
-`exists_capWindowCore_stronglyCanonicalWhereFull_uniform_C12X` is the full-neck `Where` form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +7,12 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance s16f_capWindowCoreSigmaCompact (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -35,8 +21,6 @@ private local instance s16f_capWindowCoreSigmaCompact (D : ℝ) :
 
 namespace RetainedCoreHistory
 
-/-- `exists_capWindowPoint_nonNeck_spatialCanonicalWitness` with the witness constant `Cs`
-chosen before `P₀ g₀ Ctime Cgrad` (it depends on `ε Dw θcap` only). -/
 theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
     (Dw θcap : ℝ) (hDw : 0 < Dw) (hθcap : θcap < 1) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧
@@ -109,7 +93,6 @@ theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   have hθΘ : θcap ≤ Θ := le_max_left _ _
   have hxD' : ‖x.val‖ < D + 1 := by linarith only [hxD, hrD, hΛL]
-  -- Unpack existential witnesses directly and project the required conjunction fields.
   refine (hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θcap hqcan hθΘ
     hHI1 hHI2 k s Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD' hbirth1 haq).elim
     fun G hbridgeG => ?_
@@ -234,9 +217,6 @@ theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε
   rw [SpatialCanonicalWitness.domain_scaleMetric]
   exact W.isPreconnected_frontier_pushforwardOfInjectiveULift hΦ hinj hWr hcpt hWf
 
-/-- Full-neck `Where` form of the uniform core lemma: on `CapWindowPoint records k y t Dw θcap`
-the witness is not a neck, so the full strong clause is vacuous; `Cs` precedes `P₀ g₀ Ctime Cgrad`.
--/
 theorem exists_capWindowCore_stronglyCanonicalWhereFull_uniform_C12X {ε : ℝ} (hε : 0 < ε)
     (hε' : ε < 1 / 11) (Dw θcap : ℝ) (hDw : 0 < Dw) (hθcap : θcap < 1) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧
@@ -272,6 +252,6 @@ theorem exists_capWindowCore_stronglyCanonicalWhereFull_uniform_C12X {ε : ℝ} 
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

@@ -4,8 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 import DifferentialGeometry.Geometry.Comparison.UniformLiftedPacket
 
-/-! # CH12-CX7: geometric bindings of noncollapse and sharp strainer volume -/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,9 +15,9 @@ open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
   (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos)
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -33,7 +31,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- The Riemannian version of the finite-cover noncollapse argument. -/
 theorem dimH_gt_two_of_riemannian_noncollapse_CX7 (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -79,7 +76,6 @@ theorem dimH_gt_two_of_riemannian_noncollapse_CX7 (hdim : Module.finrank ℝ E =
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)] in
-/-- A growing curvature buffer supplies every fixed `sec ≥ -1` ball. -/
 theorem eventually_sectional_neg_one_CX7
     (g : ∀ i, SmoothRiemannianMetric I (X i)) {p : ∀ i, X i} {L : ℕ → ℝ}
     (hL : Tendsto L atTop atTop)
@@ -94,8 +90,6 @@ theorem eventually_sectional_neg_one_CX7
   have hp := pow_le_one₀ hinv0 hinv (n := 2)
   linarith
 
-/-- A nonnegative three-dimensional limit produces uniformly sized almost-Euclidean
-balls on the whole converging tail. No volume-convergence theorem is assumed. -/
 theorem eventually_almost_euclidean_ball_CX7 [∀ i, ProperSpace (X i)]
     (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
@@ -155,4 +149,4 @@ theorem eventually_almost_euclidean_ball_CX7 [∀ i, ProperSpace (X i)]
   have hh := (le_div_iff₀ (show 0 < 42 * K by positivity)).mp hsK
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -5,7 +5,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -34,4 +34,4 @@ theorem RampFamilyInput.exists_isSolutionOn_and_contMDiffOn_projection_slice
     CurveMap.space_slice_contMDiffOn (solFam c hs hr).projection (Icc a b)
       hsol_sol.smooth.1 a ⟨le_rfl, B.lt.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

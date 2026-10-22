@@ -40,7 +40,7 @@ theorem exists_radial_trimming_of_metric_segments {Y : Type v} [MetricSpace Y]
 
 end Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 instance BallCarrier.compactSpace {X : Type u} [MetricSpace X] [ProperSpace X]
     (p : X) (R : ℝ) : CompactSpace (BallCarrier p R) := by
@@ -153,4 +153,4 @@ theorem PointedGHConverges.tendsto_ghDist_closedBall_of_arbitrarily_short_curves
   h.tendsto_ghDist_closedBall_of_approximate_midpoints hR
     (Metric.approximate_midpoints_of_arbitrarily_short_curves hcurves)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

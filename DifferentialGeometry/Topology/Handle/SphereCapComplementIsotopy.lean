@@ -1,23 +1,6 @@
 import DifferentialGeometry.Topology.Handle.SphereNormalization
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
 
-/-!
-# Disk normalization on the 2-sphere away from a round cap
-
-Chapter-14 assembly, item L1 (lane ASM-L1), group G2, first half. On the unit sphere
-`S ⊆ ℝ³`, the closed round cap `{θ | a ≤ ⟪θ, p⟫}` around `p` is fixed while a smooth disk is moved
-onto another one: `exists_sphere_isotopy_eqOn_disk_off_cap`. The two disks are given as charts
-`α β : ℝ² ⇀ S` on a closed ball `closedBall 0 R`, both avoiding the cap, and of the same orientation
-in the stereographic chart from `p`. The isotopy is the identity on an open neighbourhood of the cap.
-
-Route: the stereographic projection from `p` (`stereoChart p`) maps the complement of the cap onto
-the open ball of squared radius `4 (1 + a) / (1 - a)` (`inner_stereoChart_symm`,
-`stereoChart_mem_ball_iff`), which is convex. The Euclidean disk isotopy of the tree
-(`exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radius`, compactly supported
-in that ball) is transported to the sphere through the chart
-(`PartialDiffeomorph.exists_isotopy_extension_of_isCompact`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +13,6 @@ namespace DifferentialGeometry.Topology.Handle
 local instance fact_finrank_three_ASML1 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-/-- The stereographic projection from `p`, as a smooth partial diffeomorphism of the unit sphere
-of `ℝ³` onto `ℝ²` (source: the complement of `p`; target: everything). -/
 def stereoChart (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     PartialDiffeomorph (𝓡 2) (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
       (EuclideanSpace ℝ (Fin 2)) ∞ where
@@ -72,7 +53,6 @@ theorem stereoChart_target (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     (stereoChart p).target = univ :=
   stereographic'_target p
 
-/-- The height of the inverse stereographic projection: `⟪c⁻¹ y, p⟫ = (‖y‖² - 4) / (‖y‖² + 4)`. -/
 theorem inner_stereoChart_symm (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (y : EuclideanSpace ℝ (Fin 2)) :
     ⟪((stereoChart p).symm y : EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ =
@@ -95,8 +75,6 @@ theorem inner_stereoChart_symm (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
   field_simp
   ring
 
-/-- The complement of the closed cap `{a ≤ ⟪θ, p⟫}` corresponds, under the stereographic
-projection from `p`, to the open ball of squared radius `4 (1 + a) / (1 - a)`. -/
 theorem inner_stereoChart_symm_lt_iff (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {a : ℝ}
     (ha : a < 1) {y : EuclideanSpace ℝ (Fin 2)} :
     ⟪((stereoChart p).symm y : EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ < a ↔
@@ -107,7 +85,6 @@ theorem inner_stereoChart_symm_lt_iff (p : sphere (0 : EuclideanSpace ℝ (Fin 3
   rw [div_lt_iff₀ hpos, lt_div_iff₀ h1a]
   constructor <;> intro h <;> nlinarith
 
-/-- The radius of the image ball of the cap complement. -/
 def capComplementRadius (a : ℝ) : ℝ := Real.sqrt (4 * (1 + a) / (1 - a))
 
 theorem mem_ball_capComplementRadius_iff {a : ℝ} (ha : -1 < a) (ha' : a < 1)
@@ -117,7 +94,6 @@ theorem mem_ball_capComplementRadius_iff {a : ℝ} (ha : -1 < a) (ha' : a < 1)
   have hq : 0 ≤ 4 * (1 + a) / (1 - a) := div_nonneg (by linarith) (by linarith)
   rw [mem_ball_zero_iff, capComplementRadius, Real.lt_sqrt (norm_nonneg y)]
 
-/-- A sphere point off the closed cap is a point of the chart source, sent into the image ball. -/
 theorem stereoChart_mem_ball_of_inner_lt (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {a : ℝ}
     (ha : -1 < a) (ha' : a < 1) {θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1}
     (hθ : ⟪(θ : EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ < a) :
@@ -144,10 +120,6 @@ theorem inner_lt_of_mem_ball (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {a 
     ⟪((stereoChart p).symm y : EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ < a :=
   (inner_stereoChart_symm_lt_iff p ha').mpr ((mem_ball_capComplementRadius_iff ha ha').mp hy)
 
-/-- **Disk normalization on the sphere off a round cap.** Two disk charts `α`, `β` of the unit
-sphere of `ℝ³`, both avoiding the closed cap `{a ≤ ⟪θ, p⟫}` on `closedBall 0 R` and of the same
-orientation in the stereographic chart from `p`, are related by the end map of a smooth isotopy of
-the sphere which starts at the identity and is the identity on an open neighbourhood of the cap. -/
 theorem exists_sphere_isotopy_eqOn_disk_off_cap (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {a : ℝ} (ha : -1 < a) (ha' : a < 1)
     (α β : PartialDiffeomorph (𝓡 2) (𝓡 2) (EuclideanSpace ℝ (Fin 2))

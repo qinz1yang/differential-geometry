@@ -16,7 +16,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

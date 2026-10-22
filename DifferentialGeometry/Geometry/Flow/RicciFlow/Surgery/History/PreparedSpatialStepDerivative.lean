@@ -1,30 +1,26 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CostDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+import DifferentialGeometry.Analysis.Integration.Integral.LowerBounded
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Algebra.BigOperators.WithTop
+import DifferentialGeometry.Topology.Order.InfimumAddition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import Mathlib.Analysis.Calculus.Deriv.Shift
-
-/-!
-S-CH11-FIX6 patched-at-path（astra `History/PreparedSpatialStepDerivative` 的 elaboration 修补；
-下游 `PreparedSpatialBirthBlockLookup` / `PreparedSpatialReserveTransport` /
-`PreparedSpatialOwnThresholdDerivatives` 有 `open private … from` 本路径）。陈述 / 证明思路逐字不变，
-只有 `J.toHistory.time` / `J.time` / `.horizon` 两种 head 的 `rw` 不匹配与依赖类型位的 `simpa`：
-(a) `event_samePresentation_of_prefix` 的 `simpa only [hi] using hE` → `rw [hi] at hE; exact hE`；
-(b) 3 处（`hTime`、`hEnd` 的 `cast` 情形前的 `rw`、`last` 情形的 `horizon_eq`）与 `cast` 情形的
-    `stageIndex_time` 前补 `change` 到 `.toHistory.time` / `.time` / `.horizon` 的对应形；
-(c) `hMetric` 里 `simpa only [hk, sub_add_cancel, hclock] using …`（simp 进不了 `stageMetric` 的依赖
-    index 位）→ `rw [hk] at hFull; simp only [sub_add_cancel] at hFull; simp only [hclock] at hNative;
-    exact hFull.trans hNative.symm`。
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal Topology Pointwise
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
@@ -32,7 +28,6 @@ open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
 open private retained_event_incoming_heq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 
-/-- The original prefix-event presentation proof, used here below the final-flow layer. -/
 private theorem event_samePresentation_of_prefix
     {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
     (hn : H.eventCount ≤ J.eventCount) (i : Fin H.eventCount) :
@@ -46,7 +41,6 @@ private theorem event_samePresentation_of_prefix
   rw [hi] at hE
   exact hE
 
-/-- A unit time translation preserves the one-sided derivative of an actual scalar germ. -/
 private theorem derivative_bound_of_translated_germ
     {f g : ℝ → ℝ} {s c : ℝ} {Ctime : ℝ≥0}
     (h : f =ᶠ[𝓝 s] (fun u => g (u - c)))
@@ -65,7 +59,6 @@ private theorem derivative_bound_of_translated_germ
   rw [hd, h.eq_of_nhds]
   exact hg
 
-/-- Extract only the derivative certificate on an actual open stage interval. -/
 private theorem native_stage_derivative_bound
     {K : RetainedCoreHistory.{u}}
     {ε C1 C2 C1s C2s qcan qs τmin : ℝ} {Ctime Cgrad : ℝ≥0}
@@ -86,8 +79,6 @@ private theorem native_stage_derivative_bound
     simp only [ObservedHistory.stageMetric_castSucc_apply] at hR ⊢
     exact (hEst.1 i).1 x t ht hR
 
-/-- The old native class controls its entire actual tail in the new full history.
-The old full prefix is compared only on a genuine open scalar germ. -/
 theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -266,4 +257,4 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
       (s - L.shift) hTimeK hScalarK
     exact derivative_bound_of_translated_germ hGerm hBound
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

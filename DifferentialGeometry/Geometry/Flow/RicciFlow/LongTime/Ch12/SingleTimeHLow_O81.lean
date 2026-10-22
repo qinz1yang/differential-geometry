@@ -3,33 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleTimeCurv
 
 set_option autoImplicit false
 
-/-! # CH12-O81 G1 (part B): single-time `HLOW` (`hlow_single_O81`, [FROZEN] CH12-O81).
-
-Single-time copies of `image_volume_lower_S100` and `ball_image_volume_lower_S114`, then the
-`HLOW_S114` assembly at ONE map `q` at ONE time `s`: (a) `hUp_single_O81` + `hLow_single_O81` +
-`exists_curvatureRadius_real_S114` (real radius `r ∈ [c₀, √8]`); (b) `q '' B_H(y, r/2) ⊆ B(q y, r)`;
-(c) image volume `≥ (2/3)` model volume; (d) `exists_uniform_ball_volume_S114`; (e) `w := (2/3) v / 27`.
-The embedding of `q` on `B(base, 2/δ)` comes from `InjOn` + `ckErr` order 0 (`localDiffeo_single_O81`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Single
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {s δ : ℝ} {U : TopologicalSpace.Opens Hm.Carrier}
   {φ : Hm.Carrier → (postStage F.observation s).Carrier}
 
-/-- Single-time copy of `image_volume_lower_S100` (Jacobian factor `2/3`). -/
 theorem image_volume_lower_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
@@ -93,7 +84,7 @@ theorem image_volume_lower_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (
       (mul_le_mul_of_nonneg_right hδ' hnn).trans hlo
     change Hm.metric.inner x.val v v ≤ _
     nlinarith
-  have hle := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gp
+  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gp
     (Hm.metric.restrictOpen U) hSopen.measurableSet (by norm_num : (0 : ℝ) < 8 / 7) hcomp
   rw [hS2] at hle
   have hc : ENNReal.ofReal (2 / 3) * ENNReal.ofReal
@@ -116,7 +107,6 @@ theorem image_volume_lower_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (
     _ ≤ 1 * _ := mul_le_mul' hc le_rfl
     _ = _ := one_mul _
 
-/-- Single-time copy of `ball_image_volume_lower_S114`. -/
 theorem ball_image_volume_lower_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
@@ -170,9 +160,8 @@ theorem ball_image_volume_lower_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡
 
 end Single
 
-/-- **G1 ([FROZEN] CH12-O81).**  Single-time `HLOW`: one map `q` at one time `s`, accuracy `δ`. -/
 theorem hlow_single_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (R : ℝ) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (R : ℝ) :
     ∃ w : ℝ, 0 < w ∧ ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 10000 → R ≤ δ⁻¹ →
       ∀ (s : ℝ) (hs : 0 < s) (q : H.Carrier → (postStage F.observation s).Carrier),
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (2 * δ⁻¹)) →
@@ -220,4 +209,4 @@ theorem hlow_single_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
     _ ≤ ENNReal.ofReal (2 / 3) * _ :=
         mul_le_mul' le_rfl ((hvol y hy).trans (MeasureTheory.measure_mono hmono))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

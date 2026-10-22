@@ -1,22 +1,6 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.Separation.CompletelyRegular
 
-/-!
-# A globally smooth representative of a radial function near its band
-
-Blueprint LC30 (master207A:21214) gives a radial function `η` that is smooth only on an open
-set `W` containing the band `K = η⁻¹[a,b]` (it need not be smooth near the base point).
-The regular-level, sublevel and flow machinery of this repository is stated for globally
-smooth functions. `exists_contMDiff_eqOn_band` produces a globally smooth `f` that agrees with
-`η` on an open neighbourhood of `K` and lies below `a` (above `b`) exactly where `η` does. Then
-`f` and `η` have the same band, the same levels and the same sublevels and strict sublevels at
-every level `t ∈ [a,b]` (`band_le_iff`, `band_lt_iff`, `band_eq_iff`, `band_mem_Icc_iff`).
-
-The construction is `f = θ η + (1 - θ) σ` with a smooth bump `θ` equal to one near `K` and
-supported in `W`, and a smooth Urysohn function `σ` equal to `a - 1` on `{η ≤ a}` and to
-`b + 1` on `{η ≥ b}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -78,7 +62,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- Globalization of a function smooth near its compact band `η⁻¹[a,b]`. -/
 theorem exists_contMDiff_eqOn_band {η : M → ℝ} (hη : Continuous η) {W : Set M}
     (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b : ℝ} (hab : a < b)
     (hK : IsCompact (η ⁻¹' Icc a b)) (hKW : η ⁻¹' Icc a b ⊆ W) :

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Matrix
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
@@ -161,4 +161,4 @@ theorem exists_bound_christoffel_evolution_rhs_on_compact
     (mul_le_mul_of_nonneg_left ((hShi 1 le_rfl 0 t ht x hx).trans
       (le_max_left _ _)) hC)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

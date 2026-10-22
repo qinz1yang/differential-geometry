@@ -68,5 +68,4 @@ theorem mfderiv_comp_mul_apply_one
     change (0 : E) = c • (0 : E)
     simp
 
-
 end DifferentialGeometry.Geometry

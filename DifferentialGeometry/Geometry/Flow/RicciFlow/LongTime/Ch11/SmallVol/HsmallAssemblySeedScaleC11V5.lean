@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSee
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-SMALLVOL5 G1：`hsmall` 装配的种子尺度变体（`_C11V5`，KAPPA3 G7 精确形 (i)）
-
-`hsmall_of_wide_window_late_C11V3` 的 `hW`（wide window，seed shift 后的 `(v, O_v, r/100)` 处）改成
-KAPPA3 G7 `wideWindowScaled_of_wideScaled_C11Q4b` 的结论形：**每个 `v` 多一个前提 `nr v ≤ r`**
-（shift 种子 `(v, O_v, r/100)` 的尺度条件 `nr v/100 ≤ r/100`）；结论 `hsmall`（小尺度
-`ρ' < nr v/100`、`ρ' < r/100`）同样带 `nr v ≤ r`。证明体逐字照搬 `hsmall_of_wide_window_late_C11V3`，
-只多传 `hnrv` 给 `hW`（唯一一处调用 `hK`）；`contact_volume_trichotomy_C11V2` 与 `hcan` 的晚期限制
-不变。其余前提（`hcapS / hcan / hdeg`、`ε₀` 的量词次序）逐字同 V3。
-只在 P6 种子路径上被消费（`nr v ≤ r` 由 `seedScale_of_doubling_C11Q4b` 在 `v ∈ [t − r²/2, t]` 上给出），
-不改全称合同。
--/
-
 noncomputable section
 
 open Set MeasureTheory
@@ -23,20 +10,18 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G1（(i)）**：`hsmall_of_wide_window_late_C11V3` 的种子尺度变体：`hW` 每个 `v` 多 `nr v ≤ r`，
-结论 `hsmall` 同带 `nr v ≤ r`（位于时钟窗口 `t − r²/2 ≤ v` 之后）。 -/
 theorem hsmall_of_wide_window_late_seedScale_C11V5 (D : ℝ)
     (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {nr : ℝ → ℝ} {A κ M : ℝ}, 0 < A → 0 < κ → (∀ s, nr s ≤ M) →
       (∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -67,7 +52,7 @@ theorem hsmall_of_wide_window_late_seedScale_C11V5 (D : ℝ)
             (metricRm04At (H.stageMetric (H.activeStage v') v') w) = 1 →
           ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
             V.capTubeHasNeckChart ε) →
-      (∀ n j, GC.GeneralFlow.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
+      (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
       ∃ κ' : ℝ, 0 < κ' ∧ ∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -165,53 +150,4 @@ theorem hsmall_of_wide_window_late_seedScale_C11V5 (D : ℝ)
   rw [ofReal_mul_ofReal_cube_C11V2 _ hρ'.le] at hmain
   exact hmain
 
-/-- **consumer（G1）**：KAPPA3 G7 的尺度 K5 + S7 ⇒ `wideWindowScaled_of_wideScaled_C11Q4b`（seed shift
-window，多 `nr v ≤ r`）直接是本定理的 `hW`；`ε₀` 与 `hcapS / hcan / hdeg` 照 V3。 -/
-example (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ)
-    (hN : 0 < N) :
-    ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-      {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ} {A M : ℝ}, 0 < A → (∀ s, nr s ≤ M) →
-      LargerBallAccuracySupply_C11S δ α → SeedReducedVolumeScaled_C11Q4 F δ α nr v →
-      (∀ n, let H := (F.tower.history n).toHistory;
-        ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
-          ∃ (fixed : StaticCapScaffold) (m : ℕ) (η : ℝ)
-            (S : (H.event i).PresentedStaticCap fixed D m η b),
-            η ≤ ε₀ ∧ 2 ≤ m ∧ S.hasCanonicalWindow) →
-      (∃ T₀ : ℝ, ∀ n, let H := (F.tower.history n).toHistory;
-        ∀ v v' : Icc (0 : ℝ) H.horizon, T₀ ≤ (v' : ℝ) → v' ≤ v →
-          ∀ (w : (H.stageAt v').Carrier) (s : ℝ),
-          0 < s → s < nr v / 50 → (v : ℝ) - s ^ 2 ≤ v' →
-          s ^ 4 * normSq0S (H.stageMetric (H.activeStage v') v') w 4
-            (metricRm04At (H.stageMetric (H.activeStage v') v') w) = 1 →
-          ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
-            V.capTubeHasNeckChart ε) →
-      (∀ n j, GC.GeneralFlow.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
-      ∃ κ' : ℝ, 0 < κ' ∧ ∃ T : ℝ, 0 < T ∧
-        ∀ n, let H := (F.tower.history n).toHistory;
-        ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
-          T ≤ (t : ℝ) →
-          2 * r ^ 2 < (t : ℝ) →
-          hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
-          ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
-            (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
-          ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
-            (H.activeStage_mono haT) p,
-          ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvt : v ≤ t),
-            (t : ℝ) - r ^ 2 / 2 ≤ (v : ℝ) → nr v ≤ r →
-          ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
-            (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
-            (A * r),
-          ∀ ρ' : ℝ, 0 < ρ' → ρ' < nr v / 100 → ρ' < r / 100 →
-            H.isParabolicallyRmControlledBall v x ρ' →
-            ENNReal.ofReal (κ' * ρ' ^ 3) ≤
-              ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
-  obtain ⟨ε₀, hε₀, hE⟩ := hsmall_of_wide_window_late_seedScale_C11V5.{u} D hD ε C1 C2 N hN
-  refine ⟨ε₀, hε₀, ?_⟩
-  intro P g F δ α nr v A M hA hnrM hacc hK5 hcapS hcan hdeg
-  obtain ⟨κ, hκ, hW⟩ := wideWindowScaled_of_wideScaled_C11Q4b hacc
-    (localKappaWideScaled_of_reducedVolumeScaled_C11Q4b hK5) hA
-  exact hE hA hκ hnrM hW hcapS hcan hdeg
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

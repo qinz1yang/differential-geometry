@@ -1,25 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CanonicalRestoredPlugData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingCapAvoidance
-
-/-!
-The unchanged plug cap chart keeps every physical core point in the same open puncture interior.
-The original quotient homeomorphism retains its literal left-factor square there.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CanonicalRestoredPlugData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingCapAvoidance
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.RelativeSphereCapping
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -111,4 +104,4 @@ theorem restoredPlugCoreInterior
   exact (hcore _).trans ((congrArg H
     (boundaryCappingCore_left K C S hK rfl rfl B rfl Ki Γ f hr0 hr1 k)).trans (hleft k))
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
 
-/-!
-S-CH11-FIX6 patched-at-path（astra `History/PreparedSpatialRecentCutoff` 的 elaboration 修补；
-下游 `PreparedSpatialQueryReserve` / `PreparedSpatialQualitySurgery` /
-`PreparedSpatialQualityTransport` 有 `open private … from` 本路径，故不做 port + shim）。
-陈述 / 证明思路逐字不变，两处：
-(a) `record_bound_of_prefix` 里 `simpa only [hj] using hrecords j`（simp 进不了 `HEq` 的依赖类型位）
-    → `have h := hrecords j; rw [hj] at h; exact h`；
-(b) `cutoff_factor_antitone` 里 `add_le_add_right (Nat.cast_le.mpr hmn) 2`（本树 Mathlib 的左右
-    约定相反，给出 `2 + m ≤ 2 + n`）→ 先 `hmn'` 再 `by linarith`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
 universe u
 
 private def activation (n : ℕ) : ℝ := (5 / 6 : ℝ) * 3 ^ n
@@ -55,11 +44,9 @@ private theorem horizon_lt_half_activation (n : ℕ) :
     simp only [preparedSpatialHorizon, activation, pow_succ]
     nlinarith
 
-/-- The presentation identifies the actual nonempty-tubes witness domain before
-using the heterogeneous equality of the selected nominal-radius functions. -/
 private theorem nominal_bound_of_samePresentation
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F)
     (f : Nonempty E.transition.trace.tubes.Index → ℝ)
     (f' : Nonempty F.transition.trace.tubes.Index → ℝ)
@@ -77,8 +64,6 @@ private theorem nominal_bound_of_samePresentation
   cases eq_of_heq hf
   exact hbound
 
-/-- An event reached before the old horizon is the actual old event, with its
-same selected nominal-radius function and transported witness domain. -/
 private theorem record_bound_of_prefix
     {H J : ObservedHistory.{u}} {pH pJ : CutoffParameters}
     (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i pH)
@@ -120,8 +105,6 @@ variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
 private theorem state_radius_antitone : Antitone (fun n => (S.state n).radius) :=
   antitone_nat_of_succ_le fun n => (S.successor n).radius_le
 
-/-- All later records born after E_k retain the reserve paid at step k or a
-smaller later reserve, on the same physical event and every actual witness. -/
 private theorem tail_records_bound (k m : ℕ) (hkm : k + 1 ≤ m) :
     ∀ i : Fin (S.state m).history.eventCount,
       preparedSpatialHorizon k < (S.state m).history.time i.succ →
@@ -143,8 +126,6 @@ private theorem tail_records_bound (k m : ℕ) (hkm : k + 1 ≤ m) :
         (S.state_radius_antitone (Nat.succ_le_succ hkm'))
         (S.state (m + 1)).radius_pos.le (by positivity))
 
-/-- Later full parameters retain the same delayed radius throughout this band,
-including the right endpoint before the next radius drop. -/
 private theorem radius_eq_on_activation_band (k m : ℕ) (hkm : k + 1 ≤ m)
     {t : ℝ} (hleft : activation k < t) (hright : t ≤ activation (k + 1)) :
     (S.state m).parameters.neckRadius t = (S.state (k + 1)).radius := by
@@ -175,8 +156,6 @@ private theorem exists_activation_band (N : ℕ) (t : ℝ)
       exact (not_le_of_gt hlt) (ht.trans hupper)
     · exact lt_of_not_ge (Nat.find_min hex (by rw [hfind]; omega))
 
-/-- The actual recent surgery cuts are small relative to the common diagonal
-radius. Every record is the one retained by the chain and its observation. -/
 theorem recent_cutoff_decay :
     let q := CutoffParameters.diagonal (fun n => (S.observation n).parameters)
     ∀ η : ℝ, 0 < η → ∃ T : ℝ, 0 < T ∧
@@ -224,4 +203,4 @@ theorem recent_cutoff_decay :
   exact (hrecord h).trans (mul_le_mul_of_nonneg_right
     ((cutoff_factor_antitone hNk).trans hfactor) (S.state (k + 1)).radius_pos.le)
 
-end GC.GeneralFlow.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain

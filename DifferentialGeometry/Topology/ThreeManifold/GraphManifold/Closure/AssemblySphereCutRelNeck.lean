@@ -3,20 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.CollarStretch
 
-/-!
-# Chapter-14 assembly, relative COMPARE G3: the neck profile
-
-Lane ASM-L2e, group G3. The neck of the comparison is the seam collar of `W` reparametrised by a
-diffeomorphism of the line which agrees with one affine map on `[a, ∞)` (the shell of one capped
-side) and with another one on `(-∞, -a]` (the shell of the other side). With
-`ℓ₀ s = c₀ + m₀ s`, `ℓ₁ s = c₁ + m₁ s` and the smooth transition `β` from `-a` to `a`,
-
-  `neckProfile s = ℓ₁ s + β s · (ℓ₀ s - ℓ₁ s)`,
-
-whose derivative `(1 - β) m₁ + β m₀ + β' (ℓ₀ - ℓ₁)` is positive as soon as `ℓ₀ ≥ ℓ₁` on `[-a, a]`,
-which the hypothesis `|m₀ - m₁| a ≤ c₀ - c₁` guarantees (`exists_neckProfile`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,9 +10,8 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The neck profile: `ℓ₁` on `(-∞, -a]`, `ℓ₀` on `[a, ∞)`, a smooth transition between. -/
 def neckProfile (a m₀ m₁ c₀ c₁ s : ℝ) : ℝ :=
   (c₁ + m₁ * s) + Real.smoothTransition ((s + a) / (2 * a)) * ((c₀ - c₁) + (m₀ - m₁) * s)
 
@@ -54,7 +39,6 @@ theorem contDiff_neckProfile : ContDiff ℝ ∞ (neckProfile a m₀ m₁ c₀ c�
       ((contDiff_id.add contDiff_const).div_const _)
   · exact contDiff_const.add (contDiff_const.mul contDiff_id)
 
-/-- The derivative of the neck profile. -/
 theorem hasDerivAt_neckProfile (s : ℝ) :
     HasDerivAt (neckProfile a m₀ m₁ c₀ c₁)
       (m₁ + (deriv Real.smoothTransition ((s + a) / (2 * a)) * (1 / (2 * a)) *
@@ -73,7 +57,6 @@ theorem hasDerivAt_neckProfile (s : ℝ) :
   have hprod := hβc.mul hg
   exact hl.add hprod
 
-/-- Off the transition interval the derivative of the smooth transition vanishes. -/
 theorem deriv_smoothTransition_eq_zero {x : ℝ} (hx : x < 0 ∨ 1 < x) :
     deriv Real.smoothTransition x = 0 := by
   rcases hx with hx | hx
@@ -129,8 +112,6 @@ theorem neckProfile_deriv_pos (ha : 0 < a) (hm₀ : 0 < m₀) (hm₁ : 0 < m₁)
       nlinarith [mul_nonneg hb0 hm₀.le]
   linarith
 
-/-- **G3 (ASM-L2e).** A diffeomorphism of the line with prescribed affine germs on `[a, ∞)` and
-`(-∞, -a]`. -/
 theorem exists_neckProfile (ha : 0 < a) (hm₀ : 0 < m₀) (hm₁ : 0 < m₁)
     (hgap : |m₀ - m₁| * a ≤ c₀ - c₁) :
     ∃ h : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ, StrictMono h ∧
@@ -166,4 +147,4 @@ theorem exists_neckProfile (ha : 0 < a) (hm₀ : 0 < m₀) (hm₁ : 0 < m₁)
   · intro s hs
     exact neckProfile_of_le_neg ha hs
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.L2Product
 
 open Set Metric
 
-namespace GC.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
 
 variable {X E Y : Type*} [MetricSpace X] [MetricSpace E] [MetricSpace Y]
 variable {p : X} {a : E} {b : Y} {R ε ρ δ : ℝ}
@@ -70,4 +70,4 @@ theorem toKleinerLottWithFirstCoordinate_fst
   · exact hh ⟨x, hx⟩
   · rfl
 
-end GC.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.MetricGeometry.PointedBallApprox

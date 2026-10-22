@@ -1,19 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorSlice
 
-/-!
-# CP1-D8 (G4b): small lemmas for the left side of a surgery event
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- kernels are unchanged by a homeomorphism of the ambient spaces carrying `SA` onto `SB` -/
 theorem ker_comp_image_CPD8 {A B X : Type*} [TopologicalSpace A] [TopologicalSpace B]
     [TopologicalSpace X] (e : A ≃ₜ B) (SA : Set A) (SB : Set B) (h : e '' SA = SB)
     (f : C(X, SA)) (f' : C(X, SB)) (hf : ∀ y, (f' y).1 = e (f y).1) (x : X) :
@@ -67,4 +62,4 @@ theorem exists_event_split_CPD8 (H : ObservedHistory.{u}) {τ : ℝ} (hτ0 : 0 <
       exact Fin.le_castSucc_iff.mpr h4
     · exact H.le_activeStage ⟨t, h0', h1'⟩ _ hpt.le
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

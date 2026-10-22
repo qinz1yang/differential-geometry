@@ -17,7 +17,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Topology unitInterval Simplicial
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -43,7 +43,6 @@ theorem staircaseCoordinate_mem (sigma : Equiv.Perm (Fin 3))
         · exact q.nonneg j
       _ = 1 := q.total_of_fintype
 
-
 def staircaseSimplex (sigma : Equiv.Perm (Fin 3)) :
     C(Convexity.StdSimplex ℝ (Fin 4), I^(Fin 3)) where
   toFun q i := ⟨staircaseCoordinate sigma q i, staircaseCoordinate_mem sigma q i⟩
@@ -62,11 +61,9 @@ variable {X : Type u} [TopologicalSpace X] {x : X}
 
 variable {Y : Type u} [TopologicalSpace Y]
 
-
 def genLoopPostcompose {N : Type*} (f : C(X, Y)) (c : GenLoop N X x) :
     GenLoop N Y (f x) :=
   ⟨f.comp c.val, fun z hz => by simp only [ContinuousMap.comp_apply, c.property z hz]⟩
-
 
 def basedHomotopyMap {N : Type*} (f : C(X, Y)) (x : X) :
     HomotopyGroup N X x → HomotopyGroup N Y (f x) :=
@@ -75,7 +72,6 @@ def basedHomotopyMap {N : Type*} (f : C(X, Y)) (x : X) :
 @[simp] theorem basedHomotopyMap_mk {N : Type*} (f : C(X, Y))
     (c : GenLoop N X x) :
     basedHomotopyMap f x (Quotient.mk _ c) = Quotient.mk _ (genLoopPostcompose f c) := rfl
-
 
 theorem genLoopPostcompose_transAt {N : Type*} [DecidableEq N] (i : N)
     (f : C(X, Y)) (c d : GenLoop N X x) :
@@ -86,7 +82,6 @@ theorem genLoopPostcompose_transAt {N : Type*} [DecidableEq N] (i : N)
     GenLoop.transAt i (genLoopPostcompose f c) (genLoopPostcompose f d) z
   simp only [GenLoop.transAt, GenLoop.coe_copy]
   split_ifs <;> rfl
-
 
 def basedHomotopyHom {N : Type*} [DecidableEq N] [Nonempty N] (f : C(X, Y)) (x : X) :
     HomotopyGroup N X x →* HomotopyGroup N Y (f x) where
@@ -113,7 +108,6 @@ private theorem nativeSimplex_chain_map (f : C(X, Y)) {n : ℕ}
     (TopCat.toSSet.obj (TopCat.of Y)) (TopCat.toSSet.map (TopCat.ofHom f))
     integralCoefficients ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm s)
 
-
 theorem hurewiczCubeChain_natural (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
     hurewiczCubeChain c ≫ (integralChainsFunctor.map (TopCat.ofHom f)).f 3 =
       hurewiczCubeChain (genLoopPostcompose f c) := by
@@ -131,7 +125,6 @@ private theorem permutation_sign_sum_zero :
     Equiv.Perm.sign_swap (show (0 : Fin 3) ≠ 1 by decide),
     Units.val_neg, neg_one_mul, Finset.sum_neg_distrib] at h
   omega
-
 
 theorem hurewiczCubeChain_const (x : X) :
     hurewiczCubeChain (GenLoop.const : GenLoop (Fin 3) X x) = 0 := by
@@ -276,7 +269,6 @@ theorem hurewiczCubeChain_boundary (c : GenLoop (Fin 3) X x) :
     smul_add, smul_neg, Finset.sum_add_distrib, Finset.sum_neg_distrib]
   rw [h₁, h₂, neg_zero, zero_add]
 
-
 def hurewiczCubeClass (c : GenLoop (Fin 3) X x) : IntegralHomology X 3 :=
   ((IntegralChains X).liftCycles (hurewiczCubeChain c) 2
     ((ComplexShape.down ℕ).next_eq' (by rfl))
@@ -379,7 +371,6 @@ theorem hurewiczCubeClass_homotopic {c d : GenLoop (Fin 3) X x} (h : GenLoop.Hom
   exact hc.trans ((congrArg
     (fun k : IntegralHomology CubeBoundaryQuotient.{u} 3 ⟶ IntegralHomology X 3 =>
       k (hurewiczCubeClass universalCube)) hmaps).trans hd.symm)
-
 
 def hurewiczThree (x : X) : HomotopyGroup (Fin 3) X x → IntegralHomology X 3 :=
   Quotient.lift hurewiczCubeClass (fun _ _ h => hurewiczCubeClass_homotopic h)
@@ -1251,7 +1242,6 @@ private theorem concatPrismChain_boundary {X : Type u} [TopologicalSpace X] {x :
   rw [concatPrismChain_boundary_table, concatEnd_sum,
     concatSide_sum_zero, add_zero]
 
-
 private theorem hurewiczCubeClass_transAt {X : Type u} [TopologicalSpace X] {x : X}
     (p q : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (GenLoop.transAt (0 : Fin 3) p q) =
@@ -1280,7 +1270,6 @@ private theorem hurewiczCubeClass_transAt {X : Type u} [TopologicalSpace X] {x :
   have he : z c ≫ K.homologyπ 3 = z p ≫ K.homologyπ 3 + z q ≫ K.homologyπ 3 := by
     simpa only [Preadditive.sub_comp, Preadditive.add_comp, sub_eq_zero] using hzero
   exact congrArg (fun f : integralCoefficients ⟶ IntegralHomology X 3 => f (ULift.up 1)) he
-
 
 theorem hurewiczThree_mul (c d : HomotopyGroup (Fin 3) X x) :
     hurewiczThree x (c * d) = hurewiczThree x c + hurewiczThree x d := by
@@ -1323,4 +1312,4 @@ theorem hurewiczThree_zpow (c : HomotopyGroup (Fin 3) X x) (z : ℤ) :
     hurewiczThree x (c ^ z) = z • hurewiczThree x c := by
   exact congrArg Multiplicative.toAdd ((hurewiczThreeHom x).map_zpow c z)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

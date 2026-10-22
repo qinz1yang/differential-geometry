@@ -6,20 +6,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-!
-# 共形度量 `ĝ = ρ²|dz|²` 下极小曲线的第二变分：指标形式非负（S-W-GEO G2）
-
-`ρ : ℂ → ℝ` 为 `C²` 且处处为正，`c : ℝ → ℂ` 为 `C²` 正则曲线（`c′ ≠ 0`），在 `C¹` 曲线类里
-（固定端点）使 `ℓ(c) = ∫₀ᴸ ρ(c)‖c′‖` 极小。对每个 `C¹` 的 `φ`（`φ(0) = φ(L) = 0`）：
-
-`0 ≤ ∫₀ᴸ ( φ′²/ê − K̂ ê φ² ) ds`，`ê = ρ(c)‖c′‖`，`K̂ = −ρ⁻² Δ(log ρ)`。
-
-证明（见 sheet §4）：欧氏法向位移 `f = φ/ρ(c)`，变分场 `X = f ν`（二阶变分 `d2 ≥ 0`，
-`WeightedLengthVariationGE`），`Yν`，`Y = f² ρ_ν/ρ`（一阶变分 `d1 = 0`），`Z = ρ_T f²`（`∫ Z′ = 0`）；
-逐点恒等式 `指标形式被积函数 = d2 + Z′ − d1`（`IndexFormPointwiseGE`）。
-**没有用到测地线方程 / 正则性定理**。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -30,7 +16,6 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
 
-/-- `t ↦ ‖a t‖` 的导数 `⟪a, a′⟫/‖a‖`（`a s ≠ 0`）。 -/
 theorem hasDerivAt_norm_curve_GE {a : ℝ → ℂ} {b : ℂ} {s : ℝ} (ha : HasDerivAt a b s)
     (h : a s ≠ 0) : HasDerivAt (fun t => ‖a t‖) (inner ℝ (a s) b / ‖a s‖) s := by
   have h1 := ha.norm_sq
@@ -45,21 +30,17 @@ theorem hasDerivAt_norm_curve_GE {a : ℝ → ℂ} {b : ℂ} {s : ℝ} (ha : Has
   have : ‖a s‖ ≠ 0 := norm_ne_zero_iff.2 h
   field_simp
 
-/-- 单位法向 `ν = nuVec (c′)` 的导数。 -/
 theorem hasDerivAt_nuVec_GE {a : ℝ → ℂ} {b : ℂ} {s : ℝ} (ha : HasDerivAt a b s)
     (h : a s ≠ 0) : HasDerivAt (fun t => nuVec (a t)) (nuDeriv (a s) b) s := by
   have hn := hasDerivAt_norm_curve_GE ha h
   have hne : ‖a s‖ ≠ 0 := norm_ne_zero_iff.2 h
   exact (hn.inv hne).smul (ha.const_mul Complex.I)
 
-/-- 欧氏法向位移 `f = φ/ρ(c)`（`φ` 是 `ĝ`-法向位移）。 -/
 def fTil (ρ : ℂ → ℝ) (c : ℝ → ℂ) (φ : ℝ → ℝ) (s : ℝ) : ℝ := φ s / ρ (c s)
 
-/-- 一阶变分的系数 `Y = f² Dρ(c)(ν)/ρ(c)`。 -/
 def yCoef (ρ : ℂ → ℝ) (c : ℝ → ℂ) (φ : ℝ → ℝ) (s : ℝ) : ℝ :=
   fTil ρ c φ s ^ 2 * (fderiv ℝ ρ (c s) (nuVec (deriv c s)) / ρ (c s))
 
-/-- `Z = Dρ(c)(c′) f²/‖c′‖`（`= ρ_T f²`）。 -/
 def potZ (ρ : ℂ → ℝ) (c : ℝ → ℂ) (φ : ℝ → ℝ) (s : ℝ) : ℝ :=
   fderiv ℝ ρ (c s) (deriv c s) * fTil ρ c φ s ^ 2 / ‖deriv c s‖
 
@@ -75,7 +56,6 @@ theorem contDiff_of_hasDerivAt_GE {φ φ' : ℝ → ℝ} (hφ : ∀ s, HasDerivA
   rw [this]
   exact hφ'
 
-/-- 光滑性：`f`、`Y`、两个变分场、`Z` 都是 `C¹`。 -/
 theorem index_smooth_GE {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : ∀ z, 0 < ρ z)
     {c : ℝ → ℂ} (hc : ContDiff ℝ 2 c) (hreg : ∀ s, deriv c s ≠ 0)
     {φ φ' : ℝ → ℝ} (hφ : ∀ s, HasDerivAt φ (φ' s) s) (hφ' : Continuous φ') :
@@ -97,15 +77,12 @@ theorem index_smooth_GE {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : �
   refine ⟨hf, hY, hf.smul hν, hY.smul hν, ?_⟩
   exact ((hg.clm_apply hdc).mul (hf.pow 2)).div hn (fun s => norm_ne_zero_iff.2 (hreg s))
 
-/-- 变分场 `X = f ν`。 -/
 def varX (ρ : ℂ → ℝ) (c : ℝ → ℂ) (φ : ℝ → ℝ) (s : ℝ) : ℂ :=
   fTil ρ c φ s • nuVec (deriv c s)
 
-/-- 变分场 `Y ν`。 -/
 def varY (ρ : ℂ → ℝ) (c : ℝ → ℂ) (φ : ℝ → ℝ) (s : ℝ) : ℂ :=
   yCoef ρ c φ s • nuVec (deriv c s)
 
-/-- `f` 的导数 `f₁ = (φ′ − Dρ(c)(c′) f)/ρ(c)`。 -/
 def fDer (ρ : ℂ → ℝ) (c : ℝ → ℂ) (φ φ' : ℝ → ℝ) (s : ℝ) : ℝ :=
   (φ' s - fderiv ℝ ρ (c s) (deriv c s) * fTil ρ c φ s) / ρ (c s)
 
@@ -187,7 +164,6 @@ theorem laplacian_log_second_GE {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (h�
         (fderiv ℝ ρ z 1 ^ 2 + fderiv ℝ ρ z Complex.I ^ 2) / ρ z ^ 2 := by
   rw [laplacian_log hρ.contDiffAt (hρpos z).ne', laplacian_second_GE]
 
-/-- 逐点：指标形式被积函数 `= d2(X) + Z′ − d1(Yν)`。 -/
 theorem index_integrand_eq_GE {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : ∀ z, 0 < ρ z)
     {c : ℝ → ℂ} (hc : ContDiff ℝ 2 c) (hreg : ∀ s, deriv c s ≠ 0)
     {φ φ' : ℝ → ℝ} (hφ : ∀ s, HasDerivAt φ (φ' s) s) (hφ' : Continuous φ') (s : ℝ) :
@@ -232,8 +208,6 @@ theorem potZ_zero_GE (ρ : ℂ → ℝ) (c : ℝ → ℂ) {φ : ℝ → ℝ} {t 
     potZ ρ c φ t = 0 := by
   simp [potZ, fTil, h]
 
-/-- 指标形式非负：`c` 在 `C¹` 曲线类里极小 ⇒ 对所有 `C¹` 的 `φ`（`φ(0) = φ(L) = 0`），
-`0 ≤ ∫₀ᴸ (φ′²/ê − K̂ ê φ²)`，`ê = ρ(c)‖c′‖`，`K̂ = −ρ⁻² Δ(log ρ)`。 -/
 theorem index_form_nonneg_GE {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : ∀ z, 0 < ρ z)
     {c : ℝ → ℂ} (hc : ContDiff ℝ 2 c) (hreg : ∀ s, deriv c s ≠ 0) {L : ℝ} (hL : 0 ≤ L)
     (hmin : ∀ η : ℝ → ℂ, ContDiff ℝ 1 η → η 0 = c 0 → η L = c L →

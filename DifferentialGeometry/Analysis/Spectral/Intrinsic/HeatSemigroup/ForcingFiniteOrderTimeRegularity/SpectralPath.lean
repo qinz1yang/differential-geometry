@@ -6,9 +6,10 @@ import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Planch
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
 import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
 import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
+
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-    DifferentialGeometry.PDE.RicciFlow
+    DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -63,7 +64,6 @@ private lemma continuousLinearMap_map_fintype_sum
   | empty => simp
   | @insert i s hi ih =>
       rw [Finset.sum_insert hi, Finset.sum_insert hi, ContinuousLinearMap.map_add, ih]
-
 
 section FiniteOrderSpectralPathEngine
 

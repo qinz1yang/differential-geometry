@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
-/-!
-# Original radial splitting on complete Riemannian manifolds
-
-The LC70 binding discharges dimension by finite Riemannian volume on a compact exhaustion.
-No compactness of the whole manifold or replacement of its original radial function is used.
--/
-
 set_option autoImplicit false
 
 open Set Metric Bundle Manifold MeasureTheory
@@ -20,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -102,4 +95,4 @@ theorem exists_original_radial_splitting_parameter_riemannian
   · exact hqhi
   · exact hΛ
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

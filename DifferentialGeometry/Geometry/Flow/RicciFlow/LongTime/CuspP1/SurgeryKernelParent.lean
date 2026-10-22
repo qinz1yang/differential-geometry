@@ -7,16 +7,12 @@ import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 set_option autoImplicit false
 
-/-!
-# CP1-D2 (G2a): a component of the retained core injects `π₁` into the pre-surgery slice
--/
-
 noncomputable section
 open Set Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology
 open scoped Manifold ContDiff unitInterval
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -25,20 +21,17 @@ theorem injective_comp_CPD2 {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpa
     (hf : Function.Injective (FundamentalGroup.map f x))
     (hg : Function.Injective (FundamentalGroup.map g (f x))) :
     Function.Injective (FundamentalGroup.map (g.comp f) x) := by
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact hg.comp hf
 
 section Parent
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-/-- inclusion of a core component into the pre-surgery slice -/
 def coreComponentToParent_CPD2 (c : ConnectedComponents E.trace.tubes.core) :
     C(ComponentCarrier c, P.Carrier) :=
   ⟨fun y => (y.1 : P.Carrier), continuous_subtype_val.comp continuous_subtype_val⟩
 
-/-- The core component `C` of the cut (all spheres of `E.tubes` removed) includes
-`π₁`-injectively into the pre-surgery slice `P` (cutting along 2-spheres: free product). -/
 theorem injective_coreComponent_parent_CPD2 (z : E.trace.tubes.core) :
     Function.Injective (FundamentalGroup.map
       (coreComponentToParent_CPD2 E (ConnectedComponents.mk z))
@@ -76,7 +69,6 @@ theorem injective_coreComponent_parent_CPD2 (z : E.trace.tubes.core) :
   have hzK : z.1 ∈ K := mem_connectedComponentIn hzA
   have : ConnectedSpace K :=
     isConnected_iff_connectedSpace.mp (isConnected_connectedComponentIn_iff.mpr hzA)
-  -- the retraction `K → core`
   have hpc : ∀ y : K, y.1 ∈ T.puncturedCore := fun y => he ▸ hKA y.2
   have hmain : Continuous fun y : K => T.coreFun ((1 : I), (y.1 : P.Carrier)) :=
     (T.continuous_coreFun hsm).comp
@@ -94,7 +86,6 @@ theorem injective_coreComponent_parent_CPD2 (z : E.trace.tubes.core) :
     exact ConnectedComponents.coe_eq_coe'.mpr hsub
   let r : C(K, ComponentCarrier (ConnectedComponents.mk z)) :=
     ⟨fun y => ⟨g y, hrange y⟩, (g.continuous).subtype_mk _⟩
-  -- the inclusion `C → K`
   have hCK : ∀ y : ComponentCarrier (ConnectedComponents.mk z), (y.1 : P.Carrier) ∈ K := by
     intro y
     have hy : y.1 ∈ connectedComponent z := ConnectedComponents.coe_eq_coe'.mp y.2
@@ -115,7 +106,6 @@ theorem injective_coreComponent_parent_CPD2 (z : E.trace.tubes.core) :
   have h2 : Function.Injective (FundamentalGroup.map (subsetToAmbient K) (ι ⟨z, rfl⟩)) := hK
   exact injective_comp_CPD2 ι (subsetToAmbient K) _ h1 h2
 
-/-- general-basepoint form -/
 theorem injective_coreComponentToParent_CPD2 (c : ConnectedComponents E.trace.tubes.core)
     (y : ComponentCarrier c) :
     Function.Injective (FundamentalGroup.map (coreComponentToParent_CPD2 E c) y) := by
@@ -125,4 +115,4 @@ theorem injective_coreComponentToParent_CPD2 (c : ConnectedComponents E.trace.tu
 
 end Parent
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

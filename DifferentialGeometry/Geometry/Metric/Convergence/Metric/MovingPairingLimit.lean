@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Euclidean
 
-/-!
-# Moving pairings under compact metric convergence
-
-If metrics `hSeq i` converge to `hInf` in `C⁰` on a compact set `C`, a section `V` is continuous
-on `C` and tangent vectors `p i` over `C` converge in the tangent bundle, then the moving pairings
-`hSeq i (V, p i)` converge to `hInf (V, pInf)`. This is the pairing step of LC51 (master207A,
-A:22607); it supersedes the uncompiled draft `MovingPairing.lean` of Codex X84.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,17 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopDefiningFamily
-
-/-!
-The genuine global ball and handle defining functions are nonnegative on their original pieces.
-The native chart inverses retain the original closed radial and time bounds.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopDefiningFamily
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopBallDefining_raw {z : loopCircleBase}
     (hp : loopCircleSection z ∈ Set.range
@@ -56,4 +50,4 @@ theorem loopHandleDefining_raw {z : loopCircleBase}
     ⟨le_trans (by norm_num) y.2.property.1,le_trans y.2.property.2 (by norm_num)⟩]
   exact mul_nonneg (by norm_num) (sub_nonneg.mpr y.1.property)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

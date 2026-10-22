@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -507,4 +507,4 @@ theorem range_collarFilling_ne_univ : range collarFilling ≠ univ := by
   rw [h] at hmem
   exact hmem (mem_univ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

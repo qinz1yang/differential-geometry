@@ -4,44 +4,26 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOper
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-# CH12-O39, group 1: C1 core of KL70.2 (c) — full-window Hamilton–Ivey on the hStrong v2 flow
-
-`[FROZEN] CH12-O39`.  The neck branch of hStrong v2 (`[FROZEN v2] CH12-O31 hStrong`) gives a local
-flow `S` on an open `U ∋ x` over `[s.time − R(x)⁻¹, s.time]` together with the full-window binding
-`S(v) = E(v)^* g_H(v)` (`E : RegularOpenBackwardTrace_O31`).  Through that binding the slice pinching
-`hpinchS_O16` of the actual history transfers to `S` on the whole window (R4 point 2: the v1
-terminal-only identification would give this at `v = s.time` only):
-
-* `pinch_on_trace_O39`: `sec(S v) ≥ −Φ(R_{S v})` at every point of `U`, every `v` of the window;
-* `eta_of_pinching_O39`: `η(R) := Φ(Λ R)/R → 0` (`Φ` admissible), and `R' ≤ Λ R ⇒ Φ R' ≤ η(R) R`;
-* `C1_core_O39`: under a window scalar bound `R_{S v} ≤ Λ R(x)` on `U`,
-  `sec(S v) ≥ −η(R(x)) R(x)` on the window — the sectional clause of the C1 sub-statement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **Full-window Hamilton–Ivey on a bound backward flow.**  If `S(v) = E(v)^* g_H(v)` for every
-`v ≥ a` of the slice history, then `S(v)` is `Φ`-pinched at every point of `U` for every such `v`
-(`Φ` the admissible pinching function of `hpinchS_O16`). -/
-theorem pinch_on_trace_O39 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem pinch_on_trace_O39 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (s : RegularSlice F.observation) (U : TopologicalSpace.Opens s.stage.Carrier)
         (a : Icc (0 : ℝ) s.history.horizon)
@@ -63,7 +45,6 @@ theorem pinch_on_trace_O39 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
   rw [curvatureOperatorLowerBoundAt_localPullMetric_iff, metricScalarAt_localPull]
   exact hpin s v (by change (v : ℝ) ≤ s.time; exact v.2.2) _
 
-/-- `η(R) := Φ(Λ R)/R → 0` for an admissible pinching function `Φ` and `Λ > 0`. -/
 theorem eta_of_pinching_O39 {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {Λ : ℝ} (hΛ : 0 < Λ) : Tendsto (fun R : ℝ => Phi (Λ * R) / R) atTop (𝓝 0) := by
   have h1 : Tendsto (fun R : ℝ => Phi (Λ * R) / (Λ * R)) atTop (𝓝 0) :=
@@ -75,18 +56,13 @@ theorem eta_of_pinching_O39 {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinch
   filter_upwards [eventually_gt_atTop 0] with R hR
   field_simp
 
-/-- Pointwise step: `R' ≤ Λ R`, `0 < R` ⇒ `−Φ R' ≥ −(Φ(Λ R)/R) R`. -/
 theorem neg_eta_le_O39 {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {Λ R R' : ℝ} (hR : 0 < R) (hle : R' ≤ Λ * R) :
     -(Phi (Λ * R) / R * R) ≤ -Phi R' := by
   rw [div_mul_cancel₀ _ hR.ne']
   exact neg_le_neg (hPhi.mono hle)
 
-/-- **C1 core (sectional clause).**  For the neck-branch data of hStrong v2 at `x` (window
-`[s.time − R(x)⁻¹, s.time]`, `a = s.time − R(x)⁻¹`, full-window binding) and a window scalar bound
-`R_{S v} ≤ Λ R(x)` on `U`: `sec(S v) ≥ −η R(x)` with `η = Φ(Λ R(x))/R(x)`
-(`→ 0` as `R(x) → ∞`, `eta_of_pinching_O39`). -/
-theorem C1_core_O39 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem C1_core_O39 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ Λ : ℝ, 0 < Λ →
       ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
@@ -127,4 +103,4 @@ theorem C1_core_O39 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
     exact hv.1
   exact (hpin s U a E S hbind v' hav q).mono (neg_eta_le_O39 hPhi hRx (hscal v hv q))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

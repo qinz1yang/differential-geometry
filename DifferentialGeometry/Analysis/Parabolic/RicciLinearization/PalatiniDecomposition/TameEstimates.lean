@@ -48,11 +48,11 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1084,25 +1084,25 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem deTurckVF_background_sub_eq_connectionDifference_trace
     (g₁ gA gB : SmoothRiemannianMetric I M) (x : M) :
-    (PDE.DeTurck.deTurckVF (I := I) g₁ gA :
+    (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gA :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x -
-      (PDE.DeTurck.deTurckVF (I := I) g₁ gB :
+      (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
       ∑ j : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x j k •
-          PDE.DeTurck.connectionDifference (I := I) gB gA x
+          RicciFlow.DeTurck.connectionDifference (I := I) gB gA x
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k x) := by
   classical
-  rw [PDE.DeTurck.deTurckVF_apply_eq (I := I) g₁ gA x,
-    PDE.DeTurck.deTurckVF_apply_eq (I := I) g₁ gB x,
+  rw [RicciFlow.DeTurck.deTurckVF_apply_eq (I := I) g₁ gA x,
+    RicciFlow.DeTurck.deTurckVF_apply_eq (I := I) g₁ gB x,
     ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl (fun j _ => ?_)
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [← smul_sub]
   congr 1
-  rw [PDE.DeTurck.connectionDifference_cocycle (I := I) gB g₁ gA x
+  rw [RicciFlow.DeTurck.connectionDifference_cocycle (I := I) gB g₁ gA x
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k x),
     add_sub_cancel_left]
 
@@ -1339,17 +1339,17 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
           (diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
             (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
             (fun b => Y b) (fun b => Z b)) x (X x)
-        - PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+        - RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) x (Z x)
             (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
               (fun b => X b) (fun b => Y b) x)
-        - PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+        - RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) x
             (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
               (fun b => X b) (fun b => Z b) x) (Y x) := rfl
   rw [hexpand]
   have hpoint : ∀ (b : M) (u ζ : TangentSpace I b),
-      PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) b u ζ =
       s • DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) b
@@ -1362,10 +1362,10 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
   by_cases hs0 : s = 0
   · subst hs0
     have hconn0 : ∀ (b : M) (u ζ : TangentSpace I b),
-        PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
+        RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) b u ζ = 0 := by
       intro b u ζ
-      rw [PDE.DeTurck.connectionDifference_self]
+      rw [RicciFlow.DeTurck.connectionDifference_self]
       rfl
     have hdz : diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
         (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
@@ -1390,9 +1390,9 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
     simp
   · have hconn_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
-          (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+          (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) b (Z b) (Y b))) :=
-      PDE.DeTurck.connectionDifference_contMDiff (I := I)
+      RicciFlow.DeTurck.connectionDifference_contMDiff (I := I)
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
         Z.contMDiff Y.contMDiff
     have hΨ_eq : (fun b : M =>
@@ -1401,7 +1401,7 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
           (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
             (realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0) b (Z b) (Y b))) =
         (fun b : M => s⁻¹ •
-          PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+          RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) b (Z b) (Y b)) := by
       funext b
       rw [hpoint b (Z b) (Y b), smul_smul, inv_mul_cancel₀ hs0, one_smul]
@@ -1414,7 +1414,7 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
       have hsmul' := ContMDiff.smul_section
         (f := fun _ : M => s⁻¹)
         (s := fun b : M =>
-          PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+          RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) b (Z b) (Y b))
         contMDiff_const hconn_smooth
       refine hsmul'.congr (fun b => ?_)
@@ -1423,7 +1423,7 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) b
           (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
             (realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0) b (Z b) (Y b)) =
-        s⁻¹ • PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+        s⁻¹ • RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) b (Z b) (Y b)
       exact congrFun hΨ_eq b
     have hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, E))

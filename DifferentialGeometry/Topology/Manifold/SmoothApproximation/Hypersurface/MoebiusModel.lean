@@ -5,22 +5,6 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
 
-/-!
-# A concrete one-sided model: the core circle of the open Möbius band
-
-The open Möbius band is lane CMS-T's normal line bundle with holonomy `-1`,
-`NormalLineBundle (-1) = (ℝ × ℝ) / ((t + 1, h) ∼ (t, -h))`. Its core circle is one-sided. The
-data of W-SUB's `exists_smooth_hypersurface_one_sided` are realised by
-
-* the double cover `Sc = ℝ/ℤ` with the deck involution `σ [s] = [s + 1/2]` (`moebiusHalf`),
-* the base `S = ℝ/ℤ` with the double cover `π [s] = [2 s]` (`moebiusDouble`),
-* the tube `Φ ([s], t) = [2 s, t]` (`moebiusTube`), a local diffeomorphism, equivariant
-  (`Φ (σ v, -t) = Φ (v, t)`) and injective modulo `(v, t) ↦ (σ v, -t)`.
-
-`moebius_one_sided_data` collects these facts (the consumer
-`exists_smooth_moebius_core_hypersurface` applies the one-sided smoothing theorem to them).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +17,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
 open DifferentialGeometry.Geometry.FiniteSoul
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
 
-/-- Lowering the class of a local diffeomorphism. -/
 theorem isLocalDiffeomorphAt_of_le_top {E F H G M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     [TopologicalSpace G] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
@@ -64,11 +47,9 @@ theorem addCircle_coe_add_int (s : ℝ) (m : ℤ) :
   rw [QuotientAddGroup.eq]
   exact ⟨-m, by simp⟩
 
-/-- The deck involution `[s] ↦ [s + 1/2]` of the double cover `ℝ/ℤ → ℝ/ℤ`. -/
 def moebiusHalf (x : AddCircle (1 : ℝ)) : AddCircle (1 : ℝ) :=
   x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ))
 
-/-- The double cover `[s] ↦ [2 s]` of the base circle. -/
 def moebiusDouble (x : AddCircle (1 : ℝ)) : AddCircle (1 : ℝ) := x + x
 
 theorem moebiusTube_periodic (t : ℝ) :
@@ -82,8 +63,6 @@ theorem moebiusTube_periodic (t : ℝ) :
   push_cast
   ring
 
-/-- The tube of the core circle of the Möbius band over its double cover:
-`Φ ([s], t) = [2 s, t]`. -/
 def moebiusTube (p : AddCircle (1 : ℝ) × ℝ) : NormalLineBundle (-1) :=
   (moebiusTube_periodic p.2).lift p.1
 
@@ -114,7 +93,6 @@ theorem moebiusTube_equiv (v : AddCircle (1 : ℝ)) (t : ℝ) :
     ring
   · ring
 
-/-- Parity split of an integer translate on the circle `ℝ/ℤ` seen through doubling. -/
 theorem coe_eq_or_moebiusHalf_of_two_mul {s s' : ℝ} {n : ℤ} (h : 2 * s' = 2 * s + n) :
     ((s' : AddCircle (1 : ℝ)) = s ∧ Even n) ∨
       ((s' : AddCircle (1 : ℝ)) = moebiusHalf (s : AddCircle (1 : ℝ)) ∧ Odd n) := by
@@ -184,7 +162,6 @@ theorem moebiusDouble_eq_iff {v w : AddCircle (1 : ℝ)} :
 
 section Smooth
 
-/-- The covering of the tube domain by the plane. -/
 theorem isLocalDiffeomorph_coe_prodMap :
     IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
       (Prod.map (fun s : ℝ => (s : AddCircle (1 : ℝ))) (id : ℝ → ℝ)) :=
@@ -248,8 +225,6 @@ theorem injective_mfderiv_doubleCover (p : ℝ × ℝ) :
   rw [h2, h2] at e2
   exact Prod.ext (by linarith) e2
 
-/-- Immersion test through a cover: if `f ∘ c` has injective differential at `p` and `c` has
-surjective differential at `p`, then `f` has injective differential at `c p`. -/
 theorem injective_mfderiv_of_comp_cover {E₁ E₂ E₃ H₁ H₂ H₃ M₁ M₂ M₃ : Type*}
     [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
     [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [TopologicalSpace H₁] [TopologicalSpace H₂]
@@ -346,10 +321,6 @@ theorem isLocalDiffeomorph_moebiusDouble :
 
 end Smooth
 
-/-- **The Möbius data of the one-sided smoothing theorem.** The tube `Φ ([s], t) = [2 s, t]` is a
-`C^n` local diffeomorphism on `Sc × (-ε, ε)`, equivariant for `(v, t) ↦ (σ v, -t)` and injective
-modulo it; the double cover `π [s] = [2 s]` is a surjective `C^n` local diffeomorphism whose fibres
-are the `σ`-orbits. -/
 theorem moebius_one_sided_data (n : ℕ) (ε : ℝ) :
     IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × ℝ) n moebiusTube
         (univ ×ˢ Ioo (-ε) ε) ∧

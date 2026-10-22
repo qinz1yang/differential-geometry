@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Invariance
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 

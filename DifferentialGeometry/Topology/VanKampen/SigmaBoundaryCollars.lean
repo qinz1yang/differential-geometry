@@ -1,10 +1,6 @@
 import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 import Mathlib.Topology.Homeomorph.Lemmas
 
-/-!
-# SigmaBoundaryCollars
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function

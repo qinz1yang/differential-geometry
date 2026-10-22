@@ -1,35 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainPbr
 
-/-!
-# FC44's CLOSED binding on register V4 (PBR01 + the chain on the register's own stage data)
-
-Lane C14-REG-CHAIN, G4. Blueprint `master207B.tex`, FC44 (`found:fibration-parameter-order`,
-B:9998–10024): KL (15.4) orders `{𝓜, β₃} ≺ {c_slim, Ω_i} ≺ Γ₃ ≺ {Σ₃, Ξ₃} ≺ c_edge ≺ Γ₂ ≺ {Σ₂, Ξ₂}
-≺ c_{2-stratum} ≺ Γ₁ ≺ {Σ₁, Ξ₁} ≺ … ≺ β₂ ≺ Δ ≺ …`; "deliver a register of every consumer
-inequality and its allowed predecessors, including positivity/finiteness of each bound". B:10336:
-PBR01 (with PBR02–PBR03) "supplies FC44's CLOSED binding".
-
-`fc44_closed_binding_RGC`: on every closed standing sequence, ONE strategy `T` (refining
-`closedStrategyCompleteV4C` and the chain caps) such that
-* the register is inhabited (PBR01, `exists_closedRegisterV4`) and the validity record holds;
-* at EVERY register `R`: the chain's numbers are `R`'s STAGE values, chosen first in V4's order
-  (stage → β₃ → circle → β₂ → βc → Δ → …), and they satisfy GAF01's CHOICE in the chain's form
-  (`ClosedStage.chain_numbers_RGC`, i.e. KL's `c, Γ, Σ, Ξ` BEFORE `β₂, Δ`); PR10's `C_ρ` is fixed at
-  the stage, dominates EDP01's chain constant and every stage output's (SMV) constant
-  (`2c_w^{(j)}/Σ_j ≤ C_ρ/100`), and `C_ρΔΛ < 10⁻⁶`; every threshold slot of `T` is positive (the
-  fields `*_pos` of `ClosedThresholdsV4`);
-* every consumer reads the SAME assignment: on every member of `R`'s tail, the final family at
-  `R`'s values and the chain on `R`'s stage data exist (G2/G3).
-The boundary half of FC44 (`r_∂` appended after `V`) is lane BSTG-D1's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,7 +18,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **FC44's closed binding** (see the module header). -/
 theorem fc44_closed_binding_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

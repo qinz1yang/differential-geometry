@@ -2,24 +2,9 @@ import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-!
-# Every marked smoothed point has an original full-marker witness (CGP05, kernel steps)
-
-Blueprint 207B, CGP05 (`lem:fibration-marked-smoothed-witness`, B:4084–4128). For `w ∈ V_i⁰`
-(marker `v_i(w) > .9 R_i`, vector `|u_i(w)| < 5.5 ℓ R_i`) choose a selected `y` with
-`|w - y| < 20 b r(y)` and a CFS14 witness `z ∈ S̃_j` with `|w - z| < ε r(z)`:
-
-* `dist_lt_of_selected_and_witness`: `|z - y| < 128 b max(r z, r y)` (the CFS07 input);
-* `witness_dist_lt_of_scale_chain`: with `σ_z ≤ (5/3) σ_y` (CFS07), `σ_y ≤ 16 R_i` (CGP04),
-  `Σ ≤ ε/640`, `ε ≤ 1/10`, the first proximity `|w - z| < R_i/2400`;
-* `marker_vector_of_close_block`: the block of any preimage `q` of `z` is `(R ζ η, R ζ)`; being
-  within `R_i/1000` of `w`'s block forces `ζ > .899` (so `q ∈ U_i`) and `|η| < 6.2 ℓ`;
-* `witness_dist_lt_of_full_scale`: with `σ_z ≤ 25 R_i/12`, the improved bound (MW).
--/
-
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem dist_lt_of_selected_and_witness {X : Type*} [PseudoMetricSpace X] {w y z : X}
     {b ε ry rz : ℝ} (hb : 1 ≤ b) (hε : ε ≤ 1 / 10) (hry : 0 ≤ ry) (hrz : 0 ≤ rz)
@@ -76,4 +61,4 @@ theorem witness_dist_lt_of_full_scale {d ε S σz R : ℝ} (hε0 : 0 ≤ ε) (hS
   have h := mul_le_mul_of_nonneg_left hσz (mul_nonneg hε0 hS0)
   nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

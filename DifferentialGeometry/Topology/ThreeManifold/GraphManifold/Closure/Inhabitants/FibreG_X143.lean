@@ -1,21 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalLanding
 
-/-!
-# X143: derived edge-circle fibre compatibility
-
-Review 73 D73-4: derive whole-fibre equality from the existing component, junction and
-circle-restriction links, for the pointwise GFIN witness, with no new producer premise.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- Each boundary circle of an edge-circle fibre is a whole fibre of the same circle region. -/
 def DecompositionCertificate.EdgeCircleFibreCompatible
     {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
     (D : DecompositionCertificate W E) : Prop :=
@@ -26,7 +19,6 @@ def DecompositionCertificate.EdgeCircleFibreCompatible
 
 namespace FC39P0
 
-/-- No additional producer hypothesis: whole rims and the existing restriction link suffice. -/
 theorem strongCertificateOfAdapted_GFIN_edgeCircleFibreCompatible
     {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
     (Pr : FC39PreparedV2 W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
@@ -61,4 +53,4 @@ theorem strongCertificateOfAdapted_GFIN_edgeCircleFibreCompatible
   exact hb.symm
 
 end FC39P0
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

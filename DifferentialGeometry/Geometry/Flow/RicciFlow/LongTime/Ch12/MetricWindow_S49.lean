@@ -3,27 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingP
 
 set_option autoImplicit false
 
-/-! # CH12-S49 G2: `hmetric` (physical bound) from the order-zero C^k pullback error
-
-* `pullback_inner_le_of_ckErr_S49`: `ckErr_S45 H g' c f 0 p < δ` gives
-  `c · f^*g' ≤ (1 + δ) · h` on tangent vectors at `p` (order-zero binding of the metric error,
-  same proof as `CuspEmbedding.abs_pullback_inner_sub_le`);
-* `physical_metric_of_heq_S49`: transport of the bound along the actual-flow identification of the
-  survivor representative `ψ` with the discrete map `f` (stage equality + `HEq` of the metric and
-  of the points), the exact shape of the `hmetric` binder of `persistentModelPatch_of_dyadic_lifts_CX5`. -/
-
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- The pointwise `(0,2)`-tensor whose iterated derivatives are measured by `ckErr_S45`. -/
 def scaledMetricError_S49 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier) :
@@ -58,8 +48,6 @@ theorem pullback_inner_le_of_ckErr_S49 (H : FiniteVolumeHyperbolicModel.{u}) {N 
     (metric_inner_self_nonneg _ _ _)))).2
   linarith
 
-/-- Transport of the physical pullback bound from the discrete map `f` (codomain `Q₂ = postStage`)
-to the survivor representative `ψ` (codomain `Q₁ = stage (activeStage t)`). -/
 theorem physical_metric_of_heq_S49 (H : FiniteVolumeHyperbolicModel.{u})
     {Q₁ Q₂ : OrientedThreeStage.{u}} (hQ : Q₁ = Q₂) (m₁ : Q₁.Metric) (m₂ : Q₂.Metric)
     (hm : HEq m₁ m₂) (ψ : H.Carrier → Q₁.Carrier) (f : H.Carrier → Q₂.Carrier)
@@ -84,4 +72,4 @@ theorem physical_metric_of_heq_S49 (H : FiniteVolumeHyperbolicModel.{u})
   have h2 : 0 ≤ H.metric.inner p w w := metric_inner_self_nonneg _ _ _
   nlinarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

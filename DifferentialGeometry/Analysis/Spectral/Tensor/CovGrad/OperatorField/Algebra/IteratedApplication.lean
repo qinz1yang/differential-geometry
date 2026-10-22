@@ -1,9 +1,9 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -41,7 +41,6 @@ def operatorFieldApplicationLeibnizPsi (g : SmoothRiemannianMetric I M) (b c : �
               (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
                 (slotExtend (I := I) (M := M) g (b + j) (c + i) (operatorFieldApplicationLeibnizPsi g b c Φ i j)))
 
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem covGrad_operatorFieldApplicationLeibniz_sum (g : SmoothRiemannianMetric I M) (a b c i : ℕ)
@@ -63,7 +62,6 @@ private theorem covGrad_operatorFieldApplicationLeibniz_sum (g : SmoothRiemannia
       iteratedCovGrad g a b (k + 1) W from (iteratedCovGrad_succ g a b k W).symm]
   congr 1
 
-
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem operatorFieldApplicationLeibnizPsi_succ_zero (g : SmoothRiemannianMetric I M) (b c : ℕ)
@@ -71,7 +69,6 @@ private theorem operatorFieldApplicationLeibnizPsi_succ_zero (g : SmoothRiemanni
     operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) 0 =
       covGrad (I := I) (M := M) g (b + 0) (c + i) (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) :=
   rfl
-
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -87,7 +84,6 @@ private theorem operatorFieldApplicationLeibnizPsi_succ_succ (g : SmoothRiemanni
             (slotExtend (I := I) (M := M) g (b + j) (c + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) :=
   rfl
-
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -180,7 +176,6 @@ theorem iteratedCovGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric 
           (iteratedCovGrad g a b k W)) i]
       rw [operatorFieldApplicationLeibnizPsi_succ_zero]
       abel
-
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

@@ -9,7 +9,7 @@ open Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 private theorem exists_one_le_sq_bound {ι : Type*} [Finite ι] (A : ι → ℝ) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ j, A j ≤ D ^ 2 := by
@@ -117,4 +117,4 @@ theorem exists_uniform_iteratedDs_curvature_bounds
   intro lambda hlambda c J hJ hc hlen htot s u r has hsu hub hI hr hrr hlenr htime hsmall m x
   exact hGood m lambda hlambda c J hJ hc hlen htot s u r has hsu hub hI hr hrr hlenr htime hsmall x
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

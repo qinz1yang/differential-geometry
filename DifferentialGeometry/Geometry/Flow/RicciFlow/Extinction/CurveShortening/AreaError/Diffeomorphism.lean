@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -96,7 +96,7 @@ theorem areaError_postcomposeDiffeomorph [I.Boundaryless] [T2Space Q] [T2Space A
     (Diffeomorph.inner_pullbackMetricCross_comp (g t) Φ (c.lift x t)
       (c.normalVelocityError g J x t) (c.normalVelocityError g J x t))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -110,7 +110,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -143,7 +143,7 @@ theorem CurveMap.ImmersedOn.postcomposeDiffeomorph {c : CurveMap M} {J : Set ℝ
   rw [Diffeomorph.mfderiv_symm_apply_mfderiv_apply, map_zero] at hinv
   exact hi x t ht hinv
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 

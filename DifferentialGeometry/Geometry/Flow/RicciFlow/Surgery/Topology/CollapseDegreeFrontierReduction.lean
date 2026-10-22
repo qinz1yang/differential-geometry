@@ -109,7 +109,7 @@ theorem not_mapDistanceFactorOne_standardEuclideanMetric_scaleMetric :
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [Fact (Module.finrank ℝ E = 3)] {H : Type*} [TopologicalSpace H]
@@ -122,18 +122,18 @@ theorem canonicalStaticInsertionWitness_collapse_mapDistanceFactorOne
     {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
     (w : CanonicalStaticInsertionWitness d A hA D m ε) :
     letI := DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachmentChartedSpace
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd_pos
+      DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
       (inv_pos.mpr d.precision_pos)
     letI := DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_isManifold
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd_pos
+      DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
       (inv_pos.mpr d.precision_pos)
     DifferentialGeometry.Geometry.Metric.MapDistanceFactorOne
       (g.restrictOpen d.oriented.controlledImage) w.data.outMetric w.data.collapse :=
   fun p q => canonicalStaticInsertionWitness_collapse_riemannianEDistOf_le w p q
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -159,9 +159,9 @@ theorem StaticCapWitness.collapse_locallyLipschitz_of_collapseDistanceFactorOne
   refine ⟨univ, Filter.univ_mem, 1, fun y _ z _ => ?_⟩
   simpa using h1 y z
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -270,4 +270,4 @@ theorem rfs_child_comparison_of_terminalFrontiers
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

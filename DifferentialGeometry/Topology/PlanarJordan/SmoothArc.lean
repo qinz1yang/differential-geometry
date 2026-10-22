@@ -232,7 +232,6 @@ theorem exists_smooth_parameter_of_arc_subset_circle
     exists_smooth_complementary_arc_parameter hγ hC hsub
   exact exists_smooth_parameter_of_circle_cut_pair hγ hcut.symm
 
-
 theorem exists_isSmoothEmbedding_complementary_arc
     {γ : AddCircle (1 : ℝ) → Schoenflies.Plane}
     (hγ : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, Schoenflies.Plane) ∞ γ)

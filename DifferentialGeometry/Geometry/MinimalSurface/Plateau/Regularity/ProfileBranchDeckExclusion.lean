@@ -18,9 +18,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- Coincident germs of the actual disk extension at two interior points remain
-coincident after restricting the same disk to an open preimage. No rank
-hypothesis or change of disk is needed for this neighborhood transport. -/
 theorem coincidentGermPairs_restrictPreimage_of_interior_disk_germs
     {M : Type*} [TopologicalSpace M]
     (q : C(closedDisk, M)) {V : Set M} (hV : IsOpen (q ⁻¹' V))
@@ -67,8 +64,6 @@ theorem coincidentGermPairs_restrictPreimage_of_interior_disk_germs
   apply Filter.map_injective (Subtype.val_injective : Function.Injective (Subtype.val : V → M))
   exact (hfull ⟨x, hxV⟩ hx).trans (hgerm.trans (hfull ⟨y, hyV⟩ hy).symm)
 
-/-- A punctured coordinate disk contains a point outside any supplied finite
-set of actual closed-disk source points. -/
 private theorem exists_coordinate_outside_finite
     (e : OpenPartialHomeomorph ℂ ℂ) (h0 : (0 : ℂ) ∈ e.target)
     (D : Set closedDisk) (hD : D.Finite) (ε : ℝ) (hε : 0 < ε) :
@@ -95,9 +90,6 @@ private theorem exists_coordinate_outside_finite
   change e (z : ℂ) = w
   rw [hz, e.right_inv hw.1]
 
-/-- A nontrivial deck-height zero germ would give two coincident regular image
-germs outside the finite removed fibers of the same disk. Thus an empty
-coincident-germ relation on that restriction rules out the zero germ. -/
 theorem IsMorreyDisk.not_branched_height_zero_germ_of_finite_restriction
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -154,10 +146,6 @@ end DifferentialGeometry.Geometry
 
 namespace DiskRegularity.ConsumerAudit
 
-/-- On the literal completed-domain profile disk, every nontrivial deck-height
-difference in an actual branched leading-projection coordinate has nonzero
-germ. The finite exceptional fibers and exclusion of coincident regular germs
-are derived from the profile hypotheses for the same disk and extension. -/
 theorem profile_branched_height_not_zero_germ
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

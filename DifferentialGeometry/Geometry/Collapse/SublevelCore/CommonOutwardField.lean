@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirectio
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
 import DifferentialGeometry.Bundle.Section
 
-/-!
-# A bounded smooth field outward for both distances (LC53)
-
-Frozen blueprint master207A, lemma `lem:collapse-common-outward-field` (LC53, lines 22784–22832).
-On a complete connected manifold with `sec ≥ 0`, for a point `p` and a compact set `S` there are
-`0 < A₀ < A₁` and a global smooth vector field `X` with `|X| < 2`, `X = 0` on the closed ball
-`B̄(p, A₀) ⊇ S`, and `g(X, v) ≤ -1/4` at every `q` with `d(p, q) ≥ A₁` for EVERY inward unit
-direction `v` minimizing the distance to `p` and EVERY one realizing the distance to `S`, including
-points in either cut locus.
-
-The proof is the PC convex-section patching of `exists_smooth_outward_field_at_infinity`
-(`Soul/SoulAngles.lean`) with two families of half-space constraints: the local fields come from
-LC52 (`exists_common_outward_direction`) and the fixed-metric openness lemma
-`eventually_infDist_minimizing_inner_lt` (`Soul/DistanceField.lean`), applied to `{p}` and to `S`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +27,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The point family `𝒰_p(q)` is the closed-set family `minimizingDirectionsTo {p}`. -/
 theorem mem_inwardMinimizingDirections_iff_mem_minimizingDirectionsTo
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) (M := M) g}
     {p q : M} {v : TangentSpace I q} :
@@ -55,9 +38,6 @@ theorem mem_inwardMinimizingDirections_iff_mem_minimizingDirectionsTo
 
 variable [ConnectedSpace M]
 
-/-- **LC53.** A global smooth field, bounded by `2`, vanishing on `B̄(p, A₀) ⊇ S`, with margin
-`-1/4` against every inward unit minimizing direction to `p` and every inward unit direction
-realizing the distance to `S`, at every point with `d(p, q) ≥ A₁`. -/
 theorem exists_smooth_outward_field_two_targets
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈

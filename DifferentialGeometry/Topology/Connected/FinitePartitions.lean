@@ -1,4 +1,5 @@
 import Mathlib.Topology.Connected.Clopen
+
 open Set Function
 set_option autoImplicit false
 

@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.SmoothLog
 import DifferentialGeometry.Geometry.Metric.ExponentialNeighborhood
 import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
 
-
-
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry
@@ -25,19 +23,15 @@ variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
 
-
 theorem minimizingLog_self (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (x : M) : minimizingLog g hg x x = 0 := by
   have h := (minimizingDiagLog_eventually_eq_branch g hg x).eq_of_nhds
   rw [standardDiagonalInverseBranch_inv, diagExpInv_center] at h
   exact congrArg (fun u : TangentBundle I M => (u.2 : E)) h
 
-
-
 def shortGeodesic (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (x y : M) : ℝ → M :=
   intrinsicGeodesic (I := I) g hg x (minimizingLog g hg x y)
-
 
 theorem shortGeodesic_eq_exp (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (x y : M) (t : ℝ) :
@@ -61,8 +55,6 @@ theorem shortGeodesic_self (g : SmoothRiemannianMetric I M)
     shortGeodesic g hg x x t = x := by
   rw [shortGeodesic_eq_exp, minimizingLog_self, smul_zero, expMapIntrinsic_zero]
 
-
-
 theorem shortGeodesic_speed (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) {x y : M}
     (h : Manifold.riemannianEDist I x y ≠ ⊤) (t : ℝ) :
@@ -72,8 +64,6 @@ theorem shortGeodesic_speed (g : SmoothRiemannianMetric I M)
       (Manifold.riemannianEDist I x y).toReal := by
   rw [shortGeodesic, intrinsicGeodesic_speedSq_eq]
   exact minimizingLog_norm g hg h
-
-
 
 theorem exists_smooth_shortGeodesic_neighborhood (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) :
@@ -101,8 +91,6 @@ theorem exists_smooth_shortGeodesic_neighborhood (g : SmoothRiemannianMetric I M
   · apply (hexp.comp (hS.mono inter_subset_left) (fun _ hp => hp.2)).congr
     intro p _
     exact shortGeodesic_eq_exp g hg p.2.1 p.2.2 p.1
-
-
 
 theorem exists_uniform_smooth_shortGeodesic (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) :

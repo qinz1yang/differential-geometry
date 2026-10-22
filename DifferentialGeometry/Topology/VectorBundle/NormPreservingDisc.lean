@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
 
-/-!
-# Norm-preserving bundle isomorphisms restrict to closed disc bundles (LFR51)
-
-Frozen blueprint master207A, lemma `lem:collapse-oriented-finite-soul-types` (LFR51, lines
-29309–29378): the bundle identifications "include closed disk bundles after matching the fiber
-norms" and "preserve unit disks and sphere boundaries". Foundations review §1.2 asks for the
-"norm-preserving disk-bundle isomorphism".
-
-For two smooth Riemannian vector bundles of the same total dimension `m + 1` and a smooth
-diffeomorphism `Φ` of their total spaces with `‖(Φ z).2‖ = ‖z.2‖`, `Φ` restricts to a diffeomorphism
-of the closed `R`-disc bundles with their native boundary charts (`normClosedDiscBundleChartedSpace`)
-and maps boundary points to boundary points (`exists_normClosedDisc_diffeomorph_of_norm_eq`). The
-squared-radius form on the regular sublevels of `fiberRadiusSquared` is
-`exists_closedDisc_diffeomorph_of_norm_eq`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,7 +31,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [IsContMDiffRiemannianBundle IB' ∞ F' V']
 
 omit [IB.Boundaryless] [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-/-- The squared fibre radius is smooth for the boundary model of the closed disc bundle. -/
 theorem contMDiff_fiberRadiusSquared_boundaryModel {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) :
     ContMDiff (bundleRadiusBoundaryModel (IB := IB) hd) 𝓘(ℝ, ℝ) ∞
@@ -56,7 +39,6 @@ theorem contMDiff_fiberRadiusSquared_boundaryModel {m : ℕ}
     contMDiff_fiberRadiusSquared
 
 omit [IB.Boundaryless] [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-/-- Positive levels of the squared fibre radius are regular for the boundary model. -/
 theorem mfderiv_fiberRadiusSquared_boundaryModel_ne_zero {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) {R : ℝ} (hR : 0 < R) (z : TotalSpace F V)
     (hz : fiberRadiusSquared z = R ^ 2) :
@@ -67,9 +49,6 @@ theorem mfderiv_fiberRadiusSquared_boundaryModel_ne_zero {m : ℕ}
   exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
     (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero
 
-/-- **LFR51, squared-radius form.** A norm-preserving smooth diffeomorphism of total spaces
-restricts to a diffeomorphism of the closed `R`-disc bundles `{fiberRadiusSquared ≤ R²}` with their
-regular-sublevel structures. -/
 theorem exists_closedDisc_diffeomorph_of_norm_eq {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (hd' : Module.finrank ℝ (EB' × F') = m + 1)
     (Φ : Diffeomorph (IB.prod 𝓘(ℝ, F)) (IB'.prod 𝓘(ℝ, F')) (TotalSpace F V)
@@ -105,10 +84,6 @@ theorem exists_closedDisc_diffeomorph_of_norm_eq {m : ℕ}
     (fun y hy => by rwa [← hsq, Φ.apply_symm_apply])
     (fun z _ => Φ.symm_apply_apply z) (fun y _ => Φ.apply_symm_apply y)
 
-/-- **LFR51, norm-preserving disk-bundle isomorphism.** A smooth diffeomorphism of total spaces
-with `‖(Φ z).2‖ = ‖z.2‖` restricts to a diffeomorphism of the closed `R`-disc bundles
-`{‖z.2‖ ≤ R}` with their native boundary charts; it is `Φ` on points and maps the boundary sphere
-bundle onto the boundary sphere bundle. -/
 theorem exists_normClosedDisc_diffeomorph_of_norm_eq {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (hd' : Module.finrank ℝ (EB' × F') = m + 1)
     (Φ : Diffeomorph (IB.prod 𝓘(ℝ, F)) (IB'.prod 𝓘(ℝ, F')) (TotalSpace F V)

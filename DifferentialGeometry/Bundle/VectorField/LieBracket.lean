@@ -1,7 +1,6 @@
 import DifferentialGeometry.Bundle.VectorField.Pushforward
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
-
 namespace DifferentialGeometry
 
 open Bundle

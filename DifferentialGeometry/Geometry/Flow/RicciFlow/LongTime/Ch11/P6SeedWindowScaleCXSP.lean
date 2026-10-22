@@ -1,24 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedWindowConstantsCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedArithmeticCXSP
 
-/-!
-# CX-SPINE G7: physical seed scales from dimensionless window constants
-
-Set `Q = H / r²`, `ell = lam / sqrt Q`, `K = k Q`, `tau = delta / Q`,
-and `a = t - tau`. These are elementary scale identities and inequalities.
-The existential corollary chooses all constants before `r` and `t`.
-In particular, `Q * tau = delta` is a fixed positive dimensionless depth.
-Neither a positive stage age nor the terminal distance margin is asserted here.
--/
-
 set_option autoImplicit false
 
 open scoped NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Dimensionless bounds imply the physical radius, curvature, time, age,
-and drift inequalities at every legal seed scale. -/
 theorem seed_window_scale_of_constants_CXSP
     {H M Δ γ k lam delta : ℝ} (hH : 4 ≤ H) (hM : 0 < M)
     (Ctime Cgrad : ℝ≥0) (hlam : 0 < lam) (hdelta : 0 < delta)
@@ -124,7 +112,6 @@ theorem seed_window_scale_of_constants_CXSP
           _ = (Δ * r * ell) * (Real.sqrt Q) ^ 2 := by ring
           _ = (Δ * r * ell) * Q := by rw [hrootSq]
 
-/-- Choose the positive dimensionless constants before any seed radius or time. -/
 theorem exists_seed_window_scale_CXSP
     {H M Δ γ : ℝ} (hH : 4 ≤ H) (hM : 0 < M)
     (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
@@ -147,4 +134,4 @@ theorem exists_seed_window_scale_CXSP
   exact seed_window_scale_of_constants_CXSP hH hM Ctime Cgrad hlam hdelta hJ hHi
     hlamH hlamγ hgrad hkLam hdeltaH htimeDim hdrift
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

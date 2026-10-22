@@ -1,33 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalarTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalarTransportPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
-
-/-!
-# S-CH11-FIX7 port of astra `AffineEventDistanceScalar`（`PortC11P`）
-
-来源：donor `AffineEventDistanceScalar.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 3 个 error；本 port 只做 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `AffineEventPrefix.hasUniformDistanceScalar_event` 陈述：行尾 `).` 换行后接字段名在本树
-  parse 不过，字段 `HasUniformDistanceScalar` 挪到 `)` 同一行；匿名构造子里的 `by omega`
-  面对 `J.toHistory.eventCount`，先 `change _ < J.eventCount`（defeq，omega 只认 `J.eventCount`）。
-* `hasUniformDistanceScalar_at_affine_join` 的两处 `simpa only [hji] / [hki] using hcert`：
-  目标类型依赖 `i`（stage 参数），simp 不能改写，换成 `rw [hji] at hcert; exact hcert`。
--/
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- Equality of the actual terminal opens identifies the chosen point maps:
-both are the inclusion of the same retained point into that open. -/
 private theorem scalar_data_terminal_transport
     {P Q D M : OrientedThreeStage.{u}}
     (X : SmoothCutCapTransition P Q D M)
@@ -50,8 +35,6 @@ private theorem scalar_data_terminal_transport
   rw [hii]
   exact h
 
-/-- Time translation preserves the original terminal metric and output metric.
-The chosen terminal-point map is identified using its actual inclusion equation. -/
 theorem hasUniformDistanceScalar_translate_retained_event
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
@@ -63,8 +46,6 @@ theorem hasUniformDistanceScalar_translate_retained_event
     E.oldTerminal (translate_retained_event E c).oldTerminal
     E.oldTerminal_eq (translate_retained_event E c).oldTerminal_eq E.oldOutput h
 
-/-- Cast an actual retained event using the stage and clock identifications
-carried by its affine presentation. -/
 private theorem hasUniformDistanceScalar_of_retained_event_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s)
@@ -78,8 +59,6 @@ private theorem hasUniformDistanceScalar_of_retained_event_heq
   cases eq_of_heq hE
   exact h
 
-/-- Every actual event of the affine tail keeps the same certificate and
-constant; no metric rescaling occurs in a clock translation. -/
 theorem AffineEventPrefix.hasUniformDistanceScalar_event
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ} {C : ℝ≥0}
     {n : Fin (K.eventCount + 1)} (A : AffineEventPrefix K J c offset n)
@@ -95,8 +74,6 @@ theorem AffineEventPrefix.hasUniformDistanceScalar_event
     (hasUniformDistanceScalar_translate_retained_event
       (K.coreEvent (i.castLE (Nat.le_of_lt_succ n.isLt))) c h)
 
-/-- Concrete receiving rule for an actual full join: each event is either an
-unchanged old-prefix event or an event of the same selected translated tail. -/
 theorem hasUniformDistanceScalar_at_affine_join
     {H K J : RetainedCoreHistory.{u}} {c : ℝ} {C : ℝ≥0}
     (hp : H.toHistory.IsPrefixOf J.toHistory)
@@ -123,4 +100,4 @@ theorem hasUniformDistanceScalar_at_affine_join
     rw [hki] at hcert
     exact hcert
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

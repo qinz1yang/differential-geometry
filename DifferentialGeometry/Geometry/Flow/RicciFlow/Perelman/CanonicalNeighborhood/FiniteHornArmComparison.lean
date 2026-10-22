@@ -11,9 +11,9 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -147,7 +147,6 @@ theorem exists_finiteHorn_arm_comparison_depth :
     (arm 1 b2) (hSarm 1 b2 ⟨(hb1.trans_le hb12).le, hbL⟩)).1
   simpa only [hd₁, hd₂, ENNReal.toReal_ofReal dist_nonneg] using h
 
-
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_arm_comparison_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
@@ -219,5 +218,4 @@ theorem finiteHorn_arm_comparison_of_endRay_dist_lt_sum
     (arm 1 b2) (hSarm 1 b2 ⟨(hb1.trans_le hb12).le, hbL⟩)).1
   simpa only [hd₁, hd₂, ENNReal.toReal_ofReal dist_nonneg] using h
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

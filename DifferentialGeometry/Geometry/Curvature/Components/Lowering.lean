@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Components.Basic
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 

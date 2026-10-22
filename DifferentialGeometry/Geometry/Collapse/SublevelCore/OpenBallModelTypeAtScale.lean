@@ -5,30 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 
-/-!
-# LC57/LC61, noncompact branch, from LC56 at one fixed scale: every open ball is the model
-
-Master207A, A:23106 (LC57) and A:23460 (LC61), the branch of a NONCOMPACT model `(N, g, n)` with
-`sec ≥ 0`. The data are LC56's items, unbundled: (1) pointed Gromov–Hausdorff convergence
-`(M_i, p_i) → (N, n)` with `p_i = j i n`; (2) actual partial diffeomorphisms `j i : N ⇀ M i` with
-the A1 encoding of the exhaustion and `C¹` convergence (per radius, after a shift, of the pullbacks
-`pullbackMetricOn`); (3) a supplied LC21 cone package `(C, o)` of `(N, n)`; (4) the separate
-curvature bounds `sec_{g_i} ≥ -H_i⁻²` on `B(p_i, H_i)`, `H_i → ∞`.
-
-Conclusion: there is `R₀ > 0` such that for every fixed `R ≥ R₀` one tail has, for every
-`ρ ∈ [1/5, 2]`, a diffeomorphism of the OPEN distance ball `B(p_i, ρ R)` (original metric) onto the
-model `N` (an open partial diffeomorphism with target everything).
-
-Proof at the fixed scale `R` (rescaled instances supplied by name):
-* LC54 with open cores (`exists_point_outward_normalFlow_openCore`): field `V`, coordinate `u`,
-  `int {u ≤ T} ≅ N`;
-* LC30 at `R` on the model (`exists_point_distance_core_function_at_scale`): `ζ`;
-* LC57 (1)–(2) (`exists_scale_eventually_cone_radial_witnesses`): `η_i`;
-* GAP A2 (`exists_shifted_buffered_maps_at_scale`): the buffered LC50 data on `B(n, 11R)`;
-* GAP B (`radialScaled_field_pairing_le`): the collar pairing of `R • V` at `R⁻² g`;
-* `eventually_open_ball_sublevel_type`: `B_R(p_i, ρ) ≅ int {u ≤ ρ'}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -62,7 +38,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- Shifting the index of an eventual statement. -/
 theorem eventually_atTop_of_eventually_add_nat {P : ℕ → Prop} (i₀ : ℕ)
     (h : ∀ᶠ k in atTop, P (k + i₀)) : ∀ᶠ i in atTop, P i := by
   obtain ⟨K, hK⟩ := eventually_atTop.mp h
@@ -70,10 +45,6 @@ theorem eventually_atTop_of_eventually_add_nat {P : ℕ → Prop} (i₀ : ℕ)
   have h' := hK (i - i₀) (by omega)
   rwa [Nat.sub_add_cancel (by omega : i₀ ≤ i)] at h'
 
-/-- **LC57/LC61 noncompact branch from LC56 at a fixed scale.** For a complete connected
-noncompact model with `sec ≥ 0`, LC56's data (pointed convergence with `p_i = j i n`, the A1
-maps, a cone package, separate curvature bounds) give `R₀ > 0` such that for every `R ≥ R₀` one
-tail has every open ball `B(p_i, ρ R)`, `ρ ∈ [1/5, 2]`, diffeomorphic to the model `N`. -/
 theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
     (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
@@ -96,13 +67,11 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
-  -- LC54 with open cores, in the original metric
   obtain ⟨V, ℓ, hℓ, A₂, hA₂, hVB, hVdir, u, hu, hucpt, -, hsmooth, hdu, hcore⟩ :=
     exists_point_outward_normalFlow_openCore g hNorm
       (fun x => (sectionalBoundedBelowAt_zero_iff g x).mp (hsec x)) n
   set T₀ : ℝ := ℓ + 1 with hT₀def
   obtain ⟨B₀, hB₀⟩ := (hucpt T₀).isBounded.subset_ball n
-  -- thresholds: the model cone map for `ζ`, and LC57 (1)–(2) for `η_i`
   set τ : ℝ := radialSmoothingConeError ((1 / 64) / 4) / 2 with hτdef
   have hrs : 0 < radialSmoothingConeError ((1 / 64 : ℝ) / 4) :=
     radialSmoothingConeError_pos (by norm_num)
@@ -123,14 +92,12 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
   have hRB : 2 * B₀ + 1 ≤ R := (le_max_right _ _).trans ((le_max_right _ _).trans hRR)
   have hR : 0 < R := by linarith
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
-  -- `ζ`: LC30 at scale `R` on the model
   have hsecN : ∀ y ∈ Metric.ball n (400 * R),
       SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := fun y _ =>
     (hsec y).mono (by have := sq_nonneg R⁻¹; nlinarith)
   obtain ⟨ζ, hζclose, hζlip, Wζ, hWζ, hcollarW, hζW⟩ :=
     exists_point_distance_core_function_at_scale g hmetricN hR (hR₁ R hR hR1).some Hc hsecN
       (by linarith)
-  -- `η_i`: LC57 (1)–(2) at scale `R`, as the core theorems' inputs
   let Q : ∀ i, (M i → ℝ) → Prop := fun i F =>
     letI := (mM i).rescale R⁻¹ (inv_pos.mpr hR)
     let gR : SmoothRiemannianMetric I (M i) :=
@@ -154,7 +121,6 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     have hηi : η i = hi.choose := dite_eq_left hi
     rw [hηi]
     exact hi.choose_spec
-  -- the buffered LC50 data at scale `R`
   obtain ⟨i₀, hsub, hU, hsrc, hpull, hconvR, hball⟩ :=
     exists_shifted_buffered_maps_at_scale g gSeq n j hC1 hR
   have hnU : n ∈ Metric.ball n (11 * R) := Metric.mem_ball_self (by positivity)

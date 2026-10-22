@@ -11,10 +11,8 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
   (a : Cofan A) (b : Cofan B) (F : a.pt ⟶ b.pt)
   (hF : ∀ i, a.inj i ≫ F = f i ≫ b.inj i)
 
-
 def cokernelCofan : Cofan (fun i => cokernel (f i)) :=
   Cofan.mk (cokernel F) (fun i => cokernel.map (f i) F (a.inj i) (b.inj i) (hF i).symm)
-
 
 def cokernelCofanIsColimit (ha : IsColimit a) (hb : IsColimit b) :
     IsColimit (cokernelCofan f a b F hF) := by

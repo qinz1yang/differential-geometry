@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDStayWinGa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDBootstrapBallHCTD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistLargeWinDLW
 
-/-!
-# D3：hdistL_large / hdistLA 窗形的 hTR‴ gate + 天花板孪生（O-CH11-HCTD，后缀 `_HCTD`）
-
-* `hdistL_large_win_gate_HCTD`：`hdistL_large_win_DLW` 逐字，`hfamT` / `hTR` / 结论三处 frame 换 hTR‴ 形
-  （`hsm` 后 gate 块，`hradii` 后 `hdσ` 与 `hceil`；`q`、`Aseed` 隐式），调用换 D1 / D2 孪生；stay 调用在
-  `L/2` 处的 `hdσ` 由 `hdσ` 与 `L → ∞`（`0 ≤ L` eventually）单调导出。
-* `hdistLA_win_of_TRs_gate_HCTD`：`hdistLA_win_of_TRs_DLW` 逐字，前提 `hTRs` 的 `hcon` 部分换
-  `∀ Aseed > 1`（Aseed 在外层）+ hTR‴ frame，`hsep`（driver hsepWK）部分不变；结论槽 `hdistLA` 的 frame 在
-  `hdσ` 之后加 `hceil`（= `hdistLA‴`，与 HCT 的 FOOT4 gate 链槽形一致）。证明：`Aseed` 取槽的 `Aseed`，
-  gate 块与 `hceil` 原样传给 `hTRf` 与 `hdistL_large`；`hfamT` 构造忽略新前缀。
-槽形收窄 = 义务变弱（§0.2）；旧 → 新由忽略新前缀得。无新 binder / Prop。
-生成器 build-logs/scratch/O-CH11-HCTD/gen/gen_d3.py。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,27 +10,25 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
   SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
   p6X1std_C11GT6 p6X2std_C11GT6 p6Ctime_C11G7B p6BadC_C11G2 htransMBad_C11G7B)
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- **G4b G1 孪生（`_DLW`，PROVISIONAL[`hTR`, `hfamT` 窗形]）**。 -/
 theorem hdistL_large_win_gate_HCTD :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {qp : CutoffParameters} {Ktr : ℝ → ℝ → ℝ}
       {q : CutoffParameters} {Aseed : ℝ},
     1 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
@@ -58,7 +42,7 @@ theorem hdistL_large_win_gate_HCTD :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -126,7 +110,7 @@ theorem hdistL_large_win_gate_HCTD :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -183,7 +167,7 @@ theorem hdistL_large_win_gate_HCTD :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -251,7 +235,6 @@ theorem hdistL_large_win_gate_HCTD :
     aSeed haT hclock hone hsm hvolG h2G hnrG seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel
       hgood haS hTnS
     hroom hradii hdσ hceil
-  -- stay 用 L/2（hgood 对 L 反单调）
   have hL2 : Tendsto (fun k => L k / 2) atTop atTop := hL.atTop_div_const two_pos
   have hdσ2 : ∀ᶠ k in atTop,
       riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
@@ -296,7 +279,6 @@ theorem hdistL_large_win_gate_HCTD :
   have htr := hTR T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm hvolG h2G hnrG seedTrace
     σ y R hsT has
     L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ hceil i hi
-  -- 显式常数 Q
   obtain ⟨Q, hQ⟩ : ∃ Q : ℝ, Q = max (max (9 * Ktr r T) 4) 1 := ⟨_, rfl⟩
   have hQ1 : (1 : ℝ) ≤ Q := hQ ▸ le_max_right _ _
   have hQ4 : (4 : ℝ) ≤ Q := hQ ▸ (le_max_right _ _).trans (le_max_left _ _)
@@ -353,7 +335,6 @@ theorem hdistL_large_win_gate_HCTD :
     rw [hzc']
     exact hz
   have hstay' := hst tt htt htσ a₁ haSa₁ ha₁t (le_of_eq ha₁eq'.symm) z' hP A₁
-  -- 整窗逐点界（hTR，∀ 深度）+ 整窗 stay，搬到 slab 形
   have hpt : ∀ s ∈ Icc τ t,
       ((Kh k).event (i k)).incoming.flow.scalar s z ≤ Q * R k ∧
       riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric s)
@@ -391,7 +372,6 @@ theorem hdistL_large_win_gate_HCTD :
     have h := hstay' sI ha₁s hst'
     rw [hd, ObservedHistory.stageMetric_castSucc_apply] at h
     exact h
-  -- 数值（E1）（E2）
   have hE1 : 8 * T * Real.sqrt (cDist_P6DL2 C2 Q) ≤ Real.sqrt (R k) := by
     have := Real.sqrt_nonneg (R k)
     linarith only [hRk, this]
@@ -431,7 +411,6 @@ theorem hdistL_large_win_gate_HCTD :
          mul_le_mul_of_nonneg_left (by linarith only [hτ1]) hc8
     _ ≤ 1 := hdrift
 
-/-- **G4b 槽（`_DLW`，PROVISIONAL[`hTRs`]）**：顶层 `hdistLA` 槽逐字（εP6 ≤ ε₀）。 -/
 theorem hdistLA_win_of_TRs_gate_HCTD :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -444,7 +423,7 @@ theorem hdistLA_win_of_TRs_gate_HCTD :
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -476,7 +455,7 @@ theorem hdistLA_win_of_TRs_gate_HCTD :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -516,7 +495,7 @@ theorem hdistLA_win_of_TRs_gate_HCTD :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -572,7 +551,7 @@ theorem hdistLA_win_of_TRs_gate_HCTD :
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -590,7 +569,7 @@ theorem hdistLA_win_of_TRs_gate_HCTD :
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
               riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
                 ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -650,13 +629,13 @@ theorem hdistLA_win_of_TRs_gate_HCTD :
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
     hε hC1 hC2 hCt
   obtain ⟨pF, records, hprad, hpord, hpacc, hpq, hcan, hlink, hradl, hold, hδ, hrec⟩ :=
-    GC.LongTime.Ch11.exists_records_of_prepared_chain_v3_C12R T.toChain F hF q hq
+    DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain_v3_C12R T.toChain F hF q hq
   obtain ⟨hsep, hcon⟩ := hTRs hfine hs hW Cdist εReserve T
     hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt
     pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
   have hC2' : 1 ≤ C2 := by
     rw [hC2]
-    exact GC.LongTime.Ch11.one_le_C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ
+    exact DifferentialGeometry.RicciFlow.LongTime.one_le_C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ
   have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
     have := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
@@ -687,12 +666,4 @@ theorem hdistLA_win_of_TRs_gate_HCTD :
       hsel hgood haS hTnS hroom hradii i hi T hT C hC).mono
     fun k hk e _ b hlt => hk e b hlt
 
-
-/-- consumer：常值选择子 `εP6 := ε₀` 时给 `hdistLA‴` 槽（hTRs‴ 前提）。 -/
-example : True := by
-  obtain ⟨ε₀, _hε₀, hDL⟩ := hdistLA_win_of_TRs_gate_HCTD.{u}
-  have _h := fun (P : OrientedThreeStage.{u}) (g : P.Metric) =>
-    hDL P g (fun _ _ => ε₀) (fun _ _ => le_rfl)
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

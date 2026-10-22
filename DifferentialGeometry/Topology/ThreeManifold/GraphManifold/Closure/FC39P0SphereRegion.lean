@@ -1,34 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereRegionRounding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Corners
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ circle kind, the circle region
-
-Part B of the circle kind of the S³ inhabitant: `sphereCircleRegion : CircleRegion sphereW` on the
-SAME base, domain, projection and trivialisation as `sphereCircleBundle` (part A), with
-
-* the four ADAPTED defining functions `N = 1 − 16/ψ²`, `S = 1 − ψ²`, `B = −(q₀ + 3/5)`,
-  `T = q₀ − 3/5` (`circDefining`, draft order), `C₁ = [1, 4]²`;
-* the four adapted corner charts (`circCorner`, scale `1/16`, first label the `ψ`-face, second
-  label the `r`-face);
-* the common rounding `circRounding`;
-
-and the restriction link `sphereCircleRestriction : CircleRestrictionLink sphereCircleBundle
-sphereCircleRegion` with `ι = id`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- **The S³ circle region** (the circle kind of the one S³ configuration). -/
 def sphereCircleRegion : CircleRegion sphereW where
   Base := sphereCircleBaseOpens
   domain := sphereCircleDomain
@@ -80,7 +63,6 @@ theorem sphereCircleRegion_cornerChart (k : Fin 4) :
 theorem sphereCircleRegion_cornerScale (k : Fin 4) : sphereCircleRegion.cornerScale k = 1 / 16 :=
   rfl
 
-/-- The region of the circle region is the region of the circle bundle. -/
 theorem sphereCircleRegion_region : sphereCircleRegion.region = sphereCircleBundle.region :=
   rfl
 
@@ -89,7 +71,6 @@ theorem bijective_mfderiv_id_CIRCB (c : sphereCircleBaseOpens) :
   rw [mfderiv_id]
   exact ⟨fun _ _ h => h, fun v => ⟨v, rfl⟩⟩
 
-/-- **The restriction link** of the S³ circle region to the S³ circle bundle, `ι = id`. -/
 def sphereCircleRestriction : CircleRestrictionLink sphereCircleBundle sphereCircleRegion where
   region_eq := rfl
   ι := id
@@ -112,4 +93,4 @@ def sphereCircleRestriction : CircleRestrictionLink sphereCircleBundle sphereCir
 theorem sphereCircleRestriction_ι (c : sphereCircleBaseOpens) : sphereCircleRestriction.ι c = c :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

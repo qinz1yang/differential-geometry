@@ -2,25 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TrackedBall_S7
 
 set_option autoImplicit false
 
-/-!
-# CH12-S70 / G1c: the tracked set at a stage is open and preconnected
-
-`{z | ∃ x ∈ B, TrackedAt_S70 K hle J x z}` is the image of the survivor domain points
-`y` with `backwardSurvivorMap y ∈ J '' B`.  Since `backwardSurvivorMap` is a smooth embedding
-with open image, the tracked set is open when `J '' B` is open, and preconnected when `J '' B` is
-preconnected and every point of `B` survives (`hsurv`).  These discharge `hY`, `hV` of
-`tracked_survives_event_S70`.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -60,4 +50,4 @@ theorem isPreconnected_tracked_S70 (K : ObservedHistory.{u}) {j0 j : Fin (K.even
     exact hJB
   exact h1.image _ continuous_subtype_val.continuousOn
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

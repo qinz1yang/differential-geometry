@@ -5,48 +5,16 @@ import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
 import DifferentialGeometry.Topology.Manifold.CollarFamily
 import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 
-/-!
-# A torus decomposition as a torus presentation
-
-Packet B0 of the X38 survey (`handoffs/20261004-survey-b-with-tori.md` §3, review 20 §5.1–5.2).
-A `TorusDecomposition M` keeps its cut carrier, components, gluing, `SmoothAssembly` and oriented
-reconstruction, but its signed seams need not have pairwise disjoint targets, which a
-`TorusPresentation` requires. The zero tori `torusInPrime` are compact and pairwise disjoint, so
-one uniform width `δ ∈ (0, 1]` makes the shrunk seams `(t, s) ↦ primeSeam j (t, δ s)` pairwise
-disjoint (`exists_disjoint_shrinkSignedCollar`, through
-`Collar.disjointFamily_of_shrinking_families` applied to the seams clamped to `|s| ≤ 1/2`;
-`exists_width`). With the same `δ` on both half
-collars of every pairing (`TorusPairing.shrink` of `torusPairing`, whose reversal is the assembly's
-`boundary_reversing`) the decomposition is a torus presentation of `NoCuts.carrier M`
-(`presentationOfWidth`): same cut carrier and components, no external tori, reconstruction
-`D.reconstruction`, interior chart `D.reconstruction` on the assembly's interior image, and
-orientation from `quotient_oriented` followed by the oriented reconstruction.
-`DecompositionPresentation D` records the identifications (cut carrier, components, seam index,
-width, signed seams `primeSeam j (t, δ s)`, matchings, `cutMap = D.reconstruction ∘ quotientMap`);
-`exists_decompositionPresentation` is the frozen X38 statement, all ledger fields by `rfl`.
-
-Port bridge. For any such record the ports of every piece are π₁-injective at every basepoint
-when `D` is incompressible (`DecompositionPresentation.pieceBoundaryTori_incompressible`): a port
-followed by the piece-to-`M` map is the zero torus `torusInPrime j` on a left side
-(`cutMap_leftCollar_zero`) and `rightTorusInPrime j = torusInPrime j ∘ matching⁻¹` on a right side
-(`cutMap_rightCollar_zero`), so `injective_inner_of_composite` applies. With at least one seam,
-every piece of a torus presentation of a closed connected manifold owns a side
-(`TorusPresentation.nonempty_ownedSide_of_pairing_pos`; a piece without sides would have clopen
-image). For the actual `D` every component carrier therefore has incompressible boundary tori
-exhausting its boundary, nonempty when `0 < D.boundary.count`
-(`exists_incompressible_boundaryTori`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
-open GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier Q))
 
@@ -120,9 +88,9 @@ theorem card_ownedSide_pos (hn : 0 < T.pairing.count) (i : Fin T.components.coun
   have := T.nonempty_ownedSide_of_pairing_pos hn i
   exact Fintype.card_pos
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
-namespace GC.Topology.TorusDecomposition
+namespace DifferentialGeometry.Topology.TorusDecomposition
 
 private def clampHalf (s : ℝ) : ℝ := max (-(1 / 2)) (min s (1 / 2))
 
@@ -346,15 +314,15 @@ def presentationOfWidth (hdisj : Pairwise fun i j =>
   seam_positive i t s hs h1 := by
     change D.reconstruction.val (D.reconstructionAtlas.seam i (t, δ * s)) =
       D.reconstruction.val (D.boundary.quotientMap (D.boundary.rightCollar i
-        (D.boundary.matching i t, halfSpaceScale hδ (halfPoint s hs))))
+        (D.boundary.matching i t, halfSpaceScale hδ (halfSpacePoint s hs))))
     rw [halfSpaceScale_halfPoint, D.reconstructionAtlas.seam_positive i t (δ * s) _ (by nlinarith)]
   seam_negative i t s hs h1 := by
     change D.reconstruction.val (D.reconstructionAtlas.seam i (t, δ * s)) =
       D.reconstruction.val (D.boundary.quotientMap (D.boundary.leftCollar i
-        (t, halfSpaceScale hδ (halfPoint (-s) (neg_nonneg.mpr hs)))))
+        (t, halfSpaceScale hδ (halfSpacePoint (-s) (neg_nonneg.mpr hs)))))
     rw [halfSpaceScale_halfPoint]
-    have e : halfPoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.mpr hs)) =
-        halfPoint (-(δ * s)) (neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) := by
+    have e : halfSpacePoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.mpr hs)) =
+        halfSpacePoint (-(δ * s)) (neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) := by
       congr 1
       ring
     rw [e, D.reconstructionAtlas.seam_negative i t (δ * s)
@@ -454,7 +422,7 @@ theorem pieceBoundaryTori_incompressible
     ⟨fun y => P.presentation.cutMap y.val,
       (P.presentation.reconstruction.continuous.comp
         P.presentation.pairing.quotientMap.continuous).comp continuous_subtype_val⟩
-  apply GC.Topology.injective_inner_of_composite _ g x
+  apply DifferentialGeometry.Topology.injective_inner_of_composite _ g x
   obtain ⟨f, hf, hfeq⟩ : ∃ f : C(Torus, M.Carrier),
       (∀ x, Function.Injective (FundamentalGroup.map f x)) ∧ ∀ t,
         P.presentation.cutMap (P.presentation.sideCollar
@@ -487,4 +455,4 @@ theorem exists_incompressible_boundaryTori
     P.presentation.pieceBoundaryTori_image i, fun hpos =>
       P.presentation.card_ownedSide_pos hpos i⟩
 
-end GC.Topology.TorusDecomposition
+end DifferentialGeometry.Topology.TorusDecomposition

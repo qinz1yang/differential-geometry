@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 import Mathlib.Topology.Order.Compact
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian
@@ -45,7 +44,6 @@ theorem eventually_le_radialDistanceCutoff_of_isCompact
     (div_le_iff₀ hpos).mpr hdist
   exact (by linarith : c ≤ 1 - (riemannianEDistOf g p x).toReal / R i).trans
     (le_max_right _ _)
-
 
 theorem exists_eventually_abs_le_mul_radialDistanceCutoff
     (g : SmoothRiemannianMetric I M) (p : M)

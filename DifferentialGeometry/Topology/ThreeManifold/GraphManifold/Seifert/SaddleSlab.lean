@@ -2,43 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarM
 import DifferentialGeometry.Topology.Morse.CriticalPoints
 import DifferentialGeometry.Topology.Morse.ModelTransport
 
-/-!
-# The pants as a one-saddle slab
-
-Packet SP of the P1 elementarization survey (the crux of RG03). The part of a surface between two
-regular levels of a Morse function that contains one two-sided critical point of index one, with
-two boundary circles below and one above, is modelled by `planarModel 3` itself, so no planar
-diffeomorphism is needed. Put `pantsLower z = q₊ z * q₋ z`, where `q± z = ‖z ∓ 3/2‖² - 1/4` cut
-out the holes, `pantsUpper z = 9 - ‖z‖²` and `pantsHeight = pantsLower / (pantsLower + pantsUpper)`.
-The denominator is `‖z‖⁴ + 3 ‖z‖² + 13 - 9 x² ≥ (x² - 3)² + 4`, `x = re z`, so `pantsHeight` is
-smooth on `ℂ` and `pantsHeight ⁻¹' Icc 0 1 = planarModel 3` (`pantsHeight_preimage_Icc`). Level
-`0` is the pair of hole circles and level `1` the outer circle; on `pantsSurface` the boundary
-points are exactly the points of level `0` or `1`, and collar `j` lies on level `1` for `j = 0`
-and on level `0` otherwise.
-
-The differential is `(Q dP - P dQ) / D²` with `P = pantsLower`, `Q = pantsUpper`, `D = P + Q`.
-On the model its `im`-component is `im z` times a positive factor, and on the real axis its
-`re`-component is `x` times `-2 (s² - 18 s + 41) / D²`, `s = x²`, whose roots `9 ± 2 √10` avoid
-`[0, 1] ∪ [4, 9]`. So `0` is the only critical point in the slab, with value `4/13` and Hessian
-`diag (-82, 80) / 169`: it is nondegenerate of index one, also for the model `saddleModel` on
-`MorseModel 2`. For one circle below and two above use `1 - pantsHeight`.
-
-The naive model `{z | |x² - y²| ≤ 1 ∧ ‖z‖ ≤ 2}` of the saddle is star-shaped
-(`starConvex_saddleCross`): it is the handle neighbourhood, a disc bounded by four level arcs and
-four arcs of the circle, not the slab.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def pantsLower (z : ℂ) : ℝ := (z.re ^ 2 + z.im ^ 2 + 2) ^ 2 - 9 * z.re ^ 2
 
@@ -235,7 +209,6 @@ theorem hasFDerivAt_pantsHeight (z : ℂ) : HasFDerivAt pantsHeight
     field_simp
     ring
 
-
 theorem fderiv_pantsHeight (z : ℂ) : fderiv ℝ pantsHeight z =
     (z.re * pantsCoeffRe z) • Complex.reCLM + (z.im * pantsCoeffIm z) • Complex.imCLM :=
   (hasFDerivAt_pantsHeight z).fderiv
@@ -399,4 +372,4 @@ theorem starConvex_saddleCross :
   · rw [norm_smul, Real.norm_of_nonneg hb]
     nlinarith [hz.2, norm_nonneg z]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientConnectionContinuity
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn
 open Bundle Filter Set
@@ -49,7 +48,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-
 theorem solution_chartChristoffel_jets_continuousOn_carrier
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -75,7 +73,6 @@ theorem solution_chartChristoffel_jets_continuousOn_carrier
       (fun n => S.base.metric (τ n)) (S.base.metric t) p hW (fun _ hx => hx) hgram i j k
     exact MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv hW hK hKW hchr
       (fun n => hs (τ n)) (hs t) r
-
 
 theorem exists_uniform_chartChristoffel_jet_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -105,7 +102,6 @@ theorem exists_uniform_chartChristoffel_jet_bound
     _ ≤ ‖F (t, y)‖ := norm_le_pi_norm (F (t, y)) i
     _ ≤ C := hC ⟨(t, y), ⟨ht, hy⟩, rfl⟩
     _ ≤ max C 0 := le_max_left _ _
-
 
 theorem solution_chartInvGram_jets_continuousOn_carrier
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -140,7 +136,6 @@ theorem solution_chartInvGram_jets_continuousOn_carrier
     exact MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv hW hK hKW hconv
       (fun n => hs (τ n)) (hs t) r
 
-
 theorem exists_uniform_chartInvGram_jet_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -167,4 +162,4 @@ theorem exists_uniform_chartInvGram_jet_bound
     _ ≤ C := hC ⟨(t, y), ⟨ht, hy⟩, rfl⟩
     _ ≤ max C 0 := le_max_left _ _
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

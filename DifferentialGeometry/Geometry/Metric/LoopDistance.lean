@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import Mathlib.Topology.ContinuousMap.Compact
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -28,7 +26,6 @@ theorem riemannianLoopEDist_ne_top (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   change (⨆ θ, edist (γ₀ θ) (γ₁ θ)) ≠ ⊤
   rw [← ContinuousMap.edist_eq_iSup]
   exact edist_ne_top _ _
-
 
 def riemannianLoopDistance (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ₀ γ₁ : freeLoop M) : ℝ≥0 := (⨆ θ, riemannianEDistOf g (γ₀ θ) (γ₁ θ)).toNNReal

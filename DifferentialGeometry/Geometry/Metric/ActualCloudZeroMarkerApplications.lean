@@ -1,18 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.ActualCloudZeroMarkerBound
 import DifferentialGeometry.Geometry.Metric.ActualCloudContributorApplications
 
-/-! Consumer of CFS30 on explicit data in `ℝ³`: blocks `span{e₀}` (`R = 1`), `span{e₁}` (`R = 1/100`, small) and
-`span{e₂}` (`R = 1`, originally zero). One stage replaces the original image `e₀` by `e₀ + 10⁻⁴ e₂`. CFS30 gives
-the exact zero small block and the bound `|v₂| ≤ R₂/32` on the whole segment, although the large originally zero
-marker `v₂` does change. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- CFS30 consumer: exact small-marker preservation and (AZM) on the segment for a changed large zero marker. -/
 theorem actualCloud_zero_marker_bound_consumer :
     let e : Fin 3 → EuclideanSpace ℝ (Fin 3) := fun j => EuclideanSpace.single j 1
     let V : Fin 3 → Submodule ℝ (EuclideanSpace ℝ (Fin 3)) := fun j => ℝ ∙ e j
@@ -111,4 +105,4 @@ theorem actualCloud_zero_marker_bound_consumer :
   have h := hazm () 2 (by rw [hcoord, he02]) z (by rw [hg1]; exact hz)
   rwa [hcoord, hR2] at h
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

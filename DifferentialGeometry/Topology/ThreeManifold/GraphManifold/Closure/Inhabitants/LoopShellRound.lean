@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRounding
 
-/-!
-The full compact rounded orbit shell with the actual deep core as its second boundary.
-Its smooth outer factor is identically one on both entire fixed corner-chart targets.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def shellCoreRadius : ℝ := Real.sqrt (7 / 4)
 
@@ -221,4 +216,4 @@ theorem loopShellRounding_compact : IsCompact {z | loopShellRounding z ≤ 0} :=
   exact (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1).of_isClosed_subset hc
     (fun z hz => mem_closedBall_zero_iff.mpr (loopShellBase_source hz).le)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

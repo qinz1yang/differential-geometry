@@ -23,14 +23,12 @@ theorem quasiIso_smallChainMap
     exact (smallSingularSubdivisionHomotopyMap_inclusion X U R n).symm
   · exact exists_small_subdivision_power R X U hopen hcover
 
-
 def smallChainHomologyIso
     (hopen : ∀ i, IsOpen (U i)) (hcover : ∀ x : X, ∃ i, x ∈ U i) (n : ℕ) :
     ((smallSingularSimplices X U : SSet).chainComplex R).homology n ≅
       ((TopCat.toSSet.obj X).chainComplex R).homology n := by
   letI := quasiIso_smallChainMap X U R hopen hcover
   exact isoOfQuasiIsoAt (smallChainMap X U R) n
-
 
 @[simp]
 theorem smallChainHomologyIso_hom

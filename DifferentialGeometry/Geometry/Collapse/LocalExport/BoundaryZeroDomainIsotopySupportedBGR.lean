@@ -1,21 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopySupported
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainIsotopyBGR
 
-/-!
-# ZSP02 on the boundary family (lane B-BCG-ROWS): ZSP02 supported isotopy (Kernel C) with the thin annulus compactness as input
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualZeroDomainIsotopySupported.lean` by `build-logs/scratch/B-BCG-ROWSb/gen_zsp02.py` (engine B-PORT-A's
-`portlib2.py`). Closed family → boundary family (`LocalPacketsOnB`, `ZeroModelFamilyOn`, complete
-σ-compact carrier); every ported declaration `x` ↦ `x_BGR`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis
 
@@ -44,8 +36,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The moving level function of (ZH) along `s = Real.smoothTransition`:
-`(t, x) ↦ h_{s(t)}(x) − .4` with `h_τ = ψ(η_k) + τχ(η_k)(q − η_k)`, `q = ℓ ∘ f + .4`. -/
 def zspIsoFamily_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) : ℝ × X → ℝ :=
@@ -55,10 +45,6 @@ def zspIsoFamily_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs 
         (zspQCLM_ZSP35_BGR L Z k (f q.2) + 2 / 5 -
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2)) - 2 / 5
 
-/-- **ZSP02, the supported isotopy (kernel form)**: under the hypotheses of `zsp02_kernel_ZSP35`
-there are a compact `K'` inside the thin annulus `{.39 < η_k < .41}` and a jointly smooth family
-`Φ : ℝ → X ≃ₘ X` of diffeomorphisms with `Φ 0 = id`, `Φ t = id` off `K'` for every `t`,
-`Φ 1 {η_k ≤ .4} = Z_k` and `Φ 1 {η_k = .4} =` (ZF). -/
 theorem zsp02_supported_isotopy_kernel_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -106,7 +92,6 @@ theorem zsp02_supported_isotopy_kernel_ZSP35_BGR
     intro q hq
     unfold zspIsoFamily_ZSP35_BGR at hq
     linarith
-  -- the moving level lies in the thin annulus
   have hloc : ∀ q : ℝ × X, zspIsoFamily_ZSP35_BGR L Z k f q = 0 →
       |(Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2 - 2 / 5| < 1 / 500 := by
     intro q hq
@@ -213,6 +198,5 @@ theorem zsp02_supported_isotopy_kernel_ZSP35_BGR
       simp only [mem_ofPred_eq, hs1, sub_eq_zero]
     rw [h1, h2]
     exact hlevt 1
-
 
 end DifferentialGeometry.Geometry.Collapse

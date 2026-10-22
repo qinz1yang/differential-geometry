@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInjectivity
 import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
 
-/-!
-# LFR10 for complete smooth targets with LFR08 data
-
-Blueprint 207A, LFR10 (A:25488–25555), both clauses, for targets `(X i, g i, q i)` in the aligned
-block (complete smooth `k`-manifolds carrying their Riemannian distance) with a common basepoint
-volume lower bound `Vol B(q i, r₀) ≥ v₀` and, for every `S`, a common bound on `|Rm|` over
-`B(q i, S)` (the data of LFR08).
-
-* `HasInjRadiusAt.injOn_expMap`: an injectivity radius lower bound `ρ` gives injectivity of `exp`
-  on every ball of radius `r < ρ` (converse of `hasInjRadiusAt_of_expMap_injOn`).
-* `exists_uniform_injOn_expMap_of_basepoint_volume`: the injectivity input of the kernel
-  `eventually_exists_partialDiffeomorph_ball` from the LFR08 data
-  (`exists_uniform_injRadius_of_basepoint_volume_seq`).
-* `eventually_buffered_embedding_of_basepoint_volume`: **LFR10** — for `r < R`, eventually the same
-  map `f i` restricts to a `C^m` diffeomorphism of `B(p, R)` onto its open image, and
-  `B(q i, r) ⊆ f i (B(p, R))` (containment clause: W4-F7b's
-  `eventually_riemannian_ball_subset_image_of_localDiffeomorph`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,8 +27,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- An injectivity radius lower bound `ρ` at `x` gives injectivity of `exp_x` on the `r`-ball of
-`T_x` for every `r < ρ`. -/
 theorem HasInjRadiusAt.injOn_expMap {X : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {x : X.M} {ρ r : ℝ} (h : HasInjRadiusAt X x ρ) (hcomplete : MetricComplete X)
     (hr : r < ρ) :
@@ -102,10 +81,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The injectivity input of LFR10 from the LFR08 data.** For complete smooth aligned
-`k`-manifolds with a common basepoint volume lower bound and, on every ball `B(q i, S)`, a common
-bound on `|Rm|`, every ball `B(q i, S)` has a common radius on which all exponential maps are
-injective. -/
 theorem exists_uniform_injOn_expMap_of_basepoint_volume (k : ℕ) (hk : 2 ≤ k) {r₀ v₀ : ℝ}
     (hr₀ : 0 < r₀) (hv₀ : 0 < v₀)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -138,13 +113,6 @@ theorem exists_uniform_injOn_expMap_of_basepoint_volume (k : ℕ) (hk : 2 ≤ k)
   exact (hinj i x (ball_subset_ball (le_max_left _ _) hx)).injOn_expMap hcomplete.complete
     (half_lt_self hι)
 
-/-- **LFR10 (both clauses) for complete smooth targets with LFR08 data.** `(N, G, p)` complete
-with a `C^n` metric `G`, `2 ≤ n`, carrying its Riemannian distance; `(X i, g i, q i)` complete
-smooth aligned `k`-manifolds (`k ≥ 2`) with `Vol B(q i, r₀) ≥ v₀` and a common `|Rm|` bound on
-every ball `B(q i, S)`; `C^m` maps `f i` (`3 ≤ m`) on open sets `U i` eventually containing every
-compact set, `f i p = q i`, chart `C²` convergence `f_i^* g_i → G` and pointed distortion `→ 0` on
-every ball. Then for `r < R`, eventually `f i` restricts to a `C^m` diffeomorphism of `B(p, R)`
-onto its open image and `B(q i, r) ⊆ f i (B(p, R))`. -/
 theorem eventually_buffered_embedding_of_basepoint_volume (k : ℕ) (hk : 2 ≤ k)
     {N : Type*} [MetricSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin k)) N]
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) ∞ N] [CompleteSpace N]

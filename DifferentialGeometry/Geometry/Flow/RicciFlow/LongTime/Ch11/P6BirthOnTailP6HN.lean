@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepRhoPlusRecentP6SF
 
-/-!
-# J6 的因子 N 孪生：cap 出生尺度 ⇐ recent（O-CH11-HNOT-LOCALDT / HNOT-A3 G10，后缀 `_P6HN`）
-
-SEPFIX `j6_on_tail_of_recent_P6SF`（P6SepRhoPlusRecentP6SF:169）给出因子 `n + 1`：
-`(n+1)·max((n+1)/c, Qs_loc) ≤ scale`。G9（final 帧 CWW hnotK）的出生前提 `Q_K ≤ Cb n·scale_K`
-要因子 `(Cb n)⁻¹`（`Cb` 无下界）。本文件对任意正序列 `N` 给出因子 `M n := max (n+1) (N n)` 版：
-* `η n := 1/(2·M n)` ⇒ `2·η²·M ≤ 1`；子列 φ 越过 `max (Tr n) (2·Tδ)`（同 SEPFIX 原证明）；
-* `(n+1)/c ≤ ρ(Tno)⁻²` 由 `hρc`（`ρ(Tno)² ≤ c/(n+1)`）吸收，因此 `max ((n+1)/c) (ρ⁻²) = ρ⁻²`，
-  再用 `sepRhoPlus'_of_recentSupply_P6SF`（对任意 `N` 成立）取 `N := M n`。
-主定理 `birth_on_tail_of_recent_P6HN`；consumer：`N n := (Cb n)⁻¹` 时得到 `Qs_loc ≤ Cb n·scale`
-（`qs_le_birth_of_tail_P6HN`），`N := n + 1` 时就是原 J6（`example`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,11 +7,10 @@ noncomputable section
 open Set Filter
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **J6 因子 N 孪生（`_P6HN`，PROVED）**：`max (n+1) (N n)·max((n+1)/c, ρ(Tno)⁻²) ≤ scale`（子列 φ）。 -/
 theorem birth_on_tail_of_recent_P6HN {Ho : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     {T₀ c σ L R Tno Tn : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (Ho n).eventCount),
@@ -94,14 +80,10 @@ theorem birth_on_tail_of_recent_P6HN {Ho : ℕ → RetainedCoreHistory.{u}} {q :
   exact sepRhoPlus'_of_recentSupply_P6SF (recordsK (φ n) i hi) b hanti hΛδ (hηpos n).le
     (hηN n) hTno0 hTrk hl (fun s hs hm h => hTrp n s hs (φ n) i hi hm h)
 
-/-- consumer（`_P6HN`）：因子 `M ≥ (Cb)⁻¹` ⇒ 出生尺度 `max((n+1)/c, ρ⁻²) ≤ Cb·scale`（G9 的 birth 形，原尺度）。 -/
 theorem qs_le_birth_of_tail_P6HN {Cb M Qs s : ℝ} (hCb : 0 < Cb) (hM : Cb⁻¹ ≤ M)
     (hQs : 0 ≤ Qs) (h : M * Qs ≤ s) : Qs ≤ Cb * s := by
   have h1 : Cb⁻¹ * Qs ≤ s := (mul_le_mul_of_nonneg_right hM hQs).trans h
   have h2 := mul_le_mul_of_nonneg_left h1 hCb.le
   rwa [← mul_assoc, mul_inv_cancel₀ hCb.ne', one_mul] at h2
 
-/-- consumer（`_P6HN`）：`N := n + 1` 时因子就是原 J6 的 `n + 1`。 -/
-example (n : ℕ) : max ((n : ℝ) + 1) ((fun m : ℕ => (m : ℝ) + 1) n) = (n : ℝ) + 1 := max_self _
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

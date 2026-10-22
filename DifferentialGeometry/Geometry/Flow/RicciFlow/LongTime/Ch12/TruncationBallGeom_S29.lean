@@ -5,17 +5,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Noncollapse
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
-  DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-/-- The truncation level used at ball scale `n`. -/
 def levelOf_S29 (A n : ℝ) : ℝ := n / 2 + A + 1
 
-/-- The basepoint lies below some cusp height in every cusp. -/
 theorem exists_basepoint_height_S29 (x : H.Carrier) :
     ∃ a : ℝ, 0 ≤ a ∧ ∀ i, x ∉ T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0} := by
   by_cases hc : x ∈ range T.inclusion
@@ -24,7 +22,7 @@ theorem exists_basepoint_height_S29 (x : H.Carrier) :
     rw [T.intersection i] at hx
     obtain ⟨θ, hθ⟩ := hx
     have := injective_cuspMap_S26 T i (hθ.trans hqx.symm)
-    have h0 : q.2.val 0 = 0 := by rw [← this]; simp [halfZero, halfPoint]
+    have h0 : q.2.val 0 = 0 := by rw [← this]; simp [halfZero, halfSpacePoint]
     exact absurd hq (by simp [h0])
   · have hx : x ∈ ⋃ i, range (T.cuspMap i) := by
       have := T.exhausts ▸ mem_univ x
@@ -39,4 +37,4 @@ theorem exists_basepoint_height_S29 (x : H.Carrier) :
     · have hd := T.cusp_disjoint hi
       exact (Set.disjoint_left.mp hd) ⟨q, hqx⟩ ⟨q0, hq0⟩ |>.elim
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

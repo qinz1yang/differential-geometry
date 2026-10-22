@@ -5,30 +5,6 @@ import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# E2: the finite interval / circle components of a compact smooth domain (lane S-EDGE-INT, G1)
-
-Draft 74, package E2 (`finite_interval_circle_components74`). For a smooth one-manifold `Base`
-(model `𝓡 1`, Hausdorff) and a compact set `C` with the local defining-function data of
-`EdgeBundle.cbase_domain`, the connected components of `C` are finitely many arcs and loops:
-
-* `exists_components_generic_EIM`: on ANY compact manifold-with-boundary structure on `↥C` for which
-  the inclusion is an immersion and the boundary is the frontier, an equivalence
-  `(Fin m ⊕ Fin l) ≃ ActualComponent C` (no empty component, no repetition), smooth embeddings
-  `a i : [0, 1] → Base` and `c j : S¹ → Base` with range EXACTLY the component, and the endpoint
-  equivalence `(Fin m × Bool) ≃ frontier C` with `ε (i, b) = a i (iccEnd b)`. Route: the tree's
-  classification of compact one-manifolds (`finite_connectedComponents_and_Icc_or_circle`) applied
-  to the components, diffeomorphisms transported along the open inclusions; the arcs are immersions
-  because the tree's `IsImmersion.comp_of_smoothBoundary` composes the open inclusion with the
-  immersion `↥C → Base` of `EdgeBaseAtlasEIM.lean`.
-* `finite_interval_circle_components_EIM`: the hypotheses reduced to the data of
-  `EdgeBundle.cbase_domain` (the half-line atlas of `EdgeBaseAtlasEIM.lean`).
-* `EdgeBundle.finite_interval_circle_components_EIM`: the statement for the edge bundle (E2 row).
-
-Template: `OneManifold/SmoothCompactOneDomainBCF.lean` (the same assembly for subsets of a normed
-space).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +13,7 @@ open Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold.OneManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 section Embeddings
 
@@ -46,8 +22,6 @@ variable {Base : Type*} [TopologicalSpace Base] [T2Space Base]
   [ChartedSpace (EuclideanHalfSpace 1) C] [IsManifold (𝓡∂ 1) ∞ C]
 
 omit [IsManifold (𝓡 1) ∞ Base] in
-/-- **An arc of the half-line manifold `↥C`**: the composite of a diffeomorphism `[0, 1] ≃ U` onto
-an open piece of `↥C` with the inclusion into `Base` is a smooth embedding. -/
 theorem isSmoothEmbedding_arc_EIM
     (hι : Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base))
     (U : TopologicalSpace.Opens C) (φ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ U) :
@@ -62,8 +36,6 @@ theorem isSmoothEmbedding_arc_EIM
     φ.injective (Subtype.ext (Subtype.ext h))
   exact ⟨h3, (hcont.isClosedEmbedding hinj).isEmbedding⟩
 
-/-- **A loop of the half-line manifold `↥C`**: the composite of a diffeomorphism `S¹ ≃ U` onto an
-open piece of `↥C` with the inclusion into `Base` is a smooth embedding. -/
 theorem isSmoothEmbedding_loop_EIM
     (hι : Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base))
     (U : TopologicalSpace.Opens C) (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ U) :
@@ -122,9 +94,6 @@ variable {Base : Type*} [TopologicalSpace Base] [T2Space Base]
   [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base] [IsManifold (𝓡 1) ∞ Base] {C : Set Base}
   [ChartedSpace (EuclideanHalfSpace 1) C] [IsManifold (𝓡∂ 1) ∞ C] [CompactSpace C]
 
-/-- **Components of a compact half-line manifold inside a one-manifold** (generic form): the
-components of `↥C` are finitely many arcs and loops, registered by an equivalence with the actual
-components of `C`, with smooth embedded parametrizations and the endpoint equivalence. -/
 theorem exists_components_generic_EIM
     (hι : Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base))
     (hbd : ∀ y : C, (𝓡∂ 1).IsBoundaryPoint y ↔ (y : Base) ∈ frontier C) :
@@ -149,7 +118,6 @@ theorem exists_components_generic_EIM
     rw [← ConnectedComponents.coe_eq_coe' (α := C), hrep c]
   have memU : ∀ y : C, y ∈ U (y : ConnectedComponents C) := fun y => (memU_iff _ y).mpr rfl
   have : Finite (ConnectedComponents C) := hfin
-  -- the registry of components
   let toAC : ConnectedComponents C → ActualComponent C := fun c =>
     ⟨Subtype.val '' (U c : Set C), (rep c).1, (rep c).2, by
       rw [connectedComponentIn_eq_image (rep c).2]
@@ -172,7 +140,6 @@ theorem exists_components_generic_EIM
       congr 1
       change connectedComponent (rep (⟨x, hx⟩ : C)) = connectedComponent (⟨x, hx⟩ : C)
       rw [← ConnectedComponents.coe_eq_coe, hrep]
-  -- arcs and loops
   let P : ConnectedComponents C → Prop := fun c =>
     Nonempty (U c ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1)
   have hcirc : ∀ c, ¬ P c → Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ U c) := fun c h =>
@@ -213,7 +180,6 @@ theorem exists_components_generic_EIM
       exact ⟨(ψ (eL j)).symm ⟨y', hy'⟩, by
         change ((((ψ (eL j)) ((ψ (eL j)).symm ⟨y', hy'⟩) : U (eL j).1) : C) : Base) = y'
         rw [Diffeomorph.apply_symm_apply]⟩
-  -- the endpoints
   have harc_end : ∀ k (b : Bool), ((φ (eA k)).symm ((φ (eA k)) (iccEnd b))) = iccEnd b :=
     fun k b => Diffeomorph.symm_apply_apply _ _
   have hend_mem : ∀ k b, a k (iccEnd b) ∈ frontier C := by
@@ -285,9 +251,6 @@ section Final
 variable {Base : Type*} [TopologicalSpace Base] [T2Space Base]
   [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base] [IsManifold (𝓡 1) ∞ Base] {C : Set Base}
 
-/-- **E2 (`finite_interval_circle_components74`)**: the finite interval / circle components of a
-compact smooth domain of a one-manifold, with smooth embedded parametrizations of range exactly
-the component and the endpoint equivalence with the frontier. -/
 theorem finite_interval_circle_components_EIM (hC : IsCompact C)
     (hdom : ∀ c ∈ frontier C, ∃ U : TopologicalSpace.Opens Base, c ∈ U ∧ ∃ φ : Base → ℝ,
       ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
@@ -314,11 +277,8 @@ section Bundle
 
 universe u
 
-variable {W : GC.Endpoint.CompactCarrier.{u}}
+variable {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}}
 
-/-- **E2 for the edge bundle**: the interval and circle components of `C₂ = P.cbase` with their
-smooth parametrizations, the component equivalence (`ActualComponent`) and the endpoint equivalence
-(`EdgeEnd`). -/
 theorem EdgeBundle.finite_interval_circle_components_EIM (P : EdgeBundle W) :
     ∃ (m l : ℕ) (e : (Fin m ⊕ Fin l) ≃ P.EdgeBaseComponent)
       (a : Fin m → Icc (0 : ℝ) 1 → P.Base) (c : Fin l → Circle → P.Base)
@@ -328,9 +288,9 @@ theorem EdgeBundle.finite_interval_circle_components_EIM (P : EdgeBundle W) :
       (∀ j, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (c j)) ∧
       (∀ j, range (c j) = (e (Sum.inr j)).1) ∧
       ∀ i b, (ε (i, b)).1 = a i (iccEnd b) :=
-  _root_.GC.GraphManifold.Assembly.FC39P0.finite_interval_circle_components_EIM P.cbase_compact
+  _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.finite_interval_circle_components_EIM P.cbase_compact
     P.cbase_domain
 
 end Bundle
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

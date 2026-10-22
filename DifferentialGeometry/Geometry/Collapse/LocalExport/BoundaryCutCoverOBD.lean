@@ -3,16 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceV2Corollaries
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageJunctions74
 
-/-!
-# The FDC04 cover facts of the produced cut (lane S-BD2, suffix `_OBD`), group G7d
-
-Lane O-BD1 (by S-BD2), hlift, cut facts `H`: **`BoundaryGaf02ChainE.cutCover_OBD`** is
-`CutCoverFacts74` for ANY stage geometry `P : BoundaryStageGeometry74b zc`: the cover
-`W = Z ∪ C ∪ slimSet ∪ M₂` (set theory), the slim set lies in `M₁` (`S ⊆ M₁`: the saturation of
-`M₁ ∩ X₃`, `slimSource_inter_preimage_BIF`), the edge set lies in `M₂` (`edgeSet = edgePiece`),
-zero domains and cusp cores are disjoint (`cuspCore_disjoint_actualZeroDomain_BGR`, E4 premises).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,13 +38,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
-/-- `M₁` of the zero / cusp exit is the chain's `M₁`. -/
 theorem regionM1_eq_OBD (zc : BoundaryZeroCuspExit74b C.toChain dec) :
     regionM1 zc.zero zc.cusp = C.toChain.M₁_BIFc := by
   obtain ⟨σ, hσ⟩ := zc.zero_link
@@ -67,7 +55,6 @@ theorem regionM1_eq_OBD (zc : BoundaryZeroCuspExit74b C.toChain dec) :
   rw [h1, h2]
 
 include C in
-/-- **`CutCoverFacts74` for the produced cut.** -/
 theorem cutCover_OBD (P : BoundaryStageGeometry74b zc) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -109,20 +96,17 @@ theorem cutCover_OBD (P : BoundaryStageGeometry74b zc) {rd : ℝ} (hrd : 0 < rd)
     exact (C.cuspCore_disjoint_actualZeroDomain_BGR hrd hrd4 hrdc hprem hθ b (σ i)).symm
 
 include C in
-/-- The slim set of the cut is the decomposition's slim piece. -/
 theorem cut_slimSet_eq_OBD (P : BoundaryStageGeometry74b zc) :
     P.cut.slimSet = dec.slim.piece :=
   (stageSetSrc_LND74 P.slim_ident P.cut.D₃).trans (by rw [P.cut_D₃]; rfl)
 
 include C in
-/-- The edge set of the cut is the decomposition's edge piece. -/
 theorem cut_edgeSet_eq_OBD (P : BoundaryStageGeometry74b zc) :
     P.cut.edgeSet = dec.slim.edgePiece :=
   (edgeSetSrc_of_stage_LND74 P.edge_ident P.edge_height P.edge_level).trans
     P.edgePiece_eq.symm
 
 include C in
-/-- `M₂` and `M₃` of the cut are the decomposition's `M₂` and remainder `R_c`. -/
 theorem cut_M₂_M₃_eq_OBD (P : BoundaryStageGeometry74b zc) :
     P.cut.M₂ = dec.slim.M₂ ∧ P.cut.M₃ = dec.slim.remainder := by
   have hM2 : P.cut.M₂ = dec.slim.M₂ := by
@@ -135,8 +119,6 @@ theorem cut_M₂_M₃_eq_OBD (P : BoundaryStageGeometry74b zc) :
   rfl
 
 include C in
-/-- **`CircleCutFacts74.saturation` for the produced cut**: `M₃ = q₀⁻¹(C₁)` (`R_c` is a union of
-whole circle fibres, `geom.pieces`). -/
 theorem cut_saturation_OBD (P : BoundaryStageGeometry74b zc)
     (geom : BoundaryGeometricExports74b C.toChain dec) : P.cut.M₃ = P.cut.circleRegion := by
   rw [(C.cut_M₂_M₃_eq_OBD P).2]

@@ -8,26 +8,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-! CH12-O24 G1 (successor of O20 G3): the step contract `hstep` (v4, `[FROZEN v4] CH12-O20/O24`)
-of `hpi03_discrete_of_step_v4_O24` from `hLTF04` (S45 `[FROZEN v2]`, through `dyadic_window_O20`)
-and the endpoint contract `hEnd` (v4).  `hEnd` may ask for a stronger window request
-`(ε', R', k')` than the output request `(ε, R, k)`; its precision function `β` tends to `0`, so
-the `Good` invariant at `β t` eventually beats the hLTF04 threshold of that window request.
-(O20's parked version timed out in `whnf` on the `Filter.eventually_atTop` step inside the long
-context; the threshold step is now the separate lemma `exists_beta_threshold_O24`.)
-All `C^k` pullback errors of maps into the post stages are written with `ckErr_O19`
-(definitionally the written-out sheet expression): written out, the statement alone needs more
-than the default heartbeat budget to elaborate. -/
-
-/-- Threshold for a positive precision function tending to `0`. -/
 theorem exists_beta_threshold_O24 (β : ℝ → ℝ) (hβ : ∀ t, 0 < β t)
     (hβ0 : Filter.Tendsto β Filter.atTop (nhds 0)) {δ M : ℝ} (hδ : 0 < δ) (hM : 0 < M) :
     ∃ Tb : ℝ, ∀ t : ℝ, Tb ≤ t → β t ≤ δ ∧ M ≤ (β t)⁻¹ := by
@@ -38,7 +26,7 @@ theorem exists_beta_threshold_O24 (β : ℝ → ℝ) (hβ : ∀ t, 0 < β t)
   rwa [inv_inv] at h
 
 theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -204,4 +192,4 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun s hs => ⟨(hf s hs).1.mono hsub, (hf s hs).2.1.mono hsub, fun j hj p hp =>
       ((hf s hs).2.2 j (hj.trans hkk) p (hsub hp)).trans_le hεε⟩, hE7⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

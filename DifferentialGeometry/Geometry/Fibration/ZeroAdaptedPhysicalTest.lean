@@ -3,36 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirec
 import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
-/-!
-# LC73's adapted zero coordinate in physical form (the double-rescale context of `zero_adapted`)
-
-Blueprint `master207B.tex`, TCP03's zero block (B:5430: "LC73 at EVERY `x ∈ D_i` has the same raw
-distance difference, and the stated radial quality puts this endpoint in its original
-all-direction test ball"), and SGP03 / EGP04's zero blocks. The field `zero_adapted` of
-`LocalChartPacketsZ` is stated in the DOUBLE rescale context `((X, R⁻¹ d), λ ·)`,
-`radialScaledBundle (R⁻² g) λ`, `h = λ² R⁻² g`; this module transports it to physical form.
-
-* `intrinsicGeodesic_radialScaled_eq_c_KA5`: the intrinsic geodesics of `c² g` (instances
-  `m.rescale c`, `radialScaledBundle g c`, …) are those of `g` — the `c`-form of
-  `intrinsicGeodesic_radialScaled_eq` (which is stated with `R⁻¹`), by transport along
-  `(c⁻¹)⁻¹ = c`.
-* `intrinsicGeodesic_radialScaled_hit_c_KA5`: a geodesic of `g` reaching `q` at time `d(p, q)`
-  gives the geodesic of `c² g` with velocity `c⁻¹ v` reaching `q` at the rescaled time.
-* `zero_radial_mdifferentiableAt_KA5`: the original radial function is differentiable at every
-  point of the closed shell (LC30, `radial_spec`).
-* `zero_adapted_test_phys_KA5`: LC73's test at a shell point `x`, ratio `λ = R/r`
-  (`Λz ≤ R/r`), along a physical minimizing direction `w₀` toward `y` with
-  `r < d(x, y)`, `ζ d(x, y) < r`: `|R dη₀(w₀) − (d(k, y) − d(k, x))/d(x, y)| < ζ`.
-* `zero_adapted_deriv_bound_KA5`: LC73's Lipschitz clause gives `|R dη₀(v)| ≤ (1 + ζ)√(g(v, v))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -51,10 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **The intrinsic geodesics of `c² g` are those of `g`** (`c`-form of
-`intrinsicGeodesic_radialScaled_eq`): with the instances `m.rescale c`, `radialScaledBundle g c`,
-`radialScaledContinuous g c`, `radialScaledManifold g c`, the intrinsic geodesic of
-`scaleMetric (c²) g` with initial velocity `v` is the intrinsic geodesic of `g`. -/
 theorem intrinsicGeodesic_radialScaled_eq_c_KA5 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ} (hc : 0 < c) (p : M)
     (v : TangentSpace I p) :
@@ -97,9 +70,6 @@ theorem intrinsicGeodesic_radialScaled_eq_c_KA5 (g : SmoothRiemannianMetric I M)
   exact key _ (inv_pos.mpr (inv_pos.mpr hc)) (inv_inv c)
     (intrinsicGeodesic_radialScaled_eq g hEnorm (inv_pos.mpr hc) p v)
 
-/-- A geodesic of `g` with velocity `v` reaching `q` at time `d(p, q)` gives the geodesic of `c² g`
-(instances `m.rescale c`, …) with velocity `c⁻¹ v` reaching `q` at the rescaled time
-`c d(p, q)`. -/
 theorem intrinsicGeodesic_radialScaled_hit_c_KA5 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ} (hc : 0 < c) {p q : M}
     (v : TangentSpace I p) (hpq : intrinsicGeodesic (I := I) g hEnorm p v (dist p q) = q) :
@@ -133,27 +103,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ_ZAP_KA5
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ_ZAP_KA5
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ_ZAP_KA5
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The original radial function of a selected zero ball is differentiable at every point of the
-closed shell `R/10 ≤ d(k, x) ≤ 10R` (LC30, `radial_spec`: smooth on an open neighbourhood of
-`3/40 ≤ R⁻¹ d(k, ·) ≤ 11`). -/
 theorem zero_radial_mdifferentiableAt_KA5
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}
@@ -173,11 +137,6 @@ theorem zero_radial_mdifferentiableAt_KA5
     · rw [inv_mul_le_iff₀ hR]; linarith
   exact (hsm.contMDiffAt (hO.mem_nhds hxO)).mdifferentiableAt (by simp)
 
-/-- **The double-rescale geodesic of LC73 is a physical one.** A geodesic of `R⁻² g` (instances
-`mX.rescale R⁻¹`, `radialScaledBundle g R⁻¹`, …) with velocity `v` reaching `y` at the time
-`R⁻¹ d(x, y)` gives, in the context of the field `zero_adapted` (`(mX.rescale R⁻¹).rescale λ`,
-`radialScaledBundle (R⁻² g) λ`, `h = λ² R⁻² g`), the geodesic of `h` with velocity `λ⁻¹ v` reaching
-`y` at the time `λ R⁻¹ d(x, y)`, for every `IsMetricNorm h`. -/
 theorem zero_double_geodesic_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {lam : ℝ} (hlam : 0 < lam) {x y : X} (v : TangentSpace 𝓘(ℝ, E3) x)
@@ -218,10 +177,6 @@ theorem zero_double_geodesic_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   intro mr gr hmr _ h hEnorm
   exact h1
 
-/-- **LC73's test in physical form.** At a point `x` of the closed shell of the zero ball at `k`
-(radius `R`), with the ratio `λ = R/r` (`0 < r`, `Λz ≤ R/r`, `0 < ζ`), along a physical unit
-direction `w₀` whose normalized geodesics reach `y` (`r < d(x, y)`, `ζ d(x, y) < r`):
-`|R dη₀(w₀) − (d(k, y) − d(k, x))/d(x, y)| < ζ`. -/
 theorem zero_adapted_test_phys_KA5
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}
@@ -304,8 +259,6 @@ theorem zero_adapted_test_phys_KA5
   rw [he] at hT'
   exact hT'
 
-/-- **LC73's Lipschitz clause in physical form**: at a point `x` of the closed shell (ratio
-`λ = R/r`, `Λz ≤ R/r`), `|R dη₀(v)| ≤ (1 + ζ)√(g(v, v))` for every tangent vector `v`. -/
 theorem zero_adapted_deriv_bound_KA5
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}

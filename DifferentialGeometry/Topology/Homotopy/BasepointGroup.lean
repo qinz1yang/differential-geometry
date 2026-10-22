@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Homotopy.BasepointTransport
 import DifferentialGeometry.Topology.Homotopy.CubeConcatenation
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,8 +9,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
-
-
 
 theorem genLoopTransport_transAt_homotopic (n : ℕ) (i : Fin (n + 1)) (p : Path x y)
     (Γ Δ : GenLoop (Fin (n + 1)) X x) :
@@ -35,7 +31,6 @@ theorem genLoopTransport_transAt_homotopic (n : ℕ) (i : Fin (n + 1)) (p : Path
       (fun _ => rfl) (fun _ => rfl) v
   · exact cubeConcatValue_boundary n i p F G hF hG
 
-
 theorem homotopyGroupTransport_mul (n : ℕ) (p : Path x y)
     (a b : HomotopyGroup (Fin (n + 1)) X x) :
     homotopyGroupTransport n p (a * b) = homotopyGroupTransport n p a * homotopyGroupTransport n p b := by
@@ -53,8 +48,6 @@ theorem homotopyGroupTransport_mul (n : ℕ) (p : Path x y)
         Quotient.sound (genLoopTransport_transAt_homotopic n 0 p Δ Γ).symm
       exact hc.trans (HomotopyGroup.mul_spec (i := (0 : Fin (n + 1)))
         (p := genLoopTransport n p Γ) (q := genLoopTransport n p Δ)).symm
-
-
 
 def homotopyGroupBasepointMulEquiv (n : ℕ) (p : Path x y) :
     HomotopyGroup (Fin (n + 1)) X x ≃* HomotopyGroup (Fin (n + 1)) X y where

@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketComparison
 
-/-!
-# Consumers of the LC84 item 4 comparison
-
-* `EdgeProductModel.dist_Θ_eq`: the model distance in product coordinates, `√(t² + d²)` (through
-  the tree's `WithLp.prod_dist_sq_eq_add_sq`).
-* `EdgeProductModel.completeSpace_S`, `EdgeProductModel.connectedSpace_S`: the factor `Z = S` is a
-  COMPLETE connected surface (LC84 item 4: "`Z` a complete orientable nonnegative surface"; the
-  orientation and `sec ≥ 0` are fields).
-* `EdgeProductModel.dist_base_lt_of_slab`: the residual coordinate of the model: every point of the
-  source slab is `j x` for a model point `x` within `8Δ` of the base point (`√(25 + 25) < 8`).
-* `EdgeProductModel.dist_center_lt_of_slab` (207B FC12's "actual local product map and its residual
-  coordinate, with the map distortion charged"): if the embedding is `δ`-close to an isometry on
-  the buffer `B̄(Θ(0, s₀), R)` with `R ≥ 8Δ` (clause (iii) of
-  `exists_edgeDiskPacket_comparison_threshold`), the whole source slab lies in `B(center, 8Δ + δ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +9,7 @@ open scoped Topology ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -51,14 +35,12 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
 
 namespace EdgeProductModel
 
-/-- The model distance in product coordinates. -/
 theorem dist_Θ_eq (Z : EdgeProductModel c K) (a b : ℝ × Z.S) :
     dist (Z.Θ a) (Z.Θ b) = Real.sqrt ((a.1 - b.1) ^ 2 + dist a.2 b.2 ^ 2) := by
   have h := WithLp.prod_dist_sq_eq_add_sq (toLp 2 a) (toLp 2 b)
   simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sq_abs] at h
   rw [Z.dist_Θ, ← h, Real.sqrt_sq dist_nonneg]
 
-/-- **The factor is complete.** -/
 theorem completeSpace_S (Z : EdgeProductModel c K) : CompleteSpace Z.S := by
   have hiso : Isometry (fun s : Z.S => Z.Θ ((0 : ℝ), s)) := by
     refine Isometry.of_dist_eq fun a b => ?_
@@ -79,14 +61,11 @@ theorem completeSpace_S (Z : EdgeProductModel c K) : CompleteSpace Z.S := by
     exact Z.Θ.toHomeomorph.isClosedMap _ (isClosed_singleton.prod isClosed_univ)
   exact (completeSpace_iff_isComplete_range hiso.isUniformInducing).mpr hclosed.isComplete
 
-/-- **The factor is connected.** -/
 theorem connectedSpace_S (Z : EdgeProductModel c K) : ConnectedSpace Z.S := by
   have hsurj : Function.Surjective (fun x : Z.N => (Z.Θ.symm x).2) := fun s =>
     ⟨Z.Θ (0, s), by simp only [Diffeomorph.symm_apply_apply]⟩
   exact hsurj.connectedSpace (continuous_snd.comp Z.Θ.symm.continuous)
 
-/-- **The residual coordinate of the slab.** Every slab point is `j x` for a model point `x`
-within `8Δ` of the base point. -/
 theorem dist_base_lt_of_slab (Z : EdgeProductModel c K) (hΔ : 0 < Δ) {y : M}
     (hy : y ∈ ball c.center (100 * Δ)) (hf : |c.coord y| ≤ 4 * Δ)
     (hH : edgeRowHeight Δ F ρ y ≤ 4 * Δ) :
@@ -100,9 +79,6 @@ theorem dist_base_lt_of_slab (Z : EdgeProductModel c K) (hΔ : 0 < Δ) {y : M}
   have h2 : dist s.2 Z.s₀ ^ 2 < (5 * Δ) ^ 2 := pow_lt_pow_left₀ hs dist_nonneg (by norm_num)
   nlinarith
 
-/-- **FC12's residual control through the product map.** With the distortion clause of
-`exists_edgeDiskPacket_comparison_threshold` on a buffer of radius `R ≥ 8Δ`, the whole source slab
-lies in `B(center, 8Δ + δ)`. -/
 theorem dist_center_lt_of_slab (Z : EdgeProductModel c K) (hΔ : 0 < Δ) {δ R : ℝ}
     (hR : 8 * Δ ≤ R)
     (hdist : ∀ x ∈ closedBall (Z.Θ (0, Z.s₀)) R, ∀ y ∈ closedBall (Z.Θ (0, Z.s₀)) R,

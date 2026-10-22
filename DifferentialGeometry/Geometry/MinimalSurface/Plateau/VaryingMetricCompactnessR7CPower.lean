@@ -3,17 +3,6 @@ import DifferentialGeometry.Analysis.Asymptotics.TruncatedBallPower
 import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 import Mathlib.Analysis.Normed.Module.Normalize
 
-/-!
-# R7C L6（一）：截断球 power bound（内部 + 边界，对整列一致）
-
-把 G2（内部 hole-filling）与 G3（边界 dyadic decay）合成
-`∫_{D° ∩ B̄_s(x)} e_G(uₙ) ≤ K s^p`（一切 `x ∈ D̄`、`s ≤ δ`、`n ≥ N₀`），常数与 `n` 无关。
-组合用树内 `exists_uniform_truncated_ball_power_bound_of_boundary_bound_of_half_contraction`，
-施于**对 `n` 取上确界**的集函数 `ν*(S) = sup_{n ≥ N₀} E_G(uₙ, S ∩ D)`——这样树内引理的存在常数自动对
-所有 `n` 一致（"sup trick"）。内部 half contraction 需要小能量：深处由内部 dyadic decay
-（`interior_decay_of_hole_filling_generic_R7C`），近边界由边界 power bound 给出。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,9 +13,6 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 内部 dyadic decay 的抽象形（R7C）：对任意非负、在 `D` 上可积、总量 `≤ Λ`、满足 hole-filling
-（环能量 `< ε` ⇒ `E(B̄_r(b)) ≤ K · E(环)`）的密度 `f`：`E(B̄(b, R/2^{N+k})) ≤ θ^k (ε/2)`，
-`N` 只依赖 `(ε, K, Λ)`。 -/
 theorem interior_decay_of_hole_filling_generic_R7C {ε K Λ : ℝ} (hε : 0 < ε) (hK : 0 < K)
     (hΛ : 0 ≤ Λ) :
     ∃ N : ℕ, ∀ f : ℂ → ℝ, (∀ z, 0 ≤ f z) → IntegrableOn f (closedBall (0 : ℂ) 1) →
@@ -105,7 +91,6 @@ private theorem exists_uniform_energy_power_bound_R7C
       ∀ n, N₀ ≤ n → ∀ x ∈ closedBall (0 : ℂ) 1, ∀ s : ℝ, 0 < s → s ≤ δ →
         (∫ z in ball (0 : ℂ) 1 ∩ closedBall x s, f n z) ≤ Kp * s ^ p := by
   set D : Set ℂ := closedBall (0 : ℂ) 1 with hDdef
-  -- 选 `δi`
   set q : ℝ := 2 * α with hqdef
   have hCb1 : (0 : ℝ) < 2 * (Cb + 1) := mul_pos (by norm_num) (add_pos_of_nonneg_of_pos hCb zero_lt_one)
   have hq : 0 < q := by rw [hqdef]; exact mul_pos (by norm_num) hα
@@ -130,7 +115,6 @@ private theorem exists_uniform_energy_power_bound_R7C
     intro s hs
     rw [hδidef, le_div_iff₀ (zero_lt_one.trans_le hA2pos)] at hs
     simpa only [mul_comm] using hs
-  -- 小能量
   have hK1 : (0 : ℝ) < 1 + Kh := add_pos zero_lt_one hKh
   have hsmall : ∀ n, N₀ ≤ n → ∀ (x : ℂ) (s : ℝ), 0 < s → s ≤ δi → ‖x‖ + s < 1 →
       (∫ z in closedBall x s, f n z) < εh := by
@@ -187,7 +171,6 @@ private theorem exists_uniform_energy_power_bound_R7C
         mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (le_of_lt (mul_pos (zero_lt_one.trans_le hA2pos) hs)) hAst hq.le) hCb
       simp only at hbp
       exact hle.trans_lt (hbp.trans_lt (hmono.trans_lt ht₁q))
-  -- half contraction
   have hhalf : ∀ n, N₀ ≤ n → ∀ (x : ℂ) (s : ℝ), 0 < s → s ≤ δi → ‖x‖ + s < 1 →
       (∫ z in closedBall x (s / 2), f n z) ≤ Kh / (1 + Kh) * ∫ z in closedBall x s, f n z := by
     intro n hn x s hs hsδ hxs
@@ -214,7 +197,6 @@ private theorem exists_uniform_energy_power_bound_R7C
         _ ≤ Kh * ∫ z in closedBall x s, f n z := (le_sub_iff_add_le).mp (by rwa [mul_sub] at hhs)
     rw [div_mul_eq_mul_div, le_div_iff₀ hK1]
     exact hmul
-  -- sup trick
   let ν : Set ℂ → ℝ := fun S => ⨆ k : ℕ, ∫ z in S ∩ D, f (N₀ + k) z
   have hbdd : ∀ S : Set ℂ, BddAbove (range fun k : ℕ => ∫ z in S ∩ D, f (N₀ + k) z) := by
     intro S
@@ -271,8 +253,6 @@ private theorem exists_uniform_energy_power_bound_R7C
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **L6 截断球 power bound**（R7C）：R7 设定下，存在 `p, δ, K, N₀`（与 `n` 无关）使
-`∫_{D° ∩ B̄_s(x)} e_G(uₙ) ≤ K s^p` 对一切 `n ≥ N₀`、`x ∈ D̄`、`0 < s ≤ δ` 成立。 -/
 theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTopology M]
     (hdim : Module.finrank ℝ E = 3) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {B C : Set M} (hC : IsCompact C)
@@ -293,10 +273,8 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
   have hf0 : ∀ n z, 0 ≤ f n z := fun n z =>
     div_nonneg (add_nonneg (metric_inner_self_nonneg G _ _) (metric_inner_self_nonneg G _ _))
       (by norm_num)
-  -- 边界 decay（G3）
   obtain ⟨Kb, θb, εb, sb, hθb0, hθb1, hεb, hsb, hsb8, hbev⟩ :=
     eventually_boundary_dyadic_decay_R7C hdim hC hCB hrel hΓ θ hθ hu huC huθ hΛ0 hA
-  -- completion buffer + 内部 hole-filling（G2）
   obtain ⟨W, Ghat, O, _, hCO, hOW, hWB, _, hHR, hGle, hgerm⟩ :=
     exists_completion_buffer_R7C hdim G hC hCB
   have hagree : ∀ x : W, (x : M) ∈ O → Ghat.inner x = G.inner x := by
@@ -310,7 +288,6 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
   obtain ⟨Ni, hNi⟩ := interior_decay_of_hole_filling_generic_R7C hεh hKh
     (show (0 : ℝ) ≤ 2 * Λ from mul_nonneg (by norm_num) hΛ0)
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.mp (hbev.and (hrel (1 / 2) (by norm_num)))
-  -- 每个 `n`：可积性
   have hint : ∀ n, IntegrableOn (f n) D := by
     intro n
     have huO : range (u n) ⊆ O := (huC n).trans hCO
@@ -323,7 +300,6 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
     exact (integrable_diskMapEnergyDensity Ghat hL).congr_fun
       (fun z _ => diskMapEnergyDensity_lift_eq_R7C W Ghat hagree huO _ (fun _ => rfl) z)
       measurableSet_closedBall
-  -- `n ≥ N₀`：比较、能量界、hole-filling、内部 decay
   have hcmp : ∀ n, N₀ ≤ n →
       (∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), (Gn n).inner x v v ≤ 2 * Ghat.inner x v v) ∧
       (∀ x ∈ O, ∀ v : TangentSpace 𝓘(ℝ, E) x, G.inner x v v ≤ 2 * (Gn n).inner x v v) := by
@@ -369,7 +345,6 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
   have hdecn : ∀ n, N₀ ≤ n → ∀ (b : ℂ) (R : ℝ), 0 < R → ‖b‖ + R < 1 → ∀ k : ℕ,
       (∫ z in closedBall b (R / 2 ^ (Ni + k)), f n z) ≤ (Kh / (1 + Kh)) ^ k * (εh / 2) :=
     fun n hn => hNi (f n) (hf0 n) (hint n) (htot n hn) (hholen n hn)
-  -- 边界 power（对 `(n, c)` 一致）
   set δb : ℝ := sb / 2 ^ Kb with hδbdef
   have hδb : 0 < δb := div_pos hsb (pow_pos (by norm_num) Kb)
   obtain ⟨α, Cb, hα, _, hCb, hbpow⟩ := exists_radius_power_bound_of_dyadic_decay

@@ -8,7 +8,6 @@ namespace DifferentialGeometry.LocalDegree
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 theorem linearSphereMap_linearIsometryEquiv_mul (A B : E ≃ₗᵢ[ℝ] E) :
     linearSphereMap (A * B).toContinuousLinearEquiv =
       (linearSphereMap A.toContinuousLinearEquiv).comp
@@ -18,7 +17,6 @@ theorem linearSphereMap_linearIsometryEquiv_mul (A B : E ≃ₗᵢ[ℝ] E) :
   apply Subtype.ext
   simp only [ContinuousMap.comp_apply, linearSphereMap_linearIsometryEquiv_apply]
   rfl
-
 
 theorem linearSphereMap_linearIsometryEquiv_one :
     linearSphereMap (1 : E ≃ₗᵢ[ℝ] E).toContinuousLinearEquiv =

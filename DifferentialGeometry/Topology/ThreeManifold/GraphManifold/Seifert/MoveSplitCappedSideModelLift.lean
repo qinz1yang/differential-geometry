@@ -1,18 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
-
-/-!
-# The lift of the nested circle family to the split charts
-
-Lane N2d, side model, step 4 (lift, generic part). For split charts `C` and a side `t`, the
-solid torus coordinates `(ζ, u) ∈ ℂ × S¹` are lifted to `M` by `liftMap C t`: on the meridian
-discs of `V` (`‖ζ‖ ≤ 3/2`) it is `C.solid (2 ζ, u ^ e₀)`, and beyond it is
-`C.hostMap (hostChart (point (u, ‖ζ‖)), u ^ (e₀ d) · unit(ζ) ^ e₁)` with `point` the nested circle
-family `sideData C.host t` in the host chart `w`. Near `‖ζ‖ = 3/2` both read the seam chart
-`C.seam ((unit ζ, u ^ e₀), (4 ‖ζ‖ - 6) / 3)`. The lift is a local diffeomorphism on the meridian
-discs, near the seam circle and wherever the host point lies in the interior of the pants
-(`isLocalDiffeomorphAt_liftMap`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
 
 set_option autoImplicit false
 
@@ -21,9 +7,9 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def polarPD : PartialDiffeomorph 𝓘(ℝ, ℂ) (𝓘(ℝ, ℝ).prod (𝓡 1)) ℂ (ℝ × Circle) ∞ where
   toFun ζ := (‖ζ‖, unitOf ζ)
@@ -100,7 +86,7 @@ def circleZpowDiffeo (e : ℤ) (he : e = 1 ∨ e = -1) : Circle ≃ₘ⟮𝓡 1,
 
 def seamPolar (e : ℤ) (he : e = 1 ∨ e = -1) :
     ((ℝ × Circle) × Circle) ≃ₘ⟮((𝓘(ℝ, ℝ)).prod (𝓡 1)).prod (𝓡 1),
-      GC.Endpoint.signedCollarModel⟯ (GC.Endpoint.Torus × ℝ) where
+      DifferentialGeometry.Topology.ThreeManifold.signedCollarModel⟯ (DifferentialGeometry.Topology.Torus × ℝ) where
   toFun q := ((q.1.2, q.2 ^ e), (4 * q.1.1 - 6) / 3)
   invFun q := (((3 * q.2 + 6) / 4, q.1.1), q.1.2 ^ e)
   left_inv q := by
@@ -152,7 +138,7 @@ theorem liftS_eq_liftV {q : ℂ × Circle} (h : ‖q.1‖ < 3 / 2) (hδ : -C.δ 
       norm_smul_unitOf]
   rw [e]
 
-theorem liftS_eq_liftV_of_eq (hseam0 : ∀ τ : GC.Endpoint.Torus,
+theorem liftS_eq_liftV_of_eq (hseam0 : ∀ τ : DifferentialGeometry.Topology.Torus,
     C.seam (τ, 0) = C.solid ((3 : ℝ) • (τ.1 : ℂ), τ.2)) {q : ℂ × Circle} (h : ‖q.1‖ = 3 / 2) :
     C.liftS q = C.liftV q := by
   unfold liftS liftV
@@ -218,7 +204,7 @@ theorem isLocalDiffeomorphAt_liftH (t : Bool) {q : ℂ × Circle} (h1 : 1 < ‖q
       ((Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph _))
   exact a5.comp _ _ (C.host_local _ hint)
 
-theorem isLocalDiffeomorphAt_liftMap (hseam0 : ∀ τ : GC.Endpoint.Torus,
+theorem isLocalDiffeomorphAt_liftMap (hseam0 : ∀ τ : DifferentialGeometry.Topology.Torus,
     C.seam (τ, 0) = C.solid ((3 : ℝ) • (τ.1 : ℂ), τ.2)) (t : Bool) {q : ℂ × Circle}
     (h3 : ‖q.1‖ < 3)
     (hH : 3 / 2 < ‖q.1‖ →
@@ -255,4 +241,4 @@ theorem isLocalDiffeomorphAt_liftMap (hseam0 : ∀ τ : GC.Endpoint.Torus,
 
 end SplitCharts
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

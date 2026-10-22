@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
 import DifferentialGeometry.Geometry.Metric.Path.Composition
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric MeasureTheory
@@ -13,7 +14,7 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
 open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
 open DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
 open DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology InnerProductSpace
 attribute [local instance] capPlaneDimensionFact
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

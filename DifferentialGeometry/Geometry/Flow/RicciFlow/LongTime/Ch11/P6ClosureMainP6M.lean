@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureFinalP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PinchingP6A
 
-/-!
-# `Pre841` ⇒ trace-local pinching；P6 收口主形（O-CH11-P6ANCH G4b，后缀 `_P6M`）
-
-`false_of_selection_eventSlab_final_P6M`（G1y）的 `Phi` / `hPhi` / `hpinchK` 由同一个 `Pre841` 包的
-native pinching（fixed Hamilton–Ivey，年龄 `pinchingShift + t`）给出：
-`exists_tracedPinching_of_pre841_P6M`（树内
-`exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion`，`a₀ := pinchingShift`；
-`(R, 2ν) ∈ region` ⇒ `-ν ≤ Φ R` 分 `ν` 的符号）。
-主形 `false_of_selection_eventSlab_main_P6M`：显式前提 = 数据前提 + `Pre841` + `hctrl` + selection 输出 +
-`hwin` + 相对 `hdist` + `hslice` + slab 位置。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,25 +8,20 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **`_P6M`（`Pre841` ⇒ trace-local pinching）**：`Pre841` native pinching（fixed Hamilton–Ivey，年龄
-`pinchingShift + t ≥ pinchingShift`）+ 树内
-`exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion`（`a₀ := pinchingShift`）
-⇒ 一个 admissible `Φ`，P6D G2 / G5c 形的 trace-local 曲率算子下界（处处成立，
-故对任意 `D T` 平凡 eventually）。 -/
 theorem exists_tracedPinching_of_pre841_P6M {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ}
-    {hR : ∀ n, 0 < R n} (d : GC.LongTime.Ch11.Pre841Data_C11K H t y R hR) :
+    {hR : ∀ n, 0 < R n} (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K H t y R hR) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
@@ -77,8 +60,6 @@ theorem exists_tracedPinching_of_pre841_P6M {H : ℕ → ObservedHistory.{u}}
   · linarith
   · linarith
 
-/-- **P6 收口主形（event-slab，K-route）**：`false_of_selection_eventSlab_final_P6M` 中 pinching 三项
-（`Phi`、`hPhi`、`hpinchK`）由 `Pre841` 给出。 -/
 theorem false_of_selection_eventSlab_main_P6M :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -117,7 +98,7 @@ theorem false_of_selection_eventSlab_main_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
@@ -205,4 +186,4 @@ theorem false_of_selection_eventSlab_main_P6M :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

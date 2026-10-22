@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 
-/-!
-The actual pole velocity derivative has ordinary derivative equal to its initial direction.
-Its positive-time divided field therefore converges to that direction without a limit premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

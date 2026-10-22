@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B1Ray_O47
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B2Sec_O47
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70SubBinders_O38
 
-/-!
-# CH12-O47, group 3: B1 + B2 on the escape limit in the cone-end input form; B1 v2 → O38 hB1
-
-`[FROZEN] CH12-O47` G3.
-* `b12_of_escape_limit_O47`: from the tree escape-limit data (binders of
-  `exists_isometric_ray_with_spatialNecks_of_scalar_escape` + the pinching binders of
-  `metricRm04StandardAt_nonneg_of_normalized_terminal_pinching`), a typed limit
-  `(LM, MetricSpace LM, …, gL, x₀)` with `edist = riemannianEDistOf gL`, `Rm ≥ 0` in O38's form,
-  the unit-speed ray `γ` from `x₀` on `[0, rho)` with `R → ∞` along `𝓝[<] rho`, and spatial necks
-  on a tail `Ico t₀ rho` — exactly the inputs of `cone_end_of_ray_necks_O39` (check file).
-* `hB1_of_v2_O47`: `[FROZEN v2] CH12-O39 B1` (MetricSpace in the output, necks with the tree constant
-  `1 / 4000000`) implies O38's hB1 binder (forgetful).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,12 +10,12 @@ open Set Filter Topology
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -47,9 +33,8 @@ private theorem hB1_forget_tail_O47
   obtain ⟨g, x, f, hf, _, φ, hφ, γ, hγ0, hiso, hblow, _⟩ := h
   exact ⟨g, x, f, hf, φ, hφ, γ, hγ0, hiso, hblow⟩
 
-/-- **B1 v2 → O38's hB1** (forgetful: the topology and `T2Space` come from the metric). -/
 theorem hB1_of_v2_O47 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hB1v2 : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -180,7 +165,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **B1 + B2 on the escape limit**, in the input form of `cone_end_of_ray_necks_O39`. -/
 theorem b12_of_escape_limit_O47
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ)
@@ -265,4 +249,4 @@ theorem b12_of_escape_limit_O47
   exact ⟨Pl.M, EMetricSpace.toMetricSpace hfin, Pl.charted, Pl.smooth, Pl.sigmaCompact, Pl.metric,
     Pl.basepoint, fun _ _ => rfl, hsec, γ, hγ0, hiso, hblow, t₀, ht₀, ht₀ρ, hnk⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

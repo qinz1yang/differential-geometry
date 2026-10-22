@@ -3,12 +3,13 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.Unifo
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.FirstDerivativeUniform
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+
 open DifferentialGeometry.Analysis.Spectral
     DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped ContDiff Manifold Topology BigOperators
 open DifferentialGeometry.CheegerGromovCompactness
@@ -308,4 +309,4 @@ theorem exists_low_regularity_coeff {ι : Type*}
       rhs_lipschitz := hRhs
       rhs_d1_lipschitz := hRhsD1Lip }
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

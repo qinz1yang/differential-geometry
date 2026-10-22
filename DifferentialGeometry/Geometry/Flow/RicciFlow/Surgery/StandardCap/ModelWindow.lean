@@ -10,7 +10,7 @@ open Set Function Bundle Manifold IsManifold TopologicalSpace DifferentialGeomet
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
@@ -214,7 +214,6 @@ theorem modelWindowPullback_restrict {R S B : ℝ} (hB : 0 < B) (hRS : R ≤ S)
   rw [hd] at hs
   exact hs.trans hl.symm
 
-
 theorem modelWindowPullback_insertedQuotientMetric {A B η R : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
     (h : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) (DifferentialGeometry.Geometry.Neck.openCylinder B))
@@ -298,4 +297,4 @@ theorem exists_normalizedDatum_modelWindow_error_lt
   rw [normalizedDatum_modelWindowPullback]
   exact (window_norm_le_ball hfit _ m).trans_lt (hb k hmk g x₀ d)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

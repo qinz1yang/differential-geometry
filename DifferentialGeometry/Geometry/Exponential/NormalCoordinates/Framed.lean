@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
 import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Frame
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

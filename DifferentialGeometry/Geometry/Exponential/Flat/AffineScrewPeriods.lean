@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import Mathlib.GroupTheory.Torsion
 
-/-!
-Actual powers of a Euclidean screw motion translate its constructed axis. Freeness excludes
-finite-order nonidentity elements. A positive period of the actual linear part produces a
-nonzero vector in the actual translation module, without supplying a lattice or axis.
--/
-
 set_option autoImplicit false
 
 noncomputable section

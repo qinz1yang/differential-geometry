@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Tensor.RSTensor.Field
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -157,7 +158,6 @@ private theorem orthonormal_li
       horth i j, ite_eq_right (by simpa using hij), smul_zero]
   · intro hj
     exact absurd (Finset.mem_univ j) hj
-
 
 private noncomputable def orthoFrameBasis
     (g : SmoothRiemannianMetric I M) (x : M) :

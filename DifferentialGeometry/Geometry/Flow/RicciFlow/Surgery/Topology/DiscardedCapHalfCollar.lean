@@ -9,7 +9,7 @@ open Set
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -60,9 +60,9 @@ theorem discardedCapHalfCollar_contMDiff :
     (s, ⟨0, le_rfl, c.radius_pos⟩)
   exact h.trans (c.negativeHalfCollar_zero s)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -148,4 +148,4 @@ theorem discardedCapHalfCollar_isOpenEmbedding :
   exact c.neighborhood.isOpen.preimage
     ((H.event i).transition.trace.discardedCap b hb).continuous
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

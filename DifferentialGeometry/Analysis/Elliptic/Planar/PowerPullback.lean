@@ -14,12 +14,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis
 
-/-- The real matrix of multiplication by a complex number in the basis `1, I`. -/
 def planarComplexMulMatrix (q : ℂ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![q.re, -q.im; q.im, q.re]
 
-/-- The trace-free combination appearing in the Hessian correction for a
-holomorphic change of planar coordinates. No symmetry is required. -/
 def planarMatrixSpin (K : Matrix (Fin 2) (Fin 2) ℝ) : ℂ :=
   (K 0 0 - K 1 1 : ℝ) + (K 0 1 + K 1 0 : ℝ) * Complex.I
 
@@ -36,8 +33,6 @@ private theorem complex_bilinear_coordinates
       simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul]
       ring
 
-/-- Conjugation by complex multiplication gives the exact scalar principal
-factor. Neither the coefficient matrix nor the bilinear form must be symmetric. -/
 theorem planar_principal_contraction_complex_conjugate
     (A : Matrix (Fin 2) (Fin 2) ℝ) {q : ℂ} (hq : q ≠ 0)
     (T : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) :
@@ -80,9 +75,6 @@ private theorem planar_second_derivative_contraction
   rw [← hsum]
   simp only [map_sum, map_smul, smul_eq_mul]
 
-/-- The complete finite-dimensional power-pullback identity, including the
-coordinate-Hessian drift and the original lower terms. The coefficient `q`
-and coordinate second derivative `delta` are kept literal. -/
 theorem planar_full_contraction_complex_conjugate
     (A : Matrix (Fin 2) (Fin 2) ℝ) {q : ℂ} (hq : q ≠ 0)
     (delta beta : ℂ) (c value : ℝ)
@@ -112,9 +104,6 @@ theorem planar_full_contraction_complex_conjugate
   simp only [smul_eq_mul]
   ring
 
-/-- The actual scalar operator chain rule receives the conjugated coefficient
-and explicit lower terms. The hypotheses identify the genuine first and second
-coordinate derivatives at this point; no equation for the solution is assumed. -/
 theorem planarScalarOperator_comp_complex_conjugate
     (A : Matrix (Fin 2) (Fin 2) ℝ) {q : ℂ} (hq : q ≠ 0)
     (delta beta : ℂ) (c : ℝ) {f : ℂ → ℝ} {P : ℂ → ℂ} {w : ℂ}
@@ -173,9 +162,6 @@ private theorem normalized_power_hasFDerivAt (m : ℕ) (center z : ℂ) :
   change z ^ m * v = v * z ^ m
   exact mul_comm _ _
 
-/-- Specialization to the literal normalized branch power. The original
-solution and all three original coefficients are retained; the equality includes
-the singular drift factor `m / w`, rather than discarding it. -/
 theorem planarScalarOperator_normalized_power_pullback
     {m : ℕ} (hm : 1 ≤ m) (center : ℂ) {w : ℂ} (hw : w ≠ 0)
     (A : Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ) (c : ℝ) {f : ℂ → ℝ}

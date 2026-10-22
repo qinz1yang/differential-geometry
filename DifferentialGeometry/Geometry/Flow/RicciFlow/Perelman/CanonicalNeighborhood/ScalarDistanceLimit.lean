@@ -26,10 +26,10 @@ private theorem one_le_mul_sq_of_eventually_inv_sqrt_lt
     1 ≤ (Real.sqrt Q * R) ^ 2 := by nlinarith [sq_nonneg (Real.sqrt Q * R - 1)]
     _ = Q * R ^ 2 := by rw [mul_pow, Real.sq_sqrt hQ.le]
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -79,6 +79,6 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
   have hlt := mul_lt_mul_of_pos_left hQi hD
   exact (not_lt_of_ge hbound) (hlt.trans hpi)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

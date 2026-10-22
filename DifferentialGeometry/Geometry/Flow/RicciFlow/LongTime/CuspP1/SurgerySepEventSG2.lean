@@ -2,41 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryNeckS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPersistence
 
-/-!
-# R3（G3′，第 1 部分）：event 的切割系统把 pre-surgery slice 分成存活侧与其余（S-A14-SURGERY-2）
-
-对 event `i`（`E := H.event i`，`X := (H.stage i.castSucc).Carrier`）与 retained boundary `b`，
-`static b` 的 neck 坐标 `z_s`（`z_s = 0` 是切割球面，`z_s ≥ 0` 是 unchanged 侧）给出 slab
-
-  `neckSlab_SG2 R b S := {x | ∃ y : neckBuffer δ_b, y.1.2 ∈ S ∧ (chart y).1 = x}`。
-
-`Σ_b := neckSlab R b {50}`、`N_b := neckSlab R b (Icc 0 50)`。本文件用**整个切割系统**（所有
-retained boundary 同时、实际的 `retainedCore` piece 标记，不假定单个球面分离）证明：
-
-* **T1**（`retained_frontier_SG2`）：`retainedCore` 在 `X` 里的边界点都落在某个 retained boundary 球面
-  `{z_s = 0}`；
-* **`exists_event_separation_SG2`**：存在紧集 `K ⊆ {RegularCrossing 源点}` 与开集 `U ⊆ interior K`、
-  开集 `V`，`U ∩ V = ∅`，`X ∖ ⋃_b Σ_b ⊆ U ∪ V`；且 `RegularCrossing` 源点只要不落在任何 `N_b` 里就在 `U` 里
-  （`γ_s ⊆ U` 的判据：几何输入只剩 "`γ_s` 不碰 `N_b`"）。
-
-抽象部分 `exists_slab_separation_SG2` 是纯拓扑引理（闭集 `Rt`、有限族 slab）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Abstract
 
 variable {X : Type*} [TopologicalSpace X] {ι : Type*} [Finite ι]
 
-/-- **抽象分离**：`Rt` 闭；`A b` 闭、`O b` 开、`A b ⊆ O b ∪ S b`；`Rt ∩ O b ⊆ A b`；`Rt` 的边界点落在某个
-`A b ∩ O b`。则 `U := Rt ∖ ⋃ A` 开、`U ⊆ interior (Rt ∖ ⋃ O)`、`Rt ∖ ⋃ O` 闭且 `⊆ interior Rt`、
-`closure U ⊆ U ∪ ⋃ S`。 -/
 theorem exists_slab_separation_SG2 {Rt : Set X} (hRt : IsClosed Rt) {A O S : ι → Set X}
     (hA : ∀ b, IsClosed (A b)) (hO : ∀ b, IsOpen (O b)) (hAO : ∀ b, A b ⊆ O b ∪ S b)
     (hRO : ∀ b, Rt ∩ O b ⊆ A b) (hfr : ∀ x ∈ Rt, x ∉ interior Rt → ∃ b, x ∈ A b ∩ O b) :
@@ -84,7 +61,6 @@ section Event
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-/-- retained boundary `b` 的 static neck 坐标 `z_s ∈ S` 的点集（`X = (H.stage i.castSucc).Carrier`）。 -/
 def neckSlab_SG2 (R : GeometricCutoffRecord H i p) (b : (H.event i).RetainedBoundaryIndex)
     (S : Set ℝ) : Set (H.stage i.castSucc).Carrier :=
   {x | ∃ y : neckBuffer (R.static b).delta, y.1.2 ∈ S ∧ ((R.static b).neck.chart y).1 = x}
@@ -133,7 +109,6 @@ theorem isCompact_neckSlab_SG2 (R : GeometricCutoffRecord H i p)
   rw [h2]
   exact hc.image (continuous_subtype_val.comp (R.static b).neck.chart.continuous)
 
-/-- 切割球面 `z_s = 0` 之下（removed band `-2 < z_s < 0`）的点不在 `core` 里。 -/
 theorem neckSlab_below_not_mem_core_SG2 (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {x : (H.stage i.castSucc).Carrier}
     (hx : x ∈ neckSlab_SG2 R b (Ioo (-2) 0)) :
@@ -151,8 +126,6 @@ theorem neckSlab_below_not_mem_core_SG2 (R : GeometricCutoffRecord H i p)
   rw [hchart]
   exact R.tube_eq b.1.1 (y.1.1, ⟨_, hIcc⟩) hbuf
 
-/-- `Σ_b = {z_s = 50}` 在原 neck `neck b.1.1` 的坐标里是 `z = ±51`（`recenter_chart`；符号 = `b.1.2`）。
-S-W-NECK 的 band `{|z ∓ 51| < 20}` 就是围绕它的 band。 -/
 theorem neckSlab_fifty_eq_orig_SG2 (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hcol : 50 < ((R.static b).delta)⁻¹) :
     neckSlab_SG2 R b {50} = {x | ∃ y' : neckBuffer (R.delta b.1.1),
@@ -182,8 +155,6 @@ theorem neckSlab_fifty_eq_orig_SG2 (R : GeometricCutoffRecord H i p)
     rw [hy']
     ring
 
-/-- **T1**：`val '' old = val '' retainedCore` 在 `X` 里的边界点都落在某个 retained boundary 的
-切割球面 `{z_s = 0}`（整个切割系统；`retainedCore` 是 `core` 的 clopen piece 并）。 -/
 theorem retained_frontier_SG2 (R : GeometricCutoffRecord H i p)
     {x : (H.stage i.castSucc).Carrier} (hx : x ∈ Subtype.val '' (H.event i).old)
     (hnot : x ∉ interior (Subtype.val '' (H.event i).old)) :
@@ -289,8 +260,6 @@ theorem retained_frontier_SG2 (R : GeometricCutoffRecord H i p)
     refine ⟨⟨w, hwcore⟩, ?_, rfl⟩
     exact (hold ⟨w, hwcore⟩).2 (by_contra fun hq => hwZ ⟨_, hq, rfl⟩)
 
-/-- `interior (val '' old)` 的点是 `RegularCrossing` 的源点（`R.retained_terminal` 给出 `terminalRegularOpen`
-成员资格）。 -/
 theorem regularCrossing_of_mem_interior_SG2 (R : GeometricCutoffRecord H i p)
     {x : (H.stage i.castSucc).Carrier}
     (hx : x ∈ interior (Subtype.val '' (H.event i).old)) :
@@ -301,17 +270,12 @@ theorem regularCrossing_of_mem_interior_SG2 (R : GeometricCutoffRecord H i p)
     ⟨q.1, R.retained_terminal q hq'⟩ hx
   exact ⟨_, hcross⟩
 
-/-- `RegularCrossing` 的源点在 `val '' old` 里。 -/
 theorem mem_image_old_of_regularCrossing_SG2 {x : (H.stage i.castSucc).Carrier}
     {q : (H.stage i.succ).Carrier} (hq : (H.event i).RegularCrossing x q) :
     x ∈ Subtype.val '' (H.event i).old := by
   obtain ⟨w, -, hw, -⟩ := hq
   exact ⟨w.1, w.2, hw⟩
 
-/-- **R3（event 层）**：晚期 event（所有 retained boundary 的 `δ_s⁻¹ > 100`）。存在紧集 `K`（其点都是
-`RegularCrossing` 的源点）、开集 `U ⊆ interior K`、开集 `V`，`U ∩ V = ∅`，
-`X ∖ ⋃_b Σ_b ⊆ U ∪ V`（`Σ_b = {z_s = 50}`）；并且 `RegularCrossing` 源点只要不落在任何
-`N_b = {0 ≤ z_s ≤ 50}` 里就在 `U` 里（`γ_s ⊆ U` 的判据）。 -/
 theorem exists_event_separation_SG2 (R : GeometricCutoffRecord H i p)
     (hcol : ∀ b : (H.event i).RetainedBoundaryIndex, 100 < ((R.static b).delta)⁻¹) :
     ∃ K U V : Set (H.stage i.castSucc).Carrier,
@@ -377,4 +341,4 @@ theorem exists_event_separation_SG2 (R : GeometricCutoffRecord H i p)
 
 end Event
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

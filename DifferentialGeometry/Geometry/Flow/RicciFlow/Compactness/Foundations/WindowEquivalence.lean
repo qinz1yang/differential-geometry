@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -102,9 +102,9 @@ theorem metricEquiv_open
   let : T2Space (X.term k).M := (X.term k).t2
   let : IsManifold I ∞ (X.term k).M := (X.term k).smooth
   let : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
-  let Sseq : Nat → PDE.RicciFlow.SolutionOn (I := I) (M := (X.term k).M) X.D :=
+  let Sseq : Nat → DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := (X.term k).M) X.D :=
     fun _ => (X.term k).S
-  have hSseq : ∀ i : Nat, PDE.RicciFlow.IsSolutionOn (I := I) (Sseq i) :=
+  have hSseq : ∀ i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (Sseq i) :=
     fun _ => (X.term k).isSolution
   have hquad := twoTensorQuadBound_of_solutions (I := I) Sseq Set.univ
     beta psi C (fun _ t ht x _ => by

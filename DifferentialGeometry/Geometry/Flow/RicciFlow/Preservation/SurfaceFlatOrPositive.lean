@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceSectionalLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
 
-/-!
-# A nonnegatively curved closed surface is flat or carries a positively curved metric (SF2)
-
-Let `g` be a smooth metric with `K ≥ 0` on a closed connected surface. In dimension two
-`Rm = (R / 2) g ∧ g`, so either `R ≡ 0` and `g` is flat, or `R(g) ≥ 0` is positive somewhere. In
-the second case run the Ricci flow for a short time (`flow_to_seed`): along the flow
-`∂R = ΔR + 2|Ric|² ≥ ΔR`, and the strong maximum principle
-(`scalar_curvature_positive_of_nonnegative_initial`) makes `R > 0` everywhere at every positive
-time. The time slice is the required smooth metric of positive curvature.
-
-This is row SF2 of package SURF (`design-finite-surface-foundations-20261004.md` §C2 step 2,
-§D2). The positive branch has the input shape of the two-dimensional Hamilton theorem
-(`∀ y, 0 < metricScalarAt h y`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,15 +10,13 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
   [T2Space M] [BoundarylessManifold I M]
 
-/-- The positive branch: a smooth metric with `K ≥ 0` on a closed connected surface whose scalar
-curvature is positive at one point is followed by a smooth metric with `R > 0` everywhere. -/
 theorem exists_scalar_pos_of_sectional_nonneg_of_scalar_pos_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
     (hg : SectionalBoundedBelow g 0) {x₀ : M} (hx₀ : 0 < metricScalarAt (I := I) g x₀) :
@@ -59,9 +42,6 @@ theorem exists_scalar_pos_of_sectional_nonneg_of_scalar_pos_dim_two [ConnectedSp
     (half_pos hτ) (F.Icc_subset_carrier (half_lt_self hτ))
     (F.Ioc_subset_regular (half_lt_self hτ)) hinit hpos0 y
 
-/-- **SF2.** A smooth metric with `K ≥ 0` on a closed connected surface is flat (its whole
-curvature tensor vanishes), or the surface carries a smooth metric with positive scalar
-curvature everywhere. -/
 theorem flat_or_exists_scalar_pos_of_sectional_nonneg_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
     (hg : SectionalBoundedBelow g 0) :
@@ -76,8 +56,6 @@ theorem flat_or_exists_scalar_pos_of_sectional_nonneg_dim_two [ConnectedSpace M]
     exact Or.inr (exists_scalar_pos_of_sectional_nonneg_of_scalar_pos_dim_two hdim g hg hpos)
 
 omit [BoundarylessManifold I M] in
-/-- On a closed surface, positive scalar curvature everywhere is a uniform positive lower bound
-of the sectional curvature. -/
 theorem exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two [Nonempty M]
     (hdim : Module.finrank ℝ E = 2) (h : SmoothRiemannianMetric I M)
     (hpos : ∀ x, 0 < metricScalarAt (I := I) h x) :
@@ -89,8 +67,6 @@ theorem exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two [Nonempty M]
   have hx : metricScalarAt (I := I) h xm ≤ metricScalarAt (I := I) h x := hxm (mem_univ x)
   linarith
 
-/-- **SF2, sectional form.** A smooth metric with `K ≥ 0` on a closed connected surface is flat,
-or the surface carries a smooth metric with `K ≥ κ` for some `κ > 0`. -/
 theorem flat_or_exists_sectional_pos_of_sectional_nonneg_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
     (hg : SectionalBoundedBelow g 0) :
@@ -101,4 +77,4 @@ theorem flat_or_exists_sectional_pos_of_sectional_nonneg_dim_two [ConnectedSpace
   · have : Nonempty M := ConnectedSpace.toNonempty
     exact Or.inr ⟨h, exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two hdim h hpos⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

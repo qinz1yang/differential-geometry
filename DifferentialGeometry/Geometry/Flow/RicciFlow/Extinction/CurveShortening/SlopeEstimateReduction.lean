@@ -6,7 +6,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -369,4 +369,4 @@ theorem curveShorteningLeastAreaIntegratedBound_of_subsingleton [Subsingleton M]
   curveShorteningLeastAreaIntegratedBound_of_slope B
     (curveShorteningLeastAreaSlope_of_subsingleton B)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

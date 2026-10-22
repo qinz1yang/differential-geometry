@@ -223,7 +223,6 @@ theorem exists_smooth_geodesic_minimizer_of_isCompact_closedBall
   · intro s hs
     simpa only [hdist, ENNReal.toReal_ofReal dist_nonneg] using hspeed s hs
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_smooth_geodesic_minimizer_of_punctured_compact_ball
@@ -305,7 +304,6 @@ theorem exists_smooth_geodesic_minimizer_of_punctured_compact_ball
     simpa only [hdist] using hsub a ha b hb
   · intro t ht
     simpa only [hdist, ENNReal.toReal_ofReal dist_nonneg] using hspeed t ht
-
 
 end DifferentialGeometry.Geometry
 
@@ -536,6 +534,5 @@ theorem exists_inward_point_and_minimizer_of_isCompact_closedBall
     have hpy := (riemannianEDistOf_triangle g p (γ d) y).trans (add_le_add hpz.le hy)
     rw [← ENNReal.ofReal_add hd0 (by positivity : 0 ≤ r / 2)] at hpy
     exact hpy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr (by linarith))
-
 
 end DifferentialGeometry.Geometry.Riemannian

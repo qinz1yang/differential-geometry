@@ -4,37 +4,13 @@ import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestFiniteBudget
 import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 
-/-!
-# GAF02's stage nearest maps on the actual clouds (CFS15 / CFS14 (3) with locality)
-
-Blueprint `master207B.tex`, GAF02 (B:5797) with CFS14 (3) / CFS15 (B:2628–2748) and CFS28's
-contributor locality (B:3420–3480): at every stage the nearest-point map `p` of CFS15's smoothing
-on the actual stage cloud, extended to `H` (`nearestAmbientExtension`), is smooth on
-`Ω = ⋃_{x ∈ S} B(x, r_x)`, is `Ξr_x`-close to the affine projection `x + Π_x(z − x)` on each
-`B(x, r_x)` with derivative `Ξ`-close to `Π_x`, and keeps every affine block value `K, c` shared
-by all contributing cloud centres and their planes (`large_cloud_affine_marker_locality`).
-
-* `exists_nearestAmbientExtension_GAF3`: the ambient extension of a smooth nearest map into a
-  smoothly embedded `Z` equals it on `Ω`, is smooth there, and has the manifold derivative.
-* `gaf01_row_nearest_abstract_GAF3`: GAF01 (`gaf01_row`) with its FIRST conjunct replaced by these
-  nearest maps for every abstract cloud with CFS15's hypotheses at quality `Γ`, and the SECOND
-  conjunct (the choice `c, Γ, Σ, e`) verbatim, for the SAME moduli `θ, Ξ`.
-* `gaf01_row_nearest_GAF3`: the same on the actual stage clouds of `LocalChartPacketsC14` (FC07's
-  ranges, any selection of preimages, `0 < Σ ≤ Ξ_st(Γ)/640`, planes of the stage dimension with the
-  (CS) tests at quality `Γ`; CFS14's other hypotheses from `cfs14_stage_inputs_GAF2`).
-* `starProjection_comp_mem_GAF3`, `norm_starProjection_comp_sub_affine_le_GAF3`,
-  `norm_fderiv_starProjection_comp_sub_le_GAF3`: for `Pst = π_{Q_st} ∘ a` and planes inside
-  `Q_st`: values in `Q_st`, the value bound `‖Pst z − (x + Π_x(z − x))‖ ≤ Ξr_x` and the derivative
-  bound `‖DPst(z) − Π_x‖ ≤ Ξ` survive (`Q_st` fixes `x + Π_x(z − x)`, `π_{Q_st} ∘ Π_x = Π_x`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,12 +27,10 @@ section Projected
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- `π_Q ∘ a` takes values in `Q`. -/
 theorem starProjection_comp_mem_GAF3 (Q : Submodule ℝ H) (a : H → H) (z : H) :
     Q.starProjection (a z) ∈ Q :=
   Q.starProjection_apply_mem _
 
-/-- The value bound survives `π_Q` when `x ∈ Q` and the plane lies in `Q`. -/
 theorem norm_starProjection_comp_sub_affine_le_GAF3 (Q W : Submodule ℝ H) (a : H → H)
     {x z : H} (hx : x ∈ Q) (hW : W ≤ Q) {B : ℝ}
     (h : ‖a z - (x + W.starProjection (z - x))‖ ≤ B) :
@@ -68,7 +42,6 @@ theorem norm_starProjection_comp_sub_affine_le_GAF3 (Q W : Submodule ℝ H) (a :
   rw [← hfix, ← map_sub]
   exact (Q.norm_starProjection_apply_le _).trans h
 
-/-- The derivative bound survives `π_Q` when the plane lies in `Q`. -/
 theorem norm_fderiv_starProjection_comp_sub_le_GAF3 (Q W : Submodule ℝ H) {a : H → H} {z : H}
     (ha : DifferentiableAt ℝ a z) (hW : W ≤ Q) {B : ℝ}
     (h : ‖fderiv ℝ a z - W.starProjection‖ ≤ B) :
@@ -93,9 +66,6 @@ theorem norm_fderiv_starProjection_comp_sub_le_GAF3 (Q W : Submodule ℝ H) {a :
     _ = B := one_mul B
 
 omit [FiniteDimensional ℝ H] in
-/-- The ambient extension of a smooth nearest map into a smoothly embedded `Z`: a map `a : H → H`
-equal to `p` on `Ω`, smooth at every point of `Ω`, whose derivative there is the manifold derivative
-of `p`. -/
 theorem exists_nearestAmbientExtension_GAF3 {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
     (Ω : TopologicalSpace.Opens H) (p : C^∞⟮𝓘(ℝ, H), Ω; 𝓘(ℝ, Fin k → ℝ), Z⟯)
     (hemb : _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞
@@ -123,7 +93,6 @@ theorem exists_nearestAmbientExtension_GAF3 {k : ℕ} {Z : Set H} [ChartedSpace 
 
 end Projected
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -133,7 +102,6 @@ local instance instMetricNC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -143,7 +111,6 @@ local instance instChartedNC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -153,15 +120,6 @@ local instance instMetricCC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **GAF01 with abstract stage nearest maps.** The moduli `θ, Ξ` of `gaf01_row` such that for every
-stage `st` and quality `0 < Γ < θ_st` (`0 < Ξ_st(Γ) ≤ 1`), every cloud `S ⊆ T` in a
-finite-dimensional inner product space with CFS15's hypotheses at quality `Γ` (bounded radii,
-(MCb) at buffer `128Ξ⁻¹` with ratio `5/3`, planes of dimension `k_st`, the (CS) tests) has a map
-`a : H → H`
-(CFS15's nearest-point map extended to `H`) smooth on `⋃_{x ∈ S} B(x, r_x)` with, on every
-`B(x, r_x)`: `‖a z − (x + Π_x(z − x))‖ ≤ Ξr_x`, `‖Da(z) − Π_x‖ ≤ Ξ`, and `π_K(a z) = c` whenever
-every contributing centre `i ∈ S` has `π_K i = c` and `P i ⊥ K`; and GAF01's choice clause
-verbatim. -/
 theorem gaf01_row_nearest_abstract_GAF3 (Kj : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
@@ -259,14 +217,6 @@ private theorem stage_nearest_buffer_le_GAF3 {ξ sg : ℝ} (hξ : 0 < ξ)
       rw [inv_mul_cancel₀ (ne_of_gt hξ)]
       norm_num
 
-/-- **GAF01 with the actual stage nearest maps.** The moduli `θ, Ξ` of `gaf01_row` such that for
-every stage `st`, quality `0 < Γ < θ_st` (`0 < Ξ_st(Γ) ≤ 1`), packets of the final family in FC07's
-range, selection `sel` of preimages over `S̃_st`, radius factor `0 < Σ ≤ Ξ_st(Γ)/640` and planes of
-the stage dimension with the (CS) tests at quality `Γ`, there is a map `a : H → H` (CFS15's
-nearest-point map extended to `H`) which is smooth on `Ω = ⋃_{x ∈ S_st} B(x, r_x)` (`r = Σρ ∘ sel`)
-and, on every `B(x, r_x)`: `‖a z − (x + Π_x(z − x))‖ ≤ Ξr_x`, `‖Da(z) − Π_x‖ ≤ Ξ`, and
-`π_K(a z) = c` whenever every contributing centre `i ∈ S_st` (`B̄(i, 80Ξ⁻¹r_i)` meets
-`B(x, 8Ξ⁻¹r_x)`) has `π_K i = c` and `plane i ⊥ K`; and GAF01's choice clause verbatim. -/
 theorem gaf01_row_nearest_GAF3 (Kj : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧

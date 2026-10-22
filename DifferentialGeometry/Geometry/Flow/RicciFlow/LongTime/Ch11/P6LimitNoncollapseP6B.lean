@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LocalAncient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTerminalNoncollapsing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientKappaLimit
 
-/-!
-# P6 / M8 装配：局部 κ + 局部 pinching ⇒ 古代极限 `κ/250`-noncollapsed（O-CH11-P6B G2）
-
-后缀 `_P6B`。把 L8c（`exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed_P6B`）的
-输出接到树内**局部**定理 `parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of_time_lt`
-（`ST/AncientPointedFlowLimitTerminalNoncollapsing.lean:202`）：
-
-* 输入全部是 history 级、**沿 traced 球的 backward trace 的局部**条件：traced regions（所有 `A, T`）、
-  基点种子体积、trace-local κ（尺度 `≤ ρnc n`，只要 `ρnc n √R n → ∞`）、trace-local pinching（固定 admissible `Φ`）；
-* 输出：完备连通 pointed 极限 `P` 上的古代 Ricci flow `G`，对每个 `ρ > 0` 都是
-  `ParabolicallyKappaNoncollapsedBelowScale … (κ/250) ρ`。
-
-这就是 digest M8"局部 κ ⇒ 极限 κ/250（接 `:213`）+ 局部序列结构"：树内全局版
-`exists_ancientKappa_pointed_limit_of_isTracedRegion` 的 κ 部分要求全局 `hnc`，这里只要局部的。
-pinching 的局部流转写照 `TracedRegionAncientKappaLimit` 的 `hpinchW`，只把全局前提换成 trace 点。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,9 +11,9 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood (ancientTimeInterval)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (ancientTimeInterval)
 open Perelman.CanonicalNeighborhood.FiniteHorn
   (isKappaNoncollapsed_of_local_flow_limit_of_time_lt)
 
@@ -51,9 +34,6 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 
-/-- **M8 装配**：traced regions + 基点种子体积 + trace-local κ（尺度 `≤ ρnc n`，`ρnc n √R n → ∞`）
-+ trace-local pinching
-⇒ 局部古代极限 `(P, G)`，`G` 对每个 `ρ > 0` 是 `κ/250`-noncollapsed（无任何全局假设）。 -/
 theorem exists_local_ancient_limit_kappa_noncollapsed_P6B
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -149,7 +129,6 @@ theorem exists_local_ancient_limit_kappa_noncollapsed_P6B
     let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
       ⟨(H n).activeStage v, (H n).activeStage_mono hav, (H n).activeStage_mono hvt⟩
     have hq' := hp q hqθ j ((H n).activeStage_mem v)
-    -- the actual backward trace of `x` carried by the survivor maps
     let tr0 : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
         ((H n).activeStage_mono hat) x.val :=
       { point := fun i hi hl => fs ⟨i, hi, hl⟩ x
@@ -178,7 +157,6 @@ theorem exists_local_ancient_limit_kappa_noncollapsed_P6B
     unfold Perelman.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
-  -- `:202` 的证明，`ρ₀ √R n` 换成一般的 `radii n = ρnc n √R n → ∞`
   have hmono : Monotone V := by
     intro k l hkl z hz
     change z ∈ (V l : Set P.M)
@@ -209,4 +187,4 @@ theorem exists_local_ancient_limit_kappa_noncollapsed_P6B
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

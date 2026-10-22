@@ -3,19 +3,11 @@ import DifferentialGeometry.Geometry.Metric.Scaling
 
 set_option autoImplicit false
 
-/-! # H2: physical velocity of the explicit interpolation
-
-The map `f` is static in the chosen unscathed carrier. The chain rule therefore
-has only the isotopy term. The operator estimate is `4*t` in the physical
-metric, obtained from the constant `4` in `t⁻¹*g`. No normalized velocity is
-silently inserted into `PersistentModelPatch.speed`.
--/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -26,12 +18,9 @@ variable {V W HM HN M N : Type*}
   {I : ModelWithCorners ℝ V HM} {J : ModelWithCorners ℝ W HN}
   [TopologicalSpace M] [ChartedSpace HM M] [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- The canonical unit time vector; this avoids relying on reducibility of
-Mathlib's tangent-space type synonym during derivative calculations. -/
 def timeVector_CX5 (t : ℝ) : TangentSpace 𝓘(ℝ, ℝ) t :=
   (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).symm (1 : ℝ)
 
-/-- Relate the physical time derivative to the `(1,0)` vector used by the field. -/
 theorem time_mfderiv_CX5 {G : ℝ × M → N} {t : ℝ} {p : M}
     (hG : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) J G (t, p)) :
     mfderiv (𝓘(ℝ, ℝ).prod I) J G (t, p) (1, 0) =
@@ -65,8 +54,6 @@ theorem mfderiv_curve_comp_scalar_CX5 {u : ℝ → N} {φ : ℝ → ℝ} {t c : 
     _ = c • mfderiv 𝓘(ℝ, ℝ) J u (φ t) (timeVector_CX5 (φ t)) := by
       rw [hd, map_smul]
 
-/-- The exact velocity formula, in the product-source convention of the patch
-field. The factor is `θ'(t/a)/a`, where `a` is the dyadic left endpoint. -/
 theorem smoothingPiece_velocity_CX5 {θ : ℝ → ℝ} {a t : ℝ} {p : M}
     {f : M → N} {E : ℝ × M → M}
     (hθ : DifferentiableAt ℝ θ (t / a))
@@ -111,7 +98,6 @@ theorem smoothingPiece_velocity_CX5 {θ : ℝ → ℝ} {a t : ℝ} {p : M}
 section Metric
 variable [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-/-- Convert the normalized operator bound to the physical one explicitly. -/
 theorem physical_bound_of_normalized_CX5 (h : SmoothRiemannianMetric I M)
     (g : SmoothRiemannianMetric J N) {t : ℝ} (ht : 0 < t)
     {p : M} {q : N} (L : TangentSpace I p →L[ℝ] TangentSpace J q)
@@ -123,9 +109,6 @@ theorem physical_bound_of_normalized_CX5 (h : SmoothRiemannianMetric I M)
   rw [scaleMetric_inner, ← mul_assoc, mul_inv_cancel₀ ht.ne', one_mul] at hb
   nlinarith
 
-/-- The HPS04 estimate in the exact squared, physical form of the consumer.
-For isotopy speed `η = 1/m`, the bound is `(4*B/m)^2/t`; a strict margin
-`4*B*η < α` gives the required strict inequality. -/
 theorem smoothingPiece_physical_speed_CX5 (h : SmoothRiemannianMetric I M)
     (g : SmoothRiemannianMetric J N) {θ : ℝ → ℝ} {a t B η α : ℝ} {p : M}
     {f : M → N} {E : ℝ × M → M}
@@ -175,10 +158,7 @@ theorem smoothingPiece_physical_speed_CX5 (h : SmoothRiemannianMetric I M)
     _ = (4 * B * η) ^ 2 / t := by field_simp; ring
     _ < α ^ 2 / t := div_lt_div_of_pos_right hsq htpos
 
-
 omit [IsManifold I ∞ M] in
-/-- Transport energy through equality of map germs. The point equality also
-identifies the target tangent spaces; this is not a comparison of nearby maps. -/
 theorem energy_eq_of_eventuallyEq_CX5 (g : SmoothRiemannianMetric J N)
     {G G' : ℝ × M → N} {q : ℝ × M}
     (heq : G =ᶠ[𝓝 q] G') (v : TangentSpace (𝓘(ℝ, ℝ).prod I) q) :
@@ -193,4 +173,4 @@ theorem energy_eq_of_eventuallyEq_CX5 (g : SmoothRiemannianMetric J N)
   exact congrArg₂ (fun (y : N) (w : W) => g.inner y w w) heq.eq_of_nhds hv
 
 end Metric
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

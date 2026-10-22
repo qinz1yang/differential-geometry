@@ -3,8 +3,6 @@ import Mathlib.Topology.Order.MonotoneConvergence
 
 set_option autoImplicit false
 
-
-
 open Set Filter Real Metric Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

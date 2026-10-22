@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainReplacementApplications
 
-/-!
-# Consumer: FDC02's limit step followed by FDC01's replacement, on the final closed family
-
-Blueprint `master207B.tex`, FDC02 (B:7259–7277): "Let `q_n ∈ M₂ ∩ X₂` converge to `q`. … After a
-subsequence, one selected index `i` witnesses the base condition for every `q_n`. … FDC01 now gives
-a replacement index with STRICT base inequalities."
-
-* `eventually_fdc02_limit_replacement_C14Z_FDC` (LC20's tail, LC02's window): for every family
-  `LocalChartPacketsC14Z` on that scale and every chain `C` on it, a sequence `q_n → q` with
-  witnessing edge indices `w_n` (`v_{w_n}(E q_n) = R_{w_n}`, `|u_{w_n}(E q_n)| < 4ΔR_{w_n}`,
-  `q_n ∈ V`), whose limit lies outside every selected zero ball `B(z, .38R_z)` and every selected
-  slim region (the original-coordinate consequences of `q ∈ M₂`, `M₂` closed), has an edge index
-  `j` with `v_j(E q) = R_j`, `|u_j(E q)| ≤ 4ΔR_j`, `q ∈ V`, and a replacement index `k ∈ J_e(j)`
-  with `|η_k(q)| < 2Δ`, `ζ_k(q) = 1`, `|v_k(E q) − R_k| < (5/4)c₃R_k`, `|u_k(E q)| < 3ΔR_k` and
-  `|u_k(E q)| < 4Δ v_k(E q)` (the values at `π₂E q`). Composes `Gaf02Chain.fdc02_limit_witness_FDC`
-  (no (JA)) with `eventually_fdc01_chain_replacement_C14Z_FDC`.
-
-NOT here: `π₂E(q) ∈ W₂ ∩ B₂` (exact replacement marker; BASES), hence `q ∈ X₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,11 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC02's limit step with FDC01's replacement on the final closed family** (LC20's tail,
-LC02's window): a sequence `q_n → q` with witnessing edge indices (exact final marker, strict
-vector bound, `q_n ∈ V`), whose limit lies outside the selected `.38`-zero balls and slim regions,
-has a limit witness `j` (`v_j(E q) = R_j`, `|u_j(E q)| ≤ 4ΔR_j`, `q ∈ V`) and a replacement index
-`k ∈ J_e(j)` with the STRICT chain clauses of FDC01. -/
 theorem eventually_fdc02_limit_replacement_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

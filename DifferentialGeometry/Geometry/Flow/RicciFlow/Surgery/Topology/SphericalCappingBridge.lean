@@ -21,7 +21,7 @@ namespace SphericalTubeSystem
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 
 @[reducible] def toTopological :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem M.Carrier where
+    DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem M.Carrier where
   Index := T.Index
   finiteIndex := T.finiteIndex
   tube := T.tube
@@ -43,19 +43,19 @@ namespace SphericalCapping
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 
 private def ballHomeomorph :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ThreeBall ≃ₜ ClosedCell 3 :=
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeBall ≃ₜ ClosedCell 3 :=
   (Handle.closedCellBallHomeo 3).symm
 
 private theorem ballHomeomorph_sphereToThreeBall
-    (y : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2) :
-    ballHomeomorph (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.sphereToThreeBall y) =
+    (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :
+    ballHomeomorph (DifferentialGeometry.RicciFlow.Surgery.Topology.sphereToThreeBall y) =
       sphereToClosedCell y :=
   Subtype.ext rfl
 
 variable (K : SphericalCapping M N T)
 
 private def capMap (b : T.Boundary) :
-    C(DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ThreeBall, N.Carrier) :=
+    C(DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeBall, N.Carrier) :=
   (K.cap b).comp ⟨ballHomeomorph, ballHomeomorph.continuous_toFun⟩
 
 private theorem capMap_coe (b : T.Boundary) :
@@ -70,7 +70,7 @@ private theorem iUnion_range_capMap :
   iUnion_congr fun b => range_capMap K b
 
 noncomputable def toTopological :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Capping T.toTopological N.Carrier := by
+    DifferentialGeometry.RicciFlow.Surgery.Topology.Capping T.toTopological N.Carrier := by
   letI := K.coreCharts
   letI := K.coreSmooth
   exact
@@ -116,7 +116,7 @@ theorem rfs_cap_component_bijection
   let _ : CompactSpace T.toTopological.core := isCompact_iff_compactSpace.mp K.core_compact
   let _ : LocallyConnectedSpace T.toTopological.core :=
     K.coreCharts.locallyConnectedSpace (EuclideanHalfSpace 3) T.core
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Capping.rfs_cap_component_bijection
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.Capping.rfs_cap_component_bijection
     K.toTopological
 
 noncomputable def componentEquiv
@@ -143,7 +143,7 @@ namespace SphericalCutCapTransition
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
 noncomputable def toTopological :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+    DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
       M.Carrier Q.Carrier E.discarded.Carrier E.capped.Carrier where
   tubes := E.tubes.toTopological
   capping := E.capping.toTopological

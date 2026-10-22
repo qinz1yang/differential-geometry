@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H]
@@ -140,7 +140,6 @@ private theorem exists_lAdaptedFrame_on_Icc
     rw [hbase r (hsubΩ (hsegΩ hr))] at hh
     exact hh
 
-
 end
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -249,6 +248,6 @@ theorem exists_lAdaptedFrame_finite_chain_of_local_isometries
     have hh := congrArg (fun F : Frame i.castSucc => F.val.1 k (t i.castSucc.succ)) (hframes i)
     exact hh.trans (hstep i (frames i.succ) k)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

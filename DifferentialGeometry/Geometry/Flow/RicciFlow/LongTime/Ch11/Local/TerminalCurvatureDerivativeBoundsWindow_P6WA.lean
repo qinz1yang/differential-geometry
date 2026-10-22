@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalCurvatureDerivativeBounds_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingDerivativesWindow_P6WA
 
-/-!
-# L6-B 叶子窗口版：`TerminalCurvatureDerivativeBounds:21`（`_P6WA`）
-
-P6WIN 接口约定：窗口起点 `s - θ / Q`（同 `HistorySurvivorIncomingDerivativesWindow_P6WA`）：`hbound` /
-`hfinal` 加 guard，pinching 取 `Ici (s - θ / Q)`，调 `HSID:46` 的窗口版。结论逐字。
-consumer：`_P6L` 由窗口版推回。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,15 +8,11 @@ open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`ObservedHistory.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace`
-（`TerminalCurvatureDerivativeBounds:21`）。改动：guard `s - θ / Q ≤ t`，pinching 取
-`Ici (s - θ / Q)`。结论逐字。 -/
 theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window_P6WA
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {a r q Q θ : ℝ} {C : ℝ≥0}
@@ -78,21 +66,8 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     hpinchFinal
     (fun z hz => hscalar z (hsub hz)) (fun z hz => htrace z (hsub hz)) hc htime m
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-universe u in
-open ObservedHistory in
-/-- consumer：`_P6L` 由窗口版丢 guard 推出。 -/
-example : type_of%
-    @curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_P6L.{u} := by
-  intro H first last hle s G L hinit x a r q Q θ C ha hr hq hqQ hQ hθ hcompact U hKU Phi hPhi
-    hbound hfinal hpinch hpinchFinal hscalar htrace hc htime
-  exact H.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window_P6WA
-    first last hle G L hinit x ha hr hq hqQ hQ hθ hcompact U hKU hPhi
-    (fun j hf hl z hz A t ht _ => hbound j hf hl z hz A t ht)
-    (fun y hy t ht _ => hfinal y hy t ht) (fun j hf hl t ht x => hpinch j hf hl t ht.1 x)
-    (fun t ht x => hpinchFinal t ht.1 x) hscalar htrace hc htime
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

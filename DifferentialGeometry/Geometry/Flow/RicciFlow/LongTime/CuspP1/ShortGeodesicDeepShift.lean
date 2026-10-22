@@ -5,13 +5,12 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- The height coordinate of the half line is an immersion into `ℝ`. -/
 theorem coordImmersion_CPA2 :
     IsImmersion (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ (fun u : EuclideanHalfSpace 1 => u.val 0) := by
   refine IsImmersionOfComplement.isImmersion (F := PUnit) ?_
@@ -36,7 +35,6 @@ theorem coordImmersion_CPA2 :
   rw [h2]
   rfl
 
-/-- Translation of the real line as a diffeomorphism. -/
 def translate_CPA2 (b : ℝ) : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toEquiv := Equiv.addRight b
   contMDiff_toFun := (contDiff_id.add contDiff_const).contMDiff
@@ -49,12 +47,11 @@ theorem shiftImmersion_CPA2 (b : ℝ) :
 theorem toYImmersion_CPA2 (b : ℝ) :
     IsImmersion halfCollarModel signedCollarModel ∞
       (fun q : CuspHalfSpace => (q.1, q.2.val 0 + b)) :=
-  (IsImmersion.id (I := torusModel) (M := Torus) (n := ∞)).prodMap (shiftImmersion_CPA2 b)
+  (IsImmersion.id (I := torusModel) (M := Topology.Torus) (n := ∞)).prodMap (shiftImmersion_CPA2 b)
 
 theorem continuous_halfSpaceOneLift_CPA2 : Continuous halfSpaceOneLift :=
   (𝓡∂ 1).continuous_symm.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.continuous
 
-/-- Shift of the half collar by `b` in the height direction. -/
 def shift_CPA2 (b : ℝ) (q : CuspHalfSpace) : CuspHalfSpace :=
   (q.1, halfSpaceOneLift (q.2.val 0 + b))
 
@@ -94,31 +91,29 @@ theorem isEmbedding_shift_CPA2 {b : ℝ} (hb : 0 ≤ b) : Topology.IsEmbedding (
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-/-- The `i`-th cusp parametrization pushed `b` deeper. -/
 def deepCuspMap_CPA2 (b : ℝ) (i : Fin T.count) : CuspHalfSpace → H.Carrier :=
   fun q => T.cuspMap i (shift_CPA2 b q)
 
-/-- The interior of the half collar, as a partial diffeomorphism from `T² × ℝ`. -/
 def interiorLift_CPA2 :
-    PartialDiffeomorph signedCollarModel halfCollarModel (Torus × ℝ) CuspHalfSpace ∞ :=
+    PartialDiffeomorph signedCollarModel halfCollarModel (Topology.Torus × ℝ) CuspHalfSpace ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.prod
-    (Diffeomorph.refl torusModel Torus ∞).toPartialDiffeomorph halfSpaceOneInteriorDiffeomorph
+    (Diffeomorph.refl torusModel Topology.Torus ∞).toPartialDiffeomorph halfSpaceOneInteriorDiffeomorph
 
-theorem interiorLift_apply_CPA2 (y : Torus × ℝ) :
+theorem interiorLift_apply_CPA2 (y : Topology.Torus × ℝ) :
     interiorLift_CPA2 y = (y.1, halfSpaceOneLift y.2) := rfl
 
 theorem interiorLift_source_CPA2 :
-    interiorLift_CPA2.source = (univ : Set Torus) ×ˢ Ioi (0 : ℝ) := by
-  have h1 : (Diffeomorph.refl torusModel Torus ∞).toPartialDiffeomorph.source = univ := rfl
+    interiorLift_CPA2.source = (univ : Set Topology.Torus) ×ˢ Ioi (0 : ℝ) := by
+  have h1 : (Diffeomorph.refl torusModel Topology.Torus ∞).toPartialDiffeomorph.source = univ := rfl
   have h2 : halfSpaceOneInteriorDiffeomorph.source = Ioi (0 : ℝ) := rfl
-  change (Diffeomorph.refl torusModel Torus ∞).toPartialDiffeomorph.source ×ˢ
+  change (Diffeomorph.refl torusModel Topology.Torus ∞).toPartialDiffeomorph.source ×ˢ
     halfSpaceOneInteriorDiffeomorph.source = _
   rw [h1, h2]
 
 theorem isSmoothEmbedding_deepCuspMap_CPA2 {b : ℝ} (hb : 0 < b) (i : Fin T.count) :
     IsSmoothEmbedding halfCollarModel (𝓡 3) ∞ (deepCuspMap_CPA2 T b i) := by
   refine ⟨?_, (T.cuspEmbedding i).isEmbedding.comp (isEmbedding_shift_CPA2 hb.le)⟩
-  let θ : Torus × ℝ → H.Carrier := fun y => T.cuspMap i (y.1, halfSpaceOneLift y.2)
+  let θ : Topology.Torus × ℝ → H.Carrier := fun y => T.cuspMap i (y.1, halfSpaceOneLift y.2)
   have hθ : IsLocalDiffeomorphOn signedCollarModel (𝓡 3) ∞ θ
       (range fun q : CuspHalfSpace => (q.1, q.2.val 0 + b)) := by
     rintro ⟨y, q, rfl⟩
@@ -135,7 +130,7 @@ theorem isSmoothEmbedding_deepCuspMap_CPA2 {b : ℝ} (hb : 0 < b) (i : Fin T.cou
     have h2 := PartialDiffeomorph.isLocalDiffeomorphAt signedCollarModel halfCollarModel ∞
       interiorLift_CPA2 hy
     have h3 := IsLocalDiffeomorphAt.comp (hf := h2) (hg := h1)
-    have heq : ((cuspChart_CPA2 T i : CuspHalfSpace → H.Carrier) ∘ (interiorLift_CPA2 : Torus × ℝ → CuspHalfSpace)) = θ := by
+    have heq : ((cuspChart_CPA2 T i : CuspHalfSpace → H.Carrier) ∘ (interiorLift_CPA2 : Topology.Torus × ℝ → CuspHalfSpace)) = θ := by
       funext z
       change (cuspChart_CPA2 T i) (z.1, halfSpaceOneLift z.2) = T.cuspMap i (z.1, halfSpaceOneLift z.2)
       exact cuspChart_apply_CPA2 T i _
@@ -154,7 +149,6 @@ theorem contMDiff_halfShift_CPA2 {b : ℝ} (hb : 0 ≤ b) :
     (fun u _ => show (0 : ℝ) ≤ u.val 0 + b by have : (0 : ℝ) ≤ u.val 0 := u.2; linarith)
   exact contMDiffOn_univ.mp this
 
-/-- The differential of the half-line translation is the identity. -/
 theorem mfderiv_halfShift_CPA2 {b : ℝ} (hb : 0 ≤ b) (u : EuclideanHalfSpace 1) :
     mfderiv (𝓡∂ 1) (𝓡∂ 1) (fun u : EuclideanHalfSpace 1 => halfSpaceOneLift (u.val 0 + b)) u =
       ContinuousLinearMap.id ℝ _ := by
@@ -189,10 +183,10 @@ theorem mfderiv_shift_CPA2 {b : ℝ} (hb : 0 ≤ b) (p : CuspHalfSpace) :
   have hg : MDifferentiableAt (𝓡∂ 1) (𝓡∂ 1)
       (fun u : EuclideanHalfSpace 1 => halfSpaceOneLift (u.val 0 + b)) p.2 :=
     ((contMDiff_halfShift_CPA2 hb) p.2).mdifferentiableAt (by simp)
-  have := mfderiv_prodMap (p := p) (f := (id : Torus → Torus))
+  have := mfderiv_prodMap (p := p) (f := (id : Topology.Torus → Topology.Torus))
     (g := fun u : EuclideanHalfSpace 1 => halfSpaceOneLift (u.val 0 + b))
-    (show MDifferentiableAt torusModel torusModel (id : Torus → Torus) p.1 from mdifferentiableAt_id) hg
+    (show MDifferentiableAt torusModel torusModel (id : Topology.Torus → Topology.Torus) p.1 from mdifferentiableAt_id) hg
   rw [mfderiv_id, mfderiv_halfShift_CPA2 hb] at this
   exact this
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

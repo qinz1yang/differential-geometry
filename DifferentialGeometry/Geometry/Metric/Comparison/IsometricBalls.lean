@@ -38,7 +38,7 @@ theorem image_riemannianClosedBall_eq_of_isometric_on_compact_ball
     have hxR : riemannianEDistOf h p x < ENNReal.ofReal R :=
       lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
     have hle :=
-      DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
         h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
     change riemannianEDistOf g (F p) (F x) ≤ ENNReal.ofReal r
@@ -65,7 +65,7 @@ theorem image_riemannianBall_eq_of_isometric_on_compact_ball
   · rintro y ⟨x, hx, rfl⟩
     have hxR := hx.trans ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
     have hle :=
-      DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
         h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
     exact lt_of_le_of_lt (by simpa only [ENNReal.ofReal_one, one_mul] using hle) hx

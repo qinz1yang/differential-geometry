@@ -1,24 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBijective
 
-/-!
-# The fold data of the flat compact triangles
-
-Lane CF, tier 3, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §7, the interface `CompactShape.FoldData` of
-`SF/CompactFoldSpec.lean`). For a flat `CompactShape` (`(2,3,6)`, `(2,4,4)`, `(3,3,3)` in any
-order) the fold is the core-replaced map `F` of `exists_foldCore` for `toEuclidShape`
-(`exists_foldData_flat`):
-* `U` is the open set of `exists_foldCore` (the core disc, a neighbourhood of the core circle and
-  the part of `goodSet` outside the core, minus `0`);
-* the wall neighbourhoods are `wallNbhd i` of `CompactFoldEuclidWalls`, which lie in strips of
-  width `cornerShrink` about the walls, hence outside the core, where `F = preFold` and the
-  reflection identities `preFold_refl_*` hold (`preFold_refl`);
-* `bijOn_f` comes from `bijOn_of_local` with the wall reality derived from these identities, the
-  vertex values `F(v₁) = 3/2`, `F(v₂) = -3/2` and the outer germ near `v₃ = 0`;
-* all three apex radii are `cornerShrink = ρ/64`, inside the germ discs of `preFold` and at side
-  distance less than `cornerShrink` from a wall, hence outside the core.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +7,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace EuclidShape
 
@@ -226,4 +207,4 @@ end CompactShape
 theorem EuclidShape.nonempty_foldData (σ : EuclidShape) : Nonempty σ.toCompactShape.FoldData :=
   σ.toCompactShape.exists_foldData_flat σ.toCompactShape_curv
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

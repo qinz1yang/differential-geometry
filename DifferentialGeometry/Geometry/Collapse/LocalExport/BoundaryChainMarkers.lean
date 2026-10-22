@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmoothV2
 import DifferentialGeometry.Geometry.Metric.ActualStageMarkersUnrolled
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 
-/-!
-# BCG03: the marker data of the boundary chain on `W` and CFS29/CFS30's stage inputs (BAUG-Dc)
-
-Part (b) of target A2-mk (`TargetsBoundary-A-v3.lean.txt`; review 69 D69-5): the zero-marker input
-(ZM) / (AM0) of the stage outputs needs, on the WHOLE original carrier `X = W`, the marker data of
-`F_∂` (closed `gafMarker_data_GAF7`) and the stage inputs of CFS29/CFS30 on the actual v2 slot
-(closed `gafStage_marker_inputs_GAF5`).
-
-* `markerCutoffW_BAUGD m` — the W-extended cutoff of a marker chart (circle: BAUG-D G4's
-  `circleCutoffW_BAUGD`; slim / `edgeB`: BAUG-PSI's `slimCutoffW_BAUGP2`, `edgeCutoffW_BAUGP2`);
-* `markerCLM_boundaryOriginalMap_BAUGD` (`v_m(F_∂ p) = ρ(c_m) ζ_m(p)` on all of `W`),
-  `markerCutoffW_nonneg_BAUGD`, `marker_scale_comparable_BAUGD` (`ζ_m > 0 ⟹ 3R/4 ≤ ρ ≤ 5R/4`),
-  `markerCutoffW_eq_one_of_core7_BAUGD` (a threshold-`7` core point is in the plateau);
-* on the v2 slot: `markerCLM_stageProj_BAUGD`, `markerTag_mem_stageTagsV2_BAUGD`,
-  `stage_marker_retained_BAUGD` (hret), `stage_marker_support_BAUGD` (hsup),
-  `stage_marker_full_BAUGD` (hfull).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,14 +38,11 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **The W-extended cutoff of a marker chart**: circle `circleCutoffW_BAUGD`, slim
-`slimCutoffW_BAUGP2`, `edgeB` `edgeCutoffW_BAUGP2` (zero extensions from `W°`). -/
 def markerCutoffW_BAUGD : S.MarkerIdx_BAUGC → W.Carrier → ℝ
   | .inl j => S.circleCutoffW_BAUGD j
   | .inr (.inl j) => S.slimCutoffW_BAUGP2 j
   | .inr (.inr j) => S.edgeCutoffW_BAUGP2 j
 
-/-- The circle cutoff on `W` takes values in `[0, 1]`. -/
 theorem circleCutoffW_mem_Icc_BAUGD (j : S.CircleIdx_BAUGD) (p : W.Carrier) :
     S.circleCutoffW_BAUGD j p ∈ Icc (0 : ℝ) 1 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -75,7 +54,6 @@ theorem circleCutoffW_mem_Icc_BAUGD (j : S.CircleIdx_BAUGD) (p : W.Carrier) :
   · rw [S.circleCutoffW_of_notMem_BAUGD j hq]
     exact ⟨le_rfl, zero_le_one⟩
 
-/-- **The marker blocks of `F_∂` on `W`**: `v_m(F_∂ p) = ρ(c_m) ζ_m(p)`. -/
 theorem markerCLM_boundaryOriginalMap_BAUGD (m : S.MarkerIdx_BAUGC) (p : W.Carrier) :
     S.markerCLM_BAUGC m (S.boundaryOriginalMap p) =
       S.rho (S.markerCentre_BAUGC m) * S.markerCutoffW_BAUGD m p := by
@@ -84,7 +62,6 @@ theorem markerCLM_boundaryOriginalMap_BAUGD (m : S.MarkerIdx_BAUGC) (p : W.Carri
   · exact (S.slimBlock_boundaryOriginalMap_BAUGP2 j p).2
   · exact (S.edgeBlock_boundaryOriginalMap_BAUGP2 j p).2
 
-/-- The marker cutoffs are nonnegative. -/
 theorem markerCutoffW_nonneg_BAUGD (hΔ : 0 < Δ) (m : S.MarkerIdx_BAUGC) (p : W.Carrier) :
     0 ≤ S.markerCutoffW_BAUGD m p := by
   rcases m with j | j | j
@@ -92,7 +69,6 @@ theorem markerCutoffW_nonneg_BAUGD (hΔ : 0 < Δ) (m : S.MarkerIdx_BAUGC) (p : W
   · exact (S.slimCutoffW_mem_Icc_BAUGP2 j p).1
   · exact (S.edgeCutoffW_mem_Icc_BAUGP2 hΔ j p).1
 
-/-- **Comparability on the marker supports**: `ζ_m(p) > 0 ⟹ 3ρ(c_m)/4 ≤ ρ(p) ≤ 5ρ(c_m)/4`. -/
 theorem marker_scale_comparable_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (m : S.MarkerIdx_BAUGC) (p : W.Carrier) (hpos : 0 < S.markerCutoffW_BAUGD m p) :
@@ -103,7 +79,6 @@ theorem marker_scale_comparable_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   · exact (S.slim_scale_comparable_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb j p hpos).imp_right And.left
   · exact (S.edge_scale_comparable_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb j p hpos).imp_right And.left
 
-/-- **A threshold-`7` core point is in the plateau** of its marker chart: `ζ_m(q) = 1`. -/
 theorem markerCutoffW_eq_one_of_core7_BAUGD (hΔ : 0 < Δ) (m : S.MarkerIdx_BAUGC)
     {q : W.pieceInterior ⊤} (hq : q ∈ S.markerCore7_BAUGC m) :
     S.markerCutoffW_BAUGD m q.val = 1 := by
@@ -146,7 +121,6 @@ theorem markerCutoffW_eq_one_of_core7_BAUGD (hΔ : 0 < Δ) (m : S.MarkerIdx_BAUG
       linarith
     rw [cfsRamp_eq_zero (fun _ ht => lc87EdgeTransition_eq_zero ht) (by norm_num) ht', sub_zero]
 
-/-- A point where some marker cutoff is positive is an interior point. -/
 theorem interior_of_markerCutoffW_pos_BAUGD (m : S.MarkerIdx_BAUGC) {p : W.Carrier}
     (hpos : 0 < S.markerCutoffW_BAUGD m p) : ∃ q : W.pieceInterior ⊤, q.val = p := by
   by_contra hp
@@ -161,7 +135,6 @@ theorem interior_of_markerCutoffW_pos_BAUGD (m : S.MarkerIdx_BAUGC) {p : W.Carri
       change ¬ 0 < S.edgeCutoffW_BAUGP2 j p
       rw [S.edgeCutoffW_of_notMem_BAUGP2 j hp]; exact lt_irrefl 0)
 
-/-- The marker tag of a marker chart of stage `st` is a stage tag of `st` (v2 slot). -/
 theorem markerTag_mem_stageTagsV2_BAUGD (m : S.MarkerIdx_BAUGC) :
     S.markerTag_BAUGC m ∈ S.stageTagsV2_BAUGD (S.markerStage_BAUGC m) := by
   rcases m with j | j | j
@@ -176,7 +149,6 @@ section Stage
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM}
 
-/-- The marker of a stage projection: kept if the tag is a stage tag, zero otherwise. -/
 theorem markerCLM_stageProj_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).stageProj st y) =
@@ -195,7 +167,6 @@ theorem markerCLM_stageProj_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC)
       BoundaryInteriorSlots_BIF.stageProj, blockRestrict_apply, h', ite_false]
     rfl
 
-/-- (hret) on the v2 slot: the marker line of every chart lies in `Q_st` or in `Q_stᗮ`. -/
 theorem stage_marker_retained_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC) :
     (LinearMap.ker (S.markerCLM_BAUGC m :
         BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ))ᗮ ≤
@@ -205,7 +176,6 @@ theorem stage_marker_retained_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC) :
         ((actualSlotsV2_BAUGD S).stageQ st)ᗮ :=
   blockMarker_retained_GAF4 _ _
 
-/-- (hsup) on the v2 slot: a positive marker of `π_st F_∂(q)` gives `3R/4 ≤ ρ(q) ≤ 5R/4`. -/
 theorem stage_marker_support_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (st : Fin 3) (m : S.MarkerIdx_BAUGC) (q : W.Carrier)
@@ -226,7 +196,6 @@ theorem stage_marker_support_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     constructor <;> linarith [this.1, this.2]
   · exact absurd hq (lt_irrefl 0)
 
-/-- (hfull) on the v2 slot: a stage-cloud point carries a full marker of its stage. -/
 theorem stage_marker_full_BAUGD (hΔ : 0 < Δ) (st : Fin 3) (q : W.Carrier)
     (hq : ((actualSlotsV2_BAUGD S).stageQ st).starProjection (S.boundaryOriginalMap q) ∈
       (actualSlotsV2_BAUGD S).stageCloud st) :
@@ -243,7 +212,6 @@ theorem stage_marker_full_BAUGD (hΔ : 0 < Δ) (st : Fin 3) (q : W.Carrier)
   rw [← hx, markerCLM_stageProj_BAUGD, ite_eq_left htag, S.markerCLM_boundaryOriginalMap_BAUGD,
     S.markerCutoffW_eq_one_of_core7_BAUGD hΔ m hqm, mul_one]
 
-/-- Every preimage of a stage-cloud point is an INTERIOR point (it carries a full marker). -/
 theorem interior_of_stageCloud_BAUGD (hΔ : 0 < Δ) (st : Fin 3) (q : W.Carrier)
     (hq : ((actualSlotsV2_BAUGD S).stageQ st).starProjection (S.boundaryOriginalMap q) ∈
       (actualSlotsV2_BAUGD S).stageCloud st) : ∃ q' : W.pieceInterior ⊤, q'.val = q := by

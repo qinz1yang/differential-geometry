@@ -1,18 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallSpherePartition
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallSpherePartition
 
-/-!
-The SAME circle region meets the entire original ball sphere exactly in its genuine annulus.
-Both whole original end disks meet that region in precisely their actual full rims.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopBallAnnulus_region (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     loopBallAnnulus (θ,t) ∈ loopCircleRegion := by
@@ -91,4 +85,4 @@ theorem loopBallWholeFace_region :
   · rintro ⟨⟨θ,t⟩,rfl⟩
     exact ⟨loopBallAnnulus_face ⟨(θ,t),rfl⟩,loopBallAnnulus_region θ t⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

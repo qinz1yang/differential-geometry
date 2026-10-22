@@ -16,18 +16,17 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-
 def hyperbolicGeometricStructure
     (g : SmoothRiemannianMetric (𝓡 3) M)
     (hcurvature : hasConstantSectionalCurvature g (-(1 / 4 : ℝ)))
     (hcomplete : RiemannianMetricComplete g)
     (hvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤) :
-    GC.Geometry.GeometricStructure (𝓡 3) M where
+    DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) M where
   model := .hyperbolic
   metric := scaleMetric (1 / 4 : ℝ) (by norm_num) g
   complete := hcomplete.scaleMetric _ (by norm_num)
   atlas := by
-    apply GC.Geometry.hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature _
+    apply DifferentialGeometry.Geometry.hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature _
       (hcomplete.scaleMetric _ (by norm_num))
     apply hasConstantSectionalCurvature.toGC
     intro p v w hvw

@@ -21,7 +21,6 @@ def interiorChartedSpace : ChartedSpace E M where
     (mem_interiorChart_source_iff I n x).mpr BoundarylessManifold.isInteriorPoint
   chart_mem_atlas x := ⟨x, rfl⟩
 
-
 theorem extChartAt_interiorAtlas_apply (x y : M) :
     let _ := interiorChartedSpace I n (M := M)
     extChartAt 𝓘(𝕜, E) x y = extChartAt I x y := rfl
@@ -41,7 +40,6 @@ theorem interiorIsManifold :
   convert! contMDiffOn_iff_contDiffOn.mp
     ((interiorChart I n x).symm.trans (interiorChart I n y)).contMDiffOn
 
-
 theorem contMDiff_interiorAtlas_id :
     let _ := interiorChartedSpace I n (M := M)
     ContMDiff 𝓘(𝕜, E) I n (id : M → M) := by
@@ -58,7 +56,6 @@ theorem contMDiff_interiorAtlas_id :
   change ContMDiffAt 𝓘(𝕜, E) I n (fun y => (extChartAt I x).symm y)
     (extChartAt I x x)
   exact h
-
 
 theorem contMDiff_id_interiorAtlas :
     let _ := interiorChartedSpace I n (M := M)
@@ -79,11 +76,9 @@ def interiorAtlasDiffeomorph :
           contMDiff_toFun := contMDiff_id_interiorAtlas I n
           contMDiff_invFun := contMDiff_interiorAtlas_id I n }
 
-
 @[simp]
 theorem interiorAtlasDiffeomorph_apply (x : M) :
     interiorAtlasDiffeomorph I n x = x := rfl
-
 
 theorem interiorAtlasDiffeomorph_symm_apply (x : M) :
     let _ := interiorChartedSpace I n (M := M)

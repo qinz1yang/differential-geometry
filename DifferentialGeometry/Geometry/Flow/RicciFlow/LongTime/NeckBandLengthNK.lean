@@ -1,33 +1,18 @@
 import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-/-!
-# Route W, IMS06′ 的路径长度下界（S-W-NECK G3，后缀 `_NK`，第 1 部分：单条 `C¹` 曲线）
-
-一般的 Riemannian 流形 `(M, g)`（模型 `𝓘(ℝ, E)`）里，`Z : M → ℝ` 在开集 `N` 上光滑、band
-`B = {p ∈ N | |Z p| < 20}` 上 `|dZ|² ≤ 4 g`，`closure B ⊆ N`：
-
-* `ofReal_abs_sub_le_two_mul_curveELength_NK`：`Z` 沿 `C¹` 曲线的变化 `≤ 2 ×` `g`-长度
-  （FTC：`f = Z ∘ γ` 在 `[a,b]` 上 `C¹`，`|f'| ≤ 2 · speed`）；
-* `stay_or_exit_NK`：起点在 `B` 的 `C¹` 曲线 `γ : [0,1] → M` 要么整条留在 `B`（于是 `Z` 变化
-  `≤ 2 ×` 长度），要么离开 `B`，此时 `20 - |Z (γ 0)| ≤ 2 ×` 长度（first-exit 时刻 `τ = sInf`
-  的坏集；`γ τ ∈ closure B ⊆ N` 且 `∉ B` ⇒ `|Z (γ τ)| ≥ 20`）。
-长度用树里的 `riemannianCurveELength`（`∫⁻ ofReal (speed)`，`Metric/CurveSpeedCalculus`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- 曲线 `γ` 在 `Z ∘ γ` 的导数等于 `mfderiv Z` 作用在 `γ'` 上。 -/
 theorem deriv_comp_curve_NK {Z : M → ℝ} {γ : ℝ → M} {t : ℝ}
     (hZ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) Z (γ t))
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t) :
@@ -41,8 +26,6 @@ theorem deriv_comp_curve_NK {Z : M → ℝ} {γ : ℝ → M} {t : ℝ}
   rw [← h1, hD]
   rfl
 
-/-- **FTC 型长度下界**：`Z` 沿 `C¹` 曲线 `γ` 的变化 `≤ 2 ×` 曲线的 `g`-长度，只要沿曲线内部
-`|dZ|² ≤ 4 g`。 -/
 theorem ofReal_abs_sub_le_two_mul_curveELength_NK
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Z : M → ℝ} {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 γ (Icc a b))
@@ -103,9 +86,6 @@ theorem ofReal_abs_sub_le_two_mul_curveELength_NK
         rw [lintegral_const_mul' _ _ (by simp)]
         rfl
 
-/-- **first-exit**：`C¹` 曲线 `γ : [0,1] → M` 起点在 band `B = {p ∈ N | |Z p| < 20}` 内，则要么整条
-曲线留在 `B` 内（此时 `Z` 的变化 `≤ 2 ×` 长度），要么离开 `B`，此时 `20 - |Z (γ 0)| ≤ 2 ×` 长度。
-（离开点落在 `closure B ⊆ N` 的 `|Z| ≥ 20` 处。） -/
 theorem stay_or_exit_NK
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -187,4 +167,4 @@ theorem stay_or_exit_NK
       _ ≤ 2 * riemannianCurveELength g γ 0 τ := hFTC
       _ ≤ 2 * riemannianCurveELength g γ 0 1 := by gcongr
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

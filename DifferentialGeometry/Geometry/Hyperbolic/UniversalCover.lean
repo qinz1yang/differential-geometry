@@ -62,7 +62,6 @@ theorem normalized_lifted_riemannOp [Inhabited M] [LocallyPathConnectedSpace M]
             (-κ * g.inner (UniversalCover.proj x) B D))
       ring
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 def normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)

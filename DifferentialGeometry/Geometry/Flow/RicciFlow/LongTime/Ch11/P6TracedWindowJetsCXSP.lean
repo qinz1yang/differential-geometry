@@ -5,32 +5,20 @@ import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：同一 normalized traced flow 的后半窗全阶 jets
-
-J 只依赖 theta/K，先于 stage/history/query。
-原 compact stage 支付 unit open ball 内的 intrinsic closed half-ball compactness，
-再由公开 local Shi 生产 intrinsic 闭球 1/8、后半时间窗上的全部阶数界。
-ambient 闭球 1/16 的点通过 restriction distance 实际落入该内球。
-实际 consumer 只调用一次 G57，保留同 B 的 terminal identity、Rm 与统一 pinching。
-不增加 compact-ball、metric comparison、jets、Good 或 Dt 输入。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- unit-ball flow 的零阶界实付后半窗全阶界；空间边界由原 stage 支付。 -/
 theorem exists_stage_unit_window_jets_CXSP (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
       ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier)
@@ -99,14 +87,13 @@ theorem exists_stage_unit_window_jets_CXSP (θ K : ℝ) (hθ : 0 < θ) (hK : 0 <
   rw [hzero]
   exact hxU.le
 
-/-- G57 的同 B 同时保留 normalized terminal、Rm、pinching 及实际后半窗 jets。 -/
 theorem exists_prepared_traced_window_pinching_and_jets_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ AdmissiblePinchingFunction Phi ∧
       ∀ θ K : ℝ, ∀ hθ : 0 < θ, 0 < K →
       ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
         ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-          (chain : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g),
+          (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
           F.tower = chain.tower → ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -153,6 +140,6 @@ theorem exists_prepared_traced_window_pinching_and_jets_CXSP
   exact ⟨hMin, hLambda, U, hU, hUnorm, B, hB, hzero, hcontrol,
     pU, hpU, hinner, hambient⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

@@ -12,12 +12,12 @@ open DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -218,7 +218,7 @@ theorem redVolume_le_one_of_rm
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
         normSq0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ K)
     (tau : ℝ) (htau : 0 < tau) (hslab : Icc (T - tau) T ⊆ D.regular) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau ≤ 1 := by
+    DifferentialGeometry.RicciFlow.redVolume S T x tau ≤ 1 := by
   rw [redVolume_lint_of_rm S hS T hg x hRm tau htau hslab]
   calc
     (∫⁻ Z in lInjDomain S T x tau,
@@ -234,6 +234,6 @@ theorem redVolume_le_one_of_rm
         ∂modelHaar (E := E) := setLIntegral_le_lintegral _ _
     _ = 1 := lSourceGaussian_mass S T x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

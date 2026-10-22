@@ -1,38 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayoutFacts
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
-
-/-!
-# The chart-level fold of a spherical closed triangle block
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §2, §5).
-Let `C` be charts of a closed triangle block with `orbChi > 0` and `D` a fold datum on the
-spherical triangle `C.closedSphShape` (cone `j` at hole `j`, the outer cone third). The signed
-fibre step is `sphStep = π orbChi / e`, with `2π = n · sphStep` and the closing equation
-`ℓ e = θ₁ + θ₂ + θ₃ - π` (`sphDatum`). For a layout `L` the fold `sphFoldMap` on `ModelCoordinates`
-(the Hopf chart) is the tube chart of hole `1` composed with `tubeOne` on the disc about `v₁`, with
-`tubeOne ∘ S₃⁻¹` on its mirror, the tube charts of holes `2`, `0` composed with `tubeTwo`,
-`tubeThree` on the discs about `v₂`, `0`, and `P ∘ liftP`, `P ∘ liftM` on the main set and its
-mirror (`P = C.closedChart`). In the good sectors the tube formulas equal the punctured formulas,
-so the fold is `P ∘ liftP` on the main set and `P ∘ liftM` on its mirror (`sphFoldMap_of_main`,
-`sphFoldMap_of_conjMain`); it is a local diffeomorphism on the open base `sphBase`
-(`isLocalDiffeomorphAt_sphFoldMap`) and invariant under the Hopf period `2π`
-(`sphFoldMap_period`), so it descends to the round sphere (`SphDescent`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayoutFacts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -462,7 +441,7 @@ theorem sphFoldMap_shift {y y' : ModelCoordinates} (m : ℤ) (hp : planeOf y' = 
     (𝒦).tubeThree_shift m hp h2, (𝒦).liftP_shift m hp h2, (𝒦).liftM_shift m hp h2]
 
 theorem sphFoldMap_period (x : ModelCoordinates) (m : ℤ) :
-    sphFoldMap L C hc h3 (x + GC.Geometry.fibreShift (2 * Real.pi * m)) =
+    sphFoldMap L C hc h3 (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) =
       sphFoldMap L C hc h3 x :=
   sphFoldMap_shift C hc h3 hχ D L _ (SphDatum.planeOf_add_fibreShift' x _) ((𝒦).period_div x m)
 
@@ -472,4 +451,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

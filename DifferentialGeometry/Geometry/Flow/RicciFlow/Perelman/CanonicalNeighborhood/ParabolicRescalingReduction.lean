@@ -103,10 +103,10 @@ theorem smoothCGHConverges_compSubseq_of_sourceDomainMetricDataReindexing
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -505,4 +505,4 @@ theorem parabolicRmBallBound_of_flat_slice {D : RealTimeInterval}
   simpa using ((Tensor0SBundle.normSq0S_eq_zero_iff (I := I3)
     (F.S.base.metric s) y 4 0).mpr rfl).le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -9,7 +9,7 @@ open Bundle Filter Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -104,7 +104,6 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
   let ν₀ : N → E := fun q => ν q
   let W₀ : ℂ → E := W
   have hWmodel (q : N) : W₀ q = φ q • ν₀ q := hW_eq q
-  -- The representatives below are only used on the open preimage O.
   let n : ∀ q : A, TangentSpace 𝓘(ℝ, E) (V q) := fun q =>
     if h : e q ∈ (N : Set ℂ) then ν ⟨e q, h⟩ else 0
   let p : A → ℝ := fun q => if h : e q ∈ (N : Set ℂ) then φ ⟨e q, h⟩ else 0

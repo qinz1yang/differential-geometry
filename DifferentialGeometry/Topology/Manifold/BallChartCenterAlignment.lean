@@ -9,7 +9,7 @@ open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -298,7 +298,7 @@ theorem relativeCollarUniqueness_conclusion_of_self {S : Type u} [TopologicalSpa
     hU' p t ht⟩, Diffeomorph.refl (𝓡∂ 3) (EuclideanHalfSpace 3) ∞, fun p t _ => rfl,
     fun z _ => rfl, fun z _ => rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Topology
 
@@ -326,16 +326,16 @@ theorem centerAligned_center_mem_target (c c' : OrientedBallChart M)
     (h : c'.chart (0 : EuclideanSpace ℝ (Fin 3)) ∈ c.chart.target)
     (hp : ‖c.chart.symm (c'.chart 0)‖ < 2) :
     (c.centerAligned c' hp).chart (0 : EuclideanSpace ℝ (Fin 3)) ∈ c'.chart.target :=
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ballChart_center_mem_target_of_center_eq
+  DifferentialGeometry.RicciFlow.Surgery.Topology.ballChart_center_mem_target_of_center_eq
     _ _ (c.centerAligned_chart_zero c' h hp)
 
 theorem centerAligned_centerTubeWithin (c c' : OrientedBallChart M)
     (h : c'.chart (0 : EuclideanSpace ℝ (Fin 3)) ∈ c.chart.target)
     (hp : ‖c.chart.symm (c'.chart 0)‖ < 2) {C : Set M.Carrier}
     (hdisj : Disjoint (c'.chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1) C) :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ballChartCenterTubeWithin
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ballChartCenterTubeWithin
       (c.centerAligned c' hp).toBallChart c'.toBallChart C :=
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ballChartCenterTubeWithin_of_center_eq
+  DifferentialGeometry.RicciFlow.Surgery.Topology.ballChartCenterTubeWithin_of_center_eq
     _ _ (c.centerAligned_chart_zero c' h hp) hdisj
 
 end OrientedBallChart

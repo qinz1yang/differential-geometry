@@ -14,11 +14,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-The same original pole family retains its birth domain and original pole limit.
-One true native phase frame retains physical density and every existing time Jacobi data.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +35,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [modelBoundary : HasSmoothBoundary E H I]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
-
 
 private theorem commonPoleInitial_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
@@ -217,6 +211,5 @@ theorem exists_boundary_common_pole_initial_frame (g : SmoothRiemannianMetric I 
       (hinit.trans (hWr (u, a) (hseed u hu).1 w z))
   · intro w
     exact boundaryPhaseJacobiLinear_jacobi k W σ hσ u hu w t ht
-
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

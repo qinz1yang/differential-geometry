@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsEmbeddedOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
 
-/-!
-# The stage geometry with embedded base inclusions (lane S-BD2c, suffix `_OBD`)
-
-`exists_stageGeometry74b_smooth_OBD` (G7e) restructured (group G7f): the cut-choice construction
-of `exists_stageGeometry74b_OBD` is the definition `BoundaryGaf02ChainE.stageGeometryOfStages_OBD`
-on GIVEN stages (the elaboration budget of the single theorem does not allow a richer
-conclusion), and `exists_stageGeometry74b_embedded_OBD` is the producer on the embedded stages:
-the three base inclusions `ιslim`, `ιedge`, `ιcircle` of the produced stage geometry are smooth
-EMBEDDINGS.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -35,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
-
 
 open Set Function Metric Topology
 
@@ -50,14 +38,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The stage geometry on given stages** (the construction of G7b): from the three stages with
-their identifications, the slim base sets, the cut choice and all the identification fields. -/
 def stageGeometryOfStages_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (zc : BoundaryZeroCuspExit74b C.toChain dec)
@@ -181,8 +166,6 @@ def stageGeometryOfStages_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
   exact G
 
 include C in
-/-- **The stage geometry with embedded base inclusions** (G7f): for every zero / cusp exit `zc`,
-a `BoundaryStageGeometry74b zc` whose three base inclusions are smooth embeddings. -/
 theorem exists_stageGeometry74b_embedded_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier))

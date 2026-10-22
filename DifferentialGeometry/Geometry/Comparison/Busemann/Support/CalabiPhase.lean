@@ -12,7 +12,6 @@ namespace DifferentialGeometry.Geometry.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-
 def calabiPhase (v : E) (a : ℝ) (x : E) : ℝ :=
   a * ⟪v, x⟫ - ‖x‖ ^ 2 + ⟪v, x⟫ ^ 2
 
@@ -23,7 +22,6 @@ theorem calabiPhase_contDiff (v : E) (a : ℝ) : ContDiff ℝ ∞ (calabiPhase v
   have hlin : ContDiff ℝ ∞ (fun x : E => ⟪v, x⟫) :=
     contDiff_const.inner ℝ contDiff_id
   exact ((contDiff_const.mul hlin).sub (contDiff_id.norm_sq (𝕜 := ℝ))).add (hlin.pow 2)
-
 
 theorem calabiPhase_fderiv_unit (v : E) (hv : ‖v‖ = 1) (a : ℝ) (x : E) :
     fderiv ℝ (calabiPhase v a) x v = a := by

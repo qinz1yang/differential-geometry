@@ -35,9 +35,6 @@ private theorem eq_of_contact_germs_along_lifts
   intro t
   exact Set.eq_univ_iff_forall.mp hall t
 
-/-- On a path connected covering with a finite fiber, a continuous real height
-is constant on each fiber if equal-height contacts persist in local sheet germs.
-The hypothesis concerns only contacts, not arbitrary pairs in a fiber. -/
 theorem factorsThrough_of_finite_fiber_of_contact_germs
     {T Y : Type*} [TopologicalSpace T] [PathConnectedSpace T]
     [TopologicalSpace Y] {p : T → Y} (hp : IsCoveringMap p)

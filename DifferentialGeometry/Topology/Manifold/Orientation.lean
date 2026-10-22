@@ -129,7 +129,6 @@ theorem eq_of_eq_at [PreconnectedSpace M] {n : ℕ}
       exact Set.mem_univ x
     exact hx
 
-
 end ManifoldOrientation
 
 section RestrictOpen

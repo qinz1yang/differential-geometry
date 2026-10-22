@@ -8,7 +8,7 @@ open Manifold Set Filter
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -53,7 +53,7 @@ theorem exists_smoothDisk_and_circleMap_of_smooth_extension_and_lift
   have h := congrArg (fun v : freeLoop M => v θ) htrace
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 
@@ -63,7 +63,7 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ}
@@ -143,6 +143,6 @@ theorem exists_smooth_disk_with_normalized_trace_of_minimizing_sequence
       g q Q hQ γ τ ψ hψ hmono hinc (fun t => (hlift t).symm) htrace hconf hharm
   exact ⟨d, σ, hd, hσ, htr, hc, hh, hσψ ▸ h0, hσψ ▸ h1, hσψ ▸ h2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end

@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
 import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
-/-!
-# EGP04 (EC), value clause, for pairs of revised edge charts `edgeB` (lane B-EGP04-EC)
-
-Blueprint `master207B.tex`, EGP04 (`lem:fibration-edge-actual-comparison`): for a listed edge chart
-`j ∈ J_e(i)` one sign `a` and the affine map `λ_j(t) = a t + c_j` with
-`|U_j − λ_j(η_i)| < θ` on ALL of `D_i = B(p_i, 20Δρ(p_i))`, `U_j = s_j η_j`, `s_j = ρ(j)/ρ(i)`.
-The closed row is `egp04_edge` (`LocalChartFamilyE`, `CompactSpace`); this is its value clause on
-the boundary family's revised edge charts `edgeB` (BCF2-K "Supplier gap", optional G3b), on a
-complete σ-compact carrier. The derivative clause is not stated (BCF02 does not use it).
-
-* `egp04_edgeB_value_of_meet_BEC` (kernel tier, on the projection `LocalPacketsOnB`): for every
-  revised edge centre `i` and every revised edge centre `j` whose closed `15Δρ(j)`-ball meets `D_i`,
-  one sign `a` with `|s_j η_j(x) − (a η_i(x) + s_j η_j(i))| < θ` on `D_i`; EGP03's complete
-  real-factor kernel `exists_sign_raw_alignment_real_complete_BCG1` at `H = 20Δ` (sign) plus the
-  four value errors `μΔ` of `EdgeFamilyOn.exists_split_BCG1`; `c_j = s_j η_j(i)` is canonical.
-* `egp04_edgeB_value_BEC` (row tier): the same for `j ∈ J_e(i)` = the revised edge centres whose
-  cutoff support (`cutoff_BAUGA`) meets `D_i`, through `tsupport_edgeB_cutoff_subset_BAUGA`.
-* `egp04_edgeB_value_BFRZ` (on the final boundary family `LocalPacketsOnBFRZ`, by projection).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,12 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **EGP04 (EC), value clause, for meeting pairs of revised edge charts** (kernel tier). For
-`0 < θ`, an exclusion quality `ν < 10⁻⁶` and `Δ ≥ 1`: an early `σ` and a raw quality `η`; on every
-enriched boundary base family with `σ⁻¹ ≤ Lmax`, `b ≤ η`, `3b ≤ σ`, `b(2(20Δ+1)) ≤ 1`,
-`b, s < 10⁻⁶`, `10⁶ΔΛ < 10⁻⁵`, `μΔ < θ/100`, for every revised edge centre `i` and every revised
-edge centre `j` with `B̄(j, 15Δρ(j)) ∩ D_i ≠ ∅` there is one sign `a` with
-`|s_j η_j(x) − (a η_i(x) + s_j η_j(i))| < θ` for all `x ∈ D_i = B(i, 20Δρ(i))`. -/
 theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -152,10 +126,6 @@ theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 <
       linarith only [hmain, b1, b2, b3]
     _ ≤ θ := by linarith only [hτθ, hμ, hθ]
 
-/-- **EGP04 (EC), value clause, on the revised edge charts** (row tier). With in addition
-`μ, τ ≤ 1/100`: for every revised edge centre `i` and every `j ∈ J_e(i)` (a revised edge centre
-whose cutoff support meets `D_i`) one sign `a` with `|s_j η_j − (a η_i + s_j η_j(i))| < θ` on all
-of `D_i`. -/
 theorem egp04_edgeB_value_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -187,8 +157,6 @@ theorem egp04_edgeB_value_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     nlinarith only [mul_pos hΔ0 (hρ j)]
   exact h F hσL hbη h3b hbH hb6 hs6 hΛ hLΛ hμ i hi j hj hm'
 
-/-- **EGP04 (EC), value clause, on the final boundary family `LocalPacketsOnBFRZ`** (projection of
-`egp04_edgeB_value_BEC` to the enriched base family; same constants). -/
 theorem egp04_edgeB_value_BFRZ {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧

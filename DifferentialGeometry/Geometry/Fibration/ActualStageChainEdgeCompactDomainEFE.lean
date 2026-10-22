@@ -3,39 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSlimDescentEF
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroFaceDescentEFE
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FacePointEFE
 
-/-!
-# FDC02 / EDP05 on the actual chain: the compact edge base `C₂` and its smooth faces (E1 head)
-
-Lane S-EDP-FDC3, group G7. Blueprint `master207B.tex`, FDC02 (B:7246–7283) and EDP05
-(B:7040–7090); draft 74 D74-11 / D74-17, package E1.
-
-On the final family, for a chain with the smooth stage bases `A` (D74-2) and ZSP04's `K₃, D₃`
-(`M^slim = f₃⁻¹(D₃)`, `M₂ = M₁ ∖ int_{M₁} M^slim`): the head
-`EdgeDisk.edgeCompactDomain_of_actual_faces74` of the abstract kernel is applied to the actual
-objects (source `edgeSource_EFE`, projection `edgeProj_EFE`, height `edgeHeight_EFE`, level `4Δ`,
-base `B₂`, `M₂`), all of whose inputs are now discharged from the actual chain:
-
-* `hdisk`: `edgeProj_disk_EFE` (EDP04 over every point of `B₂`);
-* `hface`: the face-point classification `frontier_cutM2_cases_EFE` (`∂M₂ = (∂M₁ ∖ M^slim) ∪
-  (∂M^slim ∖ ∂M₁)`, ZSP05) and the whole-fibre saturation of the zero faces
-  (`edge_zero_fibre_subset_M2_EFE`) and of the free slim faces (`edge_slim_face_descent_EFE`);
-* `hdesc`: the face-point lemma `exists_face_point_EFE` (a frontier point of `C₂` carries a point
-  of `∂M₂` on its disk), then the descended data `edge_zero_face_descent_EFE` /
-  `edge_slim_face_descent_EFE` through the wrapper `edge_descent_wrap_EFE`;
-* `hcpt` is the FDC02 compactness input (the consumer discharges it from
-  `eventually_fdc02_M2_C14Z_EFC`-type tails).
-
-Conclusion: `C₂` compact, `M₂ ∩ X₂ = f₂⁻¹(C₂) ∩ X₂`, and at every frontier point of `C₂` a smooth
-local defining function with nonzero differential, `C₂ = {φ ≥ 0}` locally (`EdgeBundle.cbase_*`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
 
@@ -67,12 +41,10 @@ namespace Gaf02ChainE
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- The global height `T = A/s` on `X` (`edgeHeight_EFE` is its restriction to the edge source). -/
 def edgeHeightGlobal_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) : X → ℝ := fun x =>
   EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero (Ĉ.toChain.E x)) /
     Ĉ.toChain.scale x
 
-/-- The global height is continuous (`s > 0` everywhere). -/
 theorem continuous_edgeHeightGlobal_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     Continuous Ĉ.edgeHeightGlobal_EFE := by
   have hE : Continuous Ĉ.toChain.E := Ĉ.toChain.stage_smooth.2.2.continuous
@@ -81,7 +53,6 @@ theorem continuous_edgeHeightGlobal_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) 
     ((gafScaleMarker L.toLocalChartFamily L.zero).continuous.comp hE)
     fun x => (Ĉ.toChain.scale_pos x).2.ne'
 
-/-- **The whole disk over a point `c` of `B₂` is the global set `{π₂E = c, T ≤ 4Δ}`** (ELoc). -/
 theorem edgeDisk_eq_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (cc : Ĉ.edgeBaseOpens_EFE) :
     Subtype.val '' {x : Ĉ.edgeSource_EFE | Ĉ.edgeProj_EFE x = cc ∧ Ĉ.edgeHeight_EFE x ≤ 4 * Δ} =
@@ -101,9 +72,6 @@ theorem edgeDisk_eq_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ
     have hys : y ∈ Ĉ.edgeSource_EFE := Ĉ.mem_edgeSource_EFE hΔ2 hR hy2
     refine ⟨⟨y, hys⟩, ⟨Subtype.ext (Subtype.ext hy1), hy2⟩, rfl⟩
 
-/-- **The edge piece `M₂ ∩ X₂` in the rows' form**: with D74-11's set equality (the low branch
-of `V` is absorbed), `M₂ ∩ {x ∈ source | T ≤ 4Δ}` equals `M₂ ∩ (X₂ ∩ V)` in the form of FDC02's
-compactness statement. -/
 theorem edgePiece_eq_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ) (M₂ : Set X) :
     M₂ ∩ Subtype.val '' {x : Ĉ.edgeSource_EFE | Ĉ.edgeHeight_EFE x ≤ 4 * Δ} =
       M₂ ∩ ({x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
@@ -139,9 +107,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **Classification of the faces of `M₂`** (ZSP05 (RF), EDP05's two cases): a point of `∂M₂` is
-either a zero-face point of `M₂`-type (`x ∈ ∂Z_k`, `f₃ x ∉ K₃`) or lies on the whole fibre `f₃⁻¹(y)`
-over a free arc end `y ∈ int C₃` of `D₃`. -/
 theorem frontier_cutM2_cases_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -208,7 +173,6 @@ end Final
 end Gaf02ChainEJA
 
 open DifferentialGeometry.Topology.Handle in
-/-- The range of a continuous map from the closed disk is preconnected and nonempty. -/
 theorem isPreconnected_range_closedCell_EFE {Y : Type*} [TopologicalSpace Y]
     {φ : ClosedCell 2 → Y} (hφ : Continuous φ) :
     IsPreconnected (range φ) ∧ (range φ).Nonempty := by
@@ -223,9 +187,6 @@ namespace Gaf02ChainE
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- **A frontier point of the edge base carries a face point**: if the whole disks over `B₂` are
-the images of continuous maps from the closed disk (E0) and `M^edge = M₂ ∩ X₂` is compact (FDC02),
-then for every frontier point `c₀` of `C₂ = f₂(M^edge)` the disk over `c₀` meets `∂M₂`. -/
 theorem edgeBase_frontier_facePoint_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     {M₂ : Set X}
     (hdisk : ∀ cc : Ĉ.edgeBaseOpens_EFE, ∃ φ : ClosedCell 2 → X, Continuous φ ∧
@@ -289,8 +250,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **hface**: a whole edge disk meeting `∂M₂` lies in `M₂` (zero faces by ZSP03's whole fibres,
-free slim faces by the slim fibre `f₃⁻¹(y)`; EDP05's saturation). -/
 theorem edgeDisk_face_saturated_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
@@ -327,11 +286,6 @@ theorem edgeDisk_face_saturated_EFE
   · intro z hz
     exact (C.edge_slim_face_descent_EFE hεr K₃ D₃ hSD hy hyC hxy).1 z (hz.1.trans hxD.1.symm)
 
-/-- **hdesc**: at every frontier point `c₀` of `C₂` (which carries a face point `x ∈ ∂M₂` on its
-disk) the defining function of `M₂` descends to a smooth function on a neighbourhood of `c₀` in the
-abstract base, with the ambient `F = b ∘ f₂` of nonzero differential at a point of the fibre
-(zero faces by `edge_zero_face_descent_EFE`, free slim faces by `edge_slim_face_descent_EFE`,
-both through `edge_descent_wrap_EFE`). -/
 theorem edgeBase_descent_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hεr : εr < 1 / 2)
@@ -379,9 +333,6 @@ theorem edgeBase_descent_EFE
     exact C.toGaf02ChainE.edge_descent_wrap_EFE A
       (C.toGaf02ChainE.cutM2_R74 K₃.carrier) (4 * Δ) x hNo hxN hhs.contDiffOn hdef hF hFne hFeq
 
-/-- **FDC02 / EDP05 on the actual chain: the compact edge base and its smooth faces** (E1 head
-`edgeCompactDomain_of_actual_faces74` applied to the actual objects; see the module docstring).
-`hcpt` is FDC02's compactness of `M^edge = M₂ ∩ X₂`. -/
 theorem edgeCompactDomain_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)

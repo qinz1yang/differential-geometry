@@ -7,7 +7,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev AgreementE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev AgreementIC := (𝓡 2).prod 𝓘(ℝ)
 private def controlledInclusion {A B r : ℝ} (hA : 0 < A) (hAB : 2 * A < B) (hstatic : r ≤ B) :
@@ -144,4 +144,4 @@ theorem finiteMetricOverlap_inner
   dsimp only [TangentSpace] at ha' hc' ht ⊢
   erw [ha', hc', hp, halpha] at ht
   exact ht
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

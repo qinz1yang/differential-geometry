@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
 
-/-!
-A nonidentity oriented orthogonal involution in dimension three has trace minus one.
-For any finite orthogonal representation, averaging its actual matrices has nonnegative
-trace: the square norm of the average is its cardinal multiple. These kernels bound an
-actual involutive three-dimensional point group without a classification premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

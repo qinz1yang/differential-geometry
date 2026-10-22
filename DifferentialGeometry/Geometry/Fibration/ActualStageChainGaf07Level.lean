@@ -4,37 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualOriginalSlabs
 import DifferentialGeometry.Geometry.Metric.WholeFiberLevelTypeNu
 
-/-!
-# GAF07 on the chain: the whole adjusted level is the original level (FC34), circle charts
-
-Blueprint `master207B.tex`, GAF07 (B:6104–6137): on `Y_i = {|η_i| < 5ℓ_i}` put
-`g_i = u_i(π_jE)/R_i`, `h_τ = (1 − τ)η_i + τg_i`; `|g_i − η_i| < 1/800`, `‖Dg_i − Dη_i‖ < c₃`
-(source norm `R_i⁻²g`), the original coordinate has least singular value `> 9/10` (TCP01), so
-every `h_τ` is a submersion; every level point of `h_τ` at `|a| < 4ℓ_i` lies in the compact slab
-`Q_i = {|η_i| ≤ 4.01ℓ_i}`; FC34 identifies `h_1⁻¹(a)` with the original fibre `η_i⁻¹(a)`.
-
-This module proves that identification for the CIRCLE charts (`j = 1`, `ℓ_i = 1`) on ONE chain,
-WITHOUT BASES: the whole adjusted level `{p ∈ Y_i | g_i(p) = a}` is homeomorphic (FC34a:
-diffeomorphic) to the original level `{p ∈ Y_i | η_i(p) = a}`, which is connected (LFR07's circle
-fibre), so the adjusted level is connected. Inputs: GAF07's value comparison
-(`Gaf02Chain.gaf07_circle_coordinate_G47`), the derivative comparison
-(`Gaf02Chain.gaf07_circle_derivative_GAFC`), TCP01's right inverse in `R_i⁻²g`
-(`tcp01_gram_right_inverse_FAM2`, which reads the packet's `β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10`), the
-compact circle slab (CircleChart, as in FIBRE-PRE), the gauge kernel
-`nonempty_homeomorph_level_on_open_GAFC`.
-
-* `gaf07CircleY_GAFC P i` (`Y_i`), `Gaf02Chain.gaf07CircleCoord_GAFC C i` (`g_i = R_i⁻¹u_i(π₁E)`).
-* `isCompact_circleSlab_GAFC`, `isConnected_circleLevel_GAFC` (original side, any family).
-* `Gaf02Chain.gaf07_circle_level_GAFC`: the identification and connectedness.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Ehresmann
 
@@ -57,12 +33,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- GAF07's original circle domain `Y_i = {p ∈ B(c_i, 200ρ(c_i)) | ‖η_i(p)‖ < 5}`. -/
 def gaf07CircleY_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) (i : P.toLocalChartFamily.circle.finite_centres.toFinset) : Set X :=
   {p | p ∈ ball i.1 (200 * ρ i.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 5}
 
-/-- GAF07's adjusted circle coordinate `g_i = R_i⁻¹u_i(π₁E)`. -/
 def Gaf02Chain.gaf07CircleCoord_GAFC {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
@@ -70,7 +44,6 @@ def Gaf02Chain.gaf07CircleCoord_GAFC {P : LocalChartPackets X g hmetric ρ hρ �
   fun p => (ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
     (.inl i) ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p))
 
-/-- The original circle domain `Y_i` is open. -/
 theorem isOpen_gaf07CircleY_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     ε γc βc Lmax τ γ δ εr e T V) (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     IsOpen (gaf07CircleY_GAFC P i) :=
@@ -78,8 +51,6 @@ theorem isOpen_gaf07CircleY_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ β
     ((Set.Finite.mem_toFinset _).mp i.2)).continuousOn).isOpen_inter_preimage isOpen_ball
       (isOpen_lt continuous_norm continuous_const)
 
-/-- **The whole closed circle slab** `{p ∈ B(c_i, 200ρ(c_i)) | ‖η_i(p)‖ ≤ a}` is compact (`a < 100`;
-the circle chart's proper disk bundle, LFR07). -/
 theorem isCompact_circleSlab_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
     s' ε γc βc Lmax τ γ δ εr e T V) (i : P.toLocalChartFamily.circle.finite_centres.toFinset)
     {a : ℝ} (ha : a < 100) :
@@ -97,8 +68,6 @@ theorem isCompact_circleSlab_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ �
   ext x
   exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).symm
 
-/-- **The original circle level is connected** (LFR07's fibres): for `‖a‖ < 100`,
-`{p ∈ B(c_i, 200ρ(c_i)) | η_i(p) = a}` is connected. -/
 theorem isConnected_circleLevel_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V) (i : P.toLocalChartFamily.circle.finite_centres.toFinset)
     {a : ℝ²} (ha : ‖a‖ < 100) :
@@ -141,10 +110,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **GAF07's whole adjusted circle level** (B:6104–6137), without BASES: with GAF01's
-`c₃ < 1/1000` and the packet's TCP01 range `β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10`, for `‖a‖ < 4` the WHOLE
-level `{p ∈ Y_i | g_i(p) = a}` of the adjusted coordinate is homeomorphic (FC34a) to the original
-level `{p ∈ Y_i | η_i(p) = a}`, and both are connected. -/
 theorem gaf07_circle_level_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {a : ℝ²} (ha : ‖a‖ < 4) :

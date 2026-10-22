@@ -11,7 +11,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]

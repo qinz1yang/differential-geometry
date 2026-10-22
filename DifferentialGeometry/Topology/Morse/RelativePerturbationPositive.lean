@@ -7,14 +7,12 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Morse
 variable {M : Type*} [TopologicalSpace M] {n : ℕ}
 
-
 theorem continuous_joint_finitePerturbation {f : M → ℝ} {φ : Fin n → M → ℝ}
     (hf : Continuous f) (hφ : ∀ i, Continuous (φ i)) :
     Continuous (fun q : (Fin n → ℝ) × M => finitePerturbation f φ q.1 q.2) := by
   apply (hf.comp continuous_snd).add
   exact continuous_finsetSum _ fun i _ =>
     ((continuous_apply i).comp continuous_fst).mul ((hφ i).comp continuous_snd)
-
 
 theorem exists_pos_radius_finitePerturbation {f : M → ℝ} {φ : Fin n → M → ℝ} {S : Set M}
     (hf : Continuous f) (hφ : ∀ i, Continuous (φ i))
@@ -43,7 +41,6 @@ theorem exists_pos_radius_finitePerturbation {f : M → ℝ} {φ : Fin n → M �
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] [ChartedSpace H M] {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M] [T2Space M]
-
 
 theorem exists_positive_relative_nondegenerate_perturbation {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K U S : Set M}

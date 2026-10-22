@@ -43,7 +43,6 @@ variable {d : ℕ} {a : EuclideanSpace ℝ (Fin (d + 1))} {r : ℝ}
   (hf : ∀ y : closedBall a r, y.val ∈ sphere a r → f y ≠ 0)
   (hg : ∀ y : closedBall a r, y.val ∈ sphere a r → g y ≠ 0)
 
-
 theorem euclideanBallDegree_eq_of_boundaryHomotopy
     (H : C(I × sphere a r, EuclideanSpace ℝ (Fin (d + 1)))) (hH : ∀ q, H q ≠ 0)
     (h₀ : ∀ x : sphere a r, H (0,x) = f ⟨x.val,sphere_subset_closedBall x.property⟩)
@@ -51,7 +50,6 @@ theorem euclideanBallDegree_eq_of_boundaryHomotopy
     euclideanBallDegree hr f hf = euclideanBallDegree hr g hg := by
   unfold euclideanBallDegree
   rw [closedBallRelativeHomologyMap_eq_of_boundaryHomotopy hr (ModuleCat.of ℤ ℤ) hf hg H hH h₀ h₁]
-
 
 theorem euclideanBallDegree_eq_of_eqOn_boundary
     (hfg : ∀ y : closedBall a r, y.val ∈ sphere a r → f y = g y) :

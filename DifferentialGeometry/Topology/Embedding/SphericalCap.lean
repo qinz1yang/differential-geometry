@@ -64,7 +64,6 @@ theorem sphericalCap_norm_sq_add_sq_le_one {a : ℝ} (ha : |a| ≤ 1)
   have hx' : ‖x‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg x]
   nlinarith [mul_nonneg (sub_nonneg.mpr ha') (sub_nonneg.mpr hx')]
 
-
 theorem sphericalCap_one_image_closedBall_of_nonneg {r : ℝ} (hr : 0 ≤ r) :
     sphericalCap (E := E) 1 '' Metric.closedBall 0 r =
       {p : E × ℝ | ‖p.1‖ ^ 2 + p.2 ^ 2 = 1 ∧ (1 - r ^ 2) / (1 + r ^ 2) ≤ p.2} := by
@@ -103,12 +102,10 @@ theorem sphericalCap_one_image_closedBall_of_nonneg {r : ℝ} (hr : 0 ≤ r) :
     refine ⟨x, mem_closedBall_zero_iff.mpr hxn, ?_⟩
     simp only [sphericalCap, hq, one_mul, x, smul_smul, mul_inv_cancel₀ hz.ne', one_smul]
 
-
 theorem sphericalCap_one_image_closedBall :
     sphericalCap (E := E) 1 '' Metric.closedBall 0 1 =
       {p : E × ℝ | ‖p.1‖ ^ 2 + p.2 ^ 2 = 1 ∧ 0 ≤ p.2} := by
   simpa using sphericalCap_one_image_closedBall_of_nonneg (E := E) (r := 1) (by norm_num)
-
 
 theorem sphericalCap_neg_one_image_closedBall :
     sphericalCap (E := E) (-1) '' Metric.closedBall 0 1 =

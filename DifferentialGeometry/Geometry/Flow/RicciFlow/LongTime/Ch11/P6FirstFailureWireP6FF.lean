@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelsNoJ10P6JG3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FirstFailureP6FF
 
-/-!
-# FIRSTFAIL G2：clean-prefix 子句 ⇒ `hslabsSel` ⇒ kernel 帧 anchor（`_P6FF`，**reshape wire**）
-
-`hanchor0_eventSlab_noJ10_P6JG3` 的唯一非 kernel 前提 `hslabsSel`（J10 残余）在本文件被
-**clean-prefix 子句**替换：
-* `hanchor0_eventSlab_of_cleanPrefix_P6FF`：`hclean : ∀ n, (K n).EventSlabsDerivative Ctime' (Cg·R n)
-  (j n).castSucc`（坏点 slab `j n` 之前的前缀、阈值 `Cg·R n`、区域无关）⇒ 经
-  `RetainedCoreHistory.eventSlabsDerivative_prefixAt` + `hslabsSel_of_global_P6JG3` 付 `hslabsSel`；
-* `hanchor0_eventSlab_of_hfirst_P6FF`：LOCALDT 的 ObservedHistory 形 `hfirst`（`∀ v < t n, ∀ z,
-  q n < R → HasSpatialCanonicalTimeControl ε C1' C2' Ctime'`）+ `q n ≤ Cg·R n` ⇒ `hclean`
-  （G1 `eventSlabsDerivative_of_hfirst_P6FF`）⇒ 同上。
-
-**不算付清**：`hclean` / `hfirst` 是普通 ∀ 前提（不新增具名 Prop）。它不是 kernel 输入的推论
-（双区域反例：远离 seed 的更早 slab 上 `R ∈ (Cg·R n, ceiling]` 处 Dt 失效与 kernel 全部输入相容）；
-诚实来源 = 顶层 bad-sequence 定义加 slab-first 条款（state-O-CH11-FIRSTFAIL 改形方案）。
-生成器 `build-logs/scratch/O-CH11-FIRSTFAIL/gen/gen2.py`（从 tracked JG3 文本 assert 切片）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,21 +8,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **kernel 帧 anchor ⇐ clean prefix（`_P6FF`，PROVED 蕴含；reshape wire，不算付清）**：
-`hanchor0_eventSlab_noJ10_P6JG3` 的 `hslabsSel` 换成 `hclean`（坏点 slab 之前前缀上
-`EventSlabsDerivative Ctime' (Cg·R n)`），其余前提逐字。 -/
 theorem hanchor0_eventSlab_of_cleanPrefix_P6FF
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -148,9 +127,6 @@ theorem hanchor0_eventSlab_of_cleanPrefix_P6FF
     Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL hCg hgood
     hwin hdistW hsel
 
-/-- **kernel 帧 anchor ⇐ 首次失败 `hfirst`（`_P6FF`，PROVED 蕴含；reshape wire，不算付清）**：
-LOCALDT 精确形 `hfirst`（`(K n).toHistory` 上 `∀ v < t n, ∀ z, q n < R(v,z) → CN`，区域无关）
-+ `q n ≤ Cg·R n` ⇒ `hclean`（G1 `eventSlabsDerivative_of_hfirst_P6FF`，`time (j n)⁻ < t n`）⇒ 上一定理。 -/
 theorem hanchor0_eventSlab_of_hfirst_P6FF
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -263,4 +239,4 @@ theorem hanchor0_eventSlab_of_hfirst_P6FF
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
@@ -46,7 +46,7 @@ theorem positiveSideCollapseMap_riemannianEDistOf_le (d : normalizedDatum g x₀
         (d.positiveSideCollapseMap hA hAB p) (d.positiveSideCollapseMap hA hAB q) ≤
       riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
   have hmodel :=
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.collapseMap_riemannianEDistOf_le_of_cylinder_lower
+    DifferentialGeometry.RicciFlow.StandardCap.collapseMap_riemannianEDistOf_le_of_cylinder_lower
       hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
       d.controlledMetric_cylinder_lower.2 (d.controlledChart.symm p) (d.controlledChart.symm q)
   have hscale : ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)⁻¹) *

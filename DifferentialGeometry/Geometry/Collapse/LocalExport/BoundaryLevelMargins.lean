@@ -1,33 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 
-/-!
-# Level margins of the enriched boundary base family (lane BCG-2, review 51 P1-A)
-
-Review 51, question 3 (binding, constants corrected): every consumed radius is budgeted by BCP04.a
-at ONE late `n`, on the completed interior `(W°, d_ĝ)` with `ĝ ≥ g°` (so `d_g ≤ d_ĝ`).
-
-* `ofReal_lt_of_near_level_BCG2` (the general helper of review 51): `D(p) ≥ c + m`,
-  `d_ĝ(a, p) < Cρ(a)`, `(c + 3)C ≤ mn` and BCP04.a at `a` give `D(a) > c`
-  (`ofReal_ten_lt_of_near_BDRY5` is the case `c = 10`);
-* `margin_level_completion_BCG2`: the margin of the revised edge regions — `p ∈ {D ≥ 35}`,
-  `d_ĝ(a, p) < Δρ(a)` ⇒ `a ∈ {D > 20}`, for `23Δ ≤ 15n` (not the old `13Δ ≤ 10n`);
-* `ofReal_lt_of_near_centre_BCG2` (centre form): `D(a) > c₁`, `d_ĝ(a, x) < Cρ(a)`,
-  `(c₁ + 3)C ≤ (c₁ − c₀)n` and BCP04.a at `a` give `D(x) > c₀`;
-* `ball_subset_level_completion_BCG2`: for `a ∈ {D > 20}` the ball `B_ĝ(a, 1000Δρ(a))` lies in
-  `{D > 10}`, for `2300Δ ≤ n` (the domain of every revised edge packet, radius `1000Δρ ⊇ 100Δρ`);
-* BCF02 replacement eligibility (B:9770–9790): `ten_delta_scale_lt_third_BCG2` (BCP04.a and
-  `33Δ ≤ n` give `10Δρ(q) < D(q)/3` on `D(q) ≥ 35`), `replacement_level_of_third_BCG2`
-  (`10Δρ(q) < D(q)/3`, `d_g(q, p) < 10Δρ(q)` ⇒ `D(p) > 2D(q)/3 ≥ 70/3`), and the tail form
-  `replacement_eligible_BCG2` (`D(p) > 20` for every strong witness `p` with `d_g(q, p) < 10Δρ(q)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,7 +25,6 @@ variable (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
 omit [ConnectedSpace W.Carrier] in
-/-- BCP04.a at a point forces a finite distance to the boundary. -/
 theorem distanceToBoundary_ne_top_of_bcp04a_BCG2 {p : W.Carrier} {r n : ℝ}
     (hbcp : n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
       (distanceToBoundary W g p).toReal / r) :
@@ -55,8 +33,6 @@ theorem distanceToBoundary_ne_top_of_bcp04a_BCG2 {p : W.Carrier} {r n : ℝ}
   rw [htop, ENNReal.toReal_top] at hbcp
   simp at hbcp
 
-/-- **The general level helper (review 51).** A point `a` of `W°` that is `C ρ_a`-close for `d_ĝ`
-to a point `p` with `D(p) ≥ c + m` has `D(a) > c`, by BCP04.a at `a` and `(c + 3) C ≤ m n`. -/
 theorem ofReal_lt_of_near_level_BCG2
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
@@ -83,7 +59,6 @@ theorem ofReal_lt_of_near_level_BCG2
   have hnρ : n * ρa < d + 3 := by
     rw [div_lt_div_iff₀ (by linarith) hρa] at hbcp
     nlinarith
-  -- `C ρ_a < m`
   have hCρ : C * ρa < m := by
     by_cases hC : C ≤ 0
     · nlinarith
@@ -107,8 +82,6 @@ theorem ofReal_lt_of_near_level_BCG2
       _ = ENNReal.ofReal (c + m) := by rw [← ENNReal.ofReal_add hc hm.le]
   exact (lt_irrefl _) (hp.trans_lt hlt)
 
-/-- **The margin of the revised edge regions on `(W°, d_ĝ)`**: `p ∈ {D ≥ 35}`,
-`d_ĝ(a, p) < Δ ρ(a)` ⇒ `a ∈ {D > 20}`, for `23 Δ ≤ 15 n` and BCP04.a. -/
 theorem margin_level_completion_BCG2
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
@@ -133,8 +106,6 @@ theorem margin_level_completion_BCG2
   rw [h35]
   exact hp
 
-/-- **Centre form of the level helper.** A point `x` that is `C ρ_a`-close for `d_ĝ` to a point
-`a` with `D(a) > c₁` has `D(x) > c₀`, by BCP04.a at `a` and `(c₁ + 3) C ≤ (c₁ − c₀) n`. -/
 theorem ofReal_lt_of_near_centre_BCG2
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
@@ -164,7 +135,6 @@ theorem ofReal_lt_of_near_centre_BCG2
     have : (c₁ - c₀) * n ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) (not_lt.mp hn0)
     nlinarith
   have hCle : C ≤ n := by nlinarith
-  -- `C ρ_a ≤ d − c₀`
   have hCρ : C * ρa ≤ d - c₀ := by
     have h1 : C * (n * ρa) ≤ C * (d + 3) := mul_le_mul_of_nonneg_left hnρ.le hC.le
     have h2 : C * (d + 3) ≤ (d - c₀) * n := by nlinarith
@@ -187,8 +157,6 @@ theorem ofReal_lt_of_near_centre_BCG2
   rw [hd, ENNReal.ofReal_toReal htop] at hlt
   exact (lt_irrefl _) hlt
 
-/-- **The domain of a revised edge packet** (review 51, question 2): for `a ∈ {D > 20}` the ball
-`B_ĝ(a, 1000Δρ(a))` lies in `{D > 10}`, for `2300 Δ ≤ n` and BCP04.a. -/
 theorem ball_subset_level_completion_BCG2
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
@@ -212,8 +180,6 @@ theorem ball_subset_level_completion_BCG2
     (by norm_num : (10 : ℝ) < 20) (by linarith) (hbcp a hDa) ha hax
 
 omit [ConnectedSpace W.Carrier] in
-/-- **BCF02's fixed-buffer bound** (B:9779–9781): BCP04.a and `33 Δ ≤ n` give
-`10 Δ ρ(q) < D(q)/3` at every `q` with `D(q) ≥ 35`. -/
 theorem ten_delta_scale_lt_third_BCG2 (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ}
     (hΔ : 0 ≤ Δ) (hΔn : 33 * Δ ≤ n)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
@@ -245,8 +211,6 @@ theorem ten_delta_scale_lt_third_BCG2 (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 <
   linarith
 
 omit [ConnectedSpace W.Carrier] in
-/-- **BCF02's replacement eligibility, one witness** (B:9781–9785): if `10Δρ(q) < D(q)/3` and
-`d_g(q, p) < 10Δρ(q)`, then `D(p) > 2D(q)/3`; in particular `D(p) > 70/3` when `D(q) ≥ 35`. -/
 theorem replacement_level_of_third_BCG2 (ρ : W.Carrier → ℝ) {Δ : ℝ} (q p : W.Carrier)
     (hq : ENNReal.ofReal 35 ≤ distanceToBoundary W g q)
     (htop : distanceToBoundary W g q ≠ ⊤)
@@ -273,9 +237,6 @@ theorem replacement_level_of_third_BCG2 (ρ : W.Carrier → ℝ) {Δ : ℝ} (q p
   exact (lt_irrefl _) hlt
 
 omit [ConnectedSpace W.Carrier] in
-/-- **BCF02's replacement eligibility on the tail** (B:9770–9790): for BCP04.a at `n` with
-`33 Δ ≤ n`, every strong witness `p` with `d_g(q, p) < 10Δρ(q)` of a point `q` with `D(q) ≥ 35`
-has `D(p) > 20`, so the maximality of the SAME revised edge family (centres at `D > 20`) applies. -/
 theorem replacement_eligible_BCG2 (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ}
     (hΔ : 0 ≤ Δ) (hΔn : 33 * Δ ≤ n)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →

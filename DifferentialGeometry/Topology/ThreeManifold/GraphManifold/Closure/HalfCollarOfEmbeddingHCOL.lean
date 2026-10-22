@@ -7,43 +7,20 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
-/-!
-# The smooth half-collar of a boundary-torus embedding (lane S-COLLAR, G1, suffix `_HCOL`)
-
-`BoundaryTori.collar` (and with it the `CuspCores` fields `external_end`, `collar_owned`,
-`collar_closure_off`) needs a `PartialDiffeomorph halfCollarModel W.model
-(Torus × EuclideanHalfSpace 1) W.Carrier ∞` with source `{s < 1}`.  The labelled product of BCG06 /
-E4c gives only a smooth embedding `Φ : T² × [0, 1] → W` (an equal-dimension embedding whose end `0`
-lies on `∂W`).
-
-* `iccLeftPartialDiffeomorph_HCOL`: the left chart of `[a, b]` as a `PartialDiffeomorph` onto
-  `{s < b - a} ⊆ H¹`;
-* `halfCollar_of_boundary_embedding_general_HCOL` (model-generic) and
-  **`halfCollar_of_boundary_embedding_HCOL`** (`W : CompactCarrier`): `Φ` smooth embedding,
-  `Φ (t, 0) ∈ ∂W` ⟹ a `PartialDiffeomorph` `d` on `Torus × H¹` with source `halfCollarSource`,
-  target `Φ '' {p₂ < 1/2}` (open image) and `d (t, s) = Φ (t, s / 2)`; smooth inverse, no flow.
-  Proof: the inverse function theorem with boundary
-  (`IsImmersionAt.nhds_le_map_of_halfSpace_HCOL` and
-  `exists_partialDiffeomorph_of_open_injOn_immersion_HCOL`) on `T² × [0, 2]` for
-  `Φ ∘ (t, z ↦ (t, z / 2))` restricted to `{z < 1}`, precomposed with the inverse of the left
-  chart of `[0, 2]`;
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Topology
 open scoped Manifold ContDiff
-open Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold.Assembly
+open Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Topology.HalfCollarHCOL
 
 universe u
 
-/-- The left chart of `[a, b]` as a `C^∞` partial diffeomorphism onto `{s < b - a} ⊆ H¹`. -/
 def iccLeftPartialDiffeomorph_HCOL (a b : ℝ) [Fact (a < b)] :
     PartialDiffeomorph (𝓡∂ 1) (𝓡∂ 1) (Icc a b) (EuclideanHalfSpace 1) ∞ where
   toPartialEquiv := (IccLeftChart a b).toPartialEquiv
@@ -54,7 +31,6 @@ def iccLeftPartialDiffeomorph_HCOL (a b : ℝ) [Fact (a < b)] :
   contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas (Set.mem_insert _ _))
 
-/-- The range of the carrier model is `univ` or a closed half-space. -/
 theorem range_carrierModel_HCOL (k : CarrierModel) :
     range k.model = univ ∨ ∃ ℓ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, ℓ ≠ 0 ∧
       range k.model = {w | 0 ≤ ℓ w} := by
@@ -69,7 +45,6 @@ theorem range_carrierModel_HCOL (k : CarrierModel) :
       rw [range_modelWithCornersEuclideanHalfSpace]
       rfl
 
-/-- The range of the half-collar model is the closed half-space `{v | 0 ≤ v.2 0}`. -/
 theorem range_halfCollarModel_HCOL :
     range (torusModel.prod (𝓡∂ 1)) =
       {v | 0 ≤ ((EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
@@ -78,11 +53,6 @@ theorem range_halfCollarModel_HCOL :
   ext v
   simp [torusModel]
 
-/-- **The smooth half-collar of a boundary-torus embedding (model-generic form).**
-`Φ : T² × [0, 1] → N` a smooth embedding into a manifold modelled on `J` (range `univ` or a closed
-half-space, dimension `3`) with `Φ (·, 0)` on `∂N`: there is a `C^∞` partial diffeomorphism `d` of
-`T² × H¹` onto the open set `Φ '' {p₂ < 1/2}` with source `{s < 1}` (`halfCollarSource`) and
-`d (t, s) = Φ (t, s/2)`. -/
 theorem halfCollar_of_boundary_embedding_general_HCOL {E'' : Type u} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [FiniteDimensional ℝ E''] {G : Type*} [TopologicalSpace G]
     {J : ModelWithCorners ℝ E'' G} {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
@@ -214,10 +184,6 @@ theorem halfCollar_of_boundary_embedding_general_HCOL {E'' : Type u} [NormedAddC
     change Φ (R (e₂ (t, s))) = _
     rw [hR2 t s z hs hz]
 
-
-/-- **G1 kernel on a compact carrier.**  `Φ : T² × [0, 1] → W` a smooth embedding with
-`Φ (·, 0)` on `∂W`: the `PartialDiffeomorph` shape of `BoundaryTori.collar` (source
-`halfCollarSource`), onto the open image `Φ '' {p₂ < 1/2}`, `d (t, s) = Φ (t, s/2)`. -/
 theorem halfCollar_of_boundary_embedding_HCOL (W : CompactCarrier.{u})
     (Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier)
     (hΦ : IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ)

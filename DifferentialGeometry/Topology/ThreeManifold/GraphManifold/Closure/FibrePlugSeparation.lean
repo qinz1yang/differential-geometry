@@ -1,24 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPorts
-
-/-!
-Actual two-piece product coverage and retained host markings for the bounded fibre plug.
-Native strip levels identify the zero band and distinguish the two retained model ports.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPorts
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 variable {j : Fin E.toTorus.pairing.count} {b : Bool}
@@ -170,9 +164,9 @@ theorem fibrePlug_external_zero (r : Fin E.toTorus.externalCount) (t : Torus) :
   rw [E.toTorus.pieceCollar_apply _ _ (zero_mem_halfCollarSource t)] at he'
   exact (E.toTorus.marked_collar r (t, halfZero) (zero_mem_halfCollarSource t)).symm.trans he'
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 def fibrePlugSidePortEquiv (l : Fin 3) : Bool ≃ {p : Fin 3 // p ≠ l} where
   toFun t := ⟨sidePort l t, sidePort_ne l t⟩
@@ -199,9 +193,9 @@ theorem fibrePlug_cap_fibre_zero (e : ℤ) (he : e = 1 ∨ e = -1) (t : Bool) :
   rcases he with rfl | rfl <;> cases t <;>
     simp [tubeFibre, hostTheta, Circle.coe_exp]
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 variable {j : Fin E.toTorus.pairing.count} {b : Bool}
@@ -239,7 +233,6 @@ theorem fibrePlug_side_external_level (t : Bool) (θ : Circle) :
         (SplitTube.sidePort (E.fibrePlugFilledHostPort h) t) (θ, halfZero)).val.down)
   rw [planarCollarMap_val (Or.inr rfl) _ (by change (0 : ℝ) < 1; norm_num)]
   exact SplitTube.fibrePlug_retained_port_level (E.fibrePlugFilledHostPort h) t θ
-
 
 theorem fibrePlug_middle_band (hlin : E.IsLinearSeam j) (z : SphereTwo)
     (hz : 0 < SplitTube.seamHeight (SplitTube.heightOf z)) :
@@ -369,4 +362,4 @@ theorem fibrePlugHostSide_disjoint (hn : E.toTorus.pairing.count = 1) :
     (SplitTube.hostInv (E.fibrePlugFilledHostPort h) q.1.val.down) at hr
   linarith
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

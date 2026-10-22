@@ -1,36 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
 
-/-!
-# TCP03 (slim blocks): constant-radius block comparisons of the slim charts with the reference
-
-Blueprint `master207B.tex`, TCP03 (`lem:fibration-first-constant-comparison`, B:5370), for the
-listed SLIM charts, on the value-tolerance family `LocalChartPacketsRV … vs` (C14-SGP2, field
-`slim_value`: LFR19's separate value tolerance `|η_j − u_j| < v_s` on `B(j, 10⁶Δρ(j))`), after the
-circle and edge blocks (`ActualConstantComparison.lean`, `ActualEdgeConstantComparison.lean`) and
-TCP02's raw alignment (`tcp02_pair_KA3`). `L = 10⁶Δ`.
-
-* `slim_test_of_scaled_KA5`: the slim chart's original long test (`SlimChart.test`, separation
-  `> L`, endpoint in `B(j, L/σ_s)`) along a physical direction.
-* `slim_lift_KA5`: the slim chart's OWN raw-axis lift; `slim_raw_coarse_KA5`: coarse Lipschitz of
-  the slim raw coordinate (distortion of its splitting).
-* `slim_own_side_KA5`, `slim_reference_side_KA5`: the two saturations (the slim test at the lift
-  `y` of length `10L`; the circle test at `z`, reference distance `400` on the long segment, with
-  FC22's short gain).
-* `slim_component_saturation_KA5`, `slim_derivative_comparison_KA5` (FC15, `k = 1`),
-  `slim_value_comparison_KA5` (with `slim_value`).
-* `tcp03_slim_row`: TCP03 (TR) + (TC) for every listed slim chart; the circle choices (`σ`, `γ₀`)
-  precede `Δ`, the slim splitting bound `η₁(Δ)` follows it; the slim quality `0 < σ_s ≤ θ²/1000`
-  and the slim value tolerance `v_s ≤ θ/100` are the row's later parameter bounds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,27 +29,21 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP03S_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP03S_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP03S_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The original long test of the slim chart `j` (`SlimChart.test`) along a physical direction
-`w₀` whose normalized geodesics reach `x'`:
-`|ρ(j) dη_j(w₀) − (ρ(j)/d(x, x'))(u_j(x') − u_j(x))| < σ_s`. -/
 theorem slim_test_of_scaled_KA5
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.slim.centres) {x x' : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j))
@@ -134,9 +105,6 @@ theorem slim_test_of_scaled_KA5
   rw [hlin, he] at hT
   exact hT
 
-/-- The slim chart's own raw-axis lift: for `d(x, j) < R_x ρ(j)` and `t ≥ 0` with
-`R_x + t + 2β₁ ≤ β₁⁻¹`, some `y` has `|ρ(j)⁻¹ d(x, y) − t| ≤ 3β₁`, `|u_j(y) − u_j(x) − t| < 2β₁`
-and `ρ(j)⁻¹ d(y, j) < R_x + t + 4β₁`. -/
 theorem slim_lift_KA5 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ L.slim.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * β 1 ≤ (β 1)⁻¹) :
@@ -169,8 +137,6 @@ theorem slim_lift_KA5 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
   rw [he, PiLp.norm_single, Real.norm_eq_abs] at h2
   exact h2
 
-/-- Coarse Lipschitz of the slim raw coordinate (distortion of its splitting):
-`|u_j(y) − u_j(z)| ≤ ρ(j)⁻¹ d(y, z) + β₁` on `B(j, β₁⁻¹ρ(j))`. -/
 theorem slim_raw_coarse_KA5
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.slim.centres) {y z : X} (hy : (ρ j)⁻¹ * dist y j < (β 1)⁻¹)
@@ -194,9 +160,6 @@ theorem slim_raw_coarse_KA5
   rw [Real.dist_eq, ← slimRaw_KA3_eq L hj y, ← slimRaw_KA3_eq L hj z] at hfst
   linarith [(abs_le.mp hd).2]
 
-/-- The slim chart's own side of TCP03's saturation: the long test at `(x, y)` for the raw-axis
-lift `y` (`|u_j(y) − u_j(x) − 10L| < 2β₁`, `d(x, y) ∈ [(10L − 3β₁)ρ(j), (10L + 3β₁)ρ(j)]`) gives
-`ρ(j) dη_j(w₀) ≥ 1 − (σ_s + β₁)`. -/
 theorem slim_own_side_KA5
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.slim.centres) {x y : X} (hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j))
@@ -230,9 +193,6 @@ theorem slim_own_side_KA5
   exact long_test_scalar_KA4 (by nlinarith) hbpos.le hb1 hq
     (by linarith [(abs_lt.mp hlift).1]) hT
 
-/-- The reference side of TCP03's slim saturation: the circle test at `(x, z)` (`d(x, z) = 400ρ(i)`
-on the long segment toward the lift `y`), FC22's short gain through the coarse Lipschitz bound of
-the slim raw coordinate, and (TR) at `x, z` give `(A(ρ(i) dη_i(w₀)))₀ ≥ 1 − (γ + E₀ + β₁)`. -/
 theorem slim_reference_side_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
@@ -318,12 +278,6 @@ theorem slim_reference_side_KA5
     linarith
   linarith
 
-/-- **TCP03, slim block saturation** (its own raw-axis lift of length `10L`, the point `z` at
-reference distance `400` on the long minimizing segment, FC22). At `x ∈ D_i` with
-`x ∈ B(j, (.91L + 40)ρ(j))`, for a listed slim chart `j` (ratio in `(.99, 1.01)`, `Δ ≥ 1`,
-`0 < σ_s ≤ 1/12`, `β₁ ≤ 1/(100L)`) with (TR) `|s u_j e₀ − A u_i − s u_j(i) e₀| < E₀` on
-`B(i, 1000ρ(i))`, some `g`-unit `w₀` has `ρ(j) dη_j(w₀) ≥ 1 − ε` and `(A(ρ(i) dη_i(w₀)))₀ ≥ 1 − ε`,
-`ε = γ + σ_s + E₀ + β₁`. -/
 theorem slim_component_saturation_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
@@ -393,10 +347,6 @@ theorem slim_component_saturation_KA5
     hzy w₀ hw₀ hgz A hA hTR
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
-/-- **TCP03, slim derivative clause** (FC15 with `k = 1` on the normalized tangent space of
-`ρ(i)⁻² g`): under the hypotheses of `slim_component_saturation_KA5`, with
-`ε = γ + σ_s + E₀ + β₁`, every tangent vector `w` at `x` has
-`‖s dη_j(w) e₀ − A dη_i(w)‖ ≤ 2√(4ε + ε²) · √(ρ(i)⁻² g(w, w))`. -/
 theorem slim_derivative_comparison_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
@@ -515,8 +465,6 @@ theorem slim_derivative_comparison_KA5
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
-/-- The slim value error of the value-tolerance family (field `slim_value`): `|η_j − u_j| < v_s`
-on `B(j, 10⁶Δρ(j))`. -/
 theorem slim_value_KA5
     (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs) {j : X} (hj : j ∈ P.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
@@ -524,8 +472,6 @@ theorem slim_value_KA5
   rw [slimRaw_KA3_eq P.toLocalChartFamily hj]
   exact P.slim_value j hj x hx
 
-/-- **TCP03, slim value clause**: `|s η_j(x) e₀ − A η_i(x) − s u_j(i) e₀| < s v_s + E₀ + γ` from the
-slim value tolerance (`slim_value`), the circle adaptation error and (TR) at `x`. -/
 theorem slim_value_comparison_KA5
     (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs) (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres) {x : X}
@@ -610,15 +556,6 @@ private theorem tcp03_slim_derivative_budget_KA5 {θ γ σs β₁ : ℝ}
     exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hle) (by norm_num)
   exact hmono.trans hbud
 
-/-- **TCP03 (slim blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on the
-value-tolerance family `LocalChartPacketsRV … vs`: for an early `0 < θ < 1` (and `ν`,
-`3ν ≤ β₃ < 1`) there are an early `σ` and an early circle adaptation bound `γ₀`, and for every
-`Δ ≥ 1` a later slim splitting bound `η₁(Δ)`, such that, with FC07's parameter ranges, `3β₂ ≤ σ`,
-`γ ≤ γ₀`, `β₁ ≤ η₁`, the later slim quality `0 < σ_s ≤ θ²/1000`, the slim value tolerance
-`v_s ≤ θ/100` and `σ⁻¹ ≤ Lmax`: at every circle centre `i`, every listed slim chart `j` (closed
-support meeting `D_i`) has ONE coisometry `A_j : ℝ² → ℝ¹` with TCP02's (TR) at accuracy `θ²/2000`
-on `B(i, 1000ρ(i))` and (TC) on `D_i` for the SAME smooth coordinates (rank one as `t e₀`):
-value `≤ θ/2` and differential `≤ (θ/2)|w|` in the norm of `ρ(i)⁻² g`. -/
 theorem tcp03_slim_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiRegularity
 
-/-!
-Actual velocity derivatives of a jointly smooth geodesic family form smooth Jacobi fields.
-Local smooth clamps derive the equation on its genuine open velocity-time domain.
--/
-
 set_option autoImplicit false
 
 noncomputable section

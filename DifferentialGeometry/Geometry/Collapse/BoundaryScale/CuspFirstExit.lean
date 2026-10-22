@@ -5,36 +5,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalenc
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import Mathlib.Topology.EMetricSpace.BoundedVariation
 
-/-!
-# First exit from the cusp collar (statement E of the boundary-geometry route)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X`, `z` the height and `m = √(1 - δ)`
-(interfaces `build-logs/scratch/BDY-FILL/BoundaryInterfaces.lean:33–60`):
-
-* E.1 `CuspEmbedding.isOpen_image_height_lt`: `U_h = e(T² × [0, h))` is open for `h ≤ 100`;
-* E.2 `CuspEmbedding.frontier_image_height_lt`: `frontier U_h = e(T² × {h})` for `0 < h < 100`;
-* lift form `CuspEmbedding.ofReal_mul_abs_height_sub_le_pathELength`: along a `C¹` curve of the
-  cusp domain, `m |Δz| ≤ length_g (e ∘ c)` (pointwise `‖dz‖_g ≤ 1/m`, then integration);
-* `CuspEmbedding.exists_exit_le_pathELength`: a `C¹` curve leaving `e{α < z < β}` (`β < 100`)
-  meets `e{z = α}` or `e{z = β}` at a cost `m |z_exit - z_start|`;
-* E.3 `CuspEmbedding.ofReal_le_riemannianEDistOf_of_not_mem_image_height_lt`: for `y ∉ U_h`,
-  `d_g(e p, y) ≥ m (h - z(p))` (no hypothesis on `δ`); hence every curve (rectifiable or not)
-  from `e p` to `W \ U_h` has length at least `m (h - z(p))`;
-* E.4 `NearlyCuspidalBoundary.exists_collar_coordinate`: a point at distance `≤ b` from `∂W` is a
-  collar point of height `≤ b / m` (interface erratum: `0 ≤ b` is added; for `b < 0` a boundary
-  point has distance `0 ≤ ofReal b` but no height in `[0, b / m]`).
-
-The curves are those of the Riemannian distance (`C¹` on `[0, 1]`); no almost-everywhere gradient
-formula is used. The first exit time is the infimum of the closed set of exit times; the curve up
-to that time lies in the open collar and lifts by `CuspEmbedding.exists_lift`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +20,6 @@ universe u
 theorem continuous_cusp_height : Continuous (fun p : CuspHalfSpace => p.2.val 0) := by
   fun_prop
 
-/-- E.1: every height sub-band `e(T² × [0, h))`, `h ≤ 100`, is open (height `0` included). -/
 theorem CuspEmbedding.isOpen_image_height_lt {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {h : ℝ} (hh : h ≤ cuspDepth) :
@@ -52,7 +27,6 @@ theorem CuspEmbedding.isOpen_image_height_lt {W : CompactCarrier.{u}}
   e.isOpen_image (isOpen_lt continuous_cusp_height continuous_const)
     fun _ hp => lt_of_lt_of_le hp hh
 
-/-- E.2: the frontier of `e(T² × [0, h))` is the level torus `e(T² × {h})`, `0 < h < 100`. -/
 theorem CuspEmbedding.frontier_image_height_lt {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {h : ℝ} (hh0 : 0 < h) (hh : h < cuspDepth) :
@@ -80,7 +54,7 @@ theorem CuspEmbedding.frontier_image_height_lt {W : CompactCarrier.{u}}
       rw [hq']
       exact hh
     refine ⟨?_, ?_⟩
-    · -- approach `q` vertically from below
+    ·
       let c : ℝ → CuspHalfSpace := fun s => (q.1, halfSpaceOneLift s)
       have hc : Continuous c := by
         refine continuous_const.prodMk ?_
@@ -113,8 +87,6 @@ theorem CuspEmbedding.frontier_image_height_lt {W : CompactCarrier.{u}}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Height bound along a lifted curve (pointwise `‖dz‖_g ≤ 1/√(1-δ)`, integrated):
-`√(1 - δ) |z(c b) - z(c a)| ≤ length_g (e ∘ c)` on `[a, b]`. -/
 theorem CuspEmbedding.ofReal_mul_abs_height_sub_le_pathELength {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {c : ℝ → CuspHalfSpace} {a b : ℝ} (hab : a ≤ b)
@@ -181,9 +153,6 @@ theorem CuspEmbedding.ofReal_mul_abs_height_sub_le_pathELength {W : CompactCarri
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **First exit.** A `C¹` curve starting at `e p`, `α < z(p) < β < 100`, and ending outside
-`e{α < z < β}` reaches a collar point `e q` of height `α` or `β`, and its length is at least
-`√(1 - δ) |z(q) - z(p)|`. -/
 theorem CuspEmbedding.exists_exit_le_pathELength {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {γ : ℝ → W.Carrier}
@@ -205,7 +174,6 @@ theorem CuspEmbedding.exists_exit_le_pathELength {W : CompactCarrier.{u}}
     (e.isCompact_image_band hβ).isClosed
   have hpd : p ∈ cuspDomain := lt_trans hpβ hβ
   have hγc : ContinuousOn γ (Icc 0 1) := hγ.continuousOn
-  -- the first exit time
   set A : Set ℝ := Icc 0 1 ∩ γ ⁻¹' (e.toFun '' V)ᶜ with hA
   have hAc : IsClosed A := hγc.preimage_isClosed_of_isClosed isClosed_Icc hU.isClosed_compl
   have h1A : (1 : ℝ) ∈ A := ⟨⟨zero_le_one, le_rfl⟩, h1⟩
@@ -225,7 +193,6 @@ theorem CuspEmbedding.exists_exit_le_pathELength {W : CompactCarrier.{u}}
       apply hsA.2
       rw [← heq, h0]
       exact ⟨p, ⟨hpα, hpβ⟩, rfl⟩
-  -- the exit point
   have hcl : γ s ∈ closure (e.toFun '' V) := by
     have hcw : ContinuousWithinAt γ (Ico 0 s) s :=
       (hγc s hsA.1).mono (fun t ht => ⟨ht.1, ht.2.le.trans hs1⟩)
@@ -244,7 +211,6 @@ theorem CuspEmbedding.exists_exit_le_pathELength {W : CompactCarrier.{u}}
     by_contra hcon
     push Not at hcon
     exact hsA.2 (hqs ▸ ⟨q, ⟨lt_of_le_of_ne hqα hcon.1.symm, lt_of_le_of_ne hqβ hcon.2⟩, rfl⟩)
-  -- the lift up to the exit time
   have hmaps : MapsTo γ (Icc 0 s) (e.toFun '' cuspDomain) := by
     intro t ht
     rcases ht.2.lt_or_eq with hlt | heq
@@ -265,8 +231,6 @@ theorem CuspEmbedding.exists_exit_le_pathELength {W : CompactCarrier.{u}}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- E.3 (first exit, distance form): leaving `e(T² × [0, h))` from height `z(p) < h` costs
-`√(1 - δ) (h - z(p))`; no hypothesis on `δ`. -/
 theorem CuspEmbedding.ofReal_le_riemannianEDistOf_of_not_mem_image_height_lt
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (e : CuspEmbedding W g K δ X) {h : ℝ} (hh : h < cuspDepth)
@@ -288,9 +252,6 @@ theorem CuspEmbedding.ofReal_le_riemannianEDistOf_of_not_mem_image_height_lt
   · rw [hqh, abs_of_nonneg (by linarith)] at hq
     exact lt_of_le_of_lt hq hlen
 
-/-- E.3, curve form (the reviewer's wording): every curve from `e p` to a point outside
-`e(T² × [0, h))`, measured by its variation for the distance `d_g` (no regularity assumed), has
-length at least `√(1 - δ) (h - z(p))`. -/
 theorem CuspEmbedding.ofReal_le_eVariationOn_of_not_mem_image_height_lt {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {h : ℝ} (hh : h < cuspDepth) {p : CuspHalfSpace}
@@ -304,14 +265,12 @@ theorem CuspEmbedding.ofReal_le_eVariationOn_of_not_mem_image_height_lt {W : Com
     _ = edist (γ a) (γ b) := by rw [inducedEMetricSpace_edist, hγa]
     _ ≤ eVariationOn γ (Icc a b) := eVariationOn.edist_le γ ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩
 
-/-- E.4 (localisation): a point within `b ≥ 0` of `∂W` is a collar point of height
-`≤ b / √(1 - δ)`. (Interface erratum: without `0 ≤ b` the statement fails at boundary points.) -/
 theorem NearlyCuspidalBoundary.exists_collar_coordinate {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) (hδ : δ < 1) {b : ℝ} (hb0 : 0 ≤ b)
     (hb : b / Real.sqrt (1 - δ) < cuspDepth) {q : W.Carrier}
     (hq : distanceToBoundary W g q ≤ ENNReal.ofReal b) :
-    ∃ i, ∃ x : Torus, ∃ z₁ : ℝ, 0 ≤ z₁ ∧ z₁ ≤ b / Real.sqrt (1 - δ) ∧
+    ∃ i, ∃ x : Topology.Torus, ∃ z₁ : ℝ, 0 ≤ z₁ ∧ z₁ ≤ b / Real.sqrt (1 - δ) ∧
       (B.collar i).toFun (x, halfSpaceOneLift z₁) = q := by
   set m := Real.sqrt (1 - δ) with hm
   have hmpos : 0 < m := Real.sqrt_pos.mpr (by linarith)

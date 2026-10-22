@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowReordered
 
-/-!
-# EDP01 on the final family, with `β₂` after FC27's thresholds (lane C14-CHAIN-INST, G6)
-
-`gaf02_edp01_row_GAF8` (`ActualStageChainEdp01.lean`) inherits `gaf02_chain_row_GAF8`'s order:
-`β₂` is fixed before `σ, η₂`, while the packet premises contain `3 * β 2 ≤ σ`, `β 2 ≤ η₂`,
-`β 2 = β₂` (vacuous-admitting: `fc27_row_order_vacuous_CHI` in
-`ActualStageCloudTestsReordered.lean`). `gaf02_edp01_row_reordered_CHI` is the same row on
-`gaf02_chain_row_reordered_CHI`: GAF01's moduli and CHOICE, the weight constants,
-`σ, η₂, γ₀, ηc, θt`, then every `β₂ ∈ (0, 10⁻⁶)`, then every `Δ ≥ 1200`; hypotheses and
-conclusion verbatim (EDP01's (SD) with `C_ρ = 100(L₀ + 1)(1 + b_cut + c_w(1)/Σ₁)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -30,7 +18,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_CHIE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -40,7 +27,6 @@ local instance instMetricNC14_CHIE {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_CHIE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -50,7 +36,6 @@ local instance instChartedNC14_CHIE {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_CHIE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -60,9 +45,6 @@ local instance instMetricCC14_CHIE {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP01 on the final family, reordered** (`gaf02_edp01_row_GAF8` with `β₂` quantified after
-`σ, η₂, γ₀, ηc, θt` and before `Δ`; consumer of `gaf02_chain_row_reordered_CHI` and
-`Gaf02Chain.edp01_GAF8`; hypotheses and conclusion verbatim). -/
 theorem gaf02_edp01_row_reordered_CHI (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1)
     (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),

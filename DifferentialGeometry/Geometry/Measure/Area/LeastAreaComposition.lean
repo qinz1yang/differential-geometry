@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.LeastArea
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
 
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Set Function ContinuousMap Manifold DifferentialGeometry
@@ -35,7 +29,6 @@ theorem continuous_of_riemannian_map_lipschitz
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [CompactSpace M]
 
-
 def postcomposeLipschitzContractibleLoop
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
     (f : M → N) {L : ℝ≥0}
@@ -44,8 +37,6 @@ def postcomposeLipschitzContractibleLoop
   refine ⟨ContractibleLoop.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ γ.val, ?_⟩
   obtain ⟨C, hγ⟩ := γ.property
   exact ⟨L * C, riemannian_lipschitz_comp g h hγ hf⟩
-
-
 
 omit [CompactSpace M] in
 theorem postcompose_spanningDisk_competitor
@@ -63,8 +54,6 @@ theorem postcompose_spanningDisk_competitor
   exact congrArg f (congrArg (fun δ : freeLoop M => δ θ) ht)
 
 variable [Nonempty M] [PreconnectedSpace M]
-
-
 
 theorem leastSpanningArea_postcompose_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)

@@ -15,7 +15,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter Topology Metric
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -42,7 +41,7 @@ end L2
 end Integral
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -275,6 +274,6 @@ theorem fibreMorrey_uniform_base
   fibreMorrey_uniform (I := I) gBase g₀ hΛ hequiv s
     (fibreNormSq_le_baseMorreyConst (I := I) gBase 0 s) hjet T x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

@@ -2,36 +2,15 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimEndFaceZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatio
 import DifferentialGeometry.Topology.Ehresmann.ZeroDomainLocalZSP35
 
-/-!
-# ZSP05: `M₂` is a compact smooth domain (a regular domain in `M`)
-
-Lane S-ZSP04, group G21. Blueprint `master207B.tex`, ZSP05 (B:6597–6640): "Then `M₂` is a compact
-smooth manifold with boundary" with the three kinds of local cases of the proof: (1) at a
-component of `∂M₁` not met by `M^slim` the piece is absent on a neighbourhood and `M₂ = M₁` there,
-smooth by the zero domain's regular defining function; (2) at a shared zero/slim face `M₂` is empty
-near it (point-set, G12/G16); (3) at a free slim face the product collar cuts off one side and
-`M₂ = {h ≥ 0}` (G20).
-
-* `slim_zero_domain_ZSP35` (zero side, kernel `ZeroDomainLocalZSP35`): with the global ratios `F_k`
-  of ZSP02 (G9) and the compact disjoint `Z_k = {F_k ≤ 0}`: every point of `∂M₁` has an open
-  neighbourhood `U` and a smooth `F_k` regular at its zeros with `M₁ ∩ U = {F_k ≥ 0} ∩ U`, and
-  every point of `∂Z` lies in `∂M₁`.
-* `zsp05_M2_domain_ZSP35` (final family, `K ≥ 5`): for the `K₃, D₃` of ZSP04, EVERY point of `∂M₂`
-  has an open neighbourhood `U` and a function `φ`, smooth on `U` with `dφ ≠ 0` at the zeros in `U`,
-  with `M₂ ∩ U = {φ ≥ 0} ∩ U`.
-
-Consumer: `zsp05_M2_domain_C14Z_ZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -62,7 +41,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The zero side of ZSP05** (see the module docstring). -/
 theorem slim_zero_domain_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
@@ -94,7 +72,6 @@ theorem slim_zero_domain_ZSP35
     rw [(C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).2.2.1, ← hF0 k] at hk
     exact zero_mem_frontier_ZSP35 (I := 𝓘(ℝ, E3)) hcl hdisj hFs hFle hFreg hk
 
-/-- The frontier of `M₂` (ZSP05 (RF)), from the slim piece specification. -/
 theorem slim_M2_frontier_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -115,7 +92,6 @@ theorem slim_M2_frontier_ZSP35
   obtain ⟨-, -, hfr, -⟩ := hM
   exact hfr
 
-/-- The smooth side of `M₂` at a free arc end of `D₃`, inside `M₁`. -/
 theorem slim_free_end_M2_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -136,7 +112,6 @@ theorem slim_free_end_M2_ZSP35
     exact hside
   exact ⟨U, h, hUo, hfU, hh, hsurj, free_end_M2_ZSP35 hUo hUM hh hsurj hS⟩
 
-/-- `M₂ = M₁ ∖ int_{M₁} M^slim` is compact (ZSP05 (RC)). -/
 theorem slim_M2_compact_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -155,9 +130,6 @@ theorem slim_M2_compact_ZSP35
   obtain ⟨hc, -⟩ := hM
   exact hc
 
-/-- **ZSP05: `M₂` is a compact smooth domain** (B:6597–6640): for the `K₃, D₃ = K₃ ∩ C₃` of ZSP04
-every point of `∂M₂` has an open neighbourhood `U` and a function `φ`, smooth on `U` with
-`dφ ≠ 0` at its zeros, such that `M₂ ∩ U = {φ ≥ 0} ∩ U`. -/
 theorem zsp05_M2_domain_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
@@ -234,9 +206,6 @@ end Gaf02ChainEJA
 
 section Consumer
 
-/-- **Consumer: `M₂` is a compact smooth domain on the final family**: for the `K₃, D₃` of ZSP04,
-`M₂ = M₁ ∖ int_{M₁} M^slim` is compact and every point of `∂M₂` has an open neighbourhood in
-which `M₂` is `{φ ≥ 0}` for a smooth `φ` regular at its zeros. -/
 theorem zsp05_M2_domain_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

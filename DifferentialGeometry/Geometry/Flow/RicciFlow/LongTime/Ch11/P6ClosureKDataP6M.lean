@@ -1,39 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureMainP6M
 
-/-!
-# P6 收口主形：数据前提改为 **K 层**（O-CH11-P6ANCH G4c，后缀 `_P6M`）
-
-`false_of_selection_eventSlab_main_P6M`（G4b）的数据前提是 P6D2 G3 的 prefix / incoming slab 形；
-本文件把它们换成 K 层（tower history 自身）的同名前提，经树内 `RetainedCoreHistoryPrefixTransport`：
-* `records n := (K n).prefixRecords (j n).castSucc (recordsK n)`、
-  `hrec` ⇐ `isCanonicalCutoffRecordFamily_prefixAt`，`hscale` 逐点（prefix record 的 `static` 定义等）；
-* `hpinch` ⇐ `eventSlabsPinched_prefixAt` + `K.EventSlabsPinched` 在 `j`；
-* `hslab` ⇐ `eventSlabsDerivative_prefixAt`；`hderG` ⇐ `K.EventSlabsDerivative` 在 `j`
-  （`t ≤ time j.succ`，
-  阈值 `2qcan ≥ qcan`、常数 `2Ctime ≥ Ctime`）——**不再单列**；
-* `hnot` ⇐ `capWindowPoint_of_prefixAt`（K 层 `¬ CapWindowPoint` 在 stage `j.castSucc`）。
-`hinit`（prefix 的 initial identification）保持原形。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 收口主形，K 层数据前提**（records / canonical family / scale / pinching / slab 导数 /
-`¬ CapWindowPoint` 都在 tower history `K n` 上）。 -/
 theorem false_of_selection_eventSlab_Kdata_P6M :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -66,7 +49,7 @@ theorem false_of_selection_eventSlab_Kdata_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
@@ -174,4 +157,4 @@ theorem false_of_selection_eventSlab_Kdata_P6M :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

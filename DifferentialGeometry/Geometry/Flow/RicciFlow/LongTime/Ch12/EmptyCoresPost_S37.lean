@@ -2,28 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EmptyThickCore
 
 set_option autoImplicit false
 
-/-!
-# CH12-S37 / G2 (ii): from emptiness of the thick part on regular slices to `hempty` of
-`BufferedPersistentCores.ofEmpty_S11`.
-
-Regular times are transported with `postStage_regularSlice` / `postMetric_regularSlice`.
-An event time `t ∈ F.observation.eventTimes` is the time of no `RegularSlice`
-(`RegularSlice.regular : time ∉ eventTimes`), so the event-time case is the explicit
-hypothesis `hevent`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hempty_postStage_of_slice_empty_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hslice : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
@@ -71,9 +61,8 @@ theorem hempty_postStage_of_slice_empty_S37 {P : OrientedThreeStage.{u}} {g : P.
       (postMetric_regularSlice F.observation s)
       (fun p r hr hcr hvol => h1 s ((le_max_left _ _).trans hT) p r hr hcr hvol) p r hr hcr hvol
 
-/-- Buffered persistent cores with `count = 0` from emptiness of the thick part. -/
 theorem bufferedPersistentCores_count_zero_of_slice_empty_S37 {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hslice : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
@@ -90,4 +79,4 @@ theorem bufferedPersistentCores_count_zero_of_slice_empty_S37 {P : OrientedThree
   ⟨BufferedPersistentCores.ofEmpty_S11 F K (hempty_postStage_of_slice_empty_S37 F hslice hevent),
     BufferedPersistentCores.ofEmpty_count_S11 F K (hempty_postStage_of_slice_empty_S37 F hslice hevent)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

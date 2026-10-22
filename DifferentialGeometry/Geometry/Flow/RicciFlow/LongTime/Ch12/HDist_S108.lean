@@ -1,25 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CollarLength_S108
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 
-/-!
-# CH12-S108, group 1 (part 2): `hdist_S108` and `rfcB_S108`
-
-`hdist_of_static_S108`: every retained collar point `(y, z')` with `z' ≤ 1` is within `3/(2√q)` of the
-image of a cap point (the cap point whose boundary image is `(y, 0)`).  Proof: the clamped vertical
-curve in the central domain, `collapse_length` (Output length ≤ h-length), the h-length bound
-`collar_length_le_S108` (`≤ √(2/q) z'`, `√2 < 3/2`), and the 1-Lipschitz transfer along the
-metric-preserving smooth embedding `S.inclusion`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -44,11 +34,9 @@ theorem hdist_of_static_S108 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Met
   have hδ := S.neck.delta_pos
   have hδ0 : 0 < S.delta⁻¹ := inv_pos.mpr hδ
   refine ⟨sphereToThreeBall (S.witness.attaching.symm y), ?_⟩
-  -- the cap point maps to the collar point `(y, 0)`
   have hbd := S.witness.boundary_eq (S.witness.attaching.symm y)
   rw [S.witness.attaching.apply_symm_apply] at hbd
   rw [hbd]
-  -- the curve
   set γ := collarCurve_S108 S.delta hδ y z' hzδ' with hγ
   have hret : ∀ t (ht : t ∈ Icc 0 z'), S.witness.collapse (γ t) =
       S.witness.retained ⟨(y, t), ht.1, lt_of_le_of_lt ht.2 hzδ'⟩ := by
@@ -71,7 +59,6 @@ theorem hdist_of_static_S108 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Met
     riemannianEDistOf_le_riemannianCurveLength S.witness.metric
       (fun t => S.witness.collapse (γ t)) hz0'
   rw [hret 0 h0mem, hret z' hzmem] at hedO
-  -- transfer along the inclusion (local isometry)
   have hloc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ S.inclusion :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv S.inclusion
       S.inclusion_smooth.contMDiff
@@ -83,7 +70,6 @@ theorem hdist_of_static_S108 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Met
   rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at htr
   refine htr.trans_lt ?_
   refine (hedO.trans (hcl.trans hlen)).trans_lt ?_
-  -- numerics: `√(2/q) z' < 3/(2√q)`
   have hsq : 0 < Real.sqrt S.neck.scale := Real.sqrt_pos.mpr hq
   have hs2 : Real.sqrt 2 < 3 / 2 := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
@@ -97,7 +83,6 @@ theorem hdist_of_static_S108 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Met
     nlinarith [hs2, hsq]
   exact h1.trans_lt h2
 
-/-- `hdist` for a geometric cutoff record: the clause consumed by `rfcB_of_collar_dist_S105`. -/
 theorem hdist_S108 {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount}
     (R : GeometricCutoffRecord H i pp) (b : (H.event i).RetainedBoundaryIndex) :
     ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
@@ -107,7 +92,6 @@ theorem hdist_S108 {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.
           ENNReal.ofReal (3 / (2 * Real.sqrt (R.static b).neck.scale)) :=
   hdist_of_static_S108 (R.static b)
 
-/-- RFC-b (collar `z' ≤ 1` ⊆ window `‖x‖ < Dc + 1`), now without the `hdist` input. -/
 theorem rfcB_S108 {H : ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp)
     (b : (H.event i).RetainedBoundaryIndex) {Dc : ℝ}
@@ -119,4 +103,4 @@ theorem rfcB_S108 {H : ObservedHistory.{u}} {pp : CutoffParameters}
         (R.static b).window x = (R.static b).inclusion ((R.static b).witness.retained c) :=
   rfcB_of_collar_dist_S105 R b hlink hacc hDc hD (hdist_S108 R b)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscalSameSla
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorP6AN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
 
-/-!
-# hgap4 OPEN 合取 J14（slab BCBD）⇐ hPN 中心的 driver 输出（J8KAPPA G4，`_P6HA`）
-
-hPN 中心 `(σ, y)` 在 slab 内部，maximal-depth driver 直接在 `(Kh, σ, y, R)` 上跑（不需要 R4 的 crossing 平移）。
-driver 输出形 `hDext : ∀ φ StrictMono, ∃ ψ StrictMono, ∀ T > 0, DepthExtendable Kh σ y R (φ ∘ ψ) T`
-（树内 producer：DEPTH4C2 `exists_subseq_forall_depthExtendable_of_hPN_anyPos_local_P6DP4C2`，对 hPN 数据的
-任意子列重索引适用）⇒ J14（KT2c `hOpenJ` / `hOpen8J` 的 J14 合取逐字，生成器从
-`P6GapProducersLocP6KT2c.lean` l.343–357 抽取并 assert）：
-* 深度 `T`、半径 `A := 2D` 的 traced region（`K·R`）⇒ 同 slab 窗 `(σ − T/R, σ)` 内 `B_s(x, ℓ₀/√R)` 上
-  `R ≤ 9K·R`（`hscal_sameSlab_of_isTracedRegion_P6M2`，`ℓ₀ := D e^{−9KT}`）；
-* `C := max (max (9K) ℓ₀⁻²) 1` ⇒ `1/√(C R) ≤ ℓ₀/√R`；
-* 子列 → `∀ᶠ n`：`exists_const_eventually_of_subseq_P6AN`。
-J14 的 footprint 前提（`d_s(seed, x) ≤ …`）不用。**`j14_of_depthExt_P6HA`**（PROVED ⇐ `hDext`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,13 +10,12 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **J14 ⇐ hPN 中心 driver 输出（`_P6HA`，PROVED ⇐ `hDext`）**：结论 = KT2c J14 合取逐字。 -/
 theorem j14_of_depthExt_P6HA {Kh : ℕ → ObservedHistory.{u}}
     {Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {haT : ∀ n, aSeed n ≤ Tn n}
     {pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier}
@@ -108,4 +92,4 @@ theorem j14_of_depthExt_P6HA {Kh : ℕ → ObservedHistory.{u}}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

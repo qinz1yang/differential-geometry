@@ -5,10 +5,10 @@ noncomputable section
 open Set Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -94,4 +94,4 @@ theorem exists_complete_historical_footprint_metric_with_injectivity :
     (eps := 2/a) N' le_rfl hsmall' hk' (a := a/8) (R := 2*a)
     (by linarith : 0 < a/8) hfit' (by linarith : a/8+(1/4 : ℝ) ≤ 2*a) hcpt hcurv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

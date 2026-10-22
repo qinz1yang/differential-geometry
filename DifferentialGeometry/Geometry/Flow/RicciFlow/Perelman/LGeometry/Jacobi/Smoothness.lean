@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped Manifold ContDiff Topology
@@ -97,4 +97,4 @@ theorem lRegularizedJacobi_smooth
       (TotalSpace.mk' (E × Real) p ((V : E), (0 : Real)))
   simp only [tangentMapWithin, hwithin, hjoint]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

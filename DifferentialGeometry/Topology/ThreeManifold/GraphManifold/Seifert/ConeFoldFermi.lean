@@ -1,33 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
 
-/-!
-# The Fermi chart of the circle wall
-
-Lane A4, layout (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, errata after
-review 15). The Möbius map `fermiChart z = k (z - e₁)/(e₂ - z)`, with `e₁, e₂ = c ∓ 1/4` the feet of
-the circle wall and `k = 4 √K/(1 + cos θ₁)`, is an isometry of the upper half-plane sending the
-circle wall to the imaginary axis, the triangle to the left half-plane, the cone vertex `v₁` to
-`i/√t₁` and `v₂` to `i √t₂`, with the uniform parameters
-`t₁ = (1 - cos θ₁)/(1 + cos θ₂)`, `t₂ = (1 - cos θ₂)/(1 + cos θ₁)` (`t₂ = 0` for a cusp).
-In the chart `ζ = X + iY` the Fermi coordinates `(s, n)` of the wall are `|ζ| = e^s` and
-`sinh n = -X/Y`, and `-X/Y = 2 w(z)/Im z` with `w` the side function of the circle wall
-(`neg_re_div_im_fermiChart`, the `σ₂`-odd wall function of review 15).
-
-Every region of the layout is a Euclidean disc or half-plane in the chart:
-* the virtual heights satisfy `√K η₁ (1 + t₁|ζ|²) = Y (η₁² + Im v₁²)`
-  (`sqrt_constK_mul_coneHeight_one`), `√K η₂ (|ζ|² + t₂) = Y (η₂² + Im v₂²)` for a second cone
-  (`sqrt_constK_mul_coneHeight_two`) and `√K |ζ|² = Y η₀` for the cusp `0`
-  (`sqrt_constK_mul_normSq_fermiChart`); so the cone disc `η₁ < √K/λ` is
-  `1 + t₁|ζ|² < (1/λ + λ t₁) Y` whenever `λ² t₁ < 1` (`coneHeight_one_lt_iff`, likewise
-  `coneHeight_two_lt_iff`, `cuspZeroHeight_lt_iff`);
-* the triangle lies in `t₁|ζ|² ≤ 1` and `t₂ ≤ |ζ|²` (`tOne_mul_normSq_fermiChart_le`,
-  `tTwo_le_normSq_fermiChart`): the sectors of angle `≤ π/2` at the two vertices;
-* the side functions of the walls `x = W` and `x = 0` are positive multiples of
-  `wallOneChart ζ = (1 + cos θ₂) + 2k cos θ₁ X - (1 - cos θ₁)|ζ|²` and
-  `wallZeroChart ζ = (1 + cos θ₂)|ζ|² + 2k cos θ₂ X - k²(1 - cos θ₂)`
-  (`wallOneChart_fermiChart`, `wallZeroChart_fermiChart`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -479,4 +451,4 @@ theorem cuspZeroHeight_lt_iff (hθ : σ.θ₂ = 0) {lam : ℝ} (hlam : 0 < lam) 
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

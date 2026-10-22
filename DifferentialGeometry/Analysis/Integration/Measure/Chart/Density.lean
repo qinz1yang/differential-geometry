@@ -21,7 +21,6 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -30,7 +29,6 @@ open scoped Manifold Topology ContDiff Matrix
 namespace DifferentialGeometry
 namespace Integral
 namespace Measure
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]

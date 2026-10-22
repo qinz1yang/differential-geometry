@@ -1,21 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryNaturality
 
-/-!
-# CH12 C4 (G1): the positive-height points are dense in the cusp domain
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Topology TopologicalSpace DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open Set Filter Topology TopologicalSpace DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 def cuspDomainOpens_C4 : Opens CuspHalfSpace := ⟨cuspDomain, isOpen_cuspDomain_C4⟩
 
-def halfPt_C4 (a : ℝ) : EuclideanHalfSpace 1 := halfPoint (max 0 a) (le_max_left _ _)
+def halfPt_C4 (a : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max 0 a) (le_max_left _ _)
 
 theorem halfPt_val_C4 (a : ℝ) : (halfPt_C4 a).val 0 = max 0 a := rfl
 
@@ -58,4 +54,4 @@ theorem dense_interior_cuspDomain_C4 (x : cuspDomainOpens_C4) :
   show 0 < (c r).2.val 0
   rw [hz]; exact h1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

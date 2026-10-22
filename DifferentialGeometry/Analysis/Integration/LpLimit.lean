@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.OpenPos
 
-
 noncomputable section
 
 open Filter MeasureTheory Set

@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem codRestrict_metric_eq_of_heq
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -62,17 +62,16 @@ private local instance : LocallyPathConnectedSpace M := originalModel_locallyPat
 local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded hL hδ f hf hdisj R
 
-
 variable {t₀ t₁ : ℝ}
   (G : (OrientedThreeStage.ofSmoothOrientation M o).IncomingSlab t₀ t₁)
 
-local notation "U₀" => DifferentialGeometry.PDE.RicciFlow.terminalRegularRegion (M := M) (I := ThreeModel)
+local notation "U₀" => DifferentialGeometry.RicciFlow.terminalRegularRegion (M := M) (I := ThreeModel)
   (SolutionFamily.metric (SolutionOn.base (OrientedThreeStage.IncomingSlab.flow G))) t₀ t₁
 local notation "Uc" => (TopologicalSpace.Opens.mk
   (fun x : M => OrientedThreeStage.IncomingSlab.terminalRegularRegion G x)
   (OrientedThreeStage.IncomingSlab.terminalRegularRegion_isOpen G) : TopologicalSpace.Opens M)
 variable (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-  (DifferentialGeometry.PDE.RicciFlow.terminalRegularRegion (M := M) (I := ThreeModel) G.flow.base.metric t₀ t₁))
+  (DifferentialGeometry.RicciFlow.terminalRegularRegion (M := M) (I := ThreeModel) G.flow.base.metric t₀ t₁))
 
 include hs in
 omit [Nonempty M] in
@@ -133,4 +132,4 @@ theorem exists_metricCutCapEvent_boundaryFrameReversing_of_metricCutCapEventOn :
   exact ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hD, hN, htrace, hG,
     (terminalLimitMetric_metric_heq hG hL).trans hMetric, hOutput, hOld, hEboundary⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

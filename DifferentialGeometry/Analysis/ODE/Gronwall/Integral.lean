@@ -45,7 +45,6 @@ private lemma primitive_hasDerivAt {f₀ : ℝ → ℝ} (hf₀ : Continuous f₀
     hf₀.stronglyMeasurable.stronglyMeasurableAtFilter
     hf₀.continuousAt
 
-
 theorem gronwall_integral_le
     {T A K : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
     {f : ℝ → ℝ} (hf_cont : ContinuousOn f (Set.Icc 0 T))
@@ -90,7 +89,6 @@ theorem gronwall_integral_le
   have hsim : gronwallBound A K 0 (t - 0) = A * Real.exp (K * t) := by
     rw [gronwallBound_ε0, sub_zero]
   linarith [hgt, hfg_t, hsim.le, hsim.ge]
-
 
 theorem integral_gronwall_le_affine
     {T A B K : ℝ} (hT : 0 ≤ T) (hB : 0 ≤ B) (hK : 0 ≤ K)

@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
 
-/-!
-# B4 on the packet returned by the requested T3 (lane BCUSP-1, G3 consumer)
-
-`lc88_cusp_taylor_req_BCUSP1`: on the tail of `lc88_boundary_collapse_packet_req_BCUSP1`, the SAME
-packet `P` and scale `ρ`:
-* the cusp norm error at the requested precision on the whole band `2 ≤ z ≤ 98`:
-  `|dη_i| ≤ 1 + 2(εN + β∂²/1000)` (`BoundaryCollarPacket.cusp_norm_hessian_BCUSP1` with
-  `εB ≤ εN` and `δ_n ≤ β∂²/1000`);
-* for every late length bound `H` passing the arithmetic test (`ρ < H⁻¹` on `z ≤ 96` by the late
-  certificate), every reference scale `R_a = ρ(e_i p_a)` (`z(p_a) ≤ 96`) and every geodesic segment of
-  `g`-speed `≤ R_a` and reference length `ℓ ≤ H` starting at a collar point of height in `[19, 91]`
-  (BCG01.b's band): the segment stays in the band `2 ≤ z ≤ 98` and the Taylor error of
-  `U = (η_i − a)/R_a` is `≤ R_a ℓ` (BCG02.b; `BoundaryCollarPacket.cusp_taylor_BCUSP1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,7 +22,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Consumer: B4 on the returned height.** -/
 theorem lc88_cusp_taylor_req_BCUSP1
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :

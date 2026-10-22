@@ -3,30 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresho
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 
-/-!
-# The complete slim bracket of LPA04/LPA06 on the reordered tail (oriented, three-dimensional)
-
-Blueprint `master207A.tex`, LPA04 step 5 (A:30498–30507: "choose `β₁` smaller than … LFR20's slim
-threshold for these same data") and the slim conclusion "LFR20 with `r = 1`, `v = v_*` and
-`A = 𝒜`" (A:30531–30532); LPA06's slim packets (A:30586–30616).
-
-`eventually_simultaneous_slim_packets_with_models_reordered`: the statement of
-`eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered` for closed ORIENTED
-three-manifolds modelled on `ℝ³` (orientation `o i` of every `X i`, standing data with `K ≥ 5`), in
-which every slim chart `c` at every slim centre `j ∈ Js` in addition
-* extends to an LC85 `SlimPacket` (`P.toSlimChart = c`: the entire zero fibre is connected and
-  homeomorphic to `S²` or `T²`; LFR20 item 2), and
-* carries an LFR20 item 3 / LC81 product model (`Nonempty (SlimProductModel c K)`).
-
-LFR20's thresholds (`exists_slimPacket_threshold`, `slimChart_model_embedding_threshold`, F7-LFR20b)
-are taken at `Δ, σs, K`, `r = 1`, `v = v_* = w'/(24 ∫₀¹ sinh²)`, `A(R) = 2^{K+2} A'(2R + 2, w')`,
-`w' = w/(2(1 + 2Λ⁻¹)³)`. This is possible because the chain is in the blueprint order: `w` (hence
-`v_*`, `𝒜`) is fixed BEFORE `b₀` and the tolerances `β`. On the tail, the threshold hypotheses at
-`j` (volume of `B(j, 1)`, derivative bounds on `B(j, R)` for `R < β₁⁻¹`, `sec ≥ -β₁²` on
-`B(j, β₁⁻¹)`, all for the normalized metric `ρ(j)⁻² g`) are LPA01's analytic data at `j`, which
-the reordered tail carries at every point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +13,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -56,12 +32,9 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- `finrank ℝ ℝ³ ≠ 0`, for the chain theorems' `NeZero` argument. -/
 local instance nezero_finrank_euclideanThree_F8LPA3 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **The complete slim bracket (fibre type and product model at every slim centre) on the
-reordered tail.** See the module docstring. -/
 theorem eventually_simultaneous_slim_packets_with_models_reordered
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -262,7 +235,6 @@ theorem eventually_simultaneous_slim_packets_with_models_reordered
   cases hsplit_rest1
   rename_i hw₀ h
   refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hbb₁ hsource => ?_⟩
-  -- LPA01's `v_*` and `𝒜` for this `w` (A:30301–30306), fixed BEFORE `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
     linarith only [h]

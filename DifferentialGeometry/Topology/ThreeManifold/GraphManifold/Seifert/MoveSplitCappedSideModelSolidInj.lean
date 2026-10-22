@@ -1,24 +1,10 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidLocal
-
-/-!
-# The capped solid torus of one side: injectivity and the two sides
-
-Lane N2f, side model, step 5 (injectivity). Two lifted points of the two sides with the same image
-have the same level unless both lie on the boundary circle `‖ζ‖ = 3` (`liftMap_cross`): equal
-interior points of the cut carrier have equal host or solid coordinates, and boundary points are
-the seam torus of `V` or the port tori. A fake point of side `t` reads the cap of side `t` or the
-tube at a level `sgnR(t) · r` with `1 < r ≤ 2` (`fakeMap_cases`), while a real point is a core
-point off the boundary spheres at a level with `sgnR(t) · level > 2`. Hence `solMap` is injective
-on the closed model solid torus (`solMap_injOn`), and the two sides meet only at boundary points of
-both model solid tori (`solMap_cross`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidLocal
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,7 +12,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -255,4 +241,4 @@ theorem solMap_cross (S : E.SideCap h hlin K false) (S' : E.SideCap h hlin K tru
       linarith
     · exact hb
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

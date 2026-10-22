@@ -1,28 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeChartSTR
-
-/-!
-# S-SOLIDTORUS2 (suffix `_STR`), G3 part 1: the planar factors of the ball ratio
-
-The rim face function must descend to the edge base (`CornerDescended74`): on a neighbourhood of
-the rim fibre the ball ratio must be a function of the edge coordinate `t`. With `u = Re q`,
-`r = ‖q‖` one has `4 t (1 - t) = λ₁ (κ - u)`, `λ₁ = 2r/((r - u)(r + κ))`
-(`four_t_STR`). The ball ratio is therefore replaced by `Λ (κ - u)`, `Λ = (1 - ρ) + ρ λ₁ > 0` with a
-smooth cutoff `ρ = η₁(u) η₂(‖q‖²)` equal to `1` near the rim fibres and supported where `r > u`
-(so `λ₁` is smooth there).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeChartSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-/-- `λ₁(q) = 2 r / ((r - u)(r + κ))`, `r = ‖q‖`, `u = Re q`. -/
 def lam1_STR (q : ℂ) : ℝ := 2 * ‖q‖ / ((‖q‖ - q.re) * (‖q‖ + kap_STR))
 
 theorem four_t_STR {q : ℂ} (hk : kap_STR < ‖q‖) (hre : q.re < ‖q‖) :
@@ -46,16 +33,10 @@ theorem four_t_STR {q : ℂ} (hk : kap_STR < ‖q‖) (hre : q.re < ‖q‖) :
   field_simp
   ring
 
-
-/-! ## The cutoff and the mixed positive factor `Λ` -/
-
-/-- Cutoff in `Re q`: `1` for `u ≤ κ + 1/50`, `0` for `u ≥ κ + 1/25`. -/
 def eta1_STR (u : ℝ) : ℝ := Real.smoothTransition ((kap_STR + 1 / 25 - u) / (1 / 50))
 
-/-- Cutoff in `‖q‖²`: `0` for `m ≤ 4/5`, `1` for `m ≥ 17/20`. -/
 def eta2_STR (m : ℝ) : ℝ := Real.smoothTransition ((m - 4 / 5) / (1 / 20))
 
-/-- The cutoff `ρ(q) = η₁(Re q) η₂(‖q‖²)`. -/
 def cut_STR (q : ℂ) : ℝ := eta1_STR q.re * eta2_STR (‖q‖ ^ 2)
 
 theorem cut_nonneg_STR (q : ℂ) : 0 ≤ cut_STR q :=
@@ -104,8 +85,6 @@ theorem contDiff_cut_STR : ContDiff ℝ ∞ cut_STR := by
       (((contDiff_const.sub hre).div_const (1 / 50)))).mul
     (Real.smoothTransition.contDiff.comp ((hn.sub contDiff_const).div_const (1 / 20)))
 
-
-/-- The positive factor `Λ = (1 - ρ) + ρ λ₁`. -/
 def lamMix_STR (q : ℂ) : ℝ := (1 - cut_STR q) + cut_STR q * lam1_STR q
 
 theorem support_lt_STR {q : ℂ} (h : cut_STR q ≠ 0) : q.re < ‖q‖ ∧ kap_STR < ‖q‖ := by
@@ -191,4 +170,4 @@ theorem contDiff_lamMix_STR : ContDiff ℝ ∞ lamMix_STR := by
       ring
     exact contDiffAt_const.congr_of_eventuallyEq hev
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

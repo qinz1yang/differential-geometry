@@ -82,7 +82,6 @@ private theorem continuousOn_fderiv_jointly_local
     exact hcomp.congr (fun q _hq => rfl)
   exact hG
 
-
 omit [FiniteDimensional ℝ E] in
 omit [CompleteSpace E] in
 private theorem IsLocalFlow.continuousOn_fderiv_along_orbit_local
@@ -184,7 +183,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   [FiniteDimensional ℝ E]
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-
 omit [CompleteSpace E] [FiniteDimensional ℝ E] in
 private theorem contDiffOn_timePieceFn_local
     {k : ℕ∞} {U : Set (E × ℝ)} {Ω : Set (ℝ × E)}
@@ -205,7 +203,6 @@ private theorem contDiffOn_timePieceFn_local
     simp [timePieceFn, S, ContinuousLinearMap.smulRightL]
   rw [heq]
   exact horbit.continuousLinearMap_comp S
-
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] in
 private theorem contDiffOn_flow_succ_of_spatial_smooth_local

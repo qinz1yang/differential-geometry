@@ -31,7 +31,6 @@ theorem normalVelocityErrorDensity_comp
       normalVelocityErrorDensity (G, X, A, V) := by
   simp only [normalVelocityErrorDensity, hG, ← L.map_smul, ← L.map_sub]
 
-
 theorem normalVelocityErrorDensity_continuousAt
     (q : (E →L[ℝ] E →L[ℝ] ℝ) × E × E × E)
     (hσ : q.1 q.2.1 q.2.1 ≠ 0) :

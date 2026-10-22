@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainE
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreZeroFixBGR
 
-/-!
-# BCG04 / BCG05 / BCG06: the final rows on a NON-EMPTY enhanced boundary chain (S-BCG-ROWS2 G24')
-
-The rows BCG04 (global physical boundary-block isolation), BCG05 (exact boundary marker) and BCG06
-(the actual adjusted torus collar and its internal frontier) hold on EVERY enhanced chain
-`C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj` (B-BCG-ROWS G6–G17; the register block
-`C.std` and the CHOICE validity are stored in `C`).  The only missing input of each row is therefore
-the existence of such a chain (BAUG-D's production A2 v3, S-BAUG-D2 G18).  This module packages
-each row as `Nonempty chain → ∃ C, <row clauses on C>`, so that G18's output instantiates it:
-`obtain ⟨DP, C, -⟩ := (production A2 v3 …); exact bcg04_row_of_chain_BGR ⟨C⟩ hrd hprem`.
-
-* **`bcg04_row_of_chain_BGR`**: E1 (isolation `ρ > 20r_∂ ⟹ J_b g_k = J_b F_∂ = 0`, whole-block
-  error `< ε_∂ = 20 c₃ r_∂` for every intermediate map and along the segment `[F_∂, E]`), E1' (the
-  two scalar components) and E2 (`|d(u_b − η_b)| ≤ c₃|·|_g` on the tight band);
-* **`bcg05_row_of_chain_BGR`**: marker exactly `1` on `Safe_b` for EVERY intermediate map, locally
-  constant `1` on `32 < η_b < 78`, vanishing marker differential on the interior of `Safe_b`;
-* **`bcg06_row_of_chain_BGR`**: the STRONG component exit (every `C_b`: whole inner collar, labelled
-  `T² × [0, 1]`, `∂C_b = ∂_bW ⊔ H_b`, `frontier C_b = H_b`, front in `39.99 < η_b < 40.01`,
-  `v_b = 1`, `d(u_b − 40) ≠ 0`, strict-marker equivalence) with the two-branch geometric output,
-  the direct separated spec E4b (pairwise disjoint cores, disjoint from the selected zero balls)
-  the disjointness of every `C_b` from every ACTUAL zero domain of ZSP02, and (review 76 D76-3 M4)
-  the jointly smooth all-level collar isotopy of every component, which fixes every original
-  selected zero ball pointwise.
-
-NOT in these rows: the ambient smooth embedding E4c (review 76 D76-3; lane O-CROSS).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -63,9 +36,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
-/-- **BCG04 on a non-empty enhanced chain** (E1 ∧ E1' ∧ E2). Premises: the `r_∂` member premise
-`hprem` only (the register block and `c₃` are stored in the chain). -/
 theorem bcg04_row_of_chain_BGR
     (h : Nonempty (BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2) :
@@ -96,9 +66,6 @@ theorem bcg04_row_of_chain_BGR
   exact ⟨C, C.bcg04_on_boundary_chain_BGR hrd hprem, C.bcg04_scalar_on_boundary_chain_BGR hrd hprem,
     C.bcg04_derivative_on_boundary_chain_BGR⟩
 
-/-- **BCG05 on a non-empty enhanced chain**: the boundary marker of every intermediate map is
-exactly `1` on `Safe_b`, locally constant `1` on the open band `32 < η_b < 78`, and has vanishing
-differential on the interior of `Safe_b`. Premises: the `r_∂` block and `θ < 1/100`. -/
 theorem bcg05_row_of_chain_BGR
     (h : Nonempty (BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000)
@@ -121,12 +88,6 @@ theorem bcg05_row_of_chain_BGR
   exact ⟨C, (C.bcg05_row_BGR hθ hrd hrd4 hprem).1, (C.bcg05_row_BGR hθ hrd hrd4 hprem).2,
     (C.bcg05_on_boundary_chain_BGR hrd hrd4 hprem hθ).2⟩
 
-/-- **BCG06 on a non-empty enhanced chain**: the STRONG component exit and the two-branch output,
-the direct separated spec E4b, the disjointness of every `C_b` from every actual zero domain of
-ZSP02, and (D76-3 M4) a jointly smooth isotopy of `W` (the identity at time `0`, carrying the
-inner sublevel `{level ≤ 40}` onto `C_b` at time `1`) fixing every original selected zero ball
-pointwise. Premises: the `r_∂` block and `θ < 1/100` (`c₃ = c 2 < 10⁻⁵` is the CHOICE validity
-stored in the chain, N76-4). -/
 theorem bcg06_row_of_chain_BGR
     (h : Nonempty (BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

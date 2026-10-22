@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
 import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Recurrence
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -8,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -1358,4 +1359,4 @@ theorem exists_iterated_covariant_derivative_comparison_bound_of_unit_metric_der
     C0 1 eps zero_le_one heps0 heps1 hGinv p ?_
   simpa only [one_mul] using hgK
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

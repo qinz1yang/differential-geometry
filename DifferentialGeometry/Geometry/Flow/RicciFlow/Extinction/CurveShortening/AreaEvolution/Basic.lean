@@ -16,7 +16,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 private theorem integral_slope_ge {g : ℝ → ℝ} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
@@ -345,7 +345,6 @@ private theorem le_of_dini_off_finset : ∀ (n : ℕ) (a b : ℝ) (C : ℝ → �
           (fun hxE' => hxE (Finset.mem_filter.mpr ⟨hxE', hx⟩)))
       linarith
 
-
 private theorem exists_integral_ratio_bounds {rho : ℝ → ℝ} {a b t : ℝ}
     (hrho : ContinuousOn rho (Icc a b)) (ht : t ∈ Ico a b) {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
@@ -485,7 +484,6 @@ private theorem exists_exp_integral_slope_bound {rho : ℝ → ℝ} {a b t : ℝ
     _ ≤ η / 2 + η / 2 := add_le_add hfirst hsecond
     _ = η := by ring
 
-
 private theorem exists_exp_integral_product_slope_bound {rho F : ℝ → ℝ} {a b t : ℝ}
     (hrho : ContinuousOn rho (Icc a b)) (hF : ContinuousOn F (Icc a b))
     (ht : t ∈ Ico a b) {ε : ℝ} (hε : 0 < ε) :
@@ -547,7 +545,6 @@ private theorem exists_exp_integral_product_slope_bound {rho F : ℝ → ℝ} {a
   have hthis := mul_le_mul_of_nonneg_left hb' (le_of_lt (inv_pos.mpr hh0))
   have hcalc : h⁻¹ * (ε * h) = ε := by field_simp
   linarith [hthis, hcalc.le, hcalc.ge]
-
 
 private theorem neg_mul_le_abs_mul (x y : ℝ) : -x * y ≤ |x| * |y| := by
   calc -x * y = -(x * y) := by ring
@@ -655,7 +652,6 @@ private theorem exists_slope_le_of_exp_integral_comparison {A rho F : ℝ → �
   have h1 := hsplit.le
   linarith [h1, hle, hPle, htail, hnum1, hnum2]
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -737,7 +733,6 @@ theorem areaError_eq_zero (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I
 
 end CurveMap
 
-
 def loopFamilyLeastArea (g : ℝ → SmoothRiemannianMetric I M)
     (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) : ℝ :=
   sInf (Width.competitorAreas (g t) (γ t))
@@ -750,7 +745,6 @@ theorem loopFamilyLeastArea_eq (g : ℝ → SmoothRiemannianMetric I M)
     (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) (hctr : IsContractibleLoop (γ t))
     (hlip : Width.IsLipschitzLoop (g t) (γ t)) :
     loopFamilyLeastArea g γ t = Width.leastArea (g t) (γ t) hctr hlip := rfl
-
 
 def regularLoopSlice (γ : ℝ → ContinuousFreeLoop M) {J : Set ℝ}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
@@ -794,10 +788,8 @@ variable {D : RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
 
-
 def scalarMinimum (G : SolutionFamily (I := I) (M := M)) (t : ℝ) : ℝ :=
   sInf (Set.range (G.scalar t))
-
 
 def areaIntegratingFactor (G : SolutionFamily (I := I) (M := M)) (s v : ℝ) : ℝ :=
   Real.exp ((1 / 2 : ℝ) * ∫ w in s..v, scalarMinimum G w)
@@ -890,7 +882,6 @@ theorem rfs_csf_area_error (B : RicciBackground (I := I) (M := M) D a b)
         mul_one, sub_self]
     simp [CurveMap.areaError, CurveMap.integral, CurveMap.normSq, hW]
 
-
 omit [CompleteSpace E] hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
 theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -941,7 +932,6 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
   simpa only [CurveMap.areaError, CurveMap.integral] using
     continuousOn_intervalIntegral_of_continuousOn_rectangle hab.le hrect
 
-
 omit hBoundary hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_slope_le_of_window_comparison (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M)
@@ -970,7 +960,6 @@ theorem rfs_csf_slope_le_of_window_comparison (B : RicciBackground (I := I) (M :
       = -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
         (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by ring
   exact (hδ h hh hb).trans_eq h2
-
 
 omit hBoundary hT2 hCompact hNonempty in
 theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s ≤ t)
@@ -1172,7 +1161,6 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_slope
   rw [hrho'] at hmain
   simpa only [areaIntegratingFactor, intervalIntegral.integral_const_mul] using hmain
 
-
 omit hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_window
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1209,7 +1197,4 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_window
   · intro s hs u hu
     exact hwindow s hs u hu
 
-
-
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -25,24 +25,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualStageSmallMarkers (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualStageSmallMarkers.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -75,8 +64,6 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- (AS) at a positive retained cutoff from slow variation alone:
-`3ρ(c_a)/4 ≤ ρ(p) ≤ 5ρ(c_a)/4`. -/
 theorem cgpMarkerCutoff_scale_lip_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : CGPMarkerIndex_BAUGP L) (p : X)
     (hp : cgpMarkerCutoff_BAUGP L a p ≠ 0) :
@@ -109,9 +96,6 @@ theorem cgpMarkerCutoff_scale_lip_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   · linarith only [habs.1]
   · linarith only [habs.2]
 
-/-- **Two preimages of a core cloud point** (CFS26): for every selection over `S̃_st`, every
-preimage `q` of `x ∈ S_st` has `(3/5)ρ(q) ≤ ρ(sel x)` (stage `0`: equality, from FC04's exact
-radius; stages `1, 2`: CFS07 at distance zero). -/
 theorem gafCloud_preimage_ratio_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) → X)
@@ -163,6 +147,5 @@ theorem gafCloud_preimage_ratio_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
           show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) (sel x) = x from hsx, dist_self,
           zero_mul])
     exact hmc.1
-
 
 end DifferentialGeometry.Geometry.Collapse

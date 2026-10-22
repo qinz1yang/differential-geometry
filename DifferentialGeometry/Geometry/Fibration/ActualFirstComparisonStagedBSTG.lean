@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 import DifferentialGeometry.Geometry.Collapse.ShortBufferSupplierBSTG
 
-/-!
-# TCP01's whole-support count on the staged final family (lane BSTG, consumer of PR13)
-
-Binding consumer of the Δ-stage short-buffer supplier `ShortBufferSupplierBSTG`: lane C14-STG's
-`exists_c14d_staged_assignment_STG` produces, for every STG request record, ONE admissible prefix
-`P` and, on every standing sequence, late members `LocalChartPacketsC14D` at `P`'s parameters with
-`Lmax = c14Lmax Rq P V`. At that prefix the PR13 short buffer (`1200 ≤ Δ`, the finite maximum of
-the fixed short windows of TCP01–TCP04, FC22, LFR35–LFR38) and the whole numeric block of the
-accepted TCP rows hold (`C14PreFinal.tcp_row_numerics_BSTG`), so the accepted row `tcp01_row`
-fires on the produced family itself:
-
-* `exists_c14d_staged_tcp01_count_BSTG`: at every circle centre `x` of every late member, the
-  whole closed-support comparison list (circle, slim, edge charts whose closed support meets
-  `D_x = B(x, 10ρ(x))`, and the meeting zero list) has at most `fc07ActiveBound` entries, and the
-  meeting zero list has at most one entry (kept as its own clause, review 57 §6.3).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis
@@ -34,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The model metrics of `LocalChartPacketsC14D`, as a named local instance. -/
 local instance instMetricNC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -44,7 +26,6 @@ local instance instMetricNC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 
       e T V vs ζ Λz) (a : X) : MetricSpace (L.N a) :=
   L.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14D`, as a named local instance. -/
 local instance instChartedNC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -54,7 +35,6 @@ local instance instChartedNC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3
       e T V vs ζ Λz) (a : X) : ChartedSpace E3 (L.N a) :=
   L.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14D`, as a named local instance. -/
 local instance instMetricCC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -64,12 +44,6 @@ local instance instMetricCC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 
       e T V vs ζ Λz) (a : X) : MetricSpace (L.C a) :=
   L.instMetricC a
 
-/-- **TCP01's whole-support count on the staged final family** (consumer of the PR13 short
-buffer): for every STG request record, the staged assignment's ONE prefix meets the short-buffer
-request, and on every standing sequence every late member `L : LocalChartPacketsC14D` at the
-prefix's parameters satisfies, at every circle centre `x`, TCP01's count `≤ fc07ActiveBound` of
-the circle, slim, edge and zero charts whose closed support meets `B(x, 10ρ(x))`, and its
-"at most one meeting zero" clause. -/
 theorem exists_c14d_staged_tcp01_count_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
     (Rq : C14StagedRequestsSTG) :

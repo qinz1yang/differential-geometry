@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.NormalBall
 
-/-!
-# Uniform normal charts of a finite-regularity metric (CM1.d)
-
-On a compact set `K` there is a uniform radius `ρ > 0` such that for every `x ∈ K`, `exp_x` is a
-`C^r` chart from the `g_x`-ball of radius `ρ` onto the metric ball `ball x ρ`, with
-`dist x (exp_x v) = |v|_{g_x}` (`exists_uniform_normal_charts`). Assembly of the uniform local
-inverses (`exists_nhds_expMap_partialHomeomorph`) and the normal-ball theorem
-(`expChart_target_eq_ball_and_dist_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   {r : ℕ∞} (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- **CM1.d** Uniform normal charts on a compact set, with the Gauss-lemma distance identity. -/
 theorem exists_uniform_normal_charts (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {K : Set M} (hK : IsCompact K) :
@@ -41,7 +30,6 @@ theorem exists_uniform_normal_charts (hr : 2 ≤ r)
       ∀ v ∈ e.source, dist x (e v) = Real.sqrt (g.inner x v v) := by
   have hr1 : 1 ≤ r := le_trans (by norm_num) hr
   choose W hW δ hδ hprop using fun x₀ : M => g.exists_nhds_expMap_partialHomeomorph hr1 x₀
-  -- the conclusion for a given radius, at a point of some `W x₀`
   have hgood : ∀ x₀ x : M, x ∈ W x₀ → ∀ ρ : ℝ, 0 < ρ → ρ ≤ δ x₀ →
       ∃ e : OpenPartialHomeomorph E M,
         e.source = {v : E | g.inner x v v < ρ ^ 2} ∧ e.target = ball x ρ ∧

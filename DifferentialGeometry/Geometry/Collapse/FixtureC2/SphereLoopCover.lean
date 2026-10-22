@@ -5,21 +5,6 @@ import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Geometry.Comparison.ParallelLines
 import DifferentialGeometry.Geometry.Metric.Product.Completeness
 
-/-!
-# The sphere loop `S² × S¹_ℓ` and its exact distance on short arcs (S-FIXTURE-C2, K2, file 1)
-
-`SphereLoop_FXC2 = S² × AddCircle 1` with the product metric `loopMetric_FXC2 ℓ`
-(round unit sphere times the circle of length `ℓ`), as a quotient of the round cylinder
-`sphereCylinder = S² × ℝ` by the covering `loopCover_FXC2 ℓ (z, t) = (z, t / ℓ mod 1)`.
-
-* `loopCover_isLocalDiffeomorph_FXC2`, `loopCover_inner_FXC2`, `loopCover_isCoveringMap_FXC2`:
-  the covering is a local isometry onto the closed manifold (`isCoveringMap_of_isLocalIsometry`);
-* `cyl_sq_dist_FXC2`: Pythagoras on the cylinder (Toponogov calibrated lines, as in
-  `EdgeCapSplitting`): `d((z,s),(z',t))² = (s-t)² + d_{S²}(z,z')²`;
-* `loopDist_eq_cyl_of_close_FXC2`: for lifts with `|s - t| ≤ ℓ/2` the loop distance equals the
-  cylinder distance (path lifting lower bound, `le_edistOf_of_coveringMap_localPullMetric`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
@@ -165,7 +150,6 @@ theorem loopCover_isCoveringMap_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ) :
 open private slimSphereLine_isometry
   from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 
-/-- The intrinsic distance of the round unit sphere. -/
 def sphereDist_FXC2 (s s' : S2) : ℝ :=
   (riemannianEDistOf (gS2) s s').toReal
 
@@ -267,7 +251,6 @@ theorem loopCover_eq_iff_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) {x y : sphereCylinder
     rw [h]
     field_simp
 
-/-- The intrinsic distance of the loop metric. -/
 def loopDist_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ) (a b : SphereLoop_FXC2) : ℝ :=
   (riemannianEDistOf (loopMetric_FXC2 ℓ hℓ) a b).toReal
 

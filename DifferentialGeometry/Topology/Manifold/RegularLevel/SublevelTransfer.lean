@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
 
-/-!
-# Diffeomorphisms of regular sublevels induced by ambient maps
-
-Two regular sublevels `{f₁ ≤ a₁} ⊆ M₁` and `{f₂ ≤ a₂} ⊆ M₂` carry the manifold-with-boundary
-structure `sublevelChartedSpace` (models over `MorseModel (m + 1)`). A map into such a sublevel
-is smooth exactly when its composite with the inclusion is smooth (`contMDiff_sublevel_iff`).
-Hence ambient maps `ψ`, `φ`, smooth on open neighbourhoods of the two sublevels and mutually
-inverse between them, restrict to a diffeomorphism of the sublevels
-(`exists_sublevel_diffeomorph_of_contMDiffOn`). No smoothness up to the boundary has to be checked
-by hand, and the structure does not depend on anything but the ambient smooth maps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +9,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold.RegularLevel
 
-/-- **Ambient maps restrict to a diffeomorphism of regular sublevels.** If `ψ : M₁ → M₂` and
-`φ : M₂ → M₁` are smooth on open sets containing `{f₁ ≤ a₁}` and `{f₂ ≤ a₂}`, map these sublevels
-into each other and are mutually inverse on them, then `x ↦ ψ x` is a diffeomorphism of the two
-sublevels with their regular-sublevel structures. -/
 theorem exists_sublevel_diffeomorph_of_contMDiffOn {m : ℕ}
     {H₁ H₂ M₁ M₂ : Type*} [TopologicalSpace H₁] [TopologicalSpace H₂]
     [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [TopologicalSpace M₂] [ChartedSpace H₂ M₂]

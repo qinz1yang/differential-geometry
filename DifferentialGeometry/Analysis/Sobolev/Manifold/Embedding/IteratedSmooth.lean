@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

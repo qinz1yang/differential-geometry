@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 import Mathlib.Analysis.Calculus.TangentCone.Real
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -33,9 +31,6 @@ private theorem fderiv_conformalPairing_within
   rw [hd, (ha.hasFDerivAt.mul_const (inner ℝ w x)).fderiv]
   simp [mul_comm]
 
-
-
-
 theorem diskMapCovariantPartial_inner_conformal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s K : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -55,8 +50,6 @@ theorem diskMapCovariantPartial_inner_conformal
   rw [diskMapCovariantPartial_symm g hs hU hz x v,
     diskMapCovariantPartial_symm g hs hU hz x w] at hx
   linarith
-
-
 
 theorem diskMapCovariantPartial_inner_conformal_closedDisk
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

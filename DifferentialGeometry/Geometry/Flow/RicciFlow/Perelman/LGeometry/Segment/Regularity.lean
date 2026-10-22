@@ -6,7 +6,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Geometry.Curvature
 
@@ -72,4 +72,4 @@ theorem isFiniteActionLCurve.piecewise_Iic
     · rw [Set.piecewise_eq_of_notMem (Set.Iic b) gamma eta hleft]
       exact hetaΩ s ⟨le_of_not_ge hleft, hs.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

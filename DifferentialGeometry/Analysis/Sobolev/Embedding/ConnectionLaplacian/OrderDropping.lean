@@ -20,10 +20,10 @@ import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartT
 import DifferentialGeometry.Tensor.RSTensor.Defs
 import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.CenteredFrameInverseGramExpansion
 import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.ComponentL2Bound
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev
@@ -2053,7 +2053,6 @@ variable
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 open DifferentialGeometry.Tensor0SBundle
-
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 

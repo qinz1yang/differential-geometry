@@ -4,16 +4,6 @@ import Mathlib.Algebra.Order.Chebyshev
 
 set_option autoImplicit false
 
-/-!
-# Euclidean anchor alignment (FC20) and raw factor alignment (FC21)
-
-Blueprint 207B, `lem:fibration-euclidean-alignment` (FC20, B:1397) and
-`lem:fibration-raw-alignment` (FC21, B:1425).  A map of a Euclidean ball of radius `2a` fixing
-zero with additive distortion `δ ≤ a/(20n)` is uniformly `24nδ`-close to ONE orthogonal map on
-the ball of radius `a`.  The orthogonal map is the polar factor of the anchor matrix
-`V eᵢ = f(a eᵢ)/a`, built from the eigenbasis of `V*V`.
--/
-
 open scoped InnerProductSpace RealInnerProductSpace
 open Finset Module
 
@@ -30,7 +20,6 @@ private theorem abs_sq_sub_sq_le {A B δ : ℝ} (hB : 0 ≤ B) (h : |A - B| ≤ 
   rw [h1, abs_mul]
   exact mul_le_mul h hAB (abs_nonneg _) ((abs_nonneg _).trans h)
 
-/-- Polarization error of a map with additive distortion `δ` fixing the origin. -/
 theorem abs_inner_map_sub_inner_le (f : E → E) {D : Set E} {δ : ℝ} (h0 : f 0 = 0)
     (hD0 : (0 : E) ∈ D) (hdist : ∀ v ∈ D, ∀ w ∈ D, |‖f v - f w‖ - ‖v - w‖| ≤ δ)
     {v w : E} (hv : v ∈ D) (hw : w ∈ D) :
@@ -49,14 +38,12 @@ theorem abs_inner_map_sub_inner_le (f : E → E) {D : Set E} {δ : ℝ} (h0 : f 
   rw [abs_le] at e1 e2 e3 ⊢
   constructor <;> nlinarith [e1.1, e1.2, e2.1, e2.2, e3.1, e3.2]
 
-/-- The squared norm in an orthonormal basis. -/
 private theorem norm_sq_eq_sum_inner_sq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (x : E) : ‖x‖ ^ 2 = ∑ i, ⟪b i, x⟫ ^ 2 := by
   rw [← real_inner_self_eq_norm_sq, ← b.sum_inner_mul_inner x x]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [real_inner_comm x (b i)]; ring
 
-/-- Coordinatewise domination by two vectors gives the corresponding norm bound. -/
 private theorem norm_le_of_inner_le {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     {q x y : E} {C D : ℝ} (hC : 0 ≤ C) (hD : 0 ≤ D)
     (h : ∀ j, |⟪b j, q⟫| ≤ C * |⟪b j, x⟫| + D * |⟪b j, y⟫|) :
@@ -100,9 +87,6 @@ private theorem inner_sum_smul_sum_smul {ι : Type*} [Fintype ι] (s : ι → �
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [real_inner_smul_left, real_inner_smul_right]; ring
 
-/-- **FC20** (Euclidean anchor alignment), on any finite-dimensional real inner-product space of
-dimension `n`: a map of the ball of radius `2a` fixing zero with additive distortion
-`δ ≤ a/(20n)` is `24nδ`-close to one linear isometry on the ball of radius `a`. -/
 theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a δ : ℝ}
     (ha : 0 < a) (hδ : 0 ≤ δ) (hδa : 20 * (finrank ℝ E : ℝ) * δ ≤ a) (f : E → E) (h0 : f 0 = 0)
     (hdist : ∀ v w, ‖v‖ < 2 * a → ‖w‖ < 2 * a → |‖f v - f w‖ - ‖v - w‖| ≤ δ) :
@@ -124,7 +108,6 @@ theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a
   have hbD : ∀ i, a • b i ∈ D := fun i => by
     simp only [hD, Set.mem_ofPred_eq, hnb]; linarith
   let c : Fin n → E := fun i => a⁻¹ • f (a • b i)
-  -- Gram estimate
   have hgram : ∀ i j, |⟪c i, c j⟫ - ⟪b i, b j⟫| ≤ 5 * δ / a := by
     intro i j
     have key := hpol (hbD i) (hbD j)
@@ -150,13 +133,11 @@ theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a
           calc a⁻¹ * a⁻¹ * (4 * a * δ + 3 / 2 * δ ^ 2) ≤ a⁻¹ * a⁻¹ * (5 * a * δ) :=
                 mul_le_mul_of_nonneg_left hk (by positivity)
             _ = 5 * δ * a⁻¹ := by field_simp
-  -- the anchor map
   let V : E →L[ℝ] E := ∑ i, (innerSL ℝ (b i)).smulRight (c i)
   have hV : ∀ x, V x = ∑ i, ⟪b i, x⟫ • c i := fun x => by
     simp [V]
   have hVb : ∀ k, V (b k) = c k := fun k => by
     rw [hV]; simp [b.inner_eq_ite]
-  -- quadratic form estimate
   set η : ℝ := 5 * n * δ / a with hη_def
   have hη0 : 0 ≤ η := by positivity
   have hη : η ≤ 1 / 4 := by
@@ -194,7 +175,6 @@ theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a
           ring
       _ ≤ 5 * δ / a * (n * ‖x‖ ^ 2) := mul_le_mul_of_nonneg_left hsq (by positivity)
       _ = η * ‖x‖ ^ 2 := by rw [hη_def]; ring
-  -- spectral decomposition of `V* V`
   let VL : E →ₗ[ℝ] E := (V : E →ₗ[ℝ] E)
   let T : E →ₗ[ℝ] E := LinearMap.adjoint VL * VL
   have hT : T.IsSymmetric := LinearMap.isSymmetric_adjoint_mul_self VL
@@ -239,7 +219,6 @@ theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a
     calc |1 - Real.sqrt (lam j)| * (Real.sqrt (lam j))⁻¹ ≤ η * 2 :=
           mul_le_mul (h1.trans h2) hinv (by positivity) hη0
       _ = 2 * η := by ring
-  -- the polar factor
   let w : Fin n → E := fun j => sc j • V (u j)
   have hon : Orthonormal ℝ w := by
     rw [orthonormal_iff_ite]
@@ -267,7 +246,6 @@ theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a
   let z : E := LinearMap.adjoint VL y
   have hz_inner : ∀ x, ⟪z, x⟫ = ⟪y, V x⟫ := fun x => by
     simp only [z, LinearMap.adjoint_inner_left]; rfl
-  -- the anchor vector is close to `v`
   have hzv : ‖z - v‖ ≤ 6 * Real.sqrt n * δ := by
     have hcoord : ∀ i, |⟪b i, z - v⟫| ≤ 6 * δ := by
       intro i
@@ -297,7 +275,6 @@ theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a
             exact pow_le_pow_left₀ (abs_nonneg _) (hcoord i) 2
         _ = 6 ^ 2 * n * δ ^ 2 := by simp; ring
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp hsq
-  -- coordinates of `Q⁻¹ y - v` in the eigenbasis
   have hcoordQ : ∀ j, |⟪u j, Q.symm y - v⟫| ≤ 2 * |⟪u j, z - v⟫| + 2 * η * |⟪u j, v⟫| := by
     intro j
     have h1 : ⟪u j, Q.symm y⟫ = sc j * ⟪u j, z⟫ := by
@@ -328,7 +305,6 @@ theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a
     _ = 12 * Real.sqrt n * δ + 10 * n * δ := by rw [hη_def]; field_simp; ring
     _ ≤ 24 * n * δ := by nlinarith
 
-/-- **FC20** in the blueprint's coordinates `ℝⁿ`. -/
 theorem exists_linearIsometryEquiv_anchor_alignment_euclidean {n : ℕ} {a δ : ℝ} (ha : 0 < a)
     (hδ : 0 ≤ δ) (hδa : 20 * (n : ℝ) * δ ≤ a)
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) (h0 : f 0 = 0)
@@ -339,25 +315,9 @@ theorem exists_linearIsometryEquiv_anchor_alignment_euclidean {n : ℕ} {a δ : 
     (by rwa [finrank_euclideanSpace_fin]) f h0 hdist
   rwa [finrank_euclideanSpace_fin] at h
 
-/-- The verbatim blueprint form of FC20 (`n ≥ 1`, `δ ≤ a/(20n)`); the hypothesis `n ≥ 1` is
-unused by `exists_linearIsometryEquiv_anchor_alignment_euclidean`. -/
-example {n : ℕ} (hn : 1 ≤ n) {a δ : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ) (hδa : δ ≤ a / (20 * n))
-    (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) (h0 : f 0 = 0)
-    (hdist : ∀ v w, ‖v‖ < 2 * a → ‖w‖ < 2 * a → |‖f v - f w‖ - ‖v - w‖| ≤ δ) :
-    ∃ Q : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n),
-      ∀ v, ‖v‖ ≤ a → ‖f v - Q v‖ ≤ 24 * (n : ℝ) * δ := by
-  have hn' : (0 : ℝ) < 20 * n := by
-    have : (1 : ℝ) ≤ n := by exact_mod_cast hn
-    linarith
-  refine exists_linearIsometryEquiv_anchor_alignment_euclidean ha hδ ?_ f h0 hdist
-  rwa [le_div_iff₀ hn', mul_comm] at hδa
-
 variable {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- **FC21** (raw factor alignment): composing the raw coisometry `P` with the single orthogonal
-map of FC20 gives one coisometry `A = QP` and translation `b₀ = d - Qc` with value error
-`e_c + 24kδ` on the whole specified set. -/
 theorem exists_coisometry_raw_factor_alignment {X : Type*} (u : X → F) (Ψ : X → G)
     (P : F →L[ℝ] G) (hP : P.comp (ContinuousLinearMap.adjoint P) = ContinuousLinearMap.id ℝ G)
     (c d : G) {a δ ec : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ) (hδa : 20 * (finrank ℝ G : ℝ) * δ ≤ a)
@@ -385,7 +345,6 @@ theorem exists_coisometry_raw_factor_alignment {X : Type*} (u : X → F) (Ψ : X
     rw [hsplit]
     exact (norm_add_le _ _).trans (add_le_add (hraw x) (hQ _ (hball x)))
 
-/-- FC21 when the factor map does not fix zero: its value at zero is moved into `d` first. -/
 theorem exists_coisometry_raw_factor_alignment_of_offset {X : Type*} (u : X → F) (Ψ : X → G)
     (P : F →L[ℝ] G) (hP : P.comp (ContinuousLinearMap.adjoint P) = ContinuousLinearMap.id ℝ G)
     (c d : G) {a δ ec : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ) (hδa : 20 * (finrank ℝ G : ℝ) * δ ≤ a)

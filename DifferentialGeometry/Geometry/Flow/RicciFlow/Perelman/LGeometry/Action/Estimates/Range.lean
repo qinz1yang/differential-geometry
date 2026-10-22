@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -170,4 +170,4 @@ theorem riemannianEDistOf_lt_of_lRegularizedAction_le
   intro s hs
   exact hstrict s hs (fun q hq => hstay q ⟨hq.1, hq.2.trans hs.2⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

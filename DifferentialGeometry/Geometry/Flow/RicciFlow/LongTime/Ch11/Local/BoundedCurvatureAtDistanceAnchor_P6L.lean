@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAnchor
 
-/-!
-# `BCAD-Anchor:375` 的 trace-local 局部化（`_P6L`，O-CH11-P6ANCH G2）：P6 的 `hbcad`
-
-原 `ST/BoundedCurvatureAtDistanceAnchor.lean:375`
-`eventually_scalar_le_at_normalized_distance_of_anchor` 的论证 = 在更早时刻 `v = t + σ'/R` 的切片上做
-**rebase / cap-window 二分**（private `:26` `scalar_le_of_rebase_capWindow_dichotomy`：从 `z` 出发的
-极小化线段走到水平集 `{R = max(Rn, R z)}` 的点 `w`，`w` 是 cap-window 点则用标准解比较
-（`CapWindowSliceComparison` 的嵌入 + `StandardCloseComparison`），否则用 SLT:249 在 `(v, w)` 的
-有界曲率），
-其输入（SLT 与 cap-window 嵌入）由**全局** canonical neighborhood / noncollapsing 给出。本文件：
-* `scalar_le_of_rebase_capWindow_dichotomy_P6L`：`:26` 的**局部化**副本——`hB3e` / `hP1` 只对
-  `w ∈ B_g(z, D/√Rn)` 要求（证明里的 `w` 满足 `d(z, w) ≤ d(z, x) < D/√Rn`）；其余逐字。
-* **`ObservedHistory.hbcad_of_slice_dichotomy_P6L`**：P6ClosureP6D2 / 本车道 G5c 的 `hbcad`（K 层双 trace
-  形）⇐ **切片前提 `hslice`**：每个更早切片 `v = σ n + σ'/R n`、每个 base-ball 点 `x₁` 的 trace 点
-  `z = tr₁(v)`（`R(z) ≤ A·R n`），存在 cap-window 谓词 `CWP`，使 `B_v(z, Dd/√R n)` 内 (i) 非 CWP 高曲率点 `w`
-  有半径 `(2Dd√A + 1)/√R(w)` 的有界曲率（= SLT:249_P6L / 窗口版在 `(v, w)` 的结论），(ii) CWP 点有标准帽
-  嵌入（= `exists_capWindow_embedding_standard_close` 的结论）。标准解比较常数 `η₃ Cup Lc` 在序列前取
-  （`exists_scalar_metric_comparison_of_standard_close (1/2)`），`C = max A 1 · (QB + 2Cup + 1)`。
-`hslice` 的两条都是**切片局部**（无 trace）陈述；其生产 = 在 `K.eventPrefix j' v` 上跑 SLT（窗口版）
-+ cap-window 嵌入（records / slab 导数数据前提），需 Good 区覆盖 `B_v(z, ·)`（相对 `hdist` 带余量）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,13 +7,12 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
-/-- **`_P6L`（`:26` 局部化）**：rebase / cap-window 二分，`hB3e` / `hP1` 只要求在 `B_g(z, D/√Rn)` 内。 -/
 theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (CWP : M → Prop) (z : M)
@@ -182,9 +159,6 @@ theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpac
       _ ≤ A * (QB + 2 * Cup + 1) * Rn := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hcoeff hA0.le) hRn.le
 
-/-- **`_P6L`（P6 `hbcad` ⇐ 切片二分前提）**：标准解比较常数在前；`hslice`（每个更早切片、每个 trace 点
-`z` 附近的 SLT 型有界曲率 + cap-window 标准帽嵌入）⇒ K 层双 trace BCAD（P6ClosureP6D2 / G5c 的 `hbcad`
-逐字形）。 -/
 theorem ObservedHistory.hbcad_of_slice_dichotomy_P6L :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -261,4 +235,4 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_P6L :
   exact scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ (hR n) hA' hDd hQB hCup hLc
     (by linarith) (by linarith) hD₂ hB3e hP1 hP3 _ hA1' hD
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureCT.KleinCarrierExamples
 
-/-!
-# Two-sided distance formula of the edge carrier (lane O-FIXTURE-CT, kernel K-H)
-
-The collapsed picture of `S¹_a × K_{b,L}` is the flat annulus `S¹_a × [0, b/2]` with coordinates
-`δx = dist(x - x', aℤ)` and the strip coordinate `Y = dist(y, bℤ) ∈ [0, b/2]` (the two boundary
-circles `Y = 0`, `Y = b/2` are the reflection lines). The carrier distance differs from the
-collapsed one by at most the fibre:
-`√(δx² + (Y u - Y v)²) ≤ d(π u, π v) ≤ √(δx² + (Y u - Y v)² + (L/2)²)`.
-
-* `perDist_OFT c u = |u - c · round(u / c)|` (distance from `u` to `cℤ`): minimality, `≤ c/2`,
-  1-Lipschitz, invariance under `u ↦ ±u + n c`;
-* `collapsed_le_norm_sub_smul_OFT` and `le_dist_kleinPi_collapsed_OFT` (lower bound, over every
-  lift);
-* `exists_smul_norm_le_collapsed_OFT` and `dist_kleinPi_le_collapsed_OFT` (upper bound: a lift
-  matching the strip side, the `x`-period and the `t`-fibre up to `L/2`);
-* consumers: `abs_dist_kleinPi_sub_collapsed_le_OFT` (carrier distance within `L/2` of the
-  collapsed one), `abs_perDist_sub_le_dist_OFT` (the strip coordinate is 1-Lipschitz on the
-  carrier) and the closed example `kleinUnit_strip_dist_OFT` at `kleinUnit_OFT`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +16,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] kleinMS_OFT
 
-/-- The distance from `u` to the lattice `cℤ`. -/
 def perDist_OFT (c u : ℝ) : ℝ := |u - c * round (u / c)|
 
 theorem perDist_nonneg_OFT (c u : ℝ) : 0 ≤ perDist_OFT c u := abs_nonneg _
@@ -85,7 +64,6 @@ theorem perDist_lipschitz_OFT {c : ℝ} (hc : 0 < c) (u v : ℝ) :
   rw [abs_sub_le_iff]
   constructor <;> linarith only [h1, h2]
 
-/-- Invariance under `u ↦ s u + n c`, `s = ±1`. -/
 theorem perDist_shift_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s = 1)
     (hs' : s = 1 ∨ s = -1) (n : ℤ) : perDist_OFT c (s * u + (n : ℝ) * c) = perDist_OFT c u := by
   have hsabs : |s| = 1 := by rcases hs' with h | h <;> simp [h]
@@ -158,12 +136,10 @@ theorem kSign_cases_OFT (k : ℤ) : (kSign_OFT k : ℝ) = 1 ∨ (kSign_OFT k : �
     rw [kSign_OFT, h]
     norm_num
 
-/-- The squared norm of a vector of `ℝ³`. -/
 theorem norm_sq_three_OFT (w : E3) : ‖w‖ ^ 2 = w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
   simp only [Real.norm_eq_abs, sq_abs]
 
-/-- **Lower bound, every lift.** -/
 theorem collapsed_le_norm_sub_smul_OFT (P : KleinPeriods_OFT) (u v : E3) (g : KleinGroup_OFT P) :
     Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
       (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2) ≤ ‖u - g • v‖ := by
@@ -191,15 +167,12 @@ theorem collapsed_le_norm_sub_smul_OFT (P : KleinPeriods_OFT) (u v : E3) (g : Kl
   have hC : (0 : ℝ) ≤ (u 2 - (v 2 + (g.k : ℝ) * (P.L / 2))) ^ 2 := sq_nonneg _
   linarith only [s0, s1, hC]
 
-/-- **Lower bound of the carrier distance by the collapsed distance.** -/
 theorem le_dist_kleinPi_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
     Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
       (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2) ≤
       dist (kleinPi_OFT P u) (kleinPi_OFT P v) :=
   le_dist_kleinPi_OFT P u v _ (collapsed_le_norm_sub_smul_OFT P u v)
 
-/-- Matching the strip side: a sign `(-1)^{k₀}` (`k₀ ∈ {0, 1}`) and a shift `n` with
-`|u - ((-1)^{k₀} v + n c)| = |Y u - Y v|`. -/
 theorem exists_strip_match_OFT (c u v : ℝ) :
     ∃ k₀ : ℤ, (k₀ = 0 ∨ k₀ = 1) ∧ ∃ n : ℤ,
       |u - ((kSign_OFT k₀ : ℝ) * v + (n : ℝ) * c)| = |perDist_OFT c u - perDist_OFT c v| := by
@@ -228,7 +201,6 @@ theorem exists_strip_match_OFT (c u v : ℝ) :
     rw [show u - (1 * v + ((ru : ℝ) - rv) * c) = -(-(u - c * ru) - -(v - c * rv)) by ring,
       abs_neg]
 
-/-- **Upper bound, an explicit lift.** -/
 theorem exists_smul_norm_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
     ∃ g : KleinGroup_OFT P, ‖u - g • v‖ ≤ Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
       (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
@@ -266,15 +238,12 @@ theorem exists_smul_norm_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
     exact pow_le_pow_left₀ (abs_nonneg _) hj 2
   linarith only [s0, s1, s2]
 
-/-- **Upper bound of the carrier distance by the collapsed distance plus the fibre.** -/
 theorem dist_kleinPi_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
     dist (kleinPi_OFT P u) (kleinPi_OFT P v) ≤ Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
       (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
   obtain ⟨g, hg⟩ := exists_smul_norm_le_collapsed_OFT P u v
   exact (dist_kleinPi_le_smul_OFT P u v g).trans hg
 
-/-- **Consumer.** The fibre error is at most `L/2`: the carrier distance is within `L/2` of the
-collapsed distance. -/
 theorem abs_dist_kleinPi_sub_collapsed_le_OFT (P : KleinPeriods_OFT) (u v : E3) :
     |dist (kleinPi_OFT P u) (kleinPi_OFT P v) - Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
       (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2)| ≤ P.L / 2 := by
@@ -291,7 +260,6 @@ theorem abs_dist_kleinPi_sub_collapsed_le_OFT (P : KleinPeriods_OFT) (u v : E3) 
   rw [abs_le]
   constructor <;> linarith
 
-/-- **Consumer.** The strip coordinate `Y = dist(y, bℤ)` is 1-Lipschitz on the carrier. -/
 theorem abs_perDist_sub_le_dist_OFT (P : KleinPeriods_OFT) (u v : E3) :
     |perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)| ≤ dist (kleinPi_OFT P u) (kleinPi_OFT P v) := by
   refine le_trans ?_ (le_dist_kleinPi_collapsed_OFT P u v)
@@ -300,9 +268,6 @@ theorem abs_perDist_sub_le_dist_OFT (P : KleinPeriods_OFT) (u v : E3) :
   have hp : (0 : ℝ) ≤ perDist_OFT P.a (u 0 - v 0) ^ 2 := sq_nonneg _
   linarith only [hp]
 
-/-- **Closed example** on `S¹_1 × K_{1,1}`: the points `π(0, 0, 0)` (on a reflection line) and
-`π(0, 1/4, 0)` (strip coordinate `1/4`) are at distance at least `1/4` and at most
-`√(1/16 + 1/4)`. -/
 theorem kleinUnit_strip_dist_OFT :
     1 / 4 ≤ dist (kleinPi_OFT kleinUnit_OFT (WithLp.toLp 2 ![0, 0, 0]))
         (kleinPi_OFT kleinUnit_OFT (WithLp.toLp 2 ![0, 1 / 4, 0])) ∧

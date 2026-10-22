@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Recenter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmitsC11PB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume
 
-/-!
-# Recentered static preparation with an explicit recentering constant (C12X)
-
-`exists_uniform_recentered_static_preparation` and
-`exists_uniform_recentered_static_family_volume_bound` obtain their recentering constant `c` from
-`exists_fixed_offset_recentering` inside the proof, so downstream users cannot recenter a second
-(higher-order) datum with the same `c`.  The versions here take `c`, `δrec` and the recentering
-property (the body of `exists_fixed_offset_recentering`, valid at every order `k ≥ 2`) as explicit
-arguments and additionally record `δ₀ ≤ δrec`.  Step 2 of the S10 window-order parametrization.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory
@@ -20,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -43,8 +32,6 @@ private local instance {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotie
   borel (InsertionQuotient hB)
 private local instance {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
 
-/-- `exists_uniform_recentered_static_preparation` with the recentering constant `c` and the
-recentering property supplied explicitly; also `δ₀ ≤ δrec`. -/
 theorem exists_uniform_recentered_static_preparation_C12X (c δrec : ℝ) (hc : 4 ≤ c)
     (hδrec : 0 < δrec)
     (hrec : ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -102,8 +89,6 @@ theorem exists_uniform_recentered_static_preparation_C12X (c δrec : ℝ) (hc : 
   obtain ⟨out, hout⟩ := hinsert (c * δ) (mul_pos hcpos hδ) hδiSmall g (d.offsetPoint hσ) d'
   exact ⟨hfit, d', hmap, hside, hratio, out, hout⟩
 
-/-- `exists_uniform_recentered_static_family_volume_bound` with the recentering constant `c` and
-the recentering property supplied explicitly; also `δ₀ ≤ δrec`. -/
 theorem exists_uniform_recentered_static_family_volume_bound_C12X (c δrec : ℝ) (hc : 4 ≤ c)
     (hδrec : 0 < δrec)
     (hrec : ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -189,4 +174,4 @@ theorem exists_uniform_recentered_static_family_volume_bound_C12X (c δrec : ℝ
   exact hvolume (c * δ i) (d i).precision_pos hvsmall (m + 4) g ((d₀ i).offsetPoint (hσ i))
     (d i) D m ε (w i) (metricScalarAt g (x₀ i)) (d₀ i).scalar_pos (hb i).1
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

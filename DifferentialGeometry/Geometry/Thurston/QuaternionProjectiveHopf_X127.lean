@@ -2,22 +2,16 @@ import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
 import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 
-/-!
-Actual quaternion conjugation and its Hopf projection into the real projective plane.
-These maps support reconstruction of the quaternion quotient circle bundle; no quotient
-fibration or Raw presentation is asserted by these definitions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-namespace GC.Geometry.QuaternionProjectiveX127
+namespace DifferentialGeometry.Geometry.QuaternionProjectiveX127
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
@@ -36,7 +30,6 @@ def conjugateAmbient_X127 : E4 ≃ₗᵢ[ℝ] E4 :=
 def projectedHopf_X127 (x : Metric.sphere (0 : E4) 1) : RealProjectivePlane :=
   realProjectivePlaneQuotientMap (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
     (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127 x))).down
-
 
 local instance instFinrankThree_X127 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -141,4 +134,4 @@ theorem quaternionEightHom_star_normalizes_hopf_axis_X127
       apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
         quaternionEightHom_xa_value_X127]
 
-end GC.Geometry.QuaternionProjectiveX127
+end DifferentialGeometry.Geometry.QuaternionProjectiveX127

@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 universe u v
 variable {X : Type u} [mX : MetricSpace X]
@@ -66,7 +66,6 @@ theorem model_height_lt_of_rescaled_edgePoint {T : Set ℝ} {o : T}
     exact (infDist_le_dist_of_mem (show Q x ∈ Q '' ball p S from ⟨x, hx, rfl⟩)).trans
       (herr.le.trans (by linarith))
 
-
 theorem model_height_lt_of_weak_edge {T : Set ℝ} {o : T}
     {p z : X} {e Δ b s : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
@@ -120,4 +119,4 @@ theorem model_height_lt_of_weak_edge {T : Set ℝ} {o : T}
     (lt_min hweakb hweaks) (by linarith only [hΔ, he]) (by linarith only [hΔ, he])
     (by linarith only [he]) (by linarith only [herr, he, hb, hs]) hz
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

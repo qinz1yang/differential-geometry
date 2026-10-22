@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open Set MeasureTheory
@@ -118,7 +118,7 @@ theorem exists_initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvatu
   exact initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
     S hS hT hcarrier hregular hcomplete hK hcurv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -126,7 +126,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open Set
@@ -156,7 +156,7 @@ theorem InitialConnectionDifferenceBound.timeShift
   have hbound := h (t - a) htshift x hx u w
   simpa only [SolutionOn.timeShift_base_metric, zero_add, sub_add_cancel] using hbound
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -164,7 +164,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open Set
@@ -219,4 +219,4 @@ theorem exists_connection_difference_sqrt_bound_of_complete_bounded_curvature
   intro t ht x u w
   exact hbound.timeShift (S := S) (a := a) (b := b) t ht x (mem_univ _) u w
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

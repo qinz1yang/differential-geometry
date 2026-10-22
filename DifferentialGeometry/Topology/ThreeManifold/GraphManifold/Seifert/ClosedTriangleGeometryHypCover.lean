@@ -1,24 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatCover
-
-/-!
-# The hyperbolic triangle is covered by the main set and the vertex discs
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3; the
-hyperbolic analogue of B3's `ClosedTriangleGeometryFlatCover`, with review 33 §4.2: explicit
-margins, no uniform margin on the punctured triangle). Every point of the hyperbolic triangle other
-than the outer vertex lies in the main set or in one of the three vertex discs
-(`triangle_diff_subset_cover`). Interior points are in the open triangle. On wall `1` (`z = t
-e^{iθ₃}`, `0 < t < t₁`) the coordinate `rotOne z = (t₁ - t)/(1 - t₁ t)` is real and `t₁ w₂(z) = t₂
-sin θ₂ (t₁ - t)(1 - t₁ t)` (`HypFold.wallSide_two_ray`), so `w₂ ≤ κ` forces `z ∈ discOne`, and `w₀ =
-t sin θ₃ ≤ κ` forces `z ∈ discThree`; otherwise `z` is in `patchOne` (`mem_cover_of_wallOne`). Wall
-`0` is the real segment, with `e^{-iθ₂} rotTwo x = (t₂ - x)/(1 - t₂ x)` (`mem_cover_of_wallZero`).
-On wall `2` the coordinate `rotTwo z = r` is real and nonnegative, and `e^{-iθ₁} rotOne z = (s -
-r)/(1 - s r)` (`HypFold.exp_neg_mul_rotOne`); the side functions `w₀`, `w₁` are positive multiples
-of `r` and of `|rotOne z|` (`mem_cover_of_wallTwo`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatCover
 
 set_option autoImplicit false
 
@@ -27,7 +8,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -413,4 +394,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

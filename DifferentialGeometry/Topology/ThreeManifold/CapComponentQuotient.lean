@@ -120,7 +120,6 @@ def puncturedCapComponentHomeomorph :
       (fun e t => E.capComponentBallChart (e, t)) K) :
     (E.puncturedCapComponentHomeomorph x).val = x.snd.val.val := rfl
 
-
 private abbrev S2 := sphere (0 : E3) 1
 
 private abbrev hd := E.pairwise_disjoint_capComponentBallChart_image

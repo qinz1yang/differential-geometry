@@ -4,21 +4,13 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 
 set_option autoImplicit false
 
-/-!
-# The PL-tamed torus family is a combinatorial 2-manifold (LT-R2)
-
-Given the LT-P2 presentation `h : K.space ≃ₜ X`, a triangulation `L` of `val '' (h ⁻¹' range τ)`
-is a combinatorial 2-manifold, because `ι × Torus ≃ₜ L.space`: each vertex lies in a component
-homeomorphic to `S¹ × S¹`, and links are unchanged by restricting to a component.
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 universe u
 
 private def circleHomeoSphere_LTR2 :
@@ -141,4 +133,4 @@ theorem hasPLPresentation_surface_of_openPartialHomeomorph_family_LTR2 {ι : Typ
   exact ⟨N, K, hKf, h, hK, hKo, L, hLfin.to_subtype,
     isCombinatorialManifold_two_of_homeomorph_family_torus_LTR2 L g, hLspace⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

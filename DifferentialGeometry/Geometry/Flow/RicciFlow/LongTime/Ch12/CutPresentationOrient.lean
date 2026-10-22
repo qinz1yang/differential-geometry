@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section General
 
@@ -14,7 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-/-- A partial diffeomorphism is a diffeomorphism between its (open) source and target. -/
 def partialDiffeoSubtype_S12 (G : PartialDiffeomorph I I N N ∞) :
     (⟨G.source, G.open_source⟩ : TopologicalSpace.Opens N) ≃ₘ⟮I, I⟯
       (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N) where
@@ -49,9 +48,6 @@ theorem mfderiv_partialDiffeoSubtype_S12 (G : PartialDiffeomorph I I N N ∞)
   exact this.symm
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **Orientation propagation.** A partial diffeomorphism of `N` whose target is preconnected and
-which preserves the orientation `O` at one point of its source preserves it at every point of its
-source. -/
 theorem orientation_propagate_S12 {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
     (hconn : IsPreconnected G.target) (O : ManifoldOrientation I N n) {y0 : N}
     (hy0 : y0 ∈ G.source)
@@ -80,8 +76,6 @@ theorem orientation_propagate_S12 {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
   rw [key] at this
   exact this
 
-/-- A partial diffeomorphism which is the identity near a point preserves every orientation
-there. -/
 theorem orientation_of_eventuallyEq_id_S12 {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
     (O : ManifoldOrientation I N n) {y0 : N} (hy0 : y0 ∈ G.source)
     (h : G =ᶠ[nhds y0] id) :
@@ -101,4 +95,4 @@ theorem orientation_of_eventuallyEq_id_S12 {n : ℕ} (G : PartialDiffeomorph I I
 
 end General
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

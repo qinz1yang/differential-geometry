@@ -22,9 +22,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Paste the actual alternate filling into the original disk through the
-forward phase annulus. The original metric, literal trace and both images
-are retained; no inverse bound for the boundary phase is required. -/
 theorem exists_forwardPhase_pastedDisk
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q a : C(closedDisk, M))
     {Lq La : ℝ≥0}

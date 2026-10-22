@@ -1,20 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleInstance
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
-/-!
-The four rims of the actual two-ball cycle have genuine disk and interval product coordinates.
-The chosen linear profiles take every handle-quadrant point into the actual handle domain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -45,4 +40,4 @@ theorem standardBallHandleCycle_rimProduct : standardBallHandleCycle.RimProduct 
     rw [← he]
     exact (modelHandle_end (len := 2) (by norm_num) (by norm_num) (by norm_num) k b (w, t)).symm
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

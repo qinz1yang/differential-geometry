@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabAssembly
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundleHpreserving
 
-/-!
-# LFR28 row, stage 4 at one index, with the `H`-preserving trivialization
-
-`edgeRowSlab_disk_bundle_of_estimates_Hpreserving`: `edgeRowSlab_disk_bundle_of_estimates` (same
-hypotheses, same proof) through `edgeSourceSlab_disk_bundle_of_model_Hpreserving`: the
-trivialization preserves `H` near the side boundary and is the restriction of a flow translating
-`f` and preserving `H` on both sides of `{H = 4Δ}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **LFR28 row, one index, `H`-preserving trivialization.** `edgeRowSlab_disk_bundle_of_estimates`
-with Row-A's `H`-preserving form. -/
 theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
     {S : Type} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     [LocallyCompactSpace S] [SecondCountableTopology S]
@@ -122,7 +111,6 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
   have hrne : ((r : ℕ) : WithTop ℕ∞) ≠ 0 := by
     exact_mod_cast (show r ≠ 0 by omega)
   have hr1 : (1 : WithTop ℕ∞) ≤ (r : WithTop ℕ∞) := by exact_mod_cast (show 1 ≤ r by omega)
-  -- differentiability of the composites at every cylinder point
   have hfj : ∀ x : edgeModelCylinder z₀ Δ,
       MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f (jN y)) (Θ x) := by
     intro x
@@ -145,7 +133,6 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
     intro x
     have hx9 : (x : ℝ × S).2 ∈ Wh := hW9 (mem_closedBall.mpr x.2.2.le)
     exact ((hh _ hx9).contMDiffAt (hW.mem_nhds hx9)).mdifferentiableAt (by simp)
-  -- the row vectors
   have hrow := fun (x : edgeModelCylinder z₀ Δ)
       (ht : |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).1| ≤ 4 * Δ + Δ / 100)
       (hhv : (((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).2 ≤ 4 * Δ + Δ / 100) => show (_ : Prop) from by
@@ -159,7 +146,6 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
       nlinarith only [hΔ, hhv, hcon]
     exact edgeCylinder_row_of_productChart hrne Θ jN G κ hpull V x (hΘV x) (hhx x) (hfj x)
       (hHj x) (h3 x x.2 ht' hh')
-  -- the pair vectors
   have hpair := fun (x : edgeModelCylinder z₀ Δ)
       (ht : |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).1| ≤ 4 * Δ + Δ / 100)
       (hhv : |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).2 - 4 * Δ| ≤ Δ / 100) => show (_ : Prop) from by
@@ -185,7 +171,6 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
       exact hGN _ hx9 hlo hhi (x : ℝ × S).1 a Y
     exact edgeCylinder_vectors_of_productChart hrne Θ jN G κ hpull V x (hΘV x) (hhx x) (hfj x)
       (hHj x) (h3 x x.2 ht' hhi) hc0 hc (h4' x x.2 ht' hlo hhi) hGNx hY1 hY2
-  -- the compact model window
   set Qc : Set (edgeModelCylinder z₀ Δ) :=
     Subtype.val ⁻¹' (Icc (-(Δ / 100)) (Δ / 100) ×ˢ {s : S | dist s z₀ < 9 ∧ h s ≤ 401 / 100})
     with hQcdef
@@ -214,6 +199,5 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
     nlinarith only [hΔ, hhv, hcon]
   exact edgeSourceSlab_disk_bundle_of_model_Hpreserving hW hW9 hh h4 hb hrange hΔ hr Θ jN O hU hf hH
     (fun x => hval x x.2) hrow hpair hQc hQw henc hprop ha₀ h0 hb₀
-
 
 end DifferentialGeometry.Geometry.Collapse

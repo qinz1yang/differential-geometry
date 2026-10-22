@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapContractsNoJ10P6JK
 
-/-!
-# hgap 四合同的截断孪生（O-CH11-KTRUNC2 L1，后缀 `_P6KT2`；J10 阈值局部化分期 2）
-
-`hgap{J,J8,JF,JF8}_noJ10_P6JK`（J10CONTRACT 无 J10 合同，P6GapContractsNoJ10P6JK
-:51 / :243 / :436 / :688）的孪生
-`hgap{J,J8,JF,JF8}_loc_P6KT2`：体逐字，只把 Dt 合取改成截断形（KSLABK / KTRUNC1 同形，`tK := Tn`）：
-* event（Ho 原尺度）：J9 `(Ho n).EventSlabsDerivative Ctime₀ (Qs n) (Fin.last _)` →
-  `∀ n j, ((Ho n).toHistory.event j).incoming.DerivativeBoundBefore Ctime₀ (Qs n)
-  (min (time j.succ) Tno)`；
-* final（K 帧）：D1 同法（终点 `min (time j.succ) Tn`），
-  D2 `finalSlab … DerivativeBoundBefore … (K n).horizon` →
-  终点 `min (K n).horizon Tn`。
-J6 / J7（`(n+1)·max((n+1)/c, Qs) ≤ scale`、`max(Qs,1) ≤ Cb·scale`）**不动**：producer 取局部阈值
-`Qs_loc n := max((n+1)/c n, ρ(Tno n)⁻²)` 时 J6 = (SEP-ρ⁺@Tno)（HNOT G3），J9 截断形 ⇐ 先验供给（t < Tno）。
-每个合同带"旧 ⇒ 新"桥（`DerivativeBoundBefore` 终点单调 `dbb_min_P6KT2`）：截断形严格更弱。
-生成器 `build-logs/scratch/O-CH11-KTRUNC2/gen/gen_l1.py`（逐字切片 + assert 替换 + 望远镜解析）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,28 +8,24 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6)
 
-/-- `DerivativeBoundBefore` 对终点单调：终点取 `min t₀ t₁` 仍成立（`_P6KT2`）。 -/
 theorem dbb_min_P6KT2 {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s} {C : ℝ≥0}
     {q t₀ : ℝ} (t₁ : ℝ) (h : G.DerivativeBoundBefore C q t₀) :
     G.DerivativeBoundBefore C q (min t₀ t₁) :=
   fun y t ht hq => h y t ⟨ht.1, ht.2.trans_le (min_le_left _ _)⟩ hq
 
-/-- **`hgapJ_noJ10_P6JK` 的截断孪生（`_P6KT2`）**：体逐字，只把
-J9 `EventSlabsDerivative … (Fin.last _)` 换成 `DerivativeBoundBefore` 的终点 `min`
-形（tK := `Tno`（原尺度）；= KSLABK / KTRUNC1 截断形）。`Qs` / `Q` 仍为 ∃，producer 可取局部阈值。 -/
 def hgapJ_loc_P6KT2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -56,7 +34,7 @@ def hgapJ_loc_P6KT2
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -68,7 +46,7 @@ def hgapJ_loc_P6KT2
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -235,9 +213,8 @@ def hgapJ_loc_P6KT2
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-/-- **旧 ⇒ 新（`_P6KT2`）**：全形合同蕴含截断形（`DerivativeBoundBefore` 终点单调）。 -/
 theorem hgapJ_loc_of_noJ10_P6KT2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (h : hgapJ_noJ10_P6JK F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀) :
@@ -251,11 +228,8 @@ theorem hgapJ_loc_of_noJ10_P6KT2
   exact ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
     (fun n j => dbb_min_P6KT2 _ (c11 n j (Fin.castSucc_lt_last j))), rest⟩
 
-/-- **`hgapJ8_noJ10_P6JK` 的截断孪生（`_P6KT2`）**：体逐字，只把
-J9 `EventSlabsDerivative … (Fin.last _)` 换成 `DerivativeBoundBefore` 的终点 `min`
-形（tK := `Tno`（原尺度）；= KSLABK / KTRUNC1 截断形）。`Qs` / `Q` 仍为 ∃，producer 可取局部阈值。 -/
 def hgapJ8_loc_P6KT2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) : Prop :=
@@ -265,7 +239,7 @@ def hgapJ8_loc_P6KT2
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -277,7 +251,7 @@ def hgapJ8_loc_P6KT2
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -444,9 +418,8 @@ def hgapJ8_loc_P6KT2
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-/-- **旧 ⇒ 新（`_P6KT2`）**：全形合同蕴含截断形（`DerivativeBoundBefore` 终点单调）。 -/
 theorem hgapJ8_loc_of_noJ10_P6KT2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
@@ -461,11 +434,8 @@ theorem hgapJ8_loc_of_noJ10_P6KT2
   exact ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
     (fun n j => dbb_min_P6KT2 _ (c11 n j (Fin.castSucc_lt_last j))), rest⟩
 
-/-- **`hgapJF_noJ10_P6JK` 的截断孪生（`_P6KT2`）**：体逐字，只把
-D1 / D2 换成 `DerivativeBoundBefore` 的终点 `min`
-形（tK := `Tn`（K 帧）；= KSLABK / KTRUNC1 截断形）。`Qs` / `Q` 仍为 ∃，producer 可取局部阈值。 -/
 def hgapJF_loc_P6KT2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -474,7 +444,7 @@ def hgapJF_loc_P6KT2
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -486,7 +456,7 @@ def hgapJF_loc_P6KT2
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -713,9 +683,8 @@ def hgapJF_loc_P6KT2
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-/-- **旧 ⇒ 新（`_P6KT2`）**：全形合同蕴含截断形（`DerivativeBoundBefore` 终点单调）。 -/
 theorem hgapJF_loc_of_noJ10_P6KT2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ)
     (h : hgapJF_noJ10_P6JK F q ε C1 C2 Ctime T₀ Qt) :
@@ -731,11 +700,8 @@ theorem hgapJF_loc_of_noJ10_P6KT2
     (fun n j => dbb_min_P6KT2 _ (c12 n j (Fin.castSucc_lt_last j))),
     (fun n hfin => dbb_min_P6KT2 _ (c13 n hfin)), rest⟩
 
-/-- **`hgapJF8_noJ10_P6JK` 的截断孪生（`_P6KT2`）**：体逐字，只把
-D1 / D2 换成 `DerivativeBoundBefore` 的终点 `min`
-形（tK := `Tn`（K 帧）；= KSLABK / KTRUNC1 截断形）。`Qs` / `Q` 仍为 ∃，producer 可取局部阈值。 -/
 def hgapJF8_loc_P6KT2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -744,7 +710,7 @@ def hgapJF8_loc_P6KT2
         (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
         (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
@@ -756,7 +722,7 @@ def hgapJF8_loc_P6KT2
         (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -983,9 +949,8 @@ def hgapJF8_loc_P6KT2
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-/-- **旧 ⇒ 新（`_P6KT2`）**：全形合同蕴含截断形（`DerivativeBoundBefore` 终点单调）。 -/
 theorem hgapJF8_loc_of_noJ10_P6KT2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (h : hgapJF8_noJ10_P6JK F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt) :
@@ -1001,4 +966,4 @@ theorem hgapJF8_loc_of_noJ10_P6KT2
     (fun n j => dbb_min_P6KT2 _ (c12 n j (Fin.castSucc_lt_last j))),
     (fun n hfin => dbb_min_P6KT2 _ (c13 n hfin)), rest⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

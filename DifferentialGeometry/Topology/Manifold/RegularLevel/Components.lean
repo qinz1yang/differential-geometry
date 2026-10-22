@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Topology.Morse.CriticalPoint
 import Mathlib.Analysis.Convex.Topology
+
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Morse

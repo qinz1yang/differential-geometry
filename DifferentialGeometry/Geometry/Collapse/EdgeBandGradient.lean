@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandEnclosure
 import DifferentialGeometry.Geometry.Operator.Scaling
+
 set_option autoImplicit false
 noncomputable section
 
@@ -10,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -296,7 +297,6 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- Exact conversion to the row's metric g_x=q^-2g and its q-scaled unit direction. -/
 theorem edgeRescaled_gradient_norm (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (y : M) (q : ℝ) (hq : 0 < q) (w : TangentSpace I y) :
     let gx := DifferentialGeometry.scaleMetric (q⁻¹ ^ 2) (by positivity) g

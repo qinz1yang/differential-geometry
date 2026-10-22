@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -190,4 +190,4 @@ theorem metricTensorField_iteratedDerivWithin_eq_of_ricciFlow
     iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hb)
       (htc.of_le (by exact_mod_cast le_top)) ⟨le_rfl, hb.le⟩]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

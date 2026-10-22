@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.BallCapture
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Bundle Set
 open scoped Manifold ContDiff
@@ -66,6 +66,6 @@ theorem short_curve_mem_image_of_metric_lower_crossModel
   _root_.DifferentialGeometry.PartialDiffeomorph.curve_mem_image_closedBall_of_metric_lower
     h g F p hR hL hcpt hsource hlower hgamma hstart hlen
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

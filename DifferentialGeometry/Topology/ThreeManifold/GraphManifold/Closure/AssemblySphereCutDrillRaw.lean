@@ -6,35 +6,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcisionWithBoundary
 import Mathlib.Topology.Connected.TotallyDisconnected
 
-/-!
-# Chapter-14 assembly, L2-relative DRILL (c): the relative raw fibre excision
-
-Lane ASM-L2c, row DRILL. The relative form of the closed drilling chain
-(`Closure/RawFibreAssembly.lean:118` `fibreExcisionRawPresentation`, `Closure/RawFibrePuncture.lean:40`
-`exists_connectedRawFibreExcision`), for a raw presentation `G` of an arbitrary compact carrier `W`
-with `n = G.externalCount` ports. Drilling a regular fibre gives a raw presentation of the retained
-carrier `L` with `n + 1` ports: the old ports of `W`, kept with their collars after ONE recorded
-shrinking `p ↦ (p.1, δ • p.2)` (the same `δ` for every pairing collar and port, DRILL-a), and the
-new radial torus last. Every old seam, matching, component index and port label is retained.
-
-* `relativeRetainedQuotient_connected`: the retained quotient is connected when `W` is.
-* `orientation_map_differentialEquivOfBijective_eq`: the positive-derivative form of an orientation
-  clause (stated without any transparency option).
-* `relativeFibreExcisionRawPresentation`: the relative raw presentation (`n + 1` ports).
-* `exists_relativeRawFibreExcision`: the existence statement with all retained data.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Connected
 
@@ -93,8 +75,6 @@ private theorem relRetainedBlock_range {W : CompactCarrier.{u}} (G : RawGraphPre
     exact Or.inl (mem_iUnion.mpr ⟨j, hx⟩)
   exact (G.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi hb
 
-/-- **The relative retained quotient is connected** when the carrier is (the relative form of
-`fibreRetainedQuotient_connected`, `Closure/RawFibreConnected.lean:129`). -/
 theorem relativeRetainedQuotient_connected {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
     (G : RawGraphPresentation W)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -158,7 +138,6 @@ theorem relativeRetainedQuotient_connected {W : CompactCarrier.{u}} [ConnectedSp
 
 end Connected
 
-/-- The positive-derivative form of an orientation clause. -/
 theorem orientation_map_differentialEquivOfBijective_eq {C K : CompactCarrier.{u}}
     (f : K.Carrier → C.Carrier) (hbij : ∀ x, Bijective (mfderiv K.model C.model f x))
     (h : ∀ x, ∃ D : TangentSpace K.model x ≃L[ℝ] TangentSpace C.model (f x),
@@ -177,7 +156,6 @@ theorem orientation_map_differentialEquivOfBijective_eq {C K : CompactCarrier.{u
   rw [he]
   exact ho
 
-/-- A transported old port avoids the new radial collar. -/
 theorem drilledPort_disjoint_radial {C K : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori C n)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model (PlaneLift.{u} × Circle) C.Carrier ∞)
     {ι : K.Carrier → C.Carrier} (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
@@ -264,9 +242,6 @@ variable (ρ : Quotient (G.fibreRetainedGluing φ h3 hI K ι hι.isEmbedding hra
 variable (hρ : ∀ x : K.Carrier,
   η (ρ (Quotient.mk'' x)) = G.reconstruction (G.pairing.quotientMap (ι x)))
 
-/-- **Relative raw fibre excision** (`n + 1` ports): the relative form of
-`fibreExcisionRawPresentation` (`Closure/RawFibreAssembly.lean:118`). The old ports of `W` are kept
-after one shrinking (indices `Fin.castSucc j`), the new radial torus is the last port. -/
 def relativeFibreExcisionRawPresentation : RawGraphPresentation L := by
   let P := G.fibreRetainedPairing φ h3 hI K ι hι.isEmbedding hrange hι.contMDiff hbij ho
     O hO hδ hδ1 hleft hright
@@ -437,7 +412,6 @@ theorem relativeFibreExcisionRawPresentation_externalCount :
       hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR haC L η hη hηbij hηo ΓL hΓLs hΓLb hΓL
       hbL O_L hO_Ls hO_L haW ρ hρ).externalCount = G.externalCount + 1 := rfl
 
-/-- The old ports of the relative excision are the old ports of `W` after one shrinking. -/
 theorem relativeFibreExcisionRawPresentation_external_old (j : Fin G.externalCount)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
     η ((relativeFibreExcisionRawPresentation G i φ h3 hI hUi K ι hι hrange hbij ho ΓK hΓKs hΓKb hΓK
@@ -453,7 +427,6 @@ theorem relativeFibreExcisionRawPresentation_external_old (j : Fin G.externalCou
     (Torus × EuclideanHalfSpace 1) L.Carrier ∞ => η (f p)) he).trans
     (drilledPort_apply G.external O_L hO_L hδ hδ1 hsL j p hp)
 
-/-- The new port of the relative excision is the radial collar of the drilled tube. -/
 theorem relativeFibreExcisionRawPresentation_external_new
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
     η ((relativeFibreExcisionRawPresentation G i φ h3 hI hUi K ι hι hrange hbij ho ΓK hΓKs hΓKb hΓK
@@ -487,13 +460,6 @@ theorem relativeFibreExcisionRawPresentation_externalPiece_new :
 
 end Presentation
 
-/-- **Relative raw fibre excision (DRILL).** Any raw presentation `G` of a compact carrier `W`
-with `n = G.externalCount` ports, drilled along a regular fibre of the component `i`, gives a raw
-presentation `R` of the retained carrier `L ↪ W` with `n + 1` ports: the old ports of `W` after one
-recorded shrinking `δ` (indices `Fin.castSucc j`, same component labels), and the radial collar of
-the drilled tube (index `Fin.last n`, component `i`). Every old seam, matching and component index
-is retained; `L` is connected when `W` is. The relative form of
-`RawGraphPresentation.exists_connectedRawFibreExcision` (`Closure/RawFibrePuncture.lean:40`). -/
 theorem exists_relativeRawFibreExcision {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
     (i : Fin G.components.count) :
     ∃ (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -586,4 +552,4 @@ theorem exists_relativeRawFibreExcision {W : CompactCarrier.{u}} (G : RawGraphPr
       hbij ho ΓK hΓKs hΓKb hΓK hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR haC L η
       hη hηbij hηo ΓL hΓLs hΓLb hΓL hbL O_L hO_Ls hO_L haW ρ hρ p hp
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,32 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
-/-!
-# Upper distance of a cusp collar up to the boundary (heights allowed to be `0`)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` and two points of the cusp domain with heights
-`z, z' ∈ [0, 100)` (boundary allowed):
-
-* `CuspEmbedding.riemannianEDistOf_le_of_min_height`:
-  `d_g(e(t, z), e(t', z')) ≤ √((1 + δ)((z' - z)² + e^{-min(z, z')} d_q(t, t')²))`;
-* `CuspEmbedding.riemannianEDistOf_le_flat`: the flat form
-  `d_g(e(t, z), e(t', z')) ≤ √(1 + δ) √((z' - z)² + d_q(t, t')²)` (lane BDY-V, statement V.2).
-
-Proof: the constant-speed torus path `HyperbolicCusp.exists_torus_path` together with the linear
-interpolation of the two non-negative heights, `σ(r) = (γ r, z + r (z' - z)/L)`. The height path is
-`C^∞` on `[0, L]` as a map into the half line (`contMDiffOn_halfSpaceOneLift`), so the endpoints
-may lie on the boundary; along `σ` the heights are `≥ min(z, z')`, hence
-`H ≤ dz² + e^{-min(z,z')} q`, and `e*g ≤ (1 + δ) H` (`CuspEmbedding.pullback_inner_le_one_add_mul`).
-This is a new lemma beside F-f.U (`CuspEmbedding.riemannianEDistOf_le_frozen_product`, interior
-slab, no change there).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -34,9 +14,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The half-line lift of `t` is the point of height `max t 0`. -/
 theorem halfSpaceOneLift_eq_halfPoint_max (t : ℝ) :
-    halfSpaceOneLift t = halfPoint (max t 0) (le_max_right _ _) := by
+    halfSpaceOneLift t = halfSpacePoint (max t 0) (le_max_right _ _) := by
   apply Subtype.ext
   ext i
   rw [Subsingleton.elim i 0]
@@ -45,8 +24,6 @@ theorem halfSpaceOneLift_eq_halfPoint_max (t : ℝ) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Upper distance up to the boundary.** For points of the cusp domain (heights in `[0, 100)`),
-`d_g(e p, e p') ≤ √((1 + δ)((z' - z)² + e^{-min(z, z')} d_q(t, t')²))`. -/
 theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p p' : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -67,7 +44,6 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
   have hz'0 : 0 ≤ z' := p'.2.2
   have hz100 : z < 100 := hp
   have hz'100 : z' < 100 := hp'
-  -- the heights along the path
   have hheight : ∀ r ∈ Icc 0 L, min z z' ≤ z + r * m ∧ z + r * m < 100 := by
     intro r hr
     have hθ0 : 0 ≤ r / L := div_nonneg hr.1 hL.le
@@ -91,7 +67,6 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
     change (ζ r).val 0 < cuspDepth
     rw [hζval r hr, cuspDepth]
     exact (hheight r hr).2
-  -- smoothness of the path on `[0, L]`
   have haff : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun r : ℝ => z + r * m) :=
     (contDiff_const.add (contDiff_id.mul contDiff_const)).contMDiff
   have hζsm : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡∂ 1) 1 ζ (Icc 0 L) :=
@@ -102,16 +77,15 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
     hγ.contMDiffOn.prodMk hζsm
   have hc : ContMDiffOn 𝓘(ℝ, ℝ) W.model 1 (e.toFun ∘ σ) (Icc 0 L) :=
     (e.contMDiffOn.of_le (by exact_mod_cast Nat.le_add_left 1 K)).comp hσsm hσdom
-  -- the derivative of the height path at interior times
   have hζd : ∀ r ∈ Ioo 0 L, HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ζ r
       (ContinuousLinearMap.toSpanSingleton ℝ v) := by
     intro r hr
-    have hζeq : ζ = fun r : ℝ => halfPoint (max (z + r * m) 0) (le_max_right _ _) :=
+    have hζeq : ζ = fun r : ℝ => halfSpacePoint (max (z + r * m) 0) (le_max_right _ _) :=
       funext fun r => halfSpaceOneLift_eq_halfPoint_max _
     by_cases hpos : 0 < z + r * m
     · rw [hζeq]
       exact hasMFDerivAt_halfPoint_affine z m r hpos
-    · -- both heights vanish: the height path is constant
+    ·
       have hθ0 : 0 < r / L := div_pos hr.1 hL
       have hθ1 : r / L < 1 := (div_lt_one hL).mpr hr.2
       have hrm : z + r * m = (1 - r / L) * z + r / L * z' := by
@@ -138,7 +112,6 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
       exact h0 ▸ hc0
   have hσmd : ∀ r ∈ Ioo 0 L, MDifferentiableAt 𝓘(ℝ, ℝ) halfCollarModel σ r := fun r hr =>
     (hγ.mdifferentiableAt one_ne_zero).prodMk (hζd r hr).mdifferentiableAt
-  -- the speed bound
   set C : ℝ := Real.sqrt ((1 + δ) * (m ^ 2 + κ * s ^ 2)) with hC
   have hspeedC : ∀ r ∈ Ioo 0 L, Real.sqrt (g.inner ((e.toFun ∘ σ) r)
       (mfderiv 𝓘(ℝ, ℝ) W.model (e.toFun ∘ σ) r 1)
@@ -217,8 +190,6 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
         rw [hm]
         field_simp
 
-/-- **Flat upper distance up to the boundary** (statement V.2 of lane BDY-V): for points of the
-cusp domain, `d_g(e(t, z), e(t', z')) ≤ √(1 + δ) √((z - z')² + d_q(t, t')²)`. -/
 theorem CuspEmbedding.riemannianEDistOf_le_flat {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p p' : CuspHalfSpace} (hp : p ∈ cuspDomain)

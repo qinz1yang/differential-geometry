@@ -3,35 +3,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedRestar
 
 set_option autoImplicit false
 
-/-!
-# CH12-S59 (G1): the point sub-leaf `hNC` of A09 (O17 G3 / S47 G2)
-
-`hNC_S59` is, binder for binder, the `hNC` binder of `exists_late_cut_family_of_cores_v3_S47`
-(copied by script): on the restart `B.restart_S30 T hT`, a point of a block `i` of the real cut of
-a component of the slice, at boundary distance `> 10`, whose block interior image is disjoint from
-all core interior images, is not in any core image.  Proof: `noncore_point_stage_S59` (block point
-in the cut interior, `reconstruction ∘ quotientMap` open there, cores' interiors dense) at the
-stage `Q = (slices j).stage`, `h = postStage_eq_sliceStage_CX4`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **`hNC` (S59).**  The point sub-leaf of A09: a non-core block point at boundary distance
-`> 10` is not in any core image of the truncations (statement = the `hNC` binder of
-`exists_late_cut_family_of_cores_v3_S47`). -/
-theorem hNC_S59 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hNC_S59 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (B : BufferedPersistentCores F (K + 4))
@@ -90,4 +76,4 @@ theorem hNC_S59 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.Ra
     (cutMetric_S25 ((slices j).componentMetric C)
       (realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C) i) p hp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

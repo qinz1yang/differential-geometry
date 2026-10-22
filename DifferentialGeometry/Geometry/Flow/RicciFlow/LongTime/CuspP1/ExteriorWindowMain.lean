@@ -1,19 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowStage
 
-/-!
-# CP1-D7 (6): exterior kernel local constancy away from surgery times
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
@@ -47,7 +43,6 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
     isOpenEmbedding_survivorMap_CPD7 _ _ _ _ _ _ _
   have hueq : ∀ u (hu : u ∈ J), postStage T u = (T.history N).stage (jj u hu) := fun u hu =>
     postStage_eq_stage_active_CPD2 T N ⟨u, (hJh u hu).1, (hJh u hu).2⟩
-  -- the family composed with Φ is the actual map, up to the cast
   have hcast : ∀ i u (hu : u ∈ J) (hu' : cores.start ≤ u) (y : (cores.model i).Carrier),
       y ∈ U i → Φ u hu ((D i).z (u, y)) = carrierHomeo_CPD2 (hueq u hu) (cores.map i u hu' y) := by
     intro i u hu hu' y hy
@@ -157,9 +152,6 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
     (min_le_max) hJab (fun i => (D i).smooth) himm hinj hdisj ιs hιs ιt e he
     ⟨min_le_left _ _, le_max_left _ _⟩ ⟨min_le_right _ _, le_max_right _ _⟩ hfs hft
 
-
-/-- IMS01 (second kernel) away from surgery times: the kernel of `π₁ Torus → π₁ (E.region s)` is
-locally constant at every time `τ > cores.start` which is not an event time of any history. -/
 theorem hlocal_nonSurgery_CPD7 {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start)
@@ -202,8 +194,6 @@ theorem hlocal_nonSurgery_CPD7 {L : LateCutFamily F K slices}
     ContinuousMap.ext fun z => (he i q z).symm
   rw [this, kernel_comp_homeomorph]
 
-/-- right-sided IMS01 at every time `τ > cores.start` (event times allowed): the active stage is
-right-continuous, so the smooth window works on `[τ, τ + ε)`. -/
 theorem hlocal_right_CPD7 {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start)
@@ -243,10 +233,6 @@ theorem hlocal_right_CPD7 {L : LateCutFamily F K slices}
     ContinuousMap.ext fun z => (he i q z).symm
   rw [this, kernel_comp_homeomorph]
 
-/-- `hlocal` of CP1-D3 from the proved cases (surgery-free; right-sided at every `τ > cores.start`)
-and two explicit residues: `hresLeft` (the left side of a surgery time `τ`, Q5: one retained region
-with `π₁`-injective maps to the exteriors on both sides of the event) and `hresBoundary` (the
-boundary time `τ = cores.start`, where no window below the base time exists). -/
 theorem hlocal_of_residual_CPD7 {L : LateCutFamily F K slices}
     (hresLeft : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start),
@@ -287,4 +273,4 @@ theorem hlocal_of_residual_CPD7 {L : LateCutFamily F K slices}
     filter_upwards [hball ε hε] with s hs
     exact h s hs
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

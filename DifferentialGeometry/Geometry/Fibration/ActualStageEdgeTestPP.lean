@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageEdgeTest
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 
-/-!
-# FC27's edge test with the plane rule (PP) for small markers
-
-Blueprint `master207B.tex`, FC27 (B:1658) edge case with CFS27's plane rule (PP) (B:3633–3680) in
-the form used by CFS28/CFS31's `hnear` (`stage_small_marker_near_GAF4`): the edge test of
-`fc27_edge_test_GAF3` re-assembled from EGP07's pointwise coverage, with the extra clause
-
-  for every `x ∈ S₂`, every preimage `q` of `x` and every retained marker `a` with
-  `ρ(c_a) < ρ(q)/5`: `plane x ≤ ker v_a`.
-
-The plane at `x = π₂𝓔⁰(p)` is `im DΦ_j(η_j p)` for EGP06's explicit model `Φ_j = egpModelGraph` at
-a core witness `j`; (AS) at `q` with the full edge marker of `j` gives `ρ(q) ≤ 5ρ(j)/4`, hence
-`ρ(c_a) < ρ(j)/4`, and such blocks are zero in the model (`egpModelGraph_smallMarker_GAF4`).
-
-* `edge_witness_scale_GAF4`, `edge_pp_point_GAF4`: the two steps at one witness.
-* `fc27_edge_test_pp_GAF4` (C14).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,8 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- (AS) at an edge core witness: every preimage `q` of `π₂𝓔⁰(p)` (`p` in the edge core of `j`)
-has `ρ(q) ≤ 5ρ(j)/4` (the edge marker of `j` is full at `p`). -/
 theorem edge_witness_scale_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (j : L.edge.finite_centres.toFinset) {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη : |L.edge.coord j.1 p| ≤ 7 * Δ) (ht : cgpHeight L p ≤ 7 * Δ)
@@ -72,8 +52,6 @@ theorem edge_witness_scale_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ *
     exact hρ j.1
   exact ((fc27_edge_cloud_scale L Z hΔ hΛ hsmall).1 j q hpos).2
 
-/-- **(PP) at an edge core witness**: for every preimage `q` of `π₂𝓔⁰(p)` and every retained marker
-with `ρ(c_a) < ρ(q)/5`, the model plane `im DΦ_j(η_j p)` lies in `ker v_a`. -/
 theorem edge_pp_point_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (j : L.edge.finite_centres.toFinset) (sgn c : CGPTag L Z → ℝ) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |L.edge.coord j.1 p| ≤ 7 * Δ)
@@ -97,7 +75,6 @@ theorem edge_pp_point_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * �
 
 end Model
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF4e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -107,7 +84,6 @@ local instance instMetricNC14_GAF4e {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF4e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -117,7 +93,6 @@ local instance instChartedNC14_GAF4e {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF4e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -163,18 +138,6 @@ private theorem fc27_assemble_pointwise_planes_GAF4 {A B C : Type*} [Nonempty B]
   exact ⟨f, fun x hx => (hf' x hx).1, fun c hc x hx => (hf' x hx).2.1 c hc,
     fun x hx => (hf' x hx).2.2.1, fun x hx => (hf' x hx).2.2.2⟩
 
-/-- **FC27's edge test with (PP)** (`fc27_edge_test_GAF3` plus the small-marker plane rule:
-for every `x ∈ S₂`, preimage `q` and retained marker with `ρ(c_a) < ρ(q)/5`,
-`plane x ≤ ker v_a`). For (EP) `Γ ∈ (0,1)`, `0 < Σ < min(Γ/200, Γ³/(100C†))`,
-`0 < e < min(1/100, ΓΣ/100, Σ/1000)` there are EGP07's thresholds such that on every actual
-`LocalChartPacketsC14` with EGP07's hypotheses there are planes `plane x` over `S₂ = gafCloud 1`
-(`im DΦ_i(η_i p)` at a core witness) with
-(1) `dim plane x = gafStageDim 1` and `plane x ≤ gafStageQ 1 = Q₂`; (2) for ANY selection of
-preimages over `S̃₂ = gafCloudEnlarged 1`, the (CS) test at quality `Γ`, radius `r = Σρ(sel x)`:
-`hausdorffEDist (S̃₂ ∩ B(x, r/Γ)) ((x + plane x) ∩ B(x, r/Γ)) ≤ Γr`; (3) EGP07's all-preimage rank
-clauses for `plane x` at every preimage `q` of `x` in the units of a reference edge centre `i`
-(`D w = ρ(i)⁻¹dπ₂𝓔⁰_q(w)` on `ρ(i)⁻²g`-unit vectors: normal error `< e`, projection `≤ 3C†`, a unit
-vector with projection `≥ 1/2`, and the projection onto `plane x` is onto). -/
 theorem fc27_edge_test_pp_GAF4 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))

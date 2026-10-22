@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem clamp_gap_bound {r R s : ℝ} (hrR : r ≤ R) (hsR : s ≤ R) :
     |min s r - s| ≤ R - r := by
@@ -14,14 +14,12 @@ private theorem clamp_gap_bound {r R s : ℝ} (hrR : r ≤ R) (hsR : s ≤ R) :
   · rw [min_eq_right (not_le.mp hsr).le, abs_of_nonpos (by linarith : r - s ≤ 0)]
     linarith
 
-
 theorem clamped_ray_parameter_mem {L r s : ℝ} (hL : 0 ≤ L) (hr : 0 < r) (hs : 0 ≤ s) :
     L * (min s r / r) ∈ Icc (0 : ℝ) L := by
   have hmin : 0 ≤ min s r := le_min hs hr.le
   refine ⟨mul_nonneg hL (div_nonneg hmin hr.le), ?_⟩
   have hfrac : min s r / r ≤ 1 := (div_le_one hr).mpr (min_le_right _ _)
   simpa only [mul_one] using mul_le_mul_of_nonneg_left hfrac hL
-
 
 theorem clamped_ray_parameter_monotone {L r : ℝ} (hL : 0 ≤ L) (hr : 0 < r) :
     Monotone (fun s : ℝ => L * (min s r / r)) := by
@@ -62,4 +60,4 @@ theorem EndRay.dist_lt_of_clamped_approximation {E : UniformSpace.Completion W}
   exact (dist_triangle _ (a.point (min s r)) _).trans_lt
     (add_lt_add_of_lt_of_le (happrox _ hm) hgap)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

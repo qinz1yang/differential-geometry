@@ -1,21 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
 
-/-!
-# The apex germs of the compact fold: smoothness and Jacobians
-
-Lane CF, tier 2 (design `docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`,
-§0 and §4). The outer germ `compactOuterGerm p z = -(7/2 - ‖z‖^p/2) (z̄/‖z‖)^p` is the base part of
-X13's seam model on the outer hole, extended to `0 < |v| < 1 + ε`. In polar form it is
-`(7/2 - r^p/2) e^{i(π - p φ)}` (`compactOuterGerm_eq_polar`, any branch of the angle), so it is
-smooth off `0` and, by A4's polar Jacobian formula `det_fderiv_polar` along the circle and the ray
-through the point, its Jacobian is positive wherever `0 < ‖z‖` and `‖z‖^p < 7`
-(`det_fderiv_compactOuterGerm_pos`): the radius decreases and the angle is reversed. The two inner
-apex models of a flat shape, `3/2 + rotOne^{p₁}/2` and `-3/2 + rotTwo^{p₂}/2`, are holomorphic with
-nonvanishing derivative off their vertex, hence have positive Jacobian there
-(`det_fderiv_apexOne_pos`, `det_fderiv_apexTwo_pos`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +8,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem contDiffAt_arg_of_mem_slitPlane {z : ℂ} (h : z ∈ slitPlane) :
     ContDiffAt ℝ ∞ (fun u : ℂ => arg u) z := by
@@ -253,4 +238,4 @@ theorem contDiff_apexTwo : ContDiff ℝ ∞ σ.apexTwo := by
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

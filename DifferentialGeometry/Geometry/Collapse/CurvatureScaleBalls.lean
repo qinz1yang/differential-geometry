@@ -4,29 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 
-/-!
-# Curvature-scale balls
-
-Elementary toolkit for the curvature scale `R_p = curvatureRadius g p`
-(`Geometry/Collapse/CurvatureScale.lean`), the supremum of the radii `r > 0` such that every
-point of the open Riemannian ball `B(p, r)` has sectional curvature at least `-r⁻²`.
-
-* T1: below the curvature scale the defining sectional bound holds, strictly
-  (`sectionalBoundedBelowAt_of_lt_curvatureRadius`) and at the attained radius `R_p` when it
-  is finite (`sectionalBoundedBelowAt_of_curvatureRadius_ne_top`, by the closed limit `r ↑ R_p`;
-  no continuity of `curvatureRadius` is used).
-* T2: `R_p ≤ R_q + d(p, q)` in `ℝ≥0∞` (`curvatureRadius_le_add_riemannianEDistOf`), with no
-  finiteness or connectedness hypothesis.
-* T3: on a compact manifold the curvature scale has a uniform positive floor
-  (`exists_pos_le_curvatureRadius`).
-* T4: `R_p(c g) = √c R_p(g)` (`curvatureRadius_scaleMetric`).
-* T5: the real curvature scale is `1`-Lipschitz for the Riemannian distance on a connected
-  manifold whose curvature scales are all finite (`abs_toReal_curvatureRadius_sub_le`).
-
-Paper proof of T2: if `r ≤ d(p, q)` there is nothing to show; otherwise
-`B(q, r - d) ⊆ B(p, r)` and `-r⁻² ≥ -(r - d)⁻²`, so `r - d ≤ R_q`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -41,10 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-! ### Unpacking the supremum -/
-
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-/-- A radius at which the defining sectional bound holds is at most the curvature scale. -/
 theorem ofReal_le_curvatureRadius (g : SmoothRiemannianMetric I M) {p : M} {r : ℝ}
     (hr : 0 < r)
     (hP : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) :
@@ -53,7 +27,6 @@ theorem ofReal_le_curvatureRadius (g : SmoothRiemannianMetric I M) {p : M} {r : 
   exact le_iSup_of_le r (le_iSup_of_le hr (le_iSup_of_le hP le_rfl))
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-/-- Upper bounds for the curvature scale are checked on the admissible radii. -/
 theorem curvatureRadius_le_iff {g : SmoothRiemannianMetric I M} {p : M} {a : ℝ≥0∞} :
     curvatureRadius g p ≤ a ↔
       ∀ r : ℝ, 0 < r →
@@ -63,7 +36,6 @@ theorem curvatureRadius_le_iff {g : SmoothRiemannianMetric I M} {p : M} {a : ℝ
   simp only [iSup_le_iff]
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-/-- A real radius strictly below the curvature scale is dominated by an admissible radius. -/
 theorem exists_admissible_gt_of_ofReal_lt_curvatureRadius (g : SmoothRiemannianMetric I M)
     {p : M} {r : ℝ} (hR : ENNReal.ofReal r < curvatureRadius g p) :
     ∃ s : ℝ, r < s ∧ 0 < s ∧
@@ -74,12 +46,7 @@ theorem exists_admissible_gt_of_ofReal_lt_curvatureRadius (g : SmoothRiemannianM
   obtain ⟨hP, hs⟩ := lt_iSup_iff.mp hs
   exact ⟨s, (ENNReal.ofReal_lt_ofReal_iff hspos).mp hs, hspos, hP⟩
 
-/-! ### T1: the sectional bound below the curvature scale -/
-
 omit [SigmaCompactSpace M] in
-/-- T1 (attained). When the curvature scale is finite, the defining bound holds on the ball of
-radius exactly `R_p`, with constant `-R_p⁻²`. The proof passes to the closed limit `r ↑ R_p`
-pointwise in the two tangent vectors; no continuity of `curvatureRadius` is used. -/
 theorem sectionalBoundedBelowAt_of_curvatureRadius_ne_top (g : SmoothRiemannianMetric I M)
     {p : M} (hfin : curvatureRadius g p ≠ ⊤) :
     ∀ q ∈ riemannianBallOf g p (curvatureRadius g p).toReal,
@@ -114,10 +81,7 @@ theorem sectionalBoundedBelowAt_of_curvatureRadius_ne_top (g : SmoothRiemannianM
     exact (((continuousAt_id.pow 2).inv₀ hne).neg).mul continuousAt_const
   exact le_of_tendsto (hcont.tendsto.mono_left nhdsWithin_le_nhds) hev
 
-/-! ### T2: the curvature scale is `1`-Lipschitz in `ℝ≥0∞` -/
-
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-/-- T2. `R_p ≤ R_q + d(p, q)`; no finiteness or connectedness is needed. -/
 theorem curvatureRadius_le_add_riemannianEDistOf (g : SmoothRiemannianMetric I M) (p q : M) :
     curvatureRadius g p ≤ curvatureRadius g q + riemannianEDistOf (I := I) g p q := by
   refine curvatureRadius_le_iff.mpr fun r hr hP => ?_
@@ -171,11 +135,6 @@ theorem curvatureRadius_le_add_riemannianEDistOf (g : SmoothRiemannianMetric I M
           rw [← hdeq]
           exact add_le_add hq le_rfl
 
-/-! ### T3: a uniform floor on compact manifolds -/
-
-/-- T3. On a compact manifold the curvature scale has a uniform positive lower bound.
-Each point has a radius `r_p > 0` with `2 r_p < R_p`; by T2 every point of `B(p, r_p)` has
-curvature scale at least `r_p`; a finite subcover gives the floor. -/
 theorem exists_pos_le_curvatureRadius [CompactSpace M] (g : SmoothRiemannianMetric I M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ p : M, ENNReal.ofReal ρ ≤ curvatureRadius g p := by
   have hloc : ∀ p : M, ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal (2 * r) < curvatureRadius g p := by
@@ -215,11 +174,7 @@ theorem exists_pos_le_curvatureRadius [CompactSpace M] (g : SmoothRiemannianMetr
     obtain ⟨p, hp, hq⟩ := mem_iUnion₂.mp (ht (mem_univ q))
     exact (ENNReal.ofReal_le_ofReal (hmin p hp)).trans (hball p q hq)
 
-/-! ### T4: scaling -/
-
 omit [SigmaCompactSpace M] in
-/-- The sectional lower bound of `c g` with constant `K` is the sectional lower bound of `g`
-with constant `K c`. -/
 theorem sectionalBoundedBelowAt_scaleMetric_iff {c : ℝ} (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {x : M} {K : ℝ} :
     SectionalBoundedBelowAt (scaleMetric c hc g) x K ↔ SectionalBoundedBelowAt g x (K * c) := by
@@ -227,18 +182,17 @@ theorem sectionalBoundedBelowAt_scaleMetric_iff {c : ℝ} (hc : 0 < c)
   · intro h v w
     have h1 := h v w
     simp only [scaleMetric_inner,
-      PDE.RicciFlow.metricRm04StandardAt_scaleMetric c hc g x v w w v] at h1
+      DifferentialGeometry.RicciFlow.metricRm04StandardAt_scaleMetric c hc g x v w w v] at h1
     have heq : K * (c * g.inner x v v * (c * g.inner x w w) - (c * g.inner x v w) ^ 2) =
         c * (K * c * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2)) := by
       ring
     rw [heq] at h1
     exact le_of_mul_le_mul_left h1 hc
   · intro h
-    have h1 := PDE.RicciFlow.sectionalBoundedBelowAt_scaleMetric h c hc
+    have h1 := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_scaleMetric h c hc
     rwa [mul_div_cancel_right₀ K hc.ne'] at h1
 
 omit [SigmaCompactSpace M] in
-/-- One half of T4: `R_p(c g) ≤ √c R_p(g)`. -/
 theorem curvatureRadius_scaleMetric_le (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (p : M) :
     curvatureRadius (scaleMetric c hc g) p ≤
@@ -263,11 +217,7 @@ theorem curvatureRadius_scaleMetric_le (c : ℝ) (hc : 0 < c) (g : SmoothRiemann
     _ ≤ ENNReal.ofReal (Real.sqrt c) * curvatureRadius g p :=
         mul_le_mul' le_rfl (ofReal_le_curvatureRadius g hr hPg)
 
-/-! ### T5: the real form under finite scales -/
-
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-/-- T5. On a connected manifold whose curvature scales are all finite, the real curvature scale
-is `1`-Lipschitz for the Riemannian distance. -/
 theorem abs_toReal_curvatureRadius_sub_le [ConnectedSpace M] (g : SmoothRiemannianMetric I M)
     (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (p q : M) :
     |(curvatureRadius g p).toReal - (curvatureRadius g q).toReal| ≤

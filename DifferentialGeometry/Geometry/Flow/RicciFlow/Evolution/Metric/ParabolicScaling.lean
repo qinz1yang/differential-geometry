@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -18,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
-
 
 theorem ricciSharp_scaleMetric (Q : ℝ) (hQ : 0 < Q)
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -49,7 +47,6 @@ theorem covariantEndomorphismAction0S_smul_smul {r : ℕ} {x : M}
     Tensor0SSpace.map_update_smul, smul_eq_mul]
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => (mul_assoc _ _ _).symm
-
 
 theorem metricTimeDerivWithin_parabolic_of_mapsTo
     (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ} {x : M}
@@ -92,4 +89,4 @@ theorem metricTimeDerivWithin_parabolic
   intro u hu
   exact (add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hu hQ.le)).trans ht₀
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -7,9 +7,7 @@ import Mathlib.Topology.Algebra.GroupCompletion
 import Mathlib.Analysis.Normed.Group.Completion
 import Mathlib.Analysis.Normed.Module.Completion
 
-
 noncomputable section
-
 
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -38,11 +36,9 @@ section SimpLemmas
 variable [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
-
 theorem toL2_zero :
     (toL2 (g := g) (r := r) (s := s)) 0 = 0 :=
   ContinuousLinearMap.map_zero _
-
 
 theorem toL2_add (S T : SmoothCcTensor g r s) :
     (toL2 (g := g) (r := r) (s := s)) (S + T) =
@@ -50,19 +46,16 @@ theorem toL2_add (S T : SmoothCcTensor g r s) :
         (toL2 (g := g) (r := r) (s := s)) T :=
   ContinuousLinearMap.map_add _ _ _
 
-
 theorem toL2_neg (S : SmoothCcTensor g r s) :
     (toL2 (g := g) (r := r) (s := s)) (-S) =
       -((toL2 (g := g) (r := r) (s := s)) S) :=
   ContinuousLinearMap.map_neg _ _
-
 
 theorem toL2_sub (S T : SmoothCcTensor g r s) :
     (toL2 (g := g) (r := r) (s := s)) (S - T) =
       (toL2 (g := g) (r := r) (s := s)) S -
         (toL2 (g := g) (r := r) (s := s)) T :=
   ContinuousLinearMap.map_sub _ _ _
-
 
 theorem toL2_smul (c : ℝ) (S : SmoothCcTensor g r s) :
     (toL2 (g := g) (r := r) (s := s)) (c • S) =

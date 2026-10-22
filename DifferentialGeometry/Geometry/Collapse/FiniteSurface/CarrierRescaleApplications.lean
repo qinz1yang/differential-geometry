@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
 
-/-!
-# Consumer of R2: minimizing directions of the rescaled carrier
-
-The instance package of `exists_rescaled_carrier_metric` is exactly what the finite-order
-minimizing-direction theory needs: on `(S, Δ⁻¹ d, ⟨Δ⁻² κ⟩)` the minimizing directions to a closed
-nonempty set are nonempty and compact (CM3.a run in the rescaled carrier), and every one of them is
-`Δ •` a minimizing direction of `κ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,9 +14,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The rescaled carrier has minimizing directions.** For the carrier of R2, the metric
-`κΔ = Δ⁻² κ` has `sec ≥ 0` and, in `(S, Δ⁻¹ d)`, nonempty compact minimizing directions to every
-closed nonempty `Y`, each of them `Δ •` a `κ`-minimizing direction. -/
 theorem rescaledCarrier_minimizingDirections {S : Type} [mS : MetricSpace S] [ChartedSpace E2 S]
     [IsManifold (𝓡 2) ∞ S] [CompleteSpace S]
     [RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) S]

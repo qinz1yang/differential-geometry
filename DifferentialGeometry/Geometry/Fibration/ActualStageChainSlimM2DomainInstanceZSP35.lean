@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimM2DomainZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowDihedral
 
-/-!
-# ZSP05's smooth domain `M₂` on the dihedral final-family fixture
-
-Lane S-ZSP04, group G21 (instance). `Gaf02ChainEJA.zsp05_M2_domain_ZSP35` needs the chain and
-`εr < 1/2`, which hold on the `K = 5` dihedral `LocalChartPacketsC14Z` fixture (`εr = 0`). Its
-ZERO family is NONEMPTY (one ball at `dihedralTinyBase_CHI`) and its slim family is EMPTY, so here
-the zero side of the statement (`M₂ = M₁`, smooth domain along the actual zero sphere) is exercised
-and the slim side is an empty-truth test.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -29,8 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- **ZSP05's smooth domain `M₂` on the dihedral fixture**: a chain with (JA), an empty slim family
-and the whole domain statement for `M₂`. -/
 theorem zsp05_M2_domain_dihedralTiny_ZSP35 (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA

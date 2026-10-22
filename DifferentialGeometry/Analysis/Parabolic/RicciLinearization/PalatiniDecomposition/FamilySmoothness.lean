@@ -19,14 +19,12 @@ open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -40,11 +38,11 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -79,7 +77,6 @@ def riemannPalatiniDecompositionC2Family (g₀ : SmoothRiemannianMetric I M)
         (ccTensorUnitValueSection (I := I) (M := M) g₀ T)
         (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ T)
         (qB 0) (qB 1) (qB 2) (qB 3)))
-
 
 omit [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
@@ -138,7 +135,6 @@ omit [SigmaCompactSpace M] in
     (deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg).toSection x =
       (show TensorRSSpace 2 2 I x from
         TensorRSSpace.ofCLM (deTurckLieCovariantDerivativeInsertionFib (I := I) g₁ g_bg x)) := rfl
-
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -927,7 +923,6 @@ theorem curvatureDecompositionMonomialCoeffField_metricPerturbationPath_jointCon
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 4 2 ℝ E)
     (E := fun z : M => Tensor0SBundle.TensorRSSpace 4 2 I z) p.1 t) ?_
   rfl
-
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem riemannPalatiniDecompositionC2Family_covariantJetJointSmoothness

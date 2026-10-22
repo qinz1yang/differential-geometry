@@ -25,7 +25,6 @@ private noncomputable def euclideanTailHead (n : Nat) :
 private theorem euclideanTailHead_symm_apply (n : Nat) (p : (Fin n → Real) × Real) :
     (euclideanTailHead n).symm p = WithLp.toLp 2 (Fin.cons p.2 p.1) := rfl
 
-
 theorem integral_trace_fderivWithin_euclidean_half_space_of_hasCompactSupport
     {n : Nat} {a : Real}
     {u : EuclideanSpace Real (Fin (n + 1)) → EuclideanSpace Real (Fin (n + 1))}

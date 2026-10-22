@@ -52,7 +52,6 @@ private theorem exists_bound_fderiv_of_linear_boundary_growth
   have hCK : 4 * C * K ≤ 4 * C * (K + 1) := by nlinarith
   exact hD.trans hCK
 
-
 theorem exists_bound_fderiv_near_zero_of_norm_laplacian_le
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
     {f : ℂ → F} {R β : ℝ} (hR : 0 < R) (hβ : 0 ≤ β)

@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14De
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ProducerTypes
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# The producer of the complete closed family `LocalChartPacketsC14Z` (lane C14-FAM-Z, layer 3)
-
-External review 53, §4.1 (A-Z), dispositions-task53: the closed final family with
-`zero_sublevel_types`, on the SAME tail as `eventually_nonempty_localChartPacketsC14D_WIT`, the
-types kept from the joint zero selection (capped LPA05 → C14 producer → this layer).
-
-`eventually_nonempty_localChartPacketsC14Z_FAMZ`: the statement of
-`eventually_nonempty_localChartPacketsC14D_WIT` (every clause verbatim; the orientation hypothesis
-is named `hor`) concluding `LocalChartPacketsC14Z … (hor i)` with LPA02's joint witness and the
-selection. The proof is the accepted one (generated from
-`LocalChartPacketsC14DensityProducerWitness.lean` by `build-logs/scratch/C14-FAM-Z/gen_l23.py`) on
-`eventually_nonempty_localChartPacketsC14_FAMZ`:
-`zero_sublevel_types := htyp (hor i)` where `htyp` is the type clause of the C14 family `P` that
-becomes `toLocalChartPacketsC14`.
-
-Consumer: `eventually_nonempty_localChartPacketsC14D_WIT_of_FAMZ` (the `_WIT` statement of the C14D
-producer follows, through `toLocalChartPacketsC14D`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -53,13 +33,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 universe u
 
-/-- **The producer of the complete closed family.** The statement of
-`eventually_nonempty_localChartPacketsC14D_WIT` (every clause verbatim, the same tail; the
-orientation hypothesis is named `hor`) concluding the complete family
-`LocalChartPacketsC14Z … (hor i)`: the C14D family of that tail whose zero family carries the
-types of its actual sublevels, kept from the joint zero selection (`zero_sublevel_types` is the
-type clause of `eventually_nonempty_localChartPacketsC14_FAMZ` at the orientation `hor i`), with
-LPA02's joint witness and the selection of the zero balls from it. -/
 theorem eventually_nonempty_localChartPacketsC14Z_FAMZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -122,7 +95,6 @@ theorem eventually_nonempty_localChartPacketsC14Z_FAMZ (K : ℕ) (hK : 10 ≤ K)
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
-  -- LFR44 item 2 on LC09's tail: `Λ₀ := Λ`, its volume threshold folded into `w₀`
   obtain ⟨bD, hbD, wD, hwD, hD⟩ :=
     exists_strong_edge_density_tail_FAM3.{0} hβ₂ hβ₂small hΔ hs hssmall hΛ
   refine ⟨min w₀ wD, lt_min hw₀ hwD, fun w hw hww hwc => ?_⟩
@@ -132,7 +104,6 @@ theorem eventually_nonempty_localChartPacketsC14Z_FAMZ (K : ℕ) (hK : 10 ≤ K)
     have h1 : s / 100000 < 1 / 100 := by linarith
     linarith
   obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
-  -- the rank-one threshold of LFR44 at the strong quality `βE := b`, folded into `b₀`
   refine ⟨min b₀ (bD b), lt_min hb₀ (hbD b hb hb100),
     fun β hβ2 hβ1 hβ1b hβone hβ3 ζ cap hβζ hζone hcap => ?_⟩
   obtain ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', h⟩ :=
@@ -161,10 +132,6 @@ theorem eventually_nonempty_localChartPacketsC14Z_FAMZ (K : ℕ) (hK : 10 ≤ K)
       exact hns ⟨Z, mZ, z, hbdd, hdiam, hne⟩)).2 b' s' q
     (hb'd.trans_le hinv) (hs'd.trans_le hinv) hq hqp
 
-/-- **Consumer: the C14D `_WIT` statement follows.**
-`eventually_nonempty_localChartPacketsC14Z_FAMZ` implies the statement of
-`eventually_nonempty_localChartPacketsC14D_WIT` (forget `zero_sublevel_types` through
-`toLocalChartPacketsC14D`). -/
 theorem eventually_nonempty_localChartPacketsC14D_WIT_of_FAMZ (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ → ℝ) (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

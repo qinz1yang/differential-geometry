@@ -5,20 +5,6 @@ import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
-/-!
-# Inverse smoothness at boundary points
-
-`contMDiffOn_of_leftInverse_of_bijective_mfderiv`: a smooth map between manifolds (with boundary
-or corners allowed on both sides) which maps an open set bijectively onto an open set, with
-continuous inverse and bijective differential at every point, has a smooth inverse. The proof
-reduces in charts to `contDiffOn_of_leftInverse_of_invertible`, which works on relatively open
-chart images (sets with unique differentials): the easy half of the inverse function theorem
-within sets (`HasFDerivWithinAt.of_local_left_inverse`), continuity of inversion, and the bootstrap
-`contDiffOn_infty_of_inverse_pair` (`SmoothApproximation/Boundary/InverseSmooth.lean:31`). No
-open-set inverse function theorem is used, so boundary points are covered. Used by B2-side
-(`AssemblyHalfCollar.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,13 +12,8 @@ noncomputable section
 open Set Function Filter Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-
-/-- **Euclidean inverse smoothness on sets with unique differentials.** A smooth map `f`, bijective
-from `S` onto `T` with continuous inverse `g` and invertible derivative within `S` at every point,
-has a smooth inverse on `T`. Covers half-space chart images (boundary points); the open-set
-inverse function theorem is not used. -/
 theorem contDiffOn_of_leftInverse_of_invertible
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -75,12 +56,6 @@ theorem contDiffOn_of_leftInverse_of_invertible
   exact DifferentialGeometry.Topology.Manifold.SmoothApproximation.contDiffOn_infty_of_inverse_pair
     hS hT hf hg1 hfS hgT hfg hgf
 
-/-- **Manifold inverse smoothness, boundary points included.** Let `f` be smooth on an open set
-`A`, mapping it bijectively onto an open set `B` with continuous inverse `g`, and with bijective
-differential at every point of `A`. Then `g` is smooth on `B`. Manifolds with boundary are allowed
-on both sides (a boundary point of `M` may go to an interior point of `N` only if `B` fails to be
-open, which is excluded). Route: chart reduction to
-`contDiffOn_of_leftInverse_of_invertible` on relatively open chart images. -/
 theorem contMDiffOn_of_leftInverse_of_bijective_mfderiv
     {E H M F G N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -224,4 +199,4 @@ theorem contMDiffOn_of_leftInverse_of_bijective_mfderiv
   rw [hyF] at hnhds
   exact (hG.contDiffWithinAt hyT).mono_of_mem_nhdsWithin hnhds
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

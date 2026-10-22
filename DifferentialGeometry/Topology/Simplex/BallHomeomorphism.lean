@@ -26,7 +26,6 @@ theorem coordinateSimplexBallAmbientHomeomorph_image (n : ℕ) :
     closedBall (0 : Fin n → ℝ) 1 at h
   simpa only [(isCompact_coordinateSimplex n).isClosed.closure_eq] using h
 
-
 theorem coordinateSimplexBallAmbientHomeomorph_image_frontier (n : ℕ) :
     coordinateSimplexBallAmbientHomeomorph n '' frontier (coordinateSimplex n) =
       sphere (0 : Fin n → ℝ) 1 :=
@@ -34,18 +33,15 @@ theorem coordinateSimplexBallAmbientHomeomorph_image_frontier (n : ℕ) :
     (convex_coordinateSimplex n) (interior_coordinateSimplex_nonempty n)
     (isCompact_coordinateSimplex n).isBounded).choose_spec.2.2
 
-
 def coordinateSimplexBallHomeomorph (n : ℕ) :
     coordinateSimplex n ≃ₜ closedBall (0 : Fin n → ℝ) 1 :=
   (coordinateSimplexBallAmbientHomeomorph n).sets (by
     rw [← coordinateSimplexBallAmbientHomeomorph_image,
       Set.preimage_image_eq _ (coordinateSimplexBallAmbientHomeomorph n).injective])
 
-
 def stdSimplexBallHomeomorph (n : ℕ) :
     coordinateSet ℝ (Fin (n + 1)) ≃ₜ closedBall (0 : Fin n → ℝ) 1 :=
   (stdSimplexCoordinateHomeomorph n).trans (coordinateSimplexBallHomeomorph n)
-
 
 theorem stdSimplexBallHomeomorph_mem_sphere_iff (n : ℕ)
     (x : coordinateSet ℝ (Fin (n + 1))) :
@@ -57,7 +53,6 @@ theorem stdSimplexBallHomeomorph_mem_sphere_iff (n : ℕ)
     (coordinateSimplexBallAmbientHomeomorph n).injective.mem_set_image,
     mem_frontier_coordinateSimplex_iff]
   simp
-
 
 theorem stdSimplexBallHomeomorph_norm_eq_one_iff (n : ℕ)
     (x : coordinateSet ℝ (Fin (n + 1))) :
@@ -83,11 +78,9 @@ def stdSimplexBoundarySphereHomeomorph (n : ℕ) :
   continuous_invFun := ((stdSimplexBallHomeomorph n).symm.continuous.comp
     (continuous_subtype_val.subtype_mk _)).subtype_mk _
 
-
 @[simp]
 theorem stdSimplexBoundarySphereHomeomorph_val (n : ℕ) (x : boundary (Fin (n + 1))) :
     (stdSimplexBoundarySphereHomeomorph n x).val = (stdSimplexBallHomeomorph n x.val).val := rfl
-
 
 @[simp]
 theorem stdSimplexBoundarySphereHomeomorph_symm_val (n : ℕ)

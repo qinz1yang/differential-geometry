@@ -1,28 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryWalls
 
-/-!
-# The open domain of the two-cone fold
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §2,
-with review 21 §4.1–§4.2). For a fold datum `D` of a shape with `θ₁ p₁ = π`, `θ₂ p₂ = π`, the
-base domain of the fold is assembled from open pieces of the upper half-plane:
-the full cone discs `discOne = {|ω₁| < r₁}` about `v₁` and `discTwo = {|ω₂| < r₂}` about `v₂`
-(hyperbolic discs, invariant under the reflections through the vertex, on which the apex germs,
-the wall neighbourhoods and the strip conditions hold), the open triangle `intT`, and the wall
-pieces `patchZero`, `patchOne`, `patchTwo`: reflection-stable neighbourhoods of the walls minus the
-vertices, cut by the real segment conditions on `Re f` (from `Seifert/FilledPantsGeometryWalls`)
-and, inside the cone discs, by wedges `|arg| < π/(2p)` around the walls, so that the phase
-`basePhase ∘ f` is single valued there and agrees with the tube formula on the overlap
-(review 21 §5.3). The mirrored pieces are the preimages under `σ₀`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
 open scoped Topology ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -791,4 +775,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

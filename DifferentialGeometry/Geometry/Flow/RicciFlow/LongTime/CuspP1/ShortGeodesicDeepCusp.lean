@@ -4,14 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
-  GC.Endpoint Set
+  DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **Cusp-level content of `PrescribedCuspMeridian` (fields `loop` … `short`).** For every
-hyperbolic cusp `H` there is one embedded smooth primitive loop of the torus that is, for every
-sufficiently large depth `b`, a geodesic of the depth-`b` cross-section `deepCusp_CPA H b` and
-has `deepCusp_CPA H b`-speed at most `L < 1`. -/
 theorem exists_meridian_deepCusp_CPA2 (H : HyperbolicCusp) :
     ∃ loop : freeLoop Torus,
       _root_.Topology.IsEmbedding loop ∧
@@ -34,4 +30,4 @@ theorem exists_meridian_deepCusp_CPA2 (H : HyperbolicCusp) :
       _ = c₀ := Real.exp_log hc₀
   exact hc (Real.exp (-b)) (Real.exp_pos _) hle
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

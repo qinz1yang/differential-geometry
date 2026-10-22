@@ -1,25 +1,14 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
-/-!
-# Consumer of the level-1 boundary instance (lane BDRY-INST)
-
-The boundary clause of the corrected standing sequence (ratio
-`boundaryCounterexampleRatio δ₀ (n + 1)`, lane BDRY-IDX) on connected universe-`0` carriers is
-inhabited without any counterfactual: every member is the double cusp at its own torus scale, with
-two boundary components.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Seifert GC.GraphManifold GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The boundary clause of the corrected standing sequence, inhabited by double cusps at the
-ratios `δ_{n+1}` (each member with two boundary components). -/
 theorem exists_doubleCusp_boundary_sequence_INST (K : ℕ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
     ∃ (W : ℕ → CompactCarrier.{0}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)

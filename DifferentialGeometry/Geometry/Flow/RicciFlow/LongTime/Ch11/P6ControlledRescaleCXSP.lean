@@ -3,21 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RmRescaleCXS
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G5：实际 backward trace 的整史重标度
-
-使用原 history 的同一 crossing 数据，在实际 rescaleTime / castRescale 端点上构造 trace。
-曲率控制分别核对 stageMetric 与 crossed-terminal 两个部分；后者经真实 terminal open/metric
-的 HEq 搬运，不能用 scalar 或单个 stage 的缩放代替。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -51,7 +43,6 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-/-- 同一实际 trace 在重标度 history 上，首末时刻与端点均经既有 canonical maps 搬运。 -/
 def rescaleTrace_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     {p : (H.toHistory.stageAt t).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
@@ -93,7 +84,6 @@ private theorem rescaleTrace_point_heq_CXSP {a t : Icc (0 : ℝ) H.toHistory.hor
   rw [H.rescaleTrace_point_CXSP hc hat A i hfi hil hf' hl']
   exact trace_point_heq_CXSP (H := H.toHistory) A hij hfi hil hf hl
 
-/-- 对应中间时刻的 trace 点正是原 trace 点的 canonical cast。 -/
 theorem rescaleTrace_point_at_time_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
@@ -112,7 +102,6 @@ theorem rescaleTrace_point_at_time_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon
     ((H.rescale_P6N c hc).toHistory.activeStage_mono (H.rescaleTime_mono_P6X hc hst))).trans
     (H.heq_castRescale_P6X hc s _).symm
 
-/-- 沿实际对应端点，将重标度历史的 trace 搬回原历史。 -/
 def unscaleTrace_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     {p : (H.toHistory.stageAt t).Carrier}
     (B : BackwardPointTrace (H.rescale_P6N c hc).toHistory
@@ -126,7 +115,6 @@ def unscaleTrace_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     (H.activeStage_rescaleTime_P6X hc a) (H.activeStage_rescaleTime_P6X hc t)
     (hle' := H.toHistory.activeStage_mono hat) (H.heq_castRescale_P6X hc t p) B)
 
-/-- 搬回再重标度保留给定 trace；使用真实 backward trace 的唯一性。 -/
 theorem rescaleTrace_unscaleTrace_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
     (B : BackwardPointTrace (H.rescale_P6N c hc).toHistory
@@ -137,7 +125,6 @@ theorem rescaleTrace_unscaleTrace_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
     H.rescaleTrace_CXSP hc hat (H.unscaleTrace_CXSP hc hat B) = B :=
   Subsingleton.elim _ _
 
-/-- 重标度再搬回也保留原 trace。 -/
 theorem unscaleTrace_rescaleTrace_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
@@ -145,7 +132,6 @@ theorem unscaleTrace_rescaleTrace_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
     H.unscaleTrace_CXSP hc hat (H.rescaleTrace_CXSP hc hat A) = A :=
   Subsingleton.elim _ _
 
-/-- 在实际对应时刻与 trace 点，完整四阶加权 stage 曲率控制严格不变。 -/
 theorem rescaleTrace_stage_weight_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
@@ -189,7 +175,6 @@ theorem rescaleTrace_stage_weight_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
         (metricRm04At (H.toHistory.stageMetric j s) z))
       (H.activeStage_rescaleTime_P6X hc s) hx hx
 
-/-- 每次 crossed terminal 的实际 limit metric 与同一 trace 点也保留加权 Rm 控制。 -/
 theorem rescaleTrace_terminal_weight_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
@@ -217,7 +202,6 @@ theorem rescaleTrace_terminal_weight_CXSP {a t : Icc (0 : ℝ) H.toHistory.horiz
   exact (H.toHistory.event i).terminal.weighted_rm_sq_rescale_CXSP c hc r x' x hx
 
 variable {H} in
-/-- 完整 isRmControlled 的双向重标度，包括全部 stage 时刻与全部 crossed-terminal 项。 -/
 theorem isRmControlled_rescaleTrace_iff_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
     {hat : a ≤ t} {p : (H.toHistory.stageAt t).Carrier}
     {A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
@@ -255,4 +239,4 @@ theorem isRmControlled_rescaleTrace_iff_CXSP {a t : Icc (0 : ℝ) H.toHistory.ho
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

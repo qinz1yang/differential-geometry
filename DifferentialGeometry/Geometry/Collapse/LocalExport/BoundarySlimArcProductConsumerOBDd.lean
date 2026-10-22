@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductOBDd
 
-/-!
-# Consumer of the slim interval products (lane S-BD2d, suffix `_OBDd`), group G10b
-
-**`BoundaryGaf02ChainE.exists_arcProduct_decArc_OBDd`**: over EVERY arc `k` of the compact slim
-choice `dec.slim` of the decomposition (`K₃ = ⋃ arcs`), the whole preimage `X₃ ∩ f₃⁻¹(arc k [0, 1])`
-is the image of a smooth injective map `S² × [0, 1] → W` or `T² × [0, 1] → W` with injective
-differential over the arc, whole end fibres included (`exists_arcProduct_OBDd` for the smooth
-embedded base arc of `dec.slim`).
--/
-
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 

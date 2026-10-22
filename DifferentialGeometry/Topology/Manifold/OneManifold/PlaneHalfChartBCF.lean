@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurveBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.ArcHalfChartBCF
 
-/-!
-# Half charts of a curve given by regular functions in a plane chart (lane S-BCF03)
-
-The analytic core of the half charts of the circle-base curve `Γ` of BCF03: let `σ : ℝ² → H` be a
-smooth embedding with injective differential onto the piece `Bs₀ ∩ Oσ` (a circle chart of the
-whole-fibre layer), `T ⊆ Bs₀`, and `u, w` smooth near `0` with independent differentials at `0`
-and `u 0 = w 0 = 0` such that in the chart `T` is `{u = 0, w ≤ 0}` (a corner) or `{u = 0}` (an
-interior point) near `0`. Then `T` has a half chart `HalfChart_BCF` (own base, see
-`HalfChartComponentsBCF`) at `σ 0`, with chart coordinate `0` (corner) or `> 0` (interior):
-
-* `exists_halfChart_of_plane_corner_BCF`, `exists_halfChart_of_plane_interior_BCF`.
-
-Route: `exists_curve_of_independent_BCF` (the curve `c`), `τ = σ ∘ c` (a smooth embedded arc),
-`exists_halfChart_data_corner_BCF` / `…_interior_BCF`, `HalfChart_BCF.ofData_BCF`.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -30,8 +14,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The common part: the arc `τ = σ ∘ c` with its relative embedding property and the open set
-`O₀` cutting out the piece of `T` described by the plane chart. -/
 theorem exists_arc_of_plane_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ) (hσe : IsEmbedding σ)
     (hσd : ∀ x, Injective (fderiv ℝ σ x)) {T Bs₀ Oσ : Set H} (hOσ : IsOpen Oσ)
     (hrange : range σ = Bs₀ ∩ Oσ) (hTB : T ⊆ Bs₀) {u w : E2 → ℝ} {P : Set E2} (hP : IsOpen P)
@@ -107,7 +89,6 @@ theorem exists_arc_of_plane_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ) (hσ
       rw [hrange] at this
       exact this.2
 
-/-- **A corner of `T` in a plane chart has a half chart** (chart coordinate `0` at `σ 0`). -/
 theorem exists_halfChart_of_plane_corner_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) {T Bs₀ Oσ : Set H}
     (hOσ : IsOpen Oσ) (hrange : range σ = Bs₀ ∩ Oσ) (hTB : T ⊆ Bs₀) {u w : E2 → ℝ} {P : Set E2}
@@ -147,7 +128,6 @@ theorem exists_halfChart_of_plane_corner_BCF {σ : E2 → H} (hσ : ContDiff ℝ
     rw [← this]
     exact hLκ
 
-/-- **An interior point of `T` in a plane chart has a half chart** (positive coordinate). -/
 theorem exists_halfChart_of_plane_interior_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) {T Bs₀ Oσ : Set H}
     (hOσ : IsOpen Oσ) (hrange : range σ = Bs₀ ∩ Oσ) (hTB : T ⊆ Bs₀) {u w : E2 → ℝ} {P : Set E2}

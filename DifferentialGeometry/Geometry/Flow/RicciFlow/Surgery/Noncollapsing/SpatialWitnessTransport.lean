@@ -3,12 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private def overlapCastPoint {P Q : OrientedThreeStage.{u}}
@@ -28,9 +28,6 @@ private theorem overlap_scalar_eq {P Q : OrientedThreeStage.{u}}
   cases eq_of_heq hx
   rfl
 
-/-- Equality of the actual stage, metric and point transports the whole spatial
-witness, including its neck-chart assertion. The returned witness is HEq to
-the supplied witness; no new geometric producer is used. -/
 private theorem overlap_spatialWitness_transport {P Q : OrientedThreeStage.{u}}
     (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y)
@@ -43,4 +40,4 @@ private theorem overlap_spatialWitness_transport {P Q : OrientedThreeStage.{u}}
   cases eq_of_heq hx
   exact ⟨W, hW, HEq.rfl⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

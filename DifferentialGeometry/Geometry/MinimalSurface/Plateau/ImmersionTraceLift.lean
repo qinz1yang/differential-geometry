@@ -2,8 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.ImmersionLiftRegularity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-
-
 noncomputable section
 
 open Set Filter Function Manifold ContinuousMap

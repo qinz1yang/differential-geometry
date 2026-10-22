@@ -96,7 +96,6 @@ private theorem summable_homModeCoeff_succ (hT : 0 ≤ T)
     (fun i => mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _))
     (weighted_homModeCoeff_succ_le hT u₀) (u₀.weighted_summable.mul_left (T + 1 / 2))
 
-
 private def homogeneousInitial (u₀ : TensorHs g r s (a + 1)) :
     TensorHs g r s ((a - 1) + 2) :=
   tensorHsInclusion (g := g) (r := r) (s := s) (by linarith) u₀
@@ -193,7 +192,6 @@ theorem heatEvolutionField_toTimeL2 (hT : 0 ≤ T)
       exact ht i
     _ = _ := hr.symm
 
-
 theorem heatEvolutionField_inclusion (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
     (u₀ : TensorHs g r s (a + 2)) :
@@ -263,7 +261,6 @@ theorem heatDuhamelEvolution_inclusion (hT : 0 < T)
       maximalRegularityDuhamelMap a hT u₀ F := by
   rw [heatDuhamelEvolution, heatEvolution_inclusion hT.le hc]
   rfl
-
 
 private theorem homogeneous_solutionField_zero (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s)) :

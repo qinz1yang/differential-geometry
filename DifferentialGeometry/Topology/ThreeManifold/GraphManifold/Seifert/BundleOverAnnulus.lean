@@ -11,58 +11,16 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Algebra.Ring.Periodic
 
-/-!
-# Circle bundles over an annulus
-
-Chapter 6, lane RG01c: the annulus part of RG01 in the form fixed by external review 5
-(`docs/geometrization/review/out/review-p1-elementarize-plan.md`, §2 and rows 2.2–2.4): one
-monodromy, no `Diff⁺(S¹) ≃ SO(2)`, a cutoff in the straightening time, and the rotation winding
-kept and absorbed by the second port. Everything here is unconditional.
-
-(1) Straightening family (`AnnulusStraightening`). `cexp t = exp (2πit)` is a covering and a local
-diffeomorphism `ℝ → S¹`; continuous maps from simply connected spaces lift, smooth maps lift
-smoothly, and two lifts differ by one integer on a connected space. For a lift `F` of a circle map,
-`straightenLift F t x = (1 - t) F x + t (x + F 0)` is the lift homotopy `H_t`; replacing `F` by
-`F + n` shifts it by `n` (`straightenLift_add_const`), so `H_t` is independent of the lift mod `ℤ`.
-The time is `cutoff s₁ s₂ r` (`0` for `r ≤ s₁`, `1` for `r ≥ s₂`, smooth) and the base point is
-frozen by `freeze s₁ s₂ r` (`r` for `r ≤ s₁`, `s₂` for `r ≥ s₂`). For a fibre-preserving
-diffeomorphism `Ψ₀` of `(S¹ × ℝ) × S¹` (the transition over the overlap annulus),
-`exists_oriented_lift` lifts `Ψ₀` to `ℝ³`, shows the fibre derivative never vanishes and has one
-sign, and separates a fixed reflection `z ↦ z ^ ε`, `ε = ±1`. `exists_straightening` returns a
-fibre-preserving diffeomorphism `Ψ` with `Ψ = Ψ₀` for `r ≤ s₁`, `Ψ(θ, r, z) = σ(θ) z ^ ε` for
-`r ≥ s₂`, `σ(θ)` the transition at `(θ, s₂)` evaluated at `1` (a rotation family whose winding is
-not removed), and in between `Ψ` is `cexp ∘ H_{cutoff r}` of every lift of the frozen fibre map.
-The parametrised inverse comes from `exists_contDiffOn_inverse_of_bijective` on the cover;
-`fibreDiffeo` is each `H_t` as a circle diffeomorphism.
-
-(2) Annulus with two charts. An `AnnulusChartPair F` is a cover of the base of `F` by an inner and
-an outer open set with charts over the projection, coordinates `S¹ × ℝ ≃ inner ∩ outer`, an angle
-on the outer set restricting to the first coordinate, and openness of the two ends
-(`innerPart s`, `outerPart s`: the chart domain minus the far side of radius `s`). The transition
-in coordinates is `transition`. With three charts (inner on `innerPart s₁`, the straightened chart
-on the overlap, the rotated outer chart on `outerPart s₂`) all transitions are `1`
-(`straightAtlas`), so `PrincipalAtlas.productOfCoboundary` gives `exists_product`: a product
-`U ≃ base × S¹` over the projection equal to the inner chart on `innerPart s₁` and to
-`σ(angle) · (outer chart) ^ ε` on `outerPart s₂`. No orientation input is needed: the overlap is
-connected, so the transition has one fibre orientation and `ε` records it.
-
-(3) Ports. `exists_product_ports` and `exists_product_portCollars`: for base collars `β₁` in
-`innerPart s₁` and `β₂` in `outerPart s₂` with `angle ∘ β₂ = e ∘ fst`, the first port collar is
-unchanged and the second becomes the product port after the torus reparametrisation
-`ψ(s, f) = (s, (σ(e s)⁻¹ f) ^ ε)`, which fixes the base circle and carries the winding of
-`σ ∘ e` (the shape `collar (ψ p.1, p.2) = Φ⁻¹ (β p, f)` asked by `Elementarize`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace AnnulusStraightening
 
@@ -184,8 +142,6 @@ theorem exists_int_of_cexp_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpac
     have h5 : (0 : ℤ) < k - n := by exact_mod_cast h3
     have h6 : k - n < (1 : ℤ) := by exact_mod_cast h4
     omega
-
-
 
 def straightenLift (F : ℝ → ℝ) (t x : ℝ) : ℝ := (1 - t) * F x + t * (x + F 0)
 
@@ -337,7 +293,6 @@ theorem deriv_liftFamily_pos (hG : ContDiff ℝ ∞ G)
   · rw [← h]
     linarith
   · nlinarith
-
 
 theorem bijective_of_deriv_pos_of_add_int {f : ℝ → ℝ} (hpos : ∀ x, 0 < deriv f x)
     (hper : ∀ x (n : ℤ), f (x + n) = f x + n) : Function.Bijective f := by
@@ -527,7 +482,6 @@ def straightenDiffeo (hG : ContDiff ℝ ∞ G) (hper : ∀ p x, G (p, x + 1) = G
     exact h.congr fun v => straightenInv_coverMap hG hper hpos hwind hR₂ v
 
 end Straighten
-
 
 theorem contMDiff_zpow_sign {ε : ℤ} (hε : ε = 1 ∨ ε = -1) :
     ContMDiff (𝓡 1) (𝓡 1) ∞ (fun z : Circle => z ^ ε) := by
@@ -719,7 +673,6 @@ theorem exists_oriented_lift (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) :
       rw [cexp_neg, zpow_neg_one]
 
 end LiftAnalysis
-
 
 def fibreDiffeo (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle))
     (hΨ : ∀ u, (Ψ u).1 = u.1) (q : Circle × ℝ) : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle where
@@ -1245,4 +1198,4 @@ end Atlas
 
 end AnnulusChartPair
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -4,33 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecor
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-REPROVE-A (G4)：在 join 之后把 δ 钉成常值 `d` 的 records 重选（参数级 + record 级）
-
-reference：`ST/CutoffAccuracyGluing.lean:96 exists_prescribed_accuracy_records_at_join`（连同 private
-`affine_future_delta_budget`:52）。astra 版输入 `A : AffineEventPrefix K J …`（在
-`SH/CutoffRecordConcatenation`，reference-only，W8 没有），并把 `q` 写死成
-`pH.spliceAfter (translate_cutoff_parameters pK …) H.horizon`。
-这里的**通用版**把两者都去掉：`J : ObservedHistory` 任意，`q` 任意，join 时刻 `T` 与常值 `d` 任意，
-`AffineEventPrefix` 带来的「未来事件的 `q.delta ≤ d`」换成显式 binder `hcut`（astra 的
-`affine_future_delta_budget` 正是在 `AffineEventPrefix` 下证明该 binder；那一步属于 record 拼接
-（S3 / `CutoffRecordConcatenation`）的适配，不在本组）。
-
-结论与 astra 逐条对应：`p := q.spliceAfter {q with delta := fun _ => d} T` 的 δ antitone、半径不变、
-`t ≤ T` 处与 `q` 一致、`t > T` 处 `δ = d`；并且对 `q` 下的任意 records 族（带 canonical window）
-重选出 `p` 下的 records 族，六个 record 字段（nominalRadius / delta / order / neck / backward / static）保留，
-canonical window 保留。
--/
-
 noncomputable section
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 常值 δ 的未来参数：`q` 只把 `delta` 换成常值 `d`（`0 < d < 1`）。 -/
 def constDeltaAfter_C11RA (q : CutoffParameters) {d : ℝ} (hd : 0 < d) (hdone : d < 1) :
     CutoffParameters :=
   { q with
@@ -38,13 +19,10 @@ def constDeltaAfter_C11RA (q : CutoffParameters) {d : ℝ} (hd : 0 < d) (hdone :
     delta_pos := fun _ _ => hd
     delta_lt_one := fun _ _ => hdone }
 
-/-- join `T` 之后 δ 钉成 `d` 的参数：`T` 之前是 `q`，之后是 `constDeltaAfter_C11RA`。 -/
 def prescribedAccuracy_C11RA (q : CutoffParameters) (T : ℝ) {d : ℝ} (hd : 0 < d)
     (hdone : d < 1) : CutoffParameters :=
   q.spliceAfter (constDeltaAfter_C11RA q hd hdone) T
 
-/-- **G4 主定理**：join `T` 之后把 δ 钉成 `d`（`0 < d < 1`，`d ≤ q.delta T`，未来事件 `q.delta ≤ d`），
-参数与 records 同时重选。 -/
 theorem exists_prescribed_accuracy_records_C11RA {J : ObservedHistory.{u}} (q : CutoffParameters)
     {T d : ℝ} (hd : 0 < d) (hdone : d < 1)
     (hanti : AntitoneOn q.delta (Icc 0 T)) (hjoin : d ≤ q.delta T)
@@ -102,9 +80,6 @@ theorem exists_prescribed_accuracy_records_C11RA {J : ObservedHistory.{u}} (q : 
       rfl rfl rfl rfl HEq.rfl rfl rfl rfl rfl
       (R i).static (S i).static (hS i).2.2.2.2.2 (hwin i)
 
-/-- **Consumer（G4）**：显式参数 `quadParameters_C11RA`（`δ = 1/(2(t+1)²)`）在 `T = 1`、`d = 1/8`
-处满足主定理的全部几何前提，所以对任意 history 与任意带 canonical window 的 records 族都能把 δ
-在 `t > 1` 后钉成 `1/8`。 -/
 theorem quadParameters_prescribed_C11RA {J : ObservedHistory.{u}}
     (R : ∀ i : Fin J.eventCount, GeometricCutoffRecord J i quadParameters_C11RA)
     (hwin : ∀ i b, ((R i).static b).hasCanonicalWindow) :
@@ -133,4 +108,4 @@ theorem quadParameters_prescribed_C11RA {J : ObservedHistory.{u}}
   obtain ⟨S, hS, hSwin⟩ := hrec R hwin
   exact ⟨_, hanti', hafter, hneck, S, fun i => (hS i).2.2.2.2.2, hSwin⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

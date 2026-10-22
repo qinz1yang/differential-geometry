@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.BoundedGeometry
 
-
-
-
 set_option autoImplicit false
 
 noncomputable section

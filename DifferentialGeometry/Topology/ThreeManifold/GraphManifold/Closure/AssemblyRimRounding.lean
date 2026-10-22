@@ -1,27 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
-/-!
-# Chapter-14 assembly, item L1: the ONE standard rim rounding function
-
-The frozen interface V2 (`build-logs/scratch/ASM-FIX/AssemblyInterfacesV2.lean:86–107`; review item 2,
-disposition D3) replaces the V1 structure `RimRounding` by one fixed function
-`standardRimRounding (x, y) = roundedMin (1/4) x y` (defined in `AssemblyCertificateParts.lean`).
-This file proves its four frozen facts and the band facts the later L1 steps use.
-
-* `contDiff_standardRimRounding`: smooth (V2 verbatim).
-* `fderiv_standardRimRounding_ne_zero`: the differential never vanishes. STRENGTHENING of the V2
-  statement `standardRimRounding_regular`, whose hypothesis `standardRimRounding v = 0` is not
-  needed: along the diagonal `(1, 1)` the function grows with slope one
-  (`standardRimRounding_add_diag`). The verbatim V2 form is kept as an `example`.
-* `standardRimRounding_nonpos_iff`, `standardRimRounding_nonneg_iff` (the point `v` is implicit, for
-  the `explicitVarsOfIff` linter; otherwise V2 verbatim): outside the open unit box the
-  ball–handle side `{ψ ≤ 0}` is the concave union `{y ≤ 0} ∪ {x ≤ 0}` and the circle-region side
-  `{ψ ≥ 0}` is the quadrant (V2 verbatim).
-* band facts: `{ψ ≤ 0}` contains `{y ≤ 0} ∪ {x ≤ 0}` everywhere, and its extra points (the fillet)
-  lie in `{0 < x, 0 < y, x + y < 3/4}`, inside the open unit box.
-* `rimBall`: the explicit endpoint label of rim `(k, b)` (V2 verbatim).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,9 +8,7 @@ open Set Function
 open DifferentialGeometry.Topology.Manifold.CornerRounding
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## Smoothness and regularity -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem contDiff_standardRimRounding : ContDiff ℝ ∞ standardRimRounding :=
   contDiff_roundedMin rimRoundingWidth
@@ -40,7 +16,6 @@ theorem contDiff_standardRimRounding : ContDiff ℝ ∞ standardRimRounding :=
 theorem rimRoundingWidth_pos : 0 < rimRoundingWidth := by
   norm_num [rimRoundingWidth]
 
-/-- Translation along the diagonal adds the translation length. -/
 theorem standardRimRounding_add_diag (v : ℝ × ℝ) (t : ℝ) :
     standardRimRounding (v + (t, t)) = standardRimRounding v + t := by
   simp only [standardRimRounding, roundedMin, Prod.fst_add, Prod.snd_add]
@@ -48,7 +23,6 @@ theorem standardRimRounding_add_diag (v : ℝ × ℝ) (t : ℝ) :
   rw [h]
   ring
 
-/-- The derivative of the standard rim rounding along the diagonal is one. -/
 theorem fderiv_standardRimRounding_diag (v : ℝ × ℝ) :
     fderiv ℝ standardRimRounding v (1, 1) = 1 := by
   have hdiff : DifferentiableAt ℝ standardRimRounding v :=
@@ -71,19 +45,11 @@ theorem fderiv_standardRimRounding_diag (v : ℝ × ℝ) :
     (hasDerivAt_id (0 : ℝ)).const_add (standardRimRounding v)
   exact hcomp.unique hid
 
-/-- **Regularity, strengthened.** The differential of `standardRimRounding` vanishes nowhere. -/
 theorem fderiv_standardRimRounding_ne_zero (v : ℝ × ℝ) : fderiv ℝ standardRimRounding v ≠ 0 := by
   intro h
   have h1 := fderiv_standardRimRounding_diag v
   rw [h] at h1
   simp at h1
-
-/-- The V2 statement `standardRimRounding_regular`, verbatim (its hypothesis is not needed). -/
-example (v : ℝ × ℝ) (hv : standardRimRounding v = 0) :
-    fderiv ℝ standardRimRounding v ≠ 0 :=
-  (fun _ => fderiv_standardRimRounding_ne_zero v) hv
-
-/-! ## Sign facts -/
 
 theorem standardRimRounding_le_min (v : ℝ × ℝ) : standardRimRounding v ≤ min v.1 v.2 :=
   roundedMin_le_min rimRoundingWidth_pos v.1 v.2
@@ -96,14 +62,12 @@ theorem nonneg_of_standardRimRounding_nonneg (v : ℝ × ℝ) (h : 0 ≤ standar
     0 ≤ v.1 ∧ 0 ≤ v.2 :=
   nonneg_of_roundedMin_nonneg rimRoundingWidth_pos h
 
-/-- The fillet: a point of `{ψ ≤ 0}` off `{y ≤ 0} ∪ {x ≤ 0}` lies in the thin corner band. -/
 theorem band_of_standardRimRounding_nonpos (v : ℝ × ℝ) (hx : 0 < v.1) (hy : 0 < v.2)
     (h : standardRimRounding v ≤ 0) : v.1 + v.2 < 3 / 4 := by
   have hb := (band_of_roundedMin_nonpos rimRoundingWidth_pos hx hy h).2
   norm_num [rimRoundingWidth] at hb
   linarith
 
-/-- A removed point of the quadrant lies in the thin corner band. -/
 theorem band_of_standardRimRounding_neg (v : ℝ × ℝ) (hx : 0 ≤ v.1) (hy : 0 ≤ v.2)
     (h : standardRimRounding v < 0) : v.1 + v.2 < 3 / 4 := by
   have hb := (band_of_roundedMin_neg rimRoundingWidth_pos hx hy h).2
@@ -130,7 +94,6 @@ theorem one_le_of_not_mem_rimBox_one {v : ℝ × ℝ} (hv : v ∉ rimBox 1) (hx 
   · rw [abs_of_nonneg hy]
     linarith
 
-/-- V2 verbatim: outside the open unit box, the ball–handle side is the concave union. -/
 theorem standardRimRounding_nonpos_iff {v : ℝ × ℝ} (hv : v ∉ rimBox 1) :
     standardRimRounding v ≤ 0 ↔ (v.2 ≤ 0 ∨ v.1 ≤ 0) := by
   refine ⟨fun h => ?_, standardRimRounding_nonpos_of v⟩
@@ -140,7 +103,6 @@ theorem standardRimRounding_nonpos_iff {v : ℝ × ℝ} (hv : v ∉ rimBox 1) :
   have h1 := one_le_of_not_mem_rimBox_one hv hne.2.le hne.1.le
   linarith
 
-/-- V2 verbatim: outside the open unit box, the circle-region side is the quadrant. -/
 theorem standardRimRounding_nonneg_iff {v : ℝ × ℝ} (hv : v ∉ rimBox 1) :
     0 ≤ standardRimRounding v ↔ (0 ≤ v.1 ∧ 0 ≤ v.2) := by
   refine ⟨nonneg_of_standardRimRounding_nonneg v, fun h => ?_⟩
@@ -149,7 +111,6 @@ theorem standardRimRounding_nonneg_iff {v : ℝ × ℝ} (hv : v ∉ rimBox 1) :
   have h1 := one_le_of_not_mem_rimBox_one hv h.1 h.2
   linarith
 
-/-- The ball–handle side `{ψ ≤ 0}` is the concave union plus the fillet inside the unit box. -/
 theorem standardRimRounding_nonpos_iff_or_fillet {v : ℝ × ℝ} :
     standardRimRounding v ≤ 0 ↔
       (v.2 ≤ 0 ∨ v.1 ≤ 0 ∨ (0 < v.1 ∧ 0 < v.2 ∧ v ∈ rimBox 1 ∧ standardRimRounding v ≤ 0)) := by
@@ -167,10 +128,6 @@ theorem standardRimRounding_nonpos_iff_or_fillet {v : ℝ × ℝ} :
     · exact standardRimRounding_nonpos_of v (Or.inr h)
     · exact h.2.2.2
 
-/-! ## Rim labels -/
-
-/-- V2 verbatim (review item 2, D3): the explicit endpoint label of rim `(k, b)`: the ball at the
-end `b` of handle `k` (`k` at `b = false`, `k + 1 mod len` at `b = true`). -/
 def rimBall (len : ℕ) (k : Fin len) (b : Bool) : Fin len :=
   if b then finRotate len k else k
 
@@ -178,4 +135,4 @@ def rimBall (len : ℕ) (k : Fin len) (b : Bool) : Fin len :=
 
 @[simp] theorem rimBall_true (len : ℕ) (k : Fin len) : rimBall len k true = finRotate len k := rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

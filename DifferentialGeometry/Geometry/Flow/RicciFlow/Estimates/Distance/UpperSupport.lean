@@ -10,7 +10,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -667,4 +667,4 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
         simp only [A]
         ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

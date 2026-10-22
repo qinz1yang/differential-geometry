@@ -1,33 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportTubes74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportEdgeCross74
 
-/-!
-# Draft 74, D74-6: junctions and labelled corner tubes transported between carriers of ANY kinds
-
-Lane O-CROSS, G3. Same constructions as `JunctionsV2.mapCarrier74` and
-`LabelledCornerTubes.mapCarrier74` (lane C14-REG-CHAIN by S-REG-CHAIN, G23) over
-`EdgeBundle.mapCarrierCross74`: **`JunctionsV2.mapCarrierCross74 e J`**,
-**`LabelledCornerTubes.mapCarrierCross74 e T`**.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 attribute [local instance] diskChartsBase_FC39P0
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-/-- **The junctions transported along `e`** (carriers of ANY kinds; D74-6, faces package). -/
 def JunctionsV2.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
     {S : SlimPiecesV2 W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
@@ -133,8 +123,6 @@ def JunctionsV2.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
       endSet_mapCarrier74_of]
     exact image_mono h
 
-/-- **The labelled corner tubes transported along `e`** (carriers of ANY kinds; D74-6,
-tube package). -/
 def LabelledCornerTubes.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
     {S : SlimPiecesV2 W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
@@ -180,4 +168,4 @@ def LabelledCornerTubes.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model,
     rw [CircleBundle.mapCarrier74_region, mem_image_iff_symm_R74]
     exact Iff.rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

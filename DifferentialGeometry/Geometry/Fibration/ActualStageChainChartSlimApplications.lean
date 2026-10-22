@@ -1,25 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartSlim
 
-/-!
-# Consumers of CGP06 / CGP07 on the chain, slim charts
-
-* `Gaf02Chain.slimPatch_existsUnique_of_graph_BASP`: for a GIVEN SGP04 graph (the assembly's one
-  choice, D71-2), each target `a ∈ B(0, 5.5·10⁵Δ)` is the retained coordinate of exactly one point
-  of the slim patch `V_j⁰`.
-* `Gaf02Chain.slimPatch_existsUnique_BASP`: the same from `R` (frozen form).
-* `Gaf02Chain.slimPatch_compact_core_BASP`: the part of `V_j⁰` over the closed `4·10⁵Δ`-ball is
-  compact.
-* `Gaf02Chain.slim_retained_coordinate_ne_zero_BASP`: CGP06 makes `u_j` injective on every plane `L_x`
-  of the slim cloud (a nonzero `v ∈ L_x` has `u_j v ≠ 0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,8 +28,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **One sheet over every target, for a given rough graph**: each `a ∈ B(0, 5.5·10⁵Δ)` is the
-retained coordinate of exactly one point of the slim patch `V_j⁰`. -/
 theorem slimPatch_existsUnique_of_graph_BASP
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
@@ -68,8 +53,6 @@ theorem slimPatch_existsUnique_of_graph_BASP
   obtain ⟨w, hw, hwa⟩ := hbij.surjOn ha
   exact ⟨w, ⟨hw, hwa⟩, fun w' hw' => hbij.injOn hw'.1 hw (hw'.2.trans hwa.symm)⟩
 
-/-- **One sheet over every target** (from `R`): each `a ∈ B(0, 5.5·10⁵Δ)` is the retained
-coordinate of exactly one point of the slim patch `V_j⁰`. -/
 theorem slimPatch_existsUnique_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset) {a : ℝ}
     (ha : a ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ))) :
@@ -79,7 +62,6 @@ theorem slimPatch_existsUnique_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
     Exists.elim h3 fun zc h4 =>
       C.slimPatch_existsUnique_of_graph_BASP R j sgn cc zsgn zc h4.1 h4.2.1 h4.2.2 ha
 
-/-- **The compact core of the slim patch**: `V_j⁰ ∩ {|R_j⁻¹u_j| ≤ 4·10⁵Δ}` is compact. -/
 theorem slimPatch_compact_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset) :
     IsCompact (C.slimPatch_BAS j ∩
@@ -90,8 +72,6 @@ theorem slimPatch_compact_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
   obtain ⟨-, -, -, -, hK⟩ := hK
   exact hK _ (closedBall_subset_ball (by linarith)) (isCompact_closedBall 0 _)
 
-/-- **The retained coordinate is injective on the slim planes** (CGP06): at a slim-cloud point `x`
-with a preimage `q` in chart `j` (`|η_j(q)| ≤ 8·10⁵Δ`), a nonzero `v ∈ L_x` has `u_j v ≠ 0`. -/
 theorem slim_retained_coordinate_ne_zero_BASP
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset)

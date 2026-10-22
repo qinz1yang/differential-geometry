@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRZSeqBSTD1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 
-/-!
-# The joint (BA) producer per member, at the member's index (lane BSTD2, G2-pre)
-
-Review 69 (D69-3) / text v1 H1: a tail member must carry a `BoundarySupply` (with BCG02's joint (BA)
-certificates `ba_spec`) at the register's parameters and the member's index `n + 1`. The (BA)
-certificates come only from the joint producer `lc88_boundary_packets_BFRZ_BA_BIND` (lane
-BCG2-BIND), whose per-member conclusion is T3B-BFRZ's (the same `P, ρ, ĝ, O, F`) with the (BA) block
-appended on `F.forgetBFR_BFZD`. As lane BSTG-D1 did for T3B-BFRZ (`BoundaryPacketsOutBFRZ_BSTD1`):
-
-* `BoundaryPacketsOutBA_BSTD2`: that per-member conclusion as ONE definition, verbatim (generator
-  `build-logs/scratch/BSTD2/gen_ba.py`), member `(W, g, B)`, ratio `δn`, BCP04.a index `idx`, error
-  `θ` as parameters; `lc88_boundary_packets_BA_out_BSTD2` (verbatim check, index `n`).
-* `BoundaryPacketsOutBA_BSTD2.toBFRZ_BSTD2`: it contains T3B-BFRZ's per-member conclusion (drop the
-  (BA) block; the SAME `P, ρ, ĝ, O, F`).
-* `BoundaryPacketsOutBA_BSTD2.supply_BSTD2`: for every orientation, ONE `BoundarySupply` at index
-  `m` (BAUG-A's packaging of the same data, `lc88_boundarySupply_BAUGA`'s proof per member).
-* `BoundaryPacketsOutBA_BSTD2.mono_index_BSTD2`, `lc88_boundary_packets_BA_out_succ_BSTD2`: the
-  BCP04.a index raised to the member's counterexample index `n + 1` (BSA06 pair kernel per member,
-  as `lc88_boundary_packets_BFRZ_out_succ_BSTD1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -49,9 +28,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T3B-BFRZ's per-member conclusion with BCG02's joint (BA) block on the SAME family**
-(`lc88_boundary_packets_BFRZ_BA_BIND`, verbatim after `∀ᶠ n`) for ONE member `(W, g, B)` at the
-ratio `δn`, with the BCP04.a index `idx`, the prefix values and the (BA) error `θ`. -/
 def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ)
     (B : NearlyCuspidalBoundary W g K δn) (idx : ℝ) (Λ w : ℝ) (β : ℕ → ℝ)
@@ -66,7 +42,6 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
       ρ p < 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
     (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
-    -- BCUSP-1: the late `ρ` certificate and the cusp certificates B3–B5 on the SAME `P`, `ρ`
     (∀ r : ℝ, 0 < r →
       1000 * δn ^ 2 <
         w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
@@ -83,7 +58,7 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
         letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
           ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
           (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-        ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+        ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
             (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
           (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
             ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -160,14 +135,12 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
           {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
           {x | ENNReal.ofReal 20 < distanceToBoundary W g x}
           {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM,
-        -- ranks on U₀ = {D > 5}
         (∀ x : W.pieceInterior ⊤,
           ENNReal.ofReal 5 < distanceToBoundary W g x →
           scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y)
               (fun y => hρpos y) β x =
             @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρpos β
               x) ∧
-        -- every per-centre consumer domain is an actual g-ball with the distances of W
         (∀ j : W.pieceInterior ⊤,
           ENNReal.ofReal 10 < distanceToBoundary W g j →
           Subtype.val '' Metric.ball j
@@ -177,14 +150,12 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
           ∀ y ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
             ∀ z ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
               riemannianEDistOf g y.val z.val = edist y z) ∧
-        -- the zero balls are actual g-balls of W
         (letI := F.instMetricN
         letI := F.instChartedN
         letI := F.instMetricC
         ∀ z (hz : z ∈ F.zero.centres),
           Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
             riemannianBallOf g z.val (F.zero.zero z hz).radius) ∧
-        -- weak-edge distance locality on the active edge domains
         (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
           Metric.infDist x (closure {y : W.pieceInterior ⊤ |
               @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -193,7 +164,6 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
               x.val (@closure W.Carrier _ {y : W.Carrier |
                 @isEdgePoint.{0, 0} _ ((inducedMetricSpace g).rescale (ρ y)⁻¹
                   (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-        -- weak-edge distance locality on the revised (active) edge domains
         (∀ j ∈ F.edgeB.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
           Metric.infDist x (closure {y : W.pieceInterior ⊤ |
               @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -202,23 +172,19 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
               x.val (@closure W.Carrier _ {y : W.Carrier |
                 @isEdgePoint.{0, 0} _ ((inducedMetricSpace g).rescale (ρ y)⁻¹
                   (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-        -- BZ-1: the original-metric zero certificates of the producer v2 on `F.zero`
         (letI := F.instMetricN
         letI := F.instChartedN
         letI := F.instMetricC
-        -- (A6') enlarged zero curvature of the ORIGINAL metric
         (∀ c (hc : c ∈ F.zero.centres),
           ∀ y ∈ riemannianBallOf g c.val (400 * (F.zero.zero c hc).radius),
           SectionalBoundedBelowAt g y
             (-((1 / 60) ^ 2 * ((F.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
-        -- (I) `ĝ` is `g` on the enlarged zero balls
         (∀ c (hc : c ∈ F.zero.centres),
           Subtype.val '' Metric.ball c (400 * (F.zero.zero c hc).radius) =
             riemannianBallOf g c.val (400 * (F.zero.zero c hc).radius) ∧
           ∀ y ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
             ∀ z ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
               riemannianEDistOf g y.val z.val = edist y z) ∧
-        -- (TD) test domains inside `B(c, 11 r_c)`
         (∀ c (hc : c ∈ F.zero.centres), ∀ q, (F.zero.zero c hc).radius / 10 ≤ dist c q →
           dist c q ≤ 10 * (F.zero.zero c hc).radius →
           (∀ x ∈ @Metric.ball _ ((inducedMetricSpace ĝ).rescale (ρ q)⁻¹
@@ -230,17 +196,15 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
                 (inv_pos.mpr (F.zero.zero c hc).radius_pos)).rescale lam
                 hlam).toPseudoMetricSpace q ζ⁻¹,
               x ∈ Metric.ball c (11 * (F.zero.zero c hc).radius)) ∧
-        -- (A3') LC62 for the points of `W`
         ∀ c (hc : c ∈ F.zero.centres), ∀ q : W.Carrier,
           riemannianEDistOf g c.val q ≤
             ENNReal.ofReal (10 * (F.zero.zero c hc).radius) →
           T / 20 ≤ (F.zero.zero c hc).radius / ρ q) ∧
-        -- T3: the labelled product alternative OR the separation of zero balls and collars
         (letI := F.instMetricN
         letI := F.instChartedN
         letI := F.instMetricC
         (∃ (i j : Fin P.cusp.count), i ≠ j ∧
-          ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1)
+          ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1)
             W.Carrier ∞,
             (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
               ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -256,8 +220,6 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
         Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
             riemannianBallOf g z.val (F.zero.zero z hz).radius)
           (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) ∧
-        -- BCG2-BIND: BCG02 (BA) on the projection `F.forgetBFR_BFZD` of the SAME `F`
-        -- BCG02 at the circle references: value AND differential with ONE unit row (BCG-7 G6)
         (∀ (j : W.pieceInterior ⊤) (hj : j ∈ F.forgetBFR_BFZD.circle.centres)
           (bb : Fin P.cusp.count),
           (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
@@ -282,8 +244,6 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
                     c.coord) x u) 0| ≤
                 θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                   (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)) ∧
-        -- BCG02 at the REVISED (active) edge references `F.edgeB`: value AND differential
-        -- with ONE sign (BCG-7/BCG-8 G8)
         (∀ (j : W.pieceInterior ⊤) (hj : j ∈ F.forgetBFR_BFZD.edgeB.centres)
           (bb : Fin P.cusp.count),
           (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
@@ -301,7 +261,6 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
                 a * mvfderiv 𝓘(ℝ, E3) (F.forgetBFR_BFZD.edgeB.coord_BCG1 j hj) x u| ≤
                 θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                   (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)) ∧
-        -- BCG02 at the slim references: value AND differential with ONE sign (BCG-8 G9)
         ∀ (j : W.pieceInterior ⊤) (hj : j ∈ F.forgetBFR_BFZD.slim.centres)
           (bb : Fin P.cusp.count),
           (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
@@ -321,8 +280,6 @@ def BoundaryPacketsOutBA_BSTD2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
                 θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                   (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)
 
-/-- **Verbatim check**: the joint (BA) producer with its per-member conclusion written as
-`BoundaryPacketsOutBA_BSTD2` (BCP04.a index `idx = n`, as in the producer). -/
 theorem lc88_boundary_packets_BA_out_BSTD2
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)
@@ -379,8 +336,6 @@ variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {B : NearlyCuspidalBoundary W g K δn} {Λ w : ℝ} {β : ℕ → ℝ}
   {Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN θ : ℝ}
 
-/-- **The joint per-member conclusion contains T3B-BFRZ's** (the SAME `P, ρ, ĝ, O`, and for every
-orientation the SAME `F`; the (BA) block is dropped). -/
 theorem BoundaryPacketsOutBA_BSTD2.toBFRZ_BSTD2 {idx : ℝ}
     (h : BoundaryPacketsOutBA_BSTD2 W g K A δn B idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ
       δ εr e T V vs ζ Λ' βd εN θ) :
@@ -394,9 +349,6 @@ theorem BoundaryPacketsOutBA_BSTD2.toBFRZ_BSTD2 {idx : ℝ}
   obtain ⟨F, r1, r2, r3, r4, r5, r6, r7, -⟩ := hF oM
   exact ⟨F, r1, r2, r3, r4, r5, r6, r7⟩
 
-/-- **ONE `BoundarySupply` per orientation from the joint per-member conclusion** at a natural
-index `m` (BAUG-A's packaging, `lc88_boundarySupply_BAUGA`, per member: the SAME
-`P, ρ, ĝ, O, F`). -/
 theorem BoundaryPacketsOutBA_BSTD2.supply_BSTD2 {m : ℕ}
     (h : BoundaryPacketsOutBA_BSTD2 W g K A δn B (m : ℝ) Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax
       τ γ δ εr e T V vs ζ Λ' βd εN θ)
@@ -426,8 +378,6 @@ theorem BoundaryPacketsOutBA_BSTD2.supply_BSTD2 {m : ℕ}
     geometric_cases := r7
     ba_spec := ba }⟩
 
-/-- **Raising the BCP04.a index of the joint per-member conclusion** (only the BCP04.a clause reads
-`idx`). -/
 theorem BoundaryPacketsOutBA_BSTD2.mono_index_BSTD2 {idx idx' : ℝ}
     (hup : ∀ ρ : W.Carrier → ℝ, (∀ p, 0 < ρ p) →
       (∀ p, ρ p < 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
@@ -442,9 +392,6 @@ theorem BoundaryPacketsOutBA_BSTD2.mono_index_BSTD2 {idx idx' : ℝ}
   exact ⟨P, hP, hδn, ρ, hρpos, hsm, hlip, hlc, hcol, h1, h2, h3, h4, h5,
     hup ρ hρpos (fun p => (hlc p).2), hrest⟩
 
-/-- **The joint (BA) producer per member at the member's counterexample index** `n + 1` (the
-accepted IDX4 member form; per member from the BSA06 pair kernel `bsa06_pair_BDRY2`, as
-`lc88_boundary_packets_BFRZ_out_succ_BSTD1`). -/
 theorem lc88_boundary_packets_BA_out_succ_BSTD2
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)

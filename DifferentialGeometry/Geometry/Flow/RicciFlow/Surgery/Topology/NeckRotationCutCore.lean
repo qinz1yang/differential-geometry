@@ -32,8 +32,8 @@ variable [Finite ι] [T2Space M] [LocallyPathConnectedSpace M]
   (hf' : ∀ i, _root_.Topology.IsOpenEmbedding (f' i))
   (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
   (hdisj' : Pairwise fun i j => Disjoint (range (f' i)) (range (f' j)))
-  (e : ι → (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2 ≃
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2))
+  (e : ι → (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2 ≃
+    DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2))
   (hmap : ∀ i z, f' i z = f i ⟨(e i z.val.1, z.val.2), z.property⟩)
 
 theorem cuttingSphereComponent_map_of_sphere_reparametrization (b : ι × Bool) :
@@ -98,8 +98,8 @@ theorem cuttingSphereComponent_mem_scalarSublevelComponents_iff_sphere_reparamet
     (hf' : ∀ i, _root_.Topology.IsOpenEmbedding (f' i))
     (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
     (hdisj' : Pairwise fun i j => Disjoint (range (f' i)) (range (f' j)))
-    (e : ι → (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2 ≃
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Sphere 2))
+    (e : ι → (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2 ≃
+      DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2))
     (hmap : ∀ i z, f' i z = f i ⟨(e i z.val.1, z.val.2), z.property⟩)
     (b : ι × Bool) :
     cuttingSphereComponent hδ f' hf' hdisj' b ∈ scalarSublevelComponents U g f' K ↔
@@ -172,7 +172,7 @@ theorem cuttingSphereComponent_mem_comp_bufferedCylinderRotation
 end Rotation
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 universe u
@@ -212,4 +212,4 @@ theorem rotatedDatum_cuttingSphereComponent_mem [Finite ι] (K : ℝ)
   exact cuttingSphereComponent_mem_comp_bufferedCylinderRotation (fun i => fun q : bufferedCylinder (δ i) => ((N i).chart q).val) e U g K
     (fun i => (N i).delta_pos) hf hdisj b
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

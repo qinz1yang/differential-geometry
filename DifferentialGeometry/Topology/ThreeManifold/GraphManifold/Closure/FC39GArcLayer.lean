@@ -2,39 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GAr
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcTraceComponents
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcAnnulus
 
-/-!
-# FC39 GROUP G arcs (A5, A7, A8): the arc layer — `stub_exists_arcLayer` proved
-
-Lane FC39-G-ARC (external draft 58 §四 A5–A8, disposition D58-5). For ANY `A`, `sf` and ANY
-handle-end layer `HE` (the frozen target keeps all parameters):
-
-* A5 — the arcs and loops are enumerated ONCE: for each partitioned face `f` the unrounded trace of
-  its defining function (`traceIdx_GARC`) is split into embedded arcs and circles
-  (`CircleRegion.exists_trace_arcs_loops_GARC`); the global index is `Σ f, Fin (count f)`; owners,
-  defining functions and faces are read from the same enumeration;
-* A6 — the annuli (`CircleRegion.exists_annulus_GARC`);
-* A7 — the endpoint map `arcEnd_GARC` (an end of an arc is a second zero, hence the corner point of
-  an end whose handle face is the owner: `exists_handle_of_traceBd_GARC`) is a BIJECTION
-  `arcs × Bool ≃ ends` (`arcEndEquiv_GARC`), and `handleArc` is read from its inverse;
-  `endDisk ∩ R = ` the fibre over the corner point;
-* A8 — disjointness and the two partition fields.
-
-`exists_arcLayer_GARC` is the frozen statement `stub_exists_arcLayer` (`Targets.lean.txt:349–356`).
-Never through FC40; cheap regression `arcFaceCount_eq_handleCount_GARC` from the bijection.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {Pr : FC39PreparedV2 W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
@@ -42,37 +21,29 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {circ' : CircleRegion W} {S : SeamLayer W V circ'} {F : FaceLayer W E V S O}
   {N : Pr.rows.SharedFace → TopologicalSpace.Opens W.Carrier}
 
-/-! ## A5: the per-face arcs and loops -/
-
-/-- The partitioned faces. -/
 abbrev PFace_GARC (F : FaceLayer W E V S O) : Type :=
   {f : Fin F.faceCount // F.faceKind f = .partitioned}
 
 noncomputable instance instFintypePFace_GARC : Fintype (PFace_GARC F) :=
   Fintype.ofFinite _
 
-/-- The defining function of the trace of a partitioned face. -/
 def AdaptedEdgeRimDataV2.traceIdx_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace_GARC F) : Fin A.circ.definingCount :=
   A.defIndex_GARC (sf.resLabel_GARC f)
 
-/-- Number of arcs of the face `f`. -/
 def AdaptedEdgeRimDataV2.fArcN_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace_GARC F) : ℕ :=
   (A.circ.exists_trace_arcs_loops_GARC (A.traceIdx_GARC sf f)).choose
 
-/-- Number of loops of the face `f`. -/
 def AdaptedEdgeRimDataV2.fLoopN_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace_GARC F) : ℕ :=
   (A.circ.exists_trace_arcs_loops_GARC (A.traceIdx_GARC sf f)).choose_spec.choose
 
-/-- The arcs of the face `f`. -/
 def AdaptedEdgeRimDataV2.fArc_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace_GARC F) :
     Fin (A.fArcN_GARC sf f) → Icc (0 : ℝ) 1 → A.circ.Base :=
   (A.circ.exists_trace_arcs_loops_GARC (A.traceIdx_GARC sf f)).choose_spec.choose_spec.choose
 
-/-- The loops of the face `f`. -/
 def AdaptedEdgeRimDataV2.fLoop_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace_GARC F) :
     Fin (A.fLoopN_GARC sf f) → Circle → A.circ.Base :=
@@ -109,14 +80,10 @@ theorem AdaptedEdgeRimDataV2.range_fLoop_subset_GARC (A : AdaptedEdgeRimDataV2 P
   rw [← (A.fArc_spec_GARC sf f).2.2.2.2.2.1]
   exact fun x hx => Or.inr (mem_iUnion.2 ⟨a, hx⟩)
 
-/-! ## The global enumeration -/
-
-/-- The arc index: a partitioned face and one of its arcs. -/
 abbrev AdaptedEdgeRimDataV2.ArcIdx_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) : Type :=
   Σ f : PFace_GARC F, Fin (A.fArcN_GARC sf f)
 
-/-- The loop index. -/
 abbrev AdaptedEdgeRimDataV2.LoopIdx_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) : Type :=
   Σ f : PFace_GARC F, Fin (A.fLoopN_GARC sf f)
@@ -156,25 +123,21 @@ theorem AdaptedEdgeRimDataV2.arc_loop_range_disjoint_GARC (A : AdaptedEdgeRimDat
   · exact (A.traceSet_disjoint_GARC sf hff).mono (A.range_fArc_subset_GARC sf f a)
       (A.range_fLoop_subset_GARC sf f' a')
 
-/-- The global arcs. -/
 def AdaptedEdgeRimDataV2.gArc_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx_GARC sf))) :
     Icc (0 : ℝ) 1 → A.circ.Base :=
   A.fArc_GARC sf ((Fintype.equivFin _).symm j).1 ((Fintype.equivFin _).symm j).2
 
-/-- The global loops. -/
 def AdaptedEdgeRimDataV2.gLoop_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx_GARC sf))) :
     Circle → A.circ.Base :=
   A.fLoop_GARC sf ((Fintype.equivFin _).symm j).1 ((Fintype.equivFin _).symm j).2
 
-/-- The owner face of a global arc. -/
 def AdaptedEdgeRimDataV2.gArcOwner_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx_GARC sf))) :
     PFace_GARC F :=
   ((Fintype.equivFin _).symm j).1
 
-/-- The owner face of a global loop. -/
 def AdaptedEdgeRimDataV2.gLoopOwner_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx_GARC sf))) :
     PFace_GARC F :=
@@ -219,7 +182,6 @@ theorem AdaptedEdgeRimDataV2.gArc_gLoop_disjoint_GARC (A : AdaptedEdgeRimDataV2 
     Disjoint (range (A.gArc_GARC sf j)) (range (A.gLoop_GARC sf j')) :=
   A.arc_loop_range_disjoint_GARC sf _ _
 
-/-- Every point of the trace of a partitioned face is on one of its global arcs or loops. -/
 theorem AdaptedEdgeRimDataV2.mem_traceSet_cases_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace_GARC F) {c : A.circ.Base}
     (hc : c ∈ A.circ.traceSet_GARC (A.traceIdx_GARC sf f)) :
@@ -255,8 +217,6 @@ theorem AdaptedEdgeRimDataV2.not_traceBd_gLoop_GARC (A : AdaptedEdgeRimDataV2 Pr
     ¬ A.circ.traceBd_GARC (A.traceIdx_GARC sf (A.gLoopOwner_GARC sf j)) (A.gLoop_GARC sf j z) :=
   (A.fArc_spec_GARC sf _).2.2.2.2.2.2.2 _ z
 
-/-! ## A7: the endpoint bijection -/
-
 theorem AdaptedEdgeRimDataV2.exists_arcEnd_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (j : Fin (Fintype.card (A.ArcIdx_GARC sf))) (e : Bool) :
@@ -267,7 +227,6 @@ theorem AdaptedEdgeRimDataV2.exists_arcEnd_GARC (A : AdaptedEdgeRimDataV2 Pr saf
     (A.range_gArc_subset_GARC sf j ⟨_, rfl⟩)
     ((A.traceBd_gArc_iff_GARC sf j).2 (by cases e <;> simp))
 
-/-- The handle end at the end `e` of the global arc `j`. -/
 def AdaptedEdgeRimDataV2.arcEnd_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (j : Fin (Fintype.card (A.ArcIdx_GARC sf))) (e : Bool) : Fin A.edges.handleCount × Bool :=
@@ -328,13 +287,11 @@ theorem AdaptedEdgeRimDataV2.arcEnd_bijective_GARC (A : AdaptedEdgeRimDataV2 Pr 
       rw [hj]
       exact hbd
 
-/-- **The endpoint bijection** `arcs × Bool ≃ handle ends` (A7). -/
 def AdaptedEdgeRimDataV2.arcEndEquiv_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F) :
     Fin (Fintype.card (A.ArcIdx_GARC sf)) × Bool ≃ Fin A.edges.handleCount × Bool :=
   Equiv.ofBijective _ (A.arcEnd_bijective_GARC sf HE)
 
-/-- The arc of a handle end, read from the inverse of the endpoint bijection. -/
 def AdaptedEdgeRimDataV2.handleArc_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) : Fin (Fintype.card (A.ArcIdx_GARC sf)) :=
@@ -347,7 +304,6 @@ theorem AdaptedEdgeRimDataV2.arcEnd_handleArc_GARC (A : AdaptedEdgeRimDataV2 Pr 
       ((A.arcEndEquiv_GARC sf HE).symm (h, b)).2 = (h, b) :=
   (A.arcEndEquiv_GARC sf HE).apply_symm_apply (h, b)
 
-/-- The corner point of an end is the corresponding end of its arc. -/
 theorem AdaptedEdgeRimDataV2.cornerPt_eq_gArc_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) :
@@ -355,33 +311,29 @@ theorem AdaptedEdgeRimDataV2.cornerPt_eq_gArc_GARC (A : AdaptedEdgeRimDataV2 Pr 
       (iccEnd ((A.arcEndEquiv_GARC sf HE).symm (h, b)).2) := by
   rw [A.gArc_end_GARC, A.arcEnd_handleArc_GARC]
 
-/-! ## The faces of the arcs and loops -/
-
-/-- The face of a global arc: the whole circle preimage of its base. -/
 def AdaptedEdgeRimDataV2.gArcFace_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx_GARC sf))) :
     Set W.Carrier :=
   Subtype.val '' (A.circ.proj ⁻¹' range (A.gArc_GARC sf j))
 
-/-- The face of a global loop. -/
 def AdaptedEdgeRimDataV2.gLoopFace_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx_GARC sf))) :
     Set W.Carrier :=
   Subtype.val '' (A.circ.proj ⁻¹' range (A.gLoop_GARC sf j))
 
-theorem _root_.GC.GraphManifold.Assembly.CircleRegion.disjoint_tube_GARC (R : CircleRegion W) {K K' : Set R.Base}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.disjoint_tube_GARC (R : CircleRegion W) {K K' : Set R.Base}
     (h : Disjoint K K') :
     Disjoint (Subtype.val '' (R.proj ⁻¹' K)) (Subtype.val '' (R.proj ⁻¹' K')) :=
   (disjoint_image_iff Subtype.val_injective).2 (h.preimage _)
 
-theorem _root_.GC.GraphManifold.Assembly.CircleRegion.fibre_subset_tube_GARC (R : CircleRegion W) {K : Set R.Base} {c : R.Base}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.fibre_subset_tube_GARC (R : CircleRegion W) {K : Set R.Base} {c : R.Base}
     (hc : c ∈ K) : R.fibre_GARC c ⊆ Subtype.val '' (R.proj ⁻¹' K) := by
   rintro _ ⟨y, hy, rfl⟩
   refine ⟨y, ?_, rfl⟩
   rw [mem_preimage, show R.proj y = c from hy]
   exact hc
 
-theorem _root_.GC.GraphManifold.Assembly.CircleRegion.tube_subset_region_GARC (R : CircleRegion W) {K : Set R.Base}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.tube_subset_region_GARC (R : CircleRegion W) {K : Set R.Base}
     (hK : K ⊆ R.cornerBase) : Subtype.val '' (R.proj ⁻¹' K) ⊆ R.region :=
   image_mono (preimage_mono hK)
 
@@ -397,7 +349,6 @@ theorem AdaptedEdgeRimDataV2.gLoopFace_subset_GARC (A : AdaptedEdgeRimDataV2 Pr 
   rw [A.face_inter_region_GARC sf]
   exact image_mono (preimage_mono (A.range_gLoop_subset_GARC sf j))
 
-/-- **A8: the part of a partitioned face in the circle region is covered by its arcs and loops.** -/
 theorem AdaptedEdgeRimDataV2.face_inter_region_subset_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace_GARC F) :
     F.face f.1 ∩ A.circ.region ⊆
@@ -411,7 +362,6 @@ theorem AdaptedEdgeRimDataV2.face_inter_region_subset_GARC (A : AdaptedEdgeRimDa
   · exact Or.inl (mem_iUnion.2 ⟨j, mem_iUnion.2 ⟨congrArg Subtype.val hj, y, hjy, rfl⟩⟩)
   · exact Or.inr (mem_iUnion.2 ⟨j, mem_iUnion.2 ⟨congrArg Subtype.val hj, y, hjy, rfl⟩⟩)
 
-/-- The end disk of `(h, b)` meets a global arc face only in the fibre over the corner point. -/
 theorem AdaptedEdgeRimDataV2.endDisk_inter_gArcFace_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (h : Fin A.edges.handleCount) (b : Bool)
     (j : Fin (Fintype.card (A.ArcIdx_GARC sf))) :
@@ -430,8 +380,7 @@ theorem AdaptedEdgeRimDataV2.endDisk_inter_gLoopFace_GARC (A : AdaptedEdgeRimDat
   rw [← A.endDisk_inter_region_GARC]
   exact ⟨hxd, (A.gLoopFace_subset_GARC sf j hxa).2⟩
 
-/-- The base point of a point of a tube that also lies in a fibre. -/
-theorem _root_.GC.GraphManifold.Assembly.CircleRegion.mem_of_fibre_tube_GARC (R : CircleRegion W) {K : Set R.Base} {c : R.Base}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.mem_of_fibre_tube_GARC (R : CircleRegion W) {K : Set R.Base} {c : R.Base}
     {x : W.Carrier} (hxf : x ∈ R.fibre_GARC c) (hxK : x ∈ Subtype.val '' (R.proj ⁻¹' K)) :
     c ∈ K := by
   obtain ⟨y, hy, rfl⟩ := hxf
@@ -441,8 +390,6 @@ theorem _root_.GC.GraphManifold.Assembly.CircleRegion.mem_of_fibre_tube_GARC (R 
   rw [← show R.proj y' = c from hy]
   exact hy'
 
-/-- The end disk at the end `e` of the arc `j` meets the arc face in the whole fibre over the end
-point of the arc. -/
 theorem AdaptedEdgeRimDataV2.endDisk_arcEnd_inter_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (j : Fin (Fintype.card (A.ArcIdx_GARC sf))) (e : Bool) :
@@ -456,10 +403,6 @@ theorem AdaptedEdgeRimDataV2.endDisk_arcEnd_inter_GARC (A : AdaptedEdgeRimDataV2
     rw [A.gArc_end_GARC, ← A.endDisk_inter_region_GARC] at hx'
     exact ⟨hx'.1, A.circ.fibre_subset_tube_GARC (K := range (A.gArc_GARC sf j)) ⟨_, rfl⟩ hx⟩
 
-/-! ## The arc layer -/
-
-/-- **`stub_exists_arcLayer` (FC39 GROUP G, P9), proved for ANY adapted data, seam–face link and
-handle-end layer.** -/
 theorem exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
@@ -514,16 +457,16 @@ theorem exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
       A.arcEnd_handleArc_GARC sf HE h b⟩
     arcAnnulus_end := fun j e => ?_
     arcBase_end := fun j e => A.gArc_end_GARC sf HE j e }⟩
-  · -- loopFace_closed
+  ·
     change IsClosed (Subtype.val '' (A.circ.proj ⁻¹' range (A.gLoop_GARC sf j)))
     rw [A.tube_eq_GARC]
     refine (Pr.rows.circle.isCompact_tube_GSAFE ?_).isClosed
     exact (isCompact_range (A.gLoop_embedding_GARC sf j).contMDiff.continuous).image
       A.labelled.circleLink.ι_isOpenEmbedding.continuous
-  · -- loopFace_nonempty
+  ·
     obtain ⟨x, hx⟩ := A.circ.fibre_nonempty_GARC (A.gLoop_GARC sf j 1)
     exact ⟨x, A.circ.fibre_subset_tube_GARC (K := range (A.gLoop_GARC sf j)) ⟨1, rfl⟩ hx⟩
-  · -- face_partition
+  ·
     apply Subset.antisymm
     · refine union_subset (union_subset ?_ ?_) ?_
       · intro x hx
@@ -550,7 +493,7 @@ theorem exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
         · exact Or.inl (Or.inr h1)
         · exact Or.inr h1
       · exact Or.inl (Or.inl (A.face_diff_region_subset_GARC sf HE ⟨f, hf⟩ ⟨hx, hxr⟩))
-  · -- face_region_inter
+  ·
     apply Subset.antisymm
     · exact A.face_inter_region_subset_GARC sf ⟨f, hf⟩
     · refine union_subset ?_ ?_
@@ -566,12 +509,12 @@ theorem exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
         have := A.gLoopFace_subset_GARC sf j hx
         rw [hj] at this
         exact this
-  · -- handleArc_owner
+  ·
     have h1 := A.arcEnd_face_GARC sf HE (A.handleArc_GARC sf HE h b)
       ((A.arcEndEquiv_GARC sf HE).symm (h, b)).2
     rw [A.arcEnd_handleArc_GARC] at h1
     exact h1.symm
-  · -- handleArc_meets
+  ·
     obtain ⟨x, hx⟩ := hj
     have hxf := A.endDisk_inter_gArcFace_GARC sf h b j hx
     have hc := A.circ.mem_of_fibre_tube_GARC hxf hx.2
@@ -579,14 +522,14 @@ theorem exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
     refine Set.disjoint_left.1 (A.gArc_disjoint_GARC sf hne) ?_ hc
     rw [A.cornerPt_eq_gArc_GARC sf HE h b]
     exact ⟨_, rfl⟩
-  · -- endDisk_loop_disjoint
+  ·
     refine Set.disjoint_left.2 fun x hxd hxl => ?_
     have hxf := A.endDisk_inter_gLoopFace_GARC sf h b j ⟨hxd, hxl⟩
     have hc := A.circ.mem_of_fibre_tube_GARC hxf hxl
     refine Set.disjoint_left.1 (A.gArc_gLoop_disjoint_GARC sf (A.handleArc_GARC sf HE h b) j) ?_ hc
     rw [A.cornerPt_eq_gArc_GARC sf HE h b]
     exact ⟨_, rfl⟩
-  · -- endDisk_rim
+  ·
     rw [A.rim_eq_fibre_GARC]
     apply Subset.antisymm
     · intro x hx
@@ -596,15 +539,15 @@ theorem exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
       rw [A.cornerPt_eq_gArc_GARC sf HE h b]
       exact ⟨_, rfl⟩
     · exact A.endDisk_inter_gArcFace_GARC sf h b _
-  · -- arcEnd_arc
+  ·
     change ((A.arcEndEquiv_GARC sf HE).symm ((A.arcEnd_GARC sf HE j e).1,
       (A.arcEnd_GARC sf HE j e).2)).1 = j
     have h1 : (A.arcEndEquiv_GARC sf HE) (j, e) = A.arcEnd_GARC sf HE j e := rfl
     rw [Prod.mk.eta, ← h1, Equiv.symm_apply_apply]
-  · -- arcEnd_injective
+  ·
     have h1 : (A.arcEndEquiv_GARC sf HE) (j, e) = (A.arcEndEquiv_GARC sf HE) (j, e') := hee
     exact congrArg Prod.snd ((A.arcEndEquiv_GARC sf HE).injective h1)
-  · -- arcAnnulus_end
+  ·
     rw [A.endDisk_arcEnd_inter_GARC sf HE j e]
     apply Subset.antisymm
     · intro x hx
@@ -625,7 +568,6 @@ theorem exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
       change A.circ.proj ⟨ann j q, hq⟩ = A.gArc_GARC sf j (iccEnd e)
       rw [hpq, show q.2 = iccEnd e from hq2]
 
-/-- **The frozen target `stub_exists_arcLayer`, verbatim.** -/
 theorem stub_exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
@@ -635,8 +577,6 @@ theorem stub_exists_arcLayer_GARC (Pr : FC39PreparedV2 W E)
     Nonempty (ArcLayer W A.edges A.circ F HE A.rims) :=
   exists_arcLayer_GARC Pr safe A V vlink O S F sf HE
 
-/-- **Regression (A8, no FC40): there are exactly as many arcs as handles** — from the endpoint
-bijection `arcs × Bool ≃ handle ends`. -/
 theorem arcFaceCount_eq_handleCount_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F) :
     Fintype.card (A.ArcIdx_GARC sf) = A.edges.handleCount := by
@@ -644,4 +584,4 @@ theorem arcFaceCount_eq_handleCount_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
   simp only [Fintype.card_prod, Fintype.card_fin, Fintype.card_bool] at h
   omega
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

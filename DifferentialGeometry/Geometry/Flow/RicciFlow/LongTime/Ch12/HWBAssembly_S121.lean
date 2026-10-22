@@ -4,29 +4,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevelV_S121
 
 set_option autoImplicit false
 
-/-!
-# CH12-S121 / G3: `hWB_of_hShi_S121` — the W-B binder `hWB''` (= `hWB'` of S91 with `a < t` and `h0 : j ≤ k + 3`) from the
-frozen Shi binder `[FROZEN v2] CH12-S121 hShi` (producer: S122)
-
-Assembly: `wbN_of_hShi_S121` at `N = backwardSurvivorDomain first last`, `g = gStage_S110 …`, `f := φ`, with the flow
-`exists_windowFlow_S121` + `localFlow_package_S110`; `h0` / `hC0` / `hdef` / the conclusion are transported along
-`ckErr_gStage_eq_post_S110` / `ckErr_gStage_S110` / `defect_gStage_S110`.  `T := 1` (no large-`t` hypothesis is needed).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set TopologicalSpace
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set TopologicalSpace
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hWB_of_hShi_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hWB_of_hShi_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hShi : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ), 0 < R → 0 < ε →
       ∃ KShi : ℝ, 0 ≤ KShi ∧ ∀ δ' η₀ : ℝ, 0 < δ' → δ' ≤ 1 → 0 < η₀ → η₀ ≤ 1 / 2 →
       ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
@@ -186,6 +177,6 @@ theorem hWB_of_hShi_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Int
   rw [ckErr_gStage_S110 (F.tower.history n).toHistory first last ordered a b stages H g0 hr r.2 φ W hφ _ j p (hball hp)] at this
   exact this
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

@@ -1,32 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.GluingInjectionMain
 
-/-!
-# CP1-C: finite collared gluing injection (pieces into the glued manifold)
-
-Blueprint `master207B.tex` B:11098-11186 (finite collared gluing lemma). For a closed torus
-presentation `G` (no external ports) whose port maps are `π₁`-injective into their pieces
-(`pieceBoundaryTori … incompressible`), every path component of `cutOpen ∅` (the interior of a
-piece, i.e. the blueprint's shrunken core) includes `π₁`-injectively into `W`
-(`injective_pieceComponent_CPC`), and so does `cutOpen ∅` itself at every basepoint
-(`injective_pieceInterior_incl_CPC`).
-
-Route: the `π₁`-injective van Kampen induction over the seams of `MultiSeamInjective.lean`
-(`SeamLevelsInj`), with the general-loop one-seam step `step_CPC` in place of the torus-only
-`injInto_insert`. The amalgam/HNN algebra is the tree's own (`Monoid.PushoutI.of_injective`,
-`HNNExtension.of_injective` inside `Gluing`/`GluingHNN`); no new algebraic input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap
 
 universe u
 
-namespace GC.LongTime.CuspP1
-open GC.Seifert
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] TorusPresentation.locallyPathConnectedSpace_carrier
 
@@ -88,11 +72,9 @@ theorem injective_subsetToAmbient_of_eq_univ_CPC {M : Type u} [TopologicalSpace 
       (⟨fun y => ⟨y, trivial⟩, continuous_id.subtype_mk _⟩ : C(M, (Set.univ : Set M)))
       (fun z => Subtype.ext rfl) _
   have := hr.comp h
-  rw [← MonoidHom.coe_comp, ← GC.Topology.fundamentalGroup_map_comp] at this
+  rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at this
   exact this
 
-/-- Finite collared gluing injection, component form: each path component of
-`cutOpen ∅` (a piece interior) is `π₁`-injective into `W`. -/
 theorem injective_pieceComponent_CPC (hext : G.externalCount = 0)
     (hports : ∀ i, (G.pieceBoundaryTori i).incompressible) (x : G.cutOpen ∅) :
     Function.Injective (FundamentalGroup.map
@@ -103,9 +85,6 @@ theorem injective_pieceComponent_CPC (hext : G.externalCount = 0)
     (pathComponentIn_subset.trans (cutOpen_empty_subset_CPC Finset.univ))
   exact injective_subsetToAmbient_of_eq_univ_CPC _ G.cutOpen_univ _ h
 
-/-- Finite collared gluing injection (blueprint B:11098-11186), frozen form: the interior of
-the cut pieces, `cutOpen ∅ = W ∖ ⋃ seams`, is `π₁`-injective into `W` at every basepoint,
-provided every port map is `π₁`-injective into its piece. -/
 theorem injective_pieceInterior_incl_CPC (hext : G.externalCount = 0)
     (hports : ∀ i, (G.pieceBoundaryTori i).incompressible) (x : G.cutOpen ∅) :
     Function.Injective (FundamentalGroup.map (subsetToAmbient (G.cutOpen ∅)) x) := by
@@ -134,4 +113,4 @@ theorem injective_pieceInterior_incl_CPC (hext : G.externalCount = 0)
 
 end Final
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

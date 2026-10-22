@@ -35,7 +35,6 @@ theorem exists_contMDiff_approx_of_riemannian_lipschitz
       exact ⟨u, hs, fun y hy => (ha y hy).le, hd⟩) hε
   exact ⟨⟨F, hF⟩, happrox, by norm_num at hderiv ⊢; exact hderiv⟩
 
-
 theorem exists_contMDiff_riemannianDistance_approx
     [PreconnectedSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {ε : ℝ} (hε : 0 < ε) :

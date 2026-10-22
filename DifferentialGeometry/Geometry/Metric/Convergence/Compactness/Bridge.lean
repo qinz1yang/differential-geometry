@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactne
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 
-
 noncomputable section
 
 universe u uE uH
@@ -14,7 +13,7 @@ namespace CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

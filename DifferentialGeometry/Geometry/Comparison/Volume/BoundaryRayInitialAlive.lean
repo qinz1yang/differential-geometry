@@ -7,12 +7,6 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-/-!
-Actual inward pole rays are initially minimizing for the original corner metric.
-The complete chart metric supplies the local radial lower bound; the upper bound comes from
-length in the genuine interior metric and the original pole limit.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
 
-/-!
-# The selected sublevels are compact (consumer of the carrier export)
-
-* `isCompact_of_core_cases`: if an ambient partial diffeomorphism carries a set `A` onto a core
-  `{u ≤ T}` of a model `Ns` whose core coordinate `u` has one of the four types of the carrier
-  export (zero on a compact model, or the fibre radius of a soul bundle over `Fin 0 → ℝ`,
-  `AddCircle 1` or a compact `𝓡 2`-surface), then `A` is compact (the core is the whole compact
-  model, resp. a disc core `D_T` of a bundle over a compact base, `isCompact_discCore`).
-* `lpa05_selected_sublevels_compact_withCarrier`: in LPA05's selection
-  (`lpa05_selected_zero_packets_with_witnesses_withCarrier`), every actual sublevel
-  `{η_c ≤ ρ}`, `ρ ∈ [1/5, 2]`, of the radial function of every selected zero-model ball is compact
-  (item (2) of review 43's checklist, compactness).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **Sets carried onto a core of the carrier export are compact.** -/
 theorem isCompact_of_core_cases {Y : Type*} [TopologicalSpace Y] [ChartedSpace E3 Y]
     {Ns : Type} [TopologicalSpace Ns] [ChartedSpace E3 Ns] (u : Ns → ℝ)
     (hcases : ((CompactSpace Ns ∧ ∀ y, u y = 0) ∨
@@ -89,9 +74,6 @@ theorem isCompact_of_core_cases {Y : Type*} [TopologicalSpace Y] [ChartedSpace E
   rw [← hsymm]
   exact hcore.image_of_continuousOn (Ψ.symm.contMDiffOn.continuousOn.mono htgt)
 
-/-- **The selected sublevels are compact.** In LPA05's selection with the carrier, every actual
-sublevel `{η_c ≤ ρ}`, `ρ ∈ [1/5, 2]`, of the radial function of every selected zero-model ball is
-compact. -/
 theorem lpa05_selected_sublevels_compact_withCarrier
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧

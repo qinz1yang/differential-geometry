@@ -12,7 +12,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
@@ -292,4 +292,4 @@ theorem exists_isOldTubeInput_of_isEmpty (h : IsEmpty CutoffParameters) :
      energyBound := 1
      olderLength_le_energy := le_rfl }, isOldTubeInput_of_isEmpty h⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

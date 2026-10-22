@@ -78,7 +78,6 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 namespace DifferentialGeometry.Tensor.RSTensor
 noncomputable section
 
-
 open _root_.Bundle Manifold DifferentialGeometry.Tensor0SBundle
 
 open scoped Manifold Topology Bundle ContDiff

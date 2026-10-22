@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private theorem deficit_tendsto :
     Tendsto terminalAngleDeficit (𝓝[>] (0 : ℝ)) (𝓝 0) :=
@@ -176,4 +176,4 @@ theorem tendsto_deriv_conformalFactor_div_neg_deriv_deriv_div_pow :
   dsimp only [Pi.div_apply]
   rw [div_div_div_comm, mul_div_cancel_right₀ _ (Real.exp_ne_zero _)]
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

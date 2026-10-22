@@ -6,19 +6,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Concrete intermediate data in the finite backward path induction. The
-current incoming slab and its terminal curve are supplied as actual data;
-only the already traversed part of the endpoint trace is bounded here.
-Constructors are provided by the initial closed slab and by one surgery step. -/
 structure PathState_CX2 (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
@@ -59,7 +55,6 @@ variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ 
   {Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y}
   {x : (H.stageAt t).Carrier} {B r : ℝ}
 
-/-- The state at the initial index supplies the entire bounded trace. -/
 theorem pathState_finish_CX2 (hr : 0 < r) (hB : 0 ≤ B)
     (hroom : pathBudget_CX2 B r t a < 20 * r)
     (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
@@ -90,4 +85,4 @@ theorem pathState_finish_CX2 (hr : 0 < r) (hB : 0 ≤ B)
       exact heq.trans_le (Real.sqrt_le_iff.mp hcurv).2
   · exact S.seams
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

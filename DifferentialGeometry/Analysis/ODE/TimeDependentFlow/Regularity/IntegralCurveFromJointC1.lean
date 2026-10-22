@@ -3,7 +3,6 @@ import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.Diffeomorph
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Manifold Bundle

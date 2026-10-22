@@ -1,31 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70SubBindersV3_O53
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HtraceU_O56
 
-/-!
-# CH12-O56, group 2: hKL v4 — the v3 (cone-end) composition at the union cap predicate
-
-`[FROZEN] CH12-O56 G1/G2`.  `hNoEscPos_of_ABC_v4_O56` is `hNoEscPos_of_ABC_v3_O53` (same proof) with
-* `capPt := capPtU_O56 Hp hKcap` (lead ruling O56-1 (a)),
-* the LIMP output of hA2 and the `a2` premise of `hE` in `[FROZEN v2] CH12-O55 LIMP` text (PHI clause,
-  radial C⁰ clause, pair clause only on `B_L(x₀, R̄/3)`, LIMP v3 of lead ruling O59), `R̄ = ρ - (Real.sqrt 2)⁻¹ / 4`.
-`hKL70_U_O56` is the U-form of the A13/A09 `hKL70` binder (no `∃ Dcap hD`).  v4 supersedes
-`hNoEscPos_of_ABC_v2_O51` / `_v3_O53` as the combinator for `hKL70`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -38,12 +27,10 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **hKL v3** (cone-end route): hA1, hA2 and the escape-limit slot `hE`; pure composition with
-`hC2_O53`. -/
-theorem hNoEscPos_of_ABC_v4_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hNoEscPos_of_ABC_v4_O56 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -293,10 +280,7 @@ theorem hNoEscPos_of_ABC_v4_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     hescape.1 hescape.2.1 hescape.2.2.1 hescape.2.2.2.1 σ
     htrace.1 htrace.2.1 htrace.2.2.1 htrace.2.2.2
 
-/-- **hKL70 in U-form** (the A13/A09 `hKL70` binder without `∃ Dcap hD`, cap premise `¬ capPtU_O56`):
-the extra canonical-witness premise of `hKL70` is dropped.  Use with
-`hKL70_U_O56 Hp hKcap (hNoEscPos_of_ABC_v4_O56 Hp hKcap Ctime hP2 heps hA1 hA2 hE)`. -/
-theorem hKL70_U_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKL70_U_O56 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -388,4 +372,4 @@ theorem hKL70_U_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 _
   exact hKL A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,23 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeWalls
 
-/-!
-# The fold data of the two-cone shapes `(p₁, p₂, ⊤)`
-
-Lane A4b3, milestone 5 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`,
-§0, §8, two-cone shapes). For a shape with cones of orders `p` at `v₁` (`θ₁ p = π`) and `q` at
-`v₂` (`θ₂ q = π`) the fold is the mirror `f = -conj ∘ F` of the core-replaced map `F` of
-`exists_foldCore₂`. It satisfies the frozen interface `ConeShape.FoldData` of
-`SF/ConeFoldSpec.lean` (`twoConeFoldData`):
-* `U` is the set of points near which `F` is smooth with nonzero Jacobian off both vertices, cut
-  down to positive Jacobian of `f` off the vertices; the Jacobian has one sign on the preconnected
-  set `T \ {v₁, v₂}` (`isPreconnected_triangle_diff₂`) and is positive near `v₁`, where `f` is the
-  branched model `coneApexOne p`; near `v₂` the map is `coneApexTwo q`;
-* the wall neighbourhoods are `U ∩ refl⁻¹ U ∩ wallSetC ∩ refl⁻¹ wallSetC` outside the core disc;
-* `bijOn_f` comes from A4Q's `bijOn_of_local'` (no hole: `basePlus = {‖u‖ < 3, Im u ≥ 0}`);
-* `‖f‖ = outerProfile K Y₁ Y₂ (Im z)` above height `2`; the cusp-`0` clause is vacuous.
-The condition `(p₁, p₂) ≠ (2, 2)` is part of `ConeShape` (`θ₁ + θ₂ < π`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +7,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ConeLayout
 
@@ -471,4 +453,4 @@ noncomputable def twoConeFoldData {p₁ p₂ : ℕ} (hθ₁ : σ.θ₁ * p₁ = 
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

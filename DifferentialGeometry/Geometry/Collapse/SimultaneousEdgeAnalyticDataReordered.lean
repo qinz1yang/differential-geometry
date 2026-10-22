@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
 
-/-!
-# LPA04's edge tail with LPA01's analytic data, blueprint parameter order
-
-`eventually_edge_coordinates_with_analytic_data_reordered` is
-`eventually_edge_coordinates_with_analytic_data` (`SimultaneousEdgeAnalyticData.lean`, F8-LPA3 G1)
-on the re-chained `eventually_simultaneous_local_cover_with_edge_coordinates_reordered`: the
-standing data `K, A` of (LPA.1) are fixed FIRST (A:30449), then the parameters in LPA04's order
-(`σ, Λ, w` before `b, b₀, β`, A:30486–30507); `hder` stays a hypothesis on the sequence.
-The proof re-chains the same lemmas; the tail is G1's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -43,7 +32,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LPA04's edge tail with LPA01's analytic data at every centre, blueprint order.** -/
 theorem eventually_edge_coordinates_with_analytic_data_reordered (hdim : Module.finrank ℝ E = 3)
     (K : ℕ) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

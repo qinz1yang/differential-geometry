@@ -1,32 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyMain
 
-/-!
-# CH12-S15, H1 group A: ambient isotopy of a smooth family of transfer maps
-
-The family `E_λ(p) = exp_p (λ χ(p) exp_p⁻¹ Φ(p))` of HPS03 starts at the identity.  Once it is a
-jointly smooth family of immersions injective on `K`, the CuspP1 isotopy extension (CPD5) gives
-globally defined diffeomorphisms `Ê_λ` of the ambient manifold, compactly supported, with
-`Ê_λ = E_λ` on `K`.  This is the global-diffeomorphism assertion of HPS03 for the part of the
-isotopy that is seen by the compact core, without the covering/homotopy argument.
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function
 noncomputable section
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- **HPS03 (global part).**  A jointly smooth family `F` of immersions, starting at the identity
-on a compact `K` and injective on `K` for each `λ`, extends over `K` to a compactly supported
-smooth ambient isotopy `Ψ`; in particular each `Ψ 0 λ` is a global diffeomorphism with
-`Ψ 0 0 = id` and `Ψ 0 λ = F λ` on `K`. -/
 theorem transfer_ambient_isotopy_S15
     {F : ℝ × M → M} {J : Set ℝ} {U : Set M} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set M} (hK : IsCompact K) (hKU : K ⊆ U) {a b : ℝ} (hab : a ≤ b)
@@ -47,7 +33,6 @@ theorem transfer_ambient_isotopy_S15
   have := hF' 0 h0 t ht x hx
   rwa [hstart x hx] at this
 
-/-- each time-slice of the ambient isotopy is a global smooth diffeomorphism. -/
 def transferDiffeo_S15 (Ψ : ℝ → ℝ → M → M)
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞
       (fun q : (ℝ × ℝ) × M => Ψ q.1.1 q.1.2 q.2))
@@ -66,4 +51,4 @@ def transferDiffeo_S15 (Ψ : ℝ → ℝ → M → M)
       contMDiff_const.prodMk contMDiff_id
     exact hsm.comp this
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

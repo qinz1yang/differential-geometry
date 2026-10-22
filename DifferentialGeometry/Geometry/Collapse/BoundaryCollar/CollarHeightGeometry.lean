@@ -1,40 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
 import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 
-/-!
-# BCP01: the analytic clauses of the smoothed collar height, in `g`-norms
-
-Let `e : CuspEmbedding W g K δ X`, `ζ = z ∘ e⁻¹` the collar height and `η` a smooth function
-satisfying the `C²` contract of row E8 at a point `p` of the band `2 ≤ z ≤ 98`
-(`CuspEmbedding.exists_smooth_height_C2`, and the same `η` of row E6): `|η − ζ| < ε`,
-`|d(η ∘ e)(v) − dz(v)| ≤ ε |v|_H`, `|Hess_g(η − ζ)(de v, de w)| ≤ ε |v|_H |w|_H`.
-`Hess_g` is the EXISTING Hessian `(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian
-(LeviCivita g)`. Every derivative clause below is stated with `g`-norms (`|u|_g = √g(u,u)`,
-dual and bilinear norms written out); the operator norm of the model is never used (G-II erratum).
-
-* `CuspEmbedding.sqrt_cusp_inner_le`: `|v|_H ≤ (1 − δ)^{-1/2} |de v|_g`.
-* `CuspEmbedding.abs_le_of_abs_mfderiv_le`, `CuspEmbedding.abs_hessian_le_of_abs_mfderiv_le`:
-  `H`-bounds on `de`-images are `g`-bounds on all of `T_{e p} W` (`de` is invertible).
-* `CuspEmbedding.mfderiv_comp_sub_height`: `d(η ∘ e)(v) − dz(v) = d(η − ζ)(de v)`.
-* `CuspEmbedding.bcp01a_of_contract` (BCP01.a in `g`-norms): `|d(η − ζ)(u)| ≤ ε' |u|_g`,
-  `|Hess_g(η − ζ)(u, w)| ≤ ε' |u|_g |w|_g`, `ε' = ε (1 − δ)^{-1}`.
-* `CuspEmbedding.bcp01b_differential_of_contract` (BCP01.b, first and third clauses):
-  for `δ ≤ 1/1000`, `ε ≤ 1/1000`: `|dη(u)| ≤ (1 + 1/200) |u|_g`, some `u` has
-  `(199/200)|u|_g ≤ dη(u)` (so `.99 < ‖dη‖_g < 1.01`), and `.99 < ∂_z η < 1.01`.
-* `CuspEmbedding.hessian_add_height`: `Hess_g η = Hess_g(η − ζ) + Hess_g ζ` at positive heights.
-* `CuspEmbedding.bcp01b_hessian_of_contract` (BCP01.b, second clause, from any `H`-bound
-  `|Hess_g ζ(de a, de b)| ≤ c |a|_H |b|_H`): `|Hess_g η(u, w)| ≤ (ε + c)(1 − δ)^{-1} |u|_g |w|_g`;
-  with `c ≤ 1`: `≤ (3/2) |u|_g |w|_g < 2`. The bound on `Hess_g ζ` is the order-one metric-error
-  estimate Z-H (lane FT-C); this file takes it as the explicit inequality, no new Prop.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +17,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- `|v|_H ≤ (1 − δ)^{-1/2} |de v|_g`. -/
 theorem CuspEmbedding.sqrt_cusp_inner_le (e : CuspEmbedding W g K δ X) (hδ : δ < 1)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (v : TangentSpace halfCollarModel p) :
     Real.sqrt (e.cusp.metric.inner p v v) ≤
@@ -56,7 +28,6 @@ theorem CuspEmbedding.sqrt_cusp_inner_le (e : CuspEmbedding W g K δ X) (hδ : �
   rw [le_inv_mul_iff₀ hs, ← Real.sqrt_mul (by linarith)]
   exact Real.sqrt_le_sqrt h1
 
-/-- Every tangent vector at `e p` is `de v` for some `v`. -/
 theorem CuspEmbedding.exists_mfderiv_eq (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (u : TangentSpace W.model (e.toFun p)) :
     ∃ v : TangentSpace halfCollarModel p, mfderiv halfCollarModel W.model e.toFun p v = u := by
@@ -65,7 +36,6 @@ theorem CuspEmbedding.exists_mfderiv_eq (e : CuspEmbedding W g K δ X) {p : Cusp
   rw [← hM]
   exact M.apply_symm_apply u
 
-/-- An `H`-bound for a covector on `de`-images is a `g`-bound on all of `T_{e p} W`. -/
 theorem CuspEmbedding.abs_le_of_abs_mfderiv_le (e : CuspEmbedding W g K δ X) (hδ : δ < 1)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (L : TangentSpace W.model (e.toFun p) →L[ℝ] ℝ)
     {c : ℝ} (hc : 0 ≤ c)
@@ -82,7 +52,6 @@ theorem CuspEmbedding.abs_le_of_abs_mfderiv_le (e : CuspEmbedding W g K δ X) (h
         mul_le_mul_of_nonneg_left (e.sqrt_cusp_inner_le hδ hp v) hc
     _ = _ := by ring
 
-/-- An `H`-bound for a Hessian on `de`-images is a `g`-bound on all of `T_{e p} W`. -/
 theorem CuspEmbedding.abs_hessian_le_of_abs_mfderiv_le (e : CuspEmbedding W g K δ X)
     (hδ : δ < 1) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (f : W.Carrier → ℝ) {c : ℝ}
     (hc : 0 ≤ c)
@@ -117,7 +86,6 @@ theorem CuspEmbedding.abs_hessian_le_of_abs_mfderiv_le (e : CuspEmbedding W g K 
         rw [hinv]
         ring
 
-/-- `d(η ∘ e)(v) − dz(v) = d(η − ζ)(de v)` for `η` differentiable at `e p`. -/
 theorem CuspEmbedding.mfderiv_comp_sub_height (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) η (e.toFun p))
@@ -144,8 +112,6 @@ theorem CuspEmbedding.mfderiv_comp_sub_height (e : CuspEmbedding W g K δ X) {η
       (mfderiv halfCollarModel W.model e.toFun p v))
   rw [hz, ← hchain]
 
-/-- **BCP01.a in `g`-norms.** The `C¹` and Hessian clauses of the E8 contract at `p`, as bounds
-for the `g`-dual and `g`-bilinear norms on all of `T_{e p} W`, with `ε (1 − δ)^{-1}`. -/
 theorem CuspEmbedding.bcp01a_of_contract (e : CuspEmbedding W g K δ X) (hδ0 : 0 ≤ δ)
     (hδ : δ < 1) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε : ℝ} (hε : 0 ≤ ε)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -173,7 +139,6 @@ theorem CuspEmbedding.bcp01a_of_contract (e : CuspEmbedding W g K δ X) (hδ0 : 
     (fun v => by rw [← e.mfderiv_comp_sub_height hp hηd v]; exact hC1 v) u
   refine h.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ hε)
     (Real.sqrt_nonneg _))
-  -- `(1 − δ)^{-1/2} ≤ (1 − δ)^{-1}` for `0 ≤ δ < 1`
   have hs0 : 0 < Real.sqrt (1 - δ) := Real.sqrt_pos.mpr (by linarith)
   have hs1 : Real.sqrt (1 - δ) ≤ 1 := Real.sqrt_le_one.mpr (by linarith)
   have hs : Real.sqrt (1 - δ) * Real.sqrt (1 - δ) = 1 - δ := Real.mul_self_sqrt (by linarith)
@@ -182,8 +147,6 @@ theorem CuspEmbedding.bcp01a_of_contract (e : CuspEmbedding W g K δ X) (hδ0 : 
   rw [hinv]
   exact le_mul_of_one_le_left (inv_nonneg.mpr hs0.le) (one_le_inv₀ hs0 |>.mpr hs1)
 
-
-/-- The `C¹` clause of the E8 contract as a `g`-dual bound for `d(η − ζ)`. -/
 theorem CuspEmbedding.abs_mvfderiv_sub_height_le (e : CuspEmbedding W g K δ X) (hδ : δ < 1)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε : ℝ} (hε : 0 ≤ ε)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -198,7 +161,6 @@ theorem CuspEmbedding.abs_mvfderiv_sub_height_le (e : CuspEmbedding W g K δ X) 
     (mvfderiv W.model (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)) hε
     (fun v => by rw [← e.mfderiv_comp_sub_height hp hηd v]; exact hC1 v) u
 
-/-- The unit vertical vector of the model, `∂_z`. -/
 theorem cusp_inner_unitVertical (H : HyperbolicCusp) (p : CuspHalfSpace) :
     H.metric.inner p (((0, 0), EuclideanSpace.single 0 1) : TangentSpace halfCollarModel p)
       (((0, 0), EuclideanSpace.single 0 1) : TangentSpace halfCollarModel p) = 1 := by
@@ -247,10 +209,6 @@ private theorem bcp01b_differential_witness_bound {δ ε d q : ℝ}
     nlinarith only [hq, hδ]
   constructor <;> linarith only [hsq, hd, hε]
 
-/-- **BCP01.b, first and third clauses.** For `δ ≤ 1/1000` and `ε ≤ 1/1000`, the E8
-`C¹` contract at `p` gives `.99 < ‖dη‖_g < 1.01` (in `g`-dual form: an upper bound by
-`(1 + 1/200)|u|_g` for all `u`, and some `u` with `(199/200)|u|_g ≤ dη(u)`) and
-`.99 < ∂_z η < 1.01`. -/
 theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K δ X)
     (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 1000) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -306,8 +264,6 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
       rwa [hdz2, one_pow, mul_one] at h
     exact ⟨u₀, bcp01b_differential_witness_bound hδ hε hηu hgu⟩
 
-
-/-- The differential of a `C²` function is a differentiable section of the cotangent bundle. -/
 theorem mdiffAtCotangent_mvfderiv_of_contMDiffAt {f : W.Carrier → ℝ} {x : W.Carrier}
     (hf : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f x) : MDiffAtCotangent (mvfderiv W.model f) x := by
   have hf_cmd1 : ContMDiffAt W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ) 1
@@ -328,7 +284,6 @@ theorem mdiffAtCotangent_mvfderiv_of_contMDiffAt {f : W.Carrier → ℝ} {x : W.
     TangentBundle.continuousLinearMapAt_model_space, mvfderiv, id_eq]
   rfl
 
-/-- **Additivity of the Hessian** for `C²` functions on a carrier (boundary allowed). -/
 theorem hessian_add_apply_of_contMDiffAt {f₁ f₂ : W.Carrier → ℝ} {x : W.Carrier}
     (h₁ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f₁ x) (h₂ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f₂ x)
     (u w : TangentSpace W.model x) :
@@ -365,7 +320,6 @@ theorem hessian_add_apply_of_contMDiffAt {f₁ f₂ : W.Carrier → ℝ} {x : W.
   rw [hcongr, hadd]
   rfl
 
-/-- `Hess_g η = Hess_g(η − ζ) + Hess_g ζ` at a point of positive height (`K ≥ 1`). -/
 theorem CuspEmbedding.hessian_eq_add_height (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0) (u w : TangentSpace W.model (e.toFun p)) :
@@ -385,10 +339,6 @@ theorem CuspEmbedding.hessian_eq_add_height (e : CuspEmbedding W g K δ X) (hK :
   rw [hfun] at h
   exact h
 
-/-- **BCP01.b, second clause.** If the collar height has the `H`-bound
-`|Hess_g ζ(de a, de b)| ≤ c |a|_H |b|_H` at `p` (the order-one metric-error estimate, lane FT-C),
-the E8 Hessian contract gives `|Hess_g η(u, w)| ≤ (ε + c)(1 − δ)^{-1} |u|_g |w|_g` on all of
-`T_{e p} W`. -/
 theorem CuspEmbedding.bcp01b_hessian_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ : δ < 1) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε c : ℝ}
     (hε : 0 ≤ ε) (hc : 0 ≤ c) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0)
@@ -416,8 +366,6 @@ theorem CuspEmbedding.bcp01b_hessian_of_contract (e : CuspEmbedding W g K δ X) 
         add_le_add (hC2 v v') (hζ v v')
     _ = _ := by ring
 
-/-- BCP01.b, second clause with the blueprint's number: for `δ, ε ≤ 1/1000` and `c ≤ 1`,
-`|Hess_g η(u, w)| ≤ (3/2) |u|_g |w|_g` (so `‖∇²η‖_g < 2`). -/
 theorem CuspEmbedding.bcp01b_hessian_le_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε c : ℝ}
     (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 1000) (hc0 : 0 ≤ c) (hc : c ≤ 1) {p : CuspHalfSpace}

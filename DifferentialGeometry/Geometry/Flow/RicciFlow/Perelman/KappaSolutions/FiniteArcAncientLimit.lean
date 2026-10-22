@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -212,15 +212,15 @@ theorem iUnion_windowInterval_carrier :
   rw [Set.mem_iUnion]
   exact exists_mem_windowInterval_carrier_iff
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (windowInterval windowInterval_carrier windowInterval_regular
     exists_strictMono_forall_shift_of_forall_exists_subseq)
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
   (ancientTimeInterval ancientTimeInterval_carrier ancientTimeInterval_regular)
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
@@ -323,13 +323,13 @@ theorem exists_strictMono_forall_shift_of_windowConverges
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (windowInterval windowInterval_carrier windowInterval_carrier_subset_closed_iff
     eventually_windowInterval_carrier_subset_closed tendsto_mul_atTop_of_pos_le)
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -370,4 +370,4 @@ theorem eventually_windowInterval_carrier_subset_highCurvatureInterval {T theta 
   filter_upwards [hclosed] with i hi
   rwa [highCurvatureInterval_carrier]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

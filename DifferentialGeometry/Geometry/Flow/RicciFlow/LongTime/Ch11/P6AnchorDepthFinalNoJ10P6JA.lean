@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorSecond
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteNoJ10FullP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteBridgeP6JA
 
-/-!
-# J10GEN2A G4b：ANCHOR5 `hdepthA` 槽 final 支去 J10（O-CH11-J10GEN2A，后缀 `_P6JA`）
-
-`hdepth_toHistory_finalSlab_P6AN2`（`P6AnchorSecondP6AN2.lean:1474`，
-lateHI 形：逐 n `a₀`、`hbirthA`、窗口 pinching）的
-无 J10 孪生：删 `hqR`；结论逐字；新 binder = full driver 族（final 截断帧：E 对象 `hHs` / `hts'`、K seed + `hgood` +
-`hdistC`、E seed 兼容、J10WIRE (B) 族 + `hsepX` + `hfinX`）；
-证明 = AN2 遗传重索引逐字 + `kRouteHICond_noJ10_full_P6JA`
-（E 层 hgood / hdistC 由 final 桥、hwin ⇐ `hclock`）+ `depthExtendable_final_P6M`。
-由 build-logs/scratch/O-CH11-J10GEN2A/gen_g.py 生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,30 +10,21 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- Performance-only file-scoped local instance (private helper, no public API change): the
-level-`1` smoothness instance for carriers that already carry the level-`∞` structure, mirroring
-the `IsManifold.of_le (n := ∞)` idiom used throughout this library. `metricScalarAt`,
-`riemannianEDistOf` and `SolutionOn.scalar` demand `IsManifold ThreeModel 1` for the carrier;
-without a syntactic match that search walks `IsManifold.of_le` with an unresolved source level and
-explores the whole `IsManifold` instance space at every occurrence. -/
 private local instance instManifoldOneOfInf_P6JA {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 namespace ObservedHistory
 
-/-- **G4b（`_P6JA`，PROVISIONAL：E seed 兼容 / J10WIRE (B) 族 / `hsepX` / `hfinX`）**：
-`hdepth_toHistory_finalSlab_P6AN2` 的无 J10 孪生（无 `hqR`），结论逐字 = ANCHOR5 `hdepthA` 槽（final 支）
-在 supplies 固定后的形。 -/
 theorem hdepth_toHistory_finalSlab_noJ10_P6JA :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -241,7 +220,7 @@ theorem hdepth_toHistory_finalSlab_noJ10_P6JA :
       {rX : ℝ} →
       (hC2G : 0 ≤ C2G) →
       (hrX : 0 < rX) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
       (hclock : ∀ n, (aE n : ℝ) = (TnE n : ℝ) - rX ^ 2) →
       (a₀X : ℕ → ℝ) →
       (ha₀X : ∀ n, 0 ≤ a₀X n) →
@@ -302,7 +281,6 @@ theorem hdepth_toHistory_finalSlab_noJ10_P6JA :
     linarith [hθcap (φ n)]
   have haccX' : ∀ n : ℕ, (qX (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) := fun n =>
     (haccX (φ n)).trans (one_div_le_one_div_of_le (by positivity) (by linarith [hφn n]))
-  -- E 层（final 截断帧，沿 φ）
   let Hs' : ℕ → ObservedHistory.{u} := fun n =>
     (((K (φ n)).prefixAt (Fin.last (K (φ n)).eventCount)).extendAt
       ((K (φ n)).prefixAt_time_last _)
@@ -376,4 +354,4 @@ theorem hdepth_toHistory_finalSlab_noJ10_P6JA :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

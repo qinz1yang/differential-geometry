@@ -42,7 +42,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -59,7 +59,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
     abs_convex_smallConstant_lt_one metricPerturbationPathDomain)
 open DifferentialGeometry.SmoothRiemannianMetric
@@ -223,8 +223,8 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ 
           (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 σ
             (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ ga gb)).toSection x) om) w =
       cotangentToDual (I := I) (x := x) om
-        (PDE.DeTurck.connectionDifference (I := I) gb g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) ga g₀ x (v (σ 1)) (v (σ 2))) (v (σ 0))) := by
+        (RicciFlow.DeTurck.connectionDifference (I := I) gb g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) ga g₀ x (v (σ 1)) (v (σ 2))) (v (σ 0))) := by
     intro σ ga gb
     change Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
@@ -251,16 +251,16 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ 
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
         (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g₁ g₁).toSection x) om) w =
       cotangentToDual (I := I) (x := x) om
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 1) (v 2)) (v 0)) from by
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 1) (v 2)) (v 0)) from by
     simpa only [v] using
     deTurckLieConnectionDifferenceDerivativeQuadCc_toModel (I := I) (M := M) g₀ g₁ g₁ x om w]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
         (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g_bg g₁).toSection x) om) w =
       cotangentToDual (I := I) (x := x) om
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x (v 1) (v 2)) (v 0)) from by
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x (v 1) (v 2)) (v 0)) from by
     simpa only [v] using
     deTurckLieConnectionDifferenceDerivativeQuadCc_toModel (I := I) (M := M) g₀ g_bg g₁ x om w]
   rw [hQperm (Equiv.swap (0 : Fin 3) 2) g₁ g₁, hQperm (Equiv.swap (0 : Fin 3) 2) g₁ g_bg,
@@ -268,28 +268,28 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ 
   rw [hswap0, hswap1, hswap2, hrot0, hrot1, hrot2]
   rw [deTurckLieConnectionDifferenceDerivativeCovKernel_backgroundSplit (I := I) g₀ g₁ g_bg x (v 0) (v 1) (v 2)]
   have hcocy : ∀ u v : TangentSpace I x,
-      PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x u v =
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v -
-          PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v :=
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v =
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v -
+          RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v :=
     fun u v => eq_sub_of_add_eq (connectionDifference_cocycle (I := I) g₁ g_bg g₀ x u v)
   rw [hcocy (v 1) (v 2)]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 1) (v 2) -
-        PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x (v 1) (v 2)) (v 0) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 1) (v 2)) (v 0) -
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x (v 1) (v 2)) (v 0) from by
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 1) (v 2) -
+        RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x (v 1) (v 2)) (v 0) =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 1) (v 2)) (v 0) -
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x (v 1) (v 2)) (v 0) from by
     rw [map_sub]
     rfl]
-  rw [hcocy (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 1) (v 0)) (v 2)]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (v 1)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 2) (v 0)) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 2) (v 0)) (v 1) from
-    PDE.DeTurck.connectionDifference_symm (I := I) g₁ g_bg x (v 1)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 2) (v 0))]
-  rw [hcocy (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 2) (v 0)) (v 1)]
+  rw [hcocy (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 1) (v 0)) (v 2)]
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (v 1)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 2) (v 0)) =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 2) (v 0)) (v 1) from
+    RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ g_bg x (v 1)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 2) (v 0))]
+  rw [hcocy (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 2) (v 0)) (v 1)]
   rw [cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative, cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative, cotangentToDual_map_add_deTurckLieConnectionDifferenceDerivative,
     cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative, cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative, cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative,
     cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative]

@@ -106,7 +106,7 @@ noncomputable def PointedCGHMaps.ofDiffeomorphFamily
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.CheegerGromovCompactness
@@ -195,16 +195,16 @@ theorem SameManifoldFlowSeq.false_of_map_basepoint_fixing_of_basepoint_ne
 structure SameManifoldLimitEquationData
     (gInf : Real -> SmoothRiemannianMetric I M)
     (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) where
-  solution : PDE.RicciFlow.SolutionOn (I := I) (M := M) D
-  isSolution : PDE.RicciFlow.IsSolutionOn (I := I) solution
+  solution : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D
+  isSolution : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) solution
   agrees : forall t : Real, t ∈ D.carrier -> solution.family.metric t = gInf t
 
 namespace SameManifoldLimitEquationData
 
 omit [SigmaCompactSpace M] in
 noncomputable def ofSolution (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (S : PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : PDE.RicciFlow.IsSolutionOn (I := I) S) :
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S) :
     SameManifoldLimitEquationData (I := I) (fun t => S.family.metric t) D where
   solution := S
   isSolution := hS
@@ -369,8 +369,8 @@ theorem SameManifoldFlowSeq.tendsto_scalar_of_jetConvergence [I.Boundaryless]
   have h := tendsto_metricScalarAt_of_jetConvergence (I := I) gRef x
     (fun k => (Y.solution (subseq k)).family.metric t) gInf lam B hlam hB
     hlowSeq hlowInf hbddSeq hbddInf hconv
-  simpa only [PDE.RicciFlow.SolutionOn.scalar, PDE.RicciFlow.SolutionFamily.scalar,
-    PDE.RicciFlow.SolutionOn.family_metric] using h
+  simpa only [DifferentialGeometry.RicciFlow.SolutionOn.scalar, DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
+    DifferentialGeometry.RicciFlow.SolutionOn.family_metric] using h
 
 theorem SameManifoldFlowSeq.tendsto_ricciAt_of_jetConvergence [I.Boundaryless]
     [NeZero (Module.finrank Real E)]
@@ -412,12 +412,12 @@ theorem SameManifoldFlowSeq.tendsto_ricciNorm_of_jetConvergence [I.Boundaryless]
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 ->
         metricDerivNorm (I := I) a ((Y.solution (subseq k)).family.metric t) gInf gRef x < ε) :
-    Tendsto (fun k : Nat => PDE.RicciFlow.ricciNorm (I := I) (Y.solution (subseq k)) t x) atTop
+    Tendsto (fun k : Nat => DifferentialGeometry.RicciFlow.ricciNorm (I := I) (Y.solution (subseq k)) t x) atTop
       (nhds (normSq0S (I := I) gInf x 2 (metricRicci (I := I) (M := M) gInf x))) := by
   have h := tendsto_metricRicciNormSq_of_jetConvergence (I := I) gRef x
     (fun k => (Y.solution (subseq k)).family.metric t) gInf lam B hlam hB
     hlowSeq hlowInf hbddSeq hbddInf hconv
-  simpa only [PDE.RicciFlow.ricciNorm, PDE.RicciFlow.SolutionOn.ricci,
-    PDE.RicciFlow.SolutionFamily.ricci, PDE.RicciFlow.SolutionOn.family_metric] using h
+  simpa only [DifferentialGeometry.RicciFlow.ricciNorm, DifferentialGeometry.RicciFlow.SolutionOn.ricci,
+    DifferentialGeometry.RicciFlow.SolutionFamily.ricci, DifferentialGeometry.RicciFlow.SolutionOn.family_metric] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

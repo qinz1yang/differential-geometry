@@ -21,26 +21,21 @@ private theorem sphere_ne_zero (x : sphere (0 : E) 1) : (x : E) ≠ 0 := by
   have h := mem_sphere_zero_iff_norm.mp x.prop
   simp [hx] at h
 
-
 def sphereProjection (x : sphere (0 : E) 1) : Projectivization ℝ E :=
   Projectivization.mk ℝ x (sphere_ne_zero x)
-
 
 @[fun_prop]
 theorem continuous_sphereProjection : Continuous (sphereProjection (E := E)) :=
   (continuous_mk' ℝ E).comp (continuous_subtype_val.subtype_mk sphere_ne_zero)
 
-
 def normalizeToSphere (v : {v : E // v ≠ 0}) : sphere (0 : E) 1 :=
   ⟨NormedSpace.normalize v, mem_sphere_zero_iff_norm.mpr (NormedSpace.norm_normalize v.prop)⟩
-
 
 @[fun_prop]
 theorem continuous_normalizeToSphere : Continuous (normalizeToSphere (E := E)) := by
   apply Continuous.subtype_mk
   exact ((continuous_subtype_val.norm.inv₀ (fun v ↦ norm_ne_zero_iff.mpr v.prop)).smul
     continuous_subtype_val)
-
 
 @[simp]
 theorem sphereProjection_normalizeToSphere (v : {v : E // v ≠ 0}) :
@@ -55,7 +50,6 @@ theorem isQuotientMap_sphereProjection : IsQuotientMap (sphereProjection (E := E
     exact sphereProjection_normalizeToSphere v
   rw [h]
   exact isQuotientMap_mk' ℝ E
-
 
 theorem sphereProjection_eq_iff (x y : sphere (0 : E) 1) :
     sphereProjection x = sphereProjection y ↔ x = y ∨ x = -y := by
@@ -75,7 +69,6 @@ theorem sphereProjection_eq_iff (x y : sphere (0 : E) 1) :
   · rintro (rfl | rfl)
     · exact ⟨1, by simp⟩
     · exact ⟨-1, by simp⟩
-
 
 theorem sphereProjection_surjective : Function.Surjective (sphereProjection (E := E)) :=
   isQuotientMap_sphereProjection.surjective
@@ -103,7 +96,6 @@ def sphereQuotientMap : SphereQuotient E → Projectivization ℝ E :=
 theorem sphereQuotientMap_mk (x : sphere (0 : E) 1) :
     sphereQuotientMap (Quotient.mk _ x) = sphereProjection x := rfl
 
-
 theorem sphereQuotientMap_bijective : Function.Bijective (sphereQuotientMap (E := E)) := by
   constructor
   · intro x y h
@@ -120,7 +112,6 @@ def sphereQuotientHomeomorph : SphereQuotient E ≃ₜ Projectivization ℝ E :=
       ← isQuotientMap_sphereProjection.isOpen_preimage]
     rfl)
 
-
 @[simp]
 theorem sphereQuotientHomeomorph_mk (x : sphere (0 : E) 1) :
     sphereQuotientHomeomorph (Quotient.mk _ x) = sphereProjection x := rfl
@@ -129,7 +120,6 @@ theorem sphereQuotientHomeomorph_mk (x : sphere (0 : E) 1) :
 theorem sphereQuotientHomeomorph_symm_projection (x : sphere (0 : E) 1) :
     sphereQuotientHomeomorph.symm (sphereProjection x) = Quotient.mk _ x :=
   (sphereQuotientHomeomorph (E := E)).symm_apply_apply (Quotient.mk _ x)
-
 
 theorem isOpenQuotientMap_sphereProjection :
     IsOpenQuotientMap (sphereProjection (E := E)) :=
@@ -147,7 +137,6 @@ instance t2Space : T2Space (Projectivization ℝ E) := by
   rw [h]
   exact (isClosed_eq continuous_fst continuous_snd).union
     (isClosed_eq continuous_fst continuous_snd.neg)
-
 
 theorem compactSpace_of_compact_sphere [CompactSpace (sphere (0 : E) 1)] :
     CompactSpace (Projectivization ℝ E) :=

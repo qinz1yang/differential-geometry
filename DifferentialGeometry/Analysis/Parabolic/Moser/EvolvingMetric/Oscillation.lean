@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingCaccioppoli
 import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set

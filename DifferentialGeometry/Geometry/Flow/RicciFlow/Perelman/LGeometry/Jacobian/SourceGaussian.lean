@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Matrix MeasureTheory
 open scoped ContDiff ENNReal Manifold RealInnerProductSpace
@@ -285,4 +285,4 @@ theorem lSourceGaussian_mass
         (ae_of_all _ hFn)).symm
     _ = 1 := by rw [hFint]; norm_num
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

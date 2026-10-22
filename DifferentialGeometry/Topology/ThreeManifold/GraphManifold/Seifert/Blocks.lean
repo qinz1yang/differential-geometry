@@ -4,50 +4,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Slope
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
 
-/-!
-# Seifert blocks
-
-Chapter 6, S1 and S4 (packet K06). The planar base `Pₖ`, `k ∈ {1, 2, 3}`, is modelled on
-`planarModel k ⊆ ℂ`: the closed disc of radius `3` minus the open discs of radius `1/2` about `0`
-(`k = 2`) or about `±3/2` (`k = 3`). Its boundary circle `j : Fin k` is parametrised by
-`planarCircleMap k j`: `j = 0` is the outer circle, counterclockwise, the others are clockwise,
-so every circle carries the boundary orientation. A `PlanarBase k` is a compact surface with half
-collars of `k` boundary circles exhausting its boundary and a smooth embedding into `ℂ` onto
-`planarModel k` sending circle `j` to `planarCircleMap k j`.
-
-A `ProductFibredPiece T i k` (S1) is one diffeomorphism `Φ : Pₖ × S¹ ≃ piece i` of a torus
-presentation with a bijection from the boundary circles to the sides owned by the piece, such that
-every port collar equals `Φ ∘ (base collar × id)` on the collar source (an equality, as
-`marked_collar`). The first torus coordinate of a port is the base circle `s`, the second the
-fiber `f`; `fibration` is the induced circle fibration. A `SolidTorusPiece` is a product piece
-over `P₁`, whose first port coordinate is the meridian.
-
-A `SeifertBlock W d` (S4) is a torus presentation of `W` whose pieces are indexed by
-`Option (Fin d.fillingCount)`: `none` is product-fibred over `P_{d.k}`, `some m` is a solid torus.
-The ports of the product piece are the `d.ports` free ports, which are the external tori of `W`,
-and the fillings (`fillingSlope`: cones, then normals `(1, q)`, in the order of
-`SeifertData.retwist`). Filling `m` is seam `m`, solid torus on the left and product piece on the
-right, and `matching` sends the meridian to the slope `(p, q)` of the filling in the basis
-`(s, f)`: the first column of `torusMatrix` is `±(p, q)` and `Δ(image, fiber) = p`.
-
-`t2IntervalData` is `T² × I` (`k = 2`, two ports) and `twistedIBundleData` is `D²(2, 2)`
-(`k = 3`, one port, cones `(2, 1)`, `(2, -1)`, a twist of `(2, 1)`, `(2, 1)` absorbed by the free
-port); both are `.euclidean` in the open table. `IsGoodBlock` asks the external tori to be
-incompressible. `IsIrreducibleCarrier` asks every smoothly embedded sphere in the interior to bound
-a smooth ball; on closed manifolds it is `IsIrreducible`. Orientation compatibility of `Φ` with the
-piece is not imposed; it only fixes the overall sign of the Euler number.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def planarCenter (k : ℕ) (j : Fin k) : ℝ :=
   if k = 2 then 0 else if j.val = 1 then 3 / 2 else if j.val = 2 then -(3 / 2) else 0
@@ -286,4 +252,4 @@ theorem isIrreducibleCarrier_carrier_iff (P : ConnectedClosedOrientedManifold.{u
   ⟨fun h e he => h e he fun _ _ => BoundarylessManifold.isInteriorPoint,
     fun h e he _ => h e he⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

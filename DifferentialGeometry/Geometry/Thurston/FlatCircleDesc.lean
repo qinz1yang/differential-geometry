@@ -1,24 +1,14 @@
 import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
 import Mathlib.Analysis.Normed.Affine.Isometry
 
-/-!
-# Actual circle submersions descended from affine deck coordinates
-
-An onto smooth local diffeomorphism with actual affine orbit fibres descends a real linear
-coordinate when the coordinate is invariant under the actual linear parts and all translation
-increments are integers. The descended map is smooth, onto and has surjective differential;
-its pointwise equation retains the original cover and coordinate. This is a structural deck
-recognition tier, without a torus fibre or raw presentation assumption.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Function DifferentialGeometry GC.Endpoint Manifold
+open Function DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 universe u
 
@@ -88,4 +78,4 @@ theorem exists_circleSubmersion_of_affineDeckCoordinate (W : CompactCarrier.{u})
       (hp.contMDiff.mdifferentiableAt (by simp))] at h
     exact Surjective.of_comp h
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

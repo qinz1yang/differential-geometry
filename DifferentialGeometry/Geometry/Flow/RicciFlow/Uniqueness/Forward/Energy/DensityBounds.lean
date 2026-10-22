@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq)
@@ -100,7 +100,7 @@ theorem forwardUniqueDensity_uniform_bound_of_curvature_connection_bounds
     g₁ g₂ t x hC (heq t ht x) (hR₁ t ht x) (hR₂ t ht x) (hA t ht x)).trans
       (le_max_right _ _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -108,7 +108,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -212,4 +212,4 @@ theorem forwardUniqueDensity_uniform_bound_on_closed_interval
     exact hcurv₂ t ht x
   · exact hbound
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

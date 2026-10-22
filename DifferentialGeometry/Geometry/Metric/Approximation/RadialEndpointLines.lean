@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -101,4 +101,4 @@ theorem exists_calibrated_lines_of_opposite_radial_isometries
   rw [(hAlign i j t).1, (hAlign i j t).2]
   simpa only [sub_zero, add_zero] using (hcal i j).2 t
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

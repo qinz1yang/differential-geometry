@@ -3,39 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionPieces
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
 
-/-!
-# FC42 packet H3a, part 1: the common defining function near and off the rims
-
-`ρ = circ.roundedFunction` (lane ASM-TOR: `rounding ∘ proj` on the open `circ.domain`) is the common
-defining function of the rounded circle region `{x ∈ domain | ρ x ≤ 0}`; the ball–handle side of the
-rounding is the CLOSED COMPLEMENT `roundedComplement = {x ∉ domain ∨ 0 ≤ ρ x}` of the open rounded
-region (review 42 §3.1: the sign is `< 0` for the removed set). This file proves, for any
-`DecompositionCertificate`:
-
-* in a rim chart `ρ (rimChart h b p) = -(λ ψ_std p.2)` (`roundedFunction_rimChart`);
-* off the closed unit boxes of all rim charts (`rimCore`, closed) `ρ ≤ 0` is the cornered circle
-  region (`rounding_le_zero_iff_of_not_mem_rimCore`; rim whole-fibre saturation = the tree's
-  `roundingSupport_handleCorner`);
-* `ρ < 0` only in the interior of the circle region (`mem_interior_region_of_roundedFunction_neg`),
-  hence vertex and handle points satisfy `ρ ≥ 0` (`nonneg_roundedFunction_of_mem_vertex_image`,
-  `nonneg_roundedFunction_of_mem_handle`; density + `circ_vertex_disjoint`/`circ_handle_disjoint`);
-* regularity in the usable form: near a zero of `ρ` there are points with `ρ > 0`
-  (`exists_pos_roundedFunction_of_mem_nhds`; the submersion neighbourhood theorem of the tree, X99,
-  for `rounding` and the open map `proj`). The defining function is used only on the open domain
-  (review 40 §4.6: no global use of a function that is constant off `domain`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsR_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -43,7 +21,6 @@ local instance diskChartsR_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 2) (Closed
 local instance diskSmoothR_ASMCYC3 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- The closed unit square. -/
 def rimClosedBox : Set (ℝ × ℝ) := {v | |v.1| ≤ 1 ∧ |v.2| ≤ 1}
 
 theorem rimBox_one_subset_rimClosedBox : rimBox 1 ⊆ rimClosedBox :=
@@ -96,7 +73,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- The closed unit-box images of all rim charts. -/
 def rimCore : Set W.Carrier :=
   ⋃ h, ⋃ b, D.rimChart h b '' {p | p.2 ∈ rimClosedBox}
 
@@ -116,7 +92,6 @@ theorem rimCore_subset_target {x : W.Carrier} (hx : x ∈ D.rimCore) :
   exact ⟨h, b, (D.rimChart h b).map_source
     ((D.rim_source _ _).mpr (rimClosedBox_subset_rimBox_two hp))⟩
 
-/-- Off the closed rim boxes, the projection avoids the unit boxes of the corner charts. -/
 theorem proj_not_mem_box_of_not_mem_rimCore (y : D.circ.domain) (hy : y.1 ∉ D.rimCore) :
     D.circ.proj y ∉ ⋃ c, D.circ.cornerChart c '' rimBox 1 := by
   intro hmem
@@ -143,7 +118,6 @@ theorem proj_not_mem_box_of_not_mem_rimCore (y : D.circ.domain) (hy : y.1 ∉ D.
   exact rimBox_one_subset_rimClosedBox hv
 
 variable {D} in
-/-- Off the closed rim boxes, `rounding ∘ proj ≤ 0` is the cornered circle region. -/
 theorem rounding_le_zero_iff_of_not_mem_rimCore {y : D.circ.domain} (hy : y.1 ∉ D.rimCore) :
     D.circ.rounding (D.circ.proj y) ≤ 0 ↔ y.1 ∈ D.circ.region := by
   rw [CircleRegion.rounding_le_zero_iff (D.proj_not_mem_box_of_not_mem_rimCore y hy)]
@@ -153,7 +127,6 @@ theorem rounding_le_zero_iff_of_not_mem_rimCore {y : D.circ.domain} (hy : y.1 �
   · rintro ⟨z, hz, hzy⟩
     rwa [← Subtype.ext hzy]
 
-/-- The defining function in a rim chart: `ρ = -(λ ψ_std)`. -/
 theorem roundedFunction_rimChart (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (D.rimChart h b).source) :
     D.circ.roundedFunction (D.rimChart h b p) =
@@ -168,7 +141,6 @@ theorem mem_domain_of_mem_rimChart_target {h : Fin D.handleCount} {b : Bool} {x 
   obtain ⟨hd, -⟩ := D.rim_proj h b _ ((D.rimChart h b).map_target hx)
   rwa [(D.rimChart h b).right_inv hx] at hd
 
-/-- **Negative `ρ` means the interior of the circle region.** -/
 theorem mem_interior_region_of_roundedFunction_neg {y : W.Carrier} (hyd : y ∈ D.circ.domain)
     (hρ : D.circ.roundedFunction y < 0) : y ∈ interior D.circ.region := by
   by_cases hc : y ∈ D.rimCore
@@ -189,7 +161,7 @@ theorem mem_interior_region_of_roundedFunction_neg {y : W.Carrier} (hyd : y ∈ 
       by_contra hy
       exact (not_le.mpr hψ) (standardRimRounding_nonpos_of _ (Or.inl (not_lt.mp hy)))
     exact D.rimQuadrant_subset_interior_region h b ⟨p, ⟨hp, hx, hy⟩, rfl⟩
-  · -- off the closed boxes: an open neighbourhood inside the region
+  ·
     let O : Set W.Carrier := {z | ∃ hz : z ∈ D.circ.domain, D.circ.rounding (D.circ.proj ⟨z, hz⟩) < 0}
     have hO : IsOpen O := by
       have hcont : Continuous fun z : D.circ.domain => D.circ.rounding (D.circ.proj z) :=
@@ -233,19 +205,16 @@ theorem not_mem_interior_region_of_mem_handle (h : Fin D.handleCount) {y : W.Car
     (D.handle h).smooth (D.handle h).mfderiv_bijective isOpen_interior hyI
   exact Set.disjoint_left.mp (D.circ_handle_disjoint h) hwO hwH
 
-/-- Vertex points are on the closed side `ρ ≥ 0`. -/
 theorem nonneg_roundedFunction_of_mem_vertex_image (k : Fin D.vertexCount) {y : W.Carrier}
     (hy : y ∈ (D.vertex k).image) (hyd : y ∈ D.circ.domain) : 0 ≤ D.circ.roundedFunction y :=
   not_lt.mp fun hρ => D.not_mem_interior_region_of_mem_vertex_image k hy
     (D.mem_interior_region_of_roundedFunction_neg hyd hρ)
 
-/-- Handle points are on the closed side `ρ ≥ 0`. -/
 theorem nonneg_roundedFunction_of_mem_handle (h : Fin D.handleCount) {y : W.Carrier}
     (hy : y ∈ range (D.handle h).map) (hyd : y ∈ D.circ.domain) : 0 ≤ D.circ.roundedFunction y :=
   not_lt.mp fun hρ => D.not_mem_interior_region_of_mem_handle h hy
     (D.mem_interior_region_of_roundedFunction_neg hyd hρ)
 
-/-- The closed complement of the open rounded circle region. -/
 def roundedComplement : Set W.Carrier :=
   {x | x ∉ D.circ.domain ∨ 0 ≤ D.circ.roundedFunction x}
 
@@ -263,7 +232,6 @@ theorem exists_pos_roundedFunction_of_mem_nhds {y : W.Carrier} (hyd : y ∈ D.ci
   rw [D.circ.roundedFunction_apply z]
   exact hpos
 
-/-- An end disk of a certificate handle lies in the image of its end vertex. -/
 theorem endDisk_subset_vertex_image
     (h : Fin D.handleCount) (b : Bool) :
     (D.handle h).endDisk b ⊆ (D.vertex (D.handleEnd h b)).image := by
@@ -276,4 +244,4 @@ theorem endDisk_subset_vertex_image
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

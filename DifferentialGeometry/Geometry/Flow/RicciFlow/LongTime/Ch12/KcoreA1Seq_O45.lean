@@ -4,37 +4,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreUnscaledV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Pinch_O16
 import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
 
-/-!
-# CH12-O45, group 1: the A1 sub-binder of KL70.2 (a') at sequence level (`[FROZEN] CH12-O45 G1`)
-
-`hA1_O45`: the `hA1` binder of `hNoEscPos_of_ABC_O38`, verbatim, from `hStrong` (free neck
-clause `NK`; instance `hStrong2`, NK := v2 neck clause).
-
-* `ricci_lower_of_curvatureOperatorLowerBound_O45`: `Rm ≥ -K` (curvature operator) ⇒
-  `Ric ≥ -(n K) g` (sectional curvature `≥ -K`, orthonormal trace).
-* `slice_pinch_O45`: `hpinchS_O16` at the top of the slice history, read on `s.metric`.
-* `A1_slice_O45`: one slice, normalized units (`λ = √R(y)`): the Ricci bound `-2 (Q₀ λ)²`, the
-  centre volume `κ (h₀/λ)³` and the chain `w → x → p` of `ballVolume_small_of_centre_O38` give
-  `vol B(p, ℓ/λ) ≥ v (ℓ/λ)³` for all `ℓ ∈ (0, 1]`, `v` independent of `λ`.
-* `hA1_O45`: sequence layer.  The Ricci bound comes from pinching, `R ≤ C R(y)` (hbdd at
-  `(N+4) h₀ < ρ`) and `Φ(s)/s` antitone: `Φ(R) ≤ Φ(C' R(y)) ≤ C' Φ(1) R(y)`; the centre `w`, its
-  volume and `R(w) = 2 R(y)` from `exists_buffered_rcw_O31` + `unscaled_centre_volume_O31`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -45,7 +28,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- Curvature operator `≥ -K` (`K ≥ 0`) gives `Ric ≥ -(n K) g`. -/
 theorem ricci_lower_of_curvatureOperatorLowerBound_O45 (g : SmoothRiemannianMetric I M) (q : M)
     {K : ℝ} (hK : 0 ≤ K)
     (hRm : curvatureOperatorLowerBoundAt g q (metricAlgebraicCurvatureTensorAt g q) K)
@@ -83,7 +65,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [T2Space (TangentBundle ThreeModel M)]
   [SigmaCompactSpace M]
 
-/-- **A1 at one slice, normalized units** (`λ = √R(y)`): `v = e^{-2Q₀h₀} c^{2(N+1)} κ h₀³/8`. -/
 theorem A1_slice_O45 (g : SmoothRiemannianMetric ThreeModel M) (x w p : M)
     {Q0 h0 lam κ : ℝ} (hQ0 : 0 ≤ Q0) (hh0 : 0 < h0) (hh01 : h0 ≤ 1) (hlam : 0 < lam)
     (hκ : 0 ≤ κ) (N : ℕ)
@@ -150,11 +131,10 @@ end OneSlice
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- `hpinchS_O16` read on the slice metric. -/
-theorem slice_pinch_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem slice_pinch_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
         curvatureOperatorLowerBoundAt s.metric x (metricAlgebraicCurvatureTensorAt s.metric x)
@@ -171,9 +151,7 @@ theorem slice_pinch_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
     exact hpin s (sliceTop_S8 s) le_rfl
   exact key (Fin.last _) s.history.activeStage_at_horizon
 
-/-- **hA1 of KL70.2 (a')** (`[FROZEN] CH12-O45 G1`): the `hA1` binder of
-`hNoEscPos_of_ABC_O38`, verbatim, from `hStrong` with a free neck clause `NK`. -/
-theorem hA1_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hA1_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (NK : ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
       SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
@@ -315,4 +293,4 @@ theorem hA1_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
 
 end Slice
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

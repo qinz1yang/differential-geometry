@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalBCDKernelP6BT
 
-/-!
-# BCDT 局域化的 K 层 kernel（O-CH11-FOOT3 G1，后缀 `_P6F3`；R-C11-15 D-7）
-
-R-C11-15 Q3 §2/§3：BCDT `hlocBCD_of_supplies_P6BT` 的 `hkappa`（全 incoming slab、所有中心）与
-`hderiv`（全局 `EventSlabsDerivative` / `DerivativeBoundBefore` / `GradientBoundBefore`）是
-**全域** supply，与实际所需的局域数据错位。本文件把两层全域化撤回：
-* P6WB `exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB` 本身已是局域
-  合同（κ：`z ∈ U`、`τ ∈ [t − Bw/R, t]`；`hslabs` / `hder` / `hgrad`：U 点 / U 出发的 backward trace、
-  窗口 guard、阈值 `q`）。全域化只发生在 P6LS3（`EventSlabsDerivative` + `DerivativeBoundBefore`）
-  与 BCDT kernel（κ 全 slab 全中心、`GradientBoundBefore`）。
-* **`RetainedCoreHistory.slice_scalar_bound_localDeriv_P6F3`**：P6LS3
-  `slice_scalar_bound_of_not_capWindowPoint_window_pinch_P6LS3` 的副本，导数前提换回 P6WB 局域形：
-  早先 slab 只沿 **U 出发的 backward trace**、窗口 `v − Bw/R(v, w) ≤ v′`、阈值 `q < R` 处要求
-  `|∂ₜR| ≤ Ctime·R²`（prefix 搬运 = `backwardPointTraceOfPrefix`）；当前 slab 只在 `x ∈ U`、同窗口、
-  同阈值处要求。κ / 梯度沿用 P6LS3 已有的局域形。结论逐字同 P6LS3。
-* **`RetainedCoreHistory.terminal_scalar_bound_local_P6F3`**：BCDT terminal kernel
-  `terminal_scalar_bound_P6BT` 的局域版：κ / `∂ₜR`（早先 slab 沿 trace + 当前 slab）/ `∇R` 只在
-  `∀ᶠ t → s⁻`、`U_t = B_t(x, 2·Rad/√R_k)`、`τ, v′ ∈ [t − 3·Bw/R_k, t]`、阈值 `q` 上要求；不再要求
-  `qd`（阈值直接用 `q`）。结论逐字同 `terminal_scalar_bound_P6BT`（`B_ḡ(x, A/√R_k)` 上 `R_ḡ ≤ 2Q·R_k`）。
-非循环：只 import BCDT kernel（P6LS3 / P6WB 链）；不含 HU / hclosG / hscalU / CanonicalLateCore / hspine。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,21 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **非 CWP 分支（单切片，K 层，局域导数，`_P6F3`）**：P6LS3
-`slice_scalar_bound_of_not_capWindowPoint_window_pinch_P6LS3` 的副本；全局
-`K.EventSlabsDerivative Ctime qd j.castSucc` + `DerivativeBoundBefore Ctime qd v` 换成 P6WB 的局域形：
-早先 slab `i`（`i⁻ < j⁻`）只沿 **U 出发的 backward trace** `B : first → j⁻`、窗口
-`v − Bw/R(v, w) ≤ v′`、阈值 `q < R` 处要求 `|∂ₜR| ≤ Ctime·R²`；当前 slab 只在 `x ∈ U`、同窗口、
-同阈值处要求。结论逐字同 P6LS3。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_P6F3
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -141,7 +113,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_P6F3
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
 
-/-- `√a ≤ 2√b`（`a ≤ 4b`；BCDT 私有引理的副本）。 -/
 private theorem sqrt_le_two_mul_sqrt_P6F3 {a b : ℝ} (h : a ≤ 4 * b) :
     Real.sqrt a ≤ 2 * Real.sqrt b := by
   have h4 : Real.sqrt (4 * b) = 2 * Real.sqrt b := by
@@ -150,14 +121,6 @@ private theorem sqrt_le_two_mul_sqrt_P6F3 {a b : ℝ} (h : a ≤ 4 * b) :
   rw [← h4]
   exact Real.sqrt_le_sqrt h
 
-/-- **terminal kernel 局域版（`_P6F3`）**：`terminal_scalar_bound_P6BT` 的副本，κ / `∂ₜR` / `∇R` 只在
-`∀ᶠ t → s⁻`（`s = time j.succ`）、`U_t = B_t(x, 2·Rad/√R_k)`、时间 `∈ [t − 3·Bw/R_k, t]`、阈值 `q`
-上要求：
-* `hslabL`：早先 slab `i`（`i⁻ < j⁻`）沿 U_t 点出发的 backward trace，`|∂ₜR| ≤ Cder·R²`；
-* `hderL`：当前 slab、`z ∈ U_t`，`|∂ₜR| ≤ Cder·R²`；
-* `hgradL`：当前 slab、`z ∈ U_t`，`|∇R| ≤ Cgrad·R^{3/2}`；
-* `hkappaL`：`τ ∈ [t − 3Bw/R_k, t] ∩ slab`、中心 `z ∈ U_t`（`HEq zz z`）、`0 < b ≤ ρ` 的 tested κ。
-不再要求 `qd`。结论逐字同 BCDT kernel。 -/
 theorem RetainedCoreHistory.terminal_scalar_bound_local_P6F3 {ε : ℝ}
     (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
     (hκ : 0 < κ) (Cder Cgrad : ℝ≥0) {phi : ℝ → ℝ}
@@ -327,4 +290,4 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_P6F3 {ε : ℝ}
     _ ≤ Q * (2 * Rk) := mul_le_mul_of_nonneg_left hRt'.2.le hQ0
     _ = 2 * Q * Rk := by ring
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

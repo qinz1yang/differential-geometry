@@ -3,32 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NoncorePoint_S
 
 set_option autoImplicit false
 
-/-!
-# CH12-S59 (G2): A09 from cores, v4 -- `hNC` discharged
-
-`exists_late_cut_family_of_cores_v3_S47` left `hNCB` and the point sub-leaf `hNC` besides the
-buffered cores `B` and the truncation `base`.  `hNC` is now `hNC_S59`; the conclusion is still the
-verbatim A09 `exists_late_cut_family`, and only `B`, `base`, `hNCB` (S51) remain.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **A09 from cores, v4 (CH12-S59 G2).**  Conclusion verbatim `exists_late_cut_family`; as v3 with
-`hNC := hNC_S59 slices htimes B base`.  Remaining inputs: `B`, `base`, `hNCB` (S51). -/
 theorem exists_late_cut_family_of_cores_v4_S59 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
@@ -76,4 +66,4 @@ theorem exists_late_cut_family_of_cores_v4_S59 {P : OrientedThreeStage.{u}} {g :
   exists_late_cut_family_of_cores_v3_S47 F K hK δ hadm hdec slices htimes hnonempty B base hNCB
     (hNC_S59 slices htimes B base)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

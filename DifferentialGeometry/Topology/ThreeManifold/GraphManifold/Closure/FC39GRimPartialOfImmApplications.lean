@@ -1,30 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimPartialOfImm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimParam
 
-/-!
-# FC39 GROUP G, RIMBOX: consumer of the partial-diffeomorphism kernel — the unscaled rim chart
-
-Lane FC39-G-RIMBOX. On a boundaryless 3-manifold `Y`, the rim parametrization
-`F = rimParam_GRIM Fl C κ` (`rimParam_props_GRIM`) is a partial diffeomorphism
-`Circle × (ℝ × ℝ) ⇀ Y` with source `{|X| < κ δ, s ∈ (a₀, b₀)}` and target its image, on which
-`P = s` and `B = −X` (`exists_rimChartUnscaled_GRIM`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
 
-/-- **The unscaled rim chart.** -/
 theorem exists_rimChartUnscaled_GRIM (hdim : Module.finrank ℝ E = 3) {P B : Y → ℝ}
     (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (hFl : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × U => Fl q.1 q.2)) {a₀ b₀ r' : ℝ}
@@ -55,4 +45,4 @@ theorem exists_rimChartUnscaled_GRIM (hdim : Module.finrank ℝ E = 3) {P B : Y 
   rw [hφ]
   exact hval p hp.1 hp.2
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

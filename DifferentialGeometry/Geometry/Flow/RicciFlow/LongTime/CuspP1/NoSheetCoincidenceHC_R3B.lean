@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidenceR3B
 
-/-!
-# O-MY-R3B G3：`_HC2` 实例——confined Morrey 盘的 coincident germ pairs 为空、无开 sheet 重合
-
-在 `exists_eventual_confined_morrey_disk_HC2` 的 clause 上（与 `hMY_concl_of_hNT_MYN` 同一组 binder：
-`hcvx`、smooth embedded `γU`、Morrey 盘 `q`、内部 `ρ < 0`、边界 `ρ = 0`）：
-
-* 闭盘 smooth extension `Q` + 闭盘 rank：K16a/K16b `closed_rank_of_HC_clauses_KP`；
-* `hseparate`：`hseparate_of_HC2_MYN`；
-* 闭性：树里 `actual_morrey_coincident_germ_pairs_isClosed`；组装：`coincidentGermPairs_eq_empty_R3B`。
-
-结论：`coincidentGermPairs q = ∅`，且 R3b 形式的 no-open-sheet-coincidence 成立。**不**声称 `q` 单射
-（横截 collision 仍可能存在；那是 `hNT` / MY-G 的事）。
-
-`no_open_sheet_coincidence_of_HC2_via_contract_R3B` 是第二个 consumer：同一 clause 上把 G2 合同
-`no_open_sheet_coincidence_R3B`（无 minimality）的全部前提逐条供出——`hconf`/`hharm` 只取
-`IsMorreyDisk` 的 `conformal`/`harmonic` field，`hbdry` 由 `boundary_fiber_eq` + `diskBoundary` 单射，
-`hsep` 由 `hseparate_of_HC2_MYN` + weak trace——证明 G2 的前提形状在 `_HC2` 上可满足。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,18 +8,16 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G3 `_HC2` 实例。** confined Morrey 盘 `q` 的 coincident germ pairs 为空，并且没有两块不交
-非空开 `V₁ V₂ ⊆ D°`（`diskExtension q` 在两边单射）有相同的像。 -/
 theorem coincidentGermPairs_eq_empty_of_HC2_R3B
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -75,7 +54,6 @@ theorem coincidentGermPairs_eq_empty_of_HC2_R3B
   have hcgp := coincidentGermPairs_eq_empty_R3B hMor hsm hd3 hQ hrank hsep
   exact ⟨hcgp, no_open_sheet_coincidence_of_coincidentGermPairs_eq_empty_R3B hcgp⟩
 
-/-- `diskBoundary : loopCircle → closedDisk` 单射。 -/
 theorem diskBoundary_injective_R3B :
     Function.Injective (diskBoundary : loopCircle → closedDisk) := by
   intro θ θ' h
@@ -85,10 +63,8 @@ theorem diskBoundary_injective_R3B :
   apply Circle.ext
   exact hval
 
-/-- **G3 consumer 2：G2 合同在 `_HC2` 上的实例。** 只用 `IsMorreyDisk` 的 `conformal`/`harmonic`
-field 与 trace（不用 `minimizes*`）供出 `no_open_sheet_coincidence_R3B` 的前提。 -/
 theorem no_open_sheet_coincidence_of_HC2_via_contract_R3B
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -133,4 +109,4 @@ theorem no_open_sheet_coincidence_of_HC2_via_contract_R3B
     exact hsep z hz (σ θ) (h.trans hθ)
   exact no_open_sheet_coincidence_R3B hd3 hQ hrank hMor.conformal hMor.harmonic hbdry hsep'
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

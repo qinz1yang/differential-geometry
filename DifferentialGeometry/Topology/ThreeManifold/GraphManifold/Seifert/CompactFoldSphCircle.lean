@@ -1,24 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
 
-/-!
-# Circles about a point in the stereographic chart
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). The circle about `a` through `z` is
-`sphCirc a z t = sphMoebInv a (sphMoeb a z · e^{it})`: in the disc coordinate at `a` it is the
-rotation about the origin, so the chordal distance `‖sphMoeb a ·‖` is constant along it
-(`eventually_norm_sphMoeb_sphCirc`), and it passes through `z` with an explicit velocity
-(`hasDerivAt_sphCirc`).
-
-Along the rotation `ζ e^{it}` the chordal distance to a point `b` has derivative
-`Im (b̄ ζ) (1 + ‖ζ‖²)(1 + ‖b‖²) / (‖1 + b̄ ζ‖⁴ ‖sphMoeb b ζ‖)` (`hasDerivAt_norm_sphMoeb_rot`),
-because `‖sphMoeb b w‖² = (‖b‖² + ‖w‖² - 2 Re (b̄ w))/(1 + ‖b‖² ‖w‖² + 2 Re (b̄ w))`
-(`norm_sphMoeb_eq_sqrt`). By the invariance of the chordal distance under the rotations of the
-sphere the same holds along `sphCirc a z` with `b, ζ` replaced by their disc coordinates at `a`
-(`hasDerivAt_norm_sphMoeb_sphCirc`): the sign of the derivative is the side of the geodesic
-through `a` and `b` on which `z` lies.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem norm_sphMoeb_eq_sqrt (b w : ℂ) : ‖sphMoeb b w‖ =
     Real.sqrt ((‖b‖ ^ 2 + ‖w‖ ^ 2 - 2 * (conj b * w).re) /
@@ -193,4 +174,4 @@ theorem hasDerivAt_norm_sphMoeb_sphCirc {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0
     eventually_ne_sphCirc h1 h3] with t e1 e2 e3
   rw [← e1, norm_sphMoeb_comp e2 h2 e3]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

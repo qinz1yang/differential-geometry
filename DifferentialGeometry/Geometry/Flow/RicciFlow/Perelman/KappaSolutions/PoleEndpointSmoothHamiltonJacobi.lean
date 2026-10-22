@@ -14,8 +14,8 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -111,7 +111,7 @@ private theorem continuousOn_halfLine_hamilton_jacobi_residual
     exact ⟨hlag z hz, hWt hz.2⟩
   have hscalar : ContinuousOn (fun z : ℝ × P.M => metricScalarAt (co.gInf z.1) z.2)
       (Iio (0 : ℝ) ×ˢ univ) :=
-    DifferentialGeometry.PDE.RicciFlow.scalarCont_of_joint co.gInf (Iio 0)
+    DifferentialGeometry.RicciFlow.scalarCont_of_joint co.gInf (Iio 0)
       isOpen_Iio.uniqueDiffOn
         (HalfLineMetricConvergenceData.gramSmooth (I := I) (Φ := Phi) co hYreg)
   have hS : ContinuousOn S Ω := by

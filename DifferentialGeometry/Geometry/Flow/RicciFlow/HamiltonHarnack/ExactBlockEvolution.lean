@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -418,4 +418,4 @@ theorem hamiltonBlock_heat_product_eq_j_add_sigma_square
     nablaM U W hRm hNablaRm hRic hNablaRic hTrace hContract hNablaPSkew hM hU]
   exact hamiltonBlock_pre_square_eq_j_add_sigma_square _ _ _ U W
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -96,7 +96,6 @@ theorem exists_finite_normalBallChart_metric_limit_subsequence
 end DifferentialGeometry.CheegerGromovCompactness
 end
 
-
 end
 
 section

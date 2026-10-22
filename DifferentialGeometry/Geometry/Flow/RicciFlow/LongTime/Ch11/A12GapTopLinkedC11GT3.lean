@@ -5,45 +5,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Outer.RequestC
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-GAPTOP3 G2：顶层 `hlinkfine` 由 S10 wire + S14 + HCOF 供给（后缀 `_C11GT3`）
-
-`a12EnhancedFull_of_gaps_v2_C11GT2` 的 binder `hlinkfine : ∀ S, LinkedAndFine_C11GT2 S`
-（GAPTOP2 G5）
-= S10 出口 `hlinkS10` + S14 出口 `hfine_S14`。S10 轮（`f179afcd25`）落树后，`PreparedSpatialChain` 的
-`observation n` 带不变量 `linked`、`PreparedSpatialStepRetention` 带字段 `fineLinked`，
-`External/LinkedWindowsWireC11SL` 的两条出口恰好是 `LinkedAndFine_C11GT2 S` 两字段的形：
-
-* `hlinkfine_of_chain_C11GT3`：`∀ {pB Γ} (S : PreparedSpatialChain pB Γ P g),
-  LinkedAndFine_C11GT2 S`，
-  **无前提**——`hlinkS10` 取 `linkedWindowsSupply_of_chain_C11SL`（tuple 的 `hstatic` + 五项 `hbridge`
-  原样进 producer），`hfine_S14` 取 `lateLinkedHlink_of_chain_C11SL`（`fineLinked` 字段）。
-  所以 v2 的 `hlinkfine` binder 在 v3 里消失（G3）。
-* S14 供给的**组装**（`lateLinkedRecordsSupply_of_astra_C12X` 里 `hlink` 由上一条给，**剩余前提逐字列出**）：
-  * `hcof_of_tower_C11GT3`：`hcof` 的来源 (i)——W0 的 tower 请求共尾
-    （`tower_fine_request_eventually_C11W4`，v2 证明体里内联的那一段）；
-  * `linkedPackage_of_chain_C11GT3`：S10 + S14 一起：`LinkedWindowsSupply_C11E records ∧
-    LateLinkedRecordsSupply_C11E F q`。剩余前提 = tuple 的 `hTower hstatic hbridge`（W1 的同名合取项）、
-    retention 族 `W`、`hfixed hrc`、`hmi`（outer m-i 子句的 tube 部分）、`hblock`（outer block 子句的 raw
-    部分）、`hcof`；
-  * `linkedPackage_of_cofinal_request_C11GT3`：`hcof` 的来源 (ii)——HCOF 的 outer 共尾 request
-    （`hcof_of_cofinal_request_C11HC`；`W` 的 `εcut Dcut mcut` 取
-    `preparedSpatialPhysicalQualityRequest`）。
-  `hshift / hoffset` 不进这几条（它们只在 `exists_surgery_with_retained_raw_caps` 里产 `hmi / hblock`）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G2 主定理**：`hlinkfine` binder（`LinkedAndFine_C11GT2 S`，全体 chain）在 S10 落树后无条件成立。 -/
 theorem hlinkfine_of_chain_C11GT3 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pB Γ P g) :
     LinkedAndFine_C11GT2 S :=
@@ -51,8 +23,6 @@ theorem hlinkfine_of_chain_C11GT3 {pB : CutoffParameters} {Γ : ClosedBirthConst
       linkedWindowsSupply_of_chain_C11SL S F q records hTower hstatic hbridge,
     fun W => lateLinkedHlink_of_chain_C11SL S W⟩
 
-/-- `hcof` 的来源 (i)：W0 tower 的请求共尾（`RequestCofinal_C11W4`）+ 任意 retention 族 `W` ⇒
-`lateLinkedRecordsSupply_of_astra_C12X` 的 `hcof` 逐字形（v2 证明体里内联的同一段）。 -/
 theorem hcof_of_tower_C11GT3 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve)
@@ -70,16 +40,12 @@ theorem hcof_of_tower_C11GT3 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
   obtain ⟨h1, h2, h3⟩ := hk₀ k hk (W k)
   exact ⟨h2, h1, h3⟩
 
-/-- **S10 + S14 的组装**（`hcof` 取显式前提）：chain `S` 的 narrow tuple `(F, q, records)` 与 retention
-族 `W` ⇒ `LinkedWindowsSupply_C11E records ∧ LateLinkedRecordsSupply_C11E F q`。`hlink` 不再是前提
-（`lateLinkedHlink_of_chain_C11SL`）；剩余前提逐字：`hTower hstatic hbridge`（tuple 的 W1 合取项）、
-`hfixed hrc`、`hmi`、`hblock`（`lateLinkedRecordsSupply_of_astra_C12X` 同名）、`hcof`。 -/
 theorem linkedPackage_of_chain_C11GT3 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pB Γ P g)
     {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
     (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
       (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n))
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
     (hTower : F.tower = S.tower)
     (hstatic : q.fixed = pB.fixed ∧ q.modelRadius = pB.modelRadius ∧ q.modelOrder = pB.modelOrder ∧
       q.modelAccuracy = pB.modelAccuracy ∧ q.recenterConstant = pB.recenterConstant)
@@ -126,9 +92,6 @@ theorem linkedPackage_of_chain_C11GT3 {pB : CutoffParameters} {Γ : ClosedBirthC
     lateLinkedRecordsSupply_of_astra_C12X S W F q records hfixed hrc hmi hblock hcof
       (lateLinkedHlink_of_chain_C11SL S W)⟩
 
-/-- **HCOF 版组装**：`hcof` 由 outer 的共尾 request `hCof` 给（`hcof_of_cofinal_request_C11HC`），
-`W` 的 `εcut Dcut mcut` 取 `preparedSpatialPhysicalQualityRequest request n (rNext n)`。其余前提同
-`linkedPackage_of_chain_C11GT3`；这里只出 S14 一半（S10 一半同上，与 `hcof` 无关）。 -/
 theorem lateLinked_of_cofinal_request_C11GT3 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pB Γ P g)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ) (rNext : ℕ → ℝ)
@@ -140,7 +103,7 @@ theorem lateLinked_of_cofinal_request_C11GT3 {pB : CutoffParameters} {Γ : Close
       (1 / ((n : ℝ) + 2)) (preparedSpatialPhysicalQualityRequest request n (rNext n)).1
       (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1
       (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1)
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
     (hfixed : q.fixed = pB.fixed) (hrc : q.recenterConstant = pB.recenterConstant)
     (hmi : ∀ (m : ℕ) (i : Fin (S.state (m + 1)).native.eventCount) (n : ℕ),
       (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ≤ (n : ℝ) →
@@ -174,21 +137,4 @@ theorem lateLinked_of_cofinal_request_C11GT3 {pB : CutoffParameters} {Γ : Close
     (hcof_of_cofinal_request_C11HC S request rNext hCof hrNext W)
     (lateLinkedHlink_of_chain_C11SL S W)
 
-/-- consumer：`hlinkfine_of_chain_C11GT3` 就是 v2 顶层定理 `hlinkfine` binder 的类型（逐字）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g), LinkedAndFine_C11GT2 S :=
-  fun S => hlinkfine_of_chain_C11GT3 S
-
-/-- consumer：同一个 `hlinkfine_of_chain_C11GT3 S` 的两个字段喂 S10（`a12Enhanced_of_chain_C11P2` 的 hext
-项）与 S14（retention 族的 fine static caps 晚期 linked，P5L `hlink`）。 -/
-example {pB : CutoffParameters} {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (S : PreparedSpatialChain pB Γ P g)
-    {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
-    (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
-      (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n)) :
-    ∃ k₁ : ℕ, ∀ k, k₁ ≤ k → ∀ (i : Fin (S.state (k + 1)).native.eventCount) b,
-      linkedCanonicalWindow_C11E (((W k).fineRecords i).static b) :=
-  (hlinkfine_of_chain_C11GT3 S).hfine_S14 W
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

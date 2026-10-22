@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormScaling
 
-/-!
-At each actual center, the chosen modified radius normalizes the original curvature-scale
-buffer and every finite derivative order on one common tested-radius range.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -15,8 +15,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Consumer of the IMS03 boundary-trace kernels: boundary rank and interior separation make the
-weakly monotone boundary phase injective and every boundary fiber a singleton. -/
 theorem boundary_phase_injective_and_fibers_singleton_IM
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -31,8 +29,6 @@ theorem boundary_phase_injective_and_fibers_singleton_IM
   ⟨hQ.injective_boundary_phase hγ hσ htrace hrank,
     hQ.boundary_fiber_eq hγ hσ htrace hrank hseparate⟩
 
-/-- Consumer of the induced-metric kernel: a rank-one-immersed smooth disk extension carries the
-pullback metric of the ambient metric on an open neighborhood of the closed disk. -/
 theorem exists_open_pullback_neighborhood_IM
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
@@ -42,8 +38,6 @@ theorem exists_open_pullback_neighborhood_IM
   obtain ⟨N, _, _, hN, _⟩ := hU.exists_pullback_metric_neighborhood g himm
   exact ⟨N, hN⟩
 
-/-- Consumer of the interior-branch lemma: a weakly monotone factor of an embedded loop has
-degree one or minus one. -/
 theorem factor_degree_one_or_neg_one_IM
     {γ : freeLoop M} {u : C(closedDisk, M)} (hu : DiskWeakJordanTrace γ u)
     (hγ : Function.Injective γ) {τ ρ : C(loopCircle, loopCircle)}

@@ -1,31 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
 
-/-!
-# LC88: the boundary collapse packet — T3 (lane BDRY-5, G21)
-
-The frozen T3 of `build-logs/scratch/BDRY-1/Targets.lean` v2 (review 45 §2.6, binding
-dispositions 2026-10-05), proved as written: on one tail of a boundary counterexample sequence,
-the export packet `P` with the supplied labels (`P.cusp = B n`,
-`exists_boundaryExportPacket_cusp_eq_BDRY3`), the data of T2
-(`eventually_nonempty_boundaryLocalPackets_BDRY1`) and the labelled product alternative OR
-(enlarged collars pairwise disjoint, retained pieces disjoint at distance `≥ 1`, every ACTUAL
-zero ball `B_g(z, R_z)` disjoint from every FULL enlarged collar `e_i{z < 92}`, and the
-block-support disjointness as a corollary).
-
-The separation is X121's `BoundaryExportPacket.zeroBall_disjoint_enlargedCollar_96` with
-`n > 300 V` (late `n`, after `V`), `R_z ≤ V ρ(z)`, the curvature scale `n ρ(z) < r_curv(z)`
-(BSA04 `bsa04_row` with `ρ < 2 r(w')`, `n⁻¹ ≤ w'`), `D(z) > 10`, and a rank-`0` point of `g` in the
-actual ball (the stratum witness of the zero family read through rank equality on `U₀` and the
-zero ball as a `g`-ball; `D > 5` there by BCP04.a, `bsa06_pair_BDRY2`); the tolerance `ζ` of T3's
-prefix is the slim-adapted bound `β₁ < ζ < 1`, the collar smallness `ρ ≤ β₁³/2000` is T2's.
-
-* arithmetic helpers `boundaryCounterexampleRatio_le_of_BDRY5` (the ratio at `n` is `≤ c` once
-  `16 c n ≥ 1`), `lpa01_volume_bounds_BDRY5`, `one_le_sixteen_mul_of_ge_BDRY5`,
-  `ofReal_mul_lt_of_scale_BDRY5`, `radius_add_five_le_of_bcp04a_BDRY5`,
-  `ofReal_radius_add_five_le_BDRY5` (zero balls stay in `U₀`);
-* **T3** `lc88_boundary_collapse_packet_BDRY1` (statement verbatim from the targets file).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,7 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The boundary counterexample ratio at `n ≥ 1` is `≤ c` once `16 c n ≥ 1`. -/
 theorem boundaryCounterexampleRatio_le_of_BDRY5 (δ₀ : ℝ) {c : ℝ} (hc : 0 < c) {n : ℕ}
     (hn1 : 1 ≤ n) (hnc : 1 ≤ 16 * c * n) : boundaryCounterexampleRatio δ₀ n ≤ c := by
   have hn : (1 : ℝ) ≤ n := by exact_mod_cast hn1
@@ -61,7 +34,6 @@ theorem boundaryCounterexampleRatio_le_of_BDRY5 (δ₀ : ℝ) {c : ℝ} (hc : 0 
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
-/-- The LPA01 volume `w' = w / (2 (1 + 2Λ⁻¹)³)` is positive and below the unit-ball volume. -/
 theorem lpa01_volume_bounds_BDRY5 {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w)
     (hwc : w < 4 * Real.pi / 3) :
     0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ∧
@@ -72,22 +44,17 @@ theorem lpa01_volume_bounds_BDRY5 {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w)
   calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
     _ < euclideanThreeUnitBallVolume := hwc
 
-/-- From `n ≥ 1 / (16 c)` (`c > 0`): `1 ≤ 16 c n`. -/
 theorem one_le_sixteen_mul_of_ge_BDRY5 {c n : ℝ} (hc : 0 < c) (hn : 1 / (16 * c) ≤ n) :
     1 ≤ 16 * c * n := by
   rw [div_le_iff₀ (by positivity)] at hn
   linarith
 
-/-- The curvature scale: `2 n r(1/n) < r_curv`, `r(w') ≤ r(1/n)`, `ρ < 2 r(w')` give
-`n ρ < r_curv`. -/
 theorem ofReal_mul_lt_of_scale_BDRY5 {n ρ r' r₁ : ℝ} {c : ℝ≥0∞}
     (hst : ENNReal.ofReal (2 * n * r₁) < c) (hanti : r' ≤ r₁) (hρ : ρ < 2 * r') (hn : 0 < n) :
     ENNReal.ofReal (n * ρ) < c := by
   refine (ENNReal.ofReal_le_ofReal ?_).trans_lt hst
   nlinarith
 
-/-- **Zero balls stay in `U₀`, arithmetic form.** BCP04.a at `d > 10`, `R ≤ V ρ`, `300 V < n`
-give `R + 5 ≤ d`. -/
 theorem radius_add_five_le_of_bcp04a_BDRY5 {d ρ n V R : ℝ} (hd : 10 < d) (hρ : 0 < ρ)
     (hn : 300 * V < n) (hR : R ≤ V * ρ) (hbcp : n * d / (d + 3) < d / ρ) :
     R + 5 ≤ d := by
@@ -99,8 +66,6 @@ theorem radius_add_five_le_of_bcp04a_BDRY5 {d ρ n V R : ℝ} (hd : 10 < d) (hρ
   have h300 : 300 * V * ρ ≤ n * ρ := mul_le_mul_of_nonneg_right hn.le hρ.le
   nlinarith
 
-/-- **Zero balls stay in `U₀`.** For `ρ` with BCP04.a, a centre `z` with `D(z) > 10` and a radius
-`R ≤ V ρ(z)`, `300 V < n`: `R + 5 ≤ D(z)`. -/
 theorem ofReal_radius_add_five_le_BDRY5 (W : CompactCarrier.{0})
     (g : SmoothRiemannianMetric W.model W.Carrier) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
     {n V R : ℝ}
@@ -124,11 +89,6 @@ theorem ofReal_radius_add_five_le_BDRY5 (W : CompactCarrier.{0})
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T3 (frozen v2), the LC88 row.** T2's prefix with the export tolerance `εB` after `β₁`. On one
-tail: the export packet `P` with the supplied labels (`P.cusp = B n`), the data of T2, and the
-labelled product alternative OR (enlarged collars pairwise disjoint, retained pieces disjoint at
-distance `≥ 1`, and every ACTUAL zero ball `B_g(z, R_z)` of `F` disjoint from every FULL enlarged
-collar `B_i⁺ = e_i{z < 92}`, with the block-support disjointness as a corollary). -/
 theorem lc88_boundary_collapse_packet_BDRY1
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -201,7 +161,7 @@ theorem lc88_boundary_collapse_packet_BDRY1
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -283,7 +243,6 @@ theorem lc88_boundary_collapse_packet_BDRY1
     hzball, -⟩ := hn
   obtain ⟨P, hP⟩ := exists_boundaryExportPacket_cusp_eq_BDRY3 (B n) (hcoll n) (hder n)
     hK2 hδ6408 hεB hεB1 (A := A)
-  -- BCP04.a and the curvature scale at every point (the original scale `ρ < 2 r(w')`)
   have hbcp : ∀ p : (W n).Carrier, 0 < distanceToBoundary (W n) (g n) p →
       (n : ℝ) * (distanceToBoundary (W n) (g n) p).toReal /
           ((distanceToBoundary (W n) (g n) p).toReal + 3) <
@@ -302,7 +261,6 @@ theorem lc88_boundary_collapse_packet_BDRY1
       hn3 (boundaryCounterexampleRatio_mul_le δ₀ hn1) p).1
     exact ofReal_mul_lt_of_scale_BDRY5 hst
       (firstVolumeScale_anti_of_le (g n) p (inv_pos.mpr hn0) hnw') (hlc p).2 hn0
-  -- the collar smallness for `P`
   have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
     rw [hP]
@@ -316,7 +274,6 @@ theorem lc88_boundary_collapse_packet_BDRY1
   let _ := F.instMetricN
   let _ := F.instChartedN
   let _ := F.instMetricC
-  -- every actual zero ball misses every full enlarged collar
   have hsep : ∀ z (hz : z ∈ F.zero.centres) (i : Fin P.cusp.count),
       Disjoint (riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
         ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := by

@@ -6,7 +6,7 @@ noncomputable section
 open Bundle MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Geometry.Curvature
 
@@ -119,4 +119,4 @@ theorem integrableOn_mul_scalar_add_speedSq_of_contMDiffOn
     exact IntegrableOn.of_measure_zero (measure_singleton a)
   · simp [Icc_eq_empty_of_lt hba]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

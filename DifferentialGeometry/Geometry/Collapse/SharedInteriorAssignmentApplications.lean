@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 
-/-!
-# Consumer: on the shared tail, every point is of rank at most one or circle-covered
-
-Blueprint `master207A.tex`, LPA06 (A:30630–30633: "Together with that cover and the absence of
-three-strata, these actual local domains exhaust M"), the circle part: with LPA04's existing-rows
-assignment (`eventually_shared_interior_assignment`), every point of the late manifold lies in the
-LC16 stratum of rank zero or one, or in a covering ball `B(j, 2ρ_j)` of the finite circle family,
-on which the circle cutoff equals one. The rank-zero and rank-one points are the domains of the
-zero, strong-edge and slim families (rows LPA05, LFR28/LFR38, LFR20).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +7,7 @@ noncomputable section
 open Set Function Metric Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,7 +17,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Every late point is of rank at most one or lies in a circle covering ball.** -/
 theorem eventually_low_rank_or_circle_covered (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℕ → ℝ, 0 < β 2 → β 2 ≤ β₀ → β 3 ≤ threeSplittingExclusionThreshold.{u, 0} →

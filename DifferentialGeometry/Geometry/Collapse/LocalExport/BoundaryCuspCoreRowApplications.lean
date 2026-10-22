@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupplyApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 
-/-!
-# BCG06, G5–G6: inhabitants and consumers of the row (lane BCG6-Kb)
-
-* `original_boundaryCuspCoreComponent_BCG6K`: every collar packet with `ε ≤ 1/1000`, every
-  component, the ORIGINAL pair `E = F_∂` (positive tolerances `ε∂ = 10⁻⁷`, `c₃ = 10⁻⁶`) satisfies
-  `BoundaryCuspCoreComponent_BCG6K`; `doubleCusp_boundaryCuspCoreComponent_BCG6K`: the compiled
-  non-trivial inhabitant on both ends of the double cusp `T² × [0, 240]`;
-* `supply_original_bcg06_row_BCG6K`: the whole row on every stored supply for `J_b ∘ F_∂`;
-* chain consumer: on every boundary chain over BIFACE's empty slot (all stage adjustments are the
-  identity, `E_eq_boundaryOriginalMap_of_emptySlots_BCG6K`, e.g. BIFACE's `emptyChain_BIF`) the row
-  holds at `(u_b, v_b) = J_b(C.E)`, with the original zero balls and with the actual zero cores of
-  every `ZC : BoundaryInitialCoresSpec C` (`emptySlots_bcg06_row_chain_BCG6K`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
-open GC.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,8 +35,6 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 
 namespace BoundaryCollarPacket
 
-/-- **Inhabitant (every packet)**: the original pair `E = F_∂` satisfies the per-component BCG06
-clauses for every component (`ε∂ = 10⁻⁷`, `c₃ = 10⁻⁶`). -/
 theorem original_boundaryCuspCoreComponent_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
     P.BoundaryCuspCoreComponent_BCG6K P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K b :=
@@ -63,13 +47,10 @@ end BoundaryCollarPacket
 
 end Packet
 
-/-- The double cusp carrier is connected (as in `SmallBoundaryPackets`). -/
 local instance connectedSpace_annulusCircleCarrier_row_BCG6K :
     ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
   connectedSpace_productSet (Or.inl rfl)
 
-/-- **Compiled non-trivial inhabitant on the double cusp `T² × [0, 240]`**: both ends satisfy the
-per-component BCG06 clauses for the original pair. -/
 theorem doubleCusp_boundaryCuspCoreComponent_BCG6K (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
       ∃ P : BoundaryExportPacket annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
@@ -95,7 +76,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- `J_b ∘ F_∂` of the stored supply is the original pair of its packet. -/
 theorem chainBoundary_boundaryOriginalMap_BCG6K :
     chainBoundaryU_BCG6K S.boundaryOriginalMap =
         S.packet.toBoundaryCollarPacket.originalBoundaryU_BCG6K ∧
@@ -103,8 +83,6 @@ theorem chainBoundary_boundaryOriginalMap_BCG6K :
         S.packet.toBoundaryCollarPacket.originalBoundaryV_BCG6K :=
   S.packet.toBoundaryCollarPacket.chainBoundary_original_eq_BCG6K S.interiorMapW_BAUGA
 
-/-- **Consumer: the whole BCG06 row for the original map of every stored supply** (`E = F_∂`
-through `J_b`, `ε∂ = 10⁻⁷`, `c₃ = 10⁻⁶`, the actual zero balls of the stored family). -/
 theorem supply_original_bcg06_row_BCG6K :
     (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent_BCG6K
         (chainBoundaryU_BCG6K S.boundaryOriginalMap) (chainBoundaryV_BCG6K S.boundaryOriginalMap)
@@ -131,14 +109,10 @@ namespace BoundaryGaf02Chain
 variable {D : BoundaryAugmentedData S S.emptySlots_BIF} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
   {bcut bder κ : ℝ} (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- Over the empty slot every stage adjustment is the identity, so `C.E = F_∂`. -/
 theorem E_eq_boundaryOriginalMap_of_emptySlots_BCG6K : C.E = S.boundaryOriginalMap := by
   rw [E_eq]
   simp only [Ψ, BoundarySupply.emptySlots_adjust_BIF, Function.id_comp]
 
-/-- **Consumer on the chain** (every chain over the empty slot, e.g. BIFACE's `emptyChain_BIF`):
-the whole BCG06 row at `(u_b, v_b) = J_b(C.E)` with the original zero balls, and the geometric
-output with the actual zero cores of every `ZC`. -/
 theorem emptySlots_bcg06_row_chain_BCG6K :
     ((∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent_BCG6K
         (chainBoundaryU_BCG6K C.E) (chainBoundaryV_BCG6K C.E) i) ∧

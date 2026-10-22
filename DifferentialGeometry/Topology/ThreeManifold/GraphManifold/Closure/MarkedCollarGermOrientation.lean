@@ -1,24 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreMarkedRestoration
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-
-/-!
-A genuine positive normal collar germ preserves the already chosen physical boundary reversal.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
-open GC.Endpoint.CompactCarrier GC.GraphManifold.TorusPairing
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem germScale_derivative {ρ : ℝ} (hρ : 0 < ρ)
     (x : EuclideanHalfSpace 1) (v : TangentSpace (𝓡∂ 1) x) :
@@ -194,4 +189,4 @@ theorem markedCollarGermOrientation
     exact hg.symm
   · exact hrev
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

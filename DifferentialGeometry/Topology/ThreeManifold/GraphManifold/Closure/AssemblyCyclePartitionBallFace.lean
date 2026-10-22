@@ -1,33 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateSphereFacesApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleBallVertex
 
-/-!
-# FC42 packet H2-a: ball vertices own exactly one face, a partitioned two-sphere
-
-For a `DecompositionCertificate W E` (V4) and a ball vertex (`Vertex.IsBall`,
-`AssemblyCycleBallVertex.lean`, whose model boundary image is a two-sphere,
-`Vertex.IsBall.nonempty_boundaryImage_homeomorph_sphereTwo`): two certificate faces
-coincide or are disjoint (`face_eq_or_disjoint`: V4 `face_disjoint`, the opposite seam sides having
-the same image). As the boundary of a ball is connected, EVERY face of a ball vertex is its whole
-model boundary (`face_eq_boundaryImage_of_isBall`). A two-sphere is not a torus
-(`false_of_homeomorph_sphereTwo_of_homeomorph_torus`), so without sphere seams a ball
-vertex owns exactly one partitioned face (`existsUnique_partitioned_face_of_isBall`), with the sphere
-model; FC40 then gives DEGREE TWO: exactly two handle ends lie on a ball vertex
-(`card_handleEnd_eq_two_of_isBall`). With `hball` (every partitioned sphere face is owned by a ball,
-i.e. no bad vertex) every handle end is a ball vertex (`isBall_handleEnd`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
@@ -37,7 +21,6 @@ theorem boundaryImage_nonempty_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex
     (D.vertex k).boundaryImage.Nonempty :=
   hk.boundaryImage_nonempty
 
-/-- A face is nonempty (a two-sphere or a torus). -/
 theorem face_nonempty (f : Fin D.faceCount) : (D.face f).Nonempty := by
   rcases D.faceModel f with φ | ψ
   · obtain ⟨x, hx⟩ := (NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin 3)))
@@ -45,7 +28,6 @@ theorem face_nonempty (f : Fin D.faceCount) : (D.face f).Nonempty := by
     exact ⟨(φ.symm ⟨x, hx⟩).1, (φ.symm ⟨x, hx⟩).2⟩
   · exact ⟨(ψ.symm (1, 1)).1, (ψ.symm (1, 1)).2⟩
 
-/-- **Faces coincide or are disjoint** (V4: the opposite sides of one seam have the same image). -/
 theorem face_eq_or_disjoint (f f' : Fin D.faceCount) :
     D.face f = D.face f' ∨ Disjoint (D.face f) (D.face f') := by
   by_cases hff : f = f'
@@ -60,7 +42,6 @@ theorem face_eq_or_disjoint (f f' : Fin D.faceCount) :
   exact Or.inr (D.face_disjoint f f' hff (fun c b h => hs c b h.1 h.2)
     (fun c b h => ht c b h.1 h.2))
 
-/-- **Every face of a ball vertex is its whole model boundary image.** -/
 theorem face_eq_boundaryImage_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall)
     {f : Fin D.faceCount} (hf : D.faceOwner f = k) : D.face f = (D.vertex k).boundaryImage := by
   have hsub : D.face f ⊆ (D.vertex k).boundaryImage := hf ▸ D.face_subset_boundaryImage f
@@ -92,12 +73,10 @@ theorem face_eq_boundaryImage_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex 
       ⟨x, hx, h⟩
     exact Set.disjoint_left.mp hdisj hz1 hz2
 
-/-- The faces of a ball vertex are two-spheres: the torus model is impossible. -/
 theorem false_of_isBall_of_face_homeomorph_torus {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall)
     {f : Fin D.faceCount} (hf : D.faceOwner f = k) (ψ : D.face f ≃ₜ Circle × Circle) : False := by
   exact hk.false_of_homeomorph_torus (D.face_eq_boundaryImage_of_isBall hk hf) ψ
 
-/-- The face of a ball vertex is not an external port. -/
 theorem faceKind_ne_external_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall)
     {f : Fin D.faceCount} (hf : D.faceOwner f = k) (i : Fin n) : D.faceKind f ≠ .external i := by
   intro hi
@@ -106,7 +85,6 @@ theorem faceKind_ne_external_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex k
   exact D.false_of_isBall_of_face_homeomorph_torus hk hf
     ((Homeomorph.setCongr hface).trans (homeomorphRangeOfTorus hT.continuous hT.injective))
 
-/-- The face of a ball vertex is not a torus seam side. -/
 theorem faceKind_ne_torusSeam_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall)
     {f : Fin D.faceCount} (hf : D.faceOwner f = k) (c : Fin D.torusSeamCount) (b : Bool) :
     D.faceKind f ≠ .torusSeam c b := by
@@ -126,7 +104,6 @@ theorem faceKind_ne_torusSeam_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex 
   exact D.false_of_isBall_of_face_homeomorph_torus hk hf
     ((Homeomorph.setCongr hface).trans (homeomorphRangeOfTorus hcont hinj))
 
-/-- **A ball vertex owns exactly one partitioned face** (no sphere seams). -/
 theorem existsUnique_partitioned_face_of_isBall (hsph : D.sphereSeamCount = 0)
     {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall) :
     ∃! f, D.faceOwner f = k ∧ D.faceKind f = .partitioned := by
@@ -148,7 +125,6 @@ theorem existsUnique_partitioned_face_of_isBall (hsph : D.sphereSeamCount = 0)
       disjoint_self, bot_eq_empty] at hdis
     exact (D.boundaryImage_nonempty_of_isBall hk).ne_empty hdis
 
-/-- The partitioned face of a ball vertex has the sphere model, hence two handle ends (FC40). -/
 theorem card_faceEnd_eq_two_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall)
     {f : Fin D.faceCount} (hf : D.faceOwner f = k) (hpart : D.faceKind f = .partitioned) :
     Fintype.card (D.FaceEnd f) = 2 := by
@@ -156,7 +132,6 @@ theorem card_faceEnd_eq_two_of_isBall {k : Fin D.vertexCount} (hk : (D.vertex k)
   · exact (D.card_faceStratum_eq_one_and_card_faceEnd_eq_two hpart φ).2
   · exact (D.false_of_isBall_of_face_homeomorph_torus hk hf ψ).elim
 
-/-- **Degree two.** Without sphere seams, exactly two handle ends lie on a ball vertex. -/
 theorem card_handleEnd_eq_two_of_isBall (hsph : D.sphereSeamCount = 0)
     {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall) :
     (Finset.univ.filter fun hb : Fin D.handleCount × Bool => D.handleEnd hb.1 hb.2 = k).card =
@@ -174,8 +149,6 @@ theorem card_handleEnd_eq_two_of_isBall (hsph : D.sphereSeamCount = 0)
   rw [hset, ← Fintype.card_subtype]
   exact D.card_faceEnd_eq_two_of_isBall hk hf hpart
 
-/-- With `hball` (every partitioned sphere face is owned by a ball: no bad vertex), every handle
-end is a ball vertex. -/
 theorem isBall_handleEnd
     (hball : ∀ f, D.faceKind f = .partitioned →
       (∃ e : D.face f ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, D.faceModel f = .inl e) →
@@ -188,4 +161,4 @@ theorem isBall_handleEnd
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

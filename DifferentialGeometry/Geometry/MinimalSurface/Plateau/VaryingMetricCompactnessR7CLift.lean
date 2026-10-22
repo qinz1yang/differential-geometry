@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CRotation
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
 
-/-!
-# R7C L5（四）：边界参数化的单调 lift 与一致增量模
-
-边界 cap 引理要求 trace 由**单调**度一 lift `ψ`（`CircleDeg1Lift`）给出，并且 lens 弧上的 lift 增量 `≤ 2/3`。
-- `exists_monotone_lift_of_three_fixed_R7C`：weakly monotone once 的 `σ` 若固定三个不同点则保向
-  （圆周平移共轭后用树内 `IsWeaklyMonotoneOnce.exists_monotone_lift_of_three_fixed_points`）。
-- `lift_increment_lt_of_circle_modulus_R7C`：单调 lift `ψ` 若对应的圆周映射有模
-  `dist s t < η ⇒ dist (σ s) (σ t) < ε`（`ε ≤ 1/2`），则 `0 ≤ b − a < η ⇒ ψ b − ψ a < ε`
-  （介值定理：增量若越过 `ε`，中途某点圆周距离恰为 `ε`）。与 S-MY-R7A 的
-  `courant_lebesgue_equicontinuity_varying_R7A` 合用即得 `uₙ` 一致的 lens 增量条件。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +11,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- 三个不动点 ⇒ 保向单调 lift（R7C）。 -/
 theorem exists_monotone_lift_of_three_fixed_R7C {σ : C(loopCircle, loopCircle)}
     (hσ : IsWeaklyMonotoneOnce σ) (θ : Fin 3 → loopCircle) (hθ : Function.Injective θ)
     (hfix : ∀ j, σ (θ j) = θ j) :
@@ -116,7 +103,6 @@ theorem exists_monotone_lift_of_three_fixed_R7C {σ : C(loopCircle, loopCircle)}
     rw [show t + 1 - t₀ = (t - t₀) + 1 by ring, hψ'p]
     ring
 
-/-- 圆周模 ⇒ 单调 lift 的一致增量（R7C）：见文件头。 -/
 theorem lift_increment_lt_of_circle_modulus_R7C {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
     (hψc : Continuous ψ) (hψl : ∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle))
     {η ε : ℝ} (hε : ε ≤ 1 / 2)

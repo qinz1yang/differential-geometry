@@ -1,33 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalComparisonP6ST3
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-# S-c P-J：survivor identification 复合到 `P.Carrier`（O-CH11-STAB3 G2，后缀 `_P6ST3`）
-
-树内 `RegularCrossing.exists_survivor_partialDiffeomorph` 给的是 `F : Ω ⇢ Q`（`Ω := terminalRegularOpen`，
-`F.source = {x | x.val ∈ interior (val '' old)}`、`F p = q`、`F*g⁺ = ḡ`）。STAB2 合同要
-`J : PartialDiffeomorph P.Carrier Q.Carrier`。本文件取 `J := iΩ.symm ≫ F`（`iΩ` = open subtype 的
-partial diffeomorph），证明（`exists_survivorJ_P6ST3`）：
-* `J.source = interior (val '' E.old)`（surviving open domain，`P.Carrier` 中开集；`val '' old ⊆ Ω`）；
-* `J p = q`；`J.source` 上每点 `RegularCrossing x (J x)`；
-* **`g⁻ = J*g⁺`**：`x ∈ J.source` ⇒ `g⁺(J x)(dJ v, dJ w) = ḡ(x)(v, w)`（`J ∘ val = F` 于 `Ω`，
-  `mfderiv_restrict_open`）。
-合成（`nonempty_footprintData_of_crossing_P6ST3`）：`RegularCrossing p q` +
-紧集 `U ⊆ K ⊆ interior (val '' old)` + 合同数值字段 + `Q_pos` + `footprint` ⇒
-`Nonempty (BufferedFootprintData_P6ST2 …)`；`J`、`U_sub`、`comparison`、`scalar_tendsto`、
-`gradient_tendsto` 全部生产（G1 + 本文件）。剩 `footprint` = G3（P-F）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,14 +18,11 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- old core 的像落在 terminal regular region 内（`oldTerminal`）。 -/
 theorem image_old_subset_terminalRegularOpen_P6ST3 (E : MetricCutCapEvent P Q a s) :
     Subtype.val '' E.old ⊆ (E.incoming.terminalRegularOpen : Set P.Carrier) := by
   rintro _ ⟨z, hz, rfl⟩
   exact E.oldTerminal_eq ⟨z, hz⟩ ▸ (E.oldTerminal ⟨z, hz⟩).property
 
-/-- **P-J**：`RegularCrossing p q` ⇒ `P.Carrier` 层 surviving identification `J`：
-`J.source = interior (val '' old)`、`J p = q`、source 上 crossing、`g⁻ = J*g⁺`（以 terminal limit `ḡ`）。 -/
 theorem exists_survivorJ_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier}
     (hcross : E.RegularCrossing p q) :
     ∃ J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞,
@@ -105,8 +85,6 @@ theorem exists_survivorJ_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {
     rw [hd, happ x hx]
     exact hmetric ⟨x, hx'⟩ hxF v w
 
-/-- **P-J + P-C + P-S 合成**：`RegularCrossing p q` + 紧集 `U ⊆ K ⊆ interior (val '' old)` + 合同数值字段 +
-`Q_pos` + `footprint` ⇒ STAB2 合同 `BufferedFootprintData_P6ST2`（`J` 取 `exists_survivorJ_P6ST3`）。 -/
 theorem nonempty_footprintData_of_crossing_P6ST3 {E : MetricCutCapEvent P Q a s} {p : P.Carrier}
     {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ} (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1)
     (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2) (hk : max 2 ⌈ηout⁻¹⌉₊ ≤ k)
@@ -129,4 +107,4 @@ theorem nonempty_footprintData_of_crossing_P6ST3 {E : MetricCutCapEvent P Q a s}
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

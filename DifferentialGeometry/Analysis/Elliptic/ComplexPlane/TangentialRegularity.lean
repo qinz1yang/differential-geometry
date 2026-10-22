@@ -355,7 +355,6 @@ private theorem contDiffOn_succ_halfDisk_of_tangent_extension
   rw [hcl] at hnew hnewD
   exact ⟨hnew.of_le (by norm_cast), C, by simpa [Nat.add_assoc] using hnewD⟩
 
-
 theorem contDiffOn_succ_halfDisk_of_dirichlet
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {r R : ℝ} (hr : 0 < r) (hrR : r < R) {f g : ℂ → F} {n : ℕ}
@@ -479,7 +478,6 @@ theorem contDiffOn_succ_halfDisk_of_mixed_linear_boundary
     iteratedFDerivWithin_add_apply (hP y hy) (hQ y hy) hTD hy]
   exact hsum ⟨x, hx⟩ ⟨y, hy⟩
 
-
 private theorem firstJet_forcing_data
     {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -505,7 +503,6 @@ private theorem firstJet_forcing_data
     hs hc hsD hu hα hα1 hjet hΩ hmap hA⟩
   apply (hA.of_le (by simp)).comp _ hmap
   exact contDiffOn_id.prodMk ((hu.of_le (by simp)).prodMk (hu.fderivWithin hsD le_rfl))
-
 
 theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]

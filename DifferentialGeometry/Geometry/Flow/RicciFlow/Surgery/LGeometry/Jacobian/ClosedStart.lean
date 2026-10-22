@@ -10,10 +10,10 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure (paramDensity chartDensity
   paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt)
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis chartGramMatrix)
@@ -650,4 +650,4 @@ theorem continuousWithinAt_historyReducedJacobianAlong_of_mem_historyMinDomain
 
 end ClosedStartContinuity
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

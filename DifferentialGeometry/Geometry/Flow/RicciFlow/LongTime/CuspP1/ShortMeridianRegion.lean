@@ -2,23 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortMeridia
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-/-!
-# CP1-A3 (G2, stage level): description of `PersistentCuspExterior.region` through the cores
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
-open GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- The image of the interior of the core of a truncation. -/
 def intImg_CPA3 {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) : Set H.Carrier :=
   T.inclusion '' (T.core.interior : Set T.core.Carrier)
 
@@ -57,8 +52,6 @@ theorem intImg_subset_domain_CPA3 (E : PersistentCuspExterior cores) {t : ℝ}
   rintro _ ⟨c, -, rfl⟩
   exact range_inclusion_subset_domain_CPA3 E ht i ⟨c, rfl⟩
 
-/-- A point `m i x` of the `i`-th model patch lies in the exterior region iff `x` is not in the
-interior of the `i`-th core. -/
 theorem mem_region_image_iff_CPA3 (E : PersistentCuspExterior cores) {t : ℝ} (ht : E.start ≤ t)
     (i : Fin cores.count) {x : (cores.model i).Carrier}
     (hx : x ∈ (cores.domain i t : Set (cores.model i).Carrier)) :
@@ -88,4 +81,4 @@ theorem not_mem_region_of_mem_image_CPA3 (E : PersistentCuspExterior cores) {t :
   rw [region_eq_CPA3 E ht] at hp
   exact hp (mem_iUnion.mpr ⟨j, y, hy, h.symm⟩)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

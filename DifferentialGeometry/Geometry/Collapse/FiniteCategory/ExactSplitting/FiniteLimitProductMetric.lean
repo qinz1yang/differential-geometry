@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistanceApplications
 
-/-!
-# R2 on a finite Cheeger–Gromov limit: the finite-order product metric
-
-The missing input (R2) of LFR18/LFR20 (build-logs/worker-F7-DOWN.md, "Recorded obstructions"):
-the finite limit `N` of LFR14–LFR15 (metric `G` of natural order `K - 1`, `K ≥ 4`, as its
-Riemannian structure) with an exact splitting `e : N ≃ᵢ ℓ²(F × W)` carries the `C^{K-1}`
-product metric `κ = du² + h` on `F × Z` (`Z = t⁻¹(0)` with its `C^K` atlas and induced metric `h`):
-* `κ` is the pullback of `G` by the actual `C^K` product map `Ψ`;
-* the Riemannian distance of `κ` is the `ℓ²` product distance, and `Ψ` is a distance isometry
-  `ℓ²(F × Z) → N` (so `e` is the distance isometry of the product structure).
-`finiteLimit_productMetric` (any model space, any rank of `F`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,9 +23,6 @@ local notation "P" => Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ
 local notation "IZ" => 𝓘(ℝ, P)
 local notation "IP" => ModelWithCorners.prod (𝓘(ℝ, F)) IZ
 
-/-- **R2 on a finite limit.** The `C^{K-1}` product metric `κ = du² + h` on `F × Z`
-(`splittingProductMetric` at the re-indexed order) is `Ψ^* G`, its Riemannian distance is the `ℓ²`
-distance, and `Ψ : ℓ²(F × Z) → N` is a distance isometry. -/
 theorem finiteLimit_productMetric (K : ℕ) (hK : 4 ≤ K)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) ((K - 1 : ℕ) : ℕ∞ω) E
       (TangentSpace 𝓘(ℝ, E) : N → Type _))

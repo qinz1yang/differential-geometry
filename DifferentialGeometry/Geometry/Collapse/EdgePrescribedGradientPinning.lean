@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
 
-/-!
-# LFR36: the prescribed pair is pinned to the same two directions (the row)
-
-Blueprint 207A, LFR36 (`lem:collapse-edge-prescribed-gradient-pinning`, A:28073–28160), in the row's
-order of choices: first `Δ` large, then `τ, σ, ε, μ, ΔΛ` small, then `b, κ` small. At EVERY point
-`x` of the tested band (LFR36.1):
-
-* (LFR36.3) `x ∈ B(p, 15Δ)`, `0.09Δ < d_A(x) < 10.1Δ`, and `q = ρ(x) ∈ [0.99, 1.01]`;
-* `f` and `η = F/ρ` are smooth on `B_{d_x}(x, 300) = B(x, 300q)`;
-* anchors of LFR35's shape exist: points `a₁, a₂ ∈ B(p, 20Δ)` with `Q(a₁) ≈ Q(x) + (Δ/40, 0)` and
-  `Q(a₂) ≈ Q(x) + (0, Δ/40)` within `τΔ`;
-* (LFR36.2) for EVERY such pair of anchors, every `y ∈ B(x, 300q)` and EVERY choice of minimizing unit
-  directions `v₁` to `a₁`, `v₂` to `a₂`: in the point's own scale `g_x = q⁻²g`,
-  `‖∇_{g_x} f - v_{1+}‖_{g_x} = ‖q ∇f - v₁‖_g ≤ ι/2` (covector form) and
-  `‖∇_{g_x} η - v_{2+}‖_{g_x} = ‖q ∇η - v₂‖_g < ι`.
-
-The tangential half is F7-FOLLOW's `exists_edge_tangential_pinning` (with `ι/4`) on F7-EDGE's anchor
-slope `edgeTangentialAnchor_slope`; the vertical half is Codex X91's `edgeBand_vertical_gradient`
-with the explicit LFR34/LFR36 budget `2ε + 300ΔΛ + √(504000/Δ + 3780τ) < ι`; the enclosure is
-`edgeBand_mem_ball_and_infDist_window`, `edgeBand_buffer_subset`. Hypotheses on `F` are LFR34's
-output clauses and on `f` LFR19's, as in F7-EDGE's `exists_edge_full_collar_parameters` (whose proof
-this row's assembly follows). Anchors are quantified over all points of LFR35's shape (the anchors
-of LFR35 are among them).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,14 +12,12 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
-/-- Scaling a pinned covector by `q` close to `1`: `|q φ(X) - ⟨v, X⟩| ≤ (2ι' + |q - 1|) |X|` for a
-unit `v`, if `|φ(X) - ⟨v, X⟩| ≤ ι' |X|`. -/
 theorem abs_mul_sub_le_of_abs_sub_le {φX vX nX q ι' : ℝ}
     (hq0 : 0 ≤ q) (hq1 : q ≤ 2) (hv : |vX| ≤ nX) (h : |φX - vX| ≤ ι' * nX) :
     |q * φX - vX| ≤ (2 * ι' + |q - 1|) * nX := by
@@ -58,11 +31,6 @@ theorem abs_mul_sub_le_of_abs_sub_le {φX vX nX q ι' : ℝ}
 
 universe uE uH uM uY
 
-/-- **LFR36 (the row).** Ordered choices: `ι` → `Δ ≥ Δ₀` → `τ ≤ τ₀`, `σ ≤ σ₀`, `ε, μ, ΔΛ` (with the
-explicit budget) → `κ ≤ κ₀`, `b < b₀`. For any LFR34-type `F` and any LFR19-type `f`, at every point
-`x` of the tested band: enclosure, the scale `q = ρ(x) ∈ [0.99, 1.01]`, smoothness of `f` and
-`η = F/ρ` on `B(x, 300q)`, existence of anchors of LFR35's shape, and for all such anchors and all
-minimizing unit directions the two pinning estimates (LFR36.2) in the point's own scale. -/
 theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧
@@ -170,7 +138,6 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     fun z hz => hsecκ z (ball_subset_ball (by linarith only [hΔpos]) hz)
   have hΔΛ : 0 ≤ Δ * Λ := by positivity
   have hsq0 := Real.sqrt_nonneg (504000 / Δ + 3780 * τ)
-  -- LFR36.3: the band point is enclosed
   have hband := edgeBand_mem_ball_and_infDist_window hΔpos hτ1 hμ hlam hQp hdist
     hheight hpA hborder hρ hρp hval hfval hx hfx hη hη'
   obtain ⟨hx15, hxA, hxA'⟩ := hband
@@ -186,7 +153,6 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
   have hqι : |ρ x - 1| ≤ ι / 4 := by
     have h15 : 15 * Δ * (Λ : ℝ) = 1 / 20 * (300 * Δ * Λ) := by ring
     linarith only [hρx, h15, hbudget, hsq0, hε, hΔΛ]
-  -- the buffer
   have hbuf (y : M) (hy : y ∈ ball x (300 * ρ x)) :
       dist x y < 303 ∧ y ∈ ball p (16 * Δ) ∧ y ∈ closedBall p (20 * Δ) ∩
         {y | Δ / 25 ≤ infDist y A ∧ infDist y A ≤ 21 / 2 * Δ} := by
@@ -217,7 +183,6 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z => F z / ρ z) y :=
     (hFO.contMDiffAt (hO.mem_nhds (hCO (hbuf y hy).2.2))).div₀ hρs.contMDiffAt
       (hρne y (hbuf y hy).2.1)
-  -- anchors of LFR35's shape exist
   have hQx : |(Q x).fst| ≤ 15 * Δ + τ * Δ ∧ 0 ≤ (Q x).snd ∧ (Q x).snd ≤ 15 * Δ + τ * Δ := by
     have hx200 : x ∈ ball p (200 * Δ) := ball_subset_ball (by linarith only [hΔpos]) hx15
     have hd := (abs_le.mp (hdist x hx200 p hp200)).2
@@ -279,7 +244,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
       linarith only [hQx.1, hτΔ, hΔpos]
     · change (Q x).snd + Δ / 40 ≤ 100 * Δ
       linarith only [hQx.2.2, hτΔ, hΔpos]
-  · -- LFR36.2, tangential half
+  ·
     intro a ha hanchor y hy v hv X
     have hbufy := hbuf y hy
     obtain ⟨hxy, hy16, -⟩ := hbufy
@@ -307,7 +272,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     refine hmain.trans ?_
     refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
     linarith only [hqι]
-  · -- LFR36.2, vertical half
+  ·
     intro a ha hanchor
     have hCdiff : ∀ y ∈ closedBall p (20 * Δ) ∩
         {y | Δ / 25 ≤ infDist y A ∧ infDist y A ≤ 21 / 2 * Δ},

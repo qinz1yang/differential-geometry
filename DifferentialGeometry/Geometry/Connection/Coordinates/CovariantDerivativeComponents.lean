@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped BigOperators
@@ -81,4 +81,4 @@ theorem covDerivComp_joint
       (hA (Function.update (Fin.tail n) s p))
   simpa [covDerivStepComp, frameDirectionalDerivatives] using hext.sub hsum
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -6,7 +6,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -53,4 +53,4 @@ theorem exists_holderOnWith_curveShorteningChart_coefficients
     hS (hj.continuousOn hα) hjD
   exact ⟨a, A, B, ha, hapos, hA, hB⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

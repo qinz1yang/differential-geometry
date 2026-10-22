@@ -2,17 +2,6 @@ import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Geometry.Manifold.Instances.Icc
 
-/-!
-# Tangency to the boundary: curve form and coordinate form
-
-For a manifold `M` modelled on the half-space `𝓡∂ (n + 1)` and a boundary point `y`, a tangent vector
-`v ∈ T_y M` is tangent to `∂M` in the *curve form* (as in the chapter-14 assembly statements) if
-some smooth curve `γ : ℝ → M` with `γ 0 = y`, staying in `∂M`, has velocity `v` at `0`; it is tangent
-in the *coordinate form* if its normal coordinate (in the preferred chart at `y`) vanishes. The two
-forms agree (`proj_zero_mfderiv_eq_zero_of_boundary_curve`, `exists_boundary_curve_of_proj_zero`), and
-the coordinate form does not depend on the chart (`proj_zero_mfderiv_extChartAt_eq_zero_iff`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +16,6 @@ open DifferentialGeometry.Manifold.BoundaryCollar
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]
 
-/-- The normal coordinate of a tangent vector at a boundary point vanishes in one chart iff it
-vanishes in the preferred chart at that point. -/
 theorem proj_zero_mfderiv_extChartAt_eq_zero_iff (p : M) {y : M}
     (hy : y ∈ (chartAt (EuclideanHalfSpace (n + 1)) p).source)
     (hb : (𝓡∂ (n + 1)).IsBoundaryPoint y) {v : TangentSpace (𝓡∂ (n + 1)) y} :
@@ -46,15 +33,12 @@ theorem proj_zero_mfderiv_extChartAt_eq_zero_iff (p : M) {y : M}
   rw [h]
   exact mul_eq_zero.trans (or_iff_right hc.ne')
 
-/-- The derivative of the height function of the preferred chart at its center. -/
 theorem mfderiv_chartHeight_self (y : M) :
     mfderiv (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) (chartHeight (n := n + 1) y) y =
       EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin (n + 1)) := by
   rw [mfderiv_chartHeight (n := n + 1) y (mem_chart_source _ y), mfderiv_extChartAt_self]
   exact ContinuousLinearMap.comp_id _
 
-/-- **Curve form ⇒ coordinate form.** The velocity at `0` of a smooth curve staying in the boundary
-has vanishing normal coordinate. -/
 theorem proj_zero_mfderiv_eq_zero_of_boundary_curve {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ (n + 1)) ∞ γ)
     (hγb : ∀ t, (𝓡∂ (n + 1)).IsBoundaryPoint (γ t)) :
@@ -76,8 +60,6 @@ theorem proj_zero_mfderiv_eq_zero_of_boundary_curve {γ : ℝ → M}
   have h1 := congrArg (fun L : ℝ →L[ℝ] ℝ => L 1) hh
   exact h1.symm
 
-/-- **Coordinate form ⇒ curve form.** A tangent vector at a boundary point with vanishing normal
-coordinate is the velocity of a smooth curve `ℝ → M` staying in the boundary. -/
 theorem exists_boundary_curve_of_proj_zero {y : M} (hb : (𝓡∂ (n + 1)).IsBoundaryPoint y)
     (v : TangentSpace (𝓡∂ (n + 1)) y)
     (hv : EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin (n + 1)) v = 0) :

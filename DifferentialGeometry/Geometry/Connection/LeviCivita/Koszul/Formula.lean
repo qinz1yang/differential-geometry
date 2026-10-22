@@ -6,6 +6,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -99,7 +100,6 @@ private theorem mdifferentiableAt_metric_inner
       (F₁ := E) (F₂ := E) hg hX hY
   rw [mdifferentiableAt_totalSpace] at htotal
   exact htotal.2
-
 
 def directionalDerivAlong
     (X : (p : M) -> TangentSpace I p) (f : M -> Real) (x : M) : Real :=
@@ -442,7 +442,6 @@ def koszulCovectorField
     ((1 / 2 : Real) *
       koszulScalar (I := I) g X Y (tangentConstAt (I := I) x (B i)) x) •
         (B.coord i)
-
 
 def koszulNablaField
     (g : SmoothRiemannianMetric I M)
@@ -1057,7 +1056,6 @@ theorem leviCivitaConnectionOfMetric_inner_eq_koszulScalar_tangent
     (I := I) g X Y (tangentConstAt (I := I) x v) x hX hY hZ
   rw [tangentConstAt_self] at h
   exact h
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_isMetricCompatible

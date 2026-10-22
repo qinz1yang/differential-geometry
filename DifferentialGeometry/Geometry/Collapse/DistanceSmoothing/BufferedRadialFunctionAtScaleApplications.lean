@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 
-/-!
-# Consumer: LCP04's radial function at a selected scale, thresholds first
-
-`exists_coneError_lcp04_radial_function`: for every `0 < ε < 1` and every threshold `δ' > 0` fixed
-first, one cone error `δ < min{1, δ'}` serves every manifold, center and scale `R`: a Kleiner–Lott
-`δ`-map of `(M, R⁻¹ d, p)` to a radial cone and the original buffer at `R` give a function `η` with
-LCP04's two radial hypotheses (smooth on `{3/40 ≤ R⁻¹ d(·, p) ≤ 11}`, difference-Lipschitz error
-`ε`) and value error `e` against `R⁻¹ d(·, p)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +8,7 @@ open Bundle Manifold Set Real
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,12 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LCP04's radial function at a selected scale, with the thresholds fixed first.** For
-`0 < ε < 1` and `δ' > 0` there is `δ ∈ (0, 1)`, `δ < δ'`, such that for every manifold, center `p`
-and scale `R > 0`, a Kleiner–Lott `δ`-map of `(M, R⁻¹ d, p)` to a radial cone and the original
-buffer `sec_g ≥ -(1/60)² R⁻²` on `B(p, 400 R)` give, for every `0 < e < 1/40`, a function `η`
-smooth on `{3/40 ≤ R⁻¹ d(x, p) ≤ 11}`, with `|(η x - R⁻¹ d(p, x)) - (η y - R⁻¹ d(p, y))| ≤
-ε R⁻¹ d(x, y)` and `|η x - R⁻¹ d(x, p)| < e`. -/
 theorem exists_coneError_lcp04_radial_function {ε δ' : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (hδ' : 0 < δ') :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ δ < δ' ∧

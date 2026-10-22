@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApp
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModelApplications
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-/-!
-# LPA05's sublevel-type clause, surface-soul rows, on the actual disc cores (LFR54 pieces)
-
-Frozen blueprint master207A, LFR54 (A:29526) as used by LPA05 (A:30555): "every indicated smooth
-radial sublevel has one of the types `D³, S¹ × D², ℝP³ ∖ int D³, D(o(K))` [...] These
-identifications apply to the ACTUAL sublevels and include their boundary". For a carrier
-`e : TotalSpace F V ≃ N` (LFR47's normal-flow carrier, LC45's disc cores
-`D_T = {‖(e⁻¹ x).2‖ ≤ T}` with their boundary charts `discCoreChartedSpace`) over a closed surface
-soul with a rank-one normal bundle, the built LFR54 pieces Q1/Q2 (lane LFR54-QUOT, on `D(V)`) move
-to EVERY actual disc core `D_T`, `T > 0`, through LC45's unit-disc map `unitDiscCoreDiffeomorph`:
-
-* `exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map`: an antipodal unit map (Q0's first
-  case) makes `D_T` a smoothly embedded `ℝP³ ∖ int D³` (range = complement of an open oriented
-  ball), the boundary `{‖(e⁻¹ x).2‖ = T}` going onto the boundary sphere;
-* `exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map`: a Klein unit map (Q0's second
-  case) makes `D_T` diffeomorphic to the twisted `I`-bundle `{Q ≤ 0}` (`mobiusBundleSet`), boundary
-  onto the torus `{Q = 0}`;
-* (consumer, `LPA05SublevelTypesApplications`) `discCore_surface_soul_types_of_unit_map_dichotomy`:
-  Q0's conclusion shape (antipodal OR Klein unit map) gives one of the two surface-soul rows on
-  every `D_T` at once.
-
-The circle-soul row on `D_T` is lane LFR54-P1's
-`exists_solidTorusCarrier_diffeomorph_discCore_of_orientable`. What is still missing for LPA05's
-clause (Q0 itself, the carrier export, base normalization, orientation, closed source sublevels)
-is recorded in build-logs/resume/state-LPA02.md (G3).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -56,8 +29,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- The unit-disc map of LC45 sends the unit sphere bundle exactly onto the boundary level
-`{‖(e⁻¹ x).2‖ = T}` of the disc core. -/
 theorem norm_unitDiscCore_symm_eq_one_iff {e : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, F)) IN
     (TotalSpace F V) N ∞} (hd : Module.finrank ℝ (E2 × F) = 2 + 1) {T : ℝ} (hT : 0 < T)
     {x : {x : N // ‖(e.symm x).2‖ ≤ T}} :
@@ -80,10 +51,6 @@ theorem norm_unitDiscCore_symm_eq_one_iff {e : Diffeomorph ((𝓡 2).prod 𝓘(�
   · intro h1
     exact mul_left_cancel₀ hT.ne' (h1.trans (mul_one T).symm)
 
-/-- **LFR54, `ℝP²` soul, on the actual disc core.** An antipodal unit map of the unit sphere bundle
-(Q0's first case) makes every disc core `D_T` of the carrier a smoothly embedded `ℝP³ ∖ int D³`:
-its range is the complement of an open oriented ball, and the boundary level
-`{‖(e⁻¹ x).2‖ = T}` goes exactly onto the boundary sphere. -/
 theorem exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map
     (e : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
@@ -122,9 +89,6 @@ theorem exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map
       _ = _ := hrange
   · exact (hbd (Φ.symm x)).trans (norm_unitDiscCore_symm_eq_one_iff hd hT)
 
-/-- **LFR54, Klein soul, on the actual disc core.** A Klein unit map of the unit sphere bundle
-(Q0's second case) makes every disc core `D_T` of the carrier diffeomorphic to the twisted
-`I`-bundle `{Q ≤ 0}`, the boundary level `{‖(e⁻¹ x).2‖ = T}` going onto the torus `{Q = 0}`. -/
 theorem exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map
     (e : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
@@ -137,8 +101,8 @@ theorem exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map
     (T : ℝ) (hT : 0 < T) :
     letI := discCoreChartedSpace e hd T hT
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-        {x : N // ‖(e.symm x).2‖ ≤ T} GC.Seifert.mobiusBundleSet.{u} ∞,
-      ∀ x, ‖(e.symm x.val).2‖ = T ↔ GC.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
+        {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
+      ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
   let csNorm_LPA02 := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
   let csCore_LPA02 := discCoreChartedSpace e hd T hT
   obtain ⟨Φ₀, hΦ₀⟩ :=

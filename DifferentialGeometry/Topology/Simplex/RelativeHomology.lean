@@ -47,7 +47,6 @@ def boundaryToPuncturedChainMap :
   DifferentialGeometry.Homology.relativeChainMap R (𝟙 (TopCat.of (coordinateSet ℝ I)))
     (fun _ hx ↦ boundary_subset_punctured hx)
 
-
 @[reassoc (attr := simp)]
 theorem relativeProjection_boundaryToPuncturedChainMap :
     DifferentialGeometry.Homology.relativeProjection (TopCat.of (coordinateSet ℝ I)) (boundary I) R ≫
@@ -71,7 +70,6 @@ def boundaryToPuncturedHomologyIso (n : ℕ) :
       DifferentialGeometry.Homology.relativeHomology (TopCat.of (coordinateSet ℝ I)) (punctured I) R n := by
   letI := quasiIso_boundaryToPuncturedChainMap (I := I) R
   exact isoOfQuasiIsoAt (boundaryToPuncturedChainMap R) n
-
 
 @[simp]
 theorem boundaryToPuncturedHomologyIso_hom (n : ℕ) :
@@ -98,11 +96,9 @@ theorem openCell_eq_compl_boundary : openCell I = (boundary I)ᶜ := by
   · intro hx i
     exact lt_of_le_of_ne (x.property.1 i) (Ne.symm (fun hi ↦ hx ⟨i, hi⟩))
 
-
 theorem barycenter_mem_openCell : coordinateBarycenter ∈ openCell I := by
   intro i
   exact inv_pos.mpr (Nat.cast_pos.mpr Fintype.card_pos)
-
 
 theorem openCell_union_punctured : openCell I ∪ punctured I = Set.univ := by
   apply Set.eq_univ_of_forall
@@ -119,7 +115,6 @@ def openCellExcisionChainMap :
     (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(openCell I, coordinateSet ℝ I)))
     (fun _ hx ↦ hx)
 
-
 @[reassoc (attr := simp)]
 theorem relativeProjection_openCellExcisionChainMap :
     DifferentialGeometry.Homology.relativeProjection (TopCat.of (openCell I))
@@ -127,7 +122,6 @@ theorem relativeProjection_openCellExcisionChainMap :
       DifferentialGeometry.Homology.relativeInclusion (TopCat.of (coordinateSet ℝ I)) (openCell I) R ≫
         DifferentialGeometry.Homology.relativeProjection (TopCat.of (coordinateSet ℝ I)) (punctured I) R :=
   DifferentialGeometry.Homology.relativeProjection_chainMap R _ _
-
 
 theorem quasiIso_openCellExcisionChainMap :
     QuasiIso (openCellExcisionChainMap (I := I) R) :=

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 
-/-!
-# Consumer: ONE distance smoothing for the whole strong-edge family on LPA04's tail
-
-From `eventually_simultaneous_local_cover_with_edge_collars`: on one tail and one scale, the
-selected strong-edge family carries ONE nonnegative `(1+ε)`-Lipschitz function `F` that is
-`μΔρ(p)`-close to the distance to the closed weak edge set at every centre (A:30535–30539:
-"For any later finite strong-edge family, LFR33/LFR38 use ONE smoothing of d_{E′}").
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +7,7 @@ noncomputable section
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,7 +20,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **One shared edge smoothing on LPA04's tail.** -/
 theorem eventually_shared_edge_smoothing_on_tail (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →

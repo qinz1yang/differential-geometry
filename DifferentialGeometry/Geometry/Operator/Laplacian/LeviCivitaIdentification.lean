@@ -9,7 +9,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators
 

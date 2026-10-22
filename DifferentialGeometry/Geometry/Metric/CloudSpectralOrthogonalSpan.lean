@@ -2,26 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 
-/-!
-# CFS04's span clause: the spectral projector is the identity off the local span
-
-Blueprint `master207B.tex`, CFS04 (`lem:fibration-cloud-neighborhood-spectral`, lines 1922–1965),
-last display: on each CFS02 neighbourhood `B(v, λ r₀)` the single space
-`V = span{x_i − x₀, L_{x_i} : i ∈ J}` satisfies `Q|_{V⊥} = I` and
-`proj_{V⊥} η(z) = proj_{V⊥}(z − x₀)`. The (SE) and (DE) clauses of CFS04 are the existing kernel
-`GC.MetricGeometry.exists_uniform_cloud_displacement_jets`; this module adds the span clause for the
-SAME weights, average and spectral projector (the cluster of eigenvalues in `B(1, 1/2)`).
-
-* `orthogonal_le_spectralCluster` (kernel): if the weights sum to one and every plane with a
-  nonzero weight lies in `V`, then `V⊥` lies in the eigenvalue-one space of
-  `O = Σ w_i (L_i)⊥-projection`, hence in the spectral cluster `Q`.
-* `starProjection_orthogonal_comp_of_le` (kernel): `V⊥ ≤ Q` gives `π_{V⊥} π_Q = π_{V⊥}`.
-* `cfs04_orthogonal_span_clause` (row clause): for the cutoff weights
-  `w_i = φ_i / Σ_a φ_a`, `φ_i = ballCutoff x_i (10 λ r_i) (20 λ r_i)`, every `z ∈ B(v, λ r₀)`
-  (`v ∈ B(x₀, 5 λ r₀)`, `x₀` selected) satisfies `π_Q y = y` for `y ∈ V⊥` and
-  `π_{V⊥}(π_Q(z − μ(z))) = π_{V⊥}(z − x₀)`, `μ = Σ w_i x_i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,14 +9,12 @@ noncomputable section
 open Set Metric Module
 open scoped BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Analysis
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- Weighted normal projectors fix `V⊥` when every active plane lies in `V`: `V⊥` lies in the
-spectral cluster of eigenvalues in `B(1, 1/2)`. -/
 theorem orthogonal_le_spectralCluster {ι : Type*} (s : Finset ι) (w : ι → ℝ)
     (hw : ∑ i ∈ s, w i = 1) (L : ι → Submodule ℝ H) (V : Submodule ℝ H)
     (hLV : ∀ i ∈ s, w i ≠ 0 → L i ≤ V) :
@@ -60,14 +38,12 @@ theorem orthogonal_le_spectralCluster {ι : Type*} (s : Finset ι) (w : ι → �
   exact Submodule.mem_iSup_of_mem (1 : ℝ) (Submodule.mem_iSup_of_mem (mem_ball_self (by norm_num))
     hmem)
 
-/-- `V⊥ ≤ Q` gives `π_{V⊥} ∘ π_Q = π_{V⊥}`. -/
 theorem starProjection_orthogonal_comp_of_le {V Q : Submodule ℝ H} (hVQ : Vᗮ ≤ Q) (u : H) :
     Vᗮ.starProjection (Q.starProjection u) = Vᗮ.starProjection u := by
   have h := congrArg (fun A : H →L[ℝ] H => A u) (Submodule.starProjection_comp_starProjection_of_le
     hVQ)
   simpa using h
 
-/-- CFS04's span clause for the cutoff weights, average and spectral cluster of the selection. -/
 theorem cfs04_orthogonal_span_clause (I : Finset H) (r : H → ℝ) (hr : ∀ i ∈ I, 0 < r i)
     (P : H → Submodule ℝ H) {ℓ : ℝ} (hℓ : 0 < ℓ) {x₀ : H} (hx₀ : x₀ ∈ I) {v : H}
     (hv : v ∈ ball x₀ (5 * ℓ * r x₀)) :
@@ -82,7 +58,6 @@ theorem cfs04_orthogonal_span_clause (I : Finset H) (r : H → ℝ) (hr : ∀ i 
         Vᗮ.starProjection (z - x₀) := by
   intro V w Q z hz
   have hr₀ := hr x₀ hx₀
-  -- the reference cutoff is one at `z`, so the denominator is positive
   have hzx₀ : dist z x₀ ≤ 10 * ℓ * r x₀ := by
     have h1 := mem_ball.mp hz
     have h2 := mem_ball.mp hv
@@ -99,7 +74,6 @@ theorem cfs04_orthogonal_span_clause (I : Finset H) (r : H → ℝ) (hr : ∀ i 
   have hw : ∑ i ∈ I, w i z = 1 := by
     simp only [w]
     rw [← Finset.sum_div, div_self hden.ne']
-  -- an active weight forces the index into `J`
   have hactive : ∀ i ∈ I, w i z ≠ 0 →
       (closedBall i (20 * ℓ * r i) ∩ ball v (ℓ * r x₀)).Nonempty := by
     intro i hi hwi
@@ -122,7 +96,6 @@ theorem cfs04_orthogonal_span_clause (I : Finset H) (r : H → ℝ) (hr : ∀ i 
       le_sup_right.trans (hJV i hi (hactive i hi hwi))
   refine ⟨fun y hy => Submodule.starProjection_eq_self_iff.mpr (hVQ hy), ?_⟩
   rw [starProjection_orthogonal_comp_of_le hVQ]
-  -- the average differs from `x₀` by a vector of `V`
   have hmean : z - ∑ i ∈ I, w i z • i = (z - x₀) - ∑ i ∈ I, w i z • (i - x₀) := by
     simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hw, one_smul]
     abel
@@ -135,4 +108,4 @@ theorem cfs04_orthogonal_span_clause (I : Finset H) (r : H → ℝ) (hr : ∀ i 
         (Submodule.mem_span_singleton_self _))
   rw [hmean, map_sub, Submodule.starProjection_orthogonal_apply_eq_zero hmemV, sub_zero]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

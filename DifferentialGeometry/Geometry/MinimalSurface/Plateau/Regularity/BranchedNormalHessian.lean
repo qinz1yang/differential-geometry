@@ -11,11 +11,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-/-- One actual Morrey leading-projection tuple has the existing branched coordinate
-and its normalized normal-height Hessian estimate. The same exponent is positive
-at every noninjective original-disk differential. The height conclusion is stated
-only for positive order and uses the same coefficient, normal direction and
-coordinate; no second tuple or replacement disk is selected. -/
 theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_height_hessian_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

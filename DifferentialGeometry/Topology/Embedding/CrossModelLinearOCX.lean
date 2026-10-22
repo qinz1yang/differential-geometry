@@ -1,24 +1,6 @@
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.Instances.Real
 
-/-!
-# Cross-model immersions, part 1: affine changes of model spaces (lane O-CROSS, G1)
-
-Mathlib composes immersions with diffeomorphisms only when the models agree. This file treats
-diffeomorphisms between manifolds with DIFFERENT models whose model ranges correspond under an
-affine map `v ↦ Λ v + s` of the model vector spaces:
-
-* `modelAffineDiffeomorph_OCX I I' Λ s hΛ : H ≃ₘ⟮I, I'⟯ H'`, `h ↦ I'⁻¹ (Λ (I h) + s)`, for every
-  continuous linear equivalence `Λ` and shift `s` with `Λ v + s ∈ range I' ↔ v ∈ range I`
-  (translations of a model along its boundary, coordinate permutations between `𝓡∂ 3` and
-  `torusModel.prod (𝓡∂ 1)`, …);
-* `chartPartialDiffeomorph_OCX`: a chart of the maximal atlas as a partial diffeomorphism, and
-  `PartialDiffeomorph.mem_maximalAtlas_OCX` (the converse);
-* `IsImmersionAtOfComplement.diffeomorph_comp_linear_OCX` / `.comp_diffeomorph_linear_OCX`:
-  post- and pre-composition of an immersion with a cross-model diffeomorphism when a linear `Λ`
-  matches the two model ranges; global forms `IsImmersion.*_OCX`, `IsSmoothEmbedding.*_OCX`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +15,6 @@ section ModelAffine
 variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
   [NormedSpace ℝ E'] {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
 
-/-- **Affine change of model spaces**: `h ↦ I'⁻¹ (Λ (I h) + s)`, a diffeomorphism `H ≃ H'` as
-soon as `v ↦ Λ v + s` maps `range I` onto `range I'`. -/
 def modelAffineDiffeomorph_OCX (I : ModelWithCorners ℝ E H) (I' : ModelWithCorners ℝ E' H')
     (Λ : E ≃L[ℝ] E') (s : E') (hΛ : ∀ v, Λ v + s ∈ range I' ↔ v ∈ range I) :
     Diffeomorph I I' H H' ∞ where
@@ -74,7 +54,6 @@ theorem modelAffineDiffeomorph_OCX_symm_model (h' : H') :
     exact mem_range_self h'
   exact I.right_inv h1
 
-/-- The inverse of the affine change, read in the models, on `range I'`. -/
 theorem modelAffineDiffeomorph_OCX_symm_eq {v : E'} (hv : v ∈ range I') :
     (modelAffineDiffeomorph_OCX I I' Λ s hΛ).symm (I'.symm v) = I.symm (Λ.symm (v - s)) := by
   change I.symm (Λ.symm (I' (I'.symm v) - s)) = _
@@ -87,7 +66,6 @@ section Charts
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A chart of the maximal atlas as a partial diffeomorphism onto its image in the model. -/
 def chartPartialDiffeomorph_OCX (φ : OpenPartialHomeomorph M H)
     (hφ : φ ∈ IsManifold.maximalAtlas I ∞ M) : PartialDiffeomorph I I M H ∞ where
   toPartialEquiv := φ.toPartialEquiv
@@ -96,7 +74,6 @@ def chartPartialDiffeomorph_OCX (φ : OpenPartialHomeomorph M H)
   contMDiffOn_toFun := contMDiffOn_of_mem_maximalAtlas hφ
   contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas hφ
 
-/-- A partial diffeomorphism into the model space is a chart of the maximal atlas. -/
 theorem _root_.PartialDiffeomorph.mem_maximalAtlas_OCX [IsManifold I ∞ M]
     (ψ : PartialDiffeomorph I I M H ∞) :
     ψ.toOpenPartialHomeomorph ∈ IsManifold.maximalAtlas I ∞ M :=
@@ -117,8 +94,6 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   [ChartedSpace H' N']
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Post-composition with a cross-model diffeomorphism** (linear range correspondence): the code
-chart is transported by `Φ` and by the affine model change. -/
 theorem IsImmersionAtOfComplement.diffeomorph_comp_linear_OCX [IsManifold J' ∞ N']
     (Λ : E ≃L[ℝ] E') (hΛ : ∀ v, Λ v + 0 ∈ range J' ↔ v ∈ range J) {f : M → N} {x : M}
     (hf : IsImmersionAtOfComplement F IM J ∞ f x) (Φ : Diffeomorph J J' N N' ∞) :
@@ -165,8 +140,6 @@ theorem IsImmersionAtOfComplement.diffeomorph_comp_linear_OCX [IsManifold J' ∞
     congr 1
     exact hf.writtenInCharts hy
 
-/-- **Pre-composition with a cross-model diffeomorphism** (linear range correspondence): the
-source chart is transported by `D⁻¹` and by the linear model change. -/
 theorem IsImmersionAtOfComplement.comp_diffeomorph_linear_OCX [IsManifold IP ∞ P]
     (Λ : EP ≃L[ℝ] EM) (hΛ : ∀ v, Λ v + 0 ∈ range IM ↔ v ∈ range IP) {g : M → N}
     (D : Diffeomorph IP IM P M ∞) {x : P}
@@ -230,7 +203,6 @@ theorem IsImmersionAtOfComplement.comp_diffeomorph_linear_OCX [IsManifold IP ∞
 
 variable [IsManifold J' ∞ N'] [IsManifold IP ∞ P]
 
-/-- Global form of `IsImmersionAtOfComplement.diffeomorph_comp_linear_OCX`. -/
 theorem IsImmersion.diffeomorph_comp_linear_OCX (Λ : E ≃L[ℝ] E')
     (hΛ : ∀ v, Λ v + 0 ∈ range J' ↔ v ∈ range J) {f : M → N} (hf : IsImmersion IM J ∞ f)
     (Φ : Diffeomorph J J' N N' ∞) : IsImmersion IM J' ∞ (Φ ∘ f) := by
@@ -240,7 +212,6 @@ theorem IsImmersion.diffeomorph_comp_linear_OCX (Λ : E ≃L[ℝ] E')
   exact IsImmersionOfComplement.isImmersion
     (fun x => (hF x).diffeomorph_comp_linear_OCX Λ hΛ Φ)
 
-/-- Global form of `IsImmersionAtOfComplement.comp_diffeomorph_linear_OCX`. -/
 theorem IsImmersion.comp_diffeomorph_linear_OCX (Λ : EP ≃L[ℝ] EM)
     (hΛ : ∀ v, Λ v + 0 ∈ range IM ↔ v ∈ range IP) {g : M → N} (hg : IsImmersion IM J ∞ g)
     (D : Diffeomorph IP IM P M ∞) : IsImmersion IP J ∞ (g ∘ D) := by
@@ -250,7 +221,6 @@ theorem IsImmersion.comp_diffeomorph_linear_OCX (Λ : EP ≃L[ℝ] EM)
   exact IsImmersionOfComplement.isImmersion
     (fun x => (hF (D x)).comp_diffeomorph_linear_OCX Λ hΛ D)
 
-/-- A smooth embedding followed by a cross-model diffeomorphism (linear range correspondence). -/
 theorem IsSmoothEmbedding.diffeomorph_comp_linear_OCX (Λ : E ≃L[ℝ] E')
     (hΛ : ∀ v, Λ v + 0 ∈ range J' ↔ v ∈ range J) {f : M → N}
     (hf : IsSmoothEmbedding IM J ∞ f) (Φ : Diffeomorph J J' N N' ∞) :
@@ -258,8 +228,6 @@ theorem IsSmoothEmbedding.diffeomorph_comp_linear_OCX (Λ : E ≃L[ℝ] E')
   ⟨hf.isImmersion.diffeomorph_comp_linear_OCX Λ hΛ Φ,
     Φ.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
 
-/-- A smooth embedding precomposed with a cross-model diffeomorphism (linear range
-correspondence). -/
 theorem IsSmoothEmbedding.comp_diffeomorph_linear_OCX (Λ : EP ≃L[ℝ] EM)
     (hΛ : ∀ v, Λ v + 0 ∈ range IM ↔ v ∈ range IP) {g : M → N}
     (hg : IsSmoothEmbedding IM J ∞ g) (D : Diffeomorph IP IM P M ∞) :

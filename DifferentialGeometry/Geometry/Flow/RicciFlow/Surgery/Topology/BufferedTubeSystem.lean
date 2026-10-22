@@ -7,7 +7,7 @@ open Set Function
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M]
     {ι : Type} [Fintype ι] {δ : ι → ℝ}
@@ -45,11 +45,11 @@ def ofBufferedCharts : TubeSystem M where
   congr 1
   exact iUnion_congr fun i => ofBufferedCharts_removedBand hδ hδ1 f hf hdisj i
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (Sphere)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (Sphere)
 
 variable {M : Type*} {ι : Type*} {δ : ι → ℝ}
 

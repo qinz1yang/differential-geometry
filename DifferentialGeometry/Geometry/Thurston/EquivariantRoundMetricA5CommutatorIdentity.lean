@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorCalculus
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionTime
 
-/-!
-# The spatial commutator of the rough Laplacian with the Levi-Civita derivative
-
-Chapter 7, surface lemma U1, route (a), step a5.2 (iii) (lane U1C2; design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`, review 18 §2).
-
-All derivatives are `covStep`/`iterCov` of one metric `g`, new slots first.
-* `ricciSwapField g k A = ∇²A - (∇²A with the two derivative slots swapped)`;
-* `lapField g k A = tr₀₁ ∇²A` (the rough Laplacian as a field);
-* `lapField_covStep`: `Δ(∇A) = ∇(ΔA) + tr₀₁ ∇(ricciSwapField A) +
-  tr₀₁ ((ricciSwapField ∇A) with slots 1, 2 swapped)`, valid in every dimension: it only
-  reorders the three derivatives of `∇³A`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,12 +8,12 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -547,4 +533,4 @@ theorem fromScalarField_eq_neg_trace_rm04 [I.Boundaryless] (hdim : Module.finran
   norm_num
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

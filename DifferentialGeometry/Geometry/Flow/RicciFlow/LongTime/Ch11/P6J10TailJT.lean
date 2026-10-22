@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResJ10JP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotPrefixHNF
 
-/-!
-# J10TAIL G1：J10 块尾平移（`_JT`）
-
-`J10ResE2_DJ`（J10PAY）四项中 `hDmX` / `hT₀X` 是 `∀ n`，producer 只给 `∀ᶠ`。driver 核（DW / DT / Cg）里 J10
-只用于产出 `∃ Cst, hsurv ∧ hext`（`J10Blk_JT`）；`hsurv` 是 `∀ᶠ n`，`hext` 的 `DepthExtendable` 是
-`∀ A ∃ K ∀ᶠ i`，二者对下标尾平移不变。故在平移族 `K (n + N)` 上调用 `j10ResE_of_2_JP`，再平移回来：
-* `J10ResE3_JT`：更小残余 = 逐点形 `hnot`（其余三项不再是 J10 残余；`hT₀X` 以
-  `∀ᶠ` 形留在 DrvResE 孪生，`a₀K > 0` 由引擎级 `a₀` 付）；
-* `j10ResE2_of_3_JT`（PROVED）：同族形，`a₀K > 0`、`hDmX`、`hT₀X` ∀ n ⇒ `J10ResE2_DJ`；
-* `j10ResE2_shift_of_3_JT`（PROVED）：尾平移形，`hrad` + `N > transitionEnd + 10` 付 `hDmX`；
-* `j10Blk_of_tail_JT`（PROVED）：`j10ResE_of_2_JP` 前提 + `J10ResE3_JT` + `0 < a₀K` + `∀ᶠ hT₀X`
-  ⇒ `J10Blk_JT`。
-无新顶层 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,18 +10,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
-
-/-! ## 平移小工具 -/
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
 theorem eventually_add_JT {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ n in atTop, P n) :
     ∀ᶠ n in atTop, P (n + N) :=
@@ -68,8 +51,6 @@ theorem shiftTheta_JT (n N : ℕ) :
     (by linarith : (n : ℝ) + 2 ≤ ((n + N : ℕ) : ℝ) + 2)
   linarith
 
-/-- **J10 块（`_JT`，逐字缩写 def，非合同 Prop）**：`drvSlots_K_of_J10_sepT_HSX` 结论逐字
-（= DW / DT / Cg driver 核的 `∃ Cst, hsurv ∧ hext` 合取）。 -/
 def J10Blk_JT (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ) : Prop :=
   ∃ (Cst : ℝ≥0),
@@ -99,7 +80,6 @@ def J10Blk_JT (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (
       DepthExtendable (fun n => (K n).toHistory) σ yK R σs
         (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))))
 
-/-- **J10 块尾平移（`_JT`，PROVED）**：平移族上的 J10 块 ⇒ 原族 J10 块（同 `Cst`）。 -/
 theorem j10Blk_of_shift_JT {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ} (N : ℕ)
@@ -173,10 +153,6 @@ theorem j10Blk_of_shift_JT {K : ℕ → RetainedCoreHistory.{u}}
       ((Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) / R (σs i)) (Kc * R (σs i))) N ?_
     exact hev.mono fun i hi => keyT A _ Kc _ _ (hidx i) hi
 
-/-! ## 更小残余 `J10ResE3_JT` 与同族形 `j10ResE2_of_3_JT` -/
-
-/-- **更小残余（`_JT`，逐字缩写 def，非合同 Prop）**：`J10ResE2_DJ` 的 `hnot` 项，逐点形
-（`∀ n jn`，而非 `∀ j : ∀ n, …`；便于尾平移）。`a₀K > 0` / `hDmX` / `hT₀X` 不再是残余。 -/
 def J10ResE3_JT (K : ℕ → RetainedCoreHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -200,7 +176,6 @@ def J10ResE3_JT (K : ℕ → RetainedCoreHistory.{u})
           (1 - 1 / ((n : ℝ) + 2)) *
             ((((K n).prefixLateRecords_P6N jn.castSucc (recordsK n) i hi).static b).neck.scale)⁻¹
 
-/-- **同族形（`_JT`，PROVED）**：`0 < a₀K`、`hDmX`、`hT₀X`（∀ n）+ `J10ResE3_JT` ⇒ `J10ResE2_DJ`。 -/
 theorem j10ResE2_of_3_JT {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
@@ -213,8 +188,6 @@ theorem j10ResE2_of_3_JT {K : ℕ → RetainedCoreHistory.{u}}
     J10ResE2_DJ K σ yK qK T₀K recordsK a₀K :=
   ⟨ha₀, hDm, hT₀X, fun j hjt htj yG hyG n => h3 n (j n) (hjt n) (htj n) (yG n) (hyG n)⟩
 
-/-- **尾平移形（`_JT`，PROVED）**：`N > transitionEnd + 10`、`hrad`、`0 < a₀K`、尾段 `hT₀X` +
-`J10ResE3_JT`（原族）⇒ 平移族 `J10ResE2_DJ`（hnot 经 `capNot_mono_HNF` 由 `D, θ` 单调降档）。 -/
 theorem j10ResE2_shift_of_3_JT {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
@@ -236,10 +209,6 @@ theorem j10ResE2_shift_of_3_JT {K : ℕ → RetainedCoreHistory.{u}}
       ((K (n + N)).prefixLateRecords_P6N (j n).castSucc (recordsK (n + N))) (yG n)
       (shiftLe_JT n N) (shiftTheta_JT n N) (h3 (n + N) (j n) (hjt n) (htj n) (yG n) (hyG n))
 
-/-! ## J10 块 ⇐ J10 帧前提包（同族，`drvResE_DW_of_RX_HSX` 的 J10 段） -/
-
-/-- **J10 块（`_JT`，PROVED）**：`J10ResE_RX_HSX` + DrvResE 合取 1/3/4/6 + `hev` ⇒ `J10Blk_JT`
-（`drvResE_DW_of_RX_HSX` 的 J10 段逐字抽出）。 -/
 theorem j10Blk_of_J10ResE_JT {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
@@ -376,9 +345,6 @@ theorem j10Blk_of_J10ResE_JT {K : ℕ → RetainedCoreHistory.{u}}
         Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
         K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
 
-/-- **J10 块 ⇐ 尾平移（`_JT`，PROVED）**：`j10ResE_of_2_JP` 前提（原族）+ DrvResE 合取 1 + `hev` +
-`J10ResE3_JT` + `0 < a₀K` + `∀ᶠ hT₀X` ⇒ `J10Blk_JT`。取 `N = N₀ + N₁`（`N₀ > transitionEnd + 10`、
-`∀ n ≥ N₁` 有 `hT₀X`），平移族上 `j10ResE_of_2_JP` + `j10Blk_of_J10ResE_JT`，再 `j10Blk_of_shift_JT`。 -/
 theorem j10Blk_of_tail_JT {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
@@ -413,7 +379,7 @@ theorem j10Blk_of_tail_JT {K : ℕ → RetainedCoreHistory.{u}}
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
         (min ((K n).time i.succ) (Tn n : ℝ)))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) (h1 : ∀ n, 1 ≤ (aSeed n : ℝ))
-    (hsm : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) 1)
+    (hsm : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) 1)
     (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n)
     {L : ℕ → ℝ} (hL : Tendsto L atTop atTop)
     (hgoodK : ∀ n, ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v)
@@ -491,4 +457,4 @@ theorem j10Blk_of_tail_JT {K : ℕ → RetainedCoreHistory.{u}}
     (fun n => (shiftLe_JT n (N₀ + N₁)).trans (hRr (n + (N₀ + N₁))))
     (fun n => hev (n + (N₀ + N₁))) hJ)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

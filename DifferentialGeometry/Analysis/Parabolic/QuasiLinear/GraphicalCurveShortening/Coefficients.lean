@@ -239,7 +239,6 @@ theorem graphDiffusionCoefficient_deriv_sub_bound_of_norm_le {p q : E} {R : ℝ}
 
 end DifferentialGeometry.Analysis.Parabolic
 
-
 namespace DifferentialGeometry.Analysis.Parabolic
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -288,7 +287,6 @@ theorem norm_deriv_graphDiffusionCoefficient_remainder_le
   exact graphDiffusionCoefficient_remainder_derivative_bound _ _ _ _
 
 end DifferentialGeometry.Analysis.Parabolic
-
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
@@ -356,7 +354,6 @@ theorem norm_deriv_graphDiffusionCoefficient_remainder_sub_le
   exact graphDiffusionCoefficient_remainder_derivative_sub_bound hpR hqR _ _ _ _ _ _
 
 end DifferentialGeometry.Analysis.Parabolic
-
 
 namespace DifferentialGeometry.Analysis.Parabolic
 

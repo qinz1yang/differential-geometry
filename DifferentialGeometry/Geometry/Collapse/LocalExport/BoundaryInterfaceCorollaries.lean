@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 
-/-!
-# Boundary route interfaces, part 6: the direct corollaries (lane BIFACE, G3)
-
-The rows of the frozen target text
-`docs/geometrization/chapter14/evidence/boundary/TargetsBoundary.lean.txt` that follow directly
-from the definitions of the interfaces (no producer input):
-
-* A3g `BoundaryGaf02Chain.Ψ_sub_mem_stageQ_BIF`: (ADJ) keeps the orthogonal coordinates,
-  `Ψ_j z − z ∈ Q_j^∂` (closed twin `Gaf02Chain.keeps_orthogonal_coordinates`);
-* F2 `BoundaryGaf02Chain.cuspFront_saturated_BIF`: (Sat) on ALL of `W` — every stage projection
-  keeps the whole boundary block, so `π_j E q = π_j E p`, `p ∈ H_b` give `q ∈ H_b` (draft 61 §5.3);
-* F4a `BoundaryInitialCoresSpec.isCompact_M₁_BIF`: `M₁` is compact (closed in compact `W`);
-* G2 `BoundaryCompactSlimChoice.cover_BIF`: BCF01's `W = Z ∪ C_∂ ∪ S ∪ M₂`;
-* G6 (part) `BoundaryCompactSlimChoice.M₂_eq_edgePiece_union_remainder_BIF`: `M₂ = P_e ∪ R_c`;
-* helpers `relInterior_subset_BIF`, `relInterior_subset_left_BIF`,
-  `BoundaryInteriorSlots_BIF.boundaryCoord_stageProj_BIF` (`J_b ∘ π_j = J_b`).
-
-Consumer: the same statements on the empty-family inhabitants (`emptyDecomposition_BIF`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,13 +24,11 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The relative interior lies in the set. -/
 theorem relInterior_subset_BIF {X : Type*} [TopologicalSpace X] (Y Z : Set X) :
     relInterior_BIF Y Z ⊆ Z := by
   rintro _ ⟨y, hy, rfl⟩
   exact (interior_subset hy : y ∈ Subtype.val ⁻¹' Z)
 
-/-- The relative interior lies in the ambient piece. -/
 theorem relInterior_subset_left_BIF {X : Type*} [TopologicalSpace X] (Y Z : Set X) :
     relInterior_BIF Y Z ⊆ Y := by
   rintro _ ⟨y, -, rfl⟩
@@ -64,7 +42,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
     W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
 
-/-- Every stage projection keeps the whole boundary block: `J_b ∘ π_j = J_b`. -/
 theorem BoundaryInteriorSlots_BIF.boundaryCoord_stageProj_BIF (Φ : BoundaryInteriorSlots_BIF S)
     (st : Fin 3) (i : Fin S.packet.cusp.count)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
@@ -80,7 +57,6 @@ namespace BoundaryGaf02Chain
 variable {D : BoundaryAugmentedData S Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- **A3g, (ADJ) keeps the orthogonal coordinates**: `Ψ_j z − z ∈ Q_j^∂`. -/
 theorem Ψ_sub_mem_stageQ_BIF (st : Fin 3)
     (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.Ψ st z - z ∈ Φ.stageQ st := by
@@ -89,8 +65,6 @@ theorem Ψ_sub_mem_stageQ_BIF (st : Fin 3)
   exact (Φ.stageQ st).smul_mem _ ((Φ.stageQ st).sub_mem
     ((Φ.stageQ st).starProjection_apply_mem _) ((Φ.stageQ st).starProjection_apply_mem _))
 
-/-- **F2, (Sat) on all of `W`**: `p ∈ H_b` and `π_j E q = π_j E p` give `q ∈ H_b` (every `q ∈ W`;
-no fibre connectedness). -/
 theorem cuspFront_saturated_BIF (st : Fin 3) (i : Fin S.packet.cusp.count) {p q : W.Carrier}
     (hp : p ∈ C.cuspFront_BIF i) (hpq : C.stageMap st q = C.stageMap st p) :
     q ∈ C.cuspFront_BIF i := by
@@ -107,7 +81,6 @@ end BoundaryGaf02Chain
 variable {D : BoundaryAugmentedData S Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-/-- **F4a**: `M₁ = W \ int_W(Z ∪ C_∂)` is compact. -/
 theorem BoundaryInitialCoresSpec.isCompact_M₁_BIF (ZC : BoundaryInitialCoresSpec C) :
     IsCompact ZC.M₁ :=
   isOpen_interior.isClosed_compl.isCompact
@@ -117,7 +90,6 @@ namespace BoundaryCompactSlimChoice
 variable {Bs : BoundaryGaf02Bases C} {ZC : BoundaryInitialCoresSpec C}
   (Kc : BoundaryCompactSlimChoice Bs ZC)
 
-/-- **G2, BCF01's cover**: `W = Z ∪ C_∂ ∪ S ∪ M₂`. -/
 theorem cover_BIF : ZC.union ∪ C.cuspCores_BIF ∪ Kc.piece ∪ Kc.M₂ = univ := by
   refine eq_univ_of_forall fun x => ?_
   by_cases h1 : x ∈ interior (ZC.union ∪ C.cuspCores_BIF)
@@ -127,7 +99,6 @@ theorem cover_BIF : ZC.union ∪ C.cuspCores_BIF ∪ Kc.piece ∪ Kc.M₂ = univ
     · exact Or.inl (Or.inr (relInterior_subset_BIF _ _ h2))
     · exact Or.inr ⟨hM₁, h2⟩
 
-/-- **G6 (part), BCF02's cover**: `M₂ = P_e ∪ R_c`. -/
 theorem M₂_eq_edgePiece_union_remainder_BIF : Kc.M₂ = Kc.edgePiece ∪ Kc.remainder := by
   refine Subset.antisymm (fun x hx => ?_) (union_subset (fun x hx => hx.1) fun x hx => hx.1)
   by_cases h : x ∈ relInterior_BIF Kc.M₂ Kc.edgePiece
@@ -136,9 +107,6 @@ theorem M₂_eq_edgePiece_union_remainder_BIF : Kc.M₂ = Kc.edgePiece ∪ Kc.re
 
 end BoundaryCompactSlimChoice
 
-/-- **Consumer**: the corollaries on the empty-family decomposition of a supply (empty stage and
-zero centres, `F_∂` continuous): the cover `W = Z ∪ C_∂ ∪ S ∪ M₂`, compact `M₁`,
-`M₂ = P_e ∪ R_c`. -/
 theorem emptyDecomposition_corollaries_BIF {D : BoundaryAugmentedData S S.emptySlots_BIF}
     (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
     (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)

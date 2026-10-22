@@ -1,20 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonLinks
 
-/-!
-The two actual X136 singleton fixtures consume the same prepared rows, adapted data and strong
-certificate. The closed-zero and slim-over-circle FC42 branches have fully discharged inputs.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
 instance configurationConnected (b : Bool) : ConnectedSpace (configurationW b).Carrier :=
   (configurationQ b).connected
@@ -84,4 +79,4 @@ theorem slimCircleBranch : Nonempty (RawGraphPresentation slimW) :=
     ⟨(0 : Fin 1), slimPiece, slimProjection, slimProjection_smooth,
       slimProjection_submersion, slimFibre, wholePiece_boundary sphereTwoTimesCircleLift, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

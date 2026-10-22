@@ -4,26 +4,6 @@ import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-# Chapter-14 assembly, L2-relative: the ball chart of an interior cap
-
-Lane ASM-L2b, group G2b (first part). A smoothly embedded closed `3`-cell whose image lies in the
-interior of a `3`-manifold (possibly with boundary) extends to a partial diffeomorphism from an
-open subset of `ℝ³` containing the closed unit ball, with image in the interior.
-
-* `extend_mem_interior_range_of_mem_maximalAtlas`: interior points are sent to the interior of the
-  model range by every chart of the maximal atlas (Mathlib states this for atlas charts only;
-  the proof is the same).
-* `extendInteriorChart`, `extendInteriorChart_mem_maximalAtlas`: a chart of the maximal atlas,
-  extended and restricted to the interior of its target, is a chart of the interior atlas
-  (`Manifold.interiorChartedSpace`, `InteriorAtlas.lean`).
-* `isSmoothEmbedding_interiorAtlas`: smooth embeddings into a manifold without boundary points stay
-  smooth embeddings for the interior atlas.
-* `exists_ballChart_of_closedCell_interior`: the extension, by
-  `exists_partialDiffeomorph_extension_closedCell` (`Manifold/ClosedBall/Extension.lean:27`) applied
-  in the intrinsic interior.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section InteriorAtlas
 
@@ -43,9 +23,6 @@ variable {E F H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- Every chart of the maximal atlas sends an interior point into the interior of the model range.
-Mathlib's `ModelWithCorners.mem_interior_range_of_mem_interior_range_of_mem_atlas` states this for
-atlas charts; the proof only uses maximal-atlas membership. -/
 theorem extend_mem_interior_range_of_mem_maximalAtlas [IsManifold J ∞ N]
     {e : OpenPartialHomeomorph N H'} (he : e ∈ IsManifold.maximalAtlas J ∞ N) {x : N}
     (hex : x ∈ e.source) (hx : J.IsInteriorPoint x) : e.extend J x ∈ interior (range J) := by
@@ -70,7 +47,6 @@ theorem extend_mem_interior_range_of_mem_maximalAtlas [IsManifold J ∞ N]
     (φ.mapsTo.mono_right <| by simp [φ, inter_assoc]) hφs
 
 variable (J) in
-/-- A chart, extended to the model vector space and restricted to the interior of its target. -/
 def extendInteriorChart (e : OpenPartialHomeomorph N H') : OpenPartialHomeomorph N F where
   toFun := e.extend J
   invFun := (e.extend J).symm
@@ -96,8 +72,6 @@ omit [ChartedSpace H' N] in
 theorem extendInteriorChart_apply (e : OpenPartialHomeomorph N H') (y : N) :
     extendInteriorChart J e y = J (e y) := rfl
 
-/-- The restricted extension of a maximal-atlas chart belongs to the maximal atlas of the interior
-atlas. -/
 theorem extendInteriorChart_mem_maximalAtlas [IsManifold J ∞ N] [BoundarylessManifold J N]
     {e : OpenPartialHomeomorph N H'} (he : e ∈ IsManifold.maximalAtlas J ∞ N) :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace J ∞ (M := N)
@@ -118,8 +92,6 @@ theorem extendInteriorChart_mem_maximalAtlas [IsManifold J ∞ N] [BoundarylessM
     exact (DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas J ∞).comp_contMDiffOn
       (h2.mono hsub)
 
-/-- A smooth embedding into a manifold without boundary points (for a model that may have
-corners) is a smooth embedding for the interior atlas. -/
 theorem isSmoothEmbedding_interiorAtlas [IsManifold J ∞ N] [BoundarylessManifold J N]
     {f : M → N} (hf : IsSmoothEmbedding I J ∞ f) :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace J ∞ (M := N)
@@ -156,9 +128,6 @@ local instance cellSmooth_ASML2b : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
 variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Ball chart of an interior cap.** A smooth embedding of the closed `3`-cell with image in the
-interior extends to a partial diffeomorphism from an open subset of `ℝ³` containing the closed
-unit ball, whose image lies in the interior. -/
 theorem exists_ballChart_of_closedCell_interior (c : ClosedCell 3 → M)
     (hc : IsSmoothEmbedding (𝓡∂ 3) I ∞ c) (hcI : ∀ x, I.IsInteriorPoint (c x)) :
     ∃ φ : PartialDiffeomorph (𝓡 3) I (EuclideanSpace ℝ (Fin 3)) M ∞,
@@ -195,4 +164,4 @@ theorem exists_ballChart_of_closedCell_interior (c : ClosedCell 3 → M)
 
 end BallChart
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

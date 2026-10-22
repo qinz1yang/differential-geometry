@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstCloudCoverage
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraph
 
-/-!
-# TCP06: the actual first cloudy packet, with all-preimage rank (the row)
-
-Blueprint `master207B.tex`, TCP06 (`thm:fibration-actual-first-cloud`, B:5600–5670): for `0 < Γ < 1`
-and (TP) `0 < Σ < min{Γ/200, Γ³/(100C)}`, `0 < e < min{1/100, ΓΣ/100}`, with TCP05 and FC04/FC07's
-ORIGINAL core `S₁ = F(A₁)` (`fc04Set 7`) and enlargement `S̃₁ = F(Ã₁)` (`fc04Set 8`), the exact
-radius `r(x) = Σx_ρ` (`scaleRadius (cgpScaleTag …) Σ`) and the planes `A_x = x + im T_x`,
-`T_x = DΦ_i(η_i(p))` at an original core witness `i, p`: `(S₁, S̃₁, r)` passes the open-ball cloud
-test (`cfs08_first_cloud`'s `hcloud` with `δc = Γ`), the planes are two-dimensional, and at EVERY
-`q` with `F(q) = x` the projected derivative is onto, with singular values in `[1/2, 3C]` (on the
-orthogonal complement of its kernel) and normal error `≤ eν`.
-
-`tcp06_row` is stated on THE chapter-14 family `LocalChartPacketsC14` with exactly TCP05's
-thresholds and hypotheses; the outputs `η₂`, `γ₀` are shrunk (`β₂ ≤ 10⁻⁷`, `γ ≤ 1/20`) so that
-TCP01's Gram margin `γ + β₂ ≤ 1/10` holds (a choice before `Δ`, as in the blueprint).
-
-* `tcp06_numbers_KA8`: `Λ·200 ≤ 1/4` and `γ + β₂ ≤ 1/10` from the hypotheses.
-* `tcp06_centre_KA8`: the per-point statement for one circle centre, from TCP05's data;
-  `tcp06_point_of_mem_KA8` at a point of `S₁`; `tcp06_planes_KA8` (the planes chosen over `S₁`).
-* `tcp06_row`.
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -44,7 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_TCP06_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -54,7 +30,6 @@ local instance instMetricNC14_TCP06_KA8 {X : Type} [MetricSpace X] [ChartedSpace
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_TCP06_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -64,7 +39,6 @@ local instance instChartedNC14_TCP06_KA8 {X : Type} [MetricSpace X] [ChartedSpac
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_TCP06_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -74,8 +48,6 @@ local instance instMetricCC14_TCP06_KA8 {X : Type} [MetricSpace X] [ChartedSpace
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- TCP06's numerical inputs: FC07's `10⁶ΔΛ < 10⁻⁵` (`Δ ≥ 1200`) gives `Λ·200 ≤ 1/4`, and the
-shrunk early outputs `β₂ ≤ 10⁻⁷`, `γ ≤ 1/20` give TCP01's Gram margin `γ + β₂ ≤ 1/10`. -/
 theorem tcp06_numbers_KA8 {Δ Λ γ β₂ : ℝ} (hΔ : 1200 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hγ : γ ≤ 1 / 20) (hβ : β₂ ≤ 1 / 10000000) :
     Λ * 200 ≤ 1 / 4 ∧ γ + β₂ ≤ 1 / 10 := by
@@ -83,10 +55,6 @@ theorem tcp06_numbers_KA8 {Δ Λ γ β₂ : ℝ} (hΔ : 1200 ≤ Δ) (hΛ : 0 �
   have h1 : Λ * 200 ≤ 1000000 * Δ * Λ := by nlinarith
   linarith
 
-/-- **TCP06 at one circle centre** (from TCP05's data for the centre `j.1`): for every core witness
-`p` of `j` (`p ∈ B(j, 200ρ(j))`, `‖η_j(p)‖ ≤ 7`) and `x = F(p)`, the plane `W = im DΦ_j(η_j p)` has
-dimension two, passes the open cloud test at `x` with radius `Σx_ρ`, and gives the rank at every
-preimage of `x`, in the units of `j`. -/
 theorem tcp06_centre_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -150,9 +118,6 @@ theorem tcp06_centre_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       heg1 (fun y hy hyη => (hTG y hy hyη).2) hp hηp hq
   exact ⟨_, hfin, hcl, j, hrank⟩
 
-/-- **TCP06 at one point of the core image** `x ∈ S₁ = F(A₁)`, from TCP05's data at every circle
-centre: a two-dimensional plane `W` with the open cloud test at `x` (radius `Σx_ρ`) and the rank at
-every preimage of `x`. -/
 theorem tcp06_point_of_mem_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -217,8 +182,6 @@ private theorem exists_function_on_of_forall_exists {α β : Type*} [Nonempty β
   exact ⟨f, fun x hx => (hf x hx).1, fun x hx => (hf x hx).2.1,
     fun x hx => (hf x hx).2.2⟩
 
-/-- **TCP06 on the whole core image**, from TCP05's data at every circle centre: the planes of
-`tcp06_point_of_mem_KA8`, chosen over `S₁`. -/
 theorem tcp06_planes_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -270,17 +233,6 @@ theorem tcp06_planes_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   exact exists_function_on_of_forall_exists (fun x hx =>
     tcp06_point_of_mem_KA8 P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP hx)
 
-/-- **TCP06** (`thm:fibration-actual-first-cloud`, B:5600) on `LocalChartPacketsC14`: for
-`0 < Γ < 1`, (TP) `0 < Σ < min(Γ/200, Γ³/(100C))`, `0 < e < min(1/100, ΓΣ/100)` (`C =
-tcpGraphConst`) and the exclusion quality `ν`, there are TCP05's early `σ`, `η₂`, `γ₀`, `η_c`, `θ`
-and for every `Δ ≥ 1200` a later `η₁` such that on every actual family with TCP05's hypotheses
-there are planes `plane x` over `S₁ = F(A₁)` with (1) `dim plane x = 2`; (2) the open-ball cloud
-test at FC04's exact radius `r(x) = Σx_ρ`:
-`hausdorffEDist (S̃₁ ∩ B(x, r/Γ)) ((x + plane x) ∩ B(x, r/Γ)) ≤ Γr` (exactly `cfs08_first_cloud`'s
-`hcloud`, `δc = Γ`); (3) at EVERY preimage `q` of `x`, in the units of a circle centre `i`: the
-projection of `ρ(i)⁻¹dF_q` onto `plane x` is onto, its normal error is `≤ eν`, and
-`ν/2 ≤ ‖P_q v‖` on the `g`-orthogonal complement of the kernel, `‖P_q v‖ ≤ 3Cν`
-(`ν = √(ρ(i)⁻²g)`). -/
 theorem tcp06_row {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :

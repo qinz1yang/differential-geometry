@@ -16,10 +16,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 universe u
@@ -201,7 +201,6 @@ private theorem scalar_remaining_length_lower_bound_of_escaping_curves {r : ℝ}
   have hsq := pow_le_pow_left₀ hr hmul 2
   rw [mul_pow, Real.sq_sqrt hRpos.le] at hsq
   simpa only [mul_comm] using hsq
-
 
 theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 < kappa)
     {A : ℝ} (hA : 0 ≤ A) :
@@ -490,4 +489,4 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDist
     rw [hdist t]
     exact hquant t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

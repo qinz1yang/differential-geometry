@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Back
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
 import DifferentialGeometry.Topology.SigmaCompactOpen
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -15,7 +14,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u
@@ -68,7 +67,6 @@ private theorem ancientMetricTensor_contDiffOn
         tensor0SBasis (I := I3) basis 2 slots) (Icc a b) :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
   simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
-
 
 theorem backwardMetricComparison_hasDerivWithinAt
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -146,4 +144,4 @@ theorem backwardMetricComparison_hasDerivWithinAt
     (Filter.eventuallyEq_of_mem self_mem_nhdsWithin (fun t ht => heq q t ht))
     (heq q theta htheta)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

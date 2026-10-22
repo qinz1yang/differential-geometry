@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology
@@ -251,6 +251,6 @@ theorem lScalar_tendsto
         exact h
       simpa only [P] using tendsto_const_nhds.mul hscalarAt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

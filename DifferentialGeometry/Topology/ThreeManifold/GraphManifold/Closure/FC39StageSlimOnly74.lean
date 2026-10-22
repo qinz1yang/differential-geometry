@@ -1,33 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
 
-/-!
-# Draft 74, A0 inhabitants (part 1): slim-only stage families (empty edge and circle stages)
-
-Lane S-JUNCTIONS (suffix `_JN74`). For ANY compact carrier `W`, zero and cusp families and slim
-stage there are the empty edge and circle stages (base `PEmpty`, parent `⊥`), and the contracts
-`A`, `D`, `H` of `FC39StageGeometryA74.lean` / `FC39StageGeometryH74.lean` reduce to a few
-hypotheses: `M₂ = ∅`, no residual face, no shared face and the FDC04 cover. The empty slim stage
-gives the empty family (the S³ singleton), a slim stage over a circle with one whole component gives
-the closed `S² × S¹` loop. These are the regressions / non-vacuity checks of D74-19; the production
-inhabitants come from the row lanes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- The empty smooth stage of base dimension `k` (base `PEmpty`, parent `⊥`). -/
 def StageProj74.empty (W : CompactCarrier.{u}) (k : ℕ) : StageProj74 W k where
   Base := PEmpty.{u + 1}
   baseCharts := ChartedSpace.empty _ _
@@ -40,22 +27,18 @@ def StageProj74.empty (W : CompactCarrier.{u}) (k : ℕ) : StageProj74 W k where
   proj_smooth x := (CircleRegion.false_of_bot W x).elim
   proj_submersion x := (CircleRegion.false_of_bot W x).elim
 
-/-- The empty slim stage. -/
 def SlimStage74.empty (W : CompactCarrier.{u}) : SlimStage74 W where
   toStageProj74 := StageProj74.empty W 1
   C₃ := ∅
   slabImage := ∅
   facePoints := ∅
 
-/-- The empty edge stage. -/
 def EdgeStage74.empty (W : CompactCarrier.{u}) : EdgeStage74 W where
   toStageProj74 := StageProj74.empty W 1
   height x := (CircleRegion.false_of_bot W x).elim
   height_smooth x := (CircleRegion.false_of_bot W x).elim
   level := 0
 
-/-- The stage geometry with the given zero and cusp families and slim stage and empty edge /
-circle stages. -/
 def SmoothStageGeometry74.ofSlim74 (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W) :
     SmoothStageGeometry74 W E where
   zero := Z
@@ -64,8 +47,6 @@ def SmoothStageGeometry74.ofSlim74 (Z : ZeroDomains W) (C : CuspCores W E) (Sl :
   edge := EdgeStage74.empty W
   circle := StageProj74.empty W 2
 
-/-- The cut choice of a slim-only family: the slim base domains `K₃`, `D₃` and empty edge / circle
-bases. -/
 def StageCutChoice74.ofSlim74 (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
     (K₃ D₃ : Set Sl.Base) (hK : IsCompact K₃) (hD : IsCompact D₃) (hD₃ : D₃ = K₃ ∩ Sl.C₃)
     (hreq : Sl.slabImage ∪ Sl.facePoints ⊆ interior K₃)
@@ -85,8 +66,6 @@ def StageCutChoice74.ofSlim74 (Z : ZeroDomains W) (C : CuspCores W E) (Sl : Slim
   C₂_sub := subset_refl _
   C₁_sub := subset_refl _
   edgeBaseOpen_empty := fun _ => rfl
-
-/-! ## The cut geometry of a slim-only family -/
 
 section SlimOnly
 
@@ -111,7 +90,6 @@ theorem slimOnly74_M₃ (hM2 : D.M₂ = ∅) : D.M₃ = ∅ := by
   change D.M₂ \ _ = ∅
   rw [hM2, empty_sdiff]
 
-/-- The cut-dependent facts of the empty edge stage. -/
 theorem EdgeCutFacts74.slimOnly74 : EdgeCutFacts74 (SmoothStageGeometry74.ofSlim74 Z C Sl) D where
   rank_two x := (slimOnly74_edgeSource_isEmpty Z C Sl D).false x |>.elim
   proper K _ := by
@@ -124,7 +102,6 @@ theorem EdgeCutFacts74.slimOnly74 : EdgeCutFacts74 (SmoothStageGeometry74.ofSlim
     exact eq_empty_of_forall_notMem fun c _ => PEmpty.elim c.1
   cbase_domain c _ := PEmpty.elim c.1
 
-/-- The cut-dependent facts of the empty circle stage (`D.M₃ = ∅` gives the saturation). -/
 def CircleCutFacts74.slimOnly74 (hM3 : D.M₃ = ∅) :
     CircleCutFacts74 (SmoothStageGeometry74.ofSlim74 Z C Sl) D where
   neighborhood c := PEmpty.elim c.1
@@ -152,7 +129,6 @@ instance slimOnly74_edgeEnd_isEmpty :
       (EdgeCutFacts74.slimOnly74 Z C Sl D)).EdgeEnd :=
   ⟨fun e => PEmpty.elim e.1.1⟩
 
-/-- The empty edge component export. -/
 def EdgeComponentModels.slimOnly74 :
     EdgeComponentModels (edgeBundle74 (SmoothStageGeometry74.ofSlim74 Z C Sl) D
       (EdgeCutFacts74.slimOnly74 Z C Sl D)) where
@@ -181,7 +157,6 @@ def EdgeComponentModels.slimOnly74 :
   circleTriv_disk j := j.elim0
   circleTriv_rim j := j.elim0
 
-/-- The cut-dependent rows of a slim-only family. -/
 def StageCutRows74.slimOnly74 (S : SlimCutPieces74 (SmoothStageGeometry74.ofSlim74 Z C Sl) D)
     (hM3 : D.M₃ = ∅) : StageCutRows74 (SmoothStageGeometry74.ofSlim74 Z C Sl) D where
   slim := S
@@ -197,9 +172,6 @@ theorem slimOnly74_horizontalDisks (S : SlimCutPieces74 (SmoothStageGeometry74.o
     (hM3 : D.M₃ = ∅) : (StageCutRows74.slimOnly74 Z C Sl D S hM3).edge.horizontalDisks = ∅ :=
   iUnion_eq_empty.2 fun e => PEmpty.elim e.1.1
 
-/-- **The cut geometry of a slim-only family**: given the slim pieces over the components of `D₃`,
-`M₂ = ∅`, no residual face and no shared face, the FDC04 cover, the slim set inside `M₁` and the
-zero / cusp separation. -/
 def StageCutGeometry74.slimOnly74 (S : SlimCutPieces74 (SmoothStageGeometry74.ofSlim74 Z C Sl) D)
     (hM2 : D.M₂ = ∅)
     (hcover : ((⋃ i, range (Z.piece i).map) ∪ ⋃ b, range (C.piece b).map) ∪ D.slimSet ∪ D.M₂ =
@@ -247,4 +219,4 @@ def StageCutGeometry74.slimOnly74 (S : SlimCutPieces74 (SmoothStageGeometry74.of
 
 end SlimOnly
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

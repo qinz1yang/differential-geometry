@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Set Filter Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
@@ -16,8 +10,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
 
 theorem eventually_metric_quad_bounds_of_uniform_convergence
     (G : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)

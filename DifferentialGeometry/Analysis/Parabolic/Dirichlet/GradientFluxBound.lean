@@ -82,5 +82,4 @@ theorem exists_cutoff_gradient_flux_error_norm_sq_bound
         (hC₀ p ⟨hp.1, subset_closure hp.2⟩))).trans (le_max_left _ _)
   exact MeasureTheory.exists_lp_sum_mul_norm_sq_le a ha (fun _ _ => max C₀ 0) hb V hV
 
-
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

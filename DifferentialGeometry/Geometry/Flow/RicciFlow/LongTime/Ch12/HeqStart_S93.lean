@@ -2,26 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LiftBridge_S65
 
 set_option autoImplicit false
 
-/-!
-# CH12-S93 / G3a: the HEq clause at `r = t` of hWA (stage identification bookkeeping)
-
-With `J p := cast (postStage_eq_stage_active_CPD2 …) (f p)` (transport of `f` to the active stage of `t`) and a
-lift `φ` with `backwardSurvivorMap first last (φ p) = J p` at `first = activeStage t`, the survivor image of `φ p`
-at the active stage of `t` is `HEq` to `f p`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem heq_start_S93 (n : ℕ) (τ : Icc (0 : ℝ) (F.tower.history n).horizon) {X : Type u}
     (f : X → (postStage F.observation (τ : ℝ)).Carrier)
@@ -42,4 +34,4 @@ theorem heq_start_S93 (n : ℕ) (τ : Icc (0 : ℝ) (F.tower.history n).horizon)
       ((F.tower.history n).toHistory.activeStage τ) hf hl (φ p)) (f p) :=
   (heq_of_eq hφ).trans (cast_heq _ _)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

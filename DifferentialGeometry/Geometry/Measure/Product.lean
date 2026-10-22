@@ -11,7 +11,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -180,7 +180,6 @@ theorem chartDensity_prod_eq
     prodChartGram_det_eq (E := E) h gP hproduct p z hz,
     Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, Real.sqrt_mul hHpos.le]
   ring
-
 
 end Gram
 
@@ -513,6 +512,6 @@ theorem riemannianVolumeMeasure_product_real_of_inner_eq
 
 end Volume
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

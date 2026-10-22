@@ -3,18 +3,11 @@ import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 set_option autoImplicit false
 
-/-! # CH12-S102 G1a: `exp(t X)` is a global diffeomorphism for small compactly supported `X`
-
-`X` smooth, vanishing off a compact `D2 ⊆ A.cover`, `C¹`-`ε₀`-small w.r.t. the atlas `A`.  Then for
-`|t| ≤ 2`, `scaledExp X t` is the identity off `D2`, a local diffeomorphism, injective (S15 gives
-injectivity on a compact neighbourhood `D'` of `D2`; points leave `D2` by `< δ`), and surjective
-(its range is clopen on a connected manifold). -/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -49,7 +42,6 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] 
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M] in
-/-- a `C¹`-small field vanishing off `D2 ⊆ A.cover` has pointwise `g`-length `< ε`. -/
 theorem tanLen_lt_of_CkSmall_S102 (A : CkAtlas_S15 I M) {D2 : Set M} (hD2A : D2 ⊆ A.cover)
     (X : ∀ y : M, TangentSpace I y) (hX0 : ∀ p, p ∉ D2 → X p = 0) {k : ℕ} {ε : ℝ} (hε : 0 < ε)
     (hsmall : CkSmall_S15 g A X k ε) (p : M) : tanLen_S15 g (secBundle_S15 X p) < ε := by
@@ -68,9 +60,6 @@ theorem tanLen_lt_of_CkSmall_S102 (A : CkAtlas_S15 I M) {D2 : Set M} (hD2A : D2 
       rw [h00, Real.sqrt_zero]
     rwa [this]
 
-/-- **G1a.**  For `A` and compact `D2 ⊆ A.cover` there is `ε₀ > 0` such that for every smooth field
-`X` vanishing off `D2` and `C¹`-`ε₀`-small, each `exp(t X)`, `|t| ≤ 2`, is a global diffeomorphism
-(local diffeomorphism + bijective). -/
 theorem scaledExp_global_S102 [ConnectedSpace M] (A : CkAtlas_S15 I M) {D2 : Set M}
     (hD2 : IsCompact D2) (hD2A : D2 ⊆ A.cover) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ X : (∀ y : M, TangentSpace I y),
@@ -155,15 +144,10 @@ theorem scaledExp_global_S102 [ConnectedSpace M] (A : CkAtlas_S15 I M) {D2 : Set
   · exact absurd h (Set.range_nonempty Et).ne_empty
   · exact range_eq_univ.mp h
 
-
 end Complete
 
-/-! ### the time clamp `φ`: smooth, `φ = id` near `[0,1]`, `|φ| ≤ 2` -/
-
-/-- the bump with `1` on `[-1/2, 3/2]` and support in `(-1, 2)`. -/
 def clampBump_S102 : ContDiffBump (1 / 2 : ℝ) := ⟨1, 3 / 2, one_pos, by norm_num⟩
 
-/-- `φ t = t · b t`. -/
 def clamp_S102 (t : ℝ) : ℝ := t * clampBump_S102 t
 
 theorem contDiff_clamp_S102 : ContDiff ℝ ∞ clamp_S102 :=
@@ -206,7 +190,6 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-/-- the skew product `Θ (μ, x) = (μ, exp_x (φ μ • X x))` on `ℝ × M`. -/
 def thetaMap_S102 (X : ∀ y : M, TangentSpace I y) : ℝ × M → ℝ × M :=
   fun q => (q.1, scaledExp_S15 g hEnorm X (clamp_S102 q.1) q.2)
 
@@ -270,8 +253,6 @@ theorem thetaMap_mfderiv_injective_S102 (X : ∀ y : M, TangentSpace I y)
     (injective_iff_map_eq_zero _).mp (hmf (clamp_S102 μ) (abs_clamp_le_S102 μ) x) w.2 h3
   exact Prod.ext h1 h4
 
-/-- **G1b.**  For small compactly supported `X`, the family of inverses of `exp(φ(μ) X)` is
-jointly smooth in `(μ, y)`. -/
 theorem exists_inverse_family_S102 [ConnectedSpace M] (A : CkAtlas_S15 I M) {D2 : Set M}
     (hD2 : IsCompact D2) (hD2A : D2 ⊆ A.cover) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ X : (∀ y : M, TangentSpace I y),
@@ -321,4 +302,4 @@ theorem exists_inverse_family_S102 [ConnectedSpace M] (A : CkAtlas_S15 I M) {D2 
     exact h3.symm
 
 end Family
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

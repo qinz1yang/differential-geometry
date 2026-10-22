@@ -2,38 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceSeeds_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862PrefixSectional_O37
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RecentProtection_CX2
 
-/-!
-# CH12-O69 G1: multi-time Prop 84.1(c) along a seed strip (`hBig`, `[FROZEN] CH12-O69 G1-out`)
-
-`seedStrip_big_O69 Hp : hBig` (text = binder type of `frozen_hBig_O69`,
-`build-logs/ch12/scratch/FrozenO69.lean`).  At every time `w` of a seed strip
-`SeedStrip(y, a, σ r, ℓ r², w_*)` on `N := sliceTowerHistory_CX2 s` (exact text of the strip
-hypothesis of `frozen_hU_O57`), the single-time enlargement `enlarged_rm_bound_of_seed_O4`
-(tower index `sliceTowerIndex_CX2 s`, seed ratio `20σ/A`, radius `A r / 20`) gives
-`|Rm| ≤ B/r²` on `B_w(Y w, A r)`; `R ≤ 9|Rm|` (`scalar_le_nine_rm_bound_CX2`) and the pinching
-budget `sectional_of_scalar_prefix_O37` give `R ≤ B/r²` and `sec ≥ -r⁻²` there.
-
-Constants: `B := 9 · 400 K₀ / A²`, `T₁ := 4 T₀ᴼ⁴`, `b₁ := min (b/2) (min (10 ρ₀ / A) (1/(2(1+ℓ))))`;
-`b₁` forces `(1+ℓ) r² ≤ u/4`, hence every strip time satisfies `w ≥ u - (1+ℓ) r² ≥ u/4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Time arithmetic of a strip below a window: `w ≥ a - ℓ r² ≥ u - (1+ℓ) r²` and
-`(1+ℓ) r² ≤ u/4` give `u ≤ 4 w`. -/
 theorem strip_time_ge_O69 {ℓ b₁ u r a a' w : ℝ} (hℓ : 0 < ℓ) (hb₁ : 0 < b₁)
     (hb₁ℓ : b₁ ≤ 1 / (2 * (1 + ℓ))) (hu : 0 ≤ u) (hr : 0 < r) (hrb : r ≤ b₁ * Real.sqrt u)
     (hua : u - r ^ 2 ≤ a) (ha' : a' = a - ℓ * r ^ 2) (hw : a' ≤ w) : u ≤ 4 * w := by
@@ -50,7 +33,6 @@ theorem strip_time_ge_O69 {ℓ b₁ u r a a' w : ℝ} (hℓ : 0 < ℓ) (hb₁ : 
   have h3 : (1 + ℓ) * r ^ 2 ≤ u / 4 := by nlinarith [hsq, hb2, hℓ]
   nlinarith [h3]
 
-/-- `√u ≤ 2 √w` from `u ≤ 4 w`. -/
 theorem sqrt_le_two_sqrt_O69 {u w : ℝ} (h : u ≤ 4 * w) : Real.sqrt u ≤ 2 * Real.sqrt w := by
   have h4 : Real.sqrt (4 * w) = 2 * Real.sqrt w := by
     rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
@@ -60,10 +42,8 @@ theorem sqrt_le_two_sqrt_O69 {u w : ℝ} (h : u ≤ 4 * w) : Real.sqrt u ≤ 2 *
   rw [← h4]
   exact Real.sqrt_le_sqrt h
 
-/-- **G1** (`[FROZEN] CH12-O69 G1-out`, text = binder of `frozen_hBig_O69`): multi-time 84.1(c)
-along a seed strip, with `R ≤ B/r²` and `sec ≥ -r⁻²` on the large balls `B_w(Y w, A r)`. -/
 theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∀ σ ℓ wst A : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst → 0 < A →
       ∃ B T₁ b₁ : ℝ, 0 < B ∧ 0 < T₁ ∧ 0 < b₁ ∧
       ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
@@ -103,7 +83,6 @@ theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hb₁ℓ : b₁ ≤ 1 / (2 * (1 + ℓ)) := (min_le_right _ _).trans (min_le_right _ _)
   refine ⟨B, 4 * T₀, b₁, hB0, by positivity, hb₁0, ?_⟩
   intro s N u hTu hus r hr hrb a hau hua y a' ha' Y ha'eq hstrip w haw hwa q hq
-  -- time arithmetic
   have hw4 : (u : ℝ) ≤ 4 * w :=
     strip_time_ge_O69 hℓ hb₁0 hb₁ℓ u.2.1 hr hrb hua ha'eq haw
   have hwT : T₀ ≤ (w : ℝ) := by linarith
@@ -113,7 +92,6 @@ theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
       _ ≤ b₁ * (2 * Real.sqrt w) := mul_le_mul_of_nonneg_left hsq hb₁0.le
       _ = 2 * b₁ * Real.sqrt w := by ring
   have hsw : 0 ≤ Real.sqrt w := Real.sqrt_nonneg _
-  -- 84.1(c) at time `w`, radius `A r / 20`
   have hr' : 0 < A * r / 20 := by positivity
   have hr'ρ : A * r / 20 ≤ ρ₀ * Real.sqrt w := by
     have h1 : A * r ≤ A * (2 * b₁ * Real.sqrt w) := mul_le_mul_of_nonneg_left hrw hA.le
@@ -143,4 +121,4 @@ theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
     calc r ≤ 2 * b₁ * Real.sqrt w := hrw
       _ ≤ b * Real.sqrt w := mul_le_mul_of_nonneg_right (by linarith) hsw
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

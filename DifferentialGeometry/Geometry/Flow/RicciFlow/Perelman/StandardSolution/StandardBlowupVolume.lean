@@ -7,7 +7,7 @@ open Set Filter Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -54,4 +54,4 @@ theorem exists_standard_family_scalar_blowup_sequence_with_positive_ball_volume
   filter_upwards [hscalar.eventually (eventually_gt_atTop Q)] with n hn
   exact hvolume (S n) (t n) (x n) ⟨(hmem n).1.le, (hmem n).2⟩ hn
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

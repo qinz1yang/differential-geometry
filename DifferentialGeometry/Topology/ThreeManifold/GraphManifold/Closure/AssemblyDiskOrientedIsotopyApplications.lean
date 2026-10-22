@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskOrientedIsotopy
 
-/-!
-# Consumer of D2S1 input (b): orientation and isotopy of disk diffeomorphisms
-
-A diffeomorphism of the closed disk preserves a given orientation if and only if it is smoothly
-isotopic to the identity (constant near the ends, inverses jointly smooth): `→` is input (b); `←` is
-the isotopy-orientation lemma for manifolds with boundary (`IsotopyOrientationModel.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +8,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsOrientedApp_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -27,7 +19,6 @@ local instance diskSmoothOrientedApp_D2S1C : IsManifold (𝓡∂ 2) ∞ (ClosedC
 local instance closedCellPreconnectedOrientedApp_D2S1C : PreconnectedSpace (ClosedCell 2) :=
   closedCell_two_preconnectedSpace
 
-/-- A disk diffeomorphism preserves the orientation `o` iff it is smoothly isotopic to the identity. -/
 theorem preservesOrientation_iff_exists_diskIsotopy
     (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2)
     {μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2} :
@@ -45,4 +36,4 @@ theorem preservesOrientation_iff_exists_diskIsotopy
     o K (fun x => hlo 0 x hε) hKc 1
   exact (Diffeomorph.ext fun x => hhi 1 x (sub_lt_self 1 hε)) ▸ hK1
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

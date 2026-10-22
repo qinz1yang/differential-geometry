@@ -1,22 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSignSides
 import Mathlib.Topology.Order.IntermediateValue
 
-/-!
-The middle sphere of the fixed bounded fibre plug is exactly the union of the
-actual host strip-zero cylinder and the actual solid meridian discs.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 def fibrePlugJunctionHeight : ℝ := Real.sqrt 3 / 2
 
@@ -203,9 +198,9 @@ theorem fibrePlug_tube_junction {M : Type*} [TopologicalSpace M]
       ((unitOf (planeOf p), tubeFibre C.e₀ (SplitCharts.side (p, 0)) 0), 0) := by
   simp only [SplitCharts.tubeMap, seamModel, hp, lt_self_iff_false, ite_false]
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 variable {j : Fin E.toTorus.pairing.count} {b : Bool}
@@ -404,4 +399,4 @@ theorem fibrePlug_middle_zero_image :
         exact clampDisc_val hbase
       rw [hcl]
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

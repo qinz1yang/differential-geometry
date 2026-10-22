@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
 import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 
-
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators

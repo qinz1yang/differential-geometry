@@ -10,7 +10,7 @@ open Set Function Manifold
 open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -124,4 +124,4 @@ theorem SmoothCutCapTransition.retainedTerminal_of_terminalRegularRegion_eq_univ
     ∀ x : X.trace.tubes.core, x ∈ X.trace.retainedCore → x.1 ∈ G.terminalRegularRegion :=
   fun _ _ => by rw [h]; exact mem_univ _
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

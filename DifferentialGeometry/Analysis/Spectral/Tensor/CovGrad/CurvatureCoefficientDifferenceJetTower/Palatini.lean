@@ -15,7 +15,6 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -26,7 +25,7 @@ namespace Spectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
   (gFibreOpBound ccTensorBilinSymm ccTensorBilin ccTensorBilin_apply ccTensorModel
     ccTensorMultilinear ccTensorBilinSymm_contMDiff ccTensorBilinSymm_apply ccTensorBilinSymm_symm)
@@ -50,8 +49,6 @@ open CurvatureCoefficientDifferenceJetTower
 
 section RiemannLoweredDifference
 
-
-
 namespace CurvatureCoefficientDifferenceJetTower
 
 def quadraticConnectionDifferenceCc (g₀ g₁ : SmoothRiemannianMetric I M) :
@@ -67,8 +64,8 @@ lemma quadraticConnectionDifferenceCc_toModel (g₀ g₁ : SmoothRiemannianMetri
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
           (quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁).toSection x) om) w =
       cotangentToDual (I := I) (x := x) om
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))) := by
@@ -93,7 +90,7 @@ lemma quadraticConnectionDifferenceCc_toModel (g₀ g₁ : SmoothRiemannianMetri
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
           else w 0)) =
-      (Fin.cons (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      (Fin.cons (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
         (fun _ : Fin 1 =>
@@ -146,8 +143,8 @@ private lemma palatini_covGradQuadratic_toModel
   cotangentToDual (I := I) (x := x) om
       (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x) +
     cotangentToDual (I := I) (x := x) om
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) (X x)) := by
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) (X x)) := by
   let omSec := covectorExtensionSection (I := I) (M := M) g₀ x om
   have homx : omSec x = om := covectorExtensionSection_self (I := I) (M := M) g₀ x om
   have hsplit : ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
@@ -267,8 +264,8 @@ private lemma palatini_permuted_toModel
   cotangentToDual (I := I) (x := x) om
       (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x) +
     cotangentToDual (I := I) (x := x) om
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) (X x)) := by
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) (X x)) := by
   rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
       (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 σ
         (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
@@ -371,13 +368,13 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
       (fun b => X1 b) (fun b => X0 b) (fun b => X2 b) x =
       covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
         (fun b => X1 b) (fun b => X0 b) (fun b => X2 b) x := rfl
-  have hq1 : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (X2 x) (X1 x)) (X0 x) =
+  have hq1 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (X2 x) (X1 x)) (X0 x) =
       CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
         (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
           (fun b => X1 b) (fun b => X2 b) x) ((fun b => X0 b) x) := rfl
-  have hq2 : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (X2 x) (X0 x)) (X1 x) =
+  have hq2 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (X2 x) (X0 x)) (X1 x) =
       CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
         (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
           (fun b => X0 b) (fun b => X2 b) x) ((fun b => X1 b) x) := rfl
@@ -1927,8 +1924,6 @@ theorem exists_ricEndoBackgroundDifferenceField_covariant_jet_bound
       hvl
 
 section RiemannMixedBiContr
-
-
 
 def riemannMixedKernelBilin (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (p q : TangentSpace I x) :

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.EntropyJensen
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Intrinsic
+
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -13,7 +14,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Integration
 open scoped Manifold ContDiff ENNReal
-
 
 theorem logSobolev_closed
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

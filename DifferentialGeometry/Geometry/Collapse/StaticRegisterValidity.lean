@@ -6,45 +6,12 @@ import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 
-/-!
-# The closed threshold validity (lane FC39-VAL; external review 49, B.1, T49-4)
-
-Design `build-logs/resume/design-FC39-VAL.md` §1, §3. Replaces the `opaque` placeholder
-`ClosedThresholdValidity` of the FC39-P0 targets (`evidence/fc39-p0/Targets.lean.txt:43–45`). Rule
-(dispositions 49, "Threshold slots"): the `Out` of a slot is the FULL analytic conclusion of its
-native declaration(s) at the CHOSEN register value — never positivity, a register inequality, "other
-thresholds exist", or rows / adapted data / a certificate. The record carries the standing sequence
-(task-47 draft §4.2: LPA02's `V`, the common tail and LPA01's radii depend on it).
-
-* `GC.MetricGeometry.Cfs15ModulusOut k K B Ξ`: the conclusion of `cfs15_modulus_row`
-  (`Metric/CloudSmoothingModulusRow.lean:30–121`, verbatim) for the GIVEN modulus `Ξ`.
-* `Lc09Out σ Λ w M`: the per-member conclusion of LC09 `exists_kl618_metric_model_tail`
-  (`RescaledLimits/KL618Tail.lean:54–64`, verbatim) on a normalized member model `M`.
-* `ClosedFamilyInstance K R M δ εr Λz`: ONE instance of the final family `LocalChartPacketsC14` on
-  the normalized model `M` with EXACTLY the parameters read off the register `R`
-  (`StaticRegisterFamilyAdapter`), with LPA01's scale window at `R.w, R.Λ`.
-* `ClosedFamilyAt K Wseq gseq R`: the joint `Out` of the producer-bound slots (circleUp, β₂Up, ΔLow,
-  errorsUp, sectionUp, lfr29W, endpointUp, scaleUp, wUp, splitUp, β₁Up, T₀Low, lpa02V, tailLow;
-  native declaration `eventually_nonempty_localChartPacketsC14`,
-  `LocalChartPacketsC14Producer.lean:218–262`) with σcol's `Out` (LC09 at `T.σcol`): one
-  `δ, εr < cap, Λz` with `20 Λz ≤ T₀` and, for EVERY member `m ≥ R.later.tail`, a normalized model
-  carrying the family at `R` (with `V = R.split.V`, `T = R.split.T₀`) and LC09's conclusion.
-* `ClosedThresholdValidity K A Wseq gseq D T`: the early sources (`gafMultiplicity`,
-  `cgpProfileBound`, `gafDerivativeBound`, CFS15 at `gafStageDim`), LC18
-  (`threeSplittingExclusionThreshold`), `I₁`, LPA01's standing clauses at `α = T.H` (the producer's
-  `hstand`, `hder` with `A' = boundaryDerivativeConstant A K`) and the joint package at EVERY
-  register.
-
-Fields for slots whose native rows are still open (design §4: early `C`, `Nb`, `cw`, TCP02/TCP04 on
-the final family, LFR20/LFR44/LFR35–38/FC22/SGP02, LC73 normal-flow) come in later files.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Filter
-open DifferentialGeometry DifferentialGeometry.Analysis GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped BigOperators NNReal ContDiff Manifold Topology ENNReal
@@ -54,9 +21,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- The conclusion of CFS15 (`cfs15_modulus_row`, verbatim) for the given modulus `Ξ`. -/
 def Cfs15ModulusOut (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) : Prop :=
   ∃ θ₁ : ℝ, 0 < θ₁ ∧ Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
@@ -150,23 +116,19 @@ def Cfs15ModulusOut (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) : Prop :=
                 (∀ t ∈ ball (0 : P x) (4 * (Ξ Γ)⁻¹ * r x), ∀ j ≤ K + 1,
                   ‖iteratedFDeriv ℝ j (g x) t‖ ≤ ((Ξ Γ) / 3) * r x * ((r x)⁻¹) ^ j)))
 
-/-- `cfs15_modulus_row` supplies a modulus with `Cfs15ModulusOut` (the definition is its
-conclusion). -/
 theorem exists_cfs15ModulusOut_VAL (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
     ∃ Ξ : ℝ → ℝ, Cfs15ModulusOut k K B Ξ := by
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := cfs15_modulus_row.{0} k K B hB
   exact ⟨Ξ, θ₁, hθ₁, hΞ, h⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 universe u
 
-/-- The per-member conclusion of LC09 (`exists_kl618_metric_model_tail`, verbatim) on a normalized
-model: every scale `ρ` of LPA01's window at `w, Λ` sees a `σ`-close metric model. -/
 def Lc09Out (σ Λ w : ℝ) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     (M : ClosedModel W g) : Prop :=
   ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale M.gX p w / 2 ≤ ρ →
@@ -181,8 +143,6 @@ def Lc09Out (σ Λ w : ℝ) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric
         Nonempty (@KleinerLottApprox M.X Y (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) mY p q
           σ)
 
-/-- **Consumer (verbatim check of `Lc09Out`)**: LC09 on any sequence of normalized member models
-with LPA01's standing curvature inequality gives `Lc09Out` on a tail. -/
 theorem eventually_lc09Out_VAL {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Wseq : ℕ → CompactCarrier.{u})
@@ -196,28 +156,18 @@ theorem eventually_lc09Out_VAL {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ
   exact ⟨w₀, hw₀, fun w hw hww hwc Wseq gseq M α hα hst =>
     h w hw hww hwc (fun m => (M m).X) (fun m => (M m).gX) (fun m => (M m).hmetric) α hα hst⟩
 
-/-- **One instance of the final family at the register `R`** on a normalized member model: the scale
-`ρ` in LPA01's window at `R.w, R.Λ` and `LocalChartPacketsC14` with exactly the parameters read off
-`R`. -/
 structure ClosedFamilyInstance (K : ℕ) {D : ClosedEarlyData} {T : ClosedThresholds D}
     (R : ClosedRegister D T) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     (M : ClosedModel W g) (δ εr Λz : ℝ) where
-  /-- The scale. -/
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
-  /-- LPA01's window (C14P:259–260). -/
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
     ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
-  /-- The final family at `R`. -/
   family : LocalChartPacketsC14 M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.famβ R.later.excl.Δ
     R.famσs K R.famσc R.later.err.μ R.later.split.b R.fams R.famb' R.fams' R.famε R.famγc R.famβc
     R.famLmax R.later.err.τ R.later.circle.γ δ εr R.later.err.e₀ R.later.split.T₀ R.later.split.V
     R.later.err.ve R.famζ Λz
 
-/-- **The joint `Out` of the producer-bound closed slots at `R`** (with σcol's LC09 `Out`): ONE `δ`,
-ONE zero radial difference-Lipschitz constant `εr < cap`, ONE shell ratio `Λz` with `20 Λz ≤ T₀`,
-and on EVERY member from the register's tail on, a normalized model carrying the family at `R` and
-LC09 at `T.σcol`. -/
 def ClosedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
     {T : ClosedThresholds D} (R : ClosedRegister D T) : Prop :=
@@ -226,35 +176,21 @@ def ClosedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
       Nonempty (ClosedFamilyInstance K R M δ εr Λz) ∧
         Lc09Out T.σcol R.later.scale.Λ R.later.scale.w M
 
-/-- **The closed threshold validity** (review 49, B.1): every slot of `ClosedThresholds` bound to
-the analytic conclusion of its native declaration at the chosen register value, on the given
-standing sequence. -/
 structure ClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (D : ClosedEarlyData) (T : ClosedThresholds D) : Prop where
-  /-- PR01 `N`: GAF01's multiplicity `⌊fc07ActiveBound⌋₊` (every active-tag count of `𝓔⁰`). -/
   N_ge : gafMultiplicity ≤ D.N
-  /-- PR01 `P`: CGP02's profile bound. -/
   P_ge : cgpProfileBound ≤ D.P
-  /-- PR02 `L₀`: CGP02's global derivative bound. -/
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  /-- PR03 `Ξ_j`: CFS15's full conclusion for the chosen modulus at the stage dimension `k_j`, jet
-  order `K`, ratio `B = 5/3` (GAF01, `ActualAdjustmentChoice.lean:96`). -/
   Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  /-- PR12 `lc18`: LC18's obstruction (the producer's `β 3 ≤ thr`, C14P:240). -/
   lc18_le : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
-  /-- PR20 `I₁`: the comparison constant of `v_* = w'/(24 I(1))` (LPA01/LPA02's volume constant). -/
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
-  /-- PR24 `H`: LPA01's standing clauses at `α = T.H` (the producer's `hstand`, `hder`,
-  C14P:249–255, with `A' = boundaryDerivativeConstant A K`) on every member. -/
   standing : ∀ m (p : (Wseq m).Carrier),
     ENNReal.ofReal (T.H m * firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ curvatureRadius (gseq m) p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (gseq m) p (C * firstVolumeScale (gseq m) p v),
         curvatureDerivativeNorm (gseq m) k y ≤
           boundaryDerivativeConstant A K C v * (firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹
-  /-- PR11–PR25: the joint package of the producer-bound slots at EVERY register (closed members).
-  -/
   family : (∀ m, ClosedMemberFacts (Wseq m)) →
     ∀ R : ClosedRegister D T, ClosedFamilyAt K Wseq gseq R
 
@@ -264,8 +200,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier}
   {D : ClosedEarlyData} {T : ClosedThresholds D}
 
-/-- **Consumer (wrapper (1) shape, family level)**: at every register, one tail `N ≥ R.later.tail`
-on which every member carries the final family at `R`. -/
 theorem exists_family_on_tail_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T)
     (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedRegister D T) :
     ∃ N : ℕ, R.later.tail ≤ N ∧ ∃ δ εr Λz : ℝ, ∀ m, N ≤ m →
@@ -273,8 +207,6 @@ theorem exists_family_on_tail_VAL (hv : ClosedThresholdValidity K A Wseq gseq D 
   obtain ⟨δ, εr, Λz, -, -, -, -, -, h⟩ := hv.family hf R
   exact ⟨R.later.tail, le_rfl, δ, εr, Λz, fun m hm => (h m hm).imp fun _ hM => hM.1⟩
 
-/-- **Consumer (the adapters at work)**: the standing clauses transported to ANY normalized model of
-a member — exactly the producer's `hstand` and `hder` on the model sequence. -/
 theorem standing_on_model_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T) (m : ℕ)
     (M : ClosedModel (Wseq m) (gseq m)) (p : M.X) :
     ENNReal.ofReal (T.H m * firstVolumeScale M.gX p (T.H m)⁻¹) ≤ curvatureRadius M.gX p ∧
@@ -289,8 +221,6 @@ theorem standing_on_model_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T) (
   rw [M.curvatureDerivativeNorm_eq, M.firstVolumeScale_eq]
   exact h2 v hv0 hvc hvH C hC hCH k hk (M.ψ y) hy
 
-/-- **Consumer**: the splitting coordinate `β 3 = β₃` of the family at `R` is below LC18's
-obstruction. -/
 theorem famβ_three_le_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T)
     (R : ClosedRegister D T) : R.famβ 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
   rw [ClosedRegister.famβ_three_VAL]
@@ -298,9 +228,6 @@ theorem famβ_three_le_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T)
 
 end ClosedThresholdValidity
 
-/-- **The H slot is bindable now** (PBR03, B:10298–10328): on the closed standing sequence,
-`H m = m + 2` satisfies the standing clauses — `closed_lc09_standing_of_closedCollapseHypotheses`
-(SC:183) and `closed_reduce_of_closedCollapseHypotheses` (SC:157) at the ratio `w_{m+2}`. -/
 theorem closed_standing_clauses_VAL (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))

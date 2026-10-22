@@ -8,7 +8,7 @@ open Set Bundle TopologicalSpace DifferentialGeometry DifferentialGeometry.Cheeg
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis.Laplacian
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -87,4 +87,4 @@ theorem insertedMetric_inner_le_of_metricDerivNorm_le {A B δ : ℝ}
   change (1 - δ) * (roundCylinderMetric (E := E3) (n := 2)).inner q.val v v ≤ _ at hb
   exact (mul_le_mul_of_nonneg_right (sub_le_sub_left hs 1) hnn).trans hb
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

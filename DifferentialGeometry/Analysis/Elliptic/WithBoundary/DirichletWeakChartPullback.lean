@@ -394,7 +394,6 @@ theorem chartInverse_h1ComplDirichletChartPullback_coeFn
     (hΩs.trans (image_mono interior_subset))
     (h1ComplDirichletChartPullback_coeFn q α hΩ hΩc hΩs hf hfs)
 
-
 theorem dirichletLocalWeakPartialLp_eq_ae_of_coeFn_eq_chartPullback
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -423,7 +422,6 @@ theorem dirichletLocalWeakPartialLp_eq_ae_of_coeFn_eq_chartPullback
     rw [hz]
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hvweak hweak
     ((Lp.memLp _).locallyIntegrable (by norm_num)) hg
-
 
 theorem dirichletLocalWeakPartialLp_h1ComplDirichletChartPullback_eq_ae
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -513,7 +511,6 @@ theorem exists_smooth_tendsto_h1ComplDirichletChartPullback
       (hφ j) (hφc j) (hφs j)
   simpa only [heq] using ht
 
-
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 theorem dirichletLocalWeakPartialLp_eq_ae_of_chartPullback_mul
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -546,7 +543,6 @@ theorem dirichletLocalWeakPartialLp_eq_ae_of_chartPullback_mul
       (hηm.fun_mul hH).add (hdη.fun_mul hP)
     exact hG.locallyIntegrable (by norm_num)
   exact dirichletLocalWeakPartialLp_eq_ae_of_coeFn_eq_chartPullback q α hΩ hΩc hΩs v hv j hloc hmul
-
 
 theorem dirichletLocalWeakPartialLp_restrict_ae
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω Ω₀ : Set EuStd}

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceDerivatives
 
-/-!
-# (LFR28.4), numerical form
-
-Consumer of `eventually_abs_mvfderiv_comp_sub_model_le`: when the gradient errors and LFR26's
-angular tolerance satisfy `ε_S + ε_N + 40 √(h + τ) < 10⁻³` (LFR28's parameter choice:
-`40 √(h + τ) < 10⁻⁵`, LFR27's `ε + 150ΔΛ` and LFR02's `10⁻⁸`), eventually on the collar
-`‖d(F_i ∘ j_i) − dG_N‖_G ≤ 10⁻³`, the form (LFR28.4) consumed by the transversality step.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **(LFR28.4), numerical form.** If `ε_S + ε_N + 40 √(h + τ) < 10⁻³`, then eventually on the
-collar `|d(F_i ∘ j_i)(X) − dG_N(X)| ≤ 10⁻³ |X|_G`. -/
 theorem eventually_abs_mvfderiv_comp_sub_model_le_thousandth [∀ i, CompleteSpace (M i)]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

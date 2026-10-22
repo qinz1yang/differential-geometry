@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set Filter Bundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -64,7 +64,6 @@ theorem BumpMetricConvergence.tendstoUniformlyOn_chartGramMatrix
       Real.sqrt_nonneg _
     simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hn] using
       hN k hk t ht 0 le_rfl x hx
-
 
 theorem OpenMetricConvergenceData.exists_tendstoUniformlyOn_chartGramMatrix_right_endpoint
     [I.Boundaryless]

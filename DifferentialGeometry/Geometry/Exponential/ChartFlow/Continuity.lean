@@ -10,6 +10,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Compactness.Compact
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -103,7 +104,6 @@ lemma maximalGeodesic_continuousOn_of_footInSource
   have hcomp : ContinuousOn (fun t => (f t).proj) J :=
     hπ.comp_continuousOn hf_cont
   exact hcomp.congr heq
-
 
 end Exponential
 end Riemannian

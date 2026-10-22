@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistortionLocalP6DL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDBootstrapBallP6BB
 
-/-!
-# 大球短窗距离畸变 ⇐ traced-region 合同（O-CH11-DISTLA2 G1，后缀 `_P6DL2`）
-
-HP6B2 v2 `hdistLA` 槽（`∀ Aseed T r`：`d_τ(O, z) ≤ d_t(O, z) + 1`，`z ∈ B_t(p′, r/√R_k)`，
-`τ ∈ [t − T/R_k, t]` ∩ slab）的**大球形**。DISTLA 结论 2：大球 = 空间 BCD + 深窗格点 anchor；本文件把两者都换成
-BCDBOOT 的**单一** traced-region 合同 `hTR`（+ J10WIRE2 族 `hfamT`）：
-* `chain_backward_P6DL2`（PROVED）：分段求和（对段数归纳）。
-* `cDist_P6DL2` / `large_numerics_P6DL2`（PROVED）：显式常数 `c_dist(C2, Q)`、`K := c_dist·R`、`ℓ := 1/√K`、
-  段长 `h := 1/(2·max(Ctime,1)·Q·R)`；两条显式终值不等式 (E1) `8·T·√c_dist ≤ √R`、(E2) `16·√c_dist + 2 ≤ L`。
-* `ObservedHistory.hdistL_large_single_P6DL2`（PROVED）：单 history 大形 = 整窗逐点界 + 整窗 stay +
-  DISTLA `hdistL_of_witness_P6DL` 逐段 + 分段求和。
-* `trace_point_heq_P6DL2`（PROVED）：trace 在端点 stage 的点 ≍ 端点。
-* **G1 `hdistL_large_of_TR_P6DL2`（PROVISIONAL[`hTR`, `hfamT`]）**：塔层，结论 = 槽内层逐字。
-**深度随 `n`**：窗深 `T/R_k`（`T` 任意）上的逐点曲率界**只**取自 `hTR` 在同一 `(T, r)` 的 ∀ 深度形
-（traced region 沿 worldline），不由固定深度 eventual 界拼接、不由 ODE ceiling 逐段归纳（R-C11-19 Q3）。
-非循环：不经 hlocBCD′ / hstop / hclosG / hscalU / BCBD / CanonicalLateCore / hspine；`hTR` 是输入，不回填。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,19 +9,17 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section Chain
 
-/-- **分段求和（`_P6DL2`，PROVED）**：`f : ℝ → ℝ≥0∞`，局部向后界 `f s ≤ f v + c·(v − s)`（`v − h ≤ s ≤ v`，
-都在 `[τ₀, t]` 内）⇒ 整窗 `f s ≤ f t + c·(t − s)`。对段数 `n`（`t − s ≤ n·h`）归纳，`v := min t (s + h)`。 -/
 theorem chain_backward_P6DL2 {f : ℝ → ℝ≥0∞} {τ₀ t h c : ℝ} (hh : 0 < h) (hc : 0 ≤ c)
     (hstep : ∀ v ∈ Icc τ₀ t, ∀ s ∈ Icc τ₀ v, v - h ≤ s →
       f s ≤ f v + ENNReal.ofReal (c * (v - s))) :
@@ -89,15 +69,9 @@ end Chain
 
 section Numerics
 
-/-- **距离常数 `c_dist`（`_P6DL2`）**：`c_dist(C2, Q) := A·(2Q) + 4·C2·Q + 2500`，
-`A := 2√3·(2C2/2 + max(2C2, 2e⁴))`（P6L4 的 Ricci 常数）。大球形取 `K := c_dist·R_k`、`ℓ := 1/√K`。 -/
 def cDist_P6DL2 (C2 Q : ℝ) : ℝ :=
   2 * Real.sqrt 3 * (2 * C2 / 2 + max (2 * C2) (2 * Real.exp 4)) * (2 * Q) + 4 * C2 * Q + 2500
 
-/-- **大球形数值（`_P6DL2`，PROVED）**：`1 ≤ C2`、`1 ≤ Q`、`1 ≤ R`、`0 < T`，两条**显式**终值不等式
-(E1) `8·T·√c_dist ≤ √R`（⇔ 漂移 `8T·√c_dist/√R ≤ 1`）、(E2) `16·√c_dist + 2 ≤ L` ⇒
-`hdistL_of_witness_P6DL` 的全部数值前提（`M := Q·R`、`K := c_dist·R`、`ℓ := 1/√K`、
-段长 `h := 1/(2·max(Ctime,1)·M)`）+ stay 余量 `(L/2)/√R + (8/ℓ)h < (3L/4)/√R` + 漂移 `(8/ℓ)(T/R) ≤ 1`。 -/
 theorem large_numerics_P6DL2 {C2 Q R T L : ℝ} (Ctime : ℝ≥0) (hC2 : 1 ≤ C2) (hQ : 1 ≤ Q)
     (hR : 1 ≤ R) (hT : 0 < T)
     (hE1 : 8 * T * Real.sqrt (cDist_P6DL2 C2 Q) ≤ Real.sqrt R)
@@ -140,32 +114,32 @@ theorem large_numerics_P6DL2 {C2 Q R T L : ℝ} (Ctime : ℝ≥0) (hC2 : 1 ≤ C
   have hM : 0 < Q * R := by positivity
   refine ⟨1 / (w * sR), cD * R, 1 / (2 * max (Ctime : ℝ) 1 * (Q * R)), by positivity,
     ?_, ?_, ?_, ?_, ?_, by positivity, ?_, ?_, ?_, ?_⟩
-  · -- ℓ²·(2C2·2QR) ≤ 1
+  ·
     rw [div_pow, one_pow, mul_pow, hw2, hsR2, one_div_mul_eq_div, div_le_one (by positivity),
       hcDdef]
     have h1 : 0 ≤ A * (2 * Q) * R := by positivity
     have h2 : 0 ≤ 2500 * R := by positivity
     nlinarith only [h1, h2]
-  · -- ℓ ≤ 1/50
+  ·
     rw [div_le_div_iff₀ hwsR (by norm_num)]
     have h1 : 0 ≤ (w - 50) * (sR - 1) := mul_nonneg (sub_nonneg.2 hw50) (sub_nonneg.2 hsR1)
     have h2 : 0 ≤ w - 50 := sub_nonneg.2 hw50
     have h3 : 0 ≤ sR - 1 := sub_nonneg.2 hsR1
     nlinarith only [h1, h2, h3]
-  · -- K·ℓ² ≤ 1
+  ·
     rw [div_pow, one_pow, mul_pow, hw2, hsR2, mul_one_div_cancel (by positivity)]
-  · -- 1 ≤ K
+  ·
     norm_num
     have hprod : 2500 * R ≤ cD * R := mul_le_mul_of_nonneg_right hcD25 hR0.le
     nlinarith only [hprod, hR]
-  · -- A·(2QR) ≤ K
+  ·
     rw [hcDdef]
     have h1 : 0 ≤ (4 * C2 * Q + 2500) * R := by positivity
     nlinarith only [h1]
-  · -- Ctime·M·h ≤ 1/2
+  ·
     rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
     nlinarith only [mul_le_mul_of_nonneg_right (le_max_left (Ctime : ℝ) 1) hM.le]
-  · -- (3L/4)/√R + ℓ ≤ L/√R
+  ·
     have h2 : 1 / w ≤ L / 4 := by
       rw [div_le_iff₀ hw0]
       have hLw : (16 * w + 2) * w ≤ L * w := mul_le_mul_of_nonneg_right hE2 hw0.le
@@ -177,7 +151,7 @@ theorem large_numerics_P6DL2 {C2 Q R T L : ℝ} (Ctime : ℝ≥0) (hC2 : 1 ≤ C
       _ ≤ 3 * L / 4 / sR + L / 4 / sR :=
           add_le_add le_rfl (div_le_div_of_nonneg_right h2 hsR0.le)
       _ = L / sR := by ring
-  · -- stay 余量
+  ·
     have hh : 1 / (2 * max (Ctime : ℝ) 1 * (Q * R)) ≤ 1 / (2 * R) := by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
       have hmax : 1 ≤ max (Ctime : ℝ) 1 := le_max_right _ _
@@ -199,7 +173,7 @@ theorem large_numerics_P6DL2 {C2 Q R T L : ℝ} (Ctime : ℝ≥0) (hC2 : 1 ≤ C
       rw [← add_div, div_lt_div_iff_of_pos_right hsR0]
       linarith only [hE2]
     linarith only [h8, h10]
-  · -- 漂移
+  ·
     rw [div_div_eq_mul_div, div_one]
     have h9 : 8 * (w * sR) * (T / R) = 8 * T * w / sR := by
       rw [← hsR2]
@@ -211,17 +185,10 @@ end Numerics
 
 section Single
 
-/-- **单 history 大形（`_P6DL2`，PROVED）**：slab `j` 内 `[τ₀, t]`，U 端点 `x`：
-**整窗逐点界** `∀ s ∈ [τ₀, t]，R_s(x) ≤ M`（大形里由 hTR 的 traced region 沿 worldline 给出，∀ 深度）、
-**整窗 stay** `d_s(O, x) ≤ d_σ + Ls/√R`（大形里由 BCDBOOT `hstopE_deep_tower_P6BB` 给出）、段长 `h`
-（`Ctime′·M·h ≤ 1/2`）、余量 `Ls/√R + (8/ℓ)h < Lc/√R`、`d_σ < ⊤`，以及 `hdistL_of_witness_P6DL` 的数值前提 ⇒
-`∀ τ ∈ [τ₀, t]`，`d_τ(O, x) ≤ d_t(O, x) + (8/ℓ)(t − τ)`。
-证明：局部步 = `hdistL_of_witness_P6DL` 作用在 `[s, v]`（`v − h ≤ s`，顶点值取逐点界、余量取 stay），
-整窗 = `chain_backward_P6DL2`（不需要 ODE 跨段：每段顶点值都由逐点界独立付，常数不翻倍）。 -/
 theorem ObservedHistory.hdistL_large_single_P6DL2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -307,8 +274,6 @@ theorem ObservedHistory.hdistL_large_single_P6DL2 {eps C1' C2' : ℝ} {Ctime' : 
 end Single
 section Tower
 
-/-- **traced trace 端点（`_P6DL2`，PROVED）**：`activeStage s = activeStage t` ⇒ trace 在
-`activeStage s` 处的点与端点 `p` HEq（`endpoint_eq` + 索引 `subst`）。 -/
 theorem trace_point_heq_P6DL2 {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -322,26 +287,9 @@ theorem trace_point_heq_P6DL2 {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.h
     exact heq_of_eq A.endpoint_eq
   exact key _ hk _ _
 
-/-- **G1 大球形 `hdistL_large_of_TR_P6DL2`（`_P6DL2`，PROVISIONAL[`hTR`, `hfamT`]）**：结论 = HP6B2 v2
-`hdistLA` 槽的内层**逐字**（槽前缀里本证明不用的 `Aseed`/体积/`2 < Tn`/neckRadius/`d_σ + (L+1)/√R` 五条已删，
-G2 补回）。binder：`hfamT`（J10WIRE2 族：HI `a₀`、records、`T₀ ≤ aSeed`、`d_σ < ⊤`、WindowNeckScaleBudget；
-与 BCDBOOT `hderivL_of_hgood_firstExit_TRonly_P6BB` **逐字**）+ `hTR`（BCDBOOT traced-region 合同，**逐字**：
-`∀ T r`，`∀ᶠ k`、`∀ᶠ t ↑ σ`，`isTracedRegion t (y′ ≍ p′) (r/√R_k) (T/R_k) (Ktr r T · R_k)`）+ cap 参数
-`qp`（`transitionEnd + 10 < modelRadius`、`modelAccuracy ≤ ε₀`、`2 ≤ modelOrder`、`δ → 0`）+ `1 ≤ C2`。
-**深度随 `n` 的处理**：窗深 `T/R_k` 的整窗逐点界**只**来自 `hTR` 在同一 `(T, r)` 处的 ∀ 深度形（traced region
-沿 `z` 的 worldline 给 `R_s(z) ≤ 9·Ktr r T·R_k`，`s ∈ [t − T/R_k, t]`），**不**由固定深度的 eventual 界拼接、
-也不由上一段 ODE ceiling 归纳（R-C11-19 Q3）。
-**常数（显式）**：`Q := max (max (9·Ktr r T) 4) 1`、`M_k := Q·R_k`、`c_dist := cDist_P6DL2 C2 Q`、
-`K_k := c_dist·R_k`、`ℓ_k := 1/√K_k`、段长 `h_k := 1/(2·max(Ctime,1)·M_k)`；**∀ᶠ k 条件（显式）**：
-(E1) `8·T·√c_dist ≤ √R_k`（⇔ 漂移 `8T·√c_dist/√R_k ≤ 1`，由 `1/200·√R_k → ∞`）、
-(E2) `16·√c_dist + 2 + 2T ≤ L_k`（由 `L_k → ∞`）、`aSeed ≤ σ − 2T/R_k`。
-证明：stay `d_s(O, z) ≤ d_σ + (L_k/2)/√R_k` = BCDBOOT `hstopE_deep_tower_P6BB`（取 `L/2`；
-其 `hballT` / `hgridT`
-由 `hballT_of_tracedRegion_P6BB` / `hgridTr_of_tracedRegion_P6BB` 从 `hTR` 付）；逐点界 = `hTR` +
-`hgrid_of_isTracedRegion_P6BB`；单 history 核 `hdistL_large_single_P6DL2`；数值 `large_numerics_P6DL2`。 -/
 theorem hdistL_large_of_TR_P6DL2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {qp : CutoffParameters} {Ktr : ℝ → ℝ → ℝ},
     1 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -354,7 +302,7 @@ theorem hdistL_large_of_TR_P6DL2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -407,7 +355,7 @@ theorem hdistL_large_of_TR_P6DL2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -450,7 +398,7 @@ theorem hdistL_large_of_TR_P6DL2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -498,7 +446,6 @@ theorem hdistL_large_of_TR_P6DL2 :
   obtain ⟨a₀, _T₀, _records, ha₀, hpin, -, -, -, hfin, -⟩ := hfamT ind c hc Tn pT hTc
     aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS
     hroom hradii
-  -- stay 用 L/2（hgood 对 L 反单调）
   have hL2 : Tendsto (fun k => L k / 2) atTop atTop := hL.atTop_div_const two_pos
   have hgood2 : ∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
       (σ k : ℝ) - (L k / 2) ^ (2 : ℕ) / R k ≤ (v : ℝ) →
@@ -531,7 +478,6 @@ theorem hdistL_large_of_TR_P6DL2 :
     (hgridTr_of_tracedRegion_P6BB hK hTR) T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm
     seedTrace σ y R hsT has (fun k => L k / 2) hRdef hRpos hRr hL2 hsel hgood2 haS hTnS hroom
     hradii i hi
-  -- 显式常数 Q
   obtain ⟨Q, hQ⟩ : ∃ Q : ℝ, Q = max (max (9 * Ktr r T) 4) 1 := ⟨_, rfl⟩
   have hQ1 : (1 : ℝ) ≤ Q := hQ ▸ le_max_right _ _
   have hQ4 : (4 : ℝ) ≤ Q := hQ ▸ (le_max_right _ _).trans (le_max_left _ _)
@@ -588,7 +534,6 @@ theorem hdistL_large_of_TR_P6DL2 :
     rw [hzc']
     exact hz
   have hstay' := hst tt htt htσ a₁ haSa₁ ha₁t (le_of_eq ha₁eq'.symm) z' hP A₁
-  -- 整窗逐点界（hTR，∀ 深度）+ 整窗 stay，搬到 slab 形
   have hpt : ∀ s ∈ Icc τ t,
       ((Kh k).event (i k)).incoming.flow.scalar s z ≤ Q * R k ∧
       riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric s)
@@ -626,7 +571,6 @@ theorem hdistL_large_of_TR_P6DL2 :
     have h := hstay' sI ha₁s hst'
     rw [hd, ObservedHistory.stageMetric_castSucc_apply] at h
     exact h
-  -- 数值（E1）（E2）
   have hE1 : 8 * T * Real.sqrt (cDist_P6DL2 C2 Q) ≤ Real.sqrt (R k) := by
     linarith only [hRk, Real.sqrt_nonneg (R k)]
   have hE2 : 16 * Real.sqrt (cDist_P6DL2 C2 Q) + 2 ≤ L k := by
@@ -658,4 +602,4 @@ theorem hdistL_large_of_TR_P6DL2 :
 
 end Tower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

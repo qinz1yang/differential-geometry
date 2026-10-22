@@ -9,7 +9,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 noncomputable section
 

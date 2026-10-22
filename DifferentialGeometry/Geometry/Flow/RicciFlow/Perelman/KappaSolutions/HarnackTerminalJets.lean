@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -129,6 +129,6 @@ theorem eventually_terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound
   exact terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound_on_past_slice
     F hK hdim x hQ i (r i) (hlocal i) hA hi hs m y hy
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

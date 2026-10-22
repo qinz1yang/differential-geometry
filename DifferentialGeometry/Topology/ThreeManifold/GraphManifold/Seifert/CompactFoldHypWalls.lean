@@ -1,53 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 
-/-!
-# Wall neighbourhoods and wall identities of the hyperbolic compact fold
-
-Lane CF-H3w, tier 3, curvature `-1` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4–§7, review 23 §6.1: reflection-stable wall
-neighbourhoods). Template: `CompactFoldEuclidWalls`.
-
-**Germs.** The apex models `3/2 + rotOne^{p₁}/2`, `-3/2 + rotTwo^{p₂}/2` and the outer germ
-`compactOuterGerm p₃` are equivariant under the two reflections through their vertex
-(`hypApexOne_refl_one`, `hypApexOne_refl_two`, `hypApexTwo_refl_two`, `hypApexTwo_refl_zero`,
-`hypOuterGerm_refl_zero`, `hypOuterGerm_refl_one`), because `e^{2iθⱼ pⱼ} = 1`.
-
-**Selectors.** The lens coordinate is odd under the reflection in wall 2
-(`lensCoord_refl_two`); the distances to the vertices of a wall are invariant under its reflection
-(`hd_refl_*` of `CompactFoldHypBridges`); `‖·‖` is invariant under `refl 0`, `refl 1`.
-
-**On the walls.** On wall `i` the canonical coordinates of its two vertices add up to zero, so by
-the nonnegative sums of `CompactFoldHypBlend` the third one dominates: `|canon 1| ≤ canon 0` on
-wall 0, `|canon 0| ≤ canon 1` on wall 1, `|canon 0| ≤ canon 2` on wall 2
-(`canon_zero_ge_of_wallZero`, …), i.e. a wall stays outside the canonical disc of the opposite
-vertex. Away from `v₃` the inequality is strict where it feeds the outer weight:
-`blendThree < -w` on wall 0 and `> w` on wall 1 (`blendThree_lt_of_wallZero`,
-`blendThree_gt_of_wallOne`). On walls 0 and 1 the lens coordinate is
-`2 sin θⱼ ϖ/(1 - ϖ²)` with `ϖ` the pseudo-distance to the vertex of the wall other than `v₃`, so it
-is at least `2 sin θⱼ ϖ` (`lensCoord_ge_of_wallZero`, `lensCoord_ge_of_wallOne`); on wall 2 it
-vanishes. The rotated angles take their wall values there (`psiTwo_of_wallZero`,
-`psiOne_of_wallTwo`, `discAngle_of_wallOne`, `discAngle_of_wallZero`).
-
-**Neighbourhoods.** For an open `W` inside the disc, `reflNbhd i W = W ∩ (refl i)⁻¹ W` is open,
-stable under `refl i`, inside the chart of `refl i`, and contains every point of `W` on wall `i`
-(`isOpen_reflNbhd`, `refl_mapsTo_reflNbhd`, `reflNbhd_subset_reflChart`, `mem_reflNbhd_of_wall`).
-
-**The wall stage of `hypPreFold`** (`CompactFoldHypPreFold`). The wall neighbourhood
-`hypWallNbhd σ L i = reflNbhd i (hypWallSet* σ L)`, where `hypWallSet*` is cut out by strict
-inequalities true on wall `i` minus `v₃` (`wall_mem_hypWallSet*`): the branches of the vertex
-off the wall are excluded (`g < hd`, `-e < canon`, resp. `g₃ < ‖z‖`), the lens switch is
-saturated where the radial weight is not zero (`hd < a ∨ 2β' < lensCoord`), the outer weight is
-saturated (`blendThree < -1`, resp. `> 1`), the lens holds in the strip of wall 2
-(`|lensCoord| < β/2`), and the rotated angles stay in the range of the corner reflection lemmas.
-It is open, inside the punctured disc and the chart of `refl i`, stable under `refl i`, contains
-`foldWall i \ {0}` (`isOpen_hypWallNbhd`, `hypWallNbhd_subset`, `hypWallNbhd_subset_reflChart`,
-`refl_mapsTo_hypWallNbhd`, `foldWall_diff_subset_hypWallNbhd`), carries the separation conditions
-used by the core (`hypWallNbhd_zero_subset`, `hypWallNbhd_one_subset`, `hypWallNbhd_two_subset`),
-and on it `z` and `refl i z` take the same branch of `hypPreFold`, whose formula is equivariant:
-`hypPreFold ∘ refl i = conj ∘ hypPreFold` (`hypPreFold_refl_zero`, `hypPreFold_refl_one`,
-`hypPreFold_refl_two`, `hypPreFold_refl`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -55,7 +7,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -871,4 +823,4 @@ end Fold
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

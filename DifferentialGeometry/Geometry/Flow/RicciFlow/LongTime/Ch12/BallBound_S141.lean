@@ -1,33 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BallGrad_S141
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HFEGlue_S133
 
-/-!
-# CH12-S141, group 2: `hBall_S141` (the `[FROZEN] CH12-S138 hBall` binder, verbatim as a theorem; statement spliced by
-scratch/S141gen/gen_g2.py from scratch/FrozenS138hBall.lean l.22-71)
-
-Proof (finding F-S141-1): at each time `v` the centre `X(v)` has scalar `<= N := 4 max(C0,1)/rho^2` (`hX`), `ball_scalar_le_four_S141`
-(gradient estimate) gives scalar `<= 4N` on the `20 (theta' rho/40)`-ball, `slice_rm_bound_of_scalar_O22` converts to `|Rm|`.
-No first exit, no barrier, no events.  `hnc`, `hshift`, the trace structure of `X` and the `a0`-equation are not used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem hBall_S141 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hBall_S141 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
           ∃ (K' τ₀ : ℝ), 0 < K' ∧ 0 < τ₀ ∧ ∀ τ₁ τ₂ : ℝ, 0 < τ₁ → τ₁ ≤ τ₀ → 0 < τ₂ → τ₂ ≤ τ₀ →
           ∃ (bF TF θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < θ₁ ∧ 0 < εF ∧
@@ -167,4 +158,4 @@ theorem hBall_S141 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
   rw [e, mul_div_assoc']
   apply div_le_div_of_nonneg_left (by positivity) (by positivity) hρ2'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

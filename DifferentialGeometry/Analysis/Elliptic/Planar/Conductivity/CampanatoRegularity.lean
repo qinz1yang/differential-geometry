@@ -12,10 +12,6 @@ namespace DifferentialGeometry.Analysis
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-/-- Uniform linear energy decay and cubic gradient-excess decay give a `C¹`
-representative of the original Sobolev function. Both almost-everywhere identities
-hold on the original ball, and the returned Sobolev witness retains the supplied
-weak gradient literally. No continuous representative is assumed in the input. -/
 theorem exists_contDiffOn_one_representative_of_linear_energy_cubic_excess
     {u : V → ℝ} {a : V} {R E K : ℝ} (hR : 0 < R)
     (hu : DeGiorgi.MemW1pWitness 2 u (ball a R)) (hE : 0 ≤ E) (hK : 0 ≤ K)

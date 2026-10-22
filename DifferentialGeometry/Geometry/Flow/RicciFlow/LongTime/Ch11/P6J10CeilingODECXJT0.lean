@@ -1,23 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
 
-/-!
-# T1：ceiling ODE（CX-J10T0 G1，后缀 `_CXJT0`；R-C11-16 D-2/D-4 第一步）
-
-R-C11-16 D-2 的 ceiling 机制：沿**既有**轨迹 `f`，导数只在 `{f > q_sel}` 上假设
-（`q_sel = Cg·R*`），ceiling `B = Q_b·R*`（`q_sel ≤ B`）。在 `{f > B}` 段积分 `1/f`
-（这里用截断 `(max B f)⁻¹` 的 Lipschitz 性，树内 `lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc`），
-`f ≤ B` 处**不用导数**：
-* `le_div_one_sub_of_ceilingODE_CXJT0`：`C·B·(t₀−s) < 1 ⇒ f(s) ≤ B / (1 − C·B·(t₀−s))`；
-* `le_two_mul_of_ceilingODE_CXJT0`：`C·B·(t₀−a) ≤ 1/2 ⇒ ∀ s ∈ [a, t₀], f(s) ≤ 2B`；
-* `le_two_mul_of_ceilingODE_scaled_CXJT0`：`q_sel = Cg·R*`、`B = Q_b·R*`、`max{C_ball, Cg, 1} ≤ Q_b`、
-  深度 `t₀ − a ≤ T/R*`、`2·C·Q_b·T ≤ 1`；`_doubled` 版导数常数 `2C`、`4·C·Q_b·T ≤ 1`；
-* trace 版 `scalar_le_two_mul_ceiling_trace_CXJT0` / `_scaled_`：树内
-  `BackwardPointTrace.scalar_le_two_mul_of_time_local_derivative_control`（导数阈值 = ceiling `M`）的
-  "阈值 `q_sel ≤ M`" 形——footprint 只在 `q_sel` 以上要（小阈值 ⇒ 大阈值，单调方向正确）。
-只给沿既有轨迹的上界；轨迹存在 / unscathed / 正下界另付。无 `qcap < R`，无 traced region 前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,12 +9,10 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **ceiling ODE（锐形，`_CXJT0`）**：`f(t₀) ≤ B`，导数只在 `{f > q_sel}`（`q_sel ≤ B`）上有
-`|f'| ≤ C f²` ⇒ `C·B·(t₀−s) < 1` 时 `f(s) ≤ B / (1 − C·B·(t₀−s))`。 -/
 theorem le_div_one_sub_of_ceilingODE_CXJT0 {f f' : ℝ → ℝ} {a t₀ qsel B : ℝ} {C : ℝ≥0}
     (hB : 0 < B) (hqB : qsel ≤ B) (hc : ContinuousOn f (Icc a t₀))
     (hd : ∀ s ∈ Ioo a t₀, qsel < f s → HasDerivAt f (f' s) s)
@@ -61,7 +42,6 @@ theorem le_div_one_sub_of_ceilingODE_CXJT0 {f f' : ℝ → ℝ} {a t₀ qsel B :
     linarith
   exact (le_max_right _ _).trans hle
 
-/-- **ceiling ODE（`2B` 形，`_CXJT0`）**：`C·B·(t₀−a) ≤ 1/2 ⇒ ∀ s ∈ [a, t₀], f(s) ≤ 2B`。 -/
 theorem le_two_mul_of_ceilingODE_CXJT0 {f f' : ℝ → ℝ} {a t₀ qsel B : ℝ} {C : ℝ≥0}
     (hB : 0 < B) (hqB : qsel ≤ B) (hc : ContinuousOn f (Icc a t₀))
     (hd : ∀ s ∈ Ioo a t₀, qsel < f s → HasDerivAt f (f' s) s)
@@ -77,8 +57,6 @@ theorem le_two_mul_of_ceilingODE_CXJT0 {f f' : ℝ → ℝ} {a t₀ qsel B : ℝ
   rw [div_le_iff₀ (by linarith)]
   nlinarith
 
-/-- **深度形（`_CXJT0`）**：`q_sel = Cg·R*`、`B = Q_b·R*`、`max{C_ball, Cg, 1} ≤ Q_b`、
-`f(t₀) ≤ C_ball·R*`、深度 `t₀ − a ≤ T/R*`、`2·C·Q_b·T ≤ 1` ⇒ `f ≤ 2·(Q_b·R*)`。 -/
 theorem le_two_mul_of_ceilingODE_scaled_CXJT0 {f f' : ℝ → ℝ} {a t₀ Rs Cg Cball Qb T : ℝ}
     {C : ℝ≥0} (hRs : 0 < Rs) (hQb : max (max Cball Cg) 1 ≤ Qb) (hc : ContinuousOn f (Icc a t₀))
     (hd : ∀ s ∈ Ioo a t₀, Cg * Rs < f s → HasDerivAt f (f' s) s)
@@ -98,7 +76,6 @@ theorem le_two_mul_of_ceilingODE_scaled_CXJT0 {f f' : ℝ → ℝ} {a t₀ Rs Cg
     field_simp
   linarith
 
-/-- **深度形，导数常数放大为 `2C`（`_CXJT0`）**：`|f'| ≤ 2C f²`、`4·C·Q_b·T ≤ 1`。 -/
 theorem le_two_mul_of_ceilingODE_scaled_doubled_CXJT0 {f f' : ℝ → ℝ}
     {a t₀ Rs Cg Cball Qb T : ℝ} {C : ℝ≥0} (hRs : 0 < Rs) (hQb : max (max Cball Cg) 1 ≤ Qb)
     (hc : ContinuousOn f (Icc a t₀))
@@ -112,9 +89,6 @@ theorem le_two_mul_of_ceilingODE_scaled_doubled_CXJT0 {f f' : ℝ → ℝ}
 
 namespace BackwardPointTrace
 
-/-- **trace 版 ceiling（`_CXJT0`）**：footprint 只在 `q_sel` 以上（`q_sel ≤ M`），端点 `≤ M`，
-`C·M·(t − a) ≤ 1/2` ⇒ 沿 trace `≤ 2M`。树内 `scalar_le_two_mul_of_time_local_derivative_control`
-（阈值 `M`）的小阈值形。 -/
 theorem scalar_le_two_mul_ceiling_trace_CXJT0
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -138,8 +112,6 @@ theorem scalar_le_two_mul_ceiling_trace_CXJT0
   BackwardPointTrace.scalar_le_two_mul_of_time_local_derivative_control hat A hM
     (fun v hav hvt h1 h2 hR => hbound v hav hvt h1 h2 (hqM.trans_lt hR)) hscalar htime
 
-/-- **trace 版深度形（`_CXJT0`）**：`q_sel = Cg·R*`、`M = Q_b·R*`、端点 `≤ C_ball·R*`、
-`t − a ≤ T/R*`、`2·Ctime·Q_b·T ≤ 1` ⇒ 沿 trace `≤ 2·(Q_b·R*)`。 -/
 theorem scalar_le_two_mul_ceiling_trace_scaled_CXJT0
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -175,11 +147,4 @@ theorem scalar_le_two_mul_ceiling_trace_scaled_CXJT0
 
 end BackwardPointTrace
 
-/-- consumer（`_CXJT0` G1）：`f ≡ B/2`（无导数前提可用之处：`f ≤ q_sel` 恒成立时 `hd`/`hb` 空真）⇒ `≤ 2B`。 -/
-example {a t₀ B : ℝ} (hB : 0 < B) (hat : a ≤ t₀) :
-    ∀ s ∈ Icc a t₀, (fun _ : ℝ => B / 2) s ≤ 2 * B :=
-  le_two_mul_of_ceilingODE_CXJT0 (f' := fun _ => 0) (C := 0) (qsel := B) hB le_rfl
-    continuousOn_const (fun _ _ h => absurd h (by linarith)) (fun _ _ h => absurd h (by linarith))
-    hat (by linarith) (by simp)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -12,12 +12,12 @@ open Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def reducedSourceGaussianTail (n : ℕ) (R : ℝ) : ℝ≥0∞ :=
   ∫⁻ y : EuclideanSpace ℝ (Fin n) in {y | R < ‖y‖},
@@ -240,7 +240,7 @@ theorem redVolume_fixed_terminal_ball_split
           1 / (10 * Real.sqrt eps) →
       ∀ s ∈ Icc (0 : ℝ) (Real.sqrt (eps * B.radius ^ 2)),
         lRegularizedCurve S (time : ℝ) B.center Z s ∈ B.set) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume
+    DifferentialGeometry.RicciFlow.redVolume
         S (time : ℝ) B.center (eps * B.radius ^ 2) ≤
       ENNReal.ofReal (Real.exp
         ((((Module.finrank ℝ E : ℝ) ^ 2 + (Module.finrank ℝ E : ℝ) ^ 3) * eps) -
@@ -400,6 +400,6 @@ theorem redVolume_fixed_terminal_ball_split
     _ ≤ _ := add_le_add hsmallFinal htail
 
 end Geometry
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

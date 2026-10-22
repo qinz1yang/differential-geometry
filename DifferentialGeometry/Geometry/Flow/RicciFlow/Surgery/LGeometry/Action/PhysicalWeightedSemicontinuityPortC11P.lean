@@ -1,28 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.JointCostSemicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.JointCostSemicontinuityPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
 import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
-
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Surgery.LGeometry.Action.PhysicalWeightedSemicontinuity`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (3 errors).  Elaboration-level repairs:
-* `continuous_stage_clock_edist` (donor l.67): `he.comp hm.continuousAt` gets
-  `(f := fun z => (T - z.1.val ^ 2, z.2)) (x := z)` (the first-order approximation otherwise
-  picks `f := Prod.mk (T - ..)`, `x := z.2`).
-* `lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage`: `dist : X → ℝ≥0∞` becomes
-  `X → ENNReal` (`ℝ≥0∞` needs `open scoped ENNReal`); `hnonneg`: `simpa only [WithTop.map_coe]
-  using ..` becomes `simp only [WithTop.map_coe]; exact ..` (reducible-only `simpa` check vs
-  `WithTop.instLE`/`instPreorder` paths and `0` vs `↑0`); `hKdist`: `hcomp` named with its type and
-  `ContinuousAt.comp` given `(f := ..) (x := z)` (same repair as `PhysicalWeightedMinimum`);
-  last step: `hy ▸ hw` becomes `hy.symm.trans_le hw`.
-No statement, definition or proof idea is altered.  The module
-`Surgery.LGeometry.Action.PhysicalWeightedSemicontinuity` is a shim re-exporting this file.
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -31,7 +11,7 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -88,9 +68,6 @@ private theorem continuous_stage_clock_edist
     he.comp (f := fun z : Icc a b × (H.stage first).Carrier => (T - z.1.val ^ 2, z.2)) (x := z)
       hm.continuousAt
 
-/-- A compact moving cutoff has compact finite sublevels. The nonnegative-radius
-guard is essential: `ENNReal.ofReal` alone would admit the centre at a negative
-cutoff radius. The cost parameter remains the original `B`. -/
 theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B Bsharp r A a b : ℝ) (hr : 0 < r) (ha : 0 < a) (hab : a ≤ b)
@@ -326,8 +303,6 @@ theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
   rintro _ ⟨y, rfl⟩
   exact hnonneg (⟨w, hw⟩, y)
 
-/-- The same actual cutoff records pay both scalar bounds. The infimum still
-uses the original global parameter `3 / a₀`. -/
 theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_of_cutoff_records
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
@@ -395,4 +370,4 @@ theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_of_cutoff_records
     (fun j s hs y => (hfloors j s hs y).1)
     (fun j s hs y => (hfloors j s hs y).2) x O
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

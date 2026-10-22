@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.MetricKoszul
 open DifferentialGeometry.Geometry.Riemannian.Geodesic (hasGeodesicEquationAt_comp_of_pullback)
@@ -28,11 +28,8 @@ noncomputable local instance warpBilinNormedGroup : NormedAddCommGroup (E →L[�
 noncomputable local instance warpBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- `ℓ ⊗ ℓ`. -/
 def sqf (ℓ : E →L[ℝ] ℝ) : E →L[ℝ] E →L[ℝ] ℝ := (ContinuousLinearMap.mul ℝ ℝ).bilinearComp ℓ ℓ
 
-/-- Coefficients of the warped metric `dt² + e^{-t}(du₀² + du₁²)` in the coordinate
-functionals `(p₀, p₁, p₂)`. -/
 def warpCoeff (p0 p1 p2 : E →L[ℝ] ℝ) (x : E) : E →L[ℝ] E →L[ℝ] ℝ :=
   sqf p2 + Real.exp (-p2 x) • (sqf p0 + sqf p1)
 
@@ -57,7 +54,6 @@ theorem warpCoeff_isCoercive (p0 p1 p2 : E →L[ℝ] ℝ)
   · nlinarith [sq_pos_of_ne_zero h, sq_nonneg (p1 v), sq_nonneg (p2 v), mul_pos he (sq_pos_of_ne_zero h), mul_nonneg he.le (sq_nonneg (p1 v))]
   · nlinarith [sq_pos_of_ne_zero h, sq_nonneg (p0 v), sq_nonneg (p2 v), mul_pos he (sq_pos_of_ne_zero h), mul_nonneg he.le (sq_nonneg (p0 v))]
   · nlinarith [sq_pos_of_ne_zero h, sq_nonneg (p0 v), sq_nonneg (p1 v), mul_nonneg he.le (sq_nonneg (p0 v)), mul_nonneg he.le (sq_nonneg (p1 v))]
-
 
 omit [FiniteDimensional ℝ E] in
 theorem hasFDerivAt_warpCoeff (p0 p1 p2 : E →L[ℝ] ℝ) (x : E) :
@@ -87,14 +83,9 @@ theorem warp_raisedKoszul_apply (p0 p1 p2 : E →L[ℝ] ℝ)
   simp only [koszul_cov_apply, fderiv_warpCoeff_apply]
   ring
 
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Explicit geodesics of the warped chart metric** (frozen CP1-F3, step 3).  `F : E → M` a `C²`
-map on the open set `U` whose pulled-back metric is `warpCoeff`; the curve
-`γ τ = m + f τ • ev + h τ • k` with `f'' = h' f'`, `h'' = -½ e^{-(p₂ m + h)} f'²` is mapped to a
-geodesic of `g` at every `τ` with `γ τ ∈ U`. -/
 theorem warp_curve_geodesic_CPF3 (p0 p1 p2 : E →L[ℝ] ℝ)
     (hcoord : ∀ v : E, p0 v = 0 → p1 v = 0 → p2 v = 0 → v = 0)
     (g : SmoothRiemannianMetric I M) {F : E → M} {U : Set E} (hU : IsOpen U)
@@ -152,13 +143,9 @@ theorem warp_curve_geodesic_CPF3 (p0 p1 p2 : E →L[ℝ] ℝ)
 
 end Warp
 
-/-! ### The explicit semicircle -/
-
-/-- `u`-displacement `2R tanh(τ/2)` of the geodesic semicircle. -/
 def scF (R τ : ℝ) : ℝ := 2 * R * (Real.sinh (τ / 2) / Real.cosh (τ / 2))
 def scF' (R τ : ℝ) : ℝ := R / Real.cosh (τ / 2) ^ 2
 def scF'' (R τ : ℝ) : ℝ := -R * Real.sinh (τ / 2) / Real.cosh (τ / 2) ^ 3
-/-- depth `2 log R - 2 log cosh(τ/2)` of the geodesic semicircle. -/
 def scH (R τ : ℝ) : ℝ := 2 * Real.log R - 2 * Real.log (Real.cosh (τ / 2))
 def scH' (R τ : ℝ) : ℝ := -(Real.sinh (τ / 2) / Real.cosh (τ / 2))
 def scH'' (R τ : ℝ) : ℝ := -(1 / 2) / Real.cosh (τ / 2) ^ 2
@@ -228,7 +215,6 @@ theorem scH''_eq {R : ℝ} (hR : 0 < R) (τ : ℝ) :
   rw [this]
   field_simp
 
-/-- Existence of the semicircle through two points at depth `s` and horizontal distance `ℓ`. -/
 theorem exists_semicircle_CPF3 {s ℓ : ℝ} (hs : 0 < s) (hℓ : 0 < ℓ) :
     ∃ a R : ℝ, 0 < a ∧ 0 < R ∧ scF R a = ℓ / 2 ∧ scH R a = s ∧ scH R (-a) = s ∧
       (∀ τ ∈ Set.Icc (-a) a, s ≤ scH R τ) ∧ s < scH R 0 := by
@@ -269,4 +255,4 @@ theorem exists_semicircle_CPF3 {s ℓ : ℝ} (hs : 0 < s) (hℓ : 0 < ℓ) :
     rw [Real.log_mul hz0pos.ne' hcosh.ne', hz0, Real.log_exp] at *
     nlinarith
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

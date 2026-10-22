@@ -7,8 +7,6 @@ import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalFo
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 import DifferentialGeometry.Geometry.Comparison.LineSplitting
 
-/-! Actual capped Edge metric, affine axis and canonical splitting coordinate. -/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -78,7 +76,6 @@ theorem capExample_coord_smooth : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ capThree
 
 theorem capExample_sectional (x : E3) : SectionalBoundedBelowAt capExampleMetric x 0 :=
   capThreeSectional capExampleEpsilon capExampleEpsilon_pos x
-
 
 open DifferentialGeometry.Geometry.Operator
 

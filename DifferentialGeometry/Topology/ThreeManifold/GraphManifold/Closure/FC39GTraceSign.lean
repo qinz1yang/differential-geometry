@@ -5,23 +5,6 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-/-!
-# FC39 GROUP G, lane FC39-G-TRACE: sign lemmas (generic)
-
-Generic first-order sign facts used by the labelled trace atlas (`FC39GTraceRows.lean`,
-`FC39GTraceAtlas.lean`; sheet `build-logs/resume/sheet-FC39-G-TRACE.md`):
-
-* along the chart line through an interior point `x` in a direction `v` with `df_x v < 0`, a
-  function vanishing at `x` is eventually negative (`eventually_lt_chartLine_GTR`);
-* **the three-sides lemma** `false_of_three_sides_GTR`: at an interior point, a region side cut out
-  by finitely many functions with a common descent direction and two sides cut out by functions
-  with nonzero differential cannot be pairwise disjoint (the HH exclusion of external draft 58
-  §二 F2 for faces of different owners);
-* **the quadrant lemma** `not_eventually_quadrant_iff_GTR`: near `0 ∈ ℝ × ℝ` the closed quadrant is
-  not the sublevel `{g ≤ 0}` of a function with `g 0 = 0` and nonzero derivative (a registered
-  corner is not a smooth one-face boundary point).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,20 +12,17 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The chart line through `x` in the direction `v`. -/
 def chartLine_GTR (I : ModelWithCorners ℝ E H) (x : M) (v : E) (t : ℝ) : M :=
   (extChartAt I x).symm (extChartAt I x x + t • v)
 
-/-- The differential of a real function, typed as a functional on the model space. -/
 def mderivR_GTR (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) : E →L[ℝ] ℝ :=
   mfderiv I 𝓘(ℝ, ℝ) f x
 
-/-- The directional derivative `df_x v` of a real function, read in `ℝ`. -/
 def dirDeriv_GTR (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) (v : E) : ℝ :=
   mderivR_GTR I f x v
 
@@ -112,8 +92,6 @@ theorem exists_dirDeriv_neg_GTR {f : M → ℝ} {x : M} (hf : mfderiv I 𝓘(ℝ
   ext u
   exact hz u
 
-/-- Along a direction on which every function of a finite family vanishing at `x` has negative
-derivative, the chart line eventually lies in any set containing the common negative side near `x`. -/
 theorem eventually_chartLine_mem_GTR {x : M} (hx : I.IsInteriorPoint x) {ι : Type*}
     (L : Finset ι) (f : ι → M → ℝ) (hfd : ∀ g ∈ L, MDifferentiableAt I 𝓘(ℝ, ℝ) (f g) x)
     (hf0 : ∀ g ∈ L, f g x = 0) {v : E} (hv : ∀ g ∈ L, dirDeriv_GTR I (f g) x v < 0)
@@ -129,7 +107,6 @@ theorem eventually_chartLine_mem_GTR {x : M} (hx : I.IsInteriorPoint x) {ι : Ty
     (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)).eventually hS
   filter_upwards [h1, h2] with t ht1 ht2 using ht2 ht1
 
-/-- The single-function form of `eventually_chartLine_mem_GTR`. -/
 theorem eventually_chartLine_mem_one_GTR {x : M} (hx : I.IsInteriorPoint x) {b : M → ℝ}
     (hb : MDifferentiableAt I 𝓘(ℝ, ℝ) b x) (hb0 : b x = 0) {v : E}
     (hv : dirDeriv_GTR I b x v < 0) {S : Set M} (hS : ∀ᶠ y in 𝓝 x, b y < 0 → y ∈ S) :
@@ -140,11 +117,6 @@ theorem eventually_chartLine_mem_one_GTR {x : M} (hx : I.IsInteriorPoint x) {b :
     (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)).eventually hS
   filter_upwards [h1, h2] with t ht1 ht2 using ht2 ht1
 
-/-- **The three-sides lemma.** At an interior point `x`, let the functions `ψ g` (`g ∈ L`) vanish
-at `x` with a common direction of negative derivative (the "region side" `{∀ g, ψ g < 0}` lies in
-`R` near `x`), and let `a`, `a'` be two functions vanishing at `x` with nonzero differentials (their
-negative sides lie in `A`, `A'` near `x`). Then `R`, `A`, `A'` cannot be pairwise disjoint.
-(Proof: `da > 0` and `da' > 0` on a region direction `v₀`, so `−v₀` enters `A ∩ A'`.) -/
 theorem false_of_three_sides_GTR {x : M} (hx : I.IsInteriorPoint x) {ι : Type*} (L : Finset ι)
     (ψ : ι → M → ℝ) (hψd : ∀ g ∈ L, MDifferentiableAt I 𝓘(ℝ, ℝ) (ψ g) x)
     (hψ0 : ∀ g ∈ L, ψ g x = 0) {v₀ : E} (hv₀ : ∀ g ∈ L, dirDeriv_GTR I (ψ g) x v₀ < 0)
@@ -154,7 +126,6 @@ theorem false_of_three_sides_GTR {x : M} (hx : I.IsInteriorPoint x) {ι : Type*}
     (hR : ∀ᶠ y in 𝓝 x, (∀ g ∈ L, ψ g y < 0) → y ∈ R)
     (hA : ∀ᶠ y in 𝓝 x, a y < 0 → y ∈ A) (hA' : ∀ᶠ y in 𝓝 x, a' y < 0 → y ∈ A')
     (hRA : Disjoint R A) (hRA' : Disjoint R A') (hAA' : Disjoint A A') : False := by
-  -- on the region cone, the derivative of an owner function is nonnegative
   have hcone : ∀ {b : M → ℝ} {B : Set M}, MDifferentiableAt I 𝓘(ℝ, ℝ) b x → b x = 0 →
       (∀ᶠ y in 𝓝 x, b y < 0 → y ∈ B) → Disjoint R B → ∀ v : E,
       (∀ g ∈ L, dirDeriv_GTR I (ψ g) x v < 0) → 0 ≤ dirDeriv_GTR I b x v := by
@@ -164,7 +135,6 @@ theorem false_of_three_sides_GTR {x : M} (hx : I.IsInteriorPoint x) {ι : Type*}
     obtain ⟨t, ht1, ht2⟩ := ((eventually_chartLine_mem_GTR hx L ψ hψd hψ0 hv hR).and
       (eventually_chartLine_mem_one_GTR hx hb hb0 hneg hB)).exists
     exact Set.disjoint_left.1 hRB ht1 ht2
-  -- hence it is positive on `v₀`
   have hpos : ∀ {b : M → ℝ} {B : Set M}, MDifferentiableAt I 𝓘(ℝ, ℝ) b x → b x = 0 →
       mfderiv I 𝓘(ℝ, ℝ) b x ≠ 0 → (∀ᶠ y in 𝓝 x, b y < 0 → y ∈ B) → Disjoint R B →
       0 < dirDeriv_GTR I b x v₀ := by
@@ -194,10 +164,6 @@ theorem false_of_three_sides_GTR {x : M} (hx : I.IsInteriorPoint x) {ι : Type*}
     (eventually_chartLine_mem_one_GTR hx had' ha0' hn' hA')).exists
   exact Set.disjoint_left.1 hAA' ht1 ht2
 
-/-! ## The quadrant lemma -/
-
-/-- Along a ray from `p`, a function vanishing at `p` with negative directional derivative is
-eventually negative. -/
 theorem eventually_neg_of_hasFDerivAt_GTR {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {g : F → ℝ} {ℓ : F →L[ℝ] ℝ} {p : F} (hg : HasFDerivAt g ℓ p) (hg0 : g p = 0) {v : F}
     (hv : ℓ v < 0) : ∀ᶠ t in 𝓝[>] (0 : ℝ), g (p + t • v) < 0 := by
@@ -218,7 +184,6 @@ theorem eventually_neg_of_hasFDerivAt_GTR {F : Type*} [NormedAddCommGroup F] [No
   have := mul_nonneg (inv_nonneg.2 htpos'.le) hcon
   linarith
 
-/-- The decomposition of a linear functional on `ℝ × ℝ` on the standard basis. -/
 theorem apply_eq_basis_GTR (ℓ : ℝ × ℝ →L[ℝ] ℝ) (v : ℝ × ℝ) :
     ℓ v = v.1 * ℓ (1, 0) + v.2 * ℓ (0, 1) := by
   have hv : v = v.1 • ((1 : ℝ), (0 : ℝ)) + v.2 • ((0 : ℝ), (1 : ℝ)) := by
@@ -226,8 +191,6 @@ theorem apply_eq_basis_GTR (ℓ : ℝ × ℝ →L[ℝ] ℝ) (v : ℝ × ℝ) :
   conv_lhs => rw [hv]
   rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
 
-/-- **The quadrant lemma.** Near `0 ∈ ℝ × ℝ`, the closed quadrant `{0 ≤ x, 0 ≤ y}` is not the
-sublevel set `{g ≤ 0}` of a function `g` with `g 0 = 0` and a nonzero derivative at `0`. -/
 theorem not_eventually_quadrant_iff_GTR {g : ℝ × ℝ → ℝ} {ℓ : ℝ × ℝ →L[ℝ] ℝ}
     (hg : HasFDerivAt g ℓ 0) (hg0 : g 0 = 0) (hℓ : ℓ ≠ 0) :
     ¬ ∀ᶠ q in 𝓝 (0 : ℝ × ℝ), (g q ≤ 0 ↔ 0 ≤ q.1 ∧ 0 ≤ q.2) := by
@@ -300,5 +263,4 @@ theorem not_eventually_quadrant_iff_GTR {g : ℝ × ℝ → ℝ} {ℓ : ℝ × �
     linarith)
   norm_num at h
 
-end GC.GraphManifold.Assembly.FC39P0
-
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -92,7 +92,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-
 theorem exists_circle_arc_oscillation_sq_le_integral_fderiv_sq_of_lipschitz
     {f : ℂ → E} {K : ℝ≥0} (hf : LipschitzWith K f)
     {Ω : Set ℂ} (hΩ : MeasurableSet Ω) (c : ℂ)

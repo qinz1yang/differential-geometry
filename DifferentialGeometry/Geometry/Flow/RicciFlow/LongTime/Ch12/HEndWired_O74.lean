@@ -4,30 +4,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepWrap_O74
 
 set_option autoImplicit false
 
-/-! # CH12-O74 G2: `hEnd_wired_O74` = `hEnd_O74` with `hHPS01 := hps01_O62`, `Tr := (hHG03 H).some`,
-`hanchor := hanchor_O60 …` (copy of `hEnd_wired_S143` with the bounded window binder `hthickW'`).
-
-`hEnd_wired_O74 F H wstar a S Φ C hcan old Hold sold mold hHG03 hHG06 hMIN hold hNewLim hthickW'`
-:= `hEnd_O74 F H wstar a S Φ C hcan hHG06 hps01_O62 (hHG03 H).some hthickW'
-      (hanchor_O60 F H wstar old Hold sold mold hHG03 hHG06 hMIN hold hNewLim)`.
-
-Remaining explicit inputs: as `hEnd_wired_S143`, except `hthickW` (`thickW_shape_O40`, unsatisfiable for cusped `H`,
-S143 F1) is replaced by `hthickW'` (`[FROZEN] CH12-O74` `thickWB_shape_O74`: `InjOn q` premise, window `B(a + 1)`).
-Binder texts cut verbatim by `scratch/o74/gen_wired.py` from `HAnchor_O60.lean` / `StepWrap_O74.lean`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Bundle
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -36,7 +25,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem hEnd_wired_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (C : MetricConvergenceData Φ)
@@ -187,4 +176,4 @@ theorem hEnd_wired_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end CX3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

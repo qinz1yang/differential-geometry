@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainWitness
 import DifferentialGeometry.Geometry.Fibration.GenericLaterTransport
 
-/-!
-# GAF02 BASES: the marked patches of the chain, (MW) on them, threshold-5 membership
-
-Blueprint `master207B.tex`, CGP05 (B:4084), CGP07 (B:4176), CGP08 (B:4259: "For `p ∈ U_j` … the
-cumulative error puts `f_j(p)` inside `V_i⁰` with strict slack"), FC33 (B:2873: `U_j` = the
-original thresholds `5`, `5Δ` (with `η_{E'} = t < 5Δ`), `5·10⁵Δ`); external draft 59 §4, second and
-seventh steps (D59-5); review 66 §5.4 (D66-7).
-
-Indexed by ONE chain `C`. The marked patches live on the slot's native zero set
-`(C.slot st).zeroSet` (empty for an inactive slot), with the marker condition `v_i > .9R_i` ONLY
-(no exact GAF05 marker) and the retained coordinate of the actual block: the vector `u_i ∈ ℝ²` on
-circles, the ONE-dimensional axis coordinate `axisCoordCLM_BAS ∘ u_i` on edges and slims.
-
-* `Gaf02Chain.circlePatch_BAS j`, `Gaf02Chain.edgePatch_BAS j`, `Gaf02Chain.slimPatch_BAS j`
-  (`V_j⁰`, thresholds `5.5`, `5.5Δ`, `5.5·10⁵Δ`).
-* `gafStageDomain5_BAS st`: FC33's EXACT original threshold-5 domains `U_st`
-  (`gafStageDomain5_subset_plateau_BAS`: `U_st ⊆ B⁶_st`).
-* (MW) on the patches of the chain (inactive slot: vacuous): `Gaf02Chain.circlePatch_witness_BAS`,
-  `Gaf02Chain.edgePatch_witness_BAS`, `Gaf02Chain.slimPatch_witness_BAS`.
-* Threshold-5 membership with strict slack (consumer of PLAT, CORE's strict errors and the original
-  full markers): `Gaf02Chain.circle_mem_patch_of_domain5_BAS`, `edge_mem_patch_of_domain5_BAS`,
-  `slim_mem_patch_of_domain5_BAS`: for `p ∈ U_st` in chart `j`, `f_st(p) ∈ V_j⁰`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,8 +27,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- FC33's EXACT original threshold-5 domains `U_st` (circle `‖η_j‖ < 5`; edge `|η_j| < 5Δ` and
-`t < 5Δ`; slim `|η_j| < 5·10⁵Δ`, each on the chart's smooth domain). -/
 def gafStageDomain5_BAS (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) (st : Fin 3) : Set X :=
   ![{p | ∃ j : P.toLocalChartFamily.circle.finite_centres.toFinset,
@@ -63,7 +37,6 @@ def gafStageDomain5_BAS (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K
         |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 5 * (10 ^ 5 * Δ)}]
     st
 
-/-- `U_st ⊆ B⁶_st` (for `Δ ≥ 0`). -/
 theorem gafStageDomain5_subset_plateau_BAS (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V) (hΔ : 0 ≤ Δ) (st : Fin 3) :
     gafStageDomain5_BAS P st ⊆ gafStagePlateau_BAS P st := by
@@ -76,7 +49,6 @@ theorem gafStageDomain5_subset_plateau_BAS (P : LocalChartPackets X g hmetric ρ
   · obtain ⟨j, hj, hη⟩ := hp
     exact ⟨j, hj, by linarith⟩
 
-/-- `π_{Q₁} = id` (`Q₁ = H`). -/
 theorem gafStageQ_zero_starProjection_BAS (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b
     s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
@@ -93,27 +65,21 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The circle marked patch `V_j⁰ = {w ∈ Z₁ | v_j(w) > .9R_j, ‖u_j(w)‖ < 5.5R_j}` of the chain. -/
 def circlePatch_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch_BPRE (C.slot 0).zeroSet (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1
 
-/-- The edge marked patch `V_j⁰ = {w ∈ Z₂ | v_j(w) > .9R_j, |u_j(w)| < 5.5ΔR_j}` (axis coordinate). -/
 def edgePatch_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (j : P.edge.finite_centres.toFinset) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch_BPRE (C.slot 1).zeroSet (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily
     P.zero j)) (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ
 
-/-- The slim marked patch `V_j⁰ = {w ∈ Z₃ | v_j(w) > .9R_j, |u_j(w)| < 5.5·10⁵ΔR_j}` (axis
-coordinate). -/
 def slimPatch_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch_BPRE (C.slot 2).zeroSet (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily
     P.zero j)) (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)
 
-/-- **(MW) on the circle patches of the chain** (CGP05 with full marker; vacuous for an inactive
-slot). -/
 theorem circlePatch_witness_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     ∀ w ∈ C.circlePatch_BAS j, ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 0,
@@ -134,8 +100,6 @@ theorem circlePatch_witness_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     rw [hO] at hw
     exact absurd hw.1 (Set.notMem_empty w)
 
-/-- **(MW) on the edge patches of the chain** (CGP05 with full marker and enlarged carrier
-`t(q) ≤ 8Δ`; vacuous for an inactive slot). -/
 theorem edgePatch_witness_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     ∀ w ∈ C.edgePatch_BAS j, ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 1,
@@ -160,8 +124,6 @@ theorem edgePatch_witness_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     rw [hO] at hw
     exact absurd hw.1 (Set.notMem_empty w)
 
-/-- **(MW) on the slim patches of the chain** (CGP05 with full marker; vacuous for an inactive
-slot). -/
 theorem slimPatch_witness_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) :
     ∀ w ∈ C.slimPatch_BAS j, ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 2,
@@ -187,7 +149,6 @@ theorem slimPatch_witness_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     rw [hO] at hw
     exact absurd hw.1 (Set.notMem_empty w)
 
-/-- The stage error through `π_st`: `‖f_st(p) − π_st𝓔⁰(p)‖ < c_st ρ(p)`. -/
 theorem stageMap_error_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
     ‖C.stageMap_BAS st p - (gafStageQ P.toLocalChartFamily P.zero st).starProjection
         (cgpGlobalMap P.toLocalChartFamily P.zero p)‖ < c st * ρ p := by
@@ -200,7 +161,6 @@ theorem stageMap_error_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p
   rw [stageMap_BAS, ← map_sub]
   exact (Submodule.norm_starProjection_apply_le _ _).trans_lt herr
 
-/-- `c_st ≤ 1/512` at every stage (CHOICE). -/
 theorem c_le_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) : c st ≤ 1 / 512 := by
   obtain ⟨-, -, h0, -, -, -, -, h1, -, -, -, -, h2, -⟩ := C.numbers
   fin_cases st
@@ -208,7 +168,6 @@ theorem c_le_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) : c st ≤ 1
   · exact h1
   · exact h2
 
-/-- `0 < c_st` (from `(5/3)Ξ₁Σ₁ < c₁` and the increasing budgets). -/
 theorem c_pos_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) : 0 < c st := by
   obtain ⟨hnum, hv₁, -, -, -, -, hv₂, -, -, -, -, hv₃, -, -⟩ := C.numbers
   have hp : ∀ j, 0 < 5 / 3 * Ξ j * S j := fun j => by
@@ -226,9 +185,6 @@ theorem c_pos_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) : 0 < c st 
   · exact hc1
   · exact hc2
 
-/-- **Threshold-5 membership, circle stage**: a point `p` of FC33's `U₁` in chart `j`
-(`p ∈ B(c_j, 200ρ_j)`, `‖η_j(p)‖ < 5`) has `f₁(p) ∈ V_j⁰` (PLAT, the full original marker, CORE's
-strict error `c₁ ≤ 1/512`). -/
 theorem circle_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
@@ -259,8 +215,6 @@ theorem circle_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (by linarith only [hη]) herr.le (by linarith only [hs2])
     (by linarith only [hc]) (by linarith only [hc])
 
-/-- **Threshold-5 membership, edge stage**: a point `p` of FC33's `U₂` in chart `j`
-(`p ∈ B(c_j, 100Δρ_j)`, `|η_j(p)| < 5Δ`, `t(p) < 5Δ`) has `f₂(p) ∈ V_j⁰`. -/
 theorem edge_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη : |P.edge.coord j.1 p| < 5 * Δ) (ht : cgpHeight P.toLocalChartFamily p < 5 * Δ) :
@@ -312,8 +266,6 @@ theorem edge_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (by rw [Real.norm_eq_abs]; exact hη) herr.le (by linarith only [hs2])
     (by linarith only [hc]) (by linarith only [hc, hΔ])
 
-/-- **Threshold-5 membership, slim stage**: a point `p` of FC33's `U₃` in chart `j`
-(`p ∈ B(c_j, 10⁶Δρ_j)`, `|η_j(p)| < 5·10⁵Δ`) has `f₃(p) ∈ V_j⁰`. -/
 theorem slim_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) {p : X} (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 5 * (10 ^ 5 * Δ)) :

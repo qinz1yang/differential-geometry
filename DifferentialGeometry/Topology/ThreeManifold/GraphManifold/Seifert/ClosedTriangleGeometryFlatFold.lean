@@ -1,40 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryChart
-
-/-!
-# The fold of a flat closed triangle block
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§2.3, with review 27). Let `C` be charts of a closed triangle block (no port, three cones) with
-`orbChi = 0`, and `D` a fold datum on the flat triangle `C.closedEuclidShape` (cone `j` at hole
-`j`, the outer cone third). The model is `closedConnectionModel` (`E³` if `e = 0`, `Nil`
-otherwise) and the signed fibre step is `ℓ = 1` if `e = 0`, `ℓ = -c (v₁ × v₂)/e` otherwise, so the
-closing equation holds (`flatDatum`). The seam models of the three holes, read with the numbers of
-the datum, compose with the closed punctured chart `P` to the tube charts
-(`closedChart_seamFwd_one`, `closedChart_seamFwd_two`, `closedChart_outerFwd`).
-
-The fold `flatMap` is the tube chart of hole `1` composed with `tubeOne` on the disc about `v₁`,
-with `tubeOne ∘ S₃⁻¹` on its mirror, the tube charts of holes `2`, `0` composed with `tubeTwo`,
-`tubeThree` on the discs about `v₂`, `0`, and `P ∘ liftP`, `P ∘ liftM` on the main set and its
-mirror. In the good sectors the tube formulas equal the punctured formulas (`tubeOne_eq_liftP`,
-...), so the fold equals `P ∘ liftP` on the main set and `P ∘ liftM` on its mirror
-(`flatMap_of_main`, `flatMap_of_conjMain`); it is a local diffeomorphism on the open domain
-`flatDomain` (`isLocalDiffeomorphAt_flatMap`). The main set, its mirror and the four vertex discs
-are the open pieces of `flatBase`; the base lifts land in the domain of `P`
-(`liftP_mem_closedDomain`, `liftM_mem_closedDomain`).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace SeifertBlockCharts
 
@@ -603,4 +579,4 @@ end Map
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

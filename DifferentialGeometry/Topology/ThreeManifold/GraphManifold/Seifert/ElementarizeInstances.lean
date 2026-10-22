@@ -1,29 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-
-/-!
-# Concrete systems and trivial product refinements
-
-Product pieces retain their full external collars under the trivial piece refinement.
-The examples distinguish the general closed-base cut system from planar elementary pieces.
-A radial annulus fold gives an actual old self-seam on three circles, with two distinct ports.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 
@@ -90,7 +81,6 @@ theorem elementaryTrivialPieceRefinement_collar (m : Fin E.toTorus.externalCount
       E.toTorus.external.collar m p :=
   (elementaryTrivialPieceRefinement E).toProductRefinement.toElementaryPresentation_external_collar
     m hp
-
 
 theorem elementaryTrivialPieceRefinement_counts :
     (elementaryTrivialPresentation E).toTorus.components.count = E.toTorus.components.count ∧
@@ -178,14 +168,14 @@ def collar (j : Fin 2) (p : Torus × EuclideanHalfSpace 1) :
 def matching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus := torusInvFirst
 
 theorem fold_collar_outer (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    fold.{u} (collar 0 (t, halfPoint s hs)) =
+    fold.{u} (collar 0 (t, halfSpacePoint s hs)) =
       (t, AnnulusStraightening.cexp (-s / 10)) := by
   have hv := planarCollarMap_val.{u} (Or.inl rfl) (0 : Fin 2)
-    (p := (t.1, halfPoint s hs)) (by exact hs1)
-  change (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfPoint s hs)).val.down = _ at hv
+    (p := (t.1, halfSpacePoint s hs)) (by exact hs1)
+  change (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfSpacePoint s hs)).val.down = _ at hv
   simp only [halfPoint_val_zero] at hv
   have hr : 0 < (3 : ℝ) - s / 4 := by linarith
-  have hz : (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfPoint s hs)).val.down =
+  have hz : (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfSpacePoint s hs)).val.down =
       (3 - s / 4) • (t.1 : ℂ) := by
     simpa [planarCollarFormula, planarCenter, planarRadius, planarSign, planarTwist,
       sub_eq_add_neg, neg_div] using hv
@@ -200,14 +190,14 @@ theorem fold_collar_outer (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
   rw [he, AnnulusStraightening.cexp_add_int]
 
 theorem fold_collar_inner (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    fold.{u} (collar 1 (matching t, halfPoint s hs)) =
+    fold.{u} (collar 1 (matching t, halfSpacePoint s hs)) =
       (t, AnnulusStraightening.cexp (s / 10)) := by
   have hv := planarCollarMap_val.{u} (Or.inl rfl) (1 : Fin 2)
-    (p := (t.1⁻¹, halfPoint s hs)) (by exact hs1)
-  change (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfPoint s hs)).val.down = _ at hv
+    (p := (t.1⁻¹, halfSpacePoint s hs)) (by exact hs1)
+  change (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfSpacePoint s hs)).val.down = _ at hv
   simp only [halfPoint_val_zero] at hv
   have hr : 0 < (1 / 2 : ℝ) + s / 4 := by linarith
-  have hz : (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfPoint s hs)).val.down =
+  have hz : (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfSpacePoint s hs)).val.down =
       (1 / 2 + s / 4) • (t.1 : ℂ) := by
     simp only [planarCollarFormula, planarCenter_two, Complex.ofReal_zero, zero_add,
       planarRadius, planarSign, planarTwist, Fin.val_one, one_ne_zero, ↓reduceIte,
@@ -223,12 +213,12 @@ theorem fold_collar_inner (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
   ring
 
 theorem seam_negative (t : Torus) {s : ℝ} (hs : s ≤ 0) (hs1 : -1 < s) :
-    seamMap (t, s) = fold.{u} (collar 0 (t, halfPoint (-s) (neg_nonneg.mpr hs))) := by
+    seamMap (t, s) = fold.{u} (collar 0 (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) := by
   rw [fold_collar_outer t (neg_nonneg.mpr hs) (by linarith)]
   simp [seamMap]
 
 theorem seam_positive (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    seamMap (t, s) = fold.{u} (collar 1 (matching t, halfPoint s hs)) := by
+    seamMap (t, s) = fold.{u} (collar 1 (matching t, halfSpacePoint s hs)) := by
   rw [fold_collar_inner t hs hs1]
   rfl
 
@@ -491,12 +481,12 @@ theorem actualFold_mfderiv_bijective (q : planarSet 2 × Circle) :
     (by simp)).bijective.comp (fold_mfderiv_bijective q)
 
 theorem actualSeam_neg (t : Torus) {s : ℝ} (hs : s ≤ 0) (hs1 : -1 < s) :
-    actualSeam (t, s) = actualFold (collar.{0} 0 (t, halfPoint (-s) (neg_nonneg.mpr hs))) := by
+    actualSeam (t, s) = actualFold (collar.{0} 0 (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) := by
   rw [actualSeam_apply]
   exact congrArg targetCopy.equiv (seam_negative t hs hs1)
 
 theorem actualSeam_pos (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    actualSeam (t, s) = actualFold (collar.{0} 1 (matching t, halfPoint s hs)) := by
+    actualSeam (t, s) = actualFold (collar.{0} 1 (matching t, halfSpacePoint s hs)) := by
   rw [actualSeam_apply]
   exact congrArg targetCopy.equiv (seam_positive t hs hs1)
 
@@ -586,13 +576,13 @@ theorem acceptanceSelfSeam_seam (c : Fin 1) :
 theorem acceptanceSelfSeam_negative (c : Fin 1) (t : Torus) {s : ℝ}
     (hs : s ≤ 0) (hs1 : -1 < s) :
     acceptanceSelfSeam.toTorus.seam c (t, s) = ElementarizeSelfSeam.actualFold
-      (ElementarizeSelfSeam.collar 0 (t, halfPoint (-s) (neg_nonneg.mpr hs))) :=
+      (ElementarizeSelfSeam.collar 0 (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) :=
   ElementarizeSelfSeam.actualSeam_neg t hs hs1
 
 theorem acceptanceSelfSeam_positive (c : Fin 1) (t : Torus) {s : ℝ}
     (hs : 0 ≤ s) (hs1 : s < 1) :
     acceptanceSelfSeam.toTorus.seam c (t, s) = ElementarizeSelfSeam.actualFold
-      (ElementarizeSelfSeam.collar 1 (torusInvFirst t, halfPoint s hs)) :=
+      (ElementarizeSelfSeam.collar 1 (torusInvFirst t, halfSpacePoint s hs)) :=
   ElementarizeSelfSeam.actualSeam_pos t hs hs1
 
 theorem acceptanceSelfSeam_zero_fibre (c : Fin 1) (t : Torus) :
@@ -802,4 +792,4 @@ theorem acceptanceClosedBase_noProductCertificate :
   change (0 : ℕ) ∈ ({1, 2, 3} : Finset ℕ) at hk
   norm_num at hk
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

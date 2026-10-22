@@ -71,7 +71,6 @@ def withDivisor
   covering_scale_le_volume_radius := hcap
   realizes := s.realizes
 
-
 theorem exists_admissible_divisor
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (s : MetricCompactSeed (I := I) X) (c : Real) :
@@ -531,7 +530,6 @@ def subseq
   normalRadius := inp.normalRadius.subseq f
 
 end MetricCompactnessAssumptions
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

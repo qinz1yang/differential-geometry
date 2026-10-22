@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphProximity
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRescaledCoverage
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 private theorem isProperMap_relativeSubsetInclusion
@@ -166,4 +165,4 @@ theorem exists_uniform_large_cloud_buffered_graph_manifold_with_coverage
     (by positivity) (le_refl _) hδ hδε hgraph hheight hsheet
   simpa only [div_eq_mul_inv] using hcloud x hx
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

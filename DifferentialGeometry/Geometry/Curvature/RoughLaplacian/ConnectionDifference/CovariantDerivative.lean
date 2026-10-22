@@ -5,13 +5,13 @@ import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Covar
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
+
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -22,7 +22,7 @@ namespace Curvature
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.TensorMultilinear
 open DifferentialGeometry.TensorRSNabla
@@ -263,7 +263,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
   apply ContinuousMultilinearMap.ext
   intro YZ
   change (connectionDifferencePairing (I := I) g g x om) YZ = 0
-  rw [connectionDifferencePairing_apply, PDE.DeTurck.connectionDifference_self]
+  rw [connectionDifferencePairing_apply, RicciFlow.DeTurck.connectionDifference_self]
   change om (0 : Fin 1 → TangentSpace I x) = 0
   exact ContinuousMultilinearMap.map_zero om
 

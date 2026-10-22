@@ -1,18 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutFactorMaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSideCapping
 
-/-!
-The original plug cut supplies the actual factor inclusions and the original reindexed ports.
-Their positive fold and exclusive port ownership feed the same final two-port quotient.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 open SplitTube
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
@@ -177,4 +172,4 @@ theorem plugCutFactor_port_exclusive (i k : Fin 2) (hik : i ≠ k) (t : Torus) :
     (E.fibrePlugCutPortEquiv h hc hn i) k t).mp hm
   exact hik ((E.fibrePlugCutPortEquiv h hc hn).injective hi)
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

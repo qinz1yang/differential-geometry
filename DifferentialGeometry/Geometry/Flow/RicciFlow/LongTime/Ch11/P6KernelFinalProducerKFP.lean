@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelFinalR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyAnchorFinalKFP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCFinalBodyTruncKFP
 
-/-!
-# final kernel body producer（exp / coarse / dec，无槽；O-CH11-KFPROD G5，`_KFP`）
-
-KERNB-A6 `notKBodyT_producer_noJ10_{exp,coarse,dec}_A6K` 的 final 对应：陈述 = G2 rings 陈述删去两槽
-`hanchor0` / `hbcadC`，在 `hderF` 后加 selection 常数约束 `hCtt : Ctime ≤ Ctime′`（R33；顶层由
-`fine_Ctime_le_p6Ctime_A6K` 付）。body 字段 = FCOND `FinalBodyCT_P6FC` 逐字（R21 条件形 `hdistC`）。
-证明：anchor ⇐ G4b `hanchor0_body_final_KFP`（G9SHIFT final G9″ guarded，FRESH → body `hvolK`，∀n 平移）；
-slice ⇐ G3 `hbcadC_final_of_guarded2T_KFP`（HARNACK guarded2 截断孪生，`hdistQC` ⇐ body `hdistC`，
-`hslabK` / `hderF` 常数单调到 `Ctime′`）；rings ⇐ G2。
-PROVISIONAL[`hCtt`；(B) 行 `hclock hsmall hhalf ha₀ hRa hRQ`]。
-生成：`build-logs/scratch/O-CH11-KFPROD/gen/gen5.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,11 +11,11 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -36,12 +23,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (epsW_CXOU2 p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
 
 namespace ObservedHistory
 
-/-- 陈述（exp）：G2 rings 陈述删 `hanchor0` / `hbcadC` 两槽、`hderF` 后加 `hCtt`。 -/
 def FinalProdBodyExp_KFP (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
@@ -273,7 +259,7 @@ def FinalProdBodyExp_KFP (ε C : ℝ) : Prop :=
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hRa : ∀ n, 1 ≤ (aSeed n : ℝ)) →
@@ -281,7 +267,6 @@ def FinalProdBodyExp_KFP (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-/-- 陈述（dec）：同 exp。 -/
 def FinalProdDecBodyT_KFP {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} : Prop :=
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
@@ -513,7 +498,7 @@ def FinalProdDecBodyT_KFP {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ�
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hRa : ∀ n, 1 ≤ (aSeed n : ℝ)) →
@@ -521,11 +506,6 @@ def FinalProdDecBodyT_KFP {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ�
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-/-- **final kernel body producer（exp，`_KFP`，PROVISIONAL[selection 常数 `hCtt`；(B) 行
-`hclock hsmall hhalf ha₀ hRa hRQ`]）**：final kernel body（FCOND `FinalBodyCT_P6FC` 字段逐字）+ `hCtt` + 六行
-⇒ False，无槽：anchor ⇐ G4b `hanchor0_body_final_KFP`，
-slice ⇐ G3 `hbcadC_final_of_guarded2T_KFP`，
-rings ⇐ G2 `hcloseF_rings_noJ10_exp_KFP`。 -/
 theorem finalBody_producer_noJ10_exp_KFP :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -573,8 +553,6 @@ theorem finalBody_producer_noJ10_exp_KFP :
     (fun hκ' hρV' hroom' hdistσ' hκR' _ hκRF' _ => hbcadC hκ' hρV' hroom' hdistσ' hκR' hκRF')
     hclock hsmall hhalf ha₀ hRa hRQ hsel
 
-/-- **coarse（`_KFP`）**：`epsW_CXOU2`、`C = p6CoarseC ε`，
-`Body_0` 由 `ancientWitness_decoupled_P6P` 付。 -/
 theorem finalBody_producer_coarse_KFP :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -586,7 +564,6 @@ theorem finalBody_producer_coarse_KFP :
   exact @finalBody_producer_noJ10_exp_KFP.{u} epsW_CXOU2.{u} ε hε h11 hεW hεX hεN hεcone _ hC
     (hdec ε hε hεW)
 
-/-- **final kernel body producer（dec，`_KFP`，PROVISIONAL 同 exp）**：rings ⇐ G2 dec。 -/
 theorem finalBody_producer_noJ10_dec_KFP {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
@@ -635,12 +612,6 @@ theorem finalBody_producer_noJ10_dec_KFP {η₁ : ℝ}
     (fun hκ' hρV' hroom' hdistσ' hκR' _ hκRF' _ => hbcadC hκ' hρV' hroom' hdistσ' hκR' hκRF')
     hclock hsmall hhalf ha₀ hRa hRQ hsel
 
-/-- consumer（接线见证）。 -/
-example := @finalBody_producer_coarse_KFP.{u}
-
-/-- consumer（接线见证）。 -/
-example := @finalBody_producer_noJ10_dec_KFP.{u}
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

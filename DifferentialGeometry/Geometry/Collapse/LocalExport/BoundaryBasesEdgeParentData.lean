@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3b: the open edge parent set `U` (partial) and the slim
-embedding
-
-* `edge_final_loc5_BBP`: the threshold-`5Δ` variant of the edge whole-preimage localization
-  (`T ≤ 5Δ`, `f₁(p)` in the piece of chart `j` give `t < 6Δ`: `z_{E'} ≥ .67` on the high branch);
-* `edgeParentSet_BBP` (`U = f₁⁻¹(O₁) ∩ {T < 5Δ}`): `isOpen_edgeParentSet_BBP`,
-  `baseSource_one_eq_edgeParent_BBP` (`X₂ = U ∩ {T ≤ 4Δ}`), `edgeParent_rank_BBP` (`rank df₁ = 1` on
-  `U`): the arguments `hU hcut hrk` of `exists_edgeParent_of_core_BAUGD`. The remaining argument
-  `hsub : U ⊆ f₁⁻¹(B₁)` needs every fibre point over `U` to meet `{T ≤ 4Δ}` (group G4);
-* `later_isEmbedding_two_BBP`: the embedding clause at the last stage (`Θ₂ = id`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +32,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- Low height numbers at threshold `5Δ`: `F − c₂r < A ≤ 5Δs`, `s < (1 + c₀)r` give `F < 6Δr`. -/
 theorem edge_height_low5_numbers_BBP {Δ r F A s c₀ c₂ : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (hA : F - c₂ * r < A) (hAs : A ≤ 5 * Δ * s)
     (hs : s < (1 + c₀) * r) : F < 6 * Δ * r := by
@@ -57,8 +43,6 @@ theorem edge_height_low5_numbers_BBP {Δ r F A s c₀ c₂ : ℝ} (hΔ : 1 ≤ �
   have h5 : Δ * (c₀ * r) ≤ Δ * (1 / 512 * r) := mul_le_mul_of_nonneg_left h2 (by linarith)
   nlinarith
 
-/-- High height numbers at threshold `5Δ`: `z ≥ .67`, `F > 8Δr`, `zF − c₂r < A ≤ 5Δs`,
-`s < (1 + c₀)r` are contradictory. -/
 theorem edge_height_high5_numbers_BBP {Δ r F A s c₀ c₂ z : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (hz : 67 / 100 ≤ z)
     (hF : 8 * Δ * r < F) (hA : z * F - c₂ * r < A) (hAs : A ≤ 5 * Δ * s)
@@ -81,8 +65,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The height part of (ELoc) at threshold `5Δ`**: `ζ_j > .897`, `|η_j| < 8Δ` and `T ≤ 5Δ` give
-`t < 6Δ`. -/
 theorem edge_height_loc5_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (hζ : 897 / 1000 < S.edgeCutoffW_BAUGP2 j q.val)
@@ -157,8 +139,6 @@ theorem edge_height_loc5_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
       hP8 (by linarith only [hA]) hAs hsρ
 
 include C in
-/-- **Edge: localization of the whole preimage at threshold `5Δ`**: `f₁(p)` in the piece of chart
-`j` and `T(p) ≤ 5Δ` put `p` in the chart domain with `|η_j| < 4.01Δ` and `t < 6Δ`. -/
 theorem edge_final_loc5_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 1 p ∈ ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j)
       (S.rho j.1) Δ) (hT : C.toChain.heightRatio p ≤ 5 * Δ) :
@@ -209,18 +189,15 @@ theorem edge_final_loc5_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
     linarith only [hh]
   exact ⟨q, rfl, hd, ha, C.edge_height_loc5_BBP j hd hη8 hζ97 hT⟩
 
-/-- **The open edge parent set** `U = f₁⁻¹(O₁) ∩ {T < 5Δ}`. -/
 def edgeParentSet_BBP : Set W.Carrier :=
   {p | C.toChain.stageMap 1 p ∈ S.ratioSet_BBP 1 ∧ C.toChain.heightRatio p < 5 * Δ}
 
 include C in
-/-- `U` is open. -/
 theorem isOpen_edgeParentSet_BBP : IsOpen C.edgeParentSet_BBP :=
   ((S.isOpen_ratioSet_BBP 1).preimage (C.continuous_stageMap_V2_BAUGD 1)).inter
     (isOpen_lt C.continuous_heightRatio_BAUGD continuous_const)
 
 include C in
-/-- **`X₂ = U ∩ {T ≤ 4Δ}`** (the `hcut` argument of `exists_edgeParent_of_core_BAUGD`). -/
 theorem baseSource_one_eq_edgeParent_BBP : C.baseSource_BBP 1 =
     C.edgeParentSet_BBP ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} := by
   obtain ⟨-, hΔ, -⟩ := C.std
@@ -232,8 +209,6 @@ theorem baseSource_one_eq_edgeParent_BBP : C.baseSource_BBP 1 =
     exact ⟨hp, fun _ => hT⟩
 
 include C in
-/-- **`rank df₁ = 1` on `U`** (the `hrk` argument; G1c/G2 on the plateau, localization at
-threshold `5Δ`). -/
 theorem edgeParent_rank_BBP (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) {p : W.Carrier}
     (hp : p ∈ C.edgeParentSet_BBP) : C.toChain.stageRank_BIFc 1 p = 1 := by
   obtain ⟨-, hΔ, -⟩ := C.std
@@ -242,7 +217,6 @@ theorem edgeParent_rank_BBP (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) {
   exact C.stage_rank_eq_edge_BBP hσ hb j hd (by linarith only [hη, hΔ]) ht
 
 include C in
-/-- **The embedding clause at the last stage**: `Θ₂ = id`. -/
 theorem later_isEmbedding_two_BBP :
     IsEmbedding (fun x : C.toChain.nativeStageMap_BIFc 2 '' C.baseSource_BBP 2 =>
       C.toChain.laterV2_BAUGD 2 x) :=

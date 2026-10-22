@@ -4,7 +4,7 @@ import DifferentialGeometry.Tensor.Coordinates.Field
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn
 open Bundle Filter Set
@@ -248,4 +248,4 @@ theorem spatial_curvature_jets_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (fun n y hy => funext fun slots => chartNablaRm_eq_iterCovComp (S n) (τ n) p hW hWt a y hy slots)
     (fun y hy => funext fun slots => chartNablaRm_eq_iterCovComp S₀ t₀ p hW hWt a y hy slots)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

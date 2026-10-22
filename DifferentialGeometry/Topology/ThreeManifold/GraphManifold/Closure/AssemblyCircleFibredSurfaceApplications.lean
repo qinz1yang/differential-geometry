@@ -1,32 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleFibredSurface
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 
-/-!
-# Consumer of B2-param: torus seams of circle-fibred regular faces
-
-`exists_torusSeam_of_circle_fibred_level`: a compact oriented surface fibred over the circle with
-connected fibres, smoothly embedded in a regular interior level, gets a B2 torus seam whose zero
-section is the embedding composed with the B2-param torus parametrization (the "three producers of
-parametrizations" route of the design, §3 B2-interior).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **B2 torus seam of a circle-fibred regular face.** A compact oriented surface fibred over the
-circle with connected fibres, smoothly embedded in a regular level of `f` inside the interior, gets
-a torus seam: B2-param gives the torus parametrization `e` (projection = first factor), and the
-signed collar of the embedded surface (`exists_signedCollar_of_isolated_level`, isolation from
-`exists_isolating_open_of_regular_level`) is reparametrized by `e`. -/
 theorem exists_torusSeam_of_circle_fibred_level (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -72,4 +58,4 @@ theorem exists_torusSeam_of_circle_fibred_level (W : CompactCarrier.{u})
     exact ⟨mem_univ _, hq.1, hq.2⟩
   exact hval (R q) hq'
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

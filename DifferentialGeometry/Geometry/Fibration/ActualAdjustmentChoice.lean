@@ -4,36 +4,11 @@ import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
 import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 
-/-!
-# GAF01 on the actual constants: one choice for the three adjustments
-
-Blueprint `master207B.tex`, GAF01 (`prop:fibration-actual-adjustment-choices`, B:5704–5795),
-bound to the ACTUAL early constants of the closed-carrier construction:
-
-* `gafMultiplicity` `N = ⌊fc07ActiveBound⌋₊` (FC07's pointwise count of active supports, which
-  bounds every active-tag count of `𝓔⁰`, `cgp_active_tags_ncard_le_fc07`), the profile bound
-  `P = cgpProfileBound` (CGP02's `P₀`), `gafCutoffConstant` `b_cut = 10⁴ (N+1)² P⁴`, `gafKappa`
-  `κ = 1/(1000 (N+1) P²)`, `gafDerivativeBound` `L₀ = 1000 (N+2) P₀²` (CGP02's literal constant,
-  `cgp02_row`);
-* the smoothing moduli `Ξ_j` of CFS15 (`cfs15_modulus_row` at the stage dimension `k_j = 2, 1, 1`,
-  jet order `K` and the CFS07 ratio `B = 5/3`), with their thresholds `θ_j` and CFS15's full
-  conclusion; they are chosen first (they depend only on `k_j`, `K`, `B`).
-
-`gaf01_row`: such moduli exist, and then for every `c_adjust > 0` and all positive graph moduli
-`C_j` (`Ω = max{1, C_j}`) one choice `c_j, Γ_j, Σ_j, e_j` in the retained order with (JA), (JB),
-`Γ_j` below CFS15's threshold, CFS31's (MB) order constraints (`c₂ ≤ t₃`, `c₁ ≤ t₂`,
-`c_j ≤ 4κ/5`, `c_j ≤ 1/512`), CFS20's three strict budgets with `b = b_cut`, `L = L₀`, `μ = 1/2`,
-and CGP07's (OS) and (SN) bounds at every stage.
-The ACTUAL cloud clause of GAF01 (the producers TCP05/06, EGP06/07, SGP04–06 deliver clouds with
-rough error `e_j` and normal error `≤ e_j < Γ_j`) is not part of this theorem. Strengthenings: any
-positive `C_j` (the TCP05 / EGP06 / SGP04 moduli are particular values) and any jet order `K`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Metric Filter DifferentialGeometry.Analysis GC.MetricGeometry
+open Set Metric Filter DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open scoped BigOperators NNReal ContDiff Manifold Topology
 
@@ -41,19 +16,14 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 section Constants
 
-/-- The stage dimensions `k_j = 2, 1, 1` (circle, edge and slim stages). -/
 def gafStageDim : Fin 3 → ℕ := ![2, 1, 1]
 
-/-- GAF01's early multiplicity `N = ⌊fc07ActiveBound⌋₊`. -/
 def gafMultiplicity : ℕ := ⌊fc07ActiveBound⌋₊
 
-/-- GAF01's cutoff constant `b_cut = 10⁴ (N+1)² P⁴` (CFS31's derivative constant). -/
 def gafCutoffConstant : ℝ := 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
 
-/-- GAF01's `κ = 1/(1000 (N+1) P²)`. -/
 def gafKappa : ℝ := 1 / (1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2)
 
-/-- CGP02's early derivative constant `L₀ = 1000 (N+2) P₀²` of the actual `𝓔⁰`. -/
 def gafDerivativeBound : ℝ := 1000 * (fc07ActiveBound + 2) * cgpProfileBound ^ 2
 
 theorem one_le_fc07ActiveBound : 1 ≤ fc07ActiveBound := by
@@ -87,12 +57,6 @@ section Choice
 
 theorem gaf_cfs15_ratio : (1 : ℝ) ≤ 5 / 3 := by norm_num
 
-/-- **GAF01** (`prop:fibration-actual-adjustment-choices`) on the actual constants. First the
-smoothing moduli `Ξ_j` of CFS15 at the stage dimensions `k_j = 2, 1, 1` (thresholds `θ_j`, CFS15's
-full conclusion below `θ_j`); then for every `c_adjust > 0` and positive graph moduli `C_j` one
-choice in the retained order `c₃ ; Γ₃, Σ₃, e₃ ; c₂ ; … ; c₁ ; …` with (JA), (JB), `Γ_j < θ_j`,
-CFS31's (MB) order constraints, CFS20's budgets with `b_cut`, `L₀`, `μ = 1/2`, and CGP07's (OS) and
-(SN) at every stage. -/
 theorem gaf01_row (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧

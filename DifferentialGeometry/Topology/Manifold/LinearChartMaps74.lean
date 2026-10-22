@@ -1,25 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# Maps into a subset in chart form: smoothness and submersion from the ambient map
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN2), G30 (kernel), supplement to `LinearChartSubmanifold` (G11).
-A subset `W ⊆ H` of a normed space in chart form (linear charts `κ`) carries the chart structure
-`linearChartedSpace_R74`; here the charts are only used through the property
-
-  `hlin : ∀ y, ∃ κ : H →L[ℝ] E, ∀ y' ∈ (chartAt E y).source, chartAt E y y' = κ y'`
-
-which holds for `linearChartedSpace_R74` (`linearChartedSpace_R74_chartAt_apply`).
-
-* `contMDiff_into_linear_R74`: a continuous map `f : N → W` whose composite with the inclusion
-  `W → H` is smooth is smooth into `W` (the coordinate expression is `κ ∘ ι ∘ f`, linear after a
-  smooth map);
-* `surjective_mfderiv_of_val_ne_zero_R74`: if `W` is one-dimensional and the differential of
-  `ι ∘ f` at `x` is nonzero, the differential of `f` at `x` is surjective (`dι ∘ df ≠ 0` forces
-  `df ≠ 0`, and a nonzero linear map into a line is onto).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +13,6 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- The charts of `linearChartedSpace_R74` are linear: `chartAt y` is `κ ∘ val` on its source. -/
 theorem linearChartedSpace_R74_chartAt_apply {ι : Type*} (W : Set H) (κ : ι → H →L[ℝ] E)
     (φ : ι → E → H) (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i))
     (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
@@ -43,7 +23,6 @@ theorem linearChartedSpace_R74_chartAt_apply {ι : Type*} (W : Set H) (κ : ι �
     chartAt E y y' = κ (linearChartIdx_R74 W O hcov y) (y' : H) :=
   rfl
 
-/-- The charts of `linearChartedSpace_R74` are linear (the hypothesis form `hlin`). -/
 theorem linearChartedSpace_R74_hlin {ι : Type*} (W : Set H) (κ : ι → H →L[ℝ] E)
     (φ : ι → E → H) (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i))
     (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
@@ -56,8 +35,6 @@ theorem linearChartedSpace_R74_hlin {ι : Type*} (W : Set H) (κ : ι → H →L
 
 variable {W : Set H} [ChartedSpace E W]
 
-/-- **Smoothness into a subset in chart form**: a continuous map whose composite with the
-inclusion is smooth is smooth. -/
 theorem contMDiff_into_linear_R74
     (hlin : ∀ y : W, ∃ κ : H →L[ℝ] E, ∀ y' ∈ (chartAt E y).source, chartAt E y y' = κ (y' : H))
     {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
@@ -77,8 +54,6 @@ theorem contMDiff_into_linear_R74
     exact hκ (f z) hz
   exact (κ.contDiff.contMDiff.contMDiffAt.comp x (hf x)).congr_of_eventuallyEq hev
 
-/-- **Submersion from the ambient differential** (one-dimensional `W`): if the differential of
-`ι ∘ f` at `x` is nonzero, the differential of `f` at `x` is surjective. -/
 theorem surjective_mfderiv_of_val_ne_zero_R74
     (hval : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, H) ∞ (Subtype.val : W → H)) (hE : Module.finrank ℝ E = 1)
     {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
@@ -112,8 +87,6 @@ variable {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [Topologic
   {I : ModelWithCorners ℝ EN HN} {Mf : Type*} [TopologicalSpace Mf] [ChartedSpace HN Mf]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The differential of a map composed with the inclusion of an open set is the differential of
-the map (the inclusion has the identity as differential). -/
 theorem mfderiv_comp_subtype_val_R74 (U : TopologicalSpace.Opens Mf) {f : Mf → V} {g : U → V}
     (hg : ∀ z : U, g z = f z) (x : U) (hf : MDifferentiableAt I 𝓘(ℝ, V) f (x : Mf)) :
     mfderiv I 𝓘(ℝ, V) g x = mfderiv I 𝓘(ℝ, V) f (x : Mf) := by
@@ -127,9 +100,6 @@ variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topologic
   {J : ModelWithCorners ℝ EX HX} {Xs : Type*} [TopologicalSpace Xs] [ChartedSpace HX Xs]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Nontrivial F]
 
-/-- **A zero ambient differential kills a surjective chart coordinate**: if `π` has zero
-differential at `ψ p` and `ψ` is differentiable at `p`, then `q ↦ κ (π (ψ q))` has a
-non-surjective differential at `p` for every continuous linear `κ` into a nontrivial space. -/
 theorem not_surjective_mfderiv_of_zero_R74 {ψ : Xs → Mf} {pr : Mf → V} (κ : V →L[ℝ] F)
     (p : Xs) {f : Xs → F} (hf : ∀ q, f q = κ (pr (ψ q))) (hψ : MDifferentiableAt J I ψ p)
     (hπ : MDifferentiableAt I 𝓘(ℝ, V) pr (ψ p))

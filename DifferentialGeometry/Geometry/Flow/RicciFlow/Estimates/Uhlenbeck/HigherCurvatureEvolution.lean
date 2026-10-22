@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -737,4 +737,4 @@ theorem abs_multiReactionDown_le_contractionBoundConstant
     (b k) hbound hlevel
   exact mul_le_mul_of_nonneg_left hpair (by norm_num)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanLocalLimit_O23
 
-/-!
-# CH12-O67, group 1: K-can backward limit at the final slab end (second blow-up)
-
-`exists_local_backward_limit_at_final_slab_end_of_{trace_chains,eventual_traces}_kcan_O67` are the O3
-theorems of `MicroGlueTracedLocal` (l.325, l.557) with the local volume test `(σ, hσlim, hloc)`
-replaced by `hvw`: a volume lower bound at the K-can scale `R(w)` only at points `w` of the
-component of `x i` with `R(w) > Kv·Q_i` (the second blow-up points have `R(w)/Q_i → ∞`).
-The second blow-up limit is `exists_nonnegative_local_flow_with_comparison_kcan_O23` (centre form
-`hvx` at `y m`).  Proofs otherwise verbatim.
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,12 +8,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -283,7 +271,6 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-
 theorem exists_local_backward_limit_at_final_slab_end_of_eventual_traces_kcan_O67
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -413,5 +400,4 @@ theorem exists_local_backward_limit_at_final_slab_end_of_eventual_traces_kcan_O6
     hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1) hD
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,39 +3,19 @@ import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# Chapter-14 assembly, bridge B1-relative: regular sublevels of a carrier as pieces
-
-Let `W` be a carrier (either model kind) and `f : W → ℝ` smooth with regular level `{f = c}` inside
-the interior of `W`. The sublevel `{f ≤ c}` carries slice charts for both kinds at once: at level
-points and at interior points the ambient-model producers `exists_sliceChart_of_zero` /
-`exists_sliceChart_of_pos` (`RegularLevel/HalfSpaceSliceCharts.lean:143, 191`) apply to any model,
-and only at physical boundary points (kind `withBoundary`) the restricted ambient chart
-(`:260`) is used. The generic slice manifold (`RegularLevel/HalfSpaceSlice.lean:300`) then gives an
-`𝓡∂ 3` structure with boundary `(∂W ∩ {f ≤ c}) ∪ {f = c}` and a smooth inclusion with bijective
-differential. The sublevel is compact and locally connected, so its connected components are
-finitely many open pieces; each is a `PieceEmbedding`.
-
-* `carrierSublevelChartedSpace`, `carrierSublevel_isBoundaryPoint_iff`: the sublevel structure;
-* `carrierSublevelPiece`: the piece of one connected component;
-* `exists_pieces_of_regular_sublevel`: B1-relative, the frozen statement of the assembly design
-  (`docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`, §4 row §2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Manifold
 open DifferentialGeometry.Manifold.RegularLevel
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The model half-space `ℍ³` is locally connected. -/
 theorem locallyConnectedSpace_euclideanHalfSpace_three :
     LocallyConnectedSpace (EuclideanHalfSpace 3) := by
   have : LocallyPathConnectedSpace (range (𝓡∂ 3)) :=
@@ -46,8 +26,6 @@ section Sublevel
 
 variable (W : CompactCarrier.{u})
 
-/-- At a physical boundary point, a restricted chart of the carrier, written as an `ℍ³ × ℝ⁰`
-slice chart of height `0`. Only kind `withBoundary` has such points. -/
 theorem exists_boundary_sliceChart_carrier (x : W.Carrier) (hb : W.model.IsBoundaryPoint x)
     {U : Set W.Carrier} (hU : IsOpen U) (hxU : x ∈ U) :
     ∃ Φ : PartialDiffeomorph W.model ((𝓡∂ 3).prod 𝓘(ℝ, Fin 0 → ℝ)) W.Carrier
@@ -66,7 +44,6 @@ theorem exists_boundary_sliceChart_carrier (x : W.Carrier) (hb : W.model.IsBound
 
 variable (f : W.Carrier → ℝ) (c : ℝ)
 
-/-- Slice charts of the sublevel `{f ≤ c}` of a carrier, both kinds. -/
 theorem carrierSublevel_sliceCharts (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
     (hint : ∀ x, f x = c → x ∈ W.interior) :
@@ -119,7 +96,6 @@ variable (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
   (hreg : ∀ x, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
   (hint : ∀ x, f x = c → x ∈ W.interior)
 
-/-- The `𝓡∂ 3` structure on the sublevel `{f ≤ c}` of a carrier. -/
 @[reducible]
 def carrierSublevelChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) {x : W.Carrier // f x ≤ c} :=
@@ -161,7 +137,6 @@ theorem locallyConnectedSpace_carrierSublevel :
   exact ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 3) _
 
 include hf hreg hint in
-/-- The connected component `i` of the sublevel, as an open subset. -/
 def carrierSublevelComponent (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) :
     TopologicalSpace.Opens {x : W.Carrier // f x ≤ c} := by
   have := locallyConnectedSpace_carrierSublevel W f c hf hreg hint
@@ -174,7 +149,6 @@ theorem coe_carrierSublevelComponent (i : ConnectedComponents {x : W.Carrier // 
   rfl
 
 include hf hreg hint in
-/-- The piece of the connected component `i` of a regular sublevel. -/
 def carrierSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) :
     PieceEmbedding W :=
   letI := carrierSublevelChartedSpace W f c hf hreg hint
@@ -237,11 +211,6 @@ theorem carrierSublevelPiece_isBoundaryPoint_iff
 
 end Sublevel
 
-/-- **B1-relative (regular domain, global defining function).** Kernel:
-`RegularLevel/BoundarySublevel.lean:153` (kind `withBoundary`) and `RegularLevel/Sublevel.lean:212–256`
-(kind `closed`, after the linear rechart to `MorseModel 3`). The sublevel may be empty or
-disconnected; the output is its finite family of connected components, each a `PieceEmbedding`,
-with the boundary formula `∂P = (∂W ∩ P) ∪ {f = c}`. -/
 theorem exists_pieces_of_regular_sublevel (W : CompactCarrier.{u}) (f : W.Carrier → ℝ) (c : ℝ)
     (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -271,4 +240,4 @@ theorem exists_pieces_of_regular_sublevel (W : CompactCarrier.{u}) (f : W.Carrie
   · intro k q
     exact carrierSublevelPiece_isBoundaryPoint_iff (i := e.symm k) (q := q)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

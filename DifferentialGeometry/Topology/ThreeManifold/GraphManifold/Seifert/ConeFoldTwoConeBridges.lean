@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
 
-/-!
-# The bridges of the two-cone shapes `(p₁, p₂, ⊤)`
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §2 and §4, and
-erratum 4). For a shape with a second cone at `v₂ = i sin θ₂/4` (`θ₂ > 0`) the wall bridges at the
-walls through `v₂` use the virtual height `η₂ = coneHeight v₂`:
-* wall 0: `bridgeZeroC = outerBridge K (3/2) y η₂ w₀ q₀` with the `σ₀`-odd wall function
-  `w₀ = -Im ω₂` (`ω₂ = coneDisc v₂ z`) and the factorization `η₂ - y = w₀² q₀`
-  (`etaTwoC_sub_im`, from `coneHeight_sub_im` at `v₂`);
-* wall 2: `bridgeTwoC = innerBridge K η₂ η₁ w q` with the `σ₂`-odd wall function `w = wallTwo` and
-  the factorization `η₁ η₂ - K = w² q` (`etaOne_mul_etaTwoC_sub`): the product identity
-  `product_identity_two` and the bracket identity `bracket_identity` in the rotated disc coordinate
-  `ω' = e^{-iθ₁} ω₁ = X + iY` at `v₁`, with `t = |coneDisc v₁ v₂|` and `μ = |ω₂|` related by the
-  Möbius identity `μ² |1 - t ω'|² = |ω' - t|²` (`norm_coneDisc_moebius`); the cofactor is positive
-  on `domTwoC` (`μ + (t - X)/(1 - tX) > 0`, off the geodesic ray beyond `v₂`), which contains every
-  point with `Y ≠ 0` (`mu_add_pos_of_im_ne`).
-Both bridges have the expected moduli and imaginary parts of the sign of the wall function, and
-are equivariant for their wall reflections (`bridgeZeroC_refl_zero`, `bridgeTwoC_refl_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,13 +7,11 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
 variable (σ : ConeShape)
-
-/-! ### Data at the second cone -/
 
 def discTwo (z : ℂ) : ℂ := coneDisc σ.vertexTwo z
 
@@ -99,8 +77,6 @@ theorem moebius_rel (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     rw [Complex.sq_norm, normSq_apply]; simp; ring
   rw [n1, n2] at h2
   exact h2
-
-/-! ### The wall-2 bridge -/
 
 def cofTwoC (z : ℂ) : ℝ :=
   2 * (σ.vertexOne.im * σ.vertexTwo.im / (1 - σ.tCone)) *
@@ -284,8 +260,6 @@ theorem isOpen_domTwoC (hθ : 0 < σ.θ₂) : IsOpen σ.domTwoC := by
     with w hw h1 h2
   exact ⟨hw, h1, h2⟩
 
-/-! ### The wall-0 bridge -/
-
 def wallZeroC (z : ℂ) : ℝ := -(σ.discTwo z).im
 
 def cofZeroC (z : ℂ) : ℝ :=
@@ -348,8 +322,6 @@ theorem bridgeZeroC_refl_zero (z : ℂ) : σ.bridgeZeroC (σ.refl 0 z) = conj (�
   have e3 : σ.cofZeroC (σ.refl 0 z) = σ.cofZeroC z := by
     simp only [cofZeroC, σ.discTwo_refl_zero, Complex.norm_conj, conj_re, conj_im, neg_sq]
   rw [bridgeZeroC, bridgeZeroC, e0, e1, e2, e3, outerBridge_neg]
-
-/-! ### Smoothness -/
 
 theorem rotOne_vertexTwo (hθ : 0 < σ.θ₂) : σ.rotOne σ.vertexTwo = σ.tCone := by
   rw [rotOne, discOne, σ.coneDisc_vertexOne_vertexTwo hθ, mul_left_comm, ← Complex.exp_add]
@@ -460,4 +432,4 @@ theorem contDiffAt_bridgeZeroC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.dom
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

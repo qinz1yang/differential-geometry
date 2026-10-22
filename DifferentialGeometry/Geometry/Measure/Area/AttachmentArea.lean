@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.AttachmentInnerArea
 import DifferentialGeometry.Geometry.Measure.Area.AttachmentSectorArea
 import DifferentialGeometry.Topology.LoopSpace.AnnulusDecomposition
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory Metric
@@ -35,9 +33,6 @@ theorem attachDiskAnnulus_riemannian_lipschitz
   have hu' : LipschitzWith Ku u := hu
   have hH' : LipschitzWith Kh H := hH
   exact ⟨_, attachDiskAnnulus_lipschitz hu' hH' hglue⟩
-
-
-
 
 omit [PreconnectedSpace M] in
 theorem attachDiskAnnulus_area (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)

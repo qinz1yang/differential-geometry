@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 
-/-!
-# IMS04 / O2 kernel（O-W-CURV, suffix `_CV`）：曲线加速度的法向分解
-
-horocycle 加速度 `|D^h β'|_h = ½|β'|²_h` 的三块抽象零件（与 cusp 无关）：
-
-* `inner_self_eq_sq_of_normal_CV`（维数论证）：`T_q M` 中 `L(T_x N) ⊕ ℝ n` 满秩（`dim N + 1 = dim M`，
-  `L` 正定、`n ⟂ L`、`|n| = 1`）时，`D ⟂ L(T_x N)` ⇒ `|D|² = ⟨D, n⟩²`；
-* `inner_acceleration_comp_mfderiv_eq_zero_CV`（Gauss formula）：`ι` isometric、`γ` 为 geodesic ⇒
-  `D^M (ι∘γ)' ⟂ dι(T N)`（`secondFundamentalFormAmbientAt` 的 diagonal 形式 + 法向性）；
-* `inner_gradFun_acceleration_eq_neg_hessFun_CV`（level set 法向分量）：`ρ ∘ β` 常值 ⇒
-  `⟨∇ρ, D β'⟩ = -Hess ρ(β', β')`（`(ρ∘β)' = ⟨∇ρ, β'⟩ ≡ 0` 求导 + metric compatibility +
-  `covDerivAlong` of field = Levi-Civita + `hessFun_eq_cov_grad`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
@@ -24,7 +10,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open Bundle
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section LinearAlgebra
 
@@ -33,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {EN : Type*} [AddCommGroup EN] [Module ℝ EN] [FiniteDimensional ℝ EN]
 
-/-- **维数论证**：`L : EN → T_q M` 正定（`⟨La, La⟩ > 0`），`n ⟂ L(EN)`、`|n| = 1`、
-`dim M = dim EN + 1`。则 `D ⟂ L(EN)` ⇒ `D = ⟨D, n⟩ n`，故 `|D|² = ⟨D, n⟩²`。 -/
 theorem inner_self_eq_sq_of_normal_CV (g : SmoothRiemannianMetric I M) (q : M)
     (L : EN →ₗ[ℝ] TangentSpace I q) (hL : ∀ a, a ≠ 0 → 0 < g.inner q (L a) (L a))
     (hdim : Module.finrank ℝ E = Module.finrank ℝ EN + 1) (n D : TangentSpace I q)
@@ -114,8 +98,6 @@ variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimens
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Gauss formula 的法向性**：`ι : N → M` isometric（逐点 `ι^* g_M = g_N`），`γ` 为 `g_N`-geodesic
-⇒ `ι ∘ γ` 的 `g_M`-加速度与 `dι(T N)` 正交。 -/
 theorem inner_acceleration_comp_mfderiv_eq_zero_CV
     (gN : SmoothRiemannianMetric IN N) (gM : SmoothRiemannianMetric I M) {ι : N → M}
     (hι : ContMDiff IN I ∞ ι)
@@ -148,7 +130,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-/-- **level set 的法向分量**：`ρ ∘ β` 常值 ⇒ `⟨∇ρ, D β'⟩ = -Hess ρ(β', β')`。 -/
 theorem inner_gradFun_acceleration_eq_neg_hessFun_CV (g : SmoothRiemannianMetric I M)
     {ρ : M → ℝ} (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → M} (hβ : ContMDiff 𝓘(ℝ, ℝ) I ∞ β)
     (hconst : ∀ s, ρ (β s) = ρ (β 0)) (t : ℝ) :
@@ -190,4 +171,4 @@ theorem inner_gradFun_acceleration_eq_neg_hessFun_CV (g : SmoothRiemannianMetric
 
 end Hessian
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

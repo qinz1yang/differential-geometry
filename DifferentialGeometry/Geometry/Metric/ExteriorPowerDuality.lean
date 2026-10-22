@@ -88,7 +88,6 @@ theorem alternatingRiemannianMetric_musicalEquiv_left (k : ℕ) (x : B)
     ((exteriorPower.musicalEquiv k).symm a) u
   simpa only [ContinuousLinearEquiv.apply_symm_apply] using h.symm
 
-
 theorem hilbertSchmidtInner_musicalEquiv_conjugate (k : ℕ) (x : B) :
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI : RiemannianBundle

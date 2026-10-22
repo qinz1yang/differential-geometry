@@ -23,7 +23,6 @@ variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- The actual affine chart with its target restricted to an open submanifold. -/
 def liftedAffineChart (c : OpenPartialHomeomorph V M) (U : TopologicalSpace.Opens M)
     (hU : Nonempty U) (a : V) (L : V ≃L[ℝ] V) : OpenPartialHomeomorph V U :=
   (affineChart c a L).trans (U.openPartialHomeomorphSubtypeCoe hU).symm
@@ -50,10 +49,6 @@ theorem liftedAffineChart_mfderiv (c : OpenPartialHomeomorph V M)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- Exact coefficients of the completed metric in the actual rescaled chart.
-The radius is the value of the same defining function at the chart center.
-The factorization hypothesis is the scalar identity supplied by Hadamard's
-lemma; neither a coefficient estimate nor a pullback identity is assumed. -/
 theorem completedMetric_rescaled_chart_coefficient
     (c : OpenPartialHomeomorph V M) (U : TopologicalSpace.Opens M) (hU : Nonempty U)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -244,7 +239,6 @@ private theorem bound_normalized_coeff
   simpa only [L, ContinuousLinearMap.inr_apply, Prod.mk_add_mk, add_zero, zero_add]
     using hb (p, (0 : V)) L z hm
 
-
 private theorem cube_subset_ball_three :
     plateauClosedCube ⊆ Metric.ball (0 : plateauCoordinateSpace) 3 := by
   intro y hy
@@ -279,11 +273,6 @@ private theorem rescaled_coefficient_scale_bounds (dilation q : ℝ)
   · apply (div_le_iff₀ (sq_pos_of_pos hqpos)).2
     nlinarith only [mul_le_mul_of_nonneg_left hq2.1 (sq_nonneg dilation)]
 
-/-- The actual conformal completion on a relatively compact positive domain
-has uniformly elliptic smooth coordinate coefficients of every order. All
-charts are constructed from finitely many buffered ambient charts. No
-regular-level or nonvanishing-gradient assumption on the defining function
-is needed. -/
 theorem homogeneouslyRegularMetric_positive_domain
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)

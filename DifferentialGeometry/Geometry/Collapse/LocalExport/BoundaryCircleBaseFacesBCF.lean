@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibre
 import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpenBCF
 import DifferentialGeometry.Topology.Ehresmann.CircleBaseCurveHalfChartBCF
 
-/-!
-# Face facts for the circle base of BCF03 G7 (lane S-BCF03b)
-
-Chain-level facts feeding the abstract analysis of the base curve
-(`exists_halfChart_at_BCF`, `circleBase_labels_BCF`):
-
-* `edgeFaceSet_disjoint_inter_M₂_BCF`: two different labelled faces are disjoint inside `M₂`
-  (zero faces and cusp fronts: F4c; old vs new faces: G3; two new slim ends: distinct points of
-  the arcs of `K₃`);
-* `isClosed_edgeFaceSet_BCF`: a labelled face is closed;
-* `exists_closed_fibreIn_BCF`: the base points whose whole circle fibre lies in a closed set form a
-  relatively closed subset of the base (openness of `f₁` on `X₁` from the circle charts).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Two different labelled faces are disjoint inside `M₂`.** -/
 theorem edgeFaceSet_disjoint_inter_M₂_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -70,7 +55,6 @@ theorem edgeFaceSet_disjoint_inter_M₂_BCF {Bs : BoundaryGaf02BasesV2 C.toChain
   have hend : ∀ e : Bool, BoundaryCompactSlimChoiceV2.arcEnd_BIFc e ∈ Icc (0 : ℝ) 1 := by
     intro e
     cases e <;> simp [BoundaryCompactSlimChoiceV2.arcEnd_BIFc]
-  -- a point of `M₂` on an old face lies in `∂M₁`; on a new face it does not
   have hOld : ∀ {p : W.Carrier}, p ∈ Kc.M₂ → ∀ ℓ₁ : Kc.EdgeFaceLabel_BIFc,
       (∀ j e, ℓ₁ ≠ Sum.inr (Sum.inr (j, e))) → p ∈ Kc.edgeFaceSet_BIFc ℓ₁ →
         p ∈ frontier C.toChain.M₁_BIFc := by
@@ -114,8 +98,6 @@ theorem edgeFaceSet_disjoint_inter_M₂_BCF {Bs : BoundaryGaf02BasesV2 C.toChain
       cases e <;> cases e' <;> simp [BoundaryCompactSlimChoiceV2.arcEnd_BIFc] at this ⊢
     · exact Set.disjoint_left.mp (Kc.arc_disjoint hjj) ⟨_, hend e, rfl⟩ ⟨_, hend e', heq.symm⟩
 
-/-- **A labelled face is closed** (zero faces and cusp fronts: F4c; a new slim end is a whole slim
-fibre over a point of an arc, compact by properness). -/
 theorem isClosed_edgeFaceSet_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -134,7 +116,6 @@ theorem isClosed_edgeFaceSet_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact (Bs.proper 2 {Kc.arc j (BoundaryCompactSlimChoiceV2.arcEnd_BIFc e)}
       (singleton_subset_iff.mpr hy) isCompact_singleton).isClosed
 
-/-- The raw circle charts of the whole-fibre layer v2b at every point of the circle base. -/
 theorem circleChart_raw_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {y : BoundaryAmbient_BIF S.IntTag_BAUGA
       (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 0) :
@@ -148,8 +129,6 @@ theorem circleChart_raw_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
   obtain ⟨σ, φ, O, h0, hs, hσ, hd, hO, hrange, hφ, hr, hf⟩ := WF.circle_chart y hy
   exact ⟨σ, φ, O, h0, hs, hσ, hd, hO, hrange, hφ, hr, hf⟩
 
-/-- **The base points whose whole circle fibre lies in a closed set form a relatively closed set**
-(`f₁` is open on `X₁` over `B₁`: circle charts). -/
 theorem exists_closed_fibreIn_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {F : Set W.Carrier} (hF : IsClosed F) :
     ∃ G : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)), IsClosed G ∧
@@ -183,8 +162,6 @@ theorem exists_closed_fibreIn_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [← hV] at this
     exact this.1
 
-/-- **A boundary point of `R_c` is not over the relative interior of `C₁`** (otherwise a
-neighbourhood of `p` lies in `R_c ⊆ M₂`). -/
 theorem not_mem_relInterior_circleBase_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (hRsat : Kc.remainder = Bs.source 0 ∩
@@ -207,8 +184,6 @@ theorem not_mem_relInterior_circleBase_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact this.1
   exact hp.2 (interior_maximal hsub hU ⟨hpX, hyO⟩)
 
-/-- **A vertical fibre over a boundary point lies in a horizontal face** (F1: the fibre is the
-rim of the edge disk, the labelled functions `h_ℓ ∘ f₂` are constant on the disk). -/
 theorem exists_label_of_vertical_fibre_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Kc : BoundaryCompactSlimChoiceV2 Bs) (er : BoundaryRelativeEdgeRestrictionV2 Kc)
     (hF1 : ∀ y ∈ Bs.base 1, ∀ p ∈ Bs.fibre 1 y, C.toChain.heightRatio p = 4 * Δ →

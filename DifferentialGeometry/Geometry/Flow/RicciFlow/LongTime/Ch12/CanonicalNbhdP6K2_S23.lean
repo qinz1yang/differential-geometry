@@ -1,32 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CanonicalNbhdP6Seed_S23
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileHypotheses
 
-/-!
-# CH12-S23 / K2: KL84.1(b) at `R ≥ C(L)/t` from P6 and the W2 seed supplier
-
-Order of constants (K2a, no circularity): `(a, v)` ⟶ `r = min a b · √t` (from `hW2`, `c_sd` of the
-Bishop–Gromov scale-down) ⟶ parabolic seed radius `r₀ = c₃ r = c₂ √t` with `c₂` independent of `A`
-⟶ `A = max (1/(c_sd² v)) (L/c₂)` ⟶ `(K₁, T_A)` of P6 ⟶ `C = max 1 (K₁/c₂²)`.
-Only KL84.1(c) carries `r ≤ r̄(A)√t`; P6 contains only (b).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.LongTime Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.LongTime Set
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hP6 : P6_S23 Hp)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -68,14 +59,12 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hc3le : c3 ≤ 1 := by
     rw [hc3]; calc Real.sqrt q ≤ Real.sqrt 1 := Real.sqrt_le_sqrt hq1
       _ = 1 := Real.sqrt_one
-  -- recent surgery smallness
   set N0 : ℝ := Hp.parameters.neckRadius 0 with hN0
   have hN0pos : 0 < N0 := Hp.parameters.neckRadius_pos 0 le_rfl
   set ε : ℝ := b1 / (Λ * N0) with hε
   have hΛ0 : 0 < Λ := lt_of_lt_of_le zero_lt_one hΛ
   have hεpos : 0 < ε := by positivity
   obtain ⟨T2, hT2, hrecent⟩ := Hp.recent_cutoff_smallness ε hεpos
-  -- the enlargement
   set c2 : ℝ := c3 * b1 with hc2
   have hc2pos : 0 < c2 := mul_pos hc3pos hb1pos
   set A : ℝ := max (1 / (csd * (csd * v))) (L / c2) with hA
@@ -107,7 +96,6 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hrb : r ≤ b * Real.sqrt s.time := mul_le_mul_of_nonneg_right hb1b hstpos.le
   have hr0sq : r0 ^ 2 = q * b1 ^ 2 * s.time := by
     rw [hr0, hr, mul_pow, mul_pow, hc3sq, hsq]; ring
-  -- generic-stage argument
   have hgen : ∀ (j : Fin (s.history.eventCount + 1))
       (hj : s.history.activeStage (sliceTop_S8 s) = j) (p : (s.history.stage j).Carrier),
       (∀ q' ∈ riemannianBallOf (s.history.stageMetric j s.time) p ρ,
@@ -118,7 +106,6 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∃ W : SpatialCanonicalWitness (s.history.stageMetric j s.time) Hp.epsilon Hp.C1 Hp.C2 y,
           W.capTubeHasNeckChart Hp.epsilon := by
     intro j hj p hsec hvol y hy hRy
-    -- two scale-downs, before `subst`
     obtain ⟨hs1, hv1⟩ := hsd _ (s.history.stageMetric j s.time) p v ρ r hv hrpos hrρ hsec hvol
     obtain ⟨hs2, hv2⟩ := hsd _ (s.history.stageMetric j s.time) p (csd * v) r r0
       (mul_pos hcsd hv) hr0pos hr0r hs1 hv1
@@ -184,4 +171,4 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hP s hTAs p r0 hlt hsmall hvolA y hyA hscal
   exact hgen (Fin.last _) s.history.activeStage_at_horizon p hsec0 hvol0 y hy hRy
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

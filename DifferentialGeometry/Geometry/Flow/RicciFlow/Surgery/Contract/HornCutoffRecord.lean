@@ -24,10 +24,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 universe u
@@ -239,8 +239,6 @@ private theorem exists_geometricCutoffRecord_of_preparedEventGeometry
     linarith
   exact ⟨GeometricCutoffRecord.ofFrontier frontier, rfl, rfl, HEq.rfl,
     F.scale_eq, rfl⟩
-
-
 
 variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
@@ -759,7 +757,6 @@ private theorem exists_scalar_upper_bound_on_cores
   refine ⟨max C 0, le_max_right _ _, ?_⟩
   intro c hc x hx
   exact (hC (mem_image_of_mem _ (mem_iUnion₂.mpr ⟨c, hc, hx⟩))).trans (le_max_left _ _)
-
 
 open private exists_finite_first_hit_oriented_horn_neck_data from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
 open private exists_precision_order_compatible precision_order_compatible_of_le from
@@ -2508,7 +2505,6 @@ private theorem exists_append_metricCutCapEvent
     cases hs
     exact HEq.rfl
   exact transport_heq _ _ _ _ F
-
 
 private theorem original_backward_of_cut_neck_family
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ r : ℝ} {k n : ℕ}
@@ -4311,7 +4307,6 @@ theorem exists_neckRadius_horn_cutoff_history_extension_at_base_bounded_scale :
   have hp := D.parameters.protectedRadius_pos D.endTime hs
   nlinarith
 
-
 theorem exists_uniform_horn_cutoff_history_extension_of_cut_necks :
     ∃ (fixed : StaticCapScaffold) (recenterConstant Kreset : ℝ),
       4 ≤ recenterConstant ∧ 0 < Kreset ∧
@@ -4653,7 +4648,6 @@ theorem exists_uniform_horn_cutoff_history_extension_with_scalar_upper_bound :
   exact hrecord (original_backward_of_cut_neck_family NOriginal hδOriginal hδ1new
     rotation hmark side horder Nrecord eOriginal hNrecord hB)
 
-
 theorem exists_neckRadius_horn_cutoff_history_extension_with_scalar_upper_bound :
     ∃ (fixed : StaticCapScaffold) (recenterConstant Kreset : ℝ),
       4 ≤ recenterConstant ∧ 0 < Kreset ∧
@@ -4852,7 +4846,6 @@ theorem exists_uniform_horn_cutoff_history_extension :
     hpFixed, hpC, hpM, hpD, hpAcc, hprotected, hmeets, hscale, hNrecord, hTube,
     hrecord, hvol, hcap⟩
 
-
 theorem exists_neckRadius_horn_cutoff_history_extension :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
     ∀ Dcap : ℝ, 0 < Dcap → ∀ m : ℕ, ∀ accuracy : ℝ, 0 < accuracy →
@@ -4955,4 +4948,4 @@ theorem exists_neckRadius_horn_cutoff_history_extension :
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

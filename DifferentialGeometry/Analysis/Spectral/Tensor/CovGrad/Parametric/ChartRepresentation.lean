@@ -5,12 +5,11 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
 import Mathlib.Analysis.Calculus.ParametricIntegral
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Interval
@@ -177,7 +176,6 @@ theorem chartRepr_euclid_jointContDiffWithinAt
     exact hcomp
   rw [contMDiffWithinAt_iff_contDiffWithinAt] at hself
   exact hself
-
 
 end TensorSpectral
 end Parabolic

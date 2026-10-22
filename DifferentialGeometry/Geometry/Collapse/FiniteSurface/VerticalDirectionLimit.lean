@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 
-/-!
-# LFR18: every vertical source direction converges (modulo LFR14 data)
-
-Blueprint LFR18 (`lem:collapse-finite-vertical-directions`, master207A:26261–26309); statement frozen
-by lane F8-NEW2 (sheet-F8-NEW2.md §3). The product `N = ℝ × Z` enters through a metric isometry
-`Φ : N ≃ᵢ ℓ²(ℝ × W)` (L-CONS (a) supplies one for the T0 limit), so no finite-order product metric
-is needed; `x⁺ = (t + ℓ, z)` is `Φ⁻¹((Φ x).1 + ℓ, (Φ x).2)` and `∂_t` is the field `V`.
-
-* `exists_vertical_field_eventually_inverse_directions_close` (**LFR18**): there is a continuous field
-  `V` with `V x` the UNIQUE minimizing unit direction from `x` to `x⁺`, and for EVERY source
-  minimizing direction `w` from `j i x` to `j i x⁺`, `‖d(j i)⁻¹ w − V x‖_G → 0` uniformly on `C`.
-
-Route: existence by CM3.a, uniqueness by B2; continuity of `V` by `G`-unit compactness at moving
-base points, continuity of `exp` and of the vertical shift (the closed graph for a moving
-endpoint); the uniform norm statement by contradiction with the compact-endpoint LC50′ and the
-continuity of `G` along `TN`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,12 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **LFR18: every vertical source direction converges** (modulo LFR14 data and a metric product
-structure `Φ`). For LFR14-shaped data with `G` of class `C^{r+1}`, `2 ≤ r`, a metric isometry
-`Φ : N ≃ᵢ ℓ²(ℝ × W)`, `ℓ > 0` and a compact `C`: there is a continuous field `V` (the blueprint's
-`∂_t`) such that `V x` is the unique minimizing unit direction from `x` to
-`x⁺ = Φ⁻¹((Φ x).1 + ℓ, (Φ x).2)`, and for every `ε > 0`, eventually, for every `x ∈ C` and EVERY
-minimizing `g i`-direction `w` from `j i x` to `j i x⁺`, `‖d(j i)⁻¹ w − V x‖²_G < ε²`. -/
 theorem exists_vertical_field_eventually_inverse_directions_close [∀ i, CompleteSpace (M i)]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

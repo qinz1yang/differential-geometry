@@ -16,7 +16,6 @@ def augmentedRelativeChainMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
   DifferentialGeometry.ChainComplex.augmentMap (by simp) (by simp) (relativeChainMap R f hf)
     (0 : (0 : ModuleCat.{u} k) ⟶ 0) (by simp)
 
-
 def augmentedRelativeShortComplexMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
     augmentedRelativeShortComplex X s R ⟶ augmentedRelativeShortComplex Y t R where
   τ₁ := augmentedSingularChainMap R (relativeSubspaceMap f hf)
@@ -35,7 +34,6 @@ def augmentedRelativeShortComplexMap (f : X ⟶ Y) (hf : Set.MapsTo f s t) :
     | zero => change 𝟙 R ≫ (0 : R ⟶ 0) = (0 : R ⟶ 0) ≫ 0; simp
     | succ n => exact congrArg (fun g => g.f n) (relativeProjection_chainMap R f hf).symm
 
-
 @[reassoc]
 theorem augmentedRelativeHomologySuccIso_naturality (f : X ⟶ Y) (hf : Set.MapsTo f s t)
     (n : ℕ) :
@@ -44,7 +42,6 @@ theorem augmentedRelativeHomologySuccIso_naturality (f : X ⟶ Y) (hf : Set.Maps
     (augmentedRelativeHomologySuccIso X s R n).hom ≫ relativeHomologyMap R f hf (n + 1) :=
   DifferentialGeometry.ChainComplex.augmentHomologySuccIso_naturality (by simp) (by simp)
     (relativeChainMap R f hf) (0 : (0 : ModuleCat.{u} k) ⟶ 0) (by simp) n
-
 
 @[reassoc]
 theorem relativeReducedConnectingIso_naturality [ContractibleSpace X] [ContractibleSpace Y]

@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6A12SlotsV8P6
 
 set_option autoImplicit false
 
-/-!
-# X12 实际付款 S14 / X12 pays S14 at the chosen q
-
-same F/q/records 的构造和 epsilon/request 量词序不变。callback 内部多接收实际
-LateLinkedRecordsSupply；唯一调用处使用本引擎已经产出的 hlate，不另选 witness。
-这不证明旧 forall-q S14 合同，也不新增最终顶层 binder。
--/
-
 noncomputable section
 
 universe u
@@ -18,21 +10,20 @@ section V8Engine
 
 open Set Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **X12 引擎（collar v8 引擎的 fn + 供给孪生）**：见文件头。 -/
 theorem a12EnhancedFull_of_gaps_v8Collar_actual_S14CXW (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ) (Ct : ClosedBirthConstants → ℝ≥0)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -69,10 +60,10 @@ theorem a12EnhancedFull_of_gaps_v8Collar_actual_S14CXW (P : OrientedThreeStage.{
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q →
+      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
@@ -174,7 +165,6 @@ theorem a12EnhancedFull_of_gaps_v8Collar_actual_S14CXW (P : OrientedThreeStage.{
       hwide, ⟨hδanti, hρanti, hδlim⟩, ⟨hwin, hrecent, hlinkS, hlate⟩, hcan, hTD, hwideF,
       fun n => eventSlabsDerivative_qcanSup_P6WR T.toChain _ _ _ W hshift hoffset F hTower n,
       hnom⟩
-  -- 两级 + 时间载荷：`hP6b‴` 在粗 `Γ` 给 history-level TimeCore；空间投影喂旧 S15（`hP6`），完整载荷喂 spine
   have hP6T : CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
       (C2P6_C11GT6.{u} X2 Γ) (Ct Γ) :=
     hP6p hfine hΓs hΓW Cdist _ T (fun j => (hQ j).1) hSCRS F q hTower hdiag hlate haccP6 hradB hordB
@@ -210,15 +200,13 @@ theorem a12EnhancedFull_of_gaps_v8Collar_actual_S14CXW (P : OrientedThreeStage.{
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull_C12X F q⟩
 
-/-- **`a12EnhancedFull_of_v8_collar_actual_S14CXW`**（collar 版 v8 合同形）：`X1 X2 := p6X1std /
-    p6X2std`、`Ct := p6Ctime_C11G7B`。 -/
 theorem a12EnhancedFull_of_v8_collar_actual_S14CXW (P : OrientedThreeStage.{u})
     (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -256,10 +244,10 @@ theorem a12EnhancedFull_of_v8_collar_actual_S14CXW (P : OrientedThreeStage.{u})
         (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j (T.block j) (T.lookahead j)
           (T.request j)) →
         SameConstructionRetentionSupplyPlus_C11GT6 T →
-        ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+        ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-        GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q →
+        DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q →
         pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
         2 ≤ pB.modelOrder → collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength
           pB.fixed.collar_pos →
@@ -269,6 +257,6 @@ theorem a12EnhancedFull_of_v8_collar_actual_S14CXW (P : OrientedThreeStage.{u})
   a12EnhancedFull_of_gaps_v8Collar_actual_S14CXW P g p6X1std_C11GT6.{u} p6X2std_C11GT6.{u}
     p6Ctime_C11G7B.{u} Rn mn hspine hp
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end V8Engine

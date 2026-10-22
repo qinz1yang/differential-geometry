@@ -10,10 +10,10 @@ noncomputable section
 open Set Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -178,7 +178,7 @@ theorem RetainedCoreHistory.exists_parabolic_terminal_ball_flow
   · have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     simpa only [hdim,Nat.cast_ofNat,show (3 : ℝ)^2=9 by norm_num] using hh.2.2.2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -187,7 +187,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 private theorem exists_uniform_pinching_test_radius {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {θ : ℝ} (hθ : 0 < θ) :
@@ -238,9 +238,9 @@ private theorem exists_uniform_pinching_test_radius {Phi : ℝ → ℝ}
     _ = (α ^ 2 * B) ^ 2 := heq
     _ ≤ 1 := by nlinarith [mul_nonneg (sq_nonneg α) hB.le]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
 private theorem isParabolicallyRmControlled_of_uniform_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -259,9 +259,9 @@ private theorem isParabolicallyRmControlled_of_uniform_bound
     (by positivity : 0 ≤ B.radius ^ 4)
   exact h.trans hscale
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -363,7 +363,6 @@ theorem RetainedCoreHistory.exists_parabolically_controlled_terminal_ball
   exact ⟨p, S, hp, hrange, hsol, hterminal, hslabs, hlast,
     B, rfl, rfl, htest, rfl, himage, hcompact' ρ hρr⟩
 
-
 theorem exists_uniform_parabolically_controlled_terminal_ball_radius
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
@@ -433,7 +432,7 @@ theorem exists_uniform_parabolically_controlled_terminal_ball_radius
   exact H.exists_parabolically_controlled_terminal_ball first i hle x hr hcompact hq hqQ hPhi
     hbound hpinch hscalar hc hcap htime' hrho hradius hwindow (hchoice Q hQ).2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -443,7 +442,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -563,7 +562,6 @@ theorem exists_parabolically_controlled_incoming_terminal_ball
   exact ⟨p, S, hp, hrange, hsol, hterminal, hslabs, hlast,
     B, rfl, rfl, htest, rfl, himage, hvolume, hcompact' ρ hρr⟩
 
-
 theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
@@ -633,4 +631,4 @@ theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius
     hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs htime' hrho hradius
     hwindow (hchoice Q hQ).2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

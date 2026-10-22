@@ -7,13 +7,13 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -109,9 +109,9 @@ theorem TerminalLimitMetric.exists_canonical_threshold_discarded_core
   exact g.eventually_canonical_on_discarded_core hQ (zero_le_one.trans hC2) hcanonical
     hPhi hpinch hδ f hf hdisj L hQL
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -171,7 +171,6 @@ theorem exists_late_scalar_gt_on_discarded_core
       (by simp [ThreeSpace])
   exact G.exists_late_scalar_gt_on_discarded_core_of_pinching hq0 hbound hPhi hpinch hprotected
 
-
 include G in
 theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts_of_canonical_neighborhoods
     {eps C1 C2 Q : ℝ} {Ctime : ℝ≥0} (hQ : 0 < Q)
@@ -229,4 +228,4 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts
     hQ (fun x t ht hscalar => hcanonical x t ⟨ht.1.le, ht.2⟩ hscalar.le) hbound
       hPhi hpinch hprotected
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

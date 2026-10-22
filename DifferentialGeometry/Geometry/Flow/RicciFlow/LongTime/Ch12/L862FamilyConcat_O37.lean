@@ -1,26 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862StepPieces_O37
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceConcat
 
-/-!
-# CH12-O37 G2b: backward extension of a traced family (plumbing of Sublemma 86.6, S3)
-
-A traced family of `x` on `[a₁, top]` (trace `X`, a traced region at every `X(w)`) and a traced
-family of the earlier point `X(a₁)` on `[a₂, a₁]` (trace `Y`) concatenate (`BackwardPointTrace.concat`)
-to a traced family of `x` on `[a₂, top]`. In the uniform extension step of Sublemma 86.6 the second
-family is supplied by a child at `(a₁, X(a₁), θ r)`; this is the `d ↦ d + c` step of the depth set.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Concatenation of traced families along the center trace. -/
 theorem family_concat_O37 {H : ObservedHistory.{u}} {a₂ a₁ top : Icc (0 : ℝ) H.horizon}
     (ha : a₂ ≤ a₁) (hb : a₁ ≤ top) {x : (H.stageAt top).Carrier} {ρ τ K : ℝ}
     (X : BackwardPointTrace H (H.activeStage a₁) (H.activeStage top) (H.activeStage_mono hb) x)
@@ -53,4 +43,4 @@ theorem family_concat_O37 {H : ObservedHistory.{u}} {a₂ a₁ top : Icc (0 : �
     rw [he]
     exact hX w hw' hwt
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

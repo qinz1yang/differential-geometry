@@ -1,19 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallLatitude
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideCapChart
-
-/-!
-The original actual ball chart reads both entire prescribed rim charts by its true cap inverse.
-Its inverse norm and pole height retain the exact native corner coordinates.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallLatitude
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideCapChart
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology InnerProductSpace
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private local instance rimInverseFinrank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -167,4 +160,4 @@ theorem loopActualBallChart_inverse_rim_height (b : Bool) (θ : Circle) {v : ℝ
   rw [loopActualBallChart_inverse_rim b θ hv, capInv_height, rimCapNorm θ hv]
   rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

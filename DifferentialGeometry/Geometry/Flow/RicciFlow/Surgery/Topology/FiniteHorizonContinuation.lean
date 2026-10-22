@@ -6,7 +6,7 @@ noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -44,7 +44,6 @@ private theorem prefix_initial_budget {H K : ObservedHistory.{u}} (h : H.IsPrefi
     Sigma.ext (prefix_initial_stage h) (prefix_initial_metric h)
   change f ⟨K.stage 0, K.initialMetric 0⟩ = f ⟨H.stage 0, H.initialMetric 0⟩
   exact congrArg f hpair
-
 
 theorem RetainedCoreHistory.exists_closedSlab_extension_to_horizon_of_volume_debit
     (H : RetainedCoreHistory.{u})
@@ -164,4 +163,4 @@ theorem RetainedCoreHistory.exists_extension_to_horizon_of_volume_debit
     exact ⟨K, A', rfl, ⟨hp, (A.map_of_stageZero_heq _ _).symm⟩,
       J, hJ, J.extendHorizon_isPrefixOf_of_time_eq_horizon B hB G hG (hend J hJ), rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

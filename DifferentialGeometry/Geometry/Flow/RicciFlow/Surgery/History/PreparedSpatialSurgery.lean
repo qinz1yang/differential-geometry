@@ -1,30 +1,27 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ScaffoldData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 import DifferentialGeometry.Analysis.Order.CommonProfile
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped ENNReal
 
-namespace GC.GeneralFlow.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
 universe u
 
-/-- Glue parameters and records on the actual prepared spatial chain. The same
-flow carries closed-time canonical witnesses and a positive antitone physical
-noncollapse profile. This does not yet assert the larger-ball conclusion. -/
 theorem exists_surgery_with_spatial_control
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       F.tower = S.tower ∧
@@ -137,7 +134,7 @@ theorem exists_surgery_with_spatial_control
     fun n i => (old n i).diagonalParameters (hstatic' n) hcompat (htime n i)
   have hrecord := fun n i =>
     (old n i).diagonalParameters_preserves (hstatic' n) hcompat (htime n i)
-  let F : GC.Interface.RawSurgery P g := ⟨T, hcontrol⟩
+  let F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g := ⟨T, hcontrol⟩
   refine ⟨F, q, commonProfile κ, records, rfl, hstatic 0,
     commonProfile_pos (fun n => (hnc n).1), commonProfile_antitone κ,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, hc, ?_⟩
@@ -188,4 +185,4 @@ theorem exists_surgery_with_spatial_control
       hn.2.2.2.1.trans (hk.trans hm.2.2.2.1.symm),
       hn.2.2.2.2.trans (hs.trans hm.2.2.2.2.symm)⟩
 
-end GC.GeneralFlow.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain

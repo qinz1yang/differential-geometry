@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SmoothRegula
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmooth
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -560,7 +559,6 @@ lemma cthickening_K_0_isCompact
     Metric.isClosed_cthickening
   exact (Metric.isCompact_iff_isClosed_bounded).mpr ⟨h_closed, h_bdd⟩
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma nirenbergTestFunction_zero_h_uChart
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -717,8 +715,6 @@ lemma nirenbergTestFunction_eq_diffQuot_neg_h
       (d := Module.finrank ℝ E) k (-h)
       (fun y => (η y)^2 * DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h D.uChart y) := rfl
-
-
 
 end SubstitutionNonSmoothChartBilinear
 end Sobolev

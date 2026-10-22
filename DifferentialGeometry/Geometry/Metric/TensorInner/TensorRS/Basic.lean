@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import Mathlib.LinearAlgebra.Trace
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.TensorRSMetric
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

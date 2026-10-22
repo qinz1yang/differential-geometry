@@ -2,7 +2,6 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-
 noncomputable section
 
 open Filter Set
@@ -76,7 +75,6 @@ theorem eventually_norm_sub_le_mul_sq_of_second_deriv_sub_le
     (fun t ht => (hball (hseg ht)).2.1) hvalue hvelocity
     (fun t ht => (hball (hseg ht)).2.2)
 
-
 theorem norm_sub_affine_le_mul_sq_of_second_deriv_le
     {γ : ℝ → E} {v w : E} {r K : ℝ}
     (hγ : ∀ t ∈ uIcc 0 r, ContDiffAt ℝ 2 γ t)
@@ -95,7 +93,6 @@ theorem norm_sub_affine_le_mul_sq_of_second_deriv_le
   · simpa only [hlineDeriv] using hvelocity
   · intro t ht
     simpa only [hlineDeriv, deriv_const, sub_zero] using hsecond t ht
-
 
 theorem eventually_norm_sub_affine_le_of_second_deriv_bound_at_zero
     {γ : ℝ → E} {v w : E} {C : ℝ}

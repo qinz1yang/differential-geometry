@@ -1,33 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
 
-/-!
-# LFR20, last paragraph: the model embedding with prescribed comparison tolerances
-
-Blueprint LFR20 (master207A:26358), last paragraph (A:26404–26406): "The model embedding can
-additionally meet any prescribed positive finite-buffer `C^{K-1}` metric and pointed-distance
-comparison tolerance, by decreasing `β₀` after that tolerance is fixed"; proof step 5
-(A:26516–26525). Lane LFR20-CMP, packet 1 (review 43, row LFR20 (i)).
-
-`slimChart_model_comparison_threshold`: the tolerance `ε > 0` and a buffer radius `R` are fixed
-BEFORE `β₀`. For every slim chart there is an LC81 product model `P : SlimProductModel c K` (item 3,
-`SlimProductModel` unchanged) such that, for the SAME `P.j`, `P.G`, `P.e`, on the compact buffer
-`{|t| ≤ 19L/20} ∪ B̄(q, R)` (`L = 10⁶Δ`):
-* the buffer lies in the source of `P.j`;
-* pointed distances are preserved up to `ε`: `|d(j x, j y) − d(x, y)| < ε`;
-* the `C^{K-1}` metric comparison in the tree's own LFR14 form: a finite family of compact chart
-  patches `L x ⊆ (extChartAt x).target` (`x ∈ S`), whose interiors cover the buffer, with
-  `mapDerivNorm k (pullbackMetricCoefficients g (j ∘ (extChartAt x)⁻¹)) (chartCoeff P.G x) ≤ ε` on
-  `L x` for `k ≤ K - 1` (the finite-tolerance version of `MapCPConvergenceOn L' (K - 1)`);
-* moreover `P.N` carries an orientation `oN` that `P.j` maps to the given source orientation `o` at
-  every point of its source (LFR16's eventual orientation preservation, used by packet 2).
-
-Proof: the contradiction argument of `slimChart_model_embedding_threshold` with the stronger
-negation; the merge's chart convergence, distortion and orientation clauses (discarded there) give
-the extra clauses on one further tail (`eventually_buffer_chart_comparison`,
-`eventually_abs_dist_sub_lt_of_isBounded`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Integral.Measure
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -69,8 +42,6 @@ private theorem exists_pos_threshold_of_no_counterexample_sequence (Q : ℝ → 
     fun n : ℕ => hcon (1 / ((n : ℝ) + 1)) (by positivity)
   exact h β hβ0 hβlt hQ
 
-/-- The threshold statement with its conclusion packed as a nonempty subtype (so that the
-contradiction argument negates it as one `IsEmpty`). -/
 private theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) (R : ℝ) :
@@ -167,7 +138,6 @@ private theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 
     (fun i => hEnorm (φ i)) (fun i => hmetric (φ i)) (by omega : 2 ≤ K) q j hexh
     (fun x L hL hLt => (hconv x L hL hLt).mono_order (by omega)) hdist hcover e hΔ hσ hσ1 hDW
     (fun i => α (φ i)) (fun i => c (φ i)) hpt hU'
-  -- the compact buffer `{|t| ≤ 19L/20} ∪ B̄(q, R)`
   let B : Set N := {x | |(e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x q ≤ R}
   have hB : IsCompact B :=
     (isCompact_splitting_cylinder e (95 / 100 * (10 ^ 6 * Δ))).union (isCompact_closedBall q R)
@@ -210,12 +180,6 @@ private theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 
     fun x y hx hy => hdBi x hx y hy, S, Lp,
     fun x hx => ⟨(hLp x hx).1, (hLp x hx).2, (hcmpi.2 x hx).1, (hcmpi.2 x hx).2⟩, hLcov⟩
 
-/-- **LFR20, last paragraph, threshold form.** For a comparison tolerance `ε > 0` and a buffer
-radius `R` fixed BEFORE `β₀`: every slim chart has an LC81 product model whose SAME embedding
-`P.j` is `ε`-close to an isometry on the buffer `{|t| ≤ 19L/20} ∪ B̄(q, R)`, whose pulled-back
-metric is `ε`-close to `P.G` in `C^{K-1}` on a finite atlas of compact chart patches covering that
-buffer (LFR14's predicate at fixed tolerance), and whose model carries an orientation mapped by
-`P.j` to the source orientation. -/
 theorem slimChart_model_comparison_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) (R : ℝ) :

@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSepP6SB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FreshRescaleP6JA
 
-/-!
-# 切片 BCBD：FRESH seed 参数逐 `n`（重标度 tower 帧接线；O-CH11-SLICE-BCBD G8，后缀 `_P6SB`）
-
-G1–G7 的 FRESH 数据用常数 `nr`、`Tκ`。重标度 tower 帧（`K n := (F.tower.history (ind n)).rescale_P6N (c n)`）
-里，J11ADAPT `fresh_rescale_adapter_P6JA` 给出的是 `nr(c n · w)/√(c n)` 与 `T/c n`，都随 `n` 变。本文件把
-`nr`、`Tκ` 换成逐 `n` 序列（其余逐字）：
-* `ObservedHistory.hkappaS_of_fresh_seq_P6SB` / `hnc_window_of_fresh_seq_P6SB`（G1 孪生）；
-* `ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_seq_P6SB`（G5 主定理孪生）；
-* **`ObservedHistory.sliceBCBD_kernel_fresh_sep_seq_P6SB`**（G7 最终主定理孪生）；
-* consumer `example`：tower 原尺度 FRESH 经 `fresh_rescale_adapter_P6JA` 付 `hWK` 槽（重标度 tower 帧）。
-常数版是 `nr n := nr`、`Tκ n := Tκ` 的特例。生成器 `build-logs/scratch/O-CH11-SLICE-BCBD/gen/gen8.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,19 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **同 stage trace-κ ⇐ FRESH，逐 `n` 参数（`_P6SB`）**：G1 `hkappaS_of_fresh_P6SB` 逐字，
-`nr`、`Tκ` 逐 `n`。 -/
 theorem hkappaS_of_fresh_seq_P6SB {H : ℕ → ObservedHistory.{u}}
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {Aκ κ r : ℝ}
     (hWK : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aκ κ (Tκ n) (H n))
@@ -45,7 +30,7 @@ theorem hkappaS_of_fresh_seq_P6SB {H : ℕ → ObservedHistory.{u}}
     (y : ∀ n, ((H n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hRpos : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((H n).stageMetric
       ((H n).activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr n w ≤ r)
@@ -114,8 +99,6 @@ theorem hkappaS_of_fresh_seq_P6SB {H : ℕ → ObservedHistory.{u}}
   exact hWK n (Tn n) (pT n) r (hTκ n) (htimeS n) (hsmallS n) (hvolS n) (hnrS n) (aSeed n)
     (haT n) (hclock n) (seedTrace n) v hav hvTn hTv _ hmem r'' hr''.le (by linarith) hball
 
-/-- **kernel `hnc` 槽 ⇐ FRESH，逐 `n` 参数（`_P6SB`）**：G1 `hnc_window_of_fresh_P6SB` 逐字，
-`nr`、`Tκ` 逐 `n`。 -/
 theorem hnc_window_of_fresh_seq_P6SB {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -132,7 +115,7 @@ theorem hnc_window_of_fresh_seq_P6SB {K : ℕ → RetainedCoreHistory.{u}}
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr n w ≤ r)
@@ -197,7 +180,6 @@ theorem hnc_window_of_fresh_seq_P6SB {K : ℕ → RetainedCoreHistory.{u}}
       (hkappaS_of_fresh_seq_P6SB hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistW)
 
-/-- **G5 主定理，逐 `n` FRESH 参数（`_P6SB`）**：`sliceBCBD_kernel_fresh_theta_ev_P6SB` 逐字。 -/
 theorem sliceBCBD_kernel_fresh_theta_ev_seq_P6SB
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -266,7 +248,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_seq_P6SB
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -409,8 +391,6 @@ theorem sliceBCBD_kernel_fresh_theta_ev_seq_P6SB
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-/-- **最终主定理，逐 `n` FRESH 参数（`_P6SB`）**：G7 `sliceBCBD_kernel_fresh_sep_P6SB` 逐字，`nr`、`Tκ` 逐 `n`；
-结论 = G3d 结论逐字（验收终点形）。 -/
 theorem sliceBCBD_kernel_fresh_sep_seq_P6SB
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -470,7 +450,7 @@ theorem sliceBCBD_kernel_fresh_sep_seq_P6SB
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -594,23 +574,4 @@ theorem sliceBCBD_kernel_fresh_sep_seq_P6SB
 
 end ObservedHistory
 
-/-- consumer：重标度 tower 帧的 `hWK` 槽 ⇐ tower 原尺度 FRESH（J11ADAPT `fresh_rescale_adapter_P6JA`），
-`nr n := nr(c n · ·)/√(c n)`、`Tκ n := T / c n`（= `sliceBCBD_kernel_fresh_sep_seq_P6SB` 的 `hWK` 形，
-`Kh n := ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).toHistory`）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {nr : ℝ → ℝ} {A κ T : ℝ}
-    (hsup : ∀ n, KappaSeedWindowFwd_C11PK nr A κ T (F.tower.history n).toHistory)
-    (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) :
-    ∀ n, KappaSeedWindowFwd_C11PK ((fun k w => nr (c k * w) / Real.sqrt (c k)) n) A κ
-      ((fun k => T / c k) n) ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).toHistory :=
-  GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
-
-/-- consumer：常数 FRESH 参数是逐 `n` 版的特例（`nr n := nr`、`Tκ n := Tκ`）。 -/
-example : type_of% @ObservedHistory.hnc_window_of_fresh_P6SB.{u} := by
-  intro K j t hjt htj σ hσ y yG hyG R hRpos hRlim hRn nr Aκ κ Tκ r hκ hr hWK Tn aSeed haT hsT has pT
-    seedTrace L hL hTκ htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistW
-  exact ObservedHistory.hnc_window_of_fresh_seq_P6SB (nr := fun _ => nr) (Tκ := fun _ => Tκ) hjt htj
-    σ hσ y yG hyG R hRpos hRlim hRn hκ hr hWK Tn aSeed haT hsT has pT seedTrace L hL hTκ htimeS
-    hsmallS hvolS hnrS hclock hwinF hgate hdistW
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

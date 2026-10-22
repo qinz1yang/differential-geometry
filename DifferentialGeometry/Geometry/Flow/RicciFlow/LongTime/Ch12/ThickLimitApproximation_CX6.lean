@@ -7,16 +7,14 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsomet
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: finite metric approximations and canonical convergence -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -76,8 +74,6 @@ theorem canonical_sup_le_of_approximation_CX6
   exact pullback_metric_deriv_norm_le (Φ.partialDiffeomorph n) U hU (Subset.refl _)
     L.metric (X.obj (σ n)).metric D ha x
 
-/-- Exhausting partial diffeomorphisms with arbitrarily small finite-order
-approximations give canonical pointed convergence after restriction and reindexing. -/
 theorem exists_canonical_convergence_of_approximations_CX6
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} [PreconnectedSpace L.M]
@@ -114,4 +110,4 @@ theorem exists_canonical_convergence_of_approximations_CX6
     exact (canonical_sup_le_of_approximation_CX6 Φ n U hU K hKA D').trans_lt hηε)
   exact ⟨k, hk, Φ, C, hC⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

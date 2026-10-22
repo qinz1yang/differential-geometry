@@ -1,23 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 import DifferentialGeometry.Topology.Manifold.ULift
 
-/-!
-# Universe lifts of actual raw graph presentations
-
-The cut carrier, component opens, fibration bases and attaching maps are lifted together.
-The quotient reconstruction is transported by the same up/down maps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawUniverseLift
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
@@ -106,4 +99,4 @@ def components (C : CompactCarrier.{0}) (D : C.Components) : (carrier.{u} C).Com
   interior_connected i :=
     (pieceInteriorDown C (D.piece i)).connectedSpace_iff.mpr (D.interior_connected i)
 
-end GC.GraphManifold.RawUniverseLift
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift

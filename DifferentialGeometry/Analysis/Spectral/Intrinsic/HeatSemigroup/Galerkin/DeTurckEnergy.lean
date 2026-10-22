@@ -8,6 +8,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCo
 import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 import Mathlib.Analysis.InnerProductSpace.PiL2
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

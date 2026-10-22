@@ -1,23 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierSphereGeneral
 
-/-!
-# The terminal move with the self-seam case proved
-
-`moveTerminal'` repeats the case split of `moveTerminal` (`Seifert/MoveTerminal.lean`) with the
-self-seam branch closed by `seifertFactor_of_centre_selfSeam_proved` (Codex X20) instead of the
-ledger lemma R2, and the two-solid-tori branch closed by
-`seifertFactor_of_solidSeam_zero_of_lensCarrier` (Codex X22, R1's statement) instead of R1, so it
-uses no ledger lemma.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem moveTerminal' : MoveTerminal.{u} := by
   intro Q E hE
@@ -40,4 +30,4 @@ theorem moveTerminal' : MoveTerminal.{u} := by
       obtain ⟨c, hc, k, hl, hr⟩ := hS
       exact (E.flip E.solidFlip).seifertFactor_of_centre_selfSeam_proved hE' hR hc hl hr
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

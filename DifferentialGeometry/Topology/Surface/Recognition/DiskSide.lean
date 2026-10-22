@@ -2,14 +2,6 @@ import DifferentialGeometry.Topology.Attachment.Defs
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.Connected.Basic
 
-/-!
-# Which of two complementary disks is a given side (SF6, step 5)
-
-Two closed cells `b₀`, `b₁` cover a space `X` and meet exactly in their common boundary `C`.  If `P` is a
-nonempty connected open set disjoint from `C` with `P ∪ C` closed, then `P ∪ C` is one of the two
-cells: each `range bᵢ \ C` is the connected open complement of the other cell.
--/
-
 set_option autoImplicit false
 
 open Set Function
@@ -27,7 +19,6 @@ instance compactSpace_closedCell (n : ℕ) : CompactSpace (ClosedCell n) := by
     exact isCompact_closedBall _ _
   exact isCompact_iff_compactSpace.mp h
 
-/-- The open cell `{‖x‖ < 1}` of `ClosedCell n` is connected. -/
 theorem isConnected_cellInteriorSet (n : ℕ) :
     IsConnected {x : ClosedCell n | ‖(x : EuclideanSpace ℝ (Fin n))‖ < 1} := by
   have himage : (Subtype.val : ClosedCell n → EuclideanSpace ℝ (Fin n)) ''
@@ -49,7 +40,6 @@ theorem isConnected_cellInteriorSet (n : ℕ) :
   rw [himage]
   exact (convex_ball (0 : EuclideanSpace ℝ (Fin n)) 1).isPreconnected
 
-/-- The part of a cell off its boundary is the image of the open cell. -/
 theorem range_diff_eq_image_cellInterior {n : ℕ} {X : Type*} {b : ClosedCell n → X}
     (hb : Injective b) {C : Set X} (hC : range (b ∘ cellBoundaryInclusion n) = C) :
     range b \ C = b '' {x | ‖(x : EuclideanSpace ℝ (Fin n))‖ < 1} := by
@@ -70,8 +60,6 @@ theorem range_diff_eq_image_cellInterior {n : ℕ} {X : Type*} {b : ClosedCell n
     change ‖(z : EuclideanSpace ℝ (Fin n))‖ < 1 at hx
     linarith
 
-/-- **Side identification.** Two cells covering `X` and meeting in their common boundary `C`; a
-nonempty connected open `P` disjoint from `C` with `P ∪ C` closed is one cell minus `C`. -/
 theorem union_eq_range_or_range {n : ℕ} {X : Type*} [TopologicalSpace X] [T2Space X]
     {b₀ b₁ : ClosedCell n → X} (hb₀ : Continuous b₀) (hb₀' : Injective b₀)
     (hb₁ : Continuous b₁) (hb₁' : Injective b₁) {C : Set X}
@@ -83,7 +71,6 @@ theorem union_eq_range_or_range {n : ℕ} {X : Type*} [TopologicalSpace X] [T2Sp
     P ∪ C = range b₀ ∨ P ∪ C = range b₁ := by
   have hCsub₀ : C ⊆ range b₀ := hC₀ ▸ range_comp_subset_range _ _
   have hCsub₁ : C ⊆ range b₁ := hC₁ ▸ range_comp_subset_range _ _
-  -- `range bᵢ \ C` is the complement of the other cell
   have hA₀ : range b₀ \ C = (range b₁)ᶜ := by
     ext y
     constructor

@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallSeedC11PB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVKappaClosure_P6L3
 
-/-!
-# hκ ⇐ 区域 κ `hκR` + 窗口 seed closure；SHALLOW T1 的新缺项只剩 hseedAll（O-CH11-PICKBALL G5，`_C11PB`）
-
-`regionalKappa_of_closure_P6L3`（树内，KAPPA3 D-8 形区域 κ `hκR` + seed closure ⇒ 区域内 controlled ball 的 κ）
-把 G1 的 hκ 化成 **同一个** 窗口 seed closure（不带曲率阈值）+ 既有的区域 κ binder `hκR`（owner CXSK /
-`regionalKappa_of_seedWindow_center_CXSK`）+ selection 的 `hroom` / `hdistσ`（`P6HUVCondCgP6S3` 同款）。
-* `PickedBallWindowSeedAll_C11PB β Rad K j v w O D`（**hseedAll**，PROVISIONAL）：`x ∈ B_v(w, Rad/√q)`、
-  `τ ∈ [v − β/q, v]`、`time j⁻ < τ` ⇒ `d_τ(O, x) ≤ D`。**诚实标注**：这正是 `hUVC_of_selection_Cg_P6S3` 的
-  `hclosC` 前提的内层命题在**固定短窗** `B := β = θ₀` 处的实例；deny-list 针对的是 `hclosC` 的既有（M4，经
-  hclosG ← hscalU）生产者，本合同**要求独立生产者**（first-exit + G1 `PickedBallSurvivalOrCap` 的 Rm 界，
-  owner SHALLOW-TOOLS M1 / DIST），不得接回 M4 链。`.toWindowSeed`：⇒ G4 的 hseed（任意阈值）。
-* `pickedBallKappa_of_regional_C11PB`（PROVED）：`hκR` + `hdσ` + 时间域 + hseedAll ⇒
-  `PickedBallKappa_C11PB`。
-* `ObservedHistory.shallowSliceRC_of_pickedBall_kappa_C11PB`（consumer，PROVISIONAL）：SHALLOW T1 ⇐
-  `ksw_C11KS2` + KSW consumer 其余前提 + hgood + `hC2` + `hroom` / `hdistσ` / `hκR`（P6S3 逐字形）
-  + **唯一新 binder 族 `hallPB`**（hseedAll，量词前缀同 `hUVC`）。
-非循环：import G4 与 `HUVKappaClosure_P6L3`（tracked）；不经 hscalU / hclosG / hclosC 生产者 / hUVC 生产者 /
-CanonicalLateCore / hspine（审计名字扫描）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,16 +8,13 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **hseedAll（`_C11PB`，PROVISIONAL binder）**：窗口 seed closure（无曲率阈值）。`x ∈ B_v(w, Rad/√q)`
-（`q = R(v, w)`）、`τ ∈ [v − β/q, v]`、`time j⁻ < τ` ⇒ `d_τ(O, x) ≤ D`（`K.event j` incoming metric）。
-= `hUVC_of_selection_Cg_P6S3` 的 `hclosC` 内层在固定短窗 `B := β` 的实例；需**独立**生产者（见模块注释）。 -/
 def PickedBallWindowSeedAll_C11PB (β Rad : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
@@ -46,23 +23,18 @@ def PickedBallWindowSeedAll_C11PB (β Rad : ℝ) (K : RetainedCoreHistory.{u})
       K.time j.castSucc < τ →
       riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric τ) O x ≤ D
 
-/-- **inhabitant（`_C11PB`）**：`Rad = 0` 时球空，hseedAll 平凡成立。 -/
 theorem pickedBallWindowSeedAll_zero_C11PB (β : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) :
     PickedBallWindowSeedAll_C11PB β 0 K j v w O D := by
   intro x hx
   simp [riemannianBallOf] at hx
 
-/-- **hseedAll ⇒ hseed（`_C11PB`）**：无阈值的窗口 closure 蕴含 G4 带阈值的 `PickedBallWindowSeed_C11PB`
-（`v′ ∈ (time j⁻, v)` ⊂ 闭窗）。 -/
 theorem PickedBallWindowSeedAll_C11PB.toWindowSeed {β Rad qthr : ℝ} {K : RetainedCoreHistory.{u}}
     {j : Fin K.eventCount} {v : ℝ} {w O : (K.stage j.castSucc).Carrier} {D : ℝ≥0∞}
     (h : PickedBallWindowSeedAll_C11PB β Rad K j v w O D) :
     PickedBallWindowSeed_C11PB β Rad qthr K j v w O D :=
   fun x hx v' hv' hβ _ => h x hx v' hβ hv'.2.le hv'.1
 
-/-- **hκ ⇐ 区域 κ + hseedAll（`_C11PB`，PROVED）**：`regionalKappa_of_closure_P6L3`（`H := K.toHistory`、
-`U := B_v(w, Rad/√q)`、`a := v − β/q`、`t := v`）。前提 `hκR` / `hdσ` 逐字取自该定理。 -/
 theorem pickedBallKappa_of_regional_C11PB (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
@@ -110,10 +82,6 @@ theorem pickedBallKappa_of_regional_C11PB (K : RetainedCoreHistory.{u})
   regionalKappa_of_closure_P6L3 K.toHistory haT hsT has seedTrace y hR hL hκR hdσ j _ _ v ha ht h1
     h2 (fun τ haτ hτv hτ1 _ x hx => hall x hx τ haτ hτv hτ1)
 
-/-- **SHALLOW T1 ⇐ hgood + 区域 κ + 唯一 binder hseedAll（`_C11PB`，PROVISIONAL：binder `hallPB`）**：G4 的
-`shallowSliceRC_of_pickedBall_seed_C11PB`，`hseedPB := hallPB.toWindowSeed`，`hκPB` 由
-`pickedBallKappa_of_regional_C11PB`（`hroom` + 时间域：`Tn − r²/2 ≤ σ − L²/R_n ≤ v − θ₀/R(v,w)`；
-`v ≤ σ ≤ Tn`）。 -/
 theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa_C11PB
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -280,4 +248,4 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa_C11PB
       (by linarith) hκn hdσ j' v w (by linarith) hvT h1 h2
       (hs j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

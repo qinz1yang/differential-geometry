@@ -1,19 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 
-/-!
-# Estimates for geodesic sprays and for limits of local flows (LFR09 kernel)
-
-* `spray_estimates`: a solution `γ' = v`, `v' = -Γ(γ)(v, v)` on `[0, τ]` with `‖Γ(γ)‖ ≤ G`,
-  `‖v‖ ≤ R` satisfies `‖v t‖ ≤ ‖v 0‖ e^{GRτ}` and
-  `‖γ τ - γ 0 - τ v 0‖ ≤ G (‖v 0‖ e^{GRτ})² τ²` (zero initial velocity gives a constant curve, and
-  the exponential map has derivative `τ · I` at the zero velocity — no ODE uniqueness theorem
-  is used).
-* `exists_time_dist_le_of_tendstoUniformlyOn`: orbits of uniformly convergent local flows stay
-  `δ`-close to their initial points on a common short time interval.
-* `mapCPConvergenceOn_one_comp_time`: order-one convergence of flows gives order-one convergence of
-  `p ↦ L (Φ i (p, τ))` for a fixed time `τ` and a continuous linear map `L`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +18,6 @@ noncomputable local instance sprayEstBilinNormedGroup : NormedAddCommGroup (E �
 noncomputable local instance sprayEstBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **Spray estimates.** -/
 theorem spray_estimates {Γ : E → E →L[ℝ] E →L[ℝ] E} {γ v : ℝ → E} {τ G R : ℝ} (hτ : 0 ≤ τ)
     (hγ : ∀ t ∈ Icc 0 τ, HasDerivWithinAt γ (v t) (Icc 0 τ) t)
     (hv : ∀ t ∈ Icc 0 τ, HasDerivWithinAt v (-(Γ (γ t) (v t) (v t))) (Icc 0 τ) t)
@@ -46,7 +31,6 @@ theorem spray_estimates {Γ : E → E →L[ℝ] E →L[ℝ] E} {γ v : ℝ → E
     ((Γ (γ t) (v t)).le_opNorm _).trans (mul_le_mul_of_nonneg_right
       (((Γ (γ t)).le_opNorm _).trans (mul_le_mul_of_nonneg_right (hG t ht) (norm_nonneg _)))
       (norm_nonneg _))
-  -- (i) velocity bound
   have hvel : ∀ t ∈ Icc 0 τ, ‖v t‖ ≤ ‖v 0‖ * Real.exp (G * R * t) := by
     intro t ht
     have h := norm_le_gronwallBound_of_norm_deriv_right_le (f := v)
@@ -67,7 +51,6 @@ theorem spray_estimates {Γ : E → E →L[ℝ] E →L[ℝ] E} {γ v : ℝ → E
       (mul_le_mul_of_nonneg_left ht.2 (mul_nonneg hG0 hR0))) (norm_nonneg _))
   refine ⟨hvelτ, ?_⟩
   set B : ℝ := ‖v 0‖ * Real.exp (G * R * τ) with hB_def
-  -- (ii) velocity drift
   have hdrift : ∀ t ∈ Icc 0 τ, ‖v t - v 0‖ ≤ G * B ^ 2 * t := by
     have h := norm_image_sub_le_of_norm_deriv_le_segment' (f := v) (a := 0) (b := τ)
       (f' := fun s => -(Γ (γ s) (v s) (v s))) (C := G * B ^ 2) hv (fun s hs => by
@@ -78,7 +61,6 @@ theorem spray_estimates {Γ : E → E →L[ℝ] E →L[ℝ] E} {γ v : ℝ → E
           _ = G * B ^ 2 := by ring)
     intro t ht
     simpa using h t ht
-  -- (iii) position
   have hpos := norm_image_sub_le_of_norm_deriv_le_segment' (f := fun t => γ t - t • v 0)
     (a := 0) (b := τ) (f' := fun s => v s - v 0) (C := G * B ^ 2 * τ)
     (fun s hs => by
@@ -92,7 +74,6 @@ theorem spray_estimates {Γ : E → E →L[ℝ] E →L[ℝ] E} {γ v : ℝ → E
     _ ≤ G * B ^ 2 * τ * τ := hpos
     _ = G * B ^ 2 * τ ^ 2 := by ring
 
-/-- **Orbits stay close to their initial points for a common short time.** -/
 theorem exists_time_dist_le_of_tendstoUniformlyOn {P : Type*} [MetricSpace P] {B : Set P}
     (hB : IsCompact B) {T : ℝ} (hT : 0 < T) {Φ : ℕ → P × ℝ → P} {ΦInf : P × ℝ → P}
     (hcont : ContinuousOn ΦInf (B ×ˢ Icc (-T) T)) (h0 : ∀ q ∈ B, ΦInf (q, 0) = q)
@@ -125,7 +106,6 @@ theorem exists_time_dist_le_of_tendstoUniformlyOn {P : Type*} [MetricSpace P] {B
         exact hi _ (hmem q hq s hs)
     _ = δ := by ring
 
-/-- **Fixed-time slices of `C¹`-convergent flows**, post-composed with a continuous linear map. -/
 theorem mapCPConvergenceOn_one_comp_time {P F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {B : Set P} {T τ : ℝ} (hτ : τ ∈ Icc (-T) T)
     {Φ : ℕ → P × ℝ → P} {ΦInf : P × ℝ → P}

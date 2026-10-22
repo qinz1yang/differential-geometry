@@ -182,5 +182,4 @@ theorem linear_parabolic_comparison_with_smooth_supersolution
     rw [hjet v z (hv z hz)]
     exact sub_nonneg.mpr (hsuper z hz)
 
-
 end DifferentialGeometry.Analysis.Viscosity

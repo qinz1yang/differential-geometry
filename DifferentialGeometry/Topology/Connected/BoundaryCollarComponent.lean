@@ -80,7 +80,6 @@ theorem isClopen_preimage_of_outward_collar
       change (z, t) ∈ e.source ∩ (univ ×ˢ Ioo (-r) r) at hp
       exact fun hy => hpos z t ⟨ht, hp.2.2.2⟩ (Or.inr hy)
 
-
 theorem connectedComponent_eq_preimage_of_outward_collar
     [PreconnectedSpace B] {K S : Set X}
     (hregular : closure (interior K) = K) (hconn : IsPreconnected K) (hcore : K ⊆ S)

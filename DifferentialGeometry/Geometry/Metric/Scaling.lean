@@ -60,7 +60,6 @@ private theorem contMDiff_scaleMetric_inner_section
         TangentSpace I y →L[Real] TangentSpace I y →L[Real] Real)
       (a := c))
 
-
 def scaleMetric (c : Real) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) : SmoothRiemannianMetric I M where
   inner x := c • g.inner x
@@ -108,7 +107,6 @@ def scaleMetric (c : Real) (hc : 0 < c)
       c * g.inner x v w := by
   rfl
 
-
 theorem scaleMetric_inner_inv_sqrt_smul
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
@@ -120,14 +118,12 @@ theorem scaleMetric_inner_inv_sqrt_smul
   field_simp
   rw [hsq]
 
-
 theorem scaleMetric_one
     (g : SmoothRiemannianMetric I M) :
     (scaleMetric (I := I) (1 : Real) zero_lt_one g).inner = g.inner := by
   funext x
   ext v w
   simp [scaleMetric_inner]
-
 
 theorem scaleMetric_mul
     (a b : Real) (ha : 0 < a) (hb : 0 < b)

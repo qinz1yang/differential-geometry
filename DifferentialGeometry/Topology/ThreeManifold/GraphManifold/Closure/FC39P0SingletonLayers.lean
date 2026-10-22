@@ -3,21 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0S
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Layers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Strong
 
-/-!
-Two separate X136 closed singleton configurations, selected by their carrier. Each has one
-whole closed vertex and empty ports, seams, faces and handles; every layer uses that same carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
 def configurationQ : Bool → ConnectedClosedOrientedManifold.{0} 3
   | false => standardThreeSphere
@@ -232,4 +227,4 @@ def zeroStrong : StrongCertificate zeroW (BoundaryTori.empty zeroW) := configura
 
 def slimStrong : StrongCertificate slimW (BoundaryTori.empty slimW) := configurationStrong true
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

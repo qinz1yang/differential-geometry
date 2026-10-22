@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
 import DifferentialGeometry.Geometry.Measure.BallComparison
 
-/-!
-# CH12-O14, group 2: the centre volume of the K-can leaf from a canonical witness
-
-`centre_volume_of_witness_O14`: a (non-round) spatial canonical witness at `x` gives, in the
-metric normalized by `Q = R(x)`, `vol B(x, b) ≥ κ b³` for every `0 < b ≤ C2^{-1/2}`, with
-`κ = κ(ε, C1, C2)` from `exists_ball_volume_of_spatialCanonicalWitness`.  This is the hypothesis
-`hvx` of `normalized_ball_volume_of_centre_O14` at a blow-up centre (uniform in the centre, no κ(t)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,12 +8,12 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
 
 universe u
@@ -44,7 +35,6 @@ theorem centre_volume_of_witness_O14 (ε C1 C2 : ℝ) (hC2 : 0 < C2) :
   have hsq : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   set r := b / Real.sqrt Q with hrdef
   have hr : 0 < r := div_pos hb hsq
-  -- curvature condition at the centre: r⁴ |Rm(x)|² ≤ 1
   have hx : x ∈ W.domain.carrier := interior_subset W.center_inside
   have hrm := W.rm_bound x hx
   have hcurv : r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 := by
@@ -86,4 +76,4 @@ theorem centre_volume_of_witness_O14 (ε C1 C2 : ℝ) (hC2 : 0 < C2) :
   rw [hscale, hdim] at hscaled
   simpa only [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hb.le] using hscaled
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

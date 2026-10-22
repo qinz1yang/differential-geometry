@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 open Filter
 
@@ -38,7 +38,6 @@ theorem not_exists_product_isometry_of_frequently_no_kleinerLott
   obtain ⟨i, hni, hi⟩ := (hno.and_eventually happ).exists
   exact hni ⟨W, m, w₀, hi⟩
 
-
 theorem not_exists_small_product_isometry_of_frequently_no_kleinerLott
     (h : PointedGHConverges p q) {E : Type w} [MetricSpace E] (e₀ : E)
     {ν : ℝ} (hν : 0 < ν) (hνone : ν < 1)
@@ -60,4 +59,4 @@ theorem not_exists_small_product_isometry_of_frequently_no_kleinerLott
   obtain ⟨i, hni, hi⟩ := (hno.and_eventually happ).exists
   exact hni ⟨ULift.{u} W, inferInstance, ULift.up w₀, hi⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

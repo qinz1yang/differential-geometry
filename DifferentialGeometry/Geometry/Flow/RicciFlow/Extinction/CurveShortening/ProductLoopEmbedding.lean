@@ -9,7 +9,7 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem isSmoothEmbedding_homeomorphCircle :
     IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
@@ -115,6 +115,6 @@ theorem QuotientProductAtlas.smoothLoopEmbedding_map
         (e.map q.1, Complex.orthonormalBasisOneI.repr
           (AddCircle.homeomorphCircle one_ne_zero q.2 : ℂ)) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

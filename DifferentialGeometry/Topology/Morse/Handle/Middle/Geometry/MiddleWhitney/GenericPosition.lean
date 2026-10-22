@@ -26,7 +26,6 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 
 def levelProj (i₀ : Fin n) (v : Fin n → ℝ) : Fin n → ℝ := v - v i₀ • Pi.single i₀ (1 : ℝ)
 
-
 theorem dimH_affine_zeros_le {E P F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {S : Submodule ℝ F}
@@ -136,7 +135,6 @@ theorem dimH_affine_zeros_le {E P F : Type*} [NormedAddCommGroup E] [NormedSpace
         exact Set.mem_iUnion₂.2 ⟨x, hx, z, ⟨hzx, hz⟩, hw⟩
     _ = ⨆ x ∈ t, dimH {w : P | ∃ z ∈ Nf x ∩ Z, Φ₀ z + L z w = 0} := dimH_bUnion htc _
     _ ≤ _ := iSup₂_le fun x hx => hdim x (htZ hx)
-
 
 theorem dimH_whitney_bad_params_lt (h6 : 6 ≤ n) (i₀ : Fin n) {Y A : Set (Fin 2 → ℝ)}
     (hY : IsOpen Y) (hA : IsOpen A) (hAY : A ⊆ Y) {G₀ : (Fin 2 → ℝ) → (Fin n → ℝ)}
@@ -452,7 +450,6 @@ theorem eventually_locallyInjective_of_immersion {m : ℕ} {P : Type*} [NormedAd
       exact hmv
     exact (sub_eq_zero.mp this).symm
 
-
 theorem eventually_isInjImmersionOn {m : ℕ} {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] [FiniteDimensional ℝ P] {W : Set (Fin m → ℝ)} (hW : IsOpen W)
     {Hf : (Fin m → ℝ) → P → M}
@@ -508,7 +505,6 @@ theorem eventually_isInjImmersionOn {m : ℕ} {P : Type*} [NormedAddCommGroup P]
   refine ⟨fun y hy => (hw (y, y) ⟨hy, hy⟩).1, ?_⟩
   intro y hy y' hy' heq
   exact (hw (y, y') ⟨hy, hy'⟩).2 heq
-
 
 theorem exists_whitney_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {h : (Fin 2 → ℝ) → M}
@@ -698,7 +694,6 @@ theorem exists_whitney_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ 
     · simp only [Hf, hyN, ↓reduceIte]
       exact ⟨hyt, by rw [hβN y hyN, zero_smul, add_zero]⟩
 
-
 theorem exists_whitney_cell_step (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {h : (Fin 2 → ℝ) → M}
     (hsm : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ h W) (hlev : ∀ y ∈ W, f (h y) = c)
@@ -823,7 +818,6 @@ theorem exists_whitney_cell_step (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ)
     apply hwB3 y hyA i u ⟨hu, show g i u ∈ ψ.target from hgu ▸ hmem⟩
     rw [← hφ, hgu]
 
-
 theorem exists_whitney_cells (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
     {T : Set M} (hTc : IsClosed T) {d : ℕ} (hT : IndexOnePartner.isThin I d T) (hd : d + 3 < n)
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {m : ℕ} (C N : Fin m → Set (Fin 2 → ℝ))
@@ -896,7 +890,6 @@ theorem exists_whitney_cells (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
         · exact absurd hy hm
         · exact hm
       | succ j => exact havoid' j
-
 
 theorem exists_whitney_generic_position (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {h : (Fin 2 → ℝ) → M}
@@ -984,7 +977,6 @@ theorem exists_whitney_generic_position (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(�
   · intro y hy
     obtain ⟨j, hj⟩ := mem_iUnion.1 (hKsub hy)
     exact havoid j y hj
-
 
 end DifferentialGeometry.Topology
 end

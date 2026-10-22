@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
@@ -40,7 +39,6 @@ private theorem cylinder_scalar_basis_inr {Idx : Type*} {x : SphereTwo}
   Prod.ext (b.prod_apply_inr_fst (Module.Basis.singleton Unit ℝ) i)
     ((b.prod_apply_inr_snd (Module.Basis.singleton Unit ℝ) i).trans
       (Module.Basis.singleton_apply Unit ℝ i))
-
 
 private theorem cylinder_scalar_native_from_connection
     [IsManifold (𝓡 2) ∞ SphereTwo]
@@ -127,4 +125,4 @@ theorem doubleSphereCylinderMetric_scalar_native (p : SpatialNeckCylinder) :
     metricScalarAt doubleSphereCylinderMetric p = 1 := by
   exact cylinder_scalar_native_from_connection p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

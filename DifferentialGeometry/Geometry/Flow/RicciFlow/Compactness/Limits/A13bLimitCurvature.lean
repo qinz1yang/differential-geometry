@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bFixedScaleFlowLimit
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 
-/-!
-# A13b, group G4: the curvature bound passes to the local flow limit
-
-Erratum E7 of `docs/geometrization/chapter13/design-a13b-fixed-scale-flow-limit-20261004.md`: on the
-limit of A13b, `curvDerivNormSq 0 (Gloc k s) z ≤ (K k)^2` for `s ∈ [-(τ k / 2), 0]` and `z ∈ V k`.  This
-is not a field of `LocalPointedFlowLimit.lean:221`; it is proved by pulling the bound of output (i) back
-along the real subsequence `f ∘ ψ` and passing to the limit in the `C²` convergence.
-
-`FILL910.curvDerivNormSq_zero_le_of_local_flow_limit` is the transfer in the exact output shape of
-`:221` / A13b (maps `φ k j` into `W k (f j)`, second subsequence `ψ`, windows `[-c k, 0]`), for an
-arbitrary bound `B k`; no sign, no completeness and no time-0 identity are used.  Per point it is the
-argument of `ST/TracedRegionWindowLimit.lean:137` (one ball `V k`, the convergence at the singleton
-`{z}`, `MetricCPConvergenceOn.tendsto_normSq_metricRm04At`, `le_of_tendsto`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,16 +13,13 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- G4 (transfer).  A bound `curvDerivNormSq 0 (h k n s) ≤ B k` on `W k n` for `s ∈ [-c k, 0]`,
-eventually in `n`, passes to the local limit flows `Gloc k` on `V k`, in the output shape of
-`exists_pointed_local_flow_limits_of_local_solutions` (and of A13b with `c k = τ k / 2`). -/
 theorem curvDerivNormSq_zero_le_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}

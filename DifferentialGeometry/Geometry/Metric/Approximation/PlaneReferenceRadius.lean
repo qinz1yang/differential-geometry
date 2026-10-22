@@ -1,18 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
 
-/-!
-# Actual plane charts at an anchor-compatible source radius
-
-The chart's full target rectangle permits a source radius up to `Δ/20`. This
-keeps the prescribed `Δ/40` anchors inside the actual KL source without the
-larger numerical loss of the scale-100 metric supplier.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [mX : MetricSpace X]
 variable {Q : X → WithLp 2 (ℝ × ℝ)} {p x : X} {Δ τ ν q : ℝ}
@@ -136,4 +128,4 @@ theorem exists_planeComparison_at_radius_unscaled (hΔ : 0 < Δ)
   rw [hmetric] at hf
   exact hf
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -10,7 +10,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 def bicollarSliceMap {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (c : AxialInterval a) :
     SphereTwo → N :=

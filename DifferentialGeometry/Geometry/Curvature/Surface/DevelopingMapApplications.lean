@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMapFlat
 import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplications
 
-/-!
-# Consumer of the developing map: constant coefficient fields
-
-A constant positive symmetric coefficient field `b ≡ B₀` on a two-dimensional space is flat
-(SF-B2's `coefficientSectional_const_eq_zero`), and FT1 produces its developing map for every
-basis of periods; the closed-connection form applies directly since its connection potentials
-vanish.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +11,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The developing map of a constant field, for any basis of periods (via FT1). -/
 theorem exists_developing_const (hE : Module.finrank ℝ E = 2) {B₀ : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : ∀ u v, B₀ u v = B₀ v u) (hpos : ∀ v, v ≠ 0 → 0 < B₀ v v) {v₁ v₂ : E}
     (hli : LinearIndependent ℝ ![v₁, v₂]) :
@@ -31,7 +21,6 @@ theorem exists_developing_const (hE : Module.finrank ℝ E = 2) {B₀ : E →L[�
     (fun _ => hpos) hli (fun _ => rfl) (fun _ => rfl)
     (fun y => coefficientSectional_const_eq_zero hE B₀ hsymm hpos y v₁ v₂)
 
-/-- The closed-connection form applied to a constant field (vanishing potentials). -/
 theorem exists_developing_const_of_closed (hE : Module.finrank ℝ E = 2)
     {B₀ : E →L[ℝ] E →L[ℝ] ℝ} (hsymm : ∀ u v, B₀ u v = B₀ v u)
     (hpos : ∀ v, v ≠ 0 → 0 < B₀ v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂]) :

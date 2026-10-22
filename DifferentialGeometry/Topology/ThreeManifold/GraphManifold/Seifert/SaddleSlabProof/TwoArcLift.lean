@@ -1,17 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Joining two increasing functions
-
-Lane RG03c (MD2b). `exists_two_piece_lift`: let `g₁` be smooth and increasing near `[p₀, p₁]`,
-`g₂` near `[q₀, q₁]`, with `p₁ < q₀` and `g₁ p₁ < g₂ q₀`. Then a smooth `G` with positive
-derivative near `[p₀, q₁]` agrees with `g₁` on `[p₀, p₁]` and with `g₂` on `[q₀, q₁]`. Its
-derivative is `λ₁ g₁' + λ₂ g₂' + μ ρ` for bumps `λ₁`, `λ₂` around the two intervals, the function
-`ρ = smoothTransition (s - p₁) · smoothTransition (q₀ - s)`, positive exactly on `(p₁, q₀)`, and the
-constant `μ > 0` fixed by the increase `g₂ q₀ - g₁ p₁` required over the gap.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +8,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 def gapBump (p q s : ℝ) : ℝ := Real.smoothTransition (s - p) * Real.smoothTransition (q - s)
 
@@ -263,4 +252,4 @@ theorem exists_two_piece_lift {g₁ g₂ : ℝ → ℝ} {J₁ J₂ : Set ℝ} {p
     · rw [hdeq₂ t ⟨h2, ht.2.le⟩]
       exact hpos₂ t (hJρ₂ ⟨by linarith, by linarith [ht.2]⟩)
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

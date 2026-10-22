@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersZeroConfigG6C
 
-/-!
-# G6c: the faces of the circle base are unions of whole circle fibres (lane O-G6C, G2d)
-
-On the actual v2 slot `f₁ = E`, and every horizontal face (zero face, cusp front, slim end fibre) is
-defined through `E` (zero markers, `J_b(E)`, `f₃ = π₂ ∘ E` with `X₃ = f₃⁻¹(B₃)`), so it is saturated
-by the whole fibres of `f₁`; the vertical face is saturated inside `M₂` (F1 nesting).
-
-* `BoundaryGaf02ChainE.edgeFaceSet_iff_of_E_eq_G6C`: `E q = E p → (q ∈ face ℓ ↔ p ∈ face ℓ)`;
-* `BoundaryGaf02ChainE.fibre_subset_circleFace_of_mem_G6C`: a whole circle fibre inside `M₂` that
-  meets a face lies in it;
-* `BoundaryGaf02ChainE.fibre_disjoint_faces_of_labels_empty_G6C`: with no label the whole fibre
-  misses every face (the input of the interior configuration).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +37,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryGaf02ChainE
 
-/-- **Horizontal faces are defined through `E`.** -/
 theorem edgeFaceSet_iff_of_E_eq_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
     {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs} {ℓ : Kc.EdgeFaceLabel_BIFc} {p q : W.Carrier}
@@ -83,7 +68,6 @@ theorem edgeFaceSet_iff_of_E_eq_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut 
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A whole circle fibre inside `M₂` meeting a face of the circle base lies in it.** -/
 theorem fibre_subset_circleFace_of_mem_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs}
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
@@ -98,7 +82,6 @@ theorem fibre_subset_circleFace_of_mem_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact (edgeFaceSet_iff_of_E_eq_G6C hE).mpr hpf
   · exact C.fibre_subset_verticalFace_G6C hM hp hpf
 
-/-- **With no label, the whole fibre misses every face** (input of the interior configuration). -/
 theorem fibre_disjoint_faces_of_labels_empty_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs}
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -1254,4 +1254,4 @@ theorem metric_curvature_operator_nonnegative_preserved
       have hTv := hnonneg t ht x v
       rw [twoTensorSecToFamily_apply, ricci_upper_bound_sec_apply (I := I) S t x v v] at hTv
       linarith)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
-/-! Genuine physical L2 distance and actual complete capped surface factor. -/
 
 set_option autoImplicit false
 noncomputable section

@@ -1,28 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
 
-/-!
-# L6-A 叶子：`scalar_le_on_ball_of_gradient_bound` 的局部化（`_P6L`）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §1–§2：
-原 `CN/LocalPropagation.lean:347` 的前提 `hgrad : ∀ w, 2Q ≤ R(w) → |dR| ≤ …`（carrier 上全局）
-在证明里只于连接 `z`、`y` 的路径点 `gam w` 求值。路径由
-`exists_path_lintegral_speed_lt_of_mem_closedBall` 给出、长度 `< 2·radius`，
-所以路径点都在 `B(z, 2·radius)` 内。这里：
-* `exists_path_lintegral_speed_lt_of_mem_closedBall_P6L`：同一路径，结论多一条
-  "`d(z, γ τ) < r + η`，`τ ∈ [0,1]`"
-  （`riemannianEDist_le_pathELength` + `pathELength_mono`）；
-* `scalar_le_on_ball_of_gradient_bound_P6L`：`hgrad` 只要求在区域 `U ⊇ B(z, 2·radius)` 上，证明体照抄。
--/
-
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 universe u uE uH
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -41,7 +27,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-/-- `exists_path_lintegral_speed_lt_of_mem_closedBall` 加上路径点到起点的距离界。 -/
 theorem exists_path_lintegral_speed_lt_of_mem_closedBall_P6L
     (g : SmoothRiemannianMetric I M) {z y : M} {r eta : Real}
     (hr : 0 ≤ r) (heta : 0 < eta)
@@ -88,8 +73,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] [T2Space M]
 variable {D : RealTimeInterval}
 
-/-- **`_P6L`**：原 `scalar_le_on_ball_of_gradient_bound`（`LocalPropagation:347`），`hgrad` 只在区域
-`U ⊇ B(z, 2·localPropagationRadius CStar / √Q)` 上；其余前提、结论、证明体照抄。 -/
 theorem scalar_le_on_ball_of_gradient_bound_P6L
     (S : SolutionOn (I := I) (M := M) D)
     {CStar Q s : ℝ} {z y : M} (hCStar : 0 ≤ CStar) (hQ : 0 < Q) (U : Set M)
@@ -218,22 +201,8 @@ theorem scalar_le_on_ball_of_gradient_bound_P6L
     rwa [hgam1] at h1
   exact hstep1
 
-/-- consumer：原定理（全局 `hgrad`）由 `_P6L` 版（`U = univ`）推出。 -/
-example (S : SolutionOn (I := I) (M := M) D)
-    {CStar Q s : ℝ} {z y : M} (hCStar : 0 ≤ CStar) (hQ : 0 < Q)
-    (hgrad : ∀ w, 2 * Q ≤ S.scalar s w → ∀ v : TangentSpace I w,
-      |scalarDifferential (I := I) S s w v| ≤
-        2 * CStar * (S.scalar s w * Real.sqrt (S.scalar s w)) *
-          Real.sqrt ((S.base.metric s).inner w v v))
-    (hz : S.scalar s z ≤ Q)
-    (hy : y ∈ riemannianClosedBallOf (S.base.metric s) z
-      (localPropagationRadius CStar / Real.sqrt Q)) :
-    S.scalar s y ≤ 3 * Q :=
-  scalar_le_on_ball_of_gradient_bound_P6L S hCStar hQ Set.univ (Set.subset_univ _)
-    (fun w _ => hgrad w) hz hy
-
 end ScalarBoundP6L
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

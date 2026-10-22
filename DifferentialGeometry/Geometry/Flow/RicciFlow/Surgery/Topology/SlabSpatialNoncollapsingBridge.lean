@@ -9,7 +9,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -266,4 +266,4 @@ theorem exists_spatial_noncollapsing_on_window_of_parabolic_of_derivative_bound
   refine hmain G hpinch hder hpar τ B (by linarith) (hτ₁.trans ht₁) ?_ (hrB.trans hrho1) hq0
   exact (mul_le_mul_of_nonneg_left hrB hc0.le).trans hcρ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

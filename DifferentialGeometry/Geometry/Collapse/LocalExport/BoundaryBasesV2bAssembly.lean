@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 
-/-!
-# G19b: the A4 assembly with the v2b whole-fibre layer (`D > 5` buffer) (S-BAUG-D2)
-
-`BoundaryGaf02ChainE.exists_boundaryGaf02BasesV2b_of_parts_BAUGD`: twin of
-`exists_boundaryGaf02BasesV2_of_parts_BAUGD` (`LE/BoundaryBasesV2Assembly.lean`) concluding the v2b
-object (lead decision 2026-10-05 20:4x, named revision for text v3.2: `source_buffered` with
-`D > 5`): from the core `Bc` with G11's clauses, the open parent data `(U, hU, hcut, hsub, hrk)`
-and the numerical premises of G12, and the whole-fibre charts of the core with the sources in
-`{D > 5}`, `∃ Bs : BoundaryGaf02BasesV2 C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs`
-(`Bs := {core := Bc, split := laterSplit_V2_BAUGD, parent := G12}`). The production A4 is this
-theorem with `Bc` from G11 / G4 and the whole-fibre arguments from lane O-WF's per-stage charts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,10 +40,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **A4 assembled from its parts, v2b** (see the module docstring): the v2 BASES exit and its
-v2b whole-fibre layer on the core `Bc`, from G11's clauses, the open parent data and the whole-fibre
-charts of the core. The numerical premises are those of
-`exists_edgeParent_of_core_BAUGD` (`hC` is the N76-9 premise). -/
 theorem exists_boundaryGaf02BasesV2b_of_parts_BAUGD (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
@@ -74,7 +57,7 @@ theorem exists_boundaryGaf02BasesV2b_of_parts_BAUGD (hc : c 2 < 1 / 100000)
     (hcirc : ∀ y ∈ Bc.base 0, SmoothProductChartAt_BIFc W.model (𝓡 1) (F := Circle) 2
       (C.toChain.stageMap 0) (Bc.source 0) (Bc.base 0) y)
     (hslim : ∀ y ∈ Bc.base 2,
-      SmoothProductChartAt_BIFc W.model (𝓡 2) (F := GC.GraphManifold.ClosureSphere.{0}) 1
+      SmoothProductChartAt_BIFc W.model (𝓡 2) (F := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0}) 1
           (C.toChain.stageMap 2) (Bc.source 2) (Bc.base 2) y ∨
         SmoothProductChartAt_BIFc W.model ((𝓡 1).prod (𝓡 1)) (F := Circle × Circle) 1
           (C.toChain.stageMap 2) (Bc.source 2) (Bc.base 2) y)

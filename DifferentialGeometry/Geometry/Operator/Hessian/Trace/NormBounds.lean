@@ -1,14 +1,13 @@
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
 import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff

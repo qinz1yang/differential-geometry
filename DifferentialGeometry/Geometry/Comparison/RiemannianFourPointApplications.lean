@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
-/-!
-# Four-point comparison for an arbitrary metric on a compact manifold
-
-The induced-metric package and the completeness adapter supply the metric-space inputs
-of the eight-ball comparison theorem from the given smooth metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section

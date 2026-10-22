@@ -1,33 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceChainCaptureTimeWindow_P6N
 
-/-!
-# G2（方案 B）窗口 spine 1：`BTDT:58` + `BTCC:91/358/409` 的 late-records + 窗口 pinching 形（`_P6N`）
-
-lead 02:0x 裁定方案 B：不截取 history；P5 late records `∀ i, T₀ ≤ time i.succ → GeometricCutoffRecord …`
-直接喂。[V] `BTCC:91` 只在找到的事件 `j`（`u ≤ u' = time j.succ`）上用 `records j`、`hcan j`、
-`hscale j`（经 `exists_cap_of_not_regularCrossing_target`、`exists_window_point_of_edist_le`），
-pinching 只经 `BTDT:58` 在 `[u', t]` 上用（`CrossingRoom.sqrt_rmNormSq_stageMetric_le_of_pinched`）。
-改动（在 G1 窗口形之上）：
-* `{T₀} (records : ∀ i, T₀ ≤ time i.succ → record)`、`hcan`/`hscale` 同形；`hTu : T₀ ≤ u`（`hut` 后）；
-* `hpinch : ∀ j, PhiAlmostNonnegative … (Ico (time j.castSucc) (time j.succ) ∩ Ici u) phi`、
-  `hlast`/`hfinalPinch` 于 `Icc (time last) horizon ∩ Ici u`（窗口 pinching）；
-* `:358/:409` 的结论 = `CapWindowPoint` 的**展开形**
-  （late records：`∃ j (hT : T₀ ≤ time j.succ) hl A b x, …`），不新建 def。
-辅助：`exists_window_point_of_edist_le_record_P6N`（private 原引理的单 record 版）、窗口 pinching 版
-`sqrt_rmNormSq_stageMetric_le_of_pinched_window_P6N`、`phiAlmostNonnegative_mono_P6N`。
-consumer：G1 窗口形（全 family、全 pinching）⇐ 本文件（`T₀ = 0`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -68,8 +50,6 @@ private theorem lt_time_succ_of_activeStage_eq_late_P6N (t : Icc (0 : ℝ) H.toH
   rw [he] at h
   exact h
 
-/-- `CrossingRoom` 的 `sqrt_rmNormSq_stageMetric_le_of_pinched` 的窗口形：pinching 只在
-`[a, ∞)` 与各 slab 之交上要，求值时刻 `a ≤ v`。证明照抄。 -/
 theorem sqrt_rmNormSq_stageMetric_le_of_pinched_window_P6N {phi : ℝ → ℝ} {a : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
@@ -108,8 +88,6 @@ theorem sqrt_rmNormSq_stageMetric_le_of_pinched_window_P6N {phi : ℝ → ℝ} {
     rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hb
 
-/-- `BackwardTraceDistortion` 的 private `exists_window_point_of_edist_le` 的单 record 版（`_P6N`）：
-原证明只用 `records j` 与 `hcan j`。 -/
 theorem exists_window_point_of_edist_le_record_P6N {p : CutoffParameters} {j : Fin H.eventCount}
     (R : GeometricCutoffRecord H.toHistory j p)
     (hcan : ∀ b, (R.static b).hasCanonicalWindow)
@@ -209,7 +187,6 @@ theorem exists_window_point_of_edist_le_record_P6N {p : CutoffParameters} {j : F
     exact ENNReal.ofReal_pos.mpr hr'pos
   obtain ⟨x, hxn, hxeq⟩ := hball hcenter
   exact ⟨x, hxn, hxeq⟩
-
 
 private theorem normSq_stageMetric_le_of_backwardPointTrace_of_final_late_P6N
     {Ctime : ℝ≥0} {qcan M : ℝ} {phi : ℝ → ℝ}
@@ -598,8 +575,6 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_la
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'
   exact ⟨j, hT, hlj, Classical.choice (htr (pc 0) hyS), b, x, hxeq.symm, hxn', hsM, hage⟩
 
-/-- **`_P6N`（`BTCC:358` 窗口形）**：`BTCC:358_P6L` 的 `hslabs`/`hcurrent` 只在 `[u, t]` 内要
-（guard `(u : ℝ) ≤ v`）。结论逐字。 -/
 theorem capWindowPoint_of_chain_point_without_trace_late_P6N {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
@@ -677,8 +652,6 @@ theorem capWindowPoint_of_chain_point_without_trace_late_P6N {p : CutoffParamete
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j hT).static b).neck.scale_pos]
   linarith
 
-/-- **`_P6N`（`BTCC:409` 窗口形）**：`BTCC:409_P6L` 的 `hslabs`/`hfinal` 只在 `[u, t]` 内要
-（guard `(u : ℝ) ≤ v`）。结论逐字。 -/
 theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_late_P6N
     {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
@@ -753,17 +726,6 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_late_
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j hT).static b).neck.scale_pos]
   linarith
 
-/-- consumer：G1 窗口形 `BTCC:358`（全 family、全 `EventSlabsPinched`）⇐ late-records 形取 `T₀ = 0`
-（`0 ≤ time` 平凡），结论展开形 = `CapWindowPoint`。 -/
-example : type_of% @capWindowPoint_of_chain_point_without_trace_window_P6N.{u} := by
-  intro H p records hcan hscale hacc Ctime qcan M Dcap Dstar θcap phi hphi hpinch u t hut i hi N pc
-    δ hδ hchain z hz hzt U hchainU hslabs hcurrent hM hqcan hspace htime hDstar hDmodel hθ hwin
-  obtain ⟨j, -, hl, A, b, x, hx, hxn, hθ'⟩ := capWindowPoint_of_chain_point_without_trace_late_P6N
-    H (T₀ := 0) (fun i _ => records i) (fun i _ b => hcan i b) (fun i _ b z => hscale i b z) hacc
-    hphi hut u.2.1 (fun j => phiAlmostNonnegative_mono_P6N (hpinch j) inter_subset_left) i hi pc δ
-    hδ hchain z hz hzt U hchainU hslabs hcurrent hM hqcan hspace htime hDstar hDmodel hθ hwin
-  exact ⟨j, hl, A, b, x, hx, hxn, hθ'⟩
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,41 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleCone
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
-/-!
-# LPA02 (row): uniform joint zero witnesses from the finite category
-
-Frozen blueprint master207A, LPA02 (A:30349): in LPA01, EVERY sequence `α_i → ∞`, `p_i ∈ M^{α_i}`
-has a subsequence with the finite package of LFR14, LFR49 and LFR59; consequently, for fixed
-`δ, ε, e, T` in LC57's ranges, there are `V ≥ T` and `α₀` such that every `α > α₀` and every centre
-has ONE scale `s ∈ [T, V]`, model, cone, selected radial function (with LC67's enlarged buffer) and
-matching core (open-ball types).
-
-`lpa02_uniform_joint_zero_witnesses` is this row for LPA01's standing data (closed smooth
-three-manifolds with aligned metrics, `α → ∞`, the LC02 standing bound, the (LPA.1) derivative
-bounds `K, A`), in GAP D's shape (`exists_uniform_scale_zero_model_data`) WITHOUT GAP C's `hmodel`.
-It is uniform in the normalizing radius: on one tail, at EVERY point `p` and EVERY radius
-`0 < r ≤ 2 r_p(w')` (`w' = w / (2(1 + 2Λ⁻¹)³)`, LPA01's upper bound of the LC02 scale) there is
-`s ∈ [T, V]` with, at the scale `s r`:
-* one complete nonnegatively curved `C^{K-1}` model `(N, G, q)` (proper, connected, four-point
-  comparison `0`, metric segments) with its LFR59 cone `(C, o)` (proper, radial cone data,
-  Kleiner–Lott maps from every blow-down) and a SMOOTH manifold `Ns ≃ₜ N`;
-* the original curvature buffer `sec ≥ -(1/60)² (s r)⁻²` on `B(p, 400 s r)`;
-* a Kleiner–Lott `δ`-map of `(X, (s r)⁻¹ d, p)` to `(C, o)` with `δ < δ'`;
-* LC67's radial function at the scale `s r` (all LC30 clauses, smooth near `{3/40 ≤ d ≤ 11}`) with
-  LC31's cutoff;
-* every open ball `B(p, ρ' s r)`, `ρ' ∈ [1/5, 2]`, diffeomorphic to `Ns` (LFR49 item (3), both
-  branches; LC61's identification).
-
-Proof: the LC58 kernel `exists_uniform_scale_interval_of_eventual_witnesses` on the pairs
-`(p, r)`. Its sequential hypothesis is the first paragraph of LPA02's proof: for any sequence of
-pairs the normalized sources satisfy LFR14's eventual hypotheses (`lpa02_normalized_sequence_hypotheses`);
-LFR49's `lfr49_finite_model_ball_type_all_scales` (rescaled sources) gives the model, `Ns` and the
-ball types at every large scale; LFR59 (`exists_finite_cone_package_of_limit`) the cone; LC57 (1)
-(`exists_scale_eventually_normalized_cone_radial_witnesses`) the Kleiner–Lott maps. The buffer
-comes from LPA01's normalized curvature clause once `α > 1600 V`; LC67/LC31 are then attached at
-the chosen scale (`exists_buffered_radial_cutoff_at_scale`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -56,7 +21,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -64,12 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA02 (row).** For LPA01's standing data (`10 ≤ K`) and LC57's ranges `0 < ε < 1`,
-`δ' > 0`, `0 < e < 1/40`, `T` fixed first: there are `V ≥ T`, one cone error `0 < δ < δ'` and a
-tail on which every point `p` and every radius `0 < r ≤ 2 r_p(w')` have a scale `s ∈ [T, V]`, one
-complete nonnegative `C^{K-1}` model `(N, G, q)` with its cone `(C, o)` and a smooth `Ns ≃ₜ N`,
-the original buffer on `B(p, 400 s r)`, a Kleiner–Lott `δ`-map at the scale `s r`, LC67's radial
-function with LC31's cutoff, and `B(p, ρ' s r) ≃ Ns` for every `ρ' ∈ [1/5, 2]`. -/
 theorem lpa02_uniform_joint_zero_witnesses
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, CompactSpace (X i)]
@@ -145,7 +104,6 @@ theorem lpa02_uniform_joint_zero_witnesses
   have instNZ_LPA02 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   obtain ⟨δ, hδ0, hδ1, hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
-  -- the LC58 kernel on the pairs `(p, r)` with `0 < r ≤ 2 r_p(w')`
   obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_of_eventual_witnesses
     (X := fun i => {pr : X i × ℝ //
       0 < pr.2 ∧ pr.2 ≤ 2 * firstVolumeScale (g i) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})
@@ -175,12 +133,10 @@ theorem lpa02_uniform_joint_zero_witnesses
               Ψ.source = Metric.ball y.1.1 (ρ' * (s * y.1.2)) ∧ Ψ.target = univ) T
     (by
       intro a ha z
-      -- LPA02, first paragraph: LFR14's hypotheses for the normalized sequence
       obtain ⟨hmetric', hv0, hvol', hcurv', hη, hL, hsec'⟩ :=
         lpa02_normalized_sequence_hypotheses (finrank_euclideanSpace_fin) g hmetric hα hstand K A
           hA hder hΛ hw hwc a ha (fun j => (z j).1.1) (fun j => (z j).1.2) (fun j => (z j).2.1)
           (fun j => (z j).2.2)
-      -- LFR49 (T0′) on the rescaled sources
       obtain ⟨k, hk, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, _, _, _, -, -, Ns,
           tNs, cNs, hNs, hhom, R₃, h3⟩ :=
         @lfr49_finite_model_ball_type_all_scales K hK 1 _ one_pos hv0
@@ -194,10 +150,8 @@ theorem lpa02_uniform_joint_zero_witnesses
           (fun j => connectedSpace_of_aligned_metric (g (a j)) (hmetric (a j)) (z j).1.1)
           (fun j => normalizedCenterMetric (g (a j)) ((z j).1.2) (z j).2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
-      -- LFR59: the cone of the SAME model, with its properness
       obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
         exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
-      -- the model clauses: four-point comparison and segments
       let instRB_LPA02 : RiemannianBundle (fun x : N => TangentSpace I3 x) :=
         ⟨G.toRiemannianMetric⟩
       have instRM_LPA02 : IsRiemannianManifold I3 N := hRiem
@@ -215,7 +169,6 @@ theorem lpa02_uniform_joint_zero_witnesses
         fun x y => Metric.exists_metric_segment_of_approximate_midpoints
           (DifferentialGeometry.Geometry.FiniteComparison.approximate_midpoints_finite G hn hGnorm)
           x y
-      -- LFR49 step 1 along `k`, in the `scaleMetric` form of LC57
       obtain ⟨Hb, hHb, hsecM⟩ := @exists_curvature_scale_along_of_eventual (fun j => X (a j))
         (fun j => (mX (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.1))
         (fun j => (inferInstance : ChartedSpace E3 (X (a j))))
@@ -230,7 +183,6 @@ theorem lpa02_uniform_joint_zero_witnesses
         intro j y hy
         rw [← normalizedCenterMetric_eq_scaleMetric]
         exact hsecM j y hy
-      -- LC57 (1): Kleiner–Lott maps at every large scale
       obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_normalized_cone_radial_witnesses
         (M := fun j => X (a (k j))) (fun j => g (a (k j))) (fun j => hmetric (a (k j)))
         (fun j => (z (k j)).1.2) (fun j => (z (k j)).2.1) hGH Hc hcone Hb hHb hsecS
@@ -259,7 +211,6 @@ theorem lpa02_uniform_joint_zero_witnesses
     hα.eventually_gt_atTop (1600 * V)] with i hiα hdata hαV p r hr hrv
   obtain ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o,
       ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, ⟨φ⟩, h3⟩ := hGC i hiα ⟨(p, r), hr, hrv⟩
-  -- the original buffer from LPA01's normalized curvature clause (`α > 1600 V`)
   have hbuf : ∀ y ∈ Metric.ball p (400 * (s * r)),
       SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) := by
     intro y hy

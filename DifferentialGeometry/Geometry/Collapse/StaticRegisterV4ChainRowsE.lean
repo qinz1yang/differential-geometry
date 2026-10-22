@@ -4,42 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJAApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroBlock
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpHeight
 
-/-!
-# The rows' source on the ENHANCED chain with (JA): one register choice, D66-2 provenance
-
-Lane C14-REG-CHAIN, G7 part a (review 66 D66-8; D66-2). The closed prepared rows (`RowsAt` v2)
-read ONE chain built on ONE register choice. G5's `ClosedChainRowsSource_RGC` fixed the
-identification (`adj = C.E`, `s = C.scale`, `A = u_{E'}(C.E)`, `T = A/s`, `π_j ∘ C.E`) on a
-`Gaf02Chain` with an arbitrary selection; here the source carries the chain of D66-2's
-construction order, built on the register's stage data (`exists_chainEStrategy_RGC`):
-
-* `ClosedChainERowsSource_RGC K R M δ ε_r Λ_z`: the instance `F` of the final family at `R`'s
-  values and `Ĉ : Gaf02ChainEJA F.family.toLocalChartPacketsC14 K (Ξ_j(Γ_j)) Γ Σ e c
-  (stageCwAt_V4C R.stage) (registerCadj_RGC K)` (enhanced planes, native outputs on the planes'
-  slots and radii, rough data, (JA));
-* `toRowsSource_RGC`: its G5 source (selection = the planes' radius selections, `rfl`), so every
-  G5 accessor and fact applies; `adj_eq_RGC`, `scale_eq_RGC`, `sel_eq_RGC`, `plane_eq_RGC`;
-* the chain rows at the register with their numeric hypotheses discharged from the register's own
-  choices: `adj_close_RGC` (`‖E − 𝓔⁰‖ < c₃ρ`), `ClosedRegisterV4.chain_scale_small_RGC`
-  (`C_ρ^chainΛΔ < 10⁻⁶`), `eps_lt_one_RGC`, `edge_height_RGC` (EDP-E's (EH) at every edge centre
-  with tolerance `ClosedRegisterV4.heightTol_RGC`). Rows that are hypothesis-free on
-  `Gaf02ChainEJA` are read on `S.chain` directly (GAF06 `gaf06_GAFC`, GAF07
-    `gaf07_*_interface_GAFC`,
-  ZSP01 `toGaf02ChainE.zsp01_ZE_GAF8`); the (JA) numerics are `R.stage.c_two_bounds_RGC`;
-* inhabitant `exists_closedChainERowsSource_RGC`: at the strategy of
-  `register_yields_chainEJA_RGC`, every register has on every member of its tail, for every base
-  point, such a source.
-
-The bases object (lane C14-BASES, `Gaf02Bases C R`) is added by a later extension (G7 part b).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,21 +23,14 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The ONE source of the closed rows at a register, on the enhanced chain** (D66-2, D66-8): the
-instance of the final family at the register's values and the chain on the enhanced planes with
-(JA) on the register's own stage data. -/
 structure ClosedChainERowsSource_RGC (K : ℕ) {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
-  /-- The instance of the final family at `R`'s values. -/
   F : ClosedFamilyInstanceC14DV4 K R M δ εr Λz
-  /-- The chain on the enhanced planes with (JA), on `R`'s own stage data. -/
   chain : Gaf02ChainEJA F.family.toLocalChartPacketsC14 K
     (fun j => (earlyDataSharedV4 K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
     (stageCwAt_V4C R.stage) (registerCadj_RGC K)
 
-/-- EDP01's chain constant times `ΛΔ` is below `10⁻⁶` (`C_ρ^chain ≤ C_ρ` and the register's
-`C_ρΔΛ < 10⁻⁶`, PR10 binding). -/
 theorem ClosedRegisterV4.chain_scale_small_RGC {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4
     K)}
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) (R : ClosedRegisterV4 (earlyDataSharedV4 K)
@@ -97,14 +61,12 @@ theorem ClosedRegisterV4.chain_scale_small_RGC {K : ℕ} {T : ClosedThresholdsV4
   rw [e2]
   exact h1.trans_lt h2
 
-/-- The tolerance `h_* = 50(c₃ + κΔ)` of EDP-E's (EH) at the register (`κ = C_ρ^chainΛ`). -/
 def ClosedRegisterV4.heightTol_RGC {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) : ℝ :=
   50 * (R.stage.c 2 + 100 * (gafDerivativeBound + 1) *
     (1 + gafCutoffConstant + 1 * stageCwAt_V4C R.stage 0 / R.stage.Sig 0) * R.later.scale.Λ *
       R.later.excl.Δ)
 
-/-- The tolerance, unfolded. -/
 theorem ClosedRegisterV4.heightTol_eq_RGC {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
     R.heightTol_RGC = 50 * (R.stage.c 2 + 100 * (gafDerivativeBound + 1) *
@@ -118,8 +80,6 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- The G5 source of the enhanced source: the same instance, the chain's own selection (the
-planes' radius selections) and the forgetful chain. -/
 def toRowsSource_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
     ClosedChainRowsSource_RGC K R M δ εr Λz where
   F := S.F
@@ -128,39 +88,31 @@ def toRowsSource_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
   chain := S.chain.toChain
   chain_sel := rfl
 
-/-- `adj = Ĉ.E`. -/
 theorem adj_eq_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
     S.toRowsSource_RGC.adj = S.chain.toChain.E :=
   rfl
 
-/-- `s = Ĉ.scale`. -/
 theorem scale_eq_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
     S.toRowsSource_RGC.scale = S.chain.toChain.scale :=
   rfl
 
-/-- Provenance of the selection (D66-2): the rows' selections ARE the planes' radius
-selections at the chain's base point. -/
 theorem sel_eq_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
     S.toRowsSource_RGC.sel 0 = S.chain.planes₀.rsel S.chain.x₀ ∧
       S.toRowsSource_RGC.sel 1 = S.chain.planes₁.rsel S.chain.x₀ ∧
       S.toRowsSource_RGC.sel 2 = S.chain.planes₂.rsel S.chain.x₀ :=
   S.chain.sel_eq
 
-/-- Provenance of the planes (D66-2): the chain's planes ARE the PDEF planes. -/
 theorem plane_eq_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
     S.chain.toChain.plane 0 = S.chain.planes₀.plane ∧
       S.chain.toChain.plane 1 = S.chain.planes₁.plane ∧
       S.chain.toChain.plane 2 = S.chain.planes₂.plane :=
   S.chain.plane_eq
 
-/-- `adj_close`: `‖E − 𝓔⁰‖ < c₃ρ` everywhere (GAF02's strict error at the register's `c₃`). -/
 theorem adj_close_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) (p : M.X) :
     ‖S.chain.toChain.E p - cgpGlobalMap S.F.family.toLocalChartFamily S.F.family.zero p‖ <
       R.stage.c 2 * S.F.ρ p :=
   S.chain.toChain.stage_error_lt.2.2 p
 
-/-- The register's `ε < 1` on a strategy below `closedStrategyCompleteV4C` (the scale budget:
-`2ε < γc/1000`, and `γc ≤ 1` on the chain). -/
 theorem eps_lt_one_RGC (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4
     K)))
     (S : ClosedChainERowsSource_RGC K R M δ εr Λz) : R.later.err.co.ε < 1 := by
@@ -178,7 +130,6 @@ theorem eps_lt_one_RGC (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C 
   have hε := R.later.ε_pos
   linarith [hγc.2]
 
-/-- The rows' height as a function: `T = A/s` with `A = u_{E'}(Ĉ.E)`, `s = Ĉ.scale`. -/
 theorem height_fun_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
     S.toRowsSource_RGC.height = fun z => EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector S.F.family.toLocalChartFamily S.F.family.zero (S.chain.toChain.E z)) /
@@ -189,11 +140,6 @@ theorem height_fun_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
     simp only [gafHeightVector, blockVectorCLM_apply, cgpEdgeTag]
     all_goals rfl
 
-/-- **EDP-E's (EH) at every edge centre, at the register** (D66-8: the rows' height IS `T = A/s`):
-`h_* < 1/1000`, `|T − t| < h_*` and `|dT(W) − dt(W)| < h_*` (for `R_j⁻²g`-unit `W`) on the edge
-buffer `{p ∈ B(j, 100Δρ_j), |u_j| < 5Δ, .3Δ ≤ t < 5Δ}`, `t = F/ρ`, with every numeric hypothesis
-of `Gaf02Chain.edge_height_EH_EDPE` discharged from the register (strategy below
-`closedStrategyCompleteV4C`, PR10 binding). -/
 theorem edge_height_RGC
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
@@ -220,10 +166,6 @@ by
 
 end ClosedChainERowsSource_RGC
 
-/-- **Inhabitant of the enhanced rows' source** (consumer): on every closed standing sequence there
-is a strategy refining `closedStrategyCompleteV4C`, with the validity record and PR10's binding, at
-which every register has, on every member of its tail (a nonempty model), for every base point, a
-source `ClosedChainERowsSource_RGC` whose chain has that base point. -/
 theorem exists_closedChainERowsSource_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

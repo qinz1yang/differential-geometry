@@ -1,24 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CanonicalNbhdP6Level_S23
 
-/-!
-# CH12-S33, group G2: level selection on a metric ball of a slice
-
-Between a point with `R ≤ a` and a point with `R ≥ b` of one metric ball `B(p, ρ)`, every level
-`c ∈ [a, b]` is attained inside the ball (the ball is path-connected and `R` is continuous);
-the level point lies in the connected component of `p`.  Generalises `exists_level_point_S23`
-(which takes `y₁ = p` and a strict inequality).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_level_point_between_S33 {M : Type*} [TopologicalSpace M]
@@ -40,7 +31,7 @@ theorem exists_level_point_between_S33 {M : Type*} [TopologicalSpace M]
   exact ⟨z, hz, hzc, hpre.subset_connectedComponent hpm hz⟩
 
 theorem slice_level_point_S33 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) (p : s.stage.Carrier) {ρ a b c : ℝ} (hρ : 0 < ρ)
     {y₁ y₂ : s.stage.Carrier} (hy₁ : y₁ ∈ riemannianBallOf s.metric p ρ)
     (hy₂ : y₂ ∈ riemannianBallOf s.metric p ρ)
@@ -50,4 +41,4 @@ theorem slice_level_point_S33 {P : OrientedThreeStage.{u}} {g : P.Metric}
       z ∈ connectedComponent p :=
   exists_level_point_between_S33 s.metric p hρ hy₁ hy₂ h₁ h₂ hac hcb
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

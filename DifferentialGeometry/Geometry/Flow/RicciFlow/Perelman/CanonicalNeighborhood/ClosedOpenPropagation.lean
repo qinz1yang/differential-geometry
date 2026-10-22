@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -106,6 +106,6 @@ theorem exists_closedOpenLocalPropagation [I.Boundaryless]
   exists_closedOpenLocalPropagation_of_modelBound hdim
     (modelCurvatureBoundNearBase hdim hkappa)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

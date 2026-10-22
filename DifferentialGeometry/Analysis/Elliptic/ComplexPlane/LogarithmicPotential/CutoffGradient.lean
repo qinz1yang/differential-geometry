@@ -11,11 +11,8 @@ open scoped Topology ContDiff Convolution NNReal
 
 namespace DifferentialGeometry.Analysis
 
-
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- The scalar test is bounded before applying Fubini to the actual two L1
-factors. This lemma does not presume any derivative of their convolution. -/
 private theorem integral_test_convolution
     {k : ℂ → ℝ} (hk : Integrable k) {f : ℂ → F} (hf : Integrable f)
     {ψ : ℂ → ℝ} (hψ : Continuous ψ) (hcψ : HasCompactSupport ψ) :
@@ -52,8 +49,6 @@ private theorem integral_test_convolution
     _ = ∫ w : ℂ, ∫ z : ℂ, J z w := integral_integral_swap hj
     _ = _ := integral_congr_ae (Eventually.of_forall hright)
 
-/-- The same logarithmic potential has the weak derivative obtained from the
-proved scalar kernel identity. Both Fubini applications use genuine product L1. -/
 private theorem integral_directional_test_cutoffLogPotential
     {χ : ℂ → ℝ} (hχ : ContDiff ℝ 1 χ) (hcχ : HasCompactSupport χ)
     {f : ℂ → F} (hf : Continuous f) (hcf : HasCompactSupport f)
@@ -88,9 +83,6 @@ private theorem integral_directional_test_cutoffLogPotential
         rw [hshift, neg_smul]
     _ = _ := integral_neg _
 
-/-- The directional derivative of the literal cutoff-log potential is the
-literal convolution with its proved L1 logarithmic gradient. Regularity is
-derived by the actual Poisson theorem, not supplied as a hypothesis. -/
 theorem fderiv_cutoffLogPotential_apply
     {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hcχ : HasCompactSupport χ)
     (hχone : χ =ᶠ[𝓝 (0 : ℂ)] fun _ => (1 : ℝ))

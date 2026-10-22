@@ -8,39 +8,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnDefsCH
 
 set_option autoImplicit false
 
-/-!
-# CHN G2e：hcenE_bad（HN ceiling，cb′）
-
-CEIL-HN 孪生（O-CH11-CEILHN，后缀 `_CHN`）：自 `P6HcenCompatP6HC.lean` 机械克隆
-（生成器 `build-logs/scratch/CEILHN/gen/clone.py`），ceiling 常数换 HN 扩展。
--/
-
 noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
   SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
   p6X1HN_CHN p6X2HN_CHN p6CtimeHN_CHN p6BadCHN_CHN htransMBadHN_CHN)
 namespace ObservedHistory
-open GC.LongTime.Ch11 (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
 
-/-- **G2 `hcenE_bad_P6HC_CHN`（PROVED）**：类型 = `hP6bTwoLevelTime_of_slots_P6HPB` 的 `hcenE` binder
-  **逐字**
-（`gen.py` 从 `P6HP6bAssemblyP6HPB.lean` 切出，`slot_hcenE.txt`）。参数只有 G1 的 `kk εP6`。证明：
-`F = F₀`（`rawSurgery_eq_of_tower_eq_C11KW`）；SCRS⁺ 的 `q₀`、`hq₀`、`hδ₀`、`hP5L₀`；
-`outerSupply_twoLevel_C11G2 … F q₀ hF hq₀` @ `(C1P6 std, C2P6 std, C_t*)` 给 HCS / TDS；`hCs1 hCs2` ←
-`capCollar_le_C{1,2}P6_C11CL3`；`Γ.ε < 1/11` ← `Γ.epsilon_small`；然后孪生 `hcenE_sel_P6HC` @ `q₀`。
-槽里的 `q`（tower 对角参数）不参与：hcenE 结论不含它。 -/
 theorem hcenE_bad_P6HC_CHN (P : OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
@@ -50,7 +36,7 @@ theorem hcenE_bad_P6HC_CHN (P : OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -68,7 +54,7 @@ theorem hcenE_bad_P6HC_CHN (P : OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -113,16 +99,16 @@ theorem hcenE_bad_P6HC_CHN (P : OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ
     Ctime hε1 hC1 hC2 hCt hC1f hC2f hm
   subst hε1 hC1 hC2 hCt hC1f hC2f hm
   obtain ⟨F₀, q₀, -, -, ⟨hF₀, hq₀, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS
-  have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
+  have hFF : F = F₀ := DifferentialGeometry.RicciFlow.LongTime.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
   subst F₀
-  obtain ⟨-, hcanS, -, hTD⟩ := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q₀ hF hq₀
-    (GC.LongTime.Ch11.C1ceil_le_C1P6_C11GT6 p6X1HN_CHN.{u} Γ)
-    (GC.LongTime.Ch11.C2ceil_le_C2P6_C11GT6 p6X2HN_CHN.{u} Γ)
-    (GC.LongTime.Ch11.Ctime_le_p6CtimeHN_CHN Γ)
+  obtain ⟨-, hcanS, -, hTD⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel_C11G2 hS hfine F q₀ hF hq₀
+    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 p6X1HN_CHN.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 p6X2HN_CHN.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6CtimeHN_CHN Γ)
   have hΓ : Γ.epsilon < 1 / 11 := by
     have := Γ.epsilon_small
     linarith
-  exact hcenE_sel_P6HC F q₀ Γ.epsilon_pos hΓ (GC.LongTime.Ch11.capCollar_le_C1P6HN_CHN Γ)
-    (GC.LongTime.Ch11.capCollar_le_C2P6HN_CHN Γ) hP5L₀ hδ₀ hcanS hTD
+  exact hcenE_sel_P6HC F q₀ Γ.epsilon_pos hΓ (DifferentialGeometry.RicciFlow.LongTime.capCollar_le_C1P6HN_CHN Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.capCollar_le_C2P6HN_CHN Γ) hP5L₀ hδ₀ hcanS hTD
 end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

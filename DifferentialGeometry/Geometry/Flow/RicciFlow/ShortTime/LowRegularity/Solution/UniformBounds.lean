@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open _root_.DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -228,6 +228,6 @@ theorem exists_uniform_low_regularity_solution
   obtain ⟨hpos, hsolve⟩ := exists_low_regularity_solution_of_uniform_caps (I := I) (M := M) gBase U hU
   exact ⟨U, hpos, hsolve⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

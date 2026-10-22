@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
-
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

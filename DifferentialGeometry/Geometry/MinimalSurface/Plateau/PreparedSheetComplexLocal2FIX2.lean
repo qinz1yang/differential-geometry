@@ -7,23 +7,6 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Complex.Basic
 
-/-!
-# S-MY-FIX2 G1：局部 k = 1 collision-interface fixture（两张横截 sheet 沿一条 double line，`_FIX2`）
-
-F : ℂ → ℝ × ℝ × ℝ，`F(x + iy) = (x, y² − 1/4, y (y² − 1/4))`：沿 `x` 平移不变，截面是 nodal cubic
-`γ(y) = (y² − 1/4, y (y² − 1/4))`，`γ(1/2) = γ(-1/2) = 0`，`γ'(±1/2) = (±1, 1/2)` 线性无关，
-所以 F 是整个 ℂ 上的多项式 immersion，碰撞集恰是两条直线 `y = ±1/2`（碰撞对 `(x + i/2, x - i/2)`），
-全部 transverse（局部 k = 1 的两张横截 sheet：`y = 1/2` 一侧与 `y = -1/2` 一侧）。
-
-**这个文件证什么 / 不证什么**：
-* 证：`IsCollisionNodal_FIX2`（Ico 版 S8）对单位开盘内每个碰撞对成立，`k = 1`（两条反向 half-arcs）；
-  S7（所有碰撞都 transverse ⇒ tangency 顶点集 = ∅ ⇒ `tangency_vertices` 对任意 `(T, α)` 成立）；
-  F 在闭盘上是 immersion（S4 `rank`）；S6 的集合侧：闭盘内的碰撞集 = 两条弦 `{y = ±1/2}`。
-* 不证（也**不可能**，见 `state-S-MY-FIX2.md` 与 DELIVERIES）：S1–S3、S5 的 22/24 字段——一条 double *segment*
-  端点在 `D°` 内会违反 S8（2k ≥ 2 条 half-arcs，碰撞弧不能在内部终止），端点在 `∂D` 上违反 `collar`，
-  所以全局 witness 的 double locus 只能是闭曲线 / even-valence graph（G2 的 revolve 模型）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,13 +15,10 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-/-- 目标空间 `ℝ³`（坐标 `(x, y², y³ 型)` 直接用 `ℝ × ℝ × ℝ`，便于逐分量计算）。 -/
 abbrev E3P_FIX2 := ℝ × ℝ × ℝ
 
-/-- 局部 fixture：`F(x + iy) = (x, y² − 1/4, y (y² − 1/4))`。 -/
 def line2_FIX2 (w : ℂ) : E3P_FIX2 := (w.re, w.im ^ 2 - 1 / 4, w.im * (w.im ^ 2 - 1 / 4))
 
-/-- `F` 的 Fréchet 导数（逐点线性映射）。 -/
 def line2D_FIX2 (z : ℂ) : ℂ →L[ℝ] E3P_FIX2 :=
   Complex.reCLM.prod (((2 * z.im) • Complex.imCLM).prod
     ((3 * z.im ^ 2 - 1 / 4) • Complex.imCLM))
@@ -66,7 +46,6 @@ theorem mfderiv_line2_FIX2 (z : ℂ) :
   rw [mfderiv_eq_fderiv, (hasFDerivAt_line2_FIX2 z).fderiv]
   rfl
 
-/-- 碰撞的刻画：`F z = F w` ⇔ 同一条竖直坐标 `x`，且 `im` 相等或 `w.im = -z.im`、`z.im² = 1/4`。 -/
 theorem line2_eq_iff_FIX2 {z w : ℂ} :
     line2_FIX2 z = line2_FIX2 w ↔
       z.re = w.re ∧ (z.im = w.im ∨ (w.im = -z.im ∧ z.im ^ 2 = 1 / 4)) := by
@@ -110,7 +89,6 @@ theorem line2_injOn_neg_FIX2 {z w : ℂ} (hz : z.im < 0) (hw : w.im < 0)
   · exact Complex.ext hre h1
   · exact absurd h2 (by linarith)
 
-/-- **全部碰撞都 transverse**：碰撞对 `(z', w')`（`z'.im ≠ w'.im`）处的联合微分满射（k = 1，S7 空）。 -/
 theorem line2_surjective_FIX2 {z w : ℂ} (hF : line2_FIX2 z = line2_FIX2 w) (hne : z ≠ w) :
     Function.Surjective
       ((show ℂ →L[ℝ] E3P_FIX2 from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P_FIX2) line2_FIX2 z).coprod
@@ -132,7 +110,6 @@ theorem line2_surjective_FIX2 {z w : ℂ} (hF : line2_FIX2 z = line2_FIX2 w) (hn
       ring
     · ring
 
-/-- S4 `rank`：F 在整个 ℂ 上是 immersion（`(2y, 3y² − 1/4)` 不会同时为 0）。 -/
 theorem line2D_injective_FIX2 (z : ℂ) : Function.Injective (line2D_FIX2 z) := by
   intro u u' h'
   rw [line2D_apply_FIX2, line2D_apply_FIX2, Prod.mk.injEq, Prod.mk.injEq] at h'
@@ -150,7 +127,6 @@ theorem line2D_injective_FIX2 (z : ℂ) : Function.Injective (line2D_FIX2 z) := 
   rw [this] at e3
   norm_num at e3
 
-/-- S4 `rank`（mfderiv 形）。 -/
 theorem line2_rank_FIX2 (z : ℂ) :
     Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P_FIX2) line2_FIX2 z) := by
   have h := line2D_injective_FIX2 z
@@ -182,10 +158,8 @@ theorem line2_injOn_ball_FIX2 {z : ℂ} {ρ : ℝ} (hz : z.im ^ 2 = 1 / 4) (hρ 
   · exact line2_injOn_pos_FIX2 (by linarith) (by linarith) h
   · exact line2_injOn_neg_FIX2 (by linarith) (by linarith) h
 
-/-- 弧 `Γ s r = z + s r`（沿 `x` 方向的实直线，`s = ±1`）。 -/
 def arc2_FIX2 (z : ℂ) (s r : ℝ) : ℂ := z + ((s * r : ℝ) : ℂ)
 
-/-- 符号 `(-1)^m`。 -/
 def sgn2_FIX2 (m : ℕ) : ℝ := (-1) ^ m
 
 theorem sgn2_cases_FIX2 (m : Fin (2 * 1)) :
@@ -246,7 +220,6 @@ theorem arc2_props_FIX2 (z : ℂ) {s : ℝ} (hs : s ^ 2 = 1) (ρ : ℝ) :
     rw [mem_ball, dist_arc2_FIX2 z hs, abs_of_nonneg hr.1]
     exact hr.2
 
-/-- **S8（Ico 版）**：单位开盘内每个碰撞对 `(z, w)` 有 `k = 1` 的 nodal 数据（两条反向 half-arcs）。 -/
 theorem line2_nodal_FIX2 {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hne : z ≠ w)
     (hF : line2_FIX2 z = line2_FIX2 w) :
     IsCollisionNodal_FIX2 (E := E3P_FIX2) line2_FIX2 z w := by
@@ -372,14 +345,12 @@ theorem line2_nodal_FIX2 {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hne : z ≠ 
       (Set.disjoint_left.mp hdisj hz'') (h ▸ hw')
     exact line2_surjective_FIX2 hF' hne'
 
-/-- S7：所有碰撞都 transverse（`ball 0 1` 内），所以 non-surjective 的碰撞不存在，tangency 顶点集 = ∅。 -/
 theorem line2_all_transverse_FIX2 {z w : ℂ} (hne : z ≠ w) (hF : line2_FIX2 z = line2_FIX2 w) :
     Function.Surjective
       ((show ℂ →L[ℝ] E3P_FIX2 from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P_FIX2) line2_FIX2 z).coprod
         (-(show ℂ →L[ℝ] E3P_FIX2 from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P_FIX2) line2_FIX2 w))) :=
   line2_surjective_FIX2 hF hne
 
-/-- S6 的集合侧：闭单位盘内的碰撞集 = 两条弦 `{y = ±1/2}`。 -/
 theorem line2_collision_set_FIX2 :
     {z : ℂ | z ∈ closedBall (0 : ℂ) 1 ∧ ∃ w ∈ closedBall (0 : ℂ) 1, w ≠ z ∧
         line2_FIX2 w = line2_FIX2 z} =

@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Extension
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Rim collar straightening for diffeomorphisms of a closed cell
-
-`exists_closedCell_isotopy_to_identity_near_boundary_of_fix_boundary`: a diffeomorphism `μ` of
-`ClosedCell (m + 1)` fixing the boundary sphere pointwise is smoothly isotopic, through
-diffeomorphisms fixing the boundary sphere pointwise, to one that is the identity on an open
-neighbourhood of the boundary. The isotopy `K` is jointly smooth with jointly smooth inverses,
-equals `μ` for `t ≤ 1/3` and is the identity near the boundary for `t ≥ 2/3`.
-
-Construction: with `Φ` the rim collar isotopy of `μ.symm`
-(`exists_ambient_isotopy_eq_closedCell_diffeomorph_near_boundary`) and
-`β t = smoothTransition (3 t - 1)`, let `R t` be the restriction of `Φ (β t)` to the closed cell
-(`closedCellDiffeomorph`) and `K t := (R t).trans μ`. Near the boundary and for `t ≥ 2/3`,
-`R t = μ.symm`, so `K t = id` there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,10 +19,6 @@ local instance closedCellChartsStr_D2S1RIM :
 local instance closedCellSmoothStr_D2S1RIM : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
 
-/-- **Rim collar straightening.** A diffeomorphism of the closed cell fixing the boundary sphere
-pointwise is isotopic, through diffeomorphisms fixing the boundary sphere pointwise, to one that is
-the identity on an open neighbourhood `N` of the boundary sphere. The isotopy is jointly smooth with
-jointly smooth inverses, equals `μ` for `t ≤ 1/3` and is the identity on `N` for `t ≥ 2/3`. -/
 theorem exists_closedCell_isotopy_to_identity_near_boundary_of_fix_boundary
     (μ : ClosedCell (m + 1) ≃ₘ⟮𝓡∂ (m + 1), 𝓡∂ (m + 1)⟯ ClosedCell (m + 1))
     (hμ : ∀ x : ClosedCell (m + 1), ‖x.val‖ = 1 → μ x = x) :

@@ -7,12 +7,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLim
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold _root_.MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -60,7 +59,6 @@ private theorem edistOf_le_of_pullback_inner
     (mfderiv (𝓡∂ 1) I₂ (gamma.map hf.continuous) t 1))) = _
   rw [hderiv, hmetric]
 
-
 private theorem riemannianEDistOf_proj_le [LocallyPathConnectedSpace M₁]
     [SemilocallySimplyConnectedSpace M₁] [Inhabited M₁]
     (g : SmoothRiemannianMetric I₁ M₁) (x' y' : UniversalCover M₁) :
@@ -71,7 +69,6 @@ private theorem riemannianEDistOf_proj_le [LocallyPathConnectedSpace M₁]
   intro z v w
   rw [(UniversalCover.hasMFDerivAt_proj (I := I₁) (M := M₁) z).mfderiv]
   rfl
-
 
 private theorem riemannianEDistOf_prodMk_le
     (h : SmoothRiemannianMetric I₁ M₁)
@@ -91,7 +88,6 @@ private theorem riemannianEDistOf_prodMk_le
     rfl
   rw [hd v, hd w]
   exact (hproduct p s v w 0 0).trans (by ring)
-
 
 private theorem liftedMetric_scaleMetric_inner [LocallyPathConnectedSpace M₁]
     [SemilocallySimplyConnectedSpace M₁] [Inhabited M₁]
@@ -170,7 +166,6 @@ private theorem klim_rescaled_terminal_jet_bound {kappa : ℝ} (hK : KLim (I := 
     m z (by rw [hGmetric]; exact hz)
   rwa [hGmetric] at hres
 
-
 private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I) kappa F)
     (P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) {K : ℝ → ℝ}
     (hKbound : ∀ (D' : RealTimeInterval) (G : PointedFlowData.{u, uE, uH} (I := I) D'),
@@ -236,7 +231,6 @@ private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I)
       klim_rescaled_terminal_jet_bound hK hKbound A hA m
         (UniversalCover.proj (P.Phi (q, 0))) c hQ hx _ hdist
 
-
 theorem terminal_surface_factor_local_jets {kappa : ℝ} (hK : KLim (I := I) kappa F)
     (hdim : Module.finrank ℝ E = 3) (P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :
     ∀ A : ℝ, 0 < A → ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
@@ -261,6 +255,6 @@ theorem terminal_surface_factor_local_jets {kappa : ℝ} (hK : KLim (I := I) kap
 
 end Flow
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

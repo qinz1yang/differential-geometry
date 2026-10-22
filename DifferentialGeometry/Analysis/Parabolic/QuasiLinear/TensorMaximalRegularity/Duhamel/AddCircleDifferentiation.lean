@@ -91,7 +91,6 @@ theorem parameterDerivative_duhamel_vector_eq
   rw [← tensorHsInclusion_trans_apply] at hi
   exact hi.symm
 
-
 section
 open DifferentialGeometry.Analysis.Spectral
 

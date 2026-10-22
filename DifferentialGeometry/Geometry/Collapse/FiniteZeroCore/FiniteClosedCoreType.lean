@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreClosed
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LFR49InputsApplications
 
-/-!
-# LC38, closed form, at a fixed scale for a finite model (LFR49 noncompact branch)
-
-The closed twins of `exists_scale_eventually_open_ball_model_type_finite` (T4) and
-`exists_scale_eventually_open_ball_bundle_type_finite` (T4 + T5): with the same comparison maps,
-field, margins and core coordinate, there is `R₀` such that for every scale `R ≥ R₀` there is a
-level window `(T₀, T₁)` and one tail on which EVERY radial function `η` of the rescaled source
-`(M_i, R⁻¹ d)` with `|η - R⁻¹ d(j_i n, ·)| < 1/40`, `(1/64)`-Lipschitz error and smooth near the
-annulus `{1/10 ≤ R⁻¹ d ≤ 10}` has its ACTUAL sublevels `{η ≤ ρ}`, `ρ ∈ [1/5, 2]`, carried by an
-ambient partial diffeomorphism onto the model cores `{u ≤ ρ'}`, `ρ' ∈ (T₀, T₁)`.
-
-* `exists_scale_eventually_closed_core_type_finite` (T4 closed): general core coordinate `u`;
-* `exists_scale_eventually_closed_disc_core_type_finite` (T4 + T5 closed): `u = ‖(D⁻¹ ·).2‖` for a
-  smooth bundle diffeomorphism `D : TotalSpace F V ≃ N`, so the model cores are the disc cores
-  `D_T` of LC45 and every `T > ℓ + 1` close enough to `ℓ + 1` occurs.
-
-The proof is T4's (B4 margins on the model annulus `R/20 ≤ d_n ≤ 3R`, rescaled instances) with
-`eventually_closed_core_of_pulled_core` in place of T3; no source radial function is constructed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +15,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -49,12 +29,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **LC38 closed, scale `R`, finite model (T4 closed).** In T4's setting (without its open-core
-hypothesis): there is `R₀ > 0` such that for every `R ≥ R₀` there are `T₁ > T₀` and a tail on which
-every radial function `η` of `(M_i, R⁻¹ d)` with `|η - d(j_i n, ·)| < e_η < 1/40`,
-`(1/64)`-Lipschitz error and smooth near `{1/10 ≤ d(j_i n, ·) ≤ 10}` (all in `R⁻¹ d`), every
-`ρ ∈ [1/5, 2]` and every `ρ' ∈ (T₀, T₁)` have an ambient partial diffeomorphism `M_i ⇀ N` whose
-source contains `{η ≤ ρ}` and maps it onto `{u ≤ ρ'}`. -/
 theorem exists_scale_eventually_closed_core_type_finite
     {N : Type} [mN : MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [pN : ProperSpace N]
     [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
@@ -92,7 +66,6 @@ theorem exists_scale_eventually_closed_core_type_finite
         ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∀ ρ' ∈ Ioo T₀ T₁,
           ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
             {y | η y ≤ ρ} ⊆ Ψ.source ∧ Ψ '' {y | η y ≤ ρ} = {x | u x ≤ ρ'} := by
-  -- the core `{u ≤ T₀}` is bounded
   obtain ⟨B₀, hB₀⟩ := (hucpt T₀).isBounded.subset_ball n
   have hmetricM : ∀ i a b, riemannianEDistOf (gSeq i) a b = ENNReal.ofReal (dist a b) :=
     fun i => riemannianEDistOf_eq_ofReal_dist (gSeq i) (hSeqNorm i)
@@ -103,7 +76,6 @@ theorem exists_scale_eventually_closed_core_type_finite
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   have hA₂R : A₂ ≤ R / 20 := by linarith only [hRA, le_abs_self A₂]
   have hB₀R : B₀ < R / 20 := by linarith only [hRB, le_abs_self B₀]
-  -- B4 on the compact model annulus `R/20 ≤ d_n ≤ 3R`
   set CR : Set N := {x | R / 20 ≤ dist n x ∧ dist n x ≤ 3 * R} with hCRdef
   have hCRc : IsCompact CR := by
     refine (isCompact_closedBall n (3 * R)).of_isClosed_subset ?_ fun x hx => ?_
@@ -126,7 +98,6 @@ theorem exists_scale_eventually_closed_core_type_finite
     (a := 1 / 4) (B := 2) two_pos
     (fun x hx v hv => hVdir x (hA₂R.trans hx.1) v hv)
     (fun x _ => by norm_num; exact hVB x) (α := 1 / 8) (by norm_num)
-  -- the closed T3 at the rescaled instances
   refine (fun hstep => ?_) (eventually_closed_core_of_pulled_core
     (mM := fun i => (mM i).rescale R⁻¹ hRi)
     (rbM := fun i => radialScaledBundle (gSeq i) R⁻¹ hRi)
@@ -222,12 +193,6 @@ theorem exists_scale_eventually_closed_core_type_finite
   filter_upwards [hfin] with i hi η eη heη hηc ρ hρ ρ' hρ'
   exact hi η eη heη hηc.1 hηc.2.1 hηc.2.2 ρ hρ ρ' hρ'
 
-/-- **LC38 closed, scale `R`, finite model in carrier coordinates (T4 + T5 closed).** For a finite
-model with a smooth bundle diffeomorphism `D : TotalSpace F V ≃ N` and a field `W` as in
-`exists_scale_eventually_open_ball_bundle_type_finite`: there is `R₀ > 0` such that for every
-`R ≥ R₀` there is `T₁ > ℓ + 1` and a tail on which every radial function `η` of `(M_i, R⁻¹ d)`
-with the bounds of T4 closed has, for every `ρ ∈ [1/5, 2]` and `ρ' ∈ (ℓ + 1, T₁)`, an ambient
-partial diffeomorphism `M_i ⇀ N` carrying `{η ≤ ρ}` onto the disc core `{‖(D⁻¹ x).2‖ ≤ ρ'}`. -/
 theorem exists_scale_eventually_closed_disc_core_type_finite
     {N : Type} [mN : MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [pN : ProperSpace N]
     [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]

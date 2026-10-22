@@ -17,7 +17,6 @@ open scoped Topology ContDiff Manifold Interval InnerProductSpace ComplexConjuga
 
 namespace DifferentialGeometry.Geometry
 
--- Construct the literal fields in small contexts before elaborating their continuation.
 private abbrev morreyNodalFields1
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -88,7 +87,6 @@ private theorem morreyNodalFields2_eq
        let W : ℂ → ℂ → ℝ := fun ζ w => H w - H (ζ * w)
        k Q proj P W) := rfl
 
--- This scalar conclusion needs none of the ambient manifold instances.
 private abbrev morreyNodalScalarTail
     (m : ℕ) (eRoot : OpenPartialHomeomorph ℂ ℂ)
     (H : ℂ → ℝ) (W : ℂ → ℂ → ℝ) : Prop :=
@@ -342,11 +340,6 @@ private theorem morrey_nodal_scalar_tail_of_projection_graph
     hWeakTail.2.2.2.2.2.2.1 hPDEscalar hMeasTail.2.2
   exact ⟨hHroot, hHsmooth, hRadius⟩
 
-/-- One actual Morrey branch tuple supplies its literal deck equations, their
-measurable lower coefficients, and the resulting C1 nodal classification. The
-root coordinate, normal, disk and original metric are shared by both analytic
-suppliers. The zero alternative is stated back in the original root coordinate;
-the nodal alternative retains the one constructed isothermal coordinate. -/
 theorem IsMorreyDisk.exists_branched_deck_nodal_chart_of_not_injective
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

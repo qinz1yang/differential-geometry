@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabl
 import DifferentialGeometry.Bundle.Frame
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
+
 set_option autoImplicit false
 
 noncomputable section

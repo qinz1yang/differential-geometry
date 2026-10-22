@@ -2,21 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.MetricSpace.Thickening
 
-/-!
-# Chapter-14 assembly, item L1, step T2′ (handles in product form): the height profile
-
-Lane ASM-L1b2 (from the parked scratch of ASM-L1b). `exists_handleHeight`: two smooth height
-profiles `T₀`, `T₁` (positive derivative on `[0, a]`, `a < 1/2`) whose end strips are separated
-(`T₀ a < 1 - T₁ a`) are glued to ONE smooth profile `φ` with positive derivative on `[0, 1]`, equal
-to `T₀` on `(-∞, a]` and to `t ↦ 1 - T₁ (1 - t)` on `[1 - a, ∞)`. Route: on `[a, a']` blend `T₀`
-into the line `L` through `(a, T₀ a')` and `(1 - a, 1 - T₁ a')`, on `[1 - a', 1 - a]` blend `L` into
-`1 - T₁ (1 - ·)`; the blending terms `step' · (L - T₀)` and `step' · (U - L)` are nonnegative
-because `L` lies above `T₀` and below `U` on the blending intervals.
-
-`handleStep c d` is the smooth step from `0` (left of `c`) to `1` (right of `d`); it also drives
-the rotation and the radial interpolation of the handle (`AssemblyL1HandleProductMap`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,9 +9,8 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The smooth step from `0` (for `t ≤ c`) to `1` (for `t ≥ d`). -/
 def handleStep (c d t : ℝ) : ℝ := Real.smoothTransition ((t - c) / (d - c))
 
 theorem handleStep_of_le {c d t : ℝ} (hcd : c < d) (ht : t ≤ c) : handleStep c d t = 0 :=
@@ -63,7 +47,6 @@ theorem lt_of_handleStep_lt_one {c d t : ℝ} (hcd : c < d) (h : handleStep c d 
   rw [handleStep_of_ge hcd (not_lt.mp hdt)] at h
   exact lt_irrefl 1 h
 
-/-- Outside `[c, d]` the derivative of the step vanishes. -/
 theorem handleStep_deriv_eq_zero {c d t s : ℝ} (hcd : c < d)
     (hs : HasDerivAt (handleStep c d) s t) (ht : t < c ∨ d < t) : s = 0 := by
   rcases ht with ht | ht
@@ -76,14 +59,12 @@ theorem handleStep_deriv_eq_zero {c d t s : ℝ} (hcd : c < d)
       exact handleStep_of_ge hcd (le_of_lt hx)
     exact hs.unique ((hasDerivAt_const t (1 : ℝ)).congr_of_eventuallyEq hev)
 
-/-- **The height profile of a handle.** -/
 theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ : ℝ → ℝ}
     (h0 : ContDiff ℝ ∞ T₀) (h1 : ContDiff ℝ ∞ T₁)
     (hd0 : ∀ s ∈ Icc (0 : ℝ) a, 0 < deriv T₀ s) (hd1 : ∀ s ∈ Icc (0 : ℝ) a, 0 < deriv T₁ s)
     (hsep : T₀ a < 1 - T₁ a) :
     ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧ (∀ t ∈ Icc (0 : ℝ) 1, 0 < deriv φ t) ∧
       (∀ t ≤ a, φ t = T₀ t) ∧ ∀ t, 1 - a ≤ t → φ t = 1 - T₁ (1 - t) := by
-  -- a slightly larger strip `[0, a']` on which both profiles still increase and stay separated
   have hcd0 : Continuous (deriv T₀) := h0.continuous_deriv (by simp)
   have hcd1 : Continuous (deriv T₁) := h1.continuous_deriv (by simp)
   let O : Set ℝ := {s | 0 < deriv T₀ s ∧ 0 < deriv T₁ s}
@@ -124,7 +105,6 @@ theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ 
     have h2 := (min_le_left (min (η / 2) (κ / 2)) ((1 / 2 - a) / 2)).trans (min_le_right _ _)
     rw [ha'def]
     linarith
-  -- monotonicity of the profiles on `[0, a']`
   have hmono : ∀ T : ℝ → ℝ, ContDiff ℝ ∞ T → (∀ s ∈ Icc (0 : ℝ) a', 0 < deriv T s) →
       MonotoneOn T (Icc (0 : ℝ) a') := by
     intro T hT hdT
@@ -134,7 +114,6 @@ theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ 
     exact hdT s (Ioo_subset_Icc_self hs)
   have hm0 := hmono T₀ h0 (fun s hs => (hderO s hs).1)
   have hm1 := hmono T₁ h1 (fun s hs => (hderO s hs).2)
-  -- the line and the pieces
   set u₀ := T₀ a'
   set u₁ := 1 - T₁ a'
   let L : ℝ → ℝ := fun t => u₀ + (u₁ - u₀) * ((t - a) / (1 - 2 * a))
@@ -174,7 +153,6 @@ theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ 
       exact ((((hasDerivAt_const t (1 : ℝ)).sub hβ₁).mul hT₀).add (hβ₁.mul hM)).congr_deriv
         (by simp only [Pi.sub_apply]; ring)
     rw [hφ.deriv]
-    -- the two blending terms are nonnegative
     have hterm1 : 0 ≤ b1' * (M t - T₀ t) := by
       rcases lt_or_ge t a with hta | hta
       · rw [handleStep_deriv_eq_zero haa' hβ₁ (Or.inl hta), zero_mul]
@@ -208,7 +186,6 @@ theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ 
         linarith
       · rw [handleStep_deriv_eq_zero (show 1 - a' < 1 - a by linarith) hβ₂ (Or.inr hta'),
           zero_mul]
-    -- the positive part
     have hβ₁0 : 0 ≤ β₁ t := handleStep_nonneg a a' t
     have hβ₁1 : β₁ t ≤ 1 := handleStep_le_one a a' t
     have hβ₂0 : 0 ≤ β₂ t := handleStep_nonneg (1 - a') (1 - a) t
@@ -263,4 +240,4 @@ theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ 
     rw [hb1, hb2]
     ring
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

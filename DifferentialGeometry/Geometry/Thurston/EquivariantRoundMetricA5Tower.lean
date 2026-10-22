@@ -1,31 +1,17 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Shi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 
-/-!
-# The curvature-derivative input of the a5 Bernstein towers
-
-Chapter 7, surface lemma U1, route (a), step a5 (lane U1E2), interface between a5.1 and the
-potential-gauge design D18 (`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`,
-§3 (iii) and (viii)).
-
-* `surfaceFlow_shi_iterCov_bound`: the hypothesis `hshi` of D18 (iii) and (viii), verbatim with
-  `flowExtinctionTime S = A₀ / C₀` unfolded: on every terminal interval `[t₀, T)`,
-  `|∇^q Rm|² ≤ B (T* - t)^(-(2 + q))` for the iterated Levi-Civita derivatives `iterCov` of
-  `metricRm04`. It is the a5.1 bound `surfaceFlow_normalized_curvatureDerivative_bound` rewritten
-  through `nablaKRm_eq_iterCov`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -65,4 +51,4 @@ theorem surfaceFlow_shi_iterCov_bound (hdim : Module.finrank ℝ E = 2) {T : ℝ
       rw [mul_pow]
       field_simp
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -5,7 +5,7 @@ noncomputable section
 
 open Set Metric Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private theorem compact_closure_of_disjoint_sphere
     {V : Type*} [NormedAddCommGroup V] [ProperSpace V]
@@ -79,4 +79,4 @@ theorem exactly_one_compact_closure_of_two_complementary_components
   · exact Or.inl ⟨hBc, fun hEc => hnotboth ⟨hBc, hEc⟩⟩
   · exact Or.inr ⟨hEc, fun hBc => hnotboth ⟨hBc, hEc⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

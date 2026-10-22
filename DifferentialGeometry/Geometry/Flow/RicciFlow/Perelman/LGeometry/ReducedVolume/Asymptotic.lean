@@ -3,7 +3,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff ENNReal _root_.Topology
@@ -27,4 +27,4 @@ theorem redVolume_tendsto_atTop_of_antitone
   apply tendsto_comp_val_Ioi_atTop.mp
   exact tendsto_atTop_iInf (fun a b hab => hmono a.property b.property hab)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

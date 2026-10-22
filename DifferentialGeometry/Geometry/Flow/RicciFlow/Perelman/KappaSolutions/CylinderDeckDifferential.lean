@@ -7,7 +7,7 @@ set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -123,6 +123,6 @@ theorem cylinderDeck_mfderiv_block_norms (p : SphereTwo × ℝ)
   apply (sq_eq_sq_iff_abs_eq_abs _ _).mp
   convert hvertical.2 using 1 <;> simp only [pow_two]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

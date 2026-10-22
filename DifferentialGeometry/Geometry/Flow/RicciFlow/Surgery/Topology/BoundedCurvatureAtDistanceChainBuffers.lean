@@ -7,11 +7,11 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -468,4 +468,4 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
         Real.sqrt (8 * (K₃ * L)) * E * ((B / Real.sqrt Q) * Real.sqrt Q) := by ring
       _ = Real.sqrt (8 * (K₃ * L)) * E * B := by rw [div_mul_cancel₀ B hsQ.ne']
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

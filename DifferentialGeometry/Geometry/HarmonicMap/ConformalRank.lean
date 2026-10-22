@@ -9,8 +9,6 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-/-- A weakly conformal disk differential is injective precisely when it is nonzero.
-The metric in the conformality hypothesis is the original target metric. -/
 theorem DiskMapConformalAt.injective_mfderiv_iff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
@@ -73,8 +71,6 @@ theorem DiskMapConformalAt.injective_mfderiv_iff
     have him : (v - w).im = 0 := by nlinarith [sq_nonneg (v - w).re]
     exact sub_eq_zero.mp (Complex.ext hre him)
 
-/-- The original Morrey disk has finitely many noninjective differentials on
-any compact subset of its interior. -/
 theorem IsMorreyDisk.finite_not_injective_mfderiv_of_isCompact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]

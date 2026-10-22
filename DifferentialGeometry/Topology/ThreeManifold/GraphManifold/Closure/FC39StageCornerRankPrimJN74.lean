@@ -1,31 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesCornerJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerLocalJN74
 
-/-!
-# Draft 74, `hrank`: the corner rank and descended data from the endpoint primitives
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G29 (suffix `_JN74`). The input
-`hrank : ∀ e, ∃ K : CornerRank74 F G e, Nonempty (CornerDescended74 K)` of the gate, from the SAME
-per-endpoint EDP05 primitives as `local_faces` at the corners (the descended face equation `b_e`:
-smooth on `U ∋ e`, `db(e) ≠ 0`, `C₂ ∩ U = {b ≥ 0}`, `h_F = b ∘ q₁` on an open set around the rim):
-
-* `cornerRankDescended_of_prim_JN74`: `exists_cornerRank_descended_of_local_JN74` with its open set
-  `N` built from the face model (`exists_faceModel_JN74`), the rim neighbourhood, and the connected
-  component neighbourhood of `e` (`exists_nhds_component_iff_JN74`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
@@ -34,7 +21,6 @@ namespace StageCutRows74
 
 variable {R : StageCutRows74 A D}
 
-/-- **`CornerRank74` and `CornerDescended74` at an endpoint from the EDP05 primitives.** -/
 theorem cornerRankDescended_of_prim_JN74 [IsEmpty (Fin n)] {F : JunctionFaceFacts74 A D R}
     {G : JunctionRimFacts74 A D R}
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
@@ -145,4 +131,4 @@ theorem cornerRankDescended_of_prim_JN74 [IsEmpty (Fin n)] {F : JunctionFaceFact
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

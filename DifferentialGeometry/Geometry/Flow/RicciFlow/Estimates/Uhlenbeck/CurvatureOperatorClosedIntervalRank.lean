@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositiv
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle CovariantDerivative Set
 open DifferentialGeometry.Geometry.Connection
@@ -135,4 +135,4 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
     intro t ht x
     exact (hArank t ⟨ht.1.le, ht.2.trans hδ.2⟩ x).symm.trans (hq t ht x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

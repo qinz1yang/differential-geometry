@@ -3,11 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -15,7 +15,6 @@ theorem contMDiff_shift_CPA2 {b : ℝ} (hb : 0 ≤ b) :
     ContMDiff halfCollarModel halfCollarModel ∞ (shift_CPA2 b) :=
   contMDiff_fst.prodMk ((contMDiff_halfShift_CPA2 hb).comp contMDiff_snd)
 
-/-- The shifted cusp parametrization is an isometric immersion for the rescaled cusp. -/
 theorem deepCuspIsometry_CPA2 {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count) (p : CuspHalfSpace)
     (v w : TangentSpace halfCollarModel p) :
     H.metric.inner (deepCuspMap_CPA2 T b i p)
@@ -44,4 +43,4 @@ theorem deepCuspIsometry_CPA2 {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count) (p : Cu
   rw [this]
   ring
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

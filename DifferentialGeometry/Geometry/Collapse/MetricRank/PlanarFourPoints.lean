@@ -1,22 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarCone
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Four points in the plane (review 75, section C.3, S-X144 group G5)
-
-`not_four_points_plane_ratio_SMR`: four points of `ℝ²` cannot have all six distances in `[a, b]`
-with `b² < 2 a²` (max / min distance of four planar points is `≥ √2`). Proof: every angle of every
-triangle among the four points is strictly acute (`cos ≥ (2 a² - b²) / (2 b²) > 0`); but the three
-vectors from one point are linearly dependent in `ℝ²`
-(`(v × w) u + (w × u) v + (u × v) w = 0`), and the sign pattern of the three cross products gives
-either a convex-hull relation (`all_same_sign_SMR`) or a cone relation (`cone_of_relation_SMR`),
-both impossible for acute configurations (`PlanarCone.lean`).
-With `a = 5 - e`, `b = 5 + e`, `e ≤ 19/25`: `(5 + e) / (5 - e) ≤ 144/106 < √2`.
--/
-
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem pos_or_of_nonneg_ne_zero_SMR {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (hne : ¬ (a = 0 ∧ b = 0 ∧ c = 0)) : 0 < a ∨ 0 < b ∨ 0 < c := by
@@ -24,8 +11,6 @@ theorem pos_or_of_nonneg_ne_zero_SMR {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
   rw [not_or, not_or, not_lt, not_lt, not_lt] at hcon
   exact hne ⟨le_antisymm hcon.1 ha, le_antisymm hcon.2.1 hb, le_antisymm hcon.2.2 hc⟩
 
-/-- Sign analysis of the planar relation `a (P 0 - P 3) + b (P 1 - P 3) + c (P 2 - P 3) = 0` among
-four acute points. -/
 theorem no_relation_acute_four_SMR {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (P : Fin 4 → V)
     (hP : ∀ i j k : Fin 4, i ≠ j → i ≠ k → j ≠ k → 0 < inner ℝ (P j - P i) (P k - P i))
@@ -82,14 +67,12 @@ theorem inner_fin_two_SMR (x y : EuclideanSpace ℝ (Fin 2)) :
   simp [PiLp.inner_apply, Fin.sum_univ_two]
   ring
 
-/-- Three vectors of `ℝ²` are linearly dependent through their cross products. -/
 theorem rel_fin_two_SMR (u v w : EuclideanSpace ℝ (Fin 2)) :
     (v 0 * w 1 - v 1 * w 0) • u + (w 0 * u 1 - w 1 * u 0) • v + (u 0 * v 1 - u 1 * v 0) • w =
       0 := by
   ext k
   fin_cases k <;> simp <;> ring
 
-/-- Two parallel vectors `u`, `w` of `ℝ²` (`w × u = 0`) satisfy `⟪u, w⟫ u = ‖u‖² w`. -/
 theorem rel_deg_SMR (u w v : EuclideanSpace ℝ (Fin 2)) (hb : w 0 * u 1 - w 1 * u 0 = 0) :
     (u 0 * w 0 + u 1 * w 1) • u + (0 : ℝ) • v + (-(u 0 ^ 2 + u 1 ^ 2)) • w = 0 := by
   ext k
@@ -99,7 +82,6 @@ theorem rel_deg_SMR (u w v : EuclideanSpace ℝ (Fin 2)) (hb : w 0 * u 1 - w 1 *
   · simp
     linear_combination (u 0) * hb
 
-/-- **Four points of the plane with all angles of all triangles strictly acute do not exist.** -/
 theorem not_acute_four_points_plane_SMR (P : Fin 4 → EuclideanSpace ℝ (Fin 2))
     (hP : ∀ i j k : Fin 4, i ≠ j → i ≠ k → j ≠ k → 0 < inner ℝ (P j - P i) (P k - P i)) :
     False := by
@@ -126,8 +108,6 @@ theorem not_acute_four_points_plane_SMR (P : Fin 4 → EuclideanSpace ℝ (Fin 2
   · exact no_relation_acute_four_SMR P hP
       (rel_fin_two_SMR (P 0 - P 3) (P 1 - P 3) (P 2 - P 3)) hdeg
 
-/-- In an inner product space, the inner product at the apex of a triangle is controlled by the
-three side lengths. -/
 theorem inner_pos_of_dist_bounds_SMR {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {a b : ℝ} (hab : b ^ 2 < 2 * a ^ 2) {x y z : V} (hxy : a ≤ ‖y - x‖ ∧ ‖y - x‖ ≤ b)
     (hxz : a ≤ ‖z - x‖ ∧ ‖z - x‖ ≤ b) (hyz : a ≤ ‖y - z‖ ∧ ‖y - z‖ ≤ b)
@@ -139,8 +119,6 @@ theorem inner_pos_of_dist_bounds_SMR {V : Type*} [NormedAddCommGroup V] [InnerPr
   have h3 : ‖y - z‖ ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hyz.2 2
   nlinarith
 
-/-- **C.3, the planar four-point lemma**: four points of `ℝ²` do not have all six distances in
-`[a, b]` when `b² < 2 a²` (max / min distance of four planar points is `≥ √2`). -/
 theorem not_four_points_plane_ratio_SMR {a b : ℝ} (ha : 0 < a) (hab : b ^ 2 < 2 * a ^ 2)
     (z : Fin 4 → EuclideanSpace ℝ (Fin 2))
     (hz : ∀ i j, i ≠ j → a ≤ dist (z i) (z j) ∧ dist (z i) (z j) ≤ b) : False := by
@@ -151,8 +129,6 @@ theorem not_four_points_plane_ratio_SMR {a b : ℝ} (ha : 0 < a) (hab : b ^ 2 < 
   rw [dist_eq_norm] at h1 h2 h3
   exact inner_pos_of_dist_bounds_SMR hab h1 h2 h3 ha
 
-/-- The numerical form of C.3: `5 - e ≤ d ≤ 5 + e` with `e ≤ 19/25` for all six distances of
-four planar points is impossible, because `(5 + e)/(5 - e) ≤ 144/106 < √2`. -/
 theorem not_four_points_plane_five_SMR {e : ℝ} (he : e ≤ 19 / 25)
     (z : Fin 4 → EuclideanSpace ℝ (Fin 2))
     (hz : ∀ i j, i ≠ j → 5 - e ≤ dist (z i) (z j) ∧ dist (z i) (z j) ≤ 5 + e) : False := by
@@ -161,27 +137,21 @@ theorem not_four_points_plane_five_SMR {e : ℝ} (he : e ≤ 19 / 25)
   refine not_four_points_plane_ratio_SMR (a := 5 - e) (b := 5 + e) (by linarith) ?_ z hz
   nlinarith
 
-/-- The review's last inequality: `144 / 106 < √2` (equivalently `144² < 2 · 106²`). -/
 theorem ratio_lt_sqrt_two_SMR : (144 : ℝ) / 106 < Real.sqrt 2 := by
   rw [Real.lt_sqrt (by norm_num)]
   norm_num
 
-/-- The ratio form: `(5 + e) / (5 - e) ≤ 144/106` for `0 ≤ e ≤ 19/25`. -/
 theorem ratio_five_le_SMR {e : ℝ} (he : e ≤ 19 / 25) :
     (5 + e) / (5 - e) ≤ 144 / 106 := by
   rw [div_le_div_iff₀ (by linarith) (by norm_num)]
   linarith
 
-/-- The distance between two points given by coordinates. -/
 theorem dist_pair_SMR (x y c d : ℝ) :
     dist (!₂[x, y] : EuclideanSpace ℝ (Fin 2)) !₂[c, d] =
       Real.sqrt ((x - c) ^ 2 + (y - d) ^ 2) := by
   rw [EuclideanSpace.dist_eq]
   simp [Fin.sum_univ_two, Real.dist_eq, sq_abs]
 
-/-- **Consumer (explicit numbers, `ℝ²`).** The equilateral triangle `(0, 0)`, `(5, 0)`,
-`(5/2, 5 √3 / 2)` of side `5` has no fourth point of the plane whose distances to the three
-vertices all lie in `[106/25, 144/25] = [5 - 19/25, 5 + 19/25]`. -/
 theorem plane_no_fourth_point_SMR (D : EuclideanSpace ℝ (Fin 2))
     (hA : 106 / 25 ≤ dist D !₂[0, 0] ∧ dist D !₂[0, 0] ≤ 144 / 25)
     (hB : 106 / 25 ≤ dist D !₂[5, 0] ∧ dist D !₂[5, 0] ≤ 144 / 25)
@@ -223,4 +193,4 @@ theorem plane_no_fourth_point_SMR (D : EuclideanSpace ℝ (Fin 2))
       | exact mk _ _ hC
       | exact mk _ _ (by rw [dist_comm]; exact hC)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

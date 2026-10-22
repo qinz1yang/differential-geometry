@@ -8,28 +8,6 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
 import DifferentialGeometry.Bundle.Frame
 
-/-!
-# The Hessian of the collar height (statement G, clause (v): the boundary is convex)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` with `K ≥ 1` and `0 ≤ δ ≤ 1/100`, let
-`ζ = z ∘ e⁻¹` be the collar height and `Hess ζ` its Hessian for the Levi-Civita connection of `g`
-(the EXISTING Hessian `(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)`).
-
-* `CuspEmbedding.three_eighths_inner_le_neg_hessian_height` (core bound): on the whole collar
-  `e '' cuspDomain`, boundary included, every `v` with `dζ(v) = 0` has
-  `(3/8)·g(v,v) ≤ −Hess ζ(v,v)`;
-* `CuspEmbedding.inner_div_four_mul_abs_le_neg_hessian_height` (clause (v), corrected chart-free
-  form, see `docs/geometrization/chapter13/errata-boundary-geometry-G-II-20261004.md`): for
-  `y ∈ X`, `g(v,v)/4 · |dζ(u)| ≤ −Hess ζ(v,v) · √g(u,u)`, i.e. `II ≥ g/4` for the outward normal
-  `−grad ζ / ‖dζ‖_g`.
-
-Route (valid at boundary points): the Koszul formula of the tree's Levi-Civita connection
-(`leviCivitaConnectionOfMetric_inner_eq_koszulScalar`, any point) for the pushforwards by `e` of
-fields that are constant in the cusp chart at `p` (their brackets vanish), compared with the
-Koszul formula of the model metric and with the Leibniz evaluation of `∇_H (e^*g − H)` (G1.a);
-the model value `Hess_H z(a,a) = −½ H(a,a)` on horizontal vectors comes from the explicit metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +15,7 @@ noncomputable section
 open Bundle Set Filter Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.TensorLieDeriv
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,7 +33,6 @@ private theorem cuspHess_t2Half : T2Space (EuclideanHalfSpace 1) := by
 
 attribute [local instance] cuspHess_t2Half
 
-/-- A chart-constant field is the inverse trivialization applied to its value at the base point. -/
 private theorem cuspHess_extend_eq_symmL {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] (x : M) (v : TangentSpace I x) {y : M}
@@ -83,7 +60,6 @@ private theorem cuspHess_extend_smooth {E H M : Type*} [NormedAddCommGroup E]
   rw [DifferentialGeometry.VectorField.fiberBundleExtend_eq_symmL x v hy, t.symmL_apply hy,
     t.apply_mk_symm hy]
 
-/-- Smooth global vector fields on the cusp agreeing near `p` with all chart-constant fields. -/
 theorem cusp_exists_chartConstant_sections (p : CuspHalfSpace) :
     ∃ V : Ec → ContMDiffSection halfCollarModel Ec ∞
       (TangentSpace halfCollarModel : CuspHalfSpace → Type _),
@@ -98,9 +74,6 @@ theorem cusp_exists_chartConstant_sections (p : CuspHalfSpace) :
     (FiberBundle.mem_baseSet_trivializationAt' p)
   exact ⟨V, hV⟩
 
-/-- On the cusp, near `p`, every chart-constant field at `p` is the product of the torus
-chart-constant field of its torus part (the inverse torus trivialization) and its constant height
-part. -/
 theorem cusp_extend_eq_prod (p : CuspHalfSpace) :
     ∀ᶠ q in 𝓝 p, ∀ c : Ec, FiberBundle.extend (E := (TangentSpace halfCollarModel : CuspHalfSpace → Type _)) Ec
         (x := p) c q =
@@ -117,12 +90,11 @@ theorem cusp_extend_eq_prod (p : CuspHalfSpace) :
   exact (tangentBundleCore (𝓡∂ 1) (EuclideanHalfSpace 1)).coordChange_self
     (achart (EuclideanHalfSpace 1) p.2) q.2 (by simp) c.2
 
-/-- The inverse torus trivialization at the base point is the identity. -/
-theorem torus_symmL_trivializationAt_self (t : Torus) (v : Et) :
+theorem torus_symmL_trivializationAt_self (t : Topology.Torus) (v : Et) :
     (trivializationAt Et (TangentSpace torusModel) t).symmL ℝ t v = v := by
   have h := cuspHess_extend_eq_symmL (I := torusModel) t v
     (FiberBundle.mem_baseSet_trivializationAt' t)
-  exact h.symm.trans (FiberBundle.extend_apply_self (E := (TangentSpace torusModel : Torus → Type _))
+  exact h.symm.trans (FiberBundle.extend_apply_self (E := (TangentSpace torusModel : Topology.Torus → Type _))
     Et (x := t) v)
 
 end Fields
@@ -134,7 +106,6 @@ attribute [local instance] cuspHess_t2Half
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {δ : ℝ} {X : Set W.Carrier}
 
-/-- A smooth metric applied to two `C¹` vector fields is `C¹`. -/
 private theorem cuspHess_contMDiffAt_inner {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -154,8 +125,6 @@ private theorem cuspHess_contMDiffAt_inner {E H M : Type*} [NormedAddCommGroup E
   rw [contMDiffAt_totalSpace] at h
   exact h.2
 
-/-- The chart representative at `p` of the metric error of a cusp embedding is differentiable
-(within the model range) at the chart image of `p`, boundary points included (`K ≥ 1`). -/
 theorem CuspEmbedding.differentiableWithinAt_chart_metricError (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
     DifferentiableWithinAt ℝ
@@ -203,9 +172,6 @@ theorem CuspEmbedding.differentiableWithinAt_chart_metricError (e : CuspEmbeddin
   exact ((bilinToTensor0SModel Ec).contDiff.contDiffAt.comp_contDiffWithinAt _ hB).differentiableWithinAt
     (by norm_num)
 
-/-- **The Hessian of the collar height on a pushforward slot.** If the height component of a
-smooth vector field `V` on the cusp is constant near `p`, then
-`Hess ζ (v, De(V p)) = − dζ(∇_v (e_* V))`, boundary points included (`K ≥ 1`). -/
 theorem CuspEmbedding.hessian_height_pushforward (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (V : ContMDiffSection halfCollarModel Ec ∞
@@ -264,8 +230,6 @@ theorem CuspEmbedding.hessian_height_pushforward (e : CuspEmbedding W g K δ X) 
     rfl
   rw [h0, zero_sub]
 
-/-- The Koszul formula for three differentiable vector fields whose pairwise brackets vanish at
-`x` (boundary points allowed). -/
 private theorem cuspHess_koszul {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -284,10 +248,6 @@ private theorem cuspHess_koszul {E H M : Type*} [NormedAddCommGroup E] [NormedSp
   rw [h]
   simp only [koszulScalar, directionalDerivAlong, hXY, hYZ, hZX, map_zero, sub_zero, add_zero]
 
-/-- **Koszul formula for pushforwards of commuting fields.** For smooth fields `Va, Vb, Vc` on the
-cusp with vanishing brackets at `p`, the Levi-Civita connection of `g` on their pushforwards by
-`e` is computed by the derivatives at `p` of the pulled-back inner products (`K ≥ 1`, boundary
-points included). -/
 theorem CuspEmbedding.inner_leviCivita_pushforward (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (Va Vb Vc : ContMDiffSection halfCollarModel Ec ∞
@@ -337,7 +297,6 @@ theorem CuspEmbedding.inner_leviCivita_pushforward (e : CuspEmbedding W g K δ X
       ((V.contMDiff _).mdifferentiableAt (by simp)) ((V'.contMDiff _).mdifferentiableAt (by simp)) ?_
     rw [hinvp]
     exact h
-  -- the pulled-back inner products
   have hfun : ∀ V V' : ContMDiffSection halfCollarModel Ec ∞
       (TangentSpace halfCollarModel : CuspHalfSpace → Type _),
       (fun y => g.inner y (P V y) (P V' y)) =ᶠ[𝓝 (e.toFun p)]
@@ -370,7 +329,6 @@ theorem CuspEmbedding.inner_leviCivita_pushforward (e : CuspEmbedding W g K δ X
   rw [hdir Vb Vc Va, hdir Vc Va Vb, hdir Va Vb Vc, hPp Va, hPp Vc] at hk
   exact hk
 
-/-- **Leibniz evaluation of `∇_H (e^*g − H)` on smooth fields (G1.a for the cusp).** -/
 theorem CuspEmbedding.metricCovariantDerivative_metricError_apply (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (Vx Vy Vw : ContMDiffSection halfCollarModel Ec ∞
@@ -415,8 +373,6 @@ theorem CuspEmbedding.metricCovariantDerivative_metricError_apply (e : CuspEmbed
   rw [h, hpairfun, mvfderiv_fun_sub hĜ hHd, Fin.sum_univ_two]
   rfl
 
-/-- First-order binding of the metric error: `|∇_H (e^*g − H)(x; y, w)| ≤ δ |x|_H |y|_H |w|_H`
-on the cusp domain (`K ≥ 1`). -/
 theorem CuspEmbedding.abs_metricCovariantDerivative_metricError_le (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (x y w : TangentSpace halfCollarModel p) :
@@ -453,7 +409,6 @@ theorem CuspEmbedding.abs_metricCovariantDerivative_metricError_le (e : CuspEmbe
 private theorem cuspHess_fromTangentSpace (y w : ℝ) :
     (NormedSpace.fromTangentSpace y : TangentSpace 𝓘(ℝ, ℝ) y ≃L[ℝ] ℝ) w = w := rfl
 
-/-- The differential of `q ↦ e^{-z(q)}` on the cusp. -/
 private theorem cuspHess_hasMFDerivAt_expHeight (p : CuspHalfSpace) :
     HasMFDerivAt halfCollarModel 𝓘(ℝ, ℝ) (fun q : CuspHalfSpace => Real.exp (-(q.2.val 0))) p
       ((ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (Real.exp (-(p.2.val 0)) * -1)).comp
@@ -480,8 +435,6 @@ private theorem cuspHess_expHeight_deriv_apply (p : CuspHalfSpace)
   change (v.2 0) * (Real.exp (-(p.2.val 0)) * -1) = _
   ring
 
-/-- **The model Christoffel symbol in the height direction.** For chart-constant fields at `p`, the
-height component of `∇^H_a V_b` is `½ e^{-z} g_T(a₁, b₁)` (boundary points included). -/
 theorem cusp_leviCivita_height (Hc : HyperbolicCusp) (p : CuspHalfSpace)
     (V : Ec → ContMDiffSection halfCollarModel Ec ∞
       (TangentSpace halfCollarModel : CuspHalfSpace → Type _))
@@ -508,7 +461,6 @@ theorem cusp_leviCivita_height (Hc : HyperbolicCusp) (p : CuspHalfSpace)
   have hk := cuspHess_koszul Hc.metric (hd a) (hd b) (hd ez) (hbr a b) (hbr b ez) (hbr ez a)
   rw [hVp a, hVp b, hVp ez] at hk
   have hprod := (cusp_extend_eq_prod p).and hV
-  -- the left side is the height component
   have hL : Hc.metric.inner p (leviCivitaConnectionOfMetric Hc.metric (fun q => V b q) p a) ez =
       (leviCivitaConnectionOfMetric Hc.metric (fun q => V b q) p a).2 0 := by
     refine (Hc.metric_formula p _ _).trans ?_
@@ -517,7 +469,6 @@ theorem cusp_leviCivita_height (Hc : HyperbolicCusp) (p : CuspHalfSpace)
       ((leviCivitaConnectionOfMetric Hc.metric (fun q => V b q) p) a).1 (0 : Et) = 0 from
       (Hc.torusMetric.inner p.1 _).map_zero]
     ring
-  -- the two mixed terms vanish
   have hmix : ∀ c : Ec, (fun q => Hc.metric.inner q (V c q) (V ez q)) =ᶠ[𝓝 p]
       fun _ => c.2 0 := fun c => by
     filter_upwards [hprod] with q hq
@@ -535,8 +486,7 @@ theorem cusp_leviCivita_height (Hc : HyperbolicCusp) (p : CuspHalfSpace)
   have h2 : mvfderiv halfCollarModel (fun q => Hc.metric.inner q (V ez q) (V a q)) p b = 0 := by
     rw [mvfderiv_eq_of_eventuallyEq (hmix' a), mvfderiv_const]
     rfl
-  -- the vertical derivative of the horizontal inner product
-  let F : Torus → ℝ := fun t => Hc.torusMetric.inner t
+  let F : Topology.Torus → ℝ := fun t => Hc.torusMetric.inner t
     ((trivializationAt Et (TangentSpace torusModel) p.1).symmL ℝ t a.1)
     ((trivializationAt Et (TangentSpace torusModel) p.1).symmL ℝ t b.1)
   have hab : (fun q => Hc.metric.inner q (V a q) (V b q)) =ᶠ[𝓝 p]
@@ -595,7 +545,6 @@ private theorem cuspHess_alg {δ na nb nD : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤
   have h1 : 2 * δ * na * nb * nD ≤ nD * nD := mul_le_mul_of_nonneg_right hcon'.le hnD
   nlinarith
 
-/-- A vector `u` of the cusp with `H(u, w) = 0` for every `w` vanishes. -/
 private theorem cuspHess_eq_zero_of_inner (Hc : HyperbolicCusp) {p : CuspHalfSpace}
     {u : TangentSpace halfCollarModel p} (h : ∀ w, Hc.metric.inner p u w = 0) : u = 0 := by
   by_contra hu
@@ -603,7 +552,6 @@ private theorem cuspHess_eq_zero_of_inner (Hc : HyperbolicCusp) {p : CuspHalfSpa
   rw [h u] at this
   exact lt_irrefl 0 this
 
-/-- **Symmetry of the model Christoffel symbols** on chart-constant fields at `p`. -/
 theorem cusp_leviCivita_symm (Hc : HyperbolicCusp) (p : CuspHalfSpace)
     (V : Ec → ContMDiffSection halfCollarModel Ec ∞
       (TangentSpace halfCollarModel : CuspHalfSpace → Type _))
@@ -658,10 +606,6 @@ private theorem cuspHess_three_error_le {δ na nb nD ta tb tc : ℝ}
     (1 / 2 : ℝ) * (ta + tb - tc) ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
   linarith only [h1, h2, h3]
 
-/-- **The cusp-height Hessian estimate (Z-H), all pairs.** For a cusp embedding with `K ≥ 1` and
-`0 ≤ δ ≤ 1/4`, at every point of the cusp domain (height zero included), for all `a, b`,
-`|Hess_g ζ(De a, De b) + ½ e^{-z} g_T(a₁, b₁)| ≤ 2 δ |a|_H |b|_H`, where `ζ = z ∘ e⁻¹` and
-`Hess_g` is the existing Hessian of the Levi-Civita connection of `g`. -/
 theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (a b : Ec) :
     |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
@@ -688,7 +632,6 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   have hheight : ∀ c : Ec, ∀ᶠ q in 𝓝 p, (V c q).2 0 = (V c p).2 0 := fun c => by
     filter_upwards [(cusp_extend_eq_prod p).and hV] with q hq
     rw [hq.2 c, hq.1 c, hVp c]
-  -- notation
   let Gp : Ec → Ec → ℝ := fun u v => g.inner (e.toFun p)
     (mfderiv halfCollarModel W.model e.toFun p u) (mfderiv halfCollarModel W.model e.toFun p v)
   let Hp : Ec → Ec → ℝ := fun u v => e.cusp.metric.inner p u v
@@ -701,11 +644,9 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   let nT : Ec → Ec → Ec → ℝ := fun x y z =>
     metricCovariantDerivative e.cusp.metric 2 (cuspMetricError g e.cusp e.toFun) p
       (Fin.cons x ![y, z])
-  -- the Hessian
   have hHess := e.hessian_height_pushforward (g := g) hK hp (V b) (hheight b)
     (mfderiv halfCollarModel W.model e.toFun p a)
   rw [hVp b] at hHess
-  -- the vector γ
   obtain ⟨A₀, hA⟩ := e.isInvertible_mfderiv hp
   let A : Ec ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := A₀
   have hAD : ∀ v : Ec, A v = mfderiv halfCollarModel W.model e.toFun p v := fun v =>
@@ -728,7 +669,6 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
     rw [hHess]
     change -mvfderiv W.model (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) w = _
     rw [hdζ]
-  -- Koszul on W
   have hKW : ∀ c : Ec, Gp γ c = (1 / 2 : ℝ) * (dG a b c + dG b c a - dG c a b) := fun c => by
     have h := e.inner_leviCivita_pushforward (g := g) hK hp (V a) (V b) (V c) (hbr a b) (hbr b c)
       (hbr c a)
@@ -737,24 +677,20 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
       (mfderiv halfCollarModel W.model e.toFun p c) = _
     rw [hγ]
     exact h
-  -- Koszul on the model
   have hKH : ∀ c : Ec, Hp (Γ a b) c = (1 / 2 : ℝ) * (dH a b c + dH b c a - dH c a b) :=
     fun c => by
     have h := cuspHess_koszul e.cusp.metric (hd a) (hd b) (hd c) (hbr a b) (hbr b c) (hbr c a)
     rw [hVp a, hVp b, hVp c] at h
     exact h
-  -- Leibniz evaluation of `∇T`
   have hG1 : ∀ x y z : Ec, nT x y z = dG x y z - dH x y z -
       ((Gp (Γ x y) z - Hp (Γ x y) z) + (Gp y (Γ x z) - Hp y (Γ x z))) := by
     intro x y z
     have h := e.metricCovariantDerivative_metricError_apply (g := g) hK hp (V x) (V y) (V z)
     rw [hVp x, hVp y, hVp z] at h
     exact h
-  -- symmetries
   have hΓs : ∀ x y : Ec, Γ x y = Γ y x := fun x y => cusp_leviCivita_symm e.cusp p V hV x y
   have hGs : ∀ u v : Ec, Gp u v = Gp v u := fun u v => g.symm _ _ _
   have hHs : ∀ u v : Ec, Hp u v = Hp v u := fun u v => e.cusp.metric.symm _ _ _
-  -- the key identity
   have hkey : ∀ c : Ec, Gp (γ - Γ a b) c =
       (1 / 2 : ℝ) * (nT a b c + nT b c a - nT c a b) := fun c => by
     have e1 : Gp (γ - Γ a b) c = Gp γ c - Gp (Γ a b) c := by
@@ -775,7 +711,6 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
     rw [hGs a (Γ b c), hHs a (Γ b c)] at h3
     rw [e1]
     exact cuspHess_koszul_error_alg h1 h2 h3 h4 h5
-  -- the bound on `γ - Γ a b`
   set Dv : Ec := γ - Γ a b with hDvdef
   have hnT : ∀ x y z : Ec, |nT x y z| ≤ δ * Real.sqrt (Hp x x) * Real.sqrt (Hp y y) *
       Real.sqrt (Hp z z) := fun x y z =>
@@ -799,7 +734,6 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
     rw [← hDsq]
     exact hlow.trans hup
   have hnDle : nD ≤ 2 * δ * na * nb := cuspHess_alg hδ0 hδ hna0 hnb0 hnD0 hquad
-  -- the height component
   have hheightD : |Dv.2 0| ≤ nD := Real.abs_le_sqrt (sq_height_le_cusp_inner e.cusp p Dv)
   have hγsplit : γ.2 0 = (Γ a b).2 0 + Dv.2 0 := by
     rw [hDvdef]
@@ -816,9 +750,6 @@ private theorem cuspHess_core_alg {δ Hv Gv Hs : ℝ} (hδ : δ ≤ 1 / 100)
   have h1 := (abs_le.mp hs).2
   nlinarith
 
-/-- **Core bound for the collar height Hessian.** On the whole open collar `e '' cuspDomain`
-(boundary included), for `K ≥ 1` and `0 ≤ δ ≤ 1/100`, every `v` with `dζ(v) = 0` has
-`(3/8)·g(v,v) ≤ −Hess_g ζ(v,v)`. -/
 theorem CuspEmbedding.three_eighths_inner_le_neg_hessian_height (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 100) {y : W.Carrier}
     (hy : y ∈ e.toFun '' cuspDomain) (v : TangentSpace W.model y)
@@ -863,11 +794,6 @@ theorem CuspEmbedding.three_eighths_inner_le_neg_hessian_height (e : CuspEmbeddi
   rw [hva] at hG
   exact cuspHess_core_alg hδ (metric_inner_self_nonneg _ _ _) hG hest'
 
-/-- **Statement G, clause (v): the boundary is uniformly convex** (corrected chart-free form, see
-`docs/geometrization/chapter13/errata-boundary-geometry-G-II-20261004.md`). For `K ≥ 1` and
-`0 ≤ δ ≤ 1/100`, at every point `y` of the boundary component `X` and for all `v, u` with
-`dζ(v) = 0`: `g(v,v)/4 · |dζ(u)| ≤ −Hess_g ζ(v,v) · √g(u,u)`, i.e. `II ≥ g/4` for the outward
-normal `−grad ζ/‖dζ‖_g`. -/
 theorem CuspEmbedding.inner_div_four_mul_abs_le_neg_hessian_height (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 100) :
     let Hζ := (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)

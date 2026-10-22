@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
 
-/-!
-# BCG03: CFS31's source cutoff `ψ₀` of the boundary chain, bound to the actual map (lane BAUG-D)
-
-The first component of `BoundaryGaf02Chain.cutoff_bindings` on the ACTUAL slot
-(`actualSlotsV2_BAUGD`, cutoff `ψ₀ = cutoffZero_BAUGD`, CFS31's source cutoff on the circle blocks
-of `H^∂`), at the actual augmented map `F_∂ = S.boundaryOriginalMap` on the WHOLE original carrier
-`W` (closed twin `gaf02_stageOne_sourceCutoff`; kernel `markerLocalitySourceCutoff_row`):
-smooth, `[0, 1]`-valued, exact plateau over `‖η_j‖ < 6` on `B(j, 200ρ_j)`, closed support
-localizing the ORIGINAL point to an INTERIOR point with `‖η_j‖ ≤ 13/2`, and
-`‖Dψ₀(F_∂ p)‖ ≤ b₀/ρ(p)` with the early constant `b₀ = cutoffZeroConst_BAUGD`.
-
-* the circle blocks of `F_∂` on `W`: `circleCutoffW_BAUGD`, `circleCoordW_BAUGD` (zero extensions),
-  `circleVector_boundaryOriginalMap_BAUGD` (`u_j(F_∂ p) = (ρ_j ζ_j(p)) η_j(p)`, `v_j(F_∂ p) = ρ_j ζ_j(p)`);
-* the comparability `circle_scale_comparable_BAUGD` (`ζ_j(p) > 0 ⟹ 3ρ_j/4 ≤ ρ(p) ≤ 5ρ_j/4`, from
-  `ρ` Λ-Lipschitz for `g`, T3B's consumer-ball transport, and `200Λ ≤ 1/4`);
-* the multiplicity `circle_count_BAUGD` (the circle family's own `multiplicity` field, the early
-  constant `circleCount_BAUGD`);
-* **`cutoffZero_binding_BAUGD`** (the chain's `cutoff_bindings.1` verbatim, at `b_cut ≥ b₀`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
@@ -45,15 +25,12 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The circle family's multiplicity constant (the real bound of its `multiplicity` field). -/
 def circleCountReal_BAUGD : ℝ :=
   modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
     modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)
 
-/-- The circle multiplicity `N₀ = ⌊…⌋₊` (early, independent of the member). -/
 def circleCount_BAUGD : ℕ := ⌊circleCountReal_BAUGD⌋₊
 
-/-- CFS31's early derivative constant of `ψ₀`: `b₀ = 10⁴ (N₀ + 1)² P₀⁴`. -/
 def cutoffZeroConst_BAUGD : ℝ :=
   10 ^ 4 * ((circleCount_BAUGD : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
 
@@ -72,19 +49,16 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The circle cutoff `ζ_j` on `W` (zero extension of the family's cutoff from `W°`). -/
 def circleCutoffW_BAUGD (j : S.CircleIdx_BAUGD) : W.Carrier → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   Subtype.val.extend (S.family.circle.cutoff j.1) 0
 
-/-- The circle coordinate `η_j` on `W` (zero extension from `W°`). -/
 def circleCoordW_BAUGD (j : S.CircleIdx_BAUGD) : W.Carrier → ℝ² :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   Subtype.val.extend (S.family.circle.coord_BAUGA j.1) 0
 
-/-- The circle chart domain `B(j, 200ρ_j)` (in `d_ĝ`) as a subset of `W`. -/
 def circleDomW_BAUGD (j : S.CircleIdx_BAUGD) : Set W.Carrier :=
   letI := inducedMetricSpace S.completion.metric
   Subtype.val '' ball j.1 (200 * S.rho j.1)
@@ -115,8 +89,6 @@ theorem circleCoordW_of_notMem_BAUGD (j : S.CircleIdx_BAUGD) {p : W.Carrier}
   rw [Function.extend_apply' _ _ _ hp]
   rfl
 
-/-- **The circle blocks of `F_∂` on `W`**: `u_j(F_∂ p) = (ρ_j ζ_j(p)) • η_j(p)` and
-`v_j(F_∂ p) = ρ_j ζ_j(p)` (both zero at boundary points). -/
 theorem circleBlock_boundaryOriginalMap_BAUGD (j : S.CircleIdx_BAUGD) (p : W.Carrier) :
     S.circleVector_BAUGD j (S.boundaryOriginalMap p) =
         (S.rho j.1 * S.circleCutoffW_BAUGD j p) • S.circleCoordW_BAUGD j p ∧
@@ -140,7 +112,6 @@ theorem circleBlock_boundaryOriginalMap_BAUGD (j : S.CircleIdx_BAUGD) (p : W.Car
       blockMarkerCLM_apply, hslot, Pi.zero_apply, mul_zero, zero_smul]
     exact ⟨rfl, rfl⟩
 
-/-- The circle cutoff vanishes off its chart domain. -/
 theorem circleCutoffW_eq_zero_BAUGD (j : S.CircleIdx_BAUGD) (p : W.Carrier)
     (hp : p ∉ S.circleDomW_BAUGD j) : S.circleCutoffW_BAUGD j p = 0 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -153,7 +124,6 @@ theorem circleCutoffW_eq_zero_BAUGD (j : S.CircleIdx_BAUGD) (p : W.Carrier)
     exact hp ⟨q, S.family.circle.tsupport_subset_ball j.1 hj (subset_tsupport _ h), rfl⟩
   · exact S.circleCutoffW_of_notMem_BAUGD j hq
 
-/-- The plateau: on the chart domain, `‖η_j‖ < 6 ⟹ ζ_j = 1`. -/
 theorem circleCutoffW_eq_one_BAUGD (j : S.CircleIdx_BAUGD) (p : W.Carrier)
     (hp : p ∈ S.circleDomW_BAUGD j) (hη : ‖S.circleCoordW_BAUGD j p‖ < 6) :
     S.circleCutoffW_BAUGD j p = 1 := by
@@ -169,9 +139,6 @@ theorem circleCutoffW_eq_one_BAUGD (j : S.CircleIdx_BAUGD) (p : W.Carrier)
   simp only [CircleFamilyOn.coord_BAUGA, hj, ↓reduceDIte] at hη'
   exact S.family.circle.cutoff_eq_one j.1 hj q hd (hη'.le.trans (by norm_num))
 
-/-- **Comparability on the circle supports**: `ζ_j(p) > 0 ⟹ 3ρ_j/4 ≤ ρ(p) ≤ 5ρ_j/4` (`ρ` is
-`Λ`-Lipschitz for `g`; T3B's consumer-ball transport identifies `d_g` with `d_ĝ` on `B(j, K₀ρ_j)`;
-`200Λ ≤ 1/4` from the Λ–Δ clause). -/
 theorem circle_scale_comparable_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (j : S.CircleIdx_BAUGD) (p : W.Carrier) (hpos : 0 < S.circleCutoffW_BAUGD j p) :
@@ -213,7 +180,6 @@ theorem circle_scale_comparable_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   have h4 := abs_le.mp (h2.trans h3)
   constructor <;> linarith [h4.1, h4.2]
 
-/-- **The circle multiplicity**: at every point of `W` at most `N₀` circle cutoffs are positive. -/
 theorem circle_count_BAUGD (p : W.Carrier) :
     (Finset.univ.filter fun j : S.CircleIdx_BAUGD => 0 < S.circleCutoffW_BAUGD j p).card ≤
       circleCount_BAUGD := by
@@ -249,7 +215,6 @@ theorem circle_count_BAUGD (p : W.Carrier) :
     exact_mod_cast this
   exact Nat.le_floor (hcard.trans hM)
 
-/-- The circle reference coordinate `circleEta_BIF` is the circle block coordinate on `W°`. -/
 theorem circleEta_eq_circleCoordW_BAUGD (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.circleEta_BIF j.1 q = S.circleCoordW_BAUGD j q.val := by
   let _ := inducedMetricSpace S.completion.metric
@@ -265,8 +230,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- **`ψ₀` bound to the actual map** (the first component of `BoundaryGaf02Chain.cutoff_bindings`
-on the actual slot, with the early constant `b₀ = cutoffZeroConst_BAUGD`). -/
 theorem cutoffZero_binding_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     letI := inducedMetricSpace S.completion.metric
@@ -307,8 +270,6 @@ theorem cutoffZero_binding_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     rw [S.circleEta_eq_circleCoordW_BAUGD jj q]
     exact hη
 
-/-- **Consumer: the chain's `cutoff_bindings.1` on the actual slot** at every `b_cut ≥ b₀`
-(verbatim the first conjunct of `BoundaryGaf02Chain.cutoff_bindings` with `Φ = actualSlotsV2_BAUGD S`). -/
 theorem cutoffZero_binding_of_le_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) {bcut : ℝ}
     (hbcut : cutoffZeroConst_BAUGD ≤ bcut) :

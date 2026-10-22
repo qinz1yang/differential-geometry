@@ -62,7 +62,6 @@ theorem iteratedFDeriv_norm_le_of_pointwise_of_local_jet_bounds
     (Set.singleton_subset_iff.mpr hx) hf hf₀ r).tendsto_at (Set.mem_singleton x)
   exact le_of_tendsto hjet.norm hC
 
-
 variable {A : Type*} [TopologicalSpace A] [FirstCountableTopology A]
 
 theorem continuousOn_spatial_iteratedFDeriv_of_local_jet_bounds

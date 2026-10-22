@@ -3,14 +3,6 @@ import DifferentialGeometry.Geometry.Measure.Area.LeastAreaReparametrization
 import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
 import DifferentialGeometry.Topology.LoopSpace.MonotoneLiftApproximation
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry Function
@@ -22,9 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M] [Nonempty M]
-
-
-
 
 theorem leastSpanningArea_comp_monotone_lift (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ δ : lipschitzContractibleLoop g) {ψ : ℝ → ℝ}

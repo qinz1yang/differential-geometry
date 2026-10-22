@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 section RampSupport
 namespace ProductCurve
@@ -358,7 +358,6 @@ private theorem ramp_slice_isEmbedding {E : Type*} [NormedAddCommGroup E] [Norme
   (Continuous.isClosedEmbedding (ramp_slice_continuous c g lambda hc ht)
     (ramp_slice_injective c g lambda hlambda hc hangle hdegree ht)).isEmbedding
 
-
 def productEmbeddedCoordinates {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -453,8 +452,6 @@ private theorem productCylinder_continuousAt_congr {E : Type*} [NormedAddCommGro
   filter_upwards [hg _ ⟨c, m, ε, hε, rfl⟩ hgs, h] with q hq hqeq
   exact ((productCylinder_generateFrom_congr e hqeq) _ ⟨c, m, ε, hε, rfl⟩).mpr hq
 
-
-
 private theorem continuousAt_comp {α β X : Type*} (tα : TopologicalSpace α)
     (tβ : TopologicalSpace β) (tX : TopologicalSpace X) {f : α → β} {g : β → X} {x : α}
     (hg : @ContinuousAt β X tβ tX g (f x)) (hf : @ContinuousAt α β tα tβ f x) :
@@ -473,10 +470,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SigmaCompactSpace M] [hT2 : T2Space M] [hCompact : CompactSpace M]
     [hNonempty : Nonempty M] [hBoundary : I.Boundaryless]
 
-
-
 variable {D : RealTimeInterval} {a b s v : ℝ}
-
 
 structure RampAngleInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H]
@@ -728,4 +722,4 @@ theorem rfs_csf_ramp_family (B : RicciBackground (I := I) (M := M) D a b)
       ((hS p).2 (initial p) (hsmooth p) (hramp p)).2.1,
       ((hS p).2 (initial p) (hsmooth p) (hramp p)).2.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

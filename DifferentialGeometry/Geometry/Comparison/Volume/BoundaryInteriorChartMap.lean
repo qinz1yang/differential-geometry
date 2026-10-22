@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-The original interior chart composed with genuine inclusion is a local diffeomorphism.
-Its source is an actual open subset of the true interior with the new boundaryless atlas.
--/
-
 set_option autoImplicit false
 
 noncomputable section

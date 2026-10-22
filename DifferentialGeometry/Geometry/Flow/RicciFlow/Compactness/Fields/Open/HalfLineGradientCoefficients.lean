@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness

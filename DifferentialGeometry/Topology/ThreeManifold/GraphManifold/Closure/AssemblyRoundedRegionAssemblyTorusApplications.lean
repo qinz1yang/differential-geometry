@@ -1,32 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionAssemblyTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormMeasure
 
-/-!
-# Consumers of FC42 packet T4b
-
-* `exists_rawGraphPresentation_of_pieceEmbeddings` (consumer of the builder
-  `exists_regularCutData_of_pieceEmbeddings`): injective Raw pieces with the set-level cut data
-  give a raw presentation of `W` (through B3);
-* `DecompositionCertificate.nonempty_rawGraphPresentation_of_cycleUnions` (consumer of
-  `exists_regularCutData_of_badVertexCount_eq_zero`): with `μ = 0` and the closed branches excluded,
-  `W` is Raw as soon as every cycle union of every complete cycle partition is Raw;
-* `DecompositionCertificate.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_L1`
-  (consumer of the torus assembly): the same statement in the induction measure `μ(D) = 0` of N4.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **Raw from injective Raw pieces with cut data.** -/
 theorem exists_rawGraphPresentation_of_pieceEmbeddings {W : CompactCarrier.{u}} [Nonempty W.Carrier]
     {n : ℕ} (E : BoundaryTori W n) {ι σ : Type*} [Finite ι] [Finite σ]
     (Q : ι → PieceEmbedding W) (hcov : ⋃ j, range (Q j).map = univ)
@@ -57,7 +43,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **Raw from Raw cycle unions** (`μ = 0`, closed branches excluded). -/
 theorem nonempty_rawGraphPresentation_of_cycleUnions [Nonempty W.Carrier]
     (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
@@ -77,7 +62,6 @@ theorem nonempty_rawGraphPresentation_of_cycleUnions [Nonempty W.Carrier]
     exact hcyc P j'
   · exact h
 
-/-- **The torus assembly in the induction measure** `μ(D) = 0` (L1 as one plain hypothesis). -/
 theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_L1 [Nonempty W.Carrier]
     (hμ : D.sphereMeasure = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
@@ -102,4 +86,4 @@ theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_L1 [Nonempty W
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

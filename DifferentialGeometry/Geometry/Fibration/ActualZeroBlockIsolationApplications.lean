@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroBlockIsolation
 
-/-!
-# Consumers of ZSP01's original half
-
-* `zsp01_original_zero_block_ZI`: in (ZI)'s range `200 R_c/T₀ < ρ(p)` the whole zero block of the
-  actual `𝓔⁰(p)` is zero (`J_i F(p) = 0`), on `LocalChartPacketsR` with the producer's `T ≥ 200`
-  range (`T ≥ 1600·10⁶Δ`).
-* `zsp01_original_zero_marker`: the same for the zero marker `(𝓔⁰ p)_i.snd = R_c ζ_c(p)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,25 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNZA_GAF
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedNZA_GAF
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCZA_GAF
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **ZSP01 (ZI) for `F = 𝓔⁰`**: `200 R_c/T < ρ(p)` ⇒ the whole zero block of `𝓔⁰(p)` is zero. -/
 theorem zsp01_original_zero_block_ZI
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)
@@ -63,7 +50,6 @@ theorem zsp01_original_zero_block_ZI
   rw [div_le_div_iff_of_pos_right hT]
   linarith
 
-/-- The zero marker of `𝓔⁰` vanishes in (ZI)'s range. -/
 theorem zsp01_original_zero_marker
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)

@@ -33,16 +33,13 @@ def uliftHomeomorph : ULift.{u} (coordinateSet ℝ I) ≃ₜ coordinateSet ℝ (
     intro i
     exact (continuous_apply (ULift.up i)).comp continuous_subtype_val
 
-
 @[simp]
 theorem uliftHomeomorph_apply (p : ULift.{u} (coordinateSet ℝ I)) (i : ULift.{u} I) :
     (uliftHomeomorph I p).val i = p.down.val i.down := rfl
 
-
 @[simp]
 theorem uliftHomeomorph_symm_apply (q : coordinateSet ℝ (ULift.{u} I)) (i : I) :
     ((uliftHomeomorph I).symm q).down.val i = q.val (ULift.up i) := rfl
-
 
 theorem uliftHomeomorph_mem_boundary (p : ULift.{u} (coordinateSet ℝ I)) :
     p.down ∈ boundary I ↔ uliftHomeomorph I p ∈ boundary (ULift.{u} I) := by
@@ -52,11 +49,9 @@ theorem uliftHomeomorph_mem_boundary (p : ULift.{u} (coordinateSet ℝ I)) :
   · rintro ⟨i, hi⟩
     exact ⟨i.down, hi⟩
 
-
 def boundaryUliftHomeomorph :
     {p : ULift.{u} (coordinateSet ℝ I) // p.down ∈ boundary I} ≃ₜ boundary (ULift.{u} I) :=
   (uliftHomeomorph I).subtype (uliftHomeomorph_mem_boundary I)
-
 
 @[simp]
 theorem boundaryUliftHomeomorph_val

@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionOrCapWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CapWindowStdCompLate_P6LL
 
-/-!
-# cap window 标量下界 / age bound 的 late-records + hybrid 形（O-CH11-P6LATE G1，后缀 `_P6LL`）
-
-`TracedRegionOrCapWindow:31`（`exists_scalar_lower_bound_of_cap_window_trace`）与 `:111`
-（`exists_capWindow_age_bound_of_scalar_le_along_trace`）的局部化副本：records 改 late 形
-（`∀ i, T₀ ≤ H.time i.succ → …`），cap event `j` 带 `hj : T₀ ≤ H.time j.succ`；`p₀` 去掉（参数界直接在
-`p` 上）；底座 standard comparison 换成 `exists_standard_comparison_of_cap_window_trace_late_P6LL`
-（WindowPersistence 吃 full family `recordsF` 的 late delta 界）。证明逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.activeStage_eq_of_time_mem
   ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
@@ -35,8 +25,6 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-/-- **`_P6LL`**：`TracedRegionOrCapWindow:31` 的 late-records + hybrid 副本（底座换成
-`exists_standard_comparison_of_cap_window_trace_late_P6LL`）。 -/
 theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ D : ℝ, 0 < D →
@@ -141,7 +129,6 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
         mul_le_mul_of_nonneg_right h3 hq.le
     _ = (1 - T) * (q * metricScalarAt (S.base.metric T) z) := by ring
 
-/-- **`_P6LL`**：`TracedRegionOrCapWindow:111`（cap window age bound）的 late-records + hybrid 副本。 -/
 theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ D : ℝ, 0 < D →
@@ -329,4 +316,4 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

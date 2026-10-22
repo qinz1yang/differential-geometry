@@ -2,35 +2,16 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
-/-!
-# Lower length bound for cusp paths in a slab (foundation F-f.P, lower half)
-
-For the model cusp `H = dz² + e^{-z} q` (`HyperbolicCusp`) and a `C¹` path
-`c : [0, 1] → T² × [0, ∞)` whose heights stay in `[z₀ - a, z₀ + a]`:
-`H-length(c) ≥ e^{-a/2} √((z(c 1) - z(c 0))² + e^{-z₀} d_q(t(c 0), t(c 1))²)`
-(`HyperbolicCusp.frozen_le_pathELength`). This is the lower half of the frozen-product comparison of
-BCP02.b (blueprint 207B, `B:8234–8321`); together with the lifting of short curves of the carrier
-into the cusp (needs the repaired finite interior patch) it gives the lower distortion of the actual
-splitting map.
-
-Proof: pointwise `|ċ|_H ≥ e^{-a/2} √(ż² + e^{-z₀} |ṫ|_q²)` (`HyperbolicCusp.inner_le_exp_frozen`);
-the integral Minkowski inequality in the dual form `√(x² + κ y²) N ≥ x X + κ y Y`
-(`ofReal_sqrt_le_lintegral`, no measurability needed); `∫ |ż| ≥ |Δz|` (fundamental theorem of
-calculus) and `∫ |ṫ|_q ≥ d_q` (the torus projection is a `C¹` path).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- Integral Minkowski inequality in dual form: lower bounds `X ≤ ∫ |A|` and `Y ≤ ∫ B` give
-`√(X² + κ Y²) ≤ ∫ √(A² + κ B²)` (lower Lebesgue integrals, no measurability). -/
 theorem ofReal_sqrt_le_lintegral {s : Set ℝ} {A B : ℝ → ℝ} {X Y κ : ℝ} (hX : 0 ≤ X)
     (hY : 0 ≤ Y) (hκ : 0 ≤ κ) (hB : ∀ t, 0 ≤ B t)
     (hXA : ENNReal.ofReal X ≤ ∫⁻ t in s, ENNReal.ofReal |A t|)
@@ -79,7 +60,6 @@ theorem ofReal_sqrt_le_lintegral {s : Set ℝ} {A B : ℝ → ℝ} {X Y κ : ℝ
           ← ENNReal.ofReal_add (by positivity) (mul_nonneg hYN (hB t))]
         exact ENNReal.ofReal_le_ofReal (hpt t)
 
-/-- The height of a path in the half line has the expected derivative. -/
 theorem hasDerivAt_val_zero_of_hasMFDerivAt {f : ℝ → EuclideanHalfSpace 1} {t : ℝ}
     {f' : TangentSpace 𝓘(ℝ, ℝ) t →L[ℝ] TangentSpace (𝓡∂ 1) (f t)}
     (hf : HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) f t f') :
@@ -93,8 +73,6 @@ theorem hasDerivAt_val_zero_of_hasMFDerivAt {f : ℝ → EuclideanHalfSpace 1} {
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- F-f.P (lower half): the `H`-length of a `C¹` path in the slab `|z - z₀| ≤ a` is at least
-`e^{-a/2} √(Δz² + e^{-z₀} d_q²)`. -/
 theorem HyperbolicCusp.frozen_le_pathELength (Hc : HyperbolicCusp) {c : ℝ → CuspHalfSpace}
     (hc : ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c (Icc 0 1)) {z₀ a : ℝ}
     (hslab : ∀ r ∈ Icc (0 : ℝ) 1, |(c r).2.val 0 - z₀| ≤ a) :
@@ -112,7 +90,6 @@ theorem HyperbolicCusp.frozen_le_pathELength (Hc : HyperbolicCusp) {c : ℝ → 
     (mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1).1 (mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1).1)
   have hdiff : ∀ t ∈ Ioo (0 : ℝ) 1, MDifferentiableAt 𝓘(ℝ, ℝ) halfCollarModel c t :=
     fun t ht => (hc.contMDiffAt (Icc_mem_nhds ht.1 ht.2)).mdifferentiableAt one_ne_zero
-  -- the pointwise frozen lower bound
   have hpt : ∀ t ∈ Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.exp (-a / 2)) *
       ENNReal.ofReal (Real.sqrt (A t ^ 2 + κ * B t ^ 2)) ≤
         ‖mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1‖ₑ := by
@@ -132,7 +109,6 @@ theorem HyperbolicCusp.frozen_le_pathELength (Hc : HyperbolicCusp) {c : ℝ → 
     change Real.exp (-a) * (v.2 0 ^ 2 + κ * B t ^ 2) ≤ Hc.metric.inner (c t) v v
     rw [hB2]
     exact hH
-  -- the height bound `|Δz| ≤ ∫ |ż|`
   have hheight : ENNReal.ofReal |(c 1).2.val 0 - (c 0).2.val 0| ≤
       ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal |A t| := by
     have hζ : ContDiffOn ℝ 1 (fun s => (c s).2.val 0) (Icc 0 1) := by
@@ -152,10 +128,9 @@ theorem HyperbolicCusp.frozen_le_pathELength (Hc : HyperbolicCusp) {c : ℝ → 
     rw [show (fun s => (c s).2.val 0) = fun s => ((Prod.snd ∘ c) s).val 0 from rfl, hderiv,
       Real.enorm_eq_ofReal_abs]
     rfl
-  -- the torus bound `d_q ≤ ∫ |ṫ|_q`
   have htorus : ENNReal.ofReal (riemannianEDistOf Hc.torusMetric (c 0).1 (c 1).1).toReal ≤
       ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (B t) := by
-    let : RiemannianBundle (fun x : Torus => TangentSpace torusModel x) :=
+    let : RiemannianBundle (fun x : Topology.Torus => TangentSpace torusModel x) :=
       ⟨Hc.torusMetric.toRiemannianMetric⟩
     refine ENNReal.ofReal_toReal_le.trans ?_
     have hfst : ContMDiffOn 𝓘(ℝ, ℝ) torusModel 1 (Prod.fst ∘ c) (Icc 0 1) :=
@@ -171,7 +146,6 @@ theorem HyperbolicCusp.frozen_le_pathELength (Hc : HyperbolicCusp) {c : ℝ → 
       rfl
     rw [← ofReal_norm, norm_eq_sqrt_real_inner, hfd]
     exact le_rfl
-  -- assembly
   have hmink := ofReal_sqrt_le_lintegral (abs_nonneg _) ENNReal.toReal_nonneg hκ0
     (fun t => Real.sqrt_nonneg _) hheight htorus
   rw [sq_abs] at hmink

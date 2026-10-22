@@ -16,8 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-/-- The actual metric derivative of an immersed disk's Gram area density,
-expressed in its supplied coordinate frame. -/
 def diskMapGramMetricVariationDensity (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (t : ℝ) (U : ℂ → M) (z : ℂ) : ℝ :=
   let A := fun r => (G r).inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1)
@@ -28,8 +26,6 @@ def diskMapGramMetricVariationDensity (G : ℝ → SmoothRiemannianMetric 𝓘(�
     (2 * riemannianAreaDensity (G t) U z)
 
 omit [T2Space M] in
-/-- The Gram quotient is the actual time derivative of the supplied immersion's
-area density at each point. -/
 theorem hasDerivAt_diskMapAreaDensity_metric_of_immersion
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
@@ -150,9 +146,6 @@ private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_immersion
     ((ae_restrict_mem hB.measurableSet).mono
       (fun z hz => hasDerivAt_diskMapAreaDensity_metric_of_immersion hG ht₀ (hi z hz)))
 
-/-- First metric variation of the actual area of a smoothly extended disk.
-Compactness of the disk image suffices; the ambient manifold need not be compact.
-The supplied parametrization may be any immersion on the closed disk. -/
 theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_metric_of_immersion
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -173,9 +166,6 @@ theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_metric_of_immersion
   rw [he]
   exact hderiv
 
-
-/-- Actual disk-area variation under a smooth metric and ambient isotopy.
-Compactness of the disk image supplies the integral domination. -/
 theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_isotopy_of_immersion
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -213,6 +203,5 @@ theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_isotopy_of_immersion
     exact hu.area_pullback (G t) (Φ t)
   rw [he] at h
   exact h.2
-
 
 end DifferentialGeometry.Geometry

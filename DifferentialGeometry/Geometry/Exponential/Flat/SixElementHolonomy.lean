@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 
-/-!
-A six-element actual holonomy group of a free oriented affine lattice deck action is cyclic.
-Cauchy and index two construct its actual normal order-three subgroup; lifting its generator
-to the same deck group supplies the proved inverse-normalizer branch internally.
--/
-
 set_option autoImplicit false
 
 noncomputable section

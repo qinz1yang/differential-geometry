@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImmersionHC_KP
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamStabilityMorreyWS
 
-/-!
-# S-W-STAB G2 consumer（Route W）：`_HC2` 的 attaining Morrey disk 的 regular-part stability
-
-K16b（`InteriorImmersionHC_KP`）：`_HC2` 给出的 Morrey disk `q`（开单位盘上 `mfderiv` 单射，即 regular part
-`N = ` 整个开盘）。取 `N := ` 开单位盘、`W := {ρ ≤ 0}`（`interior ⊇ {ρ < 0}`，`_HC2` 的 interior
-confinement 给出开盘像 `⊂ {ρ < 0}`，从而 `ParamNormalCompetitorWS` 的 tube lemma 取到统一小 `±ε`），
-应用 `IsMorreyDisk.stability_inequality_regular_WS`：对一切光滑单位法向 `ν` 与 `φ ∈ C_c^∞(D)`，
-`∫_D (|∇φ|² − φ²(Ric(ν,ν) + |II|²)) dμ_{gN} ≥ 0`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -19,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
@@ -30,16 +20,13 @@ private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
 private local instance : SigmaCompactSpace D := by infer_instance
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- Route W stability on the regular part (= the whole open unit disk, by K16b) of the attaining
-Morrey disks of `_HC2`: for every smooth unit normal field `ν` along `Q|_D` and every
-`φ ∈ C_c^∞(D)`, `∫_D (|∇φ|² − φ²(Ric(ν,ν) + |II|²)) dμ_{gN} ≥ 0`. -/
 theorem PrescribedCuspMeridianTop_CPQ.exists_regular_stability_inequality_HC_WS
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, M.exterior.start ≤ T₀ ∧ ∀ (T : ℝ) (_ : T₀ ≤ T) (t : ℝ) (_ : T ≤ t),
@@ -97,6 +84,6 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_regular_stability_inequality_HC_WS
   exact hMor.stability_inequality_regular_WS hd3 hsm hQ _ hW D subset_rfl hQs hQi hint
     ν hν hunit hnormal φ hφ hφc b hb
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

@@ -3,12 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeLa
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- From `V(t)/(t+c)^p ≤ V(a)/(a+c)^p` to a bound by `V(a) ((T+c)/c)^p`. -/
 theorem vol_le_of_normalized_S10 {V₁ V₀ a t T c : ℝ} (hc : 0 < c) (ha : 0 ≤ a) (hat : a ≤ t)
     (htT : t ≤ T) (hV₀ : 0 ≤ V₀) (hV₁ : 0 ≤ V₁)
     (h : V₁ / (t + c) ^ (3 / 2 : ℝ) ≤ V₀ / (a + c) ^ (3 / 2 : ℝ)) :
@@ -41,8 +40,6 @@ theorem flowVolume_le_of_anti_S10 {P : OrientedThreeStage.{u}} {D : RealTimeInte
     simpa [div_eq_mul_inv] using h
   exact vol_le_of_normalized_S10 hc ha hat htT ENNReal.toReal_nonneg ENNReal.toReal_nonneg hd
 
-/-- Early bound inside one observed history: every slice volume is at most
-`(Σ_j vol(g_j(init))) ((T+c)/c)^{3/2}`. -/
 theorem history_slice_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (hRev : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
@@ -106,4 +103,4 @@ theorem history_slice_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     rw [hi] at h
     exact h.trans (mul_le_mul_of_nonneg_right (hsum _) hK)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

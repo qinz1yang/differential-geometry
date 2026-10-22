@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuanti
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
 
-/-!
-# Producer of the local chart family with the edge coarse-border composite (packet (iv))
-
-`eventually_nonempty_localChartFamilyE`: the statement of `eventually_nonempty_localChartFamilyQ`
-(same parameter order) with conclusion `LocalChartFamilyE … Lmax τ`. The proof is that of
-`eventually_nonempty_localChartFamilyQ` except for the edge family: on the tail's own strong-edge
-centres `Je` (same selection, cover and multiplicity) the shared smoothing and the edge charts are
-produced by `exists_edgeCharts_of_strong_edge_family_Q` (LFR44 + LFR19 with LFR32's coarse-border
-clauses of the chart's own plane map recorded); its thresholds are folded into the prefix
-(`σ₀, Δ₀, τ₀, bc₀, b₁` by `min`/`max`, `κ` internal, curvature from the tail's sectional bounds).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -45,7 +33,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Producer of `LocalChartFamilyE` on the reordered tail.** See the module docstring. -/
 theorem eventually_nonempty_localChartFamilyE
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -134,7 +121,6 @@ theorem eventually_nonempty_localChartFamilyE
     linarith only [h2]
   have hE := hE b hb (hbc'.trans_le (min_le_right _ _)) (hbb₁'.trans_le (min_le_right _ _)) hb100
     hsource hbs
-  -- LPA01's `v_*` and `𝒜` for this `w`, fixed BEFORE `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
     linarith only [h]
@@ -170,7 +156,6 @@ theorem eventually_nonempty_localChartFamilyE
   obtain ⟨-, -, -, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-  -- the circle family (as in `eventually_nonempty_circleFamily`)
   have hcdata : ∀ j ∈ J, ∃ c : (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
       (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
@@ -239,7 +224,6 @@ theorem eventually_nonempty_localChartFamilyE
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2 hx)⟩
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  -- the slim centres (as in `eventually_simultaneous_slim_packets_with_models_reordered`)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
       let P := S.packet
       letI := S.instZ
@@ -331,7 +315,6 @@ theorem eventually_nonempty_localChartFamilyE
       rfl
     exact ⟨@SlimCentre.mk (X i) (mX i) _ _ _ (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j Z mZ z hD αs
       P (hPc ▸ Mod), hcut⟩
-  -- the edge family with the recorded coarse-border composite
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κe / ρ p) ^ 2) := by
     intro p _ z hz

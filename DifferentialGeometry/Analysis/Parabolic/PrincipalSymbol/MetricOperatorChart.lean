@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShor
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
-
 noncomputable section
 
 namespace DifferentialGeometry
@@ -25,7 +24,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
 theorem F_canonical_chart_component_smooth
     (F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))
-    (hF : DifferentialGeometry.PDE.IsSmoothQuasilinearMetricRHS (I := I) F)
+    (hF : DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsSmoothQuasilinearMetricRHS (I := I) F)
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞

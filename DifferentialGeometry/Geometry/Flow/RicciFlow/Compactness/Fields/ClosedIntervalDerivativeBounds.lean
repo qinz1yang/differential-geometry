@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TimeLipschitz
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness

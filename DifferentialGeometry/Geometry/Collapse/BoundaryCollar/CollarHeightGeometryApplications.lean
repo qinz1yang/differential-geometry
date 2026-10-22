@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
 
-/-!
-# Consumers of the BCP01 analytic clauses in `g`-norms
-
-* `CuspEmbedding.exists_smooth_height_bcp01_differential`: for `0 ≤ δ ≤ 1/1000` and every
-  `0 < ε ≤ 1/1000` one smooth `η` (row E8) satisfies on the band `2 ≤ z ≤ 98`: BCP01.a in
-  `g`-norms (`|η − ζ| < ε`, `|d(η − ζ)(u)| ≤ ε(1 − δ)^{-1}|u|_g`,
-  `|Hess_g(η − ζ)(u, w)| ≤ ε(1 − δ)^{-1}|u|_g|w|_g`) and the first and third clauses of BCP01.b
-  (`.99 < ‖dη‖_g < 1.01`, `.99 < ∂_z η < 1.01`).
-* `NearlyCuspidalBoundary.exists_smooth_height_bcp01_differential`: the same in the `i`-th collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,7 +16,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- BCP01.a in `g`-norms and BCP01.b (first and third clauses) for one smooth `η`. -/
 theorem CuspEmbedding.exists_smooth_height_bcp01_differential (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ η : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
@@ -57,7 +45,6 @@ theorem CuspEmbedding.exists_smooth_height_bcp01_differential (e : CuspEmbedding
   obtain ⟨hb1, hb2, hb3⟩ := e.bcp01b_differential_of_contract hδ hη hε.le hε1 hp h1
   exact ⟨h0, ha1, ha2, hb1, hb2, hb3⟩
 
-/-- The same in the `i`-th collar of a nearly cuspidal boundary. -/
 theorem NearlyCuspidalBoundary.exists_smooth_height_bcp01_differential
     (B : NearlyCuspidalBoundary W g K δ) (i : Fin B.count) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :

@@ -6,7 +6,7 @@ noncomputable section
 open Set Function
 open scoped unitInterval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 instance instCompactSpaceThreeBall : CompactSpace ThreeBall :=
   isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : ThreeSpace) 1)
@@ -106,4 +106,4 @@ theorem isSimplyConnected_image_componentCarrier (D : ConnectedComponents T.core
 
 end Capping
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

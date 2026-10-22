@@ -9,9 +9,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -59,12 +59,12 @@ theorem CanonicalWitness.exists_backward_window_or_isCompact_connectedComponent
       hsource.image_of_continuousOn data.map.toOpenPartialHomeomorph.continuousOn
     exact data.target_eq ▸ data.map.toPartialEquiv.image_source_eq_target ▸ hc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem PartialStandardSolution.isEmpty_canonicalWitness_of_time_mul_scalar_lt
     (S : PartialStandardSolution) {eps C1 C2 t : ℝ} (x : EuclideanSpace ℝ (Fin 3))
@@ -119,4 +119,4 @@ theorem PartialStandardSolution.exists_pos_time_isEmpty_canonicalWitness
   have htR := mul_le_mul_of_nonneg_left hR hpos.le
   nlinarith only [htR, htθ, hpos]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

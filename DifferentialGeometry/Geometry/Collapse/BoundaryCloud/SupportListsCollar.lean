@@ -2,45 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
 
-/-!
-# BCG01 on actual data: the boundary support lists of the LC88 collar blocks
-
-Blueprint 207B, BCG01 (`B:8727–8820`), bound to the actual boundary blocks. The block of
-component `b` is BCG.0's `F_b = 𝓑(η_b)` extended by zero off the original collar band, i.e. the
-LC88 collar block `BoundaryCollarPacket.block` (F9-C), with `η_b` the packet's smoothed depth
-coordinate. Here the boundary data are closed (BCP01, BCP03, BSA05), so the clauses of BCG01
-that only involve boundary supports are proved for these blocks:
-
-* `CuspEmbedding.exists_abs_height_sub_lt_of_edist_lt` (first exit, two-sided band form): a point
-  within `√(1 - δ) s` of `e p` is a collar point whose height differs from `z(p)` by `< s`.
-* `BoundaryCollarPacket.one_le_edist_of_mem_tsupport_block` (separation, from BCP03.b): in the
-  nonproduct case, distinct closed boundary supports are at distance `≥ 1` (tolerance `ε ≤ 1/2`).
-* `BoundaryCollarPacket.subsingleton_supports_of_edist_lt_one`: at most ONE closed boundary support
-  meets a set of diameter `< 1`.
-* `BoundaryCollarPacket.band_of_mem_tsupport_of_edist_lt` (first exit): every point within
-  `1/250` of the `b`th support lies in `e_b{19 < z < 91}` and in `{19 < η_b < 91}`
-  (tolerance `ε ≤ 1/4`).
-* `BoundaryCollarPacket.bcg01_reference_domain` (BCG01.b): for a positive `Λ`-Lipschitz scale `ρ`
-  that is `< r_∂` on the collar regions `z ≤ 96` (BSA05), every original reference domain
-  `D_a = B(p_a, C_a ρ(p_a))` (`C_a ≤ .95L`, `Λ C_a ≤ 1/2`, `r_∂ < 1/(1000L)`) meeting the `b`th
-  support has `ρ(p_a) < 2 r_∂` and lies in `{19 < η_b < 91}`; in the nonproduct case no other
-  support meets it (`subsingleton_supports_meeting_reference_domain`).
-* `BoundaryCollarPacket.norm_mvfderiv_block_le`, `sum_norm_mvfderiv_block_le`: each block has
-  `‖dF_b(u)‖ ≤ (1 + 1/200) P |u|_g` (`‖𝓑'‖ ≤ P`, `ε ≤ 1/1000`), and in the nonproduct case the
-  SUM over all boundary components obeys the same bound, independent of their number.
-
-Not bound here (the inputs are other rows): the exclusion of zero supports from `D_a` (BCP05,
-which needs the BCP04 zero family), the four-family cover on `d ≥ 35` and the edge collar
-assertions (LFR38/LFR44 selections with BCP04.a; LPA06), and the interior blocks in the global
-`‖DF‖` bound (CGP02).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -55,8 +22,6 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **First exit, two-sided band form.** A point within `√(1 - δ) s` of the collar point `e p`
-(`z(p) + s < 100`) is a collar point `e q` with `|z(q) - z(p)| < s`. -/
 theorem CuspEmbedding.exists_abs_height_sub_lt_of_edist_lt (e : CuspEmbedding W g K δ X)
     {p : CuspHalfSpace} {s : ℝ} (hs : 0 < s) (hps : p.2.val 0 + s < cuspDepth) {y : W.Carrier}
     (hy : riemannianEDistOf g (e.toFun p) y < ENNReal.ofReal (Real.sqrt (1 - δ) * s)) :
@@ -89,8 +54,6 @@ namespace BoundaryCollarPacket
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- A point of the `b`th closed boundary support is a collar point of height in
-`[20 - ε, 90 + ε]`. -/
 theorem exists_of_mem_tsupport_block (P : BoundaryCollarPacket W g K A w₀ ε)
     {b : Fin P.cusp.count} {x : W.Carrier} (hx : x ∈ tsupport (P.block b)) :
     ∃ p ∈ cuspDomain, (P.cusp.collar b).toFun p = x ∧ 20 - ε ≤ p.2.val 0 ∧
@@ -99,8 +62,6 @@ theorem exists_of_mem_tsupport_block (P : BoundaryCollarPacket W g K A w₀ ε)
   have hp98 : p.2.val 0 ≤ 98 := by linarith [hp.2, P.tolerance_le_one]
   exact ⟨p, cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp98, rfl, hp.1, hp.2⟩
 
-/-- **BCG01, separation (BCP03.b).** In the nonproduct case (disjoint enlarged collars), the
-closed supports of two boundary blocks are at distance `≥ 1` (tolerance `ε ≤ 1/2`). -/
 theorem one_le_edist_of_mem_tsupport_block (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 2) {i j : Fin P.cusp.count}
     (hdisj : Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
@@ -112,8 +73,6 @@ theorem one_le_edist_of_mem_tsupport_block (P : BoundaryCollarPacket W g K A w�
   exact P.cusp.bcp03b_heights (by linarith [P.threshold]) hdisj
     ⟨p, show p.2.val 0 ≤ 181 / 2 by linarith, rfl⟩ ⟨q, show q.2.val 0 < 92 by linarith, rfl⟩
 
-/-- **BCG01, one support per small set.** In the nonproduct case, at most one closed boundary
-support meets a set of diameter `< 1`. -/
 theorem subsingleton_supports_of_edist_lt_one (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 2)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
@@ -128,9 +87,6 @@ theorem subsingleton_supports_of_edist_lt_one (P : BoundaryCollarPacket W g K A 
   exact absurd (hD x hxD y hyD)
     (not_lt.mpr (P.one_le_edist_of_mem_tsupport_block hε (hdisj i j hij) hxS hyS))
 
-/-- **BCG01, band containment (first exit).** Every point within `1/250` of the `b`th closed
-boundary support lies in the collar band `19 < z_b < 91` and has `19 < η_b < 91`
-(tolerance `ε ≤ 1/4`). -/
 theorem band_of_mem_tsupport_of_edist_lt (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 4) {b : Fin P.cusp.count} {x y : W.Carrier} (hx : x ∈ tsupport (P.block b))
     (hxy : riemannianEDistOf g x y < ENNReal.ofReal (1 / 250)) :
@@ -150,11 +106,6 @@ theorem band_of_mem_tsupport_of_edist_lt (P : BoundaryCollarPacket W g K A w₀ 
   have hη := abs_lt.mp (P.height_contract b q hq (by linarith) (by linarith)).1
   refine ⟨q, hq, rfl, by linarith, by linarith, by linarith, by linarith⟩
 
-/-- **BCG01.b on the original reference domains.** Let `ρ > 0` be `Λ`-Lipschitz for `d_g` and
-`< r` on every collar region `z ≤ 96` (BSA05). If the reference domain
-`D = {y | d(p, y) < C ρ(p)}` (`C ≤ .95L`, `Λ C ≤ 1/2`, `r < 1/(1000L)`) meets the `b`th closed
-boundary support, then `ρ(p) < 2r` and every point of `D` lies in `e_b{19 < z < 91}` and in
-`{19 < η_b < 91}` (tolerance `ε ≤ 1/4`). -/
 theorem bcg01_reference_domain (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ r C L : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
@@ -174,7 +125,6 @@ theorem bcg01_reference_domain (P : BoundaryCollarPacket W g K A w₀ ε) (hε :
     rw [ENNReal.ofReal_of_nonpos hle] at hpx
     exact absurd hpx (not_lt.mpr bot_le)
   have hC0 : 0 < C := pos_of_mul_pos_left hCρ hρp.le
-  -- `R_a < 2 r_∂` by slow variation
   have hρx : ρ x < r := by
     obtain ⟨q, -, rfl, -, hq⟩ := P.exists_of_mem_tsupport_block hx
     exact hsmall b q (by linarith [P.tolerance_le_one])
@@ -190,7 +140,6 @@ theorem bcg01_reference_domain (P : BoundaryCollarPacket W g K A w₀ ε) (hε :
     have h3 := (abs_le.mp hdiff).2
     linarith
   refine ⟨hρ2, fun y hy => P.band_of_mem_tsupport_of_edist_lt hε hx ?_⟩
-  -- the reference domain has diameter `< 1/250`
   have htri : riemannianEDistOf g x y ≤ riemannianEDistOf g p x + riemannianEDistOf g p y := by
     rw [riemannianEDistOf_comm g p x]
     exact riemannianEDistOf_triangle g x p y
@@ -203,9 +152,6 @@ theorem bcg01_reference_domain (P : BoundaryCollarPacket W g K A w₀ ε) (hε :
   have h5 : L * ρ p ≤ L * (2 * r) := mul_le_mul_of_nonneg_left hρ2.le hL.le
   nlinarith
 
-/-- **BCG01, at most one support per reference domain.** In the nonproduct case, under the
-hypotheses of `bcg01_reference_domain`, at most one closed boundary support meets the reference
-domain `{y | d(p, y) < C ρ(p)}`. -/
 theorem subsingleton_supports_meeting_reference_domain (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
@@ -223,7 +169,6 @@ theorem subsingleton_supports_meeting_reference_domain (P : BoundaryCollarPacket
   by_contra hij
   obtain ⟨x, hxS, hxD⟩ := hi
   obtain ⟨y, hyS, hyD⟩ := hj
-  -- the reference domain has diameter `< 1`, so the two supports are at distance `< 1`
   have hsep := P.one_le_edist_of_mem_tsupport_block (by linarith) (hdisj i j hij) hxS hyS
   have hρ2 := (P.bcg01_reference_domain hε hρ hΛ hlip hsmall hL hC hΛC hr ⟨x, hxS, hxD⟩).1
   have hCρ : 0 < C * ρ p := by
@@ -245,7 +190,6 @@ theorem subsingleton_supports_meeting_reference_domain (P : BoundaryCollarPacket
     C * ρ p + C * ρ p ≤ 1)))
   exact absurd (hsep.trans_lt hfin) (lt_irrefl _)
 
-/-- `mvfderiv` of a vector-valued function only depends on its germ. -/
 theorem mvfderiv_congr_of_eventuallyEq {F G : W.Carrier → ℝ × ℝ} {x : W.Carrier}
     (h : F =ᶠ[𝓝 x] G) (u : TangentSpace W.model x) :
     mvfderiv W.model F x u = mvfderiv W.model G x u := by
@@ -255,15 +199,12 @@ theorem mvfderiv_congr_of_eventuallyEq {F G : W.Carrier → ℝ × ℝ} {x : W.C
   rw [hmf, hx]
   rfl
 
-/-- `mvfderiv` of a function that vanishes near `x` is zero. -/
 theorem mvfderiv_eq_zero_of_not_mem_tsupport {F : W.Carrier → ℝ × ℝ} {x : W.Carrier}
     (hx : x ∉ tsupport F) (u : TangentSpace W.model x) : mvfderiv W.model F x u = 0 := by
   have hev : F =ᶠ[𝓝 x] fun _ => 0 := notMem_tsupport_iff_eventuallyEq.mp hx
   rw [mvfderiv_congr_of_eventuallyEq hev u, mvfderiv_const]
   rfl
 
-/-- **BCG01, one-block derivative bound.** With `‖𝓑'‖ ≤ P₀` and tolerance `ε ≤ 1/1000`, the
-`b`th boundary block has `‖dF_b(u)‖ ≤ (1 + 1/200) P₀ |u|_g` at every point. -/
 theorem norm_mvfderiv_block_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     {P₀ : ℝ} (hP₀ : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P₀) (b : Fin P.cusp.count)
     (x : W.Carrier) (u : TangentSpace W.model x) :
@@ -309,9 +250,6 @@ theorem norm_mvfderiv_block_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε :
   · rw [mvfderiv_eq_zero_of_not_mem_tsupport hx, norm_zero]
     positivity
 
-/-- **BCG01, the boundary part of the global derivative bound.** In the nonproduct case, the sum
-over ALL boundary components of `‖dF_b(u)‖` is at most `(1 + 1/200) P₀ |u|_g`: at most one block
-is nonzero near any point, so the bound does not depend on the number of components. -/
 theorem sum_norm_mvfderiv_block_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})

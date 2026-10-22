@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Elliptic
@@ -24,7 +24,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open LieCorrectionZeroFiberOperators
 
@@ -1760,10 +1760,10 @@ private lemma deTurckInsertionCorrectionEndomorphism_apply
   have hdiff : endoDiffSection (I := I) (M := M) g gm g_bg x =
       lieCorrectionZeroNEndo (I := I) g gm g_bg x -
         lieCorrectionZeroNEndo (I := I) g gm g x := by
-    change PDE.DeTurck.connectionDifference (I := I) gm g x
-          ((PDE.DeTurck.deTurckVF (I := I) gm g : ∀ b : M, TangentSpace I b) x) -
-        PDE.DeTurck.connectionDifference (I := I) gm g x
-          ((PDE.DeTurck.deTurckVF (I := I) gm g_bg : ∀ b : M, TangentSpace I b) x) = _
+    change RicciFlow.DeTurck.connectionDifference (I := I) gm g x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) gm g : ∀ b : M, TangentSpace I b) x) -
+        RicciFlow.DeTurck.connectionDifference (I := I) gm g x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) gm g_bg : ∀ b : M, TangentSpace I b) x) = _
     exact (nEndo_diff (I := I) (M := M) g gm g_bg x).symm
   rw [hdiff]
   simp only [deTurckVectorFieldCovariantDerivativeEndomorphismSection_apply]
@@ -3421,4 +3421,4 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bou
     _ ≤ (2 * (S + Cb * N + Cm * N)) ^ 2 := hsq
     _ = (B0 R A * D2 + B1 A * N) ^ 2 := by rw [hlin]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral

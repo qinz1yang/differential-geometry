@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
 
-/-!
-# An actual numeric selection for the X140 closed derivative consumer
-
-The original closed BFZD producer supplies the family. Its positive thresholds are consumed
-in their original order by the existing staged minimum/half constructions. The extra derivative
-caps are selected after Delta and its region thresholds. No row inequality is an input below.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +9,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- Fixed positive tolerances for the auxiliary staged numeric construction. -/
 def selectedTolerances_X140S : C14Tol where
   γT := 1
   θs := 1 / 2
@@ -49,8 +40,6 @@ def selectedTolerances_X140S : C14Tol where
   e₁_pos := one_pos
   C₁_pos := one_pos
 
-/-- Choose every row number before the standing sequence, then apply the derivative theorem
-to the actual BFZD family on its tail. The original sequence geometry assumptions are retained. -/
 theorem exists_selected_edgeB_derivative_X140S (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ < 1)
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

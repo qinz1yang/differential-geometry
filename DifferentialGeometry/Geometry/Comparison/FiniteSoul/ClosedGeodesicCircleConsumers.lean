@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
 
-/-!
-# Consumers of SA1 / SA2
-
-* `nonempty_homeomorph_addCircle_of_closedGeodesic`: a set that is the trace of a closed unit
-  geodesic injective on `[0, ℓ)` (the circle case of S-SHAPE2 / S-SOUL2) is homeomorphic to
-  `AddCircle ℓ`.
-* `geodesicFlow_ne_self_of_lt_period`: no return in phase space before time `ℓ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- The trace of a closed unit geodesic, injective on one period, is a topological circle. -/
 theorem nonempty_homeomorph_addCircle_of_closedGeodesic
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -44,7 +34,6 @@ theorem nonempty_homeomorph_addCircle_of_closedGeodesic
   subst hC
   exact ⟨e.symm⟩
 
-/-- No return of the orbit before time `ℓ`. -/
 theorem geodesicFlow_ne_self_of_lt_period
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

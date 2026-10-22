@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.VolumeInjectivity
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 
-
-
-
-
-
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric MeasureTheory

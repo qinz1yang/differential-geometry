@@ -3,26 +3,6 @@ import DifferentialGeometry.Topology.Ehresmann.SmoothLift
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
-/-!
-# Level transport by a global flow from a proper submersion on an open set (D74-10, kernel K1)
-
-Lane C14-EDP-FDCe. Review 74, D74-10 (interval product S0: "extract the underlying flow method:
-`dπ(V) = 1`, completeness over the compact base arc, flow a standard fibre"). The tree's
-`exists_interval_transport_of_proper` needs a submersion `M → ℝ` that is proper on all of `M`; the
-slim stage of chapter 14 has such coordinates only on open pieces `Ω` of the compact carrier. Here:
-
-* `exists_scalar_window_field_EFE`: a smooth compactly supported field `Z` on `ℝ` with
-  `tsupport Z ⊆ (a', b')` and `Z = 1` on an open interval around `[α, β]`;
-* `scalar_flow_eq_add_EFE`: its flow is the translation on that interval;
-* `exists_global_interval_transport_EFE`: if `g : M → ℝ` is smooth, has compact preimages in the
-  open set `Ω` of compact subsets of `(a', b')` and is a submersion on `Ω`, then for
-  `[α, β] ⊆ (a', b')` there is a jointly smooth family of diffeomorphisms `D s` of the WHOLE
-  manifold `M` (`D 0 = id`, `(D s)⁻¹ = D (-s)`, identity off `Ω`, preserving `Ω`) with
-  `g (D (t - g x) x) = t` whenever `g x, t ∈ [α, β]`. Route: lift `Z` on the open submanifold `Ω`
-  (`exists_smoothDerivativeLift_of_surjective`), compact support from properness, flow
-  `compactSupportFlowDiffeomorph`, extension by the identity off the compact support.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +14,6 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Analysis.ODE
 
-/-- A smooth compactly supported scalar field on `ℝ`, supported in `(a', b')`, equal to `1` on an
-open interval `(A, B) ⊇ [α, β]`. -/
 theorem exists_scalar_window_field_EFE {a' b' α β : ℝ} (hab : α ≤ β) (ha : a' < α)
     (hb : β < b') :
     ∃ (Z : Cₛ^∞⟮𝓘(ℝ); ℝ, TangentSpace 𝓘(ℝ)⟯) (A B : ℝ),
@@ -69,7 +47,6 @@ theorem exists_scalar_window_field_EFE {a' b' α β : ℝ} (hab : α ≤ β) (ha
     change -((β - α) / 2 + η) ≤ y - (α + β) / 2 ∧ y - (α + β) / 2 ≤ (β - α) / 2 + η
     constructor <;> linarith [hy.1, hy.2]
 
-/-- The flow of a scalar field equal to `1` on `(A, B)` is the translation there. -/
 theorem scalar_flow_eq_add_EFE
     (Z : (y : ℝ) → TangentSpace 𝓘(ℝ) y)
     (hZ : ContMDiff 𝓘(ℝ) (𝓘(ℝ)).tangent ∞
@@ -101,12 +78,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
   [T2Space M] [SecondCountableTopology M]
 
-/-- **Global level transport from a proper submersion on an open set** (D74-10, K1). Let
-`g : M → ℝ` be smooth, have compact preimages in the open set `Ω` of compact subsets of
-`(a', b')`, and be a submersion on `Ω`. For `[α, β] ⊆ (a', b')` there is a
-jointly smooth family of diffeomorphisms `D s` of `M` with `D 0 = id`, `(D s)⁻¹ = D (-s)`, `D s`
-the identity off `Ω` and preserving `Ω`, and `g (D (t - g x) x) = t` for `x ∈ Ω`, `g x ∈ [α, β]`,
-`t ∈ [α, β]`. -/
 theorem exists_global_interval_transport_EFE (Ω : TopologicalSpace.Opens M) (g : M → ℝ)
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) {a' b' : ℝ}
     (hprop : ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo a' b' → IsCompact {x | x ∈ Ω ∧ g x ∈ K})

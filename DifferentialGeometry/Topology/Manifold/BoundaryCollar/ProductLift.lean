@@ -33,7 +33,6 @@ theorem contMDiffAt_boundary_product_iff {k : ℕ∞ω} (hk : k ≤ ∞)
       exact ⟨IsInducing.subtypeVal.continuousAt_iff.mpr h.snd.continuousAt, h.snd⟩
     exact hf.prodMk ht
 
-
 theorem contMDiff_boundary_product_iff {k : ℕ∞ω} (hk : k ≤ ∞)
     {f : X → BoundaryManifold I M × Icc (0 : ℝ) ε} :
     ContMDiff J (hI.boundaryI.prod (𝓡∂ 1)) k f ↔

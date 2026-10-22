@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Metric.Scaling
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

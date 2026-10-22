@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w z v' w'
 variable {T : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -15,7 +15,6 @@ variable [MetricSpace F] [∀ i, MetricSpace (U i)]
 variable [MetricSpace Y] [ProperSpace E] [ProperSpace F] [ProperSpace Y]
 variable {o : ∀ i, T i} {a : E} {c : F} {q : Y} {b : ∀ i, Z i} {d : ∀ i, U i}
 variable {δ ν R ε : ℕ → ℝ}
-
 
 theorem exists_two_full_product_limits_of_approximate_products_with_given_maps
     (f : ∀ i, PointedBallApprox (o i) q (R i) (ε i))
@@ -75,4 +74,4 @@ theorem exists_two_full_product_limits_of_approximate_products_with_given_maps
     hcontrolB S ζ hζ] with i hiA hiB
   exact ⟨hiA.1, fun x hx => ⟨hiA.2 x hx, hiB.2 x hx⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -9,8 +9,7 @@ open Bundle Filter Manifold MeasureTheory Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -173,4 +172,4 @@ theorem edistOf_map_le_of_metric_upper_on_buffered_ball
   exact edistOf_map_le_of_metric_upper_on_ball h g F x y hmargin hL
     (hball.trans hsource) (fun z hz => hupper z (hball hz)) hxy
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

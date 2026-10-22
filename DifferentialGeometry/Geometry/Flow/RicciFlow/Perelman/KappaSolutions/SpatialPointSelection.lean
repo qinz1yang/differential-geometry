@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open scoped _root_.Topology
@@ -190,6 +190,6 @@ theorem exists_scalarSpatialPointSelection
   exact exists_spatialPointSelection_riemannian g hcomplete
     (metricScalar_smooth (I := I) g).continuous hnonneg hunbounded p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

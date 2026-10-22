@@ -6,7 +6,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private theorem closure_eq_compl_of_two_sides
     {V : Type*} [TopologicalSpace V] {C D S : Set V}
@@ -136,4 +136,4 @@ theorem exists_bicollar_compact_end_sides_of_homotopic_disjoint
   exact ⟨C, D, hC, hD, hCop, hDop, hCD, hCDunion, hCc, hDnc, hCcl,
     hCint, hCfront, hDf, hsign⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

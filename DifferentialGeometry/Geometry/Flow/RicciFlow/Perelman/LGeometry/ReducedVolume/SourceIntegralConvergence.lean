@@ -8,7 +8,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Integral.Measure PDE.RicciFlow.Perelman
+open Integral.Measure DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 
@@ -40,8 +40,6 @@ private theorem chart_weighted_integral (g : SmoothRiemannianMetric I M) (alpha 
   ac_rfl
 
 end Chart
-
-
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

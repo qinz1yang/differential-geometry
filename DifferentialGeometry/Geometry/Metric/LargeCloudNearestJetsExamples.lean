@@ -1,14 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-! A concrete two-centre affine cloud consuming the unchanged full-union all-order map. -/
-
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis GC.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 open scoped BigOperators ContDiff Manifold
 
-namespace GC.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
 abbrev H := EuclideanSpace ℝ (Fin 2)
 
@@ -179,4 +177,4 @@ theorem two_center_cloud_has_uniform_nearest_jets :
     rw [heq, norm_neg, hnorm] at htri
     linarith
 
-end GC.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.MetricGeometry.NearestJetsExamples

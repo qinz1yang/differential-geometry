@@ -15,7 +15,7 @@ open Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -53,7 +53,7 @@ theorem IsGeometricSolutionOn.neg_tangent_div_speed_periodic
   have hα : α (x + 1) t = α x t := hc.tangent_periodic ht x
   rw [hα, c.speed_add_period g t x hγ]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -62,7 +62,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -185,7 +185,7 @@ theorem geometric_solution_gauge_normalization
       CurveMap.IsSolutionOn (I := I) (fun z t => c (ψ.map t z) t)
         B.family.metric (Icc s u) from ⟨φ, hφ, hsol⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -195,7 +195,7 @@ open Filter Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -309,7 +309,7 @@ theorem exists_diffeomorph_flow_lift_tendstoUniformlyOn
     rw [hβInfEq t ht] at hh
     exact hh
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -319,7 +319,7 @@ open Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -389,7 +389,7 @@ theorem tendstoUniformlyOn_gaugeCoefficient_of_diffusion
     · rw [hEqInf q.2 hq.2, fderiv_const_smul_field, fderiv_const_smul_field]
       rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -399,7 +399,7 @@ open Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -437,7 +437,7 @@ theorem tendstoUniformlyOn_iteratedFDeriv_gaugeCoefficient_of_diffusion
   have hh := (ContinuousMultilinearMap.piFieldEquiv ℝ (Fin k) ℝ).isometry.uniformContinuous.comp_tendstoUniformlyOn hscalar
   simpa only [iteratedFDeriv_eq_equiv_comp, Function.comp_def] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -447,7 +447,7 @@ open Filter Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -538,6 +538,6 @@ theorem exists_diffeomorph_flow_lift_iteratedFDeriv_tendstoUniformlyOn
     rw [hβInfEq t ht] at hh
     exact hh
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

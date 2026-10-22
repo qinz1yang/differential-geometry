@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle

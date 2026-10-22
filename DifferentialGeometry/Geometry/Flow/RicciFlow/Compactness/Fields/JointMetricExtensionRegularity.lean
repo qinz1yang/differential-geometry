@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 
-
 noncomputable section
 
 open Bundle Filter Manifold
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -47,7 +46,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
           sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
           sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S)
     (hmetric : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
           sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=

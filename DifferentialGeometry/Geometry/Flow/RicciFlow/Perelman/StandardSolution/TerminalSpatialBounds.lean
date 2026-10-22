@@ -6,10 +6,10 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem compact_tower_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) (N : ℕ) :
@@ -168,4 +168,4 @@ theorem curvature_endpoint_bound_compact_terminal (T : ℝ) (hT : 0 ≤ T)
     exact ((hinit k hk x).trans (le_abs_self _)).trans
       (hsum.trans (le_add_of_nonneg_left (compactCurvatureEndpointBound_nonneg _ _ _ _ _)))
 end Compact
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

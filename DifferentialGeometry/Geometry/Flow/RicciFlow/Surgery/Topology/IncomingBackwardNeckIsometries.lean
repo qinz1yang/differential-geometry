@@ -12,10 +12,10 @@ open Bundle Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
@@ -52,7 +52,6 @@ private theorem pullback_metric_smooth (B : IncomingBackwardNeck H i N r)
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun u hu x hx v w => heq u hu.2 x hx v w⟩
 
-
 private theorem pullback_metric_on_slab (B : IncomingBackwardNeck H i N r)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
     (j : Fin H.eventCount) (hj : j.val ≤ i.val)
@@ -85,7 +84,6 @@ private theorem pullback_metric_on_slab (B : IncomingBackwardNeck H i N r)
           (fun a b : TangentSpace ThreeModel (B.stageChart j hj ha (Φ x)) =>
             ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
               (B.stageChart j hj ha (Φ x)) a b) hV.symm hW.symm)))
-
 
 def IncomingBackwardNeck.pullback (B : IncomingBackwardNeck H i N r)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
@@ -179,7 +177,6 @@ variable (B : IncomingBackwardNeck H i N r)
 
 end PullbackProjections
 
-
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 open DifferentialGeometry.Geometry.Neck
@@ -199,7 +196,6 @@ def IncomingBackwardNeck.rotatedDatum (B : IncomingBackwardNeck H i N r)
     rw [← image_bufferedCylinderRotation_neckClosedTest δ e]
     exact mem_image_of_mem _ hx
 
-
 def IncomingBackwardNeck.oriented
     {x : (H.event i).incoming.terminalRegularOpen}
     (d : normalizedDatum (I := ThreeModel) (H.event i).terminal.metric x δ k)
@@ -217,5 +213,4 @@ def IncomingBackwardNeck.oriented
     rw [← image_bufferedCylinderOrientation_neckClosedTest δ d.retainedSign d.retainedSign_sq]
     exact mem_image_of_mem _ hx
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

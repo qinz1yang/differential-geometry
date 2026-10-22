@@ -7,22 +7,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-! CH12-O32 G2: hEnd-S (`[FROZEN] CH12-O32 hEnd-initial`) from the two parts P1 `hconvS`
-(S's convergence maps are eventually GOOD at any fixed accuracy) and P2 `hstepW` (the
-geometric step at the thick accuracy `βw`, which does not use `g₁`).  `β := max βw b`, where
-`b` is an upper envelope of the accuracies reached by S's maps along the slice times. -/
-
-/-- GOOD (the v5 text) is monotone in the accuracy. -/
 theorem good_mono_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (t : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (t : ℝ)
     (q : H.Carrier → (postStage F.observation t).Carrier) {β₁ β₂ : ℝ} (h1 : 0 < β₁)
     (h12 : β₁ ≤ β₂)
     (hq : ∃ U : TopologicalSpace.Opens H.Carrier,
@@ -42,8 +36,6 @@ theorem good_mono_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨U, hball.trans hU, hs, he, fun k hk' p hp =>
     lt_of_lt_of_le (hk k (hk'.trans (Nat.ceil_mono hinv)) p (hball hp)) h12⟩
 
-/-- Upper envelope: a positive null sequence `a`, read along any times `τ j`, is dominated by a
-nonnegative function of time tending to `0` (`a j ≤ b (τ j)`). -/
 theorem exists_envelope_O32 (τ : ℕ → ℝ) (a : ℕ → ℝ) (ha : ∀ j, 0 < a j) (ha1 : ∀ j, a j ≤ 1)
     (ha0 : Filter.Tendsto a Filter.atTop (nhds 0)) :
     ∃ b : ℝ → ℝ, (∀ t, 0 ≤ b t) ∧ Filter.Tendsto b Filter.atTop (nhds 0) ∧
@@ -75,9 +67,8 @@ theorem exists_envelope_O32 (τ : ℕ → ℝ) (a : ℕ → ℝ) (ha : ∀ j, 0 
     linarith
   · exact le_csSup (hbdd _) ⟨j, (le_rfl : τ j ≤ τ j), rfl⟩
 
-/-- `[FROZEN] CH12-O32` assembly: hEnd-S from P1 `hconvS` and P2 `hstepW`. -/
 theorem hEnd_S_of_parts_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (hconvS : ∀ (δ r : ℝ) (m : ℕ), 0 < δ → 0 < r → ∃ I : ℕ, ∀ i : ℕ, I ≤ i →
@@ -208,4 +199,4 @@ theorem hEnd_S_of_parts_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨E, g₂, hg₂, hrest⟩ := hTe t t₂ ht hT ht₂ f hf
     exact ⟨E, g₂, good_mono_O32 F H t₂ g₂ (hβw t₂) (le_max_left _ _) hg₂, hrest⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -23,7 +23,6 @@ structure LocalTwoSidedAt {X : Type*} [TopologicalSpace X]
   central_subset_closure_positive :
     neighborhood ∩ S ⊆ closure positive
 
-
 def LocallyTwoSided {X : Type*} [TopologicalSpace X] (S : Set X) : Prop :=
   ∀ x ∈ S, Nonempty (LocalTwoSidedAt S x)
 

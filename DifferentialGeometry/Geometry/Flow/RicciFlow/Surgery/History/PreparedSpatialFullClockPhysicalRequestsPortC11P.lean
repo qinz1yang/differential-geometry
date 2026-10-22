@@ -1,39 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequests
-
-/-!
-# S-CH11-FIX12 port of astra `PreparedSpatialFullClockPhysicalRequests`（`PortC11P`）
-
-来源：donor `PreparedSpatialFullClockPhysicalRequests.lean`（Jui-Hui `chapter11-astra` @
-`a73e4bdbfd`）。donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement /
-definition / proof idea altered；不加 `set_option`）。大部分与同作者的 `PreparedSpatialPhysicalRequests`
-/ `PreparedSpatialPhysicalPolicy`（FIX12 G2 / G3）里的同一段代码同类、同修法：
-* `hD` 里 `exact add_le_add_right (Real.exp_le_exp.mpr hexponent) 1`、`hfactor` 里
-  `apply add_le_add_right`（本树左右约定相反：给 `1 + _ ≤ 1 + _`，目标是 `_ + 1 ≤ _ + 1`）→
-  `add_le_add … le_rfl` / `refine add_le_add ?_ le_rfl`；
-* `hexp4` / `hexp5` 的 `simpa using Real.add_one_le_exp (4 : ℝ)`：simp 不把 `4 + 1` 算成 `5`，
-  "Type mismatch: After simplification" → `linarith [Real.add_one_le_exp (4 : ℝ)]`；
-* 裸名 `normalizedDatum`（`DifferentialGeometry.Geometry.Neck`）与 `SpatialCanonicalWitness`
-  （`…Perelman.CanonicalNeighborhood.FiniteHorn`）在本树 unknown identifier（`open` 不传递）→ 补两行
-  `open`；
-* `hRadiusZero` 里 `hParameters 0 0 ⟨le_rfl, le_rfl⟩` 的第二分量是 `0 ≤ ((0 : ℕ) : ℝ)` →
-  `by norm_num`；
-* `hBounds` 里 `rw [← hBirth n i] at hEntry`（`hEntry` 的大合取含依赖于 `s = time + shift` 的
-  项，motive 不 type correct）→ 先取出真正用到的两个纯实数分量 `hEntryRadius` / `hEntryAccuracy`，
-  再对它们 `rw`，两处用点改名。
-
-原路径 `PreparedSpatialFullClockPhysicalRequests` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequestsPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Manifold DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter Manifold DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -155,8 +131,6 @@ private theorem full_clock_physical_request_box_bounds_of_le_start
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
       ring
 
-/-- Carry the same selected physical requests through the full reserve clock,
-with the complete action budget and unchanged node arrays. -/
 theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -172,7 +146,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
       let req := preparedSpatialPhysicalQualityRequest request m (rNext m)
       εcut m = req.1 ∧ Dcut m = req.2.1 ∧ mcut m = req.2.2.1 ∧
         S.accuracy m ≤ req.2.2.2)
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
       GeometricCutoffRecord (F.tower.history n).toHistory i q)
     (block : ∀ n : ℕ, Fin (F.tower.history n).eventCount → ℕ)
@@ -398,4 +372,4 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
       hReq.2.2.1.symm.le.trans (hRawOrder n i),
       (hRawAccuracy n i).trans hReq.1.le, hCanonical, hScale⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

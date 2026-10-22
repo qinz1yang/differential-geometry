@@ -1,21 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugCutFactorGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugDoubleBoundaryAssembly
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleBoundaryFactorQuotients
-
-/-!
-The original plug and its two physical excisions assemble on one closed carrier.
-The same two quotient reconstructions retain both uncapped factor maps and their exact cut squares.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleBoundaryFactorQuotients
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 open SplitTube
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
@@ -28,7 +22,6 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (hc : E.toTorus.components.count = 2) (hn : E.toTorus.pairing.count = 1)
   {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
   (havρ : ∀ r, Disjoint ((E.toTorus.external.shrink hρ hρ1).collar r).target d.target)
-
 
 local notation "Cᵢ" i => E.plugComponentCutCarrier h hlin d hs heq hc hn i
 local notation "Bᵢ" i => E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i
@@ -191,4 +184,4 @@ theorem exists_plugPhysicalFactorAssembly
       (congrArg (fun y : N.Carrier => T2.cutMap (hcut2.symm ▸ Sum.inl y)) (he1 _)))),
     hcross, hcover⟩
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

@@ -4,7 +4,6 @@ open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwis
   tensorInnerPointwise_add_right tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left
   tensorInnerPointwise_smul_right tensorInnerPointwise_symm)
 
-
 noncomputable section
 
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
@@ -25,7 +24,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
 
 theorem tensorL2Inner_sq_le_mul
     [T2Space M] [SigmaCompactSpace M]
@@ -188,7 +186,6 @@ theorem tensorL2Inner_sq_le_mul
     rw [hb_zero, hc_eq, mul_zero]
     simp
 
-
 theorem abs_tensorL2Inner_le
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -224,7 +221,6 @@ theorem abs_tensorL2Inner_le
     Real.sqrt_mul hSS_nn _
   rw [h2] at h1
   exact h1
-
 
 theorem tensorL2Norm_add_le
     [T2Space M] [SigmaCompactSpace M]

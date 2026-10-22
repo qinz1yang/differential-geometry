@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
 
-/-!
-# Consumer of the source-chart reading of the approximations (LFR48 T2b)
-
-`exists_pointed_smooth_seq_symm_comp_tendsto_id_near_Icc`: for a `C²` diffeomorphism `f` of the
-NONCOMPACT line there are maps `fs n`, smooth near `[0, 1]` and fixing the value at `0`, with
-`f⁻¹ ∘ fs n → id` in `C²` on `[0, 1]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,8 +11,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-/-- Smooth pointed approximations of a `C²` diffeomorphism of `ℝ` near `[0, 1]`, read through
-`f⁻¹`. -/
 theorem exists_pointed_smooth_seq_symm_comp_tendsto_id_near_Icc
     (f : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ((2 : ℕ) : ℕ∞ω)) :
     ∃ O : Set ℝ, IsOpen O ∧ Icc (0 : ℝ) 1 ⊆ O ∧ ∃ fs : ℕ → ℝ → ℝ,

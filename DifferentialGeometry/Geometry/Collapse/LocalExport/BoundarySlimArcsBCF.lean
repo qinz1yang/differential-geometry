@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCFApplications
 
-/-!
-# BCF01 G1b on the v2 objects: chart intervals ⟹ disjoint smooth arcs with the SAME `K₃`
-(lane B-BCF134; text v3 §G G1b, review 74 D74-9)
-
-Text v3 G1b `exists_compactSlimChoiceV2_of_intervals_BCF01`: a chart-interval `K₃`
-(`BoundarySlimChartIntervals_BIFc Bs At`, pairwise distinct endpoints) is replaced by finitely many
-disjoint smooth arcs. Proved here with the SAME set: the shared kernel's core
-(`exists_smoothCompactOneDomain_BCF`, half charts from `exists_halfChart_of_cover_BCF`) writes the
-interval union as finitely many smooth regular arcs AND loops; the loops are excluded on the boundary
-route by G0 (`no_closed_slimBase_component_BCF01`: a loop range would be a nonempty compact relatively
-open subset of `B₃`). Hence `Kc.K₃ = Ki.K₃` and the slim piece, `M₂`, … are unchanged; the
-`D₃`-neighbourhood and the finiteness of `∂D₃` of the frozen docstring are not needed, nor is `Z`
-(verbatim frozen form kept as an `example`).
-
-* `BoundarySlimChartIntervals_BIFc.genericEndpoints_BCF`: distinct endpoints in the kernel's form;
-* `BoundarySlimChartIntervals_BIFc.exists_arcs_BCF`: the arc decomposition of `Ki.K₃`;
-* `exists_compactSlimChoiceV2_of_intervals_BCF01` (G1b, strengthened to `Kc.K₃ = Ki.K₃`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,8 +42,6 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topolog
   [TopologicalSpace F] [ChartedSpace HF F] {IF : ModelWithCorners ℝ EF HF}
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **Local openness from a product chart**: if `f` has a smooth local product chart over `B` at
-`y = f p` with `p ∈ U ⊆ X`, `U` open, then some open `O ∋ y` has `O ∩ B ⊆ f '' U`. -/
 theorem SmoothProductChartAt_BIFc.exists_relOpen_subset_image_BCF {k : ℕ} {f : M → H} {X : Set M}
     {B : Set H} {y : H} (h : SmoothProductChartAt_BIFc IM IF (F := F) k f X B y) {U : Set M}
     (hUX : U ⊆ X) (hU : IsOpen U) {p : M} (hpU : p ∈ U) (hpy : f p = y) :
@@ -96,7 +75,6 @@ namespace BoundarySlimChartIntervals_BIFc
 variable {Bs : BoundaryGaf02BasesV2 C} {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)}
   (Ki : BoundarySlimChartIntervals_BIFc Bs At)
 
-/-- The pairwise distinct endpoints of a chart-interval `K₃`, in the shared kernel's form. -/
 theorem genericEndpoints_BCF : At.GenericEndpoints_BCF Ki.chart Ki.lo Ki.hi := by
   have hinj := Ki.ends_distinct
   refine ⟨fun r h => ?_, fun r s hrs p hp hp' => ?_⟩
@@ -115,9 +93,6 @@ theorem genericEndpoints_BCF : At.GenericEndpoints_BCF Ki.chart Ki.lo Ki.hi := b
     have := @hinj (r, x) (s, y) (hx.symm.trans hy)
     exact hrs (congrArg Prod.fst this)
 
-/-- **The arc decomposition of a chart-interval `K₃`** on the boundary route: finitely many smooth
-regular pairwise disjoint arcs in `B₃` whose union is exactly `Ki.K₃` (the shared kernel's loops are
-excluded by G0). -/
 theorem exists_arcs_BCF (WF : BoundaryWholeFiberSpecV2 C Bs) :
     ∃ Dm : SmoothCompactOneDomain_BCF (Bs.base 2), Dm.carrier = Ki.K₃ ∧ Dm.l = 0 ∧
       (⋃ k, Dm.arc k '' Icc 0 1) = Ki.K₃ := by
@@ -141,8 +116,6 @@ theorem exists_arcs_BCF (WF : BoundaryWholeFiberSpecV2 C Bs) :
 
 end BoundarySlimChartIntervals_BIFc
 
-/-- **G1b BCF01 (text v3), strengthened**: a chart-interval `K₃` is the union of finitely many
-disjoint smooth arcs of a compact slim choice with the SAME `K₃`, hence the same slim piece. -/
 theorem exists_compactSlimChoiceV2_of_intervals_BCF01 {Bs : BoundaryGaf02BasesV2 C}
     (WF : BoundaryWholeFiberSpecV2 C Bs) {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)}
     (Ki : BoundarySlimChartIntervals_BIFc Bs At) :
@@ -165,20 +138,10 @@ theorem exists_compactSlimChoiceV2_of_intervals_BCF01 {Bs : BoundaryGaf02BasesV2
   rw [hU]
   rfl
 
-/-- G1b in the conclusion form of text v3 (`Kc.K₃ ⊆ Ki.K₃`; the frozen hypothesis `Z` is not used). -/
-example {Bs : BoundaryGaf02BasesV2 C} (WF : BoundaryWholeFiberSpecV2 C Bs)
-    {ι : Type} {At : GraphAtlas1_BCF ι (Bs.base 2)}
-    (Ki : BoundarySlimChartIntervals_BIFc Bs At) :
-    ∃ Kc : BoundaryCompactSlimChoiceV2 Bs, Kc.K₃ ⊆ Ki.K₃ ∧ Kc.piece = Bs.slimPieceOf_BIFc Ki.K₃ := by
-  obtain ⟨Kc, hK, hP⟩ := exists_compactSlimChoiceV2_of_intervals_BCF01 WF Ki
-  exact ⟨Kc, hK.le, hP⟩
-
 namespace BoundaryWholeFiberSpecV2
 
 variable {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **A4c from the whole-fibre layer**: `f₃|X₃` is a relatively open map onto `B₃` (the slim product
-charts of `WF` are local projections). -/
 theorem slimStage_relOpen_BCF (WF : BoundaryWholeFiberSpecV2 C Bs) :
     ∀ U ⊆ Bs.source 2, IsOpen U → ∃ O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
       (Fin S.packet.cusp.count)), IsOpen O ∧ O ∩ Bs.base 2 = C.stageMap 2 '' U := by
@@ -205,8 +168,6 @@ theorem slimStage_relOpen_BCF (WF : BoundaryWholeFiberSpecV2 C Bs) :
 
 end BoundaryWholeFiberSpecV2
 
-/-- **Regularity transfer**: an open continuous `f|U` (relatively open onto `Bs`) pulls a set that is
-regular in `Bs` back to a set regular in the source. -/
 theorem subset_closure_interior_inter_preimage_BCF {X H : Type*} [TopologicalSpace X]
     [TopologicalSpace H] {f : X → H} {U : Set X} {Bs A : Set H} (hU : IsOpen U)
     (hcont : ContinuousOn f U) (hmaps : MapsTo f U Bs)
@@ -226,8 +187,6 @@ theorem subset_closure_interior_inter_preimage_BCF {X H : Type*} [TopologicalSpa
   refine ⟨V ∩ (U ∩ f ⁻¹' O'), fun z hz => ⟨hz.2.1, hO'A ⟨hz.2.2, hmaps hz.2.1⟩⟩,
     hV.inter (hcont.isOpen_inter_preimage hU hO'), hvV, hvU, hyO'⟩
 
-/-- **The slim piece of a compact `K` is regular when `K ∩ D₃` is regular in `B₃`** (the piece
-regularity of BCF01 (K), from A4c, saturation `Z` and properness). -/
 theorem BoundaryActualZeroDomains_BIFc.slimPiece_regular_BCF {Bs : BoundaryGaf02BasesV2 C}
     (WF : BoundaryWholeFiberSpecV2 C Bs) (Z : BoundaryActualZeroDomains_BIFc C Bs)
     {Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))} (hK : IsCompact Kset)

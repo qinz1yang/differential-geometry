@@ -6,46 +6,26 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 
 set_option autoImplicit false
 
-/-!
-# native 分支到 `False`（O-CH11-SPINE-B G2，后缀 `_C11SP`；CODEX-C §3.4 任务 2）
-
-**`native_regime_false_C11SP`**：结论（`:` 之后）逐字 = CODEX-C §3.4 `native_regime_false_CXSP`
-的陈述体（脚本从 `CH8-HANDOVER-TO-CODEX-20261007-C.md` 切出，只改后缀）。
-块标 **PROVISIONAL[hguardT1, hnreg]**：
-* `hguardT1` = CODEX-C §3.3 `guard_regime_false_CXSP` 陈述体逐字（SPINE-A1/A2 目标
-  `guard_regime_false_C11SP`）；
-* `hnreg` = §3.4 陈述体，仅在 `t` 之后插入 RegularSlice 两行
-  `(s : ℕ → RegularSlice F.observation)`、`(∀ i, (s i).time = (t i : ℝ))`——即 **native 坏序列
-  只需在 regular 时刻处理**；repair target = Codex 交接的路线 B（局部 Shi + newborn jets reset），
-  其合同形（native 第一层整内球 jets）与两条新子引理见
-  `build-logs/scratch/O-CH11-SPINE-B/native-route.md` §N1。
-证明 = G1 `native_forward_split_C11SP`（G65 + 无穷鸽巢）：guard 支喂 `hguardT1`
-（`A := 32768·e³·A`，任意时刻含 birth / horizon），native 支喂 `hnreg`。
-`ε₀ := min ε₁ ε₂`，在 `∀ A` 之前。T2 的 native 前提 `r < nr(t)` **不被消费**（归约对任意坏序列成立）。
-不新增具名 Prop；无 Budget / SCRS⁺ / hTD / κ 窗 / δ 窗（F4/F9）；不 unfold 常数（F11）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G2（PROVISIONAL[hguardT1, hnreg]）**：native 分支到 `False`；结论逐字 = CODEX-C §3.4。 -/
 theorem native_regime_false_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hguardT1 :
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
             {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-            (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+            (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
             (q : CutoffParameters), F.tower = S.tower →
             (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
               q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -73,7 +53,7 @@ theorem native_regime_false_C11SP
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
             {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-            (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+            (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
             (q : CutoffParameters), F.tower = S.tower →
             (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
               q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -102,7 +82,7 @@ theorem native_regime_false_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -141,4 +121,4 @@ theorem native_regime_false_C11SP
   · exact hn S F q hTower hdiag (hacc.trans (min_le_right _ _)) hrad hord hcore hε hC1 hC2 _
       hA' N τ s hs p' x' ρ htime' hsmall' hvol' hx' hτ hR hnt hρ
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

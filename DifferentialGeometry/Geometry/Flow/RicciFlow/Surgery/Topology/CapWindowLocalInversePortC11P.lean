@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowEllipticity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAnnulusCoordinates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAnnulusCoordinatesPortC11P
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
 import DifferentialGeometry.Geometry.Metric.Euclidean
@@ -9,30 +9,6 @@ import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# S-CH11-FIX5 port of astra `CapWindowLocalInverse`（`PortC11P`）
-
-来源：donor `CapWindowLocalInverse.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 5 处 elaboration error（`CapAnnulusCoordinates` 落地后才暴露）；本 port 只做
-下面 5 处 elaboration 层面修补（no statement / definition / proof idea altered）：
-* `inverse_norm_sq_le`：`heq` 的 `(F.open_target.mem_nhds hy).mono …` 改为
-  `Filter.Eventually.mono (F.open_target.mem_nhds hy) …`（`mem_nhds` 的类型被 field notation 展开成
-  `(𝓝 y).1 F.target`，`.mono` 找不到）；`rw [hder, F.right_inv' hy] at hb` 之前先
-  `have hright : F (F.symm y) = y := F.right_inv' hy`（`rw` 的 pattern 是 `F.symm y`，不是
-  `F.invFun y`）；末尾 `exact hb` 之前 `rw [norm_tangentSpace_vectorSpace]`（目标里的 `‖·‖` 是
-  `TangentSpace` 上 Riemannian bundle 的范数，`hb` 里是 `ThreeSpace` 的 `PiLp` 范数，二者只差
-  Mathlib 的这条引理）。
-* `hF₀inv`：`⟨ContinuousLinearEquiv.ofBijective _ hb, rfl⟩` 改为
-  `⟨(LinearEquiv.ofBijective (mfderiv … S.window ⟨x, _⟩).toLinearMap hb).toContinuousLinearEquiv,
-  by ext; rfl⟩`（本树的 `ContinuousLinearEquiv.ofBijective` 取 `ker = ⊥` 与 `range = ⊤`，且在
-  `TangentSpace` 上实例统一超 heartbeat；有限维情形用 `LinearEquiv.ofBijective`，与树内
-  `AmbientHypersurfaceOrientation` 同写法）。
-* `hlower` 里 `hfinal`：`nlinarith [hscaled, hlarger]` 改为 `rw [mul_assoc]; exact
-  hscaled.trans hlarger`（`linarith` 对含 `mfderiv%` 的原子匹配失败；两条已有的不等式正好首尾相接）。
-* `hUclosed`：`fun _ hy => hy.le` 改为 `fun y hy => (show riemannianEDistOf … y < … from hy).le`。
-原路径 `CapWindowLocalInverse` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -41,15 +17,13 @@ open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The pointwise inverse calculation keeps the actual output universe independent
-of the Euclidean source universe. -/
 private theorem inverse_norm_sq_le {Q : OrientedThreeStage.{u}}
     (g : Q.Metric) (F : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace Q.Carrier
       (∞ : WithTop ℕ∞)) (L : ℝ)
@@ -83,9 +57,6 @@ private theorem edistOf_euclidean_eq (x y : ThreeSpace) :
       edist x y := by
   exact (IsRiemannianManifold.out (I := ThreeModel) x y).symm
 
-/-- A uniform inverse-coordinate constant for the SAME actual canonical window.
-The center may lie anywhere in the closed cap. The positive coordinate buffer
-may shrink independently; the same constant precedes all these choices. -/
 theorem exists_uniform_local_window_inverse_on_closed_core :
     ∃ Λ : ℝ, 1 ≤ Λ ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -243,8 +214,6 @@ theorem exists_uniform_local_window_inverse_on_closed_core :
     rw [edistOf_euclidean_eq] at h
     exact h
 
-/-- The original seam-centered API is a projection of the same closed-cap
-inverse producer at the full fixed coordinate buffer. -/
 theorem exists_uniform_local_window_inverse :
     ∃ Λ : ℝ, 1 ≤ Λ ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -267,4 +236,4 @@ theorem exists_uniform_local_window_inverse :
   exact hinverse S hcanonical hε hD x₀ hx₀.le
     capSeamWidth capSeamWidth_pos le_rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

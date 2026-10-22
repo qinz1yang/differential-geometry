@@ -21,10 +21,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
 namespace Geometry
-
 
 def addGradSqForm (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -124,8 +121,6 @@ theorem SmoothRiemannianMetric.sq_mvfderiv_le_addGradSq_inner
 section SigmaCompact
 
 variable [SigmaCompactSpace M] [T2Space M]
-
-
 
 theorem exists_contMDiff_of_compact_family
     (A : ℕ → Set M) (hAc : ∀ n, IsCompact (A n))
@@ -234,8 +229,6 @@ theorem exists_contMDiff_properFun_eqZero_of_isCompact
     simp only [Set.mem_ofPred_eq] at hx
     push_cast at hlow
     linarith
-
-
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -353,8 +346,6 @@ theorem ofReal_abs_sub_le_riemannianEDistOf
   rw [hγ0, hγ1] at hkey
   exact absurd (hkey.trans_lt hlen) (lt_irrefl _)
 
-
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.of_properFun
@@ -388,8 +379,6 @@ theorem RiemannianMetricComplete.of_properFun
     cauchySeq_tendsto_of_isComplete (hcpt (f (s N) + 1)).isComplete hmem
       (hs.comp_tendsto (Filter.tendsto_add_atTop_nat N))
   exact ⟨z, (Filter.tendsto_add_atTop_iff_nat N).mp hz⟩
-
-
 
 theorem exists_riemannianMetricComplete_eqOn_of_isCompact
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) :

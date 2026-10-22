@@ -1,36 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircle
 
-/-!
-# BCG01's edge-collar clause on the revised edge family `edgeB` (lane BCG-4)
-
-Blueprint 207B, BCG01 (`B:8806–8814`): "for a selected edge center `d_a > 20`, require
-`100ΔR_a < d_a/2`. Its WHOLE original edge domain then lies in `d > 10`. Every two-stratum point in
-its LFR38 circle collar is an eligible circle-center candidate, so circle maximality covers it."
-Review 51 (row 2, binding): `edgeB_domain` gives eligibility only; the collar cover claim also
-needs the two-stratum fact and the same-chart collar certificate. Regional versions of lane
-C14-EDP6's closed-route lemmas (`EdgeFamily.collar_plane_EDP6`,
-`EdgeFamily.collar_two_stratum_EDP6`,
-`LocalChartPackets.circle_chart_of_two_EDP6`; `[CompactSpace]` replaced by the carrier's
-`CompleteSpace`, the circle cover restricted to `U₁`):
-
-* `EdgeFamilyOn.collar_plane_BCG4`: the same-chart collar certificate — at a point of an edge
-  chart's collar band (`d(x, j) < 100Δρ(j)`, `|η_j(x)| ≤ 10Δ`, `Δ/10 ≤ F(x)/ρ(x) ≤ 10Δ`) the chart's
-  LFR38 clause gives a plane `(β 2)`-map at `x` in `ρ(x)⁻¹ d` (`3βc ≤ β 2 < 1`);
-* `EdgeFamilyOn.collar_two_stratum_BCG4`: with the no-three input at `x`, `x` is two-stratum;
-* `LocalPacketsOn.circle_chart_of_two_BCG4`: a two-stratum point of `U₁` lies in a circle chart
-  (`d(x, a) < 2ρ(a)`, `B(x, ρ(x)) ⊆ B(a, 2ρ(a))`, `‖η_a(x)‖ < 2(1 + γ)`);
-* `LocalPacketsOnBF.edgeB_collar_circle_cover_BCG4` (BCG01's clause): at every revised edge centre
-  `j`, every two-stratum point of the packet domain `B(j, 1000Δρ(j)) ⊇ B(j, 100Δρ(j))` lies in
-  `U₁` (`edgeB_domain`) and is covered by a circle chart;
-* `LocalPacketsOnBF.edgeB_collar_circle_BCG4`: every point of the collar band of a revised edge
-  chart, with the no-three input, is two-stratum and lies in a circle chart.
-
-The no-three input at the collar points is NOT a clause of `LocalPacketsOnBF` or of T3B's tail
-(the regional kernel proves rank `≤ 2` on `U₁` but does not export it): reported as a producer
-gap; the sequence-level binding of the last statement waits for that field.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -57,10 +27,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-/-- **The same-chart collar certificate on a regional edge family** (LFR38 through
-`EdgeChart.collar`, physical form): at an edge centre `j` and a point `x` with
-`d(x, j) < 100Δρ(j)`, `|η_j(x)| ≤ 10Δ` and `Δ/10 ≤ F(x)/ρ(x) ≤ 10Δ`, there is a plane
-Kleiner–Lott `(β 2)`-map at `x` in the metric `ρ(x)⁻¹ d`, provided `3βc ≤ β 2 < 1`. -/
 theorem EdgeFamilyOn.collar_plane_BCG4
     (Fe : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (h3βc : 3 * βc ≤ β 2)
     (hβ2 : β 2 < 1) {j : X} (hj : j ∈ Fe.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
@@ -114,9 +80,6 @@ theorem EdgeFamilyOn.collar_plane_BCG4
   exact @KleinerLottApprox.nonempty_of_le_EDP6 X (WithLp 2 (ℝ × ℝ))
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x _ βc (β 2) Φ' h3βc hβ2
 
-/-- **An edge collar point is two-stratum** (regional EDP06 step): at a point of a regional edge
-chart's collar band (physical form), with the no-three input at `x` (scale `ρ(x)`, tolerance
-`β 3`) and `3βc ≤ β 2 < 1`, `x` lies in the two-stratum. -/
 theorem EdgeFamilyOn.collar_two_stratum_BCG4
     (Fe : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (h3βc : 3 * βc ≤ β 2)
     (hβ2 : β 2 < 1) {j : X} (hj : j ∈ Fe.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
@@ -139,9 +102,6 @@ theorem EdgeFamilyOn.collar_two_stratum_BCG4
 
 variable {Λ : ℝ} {σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V : ℝ}
 
-/-- **A two-stratum point of `U₁` lies in a circle chart** (regional LPA06 cover): some circle
-centre `a` has `B(x, ρ(x)) ⊆ B(a, 2ρ(a))`, `d(x, a) < 2ρ(a)` and, normalized at `a`,
-`‖η_a(x)‖ < 2(1 + γ)` (the circle adapted packet's `(1 + γ)`-Lipschitz bound on `B(a, 200)`). -/
 theorem LocalPacketsOn.circle_chart_of_two_BCG4
     (L : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       U₁ U₂)
@@ -188,10 +148,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **BCG01's edge-collar clause on the revised edge family** (`B:8806–8814`): at every revised
-edge centre `j` (eligible: `j ∈ Ue₁`, packet domain in `U₁`), every two-stratum point `x` of the
-packet domain `B(j, 1000Δρ(j))` (which contains the LFR38 collar `B(j, 100Δρ(j))`) lies in `U₁`
-and is covered by a circle chart: `B(x, ρ(x)) ⊆ B(a, 2ρ(a))`, `‖η_a(x)‖ < 2(1 + γ)`. -/
 theorem LocalPacketsOnBF.edgeB_collar_circle_cover_BCG4
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hγ : 0 ≤ γ) :
@@ -206,11 +162,6 @@ theorem LocalPacketsOnBF.edgeB_collar_circle_cover_BCG4
     ⟨F.edgeB_domain j hj (mem_ball.mpr hx),
       F.toLocalPacketsOn.circle_chart_of_two_BCG4 hγ (F.edgeB_domain j hj (mem_ball.mpr hx)) h2⟩⟩
 
-/-- **The collar band of a revised edge chart is covered by circle charts** (BCG01 edge-collar
-clause with the two-stratum fact; review 51 row 2): at a revised edge centre `j`, a point `x` of the
-chart's collar band (`d(x, j) < 100Δρ(j)`, `|η_j(x)| ≤ 10Δ`, `Δ/10 ≤ F_s(x)/ρ(x) ≤ 10Δ`) with the
-no-three input is two-stratum, lies in `U₁` and is covered by a circle chart (`3βc ≤ β 2 < 1`,
-`0 ≤ γ`, `Δ ≥ 1`). -/
 theorem LocalPacketsOnBF.edgeB_collar_circle_BCG4
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ) (hΔ : 1 ≤ Δ)

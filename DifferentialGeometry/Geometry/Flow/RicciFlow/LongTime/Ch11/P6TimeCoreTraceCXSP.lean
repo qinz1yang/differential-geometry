@@ -3,35 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceGoodSuf
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：time core 的种子半窗与已有 trace 标量控制
-
-消费新版 `CanonicalLateTimeCore_P6X`，不另设 Good 或时间导数前提。
-先取 `seedGoodWindow_of_timeCore_P6TC` 的 KG/TG，再固定
-Hstar = max 4 (20000*KG)、T = 2*TG；二者先于全部 history/seed/trace queries。
-Q = Hstar/r² 后，原 A*r moving footprint 内 R >= Q/2 的点具有完整 Good。
-
-第二定理直接消费 TimeLocal:99：已有 trace B 的区间位于种子半深窗口，
-只要求实际 regular 导数请求点在 R > M 时满足 moving footprint。
-总预算 Ctime*M*(tau-a) 只支付一次，给同一 B 全区间 R <= 2M。
-不生产 trace 存在性或 footprint；不声称 full hspine 已闭合。
-
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 新版 time core 在同一 seed 半窗生产 Q/2 阈值的完整 Good；常数先于查询。 -/
 theorem seed_half_window_good_of_time_core_CXSP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ Hstar T : ℝ, 4 ≤ Hstar ∧ 0 < T ∧
@@ -70,10 +54,8 @@ theorem seed_half_window_good_of_time_core_CXSP
   exact hbody n t p r hTt htime hsmall hvol aSeed haT hclock seedTrace
     v hav hvt hhalf y hy (hthreshold.trans hR)
 
-/-- time core 对同一 history 的已有 trace 给全区间 R <= 2M。
-footprint 仅在 TimeLocal 实际请求的 regular 且 R > M 的点需要。 -/
 theorem seed_trace_scalar_le_two_mul_of_time_core_CXSP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ Hstar T : ℝ, 4 ≤ Hstar ∧ 0 < T ∧
@@ -122,11 +104,8 @@ theorem seed_trace_scalar_le_two_mul_of_time_core_CXSP
     (hfoot v hav hvt hage htop hR) (hQM.trans_lt hR).le
   exact hwindow.2 hage htop
 
-/-- 原尺度 selected closure 的可核查 adapter：沿已有 selected → TimeCore producer，
-输出统一 seed 半窗 Good。hP6 是原合同的全部 closure，仍未在本车道支付；
-其局部高点 Good 来自 selector，不是把目标统一 Good 当成新假设。 -/
 theorem seed_half_window_good_of_selected_CXSP {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -184,6 +163,6 @@ theorem seed_half_window_good_of_selected_CXSP {P : OrientedThreeStage.{u}} {g :
   exact seed_half_window_good_of_time_core_CXSP
     (canonicalLateTimeCore_of_selected_P6TC hanti hcan hder hP6) hA
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

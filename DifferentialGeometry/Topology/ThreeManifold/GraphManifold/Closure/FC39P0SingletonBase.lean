@@ -1,20 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySublevelPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42ClosedPieces
 
-/-!
-The whole closed carrier as the constant-negative regular sublevel, with its genuine boundary
-model atlas. This shared geometric helper serves the two separate X136 singleton fixtures.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
 def wholeFunction (Q : ConnectedClosedOrientedManifold.{0} 3) : Q.Carrier → ℝ :=
   Function.const Q.Carrier (-1)
@@ -103,4 +98,4 @@ def wholeDiffeomorph (Q : ConnectedClosedOrientedManifold.{0} 3) :
     (wholePiece Q).Piece ≃ₘ⟮𝓡∂ 3, 𝓡 3⟯ Q.Carrier :=
   (wholePiece Q).diffeomorphOfRangeEqUniv (wholePiece_range Q)
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

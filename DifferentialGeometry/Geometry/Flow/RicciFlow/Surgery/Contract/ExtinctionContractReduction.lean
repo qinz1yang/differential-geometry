@@ -11,18 +11,18 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem incidenceConnected_of_finiteSurgeryHistory
-    (H : DifferentialGeometry.PDE.RicciFlow.Surgery.FiniteSurgeryHistory.{u})
+    (H : DifferentialGeometry.RicciFlow.Surgery.FiniteSurgeryHistory.{u})
     (i : Fin H.eventCount) (C : ConnectedComponents (H.stage i.castSucc).Carrier) :
     ((H.cutCapTrace.transition i).cutIncidenceGraph C).Connected :=
   DifferentialGeometry.Topology.FiniteCutCapTrace.cutIncidenceGraph_connected H.cutCapTrace i C
 
 theorem componentConnectedSumDecomposition_iff_localReconstruction
-    (H : DifferentialGeometry.PDE.RicciFlow.Surgery.FiniteSurgeryHistory.{u}) :
+    (H : DifferentialGeometry.RicciFlow.Surgery.FiniteSurgeryHistory.{u}) :
     (∀ i : Fin H.eventCount,
         (H.cutCapTrace.transition i).componentConnectedSumDecomposition) ↔
       ∀ i : Fin H.eventCount, (H.cutCapTrace.transition i).localReconstruction :=
@@ -48,4 +48,4 @@ theorem finiteConnectedSum_orientedDiffeomorph_of_forall₂
   DifferentialGeometry.Topology.finiteConnectedSum_congr_of_connectedSumLaws
     DifferentialGeometry.Topology.connectedSumLaws_holds h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

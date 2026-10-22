@@ -1,27 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadius
-
-/-!
-S-CH11-FIX6 port（astra `Topology/CutoffRecordDelayedRadius` 的 elaboration 修补；陈述 / 定义 / 证明
-逐字不变）：`open private affine_future_neckRadius_budget from …CutoffRecordCanonicalRadius` 改指
-`…CutoffRecordCanonicalRadiusPortC11P`（FIX7 把 CutoffRecordCanonicalRadius 落成 port + 原路径 shim，
-private 定理在 PortC11P 里）。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPortC11P
 
 set_option autoImplicit false
 noncomputable section
 open Set
 
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open private affine_future_neckRadius_budget from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPortC11P
 
-/-- Delay the full radius decrease until A while retaining the actual joined
-records. The supplied q may already have a relabelled accuracy bound: only its
-radius must equal the geometric join's radius. All other parameter fields and
-all six physical record fields, including the complete static family, survive. -/
 theorem exists_delayed_canonical_radius_records_at_join
     {H K J : RetainedCoreHistory.{u}}
     (F : AffineEventPrefix K J (H.time (Fin.last H.eventCount)) H.eventCount
@@ -124,4 +113,4 @@ theorem exists_delayed_canonical_radius_records_at_join
     rfl rfl rfl rfl HEq.rfl rfl rfl rfl rfl
     (R i).static (S i).static (hS i).2.2.2.2.2 (hwin i)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

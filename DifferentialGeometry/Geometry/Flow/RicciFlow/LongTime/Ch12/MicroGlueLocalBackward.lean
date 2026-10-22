@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
-/-!
-# CH12-O3, group 1d: the backward limit at the cone end with a local terminal volume test
-
-The second blow-up of the KL70.2 kernel (`ST/BoundedCurvatureAtDistanceBoundedThreshold.lean:324`,
-`:515`) is centred at `y m = F_{k m}(xW m)`, the image of a point `xW m` of the first limit `Pl`.
-A *local* volume test about the first centre `x` transfers to `y m` only if `y m` stays at bounded
-normalized distance from `x`.  This is supplied here:
-
-* `local_shift_O3`: a local test of radius `σ` about `x` gives one of radius `σ - D/√Q` about any
-  `y` at normalized distance `≤ D` from `x`.
-* `exists_reindex_near_O3`: since every point of `Pl` lies at distance `< rho` from its basepoint and
-  closed balls of radius `< rho` are compact, after re-indexing the convergence maps every
-  `F_k(w m)` with `k ≥ φ m` lies at normalized distance `≤ 2 rho` from `x (f k)`
-  (`edistOf_map_le_of_metric_upper_on_ball`).
-* `exists_local_backward_limit_local_O3` (`:324` with the extra input `hnear`) and
-  `final_slab_punctured_cone_end_exclusion_local_O3` (`:515`, which re-indexes and supplies `hnear`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,12 +11,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -52,7 +34,6 @@ private local instance pointedLimitRegular_O3b (L : PointedRiemannianManifold.{u
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- Transfer of a local test along a bounded normalized displacement of the centre. -/
 theorem local_shift_O3 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) (x y : M)
     {Q D σ : ℝ} (hQ : 0 < Q) (hD : 0 ≤ D) (P : M → ℝ → Prop)
@@ -83,8 +64,6 @@ theorem local_shift_O3 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace
         congr 1
         ring
 
-/-- Re-indexing a pointed convergence so that the images of prescribed points of the limit stay at
-normalized distance `≤ 2 rho` from the basepoints. -/
 theorem exists_reindex_near_O3 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X Pl f) (M : MetricConvergenceData F)
@@ -125,7 +104,7 @@ theorem exists_reindex_near_O3 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     have hy : riemannianEDistOf Pl.metric Pl.basepoint (w m) < ENNReal.ofReal R := by
       rw [← ENNReal.ofReal_toReal hfin]
       exact (ENNReal.ofReal_lt_ofReal_iff hRpos).mpr hdR
-    have hmain := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hmain := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
       Pl.metric (X.obj (f k)).metric (F.partialDiffeomorph k) Pl.basepoint (w m) hRpos
       (zero_lt_two : (0 : ℝ) < 2) hsrc (fun z hz v => by
         have h := (hb z hz v).2
@@ -297,7 +276,6 @@ theorem exists_local_backward_limit_local_O3
     (fun m => A (f (k m))) Ctime (fun m => q (f (k m))) y Q₂ hQ₂ (fun m => hLscalar _ _) hC2
     (fun m => hW (f (k m))) hqy hθ₀ (fun m => (hwindow (f (k m))).trans
       (sub_le_sub_left (div_le_div_of_nonneg_left hθ₀.le (hQpos _) (hQQ₂ m)) _))
-  -- the local test transported to the second centres `y m`
   let σ' : ℕ → ℝ := fun m => σ (f (k m)) - D / Real.sqrt (Q (f (k m)))
   have hσfk : Tendsto (fun m => σ (f (k m)) * Real.sqrt (Q (f (k m)))) atTop atTop :=
     hσlim.comp hfk.tendsto_atTop
@@ -376,7 +354,6 @@ theorem exists_local_backward_limit_local_O3
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-
 private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
     {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
     (hcover : Metric.closedBall q d ⊆
@@ -405,7 +382,6 @@ private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpac
   rw [← hpre]
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
-
 
 private theorem scalar_product_compact_radius_bounds_O3 {c R Q d delta : ℝ}
     (hc : 0 < c) (hR : R ≤ Real.sqrt c / 8) (hQ : 2 ≤ Q) (hd : 0 ≤ d)
@@ -448,7 +424,6 @@ private theorem scalar_product_rescale_bounds_O3 {s a d c B : ℝ}
     have := Real.le_sqrt_of_sq_le hup
     linarith only [this]
 
-
 private theorem secLower_zero_of_nonnegative_cone_O3 {N : Type*}
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric ThreeModel N)
@@ -461,7 +436,6 @@ private theorem secLower_zero_of_nonnegative_cone_O3 {N : Type*}
     funext i
     fin_cases i <;> rfl
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using h
-
 
 theorem final_slab_punctured_cone_end_exclusion_local_O3
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -583,7 +557,6 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
     exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) hradlt hraddelta
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
-  -- re-index the first convergence so that the second centres stay near the first ones
   obtain ⟨φ, hφ, hφnear⟩ := exists_reindex_near_O3 F M hcanonical hradial hcompactP
     (fun m => (xW' m : Pl.M))
   have hcan' (n : ℕ) : (M.compSubseq φ hφ).domain n =
@@ -699,5 +672,4 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
     rw [hdistH, hdistP] at h
     exact h
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Measure
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Laplacian
 open scoped Manifold ContDiff InnerProductSpace Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -158,4 +158,4 @@ theorem collapseMap_eVariationOn_le_of_cylinder_lower {A B η : ℝ}
   exact Real.sqrt_le_sqrt
     (collapseMap_inner_le_of_cylinder_lower hA hAB hη g q hq v (hlower q v))
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

@@ -2,26 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeWitnessSubsequence
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer: FDC02's limit point satisfies FDC01's original hypotheses, on `LocalChartPacketsC14`
-
-* `fdc02_limit_original_inputs_C14`: on the family of `LocalChartPacketsC14`, let `q_n → q` with
-  witnessing edge centres `i_n` such that `q_n ∈ U_{i_n}`, `|η_{i_n}(q_n)| ≤ 4.01Δ`,
-  `t(q_n) ≤ 4.01Δ` (what (ELoc) gives at every `q_n ∈ X₂`). Then one centre `i` witnesses a
-  subsequence converging to `q`, and the LIMIT satisfies FDC01's original hypotheses
-  `q ∈ U_i`, `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, with `d(q, i) ≤ 6Δρ(i)` (FDC02, B:7259–7276:
-  "Neither calculation assumes that the limit already belongs to `B₂` or `W₂`. FDC01 now gives a
-  replacement index …"). Consumes `fdc02_witness_subsequence_FDC1`, EDP03's enclosure
-  `LocalChartFamilyE.edge_enclosure_KC`, the Lipschitz bounds of `η_i`, `F` and `ρ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,10 +25,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **FDC02's limit and FDC01's hypotheses** (`LocalChartPacketsC14`): for `q_n → q` with edge
-centres `i_n`, `q_n ∈ U_{i_n}`, `|η_{i_n}(q_n)| ≤ 4.01Δ`, `t(q_n) ≤ 4.01Δ`: some centre `i` and a
-subsequence `φ` have `i_{φ n} = i`, `q_{φ n} → q`, and `d(q, i) ≤ 6Δρ(i)`, `q ∈ U_i`,
-`|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`. -/
 theorem fdc02_limit_original_inputs_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -63,14 +46,12 @@ theorem fdc02_limit_original_inputs_C14
   have henc : ∀ n, dist (qs (φ n)) i < 6 * Δ * ρ i := fun n =>
     (P.toLocalChartFamilyE.edge_enclosure_KC hΔ hμ hτ hlam hi (a := 401 / 100) (by norm_num)
       (by norm_num) (hUi n) (hηi n) (ht (φ n))).2 (by norm_num)
-  -- the distance to `i` at the limit
   have hdist : dist q i ≤ 6 * Δ * ρ i :=
     le_of_tendsto' (hlim.dist tendsto_const_nhds) fun n => (henc n).le
   have hball : q ∈ ball i (100 * Δ * ρ i) := by
     rw [mem_ball]
     have := mul_pos hΔ (hρ i)
     linarith
-  -- the tangential coordinate at the limit
   have hc0 : 0 ≤ max (1 + σc) 0 / ρ i := div_nonneg (le_max_right _ _) (hρ i).le
   have hLc : LipschitzWith (Real.toNNReal (max (1 + σc) 0 / ρ i)) (P.edge.coord i) :=
     LipschitzWith.of_dist_le_mul fun y z => by
@@ -78,7 +59,6 @@ theorem fdc02_limit_original_inputs_C14
       exact P.edge.coord_lipschitz_max_KC4 hi y z
   have hcoord : |P.edge.coord i q| ≤ 401 / 100 * Δ :=
     le_of_tendsto' (((continuous_abs.comp hLc.continuous).tendsto q).comp hlim) hηi
-  -- the height at the limit
   have hF := (P.edge.lipschitz_smoothing.continuous.tendsto q).comp hlim
   have hR := (P.lipschitz_scale.continuous.tendsto q).comp hlim
   have hheight : P.edge.smoothing q / ρ q ≤ 401 / 100 * Δ :=

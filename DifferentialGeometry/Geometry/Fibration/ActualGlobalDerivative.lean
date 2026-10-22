@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacketApplicat
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
 
-/-!
-# CGP02: the early derivative constant of the actual global map `𝓔⁰`
-
-Blueprint `master207B.tex`, CGP02 (`prop:fibration-actual-global-derivative`, B:3956–4002):
-"Let `N ≥ 1` be LPA06's early nonzero-family multiplicity bound, and `P₀ ≥ 1` bound the first
-derivatives of the fixed unit profiles. Retain `Δ ≥ 1`. The original map in CGP01 satisfies
-`‖DF‖ ≤ L₀ := 1000 (N + 2) P₀²`. This constant is fixed before `Δ`, noncollapse, the total number of
-charts and the global scale range."
-
-On the final LC87 family `P : LocalChartPackets` (`𝓔⁰ = cgpGlobalMap P.toLocalChartFamily P.zero`):
-
-* `cgp_active_tags_ncard_le`: the number of circle, slim, edge and zero tags whose cutoff's closed
-  support contains `x` is at most FC07's count of the supports meeting `B(x, 10ρ(x))`;
-* `cgp_active_tags_ncard_le_fc07`, `cgp_active_edge_card_le_fc07`: hence at most `fc07ActiveBound`
-  (`N`, numerical);
-* `cgp02_row`: `‖d𝓔⁰(v)‖ ≤ 1000 (N + 2) P₀² √(g_x(v, v))` for every tangent vector, with
-  `N = fc07ActiveBound` and `P₀ = cgpProfileBound`, both numerical (fixed before `Δ`, noncollapse,
-  the number of charts and the scale range), from FC02 on the manifold
-  (`norm_mvfderiv_blockMap_apply_le_fc02`), the block budgets of CGP02 (b) and
-  `GlobalBlockDerivative.early_derivative_constant`.
-
-Parameter ranges used (all are parameter choices, no conclusion is assumed): FC07's
-(`Δ ≥ 1`, `μ, τ ≤ 1/100`, `10⁶ΔΛ < 10⁻⁵`, `Lmax`, `e < 1/40`, `T`) and `σ_s, σ_c, γ_c, ε_r ∈ [0, 1]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +10,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,26 +29,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- Subtype elements of a finite set whose property holds have at most as many elements as the
-corresponding subset of the ambient type. -/
 theorem ncard_subtype_le_KA2 {Y : Type*} {S : Set Y} (hS : S.Finite) {p : Y → Prop}
     {q : Y → Prop} (hpq : ∀ y ∈ S, p y → q y) :
     {i : hS.toFinset | p i}.ncard ≤ {y | y ∈ S ∧ q y}.ncard := by
@@ -83,8 +53,6 @@ theorem ncard_subtype_le_KA2 {Y : Type*} {S : Set Y} (hS : S.Finite) {p : Y → 
   have hiS := (Set.Finite.mem_toFinset _).mp i.2
   exact ⟨hiS, hpq i.1 hiS hi⟩
 
-/-- **The active tags of `𝓔⁰` at `x`** (circle, slim, edge, zero tags whose cutoff's closed support
-contains `x`) are at most FC07's count of the supports meeting `B(x, 10ρ(x))`. -/
 theorem cgp_active_tags_ncard_le
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (x : X) :
@@ -153,7 +121,6 @@ theorem cgp_active_tags_ncard_le
   have htot := h1.trans (h2.trans (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add hC hS) hE) hZc))
   exact_mod_cast htot
 
-/-- The active tags of `𝓔⁰` at `x` are at most `fc07ActiveBound` (FC07's input packet). -/
 theorem cgp_active_tags_ncard_le_fc07
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -165,7 +132,6 @@ theorem cgp_active_tags_ncard_le_fc07
   (cgp_active_tags_ncard_le P x).trans (fc07_input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT x).1
 
 open Classical in
-/-- The edge cutoffs whose closed support contains `x` are at most `fc07ActiveBound`. -/
 theorem cgp_active_edge_card_le_fc07
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -195,12 +161,6 @@ theorem cgp_active_edge_card_le_fc07
   have h1 : (0 : ℝ) ≤ (zeroMeetingList P.zero x 10).ncard := by positivity
   linarith
 
-/-- **CGP02** (`prop:fibration-actual-global-derivative`) on the final LC87 family: the actual
-original global map `𝓔⁰ = cgpGlobalMap P.toLocalChartFamily P.zero` satisfies
-`‖d𝓔⁰(v)‖ ≤ L₀ √(g_x(v, v))`, `L₀ = 1000 (N + 2) P₀²`, for every tangent vector `v`, where
-`N = fc07ActiveBound` (the pointwise multiplicity) and `P₀ = cgpProfileBound` (the profile
-derivative bound) are numerical constants fixed before `Δ`, noncollapse, the number of charts and
-the scale range. -/
 theorem cgp02_row
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

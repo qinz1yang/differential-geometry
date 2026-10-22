@@ -1,35 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugPorts
 
-/-!
-# Chapter-14 assembly, relative COMPARE G4: a placed solid-cap plug is a piece of `W`
-
-Lane ASM-L2e, group G4. `SolidCapPlug.exists_placedPiece`: for every placement of a solid-cap plug
-`Y` into two disjoint tubes of the capped carrier of a sphere cut `X` of `W` (the G2 shape: the
-placement matches the A6-a shell charts of the two caps with the plug cap charts in solid-torus
-coordinates), the plug is an injective `PieceFold` of `W`, diffeomorphic to the plug carrier, whose
-two port lifts land on the inner radial collars `F (Ψ⁻¹ (φ t ((1 - ν s / 2) w, θ)))` of the placed
-tubes and exhaust its boundary, with image the fold of the placed closed unit tubes together with
-the seam sphere; the caps of `X` stay inside the radius `1 - ν` tubes.
-
-The neck profile is `exists_neckProfile` (G3) with the two shell germs `s₀ 0 + μ 0 σ / 2` and
-`-s₀ 1 + μ 1 σ / 2` (the plug germ is `2 r - 2`, the shells are `s₀ + μ (r - 1)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The conjugation of the first circle factor of the torus (`ε = true`) or the identity. -/
 def torusConj (ε : Bool) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
   if ε then circleInvDiffeo.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)
   else Diffeomorph.refl torusModel Torus ∞
@@ -60,7 +44,6 @@ variable {P : CompactCarrier.{u}} (Y : SolidCapPlug P)
   (hΘ : ∀ t (x : solidSet.{u}), r t ≤ ‖x.val.1.down‖ → (Θ t x).val =
     if ε t then (ULift.up ((starRingEnd ℂ) x.val.1.down), x.val.2) else x.val)
 
-/-- The port index of side `t`. -/
 def portIndex (t : Fin 2) : Fin Y.portCount := Fin.cast Y.cut.hn (Y.port t)
 
 theorem retained_portIndex (t : Fin 2) {q : Torus × EuclideanHalfSpace 1}
@@ -70,18 +53,17 @@ theorem retained_portIndex (t : Fin 2) {q : Torus × EuclideanHalfSpace 1}
   Y.cut.capComplementFold_retained (Y.portIndex t) hq
 
 include hΘ in
-/-- **The placed plug on the port collars of the plug.** -/
 theorem placedPlugMap_port (h : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ) (t : Fin 2) (p : Torus) {s : ℝ}
     (hs0 : 0 ≤ s) (hsd : s < Y.depth) (hs1 : s < 1) (hr : r t ≤ 3 * (1 - s / 2)) :
-    Y.placedPlugMap F Ψ φ Θ h (Y.ports.collar (Y.portIndex t) (Y.marking t p, halfPoint s hs0)) =
+    Y.placedPlugMap F Ψ φ Θ h (Y.ports.collar (Y.portIndex t) (Y.marking t p, halfSpacePoint s hs0)) =
       F (Ψ.symm (φ t (ULift.up ((1 - s / 2) •
         (if ε t then (starRingEnd ℂ) (p.1 : ℂ) else (p.1 : ℂ))), p.2))) := by
-  have hq : (Y.marking t p, halfPoint s hs0) ∈ halfCollarSource := hs1
+  have hq : (Y.marking t p, halfSpacePoint s hs0) ∈ halfCollarSource := hs1
   rw [Y.placedPlugMap_of_not_mem F Ψ φ Θ h (Y.ports_not_mem_neckSet (Y.portIndex t) hq)]
   have hsrc := Y.cut.retained_mem_capComplement (Y.port t) hq
   have hsymm : Y.cut.capComplementFold.symm (Y.ports.collar (Y.portIndex t)
-      (Y.marking t p, halfPoint s hs0)) =
-      Y.cut.capping.retained.collar (Y.port t) (Y.marking t p, halfPoint s hs0) := by
+      (Y.marking t p, halfSpacePoint s hs0)) =
+      Y.cut.capping.retained.collar (Y.port t) (Y.marking t p, halfSpacePoint s hs0) := by
     rw [← Y.retained_portIndex t hq]
     exact Y.cut.capComplementFold.left_inv hsrc
   rw [hsymm, Y.placedMap_retained hΘ t p hs0 hsd hs1 hr]
@@ -92,7 +74,6 @@ theorem portIndex_surjective : Surjective Y.portIndex := by
   exact ⟨t, by rw [portIndex, ht]; rfl⟩
 
 include hFs hF hΘ in
-/-- **G4, generic form (ASM-L2e): a placed solid-cap plug is a piece of `W`.** -/
 theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBoundary)
     (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source)
     (hφd : Disjoint (φ 0 '' {p | ‖p.1.down‖ ≤ 1}) (φ 1 '' {p | ‖p.1.down‖ ≤ 1}))
@@ -100,7 +81,7 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
     (hs₀ : ∀ t, 0 < s₀ t) (hμ : ∀ t, 0 < μ t) (hsμ : ∀ t, s₀ t + μ t < 1)
     (hshell : ∀ t (z : sphere (0 : E3) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
       c t (r • (z : E3)) = X.capping.core (X.B.sphere (Fin.cast X.h2.symm t)
-        (ULift.up z, halfPoint (s₀ t + μ t * (r - 1))
+        (ULift.up z, halfSpacePoint (s₀ t + μ t * (r - 1))
           (add_nonneg (hs₀ t).le (mul_nonneg (hμ t).le (sub_nonneg.mpr hr))))))
     (hball : ∀ t, c t '' ball 0 1 = range (X.capping.cap (Fin.cast X.h2.symm t)) ∪
       X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm t) '' {p | p.2.val 0 < s₀ t}))
@@ -122,7 +103,6 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
         Ψ.symm '' (φ t '' {p | ‖p.1.down‖ < 1 - ν}) := by
   have hη := Y.germ_pos
   have hη1 := Y.germ_le
-  -- the neck profile
   set g : ℝ := |μ 0 / 2 - μ 1 / 2|
   let a : ℝ := min Y.germ ((s₀ 0 + s₀ 1) / (g + 1))
   have hg0 : 0 ≤ g := abs_nonneg _
@@ -138,7 +118,6 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
   obtain ⟨h, hmono, h₀', h₁'⟩ := exists_neckProfile ha (half_pos (hμ 0)) (half_pos (hμ 1)) hgap
   have h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ := h₀'
   have h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ := h₁'
-  -- the piece
   have hsm := fun y => Y.contMDiffAt_placedPlugMap hFs hF h3 hφd hs₀ hμ hshell hball hmatch h hsμ
     ha haη hmono h₀ h₁ y
   obtain ⟨Pc, e, he⟩ := exists_pieceFold_of_carrier P hPk (Y.placedPlugMap F Ψ φ Θ h)
@@ -146,7 +125,6 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
   have hmap : ∀ y, Pc.map y = Y.placedPlugMap F Ψ φ Θ h (e.symm y) := by
     intro y
     rw [← he, e.apply_symm_apply]
-  -- radius bounds of the placed cap balls
   have hK : ∀ t, ∃ R < (3 : ℝ), ∀ x ∈ closedBall (0 : E3) 2,
       ‖(Θ t (Y.solidChart t x)).val.1.down‖ ≤ R := by
     intro t
@@ -163,7 +141,6 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
     obtain ⟨R, hR, hRK⟩ := exists_radius_lt_of_isCompact hcpt hint
     exact ⟨R, hR, fun x hx => hRK _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩⟩
   choose R hR3 hRK using hK
-  -- the collar depth
   let ν : ℝ := min (min ν₀ (1 / 2)) (min Y.depth (min (min (2 * (1 - r 0 / 3))
     (2 * (1 - r 1 / 3))) (min ((1 - R 0 / 3) / 2) ((1 - R 1 / 3) / 2))))
   have hν : 0 < ν := lt_min (lt_min hν₀ (by norm_num)) (lt_min Y.depth_pos
@@ -186,7 +163,6 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
     fin_cases t
     · exact h1.trans (min_le_left _ _)
     · exact h1.trans (min_le_right _ _)
-  -- the port lifts
   let D : Fin 2 → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) := fun t =>
     (torusConj (ε t)).trans (Y.marking t)
   let C : Fin 2 → PartialDiffeomorph halfCollarModel P.model (Torus × EuclideanHalfSpace 1)
@@ -210,7 +186,7 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
   have hlift_apply : ∀ t (p : Torus × EuclideanHalfSpace 1), lift t p =
       e (Y.ports.collar (Y.portIndex t) (D t p.1, halfSpaceScale hν p.2)) := fun _ _ => rfl
   refine ⟨Pc, e, ν, lift, hν, hνν₀, by linarith, hls, ?_, ?_, ?_, ?_, ?_⟩
-  · -- the lift formula
+  ·
     intro t p hp
     have hp1 : p.2.val 0 < 1 := hp
     have hp0 : 0 ≤ p.2.val 0 := p.2.2
@@ -222,13 +198,13 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
       · right
         exact hz.symm
     have hslt : ν * p.2.val 0 ≤ ν := by nlinarith
-    have hhalf : halfSpaceScale hν p.2 = halfPoint (ν * p.2.val 0) hs0 := by
+    have hhalf : halfSpaceScale hν p.2 = halfSpacePoint (ν * p.2.val 0) hs0 := by
       rw [← halfSpaceScale_halfPoint hν (p.2.val 0) hp0]
       congr 1
       exact (halfPoint_eq_self p.2 hp0 rfl).symm
     rw [hmap, hlift_apply, e.symm_apply_apply, hhalf]
     change Y.placedPlugMap F Ψ φ Θ h (Y.ports.collar (Y.portIndex t)
-      (Y.marking t (torusConj (ε t) p.1), halfPoint (ν * p.2.val 0) hs0)) = _
+      (Y.marking t (torusConj (ε t) p.1), halfSpacePoint (ν * p.2.val 0) hs0)) = _
     have hsd : ν * p.2.val 0 < Y.depth := by
       rcases hsν with hlt | hz
       · exact lt_of_lt_of_le hlt hνd
@@ -237,7 +213,7 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
     rw [Y.placedPlugMap_port hΘ h t _ hs0 hsd (by linarith)
       (by nlinarith [hνr t, hr t])]
     rw [torusConj_fst, torusConj_snd]
-  · -- the boundary
+  ·
     ext x
     constructor
     · intro hx
@@ -261,12 +237,12 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
       rw [hlift_apply, halfSpaceScale_halfZero]
       exact ((e.isLocalDiffeomorph _).isBoundaryPoint_iff (by simp)).mp
         (Y.ports.boundary_zero (Y.portIndex t) ((D t) τ))
-  · -- injectivity
+  ·
     intro y₁ y₂ hy
     rw [hmap, hmap] at hy
     exact e.symm.injective (Y.injective_placedPlugMap hFs hF h3 hφd hs₀ hμ hshell hball hmatch h
       hsμ ha haη hmono h₀ h₁ hy)
-  · -- the image
+  ·
     rw [← Y.range_placedPlugMap hFs hF h3 hφd hs₀ hμ hshell hball hmatch h hsμ haη hmono h₀ h₁]
     ext w
     constructor
@@ -274,7 +250,7 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
       exact ⟨e.symm y, (hmap y).symm⟩
     · rintro ⟨y, rfl⟩
       exact ⟨e y, by rw [hmap, e.symm_apply_apply]⟩
-  · -- the caps stay inside the thinner tubes
+  ·
     intro t w hw
     have hmem : w ∈ c t '' ball 0 1 := by
       rw [hball t]
@@ -294,4 +270,4 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
 
 end SolidCapPlug
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

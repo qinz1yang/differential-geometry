@@ -3,8 +3,8 @@ import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.ODE.Gronwall
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -25,7 +25,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_christoffel_clm_continuous_on_compact [I.Boundaryless]
@@ -97,7 +96,6 @@ theorem chart_christoffel_clm_continuous_on_compact [I.Boundaryless]
   · exact ((hcoord i).comp_continuousOn hu)
   · exact continuousOn_const
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_lipschitz_bound_on_compact [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
@@ -123,7 +121,6 @@ theorem parallel_lipschitz_bound_on_compact [I.Boundaryless]
     (chartCurve (I := I) α γ tmax)‖₊, ?_⟩
   intro t ht
   exact htmax_max ht
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem parallel_local_existence_step [I.Boundaryless]
@@ -244,7 +241,6 @@ private theorem parallel_local_existence_step [I.Boundaryless]
     rw [heq] at h; exact h
   · have : Y (t_inIcc : ℝ) = w₀ := hY_initial
     change Y t_in = w₀; exact this
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_local_existence_on_Icc [I.Boundaryless]
@@ -749,7 +745,6 @@ theorem parallel_local_existence_on_Icc [I.Boundaryless]
       exact hsmall.mono_of_mem_nhdsWithin hmem
   · change (if t₀ ≤ t₀ then Y_L t₀ else Y_R t₀) = v₀
     rw [ite_eq_left (le_refl _)]; exact hY_L_initial
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_local_uniqueness_on_Icc [I.Boundaryless]

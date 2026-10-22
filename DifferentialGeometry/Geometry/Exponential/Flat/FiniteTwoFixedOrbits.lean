@@ -2,12 +2,6 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.GroupTheory.Index
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
-/-!
-A finite action in which every nonidentity fixes exactly two points, and every point has a
-nonidentity stabilizer, has at most three orbits. Actual fixed-point/stabilizer incidence
-counting and Burnside's lemma give this bound without a supplied orbit classification.
--/
-
 set_option autoImplicit false
 
 noncomputable section

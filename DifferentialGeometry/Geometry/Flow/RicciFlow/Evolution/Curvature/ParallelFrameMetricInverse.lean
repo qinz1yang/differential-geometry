@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology Bundle BigOperators Matrix
@@ -379,6 +379,6 @@ theorem mvfderiv_basisInvMetric_eq_zero_of_metricCompatible_parallel_frame {n : 
 
 end FrameInverseMetric
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

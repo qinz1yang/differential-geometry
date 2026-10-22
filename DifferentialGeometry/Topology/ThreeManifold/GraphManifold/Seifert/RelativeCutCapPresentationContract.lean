@@ -1,23 +1,14 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
-
-/-!
-# Exact retained data for selected contraction
-
-The actual selected contraction indexes every omitted seam by its original seam index.
-Its signed collar and matching are unchanged. External collars agree on their
-whole original source, and reconstruction commutes with the actual map of original cut points.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -67,4 +58,4 @@ theorem contractAlong_retained_reconstruction (x : T.cutCarrier.Carrier) :
       T.reconstruction (T.pairing.quotientMap x) :=
   T.contractAlong_reconstruction_eq S K hK hext hk hconn x
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

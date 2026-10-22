@@ -1,17 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.EuclideanProductScale
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-One quality threshold rescales and recentres every original Euclidean-product splitting in a
-bounded scale and displacement range. The choice precedes the rank, spaces, map and centre,
-and its output retains every original coordinate with only the specified scalar and translation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -69,4 +63,4 @@ theorem exists_uniform_rescaled_raw_splitting {δ C : ℝ}
   exact ⟨hc0, F, fun x => f.recenterRescaleNormedProduct_apply a hc0 hbudget hδone
     (by linarith only [ha, hdomain]) x⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

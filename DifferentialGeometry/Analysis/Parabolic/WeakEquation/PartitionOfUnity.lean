@@ -2,7 +2,6 @@ import DifferentialGeometry.Topology.PartitionOfUnity.Derivative
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-
 open Set MeasureTheory
 open scoped ContDiff Manifold Topology
 
@@ -65,7 +64,6 @@ theorem integrable_and_integral_time_spatial_derivative_eq_sum_fintsupportOn
       ρ.sum_mvfderiv_mul_fintsupportOn hK (hfK z.1) (hfs z.1) hz]
   refine ⟨(integrable_finsetSum _ hlocal).congr hsum, ?_⟩
   rw [← integral_congr_ae hsum, integral_finsetSum _ hlocal]
-
 
 theorem integrable_and_integral_integral_time_spatial_derivative_eq_sum_fintsupportOn
     {s : Set M} (ρ : SmoothPartitionOfUnity ι I M s)

@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscalCrossEventP6E
 
-/-!
-# hgap J16（含跨 event）⇐ 半径一致 traced 曲率 `huni`：缺口见证（O-CH11-P6CE 续 PCE，后缀 `_PCE`）
-
-**状态：GAP-WITNESS（BLOCKED[一致 K = 新上游义务]）**，不进主链、不登记 binder。
-* P6M2 `hcross` 已由 `hscal_crossEvent_of_traced_P6E`（P6HscalCrossEventP6E）付；J16 跨 event 部分里
-  "w 不是 trace 点" 也由 P6CE G1 `survives_of_traced_ball_P6E` 处理（对任意 stage `j ≤ activeStage σ`，
-  `j = activeStage σ` 即同 slab），故同 slab / 跨 event 用同一个证明。
-* `scalar_le_of_twoStep_survival_PCE`（单 history）：G1 用两次——`v` 时刻 `x` 离 `tr.point j` 不足 `ℓ₁`
-  ⇒ `x` = 某 `x′ ∈ B_σ(y, r + e^{9Kθ}ℓ₁)` 的 trace 点；`τ` 时刻 `z` 离 `x` 不足 `ℓ₂` ⇒ `|Rm(τ, z)| ≤ K`
-  ⇒ `R(τ, z) ≤ 9K`。覆盖条件 `r + e^{9Kθ}(ℓ₁ + ℓ₂) ≤ ρ`。
-* **`j16_of_uniformK_PCE`**：KT2c `hOpenJ` / `hOpen8J` 的 J16 合取逐字 ⇐ 内联 `huni`
-  （= `P6HclosCCondP6HC` 的 `huni` 逐字：每个深度 `θ` 一个与半径 `A` 无关的 `K`）。取
-  `θb := max B 0 − σ₁ + 1`、`ρb := Dw + e^{9Kθb}(Dd + max Rad 0) + e^{9Kθb}`、`C := max (9K) 1`。
-  J16 的两个 footprint 前提不用。
-**为何不由 `hDext` 付**：`DepthExtendable` 是 `∀ A ∃ K`（`K` 随半径变），而 J16 的 `Dw, Dd, Rad` 不可收小，
-覆盖条件 `Dw + e^{9K(ρ)θ}(Dd + Rad + 1) ≤ ρ` 对 `ρ` 循环——与 hclosG（`P6HclosCCondP6HC`）、
-`hclosC_of_cover_P6M3` 的 `hcover`（DF-1）是同一个义务；同 slab 部分同样受此限制。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,15 +8,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **两步 survival ⇒ 标量界（单 history，`_PCE`）**：traced region `(ρ, θ, K)` 于 `(σ, y)`、
-`x₁ ∈ B_σ(y, r)`、`tr` = `x₁` 在 `[j⁻, activeStage σ]` 的 trace、`r + e^{9Kθ}ℓ₁ + e^{9Kθ}ℓ₂ ≤ ρ`；
-slab `j` 内 `v, τ ∈ [σ − θ, σ]`，`d_v(tr.point, x) < ℓ₁`、`d_τ(x, z) < ℓ₂` ⇒ `R(τ, z) ≤ 9K`。 -/
 theorem scalar_le_of_twoStep_survival_PCE (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier) {ρ θ K r ℓ₁ ℓ₂ : ℝ}
     (htr : H.isTracedRegion σ y ρ θ K) (hK : 0 ≤ K) (hℓ₁ : 0 < ℓ₁) (hℓ₂ : 0 < ℓ₂)
@@ -96,8 +74,6 @@ theorem scalar_le_of_twoStep_survival_PCE (H : ObservedHistory.{u})
 
 end ObservedHistory
 
-/-- **J16 ⇐ 半径一致 traced 曲率（GAP-WITNESS，`_PCE`）**：结论 = KT2c `hOpenJ` J16 合取逐字；`huni` =
-`P6HclosCCondP6HC` 的内联 `huni` 逐字（不是树内已登记 binder）。 -/
 theorem ObservedHistory.j16_of_uniformK_PCE (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -163,7 +139,6 @@ theorem ObservedHistory.j16_of_uniformK_PCE (Kh : ℕ → ObservedHistory.{u})
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
   set Rw : ℝ := ((Kh n).event j').incoming.flow.scalar v w with hRwdef
   have hRw0 : 0 < Rw := hRn.trans_le hRw
-  -- near-trace：`d_v(tr.point, x) < (Dd + max Rad 0)/√R`
   have hrad' : Rad / Real.sqrt Rw ≤ max Rad 0 / Real.sqrt (R n) :=
     (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans
       (div_le_div_of_nonneg_left hM hsR (Real.sqrt_le_sqrt hRw))
@@ -179,7 +154,6 @@ theorem ObservedHistory.j16_of_uniformK_PCE (Kh : ℕ → ObservedHistory.{u})
           ENNReal.add_lt_add hwnear (lt_of_lt_of_le hx (ENNReal.ofReal_le_ofReal hrad'))
       _ = ENNReal.ofReal ((Dd + max Rad 0) / Real.sqrt (R n)) := by
           rw [← ENNReal.ofReal_add (div_nonneg hDd.le hsR.le) (div_nonneg hM hsR.le), ← add_div]
-  -- `d_s(x, z) < 1/√R`
   have hball : 1 / Real.sqrt (C * Rw) ≤ 1 / Real.sqrt (R n) := by
     apply one_div_le_one_div_of_le hsR
     apply Real.sqrt_le_sqrt
@@ -187,7 +161,6 @@ theorem ObservedHistory.j16_of_uniformK_PCE (Kh : ℕ → ObservedHistory.{u})
   have hz' : riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
       ENNReal.ofReal (1 / Real.sqrt (R n)) :=
     lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hball)
-  -- 深度：`v, s ≥ σ − θb/R`
   have hB : B / Rw ≤ max B 0 / R n :=
     (div_le_div_of_nonneg_right (le_max_left _ _) hRw0.le).trans
       (div_le_div_of_nonneg_left (le_max_right _ _) hRn hRw)
@@ -220,18 +193,4 @@ theorem ObservedHistory.j16_of_uniformK_PCE (Kh : ℕ → ObservedHistory.{u})
     _ ≤ C * R n := mul_le_mul_of_nonneg_right hC9 hRn.le
     _ ≤ C * Rw := mul_le_mul_of_nonneg_left hRw (by linarith)
 
-/-- consumer：`huni` 下 J16 在具体参数处给出常数 `C ≥ 1`（`_PCE`）。 -/
-example (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (huni : ∀ θ : ℝ, 0 < θ → ∃ K : ℝ, 0 ≤ K ∧ ∀ A : ℝ, 0 < A → ∀ᶠ n in atTop,
-      (Kh n).isTracedRegion (σ n) (y n) (A / Real.sqrt (R n)) (θ / R n) (K * R n)) :
-    ∃ C : ℝ, 1 ≤ C := by
-  obtain ⟨C, hC, -⟩ := ObservedHistory.j16_of_uniformK_PCE Kh Tn aSeed σ haT hsT has pT seedTrace
-    y R L hR huni 1 1 (-1) (-1) le_rfl (by norm_num) 1 1 one_pos one_pos
-  exact ⟨C, hC⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

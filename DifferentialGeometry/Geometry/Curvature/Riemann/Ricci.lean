@@ -6,7 +6,6 @@ import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

@@ -10,7 +10,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 universe u
 variable {ι : Type u} [LinearOrder ι]
 
-
 @[reassoc (attr := simp)]
 theorem orderedInclusion_ι {K L : PreAbstractSimplicialComplex ι} (h : K ≤ L) :
     orderedInclusion h ≫ (orderedNerveSubcomplex L).ι =
@@ -60,14 +59,12 @@ theorem orderedFace_subcomplex_le_iff {m : SimplexCategoryᵒᵖ}
 def orderedFaceN : (orderedSimplicialSet K).N :=
   _root_.SSet.N.mk (orderedSimplexOfFace K s hs hn).val (orderedSimplexOfFace K s hs hn).prop
 
-
 @[simp]
 theorem orderedFaceN_dim : (orderedFaceN K s hs hn).dim = n := rfl
 
 theorem orderedFaceN_le_iff (t : (orderedSimplicialSet K).N) :
     orderedFaceN K s hs hn ≤ t ↔ s ⊆ Finset.univ.image t.simplex.val.obj :=
   orderedFace_subcomplex_le_iff K s hs hn t.simplex
-
 
 theorem isMax_orderedFaceN (hmax : IsMax (⟨s, hs⟩ : K.faces)) :
     IsMax (orderedFaceN K s hs hn) := by
@@ -102,7 +99,6 @@ def orderedFaceCostarIso :
     left_inv := fun _ ↦ rfl
     right_inv := fun _ ↦ rfl }) (fun _ ↦ rfl)
 
-
 @[reassoc (attr := simp)]
 theorem orderedFaceCostarIso_hom_inclusion :
     (orderedFaceCostarIso K s hs hn).hom ≫ (DifferentialGeometry.SSet.costar (orderedFaceN K s hs hn)).ι =
@@ -115,7 +111,6 @@ theorem orderedFaceCellMap_app {m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) :
     ((orderedFaceCellMap K s hs hn).app (op ⦋m⦌)
       (_root_.SSet.stdSimplex.objEquiv.symm f)).val.obj =
         fun i ↦ (s.orderEmbOfFin hn) (f.toOrderHom i) := rfl
-
 
 def orderedFaceAttachingMap : (_root_.SSet.boundary n : _root_.SSet.{u}) ⟶
     orderedSimplicialSet (faceCostar K s) :=

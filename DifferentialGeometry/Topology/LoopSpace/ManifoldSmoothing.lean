@@ -2,16 +2,6 @@ import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 
-
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold Bundle DifferentialGeometry
@@ -20,7 +10,6 @@ open scoped Topology ContDiff Manifold Bundle ENNReal NNReal
 namespace DifferentialGeometry.Topology
 
 variable {K Q : Type*} [TopologicalSpace K] [TopologicalSpace Q]
-
 
 theorem familyHomotopy_nullhomotopic {Γ S : C(K, freeLoop Q)} (H : Γ.Homotopy S)
     {k : K} (hk : (Γ k).Nullhomotopic) (t : unitInterval) :
@@ -143,10 +132,6 @@ theorem exists_uniform_retracted_loop_homotopy
     change r (e (Γ k θ) + (t : ℝ) • (B k θ - e (Γ k θ))) = q
     rw [hk, hBk]
     simp only [ContinuousMap.const_apply, sub_self, smul_zero, add_zero, hleft]
-
-
-
-
 
 theorem exists_uniform_smooth_loop_homotopy
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (Γ : C(K, freeLoop M))

@@ -9,7 +9,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -112,4 +112,4 @@ theorem standard_scalar_time_tendsto_one_of_scalar_tendsto_atTop
   · intro a ha
     exact Eventually.of_forall fun i => (htime i).2.trans ha
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

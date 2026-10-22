@@ -4,11 +4,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -23,7 +23,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
-
 
 structure BufferedCanonical (S : SolutionOn (I := I3) (M := M) D)
     (alpha C H : ℝ) (x : M) (t : ℝ) where
@@ -125,7 +124,6 @@ theorem CanonicalWitness.exists_bufferedCanonical_with_witness
         exact absurd halteq (by simp)
   exact hcap cap ⟨hdepth, halteq'⟩
 
-
 theorem CanonicalWitness.exists_bufferedCanonical
     {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
@@ -148,17 +146,17 @@ theorem CanonicalWitness.exists_bufferedCanonical
   obtain ⟨B, _, _⟩ := W.exists_bufferedCanonical_with_witness htol hcap
   exact ⟨B⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -245,6 +243,6 @@ theorem CanonicalWitness.exists_bufferedCanonical_of_positive
       cases heq }
   exact ⟨B, rfl, rfl, rfl, whole', data', sec', halt⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

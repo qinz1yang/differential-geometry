@@ -2,29 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NewLimCore_O68
 
 set_option autoImplicit false
 
-/-! # CH12-O68 G2: `hNewLim` at regular times (`[FROZEN] CH12-O68` newLimReg_O68)
-
-G1 (`newLimCore_O68`) at its `(ε₀,R₀,k₀)` combined with the composite near-isometry binder `hComp`
-at `(ξ,n')`: `ε := min`, `R := max`, `k := max`; the convergence of `ψ` at `hComp`'s `(δ,r,m')`
-gives an index `I`, and `hComp` at `(q (σ I), ψ I)` gives the HG06-premise map `f : H → H'`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- `[FROZEN] CH12-O68` G2: the `hNewLim` text with the regular-time premise. -/
 theorem newLimReg_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
@@ -118,4 +111,4 @@ theorem newLimReg_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (min_le_right _ _)) hU' hψs hψe hψck (hψbp I)
   exact ⟨σ, hσ, H', S', hthS, hconvS, hescS, ψ, hψbp, hψ, U, f, hU, hfs, hfe, hfck⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

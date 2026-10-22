@@ -9,17 +9,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): LocalChartFamilyBindings (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Collapse/LocalExport/LocalChartFamilyBindings.lean`
-by `build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +16,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -49,7 +38,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {X : Type*} [mX : MetricSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {U₁ U₂ : Set X}
 
-/-- The closed support of a circle cutoff lies in `B̄(j, 102ρ(j))`. -/
 theorem CircleFamilyOn.tsupport_cutoff_subset_closedBall_BAUGP (F : CircleFamilyOn I X ρ hρ β U₁
     U₂) {j : X}
     (hj : j ∈ F.centres) : tsupport (F.cutoff j) ⊆ closedBall j (102 * ρ j) := by
@@ -84,7 +72,6 @@ namespace SlimCentreOn
 
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-/-- FC27 (slim): the slim cutoff is one where `|η_j| ≤ 8·10⁵Δ` in `B(j, 10⁶Δρ(j))`. -/
 theorem cutoff_eq_one_of_abs_coord_le_BAUGP (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hc : |c.coord_BCG2 x| ≤ 8 * 10 ^ 5 * Δ) : c.cutoff_BCNT
         x = 1 := by
@@ -113,10 +100,6 @@ namespace LocalPacketsOnB
 
 variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **FC12 on the actual circle supports.** For a circle centre `j` whose closed cutoff support
-meets `B(p, Rρ(p))`: comparable scales, the test ball inside `B(j, (102 + 4R)ρ(j))`, which lies in
-the
-chart's smooth domain `B(j, 200ρ(j))`, with complement-distance margin `(98 - 4R)ρ(j)`. -/
 theorem circle_support_scale_buffer_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
@@ -132,9 +115,6 @@ theorem circle_support_scale_buffer_BAUGP
     (hρ p) (hρ j) hR (by norm_num) (by rwa [Real.coe_toNNReal _ hΛ]) (by linarith)
     (L.circle.tsupport_cutoff_subset_closedBall_BAUGP hj) subset_rfl hmeet
 
-/-- **FC12 on the actual slim supports.** For a slim centre `j` whose closed cutoff support meets
-`B(p, Rρ(p))`: comparable scales, the test ball inside `B(j, (0.91·10⁶Δ + 4R)ρ(j))`, which lies in
-`B(j, 10⁶Δρ(j))` where `η_j` is smooth, with complement-distance margin. -/
 theorem slim_support_scale_buffer_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
@@ -160,6 +140,5 @@ theorem slim_support_scale_buffer_BAUGP
 end LocalPacketsOnB
 
 end Family
-
 
 end DifferentialGeometry.Geometry.Collapse

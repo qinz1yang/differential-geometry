@@ -1,38 +1,14 @@
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
-/-! CFS28 (master207B, B:3686–3730) in the form consumed by CFS31's `hnear`
-(`actualCloud_cutoff_sequence`): the small markers of a stage projection `π_Q ∘ p` vanish on every
-core ball, from
-
-* the nearest map's contributor locality (CFS24 / `large_cloud_affine_marker_locality`: `π_K(p z) =
-  c` as soon as every contributing centre `i` has `π_K i = c` and `P i ⊥ K`), used with
-  `K = (ker v_a)ᗮ` and `c = 0`;
-* CFS31's own hypotheses on the markers (`v_a F = R_a ζ_a`, `ζ ≥ 0`, `R > 0`, the retained blocks
-  `(ker v_a)ᗮ ≤ Q` or `≤ Qᗮ`, (AS) for every preimage with a positive projected marker);
-* the scale comparison of two preimages of one cloud point (CFS26: ratio `≥ 3/5`), (MCb) at the
-  smoothing buffer `128 Ξ⁻¹` with ratio `5/3` (CFS07);
-* the plane rule (PP) in the form of the stage tests: at every cloud point `x`, for every preimage
-  `q'` of `x` and every marker with `R_a < ρ(q')/5`, the plane lies in `ker v_a`.
-
-The constants follow CFS28's (AM): a contributor `i` has `ρ(sel i) ≥ (3/5)² ρ(q)`, so
-`R_a < ρ(q)/16` gives `R_a < ρ(sel i)/5`.
-
-* `marker_starProjection_cases_GAF4`: a retained block's marker is unchanged by `π_Q`, a discarded
-  one vanishes on `Q`.
-* `stage_small_marker_near_GAF4`: CFS31's `hnear` for one stage.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- A retained marker block (`(ker v)ᗮ ≤ Q`) is unchanged by `π_Q`; a discarded one
-(`(ker v)ᗮ ≤ Qᗮ`) vanishes on the image of `π_Q`. -/
 theorem marker_starProjection_cases_GAF4 (v : H →L[ℝ] ℝ) (Q : Submodule ℝ H)
     (hret : (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ ≤ Q ∨ (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ ≤ Qᗮ)
     (y : H) : v (Q.starProjection y) = v y ∨ v (Q.starProjection y) = 0 := by
@@ -52,14 +28,6 @@ theorem marker_starProjection_cases_GAF4 (v : H →L[ℝ] ℝ) (Q : Submodule �
       exact (Submodule.le_orthogonal_orthogonal Q).trans (Submodule.orthogonal_le h)
     exact hQ (Q.starProjection_apply_mem y)
 
-/-- **CFS31's `hnear` for one stage (CFS28 with the stage tests' plane rule).** Let `S` be a stage
-cloud with a selection `sel` of preimages (`π_Q F(sel x) = x`), radii `r = Σρ ∘ sel`, planes `P`
-and a nearest map `p` with CFS24's contributor locality on every `B(x, r_x)`. If the markers satisfy
-CFS31's hypotheses (values `R_a ζ_a ≥ 0` on `F`, retained or discarded blocks, (AS) for positive
-projected markers), two preimages of a cloud point have scale ratio at least `3/5`, (MCb) holds at
-the buffer `128 Ξ⁻¹`, and every plane lies in `ker v_a` for the markers with `R_a < ρ(q')/5`
-(`q'` any preimage of its point), then the stage projection `π_Q ∘ p` has `v_a = 0` on every core
-ball `B(x, r_x)` for every marker with `R_a < ρ(q)/16`, `q` any preimage of `x`. -/
 theorem stage_small_marker_near_GAF4 {A X : Type*} (v : A → H →L[ℝ] ℝ) (R : A → ℝ)
     (hR : ∀ a, 0 < R a) (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (ζ : A → X → ℝ)
     (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H) (hvF : ∀ a p, v a (F p) = R a * ζ a p)
@@ -139,4 +107,4 @@ theorem stage_small_marker_near_GAF4 {A X : Type*} (v : A → H →L[ℝ] ℝ) (
   · rw [h, hv0]
   · exact h
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

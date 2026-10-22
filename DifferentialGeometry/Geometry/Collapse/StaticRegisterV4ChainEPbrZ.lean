@@ -1,39 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsEZ
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
-/-!
-# PBR02, PBR03 and FC44's closed binding on the ENHANCED chain with (JA), on the FINAL family C14Z
-
-Lane C14-REG-CHAIN, G9 (re-base of G8 on `LocalChartPacketsC14Z`, review 71 D71-3: the rows' source
-`ClosedChainEZRowsSource_RGC` keeps the realization's `P_Z`). G8 was: the successors of G3
-    (`pbr02_static_RGC`, `pbr03_reduction_RGC`) and
-G4 (`fc44_closed_binding_RGC`) on the chain object of review 66 D66-2, built on the register's own
-stage data (`exists_chainEStrategy_RGC`, G6): the static data of PBR02 (B:10257–10275) on the tail
-of a closed standing sequence is ONE register choice and, on every member, ONE instance of the
-final family together with the rows' source `ClosedChainEZRowsSource_RGC` (enhanced planes, native
-outputs on the planes' slots, rough data, (JA)) for every base point.
-
-* `pbr02_staticEZ_RGC`: PBR02's STATIC-DATA part on the enhanced chain (same carrier:
-  `M.gX = ψ^*g_m`);
-* `pbr03_reductionEZ_RGC`: PBR03's reduction (B:10277–10333 up to its last line) with that static
-  data on the counterexample tail;
-* `fc44_closed_bindingEZ_RGC`: FC44's closed half (B:9998–10024) with the enhanced chain: at every
-  register, GAF01's CHOICE in the chain's form AND its evidence (`ClosedStage.choice_RGC`) at the
-  stage values, (JA) and every downstream bound on `c₃` (`ClosedStage.c_two_bounds_RGC`), PR10's
-  `C_ρ` dominating EDP01's chain constant, `C_ρΔΛ < 10⁻⁶`, EDP-E's numerics
-  (`ClosedRegisterV4.edpE_numerics_RGC`), and every consumer reading the SAME assignment.
-
-NOT claimed (as in G3): PBR02's certificate part (FC39 decomposition / KL graph presentation from
-the static data: GAF02 BASES on the chain, FC39's certificate producer, FC42).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature
 
@@ -44,7 +18,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **PBR02, static-data part, on the enhanced chain** (see the module header). -/
 theorem pbr02_staticEZ_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -67,10 +40,6 @@ theorem pbr02_staticEZ_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   obtain ⟨M, hne, hS⟩ := ht m hm
   exact ⟨M, M.metric_eq, hne, hS⟩
 
-/-- **PBR03's reduction on the enhanced chain** (B:10293–10333, up to the last line): for every
-certificate `Good`, either the closed finite-scale threshold exists, or there is a closed standing
-sequence of counterexamples without `Good` on whose tail register V4 yields ONE assignment and, on
-every member, the rows' source on the enhanced chain with (JA) for every base point. -/
 theorem pbr03_reductionEZ_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
     (Good : CompactCarrier.{u} → Prop) :
     (∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
@@ -106,7 +75,6 @@ theorem pbr03_reductionEZ_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : 
   obtain ⟨M, -, hne, hS⟩ := ht m hm
   exact ⟨M, hne, hS⟩
 
-/-- **FC44's closed binding on the enhanced chain** (see the module header). -/
 theorem fc44_closed_bindingEZ_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

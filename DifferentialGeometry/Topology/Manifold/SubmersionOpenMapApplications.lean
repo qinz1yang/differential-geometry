@@ -1,11 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
-
-/-!
-The submersion neighborhood theorem applies to actual product projections and to the first
-factor in each genuine circle-region trivialization, including regions in a boundary-tagged carrier.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
 set_option autoImplicit false
 noncomputable section
@@ -39,10 +33,10 @@ theorem product_fst_isOpenMap : IsOpenMap (Prod.fst : M × M' → M) :=
 
 end DifferentialGeometry.Topology
 
-namespace GC.GraphManifold.Assembly.CircleRegion
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion
 
 universe u
-variable {W : GC.Endpoint.CompactCarrier.{u}}
+variable {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}}
 
 theorem isOpenMap_proj_of_submersion (R : CircleRegion W) : IsOpenMap R.proj := by
   intro U hU
@@ -70,4 +64,4 @@ theorem proj_map_nhds_of_submersion (R : CircleRegion W) (x : R.domain) :
   le_antisymm R.proj.continuous.continuousAt
     (R.isOpenMap_proj_of_submersion.nhds_le x)
 
-end GC.GraphManifold.Assembly.CircleRegion
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion

@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceGuarded
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceDichotomySepRhoP6SD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WindowSeedBaseC11WB
 
-/-!
-# event 支 `hbcadC` producer 无 `hclosC`（A1 续 HARNACK N4-c，后缀 `_P6HK`）
-
-SLICEDICH G3 L6″ / L7″（`hUVC_of_selection_Cg_sepRho_P6SD` / `hbcadC_of_hclosC_sepRho_P6SD`）的孪生：
-* `hUVC_of_selection_Cg_guarded_P6HK`（PROVED，无 binder）：U 侧梯度 / κ / D2 合取只在 c⋆ guard 点要求
-  （N4-a/b 的 guard 链），guard 点上的 seed stay 由 WSBASE `windowSeed_pointAnchor_C11WB` 逐点付
-  （`q := max(Cg·R n, R(v, x))/Cg`、`Λ := Cg`、`β := c⋆/Cg`、`Lc := L − 2ρ/√(2Cg)`；
-  top ExitGuard ⇐ w 的 `L/4 + Dd` 预算 + `x ∈ B(w, Rad/√R(v,w))`）；κ 用 `hκR` 在区域
-  `B(w) ∩ {guard(τ, ·)}`、窗口 `[τ, v]` 上（`regionalKappa_of_closure_P6L3`）。D1 合取 = L6″ 三分逐字。
-  **`hclosC` 不再是前提。**
-* `hbcadC_of_guarded_P6HK`（PROVISIONAL[与 L7″ 相同，去掉 `hclosC`]）：L7″ 逐字，U 侧换上式，切片链换
-  `hbcadC_lateHI_of_slice_data_localG_P6HK`。
-生成器 `build-logs/scratch/O-CH11-HARNACK/gen2/g2c.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,16 +10,14 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-
-/-! ## point-anchor 的数值件（`_P6HK`） -/
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 theorem pa_q_ge_P6HK {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :
     Rn ≤ max (Cg * Rn) X / Cg := by
@@ -90,8 +73,6 @@ theorem budget_add_P6HK {x y e : ℝ≥0∞} {a b c s : ℝ} (hs : 0 ≤ s) (ha 
     _ ≤ e + ENNReal.ofReal (c / s) := add_le_add le_rfl (ENNReal.ofReal_le_ofReal
       (by rw [← add_div]; exact div_le_div_of_nonneg_right habc hs))
 
-/-- **L6 guard 版（`_P6HK`，PROVED，无 binder）**：L6″ 逐字，去 `hclosC`；U 侧梯度 / κ / D2 加 c⋆ guard，
-guard 点 stay ⇐ WSBASE point-anchor；w 的 seed 预算 `L/4 + Dd`。 -/
 theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -157,7 +138,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
     (hslabK : ∀ n, (K n).EventSlabsDerivative Ctime' (Q n) (Fin.last (K n).eventCount))
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n)
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -474,7 +455,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
       fun e he y' t' ht hR' => hslabK n e he y' t' ht ((le_max_right _ _).trans_lt hR')
     by_cases hA : max ((n : ℝ) + 1) (Q n) <
         ((K n).toHistory.event i).incoming.flow.scalar v' (Btr.point i.castSucc hf hij.le)
-    · -- (A) 天花板以上：先验供给逐点
+    ·
       exact hslabQ i (Fin.castSucc_lt_last i) _ v' hv' hA
     push Not at hA
     let vJ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, h0v, hvσ.trans (σ n).2.2⟩
@@ -501,7 +482,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
     let Btrp := (K n).prefixTraceOfHistory_P6SD j'.castSucc (first := fp) Btr
     by_cases hB : 2 * max ((n : ℝ) + 1) (Q n) <
         ((K n).toHistory.event j').incoming.flow.scalar v z
-    · -- (B) 不可能：trace 下界（clipped reciprocal）
+    ·
       exfalso
       have hRz : (v - v') * ((K n).toHistory.event j').incoming.flow.scalar v z ≤
           1 / (2 * max (Ctime' : ℝ) 1) :=
@@ -519,7 +500,6 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
         hv'.1 hv'.2 hvIJ hB htime
       exact absurd hgt (not_lt.mpr hA)
     push Not at hB
-    -- (C) 天花板以下：CXJD stay 以 (v, w, L/2) 重新锚定 + hgood
     obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max
         (((K n).toHistory.event j').incoming.flow.scalar v z / R n) Cg) 1 := ⟨_, rfl⟩
     obtain ⟨Tt, hTdef⟩ : ∃ Tt : ℝ, Tt = 1 / (2 * max (Ctime' : ℝ) 1) / Qb := ⟨_, rfl⟩
@@ -622,8 +602,6 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
       (Btrp.point ip.castSucc hfp (Fin.le_last _)) vI hvIa (hvIJ.trans hvJσ) hv'.1 hv'.2 hLτ
       (fun x hx => (hstay x hx).trans hbud) hRx
 
-/-- **L7 guard 版（`_P6HK`）**：L7″ 逐字，去 `hclosC`。前提 = L7″ 前提 − `hclosC`
-（`hdistQC`、`hslabK`@天花板、`hscaleK`、CXJD 结构输入族、hgood / hκR / hdistσ 等均为既有 driver 输入）。 -/
 theorem ObservedHistory.hbcadC_of_guarded_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -723,7 +701,7 @@ theorem ObservedHistory.hbcadC_of_guarded_P6HK
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -766,4 +744,4 @@ theorem ObservedHistory.hbcadC_of_guarded_P6HK
     hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed
     haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

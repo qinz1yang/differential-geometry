@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RawReferenc
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianUniformCompatibility
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
 
-/-!
-Original splitting coordinates at different physical scales are compared in the reference
-metric by one coisometry. The curvature and exclusion parameter is chosen before the displacement
-bound, and only the later raw quality depends on that bound. Translation is exactly the scaled
-original coordinate at the reference centre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +10,7 @@ open Set Metric DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u uE uH
 
@@ -88,4 +81,4 @@ theorem exists_scaled_raw_coisometry_parameter_riemannian {j k : ℕ}
   convert hmain using 2
   abel
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -7,10 +7,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -585,4 +585,4 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
       (hQpos n) (htcar n) 0 (xsel n) small kappa).mp h1
     rwa [parabolicTime_zero] at h2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

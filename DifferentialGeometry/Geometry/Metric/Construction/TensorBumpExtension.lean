@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
@@ -18,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance tensorBumpC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem exists_tensor_bump_extension (U : TopologicalSpace.Opens M) (r : ℕ)
     (A : Tensor0SField (I := I) (M := U) (n := ∞) r)
@@ -75,4 +73,4 @@ theorem exists_tensor_bump_extension (U : TopologicalSpace.Opens M) (r : ℕ)
     change χ x • raw x = 0
     rw [hrawOut x hx, smul_zero]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

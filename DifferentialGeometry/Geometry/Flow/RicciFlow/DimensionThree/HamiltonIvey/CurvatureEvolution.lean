@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Analysis.Convex
@@ -166,6 +166,6 @@ theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator_quadratic
       exact hderiv.congr_deriv (by rw [hinner])
     simpa using hderiv'
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

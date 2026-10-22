@@ -1,43 +1,25 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreWitnessVolume_O31
 
-/-!
-# CH12-O31, group 4: buffered re-centred witness (`[FROZEN v2] CH12-O31 G4`, review R4 / D-R4-2)
-
-`exists_buffered_rcw_O31`: along an escape sequence (`R(z n)/R(y n) → ∞`, `z n` eventually in every
-normalized ball of radius `> ρ` about `y n`), eventually there is `w` with `R(w) = 2 R(y n)` at
-normalized distance `< ρ − 19/50` from `y n`.  Hence for every `b ≤ 1/4` (in particular
-`b_* = min {1/4, C₂^{-1/2}/2}`) the normalized ball `B'(w, b/√2)` lies in `B'(y n, r_*)`,
-`r_* = ρ − 2^{-1/2}/4`: the buffer `d'(y n, w) + δ < r_* < ρ` of D-R4-2 (`δ = b/√λ`, `λ = 2`).
-At `w` the non-round strong witness of G3 gives the centre volume.
-
-No minimizing geodesic is used: a near-midpoint `x` (`d'(y,x) < ρ − 19/50`, `d'(x,z) < 2/5`) has
-`R(x) ≥ 2 R(y)` — otherwise the canonical witness at `x` (or at a point `x'` with
-`R(x') = 3/2 R(y)` between `x` and `z`, intermediate value theorem) would bound `R(z) < 2 C₂ R(y)` —
-and the intermediate value theorem on `B(y, ρ − 19/50)` gives `w`.  The neck clause of `hStrong` is
-the free predicate `NK` (instances: `[FROZEN] CH12-O23 hStrong`, `[FROZEN v2] CH12-O31 hStrong`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- `c / √Ry ≤ (√Rp)⁻¹` from `c² Rp ≤ Ry`. -/
 theorem div_sqrt_le_inv_sqrt_O31 {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hRp : 0 < Rp)
     (h : c ^ 2 * Rp ≤ Ry) : c / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
   have hsy : 0 < Real.sqrt Ry := Real.sqrt_pos.mpr hRy
@@ -52,26 +34,22 @@ theorem div_sqrt_le_inv_sqrt_O31 {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hR
         rw [mul_comm c (Real.sqrt Rp), ← mul_assoc, inv_mul_cancel₀ (ne_of_gt hsp), one_mul]
     _ ≤ (Real.sqrt Rp)⁻¹ * Real.sqrt Ry := mul_le_mul_of_nonneg_left hcs (inv_nonneg.mpr hsp.le)
 
-/-- The short segment fits inside the canonical radius below twice the base scalar. -/
 private theorem short_radius_le_canonical_O31 {Ry Rp : ℝ} (hRy : 0 < Ry)
     (hRp : 0 < Rp) (hp : Rp < 2 * Ry) :
     (2 / 5) / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
   exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRy hRp
     (by nlinarith only [hRy, hp])
 
-/-- Two short segments fit inside the canonical radius at the intermediate scalar level. -/
 private theorem doubled_short_radius_le_canonical_O31 {Ry Rp : ℝ} (hRy : 0 < Ry)
     (hRp : 0 < Rp) (hp : Rp = 3 / 2 * Ry) :
     (4 / 5) / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
   exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRy hRp
     (by rw [hp]; nlinarith only [hRy])
 
-/-- The escaping scalar lies above the intermediate scalar level. -/
 private theorem intermediate_scalar_le_escape_O31 {Ry Rz C2 : ℝ} (hRy : 0 < Ry)
     (hC2 : 1 ≤ C2) (hzR : 2 * C2 * Ry < Rz) : 3 / 2 * Ry ≤ Rz := by
   nlinarith only [hC2, hRy, hzR]
 
-/-- The fixed radius margin absorbs every allowed small radius. -/
 private theorem buffered_radius_add_le_O31 (ρ : ℝ) {b : ℝ} (hb : b ≤ 1 / 4) :
     (ρ - 19 / 50) + b / Real.sqrt 2 ≤ ρ - (Real.sqrt 2)⁻¹ / 4 := by
   have hs2 : (7 / 5 : ℝ) ≤ Real.sqrt 2 := by
@@ -83,8 +61,7 @@ private theorem buffered_radius_add_le_O31 (ρ : ℝ) {b : ℝ} (hb : b ≤ 1 / 
   have hbmul := mul_le_mul_of_nonneg_right hb (inv_nonneg.mpr hs2p.le)
   linarith only [hbmul, hinv]
 
-/-- **Buffered re-centred witness** (`[FROZEN v2] CH12-O31 G4`). -/
-theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem exists_buffered_rcw_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (NK : ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
       SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
@@ -134,7 +111,6 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   refine hAll.mono ?_
   intro n hn
   obtain ⟨hz, hc, hTn, hR1⟩ := hn
-  -- local instance: short-circuits the repeated expensive `IsManifold ThreeModel 1` search
   let : IsManifold ThreeModel 1 (s n).stage.Carrier := inferInstance
   have hTn' : T ≤ (s n).time := le_trans (le_max_left _ _) hTn
   have hTn0 : T0 ≤ (s n).time := le_trans (le_max_right _ _) hTn
@@ -145,7 +121,6 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hzR : 2 * Hp.C2 * Ry < metricScalarAt g' (z n) := (lt_div_iff₀ hRpos).mp hc
   have hcont : Continuous (metricScalarAt g') := (metricScalar_smooth g').continuous
   have hthr : (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ ≤ Ry := hneck n
-  -- a point with `Ry < R p < 2 Ry` cannot see `z` within its own canonical radius
   have hkey : ∀ p : (s n).stage.Carrier, Ry < metricScalarAt g' p →
       metricScalarAt g' p < 2 * Ry →
       riemannianEDistOf g' p (z n) < ENNReal.ofReal (Real.sqrt (metricScalarAt g' p))⁻¹ →
@@ -160,7 +135,6 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
         mul_lt_mul_of_pos_left hp2 hC2pos
       _ = 2 * Hp.C2 * Ry := by rw [← mul_assoc, mul_comm Hp.C2 2]
       _ < metricScalarAt g' (z n) := hzR
-  -- no point below `2 Ry` within `2/5` of `z`
   have hshort : ∀ x : (s n).stage.Carrier, metricScalarAt g' x < 2 * Ry →
       riemannianEDistOf g' x (z n) < ENNReal.ofReal ((2 / 5) / Real.sqrt Ry) → False := by
     intro x hx2 hxz
@@ -196,7 +170,6 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
         _ ≤ ENNReal.ofReal (Real.sqrt (metricScalarAt g' x'))⁻¹ :=
             ENNReal.ofReal_le_ofReal
               (doubled_short_radius_le_canonical_O31 hRpos hx'pos hx')
-  -- the split point
   by_cases hρ' : 0 < ρ - 19 / 50
   swap
   · exfalso
@@ -261,4 +234,4 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   refine ⟨w, hwB, hbuf, hw, hq, ?_⟩
   exact hT (s n) hTn' w hq (z n) hwz hC2w
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

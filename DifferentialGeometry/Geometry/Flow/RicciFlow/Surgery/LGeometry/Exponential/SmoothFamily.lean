@@ -8,10 +8,10 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 open private mem_regularizedStage_Icc eq_of_mem_Ioo_of_mem_Icc exists_mem_Ioo_not_mem_range
   exists_stage_nhds LWindow.mem_range_of_mem_Icc exists_transfer_family IsHistoryLGeodesicPrefix
@@ -662,4 +662,4 @@ theorem exists_contMDiffOn_seam_window_family_historyLCurve (hv : 0 < v)
 
 end SeamExport
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

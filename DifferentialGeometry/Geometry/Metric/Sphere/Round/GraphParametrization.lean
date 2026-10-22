@@ -80,7 +80,6 @@ theorem fderiv_sphereGraphMap_apply (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ)
     (R z : E3) + (-(⟪y, z⟫ / Real.sqrt (1 - ‖y‖ ^ 2))) • v
   rw [hscalar]
 
-
 section GraphGram
 
 noncomputable def chartModelBasisTwo : Module.Basis (Fin 2) ℝ E2 :=

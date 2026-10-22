@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory
@@ -12,16 +10,11 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
-
 def diskMapTraceBoundaryDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (γ : ℝ → M) (φ : ℝ → ℝ) (θ : ℝ) : ℝ :=
   let z := circleMap 0 1 θ
   g.inner (U z) (riemannianCurveCurvature g γ (φ θ) : E) (diskMapInwardConormal g U z) *
     Real.sqrt (diskMapConformalCoefficient g U z)
-
-
 
 theorem diskMapTraceBoundaryDensity_eq_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (γ : ℝ → M) (φ : ℝ → ℝ)
@@ -74,8 +67,6 @@ theorem contDiff_diskMapTraceBoundaryDensity
   convert hpair.neg using 1
   funext θ
   exact (hconf _ (hz θ)).inwardConormal_flux _
-
-
 
 theorem intervalIntegrable_diskMapTraceBoundaryDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

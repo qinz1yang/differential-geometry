@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10DepthScalCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireCeilP6JW
 
-/-!
-# hextend 深度步 G3：无 J10 的 `hextend` 槽（CX-J10DEPTH，后缀 `_CXJP`）
-
-`hextend_of_extendAt_lateHI_P6LT`（`P6TracedDepthHIP6LT:333`，内部 `Local/CrossingDepthHI_P6LL`）的无 J10
-孪生 `crossingDepthHI_extend_noJ10_CXJP`：删 `hqR`。原文 `hqR` 的三处用途：
-* `:95` `0 < R`：`hR` / `hRlim`（`eventually_one_le_of_tendsto_P6JC`）；
-* 核调用：`crossingTracedHI_noJ10_P6JC`（吃 `hR1`；B5 / `hslab` / `hderG` 为 cap 输入，不动）；
-* `:198` 延伸窗 `[w, a₁)` 的 trace ODE（`nlinarith [hqR n]`，cap 阈值 `2·qcan ≤ 2(M+1)R`）：改为
-  G1/G2 —— 上一步 traced region（`[a₁, t]`，`|Rm| ≤ K₁R`）+ **本步独立 anchor**（`R(a₁) ≤ M·R`）⇒
-  `hscalC` ⇒ first-exit 整窗定位（CXJF2 的 `hUSCtop` 由 extendAt 付；crossing 条件保护由 `hsepX`）⇒
-  hgood 时间分量 ceiling ODE（阈值 `Cg·R`）。
-结论 = J10GEN state §hextend 槽逐字，`Cext := Ctime′·max(Cg,1)`（只含 selected 侧常数，不比较 `Ctime`
-与 `Ctime′`；单步即满足 ODE 深度条件 `2·Ctime′·max(M,Cg,1)·(Tg − T′) ≤ 3/16`，无需子步）。
-输入只用 B5 核族 + J10WIRE (B) 族 + `hR`/`hRlim`；无 `qcan < R`、无 `hqcan2`、无 isTracedRegion 目标前提
-（traced region 只取 `hext` 已给的上一步数据）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,14 +8,13 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 数值（`_CXJP`）：`0 ≤ a`、`0 ≤ Q_b`、`1 ≤ R` ⇒ `2·max(a, 2Q_bR) ≤ (2a + 4Q_b)·R`。 -/
 theorem two_max_le_CXJP {a Qb R : ℝ} (ha : 0 ≤ a) (hQb : 0 ≤ Qb) (hR : 1 ≤ R) :
     2 * max a (2 * (Qb * R)) ≤ (2 * a + 4 * Qb) * R := by
   rcases le_total a (2 * (Qb * R)) with hle | hle
@@ -42,7 +24,6 @@ theorem two_max_le_CXJP {a Qb R : ℝ} (ha : 0 ≤ a) (hQb : 0 ≤ Qb) (hR : 1 �
     nlinarith
 
 open ObservedHistory in
-/-- **无 J10 的 `hextend` 槽（`_CXJP`）**：见文件头。 -/
 theorem crossingDepthHI_extend_noJ10_CXJP
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -112,7 +93,7 @@ theorem crossingDepthHI_extend_noJ10_CXJP
         (Hs n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ ts n - T / R n)
     {r : ℝ} (hC2 : 0 ≤ C2') (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀X : ℕ → ℝ) (ha₀X : ∀ n, 0 ≤ a₀X n)
     (hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
@@ -157,7 +138,6 @@ theorem crossingDepthHI_extend_noJ10_CXJP
   have hRfun : R = fun n => (G n).flow.scalar (t n) (y n) := funext hRn
   subst hRfun
   intro φ hφ Tstar M hT hM hext hanc A hA
-  -- 常数（只含 selected 侧 `Ctime′, Cg`；不比较 `Ctime` 与 `Ctime′`）
   have hCe : (((Ctime' * (max Cg 1).toNNReal : ℝ≥0) : ℝ)) = (Ctime' : ℝ) * max Cg 1 := by
     rw [NNReal.coe_mul, Real.coe_toNNReal _ ((zero_le_one).trans (le_max_right _ _))]
   rw [hCe]
@@ -265,7 +245,6 @@ theorem crossingDepthHI_extend_noJ10_CXJP
   · exact scalar_le_of_isRmBounded_CXJP KH.toHistory hwt ha₁t hR' hK₁9 hK₁ B A₁ hA₁ v hwv
       (hwa.trans hwv) hvt
   have hwa' : w ≤ a₁ := (lt_of_not_ge hwa).le
-  -- 数值、窗口
   obtain ⟨ℓ, K, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hmarg⟩ :=
     hnum (R := Rn) (L := L n) (D := A) (T := Tg) hRn1 (by linarith only [hL1])
       (by linarith only [hL2])
@@ -286,14 +265,11 @@ theorem crossingDepthHI_extend_noJ10_CXJP
   have hdepthx : (a₁ : ℝ) - w ≤ (Tg - T') / Rn := by
     rw [ha₁', sub_div]
     linarith only [huw']
-  -- anchor（本步独立）
   have hancB := h2 x hx a₁ ha₁ ha₁t (B.restrictFirst (KH.toHistory.activeStage_mono hwa')
     (KH.toHistory.activeStage_mono ha₁t))
-  -- `hscalC`（traced region + anchor ceiling）
   have hscalC := hscalC_of_traced_anchor_CXJP (Qb := Qb) KH.toHistory (haT n) (seedTrace n)
     (hsT n) (has n) (ys n) (L n) hR' hL0 (hgood n) hstep hQaQb hK₁9 hK₁ haS hwa' ha₁t haL
     hdepthx B A₁ hA₁ hancB
-  -- crossing 条件保护
   have hnc : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀X n ≤ KH.toHistory.time e.succ)
       (w' : (KH.toHistory.stage e.succ).Carrier),
       (∀ b, metricScalarAt (KH.toHistory.event e).outputMetric w' <
@@ -322,4 +298,4 @@ theorem crossingDepthHI_extend_noJ10_CXJP
     (hfinX n) hmarg
   exact hscalC v hwv hvt fun v' hav' hv'σ _ => hgV v' hav' hv'σ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

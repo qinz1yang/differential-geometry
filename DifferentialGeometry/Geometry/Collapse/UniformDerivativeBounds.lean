@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.CompactBounds
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -123,7 +123,6 @@ theorem exists_common_curvature_derivative_bound (K : ℕ)
   exact exists_common_curvature_derivative_bound_of_volume_tests K W g (fun j _ => R j) B
     (fun j _ => hR j) hB (fun j p _ r _ _ hr hρ _ => radius_bound j p r hr hρ)
     derivative_bound eventual_bound
-
 
 theorem exists_common_curvature_derivative_bound_of_eventual (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]

@@ -192,7 +192,6 @@ theorem le_initial_of_lowerSemicontinuousOn_of_liminf_slope_right_nonpos
   dsimp only [B] at hh
   linarith
 
-
 theorem le_initial_of_lowerSemicontinuousOn_of_upper_support
     {f : ℝ → ℝ} {a b c : ℝ}
     (hf : LowerSemicontinuousOn f (Icc a b)) (ha : f a < c)

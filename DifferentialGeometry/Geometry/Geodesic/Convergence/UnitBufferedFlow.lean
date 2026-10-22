@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftBinding
 
-/-!
-# A common interval for the original buffered unit geodesics
-
-Actual complete-target unit geodesics remain in the original buffered image through time four.
-Their original inverse lifts solve the actual source flow without source completeness.
--/
-
 set_option autoImplicit false
 
 noncomputable section

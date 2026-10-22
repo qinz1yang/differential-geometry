@@ -3,17 +3,10 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Res
 import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import DifferentialGeometry.Topology.SigmaCompactOpen
 
-/-!
-# Fixed terminal open buffers
-
-Restriction to an actual terminal ball turns finite spatial curvature bounds
-into global bounds on one fixed open carrier, preserving the original flow.
--/
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
@@ -26,10 +19,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- Restrict the SAME flow to its fixed terminal open quarter-ball. Curvature jets
-on the actual closed quarter-ball become global bounds on this restricted carrier.
-The closure is compact in the original carrier, not a compactness assertion about
-the open carrier. The original time interval is unchanged. -/
 theorem exists_fixed_open_terminal_buffer
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) (p : M) {R : ℝ} (hR : 0 < R)
@@ -79,4 +68,4 @@ theorem exists_fixed_open_terminal_buffer
     rw [curvDerivNorm_restrictOpen]
     exact hjets k s hs y.val (hsub y.property)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveFoot
 
-/-!
-# REL kernel, step (iii): first exit on the whole shift rectangle (CMS3-REL, G1)
-
-Lane CMS3-REL, sub-lemma SL3 of `build-logs/resume/sheet-CMS3-REL.md` (review item 7: the first exit is
-handled on the whole `(s, t)` rectangle, not by "total convexity gives the transverse segment in `C`").
-Setting: a complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`), a closed totally convex `C`,
-relative interior `Z`, relative boundary `B = C \ Z`; `γ t = π φ_t (y, u)` is the unit foot segment from
-`y ∈ Z` to `B` (length `l = d(y, B)`) and `α s t = exp_{γ t} (s ξ t)` the shift rectangle.
-
-* `exists_mem_relBoundaryOfOrder_of_shift_rectangle`: if `ξ` is unit, tangent to `Z` along `γ [0, l)`,
-  every row `t ↦ α s t` (`s ∈ [0, h]`, `h < l`) is `1`-Lipschitz on `[0, l]`, and the corner
-  `α h l ∉ Z`, then the top row meets `B` at some `t ∈ [0, l]`. Proof: `t₀ = inf` of the times at which
-  some point of the column `s ↦ α s t` (`s ∈ [0, h]`) lies in `B`; `t₀ ≥ l - h > 0`. Columns before
-  `t₀` start in `Z` tangent to `Z` and avoid `B`, so they lie in `Z` (no escape, SL1). If `t₀ = l` the
-  corner lies in `closure Z ⊆ C` and not in `Z`, so in `B`. If `t₀ < l`, the column `t₀` lies in `C`
-  (limits along the rows), starts at `γ t₀ ∈ Z`, and a point of it lies in `B` (infimum + rows
-  `1`-Lipschitz); by relative open-core propagation (SLICE (7)) that point is the top one.
-* `exists_relative_orthogonal_shift_of_transverseShift` (A1-rel): the relative orthogonal boundary
-  shift from the REL kernel's prefix-tangent transverse shift; the corner is excluded by the relative
-  foot point (SL2, `expMap_notMem_maxSliceLocusOfOrder_of_foot`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **First exit on the shift rectangle (SL3).** -/
 theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -90,7 +67,6 @@ theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
   have hmemZ : ∀ x : M, x ∈ C → x ∉ B → x ∈ Z := fun x hxC hxB => by
     by_contra hxZ
     exact hxB ⟨hxC, hxZ⟩
-  -- the columns as geodesics
   have hPS : ∀ s t : ℝ, α s t = (g.geodesicFlow (⟨γ t, ξ t⟩ : TangentBundle I M) s).proj :=
     fun s t => g.expMap_smul_eq_proj_geodesicFlow hr1 (γ t) (ξ t) s (by rw [hD]; exact mem_univ _)
   have hα0 : ∀ t : ℝ, α 0 t = γ t := fun t => by
@@ -114,7 +90,6 @@ theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
     refine LipschitzWith.continuous (K := ⟨σ, hσ0⟩) (LipschitzWith.of_dist_le_mul fun a b => ?_)
     rw [Real.dist_eq, abs_sub_comm]
     exact g.dist_proj_geodesicFlow_le hr1 hnorm (fun τ _ => by rw [hD]; exact mem_univ _)
-  -- the hitting times
   set A : Set ℝ := {t | t ∈ Icc 0 l ∧ ∃ s ∈ Icc 0 h, α s t ∈ B} with hAdef
   have hγl : γ l ∈ B := by
     have h1 : g.expMap (⟨y, l • u⟩ : TangentBundle I M) = γ l :=
@@ -134,7 +109,6 @@ theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
   have ht₀pos : 0 < t₀ := by linarith
   have ht₀l : t₀ ≤ l := csInf_le hAbdd hlA
   have ht₀I : t₀ ∈ Icc 0 l := ⟨ht₀pos.le, ht₀l⟩
-  -- columns before `t₀` lie in `Z`
   have hbefore : ∀ t : ℝ, 0 ≤ t → t < t₀ → ∀ s ∈ Icc 0 h, α s t ∈ Z := by
     intro t ht0 htt s hs
     have htl : t < l := lt_of_lt_of_le htt ht₀l
@@ -145,7 +119,6 @@ theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
       (fun s' hs' => by rw [← hPS]; exact hnotA s' hs')
     rw [hPS]
     exact hcol s hs
-  -- a point of the column `t₀` in `B`
   obtain ⟨s₁, hs₁I, hs₁B⟩ : ∃ s ∈ Icc 0 h, α s t₀ ∈ B := by
     have hφc : Continuous fun s => infDist (α s t₀) B := (continuous_infDist_pt B).comp (hcolc t₀)
     obtain ⟨s₁, hs₁mem, hs₁min⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr hh)
@@ -161,7 +134,6 @@ theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
     have h2 : |t₀ - t| ≤ ε := by rw [abs_of_nonpos (by linarith)]; linarith
     have h3 : infDist (α s₁ t₀) B ≤ infDist (α s t₀) B := hs₁min hsI
     linarith
-  -- the column `t₀` lies in `C`
   have hcolC : ∀ s ∈ Icc 0 h, α s t₀ ∈ C := by
     intro s hs
     refine hclZ (Metric.mem_closure_iff.2 fun ε hε => ?_)
@@ -174,11 +146,11 @@ theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
     rw [abs_of_nonneg (by linarith)] at hd
     linarith
   rcases eq_or_lt_of_le ht₀l with ht₀eq | ht₀lt
-  · -- `t₀ = l`: the corner
+  ·
     refine ⟨l, ⟨hl.le, le_rfl⟩, ⟨?_, hend'⟩⟩
     have h1 := hcolC h ⟨hh, le_rfl⟩
     rwa [ht₀eq] at h1
-  · -- `t₀ < l`: the top point of the column `t₀`
+  ·
     refine ⟨t₀, ht₀I, ?_⟩
     have hγt₀ : γ t₀ ∈ Z := hsegZ t₀ ⟨ht₀pos.le, ht₀lt⟩
     rcases eq_or_lt_of_le hs₁I.2 with hs₁h | hs₁h
@@ -197,8 +169,6 @@ theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
         rw [← hPS] at hprop
         exact hs₁B.2 hprop
 
-/-- **A1-rel: the relative orthogonal boundary shift** from the REL kernel's prefix-tangent transverse
-shift (`2 ≤ r`, `sec ≥ 0`, any dimension). -/
 theorem exists_relative_orthogonal_shift_of_transverseShift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -282,7 +252,6 @@ theorem exists_relative_orthogonal_shift_of_transverseShift [NeZero (Module.finr
           TangentBundle I M)) ≤ |t₁ - t₂| := fun s hs t₁ ht₁ t₂ ht₂ =>
     hlip s ⟨hs.1, lt_of_le_of_lt hs.2 hhρ₂⟩ t₁ ⟨ht₁.1, ht₁.2.trans hlL.le⟩ t₂
       ⟨ht₂.1, ht₂.2.trans hlL.le⟩
-  -- the corner is not in `Z` (relative foot point)
   have hfootflow : (g.geodesicFlow (⟨y, u⟩ : TangentBundle I M) l).proj ∈ B := by
     rw [← g.expMap_smul_eq_proj_geodesicFlow hr1 y u l (by rw [hD]; exact mem_univ _)]
     exact hend

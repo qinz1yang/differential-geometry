@@ -17,9 +17,6 @@ variable {E E' H H' X Y : Type*}
   [TopologicalSpace X] [ChartedSpace H X]
   [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- A C1 path leaving a closed image admits a C1 lift up to its first exit.
-The inverse is needed only on the target of the supplied finite-order partial
-diffeomorphism. A path starting on the frontier may have exit time `a`. -/
 theorem exists_contMDiffOn_first_exit_lift_of_closed_image
     (F : _root_.PartialDiffeomorph I J X Y 1)
     (K : Set X) (hsource : K ⊆ F.source) (hclosed : IsClosed ((F : X → Y) '' K))

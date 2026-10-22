@@ -8,7 +8,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -74,4 +74,4 @@ theorem IncomingSlab.metric_sequence_inner_cauchy
     (isCompact_singleton (x := x)) 0 ε hε
   exact ⟨n₀, fun m hm n hn => hn₀ m hm n hn 0 le_rfl x (mem_singleton x)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

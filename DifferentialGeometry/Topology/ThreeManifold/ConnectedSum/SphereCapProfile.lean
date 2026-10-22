@@ -94,7 +94,6 @@ lemma capRadius_of_le {ρ : ℝ} (h1 : 1 ≤ ρ) (h2 : ρ ≤ 3 / 2) : capRadius
   rw [harg, Real.exp_log]
   linarith
 
-
 lemma contDiffOn_capDensity : ContDiffOn ℝ ∞ capDensity (Ioi 0) := by
   refine contDiffOn_of_locally_contDiffOn fun x hx => ?_
   rcases lt_or_ge x 2 with hx2 | hx2

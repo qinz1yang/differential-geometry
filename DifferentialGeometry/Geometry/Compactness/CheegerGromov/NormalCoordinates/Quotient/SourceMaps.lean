@@ -41,8 +41,6 @@ variable
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-
-
 theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
     (hJsmooth : ∀ b, ContDiffOn ℝ ∞ (J b) (Metric.ball (0 : E) (ρ / 2)))
     (B : ι → E → E →L[ℝ] E →L[ℝ] ℝ)
@@ -202,8 +200,6 @@ variable
     (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
-
-
 
 theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
     (hJsmooth : ∀ a, ContDiffOn ℝ ∞ (J a) (Metric.ball (0 : E) (ρ / 2)))

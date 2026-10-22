@@ -2,17 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -23,7 +22,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
 
 theorem metricSourceCapture_of_convergesOn
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -80,7 +78,6 @@ theorem metricSourceCapture_of_convergesOn
   obtain ⟨z, hz, hzy⟩ := hcap hy'
   exact ⟨z, hsrc hz, hzy⟩
 
-
 theorem exists_ancientKappa_fixed_kappa_compactness_captured {kappa : ℝ}
     (hkappa : 0 < kappa)
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -100,4 +97,4 @@ theorem exists_ancientKappa_fixed_kappa_compactness_captured {kappa : ℝ}
     ⟨MetricComplete.complete _ (hL.complete 0 h0)⟩
   exact metricSourceCapture_of_convergesOn X L F hcomplete hconv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

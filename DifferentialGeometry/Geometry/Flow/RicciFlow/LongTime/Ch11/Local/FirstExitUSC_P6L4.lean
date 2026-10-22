@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Regularit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LocalRicciBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
-/-!
-# 首出时刻的时间连续性（USC）：紧 stage 上的全局 `|Ric|` 界（O-CH11-P6ANCH4 G1，后缀 `_P6L4`）
-
-首出时刻论证（`firstExit_distance_P6M4`）的"左延拓"一步：在 `s₀` 处 `d_{s₀}(p, q) < X` ⇒ `s₀` 左侧一小段
-`[s₁, s₀]` 上仍 `d_s(p, q) < X`。只用**有限性**：stage carrier 紧 + `[a, s₀]` 紧且在 regular 内 ⇒ 全局
-`|Ric| ≤ K₀ g`（`exists_tensor_quadratic_bound_on_compact`，`K₀` 不进任何估计）⇒
-`riemannianEDistOf_exp_bounds_of_abs_ricciTensor_le`：`d_s ≤ e^{K₀ |s − s₀|} d_{s₀}`。
-* `exists_abs_ricci_bound_P6L4`：紧时间段上的全局 `|Ric| ≤ K₀ g`；
-* **`edist_lt_near_left_P6L4`**：USC 的左侧形。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,12 +11,10 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riema
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **紧时间段上的全局 `|Ric|` 界（`_P6L4`）**：stage carrier 紧、`[a, b] ⊆ D.carrier` ⇒
-`∃ K₀ ≥ 0, |Ric_q(ξ, ξ)| ≤ K₀ g_q(ξ, ξ)`。 -/
 theorem exists_abs_ricci_bound_P6L4 {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : Icc a b ⊆ D.carrier) :
@@ -45,8 +32,6 @@ theorem exists_abs_ricci_bound_P6L4 {P : OrientedThreeStage.{u}} {D : RealTimeIn
   rw [← hquad]
   exact hbound q hq z (mem_univ z) ξ
 
-/-- **USC 左侧形（`_P6L4`）**：`a < s₀`、`[a, s₀] ⊆ D.regular`、`d_{s₀}(p, q) < X` ⇒
-`∃ s₁ ∈ [a, s₀)`，`[s₁, s₀]` 上 `d_s(p, q) < X`。 -/
 theorem edist_lt_near_left_P6L4 {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a s₀ : ℝ} (has : a < s₀) (hreg : Icc a s₀ ⊆ D.regular) (p q : P.Carrier) {X : ℝ≥0∞}
@@ -86,4 +71,4 @@ theorem edist_lt_near_left_P6L4 {P : OrientedThreeStage.{u}} {D : RealTimeInterv
   rw [Real.dist_eq, abs_of_nonpos (by linarith [hs.2])]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

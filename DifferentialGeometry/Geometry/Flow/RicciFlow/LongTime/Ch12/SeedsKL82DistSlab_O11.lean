@@ -1,35 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.EndpointRicci
 
-/-!
-# CH12-O11, Group G1 (PP-slab): additive distance distortion under a `(t − a)⁻¹` Ricci bound
-
-Local form of Perelman I.8.3(b) / Kleiner–Lott Lemma 27.8 on one smooth Ricci flow, integrated in
-time, for the curvature profile of Kleiner–Lott Lemma 82.1 / Perelman I.11.6:
-if on the time slab `(v0, v1]` the Ricci curvature is at most `C / (v − a)` on the balls of radius
-`√(3 (v − a) / C)` around two fixed points `x, y`, then
-
-  `d_{v0}(x, y) + 16 √(C/3) √(v0 − a) ≤ d_{v1}(x, y) + 16 √(C/3) √(v1 − a)`.
-
-The rate `8 √(C/3) / √(v − a)` is integrable at `v = a`, so `v0 = a` is allowed.  This is the
-slab step of Group PP (distance of a trace point to the centre trace), frozen in
-`[FROZEN v2] CH12-O11 kl82_1`.  The pointwise input is the tree's
-`upperRightDiniLE_moving_distance_of_endpoint_ricci_bounds`; we only shift the time origin
-(`upperRightDiniLE_comp_add_O11`) and integrate with `antitoneOn_of_upperRightDiniLE`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- A derivative gives an upper right Dini bound. -/
 theorem upperRightDiniLE_of_hasDerivAt_O11 {f : ℝ → ℝ} {x d : ℝ} (h : HasDerivAt f d x) :
     UpperRightDiniLE f x d := by
   intro ε hε
@@ -38,7 +20,6 @@ theorem upperRightDiniLE_of_hasDerivAt_O11 {f : ℝ → ℝ} {x d : ℝ} (h : Ha
     ht.mono_left (nhdsWithin_mono _ fun y hy => ne_of_gt hy)
   exact ht'.eventually (Iic_mem_nhds (by linarith : d < d + ε))
 
-/-- Upper right Dini bounds are invariant under a shift of the variable. -/
 theorem upperRightDiniLE_comp_add_O11 {g : ℝ → ℝ} {x c d : ℝ}
     (h : UpperRightDiniLE g (x + c) d) : UpperRightDiniLE (fun y => g (y + c)) x d := by
   intro ε hε
@@ -64,9 +45,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
   {D : RealTimeInterval}
 
-/-- **G1 (PP-slab).** Additive distance distortion on one smooth slab under the endpoint Ricci
-bound `Ric ≤ C/(v − a)` on balls of radius `√(3(v − a)/C)` (KL 27.8 / Perelman I.8.3(b),
-integrated against the KL 82.1 curvature profile). -/
 theorem dist_le_of_ricci_inv_time_O11 [PreconnectedSpace M]
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3) {a v0 v1 C : ℝ} (hC : 0 < C) (hav0 : a ≤ v0)
@@ -105,7 +83,6 @@ theorem dist_le_of_ricci_inv_time_O11 [PreconnectedSpace M]
     have hv : T - s ∈ Ioc v0 v1 := ⟨by linarith [hs.2], by linarith [hs.1]⟩
     have hva : 0 < T - s - a := by linarith [hv.1]
     set t' := T - s - a with ht'
-    -- the distance part, via the endpoint Ricci Dini bound with time origin `T' = (T-s) + t'`
     have hTt : (T - s + t') - t' = T - s := by ring
     have hreg' : (T - s + t') - t' ∈ D.regular := by rw [hTt]; exact hreg hv
     have hcomp' : RiemannianMetricComplete (I := I) (S.base.metric ((T - s + t') - t')) := by
@@ -153,7 +130,6 @@ theorem dist_le_of_ricci_inv_time_O11 [PreconnectedSpace M]
         rw [show T - s + t' - (y' + (t' - s)) = T - y' by ring]
       rw [hfun]
       exact h
-    -- the correction term
     have hin : HasDerivAt (fun s'' : ℝ => T - s'' - a) (-1) s := by
       simpa using ((hasDerivAt_id s).const_sub T).sub_const a
     have hsq := (hin.sqrt hva.ne').const_mul (16 * c)
@@ -174,4 +150,4 @@ theorem dist_le_of_ricci_inv_time_O11 [PreconnectedSpace M]
   rw [show T - (T - v0) = v0 by ring, show T - 1 = v1 by rw [hT]; ring] at key
   exact key
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

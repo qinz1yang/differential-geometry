@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathSphereGM
 import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityMinGE
 
-/-!
-# IMS05′ 的曲面层主定理（给定 `u`）（O-W-GEO-MIN G3，后缀 `_GM`）
-
-`g_Σ = lam |dz|²` 在开集 `Ω ⊆ ℂ` 上（`lam > 0` 光滑，K16b 后的 Morrey 盘内部），`u > 0` 光滑满足
-`Δ₀ u = lam (K_Σ − q − μ) u`（`K_Σ = −Δ₀ log lam / (2 lam)`，即 `Δ_Σ u = (K_Σ − q − μ) u`；S-W-EIG 的第一
-特征函数方程），`μ ≥ 0`，在闭内蕴球 `B̄ = {z ∈ Ω | d z ≤ r}`（紧）上 `q ≥ σ/2 > 0`
-⇒ **`r ≤ L ≤ 2π √(2/(3σ))`**（`L` = 极小路径的 `g_Σ`-长度）。
-
-串联：G1 `exists_minimizing_path_to_sphere_GM`（`ĝ = u² g_Σ` 下到 `S_r` 的极小路径）+ S-W-GEO G2
-`radius_le_of_minimizing_GE`（极小 ⇒ 指标形式 ≥ 0 ⇒ O-IFACE G3 `hstab` ⇒ 半径界）。后者要求 `u`、`lam`、
-`q` 在全平面上 `C²` / 连续且 `u, lam > 0`：这里用 cutoff 延拓 `ũ = χu + (1−χ)`、`l̃am = χ lam + (1−χ)`、
-`q̃ = χ q`（在 `B̄` 的开邻域上与原函数相等），PDE 在 `c(s)` 处经 `laplacian_congr_nhds` 转移。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +10,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-/-- cutoff 乘积 `χ q` 在全平面连续（`q` 只在 `Ω` 上连续，`tsupport χ ⊆ Ω`）。 -/
 theorem continuous_cutoff_mul_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {χ q : ℂ → ℝ}
     (hχ : Continuous χ) (hχΩ : tsupport χ ⊆ Ω) (hq : ContinuousOn q Ω) :
     Continuous (fun z => χ z * q z) := by
@@ -38,8 +23,6 @@ theorem continuous_cutoff_mul_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {χ q : ℂ �
       simp [hw]
     exact continuousAt_const.congr hev'.symm
 
-/-- **G3 主定理（IMS05′ 曲面层，给定 `u`）**：`r ≤ L ≤ 2π √(2/(3σ))`，`L` 为 `ĝ = u² g_Σ` 下到内蕴
-球面 `S_r` 的极小路径的 `g_Σ`-长度。 -/
 theorem exists_length_le_of_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u q d : ℂ → ℝ}
     {μ σ : ℝ} (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hq : ContinuousOn q Ω)
@@ -58,7 +41,6 @@ theorem exists_length_le_of_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u q 
   have hKΩ : {z | z ∈ Ω ∧ d z ≤ r} ⊆ Ω := fun z hz => hz.1
   obtain ⟨c, L, ρt, V, -, -, -, hρt, hρtpos, -, hloc, hc, hreg, hc0, hcL, hrL, hcK, -,
     harc, hmin⟩ := exists_minimizing_path_to_sphere_GM hΩ hlam hu hlam0 hu0 hd hseg hp hdp hr hK
-  -- cutoff 延拓 `u`、`lam`、`q`
   obtain ⟨χ, V', hχ, hV', hKV', -, hχ1, hχ01, -, hχΩ⟩ := exists_cutoff_GM hΩ hK hKΩ
   have hut : ContDiff ℝ ∞ (posExt_GM χ u) := contDiff_posExt_GM hΩ hχ hχΩ hu
   have hlt : ContDiff ℝ ∞ (posExt_GM χ lam) := contDiff_posExt_GM hΩ hχ hχΩ hlam
@@ -102,7 +84,6 @@ theorem exists_length_le_of_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u q 
     (hc.of_le (by simp)) hreg hmin hpde' harc'
   exact ⟨c, L, hc0, hcL, hcK, harc, hrL, hbound⟩
 
-/-- **IMS05′（曲面层，给定 `u`）**：`r ≤ 2π √(2/(3σ))`。 -/
 theorem radius_le_of_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u q d : ℂ → ℝ}
     {μ σ : ℝ} (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hq : ContinuousOn q Ω)

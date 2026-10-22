@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
 import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
 import Mathlib.Analysis.Convex.Contractible
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -11,7 +12,7 @@ open scoped ContinuousMap
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.VanKampen
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 
 theorem puncturedReal_paths_thin (x y : ({0}ᶜ : Set ℝ)) :
@@ -78,7 +79,7 @@ theorem simplyConnectedSpace_collar_range [SimplyConnectedSpace S] :
 
 theorem isFreeFactor_collar_complement [CompactSpace S] [SimplyConnectedSpace S]
     [T2Space X] [PathConnectedSpace c.complement] (x : c.complement) :
-    GC.Group.IsFreeFactor (FundamentalGroup c.complement x)
+    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup c.complement x)
       (FundamentalGroup X x.val) := by
   let : SimplyConnectedSpace c.range := simplyConnectedSpace_collar_range c
   let s : S := Classical.choice inferInstance
@@ -90,4 +91,4 @@ theorem isFreeFactor_collar_complement [CompactSpace S] [SimplyConnectedSpace S]
   exact h.congr (FundamentalGroup.fundamentalGroupMulEquivOfPath p)
     (FundamentalGroup.fundamentalGroupMulEquivOfPath (p.map continuous_subtype_val))
 
-end GC.Topology
+end DifferentialGeometry.Topology

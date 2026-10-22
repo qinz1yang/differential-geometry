@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -80,7 +81,6 @@ theorem velocityJacobian_gram_split
     exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u 1
   simpa only [velocityJacobianFrame_none, velocityJacobianFrame_some, hdiag] using! hsplit
 
-
 theorem velocityJacobian_density_split
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -94,7 +94,6 @@ theorem velocityJacobian_density_split
   rw [curveDensity, curveDensity,
     velocityJacobian_gram_split (I := I) g hEnorm x u w hperp,
     Real.sqrt_mul (metric_inner_self_nonneg (I := I) g x u)]
-
 
 theorem jacobianDens_basis
     {ι : Type*} [Fintype ι] [DecidableEq ι]

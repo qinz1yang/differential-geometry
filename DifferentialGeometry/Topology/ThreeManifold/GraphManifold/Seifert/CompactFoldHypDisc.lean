@@ -1,26 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 
-/-!
-# Disc automorphisms for the hyperbolic compact fold
-
-Lane CF-H, tier 1 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`,
-§1, curvature `-1`). For `ε = 1` the disc coordinate of `CompactShape` is the disc automorphism
-`mob a z = (z - a)/(1 - ā z)` (`disc_eq_mob`), with inverse `mobInv a w = (w + a)/(1 + ā w)`
-(`disc_eq_mob`, `discInv_eq_mobInv`, `mob_mobInv`, `mobInv_mob`). On the open unit disc its
-denominator does not vanish, it maps the disc into itself with
-`1 - |mob a z|² = (1 - |a|²)(1 - |z|²)/|1 - ā z|²` (`one_sub_normSq_mob`), and it is holomorphic
-with derivative `(1 - |a|²)/(1 - ā z)²` (`hasDerivAt_mob`), so its real Jacobian is positive.
-
-The pseudo-hyperbolic distance `‖mob a z‖ = tanh (d(a, z)/2)` is invariant under every disc
-automorphism: `mob (mob v a) (mob v z) = mob a z · (1 - v ā)/(1 - v̄ a)`
-(`mob_mob_mob`, `norm_mob_mob_mob`), under rotations (`mob_mul_mul`) and under complex conjugation
-(`mob_conj_conj`). Along a circle `e^{it} W` about the origin the squared distance to a point `p`
-has the explicit derivative `2 Im (p̄ W) (1 - |p|²)(1 - |W|²)/|1 - p̄ W|⁴`
-(`hasDerivAt_normSq_mob_circle`): it is the source of every strict angle derivative of the
-corners.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -350,4 +329,4 @@ theorem plane_hyp (h : σ.curv = .hyperbolic) : σ.plane = Metric.ball 0 1 := by
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

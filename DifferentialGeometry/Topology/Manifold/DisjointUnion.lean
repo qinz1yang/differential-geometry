@@ -28,7 +28,6 @@ theorem closedOrientedUnion_orientation (M : ι → ClosedOrientedManifold.{u} 3
     (closedOrientedUnion M).orientation.orientation (⟨i, y⟩ : Σ j, (M j).Carrier) =
       (M i).orientation.orientation y := rfl
 
-
 end Union
 
 end DifferentialGeometry.Topology

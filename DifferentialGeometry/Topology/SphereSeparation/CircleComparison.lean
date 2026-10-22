@@ -9,15 +9,11 @@ open unitInterval
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 abbrev EuclideanPlane := EuclideanSpace ℝ (Fin 2)
-
 
 abbrev CircleOne := Metric.sphere (0 : EuclideanPlane) 1
 
-
 abbrev PuncturedPlane := ({0}ᶜ : Set EuclideanPlane)
-
 
 noncomputable def puncturedPlaneRadialProjection : C(PuncturedPlane, CircleOne) where
   toFun x := ⟨NormedSpace.normalize x.1, by
@@ -27,7 +23,6 @@ noncomputable def puncturedPlaneRadialProjection : C(PuncturedPlane, CircleOne) 
     apply Continuous.subtype_mk
     exact ((continuous_norm.comp continuous_subtype_val).inv₀
       (fun x ↦ norm_ne_zero_iff.mpr x.2)).smul continuous_subtype_val
-
 
 def circleOneInclusionPuncturedPlane : C(CircleOne, PuncturedPlane) where
   toFun x := ⟨x.1, by

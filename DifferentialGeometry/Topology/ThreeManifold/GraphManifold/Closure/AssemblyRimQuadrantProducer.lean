@@ -2,37 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
 
-/-!
-# Chapter-14 assembly, item L1: the certificate produces `rim_quadrant`
-
-Erratum E-L1 adds the field `BallHandleCycle.rim_quadrant` (the open quadrant `{0 < x, 0 < y}` of a
-rim chart meets no ball and no handle). This file derives it from the FC39 certificate as built by
-lane ASM-CERT (`AssemblyCertificate.lean`), with no new certificate clause:
-
-* `rim_region` puts the image of the open quadrant inside `circ.region`; the image is open, so it
-  lies in `interior circ.region`;
-* a vertex image and a handle image are images of manifolds (with boundary or corners) under maps with
-  bijective differential, so a point of such an image in an open set `O` gives a point of `O` in the
-  ambient INTERIOR of the image (`exists_mem_inter_interior_range`: density of manifold interior
-  points, Mathlib's `isInteriorPoint_of_surjective_mfderiv`, and the local inverse function theorem
-  `GC.Seifert.image_mem_nhds_of_mfderiv_injective`);
-* `circ_vertex_disjoint` and `circ_handle_disjoint` then exclude it.
-
-`DecompositionCertificate.rim_quadrant` is the field in the shape of `BallHandleCycle` for any
-choice of the cycle's balls (vertices) and handles.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1P : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -40,8 +20,6 @@ local instance diskCharts_ASML1P : ChartedSpace (EuclideanHalfSpace 2) (ClosedCe
 local instance diskSmooth_ASML1P : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- A point of the image of a map with bijective differential that lies in an open set `O` gives a
-point of `O` in the ambient interior of the image. -/
 theorem exists_mem_inter_interior_range {E' H : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [TopologicalSpace H] {I : ModelWithCorners ℝ E' H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -56,12 +34,11 @@ theorem exists_mem_inter_interior_range {E' H : Type*} [NormedAddCommGroup E'] [
     (hf.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv (hbij y).2 hyint
   have hdim' : Module.finrank ℝ E' = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
     rw [hdim, finrank_euclideanSpace_fin]
-  have hnhds := GC.Seifert.image_mem_nhds_of_mfderiv_injective hf hyint hint (hbij y).1 hdim'
+  have hnhds := DifferentialGeometry.Topology.ThreeManifold.Seifert.image_mem_nhds_of_mfderiv_injective hf hyint hint (hbij y).1 hdim'
     Filter.univ_mem
   rw [image_univ] at hnhds
   exact ⟨f y, hyU, mem_interior_iff_mem_nhds.mpr hnhds⟩
 
-/-- The image of a vertex is the range of its piece map. -/
 theorem Vertex.image_eq_range_piece {W : CompactCarrier.{u}} (v : Vertex W) :
     v.image = range v.piece.map := by
   cases v <;> rfl
@@ -70,7 +47,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- The image of the open quadrant of a rim chart. -/
 def rimQuadrant (h : Fin D.handleCount) (b : Bool) : Set W.Carrier :=
   D.rimChart h b '' {p | p ∈ (D.rimChart h b).source ∧ 0 < p.2.1 ∧ 0 < p.2.2}
 
@@ -110,8 +86,6 @@ theorem rimQuadrant_disjoint_handle (h : Fin D.handleCount) (b : Bool) (h' : Fin
   exact Set.disjoint_left.mp (D.circ_handle_disjoint h')
     (D.rimQuadrant_subset_interior_region h b hwO) hwH
 
-/-- **The producer of `rim_quadrant`.** For any choice of the cycle's balls (vertices) and handles,
-the open quadrant of every certificate rim chart meets none of them. -/
 theorem rim_quadrant {len : ℕ} (ballIdx : Fin len → Fin D.vertexCount)
     (handleIdx : Fin len → Fin D.handleCount) (h : Fin D.handleCount) (b : Bool)
     (p : Circle × (ℝ × ℝ)) (hp : p ∈ (D.rimChart h b).source) (hx : 0 < p.2.1) (hy : 0 < p.2.2) :
@@ -127,4 +101,4 @@ theorem rim_quadrant {len : ℕ} (ballIdx : Fin len → Fin D.vertexCount)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

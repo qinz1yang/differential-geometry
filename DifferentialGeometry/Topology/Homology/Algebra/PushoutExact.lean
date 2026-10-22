@@ -9,11 +9,9 @@ variable {C : Type*} [Category* C] [Abelian C]
   {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {r : X ⟶ Z} {s : Y ⟶ Z}
   (sq : IsPushout f g r s)
 
-
 abbrev pushoutShortComplex : ShortComplex C :=
   ShortComplex.mk (biprod.lift f (-g)) (biprod.desc r s) (by
     rw [biprod.lift_desc, Preadditive.neg_comp, sq.w, add_neg_cancel])
-
 
 def pushoutSumIsCokernel :
     IsColimit (CokernelCofork.ofπ (pushoutShortComplex sq).g (pushoutShortComplex sq).zero) :=

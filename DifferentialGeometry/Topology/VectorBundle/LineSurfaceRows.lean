@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.VectorBundle.LineSection
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
 
-/-!
-# The orientable compact surface rows for an actual rank-one bundle
-
-The original finite-order metric classifies the base, and the produced smooth unit section
-trivializes the original Riemannian bundle. Composing these actual maps gives the sphere and torus
-product rows with their fibre norms; the torus branch retains flatness of the original metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section

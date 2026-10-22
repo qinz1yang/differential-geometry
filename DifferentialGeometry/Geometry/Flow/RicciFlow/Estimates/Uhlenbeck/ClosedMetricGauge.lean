@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -56,4 +56,4 @@ theorem exists_uhlenbeck_isometry_on_closed_interval [I.Boundaryless] [SigmaComp
       (fun r hr => hslab ⟨hac.le.trans hr.1, hr.2⟩)
       (fun r hr => hreg ⟨hac.trans hr.1, hr.2⟩) ht x v w
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

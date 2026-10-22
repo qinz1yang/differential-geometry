@@ -2,21 +2,6 @@ import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformLocalFlows
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.TwoSidedGronwall
 import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
 
-/-!
-# Comparison of two local flows and of their derivatives (CM4.b, steps 6–7)
-
-* `gronwallBound_zero_le_mul_exp`: `gronwallBound 0 K ε x ≤ ε x e^{K x}` for `K, ε, x ≥ 0`.
-* `norm_flow_sub_le`: two local flows from the same initial points, the second field
-  `M`-Lipschitz on a set `S` containing all orbits, the fields `η`-close on `S`:
-  `‖Φ₁ (x, t) - Φ₂ (x, t)‖ ≤ η |t| e^{M |t|}`.
-* `norm_sub_le_of_linear_odes`: two solutions of linear equations `y' = A₁ y`, `y' = A₂ y` with
-  the same value at `t₀`, `‖A₂‖ ≤ M`, `‖A₁ - A₂‖ ≤ ε`, `‖y₁‖ ≤ B`:
-  `‖y₁ t - y₂ t‖ ≤ ε B |t - t₀| e^{M |t - t₀|}`.
-* `norm_fderiv_flow_sub_le`: the derivatives of two flows of `C¹` fields differ by at most
-  `ε e^{MT} T e^{MT} + ‖w₁ (Φ₁ q) - w₂ (Φ₂ q)‖`, where `ε` bounds `‖Dw₁ (Φ₁) - Dw₂ (Φ₂)‖` along
-  the orbit.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +15,6 @@ open DifferentialGeometry.Analysis.ODE.Flow
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- `gronwallBound 0 K ε x ≤ ε x e^{K x}` for nonnegative `K`, `ε`, `x`. -/
 theorem gronwallBound_zero_le_mul_exp {K ε x : ℝ} (hK : 0 ≤ K) (hε : 0 ≤ ε) (hx : 0 ≤ x) :
     gronwallBound 0 K ε x ≤ ε * x * Real.exp (K * x) := by
   rcases eq_or_lt_of_le hK with hK0 | hKpos
@@ -38,7 +22,6 @@ theorem gronwallBound_zero_le_mul_exp {K ε x : ℝ} (hK : 0 ≤ K) (hε : 0 ≤
     simp
   · exact Flow.gronwallBound_zero_le hKpos hε hx
 
-/-- **`C⁰` comparison of two local flows.** -/
 theorem norm_flow_sub_le {w₁ w₂ : F → F} {z₀ : F} {r : ℝ≥0} {T : ℝ} {Φ₁ Φ₂ : F × ℝ → F}
     (h₁ : IsLocalFlow (fun _ z => w₁ z) 0 z₀ r (-T) T Φ₁)
     (h₂ : IsLocalFlow (fun _ z => w₂ z) 0 z₀ r (-T) T Φ₂) {S : Set F} {M : ℝ≥0} {η : ℝ}
@@ -63,8 +46,6 @@ theorem norm_flow_sub_le {w₁ w₂ : F → F} {z₀ : F} {r : ℝ≥0} {T : ℝ
   rw [add_zero, sub_zero, dist_eq_norm] at hg
   exact hg.trans (gronwallBound_zero_le_mul_exp M.coe_nonneg hη0 (abs_nonneg t))
 
-/-- **Comparison of two linear equations** `y₁' = A₁ y₁`, `y₂' = A₂ y₂` on `[a, b]` with the same
-value at `t₀`. -/
 theorem norm_sub_le_of_linear_odes {A₁ A₂ : ℝ → F →L[ℝ] F} {y₁ y₂ : ℝ → F} {a b t₀ : ℝ}
     (ht₀ : t₀ ∈ Icc a b) {M : ℝ≥0} {ε B : ℝ}
     (hy₁ : ∀ t ∈ Icc a b, HasDerivWithinAt y₁ (A₁ t (y₁ t)) (Icc a b) t)
@@ -105,9 +86,6 @@ theorem norm_sub_le_of_linear_odes {A₁ A₂ : ℝ → F →L[ℝ] F} {y₁ y�
     (abs_nonneg (t - t₀))
   exact h
 
-/-- **Comparison of the derivatives of two flows of `C¹` fields.** At `(x, t)` with
-`x ∈ ball z₀ r`, `|t| < T`, if `‖Dw₁ (Φ₁ (x, s)) - Dw₂ (Φ₂ (x, s))‖ ≤ ε` along the orbit, then
-`‖DΦ₁ (x, t) - DΦ₂ (x, t)‖ ≤ ε e^{MT} T e^{MT} + ‖w₁ (Φ₁ (x, t)) - w₂ (Φ₂ (x, t))‖`. -/
 theorem norm_fderiv_flow_sub_le [CompleteSpace F] {w₁ w₂ : F → F} (hw₁ : ContDiff ℝ 1 w₁)
     (hw₂ : ContDiff ℝ 1 w₂) {z₀ : F} {r : ℝ≥0} {T : ℝ} {Φ₁ Φ₂ : F × ℝ → F}
     (h₁ : IsLocalFlow (fun _ z => w₁ z) 0 z₀ r (-T) T Φ₁)
@@ -137,7 +115,6 @@ theorem norm_fderiv_flow_sub_le [CompleteSpace F] {w₁ w₂ : F → F} (hw₁ :
       (L₁ p.1 - L₂ p.1) + p.2 • (w₁ (Φ₁ (x, t)) - w₂ (Φ₂ (x, t))) := by
     rw [smul_sub]; abel
   rw [hsplit]
-  -- the variational part
   obtain ⟨y₁, hy₁sol, hy₁t⟩ := hy₁ p.1
   obtain ⟨y₂, hy₂sol, hy₂t⟩ := hy₂ p.1
   have hB : ∀ s ∈ Icc (-T) T, ‖y₁ s‖ ≤ Real.exp (M * T) * ‖p.1‖ := by

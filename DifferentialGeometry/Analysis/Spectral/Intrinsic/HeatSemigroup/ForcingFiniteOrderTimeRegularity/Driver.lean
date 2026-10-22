@@ -9,15 +9,15 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFin
 import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.SpectralPath
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.EigenPairingBounds
+
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-    DifferentialGeometry.PDE.RicciFlow
+    DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -337,13 +337,11 @@ private local instance tensorRSModelNormedSpace_local :
     NormedSpace ℝ (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace 0 2
 
-
 section FiniteOrderReconJetEnergy
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMultilinear
 open DifferentialGeometry.Tensor.TensorRSRiemannian
 open DifferentialGeometry.Tensor.Tensor0SRiemannian
-
 
 section FiniteOrderAnisotropicReconstruction
 
@@ -352,7 +350,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (eigenvectorSmooth
   toEuclidean_extChartAt_mem_chartTargetEuclid)
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma iteratedFDerivWithin_isOpen_eq_of_isOpen
@@ -1187,7 +1185,7 @@ private lemma reconstructedFiniteOrder_raw_eq_chartRHS
     exact hx
   have hcongr := tensorChartComponentRaw_congr_toSection
     (deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg S hδ_lt hδS)
-    (DifferentialGeometry.PDE.RicciFlow.deTurckRHSSectionBackground (I := I) g_bg
+    (DifferentialGeometry.RicciFlow.deTurckRHSSectionBackground (I := I) g_bg
       (tensorSectionRealizeMetric (I := I) g₀ S hδ_lt hδS))
     (fun z => rfl) α ![] Jdx x
   rw [hcongr,

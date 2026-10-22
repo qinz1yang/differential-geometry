@@ -4,32 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFron
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceSlimCutV2
 import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
 
-/-!
-# BCF01 G1a: the chart-interval `K₃` over ANY graph atlas of `B₃` (lane S-BCF134c, suffix `_BCF`)
-
-Text v3.1 §G G1a `exists_slimChartIntervals_BCF01`, on the enhanced chain (the frozen `ChainE`
-section): over any `GraphAtlas1_BCF ι (Bs.base 2)`, finitely many closed chart intervals with
-pairwise distinct endpoints whose union `K₃` contains the images of the original slim slabs and of
-`∂M₁ ∩ X₃` in its relative interior and has a regular slim piece. Assembly (blueprint BCF01):
-
-* input (c), compactness of `f₃(slabs)`: `BoundarySupplyCore.isCompact_val_slimSlabs_BCF`
-  (original proper slim bundle) + `slim_original_subset` + continuity of `f₃` on `X₃`;
-* input (a), `f₃(∂M₁ ∩ X₃)` finite: `frontier_M₁_image_finite_BGR` (F4c + F5 + F5z; carries E4's
-  numerical premises `rd`, `hθ`: the lead's named revision v3.2, as F4c / F5 / F5z);
-* input (b), `D₃` regular in `B₃`: the removed region `P = Z ∪ C_∂` is closed (zero domains
-  compact, cusp cores closed: BCG06), so `M₁ = (int P)ᶜ ⊆ cl(int M₁)`
-  (`compl_interior_subset_closure_interior_BCF`); `f₃|X₃` is relatively open (A4c from `WF`), so
-  `D₃ = f₃(M₁ ∩ X₃) ⊆ cl(int_{B₃} D₃)` (`image_subset_closure_relInterior_BCF`);
-* `hKfront`: `∂_{B₃} D₃ ⊆ f₃(∂M₁ ∩ X₃)` (`relFrontier_slimBaseDomain_subset_BCF`, G14);
-* the kernel `exists_cover_union_generic_inline_SCL` (no named `Prop`; AMD) with `Fset = ∅`, then
-  `slimPiece_regular_BCF` (G10) for the regular piece.
-
-* `compl_interior_subset_closure_interior_BCF`, `image_subset_closure_relInterior_BCF`: generic;
-* `BoundaryGaf02ChainE.isClosed_zeroCuspUnion_BCF`, `M₁_subset_closure_interior_BCF`,
-  `slimBaseDomain_regular_BCF`, `isCompact_slabImage_BCF`;
-* `BoundaryGaf02ChainE.exists_slimChartIntervals_BCF01` (G1a).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,15 +11,12 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The complement of the interior of a closed set is regular**: for a closed `P`,
-`(int P)ᶜ ⊆ cl(int (int P)ᶜ)` (every neighbourhood of a point outside `int P` meets the open set
-`Pᶜ ⊆ int (int P)ᶜ`). -/
 theorem compl_interior_subset_closure_interior_BCF {X : Type*} [TopologicalSpace X] {P : Set X}
     (hP : IsClosed P) : (interior P)ᶜ ⊆ closure (interior (interior P)ᶜ) := by
   intro p hp
@@ -61,9 +32,6 @@ theorem compl_interior_subset_closure_interior_BCF {X : Type*} [TopologicalSpace
     exact (eq_empty_iff_forall_notMem.mp hN0) q ⟨hq, hq'⟩
   exact hp (mem_interior.mpr ⟨N, hNP, hN, hpN⟩)
 
-/-- **Regularity of a base domain from regularity of the source** (generic): if `f` is
-continuous on an open `U` and maps open subsets of `U` onto relatively open subsets of `Bs`, a
-regular `M` (`M ⊆ cl(int M)`) has `f(M ∩ U) ⊆ cl(int_{Bs} f(M ∩ U))`. -/
 theorem image_subset_closure_relInterior_BCF {X H : Type*} [TopologicalSpace X] [TopologicalSpace H]
     {f : X → H} {U : Set X} {Bs : Set H} (hU : IsOpen U) (hcont : ContinuousOn f U)
     (hopen : ∀ V ⊆ U, IsOpen V → ∃ O : Set H, IsOpen O ∧ O ∩ Bs = f '' V) {M : Set X}
@@ -108,8 +76,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The removed region `Z ∪ C_∂` is closed** (zero domains compact, cusp cores closed by BCG06;
-premises of E4). -/
 theorem isClosed_zeroCuspUnion_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -119,7 +85,6 @@ theorem isClosed_zeroCuspUnion_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10
   refine (isClosed_iUnion_of_finite fun k => (C.isCompact_actualZeroDomain_BGR k).isClosed).union ?_
   exact isClosed_iUnion_of_finite fun i => (hcomp i).compact_core.isClosed
 
-/-- **`M₁` is regular**: `M₁ ⊆ cl(int M₁)` (the complement of the interior of a closed set). -/
 theorem M₁_subset_closure_interior_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -127,8 +92,6 @@ theorem M₁_subset_closure_interior_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 
     C.toChain.M₁_BIFc ⊆ closure (interior C.toChain.M₁_BIFc) :=
   compl_interior_subset_closure_interior_BCF (C.isClosed_zeroCuspUnion_BCF hrd hrd4 hrdc hprem hθ)
 
-/-- **`D₃` is regular in `B₃`** (BCF01 input (b)): `D₃ ⊆ cl(int_{B₃} D₃)`, from the regularity of
-`M₁` and A4c (`f₃|X₃` is relatively open, from `WF`). -/
 theorem slimBaseDomain_regular_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -139,8 +102,6 @@ theorem slimBaseDomain_regular_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Bs.continuousOn_stageMap_BCF 2) WF.slimStage_relOpen_BCF
     (C.M₁_subset_closure_interior_BCF hrd hrd4 hrdc hprem hθ)
 
-/-- **`f₃(slabs)` is compact** (BCF01 input (c)): the original closed slim slabs are compact, lie in
-`X₃` (GAF07) and `f₃` is continuous there. -/
 theorem isCompact_slabImage_BCF (Bs : BoundaryGaf02BasesV2 C.toChain) :
     IsCompact (C.toChain.stageMap 2 '' (Subtype.val '' S.slimSlabs_BIF)) := by
   have hΔ : 0 < Δ := C.std.2.1
@@ -149,9 +110,6 @@ theorem isCompact_slabImage_BCF (Bs : BoundaryGaf02BasesV2 C.toChain) :
   rintro _ ⟨q, ⟨j, hj, h1, h2⟩, rfl⟩
   exact Bs.slim_original_subset q j hj h1 h2
 
-/-- **G1a BCF01, chart intervals** (v3.1 §G, on the enhanced chain; the numerical premises are those
-of F4c / F5 / F5z, named revision v3.2): over ANY graph atlas `At` of `B₃`, finitely many closed
-chart intervals with pairwise distinct endpoints, (K) and a regular slim piece. -/
 theorem exists_slimChartIntervals_BCF01 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

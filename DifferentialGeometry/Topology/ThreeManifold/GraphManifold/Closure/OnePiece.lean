@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-/-!
-A raw presentation of a single circle-fibred compact carrier, with its actual boundary collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def singlePieceTorusPresentation (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
     {n : ℕ} (E : BoundaryTori C n) (hb : C.model.boundary C.Carrier = E.image) :
@@ -92,4 +88,4 @@ theorem singlePieceRawPresentation_external_collar
     (p : Torus × EuclideanHalfSpace 1) :
     (singlePieceRawPresentation C F E hb).external.collar i p = E.collar i p := rfl
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 
-/-!
-Geodesic equations restrict to genuine open subsets at interior points of manifolds
-with boundary. The ordinary coefficient germ is justified by interior membership.
--/
-
 set_option autoImplicit false
 
 noncomputable section

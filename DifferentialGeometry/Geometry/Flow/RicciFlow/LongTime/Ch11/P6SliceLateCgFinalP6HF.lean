@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SliceDichotomyFinalP6HF
 
-/-!
-# late 切片二分序列层的 final 孪生（O-CH11-HCLOSEF G2b，后缀 `_P6HF`）
-
-`P6SliceLateCgP6S3` 的 `hsliceR_lateHI_core_P6S3` / `hsliceR_lateHI_of_slice_data_P6S3` 的 final 孪生：
-坏点在 final slab 内部时，`σ` 之前的开 slab 切片可能落在 event slab（原证明逐字）或 final slab（新分支：
-`slice_dichotomy_late_Cg_window_both_P6HF` 的 final 合取项，常数与 event 合取项共用）。新增前提：
-final slab 数据 `hfin` `G` `hG` `hpinchF` `hderF`，以及 final slab 上的 near-trace U 侧块（`hUVGF`，event 块
-`hUVG` 的 final 孪生：度量 `(G n).flow.base.metric`、时间 `time last < · < horizon`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,20 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **late 切片二分核心形（final 孪生，`_P6HF`）**：`hsliceR_lateHI_core_P6S3` 的 final 版——坏点 `σ` 可在
-final slab 内（无 `σ < time last`）；开 slab 切片 `v` 若 `activeStage v = last` 走 final 单切片
-（`slice_dichotomy_late_Cg_window_both_P6HF` 第二合取项，U 侧前提 = 新增的 final slab near-trace 块），
-否则走 event 单切片（第一合取项，与原证明逐字）。`Kh` 直接写成 `(K n).toHistory`；去掉只为 `hlast` 用的
-`t` / `hσ` / `htj`，加 final slab 数据 `hfin` `G` `hG` `hpinchF` `hderF`。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_final_P6HF
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -327,7 +312,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_P6HF
     rw [← add_div]
     exact div_le_div_of_nonneg_right (by linarith only [e9]) (Real.sqrt_nonneg _)
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-  · -- final slab 内部切片：final 单切片二分
+  ·
     have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
@@ -409,8 +394,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_P6HF
   rw [add_assoc]
   exact add_le_add le_rfl hLmargin
 
-/-- **全局形 late `hsliceR`（final 孪生，`_P6HF`）**：核心形取 `l := atTop`；U 侧 = event 块 `hUVG`
-（逐字，`Kh := (K n).toHistory`）+ final slab 块 `hUVGF`。结论 = P6M2 `hsliceR` 逐字。 -/
 theorem ObservedHistory.hsliceR_lateHI_of_slice_data_final_P6HF
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -641,4 +624,4 @@ theorem ObservedHistory.hsliceR_lateHI_of_slice_data_final_P6HF
   rw [neg_div, sub_neg_eq_add]
   exact hv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

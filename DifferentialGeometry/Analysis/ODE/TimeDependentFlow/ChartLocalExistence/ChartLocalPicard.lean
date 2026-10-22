@@ -5,7 +5,6 @@ import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle

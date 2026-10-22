@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 open DifferentialGeometry.Analysis.Spectral
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
@@ -48,7 +47,6 @@ private lemma eigenIdx_val_pos
       (I := I) (M := M) g r s i.fst.val := hu_mem
   exact (tensorResolvent_eigenvalue_mem_unit_interval
     (I := I) (M := M) g r s hu_in hu_ne).1
-
 
 omit [CompleteSpace E] in
 lemma eigenvectorChartWeakPartial_memWkp_and_wkpNorm_le

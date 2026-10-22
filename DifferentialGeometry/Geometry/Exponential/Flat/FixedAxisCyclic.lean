@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.FinitePlaneRotations
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
-/-!
-A finite positive group of actual three-dimensional isometries fixing a nonzero vector
-is cyclic. The actual perpendicular plane action is faithful and positive, with both
-properties obtained from its direct-sum decomposition with the fixed vector's span.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -13,8 +13,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- The ambient function uses exactly the defining disk integral and its
-explicit subtype comap measure, for every ambient evaluation point. -/
 def ambientCauchyIntegral {a : ℂ} {R : ℝ} (f : C(closedBall a R, F)) (z : ℂ) : F :=
   (Real.pi : ℂ)⁻¹ • ∫ w : closedBall a R, (z - (w : ℂ))⁻¹ • f w
     ∂(volume.comap ((↑) : closedBall a R → ℂ))
@@ -148,9 +146,6 @@ private theorem integrable_joint_test_kernel {a : ℂ} {R : ℝ}
     rw [Real.norm_of_nonneg (integral_nonneg fun _ => norm_nonneg _)]
     exact hfiberBound w
 
-/-- The same ambient Cauchy integral has the actual weak `∂bar` equation.
-The joint Bochner integrability needed by Fubini is derived from the singular
-kernel and the genuine compact test support, not supplied as a premise. -/
 theorem integrable_and_weak_equation_ambientCauchyIntegral
     {a : ℂ} {R : ℝ} (f : C(closedBall a R, F))
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ)
@@ -199,8 +194,6 @@ theorem integrable_and_weak_equation_ambientCauchyIntegral
       integral_congr_ae (Eventually.of_forall houter)
     _ = _ := by simp only [neg_smul, integral_neg, μ]
 
-/-- The scalar Cauchy kernel times a compactly supported test derivative is
-jointly Bochner integrable for the actual disk comap and planar volume measures. -/
 theorem integrable_joint_cauchyKernel_mul_realTestDbar {a : ℂ} {R : ℝ}
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ)
     (hs : tsupport φ ⊆ ball a R) :

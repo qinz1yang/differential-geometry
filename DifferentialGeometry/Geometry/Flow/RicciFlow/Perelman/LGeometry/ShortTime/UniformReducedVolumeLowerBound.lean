@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff ENNReal Manifold _root_.Topology
@@ -132,4 +132,4 @@ theorem exists_uniform_redVolume_gt_half
     redVolume_anti (I := I) S hS T x htau' htau'₀ hslab₀
   exact hTxp.trans_le (hp_to_floor.trans hfloor_to_tau)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

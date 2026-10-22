@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 import DifferentialGeometry.Topology.Connected.FiniteEDistance
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry

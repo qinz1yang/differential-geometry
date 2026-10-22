@@ -114,7 +114,6 @@ theorem boundaryDesc_face
   rw [boundaryDescFun_face f h _ i (map_succAbove_apply_pivot i p)]
   exact congrArg (f i) (faceDelete_faceInsert i p)
 
-
 theorem boundaryDesc_unique
     (f : Fin (n + 3) → C(coordinateSet ℝ (Fin (n + 2)), X))
     (h : ∀ (i : Fin (n + 3)) (j : Fin (n + 2))

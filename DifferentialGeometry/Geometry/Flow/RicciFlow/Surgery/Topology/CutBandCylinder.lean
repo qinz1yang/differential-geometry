@@ -9,7 +9,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
@@ -45,9 +45,9 @@ theorem outwardCutCylinder_upper (Φ : PartialDiffeomorph ((𝓡 2).prod 𝓘(�
   rw [outwardCutCylinder_apply Φ]
   cases side <;> norm_num
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   (T : TubeSystem M)
@@ -128,9 +128,9 @@ private theorem outwardCutCylinder_upper_disjoint_closedBands :
   have := (T.outwardCutCylinder_mem_closedBands_iff Φ b hmap z (by norm_num)).mp hx
   norm_num at this
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 universe u
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
@@ -219,7 +219,6 @@ private theorem closed_band_cylinder_advance
   · rw [hface 1] at hf
     simpa only [union_comm] using hf
 
-
 theorem exists_outward_cut_cylinder_of_partialDiffeomorph
     (chart : T.Index → PartialDiffeomorph IC I3 Cylinder M ∞)
     (hsource : ∀ i, univ ×ˢ Icc (-(3 / 2) : ℝ) (3 / 2) ⊆ (chart i).source)
@@ -273,10 +272,9 @@ theorem exists_outward_cut_cylinder_of_partialDiffeomorph
   · rw [hupper] at hfront
     exact hfront
 
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 open DifferentialGeometry.Topology
 
@@ -360,4 +358,4 @@ theorem cylinder_eq_image_coreComponent_of_return
     · exact Or.inl ((T.boundarySphere_eq_iff b b₀ z w).mp hw.symm).1
     · exact Or.inr ((T.boundarySphere_eq_iff b b₁ z w).mp hw.symm).1
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem

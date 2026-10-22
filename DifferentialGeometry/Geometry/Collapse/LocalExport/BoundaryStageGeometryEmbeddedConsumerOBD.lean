@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFactsOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbeddedOBD
 
-/-!
-# Consumer of the embedded stage geometry (lane S-BD2c, suffix `_OBD`), group G7f
-
-For every zero / cusp exit the produced stage geometry has the three base inclusions smooth
-embeddings and carries `EdgeCutFacts74` (`edgeCutFacts_OBD` consumes `ContMDiff P.ιedge`, here
-`IsSmoothEmbedding.contMDiff` of the embedded edge inclusion).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,8 +41,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The embedded stage geometry carries the edge cut facts**: for every zero / cusp exit there are
-stages whose circle inclusion is a smooth embedding and whose restricted edge bundle exists. -/
 theorem exists_stageGeometry_embedded_edgeFacts_OBD
     (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)

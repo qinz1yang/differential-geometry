@@ -8,7 +8,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -67,7 +67,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
     metricScalarAt_scaleMetric, Perelman.rescalePinchingFunction]
   simpa only [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul] using hp
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -75,7 +75,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set DifferentialGeometry.Geometry.Curvature
 universe u
@@ -122,4 +122,4 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint_localPullback
   rw [hmetric s hs]
   exact hp s hs x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.CoordinateSpeeds
 import DifferentialGeometry.Geometry.Metric.InterpolationSpeed
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -13,8 +11,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
 
 def geodesicStrip (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ₀ γ₁ : ℝ → M) (z : ℂ) : M :=
   geodesicInterpolation g (γ₀ z.im) (γ₁ z.im) z.re
@@ -40,8 +36,6 @@ theorem geodesicStrip_vertical (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     simp only [Complex.add_im, Complex.smul_im, Complex.I_im, smul_eq_mul, mul_one]
     ring
   simp only [geodesicStrip, hre, him]
-
-
 
 theorem exists_geodesicStrip_density_bound [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :

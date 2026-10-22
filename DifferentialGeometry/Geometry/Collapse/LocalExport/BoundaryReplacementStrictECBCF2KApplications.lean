@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictECBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2KApplications
 
-/-!
-# Consumer: (Repl_∂) with EC instantiated, on the trivial chain, register constants
-
-`LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_EC_BCF2K`: for the unadjusted edge blocks
-`E x j = (ρ_j η_j(x)ζ_j(x), ρ_j ζ_j(x))`, `π₂ = id` (the chain clauses (ERR), (FM) by
-`LocalPacketsOnB.trivialChain_err_fm_BCF2K`), the final boundary family's (Repl_∂) holds with NO
-comparison data left. The numerical premises are the T3B register's clauses where it has them:
-`Δ ≥ 2` from `0 < β₂`, `100/β₂ < Δ` (`bcf02_register_delta_BCF2K`), the supplier's `10⁶ΔΛ < 10⁻⁵`
-from `Λ < s'/(10⁸Δ²)`, `s' < 1/(10⁶Δ)` (`bcf02_register_lipschitz_BCF2K`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -32,11 +21,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **(Repl_∂) on the trivial chain, EC instantiated** (consumer): with the register's `β₂`, `Δ`,
-`Λ`, `s'` clauses, EGP04's early constants `σ, η` (depending on `Δ` only) exist such that on every
-final boundary family over `(W°, d_ĝ)` with EGP04's tail requests, a point with the contract's
-premises has a revised centre `j` at which the original edge block has marker exactly `ρ_j` and
-normalized vector `< 3Δ`. -/
 theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_EC_BCF2K {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 100) (hΔβ : 100 / β₂ < Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧

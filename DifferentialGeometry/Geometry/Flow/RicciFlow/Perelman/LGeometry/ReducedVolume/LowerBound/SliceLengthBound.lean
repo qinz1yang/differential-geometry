@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
@@ -185,6 +185,6 @@ theorem redLen_slice_bound
       exact div_le_div_of_nonneg_left hN (mul_pos (by norm_num) hbeta) hden
     exact hyLen.trans (hfrac.trans hNK)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

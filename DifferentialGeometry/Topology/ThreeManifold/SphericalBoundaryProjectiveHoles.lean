@@ -39,7 +39,6 @@ private theorem disjoint_interior_of_frontier_subset_of_anchor
       simpa only [closure_compl] using closure_mono hout
     exact disjoint_right.mpr (fun x hxW hxK => hWout hxW hxK)
 
-
 private theorem finite_fill_eq_of_frontier
     {X ι : Type*} [TopologicalSpace X] [Finite ι]
     {W Ω : Set X} (K : ι → Set X)
@@ -72,7 +71,6 @@ private theorem finite_fill_eq_of_frontier
   apply Subset.antisymm hVsub
   rw [← hΩreg]
   exact closure_minimal (hΩV.trans interior_subset) hVc
-
 
 end DifferentialGeometry.Topology
 
@@ -132,7 +130,6 @@ private theorem nonempty_inter_ball_complements_of_antipodal_presentation
   exact SphericalSpaceFormGroup.not_subsingleton_fundamentalGroup_antipodal
     (Classical.choice inferInstance) inferInstance
 
-
 end
 
 section
@@ -186,7 +183,6 @@ private theorem interior_projective_side_connected
   rw [hFi]
   exact hconn.image F (F.contMDiffOn_toFun.continuousOn.mono
     ((compl_subset_compl.mpr (image_mono ball_subset_closedBall)).trans hF))
-
 
 end
 
@@ -285,7 +281,6 @@ theorem exists_pairwise_disjoint_projective_cap_holes_of_spherical_frontier
   exact disjoint_left.mp (hpairK hij) (hi ▸ mem_image_of_mem F hzi)
     (hj ▸ mem_image_of_mem F hzj)
 
-
 end
 
 section
@@ -338,7 +333,6 @@ private theorem sphere_subset_interior_union_of_projective_model_boundary
     (by rw [hrange];exact hfrontW) (hfrontK.trans hrange.symm) (hrange.symm ▸ hdis)
   rw [hfrontK,← hrange]
   exact h.2.2.2
-
 
 end
 
@@ -472,7 +466,6 @@ theorem exists_finite_disjoint_projective_cap_holes_of_spherical_frontier
       have hfi : x ∈ frontier (K i) := (mem_frontier_iff_notMem_interior hi).mpr
         (fun hh => hholes (mem_iUnion.mpr ⟨i,hh⟩))
       exact hWc.frontier_subset (hfront.symm ▸ Or.inr (mem_iUnion.mpr ⟨i,hKf i ▸ hfi⟩))
-
 
 end
 

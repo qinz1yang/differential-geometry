@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open Bundle Filter MeasureTheory Set
@@ -165,4 +165,4 @@ theorem lDensity_integrable
     IntervalIntegrable (lDensity S T gamma) volume a b :=
   (lDensity_contOn S T a b gamma hG hR hgamma hback).intervalIntegrable
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

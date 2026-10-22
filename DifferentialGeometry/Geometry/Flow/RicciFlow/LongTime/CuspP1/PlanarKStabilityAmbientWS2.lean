@@ -2,33 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ConformalCoe
 import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlaneWS2
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
-/-!
-# S-W-STAB-2 G5：逐盘的 ambient 版共形 stability（O-W-IMS06 G16 的 (a)(b)(c) 一步到位）
-
-`U ⊆ X` 开，`G` 是 `U` 上度量，`_HC2` 的 locality `G = g.restrictOpen U`（在 `q z` 的邻域，
-`z ∈ closedDisk`），`q` 是 `G` 下的 Morrey disk、`Q` 其光滑延拓、`Q` 在开盘上浸入。则
-`λ := diskConformalFactor_IM6 g (ι ∘ q)`（ambient 度量 `g` 下的 `g(∂₁, ∂₁)`）：
-
-* `λ` 在开盘上 `C^∞`、`> 0`；
-* `∃ VJ`（`C^∞`），`VJ z ≤ −Δ(log λ)(z)/(2λ(z)) − R_g(diskExtension (ι ∘ q) z)/2`（`z` 在开盘）；
-* `∀ Ω ⊆ ball`，`∀ ψ ∈ C_c^∞(Ω)`，`0 ≤ ∫_Ω ‖dψ‖² + λ·VJ·ψ²`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T3Space X]
 
-/-- `G = g.restrictOpen U` 在 `y` 的邻域 ⇒ `metricScalarAt G y = metricScalarAt g ↑y`。 -/
 theorem metricScalarAt_eq_of_locality_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {y : U}
     (hloc : ∀ᶠ y' : U in 𝓝 y, G.inner y' = (g.restrictOpen U).inner y') :
@@ -49,19 +36,15 @@ theorem metricScalarAt_eq_of_locality_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, 
   rw [hres] at h1
   exact h1.symm.trans (h2.trans h3)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry
 
-open GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T3Space X]
 
-/-- **G5 逐盘 ambient 共形 stability.**  `_HC2` 的逐盘版：`G = g.restrictOpen U` locality +
-`IsMorreyDisk G γ q` + `Q` 在开盘上浸入 + `Q z ∈ interior W` ⇒ ambient 度量下的平面形式
-`VJ ≤ −Δ(log λ)/(2λ) − R_g/2` 与 `0 ≤ ∫_Ω ‖dψ‖² + λ·VJ·ψ²`，`λ = diskConformalFactor_IM6 g (ι ∘ q)`。
-定向 `o` 取 ambient `X` 上的，限制到 `U`。 -/
 theorem IsMorreyDisk.stability_inequality_conformal_ambient_WS2
     (hdim : Module.finrank ℝ E = 3) (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {γ : freeLoop U}
@@ -124,8 +107,6 @@ theorem IsMorreyDisk.stability_inequality_conformal_ambient_WS2
       obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport_WS2 hx'
       simp [h1, h2]
 
-/-- 单积分 `∫_Ω ‖dψ‖² + w ψ²` ⇒ 分量形 `∫_Ω ((∂₁ψ)² + (∂_Iψ)²) + ∫_Ω w ψ²`
-（`Ω ⊆ N`，`w` 在 `N` 上连续）。 -/
 theorem planar_components_of_single_WS2 {N : TopologicalSpace.Opens ℂ} {Ω : Set ℂ}
     (hΩ : Ω ⊆ (N : Set ℂ)) {w : ℂ → ℝ} (hw : ContinuousOn w (N : Set ℂ)) {ψ : ℂ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) (hs : tsupport ψ ⊆ Ω)
@@ -140,9 +121,6 @@ theorem planar_components_of_single_WS2 {N : TopologicalSpace.Opens ℂ} {Ω : S
   rw [e, ← integral_add hI1 hI2]
   exact h
 
-/-- **G5 consumer：EIG / O-W-IMS06 的分量形 `hstab`.**  `IsMorreyDisk.stability_inequality_
-conformal_ambient_WS2` 的单积分结论拆成 `∫_Ω ((∂₁ψ)² + (∂_Iψ)²) + ∫_Ω λ·VJ·ψ² ≥ 0`
-（任意 `Ω ⊆ ball`，不要求开）。 -/
 theorem IsMorreyDisk.stability_components_ambient_WS2
     (hdim : Module.finrank ℝ E = 3) (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {γ : freeLoop U}

@@ -1,32 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.TwoSided
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.LiftedStructure
 
-/-!
-# Smooth replacement of a compact one-sided `C^k` hypersurface (W-SUB, O2–O4)
-
-Blueprint LFR47 (`master207A.tex:28975`, A:28994), design risk R7, external review of the finite
-soul §8 (one-sided case), disposition D8, and the input shape frozen with lane D-CMS3: over the
-unit-normal double cover `S̃` (a compact `C^n` manifold with the antipodal involution `σ`) the normal
-exponential map `Φ̃ (v, h) = exp (h v)` is a `C^n` LOCAL diffeomorphism on `S̃ × (-ε, ε)`,
-equivariant (`Φ̃ (σ v, -h) = Φ̃ (v, h)`) and injective modulo `τ (v, h) = (σ v, -h)`; the base `S`
-is a `C^n` manifold with the double cover `π : S̃ → S` (`C^n` local diffeomorphism, fibres the
-`σ`-orbits).
-
-* `fibre_conditions_of_approx`: positive slope and end signs of a fibre function from `C⁰` and
-  Lipschitz control (the real-variable step of the two-sided assembly).
-* `exists_smooth_hypersurface_one_sided`: a compact smooth embedded slice `Ŝ ⊆ Φ̃ (S̃ × (-δ, δ))`,
-  `Ŝ = {Φ̃ (v, h v)}` for a `C^n` ANTISYMMETRIC function `h` (`h ∘ σ = -h`, `|h| < δ`), and a `C^n`
-  diffeomorphism `β : Ŝ ≃ S`, the normal projection (`β (Φ̃ (v, t)) = π v`).
-
-Route (review §8): lift the smooth structure of `M` to `W = S̃ × (-ε, ε)` along `Φ̃` (O1,
-`LiftedStructure.lean`); approximate the height by a smooth `f` on the lifted manifold (A) and
-antisymmetrize, `f̂ = (f - f ∘ τ)/2` (`τ` is smooth there as a deck transformation); the fibre-root
-kernel K2 on the lifted manifold gives a `τ`-invariant compact slice `Ẑ`, the graph of `h`; its
-image `Ŝ = Φ̃ (Ẑ)` is an embedded slice of `M` (slice charts of `Ẑ` composed with the local inverse
-branches of `Φ̃`; `Φ̃⁻¹ (Ŝ) ∩ W = Ẑ` by injectivity modulo `τ`), and the projection descends
-equivariantly to `β`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,9 +12,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
 
-/-- **Fibre conditions from approximation.** If `φ` is within `η` of the identity on `[-a, a]` and
-`φ - id` is `η`-Lipschitz there (`η ≤ b < a`, `η < 1`), then `φ (-b) < 0 < φ b` and `φ' > 0` on
-`(-a, a)`. -/
 theorem fibre_conditions_of_approx {φ : ℝ → ℝ} {a b η : ℝ} (hb : 0 < b) (hba : b < a)
     (hηb : η ≤ b) (hη1 : η < 1) (hd : ∀ t ∈ Ioo (-a) a, DifferentiableAt ℝ φ t)
     (h0 : ∀ t ∈ Icc (-a) a, |φ t - t| < η)
@@ -69,9 +40,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
   {Sc : Type*} [TopologicalSpace Sc] [ChartedSpace HS Sc] [CompactSpace Sc]
 
-/-- **Antisymmetric fibre-root hypersurface (O2–O3).** On a smooth manifold `N` with a `C^n` tube
-`Ψ` over `Sc` and a smooth involution `τ` covering `(v, t) ↦ (σ v, -t)`, there is a compact smooth
-embedded slice which is the graph of a `C^n` ANTISYMMETRIC function `h`, `|h| < δ`. -/
 theorem exists_antisymmetric_fibreRoot_hypersurface {N : Type*} [TopologicalSpace N]
     [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N] {d : ℕ} (hdim : Module.finrank ℝ E = d + 1)
     {n : ℕ} (hn : 1 ≤ n) (Ψ : PartialDiffeomorph (IS.prod 𝓘(ℝ, ℝ)) I (Sc × ℝ) N n)
@@ -91,7 +59,6 @@ theorem exists_antisymmetric_fibreRoot_hypersurface {N : Type*} [TopologicalSpac
   have hIoo : Ioo (-a) a ⊆ Ioo (-ε) ε := Ioo_subset_Ioo (by linarith) (by linarith)
   have hIcc : Icc (-a) a ⊆ Ioo (-ε) ε := Icc_subset_Ioo (by linarith) (by linarith)
   have hmem : ∀ v, ∀ t ∈ Ioo (-ε) ε, (v, t) ∈ Ψ.source := fun v t ht => hsrc ⟨mem_univ _, ht⟩
-  -- the height and its approximation
   let g : N → ℝ := fun x => (Ψ.symm x).2
   have hg : ContMDiffOn I 𝓘(ℝ, ℝ) 1 g Ψ.target :=
     contMDiff_snd.comp_contMDiffOn (Ψ.contMDiffOn_invFun.of_le hn1)
@@ -104,7 +71,6 @@ theorem exists_antisymmetric_fibreRoot_hypersurface {N : Type*} [TopologicalSpac
     (Ψ.contMDiffOn_toFun.of_le hn1).mono hsrc
   obtain ⟨f, hf, hf0, hf1⟩ := exists_smooth_approx_fibre_lipschitz Ψ.open_target hg
     (a := a) (by linarith) hΨ1 (fun v t ht => Ψ.map_source (hmem v t (hIcc ht))) hηpos
-  -- antisymmetrization
   let f' : N → ℝ := fun w => (f w - f (τ w)) / 2
   have hf' : ContMDiff I 𝓘(ℝ, ℝ) ∞ f' := (hf.sub (hf.comp hτ)).div_const _
   have hf'Ψ : ∀ v, ∀ t ∈ Ioo (-ε) ε,
@@ -180,12 +146,6 @@ variable {ES' : Type*} [NormedAddCommGroup ES'] [NormedSpace ℝ ES']
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS' S]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **O: smooth replacement of a compact one-sided `C^k` hypersurface.** Over the unit-normal
-double cover `Sc` with antipodal involution `σ`, let `Φ : Sc × ℝ → M` be a `C^n` local
-diffeomorphism on `Sc × (-ε, ε)`, equivariant and injective modulo `(v, t) ↦ (σ v, -t)`, and let
-`π : Sc → S` be the `C^n` double cover of the base. Then for every `0 < δ ≤ ε` there are a compact
-smooth embedded slice `Ŝ ⊆ Φ (Sc × (-δ, δ))`, a `C^n` antisymmetric `h` with `Ŝ = {Φ (v, h v)}`, and
-the `C^n` diffeomorphism `β : Ŝ ≃ S` given by the normal projection. -/
 theorem exists_smooth_hypersurface_one_sided [T2Space Sc] {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1) {n : ℕ} (hn : 1 ≤ n) {Φ : Sc × ℝ → M} {σ : Sc → Sc}
     {π : Sc → S} {ε δ : ℝ} (hδ : 0 < δ) (hδε : δ ≤ ε)
@@ -205,7 +165,7 @@ theorem exists_smooth_hypersurface_one_sided [T2Space Sc] {d : ℕ}
   have hε : 0 < ε := hδ.trans_le hδε
   have hnle : (n : WithTop ℕ∞) ≤ ∞ := by exact_mod_cast le_top
   rcases isEmpty_or_nonempty Sc with hSc | ⟨⟨v₀⟩⟩
-  · -- the empty cover
+  ·
     have hS : IsEmpty S := ⟨fun s => isEmptyElim (Classical.choose (hπs s))⟩
     have hŜ : IsEmbeddedSlice I d (∅ : Set M) := fun x hx => absurd hx (notMem_empty x)
     refine ⟨∅, hŜ, isCompact_empty, empty_subset _, ?_⟩
@@ -215,7 +175,6 @@ theorem exists_smooth_hypersurface_one_sided [T2Space Sc] {d : ℕ}
               contMDiff_invFun := fun s => isEmptyElim s }, fun v => isEmptyElim v,
       fun v => isEmptyElim v, fun v => isEmptyElim v, fun v => isEmptyElim v,
       fun v => isEmptyElim v, fun x => isEmptyElim x⟩
-  -- the lifted manifold `W = Sc × (-ε, ε)`
   let W : Opens (Sc × ℝ) := ⟨univ ×ˢ Ioo (-ε) ε, isOpen_univ.prod isOpen_Ioo⟩
   have hF : IsLocalDiffeomorphOn (IS.prod 𝓘(ℝ, ℝ)) I n Φ W := hloc
   let _ : ChartedSpace H W := liftedChartedSpace hF
@@ -227,7 +186,6 @@ theorem exists_smooth_hypersurface_one_sided [T2Space Sc] {d : ℕ}
     liftedTube_apply hF p₀ (hWmem v t ht)
   have hnegmem : ∀ t ∈ Ioo (-ε) ε, -t ∈ Ioo (-ε) ε := fun t ht =>
     ⟨by linarith [ht.2], by linarith [ht.1]⟩
-  -- the deck transformation
   let τ : W → W := fun w => ⟨(σ w.1.1, -w.1.2), hWmem _ _ (hnegmem _ w.2.2)⟩
   have hτc : Continuous τ :=
     ((hσ.comp (continuous_fst.comp continuous_subtype_val)).prodMk
@@ -244,7 +202,6 @@ theorem exists_smooth_hypersurface_one_sided [T2Space Sc] {d : ℕ}
   have hhε : ∀ v, h v ∈ Ioo (-ε) ε := fun v =>
     ⟨by linarith [(abs_lt.mp (hhδ v)).1], by linarith [(abs_lt.mp (hhδ v)).2]⟩
   have hΨh : ∀ v, ((Ψ (v, h v) : W) : Sc × ℝ) = (v, h v) := fun v => hΨval v (h v) (hhε v)
-  -- the hypersurface in `M`
   set Ŝ : Set M := range (fun v => Φ (v, h v)) with hŜdef
   have hkey : ∀ w : W, Φ w.1 ∈ Ŝ ↔ w ∈ Z := by
     intro w
@@ -305,7 +262,6 @@ theorem exists_smooth_hypersurface_one_sided [T2Space Sc] {d : ℕ}
   · rintro _ ⟨v, rfl⟩
     exact ⟨(v, h v), ⟨mem_univ _, abs_lt.mp (hhδ v)⟩, rfl⟩
   intro _
-  -- the normal projection and its inverse
   have hxŜ : ∀ x : Ŝ, ∃ v, Φ (v, h v) = x.1 := fun x => x.2
   let vx : Ŝ → Sc := fun x => Classical.choose (hxŜ x)
   have hvx : ∀ x : Ŝ, Φ (vx x, h (vx x)) = x.1 := fun x => Classical.choose_spec (hxŜ x)

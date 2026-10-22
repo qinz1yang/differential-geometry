@@ -6,7 +6,7 @@ noncomputable section
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -62,12 +62,11 @@ theorem activeStage_before_next (t : Icc (0 : ℝ) H.horizon)
   change (H.activeStage t).val + 1 ≤ (H.activeStage t).val at hle
   omega
 
-
 abbrev stageAt (t : Icc (0 : ℝ) H.horizon) : OrientedThreeStage.{u} :=
   H.stage (H.activeStage t)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 open scoped Manifold ContDiff
 variable {P : OrientedThreeStage} {g : ℝ → P.Metric} {J K : Set ℝ}
@@ -89,7 +88,6 @@ def IncomingSlab.closedPrefix {a s : ℝ} (G : P.IncomingSlab a s)
     (fun _ ht => ⟨ht.1, ht.2.trans hbs⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans_lt hbs⟩)
 
-
 def ClosedSlab.closedPrefix {a b : ℝ} (G : P.ClosedSlab a b)
     (c : ℝ) (hac : a < c) (hcb : c ≤ b) : P.ClosedSlab a c where
   lt := hac
@@ -99,12 +97,11 @@ def ClosedSlab.closedPrefix {a b : ℝ} (G : P.ClosedSlab a b)
     (fun _ ht => ⟨ht.1, ht.2.trans_le hcb⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans hcb⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
-
 
 def stageTime (j : Fin (H.eventCount + 1)) : Icc (0 : ℝ) H.horizon :=
   ⟨H.time j, H.time_nonneg j, H.time_le_horizon_at j⟩
@@ -188,7 +185,6 @@ private theorem closedPrefixOnStage_initial (t : Icc (0 : ℝ) H.horizon)
     change (H.event i).incoming.flow.base.metric (H.time i.castSucc) = H.initialMetric i.castSucc
     exact H.event_initial i
 
-
 def closedPrefixAt (t : Icc (0 : ℝ) H.horizon) (h : H.time (H.activeStage t) < t.1) :
     (H.stage (H.activeStage t)).ClosedSlab (H.time (H.activeStage t)) t.1 :=
   H.closedPrefixOnStage t (H.activeStage t) h (fun i hi => by
@@ -200,7 +196,6 @@ def closedPrefixAt (t : Icc (0 : ℝ) H.horizon) (h : H.time (H.activeStage t) <
       have hv := congrArg Fin.val hi
       exact congrArg (· + 1) hv
     simpa only [he] using hn)
-
 
 theorem closedPrefixAt_initial (t : Icc (0 : ℝ) H.horizon)
     (h : H.time (H.activeStage t) < t.1) :
@@ -256,8 +251,8 @@ def restrict (t : Icc (0 : ℝ) H.horizon) : ObservedHistory.{u} := by
 @[simp] theorem restrict_eventCount (t : Icc (0 : ℝ) H.horizon) :
     (H.restrict t).eventCount = (H.activeStage t).val := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -284,7 +279,6 @@ theorem event_reached_iff (t : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount) :
     change i.val + 1 ≤ (H.activeStage t).val
     omega
 
-
 def eventTimes : Set ℝ := Set.range (fun i : Fin H.eventCount => H.time i.succ)
 
 theorem restrict_eventTimes (t : Icc (0 : ℝ) H.horizon) :
@@ -301,9 +295,9 @@ theorem restrict_eventTimes (t : Icc (0 : ℝ) H.horizon) :
   · rintro ⟨⟨i, rfl⟩, ht⟩
     exact ⟨⟨i.val, (H.event_reached_iff t i).mp ht.2⟩, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
@@ -317,4 +311,4 @@ def restrict (A : InitialIdentification P g H) (t : Icc (0 : ℝ) H.horizon) :
 @[simp] theorem restrict_map (A : InitialIdentification P g H) (t : Icc (0 : ℝ) H.horizon) :
     (A.restrict t).map = A.map := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification

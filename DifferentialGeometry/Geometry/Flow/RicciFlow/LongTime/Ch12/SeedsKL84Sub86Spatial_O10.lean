@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Volum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Metric.Completeness
 
-/-!
-# CH12-O10, Group S: the spatial step of KL Sublemma 86.3
-
-If every point of scalar curvature above a threshold `Λ` has a canonical neighbourhood witness
-(as `AnalyticSurgeryProfile.canonical` provides above `neckRadius(t)⁻²`), and every ball
-`B(z, b)` with `z ∈ B(x0, r0)`, `b ≤ r0` is `(1 - ε)`-Euclidean (`ε ≤ 3/4`; this is the output
-shape of KL83.1 / `almost_euclidean_subball_O4`), then `R ≤ max Λ (A r0⁻²)` on `B(x0, 3r0/4)` (KL's radius),
-with `A` depending only on the canonical-neighbourhood constants.  Proof: at a point with larger
-curvature the witness gives (Group V, `canonical_volume_deficit_O10`) a ball of radius
-`< r0/16` within distance `< r0/16` whose volume is `< ρ³ ≤ (1 - ε) ω₃ ρ³`.
-
-`slice_scalar_le_of_almost_euclidean_O10` is the profile form on the post-surgery slice at time
-`t` with `r0 ≤ neckRadius t`: `R ≤ A r0⁻²` on `B(x0, 3r0/4)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,18 +9,16 @@ noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **S.** Spatial Sublemma 86.3: canonical neighbourhoods above `Λ` and `(1-ε)`-Euclidean balls
-at scales `≤ r0` force `R ≤ max Λ (A / r0²)` on `B(x0, 3r0/4)`. -/
 theorem scalar_le_of_almost_euclidean_O10 (C1 C2 : ℝ) :
     ∃ A : ℝ, 1 ≤ A ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -59,7 +42,6 @@ theorem scalar_le_of_almost_euclidean_O10 (C1 C2 : ℝ) :
   obtain ⟨z, ρ, hdz, hρ0, hρ, hvol⟩ := hV g hg heps W hW
   have hRy : 0 < metricScalarAt g y := W.Q_pos
   have hsR : 0 < Real.sqrt (metricScalarAt g y) := Real.sqrt_pos.mpr hRy
-  -- `L / √R(y) < r0 / 16`
   have h8 : 16 * L / r0 < Real.sqrt (metricScalarAt g y) := by
     apply Real.lt_sqrt_of_sq_lt
     rw [div_pow]
@@ -95,24 +77,23 @@ theorem scalar_le_of_almost_euclidean_O10 (C1 C2 : ℝ) :
     nlinarith
   exact absurd (hle.trans hE) (not_le.mpr hvol)
 
-/-- Profile form on the post-surgery slice at time `t`, for `r0 ≤ neckRadius t`. -/
 theorem slice_scalar_le_of_almost_euclidean_O10 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ t : ℝ, 0 ≤ t →
-      ∀ (x0 : (GC.LongTime.postStage F.observation t).Carrier) {r0 : ℝ}, 0 < r0 →
+      ∀ (x0 : (DifferentialGeometry.RicciFlow.LongTime.postStage F.observation t).Carrier) {r0 : ℝ}, 0 < r0 →
         r0 ≤ Hp.parameters.neckRadius t → ∀ {ε : ℝ}, ε ≤ 3 / 4 →
-        (∀ z ∈ riemannianBallOf (GC.LongTime.postMetric F.observation t) x0 r0, ∀ b : ℝ,
+        (∀ z ∈ riemannianBallOf (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) x0 r0, ∀ b : ℝ,
           0 < b → b ≤ r0 →
           ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤
-            ballVolume (GC.LongTime.postMetric F.observation t) z b) →
-        ∀ y ∈ riemannianBallOf (GC.LongTime.postMetric F.observation t) x0 (3 * r0 / 4),
-          metricScalarAt (GC.LongTime.postMetric F.observation t) y ≤ A / r0 ^ 2 := by
+            ballVolume (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) z b) →
+        ∀ y ∈ riemannianBallOf (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) x0 (3 * r0 / 4),
+          metricScalarAt (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) y ≤ A / r0 ^ 2 := by
   obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean_O10.{u} Hp.C1 Hp.C2
   refine ⟨A, hA, ?_⟩
   intro t ht x0 r0 hr0 hrad ε hε hEuc y hy
-  have hg : RiemannianMetricComplete (I := I3) (GC.LongTime.postMetric F.observation t) :=
+  have hg : RiemannianMetricComplete (I := I3) (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) :=
     RiemannianMetricComplete.of_compact _
-  have h := hS (GC.LongTime.postMetric F.observation t) hg Hp.epsilon_small
+  have h := hS (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) hg Hp.epsilon_small
     ((Hp.parameters.neckRadius t ^ 2)⁻¹) (fun x hx => Hp.canonical t ht x hx) hε x0 hr0 hEuc y hy
   refine h.trans (max_le ?_ le_rfl)
   have hsq : r0 ^ 2 ≤ Hp.parameters.neckRadius t ^ 2 := pow_le_pow_left₀ hr0.le hrad 2
@@ -120,4 +101,4 @@ theorem slice_scalar_le_of_almost_euclidean_O10 {P : OrientedThreeStage.{u}} {g 
     _ = 1 / r0 ^ 2 := by rw [one_div]
     _ ≤ A / r0 ^ 2 := div_le_div_of_nonneg_right hA (by positivity)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

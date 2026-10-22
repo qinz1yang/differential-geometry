@@ -1,23 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugZeroImage
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugTwoComponentsTopology
-
-/-!
-The actual strict sides of the fixed fibre plug are open and exhaust the
-complement of its original middle sphere.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugTwoComponentsTopology
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 theorem fibrePlug_tube_phase_sign {e : ℤ} (he : e = 1 ∨ e = -1)
     (side t : Bool) (s : ℝ) (hs : 0 < sgnR t * s) :
@@ -49,9 +43,9 @@ theorem fibrePlug_tube_band {M : Type*} [TopologicalSpace M]
     C.tubeMap (p, s) = C.hostMap (bandModel C.e₀ C.e₁ C.d C.host (p, s)) := by
   simp only [SplitCharts.tubeMap, not_lt_of_ge hp.le, hp, ite_false, ite_true]
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 variable {j : Fin E.toTorus.pairing.count} {b : Bool}
@@ -368,12 +362,12 @@ theorem fibrePlug_external_connectedComponent (hc : E.toTorus.components.count =
   E.fibrePlug_sphere_connectedComponentIn h hlin hn hc t _
     (E.fibrePlug_external_mem_side h hc hn hlin t τ)
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_separating_fibrePlug :
-    ∃ (W : CompactCarrier.{u}) (E : GC.Seifert.ElementaryPresentation W)
+    ∃ (W : CompactCarrier.{u}) (E : DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation W)
       (j : Fin E.toTorus.pairing.count), W.kind = .withBoundary ∧
       E.toTorus.externalCount = 2 ∧
       ∃ (hc : E.toTorus.components.count = 2) (hn : E.toTorus.pairing.count = 1)
@@ -384,7 +378,7 @@ theorem exists_separating_fibrePlug :
         (∀ z s, d (z, s) = E.boundedSplitTubeMap h hlin (z.down, s)) ∧
         ∃ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ 1 ∧
           (∀ r, Disjoint d.target
-            (GC.Seifert.shrinkHalfCollar hρ (E.toTorus.external.collar r)).target) ∧
+            (DifferentialGeometry.Topology.ThreeManifold.Seifert.shrinkHalfCollar hρ (E.toTorus.external.collar r)).target) ∧
           Nat.card (ConnectedComponents ↥((range (fun z : ClosureSphere.{u} => d (z, 0)))ᶜ)) = 2 ∧
           ∀ t τ, connectedComponentIn (range (fun z : ClosureSphere.{u} => d (z, 0)))ᶜ
             (E.toTorus.external.collar (E.fibrePlugSideExternalEquiv h hc hn t) (τ, halfZero)) =
@@ -408,4 +402,4 @@ theorem exists_separating_fibrePlug :
     rw [hz]
     exact E.fibrePlug_external_connectedComponent h hlin hn hc t τ
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

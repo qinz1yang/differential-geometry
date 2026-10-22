@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-
-
 import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations

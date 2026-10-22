@@ -6,7 +6,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -115,4 +115,4 @@ theorem loopFamilyVelocityExtension_of_compactSupportFlow
   · intro t _ z
     exact ((Diffeomorph.isMIntegralCurve_compactSupportFlow v hv hsupp (γ₀ z)) t).hasMFDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

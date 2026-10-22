@@ -5,9 +5,9 @@ import Mathlib.Order.Filter.AtTopBot.Finite
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 structure RegularSlice {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -47,7 +47,7 @@ def hasArbitrarilyLateNonemptySlices {P : OrientedThreeStage.{u}} {g : P.Metric}
 theorem exists_regular_slice_after {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (B : ℝ) :
     ∃ s : RegularSlice T, B < s.time := by
-  obtain ⟨t, ht, hBt, hreg, hpre, _⟩ := GC.Surgery.late_prefix_with_initial T B
+  obtain ⟨t, ht, hBt, hreg, hpre, _⟩ := DifferentialGeometry.RicciFlow.Surgery.late_prefix_with_initial T B
   exact ⟨⟨t, ht, hreg, hpre⟩, hBt⟩
 
 theorem empty_slice_or_arbitrarily_late {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -91,16 +91,16 @@ theorem exists_common_late_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
 theorem geometrizes_of_late_slice_supply
     (M : ConnectedClosedOrientedManifold.{u} 3)
     {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
-    (F : GC.Interface.RawSurgery
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (supply : ∃ B : ℝ, ∀ s : RegularSlice F.observation,
       B < s.time → Nonempty s.stage.Carrier →
-        GC.Endpoint.ComponentsGeometrize s.stage.toClosedOrientedManifold) :
-    GC.Endpoint.Geometrizes M := by
-  apply GC.Endpoint.geometrizes_of_raw_late M F
+        DifferentialGeometry.Topology.ThreeManifold.ComponentsGeometrize s.stage.toClosedOrientedManifold) :
+    DifferentialGeometry.Topology.ThreeManifold.Geometrizes M := by
+  apply DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_raw_late M F
   obtain ⟨B, hB⟩ := supply
   refine ⟨B, ?_⟩
   intro t ht hBt hreg hpre hne
   exact hB ⟨t, ht, hreg, hpre⟩ hBt hne
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

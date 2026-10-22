@@ -4,39 +4,27 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedReco
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedRecordScaleCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6MovingSpatialGradientCXSP
 
-/-!
-# CX-SPINE: the time core supplies the analytic inputs of seed first-exit
-
-The time-core constants are independent of the prepared chain's constants.
-Actual chain records pay the event geometry and Hamilton--Ivey region. The
-same seed-window time core pays both moving-center Good and the spatial
-witnesses for the pair-ball gradient. The second trace and numerical window
-budgets remain explicit inputs; existence of that trace is not asserted here.
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- TimeCore 支付 moving first-exit 的 analytic 输入；
-其常数独立于实际生产 surgery records 的 fine chain 参数。 -/
 theorem exists_prepared_firstExit_of_timeCore_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -151,4 +139,4 @@ theorem exists_prepared_firstExit_of_timeCore_CXSP
   · intro _v _hav _hvt _hstay w _haw _hwt _hvw _hwtlt _hage z _hz
     exact hHI F n (records n) w z
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

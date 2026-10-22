@@ -3,25 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedSecond
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 history 的 pointed mapped center 实际生产 secondary jets
-
-草稿，仅 chat workspace，未编译。H0/L0 由实际 producer 选择，保留 L0。
-theta/K0/J 先于极限点；固定 z 后才取 L=chi*Rlimit(z) 及其晚时阈值。
-primary scale 为 Qbase=(chi*H0)/r²；scalar 精度 1/chi 给 auxiliary 宽度 1。
-空间余量与 seed volume 使用同一 Afac。原 history 包括 birth/horizon；
-只有 nr(t)≤r，没有 ratio 上界，也没有 Good、trace 或目标导数输入。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -29,13 +19,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 固定高 level 的 limit 点产生原 history 的 traced region 与 normalized jets。 -/
 theorem exists_prepared_time_mapped_jets_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -135,6 +124,6 @@ theorem exists_prepared_time_mapped_jets_CXSP
     (htime (f n)) (hsmall (f n)) (hvol (f n)) (hguard (f n))
     (Phi.map n z) (dAnchor + rho / Real.sqrt (χ * H0)) hdCenter hfit hdn hbn.1 hbn.2
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

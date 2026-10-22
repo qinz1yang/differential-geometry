@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorLocal
 
-/-!
-# S3-SLICE: the relative interior of a totally convex set (lane CMS3-SLICE, group G3)
-
-For a complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`) and a nonempty totally convex `C`:
-
-* `IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder` (relative open-core
-  propagation): a geodesic arc of `C` that meets the relative interior at one time lies in it at all
-  interior times. Short steps by the relative radial cone, always at the midpoint, and connectedness of
-  `(a, b)`; the relative interior is `C ∩ O` with `O` open (the CMS-B R1(i) proof with `int C` replaced
-  by `relint C`).
-* `subset_closure_maxSliceLocusOfOrder` (density): every point of `C` is the limit of a segment of `C`
-  ending at a fixed relative interior point; only that endpoint needs local structure (risk R1).
-* `maxSliceLocusOfOrder_eq_interior`: in full relative dimension the relative interior is `interior C`.
-* `maxSliceLocusOfOrder_spec` (frozen interface S3-SLICE): all eight clauses. The frozen hypothesis
-  `hCcl : IsClosed C` is not used by any clause and is dropped (linter-forced strengthening); the
-  verbatim frozen statement is checked as an `example` in `RelativeInteriorApplications.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,15 +20,11 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- A convex combination towards the midpoint stays in the open interval. -/
 theorem add_mul_midpoint_sub_mem_Ioo {a b s θ : ℝ} (hab : a < b) (hs : s ∈ Icc a b)
     (hθ : θ ∈ Ioc (0 : ℝ) 1) : s + θ * ((a + b) / 2 - s) ∈ Ioo a b := by
   obtain ⟨hθ0, hθ1⟩ := hθ
   constructor <;> nlinarith [hs.1, hs.2]
 
-/-- **Relative open-core propagation.** If `γ = π ∘ φ_·(p)` maps `[a, b]` into the totally convex `C`
-and `γ s` lies in the relative interior for one `s ∈ [a, b]`, then `γ t` lies in it for every
-`t ∈ (a, b)`. -/
 theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -76,7 +54,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder
         nlinarith
   obtain ⟨ρ, hρ, hcone⟩ := exists_expMap_smul_mem_maxSliceLocusOfOrder g hr hnorm
     (isCompact_Icc.image hγc : IsCompact (γ '' Icc a b))
-  -- the short step
   have hstep : ∀ s₁ ∈ Icc a b, ∀ s₂ ∈ Icc a b, σ * |s₁ - s₂| < ρ → γ s₁ ∈ Z →
       ∀ c ∈ Ioc (0 : ℝ) 1, γ (s₂ + c * (s₁ - s₂)) ∈ Z := by
     intro s₁ hs₁ s₂ hs₂ hlt hint c hc
@@ -105,7 +82,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder
     exact h
   intro t ht
   have hab : a < b := ht.1.trans ht.2
-  -- connectedness of `(a, b)`
   set u : Set ℝ := γ ⁻¹' O with hu
   set v : Set ℝ := {t | ∃ δ > 0, ∀ z ∈ Ioo a b, |z - t| < δ → γ z ∉ Z} with hv
   have huo : IsOpen u := hO.preimage hγc
@@ -148,7 +124,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder
       rw [← hCO]
       exact ⟨hmaps x (Ioo_subset_Icc_self hx), hxu⟩
     exact hkey x hx (by rw [sub_self, abs_zero]; exact hδ) hxZ
-  -- a point of `(a, b)` in `u`
   have hne : (Ioo a b ∩ u).Nonempty := by
     set m : ℝ := (a + b) / 2 with hm
     set c : ℝ := min 1 (ρ / ((σ + 1) * (|m - s| + 1))) with hc
@@ -181,7 +156,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder
       exact ⟨hmaps x (Ioo_subset_Icc_self hx), hxu⟩
     exact hkey x hx (by rw [sub_self, abs_zero]; exact hδ) hxZ
 
-/-- **Density of the relative interior.** -/
 theorem subset_closure_maxSliceLocusOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -194,7 +168,7 @@ theorem subset_closure_maxSliceLocusOfOrder
   have hzC : z ∈ C := maxSliceLocusOfOrder_subset hzZ
   intro x hx
   rcases eq_or_ne (Module.finrank ℝ E) 0 with hE | hE
-  · -- in dimension `0` every point of `C` is a top slice
+  ·
     apply subset_closure
     refine subset_maxSliceLocusOfOrder (singleton_subset_iff.2 hx) ?_ rfl
     have h0 : maxSliceDimOfOrder I (r : ℕ∞ω) C = 0 :=
@@ -229,7 +203,6 @@ theorem subset_closure_maxSliceLocusOfOrder
   filter_upwards [Ioo_mem_nhdsGT hℓ0] with t ht
   exact hprop t ht
 
-/-- In full relative dimension the relative interior is the interior. -/
 theorem maxSliceLocusOfOrder_eq_interior
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -245,11 +218,6 @@ theorem maxSliceLocusOfOrder_eq_interior
     rw [hd]
     exact IsEmbeddedSliceOfOrder.of_isOpen isOpen_interior
 
-/-- **S3-SLICE** (frozen interface `maxSliceLocusOfOrder_spec`, `2 ≤ r`), without the unused
-hypothesis `IsClosed C`. For a nonempty totally convex `C`, its relative interior
-`Z = maxSliceLocusOfOrder I r C` is a nonempty totally geodesic `C^r` slice of dimension
-`d = maxSliceDimOfOrder I r C ≤ dim`, dense in `C` and relatively open, with relative open-core
-propagation along geodesic arcs of `C`; for `d = dim` it is `interior C`. -/
 theorem maxSliceLocusOfOrder_spec
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

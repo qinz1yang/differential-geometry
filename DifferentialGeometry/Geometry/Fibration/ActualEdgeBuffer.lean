@@ -5,32 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 
-/-!
-# EDP03: the smooth original buffer of an actual edge chart (the clauses free of the final map)
-
-Blueprint `master207B.tex`, EDP03 (`lem:fibration-edge-original-buffer-and-height`, B:6837–6866),
-for `i ∈ I_e` with `U_i = B(p_i, 100ΔR_i)` and
-`Y_i = {p ∈ U_i : |η_i(p)| < 5Δ, t(p) < 5Δ}`, `H₀ = Δψ(t/Δ)` (LFR27's profile `ψ`):
-"`η_i, H₀, g_i, T` are smooth on `Y_i`. There is a compact subset `Q_i ⋐ Y_i` containing
-`{p ∈ U_i : |η_i| ≤ 4.1Δ, t ≤ 4.1Δ}` (EBuf) in its interior. All of `Y_i` lies in
-`B(p_i, 8ΔR_i)`. ... `‖Dη_i‖ > .99` ..."
-
-Bound here on the actual edge charts of `L : LocalChartFamilyE` (the chart's recorded coarse-border
-composite `Q_j = Qn`, the ONE shared smoothing `F`, `t = F/ρ`), with the original LFR28 bounds
-`λ = 100ΔΛ, μ, τ ≤ 10⁻⁸` and, for the derivative, `σ ≤ 1/1000`, `b · 1000Δ ≤ 1`:
-
-* `coarseBorder_slab_dist_le_KC`: (EDist) for the coarse-border chart, any `a ≤ 5`.
-* `LocalChartFamilyE.edge_enclosure_KC`: `|η_j| ≤ aΔ`, `t ≤ aΔ` on `U_j` give `d(p, j) < 8Δρ(j)`,
-  and `< 6Δρ(j)` for `a ≤ 4.2`.
-* `edp03_buffer`: `Y_j ⊆ B(j, 8Δρ(j))`; `η_j` and `H₀` smooth on `Y_j`; at every point of `Y_j` a
-  vector of `g`-length `ρ(j)` (unit for `ρ(j)⁻²g`) on which `dη_j > .99`; the compact
-  `Q_j = {d(·, j) ≤ 7Δρ(j), |η_j| ≤ 4.2Δ, t ≤ 4.2Δ} ⊆ Y_j` with (EBuf) in its interior.
-
-NOT here (they concern GAF's final map `E`, EDP01's `s`, or the LFR35/LFR36 binding): smoothness of
-`g_i = u_i(E)/R_i` and `T = A/s`, (ETan) `|g_i − η_i| < 5c₃/4`, `‖Dg_i − Dη_i‖ < c₃`, (EH),
-`T < .31Δ` on `t < .3Δ`, the collar least singular value `> .9`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +12,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,8 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **(EDist)** for a coarse-border chart: a point of `B(p, 100Δ)` with `|f| ≤ aΔ`, `F/ρ ≤ aΔ`
-(`a ≤ 5`) lies within `Δ(√((a+μ)² + (a(1+λ)+μ+2τ)²) + τ)` of `p`. -/
 theorem coarseBorder_slab_dist_le_KC {Y : Type*} [MetricSpace Y] {Q : Y → WithLp 2 (ℝ × ℝ)}
     {p : Y} {A : Set Y} {f F ρ : Y → ℝ} {Δ τ μ lam a : ℝ} (hΔ : 0 < Δ) (ha0 : 0 ≤ a)
     (ha : a ≤ 5) (hμ : μ ≤ 1 / 10 ^ 8) (hlam : lam ≤ 1 / 10 ^ 8) (hQp : Q p = 0)
@@ -152,8 +124,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-/-- **(EDist) on an actual edge chart**: on `U_j = B(j, 100Δρ(j))`, `|η_j| ≤ aΔ` and `t ≤ aΔ`
-(`a ≤ 5`) give `d(p, j) < 8Δρ(j)`, and `< 6Δρ(j)` when `a ≤ 4.2`. -/
 theorem LocalChartFamilyE.edge_enclosure_KC
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
@@ -178,7 +148,6 @@ theorem LocalChartFamilyE.edge_enclosure_KC
       exact hlam
     · rw [hlamdef, Real.toNNReal_of_nonpos h]
       norm_num
-  -- the scale on `U_j`, normalized at `j`
   have hρx : ρ x / ρ j ≤ 1 + lam := by
     have h1 := hlip.dist_le_mul x j
     rw [Real.dist_eq] at h1
@@ -254,8 +223,6 @@ theorem LocalChartFamilyE.edge_enclosure_KC
     change @dist X mX.toDist x j < 6 * Δ * ρ j
     nlinarith
 
-/-- **EDP03, the clauses free of the final map**, on the actual edge chart at `j`: see the module
-docstring. -/
 theorem edp03_buffer
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
@@ -294,11 +261,10 @@ theorem edp03_buffer
       (hx : x ∈ ball j (100 * Δ * ρ j)) (hfx : |L.edge.coord j x| ≤ a * Δ)
       (htx : L.edge.smoothing x / ρ x ≤ a * Δ) =>
     L.edge_enclosure_KC hΔ0 hμ hτ hlam hj ha0 ha hx hfx htx
-  -- (1) the enclosure of `Y`
   have hY8 : Y ⊆ ball j (8 * Δ * ρ j) := fun p hp =>
     (hencl (by norm_num) le_rfl hp.1 hp.2.1.le hp.2.2.le).1
   refine ⟨hY8, (L.edge.contMDiffOn_coord hj).mono fun p hp => hp.1, ?_, ?_, ?_⟩
-  · -- (2) `H₀ = Δψ(t/Δ)` is smooth on `Y`
+  ·
     intro p hp
     refine ContMDiffAt.contMDiffWithinAt ?_
     rcases lt_or_ge (L.edge.smoothing p / ρ p) Δ with hlow | hhigh
@@ -316,7 +282,7 @@ theorem edp03_buffer
       rw [hH]
       exact contMDiffAt_const.mul
         (contDiff_edgeSublevelProfile.comp_contMDiffAt (ht.div_const Δ))
-  · -- (3) `dη_j > .99` on a unit vector of `ρ(j)⁻²g`
+  ·
     intro p hp
     have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hrj hp.1
     have hcen := L.edge.chart_center j hj
@@ -362,7 +328,7 @@ theorem edp03_buffer
     · refine lt_of_le_of_lt ?_ hlt
       rw [le_sub_iff_add_le, le_div_iff₀ (by positivity)]
       nlinarith
-  · -- (4) the compact buffer `Q_j`
+  ·
     let Qb : Set X := {p | dist p j ≤ 7 * Δ * ρ j ∧ |L.edge.coord j p| ≤ 21 / 5 * Δ ∧
       L.edge.smoothing p / ρ p ≤ 21 / 5 * Δ}
     have hQc : IsClosed Qb :=

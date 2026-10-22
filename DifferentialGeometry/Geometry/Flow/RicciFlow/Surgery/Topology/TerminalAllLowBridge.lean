@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -41,7 +41,6 @@ theorem TerminalLimitMetric.exists_connected_compact_neighborhood_scalar_subleve
     dsimp [A']
     exact (le_add_of_nonneg_right (by norm_num)).trans
       ((le_max_right _ _).trans (le_max_right _ _)))
-
 
 theorem TerminalLimitMetric.exists_connected_compact_region_covering_scalar_sublevel_of_compact_connected_neighborhood
     (L : G.TerminalLimitMetric) :
@@ -107,4 +106,4 @@ theorem TerminalLimitMetric.exists_connected_compact_region_covering_scalar_subl
     hcompact, hconn, hinteriorconn, hregular, hyint, hlowA, hUclosureInterior,
     hcomponent, hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

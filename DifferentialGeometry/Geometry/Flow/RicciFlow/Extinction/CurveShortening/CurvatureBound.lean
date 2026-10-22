@@ -8,7 +8,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -115,10 +115,9 @@ theorem exists_uniform_curvatureSq_bound_on_solution_interval
   exact hbound lambda hlambda c J hdiff hc hlen₀ htotal₀ s u r hs.1 hsu hub hinterval
     hr hrr₀ hlen htime hsmall x
 
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -166,4 +165,4 @@ theorem rfs_csf_curvature_bound
     s hs r hr hrr₀ hlen' hsmall' x u hu hsu htime
   rwa [c.toProductCurve_curvatureSq] at hh
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

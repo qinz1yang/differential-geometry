@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphData
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 
-/-!
-# TCP05 at one circle reference: the model graph from TCP03/TCP04's coisometries
-
-Blueprint `master207B.tex`, TCP05 (B:5537–5598). At a circle centre `i` of `LocalChartPacketsR`,
-given TCP03's coisometries for the listed circle / slim / edge / zero charts (their (TC) clauses on
-`D_i`) and TCP04's conclusion at `i`, the model graph `Φ_i = tcpModelGraph …` built from them is
-smooth, has own block `(a, 1)`, `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C`, and satisfies (TG) at accuracy `e` on
-`{|η_i| ≤ 8} ∩ B(i, 200R_i)` once `θ ≤ e/(100C²)` and `1000CΔΛ < e` (`C = tcpGraphConst`).
-
-* `slim_conv_KA7`, `deriv_conv_KA7`, `zero_conv_KA7`, `edge_conv_KA7`, `edge_deriv_conv_KA7`:
-  TCP03's `ℝ¹` (TC) clauses in the scalar form of the model rows.
-* `tcp05_budget_lt_KA7`: `√c b < e` for `c ≤ N + 3`, `b = tcpTagBudget θ Δ Λ`.
-* `tcp05_centre_KA7`: the conclusion of TCP05 at `i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -37,14 +22,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA7C : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
 section Conversions
 
-/-- TCP03's slim (TC) value clause in scalar form. -/
 theorem slim_conv_KA7 {s c r ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)
     (h : ‖s • EuclideanSpace.single (0 : Fin 1) c - A v -
       s • EuclideanSpace.single (0 : Fin 1) r‖ ≤ ε) :
@@ -52,14 +34,12 @@ theorem slim_conv_KA7 {s c r ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)
   rw [norm_smul_single_sub_KA7] at h
   exact h
 
-/-- TCP03's (TC) derivative clause in scalar form. -/
 theorem deriv_conv_KA7 {s d ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (u : ℝ²)
     (h : ‖s • EuclideanSpace.single (0 : Fin 1) d - A u‖ ≤ ε) :
     |s * d - (EuclideanSpace.proj (0 : Fin 1)).comp A u| ≤ ε := by
   rw [norm_smul_single_sub'_KA7] at h
   exact h
 
-/-- TCP03's zero (TC) value clause in scalar form. -/
 theorem zero_conv_KA7 {s r ri ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)
     (h : ‖EuclideanSpace.single (0 : Fin 1) (s * (r - ri)) - A v‖ ≤ ε) :
     |s * r - (EuclideanSpace.proj (0 : Fin 1)).comp A v - s * ri| ≤ ε := by
@@ -70,7 +50,6 @@ theorem zero_conv_KA7 {s r ri ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)
   rw [he]
   exact h
 
-/-- TCP03's edge (TC) value clause in the network's input form (`÷ s ≥ 1/2`). -/
 theorem edge_conv_KA7 {s c r ε : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)
     (h : ‖s • EuclideanSpace.single (0 : Fin 1) c - A v -
       s • EuclideanSpace.single (0 : Fin 1) r‖ ≤ ε) :
@@ -90,7 +69,6 @@ theorem edge_conv_KA7 {s c r ε : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[ℝ] �
   calc s⁻¹ * |s * c - A v 0 - s * r| ≤ 2 * ε :=
         mul_le_mul h2 h (abs_nonneg _) (by norm_num)
 
-/-- TCP03's edge (TC) derivative clause in the network's input form (`÷ s ≥ 1/2`). -/
 theorem edge_deriv_conv_KA7 {s d ε : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[ℝ] ℝ¹) (u : ℝ²)
     (h : ‖s • EuclideanSpace.single (0 : Fin 1) d - A u‖ ≤ ε) :
     |d - (s⁻¹ • (EuclideanSpace.proj (0 : Fin 1)).comp A) u| ≤ 2 * ε := by
@@ -106,7 +84,6 @@ theorem edge_deriv_conv_KA7 {s d ε : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[�
     linarith
   calc s⁻¹ * |s * d - A u 0| ≤ 2 * ε := mul_le_mul h2 h (abs_nonneg _) (by norm_num)
 
-/-- The edge row `s⁻¹ e₀∘A` has norm at most two (`s ≥ 1/2`, `‖A‖ ≤ 1`). -/
 theorem norm_edge_row_le_KA7 {s : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[ℝ] ℝ¹) (hA : ‖A‖ ≤ 1) :
     ‖s⁻¹ • (EuclideanSpace.proj (0 : Fin 1)).comp A‖ ≤ 2 := by
   have hs0 : 0 < s := by linarith
@@ -121,8 +98,6 @@ end Conversions
 
 section Budget
 
-/-- **TCP05's final budget**: for `c ≤ N + 3`, `θ ≤ e/(100C²)` and `1000CΔΛ < e`,
-`√c · tcpTagBudget θ Δ Λ < e` (`C = tcpGraphConst = (N + 3) C_B`). -/
 theorem tcp05_budget_lt_KA7 {eg θ Δ Λ c : ℝ} (heg : 0 < eg) (hθ0 : 0 ≤ θ)
     (hθ : θ ≤ eg / (100 * tcpGraphConst ^ 2)) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΔΛ : 1000 * tcpGraphConst * Δ * Λ < eg) (hc0 : 0 ≤ c) (hc : c ≤ fc07ActiveBound + 3) :
@@ -208,30 +183,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNR_TCP05_KA7
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedNR_TCP05_KA7
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCR_TCP05_KA7
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
-/-- **TCP05 at one circle reference `i`** (on `LocalChartPacketsR`): from TCP03's (TC) clauses
-for the listed circle / slim / edge / zero charts (one coisometry each, accuracy `θ/2`) and
-TCP04's conclusion at `i`, with FC07's ranges, `θ ≤ e/(100C²)` and `1000CΔΛ < e`, there is a
-smooth `Φ_i : ℝ² → H` with own block `(a, 1)`, `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C` and (TG) on
-`{|η_i| ≤ 8} ∩ B(i, 200R_i)`: `‖R⁻¹F − Φ_iη_i‖ < e`, `‖R⁻¹dF(w) − DΦ_i dη_i(w)‖ ≤ e|w|`. -/
 theorem tcp05_centre_KA7
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -425,7 +392,7 @@ theorem tcp05_centre_KA7
       refine ⟨hpt.1.trans_lt hlt, fun w => (hpt.2 w).trans ?_⟩
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right hlt.le (Real.sqrt_nonneg _)
-    · -- listed circle blocks
+    ·
       have hm := hClist j hji hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       obtain ⟨hco, hTC⟩ := hAcf j.1 hj hm
@@ -433,7 +400,7 @@ theorem tcp05_centre_KA7
       exact ⟨hsub2 (hsub1 hx), hratio,
         DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco, (hTC x hx).1,
         (hTC x hx).2⟩
-    · -- listed slim blocks
+    ·
       have hm := (mem_tcpListedTags_KA7 (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       obtain ⟨hco, hTC⟩ := hAsf j.1 hj hm
@@ -444,7 +411,7 @@ theorem tcp05_centre_KA7
         norm_proj_comp_le_KA7 _
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
         slim_conv_KA7 _ _ (hTC x hx).1, fun w => deriv_conv_KA7 _ _ ((hTC x hx).2 w)⟩
-    · -- the zero block
+    ·
       have hm := (mem_tcpListedTags_KA7 (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       obtain ⟨hco, hTC⟩ := hAzf k.1 hk hm
@@ -456,7 +423,7 @@ theorem tcp05_centre_KA7
       have h := (hTC x hx).2 w
       rw [norm_single_sub_eq_KA5] at h
       exact h
-    · -- the listed edge coordinates
+    ·
       have hm := (mem_tcpListedEdges_KA7 (i := i)).mp k.2
       have hjc := (Set.Finite.mem_toFinset _).mp k.1.2
       obtain ⟨hco, hTC⟩ := hAef k.1.1 hjc hm
@@ -468,7 +435,7 @@ theorem tcp05_centre_KA7
         (edge_conv_KA7 hr.1 _ _ (hTC x hx).1).trans (by linarith only), fun w => ?_⟩
       refine (edge_deriv_conv_KA7 hr.1 _ _ ((hTC x hx).2 w)).trans (le_of_eq ?_)
       ring
-    · -- the height input
+    ·
       obtain ⟨h1, h2, h3⟩ := hτx x hx
       refine ⟨h1, hBτ.trans one_le_two, h2.trans (by linarith only [hθ0']),
         fun w => (h3 w).trans ?_⟩

@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.Terminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceConeWindow_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactnessWindow_P6WA
 
-/-!
-# P6WIN-B G3：`TracedLimit2:73`（`_rad_P6L`）的时间窗形（`_P6WB`）
-
-P6CON G2b 窗口 spine（A 段 → 02:43 RELEASE 给 B）：`TL:47_rad_P6L` 的 `hderiv` / `hfinal` / `hgradient`
-只经 `Cone:108` / `TTC:226` / `TCE:193` 在窗口 `[a i, …]` 内求值 ⇒ 窗口形（接口约定 §2）：
-* `U` 后 `(a : ℕ → ℝ) (ha : ∀ i, a i < time i)`（F6；TCE 窗口版要 `c i < s i`），`hqQ` 后
-  `hQa : Q i * (time i - a i) → ∞`（F5：`hbuf` 的 `θ` 是存在量，由 `hQa` 给 `∀ᶠ i, a i ≤ time i - θ / Q i`）；
-* `hderiv` / `hfinal` / `hgradient`：`∀ t ∈ Ioo …,` 后 guard `a i ≤ t →`；`hpinch` / `hpinchFinal` 取
-  `Ico … ∩ Ici (a i)`；`htested`：`hts` 后 `a i ≤ t →`；
-* 叶子：`TCE:193` 窗口版（`_P6WB`，`c := a`）、`Cone:108` 窗口版（`_P6WA`）、`TTC:226` 窗口版（`_P6WA`）；
-  `hbuf` / `hbufR` 的构造（`htrace`）、`hfailure`、`hU`、结论（含 `rho + 2 ≤ Rad`）逐字。
-私有桥引理（`endpoint_scalar_eq_limit`、`endpoint_ball_subset_of_scaled_limit_ball`）复制为 `_P6WB`。
-consumer：`_rad_P6L`（全 slab 形）⇐ 窗口形（`a i = time i - (i + 1) / Q i`，`exists_window_start_P6WA`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +12,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -46,8 +31,6 @@ private theorem endpoint_scalar_eq_limit_P6WB {P : OrientedThreeStage.{u}} {a s 
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-/-- 成员关系桥（rev1a C2.1）：若 scaled 终端极限球 `B_{Q·L}(x, Rad)` 的点都在 `U`，且 `√Q·r ≤ Rad`，
-则 closed slab 端点度量球 `B_s(x, r) ⊆ U`（`terminalRegularRegion = univ`，距离相等）。 -/
 private theorem endpoint_ball_subset_of_scaled_limit_ball_P6WB {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -106,11 +89,6 @@ private theorem scalar_bound_twice_P6WB {S B Amax Q : ℝ}
     S ≤ 2 * (Amax * Q) := by
   nlinarith only [hS, mul_le_mul_of_nonneg_right hBA hQ, mul_nonneg hAmax hQ]
 
-/-- **`_rad_window_P6WB`（`TL2:73` 窗口形）**：同 `_rad_P6L`，窗口数据 `(a : ℕ → ℝ) (ha : ∀ i, a i < time i)`
-紧跟 `U`（F6），`hQa : Q i * (time i - a i) → ∞` 紧跟 `hqQ`（F5：`hbuf` 的 `θ` 是存在量）；
-`hderiv` / `hfinal` / `hgradient` 的 `∀ t ∈ Ioo …,` 后加 guard `a i ≤ t →`，`hpinch` / `hpinchFinal` 取
-`… ∩ Ici (a i)`，`htested` 的 `hts` 后加 `a i ≤ t →`。叶子换 `TCE:193` / `Cone:108` / `TTC:226` 窗口版。
-`htrace`、`hfailure`、`hU`、结论逐字（含 `rho + 2 ≤ Rad`）。 -/
 theorem
     RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_window_P6WB
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -371,21 +349,4 @@ theorem
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-/-- consumer：`_rad_P6L`（全 slab 形）⇐ 窗口形（`a i = time i - (i + 1) / Q i`）。 -/
-example : type_of%
-    @RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_P6L.{u}
-    := by
-  intro H time A G L hinit hs Ctime Cgrad q hq U hderiv hfinal hgradient x hQ hqQ Rad hU htrace
-    hfailure Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
-  obtain ⟨a, ha, hQa⟩ := exists_window_start_P6WA time
-    (fun i => (A i).flow.scalar (time i) (x i).val) (fun i => zero_lt_one.trans_le (hQ i))
-  exact
-    RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_window_P6WB
-    H time A hinit hs Ctime Cgrad q hq U a ha
-    (fun i j first hf z hz B t ht _ => hderiv i j first hf z hz B t ht)
-    (fun i y hy t ht _ => hfinal i y hy t ht) (fun i y hy t ht _ => hgradient i y hy t ht) x hQ hqQ
-    hQa Rad hU htrace hfailure Phi hPhi (fun i j t ht x => hpinch i j t ht.1 x)
-    (fun i t ht x => hpinchFinal i t ht.1 x) κ σ₀ σ hκ hσ₀ hσQ
-    (fun i t ht hts _ => htested i t ht hts)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 import DifferentialGeometry.Topology.Manifold.ModelChange.ContinuousLinearEquiv
 
-/-!
-The actual LFR24 disk embedding uses the same underlying points in the coordinate-function model.
-Both smooth embedding structures and its sublevel and boundary images are retained.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric Function

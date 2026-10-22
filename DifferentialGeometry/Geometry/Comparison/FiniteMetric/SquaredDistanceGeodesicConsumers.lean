@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
 
-/-!
-# Consumer of LFR55 along all geodesics
-
-For a complete `C³` metric (`r = 2`, the lowest covered order) with `sec ≥ 0`: along every
-radial geodesic `t ↦ exp_o (t u)` on any interval `J`, `t ↦ g_o(u,u) t² - d(q, exp_o (t u))²` is
-convex — the restriction of `convexOn_inner_mul_sq_sub_sq_dist_expMap_finite`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- LFR55 for a complete `C³` metric with `sec ≥ 0`, on an arbitrary parameter interval. -/
 theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_C3
     (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

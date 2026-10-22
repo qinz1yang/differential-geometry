@@ -3,38 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabit
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 
-/-!
-# FC39 producer, packet P0 (gate 1), §7.3: the S³ edge kind, the edge bundle
-
-Task-47 draft §7.3 / §7.9 rows "edge manifold / source / proj / height", "edge rank / proper /
-full disks", for the S³ inhabitant (disposition D10), in the stereographic convention of
-`FC39P0SphereZero.lean` (deviation B.13 of the gate-1 report). The two polar disk handles of the
-cycle inhabitant, `cycleS3Handle false` (south cap) and `cycleS3Handle true` (north cap), are the
-handles; their charts `χ_b = cycleHandleChart b` (polar cap stereographic disk × the strictly
-increasing radius `1 → 4`, reversed for `b = true`) are extended to the open boxes
-`B(0, 2) × (−1/2, 3/2)`, whose images `A_b` are open and disjoint (`edgeSide_disjoint`: the cap
-direction stays in one open hemisphere for `‖w‖ < 2`). In these coordinates `(w, t)`:
-
-* `source = A_false ∪ A_true`;
-* `Base` = the open subset `(−1/2, 3/2) ∪ (5/2, 9/2)` of `ℝ¹` (two open intervals), `proj = t`
-  on `A_false` and `t + 3` on `A_true`;
-* `height = ‖w‖²`, `level = 1` (the draft's `4 + a − |u|`, `4`, replaced by the disk coordinate:
-  every disk fibre is the image of the whole closed unit disk, every rim of the unit circle);
-* `cbase = [0, 1] ∪ [3, 4]`, with the four endpoints and the affine boundary functions.
-
-Result: `sphereEdgeBundle : EdgeBundle sphereW`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -42,8 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local instance diskChartsEdgeBase_FC39P0b : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-/-! ## The radius profile and the handle charts -/
 
 theorem cycleHandleRadius_strictMonoOn_FC39P0 :
     StrictMonoOn cycleHandleRadius (Ioo (-1 / 2 : ℝ) (3 / 2)) := by
@@ -66,7 +42,6 @@ theorem cycleHandleRadius_pos_FC39P0 {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3
     rw [cycleHandleRadius_inner le_rfl] at h
     linarith
 
-/-- The handle chart in closed form (the cap direction made explicit). -/
 theorem cycleHandleChart_eq_FC39P0 (b : Bool) (p : E2 × ℝ) :
     cycleHandleChart b p = cycleBallAmbient false
       (cycleHandleRadius (if b then 1 - p.2 else p.2) •
@@ -75,9 +50,6 @@ theorem cycleHandleChart_eq_FC39P0 (b : Bool) (p : E2 × ℝ) :
   rw [cycleHandleChart_apply]
   cases b <;> rfl
 
-/-! ## The open chart box and the two open sides -/
-
-/-- The open chart box `B(0, 2) × (−1/2, 3/2)`. -/
 def edgeBox : Set (E2 × ℝ) :=
   ball (0 : E2) 2 ×ˢ Ioo (-1 / 2 : ℝ) (3 / 2)
 
@@ -88,7 +60,6 @@ theorem edgeBox_subset_source (b : Bool) : edgeBox ⊆ (cycleHandleChart b).sour
   rw [cycleHandleChart_source]
   exact prod_mono (subset_univ _) Subset.rfl
 
-/-- The open side `A_b = χ_b(B(0, 2) × (−1/2, 3/2))`. -/
 def edgeSide (b : Bool) : Set sphereW.Carrier :=
   cycleHandleChart b '' edgeBox
 
@@ -96,7 +67,6 @@ theorem isOpen_edgeSide (b : Bool) : IsOpen (edgeSide b) :=
   (cycleHandleChart b).toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_edgeBox
     (edgeBox_subset_source b)
 
-/-- The vertical component `⟪χ_b(w, t), N⟫` in the stereographic chart has the sign of `b`. -/
 theorem inner_stereoChart_symm_neg_FC39P0 {w : E2} (hw : w ∈ ball (0 : E2) 2) :
     ⟪((Handle.stereoChart northPole).symm w : E3), (northPole : E3)⟫_ℝ < 0 := by
   rw [Handle.inner_stereoChart_symm]
@@ -106,7 +76,6 @@ theorem inner_stereoChart_symm_neg_FC39P0 {w : E2} (hw : w ∈ ball (0 : E2) 2) 
     nlinarith
   · positivity
 
-/-- **The two sides are disjoint** (south cap directions against north cap directions). -/
 theorem edgeSide_disjoint : Disjoint (edgeSide false) (edgeSide true) := by
   rw [Set.disjoint_left]
   rintro z ⟨p, hp, rfl⟩ ⟨q, hq, hpq⟩
@@ -124,19 +93,14 @@ theorem edgeSide_disjoint : Disjoint (edgeSide false) (edgeSide true) := by
   have h2 := inner_stereoChart_symm_neg_FC39P0 hp.1
   nlinarith [mul_pos hq0 (neg_pos.2 h1), mul_pos hp0 (neg_pos.2 h2)]
 
-/-! ## Chart coordinates on the two sides -/
-
-/-- The shift of the base coordinate on the side `b` (`0` south, `3` north). -/
 def edgeShift (b : Bool) : ℝ :=
   if b then 3 else 0
 
 open scoped Classical in
-/-- The chart coordinates `(w, t)` of a point (read in `χ_true` on `A_true`, else in `χ_false`). -/
 def edgeCoord (x : sphereW.Carrier) : E2 × ℝ :=
   if x ∈ edgeSide true then (cycleHandleChart true).symm x else (cycleHandleChart false).symm x
 
 open scoped Classical in
-/-- The base shift of a point (`3` on `A_true`, else `0`). -/
 def edgeOffset (x : sphereW.Carrier) : ℝ :=
   if x ∈ edgeSide true then 3 else 0
 
@@ -188,22 +152,16 @@ theorem contMDiffAt_chart_symm {b : Bool} {x : sphereW.Carrier} (hx : x ∈ edge
   ((cycleHandleChart b).symm.contMDiffOn x (edgeSide_subset_target b hx)).contMDiffAt
     ((cycleHandleChart b).open_target.mem_nhds (edgeSide_subset_target b hx))
 
-/-! ## The base: two open intervals of `ℝ¹` -/
-
-/-- The linear identification `ℝ ≃ ℝ¹`. -/
 def edgeLineEquiv : ℝ ≃L[ℝ] E1 :=
   ((EuclideanSpace.equiv (Fin 1) ℝ).trans (ContinuousLinearEquiv.funUnique (Fin 1) ℝ ℝ)).symm
 
-/-- The base intervals `(−1/2, 3/2) ∪ (5/2, 9/2)`. -/
 def edgeBaseReal : Set ℝ :=
   Ioo (-1 / 2) (3 / 2) ∪ Ioo (5 / 2) (9 / 2)
 
-/-- The edge base: the open subset `(−1/2, 3/2) ∪ (5/2, 9/2)` of `ℝ¹`. -/
 def edgeBaseOpens : TopologicalSpace.Opens E1 :=
   ⟨edgeLineEquiv.symm ⁻¹' edgeBaseReal,
     (isOpen_Ioo.union isOpen_Ioo).preimage edgeLineEquiv.symm.continuous⟩
 
-/-- The real coordinate of a base point. -/
 def edgeBaseCoord (c : edgeBaseOpens) : ℝ :=
   edgeLineEquiv.symm c.val
 
@@ -219,7 +177,6 @@ theorem shift_mem_edgeBaseReal (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : �
     simp only [edgeShift, ite_true]
     constructor <;> linarith [ht.1, ht.2]
 
-/-- The base point with coordinate `t + shift b`. -/
 def edgeBasePoint (b : Bool) (t : ℝ) (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) : edgeBaseOpens :=
   ⟨edgeLineEquiv (t + edgeShift b), by
     change edgeLineEquiv.symm (edgeLineEquiv (t + edgeShift b)) ∈ edgeBaseReal
@@ -246,7 +203,6 @@ theorem edgeShift_eq_iff {b b' : Bool} {t t' : ℝ} (ht : t ∈ Ioo (-1 / 2 : �
   · rintro ⟨rfl, rfl⟩
     rfl
 
-/-- Every base point is `edgeBasePoint b t` for one side `b` and one `t ∈ (−1/2, 3/2)`. -/
 theorem edgeBase_cases (c : edgeBaseOpens) :
     ∃ b t, ∃ ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2), c = edgeBasePoint b t ht := by
   have hc := edgeBaseCoord_mem c
@@ -262,9 +218,6 @@ theorem edgeBase_cases (c : edgeBaseOpens) :
       constructor <;> linarith [hc.1, hc.2]
     exact ⟨true, _, ht, key true _ ht (by simp [edgeShift])⟩
 
-/-! ## The source, the projection and the height -/
-
-/-- The source `A_false ∪ A_true`. -/
 def edgeSource : TopologicalSpace.Opens sphereW.Carrier :=
   ⟨edgeSide false ∪ edgeSide true, (isOpen_edgeSide false).union (isOpen_edgeSide true)⟩
 
@@ -280,11 +233,9 @@ theorem chart_mem_edgeSource {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) :
     cycleHandleChart b p ∈ edgeSource :=
   mem_edgeSource_iff.2 ⟨b, chart_mem_edgeSide hp⟩
 
-/-- The projection to `ℝ¹` (`t` on `A_false`, `t + 3` on `A_true`). -/
 def edgeProjE (x : sphereW.Carrier) : E1 :=
   edgeLineEquiv ((edgeCoord x).2 + edgeOffset x)
 
-/-- The height `‖w‖²`. -/
 def edgeHeightR (x : sphereW.Carrier) : ℝ :=
   ‖(edgeCoord x).1‖ ^ 2
 
@@ -303,11 +254,9 @@ theorem edgeProjE_mem (x : edgeSource) : edgeProjE x.val ∈ edgeBaseOpens := by
   rw [ContinuousLinearEquiv.symm_apply_apply]
   exact shift_mem_edgeBaseReal b hp.2
 
-/-- The bundle projection `source → Base`. -/
 def edgeProj (x : edgeSource) : edgeBaseOpens :=
   ⟨edgeProjE x.val, edgeProjE_mem x⟩
 
-/-- The bundle height `source → ℝ`. -/
 def edgeHeight (x : edgeSource) : ℝ :=
   edgeHeightR x.val
 
@@ -341,13 +290,10 @@ theorem contMDiff_edgeProj : ContMDiff sphereW.model (𝓡 1) ∞ edgeProj := by
 theorem contMDiff_edgeHeight : ContMDiff sphereW.model 𝓘(ℝ, ℝ) ∞ edgeHeight := fun x =>
   contMDiffAt_subtype_iff.2 (contMDiffAt_edgeHeightR x.2)
 
-/-! ## Derivatives in the chart coordinates -/
-
 theorem mdifferentiableAt_chart (b : Bool) {p : E2 × ℝ} (hp : p ∈ edgeBox) :
     MDifferentiableAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereW.model (cycleHandleChart b) p :=
   (cycleHandleChart b).mdifferentiableAt (by simp) (edgeBox_subset_source b hp)
 
-/-- `d proj (dχ u) = u_t`. -/
 theorem mfderiv_edgeProjE_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) (u : E2 × ℝ) :
     mfderiv sphereW.model (𝓡 1) edgeProjE (cycleHandleChart b p)
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereW.model (cycleHandleChart b) p u) =
@@ -370,7 +316,6 @@ theorem mfderiv_edgeProjE_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) 
   have := congrArg (fun L => L u) hc
   exact this.symm
 
-/-- `d height (dχ u) = 2 ⟪w, u_w⟫`. -/
 theorem mfderiv_edgeHeightR_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) (u : E2 × ℝ) :
     mfderiv sphereW.model 𝓘(ℝ, ℝ) edgeHeightR (cycleHandleChart b p)
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereW.model (cycleHandleChart b) p u) =
@@ -402,7 +347,6 @@ theorem mfderiv_edgeHeight (x : edgeSource) :
       mfderiv sphereW.model 𝓘(ℝ, ℝ) edgeHeightR x.val :=
   DifferentialGeometry.mfderiv_restrict_open edgeHeightR edgeSource x
 
-/-- **The projection is a submersion.** -/
 theorem edgeProj_submersion (x : edgeSource) :
     Surjective (mfderiv sphereW.model (𝓡 1) edgeProj x) := by
   rw [mfderiv_edgeProj]
@@ -415,7 +359,6 @@ theorem edgeProj_submersion (x : edgeSource) :
   rw [mfderiv_edgeProjE_chart hp]
   exact edgeLineEquiv.apply_symm_apply v
 
-/-- **Joint rank two on the level `height = 1`.** -/
 theorem edge_rank_two (x : edgeSource) (hx : edgeHeight x = 1) :
     Surjective fun v : TangentSpace sphereW.model (x : sphereW.Carrier) =>
       (mfderiv sphereW.model (𝓡 1) edgeProj x v, mfderiv sphereW.model 𝓘(ℝ, ℝ) edgeHeight x v) := by
@@ -435,12 +378,6 @@ theorem edge_rank_two (x : edgeSource) (hx : edgeHeight x = 1) :
   rw [inner_smul_right, real_inner_self_eq_norm_sq, hx]
   ring
 
-
-/-! ## Whole inverse images in the chart coordinates -/
-
-/-- **Inverse images in chart coordinates**: the part of the source cut out by a condition on the
-projection and a condition on the height is the union over the two sides of the chart images of
-the corresponding box points. -/
 theorem image_val_edgeSource (Q : E1 → Prop) (R : ℝ → Prop) :
     Subtype.val '' {x : edgeSource | Q (edgeProjE x.val) ∧ R (edgeHeightR x.val)} =
       ⋃ b, cycleHandleChart b ''
@@ -462,7 +399,6 @@ theorem image_val_edgeSource (Q : E1 → Prop) (R : ℝ → Prop) :
       rw [edgeHeightR_chart hp]
       exact hR
 
-/-- The projection condition `proj = (b, t)` selects exactly the side `b` and the slice `t`. -/
 theorem iUnion_chart_fibre (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2))
     (R : ℝ → Prop) :
     (⋃ b', cycleHandleChart b' ''
@@ -479,7 +415,6 @@ theorem iUnion_chart_fibre (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (
   · rintro ⟨w, ⟨hw, hR⟩, rfl⟩
     exact ⟨b, (w, t), ⟨⟨mem_ball_zero_iff.2 hw, ht⟩, rfl, hR⟩, rfl⟩
 
-/-- The set `{proj = (b, t)} ∩ R(height)` in the source. -/
 theorem image_val_edgeSource_fibre (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2))
     (R : ℝ → Prop) :
     Subtype.val '' {x : edgeSource | edgeProj x = edgeBasePoint b t ht ∧ R (edgeHeight x)} =
@@ -492,7 +427,6 @@ theorem image_val_edgeSource_fibre (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 
   ext x
   exact and_congr_left' Subtype.ext_iff
 
-/-- **The whole disk over a base point** is the chart image of the closed unit disk. -/
 theorem edge_disk_eq (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
     Subtype.val '' {x : edgeSource | edgeProj x = edgeBasePoint b t ht ∧ edgeHeight x ≤ 1} =
       range fun w : ClosedCell 2 => cycleHandleChart b (w.val, t) := by
@@ -504,7 +438,6 @@ theorem edge_disk_eq (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)
   · rintro ⟨w, rfl⟩
     exact ⟨w.val, ⟨by linarith [w.2], by nlinarith [w.2, norm_nonneg w.val]⟩, rfl⟩
 
-/-- A slice of the extended handle chart is a smooth embedding of the closed disk. -/
 theorem isSmoothEmbedding_chart_slice (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
     IsSmoothEmbedding (𝓡∂ 2) (𝓡 3) ∞
       fun w : ClosedCell 2 => cycleHandleChart b (w.val, t) := by
@@ -526,15 +459,12 @@ theorem isSmoothEmbedding_chart_slice (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 /
   have := (cycleHandleChart b).injOn (hmem w) (hmem w') h
   exact Subtype.ext (congrArg Prod.fst this)
 
-/-- **Every fibre is a whole smooth disk.** -/
 theorem edge_fibre_disk (c : edgeBaseOpens) :
     ∃ φ : ClosedCell 2 → sphereW.Carrier, IsSmoothEmbedding (𝓡∂ 2) sphereW.model ∞ φ ∧
       range φ = Subtype.val '' {x : edgeSource | edgeProj x = c ∧ edgeHeight x ≤ 1} := by
   obtain ⟨b, t, ht, rfl⟩ := edgeBase_cases c
   exact ⟨_, isSmoothEmbedding_chart_slice b ht, (edge_disk_eq b ht).symm⟩
 
-/-- **Properness**: the whole sublevel inverse image of a compact base set is compact (a finite
-union of chart images of `closed disk × compact interval`). -/
 theorem edge_proper (K : Set edgeBaseOpens) (hK : IsCompact K) :
     IsCompact (Subtype.val '' {x : edgeSource | edgeProj x ∈ K ∧ edgeHeight x ≤ 1}) := by
   set K' : Set E1 := Subtype.val '' K with hK'def
@@ -577,13 +507,9 @@ theorem edge_proper (K : Set edgeBaseOpens) (hK : IsCompact K) :
   rw [cycleHandleChart_source]
   exact ⟨mem_univ _, hTsub hp.2⟩
 
-/-! ## The closed base `C₂ = [0, 1] ∪ [3, 4]` -/
-
-/-- The real closed base `[0, 1] ∪ [3, 4]`. -/
 def edgeCbaseReal : Set ℝ :=
   Icc 0 1 ∪ Icc 3 4
 
-/-- The closed edge base `C₂`. -/
 def edgeCbase : Set edgeBaseOpens :=
   edgeBaseCoord ⁻¹' edgeCbaseReal
 
@@ -639,14 +565,12 @@ theorem frontier_edgeCbaseReal : frontier edgeCbaseReal = {0, 1, 3, 4} := by
         · exact absurd (Or.inr ⟨h, h'⟩) h2
   · rintro (rfl | rfl | rfl | rfl) <;> norm_num
 
-/-- The frontier of `C₂` in the base: the four endpoints `0, 1, 3, 4`. -/
 theorem mem_frontier_edgeCbase {c : edgeBaseOpens} :
     c ∈ frontier edgeCbase ↔ edgeBaseCoord c ∈ ({0, 1, 3, 4} : Set ℝ) := by
   rw [edgeCbase, ← isOpenMap_edgeBaseCoord.preimage_frontier_eq_frontier_preimage
     continuous_edgeBaseCoord, frontier_edgeCbaseReal]
   rfl
 
-/-- The boundary function of `C₂` at an endpoint `j` with inward sign `σ`. -/
 theorem edgeCbase_domain_at (j σ : ℝ) (hσ : σ ≠ 0)
     (hloc : ∀ s ∈ Ioo (j - 1 / 2) (j + 1 / 2), s ∈ edgeCbaseReal ↔ 0 ≤ σ * (s - j))
     (c : edgeBaseOpens) (hc : edgeBaseCoord c = j) :
@@ -680,8 +604,6 @@ theorem edgeCbase_domain_at (j σ : ℝ) (hσ : σ ≠ 0)
     · rintro ⟨h2, h1⟩
       exact ⟨(hloc _ h2).2 h1, h2⟩
 
-/-- **The boundary functions of `C₂`** at its four endpoints (`t ≥ 0` at `0, 3`, `1 − t ≥ 0`
-at `1, 4`). -/
 theorem edgeCbase_domain (c : edgeBaseOpens) (hc : c ∈ frontier edgeCbase) :
     ∃ U : TopologicalSpace.Opens edgeBaseOpens, c ∈ U ∧
       ∃ φ : edgeBaseOpens → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
@@ -712,11 +634,6 @@ theorem edgeCbase_domain (c : edgeBaseOpens) (hc : c ∈ frontier edgeCbase) :
     · intro h'
       exact Or.inr ⟨by linarith [hs.1], by linarith⟩
 
-/-! ## The edge bundle of the S³ inhabitant -/
-
-/-- **The S³ edge bundle** (§5.4, draft §7.3 in the stereographic convention): source
-`A_false ∪ A_true`, base `(−1/2, 3/2) ∪ (5/2, 9/2) ⊆ ℝ¹`, projection `t` / `t + 3`, height `‖w‖²`,
-level `1`, closed base `[0, 1] ∪ [3, 4]`. -/
 def sphereEdgeBundle : EdgeBundle sphereW where
   Base := edgeBaseOpens
   source := edgeSource
@@ -746,4 +663,4 @@ theorem sphereEdgeBundle_level : sphereEdgeBundle.level = 1 :=
 theorem sphereEdgeBundle_cbase : sphereEdgeBundle.cbase = edgeCbase :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

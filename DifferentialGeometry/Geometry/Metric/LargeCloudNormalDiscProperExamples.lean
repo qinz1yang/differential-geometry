@@ -1,13 +1,11 @@
 import DifferentialGeometry.Topology.Manifold.ActualNormalDiscProper
 import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscExamples
 
-/-! Proper and onto literal restriction of the unchanged nonempty two-centre normal disc. -/
-
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis GC.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 open scoped BigOperators ContDiff Manifold
-namespace GC.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
 theorem two_center_cloud_has_proper_actual_normal_disc_projection :
     dist (center false) (center true) = 1 ∧
@@ -93,4 +91,4 @@ theorem two_center_cloud_has_proper_actual_normal_disc_projection :
   · exact isProperMap_nearestDiscProjection hemb Ω q _ _ e he
   · exact nearestDiscProjection_surjective Ω q _ _ (by norm_num) e he
 
-end GC.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.MetricGeometry.NearestJetsExamples

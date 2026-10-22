@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRowsSupply
 
-/-!
-# Consumer of G2: EGP06 on the stored family of a boundary supply (lane B-PORT-EDGEb, G2)
-
-Hand-written binding of the generated `egp06_full_C14_BAUGP` to the ONE complete final family of a
-boundary supply (`S.family : LocalPacketsOnBFRZ` on `(W°, d_ĝ)`, projected to `LocalPacketsOnBF`),
-with BIFACE's reference coordinate `S.edgeEta_BIF` and the global height `S.edgeHeightRaw`:
-
-* `egp06_supply_BPE`: the thresholds `Lc, η₀` come first; on every supply satisfying them and at
-  every `edgeB` centre `i` there are signs `|sgn_t| ≤ 1` and translations for which EGP06's model
-  `Φ_i = egpModelGraph_BAUGP … i sgn c` is smooth with `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C†` and
-  `‖ρ_i⁻¹π₂𝓔⁰(x) − Φ_i(η_i(x))‖ < eg` on the threshold-`8` core of `i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,10 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **EGP06 on the stored family of a boundary supply** (consumer of `egp06_full_C14_BAUGP`):
-thresholds first, then on every supply, at every `edgeB` centre `i`, one choice of signs and
-translations with EGP06's model bounds and value comparison on the threshold-`8` core
-`B(i, 100Δρ_i) ∩ {|η_i| ≤ 8Δ} ∩ {t ≤ 8Δ}` (`η = S.edgeEta_BIF`, `t = S.edgeHeightRaw`). -/
 theorem egp06_supply_BPE {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

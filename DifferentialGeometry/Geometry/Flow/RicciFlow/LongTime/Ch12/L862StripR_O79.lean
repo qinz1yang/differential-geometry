@@ -1,40 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HUParts_O71
 
-/-!
-# CH12-O79 G1a: `strip_R_O79` — the `Reg`-free new strip of `(U-R)` (`[FROZEN] CH12-O79 G1a`)
-
-Statement = binder type of `frozen_strip_R_O79` (`build-logs/ch12/scratch/FrozenO79.lean`).
-Inputs = the three binders of `hU_of_parts_O71` (`hBig`, `hscale`, `hrc`), verbatim.
-This is the new-strip half of `hU_of_parts_O71` with the old family removed (R6 D-R6-2/D-R6-4:
-the `(U-R)` input is the region `Reg`, which carries no curvature bound on the old part):
-constants `A := 50`, `(B, T₁, b₁) := hBig σ ℓ wst 50`, `C₀ := 2B + 2`, `K_Y := 25B/4`,
-`τ := log 2/(18 K_Y)`, `c := min ℓ (min (min (25τ/4) (1/(16 max(B,1)))) 1)`, `b₀ := min b₁ ½`,
-`T₀ := max (max T₁ 1) (2 Trc)` — all chosen from `(σ, ℓ, w_*)` before `a, r`.
-Route: the seed trace `Y` on `[ae, a]` is an S130 family (hBig, O70 barrier) ⇒
-`traces_to_bottom_O71` gives `Z` := trace of the old centre point `p`; `boot_O71` keeps
-`d_v(Y v, Z v) < 3r/2` ⇒ `B_v(Z v, 20r) ⊆ B_v(Y v, 50r)`: hBig gives `|Rm|, R ≤ B/r²`,
-`sec ≥ -r⁻²` there, and `strip_barrier_slice_O70` gives the outgoing inclusion at every event.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G1a** (`[FROZEN] CH12-O79 G1a`): the new strip of `(U-R)` from hBig, the O70 barrier and the
-O71 extension, with no old-family input. -/
 theorem strip_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBig : ∀ σ ℓ wst A : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst → 0 < A →
       ∃ B T₁ b₁ : ℝ, 0 < B ∧ 0 < T₁ ∧ 0 < b₁ ∧
       ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
@@ -160,10 +142,8 @@ theorem strip_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
     change (a' : ℝ) ≤ (a : ℝ) - c * r ^ 2
     rw [ha'eq]
     exact sub_le_sub_left (mul_le_mul_of_nonneg_right hcℓ hr2.le) _
-  -- the 84.1 big-ball bound on the seed strip
   have hBigY := hBigI s u (((le_max_left T₁ 1).trans (le_max_left _ _)).trans hTu) hus r hr
     hrb1 a hau hua y a' ha' Y ha'eq hstrip
-  -- the O70 barrier on the extension window (ball B_out(Y, 50 r))
   have hTrc : Trc ≤ (ae : ℝ) := by
     change Trc ≤ (a : ℝ) - c * r ^ 2
     have h1 : 2 * Trc ≤ (u : ℝ) := (le_max_right _ _).trans hTu
@@ -171,7 +151,6 @@ theorem strip_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hbarY := strip_barrier_slice_O70 Hp hscale hrcT s (B := B) (C₀ := 2 * B + 2) (r := r)
     (ρ := 50 * r) (by positivity) hr (by nlinarith only [hB]) ha'e haa hTrc
     (fun m i hi h => hbud m i hi h) Y (fun w haw hwa q hq => (hBigY w haw hwa q hq).2.1)
-  -- the seed family on [ae, a] is an S130 family at radius 5r/2
   let Yae := traceRestrict_O30 Y (N.activeStage_mono ha'e) (N.activeStage_mono haa)
   have e20 : (20 : ℝ) * (5 * r / 2) = 50 * r := by ring
   have eK : KY / (5 * r / 2) ^ 2 = B / r ^ 2 := by rw [hKY]; field_simp; ring
@@ -187,7 +166,6 @@ theorem strip_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [eK]
       exact (hBigY v (ha'e.trans hav) hvt q hq).1)
     (fun i hf hl U hU _ _ _ _ _ _ => hbarY i hf hl U (by rw [e20] at hU; exact hU))
-  -- the new centre line
   have hYa : Y.point (N.activeStage a) (N.activeStage_mono (ha'e.trans haa))
       (N.activeStage_mono (le_refl a)) = y := Y.endpoint_eq
   have hxa : p ∈
@@ -200,7 +178,6 @@ theorem strip_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hYa, riemannianEDistOf_comm]
     exact lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal (by linarith only [hr]))
   let Z := Classical.choice (htb a haa (le_refl a) _ hxa)
-  -- distance bootstrap: d_v(Y v, Z v) < 3r/2 on [ae, a]
   have hdist := boot_O71 N ha'e haa (le_refl a) ha' Y (ρ := 5 * r) (d := r / 2) hr hc0 hcB
     (by rw [haeval]; linarith only)
     (fun v hav hva q hq => (hBigY v hav hva q
@@ -221,8 +198,6 @@ theorem strip_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro v hav hva β hβ0 hβ
     exact ball_subset_O71 N v (by positivity) hβ0 (hdist v hav hva)
       (by linarith only [hβ, hr])
-  -- output-metric inclusion at the events of the new strip (output metric = stage metric at the
-  -- event time, `activeStage (time i.succ) = i.succ`)
   have hout : ∀ (i : Fin N.eventCount) (hf : N.activeStage ae ≤ i.castSucc)
       (hl : i.succ ≤ N.activeStage a),
       riemannianBallOf (N.event i).outputMetric
@@ -255,4 +230,4 @@ theorem strip_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro i hf hl
     exact hbarY i hf hl _ (hout i hf hl)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

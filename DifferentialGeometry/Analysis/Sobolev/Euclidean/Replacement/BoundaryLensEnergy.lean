@@ -66,8 +66,6 @@ open Set MeasureTheory Filter Metric
 open DifferentialGeometry.Topology
 open scoped NNReal ENNReal Topology
 
-
-
 namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]

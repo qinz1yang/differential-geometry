@@ -8,7 +8,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -42,4 +42,4 @@ theorem SolutionOn.abs_derivWithin_scalar_le_of_parabolic_localPullMetric
     (hS.scalarTime (show s ∈ Icc a b from ⟨hs.1.le, hs.2⟩) hcarrier x) hscalar hs
   exact (Analysis.abs_derivWithin_le_sq_iff_of_eqOn_comp_affine_Icc hQ hf hscalar hs).mpr hbound
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

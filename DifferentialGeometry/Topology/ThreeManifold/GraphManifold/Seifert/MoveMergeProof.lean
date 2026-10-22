@@ -1,19 +1,10 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeSelfSeam
 
-/-!
-# The merge move from linear torus mapping classes
-
-`moveMerge'` proves the (S⁺) merge move from the classical input `TorusMappingClassLinear`,
-with the case split of `moveMerge` and neither of its two local `sorry` lemmas: a host without
-self-seam uses Codex X9's `exists_merge_of_selfSeamFree_of_torusMappingClassLinear`, a host with
-a self-seam uses Codex X10's `exists_complexity_one_of_selfSeam_redundant`.
--/
-
 set_option autoImplicit false
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem moveMerge' (hT : TorusMappingClassLinear) : MoveMerge.{u} := by
   intro Q E j b h
@@ -25,4 +16,4 @@ theorem moveMerge' (hT : TorusMappingClassLinear) : MoveMerge.{u} := by
       (h.complexity_of_selfSeam hl hr) hT
     exact ⟨E', by rw [hE', h.complexity_of_selfSeam hl hr]⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

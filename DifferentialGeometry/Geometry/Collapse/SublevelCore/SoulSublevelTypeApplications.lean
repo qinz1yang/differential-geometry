@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 
-/-!
-# Consumer of LC38 (noncompact alternative): the distance ball is a closed disc bundle
-
-LC38's last clause (master207A, A:21622): LC34 (`radial_distance_sublevel_isotopy`, which needs
-`ε < 1/2`) gives a homeomorphism of the closed distance ball `B̄(p, ρ)` with the compact domain,
-including its boundary and interior. Composed with the diffeomorphism of manifolds with boundary
-of `lc38_noncompact_sublevel_diffeomorph`, the closed unit disc bundle is homeomorphic to
-`B̄(p, ρ)`, its sphere bundle going onto the distance sphere and its open disc bundle onto the
-open ball (`lc38_noncompact_distance_ball_homeomorph`). The boundary correspondence uses that
-diffeomorphisms of manifolds with boundary preserve boundary points.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,10 +35,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-/-- **LC38 with LC34: the closed distance ball is the closed unit disc bundle.** Under the LC38
-packet hypotheses with the LC34 smoothing bound `ε < 1/2`, the closed unit disc bundle is
-homeomorphic to `B̄(p, ρ)` for every `ρ ∈ [1/5, 2]`, the unit sphere bundle corresponding to the
-distance sphere and the open disc bundle to the open ball. -/
 theorem lc38_noncompact_distance_ball_homeomorph (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε : (ε : ℝ) < 1 / 2) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)

@@ -1,32 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRegionsSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRegionsSTR
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundlesCircle74
-
-/-!
-# S-SOLIDTORUS3 (suffix `_STR`), G4: the circle facts of the solid torus cut
-
-`CircleCutFacts74` for the cut `D = cutChoice_STR ballZeroDomainsL_STR` over `circleBaseOpen = ⊤`:
-
-* the local trivializations are the restrictions over `⊤` of the global trivialization of the X135
-  circle bundle (S-JUNCTIONS2's kit `stageTrivialization_JN74`; the circle stage of this instance is
-  `StageProj74.ofCircleBundle74 X135Radial.radialCircleBundle`);
-* whole-circle properness is `CircleBundle.proj_proper_JN74`;
-* `C₁ = {5/8 ≤ |q|² ≤ 15/16, Re q ≤ 4/5}` is compact (closed and bounded in the plane model);
-* the saturation `M₃ = q₀⁻¹(C₁)` is the one rewriting `M3_eq_STR` against the planar description
-  `circleRegion_eq_STR` of `q₀⁻¹(C₁)` (`q = z₂`, `|q|² = (1 - h)/2`, `Re q = u`).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_CircleFactsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -36,9 +21,6 @@ local instance carrierSmooth_CircleFactsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carr
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-! ## The planar region `C₁` is compact -/
-
-/-- The region `C₁` in the plane model. -/
 def circleC1Ambient_STR : Set (EuclideanSpace ℝ (Fin 2)) :=
   {z | 5 / 8 ≤ ‖modelPlaneComplex z‖ ^ 2 ∧ ‖modelPlaneComplex z‖ ^ 2 ≤ 15 / 16 ∧
     (modelPlaneComplex z).re ≤ 4 / 5}
@@ -84,8 +66,6 @@ theorem circleCbase_compact_STR (Z : ZeroDomains Wc) :
     IsCompact (Subtype.val ⁻¹' (cutChoice_STR Z).C₁ : Set (cutChoice_STR Z).circleBaseOpen) :=
   isCompact_preimage_top_JN74 circleC1_compact_STR
 
-/-! ## The circle region `q₀⁻¹(C₁)` in the coordinates `u`, `h` -/
-
 theorem circleRegion_eq_STR (Z : ZeroDomains Wc) :
     (cutChoice_STR Z).circleRegion =
       {p | uW_STR p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ X135Radial.height p ∧
@@ -116,12 +96,9 @@ theorem circleRegion_eq_STR (Z : ZeroDomains Wc) :
     rw [hq]
     refine ⟨?_, ?_, hu⟩ <;> linarith only [hn, hl, hh]
 
-/-- **FDC03 saturation**: `M₃ = q₀⁻¹(C₁)` (one rewriting by `M3_eq_STR`). -/
 theorem saturation_STR :
     (cutChoice_STR ballZeroDomainsL_STR).M₃ = (cutChoice_STR ballZeroDomainsL_STR).circleRegion :=
   M3_eq_STR.trans (circleRegion_eq_STR ballZeroDomainsL_STR).symm
-
-/-! ## Whole-circle properness over `⊤` -/
 
 theorem circleProper_STR (Z : ZeroDomains Wc) (K : Set (cutChoice_STR Z).circleBaseOpen)
     (hK : IsCompact K) :
@@ -146,10 +123,6 @@ theorem circleProper_STR (Z : ZeroDomains Wc) (K : Set (cutChoice_STR Z).circleB
   rw [hset]
   exact h
 
-/-! ## The circle facts -/
-
-/-- **The circle facts of the solid torus cut** (`CircleCutFacts74`): trivializations restricted
-from the X135 global one, properness, compact `C₁`, saturation by `M3_eq_STR`. -/
 def circleFacts_STR : CircleCutFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
     (cutChoice_STR ballZeroDomainsL_STR) where
   neighborhood c := X135Radial.radialCircleBundle.stageNeighborhood_JN74 ⊤ c
@@ -161,4 +134,4 @@ def circleFacts_STR : CircleCutFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
   cbase_compact := circleCbase_compact_STR ballZeroDomainsL_STR
   saturation := saturation_STR
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

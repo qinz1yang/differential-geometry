@@ -14,10 +14,6 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
   [T3Space M]
 
-/-- Consumer chain of two IMS03 kernels: the exact-trace disk `q` of equal area to a confined
-Morrey disk attains `leastExteriorDiskArea` (attainment kernel), hence it is a stable minimal
-disk to which the every-attainer Jacobi theorem applies; here we extract its smooth closed-disk
-extension with injective derivative (the immersion that the Jacobi form is stated on). -/
 theorem exists_immersed_extension_of_morrey_exactTrace_attainer_IM
     (g : SmoothRiemannianMetric (𝓡 3) M) (U : TopologicalSpace.Opens M)
     (G : SmoothRiemannianMetric (𝓡 3) U) {W : Set M}

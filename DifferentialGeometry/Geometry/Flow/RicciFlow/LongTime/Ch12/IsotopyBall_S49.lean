@@ -3,20 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ForwardWindowD
 
 set_option autoImplicit false
 
-/-! # CH12-S49 G3a: `himage` and the space-time exhaustion indices
-
-* `mem_iff_of_fixed_S49`: a bijection fixing the complement of `S` pointwise preserves `S` (both
-  directions) — so a support-in-`B(ρ_j)` diffeomorphism `E_j(μ, ·)` of S8 v2 maps `B(4ρ_j)` to itself
-  (`himage` of the CX5 constructor with `A j = B(4 ρ_j)`, `U ⊆ B(4 ρ_j)`);
-* `exists_exhaustionIndex_S49`: indices `N₀ n` with `n ≤ ρ_j` for `j ≥ N₀ n` (for
-  `Ω = exhaustionSpaceTime_CX5 (B(n)) (t_{N₀ n})`; `p₀ ∈ B(n)`, `t₀ > t_{N₀ n}` then give
-  `p₀ ∈ B(ρ_j)` for the window `j` of `t₀` and for `j + 1`). -/
-
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem mem_iff_of_fixed_S49 {X : Type*} (e : X → X) (he : Function.Injective e) {S : Set X}
@@ -44,4 +35,4 @@ theorem exists_exhaustionIndex_S49 {ρ : ℕ → ℝ} (hlim : Tendsto ρ atTop a
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hlim.eventually (eventually_ge_atTop (m : ℝ)))
   exact ⟨N, hN⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -2,45 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07LevelSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardTypeGaf07
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 
-/-!
-# GAF07 fibre types: `j = 3` standard smooth `S²` / `T²` (review 70), `j = 1` circles
-
-Blueprint `master207B.tex`, GAF07 (B:6049–6063): "For `j = 3` they are smooth `S²` or `T²` fibers";
-review 70 (D70-2..4, lane C14-SLIM-STD). The weak theorem (`Gaf02Chain.gaf07_slim_level_GAFC`,
-homeomorphism to the original slim level) stays. Here the whole adjusted level
-`{p ∈ Y_i | g_i(p) = a}`, `|a| < 4·10⁵Δ`, of the chain's adjusted axis coordinate is the exact image
-of a smooth embedding (`IsSmoothEmbedding`) of the STANDARD `ClosureSphere` or of the standard
-`Torus`.
-
-Route: FC34's straight-line family `h_τ = (1 − τ)η_i + τg_i` on the slab of the centre's STORED
-packet (radius `r = 5·10⁵Δ`, normalized instances), regular along the level by the gauge estimates
-(`Gaf02Chain.gaf07_slim_gauge_GAFC`: LFR20.1's right inverse of gauge `≤ 4/3`,
-`‖Dg_i − Dη_i‖ < c₃`), with its whole trace in the compact slab `{|η_i| ≤ 4.01·10⁵Δ}`;
-C14-SLIM-STD's `SlimCentre.gaf07_slim_fibre_standard_type_SSTD` (for the manifold orientation `oM`,
-`K ≥ 5`) makes the end level `{h_1 = a}` diffeomorphic to `ClosureSphere` or `Torus`; the
-regular-fibre inclusion into `M` is a smooth embedding.
-
-* `Gaf02Chain.gaf07_slim_gauge_GAFC` (BASES-free): ONE `H ∈ [0, 1/1000)` with the right inverse and
-  the derivative comparison at every point of every `Y_i`.
-* `Gaf02Chain.gaf07_slim_level_standard_GAFC`: GAF07 `j = 3`, standard smooth type.
-* `surjective_mfderiv_straightLine_restrict_GAFC`: the gauge submersion criterion at one point of an
-  open set (generic).
-* `nonempty_homeomorph_circleLevel_circle_GAFC`, `Gaf02ChainE.gaf07_circle_whole_fibre_circle_GAFC`
-  (`j = 1`): every WHOLE circle fibre over `B₁` is homeomorphic to `Circle`.
-* Consumer `gaf07_slim_level_standard_C14Z_GAFC`: on the final family `LocalChartPacketsC14Z` (its
-  OWN orientation parameter `oM`), for a chain with (JA) on its `LocalChartPacketsC14` projection.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -61,8 +32,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- A straight-line slice `(1 − τ)η + τg`, restricted to an open set, is a submersion at `y` when
-`dη` has a right inverse of gauge `≤ K` and `|dg − dη| ≤ cν`, `cK < 1` (gauge form at one point). -/
 theorem surjective_mfderiv_straightLine_restrict_GAFC {M : Type*} [TopologicalSpace M]
     [ChartedSpace E3 M] (U : TopologicalSpace.Opens M) (η f : M → ℝ) (y : U) {τ : ℝ}
     (hτ : τ ∈ Icc (0 : ℝ) 1) (hη : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) η y)
@@ -91,9 +60,6 @@ theorem surjective_mfderiv_straightLine_restrict_GAFC {M : Type*} [TopologicalSp
   calc τ * ‖Df v - Dη v‖ ≤ 1 * ‖Df v - Dη v‖ := mul_le_mul_of_nonneg_right hτ.2 h0
     _ ≤ c * ν v := by rw [one_mul]; exact h1
 
-/-- **The original circle level is a topological circle** (LFR07's fibres are `S¹`,
-`CircleChart.nonempty_circle_diffeomorph`): for `‖a‖ < 100`,
-`{p ∈ B(c_i, 200ρ(c_i)) | η_i(p) = a} ≃ₜ Circle`. -/
 theorem nonempty_homeomorph_circleLevel_circle_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs
     K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset)
@@ -131,16 +97,12 @@ theorem nonempty_homeomorph_circleLevel_circle_GAFC (P : LocalChartPackets X g h
       continuous_toFun := ((continuous_subtype_val.subtype_mk _).subtype_mk _)
       continuous_invFun := ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _) }
 
-
 namespace Gaf02Chain
 
 variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **GAF07's slim gauge estimates** (BASES-free): with `c₃ < 1/1000` there is ONE `H ∈ [0, 1/1000)`
-such that at every point `y` of every slim domain `Y_i`, `dη_i` has a right inverse `R` with
-`√(R_i⁻²g(R w, R w)) ≤ (4/3)|w|` (LFR20.1) and `|dg_i(v) − dη_i(v)| ≤ H √(R_i⁻²g(v, v))`. -/
 theorem gaf07_slim_gauge_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) :
     ∃ H : ℝ, 0 ≤ H ∧ H < 1 / 1000 ∧
       ∀ (i : P.toLocalChartFamily.slim.finite_centres.toFinset), ∀ y ∈ gaf07SlimY_GAFC P i,
@@ -186,17 +148,13 @@ theorem gaf07_slim_gauge_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 
     refine (hder i y hy.1 (by nlinarith [hy.2]) v).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
 
-/-- **GAF07, `j = 3`, standard smooth type** (B:6049–6063; review 70): for a manifold orientation
-`oM`, packet jet order `K ≥ 5` and `c₃ < 1/1000`, for every slim index `i` and `|a| < 4·10⁵Δ` the
-WHOLE adjusted level `{p ∈ Y_i | g_i(p) = a}` is the exact image of a smooth embedding of the
-standard `ClosureSphere` or of the standard `Torus`. -/
 theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hK : 5 ≤ K) (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {a : ℝ}
     (ha : |a| < 4 * (10 ^ 5 * Δ)) :
     (∃ f : ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ f ∧
         range f = {p | p ∈ gaf07SlimY_GAFC P i ∧ C.gaf07SlimCoord_GAFC i p = a}) ∨
-      (∃ f : Torus → X, IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ f ∧
+      (∃ f : Topology.Torus → X, IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ f ∧
         range f = {p | p ∈ gaf07SlimY_GAFC P i ∧ C.gaf07SlimCoord_GAFC i p = a}) := by
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   set cc := P.slim.centre i.1 hj with hcc
@@ -210,7 +168,6 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
   set gi := C.gaf07SlimCoord_GAFC i with hgi
   have hval : ∀ y ∈ Yi, |gi y - cc.coord y| < 1 / 800 :=
     fun y hy => C.gaf07_slim_axis_value_GAFC hc i hy.1 hy.2
-  -- the slab of the stored packet is `Y_i` (radius `r = 5·10⁵Δ`)
   have hball : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) := by norm_num
   have hYmem : ∀ x : X, (ρ i.1)⁻¹ * dist x i.1 < 10 ^ 6 * Δ → |cc.coord x| < 5 * (10 ^ 5 * Δ) →
       x ∈ gaf07SlimY_GAFC P i := by
@@ -252,7 +209,6 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
   let kR : CompleteSpace X :=
     (mX.rescale_completeSpace_iff (ρ i.1)⁻¹ (inv_pos.mpr hri)).mpr hMc
   let a' : lineBallOpens (5 * (10 ^ 5 * Δ)) := ⟨a, mem_lineBallOpens_iff.mpr (by linarith only [ha, hΔ0])⟩
-  -- Elaborate the slab and its induced structures once.
   let U : TopologicalSpace.Opens X := realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
     P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ))
   have hSl : ∀ y : U, y.1 ∈ Yi := by
@@ -355,9 +311,6 @@ variable {vs ζ Λz : ℝ}
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **GAF07, `j = 1`: the whole circle fibres are circles** (B:6053–6055, topological type): for
-`w ∈ W₁` in the ratio piece of `i` (TCP01 range of the packet, `c₃ < 1/1000`), the WHOLE fibre
-`(π₁E)⁻¹(w)` is homeomorphic to `Circle`. -/
 theorem gaf07_circle_whole_fibre_circle_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
@@ -390,10 +343,6 @@ theorem gaf07_circle_whole_fibre_circle_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c 
 
 end Gaf02ChainE
 
-/-- **Consumer: GAF07 `j = 3` on the final family, standard smooth type** (review 70): for the final
-family `LocalChartPacketsC14Z` with its OWN orientation `oM` (`K ≥ 5`) and a chain with (JA) on its
-`LocalChartPacketsC14` projection, every whole adjusted slim level `{p ∈ Y_i | g_i(p) = a}`,
-`|a| < 4·10⁵Δ`, is the image of a smooth embedding of the standard `ClosureSphere` or `Torus`. -/
 theorem gaf07_slim_level_standard_C14Z_GAFC {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
@@ -403,7 +352,7 @@ theorem gaf07_slim_level_standard_C14Z_GAFC {vs ζ Λz : ℝ} {oM : ManifoldOrie
     (∃ f : ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ f ∧
         range f = {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
           C.toChain.gaf07SlimCoord_GAFC i p = a}) ∨
-      (∃ f : Torus → X, IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ f ∧
+      (∃ f : Topology.Torus → X, IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ f ∧
         range f = {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
           C.toChain.gaf07SlimCoord_GAFC i p = a}) :=
   C.toChain.gaf07_slim_level_standard_GAFC C.c_two_lt hK oM i ha

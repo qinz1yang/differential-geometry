@@ -39,8 +39,6 @@ theorem scale_bounds_of_scalar_bounds_of_local_pullback
 
 end DifferentialGeometry.Geometry.Curvature
 
-
-
 namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E F H H' M N : Type*}

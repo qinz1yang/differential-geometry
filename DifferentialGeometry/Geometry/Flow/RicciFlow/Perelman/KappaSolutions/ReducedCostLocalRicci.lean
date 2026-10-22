@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -149,4 +149,4 @@ theorem ricciTensor_le_on_endpoint_balls_of_sqrt_redLength_lipschitz
   · exact sqrt_redLength_le_on_ball_of_lipschitz F p x₁ z hs hA hcenter₁ (hlip x₁ z) hz
   · exact sqrt_redLength_le_on_ball_of_lipschitz F p x₂ z hs hA hcenter₂ (hlip x₂ z) hz
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

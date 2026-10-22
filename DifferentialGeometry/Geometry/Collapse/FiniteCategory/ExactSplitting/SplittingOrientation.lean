@@ -5,30 +5,6 @@ import DifferentialGeometry.Topology.Manifold.LinearModelChange
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalManifold
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
 
-/-!
-# LFR11, orientation clause, in general rank
-
-Chapter 13, row LFR11 (`thm:collapse-exact-splitting-regularity`), last two sentences: "An
-orientation of `N`, together with the ordered Euclidean factor, orients `Z`. Compatible smooth
-structures may be chosen as in LFR01." The factor `Z = t⁻¹(0)` of an exact splitting
-`e : M ≃ᵢ ℓ²(F × Y)` only has the `C^{K+1}` atlas of X96, so its orientation lives on a compatible
-smooth structure (a smooth carrier `φ : S → Z`):
-
-* `splittingCarrierOrientation`: for EVERY smooth manifold `S` and `C¹` immersion `φ : S → Z`
-  with `dim S = dim Z` (encoded by the index equivalence `σ`), an orientation `oM` of `M` and an
-  ordered basis `bF` of `F` orient `S`; `splittingCarrierOrientation_eq_iff`: a basis `b` of
-  `T_s S` is positive iff the ordered frame `(X_{bF a})_a, (dι dφ (b i))_i` is positive for `oM`,
-  where `X = splittingFrame` is the parallel frame with `dt (X_u) = u`;
-* `splittingCarrierFrame_eq_mfderiv_product`: that frame is `DΨ_{(0, φ s)} ∘ (id × dφ_s)` for the
-  actual product map `Ψ`, i.e. the orientation is the one making `Ψ` orientation-compatible with
-  the product orientation of `F × S` on the zero slice;
-* `exists_oriented_smoothCarrier_splittingFactor`: a smooth carrier exists, modelled on any `V`
-  with a linear identification `P ≃L V`, `C^{K+1}`-diffeomorphic to `Z`, and oriented as above.
-
-General rank `j = dim F`, general dimension; the rank-one 3-dimensional case was
-`surfaceFactor_smoothCarrier_oriented`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -61,7 +37,6 @@ variable {V HS S : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDime
   [IsManifold IS ∞ S] {ιF : Type*}
 
 omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
-/-- The composite `S → Z → M` of a carrier map is `C¹`. -/
 theorem contMDiff_val_comp_carrier
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -75,7 +50,6 @@ theorem contMDiff_val_comp_carrier
   exact ((contMDiff_splittingFactor_val g hr hnorm e).of_le h1).comp hφ
 
 omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
-/-- The columns of the splitting frame along a carrier map are continuous. -/
 theorem continuous_splittingFrame_carrier
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -89,7 +63,6 @@ theorem continuous_splittingFrame_carrier
     (continuous_const.prodMk (contMDiff_val_comp_carrier g hr hnorm e φ hφ).continuous)
 
 omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
-/-- The derivative of `S → Z → M` is `dι ∘ dφ`. -/
 theorem mfderiv_val_comp_carrier
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -157,8 +130,6 @@ private theorem splitFrame_eq_zero_of_projection
   exact Prod.ext hu hv
 
 omit [IsManifold IS ∞ S] in
-/-- **The frame `(u, v) ↦ X_u + dι dφ v` is bijective** for a carrier immersion of the right
-dimension. -/
 theorem bijective_splittingFrame_carrier
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -203,8 +174,6 @@ theorem bijective_splittingFrame_carrier
     exact hw
   exact ⟨hinj', (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj'⟩
 
-/-- **LFR11, orientation clause (general rank), on a smooth carrier.** An orientation of `M` and
-the ordered Euclidean factor `bF` orient every smooth carrier `φ : S → Z` of the zero factor. -/
 def splittingCarrierOrientation
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -221,8 +190,6 @@ def splittingCarrierOrientation
     (continuous_splittingFrame_carrier g hr hnorm e φ hφ)
     (bijective_splittingFrame_carrier g hr hnorm e bF σ φ hφ hinj) oM
 
-/-- **Characterisation.** A basis `b` of `T_s S` is positive for `splittingCarrierOrientation`
-iff the ordered frame `(X_{bF a})_a, (dι dφ (b i))_i` is positive for `oM`. -/
 theorem splittingCarrierOrientation_eq_iff
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     {hr : 2 ≤ r}
@@ -242,7 +209,6 @@ theorem splittingCarrierOrientation_eq_iff
   ambientSplitSmoothOrientation_eq_iff _ _
 
 omit [IsManifold IS ∞ S] in
-/-- The vectors of the ordered frame: first the parallel fields `X_{bF a}`, then `dι dφ (b i)`. -/
 theorem splittingCarrierFrame_apply
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -275,8 +241,6 @@ theorem splittingCarrierFrame_apply
       (b i)).trans (mfderiv_val_comp_carrier g hr hnorm e φ hφ s (b i))
 
 omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
-/-- **Compatibility with the product orientation.** The ordered frame at `s` is the derivative of
-the actual product map `Ψ` at `(0, φ s)` precomposed with `id × dφ_s`. -/
 theorem splittingCarrierFrame_eq_mfderiv_product
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -321,10 +285,6 @@ private theorem natCast_add_one_eq (k : ℕ) : (((k : ℕ∞) : ℕ∞ω) + 1) =
   push_cast
   rfl
 
-/-- **LFR11, orientation clause (general rank): existence of an oriented compatible smooth
-structure.** The zero factor `Z` has a smooth carrier `S`, modelled on any `V` linearly identified
-with `P`, `C^{K+1}`-diffeomorphic to `Z` (`K = k + 1` the order of `g`), oriented by `oM` and the
-ordered Euclidean factor `bF` as in `splittingCarrierOrientation_eq_iff`. -/
 theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M] {k : ℕ}
     (g : ContMDiffRiemannianMetric I (((k : ℕ∞) : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hk : 2 ≤ (k : ℕ∞))

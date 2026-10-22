@@ -4,7 +4,7 @@ import Mathlib.Topology.Sequences
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Filter Metric
 open scoped Topology
@@ -61,4 +61,4 @@ theorem exists_subsequence_moving_pointed_limit [ProperSpace Y]
     exact marked_point_limit_dist (fun i => f (χ i))
       (hR.comp hχ.tendsto_atTop) (hε.comp hχ.tendsto_atTop) (fun i => hc (χ i)) hy hd
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

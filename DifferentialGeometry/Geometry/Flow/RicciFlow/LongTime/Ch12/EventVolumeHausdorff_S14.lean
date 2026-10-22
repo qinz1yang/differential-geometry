@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
 open scoped Manifold ContDiff ENNReal Topology NNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Metric
 
@@ -17,11 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
 
-/-- A map that is locally distance non-increasing (for the length distances of two smooth
-Riemannian metrics on three-manifolds) at every point of a measurable set `A` does not increase
-Riemannian volume: `vol_h (f '' A) ≤ vol_g A`.  Route: `ℋ³ = vol` on both sides
-(`lengthMetric_normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure`), a countable
-disjointed cover of `A`, and `normalizedHausdorffMeasure_image_le`. -/
 theorem riemannianVolumeMeasure_image_le_of_local_edist_le_S14
     (hE : Module.finrank ℝ E = 3) (hF : Module.finrank ℝ F = 3)
     {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T3Space X]
@@ -98,4 +93,4 @@ theorem riemannianVolumeMeasure_image_le_of_local_edist_le_S14
         (measure_iUnion hBdisj hBmeas).symm
     _ = (normalizedHausdorffMeasure 3 : Measure X) A := by rw [← hAB]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

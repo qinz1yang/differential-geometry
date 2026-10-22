@@ -1,28 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 
-/-!
-# Profile and bridges of the flat compact fold
-
-Lane CF, tier 2, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §3). The three moduli are linear in the canonical
-distances `canon j = ‖z - vⱼ‖ - radⱼ` with slope `profileSlope = 2/5`:
-`modOne = 3/2 + κ canon₁` (the circle about `+3/2`, image of `v₁`), `modTwo = 3/2 + κ canon₂`
-(about `-3/2`, image of `v₂`) and `modThree = 3 - κ canon₃` (about `0`, the outer cone `v₃`). On
-the triangle `|canon j| < 1` (`canon_mem`), so `modOne, modTwo ∈ (11/10, 19/10)` and
-`modThree ∈ (13/5, 17/5)`.
-
-The bridges are A4's `twoCircle` with the cofactor obtained from the segment identities of
-`CompactFoldEuclid`: `bridgeOne` (wall `1`, circles `|u| = modThree`, `|u - 3/2| = modOne`),
-`bridgeZero` (wall `0`, `|u| = modThree`, `|u + 3/2| = modTwo`) and `bridgeTwo` (wall `2`,
-`|u - 3/2| = modOne`, `|u + 3/2| = modTwo`). On the open domains `domOne`, `domZero`, `domTwo`
-(the cofactor denominators are positive and `‖z‖ < 2`), which contain the triangle minus the two
-vertices of the wall, each bridge is smooth, lies on its two circles, and has the sign of the side
-function of its wall as the sign of its imaginary part. Each bridge satisfies the wall identity
-`bridge ∘ refl = conj ∘ bridge` everywhere. On the triangle `Re bridgeOne > 0`,
-`Re bridgeZero < 0`, `‖bridgeTwo‖ < 3/2` and `‖bridgeOne‖, ‖bridgeZero‖ > 5/2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +8,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace EuclidShape
 
@@ -313,7 +291,6 @@ theorem heron_bridgeTwo {z : ℂ} (hz : z ∈ σ.domTwo) :
   rw [this, e]
   ring
 
-
 theorem exp_neg_mul_vertexOne :
     exp (-((σ.θ₃ : ℂ) * I)) * σ.vertexOne = (Real.sin σ.θ₂ : ℂ) := by
   rw [vertexOne, mul_left_comm, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
@@ -500,7 +477,6 @@ theorem bridgeTwo_refl_two (z : ℂ) : σ.bridgeTwo (σ.refl 2 z) = conj (σ.bri
   rw [bridgeTwo, bridgeTwo, modOne, modOne, modTwo, modTwo, h0, h1, hb, wallSide_refl,
     twoCircle_neg]
 
-
 theorem contDiff_re_aux : ContDiff ℝ ∞ (fun z : ℂ => z.re) := reCLM.contDiff
 
 theorem contDiff_im_aux : ContDiff ℝ ∞ (fun z : ℂ => z.im) := imCLM.contDiff
@@ -674,4 +650,4 @@ theorem norm_bridgeTwo_lt {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vert
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

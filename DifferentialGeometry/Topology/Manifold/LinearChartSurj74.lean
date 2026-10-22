@@ -1,19 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
 
-/-!
-# Submersions into a subset in chart form from a chart-coordinate submersion (equal dimension)
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN2), G31 (kernel), companion of `LinearChartMaps74`. For a map
-`f : N → W` into a subset `W ⊆ H` in chart form whose model is `E` (so `T_y W = E` and
-`dim T_y W = dim E`): if `κ ∘ ι ∘ f` is a submersion at `x` for a continuous linear
-`κ : H →L[ℝ] E` (a chart coordinate of some marked piece), then `f` is a submersion at `x`.
-`d(κ ∘ ι) : E → E` is an endomorphism of a finite-dimensional space that is onto (it is the left
-factor of an onto composite), hence injective, hence `df` is onto.
-
-* `surjective_mfderiv_of_comp_surjective_R74`: `d(g ∘ ψ)` onto ⟹ `dg` onto;
-* `surjective_mfderiv_of_coord_surjective_R74`: the statement above.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +15,6 @@ variable {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [Topologic
   {J : ModelWithCorners ℝ EX HX} {Xs : Type*} [TopologicalSpace Xs] [ChartedSpace HX Xs]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- If the differential of `g ∘ ψ` at `p` is onto, so is the differential of `g` at `ψ p`. -/
 theorem surjective_mfderiv_of_comp_surjective_R74 {ψ : Xs → Mf} {g : Mf → F} (p : Xs)
     {f : Xs → F} (hfg : ∀ q, f q = g (ψ q)) (hψ : MDifferentiableAt J I ψ p)
     (hg : MDifferentiableAt I 𝓘(ℝ, F) g (ψ p))
@@ -44,8 +29,6 @@ theorem surjective_mfderiv_of_comp_surjective_R74 {ψ : Xs → Mf} {g : Mf → F
     exact h
   exact Function.Surjective.of_comp h'
 
-/-- Surjectivity of the differential transfers along the inclusion of an open set (pointwise
-form of `mfderiv_comp_subtype_val_R74`, avoiding the two tangent-space types of `U` and `Mf`). -/
 theorem surjective_mfderiv_subtype_val_R74 (U : TopologicalSpace.Opens Mf) {f : Mf → F}
     {g : U → F} (hg : ∀ z : U, g z = f z) (x : U) (hf : MDifferentiableAt I 𝓘(ℝ, F) f (x : Mf))
     (h : Function.Surjective (mfderiv I 𝓘(ℝ, F) f (x : Mf))) :
@@ -58,9 +41,6 @@ theorem surjective_mfderiv_subtype_val_R74 (U : TopologicalSpace.Opens Mf) {f : 
 variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] {W : Set H} [ChartedSpace E W]
 
-/-- **Submersion into a chart-form subset from a chart-coordinate submersion**: if
-`κ ∘ ι ∘ f` has onto differential at `x` (`κ : H →L[ℝ] E` linear, `ι` the inclusion of `W`), so
-does `f`. -/
 theorem surjective_mfderiv_of_coord_surjective_R74
     (hval : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, H) ∞ (Subtype.val : W → H)) (κ : H →L[ℝ] E)
     {f : Xs → W} (hf : ContMDiff J 𝓘(ℝ, E) ∞ f) (x : Xs)
@@ -78,7 +58,6 @@ theorem surjective_mfderiv_of_coord_surjective_R74
     have hvf : MDifferentiableAt J 𝓘(ℝ, H) ((Subtype.val : W → H) ∘ f) x := hvd.comp x hfd
     rw [mfderiv_comp x hkd hvf, mfderiv_comp x hvd hfd]
     rfl
-  -- the endomorphism `C = dκ ∘ dι` of `E` is onto, hence injective, hence `df` is onto
   let C : E →L[ℝ] E := (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) κ ((f x : W) : H)).comp
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, H) (Subtype.val : W → H) (f x))
   have hcomp : Function.Surjective (C.comp (mfderiv J 𝓘(ℝ, E) f x)) := by

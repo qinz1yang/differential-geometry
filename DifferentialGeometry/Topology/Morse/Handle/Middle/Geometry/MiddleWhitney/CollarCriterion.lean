@@ -49,7 +49,6 @@ theorem isWhitneyCollar_of_local (D : GradientLikeStrip I f a b crit) {p q : M} 
       corner₁ := hx₁
       corner₂ := hx₂ }
 
-
 theorem isWhitneyCollar_of_cornerFormula (D : GradientLikeStrip I f a b crit) {p q : M}
     (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
     (hkq : (D.chart q hq).k = ℓ + 1) {ε c : ℝ} {x x₁ x₂ : M} {U : Set (Fin (n - 1) → ℝ)}
@@ -263,7 +262,6 @@ theorem isWhitneyCollar_of_cornerFormula (D : GradientLikeStrip I f a b crit) {p
         v.ofLp ⟨ja, by rw [hkp]; exact hja⟩) hA0
       simp only [hA, PiLp.toLp_apply, PiLp.zero_apply] at this
       exact hja0 this
-
 
 end GradientLikeStrip
 

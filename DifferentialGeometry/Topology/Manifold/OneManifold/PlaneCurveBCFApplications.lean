@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurveBCF
 
-/-!
-# Consumer of `exists_curve_of_independent_BCF`: the coordinate axes of the plane (lane S-BCF03)
-
-`exists_curve_coordinates_BCF`: for `u = x₀`, `w = x₁` (independent differentials at `0`) the lemma
-applies with `P = ℝ²` and gives a smooth curve `c` with `x₀ ∘ c = 0`, `x₁ ∘ c = id` (the axis).
--/
-
 set_option autoImplicit false
 
 open Set Function

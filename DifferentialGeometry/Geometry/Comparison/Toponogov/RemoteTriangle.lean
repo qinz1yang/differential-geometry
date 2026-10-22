@@ -16,7 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u uE uH
 
@@ -35,7 +35,6 @@ def RemotePointTriangle {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
                     (riemannianEDistOf (I := I) g p y).toReal ∧
                   3 / 2 * (riemannianEDistOf (I := I) g p y).toReal ≤
                     (riemannianEDistOf (I := I) g p w).toReal
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -210,6 +209,6 @@ theorem remotePointTriangle : RemotePointTriangle I := by
     simpa only [riemannianEDistOf] using
       remote_point_triangle_of_compatible_metric (I := I) g hEnorm hcone p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

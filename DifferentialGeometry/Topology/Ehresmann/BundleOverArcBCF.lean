@@ -3,25 +3,6 @@ import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.Compact
 
-/-!
-# A bundle with compact fibre over an arc is trivial (lane S-BCF03; annulus kernel of BCF03 G7)
-
-Kernel of `annulus_param` of `EmbeddedFacePartition_BCF`: if a map `π : Wt → Z` has, over a
-neighbourhood (in `[0, 1]`) of every point of an injective arc `a : [0, 1] → Z`, a continuous
-injective whole-fibre parametrization `τ : Q × U → Wt` of `P ∩ π⁻¹(a U)` with
-`π (τ (z, s)) = a s`, and `Q` is compact and `Wt` Hausdorff, then there is ONE such
-parametrization `E : Q × [0, 1] → Wt` of `P ∩ π⁻¹(a [0, 1])`.
-
-Route: a Lebesgue subdivision `0 = s₀ < ⋯ < s_M = 1` of `[0, 1]` into windows inside single local
-trivializations; the pieces are glued one window at a time at a single point `s_k`, adjusting the
-next trivialization by the fibre homeomorphism `ρ = τ(·, s_k)⁻¹ ∘ E(·, s_k)` of `Q` (a bundle over
-an interval needs no path in the structure group).
-
-* `image_slice_BCF`, `image_restrict_BCF`: slices and sub-windows of a whole-fibre parametrization;
-* `glue_step_BCF`: one gluing step;
-* **`exists_bundle_trivialization_over_arc_BCF`**: the kernel.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology Metric
@@ -32,7 +13,6 @@ section Arc
 
 variable {Q Wt Z : Type*} {π : Wt → Z} {a : ℝ → Z} {P : Set Wt}
 
-/-- The slice `{b}` of a whole-fibre parametrization over `A`: the whole fibre over `a b`. -/
 theorem image_slice_BCF {A : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1)) (hA : A ⊆ Icc 0 1)
     (hFπ : ∀ z, ∀ s ∈ A, π (F (z, s)) = a s)
     (hFim : F '' (univ ×ˢ A) = P ∩ π ⁻¹' (a '' A)) {b : ℝ} (hb : b ∈ A) :
@@ -57,8 +37,6 @@ theorem image_slice_BCF {A : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0
     have : s = b := ha (hA hs) (hA hb) hsb
     exact ⟨(z, s), ⟨mem_univ _, this⟩, rfl⟩
 
-/-- A sub-window `S ⊆ A` of a whole-fibre parametrization over `A` parametrizes the fibres over
-`a S`. -/
 theorem image_restrict_BCF {A S : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1))
     (hA : A ⊆ Icc 0 1) (hS : S ⊆ A) (hFπ : ∀ z, ∀ s ∈ A, π (F (z, s)) = a s)
     (hFim : F '' (univ ×ˢ A) = P ∩ π ⁻¹' (a '' A)) :
@@ -83,8 +61,6 @@ theorem image_restrict_BCF {A S : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (
 
 variable [TopologicalSpace Q] [TopologicalSpace Wt] [CompactSpace Q] [Nonempty Q] [T2Space Wt]
 
-/-- **One gluing step.** A whole-fibre parametrization `E` over `[0, b]` and a local one `τ` over a
-window `U ⊇ [b, c]` give a whole-fibre parametrization over `[0, c]`. -/
 theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ 1)
     {E : Q × ℝ → Wt} (hEc : ContinuousOn E (univ ×ˢ Icc 0 b)) (hEi : InjOn E (univ ×ˢ Icc 0 b))
     (hEπ : ∀ z, ∀ s ∈ Icc (0 : ℝ) b, π (E (z, s)) = a s)
@@ -100,7 +76,6 @@ theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc :
   have hbI : b ∈ U ∩ Icc (0 : ℝ) 1 := ⟨hIU ⟨le_rfl, hbc⟩, hb, hbc.trans hc⟩
   have hIcc : Icc b c ⊆ U ∩ Icc (0 : ℝ) 1 := fun s hs =>
     ⟨hIU hs, hb.trans hs.1, hs.2.trans hc⟩
-  -- the two slices over `a b`
   have hEb : E '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} :=
     image_slice_BCF ha (fun s hs => ⟨hs.1, hs.2.trans (hbc.trans hc)⟩) hEπ hEim ⟨hb, le_rfl⟩
   have hτb : τ '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} :=
@@ -140,7 +115,6 @@ theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc :
       subst hsb
       exact ⟨z, rfl⟩
   have hhemb : IsEmbedding h := (hhc.isClosedEmbedding hhi).isEmbedding
-  -- the fibre homeomorphism `ρ = h⁻¹ ∘ g`
   have hgr : ∀ z, g z ∈ range h := fun z => by rw [hrh, ← hrg]; exact mem_range_self z
   set ρ : Q → Q := fun z => Function.invFun h (g z) with hρ
   have hρh : ∀ z, h (ρ z) = g z := fun z => Function.invFun_eq (hgr z)
@@ -154,7 +128,6 @@ theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc :
     have : h z' ∈ range g := by rw [hrg, ← hrh]; exact mem_range_self z'
     obtain ⟨z, hz⟩ := this
     exact ⟨z, hhi (by rw [hρh z, hz])⟩
-  -- the glued map
   let E' : Q × ℝ → Wt := fun q => if q.2 ≤ b then E q else τ (ρ q.1, q.2)
   have hsplit : (univ : Set Q) ×ˢ Icc (0 : ℝ) c =
       (univ ×ˢ Icc 0 b) ∪ (univ ×ˢ Icc b c) := by
@@ -250,8 +223,6 @@ theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc :
         obtain ⟨z, rfl⟩ := hρs z'
         exact ⟨(z, s), ⟨mem_univ _, hs0', hsc'⟩, by simp [E', hs]⟩
 
-/-- **A bundle with compact fibre over an injective arc is trivial** (the kernel of
-`annulus_param`): see the module docstring. -/
 theorem exists_bundle_trivialization_over_arc_BCF (ha : InjOn a (Icc 0 1))
     (hloc : ∀ t ∈ Icc (0 : ℝ) 1, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ∃ τ : Q × ℝ → Wt,
       ContinuousOn τ (univ ×ˢ (U ∩ Icc 0 1)) ∧ InjOn τ (univ ×ˢ (U ∩ Icc 0 1)) ∧

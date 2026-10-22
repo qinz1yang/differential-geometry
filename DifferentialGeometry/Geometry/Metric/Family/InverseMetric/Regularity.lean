@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 
-
 noncomputable section
-
 
 open Set Function Bundle
 open scoped Topology Manifold BigOperators ContDiff Matrix

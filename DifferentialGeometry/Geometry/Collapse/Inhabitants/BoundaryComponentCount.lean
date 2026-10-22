@@ -1,17 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
 import DifferentialGeometry.Topology.Connected.FinitePartitions
 
-/-!
-Every nearly cuspidal boundary of the fixed annulus times circle carrier has two components.
-The component labels are compared with the two actual connected closed end tori, independently
-of the metric and of any particular choice of the boundary packet.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Seifert GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse

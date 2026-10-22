@@ -49,11 +49,9 @@ private theorem finite_euler_of_attachment
   have hBχ := eulerChar_boundary k n
   exact ⟨hP, by change DifferentialGeometry.Homology.eulerChar k (TopCat.of B) = _ at hBχ; omega⟩
 
-
 theorem finiteHomologyType_of_attachment (hX : DifferentialGeometry.Homology.finiteHomologyType k X) :
     DifferentialGeometry.Homology.finiteHomologyType k P :=
   (finite_euler_of_attachment k h hX).1
-
 
 theorem eulerChar_attachment (hX : DifferentialGeometry.Homology.finiteHomologyType k X) :
     DifferentialGeometry.Homology.eulerChar k P = DifferentialGeometry.Homology.eulerChar k X + (-1 : ℤ)^n :=

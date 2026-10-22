@@ -1,32 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportEdgeModels74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportEdgeCross74
 
-/-!
-# Draft 74, D74-6: the edge component models transported between carriers of ANY kinds
-
-Lane O-CROSS, G3. Same construction as `EdgeComponentModels.mapCarrier74` (lane C14-REG-CHAIN,
-G20) over `EdgeBundle.mapCarrierCross74`: **`EdgeComponentModels.mapCarrierCross74 e M`**,
-`EdgeComponentModels.mapCarrierCross74_circleTriv`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 attribute [local instance] diskChartsEdges_FC39P0
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-/-- **The edge component models transported along `e`** (carriers of ANY kinds). -/
 def EdgeComponentModels.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {P : EdgeBundle W₀} (M : EdgeComponentModels P) :
     EdgeComponentModels (P.mapCarrierCross74 e) where
@@ -116,7 +107,6 @@ def EdgeComponentModels.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model,
     rw [h, image_comp, M.circleTriv_rim j z]
     rfl
 
-/-- The transported edge-circle pieces are `e ∘ circleTriv j` and keep the counts. -/
 theorem EdgeComponentModels.mapCarrierCross74_circleTriv
     (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier) {P : EdgeBundle W₀}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) :
@@ -125,4 +115,4 @@ theorem EdgeComponentModels.mapCarrierCross74_circleTriv
       (M.mapCarrierCross74 e).circleCount = M.circleCount :=
   ⟨rfl, rfl, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

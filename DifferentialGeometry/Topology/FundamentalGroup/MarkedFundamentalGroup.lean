@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology CategoryTheory
 open scoped ContinuousMap
 noncomputable section
@@ -71,4 +71,4 @@ theorem common_core_kernel {T : Type*} [TopologicalSpace T]
   rw [composite_kernel a jm t hm, composite_kernel a jp t hp]
 
 end
-end GC.Topology
+end DifferentialGeometry.Topology

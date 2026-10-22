@@ -1,46 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.DiskBoundaryGerm
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-!
-# Polar re-modelling of a disk along a regular boundary-defining function
-
-Review 44 item (3) (R1, lane LFR28-ROW3). Let `S` be a manifold with boundary with a
-diffeomorphism `D₀ : ClosedCell (m + 1) ≃ₘ S`, and let `T : S → ℝ` be smooth on an open
-neighbourhood `V` of `∂S` with `T = c` on `∂S`, `T ≤ c` on `V` and `dT ≠ 0` on `∂S` (an ARBITRARY
-regular boundary-defining function, as the review's disposition 3(b) requires). Then
-`exists_diskDiffeomorph_polar_of_boundaryDefining` gives `δ ∈ (0, η)` and a diffeomorphism
-`D : ClosedCell (m + 1) ≃ₘ S` with
-
-* `T (D z) = c + κ (‖z‖ - 1)` for `1 - δ < ‖z‖` (so `T ∘ D (r θ̂)` is radial near the boundary and
-  the angle is the cell's standard one),
-* `D = D₀` on the boundary sphere and on `‖z‖ ≤ 1 - η`.
-
-`exists_diskDiffeomorph_polar_radial` is the two-dimensional form with the review's hypothesis
-`∂S = {T = c}` (on `V`) and the conclusion written in polar coordinates `r θ̂`.
-
-Construction. The core is `exists_closedCellDiffeomorph_polar` on the cell itself (`u = T ∘ D₀`):
-1. a cut-off of `u` near the sphere has a smooth half-space extension `G : ℝᵐ⁺¹ → ℝ`;
-2. `G = c` on the sphere, so its derivative vanishes on tangent directions
-   (`fderiv_apply_eq_zero_of_eqOn_unitSphere`); regularity of `u` gives `dG x ≠ 0`, hence the radial
-   derivative `dG x x ≠ 0` (`fderiv_apply_self_ne_zero_of_eqOn_unitSphere`);
-3. the radial normalization `h z = (1 + κ⁻¹ (G z - c)) • (‖z‖⁻¹ • z)` (`boundaryPolarMap`) is the
-   identity on the sphere and has bijective derivative there (`bijective_fderiv_boundaryPolarMap`),
-   so it is a partial diffeomorphism near the sphere; `‖h z‖ = 1 + κ⁻¹ (G z - c)`;
-4. the inverse germ `F = h⁻¹` on a thin annulus maps the outside of the ball to the outside
-   (by `u ≤ c` inside and injectivity of `h`); the tree's sphere-germ isotopy
-   (`PartialDiffeomorph.exists_contDiff_compact_isotopy_eqOn_sphere_neighborhood_of_mapsTo_compl_ball`,
-   the same ambient step as in `exists_diskDiffeomorph_eq_boundaryGerm`) realizes `F` near the
-   sphere by a diffeomorphism of the plane preserving the ball and supported in `{‖x‖ > 1 - η}`;
-   restricted to the cell (`closedCellDiffeomorph`) it is `ψ`, and `u (ψ z) = G (F z)` with
-   `‖z‖ = ‖h (F z)‖ = 1 + κ⁻¹ (G (F z) - c)`.
-
-Strengthening against the brief: no gradient-like collar of `∂S` is assumed (the radial lines of
-`D₀` serve as the transverse field), and `∂S = {T = c}` is used only in the direction
-`∂S ⊆ {T = c}`. Deviation: the germ is produced on the ambient plane, so the ambient step of
-`exists_diskDiffeomorph_eq_boundaryGerm` is used directly instead of that lemma (whose input is a
-partial diffeomorphism of the closed cell).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -54,8 +14,6 @@ section Sphere
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- A function constant on the unit sphere has vanishing derivative along the tangent
-directions of the sphere. -/
 theorem fderiv_apply_eq_zero_of_eqOn_unitSphere {G : E → ℝ} {c : ℝ}
     (hGc : ∀ y : E, ‖y‖ = 1 → G y = c) {x : E} (hx : ‖x‖ = 1) (hG : DifferentiableAt ℝ G x)
     {v : E} (hv : ⟪x, v⟫ = 0) : fderiv ℝ G x v = 0 := by
@@ -93,8 +51,6 @@ theorem fderiv_apply_eq_zero_of_eqOn_unitSphere {G : E → ℝ} {c : ℝ}
   have hvw : v = ‖v‖ • w := by rw [hwdef, smul_smul, mul_inv_cancel₀ hnv.ne', one_smul]
   rw [hvw, map_smul, hw0, smul_zero]
 
-/-- A function constant on the unit sphere with nonzero derivative at a point of the sphere has
-nonzero radial derivative there. -/
 theorem fderiv_apply_self_ne_zero_of_eqOn_unitSphere {G : E → ℝ} {c : ℝ}
     (hGc : ∀ y : E, ‖y‖ = 1 → G y = c) {x : E} (hx : ‖x‖ = 1) (hG : DifferentiableAt ℝ G x)
     (hne : fderiv ℝ G x ≠ 0) : fderiv ℝ G x x ≠ 0 := by
@@ -108,7 +64,6 @@ theorem fderiv_apply_self_ne_zero_of_eqOn_unitSphere {G : E → ℝ} {c : ℝ}
   rw [hdec, map_add, map_smul, h0, smul_zero, zero_add,
     fderiv_apply_eq_zero_of_eqOn_unitSphere hGc hx hG horth, zero_apply]
 
-/-- The derivative of `z ↦ ‖z‖⁻¹` at a point of the unit sphere sends that point to `-1`. -/
 theorem fderiv_norm_inv_apply_self {x : E} (hx : ‖x‖ = 1) :
     fderiv ℝ (fun z : E => ‖z‖⁻¹) x x = -1 := by
   have hx0 : x ≠ 0 := by rintro rfl; simp at hx
@@ -139,8 +94,6 @@ theorem fderiv_norm_inv_apply_self {x : E} (hx : ‖x‖ = 1) :
     simp only [comp_apply, norm_smul, hx, mul_one, Real.norm_eq_abs, abs_of_pos ht]
   exact (hinv.congr_of_eventuallyEq hev).unique hcomp |>.symm
 
-/-- The radial normalization of a function near the unit sphere:
-`z ↦ (1 + κ⁻¹ (G z - c)) • (‖z‖⁻¹ • z)`. Its norm is `1 + κ⁻¹ (G z - c)`. -/
 def boundaryPolarMap (G : E → ℝ) (c κ : ℝ) (z : E) : E :=
   (1 + κ⁻¹ * (G z - c)) • (‖z‖⁻¹ • z)
 
@@ -160,8 +113,6 @@ theorem contDiffOn_boundaryPolarMap {G : E → ℝ} (hG : ContDiff ℝ ∞ G) (c
   exact (contDiffAt_const.add (contDiffAt_const.mul (hG.contDiffAt.sub contDiffAt_const))).smul
     (((contDiffAt_norm ℝ hz).inv (norm_ne_zero_iff.mpr hz)).smul contDiffAt_id)
 
-/-- The derivative of the radial normalization is bijective at the unit sphere when `G` is
-constant on the sphere with nonzero derivative there. -/
 theorem bijective_fderiv_boundaryPolarMap [FiniteDimensional ℝ E] {G : E → ℝ} {c κ : ℝ}
     (hGc : ∀ y : E, ‖y‖ = 1 → G y = c) {x : E} (hx : ‖x‖ = 1) (hG : DifferentiableAt ℝ G x)
     (hne : fderiv ℝ G x ≠ 0) (hκ : κ ≠ 0) :
@@ -215,11 +166,6 @@ section Cell
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **Polar re-modelling on the closed cell.** A function `u` on `ClosedCell (m + 1)`, smooth on
-an open neighbourhood `W` of the boundary sphere, equal to `c` on the sphere, `≤ c` on `W` and
-regular on the sphere, is made radial near the sphere by a diffeomorphism of the cell that fixes
-the sphere pointwise and is the identity on `‖z‖ ≤ 1 - η`:
-`u (ψ z) = c + κ (‖z‖ - 1)` for `‖z‖ > 1 - δ`. -/
 theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) → ℝ}
     {W : Set (ClosedCell (m + 1))} (hW : IsOpen W)
     (hSW : ∀ z : ClosedCell (m + 1), ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ = 1 → z ∈ W)
@@ -235,7 +181,6 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
           ψ z ∈ W ∧ u (ψ z) = c + κ * (‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ - 1)) ∧
         (∀ z : ClosedCell (m + 1), ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ = 1 → ψ z = z) ∧
         (∀ z : ClosedCell (m + 1), ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 - η → ψ z = z) := by
-  -- 1. a collar inside `W`
   obtain ⟨U, hUo, hUs⟩ := isOpen_induced_iff.mp hW
   have hSU : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ⊆ U := by
     intro x hx
@@ -262,7 +207,6 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       hthick (mem_thickening_sphere_of_abs_norm_sub_one_lt hz0 habs)
     rw [← hUs]
     exact hzU
-  -- 2. the cut-off and the half-space extension `G`
   set a : ℝ := 1 - δ₀ / 2 with hadef
   set b : ℝ := 1 - δ₀ / 4 with hbdef
   have ha0 : 0 < a := by rw [hadef]; linarith only [hδ₀1]
@@ -320,7 +264,6 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     have h1 := hGeq ⟨y, hy.le⟩ (by change b ≤ ‖y‖; rw [hy, hbdef]; linarith only [hδ₀])
     rw [huc ⟨y, hy.le⟩ hy] at h1
     exact h1
-  -- 3. regularity of `G` on the sphere
   have hGne : ∀ x : EuclideanSpace ℝ (Fin (m + 1)), ‖x‖ = 1 → fderiv ℝ G x ≠ 0 := by
     intro x hx h0
     let xc : ClosedCell (m + 1) := ⟨x, hx.le⟩
@@ -339,7 +282,6 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       ((hval xc).mdifferentiableAt (by simp)), mfderiv_eq_fderiv, h0']
     ext v
     simp
-  -- 4. the radial normalization is a local diffeomorphism at the sphere
   let h := boundaryPolarMap G c κ
   have hhs : ContMDiffOn (𝓡 (m + 1)) (𝓡 (m + 1)) ∞ h {z | z ≠ 0} :=
     (contDiffOn_boundaryPolarMap hG c κ).contMDiffOn
@@ -367,7 +309,6 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     rwa [hhS x (mem_sphere_zero_iff_norm.mp hx), hhS y (mem_sphere_zero_iff_norm.mp hy)] at hxy
   obtain ⟨φ, hφs, hφh⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hloc (isCompact_sphere _ _) (NormedSpace.sphere_nonempty.mpr zero_le_one) hinjS
-  -- 5. the annulus where `|G - c| < κ / 2`
   have hO₁ : IsOpen {z : EuclideanSpace ℝ (Fin (m + 1)) | |G z - c| < κ / 2} :=
     isOpen_lt ((hG.continuous.sub continuous_const).abs) continuous_const
   have hSO₁ : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ⊆
@@ -408,7 +349,6 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     have h3 : -(κ / 2) * κ⁻¹ = -(1 / 2) := by field_simp
     rw [h3] at h2
     linarith only [h2, mul_comm (G z - c) κ⁻¹]
-  -- 6. the inverse germ `F`
   let φA := DifferentialGeometry.Topology.PartialDiffeomorph.restrict φ Ann hAnn
   have hφAapp : ∀ z, φA z = h z := fun z => congrFun hφh z
   let F := φA.symm
@@ -470,7 +410,6 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       rw [hφh, hhz', hhS n hn1]
     have : ‖F w‖ = 1 := by rw [heq, hn1]
     linarith only [this, hz1]
-  -- 7. the ambient isotopy and the cell diffeomorphism
   have hOo : IsOpen {x : EuclideanSpace ℝ (Fin (m + 1)) | 1 - η < ‖x‖} :=
     isOpen_lt continuous_const continuous_norm
   have hSO : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ⊆
@@ -526,13 +465,6 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       linarith only [this, hz]
     exact (hLid 1).1 hzL
 
-/-- **R1 item (3) (review 44): polar re-modelling of a disk along an arbitrary regular
-boundary-defining function.** Let `S` be a manifold with boundary with a diffeomorphism
-`D₀ : ClosedCell (m + 1) ≃ₘ S`, and `T : S → ℝ` smooth on an open neighbourhood `V` of `∂S`, with
-`T = c` on `∂S`, `T ≤ c` on `V` and `dT ≠ 0` on `∂S`. For every `κ > 0` and `0 < η < 1` there are
-`δ ∈ (0, η)` and a diffeomorphism `D : ClosedCell (m + 1) ≃ₘ S` with
-`T (D z) = c + κ (‖z‖ - 1)` for `‖z‖ > 1 - δ` (`T ∘ D (r θ̂)` is radial near the boundary, with
-the standard angle), `D = D₀` on the boundary sphere, and `D = D₀` on `‖z‖ ≤ 1 - η`. -/
 theorem exists_diskDiffeomorph_polar_of_boundaryDefining {m : ℕ} {S : Type*} [TopologicalSpace S]
     [ChartedSpace (EuclideanHalfSpace (m + 1)) S]
     (D₀ : ClosedCell (m + 1) ≃ₘ⟮𝓡∂ (m + 1), 𝓡∂ (m + 1)⟯ S) {T : S → ℝ} {V : Set S}
@@ -583,10 +515,6 @@ theorem exists_diskDiffeomorph_polar_of_boundaryDefining {m : ℕ} {S : Type*} [
     change D₀ (ψ z) = D₀ z
     rw [hψη z hz]
 
-/-- **Item (3), two-dimensional verbatim form, in polar coordinates.** For a fibre `S` with a disk
-model `D₀` and a smooth `T` near `∂S` with `∂S = {T = c}` (on `V`), `T ≤ c` and `dT ≠ 0` on `∂S`:
-a disk model `D`, equal to `D₀` on the rim and on `‖z‖ ≤ 1 - η`, with
-`T (D (r θ̂)) = c + κ (r - 1)` for every unit vector `θ̂` and `1 - δ < r ≤ 1`. -/
 theorem exists_diskDiffeomorph_polar_radial {S : Type*} [TopologicalSpace S]
     [ChartedSpace (EuclideanHalfSpace 2) S] (D₀ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ S) {T : S → ℝ}
     {V : Set S} (hV : IsOpen V) (hbV : ∀ y : S, (𝓡∂ 2).IsBoundaryPoint y → y ∈ V)

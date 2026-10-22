@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSectionThreshold
 
-/-!
-# EGP05 / CGP03 at the chart level: the edge disk packet together with its core section
-
-Blueprint 207B, EGP05 (`lem:fibration-edge-cloud-section`, B:5042–5053): "At the initial
-construction the common local packets may also be required to have a continuous section
-`s_i : (-8.5Δ, 8.5Δ) → U_i`, `η_i s_i(a) = a`, `0 ≤ t s_i(a) < Δ/100`. Its image lies in
-`B_g(p_i, 10ΔR_i)`. The threshold for this augmented conclusion has the same permitted dependencies
-as LFR28." CGP03's edge case (B:4024–4053) is the restriction to `[-23Δ/4, 23Δ/4]`.
-
-`exists_edgeDiskPacket_section_threshold`: the binders and hypotheses of LC84's producer
-`exists_edgeDiskPacket_threshold`; ONE threshold (the minimum of the packet threshold and of the
-augmented LFR28 threshold `edgeSourceSlab_core_section_threshold`); for every edge chart `c` with
-LFR28's data, an `EdgeDiskPacket P` over `c` AND a continuous section of the chart's own tangential
-coordinate `c.coord` over `(-8.5Δ, 8.5Δ)` with `F/ρ < Δ/100` and `d(sec a, center) < 10Δ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -45,9 +29,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local instance nezero_finrank_euclidean_three_section_KC : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **EGP05 at the chart level (augmented LC84 producer).** For `b` below ONE threshold, every
-edge chart with LFR28's data extends to an edge disk packet and carries a continuous section of
-its tangential coordinate over `(-8.5Δ, 8.5Δ)` inside `B(center, 10Δ)` with `F/ρ < Δ/100`. -/
 theorem exists_edgeDiskPacket_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)

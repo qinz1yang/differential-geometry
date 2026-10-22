@@ -3,8 +3,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 universe u

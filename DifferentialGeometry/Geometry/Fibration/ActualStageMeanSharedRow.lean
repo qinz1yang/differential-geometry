@@ -1,33 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageMeanShared
 
-/-!
-# GAF01's stage nearest maps on the shared modulus (one `Ξ` for GAF02 and FC39's register)
-
-`gaf01_row_nearest_mean_abstract_GAFS4` with its moduli chosen from `cfs15_shared_modulus_GAFS4`
-at the stage dimension `k_st` and a jet order `K`: the stage clause additionally carries
-`Cfs15ModulusAtV2 (gafStageDim st) K (5 / 3) (Ξ st) Γ` (FC39's field `Ξ_range` form); every other
-conjunct verbatim, same proof.
-
-* `gaf01_row_nearest_shared_abstract_GAFS4 K`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Manifold Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **GAF01 on the shared modulus.** For the jet order `K`, moduli `θ, Ξ` such that for every
-stage `st` and quality `0 < Γ < θ_st` (`0 < Ξ_st(Γ) ≤ 1`, CFS15's full conclusion
-`Cfs15ModulusAtV2 k_st K (5/3) Ξ_st Γ` and CFS12's interior condition
-`Γ((80B + 31)Ξ_st(Γ)⁻¹ + 2) < 1`) there is `c_w ≥ 0` with: every
-cloud `S ⊆ T` with CFS15's hypotheses at quality `Γ` (buffer `128Ξ⁻¹`, ratio `5/3`, planes of
-dimension `k_st`) has a map `a` with every conclusion of `gaf01_row_nearest_abstract_GAF3` and
-(SMV); and GAF01's choice clause verbatim (`b_cut`, `κ`, `L₀` of `gaf01_row`). -/
 theorem gaf01_row_nearest_shared_abstract_GAFS4 (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧

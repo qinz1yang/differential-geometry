@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set Topology
 open scoped ContDiff Manifold Topology
@@ -399,4 +399,4 @@ theorem lRegularizedCurve_endpoint_injOn_closedBall_of_small_time
   exact congrArg (fun y : M ↦
     (1 / 2 : Real) • ((extChartAt I x) y - (extChartAt I x) x)) hEq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

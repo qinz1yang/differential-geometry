@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

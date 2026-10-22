@@ -70,7 +70,6 @@ private theorem dIncl_apply_section_contMDiff
           (mfderiv (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) x (Y x))) :=
   ((contMDiff_coe_sphere (n := n)).contMDiff_tangentMap (le_refl _)).comp hY
 
-
 noncomputable def roundMetric : SmoothRiemannianMetric (𝓡 n) (sphere (0 : E) 1) where
   inner x := roundInner (n := n) x
   symm x v w := roundInner_symm (n := n) x v w

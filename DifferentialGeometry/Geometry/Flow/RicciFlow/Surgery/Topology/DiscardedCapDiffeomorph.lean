@@ -6,7 +6,7 @@ open Set Function Manifold
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -133,4 +133,4 @@ theorem exists_discardedDesc_diffeomorph_of_collar_profiles
     (H.event i).transition.trace.discardedDesc_core fCore fCap hboundary,
     (H.event i).transition.trace.discardedDesc_cap fCore fCap hboundary⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

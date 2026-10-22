@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
 import Mathlib.GroupTheory.Index
 
-/-!
-A finite positive three-dimensional isometry group preserving an unoriented line has an
-actual cyclic normal subgroup of index at most two. This is the fixed-vector stabilizer;
-its two-point orbit bounds the index and its actual SO3 image proves cyclicity.
--/
-
 set_option autoImplicit false
 
 noncomputable section

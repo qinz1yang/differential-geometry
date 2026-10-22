@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set ContinuousMap Filter
@@ -20,9 +13,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-
-
 
 omit [T3Space M] in
 theorem IsMorreyDisk.exists_conformal_minimizing_disk

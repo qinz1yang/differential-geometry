@@ -6,7 +6,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -76,8 +76,6 @@ theorem exists_horn_neck_collar_matching_of_deep_coordinates :
   · rw [heq]
     exact hmap ⟨(β q,σ*s),hq⟩
 
-
-
 theorem exists_deep_horn_neck_collar_matching_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
@@ -140,4 +138,4 @@ theorem exists_deep_horn_neck_collar_matching_tolerance :
   · rw [heq]
     exact hmap ⟨(β q,σ*s),hq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

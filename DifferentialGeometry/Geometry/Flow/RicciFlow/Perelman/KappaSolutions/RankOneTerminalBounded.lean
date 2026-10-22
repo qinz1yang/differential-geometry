@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StaticSurfaceLocalCompactness
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -25,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
 
 private theorem metricScalarAt_nonneg_of_sectional_nonneg
     (g : SmoothRiemannianMetric I M)
@@ -97,7 +95,6 @@ private theorem klim_terminal_tensor_noncollapsed {kappa : ℝ} (hK : KLim (I :=
       (riemannianBallOf (I := I) (F.S.base.metric 0) p rho) at hvolume
   exact hvolume
 
-
 theorem KLim.rankOne_terminal_scalar_bddAbove {kappa : ℝ} (hK : KLim (I := I) kappa F)
     (hdim : Module.finrank ℝ E = 3) (P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :
     BddAbove (Set.range (F.S.scalar 0)) := by
@@ -137,6 +134,6 @@ theorem KLim.rankOne_terminal_scalar_bddAbove {kappa : ℝ} (hK : KLim (I := I) 
 
 end Flow
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

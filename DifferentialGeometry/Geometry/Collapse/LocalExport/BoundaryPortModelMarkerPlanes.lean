@@ -19,17 +19,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualModelMarkerPlanes (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualModelMarkerPlanes.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +28,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -68,10 +57,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **GAF04's plane half for TCP05's model** (circle tags): at `a`, the marker of the circle block
-`j` of `Φ_i = tcpModelGraph_BAUGP` annihilates `DΦ_i(a)` when `j` is the own tag, unlisted, or
-listed with
-its cutoff argument in the open plateau `‖s_j⁻¹(A_j a + c_j)‖ < 8` (`s_j = ρ(j)/ρ(i)`). -/
 theorem tcpModelGraph_marker_fderiv_GAFS_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -115,8 +100,6 @@ theorem tcpModelGraph_marker_fderiv_GAFS_BAUGP
       simp only [tcpModelComponent_BAUGP, hji, hS, ite_false]
       rfl
 
-/-- **EDP01's first-cloud planes have zero scale component**: the scale block of TCP05's model is
-the constant `(0, 1)`, so `DΦ_i(a)h` has zero scale block. -/
 theorem tcpModelGraph_scale_fderiv_GAFS_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -136,6 +119,5 @@ theorem tcpModelGraph_scale_fderiv_GAFS_BAUGP
   rfl
 
 end Models
-
 
 end DifferentialGeometry.Geometry.Collapse

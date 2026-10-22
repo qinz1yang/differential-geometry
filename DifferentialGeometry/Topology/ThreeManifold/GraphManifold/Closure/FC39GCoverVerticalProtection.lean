@@ -1,49 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0FixOwner
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GVertexPortLayers
 
-/-!
-# FC39 GROUP G, target `stub_cover_vertical_protection` split in three (lane FC39-G-CVP)
-
-The frozen target `T:359–366` (`docs/geometrization/chapter14/evidence/fc39-p0/Targets.lean.txt`),
-split as decided in D56-7 (dispositions of external review 56) into three lemmas, each reading only
-the data and links it needs:
-
-* **cover** `coverLayer_of_links_GCVP` — from the rows' junctions (`cover`, `interiors_disjoint`),
-  a vertex link, an edge components link and a circle restriction link; the adapted form
-  `coverLayer_of_adapted_GCVP` takes the links of the SAME adapted package (`A.components`,
-  `A.circle`, which `components_eq` / `circle_eq` identify with the labelled links);
-* **vertical** `verticalLayer_of_links_GCVP` — every handle rim slice is a whole circle fibre of the
-  final circle region: the slice rim is the whole rim of the edge bundle (`handle_rim`), that is a
-  whole row fibre (`rim_fibre`); a rim point lies in the vertical face, hence in the region, hence
-  in the domain of the final region, so the row fibre is the full preimage of one point of the
-  final base (`CircleRestrictionLink.domain_eq`, `proj_eq`, injectivity of `ι`); the boundary of an
-  edge-circle piece consists of whole rims, hence lies in the region (`edge_region`);
-* **protection** `protectionLayer_of_adapted_GCVP` — from the SAME adapted package, the seam–face
-  link and the prescribed safe neighbourhoods, which are an INPUT (never the final protection layer):
-  rims lie in the closures of the safe corner tubes (`rim_closure_in_safe`), whose closures avoid
-  the ports and the shared-face neighbourhoods; seam collars lie in the shared-face neighbourhoods
-  (`torus_closure` / `sphere_closure`), whose closures avoid the ports, the region and the edge piece
-  (`SharedSafe`); a port collar is open and lies in its cusp core, hence in the core's interior, so
-  it misses the region (`region_eq`: `R = M₃ ⊆ M₁`) and every handle / edge-circle piece (a point of a
-  full-rank image in an open set gives a point of that set in the interior of the image,
-  `exists_mem_inter_interior_range`, then `interiors_disjoint`).
-
-`cover_vertical_protection_GCVP` is the frozen statement, from the three lemmas. Nothing here reads
-`Pr.globalFaces`: `Pr` enters only through `Pr.rows` and the type of the adapted package.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskCharts_GCVP : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -53,23 +22,18 @@ local instance diskSmooth_GCVP : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-! ## Elementary facts on the rows and the links -/
-
-/-- A handle linked to the components lies in the edge piece. -/
 theorem EdgeComponentsLink.range_handle_subset_edgePiece_GCVP {P : EdgeBundle W}
     {M : EdgeComponentModels P} {H : EdgeLayer W} (L : EdgeComponentsLink P M H)
     (h : Fin H.handleCount) : range (H.handle h).map ⊆ P.edgePiece := by
   rw [← L.iUnion_ranges_eq_edgePiece]
   exact fun x hx => Or.inl (mem_iUnion.2 ⟨h, hx⟩)
 
-/-- An edge-circle piece linked to the components lies in the edge piece. -/
 theorem EdgeComponentsLink.range_edgeCircle_subset_edgePiece_GCVP {P : EdgeBundle W}
     {M : EdgeComponentModels P} {H : EdgeLayer W} (L : EdgeComponentsLink P M H)
     (j : Fin H.edgeCircleCount) : range (H.edgeCircle j).piece.map ⊆ P.edgePiece := by
   rw [← L.iUnion_ranges_eq_edgePiece]
   exact fun x hx => Or.inr (mem_iUnion.2 ⟨j, hx⟩)
 
-/-- Every fibre of a circle bundle is nonempty (from the local trivialization). -/
 theorem CircleBundle.fibre_nonempty_GCVP (R : CircleBundle W) (c : R.Base) :
     (R.fibre c).Nonempty := by
   let x := (R.trivialization c).symm (⟨c, R.mem_neighborhood c⟩, (1 : Circle))
@@ -78,20 +42,16 @@ theorem CircleBundle.fibre_nonempty_GCVP (R : CircleBundle W) (c : R.Base) :
     (R.trivialization c).apply_symm_apply _] at h
   exact ⟨x.1.1, x.1, h.symm, rfl⟩
 
-/-- The rim over a point of `C₂` lies in the vertical face. -/
 theorem EdgeBundle.rim_subset_vertical_GCVP (P : EdgeBundle W) {c : P.Base} (hc : c ∈ P.cbase) :
     P.rim c ⊆ P.vertical := by
   rintro _ ⟨x, ⟨hx, hx'⟩, rfl⟩
   exact ⟨x, ⟨hx ▸ hc, hx'⟩, rfl⟩
 
-/-- The vertical face lies in the row circle region (`edge_region`). -/
 theorem FC39RowsV2.vertical_subset_region_GCVP (Rw : FC39RowsV2 W E) :
     Rw.edge.vertical ⊆ Rw.circle.region := by
   rw [← Rw.junctions.edge_region]
   exact inter_subset_right
 
-/-- **Whole fibres under the restriction link.** A whole row fibre through a point of the final
-domain is the full preimage of ONE point of the final base. -/
 theorem CircleRestrictionLink.exists_fibre_eq_GCVP {R : CircleBundle W} {circ : CircleRegion W}
     (cl : CircleRestrictionLink R circ) {c : R.Base} {x : W.Carrier} (hx : x ∈ R.fibre c)
     (hxd : x ∈ (circ.domain : Set W.Carrier)) :
@@ -119,10 +79,6 @@ theorem CircleRestrictionLink.exists_fibre_eq_GCVP {R : CircleBundle W} {circ : 
     rw [← hwι, ← hcι]
     exact hwc
 
-/-! ## Cover -/
-
-/-- **Cover (kernel).** The cover layer from the rows' junctions, a vertex link, an edge components
-link and a circle restriction link. -/
 theorem coverLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (V : VertexLayer W)
     (vlink : VertexModelLink Rw V) (H : EdgeLayer W)
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (circ : CircleRegion W)
@@ -176,17 +132,11 @@ theorem coverLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (V : VertexLayer W)
     exact (Rw.junctions.interiors_disjoint (i := .inr false) (j := .inr true)
       (by simp)).mono_right (interior_mono (L.range_edgeCircle_subset_edgePiece_GCVP e))
 
-/-- **Cover (adapted form).** The cover layer of the edge layer and circle region of the adapted
-package, through its own links `A.components` and `A.circle`. -/
 theorem coverLayer_of_adapted_GCVP (Pr : FC39Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V) : CoverLayer W V A.edges A.circ :=
   coverLayer_of_links_GCVP Pr.rows V vlink A.edges A.components A.circ A.circle
 
-/-! ## Vertical faces -/
-
-/-- **Vertical faces (kernel).** Every handle rim slice is a whole circle fibre of the final circle
-region, and the boundary of every edge-circle piece lies in the region. -/
 theorem verticalLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (H : EdgeLayer W)
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (circ : CircleRegion W)
     (cl : CircleRestrictionLink Rw.circle circ) : VerticalLayer W H circ where
@@ -221,22 +171,15 @@ theorem verticalLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (H : EdgeLayer W)
     rw [cl.region_eq]
     exact Rw.vertical_subset_region_GCVP (Rw.edge.rim_subset_vertical_GCVP hz hr)
 
-/-- **Vertical faces (adapted form).** -/
 theorem verticalLayer_of_adapted_GCVP (Pr : FC39Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe) :
     VerticalLayer W A.edges A.circ :=
   verticalLayer_of_links_GCVP Pr.rows A.edges A.components A.circ A.circle
 
-/-! ## Protection -/
-
-/-- A port collar lies in the interior of its cusp core (it is open and inside the core). -/
 theorem CuspCores.collar_subset_interior_GCVP (C : CuspCores W E) (i : Fin n) :
     (E.collar i).target ⊆ interior (range (C.piece i).map) :=
   interior_maximal (C.collar_owned i) (E.collar i).open_target
 
-/-- A port collar misses every handle linked to the components: a handle point in the open collar
-gives a collar point in the interior of the handle image, hence in the interior of the edge piece,
-which is disjoint from the interior of the cusp core. -/
 theorem disjoint_collar_handle_GCVP (Rw : FC39RowsV2 W E) {H : EdgeLayer W}
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (i : Fin n) (h : Fin H.handleCount) :
     Disjoint (E.collar i).target (range (H.handle h).map) := by
@@ -250,7 +193,6 @@ theorem disjoint_collar_handle_GCVP (Rw : FC39RowsV2 W E) {H : EdgeLayer W}
     (j := .inr true) Sum.inl_ne_inr) (Rw.cusp.collar_subset_interior_GCVP i hwO)
     (interior_mono (L.range_handle_subset_edgePiece_GCVP h) hwH)
 
-/-- A port collar misses every edge-circle piece linked to the components (same argument). -/
 theorem disjoint_collar_edgeCircle_GCVP (Rw : FC39RowsV2 W E) {H : EdgeLayer W}
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (i : Fin n) (j : Fin H.edgeCircleCount) :
     Disjoint (E.collar i).target (range (H.edgeCircle j).piece.map) := by
@@ -263,8 +205,6 @@ theorem disjoint_collar_edgeCircle_GCVP (Rw : FC39RowsV2 W E) {H : EdgeLayer W}
     (j := .inr true) Sum.inl_ne_inr) (Rw.cusp.collar_subset_interior_GCVP i hwO)
     (interior_mono (L.range_edgeCircle_subset_edgePiece_GCVP j) hwH)
 
-/-- A port collar misses the row circle region: `R = M₃ ⊆ M₁ = (int (Z ∪ C))ᶜ` (`region_eq`), and
-the open collar lies in the cusp core. -/
 theorem disjoint_collar_region_GCVP (Rw : FC39RowsV2 W E) (i : Fin n) :
     Disjoint (E.collar i).target Rw.circle.region := by
   rw [← Rw.junctions.region_eq]
@@ -273,7 +213,6 @@ theorem disjoint_collar_region_GCVP (Rw : FC39RowsV2 W E) (i : Fin n) :
   exact h1 (interior_mono (fun y hy => Or.inr (mem_iUnion.2 ⟨i, hy⟩))
     (Rw.cusp.collar_subset_interior_GCVP i hx))
 
-/-- A torus seam collar lies in the closure of its prescribed shared-face neighbourhood. -/
 theorem SeamFacesLink.torus_target_subset_GCVP {Rw : FC39RowsV2 W E} {V : VertexLayer W}
     {vlink : VertexModelLink Rw V} {O : PortLayer W E V} {circ : CircleRegion W}
     {S : SeamLayer W V circ} {F : FaceLayer W E V S O}
@@ -282,7 +221,6 @@ theorem SeamFacesLink.torus_target_subset_GCVP {Rw : FC39RowsV2 W E} {V : Vertex
     (S.torusSeam c).collar.target ⊆ closure (N (sf.torusEquiv c).1 : Set W.Carrier) :=
   subset_closure.trans ((sf.torus_closure c).trans subset_closure)
 
-/-- A sphere seam collar lies in the closure of its prescribed shared-face neighbourhood. -/
 theorem SeamFacesLink.sphere_target_subset_GCVP {Rw : FC39RowsV2 W E} {V : VertexLayer W}
     {vlink : VertexModelLink Rw V} {O : PortLayer W E V} {circ : CircleRegion W}
     {S : SeamLayer W V circ} {F : FaceLayer W E V S O}
@@ -291,7 +229,6 @@ theorem SeamFacesLink.sphere_target_subset_GCVP {Rw : FC39RowsV2 W E} {V : Verte
     (S.sphereSeam c).collar.target ⊆ closure (N (sf.sphereEquiv c).1 : Set W.Carrier) :=
   subset_closure.trans ((sf.sphere_closure c).trans subset_closure)
 
-/-- A rim target lies in the closure of the safe corner tube of its endpoint. -/
 theorem AdaptedEdgeRimData.rim_target_subset_GCVP {Pr : FC39Prepared W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
@@ -299,9 +236,6 @@ theorem AdaptedEdgeRimData.rim_target_subset_GCVP {Pr : FC39Prepared W E}
       closure (safe.corner (A.labelled.edgeLink.endOfHandle h b)) :=
   subset_closure.trans ((A.rim_closure_in_safe h b).trans subset_closure)
 
-/-- **Protection.** From the SAME adapted package, the seam–face link with the prescribed shared
-neighbourhoods `safe.shared`, and the safe corner tubes (an input; the final protection layer is
-not a premise). -/
 theorem protectionLayer_of_adapted_GCVP (Pr : FC39Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     {V : VertexLayer W} {vlink : VertexModelLink Pr.rows V} {O : PortLayer W E V}
@@ -332,10 +266,6 @@ theorem protectionLayer_of_adapted_GCVP (Pr : FC39Prepared W E)
     (safe.shared_safe.off_edge _).mono (sf.sphere_target_subset_GCVP c)
       (A.components.range_handle_subset_edgePiece_GCVP h)
 
-/-! ## The frozen target -/
-
-/-- **GROUP G, `stub_cover_vertical_protection` (frozen statement `T:359–366`)**, from the three
-lemmas. -/
 theorem cover_vertical_protection_GCVP (Pr : FC39Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
@@ -346,4 +276,4 @@ theorem cover_vertical_protection_GCVP (Pr : FC39Prepared W E)
   ⟨coverLayer_of_adapted_GCVP Pr safe A V vlink, verticalLayer_of_adapted_GCVP Pr safe A,
     protectionLayer_of_adapted_GCVP Pr safe A S sf⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

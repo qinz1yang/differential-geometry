@@ -2,35 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSublevel
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
-/-!
-# Draft 74, FDC03 at the rim: no point of the rim is in the relative interior of `M^edge`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G8 (suffix `_JN74`). On the final-family chain
-`C : Gaf02ChainEJA …` with the cut data `K₃, D₃` of the EDP05 / EDP06 lemmas:
-
-* `not_mem_relInt_of_exists_JN74` (generic): a point of `M₂` every neighbourhood of which contains
-  a point of `M₂` outside `Ed` is not in `Subtype.val '' interior (Subtype.val ⁻¹' Ed : Set M₂)`;
-* `cutEdgeSet_height_le_JN74`: `M^edge ⊆ {T ≤ 4Δ}` (D74-11's set equality
-  `edgeBase_eq_heightSublevel_EFC`: the low branch of `V` is absorbed);
-* **`edge_rim_not_relInt_JN74`**: a rim point `x ∈ M^edge` (`T x = 4Δ`) is NOT in the relative
-  interior of `M^edge` in `M₂` (blueprint FDC03 (Last), B:7341–7344: "the relative interior is
-  characterized by `T < 4Δ`", the `⟹` direction at the rim). Two cases:
-  `x ∈ int M₂` (the height `T` has nonzero differential at `x`, `edge_coord_height_surj_EFE`, so
-  `x ∈ closure {T > 4Δ}`), and `x ∈ ∂M₂` (the pair `(T − 4Δ, F)` with the descended defining
-  function of `M₂` has onto differential at `x`, EDP05 + `edge_corner_rank_raw_EFE`, hence maps
-  neighbourhoods onto neighbourhoods and reaches `(r, 0)`, `r > 0`);
-* `rim_mem_cutM3_JN74`: such a rim point lies in `M₃ = M₂ ∖ int_{M₂} M^edge`.
-
-No hypothesis `x ∈ X₁` and no circle datum is needed (the descended corner chart is not used).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -50,8 +28,6 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **A point of `M₂` that is a limit of points of `M₂` outside `Ed` is not in the relative
-interior of `Ed` in `M₂`.** -/
 theorem not_mem_relInt_of_exists_JN74 {Y : Type*} [TopologicalSpace Y] {M₂ Ed : Set Y} {x : Y}
     (h : ∀ O : Set Y, IsOpen O → x ∈ O → ∃ p ∈ O, p ∈ M₂ ∧ p ∉ Ed) :
     x ∉ Subtype.val '' interior (Subtype.val ⁻¹' Ed : Set M₂) := by
@@ -99,8 +75,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The actual `X₂` as a height sublevel** (D74-11's set equality, chain form of
-`edgeBase_eq_heightSublevel_EFC` with the global height). -/
 theorem edgeRegion_eq_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj) :
     C.toGaf02ChainE.edgeRegion_R74 = C.toGaf02ChainE.cutQ_R74 1 ⁻¹'
@@ -108,8 +82,6 @@ theorem edgeRegion_eq_JN74
       {p | C.edgeHeightGlobal_EFE p ≤ 4 * Δ} :=
   C.toGaf02ChainE.edgeBase_eq_heightSublevel_EFC
 
-/-- **`M^edge ⊆ {T ≤ 4Δ}` and `M^edge` lies in the edge source** (the low branch of `V` is
-absorbed by `edgeRegion_eq_JN74`). -/
 theorem cutEdgeSet_height_le_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hΔ2 : 2 ≤ Δ) (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) {p : X}
@@ -119,7 +91,6 @@ theorem cutEdgeSet_height_le_JN74
   rw [C.edgeRegion_eq_JN74] at h2
   exact ⟨h2.2, C.toGaf02ChainE.mem_edgeSource_EFE hΔ2 h2.1.2 h2.2⟩
 
-/-- **Points of the edge source at or below the level lie in the region `X₂`.** -/
 theorem mem_edgeRegion_of_source_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     {z : X} (hz : z ∈ C.edgeSource_EFE) (hT : C.edgeHeightGlobal_EFE z ≤ 4 * Δ) :
@@ -127,7 +98,6 @@ theorem mem_edgeRegion_of_source_JN74
   rw [C.edgeRegion_eq_JN74]
   exact ⟨⟨(C.edgeSource_mem_EFE hz).1, (C.edgeSource_mem_EFE hz).2⟩, hT⟩
 
-/-- **`M^edge`-membership (the region `X₂`) is constant on the fibres of `E`.** -/
 theorem mem_edgeRegion_congr_JN74
     {C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj}
     {x y : X} (h : C.toChain.E x = C.toChain.E y) :
@@ -145,8 +115,6 @@ theorem mem_edgeRegion_congr_JN74
   · change C.edgeHeightGlobal_EFE x ≤ 4 * Δ ↔ C.edgeHeightGlobal_EFE y ≤ 4 * Δ
     rw [hT]
 
-/-- **The rim of `M^edge` is not in the relative interior of `M^edge` in `M₂`** (FDC03 (Last),
-the `⟹` direction of "`int_{M₂}(M^edge) = M^edge ∩ {T < 4Δ}`" at `T = 4Δ`). -/
 theorem edge_rim_not_relInt_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -180,7 +148,7 @@ theorem edge_rim_not_relInt_JN74
   have hsub : ∀ p ∈ C.toGaf02ChainE.cutEdgeSet_R74 K₃.carrier,
       C.edgeHeightGlobal_EFE p ≤ 4 * Δ := fun p hp => (C.cutEdgeSet_height_le_JN74 hΔ2 K₃ hp).1
   by_cases hint : x ∈ interior (edgeM2_EFE C K₃)
-  · -- ambient interior point of `M₂`: `dT ≠ 0` at `x`
+  ·
     obtain ⟨k, hk⟩ := C.toGaf02ChainE.edge_coord_height_surj_EFE hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1
       ⟨x, hxsrc⟩ hxT
     obtain ⟨v, -, hv⟩ := hk 0 1
@@ -198,7 +166,7 @@ theorem edge_rim_not_relInt_JN74
     have h1 := hsub p hpE
     have h2 : 4 * Δ < C.edgeHeightGlobal_EFE p := hxT ▸ hpT
     exact (not_lt_of_ge h1) h2
-  · -- point of `∂M₂`: the pair `(T - 4Δ, F)` is a submersion at `x`
+  ·
     have hfr : x ∈ frontier (edgeM2_EFE C K₃) := ⟨subset_closure hxM2, hint⟩
     let _ := A.edgeChartedSpace1
     obtain ⟨N, hN, hxN, hh, hhN, hzero, hdef, hdb⟩ :=
@@ -218,7 +186,6 @@ theorem edge_rim_not_relInt_JN74
       ((hN.preimage C.toGaf02ChainE.continuous_edgeBlockProj_EFE).mem_nhds hxN)
       (fun p hpN hp0 => (hdef p hpN).mpr hp0.ge) hsub
 
-/-- **A rim point of `M^edge` lies in `M₃ = M₂ ∖ int_{M₂} M^edge`.** -/
 theorem rim_mem_cutM3_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -249,8 +216,6 @@ theorem rim_mem_cutM3_JN74
   ⟨hxE.1, C.edge_rim_not_relInt_JN74 A hεr hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg
     hdD hxE hxT⟩
 
-/-- **Below the level, `M^edge` is relatively open in `M₂`**: a point of `M^edge` with `T < 4Δ`
-is in `int_{M₂} M^edge` (`M^edge = M₂ ∩ X₂` and `X₂ ⊇ edgeSource ∩ {T < 4Δ}`). -/
 theorem mem_relInt_of_lt_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hΔ2 : 2 ≤ Δ) (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) {x : X}
@@ -266,8 +231,6 @@ theorem mem_relInt_of_lt_JN74
   rintro z ⟨⟨hzsrc, hzlt⟩, hzM⟩
   exact ⟨hzM, C.mem_edgeRegion_of_source_JN74 hzsrc (le_of_lt hzlt)⟩
 
-/-- **The relative interior of `M^edge` in `M₂` is `M^edge ∩ {T < 4Δ}`** (FDC03 (Last),
-B:7341–7344), both directions: `⟸` is `mem_relInt_of_lt_JN74`, `⟹` is the rim lemma. -/
 theorem mem_relInt_iff_JN74
     {C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj}
     (A : SmoothStageBasesOn74 C.toChain)
@@ -307,11 +270,6 @@ theorem mem_relInt_iff_JN74
   · rintro ⟨hxE, hlt⟩
     exact C.mem_relInt_of_lt_JN74 hΔ2 K₃ hxE hlt
 
-/-- **`M₃` is saturated by the fibres of `q₀`** (the content of O-CL1's `hsat` on the chain,
-EDP06 (3)): a point `y` with the same `q₀`-image as a point `x ∈ M₃ ∩ X₁` lies in `M₃`. Route:
-`M₂ ∩ X₁` is saturated (`edp06_saturation_EFE`), `E` is constant on the fibre, hence so are `T`,
-`q₁` and the membership in `M^edge` / the region `X₂`, so by `mem_relInt_iff_JN74` the relative
-interior of `M^edge` is fibre-saturated. -/
 theorem cutM3_saturated_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open Metric Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {Z E X Y : Type*} [MetricSpace Z] [MetricSpace E] [MetricSpace X] [MetricSpace Y]
 
@@ -41,7 +41,6 @@ private theorem factor_lift (p : Z) (u : E) (x₀ : X) {b R : ℝ}
       · exact ⟨p, fun he => (h he).elim, fun he => (hx he).elim⟩
   choose a ha hb using hex
   exact ⟨a, ha x₀ rfl, hb⟩
-
 
 private theorem product_dist_le_sum {A B : Type*} [MetricSpace A] [MetricSpace B]
     (x y : WithLp 2 (A × B)) :
@@ -225,4 +224,4 @@ theorem exists_factor_approximation_of_common_coordinate
   rw [dist_comm]
   exact (sq_lt_sq₀ dist_nonneg hθ.le).mp hsquare
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

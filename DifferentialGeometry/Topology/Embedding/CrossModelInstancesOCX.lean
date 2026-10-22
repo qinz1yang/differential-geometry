@@ -1,23 +1,6 @@
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
-/-!
-# Cross-model immersions, part 3: model changes and compiled instances (lane O-CROSS, G1)
-
-* `halfCollarLinearEquiv_OCX`: the coordinate permutation `((a, b), c) ↦ (c, a, b)` of
-  `(ℝ¹ × ℝ¹) × ℝ¹` onto `ℝ³`; it matches `range (((𝓡 1).prod (𝓡 1)).prod (𝓡∂ 1))` (the model
-  `torusModel.prod (𝓡∂ 1)` of `T² × [0, 1]`) with `range (𝓡∂ 3)`
-  (`halfCollarLinearEquiv_OCX_range`).
-* `halfCollarModelDiffeomorph_OCX : H³ ≃ₘ⟮𝓡∂ 3, torusModel.prod (𝓡∂ 1)⟯ (ℝ¹ × ℝ¹) × H¹`, and its
-  smooth-embedding instance of the linear kernel
-  (`isSmoothEmbedding_halfCollarModelDiffeomorph_OCX`).
-* EASY / HARD instances on the open half-space `U = int H³` with its two structures (the
-  `𝓡∂ 3` structure of an open subset and the boundaryless `𝓘(ℝ, ℝ³)` structure of
-  `interiorChartedSpace`): `interiorAtlasDiffeomorph` is a smooth embedding `𝓡∂ 3 → 𝓘(ℝ, ℝ³)`
-  (`isSmoothEmbedding_interiorAtlasDiffeomorph_OCX`) and its inverse one `𝓘(ℝ, ℝ³) → 𝓡∂ 3`
-  (`isSmoothEmbedding_interiorAtlasDiffeomorph_symm_OCX`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +10,6 @@ open scoped Manifold ContDiff Topology
 
 namespace Manifold
 
-/-- The coordinate permutation `((a, b), c) ↦ (c, a, b)`. -/
 def halfCollarLinearEquiv_OCX :
     ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
       EuclideanSpace ℝ (Fin 3) :=
@@ -54,7 +36,6 @@ theorem halfCollarLinearEquiv_OCX_apply_zero
     (v : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) :
     halfCollarLinearEquiv_OCX v 0 = v.2 0 := rfl
 
-/-- `halfCollarLinearEquiv_OCX` matches the range of the half-collar model with the half-space. -/
 theorem halfCollarLinearEquiv_OCX_range
     {v : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)} :
     halfCollarLinearEquiv_OCX v + 0 ∈ range (𝓡∂ 3) ↔
@@ -63,7 +44,6 @@ theorem halfCollarLinearEquiv_OCX_range
     ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace]
   simp [halfCollarLinearEquiv_OCX_apply_zero]
 
-/-- The model change `H³ ≅ (ℝ¹ × ℝ¹) × H¹` between `𝓡∂ 3` and the half-collar model. -/
 def halfCollarModelDiffeomorph_OCX :
     Diffeomorph (𝓡∂ 3) (((𝓡 1).prod (𝓡 1)).prod (𝓡∂ 1)) (EuclideanHalfSpace 3)
       (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)))
@@ -73,8 +53,6 @@ def halfCollarModelDiffeomorph_OCX :
       rw [add_zero, ← halfCollarLinearEquiv_OCX_range, ContinuousLinearEquiv.apply_symm_apply,
         add_zero])
 
-/-- **Instance of the linear kernel**: the model change is a smooth embedding between the two
-models (identity followed by a cross-model diffeomorphism). -/
 theorem isSmoothEmbedding_halfCollarModelDiffeomorph_OCX :
     IsSmoothEmbedding (𝓡∂ 3) (((𝓡 1).prod (𝓡 1)).prod (𝓡∂ 1)) ∞
       halfCollarModelDiffeomorph_OCX := by
@@ -88,12 +66,9 @@ theorem isSmoothEmbedding_halfCollarModelDiffeomorph_OCX :
 
 section Interior
 
-/-- The open half-space `int H³` (as the intrinsic interior of the model `H³`). -/
 abbrev openHalfSpaceOpens_OCX : TopologicalSpace.Opens (EuclideanHalfSpace 3) :=
   DifferentialGeometry.Manifold.intrinsicInterior (𝓡∂ 3) ∞ (by simp)
 
-/-- **EASY-direction instance**: `int H³` with its `𝓡∂ 3` structure is smoothly embedded in
-`int H³` with the boundaryless `𝓘(ℝ, ℝ³)` structure by the identity. -/
 theorem isSmoothEmbedding_interiorAtlasDiffeomorph_OCX :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace (𝓡∂ 3) ∞
       (M := openHalfSpaceOpens_OCX)
@@ -111,8 +86,6 @@ theorem isSmoothEmbedding_interiorAtlasDiffeomorph_OCX :
       (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph (𝓡∂ 3) ∞
         (M := openHalfSpaceOpens_OCX))
 
-/-- **HARD-direction instance**: the inverse identification `int H³ (𝓘(ℝ, ℝ³)) → int H³ (𝓡∂ 3)`
-is a smooth embedding (recentring along `e₀` of the boundaryless source model). -/
 theorem isSmoothEmbedding_interiorAtlasDiffeomorph_symm_OCX :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace (𝓡∂ 3) ∞
       (M := openHalfSpaceOpens_OCX)
@@ -135,8 +108,6 @@ theorem isSmoothEmbedding_interiorAtlasDiffeomorph_symm_OCX :
       (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph (𝓡∂ 3) ∞
         (M := openHalfSpaceOpens_OCX)).symm
 
-/-- The boundary direction of `𝓡∂ 2` satisfies the source hypothesis of the HARD direction (the
-fibre disks of the edge bundle are modelled on `𝓡∂ 2`). -/
 theorem halfSpaceBoundaryShift_OCX_two :
     halfSpaceBoundaryShift_OCX 0 ≠ 0 ∧
       ∀ v, v + halfSpaceBoundaryShift_OCX 0 ∈ range (𝓡∂ 2) ↔ v ∈ range (𝓡∂ 2) :=

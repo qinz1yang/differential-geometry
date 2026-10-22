@@ -5,7 +5,7 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 def IsUniformStandardLifetime (τ : ℝ) : Prop :=
@@ -58,4 +58,4 @@ theorem uniformStandardLifetime_pos_iff :
     exact ⟨τ.val, τ.property⟩
   · rintro ⟨τ, hτ⟩
     exact (ENNReal.ofReal_pos.mpr hτ.1).trans_le (le_uniformStandardLifetime τ hτ)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

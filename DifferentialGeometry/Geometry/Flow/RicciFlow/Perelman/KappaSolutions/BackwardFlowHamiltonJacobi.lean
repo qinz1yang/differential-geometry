@@ -12,7 +12,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -50,7 +50,6 @@ private theorem hamilton_jacobi_test_in_chart
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply,
     zero_apply, ContinuousLinearMap.id_apply, Function.comp_def] at hg
   rw [hdt, hg]
-
 
 end Coordinates
 
@@ -205,7 +204,6 @@ private theorem redLength_lower_test_in_chart
     exact (extChartAt J a).map_source hxs
   rwa [hamilton_jacobi_test_in_chart g a hxa hxint phi hphi] at h
 
-
 private theorem redLength_hamilton_jacobi_chart_limit
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
@@ -295,7 +293,6 @@ private theorem redLength_hamilton_jacobi_chart_limit
       (H := H g) (Hn := fun n => H (G n)) hV hcont hell hH hHconv
       (htests.mono fun n hn z hz phi hp => (hn z hz phi hp).2) hz phi hphi hmin
 
-
 end Pullback
 
 section Metric
@@ -339,7 +336,6 @@ private theorem metricScalar_locally_uniform_of_metric_convergence
     LinearIsometryEquiv.norm_map] at hh
   rw [dist_comm, dist_eq_norm]
   exact hh.trans_lt (half_lt_self hepsilon)
-
 
 end Metric
 
@@ -542,7 +538,6 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_tests_in_chart
   rw [scaleMetric_inner] at hh
   exact hh
 
-
 theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
     [MeasurableSpace E] [BorelSpace E]
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
@@ -621,4 +616,4 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
     fun_prop (disch := exact htime)
 
 end BackwardFlow
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

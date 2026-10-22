@@ -209,7 +209,6 @@ theorem weightedInvGramOnEuclid_mul_fderiv_volumeDensity_family_fderiv_contDiffO
   exact (DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
     D.regular_isOpen.uniqueDiffOn hΩ hR).mono (prod_mono hJ Subset.rfl)
 
-
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem weightedInvGramOnEuclid_family_fderiv_contDiffOn
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
@@ -225,7 +224,6 @@ theorem weightedInvGramOnEuclid_family_fderiv_contDiffOn
     D.regular_isOpen.uniqueDiffOn hΩ
     (weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α hΩs i j)).mono
       (prod_mono hJ Subset.rfl)
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem hasDerivAt_densityOnEuclid

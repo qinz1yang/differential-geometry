@@ -11,7 +11,6 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -217,7 +216,6 @@ private lemma base_u_chart_ae_zero_off_K_α
   exact chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M) α _
     hy_diff.1 hy_diff.2
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma locallyIntegrableOn_of_memLp_two_global
     (α : M) {f : EuclN → ℝ}
@@ -260,7 +258,6 @@ private lemma locallyIntegrableOn_of_memLp_two_global
     (by linarith : 0 < r / 2))
   exact Metric.ball_subset_closedBall
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma locallyIntegrableOn_of_locally_memLp_two
     (α : M) {f : EuclN → ℝ}
@@ -295,8 +292,6 @@ private lemma locallyIntegrableOn_of_locally_memLp_two
   apply Filter.mem_of_superset (Metric.ball_mem_nhds x
     (by linarith : 0 < r / 2))
   exact Metric.ball_subset_closedBall
-
-
 
 lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -1092,7 +1087,6 @@ theorem derived_chart_variational_identity
   rw [h_combined]
   exact integral_fChartEffectiveNumerator_eq_integral_density_fChartEffective
     (I := I) (M := M) g α l hu_h ψ
-
 
 noncomputable def canonicalDerivedChartBilinearH1ComplData
     (g : SmoothRiemannianMetric I M) (α : M)

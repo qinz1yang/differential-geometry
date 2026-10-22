@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCanonicalWindowData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SphereShortConnector
@@ -6,21 +11,6 @@ import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
 import DifferentialGeometry.Topology.FirstExit
 import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-
-/-!
-# S-CH11-FIX8 patched-at-path astra `EventCapNoShortcut`
-
-来源：donor `EventCapNoShortcut.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（2 个 error + 1 个未知标识符）。本文件只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* `hlen` 里 `simpa only [← ENNReal.ofReal_mul (mul_nonneg (by norm_num) …)] using …`
-  的 `by norm_num` 目标是未定元（`0 ≤ ?m`）：改为先 `ENNReal.ofReal_mul`（显式给出
-  `0 ≤ 2 * Real.sqrt S.neck.scale`，`positivity`）改写 `ofReal_le_ofReal (hspeed t)` 再 `exact`；
-* 末行 `mul_le_mul_left' hdist _` 在本树 Mathlib 里已不存在：改为 `mul_le_mul' le_rfl hdist`。
-
-本文件在原路径（patched-at-path）：下游 `EventWindowEndpointPair` / `NonnegativeEventWindowEndpointPair`
-有 `open private … from …EventCapNoShortcut`，所以不用 shim。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -31,7 +21,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 section WindowQuadraticBound
@@ -46,7 +36,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
   {d : normalizedDatum g x₀ δ k}
   {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
-
 
 private theorem canonical_window_inner_bounds
     (w : StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) (heps : ε ≤ 1 / 2)
@@ -879,4 +868,4 @@ theorem MetricCutCapEvent.oldTerminal_edist_le_of_outside_canonical_cap_windows
     rw [hlen 0 1 zero_le_one, ← hsegment 0 1 le_rfl zero_le_one le_rfl, hγ0, hγ1]
   exact hbound.trans_eq htotal
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

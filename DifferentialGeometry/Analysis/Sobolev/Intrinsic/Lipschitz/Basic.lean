@@ -5,7 +5,6 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Suppor
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 

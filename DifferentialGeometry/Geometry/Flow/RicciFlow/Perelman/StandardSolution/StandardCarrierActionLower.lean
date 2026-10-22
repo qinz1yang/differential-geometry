@@ -13,11 +13,11 @@ noncomputable section
 
 open Bundle Set MeasureTheory Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -135,6 +135,6 @@ theorem PartialStandardSolution.redLength_lower
     _ = (2 / 3 : ℝ) * (Real.sqrt tau) ^ 3 := by ring
     _ ≤ lCost S.toSolutionOn T x y tau := hcost
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

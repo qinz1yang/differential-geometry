@@ -1,12 +1,6 @@
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.GroupTheory.Index
 
-/-!
-Actual finite-action orbit cardinal sums and the exact two-fixed-point Burnside equation
-retain the whole orbit and stabilizer data. They provide numerical pole signatures without
-an assumed group or orbit classification.
--/
-
 set_option autoImplicit false
 
 noncomputable section

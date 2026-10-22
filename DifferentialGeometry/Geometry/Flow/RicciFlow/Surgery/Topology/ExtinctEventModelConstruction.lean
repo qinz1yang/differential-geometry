@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -42,7 +42,6 @@ def metricOfIsEmpty [IsEmpty P.Carrier] : P.Metric where
   contMDiff := fun x => isEmptyElim x
 
 end OrientedThreeStage
-
 
 namespace TubeSystem
 
@@ -112,7 +111,6 @@ theorem exists_sphereThree_extinctTrace :
         sphereThreeStage.Carrier,
       Nonempty sphereThreeStage.Carrier ∧ E.retainedCore = ∅ :=
   ⟨sphereThreeExtinctTrace, sphereThreeStage_nonempty, sphereThreeExtinctTrace_retainedCore⟩
-
 
 private theorem localFrame_eq_chartVector (P : OrientedThreeStage.{u}) (p x : P.Carrier)
     (hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)
@@ -206,7 +204,6 @@ theorem OrientedThreeStage.MetricSmoothUpTo.const (P : OrientedThreeStage.{u}) (
     change g.inner x (e.localFrame b i x) (e.localFrame b j x) =
       g.inner x (P.chartVector p x i) (P.chartVector p x j)
     rw [h1, h2]
-
 
 namespace OrientedThreeStage
 
@@ -316,9 +313,7 @@ theorem nonempty_metricCutCapEvent_of_isEmpty_output_of_ricciTensor_eq_zero
     (a := a) (s := b)).mpr
     ⟨D, N, X, G, hG, SmoothCutCapTransition.retainedCore_eq_empty_of_isEmpty X⟩
 
-
 end OrientedThreeStage
-
 
 namespace RetainedCoreEvent
 
@@ -360,5 +355,4 @@ theorem nonempty_iff_of_isEmpty_output [IsEmpty Q.Carrier] :
 
 end RetainedCoreEvent
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

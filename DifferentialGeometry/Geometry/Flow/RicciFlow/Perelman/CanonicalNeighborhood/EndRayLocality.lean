@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Integral.Measure
 
@@ -12,7 +12,6 @@ universe u
 variable {W : Type u} [MetricSpace W]
 
 namespace EndRay
-
 
 def restrict {E : UniformSpace.Completion W} (a : EndRay E)
     (d : ℝ) (hd : 0 < d) (hda : d ≤ a.length) : EndRay E where
@@ -23,23 +22,19 @@ def restrict {E : UniformSpace.Completion W} (a : EndRay E)
   minimizing s hs t ht := a.minimizing s ⟨hs.1, hs.2.trans hda⟩
     t ⟨ht.1, ht.2.trans hda⟩
 
-
 theorem restrict_eventuallyEqual {E : UniformSpace.Completion W} (a : EndRay E)
     (d : ℝ) (hd : 0 < d) (hda : d ≤ a.length) :
     (a.restrict d hd hda).EventuallyEqual a :=
   ⟨d, hd, le_min le_rfl hda, fun _ _ => rfl⟩
 
-
 theorem eventuallyEqual_refl {E : UniformSpace.Completion W} (a : EndRay E) :
     a.EventuallyEqual a :=
   ⟨a.length, a.length_pos, le_min le_rfl le_rfl, fun _ _ => rfl⟩
-
 
 theorem EventuallyEqual.symm {E : UniformSpace.Completion W} {a b : EndRay E}
     (h : a.EventuallyEqual b) : b.EventuallyEqual a := by
   obtain ⟨d, hd, hlen, heq⟩ := h
   exact ⟨d, hd, by simpa [min_comm] using hlen, fun s hs => (heq s hs).symm⟩
-
 
 theorem EventuallyEqual.trans {E : UniformSpace.Completion W} {a b c : EndRay E}
     (hab : a.EventuallyEqual b) (hbc : b.EventuallyEqual c) : a.EventuallyEqual c := by
@@ -110,11 +105,10 @@ theorem EndAngles.angle_eq_zero_iff_eventuallyEqual
   · intro heq
     rw [← A.distance, A.eventual_eq a b heq, dist_self]
 
-
 theorem EndAngles.classOf_eq_iff_eventuallyEqual
     {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} (A : EndAngles H)
     (a b : EndRay H.endpoint) : A.classOf a = A.classOf b ↔ a.EventuallyEqual b := by
   let := A.metric
   rw [← dist_eq_zero, A.distance, A.angle_eq_zero_iff_eventuallyEqual]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

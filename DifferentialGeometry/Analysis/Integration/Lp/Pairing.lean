@@ -79,5 +79,4 @@ theorem Lp.eq_of_integral_mul_dual_eq
   simpa only [integral_indicatorConstLp_mul hs hμs.ne] using
     h (indicatorConstLp 2 hs hμs.ne (1 : ℝ)) x
 
-
 end MeasureTheory

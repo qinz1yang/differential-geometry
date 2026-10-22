@@ -67,7 +67,7 @@ noncomputable def diffeomorphChartedSpaceTransHomeomorph
 
 end DifferentialGeometry.Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Topology
@@ -198,7 +198,6 @@ theorem nonempty_terminalSurfaceProduct_of_hasCurvatureSurfaceProductSplitting
     positive := hasPositiveSectionalCurvature_of_forall_metricScalarAt_pos_of_finrank_eq_two
       hmetric (by simp) hscalar' }⟩
 
-
 section TerminalTrichotomyAssembly
 
 open DifferentialGeometry.Geometry.Curvature
@@ -248,7 +247,7 @@ theorem flat_or_curvatureSurfaceProductSplitting_or_operatorPositive_of_derived_
             ⟨metricRm04 (I := I) g x,
               metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ a) a) := by
   have hdim : Module.finrank ℝ (MorseModel 3) = 3 := by simp [MorseModel]
-  rcases DifferentialGeometry.PDE.RicciFlow.DimensionThree.curvature_time_slice_global_trichotomy_of_derived_data
+  rcases DifferentialGeometry.RicciFlow.DimensionThree.curvature_time_slice_global_trichotomy_of_derived_data
       (I := I) g hg hpositive hnull hrank hkernel with
     ⟨hzero, _⟩ | ⟨_, hproduct⟩ | ⟨_, hpositiveRank⟩
   · refine Or.inl ?_
@@ -267,6 +266,6 @@ theorem flat_or_curvatureSurfaceProductSplitting_or_operatorPositive_of_derived_
 
 end TerminalTrichotomyAssembly
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -9,16 +9,13 @@ namespace DifferentialGeometry.LocalDegree
 open DifferentialGeometry.Homology
 variable {E : Type u} [NormedAddCommGroup E]
 
-
 def unitSphereAntipodal (E : Type u) [NormedAddCommGroup E] :
     C(Metric.sphere (0 : E) 1, Metric.sphere (0 : E) 1) :=
   ⟨fun x ↦ -x, (continuous_neg.comp continuous_subtype_val).subtype_mk _⟩
 
-
 @[simp]
 theorem unitSphereAntipodal_apply (x : Metric.sphere (0 : E) 1) :
     unitSphereAntipodal E x = -x := rfl
-
 
 @[simp]
 theorem unitSphereAntipodal_comp_self :
@@ -49,14 +46,12 @@ private theorem antipodal_maps_second (v : Metric.sphere (0 : E) 1) :
   apply hx
   simpa using congrArg Neg.neg h
 
-
 def poleOverlapAntipodal (v : Metric.sphere (0 : E) 1) :
     TopCat.of (poleIntersection v) ⟶ TopCat.of (poleIntersection v) :=
   relativeSubspaceMap (TopCat.ofHom (unitSphereAntipodal E))
     (fun _ hx ↦ ⟨antipodal_maps_second v hx.2, antipodal_maps_first v hx.1⟩)
 
 variable [InnerProductSpace ℝ E]
-
 
 theorem poleIntersectionHomotopyEquiv_inv_antipodal (v : Metric.sphere (0 : E) 1) :
     TopCat.ofHom (poleIntersectionHomotopyEquiv v).invFun ≫ poleOverlapAntipodal v =
@@ -69,7 +64,6 @@ theorem poleIntersectionHomotopyEquiv_inv_antipodal (v : Metric.sphere (0 : E) 1
   rfl
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
-
 
 theorem poleIntersectionHomologyIso_antipodal (v : Metric.sphere (0 : E) 1) (n : ℕ) :
     reducedSingularHomologyMap R (poleOverlapAntipodal v) n ≫
@@ -115,7 +109,6 @@ theorem reducedConnectingMap_of_coverExchange {X : TopCat.{u}} {s t : Set X} (f 
     ← reducedSingularHomologyMap_comp, twoCoverIntersectionSwap_comp,
     reducedSingularHomologyMap_id, Category.comp_id] at hh
   exact neg_eq_iff_eq_neg.mp hh
-
 
 theorem sphereEquatorReducedHomologyIso_antipodal (v : Metric.sphere (0 : E) 1) (n : ℕ) :
     reducedSingularHomologyMap R (TopCat.ofHom (unitSphereAntipodal E)) (n + 1) ≫
@@ -170,7 +163,6 @@ theorem euclideanSphereReducedHomologySuccIso_antipodal {k : Type} [Ring k] (R :
   have hhh := congrArg (fun f ↦ (sphereEquatorReducedHomologyIso R (euclideanNorth d) n).hom ≫ f) hh
   simpa only [Category.assoc] using! congrArg Neg.neg hhh
 
-
 theorem euclideanZeroSphereHomeomorphReal_antipodal :
     TopCat.ofHom (unitSphereAntipodal (EuclideanSpace ℝ (Fin 1))) ≫
         TopCat.ofHom euclideanZeroSphereHomeomorphReal.toHomotopyEquiv.toFun =
@@ -180,7 +172,6 @@ theorem euclideanZeroSphereHomeomorphReal_antipodal :
   change (OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm (-x.val) =
       -(OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm x.val
   exact (OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm.toLinearEquiv.map_neg x.val
-
 
 theorem euclideanSphereDegree_antipodal_zero :
     euclideanSphereDegree (unitSphereAntipodal (EuclideanSpace ℝ (Fin 1))) = -1 := by
@@ -203,7 +194,6 @@ theorem euclideanSphereDegree_antipodal_zero :
     euclideanSphereTopGenerator_zero_comparison
   exact hh.trans zeroSphereDegree_antipodal
 
-
 theorem euclideanSphereDegree_antipodal_succ (d : ℕ) :
     euclideanSphereDegree (unitSphereAntipodal (EuclideanSpace ℝ (Fin ((d + 1) + 1)))) =
       -euclideanSphereDegree (unitSphereAntipodal (EuclideanSpace ℝ (Fin (d + 1)))) := by
@@ -222,7 +212,6 @@ theorem euclideanSphereDegree_antipodal_succ (d : ℕ) :
           (euclideanSphereTopGenerator (d + 1)))) = _
   rw [map_neg, euclideanSphereTopGenerator_connecting]
   rfl
-
 
 theorem euclideanSphereDegree_antipodal (d : ℕ) :
     euclideanSphereDegree (unitSphereAntipodal (EuclideanSpace ℝ (Fin (d + 1)))) =

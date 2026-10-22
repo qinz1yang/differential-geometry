@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -55,10 +55,10 @@ theorem h1_grid_uniform
             (B0 R + B1 R * A) ^ 2 := by
   classical
   let K0 : ℝ → ℕ → ℝ := fun R k ↦
-    DifferentialGeometry.PDE.RicciFlow.h2GridC
+    DifferentialGeometry.RicciFlow.h2GridC
       (E := E) (I := I) (M := M) gBase Λ R k
   let K3 : ℝ → ℝ := fun R ↦
-    DifferentialGeometry.PDE.RicciFlow.h3TopGridC
+    DifferentialGeometry.RicciFlow.h3TopGridC
       (E := E) (I := I) (M := M) gBase Λ R
   let L : ℝ → ℕ → ℝ := fun R i ↦
     ∑ k ∈ Finset.range (i + 3), if k = 3 then 0 else K0 R k
@@ -73,12 +73,12 @@ theorem h1_grid_uniform
   have hK0 : ∀ R : ℝ, 0 ≤ R → ∀ k, 0 ≤ K0 R k := by
     intro R _ k
     simpa only [K0] using
-      (DifferentialGeometry.PDE.RicciFlow.h2_grid_nonneg
+      (DifferentialGeometry.RicciFlow.h2_grid_nonneg
         (E := E) (I := I) (M := M) gBase Λ R k)
   have hK3 : ∀ R : ℝ, 0 ≤ R → 0 ≤ K3 R := by
     intro R _
-    simpa only [K3, DifferentialGeometry.PDE.RicciFlow.h3TopGridC] using
-      (DifferentialGeometry.PDE.RicciFlow.rank_two_grid_nonneg
+    simpa only [K3, DifferentialGeometry.RicciFlow.h3TopGridC] using
+      (DifferentialGeometry.RicciFlow.rank_two_grid_nonneg
         (E := E) (I := I) (M := M) gBase Λ 3 R)
   have hL : ∀ R : ℝ, 0 ≤ R → ∀ i, 0 ≤ L R i := by
     intro R hR i
@@ -105,10 +105,10 @@ theorem h1_grid_uniform
   refine ⟨B0, B1, fun R _ ↦ Real.sqrt_nonneg _,
     fun R _ ↦ Real.sqrt_nonneg _, ?_⟩
   intro g hEq hjet1 hjet2 P Φ R A hR hA hP2 htop hΦ
-  have hgrid0 := DifferentialGeometry.PDE.RicciFlow.h2_grid_uniform
+  have hgrid0 := DifferentialGeometry.RicciFlow.h2_grid_uniform
     (E := E) (I := I) (M := M) hDim gBase hΛ
     g hEq hjet1 hjet2 P R hR hP2
-  have hgrid3 := DifferentialGeometry.PDE.RicciFlow.h3_top_grid_uniform
+  have hgrid3 := DifferentialGeometry.RicciFlow.h3_top_grid_uniform
     (E := E) (I := I) (M := M) hDim gBase hΛ
     g hEq hjet1 hjet2 P R A hR hA hP2 htop
   let Km : ℕ → ℝ := fun k ↦ if k = 3 then K3 R * A ^ 2 else K0 R k
@@ -186,6 +186,6 @@ theorem h1_grid_uniform
       nlinarith [mul_nonneg (Real.sqrt_nonneg (Q0 R))
         (mul_nonneg (Real.sqrt_nonneg (Q1 R)) hA)]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

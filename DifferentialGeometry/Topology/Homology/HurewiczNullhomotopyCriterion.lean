@@ -11,13 +11,11 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-
 def sphereClosedBallInclusion (n : ℕ) :
     C(sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1,
       closedBall (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) where
   toFun v := ⟨v.val, sphere_subset_closedBall v.property⟩
   continuous_toFun := continuous_subtype_val.subtype_mk _
-
 
 theorem zerothHomotopy_mk_eq_const_iff_nullhomotopic [PathConnectedSpace X] (n : ℕ) (x : X)
     (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, X)) :
@@ -29,7 +27,6 @@ theorem zerothHomotopy_mk_eq_const_iff_nullhomotopic [PathConnectedSpace X] (n :
     refine Quotient.sound ((homotopic_iff_joined _ _).mp hy |>.trans ?_)
     exact ⟨⟨ContinuousMap.const'.comp (PathConnectedSpace.somePath y x).toContinuousMap,
       by simp, by simp⟩⟩
-
 
 theorem nullhomotopic_of_freeSphereHomologyImage_eq_zero_of_ballExtension (n : ℕ)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
@@ -50,7 +47,6 @@ theorem nullhomotopic_of_freeSphereHomologyImage_eq_zero_of_ballExtension (n : �
   rw [← hu]
   exact hincl.comp_right u
 
-
 theorem mk_eq_const_of_freeSphereHomologyImage_eq_zero_of_ballExtension [PathConnectedSpace X]
     (n : ℕ) (x : X) (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
     (h : ∀ f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, X),
@@ -63,13 +59,11 @@ theorem mk_eq_const_of_freeSphereHomologyImage_eq_zero_of_ballExtension [PathCon
   (zerothHomotopy_mk_eq_const_iff_nullhomotopic n x f).mpr
     (nullhomotopic_of_freeSphereHomologyImage_eq_zero_of_ballExtension n c h f hf)
 
-
 theorem forall_sphereHurewicz_eq_zero_of_injective (n : ℕ) (x : X)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
     (hinj : Function.Injective (sphereHurewicz n x c))
     (a : HomotopyGroup (Fin (n + 1)) X x) (ha : sphereHurewicz n x c a = 0) : a = 1 :=
   hinj (by rw [ha, sphereHurewicz_one])
-
 
 theorem forall_freeSphereHomologyImage_eq_zero_imp_mk_eq_iff_integralLiftedSphereGenerator
     (n : ℕ) (x : X) (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))

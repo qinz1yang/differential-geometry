@@ -1,28 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Ims05HC2ReadyIM6
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 
-/-!
-# S-W-STAB-2 的 `λ = diskMapConformalCoefficient G Q` ↔ 本车道 `diskConformalFactor_IM6 g (ι ∘ q)`
-（O-W-IMS06 G15，后缀 `_IM6`）
-
-S-W-STAB-2 G3（`exists_planar_stability_nu_free_HC_WS2`）的共形因子是开子流形 `U` 上度量 `G` 下的
-`diskMapConformalCoefficient G Q`；c3（G7/G9）用 ambient `diskConformalFactor_IM6 g (ι ∘ q)`。
-`_HC2` 的 locality（`G = g` near `q`）+ 开盘内 `diskExtension (ι ∘ q) =ᶠ ι ∘ Q` ⇒ 两者在开盘内相等。
-* `coefficient_eq_diskConformalFactor_IM6`：逐点相等（`z ∈ ball`）。
-* **`hstab_of_coefficient_IM6`**：STAB-2 单积分稳定性（权 `diskMapConformalCoefficient G Q · VJ`）⇒
-  G7/G9 的 `hstab`（权 `diskConformalFactor_IM6 g (ι ∘ q) · VJ`），对任意 `Ω ⊆ ball`（不要求可测：
-  `volume.restrict Ω ≤ volume.restrict ball`，ae 相等经绝对连续传过去）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
@@ -54,7 +41,6 @@ theorem coefficient_eq_diskConformalFactor_IM6 (g : SmoothRiemannianMetric 𝓘(
   rw [hGz]
   simp only [SmoothRiemannianMetric.restrictOpen_inner]
   rw [hd, hpt]
-/-- **STAB-2 权 ⇒ 本车道权**：`diskMapConformalCoefficient G Q` 换成 `diskConformalFactor_IM6 g (ι ∘ q)`。 -/
 theorem hstab_of_coefficient_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
     {q : C(closedDisk, U)} {Q : ℂ → U} (hQ : SmoothDiskExtension (E := E) q Q)
@@ -77,4 +63,4 @@ theorem hstab_of_coefficient_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
       rw [coefficient_eq_diskConformalFactor_IM6 g G hQ hloc hx]
   exact (Measure.absolutelyContinuous_of_le (Measure.restrict_mono hΩ le_rfl)).ae_le hball
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

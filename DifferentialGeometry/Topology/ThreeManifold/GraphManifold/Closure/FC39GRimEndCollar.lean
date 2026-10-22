@@ -4,26 +4,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §3 K2): the polar two-sided end collar on the slice `{g = 0}`
-
-Lane FC39-G-RIMBOX, dispositions D62-3 (b), D62-6 ("POLAR-2 initial collar: ι = old handle slice at
-`t = 0` into `N₀ = {g = 0}`, disk model id; the slice lemma `d(g, T)` onto ⟹ `d(T|ker dg) ≠ 0`").
-On a boundaryless 3-manifold `Y` modelled on `MorseModel 3`, for a regular function `g` and a smooth
-`T`, and a smooth injective immersion `ι₀` of the closed disk into the slice `{g = 0}` with `T = c` on
-the rim, `T ≤ c` on the disk and `(g, T)` submersive at the rim:
-
-* the slice `N₀ = {g = 0}` (`RegularLevel.levelChartedSpace`, model `MorseModel 2`) recharted on the
-  Euclidean plane (`chartedSpaceTransHomeomorph`, `isManifold_transHomeomorph`);
-* the slice lemma: `range d(val) = ker dg` (dimension count), so `d(T|N₀) ≠ 0` at the rim;
-* POLAR-2 (`exists_diskModel_polar_twoSided_of_immersion`) on `N₀`;
-
-give `exists_polarEndCollar_GRIM`: a disk re-parametrization `d` (identity on the rim and on
-`‖w‖ ≤ 1 − η`) and a two-sided collar `C` of the rim in `{g = 0}` (smooth, injective, immersive on
-`{|‖z‖ − 1| < δ}`) with `T ∘ C = c + κ (‖z‖ − 1)`, `C = ι₀` on the rim and the INNER MATCHING
-`ι₀ (d w) = C w` for `1 − δ < ‖w‖` — the input of the short `RimProductAt` proof (D62-3 (b)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +12,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsEC_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -49,9 +29,6 @@ local instance diskSmoothEC'_GRIM : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell
 variable {H Y : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (MorseModel 3) H}
   [I.Boundaryless] [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y]
 
-/-- **The polar two-sided end collar (POLAR-2 on the regular slice `{g = 0}`).** The old end disk
-`ι₀`, re-parametrized by a disk diffeomorphism `d`, agrees near the rim with a two-sided collar `C`
-in the slice along which `T` is radial. -/
 theorem exists_polarEndCollar_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (hT : ContMDiff I 𝓘(ℝ, ℝ) ∞ T) (hgr : ∀ y, g y = 0 → mfderiv I 𝓘(ℝ, ℝ) g y ≠ 0)
     (ι₀ : ClosedCell 2 → Y) (hι₀ : ContMDiff (𝓡∂ 2) I ∞ ι₀) (hι₀inj : Injective ι₀)
@@ -70,7 +47,6 @@ theorem exists_polarEndCollar_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ,
         (∀ w : ClosedCell 2, 1 - δ < ‖(w : EuclideanSpace ℝ (Fin 2))‖ → ι₀ (d w) = C w) ∧
         (∀ w : ClosedCell 2, ‖(w : EuclideanSpace ℝ (Fin 2))‖ = 1 → d w = w) ∧
         (∀ w : ClosedCell 2, ‖(w : EuclideanSpace ℝ (Fin 2))‖ ≤ 1 - η → d w = w) := by
-  -- the slice manifold, recharted on the Euclidean plane
   let N₀ := {y : Y // g y = 0}
   let A : ChartedSpace (MorseModel 2) N₀ :=
     DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace I hg hgr
@@ -113,7 +89,6 @@ theorem exists_polarEndCollar_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ,
     exact congrArg (mfderiv (𝓡 2) I (Subtype.val : N₀ → Y) (ι w)) h
   let T₀ : N₀ → ℝ := fun y => T y.val
   have hT₀ : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ T₀ := hT.comp hval
-  -- regularity of `T` on the slice at the rim
   have hreg : ∀ w : ClosedCell 2, ‖(w : EuclideanSpace ℝ (Fin 2))‖ = 1 →
       mfderiv (𝓡 2) 𝓘(ℝ, ℝ) T₀ (ι w) ≠ 0 := by
     intro w hw
@@ -196,7 +171,6 @@ theorem exists_polarEndCollar_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ,
       rw [hv', hu2]
     rw [hdT₀] at hT₀v
     exact absurd hT₀v (by norm_num)
-  -- POLAR-2 on the slice
   have hbd : ∀ z : ClosedCell 2,
       (𝓡∂ 2).IsBoundaryPoint z ↔ ‖(z : EuclideanSpace ℝ (Fin 2))‖ = 1 :=
     fun z => Set.ext_iff.mp (DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 1) z
@@ -257,4 +231,4 @@ theorem exists_polarEndCollar_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ,
   · intro w hw
     exact hDη w hw
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
 
-/-!
-# REL kernel, step (i): the relative ball by first boundary hit and length bound (CMS3-REL, G1)
-
-Lane CMS3-REL, sub-lemmas SL0–SL1 of `build-logs/resume/sheet-CMS3-REL.md` (review
-`out/review-finite-soul-three.md` item 7: the relative ball is proved by a first boundary hit plus a
-length bound). Setting: a complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`), a closed totally
-convex `C`, its relative interior `Z = maxSliceLocusOfOrder I r C` and relative boundary
-`B = relBoundaryOfOrder I r C = C \ Z`. Everything is AMBIENT: ambient geodesics and distances only.
-
-* `snd_mem_sliceTangent_of_right`, `snd_mem_sliceTangent_of_left`: the velocity of a geodesic lying in
-  a set on one side of a time is tangent to the set there (reversal of the flow for the left side).
-* `IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_end` / `_of_start`: an arc of
-  `C` ending (starting) in `Z` lies in `Z` except possibly at its other end (SLICE (7)).
-* `proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_forall_notMem` (no escape): a geodesic starting in `Z`
-  tangent to `Z` that avoids `B` on `[0, T]` stays in `Z` on `[0, T]`. Proof: the prefix set
-  `{t | γ [0, t] ⊆ Z}` is closed in `[0, T]` (`closure Z ⊆ C`, `C \ B ⊆ Z`) and open to the right (the
-  velocity at a prefix end is tangent, `Z` is totally geodesic); `IsClosed.Icc_subset_of_forall_mem_nhdsWithin`.
-* `proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_mul_lt`, `expMap_mem_maxSliceLocusOfOrder_of_lt_infDist`
-  (relative ball): `exp_y v ∈ Z` for `v ∈ T_y Z` with `|v| < d(y, B)` (length bound `d(y, γ t) ≤ t |v|`).
-* `exists_unit_foot_of_isClosed`, `foot_segment_relBoundaryOfOrder`: nearest points of a closed set and
-  the foot segment to `B` (in `C`, in `Z` before the foot, `d(γ t, B) = d(y, B) - t`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +23,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- The velocity at time `t` of a geodesic lying in `S` on `(t, t + δ)` is tangent to `S`. -/
 theorem snd_mem_sliceTangent_of_right
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -62,7 +38,6 @@ theorem snd_mem_sliceTangent_of_right
   rw [← geodesicFlow_add_of_complete g hr hnorm]
   exact h _ ⟨by linarith [hs.1], by linarith [hs.2]⟩
 
-/-- The velocity at time `t` of a geodesic lying in `S` on `(t - δ, t)` is tangent to `S`. -/
 theorem snd_mem_sliceTangent_of_left
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -82,8 +57,6 @@ theorem snd_mem_sliceTangent_of_left
   have h2 := (sliceTangent I S P.proj).smul_mem (-1 : ℝ) hneg
   rwa [smul_smul, show (-1 : ℝ) * (-1) = 1 by norm_num, one_smul] at h2
 
-/-- An arc of the totally convex `C` that ends in the relative interior lies in it except possibly at
-its start (total convexity + relative open-core propagation). -/
 theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_end
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -99,8 +72,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_end
   · exact hconv.proj_geodesicFlow_mem_maxSliceLocusOfOrder hr hnorm p hmaps ⟨hℓ.le, le_rfl⟩ hend t
       ⟨ht.1, htℓ⟩
 
-/-- An arc of the totally convex `C` that starts in the relative interior lies in it except possibly
-at its end. -/
 theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_start
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -119,8 +90,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_star
   · exact hconv.proj_geodesicFlow_mem_maxSliceLocusOfOrder hr hnorm p hmaps ⟨le_rfl, hℓ.le⟩ hp0 t
       ⟨ht0, ht.2⟩
 
-/-- **No escape (SL1).** A geodesic starting in the relative interior `Z` of the closed totally convex
-`C`, tangent to `Z`, that avoids the relative boundary `B` on `[0, T]`, stays in `Z` on `[0, T]`. -/
 theorem proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_forall_notMem
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -186,8 +155,6 @@ theorem proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_forall_notMem
   intro t ht
   exact hsub ht t ⟨ht.1, le_rfl⟩
 
-/-- **Relative ball, flow form.** If `T |v| < d(y, B)` with `y ∈ Z`, `v ∈ T_y Z`, the geodesic from
-`(y, v)` lies in `Z` on `[0, T]`. -/
 theorem proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_mul_lt
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -213,7 +180,6 @@ theorem proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_mul_lt
     exact mul_le_mul_of_nonneg_right ht.2 (Real.sqrt_nonneg _)
   linarith
 
-/-- **Relative ball (SL1).** `exp_y v ∈ Z` for `y ∈ Z`, `v ∈ T_y Z`, `|v| < d(y, B)`. -/
 theorem expMap_mem_maxSliceLocusOfOrder_of_lt_infDist
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -234,7 +200,6 @@ theorem expMap_mem_maxSliceLocusOfOrder_of_lt_infDist
   rw [he]
   exact h
 
-/-- A unit direction to a nearest point of a closed nonempty set. -/
 theorem exists_unit_foot_of_isClosed [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -248,9 +213,6 @@ theorem exists_unit_foot_of_isClosed [NeZero (Module.finrank ℝ E)]
   rw [hdist, hend]
   exact hz
 
-/-- **The foot segment to the relative boundary.** If `y ∈ C` and the unit geodesic from `y` in
-direction `u` reaches `B` at time `l = d(y, B) > 0`, then it lies in `C` on `[0, l]`, in `Z` on
-`[0, l)`, and `d(γ t, B) = l - t`. -/
 theorem foot_segment_relBoundaryOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

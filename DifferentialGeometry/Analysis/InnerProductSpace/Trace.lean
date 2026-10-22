@@ -28,7 +28,6 @@ theorem LinearMap.IsSymmetric.re_trace_sq_le_finrank_mul_re_trace_comp
   simpa only [Finset.card_univ, Fintype.card_fin] using sq_sum_le_card_mul_sum_sq
     (s := Finset.univ) (f := d)
 
-
 theorem LinearMap.IsSymmetric.trace_sq_le_finrank_mul_trace_comp
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     {A : V →ₗ[ℝ] V} (hA : A.IsSymmetric) :

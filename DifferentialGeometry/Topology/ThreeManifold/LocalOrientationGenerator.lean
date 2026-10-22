@@ -5,7 +5,7 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -17,4 +17,4 @@ theorem localOrientationClass_generator (o : TangentOrientationSection M) (x : M
   localOrientationClass_generator_of_euclideanStandardSimplex o x
     DifferentialGeometry.Topology.SimplexDegree.euclideanStandardSimplexClass_generator
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

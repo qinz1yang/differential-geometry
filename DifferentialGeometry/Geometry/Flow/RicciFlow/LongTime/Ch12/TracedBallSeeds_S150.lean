@@ -1,33 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBallSeeds_S95
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedPath_CX2
 
-/-!
-# CH12-S150, group 1a: `traced_of_seeds_ball_S150` -- `traced_of_seeds_ball_S95` with a 60 r-ball bound handed to `hbar`
-
-`[FROZEN] CH12-S150 G1/G2`, F-S150-1.  The tube of F-S146-1 has radius `60 r`, but `traced_of_seeds_ball_S95` only supplies
-the bound `K₀/r²` on `20 r`-balls about the seed trace.  Both bounds come from `enlarged_rm_bound_of_slice_seed_CX2`:
-`seed_along_trace_S150` is `enlarged_rm_bound_along_seed_trace_CX2` for an ARBITRARY trace `A` (not `∃ A`), and
-`seed_along_trace60_S150` is the same at `(a/3, 3r)` (`a/3 * (3 r) = a r`, `20 * (3 r) = 60 r`), the scaling trick of
-`L862Enlargement_CX12`.  `traced_of_seeds_ball_S150` has the S95 statement with one extra `hbar` premise `hbd60`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The 20 r-ball curvature bound along ANY seed trace `A` (`enlarged_rm_bound_along_seed_trace_CX2` with `∀ A`). -/
 theorem seed_along_trace_S150 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ (s : RegularSlice F.observation) (l : Icc (0 : ℝ) s.history.horizon)
@@ -63,9 +52,8 @@ theorem seed_along_trace_S150 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rwa [hpoint] at hq
   exact henlarge s v yv r hr (hsize v hlv).1 (hsize v hlv).2 hseedv hvolv q hq'
 
-/-- The 60 r-ball curvature bound along any seed trace: `seed_along_trace_S150` at `(a/3, 3 r)`. -/
 theorem seed_along_trace60_S150 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ (s : RegularSlice F.observation) (l : Icc (0 : ℝ) s.history.horizon)
@@ -127,10 +115,8 @@ theorem seed_along_trace60_S150 {P : OrientedThreeStage.{u}} {g : P.Metric}
   field_simp
   ring
 
-/-- `traced_of_seeds_ball_S95` with the extra `hbar` premise `hbd60`: the curvature bound `K₀/r²` on the `60 r`-balls about
-the seed trace `A` (the tube of F-S146-1 / F-S150-1).  Constants: `T₀ := max`, `ρ₀ := min`, `K₀ := max` of the 20 r and 60 r ones. -/
 theorem traced_of_seeds_ball_S150 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ (s : RegularSlice F.observation) (l : Icc (0 : ℝ) s.history.horizon)
@@ -221,4 +207,4 @@ theorem traced_of_seeds_ball_S150 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (mem_riemannianBallOf_self_O13 _ y hr) A hA20
     (fun i hf hl' ht U hU => hbar A hA20 hA60 i hf hl' ht U hU)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

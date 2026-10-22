@@ -12,11 +12,10 @@ noncomputable section
 
 section
 
-
 open Set
 open scoped Manifold
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
@@ -51,12 +50,11 @@ end
 
 section
 
-
 open Set
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionOn)
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold
 
 namespace DifferentialGeometry.Topology.SphericalCapping
@@ -122,15 +120,14 @@ end
 
 section
 
-
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn)
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
@@ -189,7 +186,6 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scal
   exact E.exists_isPoincareStandard_discardedComponent_of_capCore_frontier
     hc cap hcore b hfront z hz hn
 
-
 theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     (hc : SmoothCutCapCompletion E)
     {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := P.Carrier) J}
@@ -224,7 +220,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     hc W hK.some (hKU.trans (interior_subset.trans (cap.core_inside.trans interior_subset)))
     hcore (a, side) hfront z hz (hlow z)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 end
 
@@ -234,9 +230,9 @@ section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
@@ -272,7 +268,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_terminal_cap_boundary_ca
   exact (H.event i).transition.exists_isPoincareStandard_discardedComponent_of_capCore_frontier
     hc hK.some hcore b hfront z hz (hdiscard z hz)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 end
 
@@ -280,10 +276,10 @@ section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
@@ -342,6 +338,6 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
     hc W hK.some (hKU.trans (interior_subset.trans (cap.core_inside.trans interior_subset)))
     hcore b hfront z hz (hgap t ht₁ C2 (zero_le_one.trans W.one_le_comparison_constant) x hhigh z)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 end

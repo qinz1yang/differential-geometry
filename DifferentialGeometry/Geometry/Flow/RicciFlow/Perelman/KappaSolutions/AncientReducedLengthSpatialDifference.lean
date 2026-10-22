@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
@@ -87,4 +87,4 @@ theorem abs_redLength_sub_le_of_time_lower_bound
         (mul_le_mul_of_nonneg_right hcoefficient (Real.sqrt_nonneg _)) ENNReal.toReal_nonneg
     _ ≤ _ := mul_le_mul_of_nonneg_left hdist (by positivity)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -5,21 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedSt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 
-/-!
-# Linked-window transport mirrors (C11SL, S10 step 4 helper)
-
-Mirrors of the `hasCanonicalWindow` transport lemmas for
-`hasLinkedCanonicalWindow_C12X` (the link `δ' ≤ S.delta ∧ 2⌊δ'⁻¹⌋₊ ≤ k` rides along the same
-`(x₀, δ', k, d, w)` witness, so every transport is the original proof plus two trailing facts):
-
-* `hasLinkedCanonicalWindow_of_family_heq_C11SL`  (mirror of `hasCanonicalWindow_of_family_heq`);
-* `hasLinkedCanonicalWindow_restrictCanonicalWindow_C11SL`, `…_restrictModelWindow_C11SL`;
-* `translate_presented_static_cap_linked_C11SL` (private `TerminalStaticPresentation` through
-  `open private`);
-* `cover_events_C11SL`, `joined_static_linked_C11SL`: all events of a concatenated history are
-  old-prefix or translated-tail events.
--/
-
 open private TerminalStaticPresentation TerminalStaticPresentation.ofPresented
   TerminalStaticPresentation.toPresented TerminalStaticPresentation.castOpen
   TerminalStaticPresentation.delta TerminalStaticPresentation.order TerminalStaticPresentation.neck
@@ -34,7 +19,7 @@ open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -45,7 +30,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-/-- Mirror of `hasCanonicalWindow_of_family_heq`. -/
 theorem hasLinkedCanonicalWindow_of_family_heq_C11SL
     {P' Q' : OrientedThreeStage.{u}} {a' s' : ℝ} {E' : MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
@@ -67,7 +51,6 @@ theorem hasLinkedCanonicalWindow_of_family_heq_C11SL
   cases eq_of_heq hS
   exact hlinked
 
-/-- Mirror of `hasCanonicalWindow_restrictCanonicalWindow`. -/
 theorem hasLinkedCanonicalWindow_restrictCanonicalWindow_C11SL
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hl : S.hasLinkedCanonicalWindow_C12X)
@@ -105,7 +88,6 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
   {D ε : ℝ} {m : ℕ}
 
-/-- Mirror of `hasCanonicalWindow_restrictModelWindow`. -/
 theorem hasLinkedCanonicalWindow_restrictModelWindow_C11SL (R : GeometricCutoffRecord H i p)
     (hR : ∀ b, (R.static b).hasCanonicalWindow)
     (hl : ∀ b, (R.static b).hasLinkedCanonicalWindow_C12X)
@@ -118,8 +100,6 @@ theorem hasLinkedCanonicalWindow_restrictModelWindow_C11SL (R : GeometricCutoffR
 
 end GeometricCutoffRecord
 
-/-- Linked windows transfer along `HEq` of the static families of two records of the same event
-(parameters equal on the static model fields). -/
 theorem linked_of_record_static_heq_C11SL {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p p' : CutoffParameters} (R : GeometricCutoffRecord H i p) (R' : GeometricCutoffRecord H i p')
     (hf : p'.fixed = p.fixed) (hD : p'.modelRadius = p.modelRadius)
@@ -129,11 +109,11 @@ theorem linked_of_record_static_heq_C11SL {H : ObservedHistory.{u}} {i : Fin H.e
   MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq_C11SL
     rfl rfl rfl rfl HEq.rfl hf hD hm hε R.static R'.static hS h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe v
 
@@ -147,7 +127,7 @@ private def TerminalStaticPresentation.Linked
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) : Prop :=
   ∃ (x₀ : U) (δ : ℝ) (k : ℕ) (d : normalizedDatum h x₀ δ k)
-    (w : DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+    (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
       d fixed.collarLength fixed.collar_pos D m ε),
     metricScalarAt h x₀ = (TerminalStaticPresentation.neck S).scale ∧
     (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
@@ -159,7 +139,7 @@ private def TerminalStaticPresentation.Linked
         (mfderiv ThreeModel ThreeModel ((TerminalStaticPresentation.inclusion S).comp
           (TerminalStaticPresentation.witness S).window) x z)) ∧
     (∀ z : ThreeBall, ∃ x : standardCapWindow D,
-      ‖x.val‖ ≤ DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd ∧
+      ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
       ((TerminalStaticPresentation.inclusion S).comp
         (TerminalStaticPresentation.witness S).window) x =
         TerminalStaticPresentation.inclusion S ((TerminalStaticPresentation.witness S).cap z)) ∧
@@ -178,19 +158,18 @@ private theorem TerminalStaticPresentation.castOpen_linked
   exact hS
 
 private theorem TerminalStaticPresentation.ofPresented_linked
-    {P Q : OrientedThreeStage.{v}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {P Q : OrientedThreeStage.{v}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasLinkedCanonicalWindow_C12X) :
     (TerminalStaticPresentation.ofPresented S).Linked := hS
 
 private theorem TerminalStaticPresentation.toPresented_linked
-    {P Q : OrientedThreeStage.{v}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {P Q : OrientedThreeStage.{v}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b) (hS : S.Linked) :
     (TerminalStaticPresentation.toPresented S).hasLinkedCanonicalWindow_C12X := hS
 
-/-- Mirror of `translate_presented_static_cap_canonical`. -/
 theorem translate_presented_static_cap_linked_C11SL
     {P Q : OrientedThreeStage.{v}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
@@ -206,7 +185,6 @@ theorem translate_presented_static_cap_linked_C11SL
     (TerminalStaticPresentation.ofPresented S) h1
   exact TerminalStaticPresentation.toPresented_linked _ h2
 
-/-- Every event of a concatenated history is an old-prefix or a translated-tail event. -/
 theorem cover_events_C11SL {K J : RetainedCoreHistory.{v}} {c : ℝ} {n : ℕ}
     (A : AffineEventPrefix K J c n (Fin.last K.eventCount)) (hn : n ≤ J.eventCount)
     {P : Fin J.eventCount → Prop} (hold : ∀ i : Fin n, P (i.castLE hn))
@@ -225,8 +203,6 @@ theorem cover_events_C11SL {K J : RetainedCoreHistory.{v}} {c : ℝ} {n : ℕ}
     rw [← hji]
     exact htail i
 
-/-- Linked windows of a concatenated record family from the old prefix and the translated,
-model-restricted tail, given the `HEq` facts exposed by the overlap extensions. -/
 theorem joined_static_linked_C11SL
     {H K J : RetainedCoreHistory.{v}} {c : ℝ} (I : RawInitialPrefix H J)
     (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
@@ -269,4 +245,4 @@ theorem joined_static_linked_C11SL
       (fun b => translate_presented_static_cap_linked_C11SL (K.coreEvent i) c
         ((coarse i).static b) (hlinkCoarse i b))
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

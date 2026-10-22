@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenDistance
 import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
 
-/-!
-# Actual compact buffer on the original incomplete open limit source
-
-Compactness follows from the actual injective metric pullback and the complete ambient buffer.
-The original restricted metric and inherited tangent norm are retained throughout.
--/
-
 set_option autoImplicit false
 
 noncomputable section

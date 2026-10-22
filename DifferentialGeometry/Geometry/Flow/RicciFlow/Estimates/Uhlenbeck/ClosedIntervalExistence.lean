@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -105,4 +105,4 @@ theorem exists_uhlenbeckFrame_on_Icc
           (S.family.metric (0 + a)).inner x (basisAt x k) (basisAt x l) at hg
     simpa [movingFrameGramInFrame, ι, metricCompInFrame, hz] using hg
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

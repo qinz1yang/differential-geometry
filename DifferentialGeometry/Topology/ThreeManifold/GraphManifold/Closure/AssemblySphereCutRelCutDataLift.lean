@@ -1,46 +1,26 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyInverseSmooth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutSystem
 
-/-!
-# Chapter-14 assembly, relative COMPARE cut data (shared, part 1): lifting charts into a piece
-
-Lane ASM-L2f, shared cut-data group (for G5 SEP and G6 NONSEP). A regular cut of `W` needs, for
-every port of `W` and every side of every seam, a half collar of the owning piece lying over the
-given collar of `W` (`RegularCutData.externalLift_eq`, `RegularCutData.lift_eq`). For an injective
-piece this is a pull back: any partial diffeomorphism into `W` whose target lies in the range of the
-piece lifts, as a partial diffeomorphism with the same source, through the piece map (the piece map
-is a closed embedding with bijective differentials; smoothness of the lift at boundary points is
-`contMDiffOn_of_leftInverse_of_bijective_mfderiv`, `Closure/AssemblyInverseSmooth.lean`).
-
-* `PieceFold.isClosedEmbedding_map`: an injective piece map is a closed embedding.
-* `PieceFold.exists_lift_of_injective`: the lift of a partial diffeomorphism with target in the
-  range, with its source, its target (the preimage of the old target) and its values.
-* `PieceFold.exists_halfCollarLift_of_injective`: the half-collar form (source `halfCollarSource`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace PieceFold
 
 variable {W : CompactCarrier.{u}} (P : PieceFold W)
 
-/-- An injective piece map is a closed embedding. -/
 theorem isClosedEmbedding_map (hinj : Injective P.map) :
     _root_.Topology.IsClosedEmbedding P.map :=
   P.continuous_map.isClosedEmbedding hinj
 
-/-- **Lifting a chart into an injective piece.** A partial diffeomorphism into `W` whose target
-lies in the range of an injective piece lifts through the piece map. -/
 theorem exists_lift_of_injective (hinj : Injective P.map)
     {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
     {K : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X] [IsManifold K ∞ X]
@@ -102,8 +82,6 @@ theorem exists_lift_of_injective (hinj : Injective P.map)
             contMDiffOn_toFun := hgs
             contMDiffOn_invFun := hf }, rfl, rfl, hmg⟩
 
-/-- **The half-collar form.** A half collar of `W` whose target lies in the range of an injective
-piece lifts to a half collar of the piece over it, with the same zero section image. -/
 theorem exists_halfCollarLift_of_injective (hinj : Injective P.map)
     (c : PartialDiffeomorph halfCollarModel W.model (Torus × EuclideanHalfSpace 1) W.Carrier ∞)
     (hcs : c.source = halfCollarSource) (hc : c.target ⊆ range P.map) :
@@ -115,4 +93,4 @@ theorem exists_halfCollarLift_of_injective (hinj : Injective P.map)
 
 end PieceFold
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

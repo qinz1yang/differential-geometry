@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsomet
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.CheegerGromovCompactness
@@ -363,4 +363,4 @@ theorem shrinkingCylinderTimeJet_scale_time_error_covNorm_le
 
 end ReferencePerturbation
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

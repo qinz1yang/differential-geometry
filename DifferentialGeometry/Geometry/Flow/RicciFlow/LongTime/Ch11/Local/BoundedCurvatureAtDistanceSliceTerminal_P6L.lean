@@ -3,35 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSlice2_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceRebase_P6L
 
-/-!
-# E-local 终点：`SliceTerminal:45/249` 的局部化（`_P6L`，合同 §4 装配顶层）
-
-原 `ST/BoundedCurvatureAtDistanceSliceTerminal.lean` 的 private `:45`
-`false_of_terminal_counterexamples` 与 `:249`
-`RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal`。改动：
-* 区域 `U`（last stage carrier）+ 先验半径 `Rad`（在 history 之前取：`Rad = 3A + 2A√K + 4`）与
-  `hU : B_t(y, Rad/√R(y)) ⊆ U`（合同 §4）；`hW`/`hder`/`hgrad` 限于 `U`；`hslabs` footprint 形；
-  `hnc` 改为终端时刻、`U` 中心（`HEq`）的 tested-ball 形（= TP:97_P6L 的 `htested` 来源）。
-* 下层成员关系全部由 `hU` + 几何给出（rev1a C2，不另加"链点在 U 内"前提）：rebase 链生成形
-  （`d(y, w) < A/√R` ⇒ `B(w, 4·rad_C/√(2m)) ⊆ U`）、rebase 链球（链距离 `k·r₀ ≤ 2A/√R + 2r₀`）、
-  TP:97 的 `hU`（`B_{Q·L}(x, 2A√K + 3)`，`d(y, x) < A/√R`、`Q ≥ R(y)`）。
-* `Λ ≤ R`、`Λ ≤ R·t` 照原文（rev1 §R1 9.1：P6 反例只给 `(a₀ + s)Q → ∞`；本层在 AD-age 重标度后的
-  history 上用，见 `AdapterAge_P6L`）。pinching 全局不变。
-调 SliceRebase_P6L（P6A2 G5）、SL:73_P6L（本车道 G2）、TP:97_P6L（G3）。其余照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -40,7 +23,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- 成员关系辅助：`d(y, w) ≤ a`、`d(w, v) < b`、`a + b ≤ r`、`B(y, r) ⊆ U` ⇒ `v ∈ U`。 -/
 private theorem mem_of_edist_le_of_lt_P6L {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y w v : M) {a b r : ℝ}
@@ -56,7 +38,6 @@ private theorem mem_of_edist_le_of_lt_P6L {M : Type*} [TopologicalSpace M]
     _ = ENNReal.ofReal (a + b) := (ENNReal.ofReal_add ha hb).symm
     _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hab
 
-/-- 链距离：`p (k+1) ∈ B(p k, r₀)`（`k < N`）⇒ `d(p 0, p k) ≤ k·r₀`（`k ≤ N`）。 -/
 private theorem edist_chain_le_P6L {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
@@ -81,8 +62,6 @@ private theorem edist_chain_le_P6L {M : Type*} [TopologicalSpace M]
           push_cast
           ring_nf
 
-/-- rebase 链生成形成员（SliceRebase_P6L 的 `hU`）：`B(y, Rad/√R) ⊆ U`、`A + 1 ≤ Rad`、`R ≤ m`、
-`c ≤ 1/20` ⇒ `d(y, w) < A/√R` 时 `B(w, 4c/√(2m)) ⊆ U`。 -/
 private theorem rebase_ball_subset_P6L {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
@@ -106,8 +85,6 @@ private theorem rebase_ball_subset_P6L {M : Type*} [TopologicalSpace M]
     ring
   linarith
 
-/-- rebase 链球成员（SL:73_P6L 的 `hchainUc`）：链距离 `k·r₀ ≤ N·r₀ ≤ 2A/√R + 2r₀`、
-`r₀ = c/(2√(2m)) ≤ (1/20)/√R`、`2A + 1 ≤ Rad` ⇒ `B(pc k, r₀) ⊆ B(y, Rad/√R) ⊆ U`。 -/
 private theorem chain_ball_subset_P6L {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) (pc : ℕ → M)
@@ -141,8 +118,6 @@ private theorem chain_ball_subset_P6L {M : Type*} [TopologicalSpace M]
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
   linarith
 
-/-- TP:97_P6L 的 `hU` 来源：`d_s(y, x) < A/√R`、`R ≤ Q`、`B_s(y, Rad/√R) ⊆ U`、`A + Rtp ≤ Rad`
-⇒ `B_{Q·L}(x, Rtp) ⊆ U`（scaled 球换端点度量球，`riemannianBallOf_scaleMetric`）。 -/
 private theorem scaled_ball_subset_of_base_ball_P6L {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s) {Q R Ar Rtp Rad : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hRQ : R ≤ Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (y : P.Carrier)
@@ -465,11 +440,6 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
     linarith only [hle, hbig, h1, hRyn,
       mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
-/-- **`_P6L`（E-local 终点，合同 §4）**：原
-`RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal`（`SLT:249`）。
-常数 `∃ Q Λ Dcap Rrad ζ₀ Rad` 在 history 之前取；区域 `U` 与 `hU : B_t(y, Rad/√R(y)) ⊆ U`；
-`hW`/`hder`/`hgrad` 限于 `U`、`hslabs` footprint 形、`hnc` 改为终端时刻 `U` 中心形。
-`Λ ≤ R`、`Λ ≤ R·t` 两前提照原文（rev1 §R1 9.1：在 AD-age 重标度后的 history 上供给）。 -/
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_P6L
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -572,22 +542,4 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     hnot z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-/-- consumer：原 `SLT:249`（carrier 全局前提）由 `_P6L` 版取 `U = univ` 推出（`Rad` 任取）。 -/
-example : type_of%
-    @RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal.{u} := by
-  intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
-  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ, hmain⟩ :=
-    RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_P6L hεle κ
-      C1 C2 hκ Ctime Cgrad hphi A hA Cq θ hθ
-  refine ⟨Q, Λ, Dcap, Rrad, ζ₀, hQ, hΛ, hD, hDR, hζ, ?_⟩
-  intro H hend s G hG p₀ δb ρb p records hrec hRrad hord hζ' t ht hts y q ρ hq hqy hΛ1 hΛ2 hW
-    hslabs hder hgrad hpinch hpinchG hnc hρ hnot
-  exact hmain H hend G hG p₀ δb ρb records hrec hRrad hord hζ' ht hts y q ρ hq hqy hΛ1 hΛ2 univ
-    (fun _ _ => trivial) (fun x _ => hW x)
-    (fun j _ hf _ _ B v hv hR => hslabs j (Fin.castSucc_lt_last j) _ v hv hR)
-    (fun x _ v hv hR => hder x v hv hR) (fun x _ v hv hR w => hgrad x v hv hR w) hpinch hpinchG
-    (fun T hT hTs hTt => by
-      intro _ tm _ _ yy _ b _ hbρ hball
-      exact hnc T hT hTs hTt tm yy b le_rfl hbρ hball) hρ hnot
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

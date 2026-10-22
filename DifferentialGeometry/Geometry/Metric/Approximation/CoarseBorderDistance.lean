@@ -1,32 +1,11 @@
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 
-/-!
-# LFR25: a coarse border controls the distance to the closed set (metric kernel)
-
-Blueprint 207A, LFR25 (`lem:collapse-edge-closed-set-directions`, A:27011), parts (LFR25.2) and (LFR25.3),
-for an arbitrary metric space. The coarse-border chart of LFR25.1 (A:26986–27009) is taken UNBUNDLED:
-an actual map `Q = (u, b) : X → ℝ²` (Euclidean `L²` plane) with `Q p = 0`, distortion at most `τΔ` on
-`B(p, 200Δ)`, nonnegative heights there, `τΔ`-coverage of the rectangle `[-100Δ, 100Δ] × [0, 100Δ]`, the
-closed-set height bound `b ≤ τΔ` on `A ∩ B(p, 190Δ)`, and border coverage: every `(s, 0)` with
-`|s| ≤ 100Δ` is `τΔ`-close to `Q a` for an actual `a ∈ A ∩ B(p, 190Δ)`. These are exactly the clauses
-produced by LFR32 (`coarse_border_of_lipschitz_scale`, with strict inequalities there).
-
-* `coarseBorder_abs_infDist_sub_height_le` (LFR25.2): `|d_A(x) - b(x)| ≤ 2τΔ` on `B(p, 70Δ)`.
-* `exists_coarseBorder_outward_point` (LFR25.3): for `x ∈ B(p, 30Δ)` with `d_A(x) ≤ 12Δ` an actual
-  `y ∈ B(p, 70Δ)` with `|d(x,y) - d_A(x)| ≤ 4τΔ` and `|d_A(y) - 2 d_A(x)| ≤ 7τΔ`. The row's lower bound
-  `Δ/2 ≤ d_A(x)` is not needed here (LFR34 uses this with `Δ/50`).
-* The LFR28.6 enclosure kernel is `coarseBorder_source_slab_subset_ball` (`CoarseBorderEnclosure`).
-
-No properness, completeness, nearest point, continuity of `Q`, curvature or noncollapse is used; the row's
-`τ < 10⁻⁴` is relaxed to `τ ≤ 1` and `Δ ≥ 1` to `Δ > 0`.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem dist_withLp_eq_abs_snd_sub_of_fst_eq {z w : WithLp 2 (ℝ × ℝ)} (h : z.fst = w.fst) :
     dist z w = |z.snd - w.snd| := by
@@ -51,8 +30,6 @@ section Chart
 
 variable {Q : X → WithLp 2 (ℝ × ℝ)} {p : X} {A : Set X} {Δ τ : ℝ}
 
-/-- LFR25.2: on `B(p, 70Δ)` the distance to the closed coarse border differs from the chart height by at
-most `2τΔ`. -/
 theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -75,7 +52,7 @@ theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
   have hbx := hheight x hx200
   have hτΔ : τ * Δ ≤ Δ := by nlinarith
   refine abs_le.mpr ⟨?_, ?_⟩
-  · -- lower bound on the distance
+  ·
     have hsnd : (Q x).snd ≤ ‖Q x‖ := by
       have h := WithLp.prod_norm_sq_eq_of_L2 (Q x)
       rw [Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs] at h
@@ -114,8 +91,6 @@ theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     have hinf := infDist_le_dist_of_mem (x := x) haA
     linarith
 
-/-- LFR25.3: an actual outward point. For `x ∈ B(p, 30Δ)` with `d_A(x) ≤ 12Δ` there is
-`y ∈ B(p, 70Δ)` with `|d(x,y) - d_A(x)| ≤ 4τΔ` and `|d_A(y) - 2 d_A(x)| ≤ 7τΔ`. -/
 theorem exists_coarseBorder_outward_point (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -181,4 +156,4 @@ theorem exists_coarseBorder_outward_point (hΔ : 0 < Δ) (hτ : τ ≤ 1)
 
 end Chart
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

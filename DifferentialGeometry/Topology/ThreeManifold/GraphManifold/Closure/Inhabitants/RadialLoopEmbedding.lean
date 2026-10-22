@@ -1,5 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialLoopBase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialLoopBase
 import DifferentialGeometry.Topology.Embedding.Sphere
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
@@ -7,9 +6,9 @@ import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 local instance complexDim_LoopX135 : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
 
 def radialLoopScale : ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ where
@@ -114,4 +113,4 @@ theorem radialLoopFace_eq : Subtype.val '' (radialCircleProjection ⁻¹' range 
     rw [hp] at hh
     linarith
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

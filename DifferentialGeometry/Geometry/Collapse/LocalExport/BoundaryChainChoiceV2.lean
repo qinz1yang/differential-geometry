@@ -3,46 +3,22 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRoughData
 
-/-!
-# BCG03: GAF01's CHOICE for the boundary chain, v2, with the CHOICE validity record (BAUG-Dd)
-
-Target `boundaryChain_choice_V2_BAUGD` of `TargetsBoundary-A-v3.lean.txt` (review 66 D66-3, review
-69 D69-3 / D69-5; numeric sync of review 76 N76-4): supersedes G4's `boundaryChain_choice_BAUGD`,
-which dropped the (OS) / (JA) evidence. From the jet order `Kj`, the cap `c_adj` and the explicit
-early constants `(b_cut, κ, L₀)` only:
-
-* `boundaryChainCutoffConst_BAUGD` — the chain's ONE cutoff constant `max(b₀, b₁, b₂)`;
-* `BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj` — the CHOICE evidence of ONE numeric
-  choice: per-stage quality relations (ProducerDP v3: `Σ < Γ/250`, `Σ < Γ³/(125(C_j + 2P_*))`),
-  GAF01's (OS) with `Ω = gafGraphOmega_BAS`, the one-sheet budget, CGP06's rank margin,
-  `Σ_j < Ξ_j/10⁴`, `0 ≤ c_w`, (JA) `c₂ < c_adj`, `c₂ < 1/1000`, and E4's `c₂ < 10⁻⁵` (N76-4,
-  chosen at the early CHOICE node);
-* **`boundaryChain_choice_V2_BAUGD`**; consumer `boundaryChain_choice_V2_actual_BAUGD` at the
-  chain's actual constants (`b_cut = boundaryChainCutoffConst_BAUGD`, `κ = cutoffKappa_BAUGP2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The chain's ONE cutoff constant** `b_cut = max(b₀, b₁, b₂)` (CFS31 for `ψ₀`, CFS23 for `ψ₁`,
-CFS22 for `ψ₂`); numerical, fixed before every parameter. -/
 def boundaryChainCutoffConst_BAUGD : ℝ :=
   max cutoffZeroConst_BAUGD (max cutoffOneConst_BAUGP2 cutoffTwoConst_BAUGP2)
 
 theorem boundaryChainCutoffConst_nonneg_BAUGD : 0 ≤ boundaryChainCutoffConst_BAUGD :=
   le_max_of_le_left cutoffZeroConst_nonneg_BAUGD
 
-/-- **The CHOICE validity of the chain's numbers** (closed `Gaf02RoughData` numeric part and
-`Gaf02RoughDataJA`): per-stage quality relations, GAF01's (OS) with `Ω = gafGraphOmega_BAS`, the
-one-sheet budget (SN), CGP06's rank margin, `Σ_j < Ξ_j/10⁴`, `0 ≤ c_w`, (JA) `c₂ < c_adj`,
-`c₂ < 1/1000` and E4's `c₂ < 10⁻⁵` (review 76 N76-4). -/
 structure BoundaryChainChoiceValidity_BAUGD (Ξ Γ Sg eg c cw : Fin 3 → ℝ) (cadj : ℝ) : Prop where
   quality : ∀ j, 0 < Γ j ∧ Γ j < 1 ∧ Sg j < Γ j / 250 ∧ 0 < eg j ∧ eg j < 1 / 100 ∧
     eg j < Γ j * Sg j / 100
@@ -61,13 +37,10 @@ structure BoundaryChainChoiceValidity_BAUGD (Ξ Γ Sg eg c cw : Fin 3 → ℝ) (
   c_two_lt : c 2 < 1 / 1000
   c_two_lt_E4 : c 2 < 1 / 100000
 
-/-- The positive graph constants of the three stages, enlarged for the plane producer (`5/4`
-margin for `Σ' = 5Σ/4`, the boundary profile `2P_*`, and `Σ < Γ/250`). -/
 def boundaryChoiceGraphConst_BAUGD : Fin 3 → ℝ :=
   ![2 * (tcpGraphConst + 2 * bmConst_BAUGC) + 3, 2 * (egpGraphConst + 2 * bmConst_BAUGC) + 3,
     2 * (sgpGraphBound + 2 * bmConst_BAUGC) + 3]
 
-/-- The plane producer's graph constant of stage `j`. -/
 def boundaryPlaneGraphConst_BAUGD : Fin 3 → ℝ :=
   ![tcpGraphConst + 2 * bmConst_BAUGC, egpGraphConst + 2 * bmConst_BAUGC,
     sgpGraphBound + 2 * bmConst_BAUGC]
@@ -89,8 +62,6 @@ theorem boundaryChoiceGraphConst_eq_BAUGD (j : Fin 3) :
     boundaryChoiceGraphConst_BAUGD j = 2 * boundaryPlaneGraphConst_BAUGD j + 3 := by
   fin_cases j <;> rfl
 
-/-- The size relations from the enlarged graph constant: `Σ < Γ³/(100 C')` with `0 < Γ ≤ 1`
-gives `Σ < Γ/250` and `Σ < Γ³/(125 C)`. -/
 theorem sigma_lt_of_graph_BAUGD {Sg Γ C : ℝ} (hC : 0 < C) (hΓ : 0 < Γ) (hΓ1 : Γ ≤ 1)
     (h : Sg < Γ ^ 3 / (100 * (2 * C + 3))) : Sg < Γ / 250 ∧ Sg < Γ ^ 3 / (125 * C) := by
   have hΓ3 : 0 < Γ ^ 3 := by positivity
@@ -108,10 +79,6 @@ theorem sigma_lt_of_graph_BAUGD {Sg Γ C : ℝ} (hC : 0 < C) (hΓ : 0 < Γ) (hΓ
         apply div_le_div_of_nonneg_left hΓ3.le (by positivity)
         nlinarith
 
-/-- **GAF01's CHOICE for the boundary chain, v2**: from `Kj`, `c_adj` and the explicit early
-constants `(b_cut, κ, L₀)` only — the CFS15 moduli and the native-output preconditions per stage,
-the CHOICE validity record, and the `numbers` clause of `BoundaryGaf02Chain` verbatim for every
-`c_w ≥ 0` chosen by the native outputs. -/
 theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < cadj)
     (hb : 0 ≤ bcut) (hκ : 0 < κ) (hL : 0 ≤ L₀) :
     ∃ (Ξf : Fin 3 → ℝ → ℝ) (Ξ Γ Sg eg c : Fin 3 → ℝ),
@@ -229,9 +196,6 @@ theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcad
       k₀v, hC.2.2.2.2, k₀d, hC.2.2.1, hC.2.1.trans (min_le_left _ _), k₁.1, hB.2.2.2.2, k₁.2.1,
       hB.2.2.1, hB.2.1.trans (min_le_left _ _), k₂.1, hA.2.2.le, k₂.2.1⟩
 
-/-- **Consumer: the CHOICE at the chain's actual early constants** (`b_cut =
-boundaryChainCutoffConst_BAUGD`, `κ = cutoffKappa_BAUGP2`, any `L₀ ≥ 0`), with `b_cut` dominating
-the three cutoff constants and `κ > 0`. -/
 theorem boundaryChain_choice_V2_actual_BAUGD (Kj : ℕ) {cadj L₀ : ℝ} (hcadj : 0 < cadj)
     (hL : 0 ≤ L₀) :
     cutoffZeroConst_BAUGD ≤ boundaryChainCutoffConst_BAUGD ∧

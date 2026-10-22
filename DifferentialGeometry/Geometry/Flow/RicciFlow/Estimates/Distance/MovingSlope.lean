@@ -8,7 +8,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -184,4 +184,4 @@ theorem eventually_slope_riemannianEDistOf_lt_of_two_mul_le
     exact hs
   · exact eventually_displacement_div_sub_lt (I := I) S hS.smoothMetric ht hy
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

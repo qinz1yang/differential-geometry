@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure
@@ -35,6 +35,6 @@ theorem volumeMeasurePreserving_pullbackMetric
       (riemannianVolumeMeasure (I := I) (M := N) g) := by
   exact Geometry.Riemannian.VolumeComparison.measurePreserving_riemannianVolume_pullback g Phi
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

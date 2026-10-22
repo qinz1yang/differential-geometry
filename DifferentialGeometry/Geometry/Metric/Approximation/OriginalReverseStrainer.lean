@@ -7,7 +7,7 @@ open Set Metric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem KleinerLottApprox.exists_exact_scale_strainer_of_nonnegative_comparison
     {X Y : Type*} [MetricSpace X] [CompleteSpace X] [MetricSpace Y]
@@ -45,4 +45,4 @@ theorem KleinerLottApprox.exists_exact_scale_strainer_of_nonnegative_comparison
   · intro j l hjl b c
     exact (sub_le_sub_left (min_le_left δ 1) (Real.pi / 2)).trans_lt (hcross j l hjl b c)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

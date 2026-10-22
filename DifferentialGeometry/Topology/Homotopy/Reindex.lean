@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.LoopTopology
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -10,7 +8,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {K N X : Type*} [TopologicalSpace X] [DecidableEq K] [DecidableEq N]
-
 
 theorem genLoop_reindex_transAt (e : K ≃ N) (x : X) (i : K) (p q : GenLoop K X x) :
     GenLoop.congr x e (GenLoop.transAt i p q) =
@@ -23,7 +20,6 @@ theorem genLoop_reindex_transAt (e : K ≃ N) (x : X) (i : K) (p q : GenLoop K X
     exact congrArg p (update_comp_eq_of_injective t e.injective i _).symm
   · change q _ = q _
     exact congrArg q (update_comp_eq_of_injective t e.injective i _).symm
-
 
 def homotopyGroupReindexMulEquiv [Nonempty K] [Nonempty N] (e : K ≃ N) (x : X) :
     HomotopyGroup K X x ≃* HomotopyGroup N X x where

@@ -7,7 +7,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -100,7 +100,6 @@ private theorem local_length_comparison_of_local_terminal_edist_comparison
     rfl
   exact hlength.trans (by simpa only [hincoming] using hmetric)
 
-
 theorem local_length_comparison
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :
     G.LocalLengthComparison Kc :=
@@ -124,4 +123,4 @@ theorem child_comparison_metric
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

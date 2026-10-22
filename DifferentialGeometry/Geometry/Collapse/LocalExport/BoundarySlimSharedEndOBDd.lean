@@ -4,24 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBcg07RowBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimZeroEndFace74
 
-/-!
-# The shared end of a slim arc piece: the end fibre over a face point is a neighbour model face
-(lane S-BD2d2, suffix `_OBDd`), group G10e
-
-Lane O-BD1 (by S-BD2d2), hlift, `SlimCutPieces74`. Boundary twin of `zero_end_face74`: for a point
-`y = f₃ p`, `p ∈ ∂M₁ ∩ X₃`, the whole slim fibre `X₃ ∩ f₃⁻¹{y}` is ONE zero face or ONE cusp front
-(`frontier_M₁_BGR`, F5z `zeroFace_eq_slimFibre_direct_V2b_BGR`, F5
-`cuspFront_eq_slimFibre_direct_V2b_BGR`), hence a neighbour face of the zero / cusp exit `zc`:
-
-* a cusp front is the internal model face of the cusp core (`zc.cusp_link`);
-* a zero face is the model boundary `pieceBoundary (zero.piece i)` of the zero piece
-  (`zc.zero_link`, `boundary_eq`, `face_eq`); a preconnected fibre is then a single model
-  face (`exists_zeroFace_of_preconnected74`).
-
-* `BoundaryGaf02ChainE.exists_neighbourFace_of_face_OBDd`: the statement, with the preconnectedness
-  of the fibre (the image of a standard whole fibre) as hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +11,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -62,8 +44,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **A cusp front that is one whole slim fibre is the neighbour set of the internal model face
-of its cusp core.** -/
 theorem cuspFront_eq_neighbourSet_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (i : Fin S.packet.cusp.count) :
     ∃ F : NeighbourFace zc.zero zc.cusp, neighbourSet F = C.toChain.cuspFront_BIF i :=
@@ -73,8 +53,6 @@ theorem cuspFront_eq_neighbourSet_OBDd (dec : BoundaryActualDecompositionV2b C.t
     rfl⟩
 
 include C in
-/-- **A zero face that is one whole slim fibre, with preconnected fibre, is a neighbour model
-face of the zero exit.** -/
 theorem zeroFace_neighbourFace_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (k : S.ZeroIdx_BAUGC) {s : Set W.Carrier}
     (hs : IsPreconnected s) (hne : s.Nonempty) (hk : s = C.toChain.actualZeroFace_BIFc k) :
@@ -87,9 +65,6 @@ theorem zeroFace_neighbourFace_OBDd (dec : BoundaryActualDecompositionV2b C.toCh
   rw [h2]
 
 include C in
-/-- **The whole slim fibre over a face point is a neighbour model face**: for `y ∈ f₃(∂M₁ ∩ X₃)`
-with preconnected fibre (the image of a standard whole fibre), `X₃ ∩ f₃⁻¹{y} = neighbourSet F` for a
-neighbour face `F` (a zero model face or the internal model face of a cusp core). -/
 theorem exists_neighbourFace_of_face_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

@@ -8,7 +8,7 @@ open Bundle Manifold Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
@@ -17,7 +17,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 private theorem capRadius_pos : 0 < standardCapL := by
   rw [standardCapL_eq_transitionEnd]
-  exact DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd_pos
+  exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
 
 def capBoundaryCoordinate (y : Sphere 2) : ThreeSpace := standardCapL • y.val
 
@@ -69,7 +69,6 @@ theorem oldOutput_boundaryOldPoint (hOld : E.old = E.transition.trace.retainedCo
   exact congrArg S.inclusion
     (S.witness.capChart_boundary y (capBoundaryCorePoint y).property).symm
 
-/-- A path on this cap's retained boundary, measured in this event's terminal metric. -/
 theorem exists_actual_boundary_curve (hOld : E.old = E.transition.trace.retainedCore)
     (y z : Sphere 2) :
     ∃ σ : ℝ → Sphere 2,
@@ -89,8 +88,6 @@ def boundaryExtensionConstant : ℝ≥0 :=
     le_of_lt (div_pos Real.pi_pos (mul_pos capRadius_pos
       (Real.sqrt_pos.mpr S.neck.scale_pos)))⟩
 
-/-- The boundary scalar data admit a Euclidean extension with the exact same constant.
-The truncation is taken in ENNReal before `toReal`, including other components. -/
 theorem exists_boundary_distance_extension
     (p : E.incoming.terminalRegularOpen) (N : ℝ≥0) :
     ∃ f : ThreeSpace → ℝ, LipschitzWith S.boundaryExtensionConstant f ∧
@@ -141,8 +138,6 @@ theorem exists_boundary_distance_extension
   exact (heq (mem_range_self y)).symm.trans
     (capBoundaryCoordinate_injective.extend_apply data (fun _ => 0) y)
 
-/-- Install the coordinate extension on the SAME actual cap image. This specifies
-its actual retained-boundary values; it makes no continuity claim across the seam. -/
 theorem exists_actual_cap_distance_extension
     (hOld : E.old = E.transition.trace.retainedCore)
     (p : E.incoming.terminalRegularOpen) (N : ℝ≥0) :
@@ -172,7 +167,6 @@ namespace GeometricCutoffRecord
 
 universe u
 
-/-- The actual history record supplies both the cap and the retained-core identity. -/
 theorem exists_cap_boundary_distance_extension
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters) (b : (H.event i).RetainedBoundaryIndex)
@@ -189,4 +183,4 @@ theorem exists_cap_boundary_distance_extension
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,25 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeTwo
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 
-/-!
-# Actual good-block vertices in relative terminal presentations
-
-The full collar equality of a piece block identifies its native ports with the component's
-actual boundary tori. Goodness gives their incompressibility. On a closed reconstructed
-carrier with positive seam count, the actual port equivalence gives positive free-port count
-and hence the existing freely indecomposable, noncyclic block group at every basepoint.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.PieceBlock
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceBlock
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W}
   {i : Fin T.components.count} (B : PieceBlock T i)
@@ -60,4 +51,4 @@ theorem relativeVertex_indecomposableNoncyclic (h : B.block.IsGoodBlock)
     IndecomposableNoncyclic (FundamentalGroup (T.components.piece i) x) :=
   B.block.indecomposableNoncyclic h (Nat.ne_of_gt (B.relativeData_ports_pos hn)) x
 
-end GC.Seifert.PieceBlock
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceBlock

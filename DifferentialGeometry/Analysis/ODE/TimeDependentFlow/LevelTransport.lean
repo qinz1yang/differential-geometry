@@ -99,7 +99,6 @@ theorem sublevel_le_iff_of_transport (hγ : IsIntegralCurve γ v) (hF : Differen
 
 end IsIntegralCurve
 
-
 namespace IsIntegralCurveOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

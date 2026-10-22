@@ -3,39 +3,24 @@ import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Attachment.Basic
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
 
-/-!
-# Chapter-14 assembly, L2-relative COMPARE A6-a, part 1: the cut collar inside a capped carrier
-
-Lane ASM-L2c. For a relative sphere capping `K : RelativeSphereCapping C Q B` and a cut sphere `i`,
-the collar `capCollar K i (z, s) = K.core (B.sphere i (z, s))` of the cut sphere, seen in the capped
-carrier `Q`, and its point-set topology near the cap:
-
-* `cap_isInteriorPoint`: the cap lies in the interior of `Q`;
-* `capCollar_notMem_range_cap`: positive heights avoid the cap;
-* `capCollar_injOn`: the collar is injective on heights `[0, 1)`;
-* `capRegion`, `isOpen_capRegion`: the cap together with the collar below a height `s₁ ≤ 1` is open
-  (its complement is the compact image of the rest of the cut carrier and the other caps).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section ShellCollar
 
 variable {C Q : CompactCarrier.{u}} {B : MixedBoundaryCertificate C}
   (K : RelativeSphereCapping C Q B) (i : Fin B.sphereCount)
 
-/-- The lift of a real height to the closed half line at `0` is the boundary point. -/
 theorem shellLift_zero : halfSpaceOneLift 0 = halfZero :=
   (halfPoint_eq_self (halfSpaceOneLift 0) le_rfl (by
     change (0 : ℝ) = max 0 0
@@ -43,7 +28,6 @@ theorem shellLift_zero : halfSpaceOneLift 0 = halfZero :=
 
 theorem shellLift_coord (s : ℝ) : (halfSpaceOneLift s).val 0 = max s 0 := rfl
 
-/-- Every point of the closed half line is the lift of its coordinate. -/
 theorem shellLift_val (h : EuclideanHalfSpace 1) : halfSpaceOneLift (h.val 0) = h :=
   (halfPoint_eq_self (halfSpaceOneLift (h.val 0)) h.property (by
     rw [shellLift_coord, max_eq_left h.property])).symm.trans
@@ -55,7 +39,6 @@ theorem shellLift_mem_source (z : ClosureSphere.{u}) {s : ℝ} (hs : s < 1) :
   rw [shellLift_coord]
   exact max_lt hs one_pos
 
-/-- The collar of the cut sphere `i`, seen in the capped carrier. -/
 def capCollar (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) : Q.Carrier :=
   K.core (B.sphere i (ULift.up p.1, halfSpaceOneLift p.2))
 
@@ -72,7 +55,6 @@ theorem sphere_zero_mem_target (j : Fin B.sphereCount) (z : ClosureSphere.{u}) :
   change (0 : ℝ) < 1
   norm_num
 
-/-- A point of a cap that is also in the core lies on the cut sphere of that cap. -/
 theorem exists_sphere_of_core_eq_cap {j : Fin B.sphereCount} {c : C.Carrier}
     {y : ClosedCell 3} (h : K.core c = K.cap j y) : ∃ z, c = B.sphere j (z, halfZero) := by
   have hm : K.core c ∈ range K.core ∩ range (K.cap j) := ⟨⟨c, rfl⟩, ⟨y, h.symm⟩⟩
@@ -80,7 +62,6 @@ theorem exists_sphere_of_core_eq_cap {j : Fin B.sphereCount} {c : C.Carrier}
   obtain ⟨z, hz⟩ := hm
   exact ⟨z, core_injective K hz.symm⟩
 
-/-- The caps lie in the interior of the capped carrier. -/
 theorem cap_isInteriorPoint (x : ClosedCell 3) : Q.model.IsInteriorPoint (K.cap i x) := by
   rw [Q.model.isInteriorPoint_iff_not_isBoundaryPoint]
   intro hb
@@ -98,7 +79,6 @@ theorem cap_isInteriorPoint (x : ClosedCell 3) : Q.model.IsInteriorPoint (K.cap 
   rw [hz] at h1
   exact Set.disjoint_left.mp (B.cross_disjoint j i) h1 h2
 
-/-- Positive heights of the collar avoid the cap. -/
 theorem capCollar_notMem_range_cap (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) : capCollar K i (z, s) ∉ range (K.cap i) := by
   rintro ⟨y, hy⟩
@@ -117,7 +97,6 @@ theorem capCollar_notMem_range_cap (z : Metric.sphere (0 : EuclideanSpace ℝ (F
   change s = (0 : ℝ) at hc
   linarith
 
-/-- The collar is injective on heights `[0, 1)`. -/
 theorem capCollar_injOn : InjOn (capCollar K i) {p | 0 ≤ p.2 ∧ p.2 < 1} := by
   intro p hp q hq h
   have hps : (ULift.up p.1, halfSpaceOneLift p.2) ∈ (B.sphere i).source := by
@@ -133,11 +112,9 @@ theorem capCollar_injOn : InjOn (capCollar K i) {p | 0 ≤ p.2 ∧ p.2 < 1} := b
   rw [shellLift_coord, shellLift_coord, max_eq_left hp.1, max_eq_left hq.1] at h2
   exact Prod.ext h1 h2
 
-/-- The cap together with the collar below height `s₁`. -/
 def capRegion (s₁ : ℝ) : Set Q.Carrier :=
   range (K.cap i) ∪ capCollar K i '' {p | 0 ≤ p.2 ∧ p.2 < s₁}
 
-/-- The part of the cut carrier below height `s₁` on the cut sphere `i`. -/
 private def lowCut (s₁ : ℝ) : Set C.Carrier :=
   B.sphere i '' {q | q.2.val 0 < s₁}
 
@@ -165,8 +142,6 @@ private theorem mem_lowCut_iff_capCollar {s₁ : ℝ} {c : C.Carrier} :
     rw [shellLift_coord, max_eq_left hp.1]
     exact hp.2
 
-/-- **The cap region is open.** Its complement is the compact image of the rest of the cut carrier
-together with the other caps. -/
 theorem isOpen_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ ≤ 1) :
     IsOpen (capRegion K i s₁) := by
   let Z : Set Q.Carrier :=
@@ -221,7 +196,6 @@ theorem continuous_shellLift : Continuous halfSpaceOneLift := by
   exact halfSpaceOneHomeomorph.symm.continuous.comp
     ((continuous_const.max continuous_id).subtype_mk (fun t => le_max_left 0 t))
 
-/-- The collar is continuous below height `1`. -/
 theorem continuousOn_capCollar : ContinuousOn (capCollar K i) {p | p.2 < 1} := by
   have hf : Continuous fun p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ =>
       ((ULift.up p.1 : ClosureSphere.{u}), halfSpaceOneLift p.2) :=
@@ -232,13 +206,11 @@ theorem continuousOn_capCollar : ContinuousOn (capCollar K i) {p | p.2 < 1} := b
   rw [B.sphere_source]
   exact shellLift_mem_source _ hp
 
-/-- The boundary sphere of the collar lies on the cap. -/
 theorem capCollar_zero_mem_range_cap (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     capCollar K i (z, 0) ∈ range (K.cap i) := by
   refine ⟨closureSphereToBall ((K.attaching i).symm (ULift.up z)), ?_⟩
   rw [K.boundary_eq, Diffeomorph.apply_symm_apply, capCollar_zero]
 
-/-- The cap together with the collar up to height `s₁` (included). -/
 def capRegionClosed (s₁ : ℝ) : Set Q.Carrier :=
   range (K.cap i) ∪ capCollar K i '' {p | 0 ≤ p.2 ∧ p.2 ≤ s₁}
 
@@ -261,7 +233,6 @@ theorem capRegion_subset_closed (s₁ : ℝ) : capRegion K i s₁ ⊆ capRegionC
   · exact Or.inl hx
   · exact Or.inr ⟨p, ⟨hp.1, hp.2.le⟩, rfl⟩
 
-/-- The closure of the cap region adds exactly the collar sphere at height `s₁`. -/
 theorem closure_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ < 1) :
     closure (capRegion K i s₁) = capRegionClosed K i s₁ := by
   apply le_antisymm
@@ -284,7 +255,6 @@ theorem closure_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ < 1) :
       rintro y ⟨q, hq, rfl⟩
       exact Or.inr ⟨q, hq.2, rfl⟩
 
-/-- The frontier of the cap region is the collar sphere at height `s₁`. -/
 theorem frontier_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ < 1) :
     frontier (capRegion K i s₁) = capCollar K i '' {p | p.2 = s₁} := by
   rw [frontier, closure_capRegion K i h0 h1, (isOpen_capRegion K i h0 h1.le).interior_eq]
@@ -306,7 +276,6 @@ theorem frontier_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ < 1) :
       rw [hp] at h2
       exact lt_irrefl s₁ h2
 
-/-- The cap region is preconnected. -/
 theorem isPreconnected_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ < 1) :
     IsPreconnected (capRegion K i s₁) := by
   have hcap : IsPreconnected (range (K.cap i)) := by
@@ -332,4 +301,4 @@ theorem isPreconnected_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ < 1) :
 
 end ShellCollar
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

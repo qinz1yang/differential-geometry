@@ -119,7 +119,6 @@ theorem exists_isPLHomeomorphOn_lateral_annulus_of_disjoint_disks
       hS hr₀ hr₁ hb₀ hb₁ hD₀S hD₁S hdis
   exact ⟨φ, hφ, hφS, hφ₀, hφ₁, hB₀, hB₁⟩
 
-
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 private theorem disjoint_outer_disks {S D D' R R' J L : Set E}
     (hDU : D ∪ D' = S) (hDI : D ∩ D' = J)

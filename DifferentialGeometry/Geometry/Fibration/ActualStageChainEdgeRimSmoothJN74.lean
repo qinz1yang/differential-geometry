@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimRelIntJN74
 import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
 
-/-!
-# Draft 74, the rim base is smooth (field `rimBase_smooth` of `JunctionRimFacts74`), chain level
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G14 (suffix `_JN74`). On the final-family chain, with no section
-of a submersion and no boundary model (the chain space has model `𝓘(ℝ, E3)`):
-
-* `exists_edge_functional_JN74`: a linear functional `ℓ` of the block space with
-  `d(ℓ ∘ ι)(c) ≠ 0` at a given point `c` of the edge base (`ι` is a smooth immersion);
-* `rim_chart_JN74`: at a rim point `x₀ ∈ X₁`, `(T − 4Δ, ℓ ∘ π₂E)` descends to the circle base
-  on the WHOLE preimage of a patch (`circle_descent_EFE`) and is a local chart `Φ` of `B₁` at
-  `π₁E x₀` (rank two: `edge_corner_rank_raw_EFE`; `edp06_base_chart_EFE`);
-* `rim_local_chart_JN74`: tube lemma (properness of the edge projection on sublevels,
-  `edge_proper_EFE`) + EDP06's equality `rim = whole circle fibre`: there is an open `U₀ ∋ π₂E x₀`
-  such that every rim point `y` over `U₀` lies in `X₁`, over the chart domain, with
-  `Φ (π₁E y) = (0, ℓ (ι (π₂E y)))`;
-* **`rimBase_contMDiffOn_JN74`**: a map `rb` of the edge base into the circle base sending the rim
-  over a point of `S₂` (a rim point in `X₁` over each point of `S₂`) to its circle-base image is
-  smooth on `S₂`: locally `rb = Φ.symm ∘ (c ↦ (0, ℓ (ι c)))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -60,8 +40,6 @@ namespace Gaf02ChainE
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- **A linear functional with `d(ℓ ∘ ι) ≠ 0` on the edge base at a given point** (`ι` is a smooth
-immersion of the base into the block space). -/
 theorem exists_edge_functional_JN74 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (cc : Ĉ.edgeBaseOpens_EFE) :
     let _ := A.edgeChartedSpace1
@@ -151,10 +129,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The rim chart at a rim point over a point of the edge base** (D74-14 layer 2, with the
-ambient linear functional `ℓ` in place of EDP05's face function): at a rim point `x₀ ∈ X₁` the
-pair `(T − 4Δ, ℓ ∘ π₂E)` descends to the circle base on the WHOLE preimage of a patch and is a
-local chart `Φ` of `B₁` at `π₁E x₀`. -/
 theorem rim_chart_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -195,12 +169,6 @@ theorem rim_chart_JN74
   rw [hΦ _ hy]
   exact Prod.ext h1.symm h2.symm
 
-
-/-- **The rim near a rim point of `X₁` is a smooth family of whole circle fibres**: with the chart
-`Φ` and the functional `ℓ` of `rim_chart_JN74`, there is an open `U₀ ∋ π₂E x₀` of the edge base such
-that every rim point `y` over `U₀` lies in `X₁`, over the chart domain, and
-`Φ (π₁E y) = (0, ℓ (ι (π₂E y)))` (tube lemma for the proper edge projection and EDP06's equality
-of the rim with the whole circle fibre). -/
 theorem rim_local_chart_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -224,7 +192,6 @@ theorem rim_local_chart_JN74
   intro _ _
   obtain ⟨ℓ, Φ, hΦx, hΦ⟩ := C.rim_chart_JN74 A hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     x₀ hT hX₁
-  -- the open set of points over the chart domain
   let O₁ : Set X := Subtype.val '' (C.circleProj_EFE ⁻¹' Φ.source)
   have hO₁ : IsOpen O₁ :=
     C.circleDomain_EFE.isOpen.isOpenMap_subtype_val _
@@ -252,7 +219,6 @@ theorem rim_local_chart_JN74
       Subtype.ext (Subtype.ext hy0)
     have hsrc : C.circleProj_EFE ⟨y.1, hyX⟩ ∈ Φ.source := hyproj.symm ▸ hΦx
     exact ⟨⟨y.1, hyX⟩, hsrc, rfl⟩
-  -- tube lemma
   have : LocallyCompactSpace C.edgeBaseOpens_EFE :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 1)) C.edgeBaseOpens_EFE
   have hinj : Function.Injective C.edgeValB_EFE :=
@@ -275,13 +241,6 @@ theorem rim_local_chart_JN74
   exact Prod.ext (sub_eq_zero.mpr hyT)
     (congrArg ℓ (C.edgeValB_edgeProj_EFE y).symm)
 
-
-
-/-- **The rim base is smooth** (chain level, field `rimBase_smooth` of `JunctionRimFacts74` before
-transport): a map `rb` of the edge base into the circle base which sends every rim point over a
-point of `S₂` (and in `X₁`) to its circle-base image, is smooth on `S₂`, provided over every point
-of `S₂` there is a rim point in `X₁`. Locally `rb = Φ.symm ∘ (c ↦ (0, ℓ (ι c)))` for the rim chart
-`Φ` (`rim_local_chart_JN74`). -/
 theorem rimBase_contMDiffOn_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

@@ -1,46 +1,25 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordDelayedRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordDelayedRadiusPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedSeam
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransportC11SL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepJoinC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.RadialWindowTransportC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineEventDistanceScalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineEventDistanceScalarPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongStepC11SG
-
-/-!
-# S-CH11-FIX11 patched-at-path `PreparedSpatialStep`
-
-来源：donor `PreparedSpatialStep.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；下游模块对本路径 `open private … from`，
-所以修补文本就放在原路径（patched-at-path）。只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* `open private affine_future_neckRadius_budget from …CutoffRecordCanonicalRadius` → 指向
-  `CutoffRecordCanonicalRadiusPortC11P`（原路径已是 port + shim，private 名住在 PortC11P）；
-* 4 个陈述里 `PreparedDistanceClassProvider pBase.fixed …` → `PreparedDistanceClassProvider.{u}`
-  （universe 被自动成 `u_1`，与 `.{u}` 的证明体 / `toNative` application mismatch ×4）；
-* 主证明里 2 处 structure instance `{ q0 with delta := …,` / `{ qDelta with neckRadius := …,`
-  首字段与 `with` 同行、续行缩进更浅，本树 parser 报 "unexpected identifier; expected '}'"
-  → 首字段换行并与续行对齐（`qDelta` / `pFinal` 三处）；
-* `exists_prescribed_accuracy_records_at_join` 的实参 `by simpa only [L.horizon_eq] using hdOld`
-  （目标里是 `let` 变量 `H.horizon`，simp 看不见 `L.horizon_eq : L.history.horizon = E` 的 LHS）→
-  `have h : H.horizon = E := L.horizon_eq; rw [h]; exact hdOld`；
-* 10 处陈述 binder `I` / `IL` 不被引用 → `_I` / `_IL`（unusedVariables）；
-* 10 处孤立 `·`（单独成行）与下一行合并（`linter.style.cdot`）。
--/
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open private exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedSeam
@@ -57,11 +36,6 @@ open private overlap_spatialWitness_transport from
 open private affine_future_neckRadius_budget from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPortC11P
 
-/-- One actual prepared successor. Its native class and radius are fixed before
-all fine accuracy requests. Full records are relabelled first in accuracy and
-then in radius, while the actual native reserved class remains unchanged.
-Physical canonical control uses the old marked prefix below E and the buffered
-closed-seam receiver from E onward. -/
 private theorem exists_prepared_spatial_step_with_quality_and_native_certificate_and_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
@@ -496,7 +470,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           · let pCK5 := pF.withModelWindow L.nativeParameters.modelRadius
               L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
               L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)
-            exact GC.GeneralFlow.joined_static_radial_C12X (pH := L.nativeParameters) (pC := pCK5)
+            exact DifferentialGeometry.RicciFlow.Surgery.joined_static_radial_C12X (pH := L.nativeParameters) (pC := pCK5)
               (q := L.nativeParameters.spliceAfter
                 (translate_cutoff_parameters pCK5 (K.time (Fin.last K.eventCount))) K.horizon)
               IoldK AK ⟨rfl, rfl, rfl, rfl⟩
@@ -656,7 +630,6 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
   have hdCap : d ≤ accuracyCap := (min_le_right _ _).trans (min_le_right _ _)
   exact ⟨d, hd, hdone, hdOld, hdCap, makeState d hd hdone hdOld⟩
 
-/-- Forget only the four reserve bounds from the same native successor. -/
 private theorem exists_prepared_spatial_step_with_quality_and_native_certificate_and_small_test_margin
     (certificate : RetainedCoreHistory.{u} → Prop)
     (joinCertificate :
@@ -736,7 +709,6 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       prepareClass analytic L hFull hNative hExtension hBBnext hEactivation hactivationB heta
   exact ⟨nextClass, rNext, hOld⟩
 
-/-- The original quality interface projects the same radius-refined construction. -/
 private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
     (joinCertificate :
@@ -814,7 +786,6 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       L hFull hNative hExtension hBBnext hEactivation hactivationB heta
   exact ⟨nextClass, rNext, hExtensionNext, hrNext, hrOld, hThreshold, make⟩
 
-/-- Keep the original private interface by forgetting only the new retained data. -/
 private theorem exists_prepared_spatial_step_with_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
     (joinCertificate :
@@ -901,7 +872,6 @@ private theorem exists_prepared_spatial_step_with_native_certificate
     exact ⟨d, hd, hdOne, hdOld, hdCap, R,
       hRadius, hShift, hOffset, hStage, hMetric, hClass, hCert, hSucc⟩
 
-/-- Compatibility through the same engine with the trivial certificate. -/
 theorem exists_prepared_spatial_step
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (prepareClass :
@@ -1001,7 +971,6 @@ theorem exists_prepared_spatial_step
       distanceProjectionfield30, distanceProjectionfield31, distanceProjectionfield32, ?_⟩
     exact distanceProjectionh33.2
 
-/-- The same selected successor/chain retaining its actual distance certificates. -/
 theorem exists_prepared_spatial_step_with_distance_scalars
     (Cdist : ℝ≥0)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -1098,8 +1067,6 @@ theorem exists_prepared_spatial_step_with_distance_scalars
       · exact ⟨distanceProjectionh33.1.1, distanceProjectionh33.1.2.1, distanceProjectionh33.1.2.2⟩
       · exact distanceProjectionh33.2
 
-
-/-- Retain the requested fine model and the same native extension with distance data. -/
 theorem exists_prepared_spatial_step_with_quality_and_distance_scalars
     (Cdist : ℝ≥0)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -1178,7 +1145,6 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars
       hRadius, hShift, hOffset, hStage, hMetric, hClass,
       ⟨hCert.1, hCert.2.1, hCert.2.2⟩, hSucc, hRetain⟩
 
-/-- The same requested-quality successor with its pre-fine small-test margin. -/
 theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small_test_margin
     (Cdist : ℝ≥0)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -1259,7 +1225,6 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small
       hRadius, hShift, hOffset, hStage, hMetric, hClass,
       ⟨hCert.1, hCert.2.1, hCert.2.2⟩, hSucc, hRetain⟩
 
-/-- The same distance-certified successor with all four pre-fine class bounds. -/
 theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (Cdist : ℝ≥0)
@@ -1342,4 +1307,4 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small
       hRadius, hShift, hOffset, hStage, hMetric, hClass,
       ⟨hCert.1, hCert.2.1, hCert.2.2⟩, hSucc, hRetain⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

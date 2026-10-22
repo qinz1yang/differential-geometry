@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
 import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
 
-/-!
-# LFR13: uniform regularity and `C^K` subconvergence of actual transition isometries
-
-Blueprint 207A, LFR13 (`lem:collapse-finite-transition-bounds`, A:25820–25858). Smooth chart
-metrics `H i` on `U` and `G i` on `V` with uniform `C^K` bounds and uniform ellipticity, and smooth
-transition maps `τ i : U → V` with `τ i ^* G i = H i`:
-
-* derivatives of orders `1, …, K + 1` of `τ i` are uniformly bounded on `U`
-  (`exists_transition_jet_bound_of_uniform_metric_bounds`; the extra derivative comes from the
-  exact isometry identity, the ported
-  `MetricIsometry.exists_isometry_jet_bound_of_finite_metric_bounds`);
-* if the images stay in a fixed bounded chart `V`, a subsequence converges in `C^K` on every
-  compact subset of `U` to a `C^K` map (`exists_transition_cK_subseq`, by the finite-order
-  extraction `exists_cP_subseq_on_of_le` at order `K + 1`);
-* a pointwise limit already identified is every such subsequential limit
-  (`eqOn_of_mapCPConvergenceOn_of_tendsto`).
-
-The inverse transitions are the same statement with `H` and `G` exchanged.
-
-Deviations, recorded in `build-logs/resume/sheet-W4-F7b.md`: ellipticity is normalised to
-`½‖v‖² ≤ H ≤ 2‖v‖²` (the normalisation of LFR12's charts, the only consumer of LFR13 in LFR14),
-the target metric needs only the lower bound, and the bounds on the inverse matrices and on the
-zeroth metric derivatives are not used (strengthening).
--/
-
 set_option autoImplicit false
 
 open Filter Topology Set
@@ -38,9 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private theorem natCast_le_infty (n : ℕ) : (n : WithTop ℕ∞) ≤ ∞ := by
   exact_mod_cast le_top
 
-/-- **LFR13, derivative bounds.** Uniform `C^K` bounds (orders `1 … K`) and normalised
-ellipticity of smooth chart metrics give uniform bounds for derivatives `1 … K + 1` of smooth
-transition isometries. -/
 theorem exists_transition_jet_bound_of_uniform_metric_bounds (K : ℕ)
     (H G : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ) (τ : ℕ → E → E) {U V : Set E}
     (hU : IsOpen U) (hV : IsOpen V)
@@ -64,9 +36,6 @@ theorem exists_transition_jet_bound_of_uniform_metric_bounds (K : ℕ)
     (fun q hq hqK y hy => (hHb i q hq hqK y hy).trans (hpow q hq))
     (fun q hq hqK y hy => (hGb i q hq hqK y hy).trans (hpow q hq)) r hr hrK x hx
 
-/-- **LFR13, `C^K` subconvergence.** If moreover the images lie in a fixed bounded chart, a
-subsequence of the transitions converges in `C^K` on every compact subset of `U` to a `C^K`
-map. -/
 theorem exists_transition_cK_subseq (K : ℕ)
     (H G : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ) (τ : ℕ → E → E) {U V : Set E}
     (hU : IsOpen U) (hV : IsOpen V) (hVb : ∃ Z : ℝ, ∀ y ∈ V, ‖y‖ ≤ Z)
@@ -98,7 +67,6 @@ theorem exists_transition_cK_subseq (K : ℕ)
   exact ⟨φ, τinf, hφ, hreg, hconv⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- Order-zero convergence on a set containing `x` is convergence of the values at `x`. -/
 theorem tendsto_of_mapCPConvergenceOn {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {S : Set E} {p : ℕ} {Φ : ℕ → E → F} {Φinf : E → F} (h : MapCPConvergenceOn S p Φ Φinf)
     {x : E} (hx : x ∈ S) : Tendsto (fun k => Φ k x) atTop (𝓝 (Φinf x)) := by
@@ -112,9 +80,6 @@ theorem tendsto_of_mapCPConvergenceOn {F : Type*} [NormedAddCommGroup F] [Normed
   linarith
 
 omit [FiniteDimensional ℝ E] in
-/-- **LFR13, identification.** If the whole sequence converges pointwise on `U` to an already
-identified map `τ₀`, every subsequential limit obtained on compact subsets of `U` (at any finite
-order) equals `τ₀` on `U`. -/
 theorem eqOn_of_mapCPConvergenceOn_of_tendsto {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {U : Set E} {p : ℕ} {τ : ℕ → E → F} {τ₀ τinf : E → F} {φ : ℕ → ℕ}
     (hφ : StrictMono φ)

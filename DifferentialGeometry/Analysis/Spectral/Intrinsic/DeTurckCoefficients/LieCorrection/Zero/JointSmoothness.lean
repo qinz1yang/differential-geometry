@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.FiberOperators
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -17,7 +18,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 
@@ -35,7 +36,7 @@ open DifferentialGeometry.Analysis.Spectral.DeTurck
 open LieCorrectionZeroFiberOperators
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckVF_metricPerturbationPath_jointContMDiffOn metricConnectionDifferenceLowered_selfFam_jointContMDiffOn metricConnectionDifferenceLowered_bgFam_jointContMDiffOn jointTensor0SProd_local deTurckVectorFieldCovariantDerivativeEndomorphism_metricPerturbationPath_jointContMDiffOn deTurckLieCoeffField deTurckLieCoeffField_metricPerturbationPath_jointSmooth linearizedRicciCovariantJetJointSmoothness)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (inverseMetricSharpField_metricPerturbationPath_jointContMDiffOn
   cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn)
 open DifferentialGeometry.Integral.L2 (SmoothCcTensor)
@@ -206,8 +207,8 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1
-        (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-          ((PDE.DeTurck.deTurckVF (I := I)
+        (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
+          ((RicciFlow.DeTurck.deTurckVF (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
               Π b : M, TangentSpace I b) p.1) (Z p.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
@@ -216,7 +217,7 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
   have hW := deTurckVF_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' gP
   have hι1 := interiorProductField_jointContMDiffOn_vecJoint (I := I) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (X := fun p : M × ℝ => (PDE.DeTurck.deTurckVF (I := I)
+    (X := fun p : M × ℝ => (RicciFlow.DeTurck.deTurckVF (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP : Π b : M, TangentSpace I b) p.1) hW
     (α := fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
@@ -229,7 +230,7 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (X := fun p : M × ℝ => Z p.1) hZjoint
     (α := fun p : M × ℝ => Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 p.1
-      ((PDE.DeTurck.deTurckVF (I := I)
+      ((RicciFlow.DeTurck.deTurckVF (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP : Π b : M, TangentSpace I b) p.1)
       (metricConnectionDifferenceLoweredFib (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
@@ -240,15 +241,15 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
   refine congrArg (fun t => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1 t) ?_
   have hform : Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 p.1 (Z p.1)
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 p.1
-        ((PDE.DeTurck.deTurckVF (I := I)
+        ((RicciFlow.DeTurck.deTurckVF (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP : Π b : M, TangentSpace I b) p.1)
         (metricConnectionDifferenceLoweredFib (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1)) =
       DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1
-        (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-          ((PDE.DeTurck.deTurckVF (I := I)
+        (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
+          ((RicciFlow.DeTurck.deTurckVF (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
               Π b : M, TangentSpace I b) p.1) (Z p.1)) := by
     apply Tensor0SSpace.toModel_injective
@@ -262,7 +263,7 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
       (metricConnectionDifferenceLoweredFib (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1)
-      (Fin.cons ((PDE.DeTurck.deTurckVF (I := I)
+      (Fin.cons ((RicciFlow.DeTurck.deTurckVF (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
             Π b : M, TangentSpace I b) p.1)
         (Fin.cons (Z p.1) (Fin.cons (m 0) (fun i => Fin.elim0 i)))) = _
@@ -279,8 +280,8 @@ private theorem lieCorrectionZero_connectionDifferenceVFEndo_jointContMDiffOn
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z) p.1
-        (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-          ((PDE.DeTurck.deTurckVF (I := I)
+        (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
+          ((RicciFlow.DeTurck.deTurckVF (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
               Π b : M, TangentSpace I b) p.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
@@ -288,8 +289,8 @@ private theorem lieCorrectionZero_connectionDifferenceVFEndo_jointContMDiffOn
     (F₁ := E) (V₁ := fun x : M => TangentSpace I x)
     (F₂ := E) (V₂ := fun x : M => TangentSpace I x)
     (φ := fun p : M × ℝ =>
-      PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-        ((PDE.DeTurck.deTurckVF (I := I)
+      RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
+        ((RicciFlow.DeTurck.deTurckVF (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
             Π b : M, TangentSpace I b) p.1))
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
@@ -432,14 +433,14 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
   have hVF := deTurckVF_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g₀
   have hip := interiorProductField_jointContMDiffOn_vecJoint (I := I) (s := 1)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (X := fun pp : M × ℝ => (PDE.DeTurck.deTurckVF (I := I)
+    (X := fun pp : M × ℝ => (RicciFlow.DeTurck.deTurckVF (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ : Π b : M, TangentSpace I b) pp.1) hVF
     (α := fun pp : M × ℝ => Y pp.1) hY
   have hLB := metricConnectionDifferenceLowered_selfFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
   have hprod := jointTensor0SProd_local (I := I) (p := 1) (q := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun pp : M × ℝ => Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 pp.1
-      ((PDE.DeTurck.deTurckVF (I := I)
+      ((RicciFlow.DeTurck.deTurckVF (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ : Π b : M, TangentSpace I b) pp.1)
       (Y pp.1))
     (fun pp : M × ℝ => metricConnectionDifferenceLoweredFib (I := I)
@@ -454,7 +455,7 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ pp.1)
           (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 pp.1
-            ((PDE.DeTurck.deTurckVF (I := I)
+            ((RicciFlow.DeTurck.deTurckVF (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g₀ :
                 Π b : M, TangentSpace I b) pp.1) (Y pp.1))))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by

@@ -9,13 +9,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-!
-A radius-preserving straightening from a radial arc and inverse circle maps.
-The total forward and inverse formulas satisfy the closed-ball identities and
-quantitative Lipschitz estimates, and are smooth with invertible derivatives
-away from the center.
--/
-
 noncomputable section
 
 open Set Metric Filter
@@ -230,7 +223,6 @@ private theorem radial_straightening_inv_lipschitz
     simp only [Complex.norm_real, Real.norm_eq_abs, abs_norm]
   simpa only [add_comm] using radial_mul_quotient_lipschitz hr hα hn hαn hinorm hiLip
 
-
 private theorem radial_straightening_contDiffOn
     {α : ℝ → ℂ} {R : ℝ} {h : ℂ → ℂ}
     (hαsmooth : ContDiffOn ℝ ∞ α (Set.Ioo 0 R))
@@ -338,8 +330,6 @@ private theorem radial_straightening_fderiv_bijective
     hbij SInv S hSInv hS (hmap SInv (fun z hz => (hclosed z hz).2.1))
       (fun z hz => (hclosed z (hmem hz)).2.2.2) w hw⟩
 
-/-- Construct the radius-preserving partial homeomorphism with its exact inverse,
-closed-ball laws, punctured smoothness, and paired affine-axis trace. -/
 theorem exists_radial_straightening
     {α : ℝ → ℂ} {R : ℝ} {ζ : ℂ} {h hInv : ℂ → ℂ}
     {L Kh Ki : ℝ≥0}

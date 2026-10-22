@@ -2,33 +2,15 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
-/-!
-# Slack-aware restriction toward an affine plane (uncoded lemma, `master207B.tex` B:10923)
-
-Blueprint `lem:fibration-cloud-quality-weakening` (lines 10923–10950) and the paragraph after it
-(open balls, lines 10952–10960; the cloud-quality weakening, lines 10968–10978).
-
-* `exists_mem_affineSubspace_dist_le_trunc`: radial truncation inside an affine subspace through
-  `x`: a point `a ∈ A` can be moved toward `x` to radius `≤ ρ`, by at most `max 0 (|a − x| − ρ)`.
-* `affine_restriction_closedBall`: if `S ∩ B̄(x, R)` and `A ∩ B̄(x, R)` have Hausdorff distance at
-  most `e` (two distance-to-set bounds; no closedness, no attained nearest point), then for every
-  `0 < r ≤ R` the restrictions to `B̄(x, r)` have Hausdorff distance at most `6e`;
-  `affine_restriction_ball`: the same with open balls throughout.
-* `cloud_test_weakening`: a truncated-set test of quality `Γ` at radius `ρ(x)` (open balls of radius
-  `ρ/Γ`, error `Γ ρ`) with `0 < Γ < δ / 8` implies the test of quality `δ` (radius `ρ/δ`, error
-  `δ ρ`), for the same centre, radius and affine plane — the form of the cloud test (CS).
--/
-
 set_option autoImplicit false
 
 open Set Metric
 open scoped ENNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Radial truncation of a point of an affine subspace through `x`. -/
 theorem exists_mem_affineSubspace_dist_le_trunc {A : AffineSubspace ℝ E} {x a : E} (hxA : x ∈ A)
     (ha : a ∈ A) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     ∃ a' ∈ A, dist a' x ≤ ρ ∧ dist a a' ≤ max 0 (dist a x - ρ) := by
@@ -49,8 +31,6 @@ theorem exists_mem_affineSubspace_dist_le_trunc {A : AffineSubspace ℝ E} {x a 
       ← dist_eq_norm, sub_mul, one_mul, ht, div_mul_cancel₀ _ hd.ne']
     exact le_max_right _ _
 
-/-- Witness form of a Hausdorff bound with slack: `hausdorffEDist ≤ e` and `e > 0` give witnesses
-at distance `< 2e`. -/
 theorem exists_dist_lt_two_mul_of_hausdorffEDist_le {M : Type*} [PseudoMetricSpace M]
     {X Y : Set M} {e : ℝ} (he : 0 < e)
     (h : hausdorffEDist X Y ≤ ENNReal.ofReal e) {z : M} (hz : z ∈ X) :
@@ -63,8 +43,6 @@ theorem exists_dist_lt_two_mul_of_hausdorffEDist_le {M : Type*} [PseudoMetricSpa
   rw [edist_dist] at hzy
   exact (ENNReal.ofReal_lt_ofReal_iff h2e).mp hzy
 
-/-- The lemma with closed balls: the restriction to `B̄(x, r)`, `0 < r ≤ R`, has Hausdorff
-distance at most `6e`. -/
 theorem affine_restriction_closedBall {S : Set E} {A : AffineSubspace ℝ E} {x : E} (hxS : x ∈ S)
     (hxA : x ∈ A) {R e r : ℝ} (he : 0 < e) (hr : 0 < r) (hrR : r ≤ R)
     (h : hausdorffEDist (S ∩ closedBall x R) ((A : Set E) ∩ closedBall x R) ≤ ENNReal.ofReal e) :
@@ -108,7 +86,6 @@ theorem affine_restriction_closedBall {S : Set E} {A : AffineSubspace ℝ E} {x 
     have := dist_triangle a a' z
     linarith
 
-/-- The lemma with open balls throughout. -/
 theorem affine_restriction_ball {S : Set E} {A : AffineSubspace ℝ E} {x : E} (hxS : x ∈ S)
     (hxA : x ∈ A) {R e r : ℝ} (he : 0 < e) (hr : 0 < r) (hrR : r ≤ R)
     (h : hausdorffEDist (S ∩ ball x R) ((A : Set E) ∩ ball x R) ≤ ENNReal.ofReal e) :
@@ -157,8 +134,6 @@ theorem affine_restriction_ball {S : Set E} {A : AffineSubspace ℝ E} {x : E} (
     have := dist_triangle a a' z
     linarith
 
-/-- Cloud-quality weakening (B:10968–10978): a truncated-set test of quality `Γ` at the radius
-`ρ` with `0 < Γ < δ / 8` implies the test of quality `δ` for the same centre, radius and plane. -/
 theorem cloud_test_weakening {S : Set E} {A : AffineSubspace ℝ E} {x : E} (hxS : x ∈ S)
     (hxA : x ∈ A) {ρ Γ δ : ℝ} (hρ : 0 < ρ) (hΓ : 0 < Γ) (hΓδ : Γ < δ / 8)
     (h : hausdorffEDist (S ∩ ball x (ρ / Γ)) ((A : Set E) ∩ ball x (ρ / Γ)) ≤
@@ -171,4 +146,4 @@ theorem cloud_test_weakening {S : Set E} {A : AffineSubspace ℝ E} {x : E} (hxS
     (ENNReal.ofReal_le_ofReal ?_)
   nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

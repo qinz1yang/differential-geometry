@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmani
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexBall
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
-/-!
-# The arc layer of the finite surface soul (S-SOUL2, arc case of S-SHAPE2)
-
-If the last flag set `C` of the finite soul construction is an injective unit geodesic arc
-`γ '' [0, ℓ]` (S-SHAPE2, arc case), the soul is its midpoint (review of the finite soul design, §3:
-"the arc layer uses its unique direction to the midpoint"). This file proves:
-* `exists_pos_eq_of_proj_geodesicFlow_eq_arc`: near any arc parameter `t_e ∈ [0, ℓ]`, the only arc
-  parameter with the same point is `t_e` itself (local injectivity from a normal chart plus a
-  compactness separation); hence `exists_pos_proj_geodesicFlow_notMem_arc` (A1): the geodesic
-  leaves the arc immediately past either end;
-* `arc_geodesic_eq` (A2): a geodesic starting at `γ t₀` that stays in `C` on `[0, T]`, `T > 0`, is
-  `t ↦ γ (t₀ + c t)` with all parameters in `[0, ℓ]` (local collinearity of CMS-S + A1 + IVT);
-* `finiteMinimizingDirectionsTo_arc` (A3): the minimizing direction from `γ t₀` to `γ t₁` is unique,
-  `± γ'(t₀)` with the sign of `t₁ - t₀`;
-* `isTotallyConvexFinite_singleton_arc` (A4): every point of the arc is a totally convex set;
-* `exists_unit_strict_outward_arc` (A5): strict outward unit vectors off the chosen point.
-No curvature hypothesis is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +25,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 variable {r : ℕ∞}
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- `γ (t₀ + s) = exp_{γ t₀} (s γ'(t₀))` along a geodesic of a complete metric. -/
 theorem proj_geodesicFlow_add_eq_expMap_of_complete
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -62,7 +42,6 @@ theorem proj_geodesicFlow_add_eq_expMap_of_complete
   exact h1.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **Local injectivity of a unit geodesic** (normal chart at `γ t₀`). -/
 theorem exists_pos_injOn_proj_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -99,8 +78,6 @@ theorem exists_pos_injOn_proj_geodesicFlow
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- Near an arc parameter `t_e ∈ [0, ℓ]` the only arc parameter with the same point is `t_e`'s
-neighbour itself: `γ τ = γ θ`, `|τ - t_e| < ρ`, `θ ∈ [0, ℓ]` force `τ = θ`. -/
 theorem exists_pos_eq_of_proj_geodesicFlow_eq_arc
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -136,8 +113,6 @@ theorem exists_pos_eq_of_proj_geodesicFlow_eq_arc
   exact hloc hτI ⟨by linarith [hθI.1], by linarith [hθI.2]⟩ hτθ
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **A1 (no extension).** An injective unit geodesic arc `γ '' [0, ℓ]` is left immediately past
-either end. -/
 theorem exists_pos_proj_geodesicFlow_notMem_arc
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -162,9 +137,6 @@ theorem exists_pos_proj_geodesicFlow_notMem_arc
     have := h₂ τ hab θ hθ hθτ.symm
     linarith [hθ.2, hτ.1]
 
-/-- **A2.** A geodesic starting at the arc point `γ t₀` and staying in the arc `C = γ '' [0, ℓ]`
-(compact, totally convex, empty interior, in a surface) on `[0, T]`, `T > 0`, runs along the arc:
-`ξ = c • γ'(t₀)` and `t ↦ γ (t₀ + c t)` with every parameter in `[0, ℓ]`. -/
 theorem arc_geodesic_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -192,7 +164,6 @@ theorem arc_geodesic_eq
   have hflowE : ∀ (y : M) (v : E) (τ : ℝ), g.expMap (⟨y, τ • v⟩ : TangentBundle I M) =
       (g.geodesicFlow (⟨y, v⟩ : TangentBundle I M) τ).proj :=
     fun y v τ => g.expMap_smul_eq_proj_geodesicFlow hr1 y v τ (by rw [hD]; exact mem_univ _)
-  -- Step 1: `ξ` is a multiple of `γ'(t₀)`.
   have hξ : ∃ c : ℝ, ξ = c • (V : E) := by
     rcases eq_or_ne ξ 0 with h0 | h0
     · exact ⟨0, by rw [h0, zero_smul]⟩
@@ -254,14 +225,12 @@ theorem arc_geodesic_eq
     congr 1
     field_simp
   obtain ⟨c, hc⟩ := hξ
-  -- Step 2: the geodesic runs along `γ`.
   have hflow : ∀ t, (g.geodesicFlow (⟨z, ξ⟩ : TangentBundle I M) t).proj =
       (g.geodesicFlow p (t₀ + c * t)).proj := by
     intro t
     rw [hc]
     exact proj_geodesicFlow_smul_snd g hr hnorm p t₀ c t
   refine ⟨c, hc, fun t ht => ⟨?_, hflow t⟩⟩
-  -- Step 3: the parameters stay in `[0, ℓ]`.
   obtain ⟨ρ, hρ, hout⟩ := exists_pos_proj_geodesicFlow_notMem_arc g hr hnorm hℓ.le hunit hinj
   have hcont : ContinuousOn (fun s : ℝ => t₀ + c * s) (Icc 0 t) := by fun_prop
   have hmemT : ∀ s ∈ Icc 0 t, (g.geodesicFlow p (t₀ + c * s)).proj ∈
@@ -298,8 +267,6 @@ theorem arc_geodesic_eq
     rw [hsy] at h
     exact hout y (Or.inr hyI') h
 
-/-- **A3 (unique direction).** The minimizing directions from the arc point `γ t₀` to the arc
-point `γ t₁ ≠ γ t₀` consist of the single vector `± γ'(t₀)`, with the sign of `t₁ - t₀`. -/
 theorem finiteMinimizingDirectionsTo_arc
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -358,8 +325,6 @@ theorem finiteMinimizingDirectionsTo_arc
       linarith
     nlinarith
 
-/-- **A4.** Every point of the arc is a totally convex set: a geodesic arc from `γ t₀` back to
-`γ t₀` inside the arc is constant. -/
 theorem isTotallyConvexFinite_singleton_arc
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -396,9 +361,6 @@ theorem isTotallyConvexFinite_singleton_arc
   rw [(hpar t ht).2, hc0, zero_mul, add_zero]
   exact mem_singleton _
 
-/-- **A5 (strict outward on the arc).** At an arc point `γ t₀ ≠ γ t₁`, the vector `∓ γ'(t₀)`
-pointing away from `γ t₁` is a unit vector with negative pairing against every minimizing
-direction to `γ t₁`. -/
 theorem exists_unit_strict_outward_arc
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

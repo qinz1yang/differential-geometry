@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
@@ -42,4 +42,4 @@ theorem metric_eq_of_ricci_flat_of_complete_bounded_curvature
     huc U S hU hS hu hcb hreg hcomplete hbound hC hUbound rfl
   exact (heq v ⟨huv, hvc⟩).symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

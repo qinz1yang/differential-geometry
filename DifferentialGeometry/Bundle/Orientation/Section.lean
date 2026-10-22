@@ -2,8 +2,6 @@ import DifferentialGeometry.Bundle.Orientation.Cover
 import DifferentialGeometry.Bundle.Orientation.Basic
 import DifferentialGeometry.Topology.Covering.Sections
 
-
-
 noncomputable section
 open Set Bundle
 open scoped Topology
@@ -33,7 +31,6 @@ theorem orientationCore_localTriv (Z : VectorBundleCore ℝ B F J)
   rw [(Z.localTriv i).coe_continuousLinearEquivAt_eq (R := ℝ) hx,
     Z.localTriv_continuousLinearMapAt hx]
   rfl
-
 
 theorem compatibleOrientation_of_section (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (s : C(B, (orientationCore Z hdim).TotalSpace))

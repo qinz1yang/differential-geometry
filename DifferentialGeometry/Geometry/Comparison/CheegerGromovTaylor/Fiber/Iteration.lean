@@ -565,7 +565,6 @@ private theorem transport_eq
   exact hOld'.eqOn zero_le_one Metric.isOpen_ball
     (by rw [framed_exp_eq g hEnorm p]; exact hloc) hNew ⟨zero_le_one, le_rfl⟩
 
-
 private theorem pull_metric_eq
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),

@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmoothOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskSliceOBD
 
-/-!
-# `EdgeCutFacts74.fibre_disk` for the produced stages (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G8b (hlift, the cut facts `H`, `EdgeCutFacts74`,
-second field). For ANY `P : BoundaryStageGeometry74b zc`: the whole fibre of the restricted edge
-projection over a point of the good open base, cut at `T ≤ 4Δ`, is the range of a smooth embedding
-of the closed cell: the slice `φ(0, ·)` of the whole-fibre disk chart of `dec.fibres.edge_chart`
-at `ι_edge c` (`isSmoothEmbedding_slice_of_interior_OBD`, the values lie in `W°` because the
-parent of the edge stage does).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,8 +43,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
-/-- **The whole edge fibre as a set of `W`**: over a point `c` of the good open base, the points
-of `X₂` on the fibre `f₂ = ι_edge c`. -/
 theorem BoundaryStageGeometry74b.edge_fibre_eq_OBD (c : P.cut.edgeBaseOpen) :
     dec.bases.source 1 ∩ C.stageMap 1 ⁻¹' {P.ιedge c.1} =
       Subtype.val '' {x : P.cut.edgeSource |
@@ -101,7 +88,6 @@ theorem BoundaryStageGeometry74b.edge_fibre_eq_OBD (c : P.cut.edgeBaseOpen) :
           c.1 := congrArg Subtype.val hxc
       exact congrArg P.ιedge h3
 
-/-- **`EdgeCutFacts74.fibre_disk` for the produced stages.** -/
 theorem BoundaryStageGeometry74b.edge_fibre_disk_OBD :
     ∀ c : P.cut.edgeBaseOpen, ∃ φ : ClosedCell 2 → W.Carrier,
       IsSmoothEmbedding (𝓡∂ 2) W.model ∞ φ ∧

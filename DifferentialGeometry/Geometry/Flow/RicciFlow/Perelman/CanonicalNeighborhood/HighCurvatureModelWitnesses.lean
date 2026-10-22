@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
@@ -181,13 +181,6 @@ theorem inner_ricciSharp_roundCylinderModel_le
         (2 * inner ℝ (dIncl x.1 z.1) (dIncl x.1 z.1) + z.2 * z.2)
   erw [ContinuousLinearMap.map_smul (dIncl x.1) (((2 : ℝ) - 1) / 2) z.1]
   simp only [real_inner_smul_left, real_inner_smul_right, mul_zero, add_zero]
-  -- The round cylinder splits orthogonally into its round-sphere factor and its
-  -- real axis.  On the sphere factor ricciSharp is multiplication by one half,
-  -- and it vanishes on the axis.  Thus the squared metric norm of ricciSharp z
-  -- is at most one quarter of the squared metric norm of z: the vector z minus
-  -- its axial component is the spherical part, and orthogonal projection cannot
-  -- increase the squared metric norm.  The calculation above records exactly
-  -- this projection inequality in the product metric.
   nlinarith [sq_nonneg z.2]
 
 theorem metricScalarAt_roundCylinderModel_eq_one
@@ -198,4 +191,4 @@ theorem metricScalarAt_roundCylinderModel_eq_one
 
 end RoundCylinder
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

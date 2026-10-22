@@ -3,25 +3,6 @@ import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.MeanValue
 
-/-!
-# Local flows with uniform constants (CM4.b, steps 2–5)
-
-Steps 2–5 of `exists_common_local_flows_C1_tendsto` (lane CM-L3, successor of CM-L / CM-L2):
-
-* `IsLocalFlow.congr_field`: a local flow of `f` is a local flow of every field agreeing with `f`
-  along its orbits; `IsLocalFlow.mono_time`: restriction to a smaller time interval.
-* `contDiff_smul_of_tsupport_subset`: a cut-off `χ • V` of a field that is `C^n` on an open set
-  containing `tsupport χ` is `C^n` on the whole space.
-* `exists_isLocalFlow_mapsTo_of_norm_le`: Picard–Lindelöf with UNIFORM constants: a field bounded by
-  `A` everywhere and `M`-Lipschitz on `closedBall z₀ a` has a local flow on
-  `closedBall z₀ r × [-T, T]` (as soon as `A T ≤ a - r`) whose orbits stay in `closedBall z₀ a`.
-* `exists_hasFDerivAt_flow_coprod`: the derivative of the flow of a globally `C¹` field at
-  `(x, t)` is `L.coprod (· • w (Φ (x, t)))`, where `L δ` is the value at `t` of a solution of the
-  variational equation along the orbit of `x` starting at `δ` (no opaque proof terms in the
-  statement).
-* `contDiffAt_flow_of_mem`: the flow is `C¹` near every point of `ball z₀ (r/2) × (-T/2, T/2)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +16,6 @@ open DifferentialGeometry.Analysis.ODE.Flow
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A local flow of `f` is a local flow of any field `g` that agrees with `f` along the orbits. -/
 theorem _root_.DifferentialGeometry.Analysis.ODE.Flow.IsLocalFlow.congr_field
     {f g : ℝ → F → F} {t₀ : ℝ} {x₀ : F} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : F × ℝ → F}
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
@@ -50,7 +30,6 @@ theorem _root_.DifferentialGeometry.Analysis.ODE.Flow.IsLocalFlow.congr_field
   continuousOn := hΦ.continuousOn
   exists_lipschitz := hΦ.exists_lipschitz
 
-/-- Restriction of a local flow to a smaller time interval around the initial time. -/
 theorem _root_.DifferentialGeometry.Analysis.ODE.Flow.IsLocalFlow.mono_time
     {f : ℝ → F → F} {t₀ : ℝ} {x₀ : F} {r : ℝ≥0} {tmin tmax tmin' tmax' : ℝ} {Φ : F × ℝ → F}
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ) (hmin : tmin ≤ tmin') (hmin' : tmin' ≤ t₀)
@@ -66,8 +45,6 @@ theorem _root_.DifferentialGeometry.Analysis.ODE.Flow.IsLocalFlow.mono_time
     obtain ⟨L, hL⟩ := hΦ.exists_lipschitz
     exact ⟨L, fun t ht => hL t (Icc_subset_Icc hmin hmax ht)⟩
 
-/-- **Cut-off.** If `V` is `C^n` on an open set `Ω` containing the topological support of the
-`C^n` function `χ`, then `χ • V` is `C^n` on the whole space. -/
 theorem contDiff_smul_of_tsupport_subset {n : WithTop ℕ∞} {Ω : Set F} (hΩ : IsOpen Ω)
     {χ : F → ℝ} (hχ : ContDiff ℝ n χ) (hχΩ : tsupport χ ⊆ Ω) {V : F → F}
     (hV : ContDiffOn ℝ n V Ω) : ContDiff ℝ n (fun z => χ z • V z) := by
@@ -81,10 +58,6 @@ theorem contDiff_smul_of_tsupport_subset {n : WithTop ℕ∞} {Ω : Set F} (hΩ 
       simp [hy]
     exact contDiffAt_const.congr_of_eventuallyEq hzero
 
-/-- **Uniform local flows.** A field bounded by `A` on the whole space and `M`-Lipschitz on
-`closedBall z₀ a` has a local flow on `closedBall z₀ r × [-T, T]` whenever `A T ≤ a - r`; its orbits
-stay in `closedBall z₀ a`. All constants are explicit, so the same `r, T` serve a whole sequence of
-fields with common bounds. -/
 theorem exists_isLocalFlow_mapsTo_of_norm_le [CompleteSpace F] {w : F → F} {z₀ : F}
     {a r A M : ℝ≥0} {T : ℝ} (hT : 0 ≤ T) (hw : ∀ z, ‖w z‖ ≤ A)
     (hlip : LipschitzOnWith M w (closedBall z₀ a)) (hAT : (A : ℝ) * T ≤ a - r) :
@@ -122,9 +95,6 @@ theorem exists_isLocalFlow_mapsTo_of_norm_le [CompleteSpace F] {w : F → F} {z�
     simp only [uncurry_apply_pair]
     linarith
 
-/-- **Derivative of a flow of a `C¹` field.** At `(x, t)` with `x ∈ ball z₀ r` and `|t| < T`, the
-flow has derivative `L.coprod (· • w (Φ (x, t)))`, where `L δ` is the value at time `t` of a
-solution of the variational equation along the orbit of `x` with initial value `δ`. -/
 theorem exists_hasFDerivAt_flow_coprod [CompleteSpace F] {w : F → F} (hw : ContDiff ℝ 1 w)
     {z₀ : F} {r : ℝ≥0} {T : ℝ} {Φ : F × ℝ → F}
     (hΦ : IsLocalFlow (fun _ z => w z) 0 z₀ r (-T) T Φ) {M : ℝ} (hM : 0 ≤ M) (hMT : M * T < 1)
@@ -173,8 +143,6 @@ theorem exists_hasFDerivAt_flow_coprod [CompleteSpace F] {w : F → F} (hw : Con
       (Metric.mem_closedBall_self (le_of_lt (by exact_mod_cast hr'pos)))).mono hsub) hAx δ
   exact hsol.mono (by rw [zero_sub, zero_add])
 
-/-- **`C¹` regularity of a flow of a `C¹` field**, with explicit radii: the flow is `C¹` near every
-point of `ball z₀ (r/2) × (-T/2, T/2)` once `‖Dw‖ ≤ M` along the orbits and `M T < 1`. -/
 theorem contDiffAt_flow_of_mem [CompleteSpace F] {w : F → F} (hw : ContDiff ℝ 1 w)
     {z₀ : F} {r : ℝ≥0} {T : ℝ} {Φ : F × ℝ → F}
     (hΦ : IsLocalFlow (fun _ z => w z) 0 z₀ r (-T) T Φ) {M : ℝ} (hM : 0 ≤ M) (hMT : M * T < 1)

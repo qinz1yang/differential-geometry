@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Function Manifold Metric Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -187,4 +187,4 @@ theorem localClassRealizationLocallyConstant_of_preconnectedSpace [T2Space M]
   localClassRealizationLocallyConstant_of_localClassTransport o
     (localClassTransport_of_preconnectedSpace o)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

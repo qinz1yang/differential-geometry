@@ -4,29 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.EarlierGoodTraceLocal_P6N
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
 
-/-!
-# T0：pre-trace / stopped-trace 时间导数 + 定位桥（CX-J10T0 G2，后缀 `_CXJT0`）
-
-R-C11-16 D-2 / D-4 第一步的 T0。全部是 trace-local footprint 形（树内
-`BackwardPointTrace.scalar_le_two_mul_of_time_local_derivative_control` 的 `hbound` 形，
-即 G1 `scalar_le_two_mul_ceiling_trace_CXJT0` 的输入）；**不出现** `qcap < R`、**不调用**待构造的
-traced region、**不用** `hderivKC`（P6CondBridgeP6CD:36–106 的 traced-region 条件形）。
-* `timeFootprint_of_hgood_stopped_CXJT0`（stopped-trace，slab 无关）：原始 `hgood` 的**时间分量**
-  （`HasSpatialCanonicalTimeControl` 的第二合取，`Cg·R ≤ R(v,z)` 处）+ trace 在 `[a, t]` 上的
-  定位 `hstop`（每个 `v` 的 trace 点落在 selected 邻域 Ω：`d_v(seed(v), A(v)) ≤ d_σ(O, y) + L/√R`）
-  ⇒ `[a, t]` 上阈值 `Cg·R`、常数 `Ctime'` 的 footprint。`hstop` 是"进入 Ω 之外之前停止"的那一段的
-  定位：由调用方给（first-exit 时刻之后的段）。
-* `timeFootprint_sameSlab_of_hdistW_CXJT0`（同 slab，序列形）：`hgood + hwin + hdistW + L → ∞`
-  ⇒ `∀ D T, ∀ᶠ n`，`B_σ(y, D/√R)` 中点、同 slab 窗口 `[σ − T/R, σ]` 上任意 backward trace 的
-  footprint（阈值 `Cg·R n`）。仿 `hgrad_of_selection_sameSlab_Cg_P6CD`（梯度桥）的时间分量；
-  `hstop` 由 `hdistW` 逐点给（trace 用 `restrictFirst`）。
-* `timeFootprint_of_eventSlabsDerivative_CXJT0`（跨 slab，J9 供给）：`EventSlabsDerivative Ccap q k`
-  ⇒ trace 在 event slab（`activeStage v < k`）上的 footprint（阈值 `q`，不要定位）。
-* `eventSlabsDerivative_rescaled_upto_CXJT0`：CXJB `eventSlabsDerivative_qcanSup_upto_CXJB`
-  （`k = Fin.last`，time-last 阈值 `qcanSup S (time last)`；**不由** horizon 阈值单调下推）+
-  `eventSlabsDerivative_rescale_P6X3` ⇒ 重标度 history 的 `EventSlabsDerivative C.Ctime (c·qcap) last`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,14 +12,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped NNReal Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **stopped-trace footprint（`_CXJT0`，slab 无关）**：`hgood` 的时间分量 + trace 在 `[a, t]` 上
-落在 selected 邻域（`hstop`）⇒ `[a, t]` 上阈值 `Cg·R` 的 footprint。不要 traced region。 -/
 theorem timeFootprint_of_hgood_stopped_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (Kh : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (Kh.stageAt Tn).Carrier}
@@ -85,9 +60,6 @@ theorem timeFootprint_of_hgood_stopped_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ�
   fun v hav hvt h1 h2 hR =>
     (hgood v (haS.trans hav) (hvt.trans htσ) (haL.trans hav) _ (hstop v hav hvt) hR.le).2 h1 h2
 
-/-- **同 slab pre-trace footprint（`_CXJT0`，序列形）**：`hgood + hwin + hdistW + L → ∞` ⇒
-`B_σ(y, D/√R)` 中点在同 slab 窗口 `[σ − T/R, σ]` 上任意 backward trace 的 footprint
-（阈值 `Cg·R n`，常数 `Ctime'`）。`hgrad_of_selection_sameSlab_Cg_P6CD` 的时间分量。 -/
 theorem timeFootprint_sameSlab_of_hdistW_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -175,8 +147,6 @@ private theorem lt_time_succ_of_activeStage_eq_CXJT0 (H : ObservedHistory.{u})
   rw [he] at h
   exact h
 
-/-- **跨 slab J9 footprint（`_CXJT0`）**：`EventSlabsDerivative Ccap q k` ⇒ 任意 backward trace 在
-event slab（`activeStage v < k`）上的 footprint（阈值 `q`，不要定位）。 -/
 theorem timeFootprint_of_eventSlabsDerivative_CXJT0 (K : RetainedCoreHistory.{u}) {Ccap : ℝ≥0}
     {q : ℝ} {k : Fin (K.eventCount + 1)} (hJ9 : K.EventSlabsDerivative Ccap q k)
     {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
@@ -215,18 +185,15 @@ theorem timeFootprint_of_eventSlabsDerivative_CXJT0 (K : RetainedCoreHistory.{u}
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **CXJB time-last 供给的重标度形（`_CXJT0`）**：`eventSlabsDerivative_qcanSup_upto_CXJB`（`k = Fin.last`，
-阈值 `qcanSup S (time last)`，直接取 upto 引理，不经 horizon 阈值）+ `eventSlabsDerivative_rescale_P6X3`
-⇒ 重标度 history 的 `EventSlabsDerivative C.Ctime (c·qcanSup S (time last)) (Fin.last)`。 -/
 theorem eventSlabsDerivative_rescaled_upto_CXJT0 {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
@@ -236,7 +203,7 @@ theorem eventSlabsDerivative_rescaled_upto_CXJT0 {pBase : CutoffParameters}
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower) (n : ℕ) {c : ℝ}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (n : ℕ) {c : ℝ}
     (hc : 0 < c) :
     ((F.tower.history n).rescale_P6N c hc).EventSlabsDerivative C.Ctime
       (c * qcanSup_P6WR S ((F.tower.history n).time (Fin.last (F.tower.history n).eventCount)))
@@ -245,4 +212,4 @@ theorem eventSlabsDerivative_rescaled_upto_CXJT0 {pBase : CutoffParameters}
     (eventSlabsDerivative_qcanSup_upto_CXJB S εcut Dcut mcut W hshift hoffset F hTower n
       (Fin.last _))
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

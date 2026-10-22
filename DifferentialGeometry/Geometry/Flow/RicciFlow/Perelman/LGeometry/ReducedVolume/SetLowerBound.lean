@@ -3,10 +3,10 @@ import Mathlib.Tactic.Linarith
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory
-open Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
 open scoped ContDiff
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -42,4 +42,4 @@ theorem measure_mul_exp_le_redVolume
     _ ≤ ∫⁻ y in A, ENNReal.ofReal (redDensity S T x y tau) ∂μ := lintegral_mono_ae hc
     _ ≤ redVolume S T x tau := lintegral_mono' Measure.restrict_le_self le_rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

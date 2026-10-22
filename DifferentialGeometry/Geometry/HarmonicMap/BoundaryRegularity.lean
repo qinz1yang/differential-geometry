@@ -193,5 +193,4 @@ theorem exists_contMDiffOn_halfDisk_of_embedded_curve
     (fun z hz => ho z (hSrS hz)) (fun z hz => he z (hSrS hz)) (fun z hz => hH z (hSrS hz))
   exact ⟨ρ, hρ, hρr.trans hrR, hreg⟩
 
-
 end DifferentialGeometry.Geometry

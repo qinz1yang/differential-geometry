@@ -2,20 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessClosedBallJets
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis.Laplacian
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
@@ -145,7 +144,6 @@ theorem MetricComparisonOn.metricUniformEquivalentOn
     exact hhigh.trans (mul_le_mul_of_nonneg_right (one_add_le_witnessLambda heps heps1)
       (inner_self_nonneg (h s) (y : N) v))
 
-
 theorem MetricComparisonOn.metricCovDerivOrderBoundOn
     (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
@@ -207,7 +205,6 @@ private theorem sqrt_le_of_squared_bound {A B a b c : ℝ} (hB : 0 ≤ B)
   rw [hprod] at hA
   exact (Real.sqrt_le_sqrt hA).trans_eq (Real.sqrt_sq (by positivity))
 
-
 theorem MetricComparisonOn.riemannOp_sub_norm_le
     (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
@@ -230,7 +227,6 @@ theorem MetricComparisonOn.riemannOp_sub_norm_le
     hEq hJet1 hJet2 hy v w u
   exact sqrt_le_of_squared_bound (witnessRiemannC_nonneg heps heps1)
     (inner_self_nonneg _ _ _) (inner_self_nonneg _ _ _) (inner_self_nonneg _ _ _) hh
-
 
 theorem MetricComparisonOn.riemannOp_norm_le
     (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
@@ -318,6 +314,6 @@ theorem MetricComparisonOn.riemannOp_norm_le
         (Real.sqrt_nonneg _) (by positivity)
     _ = _ := by rw [← hr4]; ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

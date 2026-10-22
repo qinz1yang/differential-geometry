@@ -1,13 +1,5 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-/-!
-# Exact Haar measure of a ball cut by a linear half-space
-
-A nonzero linear functional divides a centred ball into two sets of equal measure.
-Its zero hyperplane is null, so the open and closed half-spaces have the same measure.
-This applies to the metric-normalized half-space in an actual boundary chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section

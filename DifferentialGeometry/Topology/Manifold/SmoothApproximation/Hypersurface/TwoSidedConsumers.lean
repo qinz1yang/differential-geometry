@@ -1,18 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.TwoSided
 import Mathlib.Geometry.Manifold.Instances.Sphere
 
-/-!
-# Consumers of the two-sided hypersurface smoothing (W-SUB, T)
-
-* `exists_smooth_carrier_two_sided`: the form LFR47 consumes — a compact smooth manifold
-  `Ŝ` (an embedded slice of `M` with its charted space) together with a `C^n` diffeomorphism onto
-  the `C^n` base `S`.
-* `exists_smooth_hypersurface_product`: the zero section of the trivial line bundle `S × ℝ` over a
-  compact smooth manifold (identity tube).
-* `exists_smooth_hypersurface_sphere_product`: the concrete case of the round `2`-sphere,
-  `S² × ℝ` with its product structure.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,9 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [CompactSpace S]
 
-/-- **The compatible smooth carrier of LFR47 (two-sided case).** A compact `C^n` manifold with a
-two-sided `C^n` tube in a smooth manifold is `C^n`-diffeomorphic to a compact smooth manifold,
-realized as a smooth embedded slice inside the tube. -/
 theorem exists_smooth_carrier_two_sided {d : ℕ} (hdim : Module.finrank ℝ E = d + 1)
     {n : ℕ} (hn : 1 ≤ n)
     (Φ : PartialDiffeomorph (IS.prod 𝓘(ℝ, ℝ)) I (S × ℝ) M n) {ε : ℝ} (hε : 0 < ε)
@@ -51,9 +36,6 @@ theorem exists_smooth_carrier_two_sided {d : ℕ} (hdim : Module.finrank ℝ E =
   obtain ⟨β, -⟩ := hrest
   exact ⟨embeddedSlice_isManifold hŜ, isCompact_iff_compactSpace.mp hc, ⟨β⟩⟩
 
-/-- **The trivial line bundle.** Over a compact smooth manifold `S`, the identity tube of
-`S × ℝ` yields a smooth slice `Ŝ ⊆ S × (-δ, δ)`, `C^n`-diffeomorphic to `S` by the first
-projection. -/
 theorem exists_smooth_hypersurface_product [FiniteDimensional ℝ ES] [IsManifold IS ∞ S]
     [T2Space S] {n : ℕ} (hn : 1 ≤ n) {δ : ℝ} (hδ : 0 < δ) :
     ∃ Ŝ : Set (S × ℝ),
@@ -73,8 +55,6 @@ theorem exists_smooth_hypersurface_product [FiniteDimensional ℝ ES] [IsManifol
   obtain ⟨β, hβ, -⟩ := hrest
   exact ⟨β, fun x => hβ x⟩
 
-/-- **Concrete case: the round `2`-sphere.** In `S² × ℝ`, every height bound `δ > 0` admits a smooth
-compact slice inside `S² × (-δ, δ)` that is `C¹`-diffeomorphic to `S²` by the projection. -/
 theorem exists_smooth_hypersurface_sphere_product {δ : ℝ} (hδ : 0 < δ) :
     letI : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
     ∃ Ŝ : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ),

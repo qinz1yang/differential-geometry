@@ -1,24 +1,14 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc36Row
 
-/-!
-# Consumer of FC36's row: the slim piece is compact and contains every interval product
-
-Lane S-FC-WRAP, group G1 (suffix `_FCW`). From `fc36_row_FCW` (GAF07 slim ∧ ZSP04 on one `K₃`):
-`M^slim = f₃⁻¹(K₃ ∩ C₃)` is compact, maps onto `D₃ = K₃ ∩ C₃`, and for every arc `k` of `D₃` the
-`S² × I` (or `T² × I`) over `arc k` is the range of a smooth injective map
-`F × [0, 1] → M` lying INSIDE `M^slim` with `f₃ ∘ map = arc k ∘ pr₂`; together with the first
-conjunct, properness of `π₃E : X₃ → B₃` over the open base `B₃`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,9 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **Consumer of FC36**: GAF07's proper onto slim bundle over `B₃` together with ONE compact
-`M^slim = f₃⁻¹(D₃)` over `D₃ = K₃ ∩ C₃` that is mapped onto `D₃` and contains the whole preimage of
-every arc of `D₃` as the range of a smooth injective map `F × [0, 1] → M`. -/
 theorem fc36_slim_piece_fibres_FCW {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83GeometricL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83Scaling_CX7
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL83Reduce_O6
 
-/-!
-# CH12-CX7: the uniform KL83.1 core at unit scale
-
-The contradiction sequence is blown up at `ρᵢ = 1/(i+2)`, while the excluded radius
-is `ρᵢ²`. Noncollapse survives this blow-up. A rank-three packet in the proper
-limit lifts to a ball of fixed positive radius, contradicting the excluded scale.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,15 +13,13 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
   (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos)
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.MetricGeometry
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- There is no sequence of noncollapsed unit balls excluding almost-model balls
-at all radii at least `(i+2)⁻²`. -/
 theorem no_bad_unit_sequence_CX7
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace ThreeSpace (X i)]
     [∀ i, IsManifold ThreeModel ∞ (X i)] [∀ i, CompactSpace (X i)]
@@ -133,7 +123,6 @@ theorem no_bad_unit_sequence_CX7
   exact (not_lt_of_ge ((ENNReal.ofReal_le_ofReal hmodel).trans hback))
     (hbad (φ i) y (ρ (φ i) * s) hσlow hdist)
 
-/-- The KL83.1 core for aligned compact three-manifolds at unit scale. -/
 theorem unit_core_CX7 (w : ℝ) (hw : 0 < w) (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧
       ∀ (X : Type u) [MetricSpace X] [ChartedSpace ThreeSpace X]
@@ -152,4 +141,4 @@ theorem unit_core_CX7 (w : ℝ) (hw : 0 < w) (ε : ℝ) (hε : 0 < ε) (hε1 : �
   choose X mX cX sX kX g hmetric p hsec hvol hbad using hcounter
   exact no_bad_unit_sequence_CX7 (mX := mX) g hmetric p hw hε hε1 hsec hvol hbad
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

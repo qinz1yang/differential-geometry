@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
 import DifferentialGeometry.Topology.Ehresmann.LineBallTrivialization
 
-/-!
-# LFR20 item 2, kernel: a submersion to an interval with an enclosure is a trivial bundle
-
-Blueprint LFR20 (master207A:26358), item 2 and step 4 ("properness traps the trajectories"). Abstract
-form: `η` is a smooth real function on an open set `W` of a smooth manifold, with nonzero
-differential wherever `|η| < r`, and the part of `W` where `|η| < r` lies in a compact `K ⊆ W`.
-
-* `realSlabOpens`, `realSlabMap`: the slab `W ∩ η⁻¹(-r, r)` and `η` on it, as a map to the open interval
-  `lineBallOpens r`;
-* `contMDiff_realSlabMap`, `mfderiv_realSlabMap`, `surjective_mfderiv_realSlabMap`, `isProperMap_realSlabMap`;
-* `exists_trivial_proper_slab_of_enclosure`: the restriction is a smooth proper submersion, trivial
-  over every `(-R, R)`, `R < r`, with fibre the zero fibre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +15,6 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ E H}
 
-/-- The slab `W ∩ η⁻¹(-r, r)` as an open set. -/
 def realSlabOpens (W : Set M) (hW : IsOpen W) (η : M → ℝ) (hη : ContinuousOn η W) (r : ℝ) :
     TopologicalSpace.Opens M :=
   ⟨W ∩ η ⁻¹' ball 0 r, hη.isOpen_inter_preimage hW isOpen_ball⟩
@@ -39,7 +24,6 @@ theorem mem_realSlabOpens_iff {W : Set M} {hW : IsOpen W} {η : M → ℝ} {hη 
   change x ∈ W ∧ η x ∈ ball (0 : ℝ) r ↔ _
   rw [mem_ball, dist_zero_right, Real.norm_eq_abs]
 
-/-- `η` restricted to the slab, as a map to the open interval `(-r, r)`. -/
 def realSlabMap (W : Set M) (hW : IsOpen W) (η : M → ℝ) (hη : ContinuousOn η W) (r : ℝ) :
     realSlabOpens W hW η hη r → lineBallOpens r :=
   fun x => ⟨η x, mem_lineBallOpens_iff.mpr (mem_realSlabOpens_iff.mp x.2).2⟩
@@ -79,7 +63,6 @@ theorem mfderiv_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ}
   ext v
   exact congrArg (fun L : E →L[ℝ] ℝ => L v) this
 
-/-- A nonzero real linear functional is surjective. -/
 theorem surjective_realLinear_of_apply_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     [TopologicalSpace V] {L : V →L[ℝ] ℝ} {w : V} (hw : L w ≠ 0) : Surjective L :=
   fun s => ⟨(s / L w) • w, by rw [map_smul, smul_eq_mul, div_mul_cancel₀ s hw]⟩
@@ -119,10 +102,6 @@ theorem isProperMap_realSlabMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M 
   exact hK.of_isClosed_subset ((hη.mono hKW).preimage_isClosed_of_isClosed hK.isClosed
     hC'.isClosed) inter_subset_left
 
-/-- **LFR20 item 2, kernel.** Let `η` be smooth on an open set `W` of a smooth manifold, with
-nonzero differential wherever `|η| < r`, and suppose the part of `W` where `|η| < r` lies in a
-compact `K ⊆ W`. Then `η : W ∩ η⁻¹(-r, r) → (-r, r)` is a smooth proper submersion, trivial over
-every `(-R, R)`, `0 < R < r`, with fibre the zero fibre. -/
 theorem exists_trivial_proper_slab_of_enclosure [FiniteDimensional ℝ E] [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M]
     {W : Set M} (hW : IsOpen W) {η : M → ℝ} (hη : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {r : ℝ}

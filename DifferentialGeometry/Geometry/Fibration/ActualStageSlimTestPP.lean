@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 
-/-!
-# FC27's slim test with the plane rule (PP) for small markers
-
-Blueprint `master207B.tex`, FC27 (B:1658) slim case with CFS27's plane rule (PP) (B:3633–3680) in
-the form used by CFS28/CFS31's `hnear` (`stage_small_marker_near_GAF4`): the slim test of
-`fc27_slim_test_GAF3` re-assembled from SGP06's pointwise lemma, with the extra clause
-
-  for every `x ∈ S₃`, every preimage `q` of `x` and every retained marker `a` with
-  `ρ(c_a) < ρ(q)/5`: `plane x ≤ ker v_a`.
-
-The plane at `x = π₃𝓔⁰(p)` is `im DΦ_i(η_i p)` for SGP04's explicit model `Φ_i = sgpFullGraph` at a
-core witness `i`; (AS) at `q` with the full marker of `i` gives `ρ(q) ≤ 5ρ(i)/4`, hence
-`ρ(c_a) < ρ(i)/4`, and such blocks are zero in the model (`sgpFullGraph_smallMarker_GAF4`).
-
-* `slim_witness_scale_GAF4`, `slim_pp_point_GAF4`: the two steps at one witness.
-* `fc27_slim_test_pp_GAF4` (RVZ) and `fc27_slim_test_pp_C14_GAF4` (C14).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,8 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- (AS) at a slim core witness: every preimage `q` of `π₃𝓔⁰(p)` (`p` in the slim core of `i`)
-has `ρ(q) ≤ 5ρ(i)/4` (the slim marker of `i` is full at `p`). -/
 theorem slim_witness_scale_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (i : L.slim.finite_centres.toFinset) {p : X} (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 7 * 10 ^ 5 * Δ)
@@ -70,8 +50,6 @@ theorem slim_witness_scale_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ *
     exact hρ i.1
   exact ((fc27_slim_cloud_scale L Z hΔ hΛ hsmall).1 i q hpos).2
 
-/-- **(PP) at a slim core witness**: for every preimage `q` of `π₃𝓔⁰(p)` and every retained marker
-with `ρ(c_a) < ρ(q)/5`, the model plane `im DΦ_i(η_i p)` lies in `ker v_a`. -/
 theorem slim_pp_point_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) {p : X}
     (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
@@ -96,7 +74,6 @@ end Model
 
 section Row
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZ_GAF4s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -106,7 +83,6 @@ local instance instMetricNRVZ_GAF4s {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZ_GAF4s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -116,7 +92,6 @@ local instance instChartedNRVZ_GAF4s {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZ_GAF4s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -126,10 +101,6 @@ local instance instMetricCRVZ_GAF4s {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC27's slim test with (PP)** (`fc27_slim_test_GAF3` plus the small-marker plane rule). Same
-thresholds, hypotheses and first three conclusions as `fc27_slim_test_GAF3`; in addition, for every
-`x ∈ S₃`, every preimage `q` of `x` (`π₃𝓔⁰(q) = x`) and every retained marker `a` with
-`ρ(c_a) < ρ(q)/5`, the plane at `x` lies in the kernel of the marker `v_a = (·)_{a}.snd`. -/
 theorem fc27_slim_test_pp_GAF4 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)

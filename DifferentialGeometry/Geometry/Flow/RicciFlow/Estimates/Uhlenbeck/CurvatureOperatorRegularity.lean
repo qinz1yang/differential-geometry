@@ -10,7 +10,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -222,4 +222,4 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections
   exact exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier S hS ι
     (fun t ht => D.regular_subset (hJD ht)) Set.Subset.rfl hJD hι
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

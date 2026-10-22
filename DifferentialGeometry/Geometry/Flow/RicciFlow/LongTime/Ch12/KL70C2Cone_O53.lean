@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B12Slice_O
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B3Cone_O39
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueTracedLocal
 
-/-!
-# CH12-O53, group 1: KL70.2 C2 in cone-end form — slice cone exclusion on the escape limit
-
-`[FROZEN v2] CH12-O53 hC2`.  On the escape limit `Pl` of the rescaled slice slabs
-(the data of `slice_b12_of_escape_limit_O47`):
-
-* `escape_ray_necks_O47` / `escape_sec_nonneg_O47` give the ray with spatial necks and `Rm ≥ 0` on
-  `Pl` itself (not behind an `∃ LM`);
-* `cone_end_of_ray_necks_O39` (B3 v2) gives the punctured-cone end `W, qW, delta, xW` in `Pl`;
-* the tree theorem `final_slab_punctured_cone_end_exclusion_of_trace_chains_local_O3` (second
-  blow-up at `xW`: local backward limit flow with `Rm ≥ 0` from the pinching, strong maximum
-  principle through `rescaled_end_cone_exclusion`) closes the contradiction.  All its flow-side
-  inputs on slice slabs are theorems (`slice_pinching_O3`, `sliceSlab_derivative_O3`,
-  `sliceHistory_eventSlabsDerivative_O3`, `sliceSlab_canonical_O3`, `sliceSlabR_initial_O3`,
-  `slice_precedingR_O3`), except the local volume test `(σ, κ, hloc)` and the backward traces at
-  the second blow-up points (`htrace`), which are inline binders in the tree's shape.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,12 +10,12 @@ open Set Filter Topology
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -46,10 +28,9 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **KL70.2 C2 (cone-end form)**: no punctured-cone end on the slice escape limit. -/
 theorem hC2_O53 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
-    {Fs : GC.Interface.RawSurgery P₀ g₀} {δ : ℝ → ℝ}
-    (Hp : GC.LongTime.AnalyticSurgeryProfile Fs δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+    {Fs : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P₀ g₀} {δ : ℝ → ℝ}
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile Fs δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (sl : ℕ → RegularSlice Fs.observation)
     (x : ∀ i, ((sliceSlabR_O3 Fs (sl i)).restrictIncoming le_rfl (sliceSlabR_O3 Fs (sl i)).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (sliceSlabR_O3 Fs (sl i)).flow.scalar (sl i).time (x i).val)
@@ -171,4 +152,4 @@ theorem hC2_O53 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (Eventually.of_forall fun n => by simpa only [metricScalarAt_restrictOpen] using hclow n)
     ⟨B, hB.mono fun n hn => by simpa only [metricScalarAt_restrictOpen] using hn⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

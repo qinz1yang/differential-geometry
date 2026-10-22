@@ -7,7 +7,7 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
@@ -65,4 +65,4 @@ theorem exists_fixed_recentered_insertion :
   apply hreq P _ hPk
   have h : δ ≤ δR P / c := hleP.trans (min_le_right _ _)
   exact (mul_comm c δ) ▸ (le_div_iff₀ hcpos).mp h
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

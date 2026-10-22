@@ -4,38 +4,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862KappaCert_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Selection_CX12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862TraceFamily_CX12
 
-/-!
-# CH12-O34 G1: the minimal-bad-ball argument of KL Lemma 86.2 inside one tower history
-
-`[FROZEN v4] CH12-O34` (lead ruling after external review R4, D-R4-5).  KL Lemma 86.2 (`hG2c`,
-κ-cert form of `[FROZEN v3] CH12-O28`) from ONE base+step contract `hBS` with common constants
-`ε θ C K τ₁ τ₂ κ Λ b T`: base (Sublemma 86.3 below the neck scale) and step (Sublemma 86.6: a ball
-above the neck scale all of whose children are good is good).  The bad set lives in the single
-tower history `N := sliceTowerHistory_CX2 s` (FINDING 2 of `[FROZEN] CH12-O28`), on the domain
-`u ≤ t₀`, `t₀ / 2 ≤ u - Λ r ^ 2`, `θ · neck t₀ ≤ r ≤ b √u`; there every window guard is
-automatic (`guardHalf_of_neck_fraction_O28` at `t₀`).  No minimum is assumed attained: the bad
-radii have the positive floor `θ · neck t₀`, and `exists_bad_without_smaller_predecessor_CX12`
-(proved, via the infimum `r_*` and a bad radius `< r_* / θ`) gives a bad ball all of whose
-children are good; base or step then makes it good.
--/
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Abstract minimal-bad-element induction (S1): if every element of the domain is good as soon
-as all domain elements that are not later and at most `θ` times smaller are good, and the domain
-has a positive radius floor, then every element of the domain is good. -/
 theorem minimal_bad_induction_O34 {ι : Type*} (time radius : ι → ℝ) (D G : ι → Prop)
     {ρ θ : ℝ} (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (htime : ∀ i, D i → 0 ≤ time i) (hfloor : ∀ i, D i → ρ ≤ radius i)
@@ -50,8 +33,6 @@ theorem minimal_bad_induction_O34 {ι : Type*} (time radius : ι → ℝ) (D G :
     (fun i hi => hfloor i hi.1)
   exact hGi (hstep i hDi fun j hj hr hrj hDj => by_contra fun hGj => hmin j hj hr hrj ⟨hDj, hGj⟩)
 
-/-- The minimal-bad-element induction over the balls `(v, y, r)` of one observed history
-(curried form of `minimal_bad_induction_O34`, key `v + Λ r ^ 2` handled by the caller). -/
 theorem minimal_bad_history_O34 (H : ObservedHistory.{u})
     (D G : ∀ v : Icc (0 : ℝ) H.horizon, (H.stageAt v).Carrier → ℝ → Prop) {ρ θ : ℝ}
     (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) (hfloor : ∀ v y r, D v y r → ρ ≤ r)
@@ -65,8 +46,6 @@ theorem minimal_bad_history_O34 (H : ObservedHistory.{u})
     (fun _ hi hIH => hstep _ _ _ hi fun w z r' hw hr' hrr hD' => hIH ⟨w, z, r'⟩ hw hr' hrr hD')
     ⟨v, y, r⟩ hD
 
-/-- Monotonicity of the "good ball" conclusion in its constants (later start, smaller traced
-radius and depth, larger curvature bound), via `traced_family_mono_CX12`. -/
 theorem good_mono_O34 {H : ObservedHistory.{u}} {U : Icc (0 : ℝ) H.horizon}
     {x : (H.stageAt U).Carrier} {r κ τ₁ τ₂ K κ' τ₁' τ₂' K' : ℝ} (hr : 0 < r)
     (hκ' : 0 < κ') (hκ : κ' ≤ κ) (hτ₁' : 0 < τ₁') (hτ₁ : τ₁' ≤ τ₁) (hτ₂' : 0 < τ₂')
@@ -98,11 +77,8 @@ theorem good_mono_O34 {H : ObservedHistory.{u}} {U : Icc (0 : ℝ) H.horizon}
     (mul_le_mul_of_nonneg_right hτ₂ hr2.le) (by positivity)
     (mul_le_mul_of_nonneg_right hKK (inv_nonneg.mpr hr2.le))
 
-/-- S0 + S4 of `hG2c_of_baseStep_O34`: the original slice ball, pushed to `N`, is good — by the
-base clause below the neck scale, by the induction `hind` above it — and the traced family is
-brought back to the slice (`tracedFamily_slice_of_tower_O28`). -/
 theorem hG2c_root_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) {ε θ C K τ₁ τ₂ κ Λ b T : ℝ} (hθ1 : θ ≤ 1 / 2)
     (hΛ : 0 < Λ) (hΛb : Λ * b ^ 2 ≤ 1 / 2) (hTs : T ≤ s.time)
     (hbase :
@@ -221,13 +197,8 @@ theorem hG2c_root_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact tracedFamily_slice_of_tower_O28 s ⟨(a' : ℝ), a'.2.1, le_trans ha'U (sliceTop_S8 s).2.2⟩
     ha'U ha' X' hfam'
 
-/-- **KL Lemma 86.2 (κ-cert form of `[FROZEN v3] CH12-O28`)** from the base+step contract `hBS`
-of `[FROZEN v4] CH12-O34` (common constants): minimal-bad-ball argument inside
-`sliceTowerHistory_CX2 s`.  Output constants: `ε C K τ₁ τ₂ κ b` of `hBS`, and
-`T_out := max (2 T) T_g` with `T_g` the recent-cutoff threshold of `guardHalf_of_neck_fraction_O28`
-for `(C, θ)` (i.e. `δ ≤ θ / C` after `T_g`). -/
 theorem hG2c_of_baseStep_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBS : ∃ ε θ C K τ₁ τ₂ κ Λ b T : ℝ, 0 < ε ∧ ε ≤ 1 / 2 ∧ 0 < θ ∧ θ ≤ 1 / 2 ∧ 1 ≤ C ∧ 0 < K ∧
       0 < τ₁ ∧ 0 < τ₂ ∧ 0 < κ ∧ τ₁ + τ₂ ≤ Λ ∧ 0 < b ∧ b ≤ 1 / (2 * (Λ + τ₁ + τ₂ + 1)) ∧ 0 < T ∧
       2 * Λ * Hp.parameters.neckRadius 0 ^ 2 ≤ T ∧
@@ -412,4 +383,4 @@ theorem hG2c_of_baseStep_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
             hr'b, hregv, hsecv, hvolv⟩)
   exact hG2c_root_O34 Hp s hθ2 hΛ hΛb hTs' hbase hind
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

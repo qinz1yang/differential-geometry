@@ -1,35 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LocalKappaP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageBallVolumeRatio
 
-/-!
-# P6 / M5 补：小尺度 κ 的 Bishop–Gromov 一步（O-CH11-P6B G4，后缀 `_P6B`）
-
-`hKappaLocal`（`LocalKappaSupply_P6B` 取 `nr` = neck radius）只给尺度 `≥ ℓ := nr/100` 的 κ，而 M8
-（`:213` / `:31` 的 `hnc`）要所有小尺度。P6A 建议的"极限端 Ric ≥ 0 + Bishop–Gromov"不能直接用：
-κ-noncollapsing 只对 **controlled** 球要求体积下界，小 controlled 球 `B(x, r)` 不保证大球 `B(x, ℓ)`
-也 controlled。于是分两种情形：
-
-* (i) `B(x, ℓ)` 也 controlled：`|Rm| ≤ ℓ⁻²` 于 `B_t(x, ℓ)`，树内 Bishop–Gromov
-  `exists_riemannianVolumeMeasure_ball_ge_of_rm_le` 给 `vol B(x, r) ≥ c κ r³`（`r ≤ ℓ`）——**本文件**；
-* (ii) `x` 的最大 controlled 半径 `< ℓ`：附近 `|Rm| > ℓ⁻² ≈ 10⁴ nr⁻²`，属 canonical 邻域区，需要
-  canonical 邻域自身的体积（witness 的 volume 字段 / astra tuple 的 reserve 分支）——**OPEN**。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **情形 (i)**：`x` 处尺度 `ℓ` 的球 controlled 且有 `κ ℓ³ ≤ vol B(x, ℓ)` ⇒ 对所有 `0 < r ≤ ℓ`，
-`c κ r³ ≤ vol B(x, r)`，`c > 0` 普适（不依赖 history、`κ`、`ℓ`）。 -/
 theorem volume_ge_small_scale_of_controlled_P6B :
     ∃ c : ℝ, 0 < c ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
       (x : (H.stageAt t).Carrier) {ℓ κ r : ℝ}, 0 ≤ κ →
@@ -60,13 +44,9 @@ theorem volume_ge_small_scale_of_controlled_P6B :
           ballVolume (H.stageMetric (H.activeStage t) t) x ℓ := by gcongr
     _ ≤ ballVolume (H.stageMetric (H.activeStage t) t) x r := hcmp
 
-/-- **window 形的小尺度推广（情形 (i)）**：window 形（尺度下界 `nr v/100`）在 `(v, x)` 处、
-若 `B_v(x, nr v/100)` controlled 且 `nr v/100 < r/100`，则所有 `0 < r'' ≤ nr v/100` 都有
-`c κ r''³ ≤ vol`（`c` 普适）。与 window 形的上段合起来：只要 `x` 的 controlled 半径够到 `nr v/100`，
-`x` 在 `(0, r/100)` 全尺度上 `min(κ, cκ)`-noncollapsed。 -/
 theorem localKappaWindow_small_scale_P6B :
     ∃ c : ℝ, 0 < c ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : GC.Interface.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ}, 0 ≤ κ →
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ}, 0 ≤ κ →
       LocalKappaWindowAt_P6B F nr A κ →
       ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -99,4 +79,4 @@ theorem localKappaWindow_small_scale_P6B :
     (nr v / 100) le_rfl hlt hctrl
   exact hsmall H v x hκ hctrl hℓ hr'' hr''le
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

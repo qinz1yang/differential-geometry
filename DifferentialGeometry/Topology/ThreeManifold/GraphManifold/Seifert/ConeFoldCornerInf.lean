@@ -1,21 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 
-/-!
-# The corner at the cusp `∞` of the `(p, ⊤, ⊤)` fold
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-`angleZeroInf` and `angleOneInf` are the arguments about `0` of the bridges `bridgeZero` (wall 0)
-and `bridgeOne` (wall 1), written with `halfArg` and `negHalfArg`: `bridgeZero` has positive and
-`bridgeOne` negative real part, so the first lies in `(-π/2, π/2)`, the second in `(π/2, 3π/2)`
-(`angleZeroInf_mem`, `angleOneInf_mem`), and both bridges are `(3/2 + G y) e^{i angle}`
-(`bridgeZero_polar`, `bridgeOne_polar`). Along every horizontal line both angles are strictly
-increasing (`exists_hasDerivAt_angleZeroInf`, `exists_hasDerivAt_angleOneInf`): the derivative is
-`2|b| B B'/(b w √P)` off the wall, where `B'/w` is the explicit derivative of the other virtual
-height divided by the wall function (`hasDerivAt_cuspZeroHeight_horizontal`,
-`hasDerivAt_coneHeight_horizontal`), and `± w'√P/(3 (3/2 + G y))` on the wall, where `w'` is the
-explicit derivative of the side function.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -401,4 +385,4 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

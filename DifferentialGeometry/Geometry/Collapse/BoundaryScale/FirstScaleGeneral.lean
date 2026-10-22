@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
-/-!
-# First volume scales on compact manifolds of any model (BSA03 kernel)
-
-`firstVolumeScale g p w` is the infimum of the positive radii `r` with `vol B(p,r) ≤ w r³`.
-Its definition makes sense for every model with corners, in particular on compact carriers with
-boundary. This file records the elementary facts used by the boundary-scale rows of chapter 14
-(blueprint 207B, BSA03–BSA06) WITHOUT a small-ball volume estimate at the center: the scale is
-nonnegative, bounded by every crossing radius, below it the volume is larger than the barrier,
-it is attained from below whenever it is positive, and it is antitone in the volume parameter.
-A zero scale is allowed; then the ball of that radius is empty.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,18 +15,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- The first volume scale is nonnegative. -/
 theorem firstVolumeScale_nonneg (g : SmoothRiemannianMetric I M) (p : M) (w : ℝ) :
     0 ≤ firstVolumeScale g p w :=
   Real.sInf_nonneg fun _ hr => hr.1.le
 
-/-- The first volume scale is at most every positive crossing radius. -/
 theorem firstVolumeScale_le_of_ballVolume_toReal_le (g : SmoothRiemannianMetric I M)
     (p : M) {w s : ℝ} (hs : 0 < s) (hvol : (ballVolume g p s).toReal ≤ w * s ^ 3) :
     firstVolumeScale g p w ≤ s :=
   csInf_le ⟨0, fun _ hr => hr.1.le⟩ ⟨hs, hvol⟩
 
-/-- Below the first volume scale the volume is strictly above the cubic barrier. -/
 theorem lt_ballVolume_toReal_of_lt_firstVolumeScale (g : SmoothRiemannianMetric I M)
     (p : M) {w r : ℝ} (hr : 0 < r) (hlt : r < firstVolumeScale g p w) :
     w * r ^ 3 < (ballVolume g p r).toReal := by
@@ -47,8 +32,6 @@ theorem lt_ballVolume_toReal_of_lt_firstVolumeScale (g : SmoothRiemannianMetric 
 
 variable [CompactSpace M]
 
-/-- A positive first volume scale is attained from below: the volume of its ball is at least the
-barrier. (Left continuity of the ball volume; no small-ball estimate is used.) -/
 theorem le_ballVolume_toReal_firstVolumeScale_of_pos (g : SmoothRiemannianMetric I M)
     (p : M) {w : ℝ} (hpos : 0 < firstVolumeScale g p w) :
     w * firstVolumeScale g p w ^ 3 ≤ (ballVolume g p (firstVolumeScale g p w)).toReal := by
@@ -61,7 +44,6 @@ theorem le_ballVolume_toReal_firstVolumeScale_of_pos (g : SmoothRiemannianMetric
     mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds hpos)] with r hrs hr
   exact (lt_ballVolume_toReal_of_lt_firstVolumeScale g p hr hrs).le
 
-/-- On a compact manifold every positive volume parameter has a crossing radius. -/
 theorem exists_ballVolume_toReal_le_cube (g : SmoothRiemannianMetric I M) (p : M) {w : ℝ}
     (hw : 0 < w) : ∃ s > 0, (ballVolume g p s).toReal ≤ w * s ^ 3 := by
   set C := (Integral.Measure.riemannianVolumeMeasure I M g univ).toReal
@@ -75,7 +57,6 @@ theorem exists_ballVolume_toReal_le_cube (g : SmoothRiemannianMetric I M) (p : M
   refine ⟨R, zero_lt_one.trans_le hR1, (ballVolume_toReal_le_total g p R).trans ?_⟩
   exact hCw.le.trans (mul_le_mul_of_nonneg_left (le_self_pow₀ hR1 (by norm_num)) hw.le)
 
-/-- The first volume scale is antitone in the volume parameter. -/
 theorem firstVolumeScale_anti_of_le (g : SmoothRiemannianMetric I M) (p : M) {w w' : ℝ}
     (hw : 0 < w) (hww' : w ≤ w') :
     firstVolumeScale g p w' ≤ firstVolumeScale g p w := by

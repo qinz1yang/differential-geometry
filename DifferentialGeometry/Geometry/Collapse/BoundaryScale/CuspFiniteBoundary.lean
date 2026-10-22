@@ -5,19 +5,12 @@ import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Bundle.Section
 
-/-!
-# Finite cusp curvature estimates extend to height zero
-
-The original cusp embedding has a continuous bundled derivative on its actual domain.
-Dense intrinsic interior and continuous tensor evaluation extend the interior inequality.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint Set TopologicalSpace
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold Set TopologicalSpace
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse

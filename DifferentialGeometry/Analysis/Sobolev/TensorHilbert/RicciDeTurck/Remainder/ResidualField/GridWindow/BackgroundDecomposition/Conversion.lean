@@ -19,7 +19,6 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -31,10 +30,10 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -806,7 +805,6 @@ lemma bgRCommCoeffField_eq_decomposition (g : SmoothRiemannianMetric I M) :
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [mul_comm]
 
-
 open DifferentialGeometry.Integral.DivergenceTheorem in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -815,13 +813,13 @@ private lemma sharpRaisedKoszulVec_ccTensor02Symm_eq_connectionDifference (P : S
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     (x : M) (u ζ : TangentSpace I x) :
     sharpRaisedKoszulVec (I := I) g₀ g₁ (ccTensor02Symm (I := I) g₀ P) x u ζ =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u ζ := by
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u ζ := by
   rw [sharpRaisedKoszulVec, metricSharp_def, LinearEquiv.symm_apply_eq]
   apply LinearMap.ext
   intro z
   rw [show (metricFlatMap (I := I) g₁ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u ζ)) z =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u ζ) z from rfl]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u ζ)) z =
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u ζ) z from rfl]
   rw [linearizedKoszulCovec_apply (I := I) g₀ (ccTensor02Symm (I := I) g₀ P) x u ζ z]
   rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm (I := I) g₀ g₁ P htie x u ζ z]
   with_unfolding_all
@@ -850,7 +848,7 @@ lemma koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (P : SmoothCcTens
         ![(tangentSpaceModelContinuousLinearEquiv (I := I) x) c,
           (tangentSpaceModelContinuousLinearEquiv (I := I) x) a,
           (tangentSpaceModelContinuousLinearEquiv (I := I) x) b] =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) c := by
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) c := by
   rw [koszulCovecCc_unitModel (I := I) (M := M) g₀ P x a b c]
   rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm (I := I) g₀ g₁ P htie x a b c]
   rfl
@@ -1025,7 +1023,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
     exact congrArg (fun z : TangentSpace I x => (z : E))
       (orthoFrame_expansion_at_center (I := I) (M := M) g₀ x w)
   have hTslot2 : ∀ a b w : TangentSpace I x,
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a w) b =
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a w) b =
         ∑ e : Fin (Module.finrank ℝ E),
           g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x) *
             unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
@@ -1042,7 +1040,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
       (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
       (b : E) (a : E)
   have hTslot0 : ∀ a b w : TangentSpace I x,
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) w =
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) w =
         ∑ e : Fin (Module.finrank ℝ E),
           g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x) *
             unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
@@ -1062,7 +1060,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E), (p : E),
@@ -1085,7 +1083,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
@@ -1108,7 +1106,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E), (v0 : E),
@@ -1131,7 +1129,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
@@ -1150,46 +1148,46 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons] at h12
     exact congrArg₂ (· * ·) h12 rfl
-  have hT1 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)) v1 =
+  have hT1 : g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)) v1 =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E), (p : E),
               ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-    exact hTslot2 p v1 (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
-  have hT2 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1) =
+    exact hTslot2 p v1 (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+  have hT2 : g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1) =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
               (p : E), (v1 : E)] := by
-    rw [g₁.symm x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
-    exact hTslot0 p v1 (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
-  have hT3 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)) v1 =
+    rw [g₁.symm x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
+    exact hTslot0 p v1 (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+  have hT3 : g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)) v1 =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E), (v0 : E),
               ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-    exact hTslot2 v0 v1 (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
-  have hT4 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1) =
+    exact hTslot2 v0 v1 (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+  have hT4 : g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1) =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
               (v0 : E), (v1 : E)] := by
-    rw [g₁.symm x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
-    exact hTslot0 v0 v1 (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+    rw [g₁.symm x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
+    exact hTslot0 v0 v1 (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
   rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) (M := M) g₀ 4
     (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
       koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)

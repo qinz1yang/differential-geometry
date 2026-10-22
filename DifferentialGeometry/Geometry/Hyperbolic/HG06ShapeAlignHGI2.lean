@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationStability
 
-/-!
-# HG06 in the ch12 D-R3-19 minimal-binder form (S-HG-INTAKE-2, suffix `_HGI2`)
-
-ch12 D-R3-19 keeps the donor's single pair `∃ ξ n` as the minimal binder:
-`ξ = 1 / (n + 1)`, `η⁻¹ < ξ⁻¹`, and for every competitor `H'` (second universe `v`) with at least
-as many ends, every `isMetricApproximationOnBall … ξ⁻¹ (n + 1) ξ` is `η`-close (in `sSup` of the
-distance on the ball of radius `η⁻¹`) to a distance isometry `e : H.Carrier ≃ᵢ H'.Carrier`.
-
-Here the full shape is written out explicitly, three ways:
-
-* `hg06_truncation_form_HGI2`: with `Tr.count ≤ Tr'.count` (donor `TruncationStability.lean:25–42`);
-* `hg06_endCount_form_HGI2`: with `endCount H.Carrier ≤ endCount H'.Carrier` and **no** truncation
-  (donor `Stability.lean:230`, applied to `H.metric`);
-* `hg06_count_le_iff_endCount_le_HGI2`: the two hypotheses agree once truncations are given
-  (`TruncationEnds.endCount_eq_count`).
-
-So the ends-count hypothesis of D-R3-19 needs HG03 only if it is stated in terms of `Tr.count`.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -37,8 +18,6 @@ private theorem curvature_identity_HGI2 (H : FiniteVolumeHyperbolicModel)
     Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
       H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
 
-/-- the ends-count hypothesis in terms of truncations: `Tr.count ≤ Tr'.count` is the same as
-`endCount H.Carrier ≤ endCount H'.Carrier` -/
 theorem hg06_count_le_iff_endCount_le_HGI2 {H : FiniteVolumeHyperbolicModel.{u}}
     {H' : FiniteVolumeHyperbolicModel.{v}} (Tr : HyperbolicTruncation H)
     (Tr' : HyperbolicTruncation H') :
@@ -49,7 +28,6 @@ theorem hg06_count_le_iff_endCount_le_HGI2 {H : FiniteVolumeHyperbolicModel.{u}}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- HG06, truncation form (D-R3-19 shape with `Tr.count ≤ Tr'.count`) -/
 theorem hg06_truncation_form_HGI2
     (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) {η : ℝ} (hη : 0 < η) :
     letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier
@@ -72,7 +50,6 @@ theorem hg06_truncation_form_HGI2
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- HG06, ends-count form (D-R3-19 shape with `endCount ≤ endCount`, no truncation / HG03) -/
 theorem hg06_endCount_form_HGI2
     (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) {η : ℝ} (hη : 0 < η) :
     letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier

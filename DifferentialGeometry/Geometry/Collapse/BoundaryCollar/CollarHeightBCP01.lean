@@ -2,32 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometr
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 
-/-!
-# Row BCP01: the smooth original collar height (binding)
-
-* `CuspEmbedding.abs_hessian_height_le`: from the order-one metric-error estimate Z-H of lane
-  FT-C (`CuspEmbedding.abs_hessian_height_add_le`: `Hess_g ζ(de a, de b) = −½ e^{-z} g_T(a₁, b₁)
-  + O(2δ)`), `|Hess_g ζ(de a, de b)| ≤ (1/2 + 2δ) |a|_H |b|_H` on the whole collar.
-* `CuspEmbedding.bcp01` (row BCP01, analytic clauses (a), (b) and the inner collar (c), ONE `η`):
-  for `0 ≤ δ ≤ 1/1000`, `K ≥ 1` and `0 < ε ≤ 1/1000` there are smooth `η` and `F` on `W` such
-  that on the band `2 ≤ z ≤ 98`
-  - (BCP01.a, `g`-norms) `|η − ζ| < ε`, `|d(η − ζ)(u)| ≤ ε(1 − δ)^{-1}|u|_g`,
-    `|Hess_g(η − ζ)(u, w)| ≤ ε(1 − δ)^{-1}|u|_g|w|_g`;
-  - (BCP01.b) `|dη(u)| ≤ (1 + 1/200)|u|_g`, some `u` with `(199/200)|u|_g ≤ dη(u)`,
-    `|Hess_g η(u, w)| ≤ (3/2)|u|_g|w|_g`, `.99 < ∂_z η < 1.01`;
-  and (BCP01.c, row E6 of lane B-5b with this `η`) `F = η` on `2 ≤ z ≤ 95`,
-  `{F ≤ 90} = e{z ≤ 2 ∨ (z ≤ 98 ∧ η ≤ 90)}` is a compact manifold with boundary `X ∪ {F = 90}`,
-  diffeomorphic to `T² × [a, 90]` as a pair (`T² × {a}` onto `X`, `F` the second coordinate).
-* `NearlyCuspidalBoundary.bcp01_analytic`: (a) and (b) in the `i`-th collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,7 +18,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- The horizontal part of the model metric is bounded by the model metric. -/
 theorem cusp_abs_exp_torus_inner_le (H : HyperbolicCusp) (p : CuspHalfSpace)
     (a b : TangentSpace halfCollarModel p) :
     |Real.exp (-(p.2.val 0)) * H.torusMetric.inner p.1 a.1 b.1| ≤
@@ -71,8 +51,6 @@ theorem cusp_abs_exp_torus_inner_le (H : HyperbolicCusp) (p : CuspHalfSpace)
     _ ≤ _ := mul_le_mul (Real.sqrt_le_sqrt ha) (Real.sqrt_le_sqrt hb) (Real.sqrt_nonneg _)
         (Real.sqrt_nonneg _)
 
-/-- **The collar height has bounded Hessian** (from Z-H, lane FT-C): on the whole collar,
-`|Hess_g ζ(de a, de b)| ≤ (1/2 + 2δ) |a|_H |b|_H` for `0 ≤ δ ≤ 1/4`, `K ≥ 1`. -/
 theorem CuspEmbedding.abs_hessian_height_le (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (a b : TangentSpace halfCollarModel p) :
@@ -100,7 +78,6 @@ theorem CuspEmbedding.abs_hessian_height_le (e : CuspEmbedding W g K δ X) (hK :
     constructor <;> nlinarith
   exact key _ hZ
 
-/-- **Row BCP01** (analytic clauses (a), (b) and the inner collar (c), with ONE `η`). -/
 theorem CuspEmbedding.bcp01 (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ (η F : W.Carrier → ℝ) (a : ℝ) (har : a < 90), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
@@ -138,7 +115,7 @@ theorem CuspEmbedding.bcp01 (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K) (hδ0 
         (∀ y : {x : W.Carrier // F x ≤ 90}, (𝓡∂ 3).IsBoundaryPoint y ↔
           (y.1 ∈ X ∨ F y.1 = 90)) ∧
         haveI : Fact (a < 90) := ⟨har⟩
-        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc a 90)
+        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc a 90)
             {x : W.Carrier // F x ≤ 90} ∞,
           (∀ p, F (D p).1 = p.2.1) ∧ ∀ p, (D p).1 ∈ X ↔ p.2.1 = a := by
   obtain ⟨η, F, a, har, hη, hF, hZ, hmid, hchar, hprod⟩ :=
@@ -152,7 +129,6 @@ theorem CuspEmbedding.bcp01 (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K) (hδ0 
     h2' (e.abs_hessian_height_le hK hδ0 (by linarith) hp)
   exact ⟨h0, ha1, ha2, hb1, hb2, hH, hb3⟩
 
-/-- BCP01 (a), (b) in the `i`-th collar of a nearly cuspidal boundary. -/
 theorem NearlyCuspidalBoundary.bcp01_analytic (B : NearlyCuspidalBoundary W g K δ)
     (i : Fin B.count) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε)
     (hε1 : ε ≤ 1 / 1000) :

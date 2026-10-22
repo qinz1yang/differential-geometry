@@ -3,36 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryTrans
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryMetricTpwSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryTransportTopSG
 
-/-!
-# 完整 TPW packet（G4，S-A14-SURGERY）：手术时刻左侧的 transport + hmetric
-
-`exists_tpw_Top_WA`（O-W-ASSEMBLY 的 Top 拷贝，原件 S-A14-SURGERY G4 `exists_tpw_SG`）：
-对 `M : PrescribedCuspMeridianTop_CPQ cores` 与 `M.exterior.start < τ₀`（τ₀ 可以是
-event 时刻）：tight window（`Fs = activeStage s`，`s < τ₀`；`Ls = activeStage τ₀`）、
-`D = backwardSurvivorDomain Fs Ls` 上的紧支撑 isotopy `Φ`，以及 **对任意紧 `KD ⊆ D`、`ε > 0`**
-的 `η`：∀ `s ∈ [a, b]`、`s < τ₀`、`|s - τ₀| < η`，`K₀ := ι_s '' interior KD` 上
-
-1. `K₀` 开；2. `P_{s→τ₀}` 在 `K₀` 上 `ContMDiffOn`；
-3. `MapsTo P (K₀ ∩ region s) (region τ₀)`；4. `P ∘ M.transported s = M.transported τ₀`；
-5. `∀ p ∈ ι_s '' KD, ∀ w, g_{τ₀}(dP w, dP w) ≤ e^ε g_s(w, w)`。
-
-`K₀` 不藏进 `∃`，由消费者以 `KD` 取（`ι_s '' KD ⊇ K₀`）。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology GC.Endpoint
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Tpw
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- **完整 TPW packet（左侧，手术时刻）。** -/
 theorem exists_tpw_Top_WA (cores : PersistentHyperbolicCores F K)
     (M : PrescribedCuspMeridianTop_CPQ cores) {τ₀ : ℝ} (hτ₀ : M.exterior.start < τ₀) :
     ∃ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
@@ -138,4 +121,4 @@ theorem exists_tpw_Top_WA (cores : PersistentHyperbolicCores F K)
 
 end Tpw
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

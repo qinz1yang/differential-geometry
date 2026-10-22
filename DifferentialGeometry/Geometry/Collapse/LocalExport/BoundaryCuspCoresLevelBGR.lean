@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesChai
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingLevelOCX
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingOCX
 
-/-!
-# BD0 on the enhanced chain with E4c AND the level identity (S-BCG-ROWS2 G30)
-
-O-CROSS delivers E4c in the exact `hE` form of the BD0 skeleton, in a variant that also exports the
-level identity of the SAME product (`bcg06_labelled_product_embedding_level_on_chain_OCX`: the
-concrete charted structure of the core, the labelled product `D`, `IsSmoothEmbedding (val ∘ D)` and
-`G_i (D p) = a + (40 - a) p₂` for BCG6-K's level `G_i` with `C_i = {G_i ≤ 40}`). The level identity
-is the input of the port half-collar `Φ(T² × [0, 1/2)) = {G_i < (a + 40)/2}` (lane S-COLLAR). This
-module re-runs the BD0 skeleton with that extra conjunct carried through the piece and product:
-
-* `cuspPieceLevel_of_same_product_BGR`, `cuspCoresDataLevel_of_same_product_BGR`: as in
-  `BoundaryCuspPiecesChainBGR`, with the level identity `G_i ∘ map ∘ product` affine in the unit
-  coordinate;
-* **`cuspCoresDataLevel_BGR`**: E4c delivered — from E4b's premises alone;
-* **`bcg06_product_embedding_frozen_BGR`**: the frozen v3.1 E4c from the same exit.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,14 +37,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **One cusp piece from the same product, with the level identity** (E4c with the level identity
-of `D` for the component `i` as the hypothesis `hE`): as `cuspPiece_of_same_product_BGR`, and the
-level `G_i` of BCG6-K is affine along the product, `G_i (map (prod p)) = a + (40 - a) p₂`. -/
 theorem cuspPieceLevel_of_same_product_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -112,13 +91,6 @@ theorem cuspPieceLevel_of_same_product_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd 
   · exact range_end_of_product_BGR D _ hcompSub (fun p => by rw [h0 p, iccEnd_false_val_BGR])
   · exact range_end_of_product_BGR D _ hfrontSub (fun p => by rw [h1 p, iccEnd_true_val_BGR])
 
-/-- **BD0 skeleton, all components, with the level identity** (E4c with level as the hypothesis
-`hE`): as `cuspCoresData_of_same_product_BGR`, and the level `G_i` is affine along the product.
-Pieces and products of the SAME
-cores, the end identifications, pairwise disjointness, and `CuspCores` for every port collar `Et`
-compatible with the product (`external_end`, `collar_owned`, `collar_closure_off`): `ports`,
-`disjoint`, `cuspFn / near` (with `internal_eq`, `near_eq`) and the six model-face fields are
-proved. -/
 theorem cuspCoresDataLevel_of_same_product_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -200,7 +172,6 @@ theorem cuspCoresDataLevel_of_same_product_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 :
     rw [← hend0 i, ← ht]
     exact ⟨t, hext i t⟩
 
-/-- **BD0 with E4c (level variant) delivered**: the premises of E4b only. -/
 theorem cuspCoresDataLevel_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -225,8 +196,6 @@ theorem cuspCoresDataLevel_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
   C.cuspCoresDataLevel_of_same_product_BGR hrd hrd4 hrdc hprem hθ
     (C.bcg06_labelled_product_embedding_level_on_chain_OCX hrd hrd4 hrdc hprem hθ)
 
-/-- **The frozen E4c** (`bcg06_product_embedding_on_chain`) from the same exit (the level conjunct
-is dropped). -/
 theorem bcg06_product_embedding_frozen_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

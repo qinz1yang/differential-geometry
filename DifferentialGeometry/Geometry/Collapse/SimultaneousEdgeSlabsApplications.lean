@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
 
-/-!
-# Consumer: the side boundary of every actual edge slab is a regular level of `(f, F/ρ)`
-
-From `eventually_simultaneous_local_cover_with_regular_edge_slabs`: on ONE tail and scale, at every
-strong-edge centre `p ∈ Je` the actual coordinate `f` and the ONE smoothing `F` satisfy: at every
-point `x` with `d(x, p) < 100Δρ(p)`, `|f x| < 4Δ` and `F x / ρ x = 4Δ` (the side boundary of the
-actual slab `{|f| < 4Δ, F/ρ ≤ 4Δ}`), the pair `(f, F/ρ)` has surjective differential (the
-source half of LFR28.4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -39,7 +29,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer: regular side boundary of the actual edge slabs.** See the module docstring. -/
 theorem eventually_edge_slab_side_boundary_regular
     (hdim : Module.finrank ℝ E = 3) {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

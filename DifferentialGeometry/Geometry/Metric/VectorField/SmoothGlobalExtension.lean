@@ -4,7 +4,6 @@ import Mathlib.Geometry.Manifold.BumpFunction
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
@@ -17,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
-
 
 theorem exists_contMDiff_vectorField_eq (q : M) (v : TangentSpace I q) :
     ∃ V : (x : M) → TangentSpace I x,

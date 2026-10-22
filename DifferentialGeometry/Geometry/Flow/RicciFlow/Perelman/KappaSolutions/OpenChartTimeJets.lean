@@ -1,14 +1,13 @@
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricTimeJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
 import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
-
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -17,7 +16,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
-
 
 theorem scalar_time_towers_eq {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
     (f g : ℕ → ℝ → ℝ)
@@ -28,13 +26,11 @@ theorem scalar_time_towers_eq {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
     (fun q t ht => ((hf q t ht).derivWithin (hJ t ht)).symm)
     (fun q t ht => ((hg q t ht).derivWithin (hJ t ht)).symm) hzero
 
-
 section Charts
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 theorem chartBasisVecFiber_restrictOpen (U : TopologicalSpace.Opens M) (p x : U)
     (hx : (x : M) ∈ (chartAt H (p : M)).source) (i : Fin (Module.finrank ℝ E)) :
@@ -77,7 +73,6 @@ theorem extChartAt_opens_target_subset (U : TopologicalSpace.Opens M) (p : U) :
   rw [← hxy]
   exact (extChartAt I (p : M)).map_source hzM
 
-
 theorem chartGramOnE_restrictOpen_on_target (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [T2Space U] (p : U) {y : E}
     (hy : y ∈ (extChartAt I p).target) (i j : Fin (Module.finrank ℝ E)) :
@@ -103,7 +98,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance openTimeC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem ambient_time_jet_chart_eq_local
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
@@ -194,4 +188,4 @@ theorem ambient_time_jet_chart_eq_local_on_closedWindow
   exact heq
 
 end Time
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

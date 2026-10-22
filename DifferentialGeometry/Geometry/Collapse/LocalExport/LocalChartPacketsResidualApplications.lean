@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidual
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 
-/-!
-# Consumers of the two TCP01 chart fields (`LocalChartPacketsR`)
-
-Blueprint 207B, TCP01 (`lem:fibration-first-comparison-list`, B:5250) with `R_i = ρ(p_i)` and
-`D_i = B(p_i, 10R_i)`:
-* `LocalChartPacketsR.dist_lt_of_norm_coord_le`: "Every original point `|η_i| ≤ 8` lies in `D_i`"
-  — at every circle centre `j`, a point of the chart domain `B(j, 200ρ(j))` with `|η_j| ≤ 8` lies in
-  the physical ball `B(j, 10ρ(j))`;
-* `LocalChartPacketsR.zero_ratio_of_meets`: "the meeting zero support has `s₀ ≥ T₀/20`" — if the
-  zero-model ball `B(c, r_c)` meets `B(p, 10ρ(p))` (and `T ≥ 20`, `Λ ≤ 1/20`), then
-  `T/20 ≤ r_c/ρ(p)` (the meeting point puts `p` in LC62's closed ball `d(c, p) ≤ 10 r_c`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,26 +26,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of the zero kind, as a local instance. -/
 local instance instMetricN_CH13CLOSE2
     (L : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (L.N a) :=
   L.instMetricN a
 
-/-- The model charts of the zero kind, as a local instance. -/
 local instance instChartedN_CH13CLOSE2
     (L : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (L.N a) :=
   L.instChartedN a
 
-/-- The cone metrics of the zero kind, as a local instance. -/
 local instance instMetricC_CH13CLOSE2
     (L : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (L.C a) :=
   L.instMetricC a
 
-/-- **TCP01, circle clause.** At every circle centre `j`, every point `x` of the chart domain
-`B(j, 200ρ(j))` with `|η_j(x)| ≤ 8` lies in `D_j = B(j, 10ρ(j))`. -/
 theorem dist_lt_of_norm_coord_le
     (L : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ L.circle.centres) {x : X} (hx : dist x j < 200 * ρ j)
@@ -72,9 +54,6 @@ theorem dist_lt_of_norm_coord_le
   have h := (inv_mul_lt_iff₀ (hρ j)).mp h10
   linarith
 
-/-- **TCP01, zero clause.** If the zero-model ball `B(c, r_c)` meets `B(p, 10ρ(p))`, `T ≥ 20` and
-`Λ ≤ 1/20`, then `T/20 ≤ r_c/ρ(p)` (LC62's local comparison at `p`, which the meeting point puts in
-the closed ball `d(c, p) ≤ 10 r_c`). -/
 theorem zero_ratio_of_meets
     (L : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hT : 20 ≤ T) (hΛ : Λ ≤ 1 / 20) {c : X} (hc : c ∈ L.zero.centres) {p : X}

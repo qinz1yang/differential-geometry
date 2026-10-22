@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem comparisonAngle_lower_of_perturbed_equal_arms
     {R D a b c : ℝ} (hR : 0 < R) (hRD : 10 * D < R)

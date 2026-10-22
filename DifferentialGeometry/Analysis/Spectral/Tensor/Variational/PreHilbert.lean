@@ -18,11 +18,10 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.ContinuousOn
+
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -231,7 +230,6 @@ instance : Module ℝ (SmoothCcTensorH1 g r s) :=
 
 end SmoothCcTensorH1
 
-
 noncomputable instance instPreInnerProductSpaceCore
     {g : SmoothRiemannianMetric I M} {r s : ℕ} :
     PreInnerProductSpace.Core ℝ (SmoothCcTensorH1 g r s) where
@@ -259,18 +257,15 @@ noncomputable instance instPreInnerProductSpaceCore
     exact tensorH1Inner_smul_left (I := I) (M := M) g r s
       c S.toCcTensor T.toCcTensor
 
-
 noncomputable instance instSeminormedAddCommGroup
     {g : SmoothRiemannianMetric I M} {r s : ℕ} :
     SeminormedAddCommGroup (SmoothCcTensorH1 g r s) :=
   InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
 
-
 noncomputable instance instInnerProductSpace
     {g : SmoothRiemannianMetric I M} {r s : ℕ} :
     InnerProductSpace ℝ (SmoothCcTensorH1 g r s) :=
   InnerProductSpace.ofCore _
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -279,7 +274,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     (S T : SmoothCcTensorH1 g r s) :
     ⟪S, T⟫_ℝ =
       tensorH1Inner (I := I) (M := M) g r s S.toCcTensor T.toCcTensor := rfl
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

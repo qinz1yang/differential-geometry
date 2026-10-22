@@ -16,7 +16,7 @@ noncomputable section
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -57,8 +57,7 @@ private theorem nonempty_incomingBackwardNeck_record_of_selected_restrictions
   exact ⟨IncomingBackwardNeck.oriented _
     (B.rotatedDatum (rotation (e.symm j)) (hmark (e.symm j)) (side (e.symm j)))⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -68,13 +67,12 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
 
 private theorem exists_selected_neck_of_event_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
@@ -236,7 +234,6 @@ private theorem exists_uniform_selected_neck_retained_append_backward
   exact hmain q0 hq0 H.toHistory s Qstage (E.toRetainedCoreEvent hOld).toMetricCutCapEvent hinit hsa
     parameters records hfixed hlower hdelta haccuracy hmargin horder hderiv hfinal hpinch hpinchFinal
     hcap center precision order d w Jbig hJbig hzero hmark η m O0 hη hm hlarge
-
 
 theorem exists_horn_cutoff_record_at_scale_of_prepared_history :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
@@ -445,7 +442,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history :
     hprotected, hretained, hscale, hsource, hNrecord, hTube,
     ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows⟩, hvol, hcapNew⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -454,7 +451,7 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingSlab a s) :
@@ -619,7 +616,7 @@ theorem exists_horn_cutoff_record_at_scale_of_initialIdentification
     hcap center precision order datum w (fun j b => ((records j).static b).window)
     (fun j b => ((records j).static b).window_smooth) hzero hmark P hε Q hQscale hQnominal hQlarge
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -630,7 +627,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
@@ -791,7 +788,6 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_above_scale_of_core_radi
   exact hmake q0 hq0 p₀ hpD hpm hpε H initial htime ρold hInv s G L hsing stepParameters hinit
     hderiv hfinal P hε Q hbase hnominal hQlarge.le
 
-
 theorem exists_horn_cutoff_with_uniform_volume_decrease_of_core_radius_lower_bound
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
@@ -913,7 +909,7 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_of_core_radius_lower_bou
     hmake q0 hq0 Λmax coreFloor hΛmax hcoreFloor 0
   exact ⟨Q, v, hQ, hv, hQmin, hvQ, hmake⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -922,10 +918,10 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
@@ -1126,6 +1122,6 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_of_canonical_neighborhoo
   · rw [hpρ]
     exact (hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρold
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

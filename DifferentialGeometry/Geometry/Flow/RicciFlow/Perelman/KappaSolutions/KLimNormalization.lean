@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -179,6 +179,6 @@ theorem KLim.curvatureNormalizedFlow (hK : KLim kappa F)
   exact KLim.curvatureRescaledFlow F hK t0 Q hQ ht0 x0
     (by simpa only [hvalue] using hQ.ne')
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

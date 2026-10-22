@@ -3,28 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Time
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocityTower
 
-/-!
-# Integrable metric velocity
-
-A smooth family `k s` (`s ≥ s₀`) of Riemannian metrics on a fixed manifold with velocity
-`V s = ∂ₛ k s` whose intrinsic derivative norms `|∇_{k s}^q V s|_{k s}` are bounded by rates
-`a q s` with antiderivatives `α q` bounded above by `L q` (review 17, §5.3 step 3 and §5.4):
-
-* `metric_exp_bounds_of_integrable_velocity`: `k s` and `k s'` are equivalent with factor
-  `exp (α 0 s - α 0 s')`;
-* `exists_metric_limit_of_integrable_velocity` (compact manifold, background `h`): a uniform lower
-  bound, background bounds on every `∇_h^q (k s)`, the difference bounds
-  `|∇_h^q (k s - k s')|_h ≤ C Σ_{j ≤ N} (α j s - α j s')`, and a smooth limit metric `kInf` with
-  the tail rate `C Σ_{j ≤ N} (L j - α j s)`;
-* `exists_metric_limit_of_exp_decay_velocity`: the same for exponential rates, with an exponential
-  rate of convergence.
-
-The background derivatives of the velocity are controlled by the tower of
-`IntegrableVelocityTower.lean`, the time derivative commutes with the background covariant
-derivative (`hasDerivAt_metricCovDeriv_of_velocity`), and the limit is extracted with
-`exists_metric_subsequence_tendsto_on_compact`.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVol
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 
-/-!
-# Hausdorff dimension of a closed Riemannian manifold
-
-For a smooth metric `g` on a compact connected manifold modelled on `E`, the distance of `g`
-(`inducedMetricSpace g`) has Hausdorff dimension at most `finrank ℝ E`. The proof is lane A3's
-exact identity `normalizedHausdorffMeasure (finrank ℝ E) = riemannianVolumeMeasure g`
-(`normalizedHausdorffMeasure_eq_riemannianVolumeMeasure`) and finiteness of the Riemannian
-volume of a compact manifold: the Hausdorff measure of dimension `finrank ℝ E` of the whole
-space is finite, hence the dimension bound. This is the dimension input of AC55 for the
-Riemannian bindings of LC66, LC76 and LC77.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- A compact connected smooth Riemannian manifold, with the distance of its metric, has
-Hausdorff dimension at most the dimension of its model space. -/
 theorem dimH_univ_le_finrank_inducedMetricSpace {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M]
     [CompactSpace M] (g : SmoothRiemannianMetric I M) :

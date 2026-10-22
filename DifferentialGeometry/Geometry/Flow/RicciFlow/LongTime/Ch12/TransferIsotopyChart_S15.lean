@@ -4,15 +4,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 import DifferentialGeometry.Geometry.Exponential.Trivialization
 import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 
-/-!
-# CH12-S15, H1 group D (charts): coordinate expression of the transfer isotopy
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 noncomputable section
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -32,15 +28,12 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-/-- `Ξ_c (y, w) = exp_y (e_c⁻¹ (y, w))`, the exponential map in the trivialization at `c`. -/
 def chartExp_S15 (c : M) (z : M × E) : M :=
   expMapIntrinsic g hEnorm z.1 ((trivializationAt E (TangentSpace I) c).symmL ℝ z.1 z.2)
 
-/-- coordinate expression `ψ_c (x, w) = ext_c (Ξ_c (ext_c⁻¹ x, w))`. -/
 def chartPsi_S15 (c : M) (z : E × E) : E :=
   extChartAt I c (chartExp_S15 g hEnorm c ((extChartAt I c).symm z.1, z.2))
 
-/-- the open set where `ψ_c` is smooth: `x` in the chart and the output in the chart. -/
 def chartDom_S15 (c : M) : Set (E × E) :=
   {z | z.1 ∈ (extChartAt I c).target ∧
     chartExp_S15 g hEnorm c ((extChartAt I c).symm z.1, z.2) ∈ (extChartAt I c).source}
@@ -54,7 +47,6 @@ theorem chartExp_zero_S15 (c : M) (y : M) :
     chartExp_S15 g hEnorm c (y, 0) = y := by
   simp only [chartExp_S15, map_zero]
   exact expMapIntrinsic_zero g hEnorm y
-
 
 theorem baseSet_eq_source_S15 (c : M) :
     (trivializationAt E (TangentSpace I) c).baseSet = (extChartAt I c).source := by
@@ -115,15 +107,11 @@ theorem chartDom_zero_S15 (c : M) {x : E} (hx : x ∈ (extChartAt I c).target) :
   rw [chartExp_zero_S15]
   exact (extChartAt I c).map_target hx
 
-
-/-- a vector field `X` as a map `M → TM`. -/
 def secBundle_S15 (X : ∀ y : M, TangentSpace I y) : M → TangentBundle I M := fun y => ⟨y, X y⟩
 
-/-- the vector field `X` in the trivialization at `c`, read in the chart at `c`. -/
 def coordSec_S15 (c : M) (X : ∀ y : M, TangentSpace I y) : E → E := fun x =>
   ((trivializationAt E (TangentSpace I) c) (secBundle_S15 X ((extChartAt I c).symm x))).2
 
-/-- the isotopy `y ↦ exp_y (μ • X y)`. -/
 def scaledExp_S15 (X : ∀ y : M, TangentSpace I y) (μ : ℝ) : M → M :=
   fun y => expMapIntrinsic g hEnorm y (μ • X y)
 
@@ -161,7 +149,6 @@ theorem scaledExp_ext_S15 (c : M) (X : ∀ y : M, TangentSpace I y) (μ : ℝ) {
       chartPsi_S15 g hEnorm c (x, μ • coordSec_S15 c X x) := by
   rw [scaledExp_coord_S15 g hEnorm c X μ hx]; rfl
 
-
 theorem contMDiff_scaledExp_fam_S15 (X : ∀ y : M, TangentSpace I y)
     (hX : ContMDiff I I.tangent ∞ (secBundle_S15 X)) (μ : ℝ) :
     ContMDiff I I ∞ (scaledExp_S15 g hEnorm X μ) :=
@@ -181,7 +168,6 @@ theorem fderiv_injective_of_close_S15 {L : E →L[ℝ] E}
   have : ‖v‖ ≤ 0 := by linarith
   exact norm_le_zero_iff.mp this
 
-/-- **immersion from the coordinate estimate.** -/
 theorem scaledExp_immersion_S15 (c : M) (X : ∀ y : M, TangentSpace I y)
     (hX : ContMDiff I I.tangent ∞ (secBundle_S15 X)) (μ : ℝ) {x : E}
     (hx : x ∈ (extChartAt I c).target) {L : E →L[ℝ] E}
@@ -224,11 +210,8 @@ theorem scaledExp_immersion_S15 (c : M) (X : ∀ y : M, TangentSpace I y)
     exact (fderiv_injective_of_close_S15 hLb).comp hinj1
   exact Function.Injective.of_comp hinj2
 
-
 end Complete
 
-/-- A fixed finite compact atlas: finitely many chart balls `closedBall x_i r_i` inside the chart
-targets.  It is chosen before `Φ` and before `ε`. -/
 structure CkAtlas_S15 (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] where
   n : ℕ
@@ -237,13 +220,11 @@ structure CkAtlas_S15 (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpa
   closedBall_sub : ∀ i, closedBall (extChartAt I (ctr i) (ctr i)) (rad i) ⊆
     (extChartAt I (ctr i)).target
 
-/-- the open chart ball `U_i` of the atlas -/
 def CkAtlas_S15.U {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     (A : CkAtlas_S15 I M) (i : Fin A.n) : Set M :=
   (extChartAt I (A.ctr i)).source ∩
     extChartAt I (A.ctr i) ⁻¹' ball (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i)
 
-/-- the union of the chart balls -/
 def CkAtlas_S15.cover {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] (A : CkAtlas_S15 I M) : Set M := ⋃ i, A.U i
 
@@ -262,14 +243,10 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-/-- **`C^k`-smallness of the vector field `X` with respect to the fixed atlas `A`**: the `g`-length
-of `X` and the first `k` derivatives of its coordinate expression in the trivialization at each
-chart centre are `< ε` on the chart balls. -/
 def CkSmall_S15 (A : CkAtlas_S15 I M) (X : ∀ y : M, TangentSpace I y) (k : ℕ) (ε : ℝ) : Prop :=
   ∀ i, ∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i),
     tanLen_S15 g (secBundle_S15 X ((extChartAt I (A.ctr i)).symm x)) < ε ∧
     ∀ j ≤ k, ‖iteratedFDeriv ℝ j (coordSec_S15 (A.ctr i) X) x‖ < ε
-
 
 theorem edist_scaledExp_le_S15 (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (p : M) :
     Manifold.riemannianEDist I p (scaledExp_S15 g hEnorm X μ p) ≤
@@ -283,7 +260,6 @@ theorem edist_scaledExp_le_S15 (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (p :
   refine h.trans (le_of_eq ?_)
   rw [← h2]; rfl
 
-/-- Lebesgue number lemma for the Riemannian distance (no metric-space topology needed). -/
 theorem lebesgue_riemannian_S15 [RegularSpace M] {ι : Type*} {D : Set M} (hD : IsCompact D)
     {U : ι → Set M} (hU : ∀ i, IsOpen (U i)) (hDU : D ⊆ ⋃ i, U i) :
     ∃ δ : ℝ≥0∞, 0 < δ ∧ ∀ p ∈ D, ∀ q : M, Manifold.riemannianEDist I p q < δ →
@@ -318,9 +294,6 @@ theorem exists_pos_forall_le_fin_S15 (n : ℕ) (e : Fin n → ℝ) (he : ∀ i, 
   obtain ⟨ρ, hρ, h⟩ := exists_pos_le_finset_S15 (Finset.univ : Finset (Fin n)) e he
   exact ⟨ρ, hρ, fun i => h i (Finset.mem_univ i)⟩
 
-/-- **H1-D (i)+(ii).**  For a fixed atlas `A` and compact `D ⊆ A.cover` there is `ε > 0` such that for
-every smooth vector field `X` that is `C¹`-`ε`-small (w.r.t. `A`), every `exp(μ X)`, `|μ| ≤ 2`, is an
-immersion on `A.cover` and injective on `D`. -/
 theorem transfer_family_good_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompact D)
     (hDA : D ⊆ A.cover) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ X : (∀ y : M, TangentSpace I y),
@@ -447,4 +420,4 @@ theorem transfer_family_good_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompa
     exact hpq'
 
 end Complete2
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

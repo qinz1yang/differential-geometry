@@ -2,21 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3Defect_S91
 
 set_option autoImplicit false
 
-/-!
-# CH12-S98 / G1: R3 square-root lemma for the order-0 defect jet
-
-`sqrt_normSq0S_defect0_le_S98`: if `|p(w,w) + 2 r Ric_p(w,w)| ≤ c h(w,w)` for all `w` (`p = S.base.metric r`),
-then `√|defectJet 0|_h ≤ 3 c` (dimension 3; polarisation in an `h`-orthonormal basis).
--/
-
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
-open Manifold GC.LongTime
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -66,4 +59,4 @@ theorem sqrt_normSq0S_defect0_le_S98 {D : RealTimeInterval} (S : SolutionOn (I :
     rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rwa [h9] at key
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

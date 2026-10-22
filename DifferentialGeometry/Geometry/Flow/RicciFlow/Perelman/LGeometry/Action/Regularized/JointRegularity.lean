@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -161,10 +161,6 @@ private theorem contDiffOn_lRegularizedLagrangian_family_two
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The regularized action of a jointly `C⁸` family is jointly `C²` in its
-parameter and upper integration endpoint on any open connected regular clock
-window. The integral is oriented, so the statement also includes endpoints below
-`a` and the diagonal endpoint `a` itself. -/
 theorem contDiffOn_lRegularizedAction_joint
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T a : Real) {alpha : P × Real → M} {V : Set P} {K : Set Real}
@@ -239,4 +235,4 @@ theorem contDiffOn_lRegularizedAction_joint
       (f := fun r : Real ↦ lRegularizedLagrangian S T (fun s ↦ alpha (p.1, s)) r)
       (a := (0 : Real)) (b := 1) (p.2 - a) a).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

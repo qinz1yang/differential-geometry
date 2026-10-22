@@ -16,7 +16,7 @@ open CuspCrossSections (endStabilizer)
 open Horospherical (Horizontal)
 open HorosphereProjection (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
@@ -60,7 +60,7 @@ private theorem exists_hyperbolicTruncation_of_horoball_cylinders
       4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
-    (F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Torus (S ξ) ∞)
+    (F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Topology.Torus (S ξ) ∞)
     (a : D.centers → PO 3 1)
     (ha : ∀ ξ, (HyperbolicBoundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul
       (a ξ) ξ.val = MobiusBoundary.ptInfty)
@@ -152,7 +152,7 @@ theorem exists_hyperbolicTruncation_of_translation_lattices
           (MulAut.conj (a ξ)).toMonoidHom = TranslationLattices.latticeGroup (Λ ξ))
     (R : D.centers → ℝ) (hR : ∀ ξ, 0 < R ξ) :
     ∃ b : ∀ ξ, Module.Basis (Fin 2) ℤ (Λ ξ),
-      ∃ F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Torus (S ξ) ∞,
+      ∃ F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Topology.Torus (S ξ) ∞,
         ∃ hK : IsCompact (e ''
             Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) R),
           ∃ A : Topology.SmoothBoundaryAtlas (𝓡 3) 3 (e ''

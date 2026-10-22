@@ -6,7 +6,7 @@ noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E F G H H' H'' M N P : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -60,4 +60,4 @@ theorem ModelAtlas.localPullMetric [FiniteDimensional ℝ E] [T2Space M]
   intro x v w
   exact (localPullMetric_inner h f hf x v w).symm
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

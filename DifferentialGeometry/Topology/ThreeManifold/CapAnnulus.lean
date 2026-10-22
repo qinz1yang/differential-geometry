@@ -93,7 +93,6 @@ private theorem quarter_norm (z : S2) : ‖(1 / 4 : ℝ) • z.val‖ < 1 := by
   rw [norm_smul, Real.norm_eq_abs, norm_eq_of_mem_sphere, mul_one]
   norm_num
 
-
 theorem capAnnulusMap_inner (b : T.Boundary) (z : S2) :
     C.capAnnulusMap b (z, ⟨1 / 4, by norm_num⟩) =
       ((C.capBallChart b).toBallChart.boundaryMap (if b.2 then z else -z)).val := by

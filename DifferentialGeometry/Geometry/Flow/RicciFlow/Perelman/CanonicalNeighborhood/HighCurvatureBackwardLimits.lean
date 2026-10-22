@@ -9,10 +9,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -100,7 +100,6 @@ private theorem exists_highCurvatureFlowSequence_local_pullbacks
       ((X.term (P.subseq (i + N))).S.base.metric s) (hmetric i s) m y
     exact he.trans_le ((hN (i + N) (by omega)).1.2 m s hsi _)
 
-
 theorem exists_highCurvatureFlowSequence_compatible_local_backward_flows
     {T theta : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
@@ -171,4 +170,4 @@ theorem exists_highCurvatureFlowSequence_compatible_local_backward_flows
       N hsource (fun n i s y v w _ _ => hmetric n i s y v w)
   exact ⟨N, F, hF, hsource, hmetric, rho, hrho, g, hg0, hgsol, hconv, hoverlap⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

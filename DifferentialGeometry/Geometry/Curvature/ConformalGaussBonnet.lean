@@ -2,13 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
 import DifferentialGeometry.Geometry.Curvature.ConformalPlane
 import DifferentialGeometry.Geometry.Curvature.ConformalCircle
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set MeasureTheory InnerProductSpace Bundle Manifold
@@ -17,8 +10,6 @@ open scoped Topology ContDiff Manifold
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
-
-
 
 theorem gaussBonnet_conformalDisk {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) :
     (∫ z in Metric.closedBall (0 : ℂ) 1,

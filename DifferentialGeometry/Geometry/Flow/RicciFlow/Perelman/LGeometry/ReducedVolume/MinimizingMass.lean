@@ -12,9 +12,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
 noncomputable section
 open Set Manifold Bundle MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
@@ -74,7 +74,6 @@ theorem lintegral_lReducedJacobian_eq_on_nonconjugate_family [SigmaCompactSpace 
     hΨeq (hAsource hZ), ← ENNReal.ofReal_mul (lExpDensity_pos_of_nonconj S T x Z τ hdomZ hnc).le]
   exact congrArg ENNReal.ofReal (lRedJac_mul_src_of_nonconj S T x Z τ hdomZ hnc)
 
-
 theorem lintegral_redDensity_image_lExp_le_one_at_minimizing_time_of_bdd [SigmaCompactSpace M]
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M) {τ : ℝ}
     {U A : Set E} (hU : IsOpen U)
@@ -102,7 +101,7 @@ theorem lintegral_redDensity_image_lExp_le_one_at_minimizing_time_of_bdd [SigmaC
     _ ≤ ∫⁻ Z, ENNReal.ofReal (lSourceGaussian S T x Z) ∂modelHaar (E := E) := setLIntegral_le_lintegral _ _
     _ = 1 := lSourceGaussian_mass S T x
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 end
 
 noncomputable section
@@ -112,7 +111,7 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -152,9 +151,6 @@ theorem exists_lExpPartial_on_open_minimizing_family_of_bdd
     exact (lMinVec_unique_lt_of_bdd S hS T x (hmin Z hZ) hτσ hWτ heq.symm (hcost Z hZ)).symm
   exact Geometry.Riemannian.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on
     hlocal hU hinj
-
-
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -209,8 +205,6 @@ theorem lintegral_redDensity_image_lExp_anti_on_minimizing_family_of_bdd [SigmaC
   exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
     (hmono ⟨hτ₁, hτ.trans_lt hτ₂σ⟩ ⟨hτ₁.trans_le hτ, hτ₂σ⟩ hτ)
     (lSourceDensity_pos S T x).le)
-
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -357,7 +351,6 @@ theorem measure_mul_exp_le_redDensity_image_of_minimizing_action_bound
   exact hmass.trans (lintegral_redDensity_image_lExp_anti_on_minimizing_family
     S hS T x hτ₁ hτ hτ₂σ hRm hU hmin hA hAU)
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_open_low_action_minimizing_patch
@@ -396,7 +389,6 @@ theorem exists_open_low_action_minimizing_patch
   let _ : (riemannianVolumeMeasure I M (S.base.metric (T - τ))).IsOpenPosMeasure :=
     riemannianVolumeMeasure_isOpenPosMeasure _
   exact ⟨V, hV, hZV, hVU, (fun _ hZ => hZ.2), hVo, hVo.measure_pos _ ⟨_, ⟨Z₀, hZV, rfl⟩⟩⟩
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -481,7 +473,7 @@ theorem lintegral_redDensity_image_lExp_le_one_on_minimizing_family_of_bdd
   exact lintegral_lReducedJacobian_le_one_on_minimizing_family_of_bdd S hS T x htau hlt hA
     (fun Z hZ => hmin Z (hAU hZ)) (fun Z hZ => hbdd Z (hAU hZ))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -492,7 +484,7 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -554,7 +546,7 @@ theorem exists_low_action_lExp_patch_at_regular_pole [CompactSpace M]
   rw [Real.sqrt_sq hbpos.le]
   exact hbact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -563,7 +555,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -600,16 +592,16 @@ theorem lintegral_redDensity_image_lExp_anti_of_scalar_lower
     have ht2 : t ^ 2 ≤ σ := (Real.le_sqrt ht.1.le hσ.le).mp ht.2.le
     exact hscalar (T - t ^ 2) ⟨by linarith only [ht2], sub_le_self _ (sq_nonneg t)⟩ z
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 open Set Filter Bundle MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
@@ -723,15 +715,15 @@ theorem lintegral_redDensity_le_one_of_compact_action_sublevel
   exact lintegral_redDensity_image_lExp_le_one_at_minimizing_time_of_bdd S hS T x hV
     (fun Z hZ => hZ.1) (fun Z hZ => hZ.2.2.1) hinj (fun Z _ => hbdd _) hV.measurableSet Subset.rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 end
 
 noncomputable section
 open Set Filter Bundle MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
@@ -816,5 +808,5 @@ theorem lintegral_redDensity_image_lExp_le_volume_add_gaussian_tail
   rw [← lintegral_inter_add_sdiff (J σ) A hsmall]
   exact add_le_add (hlowmono.trans hlowbound) hhigh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 end

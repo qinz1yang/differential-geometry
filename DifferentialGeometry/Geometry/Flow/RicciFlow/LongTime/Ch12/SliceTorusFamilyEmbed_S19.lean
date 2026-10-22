@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
@@ -44,4 +44,4 @@ theorem exists_openEmbChart_S19 (U : Opens M) (hU : Nonempty U) (f : M → N)
     ext y
     simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

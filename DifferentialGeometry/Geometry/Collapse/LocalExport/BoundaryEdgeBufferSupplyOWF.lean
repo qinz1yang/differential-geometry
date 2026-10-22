@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
-/-!
-# O-WF G6a: the edge buffer and the original zero disk on `W°` (supply level)
-
-`LocalPacketsOnB.edgeB_buffer_OWF` and `LocalPacketsOnBF.edgeB_smoothDisk_OWF` read on the stored
-family of a boundary supply `S` (carrier `W°` with the completed metric `ĝ`, proper by Hopf–Rinow),
-in the supply's notation: `η_j = S.edgeEta_BIF j`, `t = S.edgeHeightRaw`,
-`H₀ = S.edgeH0_OWF = Δψ(t/Δ)`, the original source
-`Y_j = S.edgeSource_OWF j = {q ∈ B(j, 100Δρ_j) : |η_j| < 5Δ, t < 5Δ}`.
-
-* `isProper_interior_OWF`: `(W°, d_ĝ)` is proper.
-* `edge_buffer_OWF` (EDP03 on `W°`) and `edge_zeroDisk_OWF` (the original zero disk).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +39,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- `(W°, d_ĝ)` is a proper metric space (Hopf–Rinow for the complete `ĝ`). -/
 theorem isProper_interior_OWF :
     letI := inducedMetricSpace S.completion.metric
     ProperSpace (W.pieceInterior ⊤) := by
@@ -62,11 +48,9 @@ theorem isProper_interior_OWF :
     ((riemannianMetricComplete_iff_completeSpace
       (inducedMetricSpace_hmetric S.completion.metric)).mpr S.completion.complete)
 
-/-- EDP03's original height `H₀ = Δψ(t/Δ)` of the revised edge family on `W°`. -/
 def edgeH0_OWF : W.pieceInterior ⊤ → ℝ :=
   edgeRowHeight Δ S.edgeSmoothing_BAUGD (fun x => S.rho x.val)
 
-/-- The original edge source `Y_j = {q ∈ B(j, 100Δρ_j) : |η_j| < 5Δ, t < 5Δ}` on `W°`. -/
 def edgeSource_OWF (j : S.EdgeIdx_BAUGD) : Set (W.pieceInterior ⊤) :=
   letI := inducedMetricSpace S.completion.metric
   {q | dist q j.1 < 100 * Δ * S.rho j.1 ∧ |S.edgeEta_BIF j.1 q| < 5 * Δ ∧
@@ -85,7 +69,6 @@ theorem mem_edgeB_centres_OWF (j : S.EdgeIdx_BAUGD) :
      j.1 ∈ S.family.edgeB.centres) :=
   (Set.Finite.mem_toFinset _).mp j.2
 
-/-- The original edge source is open. -/
 theorem isOpen_edgeSource_OWF (j : S.EdgeIdx_BAUGD) : IsOpen (S.edgeSource_OWF j) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -100,10 +83,6 @@ theorem isOpen_edgeSource_OWF (j : S.EdgeIdx_BAUGD) : IsOpen (S.edgeSource_OWF j
   rw [he]
   exact h
 
-/-- **EDP03 on `W°`** (see the module docstring): the enclosure `Y_j ⊆ B(j, 8Δρ_j)`, smoothness
-of `η_j` and `H₀` on `Y_j`, the unit vector of `ρ_j⁻²ĝ` with `dη_j > .99`, and the compact
-buffer `Q_j ⊆ Y_j` with `{|η_j| < 4.2Δ, t < 4.2Δ}` in its interior. Register premises:
-`μ, τ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`, `σc ≤ 10⁻³`, `b · 1000Δ ≤ 1`, `1 ≤ Δ`. -/
 theorem edge_buffer_OWF (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1)
     (j : S.EdgeIdx_BAUGD) :
@@ -145,8 +124,6 @@ theorem edge_buffer_OWF (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤
     rw [← S.edgeEta_eq_coord_BAUGP2 j q]
     exact hq.2.1
 
-/-- **The original zero disk on `W°`**: `{q ∈ B(j, 100Δρ_j) : η_j = 0, H₀ ≤ 4Δ}` is the range of
-a smooth embedding of `ClosedCell 2`, boundary circle onto `{H₀ = 4Δ}`. -/
 theorem edge_zeroDisk_OWF (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) :
     ∃ φ : ClosedCell 2 → W.pieceInterior ⊤, IsSmoothEmbedding (𝓡∂ 2) (𝓡 3) ∞ φ ∧
       range φ = (letI := inducedMetricSpace S.completion.metric

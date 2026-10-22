@@ -45,7 +45,6 @@ private theorem mapCPConvergenceOn_comp_clm' {U D : Set E} (hU : IsOpen U) (hDU 
           nlinarith
   exact hbound
 
-/-- `C²` convergence on `D` gives uniform convergence of the second jets on `D`. -/
 theorem tendstoUniformlyOn_jet2_of_mapCPConvergenceOn {U D : Set E} (hU : IsOpen U)
     (hDU : D ⊆ U) {f : ℕ → E → F} {f₀ : E → F} (hf : ∀ i, ContDiffOn ℝ 2 (f i) U)
     (hf₀ : ContDiffOn ℝ 2 f₀ U) (hconv : MapCPConvergenceOn D 2 f f₀) :
@@ -100,8 +99,6 @@ section Coercive
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A continuous positive-definite family of bilinear forms on a compact set is uniformly
-coercive. -/
 theorem exists_uniform_coercive_of_continuousOn {L : Set E} (hL : IsCompact L)
     {c₀ : E → E →L[ℝ] E →L[ℝ] ℝ} (hcont : ContinuousOn c₀ L)
     (hpos : ∀ y ∈ L, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) :
@@ -159,8 +156,6 @@ private theorem contDiff_repr_apply (i : Fin (Module.finrank ℝ E)) :
   (LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := E) (F' := ℝ)
     ((chartModelBasis E).coord i)).contDiff
 
-/-- `jetRm04`, as a function of the jet and the four vectors jointly, is continuous at every
-jet with invertible Gram matrix. -/
 private theorem continuousAt_jetRm04_uncurry
     {P₀ : MatJet E (Module.finrank ℝ E) × E × E × E × E}
     (hP₀ : (Matrix.of P₀.1.1).det ≠ 0) :
@@ -220,8 +215,6 @@ private theorem continuousOn_coefficientRm04_limit (hU : IsOpen U) (hLU : L ⊆ 
     (continuousAt_jetRm04_uncurry (det_coefficientGram_ne_zero' (hpos q.1 (hLU hq.1))))
     (hG q hq)
 
-/-- Item 1: `C²` convergence of the metric coefficients gives uniform convergence of the second
-jets of their Gram matrices. -/
 theorem tendstoUniformlyOn_jet2_coefficientGram (hU : IsOpen U) (hLU : L ⊆ U)
     (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hconv : MapCPConvergenceOn L 2 c c₀) :
@@ -231,7 +224,6 @@ theorem tendstoUniformlyOn_jet2_coefficientGram (hU : IsOpen U) (hLU : L ⊆ U)
     (fun k => contDiffOn_coefficientGram (hc k)) (contDiffOn_coefficientGram hc₀)
     (mapCPConvergenceOn_comp_clm' hU hLU hc hc₀ (coefficientGramCLM E) hconv)
 
-/-- Item 2: a uniform coercivity constant for the limit and, eventually, for the sequence. -/
 theorem exists_eventually_coercive (hL : IsCompact L) (hLU : L ⊆ U)
     (hc₀ : ContDiffOn ℝ 2 c₀ U) (hconv : MapCPConvergenceOn L 2 c c₀)
     (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) :
@@ -256,7 +248,6 @@ theorem exists_eventually_coercive (hL : IsCompact L) (hLU : L ⊆ U)
       _ ≤ m / 2 * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right hd.le (sq_nonneg ‖v‖)
   linarith [hmb y hy v, neg_abs_le (c k y v v - c₀ y v v)]
 
-/-- Item 3: uniform convergence of the `(0,4)` curvature coefficients on `L` times unit balls. -/
 theorem tendstoUniformlyOn_coefficientRm04 (hU : IsOpen U) (hL : IsCompact L) (hLU : L ⊆ U)
     (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hconv : MapCPConvergenceOn L 2 c c₀) (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) :
@@ -330,8 +321,6 @@ private theorem lower_transfer {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (
     coefficientRm04_change_of_basis hb hsymm hco, mul_left_comm]
   exact mul_le_mul_of_nonneg_left h (sq_nonneg _)
 
-/-- Item 4: an almost-nonnegative lower bound for the curvature of the approximating metrics,
-uniform on `L`, when the limit curvature is nonnegative. -/
 theorem eventually_coefficientRm04_lower (hU : IsOpen U) (hL : IsCompact L) (hLU : L ⊆ U)
     (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hsymm : ∀ k, ∀ y ∈ U, ∀ v w : E, c k y v w = c k y w v)
@@ -409,7 +398,6 @@ theorem eventually_coefficientRm04_lower (hU : IsOpen U) (hL : IsCompact L) (hLU
         (by rw [zero_smul, add_zero, hVdef, smul_inv_smul₀ hnv]) ?_
       rw [hWdef, smul_inv_smul₀ hnw, hw'def, add_sub_cancel]
 
-/-- Item 5: a uniform upper bound for the curvature of the approximating metrics on `L`. -/
 theorem exists_eventually_abs_coefficientRm04_le (hU : IsOpen U) (hL : IsCompact L)
     (hLU : L ⊆ U) (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) (hconv : MapCPConvergenceOn L 2 c c₀) :

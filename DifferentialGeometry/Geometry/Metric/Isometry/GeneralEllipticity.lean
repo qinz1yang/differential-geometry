@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Isometry.TransitionSubconvergence
 
-/-!
-# LFR13 with arbitrary ellipticity
-
-Both metrics are scaled to normalize only their lower bound. The condition number remains
-in the first derivative bound, and a finite envelope propagates it through the accepted
-connection recurrence. Constants precede all metrics, maps and domains; bounded images
-then give native finite-order subconvergence on every compact overlap.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -9,18 +9,13 @@ open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
--- Cached local instances for the neck buffer, its binary intersections and the
--- model space: the statements below mention these types many times, and each
--- occurrence otherwise re-runs the (expensive) generic instance search.  The
--- priority is raised above the default so that these cached instances are
--- selected before the generic (search-intensive) ones.
 local instance (priority := high) instNeckBufferManifold (δ : ℝ) :
     IsManifold NeckCylinderModel ∞ (neckBuffer δ) :=
   inferInstance
@@ -38,7 +33,6 @@ local instance (priority := high) instNeckBufferManifoldTwo (δ : ℝ) :
 local instance (priority := high) instNeckBufferManifoldThree (δ : ℝ) :
     IsManifold NeckCylinderModel 3 (neckBuffer δ) :=
   inferInstance
-
 
 local instance (priority := high) instNeckBufferInfT2 (δ₁ δ₂ : ℝ) :
     T2Space ↥(neckBuffer δ₁ ⊓ neckBuffer δ₂ : TopologicalSpace.Opens NeckCylinder) :=
@@ -132,7 +126,7 @@ private theorem cylinder_reset_bounds_on_subinterval
     (hbT : -T ≤ b - 2 * h)
     (hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → MetricCPConvergenceOn K 2
       (fun i => (S n (rho i)).base.metric b)
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen
         (neckBuffer (δ n))) (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))) :
     ∀ n,
       (∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ᶠ i in atTop,
@@ -199,7 +193,7 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(N : ℝ) * h) 0,
           metricDerivNormSupOn K p ((S n (rho i)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ n)))
             (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
   have hNeckManifold : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
@@ -230,7 +224,7 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
     ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a 0,
         metricDerivNormSupOn K p ((base n (rho i)).metric t)
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
             (neckBuffer (δ n)))
           (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η
   let Curv := fun (rho : ℕ → ℕ) (a : ℝ) =>
@@ -252,10 +246,10 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
       have hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → @MetricCPConvergenceOn _ _ _ hModelFinite hModelComplete _ _
           NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferT2 n) (hBufferManifold n) K 2
           (fun i => (base n i).metric 0)
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen
             (neckBuffer (δ n))) (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) := by
         intro n K hK
-        simpa only [PDE.RicciFlow.shrinkingCylinderMetric_zero,
+        simpa only [DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero,
           ← roundCylinderMetric_eq_geometry] using hterminal n K hK 2
       have hr := hreset id strictMono_id 0 le_rfl (by linarith) hc
       refine ⟨id, strictMono_id, ?_, ?_, ?_⟩
@@ -264,7 +258,7 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
         refine ⟨j, fun i hi t ht => ?_⟩
         have ht0 : t = 0 := by simpa using ht
         subst t
-        simpa only [PDE.RicciFlow.shrinkingCylinderMetric_zero,
+        simpa only [DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero,
           ← roundCylinderMetric_eq_geometry, id_eq] using hj i hi
       · intro n K hK p
         obtain ⟨B, hB, hbound⟩ := (hr n).2 K hK
@@ -289,7 +283,7 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
       have hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → @MetricCPConvergenceOn _ _ _ hModelFinite hModelComplete _ _
           NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferT2 n) (hBufferManifold n) K 2
           (fun i => (base n (rho i)).metric (-(k : ℝ) * h))
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) (-(k : ℝ) * h)).restrictOpen
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) (-(k : ℝ) * h)).restrictOpen
             (neckBuffer (δ n))) (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) := by
         intro n K hK η hη
         obtain ⟨j, hj⟩ := hconv n K hK 2 η hη
@@ -404,7 +398,7 @@ private theorem exists_subsequence_cylinder_convergence_on_subinterval_of_aligne
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-L) 0,
           metricDerivNormSupOn K p ((S n (rho i)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ n)))
             (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
   obtain ⟨C', hCC', N, hNpos, hNL, hNT, _⟩ := exists_nat_mul_step_bounds_of_lt C hL hLT
@@ -461,7 +455,7 @@ theorem exists_subsequence_converges_to_shrinkingCylinder_on_subinterval_of_scal
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-L) 0,
           metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ n)))
             (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
   let S' := fun n i => S n (i - N n)
@@ -491,4 +485,4 @@ theorem exists_subsequence_converges_to_shrinkingCylinder_on_subinterval_of_scal
     hδ hδlim S' (fun n i => hS n (i - N n)) hL hLT hslab hreg hterminal'
     hcompat C q Q hq hQpos hQ hderiv' hPhi hpinch'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

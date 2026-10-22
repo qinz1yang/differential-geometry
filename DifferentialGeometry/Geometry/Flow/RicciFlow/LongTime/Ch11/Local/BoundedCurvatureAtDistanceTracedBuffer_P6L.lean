@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedPositive
 
-/-!
-# L6-A spine：traced buffer `CB:55` / `TP:33` 的局部化（`_P6L`，TP:97_P6L 的 buffer 供给）
-
-原 `ST/BoundedCurvatureAtDistanceChainBuffers.lean:55`
-`RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball` 与
-`ST/BoundedCurvatureAtDistanceTracedPositive.lean:33`
-`RetainedCoreHistory.traced_buffer_of_chain_traces`。
-`htrace`（链形，由 SL:73_P6L 供给）在局部化后带链球成员前提
-`(∀ k ≤ N, ∀ z ∈ B_T(p k, δ k), z ∈ U) →`（插在 `0 < δ k` 后；与 O-CH11-P6A3 G2 SL:73_P6L 结论、
-P6C2 `_P6Lm` 同位）。CB:55 只用单球链 `B_T(x, (R + ε/2)/√Q)`，成员由 `hU : B_{Q·L}(x, Rad) ⊆ U` 与
-`R + ε ≤ Rad` 给（新桥 `ClosedSlab.ball_subset_of_scaled_dist_lt_P6L`）。TP:33_P6L 的 buffer 结论因此限于
-`R + ε ≤ Rad`；TP:97_P6L 对 `R + ε` 超过失败半径的情形用 `hfailure` 反证（buffer 前提蕴含失败球上统一界）。
-私有 `CB:45` 复制为 `_P6L`。证明体照抄；结论除半径限制外逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,9 +9,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -39,9 +24,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- 成员关系桥（rev1a C2.1/C2.3，通用中心版）：`d_{Q·L}(x, c) < d`、`d + √Q·r ≤ Rad`，且
-`B_{Q·L}(x, Rad)` 的点都在 `U` ⇒ 端点度量球 `B_s(c, r) ⊆ U`（`terminalRegularRegion = univ`）。
-（同 P6C2 TSL:170_P6L 的私有桥，公开给 TP:33/97_P6L 用。） -/
 theorem OrientedThreeStage.ClosedSlab.ball_subset_of_scaled_dist_lt_P6L {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x c : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -88,11 +70,6 @@ private theorem sqrt_mul_exp_mul_div_eq_P6L {M Q θ K a : ℝ} (hM : 0 ≤ M) (h
   rw [h1, h2]
   field_simp
 
-
-/-- **`_P6L`**：原 `RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball`（`CB:55`）。
-改动：`htrace` 在 `0 < δ k` 后加链球成员前提（区域 `U`，与 P6C2 `_P6Lm` 同位）；加先验半径 `Rad`、
-`hRad : R + ε ≤ Rad` 与 `hU : B_{Q·L}(x, Rad) ⊆ U`（唯一的链 = 单球 `B_T(x, (R + ε/2)/√Q)`，
-由 `ClosedSlab.ball_subset_of_scaled_dist_lt_P6L` 给成员）。证明体照抄；结论逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_P6L
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -197,10 +174,6 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_P6L
   refine ⟨first, hfirst, fun y hy => hS y.val ?_⟩
   exact (A.mem_scaled_endpoint_closedBall_iff Q hQpos x y R).mp hy
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.traced_buffer_of_chain_traces`（`TP:33`）。改动：区域
-`U : ∀ i, Set (last stage).Carrier`、先验半径 `Rad` 与 `hU : ∀ i, B_{Q·L}(x i, Rad) ⊆ U i`（放 `hQ` 后）；
-`htrace` 加链球成员前提；结论 buffer 限于 `R + ε ≤ Rad`（rev1 9.3/9.5：只在已控球内生产 trace）。
-证明体照抄（调 `CB:55_P6L`）。 -/
 theorem RetainedCoreHistory.traced_buffer_of_chain_traces_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -271,12 +244,4 @@ theorem RetainedCoreHistory.traced_buffer_of_chain_traces_P6L
   exact RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_P6L (H i) (A i)
     (x i) (hQ i) (U i) (htrace i) hR hε hRad (hU i) hBi hθ₁ hθθ hCθ hTi hDi
 
-/-- consumer：原 `TP:33`（无成员前提的 `htrace`、buffer 对所有 `R ε`）由 `_P6L` 版取 `U = univ`、
-`Rad = R + ε` 推出。 -/
-example : type_of% @RetainedCoreHistory.traced_buffer_of_chain_traces.{u} := by
-  intro H time A x hQ Kc lam θ Ctime Phi hθ D hD htime htrace R ε B hR hε hB
-  exact RetainedCoreHistory.traced_buffer_of_chain_traces_P6L H time A x hQ (fun _ => univ) (R + ε)
-    (fun _ _ _ => trivial) hθ D hD htime
-    (fun i N p δ M τ h0 hδ _ => htrace i N p δ M τ h0 hδ) R ε B hR hε le_rfl hB
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

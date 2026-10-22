@@ -9,19 +9,11 @@ set_option autoImplicit false
 
 open Set Topology DifferentialGeometry.Topology DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 open Classical in
-/-- **P3, topological form.**  `K` a closed combinatorial 3-manifold triangulating `X` by
-`h : K.space ≃ₜ X`; `L ⊆ K` a combinatorial 2-manifold complex whose space is the image of
-`h ⁻¹' Y` (`Y` = union of the bicollared tori).  `W ⊆ X` closed with `W \ Y ⊆ interior W`
-(`hfront`), `Y ∩ W ⊆ closure (W \ Y)` and `Y ∩ W ⊆ closure Wᶜ` (these follow from
-`hside : σ p ∈ W ↔ 0 ≤ p.2`, see `sideHyps_of_bicollar_LTP3`).
-Conclusion: the image `R` of `h ⁻¹' W` is the space of a finite combinatorial 3-manifold
-with boundary exactly the image of `h ⁻¹' (Y ∩ W)`, orientable if `K` is, and every
-component of `L` meeting `R` is a boundary component. -/
 theorem exists_cut_manifold_of_side_LTP3 {X : Type*} [TopologicalSpace X]
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]
     (h : K.space ≃ₜ X) (hK : IsCombinatorialManifold 3 K) (hL : IsCombinatorialManifold 2 L)
@@ -90,9 +82,6 @@ theorem exists_cut_manifold_of_side_LTP3 {X : Type*} [TopologicalSpace X]
     exact (exists_boundary_component_of_oneSided_LTP3 hKw hL hLK hB
       (hRW ▸ hWK) (hRW ▸ hopen) (hRW ▸ hdense') (hRW ▸ hone') hx.2 hx.1).2
 
-/-- The side hypotheses of `exists_cut_manifold_of_side_LTP3` follow from the bicollar
-conditions of LT-P1 (`σ` with source `{-1 < s < 1}`, `hside`, `hfront`), with
-`Y = range (fun x => σ (x, 0))`. -/
 theorem sideHyps_of_bicollar_LTP3 {X : Type*} [TopologicalSpace X] {ι : Type*}
     {T : Type*} [TopologicalSpace T] [TopologicalSpace ι]
     (σ : OpenPartialHomeomorph ((ι × T) × ℝ) X) (hσ : σ.source = {p | -1 < p.2 ∧ p.2 < 1})
@@ -120,4 +109,4 @@ theorem sideHyps_of_bicollar_LTP3 {X : Type*} [TopologicalSpace X] {ι : Type*}
     filter_upwards [Ioo_mem_nhdsLT (show (-1 : ℝ) < 0 by norm_num)] with s hs
     exact fun hw => absurd ((hside _ (hsrc x s hs.1 (by linarith [hs.2]))).mp hw) (not_le.mpr hs.2)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

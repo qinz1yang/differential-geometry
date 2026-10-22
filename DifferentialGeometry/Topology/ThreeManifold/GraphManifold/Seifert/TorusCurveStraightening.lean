@@ -2,35 +2,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCu
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonHeight
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusAxesChart
 
-/-!
-# Torus curves: straightening the first circle
-
-Chapter 6, packet K08, lane MC4 of the `TorusMappingClassLinear` programme, stage (i) and the
-assembly of stages (i)–(iii) (review 12, §4.1, §4.2, §4.6).
-
-Stage (i) (`exists_isotopic_height_one_of_push`): for `φ` with matrix `1`, choose a regular
-height `s` (MC2, `exists_isRegularHeight`); its level set is finite (`IsRegularHeight.finite`).
-By strong induction on the crossing count, while `φ (α)` meets `α_s` the push of MC2
-(`exists_isotopic_ncard_lt`) gives an isotopic map, still with matrix `1` by isotopy invariance
-of the matrix and regular at `s`, with strictly fewer crossings; once the level set is empty,
-stage (ii) applies (`exists_isotopic_height_one_of_forall_ne_of_push`). The hypothesis `hann` is
-the annulus vertical-cut push of MC2 (one empty bigon of `φ (α)` against a vertical circle,
-removed by a push supported in the cut annulus), still to be delivered by that lane.
-
-Assembly (`isotopic_refl_of_torusMatrix_eq_one_of_push`): stage (i) gives `φ (α) ⊆ α`, the
-normal form of MC1 the identity near `α`, stage (iii) (`exists_isotopic_eqOn_nhds_axes_of_push`,
-hypothesis `hrel`: the relative push of `φ (β)` against a vertical circle, supported away from
-`α`) the identity near `α ∪ β`, and the disc chart of MC3 the isotopy to the identity.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -90,4 +69,4 @@ theorem isotopic_refl_of_torusMatrix_eq_one_of_push
     exists_isotopic_eqOn_nhds_axes_of_push hrel ψ₂ hm₂ hU hαU hψ₂U
   exact h₁.trans (h₂.trans (h₃.trans (isotopic_refl_of_eqOn_nhds_axes ψ₃ hV hαβV hψ₃V)))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

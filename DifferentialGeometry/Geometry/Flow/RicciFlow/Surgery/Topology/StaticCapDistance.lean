@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Set Manifold Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -35,4 +35,4 @@ theorem StaticCapWitness.exists_mem_nhds_collapse_riemannianEDistOf_le
     (fun x : neckCentralDomain δ => neck.chart x.1) hparam w.collapse
     w.collapse_length p
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,24 +1,25 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubeFreeFactors
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.FiniteInitialDegree
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-namespace GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 theorem retained_history_freeFactor {P : OrientedThreeStage.{u}} {g : P.Metric}
     (H : RetainedCoreHistory.{u}) (hinit : InitialIdentification P g H.toHistory)
     (j : Fin (H.eventCount + 1)) (q : (H.stage j).Carrier) :
-    ∃ p : P.Carrier, GC.Group.IsFreeFactor (FundamentalGroup (H.stage j).Carrier q)
+    ∃ p : P.Carrier, DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (H.stage j).Carrier q)
       (FundamentalGroup P.Carrier p) := by
   induction j using Fin.induction with
   | zero =>
       let e := fundamentalGroupMulEquivOfHomotopyEquiv
         hinit.map.symm.toHomeomorph.toHomotopyEquiv q (hinit.map.symm q) rfl
-      exact ⟨hinit.map.symm q, (GC.Group.IsFreeFactor.refl _).congr (MulEquiv.refl _) e⟩
+      exact ⟨hinit.map.symm q, (DifferentialGeometry.GroupTheory.IsFreeFactor.refl _).congr (MulEquiv.refl _) e⟩
   | succ i ih =>
-      obtain ⟨p, hp⟩ := GC.Surgery.smooth_retained_freeFactor (H.coreEvent i).transition q
+      obtain ⟨p, hp⟩ := DifferentialGeometry.RicciFlow.Surgery.smooth_retained_freeFactor (H.coreEvent i).transition q
       obtain ⟨p₀, h₀⟩ := ih p
       exact ⟨p₀, hp.trans h₀⟩
 
@@ -49,4 +50,4 @@ theorem strong_canonical_of_finite_initial_groups
   general_strong_canonical_of_history_degree P g
     (uniform_history_degree_of_finite_initial_groups P g hf)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

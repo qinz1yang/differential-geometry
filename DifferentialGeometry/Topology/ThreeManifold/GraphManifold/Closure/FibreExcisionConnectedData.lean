@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcisionRaw
 
-/-!
-The same physical fibre excision retains its connected carrier and literal one-port radial collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem connected_of_single_raw_component {K : CompactCarrier.{u}}
     (G : RawGraphPresentation K) (hc : G.components.count = 1) : ConnectedSpace K.Carrier := by
@@ -86,4 +82,4 @@ theorem exists_fibredExcisionConnectedData
   rw [hcollar]
   exact hrad (Fin.cast hn.symm 0) p hps
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

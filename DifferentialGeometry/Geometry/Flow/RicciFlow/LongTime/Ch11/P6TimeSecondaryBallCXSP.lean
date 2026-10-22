@@ -3,47 +3,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SecondaryBal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SecondaryTraceDepthCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceGoodSuffixCXSP
 
-/-!
-# CX-SPINE: an actual common trace window for the secondary open ball
-
-The history time core supplies the terminal spatial witness. Its scalar bound
-and the real center footprint pay the point-window inputs on the exact open
-ball of radius 1/sqrt(Rn). Equal physical clocks identify a common starting a.
-The secondary depth theta is chosen before L; the late time may depend on L.
-A shorter positive beta pays the explicit time-derivative and half-window
-budgets. Restricting the actual traces preserves their original footprint;
-the time core then bounds scalar curvature along every complete trace.
-The time-core constants are independent of the chain construction constants.
-All conclusions use the original history and its original Afac footprint.
-The only surgery-scale guard is neckRadius(t) <= r, with no upper bound on
-r/neckRadius(t); a sequence with that ratio tending to infinity is eventually
-in this regime. The Rn/Q scalar band is a separate endpoint hypothesis.
-The upstream seed shift may query the time core at a larger factor, but its
-output footprint remains Afac. No kappa supply or RegularSlice is used here.
-This is a secondary-ball trace producer, not a proof of the full hspine.
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-/-- TimeCore 与实际 chain 在精确 secondary 开球上生产共同 a、全部 traces，
-以及独立于 L 的 secondary depth。 -/
 theorem exists_prepared_time_secondary_ball_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -249,4 +227,4 @@ theorem exists_prepared_time_secondary_ball_CXSP
   exact ⟨B, fun v hav hvt =>
     ⟨(hdistance v hav hvt).1, (hdistance v hav hvt).2, hcontrol v hav hvt⟩⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

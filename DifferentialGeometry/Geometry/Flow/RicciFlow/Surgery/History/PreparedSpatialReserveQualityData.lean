@@ -1,18 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialState
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePortC11P
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Four bounds retained on the same class before radius and fine-quality requests. -/
 def ClosedBirthPreparedClass.HasReserveQuality
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {B : ℝ}
@@ -23,7 +22,6 @@ def ClosedBirthPreparedClass.HasReserveQuality
   2 ≤ prepared.parameters.modelOrder ∧
   32 * prepared.Qall * prepared.radiusBound ^ 2 ≤ 1
 
-/-- Transport all four bounds through the full dependent identity of the same class. -/
 private theorem reserve_quality_of_same_prepared_class
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {Dstar εReserve : ℝ}
@@ -38,4 +36,4 @@ private theorem reserve_quality_of_same_prepared_class
   cases (eq_of_heq hK)
   exact h
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

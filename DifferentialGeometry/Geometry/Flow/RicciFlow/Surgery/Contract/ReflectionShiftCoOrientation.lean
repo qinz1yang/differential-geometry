@@ -7,9 +7,9 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem cylinderAxialReflectionShift_trans_apply (c d : ℝ) (y : Cylinder) :
     (cylinderAxialReflectionShift c).trans (cylinderAxialReflectionShift d) y =
@@ -95,4 +95,4 @@ theorem CylinderCoOriented.trans_reflectionShift_trans {Ψ : PartialDiffeomorph 
       (Ψ.trans ((cylinderAxialReflectionShift c).trans (cylinderAxialReflectionShift d))) :=
   hΨ.trans (cylinderAxialReflectionShift_trans_coOriented c d)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold _root_.Topology
@@ -842,4 +842,4 @@ theorem exists_lRegularizedGeodesicFamily_to_time_containing_zero
   exact ⟨V, hVopen, hA0V, K, hKopen, hKconn, hK0K h0K0, hs0K, hbK,
     alpha, halpha, hcurves⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

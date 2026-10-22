@@ -9,7 +9,6 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Fibration
 
-/-- Finite primitive upper, lower and mixed interval bounds have one dependent assignment. -/
 theorem finite_packet_parameters {ι κ : Type*} [Finite ι] {r : ι → ι → Prop}
     (hacyclic : ∀ i, ¬ Relation.TransGen r i i) (mode : ι → Fin 3)
     (upper lower : ι → Finset κ)

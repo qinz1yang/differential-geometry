@@ -12,7 +12,6 @@ namespace TensorLieDeriv
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology Bundle ContDiff
 
@@ -68,7 +67,6 @@ end TensorLieDeriv
 namespace Tensor0SBundle
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.TensorLieDeriv
 open scoped Manifold Topology Bundle ContDiff
@@ -600,7 +598,6 @@ theorem higherCovDeriv0SRealizes_two_apply {s : ℕ}
 end
 
 section RealLinearity
-
 
 open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.TensorLieDeriv
 open scoped Manifold Topology Bundle ContDiff

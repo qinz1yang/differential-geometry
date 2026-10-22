@@ -1,21 +1,13 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopEndDiskCoordinates
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopAnnulusCoordinates
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcEnds
-
-/-!
-The actual entire ball annulus meets both whole original end disks exactly on their genuine rims.
-The native original ball inverse and pole-height coordinates force the true interval endpoints.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopEndDiskCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopAnnulusCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcEnds
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem annulusIncidence_cos_lower (w : ClosedCell 2) : 3 / 5 ≤ capCos ‖w.val‖ := by
   have hc := capCos_le_capCos (norm_nonneg w.val) w.property
@@ -100,4 +92,4 @@ theorem loopBallAnnulus_endDisk_inter (b : Bool) :
       exact ⟨w, he⟩
     · exact ⟨(θ, iccEnd b), rfl⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

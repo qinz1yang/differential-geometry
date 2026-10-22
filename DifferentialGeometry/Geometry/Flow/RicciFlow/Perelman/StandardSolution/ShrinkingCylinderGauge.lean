@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 
@@ -105,6 +105,6 @@ theorem pullback_shrinkingCylinderMetric_roundCylinderRestrict
   simpa only [shrinkingCylinderMetric_zero] using
     pullback_roundCylinderMetric_roundCylinderRestrict (n := 2) e a U
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

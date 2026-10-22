@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacket
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
 
-/-!
-# Consumers of the LFR49 row tier and of the noncompact carrier data (lane LFR49, group G3)
-
-* `lfr49_tier_eventually_cone_witness`: LC58's per-sequence `Good` for item (1). Every sequence with
-  LFR14's eventual hypotheses has a subsequence and ONE scale `R ≥ T` at which, on a tail, the
-  sources have actual pointed Kleiner–Lott `δ`-maps to ONE cone with AC82 radial data.
-* `lfr49_noncompact_carrier_transverse_cores`: on LFR47's carrier, for every level `T > ℓ` the open
-  core `int {u ≤ T}` is the whole carrier and the carrier generator `W` crosses the level set
-  `{u = T}` with `du(W) = 1` (the transversality LC47 and T3 consume).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +14,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -35,7 +24,6 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LC58's per-sequence `Good` for item (1), from the row tier.** -/
 theorem lfr49_tier_eventually_cone_witness
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
@@ -81,9 +69,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ s, InnerProductSpace ℝ (V s)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
 
-/-- **Transverse open cores on the carrier.** Under the restated LFR46's hypotheses, one choice
-of `e` and of the carrier generator `W` has, for every level `T > ℓ`, the open core
-`int {u ≤ T}` diffeomorphic to the whole carrier and `du(W) = 1` along `{u = T}`. -/
 theorem lfr49_noncompact_carrier_transverse_cores [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

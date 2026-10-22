@@ -40,26 +40,21 @@ private theorem continuous_radialExtensionFun (f : C(sphere (0 : E) 1, sphere (0
     simpa only [ContinuousAt, radialExtensionFun_norm, norm_zero] using (continuous_norm.continuousAt (x := (0 : E)))
   · exact hc.continuousAt (isOpen_compl_singleton.mem_nhds hx)
 
-
 def sphereRadialExtension (f : C(sphere (0 : E) 1, sphere (0 : F) 1)) : C(E, F) :=
   ⟨radialExtensionFun f, continuous_radialExtensionFun f⟩
-
 
 @[simp]
 theorem sphereRadialExtension_zero (f : C(sphere (0 : E) 1, sphere (0 : F) 1)) :
     sphereRadialExtension f 0 = 0 := radialExtensionFun_zero f
 
-
 @[simp]
 theorem sphereRadialExtension_norm (f : C(sphere (0 : E) 1, sphere (0 : F) 1)) (x : E) :
     ‖sphereRadialExtension f x‖ = ‖x‖ := radialExtensionFun_norm f x
-
 
 theorem sphereRadialExtension_apply_of_ne_zero (f : C(sphere (0 : E) 1, sphere (0 : F) 1))
     {x : E} (hx : x ≠ 0) :
     sphereRadialExtension f x = ‖x‖ • (f ((homeomorphUnitSphereProd E) ⟨x, hx⟩).1 : F) :=
   dite_eq_right hx
-
 
 @[simp]
 theorem sphereRadialExtension_sphere (f : C(sphere (0 : E) 1, sphere (0 : F) 1))

@@ -4,13 +4,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.Ring
 
-/-!
-The characteristic polynomial of a real oriented orthogonal three-matrix is determined by
-its trace. Its inverse is its transpose, so characteristic-polynomial reversal fixes the
-middle coefficients. Cayley–Hamilton gives actual third, fourth and sixth powers in the
-three interior integral trace cases, without a finite-order or classification premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

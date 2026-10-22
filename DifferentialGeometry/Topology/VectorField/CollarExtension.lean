@@ -13,26 +13,20 @@ noncomputable section
 
 namespace DifferentialGeometry.VectorField
 
-
 def collarTransition (t : ℝ) : ℝ := Real.smoothTransition (3 * t - 1)
-
 
 theorem contDiff_collarTransition : ContDiff ℝ ∞ collarTransition :=
   Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
 
-
 theorem collarTransition_eq_zero {t : ℝ} (ht : t ≤ 1 / 3) : collarTransition t = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
-
 
 theorem collarTransition_eq_one {t : ℝ} (ht : 2 / 3 ≤ t) : collarTransition t = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
 
-
 theorem monotone_collarTransition : Monotone collarTransition := by
   intro s t hst
   exact Real.smoothTransition.monotone (by linarith)
-
 
 theorem collarTransition_mem_Icc (t : ℝ) : collarTransition t ∈ Icc 0 1 :=
   ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
@@ -58,7 +52,6 @@ private theorem deriv_smoothTransition_pos {t : ℝ} (ht : t ∈ Ioo 0 1) :
         (expNegInvGlue.pos_of_pos (sub_pos.mpr ht.2)))
   simp only [Pi.add_apply, Function.comp_apply] at *
   nlinarith
-
 
 theorem deriv_collarTransition_pos {t : ℝ} (ht : t ∈ Ioo (1 / 3) (2 / 3)) :
     0 < deriv collarTransition t := by
@@ -135,7 +128,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
 def collarExtension (T : ∀ x : M, TangentSpace I x) (b : M → ℝ) (ρ : ℝ → ℝ)
     (p : M × ℝ) : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p :=
   (T p.1, (1 - ρ p.2) * b p.1 + ρ p.2)
@@ -144,7 +136,6 @@ theorem equivTangentBundleProd_collarExtension (T : ∀ x : M, TangentSpace I x)
     (b : M → ℝ) (ρ : ℝ → ℝ) (p : M × ℝ) :
     equivTangentBundleProd I M 𝓘(ℝ, ℝ) ℝ ⟨p, collarExtension T b ρ p⟩ =
       (⟨p.1, T p.1⟩, ⟨p.2, (1 - ρ p.2) * b p.1 + ρ p.2⟩) := rfl
-
 
 theorem contMDiff_collarExtension [IsManifold I 1 M] {n : ℕ∞ω}
     {T : ∀ x : M, TangentSpace I x} {b : M → ℝ} {ρ : ℝ → ℝ}
@@ -167,13 +158,11 @@ theorem contMDiff_collarExtension [IsManifold I 1 M] {n : ℕ∞ω}
   exact contMDiff_equivTangentBundleProd_symm.comp
     ((hT.comp contMDiff_fst).prodMk hR)
 
-
 theorem collarExtension_eq_boundaryPair (T : ∀ x : M, TangentSpace I x)
     (b : M → ℝ) {p : M × ℝ} (hp : p.2 ≤ 1 / 3) :
     collarExtension T b collarTransition p = (T p.1, b p.1) := by
   simp [collarExtension, collarTransition_eq_zero hp]
   rfl
-
 
 theorem collarExtension_eq_outwardPair (T : ∀ x : M, TangentSpace I x)
     (b : M → ℝ) {p : M × ℝ} (hp : 2 / 3 ≤ p.2) :
@@ -200,7 +189,6 @@ theorem existsUnique_collarExtension_eq_zero {T : ∀ x : M, TangentSpace I x}
   · exact huniq u ((collarExtension_eq_zero_iff (fun _ ↦ hb.ne)
       (collarTransition_mem_Icc u)).mp hu).2.2
 
-
 theorem collarExtension_zero_height_mem_Ioo {T : ∀ x : M, TangentSpace I x}
     {b : M → ℝ} {p : M × ℝ} (hboundary : T p.1 = 0 → b p.1 ≠ 0)
     (hp : collarExtension T b collarTransition p = 0) :
@@ -216,7 +204,6 @@ theorem hasDerivAt_collarExtension_normal {T : ∀ x : M, TangentSpace I x}
   have heq : -ρ' * b x + ρ' = ρ' * (1 - b x) := by ring
   rw [heq] at h
   exact h
-
 
 theorem collarExtension_normal_deriv_pos {T : ∀ x : M, TangentSpace I x}
     {b : M → ℝ} {p : M × ℝ} (hboundary : T p.1 = 0 → b p.1 ≠ 0)

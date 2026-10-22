@@ -1,30 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
 import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
 
-/-!
-# FC27's slim test: SGP06's planes inside `Q₃`, in the stage notation of GAF01/GAF02
-
-Blueprint `master207B.tex`, FC27 (`found:fibration-projected-clouds`, B:1658, the slim case
-from SGP06, B:4711) in the frozen form of `sheet-C14-GAF2.md` (stage `st = 2`, `k = 1`) with the
-amendment `plane x ≤ Q₃` (needed for GAF02's `P_j = π_{Q_j} ∘ p_j`).
-
-* `sgpFullGraph_blockRestrict_GAF3`: SGP04's full model graph `Φ_i` is `Q₃`-valued
-  (`π_{Q₃} ∘ Φ_i = Φ_i`: only slim and zero blocks are nonzero).
-* `range_fderiv_sgpFullGraph_le_GAF3`: hence every plane `im DΦ_i(a)` lies in `Q₃ = gafStageQ 2`.
-* `fc27_slim_test_GAF3`: on `LocalChartPacketsRVZ` under SGP06's hypotheses (verbatim), planes
-  over `S₃ = gafCloud 2` with dimension `gafStageDim 2 = 1`, inside `gafStageQ 2`, with the (CS)
-  test of CFS15 / FC27 at quality `Γ` and radius `Σρ(sel x)` for EVERY selection over
-  `S̃₃ = gafCloudEnlarged 2`, and SGP05's rank conclusion for the same planes (consumed by
-  GAF02's normal error).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +34,6 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-/-- SGP04's full model graph is `Q₃`-valued: `π_{Q₃}(Φ_i(u)) = Φ_i(u)`. -/
 theorem sgpFullGraph_blockRestrict_GAF3 (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (u : ℝ) :
     blockRestrict (cgpQ3Tags L Z) (sgpFullGraph L Z i sgn c zsgn zc u) =
@@ -68,7 +50,6 @@ theorem sgpFullGraph_blockRestrict_GAF3 (i : L.slim.finite_centres.toFinset)
     · exact (ht (Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩)).elim
     · rfl
 
-/-- Every plane `im DΦ_i(a)` of SGP04's full model graph lies in `Q₃ = gafStageQ 2`. -/
 theorem range_fderiv_sgpFullGraph_le_GAF3 (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (a : ℝ) :
     (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a).range ≤ gafStageQ L Z 2 := by
@@ -80,7 +61,6 @@ end Model
 
 section Row
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZ_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -90,7 +70,6 @@ local instance instMetricNRVZ_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZ_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -100,7 +79,6 @@ local instance instChartedNRVZ_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZ_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -110,14 +88,6 @@ local instance instMetricCRVZ_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC27, the slim test** (stage `2` of GAF01/GAF02; SGP06 with the planes inside `Q₃`). For
-`0 < Γ < 1` and (CP) `0 < Σ < min(Γ/200, Γ³/(100C_*))`, `0 < e < min(1/100, ΓΣ/100)` there are
-SGP04/SGP05's thresholds such that on every actual RVZ family with their hypotheses there are planes
-`plane x` over `S₃ = gafCloud 2` (SGP05's `im DΦ_i(η_i p)` at a core witness) with
-(1) `dim plane x = gafStageDim 2` and `plane x ≤ gafStageQ 2 = Q₃`; (2) for ANY selection of
-preimages over `S̃₃ = gafCloudEnlarged 2`, the (CS) test at quality `Γ`, radius `r = Σρ(sel x)`:
-`hausdorffEDist (S̃₃ ∩ B(x, r/Γ)) ((x + plane x) ∩ B(x, r/Γ)) ≤ Γr`; (3) SGP05's rank conclusion for
-`plane x` at every preimage of `x` (as in `sgp06_row`). -/
 theorem fc27_slim_test_GAF3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)

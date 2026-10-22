@@ -101,7 +101,6 @@ theorem liftedSquareBoundaryLoopChain_boundary :
   exact (map_zero (ConcreteCategory.hom
     ((integralSingularChainMap (singularSubspaceInclusion liftedSquareBoundary)).f 0))).symm
 
-
 def liftedSquareFundamentalRelativeChain :
     integralSingularCoefficients ⟶
       (integralRelativeChains (liftedSquareBoundary.{u} : Set (liftedSquare.{u}))).X 2 :=
@@ -190,7 +189,6 @@ theorem exists_linearMap_liftedSquareBoundaryLoopClass_iff_exists_linearMap_lift
       rw [← integralRelativeConnecting_liftedSquareRelativeFundamentalClass]
       exact LinearEquiv.symm_apply_apply _ _
     exact (congrArg ψ hsymm).trans hψ
-
 
 abbrev liftedSphereBasepoint : Set (liftedHomotopySphere.{u} 1) :=
   {ULift.up (cubeSphereBasepoint 1)}
@@ -294,8 +292,6 @@ theorem squareFundamentalChain_ne_zero : squareFundamentalChain ≠ 0 := by
   simp only [Finsupp.sub_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne hne,
     Finsupp.zero_apply, sub_zero] at hval
   exact one_ne_zero hval
-
-
 
 theorem liftedSquareFundamentalChain_ne_zero : liftedSquareFundamentalChain.{u} ≠ 0 := by
   intro hzero

@@ -9,7 +9,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -178,4 +178,4 @@ theorem depthExtendable_add_of_windowAnchorBound
       (hanchor.trans (by nlinarith only [hM, hR])) htime v hwv hva'.le
     exact hstep.trans (by nlinarith only [hK₁, hM, hR])
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

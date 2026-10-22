@@ -1,12 +1,11 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.ChartRepresentation
+
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Interval
@@ -470,7 +469,6 @@ theorem covGrad_step_jointContMDiffOn
   rw [Function.comp_apply,
     covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) r sIdx x (φfield (x, t))]
   rw [covGrad_toSection_apply]
-
 
 end TensorSpectral
 end Parabolic

@@ -1,41 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobius
 
-/-!
-# The twisted chart of the Möbius circle bundle
-
-Lane MD5b, step (1) of `exists_syncedMobiusPiece` (plan item T5 of lane MD5).
-
-The chart sends `((z, t), v)` to the class in `mobiusBundleSet ⊆ L(4, -1)` whose model points
-(`modelPoint`, `SF/MobiusRefibration.lean`) are `(z, u)` and `modelDeck (z, u)`, where
-`u = annulusPt t v = exp ((2t - 1) L(v)) v` and `L(v) = arcosh (8 - Re v²) / 2` (`halfWidth`).
-Since `‖u + u⁻¹‖² = 2 cosh (2 log ‖u‖) + 2 Re v²` and `2 cosh (2 L(v)) = 16 - 2 Re v²`, the
-condition `‖joukowski u‖ ≤ 3` is `|2t - 1| ≤ 1`, with equality exactly at `t ∈ {0, 1}`; the map
-`(t, v) ↦ u` is injective with inverse `(annulusTime u, u / ‖u‖)`, and
-`annulusPt (1 - t) v̄ = u⁻¹`, so `mobiusDeck` covers `modelDeck` (`modelOf_mobiusDeck`).
-The value is the image of any sphere point with these model points (`exists_sphere_modelPoint`);
-`projection_eq_iff_modelPoint` gives `chart_eq_chart_iff` and `surjective_chart`, and
-`mobiusBundleSet_isBoundaryPoint_iff_base` gives `isBoundaryPoint_chart_iff`.
-
-Smoothness. Near `p₀` the lift `liftPair m u = c (m (u - 1), m (u + 1))` with the local square
-root `m = κ₀ + k κ̄₀` of `k = -z v̄` (`m² = k ‖m‖²`, `κ₀² = k(p₀)`) is a smooth sphere-valued map
-(`contMDiffAt_sphere`, a pointwise form of `ContMDiff.codRestrict_sphere`) with model point
-`(z, u)`, so `contMDiff_chart` follows. For `exists_localSection`, `branchPoint z₀` picks the model
-point `(z, u)` with `Re (z z̄₀) > 0`; it is invariant under `σ`, descends by `lensDescend`, and is
-smooth where `Re (z z̄₀) ≠ 0`; the section is `invPoint = ((z, annulusTime u), u / ‖u‖)` on that
-open set.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
@@ -79,7 +54,6 @@ private theorem norm_sq_add_inv {v : ℂ} (hv : ‖v‖ = 1) (x : ℝ) :
   rw [h2, h3]
   linear_combination (Real.exp x * Real.exp x + Real.exp (-x) * Real.exp (-x)) * h + 0 * he
     + (2 * v.re * v.re  - 2 * v.im * v.im) * he
-
 
 private theorem norm_joukowski_eq (u : ℂ) : ‖joukowski u‖ = 3 / 4 * ‖u + u⁻¹‖ := by
   rw [joukowski, norm_mul]
@@ -798,4 +772,4 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
 
 end MobiusModelChart
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import DifferentialGeometry.Geometry.Geodesic.Local.Existence
 import DifferentialGeometry.Geometry.Geodesic.Flow.Uniqueness
 import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -266,7 +267,6 @@ lemma isGeodesic_iff_isGeodesicOn_univ
     exact hγ t (Set.mem_univ t)
 
 end BridgeLemmas
-
 
 end Geodesic
 end Riemannian

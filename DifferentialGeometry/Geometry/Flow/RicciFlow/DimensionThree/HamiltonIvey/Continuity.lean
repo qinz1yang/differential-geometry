@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
 open DifferentialGeometry.Analysis.InnerProductSpace
@@ -386,7 +386,6 @@ private theorem tensor04FiberNorm_rm04_continuousOn
       (normSq0S (I := I) (S.base.metric r.1) r.2 4 (S.base.rm04 r.1 r.2)))
     (Set.Icc 0 T ×ˢ (Set.univ : Set M)) q
   exact hT'
-
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 theorem exists_pulledRm_norm_bound
@@ -1023,9 +1022,9 @@ private theorem leastCurvatureOperatorEigenvalueAt_eq_flowFrame_rayleigh
     (n := 2) (by simp only [finrank_euclideanSpace, Fintype.card_fin])
   exact hmin.symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -1119,11 +1118,11 @@ theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04_time
   exact leastCurvatureOperatorEigenvalueAt_eq_flowFrame_rayleigh hT S hdim t x x
     (mem_smoothOrthoOpen (I := I) (M := M) x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -1192,4 +1191,4 @@ theorem curvatureOperatorImageAt_finrank_le_at_terminal
   rw [hrank T, hrank t] at hle
   exact hle.trans (hbound t ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

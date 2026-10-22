@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFD
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Topology.EMetricSpace.Diam
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

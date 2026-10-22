@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstCloud
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherence
 
-/-!
-# Consumer of TCP06: CFS08 on FC07's first cloud with TCP06's planes
-
-* `tcp06_first_cloud_coherence_C14`: the planes of `tcp06_row` feed `cfs08_first_cloud` (CFS08 on
-  FC07's first cloud `S₁ = F(A₁) ⊆ S̃₁ = F(Ã₁)`, FC04's exact radius `r = Σx_ρ`) directly: for every
-  scale `L' ≥ 1` with `L'Σ ≤ 1/5` and `Γ` below CFS08's threshold, (LC) holds for every pair of
-  `S₁` at distance `≤ L' max(r(x), r(y))`; the planes are two-dimensional.
-* The blueprint's verbatim (TP) (`Σ < min{Γ/200, Γ³/(100C)}`, `e < min{1/100, ΓΣ/100, Σ/1000}`) as
-  an `example`; `e < Σ/1000` is not used (strengthening).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -32,7 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_TCP06A_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -42,7 +30,6 @@ local instance instMetricNC14_TCP06A_KA8 {X : Type} [MetricSpace X] [ChartedSpac
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_TCP06A_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -52,7 +39,6 @@ local instance instChartedNC14_TCP06A_KA8 {X : Type} [MetricSpace X] [ChartedSpa
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_TCP06A_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -62,17 +48,6 @@ local instance instMetricCC14_TCP06A_KA8 {X : Type} [MetricSpace X] [ChartedSpac
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- TCP06 with the blueprint's (TP) verbatim (`e < Σ/1000` is not needed). -/
-example {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
-    (hsgmin : sg < min (Γ / 200) (Γ ^ 3 / (100 * tcpGraphConst))) (heg : 0 < eg)
-    (hegmin : eg < min (1 / 100) (min (Γ * sg / 100) (sg / 1000))) (hν : 0 < ν) (hν1 : ν < 1) :=
-  tcp06_row hΓ hΓ1 hsg (lt_min_iff.mp hsgmin).1 (lt_min_iff.mp hsgmin).2 heg
-    (lt_min_iff.mp hegmin).1 (lt_min_iff.mp (lt_min_iff.mp hegmin).2).1 hν hν1
-
-/-- **Consumer: CFS08 on FC07's first cloud with TCP06's planes.** Under `tcp06_row`'s thresholds
-and hypotheses, the planes of TCP06 are two-dimensional on `S₁ = F(A₁)` and, for every scale
-`L' ≥ 1` with `L'Σ ≤ 1/5` and `Γ` below CFS08's threshold, satisfy (LC) for every pair of `S₁` at
-distance `≤ L' max(r(x), r(y))`, `r = Σx_ρ` (FC04's exact radius). -/
 theorem tcp06_first_cloud_coherence_C14 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
     (hsg : 0 < sg) (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst))
     (heg : 0 < eg) (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :

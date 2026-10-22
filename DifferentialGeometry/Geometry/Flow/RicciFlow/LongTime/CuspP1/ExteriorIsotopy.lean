@@ -1,27 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.StageTransportBasic
 
-/-!
-# CP1-D4: exterior-region kernel constancy, reduction to ambient homeomorphisms / common retained regions
-
-* `exists_regionHomeo_of_ambient_CPD4`: an ambient homeomorphism `Φ : stage s ≃ₜ stage t` carrying the
-  core images of time `s` onto those of time `t` (pointwise, compatibly with the parametrisation)
-  restricts to a homeomorphism `E.region s ≃ₜ E.region t` carrying `portLoopRegionMap s` to
-  `portLoopRegionMap t`.
-* `kernel_region_eq_of_ambient_CPD4`: hence equal `π₁` kernels.
-* `hlocal_of_common_retained_CPD4`: `hlocal` of CP1-D3 from the Q5 form: locally in time, one
-  actual retained region `C` with a torus map and `π₁`-injective maps to both sides.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter Topology
-namespace GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem image_region_eq_of_ambient_CPD4 {L : LateCutFamily F K slices}
@@ -69,9 +57,6 @@ theorem kernel_region_eq_of_ambient_CPD4 {L : LateCutFamily F K slices}
     ContinuousMap.ext fun z => (he i q z).symm
   rw [this, kernel_comp_homeomorph]
 
-/-- `hlocal` of CP1-D3 from the Q5 form (D-CP1Q-5): locally in time, one actual retained region
-`C` (a type, with a torus map `a`) with `π₁`-injective maps `jA`, `jB` into the exterior regions of
-both times, factoring the cusp-torus maps.  The ambient-homeomorphism case is `C := E.region s`. -/
 theorem hlocal_of_common_retained_CPD4 {L : LateCutFamily F K slices}
     (hret : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start),
@@ -95,4 +80,4 @@ theorem hlocal_of_common_retained_CPD4 {L : LateCutFamily F K slices}
   rw [hsA, hsB]
   exact h1.trans h2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

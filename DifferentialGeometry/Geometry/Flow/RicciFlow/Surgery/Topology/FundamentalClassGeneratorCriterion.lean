@@ -9,7 +9,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Module Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -117,4 +117,4 @@ theorem nonempty_tangentOrientationSection_sphereThree :
     Nonempty (TangentOrientationSection SphereThree) :=
   ⟨TangentOrientationSection.ofManifoldOrientation (sphereOrientation 3 (by decide))⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

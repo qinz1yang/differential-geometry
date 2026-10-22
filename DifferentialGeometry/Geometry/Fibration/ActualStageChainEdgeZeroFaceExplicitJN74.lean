@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroFaceDescentEFE
 
-/-!
-# EDP05, zero faces: the descended defining function with EXPLICIT `hh = b_k`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G20 (suffix `_JN74`). `edge_zero_face_descent_EFE` with the
-witness `hh` exposed: `hh = zspBaseFun_ZSP35 P k` (`w ↦ w_k.fst 0 / w_k.snd − 2/5`, the retained
-ratio `u_k/v_k − 2/5` read on the block space) and the composite `z ↦ hh(π₂E z)` smooth at `q`
-with nonzero differential. Needed to identify the zero-face function `residualFn` of the rows
-(`ZeroLink`: `ratio = u_k(E)/v_k(E) − 2/5` near `∂Z_k`) with `hh ∘ π₂E`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,12 +34,10 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- The composite `z ↦ b_k(π₂E z)` (`b_k = zspBaseFun_ZSP35 P k`, `u_k/v_k − 2/5`) on `X`. -/
 def zeroBaseComp_JN74 (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (k : P.zero.finite_centres.toFinset) : X → ℝ := fun z => zspBaseFun_ZSP35 P k
   ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E z))
 
-/-- **`b_k ∘ π₂E = u_k(E)/v_k(E) − 2/5`**: `π₂E = Q₁ ∘ E` leaves the zero-tag block unchanged. -/
 theorem zeroBaseComp_eq_JN74 (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (k : P.zero.finite_centres.toFinset) (z : X) :
     Ĉ.zeroBaseComp_JN74 k z = ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
@@ -58,9 +46,6 @@ theorem zeroBaseComp_eq_JN74 (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [gafStageQ_starProjection_zeroTag_GAF8 P 1 k]
   rfl
 
-/-- **The global-ratio half of EDP05 along a zero face**: `v_k > 0` at `q ∈ ∂Z_k`, and the
-composite `z ↦ b_k(π₂E z)` is differentiable at `q` with nonzero differential (ZSP02's global ratio
-`F_k = r_k` near `∂Z_k`, regular at its zeros). -/
 theorem zero_face_ratio_aux_JN74 (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)) :
@@ -88,7 +73,6 @@ theorem zero_face_ratio_aux_JN74 (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr :
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F q := Filter.EventuallyEq.mfderiv_eq hEq
   exact ⟨hv, hFd.congr_of_eventuallyEq hEq, fun h0 => hFne (hFm.symm.trans h0)⟩
 
-/-- **EDP05 along a zero face, with the explicit `hh = zspBaseFun_ZSP35 P k`.** -/
 theorem edge_zero_face_descent2_JN74 (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsClosed Kb) (k : P.zero.finite_centres.toFinset) {q : X}

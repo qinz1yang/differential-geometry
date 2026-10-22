@@ -46,7 +46,7 @@ theorem HalfLineMetricConvergenceData.inner_le_of_eventually_source_inner_le
     exact ⟨N, fun k hk => hN k hk r hrwin 0 le_rfl x (mem_singleton x)⟩
   apply le_of_tendsto_of_tendsto (hconv s hs) (hconv t ht)
   have hpull := co.strictMono.tendsto_atTop.eventually
-    (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
+    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
       Phi R bf hsrc htgt {x} isCompact_singleton)
   filter_upwards [hpull, horder] with k hk hle
   obtain ⟨U, _hU, hxU, _hsource, heq⟩ := hk

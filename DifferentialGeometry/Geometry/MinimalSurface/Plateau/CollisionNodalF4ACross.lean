@@ -4,20 +4,6 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-/-!
-# F4-a（`_F4A`）模块 6：横截碰撞的弧（`k = 1`，隐函数）
-
-`X : ℂ → E`（`dim E = 3`）光滑、`X a = X b`、`fderiv X a`、`fderiv X b` 单射、`coprod` 满射（横截）。
-用树里的局部拉直 `exists_localProjection_of_hasRightInverse`（`f (z', w') = X z' - X w'` 的 submersion）得
-`C^∞` 曲线 `γ(t) = (c t, d t)`，`γ(0) = (a, b)`，`f ∘ γ = 0`，`γ'(0) = (u₁, u₂)` 两个分量都 `≠ 0`。
-两条半弧 `c 0 s = c (s)`、`c 1 s = c (-s)`（`k = 1`，方向 `u₁`、`-u₁`）；在 `ball a r₂ × ball b r₂`
-里碰撞集恰是曲线，横截性由满射的开性保持。输出正是 `ballify_F4A` 需要的 `(c, d, v, v', hR, hcover, hT)`。
-
-* `exists_injOn_ball_of_injective_fderiv_F4A`：浸入局部单射。
-* `eventually_surjective_F4A`：满射在连续族下局部保持。
-* **`transverse_collision_arcs_F4A`**。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +15,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- 浸入的局部单射性：`X` 在 `z` 处 `C¹`、`fderiv` 单射 ⇒ 某球上单射。 -/
 theorem exists_injOn_ball_of_injective_fderiv_F4A {X : ℂ → E} {z : ℂ}
     (hX : ContDiffAt ℝ 1 X z) (hD : Function.Injective (fderiv ℝ X z)) :
     ∃ r > 0, InjOn X (ball z r) := by
@@ -56,7 +41,6 @@ theorem exists_injOn_ball_of_injective_fderiv_F4A {X : ℂ → E} {z : ℂ}
     rw [hab]
   exact e.injOn (hrsub ha) (hrsub hb) this
 
-/-- 满射在连续族下局部保持（有限维）。 -/
 theorem eventually_surjective_F4A {α V : Type*} [TopologicalSpace α]
     [NormedAddCommGroup V] [NormedSpace ℝ V] {x : α}
     {Pf : α → (V →L[ℝ] E)} (hc : ContinuousAt Pf x) (hs : Function.Surjective (Pf x)) :
@@ -82,8 +66,6 @@ theorem eventually_surjective_F4A {α V : Type*} [TopologicalSpace α]
   exact this.symm
 
 open DifferentialGeometry.Analysis in
-/-- 横截碰撞：`X a = X b`、`coprod` 满射 ⇒ 碰撞集是过 `(a, b)` 的 `C^∞` 曲线（隐函数），用 `k = 1` 的两条半弧
-（`t ≥ 0` 与 `t ≤ 0`）写成 `ballify_F4A` 的输入。 -/
 theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
     {X : ℂ → E} {s : Set ℂ} (hs : IsOpen s) (hX : ContDiffOn ℝ ∞ X s)
     {a b : ℂ} (ha : a ∈ s) (hb : b ∈ s) (hv : X a = X b)
@@ -133,12 +115,10 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
     rw [hr, finrank_top, hd3, Module.finrank_prod, Complex.finrank_real_complex] at h
     omega
   obtain ⟨κ, hκ0, hκspan⟩ := finrank_eq_one_iff'.mp hker
-  -- 局部坐标 `ε`：`(ε p).1 = f p`
   have hεab1 : (ε (a, b)).1 = 0 := by rw [hε1]; simp [f, hv]
   obtain ⟨t₀, ht₀⟩ := hκspan (ε (a, b)).2
   have hεab : ε (a, b) = (0, t₀ • κ) := Prod.ext hεab1 ht₀.symm
   have hεabT : (0, t₀ • κ) ∈ ε.target := hεab ▸ ε.map_source hxε
-  -- 曲线
   let γ : ℝ → ℂ × ℂ := fun t => ε.symm (0, (t₀ + t) • κ)
   have hcurve : Continuous fun t : ℝ => ((0 : E), (t₀ + t) • κ) :=
     continuous_const.prodMk ((continuous_const.add continuous_id).smul continuous_const)
@@ -163,7 +143,6 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
     exact sub_eq_zero.mp this
   have hεγ : ∀ t ∈ {t : ℝ | ((0 : E), (t₀ + t) • κ) ∈ ε.target},
       ε (γ t) = (0, (t₀ + t) • κ) := fun t ht => ε.right_inv ht
-  -- 速度非零
   have hγd : HasDerivAt γ (deriv γ 0) 0 :=
     ((hγsmooth 0 h0T0).differentiableAt (by simp)).hasDerivAt
   set u : ℂ × ℂ := deriv γ 0 with hu
@@ -208,7 +187,6 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
     rw [h2, map_zero] at hPu'
     have : u.1 = 0 := hDa (by rw [map_zero]; exact hPu')
     exact hu0 (Prod.ext this h2)
-  -- 取 `S`
   obtain ⟨rb, hrb, hinjb⟩ := exists_injOn_ball_of_injective_fderiv_F4A
     ((hX.contDiffAt (hs.mem_nhds hb)).of_le (by norm_num)) hDb
   have hγcont : ContinuousAt γ 0 := (hγsmooth 0 h0T0).continuousAt
@@ -247,7 +225,6 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
     rcases smul_eq_zero.mp h4 with h5 | h5
     · linarith
     · exact absurd h5 hκ0
-  -- 两条半弧
   let sg : Fin (2 * 1) → ℝ := fun m => if (m : ℕ) = 0 then 1 else -1
   have hsgne : ∀ m, sg m ≠ 0 := fun m => by simp only [sg]; split_ifs <;> norm_num
   have hsgIcc : ∀ m, ∀ s ∈ Icc 0 S, sg m * s ∈ Icc (-S) S := by
@@ -272,7 +249,6 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
     intro m
     have := (hasFDerivAt_snd (𝕜 := ℝ) (p := (γ (sg m * 0)))).comp_hasDerivAt (0 : ℝ) (hderiv m)
     exact this
-  -- 选 `r₂`
   have hκn : 0 < ‖κ‖ := norm_pos_iff.mpr hκ0
   obtain ⟨δ₁, hδ₁, hδ₁sub⟩ := Metric.isOpen_iff.mp ε.open_source (a, b) hxε
   obtain ⟨δ₂, hδ₂, hδ₂h⟩ := Metric.continuousAt_iff.mp (ε.continuousAt hxε) (S * ‖κ‖)

@@ -13,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -89,4 +89,4 @@ theorem eventually_backwardSurvivor_scalar_close_and_edist_le (H : ObservedHisto
     exact (riemannianEDistOf_le_restrictOpen (E.incoming.flow.base.metric σ)
       E.incoming.terminalRegularOpen (T x) (T z)).trans h1
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

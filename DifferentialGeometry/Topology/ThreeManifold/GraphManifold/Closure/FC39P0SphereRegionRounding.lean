@@ -1,39 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersChart
 import DifferentialGeometry.Topology.Manifold.CornerRounding.Regular
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ circle kind, the common rounding
-
-Part B of the circle kind of the S³ inhabitant: the controlled rounding of `C₁ = [1, 4]²`. On each
-axis `a` the band function `circBand a = roundedMin 1 (16 slack_{a,1}) (16 slack_{a,4})` smooths
-the minimum of the two slacks of that axis (their sum is `≥ 19`, so the smoothing only acts where
-both are `≥ 9`); the rounding is
-
-  `circRounding = −(1/16) · roundedMin (1/4) (circBand ψ) (circBand r)`.
-
-On every corner chart the two bands are exactly `x` and `y`, so the rounding is
-`−(1/16) ψ_std` (`circRounding_chart`); it is smooth, regular at its zeros
-(`circRounding_regular`, by `mfderiv_roundedMin_ne_zero` twice), agrees with `C₁` outside the
-unit-box images (`circRounding_agree`) and `{rounding ≤ 0} ⊆ C₁` is compact.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold.CornerRounding
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-! ## One axis -/
-
-/-- The band function of the axis `a` at the coordinate value `t`. -/
 def circBand1 (a : Bool) (t : ℝ) : ℝ :=
   roundedMin 1 (16 * circSlack a false t) (16 * circSlack a true t)
 
@@ -50,7 +31,6 @@ theorem circSlack_sum (a : Bool) {t : ℝ} (ht : 0 < t) :
     linarith
   · linarith
 
-/-- Below `8` the band function has a gap `≥ 1` between its two arguments. -/
 theorem circBand1_gap (a : Bool) {t : ℝ} (ht : 0 < t) (h : circBand1 a t < 8) :
     1 ≤ |16 * circSlack a false t - 16 * circSlack a true t| := by
   by_contra hlt
@@ -82,7 +62,6 @@ theorem circBand1_nonneg_iff (a : Bool) {t : ℝ} (ht : 0 < t) :
       exact le_min (by linarith) (by linarith)
     · linarith [not_lt.1 hs]
 
-/-- A small band value is sixteen times one of the two slacks. -/
 theorem circBand1_eq_slack (a : Bool) {t : ℝ} (ht : 0 < t) (h : circBand1 a t < 8) :
     ∃ σ, circBand1 a t = 16 * circSlack a σ t := by
   rw [circBand1_eq_min a ht h]
@@ -90,7 +69,6 @@ theorem circBand1_eq_slack (a : Bool) {t : ℝ} (ht : 0 < t) (h : circBand1 a t 
   · exact ⟨false, hm⟩
   · exact ⟨true, hm⟩
 
-/-- On a corner chart the band of the axis `a` is the chart coordinate. -/
 theorem circBand1_circCornerInv (a σ : Bool) {s : ℝ} (hs : |s| < 2) :
     circBand1 a (circCornerInv a σ s) = s := by
   have hpos := circCornerInv_pos a σ hs
@@ -112,9 +90,6 @@ theorem circBand1_circCornerInv (a σ : Bool) {s : ℝ} (hs : |s| < 2) :
     rw [abs_of_pos (by linarith)]
     linarith
 
-/-! ## The bands on the base -/
-
-/-- The band function of the axis `a` on the base. -/
 def circBand (a : Bool) (c : sphereCircleBaseOpens) : ℝ :=
   circBand1 a (circCoordL a c.val)
 
@@ -129,7 +104,6 @@ theorem contMDiff_circBand (a : Bool) : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (c
       (contDiffAt_const.mul (contDiffAt_circSlack a true (circCoordL_pos a c)))
   exact contMDiff_roundedMin h1 h2 1
 
-/-- **Where the band is small, its differential is a nonzero multiple of `dψ` resp. `dr`.** -/
 theorem hasMFDerivAt_circBand (a : Bool) (c : sphereCircleBaseOpens) (h : circBand a c < 8) :
     ∃ α : ℝ, α ≠ 0 ∧ HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (circBand a) c (α • circCoordL a) := by
   have ht := circCoordL_pos a c
@@ -158,16 +132,12 @@ theorem hasMFDerivAt_circBand (a : Bool) (c : sphereCircleBaseOpens) (h : circBa
     change ((1 - 0 : ℝ) • _ + (0 : ℝ) • _ : E2 →L[ℝ] ℝ) = _
     rw [sub_zero, zero_smul, add_zero, one_smul]
 
-/-- `C₁` in terms of the bands. -/
 theorem mem_sphereCircleCbase_iff_band {c : sphereCircleBaseOpens} :
     c ∈ sphereCircleCbase ↔ 0 ≤ circBand false c ∧ 0 ≤ circBand true c := by
   rw [circBand, circBand, circBand1_nonneg_iff false (circCoordL_pos false c),
     circBand1_nonneg_iff true (circCoordL_pos true c)]
   exact Iff.rfl
 
-/-! ## The rounding -/
-
-/-- **The common rounding** `−(1/16) · roundedMin (1/4) (band ψ) (band r)`. -/
 def circRounding (c : sphereCircleBaseOpens) : ℝ :=
   -(1 / 16 * roundedMin rimRoundingWidth (circBand false c) (circBand true c))
 
@@ -183,7 +153,6 @@ theorem circRounding_nonpos_iff {c : sphereCircleBaseOpens} :
   rw [circRounding, neg_nonpos]
   constructor <;> intro h <;> linarith
 
-/-- **The rounding on a corner chart** is `−(1/16) ψ_std`. -/
 theorem circRounding_chart (k : Fin 4) (v : ℝ × ℝ) (hv : v ∈ rimBox 2) :
     circRounding (circCorner k v) = -(1 / 16 * standardRimRounding v) := by
   have hc := circCoordL_circCornerChart (circCornerEquiv.symm k).1 (circCornerEquiv.symm k).2 hv
@@ -191,7 +160,6 @@ theorem circRounding_chart (k : Fin 4) (v : ℝ × ℝ) (hv : v ∈ rimBox 2) :
     circBand1_circCornerInv _ _ hv.2]
   rfl
 
-/-- **The rounding is regular at its zeros.** -/
 theorem circRounding_regular (c : sphereCircleBaseOpens) (h0 : circRounding c = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) circRounding c ≠ 0 := by
   set g : sphereCircleBaseOpens → ℝ :=
@@ -237,14 +205,12 @@ theorem circRounding_regular (c : sphereCircleBaseOpens) (h0 : circRounding c = 
   rw [hfun, hR.mfderiv]
   exact smul_ne_zero (by norm_num) hgne
 
-/-- `{rounding ≤ 0} ⊆ C₁`. -/
 theorem circRounding_nonpos_subset : {c | circRounding c ≤ 0} ⊆ sphereCircleCbase := by
   intro c hc
   have h := circRounding_nonpos_iff.1 hc
   exact mem_sphereCircleCbase_iff_band.2 (nonneg_of_roundedMin_nonneg
     rimRoundingWidth_pos_CIRCB h)
 
-/-- **The rounding agrees with `C₁` outside the unit-box images of the corner charts.** -/
 theorem circRounding_agree :
     {c | circRounding c ≤ 0} \ (⋃ k, circCorner k '' rimBox 1) =
       sphereCircleCbase \ ⋃ k, circCorner k '' rimBox 1 := by
@@ -285,9 +251,8 @@ theorem circRounding_agree :
       circCornerInv_circSlack true τ (circCoordL_pos true c)]
     exact sphereCircleEquiv.symm_apply_apply c.val
 
-/-- **The rounded base is compact.** -/
 theorem isCompact_circRounding : IsCompact {c | circRounding c ≤ 0} :=
   isCompact_sphereCircleCbase.of_isClosed_subset
     (isClosed_le contMDiff_circRounding.continuous continuous_const) circRounding_nonpos_subset
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

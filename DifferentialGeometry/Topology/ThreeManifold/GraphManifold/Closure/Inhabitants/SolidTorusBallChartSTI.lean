@@ -1,27 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusInterior
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusInterior
 import DifferentialGeometry.Topology.Manifold.ClosedCellChart
-
-/-!
-# S-SOLIDTORUS (suffix `_STI`), part 1: the graph chart of the cap ball
-
-The ball zero core of the solid torus instance is the S³ cap `{Re z₂ ≥ κ}`, `κ = 4/5`. Its graph
-chart `v = (z₁, Im z₂) ∈ ℝ³ ↦ (z₁, √(1 - ‖v‖²) + i v₂)` is a partial diffeomorphism from the open
-unit ball of `ℝ³` onto the open hemisphere `{Re z₂ > 0}` of `S³`. The cap is the image of the closed
-ball of radius `3/5`.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI
 
-/-- The point of `ℝ³` with the given coordinates. -/
 def ofCoords_STI (a b c : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   a • EuclideanSpace.single 0 (1 : ℝ) + b • EuclideanSpace.single 1 (1 : ℝ) +
     c • EuclideanSpace.single 2 (1 : ℝ)
@@ -40,10 +29,8 @@ theorem norm_sq_fin_three_STI (v : EuclideanSpace ℝ (Fin 3)) :
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
   simp only [Real.norm_eq_abs, sq_abs]
 
-/-- The first coordinate `z₁ = v₀ + i v₁` of the graph chart. -/
 def graphFirst_STI (v : EuclideanSpace ℝ (Fin 3)) : ℂ := ⟨v 0, v 1⟩
 
-/-- The second coordinate `z₂ = √(1 - ‖v‖²) + i v₂` of the graph chart. -/
 def graphSecond_STI (v : EuclideanSpace ℝ (Fin 3)) : ℂ := ⟨√(1 - ‖v‖ ^ 2), v 2⟩
 
 theorem graph_norm_STI {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ ^ 2 ≤ 1) :
@@ -59,7 +46,6 @@ theorem graph_norm_STI {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ ^ 2 ≤ 1)
   rw [h1, h2, norm_sq_fin_three_STI v]
   ring
 
-
 theorem graphFirst_re_STI (v : EuclideanSpace ℝ (Fin 3)) : (graphFirst_STI v).re = v 0 := rfl
 
 theorem graphFirst_im_STI (v : EuclideanSpace ℝ (Fin 3)) : (graphFirst_STI v).im = v 1 := rfl
@@ -69,10 +55,8 @@ theorem graphSecond_re_STI (v : EuclideanSpace ℝ (Fin 3)) :
 
 theorem graphSecond_im_STI (v : EuclideanSpace ℝ (Fin 3)) : (graphSecond_STI v).im = v 2 := rfl
 
-/-- A default point of `S³` (the point `(0, 1)`), used off the source of the chart. -/
 def graphDefault_STI : SphereCarrier.{0} := sphereOfPair 0 1 (by simp)
 
-/-- The graph chart map `v ↦ (z₁, z₂)` of the hemisphere `{Re z₂ > 0}`. -/
 def graphMap_STI (v : EuclideanSpace ℝ (Fin 3)) : SphereCarrier.{0} :=
   if h : ‖v‖ ^ 2 ≤ 1 then sphereOfPair (graphFirst_STI v) (graphSecond_STI v) (graph_norm_STI h)
   else graphDefault_STI
@@ -91,7 +75,6 @@ theorem sphereSecond_graphMap_STI {v : EuclideanSpace ℝ (Fin 3)} (h : ‖v‖ 
     sphereSecond (graphMap_STI v) = graphSecond_STI v := by
   rw [graphMap_of_le_STI h, sphereSecond_sphereOfPair]
 
-/-- The inverse of the graph chart: the coordinates `(Re z₁, Im z₁, Im z₂)`. -/
 def graphInv_STI (p : SphereCarrier.{0}) : EuclideanSpace ℝ (Fin 3) :=
   ofCoords_STI (sphereFirst p).re (sphereFirst p).im (sphereSecond p).im
 
@@ -131,7 +114,6 @@ theorem contMDiff_graphInv_STI :
     rfl] at hE
   exact hE
 
-
 theorem graphFirst_contDiff_STI :
     ContDiff ℝ ∞ (fun v : EuclideanSpace ℝ (Fin 3) => graphFirst_STI v) := by
   have h : (fun v : EuclideanSpace ℝ (Fin 3) => graphFirst_STI v) =
@@ -165,8 +147,6 @@ theorem graphSecond_contDiffOn_STI :
     exact ((Real.contDiffAt_sqrt hpos.ne').comp v hin).contDiffWithinAt
   exact (hs.smul contDiffOn_const).add (h2.contDiffOn.smul contDiffOn_const)
 
-/-- **The graph chart of the hemisphere `{Re z₂ > 0}`** as a partial diffeomorphism from the open
-unit ball of `ℝ³`. -/
 def graphChart_STI :
     PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) SphereCarrier.{0} ∞ where
   toFun := graphMap_STI
@@ -232,4 +212,4 @@ def graphChart_STI :
       exact sphereSecond_graphMap_STI (by nlinarith [norm_nonneg v])
   contMDiffOn_invFun := contMDiff_graphInv_STI.contMDiffOn
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI

@@ -17,11 +17,11 @@ private def tetrahedronBoundaryMap :
     C(ULift.{u} (Simplex.boundary (Fin 4)), SimplexDegree.puncturedThreeSpace.{u}) :=
   ⟨fun p => ⟨SimplexDegree.standardTetrahedronSimplex p.down.val, by
     intro hz
-    have hz' : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.positiveTetrahedron
+    have hz' : DifferentialGeometry.RicciFlow.Surgery.Topology.positiveTetrahedron
         ((Convexity.StdSimplex.coordinateHomeomorph ℝ _).symm p.down.val) = 0 :=
       ULift.up_inj.mp hz
     obtain ⟨i, hi⟩ := p.down.property
-    exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.positiveTetrahedron_face_ne_zero
+    exact DifferentialGeometry.RicciFlow.Surgery.Topology.positiveTetrahedron_face_ne_zero
       ((Convexity.StdSimplex.coordinateHomeomorph ℝ _).symm p.down.val) i hi hz'⟩,
     by
       apply Continuous.subtype_mk

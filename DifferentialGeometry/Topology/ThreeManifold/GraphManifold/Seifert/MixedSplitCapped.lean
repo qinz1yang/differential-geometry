@@ -1,35 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
 
-/-!
-# Capping conditions of a mixed split
-
-Lane MS, tier MS3 (design `handoffs/20261004-design-ms-mixed-split.md` §1.2, §3). For a linear split
-seam `j` on side `b` of a mixed stage `σ` with split datum `S`, the split tube avoids every piece
-other than the solid torus `V` and the host `H` (`tubeMap_ne_cutMap`) and the zero torus of every
-seam other than `j` (`tubeMap_ne_seam`), hence a whole collar of each such seam
-(`exists_seam_avoid`). `CappedConditions` collects what the capped assembly needs (the text of
-lane N2c's `CappedConditions`): small positive `δ₂`, one tube, the other pieces and the
-`δ₂`-collars of the other seams in the interior of the core; `exists_cappedConditions` gives them
-for all small `δ₂`. `disjoint_seamTorus_surgeryRegion` is the zero-torus avoidance asked by
-`MixedSplit` for the protected seams. The proofs are lane N2c's
-(`Seifert/MoveSplitCappedSurgery.lean`, `Seifert/MoveSplitCappedBelow.lean`) with the elementary
-presentation replaced by the mixed stage; the generic `core_of_not_tube` and `exists_seam_avoid`
-are restated here so that no file depending on the side-data ledger item is imported.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (sideHeight isLocalDiffeomorphAt_clampDisc
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (sideHeight isLocalDiffeomorphAt_clampDisc
   isLocalDiffeomorphAt_clampPants pieceChart_ne_cutMap)
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -133,13 +116,13 @@ theorem tubeMap_ne_seam {q : S2 × ℝ} (hq : |q.2| < 3) {c : Fin σ.toTorus.pai
     exact (σ.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampDisc hn)).symm
   · rw [C.tubeMap_of_zero h1, SplitTube.SplitCharts.seamModel_of_zero h1]
     intro he
-    have hmem : σ.seamCoord j b ((GC.GraphManifold.unitOf (SplitTube.planeOf q.1),
+    have hmem : σ.seamCoord j b ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (SplitTube.planeOf q.1),
         SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
         (σ.toTorus.seam j).source := by
       rw [σ.toTorus.seam_source, seamCoord_apply, neg_zero]
       change -1 < sideHeight b 0 ∧ sideHeight b 0 < 1
       cases b <;> simp [sideHeight]
-    have h2 : C.seam ((GC.GraphManifold.unitOf (SplitTube.planeOf q.1),
+    have h2 : C.seam ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (SplitTube.planeOf q.1),
         SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
         (σ.toTorus.seam j).target := (σ.toTorus.seam j).map_source' hmem
     rw [he] at h2
@@ -202,4 +185,4 @@ theorem exists_cappedConditions (hT : T = σ.splitSeamTube S hlin) :
   · intro c hc τ s hs
     exact core_of_not_tube (hav c hc τ s (lt_of_lt_of_le hs (h3.trans (hc₀ c))))
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

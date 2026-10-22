@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RayExhaustionConvex
 
-/-!
-# Consumers of the shaving step (S-SHAVE group 3)
-
-`shave_rayExhaustion_sublevel_dim_two`: on a connected noncompact complete surface with `sec ≥ 0`,
-the first shave of a nonempty flag set `C_t = {rayExhaustion o ≤ t}` of LFR21 (lane CMS-A,
-`isCompact_isTotallyConvexFinite_rayExhaustion_sublevel`): `∂C_t ≠ ∅` (Mathlib's
-`nonempty_frontier_iff`, since `C_t` is compact and `M` is not), and the maximal set of
-`d(·, ∂C_t)` on `C_t` is compact, nonempty, totally convex, inside `C_t`, with empty interior
-(`isCompact_isTotallyConvexFinite_argmax_infDist_frontier`). The frozen concavity statement itself
-is consumed verbatim in `ShaveConcavityConsumers.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +23,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **The first shave of a flag set `C_t` on a connected noncompact surface** (`sec ≥ 0`). -/
 theorem shave_rayExhaustion_sublevel_dim_two [ConnectedSpace M] [NoncompactSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

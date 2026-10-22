@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Boundary.Normal.Outward
 
-
 noncomputable section
 
 open Set Function Topology Bundle Manifold MeasureTheory

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraphRow
 
-/-!
-# Consumers of the CGP06 row
-
-* `cgp06_existsUnique_parameter`: every point of the open image of the retained coordinate has
-  exactly one graph parameter in the ball, and it is the value of the smooth inverse.
-* `cgp06_continuousOn_inverse`: the inverse is continuous on the open image and maps it into the
-  parameter ball (the chart property used by CGP07's one-sheet argument).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +12,6 @@ namespace DifferentialGeometry.Analysis
 variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ H] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- CGP06 consumer: under the CGP06 hypotheses there is a smooth inverse `σ` on the open image
-such that every image point `y` has exactly one parameter in the ball, namely `σ y`. -/
 theorem cgp06_existsUnique_parameter
     (L : Submodule ℝ H) (π : H →L[ℝ] F) (hπ : ‖π‖ ≤ 1)
     {m a R : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m)
@@ -41,8 +30,6 @@ theorem cgp06_existsUnique_parameter
   rw [hσs]
   exact ⟨hs, rfl, fun t ht hts => hinj ht hs hts⟩
 
-/-- CGP06 consumer: the inverse of the retained coordinate is continuous on the open image and
-maps it into the parameter ball. -/
 theorem cgp06_continuousOn_inverse
     (L : Submodule ℝ H) (π : H →L[ℝ] F) (hπ : ‖π‖ ≤ 1)
     {m a R : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m)

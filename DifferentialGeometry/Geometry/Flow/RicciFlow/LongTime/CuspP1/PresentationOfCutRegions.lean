@@ -5,13 +5,11 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- A preconnected set avoiding the boundaries of the closed pieces lies in one open piece or in
-the complement of all closed pieces. -/
 theorem classify_CPG {Y : Type*} [TopologicalSpace Y] {n : ℕ} (U Cl : Fin n → Set Y)
     (hUo : ∀ i, IsOpen (U i)) (hUd : Pairwise fun i j => Disjoint (U i) (U j))
     (hCc : ∀ i, IsClosed (Cl i)) (hUC : ∀ i, U i ⊆ Cl i) (X : Set Y)
@@ -53,7 +51,7 @@ theorem classify_CPG {Y : Type*} [TopologicalSpace Y] {n : ℕ} (U Cl : Fin n �
     · exact absurd (Set.mem_iUnion₂.mpr (by simpa using h2 hx0)) (Set.disjoint_left.mp hd hi0)
   · right; exact h
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem isOpen_coreInteriorImage_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
@@ -118,4 +116,4 @@ theorem range_diff_subset_ports_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj
   obtain ⟨q, y, rfl⟩ := Set.mem_iUnion.mp hb
   exact Set.mem_iUnion.mpr ⟨q, y, (coreMap_boundary_CPG L j hj i q y).symm⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

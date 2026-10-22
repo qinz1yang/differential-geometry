@@ -9,7 +9,7 @@ open Bundle Manifold Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Tensor
 open DifferentialGeometry.Geometry.Connection (metricLoweredConnectionDifferenceField)
 open scoped Manifold ContDiff BigOperators

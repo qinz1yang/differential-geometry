@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugPlanarSides
 
-/-!
-Actual strict fibre-circle and paired product signs in the bounded fibre plug.
-The original filling, product identifications and strip coordinates are retained.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 theorem fibrePlug_circleHalf_connected (t : Bool) :
     IsConnected {ν : Circle | 0 < sgnR t * (-((ν : ℂ).re))} := by
@@ -119,9 +114,9 @@ theorem fibrePlug_hostInv_boundary (l : Fin 3) (θ : Circle) :
       norm_num [mul_comm]
     convert he using 1; norm_num [Complex.real_smul]
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 universe u
 
@@ -373,4 +368,4 @@ theorem fibrePlugSide_disjoint (hn : E.toTorus.pairing.count = 1) :
     linarith
   · exact disjoint_left.mp (E.fibrePlugSolidSide_disjoint h hlin hn) hx hy
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

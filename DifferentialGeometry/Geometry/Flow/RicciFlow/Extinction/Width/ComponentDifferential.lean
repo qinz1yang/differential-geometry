@@ -4,8 +4,8 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -33,7 +33,6 @@ theorem differential_subtypeVal (U : TopologicalSpace.Opens Q)
   rw [hext, hd]
   rfl
 
-
 theorem conformal_subtypeVal (g : SmoothRiemannianMetric I Q)
     (U : TopologicalSpace.Opens Q)
     (v : SmoothDisk (I := I) (Q := U)) (u : SmoothDisk (I := I) (Q := Q))
@@ -50,4 +49,4 @@ theorem conformal_subtypeVal (g : SmoothRiemannianMetric I Q)
     rw [hd z X, hd z Y, hmap z]
   simp only [hi]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.ReloweringFlux
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq metricDiffSq_def reLower)
@@ -159,4 +159,4 @@ theorem forward_uniqueness_corrected_flux_norm_sq_le
     _ ≤ 2 * (C_U * d) + 2 * (C_V * d) := by linarith
     _ = (2 * C_U + 2 * C_V) * d := by ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

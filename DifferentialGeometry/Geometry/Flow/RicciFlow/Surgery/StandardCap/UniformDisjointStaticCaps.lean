@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
 private abbrev UniformE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev UniformIC := (𝓡 2).prod 𝓘(ℝ)
@@ -178,4 +178,4 @@ theorem exists_uniform_disjoint_static_caps :
       x₀ (fun _ => m + 6) d₀ (fun _ => rfl) hrec d hmap hside w hw
   · exact fun b => placedCap I hδ f hf hdisj hs R c hc U g b (d b) (w b)
   · exact fun b => placedCollar I hδ f hf hdisj hs R c hc U g b (d b) (w b)
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

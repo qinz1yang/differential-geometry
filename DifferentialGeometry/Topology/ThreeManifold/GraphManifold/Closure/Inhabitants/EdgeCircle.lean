@@ -1,27 +1,20 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RegularCut
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RegularCut
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
 
-/-!
-A genuine hemisphere solid torus in the sphere-circle product has its circle projection,
-boundary rotation, and an embedded closed disk fibre in the native half-space model.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.Seifert GC.GraphManifold DifferentialGeometry.Manifold
+open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -173,4 +166,4 @@ def standardEdgeCirclePiece : EdgeCirclePiece (NoCuts.carrier sphereTwoTimesCirc
     rw [ModelWithCorners.interior_eq_univ]
     exact mem_univ y
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

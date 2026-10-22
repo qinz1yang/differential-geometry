@@ -6,16 +6,14 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {η : ℝ} {b : E.RetainedBoundaryIndex}
 
-/-- The inclusion of a presented static cap into the output stage does not increase the length
-distance (it is a local isometry). -/
 theorem inclusion_edist_le_S14 (S : E.PresentedStaticCap fixed D m η b)
     (u v : S.witness.Output) :
     riemannianEDistOf E.outputMetric (S.inclusion u) (S.inclusion v) ≤
@@ -33,8 +31,6 @@ theorem inclusion_edist_le_S14 (S : E.PresentedStaticCap fixed D m η b)
       simpa only [one_mul] using (S.inclusion_metric x v v).ge) u v
   simpa using h
 
-/-- Cylinder coordinates `tip ≤ z ≤ 1` of a presented static cap: the region replaced by the cap
-together with the first unit of retained collar. -/
 def capBandBuf_S14 (S : E.PresentedStaticCap fixed D m η b) : Set (neckBuffer S.delta) :=
   {x | S.witness.tipCoordinate ≤ x.1.2 ∧ x.1.2 ≤ 1}
 
@@ -70,12 +66,10 @@ theorem isCompact_capBandBuf_S14 (S : E.PresentedStaticCap fixed D m η b) :
       exact ⟨⟨x, hsub hx⟩, ⟨hx.2.1, hx.2.2⟩, rfl⟩
   exact (Topology.IsInducing.subtypeVal.isCompact_iff).mpr (himg ▸ hT)
 
-/-- The central-domain version of `capBandBuf_S14`. -/
 def capBandDom_S14 (S : E.PresentedStaticCap fixed D m η b) :
     Set (neckCentralDomain S.delta) :=
   {x | x.1 ∈ capBandBuf_S14 S}
 
-/-- Central-domain point with prescribed cylinder coordinates. -/
 def centralPt_S14 {δ : ℝ} (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (h1 : -δ⁻¹ < z) (h2 : z < δ⁻¹) :
     neckCentralDomain δ :=
   ⟨⟨(y, z), by
@@ -222,4 +216,4 @@ theorem collapse_volume_le_band_S14 (S : E.PresentedStaticCap fixed D m η b) :
   simp only [f, Function.leftInverse_invFun hΦ.injective y1, Function.leftInverse_invFun hΦ.injective y2]
   exact (inclusion_edist_le_S14 S _ _).trans (hUle y1 hy1 y2 hy2)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

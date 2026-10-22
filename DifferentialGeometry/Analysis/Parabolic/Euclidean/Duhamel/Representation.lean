@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
 
 noncomputable section
 
-
 open Asymptotics Filter Matrix MeasureTheory Real Set
 open scoped NNReal RealInnerProductSpace Topology
 

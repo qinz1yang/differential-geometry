@@ -59,7 +59,7 @@ noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.SolutionOn
+namespace DifferentialGeometry.RicciFlow.SolutionOn
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -166,7 +166,7 @@ theorem exists_first_scalar_derivative_contact_above_scalar_bound
     rw [max_eq_right hy] at hb
     exact ⟨hconvert τ y hy (sub_nonpos.mp hb.1), sub_nonpos.mp hb.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.SolutionOn
+end DifferentialGeometry.RicciFlow.SolutionOn
 
 end
 end

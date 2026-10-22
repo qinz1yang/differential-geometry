@@ -12,10 +12,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -340,8 +340,6 @@ theorem exists_presentedStaticCap_neck_heq_of_finiteMetricEvent_terminal (hD : 0
   intro e he
   exact ⟨he.1, fun b => (he.2 b).imp fun S h => ⟨h.1, h.2.1, h.2.2.1⟩⟩
 
-/-- Choose the presented static cap family of a finite metric event, retaining the boundary labels,
-original neck data and window equations. -/
 def finitePresentedStaticCaps (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -401,8 +399,6 @@ def finitePresentedStaticCaps (hD : 0 < D) :
     hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   exact chooseDependentFamily hex
 
-/-- Choose the presented static cap family using the specified incoming slab and terminal metric,
-retaining the boundary labels, original neck data and window equations. -/
 def finitePresentedStaticCapsOfTerminal (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -820,7 +816,7 @@ theorem exists_metricCutCapEvent_presentedStaticCap (hD : 0 < D) :
   obtain ⟨S, _, _, _⟩ := hcap b
   exact ⟨S⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 

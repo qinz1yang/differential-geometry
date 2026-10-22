@@ -2,12 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Poin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformMetricTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.UniformCoordinateJets
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -61,7 +60,6 @@ variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
 
 include hsource hG hconv
 
-
 theorem pointed_extension_inner_uniform_on_closed_time
     (ha : a ≤ 0) (x : L.M) (v w : TangentSpace I x) :
     TendstoUniformlyOn (fun i t => (G i t).inner x v w)
@@ -101,7 +99,6 @@ theorem pointed_extension_inner_uniform_on_closed_time
     dsimp only [S]
     constructor <;> nlinarith [mul_nonneg hδ.le hS]
   simpa only [Real.dist_eq, abs_sub_comm] using hbound.trans_lt hsmall
-
 
 theorem pointed_spatial_jets_uniform_on_closed_time
     (hdim : Module.finrank ℝ E = 3)
@@ -158,4 +155,4 @@ theorem pointed_spatial_jets_uniform_on_closed_time
       (chartBasisVecFiber (I := I) x₀ j ((extChartAt I x₀).symm y))
       (chartBasisVecFiber (I := I) x₀ k ((extChartAt I x₀).symm y))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

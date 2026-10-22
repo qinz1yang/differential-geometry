@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.RadialFlat
 
-/-!
-# SF4(a): the exponential map of a complete flat metric (clause (FC), smooth metrics)
-
-For a complete smooth Riemannian metric with vanishing curvature, `exp_p : T_pM → M` is a local
-diffeomorphism whose differential is a linear isometry from `(T_pM, g_p)` at every point, a covering
-map, and onto (`flat_expMapIntrinsic_isLocalIsometry_isCoveringMap`). These are the tree's
-`RadialFlat` results, collected in the form of W4-F7c's clause (FC). We add the metric form:
-`exp_p` is `1`-Lipschitz from `(T_pM, g_p)` (`edist_expMapIntrinsic_le_of_flat`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +24,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- SF4(a) = clause (FC) for a smooth complete flat metric: `exp_p` is a local diffeomorphism, its
-differential is an isometry from `g_p` at every point, and it is a surjective covering map. -/
 theorem flat_expMapIntrinsic_isLocalIsometry_isCoveringMap [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
@@ -60,7 +48,6 @@ theorem flat_expMapIntrinsic_isLocalIsometry_isCoveringMap [ConnectedSpace M]
   obtain ⟨v, hv, -⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm p q
   exact ⟨v, hv⟩
 
-/-- The differential of a flat `exp_p` preserves the extended norm of `g`. -/
 theorem enorm_mfderiv_expMapIntrinsic_of_flat
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
@@ -72,7 +59,6 @@ theorem enorm_mfderiv_expMapIntrinsic_of_flat
   rw [hEnorm, ← expMapIntrinsic_mfderiv_inner_of_riemannOp_eq_zero (I := I) g hEnorm hR p u w w,
     real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg _), ofReal_norm]
 
-/-- SF4(a), metric form: a flat `exp_p` is `1`-Lipschitz from `(T_pM, g_p)`. -/
 theorem edist_expMapIntrinsic_le_of_flat
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)

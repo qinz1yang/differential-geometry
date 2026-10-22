@@ -5,16 +5,6 @@ import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 
-/-!
-# O-MY-R5 G2a：盘的全纯自同构是 Möbius（R5-B(ii) degree-one factor rigidity 的最后一步）
-
-`φ` 在开单位盘 `D°` 上全纯、`MapsTo` / `InjOn` / `SurjOn D° D°` ⇒ `φ = diskMobius_R5 a c`
-（`‖a‖ < 1`，`‖c‖ = 1`）。
-证明：`φ b = 0`，`ψ := φ ∘ m_{−b}` 固定 0；`ψ` 的逆 `χ` 连续（开映射定理），在 `ψ` 的非临界像处由反函数定理
-全纯，临界点孤立 ⇒ 用可去奇点填 ⇒ `χ` 全纯；Schwarz 双向 ⇒ `‖ψ z‖ = ‖z‖` ⇒ `ψ z / z` 模常 1 ⇒ 常数（max modulus）
-⇒ identity theorem ⇒ `ψ = c · id`。**不需要**"临界点 ⇒ 非局部单射"的局部结构。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -23,7 +13,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- `|1 − ā z|² − |z − a|² = (1 − |a|²)(1 − |z|²)`。 -/
 theorem normSq_one_sub_conj_mul_sub_normSq_R5 (a z : ℂ) :
     Complex.normSq (1 - conj a * z) - Complex.normSq (z - a) =
       (1 - Complex.normSq a) * (1 - Complex.normSq z) := by
@@ -31,7 +20,6 @@ theorem normSq_one_sub_conj_mul_sub_normSq_R5 (a z : ℂ) :
     Complex.mul_im, Complex.conj_re, Complex.conj_im, Complex.one_re, Complex.one_im]
   ring
 
-/-- Möbius 把开盘映进开盘。 -/
 theorem norm_diskMobius_lt_one_R5 {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 1) (hz : ‖z‖ < 1) :
     ‖diskMobius_R5 a c z‖ < 1 := by
   have hden := one_sub_conj_mul_ne_zero_R5 ha hz.le
@@ -54,7 +42,6 @@ theorem norm_diskMobius_lt_one_R5 {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖
   rw [norm_div, norm_mul, hc, one_mul, div_lt_one (norm_pos_iff.mpr hden)]
   exact hnorm
 
-/-- `m_{−a} ∘ m_a = id` on the closed disk（`m_a := diskMobius_R5 a 1`）。 -/
 theorem diskMobius_neg_comp_R5 {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 1) :
     diskMobius_R5 (-a) 1 (diskMobius_R5 a 1 z) = z := by
   have hD := one_sub_conj_mul_ne_zero_R5 ha hz
@@ -77,15 +64,12 @@ theorem diskMobius_neg_comp_R5 {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 
     linear_combination key
   rw [hE, hN, div_div_div_cancel_right₀ hD, mul_div_assoc, div_self h1a, mul_one]
 
-/-- `m_a(a) = 0`。 -/
 theorem diskMobius_self_R5 (a c : ℂ) : diskMobius_R5 a c a = 0 := by
   simp [diskMobius_R5]
 
-/-- `m_{−a}(0) = a`。 -/
 theorem diskMobius_neg_zero_R5 (a : ℂ) : diskMobius_R5 (-a) 1 0 = a := by
   simp [diskMobius_R5]
 
-/-- Möbius 在开盘上全纯。 -/
 theorem differentiableOn_diskMobius_R5 {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
     DifferentiableOn ℂ (diskMobius_R5 a c) (ball 0 1) := by
   intro z hz
@@ -97,7 +81,6 @@ theorem differentiableOn_diskMobius_R5 {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
   · fun_prop
   · exact one_sub_conj_mul_ne_zero_R5 ha hz'
 
-/-- 固定 0 的盘自同构是旋转：`ψ` 在 `D°` 全纯、双射、`ψ 0 = 0` ⇒ `ψ = c · id`，`‖c‖ = 1`。 -/
 theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
     (hd : DifferentiableOn ℂ ψ (ball 0 1)) (hmaps : MapsTo ψ (ball 0 1) (ball 0 1))
     (hinj : InjOn ψ (ball 0 1)) (hsurj : SurjOn ψ (ball 0 1) (ball 0 1)) (h0 : ψ 0 = 0) :
@@ -111,12 +94,10 @@ theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
     rw [hB, mem_ball_zero_iff]
     norm_num
   have han : AnalyticOnNhd ℂ ψ B := hd.analyticOnNhd hBo
-  -- 逆映射 `χ`
   let χ : ℂ → ℂ := Function.invFunOn ψ B
   have hχB : ∀ w ∈ B, χ w ∈ B := fun w hw => Function.invFunOn_mem (hsurj hw)
   have hψχ : ∀ w ∈ B, ψ (χ w) = w := fun w hw => Function.invFunOn_eq (hsurj hw)
   have hχψ : ∀ z ∈ B, χ (ψ z) = z := fun z hz => hinj.leftInvOn_invFunOn hz
-  -- 开映射
   have hopen : ∀ s ⊆ B, IsOpen s → IsOpen (ψ '' s) := by
     rcases han.is_constant_or_isOpen hBc with ⟨w, hw⟩ | hopen
     · exfalso
@@ -140,7 +121,6 @@ theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
         exact hzt
     rw [heq]
     exact hopen _ inter_subset_right (ht.inter hBo)
-  -- 非临界点处 `χ` 可微
   have hreg : ∀ w ∈ B, deriv ψ (χ w) ≠ 0 → DifferentiableAt ℂ χ w := by
     intro w hw hne
     have hψd : HasDerivAt ψ (deriv ψ (χ w)) (χ w) :=
@@ -150,7 +130,6 @@ theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
       exact hψχ y hy
     exact (HasDerivAt.of_local_left_inverse (hχcont.continuousAt (hBo.mem_nhds hw)) hψd hne
       hfg).differentiableAt
-  -- 临界点孤立
   have hiso : ∀ z ∈ B, ∀ᶠ z' in 𝓝[≠] z, deriv ψ z' ≠ 0 := by
     intro z hz
     rcases ((han z hz).deriv).eventually_eq_zero_or_eventually_ne_zero with hzero | hne
@@ -173,7 +152,6 @@ theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
       have hε2 : ε / 2 = 0 := by exact_mod_cast this
       linarith
     · exact hne
-  -- `χ` 在 `B` 上全纯（可去奇点）
   have hχd : DifferentiableOn ℂ χ B := by
     intro w hw
     have hev : ∀ᶠ w' in 𝓝[≠] w, deriv ψ (χ w') ≠ 0 := by
@@ -196,7 +174,6 @@ theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
     have hfull := (Complex.differentiableOn_compl_singleton_and_continuousAt_iff hs).mp
       ⟨hds, hχcont.continuousAt (hBo.mem_nhds hw)⟩
     exact (hfull.differentiableAt hs).differentiableWithinAt
-  -- Schwarz 双向
   have hχ0 : χ 0 = 0 := by
     have := hχψ 0 h0B
     rwa [h0] at this
@@ -210,7 +187,6 @@ theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
       (fun v hv => ball_subset_closedBall (hχB v hv)) hχ0 (mem_ball_zero_iff.mp hψzB)
     rw [hχψ z hz] at h2
     exact le_antisymm h1 h2
-  -- `ψ z / z` 在 `ball (1/2) (1/2)` 上模常 1 ⇒ 常数
   set U : Set ℂ := ball ((1 : ℂ) / 2) (1 / 2) with hU
   have hUB : U ⊆ B := by
     intro v hv
@@ -252,7 +228,6 @@ theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
   intro z hz
   exact han.eqOn_of_preconnected_of_eventuallyEq hlin hBc (hUB hcU) hloc hz
 
-/-- **G2a**：开盘的全纯双射自映射是 Möbius。 -/
 theorem diskMobius_of_bijOn_ball_R5 {φ : ℂ → ℂ}
     (hd : DifferentiableOn ℂ φ (ball 0 1)) (hmaps : MapsTo φ (ball 0 1) (ball 0 1))
     (hinj : InjOn φ (ball 0 1)) (hsurj : SurjOn φ (ball 0 1) (ball 0 1)) :
@@ -295,10 +270,5 @@ theorem diskMobius_of_bijOn_ball_R5 {φ : ℂ → ℂ}
   rw [hmm' w hw] at h
   rw [h]
   simp only [m', diskMobius_R5, one_mul, mul_div_assoc]
-
-/-- consumer：恒等映射是盘自同构，G2a 给出 `id = diskMobius_R5 a c`（在开盘上）。 -/
-example : ∃ a c : ℂ, ‖a‖ < 1 ∧ ‖c‖ = 1 ∧ EqOn id (diskMobius_R5 a c) (ball 0 1) :=
-  diskMobius_of_bijOn_ball_R5 differentiableOn_id (fun _ h => h) (injOn_id _)
-    (fun w hw => ⟨w, hw, rfl⟩)
 
 end DifferentialGeometry.Geometry

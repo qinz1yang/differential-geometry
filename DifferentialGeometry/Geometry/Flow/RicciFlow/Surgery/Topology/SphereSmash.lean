@@ -6,12 +6,11 @@ import Mathlib.Data.Fin.VecNotation
 noncomputable section
 open Set Filter
 open scoped Topology unitInterval Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private def smashSphereNorth : Sphere 2 :=
   ⟨EuclideanSpace.single 2 1, by
     simp [Sphere, PiLp.norm_single]⟩
-
 
 def sphereCircleWedge : Set (Sphere 2 × Circle) :=
   {p | p.1 = smashSphereNorth ∨ p.2 = 0}
@@ -33,7 +32,6 @@ def sphereCircleSmashSetoid : Setoid (Sphere 2 × Circle) where
       · exact Or.inr hab
       · exact Or.inr ⟨hab.1, hbc.2⟩
 
-
 abbrev SphereCircleSmash := Quotient sphereCircleSmashSetoid
 
 def sphereCircleSmashQuotient : C(Sphere 2 × Circle, SphereCircleSmash) :=
@@ -41,7 +39,6 @@ def sphereCircleSmashQuotient : C(Sphere 2 × Circle, SphereCircleSmash) :=
 
 def sphereCircleSmashBase : SphereCircleSmash :=
   sphereCircleSmashQuotient (smashSphereNorth, 0)
-
 
 def cubeSphereCircleParameter : C(I^(Fin 3), Sphere 2 × Circle) where
   toFun z := (sphereCubeParameter ![z 0, z 1], ((z 2 : ℝ) : Circle))
@@ -54,7 +51,6 @@ def smashCubeParameter : C(I^(Fin 3), SphereCircleSmash) :=
   sphereCircleSmashQuotient.comp cubeSphereCircleParameter
 
 private def openCubeCoordinate (t : ℝ) : ℝ := (2 * t - 1) / (t * (1 - t))
-
 
 def orientedSphereTwoInterior (x : EuclideanSpace ℝ (Fin 2)) : ThreeSpace :=
   let u := openCubeCoordinate (x 0)
@@ -93,7 +89,6 @@ theorem sphereThreeCubeVector_norm (z : I^(Fin 3)) : ‖sphereThreeCubeVector z�
     field_simp [hd]
     ring
   nlinarith only [hsq, norm_nonneg (sphereThreeCubeVector z)]
-
 
 private def sphereTwoInteriorParam (p : ℝ × ℝ) : ThreeSpace :=
   WithLp.toLp 2 ![2 * p.1 / (1 + p.1 ^ 2 + p.2 ^ 2), -2 * p.2 / (1 + p.1 ^ 2 + p.2 ^ 2),
@@ -1377,7 +1372,6 @@ theorem standardSmashHomeomorph_cube :
       C(SphereCircleSmash, Sphere 3)).comp smashCubeParameter = sphereThreeCubeParameter :=
   (Classical.choose_spec exists_unique_standardSmashHomeomorph).1
 
-
 theorem sphereCubeParameter_interior (z : I^(Fin 2)) (hz : z ∉ Cube.boundary (Fin 2)) :
     (sphereCubeParameter z : ThreeSpace) =
       orientedSphereTwoInterior (WithLp.toLp 2 (fun i => (z i : ℝ))) := by
@@ -1702,9 +1696,6 @@ theorem sphereTwo_parameter_positive (x : EuclideanSpace ℝ (Fin 2))
     fderiv_two_one_zero x hx, fderiv_two_one_one x hx, fderiv_two_one_two x hx,
     orientedSphereTwoInterior_eq_param, sphereTwoInteriorParam, PiLp.toLp_apply,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  -- The two Jacobian factors `du`, `dv` are compound rational expressions; keeping them as
-  -- opaque atoms leaves `field_simp`/`ring` a polynomial identity in two variables instead
-  -- of one in six atoms.
   generalize hdu_def : ((2 * (x 0) ^ 2 - 2 * (x 0) + 1) / ((x 0) * (1 - (x 0))) ^ 2) = du
   generalize hdv_def : ((2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2) = dv
   have hdu : 0 < du := by
@@ -1725,7 +1716,6 @@ theorem sphereTwo_parameter_positive (x : EuclideanSpace ℝ (Fin 2))
   convert hpos using 1
   field_simp
   ring
-
 
 private lemma sp_fderiv_single_eq_deriv {m : ℕ}
     (f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin m))
@@ -1802,10 +1792,6 @@ private lemma sp_deriv_quad_div (b c2 s : ℝ) :
   simp only [deriv_const, deriv_fun_pow (f := fun s : ℝ => s) differentiableAt_id 2, deriv_id'']
   field_simp
   ring
-
-
-
-
 
 private lemma sp_deriv_three_00 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
     deriv (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 0 1)) 0) 0 =
@@ -2095,7 +2081,6 @@ private lemma sp_deriv_three_23 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     try ring
   simpa only [Function.comp_def] using hmain
 
-
 private lemma fin_succ_two_eq_three : (Fin.succ 2 : Fin 4) = 3 := rfl
 
 private lemma fin4_succAbove_one_zero : (1 : Fin 4).succAbove (0 : Fin 3) = 0 := by decide
@@ -2145,7 +2130,6 @@ private lemma sp_geoA_det (u v w : ℝ) :
     Matrix.cons_val_two, Matrix.cons_val_three, Matrix.vecHead, Matrix.vecTail,
     Function.comp_apply, Fin.isValue, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
   ring
-
 
 private lemma spGeoA_apply_00 (u v w : ℝ) :
     spGeoA u v w 0 0 = 2 * u := by
@@ -2520,8 +2504,6 @@ theorem standardSmash_parameter_positive (x : ThreeSpace)
       openCubeCoordinate (x 2) ^ 2 := by positivity
   positivity
 
-
-
 theorem standardSmashHomeomorph_interior (z : I^(Fin 3))
     (hz : z ∉ Cube.boundary (Fin 3)) :
     (standardSmashHomeomorph (smashCubeParameter z) : EuclideanSpace ℝ (Fin 4)) =
@@ -2531,4 +2513,4 @@ theorem standardSmashHomeomorph_interior (z : I^(Fin 3))
   dsimp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, sphereThreeCubeParameter] at h
   simpa [sphereThreeCubeVector, hz] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

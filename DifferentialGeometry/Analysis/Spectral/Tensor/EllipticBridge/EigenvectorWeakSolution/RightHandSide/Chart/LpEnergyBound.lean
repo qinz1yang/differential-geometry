@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartialLpLimitBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Regularity
 
-
 open DifferentialGeometry.Analysis.Spectral
 noncomputable section
 
@@ -244,7 +243,6 @@ theorem eLpNorm_tensorL2ChartComponent_le_uniform
 section AtomBounds
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
-
 
 omit [CompleteSpace E] in
 private lemma eigenvectorChartComponentFun_eLpNorm_le_energy

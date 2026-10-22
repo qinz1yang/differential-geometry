@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
@@ -18,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance bumpMetricC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem exists_bump_metric_time_jets_of_tower
     (R : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U] [SigmaCompactSpace U]
@@ -65,5 +63,4 @@ theorem exists_bump_metric_time_jets_of_tower
     exact hd.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => hmetric s x) (hmetric t x)
   | succ q => exact hCderiv (q + 1) t ht x
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

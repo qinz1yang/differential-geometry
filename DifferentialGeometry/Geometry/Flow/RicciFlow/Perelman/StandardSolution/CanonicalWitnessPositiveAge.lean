@@ -10,10 +10,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem nonempty_positiveAge_tangentOrientation :
     Nonempty (Surgery.Topology.TangentOrientationSection (EuclideanSpace ℝ (Fin 3))) := by
@@ -104,4 +104,4 @@ theorem PartialStandardSolution.exists_canonicalWitness_with_cap_neck_charts_of_
   · have h1 := mul_nonpos_of_nonneg_of_nonpos ht0 hR0.le
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

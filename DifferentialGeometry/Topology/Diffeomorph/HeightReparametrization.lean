@@ -75,7 +75,6 @@ theorem exists_compact_isotopy_height_reparametrization
   have h := htrack t ht z hz
   rwa [hA0] at h
 
-
 theorem exists_eq_exponential_on_Iic
     {a b m μ : ℝ} (hab : a < b) (hbm : b < m) (hμ : 0 < μ) :
     ∃ ψ : ℝ ≃ₘ[ℝ] ℝ,
@@ -181,6 +180,5 @@ theorem exists_eq_exponential_on_Iic
   have hψ : (ψ : ℝ → ℝ) = g := rfl
   exact ⟨ψ, hψ ▸ hgp, fun t ht => (congrFun hψ t).trans (hglo t ht),
     fun t ht => (congrFun hψ t).trans (hghi t ht)⟩
-
 
 end Diffeomorph

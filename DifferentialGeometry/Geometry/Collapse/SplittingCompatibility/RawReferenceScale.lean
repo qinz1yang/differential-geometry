@@ -1,17 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RawScaleThreshold
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-/-!
-An original splitting measured at its own scale is normalized at a reference centre without
-changing its map. Inverse source scaling cancels exactly, leaving the reference metric and
-the prescribed scaled original Euclidean coordinates with their original residual values.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -63,4 +57,4 @@ theorem exists_reference_scaled_raw_splitting {X : Type u} {A : Type v}
   rw [hsource] at hresult
   exact hresult
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

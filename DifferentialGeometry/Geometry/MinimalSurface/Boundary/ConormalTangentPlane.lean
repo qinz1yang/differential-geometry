@@ -55,8 +55,6 @@ private theorem mfderiv_one_eq_of_real_trace {F₁ F₂ : ℂ → M} {x : ℝ}
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M]
 
--- This is the range argument of TransverseConormal, without its transverse
--- contradiction: cancellation puts the entire second tangent plane in the first.
 private theorem mfderivWithin_range_le_of_conormal_sum_eq_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F₁ F₂ : ℂ → M} {S : Set ℂ} {z : ℂ}
     (hi₂ : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₂ S z))
@@ -117,9 +115,6 @@ private theorem mfderivWithin_range_le_of_conormal_sum_eq_zero
   rw [hw, map_add, map_smul, map_smul]
   exact R.add_mem (R.smul_mem _ (hT₂R)) (R.smul_mem _ hN₂R)
 
-/-- Two regular one-sided sheets with the same seam tangent and cancelling
-original-metric inward conormals have the same tangent plane. No transversality
-or ambient dimension assumption is used. -/
 theorem mfderivWithin_range_eq_of_conormal_sum_eq_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F₁ F₂ : ℂ → M} {S : Set ℂ} {z : ℂ}
     (hi₁ : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ S z))
@@ -140,11 +135,6 @@ theorem mfderivWithin_range_eq_of_conormal_sum_eq_zero
         (show E from inwardConormalWithin g F₁ S z)).trans hcancel)
   · exact mfderivWithin_range_le_of_conormal_sum_eq_zero g hi₂ hsame hcancel
 
-/-- Apply the actual one-sided conormal cancellation to smooth extensions of
-both sheets. Equality on the one-sided source transports the derivatives;
-equality along the real seam derives their common tangential derivative.
-The output concerns the literal two extensions and supplies both rank and
-plane equality for the common-projection inverse theorem. -/
 theorem mfderiv_range_eq_of_trace_conormal_cancellation
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {F₁ F₂ U₁ U₂ : ℂ → M} {S : Set ℂ} {x : ℝ}
@@ -193,10 +183,6 @@ theorem mfderiv_range_eq_of_trace_conormal_cancellation
     have hR₂ := congrArg (fun L : ℂ →L[ℝ] E => LinearMap.range L.toLinearMap) hD₂
     exact hR₁.symm.trans (hrange.trans hR₂)
 
-/-- The cancelling one-sided sheets have common graph germs for a prescribed
-original-metric projection. Both graph maps remain their literal smooth
-extensions. The common target is small enough for every interpolation segment
-to remain in the original ambient chart. -/
 theorem exists_chart_graph_germs_of_trace_conormal_cancellation
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {F₁ F₂ U₁ U₂ : ℂ → M} {S s₁ s₂ : Set ℂ} {x : ℝ}

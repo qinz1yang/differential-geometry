@@ -7,7 +7,7 @@ noncomputable section
 
 open Set Filter
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -44,4 +44,4 @@ theorem DepthExtendable.congr (h : DepthExtendable H t y R σ T)
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

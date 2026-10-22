@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResE4ThDefMJ
 
-/-!
-# MJ G2：DT 行 θ₀ 尾核 ⇒ `DrvResE4_DT_V11`（引擎供给桥，后缀 `_MJ`）
-
-见 `P6DrvResE4ThDefMJ`。本文件：`thetaJ_MJ`（T0K 供给的 Θ，元组由 `(ε, Ctime)` 定出）、
-Icc → 数值转换、桥 `drvResE4_DT_of_Th_MJ`（PROVED）、旧核 ⇒ 新核 `drvResE4_Th_of_E4_MJ`（PROVED）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,21 +9,20 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-/-- **供给阈值 Θ（`_MJ`）**：T0K 供给 `drvResE_records_of_engine_T0K` 在 `(ε, Ctd)` 定出的单一元组处的 `Θ`。 -/
-def thetaJ_MJ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {q : CutoffParameters} (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+def thetaJ_MJ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {q : CutoffParameters} (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -48,7 +40,6 @@ def thetaJ_MJ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawS
     (hnotδ_MJ.{u} hε hε' Ctd) (hnotm_MJ.{u} hε hε' Ctd)
     (hnotPack_spec_MJ.{u} hε hε' Ctd).2.1 (hnotPack_spec_MJ.{u} hε hε' Ctd).2.2.2.2.2.1)
 
-/-- 实数引理：`n` 大时 `2·max (3/(1/100)²) (C·R) < (n+1)·R`（`R ≥ n+1`）。 -/
 theorem two_max_lt_birth_MJ {R : ℕ → ℝ} (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {C : ℝ}
     (hC : 0 ≤ C) :
     ∀ᶠ n : ℕ in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) < ((n : ℝ) + 1) * R n := by
@@ -64,10 +55,9 @@ theorem two_max_lt_birth_MJ {R : ℕ → ℝ} (hRr : ∀ n : ℕ, (n : ℝ) + 1 
   · nlinarith
   · nlinarith
 
-/-- **旧核 ⇒ 新核（`_MJ`，PROVED）**：`DrvResE4_DT_V11` 的最后一个合取投影。 -/
 theorem drvResE4_Th_of_E4_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : DrvResE4_DT_V11 F q records ε C1 C2 Ctime T₀ Qt a₀) :
     DrvResE4_DT_Th_MJ F q records ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
@@ -79,18 +69,16 @@ theorem drvResE4_Th_of_E4_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
       hball hdistσ hev hlt
   exact ⟨θ₀, hθ₀, hθ⟩
 
-/-- **θ₀ 尾核 ⇒ `DrvResE4_DT_V11`（引擎供给桥，`_MJ`，PROVED 相对 `hrcs`、`hfine`、`hanti`、`hδq`、
-`ha₀`/`hHI`、TDS `hder`、`T₀ ≥ thetaJ_MJ`）**。 -/
 theorem drvResE4_DT_of_Th_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hC1 : GC.LongTime.Ch11.csSeq_CH2.{u} ε ≤ C1) (hC2' : GC.LongTime.Ch11.csSeq_CH2.{u} ε ≤ C2)
-    (hCt : GC.LongTime.Ch11.ctSeq_CH2.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} ε ≤ C2)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -111,7 +99,6 @@ theorem drvResE4_DT_of_Th_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨θ₀, hθ₀, hθ⟩ := h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  -- Icc → 数值
   have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
     have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
     rw [this]; field_simp [(hc k).ne']
@@ -122,7 +109,6 @@ theorem drvResE4_DT_of_Th_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hTno k]; exact RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc k) q (Tn k : ℝ)
   have hRρ' : ∀ k, R k ≤ c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
     rw [← hρK k]; exact hRρ k
-  -- 单一元组与供给
   have hspec := hnotPack_spec_MJ.{u} hε hε' Ctime
   have hspec5 := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (Classical.choose_spec (hnotPackEx_MJ.{u} hε hε' Ctime)))))
@@ -156,7 +142,6 @@ theorem drvResE4_DT_of_Th_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hbirthA : ∀ᶠ n in atTop, ∀ i hi b,
       1 ≤ a₀ / c n * ((recK n i hi).static b).neck.scale :=
     Filter.Eventually.of_forall fun n i hi b => hbirthAK n i hi b
-  -- J10ResE2_DJ 四项
   have hJ2 : J10ResE2_DJ K σ y qK T₀K recK (fun n => a₀ / c n) := by
     refine ⟨ha₀K, fun n => ?_, hT0X, ?_⟩
     · have h11 := (hspec.2.2.2.2.1 n).trans (hradK n)
@@ -188,7 +173,6 @@ theorem drvResE4_DT_of_Th_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
           (mul_le_mul (le_max_right _ _) (le_max_right _ _) (hQp n).le
             ((hn1 n).trans (le_max_left _ _))).trans (hbirthK n i hi b))
         (fun n i hi b _ _ => hbirthAK n i hi b) y hyG hsel
-  -- J10 帧
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale_P6N (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)
@@ -227,4 +211,4 @@ theorem drvResE4_DT_of_Th_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((hn1 n).trans (le_max_left _ _))
   exact ⟨qK, T₀K, recK, hsep, htail, hcanK, hacc, hrad, hord, hJ, hscale, hbirthA, θ₀, hθ₀, hθ⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

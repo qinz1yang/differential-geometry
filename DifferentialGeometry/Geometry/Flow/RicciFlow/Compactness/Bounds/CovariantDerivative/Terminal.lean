@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tow
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -162,4 +162,4 @@ theorem exists_metric_covariant_derivative_bounds_from_terminal_values_of_evolut
   intro gSeq hequiv hShi hinit hcont hev q hq1 hqN
   exact hC q hq1 hqN gSeq hequiv hShi hinit hcont hev
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

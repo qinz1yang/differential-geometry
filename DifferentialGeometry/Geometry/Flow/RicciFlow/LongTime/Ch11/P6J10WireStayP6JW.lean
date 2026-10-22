@@ -1,34 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalBCDLocalDerivP6F3
 
-/-!
-# J10WIRE G2：FOOT3 `hstayΩ` ⇐ CXJD 逐 trace `hstop` 形（索引桥，O-CH11-J10WIRE，后缀 `_P6JW`）
-
-* `ObservedHistory.stay_of_hstop_bridge_P6JW`（PROVED，单 history）：**索引桥**。FOOT3 的 `hstayΩ` 用
-  event 索引 trace `B : first → e`（`e = (i k)⁻`）、中间 stage `m`、`activeStage v = m`、`zz ≍ B.point m`；
-  CXJD / CXJT0 的 `hstop` 用 activeStage 索引 trace `A : activeStage a → activeStage tt`、
-  `A.point (activeStage v)`。
-  桥：`activeStage tt = e`（`tt` 在 incoming slab 内部）与 `activeStage v = m` 两次 `subst`，
-  取 `a := v`、`A := B.restrictFirst`（`restrictFirst.point` 按定义 = `B.point`），`zz = B.point` 由 HEq 得。
-  逐 trace、逐 `v` 覆盖 `hstayΩ` 的全部量词（R-C11-17 (3)）。
-* `hstayΩ_of_hstop_P6JW`（PROVED，蕴含式）：`hstopE ⇒ hstayΩ`。`hstopE` = `hstayΩ` 的前缀**逐字**
-  （`∀ T r ind c … i hi, ∀ᶠ k, ∀ p′ q, y ≍ q → RegularCrossing p′ q →
-  ∀ᶠ t ∈ 𝓝[<] time (i k)⁺`），体换成 CXJD 的逐 trace 形：`∀ tt (= t) ≤ σ`，
-  `∀ a ∈ [t − T/R, tt]`（`aSeed ≤ a`），`∀ z′ ∈ stageAt tt`（与球 `B_t(p′, r/√R)` 中的点 HEq），
-  `∀ A : activeStage a → activeStage tt, ∀ v ∈ [a, tt]`，
-  `d_v(seed(v), A(v)) ≤ d_σ(seed(σ), y) + L/√R`。
-* `hderivL_of_hgood_firstExit_P6JW`（PROVISIONAL，binder `hstopE`）：FOOT3 G3 `hderivL_of_hgood_P6F3`
-  以 `hstayΩ_of_hstop_P6JW hstopE` 付 `hstayΩ`，结论逐字。
-**`hstopE` 的 producer（repair target，PROVISIONAL）**：CXJD `hstop_of_firstExit_CXJD` 在 `σ′ := tt`
-（`activeStage tt = (i k)⁻ < last`，event slab 内部，`hσlast` 自动成立）、`a := a`、`z := z′`、`A := A` 处实例化，
-预算 `L′ = L/2`；另需三项：(a) 参考点跨 crossing：`d_t(seed(t), p′) ≤ d_σ(seed(σ), y) + L/(4√R)`（`t → σ⁻`，
-`surgery_no_shortcut_C11D` 的 terminal 极限；`y` 与 `seed(σ)` 不在 cap window 内区由 `hscale` + 树内
-`exists_not_ageZeroCapPoint_of_scalar_lt_C11G` 给）；(b) hgood 从 `(σ, y, L)` 迁移到 `(t, p′, L/2)`（区域包含）；
-(c) 端点球控制 `B_t(p′, r/√R)` 上 `R ≤ Cball·R`（CXJD `hz` 前提；`hstayΩ` 前缀不含）+ CXJD binder 族
-（records / `hOld` / `hcan` / ε₀ / `hscale` / Hamilton–Ivey）在 `hstayΩ` 同一量化层（∀ ind c …，逐 k）。
-**R-C11-17 对账**：(1)/(2) 同 G1（CXJD 链两端整球 Ric、`E_cross = 0`）；(3) 量词——桥逐 trace、逐 `v`
-覆盖（`a := v`），`hstopE` 的量词层（∀ 起点 a、∀ z′、∀ A、∀ v）与 CXJD `hstop_of_firstExit_CXJD` 的结论层相同。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,16 +7,14 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **索引桥（`_P6JW`，PROVED）**：activeStage 索引的逐 trace `hstop`（`tt` 处、起点 `a ≥ lo`）⇒ event 索引
-trace `B : first → e`（`activeStage tt = e`）在 `activeStage v = m`、`zz ≍ B.point m` 处的同一距离界。 -/
 theorem ObservedHistory.stay_of_hstop_bridge_P6JW (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
@@ -76,10 +45,8 @@ theorem ObservedHistory.stay_of_hstop_bridge_P6JW (H : ObservedHistory.{u})
   exact hstop v hav hvt hlo z (fun z'' h => (eq_of_heq h) ▸ hz) (B.restrictFirst hf hm) v le_rfl
     hvt
 
-/-- **`hstopE ⇒ hstayΩ`（`_P6JW`，PROVED）**：前缀逐字；`t` 取在 incoming slab 内部（`Ioo_mem_nhdsLT`），
-`tt := ⟨t, _, _⟩`，`activeStage tt = (i k)⁻`，逐点调用索引桥。 -/
 theorem hstayΩ_of_hstop_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hstopE :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -89,7 +56,7 @@ theorem hstayΩ_of_hstop_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -148,7 +115,7 @@ theorem hstayΩ_of_hstop_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -215,10 +182,8 @@ theorem hstayΩ_of_hstop_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun z => z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
       (r / Real.sqrt (R k))) (ht tt rfl htσ) hfl z hz B m hf hm v hav hvt hlo hvm zz hzz
 
-/-- **G2（`_P6JW`，PROVISIONAL：binder `hstopE`）**：FOOT3 G3 `hderivL_of_hgood_P6F3` 以
-`hstayΩ_of_hstop_P6JW hstopE` 付 `hstayΩ`；结论逐字（`Cg := 4`、`Cder := Ctime`）。 -/
 theorem hderivL_of_hgood_firstExit_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hstopE :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -228,7 +193,7 @@ theorem hderivL_of_hgood_firstExit_P6JW {P : OrientedThreeStage.{u}} {g : P.Metr
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -287,7 +252,7 @@ theorem hderivL_of_hgood_firstExit_P6JW {P : OrientedThreeStage.{u}} {g : P.Metr
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -340,4 +305,4 @@ theorem hderivL_of_hgood_firstExit_P6JW {P : OrientedThreeStage.{u}} {g : P.Metr
                   Ctime * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2 :=
   hderivL_of_hgood_P6F3 (hstayΩ_of_hstop_P6JW hstopE)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

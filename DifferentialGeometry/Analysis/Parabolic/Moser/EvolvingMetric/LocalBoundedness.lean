@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
 import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set

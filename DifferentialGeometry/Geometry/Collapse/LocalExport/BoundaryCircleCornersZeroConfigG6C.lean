@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersZeroLocalG6CApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersReductionG6C
 
-/-!
-# G6c, pure zero-face configuration: the local description along one whole fibre (O-G6C, G2c)
-
-At a point `y` of the actual circle base whose whole fibre lies in the zero face `k` and NOT in the
-vertical face, the datum `hloc` of `circleBaseCornersV32_of_localDescription_G6C` holds with the
-descended zero ratio `φ = −(u_k/v_k − 2/5)` (a function on the ambient base space: on the actual
-v2 slot `u_k, v_k` are block coordinates of `E = f₁`):
-
-* `zeroRatio_G6C S k` (on the ambient base space), `zeroRatio_comp_G6C`;
-* `fibre_disjoint_verticalFace_G6C`: a whole circle fibre meeting `V_e` lies in `V_e` (F1 nesting);
-* **`zeroOnly_localData_G6C`**.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +36,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- A non-zero functional gives a surjection onto the functions on a subsingleton index type. -/
 theorem surjective_const_of_ne_zero_G6C {ι V : Type*} [AddCommGroup V] [Module ℝ V] [Subsingleton ι]
     (ℓ : V →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0) : Surjective fun v : V => fun _ : ι => ℓ v := by
   obtain ⟨v₀, hv₀⟩ : ∃ v₀, ℓ v₀ ≠ 0 := by
@@ -63,7 +49,6 @@ theorem surjective_const_of_ne_zero_G6C {ι V : Type*} [AddCommGroup V] [Module 
     rw [Subsingleton.elim i i₀, map_smul, smul_eq_mul, div_mul_cancel₀ _ hv₀]
   · exact ⟨0, funext fun i => absurd ⟨i⟩ hι⟩
 
-/-- The relative interior lies in the set. -/
 theorem relInterior_BIF_subset_G6C {X : Type*} [TopologicalSpace X] (Y Z : Set X) :
     relInterior_BIF Y Z ⊆ Z := by
   rintro _ ⟨q, hq, rfl⟩
@@ -72,7 +57,6 @@ theorem relInterior_BIF_subset_G6C {X : Type*} [TopologicalSpace X] (Y Z : Set X
 section ZeroRatio
 
 variable (S) in
-/-- The descended zero ratio `u_k/v_k − 2/5` on the ambient base space. -/
 def zeroRatio_G6C (k : S.ZeroIdx_BAUGC)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) : ℝ :=
   EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM
@@ -81,7 +65,6 @@ def zeroRatio_G6C (k : S.ZeroIdx_BAUGC)
     blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
       (Sum.inl (S.zeroTag_BAUGC k)) x - 2 / 5
 
-/-- The descended zero ratio is smooth where the marker does not vanish. -/
 theorem contDiffOn_zeroRatio_G6C (k : S.ZeroIdx_BAUGC) :
     ContDiffOn ℝ ∞ (zeroRatio_G6C S k) {x | blockMarkerCLM
       (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
@@ -98,22 +81,18 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- Through `f₁ = E` the descended zero ratio is the chain's ratio `u_k/v_k − 2/5`. -/
 theorem zeroRatio_comp_G6C (k : S.ZeroIdx_BAUGC) (p : W.Carrier) :
     zeroRatio_G6C S k (C.toChain.stageMap 0 p) =
       C.toChain.zeroCoord_BIFc k p / C.toChain.zeroMarker_BIFc k p - 2 / 5 := by
   rw [C.toChain.stageMap_zero_eq_E_OF1]
   rfl
 
-/-- Through `f₁ = E` the marker is the chain's zero marker. -/
 theorem blockMarker_comp_G6C (k : S.ZeroIdx_BAUGC) (p : W.Carrier) :
     blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
       (Sum.inl (S.zeroTag_BAUGC k)) (C.toChain.stageMap 0 p) = C.toChain.zeroMarker_BIFc k p := by
   rw [C.toChain.stageMap_zero_eq_E_OF1]
   rfl
 
-/-- **A whole circle fibre of a point of `M₂` meeting `V_e` lies in `V_e`** (F1 nesting: `f₂`, `T`
-are constant on the fibre and `X₂ = f₂⁻¹(B₂) ∩ {T ≤ 4Δ}`). -/
 theorem fibre_subset_verticalFace_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs}
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
@@ -131,7 +110,6 @@ theorem fibre_subset_verticalFace_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   obtain ⟨hq1, hqT⟩ := hsub hq'
   exact ⟨⟨hM hq, hq1.1⟩, hqT⟩
 
-/-- **The local description in the pure zero-face configuration.** -/
 theorem zeroOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -156,7 +134,6 @@ theorem zeroOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
       (∀ p ∈ Bs.fibre 0 y, Surjective fun v : TangentSpace W.model p =>
         fun f : circleLabelsAt_G6C Kc y =>
           mvfderiv W.model (fun q => φ f (C.toChain.stageMap 0 q)) p v) := by
-  -- the label set is `{zero k}`
   have hfibM : Bs.fibre 0 y ⊆ Kc.M₂ := circleFibre_subset_M₂_G6C hsat hy
   have hfibR : Bs.fibre 0 y ⊆ Kc.remainder := circleFibre_subset_remainder_G6C hsat hy
   obtain ⟨p₀, hp₀⟩ := circleFibre_nonempty_G6C hrem hy
@@ -169,7 +146,6 @@ theorem zeroOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     · exact absurd hf hV
   have hkL : (Sum.inl (Sum.inl k) : CircleFaceLabel74 Kc) ∈ circleLabelsAt_G6C Kc y :=
     mem_circleLabelsAt_G6C.mpr hk
-  -- the open sets of `W`
   obtain ⟨OW, hOW, hfOW, hOWr⟩ := Z.ratio_near k
   obtain ⟨Uk, hUk, hfUk, hUkM⟩ := C.exists_open_M₁_zeroFace_G6C Z hrd hrd4 hrdc hprem hθ k
   have hSc : IsClosed Kc.piece := by
@@ -198,7 +174,7 @@ theorem zeroOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     ((hOW.inter hUk).inter hSc.isOpen_compl).inter hPe.isOpen_compl,
     fun q hq => ⟨⟨⟨hfOW (hk hq), hfUk (hk hq)⟩, hfS q hq⟩, hfP q hq⟩,
     isOpen_ne_fun (blockMarkerCLM _).continuous continuous_const, ?_, ?_, ?_, ?_, ?_⟩
-  · -- `y ∈ O`: the marker of a face point does not vanish (else the ratio would be `−2/5`)
+  ·
     change blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
       (Sum.inl (S.zeroTag_BAUGC k)) y ≠ 0
     intro h0

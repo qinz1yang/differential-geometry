@@ -20,11 +20,11 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology Interval NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -527,6 +527,6 @@ theorem lCost_chart_lip_of_rm
     refine ⟨0, Metric.ball q ε, mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds q hε), ?_⟩
     simpa only [Real.sq_sqrt htau.le, Function.comp_def] using hlip
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

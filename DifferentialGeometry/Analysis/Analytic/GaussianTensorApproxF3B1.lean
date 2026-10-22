@@ -4,21 +4,6 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.MetricSpace.ProperSpace
 
-/-!
-# F3-b (b2)(b3)：紧集上光滑张量值函数的实解析逼近（S-MY-F3B1 G3，后缀 `_F3B1`）
-
-`E` 有限维实内积空间，`F` 赋范空间（Banach），`g : E → F` 在开集 `U ⊇ K`（`K` 紧）上 `C^∞`。
-- `exists_smooth_cutoff_extension_F3B1`：光滑 cutoff `χ`（`= 1` 于 `K` 的开邻域 `W`，`tsupport χ ⊆ U` 紧），
-  `f := χ • g` 是整个 `E` 上 `C^∞` 紧支撑函数，`f = g` 于 `W`，`f = 0` 于 `Uᶜ`；
-- **G3 `exists_analytic_approx_on_compact_F3B1`**：`gₙ := M_{1/(n+1)} f` 满足
-  `∀ n, AnalyticOnNhd ℝ (gₙ n) univ`（整函数），`gₙ → g` 在 `K` 上 `C⁰` 一致，`∀ k` 的
-  `iteratedFDeriv ℝ k` 在 `K`
-  上一致，且保持每个标量线性约束（`L (g x) = 0` 于 `U` ⇒ `L (gₙ n x) = 0` 于 `E`，对称性是特例）；
-- `exists_analytic_approx_eps_F3B1`：`ε`–`k` 形式（`∀ j ≤ k`、`x ∈ K`，`‖D^j(g̃ - g)‖ < ε`）；
-- `exists_analytic_approx_bilinear_F3B1`：`F = E →L E →L ℝ`（对称双线性型系数）：保对称 +
-  `g` 正定于 `K` ⇒ eventually `gₙ n` 正定于 `K`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +18,6 @@ section Cutoff
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **光滑 cutoff 延拓**：`g` 在开集 `U ⊇ K`（`K` 紧）上 `C^∞` ⇒ 存在整个 `E` 上 `C^∞` 紧支撑的 `f`，
-`f = g` 于 `K` 的一个开邻域，`f = 0` 于 `Uᶜ`，且 `f = χ • g` 对某个标量函数 `χ`。 -/
 theorem exists_smooth_cutoff_extension_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) {g : E → F} (hg : ContDiffOn ℝ ∞ g U) :
     ∃ (f : E → F) (χ : E → ℝ), ContDiff ℝ ∞ f ∧ HasCompactSupport f ∧
@@ -85,7 +68,6 @@ theorem tendstoUniformly_gaussMollify_seq_F3B1 {h : E → F} (hc : Continuous h)
   rw [Metric.tendstoUniformly_iff] at h ⊢
   exact fun ε hε => hδ.eventually (h ε hε)
 
-/-- 标量线性泛函与 mollifier 交换：`L (f y) = 0` 对一切 `y` ⇒ `L (M_δ f x) = 0`。 -/
 theorem functional_gaussMollify_F3B1 (δ : ℝ) {f : E → F} (hf : Continuous f)
     (hs : HasCompactSupport f) (L : F →L[ℝ] ℝ) (hL : ∀ y, L (f y) = 0) (x : E) :
     L (gaussMollifyF3B1 δ f x) = 0 := by
@@ -97,7 +79,6 @@ theorem functional_gaussMollify_F3B1 (δ : ℝ) {f : E → F} (hf : Continuous f
   rw [← L.integral_comp_comm hint]
   simp [hL]
 
-/-- **G3（主定理）**：紧集上光滑函数的整函数逼近，保标量线性约束。 -/
 theorem exists_analytic_approx_on_compact_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) {g : E → F} (hg : ContDiffOn ℝ ∞ g U) :
     ∃ gn : ℕ → E → F, (∀ n, AnalyticOnNhd ℝ (gn n) univ) ∧
@@ -123,8 +104,6 @@ theorem exists_analytic_approx_on_compact_F3B1 {U : Set E} (hU : IsOpen U) {K : 
     · rw [hfχ y, map_smul, hL y hy, smul_zero]
     · rw [hf0 y hy, map_zero]
 
-/-- **G3 的 `ε`–`k` 形式**：`∀ ε > 0`、`∀ k`，存在整函数 `g'`，`∀ j ≤ k`、`x ∈ K`，
-`‖D^j (g' - g) x‖ < ε`。 -/
 theorem exists_analytic_approx_eps_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) {g : E → F} (hg : ContDiffOn ℝ ∞ g U) (ε : ℝ)
     (hε : 0 < ε) (k : ℕ) :
@@ -139,7 +118,6 @@ theorem exists_analytic_approx_eps_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
   have := hn j (Finset.mem_range.2 (Nat.lt_succ_of_le hj)) x hx
   rwa [dist_comm, dist_eq_norm] at this
 
-/-- 全局版：`g` 处处 `C^∞`（`U = univ`），`K` 任意紧集。 -/
 theorem exists_analytic_approx_of_contDiff_F3B1 {K : Set E} (hK : IsCompact K) {g : E → F}
     (hg : ContDiff ℝ ∞ g) :
     ∃ gn : ℕ → E → F, (∀ n, AnalyticOnNhd ℝ (gn n) univ) ∧
@@ -157,7 +135,6 @@ section PosBound
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- 紧集上正定的连续双线性型族有一致的正下界：`c ‖v‖² ≤ g x v v`。 -/
 theorem exists_pos_lower_bound_F3B1 {K : Set E} (hK : IsCompact K)
     {g : E → E →L[ℝ] E →L[ℝ] ℝ} (hg : ContinuousOn g K)
     (hpos : ∀ x ∈ K, ∀ v : E, v ≠ 0 → 0 < g x v v) :
@@ -205,8 +182,6 @@ section Bilinear
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **G3 的双线性型版本**（对称双线性型系数 `g : E → E →L E →L ℝ`）：整函数逼近 + 保对称 +
-`g` 正定于 `K` ⇒ eventually `gₙ n` 正定于 `K`。 -/
 theorem exists_analytic_approx_bilinear_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) {g : E → E →L[ℝ] E →L[ℝ] ℝ} (hg : ContDiffOn ℝ ∞ g U) :
     ∃ gn : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ, (∀ n, AnalyticOnNhd ℝ (gn n) univ) ∧

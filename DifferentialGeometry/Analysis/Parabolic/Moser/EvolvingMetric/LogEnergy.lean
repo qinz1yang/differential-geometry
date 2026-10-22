@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Oscillation
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set

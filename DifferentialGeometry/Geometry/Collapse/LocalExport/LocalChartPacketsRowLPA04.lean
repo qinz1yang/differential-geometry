@@ -1,36 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SelectedZeroPackets
 
-/-!
-# Row LPA04: one acyclic simultaneous choice for all four local types (on the reordered tail)
-
-Frozen blueprint master207A, LPA04 (`thm:collapse-simultaneous-interior-parameters`, A:30447):
-ONE parameter assignment and ONE uniform late tail on which LC83/LFR07 hold on the two-stratum,
-LC85/LFR20 on the slim one-stratum, every strong edge point has LFR28's disk packet and LFR38's full
-collar, LFR44's strong-edge density applies to the same strata and predicates, and LPA02 holds at
-every centre with the buffered radial choices needed by LC80.
-
-`lpa04_simultaneous_interior_choice`: the parameter order of the LC87 G10 producer
-`eventually_nonempty_localChartPacketsD` (blueprint order: circle/edge-collar qualities, `Δ`, the
-slim/edge tolerances, endpoint qualities, `σ_col, Λ`, `w`, LFR28's threshold, `b`, `β₁`, `ζ`, the
-zero constants `εr, δ', Λ'`, `T`, `e`, then `V` LAST), and on ONE tail ONE modified scale `ρ` with
-LC02's bounds and ONE `LocalChartPacketsD`:
-* circle kind: `CircleFamily` (LC83 charts; their `2ρ`-balls cover the two-stratum) with LFR07's
-  adapted-coordinate packets `circleAdapted`;
-* slim kind: `SlimFamily` (LC85 `SlimPacket` + LC81 model at every centre; covers the slim stratum);
-* edge kind: `EdgeFamily` (LFR38's rank-two collar inside every `EdgeChart`, LFR44's density
-  `covers_strong`/`covers_nonslim`, ONE shared smoothing) and an LFR28 `EdgeDiskPacket` over every
-  edge chart (`edgeDisk`);
-* zero kind: the LC80 family `zero` built from LPA02 witnesses fixed once at every point, TOGETHER
-  with LPA05's buffered clauses on the SAME family (this file's addition: the producer drops them):
-  the original buffer `sec ≥ -(1/60)² r⁻²` on `B(c, 400 r)`, LC66's shell splitting, X82's original
-  radial coordinate, LC73's adapted coordinates of the SAME radial function, and LC31's zero cutoffs
-  with pairwise disjoint supports.
-
-Deviation (as in the chain): the circle and slim conclusions are in covering-centre form (every
-stratum point lies in a covering ball of a centre carrying the packet).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -61,7 +31,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of the zero kind, as a local instance. -/
 local instance instMetricN_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -71,7 +40,6 @@ local instance instMetricN_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (a : X) : MetricSpace (L.N a) :=
   L.instMetricN a
 
-/-- The model charts of the zero kind, as a local instance. -/
 local instance instChartedN_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -81,7 +49,6 @@ local instance instChartedN_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X
     (a : X) : ChartedSpace E3 (L.N a) :=
   L.instChartedN a
 
-/-- The cone metrics of the zero kind, as a local instance. -/
 local instance instMetricC_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -91,7 +58,6 @@ local instance instMetricC_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (a : X) : MetricSpace (L.C a) :=
   L.instMetricC a
 
-/-- **Row LPA04 (one simultaneous choice for all four local types).** See the module docstring. -/
 theorem lpa04_simultaneous_interior_choice
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

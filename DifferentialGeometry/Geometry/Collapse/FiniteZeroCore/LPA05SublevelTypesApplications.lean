@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypes
 
-/-!
-# The surface-soul rows of LFR54 on every disc core, from Q0's conclusion shape (consumer)
-
-`discCore_surface_soul_types_of_unit_map_dichotomy`: if the unit sphere bundle of a rank-one
-Riemannian bundle over a closed surface carries an antipodal unit map OR a Klein unit map (exactly
-the conclusion of Q0, `exists_antipodal_or_klein_unit_map`, lane LFR54-Q0), then EVERY actual disc
-core `D_T` (`T > 0`) of a carrier `e : TotalSpace F V ≃ N` is either a smoothly embedded
-`ℝP³ ∖ int D³` (boundary onto the boundary sphere) or diffeomorphic to the twisted `I`-bundle
-`{Q ≤ 0}` (boundary onto the torus `{Q = 0}`). Once Q0 is proved, the surface-soul rows of LFR54
-on the actual disc cores are this theorem applied to Q0.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,10 +27,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- **LFR54, surface souls, on every actual disc core (from Q0's conclusion shape).** An antipodal
-or a Klein unit map of the unit sphere bundle makes every disc core `D_T`, `T > 0`, of the carrier
-either a smoothly embedded `ℝP³ ∖ int D³` or diffeomorphic to `{Q ≤ 0}`, with the boundary level
-`{‖(e⁻¹ x).2‖ = T}` going onto the boundary sphere, resp. the boundary torus. -/
 theorem discCore_surface_soul_types_of_unit_map_dichotomy
     (e : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
@@ -66,8 +50,8 @@ theorem discCore_surface_soul_types_of_unit_map_dichotomy
       ∀ x, f x ∈ c.chart '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ↔
         ‖(e.symm x.val).2‖ = T) ∨
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-        {x : N // ‖(e.symm x).2‖ ≤ T} GC.Seifert.mobiusBundleSet.{u} ∞,
-      ∀ x, ‖(e.symm x.val).2‖ = T ↔ GC.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
+        {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
+      ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
   letI := discCoreChartedSpace e hd T hT
   rcases hQ with ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩ | ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩
   · exact Or.inl (exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS

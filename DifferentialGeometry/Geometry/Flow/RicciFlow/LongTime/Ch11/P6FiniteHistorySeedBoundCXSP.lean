@@ -5,26 +5,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedH
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 
-/-!
-# CX-SPINE: fixed finite history, small-seed scalar bound
-
-Every incoming slab is split at its midpoint. Compactness pays its first half,
-and the actual incoming model theorem pays full canonical derivatives on its
-second half. The final stage is a closed slab or a single birth metric.
-No time-derivative, pinching, compact scalar bound, or extra noncollapse supply
-is assumed: these are produced from the fixed actual history and its records.
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -127,8 +117,6 @@ private theorem final_stage_scalar_bound_CXSP (V : RetainedCoreHistory.{u}) :
     rw [ObservedHistory.stageMetric_last_of_le (H := V.toHistory) (le_of_not_gt hfinal)]
     exact (hB ⟨x, mem_univ x, rfl⟩).trans (le_max_right _ _)
 
-/-- The actual finite history supplies a uniform scalar bound from a low base
-point. Surgery births and a zero-age final stage are included. -/
 theorem exists_finite_history_low_base_scalar_bound_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (V : RetainedCoreHistory.{u}) (IV : InitialIdentification P g V.toHistory)
@@ -334,8 +322,6 @@ theorem exists_finite_history_low_base_scalar_bound_CXSP
   exact hstage (V.toHistory.activeStage t) t (V.toHistory.activeStage_mem t)
     p x r hr hrr hseed hx
 
-/-- Actual parabolic smallness supplies the low-base hypothesis of the finite
-history estimate. No derivative or pinching data are added to the interface. -/
 theorem exists_finite_history_seed_scalar_bound_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (V : RetainedCoreHistory.{u}) (IV : InitialIdentification P g V.toHistory)
@@ -365,4 +351,4 @@ theorem exists_finite_history_seed_scalar_bound_CXSP
     (hasSmallParabolicCurvature_scalar_abs_le_C11S hsmall hpmem)
   exact hbound t p r hr hrr hseed x hx
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

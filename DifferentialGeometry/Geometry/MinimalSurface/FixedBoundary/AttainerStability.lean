@@ -30,12 +30,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
-
-
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 
-/-- A smooth embedding extension of a disk, with injective differential along
-the actual open disk, yields a smooth embedded normal atlas of that disk. -/
 private theorem exists_diskInterior_normalAtlas_of_embedding
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -67,9 +63,6 @@ private theorem exists_diskInterior_normalAtlas_of_embedding
     (isImmersionOfComplement_real_of_finrank_succ hcodim hImm)
   exact ⟨hsm, ⟨C⟩⟩
 
-/-- The original exterior disk supplies a normal atlas on its actual open
-interior. Its smooth extension is used on the same complex plane, and embedding
-is asserted only on the original closed disk. -/
 private theorem exists_actual_disk_interior_normalAtlas
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -104,15 +97,12 @@ private theorem exists_actual_disk_interior_normalAtlas
 
 end DifferentialGeometry.Geometry.MinimalSurface
 
-
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
 open Bundle
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 open scoped _root_.Topology
 
-/-- Every compactly supported smooth along-disk test is realized by an ambient
-field supported in the actual exterior interior, with exact zero boundary values. -/
 private theorem exists_actual_disk_test_ambientExtension
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -162,14 +152,12 @@ private theorem exists_actual_disk_test_ambientExtension
 
 end DifferentialGeometry.Geometry.MinimalSurface
 
-
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
 open Bundle
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 open scoped _root_.Topology
 
-/-- Contractibility of the actual complex disk coorients its actual normal atlas. -/
 private theorem exists_transverse_disk_field
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -200,8 +188,6 @@ private theorem exists_transverse_disk_field
     exact (Bundle.contMDiffAt_totalSpace.mp (V.contMDiff z)).2
   exact ⟨V, hV, htrans⟩
 
-/-- Every actual immersed exterior disk has a smooth unit normal for the original
-metric and any fixed smooth extension of that same disk. Ambient orientation is unnecessary. -/
 theorem isExteriorSpanningDisk.exists_unit_normal
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -231,16 +217,12 @@ theorem isExteriorSpanningDisk.exists_unit_normal
 
 end DifferentialGeometry.Geometry.MinimalSurface
 
-
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
 open Bundle Filter DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 open scoped _root_.Topology
 
-/-- Every attaining exterior disk has a genuine metric unit normal whose compact
-scalar tests are realized by admissible ambient flows of the original disk.
-The disk and its normal are fixed before the scalar test is chosen. -/
 theorem exists_normal_test_flows_of_attains_leastExteriorDiskArea
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -486,8 +468,6 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
-/-- An orthonormal basis of the two-dimensional tangent plane of the actual disk,
-packaged once for the three induced-metric Jacobi inequalities below. -/
 private theorem exists_orthonormalBasis_finrank_two
     (gD : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (q : D) :
     ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
@@ -723,9 +703,6 @@ private theorem disk_flow_velocity_of_parent
       ((congrArg (fun K : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => K (1 : ℝ))
         (hderiv q).mfderiv).trans (one_smul ℝ (φ q • ν q)))
 
-/-- Every disk attaining the literal exterior disk infimum is two-sided and minimal,
-and satisfies the original induced-metric Jacobi inequality for every compactly
-supported smooth normal test, realized by an admissible ambient flow of that disk. -/
 theorem every_area_attaining_exterior_disk_jacobi_form
     (g : SmoothRiemannianMetric (𝓡 3) M) (W : Set M) (γ : freeLoop M) :
     ∀ (u : C(closedDisk, M)), isExteriorSpanningDisk W γ u →
@@ -881,9 +858,6 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
-/-- Every exterior area attainer has a smooth global unit normal, zero mean
-curvature, and a smooth full Jacobi potential for its original induced metric.
-Its Jacobi quadratic form is nonnegative on every compactly supported smooth test. -/
 theorem every_area_attaining_exterior_disk_smooth_full_jacobi_potential
     (g : SmoothRiemannianMetric (𝓡 3) M) (W : Set M) (γ : freeLoop M) :
     ∀ (u : C(closedDisk, M)), isExteriorSpanningDisk W γ u →

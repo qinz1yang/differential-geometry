@@ -8,9 +8,9 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirec
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
-open GC.Endpoint Bundle Set
+open DifferentialGeometry.Topology.ThreeManifold Bundle Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -21,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- Speed-squared of a curve is continuous when the velocity is continuous in the tangent bundle. -/
 theorem continuous_speed_CPA (g : SmoothRiemannianMetric I M) (c : ℝ → M)
     (v : ∀ s, TangentSpace I (c s))
     (hv : Continuous fun s => (⟨c s, v s⟩ : TangentBundle I M)) :
@@ -31,7 +30,6 @@ theorem continuous_speed_CPA (g : SmoothRiemannianMetric I M) (c : ℝ → M)
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   exact Continuous.inner_bundle hv hv
 
-/-- Velocity of a smooth curve `ℝ → M` is continuous in the tangent bundle. -/
 theorem continuous_velocity_CPA (f : ℝ → M) (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞ f) :
     Continuous fun s : ℝ => (⟨f s, mfderiv 𝓘(ℝ, ℝ) I f s 1⟩ : TangentBundle I M) := by
   have h1 : Continuous (tangentMap 𝓘(ℝ, ℝ) I f) := hf.continuous_tangentMap (by simp)
@@ -40,7 +38,6 @@ theorem continuous_velocity_CPA (f : ℝ → M) (hf : ContMDiff 𝓘(ℝ, ℝ) I
       (continuous_id.prodMk continuous_const)
   exact h1.comp h2
 
-/-- A smooth `1`-periodic curve has a bounded speed. -/
 theorem exists_speed_bound_CPA (g : SmoothRiemannianMetric I M) (f : ℝ → M)
     (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞ f) (hper : ∀ s, f (s + 1) = f s) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ s : ℝ,
@@ -83,7 +80,6 @@ end Speed
 
 section Scaling
 
-/-- Scaling a flat torus metric by a positive constant keeps it flat (`Rm₀₄` scales by `c`). -/
 theorem torus_flat_scale_CPA (g : SmoothRiemannianMetric torusModel Torus) {c : ℝ} (hc : 0 < c)
     (hflat : ∀ (p : Torus) (v w : TangentSpace torusModel p),
       DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt g p v w w v = 0) :
@@ -93,7 +89,6 @@ theorem torus_flat_scale_CPA (g : SmoothRiemannianMetric torusModel Torus) {c : 
   intro p v w
   rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, hflat, mul_zero]
 
-/-- The cusp with cross-section metric `g` (flat) and metric `dz² + e^{-z} g`. -/
 def cuspOfFlat_CPA (g : SmoothRiemannianMetric torusModel Torus)
     (hflat : ∀ (p : Torus) (v w : TangentSpace torusModel p),
       DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt g p v w w v = 0) :
@@ -106,7 +101,6 @@ def cuspOfFlat_CPA (g : SmoothRiemannianMetric torusModel Torus)
     congr 2
     ring_nf
 
-/-- The cusp cross-section at depth `b` of a cusp with flat cross-section `g`: `e^{-b} g`. -/
 def deepCusp_CPA (H : HyperbolicCusp) (b : ℝ) : HyperbolicCusp :=
   cuspOfFlat_CPA (scaleMetric (Real.exp (-b)) (Real.exp_pos _) H.torusMetric)
     (torus_flat_scale_CPA H.torusMetric (Real.exp_pos _) H.torus_flat)
@@ -116,8 +110,6 @@ theorem deepCusp_torusMetric_inner_CPA (H : HyperbolicCusp) (b : ℝ) (p : Torus
     (deepCusp_CPA H b).torusMetric.inner p v w = Real.exp (-b) * H.torusMetric.inner p v w :=
   scaleMetric_inner (Real.exp (-b)) (Real.exp_pos _) H.torusMetric p v w
 
-/-- A smooth periodic curve that is a geodesic of `g` is a geodesic of every positive multiple,
-and its speed in `c • g` is `< 1/4` once `c` is small: the **short** field after rescaling. -/
 theorem exists_scale_short_geodesic_CPA (g : SmoothRiemannianMetric torusModel Torus)
     (γ : freeLoop Torus) (hsm : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift γ))
     (hgeo : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic g (loopLift γ)) :
@@ -143,4 +135,4 @@ theorem exists_scale_short_geodesic_CPA (g : SmoothRiemannianMetric torusModel T
 
 end Scaling
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

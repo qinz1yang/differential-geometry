@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWGuardedTTCC11KX
 
-/-!
-# KSW-EXIT G6：叶 S1（Cone）证书（O-CH11-KSWEXIT，后缀 `_C11KX`）
-
-G5 剩余 binder S1 = `GuardedConeLeaf_C11KX`（Cone:50 `…_scaled_tests_age_C11KS2` 的 guarded 形）。Cone 证明
-里 U 侧数据只经两个树内叶：`hball`（`exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_
-window_P6WA`，hderiv / hfinal）与终端体积叶（htested）。两处都在 buffer 球（`R(L) ≤ 2·A·Q`）上、窗口
-`[s − θ/(A·Q), s)`、`6·C·θ ≤ 1` ⇒ 把 `U` 缩成 `U′ := U ∩ {Rtop ≤ 2·A·Q}`，guard 由
-`guardKX_of_ceiling_C11KX`（`C·(2AQ)·(θ/(AQ)) = 2·C·θ ≤ 1/3`）付；
-event slab 上 `t < time j⁺ ≤ time last < s`。
-* `guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX`（**S1 PROVED**）；
-* consumer `shortSLT_guarded_of_tc_C11KX`（PROVISIONAL[T4 TC]）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,9 +9,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -43,10 +30,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   infer_instance
 
 open ObservedHistory in
-/-- **叶 S1 证书（`_C11KX`，PROVED）**：guarded Cone ⇐ Cone:50 证明逐字；两个树内叶调用点
-（`exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_P6WA` 的 `hball` 与
-`normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window_P6WA`）把 `U` 缩成
-`U′ := U ∩ {Rtop ≤ 2·A·Q}`，guard 由 `6·C·θ ≤ 1`（深度 `θ/(A·Q)`、ceiling `2·A·Q`）付。 -/
 theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
   intro Phi hPhi C H s G L hinit hs x q Q Rtop hRtop hq hqQ hQ U c hQc hderiv hfinal hpinch
     hpinchFinal rho hU hbuffer κ σ₀ σ hκ hσ₀ hσQ htested r R hr hrR hRrho J hJ
@@ -194,15 +177,8 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
       intro _ _ z hz
       exact htested n t ht hts (hwn.trans hct) z hz.1 (hgd z hz t hts.le hct))
 
-/-- **consumer（G6，PROVISIONAL[T4 TC]）**：S1 / S2 由证书付清，只剩 TC 叶 T4。 -/
 theorem shortSLT_guarded_of_tc_C11KX (hT4 : GuardedTCLeaf_C11KX.{u}) {θ : ℝ} (hθ : 0 < θ) :
     ShortSLTGuarded_C11KX.{u} θ :=
   shortSLT_guarded_of_cone_tc_C11KX guardedConeLeaf_C11KX hT4 hθ
 
-/-- consumer：T4 ⇒ K-SW（`0 < θ₀ ≤ 1/2`）。 -/
-example (hT4 : GuardedTCLeaf_C11KX.{u}) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) :
-    KSW_C11KS.{u} θ₀ :=
-  ksw_of_shortSLT_C11KS hθ₀ hθ₀2
-    (ShortSLTGuarded_C11KX.toShortSLT (shortSLT_guarded_of_tc_C11KX hT4 hθ₀))
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -18,10 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- Finite bi-Lipschitz rearrangements preserve area in the same metric. The
-source and image cells cover the same finite-volume region up to null sets.
-Integrability of the new density follows from its actual open-cell formulas;
-no global regularity of the piecewise map is assumed here. -/
 theorem riemannianArea_piecewise_reparametrization
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {ι : Type*} [Finite ι] {P : Set ℂ}

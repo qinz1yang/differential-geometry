@@ -113,7 +113,6 @@ private theorem connectionForm_alternating_apply
   · simp only [Function.update_of_ne hj]
     rfl
 
-
 omit [FiniteDimensional ℝ F] in
 private theorem derivWithin_alternating_apply {k : ℕ}
     {a : ℝ → F [⋀^Fin k]→L[ℝ] ℝ} {z : Fin k → ℝ → F}
@@ -126,7 +125,6 @@ private theorem derivWithin_alternating_apply {k : ℕ}
         ∑ i, a t (Function.update (fun j => z j t) i (derivWithin (z i) J t)) := by
   simpa only [derivWithin] using
     fderivWithin_continuousAlternatingMap_apply_apply ha hz hJ (1 : ℝ)
-
 
 private theorem derivAlongWithin_alternating_apply_of_uniqueDiffWithinAt
     (cov : CovariantDerivative I F V) (k : ℕ)
@@ -218,7 +216,6 @@ private theorem derivAlongWithin_alternating_apply_of_uniqueDiffWithinAt
   rw [Finset.sum_add_distrib]
   ring
 
-
 theorem derivAlongWithin_alternating_apply
     (cov : CovariantDerivative I F V) (k : ℕ)
     (γ : ℝ → M) (a : ∀ s, V (γ s) [⋀^Fin k]→L[ℝ] ℝ)
@@ -242,7 +239,6 @@ theorem derivAlongWithin_alternating_apply
       exact (a t).map_coord_zero i (Function.update_self _ _ _)
     rw [hsum, sub_zero]
     rfl
-
 
 private theorem derivAlongWithin_congrLeft_eq_zero_of_mdifferentiable
     {F₀ : Type*} [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
@@ -284,7 +280,6 @@ private theorem derivAlongWithin_congrLeft_eq_zero_of_mdifferentiable
     exact ((T t).continuousAlternatingMapCongrLeft a).map_coord_zero i
       (Function.update_self _ _ _)
   simpa only [hsum, sub_zero] using h
-
 
 theorem derivAlongWithin_alternating_congrLeft_eq_zero
     {F₀ : Type*} [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]

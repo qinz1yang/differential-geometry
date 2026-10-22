@@ -20,9 +20,6 @@ variable
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
     [IsManifold J ∞ A]
 
-/-- A compactly supported field along the open part of an embedded compact domain extends
-to an ambient field with prescribed support. It agrees at every point of the open part
-and vanishes on the rest of the compact domain. No boundary charts on that domain are needed. -/
 theorem exists_ambientSection_on_compact_domain
     {K : Set B} (hK : IsCompact K) (U : TopologicalSpace.Opens B)
     (hUK : (U : Set B) ⊆ K) {f : B → A}

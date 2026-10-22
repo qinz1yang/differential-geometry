@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCertificates
 
-/-!
-# Consumers of the regional zero certificates (lane BZ-1, G1)
-
-* `ZeroModelFamilyOn.shell_rank_BZ1`: the regional X82 certificate gives, at every point of every
-  closed zero shell, `HasEuclideanSplitting q 1 β₁` in `ρ(q)⁻¹ d` and `splittingRank β 3 ≠ 0` (the
-  raw shell clause of LPA05, on a complete carrier);
-* `ZeroModelFamilyOn.adapted_value_BZ1`: the regional LC73 certificate gives, on the unit test
-  ball, `|λ (η_c x − η_c q)| ≤ (1 + ζ) d_λ(x, q)` for the STORED radial function.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +8,7 @@ open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,10 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **Consumer of the regional X82 certificate.** Constants first; under the hypotheses of
-`ZeroModelFamilyOn.shell_split_BZ1`, every point `q` of every closed zero shell of `F` has a
-`(1, β₁)`-splitting in `ρ(q)⁻¹ d` and nonzero splitting rank (so the shells miss the zero
-stratum). -/
 theorem ZeroModelFamilyOn.shell_rank_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type) [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T3Space M]
@@ -66,10 +52,6 @@ theorem ZeroModelFamilyOn.shell_rank_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (h�
     (by norm_num) hs
   omega
 
-/-- **Consumer of the regional LC73 certificate.** Constants first; under the hypotheses of
-`ZeroModelFamilyOn.adapted_BZ1`, at every closed-shell point `q` and every ratio `λ ≥ Λ'`, the
-prescribed function `ψ = λ (η_c − η_c(q))` of the STORED radial function satisfies
-`|ψ x| ≤ (1 + ζ) d(x, q)` on the unit test ball of `(M, λ r_c⁻¹ d)`. -/
 theorem ZeroModelFamilyOn.adapted_value_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ}
     (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧

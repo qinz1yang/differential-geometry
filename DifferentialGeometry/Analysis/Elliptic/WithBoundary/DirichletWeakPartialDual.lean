@@ -46,7 +46,6 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuStd :=
@@ -119,7 +118,6 @@ private theorem chart_weak_partial_ibp_smooth
   have halg {a b c d : ℝ} (h₁ : a + b = -c) (h₂ : d = c) : -a - b = d := by
     linarith only [h₁, h₂]
   exact halg (heleft.trans hw) heright
-
 
 private theorem exists_chart_weak_partial_dual
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -238,7 +236,6 @@ theorem inner_eq_integral_chartPullback_mul
   filter_upwards with x
   dsimp only [MetricExtension.densityOnEuclid, Pi.mul_apply]
   ring
-
 
 theorem exists_lp_dual_weak_partial_eq_integral
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
@@ -70,7 +70,6 @@ structure FlowCompactnessBounds
     (X : PointedFlowSeq.{u, uE, uH} (I := I)) where
   spacetime : FlowDerivBounds (I := I) X
   atZeroGeom : SeqBoundedGeometry (I := I) (X.atZero (I := I))
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

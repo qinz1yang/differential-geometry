@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -54,6 +54,6 @@ theorem tendsto_forwardUniqueDensity_zero_of_complete_bounded_curvature
       S₂ hS₂ hab hcarrier₂ hregular₂ hcomplete₂ hC₂ hcurv₂ x i j k
     simpa only [SolutionOn.family_metric, hinit] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

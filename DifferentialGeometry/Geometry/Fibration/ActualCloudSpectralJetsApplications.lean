@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudSpectralJets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer: CFS12's first-derivative weight bound on the final family
-
-* `cfs12_first_cloud_deriv_C14`: on `LocalChartPacketsC14`, one constant `c_w ≥ 0` (depending only
-  on `b`) such that CFS11's selection on the first cloud carries weights with
-  `Σ_i ‖D w_i‖ ≤ c_w / r_x` on every reference ball `B(x, 8br_x)`, `x ∈ S₁` — the bound `c_w` that
-  EDP01's (SW) calls "CFS12's bound `‖Dw_y‖ ≤ c_w / r_x`" (`m = j = 1` of
-  `cfs12_first_cloud_GAFS2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -30,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14SJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -40,7 +29,6 @@ local instance instMetricNC14SJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14SJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -50,7 +38,6 @@ local instance instChartedNC14SJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14SJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -60,10 +47,6 @@ local instance instMetricCC14SJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS12's `c_w` on the first cloud of the final family**: one `c_w ≥ 0` (depending only on `b`)
-such that on every `LocalChartPacketsC14` with two-dimensional planes and the (CS) tests on `S₁` at
-quality `δ` (`δ((80·5/3 + 31)b + 2) < 1`), CFS11's selection carries weights with
-`Σ_i ‖D w_i‖ ≤ c_w / r_x` on every reference ball `B(x, 8br_x)`. -/
 theorem cfs12_first_cloud_deriv_C14 (bb : ℝ) (hbb : 1 ≤ bb) :
     ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

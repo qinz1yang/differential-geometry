@@ -28,7 +28,6 @@ theorem inwardCollar_zero_height {q : S} (hq : G q = 0) :
   have hhi : q.val.2.val < (2 / 3) * a := (div_lt_iff₀ ha).mp (by linarith : q.val.2.val / a < 2 / 3)
   constructor <;> linarith
 
-
 theorem inwardCollar_zeroSet_proj_bijOn (haδ : a < δ) (haε : a ≤ ε) :
     BijOn (fun q : S => q.val.1) {q | G q = 0} {p | T p = 0 ∧ b p < 0} := by
   have hbij := collarExtension_zeroSet_proj_bijOn hboundary
@@ -55,7 +54,6 @@ theorem inwardCollar_zeroSet_proj_bijOn (haδ : a < δ) (haε : a ≤ ε) :
     change collarExtension T b collarTransition (p, 1 - q.val.2.val / a) = 0
     rw [he]
     exact ht
-
 
 theorem finite_inwardCollar_zeroSet (haδ : a < δ) (haε : a ≤ ε)
     (hfinite : {p | T p = 0}.Finite) : {q | G q = 0}.Finite :=

@@ -3,12 +3,11 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import DifferentialGeometry.Bundle.VectorField.LieBracket
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 

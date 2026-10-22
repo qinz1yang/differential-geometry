@@ -8,12 +8,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Shri
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -110,5 +110,5 @@ theorem pointedAncientKappaLimit_eventually_spatialNeckWitness_of_intrinsic_line
     pointedCylinderLimit_eventually_spatialNeckWitness Phi C hcanonical
       (by simp [ThreeSpace]) hcomplete hscalar yStar e hmarked hpull epsilon hepsilon⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 end

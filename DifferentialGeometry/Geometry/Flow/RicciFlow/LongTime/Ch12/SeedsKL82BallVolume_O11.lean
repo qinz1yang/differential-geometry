@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 
-/-!
-# CH12-O11, Group G3: small-ball volume from large-ball volume under `sec ≥ −q²`
-
-Local Bishop–Gromov with explicit constants, the volume step of KL 82.1 / Perelman I.11.6(b)
-(`[FROZEN v2] CH12-O11 kl82_1`, items VT and PK): if `sec ≥ −q²` on `B(p, R)` and
-`vol B(p, R) ≥ w R³`, then `vol B(p, s) ≥ w s³ / e^{2qR}` for `0 < s ≤ R`.
-With `q = 1/r0`, `R = r0`, `s = r0/4` this is `≥ w (r0/4)³ / e²`.
-Proof: `ballVolume_cross_endpoint_of_sectional_three`, `V₋q²(s) ≥ ω₃ s³`
-(`sectionalThree_euclidean_le_model`) and `V₋q²(R) ≤ ω₃ R³ e^{2qR}` (`modelVolume_neg_sq_three_le`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,14 +11,13 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riem
 open DifferentialGeometry.Geometry.Collapse
 open scoped ENNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-/-- **G3.** Small-ball volume from large-ball volume under a local lower sectional bound. -/
 theorem ballVolume_small_of_sec_O11 (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
     {q w s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
@@ -69,4 +57,4 @@ theorem ballVolume_small_of_sec_O11 (g : SmoothRiemannianMetric I M)
   exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hApos).ne' ENNReal.ofReal_ne_top).mp
     hchain
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

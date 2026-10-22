@@ -1,47 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitnessBCF2KApplications
 
-/-!
-# BCF02, strict replacement, step four: the replacement index and its strict marker (Repl_∂)
-
-External draft 61 §6.2, step four, and the contract (Repl_∂); review 68 (dispositions D68-3, D68-5,
-D68-7); blueprint `master207B.tex`, BCF02 (B:9799–9803), FDC01 (B:7217–7244), GAF05 (B:5971).
-Kernel mode: the boundary chain `E : W → H^∂` does not exist yet, so its clauses enter as EXPLICIT
-premises about an arbitrary map `E : X → Y`, a stage projection `π₂ : Y → Y` and base coordinates
-`u v : X → Y → ℝ` (the `j`-edge block of the target), of exactly the shapes the closed chain proves:
-* (ERR) the strict stage error on the edge block (`stage_error_lt` with the block formula
-  `(R_jη_jζ_j, R_jζ_j)`): `|u_j(π₂E x) − ρ_j η_j(x)ζ_j(x)| < c₃ρ(x)`;
-* (FM) GAF05's exact full marker on the original threshold-6 plateau:
-  `d(x, j) < 100Δρ_j`, `|η_j(x)| < 6Δ`, `t(x) < 6Δ` ⟹ `v_j(π₂E x) = ρ_j`.
-EGP04's value clause (EC) for a pair of revised edge charts on `D_i` is carried as DATA inside the
-conclusion: this file is the EC-CONDITIONAL exit of D68-5 (`…_of_comparison_…`); the exit with EC
-instantiated (lane B-EGP04-EC's `egp04_edgeB_value_BFRZ`) is
-`LocalPacketsOnBFRZ.bcf02_strict_replacement_BCF2K` in `BoundaryReplacementStrictECBCF2K`.
-
-Review 68, A2 (D68-3): the witness chain `d(q', j) ≤ d(q', a) + d(a, j) < ρ(a) + Δρ_j` is kept with
-`ρ(a) ≤ 1.01ρ_j` (slow variation, the register's `100ΔΛ ≤ 10⁻⁸`), i.e. `R = Δ + 1.01`, so that
-`1.001R + .031Δ < 2Δ` for `Δ ≥ 2` (`bcf02_replacement_constants_BCF2K`); the register supplies
-`Δ ≥ 2` through `100/β₂ < Δ`, `β₂ < 1/100` (`bcf02_register_delta_BCF2K`).
-
-Family-free scalar kernels (D68-7, "state once, wrap twice"):
-* `bcf02_replacement_core_BCF2K`: the replacement-of-comparison computation for arbitrary functions
-  `η_i, η_j, ζ_j, t` with `η_j(j) = 0`, the `max(1 + σc, 0)/ρ_j`-Lipschitz bound and the plateau;
-* `bcf02_strict_marker_core_BCF2K`: (ERR) at a plateau point with `|η| < 2Δ` ⟹ `|u|/R < 3Δ`.
-Wrappers on the revised edge charts `edgeB`:
-* `EdgeFamilyOn.cutoff_eq_one_of_le_BCF2K`: FC27's plateau for the actual `edgeB` cutoff (with the
-  chart-ball membership, A1);
-* `LocalPacketsOnB.bcf02_replacement_of_comparison_BCF2K`,
-  `LocalPacketsOnB.bcf02_strict_marker_BCF2K`;
-* `LocalPacketsOnBFRZ.bcf02_strict_replacement_of_comparison_BCF2K`: (Repl_∂) on the final family,
-  EC-conditional.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,15 +18,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ## Constants (review 68, A2) -/
-
-/-- **A2's constants**: with `R = Δ + 1.01` and `Δ ≥ 2`, `R ≤ 2Δ` and `1.001R + .031Δ < 2Δ`. -/
 theorem bcf02_replacement_constants_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     Δ + 101 / 100 ≤ 2 * Δ ∧ 1001 / 1000 * (Δ + 101 / 100) + 31 / 1000 * Δ < 2 * Δ :=
   ⟨by linarith only [hΔ], by linarith only [hΔ]⟩
 
-/-- **The register supplies `Δ ≥ 2`**: the T3B register's clauses `0 < β₂`, `β₂ < 1/100`,
-`100/β₂ < Δ` give `Δ > 10⁴`. -/
 theorem bcf02_register_delta_BCF2K {β₂ Δ : ℝ} (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 100)
     (hΔ : 100 / β₂ < Δ) : 2 ≤ Δ := by
   have h : 10000 < 100 / β₂ := by
@@ -69,15 +29,6 @@ theorem bcf02_register_delta_BCF2K {β₂ Δ : ℝ} (hβ₂ : 0 < β₂) (hβ₂
     linarith only [hβ₂1]
   linarith only [h, hΔ]
 
-/-! ## Family-free scalar kernels (D68-7) -/
-
-/-- **The replacement-of-comparison computation** (family-free kernel of FDC01 step four): for
-functions `η_i, η_j, ζ_j, t` on a pseudo-metric space with a positive `Λ`-Lipschitz scale `ρ`, where
-`η_j(j) = 0`, `η_j` is `max(1 + σc, 0)/ρ_j`-Lipschitz and `ζ_j = 1` on the plateau
-`{x ∈ B(j, 100Δρ_j) | |η_j| ≤ 8Δ, t/ρ ≤ 8Δ}`: for the (WB) data `q, q'` and `d(q', j) < Rρ_j`
-(`R ≤ 2Δ`), `ζ_j(q') = 1`, `q' ∈ D_i = B(i, 20Δρ_i)`, and an affine comparison
-`|s_j η_j − (aη_i + c)| < θ` on `D_i` (`a = ±1`, `θ ≤ 1/100`, EGP04's (EC)) gives
-`d(q, j) < 7Δρ_j`, `|η_j(q)| < 1.001R + .031Δ` and `ζ_j(q) = 1`. -/
 theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X → ℝ}
     (hρ : ∀ p, 0 < ρ p) {Λ Δ σc : ℝ} (hlip : LipschitzWith (Real.toNNReal Λ) ρ) (hΔ : 1 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
@@ -95,7 +46,6 @@ theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X �
   have hri := hρ i
   have hrj := hρ j
   have hκ : Δ * Λ ≤ 1 / 10 ^ 10 := by linarith only [hlam]
-  -- the scale ratio `s_j = ρ(j)/ρ(i)`
   have hq'j2 : dist q' j < 2 * Δ * ρ j := by
     exact lt_of_lt_of_le hq'j (mul_le_mul_of_nonneg_right hR hrj.le)
   have hij : dist i j < 41 / 10 * Δ * ρ i + 2 * Δ * ρ j := by
@@ -112,7 +62,6 @@ theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X �
   have hκj : (Δ * Λ) * ρ j ≤ 1 / 10 ^ 10 * ρ j := mul_le_mul_of_nonneg_right hκ hrj.le
   have hr1 : 99 / 100 * ρ i ≤ ρ j := by
     linarith only [(abs_le.mp hρij).1, hκi, hκj, hri]
-  -- the coordinate and the cutoff of `j` at `q'`
   have hlip' := hηlip q' j
   rw [hself, sub_zero] at hlip'
   have hmax : max (1 + σc) 0 ≤ 1001 / 1000 := max_le (by linarith only [hσc]) (by norm_num)
@@ -135,7 +84,6 @@ theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X �
     rw [mem_ball]
     linarith only [hq'i, hDi]
   refine ⟨hζq', hq'D, fun a θ c ha hθ hEC => ?_⟩
-  -- (EC) at `q` and `q'`
   have hqD : q ∈ ball i (20 * Δ * ρ i) := by
     rw [mem_ball]
     have h := dist_triangle q q' i
@@ -169,7 +117,6 @@ theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X �
   have hcq : |ηj q| < 1001 / 1000 * R + 31 / 1000 * Δ := by
     have h3 := abs_sub_abs_le_abs_sub (ηj q) (ηj q')
     linarith only [h3, hcq', hdiff']
-  -- the distance from `q` to `j` and the cutoff of `j` at `q`
   have hqj : dist q j < 7 * Δ * ρ j := by
     have h3 := dist_triangle q q' j
     have h4 : 99 / 100 * (Δ * ρ i) ≤ Δ * ρ j := by
@@ -182,9 +129,6 @@ theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X �
   exact ⟨hqj, hcq, hplat q hqjB (by linarith only [hcq, hR, hΔ])
     (by linarith only [htq, hΔ])⟩
 
-/-- **The strict base coordinate** (family-free kernel of FDC01's marker step): a block value `w`
-with `|w − R η ζ| < c₃ρ_q`, at a plateau point `ζ = 1` with `|η| < 2Δ`, `ρ_q ≤ 2R`, `c₃ ≤ Δ/2`,
-has `|w|/R < 3Δ`. -/
 theorem bcf02_strict_marker_core_BCF2K {Δ c₃ R ρq η ζ w : ℝ} (hR : 0 < R) (hρq : 0 < ρq)
     (hρ : ρq ≤ 2 * R) (hc₃ : c₃ ≤ Δ / 2) (hη : |η| < 2 * Δ) (hζ : ζ = 1)
     (herr : |w - R * (η * ζ)| < c₃ * ρq) : |w| / R < 3 * Δ := by
@@ -212,9 +156,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **FC27's plateau for the actual revised edge cutoff**: `ζ_j = 1` on
-`{x ∈ B(j, 100Δρ(j)) | |η_j| ≤ 8Δ, F/ρ ≤ 8Δ}` (the chart-ball membership is a premise: the cutoff
-is the zero extension off the normalized chart ball). -/
 theorem EdgeFamilyOn.cutoff_eq_one_of_le_BCF2K
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hΔ : 0 < Δ) {j : X}
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j))
@@ -233,13 +174,6 @@ theorem EdgeFamilyOn.cutoff_eq_one_of_le_BCF2K
       exact (abs_le.mp hη).2
   rw [hh, hcp, mul_one]
 
-/-- **(Repl_∂), step four, the replacement index on the revised edge charts** (wrapper of
-`bcf02_replacement_core_BCF2K` on `edgeB`). For points `q, q'` with `d(q', i) < 4.1Δρ(i)`,
-`d(q, q') < 4.2Δρ(i)`, `|η_i(q') − η_i(q)| < Δ/100`, `t(q') < Δ/100`, `t(q) ≤ 4.01Δ` (the (WB) data
-of step two) and a revised centre `j` with `d(q', j) < Rρ(j)` (`R ≤ 2Δ`): `ζ_j(q') = 1` and
-`q' ∈ D_i = B(i, 20Δρ_i)` (so `j ∈ J_e(i)`), and if `η_j` satisfies an affine comparison
-`|s_j η_j − (aη_i + c)| < θ` on `D_i` (`a = ±1`, `θ ≤ 1/100`, EGP04's (EC)), then
-`d(q, j) < 7Δρ(j)`, `|η_j(q)| < 1.001R + .031Δ` and `ζ_j(q) = 1`. -/
 theorem LocalPacketsOnB.bcf02_replacement_of_comparison_BCF2K
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
@@ -262,11 +196,6 @@ theorem LocalPacketsOnB.bcf02_replacement_of_comparison_BCF2K
       (lt_of_lt_of_le zero_lt_one hΔ) hj hx hη ht)
     hq'i hqq' hη' ht' htq hR hq'j
 
-/-- **(Repl_∂), step four, the strict marker and the strict base coordinate** (kernel; the chain's
-clauses as explicit premises): with the strict stage error (ERR) on the `j`-edge block and GAF05's
-exact full marker (FM) on the threshold-6 plateau, a revised centre `j` with `d(q, j) < 7Δρ_j`,
-`|η_j(q)| < 2Δ`, `ζ_j(q) = 1`, `t(q) ≤ 4.01Δ` has `v_j(π₂E q) = ρ_j` EXACTLY and
-`|u_j(π₂E q)|/ρ_j < 3Δ` (`c₃ ≤ Δ/2`, `100ΔΛ ≤ 10⁻⁸`). -/
 theorem LocalPacketsOnB.bcf02_strict_marker_BCF2K
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {Y : Type} (E : X → Y) (π₂ : Y → Y) (u v : X → Y → ℝ) {c₃ : ℝ}
@@ -284,7 +213,6 @@ theorem LocalPacketsOnB.bcf02_strict_marker_BCF2K
   have hDj : 0 < Δ * ρ j := mul_pos hΔ hrj
   refine ⟨hFM j hj q (by linarith only [hqj, hDj])
     (by linarith only [hηq, hΔ]) (by linarith only [htq, hΔ]), ?_⟩
-  -- `ρ(q) ≤ 2ρ_j`
   have hρq : ρ q ≤ 2 * ρ j := by
     have h1 := F.lipschitz_scale.dist_le_mul q j
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
@@ -297,25 +225,11 @@ theorem LocalPacketsOnB.bcf02_strict_marker_BCF2K
 
 end Generic
 
-/-! ## (Repl_∂) on the final boundary family over `(W°, d_ĝ)`, EC-conditional -/
-
 section Carrier
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The strict replacement contract (Repl_∂), EC-conditional exit** on the final boundary family
-over the completion `(W°, d_ĝ)` (regions `{D > 10}`, `{D ≥ 20}`, `{D > 20}`, `{D ≥ 35}`), BCP04.a at
-the index `n`. The premises on the point are exactly those of the contract: `q ∈ M₂` through
-`D(q) ≥ 35` and its two original-coordinate consequences (outside every selected zero ball
-`B(z, .38R_z)`, outside every selected slim region), a revised edge centre `i`, `q ∈ U_i`,
-`|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`; NO `q ∈ X₂` and NO `π₂E(q) ∈ B₂`. The chain enters through
-(ERR) and (FM) for an arbitrary map `E`, stage projection `π₂` and edge-block coordinates `u, v`.
-Conclusion: a revised centre `j` (from the strong witness `a`, `d(a, j) < Δρ_j`, with
-`d(q', j) < ρ(a) + Δρ_j ≤ (Δ + 1.01)ρ_j`, review 68 A2) and the border witness `q'` with
-`ζ_j(q') = 1`, `q' ∈ D_i` (so `j ∈ J_e(i)`), such that EGP04's value clause (EC) for `(i, j)` on
-`D_i` — carried as data — gives `|η_j(q)| < 2Δ`, `ζ_j(q) = 1`, `v_j(π₂E q) = ρ_j` and
-`|u_j(π₂E q)|/ρ_j < 3Δ`. -/
 theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_of_comparison_BCF2K (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
@@ -369,7 +283,6 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_of_comparison_BCF2K (W : Com
     F.bcf02_steps_one_three_BCF2K W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hn hT hσs
       hσs1 hb hs hβ2 oM i hi q hq hηq htq hq35 hZ hS
   have hrj := hρ j
-  -- A2: `ρ(a) ≤ 1.01ρ_j` (slow variation, `d(a, j) < Δρ_j`)
   have hρa : ρ a ≤ 101 / 100 * ρ j := by
     have h1 := F.lipschitz_scale.dist_le_mul a j
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
@@ -378,7 +291,6 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_of_comparison_BCF2K (W : Com
       mul_le_mul_of_nonneg_right (by linarith only [hlam]) hrj.le
     have h4 : Λ * (Δ * ρ j) = Δ * Λ * ρ j := by ring
     linarith only [(abs_le.mp h1).2, h2, h3, h4, hrj]
-  -- A2: `d(q', j) ≤ d(q', a) + d(a, j) < ρ(a) + Δρ_j ≤ (Δ + 1.01)ρ_j`
   have hq'j : dist q' j < (Δ + 101 / 100) * ρ j := by
     have h := dist_triangle q' a j
     have he : (Δ + 101 / 100) * ρ j = Δ * ρ j + 101 / 100 * ρ j := by ring

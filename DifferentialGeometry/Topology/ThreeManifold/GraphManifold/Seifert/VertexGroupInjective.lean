@@ -1,38 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 
-/-!
-# Vertex groups are injective when the ports are
-
-Chapter 6, K19. For a torus presentation without external tori whose pieces have π₁-injective
-ports (`pieceBoundaryTori … incompressible`, the shape of K10), the interior of every piece is
-π₁-injective into `W` at every basepoint (`injective_pieceInterior_of_ports`), and so is every map
-into `W` that factors π₁-injectively through `W` minus all seam tori
-(`injective_comp_cutOpen_empty`). No separation hypothesis is used.
-
-This re-runs the induction of K09c (`MultiSeamInjective`) over finsets `K` of seams with the
-injectivity predicate generalised from torus maps to inclusions of arbitrary subsets:
-`InclusionInj S S'` says `S ⊆ S'` and the inclusion is π₁-injective at every point of `S`. The
-invariant `SeamLevelsInj K` of K09c holds for every `K` (`seamLevelsInj_of_empty`), and under it
-the inclusion `cutOpen K ⊆ cutOpen (insert j K)` is `InclusionInj` (`inclusionInj_insert`): each
-path component of `cutOpen K` is either one of the two components `A`, `B` met by the collar of
-`j`, glued to it by the HNN step (`InclusionInj.union_of_hnn`) or by two amalgam steps
-(`InclusionInj.union_of_amalgam`) inside a region clopen in `cutOpen (insert j K)`, or is itself
-clopen there; a path component of an open set carries all of its π₁
-(`inclusionInj_of_pathComponentIn`). Composing gives `cutOpen ∅ ⊆ W`
-(`injective_cutOpen_empty`). A piece interior is clopen in the interior of the cut carrier, which
-the inverse interior diffeomorphism identifies with `cutOpen ∅` (`cutOpenToInterior`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Regions
 variable {M : Type u} [TopologicalSpace M]
@@ -51,7 +28,7 @@ theorem InclusionInj.trans {S S' S'' : Set M} (h : InclusionInj S S')
   refine ⟨hs.trans hs', fun x => ?_⟩
   have he : inclusionMap (hs.trans hs') = (inclusionMap hs').comp (inclusionMap hs) :=
     ContinuousMap.ext fun _ => rfl
-  rw [he, GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact (hi' _).comp (hi x)
 
 theorem inclusionInj_of_isClopen {S S' : Set M} (h : S ⊆ S')
@@ -70,7 +47,7 @@ theorem inclusionInj_of_forall_preimage {A X : Set M} (h : A ⊆ X)
   have he : inclusionMap h = (subsetToAmbient (Subtype.val ⁻¹' A : Set X)).comp
       ((preimageValHomeo X A h).symm : C(A, (Subtype.val ⁻¹' A : Set X))) :=
     ContinuousMap.ext fun _ => rfl
-  rw [he, GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact (hA _).comp (injective_fundamentalGroup_map_of_leftInverse
     ((preimageValHomeo X A h).symm : C(A, (Subtype.val ⁻¹' A : Set X)))
     (preimageValHomeo X A h : C((Subtype.val ⁻¹' A : Set X), A))
@@ -82,7 +59,7 @@ theorem inclusionInj_of_preimage {A X : Set M} (h : A ⊆ X) (hpc : IsPathConnec
     InclusionInj A X := by
   have := pathConnectedSpace_preimage hpc h
   exact inclusionInj_of_forall_preimage h fun a =>
-    (GC.Topology.injective_fundamentalGroup_map_iff _ a₀ a).mp ha₀
+    (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ a₀ a).mp ha₀
 
 theorem inclusionInj_of_pathComponentIn [LocallyPathConnectedSpace M] {O O' : Set M}
     (hO : IsOpen O) (hOO' : O ⊆ O') (h : ∀ p ∈ O, InclusionInj (pathComponentIn O p) O') :
@@ -430,14 +407,14 @@ theorem injective_cutOpen_empty (hext : G.externalCount = 0)
   have hcl : IsClopen (G.cutOpen Finset.univ) := by
     rw [G.cutOpen_univ]
     exact isClopen_univ
-  rw [he, GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact (injective_subsetToAmbient_of_isClopen _ hcl _).comp (hinj y)
 
 theorem injective_comp_cutOpen_empty (hext : G.externalCount = 0)
     (hports : ∀ i, (G.pieceBoundaryTori i).incompressible) {X : Type*} [TopologicalSpace X]
     (g : C(X, G.cutOpen ∅)) (x : X) (hg : Function.Injective (FundamentalGroup.map g x)) :
     Function.Injective (FundamentalGroup.map ((subsetToAmbient (G.cutOpen ∅)).comp g) x) := by
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact (G.injective_cutOpen_empty hext hports (g x)).comp hg
 
 section Pieces
@@ -505,7 +482,7 @@ theorem injective_pieceInteriorToCutOpen (hext : G.externalCount = 0)
   have he : (G.cutOpenToInterior hext).comp (G.pieceInteriorToCutOpen i) = inclusionMap hPI :=
     ContinuousMap.ext fun z => Subtype.ext (G.cutOpenRetract_cutMap hext z.2.2
       (G.cutMap_mem_cutOpen_empty z.2.2))
-  apply GC.Topology.injective_inner_of_composite _ (G.cutOpenToInterior hext) x
+  apply DifferentialGeometry.Topology.injective_inner_of_composite _ (G.cutOpenToInterior hext) x
   rw [he]
   exact injective_inclusion_of_isClopen hPI hcl x
 
@@ -530,4 +507,4 @@ end Closed
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

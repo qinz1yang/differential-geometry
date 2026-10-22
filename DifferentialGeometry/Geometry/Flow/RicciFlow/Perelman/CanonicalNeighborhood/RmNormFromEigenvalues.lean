@@ -7,20 +7,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 universe u uE uH
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.CheegerGromovCompactness
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff BigOperators
-
-
 
 section MatrixAlgebra
 
@@ -62,8 +60,6 @@ theorem sum_mul_self_eq_sum_sq_eigenvalues {n : Type*} [Fintype n] [DecidableEq 
   rw [← htr, trace_mul_self_eq_sum_sq_eigenvalues hA]
 
 end MatrixAlgebra
-
-
 
 section NormSquare
 
@@ -127,8 +123,6 @@ theorem sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le
 
 end NormSquare
 
-
-
 section FlowForm
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -177,8 +171,6 @@ theorem exists_rmNormLeOfCurvatureOperatorBounds (I : ModelWithCorners Real E H)
   exact sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := I) S t x basis horth ha
 
 end Packaged
-
-
 
 section NonnegativeOperator
 
@@ -324,4 +316,4 @@ theorem rmNormBoundedByScalarCurvature_dim_three (I : ModelWithCorners Real E H)
 
 end Wiring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

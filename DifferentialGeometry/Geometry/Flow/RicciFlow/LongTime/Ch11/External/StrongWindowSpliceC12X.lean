@@ -5,23 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
 
-/-!
-# Splice core (C12X, S16 `hwin` far branch; O-C12X-S16H G4b)
-
-The far-early branch of `hwin` reduces every input (deep backward neck before the surgery,
-standard-solution far region after it) to *spatial* `C^p` closeness, at each normalized time
-`s ∈ [-1, 0]`, of a normalized flow on the fixed neck buffer to the scalar-one shrinking
-cylinder.  This file turns such closeness into the time-jet tower of a strong neck, uniformly:
-
-* `isSolutionOn_strongNeckBackground_C12X`: the scalar-one shrinking cylinder on the neck buffer
-  is a Ricci flow on `[a, 0]`.
-* `exists_strongNeckJets_of_uniform_close_C12X`: for `ε ∈ (0, 1)` and a depth buffer `μ > 0`
-  there are `δ > 0`, `p` such that every Ricci flow on the neck buffer over `[-(1 + μ), 0]`
-  which is `δ`-close in `C^p` to the cylinder at every `s ∈ [-1, 0]` carries a jet tower with
-  `StrongNeckJetControl ε` (compactness: `exists_ordinary_metric_time_jets_on_closed_interval`,
-  `metric_time_jet_errors_uniform_on_compacts_of_closed_interval`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,12 +12,12 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance s16h_sphereDim :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -48,7 +31,6 @@ private local instance s16h_bufferSigma (ε : ℝ) : SigmaCompactSpace (spatialN
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
       (spatialNeckBuffer ε).isOpen)
 
-/-- The closed core of the neck buffer is compact. -/
 theorem isCompact_spatialNeckClosedCore_C12X (ε : ℝ) :
     IsCompact (spatialNeckClosedCore ε) := by
   rw [Subtype.isCompact_iff]
@@ -65,12 +47,11 @@ theorem isCompact_spatialNeckClosedCore_C12X (ε : ℝ) :
   rw [himg]
   exact isCompact_univ.prod isCompact_Icc
 
-/-- The scalar-one shrinking cylinder on the neck buffer is a Ricci flow on `[a, 0]`. -/
 theorem isSolutionOn_strongNeckBackground_C12X (ε a : ℝ) (ha : a ≤ 0) :
     IsSolutionOn ({ base.metric := strongNeckBackgroundMetric ε } :
       SolutionOn (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε)
         (RealTimeInterval.closed a 0 ha)) := by
-  have h1 := _root_.DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
+  have h1 := _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
     (E := EuclideanSpace ℝ (Fin 3)) (show a < 1 by linarith) le_rfl
   have h2 := isSolutionOn_timeRestrict h1 (D' := RealTimeInterval.closed a 0 ha)
     (fun t ht => ⟨ht.1, by linarith [ht.2]⟩) (fun t ht => ⟨ht.1, by linarith [ht.2]⟩)
@@ -83,15 +64,12 @@ theorem isSolutionOn_strongNeckBackground_C12X (ε a : ℝ) (ha : a ≤ 0) :
   have hs : t ≤ 0 := ht.2
   have hs1 : t < 1 := by linarith
   rw [strongNeckBackgroundMetric_of_nonpos ε t hs, SmoothRiemannianMetric.restrictOpen_inner]
-  change (localPullMetric (_root_.DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric
+  change (localPullMetric (_root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric
       (E := EuclideanSpace ℝ (Fin 3)) t) Subtype.val _).inner x v w = _
   rw [localPullMetric_inner, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
-  exact (_root_.DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric_inner hs1 x.val v
+  exact (_root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hs1 x.val v
     w).trans (scalarOneShrinkingCylinderMetric_inner t hs1 x.val.1 x.val.2 v.1 w.1 v.2 w.2).symm
 
-/-- **Uniform conversion.**  Spatial `C^p` closeness at every `s ∈ [-1, 0]` of a Ricci flow on
-the neck buffer over `[-(1 + μ), 0]` to the scalar-one shrinking cylinder gives a time-jet tower
-with `StrongNeckJetControl ε`. -/
 theorem exists_strongNeckJets_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ S : SolutionOn (I := SpatialNeckCylinderModel)
@@ -187,11 +165,6 @@ theorem exists_strongNeckJets_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε)
 
 universe u
 
-/-- **Strong neck from uniform spatial closeness.**  For `ε ∈ (0, 1/11)` and a depth buffer
-`μ > 0` there are `δ > 0`, `p` such that: if a Ricci flow `S` lives on the window
-`[t - (1 + μ) R⁻¹, t]` (`R` = scalar curvature at the marked point `x₀`) and its normalized
-pullback by a neck embedding of the buffer is `δ`-close in `C^p` to the scalar-one cylinder at
-every `s ∈ [-1, 0]`, then `x₀` is the center of a strong `ε`-neck at time `t`. -/
 theorem exists_strongNeck_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -262,4 +235,4 @@ theorem exists_strongNeck_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε) (h�
   obtain ⟨N, -⟩ := W.exists_strongNeck hε11
   exact ⟨N⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

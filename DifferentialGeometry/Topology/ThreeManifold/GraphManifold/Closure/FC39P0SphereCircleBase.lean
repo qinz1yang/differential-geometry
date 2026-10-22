@@ -1,39 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCircleChart
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ circle kind, the circle bundle
-
-Part A of the circle kind of the S³ inhabitant: the circle bundle of §5.5 on the band
-`1 ≤ ψ ≤ 4`, `1 ≤ r ≤ 4` (`C₁ = [1, 4]²` in the base coordinates `(ψ, r)`; `ψ = ‖stereo_N θ‖`,
-`r = ‖y‖`), built from the global chart `J = sphereCircleChart` of `FC39P0SphereCircleChart.lean`:
-
-* `Base` = the open square `(1/2, 8)²` of `ℝ²` (`sphereCircleBaseOpens`);
-* `domain = J((1/2, 8)² × Circle)` (`sphereCircleDomain`), `proj = fst ∘ J⁻¹`;
-* one global trivialisation `J⁻¹ : domain ≃ₘ (1/2, 8)² × Circle` (`sphereCircleTriv`, from the
-  tree's `PartialDiffeomorph.toOpensDiffeo`), every neighbourhood `⊤`;
-* `cbase = [1, 4]²`.
-
-Result: `sphereCircleBundle : CircleBundle sphereW`, with the closed forms of its projection,
-region, fibres and tubes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-! ## The domain and the global trivialisation -/
-
-/-- The source `(1/2, 8)² × Circle` of the chart, as an open subset. -/
 def sphereCircleSource : TopologicalSpace.Opens (E2 × Circle) :=
   ⟨sphereCircleChart.source, sphereCircleChart.open_source⟩
 
@@ -43,18 +23,15 @@ theorem mem_sphereCircleSource_iff {p : E2 × Circle} :
   rw [sphereCircleChart_source]
   exact ⟨fun h => h.1, fun h => ⟨h, mem_univ _⟩⟩
 
-/-- **The circle domain** `J((1/2, 8)² × Circle)`. -/
 def sphereCircleDomain : TopologicalSpace.Opens sphereW.Carrier :=
   ⟨sphereCircleChart '' sphereCircleChart.source,
     image_opens_isOpen sphereCircleChart (U := sphereCircleSource) subset_rfl⟩
 
-/-- The chart as a diffeomorphism of the open source onto the domain. -/
 def sphereCircleChartDiffeo :
     sphereCircleSource ≃ₘ⟮(𝓡 2).prod (𝓡 1), 𝓡 3⟯ sphereCircleDomain :=
   DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo sphereCircleChart
     (U := sphereCircleSource) subset_rfl
 
-/-- **The global trivialisation** `J⁻¹ : domain ≃ₘ (1/2, 8)² × Circle`. -/
 def sphereCircleTriv :
     sphereCircleDomain ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯ (sphereCircleBaseOpens × Circle) :=
   sphereCircleChartDiffeo.symm.trans
@@ -79,9 +56,6 @@ theorem mem_sphereCircleDomain_iff {x : sphereW.Carrier} :
   change x ∈ sphereCircleChart '' sphereCircleChart.source ↔ _
   rw [sphereCircleChart.toPartialEquiv.image_source_eq_target]
 
-/-! ## The projection -/
-
-/-- **The bundle projection** `x ↦ (ψ, r)` (the base part of `J⁻¹`). -/
 def sphereCircleProj (x : sphereCircleDomain) : sphereCircleBaseOpens :=
   (sphereCircleTriv x).1
 
@@ -89,8 +63,6 @@ theorem sphereCircleProj_val (x : sphereCircleDomain) :
     (sphereCircleProj x : E2) = (sphereCircleChart.symm x.val).1 :=
   rfl
 
-/-- The projection in closed form: `ψ = ‖stereo_N θ‖`, `r = ‖y‖` for `x = cycleBallAmbient false y`
-and `θ = y / ‖y‖`. -/
 theorem sphereCircleEquiv_proj (x : sphereCircleDomain) :
     sphereCircleEquiv (sphereCircleProj x : E2) =
       (‖Handle.stereoChart northPole
@@ -100,13 +72,11 @@ theorem sphereCircleEquiv_proj (x : sphereCircleDomain) :
     ContinuousLinearEquiv.apply_symm_apply]
   rfl
 
-/-- The projection of a chart point is its base coordinate. -/
 theorem sphereCircleProj_chart {p : E2 × Circle} (hp : p ∈ sphereCircleChart.source) :
     (sphereCircleProj ⟨sphereCircleChart p, sphereCircleChart_mem_domain hp⟩ : E2) = p.1 := by
   rw [sphereCircleProj_val]
   exact congrArg Prod.fst (sphereCircleChart.left_inv hp)
 
-/-- The projection of `J((ψ, r), c)` is `(ψ, r)`. -/
 theorem sphereCircleEquiv_proj_chart {ψ r : ℝ} (hψ : ψ ∈ sphereCircleWide)
     (hr : r ∈ sphereCircleWide) (c : Circle)
     (hx : sphereCircleChart (sphereCircleEquiv.symm (ψ, r), c) ∈ sphereCircleDomain) :
@@ -119,7 +89,6 @@ theorem sphereCircleEquiv_proj_chart {ψ r : ℝ} (hψ : ψ ∈ sphereCircleWide
 theorem contMDiff_sphereCircleProj : ContMDiff (𝓡 3) (𝓡 2) ∞ sphereCircleProj :=
   contMDiff_fst.comp sphereCircleTriv.contMDiff
 
-/-- **The projection is a submersion** (`fst ∘` a diffeomorphism). -/
 theorem sphereCircleProj_submersion (x : sphereCircleDomain) :
     Surjective (mfderiv (𝓡 3) (𝓡 2) sphereCircleProj x) := by
   have hΦ : MDifferentiableAt (𝓡 3) ((𝓡 2).prod (𝓡 1)) sphereCircleTriv x :=
@@ -136,11 +105,9 @@ theorem sphereCircleProj_submersion (x : sphereCircleDomain) :
   have hw' : mfderiv (𝓡 3) ((𝓡 2).prod (𝓡 1)) sphereCircleTriv x w = (v, 0) := hw
   exact ⟨w, congrArg Prod.fst hw'⟩
 
-/-- The projection as a continuous map. -/
 def sphereCircleProjMap : C(sphereCircleDomain, sphereCircleBaseOpens) :=
   ⟨sphereCircleProj, contMDiff_sphereCircleProj.continuous⟩
 
-/-- **The trivialisation over `⊤`** in the shape of the contract field. -/
 def sphereCircleTrivTop :
     (TopologicalSpace.Opens.comap sphereCircleProjMap
         (⊤ : TopologicalSpace.Opens sphereCircleBaseOpens))
@@ -156,9 +123,6 @@ theorem sphereCircleTrivTop_fst (x : TopologicalSpace.Opens.comap sphereCirclePr
     ((sphereCircleTrivTop x).1).val = sphereCircleProj x.val :=
   rfl
 
-/-! ## The closed base `C₁ = [1, 4]²` -/
-
-/-- The closed square `[1, 4]²` in `ℝ²` (base coordinates `(ψ, r)`). -/
 def sphereCircleCbaseSet : Set E2 :=
   sphereCircleEquiv ⁻¹' (Icc 1 4 ×ˢ Icc 1 4)
 
@@ -166,7 +130,6 @@ theorem sphereCircleCbaseSet_subset : sphereCircleCbaseSet ⊆ sphereCircleBaseS
   intro c hc
   exact ⟨⟨by linarith [hc.1.1], by linarith [hc.1.2]⟩, ⟨by linarith [hc.2.1], by linarith [hc.2.2]⟩⟩
 
-/-- **The closed circle base `C₁ = [1, 4]²`.** -/
 def sphereCircleCbase : Set sphereCircleBaseOpens :=
   Subtype.val ⁻¹' sphereCircleCbaseSet
 
@@ -183,11 +146,6 @@ theorem isCompact_sphereCircleCbase : IsCompact sphereCircleCbase := by
   rw [Subtype.isCompact_iff, image_val_sphereCircleCbase]
   exact sphereCircleEquiv.toHomeomorph.isCompact_preimage.2 (isCompact_Icc.prod isCompact_Icc)
 
-/-! ## The S³ circle bundle -/
-
-/-- **The S³ circle bundle** (§5.5, the circle kind of the one S³ configuration): base the open
-square `(1/2, 8)²` in the coordinates `(ψ, r)`, domain `J((1/2, 8)² × Circle)`, projection
-`fst ∘ J⁻¹`, one global trivialisation `J⁻¹`, closed base `C₁ = [1, 4]²`. -/
 def sphereCircleBundle : CircleBundle sphereW where
   Base := sphereCircleBaseOpens
   domain := sphereCircleDomain
@@ -212,9 +170,6 @@ theorem sphereCircleBundle_domain : sphereCircleBundle.domain = sphereCircleDoma
 theorem sphereCircleBundle_cbase : sphereCircleBundle.cbase = sphereCircleCbase :=
   rfl
 
-/-! ## Region, fibres and tubes in the chart -/
-
-/-- **Tubes in the chart**: the full circle preimage of a base set `V` is `J(V × Circle)`. -/
 theorem sphereCircleBundle_tube (V : Set sphereCircleBaseOpens) :
     sphereCircleBundle.tube V = sphereCircleChart '' ((Subtype.val '' V) ×ˢ univ) := by
   ext x
@@ -238,14 +193,12 @@ theorem sphereCircleBundle_tube (V : Set sphereCircleBaseOpens) :
     rw [he]
     exact hc
 
-/-- **The region** `M₃ = E⁻¹(C₁) = J([1, 4]² × Circle)`. -/
 theorem sphereCircleBundle_region :
     sphereCircleBundle.region = sphereCircleChart '' (sphereCircleCbaseSet ×ˢ univ) := by
   have h := sphereCircleBundle_tube sphereCircleCbase
   rw [image_val_sphereCircleCbase] at h
   exact h
 
-/-- **The whole circle fibre** over `c` is `J({c} × Circle)`. -/
 theorem sphereCircleBundle_fibre (c : sphereCircleBaseOpens) :
     sphereCircleBundle.fibre c = range fun s : Circle => sphereCircleChart (c.val, s) := by
   have h := sphereCircleBundle_tube {c}
@@ -259,4 +212,4 @@ theorem sphereCircleBundle_fibre (c : sphereCircleBaseOpens) :
   · rintro ⟨s, rfl⟩
     exact ⟨(c.val, s), ⟨rfl, mem_univ _⟩, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

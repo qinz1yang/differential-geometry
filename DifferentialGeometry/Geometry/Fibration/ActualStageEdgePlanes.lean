@@ -1,28 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
 
-/-!
-# The enhanced plane witness of stage `1` (edge / EGP06–EGP07): the producer
-
-Blueprint `master207B.tex`, FC27 (B:1658) edge cloud, EGP06–EGP07; draft 59 §1 (D59-2) and the
-consumption packages of review 60 (EGP06: the full model with global bounds and constants on the
-same coefficients; FC27: plane provenance). The witness is built from EGP07's table at EVERY edge
-centre `a` (`egp07_coverage`: ONE choice of signs and translations per centre for which the model
-`Φ_a = egpModelGraph a sgn_a c_a` carries the global bounds, the lower bound, `Q₂`-values, (EG), the
-rank clauses and the cloud test); no pruning (`K_a = id`); the plane at a cloud point is (PDEF)
-`im DΦ_a(η_a(q))` at a chosen core witness `q` of the reference `a`.
-
-* `edgeStagePlanes_of_row_PLN`: EGP07's table at every centre ⇒ `Nonempty (EdgeStagePlanes_PLN …)`.
-* `exists_edgeStagePlanes_PLN`: the producer, with the thresholds and hypotheses of
-  `fc27_edge_test_pp_GAF4` verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNe {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -45,7 +28,6 @@ local instance instMetricNC14_PLNe {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNe {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -55,7 +37,6 @@ local instance instChartedNC14_PLNe {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNe {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -74,8 +55,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 open Classical in
-/-- **The stage-`1` witness from EGP07's table** (the per-family conclusion of `egp07_coverage`
-at every edge centre): the enhanced stage-`1` plane witness exists. -/
 theorem edgeStagePlanes_of_row_PLN
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
@@ -256,10 +235,6 @@ theorem edgeStagePlanes_of_row_PLN
                 (hpre ⟨x, hx⟩).1 (hpre ⟨x, hx⟩).2.1 (hpre ⟨x, hx⟩).2.2.1 q
                 (hq.trans hpx.symm) a ha }⟩
 
-/-- **The enhanced stage-`1` plane witness exists** (FC27 edge cloud with EGP07's table, review
-60's EGP06 / FC27 packages): for `Δ ≥ 1`, `β₂ ∈ (0, 10⁻⁶)` and (EP) there are the thresholds of
-`fc27_edge_test_pp_GAF4` (verbatim) such that every actual `LocalChartPacketsC14` satisfying them
-carries an `EdgeStagePlanes_PLN P Γ Σ e`. -/
 theorem exists_edgeStagePlanes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))

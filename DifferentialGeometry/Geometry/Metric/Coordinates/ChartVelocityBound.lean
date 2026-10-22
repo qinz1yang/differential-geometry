@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-
 noncomputable section
 
 open Bundle Manifold Set

@@ -24,7 +24,6 @@ theorem exists_diffeomorph_eqOn_of_partialDiffeomorphs_closedBall {ι : Type*}
   obtain ⟨D, hD⟩ := exists_diffeomorph_eqOn_of_partialDiffeomorph_closedBall ψ hr hsrc
   exact ⟨D, fun i x hx => (hD hx.1).trans (hψ i ⟨hsrc hx.1, hx.2⟩)⟩
 
-
 theorem exists_diffeomorph_eqOn_of_partialDiffeomorphs_closedBall_of_fiber_preserving {ι : Type*}
     (φ : ι → PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞)
     {P : Type*} (f g : E → P) {r : ℝ} (hr : 0 < r) {Ω : Set E} {S : ι → Set P}

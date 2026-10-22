@@ -2,49 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Row
 import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
-/-!
-# GAF07: smooth bundle (local trivializations in the base charts) and the whole-fibre isotopy
-
-Blueprint `master207B.tex`, GAF07 (`thm:fibration-whole-closed-fiber-bundles`, B:6049–6165):
-"The map `π_jE : X_j → B_j` is a proper onto smooth bundle … The inherited smooth
-proper-submersion theorem supplies its local trivializations" and "Each WHOLE fiber is smoothly
-isotopic, inside its original buffered chart, to a fiber of the SAME original coordinate `η_i`"
-(FC34, the smooth compact isotopy result). The accepted GAF07 row (`Gaf02ChainEJA.gaf07_row_GAFD`,
-C14-GAF-D G3) states the bundle in the base chart (proper, onto, submersion) and the fibre
-comparison as a homeomorphism (deviations D1, D2 of its delivery). This file supplies both strong
-forms.
-
-D1 (bundle). In BASES' base chart `κ_i = R_i⁻¹u_i` the piece `B_j^i = W_j ∩ {v_i > .9R_i,
-|u_i| < 4ℓ_iv_i}` of `B_j` is the ball `B(0, 4ℓ_i)` (`κ_i` is a bijection, BASES' smooth chart
-inverse), its whole preimage is `(π_jE)⁻¹(B_j^i) = {p ∈ Y_i | |g_i(p)| < 4ℓ_i}`, and
-`g_i = κ_i ∘ π_jE : {p ∈ Y_i | |g_i| < 4ℓ_i} → B(0, 4ℓ_i)` is a smooth PROPER SURJECTIVE SUBMERSION
-of manifolds (open subsets of `M` and of `ℝ^d`); the tree's Ehresmann theorem
-`ehresmann_local_triviality` then gives, over every point of the ball, an open neighbourhood `Q` and
-a diffeomorphism `fibre × Q ≃ₘ g_i⁻¹(Q)` over `Q`.
-
-D2 (isotopy as FC34's diffeomorphism). FC34a in the tree
-(`nonempty_diffeomorph_levelSet_of_compact_transport`) transports the level along the whole trace
-of `h_τ = (1 − τ)η_i + τg_i` inside the compact `{|η_i| ≤ 4.01ℓ_i} ⊂ Y_i` and gives a
-DIFFEOMORPHISM of the two levels; stated here as ONE compact manifold `S` with two smooth embeddings
-into `M`, onto the original fibre `{p ∈ Y_i | η_i(p) = a}` and onto the whole fibre
-`{p ∈ Y_i | g_i(p) = a}` (both inside the buffered chart `Y_i`).
-
-* generic: `exists_embedding_pair_level_on_open_GAFD` (D2 kernel), `chart_bundle_of_open_GAFD`
-  (D1 kernel: smooth, proper, onto, submersion of a codomain-restricted map).
-* chain: `Gaf02Chain.gaf07_circle_submersion_of_mem_GAFD`, `gaf07_circle_level_pair_GAFD`,
-  `gaf07_slim_level_pair_GAFD`, `gaf07_circle_chart_map_GAFD`, `gaf07_slim_chart_map_GAFD`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -67,8 +34,6 @@ variable {E F H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- The inclusion of a regular level of a map on an open subset into `M`: smooth, a topological
-embedding, with injective differential (the data of a smooth embedding). -/
 theorem regularLevel_open_inclusion_GAFD {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] (V : TopologicalSpace.Opens M) (f : V → F) (a : F)
     (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) (hreg : ∀ x, f x = a → Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
@@ -93,10 +58,6 @@ theorem regularLevel_open_inclusion_GAFD {M : Type*} [TopologicalSpace M]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
 
-/-- **FC34a as a pair of smooth embeddings** (generic; D2 kernel): with the hypotheses of
-`nonempty_homeomorph_level_on_open_GAFC` and `dim F < dim E`, there is ONE manifold `S` with smooth
-embeddings `ι₀, ι₁ : S → M` onto the original level `{y ∈ U | η y = a}` and onto the whole adjusted
-level `{y ∈ U | g y = a}` (FC34a's diffeomorphism of the two regular levels). -/
 theorem exists_embedding_pair_level_on_open_GAFD (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
     {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
@@ -192,10 +153,6 @@ theorem exists_embedding_pair_level_on_open_GAFD (hdim : Module.finrank ℝ F < 
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M] in
-/-- **A proper surjective submersion onto an open set, restricted** (generic; D1 kernel): for `f`
-smooth on an open `U ⊆ M` with values in an open `O ⊆ F`, submersive on `U`, with compact
-`{x ∈ U | f x ∈ K}` for every compact `K ⊆ O`, and onto `O`, the codomain-restricted map between
-the open submanifolds `U → O` is smooth, proper, surjective, and a submersion at every point. -/
 theorem chart_bundle_of_open_GAFD {U : Set M} (hU : IsOpen U) {O : Set F} (hO : IsOpen O)
     {f : M → F} (hf : ContMDiffOn I 𝓘(ℝ, F) ∞ f U) (hmaps : ∀ x ∈ U, f x ∈ O)
     (hreg : ∀ x ∈ U, Surjective (mfderiv I 𝓘(ℝ, F) f x))
@@ -245,10 +202,6 @@ theorem chart_bundle_of_open_GAFD {U : Set M} (hU : IsOpen U) {O : Set F} (hO : 
     rw [h2]
     exact hreg x.1 x.2
 
-/-- **Ehresmann local triviality, existential form** (the tree's `ehresmann_local_triviality`, with
-the fibre's regular-level smooth structure as an existential instance): a smooth proper submersion
-`f : M → N` is trivial over a neighbourhood `Q` of every `y`: `fibre × Q ≃ₘ f⁻¹(Q)` over `Q`,
-identity on the fibre over `y`. -/
 theorem local_trivial_of_proper_submersion_GAFD {E' F' H' H'' M' N' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F']
@@ -281,8 +234,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The adjusted circle coordinate is a submersion on the WHOLE original domain `Y_i`**
-(B:6118–6121; TCP01's right inverse of norm `< 2`, `‖Dg_i − Dη_i‖ < c₃`). -/
 theorem gaf07_circle_submersion_of_mem_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
@@ -309,10 +260,6 @@ theorem gaf07_circle_submersion_of_mem_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw
   · have : max H 0 < 1 / 1000 := max_lt (hH.trans hc) (by norm_num)
     linarith
 
-/-- **GAF07, `j = 1`: the whole adjusted level and the original level are ONE embedded manifold**
-(FC34a; D2): for `‖a‖ < 4` there are a manifold `S` and smooth embeddings `ι₀, ι₁ : S → M` onto the
-original circle fibre `{p ∈ Y_i | η_i(p) = a}` and onto the whole adjusted level
-`{p ∈ Y_i | g_i(p) = a}` (both inside the buffered chart `Y_i`). -/
 theorem gaf07_circle_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {a : ℝ²} (ha : ‖a‖ < 4) :
@@ -378,9 +325,6 @@ theorem gaf07_circle_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc :
   exact exists_embedding_pair_level_on_open_GAFD hdim hU hη hg le_rfl (by linarith) hgη
     (fun y v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v)) (le_max_right _ _) hcK hright hDg hQ
 
-/-- **GAF07, `j = 3`: the whole adjusted slim level and the original slim level are ONE embedded
-surface** (FC34a; D2): for `|a| < 4·10⁵Δ` there are a manifold `S` and smooth embeddings
-`ι₀, ι₁ : S → M` onto `{p ∈ Y_i | η_i(p) = a}` and onto `{p ∈ Y_i | g_i(p) = a}`. -/
 theorem gaf07_slim_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {a : ℝ}
     (ha : |a| < 4 * (10 ^ 5 * Δ)) :
@@ -465,17 +409,12 @@ theorem gaf07_slim_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
     (by rw [Real.norm_eq_abs]; exact ha) hgη
     (fun y v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v)) (le_max_right _ _) hcK hright hDg hQ
 
-/-- The open source of the circle base chart map: `{p ∈ Y_i | ‖g_i(p)‖ < 4}` is open. -/
 theorem isOpen_gaf07CircleChartSource_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     IsOpen {p | p ∈ gaf07CircleY_GAFC P i ∧ ‖C.gaf07CircleCoord_GAFC i p‖ < 4} :=
   (isOpen_gaf07CircleY_GAFC P i).inter
     (isOpen_lt (C.gaf07_circle_smooth_GAFC i).2.continuous.norm continuous_const)
 
-/-- **GAF07, `j = 1`, the bundle in the base chart** (B:6092–6103; D1): with `κ_i = R_i⁻¹u_i`,
-`g_i = κ_i ∘ π₁E` maps the open set `{p ∈ Y_i | ‖g_i(p)‖ < 4}` (the whole preimage of the base piece
-`B₁^i`, `gaf07_circle_piece_GAFD`) to the ball `B(0, 4)`, and this map between open submanifolds of
-`M` and `ℝ²` is smooth, PROPER, SURJECTIVE and a SUBMERSION at every point. -/
 theorem gaf07_circle_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
@@ -554,17 +493,12 @@ theorem gaf07_circle_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : 
       hsm0 hmaps hreg hprop hsurj
   exact ⟨hmaps, hb⟩
 
-/-- The open source of the slim base chart map: `{p ∈ Y_i | |g_i(p)| < 4·10⁵Δ}` is open. -/
 theorem isOpen_gaf07SlimChartSource_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
     IsOpen {p | p ∈ gaf07SlimY_GAFC P i ∧ |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} :=
   (isOpen_gaf07SlimY_GAFC P i).inter
     (isOpen_lt (C.gaf07_slim_smooth_GAFC i).2.continuous.abs continuous_const)
 
-/-- **GAF07, `j = 3`, the bundle in the base chart** (B:6092–6103; D1): with BASES' axis chart
-`κ_i = R_i⁻¹ axis u_i`, `g_i = κ_i ∘ π₃E` maps the open set `{p ∈ Y_i | |g_i(p)| < 4·10⁵Δ}` (the
-whole preimage of the base piece `B₃^i`, `gaf07_slim_piece_GAFD`) to `B(0, 4·10⁵Δ) ⊂ ℝ`, and this
-map between open submanifolds is smooth, PROPER, SURJECTIVE and a SUBMERSION at every point. -/
 theorem gaf07_slim_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
     ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07SlimY_GAFC P i ∧ |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)},
@@ -630,11 +564,6 @@ theorem gaf07_slim_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 
     (C.gaf07_slim_smooth_GAFC i).2.contMDiffOn hmaps
     (fun x hx => C.gaf07_slim_submersion_of_mem_GAFD hc i hx.1) hprop hsurj⟩
 
-/-- **GAF07, `j = 1`, local trivializations** (B:6102–6103, "the inherited smooth
-proper-submersion result supplies its local trivializations"; D1): over every point `y` of the
-base chart ball `B(0, 4)` (= `κ_i(B₁^i)`) there are an open `Q ∋ y` and a diffeomorphism
-`Θ : g_i⁻¹(y) × Q ≃ₘ g_i⁻¹(Q)` with `g_i ∘ Θ = pr₂`, the identity on the fibre over `y`
-(`g_i = κ_i ∘ π₁E` on `{p ∈ Y_i | ‖g_i(p)‖ < 4}`, whose fibres are the whole fibres of `π₁E`). -/
 theorem gaf07_circle_local_trivial_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
@@ -657,9 +586,6 @@ theorem gaf07_circle_local_trivial_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (h
     (C.isOpen_gaf07CircleChartSource_GAFD i).locallyCompactSpace
   exact ⟨hmaps, fun y => local_trivial_of_proper_submersion_GAFD _ hsm hpr hreg y⟩
 
-/-- **GAF07, `j = 3`, local trivializations** (B:6102–6103; D1): over every point `y` of the base
-chart interval `B(0, 4·10⁵Δ)` there are an open `Q ∋ y` and a diffeomorphism
-`Θ : g_i⁻¹(y) × Q ≃ₘ g_i⁻¹(Q)` with `g_i ∘ Θ = pr₂`, the identity on the fibre over `y`. -/
 theorem gaf07_slim_local_trivial_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
     ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07SlimY_GAFC P i ∧ |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)},
@@ -681,14 +607,12 @@ theorem gaf07_slim_local_trivial_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc 
     (C.isOpen_gaf07SlimChartSource_GAFD i).locallyCompactSpace
   exact ⟨hmaps, fun y => local_trivial_of_proper_submersion_GAFD _ hsm hpr hreg y⟩
 
-/-- Every adjusted circle level `‖a‖ < 4` meets `Y_i` (it is connected, hence nonempty). -/
 theorem gaf07_circle_level_nonempty_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {a : ℝ²} (ha : ‖a‖ < 4) :
     ∃ p, p ∈ gaf07CircleY_GAFC P i ∧ C.gaf07CircleCoord_GAFC i p = a :=
   (C.gaf07_circle_level_GAFC hc hβ hd i ha).2.1.nonempty
 
-/-- Every adjusted slim level `|a| < 4·10⁵Δ` meets `Y_i`. -/
 theorem gaf07_slim_level_nonempty_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {a : ℝ}
     (ha : |a| < 4 * (10 ^ 5 * Δ)) :
@@ -703,9 +627,6 @@ variable {vs ζ Λz : ℝ}
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **GAF07, `j = 1`: the whole preimage of the base piece** `B₁^i = W₁ ∩ {v_i > .9R_i,
-‖u_i‖ < 4v_i}`: `(π₁E)⁻¹(B₁^i) = {p ∈ Y_i | ‖g_i(p)‖ < 4}` (GAF06 one way, CGP08 + GAF05's marker
-`R_i` the other way). -/
 theorem gaf07_circle_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) ⁻¹'
@@ -718,7 +639,6 @@ theorem gaf07_circle_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   have hri := hρ i.1
   have hπ : ∀ y, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = y :=
     gafStageQ_zero_starProjection_BAS P.toLocalChartPackets
-  -- the final image of a point of `Y_i` is in `W₁ ∩ {marked i}` with marker `R_i`
   have hmark : ∀ p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i,
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
           C.toChain.finalBase_BAS 0 ∩ markedCondition_BPRE (gafCircleVector P.toLocalChartPackets i)
@@ -777,9 +697,6 @@ theorem gaf07_circle_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       rw [hnorm, inv_mul_lt_iff₀ hri] at hp4
       linarith
 
-/-- **GAF07, `j = 1`: the base piece `B₁^i` in BASES' chart and its whole preimage** (D1): for the
-piece `B₁^i = W₁ ∩ {v_i > .9R_i, ‖u_i‖ < 4v_i}` of `B₁`, `(π₁E)⁻¹(B₁^i) = {p ∈ Y_i | ‖g_i(p)‖ < 4}`
-and the base chart `κ_i = R_i⁻¹u_i` maps `B₁^i` bijectively onto `B(0, 4)`. -/
 theorem gaf07_circle_piece_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
@@ -832,8 +749,6 @@ theorem gaf07_circle_piece_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2
     rw [← heq] at hp
     exact ⟨_, hp, by rw [← hg]; exact hpy⟩
 
-/-- **GAF07, `j = 3`: the whole preimage of the axis base piece** `B₃^i = W₃ ∩ {v_i > .9R_i,
-|axis u_i| < 4·10⁵Δ v_i}`: `(π₃E)⁻¹(B₃^i) = {p ∈ Y_i | |g_i(p)| < 4·10⁵Δ}`. -/
 theorem gaf07_slim_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
     (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ⁻¹'
@@ -888,9 +803,6 @@ theorem gaf07_slim_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       rw [hgabs, inv_mul_lt_iff₀ hri] at hp4
       linarith
 
-/-- **GAF07, `j = 3`: the axis base piece `B₃^i` in BASES' chart and its whole preimage** (D1):
-`(π₃E)⁻¹(B₃^i) = {p ∈ Y_i | |g_i(p)| < 4·10⁵Δ}` and BASES' axis chart `κ_i = R_i⁻¹ axis u_i` maps
-`B₃^i` bijectively onto `B(0, 4·10⁵Δ)`. -/
 theorem gaf07_slim_piece_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
     (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ⁻¹'

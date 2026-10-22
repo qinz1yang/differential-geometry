@@ -1,29 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLocality
 
-/-!
-# LC88 / BCP04: the original-metric transport clauses of T2 (lane BDRY-5, G19)
-
-Review 45 §2.2 / §2.6 (T2 (iv), binding): on one tail, with the completion `ĝ = g°` on `{D ≥ 4}`
-and the ORIGINAL scale `ρ` with BCP04.a (every radius budgeted, `n ≥ 32 C`):
-
-* `scaledSplittingRank_completion_eq_BDRY5`: the scaled splitting ranks of `(W°, d_ĝ, ρ ∘ val)`
-  and `(W, d_g, ρ)` agree on `U₀ = {D > 5}`;
-* `consumer_domain_completion_BDRY5`: every per-centre consumer domain `B_ĝ(j, 4 C ρ(j))` at
-  `j ∈ U₀` is the actual `g`-ball of `W`, and on `B_ĝ(j, C ρ(j))` the distances are those of `W`;
-* `infDist_weakEdge_completion_eq_BDRY5`: the weak-edge distance of `ĝ` equals that of `g` on the
-  active edge domain `B_ĝ(j, 200 Δ ρ(j))` of every `j ∈ U₀` lying in the closure of the weak-edge
-  set of `ĝ` (an edge centre), by the metric locality `infDist_weakEdge_eq_of_ballIsometry_BDRY5`
-  along `val` on `B_ĝ(j, (600Δ + 2β⁻¹) ρ(j))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,8 +25,6 @@ variable (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-/-- **Ranks on `U₀`.** With BCP04.a and `32 R_β ≤ n`, `R_β = 1 + Σ_{k ≤ 3} |β_k⁻¹|`, the scaled
-splitting ranks of `(W°, d_ĝ, ρ ∘ val)` and `(W, d_g, ρ)` agree at every point with `D > 5`. -/
 theorem scaledSplittingRank_completion_eq_BDRY5
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -75,9 +57,6 @@ theorem scaledSplittingRank_completion_eq_BDRY5
   rw [he] at hb
   exact scaledSplittingRank_cut_eq_BDRY1 W g ĝ (by norm_num) heq ρ hρ β hRpos hβR x hb.le
 
-/-- **Consumer domains are actual `g`-balls.** With BCP04.a and `32 C ≤ n`: at every `j ∈ W°`
-with `D(j) > 5`, `val '' B_ĝ(j, 4 C ρ(j)) = B_g(j, 4 C ρ(j))`, and on `B_ĝ(j, C ρ(j))` the
-distances of `ĝ` are those of `W`. -/
 theorem consumer_domain_completion_BDRY5
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -107,11 +86,6 @@ theorem consumer_domain_completion_BDRY5
     rw [inducedMetricSpace_edist ĝ y z]
     exact (riemannianEDistOf_cut_eq_BDRY1 W g ĝ (by norm_num) heq j hr hb.le hy hz).symm
 
-/-- **Weak-edge distance locality on the active edge domains (T2 (iv)).** For `ĝ = g°` on
-`{D ≥ 4}`, `ĝ ≥ g°`, the ORIGINAL scale `ρ` (`Λ`-Lipschitz, `600 Δ Λ ≤ 1`, BCP04.a,
-`32 (600 Δ + 2 β⁻¹) ≤ n`) and `j ∈ W°` with `D(j) > 5` in the closure of the `(Δ, β, σ)`-edge set
-of `(W°, d_ĝ)` at scale `ρ`: on `B_ĝ(j, 200 Δ ρ(j))` the distance to the closure of that set equals
-the `g`-distance in `W` to the closure of the edge set of `(W, d_g)`. -/
 theorem infDist_weakEdge_completion_eq_BDRY5
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)

@@ -3,35 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignmentFullPackage
 import DifferentialGeometry.Geometry.Fibration.ActualSlimStrictComparisonPackage
 
-/-!
-# TCP03: the four comparison kinds in ONE output shape on the final closed family
-
-External review 60 (§四.5) and dispositions-task60 ("SGP03, TCP03: faithful as the parts read
-together — record a combined output shape"). Blueprint `master207B.tex`, TCP03 (B:5370–5440). The
-consumption shape of the review is `∀ i, ∀ j ∈ J_i^circle ⊔ J_i^slim ⊔ J_i^edge ⊔ J_i^0,
-∃ A_ij, c_ij, Coisometry ∧ Raw ∧ Value ∧ Derivative`; here the disjoint union is written as four
-conjuncts with the SAME clause shape (no new proof: the four registered parts `tcp03_circle_row`,
-`tcp03_slim_row`, `tcp03_edge_row`, `tcp03_zero_row` under ONE threshold choice, as `tcp05_row`
-assembles them).
-
-* `tcp03_full_row_PKG`: on `P : LocalChartPacketsC14Z`, ONE early `σ ≤ 1/1000`, `η₂`, `γ₀` and, for
-  every `Δ ≥ 3`, ONE `η₁`; at every circle centre `i`, every chart `j` of each kind whose closed
-  support meets `D_i = B(i, 10ρ(i))` has ONE coisometry `A` with
-  (Raw) `‖s_ju_j(x) − Au_i(x) − c_j‖ < θ²/1000` on `B(i, 1000ρ(i))`, `c_j = s_ju_j(p_i)`
-  (zero kind: `s₀u₀ = ρ(i)⁻¹d(p₀, ·)`),
-  (Value) `‖U_j(x) − Aη_i(x) − c'_j‖ ≤ θ/2` and (Derivative) `‖DU_j(w) − ADη_i(w)‖ ≤ (θ/2)|w|` on
-  `D_i` (`U_j = s_jη_j`, `c'_j = c_j` except the zero kind, `c'_0 = U₀(p_i)`; norms of `ρ(i)⁻²g`).
-* consumer `tcp03_full_row_strict_PKG`: the strict `< θ|w|` derivative reading (`w ≠ 0`) for the
-  four kinds at once.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,9 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **TCP03, the four kinds in one output shape on the final closed family** (see the module
-docstring). Hypotheses: FC07's ranges and TCP03's quality bounds at `θ` (those of `tcp05_row`
-without TCP04's). -/
 theorem tcp03_full_row_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧
     ∀ Δ : ℝ, 3 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -188,9 +163,6 @@ theorem tcp03_full_row_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0
       rw [single_three_term_PKG]
       exact hv
 
-/-- **Consumer: the strict derivative reading of TCP03 for the four kinds at once.** Under the
-thresholds of `tcp03_full_row_PKG`, at every circle centre `i`, every listed chart of each kind has
-ONE coisometry `A` with `‖DU_j(w) − ADη_i(w)‖ < θ|w|` for every `w ≠ 0` on `D_i`. -/
 theorem tcp03_full_row_strict_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧

@@ -102,5 +102,4 @@ theorem exists_graphBand_partialDiffeomorph [CompactSpace N] [T2Space M]
     · exact ⟨(p, 0), ⟨mem_univ _, by simp⟩, by simp [hval]⟩
     · exact ⟨(p, 1), ⟨mem_univ _, by simp⟩, by simp [hval]⟩
 
-
 end DifferentialGeometry.Topology

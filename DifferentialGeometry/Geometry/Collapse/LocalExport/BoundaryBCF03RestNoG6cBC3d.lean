@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RowNoG6cBC3d
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRestBC2
 
-/-!
-# BCF03 with four inclusions instead of `hG6`, and no `hG6c` (lane S-BCF03d, G2)
-
-After G1 (`bcf03_face_partition_of_rows_noG6c_BC3d`) the BCF03 row still takes the five-conjunct
-input `hG6`. Lane S-BCF02 reduced it (`bcf02_pieces_of_rest_BC2`) to four plain inclusions
-`hX1 : R_c ⊆ X₁`, `hV : V_e ⊆ R_c`, `hF : R_c ∩ ∂M₂ ⊆ ∂M₂ ∖ int_{∂M₂} H_e`,
-`hsat : X₁ ∩ f₁⁻¹ (f₁ R_c) ⊆ R_c`. Composing both:
-
-* **`BoundaryGaf02ChainE.bcf03_face_partition_of_rest_noG6c_BC3d`**: the BCF03 row for a fixed
-  decomposition `Kc` and restriction `er`, from the four inclusions (plus the register inputs).
-* **`BoundaryGaf02ChainE.exists_boundaryGeometricExports74V32_A4_rest_BC3d`**: the V32 exports
-  with A4 produced, whose only non-register inputs are `hG4` (the produced restriction `er` with
-  smooth face functions) and the four inclusions, quantified over every v2b decomposition.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,8 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF03 G7 from four inclusions, without `hG6` and `hG6c`** (consumer of G1 and of
-`bcf02_pieces_of_rest_BC2`). -/
 theorem bcf03_face_partition_of_rest_noG6c_BC3d {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -90,8 +73,6 @@ theorem bcf03_face_partition_of_rest_noG6c_BC3d {Bs : BoundaryGaf02BasesV2 C.toC
     hT hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ h3βc hγ hγ34 hC
     (Kc.bcf02_pieces_of_rest_BC2 er hX1 hV hF hsat)
 
-/-- **The V32 exports with A4 produced, from `hG4` and four inclusions** (`hG6c` produced by
-`circleBaseCornersV32_G6C`, `hG6` by `bcf02_pieces_of_rest_BC2`). -/
 theorem exists_boundaryGeometricExports74V32_A4_rest_BC3d
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

@@ -1,20 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
 
-/-!
-# Curvature-volume and standing-tail exclusion of a three-splitting
-
-LC19 and LC20 consume the actual LC08 and LC09 model producers at half of one fixed
-LC18 threshold. The model and approximation witnesses are constructed inside the proofs.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 

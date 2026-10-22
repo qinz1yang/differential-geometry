@@ -6,11 +6,11 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Support
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set _root_.MeasureTheory Bundle
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal NNReal _root_.Topology
 universe u uE uH
@@ -200,13 +200,13 @@ private theorem tendsto_backward_flow_cutoff_defect
     filter_upwards [] with theta
     simp only [projIcc_val, ψ₀, ContinuousMap.coe_mk]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set _root_.MeasureTheory Bundle
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal NNReal _root_.Topology
 universe u uE uH
@@ -259,16 +259,16 @@ private theorem integrable_backward_flow_cutoff_flux_slice
     (L.S.base.metric (1 - theta)) _).mpr
   exact hi'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set _root_.MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal Matrix.Norms.Elementwise
 
 universe u uE uH
@@ -494,4 +494,4 @@ theorem backward_flow_limit_perelmanDensity_weak_eq_in_chart
     (L.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier α i j).comp hmap hmaps
   exact hc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

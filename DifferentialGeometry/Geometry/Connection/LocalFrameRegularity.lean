@@ -715,5 +715,4 @@ theorem covariantDerivative_homSection_contMDiffAt_of_coeff_one
     exact homLocalFrameCoeff_eq_localHomCoeff (I := I) e b hy (cov σ y) i k
   exact hlocal.congr_of_eventuallyEq heq
 
-
 end DifferentialGeometry

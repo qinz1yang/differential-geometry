@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualModelMarkerPlanes
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer: GAF04's plane half for the model planes of `LocalChartPacketsC14`
-
-* `gaf04_model_planes_C14`: for the family of `LocalChartPacketsC14`, the model planes
-  `im DΦ(a)` of SGP04 (`sgpFullGraph`), EGP06 (`egpModelGraph`) and TCP05 (`tcpModelGraph`) lie in
-  the kernel of the stage's marker `v_t` under the open-plateau condition, and TCP05's model planes
-  lie in the kernel of the scale block (`P y ≤ Kᗮ` in GAF03's hypothesis, with `K` the marker line).
-  Consumes the four model lemmas of `ActualModelMarkerPlanes`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -37,28 +27,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14MMP_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14MMP_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14MMP_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **GAF04's plane half for the model planes of `LocalChartPacketsC14`**: under the open-plateau
-condition of the listed block, `im DΦ(a) ≤ ker v_t` for the slim tags of SGP04's model, the edge
-tags of EGP06's model and the circle tags of TCP05's model; and TCP05's model planes have zero
-scale block. -/
 theorem gaf04_model_planes_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) :

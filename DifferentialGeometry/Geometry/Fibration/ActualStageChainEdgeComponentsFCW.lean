@@ -1,34 +1,16 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeBaseComponentsEIM
 
-/-!
-# FDC02's finite components, bound to the actual edge base `C₂`
-
-Lane S-FC-WRAP2, group G7 (suffix `_FCW`). Blueprint `master207B.tex`, FDC02
-(`thm:fibration-actual-compact-edge-piece`, B:7246–7283): the base `C₂` is a compact smooth
-one-dimensional domain, hence a finite union of arcs and circles; each connected edge piece is then
-`I × D²` or `S¹ × D²` (FC37, B:6280–6285).
-
-* `Gaf02ChainE.edgeBase_components_FCW`: E2 (`finite_interval_circle_components_EIM`, lane
-  S-EDGE-INT, ASD) on the ACTUAL base `↥edgeBaseOpens_EFE` (the abstract smooth `𝓡 1`-manifold
-  `B₂ ⊆ W₂` of `A.edgeChartedSpace1`): any compact set with the local defining-function data of
-  `EdgeBundle.cbase_domain` has finitely many arc and loop components with smooth embedded
-  parametrizations and the endpoint equivalence with the frontier.
-* `Gaf02ChainEJA.fc37_components_FCW`: the same for `C₂ = π₂E(M₂ ∩ X₂)`, the compact edge base,
-  with the compactness and defining functions supplied by E1 (`edgeCompactDomain_EFE`, ARW); the
-  hypotheses are E1's (the register numerics, ZSP04's `K₃, D₃`, and FDC02's compactness `hcpt`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open GC.GraphManifold.Assembly.FC39P0 DifferentialGeometry.Topology.Manifold.OneManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0 DifferentialGeometry.Topology.Manifold.OneManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -58,9 +40,6 @@ namespace Gaf02ChainE
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- **E2 on the actual edge base**: a compact subset `Cb` of `B₂` with the local defining-function
-data of `EdgeBundle.cbase_domain` (at every frontier point) is a finite union of smoothly embedded
-arcs and circles; the endpoints of the arcs are the frontier. -/
 theorem edgeBase_components_FCW (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) :
     let _ := A.edgeChartedSpace1
@@ -78,7 +57,7 @@ theorem edgeBase_components_FCW (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
       (∀ i, range (a i) = (e (Sum.inl i)).1) ∧
       (∀ j, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (c j)) ∧
       (∀ j, range (c j) = (e (Sum.inr j)).1) ∧
-      ∀ i b, (ε (i, b)).1 = a i (GC.GraphManifold.Assembly.iccEnd b) := by
+      ∀ i b, (ε (i, b)).1 = a i (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.iccEnd b) := by
   intro _ _ Cb hC hdom
   exact finite_interval_circle_components_EIM hC hdom
 
@@ -92,8 +71,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **FDC02's finite components for the actual compact edge base `C₂`** (see the module
-docstring). -/
 theorem fc37_components_FCW
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
@@ -134,7 +111,7 @@ theorem fc37_components_FCW
       (∀ i, range (a i) = (e (Sum.inl i)).1) ∧
       (∀ j, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (c j)) ∧
       (∀ j, range (c j) = (e (Sum.inr j)).1) ∧
-      ∀ i b, (ε (i, b)).1 = a i (GC.GraphManifold.Assembly.iccEnd b) := by
+      ∀ i b, (ε (i, b)).1 = a i (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.iccEnd b) := by
   obtain ⟨hC, -, hdom⟩ := C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     K₃ D₃ hD hKs hKF hDreg hdD hcpt
   exact C.toGaf02ChainE.edgeBase_components_FCW A hC hdom

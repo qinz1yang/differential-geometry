@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Manifold
 open scoped ContDiff
@@ -99,6 +99,6 @@ theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph CylinderI CylinderI ∞ pro
 
 end CylinderDiagonalQuotient
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

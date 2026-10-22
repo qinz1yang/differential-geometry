@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -79,4 +79,4 @@ theorem hasFDerivAt_capURaw (v : E3) :
       v :=
   (hasFDerivAt_capSRaw v).smul (hasFDerivAt_id v)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

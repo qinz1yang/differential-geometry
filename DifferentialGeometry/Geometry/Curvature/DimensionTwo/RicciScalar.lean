@@ -357,7 +357,6 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
   simpa [metricRm04StandardAt_apply,
     DifferentialGeometry.Geometry.Curvature.vec4] using happly
 
-
 theorem riemannOp_eq_scalar_div_two_of_finrank_eq_two
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank Real E = 2)
     (x : M) (v w z : TangentSpace I x) :

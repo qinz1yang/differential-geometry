@@ -2,22 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedUnif
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G27：准确 beta 衰减率给二次统一 trace depth
-
-二次 cap 上界 m=C*L 与 Rsecondary/Q>L−1，L≥3，给 theta=beta0/(2(C+1))。
-实际 trace 的 active-stage 起点因此早于 t−theta/Rsecondary。
-本文件只消费已存在的 trace，不从数值比较反推 Good 或空间覆盖。
--/
-
 open Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- C 与 beta0 固定后，二次窗口统一深度独立于 L、Q、Rsecondary。 -/
 theorem secondary_depth_lt_uniform_window_CXSP
     {C L Q R β0 : ℝ} (hC : 1 ≤ C) (hL : 3 ≤ L) (hQ : 0 < Q)
     (hR : L - 1 < R / Q) (hβ : 0 < β0) :
@@ -47,7 +38,6 @@ theorem secondary_depth_lt_uniform_window_CXSP
   convert hstrict using 1
   ring
 
-/-- 同一实际 trace 的 first stage 满足统一二次请求；不改变 endpoint 或 carrier。 -/
 theorem secondary_trace_start_of_uniform_window_CXSP
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {x : (H.stageAt t).Carrier}
@@ -65,4 +55,4 @@ theorem secondary_trace_start_of_uniform_window_CXSP
   rw [hclock] at ha
   linarith
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

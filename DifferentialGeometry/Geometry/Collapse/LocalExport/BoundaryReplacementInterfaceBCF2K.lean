@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementOriginalBCF2K
 
-/-!
-# BCF02: two consequences of `q ∈ M₂` on the actual decomposition (lane BCF2-K, G5a)
-
-The strict replacement (Repl_∂) reads `q ∈ M₂` through ORIGINAL-coordinate facts (G1). Two of them
-follow from the definitions of lane BIFACE's interface (`LE/BoundaryInterfaceDecomposition`):
-
-* `BoundaryCompactSlimChoice.M₂_subset_D35_BCF2K`: `M₂ ⊆ {D ≥ 35}` — a point at boundary distance
-  `< 35` lies in the OPEN neighbourhood `N₃₅(∂_b W)` of a boundary component (the components cover
-  `∂W`), which is contained in the cusp core `C_b = N₃₅(∂_b W) ∪ {…}` of the SAME chain; so it lies
-  in `int(Z ∪ C_∂)` and not in `M₁ ⊇ M₂`.
-* `BoundaryCompactSlimChoice.M₂_original_consequences_BCF2K`: both, in the premise shape of
-  (Repl_∂).
-* `BoundaryCompactSlimChoice.slim_exclusion_of_mem_M₂_BCF2K` (the premise hS of (Repl_∂)): a point
-  of `M₂` is outside every selected slim region `{d(q, k) < 9Δρ_k, |η_k(q)| < 10Δ}` — the region is
-  open, lies in the original closed slab of `k`, hence in `X₃` (`slim_original_subset`) with image
-  in `K₃` (BCF01's (K) for ALL original closed slabs, `slabs_subset`); on `M₁` it lies in
-  `S = X₃ ∩ f₃⁻¹(K₃ ∩ D₃)`, so the point is in `int_{M₁} S`, removed from `M₂`. No continuity of the
-  chain is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,9 +38,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryCompactSlimChoice
 
-/-- **`M₂ ⊆ {D ≥ 35}`**: a point at boundary distance `< 35` lies in the open `35`-neighbourhood of
-a boundary component, which is part of the cusp core of that component; so it is in
-`int(Z ∪ C_∂)`, outside `M₁ ⊇ M₂`. -/
 theorem M₂_subset_D35_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) :
     Kc.M₂ ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} := by
   intro x hx
@@ -71,7 +48,6 @@ theorem M₂_subset_D35_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) :
     rw [S.packet.toBoundaryCollarPacket.cusp.covers]
     exact q.2
   obtain ⟨i, hi⟩ := mem_iUnion.mp hqb
-  -- the open neighbourhood `N₃₅(∂_i W)` of the component
   set N : Set W.Carrier := S.packet.toBoundaryCollarPacket.cuspNbhd35_BCG6K i with hN
   have hNopen : IsOpen N := by
     have hU : N = ⋃ y ∈ S.packet.toBoundaryCollarPacket.cusp.component i,
@@ -93,9 +69,6 @@ theorem M₂_subset_D35_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) :
     interior_maximal hNsub hNopen hxN
   exact hx.1 hint
 
-/-- **The slim exclusion on `M₂`** (premise hS of (Repl_∂), from BCF01's (K)): for `0 ≤ Δ`,
-`0 ≤ σs`, a point `q` of `W°` with `q ∈ M₂` is outside every selected slim region:
-`d(q, k) < 9Δρ_k` forces `|η_k(q)| ≥ 10Δ`. -/
 theorem slim_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 0 ≤ Δ)
     (hσs : 0 ≤ σs) :
     letI := inducedMetricSpace S.completion.metric
@@ -109,7 +82,6 @@ theorem slim_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) 
   by_contra hη
   push Not at hη
   have hrk := S.rho_pos k
-  -- the open slim region `R` around `q`
   set R : Set (W.pieceInterior ⊤) := {p | dist p k < 9 * Δ * S.rho k ∧
     |(S.family.slim.centre k hk).coord_BCG2 p| < 10 * Δ} with hR
   have hcoord : Continuous (S.family.slim.centre k hk).coord_BCG2 := by
@@ -125,7 +97,6 @@ theorem slim_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) 
     (isOpen_lt (continuous_id.dist continuous_const) continuous_const).inter
       (isOpen_lt (continuous_abs.comp hcoord) continuous_const)
   have hqR : q ∈ R := ⟨hqk, hη⟩
-  -- `R` lies in the slab of `k`, so in `X₃`, with image in `K₃`
   have hkc : k ∈ S.stageCentres_BIF 2 := hk
   have hslab : ∀ p ∈ R, p ∈ S.slimSlabs_BIF := by
     rintro p ⟨hp1, hp2⟩
@@ -148,11 +119,9 @@ theorem slim_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) 
     rw [← hyeq]
     have hy' := interior_subset hy
     exact hy'
-  -- on `M₁`, `R` lies in the slim piece `S`
   have hRS : ∀ p ∈ R, p.val ∈ ZC.M₁ → p.val ∈ Kc.piece := by
     intro p hp hpM
     refine ⟨hX₃ p hp, hK₃ p hp, ⟨p.val, ⟨hpM, hX₃ p hp⟩, rfl⟩⟩
-  -- `R` is open in `W`
   have hRW : IsOpen (Subtype.val '' R : Set W.Carrier) :=
     (W.pieceInterior ⊤).isOpen.isOpenMap_subtype_val R hRopen
   have hqM₁ : q.val ∈ ZC.M₁ := hqM.1
@@ -167,9 +136,6 @@ theorem slim_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) 
     exact hRS p hp hyM
   exact hqM.2 hrel
 
-/-- **Two original-coordinate consequences of `q ∈ M₂`** in the exact shape of the premises of
-(Repl_∂) (consumer of the two lemmas above): `D(q) ≥ 35` and `q` outside every selected slim
-region. -/
 theorem M₂_original_consequences_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 0 ≤ Δ)
     (hσs : 0 ≤ σs) :
     letI := inducedMetricSpace S.completion.metric

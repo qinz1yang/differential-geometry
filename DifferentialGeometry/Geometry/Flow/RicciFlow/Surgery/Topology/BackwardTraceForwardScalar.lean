@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingForwardScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
 
 set_option autoImplicit false
@@ -8,7 +7,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 universe u
 variable {H : ObservedHistory.{u}}
 
@@ -82,7 +81,7 @@ theorem scalar_incoming_terminal_le_two_mul_initial_of_time_sub_le
   exact (le_max_right _ _).trans
     ((inv_le_inv₀ (by positivity) (hq.trans_le (le_max_left _ _))).mp hlow)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 end
 
@@ -92,7 +91,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -148,7 +147,7 @@ theorem scalar_incoming_le_two_mul_initial_of_time_sub_le
   exact (le_max_right _ _).trans
     ((inv_le_inv₀ (by positivity) (hq.trans_le (le_max_left _ _))).mp hlow)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 end
 
@@ -158,7 +157,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -272,7 +271,7 @@ theorem extended_riemannNorm_le_of_earlier_scalar_bound_at_time
   intro t ht hτt
   rcases lt_or_eq_of_le ht.2 with hlt | rfl
   · rw [(H.event k).terminal.extendedMetric_before hlt,
-      DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hlt⟩ hτt
   · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     apply le_of_tendsto ((H.event k).terminal.tendsto_riemannNorm y)
@@ -319,25 +318,23 @@ theorem extended_riemannNorm_le_of_initial_scalar_bound
   intro t ht
   rcases lt_or_eq_of_le ht.2 with hlt | rfl
   · rw [(H.event j).terminal.extendedMetric_before hlt,
-      DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hlt⟩
   · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     apply le_of_tendsto ((H.event j).terminal.tendsto_riemannNorm y)
     filter_upwards [Ioo_mem_nhdsLT (H.event j).incoming.lt] with t ht
     exact hpast t ⟨ht.1.le, ht.2⟩
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
@@ -401,9 +398,9 @@ theorem terminal_scalar_div_le_birth_scale_of_time_sub_le
     nlinarith
   · linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 universe u
 variable {H : ObservedHistory.{u}}
 
@@ -464,4 +461,4 @@ theorem scalar_incoming_le_two_mul_of_scalar_bound_at_time
   exact (le_max_right _ _).trans
     ((inv_le_inv₀ (by positivity) (hQ.trans_le (le_max_left _ _))).mp hlow)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

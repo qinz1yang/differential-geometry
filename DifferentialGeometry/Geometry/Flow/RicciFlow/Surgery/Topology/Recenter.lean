@@ -2,15 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 
-
-
 noncomputable section
 
 open Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -182,5 +180,4 @@ theorem exists_universal_neck_recenter_constants :
   · change |lam - 1| ≤ 20000 * δ
     exact hlam_bound.trans (mul_le_mul_of_nonneg_right (by norm_num : (4323 : ℝ) ≤ 20000) hδ.le)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

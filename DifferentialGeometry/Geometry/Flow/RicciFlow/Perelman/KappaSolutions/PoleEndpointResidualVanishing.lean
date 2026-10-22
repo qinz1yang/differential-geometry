@@ -10,7 +10,6 @@ import DifferentialGeometry.Geometry.Measure.ManifoldRademacher
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian
@@ -142,7 +141,6 @@ private theorem signed_radial_test_data
 
 end DifferentialGeometry.Geometry.Riemannian
 
-
 namespace DifferentialGeometry.Geometry.Operator
 
 open MeasureTheory
@@ -179,7 +177,6 @@ private theorem radial_product_slice_differentiability
 
 end DifferentialGeometry.Geometry.Operator
 
-
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter _root_.MeasureTheory Set
@@ -187,8 +184,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 

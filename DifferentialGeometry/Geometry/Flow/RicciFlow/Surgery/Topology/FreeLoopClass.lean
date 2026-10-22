@@ -13,7 +13,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Topology unitInterval Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -279,7 +279,6 @@ theorem sphereCubeVector_continuous : Continuous sphereCubeVector := by
     exact ContinuousAt.comp (f := fun x' : I^(Fin 2) =>
         (openCubeCoordinate ((x' 0 : I) : ℝ), openCubeCoordinate ((x' 1 : I) : ℝ)))
       continuous_sphereCubeInteriorParam.continuousAt (continuousAt_cubeCoords_two x hx)
-
 
 def sphereCubeParameter : C(I^(Fin 2), Sphere 2) :=
   ⟨fun x => ⟨sphereCubeVector x, by
@@ -661,7 +660,6 @@ theorem sphereFactor_homotopic {c d : GenLoop (Fin 2) X x}
     have h := congrFun (congrArg (fun g : C(Sphere 2, X) => (g : Sphere 2 → X)) hK1) y
     change F (1, y) = sphereFactor d y
     simpa only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, K1] using h
-
 
 private theorem sphereCubeParameter_eq_of_mem_boundary {v : I^(Fin 2)}
     (hv : v ∈ Cube.boundary (Fin 2)) :
@@ -1242,7 +1240,6 @@ theorem cubeAdjunct_homotopic {c d : GenLoop (Fin 3) X x}
              (cubeAdjunctHomotopy_eq_const H s hp).trans
                ((cubeAdjunct c).property p hp).symm }⟩
 
-
 def basedLoopAdjunction (x : X) : HomotopyGroup (Fin 3) X x →
     HomotopyGroup (Fin 2) (BasedContinuousLoop x) (basedConstantLoop x) :=
   Quotient.map cubeAdjunct (fun _ _ h => cubeAdjunct_homotopic h)
@@ -1570,7 +1567,6 @@ def basedLoopAdjunctionEquiv (x : X) : HomotopyGroup (Fin 3) X x ≃*
       HomotopyGroup (Fin 2) (BasedContinuousLoop x) (basedConstantLoop x))
     (basedLoopAdjunction_bijective x)
 
-
 def freeLoopAdjunction (x : X) : HomotopyGroup (Fin 3) X x →
     HomotopyGroup (Fin 2) (ContinuousFreeLoop X) (constantLoops x) :=
   basedHomotopyMap (basedLoopInclusion x) (basedConstantLoop x) ∘ basedLoopAdjunction x
@@ -1794,4 +1790,4 @@ theorem positiveFreeContractibleClass_natural (oM : TangentOrientationSection M)
       (toContractibleLoops (M := N)).comp (loopPostcompose f) := rfl
   rw [hcomp, FreeHomotopyClass.map_comp, positiveFreeLoopClass_natural oM oN f hf]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

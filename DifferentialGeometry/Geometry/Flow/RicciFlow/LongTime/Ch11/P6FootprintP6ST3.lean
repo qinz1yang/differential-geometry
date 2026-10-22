@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCutScaleProtection
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 
-/-!
-# S-c P-F：footprint 归约到 crossing 点的定量 terminal 半径（O-CH11-STAB3 G3，后缀 `_P6ST3`）
-
-STAB2 合同最后一个字段 `footprint`（`∀ᶠ n, B̄_{g(v n)}(p, ρ_n) ⊆ U`，`ρ_n = c/√Q_n`，
-`c := 8C1 + 3((ηout/2)⁻¹ + 7)√C2`）。树内 `RegularCrossing` / post-cover **不给半径**（D-9 第二问）。本文件：
-* `eventually_footprint_of_terminalBall_P6ST3`（t 层）：terminal closed ball `B̄_ḡ(p, R)` 紧
-  且 `R > (17/16)·c/√Q₊` ⇒ `t → s⁻` eventually
-  `B̄_{g t}(p, c/√R_{g t}(p)) ⊆ val '' B_ḡ(p, R)`
-  （树内 `eventually_riemannianBallOf_subset_image_closedBall` 的 `16/17` 系数 + `Q_t → Q₊`）。
-* **`nonempty_footprintData_of_terminalBall_P6ST3`**（event 层合同，**PROVISIONAL**）：
-  `RegularCrossing p q` + `Q₊ > 0` + 定量 terminal 半径（`B̄_ḡ(p, R)` 紧、⊆ surviving domain
-  `{x | x.val ∈ interior (val '' old)}`、`R > (17/16)c/√Q₊`）⇒
-  `Nonempty (BufferedFootprintData_P6ST2 …)`；`U := val '' B_ḡ(p, R)`、`K := val '' B̄_ḡ(p, R)`、
-  `v n := s − (s − a)/(n + 2)` 全部构造。
-* history 层（`GeometricCutoffRecord`）：surviving-domain 条件由 **terminal scalar 上界**生产
-  （`subset_survivor_of_scalar_bound_P6ST3`：`R_ḡ ≤ L` 于 `B_ḡ(p, R')`、`R < R'`、
-  `L` 低于 cut-neck 阈值 ⇒ `B̄_ḡ(p, R)` ⊆ surviving domain；
-  树内 `subset_interior_old_of_scalar_upper_bound` + ball path-connected）；
-  合同版 `nonempty_footprintData_of_scalarBall_P6ST3`。
-  单 binder 版 `nonempty_footprintData_of_scalarBound_P6ST3`：ball 紧性由 old 紧**导出**
-  （`isCompact_closedBall_of_subset_old_P6ST3`）。
-剩余 binder（repair target，见 DELIVERIES G3 块）：只有 `hL`——terminal scalar 在 `B_ḡ(p, R')` 上 `≤ L`，
-`R'√Q₊ > (17/16)c`，`L` 低于 cut-neck 阈值（terminal 时刻的 bounded-curvature-at-bounded-distance）+ `Q₊ > 0`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,10 +10,10 @@ noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -46,7 +21,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- slab 内趋于 `s` 的具体序列 `v n := s − (s − a)/(n + 2)`。 -/
 theorem exists_slab_seq_P6ST3 (hlt : a < s) :
     ∃ v : ℕ → ℝ, (∀ n, v n ∈ Ioo a s) ∧ Tendsto v atTop (𝓝 s) := by
   have hsa : 0 < s - a := sub_pos.mpr hlt
@@ -61,8 +35,6 @@ theorem exists_slab_seq_P6ST3 (hlt : a < s) :
     have h' := (tendsto_const_nhds (x := s)).sub h
     rwa [sub_zero] at h'
 
-/-- **P-F（t 层）**：terminal closed ball `B̄_ḡ(p, R)` 紧、`R > (17/16)·c/√Q₊`（`Q₊ = R⁺(q) > 0`，
-`c > 0`）⇒ `t → s⁻` eventually 物理 footprint `B̄_{g t}(p, c/√R_{g t}(p)) ⊆ val '' B_ḡ(p, R)`。 -/
 theorem eventually_footprint_of_terminalBall_P6ST3 (E : MetricCutCapEvent P Q a s)
     (p : E.incoming.terminalRegularOpen) {q : Q.Carrier} (hcross : E.RegularCrossing p.val q)
     {c R : ℝ} (hc : 0 < c) (hQ : 0 < metricScalarAt E.outputMetric q)
@@ -99,9 +71,6 @@ theorem eventually_footprint_of_terminalBall_P6ST3 (E : MetricCutCapEvent P Q a 
   obtain ⟨x, hx, rfl⟩ := ht hy'
   exact ⟨x, lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hrR), rfl⟩
 
-/-- **P-F 合同（event 层，PROVISIONAL）**：`RegularCrossing p q` + `Q₊ > 0` + crossing 点的定量 terminal
-半径（`B̄_ḡ(p, R)` 紧、⊆ surviving domain、`R > (17/16)(8C1 + 3((ηout/2)⁻¹+7)√C2)/√Q₊`）+ 合同数值字段
-⇒ STAB2 合同。`U`、`K`、`v`、`J`、全部字段构造。 -/
 theorem nonempty_footprintData_of_terminalBall_P6ST3 {E : MetricCutCapEvent P Q a s}
     {p : E.incoming.terminalRegularOpen} {q : Q.Carrier} {ηout C1 C2 m R : ℝ} {k : ℕ}
     (hη0 : 0 < ηout) (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m)
@@ -140,7 +109,6 @@ theorem nonempty_footprintData_of_terminalBall_P6ST3 {E : MetricCutCapEvent P Q 
     v hv hvt hQ ((tendsto_nhdsLT_of_slab_P6ST3 hv hvt).eventually
       (E.eventually_footprint_of_terminalBall_P6ST3 p hcross hc hQ hR hcpt))
 
-/-- old core 像的 `Ω`-preimage 紧（`old_compact`，`val '' old ⊆ Ω`）。 -/
 theorem isCompact_preimage_old_P6ST3 (E : MetricCutCapEvent P Q a s) :
     IsCompact {x : E.incoming.terminalRegularOpen | x.val ∈ Subtype.val '' E.old} := by
   rw [Subtype.isCompact_iff]
@@ -149,7 +117,6 @@ theorem isCompact_preimage_old_P6ST3 (E : MetricCutCapEvent P Q a s) :
     ⟨⟨x, E.image_old_subset_terminalRegularOpen_P6ST3 hx⟩, rfl⟩)]
   exact E.old_compact.image continuous_subtype_val
 
-/-- terminal closed ball 落在 old core 像内 ⇒ 紧（old 紧 + closed ball 闭）。 -/
 theorem isCompact_closedBall_of_subset_old_P6ST3 (E : MetricCutCapEvent P Q a s)
     (p : E.incoming.terminalRegularOpen) {R : ℝ}
     (h : riemannianClosedBallOf E.terminal.metric p R ⊆
@@ -164,10 +131,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-/-- **surviving domain ⇐ terminal scalar 上界**（history 层）：`R_ḡ ≤ L` 于 `B_ḡ(p, R')`（`L` 低于每个
-cut-neck 阈值 `(1 − 4323δ_j)·scale_j`，`δ_j ≤ 1/2`）、`R < R'`、`p` 是 crossing 点 ⇒ `B̄_ḡ(p, R)` ⊆
-surviving domain。树内 `subset_interior_old_of_scalar_upper_bound` +
-`isPathConnected_riemannianBallOf`。 -/
 theorem subset_survivor_of_scalar_bound_P6ST3 (Rc : GeometricCutoffRecord H i pp) {L R R' : ℝ}
     (hδ : ∀ j, Rc.delta j ≤ 1 / 2)
     (hscale : ∀ j, L < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale)
@@ -187,8 +150,6 @@ theorem subset_survivor_of_scalar_bound_P6ST3 (Rc : GeometricCutoffRecord H i pp
   intro x hx
   exact hsub x (lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff hR').mpr hRR))
 
-/-- **P-F 合同（history 层，PROVISIONAL）**：`RegularCrossing p q` + `Q₊ > 0` + terminal ball 紧 +
-terminal scalar 上界 `R_ḡ ≤ L` 于 `B_ḡ(p, R')`（`L` 低于 cut-neck 阈值）+ `R'` 的定量下界 ⇒ STAB2 合同。 -/
 theorem nonempty_footprintData_of_scalarBall_P6ST3 (Rc : GeometricCutoffRecord H i pp)
     {ηout C1 C2 m L R R' : ℝ} {k : ℕ}
     (hη0 : 0 < ηout) (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m)
@@ -216,10 +177,6 @@ theorem nonempty_footprintData_of_scalarBall_P6ST3 (Rc : GeometricCutoffRecord H
   exact MetricCutCapEvent.nonempty_footprintData_of_terminalBall_P6ST3 hη0 hη hC1 hC2 hm0 hm1 hk
     hcross hQ hR hcpt (Rc.subset_survivor_of_scalar_bound_P6ST3 hδ hscale hcross hRR hR' hL)
 
-/-- **P-F 合同（history 层，单一 binder `hL`，PROVISIONAL）**：`RegularCrossing p q` + `Q₊ > 0` +
-terminal scalar 上界 `R_ḡ ≤ L` 于 `B_ḡ(p, R')`（`R' > (17/16)(8C1 + 3((ηout/2)⁻¹+7)√C2)/√Q₊`，`L` 低于
-cut-neck 阈值）⇒ STAB2 合同。ball 紧性**导出**（`B̄_ḡ(p, R) ⊆ B_ḡ(p, R') ⊆ interior (val '' old)`，old 紧）；
-`R := ((17/16)ρ₊ + R')/2`。 -/
 theorem nonempty_footprintData_of_scalarBound_P6ST3 (Rc : GeometricCutoffRecord H i pp)
     {ηout C1 C2 m L R' : ℝ} {k : ℕ}
     (hη0 : 0 < ηout) (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m)
@@ -253,4 +210,4 @@ theorem nonempty_footprintData_of_scalarBound_P6ST3 (Rc : GeometricCutoffRecord 
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

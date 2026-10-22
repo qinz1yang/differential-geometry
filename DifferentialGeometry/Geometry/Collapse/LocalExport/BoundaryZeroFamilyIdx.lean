@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
 
-/-!
-# LPA02 witnesses and the regional zero family on the index-shifted sequence (lane BDRY-IDX)
-
-The accepted sequence theorems of packets P3a–P3c
-(`lpa02_normalized_sequence_hypotheses_boundary_BDRY2`,
-`lpa02_uniform_joint_zero_witnesses_boundary_BDRY2`, `lpa02_total_witnesses_boundary_BDRY3`,
-`eventually_zeroModelFamilyOn_boundary_BDRY3`, `eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3`)
-take a boundary sequence at `δ_n` for ALL `n`, which is uninhabited at `n = 0` (`δ_0 = 0`, lane
-FC39-BQ). This module restates them on sequences at `δ_{n+1}` (BBR03's form), proofs re-run from
-the accepted sources: the per-member lemmas (`bsa06_pair_BDRY2`, `completion_original_buffer_BDRY3`,
-`ofReal_ten_lt_of_near_zero_stratum_BDRY3`) are applied at the real parameter `n` (resp. `a j`) with
-the ratio `δ_{n+1}`, using `δ_{n+1}·16n⁴ ≤ 1` (`boundaryCounterexampleRatio_succ_mul_le_IDX`).
-Statements are otherwise verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +11,7 @@ section PairData
 
 open Set Filter Manifold Real Bundle
 open scoped ENNReal Manifold Topology ContDiff
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
 
@@ -38,12 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **LPA02, first paragraph, on the completed interiors (consumer).** For a boundary counterexample
-sequence, completions `ĝ_n` at cut height `4`, and ANY sequence of eligible pairs `(z_j, r_j)` at
-indices `a j → ∞` (`D(z_j) > 5`, `0 < r_j ≤ 2 r_{z_j}(w')` for the ORIGINAL metric), the normalized
-sources `((W_{a j})°, r_j⁻² ĝ, z_j)` satisfy LFR14's eventual hypotheses: aligned distances, volume
-`≥ v_*` of the unit ball, the derivative profile `2^{K+2} A'(2R+2, w')` on every fixed ball
-eventually, and `sec ≥ -(a_j/4)⁻²` on the ball of radius `a_j/8 → ∞`. -/
 theorem lpa02_normalized_sequence_hypotheses_boundary_BDRY2_IDX :
     ∃ δStar > 0, ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -135,7 +114,7 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
@@ -143,7 +122,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -154,12 +133,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA02 (row) on the completed interiors (P3b, frozen in sheet-BDRY-2 §P3).** The closed
-`lpa02_uniform_joint_zero_witnesses` with the sources `((W n)°, d_ĝ, ĝ)` of a boundary
-counterexample sequence (completions `ĝ = g°` on `{D ≥ 4}`, complete) and the ELIGIBLE pairs
-`D(p) > 5`, `0 < r ≤ 2 r_p^g(w')`: there are `V ≥ T`, `0 < δ < δ'` and a tail on which every
-eligible pair has a scale `s ∈ [T, V]` with the closed witness clauses read on
-`((W n)°, d_ĝ, ĝ)`. -/
 theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -268,7 +241,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   obtain ⟨δ, hδ0, hδ1', hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
-  -- the LC58 kernel on the eligible pairs `(p, r)`
   obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
@@ -302,13 +274,11 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
                 Ψ.source = Metric.ball y.1.1 (ρ' * (s * y.1.2)) ∧ Ψ.target = univ) T
     (by
       intro a ha z
-      -- LPA02, first paragraph, on the completed interiors (G11)
       obtain ⟨hmetric', hv0, hvol', hcurv', hη, hL, hsec'⟩ :=
         hseqH K hK2 A hA hw'0 hw'c hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder ĝ
           heq a ha (fun j => (z j).1.1) (fun j => (z j).2.1) (fun j => (z j).1.2)
           (fun j => (z j).2.2.1) (fun j => (z j).2.2.2)
       clear hseqH hbuf
-      -- LFR49 (T0′) on the rescaled complete σ-compact sources
       obtain ⟨k, hk, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, _, _, _, -, -, Ns,
           tNs, cNs, hNs, hhom, R₃, h3⟩ :=
         @lfr49_finite_model_ball_type_all_scales K hK 1 _ one_pos hv0
@@ -321,10 +291,8 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
           (fun j => connectedSpace_pieceInterior_top_BDRY1 (W (a j)))
           (fun j => normalizedCenterMetric (ĝ (a j)) ((z j).1.2) (z j).2.2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
-      -- LFR59: the cone of the SAME model, with its properness
       obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
         exists_finite_cone_package_of_limit hK3 G hRiem hsecG q
-      -- the model clauses: four-point comparison and segments
       let instRB_BDRY3 : RiemannianBundle (fun x : N => TangentSpace I3 x) :=
         ⟨G.toRiemannianMetric⟩
       have instRM_BDRY3 : IsRiemannianManifold I3 N := hRiem
@@ -342,7 +310,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
         fun x y => Metric.exists_metric_segment_of_approximate_midpoints
           (DifferentialGeometry.Geometry.FiniteComparison.approximate_midpoints_finite G hn
             hGnorm) x y
-      -- LFR49 step 1 along `k`, in the `scaleMetric` form of LC57
       obtain ⟨Hb, hHb, hsecM⟩ := @exists_curvature_scale_along_of_eventual
         (fun j => (W (a j)).pieceInterior ⊤)
         (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
@@ -357,7 +324,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
         intro j y hy
         rw [← normalizedCenterMetric_eq_scaleMetric]
         exact hsecM j y hy
-      -- LC57 (1): Kleiner–Lott maps at every large scale
       obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_normalized_cone_radial_witnesses
         (M := fun j => (W (a (k j))).pieceInterior ⊤) (fun j => ĝ (a (k j)))
         (fun j => inducedMetricSpace_hmetric (ĝ (a (k j))))
@@ -419,14 +385,14 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Hyperbolic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -437,11 +403,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **One LPA02 witness at EVERY point (helper).** P3b's tail, made total: for every scale
-`ρ ≤ 2 r_p(w')` on `W_n` and every centre `p` of `W°` (once some point is eligible), one scale
-`s ∈ [T, V]`, one model and cone (the data of an eligible point), and — when `p` itself is eligible
-(`D(p) > 5`) — P3b's buffer, Kleiner–Lott map, radial function and ball identifications at the
-scale `s ρ(p)`. -/
 theorem lpa02_total_witnesses_boundary_BDRY3_IDX :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -539,12 +500,6 @@ theorem lpa02_total_witnesses_boundary_BDRY3_IDX :
     exact ⟨s, hsI, hs, N, mN, q, hprop, hfour, hseg, C, mC, o, hRCD, hCp, hcone, Ns, tNs, cNs,
       hNs, hhom, fun h => (hp h).elim⟩
 
-/-- **The regional zero family on the completion (P3c, frozen in sheet-BDRY-3 §P3c).** After
-`0 < β₁ < 1`: constants `δ', Λ'`; then for `εr`, `T ≥ 20 Λ'`, `e`, `Λ, w`, a boundary
-counterexample sequence and complete completions `ĝ ≥ g°` with `ĝ = g°` on `{D ≥ 4}`, there are
-`V ≥ T`, `0 < δ < δ'` and a tail on which every continuous scale `ρ < 2 r_p(w')` with the collar
-smallness `ρ ≤ β₁³/2000` on the collar heights `≤ 96` carries a regional zero-model family on
-`((W n)°, d_ĝ, ρ ∘ val)` with centres in `U₁ = {D > 10}`. -/
 theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -611,7 +566,6 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
     hnR.eventually_ge_atTop (32 * Rβ)] with n hn hn3 hnw hnM hnV hn32
   let instM_BDRY3 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
   intro ρ hρ hρc hρw hsmall
-  -- the boundary ratio on the tail
   have hn0 : (0 : ℝ) < n := (by norm_num : (0 : ℝ) < 3).trans_le hn3
   have hδn0 : 0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) :=
     (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
@@ -653,7 +607,7 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
       hsmall v z hz.1 hz.2 hvz
   by_cases hE : ∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p₀
   swap
-  · -- no eligible point: the empty family
+  ·
     refine ⟨fun _ => E3, fun _ => E3, fun _ => inferInstance, fun _ => inferInstance,
       fun _ => inferInstance, fun _ => 0, ⟨{
         centres := ∅
@@ -669,14 +623,12 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
   obtain ⟨p₀, hp₀⟩ := hE
   choose s hsI hs N mN q hprop hfour hseg C mC o hRCD hCp hcone Ns tNs cNs hNs hhom hloc
     using hn ρ hρ (fun p => (hρw p).le) ⟨p₀, hp₀⟩
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_BDRY3 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace :=
     fun p => (hmod p).2.1
   have instCP_BDRY3 : ∀ p, @ProperSpace (C p) (mC p).toPseudoMetricSpace := hCp
-  -- the radii `s(p) ρ(p)` and their global bounds (`W_n` compact)
   let r : (W n).pieceInterior ⊤ → ℝ := fun p => s p * ρ p
   have hlower : ∀ p : (W n).pieceInterior ⊤, T * ρ p ≤ r p := fun p =>
     mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -688,7 +640,6 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
   have hrV : ∀ p, r p ≤ V * ρ p := fun p => mul_le_mul_of_nonneg_right (hsI p).2 (hρ p).le
   have hrup : ∀ p, r p ≤ V * ρ pmax := fun p =>
     (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (hT.le.trans hTV))
-  -- the compact candidate envelope: the `V ρ_max`-thickening of `{D ≥ 10}`
   have instP_BDRY3 : ProperSpace ((W n).pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
   have hKc := isCompact_le_distanceToBoundary_BDRY1 (W n) (g n) (by norm_num : (0 : ℝ) < 10)
@@ -711,7 +662,6 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
     have := mem_ball.mp hz1
     rw [dist_comm]
     exact this.trans_le (hrV v)
-  -- ONE selection on the envelope (LC66 + LC77 on the complete carrier)
   obtain ⟨J, hfin, hdisj, hmeet, himp⟩ := hsel ((W n).pieceInterior ⊤) (ĝ n) (hcomp n) Ns C
     (mN := mNs) (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some)
     (fun _ => δ) r (fun x => ρ x) (fun x => hρ x) hT hTΛ hlower (mul_pos hT (hρ pmin)) hrlow
@@ -745,11 +695,6 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
     covers_stratum := fun _ hx => hcover hx
     one_end := fun c hc => hend c hc }⟩⟩
 
-/-- **Consumer: the zero balls are actual `g`-balls (T2, clause (iv)).** On the tail of
-`eventually_zeroModelFamilyOn_boundary_BDRY3_IDX` with the late condition `8 V ≤ n`, the regional
-zero
-family has every zero ball `B_ĝ(z, R_z)` equal, under the inclusion `W° → W`, to the `g`-ball
-`B_g(z, R_z)` of `W_n` (the radius `R_z ≤ V ρ(z)` is budgeted by BCP04.a). -/
 theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3_IDX :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

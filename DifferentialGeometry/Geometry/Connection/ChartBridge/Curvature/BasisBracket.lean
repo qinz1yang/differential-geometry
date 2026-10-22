@@ -6,9 +6,9 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Bundle.Frame
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -101,7 +101,6 @@ theorem mlieBracket_chartBasisVec_self_eq_zero (x₀ : M)
 
 variable [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
-
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in

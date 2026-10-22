@@ -91,5 +91,4 @@ theorem exists_collar_sheet_localization_of_annular_contacts
     hu.injOn (hfrontP hz) (hρP ⟨hx, ht.1.le, ht.2.trans hdc⟩) hzu
   exact hpositive ⟨hx, ht.1, ht.2.trans hdc⟩ (hzt ▸ hR.isClosed.frontier_subset hz)
 
-
 end DifferentialGeometry.Topology.PiecewiseLinear

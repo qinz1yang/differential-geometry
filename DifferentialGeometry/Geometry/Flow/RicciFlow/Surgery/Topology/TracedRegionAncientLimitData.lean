@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.scaleMetric_restrictOpen
   ObservedHistory.scaleMetric_restrictOpenOfSubset
@@ -562,4 +562,4 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion
   refine volume_ball_ge_of_isScaledSurvivorData (H n) (t n) (y n) (hR n) hn hκ.le (hnc n) hr
     hrρ ((neg_le_neg (htime k)).trans hlow) hσ.2 z hcpt hcurv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

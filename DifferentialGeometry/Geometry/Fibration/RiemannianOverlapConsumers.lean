@@ -20,13 +20,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Initial velocities of SAME actual minimizing intrinsic geodesics. -/
 def minimizingInitialDirections
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g) (x y : M) :
     Set (TangentSpace I x) :=
   {w | ‖w‖ = 1 ∧ intrinsicGeodesic g hmetric x w (dist x y) = y}
 
-/-- Complete smooth Hopf--Rinow supplies these directions without a certificate input. -/
 theorem minimizingInitialDirections_nonempty
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
     (x y : M) (hxy : x ≠ y) : (minimizingInitialDirections g hmetric x y).Nonempty := by
@@ -50,7 +48,6 @@ theorem minimizingInitialDirections_nonempty
     rw [hscale, ← expMapIntrinsic_def]
     exact hv
 
-/-- FC19: original metric cover and long tests give actual native C1 comparison. -/
 theorem centered_affine_c1_of_common_endpoints {k m : ℕ} {Z : Type*} [PseudoMetricSpace Z]
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
     (F : M → EuclideanSpace ℝ (Fin k)) (G : M → EuclideanSpace ℝ (Fin m))
@@ -85,7 +82,7 @@ theorem centered_affine_c1_of_common_endpoints {k m : ℕ} {Z : Type*} [PseudoMe
       max ‖F x - (A (G x) + b)‖ ‖mvfderiv I F x - A.comp (mvfderiv I G x)‖ ≤
         2 * max 1 L * Real.sqrt (k * (4 * ε + ε ^ 2)) := by
   let ε := α + (3 * δ + 2 * E₀) / (s - 2 * δ)
-  have hd := GC.MetricGeometry.norm_sub_comp_le_of_common_endpoints u z Ψ A hA b₀
+  have hd := DifferentialGeometry.MetricGeometry.norm_sub_comp_le_of_common_endpoints u z Ψ A hA b₀
     hT hδ hE hα hs hH hup hzp hdist hcover hΨ
     (minimizingInitialDirections g hmetric)
     (minimizingInitialDirections_nonempty g hmetric)
@@ -97,7 +94,6 @@ theorem centered_affine_c1_of_common_endpoints {k m : ℕ} {Z : Type*} [PseudoMe
   convert (hh x hx).2 using 1
   ring
 
-/-- FC22: actual minimizing long/short tests feed the SAME native integration. -/
 theorem centered_affine_c1_of_long_short_tests {k m : ℕ}
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
     (F : M → EuclideanSpace ℝ (Fin k)) (G : M → EuclideanSpace ℝ (Fin m))

@@ -1,34 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 
-/-!
-# BCG03: the weak-edge block (WB) on `edgeB` and its zero extension to `W` (lane BAUG-A, G2)
-
-Draft 61 §2.2, disposition D61-4. On the boundary family (`LocalPacketsOnB` and its extensions) the
-`E'` block of the augmented map reads the REVISED edge family `edgeB` only:
-`t_B = edgeB.smoothing / ρ`, `z_{E'} = h(t_B/Δ) · χ_{1/2,1}(Σ_{i ∈ I_e^B} ζ_i^B)` with
-`h = cgpEdgeH`
-and the actual `edgeB` cutoffs `ζ_i^B = edgeB.cutoff_BAUGA i`, and
-`F_{∂,E'} = (ρ t_B z_{E'}, ρ z_{E'})` (WB). No additional boundary cutoff is used: on the closed
-support of `z_{E'}` the `edgeB` cutoff sum is `≥ 1/2`, so some actual `edgeB` cutoff is nonzero and
-the whole block is supported in finitely many closed `edgeB` buffer balls `B̄(j, 14Δρ(j))`.
-
-On a complete carrier (`LocalPacketsOnB.…`):
-* `edgeBHeight_BAUGA` (`t_B`), `edgeBSum_BAUGA`, `edgeBMarker_BAUGA` (`z_{E'}`),
-  `edgeBDomain_BAUGA`,
-  `weakEdgeBlockOn_BAUGA` (WB);
-* `contMDiff_edgeBMarker_BAUGA`, `tsupport_edgeBMarker_subset_domain_BAUGA`,
-  `tsupport_edgeBMarker_subset_closedBalls_BAUGA`, `tsupport_edgeBMarker_subset_region_BAUGA`
-  (inside `U₁` through `edgeB_domain`), `edgeBMarker_mem_Icc_BAUGA`,
-  `contMDiff_weakEdgeBlockOn_BAUGA`, `tsupport_weakEdgeBlockOn_subset_BAUGA`,
-  `weakEdgeBlockOn_eq_BAUGA` (`ρ t_B z = edgeB.smoothing · z`).
-On the original carrier (family on `W°` with `U₁ = {D > 10}`, the T3B regions):
-* `contMDiff_weakEdgeBlockW_BAUGA`: the zero extension of (WB) from `W°` to `W` is smooth (the
-  closed support lies in `{D ≥ 10}`, compact in `W`);
-* `weakEdgeBlockW_edgePrime_formula_BAUGA` (the formula (WB) on `W°`) and
-  `weakEdgeBlockW_eq_zero_of_notMem_BAUGA` (zero off `W°`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis DifferentialGeometry
 
@@ -62,28 +34,22 @@ namespace LocalPacketsOnB
 variable (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
   V vs U₁ U₂ Ue₁ Ue₂)
 
-/-- The normalized weak-edge height `t_B = edgeB.smoothing / ρ` of the ONE `edgeB` smoothing. -/
 def edgeBHeight_BAUGA (x : X) : ℝ :=
   F.edgeB.smoothing x / ρ x
 
-/-- The sum `Σ_{i ∈ I_e^B} ζ_i^B` of the actual `edgeB` cutoffs. -/
 def edgeBSum_BAUGA (x : X) : ℝ :=
   ∑ j : F.edgeB.finite_centres.toFinset, F.edgeB.cutoff_BAUGA j x
 
-/-- The `E'` marker `z_{E'} = h(t_B/Δ) χ_{1/2,1}(Σ_{I_e^B} ζ_i^B)`. -/
 def edgeBMarker_BAUGA (x : X) : ℝ :=
   cgpEdgeH (F.edgeBHeight_BAUGA x / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1 (F.edgeBSum_BAUGA x)
 
-/-- The open collar region of the revised edge charts where `t_B` is smooth. -/
 def edgeBDomain_BAUGA : Set X :=
   {x | ∃ j ∈ F.edgeB.centres, x ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord_BAUGA j x| < 10 * Δ ∧
     Δ / 10 < F.edgeBHeight_BAUGA x ∧ F.edgeBHeight_BAUGA x < 10 * Δ}
 
-/-- **The weak-edge block (WB)** `F_{∂,E'} = (ρ t_B z_{E'}, ρ z_{E'})` on the carrier. -/
 def weakEdgeBlockOn_BAUGA (x : X) : ℝ × ℝ :=
   (ρ x * F.edgeBHeight_BAUGA x * F.edgeBMarker_BAUGA x, ρ x * F.edgeBMarker_BAUGA x)
 
-/-- `ρ t_B z = edgeB.smoothing · z`. -/
 theorem weakEdgeBlockOn_eq_BAUGA (x : X) :
     F.weakEdgeBlockOn_BAUGA x =
       (F.edgeB.smoothing x * F.edgeBMarker_BAUGA x, ρ x * F.edgeBMarker_BAUGA x) := by
@@ -117,14 +83,12 @@ theorem contMDiff_edgeBSum_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1
   unfold edgeBSum_BAUGA
   exact contMDiff_finsetSum fun j _ => F.contMDiff_edgeB_cutoff_BAUGA hΛ hΔ hμ hτ hΔΛ j.1
 
-/-- Where the `edgeB` cutoff sum is at least `1/2`, some actual `edgeB` cutoff is nonzero. -/
 theorem exists_edgeB_cutoff_ne_zero_of_half_le_BAUGA {x : X} (hx : 1 / 2 ≤ F.edgeBSum_BAUGA x) :
     ∃ j ∈ F.edgeB.centres, F.edgeB.cutoff_BAUGA j x ≠ 0 := by
   have hne : F.edgeBSum_BAUGA x ≠ 0 := by linarith only [hx]
   obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
   exact ⟨j.1, (Set.Finite.mem_toFinset _).mp j.2, hj⟩
 
-/-- A point with an active `edgeB` cutoff and height in `[Δ/5, 9Δ]` lies in the collar domain. -/
 theorem mem_edgeBDomain_of_BAUGA (hΔ : 0 < Δ) {j x : X} (hjx : F.edgeB.cutoff_BAUGA j x ≠ 0)
     (h1 : Δ / 5 ≤ F.edgeBHeight_BAUGA x) (h2 : F.edgeBHeight_BAUGA x ≤ 9 * Δ) :
     x ∈ F.edgeBDomain_BAUGA := by
@@ -181,7 +145,6 @@ private theorem contMDiff_edgeMarker_of_height_BAUGA
     (contDiff_cfsRamp lc87EdgeTransition_contDiff _ _).contMDiff.contMDiffAt.comp x (hsum x)
   exact hA.mul hB
 
-/-- The `E'` marker `z_{E'}` is smooth on the carrier. -/
 theorem contMDiff_edgeBMarker_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ F.edgeBMarker_BAUGA := by
@@ -194,7 +157,6 @@ theorem contMDiff_edgeBMarker_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ �
   obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := F.mem_edgeBDomain_of_BAUGA hΔ hjx h1 h2
   exact F.edgeB.contMDiffAt_height_of_collar_BAUGA hk hxk hck.le hk1.le hk2.le
 
-/-- Where `z_{E'}` is nonzero: `Δ/5 ≤ t_B ≤ 9Δ` and the `edgeB` cutoff sum is `≥ 1/2`. -/
 theorem edgeBMarker_ne_zero_BAUGA (hΔ : 0 < Δ) {x : X} (hx : F.edgeBMarker_BAUGA x ≠ 0) :
     Δ / 5 ≤ F.edgeBHeight_BAUGA x ∧ F.edgeBHeight_BAUGA x ≤ 9 * Δ ∧
       1 / 2 ≤ F.edgeBSum_BAUGA x := by
@@ -217,7 +179,6 @@ theorem edgeBMarker_ne_zero_BAUGA (hΔ : 0 < Δ) {x : X} (hx : F.edgeBMarker_BAU
     exact hR (cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num1)
       (not_le.mp hlt).le)
 
-/-- The closed support of `z_{E'}` lies in the open collar domain of the revised edge charts. -/
 theorem tsupport_edgeBMarker_subset_domain_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     tsupport F.edgeBMarker_BAUGA ⊆ F.edgeBDomain_BAUGA := by
@@ -235,8 +196,6 @@ theorem tsupport_edgeBMarker_subset_domain_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
   obtain ⟨j, -, hjx⟩ := F.exists_edgeB_cutoff_ne_zero_of_half_le_BAUGA h3
   exact F.mem_edgeBDomain_of_BAUGA hΔ hjx h1 h2
 
-/-- **No extra cutoff**: the closed support of `z_{E'}` lies in the finitely many closed `edgeB`
-buffer balls `B̄(j, 14Δρ(j))`. -/
 theorem tsupport_edgeBMarker_subset_closedBalls_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     tsupport F.edgeBMarker_BAUGA ⊆ ⋃ j ∈ F.edgeB.centres, closedBall j (14 * Δ * ρ j) := by
@@ -251,7 +210,6 @@ theorem tsupport_edgeBMarker_subset_closedBalls_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 
   exact mem_biUnion hj
     ((F.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ hμ hτ hΔΛ hj).1 (subset_tsupport _ hjx))
 
-/-- The closed support of `z_{E'}` lies in the region `U₁` (through `edgeB_domain`). -/
 theorem tsupport_edgeBMarker_subset_region_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     tsupport F.edgeBMarker_BAUGA ⊆ U₁ := by
@@ -269,7 +227,6 @@ theorem edgeBMarker_mem_Icc_BAUGA (x : X) : F.edgeBMarker_BAUGA x ∈ Icc (0 : �
   · exact mul_nonneg h1.1 h2.1
   · exact (mul_le_mul_of_nonneg_right h1.2 h2.1).trans (by rw [one_mul]; exact h2.2)
 
-/-- The weak-edge block (WB) is smooth on the carrier. -/
 theorem contMDiff_weakEdgeBlockOn_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) ∞ F.weakEdgeBlockOn_BAUGA := by
@@ -291,7 +248,6 @@ theorem contMDiff_weakEdgeBlockOn_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : �
       exact contMDiffAt_const.congr_of_eventuallyEq h0
   exact hfst.prodMk_space (hρs.mul hz)
 
-/-- The closed support of (WB) lies in that of `z_{E'}`. -/
 theorem tsupport_weakEdgeBlockOn_subset_BAUGA :
     tsupport F.weakEdgeBlockOn_BAUGA ⊆ tsupport F.edgeBMarker_BAUGA := by
   refine closure_mono fun x hx => ?_
@@ -314,9 +270,6 @@ variable {W : CompactCarrier.{0}} (g : SmoothRiemannianMetric W.model W.Carrier)
   {ρ : W.pieceInterior ⊤ → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₂ Ue₁ Ue₂ : Set (W.pieceInterior ⊤)}
 
-/-- **(WB) on the original carrier**: for a boundary family on `(W°, d_ĝ)` with first region
-`U₁ = {D > 10}` (the T3B regions), the zero extension of the weak-edge block from `W°` to `W` is
-smooth (its closed support lies in `{D ≥ 10}`, which is compact in `W` and contained in `W°`). -/
 theorem contMDiff_weakEdgeBlockW_BAUGA :
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
@@ -335,8 +288,6 @@ theorem contMDiff_weakEdgeBlockW_BAUGA :
       (F.tsupport_weakEdgeBlockOn_subset_BAUGA hx)
   exact h.le
 
-/-- **(WB) formula on `W°`**: the zero-extended weak-edge block is `(ρ t_B z_{E'}, ρ z_{E'})` at
-every interior point. -/
 theorem weakEdgeBlockW_edgePrime_formula_BAUGA :
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
@@ -348,7 +299,6 @@ theorem weakEdgeBlockW_edgePrime_formula_BAUGA :
   intro _ F x
   exact Subtype.val_injective.extend_apply _ _ x
 
-/-- The zero-extended weak-edge block vanishes on the boundary of `W`. -/
 theorem weakEdgeBlockW_eq_zero_of_notMem_BAUGA :
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]

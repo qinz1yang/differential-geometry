@@ -6,31 +6,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryToriHCOL
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF1Applications
 
-/-!
-# BD1: the boundary geometric exports of ONE decomposition (lane O-BD1, draft 74 BD1)
-
-Draft 74 §4.3 / D74-16, text v3.1 §R on the v2b layer (`BoundaryGeometricExports74b`, named revision
-for text v3.2). For the enhanced chain `C` and ANY decomposition `dec` of `C.toChain` on the v2b
-layer, every field of the exports that has a row producer in the tree is PROVED here from that row,
-with the row's own premises (E4's `r_∂` block and `θ < 1/100`, FAMZ's `εr < 1/2`, the eighteen
-BCF02 register premises of BCF2-K for the compactness of `P_e`):
-
-* `cuspCollar_of_product_OBD`: the collar shrink (`cuspCollar`) from E4c and the half-collar kernel
-  (`U = Φ(T² × [0, 1/2))`, open by the inverse function theorem with boundary, S-COLLAR G1);
-* `cuspFace_V2b_OBD`: the cusp branch of G7 on v2b (F5 on v2b + the component of `∂R_c`);
-* `pieces_partial_OBD`: the compactness of `P_e` and `R_c` and `M₂ = P_e ∪ R_c` (G6, first three);
-* **`boundaryGeometricExports74b_of_rows_OBD`**: the exports. Fields PROVED: zeroSlim (F5z), cusp
-  (E4b), cuspProduct (E4c), cuspCollar, buffer (F4b), frontierM₁ (F4c), frontSlim (F5), faces (G3),
-  pieces (first three conjuncts), diskRim (F1, lane O-F1
-  `wholeDiskBoundary_eq_wholeCircleFiber_OF1`), cuspFace (modulo `hdisk`). Fields taken as EXPLICIT
-  hypotheses, each the verbatim conclusion of a row not yet in the tree: `hG4s` (G4s), `hG6` (the
-  five remaining G6 conjuncts), `hG6c` (G6c), `hG7` (G7 partition), `hdisk` (a front off `X₃` misses
-  `P_e`, input of BCF03's cusp dichotomy).
-
-NEVER `∀ dec, Nonempty (BoundaryGeometricExports74b C dec)`: here the missing rows are hypotheses on
-`dec`; the producer `exists_boundaryGeometricExports74b_OBD` chooses `dec` with them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,10 +13,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -66,8 +41,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **G6, the set-level part**: `P_e` closed gives `R_c = M₂ \ int_{M₂} P_e` compact, and
-`M₂ = P_e ∪ R_c`. -/
 theorem BoundaryCompactSlimChoiceV2.pieces_partial_OBD
     {C₀ : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ}
     {Bs : BoundaryGaf02BasesV2 C₀} (Kc : BoundaryCompactSlimChoiceV2 Bs)
@@ -88,9 +61,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The collar shrink from E4c** (`BoundaryGeometricExports74b.cuspCollar`):
-`U = Φ(T² × [0, 1/2))` for the E4c product `Φ` is open (half-collar kernel), contains the boundary
-component, lies in the core, and its closure misses the front. Premises of E4b. -/
 theorem cuspCollar_of_product_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -123,10 +93,6 @@ theorem cuspCollar_of_product_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 100
     exact HalfCollarHCOL.closure_halfCollar_disjoint_HCOL Φ hΦ.contMDiff.continuous
       hΦ.isEmbedding.injective
 
-/-- **BCF03's cusp dichotomy on the v2b layer** (`BoundaryGeometricExports74b.cuspFace`): a front
-meeting `X₃` is the whole slim fibre over a point of `K₃ ∩ D₃` (F5 on v2b, the old faces in
-`int K₃`), hence inside `S`; a front off `X₃` is a whole component of `∂R_c` missing `P_e`
-(`hdisk`, closed `P_e`). Premises of E4b. -/
 theorem cuspFace_V2b_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -168,15 +134,6 @@ theorem cuspFace_V2b_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
       hθ Kc hPe i hi (hdisk i hi) hp
     exact ⟨p, hpR, hcomp, hd⟩
 
-/-- **BD1, the exports of ONE decomposition** (draft 74 BD1 `boundary_geometric_exports74`, on the
-v2b layer): for any `dec` of the SAME chain, the fields with a row producer are proved from that row
-(F5z, E4b, E4c, collar shrink, F1, F4b, F4c, F5, G3, G6's compactness and union, the cusp
-dichotomy); the rows not yet in the tree enter as EXPLICIT hypotheses, each verbatim the field it
-supplies: `hG4s` (G4s), `hG6` (the remaining five conjuncts of G6), `hG6c` (G6c), `hG7` (G7's
-partition), `hdisk` (a front off `X₃` misses `P_e`). Premises: E4's `r_∂` block and `θ < 1/100`,
-`εr < 1/2` (F5z), the eighteen BCF02 register premises (compactness of `P_e`), F1's
-`3βc ≤ β₂`, `0 ≤ γ ≤ 3/4`, `100(bder + 1)(1 + bcut + cw₀/Σ₀)ΛΔ < 10⁻⁶` (`c₂ < 10⁻⁵` is stored in
-`C.validity`). -/
 theorem boundaryGeometricExports74b_of_rows_OBD
     (dec : BoundaryActualDecompositionV2b C.toChain) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

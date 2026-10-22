@@ -3,41 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualCircleGram
 import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-/-!
-# TCP03 (circle blocks): constant-radius block comparisons with the reference circle chart
-
-Blueprint `master207B.tex`, TCP03 (`lem:fibration-first-constant-comparison`, B:5370), for the
-listed CIRCLE charts on the final family `LocalChartPackets`, with TCP02's raw alignment
-(`tcp02_pair_KA3`, `ActualRawAlignment.lean`).
-
-* `kl_lift_KA4`: a normalized product splitting lifts a Euclidean displacement `tξ` (coverage +
-  distortion).
-* `exists_scaled_minimizing_dir_KA4`: one physical minimizing direction serves every normalized
-  scale (geodesics of `R⁻² g` are those of `g`, reparametrized).
-* `norm_tangent_radialScaled_KA4`: the tangent norm of the bundle `R⁻² g`.
-* `circle_tests_common_dir_KA4`: the original long tests of packet (i) of EVERY circle chart along
-  the SAME physical direction.
-* `coisometry_adjoint_single_KA4`, `saturation_scalar_KA4`, `listed_component_vector_KA4`,
-  `reference_component_vector_KA4`, `circle_reference_lift_KA4`: the steps of the saturation.
-* `circle_component_saturation_KA4`: both covectors saturate on one direction (lift of
-  `u_i(x) + 400 A* e_a`, the two long tests, (TR) at both endpoints).
-* `circle_derivative_comparison_KA4`: FC15's rowwise Riesz calculation on the normalized tangent
-  space of `ρ(i)⁻² g`; `circle_value_comparison_KA4`: the value clause; `riesz_budget_KA4`.
-* `tcp03_circle_row`: TCP03 (TR) + (TC) for every listed circle chart, with the early `σ`, `η₂`
-  (circle splitting quality) and `γ₀` (circle adaptation quality) chosen before `Δ`.
-
-The (TC) bounds are `θ/2` (value) and `(θ/2)|w|` (differential, norm of `ρ(i)⁻² g`), so the `C¹`
-norm on `D_i` is `< θ`. Edge, slim and zero blocks are in separate modules (the slim block uses
-`LocalChartPacketsRV`, the zero block `LocalChartPacketsZ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,9 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- A normalized product splitting lifts a Euclidean displacement: for `x ∈ B(p, R)`, a unit
-`ξ ∈ ℝᵏ` and a length `t ≥ 0` with `R + t + 2β ≤ β⁻¹`, some `y ∈ B(p, β⁻¹)` has
-`|d(x, y) − t| ≤ 3β`, `‖u(y) − u(x) − tξ‖ < 2β` and `d(y, p) < R + t + 4β`. -/
 theorem kl_lift_KA4 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {k : ℕ} {p : X} {a : Y}
     {β : ℝ} (sp : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), a)) β)
     {x : X} {R t : ℝ} (hx : dist x p < R) (ξ : EuclideanSpace ℝ (Fin k)) (hξ : ‖ξ‖ = 1)
@@ -104,9 +73,6 @@ theorem kl_lift_KA4 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {k : ℕ} {p :
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-/-- A physical minimizing direction serves every normalized scale: for `x ≠ y` there is a
-`g`-unit `w₀` such that, for every `R > 0`, the intrinsic geodesic of `R⁻² g` (rescaled instances)
-with initial velocity `R w₀` reaches `y` at time `R⁻¹ d(x, y)`. -/
 theorem exists_scaled_minimizing_dir_KA4 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {x y : X}
     (hxy : x ≠ y) :
@@ -157,7 +123,6 @@ theorem exists_scaled_minimizing_dir_KA4 (g : SmoothRiemannianMetric 𝓘(ℝ, E
     exact hgeo
 
 omit [CompactSpace X] in
-/-- The norm of a tangent vector for the normalized bundle `R⁻² g`. -/
 theorem norm_tangent_radialScaled_KA4 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {R : ℝ}
     (hR : 0 < R) (x : X) (w : TangentSpace 𝓘(ℝ, E3) x) :
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
@@ -173,28 +138,21 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP03_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP03_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP03_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Circle tests along one physical minimizing direction.** For `x ≠ z` there is a `g`-unit
-`w₀` (the initial velocity of a minimizing geodesic from `x` to `z`) such that EVERY circle chart
-`j` with `x ∈ B(j, 200ρ(j))`, `z ∈ B(j, 201·10⁴ρ(j))` and `201ρ(j) < d(x, z)` satisfies its original
-long test `‖ρ(j) dη_j(w₀) − (ρ(j)/d(x, z))(u_j(z) − u_j(x))‖ < γ` (packet (i)). -/
 theorem circle_tests_common_dir_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {x z : X} (hxz : x ≠ z) :
@@ -232,8 +190,6 @@ theorem circle_tests_common_dir_KA4
   rw [hlin, hinv] at hT
   exact hT
 
-/-- The adjoint of a coisometry on a coordinate vector: `ξ = A* e_a` is a unit vector with
-`A ξ = e_a`, and `(A v)_a = ⟨v, ξ⟩`. -/
 theorem coisometry_adjoint_single_KA4 {m k : ℕ}
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) (a : Fin k) :
@@ -256,8 +212,6 @@ theorem coisometry_adjoint_single_KA4 {m k : ℕ}
   have hn := norm_nonneg (ContinuousLinearMap.adjoint A (EuclideanSpace.single a (1 : ℝ)))
   nlinarith
 
-/-- Scalar step of TCP03's saturation: a test value `c` within `γ` of `q(400 + r)` with
-`q ≥ 1/(400 + 3β)`, `|r| ≤ 2E₀ + 2β` (small `β, E₀ ≥ 0`) is at least `1 − (γ + E₀ + β)`. -/
 theorem saturation_scalar_KA4 {c q r γ E₀ β : ℝ} (hq : 1 / (400 + 3 * β) ≤ q)
     (hβ0 : 0 ≤ β) (hβ : β ≤ 1 / 1000) (hE0 : 0 ≤ E₀) (hE : E₀ ≤ 1)
     (hr : |r| ≤ 2 * E₀ + 2 * β) (hc : |c - q * (400 + r)| ≤ γ) :
@@ -279,9 +233,6 @@ theorem saturation_scalar_KA4 {c q r γ E₀ β : ℝ} (hq : 1 / (400 + 3 * β) 
     mul_le_mul_of_nonneg_left (by linarith [(abs_le.mp hr).1]) hq0
   linarith [(abs_le.mp hc).1]
 
-/-- Vector step of TCP03 for a listed chart: (TR) at `x` and `y`, the lift
-`‖W_y − W_x − 400ξ‖ < 2β` with `Aξ = e_a`, and the chart's test `‖v − q s (U_y − U_x)‖ < γ`
-give `|v_a − q(400 + r)| ≤ γ` with `|r| ≤ 2E₀ + 2β`. -/
 theorem listed_component_vector_KA4 {k : ℕ}
     (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin k))
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) (a : Fin k)
@@ -318,8 +269,6 @@ theorem listed_component_vector_KA4 {k : ℕ}
   rw [hc] at h
   exact h.trans ht.le
 
-/-- Vector step of TCP03 for the reference chart: the lift `‖W_y − W_x − 400ξ‖ < 2β` (`‖ξ‖ = 1`)
-and the reference test `‖v − q(W_y − W_x)‖ < γ` give `|⟨v, ξ⟩ − q(400 + r)| ≤ γ`, `|r| ≤ 2β`. -/
 theorem reference_component_vector_KA4 {ξ v Wy Wx : EuclideanSpace ℝ (Fin 2)} {q γ β : ℝ}
     (hξ : ‖ξ‖ = 1) (hl : ‖Wy - Wx - (400 : ℝ) • ξ‖ < 2 * β) (ht : ‖v - q • (Wy - Wx)‖ < γ) :
     ∃ r : ℝ, |r| ≤ 2 * β ∧ |inner ℝ v ξ - q * (400 + r)| ≤ γ := by
@@ -340,8 +289,6 @@ theorem reference_component_vector_KA4 {ξ v Wy Wx : EuclideanSpace ℝ (Fin 2)}
     rw [h2] at h1
     exact h1.trans ht.le
 
-/-- The lift of TCP03 in the reference chart: for `x ∈ D_i` and a unit `ξ`, a point `y` with
-`397ρ(i) ≤ d(x, y) ≤ (400 + 3β₂)ρ(i)`, `d(y, i) < 415ρ(i)` and `‖u_i(y) − u_i(x) − 400ξ‖ < 2β₂`. -/
 theorem circle_reference_lift_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i))
@@ -376,12 +323,6 @@ theorem circle_reference_lift_KA4
   · rw [circleRaw_KA3_eq P hi, circleRaw_KA3_eq P hi]
     exact hlift
 
-/-- **TCP03, one circle component** (saturation of both covectors on one physical direction).
-At `x ∈ D_i = B(i, 10ρ(i))`, for a listed circle chart `j` (ratio `s = ρ(j)/ρ(i) ∈ (.99, 1.01)`,
-`d(j, i) ≤ 214ρ(i)`, `x ∈ B(j, 200ρ(j))`) with (TR) `|s u_j − A u_i − s u_j(i)| < E₀` on
-`B(i, 1000ρ(i))`, and a component `a`, some `g`-unit `w₀` has
-`(ρ(j) dη_j(w₀))_a ≥ 1 − (γ + E₀ + β₂)` and `(A(ρ(i) dη_i(w₀)))_a ≥ 1 − (γ + E₀ + β₂)`
-(the lift of `u_i(x) + 400 A* e_a` and the two original long tests). -/
 theorem circle_component_saturation_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
@@ -438,10 +379,6 @@ theorem circle_component_saturation_KA4
     rw [hcomp]
     exact saturation_scalar_KA4 hq hβpos.le hβ hE0 hE (by linarith) hc
 
-/-- **TCP03, circle derivative clause** (FC15's rowwise Riesz calculation on the normalized
-tangent space of `ρ(i)⁻² g`): under the hypotheses of `circle_component_saturation_KA4`, with
-`ε = γ + E₀ + β₂`, every tangent vector `w` at `x` has
-`‖s dη_j(w) − A dη_i(w)‖ ≤ 2√(2(4ε + ε²)) · √(ρ(i)⁻² g(w, w))`. -/
 theorem circle_derivative_comparison_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
@@ -547,8 +484,6 @@ theorem circle_derivative_comparison_KA4
     _ ≤ ‖f - A.comp gg‖ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := hw
     _ ≤ _ := mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _)
 
-/-- **TCP03, circle value clause**: `|s η_j(x) − A η_i(x) − s u_j(i)| < sγ + E₀ + γ` from the two
-adapted value errors and (TR) at `x`. -/
 theorem circle_value_comparison_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
@@ -599,7 +534,6 @@ theorem circle_value_comparison_KA4
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * γ + E₀ + γ := by linarith
 
-/-- The circle adaptation error is nonnegative (packet (i) at its own centre). -/
 theorem circle_quality_nonneg_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) : 0 ≤ γ := by
@@ -609,7 +543,6 @@ theorem circle_quality_nonneg_KA4
       (by norm_num)
   exact (norm_nonneg _).trans (hA i hiB).le
 
-/-- TCP03's Riesz budget: `0 ≤ ε ≤ 3θ²/1000`, `0 < θ < 1` give `2√(2(4ε + ε²)) ≤ θ/2`. -/
 theorem riesz_budget_KA4 {θ ε : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hε0 : 0 ≤ ε)
     (hε : ε ≤ 3 * θ ^ 2 / 1000) : 2 * Real.sqrt (2 * (4 * ε + ε ^ 2)) ≤ θ / 2 := by
   have hθsq : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
@@ -622,15 +555,6 @@ theorem riesz_budget_KA4 {θ ε : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hε0 : 0 
       _ = θ / 4 := Real.sqrt_sq (by positivity)
   linarith only [h2]
 
-/-- **TCP03 (circle blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on
-`LocalChartPackets`: for an early `0 < θ < 1` (and the exclusion quality `ν`, `3ν ≤ β₃ < 1`) there
-are an early `σ`, an early circle quality bound `η₂` and an early adaptation bound `γ₀` (all before
-`Δ`) such that, with FC07's parameter ranges, `3β₂ ≤ σ`, `β₂ ≤ η₂`, `γ ≤ γ₀` and `σ⁻¹ ≤ Lmax`: at
-every circle centre `i`, every listed circle chart `j` (closed support meeting `D_i = B(i, 10ρ(i))`)
-has ONE coisometry `A_j` with TCP02's (TR) at accuracy `θ²/1000` on `B(i, 1000ρ(i))` and (TC) on
-`D_i` for the SAME smooth coordinates, `λ_j(a) = A_j a + s_j u_j(p_i)`, norms of `ρ(i)⁻² g`:
-`|s_j η_j − λ_j(η_i)| ≤ θ/2` and `|s_j dη_j(w) − A_j dη_i(w)| ≤ (θ/2)|w|`, so
-`‖·‖_{C¹(D_i)} < θ`. -/
 theorem tcp03_circle_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

@@ -1,24 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelKernels
 
-/-!
-# Kernel for LFR24: a second height is strictly increasing along the band fibres
-
-`strictMonoOn_comp_hittingTime_of_rate`: let `Φ` be a flow along which two heights `η` and `F`
-grow at positive rates on orbit segments inside `U ⊇ η⁻¹[a, b]`. For a point `p` of the band and
-hitting times `τ s` of the levels `s ∈ [a, b]` (with the usual specification: `η (Φ (τ s) p) = s` and
-the orbit between times `0` and `τ s` stays at heights between `η p` and `s`), the function
-`s ↦ F (Φ (τ s) p)` is strictly increasing on `[a, b]`. With `exists_embedding_level_of_band_product`
-this makes every level `{F = s₀}` crossing the band a cross-section homeomorphic to the base level
-(used for LFR24's core levels `{F = s}`, `s ∈ [3, 6]`).
--/
-
 set_option autoImplicit false
 
 open Set
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- Points between two hitting times lie in the union of the two orbit segments from time `0`. -/
 theorem mem_uIcc_or_mem_uIcc_of_mem_Icc_min_max {t t' u : ℝ} (hu : u ∈ Icc (min t t') (max t t')) :
     u ∈ uIcc 0 t ∨ u ∈ uIcc 0 t' := by
   rcases le_total 0 u with h0 | h0
@@ -39,7 +26,6 @@ theorem mem_uIcc_or_mem_uIcc_of_mem_Icc_min_max {t t' u : ℝ} (hu : u ∈ Icc (
         exact absurd h2 h1
       · rwa [min_eq_right h] at h2
 
-/-- **A second height increases strictly along each band fibre.** -/
 theorem strictMonoOn_comp_hittingTime_of_rate {X : Type*} {Φ : ℝ → X → X}
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η F : X → ℝ} {U : Set X} {κ κ' : ℝ}
     (hκ : 0 < κ) (hκ' : 0 < κ')

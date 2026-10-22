@@ -113,7 +113,6 @@ theorem orthonormalFrame_isPrincipalBundle :
   obtain ⟨U, hU, q, hq, rfl⟩ := he₀
   rfl
 
-
 theorem continuousWithinAt_orthonormalFrame_of_symm
     {Z : Type*} [TopologicalSpace Z] {b : Z → B}
     {q : ∀ z, V (b z) ≃ₗᵢ[ℝ] F} {s : Set Z} {z₀ : Z}
@@ -167,7 +166,6 @@ theorem continuousOn_orthonormalFrame_of_symm
     ContinuousOn
       (fun z => (⟨b z, q z⟩ : TotalSpace (F ≃ₗᵢ[ℝ] F) (fun x => V x ≃ₗᵢ[ℝ] F))) s :=
   fun z hz => continuousWithinAt_orthonormalFrame_of_symm V (fun w => hq w z hz)
-
 
 theorem continuousAt_orthonormalFrame_of_symm
     {Z : Type*} [TopologicalSpace Z] {b : Z → B}

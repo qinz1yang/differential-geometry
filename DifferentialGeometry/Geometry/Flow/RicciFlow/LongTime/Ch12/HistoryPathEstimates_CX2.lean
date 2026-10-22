@@ -6,17 +6,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- One complete incoming slab, including a singular terminal metric, with
-its share of the cumulative length estimate from the final observation time. -/
 theorem history_path_slab_estimate_CX2 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y : (H.stageAt t).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
@@ -78,4 +76,4 @@ theorem history_path_slab_estimate_CX2 (H : ObservedHistory.{u})
     _ = ENNReal.ofReal (pathBudget_CX2 B r t v) := by
       rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, pathBudget_comp_CX2]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

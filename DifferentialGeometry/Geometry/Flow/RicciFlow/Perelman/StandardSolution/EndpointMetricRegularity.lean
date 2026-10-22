@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointConnection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointChartCurvature
+import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
@@ -9,13 +11,13 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Analysis DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -168,4 +170,4 @@ theorem metricCovDerivNorm_joint_continuousOn (gRef : SmoothRiemannianMetric I M
     intro i j
     simpa [identityInvMetric, diagonalInvMetric] using hh i j
   exact metricCovDerivNorm_eq_iterCov (g p.1) gRef a basis hinv
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

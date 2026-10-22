@@ -26,7 +26,7 @@ noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -124,7 +124,7 @@ private theorem eventually_strict_weighted_error_norm_on_compact
   have hge := ge_of_tendsto hnorm (Filter.Eventually.of_forall (fun n => hbadnorm (phi n)))
   exact (not_le_of_gt (hstrict w.1 hw.1 w.2 hw.2)) hge
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 end
@@ -135,7 +135,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -231,7 +231,6 @@ private theorem metric_time_tower_sub_eq_iteratedDerivWithin
   change metricTensorField (g s) x - metricTensorField (h s) x = A 0 s x - B 0 s x
   rw [hA0, hB0]
 
-
 private theorem exists_metric_difference_time_towers_on_closed_interval
     {D₁ D₂ : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D₁) (T : SolutionOn (I := I) (M := M) D₂)
@@ -292,10 +291,9 @@ private theorem exists_metric_difference_time_towers_on_closed_interval
     · intro q slots
       exact (hBr q slots).mono (prod_mono subset_rfl (fun z hz => hz.2.1))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -308,7 +306,7 @@ private theorem neck_time_difference_field_eq_of_metric_towers
     (A B : ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
     (hA0 : ∀ t, A 0 t = metricTensorField (g t))
     (hB0 : ∀ t, B 0 t = metricTensorField
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ)))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ)))
     (hA : ∀ q t, t ∈ Icc c 0 → ∀ x,
       HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c 0) t)
     (hB : ∀ q t, t ∈ Icc c 0 → ∀ x,
@@ -323,7 +321,7 @@ private theorem neck_time_difference_field_eq_of_metric_towers
   ext x w
   have heq := metric_time_tower_sub_eq_iteratedDerivWithin
     (I := NeckCylinderModel) (uniqueDiffOn_Icc hc) g
-    (fun t => (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+    (fun t => (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
       (neckBuffer δ)) A B hA0 hB0 hA hB q v.2 x
   have hfield : Z q v x = A q v.1 x - B q v.1 x := by
     rw [hZ, heq]
@@ -332,7 +330,7 @@ private theorem neck_time_difference_field_eq_of_metric_towers
     simp only [min_eq_left ht.2, shrinkingCylinderMetric_eq_flow]
   exact congrArg (fun F => F w) hfield
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end
@@ -343,7 +341,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -367,8 +365,8 @@ private theorem strict_tower_difference_bound
     {t : ℝ} (ht : t ∈ Icc (-1 : ℝ) 0) (x : neckBuffer δ)
     (hx : x ∈ neckClosedTest δ) :
     tensor02CovDerivNormWith r (A q t - B q t)
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ)) x < ε := by
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ)) x < ε := by
   let v : Icc c 0 := ⟨t, hc.le.trans ht.1, ht.2⟩
   have hh := hbound v x hx
   dsimp only at hh
@@ -452,7 +450,7 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
     ∃ A B : ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
       (∀ t, A 0 t = metricTensorField (S.base.metric t)) ∧
       (∀ t, B 0 t = metricTensorField
-        ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
           (neckBuffer δ))) ∧
       (∀ q t, t ∈ Icc c 0 → ∀ x,
         HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c 0) t) ∧
@@ -464,7 +462,7 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
         (∀ n, MapsTo (parabolicTime (time n) (scale n)) (Icc (-1 : ℝ) 0) (Icc c 0)) →
         ∀ᶠ n in atTop, ∀ r q : ℕ, r + 2 * q ≤ k →
           ∀ t ∈ Icc (-1 : ℝ) 0, ∀ x ∈ neckClosedTest δ,
-            let g := (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            let g := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)
             tensor02CovDerivNormWith r
               ((scale n * (scale n)⁻¹ ^ q) • A q (parabolicTime (time n) (scale n) t) - B q t)
@@ -474,7 +472,7 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
       (neckBuffer δ).isOpen)
   let C : type_of% S :=
     { S with base := { S.base with metric := fun t =>
-        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) } }
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) } }
   have hC := shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
     δ a (by linarith)
   have hc0 : c < 0 := by linarith
@@ -506,7 +504,7 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
   intro r q hrq t ht x hx
   exact hn (r, q) hrq t ht x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end
@@ -518,10 +516,10 @@ open Set Manifold TopologicalSpace
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
@@ -592,7 +590,7 @@ private theorem pullbackMetricCross_shrinkingCylinder_axial (ε a : ℝ) (s : Ii
       (cylinderAxialRestrict (I := 𝓡 2) a 1 (by norm_num) (neckBuffer ε)) =
       (shrinkingCylinderMetric s).restrictOpen (neckBuffer ε) := by
   rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    shrinkingCylinderMetric_eq_flow, PDE.RicciFlow.shrinkingCylinderMetric]
+    shrinkingCylinderMetric_eq_flow, DifferentialGeometry.RicciFlow.shrinkingCylinderMetric]
   exact pullback_cylinderMetric_cylinderAxialRestrict _ _ _ _ _
 
 private theorem localPullMetric_shrinkingCylinder_translatedBufferMap {δ ε : ℝ}
@@ -705,7 +703,7 @@ private theorem exists_neckBuffer_translation_with_tensor_pullback {δ ε : ℝ}
     ext v
     exact translatedBufferTensor_apply z hfit A x v
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end
@@ -715,10 +713,10 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -834,7 +832,6 @@ private theorem translated_error_time_deriv {δ ε t q : ℝ}
   rw [← hv]
   exact hd
 
-
 private theorem exists_rebased_neckBuffer_solution_with_error_jets
     {δ ε : ℝ} (hε : 0 < ε)
     (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
@@ -916,7 +913,7 @@ private theorem exists_rebased_neckBuffer_solution_with_error_jets
       ⟨s.val, s.property.2.trans_lt zero_lt_one⟩ x).trans_le
         (herror a b hab s (f x) (hcapture ⟨x, hx, rfl⟩))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end
@@ -927,7 +924,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -980,9 +977,7 @@ private theorem eventually_scalar_normalized_time_window
     linarith
   · exact add_nonpos hz.2 hupper
 
-
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end
@@ -994,8 +989,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -1021,7 +1015,7 @@ private theorem eventually_strict_rebased_neck_time_tower_bounds
     ∃ A B : ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
       (∀ t, A 0 t = metricTensorField (S.base.metric t)) ∧
       (∀ t, B 0 t = metricTensorField
-        ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
           (neckBuffer δ))) ∧
       (∀ q t, t ∈ Icc (-(5 / 4 : ℝ)) 0 → ∀ y,
         HasDerivWithinAt (fun s => A q s y) (A (q + 1) t y) (Icc (-(5 / 4 : ℝ)) 0) t) ∧
@@ -1029,7 +1023,7 @@ private theorem eventually_strict_rebased_neck_time_tower_bounds
         HasDerivWithinAt (fun s => B q s y) (B (q + 1) t y) (Icc (-(5 / 4 : ℝ)) 0) t) ∧
       ∀ᶠ z : neckBuffer δ × ℝ in 𝓝[univ ×ˢ Iic 0] (x, 0),
         ∀ r q : ℕ, r + 2 * q ≤ k → ∀ t ∈ Icc (-1 : ℝ) 0, ∀ y ∈ neckClosedTest δ,
-          let g := (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+          let g := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
             (neckBuffer δ)
           tensor02CovDerivNormWith r
             ((S.scalar z.2 z.1 * (S.scalar z.2 z.1)⁻¹ ^ q) •
@@ -1042,7 +1036,7 @@ private theorem eventually_strict_rebased_neck_time_tower_bounds
   have hvalid := eventually_scalar_normalized_time_window S hS x hscalar
   let Good (z : neckBuffer δ × ℝ) : Prop := ∀ r q : ℕ, r + 2 * q ≤ k →
     ∀ t ∈ Icc (-1 : ℝ) 0, ∀ y ∈ neckClosedTest δ,
-      let g := (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ)
+      let g := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ)
       tensor02CovDerivNormWith r
         ((S.scalar z.2 z.1 * (S.scalar z.2 z.1)⁻¹ ^ q) •
           A q (parabolicTime z.2 (S.scalar z.2 z.1) t) - B q t) g g y < ε
@@ -1078,7 +1072,7 @@ private theorem eventually_strict_rebased_neck_time_tower_bounds
   obtain ⟨n, hn⟩ := hgood.exists
   exact (hbad n).1.1 hn
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end
@@ -1090,7 +1084,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.KappaSolutions
 
@@ -1103,9 +1097,9 @@ private theorem strongNeckBackgroundMetric_eq_cylinder (ε s : ℝ) (hs : s ≤ 
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   change (scalarOneShrinkingCylinderMetric s (hs.trans_lt zero_lt_one)).inner x.val v w =
-    (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).inner x.val v w
+    (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).inner x.val v w
   exact (scalarOneShrinkingCylinderMetric_inner s (hs.trans_lt zero_lt_one) x.val.1 x.val.2 v.1 w.1 v.2 w.2).trans
-    (PDE.RicciFlow.shrinkingCylinderMetric_inner (E := ThreeSpace)
+    (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner (E := ThreeSpace)
       (hs.trans_lt zero_lt_one) x.val v w).symm
 
 private theorem exists_strongNeckWitness_of_rebased_metric_and_jets
@@ -1186,7 +1180,7 @@ private theorem exists_strongNeckWitness_of_rebased_metric_and_jets
     rw [strongNeckBackgroundMetric_eq_cylinder ε r hr.2]
     exact hJbound a b hab r hr x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end
@@ -1198,7 +1192,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.KappaSolutions
 
@@ -1299,7 +1293,7 @@ theorem eventually_exists_strongNeckWitness_of_reserved_time_jets
   have hw := congrFun (congrFun hWjet 0) r
   exact hw.trans (hzero r hr)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end

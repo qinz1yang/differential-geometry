@@ -6,9 +6,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Para
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -16,8 +16,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
-
 
 private abbrev normalizedTerminalCurvatureRescale
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : FlowSequence.{u})
@@ -193,4 +191,4 @@ def terminalCurvatureRescale (X : NormalizedSequence.{u} eps kappa sigma Phi)
         (fun i => by rw [X.carrier_eq]; exact ⟨by linarith [X.depth_pos i], le_rfl⟩) := rfl
 
 end NormalizedSequence
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

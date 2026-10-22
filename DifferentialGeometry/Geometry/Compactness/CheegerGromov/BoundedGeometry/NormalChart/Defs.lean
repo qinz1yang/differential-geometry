@@ -311,7 +311,6 @@ theorem mem_image_and_norm_inv_eq_riemannian_distance
 
 end NormalChartData
 
-
 structure BoundedGeometryNormalChartData
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hd : InjectivityRadiusDecay (I := I) X)

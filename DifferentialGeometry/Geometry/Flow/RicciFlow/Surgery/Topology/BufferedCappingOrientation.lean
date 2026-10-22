@@ -19,7 +19,7 @@ open Set Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
@@ -54,7 +54,7 @@ theorem exists_cap_reparametrization_map_orientation
     · change Orientation.map (Fin 3) (LinearEquiv.neg ℝ) o₀ = o₁
       rw [Orientation.map_negLinearEquiv_of_odd o₀ (by simp) (by norm_num), heq, neg_neg]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -70,7 +70,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
@@ -182,7 +182,7 @@ theorem cap_positive_of_preserving_orientation
   rw [TangentOrientationSection.ofSmoothOrientation_apply]
   exact hfinal
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -199,7 +199,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -337,7 +337,7 @@ theorem Capping.ofBufferedFiniteCaps_core_positive_of_preserving_orientation
   exact DifferentialGeometry.orientation_map_inverse_trans_of_tangentOrientationEquiv
     finrank_threeSpace_eq_three A.toLinearEquiv B.toLinearEquiv ocNew hA hB
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 

@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
 
-/-!
-# LFR19's separate slim value tolerance `v_s` along the LC85 → LC87 slim chain
-
-Blueprint `master207B.tex`, SGP03 (B:4483–4600): "Use LFR19 with this separate `v_s`, not just
-LFR20's default `Δ/100` bound" (B:4528), with `0 < v_s < θ/100` (B:4523). LFR19
-(`exists_rankOne_coordinate_value_tolerance`) has a free value tolerance; the LC85 producer
-`exists_slimChart` fixes it to `Δ/100`, and the structure field `SlimChart.value` records only that.
-The three twins below keep, NEXT TO the same slim objects, the separate clause `|η − u| < v_s`:
-
-* `exists_slimChart_vs`: `exists_slimChart` with LFR19 at the tolerance `min v_s (Δ/100)`; the same
-  `SlimChart` plus `|c.coord − u| < v_s` on `B(p, L)`, `L = 10⁶Δ`;
-* `exists_slimChart_at_centre_vs`: the same in the standing normalization `(R⁻¹d, R⁻²g)` (chart and
-  clause; the ball clauses of `exists_slimChart_at_centre` are not needed by the LC87 centre);
-* `exists_slimCentre_with_formula_threshold_vs`: `exists_slimCentre_with_formula_threshold_LC87`
-  plus the clause on the PHYSICAL ball `B(j, Lρ(j))` for the coordinate `S.coord` and the actual
-  splitting `S.split` of the LC87 slim centre (the coordinate is unchanged by the formula cutoff
-  and by the LC85 packet, `SlimChart.withFormulaCutoff_coord`).
-
-Design: `build-logs/resume/design-C14-SGP-vs.md` (steps 1–3).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -50,9 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH u v
 
-/-- **LC85's producer with LFR19's separate value tolerance `vs`.** The statement of
-`exists_slimChart` with one more tolerance `vs > 0`: the slim chart can be chosen with
-`|η − u| < vs` on `B(p, 10⁶Δ)` (LFR19 at the tolerance `min vs (Δ/100)`). -/
 theorem exists_slimChart_vs {Δ σ vs : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 100)
     (hvs : 0 < vs) :
     ∃ β₀ : ℝ, 0 < β₀ ∧
@@ -91,9 +67,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **An LC85 slim chart at a slim centre with the value tolerance `vs`, in the standing
-convention.** `exists_slimChart_at_centre` (chart only) with the clause `|η − u| < vs` on the
-normalized ball `B(p, 10⁶Δ)` of `(R⁻¹d, R⁻²g)`. -/
 theorem exists_slimChart_at_centre_vs {Δ σs vs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, 0 < β → β < β₀ →
@@ -133,10 +106,6 @@ theorem exists_slimChart_at_centre_vs {Δ σs vs : ℝ} (hΔ : 1 ≤ Δ) (hσs :
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **An LC87 slim centre with the formula cutoff and LFR19's separate value tolerance `vs`
-(threshold form).** `exists_slimCentre_with_formula_threshold_LC87` with one more tolerance
-`vs > 0`: the centre can be chosen with `|η_j − u_j| < vs` on the physical ball `B(j, 10⁶Δρ(j))`
-(`η_j = S.coord`, `u_j` the first component of the actual splitting `S.split`). -/
 theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs) (K : ℕ) (hK : 5 ≤ K) {v : ℝ} (hv : 0 < v)
     (𝒜 : ℝ → ℝ) :

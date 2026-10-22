@@ -15,14 +15,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Algebra.Group
 
-
-
 instance sumElimGroup {ι κ : Type*}
     (G : ι → Type u) (H : κ → Type u)
     [∀ i, Group (G i)] [∀ j, Group (H j)] (i : Sum ι κ) :
     Group (Sum.elim G H i) := by
   cases i <;> simp only [Sum.elim] <;> infer_instance
-
 
 def sumFreeProductToCoprod {ι κ : Type*}
     (G : ι → Type u) (H : κ → Type u)
@@ -34,7 +31,6 @@ def sumFreeProductToCoprod {ι κ : Type*}
         (Monoid.CoprodI.of (M := G) (i := i))
     | Sum.inr j => Monoid.Coprod.inr.comp
         (Monoid.CoprodI.of (M := H) (i := j))
-
 
 def coprodToSumFreeProduct {ι κ : Type*}
     (G : ι → Type u) (H : κ → Type u)
@@ -76,7 +72,6 @@ theorem sumFreeProductMaps_inverse_forward {ι κ : Type*}
   | inr j =>
       ext h
       rfl
-
 
 def sumFreeProductEquivCoprod {ι κ : Type*}
     (G : ι → Type u) (H : κ → Type u)
@@ -121,8 +116,6 @@ theorem sumFreeProductEquivCoprod_symm_comp_inr {ι κ : Type*}
       (Monoid.CoprodI.of (M := Sum.elim G H) (i := Sum.inr j)) := by
   rfl
 
-
-
 inductive ParenthesizedConnectedSumConstruction :
     (r : ℕ) → (ι : Type) → BasedConnectedClosedSmoothThreeManifold → Type (u + 1)
   | empty (result : BasedConnectedClosedSmoothThreeManifold)
@@ -141,7 +134,6 @@ inductive ParenthesizedConnectedSumConstruction :
       (step : ConnectedSumStep leftResult rightResult result) :
       ParenthesizedConnectedSumConstruction (r + s) (Sum ι κ) result
 
-
 @[reducible]
 def ParenthesizedConnectedSumConstruction.factorManifold
     {r : ℕ} {ι : Type} {result : BasedConnectedClosedSmoothThreeManifold}
@@ -151,7 +143,6 @@ def ParenthesizedConnectedSumConstruction.factorManifold
   | .empty _ _ _ => fun i => i.elim
   | .singleton factor => fun _ => factor
   | .combine left _ right _ _ _ => Sum.elim left.factorManifold right.factorManifold
-
 
 abbrev ParenthesizedConnectedSumConstruction.factorFundamentalGroup
     {r : ℕ} {ι : Type} {result : BasedConnectedClosedSmoothThreeManifold}
@@ -164,7 +155,6 @@ noncomputable instance ParenthesizedConnectedSumConstruction.factorFundamentalGr
     Group (c.factorFundamentalGroup i) := by
   infer_instance
 
-
 noncomputable def ParenthesizedConnectedSumConstruction.factorIndexEquivFin :
     {r : ℕ} → {ι : Type} → {result : BasedConnectedClosedSmoothThreeManifold} →
       (c : ParenthesizedConnectedSumConstruction r ι result) → ι ≃ Fin r
@@ -173,12 +163,10 @@ noncomputable def ParenthesizedConnectedSumConstruction.factorIndexEquivFin :
   | _, _, _, .combine left _ right _ _ _ =>
       (left.factorIndexEquivFin.sumCongr right.factorIndexEquivFin).trans finSumFinEquiv
 
-
 abbrev ParenthesizedConnectedSumConstruction.orderedFactorManifold
     {r : ℕ} {ι : Type} {result : BasedConnectedClosedSmoothThreeManifold}
     (c : ParenthesizedConnectedSumConstruction r ι result) (i : Fin r) :=
   c.factorManifold (c.factorIndexEquivFin.symm i)
-
 
 abbrev ParenthesizedConnectedSumConstruction.orderedFactorFundamentalGroup
     {r : ℕ} {ι : Type} {result : BasedConnectedClosedSmoothThreeManifold}
@@ -215,7 +203,6 @@ theorem ParenthesizedConnectedSumConstruction.factorManifold_combine_inr
       result step).factorManifold (Sum.inr j) = right.factorManifold j := by
   simp [ParenthesizedConnectedSumConstruction.factorManifold]
 
-
 noncomputable def combineLeftFactorEquiv
     {r s : ℕ} {ι κ : Type}
     {leftResult rightResult : BasedConnectedClosedSmoothThreeManifold}
@@ -229,7 +216,6 @@ noncomputable def combineLeftFactorEquiv
   basedFundamentalGroupEquivOfEq
     (ParenthesizedConnectedSumConstruction.factorManifold_combine_inl
       left left_nonempty right right_nonempty result step i)
-
 
 noncomputable def combineRightFactorEquiv
     {r s : ℕ} {ι κ : Type}
@@ -280,7 +266,6 @@ noncomputable def combineFactorFreeProductEquivCoprod
     (combineFactorEquiv left left_nonempty right right_nonempty result step)).trans
       (sumFreeProductEquivCoprod left.factorFundamentalGroup right.factorFundamentalGroup)
 
-
 theorem combineFactorFreeProductEquivCoprod_comp_inl
     {r s : ℕ} {ι κ : Type}
     {leftResult rightResult : BasedConnectedClosedSmoothThreeManifold}
@@ -327,7 +312,6 @@ theorem combineFactorFreeProductEquivCoprod_comp_inl
     at hmap
   rw [hmap]
   rfl
-
 
 theorem combineFactorFreeProductEquivCoprod_comp_inr
     {r s : ℕ} {ι κ : Type}
@@ -376,7 +360,6 @@ theorem combineFactorFreeProductEquivCoprod_comp_inr
   rw [hmap]
   rfl
 
-
 theorem combineFactorFreeProductEquivCoprod_symm_comp_inl
     {r s : ℕ} {ι κ : Type}
     {leftResult rightResult : BasedConnectedClosedSmoothThreeManifold}
@@ -413,7 +396,6 @@ theorem combineFactorFreeProductEquivCoprod_symm_comp_inl
     (combineFactorFreeProductEquivCoprod_comp_inl
       left left_nonempty right right_nonempty result step i) g).symm
 
-
 theorem combineFactorFreeProductEquivCoprod_symm_comp_inr
     {r s : ℕ} {ι κ : Type}
     {leftResult rightResult : BasedConnectedClosedSmoothThreeManifold}
@@ -449,8 +431,6 @@ theorem combineFactorFreeProductEquivCoprod_symm_comp_inr
   exact (DFunLike.congr_fun
     (combineFactorFreeProductEquivCoprod_comp_inr
       left left_nonempty right right_nonempty result step j) g).symm
-
-
 
 noncomputable def emptyParenthesizedConnectedSumFundamentalGroupEquiv
     (result : BasedConnectedClosedSmoothThreeManifold)
@@ -512,7 +492,6 @@ noncomputable def ParenthesizedConnectedSumConstruction.factorToResult :
       step.rightFactorHom.comp <| (right.factorToResult j).comp <|
         (combineRightFactorEquiv left left_nonempty right right_nonempty result step
           j).toMonoidHom
-
 
 theorem fundamentalGroupEquiv_parenthesizedConnectedSumLeaves_comp_factorToResult :
     {r : ℕ} → {ι : Type} → {result : BasedConnectedClosedSmoothThreeManifold} →
@@ -616,7 +595,6 @@ noncomputable def ParenthesizedConnectedSumConstruction.orderedToLeavesFreeProdu
   coprodIReindexEquiv c.orderedFactorFundamentalGroup c.factorFundamentalGroup
     c.factorIndexEquivFin.symm fun _ => MulEquiv.refl _
 
-
 noncomputable def ParenthesizedConnectedSumConstruction.leavesToOrderedFreeProductEquiv
     {r : ℕ} {ι : Type} {result : BasedConnectedClosedSmoothThreeManifold}
     (c : ParenthesizedConnectedSumConstruction r ι result) :
@@ -631,7 +609,6 @@ noncomputable def fundamentalGroupEquivParenthesizedFiniteConnectedSum
       Monoid.CoprodI c.orderedFactorFundamentalGroup :=
   (fundamentalGroupEquivParenthesizedConnectedSumLeaves c).trans
     c.leavesToOrderedFreeProductEquiv
-
 
 noncomputable def ParenthesizedConnectedSumConstruction.orderedFactorToResult
     {r : ℕ} {ι : Type} {result : BasedConnectedClosedSmoothThreeManifold}

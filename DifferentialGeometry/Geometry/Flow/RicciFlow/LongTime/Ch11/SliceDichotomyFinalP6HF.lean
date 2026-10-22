@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgP6S3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeFinalP6M
 
-/-!
-# late 单切片二分的 final slab 孪生（O-CH11-HCLOSEF G2a，后缀 `_P6HF`）
-
-`Local/SliceDichotomyLateCg_P6LS3` / `Local/SliceDichotomyLate_P6L3` 三层单切片引理的 **event + final 合取版**
-（`_both_P6HF`）：常数只从底层 kernel 取一次（SLT 窗口 kernel
-`exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB` 对 `(H, G)` 泛型；
-CWP kernel `exists_capWindow_embedding_standard_close_late_P6LL` 对 `(k, s, Gk)` 泛型），第一合取项与原
-event 版逐字，第二合取项是 final slab 孪生：`H := K.prefixAt (Fin.last _)`、
-`G := (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl`（以 `GF` + 形状等式给出）、
-`hGi := K.final_initial hfin`、κ 桥 `tested_noncollapse_final_P6M`、final slab 窗口 pinching 单列。
-共用常数是序列层"event 切片 / final 切片"统一二分（G2b）的前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,16 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- final stage 度量 = 限制后 final slab 的度量（`stageMetric_last_of_lt` + 定义等）。 -/
 theorem RetainedCoreHistory.stageMetric_last_restrict_P6HF (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ) :
     K.toHistory.stageMetric (Fin.last K.eventCount) v =
@@ -38,10 +24,6 @@ theorem RetainedCoreHistory.stageMetric_last_restrict_P6HF (K : RetainedCoreHist
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v]
   rfl
 
-/-- **非 CWP 分支（单切片）：event slab 与 final slab 两版共用常数（`_both_P6HF`）**：
-`slice_scalar_bound_of_not_capWindowPoint_window_pinch_P6LS3` 逐字（第一合取项）+ final slab 孪生
-（`H := prefixAt last`、`G := (finalSlab hfin).restrictIncoming …`、`final_initial`、
-`tested_noncollapse_final_P6M`；final slab 窗口 pinching 单列）。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch_both_P6HF
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -208,8 +190,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinc
             Btr, b, x, h1,
           h2, h3⟩)
 
-/-- **CWP 分支（late，切片形）：event / final 两版共用常数（`_both_P6HF`）**：
-`capWindow_branch_late_P6L3` 逐字 + final slab 孪生（P6LL kernel 取 `k := last`、`s := horizon`）。 -/
 theorem RetainedCoreHistory.capWindow_branch_late_both_P6HF (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ (Dw D₂ η : ℝ), 0 < Dw → Dw < D₂ → 0 < η →
@@ -307,8 +287,6 @@ theorem RetainedCoreHistory.capWindow_branch_late_both_P6HF (C : ℝ≥0) :
     rw [K.stageMetric_last_restrict_P6HF hfin]
     exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
-/-- **单切片二分：event / final 两版共用常数（`_both_P6HF`）**：`slice_dichotomy_late_Cg_window_P6LS3`
-逐字 + final slab 孪生（stage 变量 `k = last`；U 侧前提在 `G := (finalSlab hfin).restrictIncoming …` 上）。 -/
 theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both_P6HF
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
     (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -575,4 +553,4 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both_P6HF
         (hacc.trans (min_le_right _ _)) recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow hbirth
         hfin _ rfl hslab v hv1 hv2 hder w hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

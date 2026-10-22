@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandNK
 
-/-!
-# Route W, c4：surgery 前 slice 的 neck band（S-W-NECK G5，后缀 `_NK`，第 3 部分）
-
-`B : IncomingBackwardNeck H i neck r`（`GeometricCutoffRecord.backward α` 给出）：`τ₀ = H.time i.succ`，
-terminal neck `neck : NormalizedNeck (H.event i).terminal.metric δ k` 的 backward 延拓。
-`metric_on_slab`（`j = i`）说：`B.metric v = c^*((r²)⁻¹ · g_{τ₀ + r² v})`，其中 `c = B.stageChart i …`
-是同一个 stage 的 neck chart，`g_s = (H.event i).incoming.flow.base.metric s`。所以 G2 的
-band 估计在 `s ∈ [τ₀ - d, τ₀)` 的 slice `(H.stage i.castSucc).Carrier` 上成立（带余量）：
-
-* `sliceChart_NK`、`sliceHeight_NK`、`sliceMetric_NK s`：chart、高度坐标、`(r²)⁻¹` 归一化的 slice 度量（函数，无新结构）；
-* **`slice_band_estimates_NK`**：`∃ d > 0, ∀ s ∈ [τ₀ - d, τ₀)`，五联结论（`range` 开、高度光滑、band 闭包
-  在 `range` 内、band 上 `R ≥ 3/5`、`(dz)² ≤ 2 g`）——形状对齐 G2 的 `band_estimates_NK`，
-  常数 `3/5 > 1/2`、`2 < 4` 有余量；`slice_band_estimates_half_NK` 是 G2 的 `1/2`、`4` 形式。
-证明：圆柱侧 `IncomingBackwardNeck.band_cyl_NK`（`parabolic_closeness` ⇒ 与收缩圆柱 `C²` 接近）+
-`chart_band_estimates_NK`（一般嵌入的转运）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -26,30 +9,26 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
-/-- neck 的 stage chart（`τ₀ - r² < τ₀`）：`neckBuffer δ → (H.stage i.castSucc).Carrier`。 -/
 def IncomingBackwardNeck.sliceChart_NK (B : IncomingBackwardNeck H i neck r) :
     C(neckBuffer δ, (H.stage i.castSucc).Carrier) :=
   B.stageChart i le_rfl (sub_lt_self _ (pow_pos B.radius_pos 2))
 
-/-- 高度坐标 `z : (H.stage i.castSucc).Carrier → ℝ`。 -/
 def IncomingBackwardNeck.sliceHeight_NK (B : IncomingBackwardNeck H i neck r) :
     (H.stage i.castSucc).Carrier → ℝ :=
   chartHeight_NK (B.sliceChart_NK : neckBuffer δ → (H.stage i.castSucc).Carrier)
 
-/-- 时刻 `s` 的 slice 度量，`(r²)⁻¹` 归一化。 -/
 def IncomingBackwardNeck.sliceMetric_NK (B : IncomingBackwardNeck H i neck r) (s : ℝ) :
     SmoothRiemannianMetric ThreeModel (H.stage i.castSucc).Carrier :=
   scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos B.radius_pos 2))
     ((H.event i).incoming.flow.base.metric s)
 
-/-- **c4：surgery 前 slice 的 neck band 估计（带余量）**。 -/
 theorem IncomingBackwardNeck.slice_band_estimates_NK (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
@@ -99,7 +78,6 @@ theorem IncomingBackwardNeck.slice_band_estimates_NK (B : IncomingBackwardNeck H
   · intro x hx w
     exact (B.band_cyl_NK hk hδ v ⟨hvhalf, hv0.le⟩ x (abs_le.mp (hx.le.trans h20))).2 w
 
-/-- G2 的 `1/2`、`4` 形式（弱化）。 -/
 theorem IncomingBackwardNeck.slice_band_estimates_half_NK (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
@@ -123,19 +101,9 @@ theorem IncomingBackwardNeck.slice_band_estimates_half_NK (B : IncomingBackwardN
   have h0 := metric_inner_self_nonneg (B.sliceMetric_NK s) p w
   linarith
 
-/-- `GeometricCutoffRecord.order_lower` 给 `k ≥ 2`（实际 `≥ 6`），所以 G5 对 record 的 `backward α`
-只剩 `δ ≤ 1/40000` 一个条件（`delta_le` + 晚期 `δ(t)` 小）。 -/
 theorem GeometricCutoffRecord.two_le_order_NK {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) (α : (H.event i).transition.trace.tubes.Index) :
     2 ≤ R.order α :=
   (by omega : 2 ≤ p.modelOrder + 6).trans ((le_max_left _ _).trans (R.order_lower α))
 
-/-- consumer：record 的 `backward α` 上 G5 的 `slice_band_estimates_half_NK` 直接适用（型对齐）。 -/
-example {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
-    (α : (H.event i).transition.trace.tubes.Index) (hδ : R.delta α ≤ 1 / 40000) :
-    ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
-      IsOpen (Set.range (R.backward α).sliceChart_NK) := by
-  obtain ⟨d, hd, h⟩ := (R.backward α).slice_band_estimates_half_NK (R.two_le_order_NK α) hδ
-  exact ⟨d, hd, fun s h1 h2 => (h s h1 h2).1⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

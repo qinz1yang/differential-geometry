@@ -1,16 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.ArcRegularDomainOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimAtlasBCF
 
-/-!
-# Consumers of the arc / interval kernels (lane S-BD2d, suffix `_OBDd`), group G10c
-
-* `exists_Icc_decomposition_Icc_OBDd`: the decomposition kernel applied to the closed interval
-  `A = [a, b] ⊆ [0, 1]` (frontier `{a, b}`, no isolated point) — a compiled inhabitant of its
-  hypotheses;
-* `exists_open_inter_subset_arc_image_line_OBDd`: the open-neighbourhood kernel for the line
-  `ℝ¹` with its identity graph atlas and the arc `t ↦ t • e₀`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +9,6 @@ open Set Function Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- The decomposition kernel on `A = [a, b]`. -/
 theorem exists_Icc_decomposition_Icc_OBDd {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1) :
     ∃ (N : ℕ) (s e : Fin N → ℝ), (∀ i, s i < e i) ∧
       (∀ i, s i ∈ frontier (Icc a b) ∧ e i ∈ frontier (Icc a b)) ∧
@@ -46,8 +35,6 @@ theorem exists_Icc_decomposition_Icc_OBDd {a b : ℝ} (ha : 0 ≤ a) (hab : a < 
       rw [sub_sub_cancel_left, abs_neg, abs_of_pos hstep]
       exact hsmall
 
-/-- The open-neighbourhood kernel on the line `ℝ¹` (identity graph atlas) and the arc
-`t ↦ t • e₀`. -/
 theorem exists_open_inter_subset_arc_image_line_OBDd {t₀ δ : ℝ} (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1)
     (hδ : 0 < δ) :
     ∃ G : Set (EuclideanSpace ℝ (Fin 1)), IsOpen G ∧

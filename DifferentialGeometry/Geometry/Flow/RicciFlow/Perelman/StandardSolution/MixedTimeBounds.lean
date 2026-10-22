@@ -4,10 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.St
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem uniformStandardLifetime_mixed_curvature_bounds_positive (θ : ℝ) (hθ : 0 ≤ θ)
@@ -70,4 +70,4 @@ theorem uniformStandardLifetime_mixed_curvature_bounds_closed (θ : ℝ) (hθ : 
   have hc : ContinuousOn f (closure (Ioc 0 η)) := by rw [hcl]; exact hcont
   have htcl : t ∈ closure (Ioc 0 η) := by rw [hcl]; exact ⟨ht.1, ht.2.trans hltη.le⟩
   exact le_on_closure (fun r hr => hbound S a b hab r hr x) hc continuousOn_const htcl
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

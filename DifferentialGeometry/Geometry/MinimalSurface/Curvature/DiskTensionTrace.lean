@@ -108,8 +108,6 @@ private theorem secondFundamentalForm_disk_diagonal_eq_sub_tangent
   rw [hv, hacc, hdf, hγ0] at hraw
   exact ⟨a, hraw⟩
 
-/-- Pairing with a genuine normal removes the source-connection term in the
-actual second fundamental form of the restricted disk map. -/
 theorem inner_secondFundamentalForm_disk_diagonal_eq_covariantPartial
     (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -123,8 +121,6 @@ theorem inner_secondFundamentalForm_disk_diagonal_eq_covariantPartial
   obtain ⟨a, ha⟩ := secondFundamentalForm_disk_diagonal_eq_sub_tangent N gN g U hU z v
   rw [ha, map_sub, hW a, sub_zero]
 
-/-- Harmonicity kills the coordinate trace of the actual induced second
-fundamental form. No conformality is needed for this coordinate identity. -/
 theorem secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
     (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -178,8 +174,6 @@ theorem secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
   by_contra hS
   exact (ne_of_gt (g.pos (U z) S hS)) hpair
 
-/-- Conformality converts the zero coordinate trace into a zero trace in an
-orthonormal basis for the actual induced metric. -/
 theorem exists_orthonormal_secondFundamentalForm_trace_eq_zero_of_disk_tension
     (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)

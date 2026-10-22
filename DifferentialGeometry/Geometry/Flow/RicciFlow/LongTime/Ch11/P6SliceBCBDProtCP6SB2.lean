@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDCeilP6SB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10CrossSlabProtCXJD
 
-/-!
-# `hprotC` 去 ∀ 化：guarded producer + cap 出生 ceiling 的保护由树内 producer 付
-（O-CH11-SLICE-BCBD2 G1，后缀 `_P6SB2`）
-
-SLICE-BCBD 主定理（G7 / G8）的 CXJD binder `hprotC`（`∀ v' ≥ aSeed, ∀ z'', ∀ trace`）有两个消费点：
-(i) G6 `capCeiling_of_firstExit_P6SB`（`z = y`、`v' = time i⁺`）；(ii) G5 经 SLTPROD G3c
-`hstayLocStar_of_firstExit_P6SP`（`z` 取遍球，c⋆ guard）。本文件：
-* `ObservedHistory.hprotC_of_ceiling_guarded_P6SB2`（PROVED）：树内 `hprotC_of_ceiling_CXJD` 的 guarded
-  孪生——  scale 分离只对被跨越的 record（`a < time e⁺ ≤ σ`）要求；
-* `exists_hnc_of_records_P6SB2`（PROVED ⇐ `exists_not_ageZeroCapPoint_of_scalar_lt_C11G`）：`hnc` 前提；
-* `lt_scale_of_age_dichotomy_P6SB2`（PROVED，纯实数）：年龄二分；
-* **`ObservedHistory.capCeiling_of_firstExit_sep_P6SB2`**（PROVED ⇐ CXJD 结构输入族 + (SEP′) 型
-  `hsepT` / `hsep4` + kernel records 参数）：G6 结论逐字，**无 `hprotC`**——消费点 (i) 付清。
-消费点 (ii) 的残余（年轻 cap、`scale ∈ (4Qb′R, 4R(t,z)]`、`R(t,z) > Cg·R` 的高曲率球点）见 DELIVERIES BLOCKED 块：
-R-相对的 (SEP′) 推不出 `scale > 4R(t,z)`，且 KX 链在 `R(t,z)/R` 无界的点（T4/TC → Cone3 第二层 blow-up 中心）
-用 `hslabs`，故不能加 Λ guard。生成器 `build-logs/scratch/O-CH11-SLICE-BCBD2/gen/gen1.py`
-（CXJD / G6 源切片 + assert 替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,16 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- `activeStage v ≤ e⁻` ⇒ `v < time e⁺`（CXJD 私有引理的公开孪生，`_P6SB2`）。 -/
 theorem ObservedHistory.lt_time_succ_of_le_castSucc_P6SB2 (H : ObservedHistory.{u})
     (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
     (v : ℝ) < H.time e.succ := by
@@ -50,7 +30,6 @@ theorem ObservedHistory.lt_time_succ_of_le_castSucc_P6SB2 (H : ObservedHistory.{
   simp only [Fin.val_castSucc] at this
   omega
 
-/-- `v ∈ [time e⁻, time e⁺)` ⇒ `activeStage v = e⁻`（CXJD 私有引理的公开孪生，`_P6SB2`）。 -/
 theorem ObservedHistory.activeStage_eq_of_mem_P6SB2 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
     H.activeStage v = e.castSucc :=
@@ -58,14 +37,10 @@ theorem ObservedHistory.activeStage_eq_of_mem_P6SB2 (H : ObservedHistory.{u}) (e
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-/-- **guarded 条件保护 producer（`_P6SB2`，PROVED）**：树内 `hprotC_of_ceiling_CXJD` 逐字，唯一改动——
-scale 分离 `hscale` 只对**真正被跨越**的 record（`a < time e⁺` 且 `e⁺ ≤ activeStage σ`）要求（原证明只在
-`h4 : e.succ ≤ activeStage σ` 下用 `hscale`）。结论 = CXJD 条件保护（c⋆ 深度形：`σ − a ≤ T/R`、
-`R_σ(z) ≤ Cball·R`）。 -/
 theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -170,10 +145,6 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
   exact ⟨fun ⟨x, hx, hzx⟩ => hn1 ⟨b, x, hzx.symm, lt_of_le_of_lt hx hDm⟩,
     fun ⟨x, hx, hzx⟩ => hn2 ⟨b, x, hzx.symm, lt_of_le_of_lt hx hDm⟩⟩
 
-/-- **单 record 族的 cap window 排除（`_P6SB2`，PROVED ⇐ 树内
-`exists_not_ageZeroCapPoint_of_scalar_lt_C11G`）**：
-存在绝对常数 `ε₀ > 0`，records 精度 `≤ ε₀`、阶 `≥ 2`、canonical windows ⇒ `hprotC_of_ceiling_CXJD` 的 `hnc`
-前提逐字（`R_out(w) < scale_b/2` ∀b ⇒ `w` 不是任何 window 点 `‖x‖ < modelRadius`）。 -/
 theorem exists_hnc_of_records_P6SB2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {q : CutoffParameters} {T₀ : ℝ}
@@ -193,9 +164,6 @@ theorem exists_hnc_of_records_P6SB2 :
     (by simp only [sub_add_cancel, le_refl]) w hw
   simpa only [sub_add_cancel] using h
 
-/-- **年龄二分（`_P6SB2`，PROVED，纯实数）**：cap `i` 年轻（`aᵢ ≤ θ₀/sᵢ`）且 `M < sᵢ`；cap `e` 更晚出生
-（`aₑ ≤ aᵢ`）；若 `e` 年轻则 `M < sₑ`（(SEP′) 型 `hsep4`）⇒ 无论 `e` 年轻与否都有 `M < sₑ`
-（`e` 老：`θ₀/sₑ < aₑ ≤ aᵢ ≤ θ₀/sᵢ` ⇒ `sᵢ < sₑ`）。 -/
 theorem lt_scale_of_age_dichotomy_P6SB2 {θ₀ M si se ai ae : ℝ} (hθ₀ : 0 < θ₀) (hsi : 0 < si)
     (hse : 0 < se) (haei : ae ≤ ai) (hai : ai ≤ θ₀ * si⁻¹) (hMi : M < si)
     (hMe : ae ≤ θ₀ * se⁻¹ → M < se) : M < se := by
@@ -206,13 +174,6 @@ theorem lt_scale_of_age_dichotomy_P6SB2 {θ₀ M si se ai ae : ℝ} (hθ₀ : 0 
     have h3 : si < se := (inv_lt_inv₀ hse hsi).mp h2
     exact hMi.trans h3
 
-/-- **cap 出生时刻 ceiling，无 `hprotC`（`_P6SB2`，PROVED ⇐ CXJD 结构输入族 + `hwin` + (SEP′) 型
-`hsepT` / `hsep4` + kernel records 参数）**：G6 `capCeiling_of_firstExit_P6SB` 结论逐字。与 G6 的差别：
-CXJD 跨 slab ceiling 用 kernel `recordsK` 限制到 `time i⁺` 之后（`T₀ := time i⁺`），条件保护由
-`hprotC_of_ceiling_guarded_P6SB2` 生产：`hnc` ⇐ `exists_hnc_of_records_P6SB2`（kernel 精度
-`≤ 1/(n+1) → 0`、阶 `≥ n + 2`），被跨越 cap `e`（`time i⁺ < time e⁺ ≤ t`）的 scale 分离 ⇐ `hsep4` +
-年龄二分 `lt_scale_of_age_dichotomy_P6SB2`（`i` 年轻 ⇒ `e` 年轻或 `sₑ > sᵢ`），`6/r² ≤ n + 1 < R`
-eventually。X-records 族只剩 `hOld`（`T₀ ≤ aSeed`）。 -/
 theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
@@ -245,7 +206,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -328,7 +289,6 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have hL5 : 2 * (1 + 8 * (1 / (2 * max (Ctime' : ℝ) 1)) / κ) + 2 ≤ L n :=
     ((le_max_right _ _).trans (le_max_left _ _)).trans hLn
   have hL6 : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hLn
-  -- 深度：年龄 ≤ θ₀/scale 且 θ₀·R ≤ T·scale ⇒ σ − time i⁺ ≤ T/R
   have hsep := hsepT n i hi b hl hage
   have hdep : t n - (K n).time i.succ ≤ T / R n := by
     rw [le_div_iff₀ (hR n)]
@@ -397,7 +357,6 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have hρL := hcst.2.2.2.2.2.2.1
   have hnum := hcst.2.2.2.2.2.2.2
   have hQb : max (max 1 Cg) 1 ≤ Qb := le_rfl
-  -- kernel records 限制到 `time i⁺` 之后
   let rec' : ∀ e : Fin (K n).eventCount, (a : ℝ) ≤ (K n).toHistory.time e.succ →
       GeometricCutoffRecord (K n).toHistory e (pK n) := fun e he => recordsK n e (hi.trans he)
   have hOld' : ∀ e : Fin (K n).eventCount, (a : ℝ) ≤ (K n).toHistory.time e.succ →
@@ -445,10 +404,6 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   rw [scalar_output_of_stage_P6SB (K n).toHistory i hact_a _ _ hpt] at hceil
   exact hceil
 
-
-/-- **consumer（`_P6SB2`，PROVED，同上前提）**：G5 `sliceBCBD_kernel_fresh_theta_ev_P6SB` 的 kernel 帧 `hnotK`
-槽（eventually 形，窗口 `‖x‖ < n + 2`、年龄 `≤ θ₀/scale`）⇐ `capCeiling_of_firstExit_sep_P6SB2` + 树内
-`exists_capWindow_scalar_lower_C11G` + `hsep4`（G7 `hnotKev` 段的孪生，**不经 `hprotC`**）。 -/
 theorem ObservedHistory.hnotKev_of_firstExit_sep_P6SB2
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
@@ -481,7 +436,7 @@ theorem ObservedHistory.hnotKev_of_firstExit_sep_P6SB2
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -552,4 +507,4 @@ theorem ObservedHistory.hnotKev_of_firstExit_sep_P6SB2
     exact hscaled
   exact not_lt_of_ge hle hP
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

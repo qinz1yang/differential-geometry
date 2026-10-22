@@ -10,7 +10,6 @@ namespace DifferentialGeometry.HomologicalComplex
 variable {k : Type u} [Ring k] {ι : Type*} {c : ComplexShape ι}
   (K : _root_.HomologicalComplex (ModuleCat.{v} k) c) (B : End K)
 
-
 theorem homologyMap_pow_eq_id (H : Homotopy B (𝟙 K)) (N : ℕ) (n : ι) :
     _root_.HomologicalComplex.homologyMap (B ^ N) n = 𝟙 _ := by
   have hB : _root_.HomologicalComplex.homologyMap B n = 𝟙 _ :=

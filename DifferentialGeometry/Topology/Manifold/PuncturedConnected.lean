@@ -39,7 +39,6 @@ theorem ChartedSpace.isPathConnected_compl_singleton
   exact ((Metric.isPathConnected_ball_sdiff_singleton hdim (e p) hr).image'
     (e.continuousOn_symm.mono (fun z hz => hball hz.1))).isConnected
 
-
 theorem ModelWithCorners.isPathConnected_compl_singleton
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]

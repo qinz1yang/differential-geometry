@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryIden
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -74,9 +74,9 @@ theorem SamePresentation.restrict {K : ObservedHistory.{u}}
   have hm₃ := K.restrict_stageMetric tK
     (Fin.cast (congrArg (· + 1) hc) j) τ hτK
   exact (hm₁.trans hm₂).trans hm₃.symm
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H K : ObservedHistory.{u}}
@@ -86,10 +86,9 @@ theorem restrict_heq (A : InitialIdentification P g H)
     (t : Icc (0 : ℝ) H.horizon) (s : Icc (0 : ℝ) K.horizon) :
     HEq (A.restrict t).map (B.restrict s).map := hmap
 
-
 theorem restrict_restrict_map (A : InitialIdentification P g H)
     (a : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict a).horizon) :
     ((A.restrict a).restrict t).map =
       (A.restrict ⟨t.1, t.2.1, t.2.2.trans a.2.2⟩).map := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification

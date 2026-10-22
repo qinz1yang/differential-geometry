@@ -1,26 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
 
-/-!
-# The radial profile shared by the families of the cone fold
-
-Lane A4, tier 1 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §3).
-For `K > 0`, `coneProfile K t = 1/2 + 2t²/(t² + K)` is smooth, strictly increasing on `t ≥ 0`, with
-values in `[1/2, 5/2)`, and satisfies the inversion identity
-`coneProfile K t + coneProfile K (K/t) = 3` (`coneProfile_add_inv`); the canonical height `√K` is
-its fixed point, `coneProfile K √K = 3/2`. Differences factor explicitly
-(`coneProfile_sub`, `coneProfile_add_sub_three`), which turns the second-order defects of the
-virtual heights into the vanishing Heron factors of the bridges. For `K = 1/4` it recovers K16f's
-profiles: `3/2 + coneProfile (1/4) y = bridgeRho y` and
-`coneProfile (1/4) (1/(4h)) = bridgeSigma h`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def coneProfile (K t : ℝ) : ℝ := 1 / 2 + 2 * t ^ 2 / (t ^ 2 + K)
 
@@ -148,4 +134,4 @@ theorem bridgeSigma_eq_coneProfile {h : ℝ} (hh : 0 < h) :
   have h2 : 0 < (1 / (4 * h)) ^ 2 + 1 / 4 := by positivity
   field_simp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

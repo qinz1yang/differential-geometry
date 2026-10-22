@@ -1,48 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFinePackC11Q6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSeedScaleC11Q4b
 
-/-!
-# K3 的 R1 供给：窗口常数版 producer + 块对角支配（O-CH11-FINEPACK G2a，后缀 `_C11Q6`）
-
-FINECAP 的 R1 producer `surgeryActionBarrier_of_fineReal_C11Q5` 把请求固定成 `t` 的函数
-`fineKappaConsts(…, Eb t, r₀ t, qcan t, ρbar t, t)`；R1 outer 的 fine records 只按**块**支配请求，窗口
-`[t/2, t)` 里的 event 可来自相邻两块，所以请求要按窗口选（G0 设计"K3 的窗口统一性"）。
-
-* `surgeryActionBarrier_of_windowConsts_C11Q6`：每个 `(A, n, t)`（带 accuracy guard）给一组输入
-  `(E, Aact, r₀, qcan, ρ)`（`√(t/2) ≤ E`、`Λ A · E ≤ Aact`、`r₀ ≤ nr t/100`、`nr(t)⁻² ≤ qcan`）与
-  窗口 event 的
-  neck / δ / fine realization（对 `fineBarrierConsts_C11Q5` 在这组输入处的值）⇒ `SurgeryActionBarrier_C11Q`。
-  证明 = FINECAP producer，只把常数换成逐窗口的。
-* `k3BlockConsts_C11Q6 m rad`：块 `m` 的最坏输入（astra `preparedSpatialPhysicalQualityRequest` 同口径：
-  `E = √(3^m)`、作用量 `Λ(12·3^m)·E`、`r₀ = rad/100`、`qcan = rad⁻²`、`ρ = 1`）处的 K3 常数。
-* `k3Window_of_blocks_C11Q6`：逐 event 的块数据 `hev`（raw caps 定理 block / m-i 子句的合取形：块时刻
-  `b_m < s ≤ 3^m`、`δ(s) ≤ cap m`、`[s, 2s]` 上 `rad(m+1) ≤ nr`、A-guard `A < 12·3^m`、fine tuple 上的
-  raw cap）
-  + 块请求支配 `hdom`（块 `m` 的 fine tuple 支配 `k3BlockConsts m` 与 `k3BlockConsts (m−1)`）⇒ 上一条的窗口
-  前提。窗口常数取窗口内**最小块** `m₀` 的 `k3BlockConsts m₀ (rad (m₀+1))`：`t ≤ 2 s₀ ≤ 2·3^{m₀}` 给 `E`，
-  m-i 子句给 `rad(m₀+1) ≤ nr t`，窗口 event 只来自块 `m₀, m₀+1`。
-* `surgeryActionBarrier_of_blocks_C11Q6`：合成；
-  `Λ = weightedMinLevel_C11Q2 (cutoffBarrierConst_C11Q3 ∘ max · 1)`
-  （KAPPA3 nodesScaled 端到端的同一水平），`α = diagonalAccuracy_C11S q.delta`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. level 单调 -/
-
-/-- κ 线作用量水平 `Λ(A) = e^{C(max A 1)/2 + 32/√2} + 1` 单调。 -/
 theorem kappaLevel_mono_C11Q6 {A A' : ℝ} (h : A ≤ A') :
     weightedMinLevel_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A ≤
       weightedMinLevel_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A' := by
@@ -55,14 +27,8 @@ theorem kappaLevel_mono_C11Q6 {A A' : ℝ} (h : A ≤ A') :
     Real.exp (cutoffBarrierConst_C11Q3 (max A' 1) / 2 + 32 / Real.sqrt 2) + 1
   linarith
 
-/-! ## 2. 窗口常数版 K3 producer -/
-
-/-- **K3（窗口常数版）**：每个 `(A, n, t)`（带 guard）有输入 `(E, Aact, r₀, qcan, ρ)` 使窗口 `[t/2, t]` 内
-event 的 neck ≤ ρ、`δ ≤ c.1`，`[t/2, t)` 内的 static cap 在
-`c = fineBarrierConsts(E, Aact, r₀, qcan, Λrec, ρ)`
-上有 fine realization ⇒ `SurgeryActionBarrier_C11Q`。 -/
 theorem surgeryActionBarrier_of_windowConsts_C11Q6 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (hΛ : ∀ A, 0 < A → 0 < Λ A)
     (hwin : ∀ A, 0 < A → ∀ n (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon),
@@ -132,17 +98,12 @@ theorem surgeryActionBarrier_of_windowConsts_C11Q6 {P : OrientedThreeStage.{u}} 
     have hrE : r ≤ E := hrt.trans hE
     nlinarith [mul_le_mul_of_nonneg_left hrE hΛA.le]
 
-/-! ## 3. 块常数与块对角支配 -/
-
-/-- 块 `m` 的 K3 常数：最坏输入 `E = √(3^m)`、`Aact = Λ(12·3^m)·E`、`r₀ = rad/100`、`qcan = rad⁻²`、`ρ = 1`
-（`rad` = 下一块半径 `rad(m+1)`，lookahead 先定）。 -/
 def k3BlockConsts_C11Q6 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Λrec : ℝ)
     (Ctime : ℝ≥0) (m : ℕ) (rad : ℝ) : ℝ × ℝ × ℝ × ℕ :=
   fineBarrierConsts_C11Q5 P₀ g₀ (Real.sqrt ((3 : ℝ) ^ m))
     (weightedMinLevel_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) (12 * (3 : ℝ) ^ m) *
       Real.sqrt ((3 : ℝ) ^ m)) (rad / 100) ((rad ^ 2)⁻¹) Λrec 1 Ctime
 
-/-- 块时刻骨架：`b_{m'} < s ≤ t ≤ 2·3^{m₀}` ⇒ `m' ≤ m₀ + 1`。 -/
 theorem block_le_succ_of_time_C11Q6 {m₀ m' : ℕ} {s : ℝ}
     (hlo : preparedSpatialHorizon m' < s) (hs : s ≤ 2 * (3 : ℝ) ^ m₀) : m' ≤ m₀ + 1 := by
   by_contra hcon
@@ -154,10 +115,8 @@ theorem block_le_succ_of_time_C11Q6 {m₀ m' : ℕ} {s : ℝ}
   rw [pow_succ] at hpow
   linarith
 
-/-- **块对角支配 ⇒ 窗口常数**（`surgeryActionBarrier_of_windowConsts_C11Q6` 的 `hwin`）。`hev`：塔 event 的块数据
-（raw caps 定理 block / m-i 子句的合取形）；`hdom`：块 `m` 与 `m+1` 的 fine tuple 都支配 `k3BlockConsts m`。 -/
 theorem k3Window_of_blocks_C11Q6 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -291,12 +250,8 @@ theorem k3Window_of_blocks_C11Q6 {P : OrientedThreeStage.{u}} {g : P.Metric}
     · intro i b hi1 hi2
       exact absurd ⟨i, hi1, hi2.le⟩ hex
 
-/-- **K3 由块数据（R1）**：`hev` + `hdom` + `nr ≤ 1` ⇒ `SurgeryActionBarrier_C11Q` 于
-`δ = q.delta`、`α = diagonalAccuracy_C11S q.delta`、`Λ = weightedMinLevel_C11Q2 (C ∘ max · 1)`。
-**无** `hact`、
-**无** `hfine`（δ 条件已被块 cap `cap m ≤ c.1` 支付）。 -/
 theorem surgeryActionBarrier_of_blocks_C11Q6 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -334,4 +289,4 @@ theorem surgeryActionBarrier_of_blocks_C11Q6 {P : OrientedThreeStage.{u}} {g : P
     (fun A _ => weightedMinLevel_pos_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A)
     (k3Window_of_blocks_C11Q6 N rad Df εf cap mf hrad hnr1 hev hdom)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

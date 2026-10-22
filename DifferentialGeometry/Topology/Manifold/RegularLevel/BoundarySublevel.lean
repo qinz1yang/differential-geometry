@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
 import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 
-/-!
-# Regular sublevels of a manifold with boundary
-
-For `M` modelled on `𝓡∂ (m + 1)`, `f` smooth with regular level `f = r` contained in the interior,
-`{f ≤ r}` is a manifold with boundary modelled on `𝓡∂ (m + 1)` with boundary
-`(∂M ∩ {f ≤ r}) ∪ {f = r}`; the inclusion is smooth with bijective differential.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter
@@ -23,8 +15,6 @@ section ZeroProd
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A real function with nonzero differential, paired with the zero map to `ℝ⁰`, has
-surjective differential. -/
 theorem surjective_mfderiv_zero_prod {B : M → ℝ} {x : M}
     (hB : MDifferentiableAt I 𝓘(ℝ, ℝ) B x) (hne : mfderiv I 𝓘(ℝ, ℝ) B x ≠ 0) :
     Surjective (mfderiv I 𝓘(ℝ, (Fin 0 → ℝ) × ℝ) (fun y => ((0 : Fin 0 → ℝ), B y)) x) := by
@@ -103,8 +93,6 @@ theorem boundarySublevel_sliceCharts (f : M → ℝ) (r : ℝ)
       refine ⟨(Φ, 0), le_rfl, hxΦ, fun y hy => (hiff y).symm.trans (hΦ y hy), ?_⟩
       exact iff_of_false (hΦpos x hxΦ).ne' (fun h => h.elim hb hxr)
 
-/-- The manifold-with-boundary structure on `{f ≤ r}` (ambient with boundary, regular level
-`f = r` inside the interior). -/
 @[reducible]
 def boundarySublevelChartedSpace (f : M → ℝ) (r : ℝ)
     (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
@@ -149,7 +137,6 @@ theorem boundarySublevel_contMDiff_iff {F' G' N : Type*} [NormedAddCommGroup F']
     (WithTop.coe_le_coe.mpr le_top)
 
 omit [IsManifold (𝓡∂ (m + 1)) ∞ M] in
-/-- Row E6(ii) of lane B-3b, in the requested existential form. -/
 theorem exists_isManifold_sublevel_of_boundary
     {m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (m + 1)) M]
     [IsManifold (𝓡∂ (m + 1)) ∞ M]

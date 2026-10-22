@@ -6,17 +6,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A nontrivial initial inhabitant of the path state, on every regular
-closed prefix. This includes histories with no surgery events. -/
 theorem pathState_initial_CX2 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hregular : H.time (H.activeStage t) < t.val)
@@ -92,4 +90,4 @@ theorem pathState_initial_CX2 (H : ObservedHistory.{u})
   · intro i hf hl
     exact (not_le_of_gt i.castSucc_lt_succ (hl.trans hf)).elim
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

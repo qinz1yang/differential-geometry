@@ -7,9 +7,9 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def curvatureTimeBound (d k : ℕ) (C : ℝ) : ℝ :=
   Real.sqrt ((d : ℝ) ^ (4 + k)) * ((d : ℝ) * C +
@@ -166,4 +166,4 @@ theorem curvature_time_derivative_bound {D : RealTimeInterval}
   have hs := Real.sqrt_le_sqrt hb
   rw [Real.sqrt_mul (by positivity : 0 ≤ (d : ℝ) ^ (4 + k)), Real.sqrt_sq hB] at hs
   exact hs
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

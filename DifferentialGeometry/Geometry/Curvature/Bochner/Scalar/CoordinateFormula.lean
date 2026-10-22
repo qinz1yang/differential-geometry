@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection

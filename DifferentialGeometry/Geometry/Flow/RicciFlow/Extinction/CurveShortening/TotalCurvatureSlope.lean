@@ -8,7 +8,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem exp_sub_one_div_mul_le (k L ε : ℝ) (hk : 0 ≤ k) (hL : 0 ≤ L) (hε : 0 < ε) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
@@ -134,7 +134,7 @@ theorem ProductCurve.totalCurvature_upper_right_slope
     exact c.map_length_eq A B.family.metric lambda hlambda hc.smooth v hv
   intro ε hε
   obtain ⟨δ, hδ, hb⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.totalCurvature_upper_right_slope
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.totalCurvature_upper_right_slope
       (D := D') Bhat B.lt (Subset.rfl) c.map hsol t ht ε hε
   refine ⟨δ, hδ, fun h hh htb => ?_⟩
   have h1 := hb h hh htb
@@ -217,4 +217,4 @@ theorem rfs_csf_total_curvature_bound
   curveShorteningTotalCurvatureBound_of_slope (I := I) (M := M) B
     (rfs_csf_total_curvature_slope B)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -45,7 +45,7 @@ private theorem upperSupport_of_hasDerivAt
 
 end DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle CovariantDerivative Filter Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -319,4 +319,4 @@ theorem nonempty_parabolicUpperSupportAt_twice_leastCurvatureOperatorEigenvalueA
       (contMDiff_id : ContMDiff I I ∞ (fun y : M => y)).clm_bundle_id)
     (fun _ _ _ => rfl) x hR
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

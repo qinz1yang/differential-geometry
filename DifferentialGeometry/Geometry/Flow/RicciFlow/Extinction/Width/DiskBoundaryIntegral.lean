@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -47,7 +47,7 @@ theorem CurveMap.riemannianCurveCurvature_loop_add_period
     (fun θ _ => γ θ) univ (CurveMap.smoothOn_of_contMDiff_loop γ hsm)
     (CurveMap.immersedOn_of_loopVelocity_ne_zero γ himm) 0 (mem_univ 0) y
   simpa only [CurveMap.lift,
-    DifferentialGeometry.PDE.RicciFlow.Extinction.Width.CurveMap.curvatureVector_loop_eq_riemannianCurveCurvature]
+    DifferentialGeometry.RicciFlow.Extinction.Width.CurveMap.curvatureVector_loop_eq_riemannianCurveCurvature]
     using h
 
 omit [CompleteSpace E] in
@@ -60,9 +60,9 @@ theorem CurveMap.riemannianCurveCurvature_loop_periodic
       riemannianCurveCurvature g (fun t : ℝ => γ (t : Surgery.Topology.Circle)) y) 1 :=
   fun y => CurveMap.riemannianCurveCurvature_loop_add_period g γ hsm himm y
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -146,9 +146,9 @@ theorem SmoothDisk.integral_boundaryCurvatureDensity_eq_diskMapTraceBoundaryDens
     _ = ∫ θ in -Real.pi..Real.pi,
         diskMapTraceBoundaryDensity g U γR φ θ := hDint.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -220,4 +220,4 @@ theorem SmoothDisk.curvature_inequality_standardModel
   · rw [← hint1, hint2]
     exact hmain
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

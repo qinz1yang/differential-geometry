@@ -1,34 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroFacesStandard
 
-/-!
-# FDC04, clause "smooth compact pieces + finite lists": the zero and slim pieces (G1, part 1)
-
-Lane S-FDC04 (`_FD4`), group G1. Blueprint `master207B.tex`, FDC04 (B:7367-7435): "They are finite
-unions of compact embedded pieces". On the final family `LocalChartPacketsC14Z`:
-
-* `Gaf02ChainE.zero_pieces_FD4` (zero pieces, ZSP02's strong row): the zero domains `Z_k` are a
-  FINITE list (`P.zero.finite_centres.toFinset`), each compact and the ambient-diffeomorphic image
-  of the model sublevel with standard smooth face (the strong row, quoted by `type_of%`), pairwise
-  disjoint; their union `Z` is compact and `∂Z = ⋃_k ∂Z_k`.
-* `Gaf02ChainEJA.slim_pieces_FD4` (slim pieces, ZSP04's full row for an ARBITRARY admissible
-  `K₃, D₃`, i.e. any pair with the five properties of `zsp04_D3_ZSP35` -- the pair the edge rows
-  (FC37 / FDC02) and the cover are stated for; `zsp04_full_row_ZSP35` chooses its own pair): the
-  slim piece `M^slim = f₃⁻¹(D₃)` is the union of the finitely many compact pieces over the arcs and
-  loops of `D₃` (`D₃.m` arcs, `D₃.l` loops, pairwise disjoint), with the interval products
-  `S² × I` / `T² × I` over the arcs (S0), the end classification and the circle-valued submersion
-  over the loops.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +32,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **The zero pieces of FDC04** (see the module docstring). -/
 theorem Gaf02ChainE.zero_pieces_FD4
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
@@ -94,10 +74,6 @@ variable {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The slim pieces of FDC04 for an admissible `K₃, D₃`** (see the module docstring): ZSP04's
-full row (`zsp04_full_row_ZSP35`, clause by clause) for ANY pair `K₃, D₃` with the properties of
-`zsp04_D3_ZSP35`, and the decomposition of `M^slim = f₃⁻¹(D₃)` into the compact pieces over the
-finitely many arcs and loops of `D₃`. -/
 theorem slim_pieces_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)

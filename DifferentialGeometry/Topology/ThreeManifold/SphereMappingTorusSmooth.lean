@@ -134,7 +134,6 @@ theorem sphereMappingTorusSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy
   rw [heq] at h
   exact h
 
-
 namespace SphereMappingTorusIsotopy
 
 def track (D : SphereMappingTorusIsotopy)

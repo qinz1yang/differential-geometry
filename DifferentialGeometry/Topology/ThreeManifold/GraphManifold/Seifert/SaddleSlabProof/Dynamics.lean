@@ -1,20 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Strip.StripFlow
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Model
 
-/-!
-# The flow of a one-saddle strip near the saddle
-
-Lane RG03c. Let `D` be a gradient-like strip with the single critical point `p`, whose chart
-`ch D` has index one, small radius `r = (ch D).r₀` and model radius `rmD D ≥ 8 r`. Inside the
-annulus `r < |y| < rmD D` the flow, read in the chart, keeps `saddleK` and lowers `saddleQ` at
-unit speed (`chart_ode`, `exists_flow_chart_local`). With `ε = r²` the box
-`saddleBox ε = {|saddleQ| ≤ ε, |saddleK| ≤ ε}` contains the small ball, and a flow line that starts
-outside its image `boxSet D` cannot enter it while moving towards the lower level of the box
-from at most its upper level, or towards the upper level from at least its lower level
-(`flow_notMem_boxSet_desc`, `_asc`). `flow_chart_eq` follows a model flow line through the
-annulus for a prescribed time.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +10,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 def saddleBox (ε : ℝ) : Set (MorseModel 2) := {y | |saddleQ y| ≤ ε ∧ |saddleK y| ≤ ε}
 
@@ -577,4 +563,4 @@ theorem flow_chart_eq (hk : (ch D).k = 1) {y : MorseModel 2} {T : ℝ} (i : Fin 
   have hwi : w i ≠ 0 := (hgood w hw.1 hw.2.1).2
   exact lt_of_le_of_ne hw.2.2 (mul_ne_zero hwi hy.2).symm
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

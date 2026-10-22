@@ -1,31 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreBufferRCW_O31
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 
-/-!
-# CH12-O31, group 6: unscaled centre volume (`[FROZEN] CH12-O31 G6`, first lemma of (a'))
-
-A normalized centre-volume bound `vol_{R(w) g}(B(w, b)) ≥ κ b³` (`b ≤ β`, metric scaled by `R(w)`, as
-produced by G3/G4) is the scale-invariant bound `vol_g(B_g(w, r)) ≥ κ r³` for `r √R(w) ≤ β`.
-With `R(w) = 2 R(y)` (G4) and `r = δ/√R(y)`, `δ = b_*/√2`, this is `vol ≥ κ δ³` in the
-`R(y)`-normalization of D-R4-2.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Unscaled centre volume** (`[FROZEN] CH12-O31 G6`). -/
 theorem unscaled_centre_volume_O31 {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g' : SmoothRiemannianMetric ThreeModel M) (w : M) (hQ : 0 < metricScalarAt g' w)
@@ -56,4 +46,4 @@ theorem unscaled_centre_volume_O31 {M : Type u} [TopologicalSpace M] [ChartedSpa
   have hnt : ENNReal.ofReal (Real.sqrt c) ^ 3 ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
   exact (ENNReal.mul_le_mul_iff_right hne hnt).mp h1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

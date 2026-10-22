@@ -5,30 +5,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Instances.Int
 import Mathlib.Analysis.Complex.Convex
 
-/-!
-# O-MY-R13 G6b：cornered Jordan 子盘在 regular 边界点处的 seam chart（带两侧判定）
-
-R4C 留下的第二项（`state-S-MY-R4C.md` HANDOVER 第 2 条）：「由 regular 曲线造 tubular sourceChart」。
-R13 的 fold 一半（R4C `fold_seam_conormal_sum_eq_zero_of_minimal_R4C`）要的 seam 是 IMS03 `sourceChart`
-形状：`χ : PartialDiffeomorph 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ℂ ℂ ∞`，`closedBall 0 1 ⊆ χ.source`，seam = `χ '' ℝ`。
-本文件对 cornered Jordan 子盘 `Ω`（`IsCorneredJordanDisk_R13 Ω c Cr`）与非 corner 参数 `t₀` 构造这样的 `χ`：
-
-* `χ 0 = c t₀`，`χ '' D̄ ⊆ ball (c t₀) δ`（任意给定 `δ > 0`）；
-* 上半（`0 ≤ im`）不进 `interior Ω`，下半（`im ≤ 0`）在 `Ω` 里，严格下半（`im < 0`）在 `interior Ω` 里。
-
-构造：tube 映射 `Θ(x + iy) = c(t₀ + x) + y · I · c′(t₀ + x)`（`c` 在 `t₀` 附近 `C^∞`：非 corner 点集是开的），
-`DΘ(0) = (· * c′(t₀))` 可逆 ⇒ IFT（`isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv`）给出
-`PartialDiffeomorph Φ`。`Θ` 在实轴上是 `c`，所以 `Θ(ℝ) ⊆ ∂Ω`；`∂Ω` 在 `c t₀` 附近只有 `c(t₀ + x)`（`|x|` 小）
-——周期内单射 + 紧性给出 `κ`——于是 `Θ` 的两个开半盘不碰 `∂Ω`，各自（连通）整个落在 `interior Ω` 或
-`Ωᶜ`；不能同在 `interior Ω`（否则 `c t₀ ∈ interior Ω`），也不能同在 `Ωᶜ`（`closure (interior Ω) = Ω`）。
-最后按哪一侧在里面选 `χ = Φ ∘ (r/2 · ·)` 或 `Φ ∘ (r/2 · conj ·)`。
-
-* `IsCorneredJordanDisk_R13.exists_ball_noncorner`：非 corner 参数的邻域。
-* `seamTube_R13`、`hasFDerivAt_seamTube_R13`、`contDiffOn_seamTube_R13`。
-* `IsCorneredJordanDisk_R13.exists_local_boundary`：`∂Ω` 在 `c t₀` 附近只有 `c (t₀ + x)`，`|x| < r`。
-* **`exists_seam_chart_R13`**（G6b 主定理）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -41,7 +17,6 @@ namespace IsCorneredJordanDisk_R13
 
 variable {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
 
-/-- 非 corner 参数 `t₀` 有一个全是非 corner 参数的邻域。 -/
 theorem exists_ball_noncorner (Cr : Finset ℝ) {t₀ : ℝ} (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m) :
     ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ s ∈ Cr, ∀ m : ℤ, t ≠ s + m := by
   let A : Set ℝ := ⋃ s ∈ Cr, Set.range fun m : ℤ => s + (m : ℝ)
@@ -56,7 +31,6 @@ theorem exists_ball_noncorner (Cr : Finset ℝ) {t₀ : ℝ} (ht₀ : ∀ s ∈ 
   refine ⟨ε, hε, fun t ht s hs m hm => hball ht ?_⟩
   exact mem_biUnion hs ⟨m, hm.symm⟩
 
-/-- 非 corner 参数附近 `c` 是 `C^∞` 且导数非零。 -/
 theorem exists_contDiffOn_ball (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : ℝ}
     (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m) :
     ∃ ε > 0, ContDiffOn ℝ ∞ c (Metric.ball t₀ ε) ∧ ∀ t ∈ Metric.ball t₀ ε, deriv c t ≠ 0 := by
@@ -64,7 +38,6 @@ theorem exists_contDiffOn_ball (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : �
   exact ⟨ε, hε, fun t ht => (h.2.2.2.2.2.2.2.1 t (hnc t ht)).1.contDiffWithinAt,
     fun t ht => (h.2.2.2.2.2.2.2.1 t (hnc t ht)).2⟩
 
-/-- `c t = c t₀` 且 `|t − t₀| ≤ 1/2` ⇒ `t = t₀`（周期内单射）。 -/
 theorem eq_of_eq_of_abs_sub_le (h : IsCorneredJordanDisk_R13 Ω c Cr) {t t₀ : ℝ}
     (hc : c t = c t₀) (ht : |t - t₀| ≤ 1 / 2) : t = t₀ := by
   have hft : c (Int.fract t) = c t := by
@@ -86,7 +59,6 @@ theorem eq_of_eq_of_abs_sub_le (h : IsCorneredJordanDisk_R13 Ω c Cr) {t t₀ : 
   rw [this, Int.cast_zero] at hz
   linarith
 
-/-- **局部边界**：`0 < r` ⇒ `∃ κ > 0`，`∂Ω` 中与 `c t₀` 距离 `< κ` 的点都是 `c (t₀ + x)`，`|x| < r`。 -/
 theorem exists_local_boundary (h : IsCorneredJordanDisk_R13 Ω c Cr) (t₀ : ℝ) {r : ℝ}
     (hr : 0 < r) :
     ∃ κ > 0, ∀ y ∈ frontier Ω, dist y (c t₀) < κ → ∃ x : ℝ, |x| < r ∧ y = c (t₀ + x) := by
@@ -123,15 +95,12 @@ theorem exists_local_boundary (h : IsCorneredJordanDisk_R13 Ω c Cr) (t₀ : ℝ
 
 end IsCorneredJordanDisk_R13
 
-/-- tube 映射 `Θ(z) = c(t₀ + re z) + im z · I · c′(t₀ + re z)`。 -/
 def seamTube_R13 (c : ℝ → ℂ) (t₀ : ℝ) (z : ℂ) : ℂ :=
   c (t₀ + z.re) + (z.im : ℂ) * (I * deriv c (t₀ + z.re))
 
-/-- 实轴上 `Θ` 就是 `c`。 -/
 theorem seamTube_ofReal_R13 (c : ℝ → ℂ) (t₀ x : ℝ) : seamTube_R13 c t₀ x = c (t₀ + x) := by
   simp [seamTube_R13]
 
-/-- `c` 在 `ball t₀ ε` 上 `C^∞` ⇒ `Θ` 在带形 `{|re| < ε}` 上 `C^∞`。 -/
 theorem contDiffOn_seamTube_R13 {c : ℝ → ℂ} {t₀ ε : ℝ}
     (hc : ContDiffOn ℝ ∞ c (Metric.ball t₀ ε)) :
     ContDiffOn ℝ ∞ (seamTube_R13 c t₀) ((fun z : ℂ => t₀ + z.re) ⁻¹' Metric.ball t₀ ε) := by
@@ -147,7 +116,6 @@ theorem contDiffOn_seamTube_R13 {c : ℝ → ℂ} {t₀ ε : ℝ}
   have him : ContDiff ℝ ∞ (fun z : ℂ => (z.im : ℂ)) := ofRealCLM.contDiff.comp imCLM.contDiff
   exact h1.add (him.contDiffOn.mul (contDiffOn_const.mul h2))
 
-/-- `DΘ(0) = (c′(t₀) * ·)`。 -/
 theorem hasFDerivAt_seamTube_R13 {c : ℝ → ℂ} {t₀ : ℝ} (hd : DifferentiableAt ℝ c t₀)
     (hdd : DifferentiableAt ℝ (deriv c) t₀) :
     HasFDerivAt (seamTube_R13 c t₀) (ContinuousLinearMap.mul ℝ ℂ (deriv c t₀)) 0 := by
@@ -176,13 +144,11 @@ theorem hasFDerivAt_seamTube_R13 {c : ℝ → ℂ} {t₀ : ℝ} (hd : Differenti
   conv_rhs => rw [hv]
   ring
 
-/-- 乘以非零复数是可逆 `ℝ`-线性映射。 -/
 theorem isInvertible_mul_R13 {a : ℂ} (ha : a ≠ 0) :
     (ContinuousLinearMap.mul ℝ ℂ a).IsInvertible :=
   ⟨ContinuousLinearEquiv.equivOfInverse (ContinuousLinearMap.mul ℝ ℂ a)
     (ContinuousLinearMap.mul ℝ ℂ a⁻¹) (fun v => by simp [ha]) (fun v => by simp [ha]), rfl⟩
 
-/-- IFT：`Θ` 在 `0` 附近是 `C^∞` partial diffeomorphism。 -/
 theorem IsCorneredJordanDisk_R13.exists_seamTube_partialDiffeomorph
     {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ} (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : ℝ}
     (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m) :
@@ -205,7 +171,6 @@ theorem IsCorneredJordanDisk_R13.exists_seamTube_partialDiffeomorph
   exact DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
     hV h0V hΘ hinv
 
-/-- 连通集不碰 `∂Ω`（`Ω` 闭）⇒ 整个在 `interior Ω` 或整个在 `Ωᶜ`。 -/
 theorem subset_interior_or_compl_R13 {Ω s : Set ℂ} (hΩ : IsClosed Ω) (hs : IsPreconnected s)
     (hfr : ∀ y ∈ s, y ∉ frontier Ω) : s ⊆ interior Ω ∨ s ⊆ Ωᶜ := by
   refine IsPreconnected.subset_or_subset isOpen_interior hΩ.isOpen_compl
@@ -217,8 +182,6 @@ theorem subset_interior_or_compl_R13 {Ω s : Set ℂ} (hΩ : IsClosed Ω) (hs : 
     exact ⟨hyΩ, hfr y hy⟩
   · exact Or.inr hyΩ
 
-/-- 从 `Φ`（tube 的 partial diffeomorphism）与一个线性重标 `A` 得到 seam chart：只要 `A` 把 `D̄` 送进
-`Φ.source` 内、`Φ ∘ A` 的上半在 `Ωᶜ`（或实轴上在 `∂Ω`）、下半在 `interior Ω`。 -/
 theorem seam_chart_of_sides_R13 {Ω : Set ℂ} (hΩ : IsClosed Ω) {w : ℂ} {δ : ℝ}
     (Φ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞) (A : ℂ ≃L[ℝ] ℂ)
     (hsrc : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, A z ∈ Φ.source)
@@ -255,9 +218,6 @@ theorem seam_chart_of_sides_R13 {Ω : Set ℂ} (hΩ : IsClosed Ω) {w : ℂ} {δ
     rw [hχ]
     exact hdown z hz him
 
-/-- **G6b 主定理：cornered Jordan 子盘在非 corner 边界点 `c t₀` 处的 seam chart。**
-`χ` 是 `C^∞` partial diffeomorphism，`D̄ ⊆ χ.source`，`χ '' D̄ ⊆ ball (c t₀) δ`，`χ 0 = c t₀`；
-上半（`0 ≤ im`）不进 `interior Ω`，下半（`im ≤ 0`）在 `Ω`，严格下半在 `interior Ω`。 -/
 theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
     (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : ℝ} (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m)
     {δ : ℝ} (hδ : 0 < δ) :
@@ -286,13 +246,11 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
     intro z hz
     rw [← hΦ0]
     exact hr₁b (Metric.ball_subset_ball hrr₁.le hz)
-  -- (F1) 实轴 ⇒ `∂Ω`
   have hF1 : ∀ z ∈ Metric.ball (0 : ℂ) r, z.im = 0 → Φ z ∈ frontier Ω := by
     intro z hz him
     have hzr : z = (z.re : ℂ) := by apply Complex.ext <;> simp [him]
     rw [← hΦ (hsrc z hz), hzr, seamTube_ofReal_R13, h.2.2.1]
     exact mem_range_self _
-  -- (F2) 非实轴 ⇒ 不在 `∂Ω`
   have hF2 : ∀ z ∈ Metric.ball (0 : ℂ) r, z.im ≠ 0 → Φ z ∉ frontier Ω := by
     intro z hz him hfr
     obtain ⟨x, hx, hxc⟩ := hloc _ hfr ((hnear z hz).trans_le (min_le_right _ _))
@@ -303,7 +261,6 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
     have heq : z = (x : ℂ) := Φ.toPartialEquiv.injOn (hsrc z hz) hxs (hxc.trans hΦx.symm)
     apply him
     rw [heq, ofReal_im]
-  -- 两个开半盘
   let Up : Set ℂ := Metric.ball (0 : ℂ) r ∩ {z | 0 < z.im}
   let Dn : Set ℂ := Metric.ball (0 : ℂ) r ∩ {z | z.im < 0}
   have hΦcont : ContinuousOn Φ (Metric.ball (0 : ℂ) r) :=
@@ -320,7 +277,6 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
         (hΦcont.mono inter_subset_left)
     · rintro _ ⟨z, hz, rfl⟩
       exact hF2 z hz.1 (ne_of_lt hz.2)
-  -- 开像 `O = Φ '' ball 0 r`
   have hO : IsOpen (Φ '' Metric.ball (0 : ℂ) r) :=
     Φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball hsrc
   have hwO : c t₀ ∈ Φ '' Metric.ball (0 : ℂ) r := ⟨0, Metric.mem_ball_self hr, hΦ0⟩
@@ -350,7 +306,6 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
       · exact hD ⟨z, ⟨hz, hlt⟩, rfl⟩ (interior_subset hyint)
       · exact disjoint_interior_frontier.ne_of_mem hyint (hF1 z hz heq) rfl
       · exact hU ⟨z, ⟨hz, hgt⟩, rfl⟩ (interior_subset hyint)
-  -- 线性重标
   have ha : (0 : ℝ) < r / 2 := half_pos hr
   let S : ℂ ≃L[ℝ] ℂ := (LinearEquiv.smulOfNeZero ℝ ℂ (r / 2) ha.ne').toContinuousLinearEquiv
   have hS : ∀ z, S z = ((r / 2 : ℝ) : ℂ) * z := fun z => by
@@ -366,7 +321,7 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
   have himg : ∀ w ∈ Metric.ball (0 : ℂ) r, Φ w ∈ Metric.ball (c t₀) δ := fun w hw =>
     Metric.mem_ball.mpr ((hnear w hw).trans_le (min_le_left _ _))
   rcases hcases with ⟨hU, hD⟩ | ⟨hU, hD⟩
-  · -- 上半在外：`A = S`
+  ·
     refine seam_chart_of_sides_R13 hΩ Φ S ?_ ?_ ?_ ?_ ?_ ?_
     · intro z hz; rw [hS]; exact hsrc _ (hSball z hz z rfl)
     · intro z hz; rw [hS]; exact himg _ (hSball z hz z rfl)
@@ -387,7 +342,7 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
       change (((r / 2 : ℝ) : ℂ) * z).im < 0
       rw [im_ofReal_mul]
       exact mul_neg_of_pos_of_neg ha him
-  · -- 上半在里：`A = S ∘ conj`
+  ·
     let A : ℂ ≃L[ℝ] ℂ := conjCLE.trans S
     have hA : ∀ z, A z = ((r / 2 : ℝ) : ℂ) * conj z := fun z => hS (conj z)
     refine seam_chart_of_sides_R13 hΩ Φ A ?_ ?_ ?_ ?_ ?_ ?_

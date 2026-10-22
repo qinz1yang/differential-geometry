@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 import DifferentialGeometry.Topology.Diffeomorph.Restriction
 import Mathlib.Analysis.Calculus.FDeriv.Norm
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric

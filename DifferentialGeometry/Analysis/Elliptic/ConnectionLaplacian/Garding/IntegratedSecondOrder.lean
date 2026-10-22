@@ -5,7 +5,6 @@ open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -27,7 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 lemma tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
@@ -36,7 +34,6 @@ lemma tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner_covariantTensor
       - tensorL2Inner (I := I) (M := M) g 0 s
           (rawTensorConnLapSmooth (I := I) g 0 s S).toFun S.toFun :=
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_covariantTensor (I := I) (M := M) g s S S
-
 
 theorem covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
@@ -64,7 +61,6 @@ theorem covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor
         |tensorL2Inner (I := I) (M := M) g 0 s ΔS.toFun S.toFun| :=
     neg_le_abs _
   exact le_trans hneg_le hcs
-
 
 theorem secondCovGrad_l2NormSq_le_of_cross_bound
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)

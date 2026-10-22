@@ -13,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -66,7 +66,6 @@ theorem TerminalLimitMetric.eventually_metricDerivNorm_source_on_compact
     x (hKK' hx) j hj
   rw [metricDerivNorm_symm] at hbound
   exact hbound.trans_lt (by linarith)
-
 
 theorem TerminalLimitMetric.eventually_metricDerivNormSupOn_varying_pullbacks
     (L : G.TerminalLimitMetric) {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -152,4 +151,4 @@ theorem TerminalLimitMetric.eventually_metricDerivNormSupOn_varying_pullbacks
       mul_le_mul_of_nonneg_right hq (by positivity)
     _ ≤ ε / 2 := hsmall
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

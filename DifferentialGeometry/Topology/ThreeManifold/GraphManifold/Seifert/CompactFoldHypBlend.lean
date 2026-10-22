@@ -1,24 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
 
-/-!
-# Canonical sums and the outer blend of the hyperbolic fold
-
-Lane CF-H, tier 3 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §4, the blend weight
-`ν` "with no layout input", curvature `-1`). The canonical coordinates take the values
-`∓τⱼ` at the vertices (`canon_one_zero`, `canon_two_zero`, …, from `canonForm a (a ⊕ b) = b`,
-`canonForm_oplus`), and the sum over the two vertices of a wall is nonnegative on the whole
-triangle (`canon_one_add_two_nonneg`, `canon_zero_add_two_nonneg`, `canon_zero_add_one_nonneg`:
-the bracket factorisation off the vertices, the explicit values at them). The angle about
-`v₃ = 0` lies in `[0, θ₃]` on the triangle (`discAngle_mem`, from `discAngle_mem_sector`).
-
-Consequently the argument `blendThree` of the outer weight `ν` is at least `w` on the corner
-region `{canon 0 ≤ -e}` and at most `-w` on `{canon 1 ≤ -e}` as soon as `δ ≤ e`
-(`blendThree_ge_of_cornerOne`, `blendThree_le_of_cornerTwo`): on the boundaries of the two inner
-corner regions the outer corner is exactly the bridge `bridgeOne` resp. `bridgeZero`, by the
-triangle inequality alone.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -237,4 +218,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

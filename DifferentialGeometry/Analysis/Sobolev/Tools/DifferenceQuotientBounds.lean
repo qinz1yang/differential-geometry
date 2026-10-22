@@ -98,7 +98,6 @@ theorem exists_uniform_translate_diffQuot_bound_on_compact
     (fun y hy => ((hc i).differentiableOn (by norm_num) y (hδΩ hy)).differentiableAt (hΩ.mem_nhds (hδΩ hy)))
     (fun y hy => (hbound i y hy).2) k s hset).trans (hiC i)
 
-
 theorem exists_uniform_translate_diffQuot_bound_on_compact_family
     {ι Z : Type*} [Finite ι] [TopologicalSpace Z]
     {c : ι → Z → E → ℝ} {J : Set Z} {Ω K : Set E}

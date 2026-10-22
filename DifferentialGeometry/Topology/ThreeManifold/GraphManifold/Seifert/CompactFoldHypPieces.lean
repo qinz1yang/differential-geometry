@@ -1,26 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 
-/-!
-# The pieces of the hyperbolic compact fold
-
-Lane CF-H3, tier 3 (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, curvature `-1`, with review 23 §6.1: a gluing
-certificate made of open sets on which the fold is given by one smooth formula with positive
-Jacobian). The map is `hypPreFold σ (hypLayout σ)` of `CompactFoldHypPreFold` with the layout of
-`CompactFoldHypLayout`.
-
-Nine open pieces of the unit disc carry one formula each (`hypPreFold_eq_*`): the apex models on
-the germ discs `hd j < g` (disjoint, `g_lt_hd_zero_of_apexTwo`, by the reverse pseudo-hyperbolic
-triangle inequality `pseudo_triangle_rev`), the outer germ on `0 < ‖z‖ < g₃`, the corners on the
-corner regions `canon j < -e`, the bridge `bridgeTwo` on the lens, the corner at `v₃` outside, and
-the bridges `bridgeOne`, `bridgeZero` on the junctions across the corner boundaries above the
-switch. Each piece lies in the open set where its formula is smooth and has positive Jacobian
-(`validOne`, …: a smoothness domain intersected with `{0 < det}`, open because the derivative is
-continuous there, `isOpen_det_pos`). The union `hypGoodSet σ` is open and `hypPreFold` is smooth
-there with positive Jacobian off `v₁`, `v₂` (`contDiffAt_hypPreFold`, `det_hypPreFold_pos`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +8,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -687,4 +667,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

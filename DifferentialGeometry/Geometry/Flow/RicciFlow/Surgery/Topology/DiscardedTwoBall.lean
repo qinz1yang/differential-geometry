@@ -15,7 +15,7 @@ open Set Metric Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -57,9 +57,9 @@ theorem exists_sphere_diffeomorph_of_discarded_cap_and_complementary_ball
       (D.toClosedOrientedManifold.component c)
       ⟨e.symm.trans standardThreeSphereLiftDiffeomorph⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -135,9 +135,9 @@ theorem exists_discardedCap_sphere_model_of_component_ball_cover
       (D.toClosedOrientedManifold.component c)
       ⟨e.trans standardThreeSphereLiftDiffeomorph⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -212,4 +212,4 @@ theorem exists_discardedCap_sphere_collar_of_component_ball_cover
     apply Subtype.ext
     exact (congrArg Subtype.val (hp q)).trans ((hcap q hq).trans (hfe _).symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition

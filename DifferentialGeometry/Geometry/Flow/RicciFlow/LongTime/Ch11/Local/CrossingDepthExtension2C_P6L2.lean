@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.Crossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionTimeZeroScalarBound_P6L2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingDepthExtension
 
-/-!
-# L7 任意深度驱动的条件形第二版：`hwitC` / `hderivC` / `hbcadC`（O-CH11-P6ANCH2 G4′，后缀 `_P6L2`）
-
-G2 `exists_subseq_forall_depthExtendable_P6L2` 的副本，BCAD 也换成条件形 `hbcadC`（只在已控深度取值；
-Tstar 分支经 `exists_subseq_windowAnchorBound_of_depthExtendable_bcadC_P6L2`）。初始 schedule 不用 BCAD。
-至此 driver 的 trace-local 前提里，`hwit` / `hderiv` / `hbcad` 全是"traced region ⇒ …"条件形（深度自举）；
-`hseed` / `hkappa` / `hpinch` 仍为全局（数据 / Pre841）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metri
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -28,8 +19,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- **L7 任意深度（抽象驱动）**：`hsurvive` / `hextend` 两条单步 + 基点 anchor + trace-local 前提 ⇒
-存在子列 `σ`，**所有深度** `T > 0` 都 depth-extendable（即 P6D G2 要的 `htraced`，沿 `σ`）。 -/
 theorem exists_subseq_forall_depthExtendable_bcadC_P6L2
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -153,7 +142,6 @@ theorem exists_subseq_forall_depthExtendable_bcadC_P6L2
               (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
   have hC0 : (0 : ℝ) ≤ Cst := Cst.coe_nonneg
-  -- (1) 深度 schedule：基点 anchor（L6 形，`Q` 依赖半径）+ 单窗口 survival
   choose Q hQ2 hQev using fun k : ℕ => hanchor0 (2 * ((k + 3 : ℕ) : ℝ)) (by positivity)
   have hτs0 : ∀ k : ℕ, 0 < 1 / (4 * ((Cst : ℝ) + 1) * Q k) := fun k => by
     have := hQ2 k
@@ -169,7 +157,6 @@ theorem exists_subseq_forall_depthExtendable_bcadC_P6L2
       (Cst : ℝ) / ((Cst : ℝ) + 1) by field_simp]
     rw [div_le_one (by positivity)]
     linarith
-  -- 条件形：traced region 取在半径 `2(k + 3)`（`hwitC` 的条件），再缩到 `k + 3` 喂 schedule
   have htr2 : ∀ k : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
       (Hs n).isTracedRegion (ts n) (ys n) (2 * ((k + 3 : ℕ) : ℝ) / Real.sqrt (R n))
         (1 / (4 * ((Cst : ℝ) + 1) * Q k) / R n) (K * R n) := by
@@ -202,7 +189,6 @@ theorem exists_subseq_forall_depthExtendable_bcadC_P6L2
     obtain ⟨K, hK, hev⟩ := htr2 k
     exact Filter.eventually_map.mp (hwitC id strictMono_id ((k + 3 : ℕ) : ℝ) _ K (by positivity)
       (hτs0 k) hK (Filter.eventually_map.mpr hev))
-  -- (2) 基点时刻一致界（局部化的 `TimeZeroScalarBound`）⇒ 初始正深度
   have hqsN : ∀ n, qs n ≤ R n * Cs := fun n => (hqs n).trans_eq (mul_comm _ _)
   obtain ⟨ψ, hψ, C₀, -, hball⟩ :=
     exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
@@ -221,7 +207,6 @@ theorem exists_subseq_forall_depthExtendable_bcadC_P6L2
     filter_upwards [hball A hA, hψ.tendsto_atTop.eventually hev] with i hi hn
     exact hn fun z hz => (hi z hz).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR (ψ i)).le)
-  -- (3) maximal-depth 二分（`CrossingContinuationLeaf:130` 的驱动段）
   obtain ⟨ψ', hψ', hdich⟩ := exists_strictMono_maximal_depth
     (fun σ T => DepthExtendable Hs ts ys R σ T)
     (fun _ _ _ hT' hle h => DepthExtendable.mono_depth h hR hT' hle)
@@ -230,7 +215,7 @@ theorem exists_subseq_forall_depthExtendable_bcadC_P6L2
     ⟨ψ, hψ, _, by positivity, hbase⟩
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
   · exact ⟨id ∘ ψ', strictMono_id.comp hψ', hall⟩
-  · -- Tstar 分支：已控深度（`< Tstar`）的 window anchor（G2 `:555_P6L`）+ 延伸 ⇒ 与极大性矛盾
+  ·
     exfalso
     obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
       exists_subseq_windowAnchorBound_of_depthExtendable_bcadC_P6L2
@@ -243,4 +228,4 @@ theorem exists_subseq_forall_depthExtendable_bcadC_P6L2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

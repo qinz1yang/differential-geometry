@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open scoped Manifold ContDiff Topology
@@ -144,4 +144,4 @@ theorem intervalIntegrable_lDensity_squareRootReparametrization_sq_iff
   · intro h
     exact hChange.mp (h.congr (fun s hs => (hEq s hs).symm))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

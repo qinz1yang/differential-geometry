@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Geometry.Manifold.BumpFunction
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter BoundedContinuousFunction

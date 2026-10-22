@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Scaling.RiemannianBalls
 import DifferentialGeometry.Geometry.Metric.Conformal
-namespace GC.MetricGeometry
+
+namespace DifferentialGeometry.MetricGeometry
 open DifferentialGeometry
 noncomputable section
 
@@ -23,4 +24,4 @@ theorem euclideanThree_buffer :
     (R := 3) (S := 4) (by norm_num)
 
 end
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

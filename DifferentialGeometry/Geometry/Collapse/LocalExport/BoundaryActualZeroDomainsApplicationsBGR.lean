@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDoma
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontierBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceV2Corollaries
 
-/-!
-# Consumers of the produced actual zero domains (S-BCG-ROWS2 G32)
-
-With `exists_boundaryActualZeroDomains_BGR` the structure `BoundaryActualZeroDomains_BIFc` is
-produced on the enhanced chain; its existing consumers apply: BIFACEd's
-`slimSource_inter_preimage_BIF` (`X₃ ∩ f₃⁻¹(D₃) = M₁ ∩ X₃`, F4d) and B-BCF134's
-`relFrontier_slimBaseDomain_subset_BCF` (`D₃ ∖ int D₃ ⊆ f₃(∂M₁ ∩ X₃)`, BCF01 G1a input).
-
-* **`slim_baseDomain_facts_of_zeroDomains_BGR`**.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,8 +37,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {Bs : BoundaryGaf02BasesV2 C.toChain}
 
-/-- **The produced `Z` feeds BIFACEd's and B-BCF134's consumers**: `X₃ ∩ f₃⁻¹(D₃) = M₁ ∩ X₃` and
-`D₃ ∖ int_{B₃} D₃ ⊆ f₃(∂M₁ ∩ X₃)`. -/
 theorem slim_baseDomain_facts_of_zeroDomains_BGR (WF : BoundaryWholeFiberSpecV2b C.toChain Bs)
     (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

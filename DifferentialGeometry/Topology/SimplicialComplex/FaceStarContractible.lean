@@ -14,7 +14,6 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
 
 include hs
 
-
 theorem starConvex_faceOpenStar : StarConvex ℝ (s.centroid ℝ id) (faceOpenStar K s) := by
   intro x hx a b ha hb hab
   obtain ⟨t, ht, hxt⟩ := Geometry.SimplicialComplex.mem_space_iff.mp hx.1
@@ -43,7 +42,6 @@ theorem starConvex_faceOpenStar : StarConvex ℝ (s.centroid ℝ id) (faceOpenSt
   · exact add_pos_of_nonneg_of_pos (mul_nonneg ha hbpos.le)
       (mul_pos (lt_of_le_of_ne hb (Ne.symm hb0)) hxpos)
 
-
 def faceOpenStarContraction :
     ContinuousMap.Homotopy (ContinuousMap.id (faceOpenStar K s))
       (ContinuousMap.const (faceOpenStar K s)
@@ -62,23 +60,19 @@ def faceOpenStarContraction :
     apply Subtype.ext
     simp
 
-
 @[simp]
 theorem faceOpenStarContraction_apply (a : unitInterval) (x : faceOpenStar K s) :
     (faceOpenStarContraction K s hs (a, x)).val =
       a.val • s.centroid ℝ id + (1 - a.val) • x.val := rfl
 
-
 theorem contractibleSpace_faceOpenStar : ContractibleSpace (faceOpenStar K s) :=
   (starConvex_faceOpenStar K s hs).contractibleSpace
     ⟨s.centroid ℝ id, geometricFaceBarycenter_mem_faceOpenStar K s hs⟩
-
 
 theorem finiteHomologyType_faceOpenStar (k : Type u) [Field k] :
     DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of (faceOpenStar K s)) := by
   let := contractibleSpace_faceOpenStar K s hs
   exact DifferentialGeometry.Homology.finiteHomologyType_of_contractible k
-
 
 theorem eulerChar_faceOpenStar (k : Type u) [Field k] :
     DifferentialGeometry.Homology.eulerChar k (TopCat.of (faceOpenStar K s)) = 1 := by

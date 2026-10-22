@@ -3,20 +3,13 @@ import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduc
 import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCalibration
 
-/-!
-# Compactness with the original centered radial coordinate
-
-Long opposite anchors yield a product limit. Calibration is imposed on their actual prefixes,
-so AC52 prescribes the original center distance rather than the distance to a strainer anchor.
--/
-
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
@@ -169,4 +162,4 @@ theorem exists_subsequence_original_radial_splittings
   rw [he0] at h
   exact h
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

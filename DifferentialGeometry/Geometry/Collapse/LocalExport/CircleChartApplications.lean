@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 
-/-!
-# Consumer of `CircleChart`: the product structure `η⁻¹ B(0, R) ≅ S¹ × B(0, R)`
-
-For an LC83 circle chart on a three-manifold and `0 < R < 100`, the recorded trivialization and the
-fibre type combine into a diffeomorphism `S¹ × B(0, R) ≅ η⁻¹ B(0, R)` over `B(0, R)` (the row's
-"in particular" clause); applied to the producer `CircleChart.ofLocalModel` this is LC83's product
-statement on a complete Riemannian three-manifold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- LC83 product clause from a circle chart: in dimension three, for `0 < R < 100` there is a
-diffeomorphism `S¹ × B(0, R) ≅ η⁻¹ B(0, R)` commuting with the projections to `B(0, R)`. -/
 theorem CircleChart.exists_circle_product (c : CircleChart I M) (hdim : Module.finrank ℝ E = 3)
     (R : ℝ) (hR : 0 < R) (hRr : R < 100) :
     let f := diskPreimageMap (ball c.center 200) isOpen_ball c.coord

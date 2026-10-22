@@ -3,15 +3,12 @@ import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Spanni
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 
-
-
 noncomputable section
 
 open Set NormedSpace Metric
 open scoped NNReal
 
 namespace DifferentialGeometry.Topology
-
 
 def radialExtension (F : Circle → Circle) (z : ℂ) : ℂ := ‖z‖ • (F (radialDirection z) : ℂ)
 
@@ -40,8 +37,6 @@ theorem radialExtension_comp (F G : Circle → Circle) (z : ℂ) :
   · change ‖z‖ • (F (G (radialDirection z)) : ℂ) =
       ‖radialExtension G z‖ • (F (radialDirection (radialExtension G z)) : ℂ)
     rw [radialExtension_norm, radialDirection_radialExtension G hz]
-
-
 
 theorem radialExtension_lipschitz {F : Circle → Circle} {L : ℝ≥0}
     (hF : LipschitzWith L F) : LipschitzWith (2 * L + 1) (radialExtension F) := by

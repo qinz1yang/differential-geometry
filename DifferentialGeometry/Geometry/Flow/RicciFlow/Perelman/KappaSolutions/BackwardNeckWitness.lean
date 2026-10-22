@@ -1,16 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardJetControl
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn
 open Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -39,7 +38,6 @@ private theorem backwardNeck_normalizedMetric_inner
         (mfderiv SpatialNeckCylinderModel I3 f x w))
     (backwardForwardNeck_metric_eq F.S tau (F.S.scalar (-tau) q) htau hQ s)
   simpa only [rescaledMetric, scaleMetric_inner, parabolicTime, div_eq_mul_inv, mul_comm] using hmetric
-
 
 theorem backwardComparison_strongNeckWitness
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -99,7 +97,6 @@ theorem backwardComparison_strongNeckWitness
     closeness := hclose }
   exact ⟨W, rfl⟩
 
-
 theorem backwardComparison_eventually_strongNeckWitness
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
@@ -135,4 +132,4 @@ theorem backwardComparison_eventually_strongNeckWitness
   exact backwardComparison_strongNeckWitness F epsilon hepsilon hepsilon_one (tau i) (htau i)
     (q i) yStar (f i) hi.1 hi.2.1 hhalf_i (J i) hi.2.2.1 hi.2.2.2 hcontrol_i
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

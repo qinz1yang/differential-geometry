@@ -87,7 +87,6 @@ theorem exists_diffeomorph_eqOn_of_diffeomorphic_balls
     change D₁ (q (D₀.symm (D₀ y))) = c (D₀ y)
     rw [D₀.symm_apply_apply, heq hy, hF, D₁.apply_symm_apply]
 
-
 theorem exists_diffeomorph_eqOn_neighborhood_of_boundary_disk
     (c : PartialDiffeomorph (𝓡 ((m + 1) + 1)) (𝓡 ((m + 1) + 1))
       (EuclideanSpace ℝ (Fin ((m + 1) + 1)))
@@ -127,7 +126,6 @@ theorem exists_diffeomorph_eqOn_neighborhood_of_boundary_disk
     image_mono (image_mono (image_mono (closedBall_subset_ball hR)))
   exact c.exists_diffeomorph_eqOn_of_diffeomorphic_balls m D₀ D₁ hD₀ hD₁ hc φ
     (zero_lt_one.trans hR) (fun x hx => (hRU hx).1) (fun x hx => (hRU hx).2) hK hKφ
-
 
 theorem exists_diffeomorph_eqOn_neighborhood_of_rounded_corner_disk
     {P : Type*} [TopologicalSpace P]

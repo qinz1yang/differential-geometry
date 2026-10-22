@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepRhoPlusRe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J6LocSepP6KT2c
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapAdaptBudgetKer2P6HA
 
-/-!
-# J6 ⇐ SEPFIX recent（无子列：阈值并入 `T₀`；O-CH11-HGAPWIRE，后缀 `_P6HGW`）
-
-hgap 槽收窄 witness 形（`recordsK` 的 static scale = 参考 q-records 的 scale）下，J6
-`(n+1)·max((n+1)/c, Qs_loc) ≤ scale` 由 `hpastJ6_of_recent_P6SF` 付：recent 阈值 `Tr n`
-（`RecentCutoffSupply_C11S` 取 `η_n = 1/(2(n+1))`）并入 `T₀`（`T₀ n ≤ Tno n`），故对给定 `ind`
-的**每个** `n` 成立，不需取子列（R9 的 `ind ∘ φ` 不必用）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,23 +9,20 @@ noncomputable section
 open Set Filter Function
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- recent 阈值：`η_n = 1/(2(n+1))` 处 `RecentCutoffSupply_C11S` 给出的 `T`。 -/
 def recentThr_P6HGW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records) (n : ℕ) : ℝ :=
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records) (n : ℕ) : ℝ :=
   Classical.choose (hrcs (1 / (2 * ((n : ℝ) + 1))) (by positivity))
 
-/-- **J6 ⇐ recent（`_P6HGW`，PROVED）**：序列形，witness 收窄（`hsc`），阈值 `recentThr ≤ T₀`、
-`lateLambdaThr ≤ T₀`、`T₀ ≤ Tno`。 -/
 theorem j6_of_recent_seq_P6HGW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (ind : ℕ → ℕ) {T₀ c σ L R Tn Tno : ℕ → ℝ}
     (hTr : ∀ n, recentThr_P6HGW hrcs n ≤ T₀ n)
@@ -88,4 +76,4 @@ theorem j6_of_recent_seq_P6HGW {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((hT₀Λ n).trans ((le_max_left _ _).trans hi'))) i hi b
   exact key
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

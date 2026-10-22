@@ -8,11 +8,11 @@ open Bundle Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -130,12 +130,9 @@ theorem TerminalLimitMetric.strongNeck_comparison_timeJet_eq
     dsimp [slots]
     rfl
 
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
-
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance strongNeckTimeJetNeckBufferManifoldTop (δ : ℝ) :
     IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
@@ -236,10 +233,9 @@ theorem historical_neck_error_decomposition_bound
     (|Q / q - 1| + 2 * |u - v|) * (3 * Real.sqrt 3))
     (mul_assoc _ _ _).symm (mul_assoc _ _ _).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -268,7 +264,6 @@ private theorem strongNeckBackground_zero_eq_round (δ : ℝ) :
   have hr := Geometry.roundMetric_inner (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
     x.1.1 V.1 W.1
   simpa only [sub_zero, mul_one] using congrArg (fun t => 2 * t + V.2 * W.2) hr
-
 
 private abbrev cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
@@ -331,7 +326,6 @@ theorem TerminalLimitMetric.strongNeck_timeJet_error_bound
   apply hnorm.trans_le
   exact nk.comparison.close r q horder v hv z.1
     ⟨mem_univ _, by have := z.2.1; linarith, z.2.2.trans_le hfit⟩
-
 
 private theorem abs_clip_sub_le {u v : ℝ} (hv : v ∈ Icc (-1 : ℝ) 0) :
     |max (-1) (min u 0) - v| ≤ |u - v| := by
@@ -495,4 +489,4 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
   intro r q hr
   exact hn ⟨q, by omega⟩ r hr
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

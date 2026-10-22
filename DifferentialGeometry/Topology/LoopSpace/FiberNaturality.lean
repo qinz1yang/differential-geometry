@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.FiberInclusion
 import DifferentialGeometry.Topology.LoopSpace.BasedAdjunctionNaturality
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,8 +9,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {N P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q]
-
-
 
 theorem basedCircleInclusionHom_natural [DecidableEq N] [Nonempty N]
     (f : C(P, Q)) (p : P)
@@ -24,8 +20,6 @@ theorem basedCircleInclusionHom_natural [DecidableEq N] [Nonempty N]
         (FreeLoop.constants (f p)) rfl (basedCircleInclusionHom p a) := by
   induction a using Quotient.inductionOn with
   | h Γ => rfl
-
-
 
 theorem piThreeFreeLoopPiTwoMulEquiv_natural (f : C(P, Q)) (p : P)
     [Subsingleton (HomotopyGroup (Fin 2) P p)]

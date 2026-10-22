@@ -3,50 +3,27 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Connect
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFixedFold
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
 
-/-!
-# Chapter-14 assembly, L2 COMPARE A6-c, part 4: the closed separating comparison
-
-Lane ASM-L2d. **A6** (`compare_closedSeparating`, the frozen FC42 stub
-`dry_L2_compare_closedSeparating`): for the cut of a connected carrier `W` without boundary tori along
-a separating sphere seam whose two capped components are closed, the fixed connected sum of the
-closed models (B0) of the two components is diffeomorphic to `W`.
-
-Route (no Smale isotopy, no Thurston recognition, the fixed antipodal attachment):
-* the left chart is the shell chart of the cut sphere `0`, the right chart the reflected shell chart
-  of the cut sphere `1` (`exists_orientedComponentBallChart`); each is an oriented ball chart of its
-  closed model or of the opposite model;
-* the fold factor maps (`foldFactor`) satisfy the seven hypotheses of `connectedSumFoldDiffeomorph`
-  (`foldFactor_cross`, `foldFactor_injective`, `foldFactor_cover`, `isLocalDiffeomorph_foldFactor`,
-  and the collar `connectedSumFoldCollar_isLocalDiffeomorph` with `foldCollarChart`);
-* signs `(+,+)`: `connectedSumFixedFoldDiffeomorph`; `(−,−)`: the fold diffeomorphism of the opposite
-  models, the chart change `nonempty_orientedDiffeomorph_smoothConnectedSum_of_charts` and the
-  reflection `nonempty_diffeomorph_reflect`; mixed signs contradict the positivity of the factor
-  maps (`false_of_connectedSumFold_mixed`);
-* the order of the components: `connectedSumCommDiffeomorph`; the target: B0 of `W`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier] {S : SphereSeam W}
   {E : BoundaryTori W 0} (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
-  (hQ : ∀ i, (GC.Topology.componentCarrier X.Q DQ i).model.boundary
-    (GC.Topology.componentCarrier X.Q DQ i).Carrier = ∅)
+  (hQ : ∀ i, (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
+    (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier = ∅)
 
 include h2 in
-/-- **The closed comparison, components in the order of the cut spheres.** -/
 theorem nonempty_diffeomorph_connectedSum_spherePieces :
     Nonempty ((connectedSum (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm 0)))
         (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm 1)))).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
@@ -68,7 +45,7 @@ theorem nonempty_diffeomorph_connectedSum_spherePieces :
     with ⟨cL, hcL⟩ | ⟨cL, hcL⟩ <;>
   rcases X.exists_orientedComponentBallChart DQ hQ 1 (LinearIsometryEquiv.neg ℝ) (Or.inr rfl)
     with ⟨cR, hcR⟩ | ⟨cR, hcR⟩
-  · -- signs (+, +)
+  ·
     have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
     have hsR := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha1 hcR
     have hsC := connectedSumFoldCollar_isLocalDiffeomorph _ _ X.targetModel cL cR boundaryAttachment
@@ -80,7 +57,7 @@ theorem nonempty_diffeomorph_connectedSum_spherePieces :
       (fun _ _ => foldFactor_cross (X := X) (hQ := hQ) h2 ha ha0 ha1 hcL hcR) (X.foldFactor_injective (hQ := hQ) h2 ha ha0 hcL)
       (X.foldFactor_injective (hQ := hQ) h2 ha ha1 hcR) (X.foldFactor_cover (hQ := hQ) ha ha0 ha1 hcL hcR)
       hsL hsR hsC).symm⟩
-  · -- signs (+, −): impossible
+  ·
     exfalso
     have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
     have hsR := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha1 hcR
@@ -99,7 +76,7 @@ theorem nonempty_diffeomorph_connectedSum_spherePieces :
         ((hsR y).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
         ((componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm 1))).orientation.orientation
           y.val)).trans (congrArg Neg.neg (hy (hsR y))))
-  · -- signs (−, +): impossible
+  ·
     exfalso
     have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
     have hsR := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha1 hcR
@@ -121,7 +98,7 @@ theorem nonempty_diffeomorph_connectedSum_spherePieces :
           x.val)).trans (congrArg Neg.neg (hx (hsL x)))) y
       ((hy (hsR y)).trans (neg_neg (X.targetModel.orientation.orientation
         (X.foldFactor DQ hQ cR.toBallChart a (cR.toBallChart.interiorToPunctured y)))).symm)
-  · -- signs (−, −): the opposite models, a chart change and the reflection
+  ·
     have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
     have hsR := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha1 hcR
     have hsC := connectedSumFoldCollar_isLocalDiffeomorph _ _ X.targetModel cL cR boundaryAttachment
@@ -155,19 +132,15 @@ theorem fin_cases_of_count_two {k : Fin DQ.count} :
 
 end SphereCutCapped
 
-/-- **A6 (closed half of COMPARE; FC42 dry stub `dry_L2_compare_closedSeparating`, verbatim).**
-For a connected carrier `W` without boundary tori cut along a separating sphere seam whose two
-capped components are closed, the fixed connected sum of the closed models (B0) of the two
-components is diffeomorphic to `W`. -/
 theorem compare_closedSeparating (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     {S : SphereSeam W} {E : BoundaryTori W 0}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
-    (hQ : ∀ i, (GC.Topology.componentCarrier X.Q DQ i).model.boundary
-      (GC.Topology.componentCarrier X.Q DQ i).Carrier = ∅) :
+    (hQ : ∀ i, (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
+      (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier = ∅) :
     Nonempty ((connectedSum
-        (@boundaryEmptyClosedModel (GC.Topology.componentCarrier X.Q DQ (Fin.cast h2.symm 0))
+        (@boundaryEmptyClosedModel (DifferentialGeometry.Topology.componentCarrier X.Q DQ (Fin.cast h2.symm 0))
           (hQ _) (DQ.connected _))
-        (@boundaryEmptyClosedModel (GC.Topology.componentCarrier X.Q DQ (Fin.cast h2.symm 1))
+        (@boundaryEmptyClosedModel (DifferentialGeometry.Topology.componentCarrier X.Q DQ (Fin.cast h2.symm 1))
           (hQ _) (DQ.connected _))).Carrier ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) := by
   have key : ∀ p q : Fin DQ.count, X.spherePiece DQ (Fin.cast X.h2.symm 0) = p →
       X.spherePiece DQ (Fin.cast X.h2.symm 1) = q →
@@ -193,4 +166,4 @@ theorem compare_closedSeparating (W : CompactCarrier.{u}) [ConnectedSpace W.Carr
     obtain ⟨F⟩ := key _ _ h0 h1
     exact ⟨((connectedSumCommDiffeomorph _ _).trans F).trans bW⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

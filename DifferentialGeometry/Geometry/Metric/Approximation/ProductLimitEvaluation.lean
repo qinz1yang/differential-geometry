@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w z
 
@@ -33,4 +33,4 @@ theorem KleinerLottApprox.productLimitApprox_apply
     (φ.productLimitApprox g hη hηK hδ hK).toFun x =
       WithLp.toLp 2 ((φ.toFun x.val).fst, g.toFun ⟨(φ.toFun x.val).snd, hx⟩) := rfl
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

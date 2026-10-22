@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroFaceExplicitJN74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
 
-/-!
-# Draft 74, the zero-face sign data at an endpoint (chain level)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G21 (suffix `_JN74`). At an endpoint `c₀` of `C₂` whose disk
-lies in the zero face `∂Z_k` (case 1 of `edge_disk_in_face_EFE`), with
-`b = b_k = zspBaseFun_ZSP35 P k`
-(`u_k/v_k − 2/5`, EXPLICIT): an open `N ∋ ι c₀` of the block space on which `b` is smooth,
-`M₂ = {b(π₂E) ≥ 0}`, `C₂ ∩ ι⁻¹N = {b ∘ ι ≥ 0}`, and `d(b ∘ ι)(c₀) ≠ 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -49,8 +39,6 @@ namespace Gaf02ChainE
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- **A nonzero ambient differential of `F = hh ∘ π₂E` gives a nonzero descended differential**
-(`dF = d(hh ∘ ι) ∘ dπ₂E`). -/
 theorem descended_mfderiv_ne_zero_JN74 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain)
     {N : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
@@ -77,7 +65,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The zero-face sign data at an endpoint** (chain level, explicit `b = b_k`). -/
 theorem edge_zero_endpoint_data_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

@@ -57,8 +57,6 @@ private theorem exists_lp_graphDiffusionCoefficient_h2_bound
       _ = _ := by simp
   exact ht.trans (by nlinarith [mul_nonneg hC (norm_nonneg (u t))])
 
-
-
 private theorem memLp_linear_shift
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -101,7 +99,6 @@ private theorem graph_slope_h2_inclusion
     (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
     (by norm_num : (1 : ℝ) ≤ 2)]
   exact congrArg (tensorHsCongr g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)) hc.symm
-
 
 private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
     {ι X Y : Type*} [Fintype ι]
@@ -179,7 +176,6 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
   exact hn.trans (by
     nlinarith only [mul_nonneg hA (Real.sqrt_nonneg T),
       mul_nonneg hB (norm_nonneg u)])
-
 
 theorem exists_graphDiffusionCoefficient_h1_on_closedBall_with_timeL2_h2_bound
     {ι : Type*} [Fintype ι]

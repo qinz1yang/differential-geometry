@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -43,4 +43,4 @@ omit [Fintype Idx] [DecidableEq Idx] in
     {p : ℕ} (c : ℕ) (A : (Fin (p + 1) → Idx) → Real) :
     iterDU DU (c + 1) A = DU (iterDU DU c A) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

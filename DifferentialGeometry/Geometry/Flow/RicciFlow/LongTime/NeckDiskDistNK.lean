@@ -3,39 +3,21 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
-/-!
-# Route W, IMS06′ 的路径长度下界（S-W-NECK G3，后缀 `_NK`，第 2 部分：Morrey 盘的内蕴距离）
-
-树里没有 branched Morrey 盘的内蕴距离（`q^*g` 在 branch point 退化，不是 Riemannian 度量），
-所以这里显式定义（不加新结构、新 Prop）：
-
-* `diskSegLength_NK g q p p'`：直线段 `p → p'` 经 `q` 的像的 `g`-长度（`riemannianCurveELength`）；
-* `diskEDist_NK g q z w`：开单位圆盘里直线段链的 `q^*g`-长度的下确界（多边形内蕴距离；
-  三角不等式只是链的拼接）。
-
-**主定理 `ofReal_le_diskEDist_NK`**：`Z` 在开集 `N` 上光滑、band `{p ∈ N | |Z p| < 20}` 上
-`|dZ|² ≤ 4 g` 且其闭包 `⊆ N`；若 `q(z₀)` 在 band 内而 `q(w)` 不在，则
-`d_q(z₀, w) ≥ (20 - |Z (q z₀)|)/2`，`Z (q z₀) = 0`（中间球面）时 `≥ 10`
-（`ofReal_ten_le_diskEDist_NK`）。证明：链上归纳，每条线段用 `stay_or_exit_NK`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 直线段 `p → p'`（开圆盘内）经 `q` 的像的 `g`-长度，即 `q^*g` 沿线段的长度。 -/
 def diskSegLength_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M))
     (p p' : ℂ) : ℝ≥0∞ :=
   riemannianCurveELength g (diskExtension q ∘ fun t : ℝ => p + t • (p' - p)) 0 1
 
-/-- `q^*g` 在开单位圆盘上的（多边形）内蕴距离：直线段链的 `q^*g`-长度的下确界。 -/
 def diskEDist_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M))
     (z w : ℂ) : ℝ≥0∞ :=
   ⨅ (n : ℕ) (c : ℕ → ℂ) (_ : c 0 = z ∧ c n = w ∧ ∀ i ≤ n, c i ∈ Metric.ball (0 : ℂ) 1),
@@ -57,8 +39,6 @@ theorem diskSegCurve_contMDiffOn_NK {q : C(closedDisk, M)} (hq : DiskSmoothInter
   exact h
 
 omit [FiniteDimensional ℝ E] in
-/-- **链的 first-exit 下界**：开圆盘里的线段链 `c 0, …, c n`，起点的像在 band `B` 内、终点的像
-不在 `B` 内，则 `20 - |Z (q (c 0))| ≤ 2 ×`（链的 `q^*g`-长度）。 -/
 theorem chain_exit_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -143,8 +123,6 @@ theorem ofReal_half_le_NK {x : ℝ} {S : ℝ≥0∞} (h : ENNReal.ofReal x ≤ 2
   exact ENNReal.div_le_of_le_mul (by rwa [mul_comm] at h)
 
 omit [FiniteDimensional ℝ E] in
-/-- **G3 主定理（内蕴距离的 band 下界）**：`q(z₀)` 在 band `B` 内而 `q(w) ∉ B`，则
-`q^*g` 的内蕴距离 `d_q(z₀, w) ≥ (20 - |Z (q z₀)|)/2`；`Z (q z₀) = 0`（中间球面）时 `≥ 10`。 -/
 theorem ofReal_le_diskEDist_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -178,7 +156,6 @@ theorem ofReal_ten_le_diskEDist_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   rwa [e] at h
 
 omit [FiniteDimensional ℝ E] in
-/-- 对偶形式：`d_q(z₀, w) < 10`（中间球面的点 `z₀`）⇒ `q(w)` 仍在 band 内。 -/
 theorem mem_band_of_diskEDist_lt_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q) {Nset : Set M}
     (hN : IsOpen Nset) {Z : M → ℝ} (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -192,8 +169,6 @@ theorem mem_band_of_diskEDist_lt_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   exact absurd (ofReal_ten_le_diskEDist_NK g hq hN hZ hcl hdz h0 hz hw') (not_le.mpr hlt)
 
 omit [FiniteDimensional ℝ E] in
-/-- consumer：中间球面上的点 `z₀` 的 `8`-闭内蕴球整个落在 band 的原像里（`8 < 10`），
-IMS05′ 用它得到球上 `R ≥ 1/2`。 -/
 theorem band_of_closedBall_eight_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q) {Nset : Set M}
     (hN : IsOpen Nset) {Z : M → ℝ} (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -206,4 +181,4 @@ theorem band_of_closedBall_eight_NK (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   mem_band_of_diskEDist_lt_NK g hq hN hZ hcl hdz h0 hz
     (hle.trans_lt (ENNReal.ofReal_lt_ofReal_iff (by norm_num) |>.mpr (by norm_num)))
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

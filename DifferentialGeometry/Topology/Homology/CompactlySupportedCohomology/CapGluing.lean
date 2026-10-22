@@ -111,7 +111,6 @@ private theorem compact_homology_family_coherent_of_map
         (hX _ _ hmap)
     _ = integralRelativeHomologyMap n f hK (cY K) := (hc K).symm
 
-
 variable {X : Type} [TopologicalSpace X] [T2Space X]
 
 private def compactMayerVietorisDifference (n : ℕ) (U V : Set X)

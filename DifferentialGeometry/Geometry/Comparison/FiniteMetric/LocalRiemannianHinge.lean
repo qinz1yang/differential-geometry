@@ -5,12 +5,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.HingeInnerLimit
 import DifferentialGeometry.Geometry.Comparison.ModelAngle
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
 
-/-!
-Local finite hinge comparison retains the original curvature ball and both exponential arms.
-A fixed compact buffer controls the same smooth sequence, actual minimizing directions converge
-at strict radial prefixes, and continuity restores the original endpoint lengths.
--/
-
 set_option autoImplicit false
 
 noncomputable section

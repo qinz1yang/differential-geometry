@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -72,4 +72,4 @@ theorem poleEndpointRescaledFlowSeq_volume_zero
   rw [poleEndpointRescaledFlowSeq_metric_zero]
   exact volume_scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) (F.S.base.metric (-tau i))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

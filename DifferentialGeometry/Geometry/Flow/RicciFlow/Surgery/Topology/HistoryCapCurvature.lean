@@ -6,7 +6,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -71,4 +71,4 @@ theorem RetainedCoreHistory.exists_backwardSurvivorFootprint_curvature_bound
       change first.val+1 ≤ i.val+1
       exact Nat.succ_le_succ hle))) htime
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,27 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RecentProtecti
 
 set_option autoImplicit false
 
-/-!
-# CH12-S56 / G2b: the closed step of the first-failure induction in flow (`riemannNorm`) form
-
-A set `Y` of the stage before an event whose physical Riemann norm is `≤ K / r²` on an open
-neighbourhood for all times in `[a', τ)` is terminal regular, has terminal scalar `≤ 9K/r²`, and,
-if one point of `Y` has eventually nonpositive scalar, survives the event
-(`survivor_chart_of_rm_bound_S56`).  This is the "closed" hypothesis `hclosed` of
-`first_failure_bootstrap_S56` at an event time.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Uniform Riemann bound on a neighbourhood up to the event time makes the point terminal regular. -/
 theorem mem_terminalRegularRegion_of_bound_S56 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {x : P.Carrier} {V : Set P.Carrier} (hV : IsOpen V) (hxV : x ∈ V)
     {a' : ℝ} (ha' : a' ∈ Ico a s) {B : ℝ}
@@ -32,14 +21,12 @@ theorem mem_terminalRegularRegion_of_bound_S56 {P : OrientedThreeStage.{u}} {a s
   ⟨V, hV, hxV, a', ha', max B 0, le_max_right _ _,
     fun y hy t ht => (hB y hy t ht).trans (le_max_left _ _)⟩
 
-/-- Flow scalar bound from the flow Riemann norm (dimension three). -/
 theorem flow_scalar_le_of_riemannNorm_S56 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (t : ℝ) (y : P.Carrier) {K r : ℝ}
     (h : G.riemannNorm t y ≤ K / r ^ 2) :
     metricScalarAt (G.flow.base.metric t) y ≤ (9 * K) / r ^ 2 :=
   scalar_le_nine_rm_bound_CX2 P (G.flow.base.metric t) y h
 
-/-- Preconnectedness transfers from `Y ⊆ P.Carrier` to the preimage in the terminal regular open. -/
 theorem isPreconnected_preimage_terminalRegularOpen_S56 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {Y : Set P.Carrier} (hY : IsPreconnected Y)
     (hsub : Y ⊆ G.terminalRegularRegion) :
@@ -56,7 +43,6 @@ theorem isPreconnected_preimage_terminalRegularOpen_S56 {P : OrientedThreeStage.
   rw [← hind.isPreconnected_image, himg]
   exact hY
 
-/-- Closed step at an event time, Riemann-norm form. -/
 theorem survivor_chart_of_rm_bound_S56
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
@@ -93,4 +79,4 @@ theorem survivor_chart_of_rm_bound_S56
     (x := ⟨x, hreg hx⟩) hx hflowx
   exact ⟨E, fun y hy => ⟨hreg hy, hUE hy⟩, hcross, hmetric⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

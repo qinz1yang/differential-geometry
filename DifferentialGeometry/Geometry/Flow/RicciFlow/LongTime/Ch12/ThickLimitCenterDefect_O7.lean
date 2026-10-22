@@ -2,22 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitVolu
 import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
-/-!
-# CH12-O7 / C1, group C (static part): the Ricci defect is continuous at an Einstein metric
-
-`defect_le_of_close_einstein_O7`: if `Ric_ref = -½ ref` at `q` and `h` is `ε`-close to `ref` in
-`C²` at `q` (reference `ref`, `ε ≤ ½`), then the defect `sup |2 Ric_h + h|` over `h`-unit vectors is
-at most `2882 ε`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.CheegerGromovCompactness
 open Set Filter
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
@@ -79,4 +71,4 @@ theorem defect_le_of_close_einstein_O7 (h ref : SmoothRiemannianMetric ThreeMode
     _ ≤ (1441 * ε) * 2 := mul_le_mul_of_nonneg_left hsq (by positivity)
     _ = 2882 * ε := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

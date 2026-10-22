@@ -3,14 +3,13 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Scaling
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.MeasureTheory
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -28,7 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 def intrinsicReducedVolume {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) (tau : ℝ) : ENNReal :=
   ∫⁻ x, ENNReal.ofReal (Real.exp
@@ -37,17 +35,14 @@ def intrinsicReducedVolume {D : RealTimeInterval}
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))
     ∂riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau))
 
-
 def normalizedShrinkerMass (g : SmoothRiemannianMetric I M) (f : M → ℝ) : ENNReal :=
   ∫⁻ x, ENNReal.ofReal (Real.exp
     (-f x - ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))
     ∂riemannianVolumeMeasure (I := I) (M := M) g
 
-
 def IsHamiltonNormalizedPotential (g : SmoothRiemannianMetric I M) (f : M → ℝ) : Prop :=
   ∀ x : M, metricScalarAt g x +
     g.inner x (gradientFun g f x) (gradientFun g f x) = f x
-
 
 theorem normalizedShrinkerMass_add_const
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (c : ℝ) :
@@ -140,4 +135,4 @@ theorem exists_gradientRicciSoliton_isHamiltonNormalizedPotential
   refine ⟨f', hsol', fun x => ?_⟩
   simpa only [one_mul, Connection.gradient_eq_gradFun] using hham x
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 
-/-!
-# Scale invariance of the static collapse predicates
-
-For a metric `g` and `c > 0`, the rescaled metric `c g` has distances `√c d_g`
-(`riemannianBallOf_scaleMetric`), volume `(√c)^n vol_g` (`volume_scale_apply`), curvature scale
-`√c R_p` (`curvatureRadius_scaleMetric`, A1 T4) and derivative norms `|∇^k Rm|_g / (c (√c)^k)`
-(`curvatureDerivativeNorm_scaleMetric_div`, A4 T2). Consequently, in dimension three:
-
-* T3 `ballVolume_scaleMetric`: `vol_{c g} B_{c g}(p, √c r) = (√c)^3 vol_g B_g(p, r)`;
-* T3 `volumeCollapsedAtCurvatureScale_scaleMetric_iff`: the collapsing predicate at the curvature
-  scale is scale invariant;
-* T3 `curvatureDerivativesControlled_scaleMetric_iff`: the derivative-control predicate is scale
-  invariant (each radius `r` of `c g` is `√c t` for a radius `t` of `g`).
-
-Not scale invariant, hence excluded: `NearlyCuspidalBoundary` (it compares with a fixed hyperbolic
-cusp metric and a fixed `δ`) and `boundaryVolumeCollapsed` (its buffer `boundaryBufferDistance = 10`
-is a fixed distance, which becomes `10 / √c` for `g`), both in `Geometry/Collapse/CuspBoundary.lean`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -36,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [CompleteSpace E] in
-/-- Volume of rescaled balls in any dimension. -/
 theorem ballVolume_scaleMetric_finrank (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (p : M) (r : ℝ) :
     ballVolume (scaleMetric c hc g) p (Real.sqrt c * r) =
@@ -45,18 +25,13 @@ theorem ballVolume_scaleMetric_finrank (c : ℝ) (hc : 0 < c) (g : SmoothRiemann
   rw [riemannianBallOf_scaleMetric, Integral.Measure.volume_scale_apply]
 
 omit [CompleteSpace E] in
-/-- **T3.** Volume of rescaled balls in dimension three. -/
 theorem ballVolume_scaleMetric (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
     ballVolume (scaleMetric c hc g) p (Real.sqrt c * r) =
       ENNReal.ofReal (Real.sqrt c) ^ 3 * ballVolume g p r := by
   rw [ballVolume_scaleMetric_finrank, hdim]
 
-
-/-! ### Scaling conversions for one radius -/
-
 omit [SigmaCompactSpace M] in
-/-- `√c t` is below the curvature scale of `c g` iff `t` is below that of `g`. -/
 theorem ofReal_mul_lt_curvatureRadius_scaleMetric_iff (c : ℝ) (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {p : M} {t : ℝ} :
     ENNReal.ofReal (Real.sqrt c * t) < curvatureRadius (scaleMetric c hc g) p ↔
@@ -66,7 +41,6 @@ theorem ofReal_mul_lt_curvatureRadius_scaleMetric_iff (c : ℝ) (hc : 0 < c)
     ENNReal.ofReal_ne_top
 
 omit [SigmaCompactSpace M] in
-/-- The curvature scale of `c g` is `√c t` iff that of `g` is `t`. -/
 theorem curvatureRadius_scaleMetric_eq_ofReal_mul_iff (c : ℝ) (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {p : M} {t : ℝ} :
     curvatureRadius (scaleMetric c hc g) p = ENNReal.ofReal (Real.sqrt c * t) ↔
@@ -83,7 +57,6 @@ private theorem ofReal_mul_sqrt_mul_pow_three (c : ℝ) (hc : 0 < c) (w t : ℝ)
   ring
 
 omit [CompleteSpace E] in
-/-- The upper volume bound `w r³` transforms with the radius. -/
 theorem ballVolume_scaleMetric_le_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {p : M} {w t : ℝ} :
     ballVolume (scaleMetric c hc g) p (Real.sqrt c * t) ≤
@@ -95,7 +68,6 @@ theorem ballVolume_scaleMetric_le_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
 
 omit [CompleteSpace E] in
-/-- The lower volume bound `w r³` transforms with the radius. -/
 theorem le_ballVolume_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {p : M} {w t : ℝ} :
     ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) ≤
@@ -107,7 +79,6 @@ theorem le_ballVolume_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
 
 omit [SigmaCompactSpace M] in
-/-- The derivative bound `B r^{-(k+2)}` transforms with the radius. -/
 theorem curvatureDerivativeNorm_scaleMetric_le_iff (c : ℝ) (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {k : ℕ} {x : M} {B t : ℝ} :
     curvatureDerivativeNorm (scaleMetric c hc g) k x ≤ B * ((Real.sqrt c * t) ^ (k + 2))⁻¹ ↔
@@ -119,7 +90,6 @@ theorem curvatureDerivativeNorm_scaleMetric_le_iff (c : ℝ) (hc : 0 < c)
   rw [curvatureDerivativeNorm_scaleMetric_div, hrhs]
   exact div_le_div_iff_of_pos_right hpos
 
-/-- Reparametrising positive radii by a positive factor. -/
 private theorem forall_pos_iff_of_mul {s : ℝ} (hs : 0 < s) {P Q : ℝ → Prop}
     (h : ∀ t : ℝ, 0 < t → (P (s * t) ↔ Q t)) :
     (∀ r : ℝ, 0 < r → P r) ↔ ∀ t : ℝ, 0 < t → Q t := by
@@ -132,9 +102,6 @@ private theorem forall_pos_iff_of_mul {s : ℝ} (hs : 0 < s) {P Q : ℝ → Prop
     rw [← hr']
     exact (h (r / s) ht).mpr (hQ (r / s) ht)
 
-/-! ### T3: scale invariance of the static predicates -/
-
-/-- **T3.** Collapsing at the curvature scale is scale invariant. -/
 theorem volumeCollapsedAtCurvatureScale_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ)
     (hc : 0 < c) {g : SmoothRiemannianMetric I M} {w : ℝ} {p : M} :
     volumeCollapsedAtCurvatureScale (scaleMetric c hc g) w p ↔
@@ -143,7 +110,6 @@ theorem volumeCollapsedAtCurvatureScale_scaleMetric_iff (hdim : Module.finrank �
   refine forall_pos_iff_of_mul (Real.sqrt_pos.mpr hc) fun t _ => ?_
   rw [curvatureRadius_scaleMetric_eq_ofReal_mul_iff, ballVolume_scaleMetric_le_iff hdim]
 
-/-- **T3.** Derivative control at the curvature scale is scale invariant. -/
 theorem curvatureDerivativesControlled_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ)
     (hc : 0 < c) {g : SmoothRiemannianMetric I M} {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ} :
     curvatureDerivativesControlled (scaleMetric c hc g) K A w₀ ↔

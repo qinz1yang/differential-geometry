@@ -25,7 +25,6 @@ def realizationChainMap (X : _root_.SSet.{u}) (R : ModuleCat.{u} k) :
         (_root_.SSet.toTop.obj X) :=
   _root_.SSet.chainComplexMap (sSetTopAdj.unit.app X) R
 
-
 theorem realizationChainMap_naturality {X Y : _root_.SSet.{u}} (f : X ⟶ Y)
     (R : ModuleCat.{u} k) :
     _root_.SSet.chainComplexMap f R ≫ realizationChainMap Y R =
@@ -47,7 +46,6 @@ theorem ι_realizationChainMap_f (X : _root_.SSet.{u}) (R : ModuleCat.{u} k)
         ((sSetTopAdj.unit.app X).app _ x) :=
   _root_.SSet.ι_chainComplexMap_f _ _ _ R x
 
-
 theorem homologyMap_homology₀ε {X Y : _root_.SSet.{u}} (f : X ⟶ Y) (R : ModuleCat.{u} k) :
     _root_.SSet.homologyMap f R 0 ≫ Y.homology₀ε R = X.homology₀ε R := by
   apply (cancel_epi ((X.chainComplex R).homologyπ 0)).mp
@@ -65,7 +63,6 @@ theorem homologyMap_homology₀ε {X Y : _root_.SSet.{u}} (f : X ⟶ Y) (R : Mod
     _root_.SSet.liftCycles_ιChainComplex_homologyπ_homology₀ε]
   rw [← Category.assoc, hX]
   simp
-
 
 theorem isConnected_stdSimplex (n : ℕ) : (Δ[n] : _root_.SSet.{u}).IsConnected := by
   let ed := _root_.SSet.Augmented.StandardSimplex.extraDegeneracy.{u} ⦋n⦌

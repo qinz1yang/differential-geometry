@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverseBG4
 import DifferentialGeometry.Topology.Ehresmann.ArcPointDatumBG4
 
-/-!
-# BCF02 G4, group G4a: the slim base near a point of an arc of `K₃` (lane S-BCF02-G4)
-
-For an arc `γ = Kc.arc j` of the compact slim choice and a parameter `t₀ ∈ [0, 1]`, the point
-`y₀ = γ t₀` of the slim base `B₃`, in ONE smooth product chart of `f₃` at `y₀` (`WF.slim_chart`):
-
-* the classification of the points of `B₃` near `y₀` (`arc_point_classification_BG4` applied to the
-  chart parameter): `y₀` itself, arc points on the sides `t < t₀`, `t₀ < t` with the sign of a
-  functional `ℓ`, or off-arc points beyond an end of the arc; arc points of the neighbourhood have
-  parameter near `t₀`; at an end the arc is not interior in `B₃`;
-* the regularity of `κ ℓ(f₃ - y₀)` at every point `p ∈ X₃` over `y₀` (`d ≠ 0`: the chart sends the
-  `ℝ`-direction of `ℝ × F` onto the base curve, `mfderiv_ne_zero_of_comp_fst_BG4`).
-
-Also `exists_slim_good_nbhd_BG4`: `B₃` has an open neighbourhood `G` in `H` with
-`f₃(W) ∩ G ⊆ B₃` (the complement of the compact `f₃(W ∖ X₃)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,8 +34,6 @@ variable {EM HM M EF HF F : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
   [TopologicalSpace F] [ChartedSpace HF F] {k : ℕ}
 
-/-- **Rank argument, base to total**: if `G ∘ φ = h ∘ pr₁` with `φ : ℝᵏ × F → M` differentiable
-at `x₀` and `h` has non-zero derivative at `x₀.1`, then `G` has non-zero differential at `φ x₀`. -/
 theorem mfderiv_ne_zero_of_comp_fst_BG4 {φ : EuclideanSpace ℝ (Fin k) × F → M} {G : M → ℝ}
     {h : EuclideanSpace ℝ (Fin k) → ℝ} {x₀ : EuclideanSpace ℝ (Fin k) × F}
     (hφ : MDifferentiableAt ((𝓡 k).prod IF) IM φ x₀)
@@ -100,8 +81,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A good neighbourhood of the slim base**: `B₃ ⊆ G` open with `f₃ q ∈ G → f₃ q ∈ B₃`
-(`f₃(W ∖ X₃)` is compact, hence closed, and misses `B₃` because `X₃ = f₃⁻¹ B₃`). -/
 theorem exists_slim_good_nbhd_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} :
     ∃ G : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)), IsOpen G ∧
       Bs.base 2 ⊆ G ∧ ∀ q : W.Carrier, C.toChain.stageMap 2 q ∈ G →
@@ -123,9 +102,6 @@ theorem exists_slim_good_nbhd_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} :
       exact hq ⟨q, hqn, rfl⟩
     exact Bs.image_eq 2 ▸ mem_image_of_mem _ hqX
 
-/-- **Regularity of a base functional along a product chart**: if `φ` is a differentiable chart
-with `f₃ ∘ φ = σ ∘ pr₁` and `σ ∘ e` has a derivative `w` along a line `e` with `ℓ w ≠ 0`, then
-`q ↦ κ' ℓ(f₃ q - σ 0)` has non-zero differential at `φ x₀` for `x₀.1 = 0`. -/
 theorem slim_chart_regular_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
     [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F]
     [ChartedSpace HF F]
@@ -170,7 +146,6 @@ theorem slim_chart_regular_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
       change κ' * ℓ (C.toChain.stageMap 2 (φ x) - σ 0) = κ' * ℓ (σ x.1 - σ 0)
       rw [h]) hhd hh0
 
-/-- **The slim base near an arc point, in ONE smooth product chart** (see the module docstring). -/
 theorem slim_point_datum_of_chart_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
     [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F]
     [ChartedSpace HF F] {Bs : BoundaryGaf02BasesV2 C.toChain}
@@ -231,7 +206,6 @@ theorem slim_point_datum_of_chart_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
   rw [show φ x₀ = p from hx₀, h0] at this
   exact this
 
-/-- **The slim base near an arc point** (`WF.slim_chart`: the `S²` and `T²` branches). -/
 theorem slim_point_datum_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (j : Fin Kc.arcCount) {t₀ : ℝ} (ht₀ : t₀ ∈ Icc (0 : ℝ) 1) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :

@@ -3,49 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarM
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# The `T² × I` block is Euclidean
-
-Chapter 6, packet K16, first tier: the open good block `T² × I` carries a complete `.euclidean`
-geometry on its interior.
-
-`TorusTimesLine` is `E³` modulo the lattice `ℤ e₀ ⊕ ℤ e₁` (`Thurston/Descent.lean`). The map
-`flatWrap x = (ρ(x₂) e^{2πi x₀}, e^{2πi x₁}) : E³ → ℂ × S¹`, with the increasing bijection
-`flatRadius = ρ : ℝ → (1/2, 3)`, `ρ(t) = (1/2 + 3eᵗ)/(1 + eᵗ)`, inverse
-`flatHeight r = log ((r - 1/2)/(3 - r))`, is lattice invariant (`flatWrap_smul`). On the strip
-`|2π(x₀ - a₀)|, |2π(x₁ - a₁)| < π` it is a chart whose inverse uses the branch
-`liftAngle a w = a + arg (e^{-2πia} w)/(2π)` (`flatChart`). Composing with local inverses of the
-quotient map shows that the descended map `flatQuotient` is a local diffeomorphism; it is injective
-with image the open annulus `1/2 < ‖z‖ < 3` times the circle (`range_flatQuotient`), so
-`flatDiffeo : TorusTimesLine ≃ₘ flatImage`.
-
-The interior of the K06b carrier `annulusCircleCarrier = {1/2 ≤ ‖z‖ ≤ 3} × S¹` is the set where
-`planarFunction 2 < 0` (`isInteriorPoint_productSet_two_iff`), which is `flatImage` up to the
-universe lift (`annulusInteriorEquiv`). Pulling back `torusTimesLineGeometry` along
-`annulusCircleInteriorDiffeo` gives `annulusCircleBlock_interiorGeometry`, of model `.euclidean`
-(`annulusCircleBlock_interiorGeometry_model`); completeness is transported by
-`GeometricStructure.pullback`.
-
-For an arbitrary `T2Interval` block, two planar bases with the same embedded image are
-diffeomorphic (`PlanarBase.diffeomorph`, from `diffeomorphOfRangeEq`), so product-fibred pieces
-over them are diffeomorphic (`ProductFibredPiece.pieceDiffeomorph`). A diffeomorphism of pieces
-preserves interior points and restricts to their interiors (`pieceInteriorCongr`); composing with
-the model gives `T2Interval.interiorGeometry`, again `.euclidean`
-(`T2Interval.interiorGeometry_model`).
--/
-
 set_option autoImplicit false
 
 universe u v
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -573,4 +542,4 @@ theorem T2Interval.interiorGeometry_model {W : CompactCarrier.{u}} (B : T2Interv
     B.interiorGeometry.model = ThurstonModel.euclidean :=
   rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

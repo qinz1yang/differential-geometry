@@ -1,30 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate6bJN74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimM2DomainZSP35
 
-/-!
-# Draft 74, the zero faces over `D₃` are removed (`hKR`) at `D_R`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G24 (suffix `_JN74`). A point of the boundary of a zero domain
-whose `f₃`-image lies in `D₃` is in the relative interior of the slim set inside `M₁`:
-
-* `zeroFrontier_slim_relInt_JN74` (chain level): `∂Z_k ∩ f₃⁻¹(D₃) ⊆ relInt_{M₁}(f₃⁻¹ D₃)` from
-  ZSP05's collar clause `slimPiece ∩ ∂M₁ ⊆ relInt_{M₁} slimPiece`
-  (`slim_piece_facts_ZSP35`), `∂Z_k ⊆ ∂Z ⊆ ∂M₁` (`slim_zero_domain_ZSP35`);
-* `zeroFace_slim_relInt_at_JN74` (`W` level, the input `hKR` of `exists_faceModel_JN74`):
-  `pieceBoundary (piece i) ∩ slimSet ⊆ relInt_{M₁} slimSet` for the zero rows of the carried stage
-  geometry (ZeroLink + the transport of `M₁` and of the slim set by `M.ψ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,7 +29,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **The boundary of a zero domain over `D₃` lies in the relative interior of the slim set.** -/
 theorem zeroFrontier_slim_relInt_JN74 (k : S.ZeroIdx74) :
     frontier (S.zeroDom74 k) ∩ (S.goodCut_OCL B hT hεr).slimSet ⊆
       relInt S.chain.toGaf02ChainE.cutM1_R74 (S.goodCut_OCL B hT hεr).slimSet := by
@@ -69,7 +54,6 @@ theorem zeroFrontier_slim_relInt_JN74 (k : S.ZeroIdx74) :
   rw [hs]
   exact key
 
-/-- **`hKR` at `D_R`** (`W` level): `∂Z_i ∩ slimSet ⊆ relInt_{M₁} slimSet` for the zero rows. -/
 theorem zeroFace_slim_relInt_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (i : Fin (S.closedStagesAt_OCL B hT hεr A zero).A.zero.count) :
     pieceBoundary ((S.closedStagesAt_OCL B hT hεr A zero).A.zero.piece i) ∩

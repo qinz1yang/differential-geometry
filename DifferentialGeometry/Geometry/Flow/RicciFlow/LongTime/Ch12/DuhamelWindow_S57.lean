@@ -3,40 +3,27 @@ import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 
 set_option autoImplicit false
 
-/-!
-# CH12-S57 / G1: Duhamel step of the `hLTF04` window (connection variation integrated over `[t, s]`)
-
-For a Ricci flow `S` on a fixed manifold `M` and a reference metric `h`, the rescaled family
-`q s = s⁻¹ • g s` satisfies `∂_s ∇_h^N q_s = -s⁻² ∇_h^N (g_s + 2 s Ric g_s)`
-(`defectJet_S57`).  A bound `η r` on the defect jet gives
-`|∇_h^N (q s - q t)|_h ≤ (η/t) |s - t|` (`rescaled_metricDerivNorm_duhamel_S57`), hence
-`ckErr` at `s` is at most `ckErr` at `t` plus `η` on a window `u ≤ 2 t`.
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- parabolic rescaling `s⁻¹ • g s` of a metric family on `[t, ∞)` (defined for all `s` via `max s t`). -/
 def rescaledMetric_S57 (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ) (ht : 0 < t) (s : ℝ) :
     SmoothRiemannianMetric I M :=
   scaleMetric (max s t)⁻¹ (inv_pos.2 (lt_max_of_lt_right ht)) (g s)
 
-/-- the Ricci-defect jet `∇_h^N (g + 2 r Ric g)` at time `r` (in the reference connection `∇_h`). -/
 def defectJet_S57 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (h : SmoothRiemannianMetric I M) (N : ℕ) (r : ℝ) (x : M) :
     Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (N + 2) x :=
   metricCovDeriv (S.base.metric r) h N x +
     (2 * r) • nablaRicReal (fun _ s => S.base.metric s) h N 0 r x
 
-/-- public copy of the (private) interior evolution of `∇_h^N g_r` along a Ricci flow. -/
 theorem metricCovDeriv_hasDerivAt_S57 {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (gRef : SmoothRiemannianMetric I M) (a : ℕ) {s : ℝ} (hs : s ∈ D.regular)
@@ -53,7 +40,6 @@ theorem metricCovDeriv_hasDerivAt_S57 {D : RealTimeInterval}
     0 x s ⟨le_rfl, le_rfl⟩ v
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-/-- joint smoothness of the Gram matrices passes to the rescaled family on `Icc t u`. -/
 theorem rescaled_hgram_S57 (g : ℝ → SmoothRiemannianMetric I M) {t u : ℝ} (ht : 0 < t)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -80,7 +66,6 @@ theorem rescaled_hgram_S57 (g : ℝ → SmoothRiemannianMetric I M) {t u : ℝ} 
     scaleMetric_inner, hmax]
   rfl
 
-/-- W-B1: Duhamel bound for the connection variation of the rescaled flow. -/
 theorem rescaled_metricDerivNorm_duhamel_S57 {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (h : SmoothRiemannianMetric I M) {t u : ℝ} (ht : 0 < t) (htu : t ≤ u)
@@ -139,7 +124,6 @@ theorem rescaled_metricDerivNorm_duhamel_S57 {D : RealTimeInterval}
     hev hb s hs t ⟨le_rfl, htu⟩ x hx
 
 omit [I.Boundaryless] in
-/-- triangle inequality for `metricDerivNorm` in the middle metric. -/
 theorem metricDerivNorm_triangle_S57 (a : ℕ) (g₁ g₂ g₃ gRef : SmoothRiemannianMetric I M) (x : M) :
     metricDerivNorm a g₁ g₃ gRef x ≤
       metricDerivNorm a g₁ g₂ gRef x + metricDerivNorm a g₂ g₃ gRef x := by
@@ -150,8 +134,6 @@ theorem metricDerivNorm_triangle_S57 (a : ℕ) (g₁ g₂ g₃ gRef : SmoothRiem
   rw [e]
   exact sqrt_normSq0S_add_le gRef x (a + 2) _ _
 
-/-- `ckErr`-type conclusion: on a window `[t, u] ⊆ [t, 2t]` the order-`N` pullback error against `h`
-grows by at most `η` (the defect jet bound being `η r`). -/
 theorem rescaled_metricDerivNorm_window_S57 {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (h : SmoothRiemannianMetric I M) {t u : ℝ} (ht : 0 < t) (htu : t ≤ u) (hu : u ≤ 2 * t)
@@ -180,4 +162,4 @@ theorem rescaled_metricDerivNorm_window_S57 {D : RealTimeInterval}
       _ = η := by field_simp
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

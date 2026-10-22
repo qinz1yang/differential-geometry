@@ -1,30 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
 
-/-!
-# The corner map `cornerInf` of the K16f fold
-
-Packet K16f, tier 3 (design `docs/geometrization/handoffs/20261004-design-k16f-fold.md`, §2, §5,
-§6). The outer profile `foldRho` equals `bridgeRho` for `y ≤ 12/25`, is smooth, lies in `(2, 3)` for
-`y > 0`, is strictly increasing there with positive derivative (the bend term
-`foldTau' · (3 - 1/(50(1 + 4y²)) - bridgeRho y)` is nonnegative because the bracket is for
-`y ≤ 247/500` and `foldTau` is constant beyond `49/100`), and takes every value of `(2, 3)`. The
-weight `foldNu` is a smooth monotone step with `foldNu (1/2 - x) = 1 - foldNu x`. The angle
-`angleInf` is smooth on the upper half-plane and strictly increasing in `x` (its derivative is a
-convex combination of derivatives of `angleZero` plus `foldNu'` times `π - angleZero - angleZero`,
-positive since `angleZero` is an arctangent), runs from `0` at `x = 0` to `π` at `x = 1/2`, and is
-odd near the wall `x = 0`. Hence `cornerInf` is smooth with nonzero Jacobian `-(ρ ρ' ∂ₓA)`
-(`polar_partials_det`), has modulus `foldRho y`, agrees with `bridgeZero` on the corner
-`x ≤ 23/100, y ≤ 12/25`, is equivariant for the mirror `z ↦ 1/2 - z̄` and the reflection
-`z ↦ -z̄`, and is injective on the strip `0 ≤ x ≤ 1/2` with values in the closed upper half-plane.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private def foldG (y : ℝ) : ℝ := 3 - 1 / (50 * (1 + 4 * y ^ 2))
 
@@ -452,4 +434,4 @@ theorem cornerInf_wall_zero {y : ℝ} (hy : 0 < y) : cornerInf ⟨0, y⟩ = (fol
   rw [cornerInf_eq_mk]
   apply Complex.ext <;> simp [angleInf_zero]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

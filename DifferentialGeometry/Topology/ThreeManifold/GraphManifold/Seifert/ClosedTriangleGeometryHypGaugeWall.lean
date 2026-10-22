@@ -1,28 +1,6 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
-
-/-!
-# The wall identities of the `SL₂~` gauge on a hyperbolic triangle
-
-Lane B3b (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §4, with
-review 33 §5.2–§5.3). For CF's hyperbolic triangle `σ` (`v₃ = 0`, `v₂ = ξ` real, `v₁ = η`) the
-gauges `Gⱼ = hypGauge vⱼ` satisfy, exactly on the unit disc:
-* wall 0 and wall 1: `G₂ (conj w) = -G₂ w`, `G₁ (refl 1 w) = -G₁ w`
-  (`hypGauge_vertexTwo_conj`, `hypGauge_vertexOne_refl_one`);
-* wall 2: `(G₁ - G₂) w + (G₁ - G₂) (refl 2 w) = hypArea σ = 2 (π - θ₁ - θ₂ - θ₃) > 0`
-  (`hypGauge_wallTwo`, `hypArea_pos`), a strict real identity.
-The proof of the last one: with `a = 1 - η̄ ξ`, `b = η̄ - ξ`, `Q(z) = (1 - η̄ z)(1 - ξ²) =
-(1 - ξ z)(a - b · mob ξ z)` (`one_sub_mul_eq_mob`), the reflection `refl 2` acts on `mob ξ` by
-`w ↦ e^{-2iθ₂} w̄` and fixes `η`, which gives the product identity
-`(1 - η̄ R z) conj (1 - ξ z) ā = a conj (1 - η̄ z) (1 - ξ R z)` (`wallTwo_product`); hence the
-sum `wallSum` of the four principal arguments is `2 Arg a` modulo `2π` (`wallTwo_angle`), it is
-continuous on the connected disc and takes the value `2 Arg a` at `z = ξ`, so it equals `2 Arg a`
-(`wallSum_const`, via `const_of_angle`). Finally
-`1 - ξ η = -e^{iS} a` (CF's `one_sub_mul_vertex_eq`, `S = θ₁ + θ₂ + θ₃`) gives
-`2 Arg a = π - S` exactly (`two_arg_vertex`).
--/
 
 set_option autoImplicit false
 
@@ -31,7 +9,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -336,4 +314,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

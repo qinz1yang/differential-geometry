@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieC
 
 noncomputable section
 
-
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
@@ -50,7 +49,6 @@ private lemma six_reindex {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   rw [higs r d, higs e c, hBs r e a, hcgs a j]
   ring
 
-
 theorem mixed_background_connection_block_normal_form {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hcgs : ∀ a b, cg a b = cg b a)
@@ -87,7 +85,6 @@ theorem mixed_background_connection_block_normal_form {n : ℕ} (ig cg f : Fin n
     six_reindex ig cg f ga0 ga1 higs hcgs hga1s i j,
     six_reindex ig cg f ga0 gbg higs hcgs hgbgs i j]
   ring
-
 
 theorem mixed_background_connection_block_normal_form_swap {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)

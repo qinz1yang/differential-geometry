@@ -1,34 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HtLeftEventIM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryTpwTopWA
 
-/-!
-# HT-L 的 left packet ⇐ SURGERY 的 tight window TPW + 窗口里的公共紧控制（O-W-IMS06 G11，后缀 `_IM6`）
-
-G3 `ht_left_at_event_IM6` 的 `hpkt` 的 TPW 部分由 `exists_tpw_Top_WA`（O-W-ASSEMBLY G7，Top 版
-`exists_tpw_SG`：R1 `∀ KD 紧` 形 + R2 tight window）给出，`K₀ := ι_s '' interior KD`。剩下的前提
-`hconfW` 是 D-R3-6 的 "公共紧控制"：对每个晚期 event 的**任意** tight window（`t < τ₀ ⇒ activeStage t = Fs`），
-存在与 `s` 无关的紧 `KD ⊆ D` 与 `η₀ > 0`，使 `s ∈ (τ₀ − η₀, τ₀)` 时每个 `_HC2` 形 Morrey 盘的像落在
-`ι_s '' interior KD`——即 S-A14-SURGERY-2 G3′ `exists_window_separation_SG2`（∀-window，KD 与 s 无关）
-+ 本车道 c5（G2/G8）+ c3（G9）+ ⑧（G5/G7/G10）+ neck band（TOPGLUE G2，中心 z_s = 50）的合成。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **left packet（G11 主定理）**：`hconfW`（tight window 上的公共紧控制）⇒ G3 的 `hpkt`。 -/
 theorem hpkt_of_window_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
     (hconfW : ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (τ₀ : ℝ), M.exterior.start < τ₀ → T₁ ≤ τ₀ → τ₀ ∈ F.observation.eventTimes →
@@ -121,8 +109,4 @@ theorem hpkt_of_window_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
   intro U G γU q hsm hMor hloc htr hW hint himm
   exact hconf s hs (hJab hsab) h2 hhi U G γU q hsm hMor hloc htr hW hint himm
 
-/-- consumer：G11 的输出直接喂 G3，得到 O-W-ASSEMBLY 的 `hleftE`。 -/
-example (M : PrescribedCuspMeridianTop_CPQ cores) :=
-  fun hconfW => ht_left_at_event_IM6 M (hpkt_of_window_IM6 M hconfW)
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

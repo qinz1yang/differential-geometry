@@ -1,21 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
 
-/-!
-# Actual filling relations and the fibre of a closed triangle block
-
-A solid meridian is killed by the actual filling into the carrier. Its image on the product
-boundary has precisely the filling slope coordinates, up to the primitive-slope sign convention.
-The native product fibre maps to the original fibre class of the block. These are actual
-boundary and filling statements; they do not assert finiteness of the carrier fundamental group.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Multiplicative
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap unitInterval
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 set_option backward.isDefEq.respectTransparency false in
 theorem circleTurnLoop_degree_one :
@@ -110,7 +101,7 @@ theorem filledMeridian_map_eq_one (B : SeifertBlock W d) (m : Fin d.fillingCount
     FundamentalGroup.map ((B.filledBoundaryMap m).comp
       (B.presentation.matchingMap (B.seam m))) torusBase
         (FundamentalGroup.map circleInc 1 a) = 1 := by
-  rw [B.filledBoundaryMap_matching, GC.Topology.fundamentalGroup_map_comp]
+  rw [B.filledBoundaryMap_matching, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   change FundamentalGroup.map (B.presentation.pieceToCarrier (B.piece (some m)))
     ((B.solid m).portMap 0 torusBase)
       (FundamentalGroup.map ((B.solid m).portMap 0) torusBase
@@ -130,7 +121,7 @@ theorem filledMeridian_torusAut_map_eq_one (B : SeifertBlock W d) (m : Fin d.fil
       (FundamentalGroup.map M torusBase (FundamentalGroup.map circleInc 1 a))) = 1
   rw [changeBasepoint_map]
   have h := B.filledMeridian_map_eq_one m a
-  rw [GC.Topology.fundamentalGroup_map_comp] at h
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h
   change FundamentalGroup.map (B.filledBoundaryMap m) (M torusBase)
     (FundamentalGroup.map M torusBase (FundamentalGroup.map circleInc 1 a)) = 1 at h
   rw [h, map_one]
@@ -221,7 +212,7 @@ theorem filledBoundaryMap_fibre (B : SeifertBlock W d) (m : Fin d.fillingCount) 
         B.fibreClass (B.product.portMap (B.port (.inr m)) t) := by
   change FundamentalGroup.map
     (B.productToCarrier.comp (B.product.portMap (B.port (.inr m)))) t _ = _
-  rw [GC.Topology.fundamentalGroup_map_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   change FundamentalGroup.map B.productToCarrier (B.product.portMap (B.port (.inr m)) t)
     (FundamentalGroup.map (B.product.portMap (B.port (.inr m))) t
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop t)))) = _
@@ -306,4 +297,4 @@ theorem filledMarkedSection_fibre_relation (B : SeifertBlock W d)
   exact h
 
 end SeifertBlock
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

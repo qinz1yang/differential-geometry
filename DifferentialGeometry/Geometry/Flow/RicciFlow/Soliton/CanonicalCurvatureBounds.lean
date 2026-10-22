@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -121,4 +121,4 @@ theorem canonicalSolutionOn_riemannNormSq_le
       K / (min 1 (1 - sigma * c)) ^ 2 :=
   canonicalMetricFamily_riemannNormSq_le g f sigma hcomplete hsol hc hK hbound ht x
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

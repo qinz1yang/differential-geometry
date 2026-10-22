@@ -1,35 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
 
-/-!
-# LC88, cusp side: requested precision BEFORE the physical cusp height (lane BCUSP-1, G1)
-
-External review 51, P0-C(ii) (`docs/geometrization/chapter14/out/dispositions-task51-boundary-family-enrichment.md`):
-a FIXED export tolerance `εB ≤ β₁²/1000` does not give `εB ≤ β∂²/1000` for a cusp splitting quality
-`β∂ < β₁`, and it does not shrink with `n`. Decision: route 1 — every cusp precision request is
-registered FIRST, then the actual height is chosen.
-
-Route 1 is available with the tree's producers: T3 (`lc88_boundary_collapse_packet_BDRY1`) quantifies
-the tolerance `εB` after `β` and `ζ` and before `εr, δ', Λ', T, e, Lmax, δ₀`, the sequence, `V` and the
-tail, and the export packet (hence the height `P.height`) is produced inside the tail at tolerance
-`εB`. All cusp precision thresholds of blueprint BR24 (`B:10458–10470`) are functions of parameters
-fixed before that slot. Here the slot takes the REQUESTS `β∂` (cusp splitting quality) and `εN`
-(norm/Hessian tolerance), and the tolerance is DETERMINED by them:
-`εB = cuspTolerance_BCUSP1 β₁ β∂ εN = min (1/1000) (β₁²/1000) (β∂²/1000) εN`.
-
-The late physical parameters (the buffer `L`, later `H∂, r∂`) constrain only the scale `ρ`, never the
-height: on the returned `P` and `ρ` the conclusion carries the per-`n` certificate
-`1000 δ_n² < w' min(1/2, r/4)² ⟹ ρ < r on z ≤ 96` (`NearlyCuspidalBoundary.lt_of_le_two_mul_firstVolumeScale`),
-which one arithmetic tail (`eventually_thousand_mul_boundaryCounterexampleRatio_sq_lt`) makes true for
-any later `r`. The SAME `P` and `ρ` serve every late parameter; nothing is re-chosen.
-
-* `cuspTolerance_BCUSP1` and its bounds;
-* `exists_boundaryExportPacket_req_BCUSP1`: the per-carrier height producer at the requested tolerance;
-* `lc88_boundary_collapse_packet_req_BCUSP1`: T3 with the requests at the tolerance slot; on the tail
-  also `δ_n ≤ β∂²/1000` and the late `ρ` certificate;
-* consumer `lc88_cusp_adapted_req_BCUSP1`: `BoundaryExportPacket.adapted` at quality `β∂` (any `γ∂`,
-  any late buffer `L`) on the height of the returned packet.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,8 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Tolerance
 
-/-- **The requested cusp tolerance.** The export tolerance determined by the requests: the
-no-zero quality `β₁`, the cusp splitting quality `β∂` and the norm/Hessian tolerance `εN`. -/
 def cuspTolerance_BCUSP1 (β₁ βd εN : ℝ) : ℝ :=
   min (1 / 1000) (min (β₁ ^ 2 / 1000) (min (βd ^ 2 / 1000) εN))
 
@@ -88,9 +56,6 @@ section Carrier
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
 
-/-- **The height producer at the requested tolerance.** The requests `β₁, β∂, εN > 0` are given
-first; the export packet with the supplied labels and its height are produced at the tolerance
-they determine. -/
 theorem exists_boundaryExportPacket_req_BCUSP1 (B : NearlyCuspidalBoundary W g K w₀)
     (hv : boundaryVolumeCollapsed W g w₀) (hd : curvatureDerivativesControlled g K A w₀)
     (hK : 2 ≤ K) (hw : w₀ ≤ 1 / 6408) {β₁ βd εN : ℝ} (h1 : 0 < β₁) (hβd : 0 < βd)
@@ -104,11 +69,6 @@ end Carrier
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T3 with the cusp requests registered before the height.** T3's prefix, with the tolerance
-slot replaced by the requests `β∂, εN`; the export packet `P` is produced at the tolerance
-`cuspTolerance_BCUSP1 β₁ β∂ εN` they determine. On the same tail as T3's data: `δ_n ≤ β∂²/1000` and,
-for the same `ρ`, the late certificate `1000 δ_n² < w' min(1/2, r/4)² ⟹ ρ < r` on every collar
-`z ≤ 96` (every `r > 0`). -/
 theorem lc88_boundary_collapse_packet_req_BCUSP1
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -187,7 +147,7 @@ theorem lc88_boundary_collapse_packet_req_BCUSP1
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -248,13 +208,6 @@ theorem lc88_boundary_collapse_packet_req_BCUSP1
     exact (B n).lt_of_le_two_mul_firstVolumeScale h100 hw' hr hcond (fun p => (hlc p).2.le) i hq
   exact ⟨P, hP, hratio, ρ, hρpos, hsm, hlip, hlc, hcol, hcert, hrest⟩
 
-/-- **Consumer: the BCP02 adapted coordinate at the requested quality on the returned height.** On
-the tail of the requested T3, the SAME packet `P` (requested tolerance, `P.cusp = B n`) and the same
-scale `ρ`: for every late buffer `L ≥ 0` and quality `β∂ < γ∂ < 1` for which `δ_n` passes the
-arithmetic test, at every band point `e_i q₀` (`2 ≤ z ≤ 98`, `5 ≤ η_i ≤ 95`) the hypotheses of
-`BoundaryExportPacket.adapted` hold at `β = β∂`, `r = ρ(e_i q₀)`, and it yields the actual rank-one
-splitting and the bound `|U| < 1 + γ∂` for `U = (η_i − η_i(e_i q₀))/ρ(e_i q₀)`. The test holds on a
-tail for every fixed `L` (second conclusion). -/
 theorem lc88_cusp_adapted_req_BCUSP1
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :

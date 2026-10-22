@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
 import DifferentialGeometry.Geometry.Metric.FamilyComparison
 import DifferentialGeometry.Geometry.Metric.Family.Basic
 
-
-
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
@@ -17,8 +15,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
-
-
 
 theorem leastSpanningArea_metric_relative_error
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
@@ -35,7 +31,6 @@ theorem leastSpanningArea_metric_relative_error
   rw [abs_le]
   constructor <;> nlinarith
 
-
 theorem regularLeastArea_metric_relative_error
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
     (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), (1 - δ) * g.inner x v v ≤ h.inner x v v)
@@ -44,9 +39,6 @@ theorem regularLeastArea_metric_relative_error
     |regularLeastArea h γ - regularLeastArea g γ| ≤ δ * regularLeastArea g γ :=
   leastSpanningArea_metric_relative_error g h hδ hδ1 hlo hhi
     (regularContractibleToLipschitz g γ) (regularContractibleToLipschitz h γ) rfl
-
-
-
 
 theorem continuous_regularLeastArea_metric_loop_family {T : Type*} [TopologicalSpace T]
     (G : T → SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -97,8 +89,6 @@ theorem continuous_regularLeastArea_metric_loop_family {T : Type*} [TopologicalS
   change |regularLeastArea (G t) (Γ t) - A| < ε
   rw [sub_add_sub_cancel] at htri
   linarith
-
-
 
 theorem continuous_regularLeastArea_of_metricFamilySmoothOn
     {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)

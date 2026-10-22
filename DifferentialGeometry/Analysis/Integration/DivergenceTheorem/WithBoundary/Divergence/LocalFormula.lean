@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.Trace
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry.Tensor.Coordinates

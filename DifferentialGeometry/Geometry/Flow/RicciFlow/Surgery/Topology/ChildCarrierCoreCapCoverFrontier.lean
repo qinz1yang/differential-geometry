@@ -26,7 +26,7 @@ theorem isOpen_image_of_isImmersion {E : Type*} [NormedAddCommGroup E] [NormedSp
 
 end DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -142,4 +142,4 @@ theorem nonempty_childCarrierCoreCapCover_of_isEmpty_childCapBoundary
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

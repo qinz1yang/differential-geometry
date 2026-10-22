@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.BufferHigherRegularity
 import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-
-
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.HigherRegularity
 
 set_option autoImplicit false

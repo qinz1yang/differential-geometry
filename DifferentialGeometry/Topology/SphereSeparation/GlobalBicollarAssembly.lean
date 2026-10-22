@@ -19,7 +19,6 @@ def axialIntervalHomeomorphIoo (a : ℝ) :
   continuous_toFun := continuous_subtype_val.subtype_mk _
   continuous_invFun := continuous_subtype_val.subtype_mk _
 
-
 noncomputable def normalFieldBicollar
     (e ν : SphereTwo → EuclideanThree) (a : ℝ) :
     SphereTwo × AxialInterval a → EuclideanThree :=

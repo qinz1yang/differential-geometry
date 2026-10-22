@@ -73,7 +73,7 @@ theorem exists_antipodal_diffeomorph_of_presentation
   let d : antipodal.Orbit ≃ₜ Z := q.trans (_root_.Topology.IsQuotientMap.homeomorph (f := pc) hquot)
   have hd (x : S3) : d (antipodal.projection x) = p x := rfl
   obtain ⟨e, he⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
       antipodal.projection antipodal.projection_isLocalDiffeomorph
       antipodal.projection_surjective p hp d hd
   have heq (x : S3) : e (antipodal.projection x) = p x := by

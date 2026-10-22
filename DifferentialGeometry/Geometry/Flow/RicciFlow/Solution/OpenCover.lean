@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle TopologicalSpace
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -94,5 +94,5 @@ theorem exists_solution_of_compatible_open_cover
     fun i t ht => hG i t ht ht⟩
   exact (hg i).congr_metric (fun t ht => (hG i t ht ht).symm)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

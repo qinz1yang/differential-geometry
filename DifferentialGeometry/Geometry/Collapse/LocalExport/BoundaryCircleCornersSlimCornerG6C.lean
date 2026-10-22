@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersSlimConfigG6C
 
-/-!
-# G6c, the slim-end corner configuration (lane O-G6C, G2l)
-
-* `BoundaryGaf02ChainE.remainder_inter_eq_corner_M₂_G6C`: the corner sublevel description from
-  `M₂ = {g ≥ 0}` on `U` (variant of G2k's lemma);
-* **`BoundaryGaf02ChainE.slimCorner_localData_G6C`**: the datum `hloc` with
-  `L = {slim end (j, e), vertical}`, `φ = (χ ∘ π₂, 4Δ − τ)`; corner independence of
-  `(d(χ ∘ f₃), dT)` from the edge-disk plane (the whole edge disk lies in the slim end fibre).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The remainder near a corner from `M₂ = {g ≥ 0}` on `U` and corner independence.** -/
 theorem remainder_inter_eq_corner_M₂_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
     {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
@@ -84,7 +73,7 @@ theorem remainder_inter_eq_corner_M₂_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c c
       (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
         (not_isBoundaryPoint_of_mem_source_G6C WF hpX)
     rcases eq_or_lt_of_le h0 with hg0 | hgpos
-    · -- a corner point: escape along a curve
+    ·
       have hpX₂ : p ∈ Bs.source 1 := by
         rw [Bs.parent.edgeParent_cut]
         exact ⟨hUP hpU, hTle⟩
@@ -96,7 +85,7 @@ theorem remainder_inter_eq_corner_M₂_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c c
       have hqM : q ∈ Kc.M₂ := (hM₂ q hqU).mpr (by linarith)
       have := hPe q (hNsub ⟨hqN, hqM⟩)
       linarith
-    · -- on the rim off the face: `T` would be locally maximal
+    ·
       have hmax : IsLocalMax C.toChain.heightRatio p := by
         refine Filter.eventually_of_mem
           ((hN.inter (hU.inter (isOpen_lt continuous_const hgc))).mem_nhds ⟨hpN, hpU, hgpos⟩)
@@ -113,7 +102,6 @@ theorem remainder_inter_eq_corner_M₂_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c c
       exact not_isBoundaryPoint_of_mem_source_G6C WF hpX
         (isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero hmax hreg)
 
-/-- **The local description in the slim-end corner configuration.** -/
 theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

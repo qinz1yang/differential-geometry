@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.CurveVariation
 import DifferentialGeometry.Analysis.Calculus.Variation.Periodic
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry Function
@@ -17,8 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 theorem riemannianCurveLength_unit_period (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0}
     (hγ : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -30,9 +26,6 @@ theorem riemannianCurveLength_unit_period (g : SmoothRiemannianMetric 𝓘(ℝ, 
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _) := ⟨cg.toRiemannianMetric⟩
   let : PseudoEMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
   exact DifferentialGeometry.Analysis.eVariationOn_unit_period hp a
-
-
-
 
 theorem riemannianCurveLength_comp_monotone_lift (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C D : ℝ≥0}

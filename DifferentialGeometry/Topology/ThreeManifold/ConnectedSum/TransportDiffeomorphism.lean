@@ -283,7 +283,6 @@ theorem csTransport_collarMap
     rw [puncturedHomeomorphOfImage_val]
     exact hΨ _ hmem
 
-
 end Collar
 
 section LocalDiff

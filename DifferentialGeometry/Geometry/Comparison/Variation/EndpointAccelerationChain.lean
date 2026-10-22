@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 import Mathlib.Algebra.BigOperators.Fin
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
+
 set_option autoImplicit false
 
 noncomputable section
@@ -119,8 +120,6 @@ theorem sum_variation_acceleration_boundary_eq_endpoints
   simp_rw [hpair]
   ring
 
-/-- A genuine terminal exponential germ has zero variation acceleration. This
-places no restriction on the velocity of the original central action curve. -/
 theorem centralVariationAcceleration_eq_zero_of_exp_germ
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -138,8 +137,6 @@ theorem centralVariationAcceleration_eq_zero_of_exp_germ
       exact DifferentialGeometry.Geometry.Riemannian.Exponential.zero_mem_expDomain g q)
   exact centralVariationAcceleration_eq_zero_of_geodesic_germ g f b hf hgeo hexp
 
-/-- Exact seam cancellation with a fixed first endpoint and a genuine terminal
-exponential germ. The central curve's final velocity is retained. -/
 theorem sum_variation_acceleration_boundary_eq_zero_of_terminal_exp
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]

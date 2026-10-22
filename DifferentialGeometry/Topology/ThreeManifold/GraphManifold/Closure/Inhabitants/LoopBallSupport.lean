@@ -1,18 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCircleSection
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallRimInverse
-
-/-!
-The original ball radial cutoff has genuine compact support strictly inside its actual chart.
-Its closed pullback to the entire true circle base permits a smooth constant outer extension.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCircleSection
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallRimInverse
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem ballSupport_source :
     closedBall (0 : EuclideanSpace ℝ (Fin 3)) (19 / 16) ⊆ loopActualBallChart.source := by
@@ -51,4 +44,4 @@ theorem loopBallInverse_outside {z : loopCircleBase}
     (by rw [mem_closedBall_zero_iff]; exact le_of_not_gt hn),
     loopActualBallChart.right_inv ht⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

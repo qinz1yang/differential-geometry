@@ -17,13 +17,12 @@ open Set Filter Function Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (standardCapWindow D).isOpen)
-
 
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_metric_close
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
@@ -174,7 +173,6 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
   rw [heq]
   exact hsec z u v
 
-
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_standard_metric_close
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
     ∃ R ε : ℝ, 0 < R ∧ 0 < ε ∧ ∀ b : ℝ, R ≤ b →
@@ -222,7 +220,6 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_standard_metric_close
     have heq : z = w.val := Subtype.ext (hz.trans hw.symm)
     rw [heq, (H.event i).oldOutput_eq] at hpres
     cases hpres
-
 
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_curvature_bound
     {E H₀ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -323,8 +320,6 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_curvature_b
     let v' : standardCapWindow (b + 1) := ⟨v.val, by change ‖v.val‖ < b + 1 + 1; change ‖v.val‖ ≤ b at hv; linarith⟩
     exact hsource ⟨v', hv, congrArg Ψ (Subtype.ext rfl)⟩
   · simpa only [Φ, Function.comp_apply, heq] using hpoint
-
-
 
 open DifferentialGeometry.Tensor0SBundle in
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_lower_bound
@@ -448,5 +443,4 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_l
     apply hFcross
     exact hOld (Ψ x) (mem_range_self x)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

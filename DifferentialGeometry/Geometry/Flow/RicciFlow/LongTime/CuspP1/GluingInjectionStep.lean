@@ -1,24 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.GluingInjectionCore
 
-/-!
-# CP1-C: general-loop amalgam / HNN steps for piece inclusions
-
-Copies of `InjInto.union_of_amalgam` / `InjInto.union_of_hnn` (`MultiSeamInjective.lean`)
-whose conclusion is `IncInj_CPC` (inclusion of a piece into the union is `π₁`-injective at every
-basepoint) instead of injectivity of torus maps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap
 
 universe u
 
-namespace GC.LongTime.CuspP1
-open GC.Seifert
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Steps
 variable {M : Type u} [TopologicalSpace M]
@@ -66,11 +58,11 @@ theorem IncInj.union_of_amalgam_CPC {A V : Set M} (hA : IsOpen A) (hV : IsOpen V
   constructor
   · intro y
     refine (incl_iff_CPC (A ∪ V) A hAX y).mpr ?_
-    exact (GC.Topology.injective_fundamentalGroup_map_iff
+    exact (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
       (subsetToAmbient (Subtype.val ⁻¹' A : Set (A ∪ V : Set M))) _ _).mp hleft
   · intro y
     refine (incl_iff_CPC (A ∪ V) V hVX y).mpr ?_
-    exact (GC.Topology.injective_fundamentalGroup_map_iff
+    exact (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
       (subsetToAmbient (Subtype.val ⁻¹' V : Set (A ∪ V : Set M))) _ _).mp hright
 
 theorem IncInj.union_of_hnn_CPC {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpen V)
@@ -135,9 +127,9 @@ theorem IncInj.union_of_hnn_CPC {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : Is
   have := K.left_connected
   intro y
   refine (incl_iff_CPC (A ∪ V) A hAX y).mpr ?_
-  exact (GC.Topology.injective_fundamentalGroup_map_iff
+  exact (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
     (subsetToAmbient (Subtype.val ⁻¹' A : Set (A ∪ V : Set M))) _ _).mp hleft
 
 end Steps
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

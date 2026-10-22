@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedLimit2Window_P6WB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceConeWindow_C11KS2
 
-/-!
-# KSW2 G1 / F3：`TracedLimit2:73` 窗口版的 Age_β 形（O-CH11-KSW2，后缀 `_C11KS2`）
-
-`BoundedCurvatureAtDistanceTracedLimit2Window_P6WB` 的副本（R-C11-12 D-4）：
-* 第一层假设 `Q i (time i − a i) → ∞` 换 **Age_β**
-  `∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ Q i * (time i - a i)`
-  （`Q i = (A i).flow.scalar (time i) (x i)`）；
-* `hbuf` / `hbufR` 的构造逐字（`θ := min θ₀ (1 / (6 (Ctime + 1) Amax))`）——D-4 的修改 (i)
-  "再 `min β`" 放在叶子 F1（`TTC:136` 副本）/ F2（`Cone:108` 副本）里做，`hbuf` 形不变；
-* 两处 `hQa.comp hind.tendsto_atTop` 换 `age_comp_C11KS2 hQa hind.tendsto_atTop`，叶子换 F1 / F2 的
-  Age 版；`TCE:193` 窗口版无深度前提，原样调用。
-私有桥引理复制为 `_C11KS2`。结论逐字。consumer：窗口版 `_P6WB` 由 Age 版推回。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +10,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -43,8 +29,6 @@ private theorem endpoint_scalar_eq_limit_C11KS2 {P : OrientedThreeStage.{u}} {a 
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-/-- 成员关系桥（rev1a C2.1）：若 scaled 终端极限球 `B_{Q·L}(x, Rad)` 的点都在 `U`，且 `√Q·r ≤ Rad`，
-则 closed slab 端点度量球 `B_s(x, r) ⊆ U`（`terminalRegularRegion = univ`，距离相等）。 -/
 private theorem endpoint_ball_subset_of_scaled_limit_ball_C11KS2 {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -107,8 +91,6 @@ private theorem scalar_buffer_bound_C11KS2 {B Amax Q S : ℝ}
   linarith only [hb, mul_le_mul_of_nonneg_right hBA hQ.le,
     mul_nonneg (zero_le_one.trans hAmax) hQ.le]
 
-/-- **`TL2:73` 的 Age_β 形（`_rad_age_C11KS2`）**：`…_rad_window_P6WB` 副本，第一层假设换 Age_β，
-叶子换 F1 / F2 的 Age 版（buffer 截短在叶子里）。其余逐字。 -/
 theorem
     RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_age_C11KS2
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -369,16 +351,4 @@ theorem
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-open RetainedCoreHistory in
-/-- consumer（新版推出旧版，`TL2:73` 窗口版）：`Tendsto ⇒ Age_β`（`β = 1`）。 -/
-example : type_of%
-    @exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_window_P6WB.{u} := by
-  intro H time A G L hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ hQa Rad hU
-    htrace hfailure Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
-  exact
-    RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_age_C11KS2
-    H time A hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ
-    (age_of_tendsto_C11KS2 hQa) Rad hU htrace hfailure Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ
-    htested
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

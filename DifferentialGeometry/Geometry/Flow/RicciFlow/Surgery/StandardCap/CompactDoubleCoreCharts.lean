@@ -7,7 +7,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
@@ -73,4 +73,4 @@ theorem compactDoubleCorePartialDiffeomorph_truncation_pullback
   exact compactDoubleTruncationMetric_cap_pullback_core
     north R hR g x hn.le v w
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

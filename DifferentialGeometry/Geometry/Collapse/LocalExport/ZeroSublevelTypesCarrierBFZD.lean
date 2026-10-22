@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
 
-/-!
-# The sublevel-type classification from one carrier witness (lane BFAM-ZD)
-
-The case analysis of `lpa05_selected_sublevel_types_withCarrier` (FZ/LPA05SublevelTypeClause.lean),
-stated for ONE carrier witness on an arbitrary connected oriented smooth three-manifold `M` (no
-compactness of `M`, so that it applies on the completed interiors of the boundary producer): a
-closed nonempty `A ⊆ M` carried by an ambient partial diffeomorphism `Ψ` onto a core `{u ≤ T₀}` of
-a smooth model `Ns`, where `u` is `0` on a compact model with a `C^{K-1}` metric of `sec ≥ 0` or the
-fibre radius of a point / circle / surface soul bundle, and `Ns` has at most one end and an
-open-ball chart `Ψb : M ⇀ Ns` onto all of `Ns` (orienting the soul bundle), has one of LFR54's
-types (`CompactModelSublevel`, `PointSoulCoreSublevel`, `CircleSoulCoreSublevel`,
-`ProjectiveSoulCoreSublevel`, `KleinSoulCoreSublevel`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,13 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **LFR54's sublevel types from one carrier witness** (lane BFAM-ZD; the case analysis of
-`lpa05_selected_sublevel_types_withCarrier` for an arbitrary connected oriented `M`). A closed
-nonempty `A ⊆ M` carried by `Ψ : M ⇀ Ns` onto `{u ≤ T₀}` (`T₀ > 0`), with `u = 0` on a compact
-model carrying a `C^{K-1}` metric of `sec ≥ 0` or `u` the fibre radius of a point / circle /
-`𝓡 2`-surface soul bundle of `Ns`, `Ns` with at most one end and an open-ball chart `Ψb` onto `Ns`:
-`A` is the whole of `M` (compact model; `M` with any orientation `oM` has one of LFR53's types) or
-is carried onto a disc core `D³`, `S¹ × D²`, `ℝP³ ∖ int D³` or `D(o(K))`. -/
 theorem sublevel_types_of_carrier_BFZD
     {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [ConnectedSpace M]
     (oM : ManifoldOrientation I3 M 3)
@@ -97,7 +76,7 @@ theorem sublevel_types_of_carrier_BFZD
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hF2, hu⟩ |
       ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hF1, hu, nB,
         hnB, kB, hkB⟩
-  · -- compact model: the sublevel is the whole source
+  ·
     left
     have huniv : Ψ '' A = univ := by
       rw [hΨi]
@@ -119,11 +98,11 @@ theorem sublevel_types_of_carrier_BFZD
       rw [← Ψ.toPartialEquiv.image_source_eq_target]
       rw [hsrc, huniv]
     have instCpt_BFZD : CompactSpace Ns := hcpt
-    let Φ := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv Ψ
+    let Φ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv Ψ
       (hsrc.trans hunivA) htgt
     exact ⟨hunivA, hcpt, ⟨Φ⟩, exists_compactNonnegativeType_of_diffeomorph oM Φ
       (by exact_mod_cast (show 2 ≤ K - 1 by omega)) Gc hGc⟩
-  · -- point soul
+  ·
     right; left
     have hd : Module.finrank ℝ ((Fin 0 → ℝ) × F) = 2 + 1 := by
       rw [Module.finrank_prod, Module.finrank_fin_fun, hF3]
@@ -134,7 +113,7 @@ theorem sublevel_types_of_carrier_BFZD
     obtain ⟨Φ, hΦ1, hΦ2⟩ := hLFR54.1 (B := Fin 0 → ℝ) hd (Module.finrank_fin_fun ℝ) D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ1,
       hΦ2⟩
-  · -- circle soul
+  ·
     right; right; left
     have hd : Module.finrank ℝ (ℝ × F) = 2 + 1 := finrank_real_prod_eq_three hF2
     have hΨi' : Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T₀} := by
@@ -144,7 +123,7 @@ theorem sublevel_types_of_carrier_BFZD
     obtain ⟨oV⟩ := nonempty_smoothOrientation_of_ball_chart oM Ψb hΨb D
     obtain ⟨Φ, hΦ⟩ := hLFR54.2.1 hF2 oV D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
-  · -- surface soul
+  ·
     right; right; right
     have hd : Module.finrank ℝ (E2 × F) = 2 + 1 := by
       rw [Module.finrank_prod, finrank_euclideanSpace_fin, hF1]

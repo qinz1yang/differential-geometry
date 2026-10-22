@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobo
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapMixed
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -58,7 +59,6 @@ private def eigenbasisVec (g : SmoothRiemannianMetric I M) (r s : ℕ)
     TensorL2 r s g :=
   tensorResolventEigenbasisVec (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i
-
 
 private lemma eigenbasisVec_norm_eq_one (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
@@ -206,7 +206,6 @@ private def partialSumFun (g : SmoothRiemannianMetric I M) (r s' : ℕ)
     spectralCoeff (I := I) (M := M) g r s' u i *
       eigenvectorComp (I := I) (M := M) g r s' i α P₀ y
 
-
 private lemma scaledEigenvectorComp_memWkp (g : SmoothRiemannianMetric I M)
     (r s' : ℕ) (u : TensorL2 r s' g) (k : ℕ) (α : M)
     (P₀ : TensorCompIdx (E := E) r s')
@@ -219,7 +218,6 @@ private lemma scaledEigenvectorComp_memWkp (g : SmoothRiemannianMetric I M)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (eigenvectorComp_memWkp (I := I) (M := M) g r s' i k α P₀)
     (spectralCoeff (I := I) (M := M) g r s' u i)
-
 
 private lemma partialSumFun_memWkp (g : SmoothRiemannianMetric I M) (r s' : ℕ)
     (u : TensorL2 r s' g) (k : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s')

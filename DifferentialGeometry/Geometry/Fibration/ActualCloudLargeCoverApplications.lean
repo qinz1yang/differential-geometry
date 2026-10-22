@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudLargeCover
 
-/-!
-# Consumer of CFS11 on the actual edge cloud: the reference ball `V_x` at unit buffer
-
-* `cfs11_edge_cloud_unit`: on `LocalChartPackets` (FC07's parameter range), FC27's actual edge cloud
-  with FC26's selected radius at `Σ = 1/640` (`b = 1`), any selection of preimages, one-dimensional
-  planes with the (CS) tests at quality `δ ≤ 3/2596` (= (DS) at `b = 1`): a finite greedy set of
-  centres `T ⊆ S₂` with `|x − x_i| < 3r_i`, and for every `x ∈ S₂` at most `551` selected centres
-  whose closed `80r_j`-balls meet the reference ball `V_x = B(x, 8r(x))` of CFS11.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -34,27 +24,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN'''_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN'''_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC'''_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS11 on the actual edge cloud at unit buffer** (`Σ = 1/640`): a finite greedy set of centres
-covering `S₂` to `3r_i`, and at most `551` selected centres meeting each reference ball
-`V_x = B(x, 8r(x))`. -/
 theorem cfs11_edge_cloud_unit
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e < 1 / 40)

@@ -1,31 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 
-/-!
-# Row BCP03: the nonproduct alternative (separation of the collars, BCP03.b)
-
-Blueprint 207B, BCP03 (`B:8323–8441`). The enlarged collars `B_i⁺` are taken in the original
-heights, `e_i{z < 92}` (the blueprint cuts at `η_i = 92`; `|η_i − z_i| < ε`).
-
-* `NearlyCuspidalBoundary.not_mem_image_of_mem_component`: the `j`-th boundary component meets
-  no point of the `i`-th collar `e_i(T² × [0, 100))`, `i ≠ j`.
-* `NearlyCuspidalBoundary.bcp03b_heights` (BCP03.b, height form): if `e_i{z < 92}` and
-  `e_j{z < 92}` are disjoint, then `d_g(x, y) ≥ √(1 − δ)(92 − z_i(x)) ≥ 1` for every `x` of
-  `e_i{z ≤ 90.5}` and every `y` of `e_j{z < 92}` (first exit, statement E.3).
-* `NearlyCuspidalBoundary.bcp03b` (BCP03.b for the source's level-90 collars): for any
-  functions `F_i`, `F_j` whose sublevels `{F ≤ 90}` lie in `e{z ≤ 90.5}` (the BCP01.c / E6
-  collars, `CuspEmbedding.bcp01_sublevel_subset`), disjoint enlarged collars give disjoint
-  `B̄_i = {F_i ≤ 90}`, `B̄_j = {F_j ≤ 90}` at distance `≥ 1`.
-* `CuspEmbedding.bcp01_sublevel_subset`: the inner collar of BCP01 (the SAME `F` as clause (c)
-  of `CuspEmbedding.bcp01`, recalled with its product structure) lies in `e{z ≤ 90 + ε}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 
@@ -35,8 +16,6 @@ universe u
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
 
-/-- The `j`-th boundary component contains no point of the `i`-th collar (`i ≠ j`): the only
-boundary points of `e_i(T² × [0, 100))` are at height `0`, i.e. on the `i`-th component. -/
 theorem NearlyCuspidalBoundary.not_mem_image_of_mem_component
     (B : NearlyCuspidalBoundary W g K δ) {i j : Fin B.count} (hij : i ≠ j) {y : W.Carrier}
     (hy : y ∈ B.component j) : y ∉ (B.collar i).toFun '' cuspDomain := by
@@ -51,9 +30,6 @@ theorem NearlyCuspidalBoundary.not_mem_image_of_mem_component
     rw [← cusp_eq_halfZero_of_height_eq_zero hz]
   exact (Set.disjoint_left.mp (B.disjoint hij)) hpi hy
 
-/-- **BCP03.b, height form.** If the enlarged collars `e_i{z < 92}` and `e_j{z < 92}` are
-disjoint, every point of `e_i{z ≤ 90.5}` is at distance `≥ 1` (for `δ ≤ 1/2`) from every point of
-`e_j{z < 92}`; in particular `e_i{z ≤ 90.5}` and `e_j{z ≤ 90.5}` are disjoint. -/
 theorem NearlyCuspidalBoundary.bcp03b_heights (B : NearlyCuspidalBoundary W g K δ)
     (hδ : δ ≤ 1 / 2) {i j : Fin B.count}
     (hdisj : Disjoint ((B.collar i).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})
@@ -73,10 +49,6 @@ theorem NearlyCuspidalBoundary.bcp03b_heights (B : NearlyCuspidalBoundary W g K 
     exact Real.sqrt_le_sqrt (by linarith)
   nlinarith
 
-/-- **BCP03.b for the level-90 collars.** Let `F_i`, `F_j` be functions whose sublevels
-`{F ≤ 90}` lie in `e{z ≤ 90.5}` (the inner collars of BCP01.c). If the enlarged collars
-`e_i{z < 92}` and `e_j{z < 92}` are disjoint, then `{F_i ≤ 90}` and `{F_j ≤ 90}` are disjoint
-and every two of their points are at distance `≥ 1` (for `δ ≤ 1/2`). -/
 theorem NearlyCuspidalBoundary.bcp03b (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 2)
     {i j : Fin B.count}
     (hdisj : Disjoint ((B.collar i).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})
@@ -97,10 +69,6 @@ theorem NearlyCuspidalBoundary.bcp03b (B : NearlyCuspidalBoundary W g K δ) (hδ
   have h1 : (0 : ℝ≥0∞) < ENNReal.ofReal 1 := by norm_num
   exact absurd (h1.trans_le h) (lt_irrefl 0)
 
-/-- **The inner collar of BCP01 lies in `e{z ≤ 90 + ε}`.** With `F` and `η` of
-`CuspEmbedding.bcp01` (clause (c): `{F ≤ 90} = e{z ≤ 2 ∨ (z ≤ 98 ∧ η ≤ 90)}`, a smooth compact
-manifold with boundary `X ∪ {F = 90}`, diffeomorphic to `T² × [a, 90]`), every point of
-`{F ≤ 90}` is `e p` with `z(p) ≤ 90 + ε`. -/
 theorem CuspEmbedding.bcp01_sublevel_subset {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ (η F : W.Carrier → ℝ) (a : ℝ) (har : a < 90), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
@@ -113,7 +81,7 @@ theorem CuspEmbedding.bcp01_sublevel_subset {X : Set W.Carrier} (e : CuspEmbeddi
         (∀ y : {x : W.Carrier // F x ≤ 90}, (𝓡∂ 3).IsBoundaryPoint y ↔
           (y.1 ∈ X ∨ F y.1 = 90)) ∧
         haveI : Fact (a < 90) := ⟨har⟩
-        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc a 90)
+        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc a 90)
             {x : W.Carrier // F x ≤ 90} ∞,
           (∀ p, F (D p).1 = p.2.1) ∧ ∀ p, (D p).1 ∈ X ↔ p.2.1 = a := by
   obtain ⟨η, F, a, har, hη, hF, hb, -, hchar, cs, hman, -, hbd, D, hD⟩ :=

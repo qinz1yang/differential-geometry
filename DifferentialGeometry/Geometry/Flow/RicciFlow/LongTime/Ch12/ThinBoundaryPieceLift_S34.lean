@@ -1,22 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryCollar
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 
-/-!
-# CH12-S34 G2: restriction of a smooth lift of the thin collar to one piece
-
-`cuspDomain` is preconnected, so a smooth map `L : cuspDomain → C` into a compact carrier meeting the
-clopen piece `D.piece j` lands in it; the corestriction to `GC.Topology.componentCarrier C D j` is smooth.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-  GC.Endpoint DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -29,11 +22,11 @@ theorem halfSpaceOneLift_coord_S34 (p : EuclideanHalfSpace 1) :
   exact halfSpaceOneHomeomorph.symm_apply_apply p
 
 theorem isPreconnected_cuspDomain_S34 : IsPreconnected cuspDomain := by
-  have hS : IsPreconnected ((univ : Set GC.Endpoint.Torus) ×ˢ Ico (0 : ℝ) 100) :=
+  have hS : IsPreconnected ((univ : Set DifferentialGeometry.Topology.Torus) ×ˢ Ico (0 : ℝ) 100) :=
     isPreconnected_univ.prod isPreconnected_Ico
   have hcont : ContinuousOn
-      (fun q : GC.Endpoint.Torus × ℝ => ((q.1, halfSpaceOneLift q.2) : CuspHalfSpace))
-      ((univ : Set GC.Endpoint.Torus) ×ˢ Ico (0 : ℝ) 100) := by
+      (fun q : DifferentialGeometry.Topology.Torus × ℝ => ((q.1, halfSpaceOneLift q.2) : CuspHalfSpace))
+      ((univ : Set DifferentialGeometry.Topology.Torus) ×ˢ Ico (0 : ℝ) 100) := by
     refine continuousOn_fst.prodMk ?_
     exact contMDiffOn_halfSpaceOneLift.continuousOn.comp continuousOn_snd
       (fun q hq => (mem_Ico.mp hq.2).1)
@@ -48,13 +41,12 @@ theorem isPreconnected_cuspDomain_S34 : IsPreconnected cuspDomain := by
     change max q.2 0 < 100
     exact max_lt hq1 (by norm_num)
 
-/-- Corestriction of a smooth map to a (clopen) piece of a compact carrier. -/
 theorem exists_pieceLift_S34 {C : CompactCarrier.{u}} (D : C.Components) (j : Fin D.count)
     (L : CuspHalfSpace → C.Carrier) (hL : ContMDiffOn halfCollarModel C.model ∞ L cuspDomain)
     (q₀ : CuspHalfSpace) (hq₀ : q₀ ∈ cuspDomain) (hq₀j : L q₀ ∈ D.piece j) :
-    ∃ L' : CuspHalfSpace → (GC.Topology.componentCarrier C D j).Carrier,
+    ∃ L' : CuspHalfSpace → (DifferentialGeometry.Topology.componentCarrier C D j).Carrier,
       (∀ p ∈ cuspDomain, (L' p).val = L p) ∧
-      ContMDiffOn halfCollarModel (GC.Topology.componentCarrier C D j).model ∞ L' cuspDomain := by
+      ContMDiffOn halfCollarModel (DifferentialGeometry.Topology.componentCarrier C D j).model ∞ L' cuspDomain := by
   classical
   have hmem : ∀ p ∈ cuspDomain, L p ∈ D.piece j := by
     have hpre : IsPreconnected (L '' cuspDomain) :=
@@ -75,4 +67,4 @@ theorem exists_pieceLift_S34 {C : CompactCarrier.{u}} (D : C.Components) (j : Fi
     · exact congrArg Subtype.val (dite_eq_left (hmem q hq))
     · exact congrArg Subtype.val (dite_eq_left (hmem p hp))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

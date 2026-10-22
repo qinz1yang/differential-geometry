@@ -1,46 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminalWindow_P6WB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeP6M
 
-/-!
-# 窗口切片二分的非 CWP 分支：单切片 K 层形（O-CH11-P6ANCH2 G3，后缀 `_P6L2`）
-
-设计段 1b（state-O-CH11-P6ANCH）：在 event slab `j` 内部的切片 `v`（`time j.castSucc < v < time j.succ`）上，
-对点 `w` 跑 SLT 窗口版
-`RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB`
-（`θ := 1/2`），取 `H := K.prefixAt j.castSucc`、`G := (K.event j).incoming`、`t := v`、`y := w`、
-`T₀ := v − Bw/R(v, w)`、`records i _ := K.prefixRecords j.castSucc records i`（late 阈值忽略）。
-K 层输入：
-* `hslabs` / `hder` ⇐ **数据**：`K.EventSlabsDerivative Ctime qd j.castSucc`（prefix 经
-  `eventSlabsDerivative_prefixAt`）与当前 slab 的 `DerivativeBoundBefore Ctime qd v`，阈值 `qd ≤ q`
-  （Good 区不需要）；
-* pinching ⇐ `K.EventSlabsPinched`（窗口交集单调）；
-* `hnc` ⇐ K 层**区域** tested κ（G3 桥 `tested_noncollapse_eventPrefix_P6M`，`a := v − Bw/R`；O2 `hκV`
-  的合同形 = KAPPA2 `RegionalKappa_C11Q3`，逐字同形）；
-* `hnot` ⇐ K 层 late 展开形 `¬ ∃ i (T₀ ≤ time i.succ) …`（`θ = 1/2`；prefix trace 经
-  `backwardPointTraceOfPrefix`）；records 为 **late 形**（`∀ i, T₀ ≤ time i.succ → …`，与 SLT 原生一致，
-  见设计段"主形 (a) 组"）；full-family 形 = `_full` 推论；
-* `hW` / `hgrad`：incoming slab `G` 形（slab 内即 K 层 stage 度量，`stageMetric_castSucc_apply`）。
-主定理 `slice_scalar_bound_of_not_capWindowPoint_P6L2`：常数 `∃ Q Λ Dcap Rrad ζ₀ Rad Bw`（history 前）+
-上述 ⇒ `B_v(w, A/√R(v,w))` 上 `R ≤ Q R(v, w)`。即 Kdata `hslice` 的非 CWP 分支（`A := 2Dd√A' + 1`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **非 CWP 分支（单切片，K 层，late records，`_P6L2`）**：records 只对 `T₀ ≤ time i.succ` 的 late event
-（`T₀ ≤ v − Bw/R(v, w)`），`¬ CWP` 用 late 展开形（`θ = 1/2`）。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_P6L2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -121,4 +96,4 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_P6L2
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTransport
 
-/-!
-# PORT target: the interior slim stage table of a boundary supply (lane B-PORT-SLIMb)
-
-The frozen port targets (PortTargets v3.1, `docs/geometrization/chapter14/evidence/boundary/
-PortTargets-v3.1.lean.txt`, and the supplement `PortTargets-v3-supplement.lean.txt`), proved with the
-statements verbatim:
-
-* **`port_slim_interior_table_BAUGP`** — the interior half of the stage-`2` table on the ACTUAL slot
-  `actualSlotsV2_BAUGD S`: model `Kint a ∘ Ψ a` (`Kint a = id`, `Ψ a = slimStageModel_BPS`, SGP04's full model
-  `sgpFullGraph_BAUGP` of the slim centre `a`), own coordinate `Pc a = slimStageOwn_BPS`, radius preimages
-  `rpre`, core preimages `pre` and references `ref`, with (M), (OWN), (Q), (TG), (SEL), (LOC), (COV), (PRE),
-  (MCb), (PP-int), (SB-int), (FM*-int), (ZB*-int). Closed twin `exists_slimStagePlanes_PLN` and its
-  structure theorems; boundary inputs: SGP04 on the boundary family (`slim_row_supply_BPS`), the slim
-  marker layer (`BoundaryPortSlimMarkers`), the pointwise clauses (`BoundaryPortSlimClauses`, `…ClausesB`).
-* **`port_slim_cloud_scale_BAUGP`** — (PRE~): two preimages of one point of `S̃₂` have `ρ(q₁) ≤ 5/3·ρ(q₂)`.
-
-The clause lemmas `slimTable_*_BPS` state each clause for the chosen data (fixed supply).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +28,6 @@ section GenericAxis
 
 variable {τ : Type*} [Fintype τ]
 
-/-- The first axis coordinate of the block `t`, a `1`-Lipschitz functional on the block space. -/
 def blockAxisCLM_BPS (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun z => (z t).fst 0
@@ -82,7 +62,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM) (sgnf cf zsgnf zcf : S.SlimIdx_BAUGD → W.pieceInterior ⊤ → ℝ)
 
-/-- The slim centres are the stage-`2` centres. -/
 theorem stageCentres_two_BPS :
     S.stageCentres_BIF 2 = (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -90,8 +69,6 @@ theorem stageCentres_two_BPS :
   rfl
 
 open Classical in
-/-- **The stage-`2` model** `Ψ a`: SGP04's full model `slimModelOf_BPS` of the slim centre `a` with the
-chosen signs and translations (zero off the centres). -/
 def slimStageModel_BPS (a : W.pieceInterior ⊤) : ℝ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -101,7 +78,6 @@ def slimStageModel_BPS (a : W.pieceInterior ⊤) : ℝ → BlockSpace (fun _ : S
       (zcf ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩)
   else 0
 
-/-- At a slim centre, `Kint a ∘ Ψ a = id ∘ Ψ a` is SGP04's model of `a`. -/
 theorem slimStageModel_comp_BPS {a : W.pieceInterior ⊤}
     (ha : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -116,8 +92,6 @@ theorem slimStageModel_comp_BPS {a : W.pieceInterior ⊤}
   rfl
 
 open Classical in
-/-- **The own coordinate** `Pc a`: the first axis coordinate of the own block of `a` (zero off the
-centres). -/
 def slimStageOwn_BPS (a : W.pieceInterior ⊤) : BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -132,7 +106,6 @@ theorem slimStageOwn_of_mem_BPS {a : W.pieceInterior ⊤}
   unfold slimStageOwn_BPS
   rw [dite_eq_left ha]
 
-/-- **(M)** global `C²` bounds of `Kint a ∘ Ψ a`. -/
 theorem slimTable_M_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hsgn : ∀ i j, |sgnf i j| ≤ 1) (hzsgn : ∀ i k, |zsgnf i k| ≤ 1) :
@@ -151,7 +124,6 @@ theorem slimTable_M_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ
   exact ⟨(S.contDiff_slimModelOf_BPS _ _ _ _ _).of_le (by simp), fun u =>
     S.slimModelOf_bounds_BPS _ _ _ _ _ hΔ1 hΛ hΛΔ he hT hσs hσs1 (hsgn _) (hzsgn _) u⟩
 
-/-- **(OWN)** the own coordinate is a `1`-Lipschitz left inverse of the model, exact on the core. -/
 theorem slimTable_OWN_BPS :
     letI := inducedMetricSpace S.completion.metric
     ∀ a ∈ S.stageCentres_BIF 2, (∀ z, ‖S.slimStageOwn_BPS a z‖ ≤ ‖z‖) ∧
@@ -176,7 +148,6 @@ theorem slimTable_OWN_BPS :
       rw [← mul_assoc, inv_mul_cancel₀ hra.ne', one_mul]
     simpa [planeAxis_apply] using hk
 
-/-- **(Q)** the model takes values in `Q₃^∂`. -/
 theorem slimTable_Q_BPS :
     ∀ a ∈ S.stageCentres_BIF 2, ∀ u,
       blockRestrict (S.stageTagsV2_BAUGD 2) ((⇑(ContinuousLinearMap.id ℝ
@@ -190,7 +161,6 @@ theorem slimTable_Q_BPS :
   rw [S.slimStageModel_comp_BPS sgnf cf zsgnf zcf ha']
   exact S.slimModelOf_blockRestrict_BPS _ _ _ _ _ u
 
-/-- **(TG)** value and derivative comparison on the threshold-`8` reference core. -/
 theorem slimTable_TG_BPS {eg : ℝ}
     (hTG : ∀ i : S.SlimIdx_BAUGD, ∀ x : W.pieceInterior ⊤,
       (letI := inducedMetricSpace S.completion.metric
@@ -228,7 +198,6 @@ variable (jref : (actualSlotsV2_BAUGD S).stageCloud 2 → S.SlimIdx_BAUGD)
   (pre : (actualSlotsV2_BAUGD S).stageCloud 2 → W.pieceInterior ⊤)
   (rpre : (actualSlotsV2_BAUGD S).stageCloudEnlarged 2 → W.pieceInterior ⊤)
 
-/-- **(SEL)**, model preimages: references in the stage centres, core-`7` preimages in `D_a`. -/
 theorem slimTable_SEL_BPS (hΔ0 : 0 < Δ)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 1000000 * Δ * S.rho (jref x).1) ∧
@@ -249,7 +218,6 @@ theorem slimTable_SEL_BPS (hΔ0 : 0 < Δ)
   rw [stageDomain_two_BPS]
   exact hd.trans h1
 
-/-- **(LOC)** FC03 localization near a cloud point. -/
 theorem slimTable_LOC_BPS {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (hR : sg / Γ < 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 1000000 * Δ * S.rho (jref x).1) ∧
@@ -276,7 +244,6 @@ theorem slimTable_LOC_BPS {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (hR : sg / Γ < 1 / 10
   have hloc := S.slim_localization_BPS hΔ1 (jref ⟨x, hx⟩) h.1 h.2.1 hR hb
   exact ⟨q, hloc.1, hloc.2, hq⟩
 
-/-- **(COV)** coverage of the coordinate ball by core points of `S̃₂`. -/
 theorem slimTable_COV_BPS {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (h2sg : 2 * sg / Γ ≤ 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 1000000 * Δ * S.rho (jref x).1) ∧
@@ -296,7 +263,6 @@ theorem slimTable_COV_BPS {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (h2sg : 2 * sg / Γ �
   rw [Real.norm_eq_abs] at hu
   exact S.slim_coverage_BPS hΔ1 (jref ⟨x, hx⟩) h.2.1 (hu.trans h2sg)
 
-/-- **(PRE)** every preimage of a cloud point lies in the core-`8` ∩ `D_a` of its reference. -/
 theorem slimTable_PRE_BPS (hΔ0 : 0 < Δ)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 1000000 * Δ * S.rho (jref x).1) ∧
@@ -314,7 +280,6 @@ theorem slimTable_PRE_BPS (hΔ0 : 0 < Δ)
   exact (S.slim_preimage_core_BPS hΔ0 (jref ⟨x, hx⟩) h.1 (by linarith only [h.2.1, hΔ0])
     (hq.trans h.2.2.symm)).1
 
-/-- **(MCb)** radius comparability on `S̃₂` for every selection of preimages. -/
 theorem slimTable_MCb_BPS {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     ∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
@@ -343,7 +308,6 @@ theorem slimTable_MCb_BPS {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0
   have e2 : 5 / 3 * (sg * S.rho (sel x).val) = sg * (5 / 3 * S.rho (sel x).val) := by ring
   exact ⟨by rw [e1]; exact h1, by rw [e2]; exact h2⟩
 
-/-- **(PP-int)** small-marker kernel at every preimage. -/
 theorem slimTable_PP_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
@@ -374,7 +338,6 @@ theorem slimTable_PP_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * �
     h.1 (by linarith only [h.2.1, hΔ0]) (hq.trans h.2.2.symm) m hm
     (S.slimEta_BIF (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) v
 
-/-- **(SB-int)** the whole small block of the model vanishes. -/
 theorem slimTable_SB_BPS (hΔ0 : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     ∀ a ∈ S.stageCentres_BIF 2, ∀ m : S.MarkerIdx_BAUGC,
       S.rho (S.markerCentre_BAUGC m) ≤ smallBlockFactor_BAUGC 2 * S.rho a →

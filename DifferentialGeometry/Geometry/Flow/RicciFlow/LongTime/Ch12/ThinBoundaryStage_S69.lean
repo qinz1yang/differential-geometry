@@ -5,31 +5,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateCutAssembl
 
 set_option autoImplicit false
 
-/-!
-# CH12-S69 G1a: the stage-level `NearlyCuspidalBoundary` of a non-core block
-
-On the stage `postStage F.observation t` (no transport): from the S51/S62 producer facts
-(`exists_phi_S51`, `phi_col_S51`, `phi_out_S62`, `phi_emb_S51`, `phi_imm_S51`, `phi_err_S62`,
-the torus diameter bound) and `noleft_of_noncore_S51`, `nearlyCuspidal_of_collars_S39` gives a
-`NearlyCuspidalBoundary` of size `max δ (√(1+δ) · D₀)` of the block `j` of the real cut of `C`
-(`δ = B.accuracy t`, `D₀ = e^{-level/2} D_m`).
--/
-
 noncomputable section
 
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
-  DifferentialGeometry.Geometry.Collapse GC.Topology GC.GraphManifold
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- **G1a (stage).**  See the module docstring. -/
 theorem ncb_stage_S69 {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     (D : TruncatedCutData_IF4 B.toCores t)
     (hball : ∀ i (q : Fin (D.base i).count) (p : CuspHalfSpace), p.2.val 0 ≤ D.level + 200 →
@@ -70,4 +59,4 @@ theorem ncb_stage_S69 {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht 
     (fun i => phi_err_S62 B ht D hball C _ _ (hφ _) (hsm _))
     (fun i x y => hdiam _ _ x y)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

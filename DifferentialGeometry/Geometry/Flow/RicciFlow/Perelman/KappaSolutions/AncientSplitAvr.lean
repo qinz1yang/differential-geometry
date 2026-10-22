@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -70,6 +70,6 @@ theorem ancientKappa_null_plane_asymptoticVolumeRatio_eq_zero {kappa : ℝ}
   exact cylinderCover_asymptoticVolumeRatio_eq_zero (I := I)
     (F.S.family.metric t) hdim hSphere Psi hslice p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

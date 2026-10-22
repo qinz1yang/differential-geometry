@@ -63,7 +63,6 @@ theorem IsParallelSet.inner_covariantDerivative_eq_zero_of_fiberInfDist_localMax
 open DifferentialGeometry (SmoothRiemannianMetric)
 open DifferentialGeometry.Geometry.Connection
 
-
 theorem IsParallelSet.inner_hessian_nonpos_of_fiberInfDist_localMax
     {cov : CovariantDerivative I F V} {K : Set (TotalSpace F V)}
     (hK : cov.IsParallelSet K) (hcov : ContMDiffCovariantDerivative cov ∞)
@@ -136,7 +135,6 @@ theorem IsParallelSet.inner_rawBundleConnLap_nonpos_of_fiberInfDist_localMax
   exact Finset.sum_nonpos (fun _ _ =>
     hK.inner_hessian_nonpos_of_fiberInfDist_localMax hcov hmetric (LeviCivita g) hx hσ p ν hν hνnorm
       hcontact hmax _)
-
 
 theorem IsParallelSet.exists_projection_support_of_fiberInfDist_localMax
     {cov : CovariantDerivative I F V} {K : Set (TotalSpace F V)}

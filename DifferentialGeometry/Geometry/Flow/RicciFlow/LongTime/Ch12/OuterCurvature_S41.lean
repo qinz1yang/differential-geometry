@@ -11,17 +11,14 @@ open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Coll
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- (S41 bridge 3) At every point `z` of the doubled buffer ball, a smooth metric `q` on the model
-with the pullback germ of `gb` at `z`, whose C^j distance (`j ≤ 2`) to `h` is `< accuracy t`
-(from `buffer_error`), and with the same sectional lower bounds as `gb` at `φ z`. -/
 theorem bufferedMap_curvature_bridge_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation t).Carrier)
     (hgb : ∀ w, localPullInner (I := 𝓡 3) (J := 𝓡 3) gb (B.map i t ht) w =
@@ -49,7 +46,6 @@ theorem bufferedMap_curvature_bridge_S41 {P : OrientedThreeStage.{u}} {g : P.Met
   rw [key]
   exact herr
 
-/-- An orthonormal pair at a point of a 3-dimensional model. -/
 theorem exists_orthonormal_pair_model_S41 (H : FiniteVolumeHyperbolicModel.{u})
     (y : H.Carrier) :
     ∃ u v : TangentSpace (𝓡 3) y, H.metric.inner y u u = 1 ∧ H.metric.inner y v v = 1 ∧
@@ -71,10 +67,8 @@ theorem exists_orthonormal_pair_model_S41 (H : FiniteVolumeHyperbolicModel.{u})
   obtain ⟨u, q, hu, hq, huq, -⟩ := DifferentialGeometry.Geometry.exists_orthonormal_pair_sectional_quotient H.metric y v w hli
   exact ⟨u, q, hu, hq, huq⟩
 
-/-- **(G1, hUp)** For late `t` and every `y ∈ B(x_i, n)`, some plane at `φ y` has
-`sec ḡ_t < -1/8` (the model has curvature `-1/4`; the buffer error is `< accuracy t`). -/
 theorem hUp_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
     ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
         ¬ SectionalBoundedBelowAt (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
@@ -118,4 +112,4 @@ theorem hUp_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hmodel
   exact fun hs => hnot ((hiff _).mpr hs)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

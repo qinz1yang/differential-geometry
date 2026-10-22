@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection
@@ -237,7 +237,7 @@ theorem exists_terminal_slice_constant_rank_and_parallel_kernel
     fun t ht => slice_mem_nonnegativeCone F hK
       (by simpa only [hK.carrier_eq, Set.mem_Iic] using ht.le)
   obtain ⟨t₀, ht₀, q, hq, hconst⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_curvatureOperatorImageAt_finrank_eq_on_past_interval
+    DifferentialGeometry.RicciFlow.exists_curvatureOperatorImageAt_finrank_eq_on_past_interval
       F.S F.isSolution hdimE hreg hR
   refine ⟨t₀, ht₀, q, hq, ?_, ?_⟩
   · intro t ht x
@@ -245,7 +245,7 @@ theorem exists_terminal_slice_constant_rank_and_parallel_kernel
   · intro t htt₀
     have hmid : t < (t + t₀) / 2 := by linarith
     have hle : (t + t₀) / 2 ≤ t₀ := by linarith
-    refine DifferentialGeometry.PDE.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
+    refine DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
       F.S F.isSolution hdimE (a := t - 1) (b := (t + t₀) / 2) (t := t)
       ⟨by linarith, hmid⟩ ?_ ?_ q ?_
     · intro r hr
@@ -289,6 +289,6 @@ theorem curvatureOperatorImageAt_finrank_prod_real_ne_two
 
 end TerminalProductRankWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

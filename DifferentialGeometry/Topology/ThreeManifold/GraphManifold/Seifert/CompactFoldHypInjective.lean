@@ -1,38 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 
-/-!
-# Injectivity of the hyperbolic compact fold before the core replacement
-
-Lane CF-H3i, tier 3 (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, curvature `-1`; the flat model is
-`CompactFoldEuclidInjective`). The piecewise map `hypPreFold σ L` is injective on the whole
-triangle minus `v₃ = 0` (`injOn_hypPreFold_of` for a layout `L` satisfying the parameter
-inequalities of `hypLayout_params` and the lens separation of `norm_gt_of_lensRegion`;
-`injOn_hypPreFold` for `hypLayout σ`). The triangle minus `0` splits into four regions, with
-`κ = compactProfileSlope`:
-* `hypRegionOne = {canon 0 < -e}`: the map is `cornerOne` (the apex germ there is its restriction)
-  and `‖E - 3/2‖ = hypInnerRadial (hd 0) < 3/2 - κe`;
-* `hypRegionTwo = {canon 1 < -e}`: `cornerTwo`, `‖E + 3/2‖ < 3/2 - κe` (the two regions are
-  disjoint since `canon 0 + canon 1 ≥ 0` on the triangle);
-* `hypRegionLens = {canon 0, canon 1 ≥ -e, lensCoord < β}`: `bridgeTwo`, `‖E ∓ 3/2‖ ≥ 3/2 - κe`
-  and `‖E‖ < 3/2` (the outer germ is excluded by the lens separation);
-* `hypRegionThree` (the rest): `cornerThree` (the outer germ is its restriction), `‖E‖ > 13/5` and
-  `‖E ∓ 3/2‖ ≥ 3/2 - κe` (inside the outer blend `‖E‖ ≥ 3`, beyond it the angle lies between the
-  two bridge angles about `0`).
-So the images of the regions are pairwise disjoint. On a corner region the modulus fixes the
-pseudo-hyperbolic distance to the vertex (the radial profiles are strictly monotone,
-`strictMonoOn_hypInnerRadial`, `strictAntiOn_hypOuterRadial`), and the angle, which lies in
-`[0, π]`, is strictly monotone along the hyperbolic circle of that distance inside the closed
-sector: the circle is `hypArc v u ϖ φ = mobInv v (u ϖ e^{iφ})` with `hcirc v (hypArc φ) t =
-hypArc (φ + t)` (`hcirc_hypArc`), and every validity condition of the angle derivative of
-`CompactFoldHypCorners` holds on the open sector arc whether or not it stays in the triangle
-(`hypArcOne_valid`, `hypArcTwo_valid`, `hypArcThree_valid`), so two points with the same
-distance and the same angle coincide (`hypArc_eq_of_angle`, `eq_of_cornerOne`, …). On the lens
-the moduli fix `hd 0` and `hd 1`; in the coordinate `W = rotTwo z` these fix `Re W` (from the
-two-circle identity `norm_mob_ofReal_sq`) and `|W|`, and `Im W ≥ 0` fixes the point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +8,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -1134,4 +1102,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

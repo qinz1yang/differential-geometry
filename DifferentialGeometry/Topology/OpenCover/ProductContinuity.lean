@@ -1,6 +1,7 @@
 import Mathlib.Topology.ContinuousOn
 import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Topology.Sets.Opens
+
 set_option autoImplicit false
 open Set TopologicalSpace Filter
 

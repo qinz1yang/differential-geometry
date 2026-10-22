@@ -10,7 +10,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -36,7 +36,6 @@ theorem SmoothDisk.isotopyVelocity_boundary_eq_curve_velocity
   intro t ht
   rw [htrace, hboundary t ht, sigma.lift_eq]
   rfl
-
 
 theorem SmoothDisk.boundaryCurvatureVelocity_eq_curve_curvatureVector [FiniteDimensional ℝ E]
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
@@ -115,7 +114,6 @@ theorem SmoothDisk.boundaryTangent_eq_deriv_lift_smul_loopVelocity
   rw [hleft, ← hchain, htracechain, loopVelocity, ← map_smul]
   simp only [smul_eq_mul, mul_one]
 
-
 theorem SmoothDisk.boundaryAreaError_isotopy_eq_curve_areaError [FiniteDimensional ℝ E]
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -159,12 +157,9 @@ theorem SmoothDisk.boundaryAreaError_isotopy_eq_curve_areaError [FiniteDimension
   · exact hcontinuous
   · exact hperiodic
 
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
-
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -249,10 +244,9 @@ theorem areaError_eq_of_subset
     simp only [CurveMap.normalVelocityError, hvel x]
   simp only [CurveMap.areaError, CurveMap.integral, CurveMap.normSq, hnormal]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 open DifferentialGeometry.Geometry.Curvature
@@ -290,7 +284,7 @@ theorem SmoothDisk.boundaryAreaError_isotopy_eq_areaError [CompactSpace Q]
     γ ht hslice Phi hid hboundary hcont
     (CurveMap.periodic_normalVelocityError_density G (curveOfLoopFamily γ) hγ hi ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 

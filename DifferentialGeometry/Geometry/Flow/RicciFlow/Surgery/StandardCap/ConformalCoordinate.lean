@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter
 open scoped ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 def conformalCoordinate (r : ℝ) : ℝ :=
   Real.sqrt 2 * ∫ t in transitionEnd..r, (warpingFunction t)⁻¹
@@ -198,4 +198,4 @@ theorem deriv_conformalRadius (z : ℝ) :
     deriv conformalRadius z = warpingFunction (conformalRadius z) / Real.sqrt 2 :=
   (hasDerivAt_conformalRadius z).deriv
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

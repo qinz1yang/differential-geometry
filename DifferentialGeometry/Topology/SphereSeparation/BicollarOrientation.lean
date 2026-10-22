@@ -45,7 +45,6 @@ theorem upperAxis_connected {a : ℝ} (c : AxialInterval a) :
   rw [← hrange]
   exact isConnected_range hf
 
-
 theorem isConnected_lowerHalfImage
     {N : Type*} [TopologicalSpace N] {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ)
@@ -53,7 +52,6 @@ theorem isConnected_lowerHalfImage
     IsConnected (lowerHalfImage Φ c) :=
   (isConnected_sphereTwo.prod (lowerAxis_connected c)).image Φ
     hΦ.continuousOn
-
 
 theorem isConnected_upperHalfImage
     {N : Type*} [TopologicalSpace N] {a : ℝ}

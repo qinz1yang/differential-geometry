@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCornerSectionRM1
 
-/-!
-# BCF02 rim clauses, G2: `hV` and `hF` as derived theorems (lane S-RIM81)
-
-External review 81 (b), D81-4: from the existing interface (`face_complete`, `local_single`,
-`face_smooth` at the zeros, `transverse`, the open edge parent with its rank clauses, the
-closedness of `M₂`) and WITHOUT any two-sided description of `M₂` across the rim:
-
-* **`BoundaryGaf02ChainE.verticalFace_subset_remainder_RM1`** (`hV : V_e ⊆ R_c`): a point `p` of
-  `V_e` off `∂M₂` is an interior point of `M₂` with `dT ≠ 0` (rank two against rank one), so `M₂`
-  has points with `T > 4Δ` near `p`; a point of `V_e` on `∂M₂` carries an active label, and the
-  corner section (`exists_corner_section_RM1`) gives interior points of `M₂` with `u > 0`,
-  `T = 4Δ`, hence (moving up in `T`) interior points of `M₂` with `T > 4Δ`;
-* **`BoundaryGaf02ChainE.remainder_inter_frontier_subset_RM1`** (`hF : R_c ∩ ∂M₂ ⊆
-  ∂M₂ ∖ int_{∂M₂} H_e`): at a corner point, the segment `u ∈ [-σ, σ]` at height `T = 4Δ + ε`
-  joins an interior point of `M₂` (`u = σ`) to a point off `M₂` (`u = -σ`), so it meets `∂M₂` at a
-  point with `T > 4Δ`, i.e. outside `H_e`.
-
-The target of `hF` keeps `∂M₂ ∖ int_{∂M₂} H_e` (not `H_e`'s relative frontier).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,8 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- A continuous section over `V` at the base point `(a, b)`: a neighbourhood of `s (a, b)` contains
-`s (a, b + ε)` for all small `ε`. -/
 theorem eventually_section_mem_RM1 {X : Type*} [TopologicalSpace X] {V : Set (ℝ × ℝ)}
     (hV : IsOpen V) {s : ℝ × ℝ → X} (hsc : ContinuousOn s V) {a b : ℝ} (hab : (a, b) ∈ V)
     {G : Set X} (hG : G ∈ 𝓝 (s (a, b))) :
@@ -56,7 +34,6 @@ theorem eventually_section_mem_RM1 {X : Type*} [TopologicalSpace X] {V : Set (�
   exact (hι.eventually (hV.mem_nhds hab)).and
     (((hsc.continuousAt (hV.mem_nhds hab)).tendsto.comp hι).eventually_mem hG)
 
-/-- A preconnected set meeting `M` and its complement meets the frontier of `M`. -/
 theorem inter_frontier_nonempty_of_isPreconnected_RM1 {X : Type*} [TopologicalSpace X]
     {S M : Set X} (hS : IsPreconnected S) (h1 : (S ∩ M).Nonempty) (h2 : (S \ M).Nonempty) :
     (S ∩ frontier M).Nonempty := by
@@ -95,7 +72,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`hV` (review 81 (b), D81-4): `V_e ⊆ R_c`** from the interface alone. -/
 theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (er : BoundaryRelativeEdgeRestrictionV2 Kc) : Kc.verticalFace ⊆ Kc.remainder := by
@@ -104,7 +80,6 @@ theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
   refine ⟨hpM, fun hrel => ?_⟩
   obtain ⟨-, O, hOo, hpO, hOsub⟩ := mem_relInterior_iff_BCF.mp hrel
   have hpU : p ∈ Bs.edgeParent := Bs.source_one_subset_edgeParent_BIFc hpX
-  -- a point of `O ∩ M₂` above the rim contradicts `O ∩ M₂ ⊆ P_e ⊆ X₂ ⊆ {T ≤ 4Δ}`
   have key : ∀ q, q ∈ O → q ∈ Kc.M₂ → 4 * Δ < C.toChain.heightRatio q → False := by
     intro q hqO hqM hqT
     have hqX : q ∈ Bs.source 1 := (hOsub ⟨hqO, hqM⟩).2
@@ -114,7 +89,7 @@ theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
       (not_isBoundaryPoint_of_mem_source_G6C WF hpX)
   by_cases hpF : p ∈ frontier Kc.M₂
-  · -- corner: a labelled face passes through `p`
+  ·
     obtain ⟨V, hV, hV0, s, hsc, hs1, hs2, -⟩ :=
       C.exists_corner_section_RM1 WF er ⟨hpF, hpX⟩ hpT (hOo.mem_nhds hpO)
     have hσ : ∀ᶠ σ in 𝓝[>] (0 : ℝ), (σ, 4 * Δ) ∈ V := by
@@ -136,7 +111,7 @@ theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hqT]
     change 4 * Δ < 4 * Δ + ε
     exact lt_add_of_pos_right _ hε0
-  · -- off `∂M₂`: an interior point with `dT ≠ 0`
+  ·
     have hpint : p ∈ interior Kc.M₂ := by
       by_contra h
       exact hpF ⟨subset_closure hpM, h⟩
@@ -157,10 +132,6 @@ theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hqt]
     exact hy
 
-/-- **`hF` (review 81 (b), D81-4): `R_c ∩ ∂M₂ ⊆ ∂M₂ ∖ int_{∂M₂} H_e`** from the interface alone.
-A point of `R_c ∩ ∂M₂` that is relatively interior to `H_e` would lie on the rim
-(`P_e ∩ R_c ⊆ V_e`); the corner section then gives, at height `T = 4Δ + ε`, a segment from an
-interior point of `M₂` to a point off `M₂`, which meets `∂M₂` above the rim, i.e. outside `H_e`. -/
 theorem remainder_inter_frontier_subset_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (er : BoundaryRelativeEdgeRestrictionV2 Kc) :
@@ -178,7 +149,6 @@ theorem remainder_inter_frontier_subset_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain
     C.exists_corner_section_RM1 WF er hpH hpT (hOo.mem_nhds hpO)
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hV _ hV0
   have hσ : 0 < r / 2 := half_pos hr
-  -- the points `(τ, 4Δ + ε)` with `|τ| ≤ r / 2`, `|ε| < r / 2` lie in `V`
   have hmem : ∀ τ ε : ℝ, |τ| ≤ r / 2 → |ε| < r / 2 → (τ, 4 * Δ + ε) ∈ V := by
     intro τ ε hτ hε
     refine hball ?_

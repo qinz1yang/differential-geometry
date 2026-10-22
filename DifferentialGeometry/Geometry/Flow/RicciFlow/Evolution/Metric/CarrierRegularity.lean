@@ -8,7 +8,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Geometry.Curvature CanonicalNeighborhood.FiniteHorn
 
@@ -29,7 +29,7 @@ theorem solution_chartGramOp_spatial_fderiv_continuousOn_closed
   exact chartGramOp_spatial_fderiv_continuousOn S.family p (fun _ hz => hz.2)
     (solution_chartGram_jets_continuousOn_closed S hS hac hcb hslab hreg p 1)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -37,7 +37,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -77,6 +77,6 @@ theorem solution_chartGramOp_spatial_fderiv_continuousOn_carrier
   filter_upwards [hlow, self_mem_nhdsWithin] with z hz hzmem
   exact ⟨⟨hz.le, hzmem.1⟩, hzmem.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic
 open Set Bundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -327,4 +327,4 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
   have hw : 1 ≤ (t+1)^k := one_le_pow₀ (by linarith [ht.1])
   exact (le_mul_of_one_le_left (nablaKRm04NormSqIntrinsic_nonneg S k t x) hw).trans hh
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

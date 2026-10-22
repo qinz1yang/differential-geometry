@@ -9,9 +9,9 @@ open Set
 
 open scoped Topology Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -217,4 +217,4 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_extinctAbove_
   exists_poincare_controlled_extinction_of_retainedCoreTower_extinctBy M g T hbfr hctrl
     (T.toObservationTower.extinctBy_of_extinctAbove_lt hBB' h)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

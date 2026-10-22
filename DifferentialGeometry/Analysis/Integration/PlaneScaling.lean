@@ -115,8 +115,6 @@ open Set MeasureTheory
 
 namespace DifferentialGeometry.Analysis
 
-
-
 theorem preimage_smul_ball_zero_plane {a : ℝ} (ha : 0 < a) (R : ℝ) :
     (fun x : EuclideanSpace ℝ (Fin 2) => a • x) ⁻¹' Metric.ball 0 R =
       Metric.ball 0 (R / a) := by

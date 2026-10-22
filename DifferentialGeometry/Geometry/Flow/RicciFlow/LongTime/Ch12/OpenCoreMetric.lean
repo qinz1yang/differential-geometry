@@ -7,13 +7,10 @@ noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-/-- The unscaled pullback has curvature `-1/4`, is complete, and has exactly
-the volume of the original model. This is the metric before the Thurston
-structure's conventional rescaling to curvature `-1`. -/
 theorem hyperbolicMetric_pullback_CX1 (H : FiniteVolumeHyperbolicModel.{u})
     {M : Type v} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -47,4 +44,4 @@ theorem hyperbolicMetric_pullback_CX1 (H : FiniteVolumeHyperbolicModel.{u})
   ext j
   fin_cases j <;> rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

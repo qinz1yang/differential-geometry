@@ -1,17 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
 
-/-!
-# All-preimage projected rank for a graph reference of any rank (TCP06; EGP07 in rank one)
-
-Blueprint `master207B.tex`, TCP06 (`thm:fibration-actual-first-cloud`, lines 5600–5670), rank clause:
-at a preimage `q` of a core point, `(TG)` gives `‖D - T L‖ ≤ e` for `D = D F_q` in the original metric,
-`T = DΦ_i(a)` (its identity component gives `‖z‖ ≤ ‖T z‖`, and `‖T‖ ≤ C`) and `L = R_i Dη_i(q)` (TCP01's
-Gram bound gives `(9/10)‖z‖ ≤ ‖L* z‖` and `‖L‖ ≤ 2`). FC06 (in the tree as
-`ContinuousLinearMap.projected_range_surjective_of_approximation`, dimension-free) then gives: the
-projection onto `im T` is onto, the normal error is at most `e`, and the nonzero singular values lie in
-`[1/2, 3C]` once `e ≤ 2/5` and `e ≤ C`. The reference `F` is arbitrary (`ℝ²` for TCP06).
--/
-
 set_option autoImplicit false
 
 namespace ContinuousLinearMap

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonReordered
 
-/-!
-# Consumers of the reordered slim bracket with LFR20's comparison (LFR20 group 4)
-
-* `slimCentre_zeroFibre_smooth_type_of_comparison`: the per-centre conclusion of
-  `slimCentre_comparison_upgrade_threshold` gives the smooth type of the entire zero fibre of the
-  same slim chart (round `S²` or flat torus `AddCircle 1 × AddCircle 1`).
-* `eventually_slim_zero_fibres_smooth_sphere_or_torus_reordered` (of
-  `eventually_simultaneous_slim_packets_with_comparison_reordered` at `εm = 1`, `Rm = 0`): the
-  smooth upgrade of `eventually_slim_zero_fibres_sphere_or_torus_reordered` — on ONE tail of
-  LPA04's reordered chain (same quantifier order as the topological version) every slim centre `j`
-  carries a slim chart `c` whose entire zero fibre, with `SlimChart.trivial`'s regular-fibre
-  structure, is smoothly diffeomorphic to the round `S²` or to the flat torus.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -53,16 +39,9 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
   SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
 
-/-- `finrank ℝ ℝ³ ≠ 0`, for the chain theorems' `NeZero` argument. -/
 local instance nezero_finrank_euclideanThree_apps_CH13CLOSE2 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-
-/-- **Per-centre consumer.** The slim-centre conclusion of
-`slimCentre_comparison_upgrade_threshold` (equivalently, of
-`eventually_simultaneous_slim_packets_with_comparison_reordered` at a slim centre) gives, for the
-same `Z`, `αs` and slim chart `c`, the smooth type of the entire zero fibre `{η_c = 0}` (with
-`SlimChart.trivial`'s regular-fibre structure): the round `S²` or the flat torus. -/
 theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (K : ℕ)
     {εm Rm β₁ : ℝ} (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -173,10 +152,6 @@ theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 
   obtain ⟨_, h₇⟩ := h₆.2.2.2
   exact ⟨Z, mZ, z, αs, c, h₇.2⟩
 
-/-- **Consumer of `eventually_simultaneous_slim_packets_with_comparison_reordered`: on ONE tail
-every slim centre's entire zero fibre is smoothly the round `S²` or the flat torus.** The smooth
-upgrade of `eventually_slim_zero_fibres_sphere_or_torus_reordered` (comparison data at `εm = 1`,
-`Rm = 0`, discarded). -/
 theorem eventually_slim_zero_fibres_smooth_sphere_or_torus_reordered
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

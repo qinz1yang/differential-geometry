@@ -1,14 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalR3AW
 
-/-!
-# F4-a（`_F4A`）模块 G3：R3AW half-arcs 的 `C^∞` up-to-endpoint 加强版
-
-`IsNodalHalfArcsAt_R3AW` 的半弧只保证 `ContDiffOn ℝ 1`；但 `nodal_half_arcs_R3AW` 的证明里
-`Γ m r = p + T (r e^{iϑ_m(r)})` 的 `ϑ_m` 在 `Ioo (-ρ₁) ρ₁` 上 `C^∞`，所以半弧在 `Icc 0 ρ` 上 `C^∞`。
-这里把证明逐字复制，仅多输出这一条（`IsNodalHalfArcsAt_F4A` = R3AW 的 notion + 每条半弧 `C^∞`），
-供 R14 / R11-RT 的 `IsCorneredJordanDisk_R13`（要闭区间到 corner 端点 `ContDiffOn ℝ ∞`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +9,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- `IsNodalHalfArcsAt_R3AW` 加上"每条半弧在 `Icc 0 ρ` 上 `C^∞`"。 -/
 def IsNodalHalfArcsAt_F4A (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (w : ℂ → ℝ) (p : ℂ) : Prop :=
   ∃ k : ℕ, 1 ≤ k ∧ (∀ j < k, iteratedFDeriv ℝ j w p = 0) ∧ iteratedFDeriv ℝ k w p ≠ 0 ∧
     ∃ (V : Set ℂ) (T : ℂ ≃L[ℝ] ℂ) (lam θ₀ ρ : ℝ) (Γ : Fin (2 * k) → ℝ → ℂ),
@@ -112,7 +102,6 @@ theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → �
     fun m r hr => hasDerivAt_arcPoint_R3AW T p (hϑat m r hr)
   have hΓnorm : ∀ m r, ‖T.symm (Γ m r - p)‖ = |r| := fun m r => norm_symm_arcPoint_R3AW T p r _
   have hΓ0 : ∀ m, Γ m 0 = p := fun m => arcPoint_zero_R3AW T p _
-  -- 零点的弧分解
   have hdecomp : ∀ z ∈ V, w z = 0 → z ≠ p → ∃ m, ∃ r ∈ Ioo 0 ρ, z = Γ m r := by
     intro z hz hwz hzp
     set y : ℂ := T.symm (z - p) with hy
@@ -275,7 +264,6 @@ theorem two_sheet_nodal_structure_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : 
   have hβ' : ∀ i, ContDiffAt ℝ ∞ (β i) p := fun i => (hβ i).contDiffAt (hO.mem_nhds hp)
   have hc' : ContDiffAt ℝ ∞ c p := hc.contDiffAt (hO.mem_nhds hp)
   have heq' := Filter.eventually_of_mem (hO.mem_nhds hp) heq
-  -- `A(p)` 正定对称
   have h00 : 0 < a 0 0 p := by
     have := hell p hp ![1, 0] (by
       intro h

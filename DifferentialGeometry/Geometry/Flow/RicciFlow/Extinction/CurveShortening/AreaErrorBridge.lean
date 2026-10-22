@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -280,4 +280,4 @@ theorem SmoothDisk.integral_boundaryNormalVelocityErrorDensity_eq_areaError
     intervalIntegral_comp_lift_mul_deriv_eq sigma _ hcontinuous hperiodic]
   simp only [CurveMap.areaError, CurveMap.integral]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

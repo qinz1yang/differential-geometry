@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
@@ -32,4 +32,4 @@ theorem contMDiffOn_perelmanPotential
       (f := fun q : ℝ × M => u q.1 q.2 / perelmanDensityPrefactor n q.1) (x := p) hq
   exact hl.neg
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

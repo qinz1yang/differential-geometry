@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRestrictOCL
 
-/-!
-# The stage geometry of the boundary landing without the cut facts (lane S-BD2)
-
-Lane O-BD1 (by S-BD2, suffix `_OBD`), group G7b (stage lift of `hlift`, part 2). On the three stages
-of G7a: the slim stage with its base sets `C₃`, slab image and face points (`ι⁻¹` of the
-decomposition's sets), the cut choice `StageCutChoice74` (`K₃ = ι⁻¹ dec.slim.K₃`, `D₃`, `C₂`, `C₁`
-the preimages of the images of the edge piece and the remainder), and the identification fields of
-`BoundaryStageGeometry74b zc`: **`exists_stageGeometry74b_OBD`**
-`Nonempty (BoundaryStageGeometry74b zc)` for EVERY zero / cusp exit `zc`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,7 +28,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 open Set Function Metric Topology
 
-/-- **Preimage of a relative interior under an embedding onto a set**. -/
 theorem preimage_subset_interior_of_relInterior_OBD {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] {ι : Y → Z} (hι : IsEmbedding ι) {R T K : Set Z} (hr : range ι = R)
     (hT : T ⊆ relInterior_BIF R K) : ι ⁻¹' T ⊆ interior (ι ⁻¹' K) := by
@@ -52,7 +40,6 @@ theorem preimage_subset_interior_of_relInterior_OBD {Y Z : Type*} [TopologicalSp
   rw [e.preimage_interior] at h2
   exact h2
 
-/-- Compactness of the preimage of a compact subset of the range of an embedding. -/
 theorem isCompact_preimage_of_subset_range_OBD {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] {ι : Y → Z} (hι : IsEmbedding ι) {K : Set Z} (hK : IsCompact K)
     (hKr : K ⊆ range ι) : IsCompact (ι ⁻¹' K) :=
@@ -69,15 +56,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The stage geometry of the boundary landing, without the cut facts** (G7b): for every
-zero / cusp exit `zc`, the three stages of G7a, the slim base sets, the cut choice and all the
-identification fields of `BoundaryStageGeometry74b zc`. -/
 theorem exists_stageGeometry74b_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier))

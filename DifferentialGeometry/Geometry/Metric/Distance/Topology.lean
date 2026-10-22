@@ -72,5 +72,4 @@ theorem exists_pos_forall_riemannianEDistOf_lt_of_norm_sub_lt
     exact absurd (hδ (x, y) (not_lt.mp hle)) (not_le.mpr hxy)
   simpa only [hdist x y] using hlt
 
-
 end DifferentialGeometry.SmoothRiemannianMetric

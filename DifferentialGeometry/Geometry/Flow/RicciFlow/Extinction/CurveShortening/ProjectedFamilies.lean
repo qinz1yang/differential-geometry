@@ -7,7 +7,7 @@ open scoped Manifold ContDiff Topology
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -59,13 +59,13 @@ theorem exists_contractible_regular_family_of_pathConnected
       exact Subtype.ext (hinit p)
   exact (ContinuousMap.Homotopic.refl contractibleRegularLoopInclusion).comp hh
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -110,13 +110,13 @@ theorem continuous_embedded_spatial_jets_of_smoothCylinder
       (f := fun y => e.map ((c q.1).lift y q.2.1))
       (fun y => congrArg e.map ((c q.1).lift_add_period q.2.1 y)) m x
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -165,13 +165,13 @@ theorem exists_regular_family_of_smoothCylinder
   · intro m
     exact continuous_embedded_spatial_jets_of_smoothCylinder e hab hc hs m
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -270,13 +270,13 @@ theorem continuous_projection_of_smoothProductCylinder
   rw [sub_add_sub_cancel] at htriangle
   exact htriangle.trans (add_le_add (hproj.trans (hb q hq)) (hb₀ q hq))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -330,6 +330,6 @@ theorem exists_projected_regular_family
         ((continuous_fst.prodMk (continuous_const (y := t))).prodMk continuous_snd)
       exact h.congr fun q => by rw [hp]; rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

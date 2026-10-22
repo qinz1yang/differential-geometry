@@ -1,23 +1,14 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38Row
 
-/-!
-# Consumer of FC38's row: every point of the actual remainder lies on a WHOLE smooth circle fibre
-
-Lane S-FC-WRAP, group G2 (suffix `_FCW`). From `fc38_row_FCW`: the actual remainder `M₃` lies in
-GAF07's circle region `X₁` (conjunct 2), and GAF07's circle row (conjunct 1, item (7)) then puts
-every point `x ∈ M₃` on a whole circle fibre of `π₁E`: the image of a smooth embedding of `Circle`
-that equals the whole fibre `(π₁E)⁻¹{π₁E x}` and is connected.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,9 +36,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **Consumer of FC38**: for ZSP04's `K₃` and the actual pieces `Z, M₁, M₂, A, M₃` of FDC03, every
-point of `M₃` lies on a whole connected circle fibre of `π₁E`, the image of a smooth embedding of
-`Circle`. -/
 theorem fc38_remainder_fibres_FCW
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2)

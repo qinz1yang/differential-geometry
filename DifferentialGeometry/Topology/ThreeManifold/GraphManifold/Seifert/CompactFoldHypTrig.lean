@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
 
-/-!
-# Hyperbolic triangles with prescribed angles in the disc
-
-Lane CF-H, tier 1 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`,
-§2, curvature `-1`). For angles `α, β, γ ∈ (0, π/2]` with `α + β + γ < π` the quantity
-`hDelta α β γ = cos²α + cos²β + cos²γ + 2 cos α cos β cos γ - 1` is symmetric and positive
-(`hDelta_eq`, `hDelta_pos`), and the half-side tangent of the side between the vertices of angles
-`α` and `β` (opposite `γ`) is `hTan α β γ = √Δ / (cos γ + cos (α - β)) ∈ (0, 1)`, equal to the
-`tanh (ℓ/2)` defined from the law of cosines `cosh ℓ = (cos γ + cos α cos β)/(sin α sin β)`
-(`sqrt_sideCos_eq`).
-
-The placement identity `hTan_placement`: with `O = 0` (angle `γ`), `A = hTan α γ β` on the
-positive axis (angle `α`) and `B = hTan β γ α · e^{iγ}` (angle `β`), the disc coordinate of `B`
-at `A` is `(B - A)/(1 - A B) = -hTan α β γ · e^{-iα}`: the side `AB` has the right length and
-leaves `A` at the interior angle `α`. It is a polynomial identity in the cosines and sines once
-the square root is cleared. Consequently `hTan α β γ < hTan α γ β ⊕ hTan β γ α`
-(`hTan_lt_oplus`, the strict triangle inequality, with `a ⊕ b = (a + b)/(1 + a b)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -275,4 +255,4 @@ end Angles
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

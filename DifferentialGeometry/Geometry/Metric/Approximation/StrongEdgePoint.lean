@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.RayTargetRescaling
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem strong_edge_product_budgets {Δ β βE c d : ℝ}
     (hΔ : 1 ≤ Δ) (hβ : 0 < β) (hβE : βE < 1 / 100)
@@ -93,4 +93,4 @@ theorem isEdgePoint_of_ray_model {o : Ici (0 : ℝ)}
   let : MetricSpace X := mX.rescale c hc0
   exact ⟨Y, mY.rescale c hc0, qa, max (201 * Δ) (4 / s), hD, hlength, ⟨F'⟩, ⟨G'⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,49 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainment
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainmentPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupport
-
-/-!
-# S-CH11-FIX9 port of astra `ClosedEventWeightedMinimum`（`PortC11P`）
-
-来源：donor `ClosedEventWeightedMinimum.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `open private lowerSemicontinuous_variable_positive_affine_map from` 指向
-  `…PhysicalWeightedSemicontinuity`：原路径已是 FIX4 的 port + shim，private 声明在 `…PortC11P` →
-  改指 `…PortC11P`；
-* `open scoped` 补 `NNReal ENNReal`（陈述里的 `ℝ≥0∞` 与 `ℝ≥0`，donor 漏开；`LE Type` / 令牌 `∞`）；
-* `hV` 里 `ContinuousOn.comp` 的 `MapsTo` 实参：`fun z hz => …` 的 `hz` 类型未知（`MapsTo` 的绑定是
-  strict-implicit）→ 给 `hz` 显式类型；
-* `hVle` 里 `(by simpa … using\n hP₀ …)` 括号内多行 `by`（下一行缩进小于 tactic 列，解析中断）→
-  拆成 `have h1 := hP₀ …; rw [Real.norm_eq_abs] at h1; exact …`；
-* 两处 `simpa only [stageDomain, Fin.lastCases_last, H.stageEndTime_last] using And.intro …`：目标是
-  `∈ Icc` 成员 → 补 `Set.mem_Icc`；
-* `hwbound` 的 `rw [hMstage w hwak]`：`M` 是 let，`hwbound` 里已 zeta 成 `tracedPhysicalWeightedMinimum`
-  → 先 `have hMw : tracedPhysicalWeightedMinimum … w = Mstage w := hMstage w hwak`（defeq）；
-* `hV` 里 `rw [he] at hh`：`hh` 的函数是 `(fun q => scalar q.1 q.2) ∘ (fun z => …)`（`Function.comp`），
-  `he` 的左端是展开形 → 先 `have hh' : ContinuousOn (展开形) … := hh`（defeq）再 `rw [he] at hh'`；
-* `simpa only [WithTop.map_coe] using WithTop.coe_le_coe.mpr …`（`↑0` 与 `0`、实例 `WithTop.instLE` 与
-  `instPreorder.toLE`）→ `rw [WithTop.map_coe]; exact …`；
-* `hKdist` 的 `ContinuousAt.comp … (hdist.continuousAt.comp continuous_subtype_val.continuousAt)`：
-  内层 `f` 被统一成 `fun z => z` → 先 `(hdist.comp continuous_subtype_val).continuousAt`；
-* `exact ⟨(w, y), hy ▸ hw, rfl⟩`：`▸` 找不到目标形 → `le_trans hy.symm.le hw`；
-* `htail` 里 `intervalIntegral.integral_mono_on … intervalIntegrable_const`：测度 `μ` 不再由后续实参推出
-  （`IsLocallyFiniteMeasure ?m` stuck）→ 显式 `(μ := volume)`；
-* `hKdist` 里 `ContinuousAt.comp` 显式 `(g := ENNReal.toReal) (f := fun z : K => dist z.val) (x := z)`；
-* `letI : CompactSpace K := …`（目标是命题）→ `let : CompactSpace K := …`（linter 建议）；
-* `hmargin` 的 `linarith`：`-2 * k ^ 3 / r ^ 2` 与 `2 * k ^ 3 / r ^ 2` 被当成不同原子 → 先 `hneg`。
-
-原路径 `ClosedEventWeightedMinimum` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPortC11P
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators Interval NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 open private exists_regularizedC1Action_lt_of_regularizedCost_le from
@@ -659,4 +625,4 @@ theorem exists_closed_event_traced_weighted_minimum_of_preceding_stage_bound
   exact ⟨hseedFirst, q, L, m, (hMstage k ⟨hak.le, le_rfl⟩).trans hm.symm,
     hWm, hqmin, hL, hinside, hmargin L hL, hmpos, hmupper, hmbudget, hLbound, hLstrict⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

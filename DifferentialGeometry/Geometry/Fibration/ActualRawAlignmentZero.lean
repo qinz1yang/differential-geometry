@@ -1,26 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignmentApplications
 
-/-!
-# TCP02 as one complete row on the zero family: (TR) for the listed charts and (TR0)
-
-Blueprint `master207B.tex`, TCP02 (B:5311–5369): with early `E, δ` and `β₂` chosen before `Δ`,
-every listed constant-radius coordinate (circle, slim, edge) has on `B(p_i, 1000ρ(i))` one
-coisometry with (TR), and every meeting zero block has a unit row `A₀` with (TR0)
-(B:5327–5333, proof B:5362–5367).
-
-* `tcp02_rowZ`: the complete row on `P : LocalChartPacketsZ` under ONE threshold choice: C14-KA3's
-  `tcp02_row` (circle / slim / edge, applied to the underlying `LocalChartPackets`) and C14-ZERO's
-  `tcp02_zero_supplier_ZERO` (zero), with `σ` the minimum of the two early radii and `η₁` the
-  minimum of the two quality bounds (the zero bound is independent of `Δ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ_TCP02_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -44,7 +29,6 @@ local instance instMetricNZ_TCP02_KA5 {X : Type} [MetricSpace X] [ChartedSpace E
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ_TCP02_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -54,7 +38,6 @@ local instance instChartedNZ_TCP02_KA5 {X : Type} [MetricSpace X] [ChartedSpace 
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ_TCP02_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -64,13 +47,6 @@ local instance instMetricCZ_TCP02_KA5 {X : Type} [MetricSpace X] [ChartedSpace E
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP02, complete row on the zero family.** For a target error `E₀` and the exclusion quality
-`ν` (`3ν ≤ β₃ < 1`) there are an early `σ ≤ 1/1000`, a circle quality bound `η₂` and, for every
-`Δ ≥ 1`, a quality bound `η₁` such that every actual `P : LocalChartPacketsZ` in the FC07 ranges
-with `3β₂ ≤ σ`, `β₂ ≤ η₂`, `β₁, b ≤ η₁`, `σ⁻¹ ≤ Lmax` has, at every circle centre `i`:
-(TR) for every listed circle, slim and edge chart (`tcp02_row`) and (TR0) for every zero ball whose
-support meets `D_i = B(i, 10ρ(i))`: a unit row `A₀` with
-`‖ρ(i)⁻¹ (d(p₀, x) − d(p₀, i)) − A₀ u_i(x)‖ < E₀` on `B(i, 1000ρ(i))`. -/
 theorem tcp02_rowZ {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

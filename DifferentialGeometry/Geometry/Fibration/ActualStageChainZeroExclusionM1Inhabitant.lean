@@ -1,36 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowsInhabitant
 
-/-!
-# The actual-`M₁` zero exclusion on a nonempty closed instance (satisfiability check)
-
-The consumers `eventually_fdc0{1,2,4}_M1_C14Z_EFC` add the parameter premises `εr < 1/2` and LC30's
-`e ≤ 1/1000` to lane C14-FDCb's premise groups. The dihedral fixture of lane C14-CHAIN-INST
-(`dihedralRowZ_CHI`, `RP³ # RP³`) has `e = 1/100`; this file uses the SAME fixture constructor
-`dihedralTinyPacketsC14Z_CHI` at `e = 1/1000` (`dihedralRowZe_EFC`), reruns GAF02's producer
-`gaf02_chainEJA_row_GAFC` on it (the only `e`-premise is `e < 1/40`), and applies the kernels.
-
-* `dihedralRowZe_EFC`; `exists_gaf02ChainEJA_rowsZe_dihedralTiny_EFC` (for every `L'`, a chain with
-  `L_max ≥ L'`, so any tail threshold `L_c` of the consumers is met);
-* `zero_exclusion_M1_dihedralTiny_EFC` (on a variable `PZ` of the fixture's type): the kernels
-  `Gaf02ChainE.relative_removal_zero_far_EFC` (`εr = 0 < 1/2`, `e = 1/1000`) and
-  `Gaf02ChainE.fdc01_not_zero_of_mem_M1_EFC` (`μ = τ = 0`) with all premises discharged;
-* `exists_zero_exclusion_M1_dihedralTiny_EFC`: the instance, with `β₂ ∈ (0, 10⁻⁶)` and
-  `L' ≤ L_max`. (The consumers' premise `β₃ ≤ threeSplittingExclusionThreshold` concerns an opaque
-  positive constant; the fixture's `β₃ = 3/20` is fixed by `ν = 1/20` and is not compared here.)
-
-VACUOUS-TRUTH CHECK: the fixture's circle, edge and slim families are EMPTY and its one zero ball
-covers the source (so `Z = M`, `M₁ = ∅`): the instance checks the joint satisfiability of the
-parameter / family / chain premises, not the geometry of a nonempty edge family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,8 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- The final closed family on the dihedral source at the producer's values with LC30's tolerance
-`e = 1/1000` (`dihedralRowZ_CHI` has `e = 1/100`). -/
 def dihedralRowZe_EFC (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
     LocalChartPacketsC14Z dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
       dihedralTinyRho_CHI dihedralTinyRho_pos_CHI 0 (dihedralTinyRowBeta_CHI β₂) 1200 σs 0 0 0 0 0
@@ -52,9 +27,6 @@ def dihedralRowZe_EFC (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
   dihedralTinyPacketsC14Z_CHI (dihedralTinyRowBeta_le_CHI h) (by norm_num) (by norm_num)
     (by norm_num) le_rfl (by norm_num) (by norm_num) (by norm_num) le_rfl
 
-/-- **GAF02's producer on the `e = 1/1000` fixture**: `gaf02_chainEJA_row_GAFC` at `ν = 1/20`,
-`c_adj = 10⁻⁵`, with `β₂ = min(σ/3, η₂, 1/(2·10⁶))`, `γc = γ₀`, `σs, ζ` half the minimum of their
-upper bounds and `L_max` the maximum of its lower bounds and of an arbitrary `L'`. -/
 theorem exists_gaf02ChainEJA_rowsZe_dihedralTiny_EFC (Kj : ℕ) (L' : ℝ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
@@ -136,10 +108,6 @@ variable {β₂ γc Lmax σs ζ : ℝ}
     0 γc 0 Lmax 0 0 (1 / 2) 0 (1 / 1000) (1600 * (1000000 * 1200)) (1600 * (1000000 * 1200)) 0 ζ 0
     dihedralTinyOrientation_CHI)
 
-/-- **The zero-exclusion kernels on the `e = 1/1000` dihedral type**, every premise discharged
-(`εr = 0 < 1/2`, `e = 1/1000`, `μ = τ = 0`): for every slim set `Sl` the actual `M₂` is closed and
-avoids the `.38`-zero balls, and a point of the actual `M₁` near an edge centre forces the centre
-out of the zero stratum. -/
 theorem zero_exclusion_M1_dihedralTiny_EFC {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (Ĉ : Gaf02ChainE PZ.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw) :
     let L := PZ.toLocalChartPacketsC14D.toLocalChartPacketsC14
@@ -164,10 +132,6 @@ theorem zero_exclusion_M1_dihedralTiny_EFC {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 �
 
 end Generic
 
-/-- **The instance**: on the `e = 1/1000` dihedral final family, for every `L'`, a chain with
-`β₂ ∈ (0, 10⁻⁶)` and `L' ≤ L_max`, on which the zero-exclusion
-kernels hold with all premises discharged. The fixture's edge family is empty
-(`edge.centres = ∅`, so the edge-point premises are vacuous). -/
 theorem exists_zero_exclusion_M1_dihedralTiny_EFC (Kj : ℕ) (L' : ℝ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA

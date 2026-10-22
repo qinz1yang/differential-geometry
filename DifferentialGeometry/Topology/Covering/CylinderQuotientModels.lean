@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open scoped Manifold ContDiff
 
@@ -84,6 +84,6 @@ theorem cylinderQuotientModels_of_fibres
     · exact covering_deck_iff_self_or_fibre_swap pi hcover
         cylinderDiagonalDiffeomorph.toHomeomorph hdiagonal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -5,31 +5,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepSeqOfRece
 
 set_option autoImplicit false
 
-/-!
-# X0 的 actual recent producer / NR-prime from actual recent data
-
-保留原 X0 的 hNR 输出接口。删除未生产的全球 SEPseq 前提，在 actual params/records
-已引入后使用 `sepSeq_of_recent_CXW`。精度取 `min(旧阈值,1/2)`，与 A、queries 无关。
-profile equality 只在 eventual nonnegative query times 上把 params 的 ceiling 搬到 q。
-不要求 recenter constants 相等；uniform birth scale 来自实际 finite-history volumes。
--/
-
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 实例 SEPseq 推出 NR ceiling / Sequence separation gives the NR ceiling. -/
 theorem sepRhoNR_of_sepRhoPlus_CXW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q params : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q params : CutoffParameters}
     {records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
       GeometricCutoffRecord (F.tower.history n).toHistory e params}
     (hseq : ∀ (ν : ℕ → ℕ) (t : ℕ → ℝ), Tendsto t atTop atTop → ∀ m : ℕ,
@@ -83,12 +73,11 @@ theorem sepRhoNR_of_sepRhoPlus_CXW {P : OrientedThreeStage.{u}} {g : P.Metric}
           mul_le_mul_of_nonneg_left (hmx.trans hs) hC.le
   linarith
 
-/-- 原 X0 输出由 actual recent 闭合 / Original hNR interface with no SEPseq hypothesis. -/
 theorem hNRprime_of_recent_supply_CXW (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
     ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -291,4 +280,4 @@ theorem hNRprime_of_recent_supply_CXW (P : OrientedThreeStage.{u}) (g : P.Metric
   exact hmain (A.point e₂.succ (hf₂.trans Fin.castSucc_lt_succ.le) hl₂) (A.crossing e₂ hf₂ hl₂)
     b₂ z₂ hz₂a hz₂b hs₂
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

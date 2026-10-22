@@ -1,41 +1,27 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreEscapePos_O29
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanCentreVolume_O14
 
-/-!
-# CH12-O31, group 1: re-centred witnesses at the escape (`[FROZEN] CH12-O31` G1)
-
-KL70.2 step (a'), volume part.  Along an escaping sequence (`hNoEscPos` data) no canonical witness
-at the base point `y n` is guaranteed (`R(y n)` may sit exactly at the strict threshold).  For every
-level `lam > 1` and every radius `r > ρ` (the escape radius), the intermediate value theorem on the
-path-connected ball `B(y n, r/√R(y n))` (which eventually contains `z n`, where `R(z n)/R(y n) → ∞`)
-gives `w` with `R(w) = lam · R(y n)`, strictly above the threshold.  At `w` we take the `hStrong`
-witness (`[FROZEN] CH12-O23 hStrong`), keep its strong-neck clause, and add the normalized centre
-volume `vol B(w, b) ≥ κ b³` (`b ≤ C2^{-1/2}`, metric scaled by `R(w)`) of
-`centre_volume_of_witness_O14`; `κ = κ(ε, C1, C2)` is uniform (no `κ(t)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **Re-centred witness supply** (`[FROZEN] CH12-O31` G1). -/
-theorem exists_recentred_witness_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem exists_recentred_witness_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -102,7 +88,6 @@ theorem exists_recentred_witness_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F 
     rw [ENNReal.ofReal_of_nonpos hle] at hz
     exact ENNReal.not_lt_zero hz
   have hzR : lam * Ry < metricScalarAt g' (z n) := (lt_div_iff₀ hRpos).mp hc
-  -- intermediate value on the path-connected ball
   have hB := (isPathConnected_riemannianBallOf g' (y n)
     (div_pos hr0 hsq)).isConnected.isPreconnected
   have hcont : Continuous (metricScalarAt g') := (metricScalar_smooth g').continuous
@@ -123,4 +108,4 @@ theorem exists_recentred_witness_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F 
   obtain ⟨W, hchart, hstrong⟩ := hT (s n) hTn w hq
   exact ⟨w, hwB, hw, hq, W, hchart, fun hreq b hb hbC => hvol W hchart hreq b hb hbC, hstrong⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

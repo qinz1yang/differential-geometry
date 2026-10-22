@@ -7,11 +7,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowC
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
@@ -21,8 +21,7 @@ private local instance sigmaCompactTRO_S10' {Q : OrientedThreeStage.{u}} {a s : 
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- Scalar lower bound on every smooth interval of the observed history `observe b`. -/
-theorem observed_history_scalar_lower_S10 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem observed_history_scalar_lower_S10 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (b : ℝ) (hb : 0 ≤ b) :
     let H := F.observation.observe b hb
     (∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
@@ -72,10 +71,7 @@ theorem observed_history_scalar_lower_S10 {F : GC.Interface.RawSurgery P g} {δ 
     rw [e] at this
     exact this
 
-/-- VB-D final assembly: with the explicit per-event input `hB` (VB-B: every actual event of every
-retained history has `vol(output) ≤ vol_L(K)` for a compact `K` of the terminal regular open set),
-the normalised total volume is bounded on slices `t ≥ 1`. -/
-theorem normalized_volume_bounded_of_eventBound_S10 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem normalized_volume_bounded_of_eventBound_S10 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ)
     (hB : ∀ n (i : Fin (F.tower.history n).eventCount),
       ∃ K : Set ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen, IsCompact K ∧
@@ -124,7 +120,6 @@ theorem normalized_volume_bounded_of_eventBound_S10 {F : GC.Interface.RawSurgery
     have := hbound
     rw [hvol0] at this
     exact this
-  -- real inequality
   have hreal : (Real.sqrt s.time⁻¹) ^ 3 * (V0 / c ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) ≤
       V0 / c ^ (3 / 2 : ℝ) * (1 + c) ^ (3 / 2 : ℝ) := by
     rw [hp (s.time + c) (by linarith), hp (1 + c) (by linarith)]
@@ -148,4 +143,4 @@ theorem normalized_volume_bounded_of_eventBound_S10 {F : GC.Interface.RawSurgery
         rw [ENNReal.ofReal_mul (pow_nonneg (Real.sqrt_nonneg _) _), ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
     _ ≤ ENNReal.ofReal V := ENNReal.ofReal_le_ofReal (by rw [hVdef]; linarith)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

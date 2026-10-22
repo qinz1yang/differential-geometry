@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -412,7 +413,6 @@ theorem gInvCovZeroAt
       (coordinateFrameSet_open (I := I) x₀)
       (coordinateFrameAt_mem (I := I) x₀)
       hginv_mdiff hmetric_mdiff k l
-
 
 end Components
 

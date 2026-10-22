@@ -2,35 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeChartTests
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeRawAlignmentApplications
 import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 
-/-!
-# EGP04: the actual asymmetric edge comparisons (EC) on the actual family
-
-Blueprint `master207B.tex`, EGP04 (`lem:fibration-edge-actual-comparison`, B:4943–5040): for
-`0 < θ < 1`, with the original tangential qualities, the separate value errors and the raw
-qualities small (budgets `θ²/10⁸`, `θ/100`, `δ, E < θ²/10⁸`), on ALL of `D_i = B(p_i, 20ΔR_i)`
-with derivative norm in `R_i⁻² g`, `U_j = s_j η_j`, `λ_j(a) = a_j a + c_j`:
-`|U_j − λ_j(η_i)| < θ`, `‖DU_j − a_j Dη_i‖ < θ` (EC), `j ∈ J_e ∪ J_s`.
-
-* `egp04_edge_pair_KC2` (`j ∈ J_e`, kernel at one pair with EGP03's (ER) for the sign `a`): the
-  lift of `(u_i(x) + 400Δa, v_i(x))` through the reference splitting is a COMMON endpoint of the two
-  original edge tests along one minimizing direction of `R_i⁻² g`; with (ER) at `x` and `y` both
-  covectors saturate (`saturation_of_test_gain`), FC15's Riesz step
-  (`abs_sub_le_of_common_unit_KC2`) gives the derivative clause; the value clause is (ER) plus
-  the two value errors `μΔ` (`abs_affine_value_error_le`).
-* `egp04_edge` (row tier): (EC) for every `j ∈ J_e` on the actual family (`LocalChartFamilyE`),
-  EGP03 (`egp03_row`) at `E = θ²/10⁸` supplying the sign.
-
-NOT here (parked / open): the `J_s` derivative clause (kernel drafted), the `J_s` value clause
-(on `LocalChartPacketsRV`, field `slim_value`), the zero block (LC67 / LC73 / (ER0)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,13 +28,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-/-- `√(R⁻² g(w, w)) = R⁻¹ √(g(w, w))`. -/
 theorem sqrt_inv_sq_mul_KC2 {R q : ℝ} (hR : 0 < R) :
     Real.sqrt ((R)⁻¹ ^ 2 * q) = R⁻¹ * Real.sqrt q := by
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
 
-/-- The derivative of an edge coordinate in reference units: `|s_j dη_j(w)| ≤ (1 + σ)√(R_i⁻² g)`
-on the chart ball. -/
 theorem EdgeFamily.abs_deriv_le_KC2
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hσ : 0 ≤ 1 + σc) {i j : X}
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (w : TangentSpace 𝓘(ℝ, E3) x) :
@@ -76,8 +51,6 @@ theorem EdgeFamily.abs_deriv_le_KC2
     _ = (1 + σc) * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by
         field_simp
 
-/-- **EGP04 for one listed edge chart** (`j ∈ J_e`), given EGP03's (ER) with the sign `a` on
-`B(i, 600Δρ(i))`: on `D_i = B(i, 20Δρ(i))` the value and the derivative clauses of (EC). -/
 theorem egp04_edge_pair_KC2
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
@@ -124,7 +97,7 @@ theorem egp04_edge_pair_KC2
   have habs : |a| = 1 := by rcases ha with rfl | rfl <;> simp
   have hsj : 0 < ρ j / ρ i := div_pos hrj hri
   refine ⟨?_, ?_⟩
-  · -- the value clause
+  ·
     have hvj := L.edge.value_KC2 hjc hx100j
     have hvi := L.edge.value_KC2 hi hx100i
     have hμΔ0 : 0 < μ * Δ := lt_of_le_of_lt (abs_nonneg _) hvi
@@ -133,7 +106,7 @@ theorem egp04_edge_pair_KC2
     have h1 : ρ j / ρ i * (μ * Δ) ≤ 101 / 100 * (μ * Δ) :=
       mul_le_mul_of_nonneg_right hs2.le hμΔ0.le
     linarith only [hval, h1, hE, hθ2, hμ, hθ]
-  · -- the derivative clause
+  ·
     obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 L.edge hi
     have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ
@@ -157,7 +130,6 @@ theorem egp04_edge_pair_KC2
     change abs ((ρ i)⁻¹ * dist x y - |400 * Δ * a|) < 3 * b at hyd
     rw [hψx, hψx] at hyu
     rw [h400] at hyR hyd
-    -- the endpoint `y`
     have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by
       linarith only [hyR, hxiR, hb1]
     have hyi : dist y i < 441 * Δ * ρ i := by
@@ -195,13 +167,11 @@ theorem egp04_edge_pair_KC2
     have hsepj : 100 * Δ * ρ j < dist x y := by
       have h' := mul_lt_mul_of_pos_left hρji hΔ0
       linarith only [hdxy, h', hΔρi]
-    -- one minimizing direction of the reference metric and the two original tests
     obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2 g hmetric hri hxy
     have hti := L.edge.test_at_scale_KC2 hi hri hx100i hy1000i hsepi v hv hgeo
     have htj := L.edge.test_at_scale_KC2 hjc hri hx100j hy1000j hsepj v hv hgeo
     rw [div_self hri.ne', one_mul, one_mul] at hti
     have hσc0 : 0 < σc := lt_of_le_of_lt (abs_nonneg _) hti
-    -- the gains
     set Gi := a * (egpRaw L.edge i y - egpRaw L.edge i x) with hGi
     set Gj := ρ j / ρ i * (egpRaw L.edge j y - egpRaw L.edge j x) with hGj
     have hGi1 : 400 * Δ - 2 * b ≤ Gi := by
@@ -246,7 +216,6 @@ theorem egp04_edge_pair_KC2
     have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
       have : 0 < θ ^ 2 := by positivity
       linarith only [hεs, hσc, hfrac, this]
-    -- the norm bounds in reference units
     have hσ1 : 0 ≤ 1 + σc := by linarith only [hσc0]
     have hDj : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         |((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) x) w| ≤
@@ -280,13 +249,6 @@ end Pair
 
 section Row
 
-/-- **EGP04 (EC) for the listed edge charts on the actual family.** For `0 < θ < 1` there are a
-curvature radius `Lc` and a raw quality `η₀` (EGP03 at `E = θ²/10⁸`, and `η₀ ≤ θ²/10⁸, 1/(1000L)`)
-such that for every actual family `L` with EGP03's hypotheses, the tangential quality
-`σc ≤ θ²/10⁸` and the separate value error `μΔ < θ/100`, every edge centre `i` and every
-`j ∈ J_e` have one sign `a` with, on `D_i = B(i, 20Δρ(i))`,
-`|s_j η_j − (a η_i + s_j u_j(i))| < θ` and `|s_j dη_j(w) − a dη_i(w)| < θ` for every unit vector
-`w` of `ρ(i)⁻² g`. -/
 theorem egp04_edge {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

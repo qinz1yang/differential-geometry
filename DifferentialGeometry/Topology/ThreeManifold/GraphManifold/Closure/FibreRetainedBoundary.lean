@@ -1,23 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreTube
 
-/-!
-The same excision preserves all paired boundary blocks and creates precisely its radial torus.
-For a closed ambient carrier no external tori survive, and the new torus belongs to the selected
-original component through the literal excised-piece preimages.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
 variable (G : RawGraphPresentation (NoCuts.carrier M))
@@ -175,4 +169,4 @@ theorem fibreAmbientRadialBoundary_exhausted (L : CompactCarrier.{u})
     obtain ⟨y, hy, he⟩ := hi
     simpa only [hη.injective he] using hy
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

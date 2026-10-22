@@ -6,10 +6,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.upperRicciTensorAt_eq_sec
@@ -81,7 +81,7 @@ theorem PartialStandardSolution.leastUpperRicciAt_zero_nonneg
     change metricAlgebraicCurvatureTensorAt (S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone
     rw [S.initial]
-    exact DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x
+    exact DifferentialGeometry.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x
   have hupper := ricci_upper_bound_of_metric_curvature_operator_nonnegative
     S.toSolutionOn (t := 0) (x := x) hdim hcone
   apply leastUpperRicciAt_nonneg_of_ricci_upper
@@ -148,4 +148,4 @@ theorem PartialStandardSolution.eventually_shifted_upperRicci_lower_support
   filter_upwards [hsnd.eventually (hV.eventually_ne hVx)] with p hp
   rw [shifted_upperRicciRayleighAt_eq (S.metric p.1) p.2 (V p.2) hp ell]
   exact neg_le_neg (leastUpperRicciAt_le_rayleigh (S.metric p.1) p.2 (V p.2) hp)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

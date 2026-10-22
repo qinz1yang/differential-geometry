@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -27,7 +27,6 @@ private theorem exists_orientation_adjustment (o : Orientation ℝ ThreeSpace (F
     simp
   rw [← hb, ← Module.Basis.orientation_map, he]
   rfl
-
 
 theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : M) :
     ∃ (e : OpenPartialHomeomorph M ThreeSpace) (U : Set M),
@@ -99,4 +98,4 @@ theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : 
     radius_pos := hr
     simplex_inside := hins' }, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

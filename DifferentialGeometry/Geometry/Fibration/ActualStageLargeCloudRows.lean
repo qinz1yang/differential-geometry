@@ -2,30 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
 import DifferentialGeometry.Geometry.Metric.LargeCloudSmoothingRows
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# CFS12 and CFS13 on the three actual stage clouds
-
-Blueprint `master207B.tex`, CFS12 (B:2513) and CFS13 (B:2571) under the standing hypotheses of
-B:2425–2449 on the actual data: the stage clouds `S_st = π_st𝓔⁰(A_st) ⊆ S̃_st` of
-`𝓔⁰ = cgpGlobalMap` on the final family `LocalChartPacketsC14` (FC07's parameter range), radius
-`Σρ(sel x)` for ANY selection of preimages over `S̃_st`, at ANY buffer `b ≥ 1` with
-`128bΣ ≤ 1/5`.
-
-* `cfs1213_actual_inputs_CFSA`: every standing hypothesis but the (CS) tests on the actual stage
-  clouds: `S ⊆ S̃`, `S` totally bounded, radius bounds, (MCb) on `S̃` at `128b` with `B = 5/3`
-  (from `cfs14_stage_inputs_GAF2` at accuracy `b⁻¹`).
-* Consumers (the rows applied to the actual stage clouds, (CS) at quality `δ ≤ δ₀` the rows' own
-  hypothesis): `cfs12_actual_cover_CFSA` (`cfs12_row_CFSA`: the selection and the `8b`/`20b` tubes
-  of CFS12's domain), `cfs13_actual_zero_set_CFSA` (`cfs13_row_CFSA`: the selection and its tube).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14L_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -47,7 +29,6 @@ local instance instMetricNC14L_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14L_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -57,7 +38,6 @@ local instance instChartedNC14L_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14L_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -67,10 +47,6 @@ local instance instMetricCC14L_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The standing hypotheses of CFS11–CFS14 on the actual stage clouds** (all but (CS)), at any
-buffer `bb ≥ 1` and radius factor `0 < Σ` with `128 bb Σ ≤ 1/5`: `S_st ⊆ S̃_st`, `S_st` totally
-bounded, `Σρ ∘ sel` bounded above and away from zero on `S_st`, and (MCb) on `S̃_st` at `128 bb`
-with `B = 5/3`. -/
 theorem cfs1213_actual_inputs_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -101,9 +77,6 @@ theorem cfs1213_actual_inputs_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X
   refine ⟨hin.1, hin.2.1, hin.2.2.1, fun x hx y hy hd => hin.2.2.2 x hx y hy ?_⟩
   rwa [inv_inv]
 
-/-- **Consumer: CFS12 on an actual stage cloud** (`B = 5/3`, any buffer `bb ≥ 1`, `128bbΣ ≤ 1/5`):
-with the (CS) tests at quality `0 < δ ≤ δ₀`, CFS12's selection exists on `S_st` with the tube
-`N_{8bb r}(S_st) ⊆ U_bb` — `cfs12_row_CFSA` applied to `cfs1213_actual_inputs_CFSA`. -/
 theorem cfs12_actual_cover_CFSA (st : Fin 3) (bb : ℝ) (hbb : 1 ≤ bb) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -149,10 +122,6 @@ theorem cfs12_actual_cover_CFSA (st : Fin 3) (bb : ℝ) (hbb : 1 ≤ bb) :
     (fun x hx y hy hd => hin.2.2.2 x (hin.1 hx) y (hin.1 hy) hd) hcloud
   exact hk.elim fun I hI => ⟨I, hI.1, hI.2.1, hI.2.2.2.2.1⟩
 
-/-- **Consumer: CFS13 on an actual stage cloud** (`B = 5/3`, any buffer `bb ≥ 1`,
-`128bbΣ ≤ 1/5`): with the (CS) tests at quality `0 < δ ≤ δ₀`, CFS13's selection exists on `S_st`
-with the tube `N_{8bb r}(S_st) ⊆ U_bb` on which `W` lives — `cfs13_row_CFSA` applied to
-`cfs1213_actual_inputs_CFSA`. -/
 theorem cfs13_actual_zero_set_CFSA (st : Fin 3) (bb : ℝ) (hbb : 1 ≤ bb) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

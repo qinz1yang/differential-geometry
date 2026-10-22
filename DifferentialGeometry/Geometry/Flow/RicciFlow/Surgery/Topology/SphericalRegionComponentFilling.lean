@@ -18,10 +18,10 @@ open Set Manifold
 open DifferentialGeometry.Topology
   (exists_smoothBoundaryAtlas_union_connectedComponentIn_closed_exterior)
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}}
@@ -155,7 +155,6 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
       rw [hmap, hmem]
       exact hinside' p.1 p.2 ht
 
-
 theorem exists_smoothSphericalRegion_union_compact_exterior_component
     (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
     {ι : Type u} [Finite ι] {eps : ℝ}
@@ -224,7 +223,6 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
   exact exists_smoothSphericalRegion_of_filled_neck_frontier U g point neck level hlevel
     hdisjoint hCclosed hVcompact hVconn hregular (by
       simpa only [heq, zero_add, C, mem_ofPred_eq] using hfront)
-
 
 theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
     (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
@@ -319,7 +317,6 @@ theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
   rw [heq]
   exact hscalar i.val q
 
-
 theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (P : OrientedThreeStage.{u}) (U : TopologicalSpace.Opens P.Carrier)
@@ -376,4 +373,4 @@ theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
   exact hbridge eps heps U g W hW hregular ι point neck level hlevel hdisjoint hfront
     hneck hsublevel x p q hp hq hpq
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,18 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
-/-!
-# FC39 GROUP G, RIMBOX R2 kernel: normalized corner charts of one common scale
-
-External draft 58 §三 R2, disposition D58-4 (lane FC39-G-RIMBOX). For a chart `κ` of a surface
-centred at `c` (`κ c = 0`) and ONE scale `l > 0` (the same for both coordinates), the normalized
-chart `v ↦ κ⁻¹ (l • v)` on the open square `rimBox r` is a partial diffeomorphism
-(`scaledChart_GRIM`), in which `κ` reads `l • v` (`chart_scaledChart_GRIM`); every small scale puts
-the CLOSED square `l • [-r, r]²` into the target of `κ` and its preimage into any prescribed open
-neighbourhood of `c` (`exists_cornerScale_GRIM`). Applied (binding) to the labelled tube chart
-`κ_e` of an actual endpoint with `r = 3`: the corner chart of the final circle region on `(-2, 2)²`
-inside the buffer `(-3, 3)²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +7,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -31,8 +18,6 @@ theorem isOpen_rimBox_GRIM (r : ℝ) : IsOpen (rimBox r) := by
   rw [h]
   exact (isOpen_Iio.preimage (continuous_fst.abs)).inter (isOpen_Iio.preimage (continuous_snd.abs))
 
-/-- **The scaled corner chart** `v ↦ κ⁻¹ (l • v)` on `rimBox r`, for a chart `κ` of a surface
-whose target contains `l • rimBox r`. -/
 def scaledChart_GRIM (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × ℝ) M (ℝ × ℝ) ∞) (l r : ℝ) (hl : 0 < l)
     (hbox : ∀ v ∈ rimBox r, l • v ∈ κ.target) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) I (ℝ × ℝ) M ∞ where
@@ -74,7 +59,6 @@ theorem scaledChart_source_GRIM (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × ℝ)
     (scaledChart_GRIM κ l r hl hbox).source = rimBox r :=
   rfl
 
-/-- In the scaled chart, `κ` reads `l • v`. -/
 theorem chart_scaledChart_GRIM (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × ℝ) M (ℝ × ℝ) ∞) (l r : ℝ)
     (hl : 0 < l) (hbox : ∀ v ∈ rimBox r, l • v ∈ κ.target) {v : ℝ × ℝ} (hv : v ∈ rimBox r) :
     κ (scaledChart_GRIM κ l r hl hbox v) = l • v :=
@@ -85,8 +69,6 @@ theorem scaledChart_mem_source_GRIM (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × 
     (hv : v ∈ rimBox r) : scaledChart_GRIM κ l r hl hbox v ∈ κ.source :=
   κ.toPartialEquiv.map_target (hbox v hv)
 
-/-- **Small scales.** For a chart `κ` centred at `c` (`κ c = 0`) and an open `O ∋ c`, every small
-scale `l` puts the closed box `l • [-r, r]²` into the target and its preimage into `O`. -/
 theorem exists_cornerScale_GRIM (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × ℝ) M (ℝ × ℝ) ∞) {c : M}
     (hc : c ∈ κ.source) (hc0 : κ c = 0) {O : Set M} (hO : IsOpen O) (hcO : c ∈ O) {r : ℝ}
     (hr : 0 < r) :
@@ -114,4 +96,4 @@ theorem exists_cornerScale_GRIM (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × ℝ)
   have hmem := hball (mem_ball_zero_iff.mpr hnorm)
   exact ⟨hmem.1, hmem.2⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -68,7 +68,6 @@ theorem matrixMap_slopeMap (A : Matrix (Fin 2) (Fin 2) ℤ) (v : Fin 2 → ℤ) 
     zpow_add, ← zpow_mul]
   all_goals simp only [mul_comm]
 
-
 theorem slopeMap_range_neg (v : Fin 2 → ℤ) :
     Set.range (slopeMap (-v)) = Set.range (slopeMap v) := by
   have h : slopeMap (-v) = slopeMap v ∘ Inv.inv := by
@@ -116,7 +115,6 @@ theorem exists_slopeMap_smooth_retraction (v : Fin 2 → ℤ) (hv : IsCoprime (v
   change (e.symm (slopeMap v z)).1 = z
   rw [← hA z]
   exact congrArg Prod.fst (e.symm_apply_apply (z, 1))
-
 
 theorem zpow_eq_one_forall_iff (n : ℤ) : (∀ z : Circle, z ^ n = 1) ↔ n = 0 := by
   constructor

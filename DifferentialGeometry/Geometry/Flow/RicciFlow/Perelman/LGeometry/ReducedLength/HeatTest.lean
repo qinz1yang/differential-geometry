@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -90,4 +90,4 @@ theorem redLength_time_deriv_add_laplacian_lower_test
   rw [hderiv] at hbound
   linarith only [hlap, hbound]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -7,7 +7,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -25,4 +25,4 @@ theorem child_simplyConnected_of_starCover {P Q D N : OrientedThreeStage.{u}}
     (E.ChildCarrier c) _ (E.ChildCapBoundary c) _ U V hU hV hcover hdisj
     hUsc hVsc hInt
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -55,7 +55,6 @@ private theorem mfderiv_finiteChartDiffeomorph
     mfderiv I 𝓘(ℝ, E) c (x : M) at hc
   exact hchain.symm.trans hc
 
-
 theorem exists_unique_contMDiffMetric_of_compatible_charts
     [FiniteDimensional ℝ E] (p : ℕ)
     [IsManifold I ((p + 1 : ℕ) : ℕ∞ω) M] {ι : Type*}

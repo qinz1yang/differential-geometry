@@ -6,20 +6,9 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereSummand
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
 import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 
-/-!
-# Prime summands of prime graph manifolds
-
-If a prime closed oriented `3`-manifold `M` is orientedly diffeomorphic to a finite connected sum,
-then every summand is either diffeomorphic to the `3`-sphere or orientedly diffeomorphic to `M`:
-moving the summand to the front, primality makes either it or the rest a sphere, and a sphere is
-orientedly diffeomorphic to the standard sphere, which is a unit for the oriented connected sum.
-Consequently a prime sphere summand of a prime graph manifold carries a raw graph presentation,
-transported either from `M` or from a given presentation of the standard sphere.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 universe u
@@ -68,12 +57,12 @@ theorem diffeomorph_sphere_or_orientedDiffeomorph_of_finiteConnectedSum_of_isPri
 
 end DifferentialGeometry.Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem rawGraphPresentation_of_sphere_summand_of_isPrime
     (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
-    {M P : ConnectedClosedOrientedManifold.{u} 3} (hM : GC.Endpoint.IsPrime M)
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : GC.Topology.SphereSummand M P) :
+    {M P : ConnectedClosedOrientedManifold.{u} 3} (hM : DifferentialGeometry.Topology.ThreeManifold.IsPrime M)
+    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P) :
     Nonempty (RawGraphPresentation (NoCuts.carrier P)) := by
   have h := diffeomorph_sphere_or_orientedDiffeomorph_of_finiteConnectedSum_of_isPrime hM
     S.reconstruction S.index
@@ -85,4 +74,4 @@ theorem rawGraphPresentation_of_sphere_summand_of_isPrime
   · obtain ⟨g⟩ := hg
     exact ⟨G.transport g.symm.1 g.symm.2⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

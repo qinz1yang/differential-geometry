@@ -9,6 +9,7 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalen
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
 import DifferentialGeometry.Analysis.Integration.Measure.Gradient
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

@@ -1,37 +1,18 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.Assembly
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
 
-/-!
-# Smoothing scalars up to the boundary of a compact carrier (BSA03.a, BSA05 smoothing step)
-
-Blueprint 207B, BSA03.a (`B:7764–7781`, proof `B:7810–7836`) and the smoothing step of BSA05
-(`B:7915–7973`), on a `CompactCarrier` (closed or with boundary), for the `g`-length distance
-`riemannianEDistOf g`.
-
-* `CompactCarrier.exists_smooth_scalar_approx` (BSA03.a): an `L₀`-Lipschitz `f` has, for every
-  `ε > 0`, a smooth (up to the boundary) `ε`-close approximation with Lipschitz constant
-  `L < L₀ + ε`. Strengthening: the blueprint's `0 ≤ L₀` is not needed (for `L₀ < 0` the function is
-  constant); the verbatim form is kept as an `example`.
-* `exists_smooth_scale_of_envelope` (BSA05 smoothing step): from the pairwise envelope inequality
-  `l p - (Λ/2) d(p, q) ≤ u q` with `l > 0` there is a smooth positive `Λ`-Lipschitz `ρ` with
-  `l / 2 ≤ ρ ≤ 2 u` (MC19 `exists_lipschitz_between_of_envelope`, then BSA03.a with error
-  `min (min f / 2) (Λ / 2)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- BSA03.a on a compact carrier: Lipschitz smoothing up to the boundary, with a strictly smaller
-Lipschitz constant than `L₀ + ε` (the blueprint's `0 ≤ L₀` is not needed). -/
 theorem CompactCarrier.exists_smooth_scalar_approx (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {f : W.Carrier → ℝ} {L₀ : ℝ}
     (hf : ∀ x y, ENNReal.ofReal |f x - f y| ≤ ENNReal.ofReal L₀ * riemannianEDistOf g x y)
@@ -40,7 +21,7 @@ theorem CompactCarrier.exists_smooth_scalar_approx (W : CompactCarrier.{u})
       ∃ L < L₀ + ε, ∀ x y,
         ENNReal.ofReal |F x - F y| ≤ ENNReal.ofReal L * riemannianEDistOf g x y := by
   rcases lt_or_ge L₀ 0 with hL | hL
-  · -- a negative constant forces `f` to be constant
+  ·
     have hconst : ∀ x y, f x = f y := by
       intro x y
       have h := hf x y
@@ -62,18 +43,6 @@ theorem CompactCarrier.exists_smooth_scalar_approx (W : CompactCarrier.{u})
     have h := hlip x y
     rwa [Real.coe_toNNReal _ hL] at h
 
-/-- BSA03.a in the blueprint's verbatim form (with the unused hypothesis `0 ≤ L₀`). -/
-example (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
-    {f : W.Carrier → ℝ} {L₀ : ℝ} (_hL₀ : 0 ≤ L₀)
-    (hf : ∀ x y, ENNReal.ofReal |f x - f y| ≤ ENNReal.ofReal L₀ * riemannianEDistOf g x y)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ F : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧ (∀ x, |F x - f x| < ε) ∧
-      ∃ L < L₀ + ε, ∀ x y,
-        ENNReal.ofReal |F x - F y| ≤ ENNReal.ofReal L * riemannianEDistOf g x y :=
-  CompactCarrier.exists_smooth_scalar_approx W g hf hε
-
-/-- BSA05 smoothing step: a pairwise envelope `l p - (Λ/2) d(p, q) ≤ u q` with `l > 0` gives a
-smooth (up to the boundary) positive `Λ`-Lipschitz scale `ρ` with `l / 2 ≤ ρ ≤ 2 u`. -/
 theorem exists_smooth_scale_of_envelope (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {l u : W.Carrier → ℝ} {Λ : ℝ} (hΛ : 0 < Λ)
     (hl : ∀ p, 0 < l p)

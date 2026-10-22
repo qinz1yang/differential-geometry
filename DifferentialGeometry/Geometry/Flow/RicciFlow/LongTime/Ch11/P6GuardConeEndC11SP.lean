@@ -2,37 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardNeckedR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeEndRayScalarBound
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 
-/-!
-# SPINE-A1 G1：guard 分支 necked missing ray → punctured cone end
-
-CODEX-C §3.3 路线 1。G60 `exists_guard_necked_missing_ray_CXSP` 的十条合取（`Pl` 曲率算子
-非负、有限缺端 isometric ray、沿 ray scalar → ∞、末端 `SpatialNeck (1/4000000)`）经树内
-`exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound`
-（`Surgery/Topology/ConeEndRayScalarBound.lean`，即 `Geometry/Neck/FiniteEnd.lean:1078` 加 ray
-scalar 比较）产 punctured cone end。binder 对照：
-* `hsec` ← 曲率算子非负经树内 iff
-  `metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional`
-  （`DimensionThree/CurvatureOperator/Nonnegative.lean:13`；(A-1) 不发生）；
-* `[MetricSpace Pl.M]` = `EMetricSpace.toMetricSpace`（有限性由 radial 界 + 三角不等式），
-  `hmetric` 为 `rfl`（模板 `BoundedCurvatureAtDistanceBoundedThreshold.lean:858–867`）；
-* completion endpoint ← `exists_completion_endpoint_of_isometry`。
-输出改写成 `RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_P6L`
-（`Local/BoundedCurvatureAtDistanceTracedCone_P6L.lean:575`）的 `W` / scalar 形（SPINE-A2 消费）。
-不消费 TimeCore / hw / Budget / SCRS⁺；不经 RegularSlice。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -40,14 +21,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 与 P6L 同款：pointed limit 的 `RegularSpace`（W 形 `MetricSpace.ofT0PseudoMetricSpace` 需要）。 -/
 private local instance pointedLimitRegular_C11SP
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) : RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- 泛型 bridge：曲率算子非负 + isometric necked ray（scalar → ∞）⇒ completion endpoint 与
-punctured cone end（含 ray scalar ratio）。 -/
 theorem coneEnd_of_operatorNonneg_neckedRay_C11SP
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (metric : SmoothRiemannianMetric ThreeModel M)
@@ -106,8 +84,6 @@ theorem coneEnd_of_operatorNonneg_neckedRay_C11SP
     exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound metric hmetric hb
       (by norm_num) (by norm_num) hsec ray hray hblow qc hqc hnecks⟩
 
-/-- **SPINE-A1 G1**（SPINE-A2 的 (III) 形）：G60 的十条合取 ⇒ `Pl` 上的 punctured cone end，
-写成 P6L:575 的 `W` / `Pl.metric` scalar 形。 -/
 theorem guard_puncturedConeEnd_C11SP :
     ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ) (hrho : 0 < rho)
       (ray : C(Ico (0 : ℝ) rho, Pl.M)),
@@ -181,8 +157,6 @@ theorem guard_puncturedConeEnd_C11SP :
   exact ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, hxW, hQW',
     ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8, by norm_num, hlower', hupper'⟩
 
-/-- G1 的 SPINE-A2 v2 形（`hconeA1`，`P6GuardExcludeC11SP.lean:314–349`）：ray 在前件里存在量化，
-W 形结论在 `EMetricSpace` let 之外。 -/
 theorem guard_puncturedConeEnd_v2_C11SP :
     ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ)
       (hrho : 0 < rho),
@@ -224,14 +198,12 @@ theorem guard_puncturedConeEnd_v2_C11SP :
   obtain ⟨ray, hten⟩ := h
   exact guard_puncturedConeEnd_C11SP Pl rho hrho ray hten
 
-/-- G1 consumer（序列级）：原 guard 坏序列（G60 前提）⇒ 同一 `Pl` 上 necked ray 的十条合取与
-punctured cone end（G1 的 W 形）。`ε₀`、`Hbase` 原样取自 G60。 -/
 theorem guard_neckedRay_coneEnd_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -301,4 +273,4 @@ theorem guard_neckedRay_coneEnd_C11SP
     hseq idx t p x r htime hsmall hvol hx htlim hbad hguard hratio
   exact ⟨rho, hrho, hbound, Pl, ray, hten, guard_puncturedConeEnd_C11SP Pl rho hrho ray hten⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

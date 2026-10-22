@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacket
 import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 
-/-!
-# LFR07 with the tested residual estimate discharged (consumer of LC83 and LFR07)
-
-`exists_circlePacket_threshold`: there is `η₀ > 0` such that, whenever the pointed complete
-Riemannian manifold `(M, q)` is `σ`-close to a complete length space `C` of Hausdorff dimension at
-most two with nonnegative four-point comparison and carries a `β`-splitting `F` to `ℝ² × Y`,
-`σ, β ≤ η₀`, any supplied smooth rank-two `2`-Lipschitz coordinates `η` within `1/10` of `F`'s
-`ℝ²`-coordinate (LFR06's output) give the LC83 enclosures, a proper surjective submersion
-`η⁻¹ B(0, 100) → B(0, 100)` with compact connected fibres, and the smooth cutoff `Φ_{8,9}(|η|)`.
-The residual estimate is the tree's LPA03 tier `exists_simultaneous_circle_residual_threshold`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +11,7 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 

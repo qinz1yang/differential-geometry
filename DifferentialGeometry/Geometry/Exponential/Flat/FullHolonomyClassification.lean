@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyTorsion
 import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
 
-/-!
-Actual finite positive holonomy of a free lattice affine group is cyclic or Klein four.
-The eight-, twelve-, and twenty-four-element alternatives are excluded internally.
--/
-
 set_option autoImplicit false
 
 noncomputable section

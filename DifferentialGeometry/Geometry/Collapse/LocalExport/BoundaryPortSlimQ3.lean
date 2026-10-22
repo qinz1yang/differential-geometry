@@ -1,26 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 
-/-!
-# The slim stage subspace `Q₃` of the ported global block map (lane B-PORT-SLIMb)
-
-The part of `Fibration/ActualCloudPackets.lean` (`cgpInQ3`, `cgpQ3Tags`, `cgpProjMap`,
-`cgpProjMap_apply_of_mem`) that SGP04's (SG) reads, on B-PORT-A's accepted `CGPTag_BAUGP L Z`
-(`L : LocalPacketsOnB … U₁ U₂ Ue₁ Ue₂`, `Z : ZeroModelFamilyOn … U₁ U₂`). Hand-written copy under
-the suffix `_BPS` (lane B-PORT-A's own port of the whole cloud file, `BoundaryPortCloudPackets`, is
-not delivered; the names here are distinct).
-
-* `cgpInQ3_BPS`, `cgpQ3Tags_BPS`: the tags of `Q₃ = H₀ ⊕ H_s` (slim and zero blocks);
-* `cgpProjMap_BPS L Z t = π_t ∘ 𝓔⁰` and `cgpProjMap_apply_of_mem_BPS`;
-* `cgpQ3Tags_slim_mem_BPS`, `cgpQ3Tags_zero_mem_BPS`, `cgpProjMap_apply_of_notMem_BPS`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,7 +32,6 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- Membership of a tag of `𝓔⁰` in `Q₃ = H₀ ⊕ H_s` (FC01, B:110; closed `cgpInQ3`). -/
 def cgpInQ3_BPS : CGPTag_BAUGP L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
@@ -54,13 +39,10 @@ def cgpInQ3_BPS : CGPTag_BAUGP L Z → Bool
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-/-- The tags of `Q₃`: slim and zero blocks (closed `cgpQ3Tags`). -/
 def cgpQ3Tags_BPS : Finset (CGPTag_BAUGP L Z) :=
   Finset.univ.filter fun t => cgpInQ3_BPS L Z t = true
 
 open Classical in
-/-- `π_t 𝓔⁰`: the ported map followed by the orthogonal projection onto the blocks with tags in
-`t` (closed `cgpProjMap`). -/
 def cgpProjMap_BPS (t : Finset (CGPTag_BAUGP L Z)) (p : X) :
     BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) :=
   blockRestrict t (cgpGlobalMap_BAUGP L Z p)

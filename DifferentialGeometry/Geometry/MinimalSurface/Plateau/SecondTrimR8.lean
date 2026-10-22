@@ -1,33 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransportR15T
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
 
-/-!
-# S-MY-R8：二次 trim（外审 R8 / R8-C1），从**显式** `C⁰` + `C^∞_loc` 收敛数据出发
-
-不经 R7（R7 的两条收敛作为显式前提 `hC0` / `hCk`，形状取 `MYD2/R06to08.lean` 合同；
-`hCk` 是 chart 意义的 `C^∞_loc`）。设 `q` 是极限盘（内部 smooth + 闭盘 rank 在 `D°` 上 +
-R1 collar `ρ₁`），`uₙ` 是 Morrey 盘列，`s ∈ (ρ₁, 1)`，`vₙ z := diskExtension uₙ (s • z)`，
-`v₀ z := diskExtension q (s • z)`。`s • D̄ ⋐ D°`，所以 `D̄` 上只需要 `D°` 的紧子集收敛。
-
-* **G1** `second_trim_c1_R8`：`vₙ → v₀` 于 `D̄` 的每个紧子集上 chartwise `C¹`（值 + `fderiv`
-  在 chart 内一致收敛）。`iteratedFDeriv ℝ 0/1` 经线性等距化成值 / `fderiv`，`fderiv_comp_smul` 搬 `s`。
-* **G2** `second_trim_rank_R8`：`n` 充分大时 `dvₙ` 在整个 `D̄` 上单射（紧 `C¹` 扰动保持 rank：
-  局部引理 `exists_local_inj_rank_R8` + 有限子覆盖 `exists_uniform_inj_rank_R8`）。
-* **G3** `second_trim_collar_R8`：`∃ μ < 1`，`n` 充分大时 `‖z‖ > μ` 的点 fiber 是 singleton。
-  近处：统一局部单射（Lebesgue number）；远处：极限盘 `{‖z‖ ≥ μ, |z − w| ≥ δ}` 紧，`riemannianEDistOf G`
-  有正下界 `η`（`exists_pos_lower_bound_edist_R8`），`hC0` 取 `ε = min η 1 / 2`。"eventually" 统一丢弃
-  有限前缀，不为小 `n` 补盘。
-* **G4** `second_trim_own_trace_minimal_R8`：`vₙ` 对**自身** trace 是 `Gn n`-Morrey disk 且 trace
-  smooth embedded（`isSmoothEmbeddedLoop_trim_R8` + `isMorreyDisk_trim_R8`；R2 机制
-  `IsMorreyDisk.affineSubdisk`，Lipschitz 由 `IsMorreyDisk.exists_smooth_extension` 给）。
-* **G5** `second_trim_c1_data_R8`：R15 / MY-13 要的 `hv / hval / hchart / hder`，极限是
-  `diskExtension (affineSubdisk q 0 s)`，对齐 `noTransverse_of_c1_limit_trimmed_R15T` 与 ADP 的
-  `noTransverse_of_c1_limit_open_trimmed_ADP`。`vₙ` 单射性（R9–R14 的输出）**不**在这里。
-* `second_trim_regular_collar_R8`：G2 + G3 + G4 合成（`second_trim_regular_collar_MYD2` 的显式数据版）。
-
-不要 `uₙ` 在原 `S¹` 的 `C¹` 收敛，不要 `uₙ` 整盘满秩（D-R-MY1-11）。不含新 Prop / structure。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -127,16 +100,12 @@ theorem tendstoUniformlyOn_of_iteratedFDeriv_zero_R8 {g : ℕ → ℂ → E} {g�
 
 end Transfer
 
-
 section Chart
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **G1**（R8）：二次 trim `vₙ := uₙ(s·)` 的 chartwise `C¹` 收敛于 `closedBall 0 1`（`D̄`）的紧子集上：
-chart 内 value / `fderiv` 一致收敛。输入只有 R7 的 chart `C^∞_loc` 数据（`iteratedFDeriv` k = 0, 1），
-`s < 1` 使 `s • D̄ ⋐ D°`。 -/
 theorem second_trim_c1_R8 {q : C(closedDisk, M)} {u : ℕ → C(closedDisk, M)} {s : ℝ}
     (hs0 : 0 < s) (hs : s < 1)
     (hCk : ∀ (p : M) (Kc : Set ℂ), IsCompact Kc →
@@ -189,7 +158,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-/-- chart 的 `mfderiv` 在 source 内可逆 ⇒ 单射。 -/
 theorem injective_mfderiv_extChartAt_R8 {p y : M} (hy : y ∈ (extChartAt 𝓘(ℝ, E) p).source) :
     Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) p) y) := by
   obtain ⟨e, he⟩ := isInvertible_mfderiv_extChartAt (I := 𝓘(ℝ, E)) hy
@@ -205,7 +173,6 @@ theorem mdifferentiableAt_extChartAt_R8 {p y : M} (hy : y ∈ (extChartAt 𝓘(�
       exact (isOpen_extChartAt_source p).mem_nhds hy)
 
 omit [FiniteDimensional ℝ E] in
-/-- chart 复合的链式法则：`fderiv (φ ∘ f) z = mfderiv φ (f z) ∘ mfderiv f z`。 -/
 theorem fderiv_chart_comp_R8 {p : M} {f : ℂ → M} {z : ℂ}
     (hf : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f z)
     (hz : f z ∈ (extChartAt 𝓘(ℝ, E) p).source) :
@@ -218,9 +185,6 @@ theorem fderiv_chart_comp_R8 {p : M} {f : ℂ → M} {z : ℂ}
   exact h2.symm.trans h
 
 omit [FiniteDimensional ℝ E] in
-/-- **局部引理**（R8，Step B）：若极限 `f₀` 在 `B` 上 `C¹` 且 `df₀` 单射、`fₙ` 在 `B` 上 mdifferentiable，
-且 chart 内 `fderiv` 在 `B` 的紧子集上一致收敛（G1 的形），则 `B` 的每点有邻域，使 `fₙ`（`n` 充分大）
-在其上单射且 `dfₙ` 单射。（`ε` 与 `n` 无关；`n` 的阈值依赖点。） -/
 theorem exists_local_inj_rank_R8 {f₀ : ℂ → M} {f : ℕ → ℂ → M} {B : Set ℂ}
     (hBc : IsCompact B) (hBv : Convex ℝ B)
     (hf₀ : ∀ z ∈ B, ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 f₀ z)
@@ -239,7 +203,6 @@ theorem exists_local_inj_rank_R8 {f₀ : ℂ → M} {f : ℕ → ℂ → M} {B :
   have hsrc : IsOpen φ.source := isOpen_extChartAt_source p
   have hz₀src : f₀ z₀ ∈ φ.source := mem_extChartAt_source p
   have hf₀z : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 f₀ z₀ := hf₀ z₀ hz₀
-  -- `F := φ ∘ f₀` 在 `z₀` 处 `C¹`
   have hφsm : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) 1 φ (f₀ z₀) := by
     refine ((contMDiffOn_extChartAt (I := 𝓘(ℝ, E)) (x := p) (n := 1)).contMDiffAt ?_)
     rw [← extChartAt_source 𝓘(ℝ, E) p]
@@ -248,13 +211,11 @@ theorem exists_local_inj_rank_R8 {f₀ : ℂ → M} {f : ℕ → ℂ → M} {B :
     contMDiffAt_iff_contDiffAt.mp (hφsm.comp z₀ hf₀z)
   have hFcont : ContinuousAt (fderiv ℝ (fun w => φ (f₀ w))) z₀ :=
     (hFd.fderiv_right (m := 0) (by norm_num)).continuousAt
-  -- `L := fderiv F z₀` 单射
   set L : ℂ →L[ℝ] E := fderiv ℝ (fun w => φ (f₀ w)) z₀ with hL
   have hLinj : Function.Injective L := by
     rw [hL, fderiv_chart_comp_R8 (hf₀z.mdifferentiableAt (by norm_num)) hz₀src]
     exact (injective_mfderiv_extChartAt_R8 hz₀src).comp (hrank z₀ hz₀)
   obtain ⟨c, hc, hcL⟩ := exists_lower_bound_of_injective_R8 L hLinj
-  -- 选 `ε`
   obtain ⟨δ₁, hδ₁, hsrcball⟩ : ∃ δ₁ > 0, ∀ ξ ∈ Metric.ball z₀ δ₁, f₀ ξ ∈ φ.source :=
     Metric.eventually_nhds_iff_ball.mp
       (hf₀z.continuousAt.eventually_mem (hsrc.mem_nhds hz₀src))
@@ -305,9 +266,6 @@ theorem exists_local_inj_rank_R8 {f₀ : ℂ → M} {f : ℕ → ℂ → M} {B :
   exact hD.of_comp
 
 omit [FiniteDimensional ℝ E] in
-/-- **一致局部单射 + 统一 rank**（R8，Step C）：`B` 紧凸，局部引理的前提 ⇒ 存在 Lebesgue 常数 `δ`，使
-`n` 充分大时 `B` 里距离 `< δ` 的两点不碰撞，且 `dfₙ` 在整个 `B` 上单射。有限子覆盖 +
-`eventually_all_finset` + Lebesgue number。 -/
 theorem exists_uniform_inj_rank_R8 {f₀ : ℂ → M} {f : ℕ → ℂ → M} {B : Set ℂ}
     (hBc : IsCompact B) (hBv : Convex ℝ B)
     (hf₀ : ∀ z ∈ B, ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 f₀ z)
@@ -348,7 +306,6 @@ theorem exists_uniform_inj_rank_R8 {f₀ : ℂ → M} {f : ℕ → ℂ → M} {B
 
 end Local
 
-
 section Dist
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -356,7 +313,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- `riemannianEDistOf G` 在流形拓扑下联合连续（`PseudoEMetricSpace.ofRiemannianMetric`）。 -/
 theorem continuous_riemannianEDistOf_prod_R8 (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     Continuous (fun p : M × M => riemannianEDistOf G p.1 p.2) := by
   let : RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩
@@ -370,7 +326,6 @@ theorem continuous_riemannianEDistOf_prod_R8 (G : SmoothRiemannianMetric 𝓘(�
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- `riemannianEDistOf G x y = 0 ⇒ x = y`（`T2` 流形）。 -/
 theorem eq_of_riemannianEDistOf_eq_zero_R8 (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M}
     (h : riemannianEDistOf G x y = 0) : x = y := by
   let : RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩
@@ -384,7 +339,6 @@ theorem eq_of_riemannianEDistOf_eq_zero_R8 (G : SmoothRiemannianMetric 𝓘(ℝ,
   have hedist : @edist M em.toEDist x y = 0 := h
   exact em.eq_of_edist_eq_zero hedist
 
-/-- 紧集上两点像两两不同 ⇒ 像的 Riemannian 距离有统一正下界（极限盘的 compact positive separation）。 -/
 theorem exists_pos_lower_bound_edist_R8 (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {B : Set ℂ}
     {f : ℂ → M} (hf : ContinuousOn f B) {S : Set (ℂ × ℂ)} (hS : IsCompact S)
     (hSB : S ⊆ B ×ˢ B) (hne : ∀ p ∈ S, f p.1 ≠ f p.2) :
@@ -402,7 +356,6 @@ theorem exists_pos_lower_bound_edist_R8 (G : SmoothRiemannianMetric 𝓘(ℝ, E)
   exact hne p₀ hp₀ (eq_of_riemannianEDistOf_eq_zero_R8 G h0)
 
 end Dist
-
 
 section Disk
 
@@ -428,7 +381,6 @@ theorem contMDiffAt_scaled_R8 {q : C(closedDisk, M)}
   exact h1.comp z h2
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- source 缩放的链式法则：`D(f(r·))_x = Df_{r x} ∘ (r • id)`。 -/
 theorem mfderiv_comp_smul_R8 {f : ℂ → M} {r : ℝ} {x : ℂ}
     (hf : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f (r • x)) :
     (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w : ℂ => f (r • w)) x) =
@@ -450,9 +402,6 @@ theorem injective_comp_smul_R8 {r : ℝ} (hr : r ≠ 0) {A : ℂ →L[ℝ] E} (h
   exact smul_right_injective ℂ hr (hA hab')
 
 omit [FiniteDimensional ℝ E] in
-/-- **G2 + 近处统一局部单射**（R8）：`vₙ := uₙ(s·)`（`0 < s < 1`）。由 G1 的 `C¹` 数据与极限盘在
-`s • D̄ ⊂ D°` 的 rank：存在 `δ > 0`，`n` 充分大时 `D̄` 上距离 `< δ` 的两点不碰撞（统一局部单射），
-且 `dvₙ` 在整个 `D̄` 上单射。只用 R7 的 chart `C^∞_loc` 数据，不用 `un` 在原边界的任何信息。 -/
 theorem second_trim_near_rank_R8
     {q : C(closedDisk, M)} {u : ℕ → C(closedDisk, M)} {s : ℝ} (hs0 : 0 < s) (hs : s < 1)
     (hqs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension q) (Metric.ball (0 : ℂ) 1))
@@ -505,9 +454,6 @@ theorem second_trim_near_rank_R8
   clear hqs hus hqrank hCk
   exact exists_uniform_inj_rank_R8 hBc hBv hf₀ hfn hrank hC1
 
-/-- **G2 + G3 的核心**（R8）：`vₙ := uₙ(s·)` 在 `D̄` 上满秩，且存在 `μ < 1` 使 `‖z‖ > μ` 的点
-不与任何点碰撞。近：`exists_uniform_inj_rank_R8`（G1 的 `C¹` 数据 + 极限盘闭盘 rank）；远：极限盘
-`s·` 的 collar（`ρ₁ < ‖z‖ → q z = q w → z = w`）+ compact positive separation + `hC0`（C⁰ 一致小）。 -/
 theorem second_trim_rank_collar_core_R8 [T2Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {q : C(closedDisk, M)} {u : ℕ → C(closedDisk, M)}
     {ρ₁ s : ℝ} (hρ₁ : 0 < ρ₁) (hρ₁s : ρ₁ < s) (hs : s < 1)
@@ -532,7 +478,6 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
   obtain ⟨δ, hδ, hnear⟩ := second_trim_near_rank_R8 hs0 hs hqs hus hqrank hCk
   clear hCk hus hqrank
   have hBc : IsCompact (Metric.closedBall (0 : ℂ) 1) := isCompact_closedBall 0 1
-  -- 远处：μ ∈ (ρ₁ / s, 1)
   have hρs : ρ₁ / s < 1 := (div_lt_one hs0).mpr hρ₁s
   set μ : ℝ := (ρ₁ / s + 1) / 2 with hμ
   have hμ1 : μ < 1 := add_div_two_lt_right.mpr hρs
@@ -540,7 +485,6 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
     have h1 : ρ₁ / s < μ := left_lt_add_div_two.mpr hρs
     calc ρ₁ < μ * s := (div_lt_iff₀ hs0).mp h1
       _ = s * μ := mul_comm _ _
-  -- 极限盘在 `B` 上：`f₀ z = f₀ w`、`μ ≤ ‖z‖` ⇒ `z = w`
   have hlimcol : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ w ∈ Metric.closedBall (0 : ℂ) 1,
       μ ≤ ‖z‖ → diskExtension q (s • z) = diskExtension q (s • w) → z = w := by
     intro z hz w hw hμz hzw
@@ -611,8 +555,6 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
     exact absurd (lt_of_le_of_lt hlow hlt) (not_lt.mpr (min_le_left _ _))
 
 omit [FiniteDimensional ℝ E] in
-/-- **G2**（R8）：`dvₙ` 在整个 `D̄` 上单射（`n` 充分大）。紧 `C¹` 扰动保持 rank：G1 的 chart `C¹` 数据
-+ 极限盘在 `s • D̄ ⊂ D°` 上 rank。 -/
 theorem second_trim_rank_R8
     {q : C(closedDisk, M)} {u : ℕ → C(closedDisk, M)} {s : ℝ} (hs0 : 0 < s) (hs : s < 1)
     (hqs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension q) (Metric.ball (0 : ℂ) 1))
@@ -630,9 +572,6 @@ theorem second_trim_rank_R8
   obtain ⟨_, _, h⟩ := second_trim_near_rank_R8 hs0 hs hqs hus hqrank hCk
   exact h.mono fun _ hn => hn.2
 
-/-- **G3**（R8）：二次 trim 的统一 singleton collar：存在 `μ < 1`，`n` 充分大时 `‖z‖ > μ` 的
-`z : closedDisk` 在 `vₙ = affineSubdisk (uₙ) 0 s` 下 fiber 是 singleton。近：统一局部单射（G1/G2 的
-`C¹` 数据）；远：极限盘的 compact positive separation + `C⁰` 一致小。"eventually" 统一丢弃有限前缀。 -/
 theorem second_trim_collar_R8 [T2Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {q : C(closedDisk, M)} {u : ℕ → C(closedDisk, M)}
     {ρ₁ s : ℝ} (hρ₁ : 0 < ρ₁) (hρ₁s : ρ₁ < s) (hs : s < 1)
@@ -660,16 +599,11 @@ theorem second_trim_collar_R8 [T2Space M]
 
 end Disk
 
-
 section Trace
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 二次 trim 盘 `affineSubdisk u 0 s` 的 trace 是 smooth embedded loop：边界 singleton fiber（G3 collar
-给出）⇒ trace 单射 ⇒ 闭嵌入；`s • D̄ ⊂ D°` 上的 rank（G2）⇒ immersed；smooth 来自
-`smoothDiskExtension_affineSubdisk`。照 `exists_regular_concentric_restrictions` 的证明改写：这里没有
-`SmoothDiskExtension q Q`，只有 `u` 的内部光滑性与 `v = u(s·)` 在单位圆上的 `mfderiv` 单射。 -/
 theorem isSmoothEmbeddedLoop_trim_R8 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {s : ℝ}
     (hs0 : 0 < s) (hs : s < 1)
@@ -737,10 +671,6 @@ theorem isSmoothEmbeddedLoop_trim_R8 [T2Space M] {g : SmoothRiemannianMetric �
   change Df (Dβ 1) = 0 at hzeroE
   exact hzeroE
 
-/-- 二次 trim 盘对**自身** trace 是 Morrey disk：`u` 是 smooth embedded `Γ` 的 Morrey disk（`finrank = 3`）
-⇒ `IsMorreyDisk.exists_smooth_extension` 给 `SmoothDiskExtension` 从而全局 Lipschitz；再由
-`IsMorreyDisk.affineSubdisk`（R2 机制：原盘 least-area + 源盘 chart 替换）。trimmed trace 的 immersed
-是前提（G2 给出）。 -/
 theorem isMorreyDisk_trim_R8 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) (hd : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) {s : ℝ} (hs0 : 0 < s) (hs : s < 1)
@@ -751,10 +681,6 @@ theorem isMorreyDisk_trim_R8 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E
   obtain ⟨L, hL⟩ := hU.lipschitz g
   exact hu.affineSubdisk hL 0 s hs0 (by simpa using hs) himm
 
-/-- **G4**（R8）：二次 trim 盘对**自身** trace 的 `Kº`-Morrey 极小性。给定 G2（rank）与 G3（collar，
-`μ < 1`）的 eventual 输出：`n` 充分大时 `diskTrace (affineSubdisk (uₙ) 0 s)` 是 smooth embedded loop，
-且 `affineSubdisk (uₙ) 0 s` 对它是（度量 `Gn n` 的）Morrey disk。只用 `uₙ` 是 smooth embedded `Γ`
-的 Morrey disk（`exists_smooth_extension` 给全局 Lipschitz），不用 `uₙ` 在原边界的收敛。 -/
 theorem second_trim_own_trace_minimal_R8 [T3Space M]
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) (hd : Module.finrank ℝ E = 3)
@@ -780,10 +706,6 @@ section Package
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **R8 合同形**（`second_trim_regular_collar_MYD2` 的显式数据版）：从显式 `hC0`（C⁰）+ `hCk`
-（C^∞_loc）收敛数据，`s ∈ (ρ₁, 1)`（`ρ₁` 是极限盘 `q` 的 R1 collar 半径）。存在 `μ < 1`，`n` 充分大时：
-`vₙ = uₙ(s·)` 闭盘满秩（G2）、统一 collar（G3）、trimmed trace smooth embedded、`vₙ` 对自身 trace 是
-`Gn n`-Morrey disk（G4）。不经 R7，不要 `uₙ` 在原 `S¹` 的 `C¹` 收敛、不要 `uₙ` 整盘满秩。 -/
 theorem second_trim_regular_collar_R8 [T3Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) (hd : Module.finrank ℝ E = 3)
@@ -818,11 +740,6 @@ theorem second_trim_regular_collar_R8 [T3Space M]
   exact ⟨h1, h2, h3.1, h3.2⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **G5**（R8-C1）：R15 / MY-13 需要的 chartwise `C¹` 极限数据（`hv / hval / hchart / hder`），
-`S = ball 0 1`，`vₙ z = diskExtension (uₙ) (s • z)`，极限是 trimmed 盘
-`diskExtension (affineSubdisk q 0 s)`（与 `noTransverse_of_c1_limit_trimmed_R15T` / ADP
-`noTransverse_of_c1_limit_open_trimmed_ADP` 的前提逐字对齐；`vₙ` 的单射性是 R9–R14 的输出，这里**不**给）。
-另附极限盘在 `ball 0 1` 上 `C¹`（MY-13 的 `hf₀`）。 -/
 theorem second_trim_c1_data_R8 {q : C(closedDisk, M)} {u : ℕ → C(closedDisk, M)} {s : ℝ}
     (hs0 : 0 < s) (hs : s < 1)
     (hqs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension q) (Metric.ball (0 : ℂ) 1))
@@ -856,11 +773,9 @@ theorem second_trim_c1_data_R8 {q : C(closedDisk, M)} {u : ℕ → C(closedDisk,
         atTop K := by
   have hball : ∀ x ∈ Metric.ball (0 : ℂ) 1, x ∈ Metric.closedBall (0 : ℂ) 1 :=
     fun x hx => Metric.ball_subset_closedBall hx
-  -- 极限盘在 `ball` 内与 `dE q (s • ·)` 局部相等
   have hval_eq : ∀ x ∈ Metric.ball (0 : ℂ) 1,
       diskExtension (affineSubdisk q 0 s) x = diskExtension q (s • x) :=
     fun x hx => diskExtension_affineSubdisk_zero_apply_R15T q s hx
-  -- 把 `K ⊆ ball ∩ dE(q_s)⁻¹' source` 转成 G1 的形
   have hKconv : ∀ (p : M) (K : Set ℂ),
       K ⊆ Metric.ball (0 : ℂ) 1 ∩ diskExtension (affineSubdisk q 0 s) ⁻¹'
         (extChartAt 𝓘(ℝ, E) p).source →

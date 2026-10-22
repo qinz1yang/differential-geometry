@@ -2,17 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingT
 
 set_option autoImplicit false
 
-/-! # CH12-S61 G2a: the diagonal choice of `α` for `singleModel_S61`
-
-Given thresholds `J m` (for every accuracy level `m`, all dyadic windows `j ≥ J m` satisfy the
-predicate `P m j`), there is a positive, eventually antitone `α` tending to 0, with `α t = 1/m` and
-`P m (dyadicIndex T t)` for every `t ≥ start`.  (`P m j` will be: `η_j ≤ δ_m`, `ν_j ≥ max K m`,
-`ρ_j ≥ R_m`, `4 B η_j < 1/m`.) -/
-
 noncomputable section
 open Set Filter Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem dyadicIndex_mono_S61 {T : ℝ} (hT : 0 < T) {s t : ℝ} (hs : T ≤ s) (hst : s ≤ t) :
     dyadicIndex_CX5 T s ≤ dyadicIndex_CX5 T t :=
@@ -69,4 +62,4 @@ theorem exists_diagonal_alpha_S61 {T : ℝ} (hT : 0 < T) (P : ℕ → ℕ → Pr
     refine ⟨M (dyadicIndex_CX5 T t), h1, ?_, hJ _ _ ((hJJ _).trans (hMspec _ h1))⟩
     simp only [α, max_eq_right h1]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

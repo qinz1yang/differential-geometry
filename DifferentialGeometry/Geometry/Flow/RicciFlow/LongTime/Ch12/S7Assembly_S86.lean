@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Embed_S86
 
-/-!
-# CH12-S86 G2b: S7 v3 assembly given the path-lifting output
-
-`s7_of_hlift_S86`: the conclusion of S7 v3 (`δ, m` before `H'`), assuming the path-lifting output
-`hlift : ∀ p ∈ B(R), ∃ q ∈ B'(8R+8), φ q = f p` (G1 `hlift_S86` produces it).
-Route: the lift `ℓ : V → U'` of `f|V` through `φ|U'` is a smooth embedding; `a = val ∘ ℓ` is an open
-embedding `V ≅ W := a(V)`; on `V` the metrics `h = H.metric|V`, `g₁ = f^*gN`, `k = A^*h'` satisfy
-the hypotheses of `three_metric_closeness_S76` (hyp (ii) = `metricDerivNorm_pullbackCross`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,11 +8,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness TopologicalSpace Set Manifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **S7 v3 conclusion, given the lifting output.** -/
 theorem s7_of_hlift_S86 (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : ℕ)
     (hR : 0 < R) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 8 ∧ ∃ m : ℕ, ∀ (H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -63,7 +52,6 @@ theorem s7_of_hlift_S86 (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀
     exact ⟨q, hbU' hq, hqp⟩
   have hfV : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f V := hfU.mono hVsub
   obtain ⟨hAsm, -⟩ := invFunOn_lift_S76 H H' U' f φ V hfV hφemb hrange
-  -- the lift ℓ and the open embedding a = val ∘ ℓ
   have hgV : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : V => f x) :=
     isSmoothEmbedding_restrict_open_S86 f U V hVsub hfemb
   have hrg : Set.range (fun x : V => f x) ⊆ Set.range (fun x : U' => φ x) := by
@@ -86,7 +74,6 @@ theorem s7_of_hlift_S86 (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀
     exact ⟨x, rfl⟩
   let e : Diffeomorph (𝓡 3) (𝓡 3) V W ∞ := ha'.diffeomorphOfSurjective hsurj
   have hea : ∀ x : V, ((e x : W) : H'.Carrier) = a x := fun x => rfl
-  -- identities for a
   have hφa : ∀ x : V, φ (a x) = f x := fun x => hφemb.comp_lift hrg x
   have ha_mem : ∀ x : V, a x ∈ U' := fun x => (ℓ x).2
   have hinjOn : InjOn φ (U' : Set H'.Carrier) := by
@@ -106,7 +93,6 @@ theorem s7_of_hlift_S86 (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀
   have hWU' : (W : Set H'.Carrier) ⊆ U' := by
     rintro _ ⟨x, rfl⟩
     exact ha_mem x
-  -- immersion data
   have hfinjV : ∀ y ∈ V, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) := fun y hy =>
     injective_mfderiv_of_embedding_S86 f U hfU hfemb y (hVsub hy)
   have hφinj : ∀ y ∈ U', Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) :=
@@ -124,7 +110,6 @@ theorem s7_of_hlift_S86 (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀
     fun z v w hvw => hφinjW z z.2
       ((mfderiv_comp_val_C4 φ W hφW z v).symm.trans
         (hvw.trans (mfderiv_comp_val_C4 φ W hφW z w)))
-  -- the three metrics on V
   let h : SmoothRiemannianMetric (𝓡 3) V := H.metric.restrictOpen V
   let hW : SmoothRiemannianMetric (𝓡 3) W := H'.metric.restrictOpen W
   let k : SmoothRiemannianMetric (𝓡 3) V :=
@@ -185,4 +170,4 @@ theorem s7_of_hlift_S86 (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀
   exact (congrArg (fun g => metricDerivNorm j g (H.metric.restrictOpen V)
     (H.metric.restrictOpen V) (⟨p, hp⟩ : V)) (hk _ _)).trans_lt hfinal
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPacketsApplications
 import DifferentialGeometry.Geometry.Metric.AffineCloudBindings
 
-/-!
-# CFS08 on the three actual clouds of FC07 / FC27
-
-Blueprint `master207B.tex`, CFS08 (`lem:fibration-cloud-macroscopic-plane-coherence`, B:2225):
-"Suppose the actual (CS) tests hold and `x, y ∈ S` satisfy `B⁻¹ ≤ r(y)/r(x) ≤ B`,
-`|x − y| ≤ L max{r(x), r(y)}`, `B, L ≥ 1` … In particular CFS07 supplies `B = 5/3`."
-The (CS) tests (B:1772) are the row's own hypothesis; the radius ratio is discharged on the ACTUAL
-clouds by `ActualCloudPackets` (CFS07 for any preimages / FC04's exact radius), with `B = 5/3`.
-
-* `cfs08_of_scale_ratio_KA3`: CFS08 for any cloud whose radius satisfies (MC) with `B = 5/3` at the
-  scale `L'` (kernel `normal_coherence_of_max_radius_cloud_tests`).
-* `cfs08_first_cloud`: FC07's first cloud `S₁ = 𝓔⁰(A₁) ⊆ S̃₁ = 𝓔⁰(Ã₁)`, FC04's radius `r₁ = Σ x_ρ`,
-  planes of dimension two.
-* `cfs08_edge_cloud`, `cfs08_slim_cloud`: FC27's projected clouds `S_j = π_j𝓔⁰(A_j) ⊆ S̃_j`, FC26's
-  selected radius `Σρ ∘ select` for ANY selection of preimages over `S̃_j`, planes of dimension one.
-Conclusion (LC): `|P_x(y − x)| ≤ δ r(x)` and `‖P_x − P_y‖ ≤ 6(5/3 + 1)δ` (normal projectors).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,9 +23,6 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- **CFS08** for a cloud `S ⊆ S̃` whose radius satisfies (MC) with `B = 5/3` at the scale `L' ≥ 1`:
-under the (CS) tests at every point of `S`, every pair `x, y ∈ S` with `|y − x| ≤ L' max(r x, r y)`
-has (LC). -/
 theorem cfs08_of_scale_ratio_KA3 (S St : Set H) (hSSt : S ⊆ St) (r : H → ℝ)
     (hr : ∀ x ∈ S, 0 < r x) (k : ℕ) (plane : H → Submodule ℝ H)
     [∀ x, FiniteDimensional ℝ (plane x)] (hdim : ∀ x ∈ S, Module.finrank ℝ (plane x) = k)
@@ -96,9 +75,6 @@ theorem fc27SlimSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
   have h5 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by positivity
   nlinarith
 
-/-- **CFS08 on FC07's first cloud**: `S₁ = 𝓔⁰(A₁) ⊆ S̃₁ = 𝓔⁰(Ã₁)` with FC04's exact radius
-`r₁ = Σ x_ρ` (`0 < Σ`, `L'Σ ≤ 1/5`) and two-dimensional planes: (CS) at every point of `S₁` gives
-(LC) for every pair at distance `≤ L' max(r₁)`. -/
 theorem cfs08_first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLsg : L' * sg ≤ 1 / 5)
     (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
       Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)))
@@ -125,9 +101,6 @@ theorem cfs08_first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLs
   · rintro x ⟨p, -, rfl⟩ y ⟨q, -, rfl⟩ hd
     exact hmc _ ⟨p, rfl⟩ _ ⟨q, rfl⟩ (by rw [max_comm]; exact hd)
 
-/-- **CFS08 on FC27's edge cloud**: `S₂ = π₂𝓔⁰(A₂) ⊆ S̃₂ = π₂𝓔⁰(Ã₂)` with FC26's selected radius
-`Σρ ∘ select` (ANY selection of preimages over `S̃₂`; `0 < Σ`, `L'Σ ≤ 1/5`) and one-dimensional
-planes: (CS) at every point of `S₂` gives (LC) for every pair at distance `≤ L' max r`. -/
 theorem cfs08_edge_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (select : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hselect : ∀ x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8,
@@ -157,8 +130,6 @@ theorem cfs08_edge_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (10000
   intro x hx y hy hd
   exact hmc x (hsub hx) y (hsub hy) (by rw [max_comm]; exact hd)
 
-/-- **CFS08 on FC27's slim cloud**: `S₃ = π₃𝓔⁰(A₃) ⊆ S̃₃ = π₃𝓔⁰(Ã₃)` with FC26's selected radius
-`Σρ ∘ select` (ANY selection of preimages over `S̃₃`) and one-dimensional planes. -/
 theorem cfs08_slim_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (select : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hselect : ∀ x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8,

@@ -4,23 +4,6 @@ import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducibl
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 
-/-!
-# Assembly of the split tube
-
-Lane N2c, tier 1 (assembly). `SplitCharts M` packages three maps into a smooth `3`-manifold
-`M`: `solid` (the solid torus over the disc of radius `3`), `hostMap` (the host over the round
-pants) and `seam` (the seam chart), local diffeomorphisms on the interiors, injective there,
-with disjoint interior images, the seam torus disjoint from both, and the seam chart reading
-`solid` for negative and `hostMap` for positive height through the linear matching
-`(t₁, t₂) ↦ (t₂^{e₀}, t₁^{e₁} t₂^d)`. `tubeMap` sweeps the levels `h` of the split sphere: the
-meridian disc `solid (6 (x₁ + i x₂), tubeFibre e₀ s h)` on the caps, the fibre cylinder
-`hostMap (bandModel …)` on the band, and the seam chart on the two junction circles. It agrees
-with the seam chart near the junctions (`tubeMap_eq_seam`), is a local diffeomorphism
-(`isLocalDiffeomorphAt_tubeMap`) and is injective (`tubeMap_injOn`) for `|h| < 3`, hence an open
-embedding of `S² × (-3, 3)`, whose restriction to `S² × [-2, 2]` is the one-tube system
-`SplitCharts.tubeSystem` with middle sphere `tubeMap (·, 0)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +11,7 @@ open Set Filter Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
@@ -126,24 +109,24 @@ structure SplitCharts where
   hδ1 : δ ≤ 1 / 2
   solid : ℂ × Circle → M
   hostMap : ℂ × Circle → M
-  seam : GC.Endpoint.Torus × ℝ → M
+  seam : DifferentialGeometry.Topology.Torus × ℝ → M
   solid_local : ∀ q : ℂ × Circle, ‖q.1‖ < 3 →
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ solid q
   host_local : ∀ q : ℂ × Circle, q.1 ∈ pantsInterior →
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ hostMap q
-  seam_local : ∀ q : GC.Endpoint.Torus × ℝ, |q.2| < δ →
-    IsLocalDiffeomorphAt GC.Endpoint.signedCollarModel (𝓡 3) ∞ seam q
+  seam_local : ∀ q : DifferentialGeometry.Topology.Torus × ℝ, |q.2| < δ →
+    IsLocalDiffeomorphAt DifferentialGeometry.Topology.ThreeManifold.signedCollarModel (𝓡 3) ∞ seam q
   solid_inj : ∀ q q' : ℂ × Circle, ‖q.1‖ < 3 → ‖q'.1‖ < 3 → solid q = solid q' → q = q'
   host_inj : ∀ q q' : ℂ × Circle, q.1 ∈ pantsInterior → q'.1 ∈ pantsInterior →
     hostMap q = hostMap q' → q = q'
-  seam_inj : ∀ t t' : GC.Endpoint.Torus, seam (t, 0) = seam (t', 0) → t = t'
+  seam_inj : ∀ t t' : DifferentialGeometry.Topology.Torus, seam (t, 0) = seam (t', 0) → t = t'
   solid_ne_host : ∀ q q' : ℂ × Circle, ‖q.1‖ < 3 → q'.1 ∈ pantsInterior → solid q ≠ hostMap q'
-  seam_ne_solid : ∀ (t : GC.Endpoint.Torus) (q : ℂ × Circle), ‖q.1‖ < 3 → seam (t, 0) ≠ solid q
-  seam_ne_host : ∀ (t : GC.Endpoint.Torus) (q : ℂ × Circle), q.1 ∈ pantsInterior →
+  seam_ne_solid : ∀ (t : DifferentialGeometry.Topology.Torus) (q : ℂ × Circle), ‖q.1‖ < 3 → seam (t, 0) ≠ solid q
+  seam_ne_host : ∀ (t : DifferentialGeometry.Topology.Torus) (q : ℂ × Circle), q.1 ∈ pantsInterior →
     seam (t, 0) ≠ hostMap q
-  seam_neg : ∀ (t : GC.Endpoint.Torus) (r : ℝ), -δ < r → r < 0 →
+  seam_neg : ∀ (t : DifferentialGeometry.Topology.Torus) (r : ℝ), -δ < r → r < 0 →
     seam (t, r) = solid ((3 + 3 * r / 2 : ℝ) • (t.1 : ℂ), t.2)
-  seam_pos : ∀ (t : GC.Endpoint.Torus) (r : ℝ), 0 < r → r < δ →
+  seam_pos : ∀ (t : DifferentialGeometry.Topology.Torus) (r : ℝ), 0 < r → r < δ →
     seam (t, r) = hostMap (planarCollarFormula 3 host (((t.2 ^ e₀ : Circle) : ℂ), r),
       t.1 ^ e₁ * t.2 ^ d)
 
@@ -184,7 +167,7 @@ theorem seam_seamModel_of_neg {q : S2 × ℝ} (s : Bool) (hr : -C.δ < seamHeigh
   congr 1
   refine Prod.ext ?_ rfl
   simp only
-  have hu := GC.GraphManifold.norm_smul_unitOf (planeOf q.1)
+  have hu := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_smul_unitOf (planeOf q.1)
   have e : (3 + 3 * seamHeight (heightOf q.1) / 2 : ℝ) = 6 * ‖planeOf q.1‖ := by
     rw [seamHeight, latRadius_heightOf]
     ring
@@ -315,7 +298,7 @@ theorem tubeMap_of_zero {q : S2 × ℝ} (h : seamHeight (heightOf q.1) = 0) :
   simp only [tubeMap, h1, h2, ↓reduceIte]
 
 theorem seamModel_of_zero {e : ℤ} {s : Bool} {q : S2 × ℝ} (h : seamHeight (heightOf q.1) = 0) :
-    seamModel e s q = ((GC.GraphManifold.unitOf (planeOf q.1), tubeFibre e s q.2), 0) := by
+    seamModel e s q = ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1), tubeFibre e s q.2), 0) := by
   simp only [seamModel, h]
 
 theorem heightOf_eq_of_abs {q q' : S2 × ℝ} (habs : |heightOf q.1| = |heightOf q'.1|)
@@ -337,10 +320,10 @@ theorem abs_heightOf_eq_of_norm {p p' : S2} (h : ‖planeOf p‖ = ‖planeOf p'
   exact (sq_eq_sq₀ (abs_nonneg _) (abs_nonneg _)).mp this
 
 theorem planeOf_eq_of_unitOf {p p' : S2}
-    (hu : GC.GraphManifold.unitOf (planeOf p) = GC.GraphManifold.unitOf (planeOf p'))
+    (hu : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf p) = DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf p'))
     (hn : ‖planeOf p‖ = ‖planeOf p'‖) : planeOf p = planeOf p' := by
-  rw [← GC.GraphManifold.norm_smul_unitOf (planeOf p),
-    ← GC.GraphManifold.norm_smul_unitOf (planeOf p'), hu, hn]
+  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_smul_unitOf (planeOf p),
+    ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_smul_unitOf (planeOf p'), hu, hn]
 
 theorem tubeMap_injOn {q q' : S2 × ℝ} (hh : |q.2| < 3) (hh' : |q'.2| < 3)
     (heq : C.tubeMap q = C.tubeMap q') : q = q' := by
@@ -413,8 +396,8 @@ theorem tubeMap_injOn {q q' : S2 × ℝ} (hh : |q.2| < 3) (hh' : |q'.2| < 3)
       (strictMonoOn_bandHeight C.host.val).injOn (abs_lt.mp hx1) (abs_lt.mp hx2) hb
     rw [hx, hhh] at e
     have hu := mul_right_cancel e.2
-    have hu' : GC.GraphManifold.unitOf (planeOf q.1) = GC.GraphManifold.unitOf (planeOf q'.1) := by
-      rw [← zpow_zpow_unit C.he₁ (GC.GraphManifold.unitOf (planeOf q.1)), hu,
+    have hu' : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1) = DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q'.1) := by
+      rw [← zpow_zpow_unit C.he₁ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1)), hu,
         zpow_zpow_unit C.he₁]
     have hn : ‖planeOf q.1‖ = ‖planeOf q'.1‖ := by
       rw [← latRadius_heightOf, ← latRadius_heightOf, hx]
@@ -486,9 +469,9 @@ def tubeSystem {Q : ClosedOrientedManifold.{u} 3} (C : SplitCharts Q.Carrier) :
   disjoint a b hab := (hab (Subsingleton.elim a b)).elim
 
 theorem tubeMiddleSphere_tubeSystem {Q : ClosedOrientedManifold.{u} 3}
-    (C : SplitCharts Q.Carrier) : GC.Endpoint.tubeMiddleSphere C.tubeSystem () = C.sphere :=
+    (C : SplitCharts Q.Carrier) : DifferentialGeometry.Topology.ThreeManifold.tubeMiddleSphere C.tubeSystem () = C.sphere :=
   rfl
 
 end SplitCharts
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

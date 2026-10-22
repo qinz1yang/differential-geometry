@@ -6,7 +6,6 @@ import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Analysis.Calculus.MeanValue
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Manifold Bundle

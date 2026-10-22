@@ -9,27 +9,6 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 
-/-!
-# The rough Laplacian of the Hessian on a surface
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (ii),
-review 18 §1.2: the general commutator first, for an arbitrary smooth `f`).
-
-All covariant derivatives are the Levi-Civita `iterCov`/`covStep` of a metric `g`, new slots
-first.
-* `iterCov_two_swap_sub`: the Ricci identity for `iterCov g s A 2`
-  (`tensor0S_ricciIdentity_of_leviCivita`); `curvatureAction0SAt_metricRm13_of_finrank_eq_two`:
-  in dimension two `R(X, Y)Z = (R / 2)(⟨Y, Z⟩X - ⟨X, Z⟩Y)`.
-* `oneForm_iterCov_two_swap`, `oneForm_iterCov_three_swap`: for a one-form `θ`, the antisymmetric
-  part of `∇²θ` and its covariant derivative, computed on smooth vector fields.
-* `covStep_two_of_eq_smul_metric`, `covStep_three_of_eq_dsmul_metric`: `∇(φ g) = dφ ⊗ g` and
-  `∇(dφ ⊗ g) = ∇²φ ⊗ g`.
-* `covStep_trace_iterCov_duSec`: `∇(div ∇²f) = ∇²Δf + dR ⊗ df / 2 + (R / 2) ∇²f`, from
-  `hessian_divergence` (`div ∇²f = dΔf + Ric(∇f)`).
-* `roughLap_iterCov_hessian`: for `H = ∇²f = covStep g 1 (duSec f)`,
-  `ΔH = ∇²Δf + 2 R H - R (Δf) g + ½ (dR ⊗ df + df ⊗ dR - ⟨∇R, ∇f⟩ g)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +20,7 @@ open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Tensor.RicciIdent
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -224,7 +203,6 @@ theorem covStep_three_of_eq_dsmul_metric (g : SmoothRiemannianMetric I M)
   simp only [metricCompatible_mvfderiv, hd]
   ring
 
-
 omit [I.Boundaryless] [T2Space M] in
 theorem metricTraceFirstTwo0SAt_eq_sum_orthonormal (g : SmoothRiemannianMetric I M) {x : M}
     {n : ℕ}
@@ -302,7 +280,6 @@ theorem trace_iterCov_duSec_two (hdim : Module.finrank ℝ E = 2)
   change g.inner y v (gradientFun g f y) = _
   rw [g.symm]
   exact inner_gradFun g f y v
-
 
 theorem covStep_trace_iterCov_duSec (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (x : M) (c d : TangentSpace I x) :
@@ -384,8 +361,8 @@ theorem iterCov_two_swap_sub (g : SmoothRiemannianMetric I M) {s : ℕ}
     iterCov g s A 2 x (metricTraceInput X Y slots) -
         iterCov g s A 2 x (metricTraceInput Y X slots) =
       curvatureAction0SAt (metricRm13 g) (A x) X Y slots := by
-  have hR0 := DifferentialGeometry.PDE.RicciFlow.iterCov_realizes g A 0
-  have hR1 := DifferentialGeometry.PDE.RicciFlow.iterCov_realizes g A 1
+  have hR0 := DifferentialGeometry.RicciFlow.iterCov_realizes g A 0
+  have hR1 := DifferentialGeometry.RicciFlow.iterCov_realizes g A 1
   have hnabla2 : Nabla20SRealizesAt (I := I) s (leviCivitaConnectionOfMetric (I := I) g) A
       (iterCov g s A 1) x (iterCov g s A 2 x) := by
     constructor
@@ -413,7 +390,6 @@ theorem curvatureAction0SAt_metricRm13_of_finrank_eq_two (hdim : Module.finrank 
       (leviCivita_contMDiffCovariantDerivativeLocally g),
     riemannOp_eq_scalar_div_two_of_finrank_eq_two g hdim, cotangentToDual_apply,
     oneFormAtSlot0S_apply]
-
 
 theorem oneForm_iterCov_two_swap (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M)
@@ -462,7 +438,6 @@ theorem oneForm_iterCov_two_swap (hdim : Module.finrank ℝ E = 2)
     intro v; funext i; fin_cases i; rfl
   rw [e4, e4]
   ring
-
 
 theorem oneForm_iterCov_three_swap (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M)
@@ -588,7 +563,6 @@ theorem oneForm_iterCov_three_swap (hdim : Module.finrank ℝ E = 2)
   rw [h1, h2]
   linear_combination hD - s1 - s2 - s3
 
-
 theorem roughLap_iterCov_hessian (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (x : M) (c d : TangentSpace I x) :
     roughLap0STensor g (iterCov g 2 (covStep g 1 (duSec f f.contMDiff)) 2 x) ![c, d] =
@@ -685,4 +659,4 @@ theorem roughLap_iterCov_hessian (hdim : Module.finrank ℝ E = 2)
   rw [hexp, sum1, sum2, sum3, sum4, sum5, sum6]
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

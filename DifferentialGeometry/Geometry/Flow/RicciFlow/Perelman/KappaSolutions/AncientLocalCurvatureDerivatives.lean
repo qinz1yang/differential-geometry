@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
@@ -138,4 +138,4 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
   rw [← hmetricOne, curvDerivNorm, curvNormSq_eq]
   simpa only [mul_one, Real.sqrt_one, one_pow, div_one] using hshi.2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

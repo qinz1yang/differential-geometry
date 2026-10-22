@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianProductAnchors
 
-/-!
-# Product anchors with a free buffered inner radius
-
-The metric supplier already controls the whole outer ball. Genuine buffered
-hinges give both angular and norm diameters on the chosen inner ball.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +8,7 @@ open Set Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

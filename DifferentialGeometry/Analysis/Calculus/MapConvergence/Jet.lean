@@ -25,5 +25,4 @@ theorem mapCInfConvergence_jet2 {U : Set E} (hU : IsOpen U)
   exact mapCInfConvergence_prodMk hU h (mapCInfConvergence_prodMk hU h1 h2 hd hdi hdd hddi)
     hG hGinf (fun k => (hd k).prodMk (hdd k)) (hdi.prodMk hddi)
 
-
 end DifferentialGeometry.CheegerGromovCompactness

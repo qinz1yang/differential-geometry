@@ -6,29 +6,6 @@ import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-/-!
-# S-c OPEN-C：round 型 whole-component witness 的 transfer（O-CH11-SCFIN G3，后缀 `_P6SF`）
-
-STAB4 G3 的 round 支 BLOCKED 于"树内 `MetricComparisonOn.trans` 的 `TransportedErrorTower` 只能由**全局**
-`Phi : Z ≃ₘ P` 构造"（`ofPullbackCrossOfClose`）。本文件走 repair target (i)：**partial-pullback tower**。
-* `exists_tensor0SField_eq_partialPullback_P6SF`：紧集上沿 `PartialDiffeomorph` 拉回 tensor（树内
-  `WindowedModelLocalPull` 私有引理的公开重证：`toOpensDiffeo` + `restrictOpen0S` + open-subtype 延拓）。
-* **`partialTower_P6SF`**：`G : L ⇢ P`、`G.source = univ`、`L` 紧 ⇒ `TransportedErrorTower`（常数
-  `backgroundJetConstant·(order+1)`，与全局版相同）；jet 界用树内
-  `tensor02CovDerivNormWith_le_of_partial_pullback_comparison`（`PartialJetBound.lean`），不需全局 `Phi`。
-* **`SpatialRoundComponent.transport_P6SF`**：round 数据 `R`（`R.map : Z ⇢ P`，target = `U`）+ `F` 于
-  `U` 的 scaled comparison ⇒ `F '' U` 上的 round 数据（`map := R.map.trans F`，comparison 由 `trans` +
-  partial tower）。
-* `exists_round_wholeComponent_transport_P6SF`（抽象）：round 型 witness（domain = `comp(x)`）+ `F` 于
-  `comp(x)` 的 `C^order'` comparison（`δ` 显式条件，只依赖 `C2, Rlow, order'` 与目标精度 `epsc`）⇒ `F x` 处
-  round 型 witness，domain = `comp(F x)`（scaled comparison 由树内 `staticRescale`）。
-* event 层 **`MetricCutCapEvent.wholeComponent_round_transfer_P6SF`**（0 binder；fine witness 只需
-  **frequently**）；**OPEN-C 完整**：`wholeComponent_transfer_P6SF`（positive ∨ round，eventually）与
-  逆否 **`frequently_not_wholeComponent_P6SF`**（目标层无 witness ⇒ frequently `(v n, p)` 无
-  whole-component fine witness），positive 支用 STAB4 G3 `wholeComponent_positive_transfer_P6ST4`。
-精度：`0 < ηfine < ηout ≤ 1/2`、`ηfine ≤ backgroundJetSmallness ⌈ηout⁻¹⌉₊`（数值前提，非 binder）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,12 +13,12 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -55,7 +32,6 @@ variable {L : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifo
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
-/-- 紧集上沿 partial diffeo 拉回 2-tensor：`B y v = A (G y) (dG v)`（`K` 紧、`K ⊆ G.source`）。 -/
 theorem exists_tensor0SField_eq_partialPullback_P6SF (G : PartialDiffeomorph I3 I3 L P ∞)
     {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
     (A : Tensor0SField (I := I3) (M := P) (n := ∞) 2) :
@@ -76,8 +52,6 @@ theorem exists_tensor0SField_eq_partialPullback_P6SF (G : PartialDiffeomorph I3 
   funext j
   exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
 
-/-- **partial-pullback `TransportedErrorTower`**：`G : L ⇢ P`（`G.source = univ`，`L` 紧）、
-`c₁`（`h` vs `k` 经 `G`，`alpha ≤ backgroundJetSmallness`）、`c`（`k` vs `g` 经 `F`）⇒ tower，常数同全局版。 -/
 def partialTower_P6SF [CompactSpace L] {k : ℝ → SmoothRiemannianMetric I3 P}
     {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M} {V : Set P} {order' : ℕ} {eps : ℝ}
     (c : MetricComparisonOn k g F V {0} order' eps) (h : ℝ → SmoothRiemannianMetric I3 L)
@@ -140,8 +114,6 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space N] [SigmaCompactSpace N] in
-/-- **round 数据沿 comparison 搬运（partial `R.map`）**：`R : SpatialRoundComponent g epsR x U`、`F` 于 `U` 的
-scaled comparison（`order' ≥ order`，`eps`）⇒ `SpatialRoundComponent g' eps' (F x) (F '' U)`。 -/
 theorem SpatialRoundComponent.transport_P6SF {g : SmoothRiemannianMetric I3 P}
     {g' : SmoothRiemannianMetric I3 N} {epsR : ℝ} {x : P} {U : Set P}
     (R : SpatialRoundComponent g epsR x U) (F : PartialDiffeomorph I3 I3 P N ∞)
@@ -220,8 +192,6 @@ theorem SpatialRoundComponent.transport_P6SF {g : SmoothRiemannianMetric I3 P}
     · calc _ ≤ (1 + eps') * R.metric.inner z v v := hcf.2
         _ ≤ 2 * R.metric.inner z v v := mul_le_mul_of_nonneg_right h2 hnn
 
-/-- staticRescale 权重的数值界：`Rlow ≤ q`、`q' ≤ 2q`、`|q' − q| ≤ 243(δ + 3δC2q)`、`a ≤ order'` ⇒
-`√(q⁻¹^(a+2))·q'·δ + |q'/q − 1|·√3 ≤ δ(2·max(1, Rlow⁻¹)^order' + 243(Rlow⁻¹ + 3C2)√3)`。 -/
 theorem round_weight_real_P6SF {q q' δ C2 Rlow : ℝ} {a order' : ℕ} (hRlow : 0 < Rlow)
     (hRq : Rlow ≤ q) (hq'2 : q' ≤ 2 * q) (hδ0 : 0 ≤ δ)
     (hclose : |q' - q| ≤ 243 * (δ + δ * (3 * (C2 * q)))) (ha : a ≤ order') :
@@ -230,7 +200,6 @@ theorem round_weight_real_P6SF {q q' δ C2 Rlow : ℝ} {a order' : ℕ} (hRlow :
   have hq : 0 < q := hRlow.trans_le hRq
   have hqi : q⁻¹ ≤ Rlow⁻¹ := inv_anti₀ hRlow hRq
   have hm1 : (1 : ℝ) ≤ max 1 Rlow⁻¹ := le_max_left _ _
-  -- 第一项：`√(q⁻¹^(a+2))·q' ≤ 2·max(1,Rlow⁻¹)^order'`
   have hsq : Real.sqrt (q⁻¹ ^ (a + 2)) = q⁻¹ * Real.sqrt (q⁻¹ ^ a) := by
     rw [pow_add, mul_comm, Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
   have hpa : Real.sqrt (q⁻¹ ^ a) ≤ (max 1 Rlow⁻¹) ^ order' := by
@@ -247,7 +216,6 @@ theorem round_weight_real_P6SF {q q' δ C2 Rlow : ℝ} {a order' : ℕ} (hRlow :
     have h2 : q⁻¹ * Real.sqrt (q⁻¹ ^ a) * (2 * q) = 2 * Real.sqrt (q⁻¹ ^ a) := by
       field_simp
     linarith
-  -- 第二项：`|q'/q − 1| ≤ 243δ(Rlow⁻¹ + 3C2)`
   have hT2 : |q' / q - 1| ≤ δ * (243 * (Rlow⁻¹ + 3 * C2)) := by
     rw [div_sub_one hq.ne', abs_div, abs_of_pos hq, div_le_iff₀ hq]
     have h1 : δ * (243 * (q⁻¹ + 3 * C2)) * q = 243 * (δ + δ * (3 * (C2 * q))) := by
@@ -262,9 +230,6 @@ theorem round_weight_real_P6SF {q q' δ C2 Rlow : ℝ} {a order' : ℕ} (hRlow :
     mul_le_mul_of_nonneg_right hT2 hs3
   nlinarith
 
-/-- **OPEN-C round 型 transfer（抽象）**：`W` round 型（domain = `comp(x)`）、`Rlow ≤ Q`，`F` 于 `comp(x)` 上的
-`C^order'` comparison（`2 ≤ order'`）、`δ` 显式条件 ⇒ `F x` 处 round 型 witness `(eps', C1', C2')`，
-domain = `comp(F x)`。 -/
 theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤ C1)
     (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 10)
     (hδθ : δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2)) (hδK : 40 * δ ≤ C2 * Rlow)
@@ -332,11 +297,9 @@ theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
     exact image_connectedComponent_P6ST4 F hcK hsrc
-  -- 内球：自动
   have hin : riemannianBallOf (I := I3) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent_P6ST4 g' (F x) r'
-  -- 外径：`d'(F x, F y) ≤ √(1+δ) d(x,y) < 2(1+δ)r ≤ 2r'`
   have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := I3) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
     have hball : riemannianClosedBallOf (I := I3) g x (8 * W.radius) ⊆ connectedComponent x :=
@@ -379,7 +342,6 @@ theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 
       mul_lt_mul_of_pos_left hlt (by linarith)
     have h3 : (1 + δ) * W.radius ≤ r' := le_max_left _ _
     linarith
-  -- scalar / Rm
   have hsc : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       C2'⁻¹ * Q' ≤ metricScalarAt g' y ∧ metricScalarAt g' y ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
@@ -403,7 +365,6 @@ theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 
     have h3 : 36 * C2 * Q' ≤ C2' * Q' := mul_le_mul_of_nonneg_right (by linarith) hQ'.le
     have h4 : C2 * Q ≤ C2 * (2 * Q') := mul_le_mul_of_nonneg_left (by linarith) hC2p.le
     linarith
-  -- alternative：round（scaled comparison = `staticRescale`，搬运 = partial tower）
   have hepsc : 0 ≤ epsc := le_trans (by positivity) hδc
   have hdim : Real.sqrt (Module.finrank ℝ ThreeSpace : ℝ) = Real.sqrt 3 := by
     rw [show Module.finrank ℝ ThreeSpace = 3 from finrank_euclideanSpace_fin]
@@ -446,16 +407,15 @@ theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 
 
 end RoundTransport
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-/-- round 型 transfer 的 `δ`：只依赖 `C2, Rlow, order', epsc` 的显式选择。 -/
 theorem exists_roundDelta_P6SF {C2 Rlow epsc : ℝ} (order' : ℕ) (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow)
     (hepsc : 0 < epsc) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 10 ∧ δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2) ∧
@@ -485,8 +445,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- 目标层梯度界（frequently 版）：frequently fine witness 的梯度界 + crossing 的梯度 / 度量收敛 ⇒
-`q` 处 `C2out` 梯度界。 -/
 theorem gradient_bound_of_frequently_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C2 C2out : ℝ}
@@ -511,10 +469,6 @@ theorem gradient_bound_of_frequently_P6SF (E : MetricCutCapEvent P Q a s) {p : P
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC hQ.le) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
 
-/-- **OPEN-C round 型 transfer（event 层，0 binder）**：`RegularCrossing p q` + `comp(p)` 与 cut tubes
-不交 + `v n ↑ s` 上 **frequently** round 型 fine witness `(ηfine, C1, C2)` + `R⁺(q) > 0` ⇒ `q` 处
-round 型 witness `(ηout, C1out, C2out)`，domain = `comp(q)`（`0 < ηfine < ηout ≤ 1/2`、
-`ηfine ≤ backgroundJetSmallness ⌈ηout⁻¹⌉₊`、`2C1 ≤ C1out`、`1000C2 ≤ C2out`）。 -/
 theorem wholeComponent_round_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
@@ -554,9 +508,6 @@ theorem wholeComponent_round_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : 
     _ p W hround hlo E.outputMetric J (le_max_left _ _) hsub C order horderR hη0 hsmall
     (le_max_right _ _) hge le_rfl hηhalf h1 h2 hgrad
 
-/-- **OPEN-C 完整（whole-component = positive ∨ round）**：eventually whole-component 型 fine witness ⇒
-`q` 处 `(ηout, C1out, C2out)` witness（chart，domain = `comp(q)`）。round 支 frequently 即可，否则 eventually
-positive，用 STAB4 G3 positive transfer。 -/
 theorem wholeComponent_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
@@ -589,8 +540,6 @@ theorem wholeComponent_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carr
       hC1 hC2 hP (hη0.trans hηlt) (by linarith) h1 h2
     exact ⟨W, hW, hdom⟩
 
-/-- **OPEN-C 逆否（htrans whole-component 支的形）**：目标层 `q` 无 `(ηout, C1out, C2out)` witness ⇒
-frequently `(v n, p)` 无 whole-component（positive ∨ round）型 `(ηfine, C1, C2)` fine witness。 -/
 theorem frequently_not_wholeComponent_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
@@ -612,4 +561,4 @@ theorem frequently_not_wholeComponent_P6SF (E : MetricCutCapEvent P Q a s) {p : 
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

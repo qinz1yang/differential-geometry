@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenBoundaryIntegral
 import DifferentialGeometry.Geometry.Boundary.SecondFundamentalForm
 import DifferentialGeometry.Geometry.Operator.WithBoundary.BoundaryLaplacian
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section

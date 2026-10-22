@@ -146,7 +146,6 @@ theorem exists_lp_time_weak_derivative_tree_of_finite_second_order_sum
       (fun n _ α => (Lp.memLp (W n α)).locallyIntegrable hp)
       (fun n hn => hXbounded (Fin.last k) n (by omega)) hWweak hWtime
 
-
 private theorem exists_lp_time_weak_derivative_trees_with_source
     {p : ℝ≥0∞} (hp : 1 ≤ p)
     {I : Set ℝ} (hI : IsOpen I) {a b : ℝ} (hIcc : Icc a b ⊆ I)

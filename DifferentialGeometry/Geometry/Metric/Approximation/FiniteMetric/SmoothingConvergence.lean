@@ -4,25 +4,6 @@ import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
 import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinear
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
-/-!
-# Global smoothing of a finite-regularity metric (LFR50, part A1)
-
-`exists_smooth_metric_approximation`: on a compact manifold with a boundaryless model, every
-`C^n` Riemannian metric `g`, `2 ≤ n`, is the chart-coefficient `C²` limit of smooth Riemannian
-metrics `gSeq k`. The chart coefficients converge in `C²` on compact sets `L i` of finitely many
-charts, and these sets cover the manifold. All `gSeq k` are bilipschitz to `gSeq 0` with one
-constant `Λ` (review item 3 of the merged LFR50 design: comparison with ONE fixed smooth
-approximant).
-
-Construction: a finite chart cover, a smooth partition of unity `ρ` subordinate to it, uniform
-quadratic bounds `C⁻¹ ≤ g ≤ C` of the chart coefficients near `Kᵢ = φᵢ(tsupport ρᵢ)`, the
-chartwise positive smoothing `exists_smooth_bilinear_approx_on_compact` (which keeps the bounds
-exactly, so the glued forms are positive definite), and gluing by `exists_smoothMetric_glued`.
-The chart convergence uses the finite-order composition lemmas of
-`Analysis/Calculus/MapConvergence/FiniteOrder.lean` and the transition law of chart
-coefficients.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -64,7 +45,6 @@ private theorem contDiff_smul_pullbackForm :
   exact (pullbackForm.contDiff.comp contDiff_snd).clm_comp (contDiff_fst.smul contDiff_const)
 
 omit [FiniteDimensional ℝ E] in
-/-- One partition-of-unity term of the chart coefficients, written in the chart at `q`. -/
 theorem contDiffOn_transitionTerm (p q : M) {ρ : M → ℝ} (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ)
     (hρs : tsupport ρ ⊆ (extChartAt I p).source) {A : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hA : ContDiffOn ℝ ((2 : ℕ) : ℕ∞) A (extChartAt I p).target) :
@@ -101,9 +81,6 @@ theorem contDiffOn_transitionTerm (p q : M) {ρ : M → ℝ} (hρ : ContMDiff I 
     ext v w
     simp
 
-/-- **Chart change of `C²` convergence** for one partition-of-unity term: if `A k → A₀` in `C²`
-on the image of `tsupport ρ` in the chart at `p`, the transformed terms converge in `C²` on every
-compact subset of the chart target at `q`. -/
 theorem mapCPConvergenceOn_transitionTerm (p q : M) {ρ : M → ℝ}
     (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) (hρs : tsupport ρ ⊆ (extChartAt I p).source)
     {L : Set E} (hL : IsCompact L) (hLq : L ⊆ (extChartAt I q).target)
@@ -190,12 +167,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
 
-/-- **LFR50 part A1 (global smoothing).** On a compact manifold with a boundaryless model, a
-`C^n` Riemannian metric `g`, `2 ≤ n`, is the limit of smooth Riemannian metrics `gSeq k` in the
-following sense: there are finitely many points `i ∈ t` and compact sets `L i` in the targets of
-the extended charts at `i` whose preimages cover the manifold, and on each `L i` the chart
-coefficients of `gSeq k` converge in `C²` to those of `g`. Moreover all `gSeq k` are uniformly
-bilipschitz to the single smooth metric `gSeq 0`. -/
 theorem exists_smooth_metric_approximation {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n) :
     ∃ (t : Finset M) (L : t → Set E) (gSeq : ℕ → SmoothRiemannianMetric I M) (Λ : ℝ),

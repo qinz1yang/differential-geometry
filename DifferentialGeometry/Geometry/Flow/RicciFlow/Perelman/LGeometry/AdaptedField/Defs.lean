@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open scoped Manifold ContDiff
 
@@ -36,4 +36,4 @@ def IsLAdapted
     (J : Set Real) : Prop :=
   ∀ s ∈ J, IsLAdaptedAt S T alpha P s
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

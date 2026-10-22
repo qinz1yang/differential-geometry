@@ -8,10 +8,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predi
 noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem PartialStandardSolution.sqrt_rm_le_scalar
@@ -46,7 +46,6 @@ private theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le_pos
   change |metricScalarAt (S.metric t) x| ≤ 9 * Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) at hnorm
   have hcurv := S.sqrt_rm_le_scalar s hstime x
   nlinarith [le_abs_self (metricScalarAt (S.metric t) x)]
-
 
 theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le
     (S : PartialStandardSolution) {s t : ℝ}
@@ -134,7 +133,6 @@ theorem PartialStandardSolution.spatially_noncollapsed_of_radius_sq_le_half_time
   norm_num
   ring
 
-
 theorem PartialStandardSolution.spatially_noncollapsed_of_time_ge
     (S : PartialStandardSolution) {δ : ℝ}
     (time : (lifetimeInterval S.lifetime S.lifetime_pos).FlowTime)
@@ -154,5 +152,4 @@ theorem PartialStandardSolution.spatially_noncollapsed_of_time_ge
   norm_num
   nlinarith
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

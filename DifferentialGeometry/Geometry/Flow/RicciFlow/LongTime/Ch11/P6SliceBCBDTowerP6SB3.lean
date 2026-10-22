@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDTow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSupplyP6SB3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDProtCP6SB2
 
-/-!
-# tower 帧（逐 `n` FRESH）切片 BCBD 主定理无 `hprotC`（O-CH11-SLICE-BCBD3 G2，后缀 `_P6SB3`）
-
-SLICE-BCBD G8（`P6SliceBCBDTowerP6SB`：`sliceBCBD_kernel_fresh_theta_ev_seq_P6SB` / `…sep_seq_P6SB`，
-逐 `n` 的
-`nr n`、`Tκ n`，供 KAPPA-ADAPT / DEPTH4E driver 的 tower 帧）的 noProtC 孪生，与 BCBD3 G3（G9″）同一机械改动：
-删 `qX / recordsX / hcanX / haccX / hDmX / hprotC`，加 `ρs / hsepρ / hpre1 / hpre2`（前缀形先验供给）；
-`hslabs` ⇐ BCBD3 G1，cap 出生 ceiling ⇐ SLICE-BCBD2 G1。生成器
-`build-logs/scratch/O-CH11-SLICE-BCBD3/gen/gen2.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,20 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **G5-seq″（tower 帧逐 `n` FRESH，`_P6SB3`，PROVISIONAL[同 SLICE-BCBD G8 G5-seq 去 X-records 族与
-`hprotC`；
-(SEP-ρ⁺)、前缀 Dt `hpre1 / hpre2`]）**：`hslabs` ⇐ BCBD3 G1 `hslabs_of_sepRho_prefixDt_P6SB3`。 -/
 theorem sliceBCBD_kernel_fresh_theta_ev_seq_noProtC_P6SB3
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -102,7 +88,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_seq_noProtC_P6SB3
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -222,10 +208,6 @@ theorem sliceBCBD_kernel_fresh_theta_ev_seq_noProtC_P6SB3
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-/-- **G8-seq″：切片 BCBD 主定理（tower 帧逐 `n` FRESH）无 `hprotC`（`_P6SB3`，PROVISIONAL[hgood、CXJD 族（无
-`hprotC`）、`hdistW`、逐 `n` FRESH、kernel 帧、`hsepT / hsep4`、(SEP-ρ⁺)、前缀 Dt]）**：SLICE-BCBD G8
-`sliceBCBD_kernel_fresh_sep_seq_P6SB` 结论逐字（验收终点形）；ceiling ⇐ SLICE-BCBD2 G1，stay ⇐ G5-seq″；tower 帧
-`K n = rescale` 时 `hpre1 / hpre2` ⇐ BCBD3 G3 `hpre_of_supply_tower_P6SB3`。 -/
 theorem sliceBCBD_kernel_fresh_sep_seq_noProtC_P6SB3
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -285,7 +267,7 @@ theorem sliceBCBD_kernel_fresh_sep_seq_noProtC_P6SB3
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -386,4 +368,4 @@ theorem sliceBCBD_kernel_fresh_sep_seq_noProtC_P6SB3
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

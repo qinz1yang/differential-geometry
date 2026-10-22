@@ -5,17 +5,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Complex.Isometry
 
-/-!
-# S-MY-R7A G2（分析部分）：Courant–Lebesgue crosscut 估计（任意边界点）
-
-固定度量 `g`，`u` 光滑到边界、`g`-能量 `≤ Λ`。树内 `exists_radius_normalized_crosscut_riemannian_energy_le`
-只给中心 `−1` 的 crosscut；这里用旋转 `z ↦ −e^{2πi s₀} z`（`diskMapEnergyDensity_comp_mul_R7A` 给能量的
-旋转不变性，`integral_diskMapEnergyDensity_comp_mul_R7A` 给积分的旋转不变性）搬到任意边界点
-`e^{2πi s₀}`，输出：存在 `κ ∈ [δ/(2π), √δ/4]`，crosscut 的两个端点 `∂(s₀ ∓ κ)`（`ρ = 2 sin(πκ)·…`，
-`2πκ = π − 2 arccos(ρ/2)`）的像的 `riemannianEDistOf g` 距离 `≤ √(4π(Λ+1)/log(1/δ))`。
-不加 chord-arc；只用能量界 + `u` 对每个固定盘 Lipschitz（Lipschitz 常数不进入估计）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -98,7 +87,6 @@ theorem integral_diskMapEnergyDensity_comp_mul_R7A (g : SmoothRiemannianMetric �
   simp only [hrot] at h
   exact h.symm
 
-/-- 端点的复数恒等式：`ρ = 2 cos a` ⇒ `1 − ρ e^{ia} = e^{i(2a − π)}`。 -/
 theorem one_sub_mul_exp_eq_R7A {ρ a : ℝ} (hρ : ρ = 2 * Real.cos a) :
     1 - (ρ : ℂ) * Complex.exp ((a : ℂ) * Complex.I) =
       Complex.exp (((2 * a - Real.pi : ℝ) : ℂ) * Complex.I) := by
@@ -122,7 +110,6 @@ theorem one_sub_mul_exp_eq_R7A {ρ a : ℝ} (hρ : ρ = 2 * Real.cos a) :
     rw [Real.sin_two_mul, hρ]
     ring
 
-/-- crosscut 端点的边界参数偏移 `κ = 1/2 − arccos(ρ/2)/π = arcsin(ρ/2)/π ∈ [ρ/(2π), ρ/4]`。 -/
 theorem kappa_bounds_R7A {ρ : ℝ} (hρ0 : 0 < ρ) (hρ2 : ρ < 2) :
     ρ / (2 * Real.pi) ≤ 1 / 2 - Real.arccos (ρ / 2) / Real.pi ∧
       1 / 2 - Real.arccos (ρ / 2) / Real.pi ≤ ρ / 4 := by
@@ -150,7 +137,6 @@ theorem kappa_bounds_R7A {ρ : ℝ} (hρ0 : 0 < ρ) (hρ2 : ρ < 2) :
       nlinarith
     nlinarith
 
-/-- 旋转后的 crosscut 端点恰是边界点 `∂(s₀ ∓ κ)`（`ρ = 2 cos a`，`2πκ = π − 2a`）。 -/
 theorem rotated_crosscut_endpoints_R7A {ρ a κ : ℝ} (hρ : ρ = 2 * Real.cos a)
     (hκ : 2 * Real.pi * κ = Real.pi - 2 * a) (s₀ : ℝ) :
     (-(Complex.exp (((2 * Real.pi * s₀ : ℝ) : ℂ) * Complex.I))) * circleMap (-1) ρ a =
@@ -180,10 +166,6 @@ theorem rotated_crosscut_endpoints_R7A {ρ a κ : ℝ} (hρ : ρ = 2 * Real.cos 
 
 variable [FiniteDimensional ℝ E] [T3Space M]
 
-/-- **G2 核心（Courant–Lebesgue crosscut，任意边界点）**：`u` 光滑到边界、`G`-能量 `≤ Λ`，则对任意
-边界参数 `s₀` 与 `δ ∈ (0,1)`，存在 `κ ∈ [δ/(2π), √δ/4]`，使以 `e^{2πi s₀}` 为心的 crosscut 的两个端点
-`∂(s₀ ∓ κ)` 的像的 `riemannianEDistOf g` 距离 `≤ √(4π(Λ+1)/log(1/δ))`。
-由树内 `exists_radius_normalized_crosscut_riemannian_energy_le`（中心 `−1`）+ 旋转 `z ↦ −e^{2πis₀} z`。 -/
 theorem courant_lebesgue_crosscut_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : C(closedDisk, M)} {Q : ℂ → M} (hQ : SmoothDiskExtension (E := E) u Q) {Λ : ℝ}
     (hΛ0 : 0 ≤ Λ)
@@ -199,7 +181,6 @@ theorem courant_lebesgue_crosscut_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
   have hnn : ∀ z, 0 ≤ diskMapEnergyDensity g (diskExtension u) z := fun z =>
     div_nonneg (add_nonneg (metric_inner_self_nonneg g _ _) (metric_inner_self_nonneg g _ _))
       (by norm_num)
-  -- 旋转
   let z₀ : ℂ := Complex.exp (((2 * Real.pi * s₀ : ℝ) : ℂ) * Complex.I)
   have hz₀ : ‖z₀‖ = 1 := Complex.norm_exp_ofReal_mul_I _
   let c : ℂ := -z₀
@@ -239,7 +220,6 @@ theorem courant_lebesgue_crosscut_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
     field_simp
   obtain ⟨hκlo, hκhi⟩ := kappa_bounds_R7A hρ0 hρ2
   have hend := rotated_crosscut_endpoints_R7A hρcos hκ s₀
-  -- 长度：crosscut 像是 Lipschitz 曲线，能量 ≤ `4π(Λ+1)/log(1/δ)`
   have hlog : Real.log (Real.sqrt δ / δ) = Real.log (1 / δ) / 2 := by
     rw [Real.log_div (Real.sqrt_pos.mpr hδ0).ne' hδ0.ne', Real.log_sqrt hδ0.le, one_div,
       Real.log_inv]

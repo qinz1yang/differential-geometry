@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 import DifferentialGeometry.Geometry.Boundary.SurfaceMeasure
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

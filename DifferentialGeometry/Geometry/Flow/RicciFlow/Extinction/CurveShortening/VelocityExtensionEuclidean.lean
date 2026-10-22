@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -220,4 +220,4 @@ theorem exists_contMDiff_tangentSection_eqOn_of_localCover {ι : Type*} {K : Set
   exact ⟨G, contMDiff_tangentSection_of_contDiff (X := fun t p => G (t, p))
     (by simpa using hG), hGeq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

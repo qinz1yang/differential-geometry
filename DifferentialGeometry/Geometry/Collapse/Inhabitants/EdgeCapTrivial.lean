@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSlab
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric

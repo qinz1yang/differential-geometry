@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
 
-/-!
-# The regular actual edge slabs on the slim-and-edge tail, blueprint parameter order
-
-`eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered` is
-`eventually_simultaneous_local_cover_with_regular_edge_slabs` (`SimultaneousEdgeSlabs.lean`,
-F8-LPA3 G3) on the re-chained tail (`K, A, σs` first; `σ, Λ, w` before `b`). The kernels
-`exists_slimChart_at_centre`, `exists_unit_mvfderiv_gt_of_edge_test` are cited; the tail is G3's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -41,8 +32,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- Arithmetic of the parameter chain: `b < s/10⁵`, `s < b'/10⁵`, `b' < 1/(10⁶Δ)`, `Δ ≥ 1` give
-`b < 1` and `300Δ + 2 < b⁻¹`. -/
 theorem edge_quality_lt_one_and_inv_bound {Δ b b' s : ℝ} (hΔ1 : 1 ≤ Δ) (hb : 0 < b)
     (hbs : b < s / 100000) (hsb' : s < b' / 100000) (hb'd : b' < 1 / (1000000 * Δ)) :
     b < 1 ∧ 300 * Δ + 2 < b⁻¹ := by
@@ -59,7 +48,6 @@ theorem edge_quality_lt_one_and_inv_bound {Δ b b' s : ℝ} (hΔ1 : 1 ≤ Δ) (h
   rw [lt_inv_comm₀ (by positivity) hb, inv_eq_one_div, lt_div_iff₀ (by positivity)]
   linarith only [hkey]
 
-/-- **The slim packets and the regular actual edge slabs on ONE tail, blueprint order.** -/
 theorem eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered
     (hdim : Module.finrank ℝ E = 3) {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100)
     (K : ℕ) (A : ℝ → ℝ → ℝ)

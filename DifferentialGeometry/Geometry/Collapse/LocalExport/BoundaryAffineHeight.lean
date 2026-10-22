@@ -1,39 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
 
-/-!
-# BCG02, value clause at a circle reference: the abstract step on the regionalised packets (BCG-1)
-
-Blueprint 207B, BCG02 (`B:8822–8889`): at a circle reference `p_a` with `R_a = ρ(p_a)`, an
-accurate rank-one splitting at `p_a` whose Euclidean coordinate is `U_b` (BCP02) is compared with
-the circle's ORIGINAL rank-two splitting by AC76 (ranks two and one, no-three-splitting quality),
-FC20–FC21 giving a unit row `A_b`; with the circle value error the value estimate
-`|U_b − A_b(η_a − η_a(p_a))| < θ` holds on `D_a = B(p_a, 10R_a)`.
-
-Here the step on the regionalised packets `LocalPacketsOn` (complete, σ-compact carrier), for an
-ARBITRARY rank-one Kleiner–Lott approximation `φ` at the circle centre at its own scale (the binding
-supplies the BCP02 splitting with coordinate `U_b`, `BoundaryAffineHeightBinding`):
-
-* `tcp02_pair_complete_BCG1`: TCP02's pair kernel (`tcp02_pair_KA3`, X125's
-  `exists_scaled_raw_coisometry_parameter_riemannian`) on a complete σ-compact carrier (the closed
-  version used compactness only for completeness);
-* `CircleFamilyOn.no_three_BCG1`, `ChartFamilyQOn.sectional_BCG1`: no normalized `(3, ν)`-splitting
-  at a circle centre (`3ν ≤ β₃ < 1`), the curvature buffer at a centre of `U₁`;
-* `ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1`: a coisometry has norm `≤ 1`;
-* `bcg02_circle_value_of_split_BCG1`: for `θ > 0` and `ν`, an early `σ` (circle quality `3β₂ ≤ σ`)
-  and a rank-one quality bound `η`: at every circle centre `j`, every rank-one `ε₁`-approximation
-  `φ` (`ε₁ ≤ η`) of `(X, ρ(j)⁻¹ d, j)` into `ℝ ×₂ T` gives a unit row `A : ℝ² → ℝ¹` with
-  `‖u(y) − A(η_j(y) − η_j(j))‖ < θ` on `B(j, 10ρ(j))`, `u` the real coordinate of `φ`, `η_j` the
-  circle chart coordinate (`γ ≤ θ/4`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- A coisometry `A A† = id` has operator norm at most one. -/
 theorem ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 {m k : ℕ}
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) : ‖A‖ ≤ 1 := by
@@ -55,8 +28,6 @@ theorem ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 {m k : ℕ}
     ContinuousLinearMap.norm_id_le
   nlinarith [norm_nonneg A]
 
-/-- **TCP02's pair kernel on a complete σ-compact carrier** (`tcp02_pair_KA3` with
-`[CompleteSpace X] [SigmaCompactSpace X]` in place of `[CompactSpace X]`; same proof). -/
 theorem tcp02_pair_complete_BCG1 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
     (hj : 1 ≤ j) (hj2 : j ≤ 2) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∀ C : ℝ, 0 ≤ C → ∃ η : ℝ, 0 < η ∧
@@ -176,8 +147,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-/-- At a regional circle centre `i` (two-stratum), no normalized `(3, ν)`-splitting exists when
-`3ν ≤ β₃ < 1`. -/
 theorem CircleFamilyOn.no_three_BCG1 (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {i : X}
     (hi : i ∈ Cf.centres) {ν : ℝ} (hν : 3 * ν ≤ β 3) (hβ3 : β 3 < 1) :
     ¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
@@ -189,8 +158,6 @@ theorem CircleFamilyOn.no_three_BCG1 (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ
   exact h ⟨W, mW, w, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i)))
     _ _ _ _ _ _ f hν hβ3⟩⟩
 
-/-- The curvature buffer of `ChartFamilyQOn` at a centre `i ∈ U₁` in the form of TCP02's kernel:
-`sec ≥ −σ/ρ(i)²` on `B(i, σ⁻¹ρ(i))` when `σ⁻¹ ≤ Lmax`, `0 < σ ≤ 1`. -/
 theorem ChartFamilyQOn.sectional_BCG1
     (Q : ChartFamilyQOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax U₁ U₂)
     {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) {i : X} (hi : i ∈ U₁) :
@@ -207,12 +174,6 @@ theorem ChartFamilyQOn.sectional_BCG1
 
 end Region
 
-/-- **BCG02's value clause at a circle reference, abstract step.** For `θ > 0` and an exclusion
-quality `ν`, an early `σ` and a rank-one quality bound `η`: for the regionalised packets with
-`3ν ≤ β₃ < 1`, `3β₂ ≤ σ`, `σ⁻¹ ≤ Lmax`, `γ ≤ θ/4`, at every circle centre `j`, every rank-one
-Kleiner–Lott `ε₁`-approximation `φ` of `(X, ρ(j)⁻¹ d, j)` into `ℝ ×₂ T` (`ε₁ ≤ η`) gives one unit
-row `A : ℝ² → ℝ¹` (`A A† = id`) with `‖u(y) − A(η_j(y) − η_j(j))‖ < θ` on `B(j, 10ρ(j))`, where
-`u = (φ ·).fst` (as `t e₀`) and `η_j` is the circle chart coordinate. -/
 theorem bcg02_circle_value_of_split_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -266,7 +227,6 @@ theorem bcg02_circle_value_of_split_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 <
     ext i
     simp
   rw [hφj, hs0, sub_zero] at hmain
-  -- the circle value error at `y` and the chart centre
   have hyR : y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j 200 := by
     change @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toDist y j < 200
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hρj]

@@ -3,20 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCo
 import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 import Mathlib.Topology.UnitInterval
 
-/-!
-# Actual interval and annulus gluing for torus monodromy
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def monodromyIntervalEnd (a : unitInterval) : Set (Torus × unitInterval) :=
   {p | p.2 = a}
@@ -757,4 +753,4 @@ theorem torusMonodromyPairing_connected
   change ConnectedSpace (Quotient (torusMonodromyGluing.{u} f).setoid)
   infer_instance
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

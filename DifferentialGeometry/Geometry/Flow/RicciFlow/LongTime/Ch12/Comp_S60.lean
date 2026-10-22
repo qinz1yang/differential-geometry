@@ -3,22 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompImmersion_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S60 / G3: `hcomp_S60` (the composition lemma for `ckErr_S45`)
-
-Adapter form of the frozen `hcomp` of `[FROZEN] CH12-S55` (see `[FROZEN] CH12-S60` in DELIVERIES):
-`e` a global diffeomorphism of `H.Carrier`, `f` smooth on `e '' ball R`; `δ` depends only on
-`(k, ε)`.  Proof: order-0 smallness gives `c > 0` and the immersion property of `f`
-(`ckErr0_immersion_S60`); then `ckErr_comp_bridge_S60` + `ckComp_abstract_S60`.
--/
-
 noncomputable section
 
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -62,4 +53,4 @@ theorem hcomp_S60 (H : FiniteVolumeHyperbolicModel.{u}) (k : ℕ) {ε : ℝ} (h�
   have := ckErr_comp_bridge_S60 H g' c hc f e U hf hinj habs' hE hF k le_rfl p hp
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

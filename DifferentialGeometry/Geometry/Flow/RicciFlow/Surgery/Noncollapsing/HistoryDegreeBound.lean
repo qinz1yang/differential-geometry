@@ -1,14 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.DegreeBoundCanonical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 
 def StageFiniteDegreeBound (P : OrientedThreeStage.{u}) (N : ℕ) : Prop :=
@@ -41,4 +42,4 @@ theorem canonicalBallConsumer_of_stage_degree (ε C1 C2 : ℝ) (N : ℕ) (hN : 0
   | cap data deep => exact (hn (by rw [hA]; trivial)).elim
   | positive whole data sec => exact (hn (by rw [hA]; trivial)).elim
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

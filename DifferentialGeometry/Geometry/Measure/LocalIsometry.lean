@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Topology.SigmaCompactOpen
-
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
@@ -114,8 +113,6 @@ theorem setLIntegral_image_of_injective_local_isometry
   rw [← riemannianVolumeMeasure_map_restrict_of_injective_local_isometry
     g h f hf hinj hmetric S]
   exact hopen.measurableEmbedding.lintegral_map u
-
-
 
 theorem riemannianVolumeMeasure_ball_le_of_injective_local_isometry
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

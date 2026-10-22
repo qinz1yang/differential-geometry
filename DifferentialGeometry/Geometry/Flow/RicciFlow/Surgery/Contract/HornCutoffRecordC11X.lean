@@ -3,36 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCapC11X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindowC12X
 
-/-!
-# HornCutoffRecordC11X（S-CH11-EXT1，extension of 已跟踪 `Contract/HornCutoffRecord`）
-
-astra `Contract/HornCutoffRecord.lean` 把 `HasRadialCoordinates` 一路穿过 prepared-event 链。
-宿主（W8 的 `HornCutoffRecord`，4545 行）保持不变；这里抄写 donor 的三处加强 / 新增（证明体逐字，
-只改名字后缀与调用处）：
-
-* `PreparedCutoffEventGeometry.exists_of_retainedEvent_heq_C11X`（宿主私有同名定理的加强，
-  结论多一个 `HasRadialCoordinates` 合取；SIG，改名 `_C11X`）；
-* `finitePresentedStaticCapsOfStage_C11X`（宿主私有同名 `def` 的加强：类型多 `HasRadialCoordinates`，
-  body 走 `FinitePresentedStaticCapC11X` 的 `…OfTerminal_C11X` 与 `…_hasRadialCoordinates`；SIG）；
-* `exists_record_from_original_backward_with_static_and_radial_coordinates`（donor 新增，W8 无此名）。
-
-**唯一一处非逐字改动**：`finitePresentedStaticCapsOfStage_C11X` 末尾
-`refine ⟨caps.1, ⟨caps.2.1, caps.2.2.1, ?_⟩⟩; intro b; obtain ⟨…⟩ := caps.2.2.2 b; exact ⟨…⟩`
-改成同义的 term 模式 `exact ⟨caps.1, ⟨caps.2.1, caps.2.2.1, fun b => ⟨(caps.2.2.2 b).1, …⟩⟩⟩`
-（同一个 statement；donor 的 tactic 写法在树内 > 8 分钟，term 写法整个文件 145 s）。
-
-宿主的私有声明用 `open private … from` 取得（`PreparedCutoffEventGeometry` 是宿主私有结构，
-点记号 `F.exists_of_retainedEvent_heq_C11X` 在本模块里解析不到，所以调用处改成显式前缀形式）。
--/
-
 open private PreparedCutoffEventGeometry PreparedCutoffEventGeometry.toRetained
   PreparedCutoffEventGeometry.neck PreparedCutoffEventGeometry.static
   PreparedCutoffEventGeometry.old_eq_retained PreparedCutoffEventGeometry.tube_eq
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.orientedRotatedNeck
+  DifferentialGeometry.RicciFlow.Surgery.Topology.orientedRotatedNeck
   exists_original_backward_transfer
   exists_geometricCutoffRecord_of_preparedEventGeometry from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
-
 
 set_option autoImplicit false
 
@@ -42,10 +19,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 universe u
@@ -86,7 +63,6 @@ private theorem PreparedCutoffEventGeometry.exists_of_retainedEvent_heq_C11X
     (fun _ => HEq.rfl), (fun _ => HEq.rfl), (fun _ => rfl), (fun _ => HEq.rfl),
     (fun _ => HEq.rfl), (fun _ _ => HEq.rfl), (fun _ _ => HEq.rfl),
     ⟨fun h => h, fun h => h⟩, fun h => h⟩
-
 
 end
 
@@ -206,7 +182,6 @@ private def finitePresentedStaticCapsOfStage_C11X
     ⟨(caps.2.2.2 b).1, (caps.2.2.2 b).2.1, (caps.2.2.2 b).2.2.1, hcoordinates b,
       (caps.2.2.2 b).2.2.2⟩⟩⟩
 
-
 end
 
 section
@@ -236,7 +211,7 @@ private theorem exists_record_from_original_backward_with_static_and_radial_coor
       spherePoint = (N j).sphereMark) (side : Fin n → Bool)
     (horder : ∀ j, k ≤ kOriginal j)
     (e : Fin n ≃ E.transition.trace.tubes.Index)
-    (hneck : ∀ j, (PreparedCutoffEventGeometry.neck F) (e j) = DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.orientedRotatedNeck (N j) (hδOrig j) hδ1
+    (hneck : ∀ j, (PreparedCutoffEventGeometry.neck F) (e j) = DifferentialGeometry.RicciFlow.Surgery.Topology.orientedRotatedNeck (N j) (hδOrig j) hδ1
       (rotation j) (hmark j) (side j) (horder j)) :
     ∃ (NH : ∀ j, NormalizedNeck (H.toHistory.event i).terminal.metric (δOriginal j) (kOriginal j))
       (hmarkH : ∀ j, DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j)
@@ -245,7 +220,7 @@ private theorem exists_record_from_original_backward_with_static_and_radial_coor
         NormalizedNeck (H.toHistory.event i).terminal.metric δ k)
       (eOriginal : Fin n ≃ (H.toHistory.event i).transition.trace.tubes.Index),
       HEq NH N ∧ (∀ j, (NH j).scale = (N j).scale) ∧
-      (∀ j, Nrecord (eOriginal j) = DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.orientedRotatedNeck (NH j) (hδOrig j) hδ1
+      (∀ j, Nrecord (eOriginal j) = DifferentialGeometry.RicciFlow.Surgery.Topology.orientedRotatedNeck (NH j) (hδOrig j) hδ1
         (rotation j) (hmarkH j) (side j) (horder j)) ∧
       (∀ j (z : TubeDomain) (hz : (z.1, z.2.val) ∈ neckBuffer δ),
         (H.toHistory.event i).transition.trace.tubes.tube j z =
@@ -295,7 +270,6 @@ private theorem exists_record_from_original_backward_with_static_and_radial_coor
       hstatic.symm ▸
         ⟨hcapNeck, hcapScale, hwitness, hinclusion, hwindow, hcap, hcanonical, hcoordinates⟩⟩⟩
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

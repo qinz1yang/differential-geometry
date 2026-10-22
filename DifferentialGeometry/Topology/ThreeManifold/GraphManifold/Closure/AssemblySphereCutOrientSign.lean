@@ -1,33 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFixedFold
 
-/-!
-# Chapter-14 assembly, L2 COMPARE A6-b, part 3: orientation signs
-
-Lane ASM-L2d.
-
-* `exists_orientation_map_comp`: pointwise orientation-preserving differentials compose;
-* `SphereCutCapped.orientation_map_of_eventuallyEq_coreFold`: a local diffeomorphism from the
-  interior of a ball chart of a closed component model to the closed model of `W` which near a
-  point equals `coreFold` (the fold read through the core) and whose point is the core image of an
-  interior point, is orientation preserving there (closed-model orientations: B0 pull-backs);
-* `connectedSumFoldDiffeomorph_right_orientation`: if the fold diffeomorphism of a connected sum
-  is orientation preserving, so is the right factor map at every interior point;
-* `false_of_connectedSumFold_mixed`: a fold whose left factor map is positive at one point and whose
-  right factor map is negative at one point does not exist (the connected sum is connected).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Comp
 
@@ -39,7 +23,6 @@ variable {E H E' H' E'' H'' M N P : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
   [TopologicalSpace P] [ChartedSpace H'' P]
 
-/-- Pointwise orientation-preserving differentials compose. -/
 theorem exists_orientation_map_comp {f : M → N} {g : N → P} {x : M}
     (hf : MDifferentiableAt I J f x) (hg : MDifferentiableAt J K g (f x))
     {o₁ : Orientation ℝ (TangentSpace I x) (Fin 3)} {o₂ : Orientation ℝ (TangentSpace J (f x)) (Fin 3)}
@@ -56,7 +39,6 @@ theorem exists_orientation_map_comp {f : M → N} {g : N → P} {x : M}
   · rw [mfderiv_comp_apply x hg hf, LinearEquiv.trans_apply, hL₂, hL₁]
   · rw [orientation_map_trans_fin_three, ho₁, ho₂]
 
-/-- An orientation-preserving diffeomorphism, pointwise. -/
 theorem exists_orientation_map_of_preservesOrientation
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold I ∞ M] [IsManifold J ∞ N]
     (e : M ≃ₘ⟮I, J⟯ N) {oM : ManifoldOrientation I M 3} {oN : ManifoldOrientation J N 3}
@@ -66,7 +48,6 @@ theorem exists_orientation_map_of_preservesOrientation
         oN.orientation (e x) :=
   ⟨(e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv, fun _ => rfl, he x⟩
 
-/-- The inclusion of an open subset is orientation preserving for the restricted orientation. -/
 theorem exists_orientation_map_subtype_val (U : TopologicalSpace.Opens M) (x : U)
     (o : Orientation ℝ (TangentSpace I (x : M)) (Fin 3)) :
     ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace I (Subtype.val x : M),
@@ -74,7 +55,6 @@ theorem exists_orientation_map_subtype_val (U : TopologicalSpace.Opens M) (x : U
   ⟨LinearEquiv.refl ℝ E, fun v => (DifferentialGeometry.mfderiv_subtype_val_apply U x v).symm,
     by induction o using Module.Ray.ind with | h v hv => rfl⟩
 
-/-- Transfer of a pointwise orientation statement along an equality of target points. -/
 theorem orientation_map_eq_of_point_eq {x : M} {w w' : N} (hw : w = w')
     (A : TangentSpace I x ≃ₗ[ℝ] TangentSpace J w) (L : TangentSpace I x ≃ₗ[ℝ] TangentSpace J w')
     (h : ∀ v, A v = L v) (o : Orientation ℝ (TangentSpace I x) (Fin 3))
@@ -102,8 +82,6 @@ variable (M N Q : ConnectedClosedOrientedManifold.{u} 3)
   (hsC : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
     (connectedSumFoldCollar M N Q c d boundaryAttachment fL fR))
 
-/-- If the fold diffeomorphism of a connected sum preserves orientation, the right factor map is
-orientation preserving at every interior point. -/
 theorem connectedSumFoldDiffeomorph_right_orientation
     (hF : (connectedSumFoldDiffeomorph M N Q c d boundaryAttachment fL fR hcross
       hiL hiR hcover hsL hsR hsC).preservesOrientation
@@ -145,8 +123,6 @@ theorem connectedSumFoldDiffeomorph_right_orientation
     ((congrArg (Orientation.map (Fin 3) B) hIRo).trans (hF (IR y)))
 
 include hcross hiL hiR hcover hsC in
-/-- **Mixed signs are impossible.** A fold whose left factor map is orientation preserving at one
-interior point cannot have a right factor map that is orientation reversing at an interior point. -/
 theorem false_of_connectedSumFold_mixed
     (x : c.toBallChart.interior)
     (hp : Orientation.map (Fin 3)
@@ -172,8 +148,6 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- `coreFold` is orientation preserving at the core image of an interior point (form with the
-point as a variable). -/
 theorem coreFold_oriented' {q : X.Q.Carrier}
     (hq : ∃ y, X.capping.core y = q ∧ X.C.model.IsInteriorPoint y) :
     ∃ L : TangentSpace X.Q.model q ≃ₗ[ℝ] TangentSpace W.model (X.coreFold q),
@@ -189,13 +163,10 @@ theorem mdifferentiableAt_coreFold {q : X.Q.Carrier}
   obtain ⟨y, rfl, hy⟩ := hq
   exact (X.isLocalDiffeomorphAt_coreFold hy).mdifferentiableAt (by simp)
 
-/-- **Positivity through the closed models.** A local diffeomorphism from the interior of a ball
-chart of the closed model of a component to the closed model of `W` which near a point equals
-`coreFold`, at the core image of an interior point, is orientation preserving there. -/
 theorem orientation_map_of_eventuallyEq_coreFold [ConnectedSpace W.Carrier]
     (hW : W.model.boundary W.Carrier = ∅) (DQ : X.Q.Components)
-    (hQ : ∀ i, (GC.Topology.componentCarrier X.Q DQ i).model.boundary
-      (GC.Topology.componentCarrier X.Q DQ i).Carrier = ∅) {p : Fin DQ.count}
+    (hQ : ∀ i, (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
+      (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier = ∅) {p : Fin DQ.count}
     (β : BallChart 3 (𝓡 3) (componentModel X.Q DQ hQ p).Carrier)
     (g : β.interior → (boundaryEmptyClosedModel W hW).Carrier) (x : β.interior)
     (hg : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ g x)
@@ -204,7 +175,7 @@ theorem orientation_map_of_eventuallyEq_coreFold [ConnectedSpace W.Carrier]
     Orientation.map (Fin 3) (hg.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       ((componentModel X.Q DQ hQ p).orientation.orientation x.val) =
         (boundaryEmptyClosedModel W hW).orientation.orientation (g x) := by
-  let Qp := GC.Topology.componentCarrier X.Q DQ p
+  let Qp := DifferentialGeometry.Topology.componentCarrier X.Q DQ p
   let _ := boundaryEmptyChartedSpace Qp (hQ p)
   have _ := boundaryEmptyIsManifold Qp (hQ p)
   let bQ : (componentModel X.Q DQ hQ p).Carrier ≃ₘ⟮𝓡 3, X.Q.model⟯ DQ.piece p :=
@@ -248,4 +219,4 @@ theorem orientation_map_of_eventuallyEq_coreFold [ConnectedSpace W.Carrier]
 
 end SphereCutCapped
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

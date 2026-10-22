@@ -98,7 +98,7 @@ theorem exists_nonnegative_curvatureEigenvalues_defect_ne_zero :
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -199,7 +199,7 @@ theorem terminalSliceCurvatureKernelAt_parallel_of_sliceConstantRank_of_past
     intro r hr x
     rw [SolutionOn.family_metric F.S]
     exact hR r hr x
-  exact DifferentialGeometry.PDE.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
+  exact DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
     (I := I) (M := F.M) F.S F.isSolution hdim (t := t) ht hreg hR' q
     (fun r hr x => hrank r hr x)
 
@@ -218,7 +218,7 @@ theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank_of_mem
       (fun x => terminalCurvatureKernelAt (I := I) F x) := by
   have h : IsParallelContinuousAlternatingSubmoduleFamily (F.S.family.metric 0)
       (fun x => terminalSliceCurvatureKernelAt (I := I) F 0 x) :=
-    DifferentialGeometry.PDE.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
+    DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
       (I := I) (M := F.M) F.S F.isSolution hdim (t := 0) h0 hreg hR q
       (fun r hr x => hrank r hr x)
   simpa only [terminalSliceCurvatureKernelAt_zero, SolutionOn.family_metric] using h
@@ -360,6 +360,6 @@ theorem klim_terminal_curvature_trichotomy_of_constantRank_of_nullPlaneReactionD
 
 end DefectCompression
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

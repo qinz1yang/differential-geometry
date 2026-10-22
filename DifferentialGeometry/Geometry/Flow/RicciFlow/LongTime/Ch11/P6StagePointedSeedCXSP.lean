@@ -6,25 +6,15 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 compact stage 的 pointed maps 给同 seed 距离与 auxiliary scalar band
-
-F 是到原 stage 序列的实际 maps。
-从 StageCompactness 取 liftTargetOpen 后的 maps 及其 MetricConvergenceData。
-每个固定 limit 点各自 eventually，未交换成全点统一 N。
-只要求 Qbase>0；距离叶使用 Qbase=Hbase/r²，scalar 精度实际取 1/chi。
-不要求时间年龄或 RegularSlice。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -45,7 +35,6 @@ variable (P : ℕ → OrientedThreeStage.{u}) (g : ∀ i, (P i).Metric)
   (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
 
 include M hcanonical in
-/-- 同一原 stage 上实际 mapped center 的 seed 距离；不要求 limit complete。 -/
 theorem eventually_stage_pointed_seed_distance_CXSP
     (p : ∀ i, (P i).Carrier) (r : ℕ → ℝ) (hr : ∀ i, 0 < r i)
     {Hbase dAnchor rho : ℝ} (hHbase : 0 < Hbase) (hdAnchor : 0 ≤ dAnchor)
@@ -72,7 +61,6 @@ theorem eventually_stage_pointed_seed_distance_CXSP
   exact seed_closedBall_distance_CXSP (g (f n)) hHbase (hr (f n)) hrho.le hdAnchor
     le_rfl (hanchor (f n)) _ hball
 
-/-- primary normalized 球的同 seed footprint，保留严格空间余量。 -/
 theorem stage_primary_ball_subset_seed_CXSP
     (p : ∀ i, (P i).Carrier) (r : ℕ → ℝ) (hr : ∀ i, 0 < r i)
     {Hbase dAnchor Rad Afac : ℝ} (hHbase : 0 < Hbase)
@@ -96,7 +84,6 @@ theorem stage_primary_ball_subset_seed_CXSP
     (mul_lt_mul_of_pos_right hroom (hr i)))
 
 include M hcanonical in
-/-- 实际 canonical metric scalar 收敛以精度 1/chi 支付 auxiliary 严格 band。 -/
 theorem eventually_stage_pointed_auxiliary_scalar_band_CXSP
     (χ : ℝ) (hχ : 0 < χ) (z : Pl.M) :
     ∀ᶠ n in atTop,
@@ -115,6 +102,6 @@ theorem eventually_stage_pointed_auxiliary_scalar_band_CXSP
   rw [mul_div_cancel₀ _ hχ.ne']
   simpa only [div_eq_mul_inv, mul_comm] using herr
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

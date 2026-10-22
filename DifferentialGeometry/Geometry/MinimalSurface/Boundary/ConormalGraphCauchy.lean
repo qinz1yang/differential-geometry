@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphSide
 import DifferentialGeometry.Geometry.HarmonicMap.TwoMapGraphContact
-
 import Mathlib.Analysis.Complex.ReImTopology
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -47,8 +46,6 @@ private theorem cauchy_real_mem_halfdisk {t : ℝ} (ht : |t| < 1 / 16) :
     Complex.norm_real, Real.norm_eq_abs]
   linarith
 
-/-- The actual positive source side of one fixed smooth planar inverse chart has
-the real source seam as its relative frontier, with a regular parametrization. -/
 private theorem planar_graph_half_domain
     (e : OpenPartialHomeomorph ℂ ℂ)
     (he : ContDiffOn ℝ ∞ e e.source)
@@ -162,9 +159,6 @@ private theorem planar_graph_half_domain
     rw [e.left_inv ht]
     exact Complex.ofReal_im _
 
-/-- A cancelled regular arc gives Cauchy data along the frontier of one fixed
-projected side. The graph inverses are retained throughout; equality concerns
-their height functions, not the raw source-coordinate differentials. -/
 private theorem fixed_graph_frontier_cauchy_data_of_conormal_cancellation
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -358,9 +352,6 @@ private theorem fixed_graph_frontier_cauchy_data_of_conormal_cancellation
     exact ⟨fun t : ℝ => eAlt (((eAlt.symm y).re + t : ℝ) : ℂ), τ,
       by simpa only [add_zero] using hyvalue, hτ, hτne, hnear⟩
 
-/-- Choose graph inverses once, then retain them in the side, its frontier and
-the Cauchy data of a cancelled regular arc. The original chart also contains
-every interpolation segment between the two literal graph maps. -/
 theorem exists_fixed_graph_frontier_cauchy_data_of_conormal_cancellation
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

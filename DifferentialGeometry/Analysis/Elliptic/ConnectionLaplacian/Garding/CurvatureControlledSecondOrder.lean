@@ -1,9 +1,8 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondOrder
+
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -87,7 +86,6 @@ private lemma second_order_garding_sobolev_curv_real
   ring_nf at hstep3 hgrad_term1 hgrad_term2 hTG_term hslack_lap hslack_T ⊢
   linarith only [hstep3, hgrad_term1, hgrad_term2, hTG_term, hslack_lap, hslack_T,
     sq_nonneg nT]
-
 
 theorem secondCovGrad_l2NormSq_le_rawConnLap_covariantTensor
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)

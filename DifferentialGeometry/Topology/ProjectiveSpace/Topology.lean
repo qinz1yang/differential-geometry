@@ -12,15 +12,12 @@ namespace DifferentialGeometry.ProjectiveSpace
 
 variable (K V : Type*) [DivisionRing K] [AddCommGroup V] [Module K V] [TopologicalSpace V]
 
-
 instance topologicalSpace : TopologicalSpace (Projectivization K V) :=
   inferInstanceAs (TopologicalSpace (Quotient (projectivizationSetoid K V)))
-
 
 theorem isQuotientMap_mk' :
     IsQuotientMap (Projectivization.mk' K : {v : V // v ≠ 0} → Projectivization K V) :=
   isQuotientMap_quotient_mk'
-
 
 @[fun_prop]
 theorem continuous_mk' :

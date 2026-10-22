@@ -4,40 +4,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksSlices
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
-/-!
-# Chapter-14 assembly, item L1, G3b: the necks of a ball–handle cycle (T1′)
-
-Lane ASM-L1e3, group G2. **T1′** `BallHandleCycle.exists_necks_of_rimProduct` (frozen statement of
-`build-logs/scratch/ASM-L1b/Shortcut.lean`, verbatim; the stub of `build-logs/scratch/ASM-L1b3/Cycle.lean`):
-under the rim-product clause and with the balls in the interior of `W`, every rim `(k, b)` of the
-cycle has a neck `N k b` at scale `ε = 1/8` with the ball / handle / union / fillet clauses, the
-targets pairwise disjoint, the handle sides in product form, and the ball signs of consecutive
-necks opposite.
-
-Proof from:
-* E1 `BallHandleCycle.rimHeight_lt` and E6 (`exists_pairwise_disjoint_open_nhds` on the compact,
-  pairwise disjoint rim slices), `AssemblyL1NecksSlices.lean`;
-* E2 `BallHandleCycle.exists_rimNeck` (one rim, inside the open neighbourhood of its slice),
-  `AssemblyL1NecksRim.lean`;
-* E3 flips `flipNeck`, `neckPreservesAt_flipNeck_iff`, `exists_linearIsometryEquiv_det_neg`,
-  `AssemblyL1NecksFlip.lean`: every neck is flipped so that it preserves the orientation iff
-  `b = false`;
-* E4 `neckPreservesAt_iff_det_mul_neg` and E5 `PieceEmbedding.neckPreservesAt_iff_ballNeckDetAmb`
-  (lane ASM-L1d, `AssemblyL1NecksOrientation*.lean`) turn the orientation behaviour into the
-  determinant clause and the ball-sign clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1e3N : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -51,8 +28,6 @@ local instance diskCharts_ASML1e3N : ChartedSpace (EuclideanHalfSpace 2) (Closed
 local instance diskSmooth_ASML1e3N : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- **T1′ (necks, under the rim-product clause)** — frozen text of
-`build-logs/scratch/ASM-L1b/Shortcut.lean`, VERBATIM. -/
 theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (hprod : C.RimProduct) (hint : ∀ k, range (C.ball k).map ⊆ (W.interior : Set W.Carrier)) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 8 ∧
@@ -94,7 +69,6 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
   obtain ⟨O, hO, hKO, hOd⟩ := exists_pairwise_disjoint_open_nhds
     (K := fun p : Fin C.len × Bool => C.rimSlice p.1 p.2)
     (fun p => C.isCompact_rimSlice p.1 p.2) (fun p p' hpp' => C.disjoint_rimSlice hpp')
-  -- the separation of the heights of the two ends of a handle
   have hsep : ∀ k, ∀ y ∈ Ico 0 (a k false), ∀ y' ∈ Ico 0 (a k true),
       σ k false y < 1 - σ k true y' := fun k y hy y' hy' =>
     C.rimHeight_lt k (ha k false) (ha' k false) (ha k true) (ha' k true) (A k false) (A k true)
@@ -119,7 +93,6 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
     obtain ⟨y, hy, hyT⟩ := hTσ k b
     rw [← hyT]
     exact hσlt k b y hy
-  -- the flips
   obtain ⟨R, hR⟩ := exists_linearIsometryEquiv_det_neg
   let F : Fin C.len → Bool → EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
     fun k b => if (NeckPreservesAt (N₀ k b) 0 ↔ b = false) then LinearIsometryEquiv.refl ℝ _
@@ -179,7 +152,6 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
     · exact this
     · rw [hw]
       simp only [z', LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.norm_map, map_smul]
-  -- the ball case of the disjointness
   have hballcase : ∀ k b k' b' (q q' : EuclideanSpace ℝ (Fin 2) × ℝ), (k, b) ≠ (k', b') →
       q ∈ (N₀ k b).source → q' ∈ (N₀ k' b').source → N₀ k' b' q' = N₀ k b q → q.2 ≤ 0 →
       False := by
@@ -194,12 +166,12 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       rw [hqq']
       exact mem_iUnion.mpr ⟨_, hzB⟩
   refine ⟨1 / 8, by norm_num, le_rfl, N, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · -- the closed neck box
+  ·
     intro k b q hq
     rw [hNsrc]
     have := hε' k b
     exact ⟨by linarith [hq.1], by linarith [hq.2]⟩
-  · -- disjoint targets
+  ·
     intro k b k' b' hne
     rw [Set.disjoint_left, hNtgt, hNtgt]
     intro z hz hz'
@@ -248,21 +220,21 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       · have hq''' := hquad k' b' hq' hp' (not_le.mp h1')
         rw [hqq'] at hq'''
         exact Set.disjoint_left.mp (C.rim_disjoint k b k' b' hne) hq''.1 hq'''.1
-  · -- the ball side
+  ·
     intro k b q hq
     rw [hNapp]
     exact hball k b (hsrc_iff k b q hq)
-  · -- the handle side
+  ·
     intro k b q hq
     rw [hNapp]
     have h := hhandle k b (hsrc_iff k b q hq)
     simp only [LinearIsometryEquiv.norm_map] at h
     exact h
-  · -- the union
+  ·
     intro k b q hq
     rw [hNapp, ← hround (F k b) (1 / 8) q]
     exact hunion k b ((hdom (F k b) (1 / 8) q).mpr hq)
-  · -- the pieces
+  ·
     rintro k b z ⟨hz, hzp⟩
     rw [hNtgt] at hz
     obtain ⟨q, hq, rfl⟩ := hpre k b hz
@@ -271,7 +243,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
     · by_cases h1 : ‖q.1‖ ≤ 1
       · exact Or.inr ((hhandle k b hq).mpr ⟨(not_le.mp h0).le, h1⟩)
       · exact ((hquad k b hq (not_le.mp h0) (not_le.mp h1)).2 hzp).elim
-  · -- the fillets
+  ·
     intro k b p hp
     obtain ⟨q, ⟨hq1, hq2⟩, rfl⟩ := hfillet k b hp
     refine ⟨((F k b).symm q.1, q.2), ⟨?_, ?_⟩, ?_⟩
@@ -281,7 +253,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       simpa only [LinearIsometryEquiv.apply_symm_apply] using hq2
     · rw [hNapp]
       simp only [LinearIsometryEquiv.apply_symm_apply]
-  · -- the handle product form
+  ·
     intro k
     refine ⟨fun b => (F k b).trans (A k b), ?_, P k, T k, fun b => hP k b, fun b => hT k b,
       fun b => hP1 k b, fun b => hPpos k b, fun b => hPmono k b, fun b => hT0 k b,
@@ -307,7 +279,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       obtain ⟨y', hy', hyT'⟩ := hTσ k true
       rw [← hyT, ← hyT']
       exact hsep k y hy y' hy'
-  · -- the ball signs
+  ·
     intro k x₀ x₁ hx₀ hx₁
     have h0 : ∀ k b, (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ (N k b).source := by
       intro k b
@@ -327,4 +299,4 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       (ballNeckDetAmb_ne_zero (C.ball (finRotate C.len k)) (C.ballModel _) x₁ _ (h0 k true))
     exact lt_of_le_of_ne hle hne
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

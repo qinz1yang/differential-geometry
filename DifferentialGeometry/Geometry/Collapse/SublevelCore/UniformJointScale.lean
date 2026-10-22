@@ -3,31 +3,12 @@ import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Topology.Sequences
 
-/-!
-# Uniform bounded scales from sequential eventual witnesses (kernel of LC58)
-
-Frozen blueprint master207A, theorem `thm:collapse-uniform-joint-scale` (LC58, lines 23194–23234).
-The blueprint proves the uniform joint scale interval by negating the JOINT conclusion: if for
-every `V` some late index `α` and point `p` admit no scale `s ∈ [T, V]` with all witnesses, choose
-such bad `(α_i, p_i)` with `V = T + i`; the hypothesis (LC56 extraction followed by LC57) gives a
-subsequence, ONE fixed `R ≥ T` and a tail on which `R` works, contradicting badness once
-`T + φ j ≥ R`.
-
-The kernel below is that argument for an arbitrary predicate `Good α p s` ("all LC57 conclusions
-hold at scale `s ρ_α(p)` for the point `p` of the `α`-th manifold"). Its hypothesis `hseq` is the
-sequential statement produced by LC56 + LC57; the conclusion is the uniform interval. No rate and no
-continuous choice of scales is produced.
--/
-
 set_option autoImplicit false
 
 open Filter Set
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Kernel of LC58.** If along every sequence of indices tending to infinity and every choice
-of points some subsequence has ONE scale `R ≥ T` that eventually works, then there are `V ≥ T` and
-`α₀` such that for every `α > α₀` and every point `p` some scale `s ∈ [T, V]` works. -/
 theorem exists_uniform_scale_interval_of_eventual_witnesses {X : ℕ → Type*}
     (Good : ∀ α, X α → ℝ → Prop) (T : ℝ)
     (hseq : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ p : ∀ i, X (a i),

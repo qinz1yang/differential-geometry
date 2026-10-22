@@ -2,25 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualReplacementExclusions
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer: FDC01's exclusion inputs at an edge centre, on `LocalChartPacketsC14`
-
-* `fdc01_exclusion_inputs_C14`: on the family of `LocalChartPacketsC14`, for an edge index `i`
-  and `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ` (FDC01's hypotheses without `q ∈ M₂`):
-  `d(q, i) < 6Δρ(i)` (EDP03); if the centre `i` is zero-stratum, a selected zero centre `z` has
-  `i ∈ B(z, R_z/10)` and `d(q, z) < .38R_z`; if `i` is a slim one-stratum point, a selected slim
-  centre `k` has `d(q, k) < 9Δρ(k)` and `|η_k(q)| < 10Δ` (B:7175–7194, the parts free of `E`).
-  Consumes `LocalChartFamilyE.edge_enclosure_KC`, `fdc01_zero_exclusion_FDC1` and
-  `fdc01_slim_exclusion_FDC1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,28 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14Ex_FDC1
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14Ex_FDC1
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14Ex_FDC1
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FDC01's exclusion inputs** (`LocalChartPacketsC14`): for `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`
-and `t(q) ≤ 4.01Δ`: `d(q, i) < 6Δρ(i)`; a zero-stratum centre `i` lies in a selected tenth-radius
-zero ball `B(z, R_z/10)` with `d(q, z) < .38R_z`; a slim one-stratum centre `i` gives a selected
-slim centre `k` with `d(q, k) < 9Δρ(k)` and `|η_k(q)| < 10Δ`. -/
 theorem fdc01_exclusion_inputs_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

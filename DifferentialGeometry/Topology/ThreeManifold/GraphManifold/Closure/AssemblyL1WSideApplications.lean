@@ -2,28 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
 
-/-!
-# Consumers of group G1 of lane ASM-L1b (rim-product hypothesis, T4 assembly)
-
-* `RimProductAt.exists_map_mem_endDisk`, `RimProductAt.map_center_mem_rim`: under the rim-product
-  clause the bottom edge `{y = 0, x ≤ 0}` of the handle quadrant goes into the end disk `b`, and the
-  centre circle `{x = y = 0}` goes onto its rim (the inclusion `⊆` of the certificate field
-  `rim_label` follows from the clause).
-* `BallHandleCycle.exists_cycleNormalForm_of_necks`: the existential normal form (the shape of
-  G3b) from the T4 data.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1bP : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -46,7 +35,6 @@ variable {W : CompactCarrier.{u}}
   {χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞}
   {H : EdgeHandle W} {b : Bool}
 
-/-- The centre circle of the rim box goes onto the rim of the end disk `b`. -/
 theorem map_center_mem_rim (hχ : RimProductAt χ H b) (θ : Circle) :
     χ (θ, (0, 0)) ∈ (fun x : ClosedCell 2 => H.map (x, iccEnd b)) '' diskRim := by
   obtain ⟨a, ha, -, A, ρ, τ, -, -, hρ0, hτ0, -, -, heq⟩ := hχ
@@ -60,12 +48,10 @@ theorem map_center_mem_rim (hχ : RimProductAt χ H b) (θ : Circle) :
   rw [hτ0]
   cases b <;> simp [endCoord, iccEnd]
 
-/-- The bottom edge `{y = 0, -a < x ≤ 0}` of the handle quadrant goes into the end disk `b`. -/
 theorem exists_map_mem_endDisk (hχ : RimProductAt χ H b) :
     ∃ a : ℝ, 3 / 4 < a ∧ ∀ (θ : Circle) (x : ℝ), -a < x → x ≤ 0 → χ (θ, (x, 0)) ∈ H.endDisk b := by
   obtain ⟨a, ha, -, A, ρ, τ, hρ, -, hρ0, hτ0, hρd, -, heq⟩ := hχ
   refine ⟨a, ha, fun θ x hx hx' => ?_⟩
-  -- `ρ` increases on `(-a, 0]`, so `0 < ρ x ≤ 1`
   have hmono : StrictMonoOn ρ (Ioc (-a) 0) := by
     apply strictMonoOn_of_deriv_pos (convex_Ioc (-a) 0) hρ.continuous.continuousOn
     intro y hy
@@ -93,7 +79,6 @@ namespace BallHandleCycle
 
 variable {W : CompactCarrier.{u}}
 
-/-- **Consumer of T4.** The normal form in the shape of G3b from the T4 data. -/
 theorem exists_cycleNormalForm_of_necks (C : BallHandleCycle W)
     {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     (N : Fin C.len → Bool → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
@@ -131,4 +116,4 @@ theorem exists_cycleNormalForm_of_necks (C : BallHandleCycle W)
 
 end BallHandleCycle
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

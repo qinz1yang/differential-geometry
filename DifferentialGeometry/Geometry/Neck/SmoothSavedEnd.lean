@@ -6,9 +6,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -89,7 +89,6 @@ private theorem exists_smooth_saved_end_charts
   intro i
   obtain ⟨hr, _, _, hside, hnegative, hpositive⟩ := hcollar i
   exact ⟨hr, hside, hnegative, hpositive⟩
-
 
 theorem exists_spatial_neck_smooth_saved_end_decomposition_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -265,7 +264,6 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_with_pointwise_necks_
   have hreserve : 2 * (13000 * eps) ≤ ε := by linarith
   obtain ⟨N, hcenter, _, _⟩ := nk.exists_normalizedNeck_of_two_mul_le hreserve
   exact ⟨2 * (13000 * eps), ⌊ε⁻¹⌋₊ + 1, N, hcenter, hreserve, le_rfl⟩
-
 
 open DifferentialGeometry.Geometry.Curvature in
 theorem exists_spatial_neck_smooth_saved_end_decomposition_of_neck_or_cap_core_tolerance :
@@ -454,4 +452,4 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_covering_scalar_suble
   obtain ⟨N, hcenter, _, _⟩ := nk.exists_normalizedNeck_of_two_mul_le hreserve
   exact ⟨2 * (13000 * eps), ⌊ε⁻¹⌋₊ + 1, N, hcenter, hreserve, le_rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

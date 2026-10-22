@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measu
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -564,4 +564,4 @@ theorem historyReducedVolumeInitialLowerBound_holds (P₀ : OrientedThreeStage.{
     exact H'.reducedVolume_ge_of_initial_regular_block
       (hfloorOf H' fun k s hs x => (hpreserve'.1 k s hs x).2) t ht p U hU hvol hUblock
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

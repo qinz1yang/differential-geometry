@@ -23,19 +23,16 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 abbrev metricFamilyForMeasure
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real) :
     Real → SmoothRiemannianMetric I M :=
   fun t => G.metric t
-
 
 abbrev metricFamilyForMeasureOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D) :
     Real → SmoothRiemannianMetric I M :=
   fun t => G.metric t
-
 
 abbrev volumeMeasureFamily [T2Space M] [SigmaCompactSpace M]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real) :
@@ -48,7 +45,6 @@ theorem volumeMeasureFamily_eq [T2Space M] [SigmaCompactSpace M]
       (t : Real) :
     volumeMeasureFamily (I := I) (M := M) G t =
       Measure.volumeMeasureAt (I := I) (M := M) G t := rfl
-
 
 abbrev volumeMeasureFamilyOn [T2Space M] [SigmaCompactSpace M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -73,7 +69,6 @@ theorem volumeMeasureFamilyOn_eq_volumeMeasureOn [T2Space M] [SigmaCompactSpace 
     volumeMeasureFamilyOn (I := I) (M := M) G (t : Real) =
       Measure.volumeMeasureOn (I := I) (M := M) G t := rfl
 
-
 abbrev traceTimeDerivMetricAt
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
       (t : Real) (x : M) :
@@ -86,7 +81,6 @@ theorem traceTimeDerivMetricAt_eq
       (t : Real) (x : M) :
     traceTimeDerivMetricAt (I := I) G t x =
       traceTimeDerivMetric (I := I) (metricFamilyForMeasure (I := I) (M := M) G) t x := rfl
-
 
 abbrev traceTimeDerivMetricOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -144,7 +138,6 @@ theorem volume_variation_formula
   intro α hα
   exact per_chart_hasDerivAt (I := I) (M := M) hg hf α
 
-
 theorem volume_variation_formula_at
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
@@ -181,6 +174,5 @@ theorem volume_variation_formula_on
       (f := f) (t₀ := t₀) hg hf)
 
 end
-
 
 end DifferentialGeometry.Integral.Measure

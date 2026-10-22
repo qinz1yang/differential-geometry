@@ -1,31 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedSecondLevel_P6L
 
-/-!
-# L6-B：`BoundedCurvatureAtDistanceTracedSecondLevel:170` 的局部化（`_P6L`）
-
-原 `RetainedCoreHistory.eventually_second_level_traces_of_chain_traces`
-（`ST/BoundedCurvatureAtDistanceTracedSecondLevel.lean:170`，序列形）。改动（rev1a C2.1/C2.3）：
-* 区域 `U : ∀ i, Set (last stage).Carrier` 放 `hgradient` 前；`hgradient`、`hW` 限于 `U i`。
-* 先验半径 `Rad` 与 `hU : ∀ i, ∀ y ∈ B_{Q i·L i}(x i, Rad), y.val ∈ U i`（放 `hqQ` 后），
-  余量 `hRad : rho + 2 ≤ Rad`（放 `hg` 后；`rho` = 极限 ray 的长度）。
-* 新证（非机械）：链点 `F.map n (g (sk k))`（`k ≤ N`）eventually 满足
-  `d_{Q·L}(x (f n), ·) < rho`（`eventually_riemannianEDistOf_map_lt_of_metric_convergence`，
-  极限端 `d(g s0, g (sk k)) = sk k < rho`）；再由三角不等式与 `√Q·4·r₀/√(2(K+1)LQ) ≤ 4·r₀ ≤ 1/5`
-  得 `hchainU`（链点小球 ⊆ `U`）、`hendU`（终点 ∈ `U`），喂给 TSL:67_P6L。
-私有 TSL:42/53/150 复制为 `_P6L`；其余证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -83,7 +68,6 @@ private theorem ray_chain_step_P6L {rho T : ℝ} {N : ℕ} (hN : 0 < N) (hT : 0 
   rw [heq, abs_neg, abs_of_nonneg (by positivity)]
   exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt (by positivity) hNT)).mpr hNT
 
-/-- 半径余量（rev1a C2.3）：链点小球半径 `4·c/√(2(K+1)LQ)` 乘 `√Q` 后 `≤ 4·c ≤ 2`。 -/
 private theorem sqrt_mul_chain_radius_le_P6L {Q K L c : ℝ} (hQ : 0 < Q) (hK : 1 ≤ K)
     (hL : 3 ≤ L) (hc0 : 0 ≤ c) (hc : c ≤ 1 / 20) :
     Real.sqrt Q * (2 * (2 * (c / Real.sqrt (2 * ((K + 1) * L * Q))))) ≤ 2 := by
@@ -97,8 +81,6 @@ private theorem sqrt_mul_chain_radius_le_P6L {Q K L c : ℝ} (hQ : 0 < Q) (hK : 
     nlinarith
   nlinarith
 
-/-- 成员关系桥（rev1a C2.1/C2.3）：中心 `c` 满足 `d_{Q·L}(x, c) < rho`、`rho + √Q·r ≤ Rad`，且
-`B_{Q·L}(x, Rad)` 的点都在 `U` ⇒ 端点度量球 `B_s(c, r) ⊆ U`（`terminalRegularRegion = univ`）。 -/
 private theorem terminal_ball_subset_of_scaled_dist_lt_P6L {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x c : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -135,9 +117,6 @@ private theorem terminal_ball_subset_of_scaled_dist_lt_P6L {P : OrientedThreeSta
         (ENNReal.ofReal_add hrho (mul_nonneg (Real.sqrt_nonneg Q) hr0)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-/-- **`_P6L`（L6-B，供 TP:97_P6L）**：原
-`RetainedCoreHistory.eventually_second_level_traces_of_chain_traces`（TSL:170）。
-改动见文件头（`U`、`Rad`、`hU`、`hRad`；`hgradient`、`hW` 限于 `U i`）。结论逐字。 -/
 theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -332,20 +311,10 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L
   · rw [hpN]
     exact hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：原 TSL:170（全局 `hgradient`、`hW`）由 `_P6L` 版（`U i = univ`、`Rad = rho + 2`）推出。 -/
-example :
-    type_of% @RetainedCoreHistory.eventually_second_level_traces_of_chain_traces.{0} := by
-  intro H time A Cgrad q hgradient x hQ hqQ eps C1 C2 hW Kc lam θ hlam hθ Ctime Phi hPhi D hD
-    htime htrace f hf Pl F M hcanonical rho g hg s0 hs0 hg0 times xs hxs K hK1 hK h3
-  exact RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L H time A Cgrad q
-    (fun _ => univ) (fun i y _ => hgradient i y) x hQ hqQ (rho + 2) (fun _ _ _ => mem_univ _)
-    (fun i y _ => hW i y) hlam hθ hPhi D hD htime htrace hf Pl F M hcanonical g hg le_rfl s0 hs0
-    hg0 times xs hxs hK1 hK h3
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

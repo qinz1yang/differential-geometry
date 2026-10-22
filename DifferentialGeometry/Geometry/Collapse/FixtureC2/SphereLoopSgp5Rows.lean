@@ -1,21 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSgpRows
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRankApplications
 
-/-!
-# SGP04, SGP05 and SGP06 on ONE threshold triple (S-FIXTURE-C2d, G8 file 1)
-
-`loopSgp456_FXC2` extends `loopSgp46_FXC2` (SphereLoopSgpRows.lean) by the conclusion of
-`sgp05_row_C14` (ActualSlimRankApplications.lean), VERBATIM: for every `Δ ≥ 1`, `β₂ ∈ (0, 1)` and
-admissible accuracy parameters there is ONE triple `(θ, L_c, η)` (`θ = min`, `L_c = sum`,
-`η = min` of the thresholds of the three rows) under which the SGP04 `Sgp04OutV2`, the SGP06
-`Sgp06OutV2` and the SGP05 projected-rank conclusion (copied from `sgp05_row_C14`, the
-graph accuracy `eg` of SGP04 is also the accuracy of SGP05) hold on every `LocalChartPacketsC14`.
-The tree has no packaged `Out` for SGP05, so its conclusion is written out here.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle Manifold Filter GC.MetricGeometry
+open Set Function Metric Bundle Manifold Filter DifferentialGeometry.MetricGeometry
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Analysis
@@ -29,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **SGP04, SGP05 and SGP06 on one threshold triple.** -/
 theorem loopSgp456_FXC2 {Δ β₂ eg Γ sg eg₆ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg6 : 0 < eg₆)

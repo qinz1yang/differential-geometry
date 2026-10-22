@@ -8,7 +8,7 @@ set_option autoImplicit false
 open Set Metric MeasureTheory
 open scoped ENNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
@@ -77,4 +77,4 @@ theorem exists_finite_scale_cover_with_multiplicity [CompactSpace X]
     rw [Set.ncard_eq_toFinset_card T hT]
     exact hh
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

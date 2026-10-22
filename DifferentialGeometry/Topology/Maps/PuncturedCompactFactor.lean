@@ -16,10 +16,6 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- A continuous factor through a locally injective map with compact Hausdorff
-source extends across the center of a punctured complex disk when its composition
-has a continuous limit there. The extension stays in one embedded source sheet
-and agrees with the given factor on the smaller punctured disk. -/
 theorem exists_local_extension_of_punctured_compact_locallyInjective_factor
     {Y Z : Type*} [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
     [TopologicalSpace Z] [T2Space Z]

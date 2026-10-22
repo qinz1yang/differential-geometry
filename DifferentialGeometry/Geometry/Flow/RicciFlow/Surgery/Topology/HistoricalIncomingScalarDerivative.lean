@@ -13,7 +13,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -274,7 +274,6 @@ theorem scalar_eventually_eq_backwardSurvivorIncomingDomain_of_incoming_slab
     CheegerGromovCompactness.metricScalarAt_restrictOpen]
   rfl
 
-
 section
 
 variable {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -327,9 +326,7 @@ theorem abs_derivWithin_scalar_incoming_slab_le_of_parabolic_backwardSurvivorInc
     hQ hmetric hcarrier hv x hbound
   rwa [heq.derivWithin_eq_of_nhds, heq.eq_of_nhds] at hb
 
-
 end
-
 
 theorem scalar_eventually_eq_backwardSurvivorIncomingDomain_of_closed_slab_endpoint
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -350,8 +347,6 @@ theorem scalar_eventually_eq_backwardSurvivorIncomingDomain_of_closed_slab_endpo
     A.endpointTerminalLimitMetric_extendedMetric_of_le ht.2,
     CheegerGromovCompactness.metricScalarAt_restrictOpen]
   rfl
-
-
 
 theorem abs_derivWithin_scalar_closed_slab_endpoint_le_of_parabolic_backwardSurvivorIncomingDomain
     {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -385,8 +380,6 @@ theorem abs_derivWithin_scalar_closed_slab_endpoint_le_of_parabolic_backwardSurv
   rw [hclock] at hb
   rwa [heq.derivWithin_eq_of_mem (mem_Iic.mpr le_rfl),
     heq.eq_of_nhdsWithin (mem_Iic.mpr le_rfl)] at hb
-
-
 
 theorem scalar_gradient_bound_closed_slab_endpoint_of_backwardSurvivorIncomingMetric
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -427,5 +420,4 @@ theorem scalar_gradient_bound_closed_slab_endpoint_of_backwardSurvivorIncomingMe
   rw [hmetric] at hb
   exact scalar_gradient_bound_of_localPull_scaleMetric (A.flow.base.metric s) f hf zero_lt_one x hb
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

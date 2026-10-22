@@ -6,26 +6,6 @@ import DifferentialGeometry.Topology.Manifold.Diffeomorph.InverseFamily
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-/-!
-# Chapter-14 assembly, D2S1 input (b1): `Diff⁺(S¹)` is connected
-
-Frozen statement: `build-logs/scratch/ASM-D2S1/D2S1Inputs.lean` (`exists_circleIsotopy_of_preservesOrientation`).
-An orientation-preserving diffeomorphism `f` of the circle is joined to the identity by a jointly
-smooth isotopy (with jointly smooth inverses), constant `= f` for `t < 1/3` and `= id` for `t > 2/3`.
-
-Route. Conjugate by `AddCircle.diffeomorphCircle` to `ψ : ℝ/ℤ → ℝ/ℤ` and lift (`AddCircle/DiffeomorphLift.lean`):
-`ψ ↑t = ↑(F t)` or `ψ ↑t = −↑(F t)` with `F (t + 1) = F t + 1`, `F' > 0`.
-* The negative branch contradicts orientation: `t + F t` takes an integer value at some `t₀`, so `↑t₀`
-  is a fixed point of `ψ` with `dψ = −F'(t₀) < 0`; conjugating back, `f` has a fixed point where the
-  determinant of `df` is negative, while `f` preserves the orientation of the connected circle
-  (`preservesOrientation_iff_det_mfderiv_pos_of_apply_eq`, group G1).
-* Positive branch: `Λ s = F + τ(s) (id − F)` with `τ = smoothTransition (3 s − 1)` is, for each `s`, a
-  smooth increasing bijection of `ℝ` commuting with `+1` (inverse smooth by the one-dimensional inverse
-  function theorem `Homeomorph.contDiff_symm_deriv`); it descends to the circle. Joint smoothness
-  descends through `AddCircle.contMDiffOn_of_comp_coe`; the inverses are jointly smooth by the tree's
-  `contMDiffOn_diffeomorph_family_symm` (inverse function theorem on `(s, z) ↦ (s, L s z)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,12 +14,8 @@ open Set Function Filter
 open DifferentialGeometry DifferentialGeometry.Topology Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-! ## The straight-line homotopy of lifts -/
-
-/-- The homotopy of lifts `F + τ(s) (id − F)`, `τ = smoothTransition (3 s − 1)`: `F` for `s ≤ 1/3`,
-the identity for `s ≥ 2/3`. -/
 def circleLiftHomotopy (F : ℝ → ℝ) (s t : ℝ) : ℝ :=
   F t + Real.smoothTransition (3 * s - 1) * (t - F t)
 
@@ -119,7 +95,6 @@ theorem surjective_circleLiftHomotopy {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F
     (continuous_circleLiftHomotopy hF s).continuousOn ⟨hlo, hhi⟩
   exact ⟨c, hc⟩
 
-/-- The homotopy at time `s` as a homeomorphism of `ℝ`. -/
 def circleLiftHomeomorph {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F) (hper : ∀ t, F (t + 1) = F t + 1)
     (hpos : ∀ t, 0 < deriv F t) (s : ℝ) : ℝ ≃ₜ ℝ :=
   (StrictMono.orderIsoOfSurjective (circleLiftHomotopy F s)
@@ -146,9 +121,6 @@ theorem circleLiftHomeomorph_symm_add_one {F : ℝ → ℝ} (hF : ContDiff ℝ �
   rw [Homeomorph.apply_symm_apply, circleLiftHomeomorph_apply, circleLiftHomotopy_add_one hper,
     ← circleLiftHomeomorph_apply hF hper hpos, Homeomorph.apply_symm_apply]
 
-/-! ## Descent to `ℝ/ℤ` -/
-
-/-- The map of `ℝ/ℤ` induced by a map of `ℝ` commuting with `+1`. -/
 def addCircleDescent (g : ℝ → ℝ) (hg : ∀ t, g (t + 1) = g t + 1) :
     AddCircle (1 : ℝ) → AddCircle (1 : ℝ) :=
   Periodic.lift (f := fun t : ℝ => (g t : AddCircle (1 : ℝ))) (c := (1 : ℝ)) (fun t => by
@@ -167,7 +139,6 @@ theorem contMDiff_addCircleDescent {g : ℝ → ℝ} (hg : ∀ t, g (t + 1) = g 
   change ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : ℝ => (g t : AddCircle (1 : ℝ)))
   exact AddCircle.contMDiff_coe.comp hgs.contMDiff
 
-/-- The diffeomorphism of `ℝ/ℤ` induced by the homotopy at time `s`. -/
 def circleLiftHomotopyDiffeomorph {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
     (hper : ∀ t, F (t + 1) = F t + 1) (hpos : ∀ t, 0 < deriv F t) (s : ℝ) :
     AddCircle (1 : ℝ) ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ AddCircle (1 : ℝ) where
@@ -211,7 +182,6 @@ theorem contMDiff_circleLiftHomotopyDiffeomorph {F : ℝ → ℝ} (hF : ContDiff
   rw [univ_prod_univ] at h
   exact contMDiffOn_univ.mp h
 
-/-- The isotopy on the circle: `AddCircle.diffeomorphCircle`-conjugate of the descended homotopy. -/
 def circleIsotopyFamily {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F) (hper : ∀ t, F (t + 1) = F t + 1)
     (hpos : ∀ t, 0 < deriv F t) (s : ℝ) : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle :=
   AddCircle.diffeomorphCircle.symm.trans
@@ -250,8 +220,6 @@ theorem contMDiff_circleIsotopyFamily_symm {F : ℝ → ℝ} (hF : ContDiff ℝ 
   rw [univ_prod_univ, contMDiffOn_univ] at h
   exact h
 
-/-! ## The negative branch reverses orientation -/
-
 theorem det_eq_of_apply_eq_smul {A : ℝ →L[ℝ] ℝ} {v c : ℝ} (hv : v ≠ 0) (hA : A v = c * v) :
     LinearMap.det A.toLinearMap = c := by
   have h1 : A 1 = c := by
@@ -263,8 +231,6 @@ theorem det_eq_of_apply_eq_smul {A : ℝ →L[ℝ] ℝ} {v c : ℝ} (hv : v ≠ 
     simp [h1]
   rw [hA', LinearMap.det_smul, LinearMap.det_id, Module.finrank_self, pow_one, mul_one]
 
-/-- If the lift of the conjugated circle map is orientation-reversing (`ψ ↑t = −↑(F t)` with `F`
-increasing), then `f` does not preserve any orientation of the circle. -/
 theorem not_preservesOrientation_of_neg_lift (o : ManifoldOrientation (𝓡 1) Circle 1)
     (f : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
     (hper : ∀ t, F (t + 1) = F t + 1) (hpos : ∀ t, 0 < deriv F t)
@@ -273,7 +239,6 @@ theorem not_preservesOrientation_of_neg_lift (o : ManifoldOrientation (𝓡 1) C
     ¬ f.preservesOrientation o o := by
   intro hf
   set C := AddCircle.diffeomorphCircle
-  -- a fixed point of the lift: `t₀ + F t₀ ∈ ℤ`
   obtain ⟨t₀, ht₀⟩ : ∃ t₀ : ℝ, ∃ n : ℤ, t₀ + F t₀ = n := by
     have hcont : Continuous (fun t : ℝ => t + F t) :=
       continuous_id.add (hF.continuous)
@@ -304,15 +269,12 @@ theorem not_preservesOrientation_of_neg_lift (o : ManifoldOrientation (𝓡 1) C
   have hfz₀ : f z₀ = z₀ := by
     have h := congrArg C hψfix
     simpa only [ψ, Diffeomorph.apply_symm_apply] using h
-  -- `df` at the fixed point has positive determinant
   have hdetf := (preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o z₀ hfz₀).mp hf
-  -- differentiability data
   have hmdψ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ψ (t₀ : AddCircle (1 : ℝ)) :=
     ((C.symm.contMDiff.comp (f.contMDiff.comp C.contMDiff)).mdifferentiableAt (by simp))
   have hmdC : ∀ w, MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 1) C w :=
     fun w => C.contMDiff.mdifferentiableAt (by simp)
   have hmdf : MDifferentiableAt (𝓡 1) (𝓡 1) f z₀ := f.contMDiff.mdifferentiableAt (by simp)
-  -- `dψ = −F'(t₀)` on the line
   let Dψ : ℝ →L[ℝ] ℝ := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ψ (t₀ : AddCircle (1 : ℝ))
   set v : ℝ := AddCircle.parameterTangent (t₀ : AddCircle (1 : ℝ)) with hv
   have hv0 : v ≠ 0 := AddCircle.parameterTangent_ne_zero _
@@ -343,7 +305,6 @@ theorem not_preservesOrientation_of_neg_lift (o : ManifoldOrientation (𝓡 1) C
     have h3 : D (-deriv F t₀) = -deriv F t₀ * v := by rw [hlin, hD1]
     exact h1.symm.trans (h2.trans h3)
   have hdetψ : LinearMap.det Dψ.toLinearMap = -deriv F t₀ := det_eq_of_apply_eq_smul hv0 hDψ
-  -- conjugation by `dC`
   let e : ℝ ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 1) :=
     (C.mfderivToContinuousLinearEquiv (by simp) (t₀ : AddCircle (1 : ℝ))).toLinearEquiv
   let Df : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) := mfderiv (𝓡 1) (𝓡 1) f z₀
@@ -371,11 +332,6 @@ theorem not_preservesOrientation_of_neg_lift (o : ManifoldOrientation (𝓡 1) C
   change 0 < LinearMap.det Df.toLinearMap at hdetf
   linarith
 
-/-! ## The isotopy -/
-
-/-- **D2S1 input (b1)**: `Diff⁺(S¹)` is connected: an orientation-preserving diffeomorphism of the
-circle is joined to the identity by a jointly smooth isotopy (inverses jointly smooth), equal to `f`
-for `t < ε` and to the identity for `t > 1 − ε`. -/
 theorem exists_circleIsotopy_of_preservesOrientation (o : ManifoldOrientation (𝓡 1) Circle 1)
     (f : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (hf : f.preservesOrientation o o) :
     ∃ L : ℝ → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle),
@@ -420,4 +376,4 @@ theorem exists_circleIsotopy_of_preservesOrientation (o : ManifoldOrientation (�
       rw [circleLiftHomotopy_of_ge F (by linarith)]
     rw [circleIsotopyFamily_apply, hΨ, Diffeomorph.apply_symm_apply]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

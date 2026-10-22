@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSourceBC2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRestBC2
 
-/-!
-# BCF02 pieces, part 4: the unconditional conjuncts of `bcf02_pieces_BCF02` (lane S-BCF02b, G4)
-
-Everything of the frozen `bcf02_pieces_BCF02` that holds with no input from the open rim clauses
-(`hV`, `hF`, `hsat`, external review 81):
-
-* `isCompact_remainder_BC2`: `R_c` is compact (closed in the compact carrier `W`);
-* `M₂_eq_edgePiece_union_remainder_BC2`: `M₂ = P_e ∪ R_c` on the v2 objects;
-* **`bcf02_pieces_unconditional_BC2`**: conjunct 1 (`P_e` compact, `isCompact_edgePiece_BCF`),
-  conjunct 2, conjunct 3, conjunct 4 (`R_c ⊆ X₁`, `remainder_subset_source_BC2`), the easy halves of
-  conjuncts 5 and 6 (`P_e ∩ R_c ⊆ V_e`, `∂M₂ ∖ int H_e ⊆ R_c ∩ ∂M₂`) and the last conjunct (corner
-  depth ≤ 2). Premises: the register block of `isCompact_edgePiece_BCF` and `γ ≤ 3/4` (needed by
-  the circle cover of `hX1`, as in the BCF03 row).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,12 +36,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryCompactSlimChoiceV2
 
-/-- **`R_c` is compact**: it is closed in the compact carrier. -/
 theorem isCompact_remainder_BC2 (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     IsCompact Kc.remainder :=
   (isClosed_sdiff_relInterior_BCF Kc.isClosed_M₂_BCF Kc.edgePiece).isCompact
 
-/-- **`M₂ = P_e ∪ R_c`** on the v2 objects. -/
 theorem M₂_eq_edgePiece_union_remainder_BC2 (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     Kc.M₂ = Kc.edgePiece ∪ Kc.remainder := by
   refine Subset.antisymm (fun x hx => ?_) (union_subset (fun x hx => hx.1) fun x hx => hx.1)
@@ -64,9 +47,6 @@ theorem M₂_eq_edgePiece_union_remainder_BC2 (Kc : BoundaryCompactSlimChoiceV2 
   · exact Or.inl (relInterior_subset_BIF _ _ h)
   · exact Or.inr ⟨hx, h⟩
 
-/-- **The unconditional conjuncts of `bcf02_pieces_BCF02`**: compactness of `P_e` and `R_c`,
-`M₂ = P_e ∪ R_c`, `R_c ⊆ X₁`, the easy halves `P_e ∩ R_c ⊆ V_e` and
-`∂M₂ ∖ int H_e ⊆ R_c ∩ ∂M₂`, and the corner depth. -/
 theorem bcf02_pieces_unconditional_BC2 (Z : BoundaryActualZeroDomains_BIFc C Bs)
     (Kc : BoundaryCompactSlimChoiceV2 Bs) (er : BoundaryRelativeEdgeRestrictionV2 Kc)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)

@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerTwo
 
-/-!
-# The outer corner of the spherical compact fold at `v₃ = 0`
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). The corner at `v₃ = 0` is the polar map about `0`
-`sphCornerThree = S(‖z‖) e^{iΘ₃}` with the decreasing profile `S = sphOuterRadial p₃ a b τ₃` and
-`Θ₃ = (1 - τ)(π - p₃ ψ₃) + τ ((1 - ν) · sphAngleZeroAtThree + ν · sphAngleOneAtThree)`,
-`ψ₃ = arg z`, with the outer weight `ν = coneStep (-w) w B`,
-`B = w (2ψ₃/θ₃ - 1) + (w/δ)(T₂ - T₁)` (`T₁, T₂` the profiles of `v₁, v₂`). Along the circles
-about `0` the blend `B` increases where both side functions of the walls through `0` are
-nonnegative (`exists_hasDerivAt_sphNuThree`), so `Θ₃` strictly decreases, and with the decreasing
-profile the Jacobian is positive (`det_fderiv_sphCornerThree_pos`). Near `0` the corner is the
-outer germ `compactOuterGerm p₃` (`sphCornerThree_eq_outerGerm`); where the weights saturate it
-is a bridge (`sphCornerThree_eq_bridgeZero`, `sphCornerThree_eq_bridgeOne`), and it satisfies the
-wall identities (`sphCornerThree_refl_zero`, `sphCornerThree_refl_one`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -286,4 +269,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

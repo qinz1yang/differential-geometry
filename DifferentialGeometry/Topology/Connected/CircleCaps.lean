@@ -80,7 +80,6 @@ theorem isPreconnected_sphere_inter_coordinate_gt {R : ℝ} (hR : 0 ≤ R) (a : 
     simp only [hI, image_empty, union_empty]
     exact isPreconnected_empty
 
-
 theorem isPreconnected_sphere_inter_coordinate_lt {R : ℝ} (hR : 0 ≤ R) (a : ℝ) :
     IsPreconnected (sphere (0 : V) R ∩ {x | x 0 < a}) := by
   have h := (isPreconnected_sphere_inter_coordinate_gt hR (-a)).image

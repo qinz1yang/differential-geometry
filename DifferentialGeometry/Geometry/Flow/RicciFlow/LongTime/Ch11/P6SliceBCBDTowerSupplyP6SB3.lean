@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDAlignedP6SB3
 
-/-!
-# G9″ tower 帧 consumer：先验供给由 `TimeDerivativeSupply_C11E` 付（O-CH11-SLICE-BCBD3 G3b，后缀 `_P6SB3`）
-
-`sliceBCBD_kernel_fresh_sep_noProtC_tower_P6SB3`：G9″ binder 逐字，删 `ρs / hpre1 / hpre2`，加 tower 帧数据
-`F / q / hTD / hanti / ind / c / hc / hK`；`hpre1 / hpre2` 由 `hpre_of_supply_tower_P6SB3`（HNOT G5）付。
-剩余 = PROVISIONAL[hgood、CXJD 族（无 `hprotC`）、`hdistW`、FRESH、kernel 帧、`hsepT / hsep4`、(SEP-ρ⁺)]。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD3/gen/gen3b.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,28 +7,23 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **consumer：G9″ 在 tower 帧，先验供给由 `TimeDerivativeSupply_C11E` 付（`_P6SB3`，PROVISIONAL[hgood、CXJD 族
-（无 `hprotC`）、`hdistW`、FRESH、kernel 帧、`hsepT / hsep4`、(SEP-ρ⁺)]）**：`K n = (F.tower.history (ind
-n)).rescale_P6N
-(c n)`，`ρ := q.neckRadius` 反单调，供给常数 = `Ctime′`；`ρs n s := ρ(c n·s)/√(c n)` 代入 (SEP-ρ⁺)（阈值
-`max (n+1) (ρ(c n·t n)/√(c n))⁻² = max (n+1) (c n·ρ(c n·t n)⁻²)`）。结论 = G9″ / G7 结论逐字（验收终点形）。 -/
 theorem sliceBCBD_kernel_fresh_sep_noProtC_tower_P6SB3
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime')
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     (hK : K = fun n => (F.tower.history (ind n)).rescale_P6N (c n) (hc n))
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -96,7 +82,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_tower_P6SB3
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -163,4 +149,4 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_tower_P6SB3
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -7,15 +7,13 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangle
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 universe u uE uH
 
 open scoped ENNReal Topology Manifold ContDiff
-
-
 
 section
 
@@ -119,8 +117,6 @@ theorem exists_path_of_chain {S : Set Y} (w : ℕ → Y) (hw : w 0 ∈ S) :
       · exact hv ▸ hγ'S v
 
 end
-
-
 
 def IsApproxLengthSpace (Y : Type*) [PseudoMetricSpace Y] : Prop :=
   ∀ (v w : Y) (η : ℝ), 0 < η →
@@ -239,9 +235,6 @@ theorem exists_partition_eventually_rectifiable_path_avoiding_ball
   rw [Metric.mem_ball]
   exact not_lt.2 (hγS s)
 
-
-
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -1,33 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862MinimalBad_O34
 
-/-!
-# CH12-O34 G2: the BASE clause of the `[FROZEN v4] CH12-O34` contract from `hsub86N`
-
-The base clause (balls at or below the neck scale are good) of the base+step contract `hBS` of
-`hG2c_of_baseStep_O34`, at any common constants that dominate those of Sublemma 86.3 in its
-restricted tower-history form (`[FROZEN v2] CH12-S63 hsub86N`, lane S74; inline binder,
-verbatim): larger guard constant `C` and window `Λ`, later threshold `T`, larger curvature bound
-`K`, smaller `τ₁ τ₂ κ`.  The halved Euclidean-subball premise of `hsub86N` follows from the full
-one of the contract (`B(x, r/2) ⊆ B(x, r)`, `ρ ≤ r/2 ≤ r`); `b` is not used by the base clause.
--/
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **BASE of `[FROZEN v4] CH12-O34` from `hsub86N` (`[FROZEN v2] CH12-S63`, restricted form).** -/
 theorem base_of_hsub86N_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {ε C₁' K' τ₁' τ₂' Λ' T' κ' C K τ₁ τ₂ κ Λ b T : ℝ} (hC : C₁' ≤ C) (hΛ : Λ' ≤ Λ) (hT : T' ≤ T)
     (hK' : 0 < K') (hK : K' ≤ K) (hτ₁ : 0 < τ₁) (hτ₁' : τ₁ ≤ τ₁') (hτ₂ : 0 < τ₂)
     (hτ₂' : τ₂ ≤ τ₂') (hκ : 0 < κ) (hκ' : κ ≤ κ')
@@ -99,4 +88,4 @@ theorem base_of_hsub86N_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun z hz ρ hρ hρr => hvol z (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal (by linarith)))
         ρ hρ (by linarith)))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

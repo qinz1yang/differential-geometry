@@ -1,23 +1,6 @@
 import Mathlib.Analysis.Convex.StrictConvexSpace
 import Mathlib.Topology.MetricSpace.IsometricSMul
 
-/-!
-# Translations of a metric quotient of a strictly convex plane
-
-Let `Ψ : V → M` be a surjection from a strictly convex real normed space onto a metric space
-whose fibres are exactly the orbits of an additive subgroup `Λ`, which is `1`-Lipschitz and
-realises every distance by some lift (`dist (Ψ w) (Ψ w') = dist w w''` for some `w''` over
-`Ψ w'`). This is what the developing map of a flat torus provides
-(`FlatTorusDistance.lean`). Then
-
-* every translation `w ↦ w + c` descends to an isometry `τ : M ≃ᵢ M`;
-* for a segment `γ` of length `2s` in `M` there is such a `τ` with `τ (γ 0) = γ s` and
-  `τ (γ s) = γ (2s)` (realising lifts of `γ 0, γ s, γ (2s)` are collinear by strict convexity).
-
-The second item is the `τ`-producer consumed by W4-F7c's `false_of_translation_of_lt`
-(LFR23's torus exclusion, route (ii)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +28,6 @@ private theorem dist_translate_le (hinv : ∀ w, ∀ l ∈ Λ, Ψ (w + l) = Ψ w
   rw [← apply_eq_of_apply_eq hinv hfib hw'' c, hd]
   exact (hle _ _).trans_eq (dist_add_right _ _ _)
 
-/-- **Translations descend.** -/
 theorem exists_isometryEquiv_translate (hsurj : Surjective Ψ)
     (hinv : ∀ w, ∀ l ∈ Λ, Ψ (w + l) = Ψ w) (hfib : ∀ w w', Ψ w = Ψ w' → w' - w ∈ Λ)
     (hle : ∀ w w', dist (Ψ w) (Ψ w') ≤ dist w w')
@@ -73,8 +55,6 @@ theorem exists_isometryEquiv_translate (hsurj : Surjective Ψ)
       right_inv := fun x => by simpa using hTT (-c) x }
   exact ⟨⟨e, Isometry.of_dist_eq hdist⟩, hT c⟩
 
-/-- **Shift-segment producer.** A segment of length `2s` in the quotient is shifted along itself
-by the descent of a translation. -/
 theorem exists_isometryEquiv_shift_segment_of_quotient [NormedSpace ℝ V]
     [StrictConvexSpace ℝ V]
     (hsurj : Surjective Ψ) (hinv : ∀ w, ∀ l ∈ Λ, Ψ (w + l) = Ψ w)

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bornology Bundle Filter Set Topology
 open scoped ContDiff Manifold Topology
@@ -203,4 +203,4 @@ theorem eventually_mem_lInjDomain
     linarith
   exact htauBad (n + N) hmem
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

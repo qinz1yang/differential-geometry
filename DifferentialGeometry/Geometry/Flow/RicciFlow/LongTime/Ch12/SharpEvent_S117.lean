@@ -6,24 +6,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibili
 
 set_option autoImplicit false
 
-/-!
-# CH12-S117 / G2: sharp comparison along the lift, and `hevS` at the F level
-
-* `metric_compare_sharp_S117` : the chain factor `(s/t)^η ≤ 1 + η` (`s ≤ 2t`, `η ≤ 1`) and the order-0 closeness
-  `ckErr_S45 H g_t t⁻¹ J 0 < δ` give `ckErr_S45 H g_s s⁻¹ (ψ_last ∘ φ) 0 < ε` whenever `10 η ≤ ε`, `10 δ ≤ ε ≤ 1`.
-* `hevS_S117` : the `hevS` binder of `himprove_of_regular_S107` (closed step at an event time) for the tower
-  history `(F.tower.history n).toHistory`: `weak_closed_event_S93` with `η/2`, `Λ = 100`, the cutoff data from
-  `Hp.recent_cutoff_smallness` (nominal radius `≤ 1/100`) and `eventually_recent_cutoff_accuracy_CX2`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic GC.LongTime
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -96,7 +86,6 @@ theorem metric_compare_sharp_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
   have hb0 : 0 ≤ b := by
     rw [hb]
     exact mul_nonneg (inv_nonneg.mpr hs0.le) (metric_inner_self_nonneg _ _ _)
-  -- upper: `b ≤ (1 + η) a ≤ (1 + η)(1 + δ) h ≤ (1 + e) h`
   have hbup : b ≤ (1 + 3 * ε / 10) * H.metric.inner p w w := by
     have h1 : b ≤ (1 + η) * a := hch2.trans (mul_le_mul_of_nonneg_right hν ha0)
     have h2 : (1 + η) * a ≤ (1 + η) * ((1 + δ) * H.metric.inner p w w) :=
@@ -104,7 +93,6 @@ theorem metric_compare_sharp_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
     calc b ≤ (1 + η) * ((1 + δ) * H.metric.inner p w w) := h1.trans h2
       _ = ((1 + η) * (1 + δ)) * H.metric.inner p w w := (mul_assoc _ _ _).symm
       _ ≤ (1 + 3 * ε / 10) * H.metric.inner p w w := mul_le_mul_of_nonneg_right hupper hhh
-  -- lower: `(1 - δ) h ≤ a ≤ (1 + η) b`
   have hblo : H.metric.inner p w w - b ≤ (3 * ε / 10) * H.metric.inner p w w := by
     have h1 : (1 - δ) * H.metric.inner p w w ≤ (1 + η) * b :=
       hlo.trans (hch1.trans (mul_le_mul_of_nonneg_right hν hb0))
@@ -115,8 +103,7 @@ theorem metric_compare_sharp_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
   rw [abs_le]
   constructor <;> linarith only [hbup, hblo]
 
-/-- `hevS` at the F level: closed step at an event time for the tower history `n` (cutoff records of `Hp`). -/
-theorem hevS_S117 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hevS_S117 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ T₁ : ℝ, 0 < T₁ ∧ ∀ (n : ℕ) (j0 : Fin ((F.tower.history n).eventCount + 1)) {X : Type v}
@@ -163,4 +150,4 @@ theorem hevS_S117 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.
       exact le_trans (by linarith) (le_max_left _ _))
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

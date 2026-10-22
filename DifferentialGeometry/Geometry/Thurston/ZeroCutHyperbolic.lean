@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 
-/-!
-# Zero-cut hyperbolic pieces
-
-Lane K17 (open item of K18). A torus decomposition `D` of a closed `M` with no cuts
-(`D.boundary.count = 0`) has a single piece, and the interior of that piece is `M`.
-
-* `boundary_eq_empty_of_count_eq_zero`, `mem_interior_of_count_eq_zero`: with no cuts the
-  carrier has empty boundary (`boundary_exhausted`).
-* `interiorDiffeomorphOfCountEqZero`: the assembly identifies the carrier interior with the
-  whole assembled manifold (`interior_map`), and `reconstruction` identifies that with `M`.
-* `piece_eq_top_of_count_eq_zero`, `components_count_eq_one_of_count_eq_zero`: the carrier is
-  connected, so every piece (clopen and nonempty) is everything and there is one piece.
-* Tier 1, `pieceInteriorDiffeomorphOfCountEqZero`: the piece interior, with the interior atlas
-  used by `InteriorGeometry`, is diffeomorphic to `M.Carrier`.
-* Tier 2, `carrierGeometryOfCountEqZero`: an `InteriorGeometry` of the piece pulls back to a
-  `GeometricStructure (𝓡 3) M.Carrier` of the same model, complete, and of finite volume when
-  the model is hyperbolic.
-* Tier 3, `isPrime_of_zeroCut_hyperbolic`,
-  `exists_prime_geometric_decomposition_of_zeroCut_hyperbolic`: the arguments of the
-  `.hyperbolic` constructor of `HyperbolicOrGraph` in the zero-cut case make `M` prime with a
-  prime geometric decomposition, by K18 (`isPrime_of_hyperbolicStructure`,
-  `exists_prime_geometric_decomposition_of_hyperbolic_torusDecomposition`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Topology.TorusDecomposition
+namespace DifferentialGeometry.Topology.TorusDecomposition
 
 universe u
 
@@ -152,12 +128,12 @@ theorem pieceInteriorDiffeomorphOfCountEqZero_apply (h : D.boundary.count = 0)
 
 def carrierGeometryOfCountEqZero (h : D.boundary.count = 0) (i : Fin D.components.count)
     (g : D.carrier.InteriorGeometry (D.components.piece i)) :
-    GC.Geometry.GeometricStructure (𝓡 3) M.Carrier := by
+    DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) M.Carrier := by
   letI := Manifold.interiorChartedSpace D.carrier.model ∞
     (M := D.carrier.pieceInterior (D.components.piece i))
   letI := Manifold.interiorIsManifold D.carrier.model ∞
     (M := D.carrier.pieceInterior (D.components.piece i))
-  exact GC.Geometry.GeometricStructure.pullback (I := 𝓡 3) g
+  exact DifferentialGeometry.Geometry.GeometricStructure.pullback (I := 𝓡 3) g
     (D.pieceInteriorDiffeomorphOfCountEqZero h i).symm
 
 theorem carrierGeometryOfCountEqZero_model (h : D.boundary.count = 0)
@@ -186,7 +162,7 @@ theorem carrierGeometryOfCountEqZero_finite_volume (h : D.boundary.count = 0)
   (D.carrierGeometryOfCountEqZero h i g).hyperbolic_finite_volume hg
 
 def geometryOfCountEqZero (h : D.boundary.count = 0)
-    (G : GC.Geometry.GeometricStructure (𝓡 3) M.Carrier) : D.components.Geometry := by
+    (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) M.Carrier) : D.components.Geometry := by
   intro j
   letI := Manifold.interiorChartedSpace D.carrier.model ∞
     (M := D.carrier.pieceInterior (D.components.piece j))
@@ -198,13 +174,13 @@ theorem incompressible_of_count_eq_zero (h : D.boundary.count = 0) :
     D.reconstructionAtlas.Incompressible D.reconstruction :=
   fun i => (Fin.cast h i).elim0
 
-end GC.Topology.TorusDecomposition
+end DifferentialGeometry.Topology.TorusDecomposition
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-open GC.Topology
+open DifferentialGeometry.Topology
 
 theorem isPrime_of_zeroCut_hyperbolic (M : ConnectedClosedOrientedManifold.{u} 3)
     (D : TorusDecomposition M) (h : D.boundary.count = 0) (i : Fin D.components.count)
@@ -244,4 +220,4 @@ theorem geometrizes_of_zeroCut_hyperbolic (M : ConnectedClosedOrientedManifold.{
   obtain ⟨P, hP⟩ := exists_prime_geometric_decomposition_of_zeroCut_hyperbolic M D h i g hg
   exact ⟨{ primeData := P, geometricFactors := fun j => Classical.choice (hP j) }⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

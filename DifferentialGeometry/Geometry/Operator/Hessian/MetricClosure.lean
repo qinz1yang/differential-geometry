@@ -19,8 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-/-- Smooth metrics that agree on an open set give the same Hessian at each
-point of its closure. -/
 theorem hessFun_eq_of_metric_eqOn_open_closure
     (g h : SmoothRiemannianMetric I M) (O : TopologicalSpace.Opens M)
     (heq : ∀ y ∈ O, ∀ v w : TangentSpace I y, h.inner y v w = g.inner y v w)

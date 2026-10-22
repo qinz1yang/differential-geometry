@@ -11,11 +11,11 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -350,7 +350,6 @@ theorem exists_uniform_spatial_neck_or_cap_core_of_not_isCompact
     (fun t ht hx => hqcanonical x.val t ⟨ht.1.le, ht.2⟩ hx.le)
     hqx hnoncompact nk z level hlevel hxmap
 
-
 theorem exists_uniform_spatial_neck_or_cap_core_on_component
     {δ : ℝ} (hδ : 0 < δ) (hδsmall : δ ≤ 1 / 8646) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
@@ -414,7 +413,6 @@ theorem exists_uniform_spatial_neck_or_cap_core_on_component
     · intro w hw
       simpa only [DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen] using hscalar w.val hw
 
-
 theorem exists_uniform_spatial_neck_or_cap_core_on_noncompact_component
     {δ : ℝ} (hδ : 0 < δ) (hδsmall : δ ≤ 1 / 8646) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
@@ -472,4 +470,4 @@ theorem exists_uniform_spatial_neck_or_cap_core_on_noncompact_component
     · intro w hw
       simpa only [DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen] using hscalar w.val hw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

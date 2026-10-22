@@ -109,7 +109,6 @@ theorem memWkp_add_two_of_bilinFormOfCoeff_eq_integral
       exact (MemWkp_congr_ae (d := d)
         (by norm_num : (1 : ℝ≥0∞) ≤ 2) hV_open hmono).mp hdu_high
 
-
 theorem IsSolution.memWkp
     (k : ℕ) {Omega V : Set E} (hOmega : IsOpen Omega)
     (hV : IsOpen V) (hcompact : IsCompact (closure V)) (hsub : closure V ⊆ Omega)

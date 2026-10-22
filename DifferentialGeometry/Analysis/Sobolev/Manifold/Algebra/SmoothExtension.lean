@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

@@ -3,26 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12OfSuppliesC
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-REPROVE-C (G3 consumer)：chain 级 S9 喂进 A12 的数据级总装
-
-`exists_surgery_with_decaying_accuracy_of_chain_C11RC`：把 SKEL
-`exists_surgery_with_decaying_accuracy_of_data_C11S` 里的 `hrcs : RecentCutoffSupply_C11S records`
-换成 chain 级的性质型 binder（`Hs / ps / recs / r` 与 `hpref … hbridge`），其余 S1–S8 binder 原样。
-结论逐字是 A12 `exists_surgery_with_decaying_accuracy` 的陈述。
--/
-
 noncomputable section
 
-open Set DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **consumer**：S1–S8 数据级 binder + S9 的 chain 级 binder ⇒ A12 的结论。 -/
 theorem exists_surgery_with_decaying_accuracy_of_chain_C11RC {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords_C11S F q) (eps C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ)
     (hδ : AccuracyDecaySupply_C11S q.delta)
     (hrad : RadiusAntitoneSupply_C11S q) (hwin : CanonicalWindowsSupply_C11S records)
@@ -50,7 +40,7 @@ theorem exists_surgery_with_decaying_accuracy_of_chain_C11RC {P : OrientedThreeS
       ∃ j : Fin (Hs (n + 1)).eventCount,
         ((F.tower.history n).toHistory.event i).SamePresentation ((Hs (n + 1)).event j) ∧
         HEq (records n i).nominalRadius (recs (n + 1) j).nominalRadius) :
-    ∃ (δ : ℝ → ℝ) (F : GC.Interface.RawSurgery P g),
+    ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ :=
@@ -59,9 +49,8 @@ theorem exists_surgery_with_decaying_accuracy_of_chain_C11RC {P : OrientedThreeS
     (recentCutoffSupply_of_chain_C11RC records Hs ps recs r hr_pos hr_succ hhor hpref hpres
       hrecent hbefore hafter hq hbridge)
 
-/-- **consumer（参数级路线）**：S9 由 common-profile 型比较式给出时同样得到 A12 的结论。 -/
 theorem exists_surgery_with_decaying_accuracy_of_accuracy_C11RC {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords_C11S F q) (eps C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ)
     (hδ : AccuracyDecaySupply_C11S q.delta)
     (hrad : RadiusAntitoneSupply_C11S q) (hwin : CanonicalWindowsSupply_C11S records)
@@ -72,11 +61,11 @@ theorem exists_surgery_with_decaying_accuracy_of_accuracy_C11RC {P : OrientedThr
     (hLB : LargerBallScalarLargeSupply_C11S F q.delta α)
     (haccuracy : ∀ u : ℝ, 0 ≤ u →
       q.delta u ^ 2 * q.neckRadius u < q.neckRadius (2 * u) / (u + 1)) :
-    ∃ (δ : ℝ → ℝ) (F : GC.Interface.RawSurgery P g),
+    ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ :=
   exists_surgery_with_decaying_accuracy_of_data_C11S F q records eps C1 C2 κ α hδ hrad hwin
     hconst hcan hnc hacc hLB (recentCutoffSupply_of_accuracy_C11RC records hrad haccuracy)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

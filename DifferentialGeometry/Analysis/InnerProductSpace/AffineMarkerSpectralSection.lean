@@ -1,11 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
 
-/-! GAF03 (master207B, B:5871): affine marker locality of the weighted spectral section.
-
-If every centre whose weight is nonzero somewhere on `U` has `K`-coordinate `c` and its plane lies
-in `Kᗮ`, then the spectral displacement `Q z (z - μ z)` has `K`-coordinate `K z - c` on `U`.
-This is the affine (`c ≠ 0`) version of the CFS24 locality kernel. -/
-
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
@@ -25,7 +19,6 @@ theorem affine_marker_weighted_normal_spectral_section
         (∑ i ∈ S, w i z • (L i)ᗮ.starProjection).toLinearMap μ).starProjection
     ∀ z ∈ U, K.starProjection (Q z (z - ∑ i ∈ S, w i z • y i)) = K.starProjection z - c := by
   intro Q z hz
-  -- some centre is active at `z`, so `c ∈ K`
   have hactive : ∃ i ∈ S, w i z ≠ 0 := by
     by_contra hnone
     have hsum : ∑ i ∈ S, w i z = 0 :=
@@ -83,8 +76,6 @@ theorem affine_marker_of_spectral_section_eq_zero
   rw [hzero, map_zero] at h
   exact (sub_eq_zero.mp h.symm)
 
-/-- Affine (`c`-) form of `starProjection_weighted_normal_section` (S192): fixed weights, displacement
-averaged after the spectral projector, arbitrary spectral window `s ∋ 1`. -/
 theorem starProjection_weighted_normal_section_affine
     {𝕜 H A : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [FiniteDimensional 𝕜 H]
     (V : Submodule 𝕜 H) (c : H) (S : Finset A)
@@ -138,8 +129,6 @@ end Submodule
 
 namespace ContinuousLinearMap
 
-/-- GAF05/ZSP01 stage step: a blended adjustment `x + ψ (y - x)` keeps the coordinate `c`
-when the projected point has it and either the cutoff is one or the input already has it. -/
 theorem blend_apply_eq_of_projection_eq
     {H V : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup V] [NormedSpace ℝ V]
     (J : H →L[ℝ] V) {x y : H} {ψ : ℝ} {c : V} (hy : J y = c) (hψ : ψ = 1 ∨ J x = c) :

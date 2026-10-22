@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCondKRouteFullP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeFinalP6M
 
-/-!
-# FSUP W2-A：final 截断帧 `E` ↔ `K` 的 traced region / 球标量 / trace 标量搬运（`_FS`）
-
-`P6DrvJ10AdaptDJ`（eventPrefix 帧）的 final 孪生。
-`E := ((K.prefixAt last).extendAt … finalSlab …).toHistory`（时刻 `T ∈ (time last, horizon)`），
-`E` 与 `K` 在 `≤ T` 的 stage / event / metric 定义等，trace 直接重组：
-* `ballScalar_final_FS` / `traceScalar_final_FS`：K → E（球上标量界 / backward-trace 标量界）；
-* `isTracedRegion_KtoE_final_FS`：K → E traced region（`isTracedRegion_final_P6M` 的反向）；
-* `depthExtendable_KtoE_final_FS`：K → E `DepthExtendable`；
-* `hsurvive_K_of_final_FS` / `hextend_K_of_final_FS`：E 帧 driver 槽 ⇒ K 帧槽（同一 `Cst`）。
-PROVED，无新前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +11,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -32,8 +19,6 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- **K → E 球上标量界（final，`_FS`）**：K 在实时刻 `τ'`、中心 `p'` 的球上 `scalar ≤ B` ⇒ E 在同一
-实时刻 `τ`、`HEq` 中心的同半径球上 `scalar ≤ B`。 -/
 theorem ballScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
@@ -56,8 +41,6 @@ theorem ballScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) 
   rw [ObservedHistory.scalar_eq_final_P6JAH K hfin hT hTs τ τ' hττ z z' hzz]
   exact h z' hz'
 
-/-- **K → E trace 标量界（final，`_FS`）**：K 层"球内每点、每条 `[w', τ']` backward trace 在 `w'` 处
-`scalar ≤ B`（`w' = τ' − δ`）" ⇒ E 层同形（同实时刻、`HEq` 中心）。 -/
 theorem traceScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
@@ -99,7 +82,6 @@ theorem traceScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon)
   refine le_of_eq_of_le ?_ hres
   exact congrArg (fun g => metricScalarAt g _) (K.stageMetric_final_P6M hfin hT hTs _ _)
 
-/-- stage 指标推广：`m' = m` 时 `‖Rm‖² ≤ C²` 在两种指标写法间搬运（`_FS`）。 -/
 private theorem rm_sq_bound_of_stage_eq_final_FS {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (B : BackwardPointTrace H first last hle x) {m m' : Fin (H.eventCount + 1)} (hm : m' = m)
@@ -111,7 +93,6 @@ private theorem rm_sq_bound_of_stage_eq_final_FS {H : ObservedHistory.{u}}
   subst hm
   exact h
 
-/-- traced region 的 stage 指标推广形（`P6SliceHistoryBridgeFinalP6M` 私有 helper 的逐字副本，`_FS`）。 -/
 private theorem isTracedRegion_of_stage_index_final_FS (H : ObservedHistory.{u})
     (τ : Icc (0 : ℝ) H.horizon) (last : Fin (H.eventCount + 1)) (hlast : H.activeStage τ = last)
     (p : (H.stage last).Carrier) (p' : (H.stageAt τ).Carrier) (hp : HEq p p')
@@ -140,9 +121,6 @@ private theorem isTracedRegion_of_stage_index_final_FS (H : ObservedHistory.{u})
   obtain ⟨B, hobs, hseam⟩ := htrace x hx
   exact ⟨B.restrictFirst hfirst (H.activeStage_mono hat), hobs, fun i hi hil => hseam i hi hil⟩
 
-/-- **K → E traced region（final，`_FS`，PROVED）**：`isTracedRegion_final_P6M` 的反向。K 的 traced
-region（时刻 `τ'`、中心 `p'`）⇒ final 截断 history `E` 的 traced region（同一实时刻 `τ ≤ T`、`HEq` 中心，
-半径 / 深度 / 曲率界不变）。trace 直接重组。 -/
 theorem isTracedRegion_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {ρ δ C : ℝ} :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
@@ -194,7 +172,6 @@ theorem isTracedRegion_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K.
   · intro i hi hil
     exact hA2 i (hAa.symm.le.trans hi) hil
 
-/-- traced region K → E（`E` 抽象 + 等式形，供序列层逐 n 调用）。 -/
 theorem isTracedRegion'_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
@@ -216,7 +193,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-/-- **K → E `DepthExtendable`（final，`_FS`）**：`depthExtendable_final_P6M` 的反向（同子列、同深度）。 -/
 theorem depthExtendable_KtoE_final_FS
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
@@ -233,8 +209,6 @@ theorem depthExtendable_KtoE_final_FS
     (htK (ψ i)) (Hs (ψ i)) (hHs (ψ i)) (ts (ψ i)) (σ (ψ i)) (hσ (ψ i)) (ys (ψ i)) (y (ψ i))
     (hys (ψ i)) hi
 
-/-- **`hsurvive` 槽 E → K（final，`_FS`，PROVED）**：E 帧 driver 槽（`Hs ts ys`）⇒ K 帧槽
-（DrvResE_DW `hsurvive` 文本逐字，`Kh n = (K n).toHistory`），同一 `Cst`。 -/
 theorem hsurvive_K_of_final_FS
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
@@ -264,9 +238,6 @@ theorem hsurvive_K_of_final_FS
     (hn ((K n).ballScalar_final_FS ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
       (σ n) (hσ n) (ys n) (y n) (hys n) _ _ hball))
 
-/-- **`hextend` 槽 E → K（final，`_FS`，PROVED）**：E 帧 driver 槽 ⇒ K 帧槽（DrvResE_DW `hextend`
-文本逐字），同一 `Cst`。前提 `DepthExtendable` 经 `depthExtendable_KtoE_final_FS`（K → E），anchor 经
-`traceScalar_final_FS`（K → E），结论经 `depthExtendable_final_P6M`（E → K）。 -/
 theorem hextend_K_of_final_FS
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
@@ -323,4 +294,4 @@ theorem hextend_K_of_final_FS
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

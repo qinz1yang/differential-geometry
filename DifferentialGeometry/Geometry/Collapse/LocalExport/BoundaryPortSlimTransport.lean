@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClause
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphApprox
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRowsSupply
 
-/-!
-# SGP04 on a boundary supply in the interior tag space (lane B-PORT-SLIMb)
-
-The ONE passage from the generic boundary family (`CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero`,
-`cgpProjMap_BPS … cgpQ3Tags_BPS`) to BAUG-A's interior tags `S.IntTag_BAUGA` and the stage projection
-`blockRestrict (S.stageTagsV2_BAUGD 2) ∘ S.interiorMapOn_BAUGA` of the frozen port target (the two tag
-types are definitionally equal, `intTag_eq_cgpTag_BAUGP`; the stage tags agree with `Q₃`):
-
-* `blockRestrict_congr_BPS`, `stageTagsV2_two_eq_cgpQ3Tags_BPS`, **`cgpProjMap_Q3_eq_BPS`**
-  (`π₃𝓔⁰ = π_{Q₃^∂} ∘ F_int` on `W°`);
-* `slimModelOf_BPS S a sgn c zsgn zc : ℝ → H_int` (SGP04's full model `sgpFullGraph_BAUGP` of the slim
-  reference `a`), its blocks (`slimModelOf_circle_BPS`, `…_edge_…`, `…_slim_…`, `…_zero_…`, `…_own_…`),
-  `slimModelOf_blockRestrict_BPS` ((Q)), `contDiff_slimModelOf_BPS`, `slimModelOf_bounds_BPS` ((M));
-* **`slim_row_supply_BPS`**: SGP04 (SG) on every boundary supply in the frozen form (thresholds `θ, Lc, η₀`
-  first; value and derivative of `ρ(i)⁻¹π_{Q₃^∂}F_int` against `slimModelOf_BPS` on the threshold-`8` core).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,7 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- `π_s` does not depend on the decidable-equality instance, and only on the set `s`. -/
 theorem blockRestrict_congr_BPS {κ : Type*} (i₁ i₂ : DecidableEq κ) {s₁ s₂ : Finset κ}
     (hs : s₁ = s₂) (x : BlockSpace (fun _ : κ => ℝ²)) :
     (letI := i₁; blockRestrict s₁ x) = (letI := i₂; blockRestrict s₂ x) := by
@@ -61,7 +43,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- The stage-`2` tags of the slot are the tags of `Q₃`. -/
 theorem stageTagsV2_two_eq_cgpQ3Tags_BPS :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -74,8 +55,6 @@ theorem stageTagsV2_two_eq_cgpQ3Tags_BPS :
   simp only [cgpQ3Tags_BPS, Finset.mem_filter, Finset.mem_univ, true_and]
   rcases t with j | j | j | k | bb <;> rfl
 
-/-- **`π₃𝓔⁰ = π_{Q₃^∂} ∘ F_int` on `W°`** (the ported global map of the stored family is BAUG-A's
-interior formula; the `Q₃` tags are the stage-`2` tags). -/
 theorem cgpProjMap_Q3_eq_BPS (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -90,7 +69,6 @@ theorem cgpProjMap_Q3_eq_BPS (x : W.pieceInterior ⊤) :
   rw [← S.interiorMapOn_eq_cgpGlobalMap_BAUGP]
   exact blockRestrict_congr_BPS _ _ (S.stageTagsV2_two_eq_cgpQ3Tags_BPS) _
 
-/-- SGP04's full model of the slim reference `a`, as a map into the interior block space. -/
 def slimModelOf_BPS (a : S.SlimIdx_BAUGD) (sgn c zsgn zc : W.pieceInterior ⊤ → ℝ) :
     ℝ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
@@ -127,13 +105,11 @@ theorem slimModelOf_zero_BPS (k : S.ZeroIdx_BAUGC) (u : ℝ) :
        sgpZeroModelBlock_BAUGP S.family.toLocalPacketsOnB S.family.zero a zsgn zc k u) :=
   rfl
 
-/-- The own block of the model is `(η, 1)`. -/
 theorem slimModelOf_own_BPS (u : ℝ) :
     S.slimModelOf_BPS a sgn c zsgn zc u (.inr (.inl a)) = WithLp.toLp 2 (planeAxis u, 1) := by
   rw [slimModelOf_slim_BPS]
   simp [sgpSlimModelBlock_BAUGP]
 
-/-- **(Q)** The model is `Q₃^∂`-valued. -/
 theorem slimModelOf_blockRestrict_BPS (u : ℝ) :
     blockRestrict (S.stageTagsV2_BAUGD 2) (S.slimModelOf_BPS a sgn c zsgn zc u) =
       S.slimModelOf_BPS a sgn c zsgn zc u := by
@@ -148,7 +124,6 @@ theorem slimModelOf_blockRestrict_BPS (u : ℝ) :
     · exact (ht (BoundarySupplyCore.mem_stageTagsV2_two_BAUGD.mpr rfl)).elim
     · rfl
 
-/-- The model is smooth. -/
 theorem contDiff_slimModelOf_BPS : ContDiff ℝ ∞ (S.slimModelOf_BPS a sgn c zsgn zc) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -157,8 +132,6 @@ theorem contDiff_slimModelOf_BPS : ContDiff ℝ ∞ (S.slimModelOf_BPS a sgn c z
   letI := S.family.instMetricC
   contDiff_sgpFullGraph_BAUGP S.family.toLocalPacketsOnB S.family.zero a sgn c zsgn zc
 
-/-- **(M)** SGP04's global `C²` modulus for the model of a slim centre of a supply (signs of size at
-most one; SGP01's zero clauses: at most one meeting zero support, zero scale ratio `≥ T/20 ≥ 1`). -/
 theorem slimModelOf_bounds_BPS (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1) (u : ℝ) :
@@ -189,11 +162,6 @@ private theorem slimModelOf_eq_BPS :
 
 end BoundarySupply
 
-/-- **SGP04 (SG) on every boundary supply, in the frozen form** (consumer of `sgp04_row_BAUGP`): for
-`Δ ≥ 1`, `β₂ ∈ (0, 1)` and `0 < e < 1/100` there are `θ ∈ (0, 1)` and thresholds `Lc, η₀` such that on
-every supply with SGP03's hypotheses at `θ` and every slim centre `i` there are signs and translations
-with `|sgn|, |zsgn| ≤ 1` and the value / derivative comparison of `ρ(i)⁻¹π_{Q₃^∂}F_int` with
-`slimModelOf_BPS` on the threshold-`8` core of `i`. -/
 theorem slim_row_supply_BPS {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ θs : ℝ, 0 < θs ∧ θs < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

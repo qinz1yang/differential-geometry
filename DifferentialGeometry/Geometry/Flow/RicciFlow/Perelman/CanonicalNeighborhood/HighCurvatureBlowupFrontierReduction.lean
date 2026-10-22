@@ -7,12 +7,12 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions (SphereAntipodalQuotient)
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SphereAntipodalQuotient)
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -60,7 +60,7 @@ theorem metricScalar_base_eq_one_of_canonical_metricConvergence
       (X.obj (phi k)).basepoint = 1) :
     metricScalarAt (I := I3) L.metric L.basepoint = 1 := by
   have hlim :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
       (I := I3) (Phi := F) hconv L.basepoint
   have hev : (fun k => metricScalarAt (I := I3) (X.obj (phi k)).metric
       (F.map k L.basepoint)) = fun _ : ℕ => (1 : ℝ) := by
@@ -148,4 +148,4 @@ theorem maximalPointSlabCompactness_of_withoutBaseNormalization {T : ℝ} (hT : 
     pointedFlowScalarAtBase_of_metricConvergence_at_zero hT S hS x t htmem0 htpos hpos L phi F0 hF0,
     hconvT, hcmp, hcap, ori, hor⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

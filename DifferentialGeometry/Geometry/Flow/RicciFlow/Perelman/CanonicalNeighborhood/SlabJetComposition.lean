@@ -5,7 +5,7 @@ noncomputable section
 open Set
 open scoped ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {P E F G : Type*} [TopologicalSpace P]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -47,4 +47,4 @@ theorem continuousOn_spatial_jet_comp
     ((hf q.1).contDiffAt (hU.mem_nhds (hKU q hq)))
     (by exact_mod_cast le_top : (a : WithTop ℕ∞) ≤ ∞)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

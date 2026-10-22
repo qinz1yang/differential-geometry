@@ -3,10 +3,10 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Topology.Manifold GC.Endpoint
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def closedSolidTorusBoundaryTori : BoundaryTori closedSolidTorusCarrier 1 where
   collar _ := closedSolidTorusCarrierCollar
@@ -37,4 +37,4 @@ theorem closedSolidTorusBoundaryTori_exhausted :
   closedSolidTorusCarrier_boundary.trans
     (range_closedSolidTorusBoundary.symm.trans closedSolidTorusBoundaryTori_image.symm)
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

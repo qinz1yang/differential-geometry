@@ -1,29 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedSecondLevel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers3_P6L
 
-/-!
-# L6-B：`BoundedCurvatureAtDistanceTracedSecondLevel:67` 的局部化（`_P6L`）
-
-局部化合同 §2 (W)(G) + rev1a C2.2：原
-`RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain`
-（`ST/BoundedCurvatureAtDistanceTracedSecondLevel.lean:67`）只把 `hgradient`、`hW` 整体传给 CB:320
-（链 `p k = (pt k).val`）。这里 `hgradient`、`hW` 限于 `U`，新增链点 / 终点成员前提
-`hchainU : ∀ k < N, B_T((pt k).val, 4·r₀) ⊆ U`、`hendU : (pt N).val ∈ U`，转给 CB:320_P6L。
-证明体照抄。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -36,8 +24,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain`
-（TSL:67）。改动：`hgradient`、`hW` 限于 `U`；加 `hchainU`、`hendU`（rev1a C2.2）。结论逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_P6L
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -125,20 +111,10 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
     have := (abs_lt.mp hyX).2
     nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：原 TSL:67（全局 `hgradient`、`hW`）由 `_P6L` 版（`U = univ`）推出。 -/
-example :
-    type_of% @RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain.{0}
-    := by
-  intro H T A x hQ Kc lam θ D Ctime Cgrad Phi hPhi hlam hθ htrace q hqQ hgradient eps C1 C2 hW
-    K L hK hL N pt hpt0 hptR hptd hyX hT hD
-  exact H.exists_trace_first_on_witness_ball_of_scaled_ray_chain_P6L A x hQ hPhi hlam hθ htrace
-    hqQ univ (fun y _ => hgradient y) (fun y _ => hW y) hK hL pt hpt0 hptR hptd hyX
-    (fun _ _ => subset_univ _) (mem_univ _) hT hD
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

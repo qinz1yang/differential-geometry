@@ -3,33 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExpor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsV32OBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
 
-/-!
-# BCF03 G7, the whole row on `(Bs, WF v2b, Z, Kc, er)` (lane S-BCF03c, G30)
-
-`BoundaryGaf02ChainE.bcf03_face_partition_of_rows_BCF`: both conjuncts of the frozen
-`bcf03_face_partition_BCF03` (`TargetsBoundary-v3.2`, section ChainE2):
-
-* conjunct 1 (the embedded face partition of every component of `∂M₂`) is
-  `bcf03_face_partition_part1_BCF` (G28);
-* conjunct 2 (the cusp dichotomy) is `cuspFace_V2b_OBD` (O-BD1) with `hPe := isClosed_edgePiece_BCF
-  …` (G20, the eighteen register premises) and `hdisk := hdisk_of_partition_BCF` (G27/G28, the
-  FC40 torus count on the partition of the torus component).
-
-Inputs (all of existing shapes, each with its source; nothing is a conclusion of this theorem):
-* the frozen premises of the row: E4's block `hrd … hθ` and the eighteen BCF2K register premises;
-* F1's call numerics (D77-12) `h3βc : 3βc ≤ β₂`, `hγ : 0 ≤ γ`, `hγ34 : γ ≤ 3/4`,
-  `hC : 100(bder + 1)(1 + bcut + cw₀/Σ₀)ΛΔ < 10⁻⁶` (`β₂ < 10⁻⁶` is the register premise `hβ2`,
-  hence `< 1`; `c₂ < 10⁻⁵` is `C.validity.c_two_lt_E4`);
-* `hG6`: BCF02's five remaining conjuncts (G6, the output of `bcf02_pieces_BCF02`);
-* `hG6c : CircleBaseCornersV32 Kc`: the V32 corner record of the circle base (G6c, the output of
-  `circle_corners_BCF02`; the label completeness of review 77 R9 is a clause of the record, not
-  proved here).
-
-Consumers: `bcf03_counts_of_rows_BCF` (the counts G7' on the partitions produced by the row) and
-`boundaryGeometricExports74V32_of_rows_BCF` (the exports of ANY v2b decomposition, with `hG7` and
-`hdisk` discharged by the row).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -67,7 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF03 G7, the whole row** (see the module docstring for the inputs). -/
 theorem bcf03_face_partition_of_rows_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
 import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
 
-/-!
-# The fixed-background hypothesis of the surface lemma from the scalar curvature rate
-
-Chapter 7, surface lemma U1, route (a), step a5.3 L (lane U1C; design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`).
-
-For a Ricci flow `g(t)` on `[0, Tm)` put `ĝ(t) = g(t) / (2 (Tm - t))` and
-`s = -½ log ((Tm - t) / Tm)`, so `t = Tm - Tm e^{-2 s}`. In two dimensions
-`∂ₛ ĝ = V := 2 ĝ - 2 Ric(g(t))`, and `|∇^q_ĝ V|_ĝ` is `√2 |R̂ - 2|` for `q = 0` and at most
-`2^{(q + 6) / 2} ((2 (Tm - t))^{q + 2} |∇^q Rm|²)^{1/2}` for `q ≥ 1` (`∇ĝ = 0`, the
-Levi-Civita connection is scale invariant, `ricTower_normSq_le`).
-
-* `surfaceFlow_ha5_of_scalar_derivative_decay`: a rate `|R̂ - 2| ≤ C (Tm - t)^δ` and the derivative
-  decay D give exponential decay of every `|∇^q V|`, so `exists_metric_limit_of_exp_decay_velocity`
-  (lane U1V's L1, background `g(0)`) yields the uniform lower bound and the all-order bounds of
-  `ĝ(t)` against `g(0)` on a terminal interval: the hypothesis `ha5` of
-  `exists_isometryInvariant_roundMetric_of_a5`, for a general surface model.
-* `surfaceFlow_ha5_of_scalar_rate`: the same from the rate alone, through
-  `surfaceFlow_scalar_derivative_decay`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,12 +10,12 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Tensor
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -391,4 +370,4 @@ theorem surfaceFlow_ha5_of_scalar_rate [ConnectedSpace M] (hdim : Module.finrank
   exact surfaceFlow_ha5_of_scalar_derivative_decay hdim hTm S hS hrate ht₀
     (surfaceFlow_scalar_derivative_decay hdim hTm S hS hscal hrate ht₀)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -368,7 +368,6 @@ theorem sumComponentInl_mfderiv (x : X.Carrier)
   rw [mfderiv_sumInl (p := (Sum.inl (F p) : X.Carrier ⊕ Y.Carrier))] at hcomp1
   exact hcomp1.symm
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency false in
 theorem sumComponentInl_preservesOrientation (x : X.Carrier) :

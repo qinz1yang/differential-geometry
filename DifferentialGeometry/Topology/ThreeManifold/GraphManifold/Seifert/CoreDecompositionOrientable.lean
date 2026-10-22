@@ -3,32 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleS
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# The incidence lemma for orientable bases
-
-Lane MD3. Let `D` be Morse data on an orientable base `B` and `K` the slab component of a saddle.
-If both levels of `K` were connected, lane MD2's classification
-`oneSaddleSlab_connectedLower_cases` would make `K` diffeomorphic, level-preservingly, either to
-the slab of `negPantsHeight` (whose upper level is the two hole circles:
-`not_isPreconnected_upper_of_negPants`) or to the Möbius slab of `mobiusHeight`; in the second
-case the inverse diffeomorphism, read in `B` through `opensVal`, is a local diffeomorphism from
-`MobiusBand` at every point of the critical level, which no oriented surface admits
-(`false_of_mobius_slab`, via `SurfaceOrientation.not_mobius_localDiffeomorph`). Hence
-`h11_of_orientable`, and `exists_planarDecomposition_core_of_shrink_orientable` is
-`exists_planarDecomposition_core_of_shrink` without its incidence hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function TopologicalSpace Topology Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
 
 variable {B : CompactSurface.{u}}
 
@@ -144,7 +129,7 @@ theorem false_of_mobius_slab
     change q y' = g (PD.symm y')
     rw [hPDsymm y' hy']
     simp only [q, dite_eq_left (interior_subset hy')]
-  let o' : DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SurfaceOrientation
+  let o' : DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SurfaceOrientation
       (SurfaceModel.model B.kind) B.Carrier := ⟨o.orientation, o.locally_constant⟩
   exact SurfaceOrientation.not_mobius_localDiffeomorph o' q hq
 
@@ -246,10 +231,10 @@ theorem exists_planarDecomposition_core_of_shrink_orientable
         ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) →
           ∃ (x₀ : B.Carrier) (hx₀ : D'.f x₀ = D'.level 0)
             (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-              (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+              (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
                 Classical.choose (D'.exists_levelBicollar 0 hx₀) (σ t, s) :=
   exists_planarDecomposition_core_of_shrink D (h11_of_orientable D o)
 
 end Orientable
 
-end GC.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition

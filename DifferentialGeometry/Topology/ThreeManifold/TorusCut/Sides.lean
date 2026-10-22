@@ -4,25 +4,11 @@ import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
 set_option autoImplicit false
 
-/-!
-# Sides, seams and incompressibility of torus gluings
-
-For a torus gluing of a compact carrier, the boundary splits into the labelled sides
-`(i, false)` (left) and `(i, true)` (right), which are pairwise disjoint, exhaust the boundary,
-are exchanged by the gluing involution and carry a fixed-point-free side pairing. The torus `i`
-in the assembled space pulls back exactly to its two sides and is the image of each of them.
-For a smooth assembly, the nonnegative and nonpositive halves of each seam are the glued right
-and left collars and the open halves are disjoint. Injectivity on fundamental groups of a map
-out of a path-connected space does not depend on the basepoint, so incompressibility of a
-reconstruction may be checked at one basepoint or through the right-side parametrizations,
-and no torus of a reconstruction of a simply connected manifold is incompressible.
--/
-
 noncomputable section
 open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v w
 variable {X : Type u} {X' : Type w} {Y : Type v}
 variable [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y]
@@ -82,12 +68,12 @@ theorem forall_injective_fundamentalGroup_map_comp_iff (f : C(X', Y)) (e : X ≃
     exact (h _).comp (injective_fundamentalGroup_map_of_leftInverse (e : C(X, X'))
       (e.symm : C(X', X)) e.symm_apply_apply x)
 
-end GC.Topology
+end DifferentialGeometry.Topology
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem halfPoint_eq (h : EuclideanHalfSpace 1) (s : ℝ) (hs : 0 ≤ s) (e : s = h.val 0) :
-    halfPoint s hs = h :=
+    halfSpacePoint s hs = h :=
   Subtype.ext (PiLp.ext fun j => by rw [Subsingleton.elim j 0]; exact e)
 
 namespace TorusGluing
@@ -97,7 +83,7 @@ variable {C : CompactCarrier.{u}}
 def side (G : TorusGluing C) (s : Fin G.count × Bool) : Set C.Carrier :=
   cond s.2 (G.gluing.right s.1) (G.gluing.left s.1)
 
-def sidePairing (G : TorusGluing C) : GC.Topology.PairedSides (Fin G.count × Bool) where
+def sidePairing (G : TorusGluing C) : DifferentialGeometry.Topology.PairedSides (Fin G.count × Bool) where
   mate s := (s.1, !s.2)
   involutive s := by simp
   no_fixed s h := by simpa using congrArg Prod.snd h
@@ -250,7 +236,7 @@ theorem incompressible_iff_basepoint (A : SmoothAssembly G)
     A.Incompressible r ↔
       ∀ i, Function.Injective (FundamentalGroup.map (A.torusInPrime r i) x₀) :=
   ⟨fun h i => h i x₀, fun h i x =>
-    (GC.Topology.injective_fundamentalGroup_map_iff _ x₀ x).mp (h i)⟩
+    (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ x₀ x).mp (h i)⟩
 
 theorem torusInPrime_eq_comp_matching (A : SmoothAssembly G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count) :
@@ -264,13 +250,13 @@ theorem incompressible_iff_right (A : SmoothAssembly G)
       ∀ i x, Function.Injective (FundamentalGroup.map (A.rightTorusInPrime r i) x) := by
   refine forall_congr' fun i => ?_
   rw [A.torusInPrime_eq_comp_matching r i]
-  exact GC.Topology.forall_injective_fundamentalGroup_map_comp_iff _ _
+  exact DifferentialGeometry.Topology.forall_injective_fundamentalGroup_map_comp_iff _ _
 
 theorem not_incompressible_of_simplyConnected (A : SmoothAssembly G)
     {P : ConnectedClosedOrientedManifold.{u} 3} [SimplyConnectedSpace P.Carrier]
     (r : A.Reconstruction P) (i : Fin G.count) : ¬ A.Incompressible r := by
   intro h
-  obtain ⟨p, hp⟩ := GC.Topology.torus_has_nontrivial_loop
+  obtain ⟨p, hp⟩ := DifferentialGeometry.Topology.torus_has_nontrivial_loop
   apply hp
   apply h i (1, 1)
   have hs : Subsingleton (Path.Homotopic.Quotient (A.torusInPrime r i (1, 1))
@@ -301,7 +287,7 @@ theorem seam_image_nonneg (A : SmoothAssembly G) (i : Fin G.count) :
   ext q
   constructor
   · rintro ⟨⟨t, s⟩, ⟨hs, hs1⟩, rfl⟩
-    exact ⟨_, ⟨(G.matching i t, halfPoint s hs), hs1, rfl⟩,
+    exact ⟨_, ⟨(G.matching i t, halfSpacePoint s hs), hs1, rfl⟩,
       (A.seam_positive i t s hs hs1).symm⟩
   · rintro ⟨_, ⟨⟨u, h⟩, hmem, rfl⟩, rfl⟩
     refine ⟨((G.matching i).symm u, h.val 0), ⟨h.property, hmem⟩, ?_⟩
@@ -314,7 +300,7 @@ theorem seam_image_nonpos (A : SmoothAssembly G) (i : Fin G.count) :
   ext q
   constructor
   · rintro ⟨⟨t, s⟩, ⟨hs1, hs⟩, rfl⟩
-    refine ⟨_, ⟨(t, halfPoint (-s) (neg_nonneg.mpr hs)), ?_, rfl⟩,
+    refine ⟨_, ⟨(t, halfSpacePoint (-s) (neg_nonneg.mpr hs)), ?_, rfl⟩,
       (A.seam_negative i t s hs hs1).symm⟩
     change -s < 1
     linarith
@@ -340,4 +326,4 @@ theorem disjoint_seam_pos_neg (A : SmoothAssembly G) (i : Fin G.count) :
   linarith
 
 end SmoothAssembly
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

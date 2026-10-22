@@ -60,7 +60,6 @@ private theorem shift_mem_cthickening_tsupport {d : ℕ}
     by simp
   rw [hsing, mul_one, Real.norm_eq_abs]
 
-
 private theorem diffQuot_eq_on_tsupport_of_eq_on_cthickening {d : ℕ}
     (η f g : EuclideanSpace ℝ (Fin d) → ℝ) (k : Fin d) (h : ℝ)
     (hfg : ∀ x ∈ Metric.cthickening |h| (tsupport η), f x = g x)
@@ -71,7 +70,6 @@ private theorem diffQuot_eq_on_tsupport_of_eq_on_cthickening {d : ℕ}
     (if h = 0 then 0 else (g (x + h • EuclideanSpace.single k 1) - g x) / h)
   rw [hfg _ (shift_mem_cthickening_tsupport η k h x hx),
     hfg x (Metric.self_subset_cthickening _ hx)]
-
 
 theorem weighted_diffQuot_weakPartial_energy_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

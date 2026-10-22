@@ -4,23 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquati
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 
-/-!
-# The three actual stages of the boundary decomposition as smooth stages over `W` (lane S-BD2)
-
-Lane O-BD1 (by S-BD2, suffix `_OBD`), group G7a (stage lift of `hlift`, part 1). On the whole-fibre
-layer v2b of a decomposition `dec : BoundaryActualDecompositionV2b C.toChain` of an enhanced chain
-`C`, the stage maps `f_j = π_j ∘ E` are smooth, the sources lie in `{D > 5}` (hence in `W°`), the
-bases carry the smooth embedded parametrizations of `SmoothProductChartAt_BIFc`, and the rank of
-`df_j` is `(2, 1, 1)`: `exists_stageProj_of_charts_OBD` makes them `StageProj74` records with
-`StageIdentSrc_LND74` against `dec.bases`.
-
-* `BoundaryGaf02ChainE.exists_circleStage_OBD`: `StageProj74 W 2`, parent `X₁` (source 0);
-* `BoundaryGaf02ChainE.exists_slimStage_OBD`: `StageProj74 W 1`, parent `X₃` (source 2);
-* `BoundaryGaf02ChainE.exists_edgeStage_OBD`: `EdgeStage74 W`, parent the open edge parent
-  `U₂`, height `T = C.heightRatio`, level `4Δ`. The open edge parent is not recorded inside `W°` by
-  the BASES exit (`edgeParent_interior` is the missing row): an explicit premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +11,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -60,16 +43,13 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-
 include C in
-/-- The sources lie in the interior of `W` (`source_buffered`, `{D > 5}`). -/
 theorem source_subset_interior_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (st : Fin 3) : dec.bases.source st ⊆ (W.interior : Set W.Carrier) := fun p hp =>
   mem_interior_of_distanceToBoundary_pos_BDRY1 W g
     (lt_trans (ENNReal.ofReal_pos.2 (by norm_num)) (dec.fibres.source_buffered st hp))
 
 include C in
-/-- **The circle stage over `W`** (`k = 2`, parent `X₁`). -/
 theorem exists_circleStage_OBD (dec : BoundaryActualDecompositionV2b C.toChain) :
     ∃ (Q : StageProj74 W 2)
       (ι : Q.Base → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
@@ -86,7 +66,6 @@ theorem exists_circleStage_OBD (dec : BoundaryActualDecompositionV2b C.toChain) 
     exact dec.bases.rank_eq 0 p hp
 
 include C in
-/-- **The slim stage over `W`** (`k = 1`, parent `X₃`). -/
 theorem exists_slimStage_OBD (dec : BoundaryActualDecompositionV2b C.toChain) :
     ∃ (Q : StageProj74 W 1)
       (ι : Q.Base → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
@@ -106,8 +85,6 @@ theorem exists_slimStage_OBD (dec : BoundaryActualDecompositionV2b C.toChain) :
     exact dec.bases.rank_eq 2 p hp
 
 include C in
-/-- **The edge stage over `W`** (`k = 1`, parent the open edge parent `U₂`, height `T`, level
-`4Δ`). Premise: the open edge parent lies in `W°` (not recorded by the BASES exit). -/
 theorem exists_edgeStage_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier)) :
     ∃ (E : EdgeStage74 W)

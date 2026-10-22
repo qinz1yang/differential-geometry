@@ -8,10 +8,10 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem exists_standard_time_le_of_close_scalar_mul_lt :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ τ : ℝ, 0 ≤ τ →
@@ -31,9 +31,9 @@ theorem exists_standard_time_le_of_close_scalar_mul_lt :
   rw [le_div_iff₀ (by linarith)]
   nlinarith [h2, hu, sq_nonneg (1 - T)]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -298,4 +298,4 @@ theorem exists_cap_window_scalar_derivative_gradient_constants (τQ : ℝ) (hτQ
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

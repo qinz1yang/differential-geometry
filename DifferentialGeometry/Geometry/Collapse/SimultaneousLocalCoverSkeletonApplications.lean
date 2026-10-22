@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
 
-/-!
-# Consumer: the three nonzero families cover the complement of the zero stratum, with ONE early
-# multiplicity bound
-
-LPA06 (A:30645–30652): "Choose the integer bound strictly larger than the last number; it depends
-on the fixed numerical C only, NOT on Δ, w′ or the late manifold. Sum three such bounds for the three
-families." From `eventually_simultaneous_local_cover`: on one tail and one scale, the circle, slim
-and strong-edge families cover every point outside the zero stratum, and at every point the number
-of their support balls (`B(j, 2·10⁶ρ(j))`, resp. `B(j, 2·10⁶Δρ(j))`) is at most
-`2 N₀ + N₁`, a number fixed before `Δ`, `w′` and the manifold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +7,7 @@ noncomputable section
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,7 +21,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The nonzero families of LPA06 with their summed early multiplicity.** -/
 theorem eventually_nonzero_families_cover_with_multiplicity (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ →

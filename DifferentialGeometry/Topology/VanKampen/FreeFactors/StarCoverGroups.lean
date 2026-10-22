@@ -1,12 +1,13 @@
 import DifferentialGeometry.Topology.VanKampen.FundamentalGroupUnion
 import DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
 import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VanKampen
 universe u v
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 
 open private subtypePreimageHomeomorph pathConnectedSpace_of_subtype_preimage
   simplyConnectedSpace_of_subtype_preimage
@@ -130,4 +131,4 @@ theorem star_cover_fundamentalGroup_equiv {X : Type u} [TopologicalSpace X]
   obtain ⟨g⟩ := hg x (D.symm y)
   exact ⟨(fundamentalGroupMulEquivOfHomotopyEquiv D.symm.toHomotopyEquiv y (D.symm y) rfl).trans g⟩
 
-end GC.Topology
+end DifferentialGeometry.Topology

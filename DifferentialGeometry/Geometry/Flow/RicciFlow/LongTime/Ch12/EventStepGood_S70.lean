@@ -3,30 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ScalarNegDefec
 
 set_option autoImplicit false
 
-/-!
-# CH12-S70 / G1e: `hclosed` at an event time from the pointwise Weak bounds
-
-`tracked_survives_event_of_good_S70` is the event-time half of `hclosed_S70`.  Its hypotheses are exactly
-what `Weak(r)`, `r ∈ [a', τ)` provides at the tracked set `Y` of the stage before the event:
-the flow bound `riemannNorm ≤ K0 / r` and the LTF03 defect `≤ η ≤ 1` at one tracked point.
-The scale `√a'` converts `K0 / r ≤ K0 / (√a')²` (`r ≥ a'`) to the form of `survivor_chart_of_rm_bound_S56`;
-the defect `≤ 1` gives flow scalar `≤ 0` (`scalar_nonpos_of_quad_defect_S56`), the anchor.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-/-- LTF03 defect `≤ η ≤ 1` on the flow of the stage before an event, at one point, for times in
-`[a', τ)`, gives flow scalar `≤ 0` eventually before `τ` (the anchor hypothesis `hflowx`). -/
 theorem flow_scalar_nonpos_of_defect_S70 (K : ObservedHistory.{u}) (i : Fin K.eventCount)
     {z : (K.stage i.castSucc).Carrier} {a' η : ℝ} (ha' : a' ∈ Ico (K.time i.castSucc) (K.time i.succ))
     (ha0 : 0 < a') (hη : η ≤ 1)
@@ -39,7 +27,6 @@ theorem flow_scalar_nonpos_of_defect_S70 (K : ObservedHistory.{u}) (i : Fin K.ev
   filter_upwards [Ico_mem_nhdsLT ha'.2] with t ht
   exact scalar_nonpos_of_quad_defect_S56 _ z (lt_of_lt_of_le ha0 ht.1) hη (hdef t ht)
 
-/-- Closed step at an event time from the Weak bounds `|Rm| ≤ K0 / r`, defect `≤ η ≤ 1`. -/
 theorem tracked_survives_event_of_good_S70 (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ K0 η : ℝ}
     (hΛ : 1 ≤ Λ) {a' : ℝ} (ha' : a' ∈ Ico (K.time i.castSucc) (K.time i.succ)) (ha0 : 0 < a')
@@ -73,4 +60,4 @@ theorem tracked_survives_event_of_good_S70 (K : ObservedHistory.{u}) {i : Fin K.
   rw [hsq]
   exact (hB z hz t ht).trans (div_le_div_of_nonneg_left hK0 ha0 ht.1)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

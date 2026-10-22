@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
 
-/-!
-# Consumer of LC54
-
-On a complete connected noncompact manifold with `sec ≥ 0`, the soul's normal bundle is
-diffeomorphic to the manifold by a map `e` fixing the zero section whose rays beyond the radius `ℓ`
-are flow lines of ONE smooth field `V`, and `V` pairs at most `-1/4` with every inward unit
-minimizing direction to the base point far out. This is the blueprint's form of LC54,
-`e (q, t v) = ϕ_{t - ℓ} (e (q, ℓ v))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,9 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **Consumer of LC54.** The soul normal bundle carries an actual diffeomorphism onto the
-manifold, fixing the zero section, whose rays beyond `ℓ` are flow lines of one bounded field that
-is outward for the base point far out. -/
 theorem soul_normal_diffeomorph_point_outward_rays
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈

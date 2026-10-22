@@ -4,11 +4,6 @@ import DifferentialGeometry.Geometry.Metric.PullbackScaling
 import DifferentialGeometry.Geometry.Metric.Approximation.ConvergenceIsometry
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
 
-/-!
-Functions, cone maps and partial smooth charts return along the same outer small model.
-The gradient identities preserve the actual metric and every quantitative scalar test.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -162,10 +157,10 @@ variable (p : S.Carrier) (c : ℝ) (hc : 0 < c)
 
 def smallModel_backCone {q : N} {δ : ℝ}
     (P : letI _smallRescaled := S.metricSpace.rescale c hc
-      GC.MetricGeometry.KleinerLottApprox p q δ) :
+      DifferentialGeometry.MetricGeometry.KleinerLottApprox p q δ) :
     letI _sourceRescaled := mM.rescale c hc
-    GC.MetricGeometry.KleinerLottApprox (S.diffeo p) q δ := by
-  exact @GC.MetricGeometry.KleinerLottApprox.comapSourceIsometryAt
+    DifferentialGeometry.MetricGeometry.KleinerLottApprox (S.diffeo p) q δ := by
+  exact @DifferentialGeometry.MetricGeometry.KleinerLottApprox.comapSourceIsometryAt
     S.Carrier N M (S.metricSpace.rescale c hc) mN (mM.rescale c hc) p q δ P
     (@IsometryEquiv.symm S.Carrier M
       (S.metricSpace.rescale c hc).toPseudoEMetricSpace (mM.rescale c hc).toPseudoEMetricSpace
@@ -175,7 +170,7 @@ def smallModel_backCone {q : N} {δ : ℝ}
 omit [IsManifold I3 ∞ M] [TopologicalSpace N] [ChartedSpace E3 N] in
 theorem smallModel_backCone_apply {q : N} {δ : ℝ}
     (P : letI _smallRescaled := S.metricSpace.rescale c hc
-      GC.MetricGeometry.KleinerLottApprox p q δ) (x : M) :
+      DifferentialGeometry.MetricGeometry.KleinerLottApprox p q δ) (x : M) :
     letI _smallRescaled := S.metricSpace.rescale c hc
     letI _sourceRescaled := mM.rescale c hc
     (smallModel_backCone (mM := mM) S p c hc P).toFun x = P.toFun (S.diffeo.symm x) := rfl

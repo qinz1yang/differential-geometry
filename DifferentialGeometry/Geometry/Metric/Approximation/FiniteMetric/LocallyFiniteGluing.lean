@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-/-!
-# Gluing chart metrics along a locally finite smooth partition of unity
-
-Lane CM-A (CM5.a). B7's `exists_smoothMetric_glued` glues finitely many chart metrics; on a
-σ-compact manifold the partition of unity is only locally finite, so the glued form is a
-`finsum`. This file gives the `finsum` gluing and the pointwise chart formulas: at a point where
-only the indices of a finset `s` carry weight, the chart coefficients of the glued metric (and of
-any finite-regularity metric) are the finite sums of the transformed chart terms, exactly as in
-B7's `chartCoeff_glued` / `chartCoeff_eq_sum_transition`.
--/
-
 set_option autoImplicit false
 
 open Bundle Manifold Set Filter Function
@@ -27,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {ι : Type*}
 
 omit [FiniteDimensional ℝ E] in
-/-- Evaluation of a finitely supported `finsum` of bilinear forms. -/
 theorem finsum_bilin_apply {F : ι → E →L[ℝ] E →L[ℝ] ℝ} (hF : (support F).Finite) (v w : E) :
     (∑ᶠ i, F i) v w = ∑ᶠ i, F i v w := by
   classical
@@ -40,7 +28,6 @@ theorem finsum_bilin_apply {F : ι → E →L[ℝ] E →L[ℝ] ℝ} (hF : (suppo
     finsum_eq_sum_of_support_subset _ hsub, _root_.sum_apply, _root_.sum_apply]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- A smooth partition of unity of `univ` has some positive weight at every point. -/
 theorem exists_partition_ne_zero (ρ : SmoothPartitionOfUnity ι I M univ) (x : M) :
     ∃ i, ρ i x ≠ 0 := by
   by_contra hcon
@@ -49,9 +36,6 @@ theorem exists_partition_ne_zero (ρ : SmoothPartitionOfUnity ι I M univ) (x : 
   rw [finsum_eq_zero_of_forall_eq_zero hcon] at h
   exact zero_ne_one h
 
-/-- **Locally finite gluing.** Smooth symmetric positive bilinear fields on the model space, pulled
-back by the charts at the points `c i` and glued by a (locally finite) smooth partition of unity
-subordinate to the chart sources, form a smooth Riemannian metric. -/
 theorem exists_smoothMetric_glued_finsum (c : ι → M) (ρ : SmoothPartitionOfUnity ι I M univ)
     (hρ : ρ.IsSubordinate fun i => (extChartAt I (c i)).source)
     (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (hG : ∀ i, ContDiff ℝ ∞ (G i))
@@ -138,9 +122,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {ι : Type*}
 
-/-- Pointwise chart formula for a glued metric: if at `x = φ_q⁻¹ y` the metric is the finite sum
-over `s` of the chart terms, its chart coefficients at `y` are the finite sum of the transformed
-terms. -/
 theorem chartCoeff_eq_finset_sum_of_inner (s : Finset ι) (c : ι → M) (ρ : ι → M → ℝ)
     (hρ : ∀ i, tsupport (ρ i) ⊆ (extChartAt I (c i)).source)
     (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (h : SmoothRiemannianMetric I M) (q : M) {y : E}
@@ -171,9 +152,6 @@ theorem chartCoeff_eq_finset_sum_of_inner (s : Finset ι) (c : ι → M) (ρ : �
     rw [hv, hw]
     rfl
 
-/-- Pointwise chart formula for a finite-regularity metric: if the weights at `x = φ_q⁻¹ y` of
-the indices in `s` sum to one, the chart coefficients at `y` are the finite sum of the transformed
-chart coefficients. -/
 theorem chartCoeff_eq_finset_sum_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (s : Finset ι)
     (c : ι → M) (ρ : ι → M → ℝ) (hρ : ∀ i, tsupport (ρ i) ⊆ (extChartAt I (c i)).source)

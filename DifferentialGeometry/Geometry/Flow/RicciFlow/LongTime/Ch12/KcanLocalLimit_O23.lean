@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanLocalCone_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueLocalLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueTracedLocal
 
-/-!
-# CH12-O23, group 2b: K-can forms of the escape-limit / nonnegative-flow theorems of the local KL70.2 chain
-
-`exists_pointed_convergence_at_scalar_escape_kcan_O23` and
-`exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan_O23` are the O3 theorems
-(`MicroGlueLocalLimit`, `MicroGlueTracedLocal`) with the local volume test `(σ, hσlim, hloc)`
-replaced by a normalized volume lower bound at the blow-up CENTRE only (`hvx`); the volume
-interface is `hvol_of_buffer_centre_O23`.  Proofs otherwise verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,11 +10,11 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -69,8 +59,6 @@ private theorem endpoint_scalar_eq_limit_O23 {P : OrientedThreeStage.{u}} {a s :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-/-- K-can form of `exists_pointed_convergence_at_scalar_escape_local_O3`: `(σ, hσlim, hloc)`
-replaced by the normalized centre volume `hvx`. -/
 theorem exists_pointed_convergence_at_scalar_escape_kcan_O23
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -285,7 +273,6 @@ theorem exists_pointed_convergence_at_scalar_escape_kcan_O23
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-/-- K-can form of `exists_pointed_convergence_at_scalar_escape_of_traced_buffer_local_O3`. -/
 theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan_O23
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -532,18 +519,6 @@ private theorem pointed_metric_upper_of_canonical_convergence_O23
   intro z hz v
   simpa only [add_sub_cancel] using (hi.2 z hz v).2
 
-/-- Smoothness helpers for `exists_nonnegative_local_flow_with_comparison_kcan_O23`.
-
-`IsManifold.of_le` derives a lower smoothness level from `∞` in one step, but every use site of
-the (frozen) headline statement and of its proof body asks for `IsManifold ThreeModel 1 _` (and,
-for `SolutionOn`/curvature slots, level `2` or `3`).  Without these instances such a goal is only
-reached through the `minSmoothness` instance chain, which at each site searches hundreds of
-candidate instances (measured with `trace.Meta.synthInstance`: 500-1150 candidate applications per
-site, repeated for each nested smoothness level) before falling back to the `∞` instance.  The
-instances below supply the same `IsManifold` structure directly; this is the local-instance
-pattern the library already uses for this purpose (e.g. `TerminalScalarDerivativeBounds`).  They
-are `Prop`-valued, derive nothing new, and change no statement, producer or other declaration of
-this module. -/
 private local instance manifoldOne_of_infty_O23 {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
     IsManifold ThreeModel 1 X :=
@@ -559,7 +534,6 @@ private local instance manifoldThree_of_infty_O23 {X : Type*} [TopologicalSpace 
     IsManifold ThreeModel 3 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
-/-- K-can form of `exists_nonnegative_local_flow_with_comparison_local_O3` (centre volume `hvx`). -/
 theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
     (A : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
@@ -786,7 +760,7 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
             (1 + eta) * (Hn (f₂ (j + N))).inner y v v :=
     fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
   obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
+    DifferentialGeometry.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
       F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0)
       (by linarith only [hθ])
       (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩)
@@ -798,4 +772,4 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
   exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, by positivity, g, hgb,
     hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

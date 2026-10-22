@@ -9,7 +9,7 @@ open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -118,4 +118,4 @@ theorem OrientedThreeStage.exists_closedSlab_or_singular_incomingSlab_from_time
     obtain ⟨H, hinit', hsing'⟩ := hout
     exact Or.inr ⟨s + a, H, by linarith, hinit', hsing'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

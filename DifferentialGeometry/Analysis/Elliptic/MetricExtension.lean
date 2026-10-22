@@ -8,7 +8,6 @@ import Mathlib.Topology.Order.Compact
 
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -762,7 +761,6 @@ lemma chartCoeffOnE_comp_toEuclidean_symm_contDiffOn
     (toEuclidean (E := E)).symm.contDiff.contDiffOn
   intro z hz
   exact toEuclidean_symm_mem_target (hΩs hz)
-
 
 end DifferentialGeometry.Analysis.Laplacian.MetricExtension
 

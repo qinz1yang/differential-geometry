@@ -1,25 +1,17 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSelected
-
-/-!
-# The native compact component of a selected star contraction
-
-The actual selected quotient is the native final component of the selected contraction's
-embedded cut system. Its whole compact carrier maps diffeomorphically onto that component.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSelected
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.SelectedStarGroup
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : SeifertData}
   (G : SelectedStarGroup T d) (hext : ∀ i, T.externalPiece i ∉ G.set)
@@ -176,4 +168,4 @@ def relativeSelectedGroupBlock : PieceBlock (G.relativeSelectedContraction hext 
   port := G.relativeSelectedGroupPort hext hk
   collar_eq r p hp := G.relativeSelectedGroupDiffeomorph_collar hext hk r p hp
 
-end GC.Seifert.SelectedStarGroup
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup

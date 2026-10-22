@@ -3,26 +3,10 @@ import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 set_option autoImplicit false
 
-/-!
-# The sphere product as a graph manifold
-
-A closed connected oriented three-manifold carrying a circle fibration over the whole carrier has
-a raw graph presentation with a single piece, no torus pairing and no external tori:
-`RawGraphPresentation.ofClosedCircleFibration`. The cut carrier is the carrier itself, the
-pairing is `emptyTorusPairing`, and reconstruction, smoothness, orientation and interior data
-are identities.
-
-For `S² × S¹` (`sphereTwoTimesCircleLift`, charted on `EuclideanSpace ℝ (Fin 3)`) the circle
-fibration is the first factor map read through `sphereTwoTimesCircleModelCopy.equiv.symm`,
-over the base surface `sphereTwoSurface` (the unit sphere of `ℝ³`), with one global
-trivialization: the product chart followed by the diffeomorphism
-`sphereOneDiffeomorphCircle` from the unit sphere of `ℝ²` to `Circle`.
--/
-
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Metric
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Metric
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 def BoundaryTori.empty (C : CompactCarrier.{u}) : BoundaryTori C 0 where
@@ -204,4 +188,4 @@ def sphereTwoTimesCircleRawGraphPresentation :
     RawGraphPresentation (NoCuts.carrier sphereTwoTimesCircleLift) :=
   RawGraphPresentation.ofClosedCircleFibration _ sphereTwoTimesCircleCircleFibration
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

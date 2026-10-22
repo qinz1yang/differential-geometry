@@ -4,11 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
 
-/-!
-The original volume radius and standing curvature data supply one joint normalized analytic
-package at every actual center. Prefix and circle consumers retain their literal source data.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -179,7 +174,7 @@ end Support
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -201,4 +196,4 @@ theorem exists_simultaneous_three_circle_tests :
   intro Z mZ z C mC hcomplete c hcurves hdim hcomp A mA a σ β hσ hβ happrox F i x hx
   exact htest Z z C c hcurves hdim hcomp A a σ β hσ hβ happrox (F i) x hx
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

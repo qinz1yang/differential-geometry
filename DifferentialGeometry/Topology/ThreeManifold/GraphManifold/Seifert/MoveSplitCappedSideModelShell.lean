@@ -1,24 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelTube
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelBallFill
-
-/-!
-# The shell of the fake ball
-
-Lane N2d, side model, step 4 (shell). The model solid torus `ℂ × S¹` sits in `ℝ³` as a torus of
-revolution (`torusPD`). On the side domain the lift is an injective local diffeomorphism, so its
-inverse `liftInv` is a local diffeomorphism on the image (`isLocalDiffeomorphAt_invFunOn`). The
-shell map `shellMap t x = torusPD (liftInv (tubeMap (dir x, 2 sgnR(t) ‖x‖)))` is an injective local
-diffeomorphism on `3/4 < ‖x‖ < 6/5`, sending the unit sphere onto the model level set
-`sgnR(t) · level = 2` (`shellPD`, `shellMap_spec`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelBallFill
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,7 +13,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem isLocalDiffeomorphAt_invFunOn {E F H H' M N : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -327,4 +314,4 @@ end Lift
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

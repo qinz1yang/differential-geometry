@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-
-
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.TwoParameter
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -978,7 +977,6 @@ theorem stagePointsSub_eq_of_transition_mem_closedBall
         (seqCenterD inp.decay P L (phi l) (target.1.1 : Nat))
         (seqCenterD inp.decay P L (phi l) (alpha.1 : Nat))) hsmall)
 
-
 theorem stagePointsSub_eq_of_weight_ne_zero
     (inp : MetricCompactnessAssumptions (I := I) X)
     (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
@@ -1516,7 +1514,6 @@ theorem HasSupportedCenterMapConvergenceOn.points_coord_tail
     simpa only [dist_eq_norm, norm_sub_rev] using hcomp
   exact hcoord.trans_lt (by linarith)
 
-
 theorem HasSupportedCenterMapConvergence.configurationSub_convergence
     (inp : MetricCompactnessAssumptions (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -1676,7 +1673,6 @@ theorem HasSupportedCenterMapConvergenceOn.configurationSub_contDiffOn_and_conve
   intro m
   simpa only [stageConfigurationSub] using
     (hweightc (kn m)).prodMk (hptsc m)
-
 
 theorem HasSupportedCenterMapConvergence.configurationSub_contDiffOn_and_converges
     (inp : MetricCompactnessAssumptions (I := I) X)

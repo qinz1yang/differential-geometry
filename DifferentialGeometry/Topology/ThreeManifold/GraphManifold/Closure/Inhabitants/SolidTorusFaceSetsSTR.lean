@@ -1,27 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRowsSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRowsSTR
 import DifferentialGeometry.Topology.Manifold.ClosedBall
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G6 part 1: the faces of `∂M₂`
-
-The model boundary of the ball piece is one component (the sphere), so the ball has exactly one
-`ModelBoundaryFace` (`ballFace_STR`), whose image is `{u = κ}`; the cusp has the one internal face
-with image `{h = -1/4}`. The residual faces of the (empty) slim family are therefore these two
-(`res_cases_STR`) and `∂M₂ = {u = κ} ∪ {h = -1/4}` (`boundaryM2_eq_STR`).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_FaceSetsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -37,9 +27,6 @@ local instance ballCharts_FaceSetsSTR : ChartedSpace (EuclideanHalfSpace 3) (Clo
 local instance ballSmooth_FaceSetsSTR : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-/-! ## The ball face -/
-
-/-- A boundary point of the closed 3-cell. -/
 def ballPoint_STR : ClosedCell 3 :=
   ⟨EuclideanSpace.single (0 : Fin 3) 1, by simp⟩
 
@@ -65,7 +52,6 @@ theorem ballBoundary_preconnected_STR : IsPreconnected ((𝓡∂ 3).boundary (Cl
   rw [← himg] at hs
   exact (Topology.IsInducing.subtypeVal.isPreconnected_image).1 hs
 
-/-- **The model boundary face of the ball**: the whole model boundary (one component). -/
 def ballFace_STR : ModelBoundaryFace capPiece_STI :=
   ⟨(𝓡∂ 3).boundary (ClosedCell 3), ballPoint_STR, ballPoint_boundary_STR,
     (ballBoundary_preconnected_STR.connectedComponentIn ballPoint_boundary_STR).symm⟩
@@ -84,8 +70,6 @@ theorem ballFace_image_STR :
   rw [ratioBall_eq_zero_iff_STI] at h1
   exact h1
 
-/-! ## The cusp face -/
-
 theorem cuspFace_image_STR :
     X135Radial.cuspPiece.map '' (X135Radial.radialCuspCores.internalModelFace 0).1 =
       {p | X135Radial.height p = -(1 / 4 : ℝ)} := by
@@ -95,19 +79,14 @@ theorem cuspFace_image_STR :
   rw [X135Radial.cuspEnd_map_range true]
   rfl
 
-/-! ## The residual faces -/
-
-/-- The only index of the ball zero domains. -/
 def ball0_STR : Fin ballZeroDomainsL_STR.count := ⟨0, Nat.one_pos⟩
 
 local instance ballCountSubsingleton_STR : Subsingleton (Fin ballZeroDomainsL_STR.count) :=
   inferInstanceAs (Subsingleton (Fin 1))
 
-/-- The neighbour face given by the ball. -/
 def ballNb_STR : NeighbourFace ballZeroDomainsL_STR X135Radial.radialCuspCores :=
   .inl ⟨ball0_STR, ballFace_STR⟩
 
-/-- The neighbour face given by the internal face of the cusp. -/
 def cuspNb_STR : NeighbourFace ballZeroDomainsL_STR X135Radial.radialCuspCores :=
   .inr ⟨0, ⟨X135Radial.radialCuspCores.internalModelFace 0, rfl⟩⟩
 
@@ -138,11 +117,9 @@ theorem neighbourSet_cusp_STR :
 
 theorem end_false_STR (e : slimPieces_STR.End) : False := e.1.1.elim0
 
-/-- The residual face given by the ball. -/
 def ballRes_STR : slimPieces_STR.ResidualFace :=
   .inl ⟨ballNb_STR, fun e => (end_false_STR e).elim⟩
 
-/-- The residual face given by the internal face of the cusp. -/
 def cuspRes_STR : slimPieces_STR.ResidualFace :=
   .inl ⟨cuspNb_STR, fun e => (end_false_STR e).elim⟩
 
@@ -166,7 +143,6 @@ theorem residualSet_cusp_STR : slimPieces_STR.residualSet cuspRes_STR =
     {p | X135Radial.height p = -(1 / 4 : ℝ)} :=
   neighbourSet_cusp_STR
 
-/-- **`∂M₂ = {u = κ} ∪ {h = -1/4}`**. -/
 theorem boundaryM2_eq_STR : slimPieces_STR.boundaryM2 =
     {p | uW_STR p = 4 / 5} ∪ {p | X135Radial.height p = -(1 / 4 : ℝ)} := by
   unfold SlimPiecesV2.boundaryM2
@@ -183,4 +159,4 @@ theorem boundaryM2_eq_STR : slimPieces_STR.boundaryM2 =
     · exact mem_iUnion.2 ⟨ballRes_STR, by rw [residualSet_ball_STR]; exact hp⟩
     · exact mem_iUnion.2 ⟨cuspRes_STR, by rw [residualSet_cusp_STR]; exact hp⟩
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

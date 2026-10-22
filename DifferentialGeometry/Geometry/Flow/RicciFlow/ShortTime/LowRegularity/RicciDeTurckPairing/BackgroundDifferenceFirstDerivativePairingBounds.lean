@@ -5,11 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coef
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -24,7 +23,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
@@ -869,7 +868,6 @@ private theorem deTurckLieTraceCoeff_eq_reindexedPureTrace
   rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib,
     ContinuousLinearMap.comp_apply, domDomCongrFibPerm_apply]
 
-
 theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJetNormSq_two_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -1186,7 +1184,6 @@ private theorem rhsLow1Coeff_backgroundDifference_eq_deTurckLieFirstOrderCoeffic
   simp only [ricciDeTurckRemainderFirstOrderCoefficient]
   abel
 
-
 theorem exists_lowerScaleFirstOrderCoefficient_backgroundDifference_covariantJetNormSq_two_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -1495,7 +1492,6 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
       simp only [Z0, Z1, B]
       ring
 
-
 theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_secondOrder_bound
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M) :
@@ -1602,4 +1598,4 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_seco
         (mul_nonneg (by norm_num) (add_nonneg hS (mul_nonneg hC hN)))
         hlin 2
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral

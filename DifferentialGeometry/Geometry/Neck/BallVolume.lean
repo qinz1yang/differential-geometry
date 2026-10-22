@@ -11,11 +11,11 @@ noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
@@ -265,7 +265,6 @@ theorem exists_pos_mul_cube_le_normalizedNeck_ball_volume :
     linarith)
   simpa only [← N.scale_scalar] using hh
 
-
 open DifferentialGeometry.Tensor0SBundle
 
 private theorem sqrt_mul_radius_le_three_of_curvature_bound
@@ -343,4 +342,4 @@ theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
   exact (ENNReal.mul_le_mul_iff_right (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr nk.Q_pos)).ne')
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)).mp hnormalized
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

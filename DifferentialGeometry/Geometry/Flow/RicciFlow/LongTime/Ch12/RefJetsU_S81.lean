@@ -3,23 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrBridge_S5
 
 set_option autoImplicit false
 
-/-!
-# CH12-S81 / G3: `hReferenceJets_S81` (the U-form producer of the frozen `hReferenceJets` binder of S75)
-
-`refJets_window_S81` on `M := ↥U`, `h := H.metric.restrictOpen U`, `N := Nord + 1`, with the flow `S'` identified with
-the pull-back family `pullbackRestrict_S57 H (g r) f U hF hinj` on `Icc t u`.  The constant `B` is chosen before
-`N, g, f, t, u, S'`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hReferenceJets_S81 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) (Nord : ℕ)
     (K : ℕ → Set U) (hKc : IsCompact (K 0)) (V : Set U) (hV : IsOpen V) (hKV : K 0 ⊆ V)
@@ -65,4 +57,4 @@ theorem hReferenceJets_S81 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Ca
     rw [hmet t htmem]
     exact hinit q hq1 hqN x' hx'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

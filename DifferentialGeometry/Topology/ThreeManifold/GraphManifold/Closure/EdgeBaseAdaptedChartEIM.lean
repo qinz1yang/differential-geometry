@@ -1,24 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
 
-/-!
-# E2 kernel, part 1: adapted charts of a smooth domain of a one-manifold (lane S-EDGE-INT)
-
-Draft 74, package E2 (`finite_interval_circle_components74`). For a smooth one-manifold `Base`
-(model `𝓡 1`) and a set `C` with the local defining-function data of `EdgeBundle.cbase_domain`
-(at every frontier point a smooth `φ` with `dφ ≠ 0` and `C ∩ U = {φ ≥ 0} ∩ U`), every point `x ∈ C`
-has a chart `ψ` of the maximal atlas of `Base` in which `C` is exactly the closed half-line
-`{0 ≤ ψ y 0}` (`exists_adaptedChart_EIM`). These are the charts of the half-line atlas of `↥C`
-(`EdgeBaseAtlasEIM.lean`).
-
-* `exists_chart_of_regular_EIM`: the inverse function theorem on `Base` (the tree's
-  `isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv`) turns a regular function into a
-  chart whose first coordinate is the function;
-* `exists_chart_pos_EIM`: a chart with positive first coordinate inside a given open set (interior
-  points of `C`);
-* `exists_adaptedChart_EIM`: the combination.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,9 +8,8 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- The coordinate `x ↦ x 0` as a continuous linear equivalence `ℝ¹ ≃L ℝ`. -/
 def coordCLE_EIM : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
   (LinearEquiv.mk
     { toFun := fun x => x 0
@@ -46,7 +27,6 @@ def coordCLE_EIM : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
 @[simp] theorem coordCLE_EIM_symm_apply (r : ℝ) :
     coordCLE_EIM.symm r = EuclideanSpace.single 0 r := rfl
 
-/-- A nonzero linear map `ℝ¹ → ℝ` is invertible. -/
 theorem isInvertible_of_ne_zero_EIM {D : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ} (hD : D ≠ 0) :
     D.IsInvertible := by
   obtain ⟨v, hv⟩ : ∃ v, D v ≠ 0 := by
@@ -84,8 +64,6 @@ theorem isInvertible_of_ne_zero_EIM {D : EuclideanSpace ℝ (Fin 1) →L[ℝ] �
 variable {Base : Type*} [TopologicalSpace Base]
   [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base] [IsManifold (𝓡 1) ∞ Base]
 
-/-- **Adapted chart from a regular function.** Near a point `c` where `φ` is smooth with nonzero
-derivative, a chart of the maximal atlas whose first coordinate is exactly `φ`. -/
 theorem exists_chart_of_regular_EIM {U : Set Base} (hU : IsOpen U) {φ : Base → ℝ}
     (hφ : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U) {c : Base} (hc : c ∈ U)
     (hd : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0) :
@@ -129,8 +107,6 @@ theorem exists_chart_of_regular_EIM {U : Set Base} (hU : IsOpen U) {φ : Base �
     rw [coordCLE_EIM_symm_apply]
     simp [heq hy.1]
 
-/-- **A positive chart at any point.** A chart of the maximal atlas around `x` inside `W` whose
-first coordinate is positive. -/
 theorem exists_chart_pos_EIM {W : Set Base} (hW : IsOpen W) {x : Base} (hx : x ∈ W) :
     ∃ ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)),
       ψ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base ∧ x ∈ ψ.source ∧ ψ.source ⊆ W ∧
@@ -180,8 +156,6 @@ theorem exists_chart_pos_EIM {W : Set Base} (hW : IsOpen W) {x : Base} (hx : x �
     rw [h2]
     linarith [(abs_lt.mp h1).1]
 
-/-- **Adapted charts of a smooth domain.** Every point of `C` has a chart of the maximal atlas in
-which `C` is the closed half-line `{ψ y 0 ≥ 0}`. -/
 theorem exists_adaptedChart_EIM {C : Set Base}
     (hdom : ∀ c ∈ frontier C, ∃ U : TopologicalSpace.Opens Base, c ∈ U ∧ ∃ φ : Base → ℝ,
       ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
@@ -208,4 +182,4 @@ theorem exists_adaptedChart_EIM {C : Set Base}
       rw [← heq] at this
       exact this.1
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

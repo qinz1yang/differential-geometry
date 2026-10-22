@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImme
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalWS2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RegularStabilityHC_WS
 
-/-!
-# S-W-STAB-2 G3 consumer（Route W）：`_HC2` 盘的共形坐标 stability，无 `ν` 参数
-
-K16b：`_HC2` 给出的 Morrey disk `q`（开单位盘 `D` 上 `mfderiv` 单射）。`D` 上 `ν` 由 G2 供给
-（`(postStage F.observation t)` 的 `orientation` 限制到 `U` 给 `ManifoldOrientation (𝓡 3) U 3`），
-对 `N := D`、`W := {ρ ≤ 0}`：
-* `VJ ∈ C^∞(D)`，`VJ ≤ K_Σ − R/2`，`∀ ψ ∈ C_c^∞(ℂ)`，`tsupport ψ ⊆ D ⇒ 0 ≤ ∫ ‖dψ‖² + λ VJ ψ²`；
-* EIG 形：`ρ = λ`、`Wt = λ·VJ`，`∀ Ω ⊆ D`，`∀ ψ ∈ C_c^∞(Ω)`，`0 ≤ ∫_Ω ‖dψ‖² + Wt ψ²`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -20,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
@@ -31,15 +21,13 @@ private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
 private local instance : SigmaCompactSpace D := by infer_instance
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- Route W planar/conformal stability on the open unit disk (regular part by K16b), with no
-`ν` parameter: the unit normal comes from the orientation of the stage (G2). -/
 theorem PrescribedCuspMeridianTop_CPQ.exists_planar_stability_nu_free_HC_WS2
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, M.exterior.start ≤ T₀ ∧ ∀ (T : ℝ) (_ : T₀ ≤ T) (t : ℝ) (_ : T ≤ t),
@@ -102,6 +90,6 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_planar_stability_nu_free_HC_WS2
       hMor.planar_stability_nu_free_WS2 hd3 hsm hQ _ hW o3 D subset_rfl hQs hQi hint
     exact ⟨_, Wt, h1, h2, h3, fun _ => rfl, h4⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

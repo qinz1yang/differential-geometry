@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Sections.Trace
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -42,7 +43,6 @@ def rm04RealizesConnection
       g.inner x (W x) ((connectionRiemannCurvatureField (I := I) cov
         (fun p : M => X p) (fun p : M => Y p) (fun p : M => Z p)) x)
 
-
 theorem rm04_eq_of_realizes [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -67,12 +67,10 @@ theorem rm04_eq_of_realizes [T2Space M]
     fin_cases i <;> simp_all [vec4]
   rw [hv, hA X Y Z W x, hB X Y Z W x]
 
-
 def ricciTensorRealizesRm13Trace
     (Ric : Tensor02Section (I := I) (M := M))
     (Rm13 : Tensor13Section (I := I) (M := M)) : Prop :=
   forall x : M, Ric x = ricciFromRm13At (I := I) (M := M) (Rm13 x)
-
 
 def ricciTensorRealizesRm04TraceInFrame
     {Idx : Type*} [Fintype Idx]
@@ -83,7 +81,6 @@ def ricciTensorRealizesRm04TraceInFrame
   DifferentialGeometry.Geometry.Curvature.ricciRealizesRm04TraceInFrame (I := I)
     (tensor02ToField (I := I) Ric) (tensor04ToField (I := I) Rm04) gInv frame
 
-
 def scalarSectionRealizesRicciTraceInFrame
     {Idx : Type*} [Fintype Idx]
     (scalar : M -> Real)
@@ -92,7 +89,6 @@ def scalarSectionRealizesRicciTraceInFrame
     (frame : Idx -> (x : M) -> TangentSpace I x) : Prop :=
   DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceInFrame (I := I)
     scalar (tensor02ToField (I := I) Ric) gInv frame
-
 
 theorem rm04_comp_eq_connection
     {Idx : Type*}

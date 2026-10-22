@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 
-/-!
-# Derivatives of the virtual heights along the level curves of the corners
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-The angle of a bridge about the centre of a corner moves at the speed of the other virtual height
-divided by the wall function (`ConeFoldAngles`). These are the explicit quotients:
-
-* along horizontal lines (the horocycles of the cusp `∞`), the virtual height of a point `v` of the
-  upper half-plane has derivative `Im ω · (-4 y Im v / ((1 - |ω|)² |ω| |z - v̄|²))`, `ω` its disc
-  coordinate (`hasDerivAt_coneHeight_horizontal`): it decreases towards the vertical line through
-  `v`, the factor `Im ω` being that line's side function;
-* along horizontal lines, the cusp-`0` virtual height `|z|²/y` has derivative `2x/y`
-  (`hasDerivAt_cuspZeroHeight_horizontal`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem norm_coneDisc_eq_sqrt (v z : ℂ) :
     ‖coneDisc v z‖ = Real.sqrt (normSq (z - v) / normSq (z - conj v)) := by
@@ -122,4 +107,4 @@ theorem hasDerivAt_cuspZeroHeight_horizontal (z : ℂ) :
   convert this using 1
   simp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

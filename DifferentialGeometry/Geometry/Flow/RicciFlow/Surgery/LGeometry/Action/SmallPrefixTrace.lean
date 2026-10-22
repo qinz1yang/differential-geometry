@@ -1,15 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CostDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+import DifferentialGeometry.Analysis.Integration.Integral.LowerBounded
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Algebra.BigOperators.WithTop
+import DifferentialGeometry.Topology.Order.InfimumAddition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold _root_.Topology BigOperators Interval
 
 theorem regularizedStageStart_eq_max_zero
@@ -20,7 +28,6 @@ theorem regularizedStageStart_eq_max_zero
   simp only [regularizedStageStart, ← max_sub_sub_left, sub_sub_cancel, hmono.map_max,
     Real.sqrt_sq ha, zero_pow two_ne_zero, Real.sqrt_zero]
   rw [← max_assoc, max_eq_left ha]
-
 
 theorem sum_stage_action_eq_of_collapsed_suffix
     (H : ObservedHistory) (first last cut : Fin (H.eventCount + 1))
@@ -56,10 +63,6 @@ theorem sum_stage_action_eq_of_collapsed_suffix
   rw [← Fintype.sum_subtype_add_sum_subtype (fun j : H.StageInterval first last => j.val ≤ cut) A,
     hsum, hzero, add_zero]
 
-
-/-- The actual weighted positive-prefix action tends to the action of the
-original full family. Collapsed stages contribute zero and are retained in the
-limiting original action. -/
 theorem tendsto_regularizedWeightedStageAction_of_collapsed_suffix
     (H : ObservedHistory) (first last cut : Fin (H.eventCount + 1))
     (hcut : cut ≤ last) (T v : ℝ)
@@ -104,8 +107,6 @@ theorem tendsto_regularizedWeightedStageAction_of_collapsed_suffix
   rw [← hfull] at hpref
   exact hpref
 
-/-- The finite-prefix trace energy converges with the final scalar and speed
-terms fixed. No zero-velocity or free-endpoint minimum is used. -/
 theorem tendsto_regularizedStage_trace_energy
     (H : ObservedHistory) (first last cut : Fin (H.eventCount + 1))
     (hcut : cut ≤ last) (T : ℝ) {v : ℝ} (hv : 0 < v)
@@ -140,11 +141,6 @@ theorem tendsto_regularizedStage_trace_energy
   exact (((tendsto_const_nhds.div hden hv.ne').sub tendsto_const_nhds).sub
     (hW.div ((hden.pow 2).const_mul 2) hdenSq)).add tendsto_const_nhds
 
-/-- Choose a genuine positive cutoff below an already chosen reserve so that
-the actual-history trace energy is within the prescribed error. The original
-full action, actual endpoint metric, scalar and original endpoint velocity are
-fixed throughout the selection. Identifying a receiving smooth representative's
-velocity with this original velocity is a separate geometric germ calculation. -/
 theorem exists_small_prefix_trace_energy_lt
     (H : ObservedHistory) (first last cut : Fin (H.eventCount + 1))
     (hfirst : first ≤ cut) (hcut : cut ≤ last) (T : ℝ) {v : ℝ} (hv : 0 < v)
@@ -188,4 +184,4 @@ theorem exists_small_prefix_trace_energy_lt
     exact ⟨ha, har, hav, hbound⟩
   exact hnear.exists
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

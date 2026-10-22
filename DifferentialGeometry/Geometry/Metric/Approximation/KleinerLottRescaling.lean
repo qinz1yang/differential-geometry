@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {X Y : Type*} [mX : MetricSpace X] [mY : MetricSpace Y]
 variable {p : X} {q : Y} {ε δ c : ℝ}
@@ -59,4 +59,4 @@ def recenterRescale (f : KleinerLottApprox p q ε) (a : X) (hc : 0 < c)
     @KleinerLottApprox.toFun X Y (mX.rescale c hc) (mY.rescale c hc) a (f.toFun a) δ
       (f.recenterRescale a hc hbudget hδ hdomain) x = f.toFun x := rfl
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsProducer
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SelectedZeroPackets
 
-/-!
-# Producer of the final combined LC87 family `LocalChartPackets`
-
-`eventually_nonempty_localChartPackets`: with the standing data `σs, K ≥ 10, A` first, then the
-parameter order of `eventually_nonempty_localChartFamilyEA` through the tolerances `β`, then
-`ζ` and LPA05's constants `εr, δ', Λ'`, `T ≥ 20Λ'`, `e`, the buffer radius `Lmax`, the sequence
-(with `hder` after `hstand`, orientation), and `∃ V ≥ T, ∃ δ < δ'` (LPA02/LPA05, depending on the
-sequence): on ONE tail ONE scale `ρ` with LC02's bounds and a `LocalChartPackets` — the circle, slim
-and edge families with cutoff formulas, curvature buffer, edge coarse-border composite, circle
-adapted-coordinate packets AND the LC80 zero-model family on the same `ρ`.
-
-Proof: `eventually_nonempty_localChartFamilyEA` and `lpa05_selected_zero_packets_with_witnesses`
-applied to the family's own scale (continuous, below LPA01's bound `2 r_p(w')` by LC02), as in
-`eventually_nonempty_localChartFamilyWithZero`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +10,7 @@ open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
 
@@ -39,7 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Producer of the final combined LC87 family.** See the module docstring. -/
 theorem eventually_nonempty_localChartPackets
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

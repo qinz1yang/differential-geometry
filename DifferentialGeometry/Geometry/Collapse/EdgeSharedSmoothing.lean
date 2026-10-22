@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 
-/-!
-# LFR33 (smoothing half): a finite verified edge family shares one distance function
-
-Blueprint 207A, LFR33 (`cor:collapse-finite-edge-family-shared-smoothing`, A:27771–27855). For finitely many
-centers `p ∈ P`, each with a coarse-border chart for the SAME closed set `A` at its own physical scale
-`Δ ρ(p)` (LFR25.1 with `Δ` replaced by `Δ ρ(p)`, as LFR32 supplies for `A = closure E'`) and the LFR25
-curvature hypothesis at that scale, ONE application of LC28 (in the physical metric, on the union of the
-smoothing regions, with value error below all the finitely many tolerances) gives a single nonnegative
-Lipschitz `F` which, at every center, has the LFR27 value, Lipschitz-difference, smoothness and
-nearest-direction gradient clauses on that center's collar. Separate smoothings and their compatibility are
-not needed. The proper disk bundles of LFR28 at each center are NOT claimed (LFR28 is blocked).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +24,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LFR33**, smoothing half, in physical units. -/
 theorem exists_shared_edge_smoothing (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {A : Set M} (hA : IsClosed A) {P : Finset M} (hP : P.Nonempty)
     {Q : M → M → WithLp 2 (ℝ × ℝ)} {ρ : M → ℝ} (hρpos : ∀ x, 0 < ρ x) {Δ τ κ ε μ : ℝ}

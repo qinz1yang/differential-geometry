@@ -139,7 +139,6 @@ private theorem integralRelativeCochainUnionDifference_homology_eq_zero_iff (n :
       neg_zero, map_zero, map_zero, add_zero] at h
     exact h.symm
 
-
 private theorem homology_biprod_fst_add (n : ℕ)
     (A B : CochainComplex (ModuleCat.{u} ℤ) ℕ) (a : A.homology n) (b : B.homology n) :
     (HomologicalComplex.homologyMap (biprod.fst : A ⊞ B ⟶ A) n).hom

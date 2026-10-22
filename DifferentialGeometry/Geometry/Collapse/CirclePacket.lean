@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-/-!
-# LFR07: a supplied circle packet at a two-stratum point (from supplied rank-two coordinates)
-
-Blueprint 207A, LFR07 (`cor:collapse-rank-two-circle-packet`, A:25322–25357). The row's proof applies
-LFR06 (rank-two adapted coordinates, not in the tree) and then the arithmetic proved here.
-
-* `circlePacket_enclosures`: Pythagoras in the `ℓ²` product `ℝ² × Y` turns `|η − Φ| < 1/10`, distortion
-  `≤ β ≤ 1/200` and the tested residual bound `d(v, a) < 1` into the two LC83 enclosures.
-* `exists_cutoff_of_enclosure`: the cutoff `Φ_{a,b}(|η|)`, extended by zero, is smooth with compact
-  support (any radii `0 < a < b ≤ r`).
-* `circlePacket_of_rank_two_coordinates` (LFR07 for supplied coordinates): enclosures, the LC83 packet
-  (`circleFiber_local_model`) and the cutoff `Φ_{8,9}(|η|)`.
-
-Missing for the full row: LFR06's producer of `η` (needs LC78 with inner radius 3 on a 2-splitting and
-a mixed-anchor Gram estimate, `build-logs/resume/request-LFR06-to-X83.md`), and the `S¹`
-identification of the fibre (lane W4-FCb).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -40,10 +22,6 @@ private theorem dist_withLp_two_prod_eq {α β : Type*} [PseudoMetricSpace α]
   rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
   norm_num
 
-/-- **LFR07, enclosure arithmetic.** Let `F` be a pointed `β`-approximation of `(M, q)` by
-`ℝ² × Y` with `β ≤ 1/200`, whose residual coordinate stays within `1` of `a` on `B(q, 200)`, and let
-`η` be within `1/10` of the `ℝ²`-coordinate there. Then `η⁻¹ B(0, 100) ⊆ B(q, 102)` and
-`η⁻¹(0) ⊆ B(q, 2)` on `B(q, 200)` (the two LC83 enclosures, by Pythagoras). -/
 theorem circlePacket_enclosures {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q : M} {a : Y}
     {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
     (hres : ∀ x ∈ ball q 200, dist (F.toFun x).snd a < 1) {η : M → ℝ²}
@@ -84,10 +62,6 @@ theorem circlePacket_enclosures {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q
       (by norm_num)
     exact mem_ball.mpr (by linarith)
 
-
-/-- **LFR07, the cutoff.** If `η` is smooth on an open `W` and `{x ∈ W | ‖η x‖ < r}` lies in a compact
-`K ⊆ W`, then for `0 < a < b ≤ r` the function `ψ(η)` with a smooth radial profile `ψ = 1` on
-`B̄(0, a)`, `ψ = 0` off `B(0, b)`, extended by zero off `W`, is smooth with compact support. -/
 theorem exists_cutoff_of_enclosure {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [T2Space M]
     [ChartedSpace H M] {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
@@ -139,7 +113,6 @@ theorem exists_cutoff_of_enclosure {E H M : Type*} [NormedAddCommGroup E] [Norme
     simp only [ζ, hxW, ite_true]
     exact ψ.one_of_mem_closedBall (by rwa [mem_closedBall, dist_zero_right])
 
-
 section Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -154,13 +127,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LFR07** from supplied rank-two coordinates. On a complete Riemannian manifold let
-`F : (M, q) → ℝ² × Y` be a pointed `β`-approximation, `β ≤ 1/200`, whose residual coordinate stays
-within `1` of `a` on `B(q, 200)` (the tested residual estimate of LC83, e.g. LPA03's
-`exists_simultaneous_circle_residual_threshold`), and let `η : B(q, 200) → ℝ²` be smooth of rank two,
-`2`-Lipschitz, `η(q) = 0`, within `1/10` of the `ℝ²`-coordinate of `F` (LFR06's output after the fixed
-rescaling). Then both LC83 enclosures hold, `η` gives the LC83 packet over `B(0, 100)`, and the
-cutoff `Φ_{8,9}(|η|)` is a smooth compactly supported function on `M`. -/
 theorem circlePacket_of_rank_two_coordinates (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {q : M} {a : Y} {β : ℝ}
     (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)

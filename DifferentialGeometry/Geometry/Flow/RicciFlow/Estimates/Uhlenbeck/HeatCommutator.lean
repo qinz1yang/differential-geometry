@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -888,4 +888,4 @@ theorem uhlenbeck_heat_covariantDerivative_commutator_one
     (fun _ : Fin 1 ↦ b)]
   exact curvatureSlotActionContraction_one R DA a b
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

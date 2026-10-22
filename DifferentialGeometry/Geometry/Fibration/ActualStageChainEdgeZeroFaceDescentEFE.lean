@@ -1,28 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroDescentEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatio
 
-/-!
-# EDP05, zero faces: the descended defining function with its ambient `F` (hdesc data)
-
-Lane S-EDP-FDC3, group G8 (EDP05, zero-face half). Blueprint `master207B.tex`, EDP05
-(B:7040–7090): "For a zero face it is the retained ratio in (ZF)... The ambient defining
-differential for `M₂` is nonzero. Since it is `D(b ∘ f₂)`, one has `db ≠ 0`."
-
-`Gaf02ChainE.edge_zero_face_descent_EFE`: for `q ∈ ∂Z_k` with `f₃ q ∉ K` (`K` closed): an open
-`N ∋ π₂E q` of the block space and `hh = b_k` (`u_k/v_k − 2/5`, smooth on `N`) with
-`y ∈ M₂ ↔ hh(π₂E y) ≥ 0` for every `y` with `π₂E y ∈ N` (G4's `edge_zero_face_M2_local_EFE`
-shrunk to `v_k ≠ 0`), and the ambient `F = hh ∘ π₂E`, smooth at `q` with `dF(q) ≠ 0` (ZSP02's
-global ratio `F_k = r_k` near `∂Z_k`, regular at its zeros, and `hh ∘ π₂E = r_k` everywhere). This is
-exactly the data of `edge_descent_wrap_EFE` (hFeq global).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +35,6 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- **EDP05 along a zero face** (see the module docstring). -/
 theorem edge_zero_face_descent_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsClosed Kb) (k : P.zero.finite_centres.toFinset) {q : X}

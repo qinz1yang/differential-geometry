@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
@@ -52,4 +52,4 @@ theorem radialConeKernel_bounds (p x y : X) :
   unfold radialConeKernel
   constructor <;> nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

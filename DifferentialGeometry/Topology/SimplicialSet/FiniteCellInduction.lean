@@ -11,7 +11,6 @@ universe u
 
 namespace DifferentialGeometry.SSet
 
-
 def isInitialOfIsEmptyNondegenerate (X : _root_.SSet.{u}) [IsEmpty X.N] : IsInitial X := by
   have hbot : (⊥ : X.Subcomplex) = ⊤ := by
     apply le_antisymm bot_le

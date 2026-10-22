@@ -1,30 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryStaticSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowStage
 
-/-!
-# tight window：`Fs = activeStage s`（`s < τ₀`），`Ls = activeStage τ₀`（G4d，S-A14-SURGERY）
-
-`exists_smoothWindow_CPD7` 给出的 stage 区间 `[Fs, Ls]` 可能比 `τ₀` 附近真正用到的更宽，
-于是 `D = backwardSurvivorDomain Fs Ls` 偏小（只含回溯到 `Fs` 仍存活的点）。
-`SmoothDatum_CPD7.restrictRange` 可以把区间收紧到 `[F', L']`（`D` 变大，
-`backwardSurvivorDomain_mono_first`）。本文件把时间集收紧到 `τ₀` 附近的 `J'`，使
-
-* `t ∈ J'`、`t < τ₀` ⇒ `activeStage t = Fs`；
-* `t ∈ J'`、`τ₀ ≤ t` ⇒ `activeStage t = Ls`（`= activeStage τ₀`），
-
-并重新给出 G1 主定理的全部结论（`ι_t`、agreement、光滑性）。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- `τ > 0` 左侧一小段上 active stage 是常值。 -/
 theorem exists_left_const_activeStage_SG (H : ObservedHistory.{u}) {τ : ℝ} (hτ : 0 < τ)
     (h1 : τ ≤ H.horizon) :
     ∃ ρ > 0, ∃ F' : Fin (H.eventCount + 1), ∀ t (h0' : 0 ≤ t) (h1' : t ≤ H.horizon),
@@ -62,10 +47,8 @@ theorem exists_left_const_activeStage_SG (H : ObservedHistory.{u}) {τ : ℝ} (h
 
 section Tight
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- **tight window**：G1 主定理的全部结论（`ι_t`、agreement、光滑性），并且 `t ∈ J`、
-`t < τ₀` ⇒ `activeStage t = Fs`，`τ₀ ≤ t` ⇒ `activeStage t = Ls`（`= activeStage τ₀`）。 -/
 theorem exists_tight_window_SG (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
     (hτ₀ : cores.start < τ₀) (S : ∀ i, Set (cores.model i).Carrier)
     (hS : ∀ i, IsCompact (S i)) (hdom : ∀ i, S i ⊆ cores.domain i τ₀) :
@@ -149,4 +132,4 @@ theorem exists_tight_window_SG (cores : PersistentHyperbolicCores F K) {τ₀ : 
 
 end Tight
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

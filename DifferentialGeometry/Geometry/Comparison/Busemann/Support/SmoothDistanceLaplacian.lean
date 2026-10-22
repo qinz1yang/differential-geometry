@@ -37,7 +37,6 @@ private theorem eventually_mdifferentiable_of_smooth {f : M → ℝ} {x : M}
     (contMDiffAt_iff_contMDiffAt_nhds (by decide)).mp (hf.of_le (by simp))
   exact h.mono fun _ hy => hy.mdifferentiableAt (by simp)
 
-
 theorem laplacian_sub_of_contMDiffAt
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (g : SmoothRiemannianMetric I M) {f h : M → ℝ} {x : M}
@@ -68,7 +67,6 @@ theorem laplacian_sub_of_contMDiffAt
       rw [hcov]
     _ = laplacian (I := I) cov g f x - laplacian (I := I) cov g h x :=
       divergence_sub (I := I) cov hgradf hgradh
-
 
 theorem laplacian_le_of_smooth_upper_support [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f h : M → ℝ} {x : M}

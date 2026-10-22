@@ -53,7 +53,6 @@ private theorem partialDiffeomorph_of_intervalDiffeomorph {R : ℝ} (hR : 0 < R)
     change ((θ.symm (B.symm y) : U) : ℝ) = _
     rw [hb]
 
-
 variable {E H M F G C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
@@ -99,7 +98,6 @@ private theorem exists_conjugate_interval_expansion
       rw [hχ]
       exact (show σ.symm (χ x).2 ∈ Ioo 0 R from hs ▸ σ.map_target' hm).1
 
-
 private theorem cylindrical_opening_cover
     {ι X : Type*} [Finite ι] [TopologicalSpace X]
     {D : ι → Type*} [∀ i, TopologicalSpace (D i)]
@@ -134,7 +132,6 @@ private theorem cylindrical_opening_cover
       obtain ⟨i, p, hp, rfl⟩ := mem_iUnion.mp (not_not.mp hi)
       change R i / 2 ≤ p.2.val at hp
       exact Or.inl (mem_iUnion.mpr ⟨i, p, (div_pos (hR i) (by norm_num : (0 : ℝ) < 2)).trans_le hp, rfl⟩)
-
 
 private theorem exists_partialDiffeomorph_cylindricalCore
     {ι : Type*} [Finite ι] {D : ι → Type*}
@@ -244,7 +241,6 @@ private theorem exists_partialDiffeomorph_cylindricalCore
   rw [hfix' hx] at hi
   exact hi
 
-
 theorem exists_diffeomorph_interior_cylindricalCore
     {ι : Type*} [Finite ι] {D : ι → Type*}
     [∀ i, TopologicalSpace (D i)] [∀ i, ChartedSpace G (D i)]
@@ -330,7 +326,6 @@ private theorem isClosedEmbedding_inward_cylinder
   apply (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
   exact A.continuousOn.mono (fun p hp => hsource p.1 p.2 hp.2.1)
 
-
 private theorem exists_disjoint_inward_cylinders
     {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
     {C : ι → Type*} [∀ i, TopologicalSpace (C i)] [∀ i, CompactSpace (C i)]
@@ -400,7 +395,6 @@ private theorem exists_disjoint_inward_cylinders
   · exact hi.2 (mem_iUnion.mpr ⟨⟨j, hij.symm⟩, hj⟩)
   · exact disjoint_left.mp (hUd i j hij) hi.1 hj.1
 
-
 variable {E H M F G C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
@@ -445,7 +439,6 @@ private theorem exists_inward_cylinder_chart
     apply Ψ.left_inv'
     rw [hs]
     exact hp
-
 
 private theorem cylindricalCore_inward_shift
     {ι X : Type*} {D : ι → Type*}

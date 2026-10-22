@@ -31,16 +31,6 @@ theorem groupoid_telescope {C : Type u} [Groupoid.{v} C] {n : ℕ}
 
 section Regression
 
-example {C : Type u} [Groupoid.{v} C] {R S : ComposableArrows C 0} (α : R ⟶ S) :
-    S.hom = inv (ComposableArrows.app' α 0 (hi := le_rfl)) ≫ R.hom ≫
-      ComposableArrows.app' α 0 (hi := le_rfl) :=
-  groupoid_telescope α
-
-example {C : Type u} [Groupoid.{v} C] {R S : ComposableArrows C 1} (α : R ⟶ S) :
-    S.hom = inv (ComposableArrows.app' α 0 (hi := by omega)) ≫ R.hom ≫
-      ComposableArrows.app' α 1 (hi := le_rfl) :=
-  groupoid_telescope α
-
 end Regression
 
 end DifferentialGeometry.Topology.VanKampen

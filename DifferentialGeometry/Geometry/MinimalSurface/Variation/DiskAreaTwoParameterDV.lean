@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
 
-/-!
-# G2（S-A10-DERIV）：`Ā(t) = Area_{G t}(Φ_t ∘ u)` 的 two-parameter derivative
-
-固定 minimal disk `u`（conformal + harmonic w.r.t. `G t₀`），metric family `G`
-（`MetricFamilySmoothOn D G`）与 isotopy family `Φ : ℝ → M ≃ₘ M`（jointly smooth，
-`Φ t₀ = refl`）。已跟踪的 `SmoothDiskExtension.hasDerivAt_area_isotopy_flux`
-（`DiskFirstVariation.lean`）已经给出 **joint** 导数
-`metricTerm − fluxTerm`，所以这里不需要从两个单参数定理做 chain rule；本文件把结论
-重新包装成 IMS09 的形状，并证明两个 partial derivative 的分解：
-
-* `∂_G`：`t ↦ Area_{G t}(u)`（固定盘，metric variation 项 `m`），
-* `∂_Φ`：`s ↦ Area_{G t₀}(Φ_s ∘ u)`（固定度量，isometric flux 项 `−f`），
-* total：`t ↦ Area_{G t}(Φ_t ∘ u)` 的导数 `m − f`。
-
-没有新 def / structure；`M` 紧、`E` 有限维（与已跟踪定理相同）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,10 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-/-- G2 主定理（two-parameter `HasDerivAt`）：`m` 为 metric variation 项
-`∫_{closedBall} diskMapMetricVariationDensity G t₀ U`，`f` 为 boundary flux 项
-`∫ θ, ⟨W, ν_in⟩ √λ`（`W` 为 `Φ` 在 `t₀` 的 velocity）。三个导数：固定盘的度量偏导、
-固定度量的等距偏导、以及联合导数 `m − f`。 -/
 theorem SmoothDiskExtension.hasDerivAt_area_two_parameter_DV
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -72,7 +51,6 @@ theorem SmoothDiskExtension.hasDerivAt_area_two_parameter_DV
   rw [hzero, zero_sub] at h2
   exact ⟨h1, h2, h3⟩
 
-/-- 一般分析引理：`HasDerivAt f d t₀` 且 `d < b` ⇒ 右邻域上 `f s < f t₀ + b (s - t₀)`。 -/
 theorem eventually_right_lt_of_hasDerivAt_lt_DV {f : ℝ → ℝ} {d b t₀ : ℝ}
     (hf : HasDerivAt f d t₀) (hdb : d < b) :
     ∀ᶠ s in 𝓝[>] t₀, f s < f t₀ + b * (s - t₀) := by
@@ -83,8 +61,6 @@ theorem eventually_right_lt_of_hasDerivAt_lt_DV {f : ℝ → ℝ} {d b t₀ : �
   have := (abs_le.mp hs).2
   nlinarith [sub_pos.mpr hts']
 
-/-- G2 的 consumer：若 `m - f < b`，则 `Ā s = Area_{G s}(Φ_s ∘ u)` 在 `t₀` 右邻域上
-有一阶上界 `Ā s < Ā t₀ + b (s - t₀)`（用到 G2 的 joint derivative 结论）。 -/
 theorem SmoothDiskExtension.area_two_parameter_right_upper_DV
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

@@ -1,27 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuationLeaf
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullCrossingC12X
 
-/-!
-# Strong spatial crossing continuation with full necks: statement and constants (C12X, S16 G2e)
-
-* `εStrong_C12X` : the accuracy threshold `c` of `strongSpatialCrossingContinuation_holds`
-  (`εbar = min ε₁ c` there, `c` independent of `ε₁`), with `crossingStrongEpsW_C12X` for the
-  existential `epsW`.  Taking `ε₁ := ε` is legitimate as soon as `ε ≤ εStrong_C12X`.
-* `StrongSpatialCrossingContinuationFull_C12X` : the tree statement
-  `StrongSpatialCrossingContinuation` on the diagonal `ε₁ := ε` with `HistoryStrongNeckFull_C12X`.
-* `strong_clause_full_of_extendAt_C12X` : untruncated private Leaf lemma.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -30,8 +19,6 @@ private theorem s16b_coneAccuracy_lt : coneAccuracy < 1 / 100 := by
   rw [div_lt_iff₀ (by norm_num)]
   exact lt_of_le_of_lt (min_le_right _ _) (by norm_num)
 
-/-- Accuracy threshold for full strong necks (S16): `ε ≤ εStrong_C12X` lets the strong-neck
-accuracy equal the witness accuracy (same family as `epsilon_cone`). -/
 def εStrong_C12X : ℝ :=
   min coneAccuracy (min ObservedHistory.crossingStrongEpsW_C12X.{u}
     (min crossingNeckAccuracy.{u} crossingWindowNeckAccuracy.{u}))
@@ -46,8 +33,6 @@ theorem εStrong_C12X_le_coneAccuracy : εStrong_C12X.{u} ≤ coneAccuracy :=
 theorem εStrong_C12X_lt : εStrong_C12X.{u} < 1 / 100 :=
   εStrong_C12X_le_coneAccuracy.trans_lt s16b_coneAccuracy_lt
 
-/-- `StrongSpatialCrossingContinuation` on the diagonal `ε₁ := ε`, with full history necks; the
-accuracy constraint is the explicit binder `ε ≤ εStrong_C12X`. -/
 def StrongSpatialCrossingContinuationFull_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     Prop :=
   ∀ ε : ℝ, 0 < ε → ε ≤ εStrong_C12X.{u} →
@@ -123,7 +108,6 @@ def StrongSpatialCrossingContinuationFull_C12X (P₀ : OrientedThreeStage.{u}) (
 
 namespace RetainedCoreHistory
 
-/-- Untruncated `strong_clause_of_extendAt` (Leaf, private there). -/
 theorem strong_clause_full_of_extendAt_C12X (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -180,6 +164,6 @@ theorem strong_clause_full_of_extendAt_C12X (H : RetainedCoreHistory.{u})
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

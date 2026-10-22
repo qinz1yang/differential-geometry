@@ -1,21 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenTensorJets
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedDomainEmbedding
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFlowSlices
-
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -228,7 +227,6 @@ private theorem cylindricalComparison_witness
           (C.close a b hab s hs (e x) (hpoint x)) }
   exact ⟨W, hfmap⟩
 
-
 theorem pointedCylinderFlowLimit_eventually_strongNeckWitness
     {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
     {L : PointedFlowData.{u, 0, 0} (I := I3) X.D} {phi : ℕ → ℕ}
@@ -269,7 +267,6 @@ theorem pointedCylinderFlowLimit_eventually_strongNeckWitness
   exact cylindricalComparison_witness Phi hD hscalar yStar e hmarked hmetric
     epsilon hepsilon hepsilon_one Kbuffer hUbuffer i C hU
 
-
 theorem pointedCylinderFlowLimit_eventually_isStrongNeckCenter
     {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
     {L : PointedFlowData.{u, 0, 0} (I := I3) X.D} {phi : ℕ → ℕ}
@@ -292,4 +289,4 @@ theorem pointedCylinderFlowLimit_eventually_isStrongNeckCenter
     hconvergence yStar e hmarked hmetric epsilon hepsilon hepsilon_one] with i hi
   exact ⟨hi.choose⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

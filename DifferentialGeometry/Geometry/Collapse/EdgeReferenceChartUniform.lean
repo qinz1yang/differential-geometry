@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 
-/-!
-# LFR35 with the row's quantifier order: every sufficiently small coarse error
-
-Blueprint 207A, LFR35 (`lem:collapse-edge-plane-reference`, A:27944–28071): "Choose `τ`
-sufficiently small in terms of these data". Codex X90's producers
-(`exists_coarse_edge_reference_parameters`, `exists_edge_reference_chart_parameters`) state ONE
-`τ` per `Δ`; their anchors are certified only up to that `τΔ`. LFR38 combines the SAME anchors with
-LFR36's vertical estimate, whose budget needs the anchor error to be as small as later choices
-demand. Here both producers are re-proved (by X90's own route and suppliers, unchanged) for EVERY
-`τ ≤ τ₀`, and the row's value clause `|χ_x − Φ_x| < 100γ/32` is exported in the stronger form
-`< γ` (X90 proves it internally).
-
-* `exists_coarse_edge_reference_parameters_uniform`
-* `exists_edge_reference_chart_parameters_uniform`
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -35,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 universe uE uH uM
-
 
 theorem exists_coarse_edge_reference_parameters_uniform {β ε R : ℝ}
     (hβ : 0 < β) (hβsmall : β < 1 / 100)
@@ -471,6 +454,5 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
         planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y) j)| ≤ _
     rw [edgeReferenceCoordinates_derivative (hfAt y hy305)]
     simpa only [div_eq_inv_mul] using ht.le
-
 
 end DifferentialGeometry.Geometry.Collapse

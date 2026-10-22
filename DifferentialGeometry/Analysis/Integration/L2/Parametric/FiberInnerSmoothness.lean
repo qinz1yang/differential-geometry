@@ -12,9 +12,7 @@ import Mathlib.Analysis.Normed.Group.Bounded
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 
-
 noncomputable section
-
 
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -388,7 +386,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
 
 theorem contDiff_integral_fiberInner_of_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)

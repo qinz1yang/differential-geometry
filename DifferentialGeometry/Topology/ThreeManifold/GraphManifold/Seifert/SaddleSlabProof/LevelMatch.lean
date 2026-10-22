@@ -1,16 +1,6 @@
 import DifferentialGeometry.Topology.Diffeomorph.Translation
 import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 
-/-!
-# Matching the levels of two slabs
-
-Lane RG03c. `exists_levelMatch`: for `δ ≥ 0`, `a < c - δ`, `c + δ < b`, `a' < c' - δ` and
-`c' + δ < b'` there is an increasing diffeomorphism `ψ` of `ℝ` with `ψ a = a'` and `ψ b = b'`
-which is the translation `t ↦ t - c + c'` on `[c - δ, c + δ]`. It is a translation followed by
-two compactly supported pushes (`exists_isotopy_translation_in_open`), one on each side of the
-middle interval.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +8,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 def realShift (d : ℝ) : ℝ ≃ₘ[ℝ] ℝ where
   toEquiv := Equiv.addRight d
@@ -74,4 +64,4 @@ theorem exists_levelMatch {a b c a' b' c' δ : ℝ} (hδ : 0 ≤ δ) (ha : a < c
       hRfix (t + (c' - c)) (by rw [mem_Ioi, not_lt]; linarith [ht.2])]
     ring
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

@@ -18,7 +18,6 @@ def interiorIndexSum : ℤ :=
     (hisolated p (hfinite.mem_toFinset.mp p.property))
     (hinterior p (hfinite.mem_toFinset.mp p.property))
 
-
 theorem interiorIndexSum_eq_finsum :
     interiorIndexSum I V hfinite hisolated hinterior =
       ∑ᶠ p : {x | V x = 0}, interiorIndex I V p
@@ -29,13 +28,11 @@ theorem interiorIndexSum_eq_finsum :
     (f := fun p : {x | V x = 0} => interiorIndex I V p
       (hisolated p p.property) (hinterior p p.property))
 
-
 theorem interiorIndexSum_eq_zero_of_nonzero (hzero : ∀ x, V x ≠ 0) :
     interiorIndexSum I V hfinite hisolated hinterior = 0 := by
   let : IsEmpty {x | V x = 0} := ⟨fun x => hzero x x.property⟩
   rw [interiorIndexSum_eq_finsum]
   exact finsum_of_isEmpty _
-
 
 theorem interiorIndexSum_eq_zero_of_zeroSet_eq_empty (hzero : {x | V x = 0} = ∅) :
     interiorIndexSum I V hfinite hisolated hinterior = 0 := by
@@ -133,13 +130,11 @@ theorem interiorIndexSumOn_eq_of_germ (W : ∀ x : M, TangentSpace I x)
     _ = _ := finsum_comp_equiv e (f := fun p : {x | W x = 0 ∧ x ∈ S} =>
       interiorIndex I W p (hWisolated p p.property.1) (hWinterior p p.property.1))
 
-
 @[simp]
 theorem interiorIndexSumOn_empty :
     interiorIndexSumOn I V hfinite hisolated hinterior ∅ = 0 := by
   classical
   simp [interiorIndexSumOn]
-
 
 @[simp]
 theorem interiorIndexSumOn_univ :
@@ -147,7 +142,6 @@ theorem interiorIndexSumOn_univ :
       interiorIndexSum I V hfinite hisolated hinterior := by
   classical
   simp [interiorIndexSumOn,interiorIndexSum]
-
 
 theorem interiorIndexSumOn_add_compl (S : Set M) :
     interiorIndexSumOn I V hfinite hisolated hinterior S +
@@ -159,7 +153,6 @@ theorem interiorIndexSumOn_add_compl (S : Set M) :
     (fun p : hfinite.toFinset => p.val ∈ S)
     (fun p => interiorIndex I V p (hisolated p (hfinite.mem_toFinset.mp p.property))
       (hinterior p (hfinite.mem_toFinset.mp p.property)))
-
 
 theorem interiorIndexSumOn_union {S T : Set M} (hST : Disjoint S T) :
     interiorIndexSumOn I V hfinite hisolated hinterior (S ∪ T) =

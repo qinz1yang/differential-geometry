@@ -3,13 +3,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# Finite-order inverse patches at intrinsic interior points
-
-Actual interior charts reduce the derivative criterion to the existing finite-order inverse
-function theorem, allowing different model spaces of the same finite dimension.
--/
-
 set_option autoImplicit false
 
 noncomputable section

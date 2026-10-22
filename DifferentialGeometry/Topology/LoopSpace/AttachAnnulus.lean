@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
 import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Metric
@@ -19,15 +11,12 @@ namespace DifferentialGeometry.Topology
 
 variable {Q : Type*}
 
-
 def attachDiskAnnulus (u : ℂ → Q) (H : ℝ × loopCircle → Q) (z : ℂ) : Q :=
   if ‖z‖ ≤ 1 / 2 then u ((2 : ℝ) • z) else H (polarAnnulusCoordinates z)
 
 theorem attachDiskAnnulus_inner (u : ℂ → Q) (H : ℝ × loopCircle → Q)
     {z : ℂ} (hz : ‖z‖ ≤ 1 / 2) : attachDiskAnnulus u H z = u ((2 : ℝ) • z) :=
   ite_eq_left hz
-
-
 
 theorem attachDiskAnnulus_outer (u : ℂ → Q) (H : ℝ × loopCircle → Q)
     (hglue : ∀ θ : loopCircle, u (AddCircle.toCircle θ : ℂ) = H (0, θ))
@@ -49,12 +38,9 @@ theorem attachDiskAnnulus_outer (u : ℂ → Q) (H : ℝ × loopCircle → Q)
     rw [htwo, ← hθ, hglue, hp]
   · exact ite_eq_right hzin
 
-
 theorem attachDiskAnnulus_boundary (u : ℂ → Q) (H : ℝ × loopCircle → Q) (θ : loopCircle) :
     attachDiskAnnulus u H (AddCircle.toCircle θ : ℂ) = H (1, θ) := by
   rw [attachDiskAnnulus, ite_eq_right (by rw [Circle.norm_coe]; norm_num), polarAnnulusCoordinates_outer]
-
-
 
 theorem attachDiskAnnulus_lipschitz [PseudoEMetricSpace Q]
     {u : ℂ → Q} {H : ℝ × loopCircle → Q} {Ku Kh : ℝ≥0}

@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-/-!
-Actual ambient intrinsic rays have a uniform initial minimizing prefix. A longer minimizing
-prefix excludes conjugate points at every alive time, supplying actual Jacobi comparison data.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -3,7 +3,7 @@ import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem abs_sub_le_of_common_scale {a b R : ℝ}
     (ha : 3 * R / 4 ≤ a ∧ a ≤ 5 * R / 4)
@@ -81,4 +81,4 @@ theorem scale_bounds_on_closedBall {P : Type*} [PseudoMetricSpace P]
   have hb : |ρ q - ρ p| ≤ ρ p / 4 := by nlinarith
   exact ⟨by linarith [(abs_le.mp hb).1], by linarith [(abs_le.mp hb).2]⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

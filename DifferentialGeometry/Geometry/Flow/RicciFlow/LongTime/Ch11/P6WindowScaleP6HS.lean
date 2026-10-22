@@ -2,48 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10CrossSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointAssemblyC11G
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterAgeObject_P6N
 
-/-!
-# CX-J10DIST `hscale` 的 producer 与窗口 neck 合同（O-CH11-HSCALE，后缀 `_P6HS`）
-
-`exists_crossSlab_ceiling_CXJD` 的 PROVISIONAL binder `hscale`：窗口内（`a < time e⁺`）每个 event 的
-`2·max{3/r², 2·Q_b·R} < static neck.scale`。两项分别来自：
-
-* **3/r² 项（免费）**：K 单位（`c = r²` 重标度）下种子半径 `r = 1`，`R_k ≥ k+1 → ∞`、`Q_b ≥ 1`
-  ⇒ 最终 `3/1² ≤ 2·Q_b·R_k`（`three_div_le_of_tendsto_P6HS`），`max` 塌成 `2·Q_b·R` 项；
-  Ho 单位即 `R·r² → ∞`。不需要 records。
-* **2·Q_b·R 项**：records 的精细 scale 下界 `inv_two_mul_delta_sq_lt_static_scale_C11G`
-  （`Λδ(τ) ≤ 1/2` ⇒ `(2δ(τ)⁴ρ(τ)²)⁻¹ < scale`，`τ = time e⁺`）把它归结为 P6GEO `hsep` 形
-  `4·max{3/r², 2Q_bR}·δ(τ)⁴ρ(τ)² ≤ 1`（G1a `hscale_of_fineBudget_P6HS`，PROVED）。
-  `δ(τ) → 0` 由 HRECDELTA（`Tendsto q.delta atTop (𝓝 0)`）+ 窗口事件时刻 → ∞ 付
-  （`eventually_windowDelta_le_rescale_P6HS`：Ho 时刻 `c·τ ≥ c·a → ∞`）。
-  **缺口** = `R·ρ(τ)²` 有界：hOpen8 只给 Tn 时刻 `R ≤ ρ_K(Tn)⁻²`，`CutoffParameters` 对 `neckRadius`
-  无单调/窗口比较，J6 `(n+1)·max((n+1)/c, Qs) ≤ scale` 与 J10 `c·Qs < R` 方向相反。
-  ⇒ 合同 **`WindowNeckScaleBudget_P6HS`**：窗口事件时刻版 `R ≤ ρ_H(time e⁺)⁻²`（hOpen8 Tn 行的逐事件
-  加强；owner = selection / P6GEO records）。G1b/G1c 在合同 + δ 衰减下产出 `hscale`（PROVISIONAL[合同]）。
-* 证书：`not_windowBudget_of_TnLine_P6HS`（ℝ 反例：antitone ρ 在窗口内跳变，Tn 行与任意小 δ 下
-  hsep 形仍失败）；`not_hscale_of_J6_J10_P6HS`（J6 ∧ J10 推不出 K 单位 `hscale`）。
-* G2 `exists_crossSlab_ceiling_windowNeck_P6HS`：`exists_crossSlab_ceiling_CXJD` 的 `hscale` 槽由 G1b 以
-  **同一** `records` witness 填上（同一 `ε₀`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-! ## G1a：精细 scale 下界 ⇒ `M < scale`（PROVED） -/
-
-/-- **G1a（`_P6HS`，PROVED）**：单 history `H`、records 族（参数 `p`）；窗口内（`a < time e⁺`）每个
-event `Λ·δ(τ) ≤ 1/2` 且 hsep 形 `2·M·δ(τ)⁴ρ(τ)² ≤ 1` ⇒ `M < static neck.scale`
-（`inv_two_mul_delta_sq_lt_static_scale_C11G` 的窗口版；`M := 2·max{3/r², 2Q_bR}` 即 CXJD `hscale`）。 -/
 theorem hscale_of_fineBudget_P6HS {H : ObservedHistory.{u}} {p : CutoffParameters} {T₀ a M : ℝ}
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
     (hbud : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
@@ -64,28 +35,15 @@ theorem hscale_of_fineBudget_P6HS {H : ObservedHistory.{u}} {p : CutoffParameter
     linarith
   exact h2.trans_lt hlow
 
-/-! ## 合同：窗口事件时刻 neck 界 -/
-
-/-- **合同 `WindowNeckScaleBudget_P6HS`（PROVISIONAL；owner = selection / P6GEO records）**：窗口内
-（`T₀ ≤ time e⁺`、`a < time e⁺`）每个 event 的时刻 `τ = time e⁺` 上 `R ≤ ρ_H(τ)⁻²`。
-这是 hOpen8 现有 Tn 行 `R ≤ ρ_K(Tn)⁻²` 的逐事件加强。已有行推不出它：`CutoffParameters` 对
-`neckRadius` 没有单调性或窗口比较，`τ ≠ Tn`（ℝ 反例 `not_windowBudget_of_TnLine_P6HS`）；
-J6 / J10 只给 `scale` 的阈值下界和 `R` 的阈值下界，方向相反（`not_hscale_of_J6_J10_P6HS`）。 -/
 def WindowNeckScaleBudget_P6HS (H : ObservedHistory.{u}) (p : CutoffParameters)
     (T₀ a R : ℝ) : Prop :=
   ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
     R ≤ (p.neckRadius (H.time e.succ) ^ 2)⁻¹
 
-/-- 合同的 inhabitant（形状非空）：`R ≤ 0` 时平凡成立。 -/
 theorem windowNeckScaleBudget_of_nonpos_P6HS (H : ObservedHistory.{u}) (p : CutoffParameters)
     (T₀ a : ℝ) {R : ℝ} (hR : R ≤ 0) : WindowNeckScaleBudget_P6HS H p T₀ a R :=
   fun _ _ _ => hR.trans (inv_nonneg.mpr (sq_nonneg _))
 
-/-! ## G1b：合同 + 窗口 δ 小 + 3/r² 项 ⇒ CXJD `hscale` 逐字（PROVISIONAL[合同]） -/
-
-/-- **G1b（`_P6HS`）**：records + 合同 `WindowNeckScaleBudget_P6HS` + 窗口 δ 小（`Λδ ≤ 1/2`、
-`8·Q_b·δ⁴ ≤ 1`）+ 3/r² 项 `3/r² ≤ 2Q_bR`（K 单位 `r = 1` 时由 `R ≥ 3/2`、`Q_b ≥ 1` 免费）
-⇒ `exists_crossSlab_ceiling_CXJD` 的 `hscale` 逐字。 -/
 theorem hscale_of_windowNeck_P6HS {H : ObservedHistory.{u}} {p : CutoffParameters}
     {T₀ a R r Qb : ℝ}
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
@@ -110,10 +68,6 @@ theorem hscale_of_windowNeck_P6HS {H : ObservedHistory.{u}} {p : CutoffParameter
   rw [max_eq_right h3]
   linarith
 
-/-! ## G1c：序列层（δ 衰减）⇒ ∀ᶠ k `hscale`（PROVISIONAL[合同]） -/
-
-/-- 窗口 δ 小的 K 单位桥：`q.delta → 0`（HRECDELTA `hδlim`）且 Ho 窗口底 `c_k·a_k → ∞` ⇒ 对重标度参数
-`q.rescale_P6N c_k`，最终窗口内每个事件 `δ_K(τ) = q.delta(c_k τ) ≤ ε`。 -/
 theorem eventually_windowDelta_le_rescale_P6HS (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
     {c : ℕ → ℝ} (hc : ∀ k, 0 < c k) {a : ℕ → ℝ} (hδlim : Tendsto q.delta atTop (𝓝 0))
     (hca : Tendsto (fun k => c k * a k) atTop atTop) {ε : ℝ} (hε : 0 < ε) :
@@ -124,7 +78,6 @@ theorem eventually_windowDelta_le_rescale_P6HS (H : ℕ → ObservedHistory.{u})
   change q.delta (c k * (H k).time e.succ) ≤ ε
   exact (hT _ (hk.trans (mul_le_mul_of_nonneg_left hae.le (hc k).le))).le
 
-/-- 窗口 δ 小的 Ho 单位桥（不重标度）：`q.delta → 0` 且窗口底 `a_k → ∞`。 -/
 theorem eventually_windowDelta_le_P6HS (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
     {a : ℕ → ℝ} (hδlim : Tendsto q.delta atTop (𝓝 0)) (ha : Tendsto a atTop atTop) {ε : ℝ}
     (hε : 0 < ε) :
@@ -134,8 +87,6 @@ theorem eventually_windowDelta_le_P6HS (H : ℕ → ObservedHistory.{u}) {q : Cu
   filter_upwards [ha.eventually_ge_atTop T] with k hk e hae
   exact (hT _ (hk.trans hae.le)).le
 
-/-- 3/r² 项的免费来源（K 单位 `r = 1`）：`R_k → ∞`（如 `R_k ≥ k+1`）、`Q_b ≥ 1` ⇒ 最终
-`3/1² ≤ 2·Q_b·R_k`。 -/
 theorem three_div_le_of_tendsto_P6HS {R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Qb)
     (hRlim : Tendsto R atTop atTop) :
     ∀ᶠ k in atTop, 3 / (1 : ℝ) ^ 2 ≤ 2 * (Qb * R k) := by
@@ -145,9 +96,6 @@ theorem three_div_le_of_tendsto_P6HS {R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Q
   rw [h1]
   linarith
 
-/-- **G1c（`_P6HS`，序列层）**：records 族（参数 `p k`，`recenterConstant ≤ Λ`）+ 窗口 δ → 0
-（`hδW`，由 `eventually_windowDelta_le_rescale_P6HS` / `eventually_windowDelta_le_P6HS` 付）+ 合同
-最终成立 + 3/r² 项最终成立 ⇒ 最终 CXJD `hscale`。 -/
 theorem hscale_eventually_of_windowNeck_P6HS (H : ℕ → ObservedHistory.{u})
     {p : ℕ → CutoffParameters} {T₀ a R r : ℕ → ℝ} {Qb Λ : ℝ} (hQb : 1 ≤ Qb)
     (hΛ : ∀ k, (p k).recenterConstant ≤ Λ)
@@ -183,9 +131,6 @@ theorem hscale_eventually_of_windowNeck_P6HS (H : ℕ → ObservedHistory.{u})
   have h8 := mul_le_mul_of_nonneg_left hd4 (show (0 : ℝ) ≤ 8 * Qb by linarith)
   exact ⟨by linarith, by linarith⟩
 
-/-- **G1c′（K 单位装配，`_P6HS`）**：`H k` 上的 records 用重标度参数 `q.rescale_P6N c_k`（`c_k = r_k²`），
-种子半径 `1`；HRECDELTA `hδlim` + Ho 窗口底 `c_k a_k → ∞` + `R_k → ∞` + `Q_b ≥ 1` + 合同最终成立
-⇒ 最终 CXJD `hscale`（`r = 1` 形）。唯一 PROVISIONAL 项 = 合同 `hW`。 -/
 theorem hscale_eventually_rescale_P6HS (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
     {c : ℕ → ℝ} (hc : ∀ k, 0 < c k) {T₀ a R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Qb)
     (records : ∀ k (e : Fin (H k).eventCount), T₀ k ≤ (H k).time e.succ →
@@ -202,11 +147,6 @@ theorem hscale_eventually_rescale_P6HS (H : ℕ → ObservedHistory.{u}) {q : Cu
     (fun _ hε => eventually_windowDelta_le_rescale_P6HS H hc hδlim hca hε) hW
     (three_div_le_of_tendsto_P6HS hQb hRlim)
 
-/-! ## 证书：已有行推不出合同 / hscale -/
-
-/-- **证书 1（`_P6HS`）**：hOpen8 的 Tn 行 `R = ρ(Tn)⁻²` 加任意小 `δ(τ) = d` 推不出窗口事件 `τ < Tn` 的
-hsep 形：取 antitone `ρ = 1_{t<1} + d²·1_{t≥1}`（Perelman 阶梯型），`Tn = 1`、`τ = 0`，
-`4·(2Q_bR)·d⁴ρ(0)² = 8Q_b > 1`。 -/
 theorem not_windowBudget_of_TnLine_P6HS {Qb d : ℝ} (hQb : 1 ≤ Qb) (hd0 : 0 < d) (hd1 : d < 1) :
     ∃ ρ : ℝ → ℝ, Antitone ρ ∧ (∀ t, 0 < ρ t) ∧ ρ 1 = d ^ 2 ∧
       1 < 4 * (2 * (Qb * (ρ 1 ^ 2)⁻¹)) * (d ^ 4 * ρ 0 ^ 2) := by
@@ -230,8 +170,6 @@ theorem not_windowBudget_of_TnLine_P6HS {Qb d : ℝ} (hQb : 1 ≤ Qb) (hd0 : 0 <
     rw [h11, mul_one]
     linarith
 
-/-- **证书 2（`_P6HS`）**：J6 records 下界 `(n+1)·max((n+1)/c, Qs) ≤ scale_Ho` 与 J10 `c·Qs < R`
-推不出 K 单位 `hscale`（`scale_K = c·scale_Ho`，`r = 1`）：`R` 没有上界（`c = Qs = scale = 1`、`R = 2`）。 -/
 theorem not_hscale_of_J6_J10_P6HS (Qb : ℝ) :
     ∃ (c Qs sc R : ℝ) (n : ℕ), 0 < c ∧ ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c) Qs ≤ sc ∧
       c * Qs < R ∧ ¬ (2 * max (3 / (1 : ℝ) ^ 2) (2 * (Qb * R)) < c * sc) := by
@@ -242,15 +180,12 @@ theorem not_hscale_of_J6_J10_P6HS (Qb : ℝ) :
 
 namespace ObservedHistory
 
-/-- **G2（`_P6HS`）**：`exists_crossSlab_ceiling_CXJD` 逐字，只把 `hscale` 槽换成 G1b 的前提
-（合同 `WindowNeckScaleBudget_P6HS`、窗口 δ 小、3/r² 项）；证明里 `hscale` 由
-`hscale_of_windowNeck_P6HS` 以**同一** `records` witness 产出，喂回 CXJD（同一 `ε₀`）。 -/
 theorem exists_crossSlab_ceiling_windowNeck_P6HS :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -314,4 +249,4 @@ theorem exists_crossSlab_ceiling_windowNeck_P6HS :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

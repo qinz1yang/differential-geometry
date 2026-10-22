@@ -13,10 +13,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
@@ -88,7 +88,7 @@ theorem exists_horn_normalized_neck_compact_side_exclusion_tolerance :
   exact hexclude ε (hε.trans (min_le_left _ _)) positiveHornDomain D.slab.terminalRegularOpen
     D.terminal.metric N.center nk (P.positiveHornMap c e) hf hall hnc S (hS.trans hcenters.symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -97,10 +97,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private def hornLineHomeomorph : NeckCylinder ≃ₜ positiveHornDomain where
   toFun q := ⟨(q.1,Real.exp q.2),mem_univ _,Real.exp_pos _⟩
@@ -276,7 +276,6 @@ theorem exists_horn_neck_end_separation_tolerance :
     · simpa only [Real.exp_log (Θ _).property.2] using Real.exp_lt_exp.mpr h.1
     · simpa only [Real.exp_log (Θ _).property.2] using Real.exp_lt_exp.mpr h.2
 
-
 theorem exists_deep_horn_neck_end_separation_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
@@ -326,4 +325,4 @@ theorem exists_deep_horn_neck_end_separation_tolerance :
     ((Nat.ceil_le_floor_add_one ε⁻¹).trans hk) Θ hΘ hmap
   exact ⟨Θ,hΘ,hmap,hdepth,p,R,hR,hfrontl,hfrontr,hcll,hclr,hfullcompact,hcompact,hlo,hhi,hband⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

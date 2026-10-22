@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPiecesBCF2K
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholdsBSTD1
 
-/-!
-# BCF02's numerical premises: satisfiability, order, and what the boundary register gives
-
-The compactness `BoundaryCompactSlimChoice.isCompact_edgePiece_BCF2K` (lane BCF2-K, G5) takes
-register inequalities on the supply's parameters as explicit numerical premises (lead's decision,
-13:3x). This file checks them:
-
-* `bcf02_register_thresholds_BCF2K` (ORDER): `Δ` first; `σ(Δ) = bcf02Sigma_BCF2K Δ`,
-  `η(Δ) = bcf02Eta_BCF2K Δ` follow; then thresholds `b₀, μ₀, Λ₀ > 0` depending on `Δ` only such
-  that every `b < b₀`, `μ < μ₀`, `Λ < Λ₀` meets the requests on `b`, `μ`, `Λ`; the lower requests on
-  `T`, `L_max` and the BCP04.a index `n` hold on a tail.
-* `bcf02_register_example_BCF2K` (SATISFIABILITY): for every `Δ ≥ 2` there are values of all
-  parameters meeting ALL premises at once (all positive).
-* `bcf02_register_given_BCF2K` (REGISTER): the premises the early choice `BoundaryEarlyOver_BSTD1`
-  already gives (with the fields used): `Δ ≥ 2` (`β₂_pos`, `β₂_lt`, `Δ_gt`), `0 ≤ Λ` (`Λ_pos`),
-  `μ ≤ 10⁻⁸` (`μ_le8`), `τ ≤ 10⁻⁸` (`τ_pos`, `τ_sqrt`, `ε_le8`), `0 ≤ σs ≤ 1/100` (`σs_pos`,
-  `σs_le`), `b < 10⁻⁶` and `b(2(20Δ + 1)) ≤ 1` (`b_pos`, `b_inv`, with `Δ ≥ 2`), `s < 10⁻⁶`
-  (`s_lt_b'`, `b'_lt`), `10⁶ΔΛ < 10⁻⁵` (`Λ_pos`, `Λ_c5`, `s'_lt`). The remaining premises
-  (`σc ≤ 1/1000`, `T ≥ 1000Δ`, `β₂ < 10⁻⁶`, `μΔ < 10⁻⁴`, `b ≤ η(Δ)`, `3b ≤ σ(Δ)`,
-  `σ(Δ)⁻¹ ≤ L_max`, `1140Δ ≤ 35n`) are NOT given by the register (REGISTER GAP, reported).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,11 +9,6 @@ open Set Function Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The order of BCF02's numerical requests** (`Δ` first, then `σ(Δ)`, `η(Δ)`, then the
-thresholds): for `Δ ≥ 2` there are `b₀, μ₀, Λ₀ > 0` (functions of `Δ`) such that every `b < b₀`
-has `b < 10⁻⁶`, `b ≤ η(Δ)`, `3b ≤ σ(Δ)`, `b(2(20Δ + 1)) ≤ 1`; every `μ < μ₀` has `μ ≤ 10⁻⁸`,
-`μΔ < 10⁻⁴`; every `Λ < Λ₀` has `10⁶ΔΛ < 10⁻⁵`; and the BCP04.a index meets `1140Δ ≤ 35n` on a
-tail `n ≥ n₀` (the lower requests `T ≥ 1000Δ`, `L_max ≥ σ(Δ)⁻¹` are free choices after `Δ`). -/
 theorem bcf02_register_thresholds_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ b₀ μ₀ Λ₀ : ℝ, 0 < b₀ ∧ 0 < μ₀ ∧ 0 < Λ₀ ∧
       (∀ b, b < b₀ → b < 1 / 1000000 ∧ b ≤ bcf02Eta_BCF2K Δ ∧ 3 * b ≤ bcf02Sigma_BCF2K Δ ∧
@@ -80,9 +53,6 @@ theorem bcf02_register_thresholds_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     have h1 : 1140 * Δ / 35 ≤ (n : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hn)
     linarith only [h1]
 
-/-- **BCF02's numerical premises are satisfiable at once** (for every `Δ ≥ 2`): positive values of
-`Λ, μ, τ, σc, σs, b, s, β₂, T, L_max` and an index `n` meeting every numerical premise of
-`BoundaryCompactSlimChoice.isCompact_edgePiece_BCF2K` simultaneously. -/
 theorem bcf02_register_example_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ Λ μ τ σc σs b s β₂ T Lmax : ℝ, ∃ n : ℕ,
       0 < Λ ∧ 0 < μ ∧ 0 < τ ∧ 0 < σc ∧ 0 < σs ∧ 0 < b ∧ 0 < s ∧ 0 < β₂ ∧ 0 < Lmax ∧
@@ -102,11 +72,6 @@ theorem bcf02_register_example_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     by norm_num, by norm_num, hn n₀ le_rfl, le_rfl, by norm_num, by norm_num, hb1, by norm_num,
     by norm_num, le_rfl, hb2, hb3, hb4, hΛ (Λ₀ / 2) (by linarith only [hΛ₀]), hμ2⟩
 
-/-- **What the boundary register already gives** (early choice `E : BoundaryEarlyOver_BSTD1 Θ`):
-`2 ≤ Δ` (`β₂_pos`, `β₂_lt`, `Δ_gt`), `0 ≤ Λ` (`Λ_pos`), `μ ≤ 10⁻⁸` (`μ_le8`), `τ ≤ 10⁻⁸`
-(`τ_pos`, `τ_sqrt`, `ε_le8`), `0 ≤ σs ≤ 1/100` (`σs_pos`, `σs_le`), `b < 10⁻⁶` and
-`b(2(20Δ + 1)) ≤ 1` (`b_pos`, `b_inv`), `s < 10⁻⁶` (`s_pos`, `s_lt_b'`, `b'_lt`), `10⁶ΔΛ < 10⁻⁵`
-(`Λ_pos`, `Λ_c5`, `s'_lt`). -/
 theorem bcf02_register_given_BCF2K {Θ : BoundaryProducerThresholds_BSTD1}
     (E : BoundaryEarlyOver_BSTD1 Θ) :
     2 ≤ E.Δ ∧ 0 ≤ E.Λ ∧ E.μ ≤ 1 / 10 ^ 8 ∧ E.τ ≤ 1 / 10 ^ 8 ∧ 0 ≤ E.σs ∧ E.σs ≤ 1 / 100 ∧
@@ -119,7 +84,6 @@ theorem bcf02_register_given_BCF2K {Θ : BoundaryProducerThresholds_BSTD1}
       rw [lt_div_iff₀ E.β₂_pos]
       linarith only [E.β₂_lt]
     linarith only [h, E.Δ_gt]
-  -- `τ`: `140√τ < ε²/20 ≤ 10⁻¹⁶/20`
   have hτ : E.τ ≤ 1 / 10 ^ 8 := by
     have hε := E.ε_pos
     have hε2 : E.ε ^ 2 ≤ (1 / 10 ^ 8) ^ 2 := pow_le_pow_left₀ hε.le E.ε_le8 2
@@ -129,7 +93,6 @@ theorem bcf02_register_given_BCF2K {Θ : BoundaryProducerThresholds_BSTD1}
     have h0 := Real.sqrt_nonneg E.τ
     have hsq2 : Real.sqrt E.τ ^ 2 = E.τ := Real.sq_sqrt E.τ_pos.le
     nlinarith only [h0, hsq, hsq2]
-  -- `b`: `100Δ < b⁻¹`
   have hbΔ : E.b * (100 * E.Δ) < 1 := by
     have h := E.b_inv
     have hb := E.b_pos
@@ -143,7 +106,6 @@ theorem bcf02_register_given_BCF2K {Θ : BoundaryProducerThresholds_BSTD1}
   have hb2 : E.b * (2 * (20 * E.Δ + 1)) ≤ 1 := by
     have hb := E.b_pos
     nlinarith only [hb, hΔ, hbΔ]
-  -- `s < b'/10⁵`, `b' < 1/(10⁶Δ)`
   have hs : E.s < 1 / 1000000 := by
     have h1 := E.s_lt_b'
     have h2 := E.b'_lt

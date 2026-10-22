@@ -202,14 +202,12 @@ noncomputable def Diffeomorph.pullbackMetric
         ⟨y, Diffeomorph.pullbackInner g Φ y (Y y) (W y)⟩).2
     rfl
 
-
 theorem Diffeomorph.pullbackMetric_inner
     [T2Space M]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M) (v w : TangentSpace I x) :
     (Diffeomorph.pullbackMetric g Φ).inner x v w
       = g.inner (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w) :=
   pullbackInner_eval g Φ x v w
-
 
 theorem Diffeomorph.pullbackMetric_refl
     [T2Space M]
@@ -239,7 +237,6 @@ theorem Diffeomorph.pullbackMetric_refl
     rfl
   unfold Diffeomorph.pullbackMetric
   congr 1
-
 
 theorem Diffeomorph.pullbackMetric_trans
     {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]

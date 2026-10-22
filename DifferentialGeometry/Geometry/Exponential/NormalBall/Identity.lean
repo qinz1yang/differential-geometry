@@ -48,7 +48,6 @@ def identity {r : ℝ} (hr : 0 < r) : NormalBallChart (I := 𝓘(ℝ, E)) (0 : E
   rw [mfderiv_id]
   rfl
 
-
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
 end

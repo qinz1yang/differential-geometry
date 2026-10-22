@@ -38,7 +38,6 @@ theorem invFunOn_eventuallyEq_symm_on_image
   intro z hz
   exact invFunOn_eqOn_symm Ψ hU hz
 
-
 theorem invFunOn_eqOn_of_eqOn
     [Nonempty M] (Φ : PartialDiffeomorph I J M N n)
     {U : Set M} (hU : U ⊆ Φ.source) {F : M → N}

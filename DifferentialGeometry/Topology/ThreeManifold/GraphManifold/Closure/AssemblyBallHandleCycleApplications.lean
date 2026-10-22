@@ -1,26 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycle
 
-/-!
-# Chapter-14 assembly, item L1: consumers of the ball–handle cycle (group G1)
-
-Regression for erratum E-L1: for a LOOP (`len = 1`, one ball and one handle whose two end disks lie
-on the same ball) the new field `rim_quadrant` follows from the V2 fields `rim_ball` and
-`rim_handle`, because the only pieces are the chart's own ball and handle. `BallHandleCycle.ofLoop`
-builds the corrected structure from exactly the V2 data, and `BallHandleCycle.ofLoop_range_union`
-reads off the set-level decomposition of the union (ball, handle and the two fillets).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1A : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -37,8 +27,6 @@ variable {W : CompactCarrier.{u}}
 
 theorem fin_one_eq (k j : Fin 1) : k = j := Subsingleton.elim k j
 
-/-- **Loop regression (E-L1).** One ball and one handle attached to it at both ends, with the V2
-rim and union data (no `rim_quadrant` input): the corrected `BallHandleCycle` with `len = 1`. -/
 def ofLoop (ball : PieceEmbedding W) (ballModel : ball.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (handle : EdgeHandle W)
     (start_face : handle.endDisk false ⊆ ball.map '' (𝓡∂ 3).boundary ball.Piece)
@@ -104,7 +92,6 @@ def ofLoop (ball : PieceEmbedding W) (ballModel : ball.Piece ≃ₘ⟮𝓡∂ 3,
     simp only [iUnion_const]
     exact union_away
 
-/-- **Consumer.** The union of a loop is the ball, the handle and the two fillets. -/
 theorem ofLoop_range_union (ball : PieceEmbedding W)
     (ballModel : ball.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (handle : EdgeHandle W)
     (start_face : handle.endDisk false ⊆ ball.map '' (𝓡∂ 3).boundary ball.Piece)
@@ -138,4 +125,4 @@ theorem ofLoop_range_union (ball : PieceEmbedding W)
 
 end BallHandleCycle
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

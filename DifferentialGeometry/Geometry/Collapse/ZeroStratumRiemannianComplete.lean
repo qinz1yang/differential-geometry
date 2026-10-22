@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainerExplicit
 
-/-!
-# LC65 and LC76 on complete (possibly non-compact) Riemannian manifolds
-
-The bindings `exists_annular_exact_scale_strainer_riemannian` (LC65) and
-`exists_line_unit_ball_splitting_parameter_riemannian` (LC76) of `ZeroStratumRiemannian.lean` assume
-a CLOSED manifold (`[CompactSpace M]`), while the rows (`master207A.tex`, LC65 at 23765, LC76 at
-24480) are stated for a complete connected manifold. Here the same conclusions are proved with
-exactly the rows' hypotheses: `g` complete (`RiemannianMetricComplete g`), `M` connected, and
-`sec_g ≥ -(1/60)²` on the `g`-ball of radius `400` about `p`. Compactness was used in three places,
-each replaced:
-
-* segments: Hopf–Rinow for complete metrics (`inducedMetricSpace_segments_of_riemannianMetricComplete`,
-  lane W4-F7d2);
-* four-point comparison: the eight-ball theorem `fourPointComparison_of_sectional_lower_bound_on_eight_ball`
-  directly, with completeness of `inducedMetricSpace g` from `riemannianMetricComplete_iff_inducedMetricSpace`;
-* Hausdorff dimension: the σ-compact bound `dimH_univ_le_finrank_of_riemannian_distance` (Codex X82).
-
-`annular_exact_scale_strainer_riemannian_explicit_of_complete` is LC65 with the blueprint's explicit
-constants `δσ`, `Λσ` (for every blueprint angle `θ`), from `annular_exact_scale_strainer_explicit`.
-
-As in the closed case, the metric kernels only consume four-point comparison on the ball of radius
-`21` (LC65) or `7` (LC76), so the eight-ball theorem needs the curvature bound on radius `168`
-(resp. `56`), inside the row's `400`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +11,7 @@ open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,8 +29,6 @@ section Inputs
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-/-- Four-point comparison at every curvature `-K`, `K ≥ κ`, on the `g`-ball of radius `R`, from
-`sec ≥ -κ` on the `g`-ball of radius `8R`, for a complete metric `g` (no compactness). -/
 theorem inducedMetricSpace_fourPointComparison_levels_of_complete
     {g : SmoothRiemannianMetric I M} (hg : RiemannianMetricComplete (I := I) g) (o : M)
     {κ R : ℝ} (hκ : 0 ≤ κ)
@@ -72,8 +45,6 @@ theorem inducedMetricSpace_fourPointComparison_levels_of_complete
   exact (hsec y hy).mono (by linarith)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- The Hausdorff dimension of every subset of a connected σ-compact manifold, for the distance of
-a smooth metric, is at most the dimension of the model (compact or not). -/
 theorem dimH_le_finrank_inducedMetricSpace (g : SmoothRiemannianMetric I M) (s : Set M) :
     letI := inducedMetricSpace g
     dimH s ≤ Module.finrank ℝ E := by
@@ -81,8 +52,6 @@ theorem dimH_le_finrank_inducedMetricSpace (g : SmoothRiemannianMetric I M) (s :
   exact (dimH_mono (subset_univ s)).trans
     (dimH_univ_le_finrank_of_riemannian_distance g (inducedMetricSpace_hmetric g))
 
-/-- Scaled sectional bound on the `σ⁻¹`-ball about `q` from the bound on the `g`-ball of radius
-`400` about `p`, when `σ⁻¹ ≤ lam`: the shared kernel of the LC65 bindings. -/
 private theorem sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hundred
     {g : SmoothRiemannianMetric I M} {p q : M}
     (hsec : ∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2)))
@@ -105,9 +74,6 @@ private theorem sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hun
 
 end Inputs
 
-/-- **LC65 for a complete connected Riemannian manifold** (the row's setting; the closed case is
-`exists_annular_exact_scale_strainer_riemannian`). Besides the metric strainer of the kernel, the
-metric `λ² g` has sectional curvature at least `-σ` on its `σ⁻¹`-ball about `q`. -/
 theorem exists_annular_exact_scale_strainer_riemannian_of_complete {σ : ℝ} (hσ : 0 < σ)
     (hσone : σ < 1) :
     ∃ θ δσ Λσ : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 < δσ ∧ 0 < Λσ ∧
@@ -152,8 +118,6 @@ theorem exists_annular_exact_scale_strainer_riemannian_of_complete {σ : ℝ} (h
     rw [← inducedMetricSpace_ball g] at hy ⊢
     exact ball_subset_ball (by norm_num) hy
 
-/-- **LC76 for a complete connected Riemannian manifold of dimension `n`** (the row's setting; the
-closed case is `exists_line_unit_ball_splitting_parameter_riemannian`). -/
 theorem exists_line_unit_ball_splitting_parameter_riemannian_of_complete {β : ℝ} (hβ : 0 < β)
     (hβone : β < 1) :
     ∃ δℓ Λℓ : ℝ, 0 < δℓ ∧ 0 < Λℓ ∧
@@ -183,10 +147,6 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian_of_complete {β : �
     p (dimH_le_finrank_inducedMetricSpace g _)
     (inducedMetricSpace_fourPointComparison_levels_of_complete hg p (by positivity) hsec' _ le_rfl)
 
-/-- **LC65 for a complete connected Riemannian manifold, with the blueprint's explicit constants.**
-For `0 < σ < 1` and every angle `0 < θ < π/2` with `2 σ⁻¹ cos(θ/2) > c_σ`, the constants are
-`δσ = min {a/60, 1/(4b+20), a(1 - cos θ)/60}` and `Λσ = max {2σ⁻¹/a, (1/60)/√σ, 2}`
-(`a = 1/10`, `b = 10`), written literally. -/
 theorem annular_exact_scale_strainer_riemannian_explicit_of_complete {σ θ : ℝ} (hσ : 0 < σ)
     (hσone : σ < 1) (hθ : 0 < θ) (hθpi : θ < Real.pi / 2)
     (hθside : annularStrainerSide σ < 2 * σ⁻¹ * Real.cos (θ / 2))

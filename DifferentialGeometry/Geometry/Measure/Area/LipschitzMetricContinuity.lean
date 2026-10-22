@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
 import DifferentialGeometry.Geometry.Metric.UniformTensorConvergence
 
-
-
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
@@ -16,8 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
-
-
 
 def metricTransferLipschitzLoop (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : lipschitzContractibleLoop h := by
@@ -35,8 +31,6 @@ theorem metricTransferLipschitzLoop_val (g h : SmoothRiemannianMetric 𝓘(ℝ, 
   apply ContinuousMap.ext
   intro θ
   rfl
-
-
 
 theorem continuous_leastSpanningArea_metric_family {T : Type*} [TopologicalSpace T]
     (G : T → SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -66,8 +60,6 @@ theorem continuous_leastSpanningArea_metric_family {T : Type*} [TopologicalSpace
       (metricTransferLipschitzLoop_val g (G t) γ).symm)
   rw [Real.dist_eq]
   exact herr.trans_lt hδA
-
-
 
 theorem continuous_leastSpanningArea_of_metricFamilySmoothOn
     {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)

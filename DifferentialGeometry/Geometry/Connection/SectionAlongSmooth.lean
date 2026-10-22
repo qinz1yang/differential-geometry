@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
@@ -15,8 +13,6 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 theorem contMDiff_covDerivAlong (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}

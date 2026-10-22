@@ -3,14 +3,6 @@ import DifferentialGeometry.Bundle.Orientation.Transport
 import DifferentialGeometry.Bundle.Orientation.BasisContinuity
 import Mathlib.Topology.Homeomorph.Defs
 
-/-!
-# Unit vectors and orientations of an actual rank-one inner-product space
-
-The singleton basis at a unit vector identifies its unit sphere with its orientation torsor.
-Negating the vector negates the orientation. This is the fibre kernel of LFR51's orientation-cover
-identification; it does not assert a global identification with the base tangent orientation cover.
--/
-
 set_option autoImplicit false
 
 noncomputable section

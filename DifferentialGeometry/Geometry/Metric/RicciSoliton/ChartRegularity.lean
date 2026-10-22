@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineHessian
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry

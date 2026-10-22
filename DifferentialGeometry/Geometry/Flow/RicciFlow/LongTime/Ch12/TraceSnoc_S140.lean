@@ -1,25 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
 
-/-!
-# CH12-S140, group 1b: forward construction of `BackwardPointTrace`s
-
-`snoc_S140` extends a trace ending at stage `i.castSucc` by one regular crossing of event `i`;
-`forward_trace_exists_S140` is the forward induction principle: a predicate `Φ` on points of the stages that
-propagates through every later event by a regular crossing yields a trace from stage `j` to the last stage
-through the given point (the survival induction of `hsurv` (B) is an instance of it).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Manifold DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Extend a trace ending at stage `i.castSucc` by one regular crossing of event `i`. -/
 def snoc_S140 {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} (i : Fin H.eventCount)
     (hfi : first ≤ i.castSucc) {y : (H.stage i.castSucc).Carrier}
     (A : BackwardPointTrace H first i.castSucc hfi y) {y' : (H.stage i.succ).Carrier}
@@ -49,8 +39,6 @@ def snoc_S140 {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} (i : Fi
       rw [hy]
       exact hc
 
-/-- Forward induction principle: a predicate `Φ` propagating through every event after stage `j` by a regular
-crossing gives a trace from stage `j` to the last stage through the given point `y₀`, ending in `Φ`. -/
 theorem forward_trace_exists_S140 (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     (Φ : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → Prop)
     {y₀ : (H.stage j).Carrier} (h0 : Φ j y₀)
@@ -81,4 +69,4 @@ theorem forward_trace_exists_S140 (H : ObservedHistory.{u}) (j : Fin (H.eventCou
   obtain ⟨ym, A, hA, hΦ⟩ := key (Fin.last H.eventCount) (Fin.le_last _)
   exact ⟨ym, A, hA, hΦ⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

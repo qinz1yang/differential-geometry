@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
 
-/-!
-# Consumer: the interpolation inverse images lie in one compact `Q`
-
-`eventually_interpolation_preimage_subset_compact` (LFR20 item 3): the compact
-`Q = {|t| ≤ a + 3e}` lies in the open cylinder `{|t| < b}`, and eventually every inverse image of
-`[-a, a]` under every straight interpolation `(1 - u) t + u (η_i ∘ j_i)` on the cylinder lies in `Q`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -37,8 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
   {W : Type*} [MetricSpace W]
 
-/-- **Consumer (LFR20 item 3).** One compact `Q` inside the open cylinder encloses all
-interpolation inverse images of `[-a, a]`, eventually. -/
 theorem eventually_interpolation_preimage_subset_compact [CompactSpace W]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G3：固定正深度的第二次放大与 cone exclusion
-
-源证明：Local/BoundedCurvatureAtDistanceTracedConeWindow_P6WA:107–854。
-第一层不再要求深度趋无穷；β>0 与 eventually β≤Q(time-a) 经 qk=Q₂/Q→∞ 给出第二层
-Q₂(time-a)≥β*qk→∞。因此继续调用原先已经证明的第二层深窗 local-flow 叶子。
-四个结论保留实际 backward flow / cone exclusion；非空窗口只需最终成立，移除未使用的
-逐项 a<time 参数。trace、κ、pinching、spatial canonical 等真实前提保持显式。
--/
-
 noncomputable section
 
 open Set Filter
@@ -19,9 +9,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -79,7 +69,6 @@ private theorem isCompact_closedBall_away_from_puncture_CXSP {W : Type*} [Metric
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
 
-
 private theorem scaled_ball_subset_CXSP {N : Type*}
     [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -94,7 +83,6 @@ private theorem scaled_ball_subset_CXSP {N : Type*}
   gcongr
 
 open RetainedCoreHistory in
-/-- 固定正第一层深度经第二次曲率放大，生产锥端点附近实际反向 Ricci flow 极限。 -/
 theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_chains_CXSP
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -331,7 +319,6 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_chains_CXSP
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
 open RetainedCoreHistory in
-/-- eventual trace 版的固定深度反向流极限，保留同一收敛映射与 scalar normalization。 -/
 theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_traces_CXSP
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -464,7 +451,6 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_traces_CXSP
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
 
 open RetainedCoreHistory in
-/-- 第二次放大所得实际反向流排除 punctured nonflat cone end。 -/
 theorem RetainedCoreHistory.cone_end_exclusion_of_fixed_depth_chains_CXSP
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -736,8 +722,6 @@ theorem RetainedCoreHistory.cone_end_exclusion_of_fixed_depth_chains_CXSP
 
 namespace RetainedCoreHistory
 
-
-/-- finite-radius footprint 版本，直接消费 scalar-escape pointed limit 的范围结论。 -/
 theorem cone_end_exclusion_of_fixed_depth_radius_CXSP
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -845,5 +829,4 @@ theorem cone_end_exclusion_of_fixed_depth_radius_CXSP
 
 end RetainedCoreHistory
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

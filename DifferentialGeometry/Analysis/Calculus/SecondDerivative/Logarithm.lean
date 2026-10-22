@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
 set_option autoImplicit false
 noncomputable section
 open Filter

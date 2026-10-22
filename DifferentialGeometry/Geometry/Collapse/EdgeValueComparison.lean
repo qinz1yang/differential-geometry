@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 
-/-!
-# LFR28 I5: values on the same whole model cylinder
-
-The metric producer preserves the selected source and model smoothings, scale function and
-fixed sublevel profile. Its bounds hold at every point of the specified open cylinder domain,
-which supplies the global value input of the interpolation and disk-bundle consumers. The
-image also lies in LFR27's buffered smooth domain. No differential comparison is asserted.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +12,7 @@ open scoped NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 theorem abs_edgeValueQuotient_sub_model_le {Δ μ τ h l d b r F G ρ : ℝ}
     (hΔ : 0 < Δ) (hl : 0 ≤ l)

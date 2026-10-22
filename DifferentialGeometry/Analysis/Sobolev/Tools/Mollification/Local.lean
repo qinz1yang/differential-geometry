@@ -164,7 +164,6 @@ theorem mollifyEps_partial_eq_mollifyEps_weakPartial_of_closedBall_subset
   rw [h_ibp]
   rfl
 
-
 theorem mollifyEps_second_partial_eq_mollifyEps_weakPartial_on
     {ε : ℝ} (hε : 0 < ε)
     {u du d2u : E → ℝ} {i j : Fin d} {Ω Ω' : Set E}

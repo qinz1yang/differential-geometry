@@ -2,21 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearS
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
 import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
 
-/-!
-# Actual compact carrier underlying cutting along signed torus collars
-
-A finite union in the product of the known carrier and a finite real coordinate space duplicates
-only the zero levels. Each side has its own nonzero label near zero; the smooth labels vanish at
-the outer edge of its compact half band. Projection reconstructs the given carrier.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {n : ℕ}
 
@@ -260,4 +252,4 @@ theorem carrierCutZero_isClosedEmbedding
     _root_.Topology.IsClosedEmbedding (carrierCutZero c j b) :=
   (carrierCutZero_continuous c hs j b).isClosedEmbedding (carrierCutZero_injective c hs j b)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

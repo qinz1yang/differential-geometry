@@ -3,24 +3,12 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Geometry.Manifold.ChartedSpace
 
-/-!
-# No open map from a compact simply connected space onto the circle (FC40b, part R1)
-
-A continuous map `p : Y → Circle` from a compact, simply connected, locally path-connected space lifts
-through `Circle.exp : ℝ → Circle`.  At a maximum of the lift, `p` cannot be open.  The projection of a
-locally trivial bundle is open, so no such `Y` (for example the two-sphere) is the
-total space of a circle bundle over the circle.  This is the recognition statement R1 of lane W4-FCb's
-sheet ("S² is not a closed circle-bundle surface"), proved without the Euler characteristic.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology Filter
 
 namespace DifferentialGeometry.Topology.Surface
 
-/-- **FC40b (R1), kernel.** A compact, simply connected, locally path-connected space has no
-continuous open map to the circle. -/
 theorem not_isOpenMap_circle {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
     [SimplyConnectedSpace Y] [LocallyPathConnectedSpace Y] {p : Y → Circle}
     (hp : Continuous p) : ¬ IsOpenMap p := by
@@ -63,8 +51,6 @@ theorem not_isOpenMap_circle {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
   · have hm0 : (0 : ℝ) ≤ m := by exact_mod_cast hnonneg
     nlinarith
 
-/-- The projection of a locally trivial bundle is an open map (a point over `U` forces the fibre
-to be nonempty). -/
 theorem isOpenMap_of_localTrivialization {Y B F : Type*} [TopologicalSpace Y]
     [TopologicalSpace B] [TopologicalSpace F] (p : Y → B)
     (hloc : ∀ z, ∃ U ∈ 𝓝 z, ∃ e : p ⁻¹' U ≃ₜ U × F, ∀ x : p ⁻¹' U, ((e x).1 : B) = p x) :
@@ -76,7 +62,6 @@ theorem isOpenMap_of_localTrivialization {Y B F : Type*} [TopologicalSpace Y]
   have hyU : y ∈ p ⁻¹' U := show p y ∈ U from mem_of_mem_nhds hU
   let O' : Set (p ⁻¹' U) := Subtype.val ⁻¹' O
   have hO' : IsOpen O' := hO.preimage continuous_subtype_val
-  -- the image of `O'` in `U × F`, projected to `U`, is open in `U`
   have hA : IsOpen (Prod.fst '' (e '' O')) := isOpenMap_fst _ (e.isOpenMap _ hO')
   obtain ⟨G, hG, hGeq⟩ := isOpen_induced_iff.mp hA
   have hzG : p y ∈ G := by
@@ -93,8 +78,6 @@ theorem isOpenMap_of_localTrivialization {Y B F : Type*} [TopologicalSpace Y]
   refine ⟨x, hxO, ?_⟩
   rw [← he x, hq]
 
-/-- **FC40b (R1), bundle form.** A compact, simply connected, locally path-connected space is not
-the total space of a locally trivial bundle over the circle. -/
 theorem not_exists_localTrivialization_circle {Y F : Type*} [TopologicalSpace Y]
     [CompactSpace Y] [SimplyConnectedSpace Y] [LocallyPathConnectedSpace Y]
     [TopologicalSpace F] :
@@ -103,19 +86,15 @@ theorem not_exists_localTrivialization_circle {Y F : Type*} [TopologicalSpace Y]
   rintro ⟨p, hp, hloc⟩
   exact not_isOpenMap_circle hp (isOpenMap_of_localTrivialization p hloc)
 
-/-- The two-sphere is locally path-connected (it is a manifold modelled on the plane). -/
 theorem locallyPathConnectedSpace_sphereTwo : LocallyPathConnectedSpace SphereTwo :=
   ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)) SphereTwo
 
-/-- **FC40b (R1), the sheet's statement.** The two-sphere is not the total space of a locally trivial
-circle bundle over the circle. -/
 theorem not_exists_circleBundle_sphereTwo :
     ¬ ∃ p : SphereTwo → Circle, Continuous p ∧
       ∀ z, ∃ U ∈ 𝓝 z, ∃ e : p ⁻¹' U ≃ₜ U × Circle, ∀ x : p ⁻¹' U, ((e x).1 : Circle) = p x :=
   have := locallyPathConnectedSpace_sphereTwo
   not_exists_localTrivialization_circle
 
-/-- A space homeomorphic to the two-sphere has no continuous open map to the circle. -/
 theorem not_isOpenMap_circle_of_homeomorph_sphereTwo {Y : Type*} [TopologicalSpace Y]
     (h : Y ≃ₜ SphereTwo) {p : Y → Circle} (hp : Continuous p) : ¬ IsOpenMap p := by
   intro hpo

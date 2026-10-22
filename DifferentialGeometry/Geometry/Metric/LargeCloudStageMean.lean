@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
 import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
 
-/-!
-# The weighted mean of a functional on the spectral zero set (EDP01's (SM) and (SW))
-
-Blueprint `master207B.tex`, EDP01 (B:6684–6716) on the spectral section of CFS12/CFS13
-(`η(y) = Q(y)(y − Σ_i w_i(y) x_i)`, `Q` the spectral projector of `Σ_i w_i P_i^⊥` near one):
-
-* `functional_eq_weightedMean_of_section_eq_zero_GAFS2`, (SM): if every plane with nonzero weight
-  lies in `ker ℓ`, then at a zero of the section `ℓ(y) = Σ_i w_i(y) ℓ(x_i)` ("CFS12's spectral
-  projector has the same property, so on its zero set `w_ρ = μ_ρ(w)`").
-* `exists_selection_weight_deriv_bound_GAFS2`: CFS12's weight bound `Σ_i ‖Dw_i‖ ≤ c_w / r_x` on the
-  reference ball `B(x, 8br_x)` for ANY selection `I ⊆ S` with disjoint balls `B(x_i, r_i)` and the
-  tube inclusion (the selection made inside CFS15), with `c_w` depending only on `k, b, B`
-  (CFS11's count `large_cloud_selected_center_geometry` + the active-count bound).
-* `stage_mean_functional_GAFS2`, (SM) + (SW) for a map into the zero set: for a map `a` sending
-  `B(x, r_x)` into the zero set inside `B(x, 8br_x)` with `‖Da‖ ≤ 2`, every functional `ℓ` whose
-  contributing planes lie in `ker ℓ` and every `R, β` with `|ℓ(x_i) − R| ≤ β` on the contributing
-  centres: `|ℓ(a z) − R| ≤ β` and `‖ℓ ∘ Da(z)‖ ≤ 2c_wβ / r_x` (subtract the SAME constant `R`;
-  `Σ_i Dw_i = 0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +8,7 @@ noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
@@ -36,9 +16,6 @@ section Mean
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- **(SM)**: if every plane with nonzero weight lies in `ker ℓ`, then at a zero of the spectral
-section `Q(z − Σ_i w_i y_i)` (with `Q` the spectral projector of `Σ_i w_i L_i^⊥` near one)
-`ℓ(z) = Σ_i w_i ℓ(y_i)`. -/
 theorem functional_eq_weightedMean_of_section_eq_zero_GAFS2 {ι : Type*} (S : Finset ι)
     (w : ι → ℝ) (hw : ∑ i ∈ S, w i = 1) (L : ι → Submodule ℝ H) (y : ι → H) (ℓ : H →L[ℝ] ℝ)
     (hplane : ∀ i ∈ S, w i ≠ 0 → L i ≤ LinearMap.ker (ℓ : H →ₗ[ℝ] ℝ)) (z : H)
@@ -71,12 +48,6 @@ end Mean
 
 section Weights
 
-/-- **CFS12's weight bound for a given selection.** A constant `c_w ≥ 0` depending only on
-`k, b, B` such that for every cloud `S ⊆ T` with `k`-planes, (MCb) at the buffer `128b`, the (CS)
-tests at quality `δ` with `δ((80B + 31)b + 2) < 1`, and EVERY finite selection `I ⊆ S` with disjoint
-balls `B(x_i, r_i)` and the tube inclusion `⋃ B(x, 8br_x) ⊆ ⋃ B(x_i, 20br_i)`, the normalized
-cutoff weights at `40br_i` satisfy `Σ_i ‖Dw_i‖ ≤ c_w / r_x` on every reference ball
-`B(x, 8br_x)`. -/
 theorem exists_selection_weight_deriv_bound_GAFS2 (k : ℕ) (bb B : ℝ) (hbb : 1 ≤ bb)
     (hB : 1 ≤ B) :
     ∃ cw : ℝ, 0 ≤ cw ∧
@@ -155,12 +126,6 @@ section StageMean
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- **(SM) + (SW) for a map into the spectral zero set.** Weights `w_i ≥ 0` supported in
-`B(x_i, 80br_i)`, summing to one and differentiable on `B(x, 8br_x)` with `Σ_i ‖Dw_i‖ ≤ c_w / r_x`
-there; a map `a` sending `B(x, r_x)` into the zero set of the spectral section inside
-`B(x, 8br_x)`, differentiable at `z` with `‖Da(z)‖ ≤ 2`. For every functional `ℓ` whose contributing
-planes lie in `ker ℓ` and every `R, β` with `|ℓ(x_i) − R| ≤ β` on the contributing centres:
-`|ℓ(a z) − R| ≤ β` and `‖ℓ ∘ Da(z)‖ ≤ 2c_wβ / r_x`. -/
 theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submodule ℝ H)
     (I : Finset H) (hIS : (I : Set H) ⊆ S) (w : H → H → ℝ) {bb cw : ℝ} {x : H} (hx : 0 < r x)
     (hnn : ∀ i y, 0 ≤ w i y) (hsupp : ∀ i ∈ I, ∀ y, w i y ≠ 0 → y ∈ ball i (80 * bb * r i))
@@ -182,11 +147,9 @@ theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submo
     |ℓ (a z) - R| ≤ β ∧ ‖ℓ.comp (fderiv ℝ a z)‖ ≤ 2 * cw * β / r x := by
   classical
   set V8 : Set H := ball x (8 * bb * r x) with hV8
-  -- contributing centres
   have hcontrib : ∀ i ∈ I, ∀ y ∈ V8, w i y ≠ 0 →
       (closedBall i (80 * bb * r i) ∩ ball x (8 * bb * r x)).Nonempty :=
     fun i hi y hy hne => ⟨y, ball_subset_closedBall (hsupp i hi y hne), hy⟩
-  -- (SM) along `a`
   have hSM : ∀ z' ∈ ball x (r x), ℓ (a z') = ∑ i ∈ I, w i (a z') * ℓ i := by
     intro z' hz'
     obtain ⟨hV, hη⟩ := hmap z' hz'
@@ -194,7 +157,6 @@ theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submo
       (hsum _ hV) P (fun i => i) ℓ
       (fun i hi hne => hplane i (hIS hi) (hcontrib i hi _ hV hne)) (a z') hη
   obtain ⟨hazV, -⟩ := hmap z hz
-  -- `β ≥ 0`: some centre is active at `a z`
   have hβ0 : 0 ≤ β := by
     by_contra hneg
     have hzero : ∀ i ∈ I, w i (a z) = 0 := by
@@ -205,7 +167,6 @@ theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submo
     have h1 := hsum _ hazV
     rw [Finset.sum_eq_zero hzero] at h1
     exact zero_ne_one h1
-  -- value
   have hval : |ℓ (a z) - R| ≤ β := by
     have heq : ℓ (a z) - R = ∑ i ∈ I, w i (a z) * (ℓ i - R) := by
       have h1 := hsum _ hazV
@@ -224,7 +185,6 @@ theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submo
               (hnn i (a z))
       _ = β := by rw [← Finset.sum_mul, hsum _ hazV, one_mul]
   refine ⟨hval, ?_⟩
-  -- derivative
   have hV8open : IsOpen V8 := isOpen_ball
   set μf : H → ℝ := fun y => ∑ i ∈ I, w i y * ℓ i with hμf
   have hμd : HasFDerivAt μf (∑ i ∈ I, ℓ i • fderiv ℝ (w i) (a z)) (a z) := by
@@ -271,7 +231,6 @@ theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submo
           · rw [hloc0 i hi hc, norm_zero, mul_zero, mul_zero]
       _ = β * ∑ i ∈ I, ‖fderiv ℝ (w i) (a z)‖ := by rw [Finset.mul_sum]
       _ ≤ β * (cw / r x) := mul_le_mul_of_nonneg_left (hder _ hazV) hβ0
-  -- `ℓ ∘ a = μ ∘ a` near `z`
   have hfeq : (fun z' => ℓ (a z')) =ᶠ[𝓝 z] fun z' => μf (a z') :=
     Filter.eventually_of_mem (isOpen_ball.mem_nhds hz) (fun z' hz' => hSM z' hz')
   have hℓa : HasFDerivAt (fun z' => ℓ (a z')) (ℓ.comp (fderiv ℝ a z)) z :=
@@ -289,13 +248,6 @@ theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submo
         mul_le_mul hμn hDa (norm_nonneg _) (mul_nonneg hβ0 (div_nonneg hcw hx.le))
     _ = 2 * cw * β / r x := by ring
 
-/-- **The nearest map of CFS15 with GAF03's locality and EDP01's (SM)/(SW).** For a finite selection
-`I ⊆ S` with the tube inclusion, CFS12's weights `w` at `40ε⁻¹r_i` with `Σ_i ‖Dw_i‖ ≤ c_w / r_x` on
-the reference balls, and a map `a` with CFS14 (3)'s value and derivative bounds on every `B(x, r_x)`
-taking values in the zero set of the spectral section: on every `B(x, r_x)`, `a` keeps every affine
-block value shared by the contributing centres and their planes (GAF03), and for every functional
-`ℓ` whose contributing planes lie in `ker ℓ` and every `R₀, β` with `|ℓ(x_i) − R₀| ≤ β` on the
-contributing centres, `|ℓ(a z) − R₀| ≤ β` and `‖ℓ ∘ Da(z)‖ ≤ 2c_wβ / r_x`. -/
 theorem nearest_mean_of_zero_set_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submodule ℝ H)
     (I : Set H) (hI : I.Finite) (hIS : I ⊆ S) (hr : ∀ x ∈ S, 0 < r x) {ε cw : ℝ} (hε : 0 < ε)
     (hε1 : ε ≤ 1)
@@ -331,7 +283,6 @@ theorem nearest_mean_of_zero_set_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Su
   have hri : ∀ i ∈ hI.toFinset, 0 < 40 * ε⁻¹ * r i := fun i hi => by
     have := hr i (hIS (hI.mem_toFinset.mp hi))
     positivity
-  -- `a` maps `B(x, r_x)` into the reference ball
   have hmapV : ∀ z' ∈ ball x (r x), a z' ∈ ball x (8 * ε⁻¹ * r x) := by
     intro z' hz'
     have hzx : ‖z' - x‖ < r x := by rw [← dist_eq_norm]; exact hz'
@@ -347,7 +298,6 @@ theorem nearest_mean_of_zero_set_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Su
     rw [mem_ball, dist_eq_norm]
     have h8 : 2 * r x ≤ 8 * ε⁻¹ * r x := by nlinarith
     nlinarith
-  -- the cover of the reference ball by plateaus
   have hcover : ∀ y ∈ ball x (8 * ε⁻¹ * r x), ∃ i ∈ hI.toFinset, dist y i ≤ 40 * ε⁻¹ * r i := by
     intro y hy
     obtain ⟨i, hi, hyi⟩ := mem_iUnion₂.mp (htube (mem_iUnion₂.mpr ⟨x, hx, hy⟩))
@@ -358,12 +308,12 @@ theorem nearest_mean_of_zero_set_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Su
   have htubex : ball x (8 * ε⁻¹ * r x) ⊆ ⋃ i ∈ I, ball i (20 * ε⁻¹ * r i) :=
     fun y hy => htube (mem_iUnion₂.mpr ⟨x, hx, hy⟩)
   refine ⟨fun Kk c hcontrib => ?_, fun ℓ hplane R₀ β hβ => ?_⟩
-  · -- GAF03
+  ·
     have hloc := large_cloud_affine_marker_locality I hI r P hε hε1
       (fun i hi => hr i (hIS hi)) x htubex Kk c (fun i hi hne => hcontrib i (hIS hi) hne)
     subst hw
     exact hloc.2.2 z hz _ (hZ x hx z hz) (hval x hx z hz).1
-  · -- EDP01 (SM) + (SW)
+  ·
     have hda := (hval x hx z hz).2.1
     have hDa : ‖fderiv ℝ a z‖ ≤ 2 := by
       have h1 := norm_add_le (fderiv ℝ a z - (P x).starProjection) (P x).starProjection
@@ -400,4 +350,4 @@ theorem nearest_mean_of_zero_set_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Su
 
 end StageMean
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

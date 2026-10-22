@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -62,4 +62,4 @@ theorem initialRamp_flatPolygon_length_le (g : SmoothRiemannianMetric I Q)
   (initialRamp_length_le g c lambda t).trans
     (add_le_add_left (flatPolygon_loopLength_le g P hN γ c hc hseg) _)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

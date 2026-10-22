@@ -15,11 +15,11 @@ open DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -175,7 +175,7 @@ theorem redVolume_zero_lim_of_rm
         normSq0S (I := I) (S.base.metric t) y 4
           (S.base.rm04 t y) ≤ K)
     (hT : T ∈ D.regular) :
-    Tendsto (fun tau : ℝ ↦ DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau)
+    Tendsto (fun tau : ℝ ↦ DifferentialGeometry.RicciFlow.redVolume S T x tau)
       (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ≥0∞)) := by
   classical
   let F : ℝ → E → ℝ≥0∞ := fun tau Z ↦
@@ -246,6 +246,6 @@ theorem redVolume_zero_lim_of_rm
   rw [redVolume_lint_of_rm S hS T hg x hRm tau htau hslab_tau]
   exact lintegral_indicator (lInj_isOpen_of_rm S hS T hg x hRm tau).measurableSet _
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

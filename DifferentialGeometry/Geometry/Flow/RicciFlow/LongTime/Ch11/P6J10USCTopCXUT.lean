@@ -1,36 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10TopCeilingCXJF2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 
-/-!
-# 一般 final ClosedSlab 在右端的 `hUSCtop`（CX-USCTOP G1，后缀 `_CXUT`）
-
-`exists_top_ceiling_CXJF2` 的显式前提 `hUSCtop`（`σ = horizon` 时 final slab 度量距离左连续）
-在**任意** `P.ClosedSlab a b` 上由树内事实内部付清，不需要 extendAt 的 incoming slab：
-* `exists_abs_ricci_bound_P6L4`：`IsSolutionOn` 的 `ricciCont` ⇒ `Icc a b` 上 `|Ric| ≤ K g`；
-* `metricPDE_Icc`：`closed a b` 的 `regular = Ioo a b` 加连续性 ⇒ `HasDerivWithinAt`
-  （含右端点，经 `smoothMetric` / `ricciCont` 的 carrier 连续性）；
-* `riemannianEDistOf_exp_bounds_of_abs_ricciTensor_le`：`d_s ≤ e^{K|s − b|} d_b`。
-`smoothUpTo` 本身不需要：carrier 上的连续性已在 `IsSolutionOn` 内。
-主定理 `hUSCtop_of_closedSlab_CXUT`（任意 slab）、`hUSCtop_of_finalClosedSlab_CXUT`
-（`ObservedHistory` 形，逐字对齐 `hUSCtop` binder）、`exists_top_ceiling_general_CXUT`
-（`exists_top_ceiling_CXJF2` 去掉 `hUSCtop` binder）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **ClosedSlab 右端距离左连续（`_CXUT`）**：`d_b(p, q) < X'` ⇒ 某 `s₁ < b`，`[s₁, b]` 上
-`d_s(p, q) < X'`。 -/
 theorem edist_lt_near_left_closedSlab_CXUT {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) (p q : P.Carrier) {X : ℝ≥0∞}
     (hX : riemannianEDistOf (G.flow.base.metric b) p q < X) :
@@ -57,7 +40,6 @@ theorem edist_lt_near_left_closedSlab_CXUT {P : OrientedThreeStage.{u}} {a b : �
   rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hs.2)]
   linarith only [h2, hε]
 
-/-- **`hUSCtop`（任意 ClosedSlab 形，`_CXUT`）**：`σ = b` 时的 `hUSCtop` 陈述。 -/
 theorem hUSCtop_of_closedSlab_CXUT {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {σ : ℝ} (hσ : σ = b) (p q : P.Carrier) (X' : ℝ≥0∞)
     (h : riemannianEDistOf (G.flow.base.metric σ) p q < X') :
@@ -67,8 +49,6 @@ theorem hUSCtop_of_closedSlab_CXUT {P : OrientedThreeStage.{u}} {a b : ℝ}
 
 namespace ObservedHistory
 
-/-- **`hUSCtop`（一般 final ClosedSlab，`_CXUT`）**：逐字对齐 `exists_top_ceiling_CXJF2` 等的
-`hUSCtop` binder，对任意 `ObservedHistory` 与任意 `finalSlab` 成立。 -/
 theorem hUSCtop_of_finalClosedSlab_CXUT (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) :
     (σ : ℝ) = H.horizon → ∀ (hfT : H.time (Fin.last H.eventCount) < H.horizon)
@@ -78,14 +58,13 @@ theorem hUSCtop_of_finalClosedSlab_CXUT (H : ObservedHistory.{u})
         riemannianEDistOf ((H.finalSlab hfT).flow.base.metric s') p q < X' :=
   fun hσ hfT p q X' h => hUSCtop_of_closedSlab_CXUT (H.finalSlab hfT) hσ p q X' h
 
-/-- **consumer**：`exists_top_ceiling_CXJF2` 去掉 `hUSCtop` binder（一般 final slab 内部付清）。 -/
 theorem exists_top_ceiling_general_CXUT :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed
       ≤ Tn)
     {pT : (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -153,4 +132,4 @@ theorem exists_top_ceiling_general_CXUT :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

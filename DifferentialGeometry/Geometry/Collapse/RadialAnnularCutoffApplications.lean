@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
 import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
 
-/-!
-# Consumer: from an LC28 smoothing output to the LC31 annular cutoff
-
-Composes the unconditional tiers: an `F` with the LC28 output clauses for `Y = {p}` (sheet
-`build-logs/resume/sheet-W3-F4.md`, Addendum 1) is an LC30 radial function
-(`radialFunction_of_smoothing`, which uses LC29), and the standard profile
-`cutoffProfile = smoothTransition (1 - ·)` turns it into the LC31 cutoff
-`ζ = annularCutoff cutoffProfile ∘ F` (`annularCutoff_comp_radial`). Once the LC28 lane delivers
-`F`, this is the radial-function and cutoff part of LC30–LC31 at one cone scale.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,9 +24,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- From LC28's output to the LC31 cutoff: `ζ = Φ ∘ F` (standard profile) is smooth, valued in
-`[0, 1]`, one on `F⁻¹[3/10, 4/5]`, topologically supported in `{1/5 - e < d_p < 9/10 + e}`, with
-`‖∇ζ‖ ≤ L_Φ (1 + ε)`, and `F` itself has the LC30 band properties. -/
 theorem annularCutoff_of_smoothing (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (p : M) {ε e : ℝ} (hε : 0 ≤ ε) (hε1 : ε < 1) (he : e < 1 / 40) {F : M → ℝ} {O : Set M}
     (hO : IsOpen O) (hCO : {x : M | 1 / 10 ≤ dist x p ∧ dist x p ≤ 10} ⊆ O)

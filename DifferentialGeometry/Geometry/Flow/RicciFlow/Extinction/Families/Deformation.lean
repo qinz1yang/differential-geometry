@@ -4,15 +4,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAreaEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamily
 
-
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -974,7 +972,6 @@ theorem rfs_uniform_ramp_alternative (B : RicciBackground (I := I) (M := Q) D a 
     exact projected_leastArea_slope_le_of_angle_le B hdim hlambda heta.le heta_one
       hL₀ hTheta₀ c hc hlen hcurv γ hγ hctr ht hang eps heps
 
-
 theorem rfs_family_deformation (B : RicciBackground (I := I) (M := Q) D a b)
     (hdim : Module.finrank ℝ E = 3) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
@@ -1100,5 +1097,4 @@ theorem rfs_family_deformation (B : RicciBackground (I := I) (M := Q) D a b)
         _ ≤ affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
             linarith [haff]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

@@ -4,7 +4,6 @@ Authors: Sebastian Kumar
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
-
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Sets.Opens
 import Mathlib.Topology.Subpath
@@ -15,7 +14,7 @@ noncomputable section
 open Set Function Filter Topology
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SimplyConnectedCover.trans_mem {X : Type*} [TopologicalSpace X] {s : Set X} {x y z : X}
     (p : Path x y) (q : Path y z) (hp : ∀ t, p t ∈ s) (hq : ∀ t, q t ∈ s) :
@@ -378,4 +377,4 @@ theorem SphereHomology.twoOpenCover_simplyConnectedSpace {X : Type*} [Topologica
     simplyConnectedSpace_of_fundamentalGroup_eq_one D.base
       (twoOpenCover_fundamentalGroup_eq_one D)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,46 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# FC39 GROUP G, RIMBOX G8a: the final circle region from per-end corner charts
-
-Lane FC39-RIMBOX-ROUND (G8a, split off from lane FC39-G-RIMBOXc's G8; frozen text
-`build-logs/scratch/FC39-G-RIMBOX/TargetsHandleChart.lean` (D)). Input: for every actual endpoint `e`
-a corner chart `κ e` of the row circle base on `(-3, 3)²` with ONE scale `lam e`, centred at the rim
-base point, with target in `safe.cornerBase e ∩ GF.base`, in which the two active global face
-functions read `-(lam x)`, `-(lam y)` and the other ones are negative (the corner clauses of G6).
-Output: the final circle region
-
-* `Base = ↥GF.base`; domain, projection, trivializations = the restriction of the row circle bundle
-  (`CircleBundle.restrict*_GRIM`, G1);
-* `defining l = GF.fn (faceIndex l) ∘ val` (`faceIndex = (Finite.equivFin Face).symm`);
-* corners indexed by `Fin (Nat.card EdgeEnd)` (`endOfCorner = (Finite.equivFin EdgeEnd).symm`), the
-  corner chart of `k` = `κ (endOfCorner k)` co-restricted to `GF.base` (`codRestrictOpens`) and
-  restricted to `rimBox 2` (`restrictSource_GRND`), scale `lam (endOfCorner k)`;
-* the rounding of the kernel `exists_rounding_relative_normalizedCorners_GRND` (larger charts = the
-  co-restricted `κ e` on `rimBox 3`; disjoint targets since the safe corner bases are disjoint,
-  `ProducerSafeNeighbourhoods.cornerBase_disjoint_GRND`);
-
-with the restriction link (`ι = val`), the global face link V2 and the six identifications G8 needs.
-
-DEVIATION (strengthening): the frozen hypothesis `hchart` (the labelled tube chart reads `lam • v`) is
-not used and is dropped; the verbatim frozen form is kept below as an `example`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
-
-/-! ## Restricting the source of a partial diffeomorphism -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 section Restrict
 
@@ -51,7 +23,6 @@ variable {E₁ E₂ H₁ H₂ M₁ M₂ : Type*} [NormedAddCommGroup E₁] [Norm
   {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
   [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
 
-/-- The restriction of a partial diffeomorphism to an open part `s` of its source. -/
 def restrictSource_GRND (φ : PartialDiffeomorph I₁ I₂ M₁ M₂ ∞) (s : Set M₁) (hs : IsOpen s)
     (hsub : s ⊆ φ.source) : PartialDiffeomorph I₁ I₂ M₁ M₂ ∞ where
   toFun x := φ x
@@ -92,11 +63,8 @@ theorem mem_restrictSource_target_GRND {φ : PartialDiffeomorph I₁ I₂ M₁ M
 
 end Restrict
 
-/-! ## Functions on an open subset of the base -/
-
 section OpenBase
 
-/-- The differential of `g ∘ val` on an open subset is the differential of `g`. -/
 theorem mfderiv_comp_val_GRND {B : Type*} [TopologicalSpace B]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B] (O : TopologicalSpace.Opens B) {g : B → ℝ}
     (hg : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ g O) (b : O) :
@@ -113,8 +81,6 @@ end OpenBase
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- The safe corner bases of distinct endpoints are disjoint (their saturated tubes have disjoint
-closures and every base point is a projection). -/
 theorem ProducerSafeNeighbourhoods.cornerBase_disjoint_GRND {Rw : FC39RowsV2 W E}
     (safe : ProducerSafeNeighbourhoods Rw) {e e' : Rw.edge.EdgeEnd} (h : e ≠ e') :
     Disjoint (safe.cornerBase e : Set Rw.circle.Base) (safe.cornerBase e') := by
@@ -123,8 +89,6 @@ theorem ProducerSafeNeighbourhoods.cornerBase_disjoint_GRND {Rw : FC39RowsV2 W E
   exact Set.disjoint_left.1 (safe.corner_closure_disjoint h) (subset_closure ⟨x, hc, rfl⟩)
     (subset_closure ⟨x, hc', rfl⟩)
 
-/-- **G8a: the final circle region from per-end corner charts** (frozen text of RIMBOXc's (D), with
-the unused hypothesis `hchart` dropped). -/
 theorem FC39PreparedV2.exists_circleRegion_of_cornerCharts_GRND (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (lam : Pr.rows.edge.EdgeEnd → ℝ)
     (κ : Pr.rows.edge.EdgeEnd → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞)
@@ -158,12 +122,10 @@ theorem FC39PreparedV2.exists_circleRegion_of_cornerCharts_GRND (Pr : FC39Prepar
     Pr.rows.circle.sigmaCompactSpace_opens_GRND Pr.globalFaces.base
   have h23 : rimBox 2 ⊆ rimBox 3 := rimBox_mono (by norm_num)
   have h0 : ((0 : ℝ), (0 : ℝ)) ∈ rimBox 3 := zero_mem_rimBox_GRND (by norm_num)
-  -- indices
   let faceIndex : Fin (Nat.card Pr.globalFaces.Face) ≃ Pr.globalFaces.Face :=
     (Finite.equivFin _).symm
   let endOfCorner : Fin (Nat.card Pr.rows.edge.EdgeEnd) ≃ Pr.rows.edge.EdgeEnd :=
     (Finite.equivFin _).symm
-  -- defining functions on the base `GF.base`
   let f : Fin (Nat.card Pr.globalFaces.Face) → Pr.globalFaces.base → ℝ :=
     fun l c => Pr.globalFaces.fn (faceIndex l) c.val
   have hf : ∀ l, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (f l) := fun l =>
@@ -175,7 +137,6 @@ theorem FC39PreparedV2.exists_circleRegion_of_cornerCharts_GRND (Pr : FC39Prepar
   have hreg : ∀ l b, f l b = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f l) b ≠ 0 := fun l b hb => by
     rw [hdf]
     exact Pr.globalFaces.zero_regular _ _ b.2 hb
-  -- the cornered base
   have hCB : Subtype.val '' {b : Pr.globalFaces.base | ∀ l, f l b ≤ 0} =
       Pr.rows.circle.cbase := by
     rw [Pr.globalFaces.base_eq]
@@ -194,7 +155,6 @@ theorem FC39PreparedV2.exists_circleRegion_of_cornerCharts_GRND (Pr : FC39Prepar
   have hCpre : {b : Pr.globalFaces.base | ∀ l, f l b ≤ 0} =
       Subtype.val ⁻¹' Pr.rows.circle.cbase := by
     rw [← hCB, Subtype.val_injective.preimage_image]
-  -- the corner charts
   have hne : ∀ e, Nonempty Pr.globalFaces.base := fun e =>
     ⟨⟨κ e (0, 0), (htgt e ((κ e).toPartialEquiv.map_source (by rw [hsrc e]; exact h0))).2⟩⟩
   let K : Fin (Nat.card Pr.rows.edge.EdgeEnd) →
@@ -218,7 +178,6 @@ theorem FC39PreparedV2.exists_circleRegion_of_cornerCharts_GRND (Pr : FC39Prepar
   let cc : Fin (Nat.card Pr.rows.edge.EdgeEnd) →
       PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.globalFaces.base ∞ := fun k =>
     restrictSource_GRND (K k) (rimBox 2) (isOpen_rimBox_GRIM 2) (h2K k)
-  -- the active faces of a corner
   let first : Fin (Nat.card Pr.rows.edge.EdgeEnd) → Fin (Nat.card Pr.globalFaces.Face) := fun k =>
     faceIndex.symm (Pr.globalFaces.actualFace.symm (.vertical (endOfCorner k).component))
   let second : Fin (Nat.card Pr.rows.edge.EdgeEnd) → Fin (Nat.card Pr.globalFaces.Face) := fun k =>
@@ -247,12 +206,10 @@ theorem FC39PreparedV2.exists_circleRegion_of_cornerCharts_GRND (Pr : FC39Prepar
     refine ⟨endOfCorner.symm e, Subtype.ext ?_⟩
     change b.val = ((K (endOfCorner.symm e) (0, 0) : Pr.globalFaces.base) : Pr.rows.circle.Base)
     rw [hKval _ _ h0, Equiv.apply_symm_apply, hcenter, he]
-  -- the rounding
   obtain ⟨r, hr1, hr2, hr3, hr4, hr5, -⟩ :=
     exists_rounding_relative_normalizedCorners_GRND f hf hreg rfl hCc cc K hKsrc
       (fun _ _ _ => rfl) hKdisj first second (fun k => lam (endOfCorner k))
       (fun k => hlam (endOfCorner k)) hfirstK hsecondK hotherK hcenterK
-  -- the circle region
   let circ : CircleRegion W :=
     { Base := Pr.globalFaces.base
       domain := Pr.rows.circle.restrictDomain_GRIM Pr.globalFaces.base
@@ -353,35 +310,4 @@ theorem FC39PreparedV2.exists_circleRegion_of_cornerCharts_GRND (Pr : FC39Prepar
   · change ((K k (0, 0) : Pr.globalFaces.base) : Pr.rows.circle.Base) = _
     rw [hKval k _ h0, hcenter]
 
-/-- The verbatim frozen form (RIMBOXc's (D), with the unused `hchart`). -/
-example (Pr : FC39PreparedV2 W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (lam : Pr.rows.edge.EdgeEnd → ℝ)
-    (κ : Pr.rows.edge.EdgeEnd → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞)
-    (hlam : ∀ e, 0 < lam e) (hsrc : ∀ e, (κ e).source = rimBox 3)
-    (hchart : ∀ e, ∀ v ∈ rimBox 3, Pr.rows.labelledTubes.chart e (κ e v) = lam e • v)
-    (hcenter : ∀ e, κ e (0, 0) = Pr.rows.junctions.rimBase e.1)
-    (htgt : ∀ e, (κ e).target ⊆ (safe.cornerBase e : Set _) ∩
-      (Pr.globalFaces.base : Set Pr.rows.circle.Base))
-    (hfirst : ∀ e, ∀ v ∈ rimBox 3,
-      Pr.globalFaces.fn (Pr.globalFaces.actualFace.symm (.vertical e.component)) (κ e v) =
-        -(lam e * v.1))
-    (hsecond : ∀ e, ∀ v ∈ rimBox 3,
-      Pr.globalFaces.fn (Pr.globalFaces.actualFace.symm
-        (.horizontal (Pr.rows.junctions.horizontal e))) (κ e v) = -(lam e * v.2))
-    (hother : ∀ e f v, f ≠ Pr.globalFaces.actualFace.symm (.vertical e.component) →
-      f ≠ Pr.globalFaces.actualFace.symm (.horizontal (Pr.rows.junctions.horizontal e)) →
-      v ∈ rimBox 3 → Pr.globalFaces.fn f (κ e v) < 0) :
-    ∃ (circ : CircleRegion W) (L : CircleRestrictionLink Pr.rows.circle circ)
-      (G : GlobalFaceLinkV2 Pr.globalFaces circ L)
-      (endOfCorner : Fin circ.cornerCount ≃ Pr.rows.edge.EdgeEnd),
-      (∀ k, circ.cornerScale k = lam (endOfCorner k)) ∧
-      (∀ k v, v ∈ rimBox 2 → L.ι (circ.cornerChart k v) = κ (endOfCorner k) v) ∧
-      (∀ k c, c ∈ (circ.cornerChart k).target ↔ L.ι c ∈ κ (endOfCorner k) '' rimBox 2) ∧
-      (∀ k, G.faceOfDefining (circ.cornerFirst k) = .vertical (endOfCorner k).component) ∧
-      (∀ k, G.faceOfDefining (circ.cornerSecond k) =
-        .horizontal (Pr.rows.junctions.horizontal (endOfCorner k))) ∧
-      (∀ k, L.ι (circ.cornerChart k (0, 0)) = Pr.rows.junctions.rimBase (endOfCorner k).1) :=
-  (fun _ => Pr.exists_circleRegion_of_cornerCharts_GRND safe lam κ hlam hsrc hcenter htgt hfirst
-    hsecond hother) hchart
-
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointRadiusC11G2
 
-/-!
-# P6 几何输入：`(D,T)` 逐点形（S-CH11-P6PFX，后缀 `_C11G2`；P6ANCH2 G2 的 Dist 侧接口）
-
-P6ANCH2 的条件形 driver 只在"已控 `(D,T)`"处给 `hscal`，所以 Dist 侧需要逐点形：
-
-* `hgeom_smooth_ric_pointwise_radius_C11G2`：序列层 (i) ∧ (iii)，`hwin` / `hlate` / `hscal`（常数 `C`）
-  只在给定 `(D,T)`。
-* **`exists_hgeom_pointwise_radius_C11G2 ℓ₀`**：`∀ D T, 0<D → 0<T → hwin(T) → hlate(T) →
-  (∃ C, hscal(D,T,C)) → hsepW(T) → ∃ ℓ K, 0<ℓ ∧ Kℓ²≤1 ∧ ∀ᶠ n, hgeom(D,T)`
-  （`exists_hgeom_of_K0_pinching_radius_C11G2` 的逐点版；`ε₀` 绝对常数，数据前提（K0 / pinching /
-  records）在 `D T` 之前）。
-* `hrate_pointwise_C11G2`：`hrate_of_endpoint_bounds_C11D` 的逐点版（`hgeom(D,T)` ⇒ `∃ c, hrate(D,T)`）。
-* **`hdist_rel_pointwise_radius_C11G2 ℓ₀`**（端到端）：上面两步 + `hdist_rel_of_stage_bounds_C11D` ⇒
-  相对 `hdist(D,T)`（`L_n → ∞` eventually；结论 = P6M `false_of_selection_eventSlab_Kdata_P6M` 的
-  `hdist` 在 `Hs` 层的逐字内层，`σ ↦ s`、`Tn ↦ t`）。`ε₀` 取 `min ε₀' (1/2)`，同时给
-  `hacc : modelAccuracy ≤ 1/2`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,15 +7,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **序列层 (i) ∧ (iii)，逐点 `(D,T)` 形（半径 `ℓ₀`，`_C11G2`）**：`hscal` / `hwin` / `hlate` 只在给定
-`(D,T)`（常数 `C` 给定）处。 -/
 theorem hgeom_smooth_ric_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1)
     (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -42,7 +22,7 @@ theorem hgeom_smooth_ric_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
       ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
     (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
     (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ) (hR : ∀ᶠ n in atTop, 0 < R n)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
     (hX : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {D T C : ℝ} (hC : 0 ≤ C)
@@ -150,10 +130,6 @@ theorem hgeom_smooth_ric_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
       (fun x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z hz =>
         hsc2 x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z (hz.trans_le hball))
 
-
-/-- **DIST `hgeom` 的生产，逐点 `(D,T)` 形（半径 `ℓ₀`，`_C11G2`）**：`exists_hgeom_of_K0_pinching_radius_C11G2`
-的逐点版——`D T` 之后才出现 `hwin` / `hlate` / `hscal`（`∃ C`）/ `hsepW`（∀ C，只在该 `T`），结论是该 `(D,T)` 的
-`∃ ℓ K, 0<ℓ ∧ Kℓ²≤1 ∧ ∀ᶠ n, (i) ∧ (ii) ∧ (iii)`。 -/
 theorem exists_hgeom_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
@@ -163,7 +139,7 @@ theorem exists_hgeom_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀
         ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -286,8 +262,6 @@ theorem exists_hgeom_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-/-- **`hrate` 的生产，逐点 `(D,T)` 形（`_C11G2`）**：`hrate_of_endpoint_bounds_C11D` 的逐点版（`hgeom(D,T)` 与
-`hT₀(T)` 给定 ⇒ `∃ c ≥ 0, hrate(D,T)`）。证明同原。 -/
 theorem hrate_pointwise_C11G2 (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
@@ -407,10 +381,6 @@ theorem hrate_pointwise_C11G2 (Hs : ℕ → ObservedHistory.{u})
       hτ2 hτ3
     rwa [rate_scaled_eq_C11D] at h
 
-/-- **端到端相对 `hdist`，逐点 `(D,T)` 形（半径 `ℓ₀`，`_C11G2`）**：`exists_hgeom_pointwise_radius_C11G2` →
-`hrate_pointwise_C11G2` → DIST `hdist_rel_of_stage_bounds_C11D`（`L_n → ∞`，数值条件 `D + cT ≤ L_n`
-eventually）。结论是 P6M `false_of_selection_eventSlab_Kdata_P6M` 的 `hdist` 在 `Hs` 层的内层（`(D,T)` 给定，
-`σ ↦ s`、`Tn ↦ t`、`Kh ↦ Hs`）。`ε₀` 取 `min ε₀' (1/2)`（`hacc : ≤ 1/2` 同时给）。 -/
 theorem hdist_rel_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
@@ -421,7 +391,7 @@ theorem hdist_rel_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ �
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r L : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -506,16 +476,4 @@ theorem hdist_rel_pointwise_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ �
   exact (Hs n).hdist_rel_of_stage_bounds_C11D (haT n) (hst n) (has n) (seedTrace n) (y n) hΛ hnum
     hsm hevt
 
-/-- **consumer**：逐点版 ⇒ 全 `(D,T)` 版（`exists_hgeom_of_K0_pinching_radius_C11G2`，类型 `type_of%`
-对齐）：对每个 `(D,T)` 用逐点定理，`hwin T hT` / `hlate T hT` / `hscal D T hD hT` / `hsepW · · T hT`。 -/
-example (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
-    type_of% (exists_hgeom_of_K0_pinching_radius_C11G2.{u} ℓ₀ hℓ₀) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_pointwise_radius_C11G2.{u} ℓ₀ hℓ₀
-  refine ⟨ε₀, hε₀, ?_⟩
-  intro Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀ ha₀ hpin hscal
-    q T₀ records hcan hacc0 hm hDm hsepW D T hD hT
-  exact hA Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX ha₀ hpin q T₀ records
-    hcan hacc0 hm hDm D T hD hT (hwin T hT) (hlate T hT) (hscal D T hD hT)
-    (fun C hC => hsepW C hC T hT)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

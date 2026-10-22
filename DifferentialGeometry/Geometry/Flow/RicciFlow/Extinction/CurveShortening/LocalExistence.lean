@@ -9,15 +9,14 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ContinuousFreeLoop)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ContinuousFreeLoop)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 structure SmoothImmersion where
   map : AddCircle (1 : ℝ) → M
@@ -201,7 +200,6 @@ theorem smoothCylinderTopology_induced_eq_of_eqOn {N : ℕ}
     intro q hq
     simpa only [smoothCylinderJets_eq_of_eqOn e (h p) m q ⟨mem_univ _, hq.2⟩] using
       hbound q hq
-
 
 @[instance_reducible]
 def immersionJetFamily (p : Σ N : ℕ, Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
@@ -442,12 +440,11 @@ theorem local_solution_starting_time_uniform
           ∀ z, solutions p z 0 = p.1.2.map z :=
   h t₀ c₀ N e
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 section
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -490,6 +487,6 @@ theorem continuous_smoothCylinderTopology_of_continuousOn_jets
   exact (norm_sub_le_norm_sub_add_norm_sub _ (jet p ⟨v, hv⟩) _).trans
     ((add_le_add hnear.le hbase).trans_eq (add_comm _ _))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

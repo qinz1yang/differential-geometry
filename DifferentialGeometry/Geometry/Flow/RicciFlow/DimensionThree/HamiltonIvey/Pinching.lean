@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -1265,7 +1265,6 @@ theorem hamilton_ivey_pinching_initial
     norm_num at h
     simpa [one_div] using h
 
-
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_pinching_initial_k_one
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -1298,7 +1297,6 @@ theorem hamilton_ivey_pinching_initial_k_one
     norm_num at h ⊢
     simpa [one_mul] using h
 
-
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_asymptotic_pinching_initial
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -1319,5 +1317,4 @@ theorem hamilton_ivey_asymptotic_pinching_initial
   intro x
   simpa using hmain t0 (by rw [Set.mem_Icc]; constructor <;> linarith) x
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

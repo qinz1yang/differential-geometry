@@ -14,7 +14,6 @@ def topologicalIntersectionToRight
   TopCat.ofHom
     ⟨fun x ↦ ⟨x.1, x.2.2⟩, by fun_prop⟩
 
-
 def topologicalIntersectionToLeft
     {X : Type} [TopologicalSpace X] (A B : Set X) :
     TopCat.of (A ∩ B : Set X) ⟶ TopCat.of A :=
@@ -97,8 +96,6 @@ theorem singularChainsRightToSmall_comp_inclusion
   intro s
   simp [singularChainsRightToSmall, singularChainsSubspaceRangeIso,
     smallSingularSubcomplex]
-
-
 
 def subspaceOutsideHomeomorphInterCompl
     {X : Type} [TopologicalSpace X] (A U : Set X) :
@@ -195,7 +192,6 @@ theorem topologicalRelativeUnionComparison_projection
         cokernel.π (singularChainsLeftToSmall A B) := by
   simp [topologicalRelativeUnionComparison]
 
-
 theorem isIso_topologicalRelativeUnionComparison
     {X : Type} [TopologicalSpace X] (A B : Set X) :
     IsIso (topologicalRelativeUnionComparison A B) := by
@@ -204,7 +200,6 @@ theorem isIso_topologicalRelativeUnionComparison
     singularChainsIntersectionToLeft_eq_chainMap] at h₀
   let h := h₀.flip
   exact isIso_cokernel_map_of_isPushout h
-
 
 noncomputable def topologicalRelativeUnionIso
     {X : Type} [TopologicalSpace X] (A B : Set X) :
@@ -287,8 +282,6 @@ theorem quasiIso_smallRelativeToFullRelativeChainMap
     (by simpa using singularChainsLeftToSmall_comp_inclusion A B)
   · infer_instance
   · exact hsmall
-
-
 
 noncomputable def excisionRelativeSingularChainMapViaSmall
     {X : Type} [TopologicalSpace X] (A U : Set X) :

@@ -8,33 +8,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordin
 
 set_option autoImplicit false
 
-/-!
-# Fixture FX2 (basic data): the standard solid torus in the standard `S³`
-
-`M = S³` (standard oriented closed 3-manifold), `W = {‖z‖ ≤ ‖w‖}` (closed solid torus
-`≅ closedDisk × S¹`), boundary torus = Clifford torus, bicollar `σ((j,x),s) = cliffordSeam(x,-s)`.
-No Ricci-flow data.
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
-open GC.Endpoint
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology.ThreeManifold
 
-/-- The ambient closed oriented 3-manifold `S³`. -/
 abbrev M_FX2 : Type := SphereCarrier.{0}
 
-/-- The closed solid torus `{‖z‖ ≤ ‖w‖}`. -/
 def W_FX2 : Set M_FX2 := {p | cliffordHeight p ≤ 0}
 
 theorem isClosed_W_FX2 : IsClosed W_FX2 :=
   isClosed_le contMDiff_cliffordHeight.continuous continuous_const
 
-/-- Flip of the collar coordinate (so that `s ≥ 0` is the solid-torus side). -/
 def flip_FX2 : (Unit × Torus) × ℝ ≃ₜ Torus × ℝ where
   toFun p := (p.1.2, -p.2)
   invFun q := (((), q.1), -q.2)
@@ -43,7 +32,6 @@ def flip_FX2 : (Unit × Torus) × ℝ ≃ₜ Torus × ℝ where
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- The bicollar of `∂W` in `M`. -/
 def σ_FX2 : OpenPartialHomeomorph ((Unit × Torus) × ℝ) M_FX2 :=
   flip_FX2.toOpenPartialHomeomorph.trans (cliffordSeam.{0}).toOpenPartialHomeomorph
 
@@ -93,4 +81,4 @@ theorem hfront_FX2 :
   exact interior_maximal (fun q hq => le_of_lt hq)
     (isOpen_lt contMDiff_cliffordHeight.continuous continuous_const) hlt
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

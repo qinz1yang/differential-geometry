@@ -8,17 +8,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A compact family cannot first reach the outer threshold if control after
-that time improves it to a strictly smaller threshold. -/
 theorem compact_backward_first_exit_CX2 {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {a b : ℝ} {f : ℝ × X → ℝ≥0∞} {L R : ℝ≥0∞}
     (hcont : ContinuousOn f (Icc a b ×ˢ (univ : Set X))) (hLR : L < R)
@@ -58,8 +56,6 @@ theorem compact_backward_first_exit_CX2 {X : Type*} [TopologicalSpace X] [Compac
     exact ⟨le_rfl, hqb.le⟩)
   exact (not_le_of_gt hLR) (hq.2.trans hqL)
 
-/-- A quadratic comparison along a path compares its length without a
-nonvanishing-velocity hypothesis. -/
 theorem path_length_le_of_quad_CX2 (P : OrientedThreeStage.{u}) (g h : P.Metric)
     (γ : ℝ → P.Carrier) {L : ℝ} (hL : 0 ≤ L)
     (hquad : ∀ s ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace ThreeModel (γ s),
@@ -74,8 +70,6 @@ theorem path_length_le_of_quad_CX2 (P : OrientedThreeStage.{u}) (g h : P.Metric)
   rw [Real.sqrt_mul (sq_nonneg L), Real.sqrt_sq hL] at hroot
   simpa only [ENNReal.ofReal_mul hL] using ENNReal.ofReal_le_ofReal hroot
 
-/-- On a smooth compact stage, G3a's bound only inside the moving buffer
-already prevents first exit of the whole path. -/
 theorem smooth_path_first_exit_CX2 (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a b K ℓ R : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
@@ -147,4 +141,4 @@ theorem smooth_path_first_exit_CX2 (P : OrientedThreeStage.{u}) {D : RealTimeInt
     (hlength.trans (mul_le_mul' le_rfl hlen)))
   simpa only [← ENNReal.ofReal_mul hB.le] using hb
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

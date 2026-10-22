@@ -1,34 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCuspKitOBDe
 
-/-!
-# Cusp-aware local models of `M₂` at a residual face, part 2: cusp fronts and the dispatcher
-
-Lane O-BD1 (by S-BD2e), G11c (suffix `_OBDe`). Continues `FC39StageCuspKitOBDe`:
-
-* NEW `faceModel_cusp_OBDe`: at a point of the front of a cusp core lying in `M₂`, an open set on
-  which `M₂ = {cuspFn ≥ 0}` and `{cuspFn = 0}` is the front (the slim set is absent by `hKR`, the
-  zero domains and the other cores by disjointness, the core is `{cuspFn ≤ 0}` by `near_eq`);
-* `exists_faceModel_OBDe`: the drop-in replacement of `exists_faceModel_JN74` without
-  `[IsEmpty (Fin n)]`, for every residual face (zero face, cusp front, new end).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-/-- **The local model of `M₂` at a point of a cusp front.** -/
 theorem faceModel_cusp_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -121,9 +108,6 @@ theorem faceModel_cusp_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     rw [hlevel]
     exact ⟨hx.2, h0⟩
 
-/-- **The local model of `M₂` at a point of a residual face** (zero face, cusp front or new slim
-end; the cusp cores kept): an open neighbourhood of the point in the face neighbourhood on which
-`M₂ = {h_F ≥ 0}` and the zero set of `h_F` is the face. -/
 theorem exists_faceModel_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
@@ -149,4 +133,4 @@ theorem exists_faceModel_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A 
     exact hx2
   · exact faceModel_newEnd_OBDe R hKR e hx₀ hM
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

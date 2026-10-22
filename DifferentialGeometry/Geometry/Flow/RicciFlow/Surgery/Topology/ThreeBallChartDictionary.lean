@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set Metric Module
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -769,4 +769,4 @@ theorem standardNeckCapDictionaryFrame_det_not_pos
   rw [standardNeckCapDictionaryFrame_det hi hj]
   exact not_lt.mpr standardNeckCapFrame_det_neg.le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -9,7 +9,7 @@ open DifferentialGeometry.Analysis.Calculus (realTangentOne)
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -109,4 +109,4 @@ theorem inv_sqrt_sub_inv_sqrt_scalar_le_of_threshold_gradient_bound
     nlinarith
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

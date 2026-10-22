@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open CovariantDerivative
 open scoped Bundle Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -158,4 +158,4 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : RealTimeInter
     (fun x v => hder x v t ht)
   exact ⟨cov.exteriorPower 2, hp.1, hp.2.1, hp.2.2 A hA⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

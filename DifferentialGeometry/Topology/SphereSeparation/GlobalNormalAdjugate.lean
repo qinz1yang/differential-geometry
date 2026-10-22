@@ -131,13 +131,11 @@ theorem rank_le_one_of_adjugate_eq_zero (A : Matrix (Fin 3) (Fin 3) ℝ)
       exact congrFun hi j
     simp [hAzero]
 
-
 theorem adjugate_ne_zero_of_rank_eq_two (A : Matrix (Fin 3) (Fin 3) ℝ)
     (hrank : A.rank = 2) : A.adjugate ≠ 0 := by
   intro hadj
   have := rank_le_one_of_adjugate_eq_zero A hadj
   omega
-
 
 theorem adjugateNormal_orthogonal (A : R3 →ₗ[ℝ] R3) (x w : R3)
     (hdet : (LinearMap.toMatrix' A).det = 0) :
@@ -220,11 +218,9 @@ theorem adjugateNormal_ne_zero_of_rank_two_of_mem_ker
   have hself : x ⬝ᵥ x = 0 := (mul_eq_zero.mp hdot).resolve_left hc
   exact hx (dotProduct_self_eq_zero.mp hself)
 
-
 noncomputable abbrev e3coord :
     EuclideanThree ≃L[ℝ] R3 :=
   EuclideanSpace.equiv (Fin 3) ℝ
-
 
 noncomputable def coordinateLinearMap
     (A : EuclideanThree →L[ℝ]
@@ -239,7 +235,6 @@ theorem finrank_range_coordinateLinearMap
   rw [coordinateLinearMap, LinearMap.range_comp,
     LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range e3coord.symm.toLinearEquiv),
     LinearEquiv.finrank_map_eq]
-
 
 noncomputable def euclideanAdjugateNormal
     (A : EuclideanThree →L[ℝ]
@@ -297,7 +292,6 @@ noncomputable def sphereTwoBasepoint :
     rw [mem_sphere_zero_iff_norm]
     simp⟩
 
-
 noncomputable def radialProjection
     (y : EuclideanThree) :
     SphereTwo :=
@@ -335,11 +329,9 @@ theorem contDiffAt_coe_radialProjection
   filter_upwards [IsOpen.mem_nhds isOpen_compl_singleton hy] with z hz
   exact coe_radialProjection_of_ne_zero z hz
 
-
 noncomputable def puncturedEuclideanThree : TopologicalSpace.Opens
     EuclideanThree :=
   ⟨{y | y ≠ 0}, isOpen_compl_singleton⟩
-
 
 noncomputable def puncturedRadialProjection
     (y : puncturedEuclideanThree) :
@@ -371,7 +363,6 @@ theorem contMDiff_puncturedRadialProjection :
       Module.finrank_fin_fun]⟩
   exact contMDiff_punctured_normalize.codRestrict_sphere _
 
-
 noncomputable def puncturedRadialExtension
     (e : SphereTwo →
       EuclideanThree) :
@@ -393,7 +384,6 @@ theorem contMDiff_puncturedRadialExtension
       (puncturedRadialExtension e) := by
   exact he.contMDiff.comp contMDiff_puncturedRadialProjection
 
-
 noncomputable def spherePointInPunctured
     (x : SphereTwo) :
     puncturedEuclideanThree :=
@@ -408,7 +398,6 @@ noncomputable def spherePointInPunctured
     spherePointInPunctured, NormedSpace.normalize_eq_self_of_norm_eq_one,
     norm_eq_of_mem_sphere]
 
-
 noncomputable def radialExtensionDerivative
     (e : SphereTwo →
       EuclideanThree)
@@ -418,7 +407,6 @@ noncomputable def radialExtensionDerivative
   mvfderiv (modelWithCornersSelf ℝ
     EuclideanThree)
     (puncturedRadialExtension e) (spherePointInPunctured x)
-
 
 noncomputable def embeddedSphereAdjugateNormal
     (e : SphereTwo →

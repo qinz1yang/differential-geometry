@@ -238,7 +238,6 @@ theorem paramTangentCurve_initial_isIntegralCurveOn
       (fun x hx => ⟨hI ht, hx⟩)
   exact hv_slice.differentiableOn (by simp)
 
-
 theorem fderiv_paramTangentVF_apply
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -259,13 +258,11 @@ theorem fderiv_paramTangentVF_apply
   rw [hboth.fderiv]
   rfl
 
-
 end Flow
 end ODE
 end Analysis
 
 namespace CheegerGromovCompactness
-
 
 theorem MapCInfConvergenceOnCompacts.paramTangentInitial
     {P X : Type*}

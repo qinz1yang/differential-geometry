@@ -4,39 +4,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImp
 
 set_option autoImplicit false
 
-/-!
-# `_HC` 实例：confined Morrey 盘的 IMS09 积分不等式（车道 S-A10-GAUSS，G4，后缀 `_GB`）
-
-`PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_HC` 的结论体里，下面这些
-条款被**逐字**当作显式参数（`a ha ρ hρ`、`U/δ/G/ι` 的 `let`、`γU q`、`IsSmoothEmbeddedLoop γU`、
-`IsMorreyDisk G γU q`、local metric clause）：range / interior / ρ-sign / boundary /
-`DiskWeakJordanTrace` 条款对积分不等式不需要，所以不出现（`obtain` 出来的多余条款不必丢给本定理）。
-
-本文件只 import 无未证项的 `P2AdapterImportedDefs`（`cutoff_P2A`、`canonicalPositiveDomainMetric_P2A`、
-`barrier_P2A`），**不** import `P2AdapterImportedMorreyHC`（经未证 mirrors）；`_HC` 的类型对齐
-`example` 在单独的、不登记的 consumer 文件里。
-
-结论：`v`（`= q` 或 `q ∘ reflection`，面积相同）、光滑延拓 `Q`、光滑单调 `φ`（精确迹
-`Q ∘ circleMap = γU ∘ φ`，即消掉 `htrace`；`hnon` 由 `γU` smooth embedded 自动）与
-`∫_D diskMapMetricVariationDensity ≤ 3·Area/(4(t+c)) − 2π + ∫ k_g dℓ`（ambient 度量族 `Gfam`，
-`Gfam t = postMetric F.observation t`，`c = H.scalarShift`）。
--/
-
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem AnalyticSurgeryProfile.integral_bound_of_confined_morrey_HC_GB
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ' : ℝ → ℝ}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ' : ℝ → ℝ}
     (H : AnalyticSurgeryProfile F δ') {t : ℝ} (ht0 : 0 ≤ t)
     (Gfam : ℝ → SmoothRiemannianMetric ThreeModel (postStage F.observation t).Carrier)
     (hGt : Gfam t = postMetric F.observation t)
@@ -99,4 +81,4 @@ theorem AnalyticSurgeryProfile.integral_bound_of_confined_morrey_HC_GB
     exact hA
   · rw [hGt]
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

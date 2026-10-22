@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Dynamics
 
-/-!
-# Attaching arcs of a one-saddle strip
-
-Lane RG03c. Let `D` be a gradient-like strip on `f ⁻¹' [a, b]` with the single critical point
-`p` of index one, `ε = r₀²` and `a < f p - ε`. The small ball lies in `|f - f p| < ε / 2` and the
-box `boxSet D` in `|f - f p| ≤ ε`. `eq_flow_of_flow_mem_boxSet`: if the upward flow line of a
-point `y` of the lower level meets the box within time `s`, then it first meets the box on the
-bottom level `f = f p - ε`, at a point `χ w` with `saddleQ w = -ε` and `|saddleK w| ≤ ε`, after the
-time `f p - ε - a ≤ s`, so `y` is the image of `χ w` under the downward flow for that time.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +9,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 variable {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ (MorseModel 2) H} [IsManifold I ∞ M] {f : M → ℝ} {a b : ℝ} {p : M}
@@ -118,4 +107,4 @@ theorem eq_flow_of_flow_mem_boxSet (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk :
   · rw [hwz, show f p - ε - a = u₁ by linarith, GradientLikeStrip.flow_flow_neg]
   · linarith [hu₁.1.2]
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

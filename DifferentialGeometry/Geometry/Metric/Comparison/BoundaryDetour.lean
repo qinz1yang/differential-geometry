@@ -11,7 +11,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -178,6 +178,5 @@ theorem riemannianEDistOf_subtype_le_mul_add_of_frontier_bound
     (show x.val ∈ Subtype.val '' K from ⟨x, hx, rfl⟩)
     (show y.val ∈ Subtype.val '' K from ⟨y, hy, rfl⟩)
   simpa only [hF] using hbound
-
 
 end DifferentialGeometry.Geometry.Metric

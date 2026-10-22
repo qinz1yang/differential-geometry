@@ -10,18 +10,15 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (K : Geometry.SimplicialComplex ℝ E) {s : Finset E}
 
-
 def geometricFaceHomeomorphism (hs : s ∈ K.faces) :
     coordinateSet ℝ s ≃ₜ convexHull ℝ (s : Set E) :=
   (DifferentialGeometry.Simplex.vertexHomeomorphism (K.indep hs)).trans
     (Homeomorph.setCongr (by congr 1; ext a; simp))
 
-
 @[simp]
 theorem geometricFaceHomeomorphism_apply (hs : s ∈ K.faces) (x : coordinateSet ℝ s) :
     (geometricFaceHomeomorphism K hs x : E) =
       DifferentialGeometry.Simplex.vertexMap (fun i : s => (i : E)) x := rfl
-
 
 def geometricFaceBoundaryMap (hs : s ∈ K.faces) :
     C(DifferentialGeometry.Simplex.boundary s,
@@ -31,7 +28,6 @@ def geometricFaceBoundaryMap (hs : s ∈ K.faces) :
     (vertexMap_mem_geometricFaceCostar_iff K hs x.val).mpr x.prop⟩
   continuous_toFun := (continuous_subtype_val.comp
     ((geometricFaceHomeomorphism K hs).continuous.comp continuous_subtype_val)).subtype_mk _
-
 
 theorem geometricFaceBoundaryMap_bijective (hs : s ∈ K.faces) :
     Function.Bijective (geometricFaceBoundaryMap K hs) := by
@@ -50,7 +46,6 @@ theorem geometricFaceBoundaryMap_bijective (hs : s ∈ K.faces) :
       (vertexMap_mem_geometricFaceCostar_iff K hs x).mp (he.symm ▸ y.prop.2)
     exact ⟨⟨x, hx⟩, Subtype.ext he⟩
 
-
 def geometricFaceBoundaryHomeomorphism (hs : s ∈ K.faces) :
     DifferentialGeometry.Simplex.boundary s ≃ₜ
       ↥(convexHull ℝ (s : Set E) ∩ (geometricFaceCostar K s).space) := by
@@ -59,7 +54,6 @@ def geometricFaceBoundaryHomeomorphism (hs : s ∈ K.faces) :
   exact Continuous.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective (geometricFaceBoundaryMap K hs) (geometricFaceBoundaryMap_bijective K hs))
     (geometricFaceBoundaryMap K hs).continuous
-
 
 @[simp]
 theorem geometricFaceBoundaryHomeomorphism_val (hs : s ∈ K.faces)

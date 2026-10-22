@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersSlimSideG6C
 
-/-!
-# G6c, the pure slim-end configuration (lane O-G6C, G2l)
-
-* `BoundaryGaf02ChainE.mem_M₂_iff_of_mem_interior_G6C`: at an interior point of `M₁`, `p ∈ M₂` iff
-  `p ∉ int S`;
-* **`BoundaryGaf02ChainE.slimOnly_localData_G6C`**: the datum `hloc` with `L = {slim end (j, e)}`
-  and `φ = χ ∘ π₂` (`exists_slimEnd_side_G6C`): near the fibre `R_c = {χ ∘ f₃ ≤ 0}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,8 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **At an interior point of `M₁`, membership in `M₂` is "not in the interior of the slim piece".**
--/
 theorem mem_M₂_iff_of_mem_interior_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
     {Bs : BoundaryGaf02BasesV2 C.toChain} {Kc : BoundaryCompactSlimChoiceV2 Bs} {p : W.Carrier}
     (hp : p ∈ interior C.toChain.M₁_BIFc) : p ∈ Kc.M₂ ↔ p ∉ interior Kc.piece := by
@@ -61,7 +50,6 @@ theorem mem_M₂_iff_of_mem_interior_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw 
     exact interior_maximal (fun q hq => hOsub ⟨hq.1, interior_subset hq.2⟩)
       (hO.inter isOpen_interior) ⟨hpO, hp⟩
 
-/-- **The local description in the pure slim-end configuration.** -/
 theorem slimOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -100,7 +88,6 @@ theorem slimOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     · exact absurd hf hV
   have hjL : (Sum.inl (Sum.inr (Sum.inr (j, e))) : CircleFaceLabel74 Kc) ∈
       circleLabelsAt_G6C Kc y := mem_circleLabelsAt_G6C.mpr hje
-  -- the fibre lies in `int M₁ ∩ X₃` over `a`, off `P_e`
   have hF4c := C.frontier_M₁_BGR Z hrd hrd4 hrdc hprem hθ
   have hFX : ∀ q ∈ Bs.fibre 0 y, q ∈ Bs.source 2 := fun q hq => (hje hq).1
   have hFa : ∀ q ∈ Bs.fibre 0 y, C.toChain.stageMap 2 q = a := fun q hq => (hje hq).2
@@ -122,7 +109,6 @@ theorem slimOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
       cases this
   have hfP : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.edgePiece := fun q hq hqP =>
     hV (C.fibre_subset_verticalFace_G6C hfibM hq (hRP ⟨hqP, hfibR hq⟩))
-  -- the side function of the slim end
   obtain ⟨χ, hχs, hχa, N, hN, haN, hKN, hz, hout, hreg⟩ := C.exists_slimEnd_side_G6C WF Kc j e
   have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff_BAUGD 2).continuous
   have hBX : ∀ q ∈ Bs.source 2, C.toChain.stageMap 2 q ∈ Bs.base 2 := fun q hq =>
@@ -131,7 +117,6 @@ theorem slimOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     C.toChain.stageMap 2 ⁻¹' N ∩ Kc.edgePieceᶜ with hUdef
   have hUo : IsOpen U := ((isOpen_interior.inter (Bs.isOpen_source 2 (by decide))).inter
     (hN.preimage hf₃)).inter hPe.isOpen_compl
-  -- on `U`: interior of the slim piece = `{χ ∘ f₃ > 0}`
   have hintS : ∀ q ∈ U, (q ∈ interior Kc.piece ↔ 0 < χ (C.toChain.stageMap 2 q)) := by
     intro q hqU
     have hqX : q ∈ Bs.source 2 := hqU.1.1.2

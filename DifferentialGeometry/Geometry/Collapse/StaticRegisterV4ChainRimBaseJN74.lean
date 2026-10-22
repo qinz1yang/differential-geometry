@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeRegionJN74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
-
-/-!
-# Draft 74, the rim base at `D_R` (fields `rimBase`, `rim_fibre` of `JunctionRimFacts74`)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G13 (suffix `_JN74`). On the produced stage geometry
-`P = S.closedStagesAt_OCL B hT hεr A zero` at `D_R`:
-
-* `rim_whole_fibre_at_JN74` (chain, in block-space terms): over every `w ∈ C₂(D_R)` the rim
-  `{q₁ = w, H = level}` is a whole fibre `q₀⁻¹(w₀)` with `w₀ ∈ W₁ ∩ R₁`. A rim point over `w`
-  exists (`edge_rim_point_EFE`), lies in `M₂` (`goodCut_edge_saturated_OCL`), in `M^edge`, hence in
-  `M₃` (`rim_mem_cutM3_JN74`, G8), hence in `X₁` (`goodCut_facts_OCL`): so EDP06's
-  `edp06_rim_eq_whole_fibre_EFE` applies with no separate `X₁` input;
-* **`exists_rimBase_at_JN74`**: the maps `rimBase` of the rows' bundles with
-  `rim c = fibre (rimBase c)` on `cbase` (`exists_rimBase_JN74` applied to the identifications of
-  the stage record).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
 
 set_option autoImplicit false
 
@@ -25,10 +8,10 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,7 +30,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **Over every point of `C₂(D_R)` the rim is a whole `q₀`-fibre over a point of `W₁ ∩ R₁`.** -/
 theorem rim_whole_fibre_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb_V4C)
     (hcw : T.cw = maxCw_V4C) {w : S.blockSpace_R74} (hw : w ∈ (S.goodCut_OCL B hT hεr).C₂) :
     ∃ w₀ : S.blockSpace_R74, w₀ ∈ range S.circleι_OCL ∧
@@ -107,9 +89,6 @@ theorem rim_whole_fibre_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb_V
     rw [S.height_eq_OCL, ClosedRegisterV4.edgeLevel_R74]
     exact hy
 
-/-- **The rim base of the rows' bundles at `D_R`**: a map `rimBase` with
-`rim c = fibre (rimBase c)` for every `c ∈ cbase` (fields `rimBase`, `rim_fibre` of
-`JunctionRimFacts74`, before smoothness). -/
 theorem exists_rimBase_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A

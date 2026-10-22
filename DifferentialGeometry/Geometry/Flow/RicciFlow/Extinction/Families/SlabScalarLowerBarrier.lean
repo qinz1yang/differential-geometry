@@ -21,11 +21,11 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
 open scoped Topology ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.CheegerGromovCompactness
     (metricDerivNorm metricCovDerivNorm covNorm_le_add covNorm_self_succ
@@ -130,18 +130,18 @@ theorem scalarLowerBarrier_le_on_slab
     have hcont_scalar : ContinuousOn (fun p : ℝ × P.Carrier => S'.scalar p.1 p.2)
         (spacetimeSlab (M := P.Carrier) (t - a)) :=
       hS'.scalarCont.mono (Set.prod_mono hslab Set.Subset.rfl)
-    have hcont_barrier : ContinuousOn (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0)
+    have hcont_barrier : ContinuousOn (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0)
         (Set.Icc 0 (t - a)) := by
       have hden_cont : ContinuousOn (fun u : ℝ => 1 - (2 / 3 : ℝ) * c0 * u)
           (Set.Icc 0 (t - a)) := by fun_prop
       have hne : ∀ u ∈ Set.Icc 0 (t - a), 1 - (2 / 3 : ℝ) * c0 * u ≠ 0 :=
         fun u hu => ne_of_gt (hden u hu)
-      unfold DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier
+      unfold DifferentialGeometry.RicciFlow.scalarLowerBarrier
       exact (continuousOn_const (c := c0)).div hden_cont hne
     obtain ⟨K, hK⟩ := exists_scalarLowerReaction_lipschitzOn_valueSet 3 (t - a) S'.scalar
-      (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0)
+      (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0)
       (scalarWeakMaximumPrincipleValueSet_isCompact (M := P.Carrier) (t - a) S'.scalar
-        (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0) hcont_scalar hcont_barrier)
+        (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0) hcont_scalar hcont_barrier)
     have hreg : ScalarLowerBoundWeakMaximumPrincipleRegularity (I := ThreeModel) (flowG S')
         (t - a) 3 c0 S'.scalar K :=
       scalarRegularity_of_isSolutionOn (D := D.timeShift a) S' hS' (flowG S') (t - a) 3 c0 K
@@ -171,7 +171,7 @@ theorem scalarLowerBarrier_le_on_slab
         LipschitzOnWith K (fun b : ℝ => scalarLowerReaction 3 b)
           (DifferentialGeometry.Analysis.Parabolic.scalarWeakMaximumPrincipleValueSet
             (M := P.Carrier) (t - a) S'.scalar
-            (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0)) :=
+            (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0)) :=
       fun u hu => hK u hu
     have hmain := scalar_curvature_lower_bound_of_scalarEvolution_of_regularity
       (I := ThreeModel) (M := P.Carrier) (D := D.timeShift a) (flowG S')
@@ -181,9 +181,9 @@ theorem scalarLowerBarrier_le_on_slab
       (ricciNorm (I := ThreeModel) S') K
       hslab hregular hden hreg hevol hlap hricci hinit' hF_lip
     have hb := hmain (t - a) ⟨by linarith, le_rfl⟩ x
-    have hbar : DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0 (t - a) =
+    have hbar : DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0 (t - a) =
         -3 / (2 * (t + c)) := by
-      have h := DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.scalarLowerBarrier_three_neg_inv
+      have h := DifferentialGeometry.RicciFlow.Surgery.Topology.scalarLowerBarrier_three_neg_inv
         (c := a + c) (t := t - a) hpos.ne' (by linarith)
       have harg : t - a + (a + c) = t + c := by ring
       rw [harg] at h
@@ -592,4 +592,4 @@ theorem historyScalarLowerBound_of_history
     terminalScalarLowerBound_of_history hc
       (stageInitial_scalarLowerBound_of_history cutoff hc h0)⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

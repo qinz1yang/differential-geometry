@@ -1,34 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSystem
 
-/-!
-# Piece systems with synchronised and given seams
-
-Lane P1X2 (P1 wiring, the Möbius branch), bookkeeping part.
-
-`exists_syncedSeam` asks the two product maps to be injective. Its proof only uses injectivity
-on the half collars of the two sides, so `exists_syncedSeam_of_injOn` assumes exactly that:
-`(t, s) ↦ Φ (Q.collar l (t.1, s), t.2)` is injective on `halfCollarSource`.
-
-A `BlockData W` is a `SyncedData W` with a second family of seams, given as charts
-(`gseam`, with matchings `gmatching` and sides `gside`), and with the injectivity of the
-product maps replaced by the injectivity of the collar maps of the synchronised sides. This is
-the shape of a piece system in which a block of pieces (the pieces of an elementary presentation
-carried over along an embedding) comes with its own seams. `BlockData.toSystem` renumbers pieces,
-seams (both kinds, `γ ⊕ η`) and external sides and returns the `EmbeddedPieceSystem W`;
-`BlockData.toComponentRefinement` is the component refinement when the external collars are the
-port collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 section Collar
 
@@ -67,10 +48,10 @@ theorem injOn_collarDepthMap_of_injOn {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin 
     InjOn (collarDepthMap Q l Φ) {z | 0 < z.2 ∧ z.2 < 1} := by
   intro z hz z' hz' h
   rw [collarDepthMap_eq Q l Φ z hz.1.le, collarDepthMap_eq Q l Φ z' hz'.1.le] at h
-  have h' : ((z.1, halfPoint z.2 hz.1.le) : Torus × EuclideanHalfSpace 1) =
-      (z'.1, halfPoint z'.2 hz'.1.le) :=
-    hi (show ((z.1, halfPoint z.2 hz.1.le) : Torus × EuclideanHalfSpace 1) ∈ halfCollarSource
-      from hz.2) (show ((z'.1, halfPoint z'.2 hz'.1.le) : Torus × EuclideanHalfSpace 1) ∈
+  have h' : ((z.1, halfSpacePoint z.2 hz.1.le) : Torus × EuclideanHalfSpace 1) =
+      (z'.1, halfSpacePoint z'.2 hz'.1.le) :=
+    hi (show ((z.1, halfSpacePoint z.2 hz.1.le) : Torus × EuclideanHalfSpace 1) ∈ halfCollarSource
+      from hz.2) (show ((z'.1, halfSpacePoint z'.2 hz'.1.le) : Torus × EuclideanHalfSpace 1) ∈
         halfCollarSource from hz'.2) h
   have h2 : z.2 = z'.2 := congrArg (fun p : Torus × EuclideanHalfSpace 1 => p.2.val 0) h'
   exact Prod.ext (Prod.mk.inj h').1 h2
@@ -81,7 +62,7 @@ theorem injOn_collarFlow_of_injOn {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     (hi : InjOn (fun p : Torus × EuclideanHalfSpace 1 => Φ (Q.collar l (p.1.1, p.2), p.1.2))
       halfCollarSource) {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)} {e : ℝ}
     (hs : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      Φ (Q.collar l (t, halfPoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
+      Φ (Q.collar l (t, halfSpacePoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
     InjOn (fun y : Torus × ℝ => φ (e * y.2) (sideTorus Q l Φ y.1)) {y | 0 < y.2 ∧ y.2 < 1} := by
   intro z hz z' hz' h
   refine injOn_collarDepthMap_of_injOn Q l hi hz hz' ?_
@@ -111,9 +92,9 @@ theorem exists_syncedSeam_of_injOn {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : 
     {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)}
     (hφadd : ∀ s t x, φ (s + t) x = φ s (φ t x)) {d : ℝ}
     (hsL : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦL (QL.collar lL (t, halfPoint s hs), v) = φ (-(d * s)) (ΦL (QL.collar lL (t, halfZero), v)))
+      ΦL (QL.collar lL (t, halfSpacePoint s hs), v) = φ (-(d * s)) (ΦL (QL.collar lL (t, halfZero), v)))
     (hsR : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦR (QR.collar lR (t, halfPoint s hs), v) = φ (d * s) (ΦR (QR.collar lR (t, halfZero), v)))
+      ΦR (QR.collar lR (t, halfSpacePoint s hs), v) = φ (d * s) (ΦR (QR.collar lR (t, halfZero), v)))
     (hrange : range (sideTorus QL lL ΦL) = range (sideTorus QR lR ΦR))
     (hinj : InjOn (fun y : Torus × ℝ => φ (d * y.2) (sideTorus QL lL ΦL y.1))
       signedCollarSource) :
@@ -122,9 +103,9 @@ theorem exists_syncedSeam_of_injOn {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : 
       S.source = signedCollarSource ∧
       (∀ y, S y = φ (d * y.2) (sideTorus QL lL ΦL y.1)) ∧
       (∀ t s (hs : s ≤ 0), -1 < s →
-        S (t, s) = ΦL (QL.collar lL (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
+        S (t, s) = ΦL (QL.collar lL (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
       (∀ t s (hs : 0 ≤ s), s < 1 →
-        S (t, s) = ΦR (QR.collar lR ((m t).1, halfPoint s hs), (m t).2)) ∧
+        S (t, s) = ΦR (QR.collar lR ((m t).1, halfSpacePoint s hs), (m t).2)) ∧
       (∀ y ∈ S.target, I.IsInteriorPoint y) ∧
       ∀ t, sideTorus QR lR ΦR (m t) = sideTorus QL lL ΦL t := by
   set yL := sideTorus QL lL ΦL with hyL
@@ -142,7 +123,7 @@ theorem exists_syncedSeam_of_injOn {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : 
     (isLocalDiffeomorphOn_collarFlow QR lR hΦR hbR hsR).exists_partialDiffeomorph_of_injOn hV hVne
       (injOn_collarFlow_of_injOn QR lR hiR hsR)
   have hsL' : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦL (QL.collar lL (t, halfPoint s hs), v) =
+      ΦL (QL.collar lL (t, halfSpacePoint s hs), v) =
         φ ((-d) * s) (ΦL (QL.collar lL (t, halfZero), v)) :=
     fun t v s hs h1 => by rw [hsL t v s hs h1, neg_mul]
   obtain ⟨PL, hPLs, hPLt, hPLf⟩ :=
@@ -262,10 +243,10 @@ structure BlockData (W : CompactCarrier.{u}) where
   flow_add : ∀ c s t x, flow c (s + t) x = flow c s (flow c t x)
   rate : ℝ
   sync_left : ∀ c t v s (hs : 0 ≤ s), s < 1 →
-    map (side c true).1 ((base _).collar (side c true).2 (t, halfPoint s hs), v) =
+    map (side c true).1 ((base _).collar (side c true).2 (t, halfSpacePoint s hs), v) =
       flow c (-(rate * s)) (map (side c true).1 ((base _).collar (side c true).2 (t, halfZero), v))
   sync_right : ∀ c t v s (hs : 0 ≤ s), s < 1 →
-    map (side c false).1 ((base _).collar (side c false).2 (t, halfPoint s hs), v) =
+    map (side c false).1 ((base _).collar (side c false).2 (t, halfSpacePoint s hs), v) =
       flow c (rate * s) (map (side c false).1 ((base _).collar (side c false).2 (t, halfZero), v))
   range_eq : ∀ c, range (sideTorus (base (side c true).1) (side c true).2 (map (side c true).1)) =
     range (sideTorus (base (side c false).1) (side c false).2 (map (side c false).1))
@@ -277,10 +258,10 @@ structure BlockData (W : CompactCarrier.{u}) where
   gseam_source : ∀ c, (gseam c).source = signedCollarSource
   gseam_neg : ∀ c t s (hs : s ≤ 0), -1 < s → gseam c (t, s) =
     map (gside c true).1 ((base _).collar (gside c true).2
-      (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)
+      (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)
   gseam_pos : ∀ c t s (hs : 0 ≤ s), s < 1 → gseam c (t, s) =
     map (gside c false).1 ((base _).collar (gside c false).2
-      ((gmatching c t).1, halfPoint s hs), (gmatching c t).2)
+      ((gmatching c t).1, halfSpacePoint s hs), (gmatching c t).2)
   gseam_interior : ∀ c, (gseam c).target ⊆ W.interior
   external_local : ∀ e (t : Torus), IsLocalDiffeomorphAt
     ((SurfaceModel.model (base (ext e).1).surface.kind).prod (𝓡 1)) W.model ∞
@@ -334,10 +315,10 @@ theorem exists_seam (c : S.γ) :
         (sideTorus (S.base (S.side c true).1) (S.side c true).2 (S.map (S.side c true).1) y.1)) ∧
       (∀ t s (hs : s ≤ 0), -1 < s →
         Sm (t, s) = S.map (S.side c true).1 ((S.base _).collar (S.side c true).2
-          (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
+          (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
       (∀ t s (hs : 0 ≤ s), s < 1 →
         Sm (t, s) = S.map (S.side c false).1 ((S.base _).collar (S.side c false).2
-          ((m t).1, halfPoint s hs), (m t).2)) ∧
+          ((m t).1, halfSpacePoint s hs), (m t).2)) ∧
       (∀ y ∈ Sm.target, W.model.IsInteriorPoint y) ∧
       ∀ t, sideTorus (S.base (S.side c false).1) (S.side c false).2 (S.map (S.side c false).1)
         (m t) =
@@ -358,10 +339,10 @@ theorem seam_spec (c : S.γ) :
         (sideTorus (S.base (S.side c true).1) (S.side c true).2 (S.map (S.side c true).1) y.1)) ∧
       (∀ t s (hs : s ≤ 0), -1 < s →
         S.seam c (t, s) = S.map (S.side c true).1 ((S.base _).collar (S.side c true).2
-          (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
+          (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
       (∀ t s (hs : 0 ≤ s), s < 1 →
         S.seam c (t, s) = S.map (S.side c false).1 ((S.base _).collar (S.side c false).2
-          ((S.matching c t).1, halfPoint s hs), (S.matching c t).2)) ∧
+          ((S.matching c t).1, halfSpacePoint s hs), (S.matching c t).2)) ∧
       (∀ y ∈ (S.seam c).target, W.model.IsInteriorPoint y) ∧
       ∀ t, sideTorus (S.base (S.side c false).1) (S.side c false).2 (S.map (S.side c false).1)
         (S.matching c t) =
@@ -383,14 +364,14 @@ theorem allSeam_source (c : S.γ ⊕ S.η) : (S.allSeam c).source = signedCollar
 
 theorem allSeam_neg (c : S.γ ⊕ S.η) (t : Torus) (s : ℝ) (hs : s ≤ 0) (h1 : -1 < s) :
     S.allSeam c (t, s) = S.map (S.allSide c true).1 ((S.base _).collar (S.allSide c true).2
-      (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2) := by
+      (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2) := by
   rcases c with c | c
   · exact (S.seam_spec c).2.2.1 t s hs h1
   · exact S.gseam_neg c t s hs h1
 
 theorem allSeam_pos (c : S.γ ⊕ S.η) (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h1 : s < 1) :
     S.allSeam c (t, s) = S.map (S.allSide c false).1 ((S.base _).collar (S.allSide c false).2
-      ((S.allMatching c t).1, halfPoint s hs), (S.allMatching c t).2) := by
+      ((S.allMatching c t).1, halfSpacePoint s hs), (S.allMatching c t).2) := by
   rcases c with c | c
   · exact (S.seam_spec c).2.2.2.1 t s hs h1
   · exact S.gseam_pos c t s hs h1
@@ -478,14 +459,14 @@ theorem toSystem_external_collar (e : Fin S.toSystem.externalCount)
 
 end BlockData
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W}
 
-def _root_.GC.Seifert.Wiring.BlockData.toComponentRefinement {i : Fin T.components.count}
-    (S : GC.Seifert.Wiring.BlockData (T.Component i)) (port : S.ε ≃ T.OwnedSide i)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.BlockData.toComponentRefinement {i : Fin T.components.count}
+    (S : DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.BlockData (T.Component i)) (port : S.ε ≃ T.OwnedSide i)
     (hport : ∀ e p, p ∈ halfCollarSource →
       Subtype.val (S.map (S.ext e).1 ((S.base _).collar (S.ext e).2 (p.1.1, p.2), p.1.2)) =
         T.sideCollar (port e).val p) :
@@ -495,4 +476,4 @@ def _root_.GC.Seifert.Wiring.BlockData.toComponentRefinement {i : Fin T.componen
   port_collar l p hp := (congrArg Subtype.val (S.toSystem_external_collar l _ _)).trans
     (hport _ p hp)
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

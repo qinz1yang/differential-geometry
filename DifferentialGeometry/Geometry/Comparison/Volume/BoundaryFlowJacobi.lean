@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 
-/-!
-Actual smooth seed variations of incomplete geodesic flow construct Jacobi fields.
-The equation holds at each existing base-flow time, with no completeness or Jacobi input.
--/
-
 set_option autoImplicit false
 
 noncomputable section

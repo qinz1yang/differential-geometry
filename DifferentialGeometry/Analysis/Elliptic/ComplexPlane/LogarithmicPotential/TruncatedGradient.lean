@@ -56,7 +56,6 @@ private theorem continuous_angular_integral {f : ℝ × ℝ → ℝ}
   simp_rw [he]
   exact h
 
-/-- The puncture error has the genuine `ε |log ε|` vanishing factor. -/
 theorem tendsto_abs_mul_abs_log_zero :
     Tendsto (fun r : ℝ => |r| * |Real.log r|) (𝓝 0) (𝓝 0) := by
   simpa only [abs_mul, abs_zero] using tendsto_self_mul_log_nhds_zero.abs
@@ -179,11 +178,9 @@ private theorem integral_log_directional_test {ψ : ℂ → ℝ}
     (∫ z : ℂ, ψ z * logGradient z v) from integral_add hi₁ hi₂] at h
   linarith
 
-/-- The literal compactly truncated, negatively normalized logarithmic kernel. -/
 def truncatedLogKernel (χ : ℂ → ℝ) (z : ℂ) : ℝ :=
   -(2 * Real.pi)⁻¹ * (χ z * Real.log ‖z‖)
 
-/-- The actual product-rule differential, totalized at the null pole. -/
 def truncatedLogGradient (χ : ℂ → ℝ) (z : ℂ) : ℂ →L[ℝ] ℝ :=
   (-(2 * Real.pi)⁻¹) •
     (Real.log ‖z‖ • fderiv ℝ χ z + χ z • logGradient z)
@@ -239,8 +236,6 @@ theorem norm_truncatedLogGradient_eq_near_zero {χ : ℂ → ℝ}
   rw [norm_smul, Real.norm_eq_abs, abs_neg, abs_inv,
     abs_of_pos (by positivity : 0 < 2 * Real.pi), norm_logGradient]
 
-/-- Genuine integration by parts for the same logarithmic kernel and its full
-L1 differential. The test is only C1; no weak derivative is supplied as data. -/
 theorem integrable_and_integral_truncatedLogKernel_directional_test
     {χ φ : ℂ → ℝ} (hχ : ContDiff ℝ 1 χ) (hcχ : HasCompactSupport χ)
     (hφ : ContDiff ℝ 1 φ) (hcφ : HasCompactSupport φ) (v : ℂ) :

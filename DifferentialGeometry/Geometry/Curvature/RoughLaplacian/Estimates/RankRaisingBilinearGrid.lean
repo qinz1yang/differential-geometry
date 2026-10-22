@@ -10,7 +10,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -33,7 +32,6 @@ variable [CompleteSpace E]
 
 section RankCastRS
 
-
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private theorem covGrad_heq_congr_dbRS (g : SmoothRiemannianMetric I M) (c : ℕ) {a b : ℕ}
@@ -54,7 +52,6 @@ private theorem iteratedCovGrad_covGrad_comm_heq_dbRS (g : SmoothRiemannianMetri
       rw [iteratedCovGrad_succ (g := g) (r := c) (s := s + 1) (j := k) (covGrad g c s X)]
       rw [iteratedCovGrad_succ (g := g) (r := c) (s := s) (j := k + 1) X]
       exact covGrad_heq_congr_dbRS g c (by omega : (s + 1) + k = s + (k + 1)) ih
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [CompleteSpace E] in

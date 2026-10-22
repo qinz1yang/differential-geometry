@@ -6,19 +6,10 @@ import DifferentialGeometry.Topology.Manifold.GraphBand
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.PullbackParameter
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
 
-/-!
-Both physical endpoint maps descend from the actual diagonal quotient to the same dihedral
-carrier and preserve its metric on explicit height domains. A genuine sphere-dependent odd
-shear descends to a jointly smooth family of quotient diffeomorphisms. It moves the actual
-anchor by the required height, with global height control and every-order compact metric
-convergence. Internally constructed moving partial charts have literal forward/metric formulas
-and contain every model ball within the physical margin.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse GC.Endpoint GC.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff RealInnerProductSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -321,7 +312,7 @@ theorem exists_dihedralEndPartial (L : ℝ) (hL : 0 < L) (b : Bool)
       (jm : dihedralEndCarrier → _) = dihedralEndMap L hL b A := by
   have hne : (dihedralEndDomain L).Nonempty := by
     refine ⟨dihedralEndProjection
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)), ?_⟩
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)), ?_⟩
     change dihedralEndHeight _ < L / 2
     rw [dihedralEndHeight_projection]
     change |(0 : ℝ)| < L / 2
@@ -675,7 +666,7 @@ theorem exists_dihedralEndMovingPartial (L : ℝ) (hL : 0 < L) (b : Bool)
     (dihedralEndDomain_open L).preimage (dihedralOddShearDiffeomorph σ s).continuous
   have hne : (dihedralEndMovingDomain L σ s).Nonempty := by
     let q := dihedralEndProjection
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))
     refine ⟨(dihedralOddShearDiffeomorph σ s).symm q, ?_⟩
     change dihedralOddShearDiffeomorph σ s ((dihedralOddShearDiffeomorph σ s).symm q) ∈
       dihedralEndDomain L

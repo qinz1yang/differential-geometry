@@ -1,14 +1,13 @@
 import DifferentialGeometry.Geometry.Operator.Laplacian.LocalIsometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH

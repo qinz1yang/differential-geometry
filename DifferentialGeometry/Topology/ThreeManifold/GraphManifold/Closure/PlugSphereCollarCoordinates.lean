@@ -1,21 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.NestedBoundarySphereTransport
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugPuncturedFactorBoundary
-
-/-!
-The same plug sphere has native coordinates after both physical boundary gluings.
-Its fixed cap attachments retain the antipodal relation and both full half-collar squares.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.NestedBoundarySphereTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugPuncturedFactorBoundary
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def plugSphereIndex (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
     (hD : D.kind = .withBoundary) [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
@@ -103,9 +96,9 @@ theorem plugSphereCollarChart_apply (z : SphereTwo) (s : ℝ) (hs0 : -1 < s) (hs
     (plugSphereIndex_val N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2 false)
     d hs hI (ULift.up z, s) ⟨mem_univ _, hs0, hs1⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   (hlin : E.IsLinearSeam j)
@@ -172,7 +165,7 @@ theorem plugSphereCollarChart_positive (z : SphereTwo) (s : ℝ)
     (hs0 : 0 ≤ s) (hs1 : 2 * s < 1) :
     qN ((aᵢ (0 : Fin 2)) z, 2 * s) = foldN ((uᵢ (0 : Fin 2))
       ((Bᵢ (0 : Fin 2)).sphere 0
-        ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity)))) := by
+        ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfSpacePoint (2 * s) (by positivity)))) := by
   refine (plugSphereCollarChart_apply K0 W K1 hK0 hW hK1 hN T1 hcut1 hcomp1
     Q T2 hcut2 hcomp2 d hs hI ((aᵢ (0 : Fin 2)) z) (2 * s)
     (lt_of_lt_of_le (neg_lt_zero.mpr zero_lt_one) (mul_nonneg zero_le_two hs0)) hs1).trans ?_
@@ -180,7 +173,7 @@ theorem plugSphereCollarChart_positive (z : SphereTwo) (s : ℝ)
     ((congrArg (fun w : ClosureSphere.{u} => d (w, 2 * s))
       (E.plugSphereAttaching_up h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2) z)).trans
       (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2)
-        ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (mul_nonneg zero_le_two hs0))
+        ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfSpacePoint (2 * s) (mul_nonneg zero_le_two hs0))
         hs1).symm)
 
 include heq hc hn havρ in
@@ -188,7 +181,7 @@ theorem plugSphereCollarChart_negative (z : SphereTwo) (s : ℝ)
     (hs0 : 0 ≤ s) (hs1 : 2 * s < 1) :
     qN ((aᵢ (1 : Fin 2)) z, -(2 * s)) = foldN ((uᵢ (1 : Fin 2))
       ((Bᵢ (1 : Fin 2)).sphere 0
-        ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity)))) := by
+        ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfSpacePoint (2 * s) (by positivity)))) := by
   refine (plugSphereCollarChart_apply K0 W K1 hK0 hW hK1 hN T1 hcut1 hcomp1
     Q T2 hcut2 hcomp2 d hs hI ((aᵢ (1 : Fin 2)) z) (-(2 * s))
     (neg_lt_neg hs1)
@@ -197,7 +190,7 @@ theorem plugSphereCollarChart_negative (z : SphereTwo) (s : ℝ)
     ((congrArg (fun w : ClosureSphere.{u} => d (w, -(2 * s)))
       (E.plugSphereAttaching_up h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2) z)).trans
       (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2)
-        ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (mul_nonneg zero_le_two hs0))
+        ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfSpacePoint (2 * s) (mul_nonneg zero_le_two hs0))
         hs1).symm)
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

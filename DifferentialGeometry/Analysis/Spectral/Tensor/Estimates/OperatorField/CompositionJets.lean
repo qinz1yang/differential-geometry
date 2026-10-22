@@ -1,10 +1,10 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.H1H2Composition
+
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
-
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -231,4 +231,4 @@ theorem operatorFieldComposition_hn_hn_to_hn_bound (hDim : Module.finrank ℝ E 
     _ = (Real.sqrt (K n) * A * B) ^ 2 := by
         rw [mul_pow, mul_pow, hsq]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral

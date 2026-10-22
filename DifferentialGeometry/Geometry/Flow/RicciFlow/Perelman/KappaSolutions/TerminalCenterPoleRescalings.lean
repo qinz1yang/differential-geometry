@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Regu
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -102,4 +102,4 @@ theorem exists_poleRescaledFlowSeq_tail_with_terminal_redLength_bound
   exact exists_poleRescaledFlowSeq_tail_of_terminal_redLength_bound
     F hF p tau hescape q (by positivity) (Eventually.of_forall hq)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

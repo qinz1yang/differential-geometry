@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQu
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.ChartSobolevBounds.ProductSum
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.ChartSobolevBounds.VanishingOffKernel
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

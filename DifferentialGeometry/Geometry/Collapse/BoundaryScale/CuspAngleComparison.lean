@@ -4,30 +4,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDist
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 
-/-!
-# The collar density in angle coordinates (statement V.1, step 4)
-
-The angle parametrisation `cuspAngleParam v = ((exp v₀, exp v₁), lift v₂)` of the collar
-`T² × [0, ∞)` from its model space `E₃ = ℝ³` is smooth on `{v₂ ≥ 0}`; at positive heights its
-differential is explicit (`hasMFDerivAt_cuspAngleParam`), and the model cusp metric pulls back to
-`cuspModelForm` (`metric_inner_mfderiv_cuspAngleParam`).
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` and `Ψ = e ∘ cuspAngleParam`, the order-0
-comparison `(1 - δ) H ≤ e*g ≤ (1 + δ) H` on the cusp domain (`CuspMetricEquivalence.lean`) and the
-determinant monotonicity in the Loewner order (`DensityComparison.lean`) give, at heights in
-`(0, 100)`:
-`(1 - δ)^{3/2} c e^{-s} ρ_T(u) ≤ paramDensity g Ψ v ≤ (1 + δ)^{3/2} c e^{-s} ρ_T(u)`
-(`CuspEmbedding.paramDensity_cuspAngle_bounds`), with `c = cuspAngleConstant`,
-`u = (v₀, v₁)`, `s = v₂`, `ρ_T = paramDensity g_T torusAngleParam`. The finite-order pull-back
-`e*g` never appears as a metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set MeasureTheory Function
-open DifferentialGeometry DifferentialGeometry.Integral.Measure GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Real
 
@@ -38,8 +20,6 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-/-- The angle parametrisation of the collar from its model space `ℝ³`:
-`v ↦ ((exp v₀, exp v₁), lift v₂)`. -/
 def cuspAngleParam (v : E₃) : CuspHalfSpace :=
   (torusAngleParam (cuspCoordEquiv v).1, halfSpaceOneLift (v 2))
 
@@ -58,7 +38,7 @@ theorem hasMFDerivAt_halfSpaceOneLift_of_pos {t : ℝ} (ht : 0 < t) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t
       (ContinuousLinearMap.toSpanSingleton ℝ (WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ)))) := by
   have h := hasMFDerivAt_halfPoint_affine 0 1 t (by simpa using ht)
-  have heq : (fun r : ℝ => halfPoint (max (0 + r * 1) 0) (le_max_right _ _)) = halfSpaceOneLift := by
+  have heq : (fun r : ℝ => halfSpacePoint (max (0 + r * 1) 0) (le_max_right _ _)) = halfSpaceOneLift := by
     funext r
     apply Subtype.ext
     ext i
@@ -67,7 +47,6 @@ theorem hasMFDerivAt_halfSpaceOneLift_of_pos {t : ℝ} (ht : 0 < t) :
     simp
   rwa [heq] at h
 
-/-- The derivative of the angle parametrisation at a point of positive height. -/
 theorem hasMFDerivAt_cuspAngleParam {v : E₃} (hv : 0 < v 2) :
     HasMFDerivAt 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v
       (((mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam (cuspCoordEquiv v).1).comp
@@ -97,7 +76,6 @@ theorem mfderiv_cuspAngleParam_snd {v : E₃} (hv : 0 < v 2) (x : E₃) :
   change (x 2 • WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ))).ofLp 0 = x 2
   simp
 
-/-- The model cusp metric pulled back by the angle parametrisation is `cuspModelForm`. -/
 theorem metric_inner_mfderiv_cuspAngleParam (Hc : HyperbolicCusp) {v : E₃} (hv : 0 < v 2)
     (x y : E₃) :
     Hc.metric.inner (cuspAngleParam v) (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v x)
@@ -126,8 +104,6 @@ theorem cuspAngleParam_mem_cuspDomain {v : E₃} (hv : v 2 < cuspDepth) :
   change max (v 2) 0 < cuspDepth
   exact max_lt hv (by norm_num [cuspDepth])
 
-/-- **Density comparison in angle coordinates (V.1, step 4).** At positive heights `< 100`, the
-density of `g` along `Ψ = e ∘ cuspAngleParam` is `c e^{-s} ρ_T(u)` up to `(1 ± δ)^{3/2}`. -/
 theorem CuspEmbedding.paramDensity_cuspAngle_bounds (e : CuspEmbedding W g K δ X) (hδ0 : 0 ≤ δ)
     (hδ : δ < 1) {v : E₃} (hv0 : 0 < v 2) (hv : v 2 < cuspDepth) :
     (1 - δ) ^ ((3 : ℝ) / 2) * (cuspAngleConstant * (Real.exp (-v 2) *

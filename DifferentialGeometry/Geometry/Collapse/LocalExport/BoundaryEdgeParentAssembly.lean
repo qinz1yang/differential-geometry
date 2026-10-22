@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
 
-/-!
-# G12 / G16: the assembly of the open edge parent (S-BAUG-D, part a)
-
-Target `BoundaryEdgeParent_BIFc` (`LE/BoundaryInterfaceBasesV2.lean`, review 69 D69-7) on the
-enhanced chain `C : BoundaryGaf02ChainE DP …`; closed twin `Gaf02Chain.vertical_eq_FDC`,
-`Gaf02Chain.edge_vertical_rank_EDPE`.
-
-* `BoundaryGaf02ChainE.stageMap_contMDiff_BAUGD`, `heightRatio_contMDiff_BAUGD`: `f_j = π_j ∘ E`
-  and `T = A/s` are smooth on ALL of `W` (A3a, `scale_pos`), so the smoothness field of the
-  parent holds for every parent set;
-* `mvfderiv_pair_BAUGD`: the differential of a pair is the pair of differentials;
-* `finrank_range_prod_eq_two_BAUGD` (linear algebra): `rank L = 1` and `(μ ∘ L, ℓ)` onto `ℝ × ℝ`
-  give `rank (L, ℓ) = 2`;
-* `BoundaryGaf02ChainE.edgePairRank_eq_two_of_surjective_BAUGD`: rank one of `df₂` and a linear
-  functional `ℓ` of `f₂` with `(d(ℓ ∘ f₂), dT)` onto at `p` give `rank d(f₂, T) = 2`;
-* `BoundaryEdgeParent_BIFc.ofRim_BAUGD`: the parent structure from an open parent domain, the cut
-  equality, the inclusion into `f₂⁻¹ B₂`, rank one on it and the rim surjectivity (the geometric
-  input, produced in `LE/BoundaryEdgeRimSurjective…`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- `rank L = 1` and `(μ ∘ L, ℓ)` onto `ℝ × ℝ` give `rank (L, ℓ) = 2`. -/
 theorem finrank_range_prod_eq_two_BAUGD {V H : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup H] [Module ℝ H] (L : V →ₗ[ℝ] H) (ℓ : V →ₗ[ℝ] ℝ) (μ' : H →ₗ[ℝ] ℝ)
     (h1 : Module.finrank ℝ (LinearMap.range L) = 1)
@@ -82,7 +61,6 @@ theorem finrank_range_prod_eq_two_BAUGD {V H : Type*} [AddCommGroup V] [Module �
     omega
   omega
 
-/-- The differential of a pair is the pair of differentials. -/
 theorem mvfderiv_pair_BAUGD {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} [TopologicalSpace M] [ChartedSpace H' M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} {T : M → ℝ} {x : M}
@@ -108,14 +86,12 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The final stage maps `f_j = π_j ∘ E` are smooth on all of `W` (A3a). -/
 theorem stageMap_contMDiff_BAUGD (st : Fin 3) :
     ContMDiff W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
       (C.toChain.stageMap st) :=
   ((actualSlotsV2_BAUGD S).stageProj st).contDiff.comp_contMDiff (C.stage_smooth_BAUGD 3)
 
-/-- The height ratio `T = A/s` is smooth on all of `W` (A3a and `s > 0`). -/
 theorem heightRatio_contMDiff_BAUGD :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ C.toChain.heightRatio := by
   have hE := C.stage_smooth_BAUGD 3
@@ -127,8 +103,6 @@ theorem heightRatio_contMDiff_BAUGD :
     S.scaleMarker_BIF.contDiff.comp_contMDiff hE
   exact hh.div₀ hs fun p => (C.scale_pos_BAUGD p).2.2.ne'
 
-/-- **Rank two from rank one and the rim surjectivity**: if `rank df₂ = 1` at `p` and some linear
-functional `ℓ` of `f₂` has `(d(ℓ ∘ f₂), dT)` onto `ℝ × ℝ` at `p`, then `rank d(f₂, T) = 2`. -/
 theorem edgePairRank_eq_two_of_surjective_BAUGD (p : W.Carrier)
     (hrk : C.toChain.stageRank_BIFc 1 p = 1)
     (ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
@@ -175,10 +149,6 @@ theorem edgePairRank_eq_two_of_surjective_BAUGD (p : W.Carrier)
   rw [ContinuousLinearMap.coe_prod] at hc
   exact hc.trans key
 
-/-- **The open edge parent from the open domain and the rim surjectivity** (D69-7): the open
-parent domain `U` with `X₂ = U ∩ {T ≤ 4Δ}`, `U ⊆ f₂⁻¹ B₂`, `rank df₂ = 1` on `U`, and at every
-point of `U` on the rim `T = 4Δ` a linear functional `ℓ` of `f₂` with `(d(ℓ ∘ f₂), dT)` onto;
-smoothness of `f₂` and `T` holds on all of `W`. -/
 def edgeParentOfRim_BAUGD
     (source : Fin 3 → Set W.Carrier)
     (base : Fin 3 → Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
@@ -203,8 +173,6 @@ def edgeParentOfRim_BAUGD
     obtain ⟨ℓ, hℓ⟩ := hrim p hp hT
     exact C.edgePairRank_eq_two_of_surjective_BAUGD p (hrk p hp) ℓ hℓ
 
-/-- **Inhabitant** of the parent structure: the empty sources and bases have the empty parent
-(on every chain, in particular on the empty-family chain). -/
 theorem nonempty_edgeParent_empty_BAUGD :
     Nonempty (BoundaryEdgeParent_BIFc C.toChain (fun _ => ∅) (fun _ => ∅)) :=
   ⟨C.edgeParentOfRim_BAUGD _ _ ∅ isOpen_empty (Set.empty_inter _).symm

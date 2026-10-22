@@ -9,7 +9,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -71,7 +71,6 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen I ThreeModel
       (H.backwardSurvivorTerminalFace first i hf) Ξ hΦ
   exact ⟨i, hf, hnexti, hl, hpast, Ξ, hΞ, hbirth, x, hx⟩
-
 
 theorem exists_first_event_incoming_chart_of_frequently_scalar_le
     (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
@@ -191,7 +190,6 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_time
         exact hscalar z) hderiv htime hnot
   exact ⟨i, hf, hl, hrest⟩
 
-
 theorem exists_first_event_incoming_chart_of_initial_scalar_bound
     (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -232,4 +230,4 @@ theorem exists_first_event_incoming_chart_of_initial_scalar_bound
     have ht0 : 0 ≤ H.time last - H.time first := sub_nonneg.mpr (H.time_strictMono.monotone hle)
     nlinarith [mul_le_mul_of_nonneg_right hdt hnonneg, mul_nonneg hnonneg ht0]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

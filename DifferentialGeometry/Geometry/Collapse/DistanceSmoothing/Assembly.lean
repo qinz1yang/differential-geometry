@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalApproximati
 import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-/-!
-# Partition-of-unity assembly of local smoothings (LC28, tier T2)
-
-`exists_smoothing_of_local_approximations`: let `f` be `K`-Lipschitz on a complete Riemannian
-manifold, `U` open and `C ⊆ U` compact. Suppose every `b ∈ U` has an open relatively compact
-`W ∋ b` inside `U` on which, for every `η > 0`, some `f'` smooth on `W` is `η`-close to `f`, with
-`f' - f` `L_d`-Lipschitz and `f'` `L_a`-Lipschitz on `W`. Then for all `e, ε' > 0` there is `F`,
-smooth on an open neighbourhood of `C`, with `|F - f| < e`, `F = f` off `U`,
-`Lip(F - f) ≤ L_d + ε'` and `Lip F ≤ max K L_a + ε'` (both for the Riemannian distance).
-
-The cut-off error `Σ_i |dψ_i| |f_i - f|` is made smaller than `ε'` by choosing the approximation
-error after the partition of unity; the global bounds follow from local ones along minimizing
-geodesics (`lipschitzWith_of_locally_riemannian`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +26,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- A smooth function with compact support is Lipschitz for the Riemannian distance. -/
 theorem exists_lipschitzWith_of_contMDiff_hasCompactSupport (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) [ConnectedSpace M] {ψ : M → ℝ} (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ)
     (hcs : HasCompactSupport ψ) : ∃ K : ℝ≥0, LipschitzWith K ψ := by
@@ -51,7 +35,6 @@ theorem exists_lipschitzWith_of_contMDiff_hasCompactSupport (g : SmoothRiemannia
   have h := hK x y
   rwa [riemannianEDistOf_eq_riemannianEDist g hEnorm, ← IsRiemannianManifold.out (I := I)] at h
 
-/-- Partition-of-unity assembly of local smoothings with Lipschitz control. -/
 theorem exists_smoothing_of_local_approximations (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {f : M → ℝ} {K : ℝ≥0} (hf : LipschitzWith K f)
     {U C : Set M} (hU : IsOpen U) (hC : IsCompact C) (hCU : C ⊆ U) {Ld La : ℝ}
@@ -115,7 +98,6 @@ theorem exists_smoothing_of_local_approximations (g : SmoothRiemannianMetric I M
   have hmemV : ∀ i x, ψ i x ≠ 0 → x ∈ V i := fun i x hx =>
     hψ i (subset_tsupport _ hx)
   let F : M → ℝ := fun x => f x + ∑ i, ψ i x * (fi i x - f x)
-  -- the adapted neighbourhood, with both cases recorded
   have hnbhd' : ∀ x, ∃ Vx ∈ 𝓝 x, ∀ i, ∀ y ∈ Vx,
       (x ∈ tsupport (ψ i) → y ∈ V i) ∧ (x ∉ tsupport (ψ i) → ψ i y = 0) := by
     intro x
@@ -129,7 +111,6 @@ theorem exists_smoothing_of_local_approximations (g : SmoothRiemannianMetric I M
     · have := mem_iInter.1 hy i
       simp only [hi, ite_false] at this
       exact image_eq_zero_of_notMem_tsupport this
-  -- the per-index two-point estimates
   have hterm : ∀ x, ∃ Vx ∈ 𝓝 x, ∀ y ∈ Vx, ∀ y' ∈ Vx, ∀ i,
       |ψ i y * (fi i y - f y) - ψ i y' * (fi i y' - f y')| ≤
         ψ i y * (Ld * dist y y') + Kψ i * dist y y' * η ∧
@@ -166,7 +147,7 @@ theorem exists_smoothing_of_local_approximations (g : SmoothRiemannianMetric I M
       · rw [hz]; simp
       · rw [hz, hz']; simp only [sub_zero, zero_mul, abs_zero]; positivity
   refine ⟨F, interior C', isOpen_interior, hCC', ?_, ?_, ?_, ?_, ?_⟩
-  · -- smoothness where the partition sums to one
+  ·
     have hG : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => ∑ᶠ i, ψ i x • fi i x) :=
       ψ.contMDiff_finsum_smul fun i x hx =>
         (hfism i).contMDiffAt ((hVo i).mem_nhds (hψ i hx))
@@ -191,7 +172,7 @@ theorem exists_smoothing_of_local_approximations (g : SmoothRiemannianMetric I M
   · intro x hx
     have : ∀ i, ψ i x = 0 := fun i => hzero i x (fun h => hx (hWU _ i.1.2 h))
     simp only [F, this, zero_mul, Finset.sum_const_zero, add_zero]
-  · -- the Lipschitz difference
+  ·
     have hL : LipschitzWith (Real.toNNReal (Ld + ε')) (fun x => F x - f x) := by
       refine lipschitzWith_of_locally_riemannian g hEnorm fun x => ?_
       obtain ⟨Vx, hVx, hest⟩ := hterm x
@@ -214,7 +195,7 @@ theorem exists_smoothing_of_local_approximations (g : SmoothRiemannianMetric I M
     intro x y
     have := hL.dist_le_mul x y
     rwa [Real.dist_eq, Real.coe_toNNReal _ (by positivity)] at this
-  · -- the Lipschitz bound of `F`
+  ·
     have hL : LipschitzWith (Real.toNNReal (max (K : ℝ) La + ε')) F := by
       refine lipschitzWith_of_locally_riemannian g hEnorm fun x => ?_
       obtain ⟨Vx, hVx, hest⟩ := hterm x

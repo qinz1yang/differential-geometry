@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 noncomputable section
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -96,6 +96,4 @@ theorem parametricJacobian_eq_zero_of_eventuallyEq_const (I : ModelWithCorners �
   rw [ite_eq_left hd.mdifferentiableWithinAt, hderiv]
   simp [Matrix.det_fin_two]
 
-
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

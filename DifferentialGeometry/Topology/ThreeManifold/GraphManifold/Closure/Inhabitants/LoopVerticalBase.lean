@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBundle
 
-/-!
-Every actual handle slice is a whole fibre of the genuine free-circle projection.
-The same true base point exists at every time, including both handle endpoints.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopHandleOrbitBase_source (t : Icc (0 : ℝ) 1) : ‖loopHandleOrbitBase t‖ < 1 := by
   have hn : ‖planeOfCircle (1 : Circle)‖ = 1 := by
@@ -56,4 +51,4 @@ theorem loopHandle_vertical_fibre (t : Icc (0 : ℝ) 1) :
   rw [loopCircleProjection_fibre]
   exact loopHandle_vertical_orbit t
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

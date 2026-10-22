@@ -2,27 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Interpolation_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S75 / G1a: Landau–Kolmogorov with a first-order lower-order term (pure real analysis)
-
-In the chart route for the one-step manifold Landau inequality (`hstep`), the second derivative of a
-coordinate component `u(σ) = S(c σ)(e_I)` along a chart line is
-`u'' = (∇²S)(…) + Γ * (∇S) + (∂Γ + Γ Γ) * S`, i.e. `‖u''‖ ≤ M2 + c ‖u'‖` with `M2 = β + c' α`.
-`landau_1d_S66` does not accept a bound of this shape (its `M2` is a constant), so the `‖u'‖`-term
-is absorbed here:  `‖u'‖ ≤ 8 √(M0 M2) + 8 M0 / ℓ + 16 c M0`.
--/
-
 noncomputable section
 open Set Metric
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section OneD
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Landau with absorbed first-order term.**  If `‖f‖ ≤ M0` and `‖f''‖ ≤ M2 + c ‖f'‖` on
-`Icc a b`, then `‖f'‖ ≤ 8 √(M0 M2) + 8 M0 / (b - a) + 16 c M0` on `Icc a b` (all points, endpoints
-included). -/
 theorem landau_1d_lower_S75 {f f' f'' : ℝ → E} {a b M0 M2 c : ℝ} (hab : a < b) (hM2 : 0 ≤ M2)
     (hc : 0 ≤ c)
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
@@ -86,4 +73,4 @@ theorem landau_1d_lower_S75 {f f' f'' : ℝ → E} {a b M0 M2 c : ℝ} (hab : a 
 
 end OneD
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

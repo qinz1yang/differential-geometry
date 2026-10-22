@@ -7,9 +7,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.DoubleCylinder
   (nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs)
 
@@ -47,11 +47,11 @@ theorem exists_spatial_neck_sphereTwoTimesCircle_tolerance :
   exact nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs
       o A P η κ hA hP hzero hone hboundary (union_comm _ _ ▸ hcover)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 

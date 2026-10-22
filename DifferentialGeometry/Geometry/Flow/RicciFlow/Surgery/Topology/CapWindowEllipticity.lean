@@ -8,12 +8,10 @@ open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- The existing fixed-model ellipticity constant transfers to the same actual
-presented window and output metric. It is chosen before all finite events. -/
 theorem exists_uniform_presented_window_ellipticity (R : ℝ) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -35,4 +33,4 @@ theorem exists_uniform_presented_window_ellipticity (R : ℝ) :
   rw [← w.window_inner x v v, hmetric x v v] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

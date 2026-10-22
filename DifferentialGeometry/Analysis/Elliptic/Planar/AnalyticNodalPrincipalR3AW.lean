@@ -1,13 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalAngularR3AW
 
-/-!
-# R3a-ω（`_R3AW`）F2b：主部调和（G2）
-
-`w` 实解析、满足 smooth 系数方程、在 `p` 处 `k` 阶消失：沿射线 jets 给出 `Σ a_ij(p) D^k w(p)(e_j, e_i, h^{k-2}) = 0`；
-在正规化坐标（`T Tᵀ = A(p)`）下即 `Σ_l S(ξ_l, ξ_l, h^{k-2}) = 0`，于是角函数 `S((T e^{iθ})^k)` 满足
-`φ'' = -k² φ`，非零 ⇒ `A sin (k (θ - θ₀))`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +9,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- 方程在 `p` 处的 `n` 阶（沿射线）jet 给出 `D^{n+2} w(p)` 的主部恒等式：
-`w` 在 `p` 的 `< n+2` 阶 jets 全零时，`Σ a_ij(p) D^{n+2}w(p)(e_j, e_i, h, …, h) = 0`。 -/
 theorem principal_jets_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : Fin 2 → ℂ)
     (hw : ContDiffAt ℝ ∞ w p) {A : Fin 2 → Fin 2 → ℂ → ℝ} {β : Fin 2 → ℂ → ℝ} {c : ℂ → ℝ}
     (hA : ∀ i j, ContDiffAt ℝ ∞ (A i j) p) (hβ : ∀ i, ContDiffAt ℝ ∞ (β i) p)
@@ -45,7 +35,6 @@ theorem principal_jets_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : 
   have hψ : ∀ i j, ContDiffAt ℝ ∞ (ψ i j) p := fun i j =>
     (hwdd.clm_apply contDiffAt_const).clm_apply contDiffAt_const
   have hχ : ∀ i, ContDiffAt ℝ ∞ (χ i) p := fun i => hwd.clm_apply contDiffAt_const
-  -- the equation along the line vanishes near 0
   have hev : ∀ᶠ s in 𝓝 (0 : ℝ), ∑ i, ∑ j, A i j (L s) * ψ i j (L s) +
       ∑ i, β i (L s) * χ i (L s) + c (L s) * w (L s) = 0 := by
     have hlim : Filter.Tendsto L (𝓝 0) (𝓝 p) := by
@@ -61,7 +50,6 @@ theorem principal_jets_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : 
   have h0 : iteratedDeriv n (fun s : ℝ => ∑ i, ∑ j, A i j (L s) * ψ i j (L s) +
       ∑ i, β i (L s) * χ i (L s) + c (L s) * w (L s)) 0 = 0 := by
     rw [hfun.iteratedDeriv_eq, iteratedDeriv_const_zero]
-  -- jets of the line restrictions
   have hjψ : ∀ i j, ∀ l ≤ n, iteratedDeriv l (fun s : ℝ => ψ i j (L s)) 0 =
       iteratedFDeriv ℝ (l + 2) w p (Fin.cons (e j) (Fin.cons (e i) (fun _ : Fin l => h))) := by
     intro i j l _
@@ -125,7 +113,6 @@ theorem principal_jets_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : 
   simp only [hinner, hT₂, Finset.sum_const_zero, add_zero] at h0
   exact h0
 
-/-- 平面标准基 `e₀ = 1`、`e₁ = I`。 -/
 def planeBasisR3AW : Fin 2 → ℂ := ![1, Complex.I]
 
 theorem T_exp_eq_circ_R3AW (T : ℂ ≃L[ℝ] ℂ) (θ : ℝ) :
@@ -215,9 +202,6 @@ theorem bil_expand_R3AW {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : Fin
   have := key ξ.re ξ.im
   rwa [← hξ] at this
 
-
-/-- G2：`k` 阶消失的实解析 `w` 满足 smooth 系数齐次椭圆方程时，在正规化坐标 `x = p + T y`
-（`T Tᵀ = A(p)`，即 `hT`）下，最低阶项的角函数是 `A₀ sin (k t)`（`t` 为从零点方向起算的角）。 -/
 theorem principal_part_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk : 1 ≤ k)
     (hw : AnalyticAt ℝ w p) {A : Fin 2 → Fin 2 → ℂ → ℝ} {β : Fin 2 → ℂ → ℝ} {c : ℂ → ℝ}
     (hA : ∀ i j, ContDiffAt ℝ ∞ (A i j) p) (hβ : ∀ i, ContDiffAt ℝ ∞ (β i) p)
@@ -238,7 +222,7 @@ theorem principal_part_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk :
     fun σ v => hw.contDiffAt.iteratedFDeriv_comp_perm v σ
   rcases k with _ | _ | n
   · omega
-  · -- k = 1：`S` 是线性型
+  ·
     set S := iteratedFDeriv ℝ 1 w p with hS
     refine sin_form_of_ode_R3AW (le_refl 1) S hsym hjk T
       (fun θ => S (fun _ => circVelR3AW (T 1) (T Complex.I) θ)) (fun θ => ?_) (fun θ => ?_)
@@ -265,7 +249,7 @@ theorem principal_part_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk :
         simp [Fin.fin_one_eq_zero i]
       rw [this, hneg]
       simp
-  · -- k = n + 2：主部调和 + 角函数 ODE
+  ·
     set S := iteratedFDeriv ℝ (n + 2) w p with hS
     have hharm : ∀ h : ℂ, S (Fin.cons (T 1) (Fin.cons (T 1) (fun _ : Fin n => h))) +
         S (Fin.cons (T Complex.I) (Fin.cons (T Complex.I) (fun _ : Fin n => h))) = 0 := by

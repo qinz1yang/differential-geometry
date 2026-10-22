@@ -1,20 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
-/-!
-# Circle bundles: local triviality of a proper submersion with connected one-dimensional fibres
-
-Lane S-EDP-FDC, group G6 (FDC03 circle bundle, draft 74 D74-13), kernel. The rows' `CircleBundle`
-(`FC39P0Base.lean`) asks, over a neighbourhood of every base point, a diffeomorphism
-`proj⁻¹(neighbourhood) ≃ₘ neighbourhood × Circle` (models `W.model` and `(𝓡 2).prod (𝓡 1)`) whose
-first coordinate is the projection. `exists_circle_trivialization_of_proper_submersion_EFE` is that
-statement for an abstract smooth proper submersion `f : M → N` of boundaryless manifolds with
-`dim M = dim N + 1` and connected fibres: Ehresmann's local triviality
-(`ehresmann_local_triviality`, fibre `f⁻¹(y)` with its regular-fibre structure) composed with the
-classification of a compact connected regular fibre of dimension one
-(`nonempty_circle_diffeomorph_regularFiber`) and the swap `Circle × Q ≃ₘ Q × Circle`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,10 +18,6 @@ variable {E F H H' M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [I.Boundaryless] [J.Boundaryless] [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-/-- **Local triviality of a proper submersion with connected fibres and one-dimensional fibre
-dimension, with the circle as fibre** (the actual `CircleBundle.trivialization` shape): over a
-neighbourhood `Q` of every `y`, `f⁻¹(Q) ≃ₘ Q × S¹` by a diffeomorphism whose first coordinate is
-`f`. -/
 theorem exists_circle_trivialization_of_proper_submersion_EFE
     [T2Space M] [SigmaCompactSpace M] [T2Space N]
     (f : M → N) (hf : ContMDiff I J ∞ f) (hproper : IsProperMap f)

@@ -47,7 +47,6 @@ theorem divergence_g_with_boundary_restrictOpen [T2Space M]
   rw [divergence_g_with_boundary_eq_divergence_metricCov, divergence_g_with_boundary_eq_divergence_metricCov]
   exact divergence_metricCov_restrictOpen g U X x
 
-
 end
 
 end DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

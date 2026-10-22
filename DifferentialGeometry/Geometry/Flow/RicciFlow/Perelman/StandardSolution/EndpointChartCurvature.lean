@@ -6,11 +6,11 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Analysis DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -111,4 +111,4 @@ theorem chartRiemann_contDiffOn (x₀ : M) (i j k l : Fin (Module.finrank ℝ E)
   · filter_upwards [isOpen_interior.mem_nhds hp.2] with y hy
     exact (hs.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
   · exact (hsa.fderiv_right (m := ∞) le_rfl).differentiableAt (by simp)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

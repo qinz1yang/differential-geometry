@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
@@ -85,9 +77,6 @@ theorem measurable_riemannianAreaDensity_in_chart
   convert hd using 1
   funext z
   exact riemannianAreaDensity_eq_chart g p hu.continuousAt z.property
-
-
-
 
 theorem measurable_riemannianAreaDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) {u : ℂ → N} (hu : Continuous u) :

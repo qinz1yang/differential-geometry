@@ -1,29 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimAssembly_O25
 
-/-!
-# CH12-O30, G3b-1: the traced points of the blow-up region stay in the radial buffer
-
-Source: corrected w-dependent local variant of KL 82.1 / Perelman II.6.5 (blow-up step of the
-proof of claim (C)); not a verbatim transcription.  The reference PDFs named in AGENTS.md are not
-on this machine; locators follow the CX11 / O25 records in DELIVERIES.
-
-**Ball alignment (answer to the external review R4 on the `hboot` margin).**  In the blow-up step
-`hboot` is applied with the *base* trace `X` (centre `X(v)`, the trace of `x0` restricted to the
-blow-up window `[t_x − T/Q, t_x]`) as its `p`-trace and the trace of a point `q` near the selected
-point `x̄` as its `q`-trace.  Both radii of `hboot` are radii of balls **centred at `X(v)`**:
-`ρ = r0` (where `hSF` provides traces) and `R0 = d̄ + (r − d̄)/4` (`r = 7r0/16`,
-`d̄ = d_{t_x}(X(t_x), x̄) < r`), the radial buffer of `kl82_select_O30`, where its last conjunct
-gives `R ≤ 4Q` inside the age window.  The radius `3r0/8` is **not** used here (it is only the
-radius of claim (C) and of the window volume transfer); since `d̄` may exceed `3r0/8`, using
-`R0 = 3r0/8` with `p = X(t_x)` would violate `hboot`'s hypothesis `d(p,q) + … < R0`.
-
-`kl82_trace_buffer_O30` is this application of `hboot`: from a scalar bound `R ≤ Λ` on the
-`R0`-ball around `X(v)` and `sec ≥ −r0⁻²` on the `ρ`-ball, the dimension-three Ricci bound
-`Ric ≤ (R/2 + r0⁻²) g` gives `Ric ≤ C/(v − a)` for any `C ≥ (Λ/2 + r0⁻²)(t − a)` (blow-up:
-`Λ = 4Q`, `r0⁻² ≤ Q`, `t − a = T/Q`, `C = 3T`, D-R4-6), and `hboot` keeps the trace of every `q ∈ B_t(x̄, δ)` within
-`d + δ + 16√(C/3)√(t − a)` of `X(v)` (`d ≥ d_t(X(t), x̄)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,16 +7,15 @@ noncomputable section
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
   (metricRicciAt_le_of_sectionalBoundedBelowAt)
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G3b-1**: `hboot` at the blow-up scale, centred at the base trace `X(v)`. -/
 theorem kl82_trace_buffer_O30
     (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
@@ -110,7 +85,6 @@ theorem kl82_trace_buffer_O30
     have h0 := lt_of_le_of_lt zero_le hxq
     exact ENNReal.ofReal_pos.mp h0
   have hs0 : 0 ≤ 16 * Real.sqrt (C / 3) * Real.sqrt ((t : ℝ) - a) := by positivity
-  -- distance of the endpoints
   have hpq : riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q ≤
       ENNReal.ofReal (d + δ) := by
     calc riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q
@@ -124,7 +98,6 @@ theorem kl82_trace_buffer_O30
   have hpqρ : riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q <
       ENNReal.ofReal ρ :=
     lt_of_le_of_lt hpq ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith))
-  -- the Ricci input of `hboot` on the `R0`-ball around `X(v)`
   have hRic : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t), (a : ℝ) < v →
       ∀ z : (H.stageAt v).Carrier,
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
@@ -165,4 +138,4 @@ theorem kl82_trace_buffer_O30
   have h2 : 0 ≤ Real.sqrt (C / 3) := Real.sqrt_nonneg _
   nlinarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

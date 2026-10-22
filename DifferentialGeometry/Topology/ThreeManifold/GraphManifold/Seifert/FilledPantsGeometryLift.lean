@@ -3,29 +3,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledP
 import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDiffeo
 
-/-!
-# Lifts of the two-cone fold to the model and their local invertibility
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.1,
-with review 21 §4.1, §5.5). Maps from `ModelCoordinates` (`z = logPoint p`, `s = p 2`) to
-`ℂ × S¹` used by the two-cone fold: the base lift `(f z, e(s) Ψ z)` and the tube coordinates
-`(μ ω_v(z) e(a(s + β z)), e(P(s + β z)))` at a cone vertex `v`, with `e(t) = exp(2πit)`. Both
-are local diffeomorphisms wherever they are smooth and, respectively, `det Df ≠ 0` or the tube
-data are as stated (`isLocalDiffeomorphAt_baseLift`, `isLocalDiffeomorphAt_tubeLift`): the
-derivative after the embedding `ℂ × S¹ ⊂ ℂ × ℂ` is injective (the base directions are detected
-by `Df` resp. the nonvanishing derivative of the disc coordinate, then the fibre direction by
-`∂ₛ`), and the inverse function theorem applies. The reflection `conjPair (ζ, t) = (ζ̄, t⁻¹)`
-commutes with the seam maps at a real centre (`seamFwd_conjPair`, `seamBwd_conjPair`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -351,4 +336,4 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

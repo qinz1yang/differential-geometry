@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -15,12 +13,9 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 def riemannianCurveUnitTangent (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (t : ℝ) : TangentSpace 𝓘(ℝ, E) (γ t) :=
   (riemannianCurveSpeed g γ t)⁻¹ • mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1
-
 
 theorem riemannianCurveSpeed_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {t : ℝ} (ht : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1 ≠ 0) :
@@ -46,14 +41,11 @@ theorem contDiffAt_riemannianCurveSpeed (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     · exact hV.contMDiffAt
   exact (contMDiffAt_totalSpace.mp hs).2.contDiffAt.sqrt (ne_of_gt (g.pos _ _ ht))
 
-
 theorem contDiff_riemannianCurveSpeed (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)
     (hi : ∀ t, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1 ≠ 0) :
     ContDiff ℝ ∞ (riemannianCurveSpeed g γ) :=
   contDiff_iff_contDiffAt.mpr (fun t => contDiffAt_riemannianCurveSpeed g hγ (hi t))
-
-
 
 theorem contMDiff_riemannianCurveUnitTangent (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)
@@ -66,7 +58,6 @@ theorem contMDiff_riemannianCurveUnitTangent (g : SmoothRiemannianMetric 𝓘(�
     (fun t => ne_of_gt (riemannianCurveSpeed_pos g (hi t)))
   intro t
   exact contMDiffAt_tangent_smul hs.contMDiff.contMDiffAt hV.contMDiffAt
-
 
 theorem riemannianCurveUnitTangent_inner_self (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {t : ℝ} (ht : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1 ≠ 0) :

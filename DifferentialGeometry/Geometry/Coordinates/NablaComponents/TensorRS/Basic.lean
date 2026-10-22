@@ -5,6 +5,7 @@ import DifferentialGeometry.Tensor.RSTensor.Field
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TensorRS
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Operator
 
@@ -40,7 +41,6 @@ def coordDerivRSAt {r s : ℕ}
       (T y (β y))
         (fun b : Fin s => coordinateFrameAt (I := I) x₀ (lower b) y))
     x₀ (X x₀)
-
 
 def modelDerivRSAt {r s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))

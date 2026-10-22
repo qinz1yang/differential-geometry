@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck
 
 universe u v
 
@@ -46,4 +46,4 @@ theorem lowerOrder_oriented_rotatedDatum_family
   · intro i
     exact isLocalDiffeomorph_neckAmbientMap U _
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
+end DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck

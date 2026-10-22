@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -177,9 +177,6 @@ private theorem restricted_controlled_ball (H : ObservedHistory.{u})
 
 namespace RetainedCoreHistory
 
-/-- Noncollapse on an actual prefix controls all the same earlier balls in an
-extension. Restriction retains both active-stage and crossed-terminal curvature
-control, including observations at surgery times. -/
 theorem noncollapsedBefore_of_isPrefixOf
     {H J : RetainedCoreHistory.{u}} (hp : H.toHistory.IsPrefixOf J.toHistory)
     {κ ρ t₀ : ℝ} (ht : t₀ ≤ H.horizon) (hnc : H.NoncollapsedBefore κ ρ t₀) :
@@ -204,4 +201,4 @@ theorem noncollapsedBefore_of_isPrefixOf
     (J.toHistory.restrict_sliceMetric a tR) hpR r)
 
 end RetainedCoreHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

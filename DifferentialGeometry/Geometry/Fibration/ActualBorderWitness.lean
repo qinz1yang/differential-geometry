@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeApplications
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 
-/-!
-# FDC01's weak-border witness (WB) on the original edge chart
-
-Blueprint `master207B.tex`, FDC01 (`lem:fibration-actual-replacement-edge-chart`, B:7201–7215):
-"Let `u_i⁰` be the original raw tangential function in `R_i` units. LFR32's ACTUAL border coverage
-supplies `q' ∈ E'` with `|Q_i(q') − (u_i⁰(q), 0)| < τΔ`, `d(q', p_i) < 4.1ΔR_i`,
-`|η_i(q') − η_i(q)| < .01Δ` (WB). … The corresponding height bound and distortion also give
-`d(q, q') < 4.2ΔR_i`." Together with "`q' ∈ E'`, so the SAME distance smoothing gives tiny `t(q')`"
-(B:7226–7227). This part involves only the original chart, not the final map `E`.
-
-On the actual edge chart at `i` of `L : LocalChartFamilyE` (recorded coarse-border composite
-`Q_i = Qn`, LFR32's clauses `edge_coarse`, the ONE shared smoothing `F`, `t = F/ρ`), with the
-original LFR28 bounds `μ, τ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`:
-
-* `dist_toLp_fst_FDC1`, `dist_toLp_zero_FDC1`: two plane distances.
-* `LocalChartFamilyE.exists_edge_border_chart_FDC1`: LFR32's clauses of the chart in physical form,
-  INCLUDING the border coverage by the closed weak edge set and the exact value link
-  `|η_i − Q₁| < μΔ` (the existing `exists_edge_link` drops both).
-* `fdc01_border_witness_FDC1`: for `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, an ACTUAL weak
-  edge point `q'` (own scale) with `d(q', i) < 4.1Δρ(i)`, `d(q, q') < 4.2Δρ(i)`,
-  `|η_i(q') − η_i(q)| < Δ/100` and `t(q') < Δ/100`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,13 +21,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- A plane point and its foot on the first axis are at distance `|x₂|`. -/
 theorem dist_toLp_fst_FDC1 (x : WithLp 2 (ℝ × ℝ)) :
     dist x (WithLp.toLp 2 (x.fst, (0 : ℝ))) = |x.snd| := by
   rw [WithLp.prod_dist_eq_of_L2]
   simp [Real.sqrt_sq_eq_abs]
 
-/-- A point of the first axis is at distance `|t|` from the origin. -/
 theorem dist_toLp_zero_FDC1 (t : ℝ) :
     dist (WithLp.toLp 2 (t, (0 : ℝ))) (0 : WithLp 2 (ℝ × ℝ)) = |t| := by
   rw [WithLp.prod_dist_eq_of_L2]
@@ -64,11 +39,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-/-- **LFR32's clauses of an actual edge chart in physical form**: a plane map `Q` (the chart's
-composite with its second coordinate truncated at `0`; equal to it on `B(j, 200Δρ(j))`) with
-`Q(j) = 0`, `Q₂ ≥ 0`, distortion `≤ τΔ` against `ρ(j)⁻¹d` on `B(j, 200Δρ(j))`, the closed weak
-edge set at height `≤ τΔ` on `B(j, 190Δρ(j))`, every `(t, 0)` with `|t| ≤ 100Δ` within `τΔ` of
-the image of a point of that set in `B(j, 190Δρ(j))`, and `|η_j − Q₁| < μΔ` on `B(j, 100Δρ(j))`. -/
 theorem LocalChartFamilyE.exists_edge_border_chart_FDC1
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) :
@@ -126,10 +96,6 @@ theorem LocalChartFamilyE.exists_edge_border_chart_FDC1
     simp only [hj, ↓reduceDIte]
     exact hv
 
-/-- **FDC01's weak-border witness (WB)**: for `q ∈ U_i = B(i, 100Δρ(i))` with `|η_i(q)| ≤ 4.01Δ`
-and `t(q) ≤ 4.01Δ`, there is an ACTUAL weak edge point `q'` (own scale, qualities `b', s'`) with
-`d(q', i) < 4.1Δρ(i)`, `d(q, q') < 4.2Δρ(i)`, `|η_i(q') − η_i(q)| < Δ/100` and `t(q') < Δ/100`
-(`μ, τ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`). -/
 theorem fdc01_border_witness_FDC1
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -151,14 +117,12 @@ theorem fdc01_border_witness_FDC1
   have hD : 0 < Δ * ρ i := mul_pos hΔ hr
   have hμΔ : μ * Δ ≤ Δ / 10 ^ 8 := by nlinarith only [hμ, hΔ]
   have hτΔ : τ * Δ ≤ Δ / 10 ^ 8 := by nlinarith only [hτ, hΔ]
-  -- normalized distances
   have hqd : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hq
   have hii : (ρ i)⁻¹ * dist i i < 200 * Δ := by rw [dist_self, mul_zero]; positivity
   have hτ0 : 0 ≤ τ * Δ := by
     have h := hQd i i hii hii
     rw [dist_self, dist_self, mul_zero, sub_zero, abs_zero] at h
     exact h
-  -- the first coordinate `t = Q₁(q) = u_i⁰(q)`
   set t := (Q q).fst with htdef
   have hqv := hQval q hqd
   have htb : |t| < 401 / 100 * Δ + μ * Δ := by
@@ -166,14 +130,12 @@ theorem fdc01_border_witness_FDC1
     rw [abs_sub_comm] at h1
     linarith only [h1, hqv, hηq]
   obtain ⟨a, haA, haB, hat⟩ := hQcov t (by linarith only [htb, hμΔ, hΔ])
-  -- the witness `a` is close to the centre
   have hai : (ρ i)⁻¹ * dist a i ≤ |t| + 2 * (τ * Δ) := by
     have h1 := (abs_le.mp (hQd a i (by linarith only [haB, hΔ]) hii)).1
     rw [hQ0] at h1
     have h2 := dist_triangle (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) 0
     rw [dist_toLp_zero_FDC1] at h2
     linarith only [h1, h2, hat]
-  -- an actual weak edge point `q'` near `a`
   obtain ⟨q', hq'E, hq'a⟩ := Metric.mem_closure_iff.mp haA (Δ * ρ i / 1000) (by positivity)
   have hq'a' : (ρ i)⁻¹ * dist q' a < Δ / 1000 := by
     rw [dist_comm, inv_mul_lt_iff₀ hr]
@@ -187,7 +149,6 @@ theorem fdc01_border_witness_FDC1
   have hq'i' : dist q' i < 41 / 10 * Δ * ρ i := by
     rw [inv_mul_lt_iff₀ hr] at hq'i
     linarith only [hq'i]
-  -- the tangential coordinate at `q'`
   have hcoord : |L.edge.coord i q' - L.edge.coord i q| < Δ / 100 := by
     have h1 := hQval q' (by linarith only [hq'i, hΔ])
     have h2 : |(Q q').fst - (Q a).fst| ≤ (ρ i)⁻¹ * dist q' a + τ * Δ := by
@@ -204,7 +165,6 @@ theorem fdc01_border_witness_FDC1
     have h6 := abs_sub_le (L.edge.coord i q') t (L.edge.coord i q)
     rw [abs_sub_comm t] at h6
     linarith only [h1, h2, h3, h4, h5, h6, hqv, hq'a', hμΔ, hτΔ, hΔ]
-  -- the height of `q` bounds `Q₂(q)`
   have hρq : ρ q ≤ ρ i * (1 + 1 / 10 ^ 8) := by
     have h1 := hlip.dist_le_mul q i
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
@@ -244,7 +204,6 @@ theorem fdc01_border_witness_FDC1
       rw [Real.dist_eq] at h
       linarith only [h, le_abs_self ((Q q).snd - (Q z).snd)]
     linarith only [h1, h2, hQlow z hzA hzi, hzq, hlt]
-  -- the distance from `q` to `q'`
   have hqq' : dist q q' < 42 / 10 * Δ * ρ i := by
     have h1 := (abs_le.mp (hQd q q' (by linarith only [hqd, hΔ]) (by linarith only [hq'i, hΔ]))).1
     have h2 := dist_triangle (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) (Q q')
@@ -258,7 +217,6 @@ theorem fdc01_border_witness_FDC1
       linarith only [h1, h2, h3, h4, h5, hat, hsnd, hq'a', hτΔ, hΔ]
     rw [inv_mul_lt_iff₀ hr] at h6
     linarith only [h6]
-  -- the height of `q'`
   have htq' : L.edge.smoothing q' / ρ q' < Δ / 100 := by
     have hq'A : q' ∈ A := subset_closure hq'E
     have h1 := (abs_lt.mp (hval q')).2

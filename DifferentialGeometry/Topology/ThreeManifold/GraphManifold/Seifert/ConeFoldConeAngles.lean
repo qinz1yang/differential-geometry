@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerZero
 
-/-!
-# Angles of the bridges about `-3/2` along circles at the cone vertex
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-The hyperbolic circles about a point `v` of the upper half-plane are the curves
-`circleCurve v ω₀ t = (v - v̄ ω₀ e^{it})/(1 - ω₀ e^{it})`, on which the disc coordinate is
-`ω₀ e^{it}` (`coneDisc_circleCurve`); through `z` (with `ω₀ = coneDisc v z`) the velocity is
-`(z - v)(z - v̄)/(2 Im v)` (`hasDerivAt_circleCurve`, `circle_velocity`). Along the circles about
-the cone vertex `v₁` the virtual height `η₁` is constant, the height `y` has derivative
-`-y |z - v̄₁|² wallOne/(2 (Im v₁)²)` and, for the `(p, ⊤, ⊤)` shapes, `η₀` has derivative
-`-(1 + cos θ₁) |z - v̄₁|² wallTwo/(sin²θ₁ y)` (`circle_eta_zero_identity`). The circles about
-`-3/2` of radius `G(η₁)` carry both bridges of the cone corner; their angles about `-3/2`,
-`angleOneCone` (wall-1 bridge) and `angleTwoCone` (wall-2 bridge), strictly decrease along the
-circles about `v₁` oriented from wall 1 to wall 2 (`exists_hasDerivAt_angleOneCone`,
-`exists_hasDerivAt_angleTwoCone`): this is the angular monotonicity of the cone corner.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def circleCurve (v ω₀ : ℂ) (t : ℝ) : ℂ :=
   (v - conj v * (ω₀ * exp ((t : ℂ) * I))) / (1 - ω₀ * exp ((t : ℂ) * I))
@@ -556,4 +539,4 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

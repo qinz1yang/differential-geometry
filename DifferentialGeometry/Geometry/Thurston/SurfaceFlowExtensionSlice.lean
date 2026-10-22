@@ -1,30 +1,14 @@
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
 import DifferentialGeometry.Geometry.Metric.Family.Pullback
 
-/-!
-# Slicing the circle product
-
-Chapter 7, surface lemma U1, route (a), step a1 (lane U1E2), tier T3 of route E2 (review 17 §3.2).
-A metric `G` on `M × S¹` in the Euclidean model `circleProductModel` restricts to the slice
-`i(x) = (x, θ)`: since `di(v) = (v, 0)` is injective, `i^*G` is a Riemannian metric on `M`.
-
-* `circleSlice`, `contMDiff_circleSlice`, `mfderiv_circleSlice_apply`,
-  `mfderiv_circleSlice_injective`: the slice and its differential.
-* `sliceMetric`, `sliceMetric_inner`: `i^*G`, after moving `G` back to the product model.
-* `sliceMetric_circleProductFlow`: the slice of the circle product flow is the surface flow.
-* `metricFamilySmoothOn_sliceMetric`: slicing keeps joint smoothness of a family
-  (`MetricFamilySmoothOn.pullback`, `MetricFamilySmoothOn.of_pullback`), so the slice family of a
-  smooth flow on `M × S¹` is jointly smooth on the same regular times.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 local notation "S1" => AddCircle (1 : ℝ)
 
@@ -87,4 +71,4 @@ theorem metricFamilySmoothOn_sliceMetric (hdim : Module.finrank ℝ E = 2) (θ :
     (contMDiff_circleSlice θ) (fun _ x v w =>
       SmoothRiemannianMetric.pullbackOfImmersion_inner _ _ _ _ x v w)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

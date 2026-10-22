@@ -9,18 +9,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
-/-!
-# HG03：orientation ⇒ 周边元素的水平线性部分 det > 0（O-HG-HG03 G3b，后缀 `_HG03`）
-
-设计 §2 的 L2（orientation 半）。`e : QΓ ≃ₜ H.Carrier` 使 `p = e ∘ πΓ` 为 local diffeo，
-`a δ a⁻¹`（δ ∈ Γ）在 horospherical 坐标作用为 `ofCoords x h ↦ ofCoords (f x) h`。令
-`q := p ∘ (a⁻¹ • ·) ∘ Ψ`，`Ψ (x, s) = ofCoords x (exp s)`（donor `horosphericalLogDiffeomorph`），
-则 `q` 是 `Horizontal 2 × ℝ → H.Carrier` 的 local diffeo 且 `q ∘ T = q`，`T (x, s) = (f x, s)`。
-把 `H.orientation` 沿 `q` 拉回（`pullbackSmoothOrientation`），在连通的 `Horizontal 2 × ℝ` 上
-为常值 c（`smoothOrientation_eq_of_eq_at`）；链式法则给 `map (dT) c = c`，即
-`0 < det (A ⊕ 1) = det A`。这一步排除 glide reflection（Klein bottle cusp，blueprint MGL32）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +34,6 @@ private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
-/-- `PO 3 1` 元素在 `HUpper 3` 上的作用是 diffeomorphism（donor `contMDiff_po_smul`）。 -/
 private def poSmulDiffeomorph_HG03 (c : PO 3 1) : HUpper 3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ HUpper 3 where
   toFun := (HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul c
   invFun := (HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul c⁻¹
@@ -59,8 +46,6 @@ private def poSmulDiffeomorph_HG03 (c : PO 3 1) : HUpper 3 ≃ₘ⟮𝓡 3, 𝓡
   contMDiff_toFun := HyperbolicAction.contMDiff_po_smul 2 ∞ c
   contMDiff_invFun := HyperbolicAction.contMDiff_po_smul 2 ∞ c⁻¹
 
-/-- orientation 半：`H` 的 orientation 使每个 `a δ a⁻¹`（δ ∈ Γ，作用为水平仿射等距 `f`）的
-线性部分 det > 0。 -/
 theorem det_pos_of_orientation_HG03 (H : FiniteVolumeHyperbolicModel.{u})
     (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
@@ -96,7 +81,6 @@ theorem det_pos_of_orientation_HG03 (H : FiniteVolumeHyperbolicModel.{u})
     obtain ⟨L, hL⟩ := hq.isInvertible_mfderiv (by simp) v
     rw [← hL, ContinuousLinearEquiv.coe_coe]
     exact L.bijective
-  -- 水平仿射映射 T 与它的（常值）导数
   let LinE : (Horizontal 2 × ℝ) ≃ₗ[ℝ] (Horizontal 2 × ℝ) :=
     f.linearIsometryEquiv.toLinearEquiv.prodCongr (LinearEquiv.refl ℝ ℝ)
   let Lin : (Horizontal 2 × ℝ) →L[ℝ] (Horizontal 2 × ℝ) :=
@@ -118,7 +102,6 @@ theorem det_pos_of_orientation_HG03 (H : FiniteVolumeHyperbolicModel.{u})
     have hc := ((hq.mdifferentiable (by simp) (T v)).hasMFDerivAt).comp v (hT v)
     rw [hqTfun] at hc
     exact hc.mfderiv
-  -- 拉回 orientation，并在连通的 `Horizontal 2 × ℝ` 上为常值
   let so := smoothOrientationOfManifoldOrientation (𝓡 3)
     (OrientationAssembly.reindexManifoldOrientation (𝓡 3)
       (finCongr H.orientation.dimension_eq.symm) H.orientation)

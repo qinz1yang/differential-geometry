@@ -2,19 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SimplyConnectedTarget
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
 
-/-!
-# CP1-Q3 (basic): degree-class kernel => continuous filling disk
-
-* `nullhomotopic_of_loopDegreeClass_eq_one_CPQ`: `loopDegreeClass γ 1 = 1` implies `γ` nullhomotopic.
-* `exists_disk_of_ker_CPQ`: `loopDegreeClass loop 1 ∈ ker (π₁.map φ)` for `φ : C(Torus, R)`
-  gives a continuous disk in the ambient space bounding `(val ∘ φ) ∘ loop`, with range in `R`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function
 open scoped ContinuousMap
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section
 variable {Q : Type*} [TopologicalSpace Q]
@@ -73,4 +65,4 @@ theorem exists_disk_of_ker_CPQ {X A : Type*} [TopologicalSpace X] [TopologicalSp
   · rintro _ ⟨z, rfl⟩
     exact (u z).2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

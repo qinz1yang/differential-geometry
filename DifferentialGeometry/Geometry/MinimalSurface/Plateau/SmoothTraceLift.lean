@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionTraceLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 
-
-
 noncomputable section
 
 open Set Function Manifold ContinuousMap
@@ -22,9 +20,6 @@ theorem realContinuousLinearMap_injective_of_one_ne_zero (L : ℝ →L[ℝ] E)
     rw [← map_smul, smul_eq_mul, mul_one, map_sub, hab, sub_self]
   exact sub_eq_zero.mp ((smul_eq_zero.mp hz).resolve_right h)
 
-
-
-
 theorem IsSmoothEmbeddedLoop.contDiff_parameterLift {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {ψ : ℝ → ℝ} (hψ : Continuous ψ)
     (hc : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t => γ (ψ t : loopCircle))) :
@@ -34,8 +29,6 @@ theorem IsSmoothEmbeddedLoop.contDiff_parameterLift {γ : freeLoop M}
   exact contDiffAt_parameterLift_of_manifoldImmersion hγ.smooth
     (realContinuousLinearMap_injective_of_one_ne_zero _ (hγ.immersed (ψ t)))
     hψ.continuousAt (hc.contMDiffAt)
-
-
 
 theorem IsSmoothEmbeddedLoop.contDiff_weakTraceLift {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)}
@@ -47,9 +40,6 @@ theorem IsSmoothEmbeddedLoop.contDiff_weakTraceLift {γ : freeLoop M}
   intro t
   exact (congrArg γ (hlift t)).trans
     (congrArg (fun f : freeLoop M => f (t : loopCircle)) htrace).symm
-
-
-
 
 theorem DiskWeakJordanTrace.exists_smooth_signed_lift {γ : freeLoop M}
     {u : C(closedDisk, M)} (h : DiskWeakJordanTrace γ u)

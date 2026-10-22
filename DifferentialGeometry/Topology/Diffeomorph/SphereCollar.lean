@@ -80,7 +80,6 @@ theorem injective_fderiv_radial_interpolation
       rw [hRapply, hv, zero_smul, zero_smul, sub_zero, zero_add])
     ha zero_lt_one (by ext v; exact hnormal v) (by ext v; simpa using hRnormal v) ht
 
-
 theorem exists_contDiff_compact_isotopy_eqOn_radial_interpolation
     [FiniteDimensional ℝ E] (B : E ≃ₘ[ℝ] E)
     (hB : B '' closedBall 0 1 = closedBall 0 1) :

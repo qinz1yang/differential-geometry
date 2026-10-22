@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
 
-/-!
-# LFR19: rank-one coordinates with a separate value tolerance
-
-Blueprint 207A, LFR19 (`lem:collapse-buffered-scalar-coordinate`, A:26310–26357). For fixed
-`L > 0`, `T > 2L`, `e > 0` and `0 < σ < 1`, every normalized `(1, β)`-splitting `α = (u, v)` of
-a complete smooth pointed manifold with `sec ≥ -β²` on `B(p, β⁻¹)`, `β` small, has a scalar
-coordinate `η`, smooth on a neighbourhood of `B̄(p, L)`, with `η(p) = 0`, `Lip η ≤ 1 + σ`,
-`|η - u| < e` on `B(p, L)`, image within Hausdorff distance `σ L` of `(-L, L)`, and the
-all-direction estimate (LFR19.1) for every minimizing initial unit direction of every tested
-segment from `B(p, L)` to `B(p, T)` of length greater than `L`.
-
-The proof is the LC79 construction at scale `L` (no rescaling of the Riemannian structure): the
-scale-`L` anchor `exists_scaled_product_anchor_directions` (LC78 at scale `L`), the smooth
-localized distance smoothing LC28 on `B̄(p, L) ⊆ B(p, 2L)`, and the first-order control of the
-smoothing along minimizing directions. The source is smooth, so LC28 (not its finite-order
-form LFR02) supplies the smoothing, exactly as in LC79. The threshold depends only on
-`L, T, e, σ` (not even on the dimension).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +10,7 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +28,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The LC79 smoothing step at scale `L`, with the value clause retained. -/
 private theorem scaled_smoothed_anchor_coordinate
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {Y : Type*} [MetricSpace Y] {q a : M} {y₀ : Y} {β L R ε τ : ℝ}
@@ -152,7 +132,6 @@ private theorem scaled_smoothed_anchor_coordinate
       exact hcontrol
     exact hsum.trans_lt (add_lt_add_of_le_of_lt hc hcompare)
 
-/-- A real number of absolute value below `(1 + ε) L` lies within `ε L` of `(-L, L)`. -/
 private theorem image_Ioo_scaled_distance_bound {a ε L : ℝ} (hε : 0 < ε)
     (ha : |a| < (1 + ε) * L) : Metric.infDist a (Ioo (-L) L) ≤ ε * L := by
   have hden : 0 < 1 + ε := by linarith
@@ -168,12 +147,6 @@ private theorem image_Ioo_scaled_distance_bound {a ε L : ℝ} (hε : 0 < ε)
 
 universe uE uH u v
 
-/-- **LFR19: rank-one coordinates with a separate value tolerance.** For `L > 0`, `T > 2L`,
-`e > 0`, `0 < σ < 1` there is `β₀ > 0` such that for every `0 < β < β₀`, every actual normalized
-`(1, β)`-splitting `α` of a complete smooth pointed manifold with `sec ≥ -β²` on `B(p, β⁻¹)` has
-a coordinate `η`: smooth on an open neighbourhood of `B̄(p, L)`, `η p = 0`, globally
-`(1 + σ)`-Lipschitz, `|η - u| < e` on `B(p, L)`, with image within Hausdorff distance `σ L` of
-`(-L, L)` (both inclusions), and (LFR19.1) for every minimizing initial unit direction. -/
 theorem exists_rankOne_coordinate_value_tolerance {L T e σ : ℝ} (hL : 0 < L)
     (hT : 2 * L < T) (he : 0 < e) (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ β₀ : ℝ, 0 < β₀ ∧

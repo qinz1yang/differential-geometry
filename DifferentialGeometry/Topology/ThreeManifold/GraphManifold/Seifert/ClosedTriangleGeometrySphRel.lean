@@ -1,37 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
-
-/-!
-# The generator moves of a spherical closed triangle fold on the round sphere
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §2, §3, §6,
-with review 32 §7.1). For the fold `G = sphFoldMap` on the Hopf chart and its descent
-`sphMap G` to the round three-sphere, every generator is a global isometry `s3Diffeo γ` of the
-sphere read in the chart by an explicit local map `σ` preserving `G` on an open piece; by
-`foldRel_sphMap` it relates `hopfParam x` to `hopfParam (σ x)`:
-* the deck translations `h^n` (`γ = fibreLiftS3 (n ℓ)`, `σ = + n ℓ` in the fibre) on all of the
-  domain (`foldRel_deck`);
-* the screws about `v₁`, `v₂` (`γ = screwSph vⱼ (-2π/pⱼ) (-ℓ qⱼ/pⱼ)`, `σ = screwChart`) on their
-  discs (`foldRel_screwOne`, `foldRel_screwTwo`), and the screw about `0`
-  (`γ = screwLiftS3 0 (-2π/p₃) (-ℓ q₃/p₃)`, `σ = screwDiffeomorph`) on its disc, on the disc of
-  `v₁` (onto the mirror disc, where `G = G ∘ S₃⁻¹`) and on the wall-1 patch (`foldRel_screwThree`,
-  `foldRel_screwThree_discOne`, `foldRel_screwThree_patchOne`);
-* the inverse screw about `v₂` (`γ = screwSph v₂ (2π/p₂) (ℓ q₂/p₂)`) on the wall-2 patch
-  (`foldRel_screwTwoInv_patchTwo`), where the real closing identity is obtained from the layout's
-  continuity window, the identity modulo `2π` (`psiS_wallTwo_angle`) and the excess formula
-  (`closing_wallTwo`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -78,7 +56,7 @@ set_option hygiene false in
 local notation "𝒢" => sphFoldMap L C hc h3
 
 theorem hper_sph : ∀ (x : ModelCoordinates) (m : ℤ),
-    (𝒢) (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = (𝒢) x :=
+    (𝒢) (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = (𝒢) x :=
   sphFoldMap_period C hc h3 hχ D L
 
 theorem isOpen_preimage_planeOf {S : Set ℂ} (hS : IsOpen S) : IsOpen (planeOf ⁻¹' S) :=
@@ -86,17 +64,17 @@ theorem isOpen_preimage_planeOf {S : Set ℂ} (hS : IsOpen S) : IsOpen (planeOf 
 
 theorem foldRel_deck (n : ℤ) {x : ModelCoordinates} (hx : planeOf x ∈ sphBase L) :
     FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
-      (hopfParam x) (hopfParam (x + GC.Geometry.fibreShift (n * (𝒦).ℓ))) := by
-  have hpl : ∀ y : ModelCoordinates, planeOf (y + GC.Geometry.fibreShift (n * (𝒦).ℓ)) =
+      (hopfParam x) (hopfParam (x + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ))) := by
+  have hpl : ∀ y : ModelCoordinates, planeOf (y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ)) =
       planeOf y := fun y => SphDatum.planeOf_add_fibreShift' y _
   refine foldRel_sphMap (hper_sph C hc h3 hχ D L) (isOpen_sphBase L) (fibreLiftS3 (n * (𝒦).ℓ))
-    (fun y => y + GC.Geometry.fibreShift (n * (𝒦).ℓ))
+    (fun y => y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ))
     (isOpen_preimage_planeOf (isOpen_sphBase L)) hx (fun y hy => hy)
     (fun y hy => by rw [hpl]; exact hy) (fun y _ => (hopfParam_add_fibreShift y _).symm)
     (fun y _ => ?_)
   refine sphFoldMap_shift C hc h3 hχ D L n (hpl y) ?_
-  have h2 : (y + GC.Geometry.fibreShift (n * (𝒦).ℓ)) 2 = y 2 + n * (𝒦).ℓ := by
-    simp [GC.Geometry.fibreShift]
+  have h2 : (y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ)) 2 = y 2 + n * (𝒦).ℓ := by
+    simp [DifferentialGeometry.Geometry.fibreShift]
   rw [h2, add_div, mul_div_cancel_right₀ _ (𝒦).ℓ_ne]
 
 theorem disc_mem_base_one {z : ℂ} (hz : z ∈ L.discOne) : z ∈ sphBase L := by
@@ -398,4 +376,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

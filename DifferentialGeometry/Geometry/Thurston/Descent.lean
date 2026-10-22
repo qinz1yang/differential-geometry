@@ -5,27 +5,11 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Algebra.Group.MinimalAxioms
 
-/-!
-# Descent of model geometries along coverings
-
-If `π : M → N` is a surjective smooth covering and a local isometry onto `(N, gQ)`, a
-`GeometricStructure` on `M` descends to one on `N` with the same `ThurstonModel`: charts compose
-with `π` on its sheets (`ModelAtlas.descendAlong`, `HasThurstonAtlas.descend`) and completeness
-descends by path lifting (`GeometricStructure.descend`; finite volume is an input only for
-`.hyperbolic`, automatic in `descendOfCompact`). For a group acting freely, properly
-discontinuously and smoothly by isometries, `quotientMetric` is the induced metric on the orbit
-space, `HasThurstonAtlas.quotient` descends the atlas alone and `GeometricStructure.quotient`
-the whole structure. Flat witnesses: `KleinBottleGroup` acts on `E³` by
-`(x, y, z) ↦ (x + n / 2, (-1)ⁿ y + m, (-1)ⁿ z)`, its even-glide subgroup `torusTranslations`
-by the lattice `ℤ e₀ ⊕ ℤ e₁`; `TwistedKleinBundle` (interior of the twisted I-bundle over the
-Klein bottle) and `TorusTimesLine` (`T² × ℝ`) carry `.euclidean` geometric structures.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology RealInnerProductSpace
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 section Atlas
 
@@ -604,4 +588,4 @@ theorem torusTimesLineGeometry_model : torusTimesLineGeometry.model = .euclidean
 
 end Flat
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

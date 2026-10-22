@@ -20,7 +20,7 @@ theorem exists_eq_zsmul_pos_ne_zero_not_exists_linearMap_eq_one :
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
@@ -50,4 +50,4 @@ theorem localTerminalDistanceControl_of_localTerminalEDistComparison
 
 end GeometricCutoffRecord.ComparisonSupport
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

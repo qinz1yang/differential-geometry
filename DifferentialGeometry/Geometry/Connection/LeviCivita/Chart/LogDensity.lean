@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false

@@ -65,8 +65,6 @@ private theorem eventually_eq_of_zero_differential_on_open
   filter_upwards [hopen.mem_nhds hamem] with z hz
   exact e.injOn hz.1.2 haV.2 hz.2
 
-/-- An original Morrey disk spanning a smooth embedded loop has no open germ on which
-its differential vanishes. The conclusion concerns the original disk parametrization. -/
 theorem IsMorreyDisk.not_eventually_mfderiv_eq_zero [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

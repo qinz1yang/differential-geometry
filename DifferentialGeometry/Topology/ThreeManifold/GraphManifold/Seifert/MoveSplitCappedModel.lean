@@ -1,18 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
-/-!
-# Model maps of the split tube
-
-Lane N2c, tier 1 (models). The three model maps of the split tube from `S² × ℝ`:
-`capModel e s` (meridian disc of radius `6 |x₁ + i x₂|` at the fibre angle `tubeFibre e s h`),
-`bandModel` (the host point `hostChart l (strip l (bandHeight l x₃ / angleScale h, h))` and the
-fibre `u^{e₁} · exp (i e d · smoothSign x₃ · hostTheta h)`) and `seamModel e s` (seam coordinates
-`((u, tubeFibre e s h), seamHeight x₃)`), and their local diffeomorphism property, assembled from
-the hemisphere and band charts, the explicit diffeomorphisms `bandScaleDiffeo`, `stripDiffeo`
-and `shearDiffeo`, the inversion chart `invChart` and the one-dimensional inverse function
-theorem for `bandHeight` and `seamHeight`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +9,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
   (isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv)
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
@@ -280,19 +267,19 @@ def permDiffeo : ((ℝ × Circle) × ℝ) ≃ₘ⟮BandModel, ((𝓡 1).prod �
     (contMDiff_snd.prodMk (contMDiff_fst.comp contMDiff_fst)).prodMk
       (contMDiff_snd.comp contMDiff_fst)
 
-def seamModel (e : ℤ) (s : Bool) (q : S2 × ℝ) : GC.Endpoint.Torus × ℝ :=
-  ((GC.GraphManifold.unitOf (planeOf q.1), tubeFibre e s q.2), seamHeight (heightOf q.1))
+def seamModel (e : ℤ) (s : Bool) (q : S2 × ℝ) : DifferentialGeometry.Topology.Torus × ℝ :=
+  ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1), tubeFibre e s q.2), seamHeight (heightOf q.1))
 
 theorem isLocalDiffeomorphAt_seamModel {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bool) {q : S2 × ℝ}
     (hq : |heightOf q.1| < 1) (hq0 : heightOf q.1 ≠ 0) :
-    IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) GC.Endpoint.signedCollarModel ∞
+    IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.ThreeManifold.signedCollarModel ∞
       (seamModel e s) q := by
   have h1 : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) BandModel ∞ (Prod.map bandChart id) q :=
     (bandChart.isLocalDiffeomorphAt _ _ ∞ hq).prodMap
       ((Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).isLocalDiffeomorph q.2)
   have h2 := h1.comp _ _ (permDiffeo.isLocalDiffeomorph _)
   have h3 : IsLocalDiffeomorphAt (((𝓡 1).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ))
-      GC.Endpoint.signedCollarModel ∞
+      DifferentialGeometry.Topology.ThreeManifold.signedCollarModel ∞
       (Prod.map (Prod.map (id : Circle → Circle) (tubeFibre e s)) seamHeight)
       (permDiffeo (Prod.map bandChart id q)) :=
     (((Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph _).prodMap
@@ -320,7 +307,7 @@ theorem isLocalDiffeomorphAt_bandBase (l : Fin 3) {q : ℝ × ℝ} (hq : |q.1| <
 
 def bandModel (e₀ e₁ d : ℤ) (l : Fin 3) (q : S2 × ℝ) : ℂ × Circle :=
   (bandBase l (heightOf q.1, q.2),
-    GC.GraphManifold.unitOf (planeOf q.1) ^ e₁ * bandPhase e₀ d (heightOf q.1) q.2)
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1) ^ e₁ * bandPhase e₀ d (heightOf q.1) q.2)
 
 theorem bandModel_eq (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1) (l : Fin 3) :
     bandModel e₀ e₁ d l =
@@ -347,4 +334,4 @@ theorem isLocalDiffeomorphAt_bandModel (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨
   rw [Prod.mk.eta, hy] at h3
   exact h2.comp _ _ h3
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

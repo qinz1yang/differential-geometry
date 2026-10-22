@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.SmallRotations
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 
-/-!
-Commuting affine conjugates with rotational conjugator norm less than one have the same fixed
-linear subspace and the same axis points. Orthogonality and the actual operator norm establish
-this directly, including infinite-dimensional real inner-product spaces.
--/
-
 set_option autoImplicit false
 
 noncomputable section

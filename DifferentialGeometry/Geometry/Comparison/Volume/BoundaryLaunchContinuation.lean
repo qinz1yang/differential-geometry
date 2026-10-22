@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryLaunchFlow
 
-/-!
-An actual original interior launch is glued to all future existing native maximal-flow times.
-The resulting original curve is smooth, geodesic and interior on its actual open time domain.
--/
-
 set_option autoImplicit false
 
 noncomputable section

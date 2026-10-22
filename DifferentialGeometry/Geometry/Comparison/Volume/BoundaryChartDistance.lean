@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-!
-Actual ambient chart distances are bounded by original intrinsic distances on a uniform
-small ball, by trapping and transporting actual nearly minimizing original curves.
--/
-
 set_option autoImplicit false
 
 noncomputable section

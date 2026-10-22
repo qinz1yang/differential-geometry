@@ -4,25 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
 import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 
-/-!
-# LFR25.4 and LFR34.1: a coarse border controls every nearest direction (Riemannian binding)
-
-Blueprint 207A, LFR25 (`lem:collapse-edge-closed-set-directions`, A:27011–27077) and the first part of
-LFR34 (`lem:collapse-edge-low-collar-smoothing`, A:27872–27902). On a complete Riemannian manifold with a
-coarse-border chart (LFR25.1, unbundled, see `CoarseBorderDistance`) and `sec ≥ -κ²` on `B(p, 1000Δ)`,
-`κΔ ≤ 1/100`, at every `x ∈ B(p, 30Δ)` with `Δ/2 ≤ d_A(x) ≤ 12Δ` the outward point `y` of LFR25.3 satisfies
-`‖v + w‖² ≤ 200τ` for EVERY nearest direction `v ∈ V_x(A)` (`minimizingDirectionsTo g hEnorm A x`) and
-EVERY minimizing unit direction `w` from `x` to `y` (`inwardMinimizingDirections g hEnorm y x`); hence
-`diam V_x(A) ≤ 2√(200τ) < 30√τ`. With `Δ/50 ≤ d_A(x)` (LFR34.1): `‖v + w‖² ≤ 4600τ`, diameter `< 140√τ`.
-
-Route: `one_add_inner_le_of_nearest_direction` applies the proved Riemannian hinge comparison
-`hyperbolicComparisonAngle_le_arccos_inner_of_sectional_lower_bound_on_minimizing_lenses` (the local
-comparison input AC02) to the pair of minimizing arms from `x` to an actual nearest point `z = γ_v(d_A(x))`
-of `A` and to `y`, with curvature parameter `k = 1/(100Δ) ≥ κ` (so `κ = 0` needs no limit), and the model
-estimate `one_add_cos_comparisonAngle_le_excess`; the excess is bounded through `d(z, y) ≥ d_A(y)`.
-No nearest-point choice, noncollapse or upper curvature bound enters; every pair of arms is tested.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,10 +29,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Hinge comparison for a nearest direction to a set: if `sec ≥ -k²` on `B(p, R)` and
-`d(x,p) + 2 d_A(x) + d(x,y) < R`, then for every `v ∈ V_x(A)` and every minimizing unit direction `w`
-from `x` to `y`, `1 + ⟨v, w⟩ ≤ cosh (k (a + ℓ)) (a + ℓ - d_A(y)) (a + ℓ) / (a ℓ)` with `a = d_A(x)`,
-`ℓ = d(x, y)`. -/
 theorem one_add_inner_le_of_nearest_direction (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p x y : M} {A : Set M} {k R : ℝ} (hk : 0 < k)
     (hsec : ∀ z ∈ ball p R, SectionalBoundedBelowAt g z (-k ^ 2))
@@ -139,9 +116,6 @@ theorem one_add_inner_le_of_nearest_direction (g : SmoothRiemannianMetric I M)
       apply mul_le_mul_of_nonneg_right _ (by positivity)
       exact mul_le_mul_of_nonneg_left (by linarith) hcpos.le
 
-/-- LFR25.3 + LFR25.4 in general form: at `x ∈ B(p, 30Δ)` with `4τΔ < d_A(x) ≤ 12Δ` the outward point `y`
-satisfies `g(v + w, v + w) ≤ 44 τΔ (1/d_A(x) + 1/d(x,y))` for every nearest direction `v` and every
-minimizing unit direction `w` from `x` to `y`. -/
 theorem exists_coarseBorder_outward_hinge (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : τ ≤ 1) (hQp : Q p = 0)
@@ -217,7 +191,6 @@ theorem exists_coarseBorder_outward_hinge (g : SmoothRiemannianMetric I M)
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [MetricSpace M]
   [SigmaCompactSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- Two unit vectors each within `g`-norm `r` of `-w` are within `2r` of each other. -/
 theorem sqrt_gInner_sub_le_of_sum_bounds {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g) {x : M}
@@ -236,10 +209,6 @@ theorem sqrt_gInner_sub_le_of_sum_bounds {M : Type*} [TopologicalSpace M] [Chart
   rw [Real.sqrt_sq hr] at h1 h2
   linarith
 
-/-- **LFR25** (25.3 and 25.4). Coarse-border chart, `0 < τ < 10⁻⁴`, `sec ≥ -κ²` on `B(p, 1000Δ)`,
-`κΔ ≤ 1/100`, `x ∈ B(p, 30Δ)`, `Δ/2 ≤ d_A(x) ≤ 12Δ`: an actual `y ∈ B(p, 70Δ)` with (LFR25.3), and
-`‖v + w‖² ≤ 200τ` for every nearest direction `v` and every minimizing unit direction `w` from `x` to `y`;
-`diam V_x(A) ≤ 2√(200τ) < 30√τ`. -/
 theorem coarseBorder_nearest_directions (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
@@ -300,8 +269,6 @@ theorem coarseBorder_nearest_directions (g : SmoothRiemannianMetric I M)
     have hτs : 0 < Real.sqrt τ := Real.sqrt_pos.mpr hτ
     nlinarith
 
-/-- **LFR34.1**: the same outward-point and triangle argument for `Δ/50 ≤ d_A(x) ≤ 12Δ` gives
-`‖v + w‖² ≤ 4600τ` and `diam V_x(A) ≤ 2√(4600τ) < 140√τ`. -/
 theorem coarseBorder_nearest_directions_low (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)

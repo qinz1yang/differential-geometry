@@ -3,32 +3,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ConeExclusion
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 
-/-!
-# O-CH11-SPINE-IFACE G2：punctured cone → local flow → exclusion 的史无关桥（后缀 `_C11SP`）
-
-只 import 树内 tracked 模块。三件桥引理，都是 CODEX-C §3.3 路线 2–3 的 binder 付款（不含任何 history 输入）：
-
-* `secLower_zero_of_nonnegCone_C11SP` / `…_flow_C11SP`：exclusion 核心
-  `solution_not_rescaled_cone_limit`
-  （`Compactness/ConeExclusion.lean:22`）的
-  `hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ`
-  ⇐ 局部 flow 输出的 curvature operator 非负（P6L:739–746 的 inline 转换抽成定理）。
-* `tendsto_time_mul_scale_C11SP`：WIP `exists_prepared_stage_local_flow_CXSP` 的 `t·R → ∞`
-  binder（`hage`）
-  ⇐ 原坏序列自己的 `r/√t → 0`、物理尺度 `R = H0·r⁻²·q`、`q ≥ 1`（二次 blow-up 的 rescaled scalar）。
-* `exists_secondBlowup_comparison_C11SP` + consumer `exists_local_flow_at_cone_points_C11SP`：
-  cone 端点列
-  `xW` 经一次 blow-up 的 convergence data（`X f Pl maps conv hcanonical`）拉回原 stage，给出**二次 blow-up 源序列**
-  `X₂`（物理尺度 `q·Q`）与 comparison `B n = inc ∘ maps.pd (k n)`，付清树内
-  `exists_nonnegative_local_flow_with_end_comparison`
-  （`Compactness/Limits/LocalEndComparison.lean:31`）的
-  `Hn / x / B / hBsource / hBbase / hcapture / hBconv` 七个 binder；consumer 的结论 =
-  A2 `flow-binder-form.txt` (II)
-  的 flow + comparison 形（`j, g, IsSolutionOn, nonneg cone, r, compact, cover, dist`）。
-  **剩余 binder = flow 侧**（`F₂ C₂ hcanonical₂ V hsource S hS hterminal hcurv hpinching`：X₂ 沿 `f₂` 的收敛与
-  固定 `V` 上的 pulled-back flows），由 G45/G59 + WIP kernel 在 `X₂` 上生产（A1-G2 的义务，见 state 的对照表）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,14 +10,14 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -51,9 +25,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-! ## (1′) exclusion 侧 hsec -/
-
-/-- curvature operator 非负 ⇒ `SecLower g 0 univ`（`solution_not_rescaled_cone_limit` 的 hsec 形）。 -/
 theorem secLower_zero_of_nonnegCone_C11SP {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric I3 M)
@@ -68,7 +39,6 @@ theorem secLower_zero_of_nonnegCone_C11SP {M : Type*} [TopologicalSpace M]
     fin_cases i <;> rfl
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using hz
 
-/-- 时间层版本：局部 flow 输出 `∀ t ∈ Icc (-tau) 0, ∀ y, Rm(g t) y ∈ cone` ⇒ exclusion 的 `hsec`。 -/
 theorem secLower_zero_of_nonnegCone_flow_C11SP {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
     {tau : ℝ} (g : ℝ → SmoothRiemannianMetric I3 M)
@@ -77,9 +47,6 @@ theorem secLower_zero_of_nonnegCone_flow_C11SP {M : Type*} [TopologicalSpace M]
     ∀ t ∈ Icc (-tau) 0, SecLower (g t) 0 univ :=
   fun t ht => secLower_zero_of_nonnegCone_C11SP (g t) (h t ht)
 
-/-! ## (2a) local flow 的 `t·R → ∞` binder -/
-
-/-- 原坏序列 `r/√t → 0` ⇒ 二次 blow-up 物理尺度 `R = H0·r⁻²·q`（`q ≥ 1`）下 `t·R → ∞`。 -/
 theorem tendsto_time_mul_scale_C11SP {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 < H0)
     (hr : ∀ n, 0 < r n) (ht : ∀ n, 0 < t n) (hq : ∀ n, 1 ≤ q n)
     (hratio : Tendsto (fun n => r n / Real.sqrt (t n)) atTop (𝓝 0)) :
@@ -100,12 +67,6 @@ theorem tendsto_time_mul_scale_C11SP {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 <
     mul_nonneg (ht n).le (mul_nonneg hH0.le (inv_nonneg.mpr hr2.le))
   nlinarith [hq n]
 
-/-! ## (2d) F8 的对角支付：慢重索引 -/
-
-/-- **慢重索引（PROVED，纯 ℕ/ℝ）**：任意门槛 `T : ℕ → ℝ`（如 G43 traced region 的 `T₀(L)` 在第 `m` 个
-cone 点的整数 level 处的值）与 `s → ∞`（如一次 blow-up 沿 `f` 的原时间 `t (f i)`），存在 `σ → ∞` 使
-最终 `∀ i ≥ n, T (σ n) ≤ s i`。用法：cone 点换成 `x ∘ σ`（仍 → qW、scalar → ∞），任意 StrictMono 对角 `k`
-（`k n ≥ n`）上 `T (σ n) ≤ t (f (k n))`——即 CODEX-C F8 在实际 selection 里支付，不由 `t → ∞` 直接认领。 -/
 theorem exists_slow_reindex_C11SP (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tendsto s atTop atTop) :
     ∃ σ : ℕ → ℕ, Tendsto σ atTop atTop ∧ ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i := by
   classical
@@ -121,18 +82,12 @@ theorem exists_slow_reindex_C11SP (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tend
     have hσ : N (σ n) ≤ n := Nat.findGreatest_spec (P := fun m => N m ≤ n) (Nat.zero_le n) hn
     exact hNspec _ _ (hσ.trans hi)
 
-/-- 用法形：对任意 StrictMono 对角 `k`，最终 `T (σ n) ≤ s (k n)`。 -/
 theorem slow_reindex_le_of_strictMono_C11SP {T s : ℕ → ℝ} {σ : ℕ → ℕ}
     (h : ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i) {k : ℕ → ℕ} (hk : StrictMono k) :
     ∀ᶠ n in atTop, T (σ n) ≤ s (k n) := by
   filter_upwards [h] with n hn
   exact hn (k n) (hk.id_le n)
 
-/-! ## (2c) 二次 blow-up 源度量与 WIP local flow 的 `X` 形对齐 -/
-
-/-- `q · (Q · g) = (q·Q) · g`（等式，非仅 inner）：二次 blow-up 源序列 `X₂` 的度量
-`scaleMetric (q n) (scaleMetric Q g)` 与 WIP `exists_prepared_stage_local_flow_CXSP` 的
-`scaleMetric (R n) g`（`R n = q n · Q`）对齐用。 -/
 theorem scaleMetric_scaleMetric_eq_C11SP {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
@@ -141,8 +96,6 @@ theorem scaleMetric_scaleMetric_eq_C11SP {M : Type*} [TopologicalSpace M]
   intro z v w
   simp only [scaleMetric_inner]
   ring
-
-/-! ## (2b) cone 端点 → 二次 blow-up 源序列与 comparison -/
 
 private theorem inner_self_nonneg_C11SP {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -153,11 +106,6 @@ private theorem inner_self_nonneg_C11SP {M : Type*} [TopologicalSpace M]
     simp
   · exact (g.pos y v hv).le
 
-/-- **(2b) PROVED**：cone 端点列 `x : ℕ → W`（`W ⊆ L`、`R(x n) ≥ 2`、`4R/√R(x n)` 闭球紧）+ 一次 blow-up 的
-convergence data ⇒ 对角 `k`、rescaled scalar `q n`（`q n / R_L(x n) → 1`）、
-comparison `B n : W → X.obj (f (k n))`，
-满足 `exists_nonnegative_local_flow_with_end_comparison` 的 source / capture / `(1 ± η)` 度量比较 binder
-（`Hn n = q n · g_L|W`，二次源度量 `q n · (X.obj (f (k n))).metric`，基点 `B n (x n)`）。 -/
 theorem exists_secondBlowup_comparison_C11SP
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
@@ -211,9 +159,6 @@ theorem exists_secondBlowup_comparison_C11SP
   · exact le_trans (mul_le_mul_of_nonneg_right (by linarith) h0) hb.1
   · exact le_trans hb.2 (mul_le_mul_of_nonneg_right (by linarith) h0)
 
-/-- **(2d) consumer = F8 支付后的二次 blow-up comparison**：cone 点换成慢重索引 `x ∘ σ`，对角 `k` 上
-门槛 `T (σ n) ≤ s (f (k n))`（`s` = 一次 blow-up 源序列的原时间），comparison 子句与
-`exists_secondBlowup_comparison_C11SP` 相同（对 `x ∘ σ`）。 -/
 theorem exists_slow_secondBlowup_comparison_C11SP
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
@@ -253,11 +198,6 @@ theorem exists_slow_secondBlowup_comparison_C11SP
   exact ⟨σ, hσ, k, hk, slow_reindex_le_of_strictMono_C11SP hT hk, q, hq, hq1, hratio, B, hsrc,
     hcap, hconv⟩
 
-/-- **(2b) consumer = cone 端点处局部 flow 接口（INTEGRATION-ONLY；flow 侧 binder 显式）**：在
-`exists_secondBlowup_comparison_C11SP` 的 `k q B` 上定义二次 blow-up 源序列 `X₂`（基点 `B n (x n)`、度量
-`q n · (X.obj (f (k n))).metric`），则对 `X₂` 沿任意 `f₂` 的收敛数据与固定 `V` 上的 pulled-back flows
-（flow 侧 binder，A1-G2 的义务），树内 `exists_nonnegative_local_flow_with_end_comparison` 直接给出
-A2 (II) 形的局部反向非负 flow + comparison（`Hn = q·g_L|W`、端点列 `x ∘ f₂`）。 -/
 theorem exists_local_flow_at_cone_points_C11SP
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
@@ -337,4 +277,4 @@ theorem exists_local_flow_at_cone_points_C11SP
     (fun n => hcap (f₂ n))
     (fun eta heta => hf₂.tendsto_atTop.eventually (hconv eta heta))
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,38 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.HalfCollarOfEmbeddingHCOL
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
-/-!
-# `BoundaryTori` from the embedded labelled products (lane S-COLLAR, G2, suffix `_HCOL`)
-
-The three port-collar compatibilities of the BD0 skeleton (`cuspCoresData_of_same_product_BGR`,
-`cuspCoresDataLevel_BGR`: `external_end`, `collar_owned`, `collar_closure_off`) in the form of the
-embeddings `Φ i = (piece i).map ∘ product i : T² × [0, 1] → W`.
-
-* **`boundaryTori_of_embeddings_HCOL`**: `n` smooth embeddings `Φ i : T² × [0, 1] → W` with pairwise
-  disjoint ranges and `Φ i (t, 0) ∈ ∂W` ⟹ a `BoundaryTori W n` `Et` with
-  `Et.torusMap i t = Φ i (t, 0)` (`external_end`), `(Et.collar i).target ⊆ range (Φ i)`
-  (`collar_owned`), and `closure (Et.collar i).target` disjoint from `Φ i (T² × {1})`
-  (`collar_closure_off`);
-* the collars are the half-collars `halfCollar_of_boundary_embedding_HCOL` (target
-  `Φ i '' {p₂ < 1/2}`, `collar i (t, s) = Φ i (t, s/2)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Topology
 open scoped Manifold ContDiff
-open Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly
+open Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.HalfCollarHCOL
 
 universe u
 
-/-- **Closure of the half-collar misses the far end.**  For an injective continuous `Φ` on
-`T² × [0, 1]`, the closure of `Φ '' {p₂ < 1/2}` is disjoint from `Φ '' {p₂ = 1}` (it lies in the
-compact `Φ '' {p₂ ≤ 1/2}`). -/
 theorem closure_halfCollar_disjoint_HCOL {X : Type*} [TopologicalSpace X] [T2Space X]
     (Φ : Torus × Icc (0 : ℝ) 1 → X) (hc : Continuous Φ) (hinj : Injective Φ) :
     Disjoint (closure (Φ '' {p | (p.2 : ℝ) < 1 / 2}))
@@ -54,7 +35,6 @@ theorem closure_halfCollar_disjoint_HCOL {X : Type*} [TopologicalSpace X] [T2Spa
   change ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) ≤ 1 / 2 at h1
   linarith
 
-/-- **`BoundaryTori` from the embedded labelled products.** -/
 theorem boundaryTori_of_embeddings_HCOL (W : CompactCarrier.{u}) {n : ℕ}
     (Φ : Fin n → Torus × Icc (0 : ℝ) 1 → W.Carrier)
     (hΦ : ∀ i, IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (Φ i))

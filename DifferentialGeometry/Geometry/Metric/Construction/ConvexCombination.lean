@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -128,7 +129,6 @@ noncomputable def SmoothRiemannianMetric.convexComb
         (fun x₀ i j => convexCombForm_coeff_contMDiffOn
           (I := I) g₁ g₂ χ hχ x₀ i j)).choose_spec x v w]
   exact convexCombForm_apply (I := I) g₁ g₂ χ x v w
-
 
 theorem convexComb_eq_left_on
     (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)

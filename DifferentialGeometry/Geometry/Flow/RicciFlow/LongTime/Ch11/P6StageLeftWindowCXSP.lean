@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTermina
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalDistanceUpperLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
-/-!
-# CX-SPINE G8: a strict left window inside the current stage
-
-The actual `closedPrefixAt` has an endpoint terminal limit metric whose distance
-equals the original endpoint distance. Its restricted incoming slab has terminal
-regular region `univ`. Apply the genuine terminal distance upper-limit theorem
-with a strict ENNReal margin; no regularity beyond the closed endpoint is used.
-
-Sources: `SlabTerminalConvergence.lean:115–144,181–191` and
-`TerminalDistanceUpperLimit.lean:48–118`. Their SHA-256 hashes are respectively
-`cea86a54361acc153793534f1f646f9916f3512c781c9607aadc99a9bb6a9f94` and
-`ddc4749f54e344893e0a81d0a38bb058368a66f409312f4236c49cdf236ec1ac`.
-This is a left neighborhood within the same stage, not an extension across its birth.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,12 +9,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- A strict distance bound at a positive-age stage point persists on a whole
-left interval in that same stage, including when the observation is the horizon. -/
 theorem ObservedHistory.exists_stage_left_window_CXSP
     (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
     (hage : H.time (H.activeStage v) < (v : ℝ))
@@ -69,4 +52,4 @@ theorem ObservedHistory.exists_stage_left_window_CXSP
   rw [hmetric] at hbound
   exact hbound.trans_lt (by simpa only [ENNReal.ofReal_coe_nnreal] using hmargin)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

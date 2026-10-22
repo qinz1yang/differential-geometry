@@ -17,12 +17,12 @@ open Bundle Filter Set MeasureTheory
 open DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem exists_continuous_interval_join
     {X : Type*} [TopologicalSpace X] {a c b : ℝ}
@@ -299,6 +299,6 @@ theorem lMinVec_unique_lt_of_rm
     (by simpa only [Real.sq_sqrt htau.le] using hreg)
     (by simpa only [Real.sq_sqrt htau.le] using hRm) x (lExp S T x Z tau)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

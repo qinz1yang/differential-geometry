@@ -1,23 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
 
-/-!
-# Pointwise validity facts on the spherical triangle
-
-Lane CF-S3, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, review 23 §6.1). Facts at single points of the
-triangle `T`, used by the open pieces, their cover of `T` and the injectivity of `sphPreFold`:
-* far from the other vertices: on `T` the canonical sums `Tᵢ + Tⱼ` are nonnegative, so a point
-  inside the canonical disc of one vertex lies outside the canonical discs of the two others
-  (`sphDist_gt_of_cornerOne`, `sphDist_gt_of_cornerTwo`, `sphDist_gt_of_outer`);
-* strict real parts of the bridges: `3/2 < Re M₁` inside the canonical disc of `v₁`,
-  `Re M₀ < -3/2` inside that of `v₂`, `|Re M₂| < 3/2` everywhere, from the moduli bounds;
-* the lens stays away from `v₃ = 0`: a point of `T` outside the corner disc of `v₁` with side
-  coordinate `Im rotTwo ≤ sphSwitchTop` is horizontally within `9s/512` of the contact point
-  `τ₂` (the bound of `sphInCore_of_band`), so `T₂ < s/4`, hence `T₃ > -s/4` and
-  `‖z‖ > τ₃/2` (`sph_norm_gt_of_lens`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +8,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -276,4 +259,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

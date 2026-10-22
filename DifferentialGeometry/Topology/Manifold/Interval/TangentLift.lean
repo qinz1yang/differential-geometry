@@ -54,11 +54,9 @@ def tangentBundleIccDiffeomorph {a b : ℝ} [Fact (a < b)] :
   contMDiff_toFun := (contMDiff_proj (TangentSpace (𝓡∂ 1))).prodMk contMDiff_tangentCoordinateIcc
   contMDiff_invFun := contMDiff_tangentCoordinateIcc_symm
 
-
 theorem tangentBundleIccDiffeomorph_apply {a b : ℝ} [Fact (a < b)]
     (p : TangentBundle (𝓡∂ 1) (Icc a b)) :
     tangentBundleIccDiffeomorph p = (p.proj, tangentCoordinateIcc p.proj p.2) := rfl
-
 
 theorem tangentBundleIccDiffeomorph_symm_apply {a b : ℝ} [Fact (a < b)]
     (q : Icc a b × ℝ) :

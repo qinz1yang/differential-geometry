@@ -11,7 +11,6 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Data.Matrix.Mul
 
-
 noncomputable section
 
 open Bundle Manifold Set

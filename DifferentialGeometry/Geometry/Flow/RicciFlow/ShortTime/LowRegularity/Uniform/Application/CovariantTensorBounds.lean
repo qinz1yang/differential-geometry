@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -125,7 +125,7 @@ theorem operatorFieldApplication_h2cov_uniform
   classical
   obtain ⟨K, hK⟩ := exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   obtain ⟨Cm, hCm, hmor⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.morreyRS_uniform
+    DifferentialGeometry.RicciFlow.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ 3 2
   obtain ⟨Cg, hCg, hgrad⟩ :=
     operatorFieldApplication_grad_uniform (I := I) (M := M) hDim gBase hΛ 1 2
@@ -312,7 +312,7 @@ theorem operatorFieldApplication_h23_uniform
   classical
   obtain ⟨K, hK⟩ := exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   obtain ⟨Cm, hCm, hmor⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.morreyRS_uniform
+    DifferentialGeometry.RicciFlow.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ 4 2
   obtain ⟨Cg, hCg, hgrad⟩ :=
     operatorFieldApplication_grad_uniform (I := I) (M := M) hDim gBase hΛ 2 2
@@ -511,6 +511,6 @@ theorem operatorFieldApplication_h23_uniform
           (Cg * Ch + sd * Cm * Ch) * A * N := add_le_add hY0 hY1
     _ = C * A * N := by dsimp [C]; ring
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

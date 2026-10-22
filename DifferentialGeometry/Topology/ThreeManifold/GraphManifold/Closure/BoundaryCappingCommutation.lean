@@ -2,23 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Boundar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCappingCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
 
-/-!
-The same physical torus gluing commutes with actual relative sphere capping at the level of
-whole topological quotients, retaining the original uncapped quotient as the true cap puncture.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RelativeSphereCapping
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 
 local instance cappingCommutationBallCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
@@ -81,7 +76,7 @@ private theorem boundaryPort_relation {C D : CompactCarrier.{u}}
       x = y ∨ ∃ t : Torus,
         (x = Sum.inl (E.torusMap 0 t) ∧ y = Sum.inr (F.torusMap 0 (g t))) ∨
         (y = Sum.inl (E.torusMap 0 t) ∧ x = Sum.inr (F.torusMap 0 (g t))) := by
-  rw [GC.Seifert.TorusPairing.rel_iff_params]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params]
   constructor
   · rintro (he | ⟨j, t, he⟩)
     · exact Or.inl he
@@ -339,4 +334,4 @@ theorem boundaryCappingCorePunctureHomeomorph_apply (x : (P0).QuotientSpace) :
     (boundaryCappingCorePunctureHomeomorph C1 C2 Q2 hC1 hC2 hQ2 B ht K E1 f hrev0 hrev1 x).val =
       qcore x := rfl
 
-end GC.GraphManifold.RelativeSphereCapping
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping

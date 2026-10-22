@@ -13,7 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I 1 M]
   {f : M → E}
 
-
 theorem addHaar_critical_image_chart_eq_zero (μ : Measure E) [IsAddHaarMeasure μ]
     (hf : MDifferentiable I 𝓘(ℝ, E) f) (x : M) :
     μ (f '' {y : M | y ∈ (extChartAt I x).source ∧
@@ -51,7 +50,6 @@ theorem addHaar_critical_image_chart_eq_zero (μ : Measure E) [IsAddHaarMeasure 
       · simp only [comp_apply,c.left_inv hy.1]
   rwa [himage] at hnull
 
-
 theorem addHaar_critical_image_eq_zero [SecondCountableTopology M]
     (μ : Measure E) [IsAddHaarMeasure μ] (hf : MDifferentiable I 𝓘(ℝ, E) f) :
     μ (f '' {y : M | ¬ Surjective (mfderiv I 𝓘(ℝ, E) f y)}) = 0 := by
@@ -66,7 +64,6 @@ theorem addHaar_critical_image_eq_zero [SecondCountableTopology M]
   have hycover : y ∈ ⋃ x ∈ t, (extChartAt I x).source := hcover ▸ mem_univ y
   rcases mem_iUnion₂.mp hycover with ⟨x,hxt,hyx⟩
   exact mem_iUnion₂.mpr ⟨x,hxt,⟨y,⟨hyx,hy⟩,rfl⟩⟩
-
 
 theorem ae_regular_values [SecondCountableTopology M]
     (μ : Measure E) [IsAddHaarMeasure μ] (hf : MDifferentiable I 𝓘(ℝ, E) f) :

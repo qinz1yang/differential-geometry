@@ -91,7 +91,6 @@ theorem ContinuousOn.exists_mapsTo_Icc_prod_nhds {α M N : Type*}
 
 section
 
-
 variable {A M : Type*} [TopologicalSpace A] [TopologicalSpace M]
 
 theorem ContinuousWithinAt.exists_mapsTo_Icc_prod_open

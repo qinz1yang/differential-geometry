@@ -1,46 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 
-/-!
-# 边界点分情形：位置四分 + 边界处 `Good ⟺ spatial witness`（S-CH11-P6BND G3，后缀 `_P6S`）
-
-P6 收口主形（event slab：`false_of_selection_eventSlab_Kdata_ctrl_P6M2` / `…_noRt_P6S`；final slab：
-`false_of_selection_finalSlab_Kdata_P6S`）都要求坏点 `σ n` 落在 slab **内部**：
-`time j.castSucc < t < time j.succ`（event）或 `time last < t < horizon`（final）。本文件把"分情形"
-形式化，并给出边界点上最关键的结构事实：
-
-1. `exists_position_P6S`：任意 `σ ∈ [0, horizon]` 恰落在四类之一——event slab 内部 / final slab 内部 /
-   某个 stage 时刻 `time m` / 视界 `horizon`（前两类 = 现有主形；后两类 = 边界点）。
-2. `exists_strictMono_position_P6S`：任意坏点序列有子列整条落在同一类（无限鸽笼）。
-3. `hasSpatialCanonicalTimeControl_iff_of_boundary_P6S`：边界点（`time (activeStage v) = v` 或
-   `v = horizon`）上 `HasSpatialCanonicalTimeControl` 的**时间导数分量空真**
-   （其前提 `time (activeStage v) < v < horizon` 不成立），故
-   `Good ⟺ ∃ spatial witness`；于是 `hsel : ¬ Good` 在边界点上就是 `¬ ∃ W, …`
-   （`not_hasSpatialCanonicalTimeControl_iff_of_boundary_P6S`）。这正是 K-route 当初为
-   interior 点绕开 P6D2 G4（`hsel` 在 extendAt 视界上、Good 的时间分量空真）的那个量，
-   在边界点上两条路线的 `¬Good` 一致。
-**未做（见 DELIVERIES G3 块）**：边界两类的收口本身——它们不是纯机械的：SLT / anchor 需要
-`time last < t`（slab 内正年龄），而边界点 `t = time m`（stage 初）或 `t = horizon`
-（final slab 的闭端、`IncomingSlab` 是 `Ico`）没有这段年龄。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **位置四分**：`σ ∈ [0, horizon]` 落在 event slab 内部 / final slab 内部 / 某个 stage 时刻 /
-视界（后两类可能重合，如 `horizon = time last`）。 -/
 theorem exists_position_P6S (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon) :
     (∃ j : Fin H.eventCount, H.time j.castSucc < (σ : ℝ) ∧ (σ : ℝ) < H.time j.succ) ∨
     (H.time (Fin.last H.eventCount) < (σ : ℝ) ∧ (σ : ℝ) < H.horizon) ∨
@@ -66,7 +41,6 @@ theorem exists_position_P6S (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.hori
     · exact Or.inr (Or.inl ⟨hlt, h⟩)
     · exact Or.inr (Or.inr (Or.inr h))
 
-/-- **子列版位置四分**：坏点序列 `σ n` 有子列整条落在同一类。 -/
 theorem exists_strictMono_position_P6S {Kh : ℕ → ObservedHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
@@ -103,8 +77,6 @@ theorem exists_strictMono_position_P6S {Kh : ℕ → ObservedHistory.{u}}
   · exact Or.inl (Or.inr h)
   · exact Or.inr h
 
-/-- **边界点上 `Good ⟺ spatial witness`**：`time (activeStage v) = v` 或 `v = horizon` 时，
-`HasSpatialCanonicalTimeControl` 的时间导数分量（前提 `time (activeStage v) < v < horizon`）空真。 -/
 theorem hasSpatialCanonicalTimeControl_iff_of_boundary_P6S {H : ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
     (hb : H.time (H.activeStage v) = (v : ℝ) ∨ (v : ℝ) = H.horizon) :
@@ -116,8 +88,6 @@ theorem hasSpatialCanonicalTimeControl_iff_of_boundary_P6S {H : ObservedHistory.
   · exact absurd hb h1.ne
   · exact absurd hb h2.ne
 
-/-- 边界点上 `hsel : ¬ Good` 就是 `¬ ∃ spatial witness`（selection 的坏点在边界点上只可能坏在
-空间分量）。 -/
 theorem not_hasSpatialCanonicalTimeControl_iff_of_boundary_P6S {H : ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
     (hb : H.time (H.activeStage v) = (v : ℝ) ∨ (v : ℝ) = H.horizon) :
@@ -126,17 +96,14 @@ theorem not_hasSpatialCanonicalTimeControl_iff_of_boundary_P6S {H : ObservedHist
         W.capTubeHasNeckChart eps :=
   not_congr (hasSpatialCanonicalTimeControl_iff_of_boundary_P6S hb)
 
-/-- stage 时刻 `σ = time m` 是边界点（`activeStage (stageTime m) = m`）。 -/
 theorem boundary_of_stageTime_P6S (H : ObservedHistory.{u}) (m : Fin (H.eventCount + 1)) :
     H.time (H.activeStage (H.stageTime m)) = ((H.stageTime m : Icc (0 : ℝ) H.horizon) : ℝ) := by
   rw [H.activeStage_stageTime]
   rfl
 
-/-- 视界 `σ = horizon` 是边界点。 -/
 theorem boundary_of_horizon_P6S (H : ObservedHistory.{u}) :
     (((⟨H.horizon, H.horizon_nonneg, le_rfl⟩ : Icc (0 : ℝ) H.horizon)) : ℝ) = H.horizon := rfl
 
-/-- 位置类 "stage 时刻或视界" ⇒ 边界点。 -/
 theorem boundary_of_position_P6S (H : ObservedHistory.{u}) {σ : Icc (0 : ℝ) H.horizon}
     (h : (∃ m : Fin (H.eventCount + 1), (σ : ℝ) = H.time m) ∨ (σ : ℝ) = H.horizon) :
     H.time (H.activeStage σ) = (σ : ℝ) ∨ (σ : ℝ) = H.horizon := by
@@ -147,8 +114,6 @@ theorem boundary_of_position_P6S (H : ObservedHistory.{u}) {σ : Icc (0 : ℝ) H
     exact H.boundary_of_stageTime_P6S m
   · exact Or.inr h
 
-/-- **consumer**：坏点序列整条落在边界类（stage 时刻或视界）时，selection 的 `hsel : ¬ Good`
-逐 `n` 化为 `¬ ∃ spatial witness`。 -/
 theorem not_exists_witness_of_boundary_class_P6S {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon}
     {y : ∀ n, ((Kh n).stageAt (σ n)).Carrier}
@@ -160,10 +125,6 @@ theorem not_exists_witness_of_boundary_class_P6S {Kh : ℕ → ObservedHistory.{
   (not_hasSpatialCanonicalTimeControl_iff_of_boundary_P6S
     ((Kh n).boundary_of_position_P6S (hpos n))).mp (hsel n)
 
-/-- **分情形主定理（selection 序列）**：任意 selection 坏点序列有子列，要么整条落在 event slab
-内部（喂 `false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S`），要么整条落在 final slab 内部
-（喂 `false_of_selection_finalSlab_Kdata_noRt_P6S`），要么整条是边界点（stage 时刻 / 视界）且
-`hsel` 逐项化为 `¬ ∃ spatial witness`（边界类收口尚未做，见文件头）。 -/
 theorem exists_strictMono_interior_or_boundary_P6S {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
@@ -190,4 +151,4 @@ theorem exists_strictMono_interior_or_boundary_P6S {Kh : ℕ → ObservedHistory
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

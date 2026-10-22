@@ -10,7 +10,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.DifferentialGeometry.Manifold Set
 open DifferentialGeometry.Tensor0SBundle
@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -319,4 +319,4 @@ theorem kLimTerminalDerivativeBound_of_kappa_le {kappa kappa' : ℝ}
 
 end KappaMonotone
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

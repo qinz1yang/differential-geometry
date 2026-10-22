@@ -2,18 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingG
 
 set_option autoImplicit false
 
-/-! # H2 source space-time domains
-
-The ambient domain is the union of late open cylinders, as in HPS04. Its
-slices have a genuine space-time neighbourhood at every point; they are not
-defined using the stepwise accuracy or its advertised balls.
--/
-
 noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M N : Type*}
 
@@ -48,8 +41,6 @@ theorem exhaustionSpaceTime_contains_CX5 (U : ℕ → TopologicalSpace.Opens M)
     p ∈ sourceSlice_CX5 (exhaustionSpaceTime_CX5 U τ) t :=
   mem_iUnion.mpr ⟨n, ht, hp⟩
 
-/-- Every source point has a common space-time box, with positive lower endpoint
-and upper endpoint inside a prescribed history horizon. -/
 theorem exists_sourceBox_CX5 (Ω : TopologicalSpace.Opens (ℝ × M))
     {t₀ τ : ℝ} {p₀ : M} (ht₀ : 0 < t₀) (hτ : t₀ < τ) (hq : (t₀, p₀) ∈ Ω) :
     ∃ (a b : ℝ) (U : TopologicalSpace.Opens M),
@@ -72,8 +63,6 @@ variable {V W HM HN : Type*}
   {I : ModelWithCorners ℝ V HM} {J : ModelWithCorners ℝ W HN}
   [TopologicalSpace M] [ChartedSpace HM M] [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- Different compact source regions may start at different dyadic indices.
-Their late cylinders still carry the same formula, hence one joint smooth map. -/
 theorem contMDiffOn_exhaustionSmoothing_CX5 {T : ℝ} (hT : 0 < T)
     {θ : ℝ → ℝ} (hθ : ContDiff ℝ ∞ θ) (hθrange : ∀ s, θ s ∈ Icc (0 : ℝ) 1)
     (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0) (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
@@ -97,4 +86,4 @@ theorem contMDiffOn_exhaustionSmoothing_CX5 {T : ℝ} (hT : 0 < T)
     exact isOpen_Ioi.prod (U n).isOpen
 
 end Smooth
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

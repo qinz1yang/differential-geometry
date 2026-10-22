@@ -2,40 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainFdc04RowFD4
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38RowFinalFCW
 
-/-!
-# FDC04: the COMPLETE row on the actual chain (G5, chain form)
-
-Lane S-FDC04b (`_FD4`), group G5. Blueprint `master207B.tex`, FDC04
-(`thm:fibration-actual-closed-decomposition`, B:7367-7435). On the final family
-`LocalChartPacketsC14Z`, for a chain `C : Gaf02ChainEJA ...` with (JA), the smooth stage bases `A`,
-ANY admissible `K₃, D₃` (the five properties of `zsp04_D3_ZSP35`) and `hcpt` (FDC02's compactness
-of `M^edge`; the tail form of the next file discharges it), `Gaf02ChainEJA.fdc04_row_complete_FD4`
-is the conjunction of
-
-1. `fdc04_row_FD4` (G3: zero pieces, slim pieces, four-piece cover, edge pieces, FDC02 row,
-   whole horizontal disks in `∂M₂`);
-2. `edp05_row_EFE` (S-EDP-FDC4 G11: whole EDP05 row, in particular `edge_disk_in_face_EFE`: the
-   whole horizontal disk over an endpoint of `C₂` lies in ONE zero face or slim fibre of `∂M₂`);
-3. `fc38_row_final_FCW` (S-FC-WRAP4 G13: FC38's final row on the same `K₃, D₃`: circle bundle,
-   saturation `M₃ = (π₁E)⁻¹(C₁) ∩ X₁`, `C₁ ⊆ B₁`, compactness, rim = whole circle fibre, the whole
-   EDP06 row with corner data).
-
-NOT in this row (single-listed gaps, see the clause table of the delivery block): the set-level
-quadrant model of `C₁` / finite list of components of `M₃`, the mapping torus structure of the slim
-loops and the product structure `S¹ × D²` of the circular edge components (E4a-c, D74-12), FC41
-corner rounding and FC42's KL graph presentation. The numeric premises are the register's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -62,7 +38,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **FDC04, the complete row on the actual chain** (see the module docstring). -/
 theorem fdc04_row_complete_FD4 {cadj : ℝ}
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)

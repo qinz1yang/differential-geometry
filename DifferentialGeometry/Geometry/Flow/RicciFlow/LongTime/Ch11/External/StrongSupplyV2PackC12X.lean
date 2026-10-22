@@ -5,50 +5,30 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 
 set_option autoImplicit false
 
-/-!
-# O-C12X-S16C (G1)：survivor-domain 侧打包（Full strong neck ⇒ hStrong v2 的 neck 分支体）
-
-设计 `docs/geometrization/chapter8/out/CH12X-S16-design.md` §2 "晚期 slice 打包"：从最后 stage
-上 `y` 处的 `HistoryStrongNeckFull_C12X`（O-C12X-S16B G2a）出发，取
-* `U := backwardSurvivorDomain first last`；
-* `a := t − R⁻¹`（Full 的时间子句给 `time first ≤ a`，故 `first ≤ activeStage a`）；
-* `E`：`regularOpenBackwardTrace_iff_le_survivorDomain_C11P2` + `backwardSurvivorDomain_mono_first`
-  （`regularOpenBackwardTrace_survivorDomain_C12X`）；
-* `S := gflow` 换到闭窗口 `[t − R⁻¹, t]`（`isSolutionOn_timeRestrict`、`StrongNeck.ofMetricEq`）；
-* 窗口子句：event stage 上 slab 子句 + `backwardSurvivorSlabMetric_before`，最后 stage 上 current
-  子句 + `localPullMetric_subtype_val`；trace map 与 survivor map 由
-  `backwardSurvivorMap_comp_inclusion_first` 对齐（`atStage_eq_backwardSurvivorMap_C12X`）。
-
-主结论 `strongNeckV2Branch_of_full_C12X` 的结论 = `StrongCanonicalSupplyV2_C11E` neck 分支的体
-（`H := s.history`，`t := s.time`）。
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {H : ObservedHistory.{u}} {first first' : Fin (H.eventCount + 1)}
   {hle : first ≤ Fin.last H.eventCount}
 
-/-- 起点后移的 survivor domain 带 regular open backward trace。 -/
 theorem regularOpenBackwardTrace_survivorDomain_C12X (hff : first ≤ first') :
     Nonempty (RegularOpenBackwardTrace_C11E H first'
       (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle)) :=
   regularOpenBackwardTrace_iff_le_survivorDomain_C11P2.2
     (H.backwardSurvivorDomain_mono_first hff)
 
-/-- trace map = 原起点的 survivor map。 -/
 theorem atStage_eq_backwardSurvivorMap_C12X (hff : first ≤ first')
     (E : RegularOpenBackwardTrace_C11E H first'
       (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle))
@@ -66,7 +46,6 @@ variable {s' : ℝ}
   {gflow : ℝ → SmoothRiemannianMetric ThreeModel
     (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle)}
 
-/-- survivor flow 在 stage `m` 的时段内 = stage 度量沿 survivor map 的拉回。 -/
 private theorem s16c_pullback_at
     (hG : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon,
       G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
@@ -95,8 +74,6 @@ private theorem s16c_pullback_at
     intro z p q
     rw [localPullMetric_inner, localPullMetric_inner, hmap]
 
-/-- **窗口子句**（v2 的 `∀ v, a ≤ v → S.base.metric v = (E.atStage …)^* stageMetric`）：
-slab / current 子句 + 最后 stage 与 stage 度量一致 ⇒ 对 `first' ≤ activeStage v` 的每个时刻成立。 -/
 theorem survivorFlow_window_C12X
     (hG : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon,
       G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
@@ -132,9 +109,6 @@ theorem survivorFlow_window_C12X
 
 end flow
 
-/-- **G1 主结论**：最后 stage 上 `y` 处的 Full strong neck（`HistoryStrongNeckFull_C12X`，入射 slab
-`G` 在 `[time last, t]` 上与 stage 度量一致，`t = horizon`）⇒ hStrong v2 neck 分支的体
-（`U` = survivor domain，`a = t − R⁻¹`，trace `E`，闭窗口解 `S`，窗口子句，终端子句，`StrongNeck`）。 -/
 theorem strongNeckV2Branch_of_full_C12X (H : ObservedHistory.{u}) {s' : ℝ}
     {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s'}
     {ε t : ℝ} {y : (H.stage (Fin.last H.eventCount)).Carrier}
@@ -194,4 +168,4 @@ theorem strongNeckV2Branch_of_full_C12X (H : ObservedHistory.{u}) {s' : ℝ}
     rw [hscal] at hr
     exact hr
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

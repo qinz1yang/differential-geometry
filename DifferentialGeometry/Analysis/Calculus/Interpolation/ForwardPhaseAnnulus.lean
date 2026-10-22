@@ -20,7 +20,6 @@ open scoped Topology ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis.ForwardPhaseAnnulus
 
-/-- The forward angular interpolation becomes the identity strictly before `b`. -/
 def cutoff (r b τ : ℝ) : ℝ :=
   1 - Real.smoothTransition ((τ - r) / ((r + b) / 2 - r))
 
@@ -53,7 +52,6 @@ theorem cutoff_eq_zero {r b τ : ℝ} (hrb : r < b) (hτ : (r + b) / 2 ≤ τ) :
     ((le_div_iff₀ hd).mpr (by linarith))]
   ring
 
-/-- A real lift; no inverse phase and no positive derivative are built into it. -/
 def phaseLift (r b : ℝ) (φ : ℝ → ℝ) (τ t : ℝ) : ℝ :=
   (1 - cutoff r b τ) * t + cutoff r b τ * φ t
 
@@ -72,7 +70,6 @@ private theorem displacement_periodic {φ : ℝ → ℝ}
   rw [hp]
   ring
 
-/-- The literal displacement of the supplied real lift, not a newly chosen lift. -/
 def displacement {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : C(loopCircle, ℝ) :=
   periodicLoop (fun t : ℝ => φ t - t) (displacement_periodic hp)
@@ -112,7 +109,6 @@ private theorem radialLoopExtension_pos_smul (γ : C(loopCircle, ℝ))
       unfold radialLoopExtension₁
       rw [← smul_neg, Complex.real_smul, Complex.arg_real_mul (-z) hτ]
 
-/-- The actual planar map. Its angular displacement may be degenerate at `r`. -/
 def map (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) (z : ℂ) : ℂ :=
   z * Complex.exp (((2 * Real.pi * cutoff r b ‖z‖ *
@@ -132,7 +128,6 @@ theorem map_eq_self {r b : ℝ} (hrb : r < b) {φ : ℝ → ℝ}
     {z : ℂ} (hz : (r + b) / 2 ≤ ‖z‖) : map r b hφ hp z = z := by
   simp [map, cutoff_eq_zero hrb hz]
 
-/-- The literal lift identity, with the originally supplied phase. -/
 theorem map_pos_smul_toCircle (r b : ℝ) {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1)
     {τ : ℝ} (hτ : 0 < τ) (t : ℝ) :
@@ -178,8 +173,6 @@ theorem contDiffOn_map (r b : ℝ) {φ : ℝ → ℝ}
     ContDiffOn ℝ ∞ (map r b hφ hp) {z : ℂ | z ≠ 0} :=
   fun _ hz => (contDiffAt_map r b hφ hp hz).contDiffWithinAt
 
-/-- A compact annulus receives a finite forward bound even if the inverse
-angular derivative is unbounded toward its inner boundary. -/
 theorem exists_lipschitzOnWith_map {r b : ℝ} (hr : 0 < r)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) :
@@ -271,8 +264,6 @@ private theorem map_circle (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
   rw [phaseCircle_coe]
   exact map_pos_smul_toCircle r b hφ hp hτ t
 
-/-- Radial interpolation of an increasing circle homeomorphism is bijective,
-including when the boundary phase has zero derivative. -/
 theorem bijective_map (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
     (hφ : ContDiff ℝ ∞ (fun t : ℝ => φ t)) (hm : StrictMono φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : Bijective (map r b hφ hp) := by
@@ -311,7 +302,6 @@ theorem bijective_map (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
       ((phaseCircle r b ‖w‖ φ hm hp).symm (angle w)) : ℂ), ?_⟩
     rw [map_circle r b φ hφ hm hp hr, Homeomorph.apply_symm_apply, norm_smul_angle]
 
-/-- Every radial set is preserved pointwise in radius and bijectively in angle. -/
 theorem bijOn_map_radial (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
     (hφ : ContDiff ℝ ∞ (fun t : ℝ => φ t)) (hm : StrictMono φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) (S : Set ℝ) :
@@ -501,8 +491,6 @@ private theorem bijective_fderiv_map_polar (r b : ℝ) {φ : ℝ → ℝ}
       (bijective_fderiv_coordinates r b hφ p hangular.ne')
   exact (Function.Bijective.of_comp_iff _ (bijective_fderiv_polar p hp0)).mp hcomp
 
-/-- On the open side of the inner circle the identity term supplies all missing
-angular rank; no lower bound on the original phase derivative is assumed. -/
 theorem bijective_fderiv_map_of_radius_gt {r b : ℝ} (hr : 0 < r) (hrb : r < b)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hm : Monotone φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) {z : ℂ} (hz : r < ‖z‖) :
@@ -516,8 +504,6 @@ theorem bijective_fderiv_map_of_radius_gt {r b : ℝ} (hr : 0 < r) (hrb : r < b)
   change 0 < 1 - cutoff r b ‖z‖ + cutoff r b ‖z‖ * deriv φ t
   linarith
 
-/-- The actual inner seam is nonsingular at every point with positive phase
-speed, even when the phase speed vanishes elsewhere on the same circle. -/
 theorem bijective_fderiv_map_at_inner {r b : ℝ} (hr : 0 < r) (hrb : r < b)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) {t : ℝ} (ht : 0 < deriv φ t) :

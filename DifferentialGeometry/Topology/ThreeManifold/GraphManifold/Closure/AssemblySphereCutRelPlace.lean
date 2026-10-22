@@ -3,42 +3,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
 import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
 
-/-!
-# Chapter-14 assembly, relative COMPARE G2: placing a ball chart into a fibre tube
-
-Lane ASM-L2e, group G2. In a connected manifold `M` (boundary allowed) with a tube chart `φ`
-(radius-three solid torus in its source, target in the interior), a ball chart `c` of the interior
-is carried, by a diffeomorphism `Ψ` of `M` fixed off a compact subset of the interior, onto the
-fill `solidTubeFill φ` of a given ball chart `v` of the interior of the solid torus moved by a
-diffeomorphism `Θ` of the solid torus which, near the boundary torus, is the identity or the
-conjugation (`exists_solidPlacement`).
-
-Proof. Both balls are relocated into the conjugation-symmetric box (`solidBox`, `tubeBox φ`) by the
-interior-supported relocation of ASM-L2b (`exists_interiorIsotopy_image_subset_of_ballChart`), in
-`M` and in the solid torus. In the box coordinates they are two embeddings `p₀, p₁` of the closed
-radius-two ball into the convex box; composing `p₀` with the box reflection when the determinants
-of the differentials at `0` have opposite signs (the conjugation `ε = true`), the Euclidean ball
-isotopy `exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset` carries one onto the
-other with compact support in the box; its transport to the solid torus by the box chart
-(`exists_diffeomorph_extension_of_partial_chart_family`) completes `Θ`. No orientation of `M` is
-used: the orientation choice is the sign of a determinant in one chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The scaling `x ↦ 2 x` of `E³`. -/
 def scaleTwoE3 : E3 ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ E3 where
   toFun x := (2 : ℝ) • x
   invFun x := (1 / 2 : ℝ) • x
@@ -52,7 +30,6 @@ section Scale
 variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A ball chart precomposed with the scaling by two. -/
 def scaleTwoChart (c : PartialDiffeomorph 𝓘(ℝ, E3) I E3 M ∞) :
     PartialDiffeomorph 𝓘(ℝ, E3) I E3 M ∞ :=
   scaleTwoE3.toPartialDiffeomorph.trans c
@@ -97,8 +74,6 @@ theorem differentiableAt_of_mem_source_pd
   ((contMDiffOn_iff_contDiffOn.mp p.contMDiffOn_toFun).contDiffAt
     (p.open_source.mem_nhds hx)).differentiableAt (by simp)
 
-/-- The differential of a partial diffeomorphism of `E³` at a source point has nonzero
-determinant. -/
 theorem det_fderiv_ne_zero_of_mem_source
     (p : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞) {x : E3} (hx : x ∈ p.source) :
     (fderiv ℝ p x).det ≠ 0 := by
@@ -119,8 +94,6 @@ theorem det_fderiv_ne_zero_of_mem_source
   rw [h0, mul_zero] at hdet
   exact zero_ne_one hdet
 
-/-- **Sign choice.** Composing with the box reflection when needed, the two embeddings have
-differentials at `0` with determinants of the same sign. -/
 theorem exists_boxSign (p₀ p₁ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞)
     (h₀ : (0 : E3) ∈ p₀.source) (h₁ : (0 : E3) ∈ p₁.source) :
     ∃ ε : Bool, 0 < (fderiv ℝ (fun x => if ε then boxReflection (p₀ x) else p₀ x) 0).det *
@@ -149,7 +122,6 @@ theorem exists_boxSign (p₀ p₁ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E
     have hneg : (fderiv ℝ p₀ 0).det * (fderiv ℝ p₁ 0).det < 0 := lt_of_le_of_ne hpos hne
     linarith
 
-/-- A uniform radius bound for a compact subset of the interior of the solid torus. -/
 theorem exists_radius_lt_of_isCompact {K : Set solidSet.{u}} (hK : IsCompact K)
     (hKI : K ⊆ (𝓡∂ 3).interior solidSet.{u}) :
     ∃ R < (3 : ℝ), ∀ x ∈ K, ‖x.val.1.down‖ ≤ R := by
@@ -163,13 +135,11 @@ theorem exists_radius_lt_of_isCompact {K : Set solidSet.{u}} (hK : IsCompact K)
     rw [solidSet_isInteriorPoint_iff] at hx₀I
     exact ⟨‖x₀.val.1.down‖, hx₀I, fun x hx => hmax hx⟩
 
-/-- The box reflection as a diffeomorphism. -/
 def boxReflectionDiffeo : E3 ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ E3 where
   toEquiv := boxReflection.toEquiv
   contMDiff_toFun := boxReflection.contDiff.contMDiff
   contMDiff_invFun := boxReflection.symm.contDiff.contMDiff
 
-/-- **G2 (ASM-L2e): placement of a ball chart into a fibre tube.** -/
 theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [ConnectedSpace M]
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞)
@@ -185,7 +155,6 @@ theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithC
       (∀ x : solidSet.{u}, r ≤ ‖x.val.1.down‖ → (Θ x).val =
         if ε then (ULift.up ((starRingEnd ℂ) x.val.1.down), x.val.2) else x.val) ∧
       ∀ x ∈ closedBall (0 : E3) 2, Ψ (c x) = solidTubeFill φ (Θ (v x)) := by
-  -- the box is nonempty in both manifolds
   obtain ⟨x₀, hx₀⟩ := boxSet_nonempty
   have hx₀S : x₀ ∈ solidBox.{u}.source := by rw [solidBox_source]; exact hx₀
   have hx₀M : x₀ ∈ (tubeBox φ).source := by rw [tubeBox_source φ h3]; exact hx₀
@@ -194,7 +163,6 @@ theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithC
   have hbM : ((tubeBox φ).target ∩ I.interior M).Nonempty :=
     ⟨tubeBox φ x₀, (tubeBox φ).map_source hx₀M,
       hφI (tubeBox_target_subset φ ((tubeBox φ).map_source hx₀M))⟩
-  -- relocation of the solid ball and of the ball of `M` into the box
   obtain ⟨ΨS, -, -, ⟨KS, hKS, hKSI, hKSfix⟩, hΛ⟩ :=
     exists_interiorIsotopy_image_subset_of_ballChart (scaleTwoChart v) (scaleTwoChart_source hv)
       (fun y hy => hvI (scaleTwoChart_target hy)) solidBox.open_target hbS
@@ -203,7 +171,6 @@ theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithC
     exists_interiorIsotopy_image_subset_of_ballChart (scaleTwoChart c) (scaleTwoChart_source hc)
       (fun y hy => hcI (scaleTwoChart_target hy)) (tubeBox φ).open_target hbM
   rw [scaleTwoChart_image] at hΨ
-  -- the two embeddings in the box coordinates
   let p₀ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ :=
     (v.trans (ΨS 1).toPartialDiffeomorph).trans solidBox.symm
   let p₁ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ :=
@@ -224,7 +191,6 @@ theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithC
     exact (tubeBox φ).map_target hT
   have h0 : (0 : E3) ∈ closedBall (0 : E3) 2 := mem_closedBall_self (by norm_num)
   obtain ⟨ε, hε⟩ := exists_boxSign p₀ p₁ (hp₀ 0 h0).1 (hp₁ 0 h0).1
-  -- the reflected first embedding
   let q₀ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ :=
     if ε then p₀.trans boxReflectionDiffeo.toPartialDiffeomorph else p₀
   have hq₀ : ⇑q₀ = fun x => if ε then boxReflection (p₀ x) else p₀ x := by
@@ -251,7 +217,6 @@ theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithC
       q₀ p₁ hq₀s (fun x hx => (hp₁ x hx).1) isOpen_boxSet
       (by rintro _ ⟨x, hx, rfl⟩; exact hq₀V x hx) (by rintro _ ⟨x, hx, rfl⟩; exact (hp₁ x hx).2.2)
       hseg hori
-  -- transport of the Euclidean isotopy into the solid torus
   have hKJt : KJ ⊆ (solidBox.{u}).symm.toOpenPartialHomeomorph.target := by
     intro z hz
     change z ∈ solidBox.{u}.source
@@ -268,7 +233,6 @@ theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithC
     split_ifs with hmem
     · exact congrArg (fun w => solidBox.{u} (J 1 w)) (solidBox.left_inv hzS)
     · exact (hmem (solidBox.map_source hzS)).elim
-  -- the radius bound
   obtain ⟨R0, hR0, hR0K⟩ := exists_radius_lt_of_isCompact hKS hKSI
   let r : ℝ := (max R0 (1 / 4) + 3) / 2
   have hr3 : r < 3 := by
@@ -305,4 +269,4 @@ theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithC
     have hq : (if ε then boxReflection (p₀ x) else p₀ x) = q₀ x := by rw [hq₀]
     rw [hq, hĴbox _ (hq₀V x hx), hJ1 x hx, solidTubeFill_solidBox φ hp₁V, hp₁b]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

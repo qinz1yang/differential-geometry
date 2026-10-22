@@ -1,38 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupportPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.InterleavedJointAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointBranchJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointBranchJetsPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
-
-/-!
-# S-CH11-FIX7 port of `Surgery.LGeometry.Action.SmoothCollarSupportJets` (`PortC11P`)
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim 它在本树里 6 error；以下全是 elaboration 层面的修补，陈述 / 定义 / 证明思路逐字不改：
-* `attribute [-instance] … in` 与 docstring 的顺序对调（docstring 不能放在它前面）。
-* 主定理陈述里所有 `x ^ 2` 写成 `x ^ (2 : ℕ)`（同一个项）：`.metric (T - r ^ 2)` 这类
-  实参里默认 `2 : ℕ` 的 postponed 实例问题会让整条声明报 `unknown free variable`。
-* `𝓝` 写成 `nhds`（namespace 内 `open scoped Topology` 被解析成
-  `_root_.DifferentialGeometry.Topology`）。
-* `endpoint_branch_jets_of_reindex`：`hlast` 的 `simpa only [hlast]` 改为先 `subst`
-  整个族 `f = fun i => g0 (rho i)`，再 `exact`。
-* `hfamily`：`Equiv.piCongrLeft'_symm_apply_apply` 显式给参数；
-  `interleaved_actual_flow_joint_families` 显式 `(P := P)`；`hAction` 末尾
-  `simp only [tail, add_assoc]` 改 `simp only [add_assoc]; rfl`。
-* `hS0 / hgeoTag / hK0 / hexp' / hON'` 与最后的 `hjets`：`simpa only [...] using` 改为
-  `rw [...] at h; exact h`（或 `key` 引理 + `exact`）：simp 后两个类型只差 let /
-  `Sum.rec` 展开。
-* `hvel`：`rw [mfderiv_eq]` 之后补 `rfl`（同 FIX4 的
-  `smooth_collar_original_velocity_of_terminal_germ`）。
-* 36 个陈述里未被引用的具名 hypothesis 改成 `_h…`（α-重命名，同一命题；unusedVariables）。
-No statement, definition or proof idea is altered.  The module
-`Surgery.LGeometry.Action.SmoothCollarSupportJets` is a shim re-exporting this file.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Bundle Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -40,15 +15,13 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP uTag
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Equality elimination at the terminal tag transports the carrier, every
-manifold instance, the actual flow and the same functions simultaneously. -/
 private theorem endpoint_branch_jets_of_reindex
     {n : ℕ} {Tag : Type uTag} {M0 : Tag → Type u}
     [∀ k, TopologicalSpace (M0 k)] [∀ k, ChartedSpace ThreeSpace (M0 k)]
@@ -154,8 +127,6 @@ private theorem endpoint_branch_jets_of_reindex
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- One physical same-history cost support and all endpoint jets of its
-unchanged function, received from one actual finite compatible joint family. -/
 theorem exists_smooth_collar_cost_support_with_jets
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -533,10 +504,6 @@ theorem exists_smooth_collar_cost_support_with_jets
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The actual terminal-stage supplier returns `hvelocityT` using only the
-original terminal differentiability `hFirst v`. The joint central germ then
-identifies the velocity in the support jets with that original velocity.
-No derivative equality is inferred from equality on a one-sided interval. -/
 theorem smooth_collar_original_velocity_of_terminal_germ
     {P : Type uP} [Zero P]
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -554,4 +521,4 @@ theorem smooth_collar_original_velocity_of_terminal_germ
     rfl
   exact heq.trans hvelocityT
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

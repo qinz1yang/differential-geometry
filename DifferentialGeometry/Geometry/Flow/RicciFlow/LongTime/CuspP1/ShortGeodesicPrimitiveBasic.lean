@@ -8,12 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function
 open scoped ContinuousMap
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Abstract
 
-/-- A periodic cover `F` with the same fibres as a quotient map `Q` onto a compact space descends
-to a homeomorphism. -/
 theorem exists_homeo_of_same_fibres_CPA2 {P X Y : Type*} [TopologicalSpace P] [TopologicalSpace X]
     [TopologicalSpace Y] [CompactSpace X] [T2Space Y] (Q : P → X) (F : P → Y)
     (hQ : _root_.Topology.IsQuotientMap Q) (hF : Continuous F) (hFs : Surjective F)
@@ -48,7 +46,6 @@ section Loops
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Naturality of the degree-one class of a free loop. -/
 theorem loopDegreeClass_comp_CPA2 (f : C(X, Y)) (γ : freeLoop X) :
     loopDegreeClass (f.comp γ) 1 =
       FundamentalGroup.mapOfEq f (rfl : f (γ 0) = (f.comp γ) 0) (loopDegreeClass γ 1) := by
@@ -59,4 +56,4 @@ theorem loopDegreeClass_comp_CPA2 (f : C(X, Y)) (γ : freeLoop X) :
 
 end Loops
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

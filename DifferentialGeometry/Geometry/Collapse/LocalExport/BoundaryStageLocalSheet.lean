@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSetLocalInverse
 
-/-!
-# O-WF G1b: the local one-sheet property of the native stage images on the boundary chain
-
-On `C : BoundaryGaf02ChainE DP …` with an ACTIVE stage slot `O` (a CFS15 output) and a point `q` of
-a stage plateau (`ψ_st(g_st) = 1` on a neighbourhood of `q`) at which a chart coordinate
-`κ ∘ f_st⁰` is a submersion:
-
-* `native_eq_ambient_OWF`: on the plateau `f_st⁰(p) = a_st(π_st g_st p)` (the ambient nearest map
-  of `O` at the projected input; closed twin inside `native_scope_V2_BAUGD`);
-* **`native_localInverse_OWF`** (generic stage, chart coordinate `κ : H^∂ →L F` with
-  `κ ∘ π_st = κ` and `dim F = k_st`): `κ` has a smooth local inverse `ζ` on the native zero set
-  `Z_st` near `f_st⁰(q)` (`Cfs15StageOutput.exists_localInverse_OWF` at the cloud point of the
-  input, the plane dimension `finrank_stagePlane_BBP`, and
-  `D(κ ∘ f_st⁰)(dι u) = κ Da(π g)(π Dg dι u)` from `native_mvfderiv_BBP`);
-* **`circle_localInverse_OWF`**: the circle instance (`κ_j = circleKappa_BBP j`, the threshold-6
-  plateau of chart `j`, the native submersion `stage_submersion_circle_BBP`; register premises
-  `β₂ ≤ 10⁻⁷`, `γ ≤ 1/2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,9 +8,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,8 +40,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **On the plateau the native value is the ambient nearest map**:
-`f_st⁰(p) = a_st(π_st g_st p)` for an active slot `O` and `ψ_st(g_st p) = 1`. -/
 theorem native_eq_ambient_OWF (st : Fin 3)
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       ((actualSlotsV2_BAUGD S).stageCloud st) ((actualSlotsV2_BAUGD S).stageCloudEnlarged st)
@@ -87,7 +66,6 @@ theorem native_eq_ambient_OWF (st : Fin 3)
     DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) st) _
   exact (e.trans e2).trans (congrArg O.ambient e3)
 
-/-- **Local one-sheet at a plateau point** (generic stage; see the module docstring). -/
 theorem native_localInverse_OWF (st : Fin 3) {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (κc : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] F)
@@ -158,8 +136,6 @@ theorem native_localInverse_OWF (st : Fin 3) {F : Type*} [NormedAddCommGroup F]
     exact O.exists_localInverse_OWF ⟨x, hx⟩ hzx' κc hdim hsurj
   exact key _ e.symm
 
-/-- **Local one-sheet, circle stage**: at a point `q` of the circle chart `j`'s threshold-6 plateau
-with an active first slot `O`, `κ_j` has a smooth local inverse on `Z₀` near `f₀⁰(q)`. -/
 theorem circle_localInverse_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (O : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0)
       ((actualSlotsV2_BAUGD S).stageCloud 0) ((actualSlotsV2_BAUGD S).stageCloudEnlarged 0)

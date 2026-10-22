@@ -1,22 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorBoundaryHomeo
 
-/-!
-# CP1-D8 (G1): the boundary time `τ = cores.start = E.start`
-
-Right-sided constancy of the exterior kernel at the base time (equality), via the smooth window
-at `cores.start` (closed time set `[start, c)`) and the time reparametrisation `φ`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem hresBoundary_CPD8 {L : LateCutFamily F K slices}
@@ -58,4 +51,4 @@ theorem hresBoundary_CPD8 {L : LateCutFamily F K slices}
     ContinuousMap.ext fun z => (he i q z).symm
   rw [this, kernel_comp_homeomorph]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

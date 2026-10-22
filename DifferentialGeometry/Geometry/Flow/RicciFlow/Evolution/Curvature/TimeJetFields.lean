@@ -2,12 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Polynomi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureTerminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
@@ -23,7 +22,6 @@ private local instance mixedFieldC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance mixedFieldC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem mixed_curvature_polynomial_on_Ioc
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -159,4 +157,4 @@ theorem exists_mixed_curvature_fields_on_closed_interval
         hac.le hcb hcarrier (Ioo_subset_Ioo_left hac.le |>.trans hregular)
         P x basis (fun q t ht => hP q S hS t (hregular ⟨hac.trans ht.1, ht.2⟩) x basis) q
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

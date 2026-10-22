@@ -1,16 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingDerivatives2_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingCurvatureWindow_P6WA
 
-/-!
-# L6-B 叶子窗口版：`HistorySurvivorIncomingDerivatives:107`（`_P6WA`）
-
-P6WIN 接口约定：窗口起点 `s - θ / Q`：`hbound` / `hfinal` 加 guard，pinching 取
-`Ici (s - θ / Q)`，调 `HSICl:135` 的窗口版；`hcs` 严格版内部得出。结论逐字。
-consumer：`_P6L` 由窗口版推回。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 open Set Filter
@@ -18,7 +9,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -42,10 +33,6 @@ variable {E XH M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
   [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`ObservedHistory.curvDerivNorm_historical_localPullback_le_of_backwardPointTrace`
-（`HistorySurvivorIncomingDerivatives:107`）。改动：guard `s - θ / Q ≤ t`，pinching 取
-`Ici (s - θ / Q)`。结论逐字。 -/
 theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_P6WA
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
@@ -165,5 +152,4 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_P
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

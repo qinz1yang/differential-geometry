@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LeftShiftCor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FineMarginImproveP6ST4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestBoundaryP6HR
 
-/-!
-# hbd 的 (S) 支：stage 时刻类经左移重跑（O-CH11-HREST2 G1，后缀 `_P6HB`）
-
-目标 = HREST G2 `hrestS_of_branches_P6HR` 的 **`hstage`** 槽逐字（= G3 `hbd` 槽的左析取支）：selection
-前缀 + `∀ k, ∃ i, σ k = time i.succ` ⇒ `False`。证明链（全部本车道证出，剩显式 binder 见下）：
-1. 逐项局部化（`stage_localizedBad_P6HB`，G1a）：post-cover 的 cap 支由 **`hcapW`** 收口；crossing 支由
-   **`hfoot`**（STAB2 footprint 合同）+ STAB2 G1 transfer 逆否 + **`hcen`**（种子中心位移）⇒
-   `LeftLocalizedBadAt_CXST`（fine-margin 坏，曲率比任意接近 1，seed-distance 余量 `L/(4√R)`）。
-2. 序列 + 左移（`rerun_data_of_localized_P6HB`，G1a）：子列 `φ`、CX-STAGE localized 序列、P6BND2
-   `leftShift_rerun_P6S2`（新 `hgood` 阈值 **8**、窗口 `L/2`）、新窗口条件；重跑点在 event `i (φ k)` 内部。
-3. fine-margin 坏 ⇒ `¬ Good η₁ C1₁ C2₁ Ctime₁`（`not_good_of_not_fineMargin_P6HB`）：neck 型由 STAB4 G1′
-   `fineGood_implies_fineMarginGood_P6ST4` 付（margins `1/20`）；cap / whole-component 型留 binder
-   **`hcw`**。
-4. 收口 binder **`hrerunE8`** = `hrestS_of_branches_P6HR` 的 `hev` 槽逐字，仅两处改动：坏点谓词
-   `¬ Good η₁ C1₁ C2₁ Ctime₁`（Good 区仍 `(ε, C1, C2, Ctime)`，精度解耦）与阈值 `8 * R k`。
-显式 binder（**PROVISIONAL**）与 owner：`hcapW`（HCAPW `hcapW_of_standardClose_P6CW`；records 存在性一并
-在此 binder）、`hfoot`（STAB3 `nonempty_footprintData_of_scalarBound_P6ST3` 的 terminal 曲率界 `hL`，
-R-C11-8 Q3）、`hcen`（seed 距离沿 crossing 的左半连续，新，无 owner）、`hcw`（STAB4：cap 深度余量 BLOCKED、
-positive/round 走 OPEN-C）、`hrerunE8`（P6CG Cg 化收口 `false_of_selection_eventSlab_lateHI_closed_Cg_P6S3`
-已有；缺 P6SEL2 G1a / `hgapN` / P6SEL3 evb 的 Cg = 8 化 + P6P 精度解耦）。
-陈述由 build-logs/scratch/O-CH11-HREST2/mk_g1.py 从 HREST G2 binder 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,11 +9,11 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -44,9 +21,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- **fine-margin 坏 ⇒ `¬ Good η₁`**：neck 型 witness 由 STAB4 G1′
-`fineGood_implies_fineMarginGood_P6ST4` 改善成 fine-margin witness（与坏点矛盾）；
-cap / whole-component 型由 binder `hcw` 改善。 -/
 theorem not_good_of_not_fineMargin_P6HB {H : ObservedHistory.{u}}
     {ηfine C1f C2f m η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     (hη₁ : η₁ ≤ ηfine) (hηf : ηfine < 1 / 11) (hC1₁ : max C1₁ 9 ≤ C1f) (hC2₁ : C2₁ ≤ C2f)
@@ -65,9 +39,8 @@ theorem not_good_of_not_fineMargin_P6HB {H : ObservedHistory.{u}}
   · exact hbad h
   · exact hbad (hcw _ _ _ W hW hcap)
 
-/-- **(S) 支（`hstage` 槽）⇐ 左移重跑**：见文件头。 -/
 theorem hbd_stage_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {ηfine C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hC1f : 2 * C1f ≤ C1) (hC2f : 1000 * C2f ≤ C2) (hle : ηfine ≤ neckModelTolerance (ε / 2))
     (hη₁ : η₁ ≤ ηfine) (hηf : ηfine < 1 / 11) (hC1₁ : max C1₁ 9 ≤ C1f) (hC2₁ : C2₁ ≤ C2f)
@@ -117,7 +90,7 @@ theorem hbd_stage_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -152,7 +125,7 @@ theorem hbd_stage_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -229,4 +202,4 @@ theorem hbd_stage_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

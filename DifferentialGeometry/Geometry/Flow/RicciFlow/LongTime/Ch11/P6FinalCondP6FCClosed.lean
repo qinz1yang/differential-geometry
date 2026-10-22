@@ -3,16 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCondP6F
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointFinalContractP6R8B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedHICondP6CD
 
-/-!
-# final slab 条件化 kernel（三）：closed 主形条件化（O-CH11-FINCOND G1c，后缀 `_P6FC`）
-
-* `hgrad_final_sameSlab_Cg_P6FC`：基点 anchor 的 SLT 窗口梯度界只吃 (TR₀) `hdistW`（final slab 版）；
-* **`hdistQ_finalSlab_cond_P6FC`**：`hgapJF` 的 `hdistQ` 子句 ⇒ 条件形孪生 `hdistC ∧ hdistW`（方向引理）；
-* **`hcloseF_plus_kappaOnly_cond_P6FC`**：`hgapJF` 的 final κ-only 核的条件形
-  （`hdistQ` → `hdistC` + `hdistW`）。
-由 build-logs/scratch/O-CH11-FINCOND/g1c.py 从 tracked 文本生成（证明体逐字，改动处见 docstring）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,26 +10,24 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-- 首末 stage 指标相等时的单点 trace（trace 点 `HEq` 端点）。 -/
 private theorem exists_trace_of_stage_eq_fs_P6FCP (H : ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
   exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
 
-/-- final slab 内（`time (Fin.last _) ≤ τ`）时刻的 `activeStage` 是 last stage。 -/
 private theorem activeStage_eq_last_fs_P6FCP (K : RetainedCoreHistory.{u})
     (τ : Icc (0 : ℝ) K.toHistory.horizon) (h1 : K.time (Fin.last K.eventCount) ≤ τ) :
     K.toHistory.activeStage τ = Fin.last K.eventCount :=
@@ -47,7 +35,6 @@ private theorem activeStage_eq_last_fs_P6FCP (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_last] using
       (show (τ : ℝ) ∈ Icc (K.time (Fin.last K.eventCount)) K.horizon from ⟨h1, τ.2.2⟩))
 
-/-- 球成员：final slab incoming 度量 → `stageMetric m`（`m = Fin.last _`，`HEq` 搬运）。 -/
 private theorem mem_ball_final_fs_P6FCP (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -63,7 +50,6 @@ private theorem mem_ball_final_fs_P6FCP (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   exact h
 
-/-- 标量 `stageMetric m` ↔ final slab incoming（`m = Fin.last _`）。 -/
 private theorem scalar_final_fs_P6FCP (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -77,7 +63,6 @@ private theorem scalar_final_fs_P6FCP (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   rfl
 
-/-- witness `stageMetric m` → final slab incoming（`m = Fin.last _`）。 -/
 private theorem witness_final_fs_P6FCP (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -97,10 +82,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **SLT 窗口 `hgrad` ⇐ selection + 同 slab 基点窗口距离 `hdistW`（final slab，`_P6FC`，阈值 `Cg·R`）**：
-HCLOSEF `hgrad_final_Cg_P6HF` 的副本；`hdist` 换 (TR₀) `hdistW`（P6CD 形：`hdist` 体加前件
-`activeStage v = activeStage σ`；窗口 `v ∈ (time last, t)` 与 `σ` 同在 final slab，单点 trace），L9 直接用
-`hgood`（同 P6CD `hgrad_of_selection_sameSlab_Cg_P6CD` 的改法）。证明其余逐字。 -/
 theorem hgrad_final_sameSlab_Cg_P6FC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -211,12 +192,6 @@ theorem hgrad_final_sameSlab_Cg_P6FC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-/-- **`hdistQ_finalSlab_cond_P6FC`（`hgapJF` 的 `hdistQ` 子句 ⇒ 条件形孪生）**：`hgapJF`（RERUN8B 冻结
-合同，`build-logs/scratch/O-CH11-RERUN8B/hgapJF.txt` L122–136）的 `hdistQ` 合取项（全局，余量 `L/4`）推出
-条件形孪生 `hdistC ∧ hdistW`（P6CD 形；`hdistC` 忽略 traced 条件，`hdistW` 丢同 slab 前件、`L/4 ≤ L`）。
-即新合同 `hgapJF_cond` 的该合取项弱于旧合同；final slab 上 `hdistW` 的真 producer 见 G2
-（HDISTW2 `hdistW_of_firstExit_final_P6DW2` + `hscalW_final_P6M6`），`hdistC` 的 final producer 为 OPEN
-（HDISTC `hdistC_of_traced_anySeed_C11G3` 的 final 孪生）。`Kh` 泛型。 -/
 theorem hdistQ_finalSlab_cond_P6FC (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -279,13 +254,6 @@ theorem hdistQ_finalSlab_cond_P6FC (Kh : ℕ → ObservedHistory.{u})
   refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
   exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-/-- **final closed 主形，κ-only，条件形（`_P6FC`）**：RERUN8B `hcloseF_plus_kappaOnly_P6R8B`（`hgapJF` 的
-核）把全局 `hdistQ`（余量 `L/4`）换成 P6CD 条件形 **`hdistC`**（余量 `L/4`，traced region 沿子列）+ (TR₀)
-**`hdistW`**（同 slab 基点窗口，余量 `L`；= HDISTW2 `hdistW_of_firstExit_final_P6DW2` 结论逐字）；其余 binder 逐字。
-三个出口换接（同 P6CD 设计 §(i)）：(1a) 基点 anchor `hgrad` ⇐ `hgrad_final_sameSlab_Cg_P6FC`（`hdistW`）；
-(1b) `hwitC / hderivKC` ⇐ `hwitC_hderivC_of_hdistC_Cg_P6CD`（`hdistC`，`L/4 ≤ L`）；(2) `hbcadC` ⇐
-`hbcadC_lateHI_of_slice_data_final_P6FC`（`hdistC` + 全局 `hUVG / hUVGF`）；收口
-`false_of_selection_finalSlab_lateHI_prefix_cond_P6FC`（条件 driver）。(TR) 循环消失。 -/
 theorem hcloseF_plus_kappaOnly_cond_P6FC :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -546,7 +514,6 @@ theorem hcloseF_plus_kappaOnly_cond_P6FC :
   have hC2' : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
-  -- U 侧：event 块（逐字 P6CG）+ final slab 块（G3a，`hκRF` / `hclosGF`）
   have hUVG := ObservedHistory.hUVG_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2'
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosG
@@ -559,7 +526,6 @@ theorem hcloseF_plus_kappaOnly_cond_P6FC :
     hRpos hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistC hUVG hUVGF
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
-  -- K 层 → prefix 形（prefix 取 `Fin.last`）
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
@@ -640,7 +606,6 @@ theorem hcloseF_plus_kappaOnly_cond_P6FC :
       (pF n).delta (((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ) ≤
         1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi
-  -- selection / `Pre841` 侧（final slab 版）
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
   have hC20 : 0 ≤ C2' := hC2'
@@ -688,22 +653,6 @@ theorem hcloseF_plus_kappaOnly_cond_P6FC :
     hpinchK (Cs := Cg) (Cq := Cg) (qs := fun n => Cg * R n)
     (qd := fun n => Cg * R n) (fun _ => le_rfl) (fun _ => le_rfl) hwitC hderivKC hbcadC hsel
 
-/-- consumer（方向核）：旧前提 `hdistQ` ⇒（`hdistQ_finalSlab_cond_P6FC`）条件形 ⇒ 新核推出 RERUN8B 的
-`hcloseF_plus_kappaOnly_P6R8B`（新形严格更强）。 -/
-example : type_of% @hcloseF_plus_kappaOnly_P6R8B.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := hcloseF_plus_kappaOnly_cond_P6FC.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K t htl htK G hG Q T₀ p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos
-    κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin hdistQ
-  obtain ⟨hdC, hdW⟩ := hdistQ_finalSlab_cond_P6FC Kh Tn aSeed σ haT hsT has pT seedTrace y R L hL
-    hdistQ
-  exact hB' hC1 hC2 hCt hphi htl htK hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
-    hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos hκd hvolK haP hpinL hT₀
-    Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin hdC hdW
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

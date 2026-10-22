@@ -405,7 +405,6 @@ theorem exists_lp_weak_gradient_equation_of_heat_timeH1
   · intro k φ hφ hφc hφs
     simpa only [Fintype.sum_prod_type] using hQweak k φ hφ hφc hφs
 
-
 theorem exists_lp_weak_gradient_equation_fixed_density_of_heat_timeH1
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)

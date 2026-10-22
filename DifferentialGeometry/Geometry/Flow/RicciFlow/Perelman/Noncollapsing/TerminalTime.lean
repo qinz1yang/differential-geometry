@@ -10,7 +10,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -172,4 +172,4 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_forall_time_lt
   · exact B.isKappaNoncollapsed_of_forall_time_lt hS hreg
       (fun t' B' ht' => hlt t' B' (ht ▸ ht')) hr hB
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

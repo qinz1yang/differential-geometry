@@ -1,37 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCellChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: the ball chart of a ball in the interior
-
-Lane ASM-L1e. A ball of a ball–handle cycle is a `PieceEmbedding` `B` with a model diffeomorphism
-`e : B.Piece ≃ₘ ClosedCell 3`; with the hypothesis `hint` (its image lies in the interior of `W`)
-the closed cell `B.map ∘ e⁻¹` extends to a partial diffeomorphism `B̂` from an open subset of `ℝ³`
-containing the closed unit ball into `W` (`PieceEmbedding.exists_ballChart`). This is the chart in
-which the ball side of the necks is built (Euclidean convex combinations and Seeley extensions).
-
-* `exists_ballChart_of_closedCell_interior_bijective`: an injective smooth closed `3`-cell of
-  bijective differential with values interior points of a `3`-manifold `M` (with or without
-  boundary) extends to a ball chart into `M`. The boundaryless case is lane ASM-SPH's
-  `exists_ballChart_of_closedCell_bijective` (`Closure/AssemblySphereRecCellChart.lean`), applied in
-  the intrinsic interior with its interior atlas; the chart is transported back as in
-  `exists_ballChart_of_closedCell_interior` (`Closure/AssemblySphereCutBallChart.lean`).
-* `PieceEmbedding.exists_ballChart`: the ball chart of a ball in the interior.
-* `ballChart_mem_range_iff`: a point of the chart lies in the ball iff its coordinate lies in
-  the closed unit ball (injectivity of the chart).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1eB : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -44,7 +24,6 @@ section Interior
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Ball chart of an interior full-rank closed cell.** -/
 theorem exists_ballChart_of_closedCell_interior_bijective (c : ClosedCell 3 → M)
     (hc : ContMDiff (𝓡∂ 3) I ∞ c) (hinj : Injective c)
     (hcb : ∀ x, Bijective (mfderiv (𝓡∂ 3) I c x)) (hcI : ∀ x, I.IsInteriorPoint (c x)) :
@@ -86,7 +65,6 @@ theorem exists_ballChart_of_closedCell_interior_bijective (c : ClosedCell 3 → 
 
 end Interior
 
-/-- **The ball chart of a ball in the interior of `W`.** -/
 theorem PieceEmbedding.exists_ballChart {W : CompactCarrier.{u}} (B : PieceEmbedding W)
     (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (hint : range B.map ⊆ (W.interior : Set W.Carrier)) :
@@ -102,7 +80,6 @@ theorem PieceEmbedding.exists_ballChart {W : CompactCarrier.{u}} (B : PieceEmbed
   exact exists_ballChart_of_closedCell_interior_bijective (B.map ∘ e.symm) hc
     (B.injective.comp e.symm.injective) hcb (fun x => hint ⟨_, rfl⟩)
 
-/-- A point of the ball chart lies in the ball iff its coordinate lies in the closed unit ball. -/
 theorem ballChart_mem_range_iff {W : CompactCarrier.{u}} (B : PieceEmbedding W)
     (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (φ : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
@@ -120,4 +97,4 @@ theorem ballChart_mem_range_iff {W : CompactCarrier.{u}} (B : PieceEmbedding W)
   · intro h
     exact ⟨e.symm ⟨y, h⟩, (hφ ⟨y, h⟩).symm⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

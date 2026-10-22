@@ -109,7 +109,6 @@ theorem fderiv_eq_sum_of_weak_equation
     exact sub_eq_zero.mp (hx hxS)
   exact MeasureTheory.Measure.eqOn_open_of_ae_eq hae' hS hA hB
 
-
 theorem fderiv_eq_sum_of_weak_equation_on_superset
     {ι : Type*} (s : Finset ι) {S T : Set E} (hS : IsOpen S) (hST : S ⊆ T)
     {f : E → ℝ} {F : ι → E → ℝ} (v : E) (w : ι → E)

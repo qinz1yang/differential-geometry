@@ -107,9 +107,7 @@ theorem isom_bounds_on_of_eventually_bounded
         ((Finset.le_max' S (Mₖ k) hm).trans (le_max_right _ _))
     · exact (hMtail k (Nat.le_of_succ_le hk) x hx).trans (le_max_left _ _)
 
-
 end DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
-
 
 end
 
@@ -232,7 +230,6 @@ theorem exists_transition_limit_subsequence_of_eventually_bounded
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
-
 end
 
 section
@@ -317,7 +314,6 @@ theorem exists_finite_transition_limit_subsequence_of_eventually_bounded
   · exact fun i k z hz => (d i k).transition_cancel (c i k) (hovlrev i k) hz
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-
 
 end
 

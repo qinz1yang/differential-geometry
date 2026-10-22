@@ -5,7 +5,7 @@ import Mathlib.Data.Finite.Sigma
 import Mathlib.Data.Set.Image
 import Mathlib.Data.Finset.Card
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v w
 
 theorem finite_tagged_indices {I : Type u} {J : I → Type v}
@@ -100,4 +100,4 @@ theorem seamImage_side {T : Type v} {A : Type w}
     (commute : ∀ s x, e (P.mate s) (φ s x) = e s x) (s : S) :
     P.seamImage e φ commute (P.seam s) = Set.range (e s) := rfl
 end PairedSides
-end GC.Topology
+end DifferentialGeometry.Topology

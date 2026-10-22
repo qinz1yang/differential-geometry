@@ -120,7 +120,6 @@ theorem glue_whitneyCollars (D : GradientLikeStrip I f a b crit) {p q : M} (hp :
       corner₁ := hcorner₁
       corner₂ := hcorner₂ }
 
-
 theorem whitneyStrips_separated (D : GradientLikeStrip I f a b crit) {p q : M} (hp : p ∈ crit)
     (hq : q ∈ crit) {ℓ : ℕ} {ε c : ℝ} {x₁ x₂ : M} {U₁ U₂ : Set (Fin (n - 1) → ℝ)}
     {φ₁ φ₂ : (Fin (n - 1) → ℝ) → M} (hφ₁ : D.IsCornerChart c hp hq ε ℓ x₁ U₁ φ₁)
@@ -367,7 +366,6 @@ theorem whitneyStrips_separated (D : GradientLikeStrip I f a b crit) {p q : M} (
         hmidB.1 hmidB.2
       rw [heq] at h1
       exact Set.disjoint_left.1 hOAB h1 h2
-
 
 theorem exists_whitneyCollar (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
@@ -634,7 +632,6 @@ theorem exists_whitneyCollar (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
   obtain ⟨N, ψ₀, hKN, hcol⟩ := D.glue_whitneyCollars hp hq hA hB hAo hBo inter_subset_left
     inter_subset_left hEq hKc hcov hsep
   exact ⟨r, hr, hr4, N, ψ₀, hKN, hcol⟩
-
 
 end GradientLikeStrip
 

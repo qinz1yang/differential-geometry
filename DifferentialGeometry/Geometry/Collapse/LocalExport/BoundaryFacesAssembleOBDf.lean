@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFacesOBDf
 
-/-!
-# The face facts `JunctionFaceFacts74` of the rows over the produced stages (g1-g7)
-
-Lane O-BD1 (by S-BD2f, suffix `_OBDf`), group G11k. Given the cover facts, the numerics of the
-horizontal saturation and the end data of the slim pieces (`hfree`, `hend`: G10g), the rows over
-the produced stages carry the whole structure of face facts:
-
-* `edge_faces_rows_OBDf` (g3), `horizontalDisks_eq_OBDf` (the horizontal disks are
-  `H_e = ∂M₂ ∩ X₂`), `region_boundary_rows_OBDf` (g5, `geom.pieces`);
-* `exists_faces_OBDf`: the structure `JunctionFaceFacts74` (g1 g2 from G11i, g3, g4 g6 from G11h,
-  g5, g7 from G11e).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -60,7 +47,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-/-- **g3 `edge_faces`** for a label with whole disks. -/
 theorem edge_faces_rows_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -77,7 +63,6 @@ theorem edge_faces_rows_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (C.edgeSet_frontier_subset_disks_OBDf P R hrd hrd4 hrdc hprem hθ cov) hdisj Fl
 
 include C in
-/-- **The horizontal disks of the rows are the horizontal face `H_e = ∂M₂ ∩ X₂`.** -/
 theorem horizontalDisks_eq_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -101,7 +86,6 @@ theorem horizontalDisks_eq_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000
       ⟨hxE, hM2 ▸ hxfr⟩)
 
 include C in
-/-- **g5 `region_boundary`** (from `geom.pieces` and `horizontalDisks = H_e`). -/
 theorem region_boundary_rows_OBDf (geom : BoundaryGeometricExports74b C.toChain dec)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -115,8 +99,6 @@ theorem region_boundary_rows_OBDf (geom : BoundaryGeometricExports74b C.toChain 
   exact geom.pieces.2.2.2.2.2.1
 
 include C in
-/-- **The face facts of the rows over the produced stages** (fields g1-g7), given the end data of
-the slim pieces (`hfree`, `hend` of G10g). -/
 theorem exists_faces_OBDf (geom : BoundaryGeometricExports74b C.toChain dec)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

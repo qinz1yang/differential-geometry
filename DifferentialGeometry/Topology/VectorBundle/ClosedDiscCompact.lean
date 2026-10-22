@@ -3,14 +3,6 @@ import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Analysis.Complex.Circle
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-/-!
-# Compact closed discs in a finite-dimensional Riemannian vector bundle
-
-The base is compact and the actual fiber norm is continuous in vector-bundle charts. Closed
-radius discs and spheres are compact. The fiber radius is proper, also after an actual
-homeomorphism of the total space to another carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section

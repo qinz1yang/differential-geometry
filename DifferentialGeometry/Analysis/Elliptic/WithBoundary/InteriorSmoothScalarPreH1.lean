@@ -7,8 +7,8 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -253,7 +253,6 @@ def interiorSmoothScalarH1Inner
             (TangentSpace (I_half n) : M → Type _)⟯) x)
       ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g))
 
-
 lemma interiorSmoothScalarH1Inner_def
     {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
     interiorSmoothScalarH1Inner f h =
@@ -269,7 +268,6 @@ lemma interiorSmoothScalarH1Inner_def
                 (TangentSpace (I_half n) : M → Type _)⟯) x)
           ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := rfl
 
-
 lemma interiorSmoothScalarH1Inner_symm
     {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
     interiorSmoothScalarH1Inner f h = interiorSmoothScalarH1Inner h f := by
@@ -280,7 +278,6 @@ lemma interiorSmoothScalarH1Inner_symm
   · refine integral_congr_ae (Filter.Eventually.of_forall ?_)
     intro x
     exact g.symm x _ _
-
 
 lemma InteriorSmoothScalar.integral_mul_self_nonneg
     {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
@@ -299,7 +296,6 @@ lemma SmoothRiemannianMetric_inner_self_nonneg
   · subst hv; simp [map_zero]
   · exact (g.pos x v hv).le
 
-
 lemma InteriorSmoothScalar.integral_inner_grad_self_nonneg
     {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
     0 ≤ ∫ x, g.inner x ((gradGWithBoundarySection
@@ -314,7 +310,6 @@ lemma InteriorSmoothScalar.integral_inner_grad_self_nonneg
   refine integral_nonneg ?_
   intro x
   exact SmoothRiemannianMetric_inner_self_nonneg g x _
-
 
 lemma interiorSmoothScalarH1Inner_nonneg
     {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
@@ -515,7 +510,6 @@ lemma InteriorSmoothScalar.grad_g_with_boundary_section_smul_apply
   change (c • d_f) v = c * d_f v
   rw [smul_apply, smul_eq_mul]
 
-
 lemma interiorSmoothScalar_integral_mul_smul_left
     {g : SmoothRiemannianMetric (I_half n) M}
     (c : ℝ) (f h : InteriorSmoothScalar g) :
@@ -528,7 +522,6 @@ lemma interiorSmoothScalar_integral_mul_smul_left
     funext x; rw [InteriorSmoothScalar.toFun_smul_apply]; ring
   rw [hpt]
   rw [integral_const_mul]
-
 
 lemma interiorSmoothScalar_integral_inner_grad_smul_left
     {g : SmoothRiemannianMetric (I_half n) M}
@@ -573,7 +566,6 @@ lemma interiorSmoothScalar_integral_inner_grad_smul_left
     rw [InteriorSmoothScalar.grad_g_with_boundary_section_smul_apply c f x]
     rw [map_smul, smul_apply, smul_eq_mul]
   rw [hpt, integral_const_mul]
-
 
 lemma interiorSmoothScalarH1Inner_smul_left
     {g : SmoothRiemannianMetric (I_half n) M}

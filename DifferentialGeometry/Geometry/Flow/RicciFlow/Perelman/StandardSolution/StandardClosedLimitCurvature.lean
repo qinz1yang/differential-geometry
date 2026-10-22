@@ -3,11 +3,11 @@ import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -93,4 +93,4 @@ theorem standard_closed_limit_curvature_bound
   exact (Real.sqrt_le_iff.mp hRRoot).2
 
 end Maps
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

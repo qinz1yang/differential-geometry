@@ -2,13 +2,11 @@ import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! Actual nearest-point residuals are orthogonal to the target embedding tangent range. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem nearestPoint_residual_mem_actual_normal {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] {k : ℕ} {Z : Set H}
@@ -60,4 +58,4 @@ theorem nearestMap_residual_mem_actual_normal {H : Type*}
     (z : Ω) : (z : H) - (p z : H) ∈ (actualZeroSetTangentSpace k Z (p z))ᗮ :=
   nearestPoint_residual_mem_actual_normal hemb z (p z) (hnearest z)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

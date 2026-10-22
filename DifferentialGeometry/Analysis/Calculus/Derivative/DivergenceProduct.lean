@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Tactic.Ring
 
-
 namespace DifferentialGeometry.Analysis.Calculus
 
 open scoped ContDiff

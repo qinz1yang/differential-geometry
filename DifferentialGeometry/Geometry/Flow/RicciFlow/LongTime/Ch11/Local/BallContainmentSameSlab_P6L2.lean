@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Noncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 
-/-!
-# (α) 球包含路线，同 slab 部分（O-CH11-P6ANCH2 G2b，后缀 `_P6L2`）
-
-B2（设计段见 state-O-CH11-P6ANCH2）：hscal 不经 Good / 梯度，直接由 traced region 给。
-* `riemannianBallOf_subset_of_inner_le_mul_on_P6L2`（**first-exit 版**球包含）：树内
-  `riemannianBallOf_subset_of_inner_le_mul`（`Perelman/Noncollapsing/ForwardTransfer:22`）要求度量比较
-  `h ≤ Q g` 在**源球** `B_g(p, r)` 上——那正是要控制的球（循环）。这里只要求比较在某集合 `Ω` 上、且
-  `B_h(p, √Q r) ⊆ Ω`：对 `g`-长 `< r` 的路径 `γ`，取 `c = sup {u | γ([0, u]) ⊆ B_h(p, √Q r)}`，
-  `γ((0, c)) ⊆ Ω` ⇒ `h`-长 `≤ √Q · g`-长 `< √Q r` ⇒ `γ c` 在球内；球开 + `γ` 连续 ⇒ `c = 1`。
-* `scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2`（**hscal 第一分量**）：traced region
-  `(ρ, θ, K)` 于 `(s, y)`，`x ∈ B_s(y, r)`，`τ ∈ (s − θ, s)` 与 `s` 同 slab；slab 内 trace 是恒等 ⇒
-  `Ω := B_s(y, ρ)` 上 `[τ, s]` 内 `|Rm| ≤ K` ⇒ `g(s) ≤ e^{18Kθ} g(τ)`（树内
-  `stageMetric_inner_le_exp_of_normSq_le`）⇒（first-exit，`r + e^{9Kθ} ℓ ≤ ρ`）`B_τ(x, ℓ) ⊆ Ω` ⇒
-  `R(τ) ≤ 9K` 于 `B_τ(x, ℓ)`。
-序列层（`ρ = 2D/√R`、`θ = T/R`、`K ↦ K R`、`ℓ = ℓ₀/√R`，`ℓ₀ ≤ D e^{−9KT}`）见
-`P6HscalSameSlabP6M2`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +20,6 @@ variable [T2Space M] [SigmaCompactSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **first-exit 版球包含**：度量比较 `h ≤ Q g` 只在 `Ω` 上，且 `B_h(p, √Q r) ⊆ Ω` ⇒
-`B_g(p, r) ⊆ B_h(p, √Q r)`。 -/
 theorem riemannianBallOf_subset_of_inner_le_mul_on_P6L2
     (g h : SmoothRiemannianMetric I M) (p : M) {r Q : ℝ} (hQ : 0 < Q) (hr : 0 < r) (Ω : Set M)
     (hΩ : riemannianBallOf h p (Real.sqrt Q * r) ⊆ Ω)
@@ -66,7 +46,6 @@ theorem riemannianBallOf_subset_of_inner_le_mul_on_P6L2
     change riemannianEDist I p z < ENNReal.ofReal r at hz
     exact exists_lt_of_riemannianEDist_lt hz
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
-  -- 关键一步：`γ((0, c)) ⊆ Ω` ⇒ `γ c ∈ B_h(p, √Q r)`
   have key : ∀ c ∈ Icc (0 : ℝ) 1, (∀ u ∈ Ioo (0 : ℝ) c, γ u ∈ Ω) →
       γ c ∈ riemannianBallOf h p (Real.sqrt Q * r) := by
     intro c hc hin
@@ -102,7 +81,6 @@ theorem riemannianBallOf_subset_of_inner_le_mul_on_P6L2
       _ < ENNReal.ofReal (Real.sqrt Q) * ENNReal.ofReal r :=
         ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsQ).ne' ENNReal.ofReal_ne_top hγlen
       _ = ENNReal.ofReal (Real.sqrt Q * r) := (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
-  -- first exit：`c = sup A`
   let B := riemannianBallOf h p (Real.sqrt Q * r)
   let A : Set ℝ := {c | c ∈ Icc (0 : ℝ) 1 ∧ ∀ u ∈ Icc (0 : ℝ) c, γ u ∈ B}
   have hpB : p ∈ B := by
@@ -149,13 +127,12 @@ theorem riemannianBallOf_subset_of_inner_le_mul_on_P6L2
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- endpoint 处的 `|Rm|²` 界在 stage 指标 `m = last` 间搬运（`subst` + `endpoint_eq`）。 -/
 private theorem normSq_endpoint_of_stage_eq_P6L2 {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (A : BackwardPointTrace H first last hle x) {m : Fin (H.eventCount + 1)} (hm : m = last)
@@ -166,7 +143,6 @@ private theorem normSq_endpoint_of_stage_eq_P6L2 {H : ObservedHistory.{u}}
   subst hm
   rwa [A.endpoint_eq] at h
 
-/-- 照抄 G2c `P6CenterScalarP6M` 的 private `scalar_le_of_normSq_le_P6M`。 -/
 private theorem scalar_le_of_normSq_le_P6L2 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (x : M) {C : ℝ}
@@ -183,8 +159,6 @@ private theorem scalar_le_of_normSq_le_P6L2 {M : Type*} [TopologicalSpace M]
   push_cast at h1
   nlinarith
 
-/-- **hscal 第一分量（同 slab，`_P6L2`）**：traced region `(ρ, θ, K)` 于 `(s, y)`、`x ∈ B_s(y, r)`、
-`τ ∈ (s − θ, s)` 与 `s` 同 slab、`r + e^{9Kθ} ℓ ≤ ρ` ⇒ `B_τ(x, ℓ)` 上 `R(τ) ≤ 9K`。 -/
 theorem scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ : ℝ}
     (htr : H.isTracedRegion s y ρ θ K) (hK : 0 ≤ K) (hℓ : 0 < ℓ)
@@ -196,7 +170,6 @@ theorem scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 (H : ObservedHistory.{
     (hz : riemannianEDistOf (H.stageMetric (H.activeStage s) τ) x z < ENNReal.ofReal ℓ) :
     metricScalarAt (H.stageMetric (H.activeStage s) τ) z ≤ 9 * K := by
   obtain ⟨-, -, a, hat, ha, htrace⟩ := htr
-  -- traced region：`Ω = B_s(y, ρ)` 上、`[τ, s]` 内 `|Rm|² ≤ K²`（slab 内 trace 点 = 自身）
   have hbound : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y ρ,
       ∀ r' ∈ Icc τ (s : ℝ), normSq0S (H.stageMetric (H.activeStage s) r') q 4
         (metricRm04At (H.stageMetric (H.activeStage s) r') q) ≤ K ^ 2 := by
@@ -209,7 +182,6 @@ theorem scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 (H : ObservedHistory.{
     have hact : H.activeStage r'' = H.activeStage s :=
       le_antisymm (H.activeStage_mono hrs) (H.le_activeStage r'' _ (hτ2.le.trans hr'.1))
     exact normSq_endpoint_of_stage_eq_P6L2 A hact _ _ r' _ (hA.1 r'' har hrs)
-  -- 同 slab：`s` 之前没有 event
   have hnext : ∀ i : Fin H.eventCount, H.activeStage s = i.castSucc → (s : ℝ) < H.time i.succ := by
     intro e he
     have hlt : (H.activeStage s : ℕ) < H.eventCount := by
@@ -223,7 +195,6 @@ theorem scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 (H : ObservedHistory.{
   have hexp : Real.exp (9 * K * θ) ^ 2 = Real.exp (18 * K * θ) := by
     rw [sq, ← Real.exp_add]
     ring_nf
-  -- 度量比较：`g(s) ≤ e^{18Kθ} g(τ)` 于 `Ω`
   have hQ : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y ρ,
       ∀ ξ : TangentSpace ThreeModel q,
         (H.stageMetric (H.activeStage s) s).inner q ξ ξ ≤
@@ -265,4 +236,4 @@ theorem scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 (H : ObservedHistory.{
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

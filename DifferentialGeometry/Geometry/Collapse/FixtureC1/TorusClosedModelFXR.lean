@@ -1,38 +1,16 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterClosedExamples
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.ChainCirclePatch
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusOrientation
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterRows
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPacketsExamples
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-
-/-!
-# D78-5 (3), the missing `ClosedModel` of the flat register torus
-
-Lane S-FIX-REG2 (suffix `_FXR`), G5. `closedStagesAt_OCL` / `cutAt_OCL` take a source
-`S : ClosedChainEZRowsSource_RGC`, whose normalized model `M : ClosedModel W g` of a
-`CompactCarrier` did not exist for the flat torus `Tor_FXC1 Λ` of O-FIXTURE-C1. This file builds it
-for every period lattice `Λ`:
-
-* `torManifold_FXR Λ`: the flat torus as a `ConnectedClosedOrientedManifold` (carrier `Tor_FXC1 Λ`,
-  orientation `torOrientation_OFC`);
-* `torCarrier_FXR Λ := NoCuts.carrier (torManifold_FXR Λ)` (a `CompactCarrier`, empty boundary,
-  `torCarrier_facts_FXR`);
-* **`torClosedModel_FXR Λ : ClosedModel (torCarrier_FXR Λ) (torMetric_FXC1 Λ)`**: `X = Tor_FXC1 Λ`
-  with the induced length metric space `torMS_FXC1`, `ψ = refl`, `gX = torMetric_FXC1`,
-  `metric_eq` by `pullbackMetricCross_refl`, `hmetric = torMS_hmetric_FXC1`;
-* `torClosedModel_orientation_FXR`: the pulled-back orientation `orientation_RGC` IS
-  `torOrientation_OFC`;
-* `torRegClosedFamily_FXR`, `torRegClosedFamily_selected_FXR`: the `family` and `selected` fields
-  of `ClosedFamilyInstanceC14ZV4` over this model at the register torus (scale `ρ ≡ 1`,
-  orientation `M.orientation_RGC`), unconditionally (the zero family is empty). The two fields
-  that remain empty are `ρ_bounds` (LPA01 window) and `witness` (LPA02 joint witness);
-* `torRegClosedFamilyInstance_FXR`: the complete `ClosedFamilyInstanceC14ZV4` over the register
-  torus, taking exactly those two fields as arguments.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold GC.Endpoint GC.GraphManifold
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
@@ -45,17 +23,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torMS_FXC1
 
-/-- **The flat torus as a connected closed oriented three-manifold.** -/
 abbrev torManifold_FXR (Λ : TorusPeriods_FXC1) : ConnectedClosedOrientedManifold.{0} 3 where
   Carrier := Tor_FXC1 Λ
   orientation := torOrientation_OFC Λ
   connected := inferInstance
 
-/-- The compact carrier of the flat torus (closed kind, orientation `torOrientation_OFC`). -/
 abbrev torCarrier_FXR (Λ : TorusPeriods_FXC1) : CompactCarrier.{0} :=
   NoCuts.carrier (torManifold_FXR Λ)
 
-/-- **The normalized model of the flat torus** as a closed member of the standing sequence. -/
 def torClosedModel_FXR (Λ : TorusPeriods_FXC1) :
     ClosedModel (torCarrier_FXR Λ) (torMetric_FXC1 Λ) where
   X := Tor_FXC1 Λ
@@ -65,8 +40,6 @@ def torClosedModel_FXR (Λ : TorusPeriods_FXC1) :
   metric_eq := (Diffeomorph.pullbackMetricCross_refl _).symm
   hmetric := torMS_hmetric_FXC1 Λ
 
-/-- The standing facts of a closed member hold for the flat torus: empty model boundary and
-connectedness. -/
 theorem torCarrier_facts_FXR (Λ : TorusPeriods_FXC1) : ClosedMemberFacts (torCarrier_FXR Λ) :=
   ⟨closedCarrier_boundary_eq_empty (torManifold_FXR Λ), inferInstance⟩
 
@@ -82,8 +55,6 @@ theorem torClosedModel_psi_FXR (Λ : TorusPeriods_FXC1) (x : Tor_FXC1 Λ) :
     (torClosedModel_FXR Λ).ψ x = x :=
   rfl
 
-/-- **The pulled-back orientation of the model is the orientation of the flat torus**
-(`ψ = refl`, `W.orientation = torOrientation_OFC`). -/
 theorem torClosedModel_orientation_FXR (Λ : TorusPeriods_FXC1) :
     (torClosedModel_FXR Λ).orientation_RGC = torOrientation_OFC Λ := by
   refine ManifoldOrientation.ext fun (x : Tor_FXC1 Λ) => ?_
@@ -106,15 +77,11 @@ variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} (R : ClosedRegisterV4 
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D))
   (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0})
 
-/-- The normalized model of the register torus. -/
 abbrev torRegModel_FXR : ClosedModel
     (torCarrier_FXR (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos))
     (torMetric_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)) :=
   torClosedModel_FXR (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)
 
-/-- **The `family` field of `ClosedFamilyInstanceC14ZV4` over the model of the register torus**
-(scale `ρ ≡ 1`, orientation `M.orientation_RGC`): the register packet of O-FIXTURE-C1 re-stated on
-the fields of the `ClosedModel`. -/
 def torRegClosedFamily_FXR (Kf : ℕ) (δ εr Λz : ℝ) :
     LocalChartPacketsC14Z (torRegModel_FXR R).X (torRegModel_FXR R).gX
       (torRegModel_FXR R).hmetric (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β
@@ -125,8 +92,6 @@ def torRegClosedFamily_FXR (Kf : ℕ) (δ εr Λz : ℝ) :
       (torRegModel_FXR R).orientation_RGC :=
   torRegPacketsZ_OFC R hT hlc Kf δ εr Λz (torRegModel_FXR R).orientation_RGC
 
-/-- The `selected` field of `ClosedFamilyInstanceC14ZV4` over the register torus holds
-(vacuously: the zero family of the register torus is empty). -/
 theorem torRegClosedFamily_selected_FXR (Kf : ℕ) (δ εr Λz : ℝ) :
     ∀ c (hc : c ∈ (torRegClosedFamily_FXR R hT hlc Kf δ εr Λz).zero.centres),
       ∃ s ∈ Icc R.later.split.T₀ R.later.split.V, ∃ hs : 0 < s,
@@ -135,9 +100,6 @@ theorem torRegClosedFamily_selected_FXR (Kf : ℕ) (δ εr Λz : ℝ) :
             hs :=
   fun c hc => absurd hc (notMem_empty c)
 
-/-- **Assembly of `ClosedFamilyInstanceC14ZV4` over the register torus** from the two fields that
-remain empty on the torus: LPA01's window `ρ_bounds` (for `ρ ≡ 1`) and LPA02's joint witness.
-All other fields (scale, positivity, the family, the selection) are supplied above. -/
 def torRegClosedFamilyInstance_FXR (Kf : ℕ) (δ εr Λz : ℝ)
     (hwin : ∀ p : (torRegModel_FXR R).X,
       firstVolumeScale (torRegModel_FXR R).gX p R.later.scale.w / 2 < (1 : ℝ) ∧

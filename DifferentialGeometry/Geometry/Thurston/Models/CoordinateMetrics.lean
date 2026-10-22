@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -95,4 +95,4 @@ theorem coordinateModelMetric_atlas (k : CoordinateModel) :
     CoordinateModelAtlas (coordinateModelMetric k) k :=
   (coordinateModelAtlas_iff_actualModelAtlas _ _).mpr (ModelAtlas.refl _)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

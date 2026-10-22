@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Topology.UnitInterval
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -20,7 +21,6 @@ namespace Riemannian
 namespace CenterOfMass
 
 open DifferentialGeometry.Integral.Measure
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

@@ -7,37 +7,11 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
 import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
-/-!
-# LPA02 on the flat torus, part 2: the joint witness at ONE scale (S-LPA02-TOR, G2)
-
-Lane S-LPA02-TOR (suffix `_FXT`). `Lpa02WitnessAtV2 g K ε e δ p r s hr hs` on the flat torus
-`T³_Λ` (metric `torMetric_FXC1 Λ`), at the scale `ρ = s r`, in the two regimes where the rescaled
-torus is close to a cone:
-
-* **Regime S (small scale)**, `torAtSmall_FXT`: `s r ≤ δ f/4`, `f` a lower bound of all periods.
-  Model `N = Ns = E3` (flat), cone `C = E3`, the Kleiner–Lott map is the inverse lift of
-  `TorusLpa02ChartFXT` (`klSmall_FXT`), the balls `B(p, ρ' s r)`, `ρ' ∈ [1/5, 2]`, are cells
-  (`exists_ballDiffeo_FXT`).
-* **Regime B (large scale)**, `torAtBig_FXT`: `diam T³ ≤ δ s r`. Model `N = Ns = T³` itself, cone
-  `C` = the one-point cone (`klPoint_FXT`), all balls `B(p, ρ' s r)` are the whole torus.
-
-In both regimes the radial function with LC31's cutoff (13 clauses) is NOT built by hand: it is
-`exists_buffered_radial_cutoff_at_scale` (LC67 + LC31) applied to the Kleiner–Lott map, the
-flat curvature buffer and `δ < radialSmoothingConeError (ε/4)`. The model `(N, G, q)` carries
-the smooth metric weakened to order `K - 1` (`weakMetric_FXT`); flatness gives `sec ≥ 0`
-(`weakMetric_sectional_FXT`), `fourPointComparison 0` and metric segments come from
-`RiemannianConeAtInfinity`.
-
-Between the two regimes (`s r` comparable to the shortest period) LPA02's witness is FALSE on the
-torus (the balls `B(p, ρ' s r)` change topology inside `ρ' ∈ [1/5, 2]`); the final assembly chooses
-`s ∈ [T₀, V]` outside it, which needs `V` large (`TorusLpa02WitnessFXT`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold GC.Endpoint Bundle GC.MetricGeometry Metric
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold Bundle DifferentialGeometry.MetricGeometry Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
@@ -105,7 +79,6 @@ theorem klPoint_FXT {N : Type*} [mN : MetricSpace N] (n : N)
     rw [Metric.infDist_zero_of_mem hmem]
     exact hε.le
 
-/-- **Regime B (large scale)**. -/
 theorem torAtBig_FXT (Λ : TorusPeriods_FXC1) (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (he : 0 < e) (he1 : e < 1 / 40) (hδ : 0 < δ) (hδ2 : δ < radialSmoothingConeError (ε / 4))
     (p : Tor_FXC1 Λ) {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
@@ -157,7 +130,6 @@ theorem euclid_sec_FXT (x : E3) : SectionalBoundedBelowAt (gE3) x 0 := by
   simp only [zero_mul, metricRm04StandardAt_apply, euclideanMetric_metricRm04At_eq_zero,
     zero_apply, le_refl]
 
-/-- **Regime S (small scale)**: `s r ≤ δ f/4` with `f` a lower bound of the periods. -/
 theorem torAtSmall_FXT (Λ : TorusPeriods_FXC1) {f : ℝ} (hf0 : 0 < f) (hf : ∀ i, f ≤ Λ.L i)
     (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e) (he1 : e < 1 / 40) (hδ : 0 < δ)
     (hδ2 : δ < radialSmoothingConeError (ε / 4)) (p : Tor_FXC1 Λ) {r s : ℝ} (hr : 0 < r)

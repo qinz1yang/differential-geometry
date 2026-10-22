@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversality
 
-/-!
-# Consumer: a shifted parabola model on the plane
-
-The model map `u₀(p) = (p.1, p.2²)` on the plane has, at level `c = 0` and sublevel value `e = 1`,
-the model fibre `{0} × [-1, 1]` with boundary `{(0, ±1)}`. A source map `w = u₀ + (a, b)` with
-`|a|, |b| ≤ 1/10` has the same differential; `exists_edgeInterp_fibre_isotopy` gives a compactly
-supported `C¹` isotopy of the plane carrying `{p.1 = 0, p.2² ≤ 1}` onto
-`{p.1 + a = 0, p.2² + b ≤ 1}` and the two boundary points onto the two boundary points
-(`shiftedParabola_fibre_isotopy`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +9,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The differential of the parabola model `(p.1, p.2²) + (a, b)` on the plane. -/
 theorem hasMFDerivAt_shiftedParabola (a b : ℝ) (p : ℝ × ℝ) :
     HasMFDerivAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (fun q : ℝ × ℝ => (q.1 + a, q.2 * q.2 + b)) p
       ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod
@@ -39,8 +27,6 @@ theorem mfderiv_shiftedParabola_apply (a b : ℝ) (p X : ℝ × ℝ) :
   rw [(hasMFDerivAt_shiftedParabola a b p).mfderiv]
   rfl
 
-/-- **Concrete consumer.** For `|a|, |b| ≤ 1/10` the segment `{0} × [-1, 1]` is isotopic, by a
-compactly supported `C¹` isotopy of the plane, to `{-a} × {p.2² ≤ 1 - b}`, boundary to boundary. -/
 theorem shiftedParabola_fibre_isotopy {a b : ℝ} (ha : |a| ≤ 1 / 10) (hb : |b| ≤ 1 / 10) :
     ∃ (K : Set (ℝ × ℝ)) (Φ : ℝ → (ℝ × ℝ) ≃ₘ^((2 - 1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯
         (ℝ × ℝ)),

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeBaseComponentsEIM
 
-/-!
-# Consumer of E2: the components of the whole circle (lane S-EDGE-INT, G1)
-
-`finite_interval_circle_components_EIM` applied to the base `Circle` with `C = univ` (compact, empty
-frontier, so the domain hypothesis is vacuous): there is no interval component, there is at least
-one circle component, and every circle component is a smooth embedding `S¹ → S¹`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,10 +7,8 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- The whole circle: no interval component, at least one circle component, each a smooth
-embedding. -/
 theorem circle_components_EIM :
     ∃ l : ℕ, 0 < l ∧ ∃ c : Fin l → Circle → Circle,
       ∀ j, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (c j) := by
@@ -35,4 +25,4 @@ theorem circle_components_EIM :
     · exact j.pos
   exact ⟨l, hl, c, hc⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -181,7 +181,6 @@ theorem selfAdjoint_reaction_heat_eqOn_conjugate_iff
   · intro h
     exact ((hiff.mpr h).congr (fun s hs => hconj s hs x) (hconj t ht x)).congr_deriv hderiv
 
-
 theorem hasDerivWithinAt_selfAdjoint_reaction_heat_conjugate_iff
     (φ : ∀ x, V₁ x ≃ₗᵢ[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) ∞

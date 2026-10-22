@@ -17,9 +17,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-/-- Thick volume at a curvature scale gives a quantitative volume lower bound at nearby
-centers. The comparison passes to half the curvature radius and does not assume that
-the defining supremum is attained. -/
 theorem ballVolume_lower_near_curvature_scale
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3)
     (hg : RiemannianMetricComplete g) (p q : M) {R r w : ℝ}

@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Topology.Manifold GC.Endpoint Bundle Manifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold Bundle Manifold
 open MeasureTheory Set
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -107,12 +107,10 @@ private theorem mfderiv_height_lift (t : ℝ) (ht : 0 < t) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The same finite-regularity collar has its actual vertical path length bound.
-Only interior times are differentiated; the initial height may be zero. -/
 theorem CuspEmbedding.vertical_path_length_and_distance_le
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {K : ℕ} {δ : ℝ} {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
-    (y : Torus) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b < cuspDepth) :
+    (y : Topology.Torus) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b < cuspDepth) :
     let γ : ℝ → W.Carrier := fun t => e.toFun (y, halfSpaceOneLift t);
     metricPathELength g γ a b ≤ ENNReal.ofReal (Real.sqrt (1 + δ) * (b - a)) ∧
     riemannianEDistOf g (γ a) (γ b) ≤

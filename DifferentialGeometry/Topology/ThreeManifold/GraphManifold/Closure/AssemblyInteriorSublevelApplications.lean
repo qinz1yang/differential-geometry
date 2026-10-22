@@ -1,29 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyInteriorSublevel
 
-/-!
-# Consumer of B1-interior and B1-complement: the two sides of one rounding function
-
-The common rounding of the assembly design (§0 decision 1, `CircleRegion`) uses ONE function on
-both sides: the rounded region `{x ∈ U | f x ≤ c}` (B1-interior) and the ball–handle side
-`W \ {x ∈ U | f x < c}` (B1-complement). `exists_pieces_of_interior_sublevel_pair` records both
-families of pieces together: they cover `W`, they meet exactly along the common level
-`{x ∈ U | f x = c}`, the region pieces have boundary exactly that level, and the complementary
-pieces have boundary `∂W` together with that level.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **Both sides of one rounding function.** -/
 theorem exists_pieces_of_interior_sublevel_pair (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -58,4 +46,4 @@ theorem exists_pieces_of_interior_sublevel_pair (W : CompactCarrier.{u})
     · rintro ⟨hx, h⟩
       exact ⟨⟨hx, h.le⟩, Or.inr h.ge⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

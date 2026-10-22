@@ -16,26 +16,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoeff
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientationTransfer
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedLimitChartData
 
-/-!
-# LFR14: finite-regularity Cheeger–Gromov limit, oriented sources (T1)
-
-Blueprint LFR14, Theorem 13.97 (master207A.tex:25869–26084), orientation clause of step 5. The
-frozen target T1 (`build-logs/scratch/D-LFR14/Target.lean`), verbatim.
-
-* `exists_finite_cheeger_gromov_limit_oriented` (T1): the package of T0 for oriented sources, with
-  an orientation `oN` of the limit carrier such that eventually every `j i` preserves orientation
-  at every point of its source.
-
-Route: as T0, with the oriented limit chart data I-LIM-OR
-(`exists_finite_limit_chart_data_oriented`: the chart parametrizations `σ a` and the source charts
-`d a i` are oriented against one orientation `oE` of the model). The assembly kernel
-`exists_comparison_maps_of_stage_data` gives, eventually and at every point of the source of `j i`,
-a positive Jacobian of the chart representation `(d a i)⁻¹ ∘ j i ∘ σ a` (a clause of the stage
-predicate, so it holds on the whole growing source), and `orientation_map_mfderiv_eq_of_det_pos`
-turns it into orientation preservation.
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,14 +26,11 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 universe u
 
-/-- **T1 — LFR14, oriented sources.** As T0, for sources with given orientations `o i`; in addition
-`N` carries an orientation `oN` and eventually every `j i` preserves orientation at every point of
-its source. -/
 theorem exists_finite_cheeger_gromov_limit_oriented
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

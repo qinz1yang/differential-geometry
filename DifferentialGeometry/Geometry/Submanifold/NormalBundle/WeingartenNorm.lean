@@ -14,7 +14,7 @@ open scoped ContDiff Manifold Topology BigOperators
 namespace DifferentialGeometry.Geometry
 
 open Riemannian Operator Curvature
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -101,9 +101,6 @@ private theorem inner_sourceDerivative_scalar_unitNormal
   rw [hzν, add_zero] at hpair
   exact hpair.symm.trans hd
 
-/-- The covariant energy of an actual scalar normal variation of a hypersurface.
-The source metric is the induced metric, and the second fundamental form is
-that of the same immersion. Codimension one removes any normal-connection term. -/
 theorem normalVariation_covariantDerivative_norm_sq
     {m : ℕ} (N : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin m)))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)

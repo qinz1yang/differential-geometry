@@ -7,7 +7,7 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -136,7 +136,6 @@ theorem coreFun_one_comp_coreFun_of_mem_puncturedCore {x : M} (hx : x ∈ T.punc
   exact T.coreFun_one_comp_coreFun s x
 
 end CoreFun
-
 
 section Component
 
@@ -356,4 +355,4 @@ theorem child_simplyConnected_of_childCarrierCoreCapCover
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

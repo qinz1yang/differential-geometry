@@ -2,26 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# CFS14 on the actual stage clouds with GAF01's smoothing moduli (final family)
-
-Consumer of `cfs14_stage_inputs_GAF2` and of GAF01's CFS15 moduli (`gaf01_row`, first conjunct):
-for every stage `st`, every quality `0 < Γ < θ_st` and every `0 < Σ ≤ Ξ_st(Γ)/640` (CFS15's (MO)),
-on the final family `LocalChartPacketsC14` with FC07's parameter range, any selection of preimages
-and any planes of the stage dimension satisfying the actual (CS) tests at quality `Γ` (FC27's
-conclusion, from TCP06 / EGP07 / SGP06), the smoothing `W` of CFS14 exists with CFS14's
-conclusion (1): `W ⊆ N_{Ξr}(S̃)` (radius at the witness) and, at every core centre, the
-`r_x⁻¹`-rescaled enlarged cloud and `W` have truncated Hausdorff error `≤ 7Ξ/16` on the closed
-radius-`Ξ⁻¹` ball.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -33,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14S_GAF2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -43,7 +29,6 @@ local instance instMetricNC14S_GAF2 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14S_GAF2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -53,7 +38,6 @@ local instance instChartedNC14S_GAF2 {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14S_GAF2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -63,11 +47,6 @@ local instance instMetricCC14S_GAF2 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS14 (1) on the actual stage clouds** with GAF01's moduli: for every stage, quality
-`0 < Γ < θ_st`, `0 < Σ ≤ Ξ_st(Γ)/640`, packets of the final family in FC07's range, selection of
-preimages, and planes of the stage dimension with the actual (CS) tests at quality `Γ`: a smoothing
-`W ⊆ N_{Ξr}(S̃)` whose rescaled truncation at every core centre is `7Ξ/16`-close to the enlarged
-cloud's (closed radius-`Ξ⁻¹` ball). -/
 theorem cfs14_actual_stage_GAF2 (Kj : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ), ∀ st : Fin 3, 0 < θ st ∧
       Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧

@@ -1,25 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
 import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
 
-/-!
-# The corner map at the cusp `0` of the K16f fold
-
-Packet K16f, tier 3 (design `docs/geometrization/handoffs/20261004-design-k16f-fold.md`, §4–§6).
-The weight `foldMu` is a non-increasing smooth step. On the horoball `599/1000 < heightOne x y` of
-the cusp `0`, `cornerZero` is smooth, equals `bridgeZero` where `foldMu (holeX x y) = 0` and
-`bridgeTwo` where it is `1`, and its angle `angleHole` strictly decreases along each horocycle,
-from `π` on the wall `holeX = -1/2` to `0` on the wall `holeX = 0`. In the coordinate
-`w = -1/(4z)` it reads `3/2 + bridgeSigma (Im w) e^{i angleHole}`, so `polar_partials_det` gives a
-nonzero Jacobian; the same computation covers `bridgeTwo` on the upper half-plane and, through
-`foldMirror`, `cornerHalf`. On `-1/2 ≤ holeX ≤ 0` the modulus `‖cornerZero z - 3/2‖` fixes the
-height and the angle fixes `holeX`, so `cornerZero` is injective there.
--/
-
 set_option autoImplicit false
 
 open scoped ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem foldMu_eq_one {t : ℝ} (ht : t ≤ -(35 / 100)) : foldMu t = 1 := by
   unfold foldMu
@@ -565,4 +551,4 @@ theorem det_fderiv_cornerHalf_ne_zero {z : ℂ} (hz : 0 < z.im)
   rw [ContinuousLinearMap.det] at hd
   simpa using hd
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

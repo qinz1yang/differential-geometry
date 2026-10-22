@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
 
@@ -106,7 +106,6 @@ theorem metricRicciAt_eq_half_scalar_smul_metric_of_finrank_two
       congr 1
       ring
 
-
 theorem metricRicciAt_apply_of_finrank_two
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank Real E = 2)
     (x : M) (v w : TangentSpace I x) :
@@ -138,4 +137,4 @@ theorem two_mul_metricRicci_normSq_eq_scalar_sq_of_finrank_two
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

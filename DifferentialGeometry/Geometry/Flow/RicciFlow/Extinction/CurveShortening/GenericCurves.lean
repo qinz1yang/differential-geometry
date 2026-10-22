@@ -12,7 +12,7 @@ open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -124,7 +124,7 @@ theorem rfs_csf_generic_curves_of_slicewiseEmbedding
     rw [sub_self, abs_zero]
     exact hε
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -133,7 +133,7 @@ noncomputable section
 open Set Filter Metric Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -205,7 +205,7 @@ theorem exists_generic_loopFamily_approximation
   rw [iteratedFDerivWithin_congr hagree ⟨mem_univ _, hp.2⟩ m] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -215,7 +215,7 @@ open Set Filter Manifold
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -314,6 +314,6 @@ theorem exists_generic_loopFamily_approximation_sequence
         obtain ⟨j₀, hj₀⟩ := hconv ε hε
         exact ⟨j₀, fun j hj m hm p hp => hj₀ j hj m (hm.trans (by norm_num)) p hp⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

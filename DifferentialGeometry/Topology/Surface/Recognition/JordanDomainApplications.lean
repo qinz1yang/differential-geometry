@@ -3,8 +3,6 @@ import DifferentialGeometry.Topology.Connected.DiskFaceDegree
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleApplications
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
-/-! # Actual round Jordan domains and compact one-dimensional bases -/
-
 set_option autoImplicit false
 
 open Set Metric Function

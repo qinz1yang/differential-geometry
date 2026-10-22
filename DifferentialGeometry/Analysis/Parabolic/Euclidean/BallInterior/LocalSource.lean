@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.BallInterior.Schauder
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.LocalSource
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
 
-
 noncomputable section
 
 open Filter Matrix Real Set

@@ -9,7 +9,7 @@ open Bundle Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance cylinderSphereLengthDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -73,4 +73,4 @@ theorem unitCylinder_antipodal_length_lower_on_open
   exact (unitCylinder_antipodal_length_lower hab hcomp hanti).trans_eq
     (unitCylinder_metricPathELength_restrict_open U hγ).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

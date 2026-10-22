@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDAlignP6SB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDCeilP6SB
 
-/-!
-# R4 中心对齐 ② 的可比性由 crossing 连续性付（O-CH11-SLICE-BCBD2 G3x，后缀 `_P6SB2`）
-
-KAPPA-ADAPT R4 的 driver 中心是 `(tt, y′)`：`y′ ≍ p′`，`p′` 是塔中心 `y ≍ q`（`σ = time i⁺`）的
-RegularCrossing 前像，`tt ↑ time i⁺`；driver 尺度 `R_k = R(σ, y) = R_out(q)`
-（`hkappaC_tower_of_fresh_P6KA` 的 `R k = R(σ k, y k)`，`σ k = time (i k).succ`）。故 driver `R ≠ R(ys)`，
-G3 的 ① 不直接适用，需要 ② 的中心可比性 `R(tt, y′) ≤ C·R_k`。本文件用 terminal 连续性 + crossing
-标量相等付它（不用 isTracedRegion）：
-* `ObservedHistory.eventually_centerScalar_lt_of_regularCrossing_P6SB2`（PROVED）：
-  `RegularCrossing p′ q`、`R_out(q) < C` ⇒ `∀ᶠ t ∈ 𝓝[<] time i⁺`，`stageAt t` 中与 `p′` HEq 的点标量 `< C`
-  （`TerminalLimitMetric.tendsto_metricScalarAt` + `RegularCrossing.scalar_eq`）；
-* `ObservedHistory.towerScale_eq_output_P6SB2`（PROVED）：`σ = time i⁺`、`y ≍ q` ⇒ `R(σ, y) = R_out(q)`；
-* `ObservedHistory.hanchor0_driver_of_kernel_comparable_P6SB2`（PROVED）：② 的一般形（可比性 `hle` 为输入，
-  常数 `C > 0` 任意）；
-* consumer `ObservedHistory.exists_badTime_comparable_P6SB2`（PROVED）：R4 第 1 步的选点——坏时刻
-  `∃ᶠ t ∈ 𝓝[<] time i⁺` 可取在可比性集合内（`Frequently.and_eventually`），于是 ② 的 `hle` 以 `C = 2` 成立。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,13 +11,12 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- `stage i⁻` 的点（经 HEq）在 `stageMetric i⁻ v` 下的标量 = event `i` incoming 度量下的标量（`_P6SB2`）。 -/
 theorem scalar_stage_castSucc_of_heq_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ)
     (p' : (H.stage i.castSucc).Carrier) (x : (H.stage m).Carrier) (hx : HEq x p') :
@@ -45,8 +26,6 @@ theorem scalar_stage_castSucc_of_heq_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.
   obtain rfl := eq_of_heq hx
   rw [stageMetric_castSucc_apply]
 
-/-- **crossing 中心标量的 terminal 连续性（`_P6SB2`，PROVED）**：`RegularCrossing p′ q`、`R_out(q) < C` ⇒
-`t ↑ time i⁺` 时（`∀ᶠ t ∈ 𝓝[<] time i⁺`），`stageAt t` 中与 `p′` HEq 的点标量 `< C`。 -/
 theorem eventually_centerScalar_lt_of_regularCrossing_P6SB2 (H : ObservedHistory.{u})
     (i : Fin H.eventCount) {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier}
     (hcross : (H.event i).RegularCrossing p' q) {C : ℝ}
@@ -71,8 +50,6 @@ theorem eventually_centerScalar_lt_of_regularCrossing_P6SB2 (H : ObservedHistory
   rw [H.scalar_stage_castSucc_of_heq_P6SB2 i hact.symm tt p' y' hy', htt]
   exact ht
 
-/-- **塔尺度 = output 标量（`_P6SB2`，PROVED）**：`σ = time i⁺`、`y ≍ q` ⇒ `R(σ, y) = R_out(q)`
-（`hkappaC_tower_of_fresh_P6KA` 的 `R k` 与 crossing 端标量对齐）。 -/
 theorem towerScale_eq_output_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (σ : Icc (0 : ℝ) H.horizon) (hσ : (σ : ℝ) = H.time i.succ) (y : (H.stageAt σ).Carrier)
     (q : (H.stage i.succ).Carrier) (hyq : HEq y q) :
@@ -87,8 +64,6 @@ theorem towerScale_eq_output_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eventCou
   rw [hσ]
   exact scalar_output_of_stage_P6SB H i hact y q hyq
 
-/-- **② 一般形（`_P6SB2`，PROVED）**：kernel 帧 `(K, j, ts, yG)`（中心标量 `Rc`）上的切片 BCBD +
-eventually 中心可比性 `R(ts, ys) ≤ C·R`（`C > 0`）⇒ driver `hanchor0`（相对 `R`）逐字。 -/
 theorem hanchor0_driver_of_kernel_comparable_P6SB2 (Hs : ℕ → ObservedHistory.{u})
     {K : ℕ → RetainedCoreHistory.{u}} (hHs : Hs = fun n => (K n).toHistory)
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
@@ -120,9 +95,6 @@ theorem hanchor0_driver_of_kernel_comparable_P6SB2 (Hs : ℕ → ObservedHistory
   rw [(K n).scalar_of_incoming_P6X (j n) hact.symm (ts n) (yG n) (ys n) (hyG n), ← hRcn n] at hn
   exact hn
 
-/-- **consumer：R4 第 1 步选点（`_P6SB2`，PROVED）**：塔中心 `y ≍ q`（`σ = time i⁺`，`R = R(σ, y) > 0`）、
-`RegularCrossing p′ q`；若坏时刻 `∃ᶠ t ∈ 𝓝[<] time i⁺`，则可取坏时刻 `t` 使 `stageAt t` 中与 `p′` HEq 的
-中心满足 `R(t, y′) < 2·R`——② 的 `hle` 以 `C = 2` 成立，无 isTracedRegion 输入。 -/
 theorem exists_badTime_comparable_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (σ : Icc (0 : ℝ) H.horizon) (hσ : (σ : ℝ) = H.time i.succ) (y : (H.stageAt σ).Carrier)
     {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier} (hyq : HEq y q)
@@ -142,4 +114,4 @@ theorem exists_badTime_comparable_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eve
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainERowsBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 
-/-!
-# BCG04 / BCG05 / BCG06 on the enhanced boundary chain: the E series (lane B-BCG-ROWS)
-
-Targets §E of `TargetsBoundary-v3.1.lean.txt` on the enhanced chain
-`C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj` (BAUG-D G7); the register clauses are
-`C.std`, the CHOICE validity `C.validity` (with review 76 N76-4's `c 2 < 1/100000`), the derivative
-errors are A3c (`stage_derivative_lt_BAUGD`, BAUG-D G9).
-
-* **`bcg04_on_boundary_chain_BGR`** (E1, whole-block exit, D69-8),
-  `bcg04_scalar_on_boundary_chain_BGR` (E1');
-* **`bcg04_derivative_on_boundary_chain_BGR`** (E2: `|d(u_b − η_b)| ≤ c₂ |v|_g` on the tight band,
-  from A3c and `J_b F_∂ = (η_b, 1)` near `Safe_b`);
-* **`bcg05_on_boundary_chain_BGR`** (E3 with the vanishing marker differential);
-* **`bcg06_on_boundary_chain_BGR`** (E4 with the STRONG component exit, review 76 D76-3: every
-  component satisfies BCG6-K's `BoundaryCuspCoreComponent_BCG6K` — whole inner collar by the
-  jointly smooth all-level relative flow on `W`, labelled `T² × [0, 1]`, outer-boundary label,
-  `frontier C_b = H_b`, `∂C_b = ∂_bW ⊔ H_b` — AND the two-branch geometric output);
-  `bcg06_on_boundary_chain_BCG6K` (frozen two-branch projection); **`bcg06_coreSpec_on_chain_BGR`**
-  (E4b, the direct separated spec from `DP.separated`);
-* **`bcg06_row_BGR`** (BCG06 whole-row candidate: E1 ∧ E2 ∧ E3 ∧ strong E4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +30,6 @@ section Generic
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- `|u_b(w)| ≤ ‖w‖`: the first boundary coordinate is a contraction. -/
 theorem abs_chainBoundaryUCLM_le_BGR (b : κ) (w : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     |chainBoundaryUCLM_BCG6K (ι := ι) b w| ≤ ‖w‖ := by
   rw [← Real.norm_eq_abs]
@@ -61,8 +38,6 @@ theorem abs_chainBoundaryUCLM_le_BGR (b : κ) (w : BlockSpace (fun _ : ι ⊕ κ
     _ ≤ ‖w (Sum.inr b)‖ := WithLp.norm_fst_le (x := w (Sum.inr b))
     _ ≤ ‖w‖ := PiLp.norm_apply_le _ _
 
-/-- **Derivative of `u_b ∘ E − η` against `F`** (generic): if `u_b ∘ F = η` near `x` and `E`, `F`
-are differentiable at `x`, then `|d(u_b ∘ E − η) v| ≤ ‖dE v − dF v‖`. -/
 theorem abs_mvfderiv_chainBoundaryU_sub_le_BGR {E' H' M : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M]
     [ChartedSpace H' M] {E F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {η : M → ℝ} {x : M}
@@ -83,7 +58,6 @@ theorem abs_mvfderiv_chainBoundaryU_sub_le_BGR {E' H' M : Type*} [NormedAddCommG
     ContinuousLinearMap.fderiv, mvfderiv_fun_sub hE hF]
   exact abs_chainBoundaryUCLM_le_BGR b _
 
-/-- `ε_∂ = 20c₂r_∂ < 10⁻⁶` from the `r_∂` block `20(c₂ + 1)r_∂ < 10⁻⁶`. -/
 theorem epsBoundary_lt_BGR {c₂ rd : ℝ} (hrd : 0 < rd) (hrdc : 20 * (c₂ + 1) * rd < 1 / 1000000) :
     20 * c₂ * rd < 1 / 1000000 := by
   have h : 20 * (c₂ + 1) * rd = 20 * c₂ * rd + 20 * rd := by ring
@@ -105,8 +79,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **E1 BCG04 (BI), whole-block exit** (D69-8): isolation `ρ > 20r_∂ ⟹ J_b g_j = J_b F_∂ = 0`,
-the WHOLE physical block `‖J_b(g_j − F_∂)‖ < ε_∂ = 20c₂r_∂`, and on the segment `[F_∂ p, E p]`. -/
 theorem bcg04_on_boundary_chain_BGR {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2) :
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
@@ -135,7 +107,6 @@ theorem bcg04_on_boundary_chain_BGR {rd : ℝ} (hrd : 0 < rd)
         mul_le_mul_of_nonneg_right ht1 (norm_nonneg _)
       _ < 20 * c 2 * rd := by rw [one_mul]; exact h3
 
-/-- **E1' the scalar corollary**: `|u_b(g_j) − u_b(F_∂)| < ε_∂`, `|v_b(g_j) − v_b(F_∂)| < ε_∂`. -/
 theorem bcg04_scalar_on_boundary_chain_BGR {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2) :
     ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
@@ -145,8 +116,6 @@ theorem bcg04_scalar_on_boundary_chain_BGR {rd : ℝ} (hrd : 0 < rd)
           (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd :=
   (C.bcg04_row_BGR hrd hprem).2.1
 
-/-- **E2 BCG04, derivative half on the tight band** (A3c + `C.deriv_bound`): on
-`band ∩ {38 ≤ η_b ≤ 42}`, `|d(u_b ∘ E − η_b) v| ≤ c₂ |v|_g` in the ORIGINAL metric. -/
 theorem bcg04_derivative_on_boundary_chain_BGR :
     ∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand_BAUGA i,
       38 ≤ S.packet.toBoundaryCollarPacket.height i x →
@@ -177,8 +146,6 @@ theorem bcg04_derivative_on_boundary_chain_BGR :
   exact (abs_mvfderiv_chainBoundaryU_sub_le_BGR i hEd hFd hη v).trans
     ((hder x v).trans (mul_le_mul_of_nonneg_right hHd.le (Real.sqrt_nonneg _)))
 
-/-- **E3 BCG05 (BFM)** with the vanishing marker differential: on `Safe_b` the marker of every
-stage output is exactly `1`, and its differential vanishes on the interior of `Safe_b`. -/
 theorem bcg05_on_boundary_chain_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
@@ -197,12 +164,6 @@ theorem bcg05_on_boundary_chain_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1
     exact h1 k i y (interior_subset hy)
   rw [mvfderiv_congr_BCG6K heq, mvfderiv_const]
 
-/-- **E4 BCG06 on the enhanced chain with the STRONG component exit** (review 76 D76-3):
-every component satisfies BCG6-K's per-component clauses (whole inner collar by the jointly
-smooth all-level relative flow on `W`, labelled smooth `T² × [0, 1]` with the outer-boundary label,
-`C_b ∩ ∂W = ∂_bW`, `frontier C_b = H_b`, front in `39.99 < η_b < 40.01` with `v_b = 1` and
-`d(u_b − 40) ≠ 0`, strict markers) AND the two-branch geometric output with the original selected
-zero balls. `c₃ = c 2 < 10⁻⁵` is `C.validity.c_two_lt_E4` (N76-4). -/
 theorem bcg06_on_boundary_chain_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -218,8 +179,6 @@ theorem bcg06_on_boundary_chain_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1
     ((C.bcg04_row_BGR hrd hprem).2.1 3) ((C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3)
     C.bcg04_derivative_on_boundary_chain_BGR
 
-/-- **E4 (frozen two-branch projection)**: the geometric output at `J_b(C.E)` with the original
-selected zero balls (the `.2` of the strong exit `bcg06_on_boundary_chain_BGR`). -/
 theorem bcg06_on_boundary_chain_BCG6K {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -229,8 +188,6 @@ theorem bcg06_on_boundary_chain_BCG6K {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 /
       S.toBoundarySupplyCore.zeroBall_BCG6K :=
   (C.bcg06_on_boundary_chain_BGR hrd hrd4 hrdc hprem hθ).2
 
-/-- **E4b the DIRECT separated exit** (D69-8): `DP.separated` gives BCG6-K's bare spec at
-`J_b(C.E)` with the original selected zero balls (inputs E1 (BI), E2 (BD), E3 (BFM), A3a). -/
 theorem bcg06_coreSpec_on_chain_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -247,9 +204,6 @@ theorem bcg06_coreSpec_on_chain_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1
     C.bcg04_derivative_on_boundary_chain_BGR (fun i j hij => (hsep.1 i j hij).1)
     S.toBoundarySupplyCore.zeroBall_BCG6K (fun z i => hsep.2.1 z.1 z.2 i)
 
-/-- **BCG06, whole-row candidate on the enhanced chain**: E1 (whole-block exit) ∧ E2 (derivative
-half) ∧ E3 (BFM with vanishing marker differential) ∧ E4 (STRONG component exit and two-branch
-output). Premises: the `r_∂` block and `θ < 1/100` only. -/
 theorem bcg06_row_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

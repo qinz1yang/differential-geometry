@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecV3
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyDoubleCuspInst
 
-/-!
-# `BoundaryEnhancedPlaneSpecV3` on the double-cusp supply (lane BAUG-C, G2V3)
-
-New module (V3 copy of the accepted `BoundaryEnhancedPlaneSpecDoubleCusp`, AGZ, which stays unchanged;
-lead decision (B): spec V3 with `radius_mcb` / `preimage_comparable` instead of `scale_kept`).
-
-Non-vacuous use of the boundary enhanced-plane spec (the brief's inhabitant requirement for a new
-interface structure): on the double-cusp standing sequence of BAUG-A G4
-(`lc88_boundarySupply_doubleCusp_BAUGA`, members `T² × [0, 240]` with two boundary components, no
-counterfactual hypothesis), on one tail EVERY member carries a `BoundarySupply` `S` together with a
-parameter slot and the circle / revised-edge / slim stage tables of the stored rows of `S.ba_spec`
-(`S.circleRow_BIF`, `S.edgeRow_BIF`, `S.slimRow_BIF`), each with `BoundaryEnhancedPlaneSpecV3` at the
-given qualities `Γ`, radius factors `sg` and normal errors `eg` (`exists_boundaryEnhancedPlaneSpecV3_stored_BAUGC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -43,10 +28,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The enhanced-plane spec on the double-cusp supply** (non-vacuous use): with BAUG-A G4's
-prefix verbatim (one `A`, then the producer's prefix), for every `0 < δ₀ ≤ δStar` the double-cusp
-sequence has, on one tail, at every member an orientation `oM`, a `BoundarySupply` `S` and the three
-stored-row stage tables with `BoundaryEnhancedPlaneSpecV3` at `(Γ st, sg st, eg st)`. -/
 theorem doubleCusp_boundaryEnhancedPlaneSpecV3_BAUGC
     (K : ℕ) (hK : 10 ≤ K) (Γ sg eg : Fin 3 → ℝ) {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) :

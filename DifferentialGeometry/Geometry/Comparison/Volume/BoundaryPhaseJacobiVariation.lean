@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiRegularity
 
-/-!
-Actual locally smooth phase seeds construct globally smooth angular seed variations.
-Their native incomplete-flow variation fields are smooth Jacobi fields at all existing times.
--/
-
 set_option autoImplicit false
 
 noncomputable section

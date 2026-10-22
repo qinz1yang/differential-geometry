@@ -1,32 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionSetApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleIncidence
 
-/-!
-# FC42 packet H3a, part 3: the rounded union of a cycle is one B1 piece
-
-`unionSet j` (part 2) is relatively OPEN in the closed complement `S = roundedComplement` of the
-open rounded circle region (`exists_isOpen_inter_roundedComplement_eq`): in the cycle's rim charts
-`S` is the `ψ_std ≤ 0` side; elsewhere the other closed pieces (other vertices, other handles, edge
-circles, the closed rim boxes — lane ASM-CYC2's packet H1) avoid a neighbourhood, so `S` is locally
-the cycle's balls and handles plus circle-region points with `ρ = 0`, and the latter are excluded by
-regularity (`ρ > 0` occurs near every zero, and off the boxes `ρ ≤ 0` on the circle region). With
-closedness and connectedness (part 2), `unionSet j` is a component of `S`; the B1-complement
-`exists_pieces_of_interior_superlevel` (defining function on the open domain only) gives the piece
-`roundedUnion j` with range `unionSet j` (`exists_pieceEmbedding_unionSet`), in `W.interior`, whose
-model boundary is the zero level of the COMMON `ρ` (`image_boundary_roundedUnion`, review 42 §3.2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsP_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -47,8 +32,6 @@ namespace CyclePartition
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
   (P : D.CyclePartition)
 
-/-- The closed pieces that cycle `j` must avoid: the other vertices, the other handles, the edge
-circle pieces and the closed unit boxes of all rim charts. -/
 def awaySet (j : Fin P.cnt) : Set W.Carrier :=
   ((⋃ (v : Fin D.vertexCount) (_ : ∀ k, P.ball j k ≠ v), (D.vertex v).image) ∪
     ⋃ (h : Fin D.handleCount) (_ : ∀ k, P.handle j k ≠ h), range (D.handle h).map) ∪
@@ -65,7 +48,6 @@ theorem isClosed_awaySet (j : Fin P.cnt) : IsClosed (P.awaySet j) := by
 
 theorem not_mem_awaySet (j : Fin P.cnt) {x : W.Carrier} (hx : x ∈ P.coreSet j)
     (hT : x ∉ P.rimTargets j) : x ∉ P.awaySet j := by
-  -- the two kinds of points of the core
   have hcases : (∃ k, x ∈ (D.vertex (P.ball j k)).image) ∨
       ∃ k, x ∈ range (D.handle (P.handle j k)).map := by
     rcases hx with hx | hx
@@ -113,7 +95,6 @@ theorem not_mem_awaySet (j : Fin P.cnt) {x : W.Carrier} (hx : x ∈ P.coreSet j)
         exact Set.disjoint_left.mp (D.disjoint_vertex_rimChart_target h b _ hne) hk hhb
       · exact Set.disjoint_left.mp (D.disjoint_handle_rimChart_target h b _ (hcyc k)) hk hhb
 
-/-- Off the pieces to avoid and off the core, a point lies in the circle region, off the boxes. -/
 theorem mem_region_of_not_mem_awaySet (j : Fin P.cnt) {y : W.Carrier} (hy : y ∉ P.awaySet j)
     (hyc : y ∉ P.coreSet j) : y ∈ D.circ.region ∧ y ∉ D.rimCore := by
   refine ⟨?_, fun h => hy (Or.inr (Or.inr h))⟩
@@ -137,7 +118,6 @@ theorem mem_region_of_not_mem_awaySet (j : Fin P.cnt) {y : W.Carrier} (hy : y �
   · exact (hy (Or.inr (Or.inl hE))).elim
   · exact hR
 
-/-- **Pointwise relative openness of the rounded union in the closed complement.** -/
 theorem eventually_mem_unionSet (j : Fin P.cnt) {x : W.Carrier} (hx : x ∈ P.unionSet j) :
     ∀ᶠ y in 𝓝 x, y ∈ D.roundedComplement → y ∈ P.unionSet j := by
   by_cases hT : x ∈ P.rimTargets j
@@ -183,7 +163,6 @@ theorem eventually_mem_unionSet (j : Fin P.cnt) {x : W.Carrier} (hx : x ∈ P.un
       exact (rounding_le_zero_iff_of_not_mem_rimCore (y := ⟨z, hzd⟩) hzC).mpr hzR
     linarith
 
-/-- **The rounded union is relatively open in the closed complement.** -/
 theorem exists_isOpen_inter_roundedComplement_eq (j : Fin P.cnt) :
     ∃ O : Set W.Carrier, IsOpen O ∧ O ∩ D.roundedComplement = P.unionSet j := by
   refine ⟨{x | ∀ᶠ y in 𝓝 x, y ∈ D.roundedComplement → y ∈ P.unionSet j},
@@ -194,9 +173,6 @@ theorem exists_isOpen_inter_roundedComplement_eq (j : Fin P.cnt) :
   · intro x hx
     exact ⟨P.eventually_mem_unionSet j hx, P.unionSet_subset_roundedComplement j hx⟩
 
-/-- **H3a.** The rounded union of cycle `j` is one B1 piece of the closed complement of the open
-rounded circle region: a `PieceEmbedding` with range exactly `unionSet j`, whose model boundary is
-the zero level of the COMMON defining function `ρ = rounding ∘ proj`. -/
 theorem exists_pieceEmbedding_unionSet (j : Fin P.cnt) :
     ∃ U : PieceEmbedding W, range U.map = P.unionSet j ∧
       ∀ q, (𝓡∂ 3).IsBoundaryPoint q ↔
@@ -261,7 +237,6 @@ theorem exists_pieceEmbedding_unionSet (j : Fin P.cnt) :
     · exact hc
   · exact Or.inr
 
-/-- The rounded union of cycle `j` as a piece (H3a). -/
 def roundedUnion (j : Fin P.cnt) : PieceEmbedding W :=
   (P.exists_pieceEmbedding_unionSet j).choose
 
@@ -274,8 +249,6 @@ theorem roundedUnion_isBoundaryPoint_iff {j : Fin P.cnt} {q : (P.roundedUnion j)
       D.circ.roundedFunction ((P.roundedUnion j).map q) = 0) :=
   (P.exists_pieceEmbedding_unionSet j).choose_spec.2 q
 
-/-- **(H3-boundary)** The boundary of the rounded union is its part of the zero level of the
-common defining function `ρ`. -/
 theorem image_boundary_roundedUnion (j : Fin P.cnt) :
     (P.roundedUnion j).map '' (𝓡∂ 3).boundary (P.roundedUnion j).Piece =
       P.unionSet j ∩ {x | x ∈ D.circ.domain ∧ D.circ.roundedFunction x = 0} := by
@@ -297,4 +270,4 @@ end CyclePartition
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

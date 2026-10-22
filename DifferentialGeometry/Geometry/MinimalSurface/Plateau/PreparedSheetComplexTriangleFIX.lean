@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 
-/-!
-# S-MY-FIX G2：平坦标准盘 fixture 的 source 侧（`T`、`α`，`_FIX`）
-
-R9 新模型（`PreparedSheetComplexFIX.lean`）对平坦标准盘 `z ↦ (Re z, Im z, 0)` 的 witness 的 **ℂ 侧**数据：
-
-* **`T`** = 三角形 `Δ = conv{(-1,-1), (2,-1), (-1,2)}`（重心在原点）的边界复形 `simplexBoundary Δ`
-  以原点为 apex 的 `coneComplex`：三个三角形 `{0, vᵢ, vⱼ}`；`|T| = Δ = {g ≤ 1}`，`g` 是 `Δ` 的 gauge
-  `g z = max (-Re z) (-Im z) (Re z + Im z)`。
-* **`α`** = 径向 gauge 映射 `α z = (g z / ‖z‖) • z`（`Δ → D̄`，`‖α z‖ = g z`）。逆有显式闭式
-  `w ↦ (‖w‖ / g w) • w`，故双射 / 边界对边界是初等估计；`α` 在原点（`T` 的顶点）处是 cusp 型奇点，
-  正好落在 (S3) 允许的“顶点例外”里；Lipschitz 常数 `6`（`norm_radialGrid_sub_le_FIX`）。
-* 每个 2-面 `{0, vᵢ, vⱼ}` 上 `g = ℓ`（`ℓ` 是线性泛函），所以 `α` 在该面上等于扇区公式
-  `ψ_ℓ z = (ℓ z / ‖z‖) • z`（`C^∞` on `z ≠ 0`），且 `χ_ℓ w = (‖w‖ / ℓ w) • w` 是它在 `{ℓ > 0}` 上的
-  左逆，故导数单射（`injective_fderiv_sectorMap_FIX`，不需要显式 Jacobian）。
-
-与 scratch 冻结文本（`R09.lean:251`）的偏差：scratch 用“正方形两三角剖分 + elliptical grid map”；这里换成
-“三角形 cone 剖分 + 径向 gauge 映射”，因为后者双射 / Lipschitz 的证明是初等的，且 `|T|` 的描述由库里的
-`coneComplex_space_eq_of_convex` 直接给出。notion 本身（22 字段）逐字不变。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,7 +12,6 @@ open scoped Topology ContDiff NNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 三角形 `Δ = conv{(-1,-1), (2,-1), (-1,2)}`（重心在原点）的 gauge：`Δ = {g ≤ 1}`。 -/
 def triGauge_FIX (z : ℂ) : ℝ := max (max (-z.re) (-z.im)) (z.re + z.im)
 
 theorem triGauge_zero_FIX : triGauge_FIX 0 = 0 := by simp [triGauge_FIX]
@@ -83,7 +62,6 @@ theorem triGauge_le_FIX (z : ℂ) : triGauge_FIX z ≤ 2 * ‖z‖ := by
   rw [triGauge_zero_FIX, sub_zero, sub_zero] at this
   exact (le_abs_self _).trans this
 
-/-- `α`：径向 gauge 映射 `z ↦ (g z / ‖z‖) • z`（`Δ → D̄`）。 -/
 def radialGrid_FIX (z : ℂ) : ℂ := (triGauge_FIX z / ‖z‖) • z
 
 theorem radialGrid_zero_FIX : radialGrid_FIX 0 = 0 := by simp [radialGrid_FIX]
@@ -94,7 +72,6 @@ theorem norm_radialGrid_FIX (z : ℂ) : ‖radialGrid_FIX z‖ = triGauge_FIX z 
   · have hn : 0 < ‖z‖ := norm_pos_iff.mpr hz
     rw [radialGrid_FIX, norm_smul, Real.norm_of_nonneg (div_nonneg (triGauge_nonneg_FIX z) hn.le)]
     field_simp
-
 
 theorem radialGrid_injective_FIX : Function.Injective radialGrid_FIX := by
   intro z w hzw
@@ -160,7 +137,6 @@ theorem radialGrid_surjOn_FIX :
   rw [show ‖u‖ / (‖u‖ / triGauge_FIX u * ‖u‖) * (‖u‖ / triGauge_FIX u) = 1 by field_simp,
     one_smul]
 
-
 theorem norm_radialGrid_sub_le_aux_FIX {z w : ℂ} (h : ‖w‖ ≤ ‖z‖) :
     ‖radialGrid_FIX z - radialGrid_FIX w‖ ≤ 6 * ‖z - w‖ := by
   have hn := norm_nonneg (z - w)
@@ -222,13 +198,8 @@ theorem radialGrid_lipschitz_FIX : LipschitzWith 6 radialGrid_FIX :=
     rw [dist_eq_norm, dist_eq_norm]
     exact_mod_cast norm_radialGrid_sub_le_FIX z w
 
-
-/-! ## 扇区公式 `ψ_ℓ z = (ℓ z / ‖z‖) • z` 及其左逆 `χ_ℓ w = (‖w‖ / ℓ w) • w` -/
-
-/-- 扇区上的公式 `ψ_ℓ z = (ℓ z / ‖z‖) • z`。 -/
 def sectorMap_FIX (ℓ : ℂ →L[ℝ] ℝ) (z : ℂ) : ℂ := (ℓ z / ‖z‖) • z
 
-/-- 左逆 `χ_ℓ w = (‖w‖ / ℓ w) • w`。 -/
 def sectorInv_FIX (ℓ : ℂ →L[ℝ] ℝ) (w : ℂ) : ℂ := (‖w‖ / ℓ w) • w
 
 theorem contDiffAt_sectorMap_FIX (ℓ : ℂ →L[ℝ] ℝ) {z : ℂ} (hz : z ≠ 0) :
@@ -286,8 +257,6 @@ theorem injective_fderiv_sectorMap_FIX (ℓ : ℂ →L[ℝ] ℝ) {z : ℂ} (hz :
   rw [← h] at e2
   exact e1.trans e2.symm
 
-
-/-- 一次齐次连续函数的 `{F ≤ 1}` 的 frontier 含 `{F = 1}`（沿射线外推）。 -/
 theorem mem_frontier_sublevel_FIX {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {F : X → ℝ} (hF : Continuous F) (hhom : ∀ (t : ℝ) (x : X), 0 ≤ t → F (t • x) = t * F x)
     {x : X} (hx : F x = 1) : x ∈ frontier {y : X | F y ≤ 1} := by
@@ -306,7 +275,6 @@ theorem mem_frontier_sublevel_FIX {X : Type*} [NormedAddCommGroup X] [NormedSpac
   rw [hhom _ _ (by linarith), hx] at h2
   linarith
 
-
 theorem affineIndependent_triple_FIX {E : Type*} [AddCommGroup E] [Module ℝ E] [DecidableEq E]
     {a b c : E} (h : AffineIndependent ℝ ![a, b, c]) :
     AffineIndependent ℝ ((↑) : ({a, b, c} : Finset E) → E) := by
@@ -323,7 +291,6 @@ theorem affineIndependent_triple_FIX {E : Type*} [AddCommGroup E] [Module ℝ E]
   rw [← this] at h
   exact (affineIndependent_equiv e).mp h
 
-/-- 三个顶点：`Δ` 的重心在原点。 -/
 def triV1_FIX : ℂ := ⟨-1, -1⟩
 def triV2_FIX : ℂ := ⟨2, -1⟩
 def triV3_FIX : ℂ := ⟨-1, 2⟩
@@ -341,7 +308,6 @@ theorem triVerts_indep_FIX : AffineIndependent ℝ ((↑) : triVerts_FIX → ℂ
   simp [triV1_FIX, triV2_FIX, triV3_FIX] at h1 h2
   intro i
   fin_cases i <;> simp <;> linarith
-
 
 theorem triVerts_card_FIX : triVerts_FIX.card = 3 := by
   have h12 : triV1_FIX ≠ triV2_FIX := by
@@ -411,8 +377,6 @@ theorem convexHull_triVerts_FIX :
       · simp only [Complex.add_im, Complex.smul_im, smul_eq_mul, triV1_FIX, triV2_FIX, triV3_FIX]
         ring
 
-
-/-- 三角形边界复形（三条边 + 三个顶点）。 -/
 def triBoundary_FIX : Geometry.SimplicialComplex ℝ ℂ :=
   simplexBoundary triVerts_FIX triVerts_indep_FIX
 
@@ -435,7 +399,6 @@ theorem isConeBase_tri_FIX : IsConeBase (0 : ℂ) triBoundary_FIX :=
     (triVerts_FIX.finite_toSet.isCompact_convexHull ℝ).isClosed zero_mem_interior_triSet_FIX _
     frontier_triSet_FIX.ge
 
-/-- source 复形 `T`：以原点为中心、对三角形 `Δ` 的边界做 cone 的三三角形剖分。 -/
 def triComplex_FIX : Geometry.SimplicialComplex ℝ ℂ := coneComplex isConeBase_tri_FIX
 
 theorem triComplex_space_FIX : triComplex_FIX.space = {z : ℂ | triGauge_FIX z ≤ 1} := by
@@ -458,7 +421,6 @@ theorem triComplex_face_card_three_FIX {s : Finset ℂ} (hs : s ∈ triComplex_F
   · rw [h] at hc; simp at hc
   · exact ⟨σ, hσ, hs⟩
 
-
 theorem triGauge_convex_FIX {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (x y : ℂ) :
     triGauge_FIX (a • x + b • y) ≤ a * triGauge_FIX x + b * triGauge_FIX y := by
   have hx1 := triGauge_ge_re_FIX x
@@ -475,7 +437,6 @@ theorem triGauge_convex_FIX {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (x y : ℂ
       mul_le_mul_of_nonneg_left hx2 ha, mul_le_mul_of_nonneg_left hy2 hb,
       mul_le_mul_of_nonneg_left hx3 ha, mul_le_mul_of_nonneg_left hy3 hb]
 
-/-- 在以 `s` 为顶点集的扇区上，`g` 等于线性泛函 `ℓ`（`ℓ ≤ g` 处处成立，顶点上取等）。 -/
 theorem triGauge_eq_on_hull_FIX {s : Finset ℂ} {ℓ : ℂ →L[ℝ] ℝ}
     (hle : ∀ z, ℓ z ≤ triGauge_FIX z) (hv : ∀ v ∈ s, triGauge_FIX v = ℓ v) :
     ∀ z ∈ convexHull ℝ (s : Set ℂ), triGauge_FIX z = ℓ z := by
@@ -532,9 +493,6 @@ theorem triFace_sector_FIX {σ : Finset ℂ} (hσ : σ ∈ triBoundary_FIX.faces
         · rw [triGauge_V2_FIX]; norm_num [triV2_FIX]
         · exact absurd rfl hne
 
-
-/-! ## `α` 的字段（对 `T = triComplex_FIX`） -/
-
 theorem triComplex_dim_le_FIX : ∀ s ∈ triComplex_FIX.faces, s.card ≤ 3 := by
   intro s hs
   have h := (triComplex_FIX.indep hs).card_le_finrank_succ
@@ -573,7 +531,6 @@ theorem uniqueDiffOn_hull_face_FIX {s : Finset ℂ} (hs : s ∈ triComplex_FIX.f
     (by rw [Fintype.card_coe, hc, Complex.finrank_real_complex])
   simpa using h
 
-
 theorem radialGrid_eqOn_sector_FIX {s : Finset ℂ} {ℓ : ℂ →L[ℝ] ℝ}
     (hle : ∀ z, ℓ z ≤ triGauge_FIX z) (hv : ∀ v ∈ s, triGauge_FIX v = ℓ v) :
     EqOn radialGrid_FIX (sectorMap_FIX ℓ) (convexHull ℝ (s : Set ℂ)) := fun z hz => by
@@ -607,6 +564,5 @@ theorem radialGrid_rank_FIX : ∀ s ∈ triComplex_FIX.faces, s.card = 3 →
     DifferentiableAt.fderivWithin ((contDiffAt_sectorMap_FIX ℓ hz0).differentiableAt (by simp))
       (uniqueDiffOn_hull_face_FIX hs hc z hz.1)]
   exact injective_fderiv_sectorMap_FIX ℓ hℓz
-
 
 end DifferentialGeometry.Geometry

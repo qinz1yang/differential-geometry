@@ -997,5 +997,4 @@ theorem exists_closing_arc_homotopy_field_neighborhood_of_saddle_rectangle
     (B (saddleBandLevelCurve s (τ (r, t)) σ (v u))) = _
   rw [hθ t (v u) huouter, one_smul, (hd'.congr_of_eventuallyEq hevent).deriv]
 
-
 end DifferentialGeometry.Topology.PlanarJordan

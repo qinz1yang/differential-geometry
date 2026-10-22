@@ -1,22 +1,13 @@
 import DifferentialGeometry.Geometry.Thurston.CyclicFibre
 
-/-!
-# Cyclic affine deck recognition on the original carrier model
-
-The original empty-boundary carrier is recharted by its actual closed-model diffeomorphism.
-The same affine action and covering fibres produce the constructed whole torus fibre there.
-Its raw graph presentation is transported back along that diffeomorphism to the same original
-carrier, in any universe and for either original model kind. This is the cyclic case only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Module Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open Set Module Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 universe u
 
@@ -36,7 +27,7 @@ theorem rawGraphPresentation_of_cyclicAffineCover
       0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearEquiv.toLinearMap)
     (hcyclic : IsCyclic (affineLinearHom.comp G.subtype).range) :
     Nonempty (RawGraphPresentation W) := by
-  obtain ⟨Q, d, _hdo⟩ := Assembly.exists_closedModel_of_boundary_eq_empty W hboundary
+  obtain ⟨Q, d, _hdo⟩ := GraphManifold.exists_closedModel_of_boundary_eq_empty W hboundary
   have hp' : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (d ∘ p) := by
     intro x
     exact (hp x).comp (𝓡 3) Q.Carrier (d.isLocalDiffeomorph (p x))
@@ -48,4 +39,4 @@ theorem rawGraphPresentation_of_cyclicAffineCover
   obtain ⟨A⟩ := hRaw
   exact nonempty_rawGraphPresentation_of_carrierDiffeomorph A d.symm
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

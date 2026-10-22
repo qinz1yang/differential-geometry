@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthDriverGuarded2TruncDTHFT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthChainCgDC
 
-/-!
-# HFINDT G3：截断 driver 的 Cg 版（`_DC`）的 final 条件形孪生（`_HFT`）
-
-`P6DepthDriverGuarded2TruncCgDC` 两个定理逐字（生成器断言替换），改法同 HFINDT G2：删 `hfin`，
-`G` / `hG` / `hpinchF` / `hderF` 条件形，`hbcadC` ⇐ `hbcadC_final_of_guarded2T_HFT (Cg := Cg)`。
-结论逐字同原件。PROVED，无新 binder。生成器 `build-logs/scratch/HFINDT/gen/gT4.py`
-（源 sha256 `cdbdc63f4629c90b64b0f783af3b6f14cac1ab9d0e638ea01249cbc347cf23e5`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,24 +10,22 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **driver 截断 final 条件形孪生，阈值 `Cg·R` 版（`_guarded2T_Cg_HFT`）**：`…guarded2T_Cg_DC` 逐字，
-删 `hfin`，final 数据条件形；`hbcadC` ⇐ `hbcadC_final_of_guarded2T_HFT (Cg := Cg)`。结论逐字。 -/
 theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2T_Cg_HFT
     {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}}
     {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ind : ℕ → ℕ)
     (c : ℕ → ℝ)
     (hc : ∀ n, 0 < c n)
@@ -148,7 +137,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2T_Cg_HFT
     (r : ℕ → ℝ)
     (hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (ts n : ℝ))
     (htime : ∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ᶠ n in atTop, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
+    (hsmall : ∀ᶠ n in atTop, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
     (hclock : ∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {pF : CutoffParameters}
@@ -253,7 +242,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2T_Cg_HFT
               (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage τ) τ) zz b))
     {rX : ℝ}
     (hrX : 0 < rX)
-    (hsmallX : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) rX)
+    (hsmallX : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) rX)
     (hclockX : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (hRa : ∀ n, 1 ≤ R n * aSeed n)
     (T₀X : ℕ → ℝ)
@@ -308,13 +297,11 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2T_Cg_HFT
     recordsK (Filter.Eventually.of_forall hcanK) hordE hradE hsep hT₀
   exact hmain (hacc_ev ε₀ hε₀)
 
-/-- **子列重索引截断孪生的 final 条件形，`Cg·R` 版（`_Cg_HFT`）**：`forall_subseq_…guarded2T_Cg_DC` 逐字，
-删 `hfin`，final 数据条件形。结论逐字。 -/
 theorem forall_subseq_depthExtendable_of_guarded2T_Cg_HFT
     {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}}
     {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ind : ℕ → ℕ)
     (c : ℕ → ℝ)
     (hc : ∀ n, 0 < c n)
@@ -426,7 +413,7 @@ theorem forall_subseq_depthExtendable_of_guarded2T_Cg_HFT
     (r : ℕ → ℝ)
     (hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (ts n : ℝ))
     (htime : ∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ᶠ n in atTop, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
+    (hsmall : ∀ᶠ n in atTop, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
     (hclock : ∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {pF : CutoffParameters}
@@ -531,7 +518,7 @@ theorem forall_subseq_depthExtendable_of_guarded2T_Cg_HFT
               (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage τ) τ) zz b))
     {rX : ℝ}
     (hrX : 0 < rX)
-    (hsmallX : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) rX)
+    (hsmallX : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) rX)
     (hclockX : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (hRa : ∀ n, 1 ≤ R n * aSeed n)
     (T₀X : ℕ → ℝ)
@@ -580,13 +567,6 @@ theorem forall_subseq_depthExtendable_of_guarded2T_Cg_HFT
     (fun n => hRa (φ n)) (fun n => T₀X (φ n)) (fun n => hT₀X (φ n)) (fun n => hOldX (φ n))
   exact ⟨ψ, hψ, fun T hT => hD T hT⟩
 
-/-- consumer：J8 取 `Cg := 8` 时两件孪生可实例化。 -/
-example : True := by
-  have _h1 := @exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2T_Cg_HFT.{u} 8
-    (by norm_num)
-  have _h2 := @forall_subseq_depthExtendable_of_guarded2T_Cg_HFT.{u} 8 (by norm_num)
-  trivial
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -111,6 +111,6 @@ theorem antitoneOn_scaled_action_sub_dim_mul_sq_on_Ioc_of_compact_free_endpoint_
     (fun c hc => hconf c (hsub hc)) (fun c hc => hmin c (hsub hc))
   exact hanti ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

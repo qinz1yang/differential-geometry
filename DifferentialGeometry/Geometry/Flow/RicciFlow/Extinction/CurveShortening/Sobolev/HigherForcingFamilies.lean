@@ -21,7 +21,7 @@ open private
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 open private
   referenceCircleSymmetricCoefficientFacts
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
 open private
   DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace from
@@ -171,7 +171,6 @@ private theorem reference_exists_tendsto_forcing_successor
 end DifferentialGeometry.Analysis.Parabolic
 
 end
-
 
 noncomputable section
 
@@ -324,7 +323,6 @@ private theorem reference_selected_forcing_successor
 end DifferentialGeometry.Analysis.Parabolic
 
 end
-
 
 noncomputable section
 
@@ -747,7 +745,6 @@ private theorem reference_exists_continuousOn_sobolev_forcing_successor_timeShif
 end DifferentialGeometry.Analysis.Parabolic
 
 end
-
 
 noncomputable section
 

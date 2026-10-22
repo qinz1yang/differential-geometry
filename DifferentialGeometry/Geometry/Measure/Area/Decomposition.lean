@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
-
-
 noncomputable section
 
 open Manifold DifferentialGeometry MeasureTheory Set
@@ -12,8 +10,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 theorem riemannianArea_finite_decomposition (g : SmoothRiemannianMetric I M)
     (u : ℂ → M) {ι : Type*} [Fintype ι] (s : ι → Set ℂ)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeReaction
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -8,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Analysis.Parabolic
@@ -180,15 +181,12 @@ def shiHigherStepBound (d m : ℕ) (T Astar eps : Real) : Real :=
   bernsteinMaximumBound (shiHigherBernsteinCoeff Astar)
       (shiHigherBernsteinConst d m T Astar) eps T / shiHigherShift Astar
 
-
 theorem one_le_shiHigherShift (Astar : Real) : 1 ≤ shiHigherShift Astar := by
   unfold shiHigherShift
   nlinarith [sq_nonneg Astar]
 
-
 theorem shiHigherShift_pos (Astar : Real) : 0 < shiHigherShift Astar :=
   lt_of_lt_of_le zero_lt_one (one_le_shiHigherShift Astar)
-
 
 theorem shiHigherLYCoeff_nonneg {T : Real} (hT : 0 ≤ T) (d m : ℕ) (Astar : Real) :
     0 ≤ shiHigherLYCoeff d m T Astar := by
@@ -202,7 +200,6 @@ theorem shiHigherLYCoeff_nonneg {T : Real} (hT : 0 ≤ T) (d m : ℕ) (Astar : R
     exact mul_nonneg (mul_nonneg hc h2) h3
   linarith
 
-
 theorem shiHigherLXConst_nonneg {Astar : Real} (hA : 0 ≤ Astar) (d m : ℕ) :
     0 ≤ shiHigherLXConst d m Astar := by
   have hc := rmTowerCost_nonneg d m
@@ -210,7 +207,6 @@ theorem shiHigherLXConst_nonneg {Astar : Real} (hA : 0 ≤ Astar) (d m : ℕ) :
   unfold shiHigherLXConst
   have h2 : (0 : Real) ≤ (m : Real) + 1 := by linarith
   exact mul_nonneg (mul_nonneg hc h2) (by positivity)
-
 
 theorem shiHigherFConst_nonneg {T Astar : Real} (hT : 0 ≤ T) (hA : 0 ≤ Astar) (d m : ℕ) :
     0 ≤ shiHigherFConst d m T Astar := by
@@ -226,12 +222,10 @@ theorem shiHigherFConst_nonneg {T Astar : Real} (hT : 0 ≤ T) (hA : 0 ≤ Astar
   have h5 : (0 : Real) ≤ shiHigherLXConst d m Astar * T := mul_nonneg h2 hT
   linarith
 
-
 theorem shiHigherBernsteinCoeff_pos (Astar : Real) : 0 < shiHigherBernsteinCoeff Astar := by
   have h : (0 : Real) < 5 * (1 + 5 * Astar ^ 2) ^ 2 := by positivity
   unfold shiHigherBernsteinCoeff
   positivity
-
 
 theorem shiHigherBernsteinConst_nonneg {T Astar : Real} (hT : 0 ≤ T) (hA : 0 ≤ Astar)
     (d m : ℕ) : 0 ≤ shiHigherBernsteinConst d m T Astar := by
@@ -1182,4 +1176,4 @@ theorem tpow_succ_mul_nablaKRm04NormSqIntrinsic_le_of_fixedCutoff
 
 end CutoffConsequence
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

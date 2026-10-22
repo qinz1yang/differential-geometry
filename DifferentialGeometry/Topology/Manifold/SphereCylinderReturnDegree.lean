@@ -32,7 +32,6 @@ private theorem normalFirstOrientation_eq_neg_of_map_neg
   have h' : o' = -(Orientation.map (Fin 3) g o) := by rw [h]; exact (_root_.neg_neg o').symm
   rw [h', normalFirstOrientation_neg, normalFirstOrientation_map]
 
-
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := E2 × ℝ

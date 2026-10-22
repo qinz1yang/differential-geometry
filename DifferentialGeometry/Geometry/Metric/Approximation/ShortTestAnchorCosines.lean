@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchors
 
-/-!
-# Prescribed anchor comparison for half-unit tested segments
-
-A lower bound of one half for the tested length keeps the genuine coarse-source
-anchors and allows the physical length cutoff of a scale near one.
--/
-
 set_option autoImplicit false
 
 open Set Metric
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem square_error {a b η S : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hbS : b ≤ S) (he : |a - b| ≤ η) : |a ^ 2 - b ^ 2| ≤ η * (2 * S + η) := by
@@ -164,4 +157,4 @@ theorem supplied_negative_anchor_short_comparison {X Y : Type*}
   ring
 
 end KleinerLottApprox
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

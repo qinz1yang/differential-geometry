@@ -5,27 +5,17 @@ import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# CH12-S108, group 1 (part 1): h-length of the vertical collar segment
-
-For a `NormalizedNeck h δ k`, the vertical segment `t ↦ chart (y, t)`, `t ∈ [0, z]`, `z < δ⁻¹`, has
-`h`-length at most `√(2 / scale) * z` (speed `≤ √((1+δ)/q) ≤ √(2/q)`; the normalized metric is
-`δ`-close to the round cylinder on the closed test region and the vertical unit vector has round
-norm 1).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Bundle Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- The vertical collar curve `t ↦ (y, clamp t)` into the central domain (a function, not a hypothesis). -/
 def collarCurve_S108 (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z < δ⁻¹) :
     ℝ → neckCentralDomain δ := fun t =>
   ⟨⟨(y, max 0 (min t z)), by
@@ -54,7 +44,6 @@ theorem collarCurve_val_of_mem_S108 (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) {z 
     (((collarCurve_S108 δ hδ y z hz t).1 : neckBuffer δ) : NeckCylinder) = (y, t) := by
   rw [collarCurve_val_S108, min_eq_left ht.2, max_eq_right ht.1]
 
-/-- The vertical unit vector `(0, 1)` has round-cylinder norm `1`. -/
 theorem roundCylinder_vertical_S108 (x : NeckCylinder) (V : TangentSpace NeckCylinderModel x)
     (h1 : V.1 = 0) (h2 : V.2 = 1) : roundCylinderMetric.inner x V V = 1 := by
   rw [roundCylinderMetric_eq_geometry, DifferentialGeometry.Geometry.Metric.roundCylinderMetric_inner,
@@ -77,9 +66,6 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
   classical
   set γ := collarCurve_S108 δ N.delta_pos y z hzδ
   have hq := N.scale_pos
-  -- Proof-local instance cache.  Every `TangentSpace`-typed expression below re-triggers the
-  -- same deep instance searches; binding the searched instances once (transparently, locally)
-  -- repeats no statement and changes no declaration, attribute or global instance priority.
   letI : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
   letI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
   letI : T2Space (neckBuffer δ) := inferInstance
@@ -173,4 +159,4 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
     _ = ENNReal.ofReal (Real.sqrt (2 / N.scale) * z) := by
         rw [sub_zero, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

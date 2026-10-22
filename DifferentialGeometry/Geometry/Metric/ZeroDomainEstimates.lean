@@ -3,19 +3,11 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Compactness.Compact
 
-/-! ZSP02 (master207B, B:6374): estimates for the actual compact zero domains.
-(ZR) radial localization of the adjusted marker/ratio set; the enclosing annulus lies strictly
-inside it; (ZC) the quotient-rule estimate for the adjusted ratio; and the point-set facts:
-the core-ball union is closed, compact, and the domains are pairwise disjoint. All quantities are
-in `R` units where the blueprint uses them. -/
-
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- (ZR): marker at least `.9R` forces the original cutoff above `.899`; ratio at most `.4` forces
-`η < .402`; ratio exactly `.4` forces `|η - .4| < .002`. Block errors are `< δR`. -/
 theorem zero_domain_radial_bounds {R ζ η u v δ : ℝ} (hR : 0 < R) (hδ : δ < 1 / 1000)
     (hu : |u - R * ζ * η| < δ * R) (hv : |v - R * ζ| < δ * R)
     (hv9 : 9 / 10 * R ≤ v) :
@@ -42,8 +34,6 @@ theorem zero_domain_radial_bounds {R ζ η u v δ : ℝ} (hR : 0 < R) (hδ : δ 
     nlinarith
   · linarith [hupper heq.le]
 
-/-- The enclosing annulus `.32 ≤ d ≤ .38` (where `η < .381` and the cutoff is one) lies in the
-interior of the marker/ratio set: marker above `.999R`, ratio strictly below `.4`. -/
 theorem zero_domain_annulus_ratio_lt {R η u v δ : ℝ} (hR : 0 < R) (hδ : δ < 1 / 1000)
     (hη : η < 381 / 1000) (hu : |u - R * η| < δ * R) (hv : |v - R| < δ * R) :
     999 / 1000 * R < v ∧ u < 4 / 10 * v := by
@@ -55,8 +45,6 @@ theorem zero_domain_annulus_ratio_lt {R η u v δ : ℝ} (hR : 0 < R) (hδ : δ 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- (ZC): with `|v - 1| < δ ≤ c₃`, `‖Du - Dη‖ < c₃`, `‖Dv‖ < c₃`, `‖Dη‖ ≤ 1 + ε₀` and
-`|u/v| < .502`, the ratio `u/v` has derivative within `3 c₃` of `Dη`. -/
 theorem hasFDerivAt_div_and_norm_sub_lt {u v : E → ℝ} {Du Dv Dη : E →L[ℝ] ℝ} {x : E}
     {c₃ δ ε₀ : ℝ} (hu : HasFDerivAt u Du x) (hv : HasFDerivAt v Dv x)
     (hDu : ‖Du - Dη‖ < c₃) (hDv : ‖Dv‖ < c₃) (hDη : ‖Dη‖ ≤ 1 + ε₀)
@@ -109,7 +97,6 @@ theorem hasFDerivAt_div_and_norm_sub_lt {u v : E → ℝ} {Du Dv Dη : E →L[�
     nlinarith
   nlinarith
 
-/-- The core-ball union is the closed-ball union when the annulus `[t, s)` lies in `C`. -/
 theorem ball_union_eq_closedBall_union {X : Type*} [PseudoMetricSpace X] {p : X} {t s : ℝ}
     (hts : t < s) {C : Set X} (hann : ∀ y, t ≤ dist y p → dist y p < s → y ∈ C) :
     ball p s ∪ C = closedBall p t ∪ C := by
@@ -130,7 +117,6 @@ theorem isCompact_closedBall_union_of_isClosed {X : Type*} [PseudoMetricSpace X]
     IsCompact (closedBall p t ∪ C) :=
   (isClosed_closedBall.union hC).isCompact
 
-/-- Disjointness of the zero domains from their inclusion in disjoint balls. -/
 theorem pairwise_disjoint_of_subset_ball {X ι : Type*} [PseudoMetricSpace X] (Z : ι → Set X)
     (p : ι → X) (R : ι → ℝ) (hZ : ∀ i, Z i ⊆ ball (p i) (42 / 100 * R i))
     (hR : ∀ i, 0 ≤ R i)
@@ -143,4 +129,4 @@ theorem pairwise_disjoint_of_subset_ball {X ι : Type*} [PseudoMetricSpace X] (Z
     ball_subset_ball (by nlinarith [hR j])
   exact (hdisj hij).mono ((hZ i).trans hi) ((hZ j).trans hj)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

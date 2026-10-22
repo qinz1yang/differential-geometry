@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinatePullb
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
-/-!
-# LFR14 consumer adapter (a): a quasi-inverse of the SAME comparison maps
-
-The external review of the LFR14 design (`build-logs/inbox/review-lfr14.md` §2 on LFR15, item 5(a)
-of the dispositions): the coordinate tracking of LFR15 (A:26086) must use approximations paired with
-the ACTUAL maps `jᵢ` of LFR14, not an unrelated family taken from `PointedGHConverges`. T0 hides
-its own approximations, so they are rebuilt from T0's clauses: pointedness, distortion `→ 0`,
-injectivity on the sources and the strict-radius coverage give, on buffer balls, an EXACT left
-inverse `hᵢ` of `jᵢ`, which is a pointed ball approximation `X_{φ i} ⊇ B(pᵢ,Rᵢ) → N` with
-`Rᵢ → ∞`, `εᵢ → 0`.
-
-* `exists_pointedBallApprox_of_injOn_of_distortion`: one map; the inverse of an injective map with
-  distortion `< ε` on `B(q,b)` whose image covers `B̄(p,R)` is a pointed ball approximation.
-* `exists_quasiInverse_of_comparison_maps`: a sequence; after a finite index shift `T` (for early
-  indices no pointed ball approximation need exist at any scale) the inverses form a sequence with
-  `Rᵢ → ∞`, `εᵢ → 0`, `jᵢ` maps bounded sets into the balls, and `hᵢ ∘ jᵢ = id` eventually on every
-  bounded set. Diagonal: `Filter.exists_tendsto_atTop_eventually_diagonal`.
-* `exists_finite_cheeger_gromov_limit_with_quasiInverse`: T0 (re-indexed by the shift) together with
-  such quasi-inverses of its own maps `j i`.
-* `exists_finite_cheeger_gromov_limit_with_coordinate_pullback` (LFR15, coordinate clause): T0's
-  limit `N` with LFR15's splittings `Φᵢ` of the sources is an exact product `F × W`, and
-  `(Φᵢ ∘ jᵢ)_F → e_F` uniformly on bounded sets for the SAME `jᵢ`. This removes the DATA arguments
-  (`f`, `j`, `hdom`, `hround`) of `exists_product_limit_with_coordinate_pullback`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,15 +13,11 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 universe u v w
 
-/-- **Inverse of an almost isometric injective map.** If `f q = p`, `f` is injective with
-distortion `< ε` on `B(q,b)` and `f (B(q,b)) ⊇ B̄(p,R)`, with `0 < ε < R` and `R + ε ≤ b`, then the
-inverse of `f` on `B̄(p,R)` is a pointed ball approximation `B̄(p,R) → (N,q)` with error `ε`, and it
-is an exact left inverse of `f` on `B(q,b)`. -/
 theorem exists_pointedBallApprox_of_injOn_of_distortion
     {N Y : Type*} [MetricSpace N] [MetricSpace Y] {q : N} {p : Y} {f : N → Y} (hfq : f q = p)
     {R ε b : ℝ} (hε : 0 < ε) (hεR : ε < R) (hRb : R + ε ≤ b)
@@ -80,12 +51,6 @@ theorem exists_pointedBallApprox_of_injOn_of_distortion
     rw [hspec z hzb hfz, dist_self]
     exact hε
 
-/-- **Quasi-inverses of comparison maps.** Let `j i : N → Y i` be pointed (`j i q = p i`),
-eventually injective on every ball `B(q,b)`, with distortion `→ 0` on every ball and the
-strict-radius coverage `B(pᵢ,a) ⊆ jᵢ(B(q,b))` (`a < b`) eventually. Then after an index shift `T`
-there are pointed ball approximations `h i : B̄(p_{i+T}, Rᵢ) → (N,q)` with `Rᵢ → ∞`, `εᵢ → 0`,
-such that on every bounded set eventually `j_{i+T}` lands in `B̄(p_{i+T}, Rᵢ)` and
-`hᵢ ∘ j_{i+T} = id`. -/
 theorem exists_quasiInverse_of_comparison_maps
     {N : Type*} [MetricSpace N] {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
     (q : N) (p : ∀ i, Y i) (j : ∀ i, N → Y i) (hpt : ∀ i, j i q = p i)
@@ -99,7 +64,6 @@ theorem exists_quasiInverse_of_comparison_maps
           ∀ᶠ i in atTop, ∀ x ∈ K, dist (j (i + T) x) (p (i + T)) ≤ R i) ∧
         (∀ K : Set N, Bornology.IsBounded K →
           ∀ᶠ i in atTop, ∀ x ∈ K, (h i).extendToWholeSpace (j (i + T) x) = x) := by
-  -- the stage predicate at level `m`
   let P : ℕ → ℕ → Prop := fun m i =>
     InjOn (j i) (ball q ((m : ℝ) + 3)) ∧
     (∀ x ∈ ball q ((m : ℝ) + 3), ∀ y ∈ ball q ((m : ℝ) + 3),
@@ -133,7 +97,6 @@ theorem exists_quasiInverse_of_comparison_maps
     ?_, h, ?_⟩
   · have h2 : Tendsto (fun i => m i + 2) atTop atTop := tendsto_atTop_add_const_right _ 2 hmt
     simpa only [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp h2
-  -- the common good tail on a bounded set
   have hgood : ∀ K : Set N, Bornology.IsBounded K → ∀ᶠ i in atTop, ∀ x ∈ K,
       x ∈ ball q (m i + 3) ∧ dist (j (i + T) x) (p (i + T)) ≤ m i + 1 := by
     intro K hK
@@ -155,10 +118,6 @@ theorem exists_quasiInverse_of_comparison_maps
   rw [(h i).extendToWholeSpace_apply _ (hi x hx).2]
   exact hh i x (hi x hx).1 (hi x hx).2
 
-/-- **LFR14 with quasi-inverses of its own maps (T0 + (c5′)).** The package of
-`exists_finite_cheeger_gromov_limit` (for a subsequence `φ`) together with pointed ball
-approximations `h i : B̄(p_{φ i}, Rᵢ) → (N, q)`, `Rᵢ → ∞`, `εᵢ → 0`, such that on every bounded
-set eventually `j i` lands in `B̄(p_{φ i}, Rᵢ)` and `hᵢ ∘ jᵢ = id`. -/
 theorem exists_finite_cheeger_gromov_limit_with_quasiInverse
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -227,11 +186,6 @@ theorem exists_finite_cheeger_gromov_limit_with_quasiInverse
     fun R' ε' hε' => hT.eventually (hdist R' ε' hε'),
     fun a b ha hab => hT.eventually (hcov a b ha hab), R, ε, hR, hε, h, hdom, hinv⟩
 
-/-- **LFR15, coordinate clause, for LFR14's own maps.** Under the hypotheses of T0 and LFR15's
-splittings `Φᵢ : X i → F × Zᵢ` (Kleiner–Lott approximations with errors `δᵢ → 0`), the package of
-T0 holds, and the SAME limit `N` is an exact product `e : N ≃ᵢ F × W` (`W` proper complete, the
-pointed limit of the factors along a further subsequence `χ`) with `(Φ ∘ j)_F → e_F` uniformly on
-bounded sets, for the SAME maps `j`. -/
 theorem exists_finite_cheeger_gromov_limit_with_coordinate_pullback
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

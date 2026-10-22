@@ -23,7 +23,6 @@ theorem fderiv_bumpPerturbation_of_ne_zero {f : E → E} {ρ : E → ℝ} {x v :
   rw [he.fderiv_eq]
   simpa [hqx] using! (hρ.hasFDerivAt.smul (hq.hasFDerivAt.sub_const v)).fderiv
 
-
 theorem fderiv_bumpPerturbation_of_eq_zero {f : E → E} {ρ : E → ℝ} {x v : E}
     (hf : DifferentiableAt ℝ f x) (hρ : DifferentiableAt ℝ ρ x)
     (hnonneg : ∀ᶠ y in 𝓝 x, 0 ≤ ρ y) (hρx : ρ x = 0) :

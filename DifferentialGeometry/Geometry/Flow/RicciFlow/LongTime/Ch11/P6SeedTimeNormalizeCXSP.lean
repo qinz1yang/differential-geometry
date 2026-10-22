@@ -3,26 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeP6X
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G4：实际 retained history 的种子时间归一化
-
-令 c=t/2，使用既有 rescale_P6N 搬运整史。实际终端时间为2，activeStage 不变；
-新基点曲率为 c*H/r²，两次 metric scaling 恰等于原 Q0 倍 metric。
-对 c 坏序列真实生产新基点曲率≥1、Q→∞、Qt→∞、固定正窗口深度H/2与窗口起点≥1。
-不把这些标量/metric identities 计作 κ、records、trace footprint 的完整搬运。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 实际 history slice 归一化到2；两次缩放后的 metric 与原种子曲率尺度完全一致。 -/
 theorem seed_history_rescale_at_two_CXSP (K : RetainedCoreHistory.{u})
     (t : Icc (0 : ℝ) K.toHistory.horizon) (ht : 0 < (t : ℝ))
     (x : (K.toHistory.stageAt t).Carrier) {H r : ℝ} (hH : 0 < H) (hr : 0 < r)
@@ -58,7 +48,6 @@ theorem seed_history_rescale_at_two_CXSP (K : RetainedCoreHistory.{u})
         by ring
       _ = _ := by rw [mul_inv_cancel₀ (half_pos ht).ne', one_mul]
 
-/-- 坏种子族经实际整史重标度后给固定深度 scalar 内核所需的曲率增长与时间数据。 -/
 theorem seed_history_time_normalized_family_CXSP
     (K : ℕ → RetainedCoreHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -103,4 +92,4 @@ theorem seed_history_time_normalized_family_CXSP
   · intro n
     simpa only [hQeq] using (hdata n).2.2.2
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

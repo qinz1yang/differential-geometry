@@ -125,7 +125,6 @@ private theorem ambientParity_comp
     cases C.ambientSide i a <;> cases C.ambientSide j a <;>
       cases C.ambientSide k a <;> rfl
 
-
 private theorem isOpen_ambientBaseSet (hclosed : IsClosed (range f)) (i : Option B) :
     IsOpen (C.ambientBaseSet i) := by
   cases i with

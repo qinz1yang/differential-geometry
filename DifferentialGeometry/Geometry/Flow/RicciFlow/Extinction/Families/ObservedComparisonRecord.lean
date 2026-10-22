@@ -12,9 +12,9 @@ open Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ENNReal Manifold ContDiff
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -229,7 +229,6 @@ theorem historyWidth_eventJump_ereal (H : ObservedHistory.{u}) (parameters : Cut
   exact horizonExtend_eventJump_ereal H.horizon_nonneg
     (fun t => Extinction.Width.historyWidth_nonneg H h0 terminal t) he hbase
 
-
 def observedHistoryWidthValue (H : ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
@@ -339,7 +338,6 @@ theorem observedComparisonRecord_of_historyWidth (H : ObservedHistory.{u})
        rw [observedHistoryWidthValue_initial H h0 terminal]
        exact hinitial }⟩
 
-
 theorem upperRightDiniLE_of_incrementBound {V W : ℝ → ℝ} {t m c : ℝ} (hc : 0 < c) (ht0 : 0 ≤ t)
     (hVW : V =ᶠ[𝓝[>] t] W) (hVt : V t = W t) (hWt : 0 ≤ W t)
     (hm : -3 / (4 * (t + c)) ≤ m)
@@ -367,7 +365,6 @@ theorem upperRightDiniLE_of_incrementBound {V W : ℝ → ℝ} {t m c : ℝ} (hc
     rw [slope_def_field, hVy, hVt]
   rw [hslope]
   linarith
-
 
 theorem scalarLowerBarrier_three_neg_inv {c t : ℝ} (hc : c ≠ 0) (htc : t + c ≠ 0) :
     scalarLowerBarrier 3 (-3 / (2 * c)) t = -3 / (2 * (t + c)) := by
@@ -409,4 +406,4 @@ theorem not_nonempty_of_threshold_lt (h : extinctionThreshold c A < H.horizon) :
 
 end ObservedComparisonRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

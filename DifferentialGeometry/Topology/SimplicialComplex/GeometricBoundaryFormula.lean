@@ -14,7 +14,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hboundary : e '' ((Subtype.val : K.space → E) ⁻¹' L.space) = (𝓡∂ n).boundary M)
 include hLK e hboundary
 
-
 theorem faceEulerChar_boundary_of_geometric_pair :
     faceEulerChar L.toPreAbstractSimplicialComplex =
       (1 - (-1 : ℤ) ^ n) * faceEulerChar K.toPreAbstractSimplicialComplex := by
@@ -63,14 +62,12 @@ theorem faceEulerChar_boundary_of_geometric_pair :
   rw [← mul_assoc, hsq, one_mul] at hmul
   linarith
 
-
 theorem eulerChar_boundary_of_geometric_pair (k : Type) [Field k] :
     eulerChar k (TopCat.of ((𝓡∂ n).boundary M)) =
       (1 - (-1 : ℤ) ^ n) * eulerChar k (TopCat.of M) := by
   rw [eulerChar_boundary_eq_faceEulerChar hLK e hboundary k,
     eulerChar_eq_faceEulerChar_of_geometric_homeomorphism e k]
   exact faceEulerChar_boundary_of_geometric_pair hLK e hboundary
-
 
 theorem relativeEulerChar_boundary_of_geometric_pair (k : Type) [Field k] :
     relativeEulerChar (TopCat.of M) ((𝓡∂ n).boundary M) k =

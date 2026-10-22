@@ -6,15 +6,14 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
-
 
 theorem exists_transversePath_of_neg_pos [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
@@ -33,7 +32,6 @@ theorem exists_transversePath_of_neg_pos [T2Space M] {J : RealTimeInterval}
     (by rw [abs_of_pos hlpos]; exact hl) hano hbno
   exact ⟨path, h1 hlpos⟩
 
-
 theorem exists_transversePath_of_pos_neg [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
@@ -50,7 +48,6 @@ theorem exists_transversePath_of_pos_neg [T2Space M] {J : RealTimeInterval}
     (mul_neg_of_pos_of_neg hkpos hlneg) (by rw [abs_of_pos hkpos]; exact hk)
     (by rw [abs_of_neg hlneg]; exact hl) hano hbno
   exact ⟨path, h2 hlneg⟩
-
 
 theorem exists_transversePath_of_far_arms [T2Space M] :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
@@ -79,7 +76,6 @@ theorem exists_transversePath_of_far_arms [T2Space M] :
     rw [hzero, mul_zero] at hkl
     exact absurd hkl (lt_irrefl 0)
   · exact Or.inl (h1 hpos)
-
 
 noncomputable def twoArmNoReturnDepth [T2Space M] : ℝ :=
   Classical.choose (exists_transversePath_of_far_arms (M := M))
@@ -119,5 +115,4 @@ theorem exists_transversePath_of_neck_heights [T2Space M] {J : RealTimeInterval}
       (∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) :=
   twoArmNoReturnDepth_spec neck a b ⟨hs.1.le, hs.2⟩ ⟨hv.1.le, hv.2⟩ ha hb hkl hk hk' hl hl'
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

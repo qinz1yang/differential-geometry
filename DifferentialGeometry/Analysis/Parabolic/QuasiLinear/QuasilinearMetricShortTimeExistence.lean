@@ -4,12 +4,11 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutio
 import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry
-namespace PDE
 
 universe u v
 
@@ -22,7 +21,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-def IsQuasilinearMetricParabolicSolution
+def Analysis.Parabolic.QuasiLinear.IsQuasilinearMetricParabolicSolution
     (F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))
     (g₀ : SmoothRiemannianMetric I M) (T : ℝ)
@@ -32,14 +31,14 @@ def IsQuasilinearMetricParabolicSolution
       HasDerivWithinAt (fun s : ℝ => (g_fam s).inner x v w)
                   (F (g_fam t) x v w) (Set.Ici 0) t
 
-def IsStrictlyParabolicMetricRHS
+def Analysis.Parabolic.QuasiLinear.IsStrictlyParabolicMetricRHS
     (F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))
     (g : SmoothRiemannianMetric I M) : Prop :=
-  ∃ σ : DifferentialGeometry.PDE.DeTurck.TensorSymbol (E := E) I M,
-    DifferentialGeometry.PDE.RicciFlow.HasPrincipalSymbol F g σ
+  ∃ σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M,
+    DifferentialGeometry.RicciFlow.HasPrincipalSymbol F g σ
 
-def IsSmoothQuasilinearMetricRHS
+def Analysis.Parabolic.QuasiLinear.IsSmoothQuasilinearMetricRHS
     (F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)) : Prop :=
   (∀ (g : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E)),
@@ -50,9 +49,9 @@ def IsSmoothQuasilinearMetricRHS
           ((trivializationAt E (TangentSpace I) α).symmL ℝ x
             (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)))
         (chartAt H α).source)
-    ∧ ∀ g : SmoothRiemannianMetric I M, IsStrictlyParabolicMetricRHS F g
+    ∧ ∀ g : SmoothRiemannianMetric I M, Analysis.Parabolic.QuasiLinear.IsStrictlyParabolicMetricRHS F g
 
-def IsLinearTensorParabolicMildSolution
+def Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (S : Analysis.Parabolic.QuasiLinear.BoundedC0Semigroup X) (u₀ : X)
     (F : ℝ → X) (T : ℝ) (u : ℝ → X) : Prop :=
@@ -62,12 +61,12 @@ def IsLinearTensorParabolicMildSolution
       u t = S t u₀ + ∫ τ in (0 : ℝ)..t, S (t - τ) (F τ)
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem exists_linear_tensor_parabolic_mild_solution
+theorem Analysis.Parabolic.QuasiLinear.exists_linear_tensor_parabolic_mild_solution
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (S : Analysis.Parabolic.QuasiLinear.BoundedC0Semigroup X) (u₀ : X)
     (F : ℝ → X) (hF : Continuous F) :
     ∃ T : ℝ, ∃ u : ℝ → X,
-      IsLinearTensorParabolicMildSolution S u₀ F T u := by
+      Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution S u₀ F T u := by
   refine ⟨1, Analysis.Parabolic.QuasiLinear.duhamel S u₀ F, ?_, ?_, ?_, ?_⟩
   · exact zero_lt_one
   · exact Analysis.Parabolic.QuasiLinear.duhamel_zero S u₀ F
@@ -79,5 +78,4 @@ theorem exists_linear_tensor_parabolic_mild_solution
   · intro t _
     rfl
 
-end PDE
 end DifferentialGeometry

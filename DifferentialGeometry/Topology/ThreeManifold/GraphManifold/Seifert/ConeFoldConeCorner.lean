@@ -1,26 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
 
-/-!
-# The corner at the cone vertex of the `(p, ⊤, ⊤)` fold
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-In the orientation before the final mirror the cone vertex `v₁` goes to `-3/2` and
-`cornerCone p a b φa φb z = -3/2 + S e^{iΘ}` with
-* radial profile `S = coneRadial p a b y₁ K η₁ = (1 - τ) ϖ^p/2 + τ G(η₁)`, `τ = coneStep a b η₁`,
-  `ϖ = (η₁ - y₁)/(η₁ + y₁) = |ω₁|`, strictly increasing in `η₁ > y₁`
-  (`exists_hasDerivAt_coneRadial`, since `G > 1/2 > ϖ^p/2`);
-* angle `Θ = (1 - τ)(π - p φ) + τ ((1 - λ) Θ₁' + λ Θ₂')` with `φ = discAngle ω₁` the argument of
-  the disc coordinate, `λ = coneStep φa φb φ`, and `Θ₁'`, `Θ₂'` the angles about `-3/2` of the
-  wall-1 and wall-2 bridges (`SF/ConeFoldConeAngles`).
-For `η₁ ≤ a` it is the apex model `-3/2 - conj(ω₁)^p/2` (`cornerCone_eq_apex`; after the mirror
-`u ↦ -ū` this is `3/2 + ω₁^p/2`), for `η₁ ≥ b` it equals the wall-1 bridge where `φ ≤ φa` and the
-wall-2 bridge where `φ ≥ φb` (`cornerCone_eq_bridgeOne`, `cornerCone_eq_bridgeTwo`). Off the apex
-the Jacobian is nonzero (`det_fderiv_cornerCone_ne_zero`): along the circles about `v₁` the angle
-strictly decreases (`exists_hasDerivAt_angleCone`: `-p` from the apex model, the bridge angles
-decrease, `λ' (Θ₂' - Θ₁') ≤ 0` where `Θ₂' ≤ Θ₁'`), and `η₁` increases strictly in the direction
-`(z - v₁)|z - v̄₁|² - (z - v̄₁)|z - v₁|²` (`radial_vector_ne`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def coneRadial (p : ℕ) (a b y₁ K η : ℝ) : ℝ :=
   (1 - coneStep a b η) * ((η - y₁) / (η + y₁)) ^ p / 2 + coneStep a b η * coneProfile K η
@@ -516,4 +495,4 @@ theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

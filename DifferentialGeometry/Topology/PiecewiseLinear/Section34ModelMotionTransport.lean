@@ -52,7 +52,6 @@ theorem IsPLHomeomorphInto.postcomp_of_supported_isPLOn {d : ℕ} {D Bd : Set M}
   exact hpl.isPLHomeomorphInto_of_isPLCellOn hD
     (fun x hx y hy hxy => hf.injOn hx hy (φ.injective hxy))
 
-
 theorem IsPLHomeomorphInto.exists_supported_model_motion
     {P C : Set (EuclideanSpace ℝ (Fin 3))} {u : EuclideanSpace ℝ (Fin 3) → N}
     (hu : IsPLHomeomorphInto 3 u P) (hP : IsPolyhedron P)

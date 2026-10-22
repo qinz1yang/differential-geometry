@@ -4,25 +4,12 @@ import DifferentialGeometry.Geometry.Metric.L2Product
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import Mathlib.Algebra.Order.ToIntervalMod
 
-/-!
-# The Kleiner-Lott approximation of the long sphere loop (S-FIXTURE-C2b, K2, G2 file 4)
-
-At the constant scale `R` the rescaled sphere loop `(S² × S¹_ℓ, R⁻¹ d)` of length `ℓ ≥ 4 R / δ` is
-`δ`-approximated by `ℝ ×₂ (S², R⁻¹ d_{S²})` at EVERY point, with distortion exactly zero:
-the window lift `winLift_FXC2` (the unique lift in the cylinder window `-ℓ/2 < t ≤ ℓ/2` of the
-shifted covering) is an isometry from the ball of radius `R / δ` onto the corresponding ball of the
-product (`cyl_sq_dist_FXC2` and `loopDist_eq_cylS_of_close_FXC2`).
-
-* `loopKL_exists_FXC2`: the factor `Z = S²` has diameter at most `D₀ / R` and
-  `Nonempty (KleinerLottApprox p (0, z) δ)` for every `p`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -37,10 +24,8 @@ local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS2" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-/-- The intrinsic metric space of the round unit sphere (not an instance). -/
 @[reducible] def sphereMS_FXC2 : MetricSpace S2 := inducedMetricSpace gS2
 
-/-- The intrinsic metric space of the sphere of radius `R` (distance `R⁻¹ d`, not an instance). -/
 @[reducible] def sphereMSR_FXC2 {R : ℝ} (hR : 0 < R) : MetricSpace S2 :=
   sphereMS_FXC2.rescale R⁻¹ (inv_pos.mpr hR)
 
@@ -59,8 +44,6 @@ theorem exists_sphereDiam_FXC2 : ∃ D : ℝ, 0 ≤ D ∧ ∀ a b : S2, sphereDi
   exact (hD (mem_univ a) (mem_univ b)).trans (le_max_left D 0)
 
 theorem sphereDist_nonneg_FXC2 (s s' : S2) : 0 ≤ sphereDist_FXC2 s s' := ENNReal.toReal_nonneg
-
-/-! ### The window lift -/
 
 theorem exists_window_lift_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (a : ℝ) (x : SphereLoop_FXC2) :
     ∃ x' : sphereCylinder, loopCoverS_FXC2 ℓ a x' = x ∧ x'.2 ∈ Ioc (-(ℓ / 2)) (ℓ / 2) := by
@@ -93,7 +76,6 @@ theorem window_lift_unique_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (a : ℝ) {x y : sp
   subst hn0
   exact Prod.ext h1 (by simpa using hn.symm)
 
-/-- The window lift of the shifted covering. -/
 def winLift_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (a : ℝ) (x : SphereLoop_FXC2) : sphereCylinder :=
   Classical.choose (exists_window_lift_FXC2 hℓ a x)
 
@@ -111,7 +93,6 @@ theorem winLift_eq_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (a : ℝ) {x : SphereLoop_F
   window_lift_unique_FXC2 hℓ a ((winLift_cover_FXC2 hℓ a x).trans h.symm)
     (winLift_mem_FXC2 hℓ a x) hx'
 
-/-- Exact distance of two points whose window lifts are at most `ℓ / 2` apart. -/
 theorem loopDist_eq_window_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (a : ℝ) (x y : SphereLoop_FXC2)
     (h : |(winLift_FXC2 hℓ a x).2 - (winLift_FXC2 hℓ a y).2| ≤ ℓ / 2) :
     loopDist_FXC2 ℓ hℓ x y = dist (winLift_FXC2 hℓ a x) (winLift_FXC2 hℓ a y) := by
@@ -126,7 +107,6 @@ theorem exists_shift_base_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (p0 : SphereLoop_FXC
   rw [zero_add, mul_div_cancel_left₀ _ hℓ.ne']
   exact hs
 
-/-- Distance of the rescaled carrier. -/
 theorem distR_loopMS3_FXC2 (ℓ : LoopLen_FXC2) {R : ℝ} (hR : 0 < R) (x y : LoopC_FXC2 ℓ) :
     @dist _ ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x y =
       R⁻¹ * loopDist_FXC2 ℓ.1 ℓ.2 ((loopDiffeo_FXC2 ℓ).symm x) ((loopDiffeo_FXC2 ℓ).symm y) := by
@@ -149,9 +129,6 @@ theorem abs_fst_le_dist_FXC2 {Z : Type} [MetricSpace Z] (a b : WithLp 2 (ℝ × 
     nlinarith [sq_nonneg (dist a.snd b.snd)]
   exact (sq_le_sq₀ (abs_nonneg _) dist_nonneg).1 h2
 
-/-- **The Kleiner-Lott approximation of the long sphere loop by `ℝ ×₂ Z`**, `Z` the sphere of
-radius `R`, at every point (core form: `Z` is any metric space identified with the sphere with the
-distance `R⁻¹ d`). -/
 theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hℓ : 4 * R / δ ≤ ℓ.1) {Z : Type} [mZ : MetricSpace Z] (φ : Z ≃ S2)
     (hφ : ∀ s s' : Z, dist s s' = R⁻¹ * sphereDist_FXC2 (φ s) (φ s')) (p : LoopC_FXC2 ℓ) :
@@ -175,7 +152,6 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
   generalize hp0 : (loopDiffeo_FXC2 ℓ).symm p = p0 at hbase
   have hWp : W p0 = (p0.1, 0) :=
     huniq hbase ⟨by linarith only [hℓ0], by dsimp only; linarith only [hℓ0]⟩
-  -- the height of a window lift is bounded by the distance to the base point
   have hheight : ∀ x0 : SphereLoop_FXC2, |(W x0).2| ≤ loopDist_FXC2 ℓ.1 ℓ.2 x0 p0 := by
     intro x0
     have hw := hmem x0
@@ -285,7 +261,6 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
       change WithLp.toLp 2 (R⁻¹ * (R * y.fst), φ.symm (φ y.snd)) = y
       rw [inv_mul_cancel_left_FXC2 hR, Equiv.symm_apply_apply]
       rfl
-    -- the preimage lies in the ball
     have hcyl : dist xt (p0.1, 0) = R * dq := by
       have h1 := cyl_sq_dist_FXC2 xt (p0.1, 0)
       have h2 : dist y.snd (φ.symm p0.1) = R⁻¹ * sphereDist_FXC2 (φ y.snd) p0.1 := by
@@ -316,7 +291,6 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
     rw [hFx, dist_self]
     exact hδ.le
 
-/-- **The Kleiner-Lott approximation of the long sphere loop by `ℝ ×₂ S²_R`** at every point. -/
 theorem loopKL_exists_FXC2 (ℓ : LoopLen_FXC2) {R δ D0 : ℝ} (hR : 0 < R) (hδ : 0 < δ)
     (hδ1 : δ < 1) (hℓ : 4 * R / δ ≤ ℓ.1) (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0)
     (p : LoopC_FXC2 ℓ) :

@@ -90,8 +90,6 @@ private theorem tangentialProjection_contMDiff
   exact (contMDiffWithinAt_totalSpace.mp (hpair q hq)).2
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- Differentiating the defining pairing of the projection along a curve gives
-exactly the Gauss defect, with the ambient-minus-source convention for II. -/
 private theorem projection_covariant_pairing
     (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (f : N → M)
@@ -277,9 +275,6 @@ private theorem divergence_eq_orthonormal_trace
   exact htrace
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- For the actual induced metric, zero vector mean curvature and compact
-source support cancel the integrated tangential derivative of the ambient field.
-The orthonormal basis may vary arbitrarily: the integrand equals smooth divergence. -/
 theorem integral_tangential_trace_eq_zero_of_zero_mean_curvature
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M)

@@ -1,27 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentationPairing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryCollar
 
-/-!
-# CH12-S34 G1: the thin (right) collar of a cut torus, lifted to the cut carrier
-
-For a collared torus family `F` on `M`, a torus `i` and a map `φ : CuspHalfSpace → M` agreeing with the
-signed collar `F.collar i` for heights `< 1` and avoiding all closed slabs `σ_j(T² × [-7/8, 7/8])` for
-heights `≥ 1` (inside `cuspDomain`), the map
-`L(t,z) = σ_i(t, ψ z)` (`z < 1`) , `φ(t,z)` (`z ≥ 1`) is a smooth map `cuspDomain → K = cutCarrier_C2a F`
-with `rmapK ∘ L = φ` on `cuspDomain`; its height-zero slice is the right side torus of `σ_i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section RightLift
 
@@ -40,14 +30,12 @@ theorem mem_cutSet_of_out_S34
   obtain ⟨j, hj⟩ := mem_iUnion.mp hx
   exact hout p hp h1 j (tubeOpen_subset_slab_S34 F j hj)
 
-/-- A point of the cut set as a point of the cut carrier. -/
 def liftPt_S34 (x : M.Carrier) (hx : x ∈ cutSet_C2a F) : (cutCarrier_C2a F).Carrier := ⟨x, hx⟩
 
 theorem liftPt_val_S34 (x : M.Carrier) (hx : x ∈ cutSet_C2a F) : (liftPt_S34 F x hx).1 = x := rfl
 
 variable (hmem : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 → φ p ∈ cutSet_C2a F)
 
-/-- The lift `L` of the thin collar. -/
 def rightLift_S34 : CuspHalfSpace → (cutCarrier_C2a F).Carrier := fun p =>
   open Classical in
   if h : 1 ≤ p.2.val 0 ∧ p ∈ cuspDomain then liftPt_S34 F (φ p) (hmem p h.2 h.1)
@@ -123,7 +111,6 @@ theorem mem_boundary_of_val_S34 (x : (cutCarrier_C2a F).Carrier) (t : Torus)
     x ∈ (cutCarrier_C2a F).model.boundary (cutCarrier_C2a F).Carrier :=
   (cutIncl_boundary_iff_C2a F x).mpr ⟨i, Or.inl ⟨t, hx⟩⟩
 
-/-- **G1.** The lift of the thin collar to the cut carrier. -/
 theorem exists_rightLift_S34
     (hcol : ∀ p : CuspHalfSpace, p.2.val 0 < 1 → φ p = F.collar i (p.1, p.2.val 0))
     (hout : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 →
@@ -145,4 +132,4 @@ theorem exists_rightLift_S34
 
 end RightLift
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

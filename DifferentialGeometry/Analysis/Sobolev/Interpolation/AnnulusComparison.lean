@@ -145,7 +145,6 @@ open scoped NNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
 theorem exists_width_tendsto_annulus_energy_attachThinAnnulus_zero
@@ -352,8 +351,6 @@ open DifferentialGeometry.Topology
 open scoped NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Analysis
-
-
 
 private theorem integral_closedBall_diff_eq_integral_norm_annulus
     (f : ℂ → ℝ) (a R : ℝ) :

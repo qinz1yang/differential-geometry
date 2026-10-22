@@ -1,27 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFaceFnsSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7 part 4: vertical faces, `edge_region`, fibre / face tests
-
-* `mem_vertLike_STR`: the vertical face (and the whole vertical face of the component) is
-  `{u ≤ κ, h = -7/8}`; `edge_region_STR : M^edge ∩ M₃ = V`.
-* `mem_cbase_STR`: `q ∈ C₁` iff the three face functions are `≤ 0`.
-* `fibre_cusp_iff_STR`, `fibre_ball_iff_STR`, `fibre_vert_iff_STR`: the whole circle fibre lies in
-  the cusp face / the ball face / the whole vertical face iff the face function vanishes.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFaceFnsSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_FibreTestsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -30,8 +19,6 @@ local instance carrierCharts_FibreTestsSTR : ChartedSpace (EuclideanHalfSpace 3)
 local instance carrierSmooth_FibreTestsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
-
-/-! ## The vertical face -/
 
 theorem mem_vertLike_STR (T : Set Base1_STR) (hT : T = Subtype.val ⁻¹' edgeC2_STR)
     {x : Wc.Carrier} :
@@ -86,8 +73,6 @@ theorem edge_region_STR : (cutChoice_STR ballZeroDomainsL_STR).edgeSet ∩
     exact ⟨hu, le_antisymm hh h1⟩
   · rintro ⟨hu, hh⟩
     exact ⟨⟨hu, hh.le⟩, hu, hh.ge, by rw [hh]; norm_num⟩
-
-/-! ## The base `C₁` and the fibre tests -/
 
 theorem re_q_STR (c : rows_STR.circle.Base) : (qOfBase_STR c.1).re = reL_STR (vOf_STR c) := rfl
 
@@ -161,4 +146,4 @@ theorem fibre_vert_iff_STR {c : rows_STR.circle.Base} (hc : c ∈ rows_STR.circl
     rw [fibre_height_STR c x hx]
     linarith
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

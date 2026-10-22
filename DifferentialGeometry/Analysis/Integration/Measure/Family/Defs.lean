@@ -12,7 +12,6 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Matrix

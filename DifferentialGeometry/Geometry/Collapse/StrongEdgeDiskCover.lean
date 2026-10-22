@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeDiskCoverage
 
-/-!
-# LFR44, disk clause without the adapted collars: one smoothing for a finite strong-edge family
-
-Blueprint LFR44 (master207A.tex:28614–28752), last paragraph ("Finite selection and the ACTUAL disk
-domains"), except the full adapted collars (LFR38). For a FINITE family `J` of strong edge points
-(each in its own normalization `d / ρ(p)`), with LFR33's curvature hypothesis supplied at the
-centres and the parameter order of LFR29.1:
-
-* `exists_physical_coarse_border_chart`: LFR32 in physical units — the strip map of a strong edge
-  `p`, scaled by `ρ(p)`, and the closure `A` of the weak edge set satisfy every clause of the
-  coarse-border chart data at scale `ρ(p)` (the hypotheses of LFR33's shared smoothing);
-* `infDist_rescale`: the distance to a set scales with the metric;
-* `exists_shared_smoothing_strong_edge_disk_cover`: ONE nonnegative `(1+ε)`-Lipschitz function
-  `F` (X91, `exists_shared_edge_smoothing_with_profiles`), smooth on an open set containing every
-  collar region, `μΔρ(p)`-close to `d_A` for every centre, and at every centre, in its
-  normalization, the ball `B(p, 3Δ)` lies in the ACTUAL edge disk domain `{|f_p| < 4Δ,
-  η ≤ 4Δ}` (`η = F/ρ`, `f_p` the tangential coordinate of the strong edge map) and the edge cutoff
-  equals one there (`ball_subset_edgeDiskDomain_and_cutoff_one`).
-
-The family is arbitrary; for the selected family of LFR44 it is the output of
-`exists_finite_strong_edge_cover_riemannian` (whose cover radius `2Δρ` is below `3Δρ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,13 +11,12 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 universe u w
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The distance to a set in the rescaled metric `c • d` is `c` times the distance. -/
 theorem infDist_rescale {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c) (x : X)
     (s : Set X) :
     @infDist X (m.rescale c hc).toPseudoMetricSpace x s =
@@ -49,9 +25,6 @@ theorem infDist_rescale {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c) (
     @infDist_eq_iInf X m.toPseudoMetricSpace, Real.mul_iInf_of_nonneg hc.le]
   rfl
 
-/-- **LFR32 in physical units, as LFR33's chart data.** For a strong edge point `p` (in its own
-normalization), the strip map scaled by `ρ(p)` and the closure of the weak edge set satisfy the
-coarse-border chart clauses at the physical scale `Δ ρ(p)`. -/
 theorem exists_physical_coarse_border_chart {X : Type u} [mX : MetricSpace X]
     {Δ τ b s b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x)
@@ -163,10 +136,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LFR44, disk clause (without LFR38's collars).** A finite family of strong edge points,
-LFR33's curvature hypothesis at the centres, and LFR29.1's parameter order give ONE smoothing `F`
-of the distance to the closed weak edge set whose edge disk domains, at every centre and in its
-normalization, contain `B(p, 3Δ)` with the edge cutoff equal to one there. -/
 theorem exists_shared_smoothing_strong_edge_disk_cover (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {J : Finset M} (hJ : J.Nonempty)
     {ρ : M → ℝ} (hρpos : ∀ x, 0 < ρ x) {Λ : ℝ≥0} (hρ : LipschitzWith Λ ρ)

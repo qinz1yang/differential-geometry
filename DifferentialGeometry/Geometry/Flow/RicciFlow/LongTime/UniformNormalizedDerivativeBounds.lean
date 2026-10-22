@@ -8,17 +8,17 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem exists_uniform_normalized_derivative_bound_of_physical {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (b T : ℝ → ℝ) (A : ℝ → ℕ → ℝ)
     (hphysical : ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation,
       T w ≤ s.time → ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
@@ -53,4 +53,4 @@ theorem exists_uniform_normalized_derivative_bound_of_physical {P : OrientedThre
       (le_max_right _ _)
   exact hbound.trans (mul_le_mul_of_nonneg_right hAC (inv_nonneg.mpr (pow_nonneg hr.le _)))
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

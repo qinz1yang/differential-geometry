@@ -3,14 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G11：局部 Ricci 控制下的相邻球与有限球链体积
-
-直接复用 public riemannianBallOf_volume_ratio_ge_of_ricci_lower。
-每一步只使用目标中心的 2r 球；系数 exp(-2*q*(n-1)*r)/4^n 在几何数据前固定。
-不要求整个流形 connected，也不扩大到全局 2S+r+2 曲率域。
--/
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
@@ -26,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- 相邻中心的 r 球体积比较只需目标中心 2r 球内的 Ricci 下界。 -/
 theorem ball_volume_lower_of_nearby_center_CXSP
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (x y : M) {q r : ℝ} (hq : 0 ≤ q) (hr : 0 < r)
@@ -66,7 +57,6 @@ theorem ball_volume_lower_of_nearby_center_CXSP
   rw [hcoef] at hbase
   exact (mul_le_mul' le_rfl (measure_mono hsub)).trans hbase
 
-/-- 有限球链逐步传播体积；每步保持相同局部曲率预算与测试半径。 -/
 theorem ball_volume_lower_of_chain_CXSP
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (points : ℕ → M) (N : ℕ) {q r : ℝ} (hq : 0 ≤ q) (hr : 0 < r)

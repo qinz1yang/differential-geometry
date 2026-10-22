@@ -1,21 +1,6 @@
 import DifferentialGeometry.Topology.Surface.Recognition.DiskParamOfFibreBCF
 import DifferentialGeometry.Topology.Surface.Recognition.BaseCurvePiecesBCF
 
-/-!
-# The horizontal disks and their rims over the base curve (lane S-BCF03b; BCF03 G7, P4 / P5)
-
-Abstract kernel: `Bd = ∂M₂`, `Rc = R_c`, `He = Bd ∩ X₂` the horizontal face, `fib₁ y = X₂ ∩ f₂⁻¹{y}`
-the edge fibres (whole closed disks with the unit circle onto the rim `{T = c}`),
-`fib₀ b = X₁ ∩ f₁⁻¹{b}` the circle fibres. From the F1 identity (the rim of an edge disk is ONE
-whole circle fibre) and the face partition `P_e ∩ R_c = V_e` one gets, for every horizontal
-disk over `y`:
-
-* `exists_rimBase_BCF`: the rim is nonempty, lies in `Bd ∩ Rc`, and equals the circle fibre over a
-  point `b` of the base curve (`rim_eq_fibre`, `f₁ = b` on it);
-* `isCompact_edgeDisk_BCF`: the disk is compact (hence closed);
-* `rimBase_injOn_BCF`: distinct horizontal disks have distinct rim base points.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -31,11 +16,9 @@ section Disks
 variable {Wt H : Type*} [TopologicalSpace Wt] {fib₀ fib₁ : H → Set Wt} {f₁ f₂ : Wt → H}
   {T : Wt → ℝ} {c : ℝ} {X₁ X₂ Bd Rc : Set Wt}
 
-/-- The rim of the edge disk over `y`. -/
 def rim_BCF (fib₁ : H → Set Wt) (T : Wt → ℝ) (c : ℝ) (y : H) : Set Wt :=
   fib₁ y ∩ {q | T q = c}
 
-/-- A closed `2`-cell has a point of norm `1`. -/
 theorem exists_norm_one_closedCell_BCF : ∃ x : ClosedCell 2, ‖x.1‖ = 1 :=
   ⟨⟨EuclideanSpace.single 0 1, by simp⟩, by simp⟩
 
@@ -61,7 +44,6 @@ theorem isPreconnected_edgeDisk_BCF
     exact Subtype.preconnectedSpace hconv.isPreconnected
   exact isPreconnected_range hc
 
-/-- **The rim of a horizontal disk is one whole circle fibre over a point of the base curve.** -/
 theorem exists_rimBase_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
     (hdisk : ∀ p ∈ Bd ∩ X₂, ∃ ed : fib₁ (f₂ p) ≃ₜ ClosedCell 2,
       Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) = rim_BCF fib₁ T c (f₂ p))
@@ -100,7 +82,6 @@ theorem exists_rimBase_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y}
   exact this.2
 
 omit [TopologicalSpace Wt] in
-/-- Distinct horizontal disks have distinct rim base points. -/
 theorem rimBase_injOn_BCF {y y' b : H} (hfib₁ : ∀ y, fib₁ y = X₂ ∩ f₂ ⁻¹' {y})
     (hy : rim_BCF fib₁ T c y = fib₀ b) (hy' : rim_BCF fib₁ T c y' = fib₀ b)
     (hne : (rim_BCF fib₁ T c y).Nonempty) : y = y' := by

@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivative
 
-/-!
-# Consumers of CGP02 on the final LC87 family
-
-* `cgp02_row_unit`: on unit tangent vectors (`g_x(v, v) = 1`) the derivative of the actual `𝓔⁰` is
-  at most `L₀ = 1000 (N + 2) P₀²`.
-* `cgp02_row_full`: CGP01 and CGP02 together on `LocalChartPackets`: `𝓔⁰` is smooth and
-  `‖d𝓔⁰(v)‖ ≤ L₀ √(g_x(v, v))` at every point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,25 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNA_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNA_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCA_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- CGP02 on unit tangent vectors: `‖d𝓔⁰(v)‖ ≤ 1000 (N + 2) P₀²` when `g_x(v, v) = 1`. -/
 theorem cgp02_row_unit
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -65,8 +52,6 @@ theorem cgp02_row_unit
   have h := cgp02_row P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr x v
   rwa [hv, Real.sqrt_one, mul_one] at h
 
-/-- **CGP01 + CGP02 on `LocalChartPackets`**: the actual original global map is smooth and its
-derivative is bounded by `L₀ √(g_x(v, v))`, `L₀ = 1000 (N + 2) P₀²` numerical. -/
 theorem cgp02_row_full
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

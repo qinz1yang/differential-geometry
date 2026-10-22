@@ -2,15 +2,6 @@ import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
 import DifferentialGeometry.Topology.LoopSpace.SmoothingLipschitz
 import DifferentialGeometry.Analysis.FiniteDimensional.CompactNeighborhood
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold Metric DifferentialGeometry
@@ -23,10 +14,6 @@ namespace DifferentialGeometry.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M]
-
-
-
-
 
 theorem exists_uniform_metric_loop_smoothing (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ C : ℝ≥0, ∀ (K : Type u) [TopologicalSpace K] [CompactSpace K]

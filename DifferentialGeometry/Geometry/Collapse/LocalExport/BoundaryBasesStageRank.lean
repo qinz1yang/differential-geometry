@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFinalSubm
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionInputs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 
-/-!
-# A4 / G11 (lane S-BASES-PORT), group G2 (part 2): `rank_eq` on the stage plateaus
-
-The `rank_eq` field of `BoundaryGaf02BasesCore_BIFc` (`rank (Df_st) = k_st = (2, 1, 1)`) at every
-point of the original threshold-6 plateau of every chart, for the FINAL stage maps
-`f_st = π_st ∘ E` on `C : BoundaryGaf02ChainE DP …`.
-
-* `≥ k_st`: `finrank_le_finrank_range_of_comp_surjective_BBP` (a chart coordinate `κ_j ∘ f_st`
-  that is a submersion onto `F` forces `dim F ≤ rank Df_st`), `stage_rank_ge_BBP`, fed by the FINAL
-  submersions of `LE/BoundaryBasesFinalSubmersion.lean`;
-* `≤ k_st`: `f_st = Θ_st ∘ f_st⁰` (`mvfderiv_stageMap_BBP`), near a plateau point the native map is
-  `π_st a_st (π_st g_st)` (`native_mvfderiv_full_BBP`), and `range Da_st(π g) ⊆ T` with
-  `dim T = dim L_x = k_st` (`ambient_range_le_BBP` from
-  `Cfs15StageOutput.ambient_tangent_coframe_BAS` with the coframe `id`; `slot_range_le_BBP`
-  handles inactive slots through the empty cloud): `stage_range_le_map_BBP`, `stage_rank_le_BBP`;
-* **`stage_rank_eq_circle_BBP`**, **`stage_rank_eq_edge_BBP`**, **`stage_rank_eq_slim_BBP`**
-  (register premises as for the submersions).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +35,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-/-- **Rank from a surjective chart coordinate**: if `κ ∘ L` is onto `E` then `dim E ≤ rank L`. -/
 theorem finrank_le_finrank_range_of_comp_surjective_BBP {V H E : Type*} [AddCommGroup V]
     [Module ℝ V] [FiniteDimensional ℝ V] [AddCommGroup H] [Module ℝ H] [AddCommGroup E]
     [Module ℝ E] (L : V →ₗ[ℝ] H) (κ : H →ₗ[ℝ] E) (hs : Function.Surjective (κ ∘ₗ L)) :
@@ -65,7 +45,6 @@ theorem finrank_le_finrank_range_of_comp_surjective_BBP {V H E : Type*} [AddComm
   rw [h2, LinearMap.range_comp]
   exact Submodule.finrank_map_le κ (LinearMap.range L)
 
-
 namespace BoundaryGaf02ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
@@ -74,7 +53,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- `π_st ∘ π_st = π_st`. -/
 theorem stageProj_idem_BBP (st : Fin 3)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     (actualSlotsV2_BAUGD S).stageProj st ((actualSlotsV2_BAUGD S).stageProj st y) =
@@ -84,7 +62,6 @@ theorem stageProj_idem_BBP (st : Fin 3)
   rw [← h ((actualSlotsV2_BAUGD S).stageProj st y), ← h y]
   exact Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)
 
-/-- **The stage plane has dimension `k_st`** at every cloud point (the V3 field `dimension`). -/
 theorem finrank_stagePlane_BBP (st : Fin 3) {x : BoundaryAmbient_BIF S.IntTag_BAUGA
     (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud st) :
     Module.finrank ℝ (DP.stagePlane st x) = gafStageDim st := by
@@ -94,8 +71,6 @@ theorem finrank_stagePlane_BBP (st : Fin 3) {x : BoundaryAmbient_BIF S.IntTag_BA
   · exact (DP.slim_spec.dimension x hx).1
 
 include C in
-/-- **The derivative of the native map on a stage plateau**: for every tangent vector
-`dι u`, `Df_st⁰(dι u) = π_st Da_st(π_st g_st)(π_st Dg_st(dι u))`. -/
 theorem native_mvfderiv_full_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
     {U : Set (W.pieceInterior ⊤)} (hU : U ∈ 𝓝 q)
     (hψ : ∀ q' ∈ U, (actualSlotsV2_BAUGD S).cutoff st (C.toChain.stage st.castSucc q'.val) = 1)
@@ -116,10 +91,6 @@ theorem native_mvfderiv_full_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
   exact (congrArg (fun f => mvfderiv W.model f q.val (mfderiv (𝓡 3) W.model Subtype.val q u))
     hfun).symm.trans hval
 
-/-- **The ambient map of an active stage has range in a `k_st`-dimensional subspace**: for a cloud
-point `x` and `z ∈ B(x, r_x)`, `range Da_st(z) ⊆ T` with `dim T = k_st`
-(`Cfs15StageOutput.ambient_tangent_coframe_BAS` with the coframe `id`, `m = 1`, and
-`dim L_x = k_st`). -/
 theorem ambient_range_le_BBP (st : Fin 3)
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       ((actualSlotsV2_BAUGD S).stageCloud st) ((actualSlotsV2_BAUGD S).stageCloudEnlarged st)
@@ -146,7 +117,6 @@ theorem ambient_range_le_BBP (st : Fin 3)
   exact ⟨Tm, hTm, hdim.trans (finrank_stagePlane_BBP st hx)⟩
 
 include C in
-/-- The native stage map is differentiable on `W`. -/
 theorem native_mdifferentiableAt_BBP (st : Fin 3) (p : W.Carrier) :
     MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
@@ -159,7 +129,6 @@ theorem native_mdifferentiableAt_BBP (st : Fin 3) (p : W.Carrier) :
     (f := C.toChain.stage st.succ) ((actualSlotsV2_BAUGD S).stageProj st).differentiableAt hsd
 
 include C in
-/-- **The final derivative through the later embedding**: `Df_st = DΘ_st(f_st⁰ p) ∘ Df_st⁰`. -/
 theorem mvfderiv_stageMap_BBP (st : Fin 3) (p : W.Carrier) (w : TangentSpace W.model p) :
     mvfderiv W.model (C.toChain.stageMap st) p w =
       fderiv ℝ (C.toChain.laterV2_BAUGD st) (C.toChain.nativeStageMap_BIFc st p)
@@ -174,9 +143,6 @@ theorem mvfderiv_stageMap_BBP (st : Fin 3) (p : W.Carrier) (w : TangentSpace W.m
     (mvfderiv_comp_apply_of_differentiableAt_GAF3 (C.native_mdifferentiableAt_BBP st p) hΘ w)
 
 include C in
-/-- **The slot map has range in a `k_st`-dimensional subspace** (active slots; an inactive slot
-has an empty cloud): for a cloud point `x` and `z ∈ B(x, r_x)`, `range Da_st(z) ⊆ T`,
-`dim T = k_st`. -/
 theorem slot_range_le_BBP (st : Fin 3)
     {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud st)
@@ -195,9 +161,6 @@ theorem slot_range_le_BBP (st : Fin 3)
     exact hx
 
 include C in
-/-- **The final derivative lands in `DΘ_st(π_st T)`**: on a stage plateau every value of `Df_st`
-lies in the image of the `k_st`-dimensional space `T ⊇ range Da_st(π_st g_st)` under
-`DΘ_st(f_st⁰) ∘ π_st`. -/
 theorem stage_range_le_map_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
     {U : Set (W.pieceInterior ⊤)} (hU : U ∈ 𝓝 q)
     (hψ : ∀ q' ∈ U, (actualSlotsV2_BAUGD S).cutoff st (C.toChain.stage st.castSucc q'.val) = 1)
@@ -233,10 +196,6 @@ theorem stage_range_le_map_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
     (C.toChain.nativeStageMap_BIFc st q.val) y) e2.symm).trans e1.symm
 
 include C in
-/-- **The rank of the final stage map is at most `k_st` on a stage plateau**: with the plateau
-`ψ_st = 1` near `q`, the tube `π g_st q ∈ B(π F_∂ q, r)` and `q` in the stage core,
-`D f_st = DΘ_st ∘ Df_st⁰`, `Df_st⁰ = π Da(π g) π Dg` and `range Da ⊆ T` with `dim T = k_st`
-(`slot_range_le_BBP`, `stage_range_le_map_BBP`). -/
 theorem stage_rank_le_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
     (hcore : q ∈ (actualSlotsV2_BAUGD S).stageCore st)
     (hball : (actualSlotsV2_BAUGD S).stageProj st (C.toChain.stage st.castSucc q.val) ∈
@@ -261,8 +220,6 @@ theorem stage_rank_le_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
   exact (Submodule.finrank_mono hle).trans ((Submodule.finrank_map_le _ Tm).trans hdim.le)
 
 include C in
-/-- **The final rank is at least `dim F`** at a point where a chart coordinate `κ ∘ f_st` is a
-submersion onto `F`. -/
 theorem stage_rank_ge_BBP (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (κ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] F)
     {p : W.Carrier}
@@ -285,7 +242,6 @@ theorem stage_rank_ge_BBP (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [Norme
   obtain ⟨v, hv⟩ := hs y
   exact ⟨v, (mvfderiv_clm_comp_BDFB κ hmd v).symm.trans hv⟩
 
-/-- The stage-`0` tube at a circle plateau point (`g₀ = F_∂`, `E = 0`). -/
 theorem circle_stage_tube_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ < 6) :
@@ -301,7 +257,6 @@ theorem circle_stage_tube_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     rw [e, sub_self, norm_zero, zero_mul]
   exact C.stage_tube_BBP 0 hcore le_rfl (by linarith) hyv
 
-/-- `ψ₀ = 1` at the stage input `g₀ q' = F_∂ q'` on the circle plateau. -/
 theorem circle_plateau_cutoff_BBP (j : S.CircleIdx_BAUGD) {q' : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q' j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q'‖ < 6) :
@@ -311,8 +266,6 @@ theorem circle_plateau_cutoff_BBP (j : S.CircleIdx_BAUGD) {q' : W.pieceInterior 
   have hj : j.1 ∈ S.family.circle.centres := (Set.Finite.mem_toFinset _).mp j.2
   exact C.toChain.cutoff_bindings.1.2.2.1 q' ⟨j.1, hj, hq, hη⟩
 
-/-- **G2, circle: `rank Df₀ = 2`** at every point of the original circle plateau (final map;
-`≥` from the final submersion, `≤` from `f₀ = Θ₀ ∘ f₀⁰`, `range Da₀ ⊆ T`, `dim T = 2`). -/
 theorem stage_rank_eq_circle_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
@@ -332,7 +285,6 @@ theorem stage_rank_eq_circle_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 
     simp [gafStageDim]
   exact e.ge.trans h
 
-/-- **G2, edge: `rank Df₁ = 1`** at every point of the original edge plateau. -/
 theorem stage_rank_eq_edge_BBP (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ))
     (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
@@ -353,7 +305,6 @@ theorem stage_rank_eq_edge_BBP (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ
     simp [gafStageDim]
   exact e.ge.trans h
 
-/-- **G2, slim: `rank Df₂ = 1`** at every point of the original slim plateau. -/
 theorem stage_rank_eq_slim_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)

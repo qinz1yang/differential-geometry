@@ -1,41 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypCover
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPhase
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
-
-/-!
-# The model lifts of a hyperbolic closed triangle fold and their apex identities
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3–4, with
-review 33 §6.2: ONE common layer for both hyperbolic rows). A `HypDatum` collects a hyperbolic
-triangle `σ`, a fold datum `D`, the twists and Bézout columns of the three cones (cone `3` at the
-outer hole), a hyperbolic connection model `m` (`H² × ℝ` or `SL₂~`), a nonzero signed fibre step
-`ℓ` and two local gauges `ψ₁ ψ₂` on the unit disc with the contract of review 33: the screws about
-`v₁`, `v₂` act on the fibre by `t ↦ t - ℓ kⱼ + ψⱼ(new) - ψⱼ(old)` (`two_screwOne`, `two_screwTwo`),
-`ψ₂ ∘ conj = -ψ₂`, `ψ₁ ∘ r₁ = -ψ₁`, and the real wall-2 period `(ψ₁ - ψ₂) + (ψ₁ - ψ₂) ∘ r₂ = ℓ e`.
-With the base coordinate `hb x` (`ClosedTriangleGeometryHypScrews`) and fibre coordinate `t = x 2`:
-* the base lift `liftP x = (f (hb x), e(t/ℓ) e^{-iΘ(hb x, f)})` (phase of `HypPhase`) and its mirror
-  `liftM = conjPair ∘ liftP ∘ reflectMap c₀`, `c₀ = ℓ (k₁ + k₂)` (`hb ∘ reflectMap = conj ∘ hb`);
-* the tube coordinates `tubeOne x = (rotOne (hb x) e(a₁ s₁), e(p₁ s₁))`, `tubeTwo`, and
-  `tubeThree x = (e^{iπ/p₃} hb x e(a₃ s₃), e(p₃ s₃))`, `sⱼ = t/ℓ + βⱼ (hb x)`,
-  `β₁ = -ψ₁/ℓ - (k₂ φ_{-3/2}(apexOne) - π e)/2π`, `β₂ = -ψ₂/ℓ - k₁ φ_{3/2}(apexTwo)/2π`,
-  `β₃ = k₃ + e/2`.
-In the good sector of each vertex the base lift is the seam model of the tube coordinates
-(`liftP_eq_seamFwd_tubeOne`, `liftP_eq_seamFwd_tubeTwo`, `liftP_eq_outerFwd_tubeThree`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypCover
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPhase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -133,7 +108,6 @@ theorem isLocalDiffeomorphAt_hypTubeLift {g : ℂ → ℂ} {O : Set ℂ} (hO : I
     change ℓ⁻¹ * w 2 = 0 at this
     exact (mul_eq_zero.mp this).resolve_left (inv_ne_zero hℓ)
   exact eq_zero_of_coords h0 h1' h2'
-
 
 theorem hyp_base_le {m : ConnectionModel} (hm : m = .hyperbolicProduct ∨ m = .universalSL2) :
     m.baseCurvature ≤ 0 := by
@@ -918,4 +892,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

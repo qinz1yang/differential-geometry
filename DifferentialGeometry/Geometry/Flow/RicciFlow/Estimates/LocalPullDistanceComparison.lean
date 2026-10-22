@@ -7,7 +7,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -61,7 +61,6 @@ theorem isCompact_intrinsic_closedBall_of_localPullMetric_terminal
     mul_le_mul_right hx _
   exact hambient.trans (hbound.trans (hmul.trans hfit))
 
-
 theorem riemannianEDistOf_exp_bounds_on_localPullMetric_terminal_ball
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f)
@@ -87,4 +86,4 @@ theorem riemannianEDistOf_exp_bounds_on_localPullMetric_terminal_ball
     ht ⟨ht.1.trans ht.2, le_rfl⟩ p x
   rwa [hterminal, heq] at hd
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

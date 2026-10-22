@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
 
-/-!
-# LC85 in full, threshold form: slim packet with its LC81 product model
-
-`exists_slimPacket_with_model_threshold`: under LFR20's hypotheses (oriented sources), for `β < β₀`
-every normalized `(1, β)`-splitting with factor diameter `≤ 10³Δ` carries an LC85 slim packet
-(`SlimPacket`: LFR19 coordinate, enclosure, proper buffered restriction trivial over the interval,
-cutoff, entire zero fibre connected and `≃ₜ S²` or `T²`) together with its LC81 comparison
-with `ℝ × Z` (`SlimProductModel`: LFR20 item 3).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +14,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -37,7 +27,6 @@ local instance nezero_finrank_euclidean_three_modelApp_F7LFR20b :
 
 universe u w
 
-/-- **LC85 with its LC81 product model, threshold form.** -/
 theorem exists_slimPacket_with_model_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) :

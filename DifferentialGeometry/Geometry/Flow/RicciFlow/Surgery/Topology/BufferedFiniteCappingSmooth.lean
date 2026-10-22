@@ -18,7 +18,7 @@ open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -153,7 +153,7 @@ theorem Capping.ofBufferedFiniteCaps_cap_isSmoothEmbedding (b : ι × Bool) :
   rw [Capping.ofBufferedFiniteCaps_cap]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -169,7 +169,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -207,7 +207,7 @@ theorem mfderiv_threeBallScaleDiffeomorph_coe {L : ℝ} (hL : 0 < L) (x : ThreeB
     ContinuousLinearMap.mfderiv_eq]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 

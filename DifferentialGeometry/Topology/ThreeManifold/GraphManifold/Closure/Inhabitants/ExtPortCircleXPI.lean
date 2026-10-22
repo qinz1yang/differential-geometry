@@ -1,27 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortSlimXPI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCircleChart
 
-/-!
-# FC39 external-port regression instance: the circle bundle
-
-The circle bundle of the external-port instance on the carrier `T² × I = {1/2 ≤ |z| ≤ 3} × S¹`:
-the fibres are the circle factor, the base is the open annulus `5/4 < ‖w‖ < 9/4` of `ℝ²`
-(`w = toE2_XPI z`, the real coordinates of `z`), the domain is `5/4 < rad < 9/4`, one global
-trivialisation `x ↦ (w, θ)`, and the closed base `C₁ = {3/2 ≤ ‖w‖ ≤ 2}` (an annulus: two boundary
-circles, no corners). Result: `extportCircle_XPI : CircleBundle carrierW_XPI`, with its fibres,
-tubes and region `{3/2 ≤ rad ≤ 2}` in closed form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -34,19 +23,16 @@ local instance carrierSmooth_XPIc : IsManifold (𝓡∂ 3) ∞ carrierW_XPI.Carr
   change IsManifold (𝓡∂ 3) ∞ (productSet.{0} 2)
   exact inferInstance
 
-/-- The real coordinates of `ℂ`. -/
 def toE2_XPI : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
 
 theorem norm_toE2_XPI (z : ℂ) : ‖toE2_XPI z‖ = ‖z‖ := toE2_XPI.norm_map z
 
 theorem norm_toE2_symm_XPI (w : E2) : ‖toE2_XPI.symm w‖ = ‖w‖ := toE2_XPI.symm.norm_map w
 
-/-- The open base annulus `5/4 < ‖w‖ < 9/4`. -/
 def circleBaseOpens_XPI : TopologicalSpace.Opens E2 :=
   ⟨{w | 5 / 4 < ‖w‖ ∧ ‖w‖ < 9 / 4},
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
 
-/-- The circle domain `5/4 < rad < 9/4`. -/
 def circleDomain_XPI : TopologicalSpace.Opens carrierW_XPI.Carrier :=
   ⟨{x | 5 / 4 < rad_XPI x ∧ rad_XPI x < 9 / 4},
     (isOpen_lt continuous_const continuous_rad_XPI).inter
@@ -56,7 +42,6 @@ theorem mem_circleDomain_XPI {x : carrierW_XPI.Carrier} :
     x ∈ circleDomain_XPI ↔ 5 / 4 < rad_XPI x ∧ rad_XPI x < 9 / 4 :=
   Iff.rfl
 
-/-- The carrier point `(z, θ)` of a base point and an angle. -/
 def circlePoint_XPI (w : circleBaseOpens_XPI) (θ : Circle) : carrierW_XPI.Carrier :=
   ⟨(ULift.up (toE2_XPI.symm w.val), θ), by
     have hw := w.2
@@ -76,7 +61,6 @@ theorem circlePoint_mem_XPI (w : circleBaseOpens_XPI) (θ : Circle) :
   rw [mem_circleDomain_XPI, rad_circlePoint_XPI]
   exact w.2
 
-/-- The trivialisation map `x ↦ (w, θ)`. -/
 def circleTrivMap_XPI (x : circleDomain_XPI) : circleBaseOpens_XPI × Circle :=
   (⟨toE2_XPI x.val.val.1.down, by
     have hx := x.2
@@ -84,7 +68,6 @@ def circleTrivMap_XPI (x : circleDomain_XPI) : circleBaseOpens_XPI × Circle :=
     rw [norm_toE2_XPI]
     exact hx⟩, x.val.val.2)
 
-/-- The inverse of the trivialisation. -/
 def circleTrivInv_XPI (q : circleBaseOpens_XPI × Circle) : circleDomain_XPI :=
   ⟨circlePoint_XPI q.1 q.2, circlePoint_mem_XPI q.1 q.2⟩
 
@@ -122,7 +105,6 @@ theorem circleTrivInv_smooth_XPI :
     (f := fun q : circleBaseOpens_XPI × Circle => circlePoint_XPI q.1 q.2)
     (fun q => circlePoint_mem_XPI q.1 q.2) (hp q)
 
-/-- **The global trivialisation** `x ↦ (w, θ)` of the circle domain. -/
 def circleTriv_XPI :
     circleDomain_XPI ≃ₘ⟮𝓡∂ 3, (𝓡 2).prod (𝓡 1)⟯ (circleBaseOpens_XPI × Circle) where
   toFun := circleTrivMap_XPI
@@ -142,7 +124,6 @@ def circleTriv_XPI :
   contMDiff_toFun := circleTrivMap_smooth_XPI
   contMDiff_invFun := circleTrivInv_smooth_XPI
 
-/-- The bundle projection `x ↦ w`. -/
 def circleProj_XPI (x : circleDomain_XPI) : circleBaseOpens_XPI := (circleTriv_XPI x).1
 
 theorem circleProj_val_XPI (x : circleDomain_XPI) :
@@ -167,11 +148,9 @@ theorem circleProj_submersion_XPI (x : circleDomain_XPI) :
   have hw' : mfderiv (𝓡∂ 3) ((𝓡 2).prod (𝓡 1)) circleTriv_XPI x w = (v, 0) := hw
   exact ⟨w, congrArg Prod.fst hw'⟩
 
-/-- The projection as a continuous map. -/
 def circleProjMap_XPI : C(circleDomain_XPI, circleBaseOpens_XPI) :=
   ⟨circleProj_XPI, contMDiff_circleProj_XPI.continuous⟩
 
-/-- The trivialisation over `⊤` in the shape of the contract field. -/
 def circleTrivTop_XPI :
     (TopologicalSpace.Opens.comap circleProjMap_XPI
         (⊤ : TopologicalSpace.Opens circleBaseOpens_XPI))
@@ -187,7 +166,6 @@ theorem circleTrivTop_fst_XPI (x : TopologicalSpace.Opens.comap circleProjMap_XP
     ((circleTrivTop_XPI x).1).val = circleProj_XPI x.val :=
   rfl
 
-/-- The closed base annulus `C₁ = {3/2 ≤ ‖w‖ ≤ 2}`. -/
 def circleCbase_XPI : Set circleBaseOpens_XPI := {c | 3 / 2 ≤ ‖c.val‖ ∧ ‖c.val‖ ≤ 2}
 
 theorem isCompact_circleCbase_XPI : IsCompact circleCbase_XPI := by
@@ -209,7 +187,6 @@ theorem isCompact_circleCbase_XPI : IsCompact circleCbase_XPI := by
   rw [hset]
   exact (isCompact_closedBall 0 2).inter_right (isClosed_le continuous_const continuous_norm)
 
-/-- **The circle bundle of the external-port instance.** -/
 def extportCircle_XPI : CircleBundle carrierW_XPI where
   Base := circleBaseOpens_XPI
   domain := circleDomain_XPI
@@ -225,14 +202,10 @@ def extportCircle_XPI : CircleBundle carrierW_XPI where
   cbase := circleCbase_XPI
   cbase_compact := isCompact_circleCbase_XPI
 
-/-! ## Fibres, tubes, region -/
-
 theorem extportCircle_proj_XPI (x : circleDomain_XPI) :
     extportCircle_XPI.proj x = circleProj_XPI x :=
   rfl
 
-/-- **Tubes**: the full circle preimage of a base set `V` is the set of carrier points whose
-coordinate lies in `V`. -/
 theorem extportCircle_tube_XPI (V : Set circleBaseOpens_XPI) :
     extportCircle_XPI.tube V =
       {x : carrierW_XPI.Carrier | toE2_XPI x.val.1.down ∈ Subtype.val '' V} := by
@@ -253,7 +226,6 @@ theorem extportCircle_tube_XPI (V : Set circleBaseOpens_XPI) :
     rw [he]
     exact hc
 
-/-- **The whole circle fibre** over `c`: the carrier points with coordinate `c`. -/
 theorem extportCircle_fibre_XPI (c : circleBaseOpens_XPI) :
     extportCircle_XPI.fibre c = {x : carrierW_XPI.Carrier | toE2_XPI x.val.1.down = c.val} := by
   have h := extportCircle_tube_XPI {c}
@@ -272,7 +244,6 @@ theorem rad_of_mem_fibre_XPI {c : circleBaseOpens_XPI} {x : carrierW_XPI.Carrier
   rw [← hx, norm_toE2_XPI]
   rfl
 
-/-- **The region** `M₃ = E⁻¹(C₁) = {3/2 ≤ rad ≤ 2}`. -/
 theorem extportCircle_region_XPI :
     extportCircle_XPI.region = {x : carrierW_XPI.Carrier | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} := by
   have h := extportCircle_tube_XPI circleCbase_XPI
@@ -295,4 +266,4 @@ theorem extportCircle_region_XPI :
       rw [norm_toE2_XPI]
       exact hx
 
-end GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI

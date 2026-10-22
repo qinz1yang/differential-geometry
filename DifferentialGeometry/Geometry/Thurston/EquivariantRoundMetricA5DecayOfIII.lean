@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionA
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Limit
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Potential
 
-/-!
-# The decay of the normalized surface flow modulo step (iii)
-
-INT connector for U1 a5.2 (design D18 (viii)). `a5_decay_of_iii` is P8b's `a5_decay` with the
-hypotheses `hpot` and `hgauge` discharged: `hpot` by U1V's `surfaceFlow_exists_potential_family`
-(step (i)) and `hgauge` by U1V's `surfaceFlow_gauge_limit_round` (steps (v) and (vi)), whose
-`hTeq` comes from `surfaceFlow_maximal_time_eq` (a2). Only the frozen step (iii), the higher decay
-of the trace-free Hessian, remains a hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,11 +9,11 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.Measure
 open Bundle Filter Topology Set MeasureTheory
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -64,4 +54,4 @@ theorem a5_decay_of_iii [NeZero (Module.finrank ℝ E)] [CompactSpace M] [Connec
         (surfaceFlow_maximal_time_eq hdim hTm S hS hscal hmax) f hf hfeq Mf hM ht₀ hdecay ψ hψ0
         hψ hψc hψd hc hlow)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

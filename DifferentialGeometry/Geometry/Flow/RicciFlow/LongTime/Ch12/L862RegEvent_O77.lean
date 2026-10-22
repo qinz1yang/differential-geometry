@@ -1,46 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Reg_O77
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
 
-/-!
-# CH12-O77 G2: the incoming/outgoing event adapter for `Reg (R⁺)` (R6 D-R6-4)
-
-The outgoing inclusion `B_out(q, r) ⊆ interior (range oldOutput)` (the O70 / S130 barrier form) is
-**not** KL p.161 (3) verbatim.  `regEvent_of_outgoing_O77` proves the adapter: given the regular
-crossing `p ↦ q` of the centre, the survivor chart `F` of the event (a local isometry with source the
-retained open set `interior (val '' old)`) has `F.target ⊇ B_out(q, r)`; for every `ρ' < r` the
-closed outgoing `(ρ'+r)/2`-ball is compact (properness) and inside `F.target`, so the isometry image
-lemma (first exit along paths, `image_riemannianBall_eq_of_isometric_on_compact_ball`) gives
-`F.symm '' B_out(q, ρ') = B_term(p', ρ')`.  Exhausting `B(·, ρ)` by the balls `B(·, ρ')`, `ρ' < ρ`,
-yields the radius-preserving bijective correspondence for every `0 < ρ ≤ r` (no buffer `R > r` is
-required), and `isCompact_terminal_closedBall_of_regularCrossing_of_output_buffer` gives compact
-containment of the strictly interior incoming balls.  Ambient distances on the two sides are never
-identified directly.
-
-* `reg_of_outgoing_O77`: sectional clause + finite scalar bound + outgoing inclusions at the events
-  of `(a, u]` along the centre trace ⟹ `Reg_O77` (for the U-R producer, O79).
-* `reg_outgoing_O77`: `Reg_O77` ⟹ outgoing inclusions of every radius `ρ ≤ r` (barrier form, O79 G2).
-* `regInput_of_reg_O77`: `Reg_O77` ⟹ the three inline binders of `[FROZEN] CH12-O78 Reg-input`
-  ((Reg-ev ρ) in `initialMetric i.succ` / `backwardSurvivorDomain`, (Reg-fin K), (Reg-sec)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 section helper
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -49,7 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-/-- Local copy of the private `inner_symm_of_partialDiffeomorph_inner` of `EventProtectedBalls`. -/
 private theorem inner_symm_O77
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Φ : PartialDiffeomorph I J M N ∞)
@@ -73,7 +50,6 @@ private theorem inner_symm_O77
   rw [hd v, hd w] at hh
   exact (congrArg (fun z : N => h.inner z v w) hright).symm.trans hh.symm
 
-/-- A point of an open metric ball lies in a strictly smaller concentric ball of positive radius. -/
 theorem exists_smaller_ball_O77 (g : SmoothRiemannianMetric I M) (c z : M) {ρ : ℝ}
     (hz : z ∈ riemannianBallOf g c ρ) :
     ∃ ρ' : ℝ, 0 < ρ' ∧ ρ' < ρ ∧ z ∈ riemannianBallOf g c ρ' := by
@@ -83,7 +59,6 @@ theorem exists_smaller_ball_O77 (g : SmoothRiemannianMetric I M) (c z : M) {ρ :
   have hρpos : 0 < ρ := ENNReal.ofReal_pos.mp (hpos.trans hρ'ρ)
   exact ⟨ρ', hρ'pos, (ENNReal.ofReal_lt_ofReal_iff hρpos).mp hρ'ρ, hzρ'⟩
 
-/-- Closed balls of radius `R < r` lie in the open ball of radius `r`. -/
 theorem closedBall_subset_ball_O77 (g : SmoothRiemannianMetric I M) (c : M) {R r : ℝ}
     (hRr : R < r) (hr : 0 < r) :
     riemannianClosedBallOf g c R ⊆ riemannianBallOf g c r := fun _ hy =>
@@ -91,8 +66,6 @@ theorem closedBall_subset_ball_O77 (g : SmoothRiemannianMetric I M) (c : M) {R r
 
 end helper
 
-/-- **G2 adapter** (`[FROZEN] CH12-O77`, `frozen_regEvent_of_outgoing_O77`): the outgoing inclusion
-of the `r`-ball about the crossing image `q` of `p` gives the full incoming/outgoing event clause. -/
 theorem regEvent_of_outgoing_O77 {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
     (E : MetricCutCapEvent P Q s₀ s₁) {p : P.Carrier} {q : Q.Carrier}
     (hcross : E.RegularCrossing p q) {r : ℝ}
@@ -122,7 +95,6 @@ theorem regEvent_of_outgoing_O77 {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ
   have hcenter : F.symm q = p' := by
     rw [← hpq]
     exact F.left_inv' hp
-  -- isometric image of every strictly smaller ball (compact closed buffer ball inside `F.target`)
   have himage : ∀ ρ : ℝ, 0 < ρ → ρ < r →
       (F.symm : Q.Carrier → E.incoming.terminalRegularOpen) '' riemannianBallOf E.outputMetric q ρ =
         riemannianBallOf E.terminal.metric p' ρ := by
@@ -138,7 +110,6 @@ theorem regEvent_of_outgoing_O77 {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ
     exact DifferentialGeometry.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
       E.outputMetric E.terminal.metric F.symm q hρ hρR hcpt hsub
       (fun y hy v => (hinverse y (hsub hy) v v).symm)
-  -- a target point and its preimage cross regularly
   have hcrossF : ∀ y ∈ F.target, E.RegularCrossing (F.symm y).val y := by
     intro y hy
     have hc := hFcross (F.symm y) (F.map_target hy)
@@ -166,8 +137,6 @@ theorem regEvent_of_outgoing_O77 {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ
     exact E.isCompact_terminal_closedBall_of_regularCrossing_of_output_buffer p' q hc' hρ0 hρR
       ((closedBall_subset_ball_O77 E.outputMetric q hRr hr).trans hball)
 
-/-- History level (`frozen_reg_of_outgoing_O77`): sectional clause, finite scalar bound and outgoing
-inclusions at every event time of `(a, u]` along the centre trace give `Reg_O77`. -/
 theorem reg_of_outgoing_O77 (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.horizon} (hau : a ≤ u)
     {x : (N.stageAt u).Carrier}
     (X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x)
@@ -189,7 +158,6 @@ theorem reg_of_outgoing_O77 (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.hor
   ⟨hsec, hfin, fun i hf hl =>
     regEvent_of_outgoing_O77 (N.event i) (X.crossing i hf hl) (hout i hf hl)⟩
 
-/-- `Reg_O77` gives the outgoing (barrier-form) inclusion of every radius `ρ ≤ r`. -/
 theorem reg_outgoing_O77 {N : ObservedHistory.{u}} {a u : Icc (0 : ℝ) N.horizon} {hau : a ≤ u}
     {x : (N.stageAt u).Carrier}
     {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
@@ -200,7 +168,6 @@ theorem reg_outgoing_O77 {N : ObservedHistory.{u}} {a u : Icc (0 : ℝ) N.horizo
         interior (range (N.event i).oldOutput) := fun i hf hl =>
   (riemannianBallOf_mono _ _ hρ).trans (h.2.2 i hf hl).choose_spec.2.1
 
-/-- Alignment with `[FROZEN] CH12-O78 Reg-input` (`frozen_regInput_of_reg_O77`). -/
 theorem regInput_of_reg_O77 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
@@ -224,4 +191,4 @@ theorem regInput_of_reg_O77 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.h
     (reg_outgoing_O77 h hρ i hai hit hy)
   exact ⟨(BackwardPointTrace.singleton H i.succ y).prepend z.val hz⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingRow
 
-/-!
-# LFR16: the surface clause of the compact factor
-
-Chapter 13, row LFR16 (`lem:collapse-finite-compact-factor`), the clause that depends on LFR11.
-Let `N` be a complete connected Riemannian 3-manifold with a `C^{r+1}` metric `G` (`r ≥ 2`) of
-nonnegative sectional curvature and let `e : N ≃ᵢ ℓ²(ℝ × W)` be an exact line splitting whose
-residual factor `W` is compact with diameter at most `D`. Then the SAME factor
-`Z = {x | (e x).fst = 0}` of LFR11 (X96's regular-zero atlas, induced metric `h`) is a compact
-connected boundaryless surface of class `C^{r+2}` with diameter at most `D`, `h` is a
-nonnegatively curved `C^{r+1}` metric whose distance is the subtype distance, and the actual
-product map `ℝ × Z → N` is a `C^{r+2}` diffeomorphism with `Ψ^* G = dt² + h`
-(`surfaceFactor_of_exactSplitting`).
-
-`surfaceFactor_of_finite_limit` is the same clause in the shape of the finite Cheeger–Gromov
-limits of L-CONS (`exists_finite_cheeger_gromov_limit_with_coordinate_pullback`): metric of order
-`K - 1` (`K ≥ 4`) carried by the bundle `⟨G.toRiemannianMetric⟩`.
-
-NOT included (recorded in build-logs/resume/sheet-F7-LFR11b.md): the word "orientable" (finite-order
-orientation, U4), and the merge of L-CONS (a), (b), (c) onto one subsequence.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,7 +31,6 @@ variable {N W : Type*} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ,
   [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) N]
   [CompleteSpace N] [MetricSpace W] {r : ℕ∞}
 
-/-- **LFR16, surface clause (kernel on the limit data).** -/
 theorem surfaceFactor_of_exactSplitting [ConnectedSpace N] [CompactSpace W]
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((r : ℕ∞ω) + 1) E3
       (TangentSpace 𝓘(ℝ, E3) : N → Type _))
@@ -105,8 +83,6 @@ section FiniteLimit
 variable {N W : Type*} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N]
   [MetricSpace W]
 
-/-- A finite metric of natural order `K - 1` (`K ≥ 4`), re-indexed as `((K - 2 : ℕ) : ℕ∞) + 1`,
-the order convention of LFR11. The inner product is unchanged. -/
 def finiteMetricReindex (K : ℕ) (hK : 4 ≤ K)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((K - 1 : ℕ) : ℕ∞ω) E3
       (TangentSpace 𝓘(ℝ, E3) : N → Type _)) :
@@ -140,11 +116,6 @@ theorem finiteMetricReindex_enorm (K : ℕ) (hK : 4 ≤ K)
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   rfl
 
-/-- **LFR16, surface clause, in the shape of the L-CONS limits.** A finite Cheeger–Gromov limit
-`N` (order `K - 1`, `K ≥ 4`, carried by `⟨G.toRiemannianMetric⟩`, proper and connected) with
-nonnegative curvature and an exact line splitting with compact residual factor of diameter
-`≤ D` has a compact connected boundaryless `C^{K}` surface factor of diameter `≤ D`, a
-nonnegatively curved `C^{K-1}` induced metric, and a `C^K` product diffeomorphism. -/
 theorem surfaceFactor_of_finite_limit [ProperSpace N] [ConnectedSpace N] [CompactSpace W]
     (K : ℕ) (hK : 4 ≤ K)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((K - 1 : ℕ) : ℕ∞ω) E3

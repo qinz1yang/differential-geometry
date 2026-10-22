@@ -173,7 +173,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-
 private theorem integral_mul_laplacian_eq_zero_of_weakly_harmonic
     {Ω : Set E} {u : E → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Ω)
     (hEuler : ∀ φ : E → ℝ, DeGiorgi.IsSmoothTestOn Ω φ →

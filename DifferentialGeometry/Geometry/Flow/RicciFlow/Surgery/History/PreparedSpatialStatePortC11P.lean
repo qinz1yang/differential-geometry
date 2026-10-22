@@ -1,28 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeAccuracy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckTransportDecoupled
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullCanonicalC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullLeafDefsC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongCeilingC11SC
 
-/-!
-O-CH11-FIX3B port（astra `History/PreparedSpatialState` 的 elaboration 修补；陈述/定义逐字不变）：
-本树 Lean 4.35 把 structure 里 `a b c : T` 解析成带 binder 的单字段，三处多名字段行加括号
-`(epsilon C1 … : ℝ)`、`(Ctime Cgrad : ℝ≥0)`、`(deltaBound … Qall : ℝ)`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- One choice of the uniform coefficients, shared by every native restart. -/
 structure ClosedBirthConstants where
   (epsilon C1 C2 C1s C2s Cs tauMin Cbirth : ℝ)
   (Ctime Cgrad : ℝ≥0)
@@ -37,8 +31,6 @@ structure ClosedBirthConstants where
   Cbirth_ge_one : 1 ≤ Cbirth
   epsilon_cone : epsilon ≤ coneAccuracy
 
-/-- A selected native class with its actual extension and combined analytic
-callback. This is recursive state, supplied by the paid class preparer. -/
 structure ClosedBirthPreparedClass (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) where
   parameters : CutoffParameters
@@ -82,8 +74,6 @@ structure ClosedBirthPreparedClass (pBase : CutoffParameters) (C : ClosedBirthCo
   (C1strong C2strong qStrong : ℝ)
   C1strong_ge_one : 1 ≤ C1strong
   C2strong_ge_one : 1 ≤ C2strong
-  /-- S16 shared bound (O-CH11-S16CEIL)：class 的 strong 常数不超过 uniform engine 常数
-  `strongC1_C11SC C.epsilon C.C1`（只依赖 `C`，在 `P/g/B/κ` 之前固定的闭项）。 -/
   C1strong_le : C1strong ≤ strongC1_C11SC.{u} C.epsilon C.C1
   C2strong_le : C2strong ≤ strongC2_C11SC.{u} C.epsilon C.C2 C.Cgrad
   qs_le_qStrong : qs ≤ qStrong
@@ -99,10 +89,6 @@ structure ClosedBirthPreparedClass (pBase : CutoffParameters) (C : ClosedBirthCo
         ((V.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl)
         C.epsilon C.epsilon C1strong C2strong qStrong V.horizon
 
-/-- Full marked history and the precise prepared native tail used for its next
-extension. The radius and class precede the next fine accuracy request. Physical
-control is stored below the full horizon; the next buffered extension pays the
-old endpoint, including surgery births and the original zero-time metric. -/
 structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (P : OrientedThreeStage.{u}) (g : P.Metric) (E B : ℝ) where
   history : RetainedCoreHistory.{u}
@@ -159,7 +145,6 @@ structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConsta
   (C1S C2S : ℝ)
   C1S_ge_one : 1 ≤ C1S
   C2S_ge_one : 1 ≤ C2S
-  /-- S16 shared bound (O-CH11-S16CEIL)：沿 recursion 保持的同一上界（Base `1`，Step `max`）。 -/
   C1S_le : C1S ≤ strongC1_C11SC.{u} C.epsilon C.C1
   C2S_le : C2S ≤ strongC2_C11SC.{u} C.epsilon C.C2 C.Cgrad
   strong_threshold_le : prepared.qStrong ≤ (radius ^ 2)⁻¹
@@ -181,8 +166,6 @@ structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConsta
             history.toHistory.HistoryStrongNeckFull_C12X (history.toHistory.activeStage t) G
               C.epsilon x t
 
-/-- Exact full-history compatibility, with the quantitative budgets chosen for
-this extension. Native reserved records are retained separately in the state. -/
 structure PreparedSpatialSuccessor {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -208,4 +191,4 @@ structure PreparedSpatialSuccessor {pBase : CutoffParameters} {C : ClosedBirthCo
   recent_records : ∀ i : Fin R.history.eventCount, E < R.history.time i.succ →
     ∀ h, (R.records i).nominalRadius h ≤ eta * R.radius
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

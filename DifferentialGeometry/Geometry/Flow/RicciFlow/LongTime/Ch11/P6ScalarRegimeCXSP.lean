@@ -1,28 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ScalarBadSequenceCXSP
 
-/-!
-# CX-SPINE：P6(c) 的实际 ratio regime 与原数据的同一子列
-
-对原 r/nr 分成频繁有界子列，或趋于无穷且全项 nr≤r 的尾列。
-两种情况都重索引同一个 P6(c) 反例序列，保持原 history、同 A 的 seed volume、
-A*r ball 和 delta accuracy。不是从 P6(b) 反证序列借 ratio；guard 频繁也未冒充发散。
-这只生产真实 regime，尚不生产该 regime 的 scalar 矛盾。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 正尺度比的真实二分；无界分支取尾列，使 nr≤r 在每项成立。 -/
 theorem seed_ratio_regime_subsequence_CXSP (r nr : ℕ → ℝ) (hnr : ∀ i, 0 < nr i) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
       ((∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ i, r (φ i) ≤ Λ * nr (φ i)) ∨
@@ -49,11 +39,10 @@ theorem seed_ratio_regime_subsequence_CXSP (r nr : ℕ → ℝ) (hnr : ∀ i, 0 
     have h := (le_div_iff₀ (hnr (φ i))).mp (hN (φ i) (Nat.le_add_left N i))
     simpa only [one_mul] using h
 
-/-- 对 P6(c) 自身的坏序列作完整 ratio 分解，保持原 history、同 A 和全部 accuracy。 -/
 theorem exists_prepared_scalar_bad_regimes_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase C P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters) {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ}
     {A : ℝ} (hA : 0 < A) (hnot : ¬ LargerBallScalarAt_C11S F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
@@ -101,6 +90,6 @@ theorem exists_prepared_scalar_bad_regimes_CXSP
       exact_mod_cast Nat.add_le_add_right (hφ.id_le i) 1
     exact hle.trans_lt (hbad (φ i))
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

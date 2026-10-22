@@ -12,19 +12,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.Unif
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE: actual scalar time control from a spatial neck
-
-The universal constants precede every manifold, metric, neck accuracy and flow query.
-Only the time-zero spatial jets of a SpatialNeck are used. The fixed domain is
-neckBuffer 1, and its fixed compact test set supplies reference curvature bounds.
-The error bound eps < 1/11 gives metric equivalence with L=2 and spatial jets through
-order four. No additional accuracy tolerance or backward time domain is required.
-
-This produces a new auxiliary coefficient Cneck. It does not assert Cneck <= Gamma.Ctime.
-The actual PDE statement requires a regular time and controls the left derivative there.
--/
-
 noncomputable section
 
 open Set Bundle Manifold
@@ -34,11 +21,11 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -47,7 +34,6 @@ private local instance neckBufferSigma (O : TopologicalSpace.Opens NeckCylinder)
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel O.isOpen)
 
-/-- Static bounds on |Rm|/R and |nabla^2 Rm|/R^2 from the actual neck comparison. -/
 private theorem exists_spatial_neck_curvature_constants_CXSP :
     ∃ B0 B2 : ℝ, 0 < B0 ∧ 0 < B2 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -65,7 +51,7 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
   let _ : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
   let _ : CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
   let G : SmoothRiemannianMetric IC U :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.roundCylinderMetric.restrictOpen U
+    DifferentialGeometry.RicciFlow.Surgery.Topology.roundCylinderMetric.restrictOpen U
   let K : Set U := neckClosedTest (1 : ℝ)
   have hK : IsCompact K := isCompact_neckClosedTest 1
   obtain ⟨B0, hB0, hb0⟩ :=
@@ -162,8 +148,6 @@ private theorem spatial_neck_scalar_coefficient_CXSP (B0 B2 Q : ℝ) :
       (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * Q ^ 2 := by
   ring
 
-/-- A universal auxiliary coefficient controls actual scalar evolution at spatial neck points.
-No StrongNeck, mixed time jets, derivative supply or backward-window premise is used. -/
 theorem exists_spatial_neck_scalar_time_constant_CXSP :
     ∃ Cneck : ℝ, 0 < Cneck ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -210,6 +194,6 @@ theorem exists_spatial_neck_scalar_time_constant_CXSP :
     _ = (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * S.scalar t x ^ 2 :=
       spatial_neck_scalar_coefficient_CXSP B0 B2 Q
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

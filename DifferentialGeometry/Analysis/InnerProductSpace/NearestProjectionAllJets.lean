@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestTangentCorrectionAllJets
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionErrorJets
 
-/-! All finite ambient nearest-error jets with one uniform second-order threshold. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter

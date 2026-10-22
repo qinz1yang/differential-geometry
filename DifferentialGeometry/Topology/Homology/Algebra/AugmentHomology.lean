@@ -30,7 +30,6 @@ private def augmentPositiveShortComplexIso (n : ℕ) :
     (by change 𝟙 _ ≫ K.d _ _ = K.d _ _ ≫ 𝟙 _; simp)
     (by change 𝟙 _ ≫ K.d _ _ = K.d _ _ ≫ 𝟙 _; simp)
 
-
 def augmentHomologySuccIso (n : ℕ) :
     (K.augment ε hε).homology (n + 2) ≅ K.homology (n + 1) :=
   (K.augment ε hε).homologyIsoSc' (n + 3) (n + 2) (n + 1) (by simp) (by simp) ≪≫
@@ -49,7 +48,6 @@ private theorem augmentPositiveShortComplexIso_naturality (f : K ⟶ L) (a : A �
   · change f.f (n + 2) ≫ 𝟙 _ = 𝟙 _ ≫ f.f (n + 2); simp
   · change f.f (n + 1) ≫ 𝟙 _ = 𝟙 _ ≫ f.f (n + 1); simp
   · change f.f n ≫ 𝟙 _ = 𝟙 _ ≫ f.f n; simp
-
 
 @[reassoc]
 theorem augmentHomologySuccIso_naturality (f : K ⟶ L) (a : A ⟶ B)

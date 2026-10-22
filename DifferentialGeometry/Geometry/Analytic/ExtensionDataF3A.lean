@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Analytic.ChartIndependenceF3A
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# F3-a：R6b 的输入形状——analytic embedding / Euclidean extension 数据（O-MY-F3A G3，后缀 `_F3A`）
-
-D-R-MY2-9/14：R6b 的 F3-b 卷积要的 analytic embedding / extension 数据**不能**从
-`IsAnalyticCompatibleAtlas_F3A` 的字段读出，必须单独给。本文件把它写成显式 structure
-`AnalyticExtensionData_F3A G P F`：
-- `atlas`：`P` 上的 compatible analytic atlas；
-- `embed : M → F`：在 `atlas` 下于 `P` 上解析（F3-b 不需要单射 / immersion：`G = embed^* ext` 已迫使 `D embed` 单射）；
-- `ext : F → (F →L F →L ℝ)`：`C^∞` 的 Euclidean 延拓，满足 `G = embed^* ext`（chart 系数逐点，
-  `metricCoeff_F3A G e = pullbackCoeff_F3A embed ext e`）。
-F3-b 的用法（`isAnalyticMetricOn_of_coeff_eq`）：把 `ext` 换成任一解析 `H`（Gaussian 卷积 = 整函数），
-系数等于 `pullbackCoeff_F3A embed H` 的度量就对 `atlas` 解析。
-
-生产者：
-- `AnalyticExtensionData_F3A.ofOmega`：`M` 是 ω-流形 + **显式前提**（`ContMDiffOn ω` 的 `Φ`、`C^∞` 的 `H`、
-  流形层面的延拓恒等式 `G = Φ^* H`）⇒ 数据（`atlas` = maximal ω-atlas）。前提就是 Mathlib 缺的
-  analytic Whitney 嵌入 + 管状邻域延拓（Mathlib 只有**光滑**紧 Whitney 嵌入
-  `SmoothBumpCovering.exists_embedding_euclidean_of_compact`）。
-- `nonempty_analyticExtensionData_of_chart_F3A`：**无前提**的单 chart 情形——`P` 落在一个 ω-chart `e₀` 里且
-  `e₀ '' P` 含于 `e₀.target` 中的紧集：取 `Φ = e₀`、`H = χ • (G 在 e₀ 中的系数)`（`χ` 为光滑 cutoff）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,14 +16,11 @@ section Pullback
 variable {E M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M]
   [ChartedSpace E M] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- `F` 上的双线性场 `H` 经 `Φ : M → F` 拉回后在 chart `e` 中的系数：
-`y ↦ H_{Φ(e.symm y)}(D(Φ ∘ e.symm)_y ξ, D(Φ ∘ e.symm)_y η)`。 -/
 def pullbackCoeff_F3A (Φ : M → F) (H : F → F →L[ℝ] F →L[ℝ] ℝ) (e : OpenPartialHomeomorph M E)
     (ξ η y : E) : ℝ :=
   H (Φ (e.symm y)) (fderiv ℝ (Φ ∘ e.symm) y ξ) (fderiv ℝ (Φ ∘ e.symm) y η)
 
 omit [TopologicalSpace M] [ChartedSpace E M] in
-/-- 解析的 CLM 值函数作用在解析向量上仍解析（`ContinuousLinearMap.analyticAt_bilinear`）。 -/
 theorem analyticAt_clm_apply_F3A {W X : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     [NormedAddCommGroup X] [NormedSpace ℝ X] {B : E → W →L[ℝ] X} {u : E → W} {y : E}
     (hB : AnalyticAt ℝ B y) (hu : AnalyticAt ℝ u y) : AnalyticAt ℝ (fun z => B z (u z)) y := by
@@ -54,8 +29,6 @@ theorem analyticAt_clm_apply_F3A {W X : Type*} [NormedAddCommGroup W] [NormedSpa
   exact h.comp (f := fun z => (B z, u z)) (hB.prod hu)
 
 omit [ChartedSpace E M] in
-/-- 拉回系数解析：`Φ` 在 `𝒜` 下于 `P`（开）上解析、`H` 在 `Φ(P)` 上解析 ⇒ 每个 chart `e ∈ 𝒜` 中
-`pullbackCoeff_F3A Φ H e ξ η` 在 `e '' (P ∩ e.source)` 上 `AnalyticOnNhd`。 -/
 theorem analyticOnNhd_pullbackCoeff_F3A [CompleteSpace F] {𝒜 : Set (OpenPartialHomeomorph M E)}
     {P : Set M} (hP : IsOpen P) {Φ : M → F} (hΦ : IsAnalyticFunOn_F3A 𝒜 P Φ)
     {H : F → F →L[ℝ] F →L[ℝ] ℝ} (hH : ∀ x ∈ P, AnalyticAt ℝ H (Φ x))
@@ -81,29 +54,17 @@ section Data
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **R6b 的输入形状**（D-R-MY2-9/14）：`P` 上 F3-b 卷积所需的 analytic embedding / Euclidean extension
-数据。`atlas` 是 `P` 上的 compatible analytic atlas，`embed` 在其下解析，`ext` 是 `F` 上 `C^∞` 的双线性场，
-且在 `P` 上 `G = embed^* ext`（每个 chart 的系数逐点相等）。 -/
 structure AnalyticExtensionData_F3A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (P : Set M)
     (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] where
-  /-- `P` 上的 analytic atlas。 -/
   atlas : Set (OpenPartialHomeomorph M E)
-  /-- `atlas` 在 `P` 上 compatible（D-14）。 -/
   isAnalyticCompatibleAtlas : IsAnalyticCompatibleAtlas_F3A P atlas
-  /-- analytic embedding（只用到解析性）。 -/
   embed : M → F
-  /-- `embed` 在 `atlas` 下于 `P` 上解析。 -/
   isAnalyticFunOn_embed : IsAnalyticFunOn_F3A atlas P embed
-  /-- 卷积用的 Euclidean 延拓。 -/
   ext : F → F →L[ℝ] F →L[ℝ] ℝ
-  /-- 延拓是 `C^∞`。 -/
   contDiff_ext : ContDiff ℝ ∞ ext
-  /-- 在 `P` 上 `G = embed^* ext`（chart 系数）。 -/
   metricCoeff_eq : ∀ e ∈ atlas, ∀ y ∈ e '' (P ∩ e.source), ∀ ξ η : E,
     metricCoeff_F3A G e ξ η y = pullbackCoeff_F3A embed ext e ξ η y
 
-/-- **F3-b 的消费形状**：把 `ext` 换成在 `embed(P)` 上解析的 `H`（Gaussian 卷积给整函数），
-任何 chart 系数等于 `pullbackCoeff_F3A embed H` 的度量 `G'` 都对 `D.atlas` 在 `P` 上解析。 -/
 theorem AnalyticExtensionData_F3A.isAnalyticMetricOn_of_coeff_eq {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {P : Set M} (D : AnalyticExtensionData_F3A G P F)
@@ -115,7 +76,6 @@ theorem AnalyticExtensionData_F3A.isAnalyticMetricOn_of_coeff_eq {F : Type*}
   (analyticOnNhd_pullbackCoeff_F3A hP D.isAnalyticFunOn_embed hH he ξ η).analyticOn.congr
     fun y hy => hG' e he y hy ξ η
 
-/-- `ext` 本身在 `embed(P)` 上解析时，`G` 自己对 `D.atlas` 解析（`G' = G`、`H = ext`）。 -/
 theorem AnalyticExtensionData_F3A.isAnalyticMetricOn_of_analyticAt_ext {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {P : Set M} (D : AnalyticExtensionData_F3A G P F)
@@ -128,9 +88,6 @@ private theorem inner_eq_of_point_eq_F3A (G : SmoothRiemannianMetric 𝓘(ℝ, E
   subst hpq
   rfl
 
-/-- **生产者（ω 情形 + 显式前提）**：`M` 是 ω-流形，`Φ` 在开集 `P` 上 `ContMDiffOn ω`，`H` 是 `C^∞`，
-且流形层面 `G_x(v, w) = H_{Φ x}(DΦ_x v, DΦ_x w)`（`x ∈ P`）⇒ R6b 输入数据，`atlas` = maximal ω-atlas。
-`Φ`、`H` 与延拓恒等式是 Mathlib 缺的 analytic Whitney 嵌入 + 管状邻域延拓，此处作为显式前提。 -/
 def AnalyticExtensionData_F3A.ofOmega [IsManifold 𝓘(ℝ, E) ω M] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {P : Set M}
     (hP : IsOpen P) (Φ : M → F) (hΦ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, F) ω Φ P)
@@ -165,7 +122,6 @@ def AnalyticExtensionData_F3A.ofOmega [IsManifold 𝓘(ℝ, E) ω M] {F : Type*}
     simp only [metricCoeff_F3A, pullbackCoeff_F3A, hchain]
     exact hext _ hxP _ _
 
-/-- 平坦化引理：`H = χ • B`，`B` 在开集 `U` 上 `C^∞`、`tsupport χ ⊆ U`、`χ` 处处 `C^∞` ⇒ `H` 处处 `C^∞`。 -/
 theorem contDiff_smul_of_tsupport_subset_F3A {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {χ : E → ℝ} {B : E → F} {U : Set E} (hU : IsOpen U) (hχ : ContDiff ℝ ∞ χ)
     (hB : ContDiffOn ℝ ∞ B U) (hsupp : tsupport χ ⊆ U) : ContDiff ℝ ∞ (fun z => χ z • B z) := by
@@ -178,9 +134,6 @@ theorem contDiff_smul_of_tsupport_subset_F3A {F : Type*} [NormedAddCommGroup F] 
     filter_upwards [h0] with w hw
     simp only [hw, Pi.zero_apply, zero_smul]
 
-/-- **生产者（无前提，单 chart 情形）**：`M` 是 ω-流形，`e₀` 是 ω-chart，`P` 开且 `P ⊆ e₀.source`、
-`e₀ '' P ⊆ L`，`L` 是 `e₀.target` 里的紧集 ⇒ R6b 输入数据存在（`F = E`，`embed = e₀`，
-`ext = χ • (G 在 e₀ 中的系数)`）。对任意光滑 `G` 成立——`AnalyticExtensionData_F3A` 的非空性。 -/
 theorem nonempty_analyticExtensionData_of_chart_F3A [IsManifold 𝓘(ℝ, E) ω M]
     [FiniteDimensional ℝ E] (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e₀ : OpenPartialHomeomorph M E} (he₀ : e₀ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ω M)
@@ -221,20 +174,5 @@ theorem nonempty_analyticExtensionData_of_chart_F3A [IsManifold 𝓘(ℝ, E) ω 
   exact inner_eq_of_point_eq_F3A G (e₀.left_inv hxs).symm v w
 
 end Data
-
-/-! ## consumer（G3）：Euclidean 空间中任意有界开集上的任意光滑度量都有 R6b 输入数据 -/
-
-example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) {P : Set E} (hP : IsOpen P)
-    (hPc : IsCompact (closure P)) : Nonempty (AnalyticExtensionData_F3A G P E) := by
-  obtain ⟨x⟩ : Nonempty E := inferInstance
-  refine nonempty_analyticExtensionData_of_chart_F3A G
-    (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, E)) (n := ω) x) hPc ?_ hP ?_ ?_
-  · rw [chartAt_self_eq]
-    exact subset_univ _
-  · rw [chartAt_self_eq]
-    exact subset_univ _
-  · rw [chartAt_self_eq]
-    exact fun y hy => subset_closure hy
 
 end DifferentialGeometry.Geometry.Analytic

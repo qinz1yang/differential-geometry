@@ -192,5 +192,4 @@ theorem hasDerivAt_integral_riemannianAreaDensity_metricFamily
   rw [hIntEq, ← hfun] at hderiv'
   exact hderiv'
 
-
 end DifferentialGeometry.Geometry

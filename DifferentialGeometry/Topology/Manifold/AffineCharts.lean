@@ -4,8 +4,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-
-
 noncomputable section
 
 open Set Manifold
@@ -16,8 +14,6 @@ namespace DifferentialGeometry.Topology
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   {M : Type*} [TopologicalSpace M]
-
-
 
 def affineChart (c : OpenPartialHomeomorph E M) (a : E) (L : V ≃L[ℝ] E) :
     OpenPartialHomeomorph V M :=
@@ -39,7 +35,6 @@ def affineChart (c : OpenPartialHomeomorph E M) (a : E) (L : V ≃L[ℝ] E) :
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [ChartedSpace F M]
 
-
 theorem contMDiffOn_affineChart {c : OpenPartialHomeomorph E M}
     (hc : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ c c.source)
     (hi : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ c.symm c.target)
@@ -51,8 +46,6 @@ theorem contMDiffOn_affineChart {c : OpenPartialHomeomorph E M}
     exact hc.comp (contDiff_const.add L.contDiff).contMDiff.contMDiffOn (fun _ hx => hx)
   · rw [affineChart_target]
     exact (L.symm.contDiff.comp (contDiff_const.add contDiff_id)).contMDiff.comp_contMDiffOn hi
-
-
 
 theorem affineChart_mfderiv {c : OpenPartialHomeomorph E M} (a : E) (L : V ≃L[ℝ] E)
     {x : V} (hc : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, F) c (a + L x)) (v : V) :

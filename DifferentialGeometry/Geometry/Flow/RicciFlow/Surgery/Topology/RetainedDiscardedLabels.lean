@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
-namespace GC.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 universe u
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
@@ -102,4 +103,4 @@ theorem terminal_discarded_nonempty [IsEmpty Q.Carrier] :
   obtain ⟨d, _⟩ := terminal_component_coverage E K
   exact ⟨d⟩
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

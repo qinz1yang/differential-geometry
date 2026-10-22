@@ -1,38 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWGuardedTPC11KX
 
-/-!
-# KSW-EXIT G4：T1（TL2）的 guarded 壳 → 叶 S1（Cone）/ S2（TTC）（O-CH11-KSWEXIT，`_C11KX`）
-
-G3 剩余 binder T1 = `GuardedTL2Leaf_C11KX`。TL2 证明里 U 侧数据只经三处：
-* escape-radius `exists_terminal_scalar_escape_radius_of_derivative_bounds_window_P6WB`（只用梯度，窗口
-  `c < s` 任意）——**直接调旧叶**，窗口换 `c′`（`exists_guard_window_C11KX`）；
-* **S1** Cone `normalized_terminal_ball_volume_lower_bound_of_scaled_tests_age_C11KS2`
-  （hderiv / hfinal / htested）——binder `GuardedConeLeaf_C11KX`；
-* **S2** TTC `exists_terminal_pointed_convergence_of_buffered_backward_traces_age_C11KS2`
-  （hderiv / hfinal）——binder `GuardedTTCLeaf_C11KX`。
-**关键事实（支持 S1 / S2 为真）**：TL2 自己构造 buffer（`hbuf`，本文件逐字）时已取
-`θ := min θ₀ (1/(6(Ctime + 1)·Amax))`，即 `6·Ctime·(Amax·θ) ≤ 1`，buffer 球上 `R ≤ 2·Amax·Q`、深度
-`θ/Q` ⇒ `2·Ctime·(2·Amax·Q)·(θ/Q) ≤ 2/3 ≤ 1`：叶内（S1 / S2 消费 buffer 的位置）guard 自动成立。
-S1 / S2 的 guard 用 top 标量 `Rtop`（参数 + 一致性 `metricScalarAt (L n).metric y = Rtop n y`，TL2 处
-`Rtop := R(time, ·)`，一致性 = `endpoint_scalar_eq_limit_C11KX`）。
-`guardedTL2Leaf_of_cone_ttc_C11KX`（PROVISIONAL[S1, S2]）；consumer
-`shortSLT_guarded_of_cone_ttc_tc_C11KX`（PROVISIONAL[S1, S2, T4]）。
-S1 / S2 的证书（G5）= 把 guard 穿进 Cone:50 / TTC:59·159·249，在树内叶
-`curvDerivNorm_…_window_P6WA`（TTC:129）/ Cone:150·229 调用点用 buffer 预算验 guard。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -53,12 +32,10 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
-/-- 性能辅助（`_C11KX`）：把 `IsManifold … 1` 的实例搜索固定到 `∞` 情形；语句/实例项逐字不变。 -/
 private local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-/-- 性能辅助（`_C11KX`）：开子流形 `↥U` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
 private local instance opensTopology {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
@@ -72,10 +49,6 @@ private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-/-- **叶 S1（`_C11KX`，binder）**：Cone `…_scaled_tests_age_C11KS2` 逐字，加 top 标量 `Rtop`（与终端极限度量
-标量一致：`metricScalarAt (L n).metric y = Rtop n y`），`hderiv` / `hfinal` / `htested` 加 guard
-`GuardKX_C11KX (Rtop n) (q n) C (s n) t ·`。叶内用点 = buffer 球（`R ≤ 2·A·Q`）× 深度 `θ/Q`，
-`6·C·(A·θ) ≤ 1` ⇒ guard 自动成立。 -/
 def GuardedConeLeaf_C11KX : Prop :=
   ∀
     (Phi : ℝ → ℝ) (_ : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -155,8 +128,6 @@ def GuardedConeLeaf_C11KX : Prop :=
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a)
 
-/-- **叶 S2（`_C11KX`，binder）**：TTC `…_buffered_backward_traces_age_C11KS2` 逐字，加 `Rtop`（同 S1），
-`hderiv` / `hfinal` 加 guard `GuardKX_C11KX (Rtop n) (q n) C (s n) t ·`。 -/
 def GuardedTTCLeaf_C11KX : Prop :=
   ∀
     (Phi : ℝ → ℝ) (_ : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -252,8 +223,6 @@ private theorem endpoint_scalar_eq_limit_C11KX {P : OrientedThreeStage.{u}} {a s
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-/-- 成员关系桥（rev1a C2.1）：若 scaled 终端极限球 `B_{Q·L}(x, Rad)` 的点都在 `U`，且 `√Q·r ≤ Rad`，
-则 closed slab 端点度量球 `B_s(x, r) ⊆ U`（`terminalRegularRegion = univ`，距离相等）。 -/
 private theorem endpoint_ball_subset_of_scaled_limit_ball_C11KX {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -281,9 +250,6 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_C11KX {P : OrientedThr
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-/-- **T1 壳（`_C11KX`，PROVISIONAL[S1, S2]）**：TL2 `…_traced_buffer_rad_age_C11KS2` 证明逐字；Cone / TTC
-换 binder S1 / S2（`Rtop := R(time, ·)`，一致性 = `endpoint_scalar_eq_limit_C11KX`）；escape-radius
-（只用梯度）直接调旧叶，窗口换 `c′`。 -/
 theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     (hS2 : GuardedTTCLeaf_C11KX.{u}) : GuardedTL2Leaf_C11KX.{u} := by
   intro H time A G L hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ hQa Rad hU
@@ -500,10 +466,9 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-/-- **consumer（G4，PROVISIONAL[S1, S2, T4]）**：G1 壳 ∘ G2 ∘ G3 ∘ T1 壳。 -/
 theorem shortSLT_guarded_of_cone_ttc_tc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     (hS2 : GuardedTTCLeaf_C11KX.{u}) (hT4 : GuardedTCLeaf_C11KX.{u}) {θ : ℝ} (hθ : 0 < θ) :
     ShortSLTGuarded_C11KX.{u} θ :=
   shortSLT_guarded_of_TL2_TC_C11KX.{u} (guardedTL2Leaf_of_cone_ttc_C11KX.{u} hS1 hS2) hT4 hθ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

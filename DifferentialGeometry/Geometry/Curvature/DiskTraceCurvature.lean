@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Curvature.DiskBoundary
 import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
 import Mathlib.Analysis.Calculus.Deriv.Slope
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -31,9 +29,6 @@ theorem deriv_trace_pos_of_coefficient_pos
   have hz : deriv φ θ = 0 := le_antisymm (le_of_not_gt hn) hm.deriv_nonneg
   rw [htrace, riemannianCurveSpeed_reparam g hγ hφ, hz, abs_zero, zero_mul] at hspeed
   exact lt_irrefl 0 hspeed
-
-
-
 
 theorem diskMapTraceCurvature_density
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

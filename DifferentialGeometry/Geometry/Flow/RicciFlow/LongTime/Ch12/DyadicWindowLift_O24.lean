@@ -8,20 +8,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O24 G1b: the window half of hstep v5 (`[FROZEN v5] CH12-O24`): as
-`dyadic_window_O20`, and additionally the S3/S45 survivor lift of every window map on `B(4R)`
-(the `hlift0` input of S55); `C^k` errors written with `ckErr_S45`. -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem dyadic_window_lift_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -101,4 +97,4 @@ theorem dyadic_window_lift_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨fs, fun _ p hp => hfs0 p hp, fun s hs =>
     ⟨(hfs s hs).1, (hfs s hs).2.1, (hfs s hs).2.2.1, (hfs s hs).2.2.2⟩⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

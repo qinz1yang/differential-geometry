@@ -171,5 +171,4 @@ theorem exists_pos_compactSupportFlow_height
       (by rw [hzero]; exact (add_zero (g x)).symm)
   exact heq ht
 
-
 end Diffeomorph

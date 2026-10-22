@@ -3,18 +3,10 @@ import Mathlib.Basic.ENNReal.Real
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G26：固定 seed survival 的阈值与距离余量
-
-G7 已生产无量纲 k、lambda、beta；此处补固定 m≥1/2 的准确阈值和 HI 商式。
-终端距离≤d0*r 与正余量 Delta/gamma 支付 strict margin，不从开球成员关系默取统一余量。
--/
-
 open scoped ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 固定 m 和 H0 给准确 L=mH0、canonical threshold 及 G25 所用 HI 商式。 -/
 theorem seed_survival_thresholds_CXSP
     {H0 Kwin m r : ℝ} (hH : 4 ≤ H0) (hKw : 2 * Kwin ≤ H0)
     (hm : 1 / 2 ≤ m) (hr : 0 < r) :
@@ -43,7 +35,6 @@ theorem seed_survival_thresholds_CXSP
       rw [← mul_assoc, mul_div_cancel_right₀ _ hQ.ne']
     rw [h4, h8]
 
-/-- 显式正距离余量支付同一 Afac 空间域与 ENNReal strict first-exit margin。 -/
 theorem seed_survival_margin_CXSP
     {Afac d0 Δ γ r ell tau : ℝ} {d : ℝ≥0∞}
     (hd0 : 0 ≤ d0) (hΔ : 0 < Δ) (hr : 0 < r) (hell : 0 < ell) (htau : 0 ≤ tau)
@@ -69,4 +60,4 @@ theorem seed_survival_margin_CXSP
           ring
         nlinarith only [hdrift']
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

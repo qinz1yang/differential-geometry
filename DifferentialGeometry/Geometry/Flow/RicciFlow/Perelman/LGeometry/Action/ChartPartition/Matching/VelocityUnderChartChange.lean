@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Function Set
 open scoped ContDiff Manifold Topology
@@ -125,6 +125,6 @@ theorem lRegularizedAction_minimizer_velocity_eq_under_chart_change
     (ContinuousLinearMap.isUnit_iff_bijective.mp hunit).1
   simpa only [J, v₀, v₁] using hinj hGram
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

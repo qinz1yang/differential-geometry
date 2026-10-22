@@ -4,22 +4,17 @@ import DifferentialGeometry.Topology.Embedding.Lift
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 
-/-!
-The actual pullback of a circle fibration along a compact smooth surface inclusion has
-its own boundary-sensitive atlas, original-fibre trivializations and pulled-back orientation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
 section ModelCoordinates
 
@@ -92,7 +87,7 @@ theorem fibrePullbackProjection_square (x : FibrePullbackTotal F B' b) :
 
 instance fibrePullbackCompact : CompactSpace (FibrePullbackTotal F B' b) := by
   apply isCompact_iff_compactSpace.mp
-  apply GC.Seifert.CircleFibration.isCompact_preimage F
+  apply DifferentialGeometry.Topology.ThreeManifold.Seifert.CircleFibration.isCompact_preimage F
   exact (isCompact_range b.continuous).isClosed
 
 def fibrePullbackInclusion : C(FibrePullbackTotal F B' b, C.Carrier) :=
@@ -891,4 +886,4 @@ end Lifts
 
 end Canonical
 
-end GC.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

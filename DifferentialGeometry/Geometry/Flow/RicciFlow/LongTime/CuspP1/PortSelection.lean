@@ -4,15 +4,14 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- The cusp torus of port `q` of the `i`-th truncation, viewed inside the exterior region. -/
 def extPortMap_CPE (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) :
     C(Torus, ↥(exteriorRegion_CPE L j hj)) :=
@@ -29,18 +28,6 @@ def extPortMap_CPE (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     have hcm := (L.cores.smooth i (slices j).time (L.time_late j hj)).continuousOn
     exact hcm.comp_continuous hc hmem⟩
 
-/-- IMS02, contrapositive part (A:18254).  Suppose some seam torus of the decomposition of the
-component `C` of the `j`-th late slice fails to be `π₁`-injective.  Assume
-
-* `hperi`: the peripheral injection of the hyperbolic truncations (cusp torus `π₁`-injects
-  into the truncated core); no proof of this is in the tree (HANDOVER estimates the scale);
-* `hglue`: the finite collared gluing injection (B:11132) specialised to the cut of `C` into
-  truncated cores and exterior region: if every core port and every exterior port of `C` is
-  `π₁`-injective into its block, then every seam torus of `C` is `π₁`-injective into `C`
-  (to be discharged from CP1-C together with the seam/port identification `seam_image`).
-
-Then some exterior port of `C` is compressible in the exterior region, i.e. its torus fails to be
-`π₁`-injective into `exteriorRegion_CPE`.  (It need not be the originally failing seam.) -/
 theorem exists_compressible_exterior_port_CPE
     (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier)
@@ -68,7 +55,6 @@ theorem exists_compressible_exterior_port_CPE
   push Not at hno
   exact hcomp (hglue (fun s' y => hno s' y) (fun s' y => hperi _ _ y) s x)
 
-/-- Port-indexed form: some exterior port `(i, q)` of the cut family is compressible. -/
 theorem exists_compressible_exterior_port_index_CPE
     (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier)
@@ -94,4 +80,4 @@ theorem exists_compressible_exterior_port_index_CPE
   obtain ⟨s', y, h⟩ := exists_compressible_exterior_port_CPE L j hj C s x hcomp hperi hglue
   exact ⟨_, _, y, h⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -14,9 +14,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -30,7 +28,7 @@ open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -472,7 +470,7 @@ private lemma connectionDifference_inner_eq_half_covGrad3Eval
     (hg₁ : ∀ (b : M) (u w : TangentSpace I b),
       g₁.inner b u w = g₀.inner b u w + ccTensorBilinSymm (I := I) g₀ T b u w)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    2 * g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
+    2 * g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
       covGrad3Eval (I := I) (M := M) g₀ T X Y Z x
         + covGrad3Eval (I := I) (M := M) g₀ T Y X Z x
         - covGrad3Eval (I := I) (M := M) g₀ T Z X Y x := by
@@ -582,8 +580,8 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad
       letI : Bundle.RiemannianBundle
           (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
         Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
         C * ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
             Tensor0SBundle.TensorRSSpace 0 3 I x)‖ *
           Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
@@ -607,8 +605,8 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad
       (F := E) (V := (TangentSpace I : M → Type _)) x w).choose_spec
   have hYx : Y x = v := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
       (F := E) (V := (TangentSpace I : M → Type _)) x v).choose_spec
-  set u : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w with hu_def
-  have hu_eq : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
+  set u : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w with hu_def
+  have hu_eq : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
     rw [hXx, hYx]
   set θ : Tensor0SSpace 1 I x := koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x
     with hθ_def
@@ -778,8 +776,8 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
       letI : Bundle.RiemannianBundle
           (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
         Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
         C * ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
             Tensor0SBundle.TensorRSSpace 0 3 I x)‖ *
           Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
@@ -804,8 +802,8 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
       (F := E) (V := (TangentSpace I : M → Type _)) x w).choose_spec
   have hYx : Y x = v := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
       (F := E) (V := (TangentSpace I : M → Type _)) x v).choose_spec
-  set u : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w with hu_def
-  have hu_eq : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
+  set u : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w with hu_def
+  have hu_eq : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
     rw [hXx, hYx]
   set Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
@@ -904,7 +902,7 @@ private lemma fiberNormSqComponent_connectionDifferenceFib
     fiberNormSqComponent (I := I) (M := M) g₀ x 1 2
         (connectionDifferenceFib (I := I) g₁ g₀ x) n e K J =
       g₀.inner x (e (K 0))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (e (J 0)) (e (J 1))) := by
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (e (J 0)) (e (J 1))) := by
   unfold fiberNormSqComponent
   have happly : Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -917,7 +915,7 @@ private lemma fiberNormSqComponent_connectionDifferenceFib
         ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) 1 x).symm
           ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 1) ℝ).compContinuousLinearMap
             (fun k => g₀.inner x (e (K k)))))
-        (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (e (J 0)) (e (J 1))) := by
     rw [Tensor0SSpace.eval_eq, connectionDifferenceFib_apply_eval, Tensor0SSpace.eval_eq]
   rw [happly, Tensor0SSpace.eval_fiber_equiv_symm,
@@ -968,7 +966,7 @@ theorem connectionDifferenceSection_riemannianFiberNormSq_le_iteratedCovGrad
     intro K J
     rw [fiberNormSqComponent_connectionDifferenceFib]
     set u : TangentSpace I x :=
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (e (J 0)) (e (J 1)) with hu_def
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (e (J 0)) (e (J 1)) with hu_def
     have hcs := metric_inner_cauchy_schwarz_sq (I := I) (M := M) g₀ x (e (K 0)) u
     have hkk : g₀.inner x (e (K 0)) (e (K 0)) = 1 := by
       rw [horth (K 0) (K 0)]; simp
@@ -1053,7 +1051,7 @@ theorem connectionDifferenceSection_riemannianFiberNormSq_le_iteratedCovGrad_of_
     intro K J
     rw [fiberNormSqComponent_connectionDifferenceFib]
     set u : TangentSpace I x :=
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (e (J 0)) (e (J 1)) with hu_def
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (e (J 0)) (e (J 1)) with hu_def
     have hcs := metric_inner_cauchy_schwarz_sq (I := I) (M := M) g₀ x (e (K 0)) u
     have hkk : g₀.inner x (e (K 0)) (e (K 0)) = 1 := by
       rw [horth (K 0) (K 0)]; simp

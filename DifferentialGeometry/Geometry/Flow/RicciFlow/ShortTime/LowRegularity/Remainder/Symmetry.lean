@@ -6,12 +6,11 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Exponent
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -373,6 +372,6 @@ theorem duhamel_solution_of_deTurck_remainder_symmetric_h3_ae (g₀ g_bg : Smoot
     hcont hcore ha h2 hT u gforce hforce] with t ht
   rw [symmHs_congr (I := I) (M := M) g₀ hex h2 h3, ht]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

@@ -4,28 +4,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedTimeArit
 
 set_option autoImplicit false
 
-/-!
-# Prepared original-stage limit pinching / 原 stage 极限的实际 pinching consumer
-
-同一 chain 与 tower identity 实际支付 F 的 cutoff records。原 seed ratio r/sqrt(t)趋零，
-给 Q=Hbase/r² 下的 tQ→∞，不要求 Q 本身发散。P6PinchingP6A 直接消费原
-historySliceSeq 上的 canonical metric convergence，无需 flow convergence。
-
-同源 records 从任意 prepared chain 取出；不假设 HI、Good 或 ClosedSlab。
-量词保留同一 idx/time/anchor/Q 与 compactness 子列，便于 scalar-escape 的 ind/f 接线。
-这里只完成已有 metric limit 的非负曲率算子结论，不宣称整个 Claim 2 已闭合。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -37,7 +25,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 private theorem exists_actual_cutoff_records_of_chain_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) :
     ∃ params : CutoffParameters, Nonempty (CutoffRecords_C11S F params) := by
   obtain ⟨F₀, params, _κ, records, hTower₀, -⟩ :=
@@ -69,12 +57,10 @@ private theorem tendsto_seed_scaled_age_CXSP
     ring
   exact hprod.congr (fun i => (heq i).symm)
 
-/-- 同一 chain 的实际 records 与 seed ratio 支付原 stage metric limit 的非负曲率；
-不要求原尺度 Q→∞。 -/
 theorem curvatureOperator_nonnegative_of_prepared_stage_limit_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (Hbase : ℝ) (hHbase : 0 < Hbase)
     (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).toHistory.horizon)
@@ -94,6 +80,6 @@ theorem curvatureOperator_nonnegative_of_prepared_stage_limit_CXSP
     F records idx t x Q hQ σ hσ L maps Mconv hcanonical
     (tendsto_seed_scaled_age_CXSP hHbase ht hr hscale hratio)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

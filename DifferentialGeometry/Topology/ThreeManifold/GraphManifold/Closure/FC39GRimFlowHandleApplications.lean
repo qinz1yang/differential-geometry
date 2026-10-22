@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimFlowHandle
 
-/-!
-# FC39 GROUP G, RIMBOX route B: consumer of the flow handle kernel
-
-Lane FC39-G-RIMBOX. `exists_flowHandle_polar_GRIM`: a POLAR end disk (`B ∘ D = κ (1 − ‖w‖)` near the
-rim) gives a polar flow handle on EVERY slice (`B (Hm (w, t)) = κ (1 − ‖w‖)` near the rim, the radial
-form of the rim-product clause: `ρ` depends on `x` only), with the same exported flow.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +8,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsApp_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -28,7 +20,6 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y] [SigmaCompactSpace Y]
 
-/-- **A polar end disk gives a polar handle on every slice**, with the same exported flow. -/
 theorem exists_flowHandle_polar_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.finrank ℝ ℝ)
     {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B) {a b : ℝ}
     (hreg : ∀ y, P y ∈ Ioo a b → 0 ≤ B y → Surjective (mfderiv I 𝓘(ℝ, ℝ) P y))
@@ -77,4 +68,4 @@ theorem exists_flowHandle_polar_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Modu
     _ = r' / 2 := by field_simp
     _ < r' := half_lt_self hr'
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

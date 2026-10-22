@@ -1,9 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private structure IntegerHistory (P : OrientedThreeStage.{u}) (g : P.Metric) (n : ℕ) where
@@ -58,7 +59,7 @@ theorem general_retained_core_tower_control (P : OrientedThreeStage.{u}) (g : P.
 
 theorem general_retained_core_tower_geometry (P : OrientedThreeStage.{u}) (g : P.Metric)
     (n : ℕ) (i : Fin ((general_retained_core_tower P g).history n).eventCount) :
-    GC.Surgery.ActualMetricEventGeometry
+    DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry
       (((general_retained_core_tower P g).history n).coreEvent i).toMetricCutCapEvent :=
   controlled_event_geometry _ (general_retained_core_tower_control P g n i)
 
@@ -67,4 +68,4 @@ theorem general_retained_core_tower_locally_finite (P : OrientedThreeStage.{u})
     ((general_retained_core_tower P g).toObservationTower.eventTimes ∩ Icc a b).Finite :=
   (general_retained_core_tower P g).toObservationTower.eventTimes_finite_Icc a b
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

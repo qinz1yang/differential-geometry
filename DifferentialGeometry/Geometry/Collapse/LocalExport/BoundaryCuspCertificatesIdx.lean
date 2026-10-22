@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTaylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequestIdx
 
-/-!
-# B2 on BBR03's sequence: ONE physical cusp height carrying every cusp certificate (lane BDRY-IDX2)
-
-`lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2` is lane BCUSP-1's
-`lc88_boundary_collapse_packet_cusp_BCUSP1` (the requested T3 and, for the SAME packet `P` and
-scale `ρ`, the cusp certificates B3, B4 (norm/Hessian and Taylor) and B5 under their late arithmetic
-tests; same proof) re-run on the index-corrected requested T3
-`lc88_boundary_collapse_packet_req_BCUSP1_IDX2`: the sequence is at
-`boundaryCounterexampleRatio δ₀ (n + 1)` (BBR03's sequence; the accepted statement at
-`boundaryCounterexampleRatio δ₀ n` cannot be supplied), and every clause naming the member's ratio
-(packet, `δ ≤ β∂²/1000`, the late tests `1000 δ² < …`) is at `n + 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
 
@@ -42,9 +29,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The requested T3 with every cusp certificate on ONE physical height, index-corrected**
-(lane BDRY-IDX2): BCUSP-1's statement for a sequence at `boundaryCounterexampleRatio δ₀ (n + 1)`
-(BBR03's sequence). -/
 theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -106,7 +90,7 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
               letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
                 ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
                 (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-              ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
                   (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
                 (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
                   ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -189,7 +173,7 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -246,7 +230,7 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
   refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
     (And.imp_right (fun hrest => ?_))))) hR
   refine ⟨?_, ?_, ?_, ?_, hrest⟩
-  · -- B3
+  ·
     intro L γd hL hβγ hγ1 hcond i q₀ hz2 hz98 h5 h95
     have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
     have hz96 : q₀.2.val 0 ≤ 96 := by
@@ -258,7 +242,7 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
     exact (P.cusp_splitting_BCUSP1 hK1 h1000 i βd γd L (ρ ((P.cusp.collar i).toFun q₀)) q₀
       (hρpos _) hβd hβγ hγ1 hL hratio (cuspTolerance_le_request_BCUSP1 _ _ _) hρL hz2 hz98 h5
       h95).1
-  · -- B4, norm and Hessian
+  ·
     intro i p hp h2 h98
     have hNH := P.cusp_norm_hessian_BCUSP1 hK1 h1000 i hp h2 h98
     refine ⟨fun u => ?_, hNH.2.2⟩
@@ -266,7 +250,7 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
     have hg := Real.sqrt_nonneg ((g n).inner ((P.cusp.collar i).toFun p) u u)
     refine (hNH.2.1 u).trans (mul_le_mul_of_nonneg_right ?_ hg)
     linarith only [hN, hratio]
-  · -- B4, Taylor
+  ·
     intro H hH hcond i pa p hpa h19 h91 a c x₀ ℓ hℓ hℓH hc hgeo hspeed hpc
     have hR := hρpos ((P.cusp.collar i).toFun pa)
     have hRH : ρ ((P.cusp.collar i).toFun pa) < H⁻¹ := hcert H⁻¹ (inv_pos.mpr hH) hcond i pa hpa
@@ -277,7 +261,7 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
         _ = 1 := inv_mul_cancel₀ hH.ne'
     exact P.cusp_taylor_BCUSP1 hK1 h1000 i hR c x₀ ℓ hℓ hc hgeo hspeed hpc (by linarith)
       (by linarith)
-  · -- B5
+  ·
     intro L H ϑ c₃ hL hH hϑ hc₃ hcond
     have hr0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
     have hsmall := hcert _ hr0 hcond

@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
-/-!
-Geometric cyclic assemblies of actual balls along disjoint embedded disk faces.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskFaceCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1
@@ -59,10 +55,10 @@ structure CyclicDiskAssembly (W : CompactCarrier.{u}) where
     (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞
   diskSeam_source : ∀ i, (diskSeam i).source = Metric.ball 0 1 ×ˢ Ioo (-1 : ℝ) 1
   diskSeam_negative : ∀ i z, ‖z‖ < 1 → ∀ s (hs : s ≤ 0), -1 < s →
-    diskSeam i (z, s) = map i (diskCollar i true (z, halfPoint (-s) (neg_nonneg.2 hs)))
+    diskSeam i (z, s) = map i (diskCollar i true (z, halfSpacePoint (-s) (neg_nonneg.2 hs)))
   diskSeam_positive : ∀ i z (hz : ‖z‖ < 1) s (hs : 0 ≤ s), s < 1 →
     diskSeam i (z, s) = map (next i) (diskCollar (next i) false
-      ((matching i ⟨z, hz.le⟩).val, halfPoint s hs))
+      ((matching i ⟨z, hz.le⟩).val, halfSpacePoint s hs))
   covers : ⋃ i, range (map i) = univ
   overlap : ∀ i j x y, map i x = map j y →
     (⟨i, x⟩ : Σ i, (ball i).Carrier) = ⟨j, y⟩ ∨
@@ -92,4 +88,4 @@ def boundaryCertificate : MixedBoundaryCertificate W :=
 
 end CyclicDiskAssembly
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

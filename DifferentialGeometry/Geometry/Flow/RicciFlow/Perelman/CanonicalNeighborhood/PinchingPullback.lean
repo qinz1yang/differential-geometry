@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOper
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -32,4 +32,4 @@ theorem PhiAlmostNonnegative.localPullback
   rw [metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
   exact hS t ht (f x)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -30,7 +30,6 @@ theorem PointedRiemannianManifold.connectedComponent_closedBall
     (connectedComponentOpen (I := I) X.basepoint) isClosed_connectedComponent
     ⟨X.basepoint, mem_connectedComponent⟩ y)).to_iff
 
-
 theorem PointedRiemannianManifold.connectedComponent_ball_volume
     (X : PointedRiemannianManifold.{u, uE, uH} I) (x : X.connectedComponent.M) (r : ℝ) :
     Integral.Measure.riemannianVolumeMeasure I X.connectedComponent.M X.connectedComponent.metric

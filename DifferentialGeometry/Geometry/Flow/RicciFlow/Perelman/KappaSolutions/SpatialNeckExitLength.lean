@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set Topology
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private theorem exists_first_exit_of_leaves
     {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsClosed K)
@@ -181,4 +181,4 @@ theorem short_curve_stays_core (hsmall : epsilon ≤ spatialNeckControlEpsilon)
 
 end SpatialNeckWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

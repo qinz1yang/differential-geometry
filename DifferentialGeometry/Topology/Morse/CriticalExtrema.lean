@@ -105,7 +105,6 @@ theorem injOn_criticalPoints_of_ncard_eq_two [CompactSpace M] [Infinite M]
   · exact (hlt.ne' hxy).elim
   · rfl
 
-
 theorem exists_min_max_of_ncard_criticalPoints_eq_two [CompactSpace M]
     {f : M → ℝ} (hf : Continuous f)
     (hinj : InjOn f {x | IsCriticalPointAt I f x})

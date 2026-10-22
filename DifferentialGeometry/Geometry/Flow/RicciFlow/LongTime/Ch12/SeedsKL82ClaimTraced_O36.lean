@@ -4,19 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82Claim
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimWindow_O30
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82DistBoot_S68
 
-/-!
-# CH12-O36, G4a: traced region and sectional bound at the blow-up scale
-
-Given the claim-(C) counterexample data (the `K`-traces `hSF` and `sec ≥ -r0⁻²` on the
-`r0`-balls around the base trace `X`), a window `[as, ts]` of length `T/Q`, a point `y` with
-`d_ts(X(ts), y) ≤ ds`, the D-R4-6 margin `ds + (Aa + 16T + 1)/√Q < R0 ≤ r0/2`, and the selection
-bound `R ≤ 4Q` on the `R0`-balls around `X(v)`, every point of `B_ts(y, Aa/√Q)` has a trace from
-`as` with `|Rm| ≤ 8√3·Q` (`isTracedRegion`), and every trace from `as` of such a point stays in the
-`r0`-ball where `sec ≥ -r0⁻²`.  Distance: `kl82_trace_buffer_O30` with `hboot :=
-dist_trace_boot_S68`, `Λ = 4Q`, `C = 3T`, `ρ = r0`; curvature: `rm_normSq_le_of_sec_O30`; the
-event-terminal clause: `isRmBoundedBy_of_stage_O36`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,14 +11,13 @@ noncomputable section
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- D-R4-6 error identity: with `C = 3T` and window `T/Q` the `hboot` error is `(16T+1)/√Q`. -/
 theorem kl82_boot_error_O36 {Q T : ℝ} (hQ : 0 < Q) (hT : 0 < T) :
     16 * Real.sqrt (3 * T / 3) * Real.sqrt (T / Q) + Real.sqrt (3 * (T / Q) / (3 * T)) =
       (16 * T + 1) / Real.sqrt Q := by
@@ -42,7 +28,6 @@ theorem kl82_boot_error_O36 {Q T : ℝ} (hQ : 0 < Q) (hT : 0 < T) :
       (16 * (Real.sqrt T * Real.sqrt T) + 1) / Real.sqrt Q := by ring
   rw [h, hT']
 
-/-- **G4a.** Traced region with `|Rm| ≤ 8√3·Q` and `sec ≥ -r0⁻²` along traces, at scale `Q`. -/
 theorem kl82_blowup_traced_O36 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
@@ -164,4 +149,4 @@ theorem kl82_blowup_traced_O36 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) 
     exact hsec v (has.trans hav) (hvt.trans hts) _
       (lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal hR0r.le))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -2,36 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationGiv
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38RemainderFCW
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
 
-/-!
-# FC38: saturation with (hsat) from EDP06, and compactness, for the given `K₃, D₃`
-
-Lane S-FC-WRAP4, group G13 (suffix `_FCW`). Blueprint `master207B.tex`, FDC03 (B:7285–7365) and
-EDP06 (B:7092–7133).
-
-* `Gaf02ChainEJA.fdc03_saturation_final_FCW`: `fdc03_saturation_given_FCW` (G12) with its last
-  hypothesis (hsat) PROVED from `edp06_saturation_EFE` (a point of `X₁ = (π₁E)⁻¹(W₁ ∩ R₁)` on a
-  circle fibre meeting `M₂` lies in `M₂`; `X₁ ⊆ circleDomain_EFE`, `mem_circleDomain_of_EFE`;
-  the stage-0 projection is the identity, so the fibres of `circleProj_EFE` are the
-  `π₁E`-fibres): for ZSP04's given `K₃, D₃`, `M₃ = (π₁E)⁻¹(C₁) ∩ X₁`, `C₁ = π₁E(M₃) ⊆ B₁`, with
-  only the register numerics and the five ZSP04 properties as hypotheses.
-* `Gaf02ChainEJA.fdc03_remainder_compact_given_FCW`: compactness of `M₂`, `M₃` and the set-level
-  (Last) for the SAME given `K₃, D₃` (`fdc03_remainder_compact_FCW` of group G6 produced its own
-  `K₃`).
-
-READING (review 77, R13 / D77-3): everything is in the full-norm system of EDP02; no claim is
-made for an axis-coordinate reading.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -58,8 +38,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **FDC03's saturation of the remainder for the given `K₃, D₃`, (hsat) from EDP06** (see the
-module docstring). -/
 theorem fdc03_saturation_final_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
@@ -127,8 +105,6 @@ theorem fdc03_saturation_final_FCW {cadj : ℝ}
   exact Ĉ.edp06_saturation_EFE hβ hd hεr K₃ D₃ hD hKs hKF hDreg hdD ⟨p, hpd⟩ ⟨p', hp'd⟩
     (Subtype.ext (Subtype.ext hp')) hp
 
-/-- **Compactness of the remainder and the set-level (Last) for the given `K₃, D₃`** (see the
-module docstring). -/
 theorem fdc03_remainder_compact_given_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

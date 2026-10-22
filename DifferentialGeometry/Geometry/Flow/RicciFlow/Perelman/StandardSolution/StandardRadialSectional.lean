@@ -17,9 +17,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev C := S2 × ℝ
@@ -123,7 +123,6 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     (pointedInitialRotation (x (sigma (psi n)))) hradial
   exact hfail (sigma (psi n)) ⟨(fun z => F n (z, 0)), hout⟩
 
-
 open TopologicalSpace DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Connection
 open scoped ENNReal BigOperators
@@ -224,7 +223,6 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound_of_m
     (Perelman.KappaSolutions.immersionAt_mfderiv_injective (hf.isImmersion.isImmersionAt z))
     hδhalf (by norm_num) hcp hmodel hsec' hδbudget u v
 
-
 theorem exists_uniform_standard_radial_image_frontier_tangent_sectional_lower_bound_of_metric_close
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
     ∃ R ε : ℝ, 0 < R ∧ 0 < ε ∧
@@ -290,5 +288,4 @@ theorem exists_uniform_standard_radial_image_frontier_tangent_sectional_lower_bo
     apply (mul_le_mul_iff_left₀ hq).mp
     convert hh using 1 <;> ring
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

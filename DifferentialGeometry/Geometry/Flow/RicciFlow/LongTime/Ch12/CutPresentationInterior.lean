@@ -2,15 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentatio
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
 
-/-- The cut tori `σ_i(T² × {0})` in `M`. -/
 def zeroSet_S12 : Set M.Carrier := ⋃ i, F.collar i '' (univ ×ˢ {0})
 
 theorem isClosed_zeroSet_S12 : IsClosed (zeroSet_S12 F) := by
@@ -26,7 +25,6 @@ theorem isClosed_zeroSet_S12 : IsClosed (zeroSet_S12 F) := by
   subst this
   exact ⟨by norm_num, by norm_num⟩
 
-/-- The image of the interior of the cut carrier in `M`: the complement of the cut tori. -/
 def interiorImage_S12 : TopologicalSpace.Opens M.Carrier :=
   ⟨(zeroSet_S12 F)ᶜ, (isClosed_zeroSet_S12 F).isOpen_compl⟩
 
@@ -114,7 +112,6 @@ theorem rmapK_interior_mem_S12 {x : (cutCarrier_C2a F).Carrier}
       exact ⟨(t, 0), ⟨trivial, by norm_num, by norm_num⟩, rfl⟩
     exact (mem_compl_iff _ _).mp x.2 (mem_iUnion.mpr ⟨i, this⟩)
 
-/-- `R` restricted to the interior of `K`, as a map onto the complement of the cut tori. -/
 def interiorFun_S12 (x : (cutCarrier_C2a F).interior) : interiorImage_S12 F :=
   ⟨rmapK_S12 F x.1, rmapK_interior_mem_S12 F x.2⟩
 
@@ -150,7 +147,6 @@ theorem interiorFun_surjective_S12 : Surjective (interiorFun_S12 F) := by
       exact (rmapK_sideTorus_left_S12 F i t).symm
   exact ⟨⟨x, hxi⟩, Subtype.ext hx⟩
 
-/-- The bijection between the interior of the cut carrier and the complement of the cut tori. -/
 def interiorEquiv_S12 : (cutCarrier_C2a F).interior ≃ interiorImage_S12 F :=
   Equiv.ofBijective (interiorFun_S12 F) ⟨interiorFun_injective_S12 F, interiorFun_surjective_S12 F⟩
 
@@ -164,7 +160,6 @@ theorem interiorEquiv_symm_val_S12 (z : interiorImage_S12 F) (w : (cutCarrier_C2
 theorem tubeOpen_subset_slab_S12 (i : Fin F.count) : tubeOpen_C2a F i ⊆ slab_S12 F i :=
   image_mono (prod_mono subset_rfl (fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩))
 
-/-- A point of `K ⊂ M` as a point of the cut carrier. -/
 def kpt_S12 {y : M.Carrier} (hy : y ∈ cutSet_C2a F) : (cutCarrier_C2a F).Carrier := ⟨y, hy⟩
 
 theorem interior_of_not_boundary_param_S12 (i : Fin F.count) {q : Torus × ℝ}
@@ -306,8 +301,6 @@ theorem contMDiff_interiorSymm_S12 :
     (f := fun z : interiorImage_S12 F => (((interiorEquiv_S12 F).symm z).1 : ↥(cutSet_C2a F)))
   exact h.mpr (contMDiff_interiorSymm_val_S12 F)
 
-/-- **The interior diffeomorphism**: `R` is a diffeomorphism from the interior of the cut
-carrier onto the complement of the cut tori. -/
 def interiorDiffeomorph_S12 : (cutCarrier_C2a F).interior ≃ₘ⟮(cutCarrier_C2a F).model, 𝓡 3⟯
     interiorImage_S12 F where
   toEquiv := interiorEquiv_S12 F
@@ -317,4 +310,4 @@ def interiorDiffeomorph_S12 : (cutCarrier_C2a F).interior ≃ₘ⟮(cutCarrier_C
       ((contMDiff_rmapK_S12 F).comp contMDiff_subtype_val)
   contMDiff_invFun := contMDiff_interiorSymm_S12 F
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

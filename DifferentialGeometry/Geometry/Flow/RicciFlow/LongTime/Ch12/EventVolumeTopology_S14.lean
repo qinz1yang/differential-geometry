@@ -8,17 +8,15 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
-/-- Points of the incoming stage lying in the retained core. -/
 def retainedPts_S14 : Set P.Carrier := Subtype.val '' E.transition.trace.retainedCore
 
-/-- The (closed) tube images. -/
 def tubeClosure_S14 : Set P.Carrier := ⋃ α, Set.range (E.transition.trace.tubes.tube α)
 
 theorem isClosed_tubeClosure_S14 : IsClosed (tubeClosure_S14 E) := by
@@ -35,8 +33,6 @@ theorem tubeClosure_compl_subset_core_S14 :
   obtain ⟨z, _, rfl⟩ := hα
   exact mem_iUnion.mpr ⟨α, mem_range_self z⟩
 
-/-- A preconnected subset of the core lies entirely inside the retained core or entirely outside
-it. -/
 theorem conn_retained_S14 {T : Set P.Carrier} (hT : IsPreconnected T)
     (hTc : T ⊆ E.transition.trace.tubes.core) {x y : P.Carrier} (hx : x ∈ T) (hy : y ∈ T)
     (hxr : x ∈ retainedPts_S14 E) : y ∈ retainedPts_S14 E := by
@@ -64,7 +60,6 @@ theorem conn_retained_S14 {T : Set P.Carrier} (hT : IsPreconnected T)
   obtain ⟨q', hq'⟩ := hleft (mem_range_self (⟨y, hy⟩ : T))
   exact ⟨⟨y, hTc hy⟩, ⟨q', hq'.symm⟩, rfl⟩
 
-/-- Retained core points off the closed tubes. -/
 def offTubeRetained_S14 : Set P.Carrier := (tubeClosure_S14 E)ᶜ ∩ retainedPts_S14 E
 
 theorem isOpen_offTubeRetained_S14 [LocallyConnectedSpace P.Carrier] :
@@ -90,9 +85,6 @@ private local instance sigmaCompactTRO3_S14 {a s : ℝ} (G : P.IncomingSlab a s)
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- The retained core off the closed tubes is mapped isometrically onto an open set of the output:
-`T` covers `oldOutput` of every old point off the tubes, and its volume is at most that of the
-corresponding open region of the terminal limit. -/
 theorem offTube_image_S14 [LocallyConnectedSpace P.Carrier] : ∃ T : Set Q.Carrier,
     riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric T ≤
       riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
@@ -134,4 +126,4 @@ theorem offTube_image_S14 [LocallyConnectedSpace P.Carrier] : ∃ T : Set Q.Carr
   · refine ⟨∅, by simp, fun z hz => ?_⟩
     exact absurd ⟨E.oldTerminal z, hzW z hz⟩ hne
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

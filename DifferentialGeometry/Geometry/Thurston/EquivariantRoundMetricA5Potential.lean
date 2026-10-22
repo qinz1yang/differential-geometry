@@ -7,33 +7,17 @@ import DifferentialGeometry.Analysis.Elliptic.Poisson
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
 
-/-!
-# The potential family of a surface Ricci flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (i) (potential gauge, design D18,
-errata "route change for (i)"). With `T* = A₀ / C₀` and `r = 1 / (T* - t)`:
-* `surfaceFlow_poissonRHS_integral_eq_zero`: `∫ (R - r) dμ_{g(t)} = 0` on `[0, T)`;
-* `surfaceFlow_exists_ode_potential`: for `t₀ = T / 2`, `F₀` the mean-zero solution of
-  `Δ F₀ = R(t₀) - r(t₀)` and `E(t) = (T* - t₀) / (T* - t)`, the function
-  `F = E (F₀ + ∫_{t₀}^t E⁻¹ R)` is jointly smooth on `(0, T) × M` with `∂ₜ F = R + r F`. The
-  defect `P = Δ F - (R - r)` satisfies `∂ₜ P = (R + r) P` (`surfaceFlow_ΔG_hasDerivAt`,
-  `surfaceScalar_hasDerivAt`, `r' = r²`) and `P(t₀) = 0`, so `Δ F = R - r` on `(0, T)`;
-* `surfaceFlow_exists_potential_family`: design D18 (i). Subtract the moving mean
-  `m = A⁻¹ ∫ F dμ_{g(t)}`, which is smooth by `surfaceFlow_contDiffOn_integral`, and take
-  `a = r m - m'`; at `t = 0` use the static solution.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -389,6 +373,6 @@ theorem surfaceFlow_exists_potential_family (hdim : Module.finrank ℝ E = 2)
     · rw [hfx t ht x]
       ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry
 
 end

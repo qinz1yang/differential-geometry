@@ -3,29 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTopA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HoroballFinal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCurveJordan
 
-/-!
-# CP1-H3: Producer 1 assembly V4 (Top interface)
-
-V3 (`MeridianTopAssembly`) with
-* `hperi` deleted (discharged by `hperi_CPF3`),
-* `hprim` deleted (discharged by `exists_primitive_of_embedded_CPP2`, CP1-P2).
-
-Remaining inputs: `hloop` (Loop Theorem, P1c), `hshort` (CP1-A2 deepening + region transfer),
-`hpersist` (CP1-D2/D3 exterior kernel), and, for the
-corollary only, `hP2` (producer 2).
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_primitive_meridian_top_CPH3
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -33,7 +21,6 @@ theorem exists_primitive_meridian_top_CPH3
     (s : Fin (L.decomposition j C).boundary.count) (x : Torus)
     (hcomp : ¬ Function.Injective (FundamentalGroup.map
       ((L.decomposition j C).reconstructionAtlas.torusInPrime (L.decomposition j C).reconstruction s) x))
-    -- Loop Theorem output, minimal form (review Q2): essential embedded curve, null in the exterior
     (hloop : ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior_CPE2 L j hj →
       ∀ (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (y : Torus)
         (φ : C(Torus, ↥(E.region E.start))),
@@ -42,7 +29,6 @@ theorem exists_primitive_meridian_top_CPH3
         ¬ Function.Injective (FundamentalGroup.map φ y) →
         ∃ γ : freeLoop Torus, Topology.IsEmbedding γ ∧ ¬ γ.Nullhomotopic ∧
           loopDegreeClass γ 1 ∈ (FundamentalGroup.map φ (γ 0)).ker)
-    -- CP1-A2 (deep truncation, short geodesic) + region transfer
     (hshort : ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior_CPE2 L j hj →
       ∀ (i : Fin L.cores.count) (q : Fin (E.truncation i).count)
         (φ : C(Torus, ↥(E.region E.start))),
@@ -67,7 +53,6 @@ theorem exists_primitive_meridian_top_CPH3
             (∀ z, (φ' z : (postStage F.observation E'.start).Carrier) =
               portLoopMap_CPH E' i' q' E'.start le_rfl z) ∧
             loopDegreeClass loop 1 ∈ (FundamentalGroup.map φ' (loop 0)).ker))
-    -- CP1-D2 (+ exterior-region isotopy)
     (hpersist : ∀ (E' : PersistentCuspExterior L.cores) (i' : Fin L.cores.count)
         (q' : Fin (E'.truncation i').count) (loop : freeLoop Torus),
         Topology.IsEmbedding loop →
@@ -118,10 +103,8 @@ theorem exists_primitive_meridian_top_CPH3
       ext z
       exact hφt z }⟩
 
-/-- Top version + bridge (producer 2 output as explicit hypothesis `hP2`) gives the original
-conclusion of `exists_primitive_meridian_of_compressible_seam`. -/
 theorem exists_primitive_meridian_of_compressible_seam_via_top_CPH3
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -178,7 +161,6 @@ theorem exists_primitive_meridian_of_compressible_seam_via_top_CPH3
             (∀ z, (φt z : (postStage F.observation t).Carrier) =
               portLoopMap_CPH E' i' q' t ht z) ∧
             loopDegreeClass loop 1 ∈ (FundamentalGroup.map φt (loop 0)).ker)
-    -- producer 2 output (Meeks-Yau / P2): regular exterior spanning disk for every filled curve
     (hP2 : ∀ (M : PrescribedCuspMeridianTop_CPQ L.cores) (t : ℝ) (ht : M.exterior.start ≤ t),
       (∃ u : C(closedDisk, (postStage F.observation t).Carrier),
         diskTrace u = M.transported t ht ∧ Set.range u ⊆ M.exterior.region t) →
@@ -189,4 +171,4 @@ theorem exists_primitive_meridian_of_compressible_seam_via_top_CPH3
     hshort hpersist
   exact ⟨M.toPrescribedCuspMeridian (hP2 M)⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

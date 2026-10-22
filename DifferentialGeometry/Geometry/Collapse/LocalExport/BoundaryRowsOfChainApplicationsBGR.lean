@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChainBGR
 
-/-!
-# Consumer of the row packages on a non-empty chain (S-BCG-ROWS2 G24')
-
-On BAUG-D's enhanced-chain inhabitant (A2-mk v3's numbers, separated supply, EMPTY stage families:
-the only non-empty chain available until the production A2 v3, S-BAUG-D2 G18, lands) the three
-packages `bcg04_row_of_chain_BGR`, `bcg05_row_of_chain_BGR`, `bcg06_row_of_chain_BGR` apply, and
-their headline clauses (isolation; marker exactly `1` on `Safe_b`; `frontier C_b = H_b` for every
-component) are read off.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,9 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Consumer on the enhanced-chain inhabitant**: on the empty-family chain of A2-mk v3, the
-BCG04 isolation clause, the BCG05 exact marker `1` on `Safe_b`, and `frontier C_b = H_b` for every
-component (BCG06) hold, each read off its row package. -/
 theorem exists_chainE_rows_of_empty_BAUGD_BGR (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ), BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}

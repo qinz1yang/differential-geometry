@@ -247,5 +247,4 @@ theorem exists_injOn_prod_reparametrization
     ⟨hinj, (LinearMap.injective_iff_surjective (f := L.toLinearMap)).mp hinj⟩,
     (hHt z hz).trans_lt (neg_neg_of_pos hq)⟩
 
-
 end DifferentialGeometry.Analysis

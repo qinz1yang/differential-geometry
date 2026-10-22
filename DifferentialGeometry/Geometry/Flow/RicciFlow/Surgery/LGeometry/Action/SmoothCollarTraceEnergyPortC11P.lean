@@ -1,54 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupportJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.WeightedCollarAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteJointRayTrace
-
-/-!
-# S-CH11-FIX8 port of astra `SmoothCollarTraceEnergy`（`PortC11P`）
-
-来源：donor `SmoothCollarTraceEnergy.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`；思路沿 S-CH11-FIX7 的
-`SmoothCollarSupportJets` 与其对本文件的诊断）：
-* `/-- docstring -/ attribute [-instance] … in theorem` 的顺序对调（docstring 不能放在
-  `attribute … in` 前面）；
-* 陈述里所有 `x ^ 2` 写成 `x ^ (2 : ℕ)`（同一个项）：`.metric (T - r ^ 2)` 这类实参里默认 `2 : ℕ`
-  的 postponed 实例问题会让整条声明报 `unknown free variable`；
-* `𝓝` 写成 `nhds`（namespace 内 `open scoped Topology` 被解析成 `_root_.DifferentialGeometry.Topology`）；
-* 陈述里 `hindexInt` 的 `fun r => ((r - s 0) / (v - s 0)) • Pframe i k r`（两处）与 `hfield` 的
-  `fun t => (((t - s 0) / (v - s 0)) • Pframe i k t : ThreeSpace)`：`•` 在 `Pframe i k r :
-  TangentSpace ThreeModel (alpha i r)` 上触发另一类 `unknown free variable`（逐 binder 二分定位）→ 写成
-  `SMul.smul (…) (Pframe i k r : ThreeSpace)`（同一个项）。
-* 结论里 `let clock := 2 * v ^ 2 * ST.scalar … q - …`：`binop%` 对叶子 `2`（未定类型的数字字面量）与
-  `ST.scalar …` 的统一在 let 链里触发 `unknown free variable`（逐 `let` 二分定位）→ 写
-  `(2 : ℝ) * v ^ (2 : ℕ) * …`（同一个项）。
-* 结论里 `let Woriginal := ∑ x, ∫ r in …, (1 - (s 0) ^ 2 / r ^ 2) * …`：同类的数字字面量统一问题
-  → `((1 : ℝ) - …)`（同一个项）。
-* 证明体：`interleaved_actual_flow_joint_families` 补显式 `(P := P)`（typeclass
-  `NormedSpace ℝ ?m` stuck，同 FIX7 的 SmoothCollarSupportJets）；两个大 `obtain ⟨…⟩ := H.…`
-  （`exists_smooth_collar_cost_support_with_jets`、`interleaved_actual_flow_joint_families`）
-  改成 `have h0 := H.…; obtain ⟨…⟩ := h0`（大上下文里项的 elaboration 与模式拆解分开，heartbeat）。
-* 证明体里 `Q`、`S0` 等 let 变量：本树 `simp` 不做 zeta-delta，`hslo`/`hshi`/`hsnew`/`hsold`（用
-  `interleavedPieceEquiv N` 写）匹配不上目标里的 `Q` → 补 `hslo'` 等 4 条 `Q` 形重述（defeq）并在
-  `hsplit'` / `hgeoTag` 的 simp 里换用；`hgeoTag` 的 `fin_cases` 产物 `⟨0, _⟩` 补 `Fin.zero_eta` 与
-  `Fin.succ_last`；
-* `hvel`：`rw [(hcenter i r hr).mfderiv_eq]` 之后补 `rfl`（同 SmoothCollarSupportJets）；
-* `hindexInt` / `hfield` 的 `(by simpa only [hsv] using h)`：statement 里为绕过 `•` 的 elaboration 用了
-  `SMul.smul`，simp 后与引理的 `•` 形不同 → `(by simp only [hsv]; exact h)`（`exact` 做 defeq）；
-* `htailScalar` / `htailSpeed` 是 `S0 (Q.symm …)` 形，`htrace` 里是 `S (Fin.last …)` 形，`rw` 匹配不上 →
-  先用同一证明重述成 `S` 形（defeq）再 `rw`。
-* `henergy`：`simpa only [… hAlphaEnd …] using htrace` 的 simp 改不了 `inner (alphaT v) …`（依赖类型位）→ 先
-  `rw [hAlphaEnd] at h`（同时改写所有出现）再 `simp only [...] at h; exact h`。
-* 陈述里 32 个未被引用的具名 hypothesis binder（`hs`、`hslo`、…、`hvelocityT`）加 `_` 前缀（alpha-重命名，
-  同一命题；消 unused-variable 警告；证明体用 `intro` 自己命名，不受影响）。
-
-原路径 `SmoothCollarTraceEnergy` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupportJetsPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.WeightedCollarActionPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteJointRayTracePortC11P
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Bundle Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -56,7 +14,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP
@@ -74,10 +32,6 @@ private theorem traceEnergy_icc_transport
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The same actual-history cost support has the original-history weighted
-trace energy. Its prefix, joint family, inverse branch and nonzero original
-endpoint velocity are preserved. The weighted surgery seams are derived from
-the actual pullback metrics and projected central curves. -/
 theorem exists_smooth_collar_cost_support_with_trace_energy
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -551,4 +505,4 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     simpa only [hmetricT] using hlap
   exact hlapPhysical.trans henergy
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

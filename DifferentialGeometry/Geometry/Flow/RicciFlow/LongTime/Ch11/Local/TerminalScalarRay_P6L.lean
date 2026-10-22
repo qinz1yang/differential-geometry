@@ -1,36 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalCurvatureEscape_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
 
-/-!
-# L6-A 第 4 层：`TerminalScalarRay` 的局部化（`_P6L`，合同表 §3 行 7）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §2 (G)
-与 rev1 §R2：原 `ST/TerminalScalarRay.lean:24,104,343,490` 的 `hgradient : ∀ x : Carrier`
-在证明里只经 `TerminalScalarBall:110` 于 **segment 点** `γ n t` 的小球上求值（l.85）⇒
-`hgradient` 限于 `U n`，加 segment 点处的移动球包含 `hU`（半径 `2·rad_C/√(2Q n)`；l.85 的
-实际半径 `2·rad_C/√(2AQ n)`（`A ≥ 1`）更小，由 `riemannianBallOf_mono` 收）。
-* `:24`/`:104`：`hU : ∀ t, ∀ᶠ n, ∀ᶠ τ in 𝓝[<] s n, B_τ(γ n t, 2·rad_C/√(2Q n)) ⊆ U n`；
-* `:343`：segment 族 `γ n` 在 `[0, ell n]` 上，`hU` eventually in n、∀ t ∈ [0, ell n]；
-* `:490`：segment 由内部的 `TCE:358_P6L` 产生 ⇒ 用先验半径 `Rad`（`rho < Rad`，合 rev1 9.3 的
-  假设域 ⊋ 结论域余量）：`∀ n, ∀ y, d_{Q·L}(basepoint n, y) < Rad → ∀ᶠ τ, B_τ(y, …) ⊆ U n`；
-  **删 `D`/`htime`**（原只传给 `TCE:358`，其 `_P6L` 版已删 Df，合同 §1.4）。
-证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`_P6L`**：原 `terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup`（`TSR:24`）。
-`hgradient` 限于 `U n`；加 segment 点 `γ n t` 处移动球包含 `hU`。结论逐字。 -/
 theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -121,8 +103,6 @@ theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L
     nlinarith only [hlocal]
   exact hlarge.not_ge hquot
 
-
-
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -132,8 +112,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_P6L`**：原 `terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup`（`TSR:104`）。
-`hgradient` 限于 `U n`；加 `hU`（同 `:24_P6L`）。结论逐字。 -/
 theorem terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -190,10 +168,6 @@ theorem terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup_P6L
   rw [metricScalarAt_scaleMetric]
   ring
 
-
-/-- **`_P6L`**：原 `exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments`
-（`TSR:343`）。`hgradient` 限于 `U n`；加 segment 点处移动球包含 `hU`（eventually in n，
-∀ t ∈ [0, ell n]；只在末尾调 `:24_P6L` 时用于 `t < ell (φ k)`）。结论逐字。 -/
 theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -331,10 +305,6 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L
     (hhigh.comp hφ.tendsto_atTop) rho (ell ∘ φ) (hellconv.comp hφ.tendsto_atTop)
     (fun n t => γ (φ n) t) hdist (fun t => metricScalarAt limit.metric (g t)) hlimit hUφ
 
-/-- **`_P6L`**：原 `exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape`
-（`TSR:490`）。`hgradient` 限于 `U n`；加先验半径 `Rad`（`rho < Rad`）与 `hU`：基点的
-`Q·L`-距离 `< Rad` 的点处移动球包含（成员关系：segment 点 `γ n t` 距基点 `= t ≤ ell n`，
-`ell n → rho < Rad`）；**删 `D`/`htime`**（只传给 `TCE:358`，其 `_P6L` 版无 Df）。结论逐字。 -/
 theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -461,30 +431,4 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_P6L
       (fun ε hε => hκ.tendsto_atTop.eventually (hlower ε hε)) hcompact hradial
       γ (fun n => (hγ n).of_le (by simp)) (fun n => (hends n).1) hmin hhigh' hU'
 
-/-- consumer：原 `TSR:24` 的全局形（carrier 全局 `hgradient`）由 `_P6L` 版（`U n = univ`）推出。 -/
-example (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
-    (G : ∀ n, (P n).IncomingSlab (a n) (s n))
-    (L : ∀ n, (G n).TerminalLimitMetric)
-    (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
-    (q : ℕ → ℝ) (qbar : ℝ) (hq : ∀ᶠ n in atTop, q n ≤ qbar * Q n)
-    (C : ℝ≥0)
-    (hgradient : ∀ n, ∀ x : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
-      q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
-      |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
-    (p : ∀ n, (G n).terminalRegularOpen)
-    (hp : Tendsto (fun n => metricScalarAt (L n).metric (p n) / Q n) atTop atTop)
-    (rho : ℝ) (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
-    (γ : ∀ n, Ico 0 rho → (G n).terminalRegularOpen)
-    (hdist : ∀ t : Ico 0 rho, ∀ᶠ n in atTop,
-      riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) (γ n t) (p n) ≤
-        ENNReal.ofReal (ell n - t))
-    (f : Ico 0 rho → ℝ)
-    (hscalar : ∀ t, Tendsto (fun n => metricScalarAt (L n).metric (γ n t) / Q n)
-      atTop (𝓝 (f t))) :
-    Tendsto f (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop :=
-  terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L P a s G L Q hQ q qbar hq C
-    (fun _ => univ) (fun n x _ => hgradient n x) p hp rho ell hell γ hdist f hscalar
-    (fun _ => Eventually.of_forall fun _ => Eventually.of_forall fun _ => subset_univ _)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

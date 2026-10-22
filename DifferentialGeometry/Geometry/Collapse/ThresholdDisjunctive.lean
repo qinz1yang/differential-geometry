@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,12 +24,12 @@ theorem raw_or_closedGeometric_of_raw_or_aux_nonneg (W : CompactCarrier.{u})
         Riemannian.SectionalBoundedBelow g' 0)) :
     Nonempty (RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧
-        ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+        ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) := by
   rcases h with h | ⟨hclosed, g', hsec⟩
   · exact Or.inl h
   · exact Or.inr ⟨hclosed,
-      GC.Geometry.closed_nonnegative_sectional_classification_unconditional W g' hclosed hsec⟩
+      DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_unconditional W g' hclosed hsec⟩
 
 theorem finite_scales_disj_of_raw_or_aux_nonneg {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hDI : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -42,7 +42,7 @@ theorem finite_scales_disj_of_raw_or_aux_nonneg {K : ℕ} {A : ℝ → ℝ} {w�
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (hcol : closedCollapseHypotheses W g K A w₀) :
     Nonempty (RawGraphPresentation W) ∨
-      ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+      ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
         G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean :=
   (raw_or_closedGeometric_of_raw_or_aux_nonneg W (hDI W g hfin hcol)).imp id fun h => h.2
 
@@ -51,16 +51,16 @@ theorem closed_threshold_disj_of_finite_scales_disj {K : ℕ} {A : ℝ → ℝ} 
       (g : SmoothRiemannianMetric W.model W.Carrier),
       (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
         Nonempty (RawGraphPresentation W) ∨
-          ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+          ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
             G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (hcol : closedCollapseHypotheses W g K A w₀) :
     Nonempty (RawGraphPresentation W) ∨
-      ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+      ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
         G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   by_cases hsec : Riemannian.SectionalBoundedBelow g 0
   · exact Or.inr
-      (GC.Geometry.closed_nonnegative_sectional_classification_unconditional W g hcol.1 hsec)
+      (DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_unconditional W g hcol.1 hsec)
   · exact hfinite W g (fun p hp => hsec ((curvatureRadius_eq_top_iff p).mp hp)) hcol
 
 theorem exists_closed_graph_threshold_disj_of_finite_scales_disj {K : ℕ} {A : ℝ → ℝ}
@@ -69,14 +69,14 @@ theorem exists_closed_graph_threshold_disj_of_finite_scales_disj {K : ℕ} {A : 
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
-            ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         closedCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
-            ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   obtain ⟨w₀, hw₀, hwupper, hfin⟩ := hfinite
   exact ⟨w₀, hw₀, hwupper, fun W _ g hcol => closed_threshold_disj_of_finite_scales_disj hfin W g hcol⟩
@@ -87,7 +87,7 @@ theorem exists_graph_threshold_disj_of_closed_disj {K : ℕ} {A : ℝ → ℝ}
         (g : SmoothRiemannianMetric W.model W.Carrier),
         closedCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
-            ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)
     (hboundary : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -103,7 +103,7 @@ theorem exists_graph_threshold_disj_of_closed_disj {K : ℕ} {A : ℝ → ℝ}
         staticCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
             (W.model.boundary W.Carrier = ∅ ∧
-              ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+              ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) := by
   obtain ⟨wc, hwc, hcupper, hc⟩ := hclosed
   obtain ⟨wb, hwb, -, hb⟩ := hboundary
@@ -125,11 +125,11 @@ theorem HyperbolicOrCollapsed.hyperbolicOrGraph_or_closedGeometric_disj
       staticCollapseHypotheses V h K A w₀ →
         Nonempty (RawGraphPresentation V) ∨
           (V.model.boundary V.Carrier = ∅ ∧
-            ∃ G : GC.Geometry.GeometricStructure V.model V.Carrier,
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure V.model V.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
     Nonempty (HyperbolicOrGraph D.carrier D.components i) ∨
       ((D.component i).model.boundary (D.component i).Carrier = ∅ ∧
-        ∃ G : GC.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier,
+        ∃ G : DifferentialGeometry.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) := by
   have : ConnectedSpace (D.component i).Carrier := D.components.connected i
   cases piece with
@@ -137,13 +137,13 @@ theorem HyperbolicOrCollapsed.hyperbolicOrGraph_or_closedGeometric_disj
   | collapsed h _ hh =>
     exact (collapse (D.component i) h hh).imp (fun ⟨G⟩ => ⟨.graph G⟩) id
   | nonnegative h _ hclosed hcurvature =>
-    exact Or.inr ⟨hclosed, GC.Geometry.closed_nonnegative_sectional_classification_unconditional
+    exact Or.inr ⟨hclosed, DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_unconditional
       (D.component i) h hclosed hcurvature⟩
 
 theorem geometrizes_of_closedGeometric_cut_piece (M : ConnectedClosedOrientedManifold.{u} 3)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (hclosed : (D.component i).model.boundary (D.component i).Carrier = ∅)
-    (G : GC.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier)
+    (G : DifferentialGeometry.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier)
     (hG : G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :
     Geometrizes M := by
   obtain ⟨e, -⟩ := exists_diffeomorph_of_closed_cut_component M D i hclosed
@@ -151,8 +151,8 @@ theorem geometrizes_of_closedGeometric_cut_piece (M : ConnectedClosedOrientedMan
   rcases hG with hG | hG | hG
   · exact geometrizes_of_sphericalStructure M (G.pullback e.symm) (hmodel.trans hG)
   · exact geometrizes_of_sphericalProductStructure
-      (GC.Geometry.SphericalProduct.sphericalProductStandardConnectedSum_of_universalCover_only
-        GC.Geometry.SphericalProduct.sphericalProductUniversalCover)
+      (DifferentialGeometry.Geometry.SphericalProduct.sphericalProductStandardConnectedSum_of_universalCover_only
+        DifferentialGeometry.Geometry.SphericalProduct.sphericalProductUniversalCover)
       M (G.pullback e.symm) (hmodel.trans hG)
   · exact geometrizes_of_euclideanStructure flatStructurePrime M (G.pullback e.symm)
       (hmodel.trans hG)
@@ -163,12 +163,12 @@ theorem geometrizes_of_hyperbolicOrGraph_or_closedGeometric
     (pieces : ∀ i : Fin D.components.count,
       Nonempty (HyperbolicOrGraph D.carrier D.components i) ∨
         ((D.component i).model.boundary (D.component i).Carrier = ∅ ∧
-          ∃ G : GC.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier,
+          ∃ G : DifferentialGeometry.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier,
             G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
     Geometrizes M := by
   by_cases hgeom : ∃ i : Fin D.components.count,
       (D.component i).model.boundary (D.component i).Carrier = ∅ ∧
-        ∃ G : GC.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier,
+        ∃ G : DifferentialGeometry.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean
   · obtain ⟨i, hclosed, G, hG⟩ := hgeom
     exact geometrizes_of_closedGeometric_cut_piece M D i hclosed G hG
@@ -186,7 +186,7 @@ theorem geometrizes_of_hyperbolicOrCollapsed_disj
       staticCollapseHypotheses W h K A w₀ →
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧
-            ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean))
     (incompressible : D.reconstructionAtlas.Incompressible D.reconstruction)
     (pieces : (i : Fin D.components.count) → HyperbolicOrCollapsed g D K A w₀ i) :

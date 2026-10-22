@@ -2,15 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotop
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
 
-/-!
-# CP1-D5: isotopy extension, step 2: the compactly supported extended time-dependent field
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter Bundle DifferentialGeometry.Analysis.ODE
 noncomputable section
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -18,7 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- the `∂ₜ` section of `T(ℝ × N)` is smooth -/
 theorem contMDiff_timeSection_CPD5 :
     ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent ∞
       (fun p : ℝ × N => (⟨p, ((1 : ℝ), (0 : E))⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × N))) := by
@@ -28,7 +23,6 @@ theorem contMDiff_timeSection_CPD5 :
   exact contMDiff_autonomizedFlowVF_section (fun (_ : ℝ) (_ : N) => (0 : E)) h0
 
 omit [I.Boundaryless] in
-/-- the time derivative of a smooth family, as a map into `TM`, is smooth on an open set -/
 theorem contMDiffOn_timeDerivative_CPD5 {F : ℝ × N → M} {s : Set (ℝ × N)} (hs : IsOpen s)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F s) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -66,8 +60,6 @@ theorem smul_section_contMDiffWithinAt_CPD5
   · simpa using
       (e.linear ℝ (FiberBundle.mem_baseSet_trivializationAt' q₀.2)).2 (ρ q₀) (X q₀.1 q₀.2)
 
-/-- The field `∂ₜ F` transported by the inverse of the graph map, on an open set containing the
-graph image of `[c,d] × K`. -/
 theorem exists_localField_CPD5 [T2Space M]
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) {c d : ℝ}
@@ -112,7 +104,6 @@ theorem exists_localField_CPD5 [T2Space M]
     rintro _ ⟨p, hp, rfl⟩
     rw [← hΦapp]
     exact Φ.toPartialEquiv.map_source (hSΦ hp)
-  -- the field on the target
   let X : ℝ → ∀ y : M, TangentSpace I y := fun s y =>
     (mfderiv (𝓘(ℝ, ℝ).prod I) I F (Φ.toPartialEquiv.symm (s, y)) ((1 : ℝ), (0 : E)) : E)
   have hinv : ∀ q ∈ Φ.target, F (Φ.toPartialEquiv.symm q) = q.2 := by
@@ -141,8 +132,6 @@ theorem exists_localField_CPD5 [T2Space M]
       ((1 : ℝ), (0 : E)) : E) = _
     rw [h2]
 
-/-- A smooth section on an open `T`, cut off by a bump equal to `1` on a compact `S' ⊆ T`: a global
-smooth section, equal to `X` on `S'`, vanishing off a compact subset of `T`. -/
 theorem exists_bumpSection_CPD5 [T2Space M] [SigmaCompactSpace M]
     {T : Set (ℝ × M)} (hT : IsOpen T) {S' : Set (ℝ × M)} (hS'c : IsCompact S') (hS'T : S' ⊆ T)
     {X : ℝ → ∀ y : M, TangentSpace I y}
@@ -225,4 +214,4 @@ theorem exists_field_CPD5 [T2Space M] [SigmaCompactSpace M]
     rw [hZX s (F (s, x)) ⟨(s, x), ⟨hs, hx⟩, rfl⟩]
     exact hXval s hs x hx
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

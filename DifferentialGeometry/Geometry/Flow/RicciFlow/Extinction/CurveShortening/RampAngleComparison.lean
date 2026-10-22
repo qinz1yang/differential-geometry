@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem periodic_nonneg_on_interval
     {w : ℝ → ℝ → ℝ} {s v : ℝ} (hsv : s < v)
@@ -192,7 +192,6 @@ private theorem angle_lower_bound_of_evolution
           (Real.exp (B.B₀ * (t - s)) * Real.exp (-B.B₀ * (t - s))) := by ring
     _ = c.angle B.family.metric lambda x t := by rw [h4, mul_one]
 
-
 theorem ProductCurve.angle_lower_bound_of_isRampOn
     [SigmaCompactSpace M] [I.Boundaryless]
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -228,5 +227,4 @@ theorem ProductCurve.angle_lower_bound_of_isRampOn
   · intro y τ hτ
     exact (hpde y τ hτ).derivWithin ((uniqueDiffOn_Icc hsv) τ hτ)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

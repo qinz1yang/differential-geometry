@@ -14,13 +14,13 @@ noncomputable section
 open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private instance cylinderSphereTwoFact :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
@@ -62,7 +62,6 @@ theorem CylinderReference.metric_zero_eq_roundCylinder (C : CylinderReference) :
   rw [C.inner_eq 0 le_rfl, DifferentialGeometry.Geometry.Metric.roundCylinderMetric_inner]
   norm_num
   rfl
-
 
 theorem cylinderReferenceMetric_scalar (s : ℝ) (hs : s ≤ 0) (y : Cylinder) :
     metricScalarAt (cylinderReferenceMetric s) y = (1 - s)⁻¹ := by
@@ -111,4 +110,4 @@ theorem cylinderReferenceMetric_zero_ne_neg_one (y : Cylinder) :
   rw [h1] at h2
   norm_num at h2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

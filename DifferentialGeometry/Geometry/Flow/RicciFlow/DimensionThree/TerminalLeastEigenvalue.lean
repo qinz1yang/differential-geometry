@@ -9,7 +9,7 @@ import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalC
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -179,4 +179,4 @@ theorem leastCurvatureOperatorEigenvalueAt_pos_at_terminal
   rw [heigen, e.apply_symm_apply] at hp
   exact hp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

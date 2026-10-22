@@ -9,7 +9,6 @@ import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

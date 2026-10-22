@@ -4,39 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Applications
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherence
 
-/-!
-# EGP07 on the final family: rank and cloud coverage together (`egp07_coverage`)
-
-Blueprint `master207B.tex`, EGP07 (`thm:fibration-actual-second-cloud`, B:5141–5225): for
-`0 < Γ < 1` and (EP) `0 < Σ < min(Γ/200, Γ³/(100C†))`, `0 < e < min(1/100, ΓΣ/100, Σ/1000)`, the
-projected images `(S₂, S̃₂, r)`, `r(x) = Σρ(p_x)` for ANY chosen preimage, satisfy FC27's (CS)
-test with the planes `A_x = x + im DΦ_i(a)`; the rank estimates hold for exactly these planes at
-all preimages.
-
-* `egp07_coverage` (frozen): on every actual `LocalChartPacketsC14` with EGP06's hypotheses, at
-  every edge centre `i`, ONE choice of signs and translations carries EGP06's model clauses, (EG),
-  `egp07_rank`'s all-preimage rank clauses AND, at every core witness `p` of `i`
-  (`p ∈ B(i, 100Δρ(i))`, `|η_i(p)| ≤ 7Δ`, `t(p) ≤ 7Δ`) and every preimage `p'` of `x = π₂F(p)`:
-  `d_H(S̃₂ ∩ B(x, Σρ(p')/Γ), (x + range DΦ_i(η_i(p))) ∩ B(x, Σρ(p')/Γ)) ≤ Γ·Σρ(p')` — exactly the
-  hypothesis `hcloud` of `cfs11_edge_cloud` with `sg = Σ`, `δc = Γ`, `select x = p'`.
-  The section is EGP05's `LocalChartPacketsC14.edge_section_FAM`; the radii come from FC27's (AS)
-  (`fc27_edge_cloud_scale`). (EP) is taken verbatim; `Γ < 1` and `e < Σ/1000` are not used here.
-* `egp07_row_C14`: FC27's packaged form (the edge analogue of `sgp06_row_C14`): ONE choice of
-  planes `plane x` (a line at every point of `S₂`) such that for EVERY selection of preimages over
-  `S̃₂` the (CS) test `hcloud` of `cfs11_edge_cloud` / `cfs08_edge_cloud` holds (`sg = Σ`,
-  `δc = Γ`), and at every point `x` of `S₂` some edge centre `i` and `T_x` with
-  `plane x = range T_x` carry the all-preimage rank clauses at every `q` with `π₂F(q) = x`.
-* `egp07_edge_coherence_C14` (consumer): the planes of `egp07_row_C14` feed `cfs08_edge_cloud`
-  (CFS08 on FC27's edge cloud): (LC) for every pair of `S₂` at distance `≤ L' max(r)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -50,7 +24,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -60,7 +33,6 @@ local instance instMetricNC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -70,7 +42,6 @@ local instance instChartedNC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -81,12 +52,6 @@ local instance instMetricCC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 X
   P.instMetricC a
 
 open Classical in
-/-- **EGP07 on the final family: rank and coverage from ONE choice.** For `Δ ≥ 1`,
-`β₂ ∈ (0, 10⁻⁶)`, `0 < Γ < 1` and (EP) there are `Lc, η₀ > 0` such that on every actual
-`LocalChartPacketsC14` with EGP06's hypotheses, at every edge centre `i` there is ONE choice of
-signs and translations for which `Φ_i` carries EGP06's model clauses, (EG), `egp07_rank`'s rank
-clauses, and FC27's (CS) test at every core witness `p` of `i` for every preimage `p'` of
-`π₂F(p)`. -/
 theorem egp07_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
@@ -371,12 +336,6 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
     · intro k hk
       simpa only [hTx x hx] using hrk4 k (by rwa [← hTx x hx] at hk)
 
-/-- **EGP07 in FC27's packaged form** (the edge analogue of `sgp06_row_C14`): on every actual
-`LocalChartPacketsC14` with EGP06's hypotheses and (EP), there are planes `plane x`, a line at
-every point of `S₂`, such that for EVERY selection of preimages over `S̃₂` the (CS) test of
-`cfs11_edge_cloud` / `cfs08_edge_cloud` holds with `sg = Σ`, `δc = Γ`, and at every preimage of
-every point of `S₂` the all-preimage rank holds for exactly these planes (`P` the orthogonal
-projection onto `plane x`, `D w = ρ(i)⁻¹dπ₂F_q(w)`). -/
 theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
@@ -448,11 +407,6 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k := egp07_row_C14_aux (Δ := Δ) (β₂ := β₂) (Γ := Γ) (Sg := Sg) (eg := eg) (hΔ := hΔ) (hβ₂ := hβ₂) (hβ₂1 := hβ₂1) (hΓ := hΓ) (hS := hS) (hSmin := hSmin) (heg := heg) (hemin := hemin)
 
-
-/-- **Consumer: CFS08 on FC27's edge cloud with EGP07's planes** (the edge analogue of
-`sgp06_slim_coherence_C14`). On the final family, for every selection of preimages over `S̃₂`, every
-scale `L' ≥ 1` with `L'Σ ≤ 1/5` and `Γ` below CFS08's threshold, the planes of `egp07_row_C14`
-satisfy (LC) for every pair of `S₂` at distance `≤ L' max(r(x), r(y))`, `r = Σρ ∘ select`. -/
 theorem egp07_edge_coherence_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)

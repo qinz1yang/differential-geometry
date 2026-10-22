@@ -7,15 +7,14 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
-open GC.Endpoint
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
 
-/-- depth coordinate as a point of the half line -/
-def depthPt (x : E3) : EuclideanHalfSpace 1 := halfPoint (max (x 2) 0) (le_max_right _ _)
+def depthPt (x : E3) : EuclideanHalfSpace 1 := halfSpacePoint (max (x 2) 0) (le_max_right _ _)
 
 def depthDeriv : E3 →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
   (EuclideanSpace.equiv (Fin 1) ℝ).symm.toContinuousLinearMap.comp
@@ -27,7 +26,7 @@ theorem depthDeriv_apply (z : E3) :
 
 theorem contMDiffOn_depthPt :
     ContMDiffOn 𝓘(ℝ, E3) (𝓡∂ 1) ∞ depthPt {y : E3 | 0 < y 2} :=
-  GC.GraphManifold.Assembly.contMDiffOn_halfPoint_max (u := fun y : E3 => y 2)
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiffOn_halfPoint_max (u := fun y : E3 => y 2)
     ((EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ).contDiff.contMDiff.contMDiffOn)
     (fun y hy => hy.le)
 
@@ -46,7 +45,6 @@ theorem hasMFDerivAt_depthPt {x : E3} (hx : 0 < x 2) :
   simp only [writtenInExtChartAt, extChartAt, mfld_simps]
   exact hfd.hasFDerivWithinAt
 
-/-- the planar projection `E3 → E2` -/
 def planeProj : E3 →L[ℝ] E2 :=
   (EuclideanSpace.equiv (Fin 2) ℝ).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi (fun j : Fin 2 => (EuclideanSpace.proj (Fin.castSucc j) : E3 →L[ℝ] ℝ)))
@@ -59,15 +57,14 @@ theorem inner_planeProj (v w : E3) :
   simp [PiLp.inner_apply, Fin.sum_univ_two, planeProj_apply]
   ring
 
-/-- the chart-level map `E3 ⊃ {t>0} → cusp half-space` -/
-def cuspChart (cov : E2 → Torus) (x : E3) : CuspHalfSpace := (cov (planeProj x), depthPt x)
+def cuspChart (cov : E2 → Topology.Torus) (x : E3) : CuspHalfSpace := (cov (planeProj x), depthPt x)
 
 theorem hasMFDerivAt_planeProj (x : E3) : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, E2) planeProj x planeProj :=
   planeProj.hasFDerivAt.hasMFDerivAt
 
 universe u
 
-theorem hasMFDerivAt_cuspChart {cov : E2 → Torus}
+theorem hasMFDerivAt_cuspChart {cov : E2 → Topology.Torus}
     (hcov : ContMDiff 𝓘(ℝ, E2) torusModel ∞ cov) {x : E3} (hx : 0 < x 2) :
     HasMFDerivAt 𝓘(ℝ, E3) halfCollarModel (cuspChart cov) x
       ((mfderiv 𝓘(ℝ, E2) torusModel cov (planeProj x) ∘L planeProj).prod depthDeriv) := by
@@ -82,7 +79,7 @@ theorem cuspChart_metric_CPF3 (C : HyperbolicCusp) (Hm : FiniteVolumeHyperbolicM
     (hiso : ∀ p (v w : TangentSpace halfCollarModel p),
       Hm.metric.inner (ψ p) (mfderiv halfCollarModel (𝓡 3) ψ p v)
         (mfderiv halfCollarModel (𝓡 3) ψ p w) = C.metric.inner p v w)
-    {cov : E2 → Torus} (hcov : ContMDiff 𝓘(ℝ, E2) torusModel ∞ cov)
+    {cov : E2 → Topology.Torus} (hcov : ContMDiff 𝓘(ℝ, E2) torusModel ∞ cov)
     (hcovm : ∀ (x v w : E2), C.torusMetric.inner (cov x) (mfderiv 𝓘(ℝ, E2) torusModel cov x v)
         (mfderiv 𝓘(ℝ, E2) torusModel cov x w) = inner ℝ v w)
     {x : E3} (hx : 0 < x 2) (v w : E3) :
@@ -122,4 +119,4 @@ theorem cuspChart_metric_CPF3 (C : HyperbolicCusp) (Hm : FiniteVolumeHyperbolicM
   rw [h1, h2, h3, h4, warpCoeff_apply]
   simp
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

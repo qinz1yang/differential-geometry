@@ -136,7 +136,6 @@ theorem mvfderiv_hilbertSchmidtInner
     ContinuousLinearMap.comp_apply] at hzero ⊢
   linear_combination hzero
 
-
 theorem homBundleCovariantDerivativeGen_isMetricCompatible
     (covU : CovariantDerivative I FU U) (hcovU : covU.IsMetricCompatible)
     (covV : CovariantDerivative I FV V) (hcovV : covV.IsMetricCompatible) :

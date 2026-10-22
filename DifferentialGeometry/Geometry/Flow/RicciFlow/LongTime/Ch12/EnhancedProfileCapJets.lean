@@ -2,64 +2,40 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfil
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessCoherence
 
-/-!
-# CH12-O2, group 3 (W5 / M04): all-order jets near newly inserted caps
-
-CH12-O1 showed that with the current profile the outgoing cap window has order
-`parameters.modelOrder` (an arbitrary natural number) and that the canonical-window datum
-`(δ', k)` is a bare existential, so no all-K (and no K = 20) jet bound near a new cap follows.
-
-Here, under P1 (link) + P3 (collar length / window radius) + `hdec`:
-
-* `late_cap_window_witness_O2`: for every order `m` and accuracy `ζ > 0`, after some time every
-  late cutoff record's cap window carries a `CanonicalStaticInsertionWitness` of order `m`,
-  accuracy `ζ`, with the fixed collar length and the record's window radius, **whose window metric
-  is the record window's pulled-back output metric** (the witness is rebuilt from the linked datum
-  at lower order; `coherent_of_lowerOrder` identifies the two windows).
-* `late_cap_window_jets_O2`: feeding these witnesses to the cap-window flow kernel
-  `ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds`
-  (`Surgery/Topology/PreparedCapWindowGeometry.lean:668`, which accepts an arbitrary witness)
-  gives, for every `N`, scale-invariant jets of order `≤ N` on the flowed cap window of every late
-  cap, with constants independent of the history index, event and boundary.  The records-precision
-  premise of the kernel is discharged by `hdec`; the event-slab time-derivative premise by P2.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- Two canonical static insertion witnesses built on (lower orders of) the same datum with the
-same collar length and window radius have the same window metric. -/
 theorem windowMetric_inner_eq_of_lowerOrder_O2 {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {h : SmoothRiemannianMetric ThreeModel M} {x₀ : M} {δ' : ℝ} {k j : ℕ}
     (d : normalizedDatum h x₀ δ' k) (hj : j ≤ k) {A : ℝ} {hA : 0 < A} {D : ℝ}
     {m₀ m₁ : ℕ} {ε₀ ε₁ : ℝ}
-    (w₀ : DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+    (w₀ : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
       (d.lowerOrder hj) A hA D m₀ ε₀)
-    (w₁ : DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+    (w₁ : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
       d A hA D m₁ ε₁)
     (x : standardCapWindow D) (v z : TangentSpace ThreeModel x) :
     w₀.windowMetric.inner x v z = w₁.windowMetric.inner x v z := by
   have hcoh :=
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.coherent_of_lowerOrder
+    DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.coherent_of_lowerOrder
       d hj (le_refl k) w₀ w₁
   obtain ⟨-, -, -, -, -, hout, -, -, -, -, -, hmap₀, hmap₁⟩ := hcoh
   have hwin : w₀.window = w₁.window := by
@@ -68,9 +44,7 @@ theorem windowMetric_inner_eq_of_lowerOrder_O2 {M : Type u} [TopologicalSpace M]
     rw [hmap₀ x, hmap₁ x]
   rw [w₀.window_inner, w₁.window_inner, hwin, hout]
 
-/-- **W5 static step.**  Under P1 + P3 + `hdec`: for every order `m` and accuracy `ζ`, every late
-cap window carries an order-`m`, accuracy-`ζ` canonical witness with the record's window metric. -/
-theorem late_cap_window_witness_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem late_cap_window_witness_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hP1 : P1_O2 Hp) (hP3 : P3_O2 Hp) (m : ℕ) (ζ : ℝ) (hζ : 0 < ζ) :
     ∃ T : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount)
@@ -79,7 +53,7 @@ theorem late_cap_window_witness_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ
       ∃ (x₀ : ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen) (δ' : ℝ)
         (d : normalizedDatum ((F.tower.history n).toHistory.event i).terminal.metric
           x₀ δ' (m + 4))
-        (w : DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d
+        (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d
           Hp.parameters.fixed.collarLength Hp.parameters.fixed.collar_pos
           Hp.parameters.modelRadius m ζ),
         metricScalarAt ((F.tower.history n).toHistory.event i).terminal.metric x₀ =
@@ -91,7 +65,7 @@ theorem late_cap_window_witness_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ
               (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x v)
               (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x z)) ∧
         (∀ z : ThreeBall, ∃ x : standardCapWindow Hp.parameters.modelRadius,
-          ‖x.val‖ ≤ DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd ∧
+          ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
           ((Hp.records n i).static b).window x =
             ((Hp.records n i).static b).inclusion (((Hp.records n i).static b).witness.cap z)) := by
   obtain ⟨δ₀, hδ₀, hwit⟩ := hP3.1 Hp.parameters.modelRadius Hp.parameters.modelRadius_pos m ζ hζ
@@ -103,12 +77,9 @@ theorem late_cap_window_witness_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ
   rw [windowMetric_inner_eq_of_lowerOrder_O2 d hk w' w x v z, h2 x v z,
     ← (F.tower.history n).event_output i]
 
-/-- The `r` of the cap-window kernel used here (`transitionEnd + eps⁻¹ + 1 < r` at `eps = 1/1000`). -/
-def capCoreRadius_O2 : ℝ := DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd + 1002
+def capCoreRadius_O2 : ℝ := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1002
 
-/-- **W5 output** (statement shape of `late_cap_window_jets_O2`, used as an argument of the
-micro-regime glue). -/
-def capWindowJets_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (N : ℕ) : Prop :=
+def capWindowJets_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (N : ℕ) : Prop :=
     ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ B : ℝ, 1 ≤ B ∧ ∀ Ctime : ℝ≥0, P2_O2 Hp Ctime →
     ∃ η : ℝ, 0 < η ∧ ∃ T : ℝ,
       ∀ n (i : Fin (F.tower.history n).eventCount)
@@ -147,19 +118,12 @@ def capWindowJets_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (N : ℕ) : 
               ((F.tower.history n).toHistory.backwardSurvivorIncomingMap i.succ last hle G (Ξ y)) ≤
             ((Hp.records n i).static b).neck.scale ^ (j + 2) * B
 
-/-- **W5 / M04 (cap-window jets, all orders).**  Under P1 + P3 + `hdec`, for every order `N`
-there are `C₀, B` (independent of the history, event and boundary) such that for every P2
-constant `Ctime` there are `η, T`: for every late cutoff record cap window, every backward slab
-continuation of length `≤ η / q` after it, and every point reached by a backward trace from the
-window, the flowed window carries jets `|∇^j Rm|² ≤ q^(j+2) B` for all `j ≤ N` on the cap core
-(`q` = the static neck scale).  The kernel's records-precision premise is discharged by `hdec`
-and its event-slab time-derivative premise by P2 (given `neckRadius(t_last)⁻² ≤ q₀`). -/
-theorem late_cap_window_jets_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem late_cap_window_jets_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hP1 : P1_O2 Hp) (hP3 : P3_O2 Hp) (N : ℕ) :
     capWindowJets_O2 Hp N := by
   unfold capWindowJets_O2
-  have hte := DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd_pos
+  have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
   obtain ⟨C₀, hC₀, -, B, hB, hker⟩ :=
     ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds.{u, 0, 0, u}
       N capWindowRadius_O2 capCoreRadius_O2 (1 / 1000) (by norm_num) (by norm_num)
@@ -167,10 +131,8 @@ theorem late_cap_window_jets_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       (by unfold capWindowRadius_O2 capCoreRadius_O2; norm_num)
   refine ⟨C₀, hC₀, B, hB, fun Ctime hP2 => ?_⟩
   obtain ⟨η, ε₀, δ₀, hη, hε₀, -, hδ₀, hjet⟩ := hker Ctime
-  -- witnesses of the required order and accuracy on late windows
   set mN : ℕ := max ⌈(1 / 1000 : ℝ)⁻¹⌉₊ N + 2 with hmN
   obtain ⟨T₁, hT₁⟩ := late_cap_window_witness_O2 Hp hdec hP1 hP3 mN ε₀ hε₀
-  -- records precision
   obtain ⟨T₂, hT₂⟩ := hdec δ₀ hδ₀
   refine ⟨η, hη, max T₁ T₂, ?_⟩
   intro n i b hT last hle s G L hG q₀ a₀ hq₀ hq₀C ha₀ hHI hscal hrq hfinal hη' z x A hA
@@ -184,7 +146,6 @@ theorem late_cap_window_jets_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     change ‖y‖ < Hp.parameters.modelRadius + 1
     change ‖y‖ < capWindowRadius_O2 + 1 at hy
     linarith only [hy, hmargin]
-  -- the records-precision premise
   have hrec : ∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ last →
       ∀ b', (Hp.records n j).delta b' ≤ δ₀ := by
     intro j hj _ b'
@@ -193,7 +154,6 @@ theorem late_cap_window_jets_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     have htj : (F.tower.history n).time i.succ < (F.tower.history n).time j.succ :=
       (F.tower.history n).time_strictMono (lt_of_le_of_lt hj Fin.castSucc_lt_succ)
     exact (hle'.trans (hT₂ _ (((le_max_right _ _).trans_lt hT).trans htj)).le)
-  -- the event-slab derivative premise, from P2
   have hslab : ∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ last →
       ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
         q₀ < (H.event j).incoming.flow.scalar t y →
@@ -219,4 +179,4 @@ theorem late_cap_window_jets_O2 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   refine ⟨Ξ, fun y y' hy => ?_, hpoint, fun j hj y hy => hjets j hj y hy⟩
   exact (hbirth y).trans (congrArg S.window (Subtype.ext hy.symm))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

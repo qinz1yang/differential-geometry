@@ -8,7 +8,6 @@ namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-
 def sphereMapHomotopyOfFamily {f g : E → F} {x : E} {R : ℝ}
     (hf : ContinuousOn f (closedBall x R)) (hg : ContinuousOn g (closedBall x R))
     (hfzero : ∀ y ∈ closedBall x R, y ≠ x → f y ≠ 0)
@@ -25,7 +24,6 @@ def sphereMapHomotopyOfFamily {f g : E → F} {x : E} {R : ℝ}
   map_one_left v := by
     apply Subtype.ext
     simp only [homeomorphUnitSphereProd_apply_fst_coe, h₁, sphereMap_apply]
-
 
 @[simp]
 theorem sphereMapHomotopyOfFamily_apply {f g : E → F} {x : E} {R : ℝ}

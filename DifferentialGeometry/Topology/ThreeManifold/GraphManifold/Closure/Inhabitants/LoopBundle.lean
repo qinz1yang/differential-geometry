@@ -1,20 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopShellRegular
-
-/-!
-The actual full-circle bundle on the first-Clifford free locus has its genuine open unitdisc base.
-The same two corner charts land in this base, and each projection fibre is a whole circle orbit.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopShellRegular
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopCircleBase : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 2)) :=
   ⟨{z | ‖z‖ < 1}, isOpen_lt continuous_norm continuous_const⟩
@@ -158,7 +152,6 @@ theorem loopBaseCorner_disjoint :
   intro z hf ht
   exact Set.disjoint_left.mp loopCornerChart_disjoint hf.2 ht.2
 
-
 theorem loopCircleProjection_val (p : loopCircleDomain) :
     (loopCircleProjection p).val = modelPlaneComplex.symm (sphereSecond p.val) := by
   change (loopCircleCoordinates.symm p.val).1 = _
@@ -249,4 +242,4 @@ theorem loopCircleTrivialization_proj
       (⊤ : TopologicalSpace.Opens loopCircleBase)) :
     ((loopCircleTrivialization p).1).val = loopCircleProjection p.val := rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

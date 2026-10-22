@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.CheegerGromovCompactness
@@ -61,8 +61,8 @@ theorem nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor
     (D : RealTimeInterval) :
     Nonempty (SameManifoldLimitEquationData (I := I) (fun _ : Real => hInf) D) :=
   ⟨SameManifoldLimitEquationData.ofSolution (I := I) D
-    (PDE.RicciFlow.SolutionOn.const hInf D)
-    (PDE.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero hInf
+    (DifferentialGeometry.RicciFlow.SolutionOn.const hInf D)
+    (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero hInf
       (ricciTensor_eq_zero_of_tendsto_ricciTensor hric hconv) D)⟩
 
 omit [IsManifold I 1 M] [CompleteSpace E] [SigmaCompactSpace M] in
@@ -225,7 +225,7 @@ theorem scaleLineMetric_not_solution (h : SmoothRiemannianMetric 𝓘(Real, Real
     rw [hagree]
     exact metricRicciAt_scaleLineMetric_eq_zero h (-1 / 2) x X X
   have heq := H.isSolution.equation ⟨-1 / 2, ht0⟩ x X X
-  rw [PDE.RicciFlow.RicciAtFamily.toTensorField_apply, hric0, mul_zero] at heq
+  rw [DifferentialGeometry.RicciFlow.RicciAtFamily.toTensorField_apply, hric0, mul_zero] at heq
   have hcongr := heq.congr
     (fun y hy => by rw [H.agrees y hy])
     (by rw [hagree])
@@ -263,8 +263,8 @@ theorem nonempty_sameManifoldLimitEquationData_line
     Nonempty (SameManifoldLimitEquationData (I := 𝓘(Real, Real)) (M := Real)
       (fun _ : Real => h) (arcInterval 1)) :=
   ⟨SameManifoldLimitEquationData.ofSolution (I := 𝓘(Real, Real)) (arcInterval 1)
-    (PDE.RicciFlow.SolutionOn.const h (arcInterval 1))
-    (PDE.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero h
+    (DifferentialGeometry.RicciFlow.SolutionOn.const h (arcInterval 1))
+    (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero h
       (fun x v w => ricciTensor_line_eq_zero h x v w) (arcInterval 1))⟩
 
 theorem scaleLineMetric_zero_inner (h : SmoothRiemannianMetric 𝓘(Real, Real) Real)
@@ -298,4 +298,4 @@ theorem exists_ancientMetricSubsequence_limit_equation_holds_and_fails :
 
 end Line
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

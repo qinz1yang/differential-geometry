@@ -4,33 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 
-/-!
-# The three actual stage clouds of GAF01/GAF02 and CFS14's hypotheses on them
-
-Blueprint `master207B.tex`, FC27 (`found:fibration-projected-clouds`, B:1658), CFS14 / CFS15
-(B:2628–2748) and GAF01–GAF02 (B:5704–5858). The three stages of GAF01 (index `st : Fin 3`:
-`0` = first / circle cloud, `k = 2`; `1` = edge cloud, `k = 1`; `2` = slim cloud, `k = 1`) as
-stage-indexed data on CGP01's actual `𝓔⁰ = cgpGlobalMap L Z`:
-
-* `gafStageTags` (`Q₁ = H`, `Q₂`, `Q₃`), `gafStageCore` / `gafStageEnlargement` (FC04's `A₁ ⊆ Ã₁`,
-  FC27's edge and slim cores and enlargements), `gafCloud` (`S_j = π_j𝓔⁰(A_j)`),
-  `gafCloudEnlarged` (`S̃_j = π_j𝓔⁰(Ã_j)`), and `gafGraphConst` (the early graph constants
-  `C = tcpGraphConst, egpGraphConst, sgpGraphBound` of TCP05 / EGP06 / SGP04 entering
-  (TP) / (EP) / (CP)). The radius at stage `st` is FC26's selected radius `Σ ρ(sel x)` for a
-  selection `sel` of preimages over `S̃_st` (at `st = 0` this is FC04's exact radius).
-* `cfs14_stage_inputs_GAF2`: every hypothesis of CFS14 / CFS15 other than the (CS) tests on the
-  actual stage cloud — `S ⊆ S̃`, `S` totally bounded, the radius bounded above and away from zero
-  on `S`, and (MCb) on `S̃` at the buffer `128 ε⁻¹` for `0 < Σ`, `128 ε⁻¹ Σ ≤ 1/5` (CFS15's (MO)
-  `Σ ≤ ε/640`), on `LocalChartPackets` with FC07's parameter range.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,8 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The early graph constants `C` of the three actual graph producers (TCP05, EGP06, SGP04), the
-constants of the cloud ranges (TP), (EP), (CP) and GAF01's `C_j`. -/
 def gafGraphConst : Fin 3 → ℝ := ![tcpGraphConst, egpGraphConst, sgpGraphBound]
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -59,20 +37,15 @@ section Defs
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The tag sets of the three stage targets: `Q₁ = H` (all tags), `Q₂`, `Q₃`. -/
 def gafStageTags : Fin 3 → Finset (CGPTag L Z) := ![Finset.univ, cgpQ2Tags L Z, cgpQ3Tags L Z]
 
-/-- The original cores `A_j` of the three stages (threshold `7`). -/
 def gafStageCore : Fin 3 → Set X := ![fc04Set L Z 7, fc27EdgeSet L 7, fc27SlimSet L 7]
 
-/-- The original enlargements `Ã_j` of the three stages (threshold `8`). -/
 def gafStageEnlargement : Fin 3 → Set X := ![fc04Set L Z 8, fc27EdgeSet L 8, fc27SlimSet L 8]
 
-/-- The actual stage cloud `S_j = π_j𝓔⁰(A_j)`. -/
 def gafCloud (st : Fin 3) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²)) :=
   cgpProjMap L Z (gafStageTags L Z st) '' gafStageCore L Z st
 
-/-- The actual enlarged stage cloud `S̃_j = π_j𝓔⁰(Ã_j)`. -/
 def gafCloudEnlarged (st : Fin 3) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²)) :=
   cgpProjMap L Z (gafStageTags L Z st) '' gafStageEnlargement L Z st
 
@@ -86,8 +59,6 @@ theorem gafCloud_subset_enlarged (hΔ : 0 ≤ Δ) (st : Fin 3) :
 
 end Defs
 
-/-- (MCb) at stage `st` for the selected radius `Σρ ∘ sel`, any selection of preimages over the
-enlarged stage cloud, any buffer `L' ≥ 0` with `L'Σ ≤ 1/5`. -/
 theorem gafCloud_mcb_GAF2
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -119,29 +90,21 @@ theorem gafCloud_mcb_GAF2
 
 variable {Lmax τ γ : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNSC_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNSC_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCSC_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS14's hypotheses on the actual stage clouds** (all but the (CS) tests): on
-`LocalChartPackets` with FC07's parameter range, at every stage `st`, for every selection `sel` of
-preimages over `S̃_st`, accuracy `ε > 0` and `0 < Σ` with CFS15's (MO) `128 ε⁻¹ Σ ≤ 1/5`:
-`S ⊆ S̃`, `S` totally bounded, `Σρ ∘ sel` bounded above and away from zero on `S`, and (MCb) on `S̃`
-at the buffer `128 ε⁻¹` with `B = 5/3`. -/
 theorem cfs14_stage_inputs_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)

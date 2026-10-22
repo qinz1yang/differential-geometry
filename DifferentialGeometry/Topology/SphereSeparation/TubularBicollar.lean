@@ -15,7 +15,6 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 def normalFieldParametrization
     (e ν : SphereTwo → EuclideanThree) : SphereTwo × ℝ → EuclideanThree :=
   fun z ↦ e z.1 + z.2 • ν z.1
@@ -26,10 +25,8 @@ theorem normalFieldParametrization_zero
     normalFieldParametrization e ν (p, 0) = e p := by
   simp [normalFieldParametrization]
 
-
 def normalZeroSection : Set (SphereTwo × ℝ) :=
   Set.range fun p : SphereTwo ↦ (p, (0 : ℝ))
-
 
 theorem isCompact_normalZeroSection : IsCompact normalZeroSection := by
   rw [normalZeroSection, ← Set.image_univ]

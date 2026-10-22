@@ -2,10 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -22,7 +22,6 @@ theorem exists_cuspMap_of_mem_CPA2 {p : H.Carrier} (h : ∃ i, p ∈ cuspW_CPA2 
   obtain ⟨i, q, hq, rfl⟩ := h
   exact ⟨i, q, hq, rfl⟩
 
-/-- `deepHeight ≤ 0` exactly off the tails `{height > b}` of the cusps. -/
 theorem deepHeight_le_zero_iff_CPA2 {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
     deepHeight_CPA2 T b p ≤ 0 ↔
       ∀ (i : Fin T.count) (q : CuspHalfSpace), 0 < q.2.val 0 → T.cuspMap i q = p →
@@ -49,7 +48,6 @@ theorem deepHeight_le_zero_iff_CPA2 {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
       rw [deepHeight_of_forall_not_mem_CPA2 T b hw']
       linarith
 
-/-- `deepHeight = 0` exactly on the tori at height `b`. -/
 theorem deepHeight_eq_zero_iff_CPA2 {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
     deepHeight_CPA2 T b p = 0 ↔
       ∃ (i : Fin T.count) (q : CuspHalfSpace), q.2.val 0 = b ∧ T.cuspMap i q = p := by
@@ -72,7 +70,6 @@ theorem deepHeight_eq_zero_iff_CPA2 {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
     rw [deepHeight_cuspMap_CPA2 T b i hq0, lam_eq_CPA2 (by rw [hq]; exact hb), hq]
     ring
 
-/-- The height coordinate of the half collar has nonzero differential at every point. -/
 theorem mfderiv_height_ne_zero_CPA2 (c : ℝ) (q : CuspHalfSpace) :
     mfderiv halfCollarModel 𝓘(ℝ, ℝ) (fun q : CuspHalfSpace => q.2.val 0 - c) q ≠ 0 := by
   let Tq := PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)
@@ -130,4 +127,4 @@ theorem deepHeight_regular_CPA2 (hclosed : ∀ i, IsClosed (range (T.cuspMap i))
   rw [hmeq, hcomp, hz', ContinuousLinearMap.zero_comp]
   rfl
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

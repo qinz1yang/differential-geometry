@@ -1,39 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionAssemblyBoundary
 
-/-!
-# Consumers of FC42 packet T4a §3–§4
-
-* `DecompositionCertificate.exists_posPiece_owner` (consumer of the cover and of the meeting law,
-  §3): every two-sided collar on which `ρ` is the collar coordinate and which avoids the
-  vertex–vertex seam tori has ONE positive final piece as its positive owner (the parameter family of
-  `exists_superlevel_halfCollar_owner`, T3, instantiated);
-* `DecompositionCertificate.posPiece_boundary_cases` (consumer of §4): a boundary point of a positive
-  final piece is on an external port of it, on a vertex–vertex seam torus with it on one side, or on
-  the new zero level;
-* `DecompositionCertificate.exists_vertexSeam_halfCollar` (consumer of
-  `range_vertex_inter_collar_target` and of the seam shrink): both sides of a shrunk vertex–vertex
-  seam have B2-side half collars;
-* `DecompositionCertificate.exists_externalLift_shrinkPorts` (consumer of
-  `exists_halfCollar_of_target_subset_range`): every shrunk port lifts to its owner vertex.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **The positive owner of a level collar** (`μ = 0`). -/
 theorem exists_posPiece_owner (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (P : D.CyclePartition) (S : TorusSeam W) {δ : ℝ} (hδ : 0 < δ)
     (hSU : S.collar.target ⊆ (D.circ.domain : Set W.Carrier) \ D.vertexSeamSet)
@@ -64,7 +46,6 @@ theorem exists_posPiece_owner (hsph : D.sphereSeamCount = 0) (hbad : D.badVertex
     (fun p hp => (hval p hp).trans (zero_add _).symm)
   exact ⟨e.symm k, hk⟩
 
-/-- **The boundary of a positive final piece** (`μ = 0`). -/
 theorem posPiece_boundary_cases (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (P : D.CyclePartition) (a : D.PosIdx P) {q : (D.posPiece P a).Piece}
     (hq : (𝓡∂ 3).IsBoundaryPoint q) :
@@ -89,21 +70,19 @@ theorem posPiece_boundary_cases (hsph : D.sphereSeamCount = 0) (hbad : D.badVert
     · exact Or.inr (Or.inr hZ)
   · exact Or.inr (Or.inr (D.edgeCircle_boundary_subset_roundedLevel e ⟨q, hq, rfl⟩))
 
-/-- **Both sides of a shrunk vertex–vertex seam have half collars.** -/
 theorem exists_vertexSeam_halfCollar {c : Fin D.torusSeamCount} (hc : D.IsVertexSeam c) (b : Bool)
     {k : Fin D.vertexCount} (hk : D.torusSide c b = some k) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     ∃ L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1)
         (D.vertex k).piece.Piece ∞,
       L.source = halfCollarSource ∧
       (∀ t, (𝓡∂ 3).IsBoundaryPoint (L (t, halfZero))) ∧
-      ∀ t s (hs : 0 ≤ s), s < 1 → (D.vertex k).piece.map (L (t, halfPoint s hs)) =
+      ∀ t s (hs : 0 ≤ s), s < 1 → (D.vertex k).piece.map (L (t, halfSpacePoint s hs)) =
         ((D.torusSeam c).shrink hε hε1).collar (t, if b then -s else s) := by
   obtain ⟨L, hsrc, -, hbd, heq⟩ := exists_halfCollar_of_torusSeam_of_range
     ((D.torusSeam c).shrink hε hε1) (D.vertex k).piece b
     ((D.torusSeam c).range_inter_shrink_target hε hε1 b (D.range_vertex_inter_collar_target hc b hk))
   exact ⟨L, hsrc, hbd, heq⟩
 
-/-- **Every shrunk port lifts to its owner vertex.** -/
 theorem exists_externalLift_shrinkPorts (i : Fin n) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     ∃ L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1)
         (D.vertex (D.externalOwner i)).piece.Piece ∞,
@@ -121,4 +100,4 @@ theorem exists_externalLift_shrinkPorts (i : Fin n) {δ : ℝ} (hδ : 0 < δ) (h
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

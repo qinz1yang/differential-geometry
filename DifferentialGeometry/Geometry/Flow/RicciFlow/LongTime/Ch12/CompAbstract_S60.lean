@@ -2,38 +2,24 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 set_option autoImplicit false
 
-/-!
-# CH12-S60 / G1: the abstract reference-change chain for `hcomp`
-
-On a manifold `N` with metrics `gBase` (the reference `h`), `gHat` (the pulled-back reference
-`e^*h`) and a metric `A` (the pulled-back `e^*(c f^*g')`):
-
-if `gHat` is `C^p`-close to `gBase` (w.r.t. `gBase`) and `A` is `C^p`-close to `gHat`
-(w.r.t. `gHat`, which is what the naturality of the pull-back gives from the hypothesis on `f`),
-then `A` is `C^p`-close to `gBase` (w.r.t. `gBase`).  Two applications of
-`metric_deriv_norm_reference_change_le`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- `metricDerivNorm q g g R = 0`. -/
 theorem metricDerivNorm_self_S60 {N : Type u} [TopologicalSpace N] [ChartedSpace H N]
     [T2Space N] [IsManifold I ∞ N] (g R : SmoothRiemannianMetric I N) (q : ℕ) (x : N) :
     metricDerivNorm (I := I) q g g R x = 0 := by
   unfold metricDerivNorm metricDiffCovDerivAt
   simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S]
 
-/-- **The two-step reference change** (`δ` depends only on `p, ε` and `dim E`). -/
 theorem ckComp_abstract_S60 (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [T2Space N]
       [IsManifold I ∞ N] {u : Set N}, IsOpen u → ∀ (A gHat gBase : SmoothRiemannianMetric I N),
@@ -53,4 +39,4 @@ theorem ckComp_abstract_S60 (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
   exact metric_deriv_norm_reference_change_le (I := I) hu A gBase gHat p hδ₂0.le hδ₂1.le
     hδ₂dim hδ₂bud (fun z hz s hs => (hA z hz s hs).trans (min_le_right _ _)) h1 x hx q hq
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

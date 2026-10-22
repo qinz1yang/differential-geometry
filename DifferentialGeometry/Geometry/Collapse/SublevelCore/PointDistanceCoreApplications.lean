@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarPacket
 
-/-!
-# LC55 core transferred by LC51 (the noncompact branch of LC57 at a fixed normalized scale)
-
-The LC55 kernel `point_distance_core_isotopy` produces the model core `D = {ζ ≤ 1}`; its own collar
-field has LC51's explicit constants `α = 1/8`, `B = 2` (master207A, after LC55: "the explicit LC51
-choices"). With LC50's actual maps and selected source radial functions `η i` with smoothing
-tolerance `ε < 1/32` (the blueprint uses `ε < 1/64`), one tail carries `j i (D)` onto every
-`{η i ≤ ρ}`, `ρ ∈ [1/5, 2]`, while in the model `D` is isotopic to the constant-height normal-flow
-cores `{u ≤ ρ'}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,8 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ N]
   [SigmaCompactSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N] [CompleteSpace N]
   [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)] in
-/-- The frontier of `{ζ ≤ 1}` has the local defining function `ζ - 1` with positive
-`V`-derivative, once the frontier lies in the collar where `ζ` is smooth and `dζ(V) > 0`. -/
 theorem sublevel_local_defining_functions {p : N} {ζ : N → ℝ} {Wζ : Set N} (hWζ : IsOpen Wζ)
     (hcollarW : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → x ∈ Wζ)
     (hζW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ ζ Wζ) (V : (x : N) → TangentSpace I x)
@@ -65,10 +52,6 @@ theorem sublevel_local_defining_functions {p : N} {ζ : N → ℝ} {Wζ : Set N}
     rw [mvfderiv_fun_sub hd mdifferentiableAt_const, mvfderiv_const, sub_zero]
     linarith [hmargin q h1 h2]
 
-/-- **Consumer of LC55 (kernel) and LC51 (collar form).** At a fixed normalized scale, on the actual
-LC50 data: the LC55 core `D = {ζ ≤ 1}` of the model is isotopic to the constant-height cores
-`{u ≤ ρ'}`, `ρ' ∈ (T₀, T₁)`, and on one source tail, for every `ρ ∈ [1/5, 2]`, a compactly supported
-smooth isotopy of `M i` carries `j i (D)` onto `{η i ≤ ρ}` (LC51 with `α = 1/8`, `B = 2`). -/
 theorem eventually_core_isotopies_of_point_distance_core
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)
@@ -121,7 +104,6 @@ theorem eventually_core_isotopies_of_point_distance_core
   refine ⟨T₁, hT₀₁, fun ρ' hρ' => ?_, ?_⟩
   · obtain ⟨K, hK0, -, -, -, hK1⟩ := hiso ρ' hρ'
     exact ⟨K, hK0, hK1⟩
-  -- the collar `7/8 < d < 9/8` and LC51 with `α = 1/8`, `B = 2`
   let W : Set N := {x | 7 / 8 < dist (n : N) x ∧ dist (n : N) x < 9 / 8}
   let O : Set N := {x | 3 / 4 < dist (n : N) x ∧ dist (n : N) x < 5 / 4}
   have hdc : Continuous (fun x : N => dist (n : N) x) := continuous_const.dist continuous_id

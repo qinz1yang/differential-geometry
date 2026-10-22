@@ -2,34 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCapBall
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleSeamSides
 
-/-!
-# FC42 sphere recursion, packet S3a: an `S² × I` side and its cap make a ball
-
-Lane ASM-SPH (review 40 §2.1 table, row "`S² × I` with one cap ⇒ ball, the other sphere boundary
-kept"). For the cut-and-capped data `X : SphereCutCapped W S E` and a piece `P` of `W` on side `j`
-of the seam, parametrized by `e₀ : S² × [0, 1] ≅ P` with the end `0` on the seam sphere and the end
-`1` in `W.interior`:
-
-* `range_subset_interior_of_sphereIcc`: the piece lies in `W.interior`;
-* `exists_capUnion_ballPiece`: the lifted piece and the cap of its copy form a piece of the capped
-  carrier with the ball model (a ball chart restricted to the closed unit cell), whose image is the
-  union and whose model boundary is the lift of the end `1` — for the ACTUAL attaching map: the cap
-  extends to a ball chart (`exists_ballChart_of_closedCell_bijective`), the shell to a partial
-  diffeomorphism around `S² × [0, 1]`, and `exists_ballChart_of_shell_cap` glues them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
-  GC.Endpoint GC.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsCapInt_ASMSPH : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -55,7 +39,6 @@ local instance sphereDimCapInt_ASMSPH :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
 
-/-- The boundary of `S² × [0, 1]` is `S² × {0, 1}`. -/
 theorem snd_eq_of_isBoundaryPoint_sphereIcc
     {p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1}
     (hp : ((𝓡 2).prod (𝓡∂ 1)).IsBoundaryPoint p) : p.2 = iccZero ∨ p.2 = iccOne := by
@@ -83,7 +66,6 @@ variable (P : PieceEmbedding W) (j : Fin 2)
     𝓡∂ 3⟯ P.Piece)
 
 include e₀ in
-/-- An `S² × I` piece whose ends lie on the seam sphere and in `W.interior` lies in `W.interior`. -/
 theorem range_subset_interior_of_sphereIcc
     (hcut : (range fun z => P.map (e₀ (z, iccZero))) = S.zeroSphere)
     (hfar : ∀ z, P.map (e₀ (z, iccOne)) ∈ W.interior) : range P.map ⊆ W.interior := by
@@ -100,9 +82,6 @@ theorem range_subset_interior_of_sphereIcc
     · rw [show p = (p.1, iccOne) from Prod.ext rfl h]
       exact hfar p.1
 
-/-- **`S² × I` ∪ cap = ball** (actual attaching map): the lifted piece and the cap of its copy
-form a piece of the capped carrier with the ball model, with image the union and model boundary
-the lift of the end `1`. -/
 theorem exists_capUnion_ballPiece
     (hcut : (range fun z => P.map (e₀ (z, iccZero))) = S.zeroSphere)
     (hfar : ∀ z, P.map (e₀ (z, iccOne)) ∈ W.interior) :
@@ -124,7 +103,6 @@ theorem exists_capUnion_ballPiece
     rw [← hcut]
     rintro _ ⟨z, rfl⟩
     exact ⟨_, rfl⟩
-  -- the shell and the cap, in the open set of interior points
   let F₀U : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 → U :=
     fun p => ⟨L.map (e₀ p), hLint _⟩
   let capU : ClosedCell 3 → U := fun x => ⟨X.capping.cap J x, hcapint x⟩
@@ -149,7 +127,6 @@ theorem exists_capUnion_ballPiece
     e₀.injective (L.injective (congrArg Subtype.val h))
   have hcapUi : Injective capU := fun x y h =>
     (X.capping.cap_embedding J).isEmbedding.injective (congrArg Subtype.val h)
-  -- the interior atlas
   let := DifferentialGeometry.Manifold.interiorChartedSpace X.Q.model ∞ (M := U)
   have := DifferentialGeometry.Manifold.interiorIsManifold X.Q.model ∞ (M := U)
   let D := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph X.Q.model ∞ (M := U)
@@ -170,7 +147,6 @@ theorem exists_capUnion_ballPiece
       (hcapU.mdifferentiableAt (by simp))]
     exact (hDb _).comp (hcapUb x)
   obtain ⟨G, hGsrc, hGeq⟩ := exists_ballChart_of_closedCell_bijective cap' hcap' hcapUi hcap'b
-  -- the cut sphere, seen in the open set
   let K₀ : Set U := {y | (y : X.Q.Carrier) ∈ range fun z => X.capping.core (X.cutSphere j z)}
   have hGval : ∀ x : ClosedCell 3, (G x.val : X.Q.Carrier) = X.capping.cap J x := fun x => by
     rw [hGeq x]
@@ -220,7 +196,6 @@ theorem exists_capUnion_ballPiece
   obtain ⟨A, hAsrc, hAcl, hAsph⟩ :=
     exists_ballChart_of_shell_cap F₀' hF₀' (fun p q h => hF₀Ui (D.injective h)) hF₀'b G hGsrc hGs
       hinter
-  -- the ball piece
   let f : ClosedCell 3 → X.Q.Carrier := fun x => (D.symm (A x.val) : X.Q.Carrier)
   have hval : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) :=
     (isSmoothEmbedding_closedCell_inclusion 2).contMDiff
@@ -264,7 +239,6 @@ theorem exists_capUnion_ballPiece
       exact ⟨A x.val, ⟨x.val, hx, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
       exact ⟨⟨x, mem_closedBall_zero_iff.mp (hs hx)⟩, hx, rfl⟩
-  -- the piece, on the lifted cell
   let e' : ULift.{u} (ClosedCell 3) ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 :=
     (DifferentialGeometry.Topology.uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm
   have hconn : ConnectedSpace (ULift.{u} (ClosedCell 3)) := by
@@ -333,13 +307,10 @@ end Interval
 
 end SphereCutCapped
 
-/-! ## Certificate level -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- A face that is not an external port lies in `W.interior`. -/
 theorem face_subset_interior (f : Fin D.faceCount) (hf : ∀ i, D.faceKind f ≠ .external i) :
     D.face f ⊆ W.interior := by
   cases hk : D.faceKind f with
@@ -374,7 +345,6 @@ theorem face_subset_interior (f : Fin D.faceCount) (hf : ∀ i, D.faceKind f ≠
       obtain ⟨y, -, rfl⟩ := hx
       exact D.circ.domain_interior y.2
 
-/-- A face is not a torus port if it is the injective image of the two-sphere. -/
 theorem faceKind_ne_external_of_sphere (f : Fin D.faceCount)
     {g : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → W.Carrier} (hg : Continuous g)
     (hginj : Injective g) (hface : D.face f = range g) (i : Fin n) :
@@ -389,7 +359,6 @@ theorem faceKind_ne_external_of_sphere (f : Fin D.faceCount)
         (E.torusMap_isEmbedding i).injective)
   exact false_of_homeomorph_sphereTwo_of_homeomorph_torus φ ψ
 
-/-- The two ends of an `S² × I` piece, and its model boundary. -/
 theorem boundary_image_sphereIcc (Q : PieceEmbedding W)
     (e₁ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1),
       𝓡∂ 3⟯ Q.Piece) :
@@ -420,8 +389,6 @@ theorem boundary_image_sphereIcc (Q : PieceEmbedding W)
     · exact ⟨_, hbd z iccZero (Or.inl rfl), rfl⟩
     · exact ⟨_, hbd z iccOne (Or.inr rfl), rfl⟩
 
-/-- The `S² × I` side of a sphere seam, parametrized with its end `0` on the seam sphere and its
-end `1` (the rest of its model boundary) in `W.interior`. -/
 theorem exists_sphereIcc_param (c : Fin D.sphereSeamCount) (b : Bool) {P : PieceEmbedding W}
     {e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece}
     (hv : D.vertex (D.sphereSide c b) = .slim P (.sphereInterval e)) :
@@ -469,7 +436,6 @@ theorem exists_sphereIcc_param (c : Fin D.sphereSeamCount) (b : Bool) {P : Piece
     · exact hbI
     · rw [hbI, union_comm]
       rfl
-  -- a face of `v` meeting an end is that end
   have hface : ∀ (f' : Fin D.faceCount), D.faceOwner f' = v → ∀ (β : Bool) (x : W.Carrier),
       x ∈ D.face f' → x ∈ A β → D.face f' = A β := by
     intro f' hf' β x hxf hxA
@@ -482,7 +448,6 @@ theorem exists_sphereIcc_param (c : Fin D.sphereSeamCount) (b : Bool) {P : Piece
       · exact (Set.disjoint_left.mp (hdisj β) hxA (h hxf)).elim
     · rw [D.face_eq_connectedComponentIn f' hxf, hf']
       exact (hconn β).subset_connectedComponentIn hxA (hbI' β ▸ subset_union_left)
-  -- the cut end
   obtain ⟨f, hfo, hfk⟩ := D.sphereSeam_face c b
   have hfZ : D.face f = (D.sphereSeam c).zeroSphere := (D.face_sphereSeam f c b hfk).1
   obtain ⟨z₀, hz₀⟩ := D.face_nonempty f
@@ -492,7 +457,6 @@ theorem exists_sphereIcc_param (c : Fin D.sphereSeamCount) (b : Bool) {P : Piece
     · exact ⟨false, h⟩
     · exact ⟨true, h⟩
   have hZA : (D.sphereSeam c).zeroSphere = A β := hfZ ▸ hface f hfo β z₀ hz₀ hβ
-  -- the far end lies in `W.interior`
   have hfar : A (!β) ⊆ W.interior := by
     intro x hx
     have hxB : x ∈ (D.vertex v).boundaryImage := by rw [hbI' β]; exact Or.inr hx
@@ -531,9 +495,6 @@ theorem exists_sphereIcc_param (c : Fin D.sphereSeamCount) (b : Bool) {P : Piece
       simp only [mem_range, h1]
       rfl
 
-/-- **S3a, `S² × I` ∪ one cap = ball** (actual attaching map): the lifted `S² × I` side and the cap
-of its copy form a piece of the capped carrier with the ball model, whose image is the union and
-whose model boundary is the transport of the uncut end. -/
 theorem exists_capUnion_ball_of_sphereInterval (c : Fin D.sphereSeamCount)
     (X : SphereCutCapped W (D.sphereSeam c) E) (b : Bool) {P : PieceEmbedding W}
     {e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece}
@@ -571,4 +532,4 @@ theorem exists_capUnion_ball_of_sphereInterval (c : Fin D.sphereSeamCount)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

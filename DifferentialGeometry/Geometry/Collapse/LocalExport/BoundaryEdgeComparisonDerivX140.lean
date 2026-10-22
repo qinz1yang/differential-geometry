@@ -2,21 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValueBEC
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeAffineComparison
 
-/-!
-# EGP04 (EC), derivative clause on the final boundary family (X140)
-
-The edgeB pair kernel and its one-sign EGP03 consumer are already proved in
-BoundaryPortEdgeAffineComparison. This module exposes the derivative projection at the
-LocalPacketsOnBFRZ W-level. The separate value clause remains in BoundaryEdgeBValueBEC.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,7 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
   {Δ σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- Derivative-only projection of the established EGP04 edgeB pair kernel. -/
 theorem egp04_edgeB_deriv_pair_X140
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e
@@ -61,7 +52,6 @@ theorem egp04_edgeB_deriv_pair_X140
 
 end Pair
 
-/-- EGP04 derivative region tier. Numeric thresholds precede the actual final family. -/
 theorem egp04_edgeB_derivative_region_X140 {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
@@ -102,7 +92,6 @@ theorem egp04_edgeB_derivative_region_X140 {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- W-level adapter using the induced metric on the interior carrier. -/
 theorem egp04_edgeB_derivative_BFRZ_X140 {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

@@ -3,28 +3,15 @@ import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
-/-!
-# The interior of the filled carrier as a target of the descent
-
-`descentCarrier c` is the filled carrier of `c` wrapped in a definition, so that the interior
-instances of `CompactCarrier` are found syntactically. A point of the carrier is a point of
-`filledSet ⊆ PlaneLift × S¹` (`carrierVal`); it lies in the interior `pieceInterior ⊤` exactly
-when `filledFunction (conePoint x) < 0` (`mem_pieceInterior_iff`), and points of `PlaneLift × S¹`
-with this property define interior points (`toDescentInterior`). The inclusion `descentIncl` of the
-interior, read in the interior atlas (model `𝓡 3`), is a local diffeomorphism onto an open subset
-of `PlaneLift × S¹` (`isLocalDiffeomorph_descentIncl`) and a topological embedding
-(`isInducing_descentIncl`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def descentCarrier (c : ConeFilling) : CompactCarrier.{u} := c.filledCarrier
 
@@ -103,4 +90,4 @@ theorem isLocalDiffeomorph_descentIncl :
 
 end ConeFilling
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

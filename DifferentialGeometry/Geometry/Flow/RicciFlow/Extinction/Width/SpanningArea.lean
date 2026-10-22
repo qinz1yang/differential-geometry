@@ -28,16 +28,13 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
-
 abbrev Disk := Metric.closedBall (0 : ℂ) 1
 
-
 def diskCenter : Disk := ⟨0, by simp⟩
-
 
 def diskBoundary (θ : Surgery.Topology.Circle) : Disk :=
   ⟨(AddCircle.toCircle θ : ℂ), by
@@ -82,9 +79,7 @@ private theorem diskBoundary_lipschitz :
   rw [halg, norm_mul, (AddCircle.toCircle y).norm_coe, mul_one, dist_eq_norm]
   exact norm_toCircle_sub_one_le (x - y)
 
-
 abbrev Annulus := Icc (0 : ℝ) 1 × Surgery.Topology.Circle
-
 
 def annulusRectangle : Set ℂ :=
   {z | z.re ∈ Icc (0 : ℝ) 1 ∧ z.im ∈ Icc (0 : ℝ) 1}
@@ -345,7 +340,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-
 def diskExtension (u : Disk → Q) (z : ℂ) : Q := by
   classical
   exact if hz : z ∈ Metric.closedBall (0 : ℂ) 1 then u ⟨z, hz⟩ else u diskCenter
@@ -359,12 +353,10 @@ omit [TopologicalSpace Q] in
 theorem diskExtension_agrees (u : Disk → Q) :
     ∀ z : Disk, diskExtension u z = u z := diskExtension_coe u
 
-
 structure LipschitzDisk (g : SmoothRiemannianMetric I Q) where
   map : C(Disk, Q)
   isLipschitz : ∃ L : ℝ≥0, ∀ z w : Disk,
     riemannianEDistOf g (map z) (map w) ≤ (L : ℝ≥0∞) * edist z w
-
 
 def LipschitzDisk.changeMetric (g h : SmoothRiemannianMetric I Q)
     {c : ℝ} (hc : 0 < c)
@@ -383,13 +375,10 @@ def LipschitzDisk.changeMetric (g h : SmoothRiemannianMetric I Q)
       _ = ((Real.toNNReal (Real.sqrt c) * L : ℝ≥0) : ℝ≥0∞) * edist z w := by
         simp only [ENNReal.coe_mul, ENNReal.ofReal, mul_assoc]
 
-
 abbrev DiskCompetitor (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) :=
   {u : LipschitzDisk g // ∀ θ : Surgery.Topology.Circle, u.map (diskBoundary θ) = γ θ}
 
-
 def diskBasis (i : Fin 2) : ℂ := if i = 0 then 1 else Complex.I
-
 
 def parametricJacobian (g : SmoothRiemannianMetric I Q) (u : ℂ → Q)
     (s : Set ℂ) (z : ℂ) : ℝ := by
@@ -400,14 +389,11 @@ def parametricJacobian (g : SmoothRiemannianMetric I Q) (u : ℂ → Q)
         (mfderivWithin 𝓘(ℝ, ℂ) I u s z (diskBasis j))))
   else 0
 
-
 def diskJacobian (g : SmoothRiemannianMetric I Q) (u : Disk → Q) (z : ℂ) : ℝ :=
   parametricJacobian g (diskExtension u) (Metric.closedBall (0 : ℂ) 1) z
 
-
 def diskArea (g : SmoothRiemannianMetric I Q) (u : Disk → Q) : ℝ :=
   ∫ z in Metric.closedBall (0 : ℂ) 1, diskJacobian g u z
-
 
 def annulusExtension (u : Annulus → Q) (z : ℂ) : Q := by
   classical
@@ -419,7 +405,6 @@ theorem annulusExtension_agrees (u : Annulus → Q) {z : ℂ}
     (hz : z ∈ annulusRectangle) :
     annulusExtension u z = u (⟨z.re, hz.1⟩, (z.im : Surgery.Topology.Circle)) := by
   simp only [annulusExtension, dite_eq_left hz.1]
-
 
 def annulusArea (g : SmoothRiemannianMetric I Q) (u : Annulus → Q) : ℝ :=
   ∫ z in annulusRectangle, parametricJacobian g (annulusExtension u) annulusRectangle z
@@ -443,7 +428,6 @@ theorem diskArea_nonneg (g : SmoothRiemannianMetric I Q) (u : Disk → Q) :
 theorem annulusArea_nonneg (g : SmoothRiemannianMetric I Q) (u : Annulus → Q) :
     0 ≤ annulusArea g u := by
   exact integral_nonneg fun z => parametricJacobian_nonneg _ _ _ _
-
 
 def constantLipschitzDisk (g : SmoothRiemannianMetric I Q) (q : Q) : LipschitzDisk g :=
   ⟨ContinuousMap.const Disk q, 0, fun _ _ => by
@@ -476,7 +460,6 @@ theorem parametricJacobian_congr_on (g : SmoothRiemannianMetric I Q)
   · exact (hv (hdiff.mp hu)).elim
   · exact (hu (hdiff.mpr hv)).elim
   · rfl
-
 
 theorem disk_uniqueDiffWithinAt (z : Disk) :
     UniqueDiffWithinAt ℝ (Metric.closedBall (0 : ℂ) 1) (z : ℂ) := by
@@ -1792,7 +1775,6 @@ theorem annulusArea_finite_decomposition (g : SmoothRiemannianMetric I Q)
   rw [← hcover] at h
   exact h.trans (tsum_fintype _)
 
-
 def loopUniformDistance (g : SmoothRiemannianMetric I Q)
     (γ₀ γ₁ : ContinuousFreeLoop Q) : ℝ :=
   sSup (Set.range (fun θ => (riemannianEDistOf g (γ₀ θ) (γ₁ θ)).toReal))
@@ -1851,7 +1833,6 @@ theorem parametricJacobian_ae_eq_riemannianAreaDensity_of_convex
   filter_upwards [ae_restrict_mem isOpen_interior.measurableSet] with z hz
   exact parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds g U
     (Filter.mem_of_superset (isOpen_interior.mem_nhds hz) interior_subset)
-
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace Q]
   [ChartedSpace H Q] [IsManifold I ∞ Q] finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
@@ -2655,4 +2636,4 @@ theorem diskArea_lipschitz_comp (g : SmoothRiemannianMetric I Q)
 
 end Composition
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

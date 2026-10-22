@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
@@ -94,4 +94,4 @@ theorem lRegularizedExtendedAction_add
   exact lowerBoundedIntegral_Ioo_add hac hcb hα (integrable_scalar_floor B a b)
     (scalar_floor_le_lRegularizedLagrangian S T B a b α hscalar)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

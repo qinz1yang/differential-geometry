@@ -1,16 +1,17 @@
 import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
-namespace GC.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.Geometry
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry
 set_option autoImplicit false
 noncomputable section
 universe u
 
 theorem metric_event_discarded_geometry
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) (h : E.poincareStandardDiscarded)
+    (E : Topology.MetricCutCapEvent P Q a s) (h : E.poincareStandardDiscarded)
     (C : ConnectedComponents E.discarded.Carrier) :
     Nonempty (StandardGeometricPresentation
       (E.discarded.toClosedOrientedManifold.component C).toClosedOrientedManifold) := by
@@ -50,4 +51,4 @@ theorem tower_observation_discarded_geometry
     (T.poincareStandardDiscarded_toObservationTower h b hb)
 
 end
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

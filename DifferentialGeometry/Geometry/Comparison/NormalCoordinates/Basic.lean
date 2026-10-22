@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.LocalDiffeomorphism
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

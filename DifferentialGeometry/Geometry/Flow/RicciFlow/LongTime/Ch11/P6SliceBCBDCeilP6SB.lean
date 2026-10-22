@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDNotKEvP6SB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalStaySeqP6SP
 
-/-!
-# G4 `hceil`（cap 出生时刻 trace ceiling）⇐ CXJD 跨 slab ceiling（O-CH11-SLICE-BCBD G6，后缀 `_P6SB`）
-
-G4 `hnotK_of_capCeiling_P6SB` 的 `hceil`：`yG` 自 `i⁺` 到 `j⁻` 的任意 trace 在 cap 出生时刻 `time i⁺` 的
-标量 `≤ M n`。这里取 `M n := 2·Qb·R n`，`Qb := max (max 1 Cg) 1`，由 CXJD
-`scalar_le_two_mul_crossSlab_ceiling_CXJD`（`z = y`、`Cball = 1`、`a = time i⁺`、`T = c⋆/Qb`、`D = 1`）给出：
-* 深度 `σ − time i⁺ ≤ T/R` ⇐ 年龄 `≤ θ₀/scale` + (SEP′) 型 `hsepT : θ₀·R ≤ T·scale`；
-* `aSeed ≤ time i⁺`、`σ − L²/R ≤ time i⁺`、`1 ≤ R·time i⁺` ⇐ `hwin T`、`L ≥ 1`、`hRa`（只能 eventually 成立）；
-* 数值 ⇐ SLTPROD G3c `cstar_numerics_P6SP`（`Rad := 1`、`c := c⋆`）；
-* trace 搬运 `trace_transport_both_P6SB`；`activeStage (time i⁺) = i⁺`；
-  `stageMetric i⁺ (time i⁺) = outputMetric`（`stageMetric_succ_time_C11G`）。
-* `hprotC` 取 G3d / G3c 的 CXJD 结构输入 binder 在 `v' = time i⁺`、`z'' = y` 的实例。
-binder 块（CXJD 结构输入族）从 G3c `hstayLocStar_of_firstExit_P6SP` 逐字切出，追加 `hwin`、`θ₀`、kernel 帧
-records、`hsepT`。结论（eventually）= G4 `hceil` 的单 `n` 体。不用全局 `EventSlabsDerivative`。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD/gen/gen6.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,17 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 首末两端指标 / 端点同时搬运（`_P6SB`，PROVED）：`f = f'`、`l = l'`、`HEq x x'` ⇒ 同点 trace，
-对应指标处点 HEq。 -/
 theorem trace_transport_both_P6SB {H : ObservedHistory.{u}} {f l f' l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f' ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)
     (hf : f = f') (hl : l = l') (hx : HEq x x') (A : BackwardPointTrace H f l hle x) :
@@ -48,7 +29,6 @@ theorem trace_transport_both_P6SB {H : ObservedHistory.{u}} {f l f' l' : Fin (H.
   subst hm
   exact HEq.rfl
 
-/-- `a = time i⁺`、`i⁺ ≤ j⁻` ⇒ `activeStage a = i⁺`（`_P6SB`）。 -/
 theorem RetainedCoreHistory.activeStage_eq_succ_P6SB (K : RetainedCoreHistory.{u})
     (i j : Fin K.eventCount) (hl : i.succ ≤ j.castSucc) (a : Icc (0 : ℝ) K.toHistory.horizon)
     (ha : (a : ℝ) = K.time i.succ) : K.toHistory.activeStage a = i.succ := by
@@ -65,7 +45,6 @@ theorem RetainedCoreHistory.activeStage_eq_succ_P6SB (K : RetainedCoreHistory.{u
     exact K.time_strictMono e.castSucc_lt_succ
   rw [K.activeStage_eq_of_mem_slab_P6SB e a h1 h2, he]
 
-/-- `stage i⁺` 在 `time i⁺` 的标量 = event `i` output metric 的标量（指标 HEq 搬运，`_P6SB`）。 -/
 theorem scalar_output_of_stage_P6SB (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = i.succ) (z : (H.stage m).Carrier)
     (z' : (H.stage i.succ).Carrier) (hz : HEq z z') :
@@ -75,8 +54,6 @@ theorem scalar_output_of_stage_P6SB (H : ObservedHistory.{u}) (i : Fin H.eventCo
   obtain rfl := eq_of_heq hz
   rw [H.stageMetric_succ_time_C11G]
 
-/-- **cap 出生时刻 trace ceiling（`_P6SB`，PROVED ⇐ CXJD 结构输入族 + `hwin` + (SEP′) 型 `hsepT`）**：
-eventually，`yG` 自 `i⁺` 到 `j⁻` 的任意 trace 在 `time i⁺` 的标量 `≤ 2·Qb·R n`（年龄 `≤ θ₀/scale` 的 cap 配置）。 -/
 theorem ObservedHistory.capCeiling_of_firstExit_P6SB
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
@@ -109,7 +86,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_P6SB
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -206,7 +183,6 @@ theorem ObservedHistory.capCeiling_of_firstExit_P6SB
   have hL5 : 2 * (1 + 8 * (1 / (2 * max (Ctime' : ℝ) 1)) / κ) + 2 ≤ L n :=
     ((le_max_right _ _).trans (le_max_left _ _)).trans hLn
   have hL6 : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hLn
-  -- 深度：年龄 ≤ θ₀/scale 且 θ₀·R ≤ T·scale ⇒ σ − time i⁺ ≤ T/R
   have hsep := hsepT n i hi b hl hage
   have hdep : t n - (K n).time i.succ ≤ T / R n := by
     rw [le_div_iff₀ (hR n)]
@@ -271,4 +247,4 @@ theorem ObservedHistory.capCeiling_of_firstExit_P6SB
   rw [scalar_output_of_stage_P6SB (K n).toHistory i hact_a _ _ hpt] at hceil
   exact hceil
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

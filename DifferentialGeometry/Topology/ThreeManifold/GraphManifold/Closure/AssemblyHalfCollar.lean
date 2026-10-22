@@ -2,39 +2,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
 
-/-!
-# Chapter-14 assembly, bridge B2-side: half collars of a torus seam inside a piece
-
-`exists_halfCollar_of_torusSeam` is the B2-side statement in the corrected form F2 (design
-erratum E1; review item 5, D7), verbatim from `build-logs/scratch/ASM-FIX/AssemblyInterfacesV2.lean`.
-The frozen V1 form (`AssemblyInterfaces.lean:415`) was vacuous: for `q := z t`, `hz0` gives
-`P.map (z t) = S.collar (t, 0)`, a point of `S.collar.target`; `hloc` then makes `P.map` a local
-diffeomorphism at `z t`, so by `IsLocalDiffeomorphAt.isInteriorPoint_iff` and `S.target_interior`
-the point `z t` is interior, contradicting `hzb`.
-
-Route: the lift is `L := P.map⁻¹ ∘ S.collar ∘ (id × ∓)` on `halfCollarSource`; its inverse
-`q ↦ (S.collar⁻¹ (P.map q))` read in the half line is smooth with bijective differential, and
-`contMDiffOn_of_leftInverse_of_bijective_mfderiv` (`AssemblyInverseSmooth.lean`) gives smoothness of
-`L` at the boundary points. The strong form `exists_halfCollar_of_torusSeam_of_range` also records
-the target (the whole preimage of the seam target) and that the zero section consists of boundary
-points (inputs of B3's `boundary_exhausted`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section HalfCollar
 
-/-- The zero section of the half collar model consists of boundary points. -/
 theorem halfCollar_isBoundaryPoint_halfZero (t : Torus) :
     halfCollarModel.IsBoundaryPoint (t, halfZero) := by
   rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint]
@@ -47,11 +28,10 @@ theorem halfCollar_isBoundaryPoint_halfZero (t : Torus) :
   change (0 : ℝ) < 0 at hh
   exact lt_irrefl _ hh
 
-/-- A nonnegative smooth function, read as a point of the half line. -/
 theorem contMDiffOn_halfPoint_max {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
     {u : M → ℝ} {s : Set M} (hu : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ u s) (hpos : ∀ x ∈ s, 0 ≤ u x) :
-    ContMDiffOn I (𝓡∂ 1) ∞ (fun x => halfPoint (max (u x) 0) (le_max_right _ _)) s := by
+    ContMDiffOn I (𝓡∂ 1) ∞ (fun x => halfSpacePoint (max (u x) 0) (le_max_right _ _)) s := by
   have hcu : ContinuousOn u s := hu.continuousOn
   intro x hx
   rw [contMDiffWithinAt_iff_target]
@@ -71,10 +51,6 @@ theorem contMDiffOn_halfPoint_max {E H M : Type*} [NormedAddCommGroup E] [Normed
     · change (WithLp.toLp 2 (fun _ : Fin 1 => max (u x) 0) : EuclideanSpace ℝ (Fin 1)) = _
       simp only [Function.comp_apply, max_eq_left (hpos x hx)]
 
-/-- **B2-side, strong form.** For an injective piece whose image meets the target of a torus seam
-exactly in the closed side-`b` half collar, the inverse of the piece map gives an actual half
-collar in the piece, with `P.map (L (t, s)) = seam (t, ∓s)` on all of `0 ≤ s < 1`; its target is
-the whole preimage of the seam target and its zero section consists of boundary points. -/
 theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : TorusSeam W)
     (P : PieceEmbedding W) (b : Bool)
     (hrange : range P.map ∩ S.collar.target =
@@ -83,7 +59,7 @@ theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : To
       L.source = halfCollarSource ∧ L.target = P.map ⁻¹' S.collar.target ∧
       (∀ t, (𝓡∂ 3).IsBoundaryPoint (L (t, halfZero))) ∧
       ∀ t s (hs : 0 ≤ s), s < 1 →
-        P.map (L (t, halfPoint s hs)) = S.collar (t, if b then -s else s) := by
+        P.map (L (t, halfSpacePoint s hs)) = S.collar (t, if b then -s else s) := by
   classical
   let C := S.collar
   have hCs : C.source = signedCollarSource := S.source_eq
@@ -127,7 +103,7 @@ theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : To
     rw [hΨp]
     exact ⟨hp, (hside _).mp hps, hpq⟩
   let Ψ' : P.Piece → Torus × EuclideanHalfSpace 1 :=
-    fun q => ((Ψ q).1, halfPoint (max (σ (Ψ q).2) 0) (le_max_right _ _))
+    fun q => ((Ψ q).1, halfSpacePoint (max (σ (Ψ q).2) 0) (le_max_right _ _))
   have hΨsm : ContMDiffOn (𝓡∂ 3) signedCollarModel ∞ Ψ A :=
     C.contMDiffOn_invFun.comp P.smooth.contMDiffOn (fun q hq => hq)
   have hΨ'sm : ContMDiffOn (𝓡∂ 3) halfCollarModel ∞ Ψ' A :=
@@ -216,7 +192,7 @@ theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : To
           continuous_subtype_val)).comp continuous_snd)).continuousOn hκsrc
     exact hκc.congr fun p hp => hL0 p hp
   have hL0sm : ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ L0 halfCollarSource :=
-    contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen GC.Seifert.isOpen_halfCollarSource' hΨ'sm hΨ'src
+    contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen DifferentialGeometry.Topology.ThreeManifold.Seifert.isOpen_halfCollarSource' hΨ'sm hΨ'src
       hLA hΨL hLΨ hL0c hbijΨ'
   let L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) P.Piece ∞ :=
     { toFun := L0
@@ -227,7 +203,7 @@ theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : To
       map_target' := hΨ'src
       left_inv' := hΨL
       right_inv' := hLΨ
-      open_source := GC.Seifert.isOpen_halfCollarSource'
+      open_source := DifferentialGeometry.Topology.ThreeManifold.Seifert.isOpen_halfCollarSource'
       open_target := hAopen
       contMDiffOn_toFun := hL0sm
       contMDiffOn_invFun := hΨ'sm }
@@ -237,18 +213,10 @@ theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : To
       norm_num
     exact ((L.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hmem).isBoundaryPoint_iff (by simp)).mp
       (halfCollar_isBoundaryPoint_halfZero t)
-  · change P.map (L0 (t, halfPoint s hs)) = _
+  · change P.map (L0 (t, halfSpacePoint s hs)) = _
     rw [hL0 _ hs1]
     rfl
 
-/-- **B2-side. V2 (review item 5, D7; design erratum E1/F2, lane ASM-B2).** The V1 statement
-(any `PieceFold`, `hloc` at points over the collar) was vacuous: with `q := z t`, `hz0` and `hloc`
-make `z t` a local-diffeomorphism point over an interior seam point, hence an interior point
-(`IsLocalDiffeomorphAt.isInteriorPoint_iff`), contradicting `hzb`. V2 takes a `PieceEmbedding`
-whose image meets the seam collar exactly in the closed side-`b` half collar; the lift is
-`P.map⁻¹ ∘ collar` (a special case of the reviewer's "proper local diffeomorphism of degree one
-onto the closed half collar"). Self-seams take their two half collars from L3's explicit interval
-product. Statement text adopted verbatim from `AssemblyInterfacesV2.lean`. -/
 theorem exists_halfCollar_of_torusSeam {W : CompactCarrier.{u}} (S : TorusSeam W)
     (P : PieceEmbedding W) (b : Bool)
     (hrange : range P.map ∩ S.collar.target =
@@ -256,10 +224,10 @@ theorem exists_halfCollar_of_torusSeam {W : CompactCarrier.{u}} (S : TorusSeam W
     ∃ L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) P.Piece ∞,
       L.source = halfCollarSource ∧
       ∀ t s (hs : 0 ≤ s), s < 1 →
-        P.map (L (t, halfPoint s hs)) = S.collar (t, if b then -s else s) := by
+        P.map (L (t, halfSpacePoint s hs)) = S.collar (t, if b then -s else s) := by
   obtain ⟨L, hsrc, -, -, heq⟩ := exists_halfCollar_of_torusSeam_of_range S P b hrange
   exact ⟨L, hsrc, heq⟩
 
 end HalfCollar
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

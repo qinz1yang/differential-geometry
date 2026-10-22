@@ -129,5 +129,4 @@ theorem connectedComponent_eq_preimage_of_frontier_union_subset
     rwa [Subtype.image_preimage_coe, inter_eq_right.mpr hKC]
   exact Subset.antisymm (hcl.connectedComponent_subset hx) (hpre.subset_connectedComponent hx)
 
-
 end DifferentialGeometry.Topology

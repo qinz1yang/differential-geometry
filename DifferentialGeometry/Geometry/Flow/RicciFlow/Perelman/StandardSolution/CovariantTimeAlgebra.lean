@@ -5,7 +5,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -94,4 +94,4 @@ theorem covariantTimeDerivWithin_domDomCongr {s s' : ℕ} {x : M}
       simp only [Tensor0SSpace.add_apply, Tensor0SSpace.domDomCongr_apply]
     _ = _ := congrArg (fun U : Tensor0SSpace s I x =>
       (U + ricciTimeCorrection (g t) (T t)).domDomCongr e) he.symm
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

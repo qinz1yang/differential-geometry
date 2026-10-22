@@ -2,23 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NewSide_S115
 
 set_option autoImplicit false
 
-/-! # CH12-S123 G1b: the new half of `hSW` for `r ≤ t` in the CLOSED window `j` (`t = 2^{j+1}T` allowed)
-
-`smoothedPhysicalMap_closed_S123`: `x s = f j s (E j (θ (s / (2^j T)), base))` for every `s` in the closed window
-`j` (at `s = 2^{j+1}T` the dyadic index is `j+1`, and the formula is read through the seam `hend` at
-`base ∈ B(2 ρ_j)`: `θ (2) = 1`, `θ (1) = 0`, `E_{j+1}(0, ·) = id`).
-`newside_closed_S123` = `newside_same_window_S115` with the two dyadic-index hypotheses `hrj htj` replaced by the
-two formulas `hxr hxt` (so `r`, `t` may be anywhere in the closed window). -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem smoothedPhysicalMap_closed_S123 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
     (θ : ℝ → ℝ) (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0) (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) → H.Carrier →
       (postStage F.observation t).Carrier)
@@ -57,7 +50,7 @@ theorem smoothedPhysicalMap_closed_S123 {P : OrientedThreeStage.{u}} {g : P.Metr
     exact (hend ht hmem2 _ hbase).symm
 
 theorem newside_closed_S123 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
     (θ : ℝ → ℝ) (hθ : ∀ s, θ s ∈ Icc (0 : ℝ) 1)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) → H.Carrier →
       (postStage F.observation t).Carrier)
@@ -134,4 +127,4 @@ theorem newside_closed_S123 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ⟨n, first, last, ordered, a, b, has, hsb, hb, stages, φ (E j (μt, H.basepoint)),
       fun r' hr' hrW => hφ r' hr' hrW _ hp⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

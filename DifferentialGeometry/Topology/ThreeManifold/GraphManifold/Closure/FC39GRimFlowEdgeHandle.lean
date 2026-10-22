@@ -2,38 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimFlowHandleApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimAxialCoordinateApplications
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §4, binding G5c part 2): the new flow edge handle
-
-Lane FC39-G-RIMBOX (successor FC39-G-RIMBOXc), dispositions D62-1, D62-3 (a), (c), (f), D62-6. For an
-interval component `i` of the edge export, on the boundaryless edge-slab interior `Y`
-(`edgeSlab_GRIM`, interior charts `𝓘(ℝ, ℝ³)`), the flow handle `Hm (w, t) = Fl_t (D w)`
-(`exists_flowHandle_polar_GRIM`) of the polar new end disk `D` (`edgeSlab_polarEndDisk_GRIM`, `κ = 1`)
-is a NEW `EdgeHandle` (`map = val ∘ Hm`) which satisfies the four link clauses of
-`EdgeComponentsLink` for the component (`handle_whole`, `handle_proj`, `handle_disk`, `handle_rim`, all
-as set equalities; the rim reverse inclusion by the inverse flow and the group law, D62-3 (f)). The
-flow, its two-sided axial window `(-ε/2, 1 + ε/2)` from the `g = 0` slice (D62-3 (a)) and the
-two-sided collar `C` (shrunk so that `C (annulus) ⊆ U`, tube lemma) are exported JOINTLY with the
-handle for the rim charts (D62-3 (c): both ends use the same flow).
-
-* `exists_edgeHandle_of_immersion_GRIM` — an injective immersion of `D² × [0, 1]` through an immersed
-  boundaryless 3-manifold is an `EdgeHandle`; `pieceInterior_val_immersion_GRIM` — the inclusion of a
-  piece interior (interior charts) is such an immersion;
-* `EdgeComponentModels.exists_flowEdgeHandle_GRIM` — the binding.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsFEH_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -43,8 +23,6 @@ local instance diskSmoothFEH_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 
 variable {W : CompactCarrier.{u}}
 
-/-- **An injective immersion of `D² × [0, 1]` through an immersed boundaryless 3-manifold is an
-edge handle** (`map = ι ∘ Hm`; the differential is injective, hence bijective by dimension). -/
 theorem exists_edgeHandle_of_immersion_GRIM {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y] (ι : Y → W.Carrier) (hι : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model ∞ ι)
     (hιinj : Injective ι)
@@ -73,8 +51,6 @@ theorem exists_edgeHandle_of_immersion_GRIM {Y : Type*} [TopologicalSpace Y]
     simp
   exact ⟨hinjd, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinjd⟩
 
-/-- The inclusion of a piece interior, with its interior (`𝓘(ℝ, ℝ³)`) charts, is a smooth injective
-immersion into the carrier. -/
 theorem pieceInterior_val_immersion_GRIM (O : TopologicalSpace.Opens W.Carrier) :
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior O)
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model ∞ (Subtype.val : W.pieceInterior O → W.Carrier) ∧
@@ -98,11 +74,6 @@ theorem pieceInterior_val_immersion_GRIM (O : TopologicalSpace.Opens W.Carrier) 
   rw [hfac, mfderiv_comp y hvald hΨd, DifferentialGeometry.mfderiv_subtype_val]
   exact hΨinj
 
-/-- **The new flow edge handle of an interval component** (sheet §4, binding G5c part 2): an
-`EdgeHandle` `H = val ∘ Hm` with the four link clauses of the component as set equalities, exported
-jointly with the slab flow (two-sided axial window from the `g = 0` slice, `B` kept on `{|B| < r'}`,
-group law) and the two-sided rim collar `C` (inside the flow domain), with `Hm (w, t) = Fl_t (C w)`
-near the rim. -/
 theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
     (M : EdgeComponentModels P) (i : Fin M.intervalCount) :
     ∃ (V : Set P.Base) (hV : IsOpen V) (φ : P.Base → ℝ) (ε : ℝ), 0 < ε ∧
@@ -177,13 +148,11 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
   obtain ⟨H, hH⟩ := exists_edgeHandle_of_immersion_GRIM
     (Subtype.val : W.pieceInterior (edgeSlab_GRIM P V hV) → W.Carrier) hvalsm Subtype.val_injective
     hvalimm (by rintro _ ⟨y, rfl⟩; exact y.2.2) Hm hHm hinj himm
-  -- the axial coordinate recovers the base point
   have hpV : ∀ y : (W.pieceInterior (edgeSlab_GRIM P V hV)), P.proj (edgeSlabIncl_GRIM P V hV y) ∈ V := fun y => y.2.1.snd
   have hβV : ∀ t, M.intervalBase i t ∈ V := fun t => hrange (mem_range_self t)
   have hbase : ∀ (y : (W.pieceInterior (edgeSlab_GRIM P V hV))) (t : Icc (0 : ℝ) 1), φ (P.proj (edgeSlabIncl_GRIM P V hV y)) = t →
       P.proj (edgeSlabIncl_GRIM P V hV y) = M.intervalBase i t := fun y t hy =>
     hφinj (hpV y) (hβV t) (by rw [hφβ]; exact hy)
-  -- points of the source over the component lie in the slab
   have hslab : ∀ (x : P.source) (t : Icc (0 : ℝ) 1), P.proj x = M.intervalBase i t →
       ∃ y : (W.pieceInterior (edgeSlab_GRIM P V hV)), (y : W.Carrier) = x ∧ edgeSlabIncl_GRIM P V hV y = x ∧ φ (P.proj (edgeSlabIncl_GRIM P V hV y)) = t := by
     intro x t hx
@@ -192,13 +161,11 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
     change φ (P.proj x) = t
     rw [hx, hφβ]
   have hHmap : ∀ p, H.map p = (Hm p : W.Carrier) := hH
-  -- the projection clause
   have hproj : ∀ w t, ∃ hx : H.map (w, t) ∈ P.source,
       P.proj ⟨H.map (w, t), hx⟩ = M.intervalBase i t := by
     intro w t
     rw [hHmap]
     exact ⟨(Hm (w, t)).2.1.fst, hbase (Hm (w, t)) t (hPB (w, t)).1⟩
-  -- the disk clause
   have hdisk : ∀ t, range (fun w => H.map (w, t)) = P.disk (M.intervalBase i t) := by
     intro t
     ext x
@@ -228,7 +195,7 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       change H.map (w, t') = x
       rw [hHmap, hwt, hyx]
   refine ⟨H, Hm, hHmap, ?_, hproj, hdisk, ?_, ?_⟩
-  · -- the whole component
+  ·
     ext x
     constructor
     · rintro ⟨⟨w, t⟩, rfl⟩
@@ -250,7 +217,7 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       rw [← hdisk t] at hx
       obtain ⟨w, hw⟩ := hx
       exact ⟨(w, t), hw⟩
-  · -- the rim clause
+  ·
     intro t
     ext x
     constructor
@@ -281,7 +248,6 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       rw [← hdisk t] at hx
       obtain ⟨w, hw⟩ := hx
       refine ⟨w, ?_, hw⟩
-      -- the inverse flow: (P.level - P.height (edgeSlabIncl_GRIM P V hV (D w))) = (P.level - P.height (edgeSlabIncl_GRIM P V hV (Hm (w, t)))) = 0
       obtain ⟨hDw, hHw⟩ := hHmFl (w, t)
       have hBy : (P.level - P.height (edgeSlabIncl_GRIM P V hV (Hm (w, t)))) = 0 := by
         have hc : edgeSlabIncl_GRIM P V hV (Hm (w, t)) = x := Subtype.ext ((hHmap _).symm.trans hw)
@@ -304,8 +270,7 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       have hlev : P.height (edgeSlabIncl_GRIM P V hV (D w)) = P.level := by
         linarith
       exact mem_diskRim_iff.mpr (hrim w hlev)
-  · -- the flow and the collar, jointly with the handle
-    -- shrink the collar so that it lies in the flow domain (tube lemma)
+  ·
     have hann_open : ∀ η : ℝ, IsOpen {z : EuclideanSpace ℝ (Fin 2) | |‖z‖ - 1| < η} := fun η =>
       isOpen_lt ((continuous_norm.sub continuous_const).abs) continuous_const
     have hOopen : IsOpen ({z : EuclideanSpace ℝ (Fin 2) | |‖z‖ - 1| < δ} ∩
@@ -375,4 +340,4 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       congr 2
       exact Subtype.ext hCw.symm
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

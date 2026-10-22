@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryS
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverConsumerOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsConsumerOBD
 
-/-!
-# Consumer of the smooth stage geometry (lane S-BD2, suffix `_OBD`), group G7e
-
-**`BoundaryGaf02ChainE.exists_stageGeometry_smooth_facts_OBD`**: the stage geometry of G7b with
-smooth edge inclusion (`exists_stageGeometry74b_smooth_OBD`) together with every cut fact proved
-so far over it: the `proper` and `cbase_compact` fields of the circle and edge facts, the cover
-facts and the circle saturation.
-    (Every fact is stated for any `P`, so they apply to the smooth one.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,7 +36,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-
 
 namespace BoundaryGaf02ChainE
 

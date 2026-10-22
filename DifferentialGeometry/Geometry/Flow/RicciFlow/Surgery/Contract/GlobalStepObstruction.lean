@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -28,9 +28,9 @@ theorem not_globalStepConclusion_of_empty_final
   have hcount_empty := hprefix.eventCount_eq_of_empty
   omega
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -47,10 +47,9 @@ theorem not_globalStepConclusion_of_false_discard
       hscalar⟩ := hstep H i htime hrecord
   exact hdiscard
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -68,4 +67,4 @@ theorem nonempty_final_stage_of_globalStepConclusion
   exact @not_globalStepConclusion_of_empty_final p τ ε d k a₀ DiscardedCutOpen inputs H i
     htime hempty hrecord h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

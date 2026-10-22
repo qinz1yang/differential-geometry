@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCompactness
 
-/-!
-# A uniform splitting parameter with the original radial coordinate
-
-Compactness of growing local geometries turns calibrated opposite prefixes into a uniform
-parameter. The prescribed first coordinate is the original centered distance at every point.
--/
-
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
@@ -88,4 +81,4 @@ theorem exists_original_radial_strainer_parameter {n : ℕ} (hn : 1 ≤ n)
   obtain ⟨i, hi⟩ := (happrox β hβ hβone).exists
   exact hfail (χ i) ⟨Z, mZ, z, hi⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

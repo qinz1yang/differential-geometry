@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -188,4 +188,4 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le
       hgradC hricC (hact n)
   exact isBounded_range_of_metric_inner_le (I := I) (S.base.metric T) x Z eps Q heps hmetric
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

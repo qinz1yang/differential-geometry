@@ -1,27 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialState
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadius
-
-/-!
-# S-CH11-FIX7 port of astra `PreparedSpatialBase`（`PortC11P`）
-
-来源：donor `PreparedSpatialBase.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 1 个 error；本 port 只做 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `finalMetric_heq` 的 `intro t; rw [add_zero]; exact HEq.rfl`：本树里 `rw [add_zero]` 之后的
-  自动 `rfl` 已经关掉 `HEq a a` 目标，多余的 `exact HEq.rfl` 报 "No goals"，删去。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPortC11P
 
 set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Initialize the recurrence with the supplied prepared class, the original
-zero-time marking, and a radius chosen before any fine event request. -/
 theorem exists_prepared_spatial_base_with_small_test_margin
     (cMax : ℝ) (hcMax : 0 < cMax)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -154,7 +142,6 @@ theorem exists_prepared_spatial_base_with_small_test_margin
   exact ⟨S, rfl, HEq.rfl, rfl, HEq.rfl, rfl, HEq.rfl, rfl, hprepared,
     rfl, rfl, hrone, hfitS, rfl, fun _ => rfl⟩
 
-/-- Compatibility projection of the same refined marked zero-state constructor. -/
 theorem exists_prepared_spatial_base
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -176,4 +163,4 @@ theorem exists_prepared_spatial_base
   exact ⟨S, hHistory, hInitial, hStage, hMetric, hNative, hNativeInitial,
     hParameters, hPrepared, hShift, hOffset, hRadius, hDelta, hNeck⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

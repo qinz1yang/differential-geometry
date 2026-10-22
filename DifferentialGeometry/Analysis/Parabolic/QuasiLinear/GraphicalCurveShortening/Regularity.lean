@@ -172,8 +172,6 @@ private theorem graph_high_field_h2_lift
   rw [hc, ← hwsub]
   exact congrArg TensorHs.coeff ht
 
-
-
 private theorem exists_graphical_coefficient_with_h2_field_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -534,7 +532,6 @@ private theorem graph_fixed_point_with_h2_diffusion
   exact exists_circle_solution_with_h2_diffusion g f₀ hR hδ A Ca hA hA0
     (fun _ v hv => hsmall v hv) hlift
 
-
 private theorem graph_ae_equation_of_sobolev_evolution
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -863,6 +860,5 @@ theorem exists_graphical_curve_shortening_with_continuous_h3_representative_of_m
   · intro t ht
     exact contDiff_two_of_circle_h3_representative g f₀ (W t) (u.toFun t) (hWlow' t ht)
   · exact hpde
-
 
 end DifferentialGeometry.Analysis.Parabolic

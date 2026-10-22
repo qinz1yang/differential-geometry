@@ -6,17 +6,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **(G1c, Case 1)** A point of the time-`t` stage that is not in the `accuracy(t)⁻¹`-ball
-image of any core is `w`-collapsed at its curvature scale as soon as `accuracy t ≤ w`
-(contrapositive of `thick_covered`). -/
 theorem volumeCollapsed_of_not_covered_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) {w : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) {w : ℝ}
     (hw : 0 < w) :
     ∃ T : ℝ, ∀ t (ht : B.start ≤ t), T ≤ t →
       ∀ x : (postStage F.observation t).Carrier,
@@ -39,4 +36,4 @@ theorem volumeCollapsed_of_not_covered_S35 {P : OrientedThreeStage.{u}} {g : P.M
   obtain ⟨i, hi⟩ := B.thick_covered t ht x r hr hcr hle
   exact hx (Set.mem_iUnion.mpr ⟨i, hi⟩)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -6,10 +6,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u uE uH
@@ -69,15 +69,15 @@ theorem ancientKappa_scalar_strictLowerBound_of_compact
   exact ⟨F.S.scalar 0 x0, ancientKappa_scalar_pos F hF le_rfl x0,
     fun x => hmin (Set.mem_univ x)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (ancientKappa_scalar_pos ancientKappa_scalarLowerBarrier_lt
     ancientKappa_scalarBase_lowerBarrier_lt)
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
@@ -126,4 +126,4 @@ theorem scalarLowerBarrier_strict_of_maximalPointSlabLimitSelection
   · exact fun t' ht' => ancientKappa_scalarLowerBarrier_lt L hanc hc ht'
   · exact ancientKappa_scalarBase_lowerBarrier_lt L hanc hc L.basepoint
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

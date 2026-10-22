@@ -1,23 +1,17 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterRadial
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterRadial
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
-
-/-!
-The actual plane compression restricts through the regular smooth boundary atlas to the standard
-radius-three filling disc. Its full collar identity uses the corrected radius 3 minus 3s/2.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private local instance : ChartedSpace (EuclideanHalfSpace 2)
     (discPlanarBase.{u} 1).surface.Carrier :=
@@ -57,8 +51,8 @@ theorem exists_discCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
       (discPlanarBase.{u} 1).surface.Carrier,
       (∀ z, ‖(discPlanarBase.{u} 1).embedding z‖ ≤ 1 → R z = z) ∧
       ∀ (θ : Circle) (s : ℝ) (hs : 0 ≤ s), s < 1 →
-        R ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint s hs)) =
-          (discPlanarBase.{u} 1).collar 0 (θ, halfPoint (k * s) (mul_nonneg hk.le hs)) := by
+        R ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint s hs)) =
+          (discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint (k * s) (mul_nonneg hk.le hs)) := by
   obtain ⟨D, hfix, hray, hdisc⟩ := exists_ambientCollarCompression hk hk1
   refine ⟨compressionDisc D hdisc, ?_, ?_⟩
   · intro z hz
@@ -70,8 +64,8 @@ theorem exists_discCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
       exact (mul_lt_mul_of_pos_left hs1 hk).trans_le (by simpa using hk1)
     apply Subtype.ext
     apply ULift.ext
-    change D ((discCollar.{u} 1 (θ, halfPoint s hs)).val.down) =
-      (discCollar.{u} 1 (θ, halfPoint (k * s) (mul_nonneg hk.le hs))).val.down
+    change D ((discCollar.{u} 1 (θ, halfSpacePoint s hs)).val.down) =
+      (discCollar.{u} 1 (θ, halfSpacePoint (k * s) (mul_nonneg hk.le hs))).val.down
     rw [discCollar_apply_val 1 hs1, discCollar_apply_val 1 hks,
       ElementaryPresentation.seamRadius_one, ElementaryPresentation.seamRadius_one]
     change D ((3 + 3 * -s / 2 : ℝ) • (θ : ℂ)) =
@@ -81,4 +75,4 @@ theorem exists_discCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
     congr 1
     ring
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

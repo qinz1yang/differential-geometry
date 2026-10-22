@@ -1,39 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonDescent
 
-/-!
-# Torus curves: the second circle relative to the first
-
-Chapter 6, packet K08, lane MC4 of the `TorusMappingClassLinear` programme, stage (iii)
-(review 12, §4.6). Let `φ` have matrix `1` and be the identity on an open neighbourhood of `α`.
-Its lift `Φ` normalised at the origin is the identity on a band `|y| < ε`, so the arc
-`c y = Φ (0, y)`, `y ∈ [0, 1]`, of the lifted second circle is the vertical segment near both
-ends and stays in the strip `0 < y < 1` in between.
-
-If `φ (β)` misses a vertical circle `β_θ`, `0 < θ < 1`, the arc stays in the open box
-`(θ - 1, θ) × (0, 1)`. A shifted square chart (`sqShift`) sends the vertical middle line of the
-unit square onto `{0} × (0, 1)`, so the arc read in that chart is the standard segment near its
-ends, and the square-arc isotopy of MC3 (transported by `exists_square_transport`) moves `β` onto
-`φ (β)` with support in a compact subset of the box. Composing `φ` with the inverse gives a map
-that is still the identity near `α` and maps `β` into `β`; the relative normal form of MC1
-finishes (`exists_isotopic_eqOn_nhds_axes_of_forall_ne`).
-
-In general, a regular `θ` is chosen; while `φ (β)` has a same-side arc against `β_θ` (in the
-lift, two consecutive crossings of the arc at the same vertical line) a relative empty-bigon push
-removes two crossings (hypothesis `hrel` of `exists_isotopic_eqOn_nhds_axes_of_push`, the
-relative proper-arc push of lane MC2). Without same-side arcs all crossings of the arc have the
-same sign and its two ends lie on the same side, so there are no crossings at all
-(`forall_ne_int_of_eq_endpoint`): twist zero alone does not give disjointness.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -573,4 +548,4 @@ theorem exists_isotopic_eqOn_nhds_axes_of_push
         exact forall_betaHeight_ne_of_not_hasSameSideArc φ h hU hαU hφU hs1' hreg hss
   exact key _ φ h ⟨U, hU, hαU, hφU⟩ hreg rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

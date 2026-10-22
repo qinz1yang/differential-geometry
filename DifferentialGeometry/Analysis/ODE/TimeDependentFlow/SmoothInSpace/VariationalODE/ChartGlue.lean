@@ -1,7 +1,6 @@
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle IsManifold

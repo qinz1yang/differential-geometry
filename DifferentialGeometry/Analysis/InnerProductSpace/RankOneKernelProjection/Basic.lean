@@ -2,7 +2,6 @@ import Mathlib.LinearAlgebra.Trace
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.Symmetric
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -11,7 +10,6 @@ namespace LinearMap
 open scoped RealInnerProductSpace
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
-
 
 theorem comp_self_eq_trace_smul_of_rank_one (A : V →ₗ[ℝ] V)
     (hr : Module.finrank ℝ (LinearMap.range A) = 1) :
@@ -29,7 +27,6 @@ theorem comp_self_eq_trace_smul_of_rank_one (A : V →ₗ[ℝ] V)
   ext v
   have hv := congrArg (fun F : R →ₗ[ℝ] R => (F (A.rangeRestrict v) : V)) hc
   exact hv
-
 
 def rankOneKernelProjection (A : V →ₗ[ℝ] V) : V →ₗ[ℝ] V :=
   LinearMap.id - (LinearMap.trace ℝ V A)⁻¹ • A
@@ -49,7 +46,6 @@ private theorem projection_eq_self (A : V →ₗ[ℝ] V) {v : V}
     (hv : v ∈ LinearMap.ker A) : rankOneKernelProjection A v = v := by
   change v - (LinearMap.trace ℝ V A)⁻¹ • A v = v
   rw [LinearMap.mem_ker.mp hv, smul_zero, sub_zero]
-
 
 theorem rankOneKernelProjection_idempotent_range (A : V →ₗ[ℝ] V)
     (hr : Module.finrank ℝ (LinearMap.range A) = 1)
@@ -71,7 +67,6 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-
 theorem trace_ne_zero_of_symmetric_rank_one (A : E →ₗ[ℝ] E)
     (hA : A.IsSymmetric) (hr : Module.finrank ℝ (LinearMap.range A) = 1) :
     LinearMap.trace ℝ E A ≠ 0 := by
@@ -89,7 +84,6 @@ theorem trace_ne_zero_of_symmetric_rank_one (A : E →ₗ[ℝ] E)
   have hbottom : LinearMap.range (0 : E →ₗ[ℝ] E) = ⊥ := LinearMap.range_zero
   rw [hbottom, finrank_bot] at hr
   exact Nat.zero_ne_one hr
-
 
 theorem rankOneKernelProjection_eq_starProjection (A : E →ₗ[ℝ] E)
     (hA : A.IsSymmetric) (hr : Module.finrank ℝ (LinearMap.range A) = 1) :

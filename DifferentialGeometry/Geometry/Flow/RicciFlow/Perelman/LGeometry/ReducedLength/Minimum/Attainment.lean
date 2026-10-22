@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
@@ -470,4 +470,4 @@ theorem exists_redMin_rm [ConnectedSpace M]
     hyL.trans (hL.trans (hfree_le z))
   exact (div_le_div_iff_of_pos_right (by positivity)).2 hcost
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

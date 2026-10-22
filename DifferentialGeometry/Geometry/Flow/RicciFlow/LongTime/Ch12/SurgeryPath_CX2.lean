@@ -6,16 +6,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Lift an entire outgoing path through one surgery, preserving its anchor,
-smoothness, crossings, and length in the incoming terminal metric. -/
 theorem lift_outgoing_path_CX2
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
@@ -61,4 +59,4 @@ theorem lift_outgoing_path_CX2
     (1 : ℝ) (1 : ℝ)
   exact congrArg (fun z : ℝ => ENNReal.ofReal (Real.sqrt z)) hm.symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

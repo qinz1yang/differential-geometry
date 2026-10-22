@@ -182,7 +182,6 @@ theorem exists_cut_regions_of_homeomorph_segment
       · exact Or.inr hzP
       · exact Or.inl (hcovereq ▸ ⟨hz, hzP⟩)
 
-
 theorem exists_cut_regions_of_band
     {C : Set Schoenflies.Plane} (hC : Schoenflies.IsJordanCurve C)
     (B : (ℝ × ℝ) ≃ₜ Schoenflies.Plane)
@@ -363,7 +362,6 @@ theorem exists_cut_regions_of_band
       · exact Or.inl ⟨hc.1, hc.2.2, hc.2.1⟩
       · exact Or.inr (Or.inr ⟨hc.1, hc.2.2.1, hc.2.1, hc.2.2.2⟩)
       · exact Or.inr (Or.inl ⟨hc.1, hc.2.2.1, hc.2.1, hc.2.2.2⟩)
-
 
 theorem exists_cut_regions_of_attached_band
     {C : Set Schoenflies.Plane} (hC : Schoenflies.IsJordanCurve C)

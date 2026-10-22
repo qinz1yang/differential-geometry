@@ -5,7 +5,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Filter Function Set Topology TopologicalSpace
 open scoped ContDiff Manifold
 

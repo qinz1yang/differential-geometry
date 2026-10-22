@@ -10,9 +10,9 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactne
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -120,7 +120,6 @@ private theorem rescaled_sequence_noncollapsed
     with i hi
   exact hi _ (hQ i) (x i)
 
-
 private theorem rescaled_sequence_local_injectivity
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     {kappa' : ℝ} (hnc : X.TerminalSliceNoncollapsed kappa')
@@ -217,7 +216,6 @@ private theorem rescaled_sequence_pinching
     rw [harg, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ (hQ i).ne', one_mul]
   rw [heq]
   exact X.pinching (f i) 0 hzero y
-
 
 theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDistance
     {kappa : ℝ} (hkappa : 0 < kappa) :
@@ -419,4 +417,4 @@ theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_
     (fun i => (X.term (f (P.subseq i))).basepoint)
   exact hescape.comp P.strictMono.tendsto_atTop
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

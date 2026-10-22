@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffSq metricDiffSq_def tensorInnerPointwise
@@ -145,7 +145,6 @@ end Density
 
 section Dissipation
 
-
 def forwardUniqueDissipation (g₁ : Real → SmoothRiemannianMetric I M)
     (Sfield : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
@@ -208,7 +207,6 @@ theorem ricciDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
 end RicciDiff
 
 section RateSplit
-
 
 def rateRest (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (Adot : Real → (x : M) → Tensor0SSpace 3 I x) (t : Real) (x : M) : Real :=
@@ -312,7 +310,6 @@ theorem intInner_div_eq_neg (g : SmoothRiemannianMetric I M)
 end IBPCurrency
 
 section SPart
-
 
 theorem sPart_le
     (g₁ g₂ : Real → SmoothRiemannianMetric I M)
@@ -477,7 +474,6 @@ end SPart
 
 section RestPart
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem rateRest_le (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (Adot : Real → (x : M) → Tensor0SSpace 3 I x)
@@ -616,7 +612,6 @@ end RestPart
 
 section Capstone
 
-
 theorem forwardUniqueRate_le
     (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (Adot : Real → (x : M) → Tensor0SSpace 3 I x)
@@ -704,6 +699,6 @@ theorem forwardUniqueRate_le
 
 end Capstone
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

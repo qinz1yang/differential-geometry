@@ -9,7 +9,7 @@ open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.Tensor0SBundle (normSq0S)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -83,4 +83,4 @@ theorem exists_uniform_iteratedDs_curvature_bound_of_lower_derivative_bounds
   rwa [c.map_iteratedDs_curvature_normSq Q B.family.metric lambda hlambda hc.smooth hc.immersed
     x u (hinterval ⟨hsu.le, le_rfl⟩) (m + 1)] at hhx
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

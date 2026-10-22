@@ -17,8 +17,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 
-
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -26,7 +25,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -47,7 +46,7 @@ abbrev RicciAtFamily : Type _ :=
 namespace RicciAtFamily
 
 def toTensorField (Ric : RicciAtFamily (I := I) (M := M)) :
-    DifferentialGeometry.PDE.RicciFlow.RicciTensorField (I := I) (M := M) Real :=
+    DifferentialGeometry.RicciFlow.RicciTensorField (I := I) (M := M) Real :=
   fun t x X Y => Ric t x (DifferentialGeometry.Geometry.Curvature.vec2 X Y)
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
@@ -63,7 +62,7 @@ end RicciAtFamily
 namespace RicciSectionFamily
 
 def toTensorField (Ric : RicciSectionFamily (I := I) (M := M)) :
-    DifferentialGeometry.PDE.RicciFlow.RicciTensorField (I := I) (M := M) Real :=
+    DifferentialGeometry.RicciFlow.RicciTensorField (I := I) (M := M) Real :=
   fun t x X Y => Ric t x (DifferentialGeometry.Geometry.Curvature.vec2 X Y)
 
 omit [IsManifold I 1 M] in
@@ -95,31 +94,26 @@ omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [CompleteSpace E] [SigmaCompac
     (G.timeShift τ).metric s = G.metric (s + τ) := by
   rfl
 
-
 noncomputable def connection
     (G : SolutionFamily (I := I) (M := M)) :
     Real -> CovariantDerivative I E (TangentSpace I : M -> Type _) :=
   fun t => DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
              (G.metric t)
 
-
 noncomputable def rm13At
     (G : SolutionFamily (I := I) (M := M)) :
     Real -> (x : M) -> DifferentialGeometry.Geometry.Curvature.Tensor13At (I := I) (M := M) x :=
   fun t x => metricRm13At (I := I) (M := M) (G.metric t) x
-
 
 noncomputable def rm04At
     (G : SolutionFamily (I := I) (M := M)) :
     Real -> (x : M) -> DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x :=
   fun t x => metricRm04At (I := I) (M := M) (G.metric t) x
 
-
 noncomputable def ricciAt
     (G : SolutionFamily (I := I) (M := M)) :
     RicciAtFamily (I := I) (M := M) :=
   fun t x => metricRicciAt (I := I) (M := M) (G.metric t) x
-
 
 noncomputable def scalar
     (G : SolutionFamily (I := I) (M := M)) :
@@ -130,7 +124,6 @@ noncomputable def rm13
     (G : SolutionFamily (I := I) (M := M)) :
     Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M) :=
   fun t => metricRm13 (I := I) (M := M) (G.metric t)
-
 
 noncomputable def rm04
     (G : SolutionFamily (I := I) (M := M)) :
@@ -158,7 +151,6 @@ omit [SigmaCompactSpace M] [T2Space M] in
         (G.ricciAt t x) := by
   simp [scalar, metricScalarAt, DifferentialGeometry.Geometry.Curvature.metricScalarAt, ricciAt,
     metricRicciAt]
-
 
 def MetricCompatibleOn
     (G : SolutionFamily (I := I) (M := M))
@@ -214,12 +206,10 @@ def ricci {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     RicciSectionFamily (I := I) (M := M) :=
   S.base.ricci
 
-
 def ricciAt {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     RicciAtFamily (I := I) (M := M) :=
   S.base.ricciAt
-
 
 def scalar {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
@@ -307,10 +297,9 @@ theorem timeShift_self_initial_metric
     (S.timeShift D.initial).family.metric 0 = S.family.metric D.initial := by
   simp
 
-
 def toMetricEvolutionData {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
-    DifferentialGeometry.PDE.RicciFlow.MetricEvolutionDataOn (I := I) (M := M) D where
+    DifferentialGeometry.RicciFlow.MetricEvolutionDataOn (I := I) (M := M) D where
   family := S.family
   drivingTensor := RicciAtFamily.toTensorField (I := I) S.ricciAt
 
@@ -326,16 +315,14 @@ end SolutionOn
 def MetricVariationEquationOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) : Prop :=
-  DifferentialGeometry.PDE.RicciFlow.MetricConnectionFamilyVariationEquationOn (I := I) S.family
+  DifferentialGeometry.RicciFlow.MetricConnectionFamilyVariationEquationOn (I := I) S.family
     (RicciAtFamily.toTensorField (I := I) S.ricciAt)
-
 
 def ricciNorm
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     Real -> M -> Real :=
   fun t x => normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)
-
 
 def ricciGradSq
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -357,7 +344,6 @@ def flowG
     simpa [SolutionFamily.connection] using
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
         (I := I) (S.base.metric t))
-
 
 def ricciNormLap
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -419,7 +405,6 @@ structure IsSolutionOn
           (ricciNorm (I := I) S t) y) x
 
 namespace SolutionOn
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivita
@@ -513,7 +498,6 @@ structure CanonicalScalarRegularOn
 
 namespace CanonicalScalarRegularOn
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem toScalarSTCont
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -545,7 +529,6 @@ structure CanonicalRicciRegularOn
           (ricciNorm (I := I) S t) y) x
 
 namespace CanonicalRicciRegularOn
-
 
 omit [SigmaCompactSpace M] in
 theorem ricciTensorFamilyContinuousOnSet
@@ -764,7 +747,7 @@ theorem isMetricEvolutionOn_of_isSolutionOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
     (hS : IsSolutionOn (I := I) S) :
-    DifferentialGeometry.PDE.RicciFlow.IsMetricEvolutionOn (I := I)
+    DifferentialGeometry.RicciFlow.IsMetricEvolutionOn (I := I)
       S.toMetricEvolutionData := by
   exact
     { smoothMetric := hS.smoothMetric
@@ -788,7 +771,7 @@ namespace CompleteBoundedCurvatureSolutionOn
 theorem isMetricEvolutionOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D)) :
-    DifferentialGeometry.PDE.RicciFlow.IsMetricEvolutionOn (I := I)
+    DifferentialGeometry.RicciFlow.IsMetricEvolutionOn (I := I)
       S.solution.toMetricEvolutionData :=
   isMetricEvolutionOn_of_isSolutionOn S.isSolution
 
@@ -809,7 +792,6 @@ theorem complete_slice
   S.complete t ht
 
 end CompleteBoundedCurvatureSolutionOn
-
 
 omit [SigmaCompactSpace M] in
 theorem metric_derivWithin_eq_neg_two_ricci
@@ -840,7 +822,7 @@ theorem metricDerivAt
   (metric_derivWithin_eq_neg_two_ricci
     (I := I) S hS t x X Y).hasDerivAt (D.regular_mem_nhds t.2)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 section
 
@@ -850,10 +832,7 @@ open Bundle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
-
-
 
 universe u uE uH
 
@@ -938,7 +917,6 @@ theorem isSolutionOn_of_reg
     exact gradientFun_mdiffAt (I := I) (g (t : Real)) hsm x
 
 end RicciFlow
-end PDE
 
 end DifferentialGeometry
 

@@ -2,29 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LiftBridge_S65
 
 set_option autoImplicit false
 
-/-!
-# CH12-S65 / G2: the family `fs` of `hLTF04` from one global survivor lift on `[t, 2t]`
-
-Given a lift datum `(n, first, last, a, b, φ)` with `a < t` and `2 t < b ≤ horizon` (so every
-`r ∈ [t, 2t]` lies in `(a, b)`) whose initial value at `r = t` is `f`, the family
-`fs r p := liftMap_S65 (φ p)` has the smoothness / injectivity / error / lift clauses of the
-conclusion of `hLTF04_S45` (all `HEq` bookkeeping is in `LiftBridge_S65`).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- The conclusion clauses of `hLTF04_S45` for one global survivor lift. -/
 theorem exists_fs_of_global_lift_S65 (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ)
     (t : ℝ) (ht0 : 0 < t) (f : H.Carrier → (postStage F.observation t).Carrier)
     (hinj : Set.InjOn f (riemannianBallOf H.metric H.basepoint R))
@@ -70,7 +60,6 @@ theorem exists_fs_of_global_lift_S65 (H : FiniteVolumeHyperbolicModel.{u}) (R ε
               HEq ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                 ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                 (φ p)) (fs r hrs p) := by
-  -- the time `s ∈ [t, 2t]` as a point of the horizon interval, and membership in `(a, b)`
   have hrt : ∀ s : ℝ, s ∈ Icc t (2 * t) → s ∈ Icc (0 : ℝ) (F.tower.history n).horizon :=
     fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hab : ∀ s : ℝ, s ∈ Icc t (2 * t) → s ∈ Ioo a b :=
@@ -122,4 +111,4 @@ theorem exists_fs_of_global_lift_S65 (H : FiniteVolumeHyperbolicModel.{u}) (R ε
   · intro r hr hrs p hp
     exact liftMap_heq_S65 (F := F) n first last ordered r (stages r hr).1 (stages r hr).2 (φ p)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

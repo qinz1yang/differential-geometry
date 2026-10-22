@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyTruncP6KT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelPropsTruncP6KT2
 
-/-!
-# final kernel 体的条件形孪生（O-CH11-FCOND R1，后缀 `_P6FC`）
-
-lead 裁定 R21（`FULL-TAKEOVER §0.2/§0.3`）：final `hdistQ`（槽内无条件形，全深度 traced region）无现成可付路线
-（FINALQ G0），而其唯一实质消费者 `FinalBodyT_P6KT`（`P6KernelBodyTruncP6KT:231`）只需条件形 `hdistC`
-（`hwitC_hderivC_of_hdistC_Cg_P6CD`）。本文件给孪生：
-
-* `FinalBodyCT_P6FC` / `FinalKernelExpCT_P6FC` / `FinalKernelDecCT_P6FC`：对应 `FinalBodyT_P6KT` /
-  `FinalKernelExpT_P6KT` / `FinalKernelDecT_P6KT2` **逐字**，**唯一差异**：无条件 `hdistQ` 前提（`∀ D T, ∀ᶠ n`，
-  余量 `L/4`）换成 P6CD 条件形 `hdistC`（`∀ φ` 严格单调、traced region 沿 `map φ atTop`、同一余量 `L/4`；
-  = 事件侧 `NotKBodyT_P6KT` 的 `hdistC` binder 逐字）。生成器断言：恰换一处，逆替换后与原件逐字相等。
-* 桥 CT ⇒ T（PROVED）：旧 `hdistQ` 蕴含 `hdistC`（`Filter.Eventually.filter_mono`），故 CT 形（前提更弱）推出 T 形。
-  三项证据：旧债 ⇒ 新前提（旧 `hdistQ` ⇒ `hdistC`，桥内给出）；原调用全覆盖（桥使一切消费 T 形的原调用点
-  可由 CT 形 kernel 付）；无依赖回路（只依赖 KTRUNC1/KT2 两个 def，不依赖 FINALQ G1）。
-生成器 `build-logs/scratch/FCOND/gen/g_r1.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,23 +9,21 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
   p6FineEta_le_C11GT6)
-open GC.LongTime.Ch11 (epsW_CXOU2 epsW_CXOU2_pos)
+open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 epsW_CXOU2_pos)
 
 namespace ObservedHistory
 
-/-- **final kernel Body 的条件形（`_P6FC`）**：`FinalBodyT_P6KT` 逐字，唯一差异：无条件 `hdistQ` 前提 （余量
-`L/4`）换条件形 `hdistC`（P6CD，traced 前提沿子列 `φ`，同一余量 `L/4`）。 -/
 def FinalBodyCT_P6FC (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
@@ -275,8 +256,6 @@ def FinalBodyCT_P6FC (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-/-- **桥 CT ⇒ T（PROVED，`_P6FC`）**：条件形 final Body 推出 KTRUNC1 截断 final Body；无条件 `hdistQ` 前提经
-`Filter.Eventually.filter_mono`（`map φ atTop ≤ atTop`）给条件形 `hdistC`（忽略 traced 前提）。 -/
 theorem finalBodyT_of_CT_P6FC {ε C : ℝ} (h : FinalBodyCT_P6FC.{u} ε C) :
     FinalBodyT_P6KT.{u} ε C := by
   unfold FinalBodyCT_P6FC at h
@@ -294,19 +273,15 @@ theorem finalBodyT_of_CT_P6FC {ε C : ℝ} (h : FinalBodyCT_P6FC.{u} ε C) :
       Filter.Eventually.filter_mono hφ.tendsto_atTop (a69 D T hD hT))
     a70 a71 a72 a73 a74 a75 a76 a77 a78 a79 a80 a81 a82
 
-/-- **exp 形条件 final kernel（`_P6FC`）**：`FinalKernelExpT_P6KT` 逐字，Body 换 `FinalBodyCT_P6FC`。 -/
 def FinalKernelExpCT_P6FC : Prop :=
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     FinalBodyCT_P6FC.{u} ε (p6CoarseC_C11GT6.{u} ε)
 
-/-- **桥 CT ⇒ T（exp 形，PROVED，`_P6FC`）**。 -/
 theorem finalKernelExpT_of_CT_P6FC (h : FinalKernelExpCT_P6FC.{u}) : FinalKernelExpT_P6KT.{u} :=
   fun ε hε h11 hW hX hN hc =>
     @finalBodyT_of_CT_P6FC.{u} ε (p6CoarseC_C11GT6.{u} ε) (h ε hε h11 hW hX hN hc)
 
-/-- **Dec 形条件 final kernel（`_P6FC`）**：`FinalKernelDecT_P6KT2` 逐字，唯一差异同
-`FinalBodyCT_P6FC`（`hdistQ` → `hdistC`）。 -/
 def FinalKernelDecCT_P6FC : Prop :=
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
@@ -554,7 +529,6 @@ def FinalKernelDecCT_P6FC : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-/-- **桥 CT ⇒ T（Dec 形，PROVED，`_P6FC`）**：同上，kernel 层。 -/
 theorem finalKernelDecT_of_CT_P6FC (h : FinalKernelDecCT_P6FC.{u}) :
     FinalKernelDecT_P6KT2.{u} := by
   unfold FinalKernelDecCT_P6FC at h
@@ -573,11 +547,6 @@ theorem finalKernelDecT_of_CT_P6FC (h : FinalKernelDecCT_P6FC.{u}) :
       Filter.Eventually.filter_mono hφ.tendsto_atTop (a81 D T hD hT))
     a82 a83 a84 a85 a86 a87 a88 a89 a90 a91 a92 a93 a94
 
-/-- consumer：CT 形 kernel 直接作 T 形消费者的前提（经桥）。 -/
-example (h : FinalKernelExpCT_P6FC.{u}) (h8 : FinalKernelDecCT_P6FC.{u}) :
-    FinalKernelExpT_P6KT.{u} ∧ FinalKernelDecT_P6KT2.{u} :=
-  ⟨finalKernelExpT_of_CT_P6FC h, finalKernelDecT_of_CT_P6FC h8⟩
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

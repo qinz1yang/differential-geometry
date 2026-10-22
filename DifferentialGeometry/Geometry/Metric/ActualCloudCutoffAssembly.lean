@@ -1,40 +1,23 @@
 import DifferentialGeometry.Geometry.Metric.ActualCloudCutoffSequence
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
 
-/-! CFS31 (master207B, B:3783–3855): the full sequential cutoff construction WITHOUT a marker assumption.
-
-Three stages `g 1 = Ψ₀ ∘ F`, `g 2 = Ψ₁ ∘ g 1`, `g 3 = Ψ₂ ∘ g 2` (FC32 adjustments) use, in this order,
-* the source first cutoff `ψ₁` of the two-stratum family (`markerLocalitySourceCutoff`, at `f = F`),
-* the buffered edge cutoff `ψ_e` of CFS23 (`cfsBufferedEdgeCutoff`, `cfs23_row`, lane C14-KA),
-* the uniform one-axis slim cutoff `ψ_s` of CFS22 (`cfsUniformAxisCutoff`, `cfs22_row`).
-The induction is sequential: stage one's localization comes from `ψ₁`'s closed support; CFS29/CFS30 (scalar
-markers) then PROVE the zero-marker input (ZM) of CFS23 at `g 1`; CFS23's closed support localizes stage two;
-CFS29/CFS30 prove (ZM) of CFS22 at `g 2`; CFS22's closed support localizes stage three; CFS30 gives (AZM) after
-stage three. No later cutoff is used for an earlier marker bound. The (MB) choices of `c₁, c₂, c₃` and the tube
-bounds `t₂ ≤ 3Σ₁/10`, `t₃ ≤ 3Σ₂/10` are hypotheses on the CFS20 budgets; the stage projections' small-marker
-locality (`hnear`) is G4's binding of the actual CFS14 nearest maps. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- CFS31 assembly: all three cutoffs have their support / plateau / derivative conclusions at the actual stage
-inputs, the small markers vanish exactly at every stage, and (AZM) holds after stage three. -/
 theorem actualCloud_cutoff_sequence
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     {A X : Type*}
     {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1)
     (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ)
-    -- the retained scalar markers on the original map (CFS26)
     (v : A → H →L[ℝ] ℝ) (hv : ∀ a, ‖v a‖ ≤ 1) (R : A → ℝ) (hR : ∀ a, 0 < R a)
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (ζ : A → X → ℝ) (hζI : ∀ a p, ζ a p ∈ Icc (0 : ℝ) 1)
     (F : X → H) (hvF : ∀ a p, v a (F p) = R a * ζ a p)
     (hcompA : ∀ a p, 0 < ζ a p → 3 / 4 * R a ≤ ρ p ∧ ρ p ≤ 5 / 4 * R a)
-    -- the two-stratum family (source first cutoff)
     {I₁ : Type*} [Fintype I₁] {E₁ : I₁ → Type*} [∀ i, NormedAddCommGroup (E₁ i)]
     [∀ i, InnerProductSpace ℝ (E₁ i)] (ι₁ : I₁ → A) (u₁ : ∀ i, H →L[ℝ] E₁ i)
     (hu₁ : ∀ i, ‖u₁ i‖ ≤ 1) (U₁ : I₁ → Set X) (η₁ : ∀ i, X → E₁ i)
@@ -42,7 +25,6 @@ theorem actualCloud_cutoff_sequence
     (hu₁F : ∀ i p, u₁ i (F p) = (R (ι₁ i) * ζ (ι₁ i) p) • η₁ i p)
     (hcount₁ : ∀ p, (Finset.univ.filter fun i => 0 < ζ (ι₁ i) p).card ≤ N)
     (hplateau₁ : ∀ i p, p ∈ U₁ i → ‖η₁ i p‖ < 6 → ζ (ι₁ i) p = 1)
-    -- the edge family (CFS23)
     {I₂ : Type*} [Fintype I₂] {E₂ : I₂ → Type*} [∀ i, NormedAddCommGroup (E₂ i)]
     [∀ i, InnerProductSpace ℝ (E₂ i)] {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
     (ι₂ : I₂ → A) (u₂ : ∀ i, H →L[ℝ] E₂ i) (hu₂ : ∀ i, ‖u₂ i‖ ≤ 1)
@@ -58,7 +40,6 @@ theorem actualCloud_cutoff_sequence
       ‖x1 (F p)‖ = ρ p * tE p * (h (tE p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ (ι₂ i) p)) ∧
       x2 (F p) = ρ p * (h (tE p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ (ι₂ i) p)))
     (hedge : ∀ i p, p ∈ U₂ i → ‖η₂ i p‖ < 8 * Δ → ζ (ι₂ i) p = 1 - cfsRamp χ 8 9 (tE p / Δ))
-    -- the slim family (CFS22)
     {I₃ : Type*} [Fintype I₃] {E₃ : I₃ → Type*} [∀ i, NormedAddCommGroup (E₃ i)]
     [∀ i, InnerProductSpace ℝ (E₃ i)] (ι₃ : I₃ → A) (u₃ : ∀ i, H →L[ℝ] E₃ i)
     (hu₃ : ∀ i, ‖u₃ i‖ ≤ 1) {ℓ : ℝ} (hℓ : 1 ≤ ℓ) (U₃ : I₃ → Set X) (η₃ : ∀ i, X → E₃ i)
@@ -67,7 +48,6 @@ theorem actualCloud_cutoff_sequence
     (hcount₃ : ∀ p, (Finset.univ.filter fun i => 0 < ζ (ι₃ i) p).card ≤ N)
     (hη₃ : ∀ i p, 0 < ζ (ι₃ i) p → ‖η₃ i p‖ ≤ 9 * ℓ)
     (hplateau₃ : ∀ i p, p ∈ U₃ i → ‖η₃ i p‖ < 6 * ℓ → ζ (ι₃ i) p = 1)
-    -- the three stages
     (Q : ℕ → Submodule ℝ H) (Pst : ℕ → H → H) (hPst : ∀ k z, Pst k z ∈ Q k)
     (g : ℕ → X → H) (hg0 : ∀ q, g 0 q = F q)
     (hstep₀ : ∀ q, g 1 q = adjustmentMap (Q 0) (Pst 0)
@@ -91,14 +71,12 @@ theorem actualCloud_cutoff_sequence
     (hS₁ : ∀ q, (∃ i, q ∈ U₂ i ∧ ‖η₂ i q‖ < 7 * Δ ∧ tE q < 7 * Δ) →
       (Q 1).starProjection (F q) ∈ S 1)
     (hS₂ : ∀ q, (∃ i, q ∈ U₃ i ∧ ‖η₃ i q‖ < 7 * ℓ) → (Q 2).starProjection (F q) ∈ S 2)
-    -- CFS20 cumulative errors and the (MB) choices
     {c₁ c₂ c₃ t₂ t₃ : ℝ} (hc₁0 : 0 ≤ c₁) (hc₂0 : 0 ≤ c₂) (hc₃0 : 0 ≤ c₃)
     (hc₁ : c₁ ≤ min t₂ (min (4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5) (1 / 512)))
     (hc₂ : c₂ ≤ min t₃ (min (4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5) (1 / 512)))
     (hc₃ : c₃ ≤ 1 / 512) (ht₂ : t₂ ≤ 3 * σ 1 / 10) (ht₃ : t₃ ≤ 3 * σ 2 / 10)
     (hcum₁ : ∀ q, ‖g 1 q - F q‖ ≤ c₁ * ρ q) (hcum₂ : ∀ q, ‖g 2 q - F q‖ ≤ c₂ * ρ q)
     (hcum₃ : ∀ q, ‖g 3 q - F q‖ ≤ c₃ * ρ q) :
-    -- stage one: the source first cutoff at the original map
     (ContDiff ℝ ∞ (markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i))) ∧
       (∀ p, (∃ i, p ∈ U₁ i ∧ ‖η₁ i p‖ < 6) →
         markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)) (F p) = 1) ∧
@@ -106,7 +84,6 @@ theorem actualCloud_cutoff_sequence
         ∃ i, p ∈ U₁ i ∧ ‖η₁ i p‖ < 7) ∧
       (∀ p, ‖fderiv ℝ (markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)))
         (F p)‖ ≤ 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p)) ∧
-    -- stage two: the edge cutoff at the stage-one output (ZM proved)
     (ContDiffOn ℝ ∞ (cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2)
         {z | 0 < xρ z} ∧
       (∀ p, (∃ i, p ∈ U₂ i ∧ ‖η₂ i p‖ < 6 * Δ ∧ tE p < 6 * Δ) →
@@ -117,7 +94,6 @@ theorem actualCloud_cutoff_sequence
       (∀ p, ∀ s ∈ Icc (0 : ℝ) 1, 0 < xρ ((1 - s) • F p + s • g 1 p) ∧
         ‖fderiv ℝ (cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2)
           ((1 - s) • F p + s • g 1 p)‖ ≤ 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p)) ∧
-    -- stage three: the slim cutoff at the stage-two output (ZM proved)
     (ContDiff ℝ ∞ (cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i))) ∧
       (∀ p, (∃ i, p ∈ U₃ i ∧ ‖η₃ i p‖ < 6 * ℓ) →
         cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)) (g 2 p) = 1) ∧
@@ -126,10 +102,8 @@ theorem actualCloud_cutoff_sequence
       (∀ p, ∀ s ∈ Icc (0 : ℝ) 1,
         ‖fderiv ℝ (cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)))
           ((1 - s) • F p + s • g 2 p)‖ ≤ 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p)) ∧
-    -- markers after every stage
     (∀ k ≤ 3, ∀ q a, R a < ρ q / 16 → v a (g k q) = 0) ∧
     ∀ a p, ζ a p = 0 → ∀ z ∈ segment ℝ (F p) (g 3 p), |v a z| ≤ R a / 32 := by
-  -- the three cutoffs and per-stage constants
   set ψ₁ := markerLocalitySourceCutoff χ (fun i => R (ι₁ i)) u₁ (fun i => v (ι₁ i)) with hψ₁
   set ψe := cfsBufferedEdgeCutoff χ Δ (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 with hψe
   set ψs := cfsUniformAxisCutoff χ ℓ (fun i => R (ι₃ i)) u₃ (fun i => v (ι₃ i)) with hψs
@@ -150,7 +124,6 @@ theorem actualCloud_cutoff_sequence
     · exact hstep₂ q
   have hfull : ∀ k < 3, ∀ q, (Q k).starProjection (F q) ∈ S k → ψ k (g k q) ≠ 0 →
       ∃ a, v a ((Q k).starProjection (F q)) = R a := fun k hk q hq _ => hfullS k hk q hq
-  -- stage one: the source first cutoff
   have he012 : ∀ k < 3, e k ≤ 3 * σ k / 10 := by
     intro k hk
     interval_cases k
@@ -167,7 +140,6 @@ theorem actualCloud_cutoff_sequence
     exact hS₀ q ⟨i, hiU, by linarith⟩
   have herr0 : ∀ q, ‖g 0 q - F q‖ ≤ e 0 * ρ q := fun q => by
     rw [hg0, sub_self, norm_zero, he0, zero_mul]
-  -- after stage one: (ZM) for CFS23
   obtain ⟨hpert₁, htube₁, hZM₁, -⟩ := actualCloud_stage_output_supplies_cutoff_contract v hv R hR ρ
     hρ ζ hζ0 F hvF hcompA 1 Q Pst hPst ψ g hg0 (fun k hk => hstep k (by omega))
     (fun k hk => hretained k (by omega)) S select σ e (fun k hk => hsupport k (by omega))
@@ -197,7 +169,6 @@ theorem actualCloud_cutoff_sequence
     interval_cases k
     · exact herr0 q
     · exact herr1 q
-  -- after stage two: (ZM) for CFS22
   obtain ⟨hpert₂, htube₂, hZM₂, -⟩ := actualCloud_stage_output_supplies_cutoff_contract v hv R hR ρ
     hρ ζ hζ0 F hvF hcompA 2 Q Pst hPst ψ g hg0 (fun k hk => hstep k (by omega))
     (fun k hk => hretained k (by omega)) S select σ e (fun k hk => hsupport k (by omega))
@@ -227,7 +198,6 @@ theorem actualCloud_cutoff_sequence
     · exact herr0 q
     · exact herr1 q
     · exact herr2 q
-  -- after stage three: exact small markers and (AZM)
   have hfin := actualCloud_scalar_zero_marker_bound v hv R hR ρ ζ hζ0 F hvF hcompA 3 Q Pst hPst ψ g
     hg0 hstep hretained S select σ e hsupport
     (fun k hk q hψq => hfull k hk q (hloc012 k hk q hψq) hψq) hselect hσ he012 hloc012 herr012
@@ -238,4 +208,4 @@ theorem actualCloud_cutoff_sequence
   obtain ⟨i, hiU, hη⟩ := row₁.2.2.2.1 p hp
   exact ⟨i, hiU, by linarith⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

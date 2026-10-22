@@ -1,31 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-/-!
-# CH12-S63 G1 (s1): static canonical-neighbourhood scalar-spread lemma
-
-If every point of scalar curvature `> N` has a `SpatialCanonicalWitness` (radius `≥ R^{-1/2}`, scalar
-curvature comparable within `C2` on its domain) and `R(x) ≤ Mb` with `N ≤ Mb`, then
-`R < 2 C2 Mb` on the ball `B(x, (2 C2 Mb)^{-1/2})`.  Clopen argument in the path-connected ball:
-at a point `y` with `R y = 2 C2 Mb` the witness domain contains `B(y, (2 C2 Mb)^{-1/2})` and has
-`R ≥ 2 Mb > R x` there, so `x` is not in it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- (s1) Static CN lemma: scalar curvature stays `< 2 C2 Mb` on `B(x, (2 C2 Mb)^{-1/2})`. -/
 theorem cn_scalar_spread_S63 {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I3 M) {ε C1 C2 : ℝ} (hC2 : 1 ≤ C2) {N : ℝ}
@@ -77,4 +66,4 @@ theorem cn_scalar_spread_S63 {M : Type u} [TopologicalSpace M] [ChartedSpace Thr
     linarith
   exact hBconn.subset_of_closure_inter_subset hu hne hcl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation

@@ -1,26 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationContract
-
-/-!
-# Actual selected star contractions for relative terminal blocks
-
-The actual local Seifert block of a selected star gives connectedness of the selected quotient
-and its interior. Contracting precisely its arm seams retains every omitted signed seam and
-matching, including self seams of the host, and every original external half collar. The
-resulting reconstruction square uses the actual map of cut points.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationContract
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.SelectedStarGroup
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : SeifertData}
   (G : SelectedStarGroup T d) (hext : ∀ i, T.externalPiece i ∉ G.set)
@@ -76,4 +66,4 @@ theorem relativeSelected_reconstruction (x : T.cutCarrier.Carrier) :
   T.contractAlong_retained_reconstruction G.set G.selected G.selected_internal hext hk
     (G.relativeSelected_interior_connected hext) x
 
-end GC.Seifert.SelectedStarGroup
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup

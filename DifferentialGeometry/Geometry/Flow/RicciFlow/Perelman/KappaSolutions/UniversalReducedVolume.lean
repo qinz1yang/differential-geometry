@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Asym
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerMassClassification
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry
@@ -29,7 +28,6 @@ local instance universalVolumeSmooth : IsManifold I ∞ F.M := F.smooth
 local instance universalVolumeC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 local instance universalVolumeT2 : T2Space F.M := F.t2
 local instance universalVolumeSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
 
 theorem ancientKappaThree_reducedVolume_lower
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -72,4 +70,4 @@ theorem ancientKappaThree_reducedVolume_lower
   filter_upwards [htimes.eventually_ge_atTop tau0] with i hi
   exact ancient_reducedVolume_antitone F hF p htau0 (htau (phi i)) hi
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

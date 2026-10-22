@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerV2Idx
 
-/-!
-# The final boundary zero producer, index-corrected (lane BDRY-IDX2)
-
-`eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2` is lane BZ-1's final zero
-producer `eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1` (same conclusion, same proof,
-the transport lemmas of the accepted module) for a sequence at the ratios
-`boundaryCounterexampleRatio δ₀ (n + 1)` (BBR03's counterexample sequence); the accepted statement
-at `boundaryCounterexampleRatio δ₀ n` cannot be supplied (the ratio is `0` at `n = 0`). BCP04.a is
-still produced at the index `n` (`δ_{n+1}·16n⁴ ≤ 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +10,7 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -29,7 +18,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Hyperbolic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -40,23 +29,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **The boundary zero producer v2 (final), index-corrected** (lane BDRY-IDX2): BZ-1's final
-producer for a sequence at `boundaryCounterexampleRatio δ₀ (n + 1)` (BBR03's sequence).
-Text of BZ-1: (final; T2's zero step with the requested cap). The
-statement of `eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3` with the cap
-(`∀ ζ cap … ∃ εr δ' Λ', εr < min (1/4) cap …`, chosen before the joint witness and `V`),
-returning on one tail, for every admissible scale, ONE regional zero family `F` on
-`((W n)°, d_ĝ)` with, for THAT family:
-(gB) the zero balls are actual `g`-balls (T2 (iv));
-(A3) LC62 `d(c, q) ≤ 10 r_c ⟹ T/20 ≤ r_c/ρ(q)`;
-(A6) `sec_ĝ ≥ -(1/60)² r_c⁻²` on `B_ĝ(c, 400 r_c)`;
-(A5) X82's exact-coordinate splitting on the closed shells and LC73's ζ-adapted tests of the stored
-radial functions for every `λ ≥ Λ'`;
-(A6') `sec_g ≥ -(1/60)² r_c⁻²` on the ORIGINAL ball `B_g(c, 400 r_c)`;
-(I) `val '' B_ĝ(c, 400 r_c) = B_g(c, 400 r_c)` with the distances of `W` on `B_ĝ(c, 400 r_c)`;
-(TD) the shell splitting's Kleiner–Lott domain and the outer adapted test ball lie in
-`B(c, 11 r_c)`;
-(A3') LC62 for every point `q` of `W` with `d_g(c, q) ≤ 10 r_c`. -/
 theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -89,17 +61,13 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
             (fun x => hρ x) β N C o δ εr e T V
             {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
             {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
-          -- (gB) the zero balls are actual `g`-balls of `W`
           (∀ z (hz : z ∈ F.centres),
             Subtype.val '' Metric.ball z (F.zero z hz).radius =
               riemannianBallOf (g n) z.val (F.zero z hz).radius) ∧
-          -- (A3) LC62 on the selected balls
           (∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             T / 20 ≤ (F.zero c hc).radius / ρ q) ∧
-          -- (A6) the enlarged zero curvature of the completion
           (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
             SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
-          -- (A5) X82 on the closed shell, exact distance coordinate
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -112,7 +80,6 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
                   ((inducedMetricSpace (ĝ n)).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) inferInstance
                   q (WithLp.toLp 2 (0, z)) (β 1) Fk x).fst = WithLp.toLp 2
                   (Function.const (Fin 1) ((ρ q)⁻¹ * (dist c x - dist c q)))) ∧
-          -- (A5) LC73, ζ-adapted tests of the stored radial function, every ratio `λ ≥ Λ'`
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∀ (lam : ℝ) (hlam : 0 < lam), Λ' ≤ lam →
@@ -147,18 +114,15 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
                   intrinsicGeodesic h hEnorm x u (dist x y) = y →
                   |mvfderiv (I := I3) ψ x u -
                     ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ) ∧
-          -- (A6') the enlarged zero curvature of the ORIGINAL metric
           (∀ c (hc : c ∈ F.centres),
             ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius),
             SectionalBoundedBelowAt (g n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
-          -- (I) `ĝ` is `g` on the enlarged zero balls
           (∀ c (hc : c ∈ F.centres),
             Subtype.val '' Metric.ball c (400 * (F.zero c hc).radius) =
               riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius) ∧
             ∀ y ∈ Metric.ball c (400 * (F.zero c hc).radius),
               ∀ z ∈ Metric.ball c (400 * (F.zero c hc).radius),
                 riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-          -- (TD) the test domains of the shell certificates lie in `B(c, 11 r_c)`
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             (∀ x ∈ @Metric.ball _ ((inducedMetricSpace (ĝ n)).rescale (ρ q)⁻¹
@@ -169,7 +133,6 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
                   ((F.zero c hc).radius)⁻¹ (inv_pos.mpr (F.zero c hc).radius_pos)).rescale lam
                   hlam).toPseudoMetricSpace q ζ⁻¹,
                 x ∈ Metric.ball c (11 * (F.zero c hc).radius)) ∧
-          -- (A3') LC62 for the points of `W` within `d_g`-distance `10 r_c`
           ∀ c (hc : c ∈ F.centres), ∀ q : (W n).Carrier,
             riemannianEDistOf (g n) c.val q ≤ ENNReal.ofReal (10 * (F.zero c hc).radius) →
             T / 20 ≤ (F.zero c hc).radius / ρ q := by

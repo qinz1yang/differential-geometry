@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
 import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.FirstOrder
 import DifferentialGeometry.External.DeGiorgi.WholeSpaceSobolev
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

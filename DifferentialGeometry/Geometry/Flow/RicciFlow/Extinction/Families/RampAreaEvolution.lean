@@ -9,7 +9,7 @@ open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -109,4 +109,4 @@ theorem projected_leastArea_slope_le_of_angle_le
   dsimp only [halfScalarMinimum]
   nlinarith [hbound, herror']
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

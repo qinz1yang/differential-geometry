@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionFinite
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
-
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionInclusion
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceContinuity
 import Mathlib.MeasureTheory.Measure.OpenPos
@@ -212,7 +211,6 @@ theorem heatDuhamelVectorTrace_toFun_add (hT : 0 < T)
   apply tensorHsInclusion_injective (show a ≤ a + 1 by linarith)
   exact congrArg (fun v => v i) (hold.trans (hfun.trans hnew.symm))
 
-
 variable {b : ℝ}
 
 private theorem timeH1_toFun_comp_of_field
@@ -322,7 +320,6 @@ theorem heatDuhamelVectorTrace_tensorHsInclusion
   apply TensorHs.ext
   funext j
   exact congrArg (fun v => (v i).coeff j) heq
-
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

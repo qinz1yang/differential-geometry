@@ -96,7 +96,6 @@ abbrev AtlasRight (c : OrientedBallChart M) (d : OrientedBallChart N)
     (rightChart c.toBallChart d.toBallChart aD.toHomeomorph hn3 g).symm ∈
       atlas csModel (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)
 
-
 def csIdx : Fin 3 ≃ Fin (Module.finrank ℝ csModel) := finCongr (by simp)
 
 def stdOrientation (x : csModel) :
@@ -244,7 +243,6 @@ theorem contMDiffAt_gR (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
 
 theorem contMDiff_gR (hRq : AtlasRight c d aD) : ContMDiff (𝓡 3) (𝓡 3) ∞ (gR c d aD hRq) :=
   fun x => contMDiffAt_gR c d aD hRq x
-
 
 section ChainRules
 
@@ -596,7 +594,6 @@ theorem chart_symm_eq_of_coord (u : c.toBallChart.interior) (w : csModel)
   rw [hu]
   exact c.toBallChart.chart.left_inv (chart_source_of_mem_SeamShell c w hw)
 
-
 theorem mdifferentiableAt_chartSymm (w : csModel) (hw : w ∈ c.toBallChart.chart.source) :
     MDifferentiableAt (𝓡 3) (𝓡 3) ((c.toBallChart.chart.symm : M.Carrier → csModel))
       (c.toBallChart.chart w) :=
@@ -651,7 +648,6 @@ theorem mfderiv_chart_comp_chartSymm (w : csModel) (hw : w ∈ c.toBallChart.cha
   rw [Filter.EventuallyEq.mfderiv_eq hev, mfderiv_id] at hcomp
   rw [chart_symm_chart_apply c w hw] at hcomp
   exact hcomp.symm
-
 
 def chartSymmEquiv (w : csModel) (hw : w ∈ c.toBallChart.chart.source) :
     TangentSpace (𝓡 3) (c.toBallChart.chart w) ≃L[ℝ] TangentSpace (𝓡 3) w where
@@ -1411,7 +1407,6 @@ theorem reflectDifferential_toLinearMap_eq {y : csModel} (hy : y ∈ SeamShell) 
       = fderiv ℝ (reflectMapInv aD.toHomeomorph) y :=
   rfl
 
-
 theorem det_reflectDifferential_pos
     (ha : aD.preservesOrientation (DifferentialGeometry.sphereOrientation 2 (by decide))
       (DifferentialGeometry.sphereOrientation 2 (by decide)).opposite)
@@ -1455,7 +1450,6 @@ end ReflectDifferentialEquiv
 section RightAgreement
 
 variable (hRq : AtlasRight c d aD)
-
 
 theorem chartTangentEquiv_eq_chartSymmEquiv_symm (y : csModel)
     (hy : y ∈ d.toBallChart.chart.source) :
@@ -1807,6 +1801,5 @@ theorem exists_smooth_connected_sum_of_orientation_data
     (fun f hf => mem_atlas_leftChart c.toBallChart d.toBallChart a.1.toHomeomorph f hf)
     (fun g hg => mem_atlas_rightChart c.toBallChart d.toBallChart a.1.toHomeomorph g hg)
     (mem_atlas_seamChartX c.toBallChart d.toBallChart a.1.toHomeomorph) a.2
-
 
 end OrientationAssembly

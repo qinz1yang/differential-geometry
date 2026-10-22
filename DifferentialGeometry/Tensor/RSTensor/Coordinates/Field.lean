@@ -8,13 +8,12 @@ import DifferentialGeometry.Tensor.Product.Defs
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
 import DifferentialGeometry.Tensor.Multilinear.Bundle.DomainPermutation
-open DifferentialGeometry.Tensor.Multilinear
 
+open DifferentialGeometry.Tensor.Multilinear
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 
@@ -311,7 +310,6 @@ end Tensor0SBundle
 
 namespace Tensor0SBundle
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 

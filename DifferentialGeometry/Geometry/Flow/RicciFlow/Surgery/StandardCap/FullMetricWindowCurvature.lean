@@ -13,11 +13,11 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev ModelGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev ModelGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ModelGE3 (InsertionQuotient hB) :=
@@ -73,7 +73,6 @@ private theorem exists_normalized_compact_flow_of_scalar_bound_of_fixedHamiltonI
   have hsq := (Real.sqrt_le_iff.mp hn).2
   rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * K ^ 2 + 1)] at hsq
   simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hsq
-
 
 private theorem nablaKRm04NormSqIntrinsic_localPullback
     {X Y : Type*} [TopologicalSpace X] [ChartedSpace ModelGE3 X]
@@ -215,7 +214,6 @@ private theorem exists_uniform_finiteFullPreparedMetric_flow_curvature_derivativ
     (F ((w b).data.tip)) hinit
   simpa only [show ρ / 4 / 2 = ρ / 8 by ring] using hb
 
-
 theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative_bound
     (N : ℕ) (ρ P B : ℝ) (hρ : 0 < ρ) (hP : 0 < P) :
     ∃ τ C : ℝ, 0 < τ ∧ 1 ≤ C ∧
@@ -310,5 +308,4 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
         ⟨x, by change ‖x.val‖ ≤ (ρ / 8) / 4; simpa only [show (ρ / 8) / 4 = ρ / 32 by ring] using hx, rfl⟩)
     exact himage.le
 
-
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

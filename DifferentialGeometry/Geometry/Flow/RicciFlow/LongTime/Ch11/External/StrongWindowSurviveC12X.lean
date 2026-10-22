@@ -5,26 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Equa
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
 
-/-!
-# `hwin` Survive: the pre-surgery tube in a survivor domain (C12X, S16I G1)
-
-Design `docs/geometrization/chapter8/out/CH12X-S16-HWIN-design.md` §4 G3 (lane C), route β
-(deep backward necks, `StrongWindowDeepC12X`).  For a deep backward neck
-`D : IncomingBackwardNeckDeep_C12X H i neck r θ` of event `i` and a stage `k ≥ i.succ`,
-`SpliceSurvivor_C12X D k hik` pulls the tube into the backward survivor domain `first … k`,
-where `first` is the stage containing the start `time i.succ − θ r²` of the deep window:
-
-* `U ⊆ neckBuffer δ` open and `Ψ : U → backwardSurvivorDomain first k`, an injective local
-  diffeomorphism, with `π_{j.castSucc} ∘ Ψ = D.deepChart j` for every stage of the deep window
-  (`chart_eq`);
-* `U` is maximal: every buffer point whose terminal image crosses event `i` into a point that
-  survives to `k` lies in `U` (`maximal`).
-
-Construction: `nonempty_spliceSurvivor_C12X` (the deep charts and crossings form backward traces;
-`Ψ` inverts the survivor map onto the terminal stage).  Consequences: `terminal_eq`, `crossing`
-(surgery-time identification of the two sides), `val_eq_of_succ_eq` (forward determinism).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,16 +12,12 @@ noncomputable section
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- The deep backward neck `D` of event `i`, pulled into the backward survivor domain
-`first … k`: `first` is the stage of the deep window start, `Ψ : U → backwardSurvivorDomain`
-reproduces every deep stage chart, and `U` contains every buffer point whose terminal image
-crosses event `i` into a point surviving to `k`. -/
 structure SpliceSurvivor_C12X (H : ObservedHistory.{u}) {i : Fin H.eventCount} {δ : ℝ} {kk : ℕ}
     {neck : NormalizedNeck (H.event i).terminal.metric δ kk} {r θ : ℝ}
     (D : IncomingBackwardNeckDeep_C12X H i neck r θ) (k : Fin (H.eventCount + 1))
@@ -81,7 +57,6 @@ private theorem s16i_lt {n : ℕ} {i j : Fin n} (hl : j.succ ≤ i.castSucc) : j
   change j.val + 1 ≤ i.val at h
   omega
 
-/-- The stage containing a time `a ∈ [0, time i.succ)`, at or before `i.castSucc`. -/
 private theorem s16i_exists_first (H : ObservedHistory.{u}) (i : Fin H.eventCount) {a : ℝ}
     (ha0 : 0 ≤ a) (hai : a < H.time i.succ) :
     ∃ first : Fin (H.eventCount + 1), first ≤ i.castSucc ∧ H.time first ≤ a ∧
@@ -114,7 +89,6 @@ private theorem s16i_exists_first (H : ObservedHistory.{u}) (i : Fin H.eventCoun
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {kk : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ kk} {r θ : ℝ}
 
-/-- The deep chart of the terminal stage is the neck chart. -/
 private theorem s16i_deepChart_self (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
     (ha : H.time i.succ - θ * r ^ 2 < H.time i.succ) (u : neckBuffer δ) :
     D.deepChart i le_rfl ha u = (neck.chart u).1 := by
@@ -124,7 +98,6 @@ private theorem s16i_deepChart_self (D : IncomingBackwardNeckDeep_C12X H i neck 
   rw [D.deepChart_eq i le_rfl hr ha]
   exact D.terminal_chart hr u
 
-/-- The deep stage charts of one buffer point form a backward trace from `first`. -/
 private def s16i_stageTrace (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
     {first : Fin (H.eventCount + 1)} (hfi : first ≤ i.castSucc)
     (hstart : ∀ j : Fin H.eventCount, first ≤ j.castSucc →
@@ -137,8 +110,6 @@ private def s16i_stageTrace (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
   crossing j hf hl :=
     D.deep_crossing j (s16i_lt hl) (hstart _ hf) (hstart _ (hf.trans j.castSucc_lt_succ.le)) u
 
-/-- A buffer point whose terminal image crosses event `i` into a point surviving to `k` survives
-back to `first`, with terminal survivor image the neck chart point. -/
 private theorem s16i_mem_domain (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
     {first : Fin (H.eventCount + 1)} (hfi : first ≤ i.castSucc)
     (hstart : ∀ j : Fin H.eventCount, first ≤ j.castSucc →
@@ -166,8 +137,6 @@ private theorem s16i_mem_domain (D : IncomingBackwardNeckDeep_C12X H i neck r θ
 
 namespace ObservedHistory
 
-/-- **Construction.** Every deep backward neck of event `i` and every stage `k ≥ i.succ` carry a
-survivor pull-in. -/
 theorem nonempty_spliceSurvivor_C12X (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
     (k : Fin (H.eventCount + 1)) (hik : i.succ ≤ k) :
     Nonempty (H.SpliceSurvivor_C12X D k hik) := by
@@ -230,15 +199,12 @@ variable {D : IncomingBackwardNeckDeep_C12X H i neck r θ} {k : Fin (H.eventCoun
 
 theorem hle : Sv.first ≤ k := Sv.first_le.trans (i.castSucc_lt_succ.le.trans hik)
 
-/-- Terminal-stage survivor image of `Ψ u`: the neck chart point. -/
 theorem terminal_eq (u : Sv.U) :
     H.backwardSurvivorMap Sv.first k Sv.hle i.castSucc Sv.first_le
       (i.castSucc_lt_succ.le.trans hik) (Sv.Ψ u) = (neck.chart u.1).1 := by
   rw [Sv.chart_eq i le_rfl (Sv.time_start i Sv.first_le) Sv.first_le _ u]
   exact s16i_deepChart_self D _ u.1
 
-/-- Surgery-time identification: the neck chart point of `u` crosses event `i` into the
-output-stage survivor image of `Ψ u`. -/
 theorem crossing (u : Sv.U) :
     (H.event i).RegularCrossing (neck.chart u.1).1
       (H.backwardSurvivorMap Sv.first k Sv.hle i.succ
@@ -246,8 +212,6 @@ theorem crossing (u : Sv.U) :
   have h := H.backwardSurvivorMap_crossing Sv.first k Sv.hle i Sv.first_le hik (Sv.Ψ u)
   rwa [Sv.terminal_eq u] at h
 
-/-- Forward determinism: a point surviving from `i.succ` with the same output-stage image as
-`Ψ u` is `Ψ u`. -/
 theorem val_eq_of_succ_eq (u : Sv.U) (z : H.backwardSurvivorDomain i.succ k hik)
     (hz : H.backwardSurvivorMap i.succ k hik i.succ le_rfl hik z =
       H.backwardSurvivorMap Sv.first k Sv.hle i.succ (Sv.first_le.trans i.castSucc_lt_succ.le)
@@ -263,6 +227,6 @@ end SpliceSurvivor_C12X
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

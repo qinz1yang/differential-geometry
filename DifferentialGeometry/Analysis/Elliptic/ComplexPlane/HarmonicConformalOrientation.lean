@@ -10,14 +10,6 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-!
-# A uniform analytic orientation for a harmonic planar map
-
-A harmonic map that is conformal near one point of a connected open planar
-set is analytic, or its output conjugate is analytic, throughout that set.
-The argument uses the analytic complex partials of its two real coordinates.
--/
-
 open Set Filter InnerProductSpace Complex
 open scoped Topology ContDiff RealInnerProductSpace
 
@@ -53,7 +45,6 @@ private theorem conformal_partial_product_zero {f : ℂ → ℂ} {z : ℂ}
   rw [Complex.sq_norm, Complex.normSq_apply] at h11 hII
   apply Complex.ext <;> simp <;> nlinarith [h11, hII, h1I]
 
-/-- A conformal patch fixes one analytic orientation on a connected harmonic domain. -/
 theorem analyticOnNhd_or_conj_of_harmonicOnNhd_of_eventually_conformalAt
     {f : ℂ → ℂ} {D : Set ℂ} {x : ℂ}
     (hD : IsOpen D) (hconn : IsPreconnected D)

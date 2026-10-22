@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -993,4 +993,4 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
       mul_le_mul_of_nonneg_left hJleW (by norm_num)
     _ = 2 * lRegularizedIndex S T (fun s ↦ alpha (A0, s)) W W a b := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

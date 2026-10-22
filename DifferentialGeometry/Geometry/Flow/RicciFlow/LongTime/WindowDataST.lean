@@ -5,42 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageStaticST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorStaticST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierIF
 
-/-!
-# regular 时刻 `t₀` 的 window 数据（lane S-A14-STATIC，G6）
-
-O-IFACE design §A.5 rev3 的 window 数据（`exists_C1_barrier_of_window_IF` 的参数）：对
-`t₀ ∉ O.eventTimes`、`E.start < t₀`，在 event-free 开区间 `I = Ioo a b ∋ t₀` 上
-
-* `G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage t₀).Carrier`：G1 的 stage flow 的 metric
-  （`MetricFamilySmoothOn D G`、`D.regular ∈ 𝓝 t₀`、`G t₀ = postMetric t₀`），以及
-  **`hder`**：`∀ t ∈ I, ∀ x A B, HasDerivAt (fun r => (G r).inner x A B)
-  (-2 * ricciTensor (G t) x A B) t`（G2 的 Ricci flow 方程）；
-* `Φ : ℝ → (postStage t₀).Carrier ≃ₘ (postStage t₀).Carrier`：S-A14-SURGERY 的 CP1-D5 isotopy
-  （survivor domain `D` 上紧支撑 joint `C^∞`）经 `isotopyExtend_ST`（G6a）延拓到整个 stage 的 diffeo 族，
-  joint `C^∞`、`Φ t₀ = refl`；
-* 对 `t ∈ I`：`ι = stageDiffeo_ST`（G1 的 cast diffeo），`G t = ι^* postMetric t`
-  （`pullbackMetricCross`），`ι ∘ Φ t ∘ γ_{t₀} = γ_t`，且 **image equality**
-  `(ι ∘ Φ t) '' region t₀ = region t`（比 `MapsTo` 强，regular 时刻 HT-L 用 `(ι ∘ Φ t)⁻¹`）。
-
-关键点：无事件区间里 `activeStage` 常值，所以 SG 的 `ι_t = windowEmbed_SG t` 与 `ι_{t₀}` 只差 G1 的 cast
-（`stageDiffeo_windowEmbed_ST`）；`region` 的对应来自 SG 的 `windowTransport_region_SG`
-（`range ι_{t₀}` 内）与 "`range ι_{t₀}` 外 `Φ` 是恒等且 cusp 内部像都在 `range ι_t` 里"（外）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Curvature GC.Endpoint GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `backwardSurvivorMap` 在 stage 下标的（命题）等式下 `HEq`。 -/
 theorem survivorMap_heq_of_eq_ST (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
     (hle : first ≤ last) {j j' : Fin (H.eventCount + 1)} (hj : j = j') (h1 : first ≤ j)
     (h2 : j ≤ last) (h1' : first ≤ j') (h2' : j' ≤ last)
@@ -52,8 +29,6 @@ theorem survivorMap_heq_of_eq_ST (H : ObservedHistory.{u}) (first last : Fin (H.
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- 无事件窗口里 `activeStage` 相同的两个时刻 `t t'`：SG 的 `ι_t = windowEmbed_SG t` 与 `ι_{t'}`
-只差 G1 的 cast diffeo `stageDiffeo_ST`。 -/
 theorem stageDiffeo_windowEmbed_ST (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -71,7 +46,6 @@ theorem stageDiffeo_windowEmbed_ST (T : ObservationTower P g) (N : ℕ)
   refine HEq.trans ?_ (carrierHomeo_heq_CPD2 _ _).symm
   exact survivorMap_heq_of_eq_ST _ _ _ _ hact.symm _ _ _ _ w
 
-/-- 无事件区间上 `activeStage`（固定 history `n`）常值（任意次序）。 -/
 theorem activeStage_eq_any_ST (O : ObservationTower P g) (n : ℕ) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ} (ht : t ∈ Ioo a b)
     (ht' : t' ∈ Ioo a b) (ht0 : 0 ≤ t) (ht'0 : 0 ≤ t') (htn : t ≤ n) (ht'n : t' ≤ n) :
@@ -83,13 +57,8 @@ theorem activeStage_eq_any_ST (O : ObservationTower P g) (n : ℕ) {a b : ℝ} (
 
 section Main
 
-variable {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- **G6 主定理（`window_data_of_no_event_ST`）**：regular 时刻 `t₀`（`E.start < t₀`、`t₀ ∉ O.eventTimes`）
-的 window 数据（O-IFACE design §A.5 rev3 的形状，`MapsTo` 加强为 image equality，外加 `hder`）。
-`cores`、`E`、`i₀`、`port`、`loop`、`γ` + `hγ` 是 `PrescribedCuspMeridian` /
-`PrescribedCuspMeridianTop_CPQ` 共有的字段（`M.exterior`、`M.model`、`M.port`、`M.loop`、
-`M.transported`、`M.prescribed`）。 -/
 theorem window_data_of_no_event_ST (cores : PersistentHyperbolicCores F K)
     (E : PersistentCuspExterior cores) (i₀ : Fin cores.count)
     (port : Fin (E.truncation i₀).count) (loop : freeLoop Torus)
@@ -257,35 +226,8 @@ section Consumer
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 
-variable {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
-
-/-- G6 consumer（type alignment，无转换）：`PrescribedCuspMeridian` 的 window 数据原样喂给 O-IFACE G2 的
-`exists_C1_barrier_of_window_IF`（`hG hD hG₀ hΦ hΦ₀ hι`；`MapsTo` 由 image equality 的 `.le` 得到）。 -/
-example (M : PrescribedCuspMeridian cores) {t₀ : ℝ} (ht₀ : M.exterior.start < t₀)
-    (hreg : t₀ ∉ F.observation.eventTimes) (A : ℝ → ℝ)
-    (hA_le : ∀ (t : ℝ) (ht : M.exterior.start ≤ t)
-      (v : C(closedDisk, (postStage F.observation t).Carrier)),
-      DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
-      DiskWeakJordanTrace (M.transported t ht) v → range v ⊆ M.exterior.region t →
-      A t ≤ riemannianDiskArea (postMetric F.observation t) v) : True := by
-  obtain ⟨I, D, G, Φ, hI, ht₀I, hG, hD, hG₀, -, hΦ, hΦ₀, hι⟩ :=
-    window_data_of_no_event_ST cores M.exterior M.model M.port M.loop M.transported M.prescribed
-      ht₀ hreg
-  have _key := @exists_C1_barrier_of_window_IF P g F.observation
-    (fun t => M.exterior.region t) M.exterior.start M.transported A t₀ ht₀.le hA_le I hI ht₀I G D
-    hG hD hG₀ Φ hΦ hΦ₀ (fun t ht hts => by
-      obtain ⟨ι, h1, h2, h3⟩ := hι t ht hts
-      exact ⟨ι, h1, h2, fun p hp => h3.le ⟨p, hp, rfl⟩⟩)
-  trivial
-
-/-- G6 consumer：`PrescribedCuspMeridianTop_CPQ`（Top 版）同样适用——`window_data_of_no_event_ST` 只用
-`exterior / model / port / loop / transported / prescribed` 六个同名字段。 -/
-example (M : PrescribedCuspMeridianTop_CPQ cores) {t₀ : ℝ} (ht₀ : M.exterior.start < t₀)
-    (hreg : t₀ ∉ F.observation.eventTimes) : True := by
-  have _w := window_data_of_no_event_ST cores M.exterior M.model M.port M.loop M.transported
-    M.prescribed ht₀ hreg
-  trivial
+variable {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
 end Consumer
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

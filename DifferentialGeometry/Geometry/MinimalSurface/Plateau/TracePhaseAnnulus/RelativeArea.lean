@@ -14,9 +14,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- The original-metric area of the relative phase pasting is the area of the same disk.
-The radial change is only Lipschitz, including at zero. The annular contribution is
-computed from the actual smooth curve and phase, not supplied as an assumption. -/
 theorem riemannianArea_relative_tracePhase_pasting
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u F : ℂ → M} {Cu CF : ℝ≥0}

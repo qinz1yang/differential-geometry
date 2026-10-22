@@ -11,7 +11,6 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.RieszKer
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothHolderBound
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function
@@ -798,7 +797,6 @@ private lemma cutoffWitness_weakGrad_eq_on_open
       (WithLp.toLp 2 fun j : Fin d =>
         (fderiv ℝ η x) (EuclideanSpace.single j 1) * u x : E)) i = hu.weakGrad x i
   simp [h_eta_x, h_fderiv_zero]
-
 
 theorem mean_value_inequality_W1p
     {d : ℕ} [NeZero d] {p : ℝ} (hp : (d : ℝ) < p)
@@ -1619,7 +1617,6 @@ private lemma eLpNorm_weakGrad_component_le_norm_real
     exact h_pt z
   refine h_step1.trans ?_
   exact eLpNorm_mono_measure _ (Measure.restrict_mono_set _ hS)
-
 
 private theorem morrey_representative_of_W1pWitness_uniform
     {d : ℕ} [NeZero d] {p : ℝ} (hp : (d : ℝ) < p)

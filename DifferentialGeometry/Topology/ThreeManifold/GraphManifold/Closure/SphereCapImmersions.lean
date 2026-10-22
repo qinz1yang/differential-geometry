@@ -4,22 +4,18 @@ import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.ModelImmersion
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
-/-!
-Actual smooth embeddings of the core and closed balls into the spherical capping quotient.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private abbrev CapE1 := EuclideanSpace ℝ (Fin 1)
 private abbrev CapE2 := EuclideanSpace ℝ (Fin 2)
@@ -556,4 +552,4 @@ theorem sphereCapBall_isSmoothEmbedding_canonical (i : Fin B.sphereCount) :
 
 end MixedBoundaryCertificate
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

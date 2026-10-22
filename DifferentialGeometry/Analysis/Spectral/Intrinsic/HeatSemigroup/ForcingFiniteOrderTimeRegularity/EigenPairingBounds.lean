@@ -6,10 +6,11 @@ import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Planch
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
 import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
 import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
+
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply)
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-    DifferentialGeometry.PDE.RicciFlow
+    DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -783,7 +784,6 @@ private theorem tensorRSModel_selfPairing_continuousOn_local
   dsimp only
   rw [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply,
     Tensor0SBundle.TensorRSSpace.toModel_ofModel]
-
 
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]

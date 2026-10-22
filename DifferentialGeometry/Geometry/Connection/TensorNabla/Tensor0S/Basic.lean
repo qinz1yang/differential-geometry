@@ -4,9 +4,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
 
 open DifferentialGeometry.Geometry.Connection.Realization
 
-
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative

@@ -3,20 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 
 set_option autoImplicit false
 
-/-! # Supply H2's isotopy and speed inputs from the proved H1 theorem
-
-The endpoint equality and the isotopy-speed bound are derived from the actual
-CX3 transfer isotopy. Equality on the closed parameter interval suffices to
-identify its endpoint derivatives too, by uniqueness of one-sided derivatives.
--/
-
 noncomputable section
 open Set Filter Topology Bundle Metric
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -27,7 +20,6 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 variable (h : SmoothRiemannianMetric I M)
 
-/-- The zeroth-order part of the actual CX3 small-field bound controls energy. -/
 theorem CkSmall_tangent_sq_CX5 {A : CkAtlas_S15 I M}
     {X : ∀ p : M, TangentSpace I p} {k : ℕ} {η : ℝ}
     (hη : 0 < η) (hsmall : CkSmall_S15 h A X k η) {p : M} (hp : p ∈ A.cover) :
@@ -40,8 +32,6 @@ theorem CkSmall_tangent_sq_CX5 {A : CkAtlas_S15 I M}
   have hs := Real.sq_sqrt hn
   nlinarith [Real.sqrt_nonneg (h.inner p (X p) (X p))]
 
-/-- Equality on the closed isotopy interval identifies energy at its endpoints
-as well as in its interior. -/
 theorem curve_energy_eqOn_CX5 {γ δ : ℝ → M} {μ : ℝ}
     (hμ : μ ∈ Icc (0 : ℝ) 1) (heq : EqOn γ δ (Icc (0 : ℝ) 1))
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ μ)
@@ -67,8 +57,6 @@ variable [FiniteDimensional ℝ V] [I.Boundaryless]
   [IsContinuousRiemannianBundle V (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
 variable (hEnorm : IsMetricNorm h)
 
-/-- The ambient extension has the geodesic energy of its generating vector
-field on the inner domain. -/
 theorem isotopy_energy_CX5 (X : ∀ p : M, TangentSpace I p)
     (E : ℝ × M → M) (hE : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ E)
     {D : Set M} (heq : ∀ μ ∈ Icc (0 : ℝ) 1, ∀ p ∈ D,
@@ -94,9 +82,6 @@ theorem isotopy_energy_CX5 (X : ∀ p : M, TangentSpace I p)
       convert! intrinsicGeodesic_speedSq_eq h hEnorm p (X p) μ using 1
 
 include hEnorm in
-/-- A directly usable H2 isotopy from `transfer_isotopy_of_Ck_close_CX3`.
-All time slices are injective (indeed they come from S15 global diffeomorphisms),
-and their parameter speed is strictly less than the requested `η`. -/
 theorem transfer_isotopy_for_smoothing_CX5 (A : CkAtlas_S15 I M)
     {D D1 D2 : Set M} (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover)
@@ -134,4 +119,4 @@ theorem transfer_isotopy_for_smoothing_CX5 (A : CkAtlas_S15 I M)
       (hD2A (interior_subset (hD12 (hDD1 hp))))
 
 end Complete
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

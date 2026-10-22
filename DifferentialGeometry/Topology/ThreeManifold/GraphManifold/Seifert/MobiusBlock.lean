@@ -2,50 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusR
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 
-/-!
-# The Möbius circle bundle as a `D²(2, 2)` block: pieces and seams
-
-Packet RG02, part 3, items (a) and (b), on `mobiusBundleSet ⊆ L(4, -1)` of
-`Seifert/MobiusRefibration.lean`. Every local section of the lens quotient is written through the
-twisted cover `mobiusCover = lensLeftCover 4 (-1)` of `GraphManifold/LensCover.lean`:
-`y ↦ cover (Ψ y (circleRootOf 4 (f y)))` is smooth once `Ψ` is smooth and `ℤ/4`-equivariant in
-the root (`TwistedCover.contMDiffAt_cover_root`), so no square root branch is ever chosen.
-
-(a) Pants. For `(ζ, μ)` with `ζ ≠ ±3/2` put `ξ = (ζ - 3/2) / (ζ + 3/2)` and
-`(w₁, w₂) = (A μ v⁻¹, B v)` with `A² = ‖ξ‖ / (1 + ‖ξ‖)`, `B² = 1 / (1 + ‖ξ‖)` and
-`v⁴ = μ² / unitOf ξ` (`pantsSectionPoint`); its class `pantsSection` has base `J = ζ` and fibre
-`w₁ w₂ / ‖w₁ w₂‖ = μ`. On `productSet 3` this is `mobiusPantsFold`: smooth
-(`contMDiff_mobiusPantsFold`), with bijective differential (`mfderiv_mobiusPantsFold_bijective`,
-through the smooth left inverse `pantsChart = (J, unitOf fibre)`), and a bijection onto
-`mobiusPants` (`mobiusPantsFoldEquiv`) inverting `mobiusPantsCoordinates`.
-
-(b) Solid tori. On K06c's `solidSet = {‖z‖ ≤ 3} × S¹` the folds `solidFoldPlus` and
-`solidFoldMinus` are smooth, with base `J = ±3/2 + z² w⁻¹ / 18` (a local branch coordinate
-`η = z w^(-1/2) / 3` with `J = ±3/2 + η² / 2`, as in K06c's `conePoint` for `p = 2`), fibre
-`unitOf z`, and image in `‖J ∓ 3/2‖ ≤ 1/2`. The pairs are `(A z κ⁻¹, B κ)` and `(B κ⁻¹, A z κ)`
-with `A, B` built from `54 ± z² w⁻¹` (`coneFirstScaleP`, `coneSecondScaleP`). At height zero the
-solid-torus collar is glued to the collar of hole `j = 1, 2` of the pants by
-`seamMatching = linearTorusDiffeomorph !![-2, 1; 1, 0]` (`mobiusPantsFold_hole_one_eq`,
-`mobiusPantsFold_hole_two_eq`), of determinant `-1`, whose meridian image is `-(2, -1)`
-(`seamMatching_meridian`). For this fibre section both holes carry the same slope `±(2, -1)`;
-the mixed-sign normalisation of `twistedIBundleData` is a shear of the free port and is left to
-consumers. The two collars are the halves of one signed collar: `mobiusSeamPoint j (t, s)`, the
-point with base `c_j + (1/2 + s/4) t₁² t₂⁻¹` and fibre `t₁`, is smooth for `|s| < 1` and equals
-the folded pants collar of `seamMatching t` at height `s ≥ 0` (`mobiusPantsFold_collar_eq_seam`)
-and the folded solid-torus collar of `t` at height `-s ≥ 0` (`solidFoldPlus_collar_eq_seam`,
-`solidFoldMinus_collar_eq_seam`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
 
@@ -1297,12 +1263,12 @@ theorem eq_mobiusSeamPoint (j : Fin 3) (hj : j.val ≠ 0) (t : Torus) {s : ℝ} 
 
 theorem productCollar_hole_val_height (j : Fin 3) (hj : j.val ≠ 0) (t : Torus) {s : ℝ}
     (hs : 0 ≤ s) (hs1 : s < 1) :
-    (productCollar.{u} 3 (Or.inr rfl) j (t, halfPoint s hs)).val =
+    (productCollar.{u} 3 (Or.inr rfl) j (t, halfSpacePoint s hs)).val =
       (ULift.up ((planarCenter 3 j : ℂ) + ((1 / 2 + s / 4 : ℝ) : ℂ) * conj (t.1 : ℂ)), t.2) := by
   refine Prod.ext (ULift.ext ?_) rfl
   rw [productCollar_apply]
-  change (planarCollar.{u} 3 (Or.inr rfl) j (t.1, halfPoint s hs)).val.down = _
-  rw [planarCollar_apply_val (Or.inr rfl) j (show (t.1, halfPoint s hs) ∈ circleCollarSource
+  change (planarCollar.{u} 3 (Or.inr rfl) j (t.1, halfSpacePoint s hs)).val.down = _
+  rw [planarCollar_apply_val (Or.inr rfl) j (show (t.1, halfSpacePoint s hs) ∈ circleCollarSource
     from hs1)]
   change (planarCenter 3 j : ℂ) + (planarRadius j + planarSign j * s / 4) • planarTwist j
     (t.1 : ℂ) = _
@@ -1312,7 +1278,7 @@ theorem productCollar_hole_val_height (j : Fin 3) (hj : j.val ≠ 0) (t : Torus)
 
 theorem mobiusPantsFold_collar_eq_seam (j : Fin 3) (hj : j.val ≠ 0) (t : Torus) {s : ℝ}
     (hs : 0 ≤ s) (hs1 : s < 1) :
-    (mobiusPantsFold (productCollar.{u} 3 (Or.inr rfl) j (seamMatching t, halfPoint s hs))).val =
+    (mobiusPantsFold (productCollar.{u} 3 (Or.inr rfl) j (seamMatching t, halfSpacePoint s hs))).val =
       mobiusSeamPoint j t s := by
   refine eq_mobiusSeamPoint j hj t (by linarith) hs1 _ ?_ ?_
   · rw [mobiusBundleBase_mobiusPantsFold, productCollar_hole_val_height j hj _ hs hs1,
@@ -1326,28 +1292,28 @@ theorem seamRadius_two_sq {σ : ℝ} (hσ : σ < 2) : seamRadius 2 (-σ) ^ 2 = 9
   linear_combination 9 * h
 
 theorem solidCollar_val_height (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (hσ1 : σ < 1) :
-    (solidCollar.{u} 2 (t, halfPoint σ hσ)).val.1.down ^ 2 *
-      (((solidCollar.{u} 2 (t, halfPoint σ hσ)).val.2⁻¹ : Circle) : ℂ) / 18 =
+    (solidCollar.{u} 2 (t, halfSpacePoint σ hσ)).val.1.down ^ 2 *
+      (((solidCollar.{u} 2 (t, halfSpacePoint σ hσ)).val.2⁻¹ : Circle) : ℂ) / 18 =
       ((1 / 2 + -σ / 4 : ℝ) : ℂ) * ((t.1 : ℂ) ^ 2 * ((t.2⁻¹ : Circle) : ℂ)) := by
-  rw [solidCollar_apply_val 2 (show (t, halfPoint σ hσ) ∈ halfCollarSource from hσ1)]
+  rw [solidCollar_apply_val 2 (show (t, halfSpacePoint σ hσ) ∈ halfCollarSource from hσ1)]
   change (seamRadius 2 (-σ) • (t.1 : ℂ)) ^ 2 * ((t.2⁻¹ : Circle) : ℂ) / 18 = _
   rw [Complex.real_smul, mul_pow, ← Complex.ofReal_pow, seamRadius_two_sq (by linarith)]
   push_cast
   ring
 
 theorem solidCollar_val_height_ne (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (hσ1 : σ < 1) :
-    (solidCollar.{u} 2 (t, halfPoint σ hσ)).val.1.down ≠ 0 := by
-  rw [solidCollar_apply_val 2 (show (t, halfPoint σ hσ) ∈ halfCollarSource from hσ1)]
+    (solidCollar.{u} 2 (t, halfSpacePoint σ hσ)).val.1.down ≠ 0 := by
+  rw [solidCollar_apply_val 2 (show (t, halfSpacePoint σ hσ) ∈ halfCollarSource from hσ1)]
   exact smul_ne_zero (seamRadius_pos 2 (s := -σ) (by linarith)).ne' (Circle.coe_ne_zero _)
 
 theorem unitOf_solidCollar_val (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (hσ1 : σ < 1) :
-    (unitOf (solidCollar.{u} 2 (t, halfPoint σ hσ)).val.1.down : ℂ) = (t.1 : ℂ) := by
-  rw [solidCollar_apply_val 2 (show (t, halfPoint σ hσ) ∈ halfCollarSource from hσ1)]
+    (unitOf (solidCollar.{u} 2 (t, halfSpacePoint σ hσ)).val.1.down : ℂ) = (t.1 : ℂ) := by
+  rw [solidCollar_apply_val 2 (show (t, halfSpacePoint σ hσ) ∈ halfCollarSource from hσ1)]
   change (unitOf (seamRadius 2 (-σ) • (t.1 : ℂ)) : ℂ) = _
   rw [unitOf_smul (seamRadius_pos 2 (by linarith))]
 
 theorem solidFoldPlus_collar_eq_seam (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (hσ1 : σ < 1) :
-    (solidFoldPlus (solidCollar.{u} 2 (t, halfPoint σ hσ))).val = mobiusSeamPoint 1 t (-σ) := by
+    (solidFoldPlus (solidCollar.{u} 2 (t, halfSpacePoint σ hσ))).val = mobiusSeamPoint 1 t (-σ) := by
   refine eq_mobiusSeamPoint 1 (by decide) t (by linarith) (by linarith) _ ?_ ?_
   · rw [mobiusBundleBase_solidFoldPlus, solidCollar_val_height t hσ hσ1, seamBasePoint,
       planarCenter_three_one]
@@ -1357,7 +1323,7 @@ theorem solidFoldPlus_collar_eq_seam (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (h�
       unitOf_solidCollar_val t hσ hσ1]
 
 theorem solidFoldMinus_collar_eq_seam (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (hσ1 : σ < 1) :
-    (solidFoldMinus (solidCollar.{u} 2 (t, halfPoint σ hσ))).val = mobiusSeamPoint 2 t (-σ) := by
+    (solidFoldMinus (solidCollar.{u} 2 (t, halfSpacePoint σ hσ))).val = mobiusSeamPoint 2 t (-σ) := by
   refine eq_mobiusSeamPoint 2 (by decide) t (by linarith) (by linarith) _ ?_ ?_
   · rw [mobiusBundleBase_solidFoldMinus, solidCollar_val_height t hσ hσ1, seamBasePoint,
       planarCenter_three_two]
@@ -1397,4 +1363,4 @@ theorem contMDiffAt_mobiusSeamPoint (j : Fin 3) (hj : j.val ≠ 0) {t : Torus} {
         ⟨h1, h2⟩) hin.contMDiffAt
   exact contMDiff_lensUp.contMDiffAt.comp (t, s) hP
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

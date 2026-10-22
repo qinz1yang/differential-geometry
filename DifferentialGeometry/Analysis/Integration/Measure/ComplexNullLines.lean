@@ -1,8 +1,6 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Prod
 
-
-
 noncomputable section
 
 open Set MeasureTheory

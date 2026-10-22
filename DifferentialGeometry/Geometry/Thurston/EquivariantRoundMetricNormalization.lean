@@ -1,36 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
 
-/-!
-# Area normalization of a surface Ricci flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), normalization interface. For a Ricci flow
-`S` on `[0, T)` on a compact surface whose initial metric has positive scalar curvature, put
-`C = ∫ R dμ` and `A₀ = Area` at time `0`, and `T* = A₀ / C`.
-
-* `surfaceFlow_totalScalarCurvature_eq_initial`, `surfaceFlow_area_eq_initial_sub`: on `[0, T)`
-  the total scalar curvature is constant and `Area (g t) = A₀ - C t`
-  (`totalScalarCurvature_hasDerivAt_zero`, `surfaceArea_hasDerivAt`; continuity at `0` from
-  `surfaceFlow_integrals_continuousOn_compact`). No Gauss–Bonnet is used.
-* `totalScalarCurvature_pos`: `C > 0`; `surfaceFlow_lt_extinctionTime` and
-  `surfaceFlow_le_extinctionTime`: every `t ∈ [0, T)` is below `T*`, so `T ≤ T*`. That the
-  maximal time equals `T*` is not claimed here.
-* `normalizedSurfaceMetric g T* t` is `g / (2 (T* - t))`; for the flow it has area `C / 2`
-  (`surfaceFlow_normalized_area`) and mean scalar curvature `2`
-  (`surfaceFlow_normalized_meanScalarCurvature`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -199,4 +180,4 @@ theorem surfaceFlow_normalized_meanScalarCurvature
     surfaceFlow_totalScalarCurvature_eq_initial hT S hS hdim ht]
   field_simp
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

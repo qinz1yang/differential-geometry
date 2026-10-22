@@ -13,15 +13,14 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.BackgroundCoefficientBounds
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
     ContinuousLinearMap
@@ -30,13 +29,13 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization (metricPerturbationPath convexPerturbation
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization (metricPerturbationPath convexPerturbation
   convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem Icc_subset_metricPerturbationPathDomain)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert (g0FlatCLM metricComparisonEndomorphism
   metricComparisonEndomorphism_apply metricComparisonEndomorphism_eq_diff_add_id metricComparisonDifferenceEndomorphism
@@ -61,7 +60,6 @@ private lemma interior_product_toModel_eval (s : ℕ) (x : M) (v : TangentSpace 
           w) := by
   rfl
 
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma connectionDifferenceFib_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
@@ -71,10 +69,9 @@ private lemma connectionDifferenceFib_toModel_eval (g₁ g₀ : SmoothRiemannian
           connectionDifferenceFib (I := I) g₁ g₀ x) om) w =
       Tensor0SBundle.Tensor0SSpace.toModel om
         (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1)))) := rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -104,7 +101,6 @@ private lemma deTurckLiePairTraceFib_toModel_eval (g₁ gA gB : SmoothRiemannian
     cometricDoubleTraceFib_toModel, Tensor0SSpace.toModel_ofModel]
   simp only [modelDoubleTrace_apply]
 
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma deTurckLieKoszulTraceFib_toModel_eval (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -119,7 +115,7 @@ private lemma deTurckLieKoszulTraceFib_toModel_eval (g₀ g₁ : SmoothRiemannia
                 ((Module.finBasis ℝ E).cDualBasis k)),
             (Module.finBasis ℝ E) k,
             tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1)))] := by
   rw [deTurckLieKoszulTraceFib, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
@@ -129,7 +125,6 @@ private lemma deTurckLieKoszulTraceFib_toModel_eval (g₀ g₁ : SmoothRiemannia
   refine congrArg _ ?_
   funext i
   fin_cases i <;> rfl
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -148,7 +143,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))] *
             g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b)
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   ((Module.finBasis ℝ E) l)))
@@ -164,7 +159,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))] *
             g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   ((Module.finBasis ℝ E) l))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
@@ -173,7 +168,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
       - Tensor0SBundle.Tensor0SSpace.toModel D
           ![a, b,
             tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
+              ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
       - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
           Tensor0SBundle.Tensor0SSpace.toModel D
               ![cometricLmodel (I := I) g₁ x
@@ -184,7 +179,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))] *
             g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   ((Module.finBasis ℝ E) k)))
@@ -196,7 +191,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k)),
               tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                   ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
                   ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b)),
               (Module.finBasis ℝ E) k])
@@ -210,7 +205,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))] *
             g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   ((Module.finBasis ℝ E) l)))
@@ -229,7 +224,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b)
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                 ((Module.finBasis ℝ E) l)))
@@ -255,7 +250,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                 ((Module.finBasis ℝ E) l))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
@@ -270,12 +265,12 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
         (by funext i; fin_cases i <;> rfl)
   have hT2 : Tensor0SBundle.Tensor0SSpace.toModel
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
-        ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)
+        ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 3 deTurckLieFirstOrderVecSlotPerm x D)) ![a, b] =
       Tensor0SBundle.Tensor0SSpace.toModel D
         ![a, b,
           tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)] := by
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)] := by
     rw [interior_product_toModel_eval, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply,
       Tensor0SSpace.toModel_ofModel, ContinuousMultilinearMap.domDomCongr_apply]
     exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
@@ -293,7 +288,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                 ((Module.finBasis ℝ E) k)))
@@ -314,7 +309,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
               (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)),
             tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b)),
             (Module.finBasis ℝ E) k] := by
@@ -336,7 +331,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                 ((Module.finBasis ℝ E) l)))
@@ -358,7 +353,6 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
         (congrArg₂ (fun a b : ℝ => a - b)
           (congrArg₂ (fun a b : ℝ => a - b) hS2 hB) hT2) hT3) hT4) hT5
 
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -376,7 +370,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : Smooth
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))] *
             g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   ((Module.finBasis ℝ E) l)))
@@ -392,7 +386,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : Smooth
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))] *
             g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   ((Module.finBasis ℝ E) l))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
@@ -401,7 +395,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : Smooth
       - Tensor0SBundle.Tensor0SSpace.toModel D
           ![w 0, w 1,
             tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
+              ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
       - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
           Tensor0SBundle.Tensor0SSpace.toModel D
               ![cometricLmodel (I := I) g₁ x
@@ -412,7 +406,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : Smooth
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))] *
             g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   ((Module.finBasis ℝ E) k)))
@@ -424,7 +418,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : Smooth
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k)),
               tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                   ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
                   ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))),
               (Module.finBasis ℝ E) k])
@@ -438,7 +432,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : Smooth
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))] *
             g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   ((Module.finBasis ℝ E) l)))
@@ -448,7 +442,6 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : Smooth
   exact (congrArg (fun v : Fin 2 → E => Tensor0SSpace.toModel
     (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D) v) hw).trans
       (deTurckLieFirstOrderCoreFib_toModel_eval (I := I) g₀ g₁ g_bg x D (w 0) (w 1))
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -466,7 +459,6 @@ private lemma deTurckLieFirstOrder_swapCore_eval (g₀ g₁ g_bg : SmoothRiemann
     (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D) t)
     (by funext i; fin_cases i <;> rfl)
 
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -474,15 +466,14 @@ private lemma deTurckLieFirstOrder_interiorProduct_eval (g₁ g_bg : SmoothRiema
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x) D) v =
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x) D) v =
       Tensor0SBundle.Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x),
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x),
           v 0, v 1] := by
   rw [interior_product_toModel_eval]
   exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
     (by funext i; fin_cases i <;> rfl)
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -493,7 +484,7 @@ private lemma deTurckLieFirstOrder_koszulZero_eval (g₀ g₁ : SmoothRiemannian
       ∑ k : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.toModel D
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))),
             cometricLmodel (I := I) g₁ x
@@ -525,7 +516,7 @@ private lemma lieFirstOrder_backgroundCoefficient_apply (g₀ g₁ g_bg : Smooth
     ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg).toSection x) om) YZ =
       g₁.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x (YZ 1)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x (YZ 1)
           (inverseMetricSharpFib (I := I) g₁ x om)) (YZ 0) := by
   classical
   have hdef : deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg =
@@ -578,14 +569,14 @@ private def deTurckLieFirstOrderBackgroundCoefficientKernel (g₁ g_bg : SmoothR
   cometricLmodel (I := I) g₁ x
     (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
       (show E →L[ℝ] ℝ from
-        (g₁.inner x v).comp (PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x w)))
+        (g₁.inner x v).comp (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x w)))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
 private lemma deTurckLieFirstOrderBackgroundCoefficientKernel_inner (g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (v w u : TangentSpace I x) :
     g₁.inner x (deTurckLieFirstOrderBackgroundCoefficientKernel (I := I) (M := M) g₁ g_bg x v w) u =
-      g₁.inner x v (PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x w u) := by
+      g₁.inner x v (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x w u) := by
   rw [deTurckLieFirstOrderBackgroundCoefficientKernel, cometricLmodel_covectorOfCLM_inner]
   rfl
 
@@ -602,7 +593,7 @@ private lemma lieFirstOrder_psiB_hPsi (g₀ g₁ g_bg : SmoothRiemannianMetric I
     (deTurckLieFirstOrderBackgroundCoefficientKernel (I := I) (M := M) g₁ g_bg x (YZ 0) (YZ 1))]
   rw [deTurckLieFirstOrderBackgroundCoefficientKernel_inner]
   exact g₁.symm x
-    (PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x (YZ 1)
+    (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x (YZ 1)
       (inverseMetricSharpFib (I := I) g₁ x om)) (YZ 0)
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -611,13 +602,13 @@ omit [SigmaCompactSpace M] in
 private lemma deTurckLieFirstOrderBackgroundCoefficientKernel_inner_neg (g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (v w u : TangentSpace I x) :
     g₁.inner x (deTurckLieFirstOrderBackgroundCoefficientKernel (I := I) (M := M) g₁ g_bg x v w) u =
-      -(g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x w u) v) := by
+      -(g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x w u) v) := by
   rw [deTurckLieFirstOrderBackgroundCoefficientKernel_inner]
-  rw [g₁.symm x v (PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x w u)]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x w u =
-      -PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x w u from
+  rw [g₁.symm x v (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x w u)]
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x w u =
+      -RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x w u from
     lieFirstOrder_connectionDifference_antisymm (I := I) (M := M) g_bg g₁ x w u]
-  rw [map_neg (g₁.inner x) (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x w u)]
+  rw [map_neg (g₁.inner x) (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x w u)]
   rw [neg_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -824,12 +815,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannianMetric I M) (x : M) :
     (∑ k : Fin (Module.finrank ℝ E),
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
           (cometricLmodel (I := I) g₁ x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
           ((Module.finBasis ℝ E) k) : TangentSpace I x)) =
-      (PDE.DeTurck.deTurckVF (I := I) g₁ gB :
+      (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB :
         Π y : M, TangentSpace I y) x := by
   classical
   refine riemannianMetric_inner_left_injective (I := I) g₁ x (fun u => ?_)
@@ -837,11 +828,11 @@ private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannian
     (ContinuousLinearMap.compL ℝ E E ℝ
         (show E →L[ℝ] ℝ from (g₁.inner x u : TangentSpace I x →L[ℝ] ℝ))).comp
       (show E →L[ℝ] E →L[ℝ] E from
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x :
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x :
           TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)) with hFdef
   have h1 : g₁.inner x
       (∑ k : Fin (Module.finrank ℝ E),
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
           (cometricLmodel (I := I) g₁ x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
@@ -861,25 +852,25 @@ private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannian
         F ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l) := by
     intro k l
     change (g₁.inner x u : TangentSpace I x →L[ℝ] ℝ)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))) =
       (g₁.inner x u : TangentSpace I x →L[ℝ] ℝ)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))
-    rw [PDE.DeTurck.connectionDifference_symm (I := I) g₁ gB x
+    rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ gB x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))]
   have h3 : g₁.inner x
-      ((PDE.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x) u =
+      ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x) u =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k l •
           F ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l) := by
-    rw [show ((PDE.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x) =
-        (PDE.DeTurck.deTurckVF (I := I) g₁ gB :
+    rw [show ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x) =
+        (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x from rfl]
-    rw [PDE.DeTurck.deTurckVF_apply_eq (I := I) g₁ gB x]
+    rw [RicciFlow.DeTurck.deTurckVF_apply_eq (I := I) g₁ gB x]
     rw [map_sum, sum_apply]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [map_sum, sum_apply]
@@ -890,11 +881,11 @@ private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannian
       chartInvGramMatrix (I := I) g₁ x x k l • r) ?_
     rw [g₁.symm x _ u]
     change (g₁.inner x u)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)) =
       (g₁.inner x u)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))
     rw [DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis, DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis]
@@ -911,7 +902,7 @@ private lemma lieFirstOrder_slot2_vf_trace (g₁ gB : SmoothRiemannianMetric I M
         Tensor0SSpace.toModel D
           ![c₀, c₁,
             (show E from
-              (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
                 (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)))
@@ -919,7 +910,7 @@ private lemma lieFirstOrder_slot2_vf_trace (g₁ gB : SmoothRiemannianMetric I M
       Tensor0SSpace.toModel D
         ![c₀, c₁,
           (show E from
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x))] := by
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x))] := by
   classical
   have hupd : ∀ z : E, (![c₀, c₁, z] : Fin 3 → E) =
       Function.update ![c₀, c₁, (0 : E)] 2 z := by
@@ -930,7 +921,7 @@ private lemma lieFirstOrder_slot2_vf_trace (g₁ gB : SmoothRiemannianMetric I M
     (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (i := (2 : Fin 3))
     (g := fun k : Fin (Module.finrank ℝ E) =>
       (show E from
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
           (cometricLmodel (I := I) g₁ x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
@@ -941,7 +932,7 @@ private lemma lieFirstOrder_slot2_vf_trace (g₁ gB : SmoothRiemannianMetric I M
         Tensor0SSpace.toModel D
           ![c₀, c₁,
             (show E from
-              (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
                 (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)))
@@ -950,7 +941,7 @@ private lemma lieFirstOrder_slot2_vf_trace (g₁ gB : SmoothRiemannianMetric I M
           Tensor0SSpace.toModel D
             (Function.update ![c₀, c₁, (0 : E)] 2
               (show E from
-                (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
                   (cometricLmodel (I := I) g₁ x
                     (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                       ((Module.finBasis ℝ E).cDualBasis k)))
@@ -961,7 +952,7 @@ private lemma lieFirstOrder_slot2_vf_trace (g₁ gB : SmoothRiemannianMetric I M
           (Function.update ![c₀, c₁, (0 : E)] 2
             (show E from
               (∑ k : Fin (Module.finrank ℝ E),
-                (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
                   (cometricLmodel (I := I) g₁ x
                     (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                       ((Module.finBasis ℝ E).cDualBasis k)))
@@ -970,7 +961,7 @@ private lemma lieFirstOrder_slot2_vf_trace (g₁ gB : SmoothRiemannianMetric I M
     _ = Tensor0SSpace.toModel D
           (Function.update ![c₀, c₁, (0 : E)] 2
             (show E from
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x))) :=
+              ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x))) :=
         congrArg
           (fun z : TangentSpace I x =>
             Tensor0SSpace.toModel D
@@ -979,7 +970,7 @@ private lemma lieFirstOrder_slot2_vf_trace (g₁ gB : SmoothRiemannianMetric I M
     _ = Tensor0SSpace.toModel D
           ![c₀, c₁,
             (show E from
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x))] :=
+              ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x))] :=
         (congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t) (hupd _)).symm
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -990,7 +981,7 @@ private lemma lieFirstOrder_slot0_vf_trace (g₁ gB : SmoothRiemannianMetric I M
     (∑ k : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
           ![(show E from
-              (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
                 (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)))
@@ -998,7 +989,7 @@ private lemma lieFirstOrder_slot0_vf_trace (g₁ gB : SmoothRiemannianMetric I M
             c₁, c₂]) =
       Tensor0SSpace.toModel D
         ![(show E from
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x)),
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x)),
           c₁, c₂] := by
   classical
   have hupd : ∀ z : E, (![z, c₁, c₂] : Fin 3 → E) =
@@ -1010,7 +1001,7 @@ private lemma lieFirstOrder_slot0_vf_trace (g₁ gB : SmoothRiemannianMetric I M
     (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (i := (0 : Fin 3))
     (g := fun k : Fin (Module.finrank ℝ E) =>
       (show E from
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
           (cometricLmodel (I := I) g₁ x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
@@ -1020,7 +1011,7 @@ private lemma lieFirstOrder_slot0_vf_trace (g₁ gB : SmoothRiemannianMetric I M
   calc (∑ k : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
           ![(show E from
-              (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
                 (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)))
@@ -1030,7 +1021,7 @@ private lemma lieFirstOrder_slot0_vf_trace (g₁ gB : SmoothRiemannianMetric I M
           Tensor0SSpace.toModel D
             (Function.update ![(0 : E), c₁, c₂] 0
               (show E from
-                (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
                   (cometricLmodel (I := I) g₁ x
                     (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                       ((Module.finBasis ℝ E).cDualBasis k)))
@@ -1041,7 +1032,7 @@ private lemma lieFirstOrder_slot0_vf_trace (g₁ gB : SmoothRiemannianMetric I M
           (Function.update ![(0 : E), c₁, c₂] 0
             (show E from
               (∑ k : Fin (Module.finrank ℝ E),
-                (PDE.DeTurck.connectionDifference (I := I) g₁ gB x
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
                   (cometricLmodel (I := I) g₁ x
                     (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                       ((Module.finBasis ℝ E).cDualBasis k)))
@@ -1050,7 +1041,7 @@ private lemma lieFirstOrder_slot0_vf_trace (g₁ gB : SmoothRiemannianMetric I M
     _ = Tensor0SSpace.toModel D
           (Function.update ![(0 : E), c₁, c₂] 0
             (show E from
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x))) :=
+              ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x))) :=
         congrArg
           (fun z : TangentSpace I x =>
             Tensor0SSpace.toModel D
@@ -1058,7 +1049,7 @@ private lemma lieFirstOrder_slot0_vf_trace (g₁ gB : SmoothRiemannianMetric I M
           (lieFirstOrder_deTurckVF_cometric_trace (I := I) (M := M) g₁ gB x)
     _ = Tensor0SSpace.toModel D
           ![(show E from
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x)),
+              ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x)),
             c₁, c₂] :=
         (congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t) (hupd _)).symm
 
@@ -1081,18 +1072,18 @@ private lemma lieFirstOrder_match_p1 (g₀ g₁ g_bg : SmoothRiemannianMetric I 
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       Tensor0SSpace.toModel D
         ![(show E from
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x)),
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x)),
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1))] := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
     (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g_bg y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g_bg x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel D
         ![(show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
               (cometricLmodel (I := I) g₁ x
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k)))
@@ -1124,12 +1115,12 @@ private lemma lieFirstOrder_match_p2 (g₀ g₁ : SmoothRiemannianMetric I M) (x
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) l))
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k) := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
@@ -1139,14 +1130,14 @@ private lemma lieFirstOrder_match_p2 (g₀ g₁ : SmoothRiemannianMetric I M) (x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)),
           (show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1)
               ((Module.finBasis ℝ E) k) : TangentSpace I x))])
     (Finset.sum_congr rfl (fun k _ =>
       congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t)
         (by funext i; fin_cases i <;> rfl))) ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
           ((Module.finBasis ℝ E) j) *
         Tensor0SSpace.toModel D
           ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
@@ -1162,7 +1153,7 @@ private lemma lieFirstOrder_match_p2 (g₀ g₁ : SmoothRiemannianMetric I M) (x
         (cometricLmodel (I := I) g₁ x
           (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k)))) ?_
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k)))) ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
   exact mul_comm _ _
@@ -1187,7 +1178,7 @@ private lemma lieFirstOrder_match_p3 (g₀ g₁ g_bg : SmoothRiemannianMetric I 
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
               ((Module.finBasis ℝ E) k)) (m 1) := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
@@ -1239,7 +1230,7 @@ private lemma lieFirstOrder_match_p3 (g₀ g₁ g_bg : SmoothRiemannianMetric I 
               (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis j))] *
         g₁.inner x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) k)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) k)
             ((Module.finBasis ℝ E) j)) (m 1)))
     (Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun j _ => by
       rw [deTurckLieFirstOrderBackgroundCoefficientKernel_inner_neg (I := I) (M := M) g₁ g_bg x (m 1)
@@ -1261,18 +1252,18 @@ private lemma lieFirstOrder_match_p4 (g₀ g₁ : SmoothRiemannianMetric I M) (x
       Tensor0SSpace.toModel D
         ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
           (show E from
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x))] := by
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x))] := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel D
         ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
           (show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               (cometricLmodel (I := I) g₁ x
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k)))
@@ -1303,18 +1294,18 @@ private lemma lieFirstOrder_match_p5 (g₀ g₁ : SmoothRiemannianMetric I M) (x
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
             ((Module.finBasis ℝ E) l) := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel D
         ![(show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0)
               ((Module.finBasis ℝ E) k) : TangentSpace I x)),
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
           cometricLmodel (I := I) g₁ x
@@ -1325,7 +1316,7 @@ private lemma lieFirstOrder_match_p5 (g₀ g₁ : SmoothRiemannianMetric I M) (x
         (by funext i; fin_cases i <;> rfl))) ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
           ((Module.finBasis ℝ E) j) *
         Tensor0SSpace.toModel D
           ![cometricLmodel (I := I) g₁ x
@@ -1341,7 +1332,7 @@ private lemma lieFirstOrder_match_p5 (g₀ g₁ : SmoothRiemannianMetric I M) (x
         (cometricLmodel (I := I) g₁ x
           (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k)))) ?_
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k)))) ?_
   refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
   exact mul_comm _ _
 
@@ -1361,12 +1352,12 @@ private lemma lieFirstOrder_match_p6 (g₀ g₁ : SmoothRiemannianMetric I M) (x
               (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)),
             (show E from
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1) : TangentSpace I x)),
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1) : TangentSpace I x)),
             ((Module.finBasis ℝ E) k)] := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   exact Finset.sum_congr rfl (fun k _ =>
     congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t)
@@ -1392,12 +1383,12 @@ private lemma lieFirstOrder_match_p7 (g₀ g₁ : SmoothRiemannianMetric I M) (x
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) l))
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k) := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
@@ -1407,14 +1398,14 @@ private lemma lieFirstOrder_match_p7 (g₀ g₁ : SmoothRiemannianMetric I M) (x
               ((Module.finBasis ℝ E).cDualBasis k)),
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
           (show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0)
               ((Module.finBasis ℝ E) k) : TangentSpace I x))])
     (Finset.sum_congr rfl (fun k _ =>
       congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t)
         (by funext i; fin_cases i <;> rfl))) ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
           ((Module.finBasis ℝ E) j) *
         Tensor0SSpace.toModel D
           ![cometricLmodel (I := I) g₁ x
@@ -1430,7 +1421,7 @@ private lemma lieFirstOrder_match_p7 (g₀ g₁ : SmoothRiemannianMetric I M) (x
           (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k)))) ?_
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k)))) ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
   exact mul_comm _ _
@@ -1455,12 +1446,12 @@ private lemma lieFirstOrder_match_p8 (g₀ g₁ : SmoothRiemannianMetric I M) (x
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) l))
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k) := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
@@ -1470,14 +1461,14 @@ private lemma lieFirstOrder_match_p8 (g₀ g₁ : SmoothRiemannianMetric I M) (x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)),
           (show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0)
               ((Module.finBasis ℝ E) k) : TangentSpace I x))])
     (Finset.sum_congr rfl (fun k _ =>
       congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t)
         (by funext i; fin_cases i <;> rfl))) ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
           ((Module.finBasis ℝ E) j) *
         Tensor0SSpace.toModel D
           ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
@@ -1493,7 +1484,7 @@ private lemma lieFirstOrder_match_p8 (g₀ g₁ : SmoothRiemannianMetric I M) (x
         (cometricLmodel (I := I) g₁ x
           (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k)))) ?_
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k)))) ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
   exact mul_comm _ _
@@ -1518,7 +1509,7 @@ private lemma lieFirstOrder_match_p9 (g₀ g₁ g_bg : SmoothRiemannianMetric I 
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
               ((Module.finBasis ℝ E) k)) (m 0) := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
@@ -1570,7 +1561,7 @@ private lemma lieFirstOrder_match_p9 (g₀ g₁ g_bg : SmoothRiemannianMetric I 
               (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis j))] *
         g₁.inner x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) k)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) k)
             ((Module.finBasis ℝ E) j)) (m 0)))
     (Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun j _ => by
       rw [deTurckLieFirstOrderBackgroundCoefficientKernel_inner_neg (I := I) (M := M) g₁ g_bg x (m 0)
@@ -1592,18 +1583,18 @@ private lemma lieFirstOrder_match_p10 (g₀ g₁ : SmoothRiemannianMetric I M) (
       Tensor0SSpace.toModel D
         ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
           (show E from
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x))] := by
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x))] := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel D
         ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
           (show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               (cometricLmodel (I := I) g₁ x
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k)))
@@ -1634,18 +1625,18 @@ private lemma lieFirstOrder_match_p11 (g₀ g₁ : SmoothRiemannianMetric I M) (
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
             ((Module.finBasis ℝ E) l) := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel D
         ![(show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1)
               ((Module.finBasis ℝ E) k) : TangentSpace I x)),
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
           cometricLmodel (I := I) g₁ x
@@ -1656,7 +1647,7 @@ private lemma lieFirstOrder_match_p11 (g₀ g₁ : SmoothRiemannianMetric I M) (
         (by funext i; fin_cases i <;> rfl))) ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
           ((Module.finBasis ℝ E) j) *
         Tensor0SSpace.toModel D
           ![cometricLmodel (I := I) g₁ x
@@ -1672,7 +1663,7 @@ private lemma lieFirstOrder_match_p11 (g₀ g₁ : SmoothRiemannianMetric I M) (
         (cometricLmodel (I := I) g₁ x
           (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k)))) ?_
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k)))) ?_
   refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
   exact mul_comm _ _
 
@@ -1692,12 +1683,12 @@ private lemma lieFirstOrder_match_p12 (g₀ g₁ : SmoothRiemannianMetric I M) (
               (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)),
             (show E from
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) (m 0) : TangentSpace I x)),
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) (m 0) : TangentSpace I x)),
             ((Module.finBasis ℝ E) k)] := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   exact Finset.sum_congr rfl (fun k _ =>
     congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t)
@@ -1723,12 +1714,12 @@ private lemma lieFirstOrder_match_p13 (g₀ g₁ : SmoothRiemannianMetric I M) (
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) l))
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k) := by
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E),
@@ -1738,14 +1729,14 @@ private lemma lieFirstOrder_match_p13 (g₀ g₁ : SmoothRiemannianMetric I M) (
               ((Module.finBasis ℝ E).cDualBasis k)),
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
           (show E from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1)
               ((Module.finBasis ℝ E) k) : TangentSpace I x))])
     (Finset.sum_congr rfl (fun k _ =>
       congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t)
         (by funext i; fin_cases i <;> rfl))) ?_
   refine Eq.trans
     (b := ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
           ((Module.finBasis ℝ E) j) *
         Tensor0SSpace.toModel D
           ![cometricLmodel (I := I) g₁ x
@@ -1761,7 +1752,7 @@ private lemma lieFirstOrder_match_p13 (g₀ g₁ : SmoothRiemannianMetric I M) (
           (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k)))) ?_
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k)))) ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
   exact mul_comm _ _
@@ -1779,7 +1770,7 @@ private lemma lieFirstOrder_match_p14 (g₀ g₁ : SmoothRiemannianMetric I M) (
       ∑ k : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
           ![(show E from
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1) : TangentSpace I x)),
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1) : TangentSpace I x)),
             cometricLmodel (I := I) g₁ x
               (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)),
@@ -1787,7 +1778,7 @@ private lemma lieFirstOrder_match_p14 (g₀ g₁ : SmoothRiemannianMetric I M) (
   classical
   refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
     (connectionDifferenceSection (I := I) g₁ g₀)
-    (fun y u v => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
+    (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
   exact Finset.sum_congr rfl (fun k _ =>
     congrArg (fun t : Fin 3 → E => Tensor0SSpace.toModel D t)

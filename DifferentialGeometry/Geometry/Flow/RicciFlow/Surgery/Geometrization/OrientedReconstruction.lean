@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 def ComponentsGeometrize (M : ClosedOrientedManifold.{u} 3) : Prop :=
@@ -38,7 +38,7 @@ theorem componentsGeometrize_of_isEmpty (M : ClosedOrientedManifold.{u} 3)
 
 structure OrientedEventReconstruction {M Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M Q) where
-  data : GC.Surgery.CutCapSumData E
+  data : DifferentialGeometry.RicciFlow.Surgery.CutCapSumData E
   sourceComponent : data.Group ≃ ConnectedComponents M.Carrier
   comparison : (w : data.Group) → ClosedOrientedManifold.OrientedDiffeomorph
     (finiteConnectedSum ((data.factors w).map E.capped.component ++
@@ -51,9 +51,9 @@ namespace OrientedEventReconstruction
 variable {M Q : ClosedOrientedManifold.{u} 3} {E : SphericalCutCapTransition M Q}
 
 theorem target_slot_bijective (R : OrientedEventReconstruction E) :
-    Function.Bijective (GC.Surgery.presentationComponentEquiv E ∘
-      GC.Surgery.componentSlot R.data) :=
-  GC.Surgery.actual_target_slot_bijective R.data
+    Function.Bijective (DifferentialGeometry.RicciFlow.Surgery.presentationComponentEquiv E ∘
+      DifferentialGeometry.RicciFlow.Surgery.componentSlot R.data) :=
+  DifferentialGeometry.RicciFlow.Surgery.actual_target_slot_bijective R.data
 
 theorem componentsGeometrize (R : OrientedEventReconstruction E)
     (retained : ComponentsGeometrize Q)
@@ -63,7 +63,7 @@ theorem componentsGeometrize (R : OrientedEventReconstruction E)
     ComponentsGeometrize M := by
   have capped : ComponentsGeometrize E.capped := by
     intro K
-    rcases GC.Surgery.cap_component_retained_or_discarded E K with
+    rcases DifferentialGeometry.RicciFlow.Surgery.cap_component_retained_or_discarded E K with
       ⟨q, _, ⟨f⟩⟩ | ⟨d, _, ⟨f⟩⟩
     · exact geometrizes_of_orientedDiffeomorph f.symm (retained _)
     · exact geometrizes_of_orientedDiffeomorph f.symm (discarded _)
@@ -78,4 +78,4 @@ theorem componentsGeometrize (R : OrientedEventReconstruction E)
     exact cycles w (Nat.pos_of_ne_zero hn)
 
 end OrientedEventReconstruction
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

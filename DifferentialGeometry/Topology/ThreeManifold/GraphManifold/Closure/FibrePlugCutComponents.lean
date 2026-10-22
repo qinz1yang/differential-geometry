@@ -3,23 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugOpenSides
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapShell
 
-/-!
-The fixed bounded fibre plug produces actual cut and capped components on its same zero sphere.
-Ordinary side geometry discharges the cut hypotheses and assigns exactly one old port to each side.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.MixedBoundaryCertificate
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -154,7 +149,6 @@ theorem fibrePlugCutComponents_torus_owned (i : Fin 2) (t : Torus) :
       (((E.fibrePlugCutBoundary d hs hρ hρ1 hI hav).tori.source_eq _).symm.subset
         (zero_mem_halfCollarSource t)))
 
-
 set_option backward.isDefEq.respectTransparency false in
 theorem fibrePlugCutComponents_torus_mem_iff (r : Fin E.toTorus.externalCount) (i : Fin 2)
     (t : Torus) :
@@ -279,7 +273,6 @@ theorem fibrePlugCapComponents_torus_mem_iff (r : Fin E.toTorus.externalCount) (
     E.fibrePlugCapComponents_core_mem h hlin hc hn d hs heq hρ hρ1 hI hav]
   exact E.fibrePlugCutComponents_torus_mem_iff h hlin hc hn d hs heq hρ hρ1 hI hav r i t
 
-
 theorem fibrePlugCutSideEquiv_symm (t : Bool) :
     fibrePlugCutSideEquiv.symm t = if t then 0 else 1 := rfl
 
@@ -341,7 +334,6 @@ theorem fibrePlugCapComponents_one_port (i : Fin 2) :
       uniq r := Subtype.ext r.property }
   exact Nat.card_unique
 
-
 set_option backward.isDefEq.respectTransparency false in
 theorem fibrePlugCutComponents_offZero_mem (i : Fin 2)
     (x : (boundedPlugCutCarrier d hs).Carrier)
@@ -375,4 +367,4 @@ theorem fibrePlugCapComponents_wholeCap_owned (i : Fin 2) (x : ClosedCell 3) :
   rw [MixedBoundaryCertificate.boundedPlugWholeCap_eq]
   exact E.fibrePlugCapComponents_ball_owned h hlin hc hn d hs heq hρ hρ1 hI hav i _
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

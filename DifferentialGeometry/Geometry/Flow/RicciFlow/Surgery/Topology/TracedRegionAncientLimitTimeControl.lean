@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion
@@ -1012,4 +1012,4 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_i
     N, hV, hVF, φ, hφ, hφF, G, hG0, hG, ψ, hψ, hconv⟩
   exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hσ.2 (hR n).le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

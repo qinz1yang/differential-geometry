@@ -117,5 +117,4 @@ theorem contDiffOn_one_closure_of_conformal_pair
   dsimp only [A, Q, a, b, k]
   simpa only [← gradient_complex_re, ← gradient_complex_im, Complex.re_add_im, add_assoc] using hh
 
-
 end DifferentialGeometry.Analysis

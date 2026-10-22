@@ -9,22 +9,6 @@ import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamAreaCalculusWS
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalFamilyWS
 
-/-!
-# S-W-STAB G1：Morrey attainer 沿 parametrized 法向变分的 `area_variation_nonneg_WS`
-
-`u`（Morrey disk 的光滑到边界延拓 `U`）在光滑竞争者类
-`{v | DiskSmoothUpToBoundary v ∧ DiskWeakJordanTrace γ v ∧ range v ⊆ W}` 里面积极小（显式参数 `hmin`）。
-`F : ℝ × ℂ → M` 是 `U` 在 regular part `N`（`⊆` 开单位盘）里 `K = tsupport φ` 上的光滑变分、`K` 外不动：
-
-* `exists_competitor_WS`：`v_t := (z ↦ if z ∈ K then F(t, z) else U z)` 在闭盘上光滑、弱 Jordan trace 不变、
-  range 仍在 `W` 内，且 `Area(v_t) = ∫_{D̄ ∖ K} dens(U) + ∫_K dens(F_t)`；
-* `area_variation_nonneg_of_family_WS`：generic family 版；`a(t)` 在 `0` 局部极小 ⇒
-  `∫_K ∂_t dens(F_t) = 0`、`0 ≤ ∫_K ∂_t² dens(F_t)`（`ParamAreaCalculusWS`）；
-* `area_variation_nonneg_WS`：`F` 取 `ParamNormalFamilyWS` 的 geodesic 变分 `exp_{U z}(t φ ν)`。
-
-没有 embedding / injectivity / `mfderiv` 全盘单射假设：`hi` 只在 `N` 上（immersion on regular part）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -137,8 +121,6 @@ theorem exists_competitor_WS (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Se
         (Filter.eventually_of_mem (N.isOpen.mem_nhds (hKN hz)) (fun y hy => hUtN y hy))
 
 omit [FiniteDimensional ℝ E] in
-/-- **G1（generic family 版）.**  `q = u` 在光滑竞争者类里面积极小，`F` 是 `U` 的紧支撑光滑变分族
-（`K` 外不动）⇒ `a(t) = Area(v_t)` 在 `0` 局部极小 ⇒ 密度的一阶导积分为 `0`、二阶导积分 `≥ 0`。 -/
 theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M)
     (γ : freeLoop M) {u : C(closedDisk, M)} {U : ℂ → M}
     (hExt : SmoothDiskExtension (E := E) u U)
@@ -247,11 +229,6 @@ theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ,
     hK hTo hΩ₁ hsub hf h0T' C hlocmin
 
 open Riemannian.CovariantDerivativeAlong in
-/-- **G1 `area_variation_nonneg_WS`.**  Morrey attainer `u` 在光滑竞争者类
-`{v | DiskSmoothUpToBoundary v ∧ DiskWeakJordanTrace γ v ∧ range v ⊆ W}` 里面积极小（显式参数 `hmin`），
-`N ⊆` 开单位盘是 `U` 的 regular part（immersion），`φ ∈ C_c^∞(N)`：存在 geodesic 变分
-`F(t, z) = exp_{U z}(t φ ν)`（`ParamNormalFamilyWS`）使得面积函数 `a(t) = Area(v_t)` 在 `0` 局部极小，
-从而 `∫_K ∂_t dens = 0`、`0 ≤ ∫_K ∂_t² dens`（`K = tsupport φ`）。 -/
 theorem area_variation_nonneg_WS [T2Space M] (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)

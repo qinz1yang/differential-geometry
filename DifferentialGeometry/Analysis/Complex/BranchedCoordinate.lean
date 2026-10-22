@@ -212,7 +212,6 @@ private theorem powerCoordinate_fderiv {F : ℂ → ℂ} {a z : ℂ} {n : ℕ} {
   field_simp [hw, hK]
   linear_combination hv'
 
-/-- The normalized positive-power quotient lies in the principal logarithm domain nearby. -/
 theorem exists_ball_normalized_complex_power_mem_slitPlane
     {F : ℂ → ℂ} {a : ℂ} {n : ℕ} {C R : ℝ}
     (hn : 0 < n) (hC : 0 ≤ C) (hR : 0 < R)
@@ -235,7 +234,6 @@ theorem exists_ball_normalized_complex_power_mem_slitPlane
   change powerQuotient F a n z ∈ Complex.slitPlane at hq
   simpa only [powerQuotient, ite_eq_right hza] using hq
 
-/-- Off the center, the literal principal-root coordinate inherits real regularity. -/
 theorem contDiffAt_complex_power_root_coordinate
     {F : ℂ → ℂ} {a z : ℂ} {n : ℕ} {k : WithTop ℕ∞}
     (hF : ContDiffAt ℝ k F z) (hza : z ≠ a)
@@ -248,7 +246,6 @@ theorem contDiffAt_complex_power_root_coordinate
     simpa only [powerQuotient, ite_eq_right hza] using hQ
   simpa only [powerCoordinate_eq] using powerCoordinate_contDiffAt hF hza hq
 
-/-- A first-order perturbation of a positive complex power admits its literal local root coordinate. -/
 theorem exists_c1_coordinate_of_complex_power_remainders
     {F : ℂ → ℂ} {a : ℂ} {n : ℕ} {Cv Cd R : ℝ}
     (hn : 0 < n) (hR : 0 < R) (hCv : 0 ≤ Cv) (hCd : 0 ≤ Cd)
@@ -382,7 +379,6 @@ theorem exists_c1_coordinate_of_complex_power_remainders
       simpa only [mul_comm] using hp.symm
     rw [← hd]
     ring
-
 
 private theorem normalizedPowerDerivative_factor
     {F : ℂ → ℂ} {T : ℂ → (ℂ →L[ℝ] ℂ)} {a z : ℂ} {n : ℕ}
@@ -601,8 +597,6 @@ private theorem root2_powerQuotient_derivative_bound
       gcongr
     _ = Cd + (n : ℝ) * Cv := by rw [pow_succ]; field_simp
 
-/-- The literal normalized root coordinate has bounded actual second derivative off the
-center when the original derivative has a `C¹` real-linear coefficient. -/
 theorem exists_bounded_second_fderiv_complex_power_root_coordinate
     {F : ℂ → ℂ} {T : ℂ → (ℂ →L[ℝ] ℂ)} {a : ℂ} {n : ℕ} {Cv Cd R : ℝ}
     (hn : 0 < n) (hR : 0 < R) (hCv : 0 ≤ Cv) (hCd : 0 ≤ Cd)

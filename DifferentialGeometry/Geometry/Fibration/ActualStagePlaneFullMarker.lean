@@ -1,38 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
 import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 
-/-!
-# (FM*) on the enhanced stage planes: full marker and plane in the marker kernel
-
-Blueprint `master207B.tex`, GAF04 (`lem:fibration-actual-full-marker-contributors`, B:5896–5970)
-plane half; draft 59 §1.4 (D59-2). For a stage witness `A`, a marked chart `i` of the stage with a
-threshold-`7` core point `p`, `x = π_st𝓔⁰(p)`, and a cloud point `y ∈ S_st` in the contributor
-window `B̄(y, 80ε⁻¹r(y)) ∩ B(x, 8ε⁻¹r(x)) ≠ ∅` (`r = Σρ ∘ A.rsel x₀`, `Σ ≤ ε/10000`):
-
-  `v_i(y) = R_i` and `A.plane y ≤ ker v_i`.                                            (FM*)
-
-Route (draft §1.4, with the plateau step through (TG) instead of the unexported affine
-comparisons, sheet §0): (FD) with the RADIUS preimages (`gaf04_fd_projected`); transfer to the
-MODEL preimage `q = A.pre y` (block distance ⇒ (FV), full original marker at `q`); the radius ratio
-`ρ(i) ≥ .99ρ(a)` of the two constant-radius charts through `q` (`a = A.ref y`); (TG) of the model
-`Φ_a` at `q`, block `i` ⇒ the model's cutoff argument lies strictly in its plateau
-(`scaledCutoffBlock_arg_lt_of_close_PLN`) ⇒ the model marker is locally constant at `η_a(q)` ⇒
-`im DΦ_a(η_a q) ≤ ker v_i` (`egpModelGraph_marker_fderiv_GAFS`, …).
-
-* `plateau_numbers_PLN`, `smul_fullBlock_PLN`, `block_close_PLN`, `lift_block_close_PLN`,
-  `embed_block_close_PLN`.
-* `FirstStagePlanes_PLN.full_marker` (stage `0`, through the pruning `K_a`),
-  `EdgeStagePlanes_PLN.full_marker` (stage `1`), `SlimStagePlanes_PLN.full_marker` (stage `2`);
-  first halves `FirstStagePlanes_PLN.pre_plateau_PLN`, `SlimStagePlanes_PLN.pre_plateau_PLN`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNm {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -55,7 +29,6 @@ local instance instMetricNC14_PLNm {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNm {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -65,7 +38,6 @@ local instance instChartedNC14_PLNm {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNm {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -77,8 +49,6 @@ local instance instMetricCC14_PLNm {X : Type} [MetricSpace X] [ChartedSpace E3 X
 
 section Generic
 
-/-- The plateau numbers of (FM*): with `ℓ ≥ 1`, `s ≥ .99`, `0 ≤ e < 1/100`: `e < s` and
-`(351/49)ℓ + e/s ≤ 8ℓ(1 − e/s)`. -/
 theorem plateau_numbers_PLN {e s ℓ : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s) (he0 : 0 ≤ e)
     (he : e < 1 / 100) : e < s ∧ 351 / 49 * ℓ + e / s ≤ 8 * ℓ * (1 - e / s) := by
   have hs0 : 0 < s := by linarith
@@ -89,7 +59,6 @@ theorem plateau_numbers_PLN {e s ℓ : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 �
   have ht0 : 0 ≤ e / s := div_nonneg he0 hs0.le
   nlinarith
 
-/-- `r⁻¹ • (R·1 η, R·1) = (R/r η, R/r)` for a full-marker block. -/
 theorem smul_fullBlock_PLN {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (R r : ℝ) (η : F) :
     r⁻¹ • (WithLp.toLp 2 ((R * 1) • η, R * 1) : WithLp 2 (F × ℝ)) =
       WithLp.toLp 2 ((R / r) • η, R / r) := by
@@ -98,8 +67,6 @@ theorem smul_fullBlock_PLN {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
 
-/-- **(TG) at one block**: if `‖r⁻¹ • y − m‖ < e` in the block space and the `t`-block of `y` is the
-full-marker block `(R·1 η, R·1)` and that of `m` is `m_t`, then `‖(R/r η, R/r) − m_t‖ < e`. -/
 theorem block_close_PLN {y m : BlockSpace V} {r e R : ℝ} (t : κ) {η : V t}
     (h : ‖r⁻¹ • y - m‖ < e) (hy : y t = WithLp.toLp 2 ((R * 1) • η, R * 1)) :
     ‖(WithLp.toLp 2 ((R / r) • η, R / r) : WithLp 2 (V t × ℝ)) - m t‖ < e := by
@@ -110,8 +77,6 @@ theorem block_close_PLN {y m : BlockSpace V} {r e R : ℝ} (t : κ) {η : V t}
 
 end Generic
 
-/-- **The lifted block of an edge / slim chart**: if the `t`-block of `‖r⁻¹ • y − m‖ < e` has
-`y t = (R·1 planeAxis η, R·1)` and `m t = lift(b)`, then `‖(R/r η, R/r) − b‖ < e`. -/
 theorem lift_block_close_PLN {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : κ => ℝ²)}
     {r e R : ℝ} (t : κ) {η : ℝ} {b : WithLp 2 (ℝ × ℝ)} (h : ‖r⁻¹ • y - m‖ < e)
     (hy : y t = WithLp.toLp 2 ((R * 1) • planeAxis η, R * 1)) (hm : m t = blockLift_KC3 b) :
@@ -126,7 +91,6 @@ theorem lift_block_close_PLN {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ 
   rw [h2, hy, hm, h3, ← map_smul, ← map_sub, norm_blockLift_apply_KC3, smul_fullBlock_PLN] at h1
   exact lt_of_le_of_lt h1 h
 
-/-- **The embedded block of a slim chart** (`sgpBlockEmbed`, as `lift_block_close_PLN`). -/
 theorem embed_block_close_PLN {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : κ => ℝ²)}
     {r e R : ℝ} (t : κ) {η : ℝ} {b : WithLp 2 (ℝ × ℝ)} (h : ‖r⁻¹ • y - m‖ < e)
     (hy : y t = WithLp.toLp 2 ((R * 1) • planeAxis η, R * 1)) (hm : m t = sgpBlockEmbed b) :
@@ -148,10 +112,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **(FM\*) at the edge stage** (stage `1`): for an edge chart `i` with a threshold-`7` core point
-`p` (`p ∈ B(i, 100Δρ(i))`, `|η_i(p)| ≤ 7Δ`, `t(p) ≤ 7Δ`), `x = π₂𝓔⁰(p)`, and `y ∈ S₂` in the
-contributor window of the radius `Σρ ∘ A.rsel x₀` (`0 ≤ Σ ≤ ε_c/10000`): the edge marker of `i` is
-full at `y` and the plane `A.plane y` lies in its kernel. -/
 theorem EdgeStagePlanes_PLN.full_marker
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -178,7 +138,6 @@ theorem EdgeStagePlanes_PLN.full_marker
   have hri := hρ i.1
   have hpx' : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p =
       x := hpx
-  -- the two cloud points and their radius preimages
   have hp8 : p ∈ fc27EdgeSet P.toLocalChartFamily 8 := ⟨i, hpi, by linarith only [hηp, hΔ0], by linarith only [htp, hΔ0]⟩
   have hxT : x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1 := ⟨p, hp8, hpx⟩
   have hyT := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0.le 1 hy
@@ -191,7 +150,6 @@ theorem EdgeStagePlanes_PLN.full_marker
       (A.rsel x₀ x) = x := hsel x hxT
   have hry : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
       (A.rsel x₀ y) = y := hsel y hyT
-  -- (FD) with the radius preimages
   have hcutp : P.edge.cutoff i.1 p = 1 :=
     P.edge.cutoff_eq_one_of_le hΔ0 hi hpi (by linarith only [hηp, hΔ0])
       (by unfold cgpHeight at htp; linarith only [htp, hΔ0])
@@ -221,7 +179,6 @@ theorem EdgeStagePlanes_PLN.full_marker
     (fc27EdgeSet P.toLocalChartFamily 8) (fun q hq => hq) hε hσ hσε (hselm x hxT) (hselm y hyT) i
     hfullx hmeet'
   rw [hrx, hry] at hFD
-  -- the model preimage of `y`
   set q := A.pre ⟨y, hy⟩ with hqdef
   set a := A.ref ⟨y, hy⟩ with hadef
   obtain ⟨hqa, hηq, htq, hqy⟩ := A.pre_spec ⟨y, hy⟩
@@ -253,14 +210,12 @@ theorem EdgeStagePlanes_PLN.full_marker
       (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i)]
     change ρ i.1 * P.edge.cutoff i.1 q = ρ i.1
     rw [hcutq, mul_one]
-  -- the radius ratio of the two constant-radius charts through `q`
   have hra := hρ a.1
   have hC : Λ * (100 * Δ) ≤ 1 / 200 := by nlinarith only [hLΛ]
   have hratio := ratio_ge_of_common_point_PLN P.lipschitz_scale hΛ hra hri (mem_ball.mp hqa)
     (mem_ball.mp hdom') hC hC
   have hnum := plateau_numbers_PLN hΔ (s := ρ i.1 / ρ a.1)
     (by rw [le_div_iff₀ hra]; linarith only [hratio]) heg0 heg
-  -- (TG) at `q`, edge block of `i`
   have hTG := (A.model_tg a q hqa (by linarith only [hηq, hΔ0])
     (by linarith only [htq, hΔ0])).1
   rw [A.coord_eq a] at hηq hTG
@@ -291,11 +246,6 @@ theorem EdgeStagePlanes_PLN.full_marker
   rw [smul_eq_mul, Real.norm_eq_abs] at harg
   exact harg
 
-/-- **(FM\*), first stage, first half** (FD with the radius preimages, transfer to the model
-preimage): for a circle chart `i` with a threshold-`7` core point `p` (`p ∈ B(i, 200ρ(i))`,
-`‖η_i(p)‖ ≤ 7`), `x = 𝓔⁰(p)` and `y ∈ S₁` in the contributor window of the radius
-`Σρ ∘ A.rsel x₀` (`0 ≤ Σ ≤ ε_c/10000`): the model preimage `q = A.pre y` lies in the plateau of `i`
-(cutoff one, `q ∈ B(i, 200ρ(i))`, `‖η_i(q)‖ < 351/49`). -/
 theorem FirstStagePlanes_PLN.pre_plateau_PLN
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -383,11 +333,6 @@ theorem FirstStagePlanes_PLN.pre_plateau_PLN
   exact ⟨hcutq, hdom, lt_of_lt_of_eq hv (mul_one _)⟩
 
 open Classical in
-/-- **(FM\*) at the first stage** (stage `0`): for a circle chart `i` with a threshold-`7` core
-point `p` (`p ∈ B(i, 200ρ(i))`, `‖η_i(p)‖ ≤ 7`), `x = 𝓔⁰(p)` and `y ∈ S₁` in the contributor window
-of the radius `Σρ ∘ A.rsel x₀`
-    (`0 ≤ Σ ≤ ε_c/10000`): the circle marker of `i` is full at `y` and the
-plane `A.plane y = im D(K_a ∘ Φ_a)(η_a q)` lies in its kernel (through the SAME pruning `K_a`). -/
 theorem FirstStagePlanes_PLN.full_marker
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -464,13 +409,6 @@ theorem FirstStagePlanes_PLN.full_marker
   exact scaledCutoffBlock_arg_lt_of_close_PLN (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)
 
-/-- **(FM\*), slim stage, first half** (FD with the radius preimages, transfer to the model
-preimage): in the situation of `SlimStagePlanes_PLN.full_marker`, the model preimage `q = A.pre y`
-lies in the plateau of the slim chart `i` (cutoff one, `q ∈ B(i, 10⁶Δρ(i))`, `|η_i(q)| < 351ℓ/49`).
-For a slim chart `i` with a threshold-`7` core point
-`p` (`p ∈ B(i, 10⁶Δρ(i))`, `|η_i(p)| ≤ 7·10⁵Δ`), `x = π₃𝓔⁰(p)`, and `y ∈ S₃` in the contributor
-window of the radius `Σρ ∘ A.rsel x₀` (`0 ≤ Σ ≤ ε_c/10000`): the slim marker of `i` is full at `y`
-and the plane `A.plane y` lies in its kernel. -/
 theorem SlimStagePlanes_PLN.pre_plateau_PLN
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -576,10 +514,6 @@ theorem SlimStagePlanes_PLN.pre_plateau_PLN
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hdom' (by linarith only [hv, hΔ0])
   exact ⟨hcutq, hdom', hv⟩
 
-/-- **(FM\*) at the slim stage** (stage `2`): for a slim chart `i` with a threshold-`7` core point
-`p` (`p ∈ B(i, 10⁶Δρ(i))`, `|η_i(p)| ≤ 7·10⁵Δ`), `x = π₃𝓔⁰(p)`, and `y ∈ S₃` in the contributor
-window of the radius `Σρ ∘ A.rsel x₀` (`0 ≤ Σ ≤ ε_c/10000`): the slim marker of `i` is full at `y`
-and the plane `A.plane y` lies in its kernel. -/
 theorem SlimStagePlanes_PLN.full_marker
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)

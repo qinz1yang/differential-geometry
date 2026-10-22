@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
 variable {p : X} {q : Y} {z : Z} {ε δ R : ℝ}
@@ -71,4 +71,4 @@ theorem mapTargetBallIsometry_apply (f : KleinerLottApprox p q ε)
   classical
   simp only [mapTargetBallIsometry, dite_eq_left hx]
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
 
-/-!
-# Busemann convexity from squared-distance convexity (S-BUS metric kernel)
-
-Pure metric statements, no manifold:
-
-* `convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq`: if `t ↦ a t² - d(c s, σ t)²` is convex on
-  `D` for every point `c s` of a ray `c`, then the Busemann function of `c` is convex along `σ`
-  on `D`. Route: `F_s(t) = (a t² - d(c s, σ t)² + s²) / (2 s)` is convex and tends to
-  `busemann c (σ t)` as `s → ∞` (the smooth template is `convexOn_busemann_intrinsicGeodesic_unit`).
-* `convexOn_busemann_comp_of_convexOn_sq_sub_sq`: the frozen interface form (`a = 1`, `D = ℝ`).
-* `convexOn_rayExhaustion_comp`: if every Busemann function of a ray from `o` is convex along `σ`,
-  so is the ray exhaustion `rayExhaustion o`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +13,6 @@ open DifferentialGeometry.Geometry.Topology
 
 variable {X : Type*} [MetricSpace X]
 
-/-- **S-BUS kernel, general speed.** If `t ↦ a t² - d(c s, σ t)²` is convex on `D` for every
-`s`, the Busemann function of the ray `c` is convex along `σ` on `D`. -/
 theorem convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq {c : ℝ≥0 → X} (hc : Isometry c)
     {σ : ℝ → X} {a : ℝ} {D : Set ℝ}
     (hσ : ∀ s : ℝ≥0, ConvexOn ℝ D (fun t => a * t ^ 2 - dist (c s) (σ t) ^ 2)) :
@@ -59,9 +43,6 @@ theorem convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq {c : ℝ≥0 → X} (hc
     (((hlim x).const_mul p).add ((hlim y).const_mul q))
     (Eventually.of_forall fun s => (hF s).2 hx hy hp hq hpq)
 
-/-- **S-BUS kernel (frozen interface form).** If `t² - d(y, σ t)²` is convex for every point `y`
-of the ray, the Busemann function of the ray is convex along `σ`. Supplier of the hypothesis for
-a finite metric: CM-CHAIN's `convexOn_sq_sub_sq_dist_geodesicFlow_finite`. -/
 theorem convexOn_busemann_comp_of_convexOn_sq_sub_sq
     {c : ℝ≥0 → X} (hc : Isometry c) {σ : ℝ → X}
     (hσ : ∀ s : ℝ≥0, ConvexOn ℝ univ (fun t => t ^ 2 - dist (c s) (σ t) ^ 2)) :
@@ -69,8 +50,6 @@ theorem convexOn_busemann_comp_of_convexOn_sq_sub_sq
   convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq hc (a := 1)
     (fun s => (hσ s).congr fun t _ => by rw [one_mul])
 
-/-- The ray exhaustion `rayExhaustion o` is convex along `σ` on `D` as soon as the Busemann
-function of every ray from `o` is. -/
 theorem convexOn_rayExhaustion_comp (o : X) {σ : ℝ → X} {D : Set ℝ} (hD : Convex ℝ D)
     (h : ∀ c : ℝ≥0 → X, Isometry c → c 0 = o → ConvexOn ℝ D (fun t => busemann c (σ t))) :
     ConvexOn ℝ D (fun t => rayExhaustion o (σ t)) := by

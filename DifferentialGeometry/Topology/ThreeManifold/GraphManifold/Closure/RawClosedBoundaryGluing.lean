@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawBoundaryGluing
 
-/-!
-Actual closed gluing of two bounded raw carriers through their genuine boundary-port pairing,
-with the closed quotient atlas, orientation and local raw refinement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (C D : CompactCarrier.{u})
   (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
@@ -27,7 +22,7 @@ private theorem rawClosedBoundaryPieces
     (hcut : K = C.withBoundarySum D hC hD)
     (hcomponents : (hcut ▸ DK) = rawBoundarySumComponents C D hC hD)
     (RC : RawGraphPresentation C) (RD : RawGraphPresentation D) :
-    ∀ i, Nonempty (RawGraphPresentation (GC.Topology.componentCarrier K DK i)) := by
+    ∀ i, Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier K DK i)) := by
   subst K
   cases hcomponents
   intro i
@@ -85,4 +80,4 @@ theorem exists_closedRawBoundaryGluing
   exact ⟨δ, hδ, hδ1, Q, T, hcut, hcomponents, hpairing, T.externalCount_eq_zero,
     exists_rawGraphPresentation_of_rawPieces T R, e, hsquare⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

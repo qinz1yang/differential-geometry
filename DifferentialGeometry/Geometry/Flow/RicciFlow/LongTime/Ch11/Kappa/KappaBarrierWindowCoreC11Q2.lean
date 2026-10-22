@@ -1,42 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularMinimizerEndpointBarrier
 
-/-!
-# K3 窗口化：树内 surgery action barrier 的局部版（O-CH11-KAPPA2 G1 核心，后缀 `_C11Q2`）
-
-树内屏障 `exists_uniform_regularMinimizerEndpoint_of_regularizedCost_lt`
-（`Surgery/Topology/RegularMinimizerEndpointBarrier:22`）对**所有** event 要 `δ(time j.succ) ≤ δ₀`、
-`neckRadius ≤ ρ`（`hasCanonicalCutoffRecords` 的全局形），并对 `t` 之前**所有** stage 要标量时间导数
-控制 `HistoryScalarDerivativeBoundBefore`。本文件把整条 wrapper 链
-（`…inserted_cap_birth…` → `…nonregular_node…` → `…regularCrossing_of_sum…` →
-`…minimizer_of_regularizedCost_lt…` → 顶层）逐条重写成**窗口形**：只对时钟窗口
-`[t − E², t]` 内的 event / stage 要求
-* `δ(time j.succ) ≤ δ₀`、`neckRadius(time j.succ) ≤ ρ`（`t − E² ≤ time j.succ ≤ t`）；
-* 标量时间导数控制（stage 起点 `time j ≥ t − E²`）。
-
-关键事实（读证明得出，不是新数学）：最内层 `exists_uniform_canonical_cap_birth_action_lower_bound`
-（`CapWindowAction:1537`）本来就只对坏 event `i` **之后**、`activeStage t` 之前的 event / stage 取
-`δ` 与导数控制，而坏 event `i` 被曲线在时钟 `[0, v] ⊆ [0, E]` 内穿过，故
-`t − E² ≤ t − v² ≤ time i.succ < t`——所以窗口化只改 wrapper，证明逐字照搬
-（`hδ j` / `hρp j` / `hderiv` 处补上窗口成员证明）。常数 `(δ₀, ε₀, R₀, m₀)` 与树内完全相同
-（同一组 `obtain`），依赖 `(A, E, r₀, qcan, Λ, ρ, Ctime)` 与初始数据的 `a₀`——**绝对尺度**；
-尺度一致性见 `KappaBarrierWindowC11Q2.lean`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- 窗口内 stage 的标量导数控制 ⇒ 闭端点（`s ≤ t`）版本（`abs_derivWithin_stageScalar_le_of_le_…`
-的窗口形）。 -/
 theorem abs_derivWithin_stageScalar_le_of_window_C11Q2 (H : ObservedHistory.{u})
     {C : ℝ≥0} {q t w : ℝ}
     (hderiv : ∀ (j : Fin (H.eventCount + 1)) (y : (H.stage j).Carrier), w ≤ H.time j →
@@ -54,8 +30,6 @@ theorem abs_derivWithin_stageScalar_le_of_window_C11Q2 (H : ObservedHistory.{u})
   · exact H.abs_derivWithin_stageScalar_le_of_forall_Ioo j hs y
       (fun r hr hqr => hderiv j y hw r ⟨hr.1, hr.2.trans hs.2⟩ (hr.2.trans_eq heq) hqr) hq
 
-/-- 窗口成员：`time i.succ ≤ time j.castSucc` 与 `j.succ ≤ activeStage t` ⇒ `time j.succ` 在
-`[time i.succ, t]` 内。 -/
 theorem time_succ_mem_window_C11Q2 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     {w : ℝ} (i j : Fin H.eventCount) (hw : w ≤ H.time i.succ) (hij : i.succ ≤ j.castSucc)
     (hj : j.succ ≤ H.activeStage t) :
@@ -64,8 +38,6 @@ theorem time_succ_mem_window_C11Q2 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) 
       (H.time_strictMono.monotone j.castSucc_lt_succ.le)),
     (H.time_strictMono.monotone hj).trans (H.activeStage_time_le t)⟩
 
-/-- **窗口形 inserted-cap-birth 下界**（`…_of_inserted_cap_birth_of_derivative_before` 的局部版）：
-`δ` / `neckRadius` / 导数控制只在时钟窗口 `[t − E², t]` 内要求。常数与树内同一组。 -/
 theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q2
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -154,7 +126,6 @@ theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q2
     hqminq p hball first hfirst v hv hvE hlower hstart
     alpha halpha hint hscalar hrecent hnode z hpast
 
-/-- **窗口形 non-regular node 下界**（`…_of_nonregular_node_of_derivative_before` 的局部版）。 -/
 theorem exists_window_sum_action_gt_of_nonregular_node_C11Q2
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -261,7 +232,6 @@ theorem exists_window_sum_action_gt_of_nonregular_node_C11Q2
 open private exists_contMDiff_family_action_lt from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
 
-/-- **窗口形 regular crossing**（`…regularCrossing_of_sum_stageRegularizedAction_lt…` 的局部版）。 -/
 theorem exists_window_regularCrossing_of_sum_action_lt_C11Q2
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -366,8 +336,6 @@ theorem exists_window_regularCrossing_of_sum_action_lt_C11Q2
     (by simpa only [ho, hn] using hbad)
   exact (not_lt_of_ge hbetaSmall.le) hlarge
 
-/-- **窗口形极小曲线 regular crossing**（`…minimizer_of_regularizedCost_lt_of_derivative_before` 的
-局部版）：`regularizedCost < A` ⇒ 极小曲线存在且每个 event 是 regular crossing。 -/
 theorem exists_window_regularCrossing_minimizer_C11Q2
     (A E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -454,11 +422,6 @@ theorem exists_window_regularCrossing_minimizer_C11Q2
     hfixed hscalarInitial t hδ hρp hderiv p hball first hle v hv hvE hpast hscalar
     gamma hgamma hint hrecent hnode hsmall i hf hl (hcanonical i hf hl)
 
-/-- **窗口形顶层屏障**（`exists_uniform_regularMinimizerEndpoint_of_regularizedCost_lt` 的局部版）：
-`a₀` 由初始数据 `(P₀, g₀)` 取（`exists_pos_fixedHamiltonIveyRegion_for_identified_histories`）；
-对 `(E, A, r₀, qcan, Λ, ρ, Ctime)` 给 `(δ₀, ε₀, R₀, m₀)`；records / 参数显式给出（不经全局
-`hasCanonicalCutoffRecords`）；`δ ≤ δ₀`、`neckRadius ≤ ρ` 只对窗口 `[t − E², t]` 内 event，导数控制
-只对起点 `≥ t − E²` 的 stage。 -/
 theorem exists_window_regularMinimizerEndpoint_C11Q2
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
@@ -499,4 +462,4 @@ theorem exists_window_regularMinimizerEndpoint_C11Q2
   exact hbarrier H parameters hm hradius haccuracy hrecenter records hstart.1 hstart.2 t hδ hρp
     hderiv p hball first hle v hvE (fun i _ _ b => hcanonical i b) q hcost
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

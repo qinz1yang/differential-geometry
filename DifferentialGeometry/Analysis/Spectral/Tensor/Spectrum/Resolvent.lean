@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -35,14 +34,12 @@ noncomputable def tensorResolventL2 (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (TensorH1ComplToTensorL2 (I := I) (M := M) g r s).comp
     (tensorResolvent (I := I) (M := M) g r s)
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorResolventL2_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (f : TensorL2 r s g) :
     tensorResolventL2 (I := I) (M := M) g r s f =
       TensorH1ComplToTensorL2 (I := I) (M := M) g r s
         (tensorResolvent (I := I) (M := M) g r s f) := rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma inner_tensorResolventL2_eq_inner_tensorResolvent
@@ -57,7 +54,6 @@ private lemma inner_tensorResolventL2_eq_inner_tensorResolvent
   rw [← hvar]
   exact real_inner_comm _ _
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventL2_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -69,7 +65,6 @@ theorem tensorResolventL2_symm
       ⟪tensorResolventL2 (I := I) (M := M) g r s h, f⟫_ℝ from real_inner_comm _ _]
   rw [inner_tensorResolventL2_eq_inner_tensorResolvent (I := I) (M := M) g r s h f]
   exact real_inner_comm _ _
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventL2_isSelfAdjoint

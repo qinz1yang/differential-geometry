@@ -4,35 +4,22 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Positivity
 
-/-!
-# Finite acyclic parameter selection (FC46)
-
-Finitely many positive parameters ordered by an acyclic relation `r` (`r j i`: `j` is chosen before `i`).
-At each node, once the predecessor values are fixed, the admissible set either contains every positive number
-below finitely many positive upper bounds, or every positive number above finitely many lower bounds, or is a
-supplied set with a positive element.  Then all constraints have a simultaneous positive solution.
--/
-
 set_option autoImplicit false
 
 open Set
 
 namespace DifferentialGeometry.Analysis.ParameterSelection
 
-/-- The admissible set of a node with finitely many positive strict upper bounds has a positive element. -/
 theorem exists_pos_mem_of_upper_bounds {A : Set ℝ} (U : Finset ℝ) (hU : ∀ b ∈ U, 0 < b)
     (hA : {x | 0 < x ∧ ∀ b ∈ U, x < b} ⊆ A) : (A ∩ Ioi 0).Nonempty := by
   obtain ⟨x, hx, hxb⟩ := U.exists_pos_lt_bounds id hU
   exact ⟨x, hA ⟨hx, hxb⟩, hx⟩
 
-/-- The admissible set of a node with finitely many finite lower bounds has a positive element. -/
 theorem exists_pos_mem_of_lower_bounds {A : Set ℝ} (L : Finset ℝ)
     (hA : {x | ∀ b ∈ L, b < x} ⊆ A) : (A ∩ Ioi 0).Nonempty := by
   obtain ⟨x, hx⟩ := (insert 0 L).exists_gt_bounds id
   exact ⟨x, hA fun b hb => hx b (Finset.mem_insert_of_mem hb), hx 0 (Finset.mem_insert_self 0 L)⟩
 
-/-- **FC46.** Finite acyclic parameter selection: upper-bound nodes, lower-bound nodes and nodes with a supplied
-nonempty admissible set (for every positive predecessor tuple) have a simultaneous positive assignment. -/
 theorem exists_positive_parameters_of_acyclic {ι : Type*} [Finite ι] {r : ι → ι → Prop}
     (hr : ∀ i, ¬ Relation.TransGen r i i) (A : ∀ i, (∀ j, r j i → ℝ) → Set ℝ)
     (hA : ∀ i (v : ∀ j, r j i → ℝ), (∀ j hj, 0 < v j hj) →
@@ -51,8 +38,6 @@ theorem exists_positive_parameters_of_acyclic {ι : Type*} [Finite ι] {r : ι �
       exact ⟨x, hx, hxA⟩)
   exact ⟨f, hpos, hf⟩
 
-/-- Consumer: a three-parameter chain `c₃ ≺ Δ ≺ Λ` of the register's shape
-(`c₃ < 1/1000`; `Δ > 100` and `Δ > 1/c₃`; `Λ < 1/(10⁶ Δ)` and `Λ < c₃`). -/
 theorem exists_chain_parameters :
     ∃ f : Fin 3 → ℝ, (∀ i, 0 < f i) ∧ f 0 < 1 / 1000 ∧ 100 < f 1 ∧ 1 / f 0 < f 1 ∧
       f 2 < 1 / (1000000 * f 1) ∧ f 2 < f 0 := by

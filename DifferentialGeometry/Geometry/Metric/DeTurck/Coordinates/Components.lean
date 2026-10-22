@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -9,8 +9,7 @@ open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 namespace DeTurckLinearization
 
 open DifferentialGeometry.Integral.Measure
@@ -111,6 +110,5 @@ theorem chartDeTurckVFComp_differentiableAt_interior
     (isOpen_interior.mem_nhds hy)
 
 end DeTurckLinearization
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

@@ -75,7 +75,6 @@ theorem exists_local_dirichlet_second_weak_derivative_of_timeH1
     (Icc c d) v (hη.of_le (by simp)) hηc hΩ₀ hηone hδ hroom
     (fun k h _ hh => hbound v f ℓ β w hwmass hwderiv hpair hsource k h hh)
 
-
 omit [T2Space M] [CompactSpace M] in
 private theorem exists_uniform_inv_gram_sum_lower_bound
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}

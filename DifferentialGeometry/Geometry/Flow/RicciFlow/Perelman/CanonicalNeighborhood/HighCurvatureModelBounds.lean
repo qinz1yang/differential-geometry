@@ -20,11 +20,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -87,7 +87,6 @@ theorem strict_model_witness_open (S : SolutionOn (I := I3) (M := M) D)
       exact ⟨hq, hW⟩
   rw [heq]
   exact hU.inter hbase
-
 
 theorem selected_countersequence_of_radius_failure {eps small kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) (hsmall : 0 < small) (hs : small ≤ eps)
@@ -575,7 +574,7 @@ theorem fixed_kappa_compactness {kappa : ℝ} (hkappa : 0 < kappa)
         ∃ F : PointedRiemannianConvergenceMaps
           (({ interval := fun _ => ancientTimeInterval, term := X } : FlowSequence).atTime 0)
           (L.atTime 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S := by
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.exists_ancientKappa_fixed_kappa_compactness_captured
+  exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_ancientKappa_fixed_kappa_compactness_captured
     hkappa X hX hbase
 
 theorem kappa_universal_derivatives (a b : ℕ) :
@@ -583,7 +582,7 @@ theorem kappa_universal_derivatives (a b : ℕ) :
       ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
         IsAncientKappaSolution kappa P → PointedFlowScalarAtBase P 1 →
         ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C :=
-  DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.exists_kappa_universal_derivatives a b
+  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_kappa_universal_derivatives a b
 
 theorem high_curvature_derivatives (a b : ℕ) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧
@@ -618,4 +617,4 @@ theorem high_curvature_derivatives (a b : ℕ) :
   · exact (show riemannianEDistOf (I := I3) (S.base.metric t) x y <
       ENNReal.ofReal (eta / Real.sqrt (S.scalar t x)) from hy).le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

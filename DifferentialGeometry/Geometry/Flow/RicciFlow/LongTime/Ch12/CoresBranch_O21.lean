@@ -3,24 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EmptyCoresPost
 
 set_option autoImplicit false
 
-/-! CH12-O21 G3 — `exists_bufferedCores_O21`: both scalar branches.
-Negative branch (`EventuallyNegativeScalar_S13 F`): `exists_bufferedCores_of_cover_O21` on the
-H4/HPI06/HPI07 family `hfam`.  Non-negative branch: `bufferedPersistentCores_count_zero_of_slice_empty_S37`
-(count 0; `base` from `hHG03`, vacuous). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **H5, sheet S5 verbatim**, both branches.  `hslice` / `hevent`: S37 G2 shapes (S37 / S38 + S50);
-`hfam`: the frozen O21 family input (cover form) under the negative branch. -/
 theorem exists_bufferedCores_O21 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hslice : ¬ EventuallyNegativeScalar_S13 F →
       ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -73,4 +66,4 @@ theorem exists_bufferedCores_O21 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · obtain ⟨B, -⟩ := bufferedPersistentCores_count_zero_of_slice_empty_S37 F K (hslice hneg) hevent
     exact ⟨B, ⟨fun i => Classical.choice (hHG03 _)⟩⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong (covDerivAlong)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 theorem ProductCurve.cover_covariantDerivative_of_boundaryless {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -60,4 +60,4 @@ theorem ProductCurve.cover_covariantDerivative_of_boundaryless {E : Type*}
   rw [hcur, ProductCurve.Dx]
   exact hsplit.trans (by rw [hflat]; rfl)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

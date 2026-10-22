@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceSt
 import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-/-!
-# Zero faces: compatibility with the regular-level structure and match with the selected model
-
-Lane C14-ZSP35b; external review 70 §4, disposition D70-5 (b) and (c). Kernel forms.
-
-* (b) `regularLevel_diffeomorph_of_param_ZSP35`: if `f : M → ℝ` is smooth and regular at `c` and
-  `e : S → M` is a smooth embedding of a boundaryless surface onto `{f = c}`, the corestriction of
-  `e` is a DIFFEOMORPHISM onto the level with its natural `regularFiberChartedSpace` (the identity
-  identification of the standard parametrization and the regular-level smooth structure is smooth
-  both ways).
-* (c) `image_frontier_discCore_ZSP35` and, for the four core types,
-  `PointSoulCoreSublevel.frontier_model_boundary_ZSP35`, `CircleSoulCoreSublevel.…`,
-  `ProjectiveSoulCoreSublevel.…`, `KleinSoulCoreSublevel.…`: the contract holds with the extra
-  clause `Ψ '' frontier A = {‖(D⁻¹ y).2‖ = T₀}` — the face is exactly the preimage, under the
-  contract's OWN `Ψ`, of the actual boundary of the disc core of the SAME soul bundle of the
-  selected model (not another embedded surface of the same type).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,10 +32,6 @@ variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimens
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
 
-/-- **Compatibility with the natural regular-level structure** (review 70 §4, D70-5 (b)): if a
-smooth `f : M → ℝ` is regular at `c` and `e : S → M` is a smooth embedding of a boundaryless
-surface onto `{f = c}` (`dim S = dim M − 1`), then the corestriction of `e` is a DIFFEOMORPHISM onto
-the level with its natural `regularFiberChartedSpace` structure. -/
 theorem regularLevel_diffeomorph_of_param_ZSP35 (f : M → ℝ) (c : ℝ)
     (hf : ContMDiff I3 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = c → Surjective (mfderiv I3 𝓘(ℝ, ℝ) f x)) {e : S → M}
@@ -102,8 +80,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
   {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
 
-/-- The ambient partial diffeomorphism carries the frontier of a closed set carried onto a disc
-core exactly onto the top level of that core. -/
 theorem image_frontier_discCore_ZSP35
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) Nc ∞) {T₀ : ℝ} (hT₀ : 0 < T₀)
     (Ψ : PartialDiffeomorph I3 I3 M Nc ∞) {A : Set M} (hA : IsClosed A) (hAs : A ⊆ Ψ.source)
@@ -124,12 +100,6 @@ section Match
 variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M]
   {Nc : Type} [TopologicalSpace Nc] [ChartedSpace E3 Nc] {A : Set M}
 
-/-- **Match with the SELECTED model boundary, D³ (point soul)** (review 70 §4,
-    D70-5 (c)): the contract of
-`PointSoulCoreSublevel` holds with the additional clause that the contract's OWN ambient partial
-diffeomorphism `Ψ` carries `frontier A` exactly onto the boundary level `{‖(D⁻¹ y).2‖ = T₀}` of
-the disc core of the SAME soul bundle `D` of the selected model (so the standard parametrizations
-of `LPA05SublevelFaceStandardParam` are parametrizations of that actual model boundary). -/
 theorem PointSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h :
     PointSoulCoreSublevel Nc A) :
   ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
@@ -153,12 +123,6 @@ theorem PointSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h
   exact ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA,
       image_frontier_discCore_ZSP35 D hT₀ Ψ hA hAs hΨA, hrest⟩
 
-/-- **Match with the SELECTED model boundary, S¹ × D² (circle soul)** (review 70 §4,
-    D70-5 (c)): the contract of
-`CircleSoulCoreSublevel` holds with the additional clause that the contract's OWN ambient partial
-diffeomorphism `Ψ` carries `frontier A` exactly onto the boundary level `{‖(D⁻¹ y).2‖ = T₀}` of
-the disc core of the SAME soul bundle `D` of the selected model (so the standard parametrizations
-of `LPA05SublevelFaceStandardParam` are parametrizations of that actual model boundary). -/
 theorem CircleSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h :
     CircleSoulCoreSublevel Nc A) :
   ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
@@ -173,23 +137,16 @@ theorem CircleSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (
     A ⊆ Ψ.source ∧ Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T₀} ∧
       Ψ '' frontier A = {y | ‖(D.symm y).2‖ = T₀} ∧
     letI := discCoreChartedSpace D hd T₀ hT₀
-    ∃ Φ : Diffeomorph GC.GraphManifold.solidTorusCarrier.{0}.model
-        (morseModelWithCornersHalfSpace 2) GC.GraphManifold.solidTorusCarrier.{0}.Carrier
+    ∃ Φ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.model
+        (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.Carrier
         {y : Nc // ‖(D.symm y).2‖ ≤ T₀} ∞,
-      ∀ y : GC.GraphManifold.solidTorusCarrier.{0}.Carrier,
-        GC.GraphManifold.cliffordHeight (y : GC.GraphManifold.solidTorusSet.{0}).val = 0 ↔
+      ∀ y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.Carrier,
+        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0}).val = 0 ↔
           ‖(D.symm (Φ y).val).2‖ = T₀ := by
   obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA, hrest⟩ := h
   exact ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA,
       image_frontier_discCore_ZSP35 D hT₀ Ψ hA hAs hΨA, hrest⟩
 
-/-- **Match with the SELECTED model boundary, ℝP³ ∖ int D³ (surface soul)** (review 70 §4,
-    D70-5 (c)): the contract of
-`ProjectiveSoulCoreSublevel` holds with the additional clause that the contract's OWN ambient
-    partial
-diffeomorphism `Ψ` carries `frontier A` exactly onto the boundary level `{‖(D⁻¹ y).2‖ = T₀}` of
-the disc core of the SAME soul bundle `D` of the selected model (so the standard parametrizations
-of `LPA05SublevelFaceStandardParam` are parametrizations of that actual model boundary). -/
 theorem ProjectiveSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h :
     ProjectiveSoulCoreSublevel Nc A) :
   ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace E2 B) (_ : IsManifold (𝓡 2) ∞ B)
@@ -216,12 +173,6 @@ theorem ProjectiveSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed 
   exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀,
       Ψ, hAs, hΨA, image_frontier_discCore_ZSP35 D hT₀ Ψ hA hAs hΨA, hrest⟩
 
-/-- **Match with the SELECTED model boundary, D(o(K)) (surface soul)** (review 70 §4,
-    D70-5 (c)): the contract of
-`KleinSoulCoreSublevel` holds with the additional clause that the contract's OWN ambient partial
-diffeomorphism `Ψ` carries `frontier A` exactly onto the boundary level `{‖(D⁻¹ y).2‖ = T₀}` of
-the disc core of the SAME soul bundle `D` of the selected model (so the standard parametrizations
-of `LPA05SublevelFaceStandardParam` are parametrizations of that actual model boundary). -/
 theorem KleinSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h :
     KleinSoulCoreSublevel Nc A) :
   ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace E2 B) (_ : IsManifold (𝓡 2) ∞ B)
@@ -239,8 +190,8 @@ theorem KleinSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h
       Ψ '' frontier A = {y | ‖(D.symm y).2‖ = T₀} ∧
       letI := discCoreChartedSpace D hd T₀ hT₀
       ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {y : Nc // ‖(D.symm y).2‖ ≤ T₀} GC.Seifert.mobiusBundleSet.{0} ∞,
-        ∀ y, ‖(D.symm y.val).2‖ = T₀ ↔ GC.Seifert.mobiusBundleFunction (Φ y).val = 0 := by
+          {y : Nc // ‖(D.symm y).2‖ ≤ T₀} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} ∞,
+        ∀ y, ‖(D.symm y.val).2‖ = T₀ ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ y).val = 0 := by
   obtain ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀,
       Ψ, hAs, hΨA, hrest⟩ := h
   exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀,

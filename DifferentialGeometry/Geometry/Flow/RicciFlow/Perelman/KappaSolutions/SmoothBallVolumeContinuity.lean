@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Metric Set
 open scoped ENNReal Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -206,6 +206,6 @@ theorem smooth_segBall_vol_cont [RiemannianBundle (fun x : M => TangentSpace I x
   dsimp only [F, A, D, q, S]
   with_unfolding_all exact harea.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

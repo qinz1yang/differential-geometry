@@ -1,30 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudget
 
-/-!
-# `N_b` and `c_w` for every admissible selection under CFS12's interior condition only
-
-Blueprint `master207B.tex`, CFS11 (LM) and `N_b` (B:2451–2472) and CFS12's weight bound
-(B:2536–2545), for an ARBITRARY finite selection `I ⊆ S` with disjoint balls `B(x_i, r_i)` (the
-selection made inside CFS15 at GAF01's buffer `b = Ξ(Γ)⁻¹`), under CFS12's interior condition
-`δ((80B + 31)b + 2) < 1` only, NOT CFS11's (DS) `δ ≤ d_b` (which is needed only for CFS11's own
-greedy selection, `stage_cloud_budget_kernel_GAFS3`). (DS) implies the interior condition
-(`ds_interior_GAFS3`), so these statements are strictly more general on the selection part.
-
-* `stage_selection_budget_kernel_GAFS3`: `c_w ≥ 0` depending only on `k, b`; for every cloud
-  `S ⊆ S̃` with positive radius, `k`-planes, (MCb) on `S`, the (CS) tests at quality `δ` with the
-  interior condition, and every finite disjoint selection `I ⊆ S`: `|J| ≤ N_b`, (LM), and under
-  the tube inclusion `Σ_i ‖Dw_i‖ ≤ c_w / r_x`.
-* `nb_cw_stage_selection_GAFS3`: the same on `LocalChartPacketsC14` at every stage, `c_w = cw st b`
-  chosen before the family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,13 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **`N_b` and `c_w` for every admissible selection, kernel.** For `k` and `b ≥ 1` there is
-`c_w ≥ 0` (depending only on `k, b`) such that for every cloud `S ⊆ S̃` in a finite-dimensional
-Euclidean space with positive radius, `k`-planes, (MCb) on `S` at the buffer `128b` with
-`B = 5/3`, the (CS) tests at a quality `δ > 0` with `δ((80B + 31)b + 2) < 1`, and every finite
-selection `I ⊆ S` with disjoint balls: `|J| ≤ N_b = ⌈(1 + 2·(5/3)·165·b)^k⌉` and (LM) for the
-reference ball `B(x, 30br_x)` of every `x ∈ S`, and under the tube inclusion
-`Σ_i ‖Dw_i‖ ≤ c_w / r_x` on `B(x, 8br_x)`. -/
 theorem stage_selection_budget_kernel_GAFS3 (k : ℕ) (bb : ℝ) :
     ∃ cw : ℝ, 0 ≤ cw ∧ (1 ≤ bb →
       ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -90,7 +65,6 @@ theorem stage_selection_budget_kernel_GAFS3 (k : ℕ) (bb : ℝ) :
       nlinarith
   · exact hW H S St hSSt r plane hdim hr δc hδ hint hscale hcloud I hI hIS hdisj htube x hx y hy
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -100,7 +74,6 @@ local instance instMetricNC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -110,7 +83,6 @@ local instance instChartedNC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -120,14 +92,6 @@ local instance instMetricCC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **`N_b` and `c_w` for every admissible selection on the actual stage clouds.** There is
-`c_w : Fin 3 → ℝ → ℝ`, `c_w st b ≥ 0` for `b ≥ 1`, chosen before the family, such that on every
-`LocalChartPacketsC14` in FC07's range, at every stage `st`, for every selection `sel` of preimages
-over `S̃_st`, `0 < Σ` with `128bΣ ≤ 1/5`, quality `Γ > 0` with CFS12's interior condition
-`Γ((80B + 31)b + 2) < 1` and planes of the stage dimension with the (CS) tests at quality `Γ`
-(radius `r = Σρ ∘ sel`): for every finite selection `I ⊆ S_st` with disjoint balls,
-`|J| ≤ N_b = ⌈(1 + 2·(5/3)·165·b)^{k_st}⌉` and (LM), and under the tube inclusion
-`Σ_i ‖Dw_i‖ ≤ c_w st b / r_x` on `B(x, 8br_x)`. -/
 theorem nb_cw_stage_selection_GAFS3 :
     ∃ cw : Fin 3 → ℝ → ℝ, ∀ st : Fin 3, ∀ bb : ℝ, 1 ≤ bb → 0 ≤ cw st bb ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
 import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -13,7 +14,6 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
-
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -26,7 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {x : M}
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
-
 @[simp]
 theorem ricciFromRm13At_eq_contract_trace
     (Rm13 : Tensor13At (I := I) (M := M) x) :
@@ -34,7 +33,6 @@ theorem ricciFromRm13At_eq_contract_trace
       (contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
         (scalarOne0S (I := I) x) := by
   rfl
-
 
 theorem rm04LowersRm13At_convention
     (g : SmoothRiemannianMetric I M)
@@ -46,7 +44,6 @@ theorem rm04LowersRm13At_convention
       Rm13 (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) W))
         (vec3 X Y Z) :=
   h X Y Z W
-
 
 omit [FiniteDimensional ℝ E] in
 theorem tensor04StandardAt_convention
@@ -74,16 +71,13 @@ theorem ricciFromRm13At_rm04_first_trace_convention
     (I := I) g basis gInv hinv Rm13 Rm04 hLower i j
   simpa using h
 
-
 namespace Realized
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 theorem rm04RealizesConnection_convention
     (g : SmoothRiemannianMetric I M)
@@ -109,8 +103,6 @@ theorem rm04StandardRealizesConnection_convention
 end Realized
 
 namespace DimensionThree
-
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

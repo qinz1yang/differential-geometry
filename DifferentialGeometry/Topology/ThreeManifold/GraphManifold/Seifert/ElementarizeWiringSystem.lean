@@ -1,37 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSeam
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
 
-/-!
-# Piece systems from synchronised product pieces
-
-Lane P1W (P1 wiring), bookkeeping part of tier T2.
-
-A `SyncedData W` lists product pieces `map x : Q_x × S¹ → W` (smooth, injective, bijective
-differential, covering `W`) indexed by a finite type, seams indexed by a finite type with a left
-and a right side each, and external sides, such that every side occurs exactly once. Each seam
-carries a flow of `W` synchronising both collars at one common rate (`sync_left`, `sync_right`),
-the two side tori have the same image and the flow sweep is injective; then `exists_syncedSeam`
-gives the seam chart and the matching. Two pieces meet only on the zero section of a seam
-(`overlap`), and the pieces are local diffeomorphisms at the external tori.
-
-`SyncedData.toSystem` renumbers pieces, seams and external sides by `Fintype.equivFin` and returns
-the `EmbeddedPieceSystem W`; sides are transported by `Equiv.sigmaCongrLeft`
-(`SyncedData.map_collar_symm`). A `ComponentRefinement` of a component of a torus presentation is
-a piece system of that component with its ports (one component's share of a `PieceRefinement`);
-`SyncedData.toComponentRefinement` builds it from synced data whose external collars are the port
-collars, and `PieceRefinement.ofComponents` collects one per component.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 structure SyncedData (W : CompactCarrier.{u}) where
   ι : Type
@@ -58,10 +37,10 @@ structure SyncedData (W : CompactCarrier.{u}) where
   flow_add : ∀ c s t x, flow c (s + t) x = flow c s (flow c t x)
   rate : ℝ
   sync_left : ∀ c t v s (hs : 0 ≤ s), s < 1 →
-    map (side c true).1 ((base _).collar (side c true).2 (t, halfPoint s hs), v) =
+    map (side c true).1 ((base _).collar (side c true).2 (t, halfSpacePoint s hs), v) =
       flow c (-(rate * s)) (map (side c true).1 ((base _).collar (side c true).2 (t, halfZero), v))
   sync_right : ∀ c t v s (hs : 0 ≤ s), s < 1 →
-    map (side c false).1 ((base _).collar (side c false).2 (t, halfPoint s hs), v) =
+    map (side c false).1 ((base _).collar (side c false).2 (t, halfSpacePoint s hs), v) =
       flow c (rate * s) (map (side c false).1 ((base _).collar (side c false).2 (t, halfZero), v))
   range_eq : ∀ c, range (sideTorus (base (side c true).1) (side c true).2 (map (side c true).1)) =
     range (sideTorus (base (side c false).1) (side c false).2 (map (side c false).1))
@@ -119,10 +98,10 @@ theorem exists_seam (c : S.γ) :
         (sideTorus (S.base (S.side c true).1) (S.side c true).2 (S.map (S.side c true).1) y.1)) ∧
       (∀ t s (hs : s ≤ 0), -1 < s →
         Sm (t, s) = S.map (S.side c true).1 ((S.base _).collar (S.side c true).2
-          (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
+          (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
       (∀ t s (hs : 0 ≤ s), s < 1 →
         Sm (t, s) = S.map (S.side c false).1 ((S.base _).collar (S.side c false).2
-          ((m t).1, halfPoint s hs), (m t).2)) ∧
+          ((m t).1, halfSpacePoint s hs), (m t).2)) ∧
       (∀ y ∈ Sm.target, W.model.IsInteriorPoint y) ∧
       ∀ t, sideTorus (S.base (S.side c false).1) (S.side c false).2 (S.map (S.side c false).1)
         (m t) =
@@ -143,10 +122,10 @@ theorem seam_spec (c : S.γ) :
         (sideTorus (S.base (S.side c true).1) (S.side c true).2 (S.map (S.side c true).1) y.1)) ∧
       (∀ t s (hs : s ≤ 0), -1 < s →
         S.seam c (t, s) = S.map (S.side c true).1 ((S.base _).collar (S.side c true).2
-          (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
+          (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
       (∀ t s (hs : 0 ≤ s), s < 1 →
         S.seam c (t, s) = S.map (S.side c false).1 ((S.base _).collar (S.side c false).2
-          ((S.matching c t).1, halfPoint s hs), (S.matching c t).2)) ∧
+          ((S.matching c t).1, halfSpacePoint s hs), (S.matching c t).2)) ∧
       (∀ y ∈ (S.seam c).target, W.model.IsInteriorPoint y) ∧
       ∀ t, sideTorus (S.base (S.side c false).1) (S.side c false).2 (S.map (S.side c false).1)
         (S.matching c t) =
@@ -221,9 +200,9 @@ theorem toSystem_external_collar (e : Fin S.toSystem.externalCount)
 
 end SyncedData
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -242,8 +221,8 @@ def PieceRefinement.ofComponents (R : ∀ i, T.ComponentRefinement i) : T.PieceR
 
 variable {T}
 
-def _root_.GC.Seifert.Wiring.SyncedData.toComponentRefinement {i : Fin T.components.count}
-    (S : GC.Seifert.Wiring.SyncedData (T.Component i)) (port : S.ε ≃ T.OwnedSide i)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.SyncedData.toComponentRefinement {i : Fin T.components.count}
+    (S : DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.SyncedData (T.Component i)) (port : S.ε ≃ T.OwnedSide i)
     (hport : ∀ e p, p ∈ halfCollarSource →
       Subtype.val (S.map (S.ext e).1 ((S.base _).collar (S.ext e).2 (p.1.1, p.2), p.1.2)) =
         T.sideCollar (port e).val p) :
@@ -253,4 +232,4 @@ def _root_.GC.Seifert.Wiring.SyncedData.toComponentRefinement {i : Fin T.compone
   port_collar l p hp := (congrArg Subtype.val (S.toSystem_external_collar l _ _)).trans
     (hport _ p hp)
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

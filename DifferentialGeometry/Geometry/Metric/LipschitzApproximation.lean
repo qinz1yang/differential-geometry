@@ -59,7 +59,6 @@ private theorem exists_positive_le_on_isCompact
     intro x hx
     exact (hne ⟨x, hx⟩).elim
 
-
 theorem exists_contMDiff_approx_with_mvfderiv_bound_of_local
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (L : ℝ)

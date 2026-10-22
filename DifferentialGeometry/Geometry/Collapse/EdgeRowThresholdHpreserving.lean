@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
 
-/-!
-# LFR28 row, threshold form, with the `H`-preserving trivialization
-
-`edgeSourceSlab_disk_bundle_threshold_Hpreserving`: `edgeSourceSlab_disk_bundle_threshold` (same
-parameter order, hypotheses and proof) through the `H`-preserving sequence form: the trivialization
-`Θ'` of clause (2) moreover preserves `H` near `{H = 4Δ}` and is the restriction of a smooth flow `D`
-of an open `U ⊆ O` translating `f` on `{f = 0, H ≤ 4Δ + r'}` (both sides of the rim) and preserving
-`H` on `{|H - 4Δ| < r'}`. The end disks `{f = a}`, `{f = b}` are the slices `t = a, b`
-(`f (Θ' (z, t)) = t`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -44,7 +33,6 @@ local instance nezero_finrank_euclidean_three_thrH_LFR28ROW2 :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **LFR28 (the whole source edge disk bundle), threshold form.** See the module docstring. -/
 theorem edgeSourceSlab_disk_bundle_threshold_Hpreserving {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)
@@ -234,7 +222,6 @@ theorem edgeSourceSlab_disk_bundle_threshold_Hpreserving {Δ σ ε μ τ : ℝ} 
     rfl
   have hpt : ∀ i, j i q = p (φ i) := fun i => (hbase i).2
   have hβφ : ∀ i, β (φ i) ≤ 1 / (1000 * Δ) := fun i => (hβc (φ i)).le
-  -- the curvature bound `κs = 1/(100Δ)` on `B(p, 1000Δ)`
   have hsec' : ∀ i, ∀ z ∈ ball (j i q) (1000 * Δ),
       SectionalBoundedBelowAt (g (φ i)) z (-(1 / (100 * Δ)) ^ 2) := by
     intro i z hz
@@ -281,6 +268,5 @@ theorem edgeSourceSlab_disk_bundle_threshold_Hpreserving {Δ σ ε μ τ : ℝ} 
     (fun i => (hpt i).symm ▸ hfval (φ i)) (fun i => (hpt i).symm ▸ hftest (φ i))
   obtain ⟨i, hi⟩ := hEv.exists
   exact hC (φ i) (hpt i ▸ hi)
-
 
 end DifferentialGeometry.Geometry.Collapse

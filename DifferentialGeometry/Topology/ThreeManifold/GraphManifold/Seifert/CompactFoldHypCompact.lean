@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 
-/-!
-# Compactness of the hyperbolic compact triangle
-
-Lane CF-H, tier 3 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §6, curvature `-1`).
-In the Klein coordinate `klein z = 2z/(1 + |z|²)` the side function of wall 2 is
-`(1 + |z|²)/2` times an affine function of `klein z` (`wallSide_two_klein`), and those of walls
-0, 1 are positive multiples of linear ones, so the triangle is a Euclidean triangle in the Klein
-coordinate with vertices `0`, `klein v₂`, `klein v₁`. Writing a point as a convex combination of
-the vertices (`bary_bound_aux`) bounds `‖klein z‖` by the larger of `‖klein vⱼ‖`; since
-`r ↦ 2r/(1 + r²)` is increasing on `[0, 1]` (`frac_mono`, `le_of_klein_le`) this gives
-`‖z‖ ≤ max (‖v₁‖, ‖v₂‖) < 1` on the triangle (`norm_le_of_mem`). Hence the triangle is the
-intersection of a closed ball inside the disc with three closed half-planes
-(`triangle_eq_closed`) and is compact (`isCompact_triangle`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +8,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -228,4 +212,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

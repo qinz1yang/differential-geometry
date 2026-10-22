@@ -2,35 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
 import DifferentialGeometry.Analysis.Integration.Measure.Boundary
 import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
-/-!
-# Volume transfer through a cusp collar (statement V.1)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` (`0 ≤ δ < 1`) and a Borel set `S ⊆ T² × [0, 100)`:
-
-`(1 - δ)^{3/2} μ_H(S) ≤ vol_g(e(S)) ≤ (1 + δ)^{3/2} μ_H(S)`,  `dμ_H = e^{-z} dA_{g_T} dz`
-
-(`CuspEmbedding.volume_transfer`, the interface `V_volume_transfer` verbatim).
-
-Proof (design D4). One half-open fundamental domain: `cuspAngleSet S` is the set of `v ∈ ℝ³` with
-angles in `(-π, π]²` and `cuspAngleParam v ∈ S`.
-* Measure side (`setLIntegral_cuspAngleSet_eq`): `μ_H(S) = ∫_{cuspAngleSet S} c e^{-v₂} ρ_T dmodelHaar`
-  — the torus area in angle coordinates (`riemannianVolumeMeasure_torus_eq_map`), `map_prod_map`,
-  `prod_withDensity_left`, and the Haar normalisation `smul_modelHaar_eq_map_prod` with the same
-  constant `c` as the density.
-* Positive heights (`CuspEmbedding.volume_transfer_of_pos`): the injective `C¹` area formula for
-  `Ψ = e ∘ cuspAngleParam` on `cuspAngleSet S` and the pointwise density comparison
-  `CuspEmbedding.paramDensity_cuspAngle_bounds`.
-* Height `0`: the slice `T² × {0}` is `μ_H`-null (product with a Lebesgue-null set) and its image
-  lies in `∂W` (`boundary_preimage`), which is `vol_g`-null
-  (`CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero`). V.1 is not used circularly.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set MeasureTheory Function
-open DifferentialGeometry DifferentialGeometry.Integral.Measure GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Real
 
@@ -43,23 +20,22 @@ private local instance instMeasE₂ : MeasurableSpace E₂ := borel E₂
 private local instance instBorelE₂ : BorelSpace E₂ := ⟨rfl⟩
 private local instance instMeasE₃ : MeasurableSpace E₃ := borel E₃
 private local instance instBorelE₃ : BorelSpace E₃ := ⟨rfl⟩
-private local instance instMeasTorus : MeasurableSpace Torus := borel Torus
-private local instance instBorelTorus : BorelSpace Torus := ⟨rfl⟩
+private local instance instMeasTorus : MeasurableSpace Topology.Torus := borel Topology.Torus
+private local instance instBorelTorus : BorelSpace Topology.Torus := ⟨rfl⟩
 
-/-- The angle-coordinate preimage of `S ⊆ T² × ℝ` over the fundamental domain `(-π, π]²`. -/
-def cuspAngleSet (S : Set (Torus × ℝ)) : Set E₃ :=
+def cuspAngleSet (S : Set (Topology.Torus × ℝ)) : Set E₃ :=
   {v | (cuspCoordEquiv v).1 ∈ torusAngleDomain ∧
     (torusAngleParam (cuspCoordEquiv v).1, v 2) ∈ S}
 
-theorem measurableSet_prod_of_borel {S : Set (Torus × ℝ)}
-    (hS : MeasurableSet[borel (Torus × ℝ)] S) : MeasurableSet S := by
-  rwa [BorelSpace.measurable_eq (α := Torus × ℝ)]
+theorem measurableSet_prod_of_borel {S : Set (Topology.Torus × ℝ)}
+    (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) : MeasurableSet S := by
+  rwa [BorelSpace.measurable_eq (α := Topology.Torus × ℝ)]
 
 theorem measurable_prodMap_torusAngleParam :
-    Measurable (Prod.map torusAngleParam id : E₂ × ℝ → Torus × ℝ) :=
+    Measurable (Prod.map torusAngleParam id : E₂ × ℝ → Topology.Torus × ℝ) :=
   measurable_torusAngleParam.prodMap measurable_id
 
-theorem cuspAngleSet_eq_preimage (S : Set (Torus × ℝ)) :
+theorem cuspAngleSet_eq_preimage (S : Set (Topology.Torus × ℝ)) :
     cuspAngleSet S = cuspCoordEquiv ⁻¹'
       (Prod.map torusAngleParam id ⁻¹' S ∩ torusAngleDomain ×ˢ univ) := by
   ext v
@@ -67,25 +43,24 @@ theorem cuspAngleSet_eq_preimage (S : Set (Torus × ℝ)) :
     cuspCoordEquiv_apply_snd]
   exact and_comm
 
-theorem measurableSet_cuspAngleSet {S : Set (Torus × ℝ)}
-    (hS : MeasurableSet[borel (Torus × ℝ)] S) : MeasurableSet (cuspAngleSet S) := by
+theorem measurableSet_cuspAngleSet {S : Set (Topology.Torus × ℝ)}
+    (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) : MeasurableSet (cuspAngleSet S) := by
   rw [cuspAngleSet_eq_preimage]
   exact cuspCoordEquiv.continuous.measurable
     ((measurable_prodMap_torusAngleParam (measurableSet_prod_of_borel hS)).inter
       (measurableSet_torusAngleDomain.prod MeasurableSet.univ))
 
-theorem preimage_cuspAngleSet (S : Set (Torus × ℝ)) :
+theorem preimage_cuspAngleSet (S : Set (Topology.Torus × ℝ)) :
     cuspCoordEquiv.symm ⁻¹' cuspAngleSet S =
       Prod.map torusAngleParam id ⁻¹' S ∩ torusAngleDomain ×ˢ univ := by
   rw [cuspAngleSet_eq_preimage, ← preimage_comp]
   simp
 
-/-- **The cusp measure in angle coordinates (V.1, step 5, measure side).** -/
-theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Torus)
-    {S : Set (Torus × ℝ)} (hS : MeasurableSet[borel (Torus × ℝ)] S) :
+theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Topology.Torus)
+    {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) :
     ∫⁻ v in cuspAngleSet S, ENNReal.ofReal (cuspAngleConstant * (Real.exp (-v 2) *
         paramDensity gT torusAngleParam (cuspCoordEquiv v).1)) ∂(modelHaar (E := E₃)) =
-      ((@Measure.prod Torus ℝ (borel Torus) _ (riemannianVolumeMeasure torusModel Torus gT)
+      ((@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
         volume).withDensity fun p => ENNReal.ofReal (Real.exp (-p.2))) S := by
   set ρ : E₂ → ℝ := paramDensity gT torusAngleParam with hρ
   have hρc : Continuous ρ := continuous_paramDensity_torusAngleParam gT
@@ -95,7 +70,6 @@ theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Tor
       ((Real.continuous_exp.comp continuous_snd.neg).mul (hρc.comp continuous_fst)).measurable
   have hS' := measurableSet_prod_of_borel hS
   have hK := measurableSet_cuspAngleSet hS
-  -- the source side
   have hL : ∫⁻ v in cuspAngleSet S, ENNReal.ofReal (cuspAngleConstant * (Real.exp (-v 2) *
       ρ (cuspCoordEquiv v).1)) ∂(modelHaar (E := E₃)) =
       ∫⁻ w in Prod.map torusAngleParam id ⁻¹' S ∩ torusAngleDomain ×ˢ univ, F w
@@ -105,8 +79,7 @@ theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Tor
     refine lintegral_congr fun v => ?_
     rw [ENNReal.ofReal_mul cuspAngleConstant_nonneg]
     rfl
-  -- the target side
-  have hμ0 : @Measure.prod Torus ℝ (borel Torus) _ (riemannianVolumeMeasure torusModel Torus gT)
+  have hμ0 : @Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
       volume = Measure.map (Prod.map torusAngleParam id)
         ((((modelHaar (E := E₂)).restrict torusAngleDomain).withDensity
           fun u => ENNReal.ofReal (ρ u)).prod volume) := by
@@ -116,7 +89,7 @@ theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Tor
     ENNReal.measurable_ofReal.comp hρc.measurable
   have hρm1 : Measurable fun w : E₂ × ℝ => ENNReal.ofReal (ρ w.1) :=
     ENNReal.measurable_ofReal.comp (hρc.comp continuous_fst).measurable
-  have hexpm : Measurable fun p : Torus × ℝ => ENNReal.ofReal (Real.exp (-p.2)) :=
+  have hexpm : Measurable fun p : Topology.Torus × ℝ => ENNReal.ofReal (Real.exp (-p.2)) :=
     ENNReal.measurable_ofReal.comp (Real.continuous_exp.comp continuous_snd.neg).measurable
   have hexpm' : Measurable fun w : E₂ × ℝ => ENNReal.ofReal (Real.exp (-w.2)) :=
     ENNReal.measurable_ofReal.comp (Real.continuous_exp.comp continuous_snd.neg).measurable
@@ -138,8 +111,8 @@ theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Tor
 
 universe u
 
-theorem image_lift_eq_image_cuspAngleSet (S : Set (Torus × ℝ)) :
-    (fun p : Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S = cuspAngleParam '' cuspAngleSet S := by
+theorem image_lift_eq_image_cuspAngleSet (S : Set (Topology.Torus × ℝ)) :
+    (fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S = cuspAngleParam '' cuspAngleSet S := by
   ext q
   constructor
   · rintro ⟨p, hp, rfl⟩
@@ -174,21 +147,20 @@ theorem injOn_cuspAngleParam :
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {δ : ℝ} {X : Set W.Carrier}
 
-/-- **V.1 at positive heights.** -/
 theorem CuspEmbedding.volume_transfer_of_pos (e : CuspEmbedding W g K δ X) (hδ0 : 0 ≤ δ)
-    (hδ : δ < 1) {S : Set (Torus × ℝ)} (hS : MeasurableSet[borel (Torus × ℝ)] S)
+    (hδ : δ < 1) {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S)
     (hSd : ∀ p ∈ S, 0 < p.2 ∧ p.2 < cuspDepth) :
     ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2)) *
-        ((@Measure.prod Torus ℝ (borel Torus) _
-          (riemannianVolumeMeasure torusModel Torus e.cusp.torusMetric) volume).withDensity
+        ((@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _
+          (riemannianVolumeMeasure torusModel Topology.Torus e.cusp.torusMetric) volume).withDensity
             fun p => ENNReal.ofReal (Real.exp (-p.2))) S ≤
         riemannianVolumeMeasure W.model W.Carrier g
-          (e.toFun '' ((fun p : Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S)) ∧
+          (e.toFun '' ((fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S)) ∧
       riemannianVolumeMeasure W.model W.Carrier g
-          (e.toFun '' ((fun p : Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S)) ≤
+          (e.toFun '' ((fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S)) ≤
         ENNReal.ofReal ((1 + δ) ^ ((3 : ℝ) / 2)) *
-        ((@Measure.prod Torus ℝ (borel Torus) _
-          (riemannianVolumeMeasure torusModel Torus e.cusp.torusMetric) volume).withDensity
+        ((@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _
+          (riemannianVolumeMeasure torusModel Topology.Torus e.cusp.torusMetric) volume).withDensity
             fun p => ENNReal.ofReal (Real.exp (-p.2))) S := by
   set gT := e.cusp.torusMetric
   set KS := cuspAngleSet S with hKSdef
@@ -211,7 +183,7 @@ theorem CuspEmbedding.volume_transfer_of_pos (e : CuspEmbedding W g K δ X) (hδ
         (a₁ := ⟨_, cuspAngleParam_mem_cuspDomain hvU.2⟩)
         (a₂ := ⟨_, cuspAngleParam_mem_cuspDomain hv'U.2⟩) h)
     exact injOn_cuspAngleParam ⟨hv.1, hvU.1.le⟩ ⟨hv'.1, hv'U.1.le⟩ h1
-  have hT : e.toFun '' ((fun p : Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S) =
+  have hT : e.toFun '' ((fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S) =
       (e.toFun ∘ cuspAngleParam) '' KS := by
     rw [image_lift_eq_image_cuspAngleSet, image_comp]
   have hvol := riemannianVolumeMeasure_image_eq g hUo hKm hKU hΨ hinj
@@ -238,46 +210,41 @@ theorem riemannianVolumeMeasure_boundary_carrierModel_eq_zero (k : CarrierModel)
     rw [h, measure_empty]
   | withBoundary => exact riemannianVolumeMeasure_boundary_eq_zero g
 
-/-- The boundary of a compact carrier is a Riemannian null set. -/
 theorem CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) :
     riemannianVolumeMeasure W.model W.Carrier g (W.model.boundary W.Carrier) = 0 :=
   riemannianVolumeMeasure_boundary_carrierModel_eq_zero W.kind g
 
-theorem measurableSet_borel_of_prod {S : Set (Torus × ℝ)} (hS : MeasurableSet S) :
-    MeasurableSet[borel (Torus × ℝ)] S := by
-  rwa [BorelSpace.measurable_eq (α := Torus × ℝ)] at hS
+theorem measurableSet_borel_of_prod {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet S) :
+    MeasurableSet[borel (Topology.Torus × ℝ)] S := by
+  rwa [BorelSpace.measurable_eq (α := Topology.Torus × ℝ)] at hS
 
-/-- The height-`0` slice is null for the cusp measure. -/
-theorem cuspMeasure_height_zero_eq_zero (gT : SmoothRiemannianMetric torusModel Torus)
-    {S : Set (Torus × ℝ)} (hS : ∀ p ∈ S, p.2 = 0) :
-    ((@Measure.prod Torus ℝ (borel Torus) _ (riemannianVolumeMeasure torusModel Torus gT)
+theorem cuspMeasure_height_zero_eq_zero (gT : SmoothRiemannianMetric torusModel Topology.Torus)
+    {S : Set (Topology.Torus × ℝ)} (hS : ∀ p ∈ S, p.2 = 0) :
+    ((@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
         volume).withDensity fun p => ENNReal.ofReal (Real.exp (-p.2))) S = 0 := by
   have hsub : S ⊆ univ ×ˢ {0} := fun p hp => ⟨mem_univ _, hS p hp⟩
-  have h0 : (@Measure.prod Torus ℝ (borel Torus) _ (riemannianVolumeMeasure torusModel Torus gT)
+  have h0 : (@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
       volume) (univ ×ˢ {0}) = 0 := by
     rw [Measure.prod_prod, Real.volume_singleton, mul_zero]
   exact withDensity_absolutelyContinuous _ _ (measure_mono_null hsub h0)
 
-/-- **Volume transfer through a cusp collar (statement V.1).** For a Borel set `S` of heights in
-`[0, 100)`, `vol_g(e(S))` is the cusp measure `μ_H(S)`, `dμ_H = e^{-z} dA_{g_T} dz`, up to the factors
-`(1 ∓ δ)^{3/2}`. -/
 theorem CuspEmbedding.volume_transfer (e : CuspEmbedding W g K δ X) (hδ0 : 0 ≤ δ) (hδ : δ < 1)
-    {S : Set (Torus × ℝ)} (hS : MeasurableSet[borel (Torus × ℝ)] S)
+    {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S)
     (hSd : ∀ p ∈ S, 0 ≤ p.2 ∧ p.2 < cuspDepth) :
-    let μH := (@Measure.prod Torus ℝ (borel Torus) _
-      (riemannianVolumeMeasure torusModel Torus e.cusp.torusMetric) volume).withDensity
+    let μH := (@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _
+      (riemannianVolumeMeasure torusModel Topology.Torus e.cusp.torusMetric) volume).withDensity
         fun p => ENNReal.ofReal (Real.exp (-p.2))
-    let T : Set W.Carrier := e.toFun '' ((fun p : Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S)
+    let T : Set W.Carrier := e.toFun '' ((fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S)
     ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2)) * μH S ≤
         riemannianVolumeMeasure W.model W.Carrier g T ∧
       riemannianVolumeMeasure W.model W.Carrier g T ≤
         ENNReal.ofReal ((1 + δ) ^ ((3 : ℝ) / 2)) * μH S := by
   intro μH T
-  set L : Torus × ℝ → CuspHalfSpace := fun p => (p.1, halfSpaceOneLift p.2) with hL
-  set Sp := S ∩ {p : Torus × ℝ | 0 < p.2} with hSp
-  set S0 := S ∩ {p : Torus × ℝ | p.2 = 0} with hS0
-  have hSp_m : MeasurableSet[borel (Torus × ℝ)] Sp :=
+  set L : Topology.Torus × ℝ → CuspHalfSpace := fun p => (p.1, halfSpaceOneLift p.2) with hL
+  set Sp := S ∩ {p : Topology.Torus × ℝ | 0 < p.2} with hSp
+  set S0 := S ∩ {p : Topology.Torus × ℝ | p.2 = 0} with hS0
+  have hSp_m : MeasurableSet[borel (Topology.Torus × ℝ)] Sp :=
     measurableSet_borel_of_prod ((measurableSet_prod_of_borel hS).inter
       (measurableSet_lt measurable_const measurable_snd))
   have hpos := e.volume_transfer_of_pos hδ0 hδ hSp_m fun p hp => ⟨hp.2, (hSd p hp.1).2⟩

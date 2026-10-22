@@ -5,48 +5,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.TimeD
 
 set_option autoImplicit false
 
-/-!
-# 局部 κ 线端到端：只剩 `hW`、`hB`、`hscale` 三条（S-CH11-KDATA G3，后缀 `_C11KD`）
-
-`pre841Data_of_three_C11KD`：`nonempty_pre841Data_of_native_C11Q2`（`Kappa/KappaEndToEndC11Q2`）
-的包装。数据 binder 全部换成 narrow tuple（`exists_w1_params_timeDerivative_C12X` 的合取项）：
-
-* `N` ⇐ `nativeDataOfSupplies_C11KD`；`hδ`：`δ := q.delta`，`le_rfl`；`hacc` ⇐
-  `largerBallAccuracySupply_diagonal_C11S`（`α := diagonalAccuracy_C11S q.delta`）；`hκ` ⇐
-  `blockKappa_pos_C11KD`（`κ := blockKappa_C11KD`，`hB` 以它陈述，`D` 自由）；
-* `hsmallScale` ⇐ `hsmallScale_of_wideSupply_C11KD`（吃 `localKappaWideSupply_of_native_C11Q2` 的
-  结论、tuple 的 P3 / hprof / canonical window、GAP-2 `q.modelAccuracy ≤ epsilon0_C11KD …`）；
-* 剩下的 K 链前提只有 `hW`（WeightedMinBound，KAPPA2 G1/G2）、`hB`（`SeedRegularBlock`，URE，KAPPA2
-  Q3-G3）、`hscale`（δ₀ 尺度，FINECAP）；以及 PRE841 的种子 / 窗口 / 距离数据（调用输入，不属 native 数据）。
-
-`tupleData_of_chain_C11KD`：任一 `PreparedSpatialChain`（+ astra 对角导数的逐步 retention 数据）
-给出 wrapper 的全部 tuple 数据 binder（同一个 `(F, q, records)`，`Ctime = Γ.Ctime`，
-`C1 C2` 取 `Γ` 的 `max` 形，使 GAP-2 的 `ε₀` 在 `F` 之前确定）；
-`pre841Data_of_chain_C11KD`：两者复合，`hW hB hscale` 与种子数据之外无其它前提。
--/
-
 noncomputable section
 
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- block 常数 `blockKappa_C11KD` 逐字就是 KAPPA2 Q3-G3 的 URE 常数 `ureBlockKappa_C11Q3`
-（`hB` 的 `κ` 与 URE 产出对齐）。 -/
 theorem blockKappa_eq_ure_C11KD : blockKappa_C11KD = ureBlockKappa_C11Q3 :=
   rfl
 
-/-- **端到端只剩 `hW hB hscale`**：`nonempty_pre841Data_of_native_C11Q2` 的数据 binder
-（`N / hκ / hδ / hacc / hsmallScale`）由 narrow tuple 的数据合取项 + 树内引理给出。 -/
 theorem pre841Data_of_three_C11KD (ε C1 C2 : ℝ) {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {Cw Db : ℝ → ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Cw Db : ℝ → ℝ} {Ctime : ℝ≥0}
     (records : CutoffRecords_C11S F q)
     (hP3 : CollarWindowSupply_C11E.{u} q) (hprof : ModelConstraintsSupply_C11E q εProf_C11E.{u})
     (hacc₀ : q.modelAccuracy ≤ epsilon0_C11KD ε C1 C2 P)
@@ -117,19 +93,12 @@ theorem pre841Data_of_three_C11KD (ε C1 C2 : ℝ) {P : OrientedThreeStage.{u}} 
       hrecent) hW hB blockKappa_pos_C11KD (fun _ _ => le_rfl) hscale hacc hA hκ' hsmallScale
     ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 
-/-! ## chain 层：`PreparedSpatialChain` 给出 wrapper 的全部 tuple 数据 binder -/
-
-/-- tuple 里 canonical 常数 `C1`（`w1_of_preparedSpatialChain_C11A` 的取法）。 -/
 def chainC1_C11KD (Γ : ClosedBirthConstants) : ℝ :=
   max Γ.C1s Γ.Cbirth
 
-/-- tuple 里 canonical 常数 `C2`。 -/
 def chainC2_C11KD (Γ : ClosedBirthConstants) : ℝ :=
   max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))
 
-/-- **chain ⇒ wrapper 的 tuple 数据**：`exists_w1_params_timeDerivative_C12X` 的合取项，
-`C1 C2` 取 `chainC1_C11KD / chainC2_C11KD`（所以 GAP-2 的 `epsilon0_C11KD` 在 `F` 之前确定），
-GAP-2 条件 `pBase.modelAccuracy ≤ ε₀` 经 `q.modelAccuracy = pBase.modelAccuracy` 传到 `q`。 -/
 theorem tupleData_of_chain_C11KD {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase Γ P g)
     (hP3 : CollarWindowSupply_C11E.{u} pBase)
@@ -142,7 +111,7 @@ theorem tupleData_of_chain_C11KD {pBase : CutoffParameters} {Γ : ClosedBirthCon
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (hacc₀ : pBase.modelAccuracy ≤
       epsilon0_C11KD Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : CutoffRecords_C11S F q), F.tower = S.tower ∧
       CollarWindowSupply_C11E.{u} q ∧ ModelConstraintsSupply_C11E q εProf_C11E.{u} ∧
       q.modelAccuracy ≤ epsilon0_C11KD Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P ∧
@@ -162,9 +131,6 @@ theorem tupleData_of_chain_C11KD {pBase : CutoffParameters} {Γ : ClosedBirthCon
     timeDerivativeSupply_of_astra_C12X S εcut Dcut mcut W hshift hoffset F hTower q hρanti
       (diagonal_neckRadius_of_prefix_C12X S q (fun n t ht => (hpref n t ht).2.1))⟩
 
-/-- **chain ⇒ `Pre841Data_C11K`，只剩 `hW hB hscale`**：`tupleData_of_chain_C11KD` ∘
-`pre841Data_of_three_C11KD`。除 chain 自身的数据（`S`、P3 / hprof、逐步 retention、GAP-2 的
-`ε₀`）与 PRE841 种子数据外，唯一前提是 `hW`（WeightedMinBound）、`hB`（block）、`hscale`（δ₀ 尺度）。 -/
 theorem pre841Data_of_chain_C11KD {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase Γ P g)
     (hP3 : CollarWindowSupply_C11E.{u} pBase)
@@ -177,7 +143,7 @@ theorem pre841Data_of_chain_C11KD {pBase : CutoffParameters} {Γ : ClosedBirthCo
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (hacc₀ : pBase.modelAccuracy ≤
       epsilon0_C11KD Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = S.tower ∧
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = S.tower ∧
       ∀ {Cw Db : ℝ → ℝ},
       WeightedMinBound_C11Q2 F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius Cw →
       SeedRegularBlock_C11Q2 F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius
@@ -236,4 +202,4 @@ theorem pre841Data_of_chain_C11KD {pBase : CutoffParameters} {Γ : ClosedBirthCo
     hprofq hq hconst hcw hδanti hρanti hδlim hcan hrecent hP2 hW hB hscale hA ind t p r hlate htime
     hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,6 +1,5 @@
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-
 open Filter
 open scoped Topology
 

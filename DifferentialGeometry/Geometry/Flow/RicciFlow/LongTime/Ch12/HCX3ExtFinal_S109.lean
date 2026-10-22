@@ -2,16 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SpeedBound_S10
 
 set_option autoImplicit false
 
-/-! # CH12-S109 G3: `hCX3ext_S109` = `[FROZEN v3] CH12-O40 hCX3ext` at `⟨Hm.metric⟩`
-
-Assembly: QI lemma (`K`, `ε₀`), core theorem at smallness `ε / K` and `ε₁ := ε₀`, the rebuilt flow
-`Ψ := psi_S109 X G`, `C := D2`, speed from `speed_bound_S109` (`K (ε/K)² ≤ ε²`). -/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Hyperbolic
 
@@ -28,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
-/-- **`hCX3ext`** (`[FROZEN v3] CH12-O40`), generic form with `riemannianEDistOf g` edist clauses.
-The binders `_hD : IsCompact D` and `_hV : IsOpen V` are unused (frozen shape). -/
 theorem hCX3ext_edistOf_S109 [ConnectedSpace M] (A : CkAtlas_S15 𝓘(ℝ, E) M)
     {D D1 D2 V : Set M} (_hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (_hV : IsOpen V)
@@ -96,9 +89,6 @@ end Generic
 
 universe u
 
-/-- **`hCX3ext_S109` = `[FROZEN v3] CH12-O40 hCX3ext` at `⟨Hm.metric⟩`** (`withS99%`, edist clauses
-`riemannianEDistOf Hm.metric`; speed clause with `Manifold`-tangent `fromTangentSpace`).  Unused
-binders (frozen shape): `hD : IsCompact D`, `hV : IsOpen V`. -/
 theorem hCX3ext_S109 (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas_S15 (𝓡 3) Hm.Carrier) {D D1 D2 V : Set Hm.Carrier}
     (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
@@ -132,4 +122,4 @@ theorem hCX3ext_S109 (Hm : FiniteVolumeHyperbolicModel.{u})
   withS99% Hm as hE,
     hCX3ext_edistOf_S109 Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

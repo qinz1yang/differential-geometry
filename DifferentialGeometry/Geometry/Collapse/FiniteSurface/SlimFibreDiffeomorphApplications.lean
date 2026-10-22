@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
 
-/-!
-# LFR20 in full, threshold form: comparison, surface factor and smooth fibre type
-
-`slimChart_zeroFibre_smooth_type_threshold`: for `Δ ≥ 1`, `0 < σ ≤ 1/100`, `K ≥ 5`, `r, v > 0`, `A`,
-a comparison tolerance `ε > 0` and a buffer radius `R` (all fixed BEFORE `β₀`), every slim chart of
-an LFR20 source has an LC81 product model `P` with
-* the comparison clauses of `slimChart_model_comparison_threshold` for its own `j` (buffer
-  `{|t| ≤ 19L/20} ∪ B̄(q, R)`: source inclusion, pointed distances, finite chart atlas with the
-  `C^{K-1}` coefficient bound),
-* a surface factor `Q : SlimSurfaceFactor P` (the compact factor of `P.e` as a smooth oriented
-  nonnegatively curved `C^{K-1}` surface, `N = ℝ × S`),
-* the entire zero fibre, with `SlimChart.trivial`'s regular-fibre structure, smoothly
-  diffeomorphic to `Q.S`, and to the round `S²` or to `AddCircle 1 × AddCircle 1` (LFR20 item 2).
-
-This is the export consumed by the reordered simultaneous chain (lane LFR20-CMP, group 4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +13,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -52,7 +35,6 @@ local instance nezero_finrank_euclidean_three_fibreApp_LFR20CMP :
 
 universe u w
 
-/-- **LFR20 in full, threshold form.** See the module docstring. -/
 theorem slimChart_zeroFibre_smooth_type_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) (R : ℝ) :

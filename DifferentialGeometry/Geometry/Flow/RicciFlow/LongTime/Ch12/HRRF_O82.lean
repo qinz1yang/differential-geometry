@@ -3,26 +3,16 @@ import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 set_option autoImplicit false
 
-/-! # CH12-O82 G2: `hRRF_O82` — late right regularisation of a single old model
-
-Statement = `[FROZEN] CH12-O75 hRRF` (binder of `hRRlate_of_hRRF_frozen_O75`,
-`build-logs/ch12/scratch/FrozenO75v5.lean`), verbatim.  For `ρ ≤ 0` the ball is empty.  Otherwise
-`T` is chosen with `α t < 1 / (ρ + 2)` (so `α t < 1` and `B(ρ + 1) ⊆ B(2 (α t)⁻¹)`); at a fixed
-late time `t`, every `z₀` of the compact closed ball `B̄(ρ)` carries a persistent patch (8th
-conjunct), whose spatial differential is injective (`patch_inj_S145` + `hlow_S145`), so
-`patch_rr_O82` gives the claim near `(t, z₀)`; compactness of `B̄(ρ)` gives a uniform `δ`. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- `[FROZEN] CH12-O75 hRRF`, proved (no binder). -/
-theorem hRRF_O82 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g) :
+theorem hRRF_O82 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (_hs₀ : 0 < s₀) (K : ℕ) (α : ℝ → ℝ)
       (Ω : TopologicalSpace.Opens (ℝ × H₀.Carrier))
       (m₀ : ∀ t : ℝ, s₀ ≤ t → H₀.Carrier → (postStage F.observation t).Carrier),
@@ -106,4 +96,4 @@ theorem hRRF_O82 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.R
     le_of_lt (show riemannianEDistOf H₀.metric H₀.basepoint z < ENNReal.ofReal ρ from hz)
   exact hδall hds z hzK hts hs x hxy
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,35 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 
-/-!
-# Regional zero certificates on a complete carrier (lane BZ-1, G1)
-
-External review 51 (dispositions `docs/geometrization/chapter14/out/dispositions-task51-…`), items
-A3 (`zero_local_comparison`), A5 (zero shell splitting + adapted tests), A6 (enlarged zero
-curvature). The closed route obtains LC62, X82 and LC73 from ONE selection on a closed manifold
-(`exists_selected_zero_packets_of_original_buffer`, `[CompactSpace M]`). Here the same three
-certificates on a COMPLETE σ-compact connected Riemannian three-manifold with the distance of its
-metric (no compactness), so that they apply to the completed interiors `((W n)°, d_ĝ)`:
-
-* `exists_selected_zero_family_envelope_loc_BZ1`: BDRY-3's selection on a totally bounded candidate
-  envelope (`exists_selected_zero_family_envelope_BDRY3`) which ALSO exports LC62's regional local
-  comparison `d(i, q) ≤ 10 r_i ⟹ T/20 ≤ r_i / ρ(q)` for the SAME selection (the closed LCP04 keeps
-  it, the boundary selection dropped it);
-* `ZeroModelFamilyOn.shell_split_BZ1` (X82 / LC70): for ANY regional zero family whose selected
-  balls carry the original buffer `sec ≥ -(1/60)² r⁻²` on `B(c, 400 r)`, a radial cone structure
-  on the stored cone, the stored cone map with error `δ < δ'`, and the local comparison
-  `Λ' ≤ r/ρ(q)` on `B̄(c, 10 r)`: at every point `q` of every closed shell `r/10 ≤ d(c,q) ≤ 10 r`
-  an actual Kleiner–Lott `(1, β₁)`-splitting of `(X, ρ(q)⁻¹ d, q)` whose real coordinate is
-  EXACTLY `ρ(q)⁻¹ (d(c, ·) − d(c, q))` — the closed field `LocalChartPacketsZ.zero_shell_split`;
-* `ZeroModelFamilyOn.adapted_BZ1` (LC73): under the buffer, the cone structure, `δ < δ'` and
-  `εr ≤ ε` (the family's radial difference-Lipschitz constant), the prescribed function
-  `λ (η_c − η_c(q))` of the STORED radial function `η_c = (F.zero c hc).radial` is `ζ`-adapted at
-  every shell point and every ratio `λ ≥ Λ'` — the closed field `LocalChartPacketsZ.zero_adapted`
-  (the completeness instance is the carrier's, not `complete_of_compact`);
-* `ZeroModelFamilyOn.shell_certificates_BZ1`: both, with common constants chosen before every
-  manifold and family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -58,19 +29,12 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 universe u v
 
-/-! ### The selection with LC62's local comparison -/
-
 section Selection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The zero selection on a complete carrier, with LC62.**
-`exists_selected_zero_family_envelope_BDRY3` (LC66 + LC77 on a complete connected Riemannian
-three-manifold, candidate centres in a totally bounded envelope) which also exports LC62's
-regional local comparison `d(i, q) ≤ 10 r(i) ⟹ T/20 ≤ r(i)/ρ(q)` at every selected centre `i` of
-the SAME selection. -/
 theorem exists_selected_zero_family_envelope_loc_BZ1 (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
@@ -153,8 +117,6 @@ theorem exists_selected_zero_family_envelope_loc_BZ1 (hE : Module.finrank ℝ E 
 
 end Selection
 
-/-! ### X82 and LC73 for a regional zero family -/
-
 section Helpers
 
 variable {M : Type} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
@@ -162,8 +124,6 @@ variable {M : Type} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ 
   {N C : ι → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [mC : ∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set M}
 
-/-- The stored cone map of a selected zero-model ball, re-based at its index `c`
-(`zero_center`). -/
 theorem ZeroModelFamilyOn.nonempty_coneMap_BZ1
     (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁ U₂) {c : M} (hc : c ∈ F.centres) :
     Nonempty (@KleinerLottApprox M (C (F.zero c hc).model)
@@ -173,9 +133,6 @@ theorem ZeroModelFamilyOn.nonempty_coneMap_BZ1
   rw [F.zero_center c hc] at h
   exact ⟨h⟩
 
-/-- The stored radial function of a selected zero-model ball in LCP04's original form at its index
-`c`: smooth on `{3/40 ≤ r⁻¹ d(·, c) ≤ 11}` and `|(η x − r⁻¹ d(c,x)) − (η y − r⁻¹ d(c,y))| ≤
-εr r⁻¹ d(x, y)` (the family's OWN constant `εr`). -/
 theorem ZeroModelFamilyOn.radial_clauses_BZ1
     (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁ U₂) {c : M} (hc : c ∈ F.centres) :
     ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ (F.zero c hc).radial
@@ -191,13 +148,6 @@ theorem ZeroModelFamilyOn.radial_clauses_BZ1
 
 end Helpers
 
-/-- **X82 / LC70 for a regional zero family (zero shell splitting).** Constants first. On a
-complete σ-compact connected Riemannian three-manifold with the distance of its metric, for ANY
-regional zero family `F` whose selected balls carry the original buffer
-`sec ≥ -(1/60)² r_c⁻²` on `B(c, 400 r_c)`, a radial cone structure on the stored cone, cone error
-`δ < δ'` and the local comparison `Λ' ≤ r_c/ρ(q)` for `d(c, q) ≤ 10 r_c`: at every point `q` of the
-CLOSED shell `r_c/10 ≤ d(c, q) ≤ 10 r_c` an actual Kleiner–Lott `(1, β₁)`-splitting of
-`(M, ρ(q)⁻¹ d, q)` whose real coordinate is EXACTLY `ρ(q)⁻¹ (d(c, ·) − d(c, q))`. -/
 theorem ZeroModelFamilyOn.shell_split_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type) [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T3Space M]
@@ -257,14 +207,6 @@ theorem ZeroModelFamilyOn.shell_split_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (h
     rw [mem_singleton_iff.mp hi] at hq'
     exact hloc c hc q' hq'
 
-/-- **LC73 for a regional zero family (ζ-adapted tests of the stored radial function).** Constants
-first. On a complete σ-compact connected Riemannian three-manifold with the distance of its metric,
-for ANY regional zero family `F` with radial difference-Lipschitz constant `εr ≤ ε`, cone error
-`δ < δ'`, a radial cone structure on the stored cone and the original buffer on `B(c, 400 r_c)`: at
-every point `q` of every closed shell and every ratio `λ ≥ Λ'`, the prescribed function
-`λ (η_c − η_c(q))` of the STORED radial function `η_c` is adapted of quality `ζ` (in
-`λ² r_c⁻² g`) to an actual splitting with real coordinate `λ (d(c, ·) − d(c, q))` (in `r_c⁻¹ d`):
-the closed field `LocalChartPacketsZ.zero_adapted`, with the carrier's completeness. -/
 theorem ZeroModelFamilyOn.adapted_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ} (hβζ : β 1 < ζ)
     (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧

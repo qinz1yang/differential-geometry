@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-/-!
-The outer edge threshold uses the actual canonical pullback bundle on the same small model.
-All later edge data are pulled from the original source with their native quantifier order.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold

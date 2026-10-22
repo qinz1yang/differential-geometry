@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private def retainedIndexEquiv {ι : Type*} (P : ι × Bool → Prop)
     (hside : ∀ i, P (i, true) ∧ ¬ P (i, false)) : {b : ι × Bool // P b} ≃ ι where
   toFun b := b.val.1
@@ -120,7 +120,6 @@ theorem finiteFullPreparedMetric_volume_add_negative_bands_le [CompactSpace M]
       (InsertionQuotient (inv_pos.mpr (d b).precision_pos)) (w b).data.outMetric (range (w b).data.capMap))
   rw [add_right_comm] at h₁
   exact h₁.trans h₂
-
 
 private theorem volume_debit_of_bounds
     {out old source caps bands normalizedBands debit : ℝ≥0∞}
@@ -243,7 +242,6 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
     exact ENNReal.tsum_le_tsum hmargin
   exact volume_debit_of_bounds hbase hsource hscale_sum hm
 
-
 theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :
     ∃ δV : ℝ, 0 < δV ∧ δV < 1 / 2 ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -306,4 +304,4 @@ theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :
     hsmall hquarter hone Q hQ hscale hlocal (ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)))
     (fun i => cap_volume_margin_of_precision_le (precision i) Q (hδ i) hQ (hprecision i))
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

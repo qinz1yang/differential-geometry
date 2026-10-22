@@ -4,12 +4,12 @@ import DifferentialGeometry.Geometry.Neck.BallVolume
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open CanonicalNeighborhood.FiniteHorn
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -52,4 +52,4 @@ theorem exists_tensor_noncollapsed_of_eventually_spatialNeck_at_mapped_centers :
     simpa only [ThreeSpace, finrank_euclideanSpace_fin,
       ENNReal.ofReal_mul hkappa.le, ENNReal.ofReal_pow hr.le] using hvol
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

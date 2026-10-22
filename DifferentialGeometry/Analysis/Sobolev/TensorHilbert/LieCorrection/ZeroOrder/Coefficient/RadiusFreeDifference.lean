@@ -22,7 +22,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Integral.Connection
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
@@ -34,7 +34,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 open LieCorrectionZeroFiberOperators
 open TensorMultilinear
 
@@ -1082,7 +1082,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma b4_mcd_unitModel (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3 (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg) x m =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -1139,11 +1139,11 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
     smul_apply, smul_apply,
     smul_eq_mul, smul_eq_mul]
   rw [b4_mcd_unitModel (I := I) (M := M) g₀ g₁ g_bg x m]
-  rw [htie x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+  rw [htie x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))]
-  set V : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+  set V : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)) with hV_def
   have hwXi_read : unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) x m =
@@ -1157,7 +1157,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
       (unitTensor (I := I) (M := M) x) with hD_def
   have hD_read : ∀ v : Fin 3 → E,
       Tensor0SSpace.toModel D v = g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)) := by
@@ -3291,7 +3291,6 @@ theorem lieCorrectionZeroField_summed_l2_radius_free
         Finset.sum_nonneg (fun j _ => sq_nonneg _)
       linarith
     linarith
-
 
 end DifferentialGeometry.Integral.Connection
 

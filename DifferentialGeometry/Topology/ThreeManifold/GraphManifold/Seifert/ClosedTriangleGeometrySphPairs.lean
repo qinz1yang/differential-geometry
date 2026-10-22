@@ -1,41 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSurj
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphReduce
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSurj
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphReduce
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
-
-/-!
-# Same-image pairs of a spherical closed triangle fold
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §6, with
-DB3 §3 steps 1, 3, 4 and review 32 §7.1). Two reduced points (over a vertex, over the triangle
-minus its vertices, or over its mirror) with the same image under the fold are related by the
-local composite relation of the round sphere (`foldRel_of_reduced`):
-* over a vertex: the image is a core circle, the tube coordinates agree, and with the Bézout
-  column a power of the screw of the vertex (which fixes the vertex fibre and shifts it by
-  `-ℓ q/p`, `screwChart_vertex`) followed by a deck translation moves one to the other
-  (`foldRel_vertex_fibre`); the lifted relations carry `s3Period` powers, which disappear on the
-  sphere;
-* over the triangle or its mirror: `P` is injective, so the base lifts agree; `f` is injective on
-  the triangle and real exactly on the walls, so the base points agree, or they are a wall-1 pair
-  (`S₃`), a wall-2 pair (`S₂⁻¹`, or `S₃ S₁` near `v₁`), or the same point of wall 0; then the fibre
-  coordinates differ by a deck translation.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -83,12 +61,12 @@ local notation "ℛ" => FoldRel sphericalModelMetric (sphDomain (sphBase L) (isO
 
 theorem eq_shift_of {y y' : ModelCoordinates} (hp : planeOf y' = planeOf y) {n : ℤ}
     (h2 : y' 2 / (𝒦).ℓ = y 2 / (𝒦).ℓ + n) :
-    y' = y + GC.Geometry.fibreShift (n * (𝒦).ℓ) := by
+    y' = y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ) := by
   apply modelCoordinates_ext
   · rw [SphDatum.planeOf_add_fibreShift', hp]
   · have hℓ := (𝒦).ℓ_ne
-    have : (y + GC.Geometry.fibreShift (n * (𝒦).ℓ)) 2 = y 2 + n * (𝒦).ℓ := by
-      simp [GC.Geometry.fibreShift]
+    have : (y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ)) 2 = y 2 + n * (𝒦).ℓ := by
+      simp [DifferentialGeometry.Geometry.fibreShift]
     rw [this]
     field_simp at h2
     linarith only [h2]
@@ -129,7 +107,7 @@ theorem foldRel_vertex_fibre (σ : ModelCoordinates → ModelCoordinates) (v : �
     have h := congrArg (fun z : ℤ => (z : ℝ)) (Int.toNat_of_nonneg hr0)
     push_cast at h
     exact h
-  have hy'eq : y' = σ^[r.toNat] y + GC.Geometry.fibreShift ((n * b - Q * q : ℤ) * (𝒦).ℓ) := by
+  have hy'eq : y' = σ^[r.toNat] y + DifferentialGeometry.Geometry.fibreShift ((n * b - Q * q : ℤ) * (𝒦).ℓ) := by
     apply eq_shift_of C hc h3 hχ D (by rw [hv, hy'])
     rw [h2k, hcast, h2]
     have hℓ := (𝒦).ℓ_ne
@@ -692,4 +670,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

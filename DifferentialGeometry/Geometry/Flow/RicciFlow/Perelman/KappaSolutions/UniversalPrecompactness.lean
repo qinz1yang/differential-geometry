@@ -2,17 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLim
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StandardHarnackLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalKappaGap
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -29,13 +28,11 @@ private theorem threeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := by
 
 variable (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
 
-
 def universalNormalizedFlow {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
     PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval :=
   curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p
-
 
 theorem universalNormalizedFlow_isAncientKappaSolution {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
@@ -43,13 +40,11 @@ theorem universalNormalizedFlow_isAncientKappaSolution {kappa : ℝ}
   isAncientKappaSolution_curvatureNormalizedFlow F hF t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p rfl
 
-
 theorem universalNormalizedFlow_scalarAtBase {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
     PointedFlowScalarAtBase (I := I3) (universalNormalizedFlow F hF ht p) 1 :=
   curvatureNormalizedFlow_scalar_base F hF.carrier_eq hF.regular_eq t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p rfl
-
 
 theorem universalNormalizedFlow_not_isShrinkingSphericalSpaceFormFlow {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F)
@@ -60,7 +55,6 @@ theorem universalNormalizedFlow_not_isShrinkingSphericalSpaceFormFlow {kappa : �
   exact hnotround (round_of_curvatureNormalizedFlow_round F threeSpace_finrank
     hF.connected t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p hround)
-
 
 theorem universalNormalizedFlow_isAncientKappaSolution_universal {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F)
@@ -75,7 +69,6 @@ theorem universalNormalizedFlow_isAncientKappaSolution_universal {kappa : ℝ}
       (universalNormalizedFlow_not_isShrinkingSphericalSpaceFormFlow F hF hnotround ht p)
   · exact huniversal
 
-
 def universalNormalizedSeq
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
     {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := I3) (kappa i) (X i))
@@ -83,7 +76,6 @@ def universalNormalizedSeq
     PointedFlowSeq.{u, 0, 0} (I := I3) where
   D := ancientTimeInterval
   term := fun i => universalNormalizedFlow (X i) (hX i) (ht i) (p i)
-
 
 theorem exists_universal_precompactness
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -124,6 +116,6 @@ theorem exists_universal_precompactness
   intro hnoncompact
   exact klim_pointedLimit_noncompact Phi (fun i => (hX i).connected) hnoncompact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

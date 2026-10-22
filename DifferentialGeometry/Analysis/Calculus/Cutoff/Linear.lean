@@ -41,7 +41,6 @@ theorem ballCutoff_comp_linear_derivative_bounds (L : E →L[ℝ] ℝ)
             (norm_nonneg _) (norm_nonneg L))
       _ = ballCutoffFDeriv2Bound r R * ‖L‖ ^ 2 := by ring
 
-
 theorem ballCutoff_comp_linear_half_radius_derivative_bounds (L : E →L[ℝ] ℝ)
     (hL : ‖L‖ ≤ 1) (center d : ℝ) (hd : 0 < d) (x : E) :
     ‖fderiv ℝ (fun y => ballCutoff center (d / 2) d (L y)) x‖ ≤

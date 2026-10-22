@@ -4,30 +4,6 @@ import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
-/-!
-# The normal tube of a closed geodesic of a surface (S-TUBE, disposition D3)
-
-Package CM-S (finite soul), lane CMS-T. Design `docs/geometrization/chapter13/design-finite-soul-20261004.md`
-§4.2 S-TUBE and errata E3; review `build-logs/inbox/review-finite-soul.md` §7.
-
-Let `γ t = π φ_t(p)` be a simple closed unit geodesic of period `ℓ` of a complete `C^(r+1)` metric,
-`r ≥ 2`, on a surface, `S = range γ`, and `ν` a continuous unit normal along `γ` with holonomy
-`ν (t + ℓ) = σ • ν t`. The tube map `(s, h) ↦ exp_{γ(ℓ s)}(h ν(ℓ s))` descends to the normal line
-bundle `NormalLineBundle σ = (ℝ × ℝ) / ((s + 1, h) ∼ (s, σ h))`.
-
-* `isInvertible_mfderiv_transverseShift_rescaled`: its differential along the zero section is
-  `(a, b) ↦ ℓ a γ' + b ν`, invertible.
-* `inner_minimizingDirection_geodesicFlow_eq_zero`: at a nearest point `γ τ` of `S` to `y`, every
-  minimizing direction from `γ τ` to `y` is orthogonal to `γ'(τ)` (first variation, both
-  directions).
-* `exists_transverseShift_eq_of_infDist`: every point `y` is `exp_{γ τ}(h ν τ)` with
-  `|h| = d_S(y)`.
-* `exists_closedGeodesic_normalLineBundle_tube` (**main**): for some `ε > 0` the induced map `F` on
-  the quotient is injective on the open `ε`-tube, maps it onto `{d_S < ε}`, fixes the zero section,
-  satisfies `d_S (F q) = |h|`, and for every finite order `1 ≤ k ≤ r` restricts to a `C^k`
-  partial diffeomorphism from the `ε`-tube onto `{d_S < ε}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +22,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- The rescaled transverse shift `(s, h) ↦ α(ℓ s, h)` is `C^r` on the plane (dimension two). -/
 theorem contMDiff_transverseShift_rescaled
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2) (hdom : g.geodesicFlowDomain = univ)
@@ -65,8 +40,6 @@ theorem contMDiff_transverseShift_rescaled
     ((contDiff_const.mul contDiff_fst).prodMk contDiff_snd).contMDiff.contMDiffAt
   exact ContMDiffAt.comp (g := transverseShift g p ν) (f := fun w : ℝ × ℝ => (ℓ * w.1, w.2)) w hα hL
 
-/-- **The differential of the tube map along the zero section is invertible**: it is
-`(a, b) ↦ ℓ a γ'(ℓ τ) + b ν(ℓ τ)`, an isomorphism `ℝ × ℝ ≃ T_{γ(ℓ τ)} M`. -/
 theorem isInvertible_mfderiv_transverseShift_rescaled
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2) (hdom : g.geodesicFlowDomain = univ)
@@ -151,7 +124,6 @@ theorem isInvertible_mfderiv_transverseShift_rescaled
   exact ⟨(LinearEquiv.ofBijective ((T.comp L : ℝ × ℝ →L[ℝ] E) : ℝ × ℝ →ₗ[ℝ] E)
     ⟨hinj, hsurj⟩).toContinuousLinearEquiv, by ext v; rfl⟩
 
-/-- The closed geodesic is the image of one period. -/
 theorem range_geodesicFlow_eq_image_Ico
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ) {p : TangentBundle I M} {ℓ : ℝ}
@@ -167,7 +139,6 @@ theorem range_geodesicFlow_eq_image_Ico
   conv_rhs => rw [e]
   rw [geodesicFlow_add_int_mul g hr hdom hper]
 
-/-- The closed geodesic is compact. -/
 theorem isCompact_range_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ) {p : TangentBundle I M} {ℓ : ℝ}
@@ -187,9 +158,6 @@ section Complete
 variable [CompleteSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- **Orthogonality at a nearest point** (first variation in both time directions): if `γ τ` is
-a point of the closed geodesic nearest to `y ≠ γ τ`, every minimizing direction from `γ τ` to `y`
-is orthogonal to `γ'(τ)`. -/
 theorem inner_minimizingDirection_geodesicFlow_eq_zero
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -203,7 +171,6 @@ theorem inner_minimizingDirection_geodesicFlow_eq_zero
   have hdom := g.geodesicFlowDomain_eq_univ hr hnorm
   set x := (g.geodesicFlow p τ).proj with hx
   set X : E := (g.geodesicFlow p τ).snd with hX
-  -- one direction: along any curve through `x` staying at distance `≥ d(x, y)` from `y`
   have key : ∀ (c : ℝ → M) (Y : E), c 0 = x →
       HasMFDerivAt 𝓘(ℝ, ℝ) I c 0 ((1 : ℝ →L[ℝ] ℝ).smulRight Y) →
       (∀ s, dist x y ≤ dist (c s) y) → g.inner x u Y ≤ 0 := by
@@ -238,7 +205,6 @@ theorem inner_minimizingDirection_geodesicFlow_eq_zero
   rw [h2'] at h2
   linarith
 
-/-- The transverse shift moves a point of the geodesic by at most `|h|`. -/
 theorem dist_geodesicFlow_transverseShift_le
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -255,9 +221,6 @@ theorem dist_geodesicFlow_transverseShift_le
   rw [h0, hh, hνunit τ, Real.sqrt_one, one_mul, sub_zero] at hd
   exact hd
 
-/-- **Every point is a transverse shift of its distance**: `y = exp_{γ τ}(h ν τ)` with
-`|h| = d_S(y)`, `γ τ` a nearest point of the closed geodesic `S` (orthogonality at the foot,
-dimension two). -/
 theorem exists_transverseShift_eq_of_infDist [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -317,13 +280,6 @@ theorem exists_transverseShift_eq_of_infDist [NeZero (Module.finrank ℝ E)]
   · rw [abs_mul, habs, mul_one, abs_of_nonneg dist_nonneg, hds, dist_comm]
   · exact (g.expMap_smul_eq_proj_geodesicFlow hr1 x (ν τ) _ (hmem _)).symm.trans hexp
 
-/-- **S-TUBE (disposition D3): the tube around a closed geodesic of a surface.** Let `γ` be a
-simple closed unit geodesic of period `ℓ` and `ν` a continuous unit normal with holonomy
-`ν (t + ℓ) = σ • ν t`. The tube map descends to `F : NormalLineBundle σ → M`,
-`F [s, h] = exp_{γ(ℓ s)}(h ν(ℓ s))`, and for some `ε > 0`: `F` fixes the zero section, is
-calibrated (`d_S (F q) = |h|`), is injective on the open `ε`-tube and maps it onto `{d_S < ε}`; for
-every finite order `1 ≤ k ≤ r` it is a `C^k` partial diffeomorphism from the `ε`-tube onto
-`{d_S < ε}` (so of order `r = m − 1` for finite `r`). -/
 theorem exists_closedGeodesic_normalLineBundle_tube
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -365,7 +321,6 @@ theorem exists_closedGeodesic_normalLineBundle_tube
   have hαs := contMDiff_transverseShift_rescaled g hr1 hdim hdom p hunit hν hνunit hνperp ℓ
   have hFc : Continuous F :=
     Continuous.quotient_lift (f := closedGeodesicTubeMap g p ℓ ν σ) hαs.continuous _
-  -- local diffeomorphism of order one along the zero section (inverse function theorem)
   have : IsManifold I (1 : WithTop ℕ∞) M := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
   have hzero : ∀ τ : ℝ, IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I 1 α (τ, 0) := fun τ =>
     DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv le_rfl
@@ -385,7 +340,6 @@ theorem exists_closedGeodesic_normalLineBundle_tube
     exact DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
       (by exact_mod_cast hk1) (by exact_mod_cast ENat.natCast_ne_top k)
       ((hαs z).of_le (by exact_mod_cast hkr)) (hz.isInvertible_mfderiv one_ne_zero)
-  -- the good set in the quotient
   set Gq : Set (NormalLineBundle σ) := NormalLineBundle.proj σ '' G with hGq
   have hGqo : IsOpen Gq := NormalLineBundle.isOpenMap_proj σ G hGo
   have hZG : (range fun t : ℝ => NormalLineBundle.mk σ t 0) ⊆ Gq := by
@@ -399,7 +353,6 @@ theorem exists_closedGeodesic_normalLineBundle_tube
     have h2 : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I k (F ∘ NormalLineBundle.proj σ) z :=
       hGk k hk1 hkr z hz
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp h2 h1
-  -- injectivity on the zero section
   have hγper : ∀ t : ℝ, (g.geodesicFlow p (ℓ * t)).proj =
       (g.geodesicFlow p (ℓ * Int.fract t)).proj := by
     intro t
@@ -431,7 +384,6 @@ theorem exists_closedGeodesic_normalLineBundle_tube
   set Tε : Set (NormalLineBundle σ) := {q | NormalLineBundle.fiberAbs σ q < ε} with hTε
   have hTinj : InjOn F Tε := hinjT.mono fun q hq => (hεsub hq).1
   have hTG : Tε ⊆ Gq := fun q hq => (hεsub hq).2
-  -- calibration and image
   have hbound : ∀ t h, infDist (F (NormalLineBundle.mk σ t h)) S ≤ |h| := by
     intro t h
     rw [hFmk]

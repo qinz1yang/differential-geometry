@@ -6,7 +6,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev WitnessE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev WitnessIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance staticChartedSpace {B : ℝ} {hB : 0 < B} : ChartedSpace WitnessE3 (InsertionQuotient hB) :=
@@ -85,4 +85,4 @@ theorem finiteCapWitnessMap_collar
   let : ChartedSpace WitnessE3 WitnessQ := finiteCapChartedSpace I hdim transitionEnd_pos hδ f hf hdisj
   exact (finiteCapInsertionMap_collar I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit
     (inv_pos.mpr d.precision_pos) hstatic q hq).trans (congrFun w.properties.retainedInclusion_eq _).symm
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

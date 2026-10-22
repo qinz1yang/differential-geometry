@@ -64,8 +64,6 @@ private theorem x124_adapter_affine_indexForm
         (fun q => DifferentialGeometry.Analysis.ODE.indexIntegrand R W V W V q) ℓ a
       simpa only [smul_eq_mul] using congrArg (fun x : ℝ => ℓ * x) hchange
 
-/-- The coefficient index form in an actual parallel normal frame is nonnegative on a
-minimizing segment of the genuine interior metric. -/
 theorem boundaryOriginal_actualSegment_index_nonneg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -122,8 +120,6 @@ theorem boundaryOriginal_actualSegment_index_nonneg
   rw [← hindexEq]
   exact hgeomIndex
 
-/-- A physical minimizing segment shifted by `a > 0` supplies the geometric index inequality
-for the same pole-ray coefficient frame on `[a, 1]`. -/
 theorem boundaryOriginal_shifted_actual_index_nonneg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -202,9 +198,6 @@ theorem boundaryOriginal_shifted_actual_index_nonneg
     _ = DifferentialGeometry.Analysis.ODE.indexForm R a 1 Z (deriv Z) Z (deriv Z) :=
       htranslate'
 
-/-- On an actual interior ray, a Jacobi coefficient field cannot vanish again before a later
-positive-start minimizing segment whose geometric index form is nonnegative. The coefficient
-operator is the curvature operator of the same ray in its same parallel frame. -/
 theorem boundaryOriginal_alive_noConj_of_actual_index
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -275,8 +268,6 @@ theorem boundaryOriginal_alive_noConj_of_actual_index
   rw [hframeIndex] at hnonneg
   exact (not_lt_of_ge hnonneg) hnegative
 
-/-- The shifted index contradiction can be fed by genuine minimizing positive-start segments.
-The segment curve and its parallel normal frame carry the actual interior metric index form. -/
 theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -371,9 +362,6 @@ theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
 private theorem boundaryOriginalAdapter_infty_ne_zero :
     (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
-/-- The same index contradiction, explicitly over the intrinsic interior and the original
-corner metric. The pole limit is in the original manifold, while curvature and index are taken
-from `boundaryInteriorAtlasMetric g`, the true restriction of that metric. -/
 theorem boundaryOriginal_cornerPole_noConj_of_actual_index
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]

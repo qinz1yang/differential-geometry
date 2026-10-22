@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNoClosedBaseComponentBCF
 
-/-!
-# Consumer: no closed component of the open-stage bases of an actual decomposition
-(lane B-BCF134)
-
-`BoundaryActualDecomposition.no_closed_base_component_BCF`: on the actual decomposition `dec` of a
-chain, every nonempty compact relatively open subset of the circle base `B₁` or of the slim base
-`B₃` is empty; in particular an embedded circle in `B₃` with relatively open range does not exist
-(`BoundaryActualDecomposition.no_slim_base_loop_BCF`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,7 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-/-- **Consumer**: no closed component of `B₁` or `B₃` on the actual decomposition. -/
 theorem BoundaryActualDecomposition.no_closed_base_component_BCF
     (dec : BoundaryActualDecomposition C) {st : Fin 3} (hst : st ≠ 1)
     {Γ : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
@@ -51,8 +40,6 @@ theorem BoundaryActualDecomposition.no_closed_base_component_BCF
     (hΓo : ∃ O, IsOpen O ∧ O ∩ dec.bases.base st = Γ) : Γ = ∅ :=
   dec.bases.no_closed_base_component_BCF dec.fibres hst hΓB hΓc hΓo
 
-/-- **Consumer**: the slim base of an actual decomposition carries no embedded circle with
-relatively open range. -/
 theorem BoundaryActualDecomposition.no_slim_base_loop_BCF (dec : BoundaryActualDecomposition C)
     (loop : Circle → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
     (hloop : Continuous loop) (hsub : range loop ⊆ dec.bases.base 2)

@@ -10,7 +10,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology BigOperators
-open DifferentialGeometry.Analysis DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Analysis DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure

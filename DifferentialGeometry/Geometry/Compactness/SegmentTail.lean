@@ -133,5 +133,4 @@ theorem eventually_lipschitzOnWith_rescaled_segment_tail
   rw [rescaled_segment_tail_dist gamma L a hell ha hsegment i hs ht, Real.dist_eq]
   exact mul_le_mul_of_nonneg_right hi.le (abs_nonneg _)
 
-
 end DifferentialGeometry.Geometry

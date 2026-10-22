@@ -5,48 +5,15 @@ import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
-/-!
-# The carrier of a restricted torus presentation
-
-Chapter 6, K22b. For a torus presentation `T` of `W` and a finset `S` of pieces owning no
-external torus of `W` (`hext`; automatic when `W` is closed, `externalPiece_not_mem_of_closed`),
-the region `Set.range (T.restrictMap S)` of K22a (the image of the pieces of `S`) is given the
-structure of a compact carrier with boundary, `restrictCarrier S hext`, as a `SmoothBoundaryAtlas`
-inside `W`, and `T.restrict S hS hext` is a torus presentation of it whose cut carrier, pieces,
-pairing and cut boundary tori are those of K22a and whose reconstruction is `restrictHomeomorph`.
-
-A seam is crossing (`IsCrossing`) when exactly one of its sides lies in `S`; the image meets the
-image of the other pieces only along the crossing seam tori (`crossingSurface`,
-`range_inter_complImage_subset_crossing`), and inside the collar of a crossing seam it is the half
-`s ≤ 0` or `s ≥ 0` on the side of `S` (`seam_mem_range_iff_of_left`, `_of_right`). Every point of
-the region is an interior point of `W` (`isInteriorPoint_of_mem_range`). The ambient charts
-(`exists_restrict_chart`) are, on the crossing tori, the regular-sublevel charts of the collar
-coordinate `∓ s` pulled back along the seam (`exists_seam_chart`, from
-`SmoothBoundaryAtlas.exists_partialDiffeomorph_coord_eq_sub`), and elsewhere interior charts of
-`W` shifted into `{x₀ > 0}` and shrunk into the open set `range \ crossingSurface`. So the
-boundary of the carrier is the union of the crossing seam tori
-(`restrictCarrier_isBoundaryPoint_iff`), and the orientation is restricted from `W`.
-
-The external tori of the restriction are the half collars of the crossing seams on the side of
-`S` (`leftCrossCollar`, `rightCrossCollar`, `crossCollar`, `restrictExternal`), written in seam
-coordinates; they exhaust the boundary (`restrictExternal_exhausted`). The kept seams are those of
-`T`, corestricted through `SmoothBoundaryAtlas.interiorPartialDiffeomorph` (`restrictSeam`). The
-interior diffeomorphism is that of `T` restricted to the pieces of `S`
-(`restrictInteriorDiffeomorph`), and `quotient_oriented` follows from that of `T` and the bijective
-differential of the inclusion (`restrictQuotientMap_oriented`). Counts: `restrict_components_count`,
-`restrict_pairing_count`, `restrict_externalCount` (the crossing seams); the reconstructed region is
-the image of the pieces of `S` (`restrict_reconstruction_range`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
@@ -131,10 +98,10 @@ theorem seam_mem_range_of_nonpos (k : Fin T.pairing.count) (hl : T.leftPiece k �
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) (h : p.2 ≤ 0) :
     T.seam k p ∈ Set.range (T.restrictMap S) := by
   rw [range_restrictMap]
-  have hq : (p.1, halfPoint (-p.2) (neg_nonneg.mpr h)) ∈ halfCollarSource := by
+  have hq : (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr h)) ∈ halfCollarSource := by
     change -p.2 < 1
     linarith [hp.1]
-  refine ⟨T.pairing.leftCollar k (p.1, halfPoint (-p.2) (neg_nonneg.mpr h)),
+  refine ⟨T.pairing.leftCollar k (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr h)),
     T.sideCollar_target_subset_subPiece S (s := .inl k) hl
       ((T.pairing.leftCollar k).map_source (by rw [T.pairing.left_source]; exact hq)), ?_⟩
   rw [T.cutMap_leftCollar k hq]
@@ -145,8 +112,8 @@ theorem seam_mem_range_of_nonneg (k : Fin T.pairing.count) (hr : T.rightPiece k 
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) (h : 0 ≤ p.2) :
     T.seam k p ∈ Set.range (T.restrictMap S) := by
   rw [range_restrictMap]
-  have hq : (T.pairing.matching k p.1, halfPoint p.2 h) ∈ halfCollarSource := hp.2
-  refine ⟨T.pairing.rightCollar k (T.pairing.matching k p.1, halfPoint p.2 h),
+  have hq : (T.pairing.matching k p.1, halfSpacePoint p.2 h) ∈ halfCollarSource := hp.2
+  refine ⟨T.pairing.rightCollar k (T.pairing.matching k p.1, halfSpacePoint p.2 h),
     T.sideCollar_target_subset_subPiece S (s := .inr (.inl k)) hr
       ((T.pairing.rightCollar k).map_source (by rw [T.pairing.right_source]; exact hq)), ?_⟩
   rw [T.cutMap_rightCollar k hq, Diffeomorph.symm_apply_apply]
@@ -155,10 +122,10 @@ theorem seam_mem_range_of_nonneg (k : Fin T.pairing.count) (hr : T.rightPiece k 
 theorem seam_mem_complImage_of_nonpos (k : Fin T.pairing.count) (hl : T.leftPiece k ∉ S)
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) (h : p.2 ≤ 0) :
     T.seam k p ∈ T.complImage S := by
-  have hq : (p.1, halfPoint (-p.2) (neg_nonneg.mpr h)) ∈ halfCollarSource := by
+  have hq : (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr h)) ∈ halfCollarSource := by
     change -p.2 < 1
     linarith [hp.1]
-  refine ⟨T.pairing.leftCollar k (p.1, halfPoint (-p.2) (neg_nonneg.mpr h)), fun hmem =>
+  refine ⟨T.pairing.leftCollar k (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr h)), fun hmem =>
     hl (T.mem_of_mem_subPiece S hmem (T.sideCollar_target_subset (.inl k)
       ((T.pairing.leftCollar k).map_source (by rw [T.pairing.left_source]; exact hq)))), ?_⟩
   rw [T.cutMap_leftCollar k hq]
@@ -476,7 +443,6 @@ def leftCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.c
       fun y hy => neg_nonneg.mpr (T.seam_symm_snd_nonpos S k hl hr hy y.property)
     exact (contMDiff_fst.comp_contMDiffOn hsymm).prodMk
       (Manifold.contMDiffOn_halfSpaceOneLift.comp (contMDiff_snd.comp_contMDiffOn hsymm).neg hnn)
-
 
 private theorem pos_mem_signedCollarSource' (m : Torus → Torus)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
@@ -906,11 +872,11 @@ def restrict (hS : S.Nonempty) (hext : ∀ i, T.externalPiece i ∉ S) :
   seam_positive j t s hs h := Subtype.ext ((T.restrictSeam_val S hext j ⟨by linarith, h⟩).trans
     ((T.seam_positive _ t s hs h).trans (congrArg T.cutMap
       (T.restrictPairing_rightCollar_apply S j
-        (show (T.pairing.matching _ t, halfPoint s hs) ∈ halfCollarSource from h))).symm))
+        (show (T.pairing.matching _ t, halfSpacePoint s hs) ∈ halfCollarSource from h))).symm))
   seam_negative j t s hs h := Subtype.ext ((T.restrictSeam_val S hext j ⟨h, by linarith⟩).trans
     ((T.seam_negative _ t s hs h).trans (congrArg T.cutMap
       (T.restrictPairing_leftCollar_apply S j
-        (show (t, halfPoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource from
+        (show (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource from
           show -s < 1 by linarith))).symm))
   seam_interior j y hy := by
     change (T.restrictCarrier S hext).model.IsInteriorPoint y
@@ -987,4 +953,4 @@ theorem externalPiece_not_mem_of_closed {P : ConnectedClosedOrientedManifold.{u}
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

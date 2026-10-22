@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
 
-/-!
-# LC83, kernel: a submersion to the plane with two enclosures is a trivial bundle
-
-Blueprint 207A, LC83 (`prop:collapse-two-stratum-local`, A:25167–25199). Abstract form: `η` is a
-smooth submersion to `ℝ²` on an open set `W` of a smooth manifold, `η(p) = 0`, the part of `W` where
-`‖η‖ < r` lies in a compact `K ⊆ W` (first enclosure), and every point of the zero fibre is joined
-to `p` inside `{y ∈ W | ‖η y‖ < ρ}`, `ρ < r` (what the second enclosure gives on a length space).
-
-* `diskPreimageOpens`, `diskPreimageMap`: the bundle domain `W ∩ η⁻¹ B(0, r)` and `η` on it, as a
-  map to the open disk `planeBallOpens r`.
-* `contMDiff_diskPreimageMap`, `mfderiv_diskPreimageMap`, `surjective_mfderiv_diskPreimageMap`,
-  `isProperMap_diskPreimageMap`.
-* `exists_trivial_proper_submersion_of_enclosure` (LC83 kernel): smooth, submersion, proper,
-  surjective, every fibre compact and connected, and trivial over every `B(0, R)`, `R < r`, with
-  fibre the zero fibre (a boundaryless manifold modelled on `Fin (dim − 2) → ℝ`).
-
-Not proved here: "each fibre is a circle" (classification of compact connected 1-manifolds, lane
-W4-FCb); triviality over the whole open disk `B(0, r)` (only every smaller disk).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,12 +16,10 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ E H}
 
-/-- The bundle domain `W ∩ η⁻¹ B(0, r)` of LC83 as an open set. -/
 def diskPreimageOpens (W : Set M) (hW : IsOpen W) (η : M → ℝ²) (hη : ContinuousOn η W) (r : ℝ) :
     TopologicalSpace.Opens M :=
   ⟨W ∩ η ⁻¹' ball 0 r, hη.isOpen_inter_preimage hW isOpen_ball⟩
 
-/-- `η` restricted to the bundle domain, as a map to the open disk `B(0, r)`. -/
 def diskPreimageMap (W : Set M) (hW : IsOpen W) (η : M → ℝ²) (hη : ContinuousOn η W) (r : ℝ) :
     diskPreimageOpens W hW η hη r → planeBallOpens r :=
   fun x => ⟨η x, mem_planeBallOpens_iff.mpr (by
@@ -80,7 +58,6 @@ theorem mfderiv_diskPreimageMap {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
   have := hasMFDerivAt_unique h1' h2
   ext v
   exact congrArg (fun L : E →L[ℝ] ℝ² => L v) this
-
 
 theorem surjective_mfderiv_diskPreimageMap {W : Set M} (hW : IsOpen W)
     {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W)
@@ -128,12 +105,6 @@ theorem sigmaCompactSpace_of_isProperMap {X Y : Type*} [TopologicalSpace X] [Top
     fun n => hf.isCompact_preimage (isCompact_compactCovering Y n), by
       rw [← preimage_iUnion, iUnion_compactCovering, preimage_univ]⟩⟩
 
-
-/-- **LC83, kernel.** Let `η` be a smooth submersion to `ℝ²` on an open set `W` of a smooth manifold,
-with `η(p) = 0`, such that the part of `W` where `‖η‖ < r` lies in a compact `K ⊆ W`, and every
-point of the zero fibre is joined to `p` inside `{y ∈ W | ‖η y‖ < ρ}` with `ρ < r`. Then
-`η : W ∩ η⁻¹ B(0, r) → B(0, r)` is a proper surjective submersion with compact connected fibres,
-and it is trivial over every `B(0, R)`, `R < r`, with fibre the zero fibre. -/
 theorem exists_trivial_proper_submersion_of_enclosure [FiniteDimensional ℝ E] [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M]
     {W : Set M} (hW : IsOpen W) {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W)

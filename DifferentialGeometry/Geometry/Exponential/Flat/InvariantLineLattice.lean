@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
-/-!
-An actual finite affine point group preserving a nonzero unoriented direction constructs
-an invariant nonzero vector of its same translation lattice. The signs are derived from
-the actual direction action, and a signed finite average of lattice basis vectors stays
-in that lattice and is nonzero by its inner product with the direction.
--/
-
 set_option autoImplicit false
 
 noncomputable section

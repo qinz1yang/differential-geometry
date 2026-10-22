@@ -6,6 +6,7 @@ import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
 open DifferentialGeometry.Tensor.RSTensor
 
 set_option autoImplicit false
@@ -14,7 +15,6 @@ namespace DifferentialGeometry
 namespace Tensor0SBundle
 
 noncomputable section
-
 
 open scoped Manifold ContDiff BigOperators
 

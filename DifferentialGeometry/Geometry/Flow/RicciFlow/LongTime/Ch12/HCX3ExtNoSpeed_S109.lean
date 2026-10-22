@@ -3,18 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 
 set_option autoImplicit false
 
-/-! # CH12-S109 G1: `hCX3ext` without the speed clause
-
-`Ψ s t y := E_{clamp t} (G s y)` with `G` the inverse family of S102 G1b, `C := D2`.  The core theorem
-`hCX3ext_core_S109` produces `X`, `G` and the non-`Ψ` conjuncts (with an extra smallness level
-`ε₁` for the speed clause of G3); `hCX3ext_noSpeed_edistOf_S109` assembles `Ψ` and all other conjuncts
-of `[FROZEN v3] CH12-O40 hCX3ext`; `hCX3ext_noSpeed_S109` restates it at `⟨Hm.metric⟩` (`withS99%`). -/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Hyperbolic
 
@@ -38,7 +31,6 @@ theorem scaledExp_zero_S109 (X : ∀ y : M, TangentSpace I y) (x : M) :
   simp only [scaledExp_S15, zero_smul]
   exact expMapIntrinsic_zero g hEnorm x
 
-/-- the rebuilt two-time flow `Ψ s t = E_{clamp t} ∘ G s` (`G s = (E_{clamp s})⁻¹`). -/
 def psi_S109 (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M) (s t : ℝ) (y : M) : M :=
   scaledExp_S15 g hEnorm X (clamp_S102 t) (G s y)
 
@@ -119,8 +111,6 @@ theorem psi_displacement_S109 (X : ∀ y : M, TangentSpace I y) (G : ℝ → M �
       ≤ 1 * tanLen_S15 g (secBundle_S15 X (G μ p)) := mul_le_mul_of_nonneg_right hμa h0
     _ ≤ ε := by rw [one_mul]; exact (htan _).le
 
-/-- **Core.**  `X`, the inverse family `G`, and the non-`Ψ` conjuncts of `hCX3ext`; `X` is moreover
-`C¹`-`ε₁`-small for a prescribed `ε₁ > 0` (used by the speed clause, G3 of S109). -/
 theorem hCX3ext_core_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
     {D1 D2 : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2) (hD12 : D1 ⊆ interior D2)
     (hD2A : D2 ⊆ A.cover) (k : ℕ) (hk : 1 ≤ k) (ε₁ : ℝ) (hε₁ : 0 < ε₁) :
@@ -173,9 +163,6 @@ theorem hCX3ext_core_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
   have hb := hbound X hXs σ hσ.le hσδ hsmall t ht2 i x hx
   exact ⟨hb.1, fun j hj => lt_of_le_of_lt (hb.2 j hj) hBσε⟩
 
-/-- **`hCX3ext` without the speed clause** (`[FROZEN v3] CH12-O40 hCX3ext` minus the speed conjunct),
-generic form with `riemannianEDistOf g` edist clauses; `C := D2`, `Ψ := psi_S109 X G`.  The binders
-`hD : IsCompact D` and `_hV : IsOpen V` are unused (kept for the frozen shape). -/
 theorem hCX3ext_noSpeed_edistOf_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
     {D D1 D2 V : Set M} (_hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (_hV : IsOpen V)
@@ -224,8 +211,6 @@ end Generic
 
 universe u
 
-/-- **`hCX3ext` without the speed clause at `⟨H.metric⟩`** (= `[FROZEN v3] CH12-O40 hCX3ext` minus
-the speed conjunct; edist clauses `riemannianEDistOf Hm.metric`, as in S99). -/
 theorem hCX3ext_noSpeed_S109 (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas_S15 (𝓡 3) Hm.Carrier) {D D1 D2 V : Set Hm.Carrier}
     (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
@@ -255,4 +240,4 @@ theorem hCX3ext_noSpeed_S109 (Hm : FiniteVolumeHyperbolicModel.{u})
   withS99% Hm as hE,
     hCX3ext_noSpeed_edistOf_S109 Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

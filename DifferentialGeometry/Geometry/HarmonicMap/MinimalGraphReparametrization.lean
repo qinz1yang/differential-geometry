@@ -50,12 +50,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The scalar graph equation is invariant under the actual smooth source
-section of an original harmonic conformal map. The section is a right inverse
-of its projected original map; the local inverse and its rank are derived.
-Neither the section nor the resulting parametrized sheet is assumed conformal.
-The equation holds only on the open domain mapped into the original harmonic
-source, and the supplied height remains the literal same function. -/
 theorem chartLeadingPlaneProjection_graph_equation_of_source_section
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)

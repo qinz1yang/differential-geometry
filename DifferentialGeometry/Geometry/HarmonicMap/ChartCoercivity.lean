@@ -70,7 +70,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open scoped Topology Manifold ContDiff NNReal
 
-
 namespace DifferentialGeometry.Geometry
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

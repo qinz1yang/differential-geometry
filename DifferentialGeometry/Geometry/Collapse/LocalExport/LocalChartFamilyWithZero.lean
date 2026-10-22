@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SelectedZeroPackets
 
-/-!
-# LC87 items 1–3: the local chart family with its zero kind, on one tail
-
-Blueprint row LC87 (`def:collapse-local-export-certificate`, master207A:31053), item 1 ("LC80
-zero-model balls and cores, with original radial functions") together with items 2–3 for the
-circle, slim and edge kinds (`LocalChartFamily`). LPA05 (A:30548) produces the zero kind on LPA04's
-single assignment and tail; LPA06 (A:30586) puts the four kinds together.
-
-* `LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V`: a
-  `LocalChartFamily` and, at the SAME scale `ρ`, models `N, C, o` with an LC80 zero-model family
-  `ZeroModelFamily 𝓘(ℝ, ℝ³) X g ρ hρ β N C o δ εr e T V` (finitely many disjoint zero-model balls
-  of radii in `[Tρ, Vρ]` meeting the zero stratum, tenth-radius cover, cone maps, the ORIGINAL radial
-  functions with LC31's cutoffs, the core identifications, at most one end).
-* `eventually_nonempty_localChartFamilyWithZero`: the producer. Parameters: those of
-  `eventually_nonempty_localChartFamily` through `ζ` (standing `K ≥ 10`, `A` first, since the slim
-  thresholds use them before `b₀`); then LPA05's `εr, δ'` and `Λ' = max(Λ'_tail, Λ'_LPA05)`;
-  `T ≥ 20Λ'`, `e`; the sequence (with `hder` after `hstand`, orientation); then `V ≥ T` and the cone
-  error `δ < δ'` (LPA02/LPA05: they depend on the sequence); ONE tail. The tail's own LCP04
-  zero conjunct is not used: LPA05 makes its own selection.
-  Proof: `eventually_nonempty_localChartFamily` (with `V := T`) and
-  `lpa05_selected_zero_packets_with_witnesses` applied to the family's own scale (continuous, below
-  LPA01's bound `2 r_p(w')` by LC02).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +10,7 @@ open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
 
@@ -52,27 +28,21 @@ section Data
 variable (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-/-- **The LC87 local chart family with its zero kind** (items 1–3): the circle, slim and edge
-families of `LocalChartFamily` and, at the same scale and parameter assignment, the LC80
-zero-model family with its models. DATA with proofs of its fields. -/
 structure LocalChartFamilyWithZero (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc δ εr e T V : ℝ)
     extends LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc where
-  /-- The nonnegatively curved models and their cones, indexed by the centres. -/
   N : X → Type
   C : X → Type
   [instMetricN : ∀ a, MetricSpace (N a)]
   [instChartedN : ∀ a, ChartedSpace E3 (N a)]
   [instMetricC : ∀ a, MetricSpace (C a)]
   o : ∀ a, C a
-  /-- The LC80 zero-model family at the same scale. -/
   zero : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V
 
 end Data
 
-/-- **Producer of the LC87 local chart family with its zero kind.** See the module docstring. -/
 theorem eventually_nonempty_localChartFamilyWithZero
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

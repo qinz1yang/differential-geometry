@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H
 import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -66,7 +65,6 @@ private lemma chartPushed_pou_zero_off_KApha
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y = 0 := by
   intro y hy hy_off
   exact chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M) α u hy hy_off
-
 
 theorem chartPushed_memWkp_two_of_laplacianDomain
     [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]

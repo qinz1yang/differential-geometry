@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82Histo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82Part1_O11
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 
-/-!
-# CH12-O25, G2: KL82.1 (v2) from claim (C) and the distance bootstrap
-
-Source: corrected w-dependent local variant of KL 82.1 / Perelman II.6.5 (not a verbatim
-transcription; the last-three-quarters window follows from claim (C):
-`C₀r0⁻² + B₀(v−a)⁻¹ ≤ (C₀+4B₀)τ⁻¹r0⁻²` for `v−a ≥ τr0²/4`, `τ ≤ 1`).  The reference PDFs
-named in AGENTS.md are not on this machine; locators follow the CX11 report and DELIVERIES.
-
-* `ricci_le_inv_time_of_claim_O25`: in dimension three, `sec ≥ -r⁻²` and the claim-(C) scalar
-  bound give the endpoint Ricci bound `Ric ≤ (C₀/2 + B₀/2 + 1)/(v−a)` once `v − a ≤ r²`.
-* `kl82_1_of_claim_O25`: the frozen v2 statement of KL82.1, from the claim (C) (`hclaim`) and the
-  first-exit form of the trace-distance estimate (`hboot`), both in the shapes frozen in
-  "[FROZEN] CH12-O25 G2".  Part (1) is `kl82_1_part1_of_claim_O11`; Part (2) is
-  `volume_transfer_of_distance_CX11` with its additive-distance input produced from `hboot`
-  on the ball `B(X(v), 3r0/8)` where the claim controls Ricci curvature.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,16 +10,15 @@ noncomputable section
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
   (metricRicciAt_le_of_sectionalBoundedBelowAt)
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Dimension three: `sec ≥ -r⁻²` plus the claim-(C) scalar bound give `Ric ≤ C'/s`. -/
 theorem ricci_le_inv_time_of_claim_O25 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (z : M)
@@ -55,7 +37,6 @@ theorem ricci_le_inv_time_of_claim_O25 {M : Type*} [TopologicalSpace M]
     linarith
   exact hRic.trans (mul_le_mul_of_nonneg_right hcoef hgw)
 
-/-- **KL82.1 (frozen v2)** from claim (C) and the distance bootstrap. -/
 theorem kl82_1_of_claim_O25
     (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
@@ -274,4 +255,4 @@ theorem kl82_1_of_claim_O25
             rw [ENNReal.ofReal_add ENNReal.toReal_nonneg (by positivity),
               ENNReal.ofReal_toReal hne]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

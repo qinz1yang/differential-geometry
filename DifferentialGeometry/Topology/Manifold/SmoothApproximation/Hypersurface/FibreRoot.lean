@@ -2,25 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.S
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-/-!
-# The fibre-root kernel: zero sets of smooth functions with positive slope along a `C^n` tube (W-SUB, K2)
-
-Kernel of the smooth replacement of a compact `C^k` hypersurface (blueprint LFR47, design risk R7,
-external review of the finite soul §8, two-sided case). Data: a compact `C^n` manifold `S`
-(`1 ≤ n`), a `C^n` tube `Φ : S × ℝ → M` (a `PartialDiffeomorph` whose source contains
-`S × (-a, a)`) into a smooth boundaryless manifold `M` of dimension `d + 1`, and a function `f`,
-smooth on the open tube piece `Φ (S × (-a, a))`, with positive derivative along every fibre
-`τ ↦ f (Φ (s, τ))` and opposite signs at the heights `∓b`, `0 < b < a`.
-
-`exists_fibreRoot_hypersurface`: the zero set `fibreZeroSet Φ a f` of `f` in the tube piece is a
-compact embedded slice (`IsEmbeddedSlice I d`) contained in `Φ (S × (-b, b))`; it is the graph
-`s ↦ Φ (s, h s)` of a `C^n` root function `h`, and the normal projection
-`x ↦ (Φ.symm x).1` is a `C^n` diffeomorphism from it (with `embeddedSliceChartedSpace`) onto `S`.
-The root is `C^n` by the implicit function theorem in charts of `S` (Mathlib's
-`ContDiffAt.implicitFunction`); the slice charts come from the regular zero set (K1b), and the
-inverse is `C^n` into the slice by the corestriction lemma K1a.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,13 +20,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS}
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS S]
 
-/-- The zero set of `f` in the tube piece `Φ (S × (-a, a))`. -/
 def fibreZeroSet {n : WithTop ℕ∞} (Φ : PartialDiffeomorph (IS.prod 𝓘(ℝ, ℝ)) I (S × ℝ) M n)
     (a : ℝ) (f : M → ℝ) : Set M :=
   {x | x ∈ Φ '' (univ ×ˢ Ioo (-a) a) ∧ f x = 0}
 
-/-- A real function with positive derivative on `(-a, a)` that is negative at `-b` and positive at
-`b` (`0 < b < a`) has exactly one zero in `(-a, a)`, and it lies in `(-b, b)`. -/
 theorem existsUnique_root_of_deriv_pos {F : ℝ → ℝ} {a b : ℝ} (hb : 0 < b) (hba : b < a)
     (hderiv : ∀ t ∈ Ioo (-a) a, 0 < deriv F t) (hneg : F (-b) < 0) (hpos : 0 < F b) :
     ∃ t ∈ Ioo (-b) b, F t = 0 ∧ ∀ t' ∈ Ioo (-a) a, F t' = 0 → t' = t := by
@@ -58,8 +36,6 @@ theorem existsUnique_root_of_deriv_pos {F : ℝ → ℝ} {a b : ℝ} (hb : 0 < b
   have hta : t ∈ Ioo (-a) a := hsub (Ioo_subset_Icc_self ht)
   exact ⟨t, ht, hFt, fun t' ht' hF' => hmono.injOn ht' hta (hF'.trans hFt.symm)⟩
 
-/-- Regularity along a positive-slope fibre: if `τ ↦ f (Φ (s, τ))` has nonzero derivative at `t`,
-`Φ` is differentiable at `(s, t)` and `f` at `Φ (s, t)`, then `mfderiv f (Φ (s, t)) ≠ 0`. -/
 theorem mfderiv_ne_zero_of_deriv_fibre_ne_zero {Ψ : S × ℝ → M} {f : M → ℝ}
     {s : S} {t : ℝ} (hΨ : MDifferentiableAt (IS.prod 𝓘(ℝ, ℝ)) I Ψ (s, t))
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (Ψ (s, t)))
@@ -77,9 +53,6 @@ theorem mfderiv_ne_zero_of_deriv_fibre_ne_zero {Ψ : S × ℝ → M} {f : M → 
     hasMFDerivAt_iff_hasFDerivAt.mp hcomp
   exact hderiv hF.hasDerivAt.deriv
 
-/-- **Implicit function theorem along the fibres.** Let `G : S × ℝ → ℝ` be `C^n` (`1 ≤ n`) on
-`S × (-a, a)` with positive derivative along every fibre, and let `h` pick, for every `s`, the unique
-zero of `G (s, ·)` in `(-a, a)`. Then `h` is `C^n`. -/
 theorem contMDiff_root_of_deriv_pos [CompleteSpace ES] [IS.Boundaryless] {n : ℕ} (hn : 1 ≤ n)
     {G : S × ℝ → ℝ} {a : ℝ}
     (hG : ContMDiffOn (IS.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) n G (univ ×ˢ Ioo (-a) a))
@@ -143,9 +116,6 @@ theorem contMDiff_root_of_deriv_pos [CompleteSpace ES] [IS.Boundaryless] {n : �
     hψC.contMDiffAt.comp s₀ contMDiffAt_extChartAt
   exact hcomp.congr_of_eventuallyEq heq
 
-/-- **K2: the fibre-root kernel.** A smooth function on the tube piece `Φ (S × (-a, a))` with positive
-derivative along the fibres and opposite signs at the heights `∓b` has a compact zero set which is a
-smooth embedded slice, a `C^n` graph over `S`, with `C^n` normal projection in both directions. -/
 theorem exists_fibreRoot_hypersurface [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
     [CompleteSpace ES] [IS.Boundaryless] [CompactSpace S] {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1) {n : ℕ} (hn : 1 ≤ n)
@@ -172,7 +142,6 @@ theorem exists_fibreRoot_hypersurface [FiniteDimensional ℝ E] [I.Boundaryless]
   have hTtarget : T ⊆ Φ.target := by
     rintro _ ⟨p, hp, rfl⟩
     exact Φ.map_source (hsrc hp)
-  -- the root function
   choose h hhb hhroot hhuniq using fun s =>
     existsUnique_root_of_deriv_pos hb hba (hderiv s) (hneg s) (hpos s)
   have hba' : Ioo (-b) b ⊆ Ioo (-a) a := Ioo_subset_Ioo (by linarith) hba.le
@@ -183,7 +152,6 @@ theorem exists_fibreRoot_hypersurface [FiniteDimensional ℝ E] [I.Boundaryless]
     (hf.of_le hnle).comp (Φ.contMDiffOn_toFun.mono hsrc) (fun p hp => mem_image_of_mem _ hp)
   have hh : ContMDiff IS 𝓘(ℝ, ℝ) n h :=
     contMDiff_root_of_deriv_pos hn hG hderiv hha hhroot hhuniq
-  -- the zero set is the graph
   have hZ : ∀ x, x ∈ fibreZeroSet Φ a f ↔ ∃ s, Φ (s, h s) = x := by
     intro x
     constructor
@@ -197,7 +165,6 @@ theorem exists_fibreRoot_hypersurface [FiniteDimensional ℝ E] [I.Boundaryless]
     ext x
     rw [hZ]
     rfl
-  -- regularity and the slice structure
   have hreg : ∀ s, mfderiv I 𝓘(ℝ, ℝ) f (Φ (s, h s)) ≠ 0 := by
     intro s
     have hsrc' := hmemsrc s _ (hha s)

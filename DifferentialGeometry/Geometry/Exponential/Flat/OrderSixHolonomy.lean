@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 
-/-!
-The square of an actual order-six rotation is a nontrivial order-three rotation, and every
-inverse-normalizer relation transports to that square. Thus the actual free oriented lattice
-deck normalizer branch has cyclic holonomy, with no supplied axis or cyclic classification.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -11,7 +11,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

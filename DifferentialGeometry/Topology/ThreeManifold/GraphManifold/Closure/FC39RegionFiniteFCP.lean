@@ -3,37 +3,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0C
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39LocalFacesFiniteFCP
 import DifferentialGeometry.Topology.Connected.FibreComponentsFCP
 
-/-!
-# FC39: the finite list of components of `M₃` (the FDC04 list), from `local_faces`
-
-Lane S-FINCOMP, group G3 (suffix `_FCP`). With the circle bundle `R.circle` of the rows
-(`M₃ = D.M₃ = R.circle.region = proj⁻¹(C₁)`, whole connected circle fibres, compact by the
-properness field of `CircleCutFacts74`): the components of `M₃` are the preimages of the components
-of `C₁`, hence open, hence finite in number.
-
-* `JunctionRimFacts74.circle_region_finite_components_FCP`: for every
-  `G : JunctionRimFacts74 A D R`, `D.M₃` is the disjoint union of finitely many compact connected
-  subsets of the ambient carrier (the FDC04 list for the two-stratum piece).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
-/-- **The finite list of components of `M₃`** (see the module docstring): finitely many pairwise
-disjoint compact connected sets of the carrier with union `M₃`. -/
 theorem JunctionRimFacts74.circle_region_finite_components_FCP (G : JunctionRimFacts74 A D R) :
     ∃ (m : ℕ) (Bm : Fin m → Set W.Carrier), (∀ i, IsCompact (Bm i)) ∧
       (∀ i, IsConnected (Bm i)) ∧ Pairwise (Disjoint on Bm) ∧ D.M₃ = ⋃ i, Bm i := by
@@ -82,15 +67,4 @@ theorem JunctionRimFacts74.circle_region_finite_components_FCP (G : JunctionRimF
   rw [← StageCutChoice74.region_circleBundle74_eq_M₃ D R.circleFacts]
   exact hrange.symm.trans hU
 
-/-- **Shape example (the FDC04 finite-list clause for the two-stratum piece)**: the circle base
-`C₁` and `M₃` are finite disjoint unions of compact connected pieces, from the gate fact
-`G : JunctionRimFacts74 A D R` alone. -/
-example (G : JunctionRimFacts74 A D R) :
-    (∃ (m : ℕ) (Bc : Fin m → Set R.circle.Base), (∀ i, IsCompact (Bc i)) ∧
-      (∀ i, IsConnected (Bc i)) ∧ Pairwise (Disjoint on Bc) ∧ R.circle.cbase = ⋃ i, Bc i) ∧
-    (∃ (m : ℕ) (Bm : Fin m → Set W.Carrier), (∀ i, IsCompact (Bm i)) ∧
-      (∀ i, IsConnected (Bm i)) ∧ Pairwise (Disjoint on Bm) ∧ D.M₃ = ⋃ i, Bm i) := by
-  obtain ⟨m, Bc, h1, h2, -, -, -, h6, h7⟩ := G.circle_cbase_finite_components_FCP
-  exact ⟨⟨m, Bc, h1, h2, h6, h7⟩, G.circle_region_finite_components_FCP⟩
-
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

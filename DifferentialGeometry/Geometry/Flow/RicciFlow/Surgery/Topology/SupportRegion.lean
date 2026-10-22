@@ -5,7 +5,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -142,5 +142,4 @@ theorem levelSphere_mem_range_collarMap (G : GeometricCutoffRecord H i parameter
     levelSphere G c b y ∈ Set.range (G.collarMap c b) :=
   Set.mem_range_self _
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

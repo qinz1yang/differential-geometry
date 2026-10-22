@@ -73,7 +73,6 @@ theorem contMDiffOn_radius_of_riemannianEDistOf_cone
   filter_upwards [e.open_source.mem_nhds hp] with y hy
   exact (Real.sqrt_sq (hpos y hy).le).symm
 
-
 theorem gradient_radius_normSq_eq_one_of_riemannianEDistOf_cone
     (g : SmoothRiemannianMetric I M) (e : OpenPartialHomeomorph M (ℝ × Y))
     (hpos : ∀ x ∈ e.source, 0 < (e x).1)
@@ -184,7 +183,6 @@ theorem contMDiffOn_radius_of_coneDistance
     (fun x hx => hpositive (e x) (e.map_source hx))
   intro x hx y hy
   simpa only [← hmetric, edist_dist, ENNReal.toReal_ofReal dist_nonneg] using hdist x hx y hy
-
 
 private theorem radial_curve_calibration
     (g : SmoothRiemannianMetric I M)

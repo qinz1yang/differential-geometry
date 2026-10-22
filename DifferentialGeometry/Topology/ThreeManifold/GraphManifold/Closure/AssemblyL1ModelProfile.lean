@@ -1,25 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Standard
 import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the profile functions of the model cycle
-
-The explicit model normal form of the solid torus (G3a) is rotationally symmetric about the core
-circle; its pieces are described by functions of two real variables, collected here.
-
-* `capCos s = (4 - s²) / (4 + s²)`: the cosine of the polar angle of the point of the unit sphere
-  with stereographic coordinate of norm `s` (seen from the antipodal pole);
-* `neckRadius ε s τ = roundedMin (ε / 4) s (1 + τ)`: the radius of the model neck at the neck
-  coordinates `(s, τ)`; `1 + ε * neckRounding ε q = neckRadius ε ‖q.1‖ q.2`, so the rounded union
-  is `{neckRadius ≤ 1}` (`one_add_mul_neckRounding`);
-* `neckRatio ε s τ = neckRadius ε s τ / s` (`1` near the axis);
-* `ballCut R`: a smoothed `max R (3/10)` (it keeps the ball profile smooth at the centre).
-
-Every profile is monotone in each variable; the neck radius moves along the diagonal with slope
-one (`neckRadius_add_diag`), which gives the strict monotonicity used for injectivity without
-derivatives (`neckRadius_lt_of_lt`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,14 +9,10 @@ open Set Function
 open DifferentialGeometry.Topology.Manifold.CornerRounding
 open scoped ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-! ## The polar-angle profile -/
-
-/-- The cosine of the polar angle at stereographic radius `s`. -/
 def capCos (s : ℝ) : ℝ := (4 - s ^ 2) / (4 + s ^ 2)
 
-/-- The same profile as a function of the squared radius. -/
 def capCosSq (σ : ℝ) : ℝ := (4 - σ) / (4 + σ)
 
 theorem capCos_eq_capCosSq (s : ℝ) : capCos s = capCosSq (s ^ 2) := rfl
@@ -56,7 +33,6 @@ theorem capCos_pos {s : ℝ} (hs : |s| < 2) : 0 < capCos s := by
 
 theorem capCos_neg (s : ℝ) : capCos (-s) = capCos s := by simp [capCos]
 
-/-- `capCos` is strictly decreasing on `[0, ∞)`. -/
 theorem capCos_lt_capCos {s s' : ℝ} (hs : 0 ≤ s) (hss' : s < s') : capCos s' < capCos s := by
   rw [capCos, capCos, div_lt_div_iff₀ (by positivity) (by positivity)]
   have h : s ^ 2 < s' ^ 2 := by nlinarith
@@ -101,7 +77,6 @@ theorem contDiffAt_capCosSq {σ : ℝ} (hσ : σ ≠ -4) : ContDiffAt ℝ ∞ ca
   exact (contDiffAt_const.sub contDiffAt_id).div (contDiffAt_const.add contDiffAt_id)
     (by intro h; apply hσ; linarith)
 
-/-- The stereographic radius of the polar angle with cosine `u`. -/
 def capRadius (u : ℝ) : ℝ := 2 * Real.sqrt ((1 - u) / (1 + u))
 
 theorem capRadius_nonneg (u : ℝ) : 0 ≤ capRadius u := by
@@ -118,8 +93,6 @@ theorem capCos_capRadius {u : ℝ} (hu : -1 < u) (hu' : u ≤ 1) : capCos (capRa
   field_simp
   ring
 
-/-- The polar cosine of a point `(ρ, h)` of the meridian half plane, seen from the south pole: at
-radius `R = √(ρ² + h²)`, the stereographic radius `2ρ / (R - h)` has polar cosine `-h / R`. -/
 theorem mul_capCos_south {ρ h R : ℝ} (hR : R ^ 2 = ρ ^ 2 + h ^ 2) (hR0 : 0 ≤ R)
     (hRh : 0 < R - h) : R * capCos (2 * ρ / (R - h)) = -h := by
   have hsq : (2 * ρ / (R - h)) ^ 2 = 4 * ((R + h) / (R - h)) := by
@@ -143,15 +116,11 @@ theorem mul_capCos_south {ρ h R : ℝ} (hR : R ^ 2 = ρ ^ 2 + h ^ 2) (hR0 : 0 �
     simp [this]
   · field_simp
 
-/-! ## The neck radius -/
-
-/-- The radius of the model neck at the neck coordinates `(s, τ)`. -/
 def neckRadius (ε s τ : ℝ) : ℝ := roundedMin (ε / 4) s (1 + τ)
 
 theorem neckRadius_def (ε s τ : ℝ) :
     neckRadius ε s τ = (s + (1 + τ) - Real.smoothAbs (ε / 4) (s - (1 + τ))) / 2 := rfl
 
-/-- The rounded union of a neck is the unit sublevel of the neck radius. -/
 theorem one_add_mul_neckRounding {ε : ℝ} (hε : 0 < ε) (q : EuclideanSpace ℝ (Fin 2) × ℝ) :
     1 + ε * neckRounding ε q = neckRadius ε ‖q.1‖ q.2 := by
   have hscale := Real.smoothAbs.mul_left ε (1 / 4) ((‖q.1‖ - 1 - q.2) / ε)
@@ -186,14 +155,12 @@ theorem min_sub_le_neckRadius (hε : 0 < ε) (s τ : ℝ) :
     min s (1 + τ) - ε / 4 ≤ neckRadius ε s τ :=
   min_sub_le_roundedMin (by positivity) s (1 + τ)
 
-/-- Near the axis the neck radius is the radius. -/
 theorem neckRadius_eq_left (hε : 0 < ε) {s τ : ℝ} (h : s ≤ 1 + τ - ε / 4) :
     neckRadius ε s τ = s := by
   rw [neckRadius, roundedMin_eq_min (by positivity)
     (by rw [abs_sub_comm, abs_of_nonneg (by linarith)]; linarith)]
   exact min_eq_left (by linarith)
 
-/-- Far from the axis the neck radius is `1 + τ`. -/
 theorem neckRadius_eq_right (hε : 0 < ε) {s τ : ℝ} (h : 1 + τ + ε / 4 ≤ s) :
     neckRadius ε s τ = 1 + τ := by
   rw [neckRadius, roundedMin_eq_min (by positivity)
@@ -231,7 +198,6 @@ theorem neckRadius_mono (ε : ℝ) {s s' τ τ' : ℝ} (hs : s ≤ s') (hτ : τ
     neckRadius ε s τ ≤ neckRadius ε s' τ' :=
   (neckRadius_mono_left ε τ hs).trans (neckRadius_mono_right ε s' hτ)
 
-/-- Strict monotonicity along a direction increasing both variables strictly. -/
 theorem neckRadius_lt_of_lt (ε : ℝ) {s s' τ τ' : ℝ} (hs : s < s') (hτ : τ < τ') :
     neckRadius ε s τ < neckRadius ε s' τ' := by
   set d := min (s' - s) (τ' - τ)
@@ -250,7 +216,6 @@ theorem contDiff_neckRadius (ε : ℝ) :
 theorem continuous_neckRadius (ε : ℝ) : Continuous (fun p : ℝ × ℝ => neckRadius ε p.1 p.2) :=
   (contDiff_neckRadius ε).continuous
 
-/-- The derivative of the neck radius along a curve `t ↦ (a t, b t)`. -/
 theorem HasDerivAt.neckRadius {a b : ℝ → ℝ} {a' b' t : ℝ} (ha : HasDerivAt a a' t)
     (hb : HasDerivAt b b' t) :
     HasDerivAt (fun t => neckRadius ε (a t) (b t))
@@ -267,7 +232,6 @@ theorem HasDerivAt.neckRadius {a b : ℝ → ℝ} {a' b' t : ℝ} (ha : HasDeriv
 theorem abs_deriv_smoothAbs_le (w x : ℝ) : |deriv (Real.smoothAbs w) x| ≤ 1 :=
   Real.smoothAbs.abs_deriv_le_one w x
 
-/-- The derivative of `smoothAbs` is below one strictly to the left of the width. -/
 theorem deriv_smoothAbs_lt_one {w x : ℝ} (hw : 0 < w) (hx : x < w) :
     deriv (Real.smoothAbs w) x < 1 := by
   rw [Real.smoothAbs.deriv]
@@ -275,7 +239,6 @@ theorem deriv_smoothAbs_lt_one {w x : ℝ} (hw : 0 < w) (hx : x < w) :
     Real.smoothTransition.pos_of_pos (div_pos (by linarith) (by positivity))
   linarith
 
-/-- The derivative of `smoothAbs` is above minus one strictly to the right of minus the width. -/
 theorem neg_one_lt_deriv_smoothAbs {w x : ℝ} (hw : 0 < w) (hx : -w < x) :
     -1 < deriv (Real.smoothAbs w) x := by
   rw [Real.smoothAbs.deriv]
@@ -283,9 +246,6 @@ theorem neg_one_lt_deriv_smoothAbs {w x : ℝ} (hw : 0 < w) (hx : -w < x) :
     Real.smoothTransition.lt_one_of_lt_one (by rw [div_lt_one (by positivity)]; linarith)
   linarith
 
-/-! ## The neck ratio -/
-
-/-- The neck radius divided by the radius (`1` near the axis). -/
 def neckRatio (ε s τ : ℝ) : ℝ := 1 + (neckRadius ε s τ - s) / s
 
 theorem neckRatio_mul {s : ℝ} (hs : s ≠ 0) (τ : ℝ) : neckRatio ε s τ * s = neckRadius ε s τ := by
@@ -309,10 +269,8 @@ theorem neckRatio_pos (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {s τ : ℝ} (hτ : 1
     rw [← mul_lt_mul_iff_of_pos_right hs0, zero_mul, neckRatio_mul hs0.ne']
     exact hpos
 
-/-- The neck ratio as a function of the squared radius. -/
 def neckRatioSq (ε σ τ : ℝ) : ℝ := neckRatio ε (Real.sqrt σ) τ
 
-/-- Near the axis the squared-radius neck ratio is one. -/
 theorem neckRatioSq_eq_one (hε : 0 < ε) {σ τ : ℝ} (hτ : ε / 4 < 1 + τ)
     (hσ : σ < (1 + τ - ε / 4) ^ 2) : neckRatioSq ε σ τ = 1 := by
   apply neckRatio_eq_one hε
@@ -327,7 +285,7 @@ theorem neckRatioSq_eq_one (hε : 0 < ε) {σ τ : ℝ} (hτ : ε / 4 < 1 + τ)
 theorem contDiffAt_neckRatioSq (hε : 0 < ε) {σ τ : ℝ} (hτ : ε / 4 < 1 + τ) :
     ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => neckRatioSq ε p.1 p.2) (σ, τ) := by
   by_cases hσ : σ < (1 + τ - ε / 4) ^ 2
-  · -- locally constant
+  ·
     have hopen : IsOpen {p : ℝ × ℝ | ε / 4 < 1 + p.2 ∧ p.1 < (1 + p.2 - ε / 4) ^ 2} :=
       (isOpen_lt continuous_const (continuous_const.add continuous_snd)).inter
         (isOpen_lt continuous_fst
@@ -349,15 +307,10 @@ theorem contDiffAt_neckRatioSq (hε : 0 < ε) {σ τ : ℝ} (hτ : ε / 4 < 1 + 
     unfold neckRatioSq neckRatio
     exact contDiffAt_const.add ((hrad.sub hsq).div hsq hsq0)
 
-/-! ## The smoothed cut of the ball radius -/
-
-/-- The centre value of the ball cut. -/
 def ballCutCentre : ℝ := 3 / 10
 
-/-- The width of the ball cut. -/
 def ballCutWidth : ℝ := 13 / 50
 
-/-- A smoothed `max R (3/10)`. -/
 def ballCut (R : ℝ) : ℝ := (R + ballCutCentre + Real.smoothAbs ballCutWidth (R - ballCutCentre)) / 2
 
 theorem ballCutWidth_pos : 0 < ballCutWidth := by norm_num [ballCutWidth]
@@ -415,7 +368,6 @@ theorem ballCut_mono {R R' : ℝ} (h : R ≤ R') : ballCut R ≤ ballCut R' := b
   have := (abs_le.mp hl).1
   linarith
 
-/-- The ball cut as a function of the squared radius: smooth everywhere. -/
 def ballCutSq (x : ℝ) : ℝ := ballCut (Real.sqrt x)
 
 theorem contDiff_ballCutSq : ContDiff ℝ ∞ ballCutSq := by
@@ -436,9 +388,6 @@ theorem contDiff_ballCutSq : ContDiff ℝ ∞ ballCutSq := by
       linarith [not_lt.mp hx]
     exact contDiff_ballCut.contDiffAt.comp x (Real.contDiffAt_sqrt hpos.ne')
 
-/-! ## The zone profiles (handles and necks) -/
-
-/-- The blend between the two ends of a handle. -/
 def zoneBlend (t : ℝ) : ℝ := Real.smoothTransition (3 * t - 1)
 
 theorem zoneBlend_of_le {t : ℝ} (ht : t ≤ 1 / 3) : zoneBlend t = 0 :=
@@ -453,7 +402,6 @@ theorem zoneBlend_mono : Monotone zoneBlend := fun _ _ h =>
 theorem contDiff_zoneBlend : ContDiff ℝ ∞ zoneBlend :=
   (Real.smoothTransition.contDiff (n := ⊤)).comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
 
-/-- The height (relative to the zone base) of the point `(s, t)` of a handle. -/
 def zoneHeight (s t : ℝ) : ℝ := (1 + t) * capCos s + zoneBlend t * (4 - 3 * capCos s)
 
 theorem zoneHeight_of_le {s t : ℝ} (ht : t ≤ 1 / 3) : zoneHeight s t = (1 + t) * capCos s := by
@@ -482,7 +430,6 @@ theorem contDiff_zoneHeight :
     ((contDiff_zoneBlend.comp contDiff_snd).mul
       (contDiff_const.sub (contDiff_const.mul (contDiff_capCos.comp contDiff_fst))))
 
-/-- The height of a handle point as a function of the squared radius. -/
 def zoneHeightSq (σ t : ℝ) : ℝ := (1 + t) * capCosSq σ + zoneBlend t * (4 - 3 * capCosSq σ)
 
 theorem zoneHeightSq_sq (s t : ℝ) : zoneHeightSq (s ^ 2) t = zoneHeight s t := rfl
@@ -514,19 +461,15 @@ theorem deriv_zoneHeight_pos {s t : ℝ} (hs : |s| < 2) :
   have hd := deriv_zoneBlend_nonneg t
   nlinarith
 
-/-- The radial ratio of the zone map at radius `s` and height `u`: the neck ratio of the lower
-end for `u ≤ 2`, of the upper end for `u ≥ 2`. -/
 def zoneRatio (ε s u : ℝ) : ℝ :=
   neckRatio ε s (u / capCos s - 1) * neckRatio ε s ((4 - u) / capCos s - 1)
 
-/-- The same ratio as a function of the squared radius. -/
 def zoneRatioSq (ε σ u : ℝ) : ℝ :=
   neckRatioSq ε σ (u / capCosSq σ - 1) * neckRatioSq ε σ ((4 - u) / capCosSq σ - 1)
 
 theorem zoneRatioSq_sq {s : ℝ} (hs : 0 ≤ s) (u : ℝ) : zoneRatioSq ε (s ^ 2) u = zoneRatio ε s u := by
   rw [zoneRatioSq, zoneRatio, neckRatioSq, neckRatioSq, Real.sqrt_sq hs, ← capCos_eq_capCosSq]
 
-/-- The radius of the zone map. -/
 def zoneRadius (ε s u : ℝ) : ℝ := s * zoneRatio ε s u
 
 theorem zoneRatio_eq_lower (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {s u : ℝ} (hs : |s| ≤ 3 / 2)
@@ -569,13 +512,11 @@ theorem zoneRadius_eq_upper (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {s u : ℝ} (hs
     rw [zero_mul, neckRadius_eq_left hε (by rw [capCos_zero, div_one]; linarith)]
   · rw [mul_comm, neckRatio_mul h0.ne']
 
-/-- The neck coordinate of the zone height is increasing in the radius. -/
 theorem div_capCos_lt {s s' u : ℝ} (hs : 0 ≤ s) (hss' : s < s') (hs' : s' < 2) (hu : 0 < u) :
     u / capCos s < u / capCos s' := by
   have hq' := capCos_pos (show |s'| < 2 by rw [abs_of_nonneg (by linarith)]; exact hs')
   exact div_lt_div_of_pos_left hu hq' (capCos_lt_capCos hs hss')
 
-/-- **Radial strict monotonicity of the zone map.** -/
 theorem zoneRadius_lt (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {s s' u : ℝ} (hs : 0 ≤ s) (hss' : s < s')
     (hs' : s' ≤ 3 / 2) (hu : 1 / 4 ≤ u) (hu' : u ≤ 4 - 1 / 4) :
     zoneRadius ε s u < zoneRadius ε s' u := by
@@ -597,7 +538,6 @@ theorem zoneRadius_le (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {s u : ℝ} (hs : 0 �
   · rw [zoneRadius_eq_upper hε hε' hs hs' h2 hu']
     exact neckRadius_le_left hε _ _
 
-/-- The derivative of the neck radius along `s ↦ (s, c / capCos s - 1)` is positive. -/
 theorem hasDerivAt_neckRadius_capCos {s c : ℝ} (hs : 0 < s) (hs' : s < 2) (hc : 0 < c) :
     ∃ d, 0 < d ∧ HasDerivAt (fun s => neckRadius ε s (c / capCos s - 1)) d s := by
   have hq := capCos_pos (show |s| < 2 by rw [abs_of_pos hs]; exact hs')
@@ -618,9 +558,6 @@ theorem hasDerivAt_neckRadius_capCos {s c : ℝ} (hs : 0 < s) (hs' : s < 2) (hc 
   · rw [h1]
     linarith
 
-/-! ## The ball profile -/
-
-/-- The smoothed `|h|` of the ball profile. -/
 def ballHeightAbs (h : ℝ) : ℝ := Real.smoothAbs (1 / 4) h
 
 theorem ballHeightAbs_pos (h : ℝ) : 0 < ballHeightAbs h := Real.smoothAbs.pos (by norm_num) h
@@ -636,17 +573,14 @@ theorem sqrt_le_ballCutSq (x : ℝ) : Real.sqrt x ≤ ballCutSq x :=
 
 theorem ballCutCentre_pos : 0 < ballCutCentre := by norm_num [ballCutCentre]
 
-/-- The denominator of the ball profile at squared radius `σ` and height `h`. -/
 def ballDen (σ h : ℝ) : ℝ := ballCutSq (σ + h ^ 2) + ballHeightAbs h
 
 theorem ballDen_pos (σ h : ℝ) : 0 < ballDen σ h :=
   add_pos (ballCutCentre_pos.trans_le (ballCutSq_ge _)) (ballHeightAbs_pos h)
 
-/-- The radial ratio of the ball map at squared radius `σ` and height `h`. -/
 def ballRatioSq (ε σ h : ℝ) : ℝ :=
   neckRatioSq ε (4 * σ / ballDen σ h ^ 2) (ballCutSq (σ + h ^ 2) - 1) * (2 / ballDen σ h)
 
-/-- The radius of the ball map at radius `ρ` and height `h`. -/
 def ballRadius (ε ρ h : ℝ) : ℝ := ρ * ballRatioSq ε (ρ ^ 2) h
 
 theorem ballRadius_eq (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (hρ : 0 ≤ ρ) (h : ℝ) :
@@ -687,7 +621,6 @@ theorem contDiff_ballRatioSq (hε : 0 < ε) (hε' : ε ≤ 1 / 8) :
   unfold ballRatioSq
   exact hratio.mul (contDiffAt_const.div hden.contDiffAt (hden0 (σ, h)))
 
-/-- **Radial derivative of the ball profile.** -/
 theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (hρ : 0 < ρ) (h : ℝ) :
     ∃ d, 0 < d ∧ HasDerivAt (fun ρ => ballRadius ε ρ h) d ρ := by
   set x := ρ ^ 2 + h ^ 2 with hx
@@ -720,7 +653,6 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
     filter_upwards [lt_mem_nhds hρ] with y hy
     exact ballRadius_eq hε hε' hy.le h
   refine ⟨_, ?_, hmain.congr_of_eventuallyEq hev⟩
-  -- positivity of the derivative
   have hbc0 : 0 ≤ bc := by
     have := (abs_le.mp (abs_deriv_smoothAbs_le ballCutWidth (R - ballCutCentre))).1
     rw [hbc]
@@ -763,7 +695,7 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
     have hcpos : 0 ≤ c₁ * (1 + X) :=
       mul_nonneg hc₁0 (by linarith only [hXb.1])
     nlinarith only [hapos, hcpos]
-  · -- exact zone: the cut radius moves
+  ·
     have hzone : ε / 4 ≤ 2 * ρ / ballDen (ρ ^ 2) h - (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1)) := by
       by_contra hlt
       have := deriv_smoothAbs_lt_one (show 0 < ε / 4 by positivity) (not_le.mp hlt)
@@ -831,14 +763,12 @@ theorem ballRadius_le_one (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ h : ℝ} (hρ
   · rw [ballCutSq, ballCut_eq_self h2]
     exact hs
 
-/-- In the cap regions the ball profile is the neck radius of the stereographic coordinates. -/
 theorem ballRadius_eq_cap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ h : ℝ} (hρ : 0 ≤ ρ)
     (hh : 1 / 4 ≤ |h|) (hR : ballCutCentre + ballCutWidth ≤ Real.sqrt (ρ ^ 2 + h ^ 2)) :
     ballRadius ε ρ h = neckRadius ε (2 * ρ / (Real.sqrt (ρ ^ 2 + h ^ 2) + |h|))
       (Real.sqrt (ρ ^ 2 + h ^ 2) - 1) := by
   rw [ballRadius_eq hε hε' hρ, ballDen, ballCutSq, ballCut_eq_self hR, ballHeightAbs_eq hh]
 
-/-- Off the exact neck zone the ball profile is the radius. -/
 theorem ballRadius_eq_radius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ h : ℝ} (hρ : 0 ≤ ρ)
     (hR : ballCutCentre + ballCutWidth ≤ Real.sqrt (ρ ^ 2 + h ^ 2))
     (hz : Real.sqrt (ρ ^ 2 + h ^ 2) + ε / 4 ≤ 2 * ρ / ballDen (ρ ^ 2) h) :
@@ -846,4 +776,4 @@ theorem ballRadius_eq_radius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ h : ℝ} (
   rw [ballRadius_eq hε hε' hρ, ballCutSq, ballCut_eq_self hR, neckRadius_eq_right hε (by linarith)]
   ring
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

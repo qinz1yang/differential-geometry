@@ -1,36 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandPostNK2
 
-/-!
-# R3：切割球面 `Σ_b` 处的 band 数据与中间球面排除（S-W-NECK-2 G4，后缀 `_NK2`）
-
-IMS06 的 `(N b, Z b)` 用 static 坐标的 `Z b = z_s − 50`，而 NECK 的高度是原 neck 坐标 `Z`，
-`Z = σ_b(1 + z_s)`（G2），所以 `z_s − 50 = σ_b Z − 51`。本文件给仿射高度 `a·Z − b`（`a² = 1`）的
-band 数据，`(a, b) = (σ_b, 51)` 即 `z_s − 50`，`(a, b) = (1, c₀)` 即 `Z − c₀`：
-
-* `mfderiv_affine_height_NK2`、`contMDiffOn_affine_height_NK2`：仿射高度的导数与光滑性；
-* **`slice_band_estimates_affine_post_NK2`**：G3 的 `center_post` 对 `a Z − b` 的形状
-  （`ContMDiffOn`、`(d(aZ − b))² ≤ 2 g_slice`，`|b| + w ≤ δ⁻¹`）；
-* **`not_mem_level_sphere_of_slice_post_NK2`**：`not_mem_middle_sphere_of_slice_post_TG` 的
-  level `{aZ = b}` 版本（IMS05′ 仍是显式参数 `hIMS05`）：围绕 `Σ_b` 的盘不碰 `{σ_b Z = 51}`；
-* `neckSlab_fifty_eq_level_NK2`：`neckSlab_SG2 R b {50} = {x ∈ range chart | σ_b Z x − 51 = 0}`
-  （`hcol`：`50 < δ_s⁻¹`），即 `{Z b = 0} = Σ_b`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Affine
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
-/-- 仿射高度 `a · Z − b` 的导数：`d(aZ − b) = a · dZ`。 -/
 theorem mfderiv_affine_height_NK2 (Z : M → ℝ) (a b : ℝ) {x : M}
     (hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) Z x) (v : TangentSpace ThreeModel x) :
     (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (fun y => a * Z y - b) x v) =
@@ -46,7 +29,6 @@ theorem mfderiv_affine_height_NK2 (Z : M → ℝ) (a b : ℝ) {x : M}
     a * (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z x v)
   exact sub_zero _
 
-/-- 仿射高度的光滑性。 -/
 theorem contMDiffOn_affine_height_NK2 {Z : M → ℝ} {S : Set M}
     (hZ : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ Z S) (a b : ℝ) :
     ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (fun y => a * Z y - b) S :=
@@ -56,12 +38,11 @@ end Affine
 
 section Post
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g) (n : ℕ)
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
   {i : Fin (F.tower.history n).toHistory.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
   (B : IncomingBackwardNeck (F.tower.history n).toHistory i neck r)
 
-/-- **G4（仿射高度的 band 数据）**：`a² = 1`，`|b| + w ≤ δ⁻¹`；band `{|a Z − b| < w}`。 -/
 theorem slice_band_estimates_affine_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s),
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
@@ -112,9 +93,6 @@ theorem slice_band_estimates_affine_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40
     nlinarith [sq_nonneg ((show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
       (postSliceHeight_TG F n B h0 h1) p v))]
 
-/-- **G4（切割球面处的 IMS06′）**：`a² = 1`，`|b| + 20 ≤ δ⁻¹`。`postStage F.observation s` 上开盘内光滑、
-`q(∂D)` 与 band `{|a Z − b| < 20}` 的闭包不交、满足 IMS05′（`postSliceMetric_TG` 下，显式参数）
-的盘 `q` 不碰 level 集 `{a Z = b}`。`(a, b) = (σ_b, 51)` 即切割球面 `Σ_b = {z_s = 50}`。 -/
 theorem not_mem_level_sphere_of_slice_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s),
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
@@ -156,7 +134,6 @@ section Level
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-/-- `Σ_b = {z_s = 50}` 是 NECK 坐标的 level 集 `{σ_b Z = 51}`（`hcol : 50 < δ_s⁻¹`）。 -/
 theorem neckSlab_fifty_eq_level_NK2 (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hcol : 50 < ((R.static b).delta)⁻¹) :
     neckSlab_SG2 R b {50} = {x | x ∈ Set.range (R.backward b.1.1).sliceChart_NK ∧
@@ -173,4 +150,4 @@ theorem neckSlab_fifty_eq_level_NK2 (R : GeometricCutoffRecord H i p)
 
 end Level
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

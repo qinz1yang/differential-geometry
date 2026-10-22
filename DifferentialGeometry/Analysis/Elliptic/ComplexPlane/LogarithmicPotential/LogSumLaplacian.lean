@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
 
-
-
 noncomputable section
 
 open InnerProductSpace
@@ -16,9 +14,6 @@ private theorem partial_log {f : ℂ → ℝ} {z : ℂ}
   rw [(hf.hasFDerivAt.log hz).fderiv]
   simp only [_root_.smul_apply, smul_eq_mul, div_eq_mul_inv]
   ring
-
-
-
 
 theorem laplacian_log_add {a b : ℂ → ℝ} {z : ℂ}
     (ha : ContDiffAt ℝ 2 a z) (hb : ContDiffAt ℝ 2 b z)
@@ -39,9 +34,6 @@ theorem laplacian_log_add {a b : ℂ → ℝ} {z : ℂ}
     partial_log (hb.differentiableAt (by norm_num)) hb0]
   field_simp
   ring
-
-
-
 
 theorem neg_half_laplacian_log_add_le {a b : ℂ → ℝ} {z : ℂ}
     (ha : ContDiffAt ℝ 2 a z) (hb : ContDiffAt ℝ 2 b z)

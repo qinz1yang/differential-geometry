@@ -4,36 +4,20 @@ import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
 set_option autoImplicit false
 
-/-!
-# CH12-S59 (G1, base): a non-core piece point far from `∂` is not in a core image
-
-Generic pieces of the point sub-leaf `hNC` (O17 G3 / S47 G2):
-
-* `mem_pieceInterior_of_dist_S59` -- `ofReal 10 < distanceToBoundary` puts the point in the
-  interior of the block (`mem_interior_of_edist_lt_distanceToBoundary`);
-* `isOpen_image_cutInterior_S59` -- for a `TorusDecomposition`, `reconstruction ∘ quotientMap`
-  maps open subsets of the cut interior to open subsets (the `TorusDecomposition` analogue of
-  `isOpen_image_reconstruction_of_subset_interior`);
-* `not_mem_open_of_disjoint_dense_S59` -- open set disjoint from the image of a dense set is
-  disjoint from the whole image of a continuous map;
-* `noncore_point_stage_S59` -- the stage-level statement (generic stage `Q`, `subst`).
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- A block point at boundary distance `> 10` lies in the interior of the block. -/
 theorem mem_pieceInterior_of_dist_S59 {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -45,7 +29,6 @@ theorem mem_pieceInterior_of_dist_S59 {M : ConnectedClosedOrientedManifold.{u} 3
       (by rw [riemannianEDistOf_self]; exact lt_trans (by simp) hp)
   exact ⟨p.2, (D.carrier.model.isInteriorPoint_iff_isInteriorPoint_val).mp hint⟩
 
-/-- On the cut interior, `reconstruction ∘ quotientMap` is an open embedding. -/
 theorem isOpen_image_cutInterior_S59 {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) {O : Set D.carrier.Carrier} (hO : IsOpen O)
     (hOI : O ⊆ D.carrier.interior) :
@@ -69,8 +52,6 @@ theorem isOpen_image_cutInterior_S59 {M : ConnectedClosedOrientedManifold.{u} 3}
       (D.reconstructionAtlas.interiorDiffeomorph.toHomeomorph.isOpenMap _
         (hO.preimage continuous_subtype_val)))
 
-/-- An open set disjoint from the image of a dense set misses the whole image of a continuous
-map. -/
 theorem not_mem_open_of_disjoint_dense_S59 {A Z : Type*} [TopologicalSpace A] [TopologicalSpace Z]
     {S : Set A} (hS : Dense S) {f : A → Z} (hf : Continuous f) {U : Set Z} (hU : IsOpen U)
     (hd : Disjoint U (f '' S)) (a : A) : f a ∉ U := by
@@ -78,12 +59,8 @@ theorem not_mem_open_of_disjoint_dense_S59 {A Z : Type*} [TopologicalSpace A] [T
   obtain ⟨x, hxU, hxS⟩ := hS.inter_open_nonempty (f ⁻¹' U) (hU.preimage hf) ⟨a, ha⟩
   exact Set.disjoint_left.mp hd hxU ⟨x, hxS, rfl⟩
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- **Stage-level `hNC` (S59).**  On a generic stage `Q` equal to the post stage at `t`: a point
-`p` of a block of any decomposition `dec` of a component of `Q`, at boundary distance `> 10`, is not
-in the (transported) image of any core `range (D.truncation c).inclusion`, provided the block image
-is disjoint from every core-interior image. -/
 theorem noncore_point_stage_S59 {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
     (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
     (hdom : ∀ i, range (D.truncation i).inclusion ⊆
@@ -141,4 +118,4 @@ theorem noncore_point_stage_S59 {K : ℕ} {cores : PersistentHyperbolicCores F K
   rw [hzy']
   exact hy
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

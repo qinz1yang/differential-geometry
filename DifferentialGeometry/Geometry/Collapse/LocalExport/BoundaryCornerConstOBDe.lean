@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZeroConsumerOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerDescentLocOBDe
 
-/-!
-# Fibre constancy of `T` and of the zero / cusp face functions on the circle fibres
-
-Lane O-BD1 (by S-BD2e, suffix `_OBDe`), group G11d (hlift, corner descent, zero and cusp labels).
-For ANY rows `R` over the produced stages:
-
-* `circle_fibre_E_eq_OBDe`: two points of one circle fibre have the same `E` (the circle stage map
-  is `E`, `stageMap_zero_eq_E_OBD`);
-* `cornerT_fibreConst_OBDe`: `T − 4Δ` (`R.cornerT`) is constant on the circle fibres inside the edge
-  source (`hconstT` of the corner descent and the vertical points of `local_faces`);
-* `zero_ratio_localConst_OBDe`: the ratio of the zero piece `i` is a function of `E` on an open set
-  around its face (`ratio_near`: `defFn = u/v − 2/5`, `u`, `v` coordinates of `E`);
-* `cusp_fn_const_OBDe`: the cusp function is a function of `E` on its neighbourhood (`cusp_link`);
-* `residual_localConst_nonNew_OBDe`: for every residual face that is NOT a new slim end there is an
-  open `Ω ⊇ residualSet` on which the face function is constant on the circle fibres;
-* `exists_cornerDescent_nonNew_OBDe`: `CornerDescent74 F G e` at every endpoint whose label is not a
-  new slim end (the new ends need the end-coordinate clause of the slim exit).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -63,7 +44,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
-/-- **Two points of one circle fibre have the same `E`.** -/
 theorem circle_fibre_E_eq_OBDe (x y : R.circle.domain)
     (hxy : R.circle.proj y = R.circle.proj x) :
     C.toChain.E (x : W.Carrier) = C.toChain.E (y : W.Carrier) := by
@@ -82,7 +62,6 @@ theorem circle_fibre_E_eq_OBDe (x y : R.circle.domain)
     hx'.trans hy'.symm
   rwa [C.stageMap_zero_eq_E_OBD, C.stageMap_zero_eq_E_OBD] at h
 
-/-- **`T − 4Δ` is constant on the circle fibres inside the edge source** (`hconstT`). -/
 theorem cornerT_fibreConst_OBDe (x y : R.circle.domain) (hx : (x : W.Carrier) ∈ R.edge.source)
     (hy : (y : W.Carrier) ∈ R.edge.source) (hxy : R.circle.proj y = R.circle.proj x) :
     R.cornerT x = R.cornerT y := by
@@ -99,7 +78,6 @@ theorem cornerT_fibreConst_OBDe (x y : R.circle.domain) (hx : (x : W.Carrier) �
   exact sub_left_inj.2 hHx
 
 include C in
-/-- **The ratio of a zero piece is a function of `E` on an open set around its face.** -/
 theorem zero_ratio_localConst_OBDe (i : Fin zc.zero.count) :
     ∃ Ω : Set W.Carrier, IsOpen Ω ∧ {x | zc.zero.ratio i x = 0} ⊆ Ω ∧
       ∀ x ∈ Ω, ∀ y ∈ Ω, C.toChain.E x = C.toChain.E y → zc.zero.ratio i x = zc.zero.ratio i y := by
@@ -119,7 +97,6 @@ theorem zero_ratio_localConst_OBDe (i : Fin zc.zero.count) :
     rw [hE]
 
 include C in
-/-- **The cusp function is a function of `E` on its neighbourhood.** -/
 theorem cusp_fn_const_OBDe (b : Fin S.packet.cusp.count) {x y : W.Carrier}
     (hx : x ∈ (zc.cusp.near b : Set W.Carrier)) (hy : y ∈ (zc.cusp.near b : Set W.Carrier))
     (hE : C.toChain.E x = C.toChain.E y) : zc.cusp.cuspFn b x = zc.cusp.cuspFn b y := by
@@ -128,8 +105,6 @@ theorem cusp_fn_const_OBDe (b : Fin S.packet.cusp.count) {x y : W.Carrier}
   rw [hE]
 
 include C in
-/-- **The face function of a residual face that is not a new slim end is constant on the circle
-fibres inside an open set around the face.** -/
 theorem residual_localConst_nonNew_OBDe (Fl : R.slimPieces.ResidualFace)
     (hFl : ∀ en : R.slimPieces.NewEnd, Fl ≠ .inr en) :
     ∃ Ω : Set W.Carrier, IsOpen Ω ∧ R.slimPieces.residualSet Fl ⊆ Ω ∧
@@ -152,7 +127,6 @@ theorem residual_localConst_nonNew_OBDe (Fl : R.slimPieces.ResidualFace)
   · exact absurd rfl (hFl en)
 
 include C in
-/-- **`CornerDescent74` at an endpoint whose label is not a new slim end.** -/
 theorem exists_cornerDescent_nonNew_OBDe (F : JunctionFaceFacts74 P.stageGeometry P.cut R)
     (G : JunctionRimFacts74 P.stageGeometry P.cut R) (e : R.edge.EdgeEnd)
     (hlab : ∀ en : R.slimPieces.NewEnd, F.horizontal e ≠ .inr en) :

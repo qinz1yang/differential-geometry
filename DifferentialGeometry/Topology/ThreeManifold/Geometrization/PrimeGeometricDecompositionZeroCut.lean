@@ -1,36 +1,14 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionHyperbolic
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionHyperbolic
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionGraph
-
-/-!
-# Admission (b) without tori, and with hyperbolic pieces only
-
-Lane K17b. The pieces of admission (b) of `GM/Refinement.lean` are values of the frozen inductive
-`HyperbolicOrGraph`, which lives in that file; here a piece is given by the proposition its two
-constructors witness: an interior geometry of model `.hyperbolic`, or a raw graph presentation
-of the component carrier (`HyperbolicOrGraph.hyperbolic g hg ↦ Or.inl ⟨g, hg⟩`,
-`HyperbolicOrGraph.graph G ↦ Or.inr ⟨G⟩`), so that the frozen file can call these theorems
-without being imported by them.
-
-* `exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_zero`: the conclusion
-  of (b) when `D` has no tori. The single piece is hyperbolic (K17, unconditional) or a graph
-  piece, transported to `NoCuts.carrier M`; the graph case needs exactly that closed oriented
-  manifolds with raw presentations geometrize (the frozen `geometrizes_of_rawGraphPresentation`),
-  supplied by the existing named inputs in
-  `exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_zero_of_inputs`.
-* `exists_prime_geometric_decomposition_of_forall_hyperbolic`: the conclusion of (b) when every
-  piece is hyperbolic, for any number of tori, given that `M` is prime when `D` has tori; `D`
-  with the hyperbolic geometries is the geometric decomposition.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -56,9 +34,9 @@ theorem exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_ze
       (geometrizes_of_zeroCut_graph hgraph M D h _ G)
 
 theorem exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_zero_of_inputs
-    (hP : GraphPrimeStructure.{u}) (hS : GC.Seifert.SeifertRefinement.{u})
-    (hT : GC.Seifert.ClosedTriangleBlockGeometry.{u})
-    (hU : GC.Seifert.GoodBlockUnionGeometry.{u})
+    (hP : GraphPrimeStructure.{u}) (hS : DifferentialGeometry.Topology.ThreeManifold.Seifert.SeifertRefinement.{u})
+    (hT : DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangleBlockGeometry.{u})
+    (hU : DifferentialGeometry.Topology.ThreeManifold.Seifert.GoodBlockUnionGeometry.{u})
     (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
     (h : D.boundary.count = 0)
     (pieces : ∀ i : Fin D.components.count,
@@ -93,4 +71,4 @@ theorem exists_prime_geometric_decomposition_of_forall_hyperbolic
   · exact exists_prime_geometric_decomposition_of_isPrime_of_geometry M
       (prime (Nat.pos_of_ne_zero h)) D incompressible fun i => (hyperbolic i).choose
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

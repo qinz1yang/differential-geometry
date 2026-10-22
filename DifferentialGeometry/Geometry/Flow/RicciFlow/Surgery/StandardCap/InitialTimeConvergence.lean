@@ -6,10 +6,10 @@ noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 theorem metric_cp_convergence_on_standard_cap_on_vanishing_intervals
     (D r R : ℝ) (hrR : r < R) (hRD : R ≤ D) (N : ℕ)
@@ -195,4 +195,4 @@ theorem metric_cp_convergence_on_insertion_window_at_vanishing_age
     S hS hcarrier hregular hzero hgram C hcurv epsilon hepsilon
   exact ⟨n₀, fun n hn => hn₀ n hn (age n) ⟨hage n, le_rfl⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

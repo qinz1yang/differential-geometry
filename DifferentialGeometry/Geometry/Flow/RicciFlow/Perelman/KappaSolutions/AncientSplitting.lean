@@ -8,12 +8,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvat
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -158,7 +158,6 @@ theorem ancient_fixed_universal_cover_product_of_terminal_null_plane
     F.S F.isSolution hdim (fun _ hr => hr) (fun _ hr => hr)
     (fun r hr => ⟨hcomplete r hr⟩) hbounded hnonflat le_rfl x₀ v w hplane hnull ht x
 
-
 theorem ancient_fixed_universal_cover_product_of_null_plane
     (hdim : Module.finrank ℝ E = 3)
     (hconnected : ConnectedSpace F.M)
@@ -209,6 +208,6 @@ theorem ancient_fixed_universal_cover_product_of_null_plane
       F hdim hconnected hcomplete hcurvature hbounded hnotFlat (-1) (by norm_num)
       x₀ v w hgram hnullneg
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

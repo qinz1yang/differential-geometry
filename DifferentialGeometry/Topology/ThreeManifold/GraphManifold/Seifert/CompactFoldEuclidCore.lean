@@ -3,29 +3,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreJordan
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 
-/-!
-# The flat compact fold with its incircle core replaced
-
-Lane CF, tier 3, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §6, with review 23 §6: the Euclidean centre and
-radius of the core and `hout` joined to the outer cone). The map `E = preFold` is smooth with
-positive Jacobian outside the inner core disc `‖z - I‖ < coreRadius - coreMargin` and injective
-on the triangle minus `v₃ = 0`. The annulus `‖z - I‖ ∈ (r - δ, r + δ)` (`r = coreRadius`,
-`δ = coreMargin`) lies inside the incircle, hence in the open triangle (`mem_of_near`).
-
-For `hout` take a point of the annulus on the outer side and the set `S = E(coreOut) ∪ ray`,
-where `coreOut = {z ∈ T \ {0}, ‖z - I‖ > r}` is preconnected (radial segments to the circle of
-radius `r + δ/2`, `isPreconnected_coreOut`) and the ray starts at the image of a point close to
-`v₃`, where `E` is the outer germ of modulus `7/2 - ‖z‖^{p₃}/2`, larger than the maximum of `‖E‖`
-on the core circle. K16f's `exists_core_replacement` then gives a plane diffeomorphism `Q` equal
-to `E` near the circle; its Jacobian is positive everywhere by connectedness
-(`det_pos_of_ne_zero`). The fold `F` is `Q` on the open core disc and `E` elsewhere
-(`exists_foldCore`): it is smooth with positive Jacobian off `v₁, v₂` on an open set containing
-`T \ {0}`, injective there, and maps it into `basePlusSeven`, the core disc going into the open
-upper half disc because every point outside that half disc lies on a ray missing it
-(`outside_halfSeven`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +10,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def openHalfSeven : Set ℂ := {u | ‖u‖ < 7 / 2 ∧ 0 < u.im}
 
@@ -451,4 +428,4 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

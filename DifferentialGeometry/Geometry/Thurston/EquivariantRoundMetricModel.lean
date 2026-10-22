@@ -5,37 +5,15 @@ import DifferentialGeometry.Geometry.Metric.ModelChange
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
-/-!
-# Surface Ricci flows on the model `MorseModel 2`
-
-Chapter 7, packet P8, surface lemma U1, route (a), model bridge. The surface `N` of U1 is modeled
-on `MorseModel 2 = Fin 2 → ℝ`, whose sup norm is not an inner product norm.
-
-* `exists_isometryInvariant_surfaceFlow`: for a smooth metric `h` on a compact surface modeled on
-  `MorseModel 2` there is a Ricci flow on `[0, T)` starting at `h`, a `SolutionOn` with
-  `IsSolutionOn`, jointly smooth on `[0, T) × N` as a section and satisfying `∂ₜ g = -2 Ric` with
-  right derivatives at `0`, and every isometry of `h` is an isometry of every time slice.
-  Short-time existence is `exists_completeBoundedCurvatureSolutionOn_of_compact` (which already
-  passes through a Euclidean copy of the model) and the isometry step is
-  `ricci_flow_pullback_eq_of_initial_isometry`.
-* `surfaceModel`, `toSurfaceModel`: the same manifold with the Euclidean model
-  `𝓘(ℝ, MorseModel 2).transContinuousLinearEquiv surfaceModelEquiv`, whose model vector space is
-  `EuclideanSpace ℝ (Fin 2)` (needed by the inner-product-space parts of the surface theory:
-  entropy, Poisson, the normalization of `EquivariantRoundMetricNormalization`).
-  `isSolutionOn_toSurfaceModel` moves a flow there, and `toSurfaceModel_metric`,
-  `toSurfaceModel_scalar`, `pullback_toSurfaceModel_metric` record that the metrics, their scalar
-  curvatures and the round trip are unchanged.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -94,4 +72,4 @@ theorem isSolutionOn_toSurfaceModel {D : RealTimeInterval}
     IsSolutionOn (S.pullback (toSurfaceModel N).symm) :=
   IsSolutionOn.pullback S hS (toSurfaceModel N).symm
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

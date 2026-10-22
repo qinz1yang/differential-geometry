@@ -2,9 +2,7 @@ import DifferentialGeometry.Tensor.RSTensor.Defs
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
-
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative

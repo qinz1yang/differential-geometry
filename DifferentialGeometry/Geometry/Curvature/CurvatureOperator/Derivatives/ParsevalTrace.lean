@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
 import DifferentialGeometry.Geometry.Connection.ParsevalFrameField
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators

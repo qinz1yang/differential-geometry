@@ -3,22 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InterpIter_S66
 
 set_option autoImplicit false
 
-/-!
-# CH12-S66 / G3: Landau–Kolmogorov interpolation for `iteratedFDeriv` on a ball
-
-`landau_step_S66`: one step along line segments `s ↦ x + s • v`, `‖v‖ ≤ 1`, `|s| ≤ r`.
-`landau_ball_S66`: with the weights `δ(x) = ρ - dist x x₀` (distance to the boundary of the ball),
-the weighted sups `a_j = sup δ^j ‖D^j f‖` satisfy the recursion of `iterate_interp_S66`.
--/
-
 noncomputable section
 open Set Metric
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- one Landau step for `‖D^{n+1} f‖` from `‖D^n f‖` and `‖D^{n+2} f‖` on `closedBall x r ⊆ U`. -/
 theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
     (hf : ContDiffOn ℝ ((n + 2 : ℕ) : WithTop ℕ∞) f U) {x : E} {r M0 M2 : ℝ} (hr : 0 < r)
     (hseg : ∀ y, dist y x ≤ r → y ∈ U)
@@ -35,7 +26,6 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
   have hx0 : x ∈ U := hseg x (by rw [dist_self]; exact hr.le)
   have hM0 : 0 ≤ M0 := (norm_nonneg _).trans (h0 x (by rw [dist_self]; exact hr.le))
   have hM2 : 0 ≤ M2 := (norm_nonneg _).trans (h2 x (by rw [dist_self]; exact hr.le))
-  -- second derivative of `G` in terms of `D^{n+2} f`
   set Λ := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => E) F with hΛ
   have hfd : fderiv ℝ G = fun y => Λ (iteratedFDeriv ℝ (n + 1) f y) := by
     funext y
@@ -56,7 +46,6 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
       _ ≤ (‖fderiv ℝ (iteratedFDeriv ℝ (n + 1) f) y‖ * ‖v‖) * ‖v‖ :=
         mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg v)
       _ = ‖iteratedFDeriv ℝ (n + 2) f y‖ * ‖v‖ * ‖v‖ := by rw [norm_fderiv_iteratedFDeriv]
-  -- the one-dimensional estimate along `x + s • v`
   have hline : ∀ v : E, ‖v‖ ≤ 1 → ‖fderiv ℝ G x v‖ ≤ 4 * (√(M0 * M2) + M0 / (2 * r)) := by
     intro v hv
     have hd : ∀ s ∈ Icc (-r) r, dist (x + s • v) x ≤ r := by
@@ -111,7 +100,6 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
       exact mul_le_mul_of_nonneg_left this hvn.le
     exact h3
 
-/-- **G3** Landau–Kolmogorov on a ball (weighted-by-distance-to-the-boundary form). -/
 theorem landau_ball_S66 (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
     (hf : ContDiffOn ℝ (N + 1) f (ball x₀ ρ)) {A : ℕ → ℝ}
     (hA : ∀ j ≤ N + 1, ∀ y ∈ ball x₀ ρ, ‖iteratedFDeriv ℝ j f y‖ ≤ A j)
@@ -230,4 +218,4 @@ theorem landau_ball_S66 (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 <
         mul_le_mul_of_nonneg_right (key j hj) (pow_nonneg (div_nonneg (by norm_num) hρ.le) j)
     _ = _ := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

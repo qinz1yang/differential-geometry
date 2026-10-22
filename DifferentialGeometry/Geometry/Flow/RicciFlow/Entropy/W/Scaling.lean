@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure
@@ -47,4 +47,4 @@ theorem setLIntegral_perelmanDensity_scaleMetric
   dsimp only [perelmanDensity]
   rw [← mul_assoc, mul_comm (Real.sqrt c ^ Module.finrank ℝ E), prefactor_mul_sqrt_pow _ hc htau]
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

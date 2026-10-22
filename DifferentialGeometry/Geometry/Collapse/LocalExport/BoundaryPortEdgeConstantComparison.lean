@@ -18,24 +18,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualEdgeConstantComparison (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualEdgeConstantComparison.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,10 +42,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [CompleteSpace X] [SigmaCompactSpace X]
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- A physical minimizing segment serves every normalized scale at every intermediate time: for
-`x ≠ y` there is a `g`-unit `w₀` such that for every `t ∈ [0, d(x, y)]` some `z` has `d(x, z) = t`,
-`d(z, y) = d(x, y) − t`, and for every `R > 0` the intrinsic geodesic of `R⁻² g` with initial
-velocity `R w₀` reaches `z` at time `R⁻¹ d(x, z)`. -/
 theorem exists_scaled_minimizing_seg_KA4_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {x y : X}
     (hxy : x ≠ y) :
@@ -127,29 +112,24 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP03E_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP03E_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP03E_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The original long test of the circle chart `j` (packet (i)) along a physical direction `w₀`
-whose normalized geodesics reach `z`. -/
 theorem circle_test_of_scaled_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -197,9 +177,6 @@ theorem circle_test_of_scaled_KA4_BAUGP
   rw [hlin, hinv] at hT
   exact hT
 
-/-- The original long test of the edge chart `j` (LFR19.1, field `EdgeChart.test`) along a
-physical direction `w₀` whose normalized geodesics reach `x'`:
-`|ρ(j) dη_j(w₀) − (ρ(j)/d(x, x'))(u_j(x') − u_j(x))| < σ_c`. -/
 theorem edge_test_of_scaled_KA4_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
@@ -275,8 +252,6 @@ theorem edge_test_of_scaled_KA4_BAUGP
   rw [he] at hT
   exact hT
 
-/-- The edge value error (LFR19, field `EdgeChart.value`): `|η_j − u_j| < μΔ` on
-`B(j, 100Δρ(j))`. -/
 theorem edge_value_KA4_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
@@ -306,9 +281,6 @@ theorem edge_value_KA4_BAUGP
     exact hxR
   exact C.value x hxB
 
-/-- The edge chart's own raw-axis lift: for `d(x, j) < R_x ρ(j)` and `t ≥ 0` with
-`R_x + t + 2b ≤ b⁻¹`, some `y` has `|ρ(j)⁻¹ d(x, y) − t| ≤ 3b`, `|u_j(y) − u_j(x) − t| < 2b` and
-`ρ(j)⁻¹ d(y, j) < R_x + t + 4b`. -/
 theorem edge_lift_KA4_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.edgeB.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
@@ -337,8 +309,6 @@ theorem edge_lift_KA4_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs
   rw [he, PiLp.norm_single, Real.norm_eq_abs] at h2
   exact h2
 
-/-- Coarse Lipschitz of the edge raw coordinate (distortion of its splitting):
-`|u_j(y) − u_j(z)| ≤ ρ(j)⁻¹ d(y, z) + b` on `B(j, b⁻¹ρ(j))`. -/
 theorem edge_raw_coarse_KA4_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
@@ -362,9 +332,6 @@ theorem edge_raw_coarse_KA4_BAUGP
   rw [hf y, hf z, Real.dist_eq] at hfst
   linarith [(abs_le.mp hd).2]
 
-/-- The edge chart's own side of TCP03's saturation: the long test at `(x, y)` for the raw-axis
-lift `y` (`|u_j(y) − u_j(x) − 200Δ| < 2b`, `d(x, y) ∈ [(200Δ − 3b)ρ(j), (200Δ + 3b)ρ(j)]`) gives
-`ρ(j) dη_j(w₀) ≥ 1 − (σ_c + b)`, and `σ_c ≥ 0`. -/
 theorem edge_own_side_KA4_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
@@ -397,9 +364,6 @@ theorem edge_own_side_KA4_BAUGP
   exact ⟨long_test_scalar_KA4 (by linarith) hbpos.le hb1 hq
     (by linarith [(abs_lt.mp hlift).1]) hT, (abs_nonneg _).trans hT.le⟩
 
-/-- The reference side of TCP03's edge saturation: the circle test at `(x, z)` (`d(x, z) = 400ρ(i)`
-on the long segment toward the lift `y`), FC22's short gain through the coarse Lipschitz bound of
-the edge raw coordinate, and (TR) at `x, z` give `(A(ρ(i) dη_i(w₀)))₀ ≥ 1 − (γ + E₀ + b)`. -/
 theorem edge_reference_side_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -484,12 +448,6 @@ theorem edge_reference_side_KA4_BAUGP
     linarith
   linarith
 
-/-- **TCP03, edge block saturation** (its own raw-axis lift of length `200Δ`, the point `z` at
-reference distance `400` on the long minimizing segment, FC22). At `x ∈ D_i` with
-`x ∈ B(j, (14Δ + 40)ρ(j))`, for a listed edge chart `j` (ratio in `(.99, 1.01)`, `Δ ≥ 3`,
-`b ≤ 1/(1000Δ)`) with (TR) `|s u_j e₀ − A u_i − s u_j(i) e₀| < E₀` on `B(i, 1000ρ(i))`, some
-`g`-unit `w₀` has `ρ(j) dη_j(w₀) ≥ 1 − ε` and `(A(ρ(i) dη_i(w₀)))₀ ≥ 1 − ε`,
-`ε = γ + σ_c + E₀ + b` (and the edge quality `σ_c` is nonnegative). -/
 theorem edge_component_saturation_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -555,10 +513,6 @@ theorem edge_component_saturation_KA4_BAUGP
     w₀ hw₀ hgz A hA hTR
   exact ⟨hσc, w₀, hw₀, by linarith, by linarith⟩
 
-/-- **TCP03, edge derivative clause** (FC15 with `k = 1` on the normalized tangent space of
-`ρ(i)⁻² g`): under the hypotheses of `edge_component_saturation_KA4_BAUGP`, with
-`ε = γ + σ_c + E₀ + b`, every tangent vector `w` at `x` has
-`‖s dη_j(w) e₀ − A dη_i(w)‖ ≤ 2√(4ε + ε²) · √(ρ(i)⁻² g(w, w))`. -/
 theorem edge_derivative_comparison_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -682,8 +636,6 @@ theorem edge_derivative_comparison_KA4_BAUGP
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
-/-- **TCP03, edge value clause**: `|s η_j(x) e₀ − A η_i(x) − s u_j(i) e₀| < s μΔ + E₀ + γ` from the
-edge value error (`EdgeChart.value`), the circle adaptation error and (TR) at `x`. -/
 theorem edge_value_comparison_KA4_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -740,15 +692,6 @@ theorem edge_value_comparison_KA4_BAUGP
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * (μ * Δ) + E₀ + γ := by linarith only [h1, hTR, h3]
 
-/-- **TCP03 (edge blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on
-`LocalChartPackets`: for an early `0 < θ < 1` (and `ν`, `3ν ≤ β₃ < 1`) there are an early `σ` and an
-early circle adaptation bound `γ₀`, and for every `Δ ≥ 3` a later edge splitting bound `η₁(Δ)`, such
-that, with FC07's parameter ranges, `3β₂ ≤ σ`, `γ ≤ γ₀`, `b ≤ η₁`, the later edge quality
-`σ_c ≤ θ²/1000`, the edge value tolerance `μΔ ≤ θ/100` and `σ⁻¹ ≤ Lmax`: at every circle centre
-`i`, every listed edge chart `j` (closed support meeting `D_i`) has ONE coisometry
-`A_j : ℝ² → ℝ¹` with TCP02's (TR) at accuracy `θ²/2000` on `B(i, 1000ρ(i))` and (TC) on `D_i` for
-the SAME smooth coordinates (rank one as `t e₀`): value `≤ θ/2` and differential `≤ (θ/2)|w|` in
-the norm of `ρ(i)⁻² g`. -/
 theorem tcp03_edge_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∀ Δ : ℝ, 3 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -845,6 +788,5 @@ theorem tcp03_edge_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
       have := Real.sqrt_le_sqrt this
       linarith only [this]
     exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hb) (Real.sqrt_nonneg _))
-
 
 end DifferentialGeometry.Geometry.Collapse

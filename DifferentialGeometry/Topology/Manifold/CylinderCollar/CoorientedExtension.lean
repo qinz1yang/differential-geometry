@@ -117,5 +117,4 @@ theorem exists_signed_supported_compact_collar_extension
   intro p
   rw [hFexact (p,0) (by simpa using hr.le),mul_zero,hzero]
 
-
 end DifferentialGeometry.Topology.Manifold

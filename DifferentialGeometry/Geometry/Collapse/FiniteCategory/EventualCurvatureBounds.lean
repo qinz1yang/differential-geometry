@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibilit
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.FiniteCurvature
 
-/-!
-# LFR16, first clause: eventual ballwise curvature bounds are uniform for a modified bound
-
-Blueprint 207A, LFR16 (`lem:collapse-finite-compact-factor`, A:26159–26203) replaces LFR14's
-hypothesis `|∇^q Rm| ≤ A(R)` on `B(p i, R)` for ALL `i` by the eventual version: for every `R`
-there is `i_R` with the bounds for `i ≥ i_R`. The blueprint re-runs LFR14's proof on tails.
-
-Here is a shorter route that makes LFR14 (and every other consumer of the uniform hypothesis)
-applicable verbatim: each member is a complete smooth manifold, so each of the finitely many early
-members `i < i_R` has bounded curvature derivatives on the compact closed ball of radius `R`
-(Hopf–Rinow, continuity of `curvDerivNorm`). Hence a modified positive bound function `A' ≥ A`
-bounds the WHOLE sequence (`exists_uniform_curvature_bound_of_eventual`). LFR14's hypothesis
-asks only for some positive bound function, not a monotone one, so no member is changed and no
-subsequence is taken.
-
-Consumer: LFR14 step 1's metric limit (`exists_pointed_limit_of_original_finite_curvature_bounds`)
-under the eventual hypotheses (`exists_pointed_limit_of_eventual_finite_curvature_bounds`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,14 +13,13 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- One complete smooth member has bounded curvature derivatives on every ball. -/
 theorem exists_curvDerivNorm_bound_on_riemannianBallOf {M : Type*} [MetricSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -65,8 +45,6 @@ variable {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H 
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
 omit [∀ i, T2Space (TangentBundle I (X i))] in
-/-- **LFR16, eventual bounds (kernel).** Eventual ballwise bounds through order `K` on complete
-smooth members give a positive bound function `A' ≥ A` valid for every member on every ball. -/
 theorem exists_uniform_curvature_bound_of_eventual (K : ℕ)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -107,9 +85,6 @@ theorem exists_uniform_curvature_bound_of_eventual (K : ℕ)
         (fun _ _ => Finset.sum_nonneg fun _ _ => le_max_right _ _) hiN
     linarith [hC i j R y hy, le_max_left (C i j R) 0, le_max_right (A R) 0]
 
-/-- **Consumer: LFR14 step 1 under LFR16's eventual hypotheses.** The pointed metric limit of the
-original sequence exists when the finite-order curvature bounds hold only eventually on each
-ball. -/
 theorem exists_pointed_limit_of_eventual_finite_curvature_bounds (K : ℕ)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -127,4 +102,4 @@ theorem exists_pointed_limit_of_eventual_finite_curvature_bounds (K : ℕ)
   obtain ⟨A', -, -, hA'⟩ := exists_uniform_curvature_bound_of_eventual K g hmetric p A hev
   exact exists_pointed_limit_of_original_finite_curvature_bounds K g hmetric p A' hA'
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

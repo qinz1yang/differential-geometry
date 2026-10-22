@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimatesNK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
 
-/-!
-# Route W, c4：一般嵌入 `c : neckBuffer δ → M` 的 band 估计转运（S-W-NECK G5，后缀 `_NK`，第 1 部分）
-
-G2 的 M 侧部分只用到 `NormalizedNeck` 的 chart 是光滑嵌入，这里写成一般形式：
-`chartHeight_NK c`（`range c` 上取圆柱的 ℝ 分量，其余处 `0`），以及
-`chart_band_estimates_NK`：若 `ĝ = c^* gm`（逐点 `ĝ.inner x V W = gm.inner (c x) (dc V) (dc W)`）
-在 `|z| < 20` 上满足 `a ≤ R`、`(dz)² ≤ C ĝ`，则 `gm` 在 `range c` 的 band 上满足同样估计，
-并且 `range c` 开、`chartHeight_NK c` 光滑、band 闭包仍在 `range c` 内（`20 ≤ δ⁻¹`）。
-用于 surgery 前时刻 `s ↑ τ₀` 的 slice：`c = stageChart`，`gm = scaleMetric (r²)⁻¹ (g s)`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Filter
@@ -20,7 +9,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
@@ -31,7 +20,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
-/-- 任意光滑嵌入 `c : neckBuffer δ → M` 的高度坐标（`range c` 上取圆柱的 ℝ 分量，其余处取 `0`）。 -/
 def chartHeight_NK {δ : ℝ} (c : neckBuffer δ → M) : M → ℝ :=
   Function.extend c (fun y : neckBuffer δ => y.1.2) (fun _ => 0)
 
@@ -100,8 +88,6 @@ theorem closure_band_chart_NK {δ : ℝ} {c : neckBuffer δ → M}
     exact ⟨y, hy.le, rfl⟩
   exact (closure_minimal hsub hK.isClosed).trans (Set.image_subset_range _ _)
 
-/-- **一般嵌入的 band 估计转运**：`ĝ = c^* gm` 在 `|z| < 20` 上满足 `a ≤ R`、`(dz)² ≤ C ĝ`，
-则 `gm` 在 `range c` 的 band 上满足同样的估计（`z = chartHeight_NK c`）。 -/
 theorem chart_band_estimates_NK {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) (h20 : 20 ≤ δ⁻¹)
     (gm : SmoothRiemannianMetric ThreeModel M)
@@ -156,4 +142,4 @@ theorem chart_band_estimates_NK {δ : ℝ} {c : neckBuffer δ → M}
     rw [hdz', ← hv', ← hĝ]
     exact hdz x hz v
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

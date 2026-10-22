@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamRemodel
 import DifferentialGeometry.Geometry.Metric.Subbundle
 import DifferentialGeometry.Bundle.SmoothSubbundle.Range
 
-/-!
-# The smoothed normal bundle `Ê = range P̂` and the binding of `ι` (lane CMS3-CARRIER, group G2b)
-
-Design §0 decision 7 and review §11: the smooth Riemannian bundle `Ê` is the range of the smooth
-projection field `P̂` of §10, built by the EXISTING `ContMDiffVectorSubbundle.range` (wrap `P̂` as a
-smooth section `s ↦ (s, P̂ s)` of `Hom(B × ℝ^K, B × ℝ^K)`; `contMDiff_trivialHomSection`), with the
-Euclidean fibre norm of `ℝ^K`. Its model fibre `Fin k → ℝ` is re-modelled along
-`EuclideanSpace.equiv` to `ℝ^k = EuclideanSpace ℝ (Fin k)` (`NormalParamRemodel.lean`), as the frozen
-LFR46 / LFR47 interfaces demand an inner-product model fibre.
-
-`exists_soulNormalBundle` (same witness as `exists_normalParametrization`): there is a smooth
-Riemannian vector bundle `V → B` with model `ℝ^(dim − d)` and a map `ιE : TotalSpace ℝ^(dim−d) V → TM`
-satisfying EXACTLY the `ι`-hypotheses of LFR46 (`hι`, `hιb`, `hιlin`, `hιnorm`, `hιν`, `hιonto`),
-plus the zero-section formula `ιE (s, 0) = 0_{b s}` and the relation `ιE (s, w) = ι (s, w)` with the
-§10 map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +18,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {B : Type*} [TopologicalSpace B] [ChartedSpace EB B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞ω}
 
-/-- A smooth endomorphism field of `ℝ^K` is a smooth section of `Hom(B × ℝ^K, B × ℝ^K)`. -/
 theorem contMDiff_trivialHomSection (P : B → F →L[ℝ] F)
     (hP : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, F →L[ℝ] F) n P) :
     ContMDiff 𝓘(ℝ, EB) (𝓘(ℝ, EB).prod 𝓘(ℝ, F →L[ℝ] F)) n
@@ -49,7 +31,6 @@ theorem contMDiff_trivialHomSection (P : B → F →L[ℝ] F)
   ext v
   simp [ContinuousLinearMap.inCoordinates]
 
-/-- The fibre coordinate of the trivial bundle is smooth. -/
 theorem contMDiff_trivial_snd :
     ContMDiff (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) 𝓘(ℝ, F) n (fun w : TotalSpace F (Trivial B F) => w.snd) :=
   fun w₀ => ((contMDiffAt_totalSpace (f := id) (x₀ := w₀) (IB := 𝓘(ℝ, EB)) (n := n)).mp
@@ -66,7 +47,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {r : ℕ∞}
 
-/-- **`Ê` and the binding of `ι` to the LFR46 hypotheses** (`2 ≤ r`). -/
 theorem exists_soulNormalBundle
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {S : Set M} {d : ℕ} (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S)
@@ -114,7 +94,6 @@ theorem exists_soulNormalBundle
     obtain ⟨u, hu⟩ := w.2
     rw [← hu]
     exact congrArg (fun T => T u) (hPi s)
-  -- the inclusion of the re-modelled bundle into `B × ℝ^K`
   have hincl : ContMDiff (𝓘(ℝ, EB).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin k)))
       (𝓘(ℝ, EB).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin K))) ∞
       (fun z : TotalSpace (EuclideanSpace ℝ (Fin k)) V =>

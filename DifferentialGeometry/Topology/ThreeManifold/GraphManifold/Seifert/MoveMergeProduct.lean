@@ -3,27 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarG
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
 
-/-!
-# Recollaring the merge contraction from a product diffeomorphism
-
-A product diffeomorphism of the merged piece suffices to decrease the presentation complexity.
-The remaining collars are reconstructed by contraction recollaring; no agreement with the
-original full half collars is required. An annular host gives a product diffeomorphism by
-absorbing its long collar into the solid torus. A pants host uses the actual single-seam
-filling product for all three boundary circles, with linear matching or an explicit torus
-mapping-class classification input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
@@ -78,7 +67,6 @@ theorem exists_merge_of_selfSeamFree_of_hostKind_eq_two
   obtain ⟨B, he⟩ := E.exists_planarBase_diffeomorph_merge_of_hostKind_eq_two j b h hf hext hk2
   exact E.exists_merge_of_diffeomorph j b h hf hext B he
 
-
 def fillingProductRestrictDiffeomorph
     {Q : ConnectedClosedOrientedManifold.{u} 3}
     (E : ElementaryPresentation (NoCuts.carrier Q))
@@ -121,7 +109,6 @@ def fillingProductRestrictDiffeomorph
         (N := (E.toTorus.restrictCarrier (E.toTorus.seamPair j) hext).Carrier)
         e.symm Set.univ e.symm.continuous.continuousOn hs)
 
-
 def fillingProductMergeDiffeomorph
     {Q : ConnectedClosedOrientedManifold.{u} 3}
     (E : ElementaryPresentation (NoCuts.carrier Q))
@@ -147,7 +134,6 @@ def fillingProductMergeDiffeomorph
         T.cutCarrier.kind hk.symm e.symm).mpr e.symm.contMDiff }
   exact d.trans (T.contractLastDiffeomorph S hext hk (h.isConnected_region hf hext))
 
-
 theorem exists_merge_of_fillingProduct
     {Q : ConnectedClosedOrientedManifold.{u} 3}
     (E : ElementaryPresentation (NoCuts.carrier Q))
@@ -163,7 +149,6 @@ theorem exists_merge_of_fillingProduct
   exact E.exists_merge_of_diffeomorph j b h hf
     (TorusPresentation.externalPiece_not_mem_of_closed _ _) B
     ⟨e.trans (E.fillingProductMergeDiffeomorph j b h hf)⟩
-
 
 include h in
 theorem hostSelfSeamFree_of_kind_two
@@ -279,4 +264,4 @@ theorem exists_merge_of_selfSeamFree_of_torusMappingClassLinear
 
 end ClosedConsumers
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

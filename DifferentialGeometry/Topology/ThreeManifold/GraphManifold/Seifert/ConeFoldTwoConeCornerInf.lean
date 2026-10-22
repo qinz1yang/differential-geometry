@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeVertexTwo
 
-/-!
-# The corner at the cusp `∞` of the two-cone fold
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5, two-cone
-shapes). The corner `cornerInfC ν` at `∞` is `R∞(y) e^{iA}` with `A = (1 - ν) α + ν Θ₁`, where
-`Θ₁ = angleOneInf` is the angle of the wall-1 bridge and `α = angleZeroInfC` the angle of the
-two-cone wall-0 bridge `bridgeZeroC`. By the swap, `α(z) = π - Θ₁'(W - z̄)` with `Θ₁'` the wall-1
-angle of the swapped shape (`angleZeroInfC_eq`), so `α ∈ (-π/2, π/2)` and `α` strictly increases
-along horizontal lines (`exists_hasDerivAt_angleZeroInfC`). Hence, as for the one-cone corner,
-`cornerInfC ν` is smooth with nonzero Jacobian for any blend weight `ν` with values in `[0, 1]`
-non-decreasing along horizontal lines (`det_fderiv_cornerInfC_ne_zero`), equals `bridgeZeroC`
-where `ν = 0` and `bridgeOne` where `ν = 1` below `Y₁`, and is equivariant for the reflections in
-walls 0 and 1 where `ν` is constant `0`, resp. `1` (`cornerInfC_refl_zero`, `cornerInfC_refl_one`).
-The blend weight of `SF/ConeFoldCornerBlend` is smooth off both vertices
-(`contDiffAt_blendWeightC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +7,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem halfArg_neg_re (S R J : ℝ) : halfArg S (-R) J = Real.pi - negHalfArg S R J := by
   unfold halfArg negHalfArg
@@ -246,13 +229,11 @@ theorem angleZeroInfC_refl_zero (z : ℂ) :
   have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
   rw [angleZeroInfC, angleZeroInfC, σ.bridgeZeroC_refl_zero, e2, conj_re, conj_im, halfArg_neg]
 
-
 theorem cornerInfC_eq_bridgeOne {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) {z : ℂ}
     (hz : z ∈ σ.domOne) (hν : ν z = 1) (hy : z.im ≤ Y₁) :
     σ.cornerInfC ν Y₁ Y₂ z = σ.bridgeOne z := by
   rw [cornerInfC, angleInfC, hν, outerProfile_of_le hY hy, σ.bridgeOne_polar hz]
   simp
-
 
 theorem cornerInfC_refl_zero {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν : ν z = 0)
     (hν' : ν (σ.refl 0 z) = 0) :
@@ -327,4 +308,4 @@ theorem continuousAt_etaTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

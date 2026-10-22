@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogEnergy
 import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set

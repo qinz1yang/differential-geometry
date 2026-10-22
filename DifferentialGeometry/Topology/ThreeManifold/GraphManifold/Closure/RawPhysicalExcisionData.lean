@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibrePuncture
 
-/-!
-An arbitrary closed raw graph presentation supplies one actual connected physical fibre excision.
-The same transported tube, raw puncture and one-port boundary collar are retained throughout.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem rawPhysicalOnePort_collar {K : CompactCarrier.{u}} {n : ℕ}
     (Γ : BoundaryTori K n) (he : n = 1) (i : Fin 1) :
@@ -69,4 +64,4 @@ theorem exists_rawPhysicalExcisionData
   rw [hΓ]
   exact hrad p hps
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

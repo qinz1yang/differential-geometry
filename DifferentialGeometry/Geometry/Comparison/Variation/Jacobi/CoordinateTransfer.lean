@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

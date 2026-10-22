@@ -18,8 +18,6 @@ namespace DifferentialGeometry.Analysis
 private def stretchTransition (s t : ℝ) : ℝ :=
   Real.smoothTransition ((t - s / 3) / (s / 3))
 
-/-- A relative height stretch, smooth on `(-∞,s)`, which fixes heights at
-most `s/3` and tends to infinity at the finite upper endpoint. -/
 def halfLineStretch (s t : ℝ) : ℝ :=
   t + stretchTransition s t * (t ^ 2 / (s - t))
 
@@ -137,9 +135,6 @@ private theorem stretch_surjective {s : ℝ} (hs : 0 < s) (y : ℝ) :
   obtain ⟨t, ht, hft⟩ := intermediate_value_Icc hlr hcont hbetween
   exact ⟨t, ht.2.trans_lt hrs, hft⟩
 
-/-- Stretch a finite upper height to infinity while fixing a neighborhood of
-zero. The original real coordinate, its order, and both inverse laws are
-retained in the bundled smooth diffeomorphism. -/
 theorem exists_diffeomorph_Iio_eq_halfLineStretch {s : ℝ} (hs : 0 < s) :
     ∃ D : Diffeomorph 𝓘(ℝ) 𝓘(ℝ)
       (⟨Iio s, isOpen_Iio⟩ : TopologicalSpace.Opens ℝ) ℝ ∞,

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 
-/-!
-# G12 / G16 (part b): the numeric kernel of the rim surjectivity (S-BAUG-D)
-
-Closed twin: `Gaf02Chain.edge_height_EH_EDPE`, `Gaf02Chain.edge_homotopy_conorm_EDPE` at `θ = 1`
-and `Gaf02Chain.edge_vertical_rank_EDPE` (`Fibration/ActualStageChainEdpHeight.lean`). The kernel
-is stated over an arbitrary real vector space `V` (the tangent space of `W°` at the point) and
-linear functionals, so that no tangent-space type is ever instantiated in a kernel:
-
-* `norm_toLp_le_abs_add_abs_BAUGD`, `inner_toLp_two_BAUGD`: the Euclidean plane arithmetic;
-* `pair_surjective_of_conorm_BAUGD`: a co-norm `> 9/10` of the pair `(dη, dt)` on a set `Sp`, and
-  `|dgq − dη| + |dT − dt| < 1/2` on `Sp`, give `(dgq, dT)` onto `ℝ × ℝ`;
-* `rim_t_bounds_BAUGD`: the pure-real value analysis (`T = 4Δ` forces `3.9Δ < t < 4.1Δ`);
-* `rim_pair_surjective_kernel_BAUGD`: with the normalized EDP03 inputs (`ρ_q/ρ_j`, `|s − ρ| ≤ κρ`,
-  `|A − P| < c₃ρ`, the five derivative bounds on `Sp`) and `dt = d(P/ρ)`, `dT = d(A/s)` by the
-  quotient rule, `(dgq, dT)` is onto, from the EDP03 kernels `EdgeDisk.edgeHeight_quotient_*`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +9,6 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- A vector of the Euclidean plane is bounded by the sum of its two coordinates. -/
 theorem norm_toLp_le_abs_add_abs_BAUGD (x y : ℝ) :
     ‖(WithLp.toLp 2 ![x, y] : EuclideanSpace ℝ (Fin 2))‖ ≤ |x| + |y| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
@@ -36,21 +18,17 @@ theorem norm_toLp_le_abs_add_abs_BAUGD (x y : ℝ) :
   calc Real.sqrt (x ^ 2 + y ^ 2) ≤ Real.sqrt ((|x| + |y|) ^ 2) := Real.sqrt_le_sqrt h
     _ = |x| + |y| := Real.sqrt_sq (by positivity)
 
-/-- The inner product of a plane vector with a unit vector, in coordinates. -/
 theorem inner_toLp_two_BAUGD (x y : ℝ) (ξ : EuclideanSpace ℝ (Fin 2)) :
     inner ℝ (WithLp.toLp 2 ![x, y] : EuclideanSpace ℝ (Fin 2)) ξ = x * ξ 0 + y * ξ 1 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     RCLike.inner_apply, conj_trivial]
   ring
 
-/-- The inner product of two plane vectors, in coordinates. -/
 theorem inner_two_BAUGD (v ξ : EuclideanSpace ℝ (Fin 2)) :
     inner ℝ v ξ = v 0 * ξ 0 + v 1 * ξ 1 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial]
   ring
 
-/-- **The perturbation step**: a co-norm `> 9/10` of `(dη, dt)` on `Sp` and a perturbation
-`|dgq − dη| + |dT − dt| < 1/2` on `Sp` give `(dgq, dT)` onto `ℝ × ℝ`. -/
 theorem pair_surjective_of_conorm_BAUGD {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
     (dη dt dgq dT : V →ₗ[ℝ] ℝ)
     (hco : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
@@ -103,11 +81,6 @@ theorem pair_surjective_of_conorm_BAUGD {V : Type*} [AddCommGroup V] [Module ℝ
     Matrix.cons_val_one] at h0 h1
   exact Prod.ext h0 h1
 
-/-- **The rim kernel** (EDP03's (EH) with EDP04's final-time co-norm): in the normalization by the
-chart scale `ρ_j`, with `|s − ρ| ≤ κρ`, `|A − P| < c₃ρ`, `0 ≤ t < 5Δ`, `κΔ < 10⁻⁶`, `c₃ < 10⁻⁵`,
-the derivative bounds `|ds|, |dρ| ≤ κρ_j`, `|dA − dP| < c₃ρ_j`, `|dP| < 2ρ_j`, `|dgq − dη| < c₃`
-on `Sp`, the quotient-rule differentials `dt = d(P/ρ)`, `dT = d(A/s)` and a co-norm `> 9/10` of
-`(dη, dt)` on `Sp`: the pair `(dgq, dT)` is onto `ℝ × ℝ`. -/
 theorem rim_pair_surjective_kernel_BAUGD {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
     (dη dP dρ dA ds dgq dt dT : V →ₗ[ℝ] ℝ) {ρj ρq Pq Aq sq c₃ κ Δ : ℝ} (hρj : 0 < ρj)
     (hq : 99 / 100 < ρq / ρj) (hS : |sq / ρj - ρq / ρj| ≤ κ * (ρq / ρj))
@@ -160,10 +133,6 @@ theorem rim_pair_surjective_kernel_BAUGD {V : Type*} [AddCommGroup V] [Module �
   · rw [Real.norm_eq_abs, abs_div, abs_of_pos hρj, div_lt_iff₀ hρj]
     exact hdP W hW
 
-/-- **The pure-real core of the rim analysis** (EDP03's (EH) value and low band with EDP04's
-`T = 4Δ`): with `|s − ρ| ≤ κρ`, `|A − A_F| < c₃ρ`, `A_F ≤ P` (and `A_F = P` once `t ≥ .3Δ`),
-`t < 4.01Δ`, `κΔ < 10⁻⁶`, `c₃ < 10⁻⁵`: `T = A/s = 4Δ` forces `3.9Δ < t < 4.1Δ` and
-`|A − P| < c₃ρ`. -/
 theorem rim_t_bounds_BAUGD {ρj ρq Pq Aq sq c₃ κ Δ AF : ℝ} (hρj : 0 < ρj)
     (hq99 : 99 / 100 < ρq / ρj) (hs : |sq - ρq| ≤ κ * ρq) (hAP : AF ≤ Pq)
     (hAerr : |Aq - AF| < c₃ * ρq) (hAFeq : 3 / 10 * Δ ≤ Pq / ρq → AF = Pq) (hPnn : 0 ≤ Pq)
@@ -193,7 +162,6 @@ theorem rim_t_bounds_BAUGD {ρj ρq Pq Aq sq c₃ κ Δ AF : ℝ} (hρj : 0 < ρ
     rw [← sub_div, abs_div, abs_of_pos hρj, div_lt_iff₀ hρj]
     calc |Aq - AF| < c₃ * ρq := hAerr
       _ = c₃ * (ρq / ρj) * ρj := by field_simp
-  -- the low band is excluded by `T = 4Δ`
   have h3 : 3 / 10 * Δ ≤ Pq / ρq := by
     by_contra hlow
     rw [not_le] at hlow

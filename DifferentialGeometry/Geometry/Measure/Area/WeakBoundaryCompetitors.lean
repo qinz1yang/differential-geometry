@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaWeakBoundary
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry Function
@@ -31,8 +29,6 @@ theorem diskTrace_riemannian_lipschitz (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
     exact circle_boundary_lipschitz s t
   exact ⟨_, hu'.comp hb⟩
 
-
-
 def weakSpanningDiskCompetitors (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M) :
     Set C(closedDisk, M) :=
   {u | ∃ (ψ : ℝ → ℝ) (hc : Continuous ψ) (hp : ∀ t, ψ (t + 1) = ψ t + 1),
@@ -53,8 +49,6 @@ theorem spanningDiskCompetitors_subset_weak (g : SmoothRiemannianMetric 𝓘(ℝ
 
 variable [Nonempty M] [PreconnectedSpace M]
 
-
-
 theorem leastSpanningArea_le_weak_competitor (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) {u : C(closedDisk, M)}
     (hu : u ∈ weakSpanningDiskCompetitors g γ.val.val) :
@@ -66,17 +60,14 @@ theorem leastSpanningArea_le_weak_competitor (g : SmoothRiemannianMetric 𝓘(�
   rw [← harea]
   exact leastSpanningArea_le_competitor g δ ⟨rfl, K, hK⟩
 
-
 def weakSpanningDiskAreas (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : Set ℝ :=
   (fun u : C(closedDisk, M) => riemannianDiskArea g u) '' weakSpanningDiskCompetitors g γ.val.val
-
 
 theorem weakSpanningDiskAreas_nonempty (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : (weakSpanningDiskAreas g γ).Nonempty := by
   obtain ⟨a, u, hu, rfl⟩ := spanningDiskAreas_nonempty g γ
   exact ⟨_, u, spanningDiskCompetitors_subset_weak g γ.val.val hu, rfl⟩
-
 
 theorem weakSpanningDiskAreas_isGLB (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : IsGLB (weakSpanningDiskAreas g γ) (leastSpanningArea g γ) := by
@@ -87,8 +78,6 @@ theorem weakSpanningDiskAreas_isGLB (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     apply (leastSpanningArea_isGLB g γ).2
     rintro a ⟨u, hu, rfl⟩
     exact hb ⟨u, spanningDiskCompetitors_subset_weak g γ.val.val hu, rfl⟩
-
-
 
 theorem sInf_weakSpanningDiskAreas (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : sInf (weakSpanningDiskAreas g γ) = leastSpanningArea g γ :=

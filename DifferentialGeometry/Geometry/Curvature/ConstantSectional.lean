@@ -41,8 +41,6 @@ private theorem metric_gram_isAlgCurvForm (g : SmoothRiemannianMetric I M)
     simp only [g.symm x]
     ring
 
-/-- The actual sectional numerator determines all four slots of a constant
-curvature tensor. This algebraic identity also holds at boundary points. -/
 theorem metricRm04StandardAt_eq_of_constant_sectional_numerator
     (g : SmoothRiemannianMetric I M) (x : M) (K : ℝ)
     (hsec : ∀ u v : TangentSpace I x,
@@ -62,8 +60,6 @@ theorem metricRm04StandardAt_eq_of_constant_sectional_numerator
 
 variable [BoundarylessManifold I M]
 
-/-- The vector curvature operator of a constant-sectional metric, with the
-repository's convention `Rm(u,v,w,z) = g(z,R(u,v)w)`. -/
 theorem riemannOp_eq_of_constant_sectional_numerator
     (g : SmoothRiemannianMetric I M) (x : M) (K : ℝ)
     (hsec : ∀ u v : TangentSpace I x,
@@ -80,8 +76,6 @@ theorem riemannOp_eq_of_constant_sectional_numerator
   simp only [map_smul, smul_apply, map_sub, sub_apply, smul_eq_mul]
   ring
 
-/-- On an orthonormal plane the norm of `R(u,v)v` is exactly the absolute
-sectional curvature. The norm uses the same original metric. -/
 theorem sqrt_inner_riemannOp_self_eq_abs_of_constant_sectional_numerator
     (g : SmoothRiemannianMetric I M) (x : M) (K : ℝ)
     (hsec : ∀ u v : TangentSpace I x,

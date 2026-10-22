@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparison
 
-/-!
-# Consumers of the BSA02 kernel
-
-* `bsa02_stopped_model_cross`: an inhabitant of the BSA02 polar data with a genuine exit: one
-  direction (Dirac measure), the model Jacobian `s_κ²` stopped at an exit time `c` (alive set
-  `(0, c)`, zero afterwards). `bsa02_modelVolume_cross` gives the relative comparison against
-  `V_κ = modelVolume (−κ²) 3` for the truncated volume `t ↦ ∫_{(0,t]} 1_{(0,c)} s_κ²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,8 +9,6 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-/-- The stopped model satisfies BSA02: for `0 < a ≤ b < L`,
-`vol(b) · V_κ(a) ≤ vol(a) · V_κ(b)` with `vol(t) = ∫_{(0,t]} 1_{(0,c)} s_κ²`. -/
 theorem bsa02_stopped_model_cross (κ c : ℝ) {L a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hb : b < L) :
     (∫⁻ s in Ioc 0 b, ENNReal.ofReal

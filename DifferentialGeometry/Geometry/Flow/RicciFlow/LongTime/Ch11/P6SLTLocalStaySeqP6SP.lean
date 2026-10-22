@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalStayCXWireP6SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalProdP6SP
 
-/-!
-# c⋆ 版 `hstayLoc` 的序列层 producer（O-CH11-SLTPROD G3c，后缀 `_P6SP`）
-
-G1 `hslabsLoc_cstar_of_hgood_P6SP` 的 binder `hstayLoc`（固定 `c⋆ := 1/(2·max(Ctime′, 1))` 档）=
-WBADAPT `hanchor0_eventSlab_prod_star_P6WA2` 的 `hstayLocStar`。本文件把 G3b 逐点结论包成序列形：
-* `cstar_numerics_P6SP`（PROVED，纯实数）：逐点选 `ℓ := κ/√(Qb·R)`、`Kc := Qb·R/κ²`，CXJD 全部数值前提只剩
-  与 z 无关的 `L` 门槛；
-* `ObservedHistory.hstayLocStar_of_firstExit_P6SP`（PROVED ⇐ CXJD 结构输入族）：结论 = `hstayLoc`（c⋆ 档）逐字。
-* consumer `ObservedHistory.hslabsLocStar_of_hgood_firstExit_P6SP`（PROVED ⇐ 同上 + `hwin`）：
-  G1 c⋆ 版 producer 的 `hstayLoc` 付清 ⇒ c⋆ 档 `hslabsLoc` 只剩 hgood 时间分量 + CXJD 结构输入族。
-剩余 binder（全部是 CXJD 结构输入，无 anchor 球界、无导数阈值槽）：K0 seed、HI、`1 ≤ R`、`1 ≤ R·aSeed`、
-records 族（`T₀ ≤ aSeed`）、`hprotC`（⇐ `hprotC_of_ceiling_CXJD`：ceiling + scale 分离）、`hdσ`。
-∀ `c` 版仍不可由一次 ODE 得到（见 G3）。**不声称 J10 已去。**
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,20 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **c⋆ 数值（`_P6SP`，PROVED，纯实数）**：`ℓ := κ/√(Qb·R)`、`Kc := Qb·R/κ²`，
-`κ := min(min(r/50, ρ/2), min(1, 1/(2√3(9 + 2e⁴))))`；`Qb ≥ 1`、`R ≥ 1`、`2ρ ≤ L/2`、
-`Rad + 8c/κ < L/2` ⇒ CXJD / G3 的全部数值前提（`hℓ`、`hKℓ`、`hℓr`、`hKr`、`hKC`、`hℓρ`、`hρL`、
-`hnum`，`T := c/Qb`、`D := Rad`）。
-与 `z` 无关的门槛只有 `L`（`L → ∞` 时 eventually 成立）。 -/
 theorem cstar_numerics_P6SP {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) (hc : 0 ≤ c)
     (hQb : 1 ≤ Qb) (hR : 1 ≤ R)
     (hκdef : κ = min (min (r / 50) (ρ / 2))
@@ -141,16 +121,6 @@ theorem cstar_numerics_P6SP {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 <
       _ = (Rad + 8 * c / κ) / Real.sqrt R := by ring
       _ < L / 2 / Real.sqrt R := div_lt_div_of_pos_right hL2 hsR
 
-/-- **G3c：c⋆ 版 `hstayLoc` 的序列层 producer（`_P6SP`，PROVED ⇐ CXJD 结构输入族）**：结论 = G1
-`hslabsLoc_cstar_of_hgood_P6SP` 的 binder `hstayLoc`（c⋆ 档）逐字 = WBADAPT `hstayLocStar`
-（`(K n).toHistory` 帧；`Kh := fun n => (K n).toHistory` 时差一步 β）。
-逐 `(n, z)`：`Qb := max(R_G(t,z)/R, Cg, 1)`、`T := c⋆/Qb`、`ℓ := κ/√(Qb·R)`、`Kc := Qb·R/κ²`
-（`cstar_numerics_P6SP`），喂 G3b `stay_cstar_prefix_of_firstExit_P6SP`。eventual 只用 `L → ∞`
-（门槛与 z 无关）；`haL` / `hRa` / `hT₀` 由 c⋆ guard（`t − v' ≤ 1/R`）与 `aSeed ≤ v'` 给。
-剩余 binder = CXJD 结构输入族：K0 seed（`hsmall` / `hclock`，固定 `r`）、HI（`hpin`）、`1 ≤ R`、
-`hRa`（`1 ≤ R·aSeed`）、records 族（`hT₀ : T₀ ≤ aSeed`、`hOld`、`hcan`、`hacc`、`hDm`）、`hprotC`
-（对所有 `v' ≥ aSeed` 与所有自 `activeStage v'` 起的 trace；⇐ `hprotC_of_ceiling_CXJD`）、`hdσ`。
-无 anchor 球界、无导数阈值槽。 -/
 theorem ObservedHistory.hstayLocStar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -182,7 +152,7 @@ theorem ObservedHistory.hstayLocStar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctim
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -312,9 +282,6 @@ theorem ObservedHistory.hstayLocStar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctim
     rfl hcv hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀' (records n) (hOld n) (hcan n) (hacc n) (hDm n)
     (fun z'' _ A => hprotC n v' hav hvs z'' A) (hdσ n) hnum x hx
 
-/-- **consumer（`_P6SP`，PROVED ⇐ CXJD 结构输入族 + hgood + `hwin`）**：G1 c⋆ 版 producer
-`hslabsLoc_cstar_of_hgood_P6SP` 的 binder `hstayLoc` 由 `hstayLocStar_of_firstExit_P6SP` 付清 ⇒ c⋆ 档
-`hslabsLoc`（前 slab 导数槽）只剩 hgood 时间分量 + CXJD 结构输入族，无 `hstayLoc`。 -/
 theorem ObservedHistory.hslabsLocStar_of_hgood_firstExit_P6SP {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
@@ -347,7 +314,7 @@ theorem ObservedHistory.hslabsLocStar_of_hgood_firstExit_P6SP {eps C1' C2' : ℝ
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -424,4 +391,4 @@ theorem ObservedHistory.hslabsLocStar_of_hgood_firstExit_P6SP {eps C1' C2' : ℝ
       aSeed haT hsT has pT seedTrace L hL hgood hr hsmall hclock a₀ ha₀ hpin hRa q T₀ hT₀ records
       hOld hcan hacc hDm hprotC hdσ)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

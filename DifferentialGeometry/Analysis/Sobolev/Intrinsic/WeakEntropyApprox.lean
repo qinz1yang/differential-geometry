@@ -24,7 +24,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [T2Space M] [I.Boundaryless]
 
-
 theorem HasWeakRiemannianGradLp.exists_smooth_entropy_integrals_approx
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)
     {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}

@@ -2,25 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedBallFoot
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G30：canonical 二次开单位球的实际 scalar 与 seed 距离界
-
-只消费 witness 的 radius_lower/ball_inside/scalar_bounds，不扩大到闭球。
-Q(L−1)<Rsecondary<Q(L+1) 与 L≥3 支付缩小半径和固定 m=C*L 的标量预算。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 实际 canonical witness 给二次单位开球的 mQ 上界；不索取 capTube 或闭球 bound。 -/
 theorem secondary_unit_ball_scalar_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric} {y : P.Carrier} {eps C1 C2 C L Q : ℝ}
     (W : SpatialCanonicalWitness g eps C1 C2 y)
@@ -46,7 +38,6 @@ theorem secondary_unit_ball_scalar_CXSP
     _ ≤ C * (L * Q) := mul_le_mul_of_nonneg_right hC2 (mul_nonneg hL0 hQ.le)
     _ = (C * L) * Q := by ring
 
-/-- 二次球半径不超过 primary 单位半径，真实 center 余量给全部点的 seed 距离。 -/
 theorem secondary_unit_ball_distance_CXSP
     {P : OrientedThreeStage.{u}} (g : P.Metric) {p y : P.Carrier}
     {H0 r L Rn dCenter d0 : ℝ} (hH : 0 < H0) (hr : 0 < r) (hL : 3 ≤ L)
@@ -70,4 +61,4 @@ theorem secondary_unit_ball_distance_CXSP
     hdCenter hfit hcenter z
   exact hz.le.trans (ENNReal.ofReal_le_ofReal hradius)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

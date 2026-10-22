@@ -4,23 +4,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSpl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
 
-/-!
-An actual pants product filled along its fibre has two retained boundary tori and a distinguished
-linear split seam. The attaching map is a new physical gluing, with native product markings.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open DifferentialGeometry.Topology.Manifold GC.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def plugSwapUnit : GL (Fin 2) ℤ :=
   ⟨!![0, 1; 1, 0], !![0, 1; 1, 0], by
@@ -226,7 +221,6 @@ variable (OC : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
   (hOC : ReversesBoundaryOrientation (plugCutCarrier OC) plugCone.leftCollar plugRightMatched)
   {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 
-
 variable [A : ChartedSpace CarrierModel.withBoundary.Space ((plugShrunkPairing OC hOC hδ
   hδ1)).QuotientSpace]
   [hman : IsManifold CarrierModel.withBoundary.model ∞ ((plugShrunkPairing OC hOC hδ
@@ -268,7 +262,6 @@ private def plugTorus : TorusPresentation (((plugShrunkPairing OC hOC hδ hδ1))
     (Function.const (Fin 2) 0) (plugLeft_owned OC hOC) (plugRight_owned OC hOC)
     (TorusPairing.surgeryShrink_external_owned (plugExternal OC) hδ hδ1 (plugComponents OC)
       (Function.const (Fin 2) 0) plugExternal_owned)
-
 
 private def plugHostPortFun (j : Fin 3) : ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide
   ⟨0, by change 0 < 2; decide⟩ :=
@@ -383,4 +376,4 @@ theorem exists_fibrePlug :
   · change plugMatching = linearTorusDiffeomorph (torusUnit plugMatching)
     rw [plugMatching, torusUnit_linearTorusDiffeomorph]
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

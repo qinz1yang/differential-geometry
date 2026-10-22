@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathSecondVariationGM
 
-/-!
-# G2 consumer（O-W-GEO-MIN，后缀 `_GM`）
-
-把 G1（`exists_minimizing_path_to_sphere_GM`）与 G2（`second_variation_nonneg_of_minimizing_GM`、
-`variation_mem_ball_GM`）接起来：内蕴球面的极小路径 `c` 对**每个** `C¹` 固定端点变分 `c + εX`，
-`ε ↦ ℓ_ĝ(c + εX)` 在 `0` 取局部极小、二阶变分 `≥ 0`，且支撑在 `[0, a]`（`a < L`）的变分在 `[0, L)`
-上不碰 `S_r`。
--/
-
 set_option autoImplicit false
 
 noncomputable section

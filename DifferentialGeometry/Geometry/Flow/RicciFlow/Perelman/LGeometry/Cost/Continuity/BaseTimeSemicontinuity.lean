@@ -5,7 +5,7 @@ import Mathlib.Topology.Semicontinuity.Basic
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -63,14 +63,14 @@ theorem lCost_lowerSemicontinuousWithinAt_of_metric_antitone_of_scalar_time_lips
     hcarrier hC hmetric hscalarTime hscalar hR hT htau x y
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
 open scoped ContDiff Manifold Topology
@@ -113,4 +113,4 @@ theorem lCost_upperSemicontinuousWithinAt_of_scalar_nonneg
     · exact ⟨alpha, halpha, halpha0, halphab, rfl⟩
   exact hcost.trans_lt hRact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

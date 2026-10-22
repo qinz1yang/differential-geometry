@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannianComplete
 
-/-!
-# Consumers of the complete-manifold LC65/LC76 bindings and of LC65's explicit constants
-
-* `exists_annular_exact_scale_strainer_explicit_constants`: LC65's metric kernel in the
-  "choose θ first" order of the blueprint, with `δσ`, `Λσ` given by the blueprint's formulas in `σ`
-  and the chosen `θ` (combines `exists_annularStrainer_blueprint_angle` and
-  `annular_exact_scale_strainer_explicit`).
-* `exists_line_unit_ball_splitting_parameter_riemannian_of_compact'`: the closed-manifold LC76
-  statement recovered from the complete one (a metric on a compact manifold is complete).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +8,7 @@ open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,8 +17,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe u v
 
-/-- LC65 (metric kernel) in the blueprint's order of constants: for `0 < σ < 1` an angle
-`0 < θ < π/2` is chosen first, and then `δσ`, `Λσ` are the blueprint's explicit formulas. -/
 theorem exists_annular_exact_scale_strainer_explicit_constants {σ : ℝ} (hσ : 0 < σ)
     (hσone : σ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ < Real.pi / 2 ∧
@@ -58,7 +45,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- The closed-manifold LC76 statement, recovered from the complete-manifold binding. -/
 theorem exists_line_unit_ball_splitting_parameter_riemannian_of_compact' {β : ℝ} (hβ : 0 < β)
     (hβone : β < 1) :
     ∃ δℓ Λℓ : ℝ, 0 < δℓ ∧ 0 < Λℓ ∧

@@ -4,23 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
 import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
 
-/-!
-# S-CH11-FIX5 port of astra `HistoryParabolicSeedRicci`（`PortC11P`）
-
-来源：donor `HistoryParabolicSeedRicci.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 2 处 elaboration error；本 port 只做下面 2 处 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `exists_past_seed_core_traces_of_metric_distortion` 里 `hcompare` 的 `hRic s ⟨ha0a.trans hs.1, …⟩`：
-  `ha0a : a0 ≤ a` 是 `Icc 0 H.horizon` 子类型上的序，`.trans` 的目标是实数不等式 `↑a0 ≤ s`，
-  改为 `(show (a0 : ℝ) ≤ (a : ℝ) from ha0a).trans hs.1`。
-* `hcapture` 的最后一个参数：`simpa only [hΦ, localPullMetric_inner] using hcompare x z` 改为
-  `have h := hcompare x z; simp only [localPullMetric_inner] at h; exact h`
-  （目标里是 `↑Φ.toPartialEquiv x`，而 `hΦ` 的左端是 `⇑Φ`，simp 改写不到；两者只差
-  `hΦ : … = f j := rfl` 的 defeq，`exact` 用默认透明度可以直接对上）。
-
-原路径 `HistoryParabolicSeedRicci` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,12 +12,10 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- Contract the Riemann tensor directly in an orthonormal basis, without the
-second dimension factor of a component-to-quadratic-form estimate. -/
 private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -92,8 +73,6 @@ private theorem sqrt_le_inv_sq_of_scale_bound {r X : ℝ}
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   simpa only [mul_comm] using hp
 
-/-- Retain the actual controlled traces supplied by the same physical
-ball capture, including its incoming terminal bounds and zero elapsed time. -/
 private theorem exists_past_seed_core_traces_of_metric_distortion
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (p : (H.stageAt t).Carrier) (r v : ℝ)
@@ -242,8 +221,6 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
   · intro i hi hl
     exact hA.2 i hi (hl.trans (H.activeStage_mono hat))
 
-/-- The original Ricci conclusion is an endpoint projection of the same
-captured controlled traces. -/
 private theorem ricci_le_on_past_seed_core_of_metric_distortion
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (p : (H.stageAt t).Carrier) (r v : ℝ)
@@ -283,9 +260,6 @@ private theorem ricci_le_on_past_seed_core_of_metric_distortion
   apply mul_le_mul_of_nonneg_right _ (metric_inner_self_nonneg _ _ _)
   simpa only [mul_one_div] using mul_le_mul_of_nonneg_left hnorm (by norm_num : (0 : ℝ) ≤ 3)
 
-/-- A controlled terminal ball contains a whole physical past r/4 ball around
-the already selected trace center. The common flow and all its maps are supplied
-by this same history, including when either slice is a surgery birth. -/
 theorem isParabolicallyRmControlledBall.ricci_le_on_past_seed_ball
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (p : (H.stageAt t).Carrier) (r v : ℝ)
@@ -322,9 +296,6 @@ theorem isParabolicallyRmControlledBall.ricci_le_on_past_seed_ball
   exact ricci_le_on_past_seed_core_of_metric_distortion H t a hat p r v hball hv
     hvrFull hclock trace (r / 4) (Real.exp 1) (Real.exp_pos 1) hdistortion hmargin
 
-/-- Ordinary radius-r parabolic control gives the Ricci bound on the whole
-actual past r/40 ball through the half clock, around the already selected trace.
-The same common flow and closed-time postmetrics supply the capture. -/
 theorem isParabolicallyRmControlledBall.ricci_le_on_past_seed_core_on_half_clock
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (p : (H.stageAt t).Carrier) (r v : ℝ)
@@ -366,4 +337,4 @@ theorem isParabolicallyRmControlledBall.ricci_le_on_past_seed_core_on_half_clock
   exact ricci_le_on_past_seed_core_of_metric_distortion H t a hat p r v hball hv
     hvrFull hclock trace (r / 40) (Real.exp 2) (Real.exp_pos 2) hdistortion hmargin
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

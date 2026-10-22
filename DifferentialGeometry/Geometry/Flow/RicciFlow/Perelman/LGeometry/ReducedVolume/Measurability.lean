@@ -5,7 +5,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -88,4 +88,4 @@ theorem measurable_redDensity_of_compact
 
 end Compact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

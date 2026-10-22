@@ -12,14 +12,14 @@ noncomputable section
 
 open Bundle Filter Function MeasureTheory Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
 open DifferentialGeometry.Tensor.Tensor0SRiemannian
 open scoped ContDiff Manifold Topology Interval NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section Kinetic
 
@@ -270,6 +270,6 @@ theorem lRegLag_integrable_chart_on_carrier
 
 end Lagrangian
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

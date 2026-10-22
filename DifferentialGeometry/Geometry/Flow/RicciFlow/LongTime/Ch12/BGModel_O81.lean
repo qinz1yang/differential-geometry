@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CuspThickDista
 
 set_option autoImplicit false
 
-/-! # CH12-O81 G3 (part A): relative Bishop–Gromov on a finite-volume hyperbolic model.
-
-`sec_model_O81`: the model metric has `sec ≥ -1/4` everywhere (`metricRm_eq_neg_quarter_S26`).
-`bishopGromov_model_O81`: `vol B(p, R) · V(s) ≤ V(R) · vol B(p, s)` for `0 < s ≤ R`,
-`V = modelVolume (-1/4) 3` — the final step of `localBishopGromov_cross_of_isometricOn`
-(BishopGromovBoundaryBuffer.lean l.323-337) run directly on the complete connected model. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -18,7 +11,7 @@ open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Hyperb
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal NNReal Manifold Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -53,4 +46,4 @@ theorem bishopGromov_model_O81 (H : FiniteVolumeHyperbolicModel.{u}) (p : H.Carr
   rwa [← collapseBallVolume_eq_comparison H.metric hEnorm,
     ← collapseBallVolume_eq_comparison H.metric hEnorm] at hcross
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

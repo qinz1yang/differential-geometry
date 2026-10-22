@@ -1,40 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionGoodP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingDepthExtension2_P6L2
 
-/-!
-# 条件形 `hwit` / `hderiv` ⇐ 条件形 `hdist`（深度自举接口；O-CH11-P6ANCH2 G2，后缀 `_P6M2`）
-
-条件形 driver `exists_subseq_forall_depthExtendable_P6L2`（`Local/CrossingDepthExtension2_P6L2`）只在
-"已控 `(D, T)`"上要 trace-local witness / 导数界：沿子列 `φ`，`(2D, T, K)` 的 traced region eventually
-成立时。本文件把 selection 的 Good 区 + **条件形相对 `hdist`**（同形条件）逐点套进 P6CON L9 / L10
-（`hasSpatialCanonicalTimeControl_on_window_traces_P6N` /
-`derivative_footprint_on_window_traces_P6N`），
-即 `hwit_hderiv_of_selection_P6M` 的条件形 `hwitC_hderivC_of_hdistC_P6M2`；consumer
-`exists_subseq_forall_depthExtendable_of_hdistC_P6M2` 把它喂进条件形 driver。
-
-**剩余缺口（B2 / (α)）**：`hdistC`——"traced region `(2D, T, K)` ⇒ 相对 hdist `(D, T)`"。生产路线（lead
-07:01 裁定 (α) 球包含）：traced region ⇒ ℓ₀-球 hscal（G2b 同 slab：度量比较；G2c 跨 event：survival /
-非 cap）⇒ P6PFX G4b 逐点形 `hdist_rel_pointwise_radius_C11G2`。设计段见 state-O-CH11-P6ANCH2。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **条件形 `hwit` / `hderiv` ⇐ 条件形 `hdist`**（L9 / L10 逐点；`hwit_hderiv_of_selection_P6M` 的
-条件形）：沿任一子列 `φ`，`(2D, T, K)` traced region eventually ⇒ `(D, T)` 的 trace-local witness /
-导数界（阈值 `4R`、常数 `C1' C2' Ctime'`）。`hdistC` 只在同一 `(φ, D, T, K)` 取值。 -/
 theorem hwitC_hderivC_of_hdistC_P6M2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -131,10 +112,6 @@ theorem hwitC_hderivC_of_hdistC_P6M2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     exact (Kh n).derivative_footprint_on_window_traces_P6N (y n) hn x hx v hvt hTv tr hage
       (hvσ.trans_le (σ n).2.2) hq
 
-/-- **consumer**：条件形 driver `exists_subseq_forall_depthExtendable_P6L2` 的 `hwitC` / `hderivC`
-由 selection（`hgood` / `hwin`）+ 条件形 `hdistC` 给出（`qs = qcan = 4R`、`Cs = Cq = 4`、witness 常数
-`C1' C2'`、时间常数 `Ctime'`）。剩余缺口 = `hdistC`（(α) 球包含路线：traced region ⇒ hscal ⇒ 逐点
-hgeom / hrate ⇒ hdist）。 -/
 theorem exists_subseq_forall_depthExtendable_of_hdistC_P6M2
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -266,4 +243,4 @@ theorem exists_subseq_forall_depthExtendable_of_hdistC_P6M2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

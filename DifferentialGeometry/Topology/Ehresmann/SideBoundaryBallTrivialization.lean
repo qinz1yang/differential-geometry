@@ -1,12 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTransport
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketFibreSmooth
 
-/-!
-Parameterized radial transport gives a genuine smooth product over a finite dimensional ball
-while preserving the actual side boundary. Normalizing at the zero parameter fixes the
-original zero fibre without imposing a choice of horizontal lift on that fibre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -374,6 +368,5 @@ theorem exists_sideBoundary_ball_trivialization {d : ℕ}
       exact Prod.ext hf.symm (hnval.trans haz)
     change (D 1 (incl (⟨(Z ∘ A) y, ⟨hrp, hrb⟩⟩, ⟨P y, hy⟩))).val.2 = y
     rw [hi, hadd, neg_add_cancel, hD0]
-
 
 end DifferentialGeometry.Topology.Ehresmann

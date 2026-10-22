@@ -1,5 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCores
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCores
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 
 set_option autoImplicit false
@@ -7,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance sphereSecondCountable_EdgeX135 : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
@@ -223,7 +222,7 @@ local instance edgeDiscConnected_X135 : ConnectedSpace UnitDisc.{0} :=
 instance radialEdgeConnected : ConnectedSpace radialEdgeSet :=
   edgeProduct.toHomeomorph.connectedSpace_iff.mp inferInstance
 
-def radialEdgePiece : Assembly.PieceEmbedding carrier where
+def radialEdgePiece : GraphManifold.PieceEmbedding carrier where
   Piece := radialEdgeSet
   map := edgeToCarrier
   smooth := edgeToCarrier_smooth
@@ -238,7 +237,7 @@ local instance edgeCellSmooth_X135 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :
 
 def edgeClosedCellProduct :
     (ClosedCell 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ radialEdgeSet :=
-  ((GC.Seifert.unitDiscClosedCell.{0}.symm).prodCongr
+  ((DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm).prodCongr
     (Diffeomorph.refl (𝓡 1) Circle ∞)).trans edgeProduct
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

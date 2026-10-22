@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -159,4 +159,4 @@ theorem CutCapTransitionData.coreBoundarySphere_mem_boundary {P Q D N : Oriented
   @TubeSystem.coreBoundarySphere_mem_boundary _ _ X.trace.tubes X.coreCharts
     X.core_boundary b y
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

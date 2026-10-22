@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFineScaleC11Q5
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestriction
-
-/-!
-# fine realization 的两条 outer 供给口（O-CH11-FINECAP G3，后缀 `_C11Q5`）
-
-`hact`（`ActualCanonicalInsertion_C11Q5`，G1/G2）之外，树内 outer 已有第二种 fine-cap 来源：astra
-retention 族 `PreparedSpatialStepRetention` 的 `fineRecords / fineWindows`（每块请求
-`(εcut, Dcut, mcut)` 上的 canonical static caps，`full_records` 说粗 records 的 static cap 是它们的
-`restrictModelWindow` 的平移）。本文件给这条路线（R1）的消费端：
-
-* `FineCapRealization_C11Q5.mono`：fine realization 对请求单调（半径缩小 `D'' ≤ D'`、阶降低、误差放大；
-  `transitionEnd < D'' + 1` 保证帽核仍在窗口内）——`restrictWindow` + `weakenOrderAccuracy` + `J ∘ incl`。
-* `fineCapRealization_of_sameCap_C11Q5`：同一 event 上另一顶 static cap `S'`（同 neck 尺度、同实际帽
-  `inclusion ∘ witness.cap`）有 canonical window ⇒ `S` 在 `S'` 的 model tuple 上有 fine realization。
-* **`surgeryActionBarrier_of_fineReal_C11Q5`**（R1 的 K3 producer）：窗口内每个 event 有**不弱于**请求
-  `(R₀, m₀, ε₀)(A, t)` 的 fine realization + δ 条件 `α A s ≤ δ₀(A, t)` ⇒ `SurgeryActionBarrier_C11Q`。
-  与 `surgeryActionBarrier_of_fineCap_C11Q5`（R2：`hact` + δ_* 预算）并列。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPortC11P
 
 set_option autoImplicit false
 
@@ -24,10 +7,10 @@ noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -36,8 +19,6 @@ section Mono
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-/-- **请求单调性**：`(D', m', ε')` 上的 fine realization ⇒ 任一更弱请求 `(D'', m'', ε'')` 上的
-（`0 < D'' ≤ D'`、`transitionEnd < D'' + 1`、`m'' ≤ m'`、`ε' ≤ ε''`）。 -/
 theorem FineCapRealization_C11Q5.mono {S : E.PresentedStaticCap fixed D m ε b}
     {D' D'' ε' ε'' : ℝ} {m' m'' : ℕ} (h : FineCapRealization_C11Q5 S D' m' ε')
     (hD'' : 0 < D'') (hDD : D'' ≤ D') (hcap : StandardCap.transitionEnd < D'' + 1)
@@ -68,8 +49,6 @@ theorem FineCapRealization_C11Q5.mono {S : E.PresentedStaticCap fixed D m ε b}
     change J ⟨x.val, (hx.trans_lt hcap).trans_le (add_le_add hDD (le_refl 1))⟩ = _
     exact hpoint
 
-/-- **同一实际帽**：同 event 的另一顶 static cap `S'`（同 neck 尺度、同 `inclusion ∘ witness.cap`）有
-canonical window ⇒ `S` 在 `S'` 的 model tuple 上有 fine realization（`J = S'.window`）。 -/
 theorem fineCapRealization_of_sameCap_C11Q5 (S : E.PresentedStaticCap fixed D m ε b)
     {D' ε' : ℝ} {m' : ℕ} (S' : E.PresentedStaticCap fixed D' m' ε' b)
     (hS' : S'.hasCanonicalWindow) (hscale : S'.neck.scale = S.neck.scale)
@@ -86,11 +65,8 @@ theorem fineCapRealization_of_sameCap_C11Q5 (S : E.PresentedStaticCap fixed D m 
 
 end Mono
 
-/-- **K3 producer（R1：直接 fine realization 供给）**：窗口内（`t/2 ≤ time i.succ < t`）每个 static cap
-有不弱于请求 `(R₀, m₀, ε₀)(A, t)` 的 fine realization（如 astra retention 的 fine records 经
-`fineCapRealization_of_sameCap_C11Q5`），且 `α A s ≤ δ₀(A, t)` ⇒ `SurgeryActionBarrier_C11Q`。 -/
 theorem surgeryActionBarrier_of_fineReal_C11Q5 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
     (hδ : ∀ s, 0 ≤ s → params.delta s ≤ δ s) (hΛ : ∀ A, 0 < A → 0 < Λ A)
@@ -168,13 +144,4 @@ theorem surgeryActionBarrier_of_fineReal_C11Q5 {P : OrientedThreeStage.{u}} {g :
     have hΛA := hΛ A hA
     nlinarith
 
-/-- **consumer**：R2（`hact`）的 fine realization 也满足 R1 的供给形（`D' = R₀` 等取等号）——两个 K3 producer
-在同一请求上相容。 -/
-example {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
-    (S : E.PresentedStaticCap fixed D m ε b) {R₀ ε₀ : ℝ} {m₀ : ℕ}
-    (h : FineCapRealization_C11Q5 S R₀ m₀ ε₀) :
-    ∃ (D' ε' : ℝ) (m' : ℕ), R₀ ≤ D' ∧ m₀ ≤ m' ∧ ε' ≤ ε₀ ∧ FineCapRealization_C11Q5 S D' m' ε' :=
-  ⟨R₀, ε₀, m₀, le_rfl, le_rfl, le_rfl, h⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

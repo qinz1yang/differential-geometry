@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Measure.Product
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -52,6 +52,6 @@ theorem metricRm04At_product_real_of_inner_eq
 
 end Curvature
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

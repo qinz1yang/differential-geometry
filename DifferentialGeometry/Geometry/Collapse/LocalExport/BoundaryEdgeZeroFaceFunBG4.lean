@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunctionBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverseBG4
 
-/-!
-# BCF02 G4, group G2: the face function of a ZERO label (lane S-BCF02-G4)
-
-For a zero index `k` of the actual zero domains `Z` of the chain, a function `h : H → ℝ` on the
-ambient base space with
-
-* `h` continuous on the edge base `B₂`;
-* on `B₂`: `h y < 0 ⟺` the whole edge fibre lies in `int Z_k`, `h y = 0 ⟺` it lies in the zero
-  face `∂Z_k`, `0 < h y ⟺` it lies in `Z_kᶜ` (so `h ≥ 0` exactly on the fibres missing `int Z_k`);
-* `h` is smooth on an open subset of `H` around every zero in `B₂` (it is the zero ratio
-  `zeroRatio_BG4 k z = u_k/v_k − 2/5` of the zero block near the face);
-* at every `p ∈ X₂` with `h (f₂ p) = 0`: `h ∘ f₂` is smooth, has non-zero differential, and
-  `(d(h ∘ f₂), dT)` is onto `ℝ²` when `T = 4Δ` (the three fields `face_smooth`, `regular`,
-  `transverse` of the relative edge restriction).
-
-Route: `exists_signed_function_BG4` with `R = int Z_k`, `P = ∂Z_k`, `O` the open set of
-`Z.ratio_near`, `d = defFn k`, `a = zeroRatio_BG4 k` (the zero tag is a stage tag of `π₂`, so
-`a ∘ f₂ = u_k/v_k − 2/5 = defFn k` on `O`), and the dichotomy of the whole edge disks (preconnected,
-the face is saturated along `f₂`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,13 +33,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **The zero ratio on the ambient base** `z ↦ u_k(z)/v_k(z) − 2/5` of the zero block of `k`. -/
 def zeroRatio_BG4 (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz θ W g δn n B oM) (k : S.ZeroIdx_BAUGC)
     (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) : ℝ :=
   ((z (Sum.inl (S.zeroTag_BAUGC k))).fst : ℝ²) 0 / (z (Sum.inl (S.zeroTag_BAUGC k))).snd - 2 / 5
 
-/-- The zero ratio is smooth where the zero marker does not vanish. -/
 theorem contDiffOn_zeroRatio_BG4
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz θ W g δn n B oM) (k : S.ZeroIdx_BAUGC) :
@@ -77,7 +54,6 @@ theorem contDiffOn_zeroRatio_BG4
       (Sum.inl (S.zeroTag_BAUGC k))).contDiff
   exact (hu.contDiffOn.div hv.contDiffOn fun z hz => hz).sub contDiffOn_const
 
-/-- Every zero radius is positive. -/
 theorem zeroRadius_pos_BG4
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz θ W g δn n B oM) (k : S.ZeroIdx_BAUGC) : 0 < S.zeroRadius_BAUGC k := by
@@ -96,7 +72,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The zero block of `f₂ p` is the zero block of `E p` (the zero tag is a tag of `π₂`). -/
 theorem stageMap_one_zeroBlock_BG4 (k : S.ZeroIdx_BAUGC) (p : W.Carrier) :
     C.toChain.stageMap 1 p (Sum.inl (S.zeroTag_BAUGC k)) =
       C.toChain.E p (Sum.inl (S.zeroTag_BAUGC k)) := by
@@ -151,7 +126,6 @@ private theorem preconnected_face_trichotomy_BG4 {α : Type*} [TopologicalSpace 
       · exact h hq (interior_subset h1)
       · exact hmeet q hq h1
 
-/-- **The face function of a zero label** (see the module docstring). -/
 theorem exists_zeroFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     (k : S.ZeroIdx_BAUGC) :
@@ -188,7 +162,6 @@ theorem exists_zeroFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     intro p
     rw [Z.face_eq k]
     rfl
-  -- the dichotomy of the whole edge disks
   have hdich : ∀ y ∈ Bs.base 1,
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ interior (C.toChain.actualZeroDomain_BIFc k) ∨
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ C.toChain.actualZeroFace_BIFc k ∨
@@ -199,7 +172,6 @@ theorem exists_zeroFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     intro q hq hqf q' hq'
     exact C.toChain.zeroFace_saturated_BGR (zeroTag_mem_stageTagsV2_BGR S 1 k) hqf
       (hq'.2.trans hq.2.symm)
-  -- the open set `O` of the ratio and the functions `a`, `d`
   have hR0 : 0 < S.zeroRadius_BAUGC k := zeroRadius_pos_BG4 S k
   have hΩ : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
       (z (Sum.inl (S.zeroTag_BAUGC k))).snd ≠ 0} :=

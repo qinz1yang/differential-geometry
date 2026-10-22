@@ -8,7 +8,6 @@ namespace DifferentialGeometry.VectorBundle
 variable {B ι : Type*} {V : B → Type*} [∀ x, AddCommGroup (V x)] [Fintype ι]
   (s : ∀ x, V x) (t : ι → ∀ x, V x)
 
-
 def finitePatch (x : B) : V x := s x + ∑ i, (t i x - s x)
 
 theorem finitePatch_eq_patch (i : ι) (x : B)
@@ -19,7 +18,6 @@ theorem finitePatch_eq_patch (i : ι) (x : B)
   · intro j _ hji
     rw [h j hji, sub_self]
   · simp
-
 
 theorem finitePatch_eq_self (x : B) (h : ∀ i, t i x = s x) :
     finitePatch s t x = s x := by
@@ -37,7 +35,6 @@ theorem finitePatch_eventuallyEq_patch (i : ι) {x : B}
     · exact (h j hj).mono (fun _ hy _ => hy)
   filter_upwards [he] with y hy
   exact finitePatch_eq_patch s t i y hy
-
 
 theorem finitePatch_eventuallyEq_self {x : B} (h : ∀ i, ∀ᶠ y in 𝓝 x, t i y = s y) :
     ∀ᶠ y in 𝓝 x, finitePatch s t y = s y := by
@@ -60,7 +57,6 @@ variable {𝕜 EB HB F : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, TopologicalSpace (V x)] [∀ x, Module 𝕜 (V x)]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle 𝕜 F V]
   {n : ℕ∞ω}
-
 
 theorem contMDiff_finitePatch
     (hs : ContMDiff I (I.prod 𝓘(𝕜, F)) n (fun x => TotalSpace.mk' F x (s x)))

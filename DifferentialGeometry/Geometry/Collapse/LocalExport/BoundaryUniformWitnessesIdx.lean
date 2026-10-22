@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
 
-/-!
-# P3b's scale-function consumer on the index-shifted sequence (lane BDRY-IDX3)
-
-The accepted `lpa02_witnesses_at_scale_boundary_BDRY3` takes a boundary sequence at `δ_n` for ALL
-`n`, which is uninhabited at `n = 0` (`δ_0 = 0`, lane FC39-BQ). This module restates it on
-sequences at `δ_{n+1}` (BBR03's form), proof re-run on lane BDRY-IDX's
-`lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX` (index changes only):
-
-* `lpa02_witnesses_at_scale_boundary_BDRY3_IDX`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +9,7 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
@@ -28,7 +17,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -36,11 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The witnesses at an original scale function (index-shifted).** Sequence at `δ_{n+1}`
-(BBR03's form). On the tail of P3b, for EVERY scale `ρ` on `W_n` below `2 r_p(w')` (the LC02 upper
-bound of T2's scale), every centre `p ∈ U₀ = {D > 5}` has a scale `s ∈ [T, V]` with the original
-buffer on `B_ĝ(p, 400 s ρ(p))` and a Kleiner–Lott `δ`-map of `((W n)°, (s ρ(p))⁻¹ d_ĝ, p)` to a
-radial cone. -/
 theorem lpa02_witnesses_at_scale_boundary_BDRY3_IDX :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

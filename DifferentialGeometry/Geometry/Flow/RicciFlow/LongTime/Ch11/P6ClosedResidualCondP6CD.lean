@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedConditionalP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedResidualP6R2
 
-/-!
-# P6REST2 残余义务形换接到条件化 closed 主形（O-CH11-P6COND G2a，后缀 `_P6CD`）
-
-* `hdistC_of_sep_P6CD`：HDISTC 前提逐项由主形 / G1 retained selection / 种子数据生产（同
-  `hdistQ_of_traced_sep_P6R2`），**不再要 (TR)**——结论停在条件形；
-* `false_of_selection_eventSlab_late_closed_residual_cond_P6CD`：P6REST2 残余形的条件化版——显式义务只剩
-  (SEP) `hsepWK`、(CWS) `η hcws`、(SEP′) `hsepK`、(TR₀) `hdistW`；(TR) 消失。
-consumer：文件末 `example` 由 (TR) 推 (TR₀)（`htr` 无用、`hdistW` ⇐ 旧 `hdistQ_of_traced_sep_P6R2` 丢前件）⇒
-新残余形推出旧残余形（方向核）。由 build-logs/scratch/O-CH11-P6COND/mk_g2a.py 生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,16 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- 子列平移：`∀ᶠ n in map φ atTop, P n` ⟺ `∀ᶠ k in map (φ (· + N) − N) atTop, P (k + N)`。 -/
 theorem eventually_map_shift_P6CD {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
     (∀ᶠ n in map φ atTop, P n) ↔ ∀ᶠ k in map (fun m => φ (m + N) - N) atTop, P (k + N) := by
   have he : ∀ m, φ (m + N) - N + N = φ (m + N) := fun m =>
@@ -38,17 +26,13 @@ theorem eventually_map_shift_P6CD {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ
   exact ⟨fun h => (tendsto_add_atTop_nat N).eventually h,
     fun h => eventually_of_add_P6R2 (P := fun n => P (φ n)) N h⟩
 
-/-- **条件形 `hdistC` ⇐ (SEP) + 主形 / retained selection / 种子数据（`_P6CD`）**：
-`hdistQ_of_traced_sep_P6R2` 去掉 (TR) `htr`，结论停在 HDISTC 条件形（traced `(2D, T, Kc)` 沿子列 `φ` ⇒
-`hdistQ` 体沿 `φ`，余量 `L/4`）= 条件化 closed 主形的 `hdistC` binder 逐字。尾部平移 `n ↦ n + N` 对任意
-`φ` 用 `φ' m := φ (m + N) − N`（`eventually_map_shift_P6CD`）。 -/
 theorem hdistC_of_sep_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {Kh : ℕ → ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos)
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -57,7 +41,7 @@ theorem hdistC_of_sep_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
@@ -129,9 +113,6 @@ theorem hdistC_of_sep_P6CD {K : ℕ → RetainedCoreHistory.{u}}
 
 namespace ObservedHistory
 
-/-- **closed 主形残余义务形，条件化（`_P6CD`）**：`false_of_selection_eventSlab_late_closed_residual_P6R2`
-的 binder 逐字，(TR) `htr` 删去，换基点 (TR₀) `hdistW`；证明改调条件化 closed 主形（`hdistC` ⇐ (SEP)
-`hdistC_of_sep_P6CD`，`hdistσ` ⇐ `hdistσ_of_retained_P6R2`，`hnotK` ⇐ (CWS) + (SEP′)）。 -/
 theorem false_of_selection_eventSlab_late_closed_residual_cond_P6CD :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -176,7 +157,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_P6CD :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -202,7 +183,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_P6CD :
       (hρV : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop) →
       (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) →
       (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ)) →
-      (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       (hsepWK : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
         ∀ (i : Fin (K n).eventCount) (_hij : i.val < (j n).val) (hi : T₀ n ≤ (K n).time i.succ) b,
@@ -309,31 +290,6 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_P6CD :
     (hdistσ_of_retained_P6R2 (haT := haT) (hsT := hsT) (has := has) hA hAκ hr hR0 hR0R hLdef hdiv
       hball) hκR hclosG hsel
 
-/-- consumer（方向核）：新残余形 ⇒ 旧残余形（`htr` 给 `hdistQ`，丢同 slab 前件、`L/4 ≤ L` 得
-`hdistW`）。 -/
-example : type_of% @false_of_selection_eventSlab_late_closed_residual_P6R2.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_residual_cond_P6CD.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K j t hjt htj Q T₀ p pF recordsK recordsF yG a₀ ha₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hpinchK0 hslabK hqR η hcws Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has
-    pT seedTrace L hL Cg hCg hgood hwin κ Aκ hκ r ρV hρV hroom htime hsmallS hclock hsepWK htr hsepK
-    hr A hA hAκ R0 hR0 hR0R hLdef hdiv hball hκR hclosG hsel
-  have hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop :=
-    tendsto_atTop_mono (fun n => mul_le_mul_of_nonneg_right (hR0R n) (sq_nonneg _)) hdiv
-  have hdistQ := hdistQ_of_traced_sep_P6R2 hjt htj hKh σ y R hσ hRpos d Tn aSeed haT hsT has pT
-    seedTrace r L hL hroom htime hsmallS hclock hRr recordsK hcanK hacc hrad hord hT₀ hsepWK htr
-  exact hB' hC1 hC2 hCt hphi hjt htj recordsF ha₀ hHI hcanK hδF hacc hrad hord hscaleK hpinchK0
-    hslabK hqR hcws Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg
-    hCg hgood hwin hκ r ρV hρV hroom htime hsmallS hclock hsepWK
-    (fun D T hD hT => by
-      filter_upwards [hdistQ D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
-      intro x hx v hav hvs hvT _ tr
-      refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
-    hsepK hr A hA hAκ R0 hR0 hR0R hLdef hdiv hball hκR hclosG hsel
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

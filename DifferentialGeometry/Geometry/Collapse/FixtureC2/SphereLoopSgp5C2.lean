@@ -1,20 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRows5
 
-/-!
-# SGP04, SGP05 and SGP06 on the closed sphere-loop packet (S-FIXTURE-C2d, G8 file 3)
-
-`loopSlimRows5_sgp_FXC2`: for every closed C2 family `PZ` (every `ℓ`, `R`, orientation parameter,
-register `Δ = 1200`, `K = 5`, `εr = 0`, all other scalars `0`) whose numeric parameters satisfy the
-facts exported by `loopSlimRows5_FXC2` (`β 2 = β₂`, `β 1 ≤ η'`, `L_c' ≤ L_max`, `0 < σ_s < θ'²/10⁶`,
-`v_s < θ'/100`, `0 < ζ < θ'²/10⁶`, `ζ < 1/(100 · 10⁶ Δ)`), the generic rows `hS` (the first
-components of `loopSlimRows5_FXC2`) give, on `P = C14of PZ`: SGP04 (`Sgp04OutV2`), SGP06
-(`Sgp06OutV2`) and the SGP05 conclusion of `sgp05_row_C14`, verbatim, at the C2 types
-(`ρ i.1 = R`, `g = loopMetric3_FXC2 ℓ`).
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle Manifold Filter GC.MetricGeometry
+open Set Function Metric Bundle Manifold Filter DifferentialGeometry.MetricGeometry
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
@@ -35,8 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "C14of" PZ => LocalChartPacketsC14D.toLocalChartPacketsC14
   (LocalChartPacketsC14Z.toLocalChartPacketsC14D PZ)
 
-/-- **SGP04, SGP05 and SGP06 on the closed C2 packet** at the register of
-`loopSlimRows5_FXC2`. See the module docstring. -/
 theorem loopSlimRows5_sgp_FXC2 {β₂ θ' Lc' η' Γ₆ sg eg₆ : ℝ}
     (hS :
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -153,6 +139,5 @@ theorem loopSlimRows5_sgp_FXC2 {β₂ θ' Lc' η' Γ₆ sg eg₆ : ℝ}
   · exact hζ1
   · exact hζ2
   · exact div_pos hθ' (by norm_num1)
-
 
 end DifferentialGeometry.Geometry.Collapse

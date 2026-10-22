@@ -4,14 +4,13 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Topology.UniformSpace.HeineCantor
 
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 section Calculus
 
@@ -30,7 +29,6 @@ private theorem derivWithin_time_eq_fderivWithin
   have hmaps : MapsTo (fun s : ℝ => (s, x)) J (J ×ˢ V) := fun _ hs => ⟨hs, hx⟩
   exact (hd.comp_hasDerivWithinAt t hparam hmaps).derivWithin (hJ t ht)
 
-
 theorem contDiffOn_iteratedDerivWithin_time
     {f : ℝ × E → F} {J : Set ℝ} {V : Set E}
     (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
@@ -47,7 +45,6 @@ theorem contDiffOn_iteratedDerivWithin_time
     rintro ⟨t, x⟩ ⟨ht, hx⟩
     rw [iteratedDerivWithin_succ]
     exact derivWithin_time_eq_fderivWithin hJ hk ht hx
-
 
 theorem hasDerivWithinAt_iteratedDerivWithin_time
     {f : ℝ × E → F} {J : Set ℝ} {V : Set E}
@@ -77,7 +74,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-
 theorem solution_chartGram_timeJets_contDiffOn_closed
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
@@ -91,7 +87,6 @@ theorem solution_chartGram_timeJets_contDiffOn_closed
     solution_chartGram_contDiffOn_closed S hS hac hcb hslab hreg p
   exact ⟨V, hV, hpV, hVt, fun k i j =>
     contDiffOn_iteratedDerivWithin_time (uniqueDiffOn_Icc hcb) hV (hgram i j) k⟩
-
 
 theorem solution_chartGram_mixedJets_contDiffOn_closed
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -110,7 +105,6 @@ theorem solution_chartGram_mixedJets_contDiffOn_closed
       (G := fun s y => iteratedDerivWithin k
         (fun u => chartGramOnE (I := I) (S.base.metric u) p i j y) (Icc c b) s)
       hV (hjets k i j) r⟩
-
 
 theorem solution_chartGram_timeJets_mapCInf_of_time_sequence
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -133,6 +127,6 @@ theorem solution_chartGram_timeJets_mapCInf_of_time_sequence
       (fun u => chartGramOnE (I := I) (S.base.metric u) p i j y) (Icc c b) s)
     hV (htime k i j) tau htau ht htend
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

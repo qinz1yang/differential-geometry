@@ -2,24 +2,13 @@ import DifferentialGeometry.Geometry.Metric.ActualCloudCutoffAssembly
 import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoffApplications
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-! Consumers of CFS31.
-* `smoothTransition_exists_deriv_bound`: Mathlib's `Real.smoothTransition` has a bounded derivative, so it is an
-  admissible CFS22/CFS23/CFS31 profile with some `P ≥ 1`.
-* `markerLocalitySourceCutoff_consumer`: an explicit two-point instance in `ℝ²` (one two-stratum block, full marker
-  at both points): the source cutoff is one at the core point (`|η| = 0`), its derivative there obeys `80 N P²/ρ`,
-  and it VANISHES at the point with `|η| = 8 > 13/2` — the strict stage-one localization.
-* `actualCloud_first_stage_identity_off_core`: off the stage-one core the first stage does not move the original
-  map (`ψ₁(F p) = 0`, so the FC32 adjustment is the identity there).
-* `actualCloud_marker_budget_consumer`: explicit (MB) constants for `N = 1`, `P = 1`. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter Topology DifferentialGeometry.Analysis
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- `Real.smoothTransition` has a bounded derivative. -/
 theorem smoothTransition_exists_deriv_bound :
     ∃ P : ℝ, 1 ≤ P ∧ ∀ t, |deriv Real.smoothTransition t| ≤ P := by
   have hcd : Continuous (deriv Real.smoothTransition) :=
@@ -43,8 +32,6 @@ theorem smoothTransition_exists_deriv_bound :
   rw [Real.norm_eq_abs] at this
   exact this.trans (le_max_left _ _)
 
-/-- Off the stage-one core the source cutoff vanishes at the original image, so the first stage is the identity
-there. -/
 theorem actualCloud_first_stage_identity_off_core {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] {I : Type*} [Fintype I] {E : I → Type*}
     [∀ i, NormedAddCommGroup (E i)] [∀ i, InnerProductSpace ℝ (E i)] {χ : ℝ → ℝ}
@@ -70,7 +57,6 @@ theorem actualCloud_first_stage_identity_off_core {H : Type*} [NormedAddCommGrou
   refine ⟨hzero, ?_⟩
   rw [adjustmentMap_apply, hzero, zero_smul, add_zero]
 
-/-- An explicit instance of the source first cutoff in `ℝ²`. -/
 theorem markerLocalitySourceCutoff_consumer :
     ∃ P : ℝ, 1 ≤ P ∧
       let e : Fin 2 → EuclideanSpace ℝ (Fin 2) := fun j => EuclideanSpace.single j 1
@@ -117,7 +103,6 @@ theorem markerLocalitySourceCutoff_consumer :
     simp [η] at hη
     norm_num at hη
 
-/-- Explicit (MB) constants for `N = 1`, `P = 1`: `κ = 1/2000`, `c₁ = c₂ = t₂ = t₃ = 1/2500`, `c₃ = 1/512`. -/
 theorem actualCloud_marker_budget_consumer :
     80 * (1 : ℝ) * 1 ^ 2 ≤ 10000 * (1 + 1) ^ 2 * 1 ^ 4 ∧ (1 / 2500 : ℝ) ≤ 1 / 512 ∧
       (1 / 2500 : ℝ) ≤ 4 * (1 / (1000 * (1 + 1) * 1 ^ 2)) / 5 := by
@@ -126,4 +111,4 @@ theorem actualCloud_marker_budget_consumer :
     le_rfl (by norm_num) (by norm_num)
   exact ⟨h.1, h.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

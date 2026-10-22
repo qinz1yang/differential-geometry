@@ -2,14 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 
-/-!
-# CH12-S62 (G3 piece): smallness of the nearly-cuspidal size `max δ (√(1+δ) · e^{-L/2} D)`
-
-Pure real analysis: if the accuracy `a` is small and the level `L ≥ a⁻¹/2` (the `hlev` input of the
-`hNCB` binder), then `max a (√(1+a) · (e^{-L/2} · Dm)) ≤ w`.
--/
-
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem exp_neg_le_S62 {a L : ℝ} (ha : 0 < a) (hL : a⁻¹ / 2 ≤ L) :
     Real.exp (-L / 2) ≤ 4 * a := by
@@ -39,4 +32,4 @@ theorem small_size_S62 {Dm : ℝ} (hDm : 0 ≤ Dm) {w : ℝ} (hw : 0 < w) :
     mul_le_mul hs (mul_le_mul_of_nonneg_right hE hDm) (by positivity) (by norm_num)
   nlinarith [mul_nonneg ha.le hDm]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

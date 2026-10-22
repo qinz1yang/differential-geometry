@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionIBPExpand
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionChartBilinear
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -267,7 +266,6 @@ private lemma chartBilinear_substitution_identity_K_0_empty
   rw [h_cthick_empty]
   simp [Measure.restrict_empty, integral_zero_measure]
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_bilinear_substitution_identity_of_nonzero_nonempty
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -292,8 +290,6 @@ theorem chart_bilinear_substitution_identity_of_nonzero_nonempty
     · exact chartBilinear_substitution_identity_K_0_empty (I := I) (M := M)
         D hK_0_empty η hη_support_in_K_0 k h
     · exact h_substitution_identity_holds hh hK_0_empty
-
-
 
 end SubstitutionChartBilinearTrivialCases
 end Sobolev

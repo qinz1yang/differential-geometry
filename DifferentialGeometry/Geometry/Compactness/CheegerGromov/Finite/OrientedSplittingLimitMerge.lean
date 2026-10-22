@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
 
-/-!
-# The oriented L-CONS merge
-
-The oriented case of LFR15 and LFR16 (oriented sources `o i`): the oriented limit of LFR14
-(`exists_finite_cheeger_gromov_limit_oriented`: T0's package, an orientation `oN` of the limit and
-eventual orientation preservation by the actual maps `jᵢ`) carries, on ONE further subsequence,
-the exact product of LFR15's splittings with coordinate tracking, `sec ≥ 0`, and (for residual
-diameter `≤ D`) a compact residual factor. Everything beyond the oriented T0 is post hoc:
-* `exists_coordinate_pullback_of_comparison_maps`: for ANY comparison maps with pointedness,
-  injectivity on balls, distortion `→ 0` and strict-radius coverage (T0's clauses), LFR15's
-  splittings `Φᵢ` give an exact product `e : N ≃ᵢ F × W` with `(Φ ∘ j)_F → e_F` along a
-  subsequence (the argument of `exists_finite_cheeger_gromov_limit_with_coordinate_pullback`,
-  isolated from T0);
-* `exists_finite_cheeger_gromov_limit_oriented_with_nonneg_splitting` (uniform bounds) and
-  `exists_finite_cheeger_gromov_limit_oriented_with_compact_splitting` (eventual bounds,
-  residual diameter `≤ D`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,12 +10,11 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 universe u v w
 
-/-- **Coordinate pullback for arbitrary comparison maps.** -/
 theorem exists_coordinate_pullback_of_comparison_maps {N : Type} [MetricSpace N] [ProperSpace N]
     {Y : ℕ → Type u} [∀ i, MetricSpace (Y i)] (q : N) (p : ∀ i, Y i) (j : ∀ i, N → Y i)
     (hpt : ∀ i, j i q = p i)
@@ -67,8 +48,6 @@ theorem exists_coordinate_pullback_of_comparison_maps {N : Type} [MetricSpace N]
       (hδ.comp (tendsto_add_atTop_nat T)) (fun i => j (i + T)) hdom hround
   exact ⟨fun i => χ i + T, hχ.add_const T, W, m, w, hWp, hWc, hzW, e, he, hcoord⟩
 
-/-- **The oriented LFR15 merge.** As `exists_finite_cheeger_gromov_limit_with_nonneg_splitting`, for
-oriented sources: the limit carries an orientation `oN` preserved eventually by the actual maps. -/
 theorem exists_finite_cheeger_gromov_limit_oriented_with_nonneg_splitting
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -162,8 +141,6 @@ theorem exists_finite_cheeger_gromov_limit_oriented_with_nonneg_splitting
     fun R ε hε => hT.eventually (hdist R ε hε), fun a b ha hab => hT.eventually (hcov a b ha hab),
     hT.eventually hor, hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord⟩
 
-/-- **The oriented LFR16 merge.** As `exists_finite_cheeger_gromov_limit_with_compact_splitting`, for
-oriented sources: the limit carries an orientation `oN` preserved eventually by the actual maps. -/
 theorem exists_finite_cheeger_gromov_limit_oriented_with_compact_splitting
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ)

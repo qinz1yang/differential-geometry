@@ -1,27 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
 
-/-!
-# S-CH11-FIX8 port of astra `PreparedNativeCertificateData`（`PortC11P`）
-
-来源：donor `PreparedNativeCertificateData.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（1 个 error）。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `PreparedClassProviderWithNative.of_weak` 的结论里 `fun _ => True` 的 universe 不被约束，
-  定理多出一个 universe 参数 `u_1`，`@h P …` 报 `OrientedThreeStage.{u_1}` ≠ `.{u}`：
-  写 `PreparedClassProviderWithNative.{u}`（同一个项）；
-* 陈述里 3 个未被引用的 binder（`I`、`hp`、`IL`）改成 `_I`、`_hp`、`_IL`（alpha-重命名，
-  同一命题；消 unused-variable warning）。
-
-原路径 `PreparedNativeCertificateData` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -30,7 +15,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 def PreparedGeometricObservationExtensionWithNative
     (certificate : RetainedCoreHistory.{u} → Prop)
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
@@ -109,7 +93,6 @@ def PreparedGeometricObservationExtensionWithNative
             HEq (records (A.eventIndex i)).static
               (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b))
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 def PreparedClassProviderWithNative
     (certificate : RetainedCoreHistory.{u} → Prop)
     (fixed : StaticCapScaffold) (recenter : ℝ) : Prop :=
@@ -131,7 +114,6 @@ def PreparedClassProviderWithNative
         L.NoncollapsedBefore κ ε L.horizon) ∧
       PreparedGeometricObservationExtensionWithNative certificate P g B ε κ p₀ δb ρb
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 theorem PreparedGeometricObservationExtensionWithNative.forget
     {certificate : RetainedCoreHistory.{u} → Prop}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {B ε κ : ℝ}
@@ -157,7 +139,6 @@ theorem PreparedGeometricObservationExtensionWithNative.forget
   refine ⟨nativeProjectionfield17, nativeProjectionfield18, ?_⟩
   exact nativeProjectionh19.2
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 theorem PreparedGeometricObservationExtension.withTrue
     {P : OrientedThreeStage.{u}} {g : P.Metric} {B ε κ : ℝ}
     {p₀ : CutoffParameters} {δb ρb : ℝ}
@@ -184,7 +165,6 @@ theorem PreparedGeometricObservationExtension.withTrue
   refine ⟨True.intro, ?_⟩
   exact nativeProjectionh19
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 theorem PreparedClassProviderWithNative.of_weak
     {fixed : StaticCapScaffold} {recenter : ℝ}
     (h :
@@ -230,7 +210,6 @@ theorem PreparedClassProviderWithNative.of_weak
     nativeProjectionfield23, nativeProjectionfield24, nativeProjectionfield25, ?_⟩
   exact PreparedGeometricObservationExtension.withTrue nativeProjectionh26
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 theorem PreparedClassProviderWithNative.forget
     {certificate : RetainedCoreHistory.{u} → Prop}
     {fixed : StaticCapScaffold} {recenter : ℝ}
@@ -276,4 +255,4 @@ theorem PreparedClassProviderWithNative.forget
     nativeProjectionfield23, nativeProjectionfield24, nativeProjectionfield25, ?_⟩
   exact PreparedGeometricObservationExtensionWithNative.forget nativeProjectionh26
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

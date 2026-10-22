@@ -4,28 +4,15 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowStrong
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseApplicationsEFE
 
-/-!
-# FC38 (the remaining circle bundle): the row candidate, v3 (one half of EDP05 as the only hint)
-
-Lane S-FC-WRAP2, group G6b (suffix `_FCW`). `Gaf02ChainEJA.fc38_row_half_FCW` is
-`fc38_row_strong_FCW` of group G6 (left untouched) with conjunct 4 replaced by
-`fdc03_saturation_half_FCW`: the saturation `M₃ = (π₁E)⁻¹(C₁) ∩ X₁` now needs only
-(hint') `int_{M₂} A ⊆ X₂°` (EDP05's charts, the converse inclusion; the inclusion
-`M₂ ∩ X₂° ⊆ int_{M₂} A` is proved from the openness of `X₂°`) and (hsat) EDP06's saturation of
-`M₂ ∩ X₁`. The other six conjuncts are those of G6: `fc38_row_FCW`, AOX's circle bundle, GAF07's
-strong circle part (D1, D2), compactness and (Last) at set level, EDP06 (B).
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,7 +36,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **FC38, the row candidate on the final family** (see the module docstring). -/
 theorem fc38_row_half_FCW {cadj : ℝ}
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)

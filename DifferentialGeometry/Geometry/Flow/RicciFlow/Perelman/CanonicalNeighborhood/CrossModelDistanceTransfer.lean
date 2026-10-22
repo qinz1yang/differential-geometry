@@ -2,15 +2,14 @@ import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarMetricControl
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 section ThreeDimensional
@@ -79,7 +78,6 @@ theorem crossModel_edist_transfer_of_comparison [T2Space M] [T2Space N]
 
 end ThreeDimensional
 
-
 theorem crossModel_room_of_length_scale_bound {eps Lplus : ℝ}
     (heps0 : 0 < eps) (hL : 0 ≤ Lplus)
     (hbig : 10 * Lplus + 10 < Real.sqrt eps⁻¹) :
@@ -113,6 +111,6 @@ theorem crossModel_room_of_length_scale_bound {eps Lplus : ℝ}
   rw [hLHS, div_lt_iff₀ hLm, hRHS]
   nlinarith [hA, hB1, hB2, hL]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

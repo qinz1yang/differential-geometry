@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83UnitCore_C
 import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
 
-/-!
-# CH12-CX7: KL83.1 with the O6 core discharged
-
-The unit-scale result is applied to the clopen component of the basepoint, with
-the induced length metric, and then rescaled back. The public core has exactly
-O6's quantifier order, curvature normalization and extended-distance buffer.
-
-Source: Kleiner--Lott, G&T 12 (2008), Lemma 83.1 and (83.2)--(83.4),
-printed pp. 2791--2792 / PDF pp. 205--206 of the author's 272-page PDF
-https://math.berkeley.edu/~lott/gt-2008-12-059p.pdf (read 2026-10-06).
-Also compared with corrected arXiv:math/0605667v5 (19 February 2013), §83,
-printed/PDF pp. 163--164; the relevant hypotheses and transfer are unchanged.
-The sharp strainer route is the frozen O8 design; it replaces the source's
-volume-convergence input with proved finite-cover and distance-coordinate bounds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,13 +13,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
   (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos)
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The complete KL83.1 core, exactly as consumed by `almost_euclidean_subball_of_core_O6`. -/
 theorem hcore_CX7 :
     ∀ w : ℝ, 0 < w → ∀ ε₁ : ℝ, 0 < ε₁ → ∃ σ₀ : ℝ, 0 < σ₀ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -135,7 +118,6 @@ theorem hcore_CX7 :
       exact mul_nonneg (by positivity) (modelVolume_neg_one_pos_O3 hspos).le
     exact mul_le_mul_of_nonneg_right (by linarith) hV
 
-/-- **KL83.1 (G1)**, with no additional core hypothesis. -/
 theorem almost_euclidean_subball_CX7 :
     ∀ w : ℝ, 0 < w → ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -148,4 +130,4 @@ theorem almost_euclidean_subball_CX7 :
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume g z b :=
   almost_euclidean_subball_of_core_O6 hcore_CX7
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

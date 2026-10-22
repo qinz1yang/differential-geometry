@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryTerminalVolume
 
-/-!
-# L6-B 叶子：`HistoryTerminalVolume` 的 tested-volume 局部化（`_P6L`）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §2 (N)：
-原 `ST/HistoryTerminalVolume.lean:280/355/408` 的 `htested : ∀ t … ∀ (q : stageAt carrier) ρ, …`
-（carrier 全局）在证明里只于 `terminal_volume_ball_ge_of_tested_incomingFootprint`（`:280`）求值一次：
-中心 `q` 满足 `HEq q p.val`（`isParabolicallyRmControlledBall_extendHorizon_of_incomingFootprint`
-给出），`p` 是终端球心，时刻 `t ∈ 𝓝[<] s`，半径 `ρ ∈ (0, r)`。这里 `htested` 只要求
-"`q` 与 `U` 中某点 `HEq`"，并加 `hpU : p.val ∈ U`。证明体照抄。
-私有引理 `TerminalVolume:105`、`HistoryTerminalVolume:208/266` 一并复制（不 `open private`）。
-**半径下界**（合同 §2 (N) 的核实项）：`:280` 经 `TerminalLimitMetric.volume_ball_ge_of_eventually_volume_ball_ge`
-（`TerminalVolume:165`）对 `ρ ∈ (0, r)` 全取；该极限论证本身只需 `ρ ∈ 𝓝[<] r`，即 `ρ > r/2` 已够，
-但 `r = a/√Q` 中的 `a` 是 Cone:108 内部取的小常数（依赖 `J`, `σ₀`），故不能由调用方给的固定窗口覆盖。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +9,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -32,8 +17,6 @@ private local instance : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_P6L` 私有副本**：原 private `TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball`
-（`TerminalVolume:105`），陈述与证明逐字。 -/
 private theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball_P6L
     (L : G.TerminalLimitMetric) (p : G.terminalRegularOpen) {ρ R : ℝ}
     (hρ : 0 < ρ) (hρR : ρ < R)
@@ -72,7 +55,7 @@ private theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
   rw [hradius] at hcapture
   exact hcapture
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -83,13 +66,10 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`_P6L` 私有副本**：原 private
-`RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and_curvature_bound`
-（`HistoryTerminalVolume:208`），陈述逐字；叶子换成 `…_P6L`。 -/
 private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and_curvature_bound_P6L
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -148,7 +128,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_P6L` 私有副本**：原 private `volume_ball_eq_of_activeStage_eq`（`HistoryTerminalVolume:266`）。 -/
 private theorem volume_ball_eq_of_activeStage_eq_P6L
     (A : ObservedHistory.{u}) (t : Icc (0 : ℝ) A.horizon)
     (last : Fin (A.eventCount + 1)) (hlast : A.activeStage t = last)
@@ -163,10 +142,6 @@ private theorem volume_ball_eq_of_activeStage_eq_P6L
   subst q
   rfl
 
-
-/-- **`_P6L`**：原 `RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint`
-（`HistoryTerminalVolume:280`）。改动：`htested` 只要求中心 `q` 与区域 `U` 中某点 `HEq`（时刻、半径
-量词不变）；加 `hpU : p.val ∈ U`（唯一求值点 `HEq q p.val` 的成员关系来源）。原内部足迹集 `U` 改名 `W`。 -/
 theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_P6L
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -246,8 +221,6 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_
       (riemannianBallOf (A.toHistory.stageMetric (Fin.last H.eventCount) t) p.val ρ) at hvol
   rwa [hmetric] at hvol
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball`
-（`HistoryTerminalVolume:355`）。改动：`htested` 限于 `U`（`HEq` 形），加 `hpU : p.val ∈ U`。 -/
 theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_P6L
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -305,10 +278,6 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_
     exact hB.2 v ⟨hv.1, hv.2.le⟩ z hz
   · exact htested
 
-/-- **`_P6L`**：原
-`RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball`
-（`HistoryTerminalVolume:408`）。改动：`htested` 限于 `U`（`HEq` 形），加 `hpU : p.val ∈ U`
-（调用方 Cone:108 由 `p ∈ B(x, r) ⊆ B(x, ρ) ⊆ U` 给出）。 -/
 theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_P6L
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -384,4 +353,4 @@ theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomin
   rw [hscale, hdim] at hscaled
   simpa only [ENNReal.ofReal_mul' (pow_nonneg ha.le 3), ENNReal.ofReal_pow ha.le] using hscaled
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

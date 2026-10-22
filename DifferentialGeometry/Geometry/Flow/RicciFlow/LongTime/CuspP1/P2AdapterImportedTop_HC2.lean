@@ -8,27 +8,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
 import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterOwnDisk
 
-/-!
-# S-MIRRORS G4 (`_HC2`): Top Morrey-disk chain on the real IMS03 theorems
-
-Copy of `P2AdapterImportedTop.lean` (Top versions, `PrescribedCuspMeridianTop_CPQ`, of IMS03's
-M-version profile/Morrey chain `CuspProfileConfinement.lean:25,153`, `CuspProfileDisk.lean:21`),
-with the imports of `P2AdapterImportedLemmas` replaced by the three real theorems of
-`P2AdapterReal{1,2,3}_HC2` (so the three placeholder mirrors are no longer used): every use of
-`exists_eventual_convex_profiles_P2A`, `canonicalPositiveDomainMetric_complete_homogeneous_P2A`
-and `IsMorreyDisk.profile_confinement_P2A` is now the corresponding `_P2A_HC2` theorem, and every
-declaration of the file carries the suffix `_P2A_HC2` instead of `_P2A` (the helper definitions
-`cutoff_P2A`, `canonicalPositiveDomainMetric_P2A`, ... of `P2AdapterImportedDefs` keep their
-names).
-No proof is changed.  The two uses of `spans` of the IMS03 originals are replaced:
-* the frontier use (`hu₀.2.1`): by `transported_subset_frontier_eventually_P2A_HC2` /
-  `frontier_of_profile_P2A_HC2` (from `ρ = 0`, `dρ ≠ 0`);
-* the competitor use (`spans` -> disk -> `spanningDiskCompetitors` nonempty): by the explicit
-  hypotheses `hcomp` and `hloop` of `exists_eventual_confined_morrey_disk_P2A_HC2`, discharged in
-  `P2AdapterImportedMorreyHC2.lean`.
-Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -36,11 +15,11 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -48,9 +27,6 @@ section Frontier
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
 
-/-- A smooth function with nonvanishing differential at a zero is on the frontier of its
-closed zero sublevel set (no local maximum can have nonzero differential in a boundaryless
-manifold). -/
 theorem frontier_of_profile_P2A_HC2 {ρ : X → ℝ} {x : X} (hx0 : ρ x = 0)
     (hd : mfderiv (𝓡 3) 𝓘(ℝ) ρ x ≠ 0) (hcont : Continuous ρ) :
     x ∈ frontier {y | ρ y ≤ 0} := by
@@ -68,12 +44,9 @@ theorem frontier_of_profile_P2A_HC2 {ρ : X → ℝ} {x : X} (hx0 : ρ x = 0)
 
 end Frontier
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- For late `t`, the transported prescribed meridian lies on the frontier of the exterior region
-(from `ρ = 0` on the port tori and `dρ ≠ 0` on `0 ≤ ρ < a`, both in
-`exists_eventual_convex_profiles`). -/
 theorem PrescribedCuspMeridianTop_CPQ.transported_subset_frontier_eventually_P2A_HC2
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀, tmin ≤ T₀ ∧ 1 ≤ T₀ ∧
@@ -89,10 +62,6 @@ theorem PrescribedCuspMeridianTop_CPQ.transported_subset_frontier_eventually_P2A
   exact frontier_of_profile_P2A_HC2 hz
     (hpos _ (hz.symm.le) (hz ▸ ha)).1 hρ.continuous
 
-/-- Top version of IMS03 `PrescribedCuspMeridian.profile_disk_confinement`
-(`CuspProfileConfinement.lean:25` @ 981d9a8cd): the `spans` frontier use is replaced by the
-explicit hypothesis `hfront` (supplied by `transported_subset_frontier_eventually_P2A_HC2`-type
-facts).  Proof is the IMS03 proof with that one replacement. -/
 theorem PrescribedCuspMeridianTop_CPQ.profile_disk_confinement_P2A_HC2
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (T : ℝ) (hT : M.exterior.start ≤ T) (t : ℝ) (ht : T ≤ t)
@@ -207,9 +176,6 @@ theorem PrescribedCuspMeridianTop_CPQ.profile_disk_confinement_P2A_HC2
     rw [hG]
     exact hgerms z
 
-/-- Top version of IMS03 `PrescribedCuspMeridian.exists_eventual_profile_disk_confinement`
-(`CuspProfileConfinement.lean:153` @ 981d9a8cd).  No `hfront` parameter: it is produced inside
-from `ρ = 0` on the port tori and `dρ ≠ 0` (no `spans`). -/
 theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_profile_disk_confinement_P2A_HC2
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀,
@@ -269,13 +235,6 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_profile_disk_confinement_P
   · intro x hx v hv
     exact (hpositive x (by rw [hx]) (hx.trans_lt ha)).2 v hv
 
-/-- Top version of IMS03 `PrescribedCuspMeridian.exists_eventual_confined_morrey_disk`
-(`CuspProfileDisk.lean:21` @ 981d9a8cd).  The proof follows the IMS03 structure; the two uses of
-`spans` are replaced by (1) the frontier fact produced above and (2) `hcomp`, the explicit
-competitor non-emptiness input (shape of lane P2A-13's `spanningDiskCompetitors_nonempty_P2A`;
-the Morrey disk is obtained from `exists_morrey_disk` with the mirrored completeness/regularity),
-and `hloop` (smooth embedded transported loop).  Both hypotheses are to be discharged by P2A-13.
--/
 theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_HC2
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ)
     (hloop : ∀ (t : ℝ) (ht : M.exterior.start ≤ t),
@@ -345,7 +304,6 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_H
   let ι : C(U, (postStage F.observation t).Carrier) :=
     ⟨Subtype.val, continuous_subtype_val⟩
   have hts : M.exterior.start ≤ t := (h₀.trans h).trans ht
-  -- the transported loop lies in the region (frontier of a closed set), hence in `U`
   have hclosed : IsClosed (M.exterior.region t) := by
     rw [hregion]
     exact isClosed_le hρ.continuous continuous_const
@@ -368,4 +326,4 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_H
     hcomplete hregular γU hγ hfinite
   exact ⟨γU, q, hγeq, hγ, hq, hconfine γU q hγeq hγ hq⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

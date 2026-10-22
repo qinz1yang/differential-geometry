@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -38,7 +38,6 @@ theorem integral_pullbackMetric_comp
   (volumeMeasurePreserving_pullbackMetric g Phi).integral_comp
     Phi.toHomeomorph.measurableEmbedding f
 
-
 omit [CompleteSpace E] in
 theorem surfaceArea_pullbackMetric
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) :
@@ -47,7 +46,6 @@ theorem surfaceArea_pullbackMetric
   simpa only [integral_const, smul_eq_mul, mul_one, surfaceArea] using h
 
 variable [BoundarylessManifold I M] [BoundarylessManifold I N]
-
 
 theorem totalScalarCurvature_pullbackMetric
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) :
@@ -65,6 +63,6 @@ theorem surfaceEntropy_pullbackMetric
     (fun y => metricScalarAt (I := I) g y *
       Real.log (metricScalarAt (I := I) g y * surfaceArea g))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -3,19 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Order.CompleteLattice.Basic
 import Mathlib.Topology.Order.Real
 
-/-!
-# A scalar comparison bound for `j'' = -k j` with `0 ≤ k ≤ Λ`
-
-The two-dimensional transverse Jacobi bound (lane CMS-J, S-SHIFT2) reduces to the following
-elementary statement. Let `j` satisfy `j(0) = 1`, `j'(0) = 0` and, at every point of `[0, ρ)` where
-`j > 0`, `j'' = -k j` with `0 ≤ k ≤ Λ`. If `Λ ρ² ≤ 1`, then `1/2 ≤ j ≤ 1` on `[0, ρ)`
-(`scalarJacobi_mem_Icc`).
-
-Proof: while `j > 0`, `j'' ≤ 0` gives `j' ≤ 0` and `j ≤ 1`; then `j'' ≥ -Λ` gives `j' ≥ -Λ s` and
-`j ≥ 1 - Λ s² / 2 ≥ 1/2` (`scalarJacobi_bounds_of_pos`). A first zero of `j` would be a limit of points
-where `j ≥ 1/2`; continuity excludes it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +12,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-/-- **Bounds while positive.** On `[0, T)`, if `j > 0` there and `j'' = -k j` with `0 ≤ k ≤ Λ`,
-`j(0) = 1`, `j'(0) = 0`, then `1 - Λ s² / 2 ≤ j s ≤ 1`. -/
 theorem scalarJacobi_bounds_of_pos {j k : ℝ → ℝ} {T Λ : ℝ} (hΛ : 0 ≤ Λ) (h0 : j 0 = 1)
     (h0' : deriv j 0 = 0)
     (hder : ∀ s ∈ Ico 0 T, HasDerivAt j (deriv j s) s ∧
@@ -41,7 +26,6 @@ theorem scalarJacobi_bounds_of_pos {j k : ℝ → ℝ} {T Λ : ℝ} (hΛ : 0 ≤
     intro x hx
     rw [hint] at hx
     exact Ioo_subset_Ico_self hx
-  -- `j'` is antitone
   have hj'anti : AntitoneOn (deriv j) (Ico 0 T) := by
     refine antitoneOn_of_deriv_nonpos hD
       (fun x hx => (hder x hx).2.continuousAt.continuousWithinAt)
@@ -53,7 +37,6 @@ theorem scalarJacobi_bounds_of_pos {j k : ℝ → ℝ} {T Λ : ℝ} (hΛ : 0 ≤
     intro x hx
     have h := hj'anti h0D hx hx.1
     rwa [h0'] at h
-  -- `j` is antitone, so `j ≤ 1`
   have hjanti : AntitoneOn j (Ico 0 T) := by
     refine antitoneOn_of_deriv_nonpos hD
       (fun x hx => (hder x hx).1.continuousAt.continuousWithinAt)
@@ -65,7 +48,6 @@ theorem scalarJacobi_bounds_of_pos {j k : ℝ → ℝ} {T Λ : ℝ} (hΛ : 0 ≤
     intro x hx
     have h := hjanti h0D hx hx.1
     rwa [h0] at h
-  -- `j' + Λ s` is monotone, so `j' ≥ -Λ s`
   have hf : ∀ x ∈ Ico (0 : ℝ) T,
       HasDerivAt (fun y => deriv j y + Λ * y) (-(k x * j x) + Λ) x := by
     intro x hx
@@ -91,7 +73,6 @@ theorem scalarJacobi_bounds_of_pos {j k : ℝ → ℝ} {T Λ : ℝ} (hΛ : 0 ≤
     have h := hfmono h0D hx hx.1
     simp only [h0', mul_zero, add_zero] at h
     exact h
-  -- `j + Λ s² / 2` is monotone, so `j ≥ 1 - Λ s² / 2`
   have hF : ∀ x ∈ Ico (0 : ℝ) T,
       HasDerivAt (fun y => j y + Λ * y ^ 2 / 2) (deriv j x + Λ * x) x := by
     intro x hx
@@ -112,16 +93,12 @@ theorem scalarJacobi_bounds_of_pos {j k : ℝ → ℝ} {T Λ : ℝ} (hΛ : 0 ≤
   rw [this, mul_zero, zero_div, add_zero] at hFs
   linarith
 
-/-- **Scalar Jacobi comparison.** If `j(0) = 1`, `j'(0) = 0`, `j` is continuous on `[0, ρ)`, and at
-every point of `[0, ρ)` where `j > 0` it satisfies `j'' = -k j` with `0 ≤ k ≤ Λ`, and `Λ ρ² ≤ 1`, then
-`1/2 ≤ j ≤ 1` on `[0, ρ)`. -/
 theorem scalarJacobi_mem_Icc {j k : ℝ → ℝ} {ρ Λ : ℝ} (hΛ : 0 ≤ Λ) (hρΛ : Λ * ρ ^ 2 ≤ 1)
     (hcont : ContinuousOn j (Ico 0 ρ)) (h0 : j 0 = 1) (h0' : deriv j 0 = 0)
     (hder : ∀ s ∈ Ico 0 ρ, 0 < j s →
       HasDerivAt j (deriv j s) s ∧ HasDerivAt (deriv j) (-(k s * j s)) s)
     (hk : ∀ s ∈ Ico 0 ρ, 0 ≤ k s ∧ k s ≤ Λ) :
     ∀ s ∈ Ico 0 ρ, 1 / 2 ≤ j s ∧ j s ≤ 1 := by
-  -- bounds on any initial interval where `j` stays positive
   have hbd : ∀ T ≤ ρ, (∀ s ∈ Ico 0 T, 0 < j s) → ∀ s ∈ Ico 0 T, 1 / 2 ≤ j s ∧ j s ≤ 1 := by
     intro T hT hpos s hs
     have hsρ : ∀ x ∈ Ico (0 : ℝ) T, x ∈ Ico (0 : ℝ) ρ :=
@@ -152,7 +129,6 @@ theorem scalarJacobi_mem_Icc {j k : ℝ → ℝ} {ρ Λ : ℝ} (hΛ : 0 ≤ Λ) 
     have hsA : s ∈ A := ⟨⟨hs.1, lt_of_lt_of_le hs.2 (le_of_lt hTρ.2)⟩, hle⟩
     exact absurd (csInf_le hAbdd hsA) (not_le.mpr hs.2)
   have hcT : ContinuousWithinAt j (Ico 0 ρ) T := hcont T hTρ
-  -- `j T ≤ 0`
   have hjT : j T ≤ 0 := by
     have hcl : T ∈ closure A := csInf_mem_closure hAne hAbdd
     have : (𝓝[A] T).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
@@ -164,7 +140,6 @@ theorem scalarJacobi_mem_Icc {j k : ℝ → ℝ} {ρ Λ : ℝ} (hΛ : 0 ≤ Λ) 
     · rw [← h, h0] at hjT
       norm_num at hjT
     · exact h
-  -- `j T ≥ 1/2` from the left
   have hjT' : 1 / 2 ≤ j T := by
     have hcl : T ∈ closure (Ico 0 T) := by
       rw [closure_Ico hTpos.ne]

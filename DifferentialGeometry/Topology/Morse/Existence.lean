@@ -47,7 +47,6 @@ private theorem smooth_sub_cutoff_linear_perturbation_joint {f χ : M → ℝ}
       (fun p : (E →L[ℝ] ℝ) × M => f p.2 - χ p.2 * p.1 (extChartAt I c p.2)) :=
   (hf.comp contMDiff_snd).sub (smooth_cutoff_linear_perturbation_joint c hχ hsupp)
 
-
 omit [I.Boundaryless] [IsManifold I ∞ M] in
 private theorem dense_cutoff_linear_perturbations_on_compact
     {f χ : E → ℝ} {K U : Set E} (hK : IsCompact K) (hU : IsOpen U)
@@ -82,7 +81,6 @@ private theorem dense_cutoff_linear_perturbations_on_compact
   refine ⟨hzero, ?_⟩
   rw [(heq.fderiv (𝕜 := ℝ)).fderiv_eq (𝕜 := ℝ)]
   exact hnd
-
 
 private theorem dense_cutoff_linear_perturbations_on_compact_chart
     {f χ : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -140,7 +138,6 @@ private theorem dense_cutoff_linear_perturbations_on_compact_chart
     ((hF.of_le (by decide)).contMDiffAt) hxs).mpr
   exact (isNondegenerateCriticalPointAt_congr_of_eventuallyEq heq).mpr hnd
 
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 private theorem exists_contMDiff_nondegenerate_on_finset_union
     {ι : Type} {n : WithTop ℕ∞}
@@ -186,7 +183,6 @@ private theorem exists_contMDiff_nondegenerate_of_finset_cover
   obtain ⟨g, hg, hgood⟩ := exists_contMDiff_nondegenerate_on_finset_union K hK hstep
     (L := ∅) isCompact_empty (f := fun _ => 0) contMDiff_const (by simp) s
   exact ⟨g, hg, fun x hx => hgood x (Or.inr (hcover hx))⟩
-
 
 private theorem exists_small_perturbation_preserving_compact_and_morse
     {f χ : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -248,7 +244,6 @@ private theorem exists_finite_compact_chart_cutoffs [T2Space M] [CompactSpace M]
       (hK i) (isOpen_extChartAt_source (I := I) (fs.c i)) (hKU i)
   exact ⟨ι, inferInstance, fs.c, K, χ, hK, hcover, hKU,
     hχsmooth, hχcompact, hχone, hχsupport⟩
-
 
 theorem exists_morse_function [T2Space M] [CompactSpace M] :
     ∃ f : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧

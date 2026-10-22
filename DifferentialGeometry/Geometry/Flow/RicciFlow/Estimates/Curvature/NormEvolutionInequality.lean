@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeat
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open Bundle
@@ -90,4 +90,4 @@ theorem rm04NormHeatEquationOn_of_solution.exists_hasDerivAt_le
     exact (le_abs_self (rmReactionInFrame (I := I) Rm04 gInv frame (t : ℝ) x)).trans
       (abs_rmReactionInFrame_le (I := I) Rm04 gInv frame (t : ℝ) x (horth t x))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

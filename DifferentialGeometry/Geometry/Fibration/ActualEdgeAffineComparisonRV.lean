@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSlimComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueApplications
 
-/-!
-# EGP04 (EC) for `J_e ∪ J_s` on the final family with LFR19's slim value tolerance
-
-Blueprint `master207B.tex`, EGP04 (`lem:fibration-edge-actual-comparison`, B:4943–5040): "Use LFR19
-with separate value errors less than `θ/100`"; "the value assertion in both cases follows
-independently from (ER) and the two original value errors, at cost `E + (1 + s_j)θ/100 < θ`".
-The edge value error is the edge chart's `μΔ` (`EdgeFamily.value_KC2`); the slim value error is
-the field `slim_value` of `LocalChartPacketsRV … vs` (`|η_j − u_j| < v_s` on `B(j, 10⁶Δρ(j))`).
-
-* `slim_meeting_ball_KC3`: a slim centre whose cutoff support meets `D_i` has `s_j < 1.01` and
-  `D_i ⊆ B(j, 10⁶Δρ(j))`.
-* `egp04_slim_value_arith_KC3`, `egp04_slim_value_pair_KC3`: the `J_s` value clause at one pair.
-* `egp04_row`: EGP04's (EC), value and derivative clauses, for every `j ∈ J_e` and every slim
-  `j` meeting `D_i` (one sign per `j` for both clauses), on every actual `LocalChartPacketsRV`.
-
-Not here: the zero block (LC67 / LC73 on the zero packets).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,8 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- EGP04's slim value budget: `|s_j η_j − (a η_i + s_j c)| < s_j v_s + E + μΔ < θ` for
-`s_j < 1.01`, `v_s, μΔ < θ/100` and `E ≤ θ²/10⁸`. -/
 theorem egp04_slim_value_arith_KC3 {sj a ηj ηi uj ui c E vs m θ : ℝ} (hsj : 0 < sj)
     (hs2 : sj < 101 / 100) (ha : a = 1 ∨ a = -1) (hj : |ηj - uj| < vs) (hi : |ηi - ui| < m)
     (hRA : |sj * uj - a * ui - sj * c| < E) (hθ : 0 < θ) (hθ1 : θ < 1)
@@ -67,8 +47,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
 
-/-- A slim centre `j` whose cutoff support meets `D_i = B(i, 20Δρ(i))` has `ρ(j)/ρ(i) < 1.01` and
-`D_i ⊆ B(j, 10⁶Δρ(j))`. -/
 theorem slim_meeting_ball_KC3
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {i j : X}
@@ -96,9 +74,6 @@ theorem slim_meeting_ball_KC3
   refine ⟨hs2, (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball ?_)⟩
   exact mul_le_mul_of_nonneg_right (by linarith) hrj.le
 
-/-- **EGP04's value clause for one slim chart** (`j ∈ J_s`), given EGP03's (ER) with the sign
-`a`: on `D_i`, `|s_j η_j − (a η_i + s_j u_j(p_i))| < θ`, from (ER), LFR19's slim value tolerance
-`v_s < θ/100` (field `slim_value`) and the edge value error `μΔ < θ/100`. -/
 theorem egp04_slim_value_pair_KC3
     (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs)
@@ -128,14 +103,6 @@ end Pair
 
 section Row
 
-/-- **EGP04 (EC) for `J_e ∪ J_s` on the actual final family with LFR19's slim value tolerance.**
-For `0 < θ < 1` there are a curvature radius `Lc` and a raw quality `η₀` (EGP03 at
-`E = θ²/10⁸`, and `η₀ ≤ θ²/10⁸, 1/(1000L)`) such that for every actual
-`P : LocalChartPacketsRV … vs` with EGP03's hypotheses, `σc, σs ≤ θ²/10⁸` (`σs > 0`) and the
-separate value errors `μΔ, v_s < θ/100`, at every edge centre `i`: every `j ∈ J_e` and every slim
-centre `j` whose cutoff support meets `D_i` have ONE sign `a` with, on `D_i = B(i, 20Δρ(i))`,
-`|s_j η_j − (a η_i + s_j u_j(p_i))| < θ` and `|s_j dη_j(w) − a dη_i(w)| < θ` for every unit
-vector `w` of `ρ(i)⁻² g`. -/
 theorem egp04_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

@@ -10,13 +10,13 @@ open Bundle Filter Manifold Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology
 
 open private endpoint_le_of_no_events from
   DifferentialGeometry.Analysis.Calculus.DiniComparison
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,9 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] {D : RealTimeInterval}
 
-/-- A backward distance bound from Ricci control on the two endpoint balls.
-Finiteness selects the actual common component; the ambient manifold may be
-disconnected. The two endpoint times need only belong to the carrier. -/
 theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3)
@@ -192,4 +189,4 @@ theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
       rw [ENNReal.ofReal_add ENNReal.toReal_nonneg hinc,
         ENNReal.ofReal_toReal (hfinite b)]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

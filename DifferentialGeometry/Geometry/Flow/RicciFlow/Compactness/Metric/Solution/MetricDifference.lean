@@ -7,7 +7,7 @@ noncomputable section
 open Set DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -60,12 +60,12 @@ theorem metricDerivNorm_le_add_of_ricci_difference_bound
   rw [add_sub_cancel] at htriangle
   exact htriangle.trans (add_le_add_right hdiff _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 section
 
 open Filter
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -123,5 +123,5 @@ theorem metricDerivNorm_le_terminal_add_of_ricci_difference_bound
       ⟨le_rfl,ht.1.le⟩ ⟨ht.1.le,le_rfl⟩
   · simp only [sub_self, mul_zero, add_zero, le_refl]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

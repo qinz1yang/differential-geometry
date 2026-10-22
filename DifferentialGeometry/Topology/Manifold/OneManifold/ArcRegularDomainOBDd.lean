@@ -1,17 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalDecompositionOBDd
 
-/-!
-# The pieces of a regular domain along an embedded arc (lane S-BD2d, `_OBDd`), group G10c
-
-Lane O-BD1 (by S-BD2d). In a one-dimensional base `Bs` with a graph atlas, a continuous injective
-arc `γ : [0, 1] → Bs`:
-
-* `exists_open_inter_subset_arc_image_OBDd`: a point `γ t₀`, `0 < t₀ < 1`, has an open neighbourhood
-  `G` with `G ∩ Bs ⊆ γ ((t₀ - δ, t₀ + δ))` (the interior of an embedded arc is relatively open: the
-  chart coordinate `κ ∘ γ` is injective and continuous, hence monotone with open image).
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -23,7 +12,6 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- **The interior of an embedded arc is relatively open in a graph-atlas base.** -/
 theorem exists_open_inter_subset_arc_image_OBDd (At : GraphAtlas1_BCF ι Bs) {arc : ℝ → H}
     (hc : ContinuousOn arc (Icc 0 1)) (hinj : InjOn arc (Icc 0 1))
     (hmaps : MapsTo arc (Icc 0 1) Bs) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1) {δ : ℝ} (hδ : 0 < δ) :
@@ -47,7 +35,6 @@ theorem exists_open_inter_subset_arc_image_OBDd (At : GraphAtlas1_BCF ι Bs) {ar
     apply hεW
     rw [Real.dist_eq, abs_lt]
     constructor <;> linarith [ht.1, ht.2, min_le_left (ε / 2) (δ / 2)]
-  -- the chart coordinate along the arc
   have hpar : ∀ t ∈ Icc (t₀ - ε₂) (t₀ + ε₂), At.coord j (arc t) ∈ At.dom j ∧
       At.param j (At.coord j (arc t)) = arc t := by
     intro t ht
@@ -69,7 +56,6 @@ theorem exists_open_inter_subset_arc_image_OBDd (At : GraphAtlas1_BCF ι Bs) {ar
   have hmem0 : t₀ ∈ Icc (t₀ - ε₂) (t₀ + ε₂) := ⟨by linarith, by linarith⟩
   have hmemL : t₀ - ε₂ ∈ Icc (t₀ - ε₂) (t₀ + ε₂) := ⟨le_rfl, hle⟩
   have hmemR : t₀ + ε₂ ∈ Icc (t₀ - ε₂) (t₀ + ε₂) := ⟨hle, le_rfl⟩
-  -- an open interval of coordinates inside the image of the open window
   have hoint : ∃ O : Set ℝ, IsOpen O ∧ At.coord j (arc t₀) ∈ O ∧
       O ⊆ (fun t => At.coord j (arc t)) '' Ioo (t₀ - ε₂) (t₀ + ε₂) := by
     rcases hucont.strictMonoOn_of_injOn_Icc' hle huinj with hmono | hanti
@@ -100,10 +86,6 @@ theorem exists_open_inter_subset_arc_image_OBDd (At : GraphAtlas1_BCF ι Bs) {ar
     refine ⟨t, ?_, (hpar t (Ioo_subset_Icc_self ht)).2.symm⟩
     constructor <;> linarith [ht.1, ht.2, min_le_right (ε / 2) (δ / 2)]
 
-/-- **The pieces of a regular domain along an embedded arc** (`A = γ⁻¹(C)`): `C ⊆ Bs` relatively
-closed and regular with finite frontier along the arc, and no frontier point at the arc ends, give
-finitely many disjoint nondegenerate closed parameter intervals `[s i, e i]` with
-`γ⁻¹(C) ∩ [0, 1] = ⋃ [s i, e i]`, each end being an end of the arc or a frontier point of `C`. -/
 theorem exists_arc_pieces_OBDd (At : GraphAtlas1_BCF ι Bs) {arc : ℝ → H}
     (hc : ContinuousOn arc (Icc 0 1)) (hinj : InjOn arc (Icc 0 1))
     (hmaps : MapsTo arc (Icc 0 1) Bs) {C : Set H}
@@ -143,7 +125,6 @@ theorem exists_arc_pieces_OBDd (At : GraphAtlas1_BCF ι Bs) {arc : ℝ → H}
     intro z hz
     obtain ⟨hzB, G, -, hzG, hGC⟩ := mem_image_interior_preimage_val_iff.1 hz
     exact hGC ⟨hzG, hzB⟩
-  -- near a relative interior point of `C` along the arc, the arc stays in `C`
   have hH1 : ∀ t ∈ Icc (0 : ℝ) 1, arc t ∈ R → ∃ η > 0, ∀ t' ∈ Icc (0 : ℝ) 1, |t' - t| < η →
       t' ∈ A := by
     intro t ht htR
@@ -235,7 +216,6 @@ theorem exists_arc_pieces_OBDd (At : GraphAtlas1_BCF ι Bs) {arc : ℝ → H}
         rw [← hzt] at hzR
         exact htR hzR
       · rw [abs_lt]; constructor <;> linarith [ht'.1, ht'.2]
-  -- the frontier of `A` is finite
   have hFfin : (({0, 1} : Set ℝ) ∪ (Icc (0 : ℝ) 1 ∩ arc ⁻¹' (C \ R))).Finite := by
     refine (Set.toFinite _).union ?_
     refine Set.Finite.of_finite_image (f := arc) ?_ (hinj.mono inter_subset_left)

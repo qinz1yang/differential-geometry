@@ -13,9 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The actual forward phase annulus preserves the area of the same smooth
-original disk in the same metric. Its inverse need not be Lipschitz near the
-inner circle. This is the annular term needed by the MY-2 splice. -/
 theorem riemannianArea_forwardPhaseAnnulus
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M))
     (hq : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension q)

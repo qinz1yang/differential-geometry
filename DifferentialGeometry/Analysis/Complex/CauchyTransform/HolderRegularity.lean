@@ -93,8 +93,6 @@ private theorem ofReal_smul (r : ℝ) (x : F) : (r : ℂ) • x = r • x :=
   algebraMap_smul ℂ r x
 
 omit [CompleteSpace F] in
-/-- A genuine constant germ, not a single cutoff value, removes the cutoff
- differential in the actual logarithmic gradient. The totalized pole is retained. -/
 private theorem inverse_smul_eq_logGradient {χ : ℂ → ℝ} {d : ℂ}
     (hχ : χ =ᶠ[𝓝 d] fun _ => (1 : ℝ)) (x : F) :
     ((Real.pi : ℂ)⁻¹ * d⁻¹) • x = (-2 : ℝ) •
@@ -117,8 +115,6 @@ private theorem inverse_smul_eq_logGradient {χ : ℂ → ℝ} {d : ℂ}
       field_simp [Real.pi_ne_zero]
   rw [hscalar, mul_smul, sub_smul, mul_smul, ofReal_smul, ofReal_smul, ofReal_smul]
 
-/-- The near term is identified with first derivatives of the SAME actual
-potential on a neighborhood. Its C2 regularity is produced internally. -/
 private theorem contDiffAt_ambientCauchyIntegral_of_localized_extension
     {a q : ℂ} {R ε : ℝ} (hε : 0 < ε) (f : C(closedBall a R, F))
     {u : ℂ → F} (huc : HasCompactSupport u)
@@ -183,10 +179,6 @@ private theorem contDiffAt_ambientCauchyIntegral_of_localized_extension
           fderiv_cutoffLogPotential_apply χ.contDiff χ.hasCompactSupport hχone huc hu hα hα1]
   exact hV.contDiffAt.congr_of_eventuallyEq hEq
 
-/-- Local Hölder data on the original disk gives real C1 regularity of the
-SAME ambient Cauchy integral. The near cutoff's global Hölder regularity,
-its potential representation, the far support gap and the integral split
-are all derived. No regularity across the original circle is assumed. -/
 theorem contDiffAt_ambientCauchyIntegral_of_holderOn
     {a q : ℂ} {R ε : ℝ} (f : C(closedBall a R, F)) (hε : 0 < ε)
     (hinside : closedBall q ε ⊆ ball a R) {α H : ℝ≥0}

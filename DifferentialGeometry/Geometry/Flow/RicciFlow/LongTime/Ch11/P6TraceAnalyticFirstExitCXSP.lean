@@ -3,23 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceBallRic
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G20：局部 analytic 数据实际消费整史 first-exit
-
-保留同一 pair 的后缀 Good，以两倍端点球梯度和局部 HI 生产 Ricci 输入。
-所有数值预算明确量化；不预设整窗不出界，不借全空间曲率界或新的顶层 supply。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-/-- 局部 Good、梯度、HI 与同一 records 数据生产整史 first-exit，不再索取 hRic。 -/
 theorem exists_pair_firstExit_of_local_analytic_CXSP :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
@@ -131,4 +123,4 @@ theorem exists_pair_firstExit_of_local_analytic_CXSP :
       ha₀ hQ hlateW hℓ hspace hKℓ hK z
       (hpin v hav hvt hstay w haw hwt hvs hst hjs z (Or.inr hz)) hz ξ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

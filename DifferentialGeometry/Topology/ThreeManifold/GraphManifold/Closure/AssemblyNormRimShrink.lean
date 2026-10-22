@@ -4,51 +4,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRimQuadrantProducer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateFaces
 
-/-!
-# FC42 normalization, packet N1 (d): support preparation of a certificate
-
-Lane ASM-NRM (frozen text `build-logs/scratch/ASM-NRM/Targets.lean`, section N1 (d); review 40
-§1.5 steps 2–3, dispositions item 1: "an internal sphere does NOT automatically avoid rim chart
-targets — shrink rim / corner charts and re-choose the common rounding first; never shorten the
-collars of `E`").
-
-`DecompositionCertificate.shrinkRims D ε` (`0 < ε ≤ 1/2`): the rim charts `χ' = χ ∘ (id × ε •)`
-and the circle region `D.circ.shrink ε` (corner charts `cornerChart ∘ (ε •)`, scales `ε λ`, the
-blended rounding); every other field — vertices, handles, edge circles, seams, faces, arcs, loops,
-owners, ports `E` — is unchanged, definitionally. Hence:
-
-* the counts, the measure `μ` and the cornered region are unchanged (`badVertexCount_shrinkRims`,
-  `sphereMeasure_shrinkRims`, `region_shrinkRims`);
-* the rim chart targets shrink: `shrinkRims_rimChart_target` (`χ '' {p.2 ∈ rimBox (2 ε)}`);
-* the rim-product clause is transported (`RimProduct.shrinkRims`: `ρ (ε ·)`, `τ (ε ·)`, same `A`
-  and `a`);
-* **main** `exists_shrinkRims_disjoint`: a compact set avoiding every rim circle avoids every
-  rim chart target of `D.shrinkRims ε` for some `ε` (on the compact `χ⁻¹ K ∩ (Circle × changeBox)`
-  the sup-norm of the box coordinate has a positive minimum);
-* `disjoint_rimCircle_of_subset_interior`: ambient interior points of a vertex image inside
-  `W.interior` avoid every rim circle (own boundary image: the G1 criterion; other vertices: interior
-  density and `vertex_disjoint`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-! ## The shrunk rim charts -/
-
-/-- The shrunk rim chart `χ ∘ (id × ε •)`. -/
 def shrinkRimChart (ε : ℝ) (hε : 0 < ε) (h : Fin D.handleCount) (b : Bool) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞ :=
   (rimScaling ε hε).trans (D.rimChart h b)
@@ -87,8 +58,6 @@ theorem shrinkRimChart_target (hε1 : ε ≤ 1 / 2) (h : Fin D.handleCount) (b :
     change (D.rimChart h b).symm (D.rimChart h b p) ∈ (rimScaling ε hε).target
     rw [hinv]
     exact hp
-
-/-! ## The rim fields of the shrunk certificate -/
 
 variable (hε1 : ε ≤ 1 / 2)
 include hε1
@@ -167,17 +136,6 @@ omit hε1
 
 variable (D)
 
-/-! ## The shrunk certificate -/
-
-/-- **N1. Support preparation** (review 40 §1.5; review 44 §4, binding form). WHAT CHANGES: the
-rim charts `χ' = χ ∘ (id × ε •)`, the corner charts `cornerChart ∘ (ε •)` (one COMMON linear scaling
-of both coordinates), the corner scales `ε λ`, and the common rounding function (the blend
-`shrinkRounding ε`), hence the rounded region `circ.rounded` (only inside the compact change sets
-`cornerChart k '' changeBox`, `rounded_shrinkRims_diff`) and every rounded union built from it.
-WHAT DOES NOT CHANGE (definitionally): vertices, handles, edge circles, torus and sphere seams,
-faces, face kinds and models, arcs, loops, owners, handle ends, the ports `E` (collars untouched),
-the base, domain, projection, trivializations, defining functions and the cornered region. Every V4
-field is re-proved; `RimProduct` is transported by `RimProduct.shrinkRims`. -/
 def shrinkRims (ε : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) : DecompositionCertificate W E :=
   { D with
     circ := D.circ.shrink ε hε hε1
@@ -238,8 +196,6 @@ theorem sphereMeasure_shrinkRims :
     (D.shrinkRims ε hε hε1).sphereMeasure = D.sphereMeasure :=
   rfl
 
-/-- **What changes in the rounded region**: nothing off the preimages of the compact change sets
-`cornerChart k '' changeBox`. -/
 theorem rounded_shrinkRims_diff :
     (D.shrinkRims ε hε hε1).circ.rounded \
         Subtype.val '' (D.circ.proj ⁻¹' ⋃ k, D.circ.cornerChart k '' changeBox) =
@@ -260,7 +216,6 @@ theorem rounded_shrinkRims_diff :
     exact hy
 
 variable {D} in
-/-- **N1. `RimProduct` is transported** (`ρ' = ρ (ε ·)`, `τ' = τ (ε ·)`, same `A` and `a`). -/
 theorem RimProduct.shrinkRims (hD : D.RimProduct) : (D.shrinkRims ε hε hε1).RimProduct := by
   intro h b
   obtain ⟨a, ha, ha', A, ρ, τ, hρ, hτ, hρ0, hτ0, hρd, hτd, heq⟩ := hD h b
@@ -284,10 +239,6 @@ theorem RimProduct.shrinkRims (hD : D.RimProduct) : (D.shrinkRims ε hε hε1).R
     exact heq θ (ε * x) (ε * y) w t (by nlinarith) (mul_nonpos_of_nonneg_of_nonpos hε.le hx')
       (mul_nonneg hε.le hy) (by nlinarith) hw ht
 
-/-! ## N1 main: shrinking off a compact set -/
-
-/-- For one rim chart: a compact set avoiding the rim circle avoids the shrunk targets for all
-small `ε`. -/
 theorem eventually_disjoint_rimChart_image (h : Fin D.handleCount) (b : Bool) {K : Set W.Carrier}
     (hK : IsCompact K) (hrim : Disjoint K (D.rimChart h b '' {p | p.2 = (0, 0)})) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), Disjoint (D.rimChart h b '' {p | p.2 ∈ rimBox (2 * ε)}) K := by
@@ -303,7 +254,6 @@ theorem eventually_disjoint_rimChart_image (h : Fin D.handleCount) (b : Bool) {K
   have hTc : IsCompact T :=
     hSc.of_isClosed_subset (hχS.preimage_isClosed_of_isClosed hSc.isClosed hK.isClosed)
       inter_subset_left
-  -- the sup-norm of the box coordinate is positive on `T`
   let F : Circle × (ℝ × ℝ) → ℝ := fun p => max |p.2.1| |p.2.2|
   have hF : Continuous F :=
     (continuous_abs.comp (continuous_fst.comp continuous_snd)).max
@@ -333,8 +283,6 @@ theorem eventually_disjoint_rimChart_image (h : Fin D.handleCount) (b : Bool) {K
   have : F p < 2 * ε := max_lt hp.1 hp.2
   linarith
 
-/-- **N1, main.** A compact set avoiding every rim circle avoids every rim chart target after a
-small enough shrink. -/
 theorem exists_shrinkRims_disjoint {K : Set W.Carrier} (hK : IsCompact K)
     (hrim : ∀ h b, Disjoint K (D.rimChart h b '' {p | p.2 = (0, 0)})) :
     ∃ (ε : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1 / 2), ∀ h b,
@@ -348,8 +296,6 @@ theorem exists_shrinkRims_disjoint {K : Set W.Carrier} (hK : IsCompact K)
   refine ⟨ε, hεpos, hε1, fun h b => ?_⟩
   exact (hεall (h, b)).mono_left (D.shrinkRims_rimChart_target ε hεpos hε1 h b).le
 
-/-- **N1, consumer form of the rim-circle hypothesis**: a set of ambient interior points of a
-vertex image inside `W.interior` avoids every rim circle. -/
 theorem disjoint_rimCircle_of_subset_interior {k : Fin D.vertexCount} {K : Set W.Carrier}
     (hK : K ⊆ interior (D.vertex k).image ∩ W.interior) (h : Fin D.handleCount) (b : Bool) :
     Disjoint K (D.rimChart h b '' {p | p.2 = (0, 0)}) := by
@@ -364,7 +310,7 @@ theorem disjoint_rimCircle_of_subset_interior {k : Fin D.vertexCount} {K : Set W
   by_cases hk : D.handleEnd h b = k
   · rw [hk] at hxB
     exact Vertex.boundaryImage_inter_interior_subset _ ⟨hxB, hxint⟩ hxW
-  · -- a point of another vertex image inside the open `interior (image k)`
+  ·
     obtain ⟨q, hq, hqx⟩ := hxB
     obtain ⟨z, hz1, hz2⟩ := exists_mem_inter_interior_range (by simp)
       (D.vertex (D.handleEnd h b)).piece.smooth (D.vertex (D.handleEnd h b)).piece.mfderiv_bijective
@@ -374,4 +320,4 @@ theorem disjoint_rimCircle_of_subset_interior {k : Fin D.vertexCount} {K : Set W
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

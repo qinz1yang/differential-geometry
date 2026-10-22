@@ -1,49 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
 
-/-!
-# The per-sequence boundary realization (lane FC39-BQ3; review 54 §5–§6, work item 2)
-
-The boundary analogue of the accepted closed realization `exists_closed_realization_VAL3`
-(`StaticRegisterV2Realization.lean`), on lane FC39-BQ2's records and proved from lane BDRY-IDX4's
-`lc88_boundary_packets_BFR_out_BQ_IDX4` (T3B-R on BBR03's sequences at `δ_{n+1}`, BCP04.a index
-`n + 1`, cusp requests after `V, δ, L_max`).
-
-* `exists_boundary_sequence_realization_core_BQ3` (the CORE realization, frozen target (a) of
-  `state-FC39-BQ2.md`): `δ⋆` first (the producer's); for every early data `D` with `D.δStar ≤ δ⋆`
-  and every boundary standing sequence at `D.δStar` (member `n` at `δ_{n+1}`), the producer's Skolem
-  outputs `P : BoundaryProducerOutputs_BQ2 D` (`εr, δ', Λz` at the values chosen before `T₀`; `V, δ`
-  at those and `T₀`) are fixed BEFORE any request strategy; then for every request strategy `U` a
-  strategy `T` refining `U.withV_BQ2 P.VF` (so `V` is the producer's output, review 54 §6.3) on
-  whose EVERY register the per-sequence family `PartialBoundaryFamilyAtSeqV3_BQ2` holds: T3B-R's
-  per-member conclusion on every member of the register's tail, at the register's values, with
-  cusp requests `βd = εN = R.cuspQuality` (BR24). The thresholds of `T` are the producer's Skolem
-  thresholds added slot by slot to `U`'s (as on the closed side, without LC09's `w₀`), LC18's
-  obstruction in `lc18`, and the producer's eventual tail (which reads `L_max` and the cusp quality)
-  in the boundary tail slot `tailLow` (BR25).
-* `exists_boundary_sequence_supply_BQ3` (frozen target (b), review 54 §6.2): with the validity
-  bridge `of_withV_refines_BQ2`, the realizing strategy carries the partial validity
-  `PartialBoundaryThresholdValidityV3_BQ2` for the SAME `D` whenever `U` does.
-* Consumers: `exists_sourced_boundary_sequence_supply_BQ3` (sourced early data
-  `boundaryEarlyDataSrc_BQ2` below both thresholds, request strategy `boundaryThresholdsSrc_BQ2`: a
-  valid realizing strategy exists on every boundary standing sequence), and
-  `exists_realized_boundaryRegister_BQ3` (one register at a valid realizing strategy, and on a tail
-  of the sequence an export packet with `packet.cusp = B n` at the register's cusp tolerance).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The core per-sequence boundary realization** (frozen target (a); review 54 §6): `δ⋆` first;
-on every boundary standing sequence at `D.δStar ≤ δ⋆` the producer's outputs `P` are fixed before
-any request strategy `U`, and a strategy `T` refining `U` with `V` the producer's output realizes
-the per-sequence family on every staged register at `T`. -/
 theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ D : BoundaryEarlyData, D.δStar ≤ δStar →
@@ -586,9 +552,6 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
   rw [eER, eLZ, eDD, eV]
   exact hOut
 
-/-- **The frozen per-sequence boundary supply** (frozen target (b); review 54 §6.2, the validity
-bridge): as `exists_boundary_sequence_realization_core_BQ3`, and the realizing strategy carries the
-partial validity for the SAME early data `D` whenever the request strategy `U` does. -/
 theorem exists_boundary_sequence_supply_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ D : BoundaryEarlyData, D.δStar ≤ δStar →
@@ -612,10 +575,6 @@ theorem exists_boundary_sequence_supply_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   obtain ⟨T, hT, hF⟩ := hP U
   exact ⟨T, hT, hv.of_withV_refines_BQ2 hT, hF⟩
 
-/-- **Consumer (sourced early data)**: below both thresholds (the producer's and BSA01's), the
-early data with sources `boundaryEarlyDataSrc_BQ2 K δ` carries, on every boundary standing
-sequence at `δ`, a VALID strategy realizing the per-sequence family (request strategy
-`boundaryThresholdsSrc_BQ2`). -/
 theorem exists_sourced_boundary_sequence_supply_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δ : ℝ, ∃ hδ : 0 < δ,
@@ -635,9 +594,6 @@ theorem exists_sourced_boundary_sequence_supply_BQ3 (K : ℕ) (hK : 10 ≤ K) (A
   obtain ⟨T, -, hv, hF⟩ := hP _ (hsrc _ (lt_min hδS hδB) (min_le_right _ _))
   exact ⟨P, T, hv, hF⟩
 
-/-- **Consumer (one realized register)**: on every boundary standing sequence at the sourced
-threshold, a valid realizing strategy, one staged register at it and a tail on which every member
-carries T3B-R's export packet with `packet.cusp = B n` at the register's cusp tolerance. -/
 theorem exists_realized_boundaryRegister_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δ : ℝ, ∃ hδ : 0 < δ,

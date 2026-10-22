@@ -11,7 +11,7 @@ open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_cauchy_schwarz_sq
    metric_inner_smul_self)
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -22,7 +22,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis
@@ -34,7 +34,6 @@ section Constants
 
 def shiCutoffDerivSqConst : Real :=
   Classical.choose CutoffProfile.exists_deriv_sq
-
 
 theorem shiCutoffDerivSqConst_nonneg : 0 ≤ shiCutoffDerivSqConst :=
   (Classical.choose_spec CutoffProfile.exists_deriv_sq).1
@@ -54,7 +53,6 @@ def shiInitialCutoffB (d : ℕ) (T K r₁ r₂ Clap : Real) : Real :=
 
 def shiInitialCutoffD (r₁ r₂ Cconn : Real) : Real :=
   Real.sqrt shiCutoffDerivSqConst * (2 / (r₂ - r₁)) * Cconn
-
 
 theorem shiInitialCutoffA_nonneg (d : ℕ) (T K r₁ r₂ : Real) :
     0 ≤ shiInitialCutoffA d T K r₁ r₂ :=
@@ -77,8 +75,6 @@ theorem shiInitialCutoffD_nonneg {r₁ r₂ Cconn : Real} (hr : r₁ ≤ r₂)
   exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hk) hCconn
 
 end Constants
-
-
 
 private def shiftedCutoffProfile (r₁ kk s : Real) : Real :=
   CutoffProfile.value (1 + (s - r₁) * kk)
@@ -171,8 +167,6 @@ private theorem selfCoupled_parabolic_bound
   have hrw : e1 * -lap - e2 * gsq = (-e1) * lap + (-e2) * gsq := by ring
   rw [hrw]
   linarith [h1, h2]
-
-
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -1024,8 +1018,6 @@ theorem exists_shiInitialDistanceCutoff_of_solution_of_sectional_nonneg
       (S.base.metric 0) hsec y)
     hcurv hr₁ hr₁₂ hr₂R hClap hCconn hTheta hlap
 
-
-
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_shiFixedCutoff_of_initialDistanceCutoff
     {D : RealTimeInterval}
@@ -1099,6 +1091,6 @@ theorem exists_shiFixedCutoff_of_initialDistanceCutoff
     ⟨support.toCutoffLowerSupport (le_max_left _ _)
       (hΛ.trans (le_max_right _ _)) hchi0⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

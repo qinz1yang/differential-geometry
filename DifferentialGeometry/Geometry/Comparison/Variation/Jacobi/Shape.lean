@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

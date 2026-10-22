@@ -230,7 +230,6 @@ theorem cutoff_hamilton_ivey_inequality_of_compact_support
     exact div_mul_cancel₀ _ (mul_pos (by norm_num) hzpos).ne'
   nlinarith [hpert, hηeq]
 
-
 theorem hamilton_ivey_inequality_of_compactly_supported_cutoff
     [BoundarylessManifold I M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]

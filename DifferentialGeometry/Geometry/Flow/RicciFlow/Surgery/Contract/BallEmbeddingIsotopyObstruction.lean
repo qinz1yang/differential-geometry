@@ -7,7 +7,7 @@ noncomputable section
 open Set Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -201,4 +201,4 @@ theorem not_forall_supportedBallEmbeddingIsotopy_universal :
   have hchartd : (OrientedBallEmbedding.ofOrientedBallChart d).chart = d.chart := rfl
   simpa [h0, h1, hchartc, hchartd] using hne.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

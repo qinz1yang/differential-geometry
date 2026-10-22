@@ -1,27 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialProviders
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialProvidersPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceBase
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursionPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.ClosedBirthConstantsStrongC12X
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private reserve_quality_of_same_prepared_class from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 
-/-- Genuine original-data chains retaining the same pre-fine class, radius and windows. -/
 theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.εStrong_C12X.{u} ∧
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong_C12X.{u} ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
     ∃ a₀ : ℝ, 0 < a₀ ∧
       (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
@@ -102,7 +101,6 @@ theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_marg
     Cdist cMax hcMax pBase C (by simpa only [hfixed, hrecenter] using prepareClass)
     analytic base hHistory hbaseQuality hDistance hRadius hFit request hrequest
 
-/-- Preserve the original margin API by forgetting only reserve quality. -/
 theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_margin :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
@@ -171,7 +169,6 @@ theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_marg
   obtain ⟨S, future, r, _, _, hChain⟩ := makeChain request hrequest
   exact ⟨S, future, r, hChain⟩
 
-/-- Forget only the margin from the same genuine original-data construction. -/
 theorem exists_prepared_spatial_quality_chains_from_initial :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
@@ -233,4 +230,4 @@ theorem exists_prepared_spatial_quality_chains_from_initial :
     makeChain request hrequest
   exact ⟨S, future, r, hInitial, hDistance, hState, hQuarter, hRequest, hW⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

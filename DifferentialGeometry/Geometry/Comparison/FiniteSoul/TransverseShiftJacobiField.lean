@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChartApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
 
-/-!
-# The Jacobi field of the transverse shift (lane CMS3-SHIFT, group G3)
-
-For a geodesic `γ t = π φ_t p` and a `C^r` field `ξ` along it, `α(t, h) = π φ_h(γ t, ξ t)`
-(`transverseShift`), and the variation field `J(h) = ∂ₜα(t₀, h)` (`transverseJacobi`) along the
-transverse geodesic `σ(h) = α(t₀, h)`. For a field `W` parallel along `σ`:
-
-* `hasDerivAt_transverseJacobi_pairing`: `j = g(J, W)` is differentiable and
-  `(deriv j)' = −Rm(J, σ', σ', W)` (`finiteRm04`); proved in one chart around `σ(h₀)` from the chart
-  identities of `FiniteJacobiChartApplications.lean`.
-* `deriv_transverseJacobi_pairing_zero`: if `ξ` is parallel along `γ`, then `(deriv j)(0) = 0`
-  (`D_h J(0) = D_t ξ = 0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,18 +29,15 @@ local instance bilinNormedGroup_CMS3SHIFTj : NormedAddCommGroup (E →L[ℝ] E �
 local instance bilinNormedSpace_CMS3SHIFTj : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- The variation field `J(h) = ∂ₜ α(t, h)` of the transverse shift at `z = (t, h)`. -/
 def transverseJacobi {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (p : TangentBundle I M) (ξ : ℝ → E) (z : ℝ × ℝ) : TangentSpace I (transverseShift g p ξ z) :=
   mfderiv 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, z.2)) z.1 1
 
-/-- The position of the transverse shift in the extended chart at `q`. -/
 def transverseChartPos {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (q : M) (z : ℝ × ℝ) : E :=
   extChartAt I q (transverseShift g p ξ z)
 
-/-- The `h`-velocity of the transverse shift in the tangent chart at `q`. -/
 def transverseChartVel {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (q : M) (z : ℝ × ℝ) : E :=
@@ -71,8 +54,6 @@ theorem transverseSpeedSq_eq_inner_transverseJacobi {n : ℕ∞ω}
 
 variable (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- **Chart data of the transverse shift** around a point whose image lies in the chart at `q`:
-`C²` position and velocity, the geodesic chart equations in `h`, and the chart reading of `J`. -/
 theorem transverseChart_data (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E}
     (hV : ∀ t, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -133,10 +114,6 @@ theorem transverseChart_data (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
         (by exact_mod_cast (zero_lt_one.trans_le hr1).ne'))
     exact (fderiv_chart_comp_slice hF hz).1
 
-
-/-- **The Jacobi pairing in one chart.** For `W` parallel along `σ(h) = α(t₀, h)` and `j = g(J, W)`:
-`j` is differentiable at `h₀`, `(deriv j)' (h₀) = −Rm(J, σ', σ', W)`, and `(deriv j)(h₀)` is the chart
-pairing `b(∂ₜV + Γ(V, ∂ₜY), W_q)` in the chart at `q = σ(h₀)`. -/
 theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E}
     (hV : ∀ t, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -183,14 +160,12 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
   set A2 : ℝ → ℝ := fun s => b (Pos (t₀, s))
     (fderiv ℝ Vel (t₀, s) e₁ + raisedKoszulOp (b (Pos (t₀, s))) (fderiv ℝ b (Pos (t₀, s)))
       (Vel (t₀, s)) (fderiv ℝ Pos (t₀, s) e₁)) (Wq s) with hA2
-  -- the good set of times
   have hσc : Continuous σ := by
     have h := continuous_geodesicFlow_of_forall_mem hr1 g (p := p₁) (fun t => hmem _)
     exact (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).comp h
   set G : Set ℝ := σ ⁻¹' (chartAt H q).source with hG
   have hGo : IsOpen G := (chartAt H q).open_source.preimage hσc
   have hG₀ : h₀ ∈ G := mem_chart_source H q
-  -- the parallel ODE of `W` in the chart
   have hWode : ∀ s ∈ G, HasDerivAt Wq
       (-(raisedKoszulOp (b (Pos (t₀, s))) (fderiv ℝ b (Pos (t₀, s))) (Vel (t₀, s)) (Wq s))) s := by
     intro s hs
@@ -198,7 +173,6 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
       (fun τ _ => uniqueDiffWithinAt_univ)).mp hW s (mem_univ s) q hs
     rw [hasDerivWithinAt_univ] at h
     exact h
-  -- per-point chart computation
   have hpoint : ∀ s ∈ G, jW =ᶠ[𝓝 s] A1 ∧ HasDerivAt A1 (A2 s) s ∧
       HasDerivAt A2 (-(coefficientRm04 b (Pos (t₀, s)) (fderiv ℝ Pos (t₀, s) e₁) (Vel (t₀, s))
         (Vel (t₀, s)) (Wq s))) s := by
@@ -225,7 +199,6 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
     exact (hA1.congr_of_eventuallyEq hjA).deriv
   refine ⟨hj₀.differentiableAt.hasDerivAt, ?_, hj₀.deriv⟩
   refine (hA2₀.congr_of_eventuallyEq hderiv).congr_deriv ?_
-  -- identify the chart curvature with `finiteRm04`
   obtain ⟨-, -, -, -, -, hJq⟩ := transverseChart_data g hr hdom p hV (z₀ := (t₀, h₀)) hG₀
   have hq : σ h₀ ∈ (chartAt H q).source := hG₀
   have hR := finiteRm04_eq_chart hr1 g (q := q) (y := q) hq (transverseJacobi g p ξ (t₀, h₀))
@@ -241,9 +214,6 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
   rw [hJ0, hu, hw]
   rfl
 
-
-/-- **Initial covariant derivative of the Jacobi field.** If `ξ` is parallel along `γ`, then
-`D_h J(0) = D_t ξ = 0`, hence `(deriv j)(0) = 0` for every `W` parallel along `σ`. -/
 theorem deriv_transverseJacobi_pairing_zero (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E}
     (hV : ∀ t, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -277,7 +247,6 @@ theorem deriv_transverseJacobi_pairing_zero (hr : 2 ≤ r) (hdom : g.geodesicFlo
     (mem_chart_source H q)
   have hline : HasDerivAt (fun t : ℝ => ((t, (0 : ℝ)) : ℝ × ℝ)) e₁ t₀ :=
     (hasDerivAt_id t₀).prodMk (hasDerivAt_const t₀ (0 : ℝ))
-  -- `∂ₜV(t₀, 0) = −Γ(γ', ξ)` (ξ parallel)
   have hK1 : HasDerivAt (fun t => Vel (t, 0)) (fderiv ℝ Vel (t₀, 0) e₁) t₀ := by
     have h := ((hVC.differentiableAt (by norm_num)).hasFDerivAt).comp_hasDerivAt t₀ hline
     exact h
@@ -292,7 +261,6 @@ theorem deriv_transverseJacobi_pairing_zero (hr : 2 ≤ r) (hdom : g.geodesicFlo
         (ψ (⟨(g.geodesicFlow p τ).proj, ξ τ⟩ : TangentBundle I M)).2 := funext hVel0
     rw [hfun]
     exact h
-  -- `∂ₜY(t₀, 0) = γ'(t₀)`
   have hJ1 : HasDerivAt (fun t => Pos (t, 0)) (fderiv ℝ Pos (t₀, 0) e₁) t₀ := by
     have h := ((hPC.differentiableAt (by norm_num)).hasFDerivAt).comp_hasDerivAt t₀ hline
     exact h
@@ -303,7 +271,6 @@ theorem deriv_transverseJacobi_pairing_zero (hr : 2 ≤ r) (hdom : g.geodesicFlo
     exact hasDerivAt_extChartAt_geodesicFlow hr1 g (hmem _) hγq
   have hK := hK1.unique hK2
   have hJ := hJ1.unique hJ2
-  -- symmetry of `Γ` at the base point
   have hx : extChartAt I q (g.geodesicFlow p t₀).proj ∈ (extChartAt I q).target :=
     (extChartAt I q).map_source (by rw [extChartAt_source]; exact hγq)
   obtain ⟨hbC, hbsymm, hbco⟩ := chartCoeffFinite_data hr1 g q hx

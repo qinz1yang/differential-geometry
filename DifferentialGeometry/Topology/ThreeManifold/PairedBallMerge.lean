@@ -363,7 +363,6 @@ theorem mergePuncturedFactorHomeomorph_some
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends ⟨some v, x⟩ =
       Sum.inr ⟨v, ⟨x.val, hx⟩⟩ := rfl
 
-
 private abbrev RVertex := {v // v ≠ endpoint s false ∧ v ≠ endpoint s true}
 private abbrev LFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false}
 private abbrev RFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s true}
@@ -507,7 +506,6 @@ theorem exists_merge_homeomorph
     · rw [hu ⟨endpoint e.val t, hi, hj⟩,
         mergeFlag_flagMap_remaining N endpoint chart s a b e t hi hj z]
       rfl
-
 
 variable
   (hdisj : Pairwise fun p q =>

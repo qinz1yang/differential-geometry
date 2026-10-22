@@ -2,20 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.LocalRa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
 
-/-!
-Actual face matching and finite collar straightening for raw piecewise assembly.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem rawFaces_disjoint {C : CompactCarrier.{u}} {n : ℕ} (A : BoundaryTori C n) :
     Pairwise fun j k => Disjoint (range (A.torusMap j)) (range (A.torusMap k)) := by
@@ -369,4 +365,4 @@ theorem exists_rawGraphPresentation_of_rawPieces {W : CompactCarrier.{u}}
   rcases exists_rawFacesAssembly T R with ⟨_, _, _, _, _, _, _, _, _, _, G, _⟩
   exact ⟨G⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

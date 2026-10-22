@@ -93,8 +93,6 @@ private theorem x124_deriv_affine
     · ring
   simpa only [Function.comp_def] using (houter.scomp t hinner).deriv
 
-/-- A negative Jacobi index direction can be moved off the zero endpoint.
-This is the cutoff needed before applying nonnegative index on positive interior prefixes. -/
 theorem IsJacobiFieldOn.exists_contDiff_indexForm_neg_shifted_actual
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {R : ℝ → F →L[ℝ] F} {c : ℝ} {y v : ℝ → F}
@@ -275,8 +273,6 @@ theorem IsJacobiFieldOn.exists_contDiff_indexForm_neg_shifted_actual
       rw [abs_le] at hleft hstart
       nlinarith only [hleft.2, hstart.1, hCbound, hsplitW]
     exact lt_of_le_of_lt hupper (by linarith only [hCbound, hsplitW])
-  -- Reparameterize [a,1] to [0,1], splice the small ramp with the old negative field,
-  -- then transport the clamped field back.
   let ℓ : ℝ := 1 - a
   have hℓ : 0 < ℓ := by dsimp [ℓ]; linarith only [haSmall]
   let cp : ℝ := a / ℓ
@@ -378,7 +374,6 @@ theorem IsJacobiFieldOn.exists_contDiff_indexForm_neg_shifted_actual
   have hindexZ :
       indexForm Rp 0 1 S (deriv S) S (deriv S) =
         ℓ * indexForm R a 1 Z (deriv Z) Z (deriv Z) := by
-    -- Apply the affine change of variables in the reverse direction.
     have hscale := x124_affine_indexForm
       (R := R) (W := Z) (V := deriv Z) a ℓ 0 1
     have hZfun : (fun t => Z (a + ℓ*t)) = S := by

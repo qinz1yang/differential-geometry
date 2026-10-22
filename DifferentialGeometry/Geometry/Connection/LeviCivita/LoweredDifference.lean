@@ -24,7 +24,7 @@ def metricLoweredConnectionDifferenceCovector (g₀ g₁ : SmoothRiemannianMetri
     Tensor0SSpace 3 I x :=
   (show ContinuousMultilinearMap ℝ (fun _ : Fin 3 => TangentSpace I x) ℝ from
     { toFun := fun m =>
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2)
       map_update_add' := by
         have h01 : (0 : Fin 3) ≠ 1 := by decide
         have h02 : (0 : Fin 3) ≠ 2 := by decide
@@ -51,8 +51,8 @@ def metricLoweredConnectionDifferenceCovector (g₀ g₁ : SmoothRiemannianMetri
             map_smul, smul_apply]
       cont := by
         have hconn : Continuous (fun m : Fin 3 → TangentSpace I x =>
-            PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) :=
-          ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).continuous.comp
+            RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) :=
+          ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).continuous.comp
             (continuous_apply 0)).clm_apply (continuous_apply 1)
         exact ((g₀.inner x).continuous.comp hconn).clm_apply (continuous_apply 2) }
     : Tensor0SSpace 3 I x)
@@ -63,7 +63,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma metricLoweredConnectionDifferenceCovector_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 3 → TangentSpace I x) :
     metricLoweredConnectionDifferenceCovector (I := I) g₀ g₁ x m =
-      g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := rfl
+      g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -72,14 +72,14 @@ private lemma metricLoweredConnectionDifference_scalar_contMDiffAt (g₀ g₁ : 
     (V0 V1 V2 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x₀ : M) :
     ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (V1 x)) (V2 x)) x₀ := by
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (V1 x)) (V2 x)) x₀ := by
   have hconn : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (V1 x))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff V1.contMDiff
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (V1 x))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff V1.contMDiff
   have h_total : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun b : M =>
-        (⟨b, g₀.inner b (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b) (V1 b)) (V2 b)⟩ :
+        (⟨b, g₀.inner b (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b) (V1 b)) (V2 b)⟩ :
           TotalSpace ℝ (Bundle.Trivial M ℝ))) x₀ :=
     (ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
       g₀.contMDiff.contMDiffOn hconn.contMDiffOn V2.contMDiff.contMDiffOn x₀
@@ -108,7 +108,7 @@ theorem metricLoweredConnectionDifferenceCovector_contMDiff (g₀ g₁ : SmoothR
   obtain ⟨Y, hY⟩ := hframe.exists_contMDiffSection_eqOn_nhd e₁.open_baseSet he₁
   have hscalar : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M => g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y (σ 0) x) (Y (σ 1) x)) (Y (σ 2) x)) x₀ :=
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y (σ 0) x) (Y (σ 1) x)) (Y (σ 2) x)) x₀ :=
     metricLoweredConnectionDifference_scalar_contMDiffAt (I := I) g₀ g₁ (Y (σ 0)) (Y (σ 1)) (Y (σ 2)) x₀
   refine hscalar.congr_of_eventuallyEq ?_
   have h_base₁ : ∀ᶠ x in 𝓝 x₀, x ∈ e₁.baseSet := e₁.open_baseSet.mem_nhds he₁
@@ -123,7 +123,7 @@ theorem metricLoweredConnectionDifferenceCovector_contMDiff (g₀ g₁ : SmoothR
   have hframe2 : e₁.symmL ℝ x (b (σ 2)) = (Y (σ 2)) x := by
     rw [hYx (σ 2), Trivialization.localFrame_apply_of_mem_baseSet (hx := hx₁)]
     exact e₁.symmL_apply hx₁ (b (σ 2))
-  change g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+  change g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
       (e₁.symmL ℝ x (b (σ 0))) (e₁.symmL ℝ x (b (σ 1)))) (e₁.symmL ℝ x (b (σ 2))) = _
   rw [hframe0, hframe1, hframe2]
 

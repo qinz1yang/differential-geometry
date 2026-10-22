@@ -56,7 +56,7 @@ noncomputable def realProdRescale (c : ℝ) (hc : 0 < c) (u : ℝ) :
 
 end IsometryEquiv
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {X Y : Type*} [mX : MetricSpace X] [mY : MetricSpace Y]
 variable {p : X} {q : Y} {ε δ c : ℝ}
@@ -89,4 +89,4 @@ noncomputable def recenterRescaleRealProduct
       (f.recenterRescaleRealProduct a hc hbudget hδ hdomain) x =
         WithLp.toLp 2 (c * ((f.toFun x).fst - (f.toFun a).fst), (f.toFun x).snd) := rfl
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

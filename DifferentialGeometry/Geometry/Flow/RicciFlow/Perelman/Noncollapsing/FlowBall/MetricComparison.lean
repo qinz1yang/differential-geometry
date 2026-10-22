@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Comparison
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -185,4 +185,4 @@ theorem exists_pos_inner_exp_bounds_on_terminal_ball :
       _ ≤ Real.exp (2 * n ^ 2 * eps) * (S.base.metric (time : Real)).inner x v v :=
         mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (by nlinarith [harg])) hnn
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall

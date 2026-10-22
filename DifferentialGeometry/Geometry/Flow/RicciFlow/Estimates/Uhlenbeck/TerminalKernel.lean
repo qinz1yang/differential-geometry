@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open CovariantDerivative
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -79,4 +79,4 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
   simp only [hA, hinit] at hinv
   exact hinv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

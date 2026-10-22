@@ -43,7 +43,6 @@ theorem ComplementPair.lower_band_subset_left_of_separator_above
   · exact h hq
   · exact False.elim (p.disjoint.le_bot ⟨hzL,h hzC⟩)
 
-
 private theorem vertical_band_image
     {A : Type*} (x : A) (a : ℝ) :
     (Subtype.val : (univ ×ˢ Ioi (0 : ℝ) : Set (A × ℝ)) → A × ℝ) '' {q | q.val.1 = x ∧ q.val.2 < a} =

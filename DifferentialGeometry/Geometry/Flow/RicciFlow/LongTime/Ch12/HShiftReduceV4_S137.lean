@@ -1,34 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HShiftReduce_S131
 
-/-!
-# CH12-S137 G0: `hshift` at the v4 scale `θ'ρ/40` from the K-free cap-scale bound `hbirth`
-
-`hshift_of_hbirth_v4_S137 Hp hbirth : <[FROZEN v4] CH12-S130 hshift, verbatim = HFEGlue_S133 l.51-98>`, where
-`hbirth` is the S131 binder (old scale, `20 θ'ρ`-ball, `9K/(θ'ρ)²`, age `< τ(θ'ρ)²`) that `hbirth_of_hsurv_S134`
-produces.  The v4 premises are the old-scale premises at `K'' = 1600 K`, `τ'' = τ/1600` (`r = θ'ρ/40`:
-`9K/r² = 9 K''/(θ'ρ)²`, `τ r² = τ''(θ'ρ)²`, `9 K'' τ'' = 9 K τ`) and a smaller ball, so `hbirth` is instantiated at
-`K'' = 1600 K`; `Cb` is then K-dependent but still `θ'`-free; `θH' := min θH (1/(√Cb + 1))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {δ : ℝ → ℝ}
 
-theorem hshift_of_hbirth_v4_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hshift_of_hbirth_v4_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hbirth : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
       StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (Cb bH TH θH εH : ℝ), 0 < Cb ∧ 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
@@ -160,4 +150,4 @@ theorem hshift_of_hbirth_v4_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F 
           linarith
   exact shift_le_of_Cb_S131 hρ hCb.le hsc' (by ring) (by positivity) ha
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

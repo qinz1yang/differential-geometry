@@ -1,19 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorBoundaryDatum
 
-/-!
-# CP1-D8 (G1, 2): the smooth window at the base time `cores.start`
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem exists_boundaryWindow_CPD8 (cores : PersistentHyperbolicCores F K)
     (S : ∀ i, Set (cores.model i).Carrier) (hS : ∀ i, IsCompact (S i))
@@ -118,4 +114,4 @@ theorem exists_boundaryWindow_CPD8 (cores : PersistentHyperbolicCores F K)
     obtain ⟨k, hk⟩ := mem_iUnion.mp hy
     exact (pk ⟨i, k⟩).in_domain t (hJk ⟨i, k⟩ ht).1 hst' hk
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

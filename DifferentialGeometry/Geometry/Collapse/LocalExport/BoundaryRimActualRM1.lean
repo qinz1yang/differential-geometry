@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSou
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestrictionBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadOBDg
 
-/-!
-# BCF02 rim clauses, G5: `hG6` assembled and `hrim` removed from the boundary heads (lane S-RIM81)
-
-External review 81 (e), D81-11. On the actual chain, every input of `bcf02_pieces_of_rest_BC2` is
-produced: `hX1` (`remainder_subset_source_BC2`), `hV`, `hF` (G2) and `hsat` (G4).
-
-* `BoundaryGaf02ChainE.bcf02_pieces_actual_RM1`: the five-conjunct `hG6` of BCF02, exact type of
-  `bcf02_pieces_of_rest_BC2`, nothing but the interface objects and register numerics as inputs;
-* `BoundaryGaf02ChainE.rim3_actual_RM1`: the rim conjunction `hV ∧ hF ∧ hsat` for EVERY v2b
-  decomposition `(Bs, WF, Z, Kc)` (the `hrim` of the V32 heads); the labelled edge restriction `er`
-  of each `Kc` is the G4 producer's (`exists_boundaryRelativeEdgeRestrictionV2_BG4`);
-* `boundary_rows_of_actual_decomposition74_V32_RM1`, `boundary_graphPresentation_V32_A4_RM1`,
-  `boundary_strongCertificate_V32_A4_RM1`: the `_OBDg` heads with `hrim` removed; the only inputs
-  left are the register numerics.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,10 +11,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -58,9 +42,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF02's `hG6`, every atomic input produced** (review 81, D81-11): `hX1` from the register
-numerics (`remainder_subset_source_BC2`), `hV`, `hF` (`_RM1`, G2) and `hsat`
-(`remainder_saturated_actual_RM1`, G4) in `bcf02_pieces_of_rest_BC2`. -/
 theorem bcf02_pieces_actual_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     (Kc : BoundaryCompactSlimChoiceV2 Bs) (er : BoundaryRelativeEdgeRestrictionV2 Kc)
@@ -77,8 +58,6 @@ theorem bcf02_pieces_actual_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (C.verticalFace_subset_remainder_RM1 WF Kc er) (C.remainder_inter_frontier_subset_RM1 WF Kc er)
     (Kc.remainder_saturated_actual_RM1 WF Z hX1)
 
-/-- **The rim conjunction `hV ∧ hF ∧ hsat` for every v2b decomposition** (the `hrim` of the V32
-heads), produced: the labelled edge restriction of `Kc` is the G4 producer's. -/
 theorem rim3_actual_RM1 {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -100,8 +79,6 @@ theorem rim3_actual_RM1 {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       (Kc.remainder_subset_source_BC2 Z hΔ hΛ hμ hσc hσs hσs1 hγ34 hLΛ)⟩
 
 include C in
-/-- **The V32 rows head with `hrim` produced** (`_OBDg` with `hrim := rim3_actual_RM1`): the
-register numerics are the only inputs. -/
 theorem boundary_rows_of_actual_decomposition74_V32_RM1
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -131,8 +108,6 @@ theorem boundary_rows_of_actual_decomposition74_V32_RM1
       (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 include C in
-/-- **G8 (separated branch) with `hrim` produced**: the register numerics are the only
-inputs. -/
 theorem boundary_graphPresentation_V32_A4_RM1
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -160,9 +135,6 @@ theorem boundary_graphPresentation_V32_A4_RM1
       (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 include C in
-/-- **§R final shape on V2b / V32 with NO non-register input**: the decomposition with its V32
-exports, the packet-labelled tori, the linked rows and the strong certificate on the SAME rows;
-the only inputs are the register numerics (`_OBDg` with `hrim := rim3_actual_RM1`). -/
 theorem boundary_strongCertificate_V32_A4_RM1
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

@@ -3,9 +3,9 @@ import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold Set
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold Set
 open scoped Manifold ContDiff
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 def BoundaryTori.transport {W W' : CompactCarrier.{u}} {n : ℕ}
@@ -110,4 +110,4 @@ def RawGraphPresentation.transport {W W' : CompactCarrier.{u}}
   externalPiece := G.externalPiece
   external_owned := G.external_owned
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

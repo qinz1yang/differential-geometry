@@ -2,22 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InterpolationS
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
-/-!
-# CH12-O26 L2b: the interpolation step for iterated derivatives
-
-`‖D^{j+1} u (x)‖ ≤ 2 sup_{B̄(x,t)} ‖D^j u‖ / t + t sup_{B̄(x,t)} ‖D^{j+2} u‖` for `u` smooth on an
-open set containing `closedBall x t`.  Iterating over `j` gives "small `C⁰` + bounded `C^{k+1}`
-⇒ small `C^k`" for the chart displacement of the single-model core `L1` (`[FROZEN] CH12-O26`).
--/
-
 set_option autoImplicit false
 
 open Metric Set
 open scoped ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **Interpolation step for `iteratedFDeriv`.** -/
 theorem norm_iteratedFDeriv_succ_le_interp_O26 {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {u : E → F} {s : Set E}
     (hs : IsOpen s) (hu : ContDiffOn ℝ ∞ u s) {x : E} {t S M : ℝ} (ht : 0 < t)
@@ -49,8 +40,6 @@ theorem norm_iteratedFDeriv_succ_le_interp_O26 {E F : Type*} [NormedAddCommGroup
     (fun y hy => (hnorm y).le.trans (hM y hy))
   rwa [norm_fderiv_iteratedFDeriv] at key
 
-/-- **L3: small `C⁰` + bounded `C^{k+1}` ⇒ small `C^k`** (uniform: `η` depends only on
-`k, c, B, j, ε`).  At a point `y` with `closedBall y (j * c) ⊆ s`. -/
 theorem small_iteratedFDeriv_of_C0_O26 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (k : ℕ) {c B : ℝ} (hc : 0 < c) (hB : 0 ≤ B) :
     ∀ j : ℕ, j ≤ k → ∀ ε : ℝ, 0 < ε → ∃ η : ℝ, 0 < η ∧ ∀ (u : E → F) (s : Set E), IsOpen s →
@@ -91,4 +80,4 @@ theorem small_iteratedFDeriv_of_C0_O26 {E F : Type*} [NormedAddCommGroup E] [Nor
     rw [h3] at key
     linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

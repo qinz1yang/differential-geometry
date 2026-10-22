@@ -1,9 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -31,7 +29,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 section SmoothCoefBound
-
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma wkpNorm_smooth_coef_mul_ae_zero_factor_le
@@ -158,11 +155,9 @@ lemma wkpNorm_smooth_coef_mul_ae_zero_factor_le
   rw [h_norm_eq]
   exact hKc_bd hfactor_memWkp
 
-
 end SmoothCoefBound
 
 section UniformBounds
-
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma wkpNorm_smooth_coef_mul_ae_zero_factor_le_uniform
@@ -290,7 +285,6 @@ lemma wkpNorm_smooth_coef_mul_ae_zero_factor_le_uniform
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).symm
   rw [h_norm_eq]
   exact hKc_bd hfactor_memWkp
-
 
 end UniformBounds
 

@@ -2,19 +2,6 @@ import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 
-/-!
-# The two regular-sublevel structures agree (model change `MorseHalfSpace m ↔ 𝓡∂ (m + 1)`)
-
-Lane F7-LFR51, item P2 of the LFR54 → chapter-14 `ZeroModel` path. Chapter 13 gives the closed disc
-cores their boundary charts through `RegularLevel.sublevelChartedSpace` (model
-`morseModelWithCornersHalfSpace m`, e.g. LC45 / X84 and the closed disc bundles), while the chapter-14
-pieces and the fixed models (`solidTorusCarrier`, `mobiusBundleCarrier`) use
-`SmoothBoundaryAtlas.regularSublevel` (model `𝓡∂ (m + 1)`). For one regular sublevel `{f ≤ a}` of a
-boundaryless manifold modelled on `MorseModel (m + 1)`, the identity is a diffeomorphism between the
-two structures (`exists_sublevel_diffeomorph_regularSublevelAtlas`); hence so is any composite with
-a sublevel diffeomorphism (`exists_regularSublevelAtlas_diffeomorph_of_contMDiffOn`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,13 +14,9 @@ namespace DifferentialGeometry.Manifold.RegularLevel
 variable {m : ℕ} {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ (MorseModel (m + 1)) H) [IsManifold I ∞ M]
 
-/-- `MorseModel (m + 1)` has dimension `m + 1`. -/
 theorem finrank_morseModel : Module.finrank ℝ (MorseModel (m + 1)) = m + 1 :=
   Module.finrank_fin_fun ℝ
 
-/-- **Model change on one regular sublevel.** The identity of `{f ≤ a}` is a diffeomorphism from
-the regular-sublevel charts (`MorseHalfSpace m`) to the smooth boundary atlas charts
-(`𝓡∂ (m + 1)`). -/
 theorem exists_sublevel_diffeomorph_regularSublevelAtlas [I.Boundaryless] {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     letI := sublevelChartedSpace I hf hr
@@ -60,9 +43,6 @@ theorem exists_sublevel_diffeomorph_regularSublevelAtlas [I.Boundaryless] {f : M
            contMDiff_toFun := hfwd
            contMDiff_invFun := hbwd }, fun _ => rfl⟩
 
-/-- **Ambient maps restrict to a diffeomorphism onto the boundary-atlas sublevel.** As
-`exists_sublevel_diffeomorph_of_contMDiffOn`, with the target sublevel carrying the smooth boundary
-atlas (`𝓡∂ (m + 1)`) used by the chapter-14 pieces and fixed models. -/
 theorem exists_regularSublevelAtlas_diffeomorph_of_contMDiffOn
     {H₁ M₁ : Type*} [TopologicalSpace H₁] [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
     (I₁ : ModelWithCorners ℝ (MorseModel (m + 1)) H₁) [I₁.Boundaryless] [IsManifold I₁ ∞ M₁]

@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieC
 
 noncomputable section
 
-
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
@@ -59,7 +58,6 @@ private lemma p2_h4 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hfs b a]
   ring
-
 
 theorem connection_square_block_normal_form {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)

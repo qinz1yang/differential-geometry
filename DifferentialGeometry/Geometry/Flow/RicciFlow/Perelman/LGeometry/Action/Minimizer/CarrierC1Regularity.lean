@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Function Set
 open scoped ContDiff Manifold Topology
@@ -70,13 +70,13 @@ theorem lMinCurve_c1_of_spatial_derivatives
   exact lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_of_spatial_derivatives (I := I) S hS T a b hk s hs0a hslastb p' gamma
     hgamma u' hpos hsrc' hrep' U hU htime hreg (fun i => hGramFd (p' i)) (fun i => hScalFd (p' i)) hmin
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -147,6 +147,6 @@ theorem lMinCurve_c1_of_absolutelyContinuousOnInterval_of_spatial_derivatives
   exact (lMinCurve_c1_of_spatial_derivatives S hS T a b hab t htmono ht0 htlast p eta heta u
     hsrc hrep U hU htime hreg hGramFd hScalFd hminEta).congr heq.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set MeasureTheory Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -69,6 +69,6 @@ theorem integral_sqrt_nablaKRm04NormSqIntrinsic_le_of_sub_mul_le
     (hf.aestronglyMeasurable measurableSet_Ioc)
     (ae_restrict_of_forall_mem measurableSet_Ioc hbound)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

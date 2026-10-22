@@ -6,7 +6,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -78,4 +78,4 @@ theorem shi_curvDerivNorm_parabolicClosedWindow_on_terminal_ball
     Subset.rfl Subset.rfl p hcpt hbound
   simpa only [zero_sub, neg_neg, neg_add_rev, zero_add, add_zero, neg_div] using hh
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

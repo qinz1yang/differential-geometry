@@ -29,7 +29,6 @@ abbrev RawFourTensorField :=
   (x : M) -> TangentSpace I x -> TangentSpace I x -> TangentSpace I x ->
     TangentSpace I x -> Real
 
-
 abbrev InverseMetricComponents (M : Type*) (Idx : Type*) :=
   M -> Idx -> Idx -> Real
 
@@ -41,7 +40,6 @@ def connectionRiemannCurvatureField
     (cov (fun y => (cov Z y) (Y y)) x) (X x) -
       (cov (fun y => (cov Z y) (X y)) x) (Y x) -
         (cov Z x) (VectorField.mlieBracket I X Y x)
-
 
 theorem connectionRiemannCurvatureField_swap
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -66,7 +64,6 @@ def InverseMetricComponentsInFrame [DecidableEq Idx]
         (if i = j then 1 else 0) ∧
       (∑ k : Idx, g.inner x (frame i x) (frame k x) * gInv x k j) =
         (if i = j then 1 else 0)
-
 
 theorem invComp_symm [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M)
@@ -121,7 +118,6 @@ theorem ricciFromRiemann04TraceInFrame_apply
       ∑ k : Idx, ∑ l : Idx,
         gInv x k l * Riemann04 x (frame k x) X Y (frame l x) :=
   rfl
-
 
 def scalarFromRicciTraceInFrame
     (Ric : RawTwoTensorField (I := I) (M := M))

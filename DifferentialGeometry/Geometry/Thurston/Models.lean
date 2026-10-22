@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 inductive ThurstonModel
   | spherical | euclidean | hyperbolic | sphericalProduct
@@ -85,4 +85,4 @@ theorem coordinateInner_pos (k : CoordinateModel) (p v : ModelCoordinates)
     exact mul_self_nonneg _
   · exact ⟨i, Finset.mem_univ _, mul_self_pos.mpr hi⟩
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

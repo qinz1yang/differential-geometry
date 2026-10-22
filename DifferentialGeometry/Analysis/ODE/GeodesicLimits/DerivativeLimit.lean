@@ -3,20 +3,6 @@ import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
-/-!
-# Derivatives of limits on a closed interval, and uniform composition
-
-Helpers for the geodesic-limit package CM4 (lane CM-L).
-
-* `hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv`: if `f i → g` pointwise on `Icc a b`,
-  each `f i` has derivative `f' i` within `Icc a b`, and `f' i → g'` uniformly on `Icc a b` with `g'`
-  continuous, then `g` has derivative `g'` within `Icc a b` at every point, endpoints included.
-* `TendstoUniformlyOn.comp_continuousAt_of_isCompact`: post-composition with a map continuous at every
-  point of a compact set containing the limit values preserves uniform convergence.
-* `TendstoUniformlyOn.comp_continuousOn_of_isCompact`: the same with all values in the compact set and
-  continuity on it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +11,6 @@ open Filter Set Topology Metric
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-/-- Derivative of a pointwise limit on a closed interval whose derivatives converge uniformly to a
-continuous function (one-sided at the endpoints). -/
 theorem hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {a b : ℝ} {f f' : ℕ → ℝ → F} {g g' : ℝ → F}
@@ -42,7 +26,6 @@ theorem hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
   have hS : Icc a b ∩ ball t δ ∈ 𝓝[Icc a b] t :=
     inter_mem_nhdsWithin _ (ball_mem_nhds t hδ)
   filter_upwards [hS] with s hs
-  -- the estimate for each late `i`
   have hunif := Metric.tendstoUniformlyOn_iff.mp hderiv (ε / 3) (by positivity)
   have hbound : ∀ᶠ i in atTop,
       ‖(f i s - (s - t) • f' i t) - (f i t - (t - t) • f' i t)‖ ≤ ε * ‖s - t‖ := by
@@ -78,8 +61,6 @@ theorem hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
     rw [sub_self, zero_smul, sub_zero]; abel
   rwa [heq] at hle
 
-/-- Post-composition with a map continuous at every point of a compact set containing the limit
-values preserves uniform convergence. -/
 theorem _root_.TendstoUniformlyOn.comp_continuousAt_of_isCompact
     {α β γ ι : Type*} [PseudoMetricSpace β] [PseudoMetricSpace γ] {p : Filter ι}
     {F : ι → α → β} {f : α → β} {s : Set α} {K : Set β} (hK : IsCompact K)
@@ -93,8 +74,6 @@ theorem _root_.TendstoUniformlyOn.comp_continuousAt_of_isCompact
   filter_upwards [h δ hδ] with i hi x hx
   exact hδU (hi x hx) (hfK x hx)
 
-/-- Post-composition with a map continuous on a compact set containing all values preserves uniform
-convergence. -/
 theorem _root_.TendstoUniformlyOn.comp_continuousOn_of_isCompact
     {α β γ ι : Type*} [PseudoMetricSpace β] [PseudoMetricSpace γ] {p : Filter ι}
     {F : ι → α → β} {f : α → β} {s : Set α} {K : Set β} (hK : IsCompact K)

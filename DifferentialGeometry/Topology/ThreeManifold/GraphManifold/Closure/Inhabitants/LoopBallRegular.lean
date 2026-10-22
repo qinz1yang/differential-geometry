@@ -1,16 +1,10 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallOrbit
-
-/-!
-Every zero of the genuine global original ball defining function is regular in the native model.
-The original radial path projects to the true base and pulls the defining function back to -16r.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallOrbit
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Filter Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopBallDefining_regular (z : loopCircleBase) (hz : loopBallDefining z = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopBallDefining z ≠ 0 := by
@@ -100,4 +94,4 @@ theorem loopBallDefining_regular (z : loopCircleBase) (hz : loopBallDefining z =
     simpa only [hzero', zero_apply, map_zero] using hg.unique hloop
   norm_num at hh
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

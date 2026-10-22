@@ -1,24 +1,7 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 import DifferentialGeometry.Topology.Manifold.OpenTarget
-
-/-!
-# The oriented separating single-sphere reconstruction
-
-Lane BR, tier R7 (review 26 §7.1). The diffeomorphism `K` of `exists_mergeDiffeomorph_core`
-from `M` onto the smooth connected sum of the two capped sides preserves orientation: near an
-interior core point `y` whose core image lies in the first side, `K ∘ val` agrees with
-`interiorLeft ∘ g`, where `g` is the core inclusion read in the punctured first side. By the chain
-rule `dK = d(interiorLeft) ∘ d(coreInclusion) ∘ d(val)⁻¹`; `core_positive` makes the last two
-factors positive, the component orientation is the restriction of the capped orientation, and
-`interiorLeft_preserves_orientation` makes the first factor positive. One point suffices on the
-connected target (`Diffeomorph.preservesOrientation_of_eq_at`); interior core points with image
-in the first side exist since interior points are dense and that set is open and contains the
-first boundary sphere. Composing with the oriented change of ball charts gives
-`M ≅⁺ A # B` (`orientedSingleSphere_of_ne`).
--/
 
 set_option autoImplicit false
 
@@ -29,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -226,4 +209,4 @@ theorem orientedSingleSphere_of_ne {M : ConnectedClosedOrientedManifold.{u} 3}
           none).toClosedOrientedManifold := ⟨K, hKo⟩
   exact ⟨(K'.trans F).symm⟩
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

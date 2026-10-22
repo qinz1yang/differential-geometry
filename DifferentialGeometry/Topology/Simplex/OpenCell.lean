@@ -7,18 +7,15 @@ noncomputable section
 open Set Metric
 namespace DifferentialGeometry.Simplex
 
-
 def openCellReindexHomeomorph {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι ≃ κ) :
     openCell ι ≃ₜ openCell κ :=
   (reindexHomeomorph e).subtype (fun x ↦ by
     simp only [openCell_eq_compl_boundary, Set.mem_compl_iff]
     exact not_congr (reindexHomeomorph_mem_boundary e x).symm)
 
-
 @[simp]
 theorem openCellReindexHomeomorph_val {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι ≃ κ)
     (x : openCell ι) : (openCellReindexHomeomorph e x).val = reindexHomeomorph e x.val := rfl
-
 
 @[simp]
 theorem openCellReindexHomeomorph_symm_val {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι ≃ κ)
@@ -55,11 +52,9 @@ def stdSimplexOpenBallHomeomorph (n : ℕ) :
   continuous_invFun := ((stdSimplexBallHomeomorph n).symm.continuous.comp
     (continuous_subtype_val.subtype_mk _)).subtype_mk _
 
-
 @[simp]
 theorem stdSimplexOpenBallHomeomorph_val (n : ℕ) (x : openCell (Fin (n + 1))) :
     (stdSimplexOpenBallHomeomorph n x).val = (stdSimplexBallHomeomorph n x.val).val := rfl
-
 
 @[simp]
 theorem stdSimplexOpenBallHomeomorph_symm_val (n : ℕ) (y : ball (0 : Fin n → ℝ) 1) :

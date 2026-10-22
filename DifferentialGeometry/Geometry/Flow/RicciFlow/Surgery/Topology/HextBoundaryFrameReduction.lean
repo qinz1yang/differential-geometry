@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -107,4 +107,4 @@ theorem frameReversingFactor_neg_one : FrameReversingFactor (-1 : ℝ) :=
 theorem not_frameReversingFactor_one : ¬ FrameReversingFactor (1 : ℝ) :=
   fun h => absurd ((frameReversingFactor_iff_neg 1).mp h) (by norm_num)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

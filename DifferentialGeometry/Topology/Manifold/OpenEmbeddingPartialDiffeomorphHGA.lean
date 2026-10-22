@@ -3,23 +3,6 @@ import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 
-/-!
-# 开集上等维 smooth embedding ⇒ `PartialDiffeomorph`（S-HG-ADAPT G2，后缀 `_HGA`）
-
-`partialDiffeomorph_of_open_smooth_embedding_HGA`：设 `I` 无边界、`E` 有限维，`U ⊆ M` 开，
-`f : M → N` 在 `U` 上 `C^∞`，且限制 `fun x : U => f x` 是 `C^∞` smooth embedding（立即 = 单射 immersion）。
-则存在 `C^∞` partial diffeomorphism `Φ`：`Φ.source = U`、`Φ.target = f '' U`、`⇑Φ = f`。
-
-证明走已有的三块：
-* `IsImmersionAt.mfderiv_injective` + `mfderiv_restrict_open` ⇒ `mfderiv I I f y` 单射；
-  `E` 有限维 ⇒ 双射 ⇒ `fderiv (writtenInExtChartAt …)` 可逆；
-* `contMDiffOn_isLocalDiffeomorphOn_infty` ⇒ `IsLocalDiffeomorphOn I I ∞ f U`；
-* `exists_partialDiffeomorph_of_injOn`（`U` 上单射由 embedding 的单射性给出）。
-
-这就是 ch12 的 `hHG06` 里 "`IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)`" 到 donor
-`isMetricApproximationOnBall`（要 `PartialDiffeomorph`）之间的 G2 缺口；没有新增任何前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,14 +17,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-/-- 单射的 `E →L[ℝ] E`（`E` 有限维）可逆。 -/
 private theorem isInvertible_of_injective_HGA {T : E →L[ℝ] E}
     (hT : Function.Injective T) : T.IsInvertible := by
   have hs : Function.Surjective T := LinearMap.injective_iff_surjective.mp hT
   exact ⟨ContinuousLinearEquiv.ofBijective T (LinearMap.ker_eq_bot.mpr hT)
     (LinearMap.range_eq_top.mpr hs), rfl⟩
 
-/-- **开集上等维 smooth embedding ⇒ `PartialDiffeomorph`（G2）。** -/
 theorem partialDiffeomorph_of_open_smooth_embedding_HGA [Nonempty M]
     (U : Opens M) (f : M → N) (hf : ContMDiffOn I I ∞ f U)
     (hemb : _root_.Manifold.IsSmoothEmbedding I I ∞ (fun x : U => f x)) :

@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82Claim
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimTerminal_O36
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimRmBound_O30
 
-/-!
-# CH12-O78, G2: regional volume transport
-
-* `volume_transfer_R_O78`: CX11's quarter-ball volume transfer with the trace hypothesis only on
-  the top `r/4`-ball (`traced_set_volume_of_sec_CX11` is applied with `ρ = r/4`).
-* `kl82_window_volume_R_O78`: Reg-input + claim (C) on `(a, top]` ⇒ bottom volume
-  `w (r0/4)³/10 ≤ vol B_a(X a, r0/4)` (the tree's `w`-form; not PDF 82.1(2)).  Traces of the top
-  `r0/4`-ball come from `trace_start_R_O78` (Ricci bound from claim (C) + `sec ≥ −r0⁻²` on the
-  `3r0/8`-balls), their distance from `dist_trace_boot_R_O78`, and `|Rm|` along them from
-  (Reg-fin K) + (Reg-sec) (`rm_normSq_le_of_sec_O30`, `isRmBoundedBy_of_stage_O36`).
-* `kl82_selected_volume_R_O78`: the regional `kl82_selected_volume_O30`.
-Proof bodies follow O30/CX11 line by line apart from these inputs.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,15 +10,13 @@ noncomputable section
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G2a.** `volume_transfer_of_distance_CX11` with the trace hypothesis only on the top
-`r/4`-ball (the regional trace start produces traces there, not on the whole `r`-ball). -/
 theorem volume_transfer_R_O78 (C : ℝ) :
     ∃ τ₁ : ℝ, 0 < τ₁ ∧ τ₁ ≤ 1 ∧
     ∀ (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
@@ -142,9 +126,6 @@ theorem volume_transfer_R_O78 (C : ℝ) :
   rintro z ⟨q, hq, A, rfl⟩
   exact hcapture q hq A a le_rfl hat
 
-
-/-- **G2b.** Sub-window volume transport from the Reg-input and claim (C) on the window
-(regional `kl82_window_volume_O30`): bottom quarter-ball volume in the tree's `w`-form. -/
 theorem kl82_window_volume_R_O78 (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B₀) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -302,8 +283,6 @@ theorem kl82_window_volume_R_O78 (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ :
           rw [ENNReal.ofReal_add ENNReal.toReal_nonneg (by positivity),
             ENNReal.ofReal_toReal hne]
 
-
-/-- **G2c.** Regional `kl82_selected_volume_O30`. -/
 theorem kl82_selected_volume_R_O78
     (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B₀) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
@@ -396,4 +375,4 @@ theorem kl82_selected_volume_R_O78
   exact ballVolume_recentre_far_O30 (H.stageMetric (H.activeStage s) s)
     (RiemannianMetricComplete.of_compact _) _ x hr0 hρ hρr hx hsecs hquarter
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

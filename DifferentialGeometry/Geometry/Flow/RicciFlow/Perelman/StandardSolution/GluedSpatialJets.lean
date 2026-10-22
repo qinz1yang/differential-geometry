@@ -7,10 +7,10 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -87,4 +87,4 @@ theorem gluedFamily_spatial_gram_jets
       (le_add_of_nonneg_right hτ.le)] at hunion
   exact hunion
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

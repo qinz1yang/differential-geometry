@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -80,7 +80,6 @@ theorem curvatureOperatorRegionPropagationOn_of_fiberRegion_mem
     exact hmat'
   exact ⟨moving, hmovingOrth, hmat''⟩
 
-
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
     {T : ℝ} (hT : 0 < T)
@@ -101,7 +100,6 @@ theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
   refine ⟨metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric 0) x, ?_⟩
   exact curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
     (I := I) (M := M) S hK (basisAt x) (horth0 x) hinit
-
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -160,6 +158,6 @@ theorem curvatureOperatorRegionPropagationOn_timeShift
       rwa [show (t - t0) - 0 = t - t0 by ring] at hmemAt
     exact hmem'
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

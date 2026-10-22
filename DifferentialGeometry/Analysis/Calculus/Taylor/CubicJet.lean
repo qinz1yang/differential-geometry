@@ -2,13 +2,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Operator.Mul
 
-/-!
-# Smooth maps with a prescribed third-order jet
-
-A map of class `C³` near a point agrees to third order (value and three iterated Fréchet
-derivatives) with its cubic Taylor polynomial, which is smooth. Used for jet replacement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,8 +43,6 @@ private theorem cubicJet_symm3' {φ : E → F} {y₀ : E} (hφ : ContDiffAt ℝ 
   have hs := h2.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField])
   exact congrArg (fun L : E →L[ℝ] F => L w) (hs u v)
 
-/-- **Cubic jet replacement.** A map of class `C³` at `y₀` has a smooth companion with the same
-value and the same first three iterated Fréchet derivatives at `y₀`. -/
 theorem exists_contDiff_eq_jet3 {φ : E → F} {y₀ : E} (hφ : ContDiffAt ℝ 3 φ y₀) :
     ∃ ψ : E → F, ContDiff ℝ ∞ ψ ∧ ψ y₀ = φ y₀ ∧ fderiv ℝ ψ y₀ = fderiv ℝ φ y₀ ∧
       fderiv ℝ (fderiv ℝ ψ) y₀ = fderiv ℝ (fderiv ℝ φ) y₀ ∧
@@ -118,8 +109,6 @@ theorem exists_contDiff_eq_jet3 {φ : E → F} {y₀ : E} (hφ : ContDiffAt ℝ 
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Second-order jets of a composition.** If two maps have the same second-order jet at `x₀`,
-so do their compositions with a map of class `C²` at the common value. -/
 theorem jet2_comp_eq (Θ : F → G) {J₁ J₂ : E → F} {x₀ : E} (hΘ : ContDiffAt ℝ 2 Θ (J₁ x₀))
     (hJ₁ : ContDiffAt ℝ 2 J₁ x₀) (hJ₂ : ContDiffAt ℝ 2 J₂ x₀) (h0 : J₁ x₀ = J₂ x₀)
     (h1 : fderiv ℝ J₁ x₀ = fderiv ℝ J₂ x₀)

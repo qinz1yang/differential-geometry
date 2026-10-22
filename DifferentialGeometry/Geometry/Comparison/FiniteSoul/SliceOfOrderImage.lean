@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
 
-/-!
-# Inverse-function-theorem pieces for finite-order slices (lane CMS3-SLICE, group G2)
-
-Ports, at a finite order `k`, of the smooth `ImmersedSlice.lean`, `ConeSlice.lean` and
-`SliceTangent.lean` (`IsEmbeddedSlice.preimage_val_mem_nhds`):
-
-* `IsEmbeddedSliceOfOrder.exists_param`: local `C^k` parametrization of a slice of the model space;
-* `exists_slice_image_ofOrder` (rank-`d` IFT): the image of a small open set under a `C^k` map with
-  injective differential is a `C^k` slice. The tree's finite-order IFT
-  (`Coordinates.exists_partialDiffeomorph_of_contMDiffOn`) needs `k ≠ ∞`; the case `k = ∞` goes
-  through its `_infty` version;
-* `exists_cone_image_ofOrder`: the cone `(x, t) ↦ t • f x` over a transverse `C^k` patch, pushed by a
-  partial diffeomorphism of order `k`, is a `(dim + 1)`-slice;
-* `IsEmbeddedSliceOfOrder.smul_image`: dilations of the model space preserve slices;
-* `IsEmbeddedSliceOfOrder.exists_ball_affine_subset`: a `d`-slice of `E` inside a `d`-dimensional affine
-  subspace `A` contains a relative ball of `A` around each of its points;
-* `IsEmbeddedSliceOfOrder.exists_open_inter_subset` (slice in slice): if `T ⊆ V` are `d`-slices of the
-  carrier then `T` is relatively open in `V` (local uniqueness of slices of equal dimension).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +17,6 @@ section Model
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Local `C^k` parametrization of a slice of the model space** (`k ≠ 0`). -/
 theorem IsEmbeddedSliceOfOrder.exists_param {k : WithTop ℕ∞} (hk : k ≠ 0) {S : Set E} {d : ℕ}
     (hS : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) k d S) {x : E} (hx : x ∈ S) :
     ∃ (L : Submodule ℝ E) (U : Set L) (f : L → E) (W : Set E),
@@ -104,7 +83,6 @@ theorem IsEmbeddedSliceOfOrder.exists_param {k : WithTop ℕ∞} (hk : k ≠ 0) 
   exact ⟨L, U, f, c.source, inferInstance, hdim, hU, h0U, hf, hinj, hfzero,
     c.open_source, hxc, him⟩
 
-/-- **Rank-`d` inverse function theorem, slice form** (`1 ≤ k ≤ ∞`). -/
 theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] {k : ℕ∞} (hk : 1 ≤ k) {f : F → E} {U : Set F} {a : F}
     (hU : IsOpen U) (ha : a ∈ U) (hf : ContDiffOn ℝ k f U)
@@ -213,7 +191,6 @@ theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
   · rw [Submodule.toAffineSubspace_direction]
     exact eD.finrank_eq.symm
 
-/-- **Cone over a transverse patch** (`1 ≤ k ≤ ∞`), pushed by a partial diffeomorphism of order `k`. -/
 theorem exists_cone_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : ℕ∞} (hk : 1 ≤ k)
@@ -242,7 +219,6 @@ theorem exists_cone_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E] [F
   refine ⟨V, hV, haV, hVW.trans inter_subset_left, hVB, ?_⟩
   simpa only [Module.finrank_prod, Module.finrank_self] using hVS.image B hVB
 
-/-- Dilations of the model space preserve slices of every order `k ≤ ∞`. -/
 theorem IsEmbeddedSliceOfOrder.smul_image {k : ℕ∞} {S : Set E} {d : ℕ}
     (hS : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) (k : WithTop ℕ∞) d S) {t : ℝ} (ht : t ≠ 0) :
     IsEmbeddedSliceOfOrder 𝓘(ℝ, E) (k : WithTop ℕ∞) d ((fun x : E => t • x) '' S) := by
@@ -254,7 +230,6 @@ theorem IsEmbeddedSliceOfOrder.smul_image {k : ℕ∞} {S : Set E} {d : ℕ}
   have heq : (P : E → E) '' S = (fun x : E => t • x) '' S := Set.image_congr' (fun _ => rfl)
   rwa [heq] at him
 
-/-- **A `d`-slice inside a `d`-dimensional affine subspace is relatively open in it** (`k ≠ 0`). -/
 theorem IsEmbeddedSliceOfOrder.exists_ball_affine_subset [FiniteDimensional ℝ E]
     {k : WithTop ℕ∞} (hk : k ≠ 0) {S : Set E} {d : ℕ} (hS : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) k d S)
     {A : AffineSubspace ℝ E} (hSA : S ⊆ (A : Set E)) (hd : Module.finrank ℝ A.direction = d)
@@ -351,8 +326,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Slice in slice** (`k ≠ 0`): if `T ⊆ V` are slices of the same dimension, `T` is relatively open
-in `V` near each of its points. -/
 theorem IsEmbeddedSliceOfOrder.exists_open_inter_subset {k : WithTop ℕ∞} (hk : k ≠ 0) {d : ℕ}
     {T V : Set M} (hT : IsEmbeddedSliceOfOrder I k d T) (hV : IsEmbeddedSliceOfOrder I k d V)
     (hTV : T ⊆ V) {x : M} (hx : x ∈ T) :

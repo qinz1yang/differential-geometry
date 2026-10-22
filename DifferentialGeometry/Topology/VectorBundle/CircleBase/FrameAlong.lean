@@ -5,20 +5,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Orthonormal frames along the covering line of the circle (P1a, part 1)
-
-For a smooth Riemannian bundle `V` of rank two over `S¹ = AddCircle 1`, a *frame along the line*
-on an open set `U ⊆ ℝ` is a pair `u : Fin 2 → (t : ℝ) → V t` of sections along the covering map
-`t ↦ (t : S¹)`, smooth on `U` and orthonormal at every `t ∈ U`.
-
-* `exists_orthonormal_along_near`: local frames (Gram–Schmidt of a trivialization frame);
-* `exists_blend_along`: two frames agreeing at `c` are joined, by a rotation through a smooth angle
-  in a window around `c`, into one frame that is the first left of the window and the second right
-  of it;
-* `exists_orthonormal_along_Ioo`: a frame on every bounded interval (real induction).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +22,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Linear combinations, with smooth coefficients, of sections along the covering line that are
-smooth at `t₀` are smooth at `t₀`. -/
 theorem contMDiffAt_along_add_smul {σ τ : (t : ℝ) → V t} {a b : ℝ → ℝ} {t₀ : ℝ}
     (hσ : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), σ t⟩ : TotalSpace F V)) t₀)
@@ -70,7 +54,6 @@ theorem contMDiffAt_along_add_smul {σ τ : (t : ℝ) → V t} {a b : ℝ → �
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Smooth multiples of a section along the covering line. -/
 theorem contMDiffAt_along_smul {σ : (t : ℝ) → V t} {a : ℝ → ℝ} {t₀ : ℝ}
     (hσ : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), σ t⟩ : TotalSpace F V)) t₀)
@@ -82,7 +65,6 @@ theorem contMDiffAt_along_smul {σ : (t : ℝ) → V t} {a : ℝ → ℝ} {t₀ 
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Rotating a pair of smooth sections through a smooth angle keeps it smooth. -/
 theorem contMDiffAt_along_planeRot {u : Fin 2 → (t : ℝ) → V t} {θ : ℝ → ℝ} {t₀ : ℝ}
     (hu : ∀ i, ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), u i t⟩ : TotalSpace F V)) t₀)
@@ -99,7 +81,6 @@ theorem contMDiffAt_along_planeRot {u : Fin 2 → (t : ℝ) → V t} {θ : ℝ �
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Reflecting a pair of smooth sections keeps it smooth. -/
 theorem contMDiffAt_along_planeFlip {u : Fin 2 → (t : ℝ) → V t} {t₀ : ℝ}
     (hu : ∀ i, ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), u i t⟩ : TotalSpace F V)) t₀) (j : Fin 2) :
@@ -112,7 +93,6 @@ theorem contMDiffAt_along_planeFlip {u : Fin 2 → (t : ℝ) → V t} {t₀ : �
     exact h
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)] in
-/-- The inner product of two sections along the line that are smooth at `t₀` is smooth at `t₀`. -/
 theorem contMDiffAt_along_inner {σ τ : (t : ℝ) → V t} {t₀ : ℝ}
     (hσ : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), σ t⟩ : TotalSpace F V)) t₀)
@@ -128,7 +108,6 @@ private theorem contMDiffAt_inv_sqrt {g : ℝ → ℝ} {t₀ : ℝ}
     (Real.contDiffAt_sqrt hpos.ne').inv (Real.sqrt_pos.mpr hpos).ne'
   exact hsq.contMDiffAt.comp t₀ hg
 
-/-- Unit normalization of a nonvanishing vector. -/
 private theorem norm_inv_sqrt_smul {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     {v : W} (hv : v ≠ 0) : ⟪(√⟪v, v⟫_ℝ)⁻¹ • v, (√⟪v, v⟫_ℝ)⁻¹ • v⟫_ℝ = 1 := by
   have hpos : 0 < ⟪v, v⟫_ℝ := real_inner_self_pos.mpr hv
@@ -137,20 +116,16 @@ private theorem norm_inv_sqrt_smul {W : Type*} [NormedAddCommGroup W] [InnerProd
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Every fibre of a rank-two bundle is a plane. -/
 theorem finrank_fiber_eq_two (hF : Module.finrank ℝ F = 2) (b : AddCircle (1 : ℝ)) :
     Module.finrank ℝ (V b) = 2 :=
   (finrank_fiber_eq (F := F) (V := V) b).trans hF
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Every fibre of a rank-two bundle is finite-dimensional. -/
 theorem finiteDimensional_fiber_of_two (hF : Module.finrank ℝ F = 2) (b : AddCircle (1 : ℝ)) :
     FiniteDimensional ℝ (V b) :=
   Module.finite_of_finrank_eq_succ (finrank_fiber_eq_two hF b)
 
-/-- **Local frames along the line.** Near every `t₀` there is a smooth orthonormal frame along
-the covering line. -/
 theorem exists_orthonormal_along_near (hF : Module.finrank ℝ F = 2) (t₀ : ℝ) :
     ∃ U : Set ℝ, IsOpen U ∧ t₀ ∈ U ∧ ∃ u : Fin 2 → (t : ℝ) → V t,
       (∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
@@ -215,10 +190,6 @@ theorem exists_orthonormal_along_near (hF : Module.finrank ℝ F = 2) (t₀ : �
     exact orthonormal_of_inner h00 h11 h01
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)] in
-/-- **Blending two frames along the line.** Two smooth orthonormal frames along the line that agree
-at `c` are joined into one: there are `r > 0` and a frame `w` on
-`U ∩ (-∞, c + r) ∪ U' ∩ (c - r, ∞)` with `w = u` on `(-∞, c - r]` and `w = u'` on `[c + r, ∞)`;
-in between, `w` is `u` rotated through a smooth angle. -/
 theorem exists_blend_along (hF : Module.finrank ℝ F = 2) {U U' : Set ℝ} (hU : IsOpen U)
     (hU' : IsOpen U') {u u' : Fin 2 → (t : ℝ) → V t}
     (hu : ∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
@@ -437,8 +408,6 @@ private theorem exists_align_along_of_pos (hF : Module.finrank ℝ F = 2) {U : S
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- **Aligning a frame at a point.** A smooth orthonormal frame along the line on an open set can be
-rotated and reflected so that it takes a prescribed orthonormal value at a point. -/
 theorem exists_align_along (hF : Module.finrank ℝ F = 2) {U : Set ℝ} (hU : IsOpen U)
     {v : Fin 2 → (t : ℝ) → V t}
     (hv : ∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
@@ -461,8 +430,6 @@ theorem exists_align_along (hF : Module.finrank ℝ F = 2) {U : Set ℝ} (hU : I
         (fun j => (hv j).contMDiffAt (hU.mem_nhds ht)) i).contMDiffWithinAt)
       (fun t ht => orthonormal_planeFlip (hon t ht)) hc hy hneg
 
-/-- **Frames along every interval.** For every `a, T` there is a smooth orthonormal frame along
-the covering line on `(a, T)`. -/
 theorem exists_orthonormal_along_Ioo (hF : Module.finrank ℝ F = 2) (a T : ℝ) :
     ∃ u : Fin 2 → (t : ℝ) → V t,
       (∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞

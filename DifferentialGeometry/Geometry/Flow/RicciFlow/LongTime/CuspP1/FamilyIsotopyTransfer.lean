@@ -2,18 +2,13 @@ import Mathlib.Topology.Homeomorph.Defs
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Maps.OpenQuotient
 
-/-!
-# CP1-D5: transfer of a compactly supported homeomorphism through an open embedding
--/
-
 set_option autoImplicit false
 open Set Function Topology
 noncomputable section
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- extension of a map of `X` to `Y` along `ι`, identity off the range -/
 def extendAlong_CPD5 (ι : X → Y) (e : X → X) : Y → Y := Function.extend ι (ι ∘ e) id
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
@@ -53,8 +48,6 @@ theorem continuous_extendAlong_CPD5 [T2Space Y] {ι : X → Y} (hι : IsOpenEmbe
     filter_upwards [hCι.isOpen_compl.mem_nhds hyC] with z hz
     exact (extendAlong_eq_self_CPD5 hι.injective hsupp hz).symm
 
-/-- A compactly supported homeomorphism of `X` extends along an open embedding `ι : X → Y`
-(`Y` Hausdorff) to a homeomorphism of `Y`, the identity off `ι '' C`. -/
 theorem exists_homeo_extension_CPD5 [T2Space Y] {ι : X → Y} (hι : IsOpenEmbedding ι) {C : Set X}
     (hC : IsCompact C) (e : X ≃ₜ X) (hsupp : ∀ x, x ∉ C → e x = x) :
     ∃ e' : Y ≃ₜ Y, (∀ x, e' (ι x) = ι (e x)) ∧ ∀ y, y ∉ ι '' C → e' y = y := by
@@ -79,4 +72,4 @@ theorem exists_homeo_extension_CPD5 [T2Space Y] {ι : X → Y} (hι : IsOpenEmbe
       simp only [extendAlong_apply_CPD5 hι.injective, Homeomorph.apply_symm_apply]
     · simp only [extendAlong_apply_of_notMem_CPD5 ι _ hr]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

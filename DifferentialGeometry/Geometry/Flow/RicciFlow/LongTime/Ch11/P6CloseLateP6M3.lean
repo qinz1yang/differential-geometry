@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVGlobalP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BcadLateP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureLateP6LT
 
-/-!
-# P6 late 主形的收口版：`hbcad` / `hdist` 消去（O-CH11-P6ANCH3 G4，后缀 `_P6M3`）
-
-`false_of_selection_eventSlab_late_closed_P6M3`：P6LATE 冻结主形 `false_of_selection_eventSlab_late_P6LT`
-去掉 `hdist`、`hbcad` 两个 binder，换成：
-* `hdistQ`（相对 hdist，余量 `L/4`；主形的 `hdist`（余量 `L`）由它推出）；
-* U 侧：`κ Aκ hκ r ρV hρV` + selection 侧 `hroom`（`Tn − r²/2 ≤ σ − L²/R`）、`hdistσ`
-  （`d_σ(O_σ, y) + (L+1)/√R ≤ Aκ r`）+ KAPPA3 形 `hκR` + **全局 seed closure `hclosG`**（DF-1 几何缺口）；
-`hbcad` ⇐ G3 `hbcad_late_of_slice_data_P6M3`（late K 层数据就是主形自己的 binder）+ G4 `hUVG_of_selection_
-P6M3`（selection `hgood` 就是主形自己的 binder，witness 常数 `ε C1' C2'`，`Cgrad := C2'.toNNReal`，
-`0 ≤ C2'` ⇐ `1 ≤ C ≤ C2'`）。其余 binder 与冻结主形逐字。剩余显式 binder 清单见 DELIVERIES 块
-"CH8 C11 (by O-CH11-P6ANCH3) G4"。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,18 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 late 主形收口版**（`_P6M3`）：冻结主形去 `hdist` / `hbcad`，换 `hdistQ` + U 侧数据 + `hclosG`。 -/
 theorem false_of_selection_eventSlab_late_closed_P6M3 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -76,7 +61,7 @@ theorem false_of_selection_eventSlab_late_closed_P6M3 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -212,11 +197,6 @@ theorem false_of_selection_eventSlab_late_closed_P6M3 :
     hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL
     hgood hwin hdist hbcad hsel
 
-/-- consumer（常数层）：收口版给出的 witness 精度阈值 `epsW` 与冻结主形同源（P6LT 的 `epsW`），
-下游（GAPTOP / P6SEL）先取 `ε ≤ epsW` 再取常数 `C`。 -/
-example : ∃ epsW : ℝ, 0 < epsW :=
-  false_of_selection_eventSlab_late_closed_P6M3.{0}.imp fun _ h => h.1
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

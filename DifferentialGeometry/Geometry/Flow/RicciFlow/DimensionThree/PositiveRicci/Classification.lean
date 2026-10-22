@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Compactness.RoundLimit
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness
@@ -14,7 +14,6 @@ noncomputable section
 universe u uE uH
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace HamiltonPositiveRicci
 
@@ -204,8 +203,6 @@ theorem hamilton_admits_constant_positive_sectional_curvature
     (I := I) (M := M) h0omega hM P hD Q hsel hrm hwindow
     hscalar hpinch
 
-
 end HamiltonPositiveRicci
 end RicciFlow
-end PDE
 end DifferentialGeometry

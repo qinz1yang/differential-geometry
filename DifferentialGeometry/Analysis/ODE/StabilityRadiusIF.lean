@@ -3,29 +3,6 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
 
-/-!
-# IMS05 的一维 kernel：沿共形测地线的稳定性不等式 ⇒ 内蕴半径界（O-IFACE G3）
-
-蓝图 IMS05（`master207A.tex` l.18386–18440）与 IAU01（l.18683–18725）：在共形度量
-`ĝ = u² g_Σ` 的极小测地线（`g_Σ` 弧长参数 `s ∈ [0, L]`，`L ≥ r`）上，令 `v = log u`、
-`Q = q + λ + |∇v|²`；由 `q ≥ σ/2`、`λ ≥ 0`、`|∇v| ≥ |v′|` 得逐点 `Q ≥ σ/2 + v′²`。固定端点的
-第二变分给出对所有 `φ ∈ C¹`、`φ(0) = φ(L) = 0`：`0 ≤ ∫₀ᴸ e^{−v} (φ′² − Q φ²) ds`。
-
-本文件把曲面层之后的全部一维论证做成纯分析 kernel：
-* `integrand_le_of_weight_IF`：代换 `φ = e^{v/2} ψ` 后的逐点不等式（配方
-  `−¾ (v′ψ − ⅔ψ′)² ≤ 0`）：`e^{−v}(φ′² − Qφ²) ≤ (4/3) ψ′² − (σ/2) ψ²`；
-* `integral_sin_sq_mul_IF` / `integral_cos_sq_mul_IF`：`∫₀ᴸ sin²(πs/L) = ∫₀ᴸ cos²(πs/L) = L/2`；
-* `mul_sq_le_of_sine_stability_IF`：`0 ≤ ∫₀ᴸ ((4/3)(π/L · cos)² − (σ/2) sin²)` ⇒ `σ L² ≤ 8π²/3`
-  （即蓝图的 `4π²/(3L²) ≥ σ/2`）；
-* `mul_sq_le_of_weighted_stability_IF`：上面的加权稳定性（对所有测试函数）⇒ `σ L² ≤ 8π²/3`；
-* `le_two_pi_sqrt_of_mul_sq_le_IF`：`r ≤ L` ⇒ `r ≤ 2π √(2/(3σ))`（IMS05 的结论）；
-* `two_pi_sqrt_two_div_three_half_lt_eight_IF` 与 `lt_eight_of_weighted_stability_half_IF`：
-  IMS06 用的数值事实 `4π/√3 < 8`，以及 σ = 1/2 时 `L < 8`（排除半径 8 的内蕴球）。
-
-曲面层的归约（特征函数、共形测地线、第二变分）见
-`docs/geometrization/chapter8/design-IFACE-K-transport-20261006.md` §B.3。不引入新结构 / 新 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,8 +10,6 @@ open Real Set intervalIntegral
 
 namespace DifferentialGeometry.Analysis
 
-/-- 代换 `φ = e^{v/2} ψ`、`φ′ = e^{v/2}(ψ′ + (v′/2) ψ)` 后的逐点不等式：
-`Q ≥ σ/2 + v′²` ⇒ `e^{−v}(φ′² − Q φ²) ≤ (4/3) ψ′² − (σ/2) ψ²`。 -/
 theorem integrand_le_of_weight_IF (σ v v' ψ ψ' Q : ℝ) (hQ : σ / 2 + v' ^ 2 ≤ Q) :
     Real.exp (-v) * ((Real.exp (v / 2) * (ψ' + v' / 2 * ψ)) ^ 2 -
         Q * (Real.exp (v / 2) * ψ) ^ 2) ≤ 4 / 3 * ψ' ^ 2 - σ / 2 * ψ ^ 2 := by
@@ -47,7 +22,6 @@ theorem integrand_le_of_weight_IF (σ v v' ψ ψ' Q : ℝ) (hQ : σ / 2 + v' ^ 2
   rw [hrw, hE, one_mul]
   nlinarith [mul_le_mul_of_nonneg_right hQ (sq_nonneg ψ), sq_nonneg (v' * ψ - 2 / 3 * ψ')]
 
-/-- `∫₀ᴸ sin²(π s / L) ds = L / 2`。 -/
 theorem integral_sin_sq_mul_IF {L : ℝ} (hL : 0 < L) :
     ∫ s in (0 : ℝ)..L, Real.sin (π / L * s) ^ 2 = L / 2 := by
   have hc : π / L ≠ 0 := div_ne_zero Real.pi_ne_zero hL.ne'
@@ -57,7 +31,6 @@ theorem integral_sin_sq_mul_IF {L : ℝ} (hL : 0 < L) :
   field_simp
   ring
 
-/-- `∫₀ᴸ cos²(π s / L) ds = L / 2`。 -/
 theorem integral_cos_sq_mul_IF {L : ℝ} (hL : 0 < L) :
     ∫ s in (0 : ℝ)..L, Real.cos (π / L * s) ^ 2 = L / 2 := by
   have hc : π / L ≠ 0 := div_ne_zero Real.pi_ne_zero hL.ne'
@@ -67,8 +40,6 @@ theorem integral_cos_sq_mul_IF {L : ℝ} (hL : 0 < L) :
   field_simp
   ring
 
-/-- 正弦检验函数：`0 ≤ ∫₀ᴸ ((4/3)(π/L · cos(πs/L))² − (σ/2) sin²(πs/L))` ⇒ `σ L² ≤ 8π²/3`
-（蓝图：`4π²/(3L²) ≥ σ/2`）。 -/
 theorem mul_sq_le_of_sine_stability_IF {σ L : ℝ} (hL : 0 < L)
     (h : 0 ≤ ∫ s in (0 : ℝ)..L,
       (4 / 3 * (π / L * Real.cos (π / L * s)) ^ 2 - σ / 2 * Real.sin (π / L * s) ^ 2)) :
@@ -100,8 +71,6 @@ theorem mul_sq_le_of_sine_stability_IF {σ L : ℝ} (hL : 0 < L)
     ring
   linarith
 
-/-- 加权一维稳定性（对所有 `C¹` 测试函数 `φ`，`φ 0 = φ L = 0`）+ 逐点 `Q ≥ σ/2 + v′²`
-⇒ `σ L² ≤ 8π²/3`。测试函数取 `φ = e^{v/2} sin(πs/L)`。 -/
 theorem mul_sq_le_of_weighted_stability_IF {σ L : ℝ} (hL : 0 < L) {v v' Q : ℝ → ℝ}
     (hv : ∀ s, HasDerivAt v (v' s) s) (hv' : Continuous v')
     (hQc : ContinuousOn Q (uIcc 0 L)) (hQ : ∀ s ∈ Icc 0 L, σ / 2 + v' s ^ 2 ≤ Q s)
@@ -149,7 +118,6 @@ theorem mul_sq_le_of_weighted_stability_IF {σ L : ℝ} (hL : 0 < L) {v v' Q : �
   · have h := integrand_le_of_weight_IF σ (v s) (v' s) (ψ s) (ψ' s) (Q s) (hQ s hs')
     simpa only [φ, φ', ψ, ψ', hc] using h
 
-/-- IMS05 的结论形式：`r ≤ L` 且 `σ L² ≤ 8π²/3`（`σ > 0`）⇒ `r ≤ 2π √(2/(3σ))`。 -/
 theorem le_two_pi_sqrt_of_mul_sq_le_IF {σ L r : ℝ} (hσ : 0 < σ) (hL : 0 ≤ L) (hrL : r ≤ L)
     (h : σ * L ^ 2 ≤ 8 * π ^ 2 / 3) : r ≤ 2 * π * Real.sqrt (2 / (3 * σ)) := by
   have hR : 0 ≤ 2 * π * Real.sqrt (2 / (3 * σ)) := by positivity
@@ -162,7 +130,6 @@ theorem le_two_pi_sqrt_of_mul_sq_le_IF {σ L r : ℝ} (hσ : 0 < σ) (hL : 0 ≤
     linarith
   exact hrL.trans (pow_le_pow_iff_left₀ hL hR two_ne_zero |>.mp hL2)
 
-/-- IMS06 的数值事实：`σ = 1/2` 时 `2π √(2/(3σ)) = 4π/√3 < 8`。 -/
 theorem two_pi_sqrt_two_div_three_half_lt_eight_IF :
     2 * π * Real.sqrt (2 / (3 * (1 / 2))) < 8 := by
   have hπ : π < 3.15 := Real.pi_lt_d2
@@ -176,8 +143,6 @@ theorem two_pi_sqrt_two_div_three_half_lt_eight_IF :
         mul_lt_mul_of_pos_left hs (by positivity)
     _ = 8 := by field_simp; ring
 
-/-- IMS06 的一维矛盾：`σ = 1/2` 的加权稳定性在长度 `L` 的区间上成立 ⇒ `L < 8`
-（所以半径 8 的内蕴球不可能落在 `R ≥ 1/2` 的 neck band 里）。 -/
 theorem lt_eight_of_weighted_stability_half_IF {L : ℝ} (hL : 0 < L) {v v' Q : ℝ → ℝ}
     (hv : ∀ s, HasDerivAt v (v' s) s) (hv' : Continuous v')
     (hQc : ContinuousOn Q (uIcc 0 L)) (hQ : ∀ s ∈ Icc 0 L, 1 / 2 / 2 + v' s ^ 2 ≤ Q s)
@@ -188,35 +153,5 @@ theorem lt_eight_of_weighted_stability_half_IF {L : ℝ} (hL : 0 < L) {v v' Q : 
   (le_two_pi_sqrt_of_mul_sq_le_IF (σ := 1 / 2) (by norm_num) hL.le le_rfl
     (mul_sq_le_of_weighted_stability_IF hL hv hv' hQc hQ hstab)).trans_lt
     two_pi_sqrt_two_div_three_half_lt_eight_IF
-
-/-- Consumer（非空性 / 最优性）：`σ = 8π²/(3L²)` 时正弦检验积分恰为 `0`，所以
-`mul_sq_le_of_sine_stability_IF` 的假设可满足，且其界 `σ L² ≤ 8π²/3` 不能改进。 -/
-example {L : ℝ} (hL : 0 < L) :
-    0 ≤ ∫ s in (0 : ℝ)..L, (4 / 3 * (π / L * Real.cos (π / L * s)) ^ 2 -
-      8 * π ^ 2 / (3 * L ^ 2) / 2 * Real.sin (π / L * s) ^ 2) := by
-  have hcos : IntervalIntegrable (fun s : ℝ => 4 / 3 * (π / L * Real.cos (π / L * s)) ^ 2)
-      MeasureTheory.volume 0 L := by
-    apply Continuous.intervalIntegrable
-    fun_prop
-  have hsin : IntervalIntegrable
-      (fun s : ℝ => 8 * π ^ 2 / (3 * L ^ 2) / 2 * Real.sin (π / L * s) ^ 2)
-      MeasureTheory.volume 0 L := by
-    apply Continuous.intervalIntegrable
-    fun_prop
-  have h2 : ∫ s in (0 : ℝ)..L, 8 * π ^ 2 / (3 * L ^ 2) / 2 * Real.sin (π / L * s) ^ 2 =
-      8 * π ^ 2 / (3 * L ^ 2) / 2 * (L / 2) := by
-    rw [intervalIntegral.integral_const_mul, integral_sin_sq_mul_IF hL]
-  rw [intervalIntegral.integral_sub hcos hsin, h2]
-  have h1 : ∫ s in (0 : ℝ)..L, 4 / 3 * (π / L * Real.cos (π / L * s)) ^ 2 =
-      4 / 3 * (π / L) ^ 2 * (L / 2) := by
-    simp_rw [mul_pow]
-    rw [← integral_cos_sq_mul_IF hL, ← intervalIntegral.integral_const_mul]
-    congr 1
-    funext s
-    ring
-  rw [h1]
-  apply le_of_eq
-  field_simp
-  ring
 
 end DifferentialGeometry.Analysis

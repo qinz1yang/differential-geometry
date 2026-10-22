@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementChainBC2
 
-/-!
-# Consumer of the chain-level (Repl_∂): the localized edge region of `M₂` lies in `P_e` (lane
-S-BCF02b, G2)
-
-`BoundaryGaf02ChainE.edgePiece_of_strict_BC2`: a point `q ∈ M₂` of the edge chart `i`
-(`d(q, i) < 100Δρ_i`, `|η_i(q)|, t(q) ≤ 4.01Δ`) on or below the rim `T(q) ≤ 4Δ` lies in
-`P_e = M₂ ∩ X₂`: the chain-level replacement `bcf02_strict_replacement_BC2` gives the `edgeB`
-centre `j` with `ζ_j(q) = 1`, `|η_j(q)| < 2Δ` (so `q ∈ B(j, 100Δρ_j)`), and EDP02's entry
-`edge_entry` puts `q` in `X₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +39,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Bs : BoundaryGaf02BasesV2 C.toChain}
 
 include C in
-/-- **The localized edge region of `M₂` is in `P_e`** (consumer of
-`bcf02_strict_replacement_BC2`). -/
 theorem edgePiece_of_strict_BC2 (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)

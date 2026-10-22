@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry

@@ -4,8 +4,6 @@ import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
 import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
 
-/-! Actual adjustment budgets and coordinate locality, preserving the original cloud data. -/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -171,7 +169,7 @@ theorem projected_adjustment_lt_of_original_cloud
 
 end DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H I : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ H]
@@ -237,7 +235,7 @@ theorem small_marker_segment_bound
   intro z hz
   exact (hh z hz).trans (by nlinarith only [hh z hz, mul_le_mul_of_nonneg_right hEsmall hR])
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Analysis
 

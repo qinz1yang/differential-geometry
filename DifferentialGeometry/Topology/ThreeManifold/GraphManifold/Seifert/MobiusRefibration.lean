@@ -1,60 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-/-!
-# The Möbius circle bundle refibred over `D²(2, 2)`
-
-Packet RG02 of the P1 survey, parts 1 and 2 and the pants coordinates of part 3. The orientable
-circle bundle over the Möbius band (the twisted `I`-bundle over the Klein bottle) is the survey's
-`N = (S¹ × A) / ((z, u) ∼ (-z, u⁻¹))`, `A = J⁻¹ (closedBall 0 3)`, `J u = (3/4) (u + u⁻¹)`. It is
-realized here, without a new quotient construction, inside the lens space `L(4, -1)`, the quotient
-of `S³` by `σ : (w₁, w₂) ↦ (i w₁, -i w₂)` (`mobiusLensGroup = lensSpaceFormGroup 4 (-1)`; `lensPair`
-are the coordinates of `lensCoordinates`, the group acts by `lensUnitAction ε`, `ε ^ 4 = 1`).
-
-Model. With `a = w₁²`, `b = w₂²` the invariant quartic `bundleQuartic = ‖a + b‖² - 4 ‖a - b‖²`
-descends (`lensDescend`) to `L(4, -1)`; its zero level is regular (`mfderiv_sphereQuartic_ne_zero`:
-the Euler identity `dQ(w) w = 4 Q(w)` and the explicit direction `bundleDirection` with
-`dQ = ‖bundleGradient‖²`), so `mobiusBundleSet = {Q ≤ 0}` in the universe lift `mobiusLens` is a
-regular sublevel set and `mobiusBundleCarrier` is a compact carrier, oriented by `L(4, -1)`, whose
-boundary is `{Q = 0}` (`mobiusBundleCarrier_boundary`), the preimage of the circle `‖J‖ = 3`
-(`mobiusBundleSet_isBoundaryPoint_iff_base`). On `{Q ≤ 0}` one has `a ≠ b`.
-The survey's coordinates are `modelPoint = (z, u)`, `z = (a - b) / ‖a - b‖`,
-`u = -(w₁ + w₂) / (w₁ - w₂)`: `joukowski u` is the base point, `σ` acts by
-`modelDeck (z, u) = (-z, u⁻¹)` and `-1 = σ²` trivially, and two points of `{Q ≤ 0} ⊆ S³` have
-the same image in `L(4, -1)` iff their model points agree or differ by `modelDeck`
-(`projection_eq_iff_modelPoint`), and every `(z, u) ∈ S¹ × A` with `u ≠ 0` is a model point
-(`exists_sphere_modelPoint`). So `mobiusBundleSet` is `N` as a set, with the smooth structure of
-`L(4, -1)`.
-
-Seifert structure. The Hopf rotation `ν • (w₁, w₂) = (ν w₁, ν w₂)` commutes with `σ` and descends
-to smooth maps `bundleRotate ν` of `L(4, -1)` and `mobiusBundleRotate ν` of `N`. The base map
-`mobiusBundleBase = J = -(3/2) (a + b) / (a - b)` is smooth (`contMDiff_mobiusBundleBase`; local
-smoothness of descended functions is `contMDiffAt_lensDescend`), takes values in `closedBall 0 3`,
-is onto it (`exists_mobiusBundleBase_eq`), is invariant, and its fibres are the orbits
-(`exists_mobiusBundleRotate_eq`). The stabilizer of a point is `{ν² = 1}` off `J = ±3/2`
-(`mobiusBundleRotate_eq_self_iff`) and `{ν⁴ = 1}` over the cone points `±3/2`, the hole centres of
-`planarModel 3` (`mobiusBundleRotate_eq_self_iff_of_cone`): the two exceptional fibres have
-multiplicity `2`. They are `w₁ = 0` (`J = 3/2`, `u = 1`) and `w₂ = 0` (`J = -3/2`, `u = -1`)
-(`bundleBasePoint_eq_iff_fst`, `modelAnnulusPoint_eq_one_iff` and the `snd`/`neg_one` versions).
-
-Pants coordinates. The fibre coordinate `pantsFibrePoint = w₁ w₂ / ‖w₁ w₂‖` is `σ`-invariant and
-is multiplied by `ν²` under the rotation. On `mobiusPants = {J ∈ planarModel 3}` the map
-`(J, w₁ w₂ / ‖w₁ w₂‖)` is a bijection onto `planarModel 3 × S¹` (`mobiusPantsEquiv`) intertwining
-the rotation with `(ζ, μ) ↦ (ζ, ν² μ)` (`mobiusPantsCoordinates_rotate`); its second coordinate is
-smooth off the exceptional fibres (`contMDiffAt_mobiusBundleFibre`). Smoothness of the inverse, the
-solid-torus charts, the seam slopes `(2, ±1)` and the `TwistedIBundle` assembly are not done here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
@@ -1271,4 +1227,4 @@ theorem mobiusBundleSet_isBoundaryPoint_iff_base (y : mobiusBundleSet.{u}) :
   exact bundleQuartic_eq_zero_iff
     (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero x) hq)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,17 +1,10 @@
 import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
 
-/-! GAF01 (master207B, B:5704) with CFS15's validity thresholds: the three-stage choice of
-`exists_three_stage_adjustment_choice` when each smoothing modulus `Ξ_j` is only known to be
-positive (and to carry CFS15's conclusions) on an interval `(0, θ_j)`. The chosen `Γ_j` then lie
-below `θ_j`, so CFS15 applies at every stage. Proof: run the kernel on `Ξ'_j`, equal to `Ξ_j` on
-`(0, θ_j)` and to `1` elsewhere; `Ξ'_j(Γ_j) < 1/10` forces `Γ_j < θ_j`. -/
-
 set_option autoImplicit false
 open Filter Topology
 
 namespace DifferentialGeometry.Analysis
 
-/-- The modulus truncated at the threshold `θ`: `Ξ` below `θ`, `1` from `θ` on. -/
 noncomputable def truncatedModulus (Ξ : ℝ → ℝ) (θ : ℝ) (Γ : ℝ) : ℝ :=
   if Γ < θ then Ξ Γ else 1
 
@@ -38,9 +31,6 @@ theorem tendsto_truncatedModulus {Ξ : ℝ → ℝ} {θ : ℝ} (hθ : 0 < θ)
   filter_upwards [h] with Γ hΓ
   exact (truncatedModulus_of_lt hΓ).symm
 
-/-- **GAF01's numerical choice below CFS15's thresholds**: as
-`exists_three_stage_adjustment_choice`, with `Ξ_j` positive only on `(0, θ_j)`, and the extra
-conclusion `Γ_j < θ_j` at every stage. -/
 theorem exists_three_stage_adjustment_choice_below (Ξ : Fin 3 → ℝ → ℝ) (θ : Fin 3 → ℝ)
     (hθ : ∀ j, 0 < θ j) (hΞpos : ∀ j Γ, 0 < Γ → Γ < θ j → 0 < Ξ j Γ)
     (hΞ : ∀ j, Tendsto (Ξ j) (𝓝[>] 0) (𝓝 0))

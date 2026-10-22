@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 
-/-!
-# LC87 G10: the final combined family with LC84 edge disk packets
-
-Blueprint 207A, LC87 (local-collapse export certificate) with LC84 (`def:collapse-edge-packet`,
-A:30874) at every edge centre, and LFR33 / LFR44 (the SAME strong-edge family carries ONE distance
-smoothing and the proper disk bundles).
-
-* `LocalChartPacketsD`: `LocalChartPackets` (G9) together with, at every edge centre, an
-  `EdgeDiskPacket` whose underlying `EdgeChart` is the family's own chart (`P.toEdgeChart = c`).
-* `normalized_volume_and_derivatives_LC87`: LPA01's normalized analytic data at a point (volume of
-  the normalized unit ball, curvature-derivative bounds) in the form of LFR28's threshold
-  hypotheses (`ρ(p)⁻² g`, `R < b⁻¹` from `2 b⁻¹ + 2 < a`).
-* `edgeDiskFamily_on_tail_LC87`: the edge block of the G10 producer on one tail member: the
-  kernel `exists_edgeDiskPackets_of_strong_edge_family` (after `b`, taken as the hypothesis `hE`)
-  applied to the tail's finite strong-edge set (empty set handled separately).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -47,10 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The final family with an LC84 `EdgeDiskPacket` over EVERY edge chart of the family**
-(LC87 G10): a `LocalChartPackets` whose edge chart at every edge centre `j` (normalized at `j`,
-with the family's ONE shared smoothing `Fs`) is the `EdgeChart` of an LC84 `EdgeDiskPacket` for
-the closed weak edge set `A` and the scale `ρ/ρ(j)`. -/
 structure LocalChartPacketsD (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
@@ -78,7 +57,6 @@ structure LocalChartPacketsD (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
         (fun x => Fs x / ρ j), P.toEdgeChart = c
 
-/-- LPA01's normalized analytic data at a point in the form of LFR28's threshold hypotheses. -/
 theorem normalized_volume_and_derivatives_LC87 {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) X]
@@ -132,8 +110,6 @@ theorem normalized_volume_and_derivatives_LC87 {X : Type} [mX : MetricSpace X] [
     rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
     exact hd
 
-/-- The edge block of the G10 producer on one tail member: LFR28-ROW2's kernel, specialized to
-the tail's constants, applied to the tail's edge centres. -/
 theorem edgeDiskFamily_on_tail_LC87 {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K : ℕ} {Λ : ℝ≥0}
     (Acurv : ℝ → ℝ)
     (hE :

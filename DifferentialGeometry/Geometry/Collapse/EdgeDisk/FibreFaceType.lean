@@ -20,7 +20,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
   [I.Boundaryless] [T2Space Y] [SigmaCompactSpace Y]
 
-/-- The SAME original closed disk and its boundary become the WHOLE final face fibre. -/
 theorem exists_sameDisk_faceTransport
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)

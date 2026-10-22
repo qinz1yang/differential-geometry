@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RadialLength
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 
-/-!
-# Normal balls of a finite-regularity metric
-
-Let `e` agree with `exp_x` on the `g_x`-ball of radius `ρ > 0`, with `C^r` inverse (`2 ≤ r`). Then
-`dist x (e v) = |v|_{g_x}` and `e.target` is the metric ball of radius `ρ`
-(`expChart_dist_eq_and_target_eq_ball`): the radial geodesics have length `|v|` (speed
-conservation) and every curve leaving a smaller normal ball is long (radial length bound).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   {r : ℕ∞} (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- The radial geodesic has length `|v|`: `dist x (exp_x v) ≤ |v|`. -/
 theorem dist_expMap_le (hr : 1 ≤ r)
     (hnorm : ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
     (x : M) (v : E)
@@ -66,8 +56,6 @@ theorem dist_expMap_le (hr : 1 ≤ r)
   exact (ENNReal.ofReal_le_ofReal_iff (Real.sqrt_nonneg _)).mp hle
 
 omit [IsRiemannianManifold I M] in
-/-- **First exit from a normal ball.** A `C¹` curve from `x` of length `< ρ'` (with `ρ' < ρ`)
-stays inside the `g_x`-ball of radius `ρ'` of a chart agreeing with `exp_x`. -/
 theorem mem_expChart_of_pathELength_lt (hr : 2 ≤ r)
     (hnorm : ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
     {x : M} {ρ : ℝ} (e : OpenPartialHomeomorph E M)
@@ -195,8 +183,6 @@ theorem mem_expChart_of_pathELength_lt (hr : 2 ≤ r)
   have hmono := Manifold.pathELength_mono (I := I) (γ := γ) (le_refl a) hτS.1.2
   exact absurd (hrad.trans hmono) (not_le.mpr hlen)
 
-/-- **Normal balls.** A chart agreeing with `exp_x` on the `g_x`-ball of radius `ρ > 0`, with `C^r`
-inverse, has the metric ball of radius `ρ` as target, and `dist x (e v) = |v|_{g_x}`. -/
 theorem expChart_target_eq_ball_and_dist_eq (hr : 2 ≤ r)
     (hnorm : ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
     {x : M} {ρ : ℝ} (hρ : 0 < ρ) (e : OpenPartialHomeomorph E M)
@@ -206,7 +192,6 @@ theorem expChart_target_eq_ball_and_dist_eq (hr : 2 ≤ r)
     (hsymm : ContMDiffOn I 𝓘(ℝ, E) r e.symm e.target) :
     e.target = ball x ρ ∧ ∀ v ∈ e.source, dist x (e v) = Real.sqrt (g.inner x v v) := by
   have hr1 : 1 ≤ r := le_trans (by norm_num) hr
-  -- curves of small length from `x`
   have hcurve : ∀ y : M, ∀ ρ' : ℝ, 0 < ρ' → ρ' < ρ → dist x y < ρ' →
       y ∈ e.target ∧ g.inner x (e.symm y) (e.symm y) < ρ' ^ 2 := by
     intro y ρ' hρ'0 hρ' hd

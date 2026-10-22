@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : Type u} [mX : MetricSpace X]
@@ -64,4 +64,4 @@ theorem isEdgePoint_of_lipschitz_scale {Y : Type v} [MetricSpace Y]
   exact isEdgePoint_of_recentered_interval hC F G a (inv_pos.mpr hρa)
     (by linarith) hσ' (by linarith) hlength hcontraction hFerror hFdomain hGdomain hGerror
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

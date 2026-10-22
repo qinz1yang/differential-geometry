@@ -1,21 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.CircleBaseHalfChartBCF
 import DifferentialGeometry.Topology.Ehresmann.CircleBaseLabelsBCF
 
-/-!
-# A half chart of the circle-base curve at every point (lane S-BCF03b; BCF03 G7 K-D1..D3 + labels)
-
-`exists_halfChart_at_BCF`: at a point `y` of the base curve `Γ = f '' (Bd ∩ Rc)` of the
-two-dimensional base `B₀` of a circle fibration `f : M → H` (`M` a `3`-manifold) with a circle
-chart `(σ, φ)` at `y` and a corner record `(O, L, ψ)` of the circle-base remainder `C₁ = f '' Rc`
-(face labels `Λ ⊕ Unit`, independent differentials through `f`, `C₁ ∩ O = {ψ ≤ 0}`, zero sets =
-whole-fibre-in-face, all labels whose face contains the fibre belong to `L`): `Γ` has a half chart
-`d` at `y` whose chart coordinate vanishes exactly when `y` is a rim base point `Rb y`.
-
-It combines the label analysis `circleBase_labels_BCF` with the half charts of the corner
-(`exists_halfChart_of_circleCorner_BCF`) and interior (`exists_halfChart_of_circleInterior_BCF`)
-cases.
--/
-
 set_option autoImplicit false
 
 open Set Function Manifold Topology
@@ -31,7 +16,6 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Λ : Type*} [Finite Λ]
 
-/-- **A half chart of the base curve at every point, with the rim base points as its corners.** -/
 theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
     {X Rc Bd M₂ : Set M} {B₀ : Set H} {F : Λ → Set M} {V : Set M} (hRcM : Rc ⊆ M₂)
     (hRsat : ∀ q ∈ X, f q ∈ f '' Rc → q ∈ Rc) (hRcX : Rc ⊆ X) (hB : ∀ q ∈ X, f q ∈ B₀)
@@ -61,7 +45,6 @@ theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
   have hΓB : f '' (Bd ∩ Rc) ⊆ B₀ := by
     rintro _ ⟨q, hq, rfl⟩
     exact hB q (hRcX hq.2)
-  -- the point `φ (0, 1)` of the fibre over `y`
   have hp : φ (0, (1 : Circle)) ∈ X ∩ f ⁻¹' {y} := by
     have hr : φ (0, (1 : Circle)) ∈ range φ := mem_range_self _
     rw [hφr] at hr
@@ -70,7 +53,6 @@ theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
       fun i : L => mvfderiv I (fun q => ψ i.1 (f q)) (φ (0, (1 : Circle))) w := hsurj _ hp
   have hψc : ∀ i : L, ContDiffOn ℝ ∞ (ψ i.1) O' := fun i => (hψ i.1 i.2).1.mono hO'O
   have hψ0 : ∀ i : L, ψ i.1 y = 0 := fun i => (hψ i.1 i.2).2.1
-  -- the points of `C₁ ∩ O'` and the sublevel description
   have hmemC : ∀ y' ∈ O' ∩ B₀, (∀ s ∈ L, ψ s y' ≤ 0) → y' ∈ f '' Rc := by
     intro y' hy' h
     have : y' ∈ f '' Rc ∩ O := by
@@ -83,7 +65,7 @@ theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
     rw [hC₁] at this
     exact this.2 s hs
   by_cases hv : (Sum.inr () : Λ ⊕ Unit) ∈ L
-  · -- a corner: the horizontal and the vertical label
+  ·
     have hne : (⟨Sum.inl ℓ₀, hℓ₀L⟩ : L) ≠ ⟨Sum.inr (), hv⟩ := fun h => by
       have := congrArg Subtype.val h
       exact Sum.inl_ne_inr this
@@ -103,7 +85,7 @@ theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
           · exact h0.le
           · exact hle)
     exact ⟨B, d, hd1, ⟨fun _ => hvR.mp hv, fun _ => hd2⟩⟩
-  · -- an interior point of the curve
+  ·
     have hι : ∀ i : L, i = ⟨Sum.inl ℓ₀, hℓ₀L⟩ := fun i => by
       rcases hLh i.1 i.2 with h | h
       · exact Subtype.ext h

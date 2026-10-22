@@ -4,36 +4,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LargeCapNonR
 
 set_option autoImplicit false
 
-/-!
-# X0：NR′fn ⇐ (SEP-ρ⁺) 序列形 + 时间导数供给（O-CH11-XSUP2，后缀 `_P6XS`）
-
-生成器 `build-logs/scratch/O-CH11-XSUP2/gen/gen_x0.py`。
-* `sepRhoNR_of_sepRhoPlus_P6XS`（PROVED，实例级）：SEPseq body ⇒ NR′ 帧一致晚期形（反证取序列）。
-* `hNRprime_of_sepRho_supply_P6XS`（PROVISIONAL[(SEP-ρ⁺)]）：`∃ Rn mn, SEPseq → hNR′fn(Rn, mn)`。
-SEPseq（`gen/sepseq.txt`，sha256 `b300b9e0…`）是整链唯一的 (SEP-ρ⁺) 假设文本：前缀 = NRPRIME Xtower 前缀逐字
-删 3 条 C 依赖前提；body = (SEP-ρ⁺) 右支 cap 窗（θ₀ = 1/4）、tower 帧按 `ν` 重标号、增长指标解耦
-`∀ m, ∀ᶠ k`（HNOT 对角 `(n+1)` 在任意重标号序列上为假）。SEPFIX 写 `(SEP-ρ⁺)′ ⇒ SEPseq` 的 adapter。
-供给前提逐字 `TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime`（在 hNR′fn 的 `hdiag` 后；由 v8 collar 引擎孪生
-在同一 `T.toChain / F / q` 处用 `hTD` 付）。INTEGRATION + 局部 PROVED（无新 def / Prop）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **(SEP-ρ⁺) 序列形 ⇒ NR′ 帧一致晚期形（XSUP2 适配定理，PROVED，实例级）**：SEPseq 的 body
-（`∀ ν t, t → ∞ ⇒ ∀ m, ∀ᶠ k, cap 窗 ⇒ (m+1)·max (m+1) ρ(t k)⁻² ≤ scale`）⇒ 对任意 `Cbirth > 0`，
-存在 `T₀` 使 `t ≥ T₀` 时 cap 窗（`time e.succ ≤ t`、`age ≤ (1/4)/scale`）内 `ρ(t)⁻² ≤ Cbirth·scale`。
-证明反证取序列：否定 ⇒ 每个 `k` 取 `T₀ = k+1` 的反例，`choose` 得 `ν k`、`t k ≥ k+1`；取 `m + 1 ≥ Cbirth⁻¹`。 -/
 theorem sepRhoNR_of_sepRhoPlus_P6XS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q params : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q params : CutoffParameters}
     {records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
       GeometricCutoffRecord (F.tower.history n).toHistory e params}
     (hseq : ∀ (ν : ℕ → ℕ) (t : ℕ → ℝ), Tendsto t atTop atTop → ∀ m : ℕ,
@@ -87,16 +70,11 @@ theorem sepRhoNR_of_sepRhoPlus_P6XS {P : OrientedThreeStage.{u}} {g : P.Metric}
           mul_le_mul_of_nonneg_left (hmx.trans hs) hC.le
   linarith
 
-/-- **X0（XSUP2；PROVISIONAL[(SEP-ρ⁺)]）**：`∃ Rn mn, SEPseq → hNR′fn(Rn, mn)`。SEPseq = 链中唯一的
-(SEP-ρ⁺) 假设文本（`gen/sepseq.txt`）；hNR′fn 逐字 = X1 `largeCap_crossing_count_of_nonResurgery_SupFn_P6XS`
-的 `hNR` binder。常数：G4a 对 `C` 函数化（`choose`），`Rn Γf := R Γf.Ctime`、`mn Γf := m₀ Γf.Ctime`、
-`ε₀ Γf := ζ₀ Γf.Ctime`；`Cbirth` 为 G4a 绝对常数。X 四子句由 XS1 `xclauses_of_supply_sep_P6XS`
-（供给 `hSUP`，`C := Γf.Ctime`）付，其 (SEP-ρ) 实例不等式由适配定理付。 -/
 theorem hNRprime_of_sepRho_supply_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
     ((
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -127,7 +105,7 @@ theorem hNRprime_of_sepRho_supply_P6XS (P : OrientedThreeStage.{u}) (g : P.Metri
           ((records (ν k) i).static b).neck.scale) →
     ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -321,11 +299,4 @@ theorem hNRprime_of_sepRho_supply_P6XS (P : OrientedThreeStage.{u}) (g : P.Metri
   exact hmain (A.point e₂.succ (hf₂.trans Fin.castSucc_lt_succ.le) hl₂) (A.crossing e₂ hf₂ hl₂)
     b₂ z₂ hz₂a hz₂b hs₂
 
-/-- **consumer（接口对接见证）**：X0 输出的 `hNR′fn(Rn, mn)` 在类型层直接被 X1
-`largeCap_crossing_count_of_nonResurgery_SupFn_P6XS P g Rn mn` 接受（elaboration 即逐字对接检查）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) : True := by
-  obtain ⟨Rn, mn, hN⟩ := hNRprime_of_sepRho_supply_P6XS P g
-  have _hCC := fun hSEP => largeCap_crossing_count_of_nonResurgery_SupFn_P6XS P g Rn mn (hN hSEP)
-  trivial
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

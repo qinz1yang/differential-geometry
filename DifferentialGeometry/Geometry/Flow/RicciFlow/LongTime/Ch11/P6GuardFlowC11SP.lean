@@ -6,34 +6,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# SPINE-A1 G2：guard 分支 traced stage 序列在固定 V 上的反向非负 flow
-
-CODEX-C §3.3 路线 2。完成 Codex WIP `exists_prepared_stage_local_flow_CXSP`
-（`P6StageLocalFlowCXSP.lean`，attempt5 仍 `unknown free variable`，报在主定理头）。
-修法：陈述去掉 `let H` / `let X`（全部 inline），每 n 的 window 数据先作独立 `have`，
-再 `exact` 进固定 V kernel；kernel 照 WIP 私有 kernel 逐字（只去掉一处 `<;>`）。
-
-输入 = 同一 prepared `F` 的 unit traced regions（半径 `(√R)⁻¹`、深度 `θ/R`、`Rm ≤ K R`）、
-`t·R → ∞`、以 traced 中心为 basepoint 按 `R` 归一化的二次 metric convergence（canonical）。
-G59 `exists_prepared_traced_window_pinching_and_jets_CXSP` 付同一 B 的 pinching 与后半窗
-jets；`Λ = (a₀ + t − θ/R)·R ≥ t·R − θ → ∞`，不要求 R 本身发散。
-本叶不消费 TimeCore / hw / Budget / SCRS⁺；不经 RegularSlice。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -41,8 +26,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 固定 V kernel：unit window solutions 的 localPullback 在 Pl 的固定 basepoint 邻域 V 上
-抽出非负曲率算子的反向 flow（与 history carrier 无关；照 `P6StageLocalFlowCXSP` 私有 kernel）。 -/
 theorem exists_local_flow_of_unit_windows_C11SP
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel)
     (θ : ℝ) (hθ : 0 < θ) (Phi : ℝ → ℝ) (hPhi : AdmissiblePinchingFunction Phi)
@@ -195,12 +178,10 @@ theorem exists_local_flow_of_unit_windows_C11SP
   exact ⟨V, hp, hpath, hcompact, N, fun n => (hN' n).1,
     G, hGzero, hGsol, hGnonnegative⟩
 
-/-- **SPINE-A1 G2**：traced stage 序列的二次 metric limit 上，固定 basepoint 邻域 `V` 承载
-匹配 terminal metric 的反向非负曲率 flow（`P6StageLocalFlowCXSP` 主定理的无 `let` 版）。 -/
 theorem guard_stageLocalFlow_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (chain : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = chain.tower) (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K)
     (idx : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (idx n)).toHistory.horizon)
@@ -277,6 +258,6 @@ theorem guard_stageLocalFlow_C11SP
     (fun n => (a₀ + (t n : ℝ) - θ / R n) * R n) hLambdaPos hLambdaTop J hJ hdata
     f hf Pl maps M hcanonical
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

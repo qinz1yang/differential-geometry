@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem

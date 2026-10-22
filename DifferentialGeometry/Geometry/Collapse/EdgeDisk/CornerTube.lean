@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-/-!
-# R0 / R1: the rank-two descended corner chart and the whole corner tube (rim boxes)
-
-Packages R0 (`exists_rankTwo_descended_chart74`) and R1 (`exists_whole_corner_tube74`) of draft 74
-(§3.8 `LabelledCornerTubes`, §5.2 E; disposition D74-14). Blueprint `master207B.tex`, EDP06
-(B:7092–7133: "`(g_i, T)` is a smooth function of `E` ... Its source differential has rank two by
-EDP04, and `E` is a submersion to the two-dimensional `B₁`. Its descended differential on `B₁` is
-therefore invertible") and FDC03 (B:7285–7365, the rim boxes). With `x = T - level`, `y = h_F`, the
-four layers of D74-14:
-
-1. descent — `x`, `y` are pulled back from smooth `T̄`, `h̄` on the base by the circle map `f`;
-2. rank — `d(x, y)` of rank two at one point of the centre fibre gives an invertible descended
-   differential (`EdgeDisk.bijective_of_comp_surjective_of_finrank_eq_two`), hence a descended
-   chart `(T̄, h̄)` by the inverse function theorem (**R0**);
-3. whole-tube shrinking — a closed (e.g. proper) circle map puts the WHOLE preimage of a smaller
-   open base set into any open neighbourhood of the whole centre fibre;
-4. sign model — the three-sided model `V = {y ≤ 0}`, `P = {y ≥ 0, x ≤ 0}`, `M₃ = {x ≥ 0, y ≥ 0}`,
-   given on such a neighbourhood, holds on the WHOLE tube in the chart coordinates (**R1**).
-
-Abstract kernels: an ambient charted space `Y` (model `I`), a base manifold `B` of dimension two
-(model `IB`, boundaryless), a map `f : Y → B`. The binding (circle map `E` onto `B₁`, `T = A/s`,
-`h_F` the zero ratio / slim endpoint coordinate, actual `V`, `P`, `M₃`) is a separate step; the
-sign model on an ambient neighbourhood is an INPUT (rank two alone gives neither the sides nor
-the exclusion of extra branches, D74-14).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,11 +17,6 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
   [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]
 
-/-- **R0 (`exists_rankTwo_descended_chart74`): the descended corner chart.** Let `f : Y → B` be
-differentiable at `x₀`, `B` two-dimensional, and let the pair `(T, h)` agree near `x₀` with `(T̄ ∘
-f, h̄ ∘ f)` for `T̄, h̄` smooth on an open `V ∋ f x₀` (descent). If `d(T, h)(x₀)` is onto `ℝ²` (rank
-two), then `(T̄, h̄)` restricts to a partial diffeomorphism `Φ` of `B` onto an open set of `ℝ²` with
-`f x₀ ∈ Φ.source ⊆ V`. -/
 theorem exists_rankTwo_descended_chart74 (hEB : Module.finrank ℝ EB = 2) {f : Y → B} {x₀ : Y}
     (hf : MDifferentiableAt I IB f x₀) {T h : Y → ℝ} {V : TopologicalSpace.Opens B}
     (hx₀ : f x₀ ∈ V) {Tb hb : B → ℝ} (hTb : ContMDiffOn IB 𝓘(ℝ) ∞ Tb V)
@@ -90,8 +59,6 @@ theorem exists_rankTwo_descended_chart74 (hEB : Module.finrank ℝ EB = 2) {f : 
     exact (hEq hc.1).symm
 
 omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B] in
-/-- **Whole-tube shrinking** (layer 3): for a closed map `f`, an open `N` containing the WHOLE fibre
-over `c₀` contains the whole preimage of an open neighbourhood of `c₀` inside any given open `V`. -/
 theorem exists_open_tube_subset_EFC {f : Y → B} (hf : IsClosedMap f) {N : Set Y} (hN : IsOpen N)
     {c₀ : B} (hfib : f ⁻¹' {c₀} ⊆ N) {V : Set B} (hV : IsOpen V) (hc₀ : c₀ ∈ V) :
     ∃ U : Set B, IsOpen U ∧ c₀ ∈ U ∧ U ⊆ V ∧ f ⁻¹' U ⊆ N := by
@@ -103,14 +70,6 @@ theorem exists_open_tube_subset_EFC {f : Y → B} (hf : IsClosedMap f) {N : Set 
     by_contra hyN
     exact hy.2 ⟨y, hyN, rfl⟩
 
-/-- **R1 (`exists_whole_corner_tube74`): the whole labelled corner tube.** Let `f : Y → B` be
-continuous and closed (whole-circle properness), `B` two-dimensional; `x = T`, `y = h` descend over
-an open `V ∋ c₀` to smooth `T̄`, `h̄` (on the WHOLE preimage of `V`), with `T̄(c₀) = h̄(c₀) = 0`,
-and `d(T, h)` of rank two at one point `x₀` of the centre fibre. Let an open `N ⊇ f⁻¹(c₀)` carry the
-three-sided sign model for sets `Vtx`, `Edg`, `Reg`. Then there is a corner chart `Φ` with `c₀ ∈
-Φ.source ⊆ V`, `Φ(c₀) = (0, 0)`, the whole tube `f⁻¹(Φ.source)` inside `N`, `Φ ∘ f = (T, h)` on the
-tube, and on the WHOLE tube `Vtx = {y ≤ 0}`, `Edg = {y ≥ 0, x ≤ 0}`, `Reg = {x ≥ 0, y ≥ 0}` in the
-chart coordinates. -/
 theorem exists_whole_corner_tube74 (hEB : Module.finrank ℝ EB = 2) {f : Y → B}
     (hfc : Continuous f) (hfcl : IsClosedMap f) {c₀ : B} {T h : Y → ℝ}
     {V : TopologicalSpace.Opens B} (hc₀ : c₀ ∈ V) {Tb hb : B → ℝ}

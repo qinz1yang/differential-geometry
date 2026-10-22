@@ -1,30 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubWindow_S94
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubConsts_S94
 
-/-!
-# CH12-S94 G2 (c): `hsub86N_S94` (tower-history window form; `hscale` the only explicit input)
-
-Assembly: constants (`hsub86N_consts_S94`) + the slice-wise part `hsub86N_window_S94` (scalar trace
-`hsub86N_trace_S87`, per-`w` step `hsub86N_point_S94`, which uses the proved event-time seed `hev_S94`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem hsub86N_S94 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
@@ -98,4 +91,4 @@ theorem hsub86N_S94 {P : OrientedThreeStage.{u}} {g : P.Metric}
     ((regular_iff_slice_S74 hu0 hus).mpr hunev) x0 hr0 hrad hr0A hLu hrcI
     (hAtop s u hus x0 hr0 hrad (ε := 1 / 2) (by norm_num) hvol) (hδT u (hTT₀.trans hTu)) hnom
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

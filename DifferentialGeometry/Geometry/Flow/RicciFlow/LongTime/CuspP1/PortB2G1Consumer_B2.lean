@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskConsumer
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.Relative
 
-/-!
-# S-MY-PORT-B2 G1 consumer：MY-2（C10）三个根定理的型检查与实际使用
-
-G1 = C10（IMS03 tip `66cbb8d61` 的逐字节拷贝）：
-`exists_forwardPhase_pastedDisk`（`Measure/Area/ForwardPhaseDisk`）、
-`exists_relative_phase_correction`（`TracePhaseAnnulus/Relative`）、
-`IMS03Embeddedness.ConsumerAudit.actual_morrey_oriented_forward_phase_splice`
-（`Restriction/OrientedForwardPhaseDiskConsumer`）。
-
-* 三个 `example := @…`：逐字的型检查（陈述与 IMS03 完全一致）。
-* `forwardPhase_pastedDisk_trace_area_B2`：pasted disk 的 trace 不变，面积 = 原面积减去内圆盘
-  面积再加 alternate filling 的面积。
-* `relative_phase_correction_trace_area_B2`：相位校正后 trace 变成 `γ`，面积不变（zero area cost）。
-* `morrey_oriented_splice_competitor_B2`：对 actual Morrey disk 做 oriented splice 得到的 `F`
-  与 `q` 同 trace、同面积、range 落在 `W`、trace 仍是 weak Jordan —— MY-2 要的 competitor。
-  不加任何新前提，所有假设逐字取自 IMS03 的 splice 定理。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,24 +9,14 @@ open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- 逐字型检查：forward-phase paste。 -/
-example := @DifferentialGeometry.Geometry.exists_forwardPhase_pastedDisk
-
-/-- 逐字型检查：relative phase correction。 -/
-example := @DifferentialGeometry.Geometry.exists_relative_phase_correction
-
-/-- 逐字型检查：actual Morrey disk 的 oriented forward-phase splice。 -/
-example := @IMS03Embeddedness.ConsumerAudit.actual_morrey_oriented_forward_phase_splice
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Forward-phase paste 的面积账：trace 不变，`F` 的面积 = `q` 的面积 − 内圆盘面积 + `a` 的面积。 -/
 theorem forwardPhase_pastedDisk_trace_area_B2
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q a : C(closedDisk, M))
     {Lq La : ℝ≥0}
@@ -67,7 +39,6 @@ theorem forwardPhase_pastedDisk_trace_area_B2
     exists_forwardPhase_pastedDisk G q a hqLip haLip hqSmooth hr hrb hb φ hφ hm hp htrace
   exact ⟨F, htr, harea⟩
 
-/-- Relative phase correction 的 zero-area-cost 版本：trace 变成 `γ`，面积不变。 -/
 theorem relative_phase_correction_trace_area_B2
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {v : C(closedDisk, M)} {γ : freeLoop M} {Ku : ℝ≥0}
@@ -85,8 +56,6 @@ theorem relative_phase_correction_trace_area_B2
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- MY-2 competitor：actual Morrey disk `q` 做 oriented forward-phase splice 得到 `F`，
-`F` 与 `q` 同 trace、同面积，range 落在 `W` 内，trace 仍是 weak Jordan。 -/
 theorem morrey_oriented_splice_competitor_B2
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : freeLoop M} {q : C(closedDisk, M)} (hq : IsMorreyDisk G γ q)
@@ -109,4 +78,4 @@ theorem morrey_oriented_splice_competitor_B2
   obtain ⟨-, -, -, -, -, htr, -, -, -, hW, hJ, -, -, -, harea⟩ := hF
   exact ⟨F, htr, harea, hW, hJ⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

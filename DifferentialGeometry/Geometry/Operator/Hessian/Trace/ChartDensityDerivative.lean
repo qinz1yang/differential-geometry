@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem

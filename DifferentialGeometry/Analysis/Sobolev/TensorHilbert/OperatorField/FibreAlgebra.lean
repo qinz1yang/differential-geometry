@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
 import DifferentialGeometry.Analysis.Calculus.Smoothness.BanachAlgebra
 
-
 noncomputable section
 
 open scoped ContDiff Topology
@@ -35,7 +34,6 @@ section Neumann
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {Dom : Type*} [NormedAddCommGroup Dom] [NormedSpace ℝ Dom]
-
 
 theorem contDiffOn_inverseGram_clm
     (g₀ : SmoothRiemannianMetric I M) {s : Set Dom}

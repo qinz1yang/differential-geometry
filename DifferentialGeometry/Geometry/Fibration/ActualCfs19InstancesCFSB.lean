@@ -1,30 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCfs19RowCFSB
 
-/-!
-# CFS19 at the three actual cutoffs of the chain
-
-Blueprint `master207B.tex`, CFS19 (B:3053–3115) and its application remarks (B:3088–3103): the
-gates of the first (source), edge (CFS23) and slim (CFS22) formulas vanish outside the ORIGINAL open
-threshold-`7` cores (the edge one in both `|η_i|` and `t = η_{E'}`, including the retained-marker
-branch; on `{x_ρ > 0}`, which contains the original image). The open cores:
-
-* `cfs19CircleCore_CFSB`: `{p | ∃ j, p ∈ B(c_j, 200ρ_j), ‖η_j(p)‖ < 7}`;
-* `cfs19EdgeCore_CFSB`: `{p | ∃ j, p ∈ B(c_j, 100Δρ_j), |η_j(p)| < 7Δ, t(p) < 7Δ}`;
-* `cfs19SlimCore_CFSB`: `{p | ∃ j, p ∈ B(c_j, 10⁶Δρ_j), |η_j(p)| < 7·10⁵Δ}`;
-
-each is open, projects into the stage cloud, and contains every original point whose image lies in
-the closed support of the stage cutoff. Instances `Gaf02Chain.cfs19_first_CFSB`,
-`cfs19_edge_CFSB`, `cfs19_slim_CFSB`: the fixed-data tolerance `κ` (CFS19's first clause) with the
-original-core localization and the CFS16 half-tube (second clause).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,17 +33,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The ORIGINAL open threshold-`7` circle core. -/
 def cfs19CircleCore_CFSB : Set X :=
   {p | ∃ j : L.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
     ‖cgpCoord L Z (.inl j) p‖ < 7}
 
-/-- The ORIGINAL open threshold-`7` edge core (both `|η_j|` and `t`). -/
 def cfs19EdgeCore_CFSB : Set X :=
   {p | ∃ j : L.edge.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
     |L.edge.coord j.1 p| < 7 * Δ ∧ cgpHeight L p < 7 * Δ}
 
-/-- The ORIGINAL open threshold-`7·10⁵Δ` slim core. -/
 def cfs19SlimCore_CFSB : Set X :=
   {p | ∃ j : L.slim.finite_centres.toFinset, p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
     |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 7 * (10 ^ 5 * Δ)}
@@ -116,9 +95,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **CFS19 at the first (source) cutoff** `ψ₁`: a fixed-data `κ ≤ 3Σ₁/10`; every `f` with
-`|f − F| ≤ κρ` has its closed support of `ψ₁` only over the open circle core, with `f(p)` in the
-CFS16 half-tube of the original centre. -/
 theorem cfs19_first_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * S 0 / 10 ∧
       ∀ f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
@@ -148,9 +124,6 @@ theorem cfs19_first_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [mem_ball, dist_eq_norm]
   linarith
 
-/-- **CFS19 at the edge cutoff** `ψ₂` (CFS23, on `O = {x_ρ > 0}`): a fixed-data `κ ≤ 3Σ₂/10`; every
-`f` with `|f − F| ≤ κρ` maps into `O`, and its relative closed support of `ψ₂` lies only over the
-open edge core, with `f(p)` in the CFS16 half-tube of the original centre. -/
 theorem cfs19_edge_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * S 1 / 10 ∧
       ∀ f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
@@ -194,9 +167,6 @@ theorem cfs19_edge_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [mem_ball, dist_eq_norm]
   linarith
 
-/-- **CFS19 at the slim cutoff** `ψ₃` (CFS22): a fixed-data `κ ≤ 3Σ₃/10`; every `f` with
-`|f − F| ≤ κρ` has its closed support of `ψ₃` only over the open slim core, with `f(p)` in the
-CFS16 half-tube of the original centre. -/
 theorem cfs19_slim_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * S 2 / 10 ∧
       ∀ f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),

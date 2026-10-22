@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -78,7 +78,7 @@ theorem operatorFieldComposition_h2_h2_to_h2_uniform_bound
             (C * A * B) ^ 2 := by
   classical
   obtain ⟨Cg, hCg, hgrid⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.grid_rs_uniform
+    DifferentialGeometry.RicciFlow.grid_rs_uniform
       (I := I) (M := M) hDim gBase hΛ r p c r
   let D : ℝ := ∑ i ∈ Finset.range 3, operatorFieldApplicationGdiag (E := E) i
   have hD : 0 ≤ D := by
@@ -181,7 +181,7 @@ theorem operatorFieldApplication_h23_h2_uniform
               ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U‖ := by
   classical
   obtain ⟨K, hK⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_uniform_curvature_action_parameters
+    DifferentialGeometry.RicciFlow.exists_uniform_curvature_action_parameters
       (I := I) (M := M) gBase hΛ
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 0 3 2
@@ -282,6 +282,6 @@ theorem operatorFieldApplication_h23_h2_uniform
       dsimp only [C, Q, B, Ch]
       ring
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

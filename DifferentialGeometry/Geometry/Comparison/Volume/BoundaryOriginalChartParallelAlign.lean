@@ -27,7 +27,6 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
   [IsManifold I₂ ∞ M₂] [IsManifold I₂ 1 M₂] [T2Space M₂]
 
-
 private theorem x124_chartTangent_cast
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -38,7 +37,6 @@ private theorem x124_chartTangent_cast
   rfl
 
 omit [IsManifold I₁ 1 M₁] in
-/-- Pull back a smooth parallel field along any curve in the target patch. -/
 theorem partialIsometry_pullback_parallel_on_target
     (g : SmoothRiemannianMetric I₁ M₁) (h : SmoothRiemannianMetric I₂ M₂)
     (Φ : PartialDiffeomorph I₁ I₂ M₁ M₂ ∞)

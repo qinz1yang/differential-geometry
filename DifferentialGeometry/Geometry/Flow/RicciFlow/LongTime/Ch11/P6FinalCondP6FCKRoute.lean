@@ -1,32 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteHIFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteHICondP6CD
 
-/-!
-# final slab 条件化 kernel（二）：条件形 K-route 收口（O-CH11-FINCOND G1b，后缀 `_P6FC`）
-
-* final 条件桥 `tracedC_final_P6FC` / `hwitC_seq_final_P6FC` / `hbcadC_seq_final_P6FC`：P6CD
-  `*_of_eventPrefix_P6CD` 的 final 孪生（E → K traced 用 `isTracedRegion'_final_P6M`，结论逐点用
-  `hwit_final_P6M` / `hbcad_final_P6M`）；
-* `false_of_selection_finalSlab_lateHI_prefix_cond_P6FC`：HCLOSEF final prefix 主形的条件形（G4′ 条件 driver），
-  消掉 final closed 主形的 (TR) 循环。
-由 build-logs/scratch/O-CH11-FINCOND/g1b.py 从 tracked 文本生成（证明体逐字，改动处见 docstring）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
@@ -38,7 +27,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-/-- final 截断 history `Hs` 层 traced region（沿任意 filter）⇒ K 层（同半径 / 深度 / 曲率界；`_P6FC`）。 -/
 theorem tracedC_final_P6FC
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
@@ -51,8 +39,6 @@ theorem tracedC_final_P6FC
     (Hs n) (hHs n)
     (ts n) (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-/-- **`_P6FC`（序列 `hwitC`，final 层）**：K 层条件形 witness ⇒ final 截断 `Hs` 层条件形
-（driver 第二版 `hwitC` 逐字；P6CD event 版的 final 孪生）。 -/
 theorem hwitC_seq_final_P6FC
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
@@ -96,8 +82,6 @@ theorem hwitC_seq_final_P6FC
     (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-/-- **`_P6FC`（序列 `hbcadC`，final 层）**：K 层条件形 BCAD ⇒ final 截断 `Hs` 层条件形
-（driver 第二版 `hbcadC` 逐字；P6CD event 版的 final 孪生）。 -/
 theorem hbcadC_seq_final_P6FC
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
@@ -165,7 +149,6 @@ theorem hbcadC_seq_final_P6FC
 
 end Seq
 
-/-- 标量按 stage 指标搬运（`m = m'`、度量 `g = stageMetric m v`、`HEq` 点）。 -/
 private theorem scalar_congr_P6FCH (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
@@ -175,7 +158,6 @@ private theorem scalar_congr_P6FCH (H : ObservedHistory.{u}) {m m' : Fin (H.even
   obtain rfl := eq_of_heq hp
   rfl
 
-/-- 基点标量：final 截断 history `E` 层 = K 层（同实时刻、`HEq` 点）。 -/
 private theorem scalar_eq_final_P6FCH (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
@@ -194,13 +176,6 @@ private theorem scalar_eq_final_P6FCH (K : RetainedCoreHistory.{u})
   rw [hττ]
   exact scalar_congr_P6FCH K.toHistory hidx τ' _ hmet p p' hp
 
-/-- **`_P6FC`（K-route 收口，late records，prefix 形数据，final slab，条件形）**：HCLOSEF
-`false_of_selection_finalSlab_lateHI_prefix_P6HF` 的条件形
-（P6CD `false_of_selection_eventSlab_lateHI_prefix_cond_P6CD` 的 final 孪生）：trace-local
-`hwit / hderivK / hbcad` 换条件形 `hwitC / hderivKC / hbcadC`（binder 与 P6CD 逐字），
-只在已控深度（traced region 沿同一子列）取值；driver 换 `exists_subseq_htraced_extendAt_lateHI_cond_P6CD`
-（`(H, G, s)` 泛型，`s := horizon`），E 层条件前提由 `hwitC_seq_final_P6FC / hbcadC_seq_final_P6FC` 拉回；
-P6D G2 沿 `ψ` 的 `hwit / hderivK` 由 `hallK T` 取 `A := 2D` 喂条件形。证明其余逐字。 -/
 theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -377,7 +352,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
   subst hKh
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
-  -- E 层（`Hs n` = final 截断 history）的基点对象
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
@@ -398,7 +372,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  -- 1. lateHI kernel 在 E 上给 htraced（E 层 trace-local 前提由 final 桥从 K 层拉回）
   obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond_P6CD
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -411,10 +384,8 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
     (hkappa_seq_final_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
     (hwitC_seq_final_P6FC hHs' hσ' hysK hwitC)
     (hbcadC_seq_final_P6FC hHs' hσ' hysK hbcadC)
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_final_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
@@ -446,14 +417,9 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
 
-/-- consumer（常数层）。 -/
-example : ∃ epsW : ℝ, 0 < epsW :=
-  false_of_selection_finalSlab_lateHI_prefix_cond_P6FC.{0}.imp fun _ h => h.1
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

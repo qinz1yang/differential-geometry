@@ -5,41 +5,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTr
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskOrientedIsotopy
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §3 K4–K7, binding G6): the per-end rim charts
-
-Lane FC39-G-RIMBOXc, dispositions D62-3 (b)–(i). At the end `b` of the new flow handle of an
-interval component `i` (`FC39GRimFlowEdgeHandle.lean`; `e = endpointEquiv (i, b)`):
-
-* the raw-tube box at the central rim FIRST (tube lemma, D62-3 (g));
-* the end profile `q (s) = descended_e (proj (F (θ₀, 0, endCoord b s)))` (`q 0 = 0` by `face_eq` at the
-  rim, `q ≥ 0` inward by `edge_side`, `q' 0 ≠ 0` by `descended_regular`; D62-3 (d)) and its scaled
-  inverse `τ` (G3);
-* the scale `lam` frozen LAST (D62-3 (e)): below the profile scale, the corner-chart scale
-  (`exists_cornerChartScale_GRIM`, D62-3 (h)), `δ/4` and `η/4`;
-* the rim chart `χ (θ, x, y) = F (θ, lam x, endCoord b (τ y))` (the SAME flow at both ends,
-  D62-3 (c)) as a partial diffeomorphism on `S¹ × rimBox 2`, with `rim_proj`, `target_full` (fibre
-  clopen argument), `rim_label`, `RimProductAt` (a short proof from the inner matching
-  `Hm (w, t) = Fl_t (C w)`, D62-3 (b)), the closure in `safe.corner e` (compact tube over the closed
-  box, D62-3 (i)), `height_eq`, `horizontal_eq`, target in the raw tube.
-
-* `FC39PreparedV2.exists_endRimChart_GRIM` — the per-end kernel on an abstract boundaryless slab;
-* `FC39PreparedV2.exists_handleRimCharts_GRIM` — the binding (= planned statement (B) of
-  `build-logs/scratch/FC39-G-RIMBOX/TargetsHandleChart.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsRCB_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -48,8 +25,6 @@ local instance diskSmoothRCB_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-
-/-! ## `endCoord` arithmetic -/
 
 theorem endCoord_zero_GRIM (b : Bool) : endCoord b 0 = ((iccEnd b : Icc (0 : ℝ) 1) : ℝ) := by
   cases b <;> simp [endCoord, iccEnd]
@@ -166,8 +141,6 @@ section PerEnd
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ Y]
 
-/-- **The per-end rim chart (sheet §3 K4–K7)** on an abstract boundaryless slab `Y` mapped into the
-edge source by `j` and into the carrier by the partial diffeomorphism `ι` (= `j` on all of `Y`). -/
 theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (i : Fin Pr.rows.edgeModels.intervalCount)
     (b : Bool) {V : Set Pr.rows.edge.Base} (hV : IsOpen V) {φ : Pr.rows.edge.Base → ℝ}
@@ -242,7 +215,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
   have he1 : e.1 = Pr.rows.edgeModels.intervalBase i (iccEnd b) :=
     Pr.rows.edgeModels.endpointEquiv_apply i b
   have hecb : e.1 ∈ Pr.rows.edge.cbase := Pr.rows.edge.frontier_cbase_subset e.2
-  -- the axial coordinate and the height on the slab
   have hg : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) ∞
       (fun y : Y => φ (Pr.rows.edge.proj (j y))) := fun y =>
     (hφ.contMDiffAt (hV.mem_nhds (hjV y))).comp y ((Pr.rows.edge.proj_smooth.comp hj) y)
@@ -261,7 +233,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
       (isOpen_Ioo.preimage (continuous_snd.comp continuous_snd))
   have hwin0 : ∀ s : ℝ, |s| < ε / 2 → endCoord b s ∈ Ioo (-(ε / 2)) (1 + ε / 2) :=
     fun s hs => endCoord_mem_window_GRIM b hs
-  -- (1) the central rim is the old end rim of the handle
   have hcentral : ∀ θ : Circle, F (θ, (0, endCoord b 0)) = Hm (circleRimPoint θ, iccEnd b) := by
     intro θ
     have hw : 1 - δ < ‖((circleRimPoint θ : ClosedCell 2) : EuclideanSpace ℝ (Fin 2))‖ := by
@@ -292,7 +263,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     have : x' = j (F (θ, (0, endCoord b 0))) := Subtype.ext hx'e
     rw [← this]
     exact hx'1
-  -- (2) the raw-tube box at the central rim (D62-3 (g))
   have hFcont : ContinuousOn (fun q => (j (F q) : W.Carrier)) ΩF :=
     (continuous_subtype_val.comp hj.continuous).comp_continuousOn hFsm.continuousOn
   have hTo : IsOpen (Pr.rows.circle.tube (Pr.rows.labelledTubes.base e)) :=
@@ -305,7 +275,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     exact hfibTube (hrimFib ▸ hcentralRim θ)
   obtain ⟨η, hη, hbox⟩ := exists_tube_box_GRIM (fun q => (j (F q) : W.Carrier)) hΩF hFcont hTo
     ((0 : ℝ), endCoord b 0) hz₀
-  -- the descended equation on the raw tube
   have hdesc : ∀ y : Y, (j y : W.Carrier) ∈ Pr.rows.circle.tube (Pr.rows.labelledTubes.base e) →
       Pr.rows.slim.residualFn (Pr.rows.junctions.horizontal e) (j y) =
         Pr.rows.labelledTubes.descended e (Pr.rows.edge.proj (j y)) := by
@@ -314,7 +283,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     obtain ⟨hx, hxe⟩ := Pr.rows.labelledTubes.descended_eq e y' hy'
     have h1 : (⟨(y' : W.Carrier), hx⟩ : Pr.rows.edge.source) = j y := Subtype.ext hy'e
     rw [← hy'e, hxe, h1]
-  -- (3) the end profile
   set δ₀ : ℝ := min η (ε / 2) with hδ₀def
   have hδ₀ : 0 < δ₀ := lt_min hη (div_pos hε (by norm_num))
   have hδ₀η : δ₀ ≤ η := min_le_left _ _
@@ -364,11 +332,9 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     have hs1 : s < 1 := lt_of_lt_of_le hs.2 (min_le_right _ _)
     have hsε : |s| < ε / 2 := by rw [abs_of_pos hs.1]; exact hsδ.trans_le hδ₀ε
     set x := j (F ((1 : Circle), ((0 : ℝ), endCoord b s))) with hx
-    -- in the raw tube
     have hxT : (x : W.Carrier) ∈ Pr.rows.circle.tube (Pr.rows.labelledTubes.base e) :=
       (hbox 1 0 (endCoord b s) (by rw [sub_zero, abs_zero]; exact hη)
         (by rw [endCoord_sub_zero_GRIM, abs_of_pos hs.1]; exact hsδ.trans_le hδ₀η)).2
-    -- on the vertical face of the component
     have hxlev : Pr.rows.edge.height x = Pr.rows.edge.level := by
       have h := (hFval _ (hγΩ s hsε).1 (hγΩ s hsε).2).2
       simp only [neg_zero] at h
@@ -397,9 +363,7 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     ha (fun s hs => by
       rw [hφγ s (rcb_interval_abs hs hδ₀ε), endCoord_affine_GRIM])
     (by rw [hγ0]; exact Pr.rows.labelledTubes.descended_regular e) hdγ0 hpos hδ₀
-  -- (4) the corner chart
   obtain ⟨l₂, hl₂, hcorner⟩ := Pr.exists_cornerChartScale_GRIM safe e
-  -- (5) the scale, frozen LAST (D62-3 (e))
   set lam : ℝ := min (min l₁ l₂) (min (δ / 4) (η / 4)) with hlamdef
   have hlam : 0 < lam := lt_min (lt_min hl₁ hl₂) (lt_min (div_pos hδ0 (by norm_num)) (div_pos hη (by norm_num)))
   have hlam1 : lam ≤ l₁ := (min_le_left _ _).trans (min_le_left _ _)
@@ -415,7 +379,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     exact abs_lt.mpr
       ⟨by linarith only [(hτy y hy).2.2.1, hδ₀],
         by linarith only [(hτy y hy).2.2.2, hδ₀]⟩
-  -- (6) the scaled rim parametrization
   have hτw : ∀ y ∈ Icc (-3 : ℝ) 3, endCoord b (τ y) ∈ Ioo (-(ε / 2)) (1 + ε / 2) := fun y hy =>
     hwin0 _ ((hτabs y hy).trans_le hδ₀ε)
   obtain ⟨hGsm, hGinj, hGimm, hGval⟩ :=
@@ -425,7 +388,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
   set G := rimParam_GRIM Fl C 1 ∘ rimReparam_GRIM lam τ b with hGdef
   have hIcc3 : ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 3 → p.2.2 ∈ Icc (-3 : ℝ) 3 := fun p hp =>
     ⟨(abs_lt.mp hp.2).1.le, (abs_lt.mp hp.2).2.le⟩
-  -- (7) the points of the parametrization
   have hGtube : ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 3 →
       (j (G p) : W.Carrier) ∈ Pr.rows.circle.tube (Pr.rows.labelledTubes.base e) := by
     intro p hp
@@ -465,7 +427,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     refine ⟨hxd, ?_⟩
     rw [hpr, hκv]
     rfl
-  -- (8) the rim chart
   have h23 : ∀ v : ℝ × ℝ, v ∈ rimBox 2 → v ∈ rimBox 3 := fun v hv =>
     ⟨hv.1.trans (by norm_num), hv.2.trans (by norm_num)⟩
   obtain ⟨χ, hχs, hχv⟩ := exists_rimChart_of_param_GRIM ι hιs G
@@ -488,10 +449,8 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     have h1 : (⟨χ p, heq ▸ hxd⟩ : Pr.rows.circle.domain) = ⟨j (G p), hxd⟩ := Subtype.ext heq
     rw [h1]
     exact hpr
-  -- target_full (D62-3 (g))
   have htarget : χ.target = Pr.rows.circle.tube (κ '' rimBox 2) :=
     rcb_target_of_projection Pr κ χ hκs hχs hχproj
-  -- the central circle
   have hχ0 : ∀ θ : Circle, χ (θ, (0, 0)) = H.map (circleRimPoint θ, iccEnd b) := by
     intro θ
     rw [hχj (θ, (0, 0)) ⟨by norm_num, by norm_num⟩, hHm]
@@ -499,7 +458,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     change F (rimReparam_GRIM lam τ b (θ, ((0 : ℝ), (0 : ℝ)))) = _
     simp only [rimReparam_GRIM, mul_zero, hτ0]
     exact hcentral θ
-  -- RimProductAt: a short proof from the inner matching (D62-3 (b))
   have hplane : ∀ θ : Circle, ‖planeOfCircle θ‖ = 1 := by
     intro θ
     unfold planeOfCircle
@@ -540,7 +498,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
         simp only
         rw [hpol, flowExt_of_mem_GRIM Fl hCw]
       rw [hχj (θ, (x, y)) hxy, hHm, hG]
-  -- the closure lies in the safe tube (D62-3 (i))
   have hbox2 : ∀ v ∈ Icc (-2 : ℝ) 2 ×ˢ Icc (-2 : ℝ) 2, |v.1| ≤ 3 ∧ |v.2| ≤ 3 := fun v hv =>
     ⟨abs_le.mpr (rcb_widen_Icc hv.1), abs_le.mpr (rcb_widen_Icc hv.2)⟩
   have hclos : closure χ.target ⊆ safe.corner e := by
@@ -565,14 +522,12 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
       rintro _ ⟨v, hv, rfl⟩
       exact (hκbox v (hbox2 v hv).1 (hbox2 v hv).2).2
     exact (closure_minimal hsub1 hT2c.isClosed).trans hsub2
-  -- the target lies in the raw tube
   have hraw : χ.target ⊆ Pr.rows.labelledTubes.tube e := by
     rw [htarget]
     apply Pr.rows.circle.tube_mono_GSAFE
     rintro _ ⟨v, hv, rfl⟩
     have h := hκsrc v (h23 v hv)
     rwa [Pr.rows.labelledTubes.chart_source e] at h
-  -- rim_label
   have hlabel : χ '' {p | p.2 = (0, 0)} =
       (fun x : ClosedCell 2 => H.map (x, iccEnd b)) '' diskRim := by
     ext x
@@ -584,7 +539,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     · rintro ⟨w, hw, rfl⟩
       obtain ⟨θ, rfl⟩ := exists_circleRimPoint_eq hw
       exact ⟨(θ, (0, 0)), rfl, hχ0 θ⟩
-  -- height and horizontal equations
   have hheight : ∀ p ∈ χ.source, ∃ hx : χ p ∈ Pr.rows.edge.source,
       Pr.rows.edge.height ⟨χ p, hx⟩ - Pr.rows.edge.level = lam * p.2.1 := by
     intro p hp
@@ -605,8 +559,6 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
 
 end PerEnd
 
-/-- **G6: the new handle of component `i` with, at each end, its corner chart and rim chart**
-(planned statement (B) of `build-logs/scratch/FC39-G-RIMBOX/TargetsHandleChart.lean`). -/
 theorem FC39PreparedV2.exists_handleRimCharts_GRIM (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (i : Fin Pr.rows.edgeModels.intervalCount) :
     ∃ H : EdgeHandle W,
@@ -676,4 +628,4 @@ theorem FC39PreparedV2.exists_handleRimCharts_GRIM (Pr : FC39PreparedV2 W E)
     (edgeSlabIncl_GRIM Pr.rows.edge V hV) hj (fun y => y.2.1.snd) ι hιs (fun y => hιv y) H Hm hHm
     (hrim (iccEnd b)) Fl C hδ0 hδ1 hδr hFl hFlP hFlB hC hCinj hCimm hCP hCU hHmC
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

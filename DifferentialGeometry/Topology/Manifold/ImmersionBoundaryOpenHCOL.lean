@@ -2,28 +2,6 @@ import Mathlib.Geometry.Manifold.Immersion
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
 
-/-!
-# Equal-dimension immersions are open at boundary points that go to boundary points
-(lane S-COLLAR, G1, suffix `_HCOL`)
-
-The tree has the boundaryless inverse function theorem (`isOpen_range_of_isImmersion`, …); the
-half-collar of a boundary torus needs the boundary version.  The immersion chart data of Mathlib
-(`IsImmersionAtOfComplement`) already says that in the extended charts `f` is the LINEAR map
-`Lc = h.equiv (·, 0)` on the target of the domain chart.  So openness of `f` at `x` reduces to one
-statement about `Lc` and the ranges of the two models:
-
-* `half_space_reflect_HCOL` (pure linear algebra): a linear isomorphism `L` with
-  `ℓ₂ (L p) = 0 = ℓ₁ p` that maps the inner cone of `{ℓ₁ ≥ 0}` at `p` into `{ℓ₂ ≥ 0}` satisfies
-  `0 ≤ ℓ₂ (L z) → 0 ≤ ℓ₁ z` for ALL `z`;
-* `IsImmersionAtOfComplement.nhds_le_map_HCOL` (filter form of the chart argument): if
-  `Lc '' range I ∈ 𝓝[range J] (Lc (chart x))` then `𝓝 (f x) ≤ map f (𝓝 x)`;
-* **`IsImmersionAt.nhds_le_map_of_halfSpace_HCOL`**: models whose range is `univ` or a closed
-  half-space (`𝓡∂ n`, `torusModel.prod (𝓡∂ 1)`, …), equal dimension, and `x` a boundary point only
-  if `f x` is one ⟹ `f` is open at `x` (`𝓝 (f x) ≤ map f (𝓝 x)`).
-
-No hypothesis restates the conclusion; every hypothesis is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,9 +13,6 @@ namespace Manifold
 
 universe u
 
-/-- **Linear algebra of half-spaces.**  A linear isomorphism `L : E ≃ F` that sends the inner cone
-of `{ℓ₁ ≥ 0}` at a boundary point `p` (with `L p` on `{ℓ₂ = 0}`) into `{ℓ₂ ≥ 0}` reflects the
-half-spaces: `0 ≤ ℓ₂ (L z) → 0 ≤ ℓ₁ z`. -/
 theorem half_space_reflect_HCOL {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F]
     [Module ℝ F] (ℓ₁ : E →ₗ[ℝ] ℝ) (ℓ₂ : F →ₗ[ℝ] ℝ) (L : E ≃ₗ[ℝ] F) (hℓ₁ : ℓ₁ ≠ 0)
     (hℓ₂ : ℓ₂ ≠ 0) (p : E) (hp : ℓ₂ (L p) = 0)
@@ -93,9 +68,6 @@ variable {E : Type*} {E'' : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   {f : M → N} {x : M}
 
-/-- **Filter form of the chart argument.**  If in the immersion charts at `x` the linear map `Lc`
-(equal to `h.equiv (·, 0)`) satisfies `Lc '' range I ∈ 𝓝[range J] (Lc (chart x))`, then `f` is open
-at `x`: `𝓝 (f x) ≤ map f (𝓝 x)`. -/
 theorem IsImmersionAtOfComplement.nhds_le_map_HCOL {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (h : IsImmersionAtOfComplement F I J ∞ f x) (Lc : E ≃L[ℝ] E'')
     (hLc : ∀ z, Lc z = h.equiv (z, 0))
@@ -135,8 +107,6 @@ theorem IsImmersionAtOfComplement.nhds_le_map_HCOL {F : Type*} [NormedAddCommGro
   rw [h1, h2]
   exact nhdsWithin_le_of_mem hR
 
-/-- The complement of an equal-dimension immersion is trivial: `h.equiv (·, 0)` is a continuous
-linear isomorphism `E ≃L E''`. -/
 theorem IsImmersionAtOfComplement.exists_linearEquiv_HCOL {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'']
     (h : IsImmersionAtOfComplement F I J ∞ f x) (hdim : Module.finrank ℝ E = Module.finrank ℝ E'') :
@@ -149,9 +119,6 @@ theorem IsImmersionAtOfComplement.exists_linearEquiv_HCOL {F : Type*} [NormedAdd
     rw [LinearMap.linearEquivOfInjective_apply]
     rfl⟩
 
-/-- **Openness at a point, half-space models.**  `I`, `J` are models with corners whose ranges are
-`univ` (for `J`) or closed half-spaces `{ℓ ≥ 0}`, of equal finite dimension; `f` is an immersion at
-`x`, and `x` is a boundary point only if `f x` is one.  Then `f` is open at `x`. -/
 theorem IsImmersionAt.nhds_le_map_of_halfSpace_HCOL [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E''] [IsManifold I ∞ M] [IsManifold J ∞ N]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ E'')
@@ -179,7 +146,7 @@ theorem IsImmersionAt.nhds_le_map_of_halfSpace_HCOL [FiniteDimensional ℝ E]
     ModelWithCorners.isInteriorPoint_iff_of_mem_maximalAtlas (I := J) (by simp)
       h.codChart_mem_maximalAtlas hfxψ
   by_cases hxI : I.IsInteriorPoint x
-  · -- interior point: the image of the interior of the chart target is a neighbourhood
+  ·
     have hzint := hintI.mp hxI
     have h1 : Lc '' interior A.target ∈ 𝓝 (Lc (A x)) :=
       Lc.toHomeomorph.isOpenMap.image_mem_nhds (isOpen_interior.mem_nhds hzint)
@@ -198,7 +165,6 @@ theorem IsImmersionAt.nhds_le_map_of_halfSpace_HCOL [FiniteDimensional ℝ E]
     have hzr : A x ∈ range I := h.domChart.extend_target_subset_range hz
     have hwT : B (f x) ∈ B.target := B.map_source (by rwa [hB, h.codChart.extend_source])
     have hwr' : B (f x) ∈ range J := h.codChart.extend_target_subset_range hwT
-    -- the chart coordinates of boundary points lie on the boundary hyperplanes
     have hℓ₁z : ℓ₁ (A x) = 0 := by
       have hge : 0 ≤ ℓ₁ (A x) := by
         have := hzr
@@ -246,7 +212,6 @@ theorem IsImmersionAt.nhds_le_map_of_halfSpace_HCOL [FiniteDimensional ℝ E]
         exact this.1
       exact (J.isInteriorPoint_iff_not_isBoundaryPoint (f x)).mp
         (hintJ.mpr (mem_interior.mpr ⟨_, hsub, hopen, hzmem⟩)) hJb
-    -- the inner cone at the chart point is mapped into the half-space
     have hcone : ∀ v, 0 ≤ ℓ₁ v → ∃ ε : ℝ, 0 < ε ∧ 0 ≤ ℓ₂ (Lc (A x + ε • v)) := by
       intro v hv
       have hO : IsOpen (I.symm ⁻¹' h.domChart.target) :=

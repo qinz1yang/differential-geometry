@@ -182,7 +182,6 @@ private theorem integral_energy_le_of_coercivity
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-
 open Bundle
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
@@ -198,7 +197,6 @@ variable {M : Type*} [TopologicalSpace M]
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
-
 
 omit [NeZero n] in
 private theorem cutoff_diffQuot_integral_le_restrict
@@ -222,8 +220,6 @@ private theorem cutoff_diffQuot_integral_le_restrict
   filter_upwards [] with z
   rw [mul_pow]
   exact mul_le_of_le_one_left (sq_nonneg _) (hsq z)
-
-
 
 private theorem exists_cutoff_diffQuot_integral_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -254,7 +250,6 @@ private theorem exists_cutoff_diffQuot_integral_le
     (le_trans (le_add_of_nonneg_left hnonneg) hb)
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
-
 
 namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 
@@ -308,7 +303,6 @@ private theorem integral_mul_chart_source_dual_comp_eq
         (Lp.coeFn_smul (ζ t) (H1ComplDirichletToLp q (L (v t))))] with y hy
       rw [hy, Pi.smul_apply, smul_eq_mul]
       ring)
-
 
 private theorem abs_integral_mul_chart_source_dual_dirichletNirenbergTest_le
     {Z : Type*} [MeasurableSpace Z] {μ : Measure Z}

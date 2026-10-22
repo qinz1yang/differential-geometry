@@ -32,5 +32,4 @@ theorem ae_add_right_timeMeasure {T a b : ℝ} (ha : 0 ≤ a) (hbT : b ≤ T)
     (measurePreserving_add_right_timeMeasure_restrict hI).quasiMeasurePreserving.ae hrestricted
   simpa only [add_comm a] using hshift
 
-
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev

@@ -12,7 +12,7 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Measure
 open Set Manifold MeasureTheory TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 
@@ -23,9 +23,6 @@ private local instance incomingTerminalSigmaCompact
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       E.incoming.terminalRegularOpen.isOpen)
 
-/-- The entire retained image has the same volume in the actual terminal and
-output metrics. Boundary images have zero volume; the retained interior uses
-the original event's isometric survivor map. -/
 theorem oldOutput_volume_eq_oldTerminal_volume
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :
     riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric (range E.oldOutput) =
@@ -144,4 +141,4 @@ theorem oldOutput_volume_eq_oldTerminal_volume
   rw [hpre] at hrestriction
   exact houtput.trans (hvolume.symm.trans (hrestriction.trans hterminal.symm))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

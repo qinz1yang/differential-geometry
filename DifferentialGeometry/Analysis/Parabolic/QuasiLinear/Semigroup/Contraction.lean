@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
 
-
 noncomputable section
 
 open Set Filter Topology MeasureTheory

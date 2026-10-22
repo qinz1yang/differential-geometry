@@ -1,29 +1,18 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
 
-/-!
-# Consumers of the one-dimensional anchor alignment (FC20, EGP03)
-
-* The reflection `t ↦ -t` with an additive perturbation of size `δ` at one point is aligned with the
-  sign `-1`.
-* An exactly factorized rank-one splitting of `ℝ¹ × {pt}` (the identity), which is
-  `SplittingCompatible` with itself, yields a sign alignment through
-  `exists_sign_alignment_of_splittingCompatible_one_one`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem neg_anchor_alignment_example :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ v : ℝ, |v| ≤ 1 → |-v - σ * v| ≤ 4 * 0 :=
   exists_sign_of_real_anchor_alignment (f := fun t => -t) (a := 1) one_pos (by simp)
     (fun v w _ _ => by rw [show -v - -w = -(v - w) by ring, abs_neg, sub_self, abs_zero])
 
-/-- The identity splitting of `ℝ¹ × {pt}`. -/
 def unitLineSplitting :
     KleinerLottApprox (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), ()))
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), ())) (1 / 4) :=
@@ -51,4 +40,4 @@ theorem unitLineSplitting_sign_alignment :
   exists_sign_alignment_of_splittingCompatible_one_one unitLineSplitting unitLineSplitting
     unitLineSplitting_compatible
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -6,8 +6,6 @@ import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry MeasureTheory

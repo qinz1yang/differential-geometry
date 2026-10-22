@@ -74,7 +74,6 @@ theorem one_add_cos_comparisonAngle_equal_le_small
     (mul_nonneg (show 0 ≤ 2 * r - c by linarith) (show 0 ≤ 2 * r by linarith))
   nlinarith
 
-
 theorem pi_sub_lt_comparisonAngle_annular
     {κ r a c δ τ : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (har : a ≤ r)
     (hc : 0 ≤ c) (hcr : c ≤ 4 * r / 5) (hκr : κ * r ≤ 1 / 3)

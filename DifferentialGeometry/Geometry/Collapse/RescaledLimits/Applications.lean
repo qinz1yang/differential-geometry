@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 
-/-!
-# Consumers of the F1 rows (LC02, LC05–LC09) on closed manifolds
-
-* `curvatureRadius_lt_top_of_not_sectionalBoundedBelowAt_zero`: on a manifold whose metric
-  realizes `g`, a point where the sectional curvature is somewhere negative makes every curvature
-  scale finite.
-* `exists_pointed_limit_rescaled_below_curvatureScale` (LC05 consumer): closed three-manifolds
-  whose sectional curvature is somewhere negative, rescaled at `ρ i = R_{p i} / (i + 1)` (the
-  curvature scale divided by a buffer tending to infinity): a subsequence has a complete proper
-  pointed limit with nonnegative four-point comparison and Hausdorff dimension at most three.
-* `exists_kl618_metric_model_at_lipschitz_modifiedScale` (LC02 + LC09 consumer): along a
-  standing closed sequence, eventually there is an actual `Λ`-Lipschitz modified scale `ρ`
-  (LC02) at which every point has LC08's metric model (LC09).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +9,7 @@ open Set Metric Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,8 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A point with some negative sectional curvature makes the curvature scale finite at every
-point of a manifold whose metric realizes `g`. -/
 theorem curvatureRadius_lt_top_of_not_sectionalBoundedBelowAt_zero
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (p y : M)
@@ -87,10 +70,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, CompactSpace (X i)]
 
-/-- **LC05 consumer.** Closed three-manifolds `(X i, g i)` with base points `p i`, each with some
-negative sectional curvature, rescaled at `ρ i = R_{p i} / (i + 1)`: a subsequence converges in
-the pointed Gromov–Hausdorff sense to a complete proper geodesic space with nonnegative
-four-point comparison and Hausdorff dimension at most three. -/
 theorem exists_pointed_limit_rescaled_below_curvatureScale (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) (p : ∀ i, X i)
@@ -138,9 +117,6 @@ section Standing
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LC02 + LC09 consumer.** Along a standing closed sequence, for every small fixed `w`,
-eventually there is an actual `Λ`-Lipschitz modified scale `ρ` (LC02) such that every point `p`
-has LC08's two-dimensional metric model at the scale `ρ p` (LC09). -/
 theorem exists_kl618_metric_model_at_lipschitz_modifiedScale (hdim : Module.finrank ℝ E = 3)
     {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →

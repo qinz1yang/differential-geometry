@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplication
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
-/-!
-# BASE-2: a smooth carrier for a compact two-dimensional `C^r` soul (lane CMS3-FLOW, G3)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §0.8, §3 "BASE", §9; frozen
-statement `soulBase_surface` (`build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean` §9) with the
-hypothesis `(hSne : S.Nonempty)` added (external review §10, disposition D2).
-
-**Counterexample to the frozen form without `hSne`.** Take `M = ℝ³` (flat) and `S = ∅`: `S` is compact and
-vacuously an order-`r` `2`-slice, but `range b = S = ∅` forces `Shat = ∅`, while `R : M → Shat` cannot
-exist since `M` is nonempty.
-
-Route.
-* Finite `r = k` (`k ≥ 2`): W-SUB's one-sided kernel `exists_smooth_hypersurface_one_sided` at order
-  `n = k − 1`, fed by `exists_unitNormalCover_tube_data` (the unit-normal double cover, its tube map and
-  its projection), `isCompact_unitNormalSet` and the deck lemmas; then `b = val ∘ β` and
-  `R = β⁻¹ ∘ (foot projection of S3-TUBE)`. The one-sided kernel also covers two-sided `S`.
-* `r = ∞`: the slice is already smooth (`IsEmbeddedSliceOfOrder I ∞ = IsEmbeddedSlice`), `Shat = S`,
-  `b = val`, `R` = the corestricted foot projection (W-SUB is stated at natural orders only; review §13).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,8 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [I.Boundaryless] [IsManifold I ∞ M] in
-/-- **Local smooth corestriction into a smooth embedded slice**: a map into `S` is smooth at `x` when
-its composite with the inclusion is. -/
 theorem contMDiffAt_embeddedSlice_of_val_tube {S : Set M} {d : ℕ}
     (hS : IsEmbeddedSlice I d S)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -88,9 +66,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **BASE-2** (`2 ≤ r`, `dim = 3`; hypothesis `hSne` added by disposition D2). The base contract for a
-compact nonempty two-dimensional `C^r` soul: a compact SMOOTH slice `Shat` and `b : Shat → M` of class
-`C^{r−1}`, injective, onto `S`, with an ambient left inverse `R` of class `C^{r−1}` at the points of `S`. -/
 theorem soulBase_surface [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -107,7 +82,6 @@ theorem soulBase_surface [NeZero (Module.finrank ℝ E)]
     exists_normalTube_finite_foot g hr hnorm hSc hSne hS
   have htube : IsOpen {x : M | infDist x S < ε} :=
     isOpen_lt (continuous_infDist_pt S) continuous_const
-  -- the foot projection with values in `S`
   set footS : M → S := fun x =>
     if h : infDist x S < ε then ⟨(ψ x).proj, (hfoot x h).1⟩ else ⟨_, hSne.some_mem⟩ with hfootSdef
   have hfootS_eq : ∀ x (h : infDist x S < ε), footS x = ⟨(ψ x).proj, (hfoot x h).1⟩ :=
@@ -132,7 +106,6 @@ theorem soulBase_surface [NeZero (Module.finrank ℝ E)]
     exact hfootc.contMDiffAt (htube.mem_nhds h0)
   induction r using ENat.recTopCoe with
   | top =>
-    -- the slice is already smooth
     have hS' : IsEmbeddedSlice I 2 S := hS
     have htop : ((⊤ - 1 : ℕ∞) : ℕ∞ω) = ∞ := by simp
     refine ⟨S, hS', hSc, ?_⟩

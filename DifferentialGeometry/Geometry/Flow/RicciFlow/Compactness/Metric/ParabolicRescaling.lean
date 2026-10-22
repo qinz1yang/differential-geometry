@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
@@ -96,7 +96,7 @@ theorem parabolicRescale_metricDerivNormSupOn_tendsto_zero
     (mul_le_mul_of_nonneg_left (hcov q hq _ ht x hx) (abs_nonneg _))
     ((hlip q hq _ ht s hs' x hx).trans (by nlinarith [mul_le_mul_of_nonneg_left hdelta hL])))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 

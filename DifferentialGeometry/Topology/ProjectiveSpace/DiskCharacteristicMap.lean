@@ -10,25 +10,20 @@ namespace DifferentialGeometry.ProjectiveSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def coordinateInclusion : Projectivization ℝ E → Projectivization ℝ (E × ℝ) :=
   Projectivization.map (LinearMap.inl ℝ E ℝ) (fun _ _ h ↦ congrArg Prod.fst h)
-
 
 @[simp]
 theorem coordinateInclusion_mk (v : E) (hv : v ≠ 0) :
     coordinateInclusion (Projectivization.mk ℝ v hv) =
       Projectivization.mk ℝ (v, (0 : ℝ)) (fun h ↦ hv (congrArg Prod.fst h)) := rfl
 
-
 @[fun_prop]
 theorem continuous_coordinateInclusion : Continuous (coordinateInclusion (E := E)) :=
   continuous_map _ _ (ContinuousLinearMap.inl ℝ E ℝ).continuous
 
-
 theorem coordinateInclusion_injective : Function.Injective (coordinateInclusion (E := E)) :=
   Projectivization.map_injective _ _
-
 
 theorem isClosedEmbedding_coordinateInclusion [FiniteDimensional ℝ E] :
     IsClosedEmbedding (coordinateInclusion (E := E)) :=
@@ -41,10 +36,8 @@ private theorem diskVector_ne_zero (v : E) : (v, 1 - ‖v‖) ≠ (0 : E × ℝ)
   have ht := congrArg Prod.snd h
   simp [hv] at ht
 
-
 def diskCharacteristicMap (v : closedBall (0 : E) 1) : Projectivization ℝ (E × ℝ) :=
   Projectivization.mk ℝ (v.val, 1 - ‖v.val‖) (diskVector_ne_zero v.val)
-
 
 @[fun_prop]
 theorem continuous_diskCharacteristicMap : Continuous (diskCharacteristicMap (E := E)) :=
@@ -58,7 +51,6 @@ theorem diskCharacteristicMap_sphere (v : sphere (0 : E) 1) :
     Projectivization.mk ℝ ((v : E), (0 : ℝ)) _
   congr 1
   exact Prod.ext rfl (by simp [mem_sphere_zero_iff_norm.mp v.prop])
-
 
 theorem diskCharacteristicMap_eq_iff (x y : closedBall (0 : E) 1) :
     diskCharacteristicMap x = diskCharacteristicMap y ↔
@@ -121,7 +113,6 @@ theorem diskCharacteristicMap_surjective :
       obtain ⟨x, hx⟩ := exists_diskRepresentative (-v) hv' (by simpa using (le_of_not_ge ht))
       refine ⟨x, hx.trans ((Projectivization.mk_eq_mk_iff' ℝ _ _ _ _).mpr ?_)⟩
       exact ⟨-1, by simp⟩
-
 
 theorem isQuotientMap_diskCharacteristicMap [FiniteDimensional ℝ E] :
     IsQuotientMap (diskCharacteristicMap (E := E)) :=

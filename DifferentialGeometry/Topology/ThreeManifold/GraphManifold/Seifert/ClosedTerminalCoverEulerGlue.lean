@@ -1,34 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
 
-/-!
-# Homomorphisms out of a closed three-filling block
-
-A homomorphism on an open region `A` extends over `L ∪ A` when `L` is the left region of a seam,
-`L ∩ A` is the seam collar and the seam torus goes to the powers of one element by its second
-coordinate (`exists_hom_glue_region`, from `exists_hom_glue_solid`); the extension keeps, up to
-conjugation, its values on every torus map into `A`.
-
-For a block with three fillings `m₀, m₁, m₂` start from the product homomorphism `ι ∘ (κ × deg)`
-on the middle region `M = R₀ ∩ R₁ ∩ R₂` (through the π₁-bijective retraction of
-`ClosedTerminalFibre`), and glue the three solid tori along `L₀ ∩ M`, `L₁ ∩ (L₀ ∪ M)` and
-`L₂ ∩ (L₁ ∪ L₀ ∪ M)`, each the seam collar. On a seam torus, i.e. a filled port composed with the
-matching map, the value is a power of one element once the meridian relation holds
-(`forall_conj_seam_of_port`). The result (`exists_closedTriangle_portHom`): for any `ι` killing
-the three meridians there is a homomorphism on `π₁` of the carrier whose value on each filled port
-torus is `ι (w ^ a, b)` up to conjugation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Multiplicative
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Glue
 
@@ -47,15 +29,15 @@ theorem exists_hom_glue_region (A L : Set X) (hA : IsOpen A) (hL : IsOpen L)
     (φ : C(L, Circle)) (hφ : ∀ t, φ ⟨sg t, (hs t).1⟩ = t.2)
     {a : A} (FA : FundamentalGroup A a →* G) (y : G)
     (hy : ∀ δ : Path a ⟨sg torusBase, (hs torusBase).2⟩, ∃ k : G, ∀ g,
-      FA (GC.Topology.markedMap (closedTriangleCod sg A fun t => (hs t).2) torusBase δ g) =
-        k * y ^ toAdd (GC.Topology.torusFundamentalGroup g).2 * k⁻¹) :
+      FA (DifferentialGeometry.Topology.markedMap (closedTriangleCod sg A fun t => (hs t).2) torusBase δ g) =
+        k * y ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2 * k⁻¹) :
     ∃ (s : ↥(L ∪ A)) (FS : FundamentalGroup ↥(L ∪ A) s →* G),
       ∀ (p : C(Torus, X)) (hp : ∀ t, p t ∈ A) (E : FundamentalGroup Torus torusBase → G),
         (∀ δ : Path a ⟨p torusBase, hp torusBase⟩, ∃ k : G, ∀ g,
-          FA (GC.Topology.markedMap (closedTriangleCod p A hp) torusBase δ g) =
+          FA (DifferentialGeometry.Topology.markedMap (closedTriangleCod p A hp) torusBase δ g) =
             k * E g * k⁻¹) →
         ∀ δ : Path s ⟨p torusBase, Or.inr (hp torusBase)⟩, ∃ k : G, ∀ g,
-          FS (GC.Topology.markedMap (closedTriangleCod p (L ∪ A) fun t => Or.inr (hp t))
+          FS (DifferentialGeometry.Topology.markedMap (closedTriangleCod p (L ∪ A) fun t => Or.inr (hp t))
             torusBase δ g) = k * E g * k⁻¹ := by
   let Z := L ∪ A
   let U : Set ↥Z := Subtype.val ⁻¹' L
@@ -89,15 +71,15 @@ theorem exists_hom_glue_region (A L : Set X) (hA : IsOpen A) (hL : IsOpen L)
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
   let v₀ := interToRight U V (τ torusBase)
   let β : Path a (eV v₀) := PathConnectedSpace.somePath _ _
-  let fR : FundamentalGroup V v₀ →* G := FA.comp (GC.Topology.markedMap eV v₀ β)
+  let fR : FundamentalGroup V v₀ →* G := FA.comp (DifferentialGeometry.Topology.markedMap eV v₀ β)
   obtain ⟨k₀, hk₀⟩ := hy β
   have hfR : ∀ g, fR (FundamentalGroup.map ((interToRight U V).comp τ) torusBase g) =
-      (k₀ * y * k₀⁻¹) ^ toAdd (GC.Topology.torusFundamentalGroup g).2 := by
+      (k₀ * y * k₀⁻¹) ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2 := by
     intro g
     have h1 := DFunLike.congr_fun
       (markedMap_comp_map ((interToRight U V).comp τ) eV torusBase β) g
     simp only [MonoidHom.comp_apply] at h1
-    change FA (GC.Topology.markedMap eV v₀ β
+    change FA (DifferentialGeometry.Topology.markedMap eV v₀ β
       (FundamentalGroup.map ((interToRight U V).comp τ) torusBase g)) = _
     refine (congrArg FA h1).trans ?_
     rw [conj_zpow]
@@ -126,17 +108,17 @@ theorem exists_hom_glue_seam {G : Type*} [Group G] (m : Fin d.fillingCount) (A :
     (hsA : ∀ t, B.presentation.seamTorus (B.seam m) t ∈ A)
     {a : A} (FA : FundamentalGroup A a →* G) (y : G)
     (hy : ∀ δ : Path a ⟨B.presentation.seamTorus (B.seam m) torusBase, hsA torusBase⟩,
-      ∃ k : G, ∀ g, FA (GC.Topology.markedMap
+      ∃ k : G, ∀ g, FA (DifferentialGeometry.Topology.markedMap
         (closedTriangleCod (B.presentation.seamTorus (B.seam m)) A hsA) torusBase δ g) =
-          k * y ^ toAdd (GC.Topology.torusFundamentalGroup g).2 * k⁻¹) :
+          k * y ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2 * k⁻¹) :
     ∃ (s : ↥(B.presentation.leftRegion (B.seam m) ∪ A))
       (FS : FundamentalGroup ↥(B.presentation.leftRegion (B.seam m) ∪ A) s →* G),
       ∀ (p : C(Torus, W.Carrier)) (hp : ∀ t, p t ∈ A) (E : FundamentalGroup Torus torusBase → G),
         (∀ δ : Path a ⟨p torusBase, hp torusBase⟩, ∃ k : G, ∀ g,
-          FA (GC.Topology.markedMap (closedTriangleCod p A hp) torusBase δ g) =
+          FA (DifferentialGeometry.Topology.markedMap (closedTriangleCod p A hp) torusBase δ g) =
             k * E g * k⁻¹) →
         ∀ δ : Path s ⟨p torusBase, Or.inr (hp torusBase)⟩, ∃ k : G, ∀ g,
-          FS (GC.Topology.markedMap (closedTriangleCod p
+          FS (DifferentialGeometry.Topology.markedMap (closedTriangleCod p
             (B.presentation.leftRegion (B.seam m) ∪ A) fun t => Or.inr (hp t))
               torusBase δ g) = k * E g * k⁻¹ := by
   have hs : ∀ t, B.presentation.seamTorus (B.seam m) t ∈
@@ -161,16 +143,16 @@ theorem forall_conj_seam_of_port {H : Type*} [Group H]
     (hA : ∀ t, B.productToCarrier.comp (B.product.portMap (B.port (.inr m))) t ∈ A)
     (hsA : ∀ t, B.presentation.seamTorus (B.seam m) t ∈ A) {a : A}
     (FA : FundamentalGroup A a →* H)
-    (h : ∀ δ : Path a ⟨_, hA torusBase⟩, ∃ k : H, ∀ g, FA (GC.Topology.markedMap
+    (h : ∀ δ : Path a ⟨_, hA torusBase⟩, ∃ k : H, ∀ g, FA (DifferentialGeometry.Topology.markedMap
       (closedTriangleCod (B.productToCarrier.comp (B.product.portMap (B.port (.inr m)))) A hA)
-        torusBase δ g) = k * ι (w ^ toAdd (GC.Topology.torusFundamentalGroup g).1,
-          (GC.Topology.torusFundamentalGroup g).2) * k⁻¹) :
+        torusBase δ g) = k * ι (w ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1,
+          (DifferentialGeometry.Topology.torusFundamentalGroup g).2) * k⁻¹) :
     ∀ δ : Path a ⟨B.presentation.seamTorus (B.seam m) torusBase, hsA torusBase⟩,
-      ∃ k : H, ∀ g, FA (GC.Topology.markedMap
+      ∃ k : H, ∀ g, FA (DifferentialGeometry.Topology.markedMap
         (closedTriangleCod (B.presentation.seamTorus (B.seam m)) A hsA) torusBase δ g) =
           k * ι (w ^ torusMapMatrix (B.presentation.matchingMap (B.seam m)) 0 1,
             ofAdd (torusMapMatrix (B.presentation.matchingMap (B.seam m)) 1 1)) ^
-              toAdd (GC.Topology.torusFundamentalGroup g).2 * k⁻¹ := by
+              toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2 * k⁻¹ := by
   have heq : closedTriangleCod (B.presentation.seamTorus (B.seam m)) A hsA =
       (closedTriangleCod (B.productToCarrier.comp (B.product.portMap (B.port (.inr m)))) A
         hA).comp (B.presentation.matchingMap (B.seam m)) := by
@@ -190,16 +172,16 @@ theorem exists_closedTriangle_portHom (h3 : d.fillingCount = 3) {H : Type*} [Gro
     (w : Fin d.fillingCount → FreeGroup (Fin 2))
     (hκ : ∀ m (γ : Path b₀ (B.product.base.boundaryCircle (B.port (.inr m)) 1)),
       ∃ c' : FreeGroup (Fin 2), ∀ a,
-        κ (GC.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 γ a) =
+        κ (DifferentialGeometry.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 γ a) =
           c' * w m ^ toAdd (fundamentalGroupCircleEquivInt a) * c'⁻¹)
     (hM : ∀ m, ι (w m ^ torusMapMatrix (B.presentation.matchingMap (B.seam m)) 0 0,
       ofAdd (torusMapMatrix (B.presentation.matchingMap (B.seam m)) 1 0)) = 1) :
     ∃ (z : W.Carrier) (Φ : FundamentalGroup W.Carrier z →* H), ∀ m
       (δ : Path z (B.productToCarrier (B.product.portMap (B.port (.inr m)) torusBase))),
-      ∃ k : H, ∀ g, Φ (GC.Topology.markedMap
+      ∃ k : H, ∀ g, Φ (DifferentialGeometry.Topology.markedMap
         (B.productToCarrier.comp (B.product.portMap (B.port (.inr m)))) torusBase δ g) =
-          k * ι (w m ^ toAdd (GC.Topology.torusFundamentalGroup g).1,
-            (GC.Topology.torusFundamentalGroup g).2) * k⁻¹ := by
+          k * ι (w m ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1,
+            (DifferentialGeometry.Topology.torusFundamentalGroup g).2) * k⁻¹ := by
   have hW := B.connectedSpace
   have := B.product.pathConnectedSpace_base
   let m₀ : Fin d.fillingCount := ⟨0, by omega⟩
@@ -220,8 +202,8 @@ theorem exists_closedTriangle_portHom (h3 : d.fillingCount = 3) {H : Type*} [Gro
   let π : Fin d.fillingCount → C(Torus, W.Carrier) := fun m =>
     B.productToCarrier.comp (B.product.portMap (B.port (.inr m)))
   let E : Fin d.fillingCount → FundamentalGroup Torus torusBase → H := fun m g =>
-    ι (w m ^ toAdd (GC.Topology.torusFundamentalGroup g).1,
-      (GC.Topology.torusFundamentalGroup g).2)
+    ι (w m ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1,
+      (DifferentialGeometry.Topology.torusFundamentalGroup g).2)
   let M := G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)
   have hπM : ∀ m t, π m t ∈ M := fun m t =>
     B.pieceImage_none_subset_middle₃ m₀ m₁ m₂ ⟨_, (B.product.portMap _ t).2, rfl⟩
@@ -247,7 +229,7 @@ theorem exists_closedTriangle_portHom (h3 : d.fillingCount = 3) {H : Type*} [Gro
     (ι.comp (B.product.productHom κ (fM xM) (PathConnectedSpace.somePath b₀ _))).comp
       (FundamentalGroup.map fM xM)
   have hFM : ∀ m (δ : Path xM ⟨π m torusBase, hπM m torusBase⟩), ∃ k : H, ∀ g,
-      FM (GC.Topology.markedMap (closedTriangleCod (π m) M (hπM m)) torusBase δ g) =
+      FM (DifferentialGeometry.Topology.markedMap (closedTriangleCod (π m) M (hπM m)) torusBase δ g) =
         k * E m g * k⁻¹ := by
     intro m δ
     have hp : fM.comp (closedTriangleCod (π m) M (hπM m)) =
@@ -328,4 +310,4 @@ theorem exists_closedTriangle_portHom (h3 : d.fillingCount = 3) {H : Type*} [Gro
 
 end SeifertBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

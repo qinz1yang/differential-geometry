@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDisk
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketApplications
 
-/-!
-# Consumers of the LC87 G10 family `LocalChartPacketsD`
-
-* `EdgeDiskPacket.tsupport_cutoff_subset_ball_of_eq`, `EdgeDiskPacket.fibre_closedCell_of_eq`: the
-  packet consumers of `EdgeDiskPacketApplications` stated for the edge chart `c` over which the
-  packet sits (`P.toEdgeChart = c`).
-* `LocalChartPacketsD.edge_tsupport_cutoff_subset_ball`: LC87's edge-domain margin on the final
-  family — the family's edge cutoff at every edge centre `j` is supported in the physical ball
-  `B(j, 13Δρ(j))` (the frozen G2 bound was `B̄(j, 100Δρ(j))`), well inside the chart domain.
-* `LocalChartPacketsD.edge_zeroFibre_closedCell`: at every edge centre the entire zero fibre
-  `{y ∈ B(j, 100Δ) : η_j y = 0, H y ≤ 4Δ}` of the family's own chart (normalized at `j`, the
-  family's ONE smoothing) is homeomorphic to the closed disk, compact and connected (LFR33's
-  proper `D²`-bundle fibre).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +9,7 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,8 +30,6 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M} {hEnorm : IsMetricNorm g}
   {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
 
-/-- The packet margin for the chart under the packet: the edge cutoff of `c` is supported in
-`B(c.center, 13Δ)`. -/
 theorem EdgeDiskPacket.tsupport_cutoff_subset_ball_of_eq
     (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) {c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F}
     (hP : P.toEdgeChart = c) (hΔ : 0 < Δ) :
@@ -56,8 +39,6 @@ theorem EdgeDiskPacket.tsupport_cutoff_subset_ball_of_eq
   subst hP
   exact P.tsupport_cutoff_subset_ball hΔ
 
-/-- The disk fibre for the chart under the packet: the entire zero fibre of `c` is homeomorphic to
-the closed disk, compact and connected. -/
 theorem EdgeDiskPacket.fibre_closedCell_of_eq
     (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) {c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F}
     (hP : P.toEdgeChart = c) (hΔ : 0 < Δ) :
@@ -80,8 +61,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- **LC87's edge-domain margin on the final family.** At every edge centre `j` the family's edge
-cutoff is supported in the physical ball `B(j, 13Δρ(j))`. -/
 theorem edge_tsupport_cutoff_subset_ball
     (L : LocalChartPacketsD X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) :
@@ -109,9 +88,6 @@ theorem edge_tsupport_cutoff_subset_ball
   have h := (inv_mul_lt_iff₀ (hρ j)).mp hd
   exact (show @dist X mX.toDist x j < 13 * Δ * ρ j by linarith)
 
-/-- **LFR33's disk fibre on the final family.** At every edge centre `j` the entire zero fibre of
-the family's own edge chart (normalized at `j`, the family's ONE smoothing) is homeomorphic to the
-closed disk, compact and connected. -/
 theorem edge_zeroFibre_closedCell
     (L : LocalChartPacketsD X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) :

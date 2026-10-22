@@ -3,20 +3,6 @@ import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CG
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CMajorant
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
-/-!
-# F3-c (c4)：depth-weighted 归纳 ⇒ 内部 analytic（O-MY-F3C G4，后缀 `_F3C`）
-
-Euclidean 核心方程（`F` 完备，`Γ : F → F →L F →L F` 在开 `V ⊇ v '' Ω` 上 analytic）：
-`(★) Δ v z = −(Γ (v z) (Dv z 1) (Dv z 1) + Γ (v z) (Dv z I) (Dv z I))`。
-* `norm_iteratedFDeriv_laplacian_le_F3C`：`‖D^k Δv‖ ≤ 2·forceSum`（两次双线性 Leibniz）；
-* `forceSum_le_of_top_F3C`：把两个最高阶项（含 `D^{k+1} v`）分出，其余用低阶界；
-* `forceSum_closed_F3C`：低阶 majorant 的闭式 `A M₁² h^k rf(3/2, k)`（rising-factorial Vandermonde 两次）；
-* `depth_bound_F3C`：深度 `δ y = r₀ − |y − x₀|`，∀ k，`δ^k ‖D^{k+1} v y‖ ≤ M₁ K^k rf(½, k)`
-  （窗口半径 `θδ/(k+1)`、G2 gradient 估计、G3 composition majorant、`Y ≤ T/2 + Y/2` 吸收）；
-* `analyticOnNhd_of_laplacian_eq_F3C`：(★) ⇒ `AnalyticOnNhd ℝ v Ω`（G5a Taylor criterion）。
-写法 following Armstrong–Vicol CIVAxisymmetric D12（Apache-2.0）的深度权归纳，独立重写，不搬。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +12,6 @@ open scoped Topology Nat ContDiff
 
 namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 
-/-! ## 1. 纯实数组合：forceSum -/
-
-/-- `Σ_{i≤k} C(k,i) (Σ_{a≤i} C(i,a) g_a wv_{i−a}) wv_{k−i}`
-（`g_a ~ ‖D^a(Γ∘v)‖`，`wv_m ~ ‖D^{m+1} v‖`）。 -/
 def forceSum_F3C (g wv : ℕ → ℝ) (k : ℕ) : ℝ :=
   ∑ i ∈ range (k + 1), (k.choose i : ℝ) *
     (∑ a ∈ range (i + 1), (i.choose a : ℝ) * g a * wv (i - a)) * wv (k - i)
@@ -55,7 +37,6 @@ theorem forceSum_mono_F3C {g g' wv wv' : ℕ → ℝ} (k : ℕ) (hg : ∀ a, 0 �
       (hwvwv _ ((Nat.sub_le _ _).trans hik)) (hwv _)
       (mul_nonneg (Nat.cast_nonneg _) ((hg a).trans (hgg a (hai.trans hik))))
 
-/-- 把 `k = n+1` 的两个最高阶项（`wv (n+1)`）分出来。 -/
 theorem forceSum_succ_eq_F3C (g wv : ℕ → ℝ) (n : ℕ) :
     forceSum_F3C g wv (n + 1) =
       (∑ i ∈ range n, ((n + 1).choose (i + 1) : ℝ) *
@@ -68,8 +49,6 @@ theorem forceSum_succ_eq_F3C (g wv : ℕ → ℝ) (n : ℕ) :
     Nat.sub_zero, zero_add, range_one, sum_singleton, one_mul, Nat.succ_sub_succ_eq_sub]
   ring
 
-/-- 最高阶项替换：`wv_m ≤ wb_m`（`m ≤ n`）、`wv_{n+1} ≤ Y` ⇒
-`forceSum g wv (n+1) ≤ forceSum g wb (n+1) + 2 g₀ wb₀ Y`。 -/
 theorem forceSum_le_of_top_F3C {g wv wb : ℕ → ℝ} {Y : ℝ} (n : ℕ) (hg : ∀ a, 0 ≤ g a)
     (hwv : ∀ m, 0 ≤ wv m) (hwb : ∀ m, 0 ≤ wb m) (hwvwb : ∀ m ≤ n, wv m ≤ wb m)
     (htop : wv (n + 1) ≤ Y) :
@@ -97,8 +76,6 @@ theorem forceSum_le_of_top_F3C {g wv wb : ℕ → ℝ} {Y : ℝ} (n : ℕ) (hg :
   have h4 : 0 ≤ g 0 * wb 0 * wb (n + 1) := mul_nonneg (mul_nonneg (hg 0) (hwb 0)) (hwb _)
   linarith
 
-/-- 低阶 majorant 的闭式：`g_a = A h^a rf(½,a)`、`wb_m = W h^m rf(½,m)` ⇒
-`forceSum = A W² h^k rf(3/2, k)`（rising-factorial Vandermonde 两次）。 -/
 theorem forceSum_closed_F3C (A W h : ℝ) (k : ℕ) :
     forceSum_F3C (fun a => A * h ^ a * risingF_F3C (1 / 2) a)
       (fun m => W * h ^ m * risingF_F3C (1 / 2) m) k =
@@ -131,13 +108,10 @@ theorem forceSum_closed_F3C (A W h : ℝ) (k : ℕ) :
         ((k.choose i : ℝ) * risingF_F3C 1 i * risingF_F3C (1 / 2) (k - i)) := by ring
     _ = _ := by rw [hp]
 
-/-! ## 2. 方程右端的 `D^k` 界 -/
-
 section Force
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- 右端的双线性形 `Λ X Y = −(X 1 (Y 1) + X I (Y I))`。 -/
 def forceForm_F3C : (ℂ →L[ℝ] (F →L[ℝ] F)) →L[ℝ] (ℂ →L[ℝ] F) →L[ℝ] F :=
   -((ContinuousLinearMap.id ℝ (F →L[ℝ] F)).bilinearComp
       (ContinuousLinearMap.apply ℝ (F →L[ℝ] F) (1 : ℂ)) (ContinuousLinearMap.apply ℝ F (1 : ℂ)) +
@@ -163,8 +137,6 @@ theorem norm_forceForm_F3C_le :
     _ ≤ ‖X‖ * ‖Y‖ + ‖X‖ * ‖Y‖ := add_le_add (hev 1 norm_one) (hev Complex.I Complex.norm_I)
     _ = 2 * ‖X‖ * ‖Y‖ := by ring
 
-/-- **右端的 `D^k` 界**：(★) 在开集 `Ω` 上成立 ⇒
-`‖D^k Δv z‖ ≤ 2 · forceSum (‖D^a (Γ∘v) z‖) (‖D^{m+1} v z‖) k`。 -/
 theorem norm_iteratedFDeriv_laplacian_le_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F}
     {Γ : F → F →L[ℝ] F →L[ℝ] F} (hΓ : ContDiffOn ℝ ∞ Γ V) {v : ℂ → F} (hv : ContDiffOn ℝ ∞ v Ω)
     (hvV : MapsTo v Ω V)
@@ -217,10 +189,6 @@ theorem norm_iteratedFDeriv_laplacian_le_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V
 
 end Force
 
-/-! ## 3. 窗口几何与步进算术 -/
-
-/-- 窗口：`y` 深度 `δ`，`z ∈ ball y (θδ/(k+1))`（`θ ≤ ½`）⇒ `z` 仍在 `ball x₀ r₀` 且
-`δ^j ≤ 2 δ(z)^j`（`j ≤ k+1`；Bernoulli `(1 − θ/(k+1))^{k+1} ≥ 1 − θ`）。 -/
 theorem window_F3C {x₀ y z : ℂ} {r₀ θ : ℝ} {k : ℕ} (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2)
     (hy : y ∈ ball x₀ r₀) (hz : z ∈ ball y (θ * (r₀ - dist y x₀) / (k + 1))) :
     z ∈ ball x₀ r₀ ∧ ∀ j ≤ k + 1, (r₀ - dist y x₀) ^ j ≤ 2 * (r₀ - dist z x₀) ^ j := by
@@ -258,8 +226,6 @@ theorem window_F3C {x₀ y z : ℂ} {r₀ θ : ℝ} {k : ℕ} (hθ : 0 < θ) (h�
   have hδj : 0 ≤ δ ^ j := by positivity
   nlinarith
 
-/-- 步进算术（`k = n+1`）：`E ≤ C₀ (M_f/ρ + ρ B_f)` ⇒ `δ^{n+1} E ≤ T/2 + Y/2`，
-`T = M₁ K^{n+1} rf(½, n+1)`，`rf(½, n+1) = R₁ (½ + n)`。 -/
 theorem step_arith_F3C {C₀ θ r₀ A M₁ K δ R₁ Y E : ℝ} {n : ℕ} (hC₀ : 0 ≤ C₀) (hθ : 0 < θ)
     (hA : 0 ≤ A) (hM₁ : 0 ≤ M₁) (hK : 0 < K) (hδ : 0 < δ) (hδr : δ ≤ r₀) (hR₁ : 0 ≤ R₁)
     (hY : 0 ≤ Y) (hθC : 64 * C₀ * θ * r₀ * A * M₁ ≤ 1) (hKθ : 32 * C₀ ≤ θ * K)
@@ -310,8 +276,6 @@ theorem step_arith_F3C {C₀ θ r₀ A M₁ K δ R₁ Y E : ℝ} {n : ℕ} (hC�
   rw [hsplit] at hE'
   linarith
 
-/-! ## 4. 归纳步 -/
-
 theorem natCast_le_infty_F3C (m : ℕ) : (m : ℕ∞ω) ≤ ∞ := by
   exact_mod_cast (le_top : (m : ℕ∞) ≤ ⊤)
 
@@ -321,8 +285,6 @@ universe u
 
 variable {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **归纳步**（`k = n+1`）：低阶深度权界（`j ≤ n`）+ 最高阶的临时界 `Y` ⇒
-`δ^{n+1} ‖D^{n+2} v y‖ ≤ T/2 + Y/2`。 -/
 theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen V)
     {Γ : F → F →L[ℝ] F →L[ℝ] F} (hΓ : ContDiffOn ℝ ∞ Γ V) {v : ℂ → F}
     (hv : ContDiffOn ℝ ∞ v Ω) (hvV : MapsTo v Ω V)
@@ -350,7 +312,6 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
     fun z hz => window_F3C (k := n + 1) hθ hθ2 hy hz
   set h := K / δ with hhdef
   have hh : 0 < h := div_pos hK hδ
-  -- (a) 低阶 jets（窗口内，因子 2）
   have ha : ∀ z ∈ ball y ρ, ∀ j ≤ n,
       ‖iteratedFDeriv ℝ (j + 1) v z‖ ≤ 2 * M₁ * h ^ j * risingF_F3C (1 / 2) j := by
     intro z hz j hj
@@ -364,7 +325,6 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
     rw [hhdef, div_pow, show 2 * M₁ * (K ^ j / δ ^ j) * risingF_F3C (1 / 2) j =
       2 * (M₁ * K ^ j * risingF_F3C (1 / 2) j) / δ ^ j by ring, le_div_iff₀ (pow_pos hδ j)]
     exact h3
-  -- (b) 最高阶临时界
   have hb : ∀ z ∈ ball y ρ, ‖iteratedFDeriv ℝ (n + 2) v z‖ ≤ 2 * Y / δ ^ (n + 1) := by
     intro z hz
     obtain ⟨hzU, hpow⟩ := hwin z hz
@@ -373,7 +333,6 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
     have hD := norm_nonneg (iteratedFDeriv ℝ (n + 2) v z)
     rw [le_div_iff₀ (pow_pos hδ _)]
     nlinarith
-  -- (c) composition majorant（G3）
   have hlamS : 4 * M₁ / h * S ≤ 1 := by
     rw [hhdef, div_div_eq_mul_div, div_mul_eq_mul_div, div_le_one hK]
     nlinarith
@@ -392,7 +351,6 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
           rw [Nat.add_sub_cancel, pow_succ]
           field_simp
           ring
-  -- (d) 方程右端的 D^{n+1}
   have hd : ∀ z ∈ ball y ρ, ‖iteratedFDeriv ℝ (n + 1) (Laplacian.laplacian v) z‖ ≤
       8 * A * M₁ * (M₁ * K ^ (n + 1) * risingF_F3C (3 / 2) (n + 1) + 2 * Y) / δ ^ (n + 1) := by
     intro z hz
@@ -426,7 +384,6 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
           2 * (A * h ^ 0 * risingF_F3C (1 / 2) 0 * (2 * M₁ * h ^ 0 * risingF_F3C (1 / 2) 0) *
             (2 * Y / δ ^ (n + 1)))) := by linarith
       _ = _ := hfin
-  -- (e) 对 f := D^{n+1} v 用 G2 gradient 估计
   have hfC : ContDiffOn ℝ 2 (iteratedFDeriv ℝ (n + 1) v) (ball y ρ) := by
     intro z hz
     obtain ⟨hzU, -⟩ := hwin z hz
@@ -449,7 +406,6 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
     exact hd z hz
   have hgrad := norm_fderiv_le_gradConst_F3C hρ hfC hfM hfB
   rw [norm_fderiv_iteratedFDeriv] at hgrad
-  -- (f) 算术
   have hR₁ := risingF_F3C_nonneg (s := 1 / 2) (by norm_num) n
   have hrf : risingF_F3C (1 / 2) (n + 1) = risingF_F3C (1 / 2) n * (1 / 2 + n) :=
     risingF_F3C_succ _ _
@@ -469,9 +425,6 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
   rw [hrf]
   linarith
 
-/-- **depth-weighted 归纳（c4）**：`δ y = r₀ − |y − x₀|`，对所有 `k`、`y ∈ ball x₀ r₀`：
-`δ^k ‖D^{k+1} v y‖ ≤ M₁ K^k rf(½, k)`（`θ, K` 与 `k` 无关）。最高阶用紧性给的有限界起步，
-`Y ↦ T/2 + Y/2` 迭代吸收。 -/
 theorem depth_bound_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen V)
     {Γ : F → F →L[ℝ] F →L[ℝ] F} (hΓ : ContDiffOn ℝ ∞ Γ V) {v : ℂ → F}
     (hv : ContDiffOn ℝ ∞ v Ω) (hvV : MapsTo v Ω V)
@@ -532,9 +485,6 @@ theorem depth_bound_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpe
   rw [mul_zero, add_zero] at hlim
   exact ge_of_tendsto' hlim fun m => hiter m y hy
 
-/-! ## 5. 结论：(★) ⇒ `AnalyticOnNhd` -/
-
-/-- 紧集上 `D^k v` 有界（`v` 在开集 `Ω ⊇ Kc` 上 `C^∞`）。 -/
 theorem exists_bound_iteratedFDeriv_F3C {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → E'} (hv : ContDiffOn ℝ ∞ v Ω) {Kc : Set ℂ}
     (hKc : IsCompact Kc) (hsub : Kc ⊆ Ω) (k : ℕ) :
@@ -544,9 +494,6 @@ theorem exists_bound_iteratedFDeriv_F3C {E' : Type*} [NormedAddCommGroup E'] [No
       (by rw [zero_add]; exact natCast_le_infty_F3C k)).continuousAt.continuousWithinAt
   exact hKc.exists_bound_of_continuousOn hcont
 
-/-- **Euclidean 核心（c4 + c5）**：`v` 在开集 `Ω ⊆ ℂ` 上 `C^∞`、取值于开集 `V`，`Γ` 在 `V` 上
-`AnalyticOnNhd`，且满足 (★) `Δ v = −(Γ(v)(∂₁v, ∂₁v) + Γ(v)(∂₂v, ∂₂v))` ⇒ `v` 在 `Ω` 上
-`AnalyticOnNhd`。不假设任何 analytic norm 有限：只用 `C^∞` + 有限阶 jets 的 depth-weighted 归纳。 -/
 theorem analyticOnNhd_of_laplacian_eq_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F}
     (hV : IsOpen V) {Γ : F → F →L[ℝ] F →L[ℝ] F} (hΓ : AnalyticOnNhd ℝ Γ V) {v : ℂ → F}
     (hv : ContDiffOn ℝ ∞ v Ω) (hvV : MapsTo v Ω V)
@@ -651,11 +598,3 @@ theorem analyticOnNhd_of_laplacian_eq_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : 
 end Induction
 
 end DifferentialGeometry.Analysis.Elliptic.HarmonicMap
-
-/-! ## consumer（G4）：`Γ = 0` 特例——`C^∞` 调和函数实解析（核心定理的 sanity instance） -/
-
-example {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → ℝ} (hv : ContDiffOn ℝ ∞ v Ω)
-    (hΔ : ∀ z ∈ Ω, Laplacian.laplacian v z = 0) : AnalyticOnNhd ℝ v Ω :=
-  DifferentialGeometry.Analysis.Elliptic.HarmonicMap.analyticOnNhd_of_laplacian_eq_F3C hΩ
-    isOpen_univ (Γ := fun _ => 0) analyticOnNhd_const hv (mapsTo_univ _ _)
-    (fun z hz => by simp [hΔ z hz])

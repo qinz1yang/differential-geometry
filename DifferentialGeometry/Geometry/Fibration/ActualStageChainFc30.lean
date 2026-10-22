@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# FC30 (buffered ambient cutoffs) on the chain object: the chain-dependent clauses
-
-Blueprint `master207B.tex`, FC30 (`found:fibration-ambient-cutoffs`, B:2779–2806). The E-free
-clauses are `fc30_row_FCF` (lane FC-FOUND, `FoundationBufferedCutoffs.lean`); the two clauses that
-need the chain are proved here on ONE chain `C : Gaf02Chain P …`:
-
-* the cutoffs at the chain's OWN previous images `𝓔⁰`, `g₁ = C.g₁`, `g₂ = C.g₂` (CFS31's
-  closeness is the chain's own strict error and (ZM), `C.cutoff_bindings`): smooth on an OPEN
-  neighbourhood of the image (`ψ₁`, `ψ₃` everywhere; `ψ₂` on the open set `{x_ρ > 0}`, which
-  contains `g₁(M)` and every segment `[𝓔⁰ p, g₁ p]`), values in `[0, 1]`, plateau one on the
-  thresholds `6`, `6Δ` (height `< 6Δ`), `6·10⁵Δ`, closed support only over the threshold-`7`
-  cores (stage one `13/2`), `‖dψ_j‖ ≤ b_cut/ρ(p)` at `g_{j−1} p`;
-* "closed supports lie in the open domain of `P_jπ_j`": if `g_{j−1} p ∈ tsupport ψ_j` then
-  `π_j g_{j−1} p` lies in the OPEN tube `Ω_j = ⋃_{x ∈ S_j} B(x, Σ_jρ(sel_j x))`
-  (`C.stage_input_mem_tube`), on which the slot map `a_j` (hence `P_j = π_j ∘ a_j`) is smooth
-  (`Gaf02StageSlot.smooth`).
-
-`Gaf02Chain.fc30_row_chain_G47` is the whole row on the chain; consumer
-`fc30_final_family_chain_G47` (a chain on `LocalChartPacketsC14Z`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,20 +33,12 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The stage tube `Ω_st = ⋃_{x ∈ S_st} B(x, Σ_st ρ(sel_st x))` of a chain is open and its slot
-map is smooth on it. -/
 theorem tube_open_smooth_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     IsOpen (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (S st * ρ (C.sel st x))) ∧
       ContDiffOn ℝ ∞ (C.slot st).map
         (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (S st * ρ (C.sel st x))) :=
   ⟨isOpen_biUnion fun _ _ => isOpen_ball, (C.slot st).smooth⟩
 
-/-- **FC30 on the chain object** (B:2779): the three actual cutoffs at the chain's own previous
-images `𝓔⁰`, `g₁`, `g₂` — smooth on an open neighbourhood of the image, `[0, 1]`-valued, plateau
-one on the thresholds `6`, `6Δ` (height `< 6Δ`), `6·10⁵Δ`, closed support only over the cores
-`13/2`, `7Δ` (height `< 7Δ`), `7·10⁵Δ`, `‖dψ_j(g_{j−1} p)‖ ≤ b_cut/ρ(p)` — and their closed supports
-lie in the open domain of `P_jπ_j`: `g_{j−1} p ∈ tsupport ψ_j ⇒ π_j g_{j−1} p ∈ Ω_j`, an open
-tube on which the slot map is smooth. -/
 theorem fc30_row_chain_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (ContDiff ℝ ∞ (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
         (gafCircleVector P) (gafCircleMarker P)) ∧
@@ -157,10 +127,6 @@ theorem fc30_row_chain_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
 
 end Gaf02Chain
 
-/-- **Consumer: FC30's chain clauses for a chain on the final family** `LocalChartPacketsC14Z`
-(projection `toLocalChartPackets`): at every point the derivative bounds of `ψ₂`, `ψ₃` hold AT the
-previous images `g₁ p`, `g₂ p` themselves, and image points in the closed supports of `ψ₂`, `ψ₃`
-project into the open tubes where the slot maps are smooth. -/
 theorem fc30_final_family_chain_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}

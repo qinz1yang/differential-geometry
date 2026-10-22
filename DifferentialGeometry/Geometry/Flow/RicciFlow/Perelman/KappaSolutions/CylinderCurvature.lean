@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
 import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Manifold Set Filter
@@ -49,7 +48,6 @@ private theorem sphere_contraction_differentiableAt
   apply DifferentiableAt.smul_const
   exact DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ =>
     ((hd i j k).mul_const (chartCoord i v)).mul_const (chartCoord j w)
-
 
 theorem shrinkingCylinder_contraction_fderiv
     (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder) (y : CylinderModel)
@@ -100,7 +98,6 @@ private theorem cylinder_curvature_expression
     shrinkingCylinder_chartChristoffelContraction s hs p y hy,
     Prod.sub_def, Prod.add_def, sub_zero, add_zero]
 
-
 theorem shrinkingCylinder_chartRiemannCLM
     (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder)
     (X Y Z : TangentSpace SpatialNeckCylinderModel p) :
@@ -142,7 +139,6 @@ theorem shrinkingCylinder_chartRiemannCLM
         (cylinder_centeredChartTangentEquiv p
           (chartRiemannCLM sphereMetric p.1 X.1 Y.1 Z.1, 0)).symm)))))
 
-
 theorem shrinkingCylinder_metricRm04StdAt
     (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder)
     (X Y Z W : TangentSpace SpatialNeckCylinderModel p) :
@@ -155,4 +151,4 @@ theorem shrinkingCylinder_metricRm04StdAt
   erw [scalarOneShrinkingCylinderMetric_inner]
   simp only [mul_zero, add_zero]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -66,7 +66,6 @@ theorem IsPLSphere.exists_annulus_avoiding_pair {S C : Set E}
   · exact fun hxA => hxBd₀ (hB₀ ▸ ⟨hxA, hxD₀⟩)
   · exact fun hyA => hyBd₁ (hB₁ ▸ ⟨hyA, hyD₁⟩)
 
-
 theorem IsPLSphere.exists_innermost_disk_or_band_avoiding_pair {S : Set E}
     (hS : IsPLSphere 2 S) (C : Set (Set E)) (hC : C.Finite) (hcard : 1 < C.ncard)
     (hCsph : ∀ J ∈ C, IsPLSphere 1 J) (hCS : ∀ J ∈ C, J ⊆ S)

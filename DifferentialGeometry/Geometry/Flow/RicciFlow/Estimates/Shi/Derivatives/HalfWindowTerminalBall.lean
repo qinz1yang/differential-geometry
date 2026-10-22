@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Te
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInputRegularWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
 
-/-!
-# Half-window jets at a centre (chapters 9–10, A13b item L1/L1′)
-
-`shi_curvDerivNorm_on_terminal_ball` (`TerminalBall.lean:373`) bounds every derivative of the
-curvature on the half window `[(a+b)/2, b]` and on the terminal ball of radius `R/4`.  Taking
-`a = b − τ`, `R = r₀` and evaluating at the centre gives:
-
-* `FILL910.shi_curvDerivNorm_half_window`: the bound at the centre `x` on `[b − τ/2, b]`, with the
-  constant of `:373` (internal time `τ/4`, radius `r₀/(4 exp(n² K τ))`);
-* `FILL910.exists_half_window_curvDerivNorm_bound`: in dimension three, on the window `[−τ, 0]`, one
-  bound per order that depends only on `τ`, `K` and `r₀` (not on the manifold, the flow or the centre);
-  `K` has no sign condition (the proof uses `|K| + 1`).
-
-No comparison of the metrics at different times and no curvature sign are used: the only inputs are
-the curvature bound on the terminal ball for all times of the window and the compactness of that
-ball.  This is the `hjets` route of A13b
-(`docs/geometrization/chapter13/design-a13b-fixed-scale-flow-limit-20261004.md` §0.3, §5).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +13,8 @@ namespace FILL910
 
 universe u
 
-open DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
 section HalfWindow
@@ -43,9 +24,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-/-- L1.  Curvature bound `K` on `[b - τ, b] × B̄_{g(b)}(x, r₀)` and a compact terminal ball give
-every-order jets at the centre `x` on the half window `[b - τ/2, b]`.  Internal time `τ/4`, radius
-`r₀/(4L)` with `L = exp(n² K τ)`, exactly as in `:373`. -/
 theorem shi_curvDerivNorm_half_window
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b τ K r₀ : ℝ} (hτ : 0 < τ) (hK : 0 < K) (hr₀ : 0 < r₀)
@@ -75,8 +53,6 @@ theorem shi_curvDerivNorm_half_window
 
 end HalfWindow
 
-/-- L1′.  One bound per order, uniform in the manifold, the flow on `[-τ, 0]` and the centre.  `K` has
-no sign condition (the proof uses `|K| + 1`). -/
 theorem exists_half_window_curvDerivNorm_bound {τ K r₀ : ℝ} (hτ : 0 < τ) (hr₀ : 0 < r₀) :
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

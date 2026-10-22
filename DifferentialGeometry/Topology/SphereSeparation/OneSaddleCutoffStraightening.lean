@@ -251,7 +251,6 @@ private theorem exists_isOpen_graph_upper_saddle_cap {e : SphereTwo → Euclidea
   rw [← hzcap.2]
   exact (hψ (by linarith)).trans_le hzcap.1
 
-
 private theorem isCompact_reference_circle_compl_selected_arc
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
     (G : Schoenflies.Plane ≃ₘ[ℝ] Schoenflies.Plane)
@@ -288,7 +287,6 @@ private theorem isCompact_reference_circle_compl_selected_arc
         (by nlinarith only [hu1.1, hu1.2]))
   rw [← hEq, sdiff_self_inter]
   exact ((isCompact_sphere 0 r).image G.continuous).diff (B.toHomeomorph.isOpenMap _ hO)
-
 
 private theorem exists_exp_projection_eq_imp_mem_reference_wall
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
@@ -1820,7 +1818,6 @@ private theorem lt_graph_on_interior_saddle_cutoff_region
   intro he
   exact disjoint_left.mp disjoint_interior_frontier hx (hbottom q hq he.symm)
 
-
 section CutoffGraphBoundary
 
 variable {e : ↑SphereTwo → EuclideanThree}
@@ -2162,10 +2159,7 @@ private theorem exists_saddle_cutoff_graph_boundary_collars
   rw [hQheight, hTheight] at hy'
   exact hy'
 
-
-
 end CutoffGraphBoundary
-
 
 private theorem exists_cutoff_projection_graph_and_boundary_collars {e : ↑SphereTwo → EuclideanThree}
   (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) (B : (ℝ × ℝ) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 2)) {β : ℝ × ℝ → ↑SphereTwo}
@@ -2564,7 +2558,6 @@ private theorem exists_cutoff_projection_graph_and_boundary_collars {e : ↑Sphe
           (Q.continuous.comp (T.continuous.comp (L.continuous.comp he.contMDiff.continuous)))).isClosed
         simpa only [← range_comp, Function.comp_def] using hc)
       hwholeTrace he
-
 
 theorem exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_saddle
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
@@ -3109,7 +3102,6 @@ theorem exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_
     ρ hmodelRect hclear ht₀pos hσsq hreferenceWall hcircleRef Vside hVside hcurveVside hside hlowerClearance hwedge
     hcurveRef v₀ hv₀ hv₀t hwide
 
-
 theorem exists_height_preserving_diffeomorph_saddle_cutoff_and_cap_of_one_saddle
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
     (hnd : ∀ x, IsCriticalPointAt (𝓡 2) (fun x => e x 2) x →
@@ -3367,6 +3359,5 @@ theorem exists_height_preserving_diffeomorph_saddle_cutoff_and_cap_of_one_saddle
      hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact, t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, ε, hε, hεt, hεh, θ,
      hθ, hθ01, hθ0, hθ1, hθzero, ν, hν, hνsub, H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter, T, hT,
      hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel, hrawU, Z, hZ, hZT, hZeq, ρ, hρ, hρZ⟩
-
 
 end DifferentialGeometry.Topology.SphereSeparation

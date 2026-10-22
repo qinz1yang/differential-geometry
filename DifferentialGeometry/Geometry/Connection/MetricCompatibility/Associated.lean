@@ -7,7 +7,6 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Bundle
 
-
 namespace ContRepresentation
 
 variable {G B W : Type*} [Group G]

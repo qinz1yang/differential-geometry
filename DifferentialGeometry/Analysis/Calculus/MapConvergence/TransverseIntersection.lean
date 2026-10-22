@@ -17,8 +17,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- Surjectivity of the derivative forces its center value to remain in the
-local image under convergence of values and locally uniform first derivatives. -/
 theorem eventually_mem_image_of_surjective_fderiv_of_c1_convergence
     {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -126,9 +124,6 @@ private theorem norm_comp_fst_sub_comp_snd_le
       _ = ‖B‖ := mul_one _
   exact (norm_sub_le _ _).trans (add_le_add hfst hsnd)
 
-/-- A literal local C1 limit of injective maps has no transverse double point.
-The proof constructs collisions of the approximants on the off-diagonal source
-product. It does not assume individual rank or injectivity of the limit. -/
 theorem not_surjective_coprod_fderiv_of_injective_c1_limit
     {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

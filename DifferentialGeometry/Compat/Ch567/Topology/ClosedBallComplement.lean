@@ -4,19 +4,6 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
-/-!
-# PORT567 foundation supplement: complements of finitely many chart balls
-
-The later PC layout's `Topology/ClosedBallComplement.lean` (source
-`differential-geometry-baseline@6fb7f5946`, sha256 `8e2baac6…dfffc`) contains, in addition to
-the content of the integration-layout file of the same path, the declarations
-`exists_connected_collars_image_closedBall` (private), `isPreconnected_compl_iUnion_image_closedBall`
-and `isPathConnected_compl_iUnion_image_closedBall`. They are reproduced here verbatim
-(source lines 43–146, same namespace and variables); every other declaration they use
-(`isConnected_ball_sdiff_closedBall`, `isPreconnected_compl_iUnion_of_collar`) has the same
-statement in the integration layout (`ClosedBallComplement`, `ConnectedSum/BallMarking`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric

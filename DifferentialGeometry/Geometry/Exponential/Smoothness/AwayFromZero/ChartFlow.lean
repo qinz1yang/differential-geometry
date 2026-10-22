@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Exponential.Defs
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Smoothness
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

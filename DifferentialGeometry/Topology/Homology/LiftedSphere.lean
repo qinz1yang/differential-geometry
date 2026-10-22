@@ -1,7 +1,5 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
 
-
-
 noncomputable section
 
 open ContinuousMap Metric Module
@@ -11,10 +9,7 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-
 abbrev liftedSphereSpace (n : ℕ) := ULift.{u} (EuclideanSpace ℝ (Fin (n + 2)))
-
-
 
 instance liftedSphereSpaceInnerProductSpace (n : ℕ) :
     InnerProductSpace ℝ (liftedSphereSpace.{u} n) where
@@ -24,7 +19,6 @@ instance liftedSphereSpaceInnerProductSpace (n : ℕ) :
   add_left x y z := inner_add_left x.down y.down z.down
   smul_left x y r := inner_smul_left x.down y.down r
 
-
 theorem liftedSphereSpace_finrank (n : ℕ) : finrank ℝ (liftedSphereSpace.{u} n) = n + 2 :=
   (ULift.moduleEquiv : liftedSphereSpace.{u} n ≃ₗ[ℝ]
     EuclideanSpace ℝ (Fin (n + 2))).finrank_eq.trans (by simp)
@@ -33,11 +27,8 @@ instance liftedSphereSpace_finiteDimensional (n : ℕ) :
     FiniteDimensional ℝ (liftedSphereSpace.{u} n) :=
   FiniteDimensional.of_finrank_pos (by rw [liftedSphereSpace_finrank]; omega)
 
-
 abbrev liftedHomotopySphere (n : ℕ) :=
   ULift.{u} (sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1)
-
-
 
 def liftedSphereHomeomorph (n : ℕ) :
     liftedHomotopySphere.{u} n ≃ₜ sphere (0 : liftedSphereSpace.{u} n) 1 where
@@ -50,22 +41,15 @@ def liftedSphereHomeomorph (n : ℕ) :
   continuous_invFun := Homeomorph.ulift.symm.continuous.comp
     ((Homeomorph.ulift.continuous.comp continuous_subtype_val).subtype_mk _)
 
-
-
-
 def integralLiftedSphereTopEquiv (n : ℕ) :
     integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n) ≃ₗ[ℤ] ℤ :=
   (integralSingularHomologyHomotopyEquiv (n + 1)
     (liftedSphereHomeomorph n).toHomotopyEquiv).trans
       (integralSphereTopHomologyEquiv n (liftedSphereSpace n) (liftedSphereSpace_finrank n))
 
-
-
-
 def integralLiftedSphereGenerator (n : ℕ) :
     integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n) :=
   (integralLiftedSphereTopEquiv n).symm 1
-
 
 theorem integralLiftedSphereGenerator_coordinate (n : ℕ) :
     integralLiftedSphereTopEquiv n (integralLiftedSphereGenerator.{u} n) = 1 :=

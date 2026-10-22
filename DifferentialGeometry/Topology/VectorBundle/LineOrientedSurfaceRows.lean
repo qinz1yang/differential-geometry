@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
 import DifferentialGeometry.Topology.VectorBundle.LineSurfaceRows
 
-/-!
-# The orientable surface rows from an oriented actual total space
-
-The unit sphere is the actual tangent orientation cover. A base orientation makes this cover
-split, so its disconnectedness is derived before the smooth line trivialization and the
-original-metric sphere or flat-torus classification are applied.
--/
-
 set_option autoImplicit false
 
 noncomputable section

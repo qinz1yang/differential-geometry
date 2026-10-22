@@ -122,7 +122,6 @@ theorem exists_completion_endpoint_of_isometry
   rw [tendsto_nhds_unique hdist'' hdist', Real.dist_eq,
     abs_of_nonneg (sub_nonneg.mpr t.property.2.le)]
 
-
 variable {X : Type*} [PseudoMetricSpace X]
 
 private theorem dist_rescaled_segment
@@ -217,8 +216,6 @@ theorem dist_lt_dist_add_dist_of_geodesic_avoidance
   intro t ht u hu
   exact hiso.dist_eq ⟨t, ht⟩ ⟨u, hu⟩
 
-
-
 end DifferentialGeometry.Geometry
 
 open scoped ENNReal
@@ -287,7 +284,6 @@ theorem tendsto_cocompact_right_endpoint_of_edist_lt (hf : Isometry f)
     exact Filter.Eventually.of_forall fun t => hKS (by simp [hKempty])
 
 end Isometry
-
 
 namespace Isometry
 

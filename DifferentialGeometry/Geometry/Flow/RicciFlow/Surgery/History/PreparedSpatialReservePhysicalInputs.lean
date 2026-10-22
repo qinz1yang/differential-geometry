@@ -4,16 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedH
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- The canonical windows are retained in the actual old native class. -/
 theorem PreparedSpatialStepRetention.oldNative_hasCanonicalWindows
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -24,7 +23,6 @@ theorem PreparedSpatialStepRetention.oldNative_hasCanonicalWindows
     ∀ i b, ((W.oldNativeRecords i).static b).hasCanonicalWindow := by
   exact W.oldNative_class.2.2.2.2.2.1
 
-/-- Uniform cap-core scalar quality applies to the same selected old-native records. -/
 theorem exists_old_native_cap_scalar_quality
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap : ℝ, 0 < εcap ∧
@@ -56,7 +54,6 @@ theorem exists_old_native_cap_scalar_quality
   exact hcap (W.oldNative.toHistory.event i) hD' hε' hm'
     ((W.oldNativeRecords i).static b) (W.oldNative_hasCanonicalWindows i b) z
 
-/-- The class radius bound separates every actual static scale from its own threshold. -/
 theorem PreparedSpatialStepRetention.static_scale_gt_sixteen_own_threshold_of_class_bound
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -78,7 +75,6 @@ theorem PreparedSpatialStepRetention.static_scale_gt_sixteen_own_threshold_of_cl
   exact hbound.trans_lt
     (W.oldNative_class.inv_two_mul_sq_lt_static_scale L.prepared.recenter_bound i b)
 
-/-- Fix the actual native initial metric before all future extensions and fine records. -/
 theorem PreparedSpatialState.exists_pinching_for_old_native_extensions
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B : ℝ}
@@ -97,4 +93,4 @@ theorem PreparedSpatialState.exists_pinching_for_old_native_extensions
   intro Bnext d eta εcut Dcut mcut R W
   exact hpinch W.oldNative W.oldNativeInitial W.oldNativeParameters W.oldNativeRecords
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

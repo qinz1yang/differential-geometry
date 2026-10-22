@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transition
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -126,7 +125,6 @@ theorem wkpNormChartWithPartition_equiv_of_pou
   · intro h_top
     rw [h_top, ennreal_ofReal_mul_top_of_pos one_pos]
     exact le_top
-
 
 end Chart
 end Sobolev

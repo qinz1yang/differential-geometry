@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegula
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn Bundle Filter Set
 open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
@@ -73,7 +73,6 @@ private theorem mapCInfConvergence_scalarJetTrace
   exact mapCInfConvergence_chartJetOperator g g0 p
     (isOpen_extChartAt_target (I := I) p) (fun _ h => h) hgram
     scalarJetTrace scalarJetTrace_smooth
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem scalar_eq_scalarJetTrace
@@ -152,6 +151,6 @@ theorem solution_chartScalar_fderiv_continuousOn_carrier
     iteratedFDeriv_one_apply]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -9,12 +9,12 @@ import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 def RegularSlice.componentMetric {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -39,7 +39,7 @@ inductive HyperbolicOrThin {M : ConnectedClosedOrientedManifold.{u} 3}
       (curvature : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow (metric i) 0)
 
 structure LateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (slices : ℕ → RegularSlice F.observation) where
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (slices : ℕ → RegularSlice F.observation) where
   cores : PersistentHyperbolicCores F (K + 4)
   decomposition : ∀ j (C : ConnectedComponents (slices j).stage.Carrier),
     TorusDecomposition ((slices j).stage.toClosedOrientedManifold.component C)
@@ -70,7 +70,7 @@ structure LateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 namespace LateCutFamily
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-  {F : GC.Interface.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
+  {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 def thinIndex (L : LateCutFamily F K slices) (j : ℕ) :=
   Σ C : ConnectedComponents (slices j).stage.Carrier,
@@ -105,7 +105,6 @@ theorem exists_common_control (L : LateCutFamily F K slices) (h : L.hasEventualD
 
 end LateCutFamily
 
-
 theorem hasThinVolumeGeometry.collapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {w : ℝ} {A : ℝ → ℝ}
     (h : hasThinVolumeGeometry W g K w) (hcontrol : curvatureDerivativesControlled g K A w) :
@@ -129,7 +128,7 @@ def HyperbolicOrThin.toHyperbolicOrCollapsed {M : ConnectedClosedOrientedManifol
   | nonnegative _ closed curvature => exact .nonnegative (metric i) hinduced closed curvature
 
 theorem LateCutFamily.exists_late_tests_of_derivative_bounds
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (h : L.hasEventualDerivativeBounds) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) ∧
@@ -146,6 +145,4 @@ theorem LateCutFamily.exists_late_tests_of_derivative_bounds
   exact ⟨fun i => (pieces i).toHyperbolicOrCollapsed ((slices j).componentMetric C) A
     (L.induced j C i) (fun hi => hbound j C i hi w hw)⟩
 
-
-
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

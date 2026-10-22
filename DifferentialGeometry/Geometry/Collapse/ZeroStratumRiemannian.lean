@@ -6,27 +6,6 @@ import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 
-/-!
-# Riemannian bindings of LC65, LC66, LC76 and LC77 on a closed manifold
-
-The metric kernels of `Geometry/Metric/Approximation/{AnnularExactStrainer, LineUnitBallSplitting,
-ZeroStratumSmallCoreCover, SelectedModelOneEnd}.lean` applied to the distance of a smooth metric
-`g` on a compact connected manifold (`inducedMetricSpace g`). Their metric hypotheses are
-discharged from the Riemannian ones:
-
-* segments: Hopf–Rinow minimizing curves (`exists_arbitrarily_short_riemannian_curve`) and
-  properness of the compact space (`exists_metric_segment_of_approximate_midpoints`);
-* Hausdorff dimension: `dimH_univ_le_finrank_inducedMetricSpace` (A3's volume identity);
-* four-point comparison at every curvature `-K` with `K` above the sectional bound, on a ball
-  of radius `R`, from `sec ≥ -κ` on the ball of radius `8R`
-  (`fourPointComparison_of_sectional_lower_bound_on_compact_induced_ball`, then
-  `SectionalBoundedBelowAt.mono`).
-
-The rescaled distances `ρ(q)⁻¹ d_g` and `r(i)⁻¹ d_g` are the metric-scaling identification of
-the distances of `ρ(q)⁻² g` and `r(i)⁻² g` used in LC16. The constants depend only on `β₁`
-(and `σ`) and on the model `(E, H, I)`, uniformly over all manifolds and metrics.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +14,7 @@ open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -53,7 +32,6 @@ section Inputs
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
   [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
 
-/-- Minimizing segments for the distance of `g` on a compact connected manifold. -/
 theorem inducedMetricSpace_segments (g : SmoothRiemannianMetric I M) :
     letI := inducedMetricSpace g
     ∀ x y : M, ∃ f : Icc (0 : ℝ) 1 → M,
@@ -68,8 +46,6 @@ theorem inducedMetricSpace_segments (g : SmoothRiemannianMetric I M) :
       (fun a b η hη => DifferentialGeometry.Geometry.Metric.exists_arbitrarily_short_riemannian_curve
         g (inducedMetricSpace_hmetric g) a b hη)) x y
 
-/-- Four-point comparison at every curvature `-K`, `K ≥ κ`, on the `g`-ball of radius `R`, from
-`sec ≥ -κ` on the `g`-ball of radius `8R`. -/
 theorem inducedMetricSpace_fourPointComparison_levels (g : SmoothRiemannianMetric I M) (o : M)
     {κ R : ℝ} (hκ : 0 ≤ κ)
     (hsec : ∀ y ∈ riemannianBallOf g o (8 * R), SectionalBoundedBelowAt g y (-κ)) :
@@ -82,10 +58,6 @@ theorem inducedMetricSpace_fourPointComparison_levels (g : SmoothRiemannianMetri
 
 end Inputs
 
-/-- **LC66 for a closed connected Riemannian three-manifold.** With `g_i = r(i)⁻² g`, the LC65
-data at a selected center are `sec_{g_i} ≥ -(1/60)²` on `B_{g_i}(i, 400)`, i.e.
-`sec_g ≥ -(1/60)² r(i)⁻²` on `B_g(i, 400 r(i))`, and an actual Kleiner–Lott map from
-`(M, r(i)⁻¹ d_g, i)` to a cone with `RadialConeData`. -/
 theorem exists_zero_stratum_small_core_cover_riemannian (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
@@ -138,7 +110,6 @@ theorem exists_zero_stratum_small_core_cover_riemannian (hE : Module.finrank ℝ
     exact ball_subset_ball (by nlinarith)
   exact hsub hy
 
-/-- **LC76 for a closed connected Riemannian manifold of dimension `n`.** -/
 theorem exists_line_unit_ball_splitting_parameter_riemannian {β : ℝ} (hβ : 0 < β)
     (hβone : β < 1) :
     ∃ δℓ Λℓ : ℝ, 0 < δℓ ∧ 0 < Λℓ ∧
@@ -169,8 +140,6 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian {β : ℝ} (hβ : 0
       (DifferentialGeometry.Geometry.Metric.dimH_univ_le_finrank_inducedMetricSpace g))
     (inducedMetricSpace_fourPointComparison_levels g p (by positivity) hsec' _ le_rfl)
 
-/-- **LC77 for a closed connected Riemannian three-manifold, one selected center.** The LC76
-data at scale `r_i` are `sec_g ≥ -(1/60)² r_i⁻²` on `B_g(i, 400 r_i)`. -/
 theorem exists_selected_model_one_end_parameter_riemannian (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δℓ Λℓ : ℝ, 0 < δℓ ∧ 0 < Λℓ ∧
@@ -218,8 +187,6 @@ theorem exists_selected_model_one_end_parameter_riemannian (hE : Module.finrank 
     exact ball_subset_ball (by nlinarith)
   exact hsub hy
 
-/-- **LC65 for a closed connected Riemannian manifold.** Besides the metric strainer of the
-kernel, the metric `λ² g` has sectional curvature at least `-σ` on its `σ⁻¹`-ball about `q`. -/
 theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ δσ Λσ : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 < δσ ∧ 0 < Λσ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
@@ -263,7 +230,7 @@ theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ)
       have h1 : dist y q < σ⁻¹ / lam := hy'
       change dist y p < 400
       linarith [dist_triangle y q p, dist_comm q p]
-    have h := DifferentialGeometry.PDE.RicciFlow.sectionalBoundedBelowAt_scaleMetric
+    have h := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_scaleMetric
       ((hsec y hyp).mono (show -(σ * lam ^ 2) ≤ -((1 / 60) ^ 2) by nlinarith))
       (lam ^ 2) (pow_pos hlam 2)
     rwa [show -(σ * lam ^ 2) / lam ^ 2 = -σ by field_simp] at h

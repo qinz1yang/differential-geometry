@@ -32,7 +32,6 @@ noncomputable def projectiveConnectedSumSourceEquivTwoElementCoprod :
     projectiveConnectedSumFactorEquiv).trans
       (coprodIBoolEquivCoprod TwoElementGroup TwoElementGroup)
 
-
 theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_left
     (g : FundamentalGroup RealProjectiveThree realProjectiveThreeBasepoint) :
     projectiveConnectedSumSourceEquivTwoElementCoprod
@@ -74,7 +73,6 @@ theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_left
           (boolCoprodFamily TwoElementGroup TwoElementGroup)
           projectiveConnectedSumFactorEquiv false) g]
   rfl
-
 
 theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_right
     (g : FundamentalGroup RealProjectiveThree realProjectiveThreeBasepoint) :
@@ -126,7 +124,6 @@ noncomputable def fundamentalGroupProjectiveConnectedSumEquiv
     FundamentalGroup X x₀ ≃* Monoid.Coprod TwoElementGroup TwoElementGroup :=
   connectedSumEquiv.symm.trans projectiveConnectedSumSourceEquivTwoElementCoprod
 
-
 theorem infinite_fundamentalGroup_projectiveConnectedSum
     {X : Type*} [TopologicalSpace X] (x₀ : X)
     (connectedSumEquiv :
@@ -163,7 +160,6 @@ structure ProjectiveConnectedSumPresentation where
 
   step : ConnectedSumStep left right result
 
-
 noncomputable def ProjectiveConnectedSumPresentation.leftFundamentalGroupEquiv
     (p : ProjectiveConnectedSumPresentation) :
     FundamentalGroup DifferentialGeometry.Topology.RealProjectiveThree
@@ -173,7 +169,6 @@ noncomputable def ProjectiveConnectedSumPresentation.leftFundamentalGroupEquiv
     p.leftHomeomorph.toHomotopyEquiv p.left.basepoint
       DifferentialGeometry.Topology.realProjectiveThreeBasepoint
       p.leftHomeomorph_basepoint).symm
-
 
 noncomputable def ProjectiveConnectedSumPresentation.rightFundamentalGroupEquiv
     (p : ProjectiveConnectedSumPresentation) :

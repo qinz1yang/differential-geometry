@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
@@ -638,4 +638,4 @@ theorem covDerivAlong_lRegularizedJacobiField_ne_zero
   have htwo_ne : (2 : Real) ≠ 0 := by norm_num
   exact hV ((smul_eq_zero.mp htwo).resolve_left htwo_ne)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

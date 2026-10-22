@@ -87,7 +87,6 @@ theorem laplacian_parameterTangent
   field_simp
   ring
 
-
 theorem laplacian_coe
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {f : AddCircle (1 : ℝ) → ℝ} {x : ℝ}
@@ -133,7 +132,6 @@ theorem laplacianDriftCoefficient_apply
     laplacianDriftCoefficient g z =
       -(show ℝ from mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (metricCoefficient g) z
         (parameterTangent z)) / (2 * metricCoefficient g z ^ 2) := rfl
-
 
 @[simp] theorem laplacianPrincipalCoefficient_metricOfCoefficient
     (a : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯) (ha : ∀ z, 0 < a z)
@@ -190,7 +188,6 @@ theorem laplacian_flatMetric_coe
       deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x := by
   rw [laplacian_flatMetric hf]
   exact (deriv_deriv_comp_coe hf x).symm
-
 
 @[simp] theorem laplacianPrincipalCoefficient_graphMetric
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

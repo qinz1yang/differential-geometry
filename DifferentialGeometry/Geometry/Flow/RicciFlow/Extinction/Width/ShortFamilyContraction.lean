@@ -7,7 +7,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 universe uK
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -95,7 +95,6 @@ theorem dist_embedding_lt_of_edist_lt {N : ℕ} (g : SmoothRiemannianMetric I Q)
     (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mp h5
   linarith
 
-
 theorem exists_short_regularFamily_contracting_radius (g : SmoothRiemannianMetric I Q) :
     ∃ σ : ℝ, 0 < σ ∧ ∀ {K : Type uK} [TopologicalSpace K] [CompactSpace K]
       (Γ : RegularFamily (I := I) (Q := Q) K),
@@ -159,7 +158,6 @@ theorem exists_short_regularFamily_contracting_radius (g : SmoothRiemannianMetri
   · intro k
     exact Subtype.ext (hR1 k)
 
-
 theorem exists_short_sphere_family_null_radius (g : SmoothRiemannianMetric I Q) :
     ∃ σ : ℝ, 0 < σ ∧
       ((∀ q : Q, Subsingleton (HomotopyGroup (Fin 2) Q q)) →
@@ -212,4 +210,4 @@ theorem exists_short_sphere_family_null_radius (g : SmoothRiemannianMetric I Q) 
     rfl
   rw [h2]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -8,7 +8,7 @@ set_option autoImplicit false
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompleteSpace Y]
 variable {p : X} {q : Y} {ε β Δ : ℝ}
@@ -115,4 +115,4 @@ theorem exists_nearby_endpoint_of_no_plane_approximation
     change (ec.symm (c ⟨q, mem_ball_self hR⟩)).val = 0
     rw [hc0, ← hzero, ec.symm_apply_apply]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

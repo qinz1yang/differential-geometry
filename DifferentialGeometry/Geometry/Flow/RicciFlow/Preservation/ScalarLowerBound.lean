@@ -6,7 +6,8 @@ import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Topology.Order.Compact
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -15,7 +16,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open scoped Manifold ContDiff
@@ -539,7 +540,6 @@ theorem scalar_parabolic_inequality_of_scalarEvolutionAllTimes_inFrame
     (ricciNormSqInFrame (I := I) S gInv frame)
     hscalar hlap hricci
 
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_curvature_lower_bound_of_scalarEvolution
     [I.Boundaryless] [CompactSpace M]
@@ -605,7 +605,6 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution
     (fun _t x => (0 : TangentSpace I x)) scalar K hden
     hw_cont hw_mdiff hw_grad hscalar_time hscalar_space hdiff_space
     hdiff_grad hparabolic hinit hF_lip
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_curvature_lower_bound_of_scalarEvolution_of_regularity
@@ -843,7 +842,6 @@ attribute [deprecated "use a local or intrinsic scalar lower-bound route instead
   (since := "2026-05-22")]
 scalar_curvature_lower_bound_of_scalarEvolution_inFrame
 
-
 omit [SigmaCompactSpace M] in
 @[deprecated "use a local or intrinsic scalar lower-bound route instead" (since := "2026-05-22")]
 theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame_closedOpen
@@ -918,4 +916,4 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame_closedOpen
     (ricciNormSqInFrame (I := I) S gInv frame) K
     hslab hregular hden hreg hevol hlap hricci hinit hF_lip
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

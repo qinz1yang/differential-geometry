@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
-/-!
-# First volume scales and actual finite strata on the collapsed tail
-
-The local consumer derives first-scale attainment on closed manifolds. The standing-sequence
-consumer keeps all admissible pointwise scales and gives an explicit tail with empty rank three.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse

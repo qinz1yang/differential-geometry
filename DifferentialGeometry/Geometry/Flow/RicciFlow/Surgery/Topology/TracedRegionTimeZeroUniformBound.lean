@@ -8,9 +8,9 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 universe u
 
@@ -54,6 +54,6 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_forall_radius_positive_de
       (div_le_div_of_nonneg_right (min_le_right _ _) (hR n).le)⟩)
     hκ hρ hsliver hnc hPhi hpinch heps0 heps hqs hwit
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

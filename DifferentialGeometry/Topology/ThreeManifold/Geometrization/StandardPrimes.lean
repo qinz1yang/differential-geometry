@@ -10,10 +10,10 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 universe u v w
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem isPrime_of_freelyIndecomposable (P : ConnectedClosedOrientedManifold.{u} 3)
-    (p : P.Carrier) (hp : GC.Group.FreelyIndecomposable (FundamentalGroup P.Carrier p)) :
+    (p : P.Carrier) (hp : DifferentialGeometry.GroupTheory.FreelyIndecomposable (FundamentalGroup P.Carrier p)) :
     IsPrime P := by
   intro A B hd
   obtain ⟨d⟩ := hd
@@ -36,12 +36,12 @@ theorem isPrime_of_freelyIndecomposable (P : ConnectedClosedOrientedManifold.{u}
 
 theorem isPrime_of_finite_fundamentalGroup (P : ConnectedClosedOrientedManifold.{u} 3)
     (p : P.Carrier) [Finite (FundamentalGroup P.Carrier p)] : IsPrime P :=
-  isPrime_of_freelyIndecomposable P p (GC.Group.finite_freelyIndecomposable _)
+  isPrime_of_freelyIndecomposable P p (DifferentialGeometry.GroupTheory.finite_freelyIndecomposable _)
 
 theorem isPrime_of_commutative_fundamentalGroup (P : ConnectedClosedOrientedManifold.{u} 3)
     (p : P.Carrier) (hc : ∀ a b : FundamentalGroup P.Carrier p, a * b = b * a) :
     IsPrime P :=
-  isPrime_of_freelyIndecomposable P p (GC.Group.commutative_freelyIndecomposable _ hc)
+  isPrime_of_freelyIndecomposable P p (DifferentialGeometry.GroupTheory.commutative_freelyIndecomposable _ hc)
 
 theorem isPrime_of_isStandardFactor (P : ConnectedClosedOrientedManifold.{u} 3)
     (h : isStandardFactor P) : IsPrime P := by
@@ -58,4 +58,4 @@ theorem isPrime_of_isStandardFactor (P : ConnectedClosedOrientedManifold.{u} 3)
     apply e.injective
     simpa only [map_mul] using mul_comm (e a) (e b)
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

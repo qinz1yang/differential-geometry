@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 
-/-!
-The original velocity derivative is the image of the constructed native linear Jacobi family.
-One actual seed family and matching interval serve every direction simultaneously.
--/
-
 set_option autoImplicit false
 
 noncomputable section

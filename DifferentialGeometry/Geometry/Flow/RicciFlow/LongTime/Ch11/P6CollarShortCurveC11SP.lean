@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 
-/-!
-# O-CH11-NATIVE-SHORT G1：(D4′) 的 `hshort′`（collar 内短曲线，`_C11SP`）
-
-**A2 G5/G6 的 `hshort` 原形为假**：`w` 可取 core 边界球点 `boundaryOldPoint hOld y`
-（`CapBoundaryChord.lean:46`，`RetainedBoundary` ⇒ 属于 `E.old`）；`oldOutput_boundaryOldPoint` +
-`standardCapL = transitionEnd` + 静态 witness `window_deep` ⇒ 它在 b₀ window 半径恰 = `transitionEnd`，
-是 cap 的边界点，`∉ interior (range oldOutput)`；取 buffer 点 `x = (TE + h)·y`，`d_out < c/√scale`，
-但 `hshort` 要 `γ 1 = oldOutput w` 且 `MapsTo γ [0,1] interior`，不可满足。
-
-本文件证 **`hshort′` = `hshort` + `hw`**（`w` 受保护或在某 cap 的 buffer；G5 两处调用点 `hw`/`hu`
-都在作用域）+ `hdisj`，PROVED，常数显式（`TE = transitionEnd`，`K = TE + 11`）：
-`c = min (1/(2K)) ((D − TE − 10)/K²)`，`Cs = 4·K·(TE + 13)`。
-路线：(i) Hopf–Rinow 常速最短线（本文件 `exists_minimizing_curve_speed_C11SP`，EventCapNoShortcut 私有
-引理的带 speed 版本）+ `exists_window_exit` + `window_radial_change_le_length` ⇒ 最短线留在 b₀ window
-半径 `≤ TE + 10 + 2c` 内；(ii) lift 到模型，`radialBilinearField_lower_bound` + warping ≥ r/K 给
-Euclid 位移 `‖z − x‖ ≤ 2K·√scale·d_out`；(iii) 多项式曲线 `(1 + h²τ(1−τ))·(x + τ(z − x))`
-（`τ = (1 − cos πt)/2`）留在 `TE < ‖·‖ < D`，长度用 `metric_inner_le`（g ≤ Euclid）+ quad 3/2。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private exceptional_mem_inner_window actual_window_quad_bounds exists_window_exit
   exists_window_smooth_lift edist_le_elength window_radial_change_le_length from
@@ -36,13 +17,9 @@ open private exceptional_mem_inner_window actual_window_quad_bounds exists_windo
 
 universe u
 
-/-- The scalar action on `ℝ³` is continuous; stated directly because the instance
-search for `ContinuousSMul ℝ ThreeSpace` is slow (the same direct-instance workaround is
-used in `Geometry/Collapse/LocalExport/BoundaryPortFirstCloudCoverage.lean`). -/
 local instance instContinuousSMulThreeSpace_C11SP : ContinuousSMul ℝ ThreeSpace :=
   IsBoundedSMul.continuousSMul
 
-/-- `π/4 ≤ transitionStart/√2`。 -/
 theorem pi_div_four_le_transitionStart_div_C11SP :
     Real.pi / 4 ≤ StandardCap.transitionStart / Real.sqrt 2 := by
   have hs0 : 0 < Real.sqrt 2 := by positivity
@@ -56,7 +33,6 @@ theorem pi_div_four_le_transitionStart_div_C11SP :
   rw [le_div_iff₀ hs0, StandardCap.transitionStart, hdiv]
   nlinarith
 
-/-- `transitionStart/√2 ≤ π/2`。 -/
 theorem transitionStart_div_le_pi_div_two_C11SP :
     StandardCap.transitionStart / Real.sqrt 2 ≤ Real.pi / 2 := by
   have hs0 : 0 < Real.sqrt 2 := by positivity
@@ -67,7 +43,6 @@ theorem transitionStart_div_le_pi_div_two_C11SP :
   rw [div_le_iff₀ hs0, StandardCap.transitionStart, hdiv]
   nlinarith
 
-/-- warping 下界：`0 < r ≤ K`、`π/2 ≤ K` ⇒ `r / K ≤ warpingFunction r`。 -/
 theorem warpingFunction_ge_div_C11SP {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
     (hK : Real.pi / 2 ≤ K) : r / K ≤ StandardCap.warpingFunction r := by
   have hpi := Real.pi_pos
@@ -101,7 +76,6 @@ theorem warpingFunction_ge_div_C11SP {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
     calc r / K ≤ 1 := (div_le_one hKpos).mpr hrK
       _ ≤ _ := hw1
 
-/-- 标准 cap 度量的 Euclid 下界：`‖y‖ ≤ K`、`π/2 ≤ K` ⇒ `‖v‖² ≤ K²·g_cap(y)(v,v)`。 -/
 theorem norm_sq_le_metric_C11SP {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ K)
     (hK : Real.pi / 2 ≤ K) :
     ‖v‖ ^ 2 ≤ K ^ 2 * StandardCap.metric.inner y v v := by
@@ -133,7 +107,6 @@ theorem norm_sq_le_metric_C11SP {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ 
     calc ‖v‖ ^ 2 = K ^ 2 * ((1 / K) ^ 2 * ‖v‖ ^ 2) := by field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_left h1 (sq_nonneg K)
 
-/-- 线段范数平方恒等式。 -/
 theorem norm_add_smul_sub_sq_C11SP (x z : ThreeSpace) (τ : ℝ) :
     ‖x + τ • (z - x)‖ ^ 2 =
       (1 - τ) * ‖x‖ ^ 2 + τ * ‖z‖ ^ 2 - τ * (1 - τ) * ‖z - x‖ ^ 2 := by
@@ -168,7 +141,6 @@ private theorem collarPath_radial_lower_bound_C11SP {a m q : ℝ}
   exact (pow_le_pow_iff_left₀ (by linarith only [hm1])
     (mul_nonneg (by linarith only [ha0]) hq0) two_ne_zero).mp hsq
 
-/-- collar 连接曲线 `F τ = (1 + h²τ(1−τ))·(x + τ(z − x))` 的三个界（`h = ‖z − x‖ ≤ 1`）。 -/
 theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
     (hxR : ‖x‖ ≤ R) (hzR : ‖z‖ ≤ R) (hm1 : 1 ≤ m) (hmx : m ≤ ‖x‖) (hmz : m ≤ ‖z‖)
     (hh : ‖z - x‖ ≤ 1) (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1) :
@@ -248,7 +220,6 @@ theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
             mul_le_mul_of_nonneg_right (by linarith only [ha1]) hh0
           linarith only [h2, h3]
 
-/-- 余弦参数 `θ t = (1 − cos πt)/2` 的导数。 -/
 theorem hasDerivAt_cosParam_C11SP (t : ℝ) :
     HasDerivAt (fun t : ℝ => (1 - Real.cos (Real.pi * t)) / 2)
       (Real.pi * Real.sin (Real.pi * t) / 2) t := by
@@ -258,7 +229,6 @@ theorem hasDerivAt_cosParam_C11SP (t : ℝ) :
   convert (h1.const_sub 1).div_const 2 using 1
   ring
 
-/-- collar 连接曲线的导数。 -/
 theorem hasDerivAt_collarPath_C11SP (x z : ThreeSpace) (h τ : ℝ) :
     HasDerivAt (fun τ : ℝ => (1 + h ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x)))
       ((h ^ 2 * (1 - 2 * τ)) • (x + τ • (z - x)) + (1 + h ^ 2 * (τ * (1 - τ))) • (z - x)) τ := by
@@ -272,11 +242,8 @@ theorem hasDerivAt_collarPath_C11SP (x z : ThreeSpace) (h τ : ℝ) :
   convert hA.smul hq using 1
   exact add_comm _ _
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- `EventCapNoShortcut` 私有 `exists_post_minimizing_curve` 的带 pointwise speed 版本
-（证明逐行同源，只多导出 `hspeed`）：Hopf–Rinow 常速最短线。 -/
 theorem exists_minimizing_curve_speed_C11SP
     (Q : OrientedThreeStage.{u}) (g : SmoothRiemannianMetric ThreeModel Q.Carrier)
     (p q : Q.Carrier) (hfin : riemannianEDistOf g p q ≠ ⊤) :
@@ -348,7 +315,6 @@ theorem exists_minimizing_curve_speed_C11SP
 
 local notation "𝒯" => StandardCap.transitionEnd
 
-/-- collar 连接曲线（模型层）：`p = F ∘ θ`，`θ t = (1 − cos πt)/2`，`F` 见 `collarPath_bounds_C11SP`。 -/
 theorem exists_collarPath_C11SP {x z : ThreeSpace} {R m : ℝ}
     (hxR : ‖x‖ ≤ R) (hzR : ‖z‖ ≤ R) (hm1 : 1 ≤ m) (hmx : m ≤ ‖x‖) (hmz : m ≤ ‖z‖)
     (hh : ‖z - x‖ ≤ 1) :
@@ -401,7 +367,6 @@ theorem exists_collarPath_C11SP {x z : ThreeSpace} {R m : ℝ}
       rw [norm_smul, Real.norm_eq_abs]
       exact mul_le_mul hth hder (norm_nonneg _) (by positivity)
 
-/-- 速度算术：`scale·S² ≤ (3/2)(π/2·h·T)²`、`h² ≤ 4K²·scale·c₀²` ⇒ `S ≤ 4K·T·c₀`。 -/
 theorem speed_arith_C11SP {sc S h K T c₀ : ℝ} (hsc : 0 < sc) (hc₀ : 0 ≤ c₀) (hK : 0 ≤ K)
     (hT : 0 ≤ T) (hS0 : 0 ≤ S) (hh2 : h ^ 2 ≤ 4 * (K ^ 2 * (sc * c₀ ^ 2)))
     (hS : sc * S ^ 2 ≤ 3 / 2 * (Real.pi / 2 * (h * T)) ^ 2) :
@@ -427,8 +392,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- lift 的 Euclid 速度：常速 `c₀` 的输出曲线 `γ = window ∘ η`（`t` 附近），`‖η t‖ ≤ K`、`< D` ⇒
-`‖(val ∘ η)'(t)‖ ≤ 2K·√scale·c₀`。 -/
 theorem lift_deriv_norm_le_C11SP {E : MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b₀ : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b₀) (hcanonical : S.hasCanonicalWindow)
@@ -499,8 +462,6 @@ theorem lift_deriv_norm_le_C11SP {E : MetricCutCapEvent P Q a s}
     have hc0 : 0 ≤ c₀ := by rw [hγspeed]; exact Real.sqrt_nonneg _
     rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (by positivity)] at h
 
-/-- (i)+(ii)：最短线留在 b₀ window 半径 `≤ TE + 10 + 2c` 内，另一端 `= window z`，且
-Euclid 位移 `‖z − x‖ ≤ 2(TE + 11)·√scale·c₀`，`d_out = c₀`、`√scale·c₀ < c`。 -/
 theorem short_lift_C11SP (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b₀ : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b₀) (hcanonical : S.hasCanonicalWindow)
@@ -595,9 +556,6 @@ theorem short_lift_C11SP (E : MetricCutCapEvent P Q a s)
   exact ⟨c₀, η 1, hc₀, hd, hσc, (hpoint 1 ⟨zero_le_one, le_rfl⟩).trans hγ1,
     hηR 1 ⟨zero_le_one, le_rfl⟩, hdisp⟩
 
-/-- (iii) 事件层：模型曲线 `p`（`TE < ‖p‖ < D`，导数 `≤ L`）经 b₀ window 推到输出侧：光滑、
-落在 `interior (range oldOutput)`（`exceptional_mem_inner_window` + 单射 + `hdisj`）、
-`scale·speed² ≤ (3/2)·L²`。 -/
 theorem window_curve_of_path_C11SP (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
@@ -670,10 +628,6 @@ theorem window_curve_of_path_C11SP (E : MetricCutCapEvent P Q a s)
     rw [hsp, Real.sq_sqrt hY0]
     linarith
 
-/-- **G1（PROVED）`hshort′`**：buffer 端点 `oldOutput u = window_{b₀} x`、另一端 `w` 受保护或在
-某 cap 的 buffer、`d_out < c/√scale_{b₀}` ⇒ retained 区（`interior (range oldOutput)`）内有长
-`≤ Cs·d_out` 的光滑曲线；`c = min (1/(2K)) ((D − TE − 10)/K²)`，`Cs = 4K(TE + 13)`，`K = TE + 11`。
-（A2 G5 的 `hshort` 原形无 `hw`，为假：见文件头。） -/
 theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
@@ -804,8 +758,6 @@ end MetricCutCapEvent
 
 namespace ObservedHistory
 
-/-- **G1 history 层（PROVED）**：`hshort′` 的 history 形（= G2 twin
-`surgery_no_shortcut_buffer_short_C11SP` 的 `hshort′` binder，`c`、`Cs` 取显式值）。 -/
 theorem hshort_of_collar_history_C11SP (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
@@ -841,4 +793,4 @@ theorem hshort_of_collar_history_C11SP (H : ObservedHistory.{u}) (e : Fin H.even
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

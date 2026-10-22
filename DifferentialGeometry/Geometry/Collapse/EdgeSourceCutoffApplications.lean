@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 
-/-!
-# Consumer: LFR27's smoothing comes with LFR28's source cutoff
-
-W4-F7d1's LFR27 producer `exists_edge_scaled_smoothing` composed with `exists_edge_source_cutoff`:
-for every tangential coordinate `f` smooth on `B(p, 100Δ)` with value error `μΔ`, the cutoff
-built from `(f, F/ρ)` is smooth, compactly supported, equal to one at the centre and supported in
-`B(p, 13Δ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +22,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- One LFR27 smoothing; for every tangential coordinate, a smooth source cutoff equal to one at
-the centre with support in `B(p, 13Δ)`. -/
 theorem exists_edge_scaled_smoothing_with_source_cutoff (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {ρ : M → ℝ}
     {Λ : ℝ≥0} {Δ τ κ ε μ : ℝ}

@@ -128,7 +128,6 @@ theorem hasDerivAt_geodesicFlow_chart
   rwa [g.mfderiv_geodesicSpray_chart
     (le_add_of_nonneg_left (show (0 : ℕ∞ω) ≤ r from zero_le)) q (g.geodesicFlow p t) hq] at hchart
 
-
 end Bundle.ContMDiffRiemannianMetric
 
 end

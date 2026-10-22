@@ -1,27 +1,14 @@
 import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandEnclosure
 
-/-!
-# Consumers of the LFR36/LFR37/LFR38 kernels
-
-* `edgeBand_buffer_subset_of_band`: LFR36's two enclosure steps composed — every point within `303`
-  of a point of the tested band (LFR36.1) lies in `B(p, 16Δ)` and in the LFR34 window
-  `Δ/25 ≤ d_A ≤ 10.5Δ`.
-* `identity_rank_two_and_opNorm`: rank two and the component operator-norm bound for the identity
-  of the Euclidean plane (`A = B = id`, `γ = 1/200`).
-* `translate_identity_adapted_clauses`: the clause transfer for `χ = id` on `B(0,100)` and
-  `J = id + c` (a translate), with `γ = 1/200`.
--/
-
 set_option autoImplicit false
 
 open Set Metric ContinuousLinearMap
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
-/-- LFR36: band points and their `d/q`-buffers (`q ≤ 1.01`, radius `300`) are enclosed. -/
 theorem edgeBand_buffer_subset_of_band {Q : X → WithLp 2 (ℝ × ℝ)} {p : X} {A : Set X}
     {Δ τ μ : ℝ} {Λ : NNReal} {ρ F f : X → ℝ} (hΔ : 1000000 ≤ Δ) (hτ : τ ≤ 1 / 10000)
     (hμ : μ ≤ 1 / 1000000) (hΛ : 100 * Δ * Λ ≤ 1 / 1000000)
@@ -40,11 +27,10 @@ theorem edgeBand_buffer_subset_of_band {Q : X → WithLp 2 (ℝ × ℝ)} {p : X}
     hheight hpA hborder hρ hρp hF hf hx hfx hη hη'
   exact edgeBand_buffer_subset hΔ h15 hlo hhi hy
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-/-- Rank two and the component bound for the identity of the plane. -/
 theorem identity_rank_two_and_opNorm :
     Function.Surjective (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))) ∧
       ‖ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))‖ ≤ Real.sqrt 2 * 1 := by
@@ -62,7 +48,6 @@ theorem identity_rank_two_and_opNorm :
   · rw [one_mul, ContinuousLinearMap.id_apply, ← Real.norm_eq_abs]
     exact PiLp.norm_apply_le v 1
 
-/-- The Lipschitz and image clauses for a translate of the identity. -/
 theorem translate_identity_adapted_clauses (c : EuclideanSpace ℝ (Fin 2)) :
     let J : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := fun y => y + c
     (∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 100, ∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 100,

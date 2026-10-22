@@ -3,41 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
 
-/-!
-# Row LFR51: orientation determines the finite soul bundle types
-
-Lane LFR54-ROW, group G2. Frozen blueprint master207A, LFR51
-(`lem:collapse-oriented-finite-soul-types`, A:29309–29378), table (LFR51.1):
-
-| `Ŝ` | `Ê` | `D(Ê)` |
-|---|---|---|
-| `{*}` | `ℝ³` | `D³` |
-| `S¹` | `S¹ × ℝ²` | `S¹ × D²` |
-| `S²` | `S² × ℝ` | `S² × [-1, 1]` |
-| `T²` | `T² × ℝ` | `T² × [-1, 1]` |
-| `ℝP²` | `o(ℝP²)` | `D(o(ℝP²))` |
-| `K` | `o(K)` | `D(o(K))` |
-
-"These are smooth bundle identifications, including closed disk bundles after matching the fiber
-norms." The row `lfr51_oriented_finite_soul_bundle_types` is the conjunction of the three soul
-dimensions, each clause quantified over its own bundle (the bundle side of LFR47's `Ê → Ŝ`):
-
-* point soul (`exists_point_soul_bundle_type`): `Ê ≅ ℝ³` and `D(Ê) ≅ ClosedCell 3`, norm to norm;
-* circle soul (`exists_circle_soul_bundle_type`): oriented total space ⇒ `Ê ≅ S¹ × ℝ²` over the
-  identity, norm-preserving, and `D(Ê) ≅ solidTorusCarrier` (the fixed `S¹ × D²`), the boundary torus
-  `{cliffordHeight = 0}` going onto the unit sphere bundle;
-* surface soul (`exists_surface_soul_bundle_type`): the four rank-one rows with (LFR51.2).
-
-The metric of the original carrier is not touched: every identification is of the bundle `V`
-with its own fibre norm.
-
-Deviations (sheet-LFR54-ROW.md): D1 the base in normal form (point: `[Subsingleton B] [Nonempty B]`,
-`finrank EB = 0`; circle: `AddCircle 1`; surface: charted on `E2`); D2 the surface base metric is an
-argument; D5 `D(S² × ℝ)`, `D(T² × ℝ)` are the closed disc bundles of the trivial line; D6 `Ŝ = K` is
-the double cover `T² → B` with deck `(x, y) ↦ (x + ½, -y)`. The point clause needs no orientation
-(dropped).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -60,13 +25,11 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 local notation "RP2" =>
-  DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient
+  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient
 
-/-- The boundary charts of the closed ball `ClosedCell 3` (`𝓡∂ 3`). -/
 local instance ballCharts_LFR54ROW : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-/-- The closed ball is a smooth manifold with boundary. -/
 local instance ballSmooth_LFR54ROW : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
@@ -81,10 +44,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-/-- **The point clause of LFR51** (`{*} | ℝ³ | D³`). Over a one-point base (`finrank EB = 0`) the
-total space of a smooth Riemannian bundle of total dimension `3` is `ℝ³` (fibre norm = Euclidean
-norm) and its closed unit disc bundle, with its native boundary charts, is `ClosedCell 3`, the
-fibre norm going to the Euclidean norm (so the boundary goes onto the boundary sphere). -/
 theorem exists_point_soul_bundle_type [Subsingleton B] [Nonempty B]
     (hd : finrank ℝ (EB × F) = 2 + 1) (h0 : finrank ℝ EB = 0) :
     (∃ Φ : Diffeomorph (IB.prod 𝓘(ℝ, F)) (𝓡 3) (TotalSpace F V) E3 ∞,
@@ -111,11 +70,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V]
 
-/-- **The circle clause of LFR51** (`S¹ | S¹ × ℝ² | S¹ × D²`). For a smooth Riemannian rank-two
-bundle over `S¹ = AddCircle 1` with an oriented total space: `Ê ≅ S¹ × ℝ²` over the identity of
-`S¹`, preserving fibre norms, and the closed unit disc bundle (native boundary charts) is the fixed
-solid torus `solidTorusCarrier`, its boundary torus `{cliffordHeight = 0}` going exactly onto the
-unit sphere bundle. -/
 theorem exists_circle_soul_bundle_type (hF : finrank ℝ F = 2)
     (oV : SmoothOrientation (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) (TotalSpace F V)) :
     (∃ Φ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
@@ -123,11 +77,11 @@ theorem exists_circle_soul_bundle_type (hF : finrank ℝ F = 2)
       (∀ p, (Φ p).proj = p.1) ∧ ∀ p, ‖(Φ p).2‖ = ‖p.2‖) ∧
     letI := normClosedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := V)
       (finrank_real_prod_eq_three hF) 1 one_pos
-    ∃ Ψ : Diffeomorph GC.GraphManifold.solidTorusCarrier.{u}.model
-        (morseModelWithCornersHalfSpace 2) GC.GraphManifold.solidTorusCarrier.{u}.Carrier
+    ∃ Ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.model
+        (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier
         {z : TotalSpace F V // ‖z.2‖ ≤ 1} ∞,
-      ∀ x : GC.GraphManifold.solidTorusCarrier.{u}.Carrier,
-        GC.GraphManifold.cliffordHeight (x : GC.GraphManifold.solidTorusSet.{u}).val = 0 ↔
+      ∀ x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier,
+        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
           ‖(Ψ x).val.2‖ = 1 := by
   obtain ⟨Φ₀, hproj, hnorm⟩ := exists_normPreserving_trivialization_of_orientable_totalSpace_circle hF oV
   refine ⟨⟨(trivialProdDiffeomorph 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) E2).trans Φ₀,
@@ -136,8 +90,8 @@ theorem exists_circle_soul_bundle_type (hF : finrank ℝ F = 2)
   let csNorm_LFR54ROW := normClosedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := V) hd 1 one_pos
   obtain ⟨Ψ⟩ := nonempty_solidTorusCarrier_diffeomorph_closedDisc_of_orientable.{u} hF oV
   refine ⟨Ψ, fun x => ?_⟩
-  have h1 := GC.GraphManifold.solidTorus_isBoundaryPoint_iff.{u} x
-  have h2 : GC.GraphManifold.solidTorusCarrier.{u}.model.IsBoundaryPoint x ↔
+  have h1 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorus_isBoundaryPoint_iff.{u} x
+  have h2 : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.model.IsBoundaryPoint x ↔
       (morseModelWithCornersHalfSpace 2).IsBoundaryPoint (Ψ x) :=
     (Ψ.isLocalDiffeomorph x).isBoundaryPoint_iff (by simp)
   have h3 := normClosedDiscBundle_boundary_iff (IB := 𝓘(ℝ, ℝ)) (V := V) hd 1 one_pos (Ψ x)
@@ -145,15 +99,6 @@ theorem exists_circle_soul_bundle_type (hF : finrank ℝ F = 2)
 
 end Circle
 
-/-- **Row LFR51 (orientation determines the finite soul bundle types).** The table (LFR51.1) on the
-bundle side, as smooth bundle identifications including the closed unit disc bundles with their
-boundaries, one clause per soul dimension:
-1. point soul: `Ê ≅ ℝ³`, `D(Ê) ≅ D³ = ClosedCell 3` (norm to norm);
-2. circle soul (oriented total space): `Ê ≅ S¹ × ℝ²` over the identity, norm-preserving,
-   `D(Ê) ≅ S¹ × D² = solidTorusCarrier`, boundary torus onto the unit sphere bundle;
-3. surface soul (oriented total space, `C^n` base metric of `K ≥ 0`): `S² × ℝ`, flat `T² × ℝ` (with
-   `D(Ê)` the closed disc bundle of the trivial line), `o(ℝP²)` (base `≅ ℝP²`) or `o(K)` (base the
-   Klein double cover), the twisted ones with (LFR51.2) and the absolute-value fibre norm. -/
 theorem lfr51_oriented_finite_soul_bundle_types :
     (∀ {EB : Type uEB} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       {HB : Type uHB} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
@@ -181,11 +126,11 @@ theorem lfr51_oriented_finite_soul_bundle_types :
         (∀ p, (Φ p).proj = p.1) ∧ ∀ p, ‖(Φ p).2‖ = ‖p.2‖) ∧
       letI := normClosedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := V)
         (finrank_real_prod_eq_three hF) 1 one_pos
-      ∃ Ψ : Diffeomorph GC.GraphManifold.solidTorusCarrier.{u}.model
-          (morseModelWithCornersHalfSpace 2) GC.GraphManifold.solidTorusCarrier.{u}.Carrier
+      ∃ Ψ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.model
+          (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier
           {z : TotalSpace F V // ‖z.2‖ ≤ 1} ∞,
-        ∀ x : GC.GraphManifold.solidTorusCarrier.{u}.Carrier,
-          GC.GraphManifold.cliffordHeight (x : GC.GraphManifold.solidTorusSet.{u}).val = 0 ↔
+        ∀ x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier,
+          DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
             ‖(Ψ x).val.2‖ = 1) ∧
     (∀ {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
       {B : Type uB} [TopologicalSpace B] [ChartedSpace E2 B] [IsManifold (𝓡 2) ∞ B]
@@ -226,7 +171,7 @@ theorem lfr51_oriented_finite_soul_bundle_types :
         (∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩) ∧
         IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj) ∧
         (∃ h : Diffeomorph (𝓡 2) (𝓡 2) B RP2 ∞, ∀ x, h (ν x).proj =
-          DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj
+          DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj
             x) ∧
         ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ (rankOneParam ν) ∧
         Surjective (rankOneParam ν) ∧

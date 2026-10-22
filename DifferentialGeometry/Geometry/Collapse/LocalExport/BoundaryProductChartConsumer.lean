@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
 
-/-!
-# G17 kernels: a compiled consumer on the model circle bundle (S-BAUG-D2)
-
-`circleBundle_record_chart_BAUGD`: the circle-stage kernel
-`smoothProductChartAt_circle_of_record_BAUGD` applied to the model situation `ℝ² × S¹ → ℝ²`
-(`ι = id`, `f = fst`, `κ = id`, `σ₀ = id`, the big base `Wb = ball 0 1`, the open marked set
-`Mk = univ`, `O' = univ`, `X = fst⁻¹ ball 0 1`): over every point of the unit disk the whole fibre
-has a smooth product chart `ℝ² × S¹`. This shows the hypotheses of the kernel (record, openness,
-properness over compacta, connected whole fibre, submersion) are satisfiable and mutually
-consistent; the actual stage hypotheses are the ones of the boundary chain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +11,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The model circle bundle through the circle-stage kernel**. -/
 theorem circleBundle_record_chart_BAUGD {y : ℝ²}
     (hy : y ∈ ball (0 : ℝ²) 1) :
     SmoothProductChartAt_BIFc ((𝓡 2).prod (𝓡 1)) (𝓡 1) (F := Circle) 2

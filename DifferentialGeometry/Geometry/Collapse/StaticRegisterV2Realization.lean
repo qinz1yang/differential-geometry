@@ -2,37 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Provenance
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
 
-/-!
-# The closed realization on the staged register (lane FC39-VAL3; PARTIAL)
-
-External review 52, order of work step 3: "common threshold strategy → one admissible `R` →
-analytic realization of that `R` (same family, joint witness, original smoothing, …, common
-tail)", keeping the producer's prefix witnesses (`εr, δ', Λz` before `T₀`, `T₀Low` with the same
-`Λz`, `δ < δ'`).
-
-* `exists_closed_realization_VAL3`: for every threshold strategy `U` (e.g. the rows' requests) a
-  common strategy `T` refining it (`ClosedStrategyRefinesV2`): the Skolem thresholds of
-  `eventually_nonempty_localChartPacketsC14` (`a₂, β₀, σ₀, Δ₀, τ₀, bc₀, a₀, b₁, w₀, bd₀, b₀,
-  εr, δ', Λ', V, δ`, each a total function of the register values read before it) and LC09's
-  `w₀(σ_col, Λ)` added slot by slot, `H m = m + 2`, `lc18 ≤` LC18's obstruction; EVERY staged
-  register at `T` is realized (`PartialClosedFamilyAtV2`): on every member of its tail the SAME
-  normalized model sequence (closed standing, orientation from `W.orientation`) carries
-  `LocalChartPacketsC14` with exactly the register's values, LC09 at `σ_col` and LC18's
-  exclusion.
-* `exists_realized_closedRegisterV2_VAL3` (consumer): one admissible register at a common
-  strategy, realized on its tail.
-* PARTIAL: LPA02's joint witness and the zero-ball selection are not exported by the producer
-  (`PartialClosedFamilyInstanceV2` = `ClosedFamilyInstanceV2` without them;
-  `ClosedFamilyAtV2.toPartial_VAL3`); the rows' strategy is not yet supplied as `U`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 
@@ -42,7 +18,6 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- `x` if it is positive, `1` otherwise (keeps a threshold slot positive). -/
 def posOr_VAL3 (x : ℝ) : ℝ := if 0 < x then x else 1
 
 theorem posOr_pos_VAL3 (x : ℝ) : 0 < posOr_VAL3 x := by
@@ -53,7 +28,6 @@ theorem posOr_pos_VAL3 (x : ℝ) : 0 < posOr_VAL3 x := by
 theorem posOr_eq_VAL3 {x : ℝ} (h : 0 < x) : posOr_VAL3 x = x := by
   simp only [posOr_VAL3, h, ↓reduceIte]
 
-/-- The splitting vector read off the register's values (`β 1 = β₁`, `β 2 = β₂`, `β 3 = β₃`). -/
 def closedβV3 (β₁ : ℝ) (ex : ClosedExclusions) (n : ℕ) : ℝ :=
   if n = 1 then β₁ else if n = 2 then ex.β₂ else if n = 3 then ex.β₃ else 0
 
@@ -61,7 +35,6 @@ theorem ClosedRegisterV2.β_eq_closedβV3_VAL3 {D : ClosedEarlyData} {T : Closed
     (R : ClosedRegisterV2 D T) : R.β = closedβV3 R.later.split.β₁ R.later.excl :=
   rfl
 
-/-- The producer's `A'` is positive when `A` is. -/
 theorem boundaryDerivativeConstant_pos_VAL3 {A : ℝ → ℝ} {K : ℕ} (hA : ∀ x, 0 < x → 0 < A x)
     (C v : ℝ) (hv : 0 < v) : 0 < boundaryDerivativeConstant A K C v := by
   have hD : 0 < max 1 C := lt_max_of_lt_left one_pos
@@ -70,32 +43,25 @@ theorem boundaryDerivativeConstant_pos_VAL3 {A : ℝ → ℝ} {K : ℕ} (hA : �
     ((max 1 C) ^ (k + 2))⁻¹) h0)
   exact mul_pos (hA _ (by positivity)) (by positivity)
 
-/-- **The family part of one instance of the final family at `R`** (PARTIAL: LPA02's joint witness
-and the selection of the zero balls from it are not part of it). -/
 structure PartialClosedFamilyInstanceV2 (K : ℕ) {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
     (R : ClosedRegisterV2 D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
-  /-- The scale. -/
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
-  /-- LPA01's window. -/
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
     ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
-  /-- The final family at the register's values. -/
   family : LocalChartPacketsC14 M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
     R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz
 
-/-- Forgetting the joint witness and the selection. -/
 def ClosedFamilyInstanceV2.toPartial_VAL3 {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
     {R : ClosedRegisterV2 D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceV2 K R M δ εr Λz) : PartialClosedFamilyInstanceV2 K R M δ εr Λz :=
   ⟨F.ρ, F.ρ_pos, F.ρ_bounds, F.family⟩
 
-/-- `ClosedFamilyOnTailV2` with the PARTIAL instance (no joint witness, no selection). -/
 def PartialClosedFamilyOnTailV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} (R : ClosedRegisterV2 D T) (εr δ' Λz : ℝ) : Prop :=
@@ -106,8 +72,6 @@ def PartialClosedFamilyOnTailV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
       Nonempty (PartialClosedFamilyInstanceV2 K R M δ εr Λz) ∧
         Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ Lc18ExclusionOutV2 R M
 
-/-- `ClosedFamilyAtV2` with the PARTIAL instance: prefix witness functions `εr, δ', Λz` and the
-chain on every staged register. -/
 def PartialClosedFamilyAtV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
     (T : ClosedThresholdsV2 D) : Prop :=
@@ -122,7 +86,6 @@ def PartialClosedFamilyAtV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
         (ΛzF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
           R.later.split.β₁)
 
-/-- **The joint package forgets to its partial form.** -/
 theorem ClosedFamilyAtV2.toPartial_VAL3 {K : ℕ} {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} (h : ClosedFamilyAtV2 K Wseq gseq T) :
@@ -133,9 +96,6 @@ theorem ClosedFamilyAtV2.toPartial_VAL3 {K : ℕ} {Wseq : ℕ → CompactCarrier
   exact ⟨h1, h2, h3, h4, h5, h6, δ, hδ, hδδ', fun m hm =>
     (ht m hm).imp fun _ hM => ⟨hM.1.map ClosedFamilyInstanceV2.toPartial_VAL3, hM.2⟩⟩
 
-/-- **`T` refines `U`**: `T` agrees with `U` on `N_b, c_w, I₁, L_max`'s request and the endpoint
-slot, every upper slot of `T` is below `U`'s and every lower slot above it (so that every register
-at `T` meets `U`'s requests, apart from `V` and `H`). -/
 structure ClosedStrategyRefinesV2 {D : ClosedEarlyData} (T U : ClosedThresholdsV2 D) : Prop where
   Nb_eq : T.Nb = U.Nb
   cw_eq : T.cw = U.cw
@@ -164,13 +124,6 @@ private theorem dite_pos_of_pos_VAL3 {p : Prop} [Decidable p] {f : p → ℝ}
   · exact hf h
   · exact one_pos
 
-/-- **The closed realization** (review 52, order of work step 3, PARTIAL): for every threshold
-strategy `U` there is a common strategy `T` refining it (the C14 producer's Skolem thresholds and
-LC09's `w₀` added slot by slot), with `H m = m + 2` and LC18's obstruction, such that EVERY staged
-register at `T` is realized: prefix witnesses `εr < cap`, `δ'`, `Λz` with `20Λz ≤ T₀Low`, one cone
-error `δ < δ'`, and on every member of the register's tail a normalized model carrying the final
-family `LocalChartPacketsC14` with exactly the register's values, LC09 at `σ_col` and LC18's
-exclusion. Missing (PARTIAL): LPA02's joint witness and the zero-ball selection. -/
 theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -180,8 +133,6 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     ∃ T : ClosedThresholdsV2 D, ClosedStrategyRefinesV2 T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
       T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} ∧ PartialClosedFamilyAtV2 K Wseq gseq T := by
   classical
-  -- Numeric side conditions and the evaluation of `closedβV3` on `1, 2, 3`, proved once in the
-  -- small initial context instead of repeatedly inside the large register context.
   have hnum100 : (0 : ℝ) < 1 / 100 := by norm_num
   have hnum1e10pos : (0 : ℝ) < 1 / 10 ^ 10 := by norm_num
   have hnum100_10 : (1 : ℝ) / 100 ≤ 1 / 10 := by norm_num
@@ -665,20 +616,6 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     ⟨R.later.σcol_pos, R.later.σcol_lt_one_VAL2, R.later.Λ_pos⟩, R.later.w_pos,
     R.later.w_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _ _))),
     R.later.w_lt.trans_le (min_le_right _ _)⟩
-  -- The three definitions `erF`, `dpF`, `lzF` are totalized choices whose values at the
-  -- register arguments are definitionally the corresponding `dite` values, and `h8` is exactly
-  -- the proposition guarding those `dite`s.  We therefore let Lean infer the equations instead
-  -- of restating their very large types: each equation is oriented from the local abbreviation
-  -- to the chosen Skolem function, which is the direction needed below.  Rewriting the whole
-  -- residual goal once, before splitting the nested conjunction, avoids seven separate
-  -- dependent rewrites of proof terms.  This keeps the proof term small and, more importantly,
-  -- avoids re-elaborating the same twenty-three-argument telescope for every component of the
-  -- final existential.  The arguments themselves are unchanged register projections, so this
-  -- is purely a presentation change inside the assigned proof; no definition, producer, or
-  -- statement is touched.
-  -- In particular the equation inferred for `eDP` is the one used both for the selected cone
-  -- error and for its comparison with the prefix witness, while `eER` and `eLZ` are used only
-  -- on the outer existential; after the rewrite no further transport is required.
   have eER : erF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
       R.later.split.β₁ = _ := dite_eq_left h8
   have eDP : dpF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
@@ -715,9 +652,6 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   rw [eLZ]
   exact ⟨⟨ρ, hρ, hwin, by rw [eV]; exact fam⟩⟩
 
-/-- **One admissible register, realized** (review 52's chain, consumer): a common strategy `T`
-refining `U` and ONE staged register at `T` on whose tail every member carries the final family at
-the register's values, with `20 Λz ≤ T₀` and `εr < ε₀`. -/
 theorem exists_realized_closedRegisterV2_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

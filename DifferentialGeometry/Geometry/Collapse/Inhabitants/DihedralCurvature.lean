@@ -9,18 +9,13 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pro
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 
-/-!
-Curvature derivative bounds on the actual dihedral quotient metric are uniform in the
-positive line length. The bound is supplied by the compact scaled spherical factor.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.Endpoint GC.Geometry.SphericalProduct
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -109,12 +104,12 @@ theorem exists_dihedralCurvatureDerivative_bound (ε : ℝ) (hε : 0 < ε) (K : 
     (dihedralMetric ε L hε hL) dihedralProjection dihedralProjection_localDiffeomorph k z
   rw [dihedralMetric_pullback] at hquot
   rw [← hquot, dihedralRechartedMetric,
-    PDE.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross]
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross]
   change CheegerGromovCompactness.curvDerivNorm k
     (gS.prod (scaleMetric ((2 * L) ^ 2) (pow_pos (mul_pos (by norm_num) hL) 2)
       (DifferentialGeometry.euclideanMetric (E := ℝ))))
     (sphereCylinderRechartDiffeomorph.symm z) ≤ max B 1
-  rw [PDE.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_prod_real]
+  rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_prod_real]
   exact (hB k hk _ (Set.mem_univ _)).trans (le_max_left B 1)
 
 end DifferentialGeometry.Geometry.Collapse

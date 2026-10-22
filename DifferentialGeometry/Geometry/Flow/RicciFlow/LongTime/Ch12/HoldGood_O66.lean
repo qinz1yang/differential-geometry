@@ -4,30 +4,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ForwardWindowD
 
 set_option autoImplicit false
 
-/-! # CH12-O66 G1: hold.GOOD (OLD-GOOD text of `[FROZEN v3] CH12-O66 hEndSfam`)
-
-`oldGood_of_single_O66`: the OLD-GOOD premise (= the first three conjuncts of `[FROZEN] CH12-O60`
-`hold`) from the per-model clauses of the hfam invariant `Single` (R3AssemblyV3_S114). This is
-the hone/hfam-side adapter of hEndSfam v3. -/
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G1 (hold.GOOD): the OLD-GOOD text from the per-model clauses of the hfam invariant `Single`
-(R3AssemblyV3_S114 l.361-368: positivity on `t ≥ s`, `α → 0`, smooth embedding on
-`sourceSlice_CX5 Ω t`, `B(2α⁻¹) ⊆ sourceSlice_CX5 Ω t`, `ckErr_O21` up to `max K ⌈α⁻¹⌉`). -/
 theorem oldGood_of_single_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (αo : Fin old → ℝ → ℝ) (Ωo : ∀ i, TopologicalSpace.Opens (ℝ × (Hold i).Carrier))
@@ -75,4 +67,4 @@ theorem oldGood_of_single_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ⟨sourceSlice_CX5 (Ωo i) t, hball i t hi, hsm i t hi, hemb i t hi,
       fun k hk p hp => hck i t hi k (hk.trans (le_max_right _ _)) p hp⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

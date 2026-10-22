@@ -4,37 +4,13 @@ import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
-/-!
-# S-HCOMP G1: rel-boundary smooth approximation of a continuous disk with compact range
-
-`hcomp` of `PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A` asks for
-spanning-disk competitors in the open (non-compact) target `(U, G)`.  The existing
-`exists_smooth_disk_approximation` assumes `[CompactSpace M]`, and
-`exists_smooth_disk_approximation_preserving_trace_area` assumes an already Lipschitz competitor.
-Here a continuous disk `q : C(closedDisk, M)` in an arbitrary (not necessarily compact) manifold
-`M`, whose boundary trace is a smooth loop `γ`, is replaced by a disk with a smooth extension
-across the boundary and the *same* trace `γ`, with image inside any prescribed open `W ⊇ range q`.
-The range of `q` is compact, so a local embedding with a smooth retraction near it
-(`exists_contMDiff_embedding_retraction_near_isCompact`) replaces the global compactness of the
-earlier statements; the exact boundary values come from the collar interpolation of
-`DiskTraceApproximation`.  Lipschitz continuity for every smooth Riemannian metric is
-`SmoothDiskExtension.lipschitz`.
-
-* `exists_contDiff_diskTrace_approx_of_continuous_HC`: the statement in a normed space.
-* `exists_smoothDiskExtension_diskTrace_of_continuous_HC`: the manifold statement.
-* `spanningDiskCompetitors_nonempty_of_filling_HC`: the non-compact analogue of
-  `spanningDiskCompetitors_nonempty_of_filling_P2A`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Smooth approximation of a continuous map on the closed disk with the exact boundary values
-of a smooth loop (normed-space target, uniform convergence on the closed disk). -/
 theorem exists_contDiff_diskTrace_approx_of_continuous_HC
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {v : ℂ → F} (hv : Continuous v)
     (γ : freeLoop F) (hγ : ContDiff ℝ ∞ (fun t : ℝ => γ (t : loopCircle)))
@@ -81,9 +57,6 @@ theorem exists_contDiff_diskTrace_approx_of_continuous_HC
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- **G1.**  A continuous disk `q` in a manifold (compact or not) whose trace is a smooth loop `γ`
-is replaced by a disk with the same trace, a smooth extension across the boundary, and image in
-any open set `W` containing the range of `q`. -/
 theorem exists_smoothDiskExtension_diskTrace_of_continuous_HC {γ : freeLoop M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : loopCircle)))
     (q : C(closedDisk, M)) (hq : diskTrace q = γ) {W : Set M} (hW : IsOpen W)
@@ -107,7 +80,6 @@ theorem exists_smoothDiskExtension_diskTrace_of_continuous_HC {γ : freeLoop M}
     rw [diskExtension_coe, hγq]
   obtain ⟨u, hus, hutr, happrox⟩ :=
     exists_contDiff_diskTrace_approx_of_continuous_HC hve γe hγe htre
-  -- the open set of points of `U` retracting into `W`, and the compact image of `range q`
   have hO : IsOpen (U ∩ r ⁻¹' W) := hr.continuousOn.isOpen_inter_preimage hU hW
   have hS : IsCompact (e '' range q) := (isCompact_range q.continuous).image he.continuous
   have hSO : e '' range q ⊆ U ∩ r ⁻¹' W := by
@@ -137,9 +109,6 @@ theorem exists_smoothDiskExtension_diskTrace_of_continuous_HC {γ : freeLoop M}
   · rintro _ ⟨z, rfl⟩
     exact (hmem' z).2
 
-/-- Non-compact analogue of `spanningDiskCompetitors_nonempty_of_filling_P2A`: a smooth loop in a
-manifold (compact or not) which bounds a continuous disk has a non-empty spanning-disk competitor
-class for every smooth Riemannian metric. -/
 theorem spanningDiskCompetitors_nonempty_of_filling_HC
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : loopCircle)))
@@ -150,4 +119,4 @@ theorem spanningDiskCompetitors_nonempty_of_filling_HC
     isOpen_univ (subset_univ _)
   exact ⟨v, hvtr, hV.lipschitz g⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

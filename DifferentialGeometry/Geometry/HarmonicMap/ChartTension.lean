@@ -29,7 +29,6 @@ private theorem toEuclidean_chartCoord (v : E) (k : Fin (Module.finrank ℝ E)) 
     (toEuclidean v) k
   exact (EuclideanSpace.basisFun_repr _ _ _ k).symm
 
-
 private theorem toEuclidean_christoffelContraction
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) (v w y : E)
     (k : Fin (Module.finrank ℝ E)) :
@@ -38,7 +37,6 @@ private theorem toEuclidean_christoffelContraction
   rw [toEuclidean_chartCoord]
   simp only [chartChristoffelContraction, chartCoord, Module.Basis.repr_sum_self]
   simp only [toEuclidean_chartCoord, chartCoord]
-
 
 theorem diskMapTension_eq_zero_of_chart_laplacian
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}

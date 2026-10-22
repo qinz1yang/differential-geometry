@@ -9,7 +9,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 universe u
 variable {ι : Type u} [LinearOrder ι]
 
-
 theorem isEmpty_orderedRealization (K : PreAbstractSimplicialComplex ι) (hK : K.faces = ∅) :
     IsEmpty (SSet.toTop.obj (orderedSimplicialSet K)) := by
   let : IsEmpty (orderedSimplicialSet K).N := ⟨fun a => by

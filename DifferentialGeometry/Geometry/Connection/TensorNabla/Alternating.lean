@@ -275,7 +275,6 @@ theorem alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv
     (alternating_pullbackFiberwiseLinearEquiv φ hφ cov k
       (hT.mdifferentiableAt (by norm_num)) (base Y x X))
 
-
 end CovariantDerivative
 
 namespace DifferentialGeometry.Geometry.Connection

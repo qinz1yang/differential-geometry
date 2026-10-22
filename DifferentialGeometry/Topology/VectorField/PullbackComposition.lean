@@ -6,7 +6,6 @@ open Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.VectorField
 
-
 theorem mpullback_trans_partialDiffeomorph
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E F G H H' H'' M N P : Type*}

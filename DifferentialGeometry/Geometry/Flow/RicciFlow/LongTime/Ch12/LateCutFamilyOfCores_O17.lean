@@ -3,33 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedRestar
 
 set_option autoImplicit false
 
-/-!
-# CH12-O17 (G2): A09 from buffered cores and base truncations
-
-`exists_late_cut_family_of_cores_O17`: conclusion verbatim `exists_late_cut_family` (A09).  Inputs:
-`B : BufferedPersistentCores F (K + 4)`, `base`, and the two analytic leaves of
-`exists_late_cut_family_thin_O17` (nearly cuspidal boundary `hNCB`, ambient collapse `hAmbS`),
-quantified over the restart data (restart time, levels with `n_j / 2 ≤ level j`, the S24 ball
-inputs and the inner containment `closedBall(x_i, n_j/2) ⊆ int range`).  The restart is S32 G3;
-`lateCutBallInputs_level_O17` is `lateCutBallInputs_pointwise_S32` (same proof) with the level
-lower bound `n_j / 2 ≤ level j` exported.
--/
-
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
-  DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint DifferentialGeometry.Topology.Manifold
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Curvature GC.GraphManifold GC.Topology
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- `lateCutBallInputs_pointwise_S32` with the level lower bound `n_j / 2 ≤ level j` exported
-(proof copied from S32). -/
 theorem lateCutBallInputs_level_O17 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {B : BufferedPersistentCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {B : BufferedPersistentCores F K}
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (slices : ℕ → RegularSlice F.observation) :
     ∃ (N₀ : ℝ) (level : ℕ → ℝ) (two_le : ∀ j, 2 ≤ level j),
@@ -91,10 +77,8 @@ theorem lateCutBallInputs_level_O17 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [ENNReal.ofReal_lt_ofReal_iff (by linarith [hAs0])]
     linarith
 
-/-- **Restart (S32 G3) with the level lower bound.**  As `exists_restart_ball_inputs_S32`, plus
-`n_j / 2 ≤ level j`. -/
 theorem exists_restart_ball_inputs_O17 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time) :
@@ -123,12 +107,8 @@ theorem exists_restart_ball_inputs_O17 {P : OrientedThreeStage.{u}} {g : P.Metri
   exact ⟨T, hT, level, two_le, hlev, fun j hj => (hpt j (hlate j hj)).1,
     fun j hj => (hpt j (hlate j hj)).2.1, fun j hj => (hpt j (hlate j hj)).2.2⟩
 
-/-- **A09 from cores (O17 G2).**  Conclusion verbatim `exists_late_cut_family`.  Inputs besides
-the A09 binders: the buffered cores `B`, the base truncations `base`, and the two analytic leaves
-(`hNCB`: S34 R3 / S39; `hAmbS`: slice form of `outerThin_ambient_v2_S35`, whose `hTrans` is
-S40 / S41), each for every restart datum produced by `exists_restart_ball_inputs_O17`. -/
 theorem exists_late_cut_family_of_cores_O17 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
@@ -136,9 +116,6 @@ theorem exists_late_cut_family_of_cores_O17 {P : OrientedThreeStage.{u}} {g : P.
     (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
-    -- proved as `collarNegativePlane_S16` / `exists_negative_plane_of_nearlyCuspidal_S27`; inline only
-    -- because BoundaryWiringG2_S16 cannot be imported together with S29 (duplicate
-    -- `CuspEmbedding.isOpen_image`)
     (hG2 : CollarNegativePlane.{u} K)
     (hNP : ∀ (W : CompactCarrier.{u}) (h : SmoothRiemannianMetric W.model W.Carrier),
       NearlyCuspidalBoundary W h (K + 4) (1 / 10000) → ∃ q, ¬ SectionalBoundedBelowAt h q (-(1 / 81 : ℝ)))
@@ -223,4 +200,4 @@ theorem exists_late_cut_family_of_cores_O17 {P : OrientedThreeStage.{u}} {g : P.
     (hNCB T hT level two_le hball hcore hlev hinner)
     (hAmbS T hT level two_le hball hcore hlev hinner)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapProdFinalFS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgwResJFConj2FS
 
-/-!
-# FSUP G4：JF / JF8 的 conj2（缩档形）由引擎数据证出（路线 A，`_FS`）
-
-`hOpenFJ_of_engine_FS` / `hOpenF8J_of_engine_FS`（PROVED 相对 env 前提）：
-`HgwResJFOpen_FS` / `HgwResJF8Open_FS`（GP final producer 的 `hOpenFJ{8}` 型，`∀ p recordsK` 块前提档为
-元组档 `(ζ, Rn, m₀, δ₀)`、J7b 因子 `max (n+1) (Nf n)`）：
-* conj2' 的结论（final 帧 hnot）⇐ `hnotK_final_cww_at_CH2` 的单一元组 `hnotPackExF_FS` 在元组档处的结论
-  （records 取 `recordsKRescale_P6X3`，Dt ⇐ SCRS⁺ TDS，birth `Nf·Q ≤ scale` ⇐ J7b' 经
-  `hscaleK_rescale_P6X3`，`1 ≤ a₀·scale` ⇐ `hbirthA_rescale_P6X3`，δ 经 `hδF_rescale_P6X3`）——
-  档匹配：前提档就是 G9 所需的元组档；
-* `DepthExtendable` 合取 ⇐ G1 的 `hDextJF{,8}_of_engine_FS`（同一元组实例）。
-无新 binder / Prop。生成器 `build-logs/scratch/O-CH11-FSUP/gen/g9_open.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,32 +10,32 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable HgwResJFOpen_FS HgwResJF8Open_FS)
-open GC.LongTime.Ch11 (p6CoarseCH2_CH2 p6FineEta_C11GT6)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable HgwResJFOpen_FS HgwResJF8Open_FS)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCH2_CH2 p6FineEta_C11GT6)
 
 theorem hOpenFJ_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 11) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     (hεN : ε ≤ crossingNeckAccuracy.{u}) (hεle : ε ≤ coneAccuracy)
-    (hC1 : GC.LongTime.Ch11.csHN_CH2.{u} ε ≤ C1) (hC2' : GC.LongTime.Ch11.csHN_CH2.{u} ε ≤ C2)
-    (hCt : GC.LongTime.Ch11.ctHN_CH2.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C2)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
       KappaSeedWindowFwd_C11PK (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -91,7 +77,7 @@ theorem hOpenFJ_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
       c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
     rw [hTno k]; exact RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc k) q (Tn k : ℝ)
   have hslabK := hslabK_of_tds_HND hanti hder ind c hc (fun n => (Tn n : ℝ))
-  obtain ⟨-, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
+  obtain ⟨-, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
   have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
@@ -144,22 +130,22 @@ theorem hOpenFJ_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n i hi b => (Ho n).hbirthA_rescale_P6X3 (hc n) (recordsK n) (hJ8 n) i hi b) hsel n yG' hyG
 
 theorem hOpenF8J_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     (hεN : ε ≤ crossingNeckAccuracy.{u}) (hεle : ε ≤ coneAccuracy)
     (hη : 0 < p6FineEta_C11GT6 ε) (hη' : p6FineEta_C11GT6 ε < 1 / 11)
-    (hC1 : GC.LongTime.Ch11.csHN_CH2.{u} (p6FineEta_C11GT6 ε) ≤
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} (p6FineEta_C11GT6 ε) ≤
       p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε))
-    (hCt : GC.LongTime.Ch11.ctHN_CH2.{u} (p6FineEta_C11GT6 ε) ≤
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} (p6FineEta_C11GT6 ε) ≤
       (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε)).toNNReal) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
       KappaSeedWindowFwd_C11PK (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -204,7 +190,7 @@ theorem hOpenF8J_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
       c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
     rw [hTno k]; exact RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc k) q (Tn k : ℝ)
   have hslabK := hslabK_of_tds_HND hanti hder ind c hc (fun n => (Tn n : ℝ))
-  obtain ⟨-, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
+  obtain ⟨-, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
   have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
@@ -256,4 +242,4 @@ theorem hOpenF8J_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((hn1 n).trans (le_max_left _ _))).trans (hscaleK n i hi b))
     (fun n i hi b => (Ho n).hbirthA_rescale_P6X3 (hc n) (recordsK n) (hJ8 n) i hi b) hsel n yG' hyG
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

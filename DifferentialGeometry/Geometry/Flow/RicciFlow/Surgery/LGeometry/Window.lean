@@ -11,7 +11,7 @@ noncomputable section
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Topology Manifold ContDiff BigOperators
 
 private theorem absolutelyContinuousOnInterval_same {X : Type*} [PseudoMetricSpace X]
@@ -285,7 +285,7 @@ theorem absolutelyContinuousOnInterval_comp_of_contMDiffOn [I.Boundaryless]
 
 end Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u v
 variable (H : ObservedHistory.{u})
@@ -1164,9 +1164,9 @@ theorem lRegularizedAction_le_of_regularizedCost_eq {first last : Fin (H.eventCo
 
 end LWindow
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.LWindow
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.LWindow
 
 open TopologicalSpace
 
@@ -1371,4 +1371,4 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
     · rintro ⟨y, hy, rfl⟩
       exact ⟨⟨y, hy⟩, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.LWindow
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.LWindow

@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
 
-/-!
-# Consumers of the arc layer, the strict-outward kernel and SA3–SA5
-
-* `exists_finite_soul_strict_outward_of_interior_eq_empty`: when the minimum set
-  `C₀ = {rayExhaustion o ≤ 0}` of the convex exhaustion has empty interior, the S-SOUL2 conclusion
-  holds with no shaving (`hr : 2 ≤ r`, no use of boundary concavity);
-* `closedGeodesic_soul_isConnected_isCompact_charts`: the circle soul is a compact, connected trace
-  with local arc charts of the right length at every parameter (SA3–SA5 + CMS-T compactness).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +24,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Consumer (S-SOUL2 without shaving).** If the minimum set of the convex exhaustion has empty
-interior, it contains a soul with strict outward unit vectors at every other point of `M`. -/
 theorem exists_finite_soul_strict_outward_of_interior_eq_empty
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -58,8 +46,6 @@ theorem exists_finite_soul_strict_outward_of_interior_eq_empty
     fun _ _ _ _ q hq hq' => absurd hq hq'
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **Consumer (SA3–SA5).** A closed unit geodesic of least period `ℓ` has a compact connected
-trace, unit speed, and a local arc chart of length `ℓ` around every parameter. -/
 theorem closedGeodesic_soul_isConnected_isCompact_charts
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

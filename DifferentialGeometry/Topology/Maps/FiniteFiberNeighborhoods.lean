@@ -10,7 +10,6 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A continuous locally injective map with compact domain has finite fibers. -/
 theorem finite_fiber_of_isLocallyInjective [CompactSpace X] [T1Space Y]
     {f : X → Y} (hf : Continuous f) (hloc : IsLocallyInjective f) (y : Y) :
     (f ⁻¹' {y}).Finite := by
@@ -27,11 +26,6 @@ theorem finite_fiber_of_isLocallyInjective [CompactSpace X] [T1Space Y]
   · rintro rfl
     exact ⟨hxU, hx⟩
 
-/-- Near any target point of a continuous locally injective map with compact
-Hausdorff domain, every source point lies in one of finitely many disjoint
-embedded source neighborhoods, indexed by the actual fiber. The sheet images
-may meet tangentially or coincide; no assertion about their intersections is
-made. -/
 theorem exists_disjoint_embedded_fiber_neighborhoods [CompactSpace X] [T2Space X]
     [T2Space Y] {f : X → Y} (hf : Continuous f) (hloc : IsLocallyInjective f)
     (y : Y) :

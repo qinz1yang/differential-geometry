@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotLocalP6HN
 
-/-!
-# kernel `hscaleK` 的付款：(SEP-ρ⁺) 过去窗 + 未来 records 自动（O-CH11-HNOT-LOCALDT G3，后缀 `_P6HN`）
-
-kernel 冻结 Prop `NotKKernelNoJ10_P6JB`（P6HrestNoJ10P6JB）对 `T₀` 全称，只要求
-`hT₀ : ∀ B, ∀ᶠ n, T₀ n ≤ σ n − B/R n`；`recordsK n` 含 `[T₀ n, ∞)` 的**全部** events——过去窗
-`T₀ n ≤ time i⁺ ≤ σ n` 与 `σ n` 之后的未来 events。`hscaleK` 槽对两者都要
-`(n+1)·max (n+1) (Q n) ≤ scale`。
-* 过去窗：producer 取 `T₀ n := σ n − B_n/R n`（`B_n → ∞` 由 (SEP-ρ⁺) 左支 (W) 的 `∀ B ∀ᶠ n` 对角抽出），
-  过去 records 恰是 (W) 窗内 records ⇒ (SEP-ρ⁺) 逐字付。
-* 未来 records（`σ < time i⁺`）：**不需要跳比**——`ρ` antitone ⇒ `ρ(tᵢ) ≤ ρ(σ) ≤ ρ(0)`，锐形 birth
-  `static_scale_gt_birth_P6HN` + late `δ(tᵢ)⁴·2N·max 1 (N·ρ(0)²) ≤ 1`（`N = n+1`，δ 对角趋 0）即得。
-`hscaleK_of_sepRhoPlus_P6HN`（PROVED，单个 history、单个 `N`）：两部分拼成槽形（`Q := max N (ρ(σ)²)⁻¹`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +7,10 @@ noncomputable section
 open Set Filter Function
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **未来 record 的 (SEP-ρ⁺)（`_P6HN`，PROVED）**：`σ ≤ tᵢ`、`ρ` antitone、late `δ(tᵢ)` 足够小 ⇒
-`N·max N (ρ(σ)²)⁻¹ ≤ scale`。 -/
 theorem sepRhoPlus_future_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
@@ -90,9 +74,6 @@ theorem sepRhoPlus_future_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
       linarith
     exact h5.trans hS.le
 
-/-- **kernel `hscaleK` 付款（`_P6HN`，PROVED）**：单个 history，`recordsK` 以 `T₀` 为阈。过去 records
-（`time i⁺ ≤ σ`）由 (SEP-ρ⁺) 左支 `hpast` 付；未来 records 由 `sepRhoPlus_future_P6HN` 付。结论 = kernel
-`hscaleK` 槽在 `N = n+1`、`Q = max N (ρ(σ)²)⁻¹` 处的形。 -/
 theorem hscaleK_of_sepRhoPlus_P6HN {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ σ N : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
@@ -113,24 +94,4 @@ theorem hscaleK_of_sepRhoPlus_P6HN {H : RetainedCoreHistory.{u}} {p : CutoffPara
     exact sepRhoPlus_future_P6HN (records i hi) b hanti hσ0 hlt.le hN (hΛδ i hi hlt)
       (hδ i hi hlt)
 
-/-- consumer（`_P6HN`）：`hscaleK_of_sepRhoPlus_P6HN` 的结论逐字喂 kernel `hscaleK` 槽形
-（`∀ (n : ℕ) i hi b, (n+1)·max (n+1) (Q n) ≤ scale`，`Q n := max (n+1) (ρ(σ n)²)⁻¹`）。 -/
-example {K : ℕ → RetainedCoreHistory.{u}} {p : ℕ → CutoffParameters} {T₀ σ : ℕ → ℝ}
-    (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
-    (hanti : ∀ n, AntitoneOn (p n).neckRadius (Ici 0)) (hσ0 : ∀ n, 0 ≤ σ n)
-    (hpast : ∀ (n : ℕ) i hi b, (K n).time i.succ ≤ σ n →
-      ((n : ℝ) + 1) * max ((n : ℝ) + 1) ((p n).neckRadius (σ n) ^ 2)⁻¹ ≤
-        ((recordsK n i hi).static b).neck.scale)
-    (hΛδ : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ → σ n < (K n).time i.succ →
-      (p n).recenterConstant * (p n).delta ((K n).time i.succ) ≤ 1 / 2)
-    (hδ : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ → σ n < (K n).time i.succ →
-      (p n).delta ((K n).time i.succ) ^ 4 *
-        (2 * ((n : ℝ) + 1) * max 1 (((n : ℝ) + 1) * (p n).neckRadius 0 ^ 2)) ≤ 1) :
-    ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) *
-      max ((n : ℝ) + 1) (max ((n : ℝ) + 1) ((p n).neckRadius (σ n) ^ 2)⁻¹) ≤
-        ((recordsK n i hi).static b).neck.scale :=
-  fun n => hscaleK_of_sepRhoPlus_P6HN (recordsK n) (hanti n) (hσ0 n)
-    (by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; linarith) (hpast n) (hΛδ n) (hδ n)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

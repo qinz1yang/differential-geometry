@@ -1,39 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloud
 
-/-!
-# EGP07: the edge cloud coverage (Tier 4), FC27's (CS) test on the actual `π₂F`
-
-Blueprint `master207B.tex`, EGP07 (`thm:fibration-actual-second-cloud`, B:5141–5225), proof,
-last two paragraphs: "If `z ∈ S̃₂` with `|z − x| ≤ r(x)/Γ`, its positive `i` marker and FC03 give,
-at every preimage `q`, `|η_i(q) − a| ≤ (1 + 7Δ)R/(1 − R) < Δ/10` … Conversely, for each
-`u ∈ B̄(a, R)` … EGP05 supplies an actual point with `η_i = u` and `t < Δ/100`. It belongs to the
-ORIGINAL enlargement and its image is within `e` of `Φ_i(u)`. FC25 now proves both coverage
-directions with error `3q`, `q = 2e + C†R²/2` … its radial trimming also proves the open-ball
-distance-to-set convention."
-
-* `hausdorffEDist_ball_le_of_closedBall_KC5` (radial trimming): closed tests at every radius
-  `0 < r < R` give the open test at `R` with the SAME error (a point at distance `r` from `x` is
-  tested at radius `r`, where the witness is again in the open ball);
-  `hausdorffEDist_le_ofReal_KC5`.
-* `image_tangent_eq_mk'_KC5`: FC25's tangent image `{x + Tv}` is `AffineSubspace.mk' x (range T)`.
-* Physical units of a graph `Φ_phys(u) = ρΦ(ρ⁻¹u)`: `contDiff_physGraph_KC5`,
-  `fderiv_physGraph_KC5` (`DΦ_phys(ρa) = DΦ(a)`), `norm_iteratedFDeriv_physGraph_KC5`
-  (`‖D²Φ_phys(u)‖ = ρ⁻¹‖D²Φ(ρ⁻¹u)‖`).
-* `blockAxisCoord_KC5 τ` (`z ↦ ((z_τ).fst)₀`, norm `≤ 1`): FC25's coordinate projection `P`;
-  `blockAxisCoord_projMap_KC5` (`P(π₂F(q)) = ρ(j)η_j(q)` where `ζ_j(q) = 1`).
-* `egp07_localization_KC5` (FC03 on `π₂F`), `egp07_closed_test_KC5` (FC25 in physical units on
-  closed balls), `egp07_coverage_point_KC5`: the open test
-  `d_H(S̃₂ ∩ B(x, r/Γ), (x + range DΦ_i(a)) ∩ B(x, r/Γ)) ≤ Γr`, `r = Σρ(p')`, for ANY preimage `p'`
-  of `x` (radii from FC27's (AS), `fc27_edge_cloud_scale`; budget `coverage_budget_lt_half`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Topology ENNReal Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,10 +17,6 @@ section Trimming
 
 variable {H : Type*} [PseudoMetricSpace H]
 
-/-- **Radial trimming.** If `x ∈ S ∩ A` and the closed tests
-`d_H(S ∩ B̄(x, r), A ∩ B̄(x, r)) ≤ E` hold for every `0 < r < R`, then the open test
-`d_H(S ∩ B(x, R), A ∩ B(x, R)) ≤ E` holds: a point at distance `r` from `x` is tested at radius
-`r` itself, where the witness of the closed test is again in the open ball. -/
 theorem hausdorffEDist_ball_le_of_closedBall_KC5 {S A : Set H} {x : H} (hxS : x ∈ S)
     (hxA : x ∈ A) {R : ℝ} {E : ℝ≥0∞}
     (hE : ∀ r, 0 < r → r < R →
@@ -72,7 +41,6 @@ theorem hausdorffEDist_ball_le_of_closedBall_KC5 {S A : Set H} {x : H} (hxS : x 
   rw [hausdorffEDist_comm]
   exact hE r hr hrR
 
-/-- A real Hausdorff bound between two sets through `x` inside `B̄(x, R)` is an `ℝ≥0∞` bound. -/
 theorem hausdorffEDist_le_ofReal_KC5 {S A : Set H} {x : H} (hxS : x ∈ S) (hxA : x ∈ A)
     {R c : ℝ} (hS : S ⊆ closedBall x R) (hA : A ⊆ closedBall x R) (hc : hausdorffDist S A ≤ c) :
     hausdorffEDist S A ≤ ENNReal.ofReal c := by
@@ -89,7 +57,6 @@ section Plane
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The tangent image `{x + T v}` of FC25 is the affine plane `x + range T`. -/
 theorem image_tangent_eq_mk'_KC5 (T : E →L[ℝ] F) (x : F) :
     (fun v => x + T v) '' (univ : Set E) =
       (AffineSubspace.mk' x (LinearMap.range (T : E →ₗ[ℝ] F)) : Set F) := by
@@ -108,13 +75,10 @@ section Physical
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Physical units of a graph `Φ : ℝ → F`: `Φ_phys(u) = ρ Φ(ρ⁻¹u)` is smooth when `Φ` is. -/
 theorem contDiff_physGraph_KC5 {Φ : ℝ → F} {n : WithTop ℕ∞} (hΦ : ContDiff ℝ n Φ) (ρ : ℝ) :
     ContDiff ℝ n (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) :=
   (hΦ.comp (contDiff_const_smul ρ⁻¹)).const_smul ρ
 
-/-- Physical units do not change the derivative at corresponding points:
-`DΦ_phys(ρa) = DΦ(a)`. -/
 theorem fderiv_physGraph_KC5 {Φ : ℝ → F} {ρ a : ℝ} (hρ : ρ ≠ 0) (hΦ : DifferentiableAt ℝ Φ a) :
     fderiv ℝ (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) (ρ * a) = fderiv ℝ Φ a := by
   have ha : ρ⁻¹ • (ρ * a) = a := by
@@ -130,7 +94,6 @@ theorem fderiv_physGraph_KC5 {Φ : ℝ → F} {ρ a : ℝ} (hρ : ρ ≠ 0) (hΦ
   simp only [smul_apply, ContinuousLinearMap.coe_comp, comp_apply,
     ContinuousLinearMap.coe_id', id_eq, map_smul, smul_smul, mul_inv_cancel₀ hρ, one_smul]
 
-/-- The Hessian in physical units: `‖D²Φ_phys(u)‖ = ρ⁻¹‖D²Φ(ρ⁻¹u)‖` (`ρ > 0`). -/
 theorem norm_iteratedFDeriv_physGraph_KC5 {Φ : ℝ → F} {ρ : ℝ} (hρ : 0 < ρ)
     (hΦ : ContDiff ℝ 2 Φ) (u : ℝ) :
     ‖iteratedFDeriv ℝ 2 (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) u‖ =
@@ -146,7 +109,6 @@ section OwnCoordinate
 
 variable {κ : Type*}
 
-/-- The coordinate of block `τ` on its axis: `z ↦ ((z_τ).fst)₀`. -/
 def blockAxisCoord_KC5 (τ : κ) : BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ :=
   (EuclideanSpace.proj (0 : Fin 2)).comp
     ((WithLp.fstL 2 ℝ ℝ² ℝ).comp (PiLp.proj 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ)) τ))
@@ -189,9 +151,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- **EGP07, localization (FC03 on `π₂F`).** If `p ∈ B(j, 100Δρ(j))` has `|η_j(p)| ≤ 7Δ`,
-`t(p) ≤ 8Δ` and `|π₂F(q) − π₂F(p)| ≤ Rρ(j)` with `0 ≤ R < 1/100`, then `q ∈ B(j, 100Δρ(j))`,
-`|η_j(q) − η_j(p)| < Δ/10` and `|η_j(q)| < 8Δ`. -/
 theorem egp07_localization_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset) {p q : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hηp : |L.edge.coord j.1 p| ≤ 7 * Δ)
     (htp : cgpHeight L p ≤ 8 * Δ) {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 1 / 100)
@@ -237,8 +196,6 @@ theorem egp07_localization_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFin
     linarith
   exact ⟨hdom', hv', hqη⟩
 
-/-- At a point with full edge cutoff, the axis coordinate of the own block of `π₂F` is the
-physical coordinate `ρ(j)η_j`. -/
 theorem blockAxisCoord_projMap_KC5 (j : L.edge.finite_centres.toFinset) {q : X}
     (hq : L.edge.cutoff j.1 q = 1) :
     blockAxisCoord_KC5 (cgpEdgeBlockTag L Z j) (cgpProjMap L Z (cgpQ2Tags L Z) q) =
@@ -249,11 +206,6 @@ theorem blockAxisCoord_projMap_KC5 (j : L.edge.finite_centres.toFinset) {q : X}
     ρ j.1 * L.edge.cutoff j.1 q) = _
   rw [hq, mul_one, ← map_smul, smul_eq_mul]
 
-/-- **EGP07's closed coverage test (FC25 in physical units).** For a model `Φ` with own block
-`(a, 1)` at `j`, `‖D²Φ‖ ≤ C`, EGP06's value clause (EG) with error `e`, EGP05's section, a core
-witness `p` (`|η_j(p)| ≤ 7Δ`, `t(p) ≤ 7Δ`) and `0 < r ≤ R̂ρ(j)`, `R̂ < 1/100`:
-`d_H(S̃₂ ∩ B̄(x, r), (x + range DΦ(η_j(p))) ∩ B̄(x, r)) ≤ 3(2ρ(j)e + (C/ρ(j))r²/2)`,
-`x = π₂F(p)`. -/
 theorem egp07_closed_test_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
     (Φ : ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
     (hown : ∀ a, Φ a (cgpEdgeBlockTag L Z j) = WithLp.toLp 2 (planeAxis a, 1)) {Cd eg : ℝ}
@@ -351,11 +303,6 @@ theorem egp07_closed_test_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFins
   · exact ⟨⟨p, hp8, rfl⟩, mem_closedBall_self hr.le⟩
   · exact ⟨AffineSubspace.self_mem_mk' _ _, mem_closedBall_self hr.le⟩
 
-/-- **EGP07's coverage at one core point, open tests (FC27's (CS) form).** Under (EP)'s
-`Σ < Γ/200`, `C Σ < Γ³/100`, `e < ΓΣ/100`, for a model `Φ` with own block `(a, 1)`,
-`‖D²Φ‖ ≤ C`, (EG)'s value clause and EGP05's section, a core witness `p` of `j` and ANY preimage
-`p'` of `x = π₂F(p)`, with `r = Σρ(p')`:
-`d_H(S̃₂ ∩ B(x, r/Γ), (x + range DΦ(η_j(p))) ∩ B(x, r/Γ)) ≤ Γr`. -/
 theorem egp07_coverage_point_KC5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {Γ Sg eg Cd : ℝ} (hΓ : 0 < Γ) (hS : 0 < Sg)
     (hSΓ : Sg < Γ / 200) (hCd : 0 < Cd) (hSC : Cd * Sg < Γ ^ 3 / 100) (heg : 0 ≤ eg)
@@ -385,7 +332,6 @@ theorem egp07_coverage_point_KC5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hcutp : L.edge.cutoff j.1 p = 1 :=
     L.edge.cutoff_eq_one_of_le hΔ0 hj hp (by linarith) (show cgpHeight L p ≤ 8 * Δ by linarith)
   have hp8 : p ∈ fc27EdgeSet L 8 := ⟨j, hp, by linarith, by linarith⟩
-  -- (AS) at the selected preimage `p'`
   have hmk : 0 < cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) p') := by
     rw [hp', cgpMarker_projMap L Z (edge_mem_cgpQ2Tags L Z j)]
     have hblk : cgpMarker L Z (.inr (.inr j)) (cgpGlobalMap L Z p) =
@@ -394,7 +340,6 @@ theorem egp07_coverage_point_KC5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     exact hrj
   obtain ⟨hAS, -, -, -⟩ := fc27_edge_cloud_scale L Z hΔ hΛ hsmall
   obtain ⟨hρ1, hρ2⟩ := hAS j p' hmk
-  -- radii in reference units
   obtain ⟨rh, hrh⟩ : ∃ rh, rh = Sg * ρ p' / ρ j.1 := ⟨_, rfl⟩
   have hrh1 : 3 * Sg / 4 ≤ rh := by
     rw [hrh, le_div_iff₀ hrj]

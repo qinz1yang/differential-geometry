@@ -1,14 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
 import Mathlib.Topology.MetricSpace.Bounded
 
-/-! Uniform entire-factor diameter bounds persist in pointed limits and yield compact factors. -/
-
 set_option autoImplicit false
 
 open Set Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 universe u v w z
 
@@ -64,4 +62,4 @@ theorem exists_compact_factor_of_approximate_products
   exact ⟨W, m, w, φ, hφ, hp, hc, hz.compactSpace_of_uniform_bound hbound,
     hz.dist_le_of_uniform_bound hbound, hz, hx, e, he⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceAnchorOpen_P6L2
 
-/-!
-# K-route `hbcad` ⇐ 切片数据（O-CH11-P6ANCH2 G3b，后缀 `_P6M2`）
-
-G3 `hsliceR_of_slice_data_P6M2`（开 slab 窗口切片二分）与 G3b `hbcad_of_slice_dichotomy_open_P6L2`（event 时刻切片
-右移，R-C11-5 D-11）的合成：K-route 收口（G5c `false_of_selection_eventSlab_P6M` / P6D2 G3）的 `hbcad`
-由 K 层数据 + 初始 Hamilton–Ivey `a₀` + 相对 `hdistQ`（余量 `L/4`）+ Good 区 U 侧 `hUV`（seed 中心 O_v）给出。
-Kdata 形 `hslice`（含 event 时刻切片）不再需要；新主形（P6LATE）可直接收 `hbcad` 或本定理的前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,18 +7,15 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **K-route 的 `hbcad`（G5c / P6D2 G3 形）⇐ 数据 + `hdistQ` + `hUV`**（O-CH11-P6ANCH2 G3b consumer）：
-`hsliceR_of_slice_data_P6M2`（开 slab 切片二分）+ `hbcad_of_slice_dichotomy_open_P6L2`（event 时刻右移）。
-`R ≥ 1` ⇐ `hqcan`/`hqR`；`σ < time last` ⇐ `htj`。`η₃ Lc` 取自 consumer 的 `∃`。 -/
 theorem ObservedHistory.hbcad_of_slice_data_P6M2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -146,4 +134,4 @@ theorem ObservedHistory.hbcad_of_slice_data_P6M2
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
   exact hB Kh σ y R hRpos hR1 hlast hsl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,49 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleHalfSpaceApplications
 
-/-!
-# FC42 sphere recursion, packet S2 (certificate level): the sides of a sphere seam and the lifts
-
-Lane ASM-SPH (review 40 §2.4 first layer; §3.4 for the side lemma). For a certificate
-`D : DecompositionCertificate W E` and a sphere seam `c`:
-
-* `SphereSeam.openHalf j`: the open half collar of side `j` (signed height `> 0`); every open set
-  meeting the collar target meets an open half collar (`exists_openHalf_of_inter_target`), and one
-  meeting the seam sphere meets both (`inter_openHalf_nonempty_of_mem_zeroSphere`).
-* `sphereSide_true_ne_false`: the two sides of a sphere seam are different vertices (otherwise the
-  whole two-sided collar lies in one vertex image, so the seam sphere — a face, hence in the
-  model-boundary image — is in the ambient interior of the image: impossible on `W.interior` by
-  ASM-CYC2's boundary criterion `Vertex.boundaryImage_inter_interior_subset`). Lane ASM-CYC2 owns
-  the statement `sphereSide_ne` (its G3, not built at the time of writing); this is the same fact
-  under a different name.
-* `sideVertex_side`: a side vertex stays on its side of the seam (density of interior points,
-  `exists_mem_inter_interior_range`, and `vertex_disjoint`);
-  `vertex_image_disjoint_sphereCollar`, `edgeCircle_image_disjoint_sphereCollar`: the vertices
-  that are not sides, and all edge-circle pieces, avoid the whole collar.
-* the lifts into the capped carrier of `X : SphereCutCapped W (D.sphereSeam c) E`, all by the one
-  transport / side lift: `liftVertex` (every vertex, the side vertices on their own copy of the cut
-  sphere), `liftHandle`, `liftEdgeCircle`, `liftTorusSeam`, `liftOtherSphereSeam`, `liftRimChart`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## Open half collars -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace SphereSeam
 
 variable {W : CompactCarrier.{u}} (S : SphereSeam W)
 
-/-- The open half collar of side `j`: collar points of positive signed height. -/
 def openHalf (j : Fin 2) : Set W.Carrier :=
   S.collar '' {p | p ∈ S.collar.source ∧ 0 < cutSideSign j * p.2}
 
@@ -56,7 +29,6 @@ theorem collar_mem_openHalf {j : Fin 2} {p : ClosureSphere.{u} × ℝ} (hp : p �
     (h : 0 < cutSideSign j * p.2) : S.collar p ∈ S.openHalf j :=
   ⟨p, ⟨hp, h⟩, rfl⟩
 
-/-- An open set through a point of the seam sphere meets both open half collars. -/
 theorem inter_openHalf_nonempty_of_mem_zeroSphere {V : Set W.Carrier} (hV : IsOpen V)
     {y : W.Carrier} (hyV : y ∈ V) (hy : y ∈ S.zeroSphere) (j : Fin 2) :
     (V ∩ S.openHalf j).Nonempty := by
@@ -89,7 +61,6 @@ theorem inter_openHalf_nonempty_of_mem_zeroSphere {V : Set W.Carrier} (hV : IsOp
   rw [← mul_assoc, cutSideSign_mul_self, one_mul]
   exact ht0
 
-/-- An open set meeting the collar target meets an open half collar. -/
 theorem exists_openHalf_of_inter_target {V : Set W.Carrier} (hV : IsOpen V)
     (hne : (V ∩ S.collar.target).Nonempty) : ∃ j, (V ∩ S.openHalf j).Nonempty := by
   obtain ⟨y, hyV, hyT⟩ := hne
@@ -114,8 +85,6 @@ theorem exists_openHalf_of_inter_target {V : Set W.Carrier} (hV : IsOpen V)
 
 end SphereSeam
 
-/-- The copy of the cut sphere on side `b` of a certificate seam: `b = false` (collar `s ≥ 0`) is
-copy `0`, `b = true` (collar `s ≤ 0`) is copy `1`. -/
 def sideCopy (b : Bool) : Fin 2 :=
   if b then 1 else 0
 
@@ -131,13 +100,10 @@ theorem exists_sideCopy_eq (j : Fin 2) : ∃ b, sideCopy b = j := by
   · exact ⟨false, rfl⟩
   · exact ⟨true, rfl⟩
 
-/-! ## The sides of a sphere seam of a certificate -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- The open half collar of side `b` lies in the side vertex `b`. -/
 theorem openHalf_subset_image (c : Fin D.sphereSeamCount) (b : Bool) :
     (D.sphereSeam c).openHalf (sideCopy b) ⊆ (D.vertex (D.sphereSide c b)).image := by
   rintro _ ⟨p, ⟨hp, hpos⟩, rfl⟩
@@ -153,8 +119,6 @@ theorem openHalf_subset_interior_image (c : Fin D.sphereSeamCount) (b : Bool) :
     (D.sphereSeam c).openHalf (sideCopy b) ⊆ interior (D.vertex (D.sphereSide c b)).image :=
   interior_maximal (D.openHalf_subset_image c b) ((D.sphereSeam c).isOpen_openHalf _)
 
-/-- **The two sides of a sphere seam are different vertices.** (Same fact as ASM-CYC2's frozen
-`sphereSide_ne`.) -/
 theorem sphereSide_true_ne_false (c : Fin D.sphereSeamCount) :
     D.sphereSide c true ≠ D.sphereSide c false := by
   intro hk
@@ -191,7 +155,6 @@ theorem sphereSide_ne_not (c : Fin D.sphereSeamCount) (b : Bool) :
   · exact (D.sphereSide_true_ne_false c).symm
   · exact D.sphereSide_true_ne_false c
 
-/-- A side vertex does not meet the opposite open half collar. -/
 theorem disjoint_image_openHalf_not (c : Fin D.sphereSeamCount) (b : Bool) :
     Disjoint (D.vertex (D.sphereSide c b)).image ((D.sphereSeam c).openHalf (sideCopy (!b))) := by
   rw [Set.disjoint_left]
@@ -205,7 +168,6 @@ theorem disjoint_image_openHalf_not (c : Fin D.sphereSeamCount) (b : Bool) :
   exact Set.disjoint_left.mp (D.vertex_disjoint (D.sphereSide_ne_not c b)) hyi
     (D.openHalf_subset_interior_image c (!b) hyo)
 
-/-- **A side vertex stays on its side of the seam.** -/
 theorem sideVertex_side (c : Fin D.sphereSeamCount) (b : Bool)
     {q : (D.vertex (D.sphereSide c b)).piece.Piece} {p : ClosureSphere.{u} × ℝ}
     (hp : p ∈ (D.sphereSeam c).collar.source)
@@ -221,8 +183,6 @@ theorem sideVertex_side (c : Fin D.sphereSeamCount) (b : Bool)
   exact Set.disjoint_left.mp (D.disjoint_image_openHalf_not c b) hx
     ((D.sphereSeam c).collar_mem_openHalf hp hpos)
 
-/-- A full-rank map whose interior image avoids the interiors of both side vertices avoids the
-whole seam collar. -/
 theorem disjoint_sphereCollar_of_interior {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] {f : M → W.Carrier}
     (hf : ContMDiff (𝓡∂ 3) W.model ∞ f) (hbij : ∀ q, Bijective (mfderiv (𝓡∂ 3) W.model f q))
@@ -238,7 +198,6 @@ theorem disjoint_sphereCollar_of_interior {M : Type*} [TopologicalSpace M]
   obtain ⟨b, rfl⟩ := exists_sideCopy_eq j
   exact Set.disjoint_left.mp (hdis b) hwi (D.openHalf_subset_interior_image c b hwo)
 
-/-- **A vertex that is not a side of the seam avoids the whole seam collar.** -/
 theorem vertex_image_disjoint_sphereCollar {c : Fin D.sphereSeamCount} {k : Fin D.vertexCount}
     (h1 : k ≠ D.sphereSide c true) (h2 : k ≠ D.sphereSide c false) :
     Disjoint (D.vertex k).image (D.sphereSeam c).collar.target := by
@@ -251,7 +210,6 @@ theorem vertex_image_disjoint_sphereCollar {c : Fin D.sphereSeamCount} {k : Fin 
   · exact h2 h
   · exact h1 h
 
-/-- **An edge-circle piece avoids every sphere seam collar.** -/
 theorem edgeCircle_image_disjoint_sphereCollar (c : Fin D.sphereSeamCount)
     (e : Fin D.edgeCircleCount) :
     Disjoint (range (D.edgeCircle e).piece.map) (D.sphereSeam c).collar.target :=
@@ -262,9 +220,6 @@ theorem subset_compl_zeroSphere_of_disjoint {c : Fin D.sphereSeamCount} {A : Set
     (h : Disjoint A (D.sphereSeam c).collar.target) : A ⊆ (D.sphereSeam c).zeroSphereᶜ :=
   fun _ hx hz => Set.disjoint_left.mp h hx ((D.sphereSeam c).zeroSphere_subset_target hz)
 
-/-! ## The lifts of the certificate data into the capped carrier -/
-
-/-- The side of vertex `k` for the seam `c` (`true` exactly for the side `true` vertex). -/
 def vertexSide (c : Fin D.sphereSeamCount) (k : Fin D.vertexCount) : Bool :=
   decide (k = D.sphereSide c true)
 
@@ -274,7 +229,6 @@ theorem vertexSide_sphereSide (c : Fin D.sphereSeamCount) (b : Bool) :
   · exact decide_eq_false (D.sphereSide_true_ne_false c).symm
   · exact decide_eq_true rfl
 
-/-- Every vertex stays on its side (vacuously for the vertices that are not sides). -/
 theorem vertex_side_condition (c : Fin D.sphereSeamCount) (k : Fin D.vertexCount)
     {q : (D.vertex k).piece.Piece} {p : ClosureSphere.{u} × ℝ}
     (hp : p ∈ (D.sphereSeam c).collar.source)
@@ -297,8 +251,6 @@ theorem vertex_side_condition (c : Fin D.sphereSeamCount) (k : Fin D.vertexCount
 
 variable (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E)
 
-/-- **S2. The lift of vertex `k`** into the capped carrier (side vertices on their own copy of the
-cut sphere). -/
 def liftVertex (k : Fin D.vertexCount) : PieceEmbedding X.Q :=
   X.liftPiece (D.vertex k).piece (sideCopy (D.vertexSide c k))
     fun _ _ hp h => D.vertex_side_condition c k hp h
@@ -322,7 +274,6 @@ theorem fold_coreInverse_liftVertex (k : Fin D.vertexCount) (q : (D.vertex k).pi
     X.fold (X.coreInverse ((D.liftVertex c X k).map q)) = (D.vertex k).piece.map q :=
   X.fold_coreInverse_liftPiece _ _ _ q
 
-/-- A vertex that is not a side of the seam is lifted by the transport alone. -/
 theorem range_liftVertex_of_ne {k : Fin D.vertexCount} (h1 : k ≠ D.sphereSide c true)
     (h2 : k ≠ D.sphereSide c false) :
     range (D.liftVertex c X k).map = X.transport '' (D.vertex k).image := by
@@ -335,34 +286,28 @@ theorem range_liftVertex_of_ne {k : Fin D.vertexCount} (h1 : k ≠ D.sphereSide 
   · rintro ⟨_, ⟨q, rfl⟩, rfl⟩
     exact ⟨q, D.liftVertex_map_of_notMem c X k (hA ⟨q, rfl⟩)⟩
 
-/-- The lifted side vertex `b` on the seam sphere: copy `sideCopy b` of the cut sphere. -/
 theorem liftVertex_map_of_mem (b : Bool) {q : (D.vertex (D.sphereSide c b)).piece.Piece}
     {z : ClosureSphere.{u}}
     (hq : (D.vertex (D.sphereSide c b)).piece.map q = (D.sphereSeam c).collar (z, 0)) :
     (D.liftVertex c X (D.sphereSide c b)).map q = X.capping.core (X.cutSphere (sideCopy b) z) := by
   rw [D.liftVertex_map_of_side c X b, hq, X.sideLift_of_mem]
 
-/-- **S2. The lifted handle.** -/
 def liftHandle (h : Fin D.handleCount) : EdgeHandle X.Q :=
   X.liftEdgeHandle (D.handle h)
     (D.subset_compl_zeroSphere_of_disjoint (D.sphereSeam_handle_disjoint c h).symm)
 
-/-- **S2. The lifted edge-circle piece.** -/
 def liftEdgeCircle (e : Fin D.edgeCircleCount) : EdgeCirclePiece X.Q :=
   X.liftEdgeCirclePiece (D.edgeCircle e)
     (D.subset_compl_zeroSphere_of_disjoint (D.edgeCircle_image_disjoint_sphereCollar c e))
 
-/-- **S2. The lifted torus seam.** -/
 def liftTorusSeam (d : Fin D.torusSeamCount) : TorusSeam X.Q :=
   X.liftTorusSeam (D.torusSeam d)
     (D.subset_compl_zeroSphere_of_disjoint (D.sphere_torus_seam_disjoint c d).symm)
 
-/-- **S2. Another lifted sphere seam.** -/
 def liftOtherSphereSeam {c' : Fin D.sphereSeamCount} (hc : c' ≠ c) : SphereSeam X.Q :=
   X.liftSphereSeam (D.sphereSeam c')
     (D.subset_compl_zeroSphere_of_disjoint (D.sphereSeam_disjoint hc))
 
-/-- **S2. The lifted rim chart.** -/
 def liftRimChart (h : Fin D.handleCount) (b : Bool) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) X.Q.model (Circle × (ℝ × ℝ)) X.Q.Carrier ∞ :=
   X.liftPartialDiffeomorph (D.rimChart h b)
@@ -378,4 +323,4 @@ theorem liftRimChart_apply (h : Fin D.handleCount) (b : Bool) (p : Circle × (�
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

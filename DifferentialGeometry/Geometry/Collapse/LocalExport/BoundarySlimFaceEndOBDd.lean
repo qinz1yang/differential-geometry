@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFunBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFreeEndOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
 
-/-!
-# A face point of `D₃` is an end value of a sub-arc (lane S-BD2d2, suffix `_OBDd`), group G10g
-
-Lane O-BD1 (by S-BD2d2), hlift, `SlimCutPieces74`. For a point `p ∈ ∂M₁ ∩ X₃` with `f₃ p ∈ D₃ =
-K₃ ∩ C₃`, the base point `f₃ p` is an END value `γ' i (iccEnd b)` of one of the sub-arcs of
-`exists_slimD3SubArcs_OBDd`: if it were an interior point of the sub-arc `arc k [s, e]`, the
-`f₃`-preimage `R` of the open sub-arc `arc k (s, e)` would be an open neighbourhood of `p`
-(`isOpen_slimArc_preimage_BG4`), hence contain a point `q ∉ M₁`; but `f₃ q ∈ C₃`, so `q ∈ M₁` by the
-saturation `X₃ ∩ f₃⁻¹(C₃) = M₁ ∩ X₃` (`bcg07_row_extras_BGR`).
-
-* `BoundaryGaf02ChainE.faceValue_isEnd_OBDd`: the statement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -57,7 +44,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **A face point of `D₃` is an end value of a sub-arc.** -/
 theorem faceValue_isEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

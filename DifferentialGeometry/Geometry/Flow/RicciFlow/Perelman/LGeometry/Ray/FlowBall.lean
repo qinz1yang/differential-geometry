@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowB
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped Manifold ContDiff ENNReal Topology
@@ -752,4 +752,4 @@ theorem exists_pos_lExp_mem_ball :
     ((ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 (by
       nlinarith only [B.radius_pos]))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

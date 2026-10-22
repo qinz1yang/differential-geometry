@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
 
-/-!
-Actual oriented closed quotients of torus pairings, with the source-piece circle fibrations.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_closedRawTorusQuotient (C : CompactCarrier.{u}) (D : C.Components)
     (F : ∀ i, CircleFibration C (D.piece i)) (P : TorusPairing C)
@@ -36,4 +32,4 @@ theorem exists_closedRawTorusQuotient (C : CompactCarrier.{u}) (D : C.Components
   let G := T.withFibration F
   exact ⟨δ, hδ, hδ1, Q, G, rfl, rfl, hP, e, he⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

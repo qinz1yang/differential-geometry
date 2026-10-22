@@ -242,7 +242,6 @@ theorem continuous_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fintype ι
       ((contDiff_scalarH1PiToContinuous g n p.1).continuous_iteratedDeriv' n).continuousAt
       (continuous_snd.tendsto p)
 
-
 theorem contDiff_and_continuousOn_iteratedDeriv_scalarH1PiToContinuous
     {ι X : Type*} [Fintype ι] [TopologicalSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

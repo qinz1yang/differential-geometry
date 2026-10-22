@@ -173,7 +173,6 @@ theorem exists_chartChristoffelContraction_bound_on_compact
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (by linarith : C ≤ C + 1) (norm_nonneg u)) (norm_nonneg v))
 
-
 theorem exists_finite_extChartAt_prod_euclidean_bounds [I.Boundaryless] [CompactSpace M]
     [T2Space M] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}

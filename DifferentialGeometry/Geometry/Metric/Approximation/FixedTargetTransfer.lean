@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 set_option autoImplicit false
 open Filter
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 universe u v w
 variable {X : ℕ → Type u} [mX : ∀ n, MetricSpace (X n)]
@@ -64,4 +64,4 @@ theorem eventually_rescaled_approx_fixed_target (h : PointedGHConverges p q)
     Y (mY.rescale R⁻¹ (inv_pos.mpr hR)) p q (h.rescale R⁻¹ (inv_pos.mpr hR))
     C _ o δ hδ hδone g
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

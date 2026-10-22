@@ -69,7 +69,7 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
     FlowMetricConvergenceData.exists_eventually_reference_geodesic_acceleration_bound
       Φ R bf hsrc htgt co hG hreg hK
   have hevent := co.strictMono.tendsto_atTop.eventually
-    (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
+    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
       Φ R bf hsrc htgt K hK)
   obtain ⟨N₂, hN₂⟩ := eventually_atTop.mp hevent
   refine ⟨C, hC, max N₁ N₂, ?_⟩

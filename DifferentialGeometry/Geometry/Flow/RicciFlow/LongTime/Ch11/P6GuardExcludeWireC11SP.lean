@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardExcludeC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardConeEndC11SP
 
-/-!
-# O-CH11-SPINE-A2 G2：与 SPINE-A1 G1 对接——消去 `hconeA1`（`_C11SP`）
-
-`guard_regime_false_C11SP`（G1，`P6GuardExcludeC11SP.lean`）的 `hconeA1` 由 SPINE-A1 G1
-`guard_puncturedConeEnd_v2_C11SP`（`P6GuardConeEndC11SP.lean`，PROVED：G60 十条 ⇒ FiniteEnd:1078
-的 punctured cone end，`hsec` 经 nonneg-cone iff，W 形 scalar 经 `metricScalarAt_restrictOpen`）逐字付清。
-剩下唯一 binder `hflowA1` = (A-2)：cone 端点高曲率点列 `xW` 处的二次 blow-up 局部反向极限
-（P6L:444 结论的史无关形，序列级，因 G60 不导出 `maps / M`）。结论逐字 = CODEX-C §3.3。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -18,12 +8,12 @@ open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -31,14 +21,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- **G2（PROVISIONAL[hflowA1]）**：guard 分支到 `False`，`hconeA1` 已由 SPINE-A1 G1 付清。
-结论（`:` 之后）逐字 = CODEX-C §3.3 `guard_regime_false_CXSP`。 -/
 theorem guard_regime_false_of_flow_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hflowA1 : ∃ ε₁ : ℝ, 0 < ε₁ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -117,7 +105,7 @@ theorem guard_regime_false_of_flow_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -143,4 +131,4 @@ theorem guard_regime_false_of_flow_C11SP
       False :=
   guard_regime_false_C11SP P g guard_puncturedConeEnd_v2_C11SP hflowA1
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

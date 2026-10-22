@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set _root_.Topology Manifold
 open scoped ContDiff
@@ -103,7 +103,6 @@ theorem isSmoothEmbedding_projectiveSlice :
     exact ha.symm.trans (hvw.trans hb)
   exact congrArg A (congrArg Prod.fst (B.injective hab))
 
-
 end CylinderDiagonalQuotient
 
 namespace SphereAntipodalQuotient
@@ -128,9 +127,8 @@ theorem isSmoothEmbedding_zeroSlice : IsSmoothEmbedding (𝓡 2) CylinderI ∞ z
   rw [mfderiv_prod_left]
   exact fun _ _ h => congrArg Prod.fst h
 
-
 end SphereAntipodalQuotient
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

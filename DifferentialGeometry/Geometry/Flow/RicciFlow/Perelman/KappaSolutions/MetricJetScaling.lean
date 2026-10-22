@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 alias metricCovDeriv_scale_all := CheegerGromovCompactness.metricCovDeriv_scale_all
 
@@ -20,4 +20,4 @@ alias metricCPConvOn_scale_all := CheegerGromovCompactness.metricCPConvOn_scale_
 
 alias metricCInfConvOnCompacts_scale_all := CheegerGromovCompactness.metricCInfConvOnCompacts_scale_all
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

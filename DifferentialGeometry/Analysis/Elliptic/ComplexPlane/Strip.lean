@@ -2,8 +2,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
-
-
 noncomputable section
 
 open Set Filter
@@ -11,12 +9,9 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis
 
-
 def unitStrip : Set ℂ := {z | z.re ∈ Icc (0 : ℝ) 1}
 
-
 def unitSquare : Set ℂ := {z | z.re ∈ Icc (0 : ℝ) 1 ∧ z.im ∈ Icc (0 : ℝ) 1}
-
 
 def stripClamp (z : ℂ) : ℂ :=
   Complex.equivRealProdCLM.symm (projIcc 0 1 zero_le_one z.re, z.im)

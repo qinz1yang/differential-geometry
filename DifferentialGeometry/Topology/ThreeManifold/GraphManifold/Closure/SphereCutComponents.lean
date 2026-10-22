@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
-/-!
-Actual signed spherical cuts have two prescribed components when their ordinary complement has
-two connected open sides. Native half collars prove zero-copy density and fix the side labels.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}} (c : SphereCutSignedCollars W)
   (hs : ∀ j, (c j).source = sphereSignedCollarSource)
@@ -233,7 +228,6 @@ theorem sphereCutSideSet_closed (b : Bool) : IsClosed (sphereCutSideSet c A b) :
   rw [← isOpen_compl_iff, sphereCutSideSet_compl c hs hd A hdisjoint hcover b]
   exact sphereCutSideSet_open c hs hd A hopen hgerm (!b)
 
-
 include hs hd hopen hdisjoint hcover hgerm in
 theorem sphereCutSideSet_closure (b : Bool) :
     closure (sphereCutSideCore c A b) = sphereCutSideSet c A b :=
@@ -410,7 +404,6 @@ theorem sphereCutComponents_retained_owned {n : ℕ} (E : BoundaryTori W n)
     (zero_mem_halfCollarSource t)]
   exact howner t
 
-
 include hs hd hconnected hopen hdisjoint hcover hgerm in
 set_option backward.isDefEq.respectTransparency false in
 theorem sphereCutComponents_retained_full_owned {n : ℕ} (E : BoundaryTori W n)
@@ -438,7 +431,6 @@ theorem sphereCutComponents_retained_full_owned {n : ℕ} (E : BoundaryTori W n)
   · exact sphereCutComponents_retained_owned c hs hd A hconnected hopen hdisjoint hcover
       hgerm E havoid i k howner t
 
-
 include hs hd hconnected hopen hdisjoint hcover hgerm in
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_sphereCutComponents :
@@ -455,4 +447,4 @@ theorem exists_sphereCutComponents :
     sphereCutComponents_zero_mem c hs hd A hconnected hopen hdisjoint hcover hgerm,
     sphereCutComponents_fullCollar_owned c hs hd A hconnected hopen hdisjoint hcover hgerm⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

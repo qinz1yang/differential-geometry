@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTe
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -19,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance uniformCovTensorC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 omit [BoundarylessManifold I M] in
 theorem uniform_tensor02_covariant_norm_on_compact_closedWindow {D : RealTimeInterval}
@@ -41,4 +40,4 @@ theorem uniform_tensor02_covariant_norm_on_compact_closedWindow {D : RealTimeInt
   exact uniform_tensor02_covariant_norm_on_compact_time_of_closed_interval
     L hL hac hcb hslab hregular hJ hJb A p hU hUt hcoord hK hKU r
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

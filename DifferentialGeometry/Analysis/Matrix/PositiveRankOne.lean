@@ -6,7 +6,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-
 noncomputable section
 
 open Filter

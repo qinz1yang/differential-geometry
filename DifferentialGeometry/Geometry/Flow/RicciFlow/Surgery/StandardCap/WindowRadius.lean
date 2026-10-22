@@ -8,10 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 theorem isCompact_window_norm_le {D r : ℝ} (hfit : r < D + 1) :
     IsCompact {x : standardCapWindow D | ‖x.val‖ ≤ r} := by
@@ -158,7 +158,6 @@ theorem window_edist_map_le_of_metric_upper
   exact window_edist_map_le_of_metric_upper_of_radius_le g (by linarith) hL
     Φ hΦ hinj hupper x y hx hy
 
-
 variable [T2Space M]
 
 theorem window_tip_ball_subset_image_closedBall_of_metric_lower
@@ -223,7 +222,6 @@ theorem window_ball_subset_image_closedBall_of_metric_bounds
   apply lt_of_lt_of_le (ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top htipy) htipy hz)
   rw [← ENNReal.ofReal_add (add_nonneg (mul_nonneg hU.le (norm_nonneg _)) hd) hr.le]
   exact ENNReal.ofReal_le_ofReal hmargin
-
 
 theorem window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds
     (g : SmoothRiemannianMetric I M) {D R₀ R₁ R₂ L U q Q C d r : ℝ}
@@ -315,7 +313,7 @@ theorem window_ball_subset_image_ball_of_metric_bounds
     (fun x hx => hupper x (hx.trans_lt hSR)) u huS y hnear hmarginS
   exact hball.trans (image_mono (fun x hx => hx.trans_lt hSR))
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
 end
 
@@ -325,10 +323,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe u
 
@@ -379,7 +377,7 @@ theorem eventually_window_scaled_metric_bounds_of_metric_cp_convergence
   have hnonneg := metric_inner_self_nonneg metric x.val v
   constructor <;> nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
 end
 end

@@ -9,7 +9,7 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis (quartic_product_sum_le_interpolation_square
   three_term_sq_le_weighted_product)
@@ -19,7 +19,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 private theorem mul_two_common_factors (c a b p : ℝ) :
@@ -925,7 +925,7 @@ theorem RicciDeTurckLowOrder.exists_lieCorrectionZeroRiemann_covariantJetNormSq_
           B1 R * A4 * (D3 + N)) ^ 2 :=
  by
   obtain ⟨ρ, C, hρ, hC, hriem⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral.exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound
+    DifferentialGeometry.RicciFlow.IntrinsicSpectral.exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound
       (I := I) (M := M) hDim g
   refine ⟨ρ, fun _ => C, fun _ => 0, hρ,
     fun _ _ => hC, fun _ _ => le_refl 0, ?_⟩
@@ -1328,7 +1328,7 @@ theorem RicciDeTurckLowOrder.exists_lieCorrectionZeroRiemann_covariantJetNormSq_
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s)) ≤
         (C * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, hriem⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral.exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound
+    DifferentialGeometry.RicciFlow.IntrinsicSpectral.exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound
       (I := I) (M := M) hDim g
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro T U hT hU δ hδ_le hδ0 hδT hδU hδZ
@@ -2816,6 +2816,6 @@ theorem RicciDeTurckLowOrder.exists_lieCorrectionZeroMixedConnection_covariantJe
     _ = (4 * Bp R * (1 + A) ^ 2 * (D3 + N)) ^ 2 := by
       ring
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

@@ -159,5 +159,4 @@ theorem isCompact_riemannianClosedBallOf_of_metric_upper
     apply himage
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (hr.trans_lt hrA)).mpr hrA)
 
-
 end DifferentialGeometry.PartialDiffeomorph

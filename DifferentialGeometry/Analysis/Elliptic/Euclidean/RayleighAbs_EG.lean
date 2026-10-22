@@ -1,14 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
 
-/-!
-# `|u| ∈ H¹₀(Ω)` with the same Dirichlet energy (S-W-EIG, G2)
-
-Positive part of an `H¹₀` function stays in `H¹₀` with gradient `1_{u>0}∇u`; hence `|u|` is in `H¹₀`
-and `‖∇|u|‖ = ‖∇u‖` a.e.  (The private `memW01p_pos_part` of `WeakMaximumPrinciple` is re-proved
-here, with the witness formula exposed.)
--/
-
 set_option autoImplicit false
 
 noncomputable section

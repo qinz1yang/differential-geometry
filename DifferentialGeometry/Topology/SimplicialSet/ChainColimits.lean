@@ -12,7 +12,6 @@ universe u
 namespace DifferentialGeometry.SSet
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
 instance chainComplexFunctor_preservesColimits :
     PreservesColimitsOfSize.{u, u} ((_root_.SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R) where
   preservesColimitsOfShape {J _} := by
@@ -21,7 +20,6 @@ instance chainComplexFunctor_preservesColimits :
     change PreservesColimitsOfShape J
       ((evaluation SimplexCategoryᵒᵖ (Type u)).obj (op ⦋n⦌) ⋙ sigmaConst.obj R)
     infer_instance
-
 
 instance chainComplexFunctor_preservesMonomorphisms :
     ((_root_.SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R).PreservesMonomorphisms where

@@ -2,21 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreCollarAvoidance
 
-/-!
-Retained half collars build the actual original torus pairing on the same excised cut carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -153,7 +149,6 @@ theorem fibreRetainedPairing_rightCollar (j : Fin G.pairing.count)
   G.fibreRetainedCollar_apply K ι O hO _
     (shrinkHalfCollar_source hδ hδ1 (G.pairing.right_source j)) (hright j) p hp
 
-
 include h3 in
 private theorem fibrePairingTube_compact :
     IsCompact (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1}) := by
@@ -222,4 +217,4 @@ theorem exists_fibrePairingWidth
     exact hOs.symm ▸ hn
   exact ⟨δ, hδ, hδ1, fun j => htarget (j, true), fun j => htarget (j, false)⟩
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

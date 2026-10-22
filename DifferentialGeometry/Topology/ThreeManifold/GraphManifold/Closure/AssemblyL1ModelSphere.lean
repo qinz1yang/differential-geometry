@@ -2,34 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the model space of the solid torus in `S³`
-
-The map `modelSphere len : ℝ² × ℝ → S³`, `(w, v) ↦ (w / √2, √(1 - ‖w‖² / 2) e^{2π i v / (4 len)})`
-(Clifford coordinates) is periodic of period `4 len` in `v`, has Clifford height `‖w‖² - 1`, so
-it carries `{‖w‖ ≤ 1}` onto the standard solid torus (`modelSphere_mem_solidTorusSet_iff`), and on
-every slab `{‖w‖ < 13/10, a < v < a + 4 len}` it is a partial diffeomorphism onto an open set of
-`S³` (`modelSphereChart`, explicit inverse through the argument of the second coordinate).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ContDiff Topology Manifold Real
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
 
-/-- The plane of the model as the complex line. -/
 def modelPlaneComplex : ModelPlane ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
 
-/-- The angular scale of the model of combinatorial length `len`. -/
 def modelAngleScale (len : ℕ) : ℝ := 2 * π / (4 * len)
 
 theorem modelAngleScale_pos {len : ℕ} (hlen : 0 < len) : 0 < modelAngleScale len := by
@@ -43,10 +31,8 @@ theorem modelAngleScale_mul {len : ℕ} (hlen : 0 < len) :
   have : (len : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hlen.ne'
   field_simp
 
-/-- The first Clifford coordinate of the model point. -/
 def modelFirst (w : ModelPlane) : ℂ := (Real.sqrt 2)⁻¹ • modelPlaneComplex w
 
-/-- The second Clifford coordinate of the model point. -/
 def modelSecond (len : ℕ) (p : ModelSpace) : ℂ :=
   (Real.sqrt (1 - ‖p.1‖ ^ 2 / 2) : ℂ) * (Circle.exp (modelAngleScale len * p.2) : ℂ)
 
@@ -65,7 +51,6 @@ theorem modelSphere_norm (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2)
   rw [norm_modelFirst_sq, norm_modelSecond_sq len hp]
   ring
 
-/-- **The model map into `S³`.** -/
 def modelSphere (len : ℕ) (p : ModelSpace) : SphereCarrier.{u} :=
   if hp : ‖p.1‖ ^ 2 ≤ 2 then sphereOfPair (modelFirst p.1) (modelSecond len p) (modelSphere_norm len hp)
   else sphereOfPair 1 0 (by simp)
@@ -89,13 +74,11 @@ theorem cliffordHeight_modelSphere (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ 
     norm_modelFirst_sq, norm_modelSecond_sq len hp]
   ring
 
-/-- The model map carries `{‖w‖ ≤ 1}` onto the standard solid torus. -/
 theorem modelSphere_mem_solidTorusSet_iff (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2) :
     modelSphere.{u} len p ∈ solidTorusSet.{u} ↔ ‖p.1‖ ≤ 1 := by
   change cliffordHeight (modelSphere.{u} len p) ≤ 0 ↔ _
   rw [cliffordHeight_modelSphere len hp, sub_nonpos, sq_le_one_iff₀ (norm_nonneg _)]
 
-/-- The model map has period `4 len` in the height. -/
 theorem modelSphere_add_period {len : ℕ} (hlen : 0 < len) (p : ModelSpace) (m : ℤ) :
     modelSphere.{u} len (p.1, p.2 + 4 * len * m) = modelSphere.{u} len p := by
   by_cases hp : ‖p.1‖ ^ 2 ≤ 2
@@ -113,7 +96,6 @@ theorem modelSphere_add_period {len : ℕ} (hlen : 0 < len) (p : ModelSpace) (m 
       simp only [modelSecond, he]
   · rw [modelSphere, dite_eq_right hp, modelSphere, dite_eq_right hp]
 
-/-- Two model points with the same image differ by a multiple of the period. -/
 theorem modelSphere_eq_iff {len : ℕ} (hlen : 0 < len) {p p' : ModelSpace} (hp : ‖p.1‖ ^ 2 < 2)
     (hp' : ‖p'.1‖ ^ 2 < 2) :
     modelSphere.{u} len p = modelSphere.{u} len p' ↔
@@ -151,9 +133,6 @@ theorem modelSphere_eq_iff {len : ℕ} (hlen : 0 < len) {p p' : ModelSpace} (hp 
     have : p' = (p.1, p.2 + 4 * len * m) := Prod.ext hw.symm hm
     rw [this, modelSphere_add_period hlen]
 
-/-! ## The slab charts -/
-
-/-- The slab of height `4 len` above `a`. -/
 def modelSlab (len : ℕ) (a : ℝ) : Set ModelSpace :=
   {p | ‖p.1‖ < 13 / 10 ∧ a < p.2 ∧ p.2 < a + 4 * len}
 
@@ -161,16 +140,13 @@ theorem isOpen_modelSlab (len : ℕ) (a : ℝ) : IsOpen (modelSlab len a) :=
   (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
     ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
 
-/-- The centre angle of the slab. -/
 def modelSlabAngle (len : ℕ) (a : ℝ) : ℝ := modelAngleScale len * (a + 2 * len)
 
-/-- The inverse of the model map on a slab. -/
 def modelSlabInv (len : ℕ) (a : ℝ) (q : SphereCarrier.{u}) : ModelSpace :=
   (Real.sqrt 2 • modelPlaneComplex.symm (sphereFirst q),
     a + 2 * len + arg (sphereSecond q * (Circle.exp (-modelSlabAngle len a) : ℂ)) /
       modelAngleScale len)
 
-/-- The image of a slab. -/
 def modelSlabTarget (len : ℕ) (a : ℝ) : Set SphereCarrier.{u} :=
   {q | Real.sqrt 2 * ‖sphereFirst q‖ < 13 / 10 ∧
     sphereSecond q * (Circle.exp (-modelSlabAngle len a) : ℂ) ∈ slitPlane}
@@ -209,7 +185,6 @@ theorem arg_modelSecond_mul_exp {len : ℕ} (hlen : 0 < len) {a : ℝ} {p : Mode
   rw [modelSecond_mul_exp, Circle.coe_exp, exp_mul_I]
   exact arg_mul_cos_add_sin_mul_I hr ⟨hθ.1, hθ.2.le⟩
 
-/-- **The slab chart of the model map.** -/
 def modelSphereChart {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     PartialDiffeomorph 𝓘(ℝ, ModelSpace) (𝓡 3) ModelSpace SphereCarrier.{u} ∞ where
   toFun := modelSphere.{u} len
@@ -393,4 +368,4 @@ theorem modelSphereChart_apply {len : ℕ} (hlen : 0 < len) (a : ℝ) (p : Model
 theorem modelSphereChart_source {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     (modelSphereChart.{u} hlen a).source = modelSlab len a := rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

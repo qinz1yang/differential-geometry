@@ -7,7 +7,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}

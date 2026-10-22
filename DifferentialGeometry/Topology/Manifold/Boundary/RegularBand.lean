@@ -11,7 +11,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] [CompactSpace M]
   {I : ModelWithCorners ℝ E H}
 
-
 theorem exists_regular_boundary_band {r : M → ℝ} (hr : Continuous r)
     (hpositive : ∀ x, I.IsInteriorPoint x → 0 < r x)
     {W : Set M} (hW : IsOpen W) (hBW : I.boundary M ⊆ W)

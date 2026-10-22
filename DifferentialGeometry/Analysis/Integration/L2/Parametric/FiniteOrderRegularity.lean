@@ -5,8 +5,8 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
 import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -346,7 +346,6 @@ theorem iteratedDerivWithin_integral_param_Icc_finiteOrder
       refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
       exact (congrFun (iteratedDerivWithin_succ'
         (n := n) (f := fun s : ℝ => f x s) (s := Set.Icc (0 : ℝ) T)) t₀).symm
-
 
 end Integration
 end Analysis

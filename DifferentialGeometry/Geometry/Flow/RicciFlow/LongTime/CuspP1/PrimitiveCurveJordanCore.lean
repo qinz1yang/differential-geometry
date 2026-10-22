@@ -4,9 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCur
 set_option autoImplicit false
 noncomputable section
 open Set Metric Schoenflies DifferentialGeometry.Topology DifferentialGeometry.Topology.PlanarJordan
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- A bijective continuous circle-valued loop has lift degree `±1`. -/
 theorem exists_lift_of_bijective_CPP2 (u₀ : C(loopCircle, Circle)) (hb : Function.Bijective u₀) :
     ∃ (F : ℝ → ℝ) (n : ℤ), Continuous F ∧ (n = 1 ∨ n = -1) ∧
       (∀ t : ℝ, u₀ (t : loopCircle) = Circle.exp (2 * Real.pi * F t)) ∧
@@ -33,8 +32,6 @@ private def sphereCircle_CPP2 : sphere (0 : Plane) 1 ≃ₜ Circle :=
 theorem sphereCircle_coe_CPP2 (z : sphere (0 : Plane) 1) :
     ((sphereCircle_CPP2 z : Circle) : ℂ) = planeHomeo_CPP2.symm (z : Plane) := rfl
 
-/-- The loop is a nonvanishing embedded loop in the plane whose complement-of-the-origin direction
-has lift-degree `n`, `0 ∈ outside`: then `n = 0`. -/
 theorem degree_zero_of_outside_CPP2 (Ω : loopCircle → Plane) (hΩc : Continuous Ω)
     (hinj : Function.Injective Ω) (hne : ∀ θ, Ω θ ≠ 0)
     (hout : (0 : Plane) ∉ inside (range Ω))
@@ -73,7 +70,6 @@ theorem degree_zero_of_outside_CPP2 (Ω : loopCircle → Plane) (hΩc : Continuo
       have := hFp ⟨x, hxs⟩
       change Fp x = Ω (sph.symm ⟨x, hxs⟩) at this
       exact hne _ (this ▸ h0)
-  -- homotopy to a constant loop
   let H : unitInterval × ℝ → ℂ := fun st =>
     planeHomeo_CPP2.symm (Fp ((st.1 : ℝ) • (sph (st.2 : loopCircle) : Plane)))
   have hHc : Continuous H := by
@@ -114,7 +110,6 @@ theorem degree_zero_of_outside_CPP2 (Ω : loopCircle → Plane) (hΩc : Continuo
     continuous_const hF 0 n hl₀ hl₁ (fun t => by simp) hshift
   exact this.symm
 
-/-- `0 ∈ inside`: the degree is `±1`. -/
 theorem degree_pm_one_of_inside_CPP2 (Ω : loopCircle → Plane) (hΩc : Continuous Ω)
     (hinj : Function.Injective Ω)
     (hin : (0 : Plane) ∈ inside (range Ω))
@@ -256,8 +251,6 @@ theorem degree_pm_one_of_inside_CPP2 (Ω : loopCircle → Plane) (hΩc : Continu
   rw [← this]
   exact hn₀
 
-/-- **Core.**  An injective loop `(u, h) : S¹ → Circle × ℝ` (an embedded circle in the open annulus)
-has `u` of lift-degree `-1`, `0` or `1`. -/
 theorem degree_cases_of_embedded_annulus_CPP2
     (u : C(loopCircle, Circle)) (h : C(loopCircle, ℝ))
     (hinj : Function.Injective fun θ => (u θ, h θ))
@@ -309,4 +302,4 @@ theorem degree_cases_of_embedded_annulus_CPP2
     · exact Or.inl h1
   · exact Or.inr (Or.inl (degree_zero_of_outside_CPP2 Ω hΩcont hinjΩ hΩne hin F hF n hlift' hshift))
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

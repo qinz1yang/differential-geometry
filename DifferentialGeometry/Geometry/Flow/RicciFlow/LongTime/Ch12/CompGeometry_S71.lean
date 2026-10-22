@@ -2,22 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompNaturality
 
 set_option autoImplicit false
 
-/-!
-# CH12-S71 / G2: the pull-back identities (E1, E2) for a partial diffeomorphism `Φ`, `U ⊆ Φ.source`
-
-Local versions of `pullbackRestrict_comp_eq_fixed_S60` / `pullbackRestrict_self_eq_fixed_S60`
-(CompGeometry_S60), with `localPullbackMetric_S71` in place of `fixedDomainPullbackMetric`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -84,7 +77,6 @@ theorem mfderiv_inj_comp_partial_S71
   have h2 := mfderiv_comp_partial_S71 H Φ U hU f hf ⟨y, hy⟩ w
   exact hΦ y hy (hinj (Φ y) ⟨y, hy, rfl⟩ (h1.symm.trans (hvw.trans h2)))
 
-/-- **(E2)** the pulled-back reference. -/
 theorem pullbackRestrict_self_eq_local_S71
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H.Carrier (∞ : WithTop ℕ∞))
     (U : Opens H.Carrier) (hU : (U : Set H.Carrier) ⊆ Φ.source)
@@ -102,7 +94,6 @@ theorem pullbackRestrict_self_eq_local_S71
     scaleMetric_inner, one_mul, mfderiv_comp_val_C4 (Φ : H.Carrier → H.Carrier) U he x]
   rfl
 
-/-- **(E1)** the pulled-back target metric. -/
 theorem pullbackRestrict_comp_eq_local_S71 (g : SmoothRiemannianMetric (𝓡 3) N)
     (f : H.Carrier → N)
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H.Carrier (∞ : WithTop ℕ∞))
@@ -147,4 +138,4 @@ theorem pullbackRestrict_comp_eq_local_S71 (g : SmoothRiemannianMetric (𝓡 3) 
 
 end Geom
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

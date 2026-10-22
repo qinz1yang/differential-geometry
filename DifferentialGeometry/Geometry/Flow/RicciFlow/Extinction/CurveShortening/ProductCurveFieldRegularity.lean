@@ -7,7 +7,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -81,7 +81,6 @@ theorem field_smoothOn_inner [T2Space M] {J : Set ℝ} (g : ℝ → SmoothRieman
   exact (coverProductMetric_inner (g t) lambda hlambda (c.coverLift z t)
     (V z t) (W z t)).symm
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem field_smoothOn_const_smul {J : Set ℝ} (a : ℝ → ℝ → ℝ)
     (ha : ∀ t ∈ J, ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x => a x t))
@@ -110,7 +109,6 @@ theorem field_smoothOn_const_smul {J : Set ℝ} (a : ℝ → ℝ → ℝ)
   refine hsm.congr_of_eventuallyEq ?_
   filter_upwards [hb'.continuousAt.preimage_mem_nhds (e.open_baseSet.mem_nhds hbase)] with z hz
   exact (e.linear ℝ hz).map_smul (a z t) (V z t)
-
 
 omit [CompleteSpace E] in
 theorem field_smoothOn_invSpeed [T2Space M] {J : Set ℝ} (g : ℝ → SmoothRiemannianMetric I M)
@@ -146,7 +144,6 @@ theorem field_smoothOn_unitTangent [T2Space M] {J : Set ℝ} (g : ℝ → Smooth
   change Field.SmoothOn (I := I) (fun x t => (c.speed g lambda x t)⁻¹ • c.X x t) J
   exact hsm
 
-
 omit [CompleteSpace E] in
 theorem map_isSolutionOn_of_interval_of_isSolutionOn (A : QuotientProductAtlas I M) [T2Space M]
     [I.Boundaryless] (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
@@ -163,7 +160,6 @@ theorem map_isSolutionOn_of_interval_of_isSolutionOn (A : QuotientProductAtlas I
   exact c.map_isSolutionOn_of_isSolutionOn_of_interval A g lambda hlambda hsu hJ hc hU
 
 end ProductCurve
-
 
 omit [CompleteSpace E] in
 theorem product_solution_lift_of_smoothBase_of_localLift (A : QuotientProductAtlas I M)
@@ -260,5 +256,4 @@ theorem not_isSolutionOn_of_eq_const {c : CurveMap M} {p : M} (h : ∀ x t, c.li
 
 end CurveMap
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 def conformalFactor (z : ℝ) : ℝ :=
   Real.log (warpingFunction (conformalRadius z) / Real.sqrt 2)
@@ -104,4 +104,4 @@ theorem neg_deriv_deriv_conformalFactor_eq_terminalAngleDeficit (z : ℝ) :
       _ = _ := by rw [ht]; ring
   exact halg _ _ _ _ _ hs
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

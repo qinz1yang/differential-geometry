@@ -15,10 +15,10 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
     abs_convex_smallConstant_lt_one metricPerturbationPathDomain)
 open DifferentialGeometry.Geometry.Curvature
@@ -137,15 +137,15 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_pointwise_perturbation_bou
     unfold covDerivConnectionDifferenceSqrt
     exact hCbg x v w u
   have hbase : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 3 x
           ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
         Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v) := by
     intro u v
     have h := hCa0 g₁ P htie (δ := δP) hδP_le hδP_nn hδP_bound x u v
-    change Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+    change Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 3 x
           ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
         Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v) at h

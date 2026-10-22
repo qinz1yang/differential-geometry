@@ -6,14 +6,13 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Tensor0SBundle GC.Endpoint Bundle
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- Zeroth cusp error bounds the actual differential in the original reference metric. -/
 theorem CuspEmbedding.inner_mfderiv_self_le
     {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier}

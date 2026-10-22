@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-
-
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

@@ -3,37 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KframeHelper
 
 set_option autoImplicit false
 
-/-!
-# HTRSPAY G1：hTRs conj1（hsepWK）⇐ recent + 天花板，及 R4 帧 event-slab pinching（后缀 `_HTP`）
-
-* `conj1_of_recent_ceil_HTP`（PROVED）：hTRs conj1 的孪生形——在原前缀末（`∀ i` 之前）加 HCEILT gate 的
-  天花板 `R k ≤ ρ̃(Tn k)⁻²`（`ρ̃ := (q.rescale_P6N c).neckRadius`；槽变弱，lead VAC2-DRV ALERT，R52 法）——
-  由 env 的塔 records recent 供给（`hrec`）、`pF.delta → 0`、`q` 反单调与 `pF = q`（[0,∞) 上）付。
-  逐事件用 `sepRhoPlus'_of_recentSupply_P6SF`（`T := Tn`，`hlate` 由 `Tn − ½ ≤ σ − T/R` 与 `Tn ≥ 2`），
-  末步算术 = VAC2-DRV `conj1_of_recent_ceiling_V2D`（K₀ = 1）。无 ceiling 时不可付（V2D 缺口见证）。
-* `curvatureLB_stage_of_eventPinched_HTP`（PROVED）：`v < time j.succ`（非 final 支）时 stage 曲率
-  下界 ⇐ event slab ∩ `Ici w` 的 Φ-pinching（`curvatureOperatorLowerBoundAt_stage_of_pinched_DH`
-  去 final 支）。
-生成器 build-logs/scratch/HTRSPAY/gen/gA.py。
--/
-
 noncomputable section
 
 open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 算术核（= `conj1_of_recent_ceiling_V2D` 单点形，`K₀ = 1`）。 -/
 theorem conj1_arith_HTP {A C Rk ρ2 S : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) (hρ1 : 1 ≤ ρ2)
     (hceil : Rk ≤ ρ2) (hS : (2 * (A + C) + 1) * ρ2 ≤ S) : 2 * max A (C * Rk) < S := by
   have h1 : A ≤ (A + C) * ρ2 := by nlinarith
@@ -41,9 +26,8 @@ theorem conj1_arith_HTP {A C Rk ρ2 S : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) (hρ1
   have hmax : max A (C * Rk) ≤ (A + C) * ρ2 := max_le h1 h2
   nlinarith
 
-/-- **hTRs conj1 ⇐ recent + 天花板（`_HTP`，PROVED）**：见模块文档。 -/
 theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF q : CutoffParameters}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF q : CutoffParameters}
     (records : ∀ n (e : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory e pF)
     (hpq : ∀ t : ℝ, 0 ≤ t → pF.neckRadius t = q.neckRadius t)
@@ -59,7 +43,7 @@ theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
         (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -147,7 +131,6 @@ theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 namespace ObservedHistory
 
-/-- **stage 曲率下界 ⇐ event slab pinching（`_HTP`，PROVED）**：`v < time j.succ` ⇒ 非 final 支。 -/
 theorem curvatureLB_stage_of_eventPinched_HTP (K : RetainedCoreHistory.{u})
     {phi : ℝ → ℝ} {w : ℝ}
     (hev : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
@@ -177,19 +160,4 @@ theorem curvatureLB_stage_of_eventPinched_HTP (K : RetainedCoreHistory.{u})
 
 end ObservedHistory
 
-/-- consumer：conj1 孪生形的实例化。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {pF q : CutoffParameters}
-    (records : ∀ n (e : Fin (F.tower.history n).eventCount),
-      GeometricCutoffRecord (F.tower.history n).toHistory e pF)
-    (hpq : ∀ t : ℝ, 0 ≤ t → pF.neckRadius t = q.neckRadius t)
-    (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδ : Tendsto pF.delta atTop (𝓝 0))
-    (hrec : ∀ η : ℝ, 0 < η → ∃ T : ℝ, 0 < T ∧
-      ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
-        (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
-        ∀ h, (records n e).nominalRadius h ≤ η * pF.neckRadius t) : True := by
-  have := conj1_of_recent_ceil_HTP (ε := 1) (C1 := 1) (C2 := 1) (Ctime := 1) F records hpq hanti
-    hδ hrec
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

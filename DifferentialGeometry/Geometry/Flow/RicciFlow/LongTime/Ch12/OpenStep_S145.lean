@@ -5,23 +5,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 
 set_option autoImplicit false
 
-/-! # CH12-S145 G2a: `open_step_S145` — downward openness of the continuity method
-
-Given `x2 ∈ B(R)` with `mold σ2 x2 = w σ2` (`w` a flow-line, lifted at every `s ∈ [r,t]`), the IFT curve `c` of a patch
-at `(σ2, x2)` (`map (σ, c σ) = map (σ2, x2)`) satisfies `mold σ (c σ) = w σ` (`flowline_unique_Icc_S115` against the
-survivor flow-line of `y = map (σ2, x2)`) and `d_h (c σ, x2) ≤ √2 · α_r · log (σ2/σ)`
-(`patch_speed_S145` + `edist_curve_log_S136`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hlow_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem hlow_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (start : ℝ)
     (mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier) (α : ℝ → ℝ)
     (hck0 : ∀ t (ht : start ≤ t), ∀ q ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
@@ -35,13 +28,12 @@ theorem hlow_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hold : FiniteVolumeHyperbolicModel.{u}} {start : ℝ} {α : ℝ → ℝ}
   {Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier)}
   {mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : Hold.Carrier}
 
-/-- The survivor flow-line of `y` inside the patch window, extended arbitrarily (by `w₀`) outside it. -/
 theorem patch_flowline_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
     (y : (F.tower.history p.n).toHistory.backwardSurvivorDomain p.first p.last p.ordered)
     (W : Set ℝ) (w₀ : ∀ s : ℝ, s ∈ W → (postStage F.observation s).Carrier) :
@@ -89,7 +81,7 @@ theorem patch_flowline_S145 (p : PersistentModelPatch F Hold start α (sourceSli
 
 end Patch
 
-theorem open_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem open_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (start : ℝ) (hstart : 0 < start)
     (mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
@@ -204,4 +196,4 @@ theorem open_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inter
   rw [hc0] at hcurve
   exact hcurve
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

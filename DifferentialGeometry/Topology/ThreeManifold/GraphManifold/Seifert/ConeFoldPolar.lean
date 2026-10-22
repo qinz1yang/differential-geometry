@@ -2,25 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFol
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
 import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
 
-/-!
-# Half-angle arguments and Jacobians of polar maps
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-For a point `R + iI` of modulus `S > 0`, `halfArg S R I = 2 arctan (I/(S + R))` is its argument
-in `(-π, π)` (off the negative axis, `halfArg_polar`), and `negHalfArg S R I = π - 2 arctan
-(I/(S - R))` its argument in `(0, 2π)` (off the positive axis). Both are explicit smooth
-functions of `(R, I)`, and along a curve of constant modulus their derivative is `-R'/I` off the
-real axis and `I'/S`, resp. `-I'/S`, on it (`halfArg_deriv_off`, `halfArg_deriv_on`,
-`negHalfArg_deriv_off`, `negHalfArg_deriv_on`); this replaces K16f's `arctan (I/R)`, which needs
-`R > 0`.
-
-`det_mul_cross` is the multiplicativity of the real determinant of an `ℝ`-linear map of `ℂ` on two
-vectors; `det_fderiv_polar` computes the Jacobian of `c + S(ρ) e^{iΘ}` from a curve along which
-`ρ` is constant: it is `S S' a b / (N × V)` with `a` the derivative of `Θ` along the curve
-(velocity `V`) and `b` the derivative of `ρ` in a transversal direction `N`. In particular the
-Jacobian is nonzero when `S'`, `a`, `b` are (the triangular blends of design §5).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +9,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def halfArg (S R J : ℝ) : ℝ := 2 * Real.arctan (J / (S + R))
 
@@ -270,4 +251,4 @@ theorem det_fderiv_polar {c : ℂ} {S : ℝ → ℝ} {ρ Θ : ℂ → ℝ} {z V 
   rw [e1, e2, polar_cross] at hdet
   rw [← hdet]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

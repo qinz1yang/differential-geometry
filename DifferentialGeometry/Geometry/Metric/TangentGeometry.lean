@@ -10,7 +10,7 @@ open Set Metric Filter Topology
 
 namespace Metric
 
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem tangent_geometry_of_intrinsic_8_buffer
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]

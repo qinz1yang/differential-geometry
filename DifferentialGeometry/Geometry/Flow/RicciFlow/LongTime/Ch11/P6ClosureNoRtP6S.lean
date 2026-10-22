@@ -2,59 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ControlledBa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureFinalSlabKdataP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceTerminalRt_P6LS
 
-/-!
-# P6 收口 K 层数据形去掉 `hRt`（S-CH11-P6BND G2，后缀 `_P6S`）
-
-`hRt : R(t n, yG n) * t n → ∞` 由 `hwin`（selection 窗口余量）+ `aSeed n ≥ 0` 推出
-（`tendsto_scalar_mul_time_of_window_P6LS`，见 `Local/SliceTerminalRt_P6LS`）。本文件：
-* `false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S`：`false_of_selection_eventSlab_Kdata_ctrl_P6M2`
-  （P6ANCH2 G1，现最终形）去掉 `hRt` binder；
-* `false_of_selection_finalSlab_Kdata_noRt_P6S`：`false_of_selection_finalSlab_Kdata_P6S`（本车道 G1）
-  去掉 `hRt` binder；
-* 两个 `example` 对 `hRt` binder 的类型逐字对齐。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-
-/-- `hRt` binder（event slab 形）的类型逐字对齐。 -/
-example {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
-    {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier} {Kh : ℕ → ObservedHistory.{u}}
-    {σ aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {R : ℕ → ℝ} (hσ : ∀ n, (σ n : ℝ) = t n)
-    (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
-    (hRpos : ∀ n, 0 < R n)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) :
-    Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) * t n)
-      atTop atTop :=
-  tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
-
-/-- `hRt` binder（final slab 形）的类型逐字对齐。 -/
-example {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
-    {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
-      ((K n).time (Fin.last (K n).eventCount)) (K n).horizon}
-    {yG : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).Carrier} {Kh : ℕ → ObservedHistory.{u}}
-    {σ aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {R : ℕ → ℝ} (hσ : ∀ n, (σ n : ℝ) = t n)
-    (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) (hRpos : ∀ n, 0 < R n)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) :
-    Tendsto (fun n => (G n).flow.scalar (t n) (yG n) * t n) atTop atTop :=
-  tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 收口主形（event slab，K 层数据前提，`hctrl` 与 `hRt` 均已消去）**：
-`false_of_selection_eventSlab_Kdata_ctrl_P6M2` 去掉 `hRt`（由 `hwin` 给出）。 -/
 theorem false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -85,7 +49,7 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -168,8 +132,6 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S :
     hnotK (tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin) Kh hKh σ y R hσ hyG hRn hRpos
     d Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
 
-/-- **P6 收口主形（final slab，K 层数据前提）去掉 `hRt`**：
-`false_of_selection_finalSlab_Kdata_P6S` 去掉 `hRt`（由 `hwin` 给出）。 -/
 theorem false_of_selection_finalSlab_Kdata_noRt_P6S :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -208,7 +170,7 @@ theorem false_of_selection_finalSlab_Kdata_noRt_P6S :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
@@ -296,4 +258,4 @@ theorem false_of_selection_finalSlab_Kdata_noRt_P6S :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

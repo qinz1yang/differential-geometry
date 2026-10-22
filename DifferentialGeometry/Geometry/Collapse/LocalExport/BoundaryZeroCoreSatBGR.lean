@@ -3,32 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorol
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlot
 
-/-!
-# Zero cores with saturated faces: the algebraic saturation and the `Sat` kernel (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG07 (B:9471, "every whole fibre of `π_jE` meeting `H_b` lies in
-`H_b`", "the connected-fibre argument of ZSP03 applies to both sorts of disjoint internal face");
-ZSP03 (B:6481). Closed twins: `Gaf02Chain.zero_face_saturated_ZSP35`,
-`Gaf02Chain.zero_base_function_ZSP35` (`Fibration/ActualStageChainZeroFaces.lean`). Lead decision
-2026-10-05 13:4x: the producer of B-BCF134's `BoundaryInitialCoresSpecSat` is this lane's.
-
-* Topology: `mem_interior_of_isPreconnected_BGR` (a preconnected set meeting `int A` whose
-  intersection with a frontier carrier `F ⊇ ∂A`, `F ∩ int A = ∅`, is all-or-nothing lies in
-  `int A`); `isPreconnected_of_homeomorph_BGR`; finite disjoint closed pieces
-  (`frontier_iUnion_subset_of_finite_BGR`, `disjoint_iUnion_frontier_interior_BGR`).
-* Algebra on the chain: the zero blocks of `C.E` are constant along every `f_st`-fibre when the
-  zero tag is a stage tag (`zeroSlot_eq_of_stageMap_eq_BGR`); the canonical (ZF) face
-  `zeroFace_BGR` and marker sublevel `zeroSublevel_BGR` are saturated
-  (`zeroFace_saturated_BGR`, `zeroSublevel_saturated_BGR`); the base function `u_k/v_k − 2/5`
-  descends through `π_st` (`zero_base_function_BGR`); on the ACTUAL slot every zero tag is a tag of
-  every stage (`zeroTag_mem_stageTags_BGR`).
-* **`BoundaryInitialCoresSpec.toSat_of_frontier_BGR`**: B-BCF134's `face_saturated` from a frontier
-  carrier `F` saturated along the stage maps and the connected whole fibres of
-  `BoundaryWholeFiberSpec` (ZSP03's connected-fibre argument);
-  **`BoundaryInitialCoresSpec.toSat_of_faces_BGR`**: the same with `F` = the zero faces and the cusp
-  fronts, from `∂Z_k = (ZF)_k` (ZSP02 on `C.E`) and BCG06's `∂C_b = H_b`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,8 +31,6 @@ section Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **ZSP03's connected-fibre argument**: let `F ⊇ ∂A` with `F ∩ int A = ∅`, and `Z` preconnected
-such that `Z` meets `F` only if `Z ⊆ F`. If `Z` meets `int A`, then `Z ⊆ int A`. -/
 theorem mem_interior_of_isPreconnected_BGR {A F Z : Set X} (hZ : IsPreconnected Z)
     (hfr : frontier A ⊆ F) (hFA : Disjoint F (interior A))
     (hsat : (Z ∩ F).Nonempty → Z ⊆ F) {p q : X} (hp : p ∈ Z) (hq : q ∈ Z)
@@ -74,7 +46,6 @@ theorem mem_interior_of_isPreconnected_BGR {A F Z : Set X} (hZ : IsPreconnected 
   exact hZ.subset_left_of_subset_union isOpen_interior isClosed_closure.isOpen_compl hdisj hcover
     ⟨q, hq, hqA⟩ hp
 
-/-- A set homeomorphic to a preconnected space is preconnected. -/
 theorem isPreconnected_of_homeomorph_BGR {Y : Type*} [TopologicalSpace Y] [PreconnectedSpace Y]
     {s : Set X} (e : s ≃ₜ Y) : IsPreconnected s := by
   have h := isPreconnected_range (f := fun y : Y => ((e.symm y : s) : X))
@@ -85,7 +56,6 @@ theorem isPreconnected_of_homeomorph_BGR {Y : Type*} [TopologicalSpace Y] [Preco
     simp
   rwa [hr] at h
 
-/-- The frontier of a finite union lies in the union of the frontiers. -/
 theorem frontier_iUnion_subset_of_finite_BGR {ι : Type*} [Finite ι] (P : ι → Set X) :
     frontier (⋃ i, P i) ⊆ ⋃ i, frontier (P i) := by
   intro x ⟨hxc, hxi⟩
@@ -94,8 +64,6 @@ theorem frontier_iUnion_subset_of_finite_BGR {ι : Type*} [Finite ι] (P : ι �
   refine mem_iUnion.mpr ⟨i, hi, fun hint => hxi ?_⟩
   exact interior_mono (subset_iUnion P i) hint
 
-/-- **Disjoint closed pieces**: the frontier of a piece of a finite family of pairwise disjoint
-closed sets never meets the interior of the union. -/
 theorem disjoint_iUnion_frontier_interior_BGR {ι : Type*} [Finite ι] (P : ι → Set X)
     (hcl : ∀ i, IsClosed (P i)) (hd : Pairwise (Disjoint on P)) :
     Disjoint (⋃ i, frontier (P i)) (interior (⋃ i, P i)) := by
@@ -128,7 +96,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- On the ACTUAL slot every zero tag is a tag of every stage (`Q_j^∂ ⊇ Q₄`, closed pattern). -/
 theorem zeroTag_mem_stageTags_BGR
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM) (k : S.ZeroIdx_BAUGC) (st : Fin 3) :
@@ -145,7 +112,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- **The interior blocks of the stage tags are constant along the fibres of `f_st = π_st ∘ E`.** -/
 theorem slot_eq_of_stageMap_eq_BGR {st : Fin 3} {t : S.IntTag_BAUGA} (ht : t ∈ Φ.stageTags st)
     {p q : W.Carrier} (h : C.stageMap st q = C.stageMap st p) :
     C.E q (Sum.inl t) = C.E p (Sum.inl t) := by
@@ -157,20 +123,16 @@ theorem slot_eq_of_stageMap_eq_BGR {st : Fin 3} {t : S.IntTag_BAUGA} (ht : t ∈
   rwa [BoundaryInteriorSlots_BIF.stageTagsAug, blockRestrict_disjSum_inl_BGR ht,
     blockRestrict_disjSum_inl_BGR ht] at h1
 
-/-- **The canonical zero face** (ZF) of `C.E` at the zero centre `k`:
-`E⁻¹{v_k ≥ .9R_k, u_k = .4v_k}` (closed `zspFace_ZSP35`). -/
 def zeroFace_BGR (k : S.ZeroIdx_BAUGC) : Set W.Carrier :=
   {p | 9 / 10 * S.zeroRadius_BAUGC k ≤ (C.E p (Sum.inl (S.zeroTag_BAUGC k))).snd ∧
     ((C.E p (Sum.inl (S.zeroTag_BAUGC k))).fst : ℝ²) 0 =
       2 / 5 * (C.E p (Sum.inl (S.zeroTag_BAUGC k))).snd}
 
-/-- **The canonical zero marker sublevel** of `C.E` at `k`: `E⁻¹{v_k ≥ .9R_k, u_k ≤ .4v_k}`. -/
 def zeroSublevel_BGR (k : S.ZeroIdx_BAUGC) : Set W.Carrier :=
   {p | 9 / 10 * S.zeroRadius_BAUGC k ≤ (C.E p (Sum.inl (S.zeroTag_BAUGC k))).snd ∧
     ((C.E p (Sum.inl (S.zeroTag_BAUGC k))).fst : ℝ²) 0 ≤
       2 / 5 * (C.E p (Sum.inl (S.zeroTag_BAUGC k))).snd}
 
-/-- **(ZF) is saturated** for every `f_st` whose stage tags contain the zero tag. -/
 theorem zeroFace_saturated_BGR {st : Fin 3} {k : S.ZeroIdx_BAUGC}
     (ht : S.zeroTag_BAUGC k ∈ Φ.stageTags st) {p q : W.Carrier} (hp : p ∈ C.zeroFace_BGR k)
     (h : C.stageMap st q = C.stageMap st p) : q ∈ C.zeroFace_BGR k := by
@@ -179,7 +141,6 @@ theorem zeroFace_saturated_BGR {st : Fin 3} {k : S.ZeroIdx_BAUGC}
   rw [he]
   exact hp
 
-/-- **The marker sublevel is saturated** for every `f_st` whose stage tags contain the zero tag. -/
 theorem zeroSublevel_saturated_BGR {st : Fin 3} {k : S.ZeroIdx_BAUGC}
     (ht : S.zeroTag_BAUGC k ∈ Φ.stageTags st) {p q : W.Carrier} (hp : p ∈ C.zeroSublevel_BGR k)
     (h : C.stageMap st q = C.stageMap st p) : q ∈ C.zeroSublevel_BGR k := by
@@ -188,8 +149,6 @@ theorem zeroSublevel_saturated_BGR {st : Fin 3} {k : S.ZeroIdx_BAUGC}
   rw [he]
   exact hp
 
-/-- **The base function descends** (ZSP03): `b_k(w) = u_k(w)/v_k(w) − 2/5` satisfies
-`b_k ∘ f_st = b_k ∘ E` when the zero tag is a stage tag. -/
 theorem zero_base_function_BGR {st : Fin 3} {k : S.ZeroIdx_BAUGC}
     (ht : S.zeroTag_BAUGC k ∈ Φ.stageTags st) (p : W.Carrier) :
     ((C.stageMap st p (Sum.inl (S.zeroTag_BAUGC k))).fst : ℝ²) 0 /
@@ -209,7 +168,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02Bases C}
 
-/-- The whole circle and slim fibres are preconnected. -/
 theorem isPreconnected_fibre_BGR (WF : BoundaryWholeFiberSpec C Bs) {st : Fin 3} (hst : st ≠ 1)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base st) :
     IsPreconnected (Bs.fibre st y) := by
@@ -220,9 +178,6 @@ theorem isPreconnected_fibre_BGR (WF : BoundaryWholeFiberSpec C Bs) {st : Fin 3}
   · obtain ⟨e⟩ := WF.slim_fibre y hy
     exact isPreconnected_of_homeomorph_BGR e
 
-/-- **The `Sat` kernel** (ZSP03's connected-fibre argument on the boundary chain): a frontier
-carrier `F ⊇ ∂(Z ∪ C_∂)` disjoint from `int(Z ∪ C_∂)` and saturated along the circle and slim stage
-maps, together with the connected whole fibres, makes `M₁ ∩ X_st` saturated (`st ≠ 1`). -/
 def toSat_of_frontier_BGR (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpec C Bs)
     (F : Set W.Carrier) (hfr : frontier ((⋃ k, ZC.core k) ∪ C.cuspCores_BIF) ⊆ F)
     (hFA : Disjoint F (interior ((⋃ k, ZC.core k) ∪ C.cuspCores_BIF)))
@@ -237,7 +192,6 @@ def toSat_of_frontier_BGR (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeF
     rintro ⟨r, ⟨hrX, hr⟩, hrF⟩ x ⟨hxX, hx⟩
     exact hFsat st hst r hrX x hxX (hx.trans hr.symm) hrF
 
-/-- The underlying cores of `toSat_of_frontier_BGR` are the given ones. -/
 theorem toSat_of_frontier_toSpec_BGR (ZC : BoundaryInitialCoresSpec C)
     (WF : BoundaryWholeFiberSpec C Bs) (F : Set W.Carrier)
     (hfr : frontier ((⋃ k, ZC.core k) ∪ C.cuspCores_BIF) ⊆ F)
@@ -247,10 +201,6 @@ theorem toSat_of_frontier_toSpec_BGR (ZC : BoundaryInitialCoresSpec C)
     (ZC.toSat_of_frontier_BGR WF F hfr hFA hFsat).toBoundaryInitialCoresSpec = ZC :=
   rfl
 
-/-- **The `Sat` kernel with the actual faces** (ZSP03 + BCG07 on the boundary chain): if every core
-is bounded by the canonical (ZF) face of its zero centre (ZSP02 on `C.E`), every cusp core is
-closed with frontier its global front `H_b` (BCG06), the pieces are pairwise disjoint and the zero
-tags are stage tags, then the cores carry B-BCF134's `face_saturated`. -/
 def toSat_of_faces_BGR (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpec C Bs)
     (idx : Fin ZC.count → S.ZeroIdx_BAUGC)
     (hZF : ∀ k, frontier (ZC.core k) = C.zeroFace_BGR (idx k))
@@ -294,8 +244,6 @@ def toSat_of_faces_BGR (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFibe
 
 end BoundaryInitialCoresSpec
 
-/-- **On the ACTUAL slot** the zero tags are stage tags (`zeroTag_mem_stageTags_BGR`): the `Sat`
-kernel from the actual faces needs only ZSP02's and BCG06's frontier equalities and disjointness. -/
 def BoundaryInitialCoresSpec.toSat_of_faces_actualSlots_BGR
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {D : BoundaryAugmentedData S (actualSlots_BAUGD S)} {Kj : ℕ}

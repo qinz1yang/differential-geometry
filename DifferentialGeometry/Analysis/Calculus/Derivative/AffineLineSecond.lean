@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Analysis

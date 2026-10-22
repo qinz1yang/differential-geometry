@@ -5,13 +5,12 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Cont
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.SecondOrderTraceCoefficient
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredTrilinear
+
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -25,10 +24,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -83,7 +82,7 @@ noncomputable def deTurckLieFirstOrderCoreFib (g₀ g₁ g_bg : SmoothRiemannian
     - deTurckLiePairTraceFib (I := I) g₁ deTurckLieFirstOrderPairPermCorrection x
         (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
     - (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)).comp
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)).comp
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 3 deTurckLieFirstOrderVecSlotPerm x)
     - deTurckLiePairTraceFib (I := I) g₁ deTurckLieFirstOrderPairPermOuterZero x
         (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
@@ -94,7 +93,7 @@ noncomputable def deTurckLieFirstOrderCoreFib (g₀ g₁ g_bg : SmoothRiemannian
 noncomputable def deTurckLieFirstOrderFib (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SBundle.Tensor0SSpace 3 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x :=
   Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
-      ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π b : M, TangentSpace I b) x)
+      ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π b : M, TangentSpace I b) x)
     + deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x
     + (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 2 (Equiv.swap (0 : Fin 2) 1) x).comp
         (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x)
@@ -148,7 +147,6 @@ private theorem tensor0SProd_section_contMDiff {p q : ℕ}
   rw [Bundle.continuousMultilinearMap.modelProduct_apply]
   rfl
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -182,7 +180,6 @@ private theorem deTurckLiePairTraceFib_apply_section_contMDiff
   rw [deTurckLiePairTraceFib, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply]
 
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -207,7 +204,6 @@ private theorem deTurckLieKoszulTraceFib_apply_section_contMDiff
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) x t) ?_
   rw [deTurckLieKoszulTraceFib, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply]
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -236,7 +232,7 @@ private theorem deTurckLieFirstOrderCoreFib_apply_section_contMDiff
     (fun x => Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
       (ContinuousMultilinearMap.domDomCongr deTurckLieFirstOrderVecSlotPerm
         (Tensor0SBundle.Tensor0SSpace.toModel (Y x)))) hpermY
-    (PDE.DeTurck.deTurckVF (I := I) g₁ g₀)
+    (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀)
   have hT3 := deTurckLiePairTraceFib_apply_section_contMDiff (I := I) g₁
     deTurckLieFirstOrderPairPermOuterZero
     (fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
@@ -275,7 +271,7 @@ theorem deTurckLieFirstOrderFib_contMDiff (g₀ g₁ g_bg : SmoothRiemannianMetr
     (φ := fun x : M => deTurckLieFirstOrderFib (I := I) g₀ g₁ g_bg x)
   intro Y
   have hW := interiorProductField_contMDiff (I := I) 2 (fun x => Y x) Y.contMDiff
-    (PDE.DeTurck.deTurckVF (I := I) g₁ g_bg)
+    (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg)
   have hcore := deTurckLieFirstOrderCoreFib_apply_section_contMDiff (I := I) g₀ g₁ g_bg Y
   have hcoreswap := domDomCongr_section_contMDiff_local (I := I) (d := 2)
     (Equiv.swap (0 : Fin 2) 1)
@@ -298,7 +294,6 @@ noncomputable def deTurckLieFirstOrderCoeff (g₀ g₁ g_bg : SmoothRiemannianMe
         (show Tensor0SBundle.TensorRSSpace 3 2 I x from deTurckLieFirstOrderFib (I := I) g₀ g₁ g_bg x)
       contMDiff_toFun := deTurckLieFirstOrderFib_contMDiff (I := I) g₀ g₁ g_bg }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

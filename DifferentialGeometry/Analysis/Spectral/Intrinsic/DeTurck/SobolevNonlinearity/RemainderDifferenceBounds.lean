@@ -46,7 +46,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-
 theorem ccTensorContract_l2_twoTerm_mixed_orderUniform_le
     (g₀ : SmoothRiemannianMetric I M) (b₀ s₀ a : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧

@@ -1,33 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthDepthExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowBirthSpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthDepthExtensionPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowBirthSpatialCanonicalWitnessPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialC11X
-
-/-!
-# S-CH11-FIX8 port of astra `UniformBirthSpatialCanonicalWitness`（`PortC11P`）
-
-来源：donor `UniformBirthSpatialCanonicalWitness.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树编不过的原因只有两处，均非数学内容：
-
-* 用到 `ObservedHistory.exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_time`，
-  它在本树里是 EXT2 的 extension `CrossingAncientLimitSpatialC11X`（donor 把它写进了宿主文件），
-  补 `import …CrossingAncientLimitSpatialC11X`；
-* `open private … from …BirthTimeZeroBound`：原路径现在是 shim，private 声明留在
-  `BirthTimeZeroBoundPortC11P`，`from` 改指 `…BirthTimeZeroBoundPortC11P`。
-
-* 三个 opened-private 助手（`le_static_scale_of_neckRadius_le`、
-  `curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched`、
-  `exists_spatialCanonicalWitness_before_birth`）
-  在 `namespace RetainedCoreHistory` 里按短名解析不到，
-  调用处写全名 `RetainedCoreHistory.<name>`；
-* 末尾 `simpa only [hmetric _] using hout`：simp 改写不进 `∃ Wt : SpatialCanonicalWitness g …` 的
-  binder 类型，改为 `rw [hmetric _] at hout; exact hout`。
-
-* 定理陈述里的 binder `(I : InitialIdentification …)` 不被引用（donor 的 unused-variable warning），
-  仅把 binder 名改为 `_I`（alpha-等价，陈述的类型项不变）。
-
-陈述 / 定义 / 证明思路逐字不改。原路径 `UniformBirthSpatialCanonicalWitness` 是只 import 本文件的 shim。
--/
 
 set_option autoImplicit false
 
@@ -35,10 +9,10 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private RetainedCoreHistory.le_static_scale_of_neckRadius_le from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
@@ -50,10 +24,6 @@ universe u
 
 namespace RetainedCoreHistory
 
-/-- Uniform spatial canonicality at every actual nonzero birth. The output
-coefficient precedes initial data; the threshold and quality precede the actual
-history. Incoming estimates and a genuine outgoing slab refer to that same
-history. Cap exclusion and all traced depths are produced within the proof. -/
 theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -263,4 +233,4 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

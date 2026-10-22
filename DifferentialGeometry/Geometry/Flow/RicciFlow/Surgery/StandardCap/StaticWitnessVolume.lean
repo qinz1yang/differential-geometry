@@ -10,7 +10,7 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvatu
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -119,4 +119,4 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound_of_scalar_lower
   exact (hvolume δ hδ hle k g x₀ d D m ε w).trans
     (mul_le_mul' (ENNReal.ofReal_le_ofReal (cap_volume_coefficient_le hQ hlocal)) le_rfl)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

@@ -1,36 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 
-/-!
-# BCG02's differential clause at normalized scale (lane BCG-7, G4)
-
-Blueprint 207B, BCG02 (`B:8889–8958`), the direct check of the differential conclusion, on ONE
-complete Riemannian carrier at the normalized metric (the reference scale `R_a = 1`; the circle /
-edge / slim `test` fields are stated in this form after `mX.rescale`, `radialScaledBundle`, …):
-the axis witness `y` (coverage and distortion of the reference splitting `ψ`), a minimizing unit
-direction `w` from `x` to `y` (Hopf–Rinow), the reference adapted test at `(x, y, w)`, the raw
-alignment `|U − (Aψ₁)₀| < E` at both endpoints, BCG02.b for `U` along the geodesic, the two norm
-bounds, and FC15 with the budget `θ²/10⁵`.
-
-* `exists_unit_geodesic_eq_BCG7`: on a complete Riemannian manifold, for `x ≠ z` a unit `w` with
-  `intrinsicGeodesic x w (d(x, z)) = z` (`minExp_of_ne_top`);
-* `bcg02_differential_normalized_BCG7`: for a reference splitting `ψ` (`β`-approximation into
-  `ℝᵐ ×₂ Y` at `p`), a unit row `A`, a reference coordinate `φ_c` with its adapted test on
-  `B(p, r_x) × B(p, r_far)`, separation `> sep` (quality `γ`) and `‖Dφ_c‖ ≤ 1 + γ` on `B(p, r)`, a
-  function `U` with `|U − (Aψ₁)₀| < E` on `B(p, L + r + 1)`, `‖DU‖ ≤ 1 + δ_N` and the Taylor bound
-  `|DU(w) − (U(γ_w(ℓ)) − U(x))/ℓ| ≤ Rℓ` (`ℓ ≤ L + 1`) on `B(p, r)`, and the budget
-  `δ_N + 2γ + R(L + 1) + 2E + 5β ≤ θ²/10⁵`: at every `x ∈ B(p, r)`, `‖DU − (A Dφ_c)₀‖ < θ`;
-* consumer `bcg02_differential_normalized_circle_BCG7`: the circle case (`L = 400`, `r = 10`, test
-  radii `200`, `201·10⁴`, separation `201`, rank `m = 2`) with the requests `γ, E, β, δ_N ≤ θ²/10⁷`,
-  `R ≤ θ²/10¹⁰`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,8 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Hopf–Rinow, unit form**: on a complete Riemannian manifold, for `x ≠ z` there is a unit vector
-`w` at `x` with `intrinsicGeodesic x w (d(x, z)) = z`. -/
 theorem exists_unit_geodesic_eq_BCG7 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (x z : M) (hxz : x ≠ z) :
     ∃ w : TangentSpace I x, g.inner x w w = 1 ∧ intrinsicGeodesic g hEnorm x w (dist x z) = z := by
@@ -70,7 +44,6 @@ theorem exists_unit_geodesic_eq_BCG7 (g : SmoothRiemannianMetric I M) (hEnorm : 
       mul_inv_cancel₀ hdpos.ne', one_smul]
     exact hv
 
-/-- **BCG02's differential clause at normalized scale** (see the module docstring). -/
 theorem bcg02_differential_normalized_BCG7 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {m : ℕ} {Y : Type*} [MetricSpace Y] {p : M} {a : Y} {β : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin m)), a)) β)
@@ -135,8 +108,6 @@ theorem bcg02_differential_normalized_BCG7 (g : SmoothRiemannianMetric I M)
     w hw hℓ1 hxy htay' (by rw [hh, hΔa]; exact le_of_lt (lt_of_le_of_lt hrow ht)) hΔ hAy.le
   exact ⟨θ', hθ', fun u => by rw [← hh]; exact hle u⟩
 
-/-- **Consumer: the circle case at normalized scale** (`L = 400`, `r = 10`, the circle test radii
-`200`, `201·10⁴` and separation `201`), with the requests `γ, E, β, δ_N ≤ θ²/10⁷`, `R ≤ θ²/10¹⁰`. -/
 theorem bcg02_differential_normalized_circle_BCG7 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {a : Y} {β : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β)

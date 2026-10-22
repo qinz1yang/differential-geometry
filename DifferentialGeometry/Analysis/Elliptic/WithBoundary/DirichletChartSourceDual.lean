@@ -127,7 +127,6 @@ theorem exists_lp_chart_source_sub_divergence_dual
         filter_upwards [(hQ j).coeFn_toLp] with p hp
         rw [hp]
 
-
 theorem exists_lp_chart_source_dual_integral
     {Z : Type*} [MeasurableSpace Z] {μ : Measure Z} [SFinite μ]
     {q : SmoothRiemannianMetric I_hs M} (α : M) {Ω : Set EuStd}
@@ -336,6 +335,5 @@ theorem exists_lp_chart_divergence_dual_integral_integral
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j) (F j) z)
     exact hid.trans (integral_congr_ae (Eventually.of_forall fun t =>
       integral_congr_ae (Eventually.of_forall fun x => mul_comm _ _)))
-
 
 end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet

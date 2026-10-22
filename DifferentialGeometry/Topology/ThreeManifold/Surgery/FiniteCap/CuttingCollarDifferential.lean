@@ -54,7 +54,6 @@ theorem mfderiv_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool)
     mfderiv_const, zero_add]
   exact hm
 
-
 open private originalTubularDomainMap from
   DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
 

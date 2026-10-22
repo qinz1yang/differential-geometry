@@ -5,9 +5,7 @@ import DifferentialGeometry.Analysis.Integration.L2.Pairing.CauchySchwarz
 
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -35,7 +33,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 lemma covGrad_two_l2Inner_self_eq_neg_rawConnLap_three_inner
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) :
     tensorL2Inner (I := I) (M := M) g 0 (3 + 1)
@@ -50,7 +47,6 @@ lemma covGrad_two_l2Inner_self_eq_neg_rawConnLap_three_inner
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_three (I := I) (M := M) g
     (covGrad (I := I) (M := M) g 0 2 T₀)
     (covGrad (I := I) (M := M) g 0 2 T₀)
-
 
 theorem secondCovGrad_l2NormSq_le_rawConnLap_three_mul_covGrad
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) :
@@ -73,7 +69,6 @@ theorem secondCovGrad_l2NormSq_le_rawConnLap_three_mul_covGrad
         (SmoothCcTensor.memL2_toFun (I := I) (M := M) ΔS)
         (SmoothCcTensor.memL2_toFun (I := I) (M := M) S)
         (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) ΔS S)))
-
 
 theorem covGrad_rawConnLap_l2Inner_covGrad_eq_neg_rawConnLap_normSq
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) :

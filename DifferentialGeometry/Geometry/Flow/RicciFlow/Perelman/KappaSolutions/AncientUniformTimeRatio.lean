@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -52,6 +51,6 @@ theorem ancient_redLength_le_uniform_time_ratio
   exact hratio.trans ((mul_le_mul_of_nonneg_right hratioBound hnonneg).trans
     (mul_le_mul_of_nonneg_left hbase ((sq_nonneg b).trans (le_max_left _ _))))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -2,29 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1GluingSmooth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the union of the model cycle is the solid torus
-
-The balls, handles and rounded necks of the model cycle lie in the solid torus, and their union
-`modelUnion` is closed (balls, handles and the compact fillets) and relatively open in the solid
-torus: near a neck point the union is the solid torus by the rounded union of the neck; near a
-remaining ball point the ball is the solid torus (its radius is the radius off the cap regions);
-near a remaining handle point the handle is the solid torus (its radius is the radius off the end
-strips). The solid torus is connected, so the union is the solid torus
-(`solidTorusSet_eq_modelUnion`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped ContDiff Topology Manifold
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsU_ASML1d : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -34,12 +22,9 @@ local instance diskChartsU_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedC
 
 variable {len : ℕ} {ε : ℝ}
 
-/-- The union of the model cycle. -/
 def modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) : Set SphereCarrier.{u} :=
   ((⋃ k, range (modelBall.{u} len ε k)) ∪ ⋃ k, range (modelHandle.{u} len ε k)) ∪
     ⋃ k, ⋃ b, modelNeck.{u} hlen hε hε' k b '' {q | q ∈ neckDomain ε ∧ neckRounding ε q ≤ 0}
-
-/-! ## The pieces lie in the solid torus -/
 
 theorem modelBall_mem_solidTorusSet (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len)
     (x : ClosedCell 3) : modelBall.{u} len ε k x ∈ solidTorusSet.{u} := by
@@ -106,8 +91,6 @@ theorem modelUnion_subset (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) 
     obtain ⟨b, q, ⟨hq, hψ⟩, rfl⟩ := Set.mem_iUnion.mp hk
     exact (modelNeck_mem_solidTorusSet_iff hlen hε hε' k b hq).mpr hψ
 
-/-! ## The union is closed -/
-
 theorem modelUnion_eq_fillets (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) :
     modelUnion.{u} hlen hε hε' =
       ((⋃ k, range (modelBall.{u} len ε k)) ∪ ⋃ k, range (modelHandle.{u} len ε k)) ∪
@@ -157,15 +140,12 @@ theorem isClosed_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8
   rw [modelNeck_source]
   exact fun q hq => filletBox_subset_neckDomain hε hq.1
 
-/-! ## The union is relatively open in the solid torus -/
-
 theorem ballHeightAbs_le {h : ℝ} (hh : |h| ≤ 1 / 4) : ballHeightAbs h ≤ 1 / 4 := by
   have hmono := (Real.smoothAbs.strictMonoOn_Ici (show (0 : ℝ) < 1 / 4 by norm_num)).monotoneOn
     (abs_nonneg h) (show (0 : ℝ) ≤ 1 / 4 by norm_num) hh
   rw [Real.smoothAbs.abs (by norm_num), Real.smoothAbs.eq_self_of_le (by norm_num) le_rfl] at hmono
   exact hmono
 
-/-- At a sphere point outside the two cap regions the stereographic margin is large. -/
 theorem ballMargin_of_not_cap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (x : ClosedCell 3)
     (hx1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ = 1) (hS : x ∉ neckCapRegion ε false)
     (hN : x ∉ neckCapRegion ε true) :
@@ -190,7 +170,7 @@ theorem ballMargin_of_not_cap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (x : ClosedCe
   · rw [ballHeightAbs_eq hh4]
     rcases lt_or_gt_of_ne (show h ≠ 0 by intro h0; rw [h0, abs_zero] at hh4; norm_num at hh4)
       with hneg | hpos
-    · -- south side
+    ·
       have hRh : 0 < 1 - h := by linarith
       have hcap := capMap_false_eq hx0 (by rw [hx1, ← ballCoord_snd]; exact hRh.ne')
       have hnot : ¬ (1 - 2 * ε < ‖(x : EuclideanSpace ℝ (Fin 3))‖ ∧
@@ -206,7 +186,7 @@ theorem ballMargin_of_not_cap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (x : ClosedCe
       have : 2 * ‖ξ‖ / (1 + -h) = 2 / (1 - h) * ‖ξ‖ := by rw [← sub_eq_add_neg]; ring
       rw [this]
       linarith
-    · -- north side
+    ·
       have hRh : 0 < 1 + h := by linarith
       have hcap := capMap_true_eq hx0 (by rw [hx1, ← ballCoord_snd]; exact hRh.ne')
       have hnot : ¬ (1 - 2 * ε < ‖(x : EuclideanSpace ℝ (Fin 3))‖ ∧
@@ -249,7 +229,6 @@ theorem continuous_ballMargin :
       ((Real.smoothAbs.contDiff (1 / 4)).continuous.comp hh)
   exact (continuous_const.mul hρ).div hD fun y => (ballDen_pos _ _).ne'
 
-/-- **Relative openness of the union.** -/
 theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     {p : SphereCarrier.{u}} (hp : p ∈ modelUnion.{u} hlen hε hε') :
     ∃ O : Set SphereCarrier.{u}, IsOpen O ∧ p ∈ O ∧
@@ -289,7 +268,7 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
         refine Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨j, ⟨y, (mem_ball_zero_iff.mp hy).le⟩, ?_⟩))
         rw [modelBallChart_apply]
         rfl
-    · -- a sphere point outside the cap regions
+    ·
       have hS : x ∉ neckCapRegion ε false := by
         intro hc
         apply hneck j false (capMap_mem_neckDomain hc).1
@@ -379,7 +358,6 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
     obtain ⟨b, q, ⟨hq, -⟩, rfl⟩ := Set.mem_iUnion.mp hk
     exact absurd rfl (hneck k b hq)
 
-/-- **The union of the model cycle is the solid torus.** -/
 theorem solidTorusSet_eq_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) :
     solidTorusSet.{u} = modelUnion.{u} hlen hε hε' := by
   apply Subset.antisymm _ (modelUnion_subset hlen hε hε')
@@ -401,4 +379,4 @@ theorem solidTorusSet_eq_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε �
   have : (⟨p, hp⟩ : solidTorusSet.{u}) ∈ W := by rw [hWu]; trivial
   exact this
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

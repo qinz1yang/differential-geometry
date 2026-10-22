@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open scoped Matrix _root_.Topology
@@ -103,6 +103,6 @@ theorem curvatureRank_positive_time_constancy_of_spreading
   rw [hrδ]
   exact Nat.find_min' hvalues ⟨t, htT, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

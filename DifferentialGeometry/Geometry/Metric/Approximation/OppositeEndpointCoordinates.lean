@@ -6,7 +6,7 @@ open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -80,4 +80,4 @@ theorem PointedGHConverges.exists_line_coordinates_of_opposite_endpoints
   · intro j x
     exact tendsto_dist_line_sub_lineCoordinate hs (hγ j) hsegments x
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

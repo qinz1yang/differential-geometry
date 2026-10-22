@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistoryTerminalVolume_P6L
 
-/-!
-# L6-B 叶子窗口版：`HistoryTerminalVolume:280/355/408` 的 tested-volume 时间窗形（`_P6WA`）
-
-P6WIN 接口约定：`htested` 只在 `t → s⁻` 处求值（`HTV:280` 的 `filter_upwards` 内部，
-`t ∈ Ioo (c + ρ ^ 2) s`），故 `∀ t (ht : horizon < t) (hts : t < s), c ≤ t →` 加 guard `c ≤ t`
-（`c` = 窗口起点 / 流起点）。`HTV:208` 的私有引理多导出 `c ≤ t`；`HTV:355` 由 `hstart : c ≤ s - r ^ 2`
-把 guard 传给 `HTV:280`（取 `c' = s - r ^ 2`），`HTV:408` 原样传递。证明体照抄 `_P6L`。
-consumer：`_P6L` 三个定理（无 guard 的 `htested`）由本文件推回。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +9,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -27,8 +17,6 @@ private local instance : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_P6WA` 私有副本**：原 private `TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball`
-（`TerminalVolume:105`），陈述与证明逐字。 -/
 private theorem eventually_ball_subset_compact_terminal_ball_window_P6WA
     (L : G.TerminalLimitMetric) (p : G.terminalRegularOpen) {ρ R : ℝ}
     (hρ : 0 < ρ) (hρR : ρ < R)
@@ -67,7 +55,7 @@ private theorem eventually_ball_subset_compact_terminal_ball_window_P6WA
   rw [hradius] at hcapture
   exact hcapture
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -78,15 +66,12 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- **`_P6WA` 私有副本**：原 private
-`RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and_curvature_bound`
-（`HistoryTerminalVolume:208`），陈述逐字；叶子换成 `…_P6L`。 -/
 private theorem eventually_incomingFootprint_ball_subset_and_curvature_bound_window_P6WA
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -145,7 +130,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_P6WA` 私有副本**：原 private `volume_ball_eq_of_activeStage_eq`（`HistoryTerminalVolume:266`）。 -/
 private theorem volume_ball_eq_of_activeStage_eq_window_P6WA
     (A : ObservedHistory.{u}) (t : Icc (0 : ℝ) A.horizon)
     (last : Fin (A.eventCount + 1)) (hlast : A.activeStage t = last)
@@ -160,11 +144,6 @@ private theorem volume_ball_eq_of_activeStage_eq_window_P6WA
   subst q
   rfl
 
-
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint`
-（`HistoryTerminalVolume:280`）。改动：`htested` 只要求中心 `q` 与区域 `U` 中某点 `HEq`（时刻、半径
-量词不变）；加 `hpU : p.val ∈ U`（唯一求值点 `HEq q p.val` 的成员关系来源）。原内部足迹集 `U` 改名 `W`。 -/
 theorem terminal_volume_ball_ge_of_tested_incomingFootprint_window_P6WA
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -244,9 +223,6 @@ theorem terminal_volume_ball_ge_of_tested_incomingFootprint_window_P6WA
       (riemannianBallOf (A.toHistory.stageMetric (Fin.last H.eventCount) t) p.val ρ) at hvol
   rwa [hmetric] at hvol
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball`
-（`HistoryTerminalVolume:355`）。改动：`htested` 限于 `U`（`HEq` 形），加 `hpU : p.val ∈ U`。 -/
 theorem terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window_P6WA
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -304,10 +280,6 @@ theorem terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window_P6W
     exact hB.2 v ⟨hv.1, hv.2.le⟩ z hz
   · exact fun t ht hts hct => htested t ht hts (hstart.trans hct)
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball`
-（`HistoryTerminalVolume:408`）。改动：`htested` 限于 `U`（`HEq` 形），加 `hpU : p.val ∈ U`
-（调用方 Cone:108 由 `p ∈ B(x, r) ⊆ B(x, ρ) ⊆ U` 给出）。 -/
 theorem normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window_P6WA
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -385,34 +357,4 @@ theorem normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball
 
 end RetainedCoreHistory
 
-open RetainedCoreHistory in
-/-- consumer：`_P6L`（`HTV:280`）由窗口版丢 guard 推出。 -/
-example : type_of%
-    @terminal_volume_ball_ge_of_tested_incomingFootprint_P6L.{u} := by
-  intro H s G L hinit hs first K gflow hslabs hlast U p hpU r κ σ hr hrσ c hcompact hfirst hroom W
-    hcapture hbound htested
-  exact H.terminal_volume_ball_ge_of_tested_incomingFootprint_window_P6WA G L hinit hs first K
-    gflow hslabs hlast U p hpU hr hrσ c hcompact hfirst hroom W hcapture hbound
-    (fun t ht hts _ => htested t ht hts)
-
-open RetainedCoreHistory in
-/-- consumer：`_P6L`（`HTV:355`）。 -/
-example : type_of%
-    @terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_P6L.{u} := by
-  intro H s G L hinit hs first K c hfirst hcs S hslabs hlast U p hpU B hB hcompact himage κ σ hrσ
-    htested
-  exact H.terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window_P6WA G L hinit hs
-    first K hfirst hcs S hslabs hlast U p hpU B hB hcompact himage hrσ
-    (fun t ht hts _ => htested t ht hts)
-
-open RetainedCoreHistory in
-/-- consumer：`_P6L`（`HTV:408`）。 -/
-example : type_of%
-    @normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_P6L.{u} := by
-  intro H s G L hinit hs first K c hfirst hcs S hslabs hlast U x p hpU Q r a R hQ hr hra B hB
-    hradius hcompact hp himage κ σ hrσ htested
-  exact H.normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window_P6WA
-    G L hinit hs first K hfirst hcs S hslabs hlast U x p hpU hQ hr hra B hB hradius hcompact hp
-    himage hrσ (fun t ht hts _ => htested t ht hts)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

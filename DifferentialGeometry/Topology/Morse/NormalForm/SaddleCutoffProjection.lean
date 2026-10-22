@@ -173,7 +173,6 @@ theorem exists_injOn_exp_smul_saddle_band_cutoff_of_isCompact
   refine ⟨mem_image_of_mem _ hp, ?_, hmodel p hp⟩
   simpa only [Real.norm_eq_abs, abs_le, mem_Icc] using hR p.2 (mem_image_of_mem _ hp)
 
-
 private theorem isCompact_saddle_half_band
     {s h a j v₀ σ : ℝ} (hh1 : h < 1) :
     IsCompact {z : ℝ × ℝ | |z.1| ≤ h ∧ -v₀ ≤ σ * z.2 ∧
@@ -415,7 +414,6 @@ private theorem exists_injOn_exp_smul_saddle_cutoff_union_wall
       rw [hzero, zero_mul, add_zero]
       linarith
 
-
 theorem exists_injOn_exp_smul_saddle_band_cutoff_on_half_band
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (B : (ℝ × ℝ) ≃ₘ[ℝ] F)
@@ -555,8 +553,6 @@ theorem exists_injOn_exp_smul_saddle_band_cutoff_on_half_band
     rw [← congrArg Prod.fst (hJactual z hz), ← congrArg Prod.fst (hJactual w hw)] at hproj
     exact hproj
 
-
-
 theorem exists_contDiffOn_exp_smul_saddle_band_cutoff_graph
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (B : (ℝ × ℝ) ≃ₘ[ℝ] F) (G : F ≃ₘ[ℝ] F)
@@ -640,7 +636,6 @@ theorem exists_contDiffOn_exp_smul_saddle_band_cutoff_graph
   change (_ ∧ _ ∧ _) ↔ (_ ∧ _ ∧ _)
   rw [hmem]
   rfl
-
 
 theorem exists_isOpen_graph_exp_smul_saddle_band_cutoff_of_isCompact
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -839,7 +834,6 @@ theorem reference_cylinder_subset_image_of_saddle_cutoff
   · obtain ⟨u, hu⟩ := hyclosing
     exact ⟨(γ (v - ℓ, u), ℓ + (v - ℓ)), hclosing (v - ℓ) ht u,
       (hTclosing (v - ℓ) ht u).trans (Prod.ext hu (by ring))⟩
-
 
 theorem exists_isOpen_graph_image_saddle_cutoff_of_isCompact
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

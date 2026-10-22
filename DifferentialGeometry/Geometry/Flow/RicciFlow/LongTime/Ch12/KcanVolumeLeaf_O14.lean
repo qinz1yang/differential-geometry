@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanVolumeChain_O14
 
-/-!
-# CH12-O14, group 1b: the K-can volume leaf of the KL70.2 chain
-
-`normalized_ball_volume_of_centre_O14` produces EXACTLY the normalized-ball volume interface
-`hvol` consumed by the local KL70.2 chain (`MicroGlueLocalCone.lean`, the `have hvol` after
-`normalized_inner_ball_volume_local_O3`):
-`∀ r < R < rho, ∀ J ≥ 0, ∃ a κ' > 0, r + a ≤ R, a⁴J² ≤ 1, eventually ∀ y ∈ B̄(x n, r),
-vol B(y, a) ≥ κ' a³` (all in the normalized metrics `G n`),
-from (i) a volume lower bound at the CENTRE only, at normalized scales `≤ a₀` (the canonical
-witness at the blow-up centre: `exists_ball_volume_of_spatialCanonicalWitness`), and (ii) compact
-closed balls and a Ricci lower bound on every normalized ball of radius `< rho` (the scalar buffer
-bound + pinching inside the escape radius).  No volume test away from the centre, no κ(t), no test
-ball: this is the volume leaf of the K-can route (`[FROZEN v2] CH12-O14`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped ContDiff ENNReal Manifold
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -32,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **K-can volume leaf.** Centre volume + local geometry inside the escape radius ⇒ the
-normalized-ball volume interface of the KL70.2 chain. -/
 theorem normalized_ball_volume_of_centre_O14
     {M : ℕ → Type*} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace H (M n)]
     [∀ n, IsManifold I ∞ (M n)] [∀ n, T2Space (M n)] [∀ n, T2Space (TangentBundle I (M n))]
@@ -113,4 +96,4 @@ theorem normalized_ball_volume_of_centre_O14
     _ ≤ riemannianVolumeMeasure I (M n) (G n) (riemannianBallOf (G n) y a) :=
         measure_mono (riemannianBallOf_mono (G n) y hha)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

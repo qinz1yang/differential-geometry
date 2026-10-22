@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
 import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
 
-/-! # Normal first variation of the original area density
-
-The original complex immersion and its induced metric are retained. A supplied
-orthonormal basis at one point stays fixed in variation time; no smooth global
-frame or conformal parametrization is used.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -22,9 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- The actual area density under the supplied canonical flow has derivative
-minus its original density times the normal speed and the normal scalar trace
-of the second fundamental form for the same induced metric. -/
 theorem hasDerivAt_compactSupportFlow_areaDensity_of_normal_velocity
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M)

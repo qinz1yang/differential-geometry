@@ -9,50 +9,23 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
 set_option autoImplicit false
 
-/-!
-# 局部 Dt 生产：零阶抛物窗 + 尺度不变局部 Shi + scalar 演化方程（O-CH11-LOCALDT G1，后缀 `_P6LD`）
-
-**更正（G0）**：NATIVE-NR state:80 说"树内 `IsSolutionOn.scalarTime` 只给 `R` 的时间可微性，**没有**
-`∂ₜR = ΔR + 2|Ric|²`"——这是只看了 `structure IsSolutionOn` 的字段表。发展方程不是字段，而是由
-`equation : MetricVariationEquationOn` 推出的**定理** `scalarEvolution_of_isSolution`
-（`Evolution/Scalar/IntrinsicDerivation:682`，打包为 `scalar_curvature_evolution` :736，亦入
-`IsSmoothSolutionOn.scalarEvolution`）。stage flow 的桥是零行：`IncomingSlab.equation : IsSolutionOn flow`。
-
-本文件（PROVED，无新前提）：
-* `abs_derivWithin_scalar_le_jets_P6LD`：regular 时刻 `t`，`|∂ₜ⁻R(t, x)| ≤ 3⁶·√|∇²Rm|² + 2·3⁴·|Rm|²`
-  （`scalar_curvature_evolution` + `abs_laplacian_scalar_le_second_curvature` + `ricciSq_le_rm04`）。
-* `localDt_of_curvature_window_P6LD`（**G1 主定理**，尺度不变）：对任意 `c, r > 0` 存在 `C = C(c, r)`：
-  若 `|Rm| ≤ K` 于 `B_{g(t − c/K)}(p, r/√K) × [t − c/K, t]`，且 flow 在 `t − c/K` 之前、`t` 之后都还有
-  regular 余量（`Ico lo hi ⊆ carrier`、`Ioo lo hi ⊆ regular`、`lo < t − c/K`、`t < hi`），则在半径 `r/(2√K)`
-  的球上 `|∂ₜ⁻R(t, x)| ≤ C·K²`。常数只依赖 `(c, r)`
-  （`shi_local_all_orders_curvature_scale_of_solution_uniform`，
-  `Estimates/Shi/LaplacianInputRegularWindow:456`，时间平移 + `timeRestrict` 到 `closedOpen`）。
-* `localDt_of_scalar_window_P6LD`：再加点态 `K ≤ A·R(t, x)` ⇒ `|∂ₜ⁻R| ≤ C·A²·R²`
-  （X / `hslabsLoc` 的 `C·R²` 形）。
-* `IncomingSlab.localDt_P6LD`：stage slab flow（`flow / equation`）上的实例化：窗口在 slab 内部
-  （`a < t − c/K`、`t < s`）即可。
-**正深度版**：窗口下端严格在 slab birth 之后；newborn（深度 `< c/K`）情形不在本文件。
--/
-
 noncomputable section
 
 open Set Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
 
-/-- `dim ThreeSpace = 3`（常数换算用）。 -/
 theorem finrank_threeSpace_P6LD : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
   simp [ThreeSpace]
 
-/-- **点态核（PROVED）**：regular 时刻上 `|∂ₜ⁻R| ≤ 3⁶·|∇²Rm| + 2·3⁴·|Rm|²`，全部写成 `curvDerivNormSq`。 -/
 theorem abs_derivWithin_scalar_le_jets_P6LD {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {t : ℝ} (ht : t ∈ D.regular) (x : P.Carrier) :
@@ -82,8 +55,6 @@ theorem abs_derivWithin_scalar_le_jets_P6LD {P : OrientedThreeStage.{u}} {D : Re
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
       linarith
 
-/-- **G1 主定理（PROVED，尺度不变）**：`|Rm| ≤ K` 于 `B_{g(t − c/K)}(p, r/√K) × [t − c/K, t]`（正深度、
-`t` 之后有余量）⇒ 半径 `r/(2√K)` 球上 `|∂ₜ⁻R(t, x)| ≤ C(c, r)·K²`。 -/
 theorem localDt_of_curvature_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
       (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D), IsSolutionOn S →
@@ -164,7 +135,6 @@ theorem localDt_of_curvature_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
         (mul_le_mul_of_nonneg_left h0 (by norm_num))
     _ = (3 ^ 6 * U / c + 2 * 3 ^ 4) * K ^ 2 := by ring
 
-/-- `C·R²` 形（PROVED）：G1 主定理 + 点态 `K ≤ A·R(t, x)` ⇒ `|∂ₜ⁻R(t, x)| ≤ C·A²·R(t, x)²`。 -/
 theorem localDt_of_scalar_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
       (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D), IsSolutionOn S →
@@ -188,8 +158,6 @@ theorem localDt_of_scalar_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     _ ≤ C * (A * S.scalar t x) ^ 2 := mul_le_mul_of_nonneg_left hsq hC
     _ = C * A ^ 2 * S.scalar t x ^ 2 := by ring
 
-/-- stage slab 实例化（PROVED）：`IncomingSlab` 的 `flow / equation` 上，窗口严格在 slab 内部
-（`a < t − c/K`、`t < s`）即可；`Ico a s` / `Ioo a s` 就是 slab 的 carrier / regular。 -/
 theorem IncomingSlab.localDt_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
       (K t : ℝ), 0 < K → a < t - c / K → t < s → ∀ p : P.Carrier,
@@ -206,4 +174,4 @@ theorem IncomingSlab.localDt_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
   intro P a s G K t hK hat hts p hu x hx
   exact hb G.flow G.equation K a s t hK hat hts (fun _ h => h) (fun _ h => h) p hu x hx
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

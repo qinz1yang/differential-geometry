@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationProductBCF
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0WholeProductApplications
 
-/-!
-# Consumer of BCF04's whole-product branch (lane B-BCF134)
-
-`exists_rawGraphPresentation_of_product_BCF04`: the certificate of
-`boundary_graphPresentation_of_product_BCF04` fed to FC42 form (b)
-(`StrongCertificate.raw_or_aux_nonneg` through
-`exists_boundary_presentation_of_rimProduct_of_consumer`) gives a raw graph presentation whose
-external tori are the packet's labelled cusp components.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-open GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,8 +31,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **Consumer (FC42 form (b))**: in the whole-product branch the carrier has a raw graph
-presentation whose external tori are the packet's cusp components, with a bijection of labels. -/
 theorem exists_rawGraphPresentation_of_product_BCF04 (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b
     s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
     (h : S.LabelledWholeProduct_BIF) :

@@ -4,22 +4,6 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorp
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-/-!
-# Fibre integrals and fibrewise height coordinates on `X × ℝ`
-
-Suppliers of blueprint LC59 (`master207A.tex:23320`) on a product `X × ℝ` of a boundaryless smooth
-manifold `X` with the line (product structure `J.prod 𝓘(ℝ, ℝ)`):
-
-* `contMDiffOn_fiberIntegral`: if `w` is smooth on an open `Ω ⊆ X × ℝ` and the vertical segments
-  from height `c` to the points of an open `U` lie in `Ω`, then `z ↦ ∫_c^{z.2} w(z.1, s) ds` is
-  smooth on `U` (chart reduction to `contDiffOn_intervalIntegral_of_segment_subset`);
-* `isInvertible_fst_prod_of_apply_ne_zero`: the triangular map `(v, s) ↦ (v, L (v, s))` is a
-  linear isomorphism when `L (0, 1) ≠ 0`;
-* `isLocalDiffeomorphAt_fst_prodMk`: `z ↦ (z.1, Q z)` is a local diffeomorphism at every point
-  where `Q` is smooth and its fibre derivative `∂_u Q` is nonzero (inverse function theorem of the
-  tree, `isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +13,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-/-- **Triangular linear isomorphisms.** `(v, s) ↦ (v, L (v, s))` is invertible when the last
-diagonal entry `L (0, 1)` is nonzero. -/
 theorem isInvertible_fst_prod_of_apply_ne_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (L : F × ℝ →L[ℝ] ℝ) (hL : L (0, 1) ≠ 0) :
     ((ContinuousLinearMap.fst ℝ F ℝ).prod L).IsInvertible := by
@@ -67,9 +49,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {HX : Type*} [TopologicalSpace HX] {J : ModelWithCorners ℝ F HX}
   {X : Type*} [TopologicalSpace X] [ChartedSpace HX X]
 
-/-- **Fibre integrals on `X × ℝ` are smooth.** If `w` is smooth on an open `Ω ⊆ X × ℝ` and, for
-every point `z` of the open set `U`, the vertical segment from `(z.1, c)` to `z` lies in `Ω`, then
-`z ↦ ∫_c^{z.2} w(z.1, s) ds` is smooth on `U`. -/
 theorem contMDiffOn_fiberIntegral [IsManifold J ∞ X] [J.Boundaryless] {Ω : Set (X × ℝ)}
     (hΩ : IsOpen Ω) {w : X × ℝ → ℝ} (hw : ContMDiffOn (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ w Ω)
     (c : ℝ) {U : Set (X × ℝ)} (hU : IsOpen U)
@@ -116,9 +95,6 @@ theorem contMDiffOn_fiberIntegral [IsManifold J ∞ X] [J.Boundaryless] {Ω : Se
   change (∫ s in c..z.2, w (z.1, s)) = ∫ s in c..z.2, w (φ.symm (φ z.1), s)
   rw [φ.left_inv hz]
 
-/-- **Fibrewise height coordinates are local diffeomorphisms.** If `Q` is smooth on an open
-`U ⊆ X × ℝ` and its fibre derivative at `z ∈ U` is nonzero, then `z ↦ (z.1, Q z)` is a local
-diffeomorphism at `z`. -/
 theorem isLocalDiffeomorphAt_fst_prodMk [CompleteSpace F] [IsManifold J ∞ X] [J.Boundaryless]
     {Q : X × ℝ → ℝ} {U : Set (X × ℝ)} (hU : IsOpen U)
     (hQ : ContMDiffOn (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ Q U) {z : X × ℝ} (hz : z ∈ U) {d : ℝ}

@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFwdChainC11FR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSeedScaleWideC11Q4b
 
-/-!
-# 前向尺度 wide 与 seed shift（O-CH11-FRESH G1c，后缀 `_C11FR`）
-
-`KappaSeedScaleWideC11Q4b` 的前向版：
-* `LocalKappaWideFwdAt_C11FR` / `…Supply_C11FR`：种子尺度 = 前向形；
-  `localKappaWideFwd_of_reducedVolumeFwd_C11FR`（证明体逐字，K5 在种子自身调用）；
-* `wideWindowFwd_of_wideFwd_C11FR`：seed shift `(v, O_v, r/100)` 的前提 `nr v ≤ r`（R3 的来源：
-  crossing seed 的 `v ≤ a_k` 处 `nr v` 是旧块半径）换成 `nr(4(t − r²/2)/3) ≤ r`（前向时刻 ≥ t，
-  由 `nr t ≤ r` + antitone 给出）。测试尺度下界 `nr v/100 ≤ ρ'` 不变。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,19 +9,15 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. 前向尺度 wide -/
-
-/-- **前向尺度 wide（逐 `A, L, κ`）**：`LocalKappaWideAt_C11Q` 原文，种子另加前向尺度
-`∃ T ∈ [t, 2t − r²], nr T/100 ≤ r`。 -/
 def LocalKappaWideFwdAt_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
     (A L κ : ℝ) : Prop :=
   ∀ n, let H := (F.tower.history n).toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -45,16 +30,13 @@ def LocalKappaWideFwdAt_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ ρ' : ℝ, nr t / 100 ≤ ρ' → ρ' ≤ L * r → H.isParabolicallyRmControlledBall t x ρ' →
       ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x ρ'
 
-/-- 前向尺度 wide 的供给：`∀ A > 0, ∀ L > 0, ∃ κ > 0`。 -/
 def LocalKappaWideFwdSupply_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) : Prop :=
   ∀ A L, 0 < A → 0 < L → ∃ κ, 0 < κ ∧ LocalKappaWideFwdAt_C11FR F δ α nr A L κ
 
-/-- **前向 K5 + K6 ⇒ 前向 wide（任意 `L`）**：`localKappaWide_of_reducedVolume_C11Q` 的证明（K6 取树内
-`controlledBallVolumeFromReducedVolume_holds_C11Q`），K5 在种子自身调用，种子尺度前提原样传入。 -/
 theorem localKappaWideFwd_of_reducedVolumeFwd_C11FR {P : OrientedThreeStage.{u}}
     {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
     (hK5 : SeedReducedVolumeFwd_C11FR F δ α nr v) :
     LocalKappaWideFwdSupply_C11FR F δ α nr := by
   intro A L hA hL
@@ -104,13 +86,8 @@ theorem localKappaWideFwd_of_reducedVolumeFwd_C11FR {P : OrientedThreeStage.{u}}
       rw [mul_comm (ENNReal.ofReal (C / ρ' ^ 3)) V, mul_assoc,
         ← ENNReal.ofReal_mul (div_pos hC hρ3).le, hone, ENNReal.ofReal_one, mul_one]
 
-/-! ## 2. seed shift：前向 wide ⇒ wide window（前提 `nr T* ≤ r`） -/
-
-/-- **前向 wide + S7 ⇒ wide window（seed shift）**：`wideWindowScaled_of_wideScaled_C11Q4b` 的证明体逐字；
-shift 种子 `(v, O_v, r/100)` 的种子尺度由前向时刻 `T* = 4(t − r²/2)/3` 给出（`v ≤ t ≤ T* ≤ 2v − (r/100)²`），
-故前提 `nr v ≤ r` 换成 `nr T* ≤ r`（⇐ `nr t ≤ r`，`T* ≥ t`，antitone）——与 `v` 是否跨 activation 无关。 -/
 theorem wideWindowFwd_of_wideFwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (hacc : LargerBallAccuracySupply_C11S δ α) (h : LocalKappaWideFwdSupply_C11FR F δ α nr)
     {A : ℝ} (hA : 0 < A) :
     ∃ κ : ℝ, 0 < κ ∧ ∃ T : ℝ, 0 < T ∧
@@ -168,27 +145,4 @@ theorem wideWindowFwd_of_wideFwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metri
   exact hK n v _ (r / 100) htimeV (accuracy_on_late_half_P6A hacc hA' hTv) hseedV hvolA' hscale'
     x hx' ρ' hlow hup' hball
 
-/-- **consumer**：块数据前向 K5（G1b）型的任意前向 K5 + S7 ⇒ seed shift 后的 wide window。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
-    (hacc : LargerBallAccuracySupply_C11S δ α) (hK5 : SeedReducedVolumeFwd_C11FR F δ α nr v)
-    {A : ℝ} (hA : 0 < A) :
-    ∃ κ : ℝ, 0 < κ ∧ ∃ T : ℝ, 0 < T ∧
-      ∀ n, let H := (F.tower.history n).toHistory;
-      ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
-        T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
-        ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t), (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
-        ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
-          (H.activeStage_mono haT) p,
-        ∀ (w : Icc (0 : ℝ) H.horizon) (haw : aSeed ≤ w) (hwt : w ≤ t),
-          (t : ℝ) - r ^ 2 / 2 ≤ (w : ℝ) → nr (4 * ((t : ℝ) - r ^ 2 / 2) / 3) ≤ r →
-        ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage w) w)
-          (seedTrace.point (H.activeStage w) (H.activeStage_mono haw) (H.activeStage_mono hwt))
-          (A * r),
-        ∀ ρ' : ℝ, nr w / 100 ≤ ρ' → ρ' ≤ (A + 1) * r →
-          H.isParabolicallyRmControlledBall w x ρ' →
-          ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage w) w) x ρ' :=
-  wideWindowFwd_of_wideFwd_C11FR hacc (localKappaWideFwd_of_reducedVolumeFwd_C11FR hK5) hA
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

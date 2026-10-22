@@ -8,11 +8,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -207,4 +207,4 @@ theorem standard_closed_reference_bounds (τ : ℝ) (hτ : 0 < τ)
     rw [(S (φ j)).val.initial]
     exact (hactual j).2.2 N s hs t ht z
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -12,9 +12,9 @@ noncomputable section
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -72,5 +72,4 @@ theorem isPoincareStandard_of_ball_cap_cover
     (isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M)
       (admitsConstantPositiveSectionalCurvature_of_positiveComponent M W))
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

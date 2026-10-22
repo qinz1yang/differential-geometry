@@ -11,8 +11,6 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- The real coordinate action of a two by two matrix, with the operator norm
-on the complex plane rather than an entrywise matrix norm. -/
 def complexPlaneMatrixOperator (A : Matrix (Fin 2) (Fin 2) ℝ) : ℂ →L[ℝ] ℂ :=
   A 0 0 • (Complex.reCLM.smulRight (1 : ℂ)) +
   A 0 1 • (Complex.imCLM.smulRight (1 : ℂ)) +
@@ -40,9 +38,6 @@ private theorem complexPlaneMatrixOperator_zero_derivative
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Local finite-jet bounds for the literal leading graph conductivity in the
-original metric. The slope derivative vanishes by the center Gram identity.
-The returned norm is the real operator norm on the complex plane. -/
 theorem chartLeadingPlaneProjection_conductivity_jet_bounds
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)

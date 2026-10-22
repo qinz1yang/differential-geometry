@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
@@ -21,7 +21,6 @@ private local instance mixedFieldC1 : IsManifold I 1 M :=
 private local instance mixedFieldC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
-
 theorem exists_closedWindow_mixed_curvature_fields
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
@@ -34,4 +33,4 @@ theorem exists_closedWindow_mixed_curvature_fields
             (ricciSharp (S.base.metric t) x)) (Set.Icc c b) t := by
   exact exists_mixed_curvature_fields_on_closed_interval S hS hac hcb hcarrier hregular p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

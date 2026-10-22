@@ -16,7 +16,6 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.SmoothTensorA
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
 import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter Topology

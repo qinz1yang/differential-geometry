@@ -72,7 +72,7 @@ theorem cheeger_gromoll_splitting
       ← riemannianEDistOf_eq_riemannianEDist g hEnorm,hline,
       ENNReal.toReal_ofReal (abs_nonneg _),Real.dist_eq]
   obtain ⟨hb,hunit,hH,p0,hconn,hslice,hfactor,hcomplete,Phi,hPhi,hPhiInv,hmetric⟩ :=
-    PDE.RicciFlow.Perelman.KappaSolutions.timeZero_isometric_product_of_nonnegative_ricci_line
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.timeZero_isometric_product_of_nonnegative_ricci_line
       g hEnorm hRic hgamma
   let b := busemann (fun t : ℝ≥0 => gamma t)
   let _ := affineZeroLevelChartedSpace g hEnorm hb hunit hH p0

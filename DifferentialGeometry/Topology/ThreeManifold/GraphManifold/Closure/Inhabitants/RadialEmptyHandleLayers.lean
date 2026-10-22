@@ -1,12 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialLoopEmbedding
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialLoopEmbedding
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 def radialHandleEnds : HandleEndLayer carrier radialVertices radialEdgeLayer radialFaces where
   handleEnd := fun h => Fin.elim0 h
@@ -22,4 +21,4 @@ def radialRimRegions : RimRegionLayer carrier radialVertices radialEdgeLayer
   rim_handle := fun h => Fin.elim0 h
   rim_region := fun h => Fin.elim0 h
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

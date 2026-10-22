@@ -5,31 +5,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RegularInterch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutoffThreshold_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileHypotheses
 
-/-!
-# CH12-S87 G2/G3 support: static transport pieces for the (b4) window
-
-`rm_ball_bound_S87`: (s1)+(s2)+(b3) on the tower history: `R ≤ Mb` at `x` gives
-`|Rm| ≤ C · 2 C2 Mb` on `B_v(x, (2 C2 Mb)^{-1/2})` (`v ≤ s.time`).
-`window_event_S87`: a crossed event of a window `[a₂, u]` has its time in `(a₂, u]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem rm_ball_bound_S87 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem rm_ball_bound_S87 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) {C : ℝ}
     (hCrm : ∀ (s : RegularSlice F.observation)
       (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon), (v : ℝ) ≤ s.time →
@@ -69,4 +61,4 @@ theorem window_event_S87 (H : ObservedHistory.{u}) {a₂ u : Icc (0 : ℝ) H.hor
   have h1 : i.succ ≤ H.activeStage a₂ := H.le_activeStage a₂ _ hn
   exact absurd (hf.trans_lt (Fin.castSucc_lt_succ (i := i))) (not_lt.mpr h1)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

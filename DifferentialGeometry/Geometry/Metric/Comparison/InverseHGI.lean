@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Geometry.Metric.Comparison.BallCaptureHGI
 
-/-!
-# Inverse comparison for two universes (S-HG-INTAKE, suffix `_HGI`)
-
-Donor file `Geometry/Metric/Comparison/Inverse.lean` (467465bc6c) with its five theorems renamed
-`_HGI`. The tracked file of the same path states them for `M N : Type u`; the donor for `M :
-Type u`, `N : Type v`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +9,7 @@ open Bundle Filter Manifold Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -164,6 +156,6 @@ theorem edistOf_symm_pair_le_of_metric_lower_on_compact_ball_HGI
 
 end Capture
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

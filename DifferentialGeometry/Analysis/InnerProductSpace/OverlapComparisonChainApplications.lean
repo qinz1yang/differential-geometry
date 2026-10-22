@@ -1,13 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
 
-/-!
-# Consumer of the FC23 chain: exact data give an exact affine comparison
-
-With an exactly isometric factor map (`δ_f = 0`), exact raw identities (`e_c = 0`) and exact
-long/short tests (`α_F = α_G = β = δ = 0`), the chain returns one coisometry `A` with
-`Ψ = A u + b₀` on the short buffer and `dF = A ∘ dG` at every tested point.
--/
-
 set_option autoImplicit false
 
 open scoped InnerProductSpace

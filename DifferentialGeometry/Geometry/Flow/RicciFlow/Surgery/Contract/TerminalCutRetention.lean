@@ -11,9 +11,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -47,7 +45,6 @@ theorem retainedCore_subset_terminal_of_slices_removed
   obtain ⟨x, _, hx⟩ := interior_subset (hsub ⟨p, hp, rfl⟩)
   exact hx ▸ x.property
 
-
 theorem retainedCore_subset_terminal_of_neck_slices
     {ι : Type*} {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i)
     (f : ∀ i, bufferedCylinder (δ i) → D.stage.Carrier)
@@ -70,7 +67,7 @@ theorem retainedCore_subset_terminal_of_neck_slices
   · change (-1 : ℝ) < 0 ∧ (0 : ℝ) < 1
     norm_num
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end
 
@@ -82,7 +79,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -162,7 +159,6 @@ theorem horn_segment_subset_cutCore_hornCutMap
   change -1 < q.val.2 ∧ q.val.2 < 1 at hq
   linarith [hp.2.2, hq.2]
 
-
 theorem inner_horn_point_mem_retainedCore
     (δ : P.HornCutIndex → ℝ) (t : ∀ c, P.hornIndex c → ℝ)
     (ht : ∀ c e, 1 < t c e) (j : P.HornCutIndex) (y : Sphere 2) :
@@ -209,7 +205,6 @@ theorem inner_horn_point_mem_retainedCore
   let p : S := ⟨x, Or.inl hxcore⟩
   refine ⟨hsub q, x, hxlow, hsub p, ?_⟩
   exact hconstant p q
-
 
 theorem hornIndex_component_mem (c : ConnectedComponents D.slab.terminalRegularOpen)
     (e : P.hornIndex c) : c ∈ P.component := by
@@ -289,7 +284,6 @@ theorem outer_horn_point_not_mem_retainedCore
   have hxx : x = P.horn j.1.val j.2 (y, t j.1.val j.2 + 1) := Subtype.ext heq
   exact P.outer_horn_point_not_mem_truncatedRegion t ht j y (hxx ▸ hxK)
 
-
 theorem outer_horn_point_mem_cutCore
     (δ : P.HornCutIndex → ℝ) (t : ∀ c, P.hornIndex c → ℝ)
     (ht : ∀ c e, 1 < t c e) (j : P.HornCutIndex) (y : Sphere 2) :
@@ -350,7 +344,6 @@ theorem hornCutMap_retains_exactly_inner_side
     P.outer_horn_point_not_mem_retainedCore δ hδ t (fun c e => lt_trans zero_lt_one (ht c e))
       j y _⟩
 
-
 private local instance : Finite P.HornCutIndex := by
   let := P.component_finite.fintype
   let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val
@@ -386,7 +379,7 @@ theorem hornCutMap_cuttingSphereComponent_mem_iff
     rw [heq]
     exact iff_of_true hm rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end
 
@@ -398,7 +391,7 @@ open Set
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -445,7 +438,7 @@ theorem exists_scalar_bound_hornCutMap_retained
     have hzx : z = x := Subtype.ext heq
     exact hzx ▸ hbound z hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end
 
@@ -457,7 +450,7 @@ open Set
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -551,7 +544,7 @@ theorem exists_scalar_bound_of_normalizedDatum_slices
     Subtype.ext hp
   exact hpx ▸ hscalar
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end
 
@@ -561,7 +554,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u v
 
@@ -646,6 +639,6 @@ theorem retainedCore_protected_of_central_horn_matching
   exact D.slab.terminalRegularOpen.isOpen.isOpenMap_subtype_val.image_interior_subset
     (P.core c) ⟨x, hxcore, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end

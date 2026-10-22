@@ -21,7 +21,6 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
@@ -31,7 +30,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
@@ -151,7 +150,7 @@ private theorem connLower_unit
     (v : Fin 3 → E) :
     unitModel (I := I) (M := M) g 3
         (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) x v =
-      g.inner x (PDE.DeTurck.connectionDifference (I := I) gm g x
+      g.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gm g x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)) := by
@@ -171,7 +170,7 @@ private theorem koszulCc_unitModel_eq_connectionDifference_inner
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
           tangentSpaceModelContinuousLinearEquiv (I := I) x a,
           tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
-      gm.inner x (PDE.DeTurck.connectionDifference (I := I) gm g x a b) c := by
+      gm.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gm g x a b) c := by
   rw [koszulCovecCc_unitModel (I := I) g T x a b c]
   rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm
     (I := I) g gm T htie x a b c]
@@ -236,13 +235,13 @@ private theorem connLowerK
   rw [tangentLinearMapToModel_apply]
   rw [hkoszul]
   rw [gm.symm x
-    (PDE.DeTurck.connectionDifference (I := I) gm g x
+    (RicciFlow.DeTurck.connectionDifference (I := I) gm g x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
     (metricComparisonEndomorphismField (I := I) (M := M) g gm x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)))]
   rw [raised_inner (I := I) (M := M) g gm x, g.symm x]
-  change g.inner x (PDE.DeTurck.connectionDifference (I := I) gm g x
+  change g.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gm g x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)) =
@@ -6359,7 +6358,6 @@ private lemma zeroRank_decomp (x : M) (t : Tensor0SSpace 0 I x) :
     rw [unitTensor, Tensor0SSpace.toModel_ofModel]
     rfl]
   rw [smul_eq_mul, mul_one]
-
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -13679,5 +13677,4 @@ theorem ricciDeTurckRemainder_lowOrder_split
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry

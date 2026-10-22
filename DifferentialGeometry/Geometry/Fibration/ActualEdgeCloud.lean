@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraph
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRankTiers
 
-/-!
-# EGP07: the full marker, the reference bounds and the rank-one projection (edge cloud)
-
-Blueprint `master207B.tex`, EGP07 (`thm:fibration-actual-second-cloud`, B:5141–5225), the tiers
-that do not need the model graph, on the actual CGP01 map `𝓔⁰ = cgpGlobalMap L Z` and its `Q₂`
-projection `π₂F = cgpProjMap L Z (cgpQ2Tags L Z)`.
-
-* `egp07_full_marker`: "At ANY of its preimages that marker gives `f(η_j/Δ)g(t/Δ) = 1`. Each
-  factor is in `[0, 1]`, and the fixed profile is strictly between zero and one on `(8, 9)`.
-  Hence both factors equal one, and in particular `t ≤ 8Δ` at EVERY preimage": a full edge
-  marker `ρ(j)` at `π₂F(q)` forces `ζ_j(q) = 1`, `q ∈ B(j, 100Δρ(j))`, `|η_j(q)| ≤ 8Δ` and
-  `t(q) ≤ 8Δ`. The strictness of the profile is `descendingIntervalProfile_lt_one_KC5`.
-* `egp07_exact_coordinate`: "its vector block gives `η_i(q) = a` at every preimage".
-* `egp07_reference_bounds`: "The reference positive-axis test in EGP04 gives
-  `‖R_i dη_i‖ > 9/10` in the original metric, while its upper bound is two" — a `ρ(i)⁻²g`-unit
-  `w` with `dη_i(w) > 9/10` and `|dη_i(w)| ≤ 2√(ρ(i)⁻²g(w, w))` for all `w`; the wide form
-  `egp07_reference_bounds_wide_KC5` holds on the whole chart ball `B(i, 100Δρ(i))`.
-* `rank_one_projection_KC5`: FC06 in dimension one for a rank-one reference `T : ℝ →L H` with
-  `|z| ≤ ‖Tz‖ ≤ C|z|`: if `‖d − T a‖ < e`, the orthogonal projection `P` onto `range T` has normal
-  error `‖d − Pd‖ < e`, `‖Pd − Ta‖ < e` and `|a| − e < ‖Pd‖ < C|a| + e`;
-  `rank_one_onto_KC5` (the projected map is onto `range T` once one projected value is nonzero) and
-  `finrank_range_KC5` (`range T` is a line).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -47,32 +23,27 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Profile
 
-/-- The cutoff profile is below one past its plateau: `value s < 1` for `s > 1`. -/
 theorem cutoffProfile_value_lt_one_KC5 {s : ℝ} (hs : 1 < s) : CutoffProfile.value s < 1 := by
   have h0 : 0 < Real.smoothTransition (s - 1) := Real.smoothTransition.pos_of_pos (by linarith)
   have h1 := Real.smoothTransition.le_one (s - 1)
   unfold CutoffProfile.value CutoffProfile.stem
   nlinarith
 
-/-- A descending interval profile is strictly below one past its left end. -/
 theorem descendingIntervalProfile_lt_one_KC5 {a b x : ℝ} (hab : a < b) (hx : a < x) :
     descendingIntervalProfile a b x < 1 := by
   apply cutoffProfile_value_lt_one_KC5
   have : 0 < (x - a) / (b - a) := div_pos (by linarith) (by linarith)
   linarith
 
-/-- Where a descending interval profile equals one, its argument is at most the left end. -/
 theorem le_of_descendingIntervalProfile_eq_one_KC5 {a b x : ℝ} (hab : a < b)
     (h : descendingIntervalProfile a b x = 1) : x ≤ a := by
   by_contra hx
   exact (descendingIntervalProfile_lt_one_KC5 hab (lt_of_not_ge hx)).ne h
 
-/-- Two factors in `[0, 1]` with product one are both one. -/
 theorem eq_one_of_mul_eq_one_KC5 {u v : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) (hv : v ∈ Icc (0 : ℝ) 1)
     (h : u * v = 1) : u = 1 ∧ v = 1 := by
   constructor <;> nlinarith [hu.1, hu.2, hv.1, hv.2]
 
-/-- The edge coordinate profile equals one only on `[-8, 8]`. -/
 theorem abs_le_of_edgeCoordinateProfile_eq_one_KC5 {y : ℝ} (h : edgeCoordinateProfile y = 1) :
     |y| ≤ 8 := by
   have h1 := descendingIntervalProfile_mem_Icc (-(-8)) (-(-9)) (-y)
@@ -95,8 +66,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- Where an actual edge cutoff equals one, `x ∈ B(j, 100Δρ(j))`, `|η_j(x)| ≤ 8Δ` and
-`F(x)/ρ(x) ≤ 8Δ` (both factors of `f(η_j/Δ)g(F/(ρΔ))` equal one). -/
 theorem EdgeFamily.le_of_cutoff_eq_one_KC5
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) {j x : X}
     (h : F.cutoff j x = 1) :
@@ -122,8 +91,6 @@ theorem EdgeFamily.le_of_cutoff_eq_one_KC5
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- **EGP07, the full marker at every preimage.** If the edge marker of `j` at `π₂F(q)` is full
-(`= ρ(j)`), then `ζ_j(q) = 1`, `q ∈ B(j, 100Δρ(j))`, `|η_j(q)| ≤ 8Δ` and `t(q) ≤ 8Δ`. -/
 theorem egp07_full_marker (hΔ : 0 < Δ) (j : L.edge.finite_centres.toFinset) {q : X}
     (hq : cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) q) = ρ j.1) :
     L.edge.cutoff j.1 q = 1 ∧ q ∈ ball j.1 (100 * Δ * ρ j.1) ∧
@@ -137,8 +104,6 @@ theorem egp07_full_marker (hΔ : 0 < Δ) (j : L.edge.finite_centres.toFinset) {q
   obtain ⟨-, hball, hη, ht⟩ := L.edge.le_of_cutoff_eq_one_KC5 hΔ hcut
   exact ⟨hcut, hball, hη, ht⟩
 
-/-- **EGP07, the exact coordinate at every preimage.** If `ζ_j(p) = 1` and `π₂F(q) = π₂F(p)`, then
-`ζ_j(q) = 1` and `η_j(q) = η_j(p)` (the vector block of `j`). -/
 theorem egp07_exact_coordinate (j : L.edge.finite_centres.toFinset) {p q : X}
     (hcut : L.edge.cutoff j.1 p = 1)
     (hpq : cgpProjMap L Z (cgpQ2Tags L Z) q = cgpProjMap L Z (cgpQ2Tags L Z) p) :
@@ -172,7 +137,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- EGP07's reference budget: `(21b/4)/(400Δ − 4b) < 1/20` for `b ≤ 1/(1000·10⁶Δ)`, `Δ ≥ 1`. -/
 theorem egp07_reference_budget_KC5 {b Δ : ℝ} (hΔ : 1 ≤ Δ) (hb0 : 0 < b)
     (hbΔ : b * (1000 * (1000000 * Δ)) ≤ 1) :
     (3 * (7 * b / 4) + 2 * 0) / (400 * Δ - 4 * b) < 1 / 20 := by
@@ -182,9 +146,6 @@ theorem egp07_reference_budget_KC5 {b Δ : ℝ} (hΔ : 1 ≤ Δ) (hb0 : 0 < b)
   rw [div_lt_iff₀ (by linarith)]
   linarith
 
-/-- **EGP07, the reference bounds on the whole chart ball.** For `q ∈ B(i, 100Δρ(i))`: the
-reference positive-axis lift of length `400Δ` (EGP04) gives a `ρ(i)⁻²g`-unit `w` with
-`dη_i(w) > 9/10`, and `|dη_i(w)| ≤ 2√(ρ(i)⁻²g(w, w))` for every `w`. -/
 theorem egp07_reference_bounds_wide_KC5
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (hσ : σc < 1 / 20) (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ F.centres)
@@ -268,9 +229,6 @@ theorem egp07_reference_bounds_wide_KC5
       _ = max (1 + σc) 0 * ((ρ i)⁻¹ * Real.sqrt (g.inner q w w)) := by ring
       _ ≤ 2 * ((ρ i)⁻¹ * Real.sqrt (g.inner q w w)) := by gcongr
 
-/-- **EGP07, the reference bounds** (frozen form, on `D_i = B(i, 20Δρ(i))`): a `ρ(i)⁻²g`-unit `w`
-with `dη_i(w) > 9/10`, and `|dη_i(w)| ≤ 2√(ρ(i)⁻²g(w, w))` for every `w`
-(`9/10 < ‖ρ(i) dη_i(q)‖ ≤ 2` in the original metric). -/
 theorem egp07_reference_bounds
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (hσ : σc < 1 / 20) (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ F.centres)
@@ -290,9 +248,6 @@ section RankOne
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- **FC06 in dimension one, concrete form.** For `T : ℝ →L H` with `|z| ≤ ‖Tz‖` and `‖T‖ ≤ C`,
-`P` the orthogonal projection onto `K = range T` and `‖d − T a‖ < e`: the normal error is
-`‖d − Pd‖ < e`, `‖Pd − Ta‖ < e`, and `|a| − e < ‖Pd‖ < C|a| + e`. -/
 theorem rank_one_projection_KC5 (T : ℝ →L[ℝ] H) {C : ℝ} (hT : ∀ z : ℝ, |z| ≤ ‖T z‖)
     (hTC : ‖T‖ ≤ C) [(LinearMap.range (T : ℝ →ₗ[ℝ] H)).HasOrthogonalProjection]
     {d : H} {a e : ℝ} (hd : ‖d - T a‖ < e) :
@@ -328,8 +283,6 @@ theorem rank_one_projection_KC5 (T : ℝ →L[ℝ] H) {C : ℝ} (hT : ∀ z : �
     linarith
   exact ⟨h1, h2, by linarith, by linarith⟩
 
-/-- **Ontoness of the projected map.** If `D` is homogeneous and the projection of `D w₀` onto
-`K = range T` is nonzero, every `k ∈ K` is the projection of some `D w`. -/
 theorem rank_one_onto_KC5 (T : ℝ →L[ℝ] H)
     [(LinearMap.range (T : ℝ →ₗ[ℝ] H)).HasOrthogonalProjection] {V : Type*} [SMul ℝ V]
     (D : V → H) (hD : ∀ (c : ℝ) (w : V), D (c • w) = c • D w) {w₀ : V}
@@ -351,7 +304,6 @@ theorem rank_one_onto_KC5 (T : ℝ →L[ℝ] H)
   change (z / z₀) • T z₀ = T z
   rw [← map_smul, smul_eq_mul, div_mul_cancel₀ z hz₀0]
 
-/-- The image of a rank-one reference with `|z| ≤ ‖Tz‖` is a line: `finrank (range T) = 1`. -/
 theorem finrank_range_KC5 (T : ℝ →L[ℝ] H) (hT : ∀ z : ℝ, |z| ≤ ‖T z‖) :
     Module.finrank ℝ (LinearMap.range (T : ℝ →ₗ[ℝ] H)) = 1 := by
   have hinj : Function.Injective (T : ℝ →ₗ[ℝ] H) := by

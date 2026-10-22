@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-/-!
-# Locally Lipschitz hitting times and Lipschitz level-set graphs (S-HIT, disposition D4)
-
-Package CM-S (finite soul), lane CMS-T. Blueprint master207A LFR23 (A:26800–26806: "The hitting
-time is unique and continuous. In each smooth flow box it is Lipschitz, because distance is
-locally Lipschitz and the increase in the flow direction has a fixed positive lower bound. The
-distance level is therefore a Lipschitz graph in that flow box.")
-
-Kernel (metric space `X`, the data of lane CMS-H's `exists_hittingTime_band_product`): a jointly
-continuous flow `Φ` with the group law, a continuous `η` increasing at rate `κ > 0` along orbit
-segments inside an open `U ⊇ η⁻¹[a, b]`.
-
-* `locallyLipschitzOn_hittingTime`: if `η` and the flow map `(t, x) ↦ Φ t x` are locally
-  Lipschitz, the hitting time `(x, s) ↦ τ(x, s)` is locally Lipschitz on `η⁻¹[a, b] × [a, b]`:
-  `κ |τ(x, s) − τ(y, s')| ≤ |s − s'| + L_η L_Φ d(x, y)`.
-* `eq_iff_eq_hittingTime`: the level `{η = s}` read in flow coordinates `(x, t) ↦ Φ t x` is the
-  graph `t = τ(x, s)` (uniqueness of the crossing time).
-* `locallyLipschitz_hittingTime_comp`: for every locally Lipschitz transversal `σ : W → X` into
-  the band, the graph function `w ↦ τ(σ w, s)` of the level in the flow box `(w, t) ↦ Φ t (σ w)` is
-  locally Lipschitz.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,8 +13,6 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 
 variable {X : Type*} [MetricSpace X] {Φ : ℝ → X → X} {η : X → ℝ} {U : Set X} {a b κ : ℝ}
 
-/-- **The level set in flow coordinates is the graph of the hitting time**: for a point `x` of
-the band and an orbit segment `Φ_{[0, t]} x` inside `U`, `η (Φ t x) = s ↔ t = τ(x, s)`. -/
 theorem eq_iff_eq_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -49,7 +25,6 @@ theorem eq_iff_eq_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2)
   · rintro rfl
     exact (hittingTime_spec hΦ hΦ0 hΦadd hη hU hκ hbandU hrate hx hs).1
 
-/-- **The hitting time is locally Lipschitz** when `η` and the flow map are locally Lipschitz. -/
 theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
@@ -63,7 +38,6 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
   set t₀ := hittingTime Φ η x₀ s₀ with ht₀
   obtain ⟨-, h2⟩ := hittingTime_spec hΦ hΦ0 hΦadd hη hU hκ hbandU hrate hx₀ hs₀
   rw [← ht₀] at h2
-  -- a thickened orbit interval stays in `U`, uniformly near `x₀`
   have hW : IsOpen {u : ℝ | Φ u x₀ ∈ U} :=
     hU.preimage (hΦ.comp (continuous_id.prodMk continuous_const))
   obtain ⟨δ, hδ, hδW⟩ := exists_pos_Icc_sub_add_subset hW
@@ -73,7 +47,6 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
     refine isCompact_Icc.eventually_forall_of_forall_eventually fun u hu => ?_
     have hc : Continuous (fun z : X × ℝ => Φ z.2 z.1) := hΦ.comp (continuous_snd.prodMk continuous_fst)
     exact hc.continuousAt.preimage_mem_nhds (hU.mem_nhds (hδW hu))
-  -- local Lipschitz constants
   obtain ⟨Lη, Nη, hNη, hLη⟩ := hηL (Φ t₀ x₀)
   obtain ⟨LΦ, NΦ, hNΦ, hLΦ⟩ := hΦL (t₀, x₀)
   have hbox : NΦ ∩ (fun p : ℝ × X => Φ p.1 p.2) ⁻¹' Nη ∈ 𝓝 ((t₀, x₀) : ℝ × X) :=
@@ -83,7 +56,6 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
   have hε'pos : 0 < ε' := by positivity
   have hε'ρ : ε' < ρ := by have := min_le_left ρ δ; linarith
   have hε'δ : ε' < δ := by have := min_le_right ρ δ; linarith
-  -- continuity of the hitting time
   have hτc := continuousOn_hittingTime hΦ hΦ0 hΦadd hη hU hκ hbandU hrate (x₀, s₀) ⟨hx₀, hs₀⟩
   have hτnear : ∀ᶠ p in 𝓝[S] ((x₀, s₀) : X × ℝ), τ p ∈ Ioo (t₀ - ε') (t₀ + ε') :=
     hτc (Ioo_mem_nhds (by linarith) (by linarith))
@@ -103,7 +75,6 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
   set t' := τ q with ht'def
   have hpt : η (Φ t p.1) = p.2 := (hittingTime_spec hΦ hΦ0 hΦadd hη hU hκ hbandU hrate hpx hps).1
   have hqt : η (Φ t' q.1) = q.2 := (hittingTime_spec hΦ hΦ0 hΦadd hη hU hκ hbandU hrate hqx hqs).1
-  -- both times lie in the thickened interval
   have hmemH : ∀ u, u ∈ Ioo (t₀ - ε') (t₀ + ε') → u ∈ Hδ := fun u hu =>
     ⟨by have := min_le_right 0 t₀; linarith [hu.1], by have := le_max_right 0 t₀; linarith [hu.2]⟩
   have hseg : ∀ u ∈ uIcc t t', Φ u q.1 ∈ U := fun u hu =>
@@ -113,7 +84,6 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
         exact ⟨(hmemH t hpτ).1.trans hu.1, hu.2.trans (hmemH t' hqτ).2⟩
       · rw [uIcc_of_ge h] at hu
         exact ⟨(hmemH t' hqτ).1.trans hu.1, hu.2.trans (hmemH t hpτ).2⟩)
-  -- the rate along the orbit of `q.1` between `t` and `t'`
   have hrate' : κ * |t - t'| ≤ |q.2 - η (Φ t q.1)| := by
     rcases le_total t t' with h | h
     · have hr := add_mul_le_of_forall_mem_Icc hΦadd hrate h
@@ -126,7 +96,6 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
       rw [hqt] at hr
       rw [abs_of_nonneg (by linarith), abs_of_nonpos (by nlinarith)]
       linarith
-  -- the Lipschitz estimate of `η ∘ Φ_t`
   have hboxp : ((t, p.1) : ℝ × X) ∈ NΦ ∩ (fun p : ℝ × X => Φ p.1 p.2) ⁻¹' Nη := hρbox (by
     rw [mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq]
     exact ⟨by rw [abs_lt]; constructor <;> linarith [hpτ.1, hpτ.2], hpρ⟩)
@@ -140,7 +109,6 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
     have := hLη.dist_le_mul _ hboxp.2 _ hboxq.2
     rw [Real.dist_eq] at this
     exact this.trans (mul_le_mul_of_nonneg_left hΦd Lη.coe_nonneg)
-  -- conclusion
   have hd1 : dist p.1 q.1 ≤ dist p q := by rw [Prod.dist_eq]; exact le_max_left _ _
   have hd2 : |p.2 - q.2| ≤ dist p q := by
     rw [← Real.dist_eq, Prod.dist_eq]; exact le_max_right _ _
@@ -161,9 +129,6 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
     linarith
   linarith
 
-/-- **Lipschitz level-set graphs in flow boxes**: for a locally Lipschitz transversal `σ` into the
-band, the graph function `w ↦ τ(σ w, s)` of the level `{η = s}` in the flow box
-`(w, t) ↦ Φ t (σ w)` (`eq_iff_eq_hittingTime`) is locally Lipschitz. -/
 theorem locallyLipschitz_hittingTime_comp (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)

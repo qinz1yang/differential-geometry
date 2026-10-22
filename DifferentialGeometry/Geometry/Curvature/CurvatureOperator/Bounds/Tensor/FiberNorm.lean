@@ -18,9 +18,7 @@ open DifferentialGeometry.TensorMetric
     tensorS_dualFrame_expansion)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace

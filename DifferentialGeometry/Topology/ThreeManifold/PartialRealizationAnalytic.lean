@@ -326,7 +326,6 @@ theorem injOn_adjunctionLower_compl_range {A : Type v} {B : Type w} {X : Type u}
   intro x hx y hy h
   exact adjunctionLower_eq_of_not_mem_range hx h
 
-
 namespace MarkedManifoldGraph
 
 theorem disjoint_neighborhood_if_flags_ne {N : ClosedOrientedManifold.{u} 3} {B B' : MarkedBall N}

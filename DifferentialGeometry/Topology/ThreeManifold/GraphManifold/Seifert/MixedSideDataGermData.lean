@@ -1,29 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
-
-/-!
-# Mixed side data with a collar germ
-
-Lane N2f, tier 2. The text of the elementary `SideDataGerm`
-(`Seifert/MoveSplitCappedCollarAdapterData.lean`, lane X41) with the elementary presentation and
-its chosen split datum replaced by a mixed stage `σ` and an explicit split datum `SD`: the maps and
-every field of `MixedStage.SideData`, except that the collar formula is asked only on a germ
-`s < η t`, with target width `δ_star * s`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (OnSolidBoundary)
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (OnSolidBoundary)
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} (SD : σ.SplitData h)
@@ -46,7 +35,7 @@ structure SideDataGerm where
     ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
   injective : ∀ t, Function.Injective (solid t)
   collar : ∀ t (p : Torus) (s : ℝ) (hs : 0 ≤ s), s < η t →
-    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs), p.2) =
+    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
       SplitTube.coreMap K (σ.hostMap SD (planarCollarFormula 3 (port t)
         (((holonomy t p).1 : ℂ), δ_star * s), (holonomy t p).2))
   cap_mem : ∀ t w, ∃ q, solid t q = K.cap (a, t) w
@@ -98,4 +87,4 @@ theorem ratio_mul_lt {δ₂ s : ℝ} (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.
 
 end SideDataGerm
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

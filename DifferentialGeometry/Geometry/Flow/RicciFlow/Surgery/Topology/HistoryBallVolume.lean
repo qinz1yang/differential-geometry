@@ -12,10 +12,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPara
 import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBallRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapRegularCrossing
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizerInwardPoint
-
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
 
 noncomputable section
 
@@ -77,7 +74,7 @@ private theorem exists_radius_enlargement_of_compact_strict_bound
     subst u
     exact ⟨y, hyx, hy⟩
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem finrank_threeSpace : Module.finrank ℝ ThreeSpace = 3 := by
   norm_num [ThreeSpace]
@@ -408,7 +405,6 @@ private theorem exists_larger_parabolicallyRmControlledBall_of_closed_trace_buff
     rw [hterminalPoint] at hbound
     exact hbound.le
 
-
 private theorem closedBall_subset_closure_ball_of_stage
     (P : OrientedThreeStage) (g : P.Metric) (p : P.Carrier) {r : ℝ} (hr : 0 < r) :
     riemannianClosedBallOf g p r ⊆ closure (riemannianBallOf g p r) := by
@@ -560,8 +556,6 @@ private theorem exists_larger_controlled_radius_or_actual_curvature_eq
     exact Or.inr ⟨x, hx, A, v, hav, hvt, hv,
       le_antisymm (curvature_le_on_closed_trace_buffer H a t p hσ ha hsmall x hx A v hav hvt hv) hge⟩
 
-
-
 private theorem exists_before_with_no_event_between
     (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon)
     {τ : ℝ} (hτ : 0 < τ) (hτt : τ ≤ t.val) :
@@ -710,7 +704,6 @@ private theorem exists_closed_trace_buffer_or_radius_boundary_cap
     refine Or.inr ⟨x, hx, i, hl, A, b, z,
       (hevent i hf hl).1, (hevent i hf hl).2, hfail, hcap, ?_⟩
     exact failed_crossing_on_radius_boundary H t p x hσ hsmall hx i hl A (hevent i hf hl).1 hfail
-
 
 theorem ObservedHistory.csSup_parabolicallyRmControlledBall_eq_or_cap_or_curvature_eq
     (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -1811,7 +1804,6 @@ private theorem volume_lower_bound_of_smaller_controlled_radii
     _ ≤ _ := volume_mul_cube_le_of_smaller_controlled_radii H t p hr hrR hsmall
     _ = _ := mul_comm _ _
 
-
 end ObservedHistory
 
 theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
@@ -2081,4 +2073,4 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_initial_tim
       hbound (A.map.symm x) r hr hrρ
   exact hbound'.trans hmap
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

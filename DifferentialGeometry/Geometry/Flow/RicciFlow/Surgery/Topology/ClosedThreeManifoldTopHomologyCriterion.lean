@@ -15,13 +15,12 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
 universe u
 
-/-- Existence of a surjective integer-linear functional on the third integral homology group. -/
 def HasTopHomologyDegreeFunctional (M : Type u) [TopologicalSpace M] : Prop :=
   ∃ φ : IntegralHomology M 3 →ₗ[ℤ] ℤ, Function.Surjective φ
 
@@ -227,14 +226,10 @@ theorem not_forall_hasTopHomologyDegreeFunctional_of_subsingleton :
   fun h => not_hasTopHomologyDegreeFunctional_threeSpace
     (h ThreeSpace subsingleton_integralHomology_three_threeSpace)
 
-/-- The input asserting that every compact connected Hausdorff smooth three-manifold admits a
-surjective integer-linear functional on its third integral homology group. -/
 def ClosedThreeManifoldTopHomologyDegreeInput : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M], HasTopHomologyDegreeFunctional M
 
-/-- Noncompact three-manifold top-homology vanishing together with the degree-functional
-input for compact connected Hausdorff smooth three-manifolds. -/
 def ClosedThreeManifoldInfiniteCyclicTopHomologyFrontier : Prop :=
   noncompactThreeManifoldTopHomologyVanishing.{u} ∧
     ClosedThreeManifoldTopHomologyDegreeInput.{u}
@@ -257,12 +252,12 @@ theorem nonempty_linearEquiv_int_of_closedThreeManifoldInfiniteCyclicTopHomology
     (subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       h.1 x₀)).mpr (h.2 M)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
   let decls : List String :=
     ["HasTopHomologyDegreeFunctional",
       "hasTopHomologyDegreeFunctional_of_punctured_subsingleton_two",

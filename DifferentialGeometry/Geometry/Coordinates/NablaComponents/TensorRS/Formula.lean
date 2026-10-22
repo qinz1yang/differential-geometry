@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ModelBridge
+
 open DifferentialGeometry.Tensor.Multilinear
 
 set_option autoImplicit false
@@ -199,6 +200,5 @@ theorem nablaRS_coordFrame_slots_of_smooth {r s : ℕ}
           coordComponentRSAt (I := I) (T x₀) upper (Function.update lower b k) := by
   exact nablaRS_coordFrame_slots (I := I) cov X T x₀
     (modelDeriv_eq_coordDerivRSAt (I := I) X x₀ T) upper lower
-
 
 end DifferentialGeometry.Tensor.Coordinates

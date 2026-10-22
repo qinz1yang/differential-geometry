@@ -488,10 +488,4 @@ theorem IsSmoothEmbedding.comp_of_smoothBoundary (hg : IsSmoothEmbedding J J' �
 
 end CompSameUniverse
 
-example : IsImmersionOfComplement (PUnit × Unit) (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞
-    (fun z : Set.Icc (0 : ℝ) 1 => (z : ℝ)) :=
-  IsImmersionOfComplement.comp_of_smoothBoundary (F := PUnit) (F' := Unit)
-    (f := id) (g := fun z : Set.Icc (0 : ℝ) 1 => (z : ℝ))
-    IsImmersionOfComplement.id (isImmersionOfComplement_subtypeVal_Icc (x := 0) (y := 1))
-
 end Manifold

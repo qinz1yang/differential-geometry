@@ -18,13 +18,11 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNor
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -38,11 +36,11 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -52,7 +50,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -64,7 +61,6 @@ theorem covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivative
   refine ContMDiffSection.ext (fun x => ?_)
   rfl
 
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -75,7 +71,6 @@ theorem endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffFiel
   apply SmoothCcTensor.ext
   refine ContMDiffSection.ext (fun x => ?_)
   rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -95,7 +90,6 @@ theorem covariantJetJointSmoothness_add_local (g₀ : SmoothRiemannianMetric I M
     (E := fun z : M => Tensor0SBundle.TensorRSSpace r 2 I z) p.1 t) ?_
   rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 theorem covariantJetJointSmoothness_sub_local (g₀ : SmoothRiemannianMetric I M) {r : ℕ}
@@ -114,7 +108,6 @@ theorem covariantJetJointSmoothness_sub_local (g₀ : SmoothRiemannianMetric I M
     (E := fun z : M => Tensor0SBundle.TensorRSSpace r 2 I z) p.1 t) ?_
   rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
 
-
 omit [SigmaCompactSpace M] in
 theorem covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
@@ -129,7 +122,6 @@ theorem covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmo
     g₀ T 0 hδ hδZ g_bg
   refine h.congr (fun p _ => ?_)
   rfl
-
 
 omit [SigmaCompactSpace M] in
 theorem endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness
@@ -171,7 +163,6 @@ theorem endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness
     exact (deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).symm
   rw [hsplit, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
-
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -262,17 +253,17 @@ private lemma palatiniOperatorFieldComposition_sub_right (g : SmoothRiemannianMe
 
 private def palatiniVFSec (g₁ gA gB : SmoothRiemannianMetric I M) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-  (PDE.DeTurck.deTurckVF (I := I) g₁ gA : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) -
-    (PDE.DeTurck.deTurckVF (I := I) g₁ gB : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
+  (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gA : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) -
+    (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma palatiniVFSec_apply (g₁ gA gB : SmoothRiemannianMetric I M) (b : M) :
     palatiniVFSec (I := I) (M := M) g₁ gA gB b =
-      (PDE.DeTurck.deTurckVF (I := I) g₁ gA :
+      (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gA :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b -
-        (PDE.DeTurck.deTurckVF (I := I) g₁ gB :
+        (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b := by
   rw [palatiniVFSec, ContMDiffSection.coe_sub, Pi.sub_apply]
 
@@ -340,7 +331,7 @@ lemma palatiniConnectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothR
     (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x m =
       g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -355,27 +346,27 @@ private lemma unitModel_metricLoweredConnectionDifferenceCoefficient_sub_apply (
     unitModel (I := I) (M := M) g₀ 3
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ - metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gc) x m =
       g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ gc x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gc x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
   rw [palatiniUnitModel_sub, sub_apply,
     palatiniConnectionDifferenceLoweredCc_unitModel_apply, palatiniConnectionDifferenceLoweredCc_unitModel_apply]
   rw [show g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) -
       g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) gc g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) =
       g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)) -
-          PDE.DeTurck.connectionDifference (I := I) gc g₀ x
+          RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) from by
@@ -404,7 +395,7 @@ private lemma palatiniOmegaAtConnectionMetric_unitModel_apply (g₀ g₁ gc : Sm
     (z : TangentSpace I x) :
     unitModel (I := I) (M := M) g₀ 1 (palatiniOmegaAtConnectionMetric (I := I) (M := M) g₀ g₁ gc) x
         (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x z) =
-      g₀.inner x ((PDE.DeTurck.deTurckVF (I := I) g₁ gc :
+      g₀.inner x ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) z := by
   classical
   rw [unitModel, palatiniOmegaAtConnectionMetric_toSection_unit]
@@ -436,7 +427,7 @@ private lemma palatiniOmegaAtConnectionMetric_unitModel_apply (g₀ g₁ gc : Sm
               (smoothOrthoFrame (I := I) g₁ x i x))
             (smoothOrthoFrame (I := I) g₁ x i x))
           (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x z) =
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ gc x
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gc x
           (smoothOrthoFrame (I := I) g₁ x i x)
           (smoothOrthoFrame (I := I) g₁ x i x)) z := by
     intro i
@@ -475,15 +466,15 @@ private lemma palatiniOmegaAtConnectionMetric_unitModel_apply (g₀ g₁ gc : Sm
       Matrix.cons_val_two, Matrix.tail_cons, ContinuousLinearEquiv.symm_apply_apply]
   rw [Finset.sum_congr rfl (fun i _ => hterm i)]
   rw [show (∑ i : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ gc x
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gc x
           (smoothOrthoFrame (I := I) g₁ x i x)
           (smoothOrthoFrame (I := I) g₁ x i x)) z) =
       g₀.inner x (∑ i : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.connectionDifference (I := I) g₁ gc x
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ gc x
           (smoothOrthoFrame (I := I) g₁ x i x)
           (smoothOrthoFrame (I := I) g₁ x i x)) z from by
     rw [map_sum, sum_apply]]
-  rw [← PDE.DeTurck.deTurckVF_eq_orthoFrame_trace (I := I) g₁ gc x]
+  rw [← RicciFlow.DeTurck.deTurckVF_eq_orthoFrame_trace (I := I) g₁ gc x]
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -739,7 +730,7 @@ private lemma palatiniAlphaB_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
           tangentSpaceModelContinuousLinearEquiv (I := I) x w] =
       g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w) u := by
   classical
   rw [unitModel, palatiniAlphaB, operatorFieldComposition_toSection]
@@ -824,19 +815,19 @@ private lemma palatiniWEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ gc :
     (x : M) (w : TangentSpace I x) :
     deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ gc x w =
       (LeviCivita (I := I) g₀).toFun
-          (fun b => (PDE.DeTurck.deTurckVF (I := I) g₁ gc :
+          (fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x w +
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ gc :
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) w := by
-  have hcd := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀
-    (σ := fun b => (PDE.DeTurck.deTurckVF (I := I) g₁ gc :
+  have hcd := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀
+    (σ := fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) (x := x)
-    (PDE.DeTurck.deTurckVF (I := I) g₁ gc :
+    (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯).mdifferentiableAt w
   have hEndo : deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ gc x w =
       (LeviCivita (I := I) g₁).toFun
-        (fun b => (PDE.DeTurck.deTurckVF (I := I) g₁ gc :
+        (fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x w := rfl
   rw [hEndo, hcd]
   abel
@@ -849,32 +840,32 @@ private lemma palatiniWEndo_sub_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w - deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x w =
       (LeviCivita (I := I) g₀).toFun
           (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w +
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w := by
   rw [palatiniWEndo_eq_covDeriv_add_connectionDifference (I := I) (M := M) g₀ g₁ g_bg x w,
     palatiniWEndo_eq_covDeriv_add_connectionDifference (I := I) (M := M) g₀ g₁ g₀ x w]
   have hLC : (LeviCivita (I := I) g₀).toFun
       (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w =
       (LeviCivita (I := I) g₀).toFun
-          (fun b => (PDE.DeTurck.deTurckVF (I := I) g₁ g_bg :
+          (fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x w -
         (LeviCivita (I := I) g₀).toFun
-          (fun b => (PDE.DeTurck.deTurckVF (I := I) g₁ g₀ :
+          (fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x w := by
     have h := palatiniLeviCivita_toFun_sub (I := I) (M := M) g₀
-      (PDE.DeTurck.deTurckVF (I := I) g₁ g_bg :
+      (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-      (PDE.DeTurck.deTurckVF (I := I) g₁ g₀ :
+      (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x w
     rw [← h]
     rfl
-  have hcd : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+  have hcd : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
       (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg :
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) w -
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ :
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) w := by
     rw [palatiniVFSec_apply, map_sub, sub_apply]
   rw [hLC, hcd]

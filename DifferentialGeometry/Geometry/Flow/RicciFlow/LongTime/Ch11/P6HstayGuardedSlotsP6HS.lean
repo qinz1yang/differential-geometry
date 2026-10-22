@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HstayGuardedGateP6HS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6Foot3GradSlotP6F5
 
-/-!
-# guarded 槽 `hderivL⋆` / `hgradL⋆` ⇐ hgood + `hstayStar`（HSTAY-A4 G3，后缀 `_P6HS`）
-
-G2 gate 孪生 `hlocBCD_of_localSupplies_gate_late_guarded_P6HS` 的两个导数槽（c⋆ guard 形）由前缀 `hgood`
-（`HasSpatialCanonicalTimeControl`，阈值 `4·R_k`）+ 距离合同 **`hstayStar`** 付：
-* **`hstayStar`**（距离合同，逐点、带阈值、带 c⋆ guard）：U_t 点 `z` 出发的 trace `B`、slab `i′ ≤ (i k)⁻`、
-  求值时刻 `v′ ∈ (time i′⁻, time i′⁺)`、`v′ < t`、`t − T/R_k ≤ v′`，在
-  guard `(t − v′)·max(max 4 Cg·R_k, R(t, z)) ≤ 1/(2·max(Ctime, 1))` 与阈值 `Cg·R_k < R(v′, B.point)` 下，
-  trace 点在 hgood 邻域 `d_{v′}(seed, ·) ≤ d_σ(seed, y) + L/√R`。相对 FOOT3 `hstayΩ`（整窗 `[t − T/R, t]`
-  全部时刻、无阈值）严格更弱：只在自适应短窗、阈值以上的求值点要求（形同 SLTPROD G3c
-  `hstayLocStar_of_firstExit_P6SP` 的结论，帧不同：gate 帧 `t ↑ σ`、event 索引 trace）。
-* `hderivLStar_of_hgood_stayStar_P6HS`（PROVISIONAL[`hstayStar`]，选择子约束 `4 ≤ Cg`）：结论 = G2 gate 孪生
-  `hderivL` 槽逐字（`Cder := Ctime`）。证明 = FOOT3 单点核 `deriv_incoming_of_hgood_P6F3` ∘ hgood ∘ `hstayStar`
-  （当前 slab 用 singleton trace）。
-* `hgradLStar_of_hgood_stayStar_P6HS`（PROVISIONAL[`hstayStar`]，`4 ≤ Cg`）：
-  结论 = G2 gate 孪生 `hgradL` 槽逐字
-  （`Cgrad := C2.toNNReal`）。证明同 FOOT5 G2（witness `gradient` 字段，singleton trace）。
-* consumer：两槽喂 G2 gate 孪生（类型检查）。
-生成：build-logs/scratch/HSTAY-A4/gen/gen3.py（binder 从 FOOT3 / G2 文件切文本 + 断言插入 guard）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,21 +8,19 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-/-- **`hderivL⋆` ⇐ hgood + `hstayStar`（`_P6HS`，PROVISIONAL[`hstayStar`]）**：结论 = G2 gate 孪生
-`hderivL` 槽逐字（`Cder := Ctime`）；`4 ≤ Cg`。 -/
 theorem hderivLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
     (hstayStar :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -53,7 +30,7 @@ theorem hderivLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.M
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -113,7 +90,7 @@ theorem hderivLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.M
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -225,10 +202,8 @@ theorem hderivLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.M
         (hstt (i k).castSucc le_rfl z hz (BackwardPointTrace.singleton (Kh k) (i k).castSucc z)
           (i k) le_rfl le_rfl v' ⟨hv'.1, hv2⟩ hv'.2 hwin hg hRv' vv hav hvs rfl zz hzz) h4)
 
-/-- **`hgradL⋆` ⇐ hgood + `hstayStar`（`_P6HS`，PROVISIONAL[`hstayStar`]）**：结论 = G2 gate 孪生
-`hgradL` 槽逐字（`Cgrad := C2.toNNReal`）；`4 ≤ Cg`。 -/
 theorem hgradLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
     (hstayStar :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -238,7 +213,7 @@ theorem hgradLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Me
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -298,7 +273,7 @@ theorem hgradLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Me
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -401,23 +376,4 @@ theorem hgradLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Me
     (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal C2) hR0) (Real.sqrt_nonneg _))
     (Real.sqrt_nonneg _))
 
-/-- consumer（G3）：两个 guarded 槽 producer 的类型检查。 -/
-example := @hderivLStar_of_hgood_stayStar_P6HS.{u}
-
-example := @hgradLStar_of_hgood_stayStar_P6HS.{u}
-
-/-- consumer（G3 → G2）：两个 producer 逐字喂 G2 gate 孪生的 `hderivL` / `hgradL` 槽（`Cder := Ctime`、
-`Cgrad := C2.toNNReal`，同一 `hstayStar`）；其余 binder（`hmargin hrecords hpinch hkappaL`）由类型推断对齐。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ} {q : CutoffParameters} (hεle : ε ≤ coneAccuracy)
-    {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} (hCg4 : 4 ≤ Cg) {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) : True := by
-  have _h := fun hmargin hrecords hpinch hkappaL hstayStar =>
-    hlocBCD_of_localSupplies_gate_late_guarded_P6HS (F := F) (Ctime := Ctime) (Aseed := Aseed)
-      (q := q) (Cg := Cg) (Cder := Ctime) (Cgrad := C2.toNNReal) (C1 := C1) hεle hκ hphi
-      hmargin hrecords hpinch
-      (hderivLStar_of_hgood_stayStar_P6HS (F := F) (C1 := C1) (C2 := C2) hCg4 hstayStar)
-      (hgradLStar_of_hgood_stayStar_P6HS (F := F) (C1 := C1) (C2 := C2) hCg4 hstayStar) hkappaL
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

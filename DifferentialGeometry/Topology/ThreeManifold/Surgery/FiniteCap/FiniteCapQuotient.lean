@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
 import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
-
 import Mathlib.Topology.Compactness.SigmaCompact
 
 set_option autoImplicit false

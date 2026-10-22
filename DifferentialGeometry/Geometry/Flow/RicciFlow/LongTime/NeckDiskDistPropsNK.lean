@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckDiskDistNK
 
-/-!
-# Route W, IMS06′ 的组装（S-W-NECK G4，后缀 `_NK`，第 1 部分：`diskEDist_NK` 的基本性质）
-
-`q^*g` 的多边形内蕴距离 `diskEDist_NK`（G3 定义）的性质，供 IMS05′ 的消费者使用：
-`d(z, z) = 0`，`d ≤` 线段长度，三角不等式（经链的拼接 `diskEDist_le_append_NK`），
-以及闭球 `closedBall a ρ ⊆ 开圆盘` 上的局部 Lipschitz 界 `d(p, p') ≤ C ‖p' - p‖`
-（来自 `exists_compact_source_mfderiv_bound`；`q` 在开盘内光滑即可，不用 `λ > 0`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -94,7 +85,6 @@ theorem diskEDist_le_append_NK {n₁ n₂ : ℕ} {c₁ c₂ : ℕ → ℂ} {z w 
     rw [hc2 x, show n₁ + x + 1 = n₁ + (x + 1) by ring, hc2 (x + 1)]
 
 omit [FiniteDimensional ℝ E] in
-/-- 三角不等式（经开圆盘内的点 `w`）。 -/
 theorem diskEDist_triangle_NK {z w u : ℂ} :
     diskEDist_NK g q z u ≤ diskEDist_NK g q z w + diskEDist_NK g q w u := by
   refine ENNReal.le_of_forall_pos_le_add fun ε hε hb => ?_
@@ -115,7 +105,6 @@ theorem diskEDist_triangle_NK {z w u : ℂ} :
           ENNReal.add_halves]
 
 omit [FiniteDimensional ℝ E] in
-/-- 局部 Lipschitz 界：闭球 `closedBall a ρ ⊆ 开圆盘` 上，`q^*g` 沿线段的长度 `≤ C ·` 欧氏长度。 -/
 theorem exists_diskSegLength_le_NK {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q)
     {a : ℂ} {ρ : ℝ} (hS : Metric.closedBall a ρ ⊆ Metric.ball (0 : ℂ) 1) :
     ∃ C : ℝ≥0, ∀ p ∈ Metric.closedBall a ρ, ∀ p' ∈ Metric.closedBall a ρ,
@@ -149,7 +138,6 @@ theorem exists_diskSegLength_le_NK {q : C(closedDisk, M)} (hq : DiskSmoothInteri
   simpa using h
 
 omit [FiniteDimensional ℝ E] in
-/-- 距离的局部上界：`closedBall a ρ ⊆ 开圆盘` 内 `d_q(z, w) ≤ C · ‖w - z‖`。 -/
 theorem exists_diskEDist_le_NK {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q)
     {a : ℂ} {ρ : ℝ} (hS : Metric.closedBall a ρ ⊆ Metric.ball (0 : ℂ) 1) :
     ∃ C : ℝ≥0, ∀ p ∈ Metric.closedBall a ρ, ∀ p' ∈ Metric.closedBall a ρ,
@@ -159,4 +147,4 @@ theorem exists_diskEDist_le_NK {q : C(closedDisk, M)} (hq : DiskSmoothInterior (
 
 end Basic
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

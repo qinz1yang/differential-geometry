@@ -5,7 +5,6 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFr
 import DifferentialGeometry.Analysis.Elliptic.Operator.ChartMeasureEquiv
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

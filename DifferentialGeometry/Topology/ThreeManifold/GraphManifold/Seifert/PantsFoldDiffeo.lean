@@ -1,37 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
 
-/-!
-# The pants quotient is the open pants times the circle, given the fold estimates
-
-Packet K16d, tiers 3 and 4. The analytic input on the explicit map `foldCore` of
-`Seifert/PantsFold.lean` is stated as three named propositions, all on the closed ideal
-triangle: `PantsFoldJacobianBound` (positive Jacobian determinant of `foldCore`),
-`PantsFoldImageBound` (`foldCore` lands in the open pants `planarFunction 3 < 0`) and
-`PantsFoldCoreBijective` (`foldCore` is injective and onto the closed upper half of the open
-pants). Outside the overlap of the weights each statement is about a single polar model and is
-elementary; on the overlap the evidence is numerical (`build-logs/worker-K16d.md`).
-
-Given them, `pantsFold` maps onto the open pants (`range_pantsFold`), the derivative of
-`pantsFold` is injective (`injective_fderiv_pantsFold`: chain rule through Mathlib's derivative
-`smulFDeriv` of the Möbius action, the Jacobian bound and `κ`), and the map
-`pantsFoldMap p = (pantsFold (logPoint p), exp (2πi p₂))` on the log model descends to
-`pantsQuotientMap : PantsQuotient → ℂ × S¹`, injective (`injective_pantsQuotientMap`) with
-range `pantsImage` (`range_pantsQuotientMap`). It is smooth through the quotient covering, and
-its differential is injective because the differential of `pantsFoldPlane = (pantsFold ∘
-logPoint, exp (2πi p₂))` is (`injective_mfderiv_pantsQuotientMap`), so it is a local
-diffeomorphism (`isLocalDiffeomorph_pantsQuotientMap`) and, being injective, a diffeomorphism
-onto its image `pantsImage`: `pantsQuotientDiffeo_of_fold` proves `PantsQuotientDiffeo`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open UpperHalfPlane Matrix GC.Geometry
+open UpperHalfPlane Matrix DifferentialGeometry.Geometry
 open scoped MatrixGroups ComplexConjugate ContDiff Topology Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -293,4 +270,4 @@ theorem pantsQuotientDiffeo_of_fold (hJ : PantsFoldJacobianBound) (hI : PantsFol
   exact ⟨himg ▸ DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage pantsQuotientMap hloc
     (injective_pantsQuotientMap hB)⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

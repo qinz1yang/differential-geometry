@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
 
-/-!
-# B5: the late physical cusp scale `r∂` and `ε∂ = 20 c₃ r∂` (lane BCUSP-1, G4)
-
-Review 51, item B5 (`B5 H∂, r∂, ε∂ order`); blueprint BR24 (`B:10458–10483`): after the cusp qualities,
-"Let `H∂` be a finite common upper bound for all the resulting cusp test radii and their first-exit
-buffers. … Choose `r∂ > 0` below those product/first-exit bounds and, explicitly, below
-`min{1/(1000L), 1/10⁴, 1/(100H∂), ϑ²/(4·10⁸(12L+1000)), 10⁻⁶/(20(c₃+1))}` (BRegPhysical). … This gives
-BCG02's Hessian integral bound, BCG01's complete support-domain buffer, BCG05's exact-marker
-localization and `20c₃r∂ < 10⁻⁶`. The parameter is chosen AFTER the finite `V`"; BR25: one uniform tail.
-
-The order is a LATE-PARAMETER + COMMON-TAIL certificate, not a family field:
-* `cuspPhysicalScale_BCUSP1 β∂ L H ϑ c₃` = half the minimum of BRegPhysical and the BCP02 product bound
-  `β∂³/(2000(1 + H))` at buffer `H = H∂`; it is a function of earlier parameters only (`H` after `β∂`,
-  `r∂` after `H`), with its bounds `cuspPhysicalScale_pos/_mul_L/_lt_tenthousandth/_mul_H/_taylor/
-  _eps/_le_bcp02_BCUSP1` (`ε∂ = 20c₃r∂ < 10⁻⁶`);
-* consumer `lc88_cusp_physical_req_BCUSP1`: on the tail of the requested T3, the SAME packet `P` and
-  scale `ρ` serve every late `(L, H∂, ϑ, c₃)`: if `δ_n` passes the arithmetic test at `r∂`, then on every
-  collar `z ≤ 96`: `ρ < r∂`, BCP02's product bound at buffer `H∂`, `ρ H∂ < 1/100`, BCG02's Hessian
-  integral bound `2ρ(12L + 1000) < ϑ²/10⁸`, `20c₃ρ < 10⁻⁶`; and BCG01.b for every reference domain
-  `B(p, Cρ(p))` (`C ≤ .95L`, `ΛC ≤ 1/2`) meeting a closed boundary support: `ρ(p) < 2r∂`, the domain in
-  the band `19 < z, η_b < 91`. The test holds on ONE tail for every fixed late tuple.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,8 +20,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Scale
 
-/-- **The late physical cusp scale `r∂`** (BRegPhysical with the BCP02 product bound at buffer `H`):
-half of `min {1/(1000L), 1/10⁴, 1/(100H), ϑ²/(4·10⁸(12L+1000)), 10⁻⁶/(20(c₃+1)), β∂³/(2000(1+H))}`. -/
 def cuspPhysicalScale_BCUSP1 (βd L H ϑ c₃ : ℝ) : ℝ :=
   min (1 / (1000 * L)) (min (1 / 10000) (min (1 / (100 * H))
     (min (ϑ ^ 2 / (4 * 10 ^ 8 * (12 * L + 1000))) (min (1 / 1000000 / (20 * (c₃ + 1)))
@@ -64,7 +39,6 @@ theorem cuspPhysicalScale_pos_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H) 
     (lt_min h5 h6))))
   linarith
 
-/-- The six entries bound the doubled scale. -/
 theorem two_mul_cuspPhysicalScale_le_BCUSP1 (βd L H ϑ c₃ : ℝ) :
     2 * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ ≤ 1 / (1000 * L) ∧
     2 * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ ≤ 1 / 10000 ∧
@@ -83,7 +57,6 @@ theorem two_mul_cuspPhysicalScale_le_BCUSP1 (βd L H ϑ c₃ : ℝ) :
     (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))⟩
 
-/-- BCG01's support-domain requirement `r∂ < 1/(1000L)`, in the form `r∂ (1000L) < 1`. -/
 theorem cuspPhysicalScale_mul_L_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H) (hϑ : 0 < ϑ)
     (hc₃ : 0 ≤ c₃) : cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * (1000 * L) < 1 := by
   have h0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
@@ -91,14 +64,12 @@ theorem cuspPhysicalScale_mul_L_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H
   rw [le_div_iff₀ (by positivity)] at h
   nlinarith
 
-/-- BCG05's requirement `r∂ < 10⁻⁴`. -/
 theorem cuspPhysicalScale_lt_tenthousandth_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H)
     (hϑ : 0 < ϑ) (hc₃ : 0 ≤ c₃) : cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ < 1 / 10000 := by
   have h0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
   have h := (two_mul_cuspPhysicalScale_le_BCUSP1 βd L H ϑ c₃).2.1
   linarith
 
-/-- The first-exit buffer `r∂ < 1/(100 H∂)`, in the form `r∂ (100 H∂) < 1`. -/
 theorem cuspPhysicalScale_mul_H_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H) (hϑ : 0 < ϑ)
     (hc₃ : 0 ≤ c₃) : cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * (100 * H) < 1 := by
   have h0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
@@ -106,7 +77,6 @@ theorem cuspPhysicalScale_mul_H_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H
   rw [le_div_iff₀ (by positivity)] at h
   nlinarith
 
-/-- BCG02's Hessian integral bound `2 r∂ (12L + 1000) < ϑ²/10⁸`. -/
 theorem cuspPhysicalScale_taylor_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H) (hϑ : 0 < ϑ)
     (hc₃ : 0 ≤ c₃) :
     2 * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * (12 * L + 1000) < ϑ ^ 2 / 10 ^ 8 := by
@@ -118,7 +88,6 @@ theorem cuspPhysicalScale_taylor_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < 
   rw [lt_div_iff₀ (by norm_num)]
   nlinarith
 
-/-- **`ε∂ = 20 c₃ r∂ < 10⁻⁶`** (the actual torus core). -/
 theorem cuspPhysicalScale_eps_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H) (hϑ : 0 < ϑ)
     (hc₃ : 0 ≤ c₃) : 20 * c₃ * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ < 1 / 1000000 := by
   have h0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
@@ -126,7 +95,6 @@ theorem cuspPhysicalScale_eps_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H) 
   rw [le_div_iff₀ (by positivity)] at h
   nlinarith
 
-/-- BCP02's product bound at buffer `H∂`: `r∂ ≤ β∂³/(2000(1 + H∂))`. -/
 theorem cuspPhysicalScale_le_bcp02_BCUSP1 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H)
     (hϑ : 0 < ϑ) (hc₃ : 0 ≤ c₃) :
     cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ ≤ βd ^ 3 / (2000 * (1 + H)) := by
@@ -139,7 +107,6 @@ end Scale
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Consumer: the late physical scale on the returned packet (B5).** -/
 theorem lc88_cusp_physical_req_BCUSP1
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :

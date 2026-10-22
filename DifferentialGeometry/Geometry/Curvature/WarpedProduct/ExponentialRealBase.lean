@@ -386,8 +386,6 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
       (-(1 / 2 : ℝ)) • (b • u3 + (0 : ℝ) • (show E from Y p.2)) = 0
     module
 
-/-- The actual Levi-Civita connection difference for `dr² + exp(-r) h`.
-The formula retains the supplied metric and requires no fiber curvature premise. -/
 theorem connectionDifference_of_exponentialRealBase_inner (p : ℝ × M)
     (v w : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
     CovariantDerivative.difference (LeviCivita G)
@@ -399,8 +397,6 @@ theorem connectionDifference_of_exponentialRealBase_inner (p : ℝ × M)
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The actual curvature numerator of `dr² + exp(-r) h`, with no flatness
-assumption on the fiber. The fiber term keeps the same metric and point. -/
 theorem metricRm04StandardAt_of_exponentialRealBase_inner
     (p : ℝ × M) (v w : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
     metricRm04StandardAt G p v w w v =
@@ -500,7 +496,6 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
   rw [mul_right_comm (Real.exp (-p.1) ^ 2) (h.inner p.2 w.2 w.2) (h.inner p.2 v.2 v.2)]
   rfl
 
-/-- The flat-fiber exponential metric has sectional curvature `-1/4`. -/
 theorem metricRm04StandardAt_of_exponentialRealBase_inner_of_flat
     (hflat : ∀ (x : M) (u v : TangentSpace I x),
       metricRm04StandardAt h x u v v u = 0)

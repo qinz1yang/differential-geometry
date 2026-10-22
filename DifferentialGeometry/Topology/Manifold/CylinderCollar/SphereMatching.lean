@@ -87,7 +87,6 @@ theorem exists_signed_supported_collar_matching_of_sphere
   intro q hq
   exact (F.toEquiv.symm_apply_eq).2 (hFfix q hq).symm
 
-
 private theorem exists_partialDiffeomorph_of_open_cylinder_embedding
     (U : TopologicalSpace.Opens SphereCylinder) (x₀ : U)
     (f : U → SphereCylinder) (hf : IsSmoothEmbedding SphereCylinderModel SphereCylinderModel ∞ f) :
@@ -119,7 +118,6 @@ private theorem exists_partialDiffeomorph_of_open_cylinder_embedding
     change (e (iU.symm q.val)).val = f q
     rw [hq]
     rfl
-
 
 theorem exists_reflected_supported_collar_matching_of_sphere
     (φ : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
@@ -161,7 +159,6 @@ theorem exists_reflected_supported_collar_matching_of_sphere
       hs hz hd K₀ hK₀ hK₀ρ hfix₀
   exact ⟨β,σ,hβ,hσ,F,hF,K,hK,hKρ,hfix,hfixi⟩
 
-
 theorem exists_reflected_supported_collar_matching_of_embedding
     (U : TopologicalSpace.Opens SphereCylinder)
     (f : U → SphereCylinder) (hf : IsSmoothEmbedding SphereCylinderModel SphereCylinderModel ∞ f)
@@ -198,6 +195,5 @@ theorem exists_reflected_supported_collar_matching_of_embedding
   have hqR : (β q.1,σ*q.2) ∈ univ ×ˢ Icc (-R) R :=
     ⟨mem_univ _,abs_le.mp (hσabs ▸ hq.trans hrR.le)⟩
   exact ⟨hsource hqR,(hF q hq).trans (hφ ⟨_,hsource hqR⟩)⟩
-
 
 end DifferentialGeometry.Topology.Manifold

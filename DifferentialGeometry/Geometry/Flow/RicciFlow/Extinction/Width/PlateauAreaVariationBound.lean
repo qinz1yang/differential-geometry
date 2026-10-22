@@ -24,7 +24,7 @@ theorem neg_inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -127,7 +127,6 @@ theorem not_variation_le_of_curvatureFlux_of_reversed_flux :
     (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]) (by norm_num)
   linarith [Real.pi_pos]
 
-
 theorem SmoothDisk.transportedAreaVariation_le
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
@@ -168,4 +167,4 @@ theorem exists_variation_le_of_curvatureFlux_tight :
   ⟨0, 0, 2 * Real.pi, 2 * Real.pi, 0, 0, 1, 0, by norm_num, by linarith [Real.pi_pos],
     by linarith [Real.pi_pos], by norm_num, by ring⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

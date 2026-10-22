@@ -49,9 +49,6 @@ private theorem morrey_interior_locally_finite_fibers
     have hzy : u z = y := hz.2
     exact ⟨hz.1, by simpa only [diskExtension_coe] using hzy⟩
 
-/-- The same original Morrey disk has finite fibers once its actual boundary
-values have singleton fibers. Interior finiteness comes from its literal branched
-power coordinates and does not assume injectivity at branch points. -/
 theorem DiskRegularity.ConsumerAudit.morrey_finite_fibers_of_boundary_fibers_singleton
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

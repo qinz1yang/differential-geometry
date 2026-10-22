@@ -8,7 +8,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
@@ -50,6 +50,6 @@ theorem cylinderLineTranslation_centered_pullback
     rw [← Diffeomorph.pullbackMetricCross_trans, hmetric t ht,
       scalarOneShrinkingCylinderMetric_pullback_lineTranslation]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

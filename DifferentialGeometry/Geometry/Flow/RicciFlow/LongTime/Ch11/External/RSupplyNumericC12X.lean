@@ -2,21 +2,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 set_option autoImplicit false
 
-/-!
-# 数值引理 `rNext ≥ min(1, 100·cMax)·rSupply`（O-C12X-RSUP G1b，后缀 `_C12X`）
-
-R-C11-7 D-6 的纯数值引理。astra Step（`PreparedSpatialStep.lean:216`）取
-`rNext := min rSupply (100·cMax/√Qall)`，取 min 前已有 `0 < rSupply`、`Qall ≤ rSupply⁻²`、
-`0 < Qall`（Step:150-160）与 `0 < cMax`；于是 `min` 的第二项不是独立障碍：
-`rNext ≥ min 1 (100·cMax) · rSupply`。它只比较 `rNext` 与 `rSupply`，**不**给 `rSupply`
-相对上一块半径的下界（那条路线不成立，见 `out/CH12X-RSUPPLY-design.md`）。
--/
-
 noncomputable section
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **`rNext ≥ min(1, 100·cMax)·rSupply`**：右边逐字是 astra Step 的 `rNext` 定义。 -/
 theorem rNext_ge_min_mul_rSupply_C12X {rSupply Qall cMax : ℝ} (hr : 0 < rSupply)
     (hQ : 0 < Qall) (hc : 0 < cMax) (hQr : Qall ≤ (rSupply ^ 2)⁻¹) :
     min 1 (100 * cMax) * rSupply ≤ min rSupply (100 * cMax / Real.sqrt Qall) := by
@@ -40,4 +29,4 @@ theorem rNext_ge_min_mul_rSupply_C12X {rSupply Qall cMax : ℝ} (hr : 0 < rSuppl
       _ ≤ 100 * cMax * 1 := mul_le_mul_of_nonneg_left hprod (by positivity)
       _ = 100 * cMax := mul_one _
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

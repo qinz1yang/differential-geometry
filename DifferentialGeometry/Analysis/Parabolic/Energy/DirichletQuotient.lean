@@ -82,7 +82,6 @@ theorem hasDerivAt_dirichlet_quotient_le
 
 end DifferentialGeometry.Analysis
 
-
 noncomputable section
 open MeasureTheory
 open scoped InnerProductSpace
@@ -171,7 +170,6 @@ theorem heat_energy_derivative_lower_bound
 
 end DifferentialGeometry.Analysis
 
-
 noncomputable section
 open MeasureTheory
 namespace DifferentialGeometry.Analysis
@@ -224,7 +222,6 @@ theorem integral_frequency_differential_bounds
 
 end DifferentialGeometry.Analysis
 
-
 open Set
 namespace DifferentialGeometry.Analysis
 
@@ -259,7 +256,6 @@ theorem exists_first_zero_of_nonneg_on_interval
   exact (not_le.mpr ht.2) hct
 
 end DifferentialGeometry.Analysis
-
 
 noncomputable section
 open Set Filter
@@ -333,7 +329,6 @@ theorem terminal_positive_of_dirichlet_quotient_bounds
   exact (mul_pos (Real.exp_pos _) (hpositive a ⟨le_rfl,hab⟩)).trans_le hlim
 
 end DifferentialGeometry.Analysis
-
 
 noncomputable section
 open Set

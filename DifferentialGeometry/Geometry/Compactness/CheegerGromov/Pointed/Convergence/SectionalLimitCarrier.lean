@@ -5,12 +5,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open Filter
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
 
@@ -37,6 +37,6 @@ theorem CompactCarrier.exists_smooth_sectional_nonneg_of_interior_limit
     (Manifold.interiorAtlasDiffeomorph W.model ∞ (M := W.Carrier)) p gSeq hcomplete hgeom hinj
     D hdiam ε hεlim hsec
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold
 
 end

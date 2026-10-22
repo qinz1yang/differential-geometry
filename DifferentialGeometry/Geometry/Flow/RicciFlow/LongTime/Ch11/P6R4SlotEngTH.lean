@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6R4FrameSupplyTJ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6R4HnotCTH
 
-/-!
-# TRSHNOT G2：R4 帧 J10 槽 producer `r4Slot_of_engine_TH`（`r4Slot_of_engine_TJ` 的 hnot 内付孪生，后缀 `_TH`）
-
-`r4Slot_of_engine_TJ`（P6R4FrameSupplyTJ，TRSJ10 G2）以 `R4HnotC_TJ` 为唯一残余前提。本孪生**去掉该前提**：
-元组 `(Nf, ζ, Rn, δ₀, m₀)` 由 G1 核 `r4HnotC_core_TH Ctime` 给出，hnot 于 R4 中心 `(t, y′)` 由同一核在调用点
-供给——环境数据 `Q := ρ̃(Tn)⁻²`、`scalar(t, y′) < 2R ≤ 2Q`（`hcmp` + `hceil`）、事件 slab 导数界 `hslabT`
-（`hslabK_of_tds_HND`）、`recordsF := (recQ (ind n) i).rescale_P6M (c n) (hc n)`（引擎已有的 full records，
-与 `drvSlots_Rc_of_J10_R4J` 的 pF 记录同款）。证明体 = `r4Slot_of_engine_TJ` 逐字，只改两处：
-`obtain` 元组换成 `r4HnotC_core_TH`，`h3 := hnot …` 换成 `hcore …`（多传 `Q / Tn / hQ2 / recordsF` 四项）。
-结论 `∃ Θ', R4Slot_TJ …` 与 TJ 版逐字相同（`R4Slot_TJ` 来自 P6R4FrameSupplyTJ）。
-生成器 build-logs/scratch/O-CH11-TRSHNOT/gen/g2.py。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,23 +10,21 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **R4 J10 槽 producer（`_TH`，PROVISIONAL[引擎级 `hfine` / `hrecent` / `hTD` / `hpinK`]；hnot 内付）**：
-T0K 供给 + G1 核 + 小引理 ⇒ `∃ Θ', R4Slot_TJ`。无 `R4HnotC_TJ` 前提。 -/
 theorem r4Slot_of_engine_TH {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
     (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (recQ : GC.LongTime.Ch11.CutoffRecords_C11S F q)
-    (hrecent : GC.LongTime.Ch11.RecentCutoffSupply_C11S recQ)
+    (recQ : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (hrecent : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S recQ)
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
@@ -47,7 +32,7 @@ theorem r4Slot_of_engine_TH {P : OrientedThreeStage.{u}} {g : P.Metric}
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
-    (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     (hpinK : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ)
       (i' : Fin ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory.eventCount),
@@ -68,7 +53,6 @@ theorem r4Slot_of_engine_TH {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro Aseed ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hTn2 seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat hts hy' hcross
     hslab hclose hcompR hcmp hcmpL hgood' hΘ'
-  -- 数值前提（供给的合同）
   have hTnc : ∀ n, 0 ≤ c n * (Tn n : ℝ) := fun n => mul_nonneg (hc n).le (Tn n).2.1
   have h2c : ∀ n, 2 * c n < c n * (Tn n : ℝ) := fun n => by
     have := hTn2 n
@@ -97,7 +81,6 @@ theorem r4Slot_of_engine_TH {P : OrientedThreeStage.{u}} {g : P.Metric}
       L R (fun n => (Tn n : ℝ)) (fun n => c n * (Tn n : ℝ)) (fun n => (aSeed n : ℝ)) hc
       (fun n => rfl) hTnc h2c hclock hone (fun n => le_rfl) (fun n => le_of_eq (by ring)) hRr hRρ
       hwin
-  -- K 帧数据包
   have hT0eq : ∀ n, max 1 (c n * (aSeed n : ℝ) / c n) = (aSeed n : ℝ) := fun n =>
     t0K_eq_aSeed_T0K (hc n) (hone n)
   have hcanK : ∀ n i hi b, (((F.tower.history (ind n)).recordsKRescale_P6X3 (hc n) (recKHo n)
@@ -145,7 +128,6 @@ theorem r4Slot_of_engine_TH {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => (hacc n).trans (min_le_left _ _)) (fun n => (le_max_left _ _).trans (hrad n))
     (fun n => (le_max_left _ _).trans (hord n))
     hHIk (fun n i hi => (hδ n i hi).trans (min_le_left _ _)) hNfQ hbirthA
-  -- 其余派生项
   have hfinK : ∀ n, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n))
       ((seedTrace n).point ((Kh n).activeStage (t n)) ((Kh n).activeStage_mono (hat n))
         ((Kh n).activeStage_mono ((hts n).trans (hsT n)))) (y' n) ≠ ⊤ := fun n =>
@@ -196,4 +178,4 @@ theorem r4Slot_of_engine_TH {P : OrientedThreeStage.{u}} {g : P.Metric}
     Tn aSeed haT pT seedTrace hslabT hclock hone hsm σ t y' hsT hat hts hRpos hRr hL i hslab hclose
     hcmp hcmpL hTnS hgood' hfinK hsep hT₀K (fun n => div_pos ha₀ (hc n)) hT₀X h3
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

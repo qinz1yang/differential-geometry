@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDCeilP6SB
 
-/-!
-# 切片 BCBD：surgery 避让由 cap 出生时刻 ceiling + (SEP′) 型分离付清（O-CH11-SLICE-BCBD G7，后缀 `_P6SB`）
-
-G5 `sliceBCBD_kernel_fresh_theta_ev_P6SB` 的 kernel 帧 `hnotK`（eventually、年龄 `≤ θ₀/scale`）在本文件
-**不再作前提**：
-* G6 `capCeiling_of_firstExit_P6SB`（CXJD 跨 slab ceiling，PROVED ⇐ CXJD 结构输入族 + `hwin` + `hsepT`）
-  给出 cap 出生时刻 `R_out(A(i⁺)) ≤ 2·Qb·R`；
-* 树内 `exists_capWindow_scalar_lower_C11G` 给出 `scale/2 ≤ R_out(window x)`（records 精度 eventually
-  `≤ ε₀`，由 kernel `hacc : accuracy ≤ 1/(n+1)` 推出；阶 `≥ 2` 由 `hord` 推出）；
-* `hsep4 : 4·Qb·R < scale` 推出矛盾。
-主定理 **`ObservedHistory.sliceBCBD_kernel_fresh_sep_P6SB`**：结论 = G3d 结论逐字（验收终点形）。与 G5 的差别：
-删去 `hnotK`，加 (SEP′) 型分离 `hsepT`、`hsep4`（新近 record 的尺度 ≫ `R`，常数显式），kernel `hrad`
-加强一格为 `n + 2 ≤ modelRadius`（`hnotK` 窗口半径 `‖x‖ < n+2` 要落在 canonical window 的精度区内）。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD/gen/gen7.py`（G5 binder 块切片 + assert 替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,21 +7,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **切片 BCBD，surgery 避让 ⇐ (SEP′)（`_P6SB`）**：G5 主定理去掉 `hnotK`，换成 `hsepT` + `hsep4`
-（kernel `hrad` 加强为 `n+2 ≤ radius`）。PROVISIONAL[hgood、CXJD 结构输入族、`hdistW`、FRESH seed 数据、
-kernel 帧 binder（`hacc / hrad₂ / hord / hpinchK0 / recordsK / hcanK / hT₀ / hRlt / hwin`）、(SEP′) 型
-`hsepT / hsep4`]。 -/
 theorem sliceBCBD_kernel_fresh_sep_P6SB
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -97,7 +77,7 @@ theorem sliceBCBD_kernel_fresh_sep_P6SB
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -221,4 +201,4 @@ theorem sliceBCBD_kernel_fresh_sep_P6SB
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

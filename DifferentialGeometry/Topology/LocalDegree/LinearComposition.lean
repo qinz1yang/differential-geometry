@@ -14,7 +14,6 @@ theorem IsolatingRadius.linear_postcomp {E F G : Type*} [PseudoMetricSpace E]
   continuousOn := A.continuous.comp_continuousOn h.continuousOn
   zero_iff y hy := A.map_eq_zero_iff.trans (h.zero_iff y hy)
 
-
 theorem isolatedZero_linear_postcomp {E F G : Type*} [PseudoMetricSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (A : F ≃L[ℝ] G) {f : E → F} {x : E} (h : isolatedZero f x) :

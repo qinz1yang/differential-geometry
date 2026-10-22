@@ -1,41 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersJunction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersDry
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ global face functions and the labelled corner
-compatibility, parametric in the junctions
-
-Part C of the circle kind of the S³ inhabitant. For EVERY joint junction structure `J` of the S³
-configuration (the concrete one is built by another lane):
-
-* `sphereRowsOf J : FC39RowsV2` — the S³ rows with the labelled corner tubes `sphereLabelledTubes J`;
-* `sphereGlobalFaces J : GlobalFaceFunctions (sphereRowsOf J)` — base `⊤`, the four adapted
-  defining functions `circDefining`, the actual faces `circActualFace` (`ψ`-faces = the vertical
-  faces of the two edge components, `r`-faces = the two residual faces); each face is the zero set
-  inside `C₁` of its function (`fibre_subset_wholeVertical_iff`, `fibre_subset_residualSet_iff`),
-  every double zero is a registered corner, `−X`, `−Y_e` on every corner neighbourhood;
-* `spherePrepared J`, `sphereGlobalFaceLink J`, **`sphereLabelledCompatibility J :
-  LabelledCornerCompatibility (spherePrepared J) sphereEdgeLayer sphereCircleRegion sphereRimLayer`**
-  (`X = x / 16`, `Y_e = y / 16` on the whole rim sources, rim targets = the full preimages of the
-  corner targets, inside the raw tubes);
-* `sphereRegressionC J h b` — regression test C on the S³ data, the vertex formula at the rim
-  DERIVED from the labelled side equality (`circRim_vertex_side`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
-/-! ## Endpoints and components -/
 
 theorem circEndSide_apply (i : Fin 2) (e : Bool) :
     circEndSide (sphereEdgeEndEquiv (i, e)) = finTwoEquiv i := by
@@ -48,7 +25,6 @@ theorem circEndLabel_apply (i : Fin 2) (e : Bool) :
     circEndLabel (sphereEdgeEndEquiv (i, e)) = (finTwoEquiv i ^^ e) := by
   rw [circEndLabel, circEndSide_apply, circEndEnd_apply]
 
-/-- The actual edge base component of the handle side `b`: the interval `range (edgeInterval b)`. -/
 def circVerticalComponent (b : Bool) : sphereEdgeBundle.EdgeBaseComponent :=
   ⟨range (edgeInterval b), edgeInterval b (iccEnd false), range_edgeInterval_subset b ⟨_, rfl⟩,
     (connectedComponentIn_edgeCbase ⟨_, rfl⟩).symm⟩
@@ -76,11 +52,6 @@ theorem circVerticalComponent_surjective (C : sphereEdgeBundle.EdgeBaseComponent
   · exact ⟨false, Subtype.ext (connectedComponentIn_edgeCbase hx).symm⟩
   · exact ⟨true, Subtype.ext (connectedComponentIn_edgeCbase hx).symm⟩
 
-/-! ## The actual faces of the four defining functions -/
-
-/-- The actual face of the defining function `(axis, side)`: the `ψ`-face of side `b` is the
-vertical face of the component of the handle `b`, the `r`-face of side `σ` is the residual face
-`sphereResidual σ`. -/
 def circActualFaceFun :
     Bool × Bool → CircleFaceLabel sphereSlimPieces.ResidualFace sphereEdgeBundle.EdgeBaseComponent
   | (false, b) => .vertical (circVerticalComponent b)
@@ -101,7 +72,6 @@ theorem circActualFaceFun_bijective : Bijective circActualFaceFun := by
     · obtain ⟨b, rfl⟩ := circVerticalComponent_surjective C
       exact ⟨(false, b), rfl⟩
 
-/-- **The actual faces of the S³ circle base**, indexed by the defining functions `Fin 4`. -/
 def circActualFace :
     Fin 4 ≃ CircleFaceLabel sphereSlimPieces.ResidualFace sphereEdgeBundle.EdgeBaseComponent :=
   circFaceEquiv.symm.trans (Equiv.ofBijective _ circActualFaceFun_bijective)
@@ -114,14 +84,11 @@ theorem circActualFace_symm (p : Bool × Bool) :
     circActualFace.symm (circActualFaceFun p) = circFaceEquiv p := by
   rw [Equiv.symm_apply_eq, circActualFace_apply]
 
-/-! ## The horizontal faces of the circle base -/
-
 theorem sphereCircleChart_source_mem_CIRCC (c : sphereCircleBaseOpens) (s : Circle) :
     (c.val, s) ∈ sphereCircleChart.source := by
   rw [sphereCircleChart_source]
   exact ⟨c.2, mem_univ _⟩
 
-/-- The stereographic height on a circle fibre is `q₀(r)`. -/
 theorem sphereHeight_chart_base (c : sphereCircleBaseOpens) (s : Circle) :
     sphereHeight (sphereCircleChart (c.val, s)) = circHeight (circCoordL true c.val) := by
   have hp := sphereCircleChart_source_mem_CIRCC c s
@@ -131,7 +98,6 @@ theorem sphereHeight_chart_base (c : sphereCircleBaseOpens) (s : Circle) :
   rw [hc] at h
   exact h
 
-/-- **A circle fibre lies in the residual face `σ` iff the `r`-face function vanishes.** -/
 theorem fibre_subset_residualSet_iff {σ : Bool} {c : sphereCircleBaseOpens} :
     sphereCircleBundle.fibre c ⊆ sphereSlimPieces.residualSet (sphereResidual σ) ↔
       circFaceFn true σ c = 0 := by
@@ -153,14 +119,10 @@ theorem fibre_subset_residualSet_iff {σ : Bool} {c : sphereCircleBaseOpens} :
   · change _ = 3 / 5 ↔ 3 / 5 - circHeight _ = 0
     constructor <;> intro h <;> linarith
 
-/-! ## The vertical faces of the circle base -/
-
-/-- The circle direction of a handle rim point. -/
 def circRimDir (b : Bool) (w : E2) : Circle :=
   bif b then circleAntipode_CIRCA (unitOf (Complex.orthonormalBasisOneI.repr.symm w))
   else unitOf (Complex.orthonormalBasisOneI.repr.symm w)
 
-/-- A handle point with `‖w‖ = 1` in circle coordinates. -/
 theorem handle_eq_circle (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1) (t : Icc (0 : ℝ) 1) :
     (cycleS3Handle b).map (w, t) = sphereCircleChart
       (sphereCircleEquiv.symm (circEndVal b, cycleHandleRadius (handleRadiusParam b t)),
@@ -175,7 +137,6 @@ theorem handle_eq_circle (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1) (t
     rw [cycleHandleChart_true_eq_circle hw0, hw, div_one]
     rfl
 
-/-- A handle point with `‖w‖ = 1` lies on the vertical face of its component. -/
 theorem handle_mem_wholeVertical (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1)
     (t : Icc (0 : ℝ) 1) :
     (cycleS3Handle b).map (w, t) ∈ sphereEdgeBundle.wholeVertical (circVerticalComponent b) := by
@@ -193,8 +154,6 @@ theorem wholeVertical_subset_handle (b : Bool) :
   rw [range_cycleS3Handle_eq]
   exact ⟨y, ⟨hy1, le_of_eq hy2⟩, rfl⟩
 
-/-- **A circle fibre over `C₁` lies in the vertical face of the handle `b` iff the `ψ`-face
-function of side `b` vanishes.** -/
 theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
     (hc : c ∈ sphereCircleCbase) :
     sphereCircleBundle.fibre c ⊆ sphereEdgeBundle.wholeVertical (circVerticalComponent b) ↔
@@ -248,9 +207,6 @@ theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
     rw [hx]
     exact handle_mem_wholeVertical b w (planeOfCircle_norm_CIRCA θ₀) t
 
-/-! ## The global face functions -/
-
-/-- The labels of the zero faces inside `C₁`. -/
 theorem circDefining_face_eq (f : Fin 4) :
     {c | c ∈ sphereCircleCbase ∧ circDefining f c = 0} =
       {c | c ∈ sphereCircleCbase ∧ sphereCircleBundle.fibre c ⊆
@@ -275,7 +231,6 @@ theorem circDefining_ncard_le (c : sphereCircleBaseOpens) :
 variable (J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
-/-- **The S³ rows** for the joint junctions `J`, with the labelled corner tubes. -/
 def sphereRowsOf : FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
   cusp := sphereCuspCores
@@ -286,7 +241,6 @@ def sphereRowsOf : FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
   junctions := J
   labelledTubes := sphereLabelledTubes J
 
-/-- **Every double zero is a registered labelled corner.** -/
 theorem circDefining_double_registered (c : sphereCircleBaseOpens) (f f' : Fin 4) (hne : f ≠ f')
     (h : circDefining f c = 0) (h' : circDefining f' c = 0) :
     ∃ e : sphereEdgeBundle.EdgeEnd, c = J.rimBase e.1 ∧
@@ -325,7 +279,6 @@ theorem circDefining_double_registered (c : sphereCircleBaseOpens) (f f' : Fin 4
   · exact ⟨e, hcenter, Or.inr ⟨hlab2, hlab1⟩, fun f'' h1 h2 => hother f'' h2 h1⟩
   · exact absurd rfl hne
 
-/-- **The canonical functions `−X`, `−Y_e` near every corner.** -/
 theorem circDefining_canonical (e : sphereEdgeBundle.EdgeEnd) (c : sphereCircleBaseOpens) :
     circDefining (circActualFace.symm (.vertical e.component)) c = -(circTubeChart e c).1 ∧
       circDefining (circActualFace.symm (.horizontal (J.horizontal e))) c =
@@ -343,7 +296,6 @@ theorem circDefining_canonical (e : sphereEdgeBundle.EdgeEnd) (c : sphereCircleB
     circTubeChart_apply]
   exact ⟨rfl, rfl⟩
 
-/-- **The S³ global face functions** (prepared output) for the joint junctions `J`. -/
 def sphereGlobalFaces : GlobalFaceFunctions (sphereRowsOf J) where
   base := ⊤
   cbase_subset _ _ := trivial
@@ -365,21 +317,16 @@ def sphereGlobalFaces : GlobalFaceFunctions (sphereRowsOf J) where
   double_registered c _ f f' hne h h' := circDefining_double_registered J c f f' hne h h'
   canonical_near_corner e c _ := circDefining_canonical J e c
 
-/-- **The S³ prepared rows.** -/
 def spherePrepared : FC39Prepared sphereW (BoundaryTori.empty sphereW) where
   rows := sphereRowsOf J
   globalFaces := sphereGlobalFaces J
 
-/-- The global face link of the S³ circle region (`faceIndex = id`). -/
 def sphereGlobalFaceLink :
     GlobalFaceLink (sphereGlobalFaces J) sphereCircleRegion sphereCircleRestriction where
   range_subset _ _ := trivial
   faceIndex := Equiv.refl (Fin 4)
   defining_eq _ _ := rfl
 
-/-! ## The labelled corner compatibility -/
-
-/-- The endpoint of a corner: the corner `(b, e)` is the end `e` of the handle `b`. -/
 def circEndOfCorner : Fin 4 ≃ sphereEdgeBundle.EdgeEnd :=
   circCornerEquiv.symm.trans
     ((Equiv.prodCongr finTwoEquiv.symm (Equiv.refl Bool)).trans sphereEdgeEndEquiv)
@@ -413,7 +360,6 @@ theorem circActualFace_second (h : Fin 2) (b : Bool) :
     Equiv.symm_apply_apply, circActualFace_apply]
   rfl
 
-/-- A rim chart point is a corner tube point with chart coordinates `(x / 16, y / 16)`. -/
 theorem circRim_tube_point (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
     ∃ hx : circRim b e p ∈ sphereCircleDomain,
       sphereCircleProj ⟨circRim b e p, hx⟩ ∈ circTubeBase (sphereEdgeEndEquiv (finTwoEquiv.symm b, e)) ∧
@@ -435,7 +381,6 @@ theorem circTube_height_chart {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDo
   rw [circTubeChart_apply, circTube_height (circTube_target hx)]
   ring
 
-/-- **`X = x / 16` on the whole rim source.** -/
 theorem circRim_height (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
     ∃ _ : circRim b e p ∈ edgeSource, edgeHeightR (circRim b e p) - 1 = 1 / 16 * p.2.1 := by
   obtain ⟨_, hbase, hchart⟩ := circRim_tube_point b e hp
@@ -444,7 +389,6 @@ theorem circRim_height (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ r
   rw [hchart] at h1
   exact h1
 
-/-- **`Y_e = y / 16` on the whole rim source.** -/
 theorem circRim_horizontal (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
     sphereSlimPieces.residualFn (J.horizontal (sphereEdgeEndEquiv (h, b)))
       (circRim (finTwoEquiv h) b p) = 1 / 16 * p.2.2 := by
@@ -454,7 +398,6 @@ theorem circRim_horizontal (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)} (
   rw [hchart, Equiv.symm_apply_apply] at h2
   exact h2.symm
 
-/-- The rim target is the full circle preimage of the corner chart target. -/
 theorem circRim_target_eq (b e : Bool) :
     (circRim b e).target = Subtype.val '' (sphereCircleProj ⁻¹' (circCornerChart b e).target) := by
   ext x
@@ -480,7 +423,6 @@ theorem sphereRim_target_in_tube (h : Fin 2) (b : Bool) :
   rw [circEndSide_apply, circEndEnd_apply]
   exact hc
 
-/-- **The S³ labelled corner compatibility** for the joint junctions `J`. -/
 def sphereLabelledCompatibility :
     LabelledCornerCompatibility (spherePrepared J) sphereEdgeLayer sphereCircleRegion
       sphereRimLayer where
@@ -497,10 +439,6 @@ def sphereLabelledCompatibility :
   target_full h b := sphereRim_target_full h b
   target_in_raw_tube h b := sphereRim_target_in_tube h b
 
-/-! ## Regression test C on the S³ data -/
-
-/-- **The vertex formula at a rim, derived**: on the rim chart of the end `b` of the handle `h`,
-the vertex owner of the actual label is `y ≤ 0`. -/
 theorem circRim_vertex_side (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (sphereRimLayer.rimChart h b).source) :
     sphereRimLayer.rimChart h b p ∈
@@ -515,10 +453,6 @@ theorem circRim_vertex_side (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)}
   change 1 / 16 * p.2.2 ≤ 0 ↔ _
   constructor <;> intro h <;> linarith
 
-/-- **Regression test C on the S³ data** (review 49): for the end `b` of the handle `h`, with the
-vertex formula DERIVED from the labelled tubes: the dry link holds for the original and the
-swapped data, the swapped rim charts form a rim chart layer, the old S11b formula fails for them,
-and the new contract rejects them. -/
 theorem sphereRegressionC (h : Fin 2) (b : Bool) :
     DryCircleLink sphereEdgeBundle sphereCircleBundle sphereCircleRegion ∧
       DryCircleLink sphereEdgeBundle sphereCircleBundle (swapAxesRegion sphereCircleRegion) ∧
@@ -532,4 +466,4 @@ theorem sphereRegressionC (h : Fin 2) (b : Bool) :
   regressionC_projected sphereRimLayer (sphereLabelledCompatibility J) h b _ 1
     (circRim_vertex_side J h b)
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -3,46 +3,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.OnePiece
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
-/-!
-# FC42 packet T2b: the circle fibration of a rounded region piece and its Raw presentation
-
-Review 40 §3.1 steps 3–5 and §3.2. For the piece `P_j = roundedRegionPiece j` over the rounded base
-component `B_j = roundedBaseSurface j` (T1a, T2a):
-
-* `roundedRegionProj j : P_j → B_j`, the bundle projection (the projection of the circle region,
-  restricted), smooth (`contMDiff_roundedRegionProj`), with `∂P_j = π_j⁻¹(∂B_j)`
-  (`roundedRegionPiece_boundary_eq`);
-* `roundedTrivialization j b`: the ACTUAL trivialization `R.trivialization (ι b)` of the circle
-  region restricted to the part of `P_j` over the preimage in `B_j` of its base neighbourhood — a
-  diffeomorphism `π_j⁻¹(N_b) ≃ N_b × S¹` over `π_j`;
-* `roundedRegionFibration j : CircleFibration P_j.toCarrier ⊤` with base `B_j`. No orientability of the
-  base is assumed, and the base may be closed;
-* `roundedRegionRawPresentation j E hb`: the single-piece Raw presentation
-  (`singlePieceRawPresentation`, `Closure/OnePiece.lean`) for any family `E` of boundary tori of the
-  piece exhausting `∂P_j` (the constructor's own input; the tori are produced in T3);
-  `rawPiece_of_roundedRegionPiece_of_boundary_eq_empty`: for a closed base component the Raw piece in
-  the `hpiece` format of B3 with no further input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W) (j : ConnectedComponents R.roundedBase)
 
-/-! ## Points of a piece -/
-
-/-- A point of the piece `P_j`, as a point of the domain of the circle region. -/
 def roundedPieceDomain (q : (R.roundedRegionPiece j).Piece) : R.domain :=
   R.roundedTotalDomain (show R.roundedPieceOpens j from q).1
 
@@ -55,7 +31,6 @@ theorem contMDiff_roundedPieceDomain :
   (ContMDiff.subtypeVal_comp_iff R.domain _).mp (R.roundedRegionPiece j).smooth
 
 variable {R j} in
-/-- Smooth maps into a piece are the maps whose composition with the piece map is smooth. -/
 theorem contMDiff_roundedPiece_iff {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
     {f : X → (R.roundedRegionPiece j).Piece} :
@@ -68,7 +43,6 @@ theorem proj_mem_range_of_mem_piece (q : (R.roundedRegionPiece j).Piece) :
     R.proj (R.roundedPieceDomain j q) ∈ range (R.roundedBaseIncl j) :=
   roundedTotalProj_mem_component_iff.mp (show R.roundedPieceOpens j from q).2
 
-/-- A point of the domain over `B_j`, as a point of the piece `P_j`. -/
 def roundedPieceOfDomain (y : R.domain) (hy : R.proj y ∈ range (R.roundedBaseIncl j)) :
     (R.roundedRegionPiece j).Piece :=
   show R.roundedPieceOpens j from
@@ -91,9 +65,6 @@ theorem roundedPieceOfDomain_roundedPieceDomain (q : (R.roundedRegionPiece j).Pi
     R.roundedPieceOfDomain j (R.roundedPieceDomain j q) (R.proj_mem_range_of_mem_piece j q) = q :=
   rfl
 
-/-! ## The projection -/
-
-/-- The bundle projection `π_j : P_j → B_j`. -/
 def roundedRegionProj (q : (R.roundedRegionPiece j).Piece) : (R.roundedBaseSurface j).Carrier :=
   show R.roundedBaseComponent j from
     ⟨R.roundedTotalProj (show R.roundedPieceOpens j from q).1,
@@ -121,7 +92,6 @@ theorem roundedRegionProj_surjective : Surjective (R.roundedRegionProj j) := by
     R.roundedBaseIncl j (R.roundedRegionProj j (R.roundedPieceOfDomain j y hmem)) =
       R.roundedBaseIncl j c from hy)⟩
 
-/-- `∂P_j = π_j⁻¹(∂B_j)`. -/
 theorem roundedRegionPiece_boundary_eq :
     (𝓡∂ 3).boundary (R.roundedRegionPiece j).Piece =
       R.roundedRegionProj j ⁻¹'
@@ -133,9 +103,6 @@ theorem roundedRegionPiece_boundary_eq :
   rw [roundedRegionPiece_isBoundaryPoint_iff, roundedBaseSurface_isBoundaryPoint_iff,
     R.roundedBaseIncl_roundedRegionProj, ← R.roundedFunction_apply, R.roundedPieceDomain_val]
 
-/-! ## The restricted trivializations -/
-
-/-- The projection on the whole piece, as the `projection` field of a fibration. -/
 def roundedTopProjection :
     C((⊤ : TopologicalSpace.Opens (R.roundedRegionPiece j).toCarrier.Carrier),
       (R.roundedBaseSurface j).Carrier) :=
@@ -147,7 +114,6 @@ theorem roundedTopProjection_apply
     R.roundedTopProjection j x = R.roundedRegionProj j x.1 :=
   rfl
 
-/-- The base neighbourhoods of the fibration: the preimages in `B_j` of those of `R`. -/
 def roundedFibreNeighborhood (b : (R.roundedBaseSurface j).Carrier) :
     TopologicalSpace.Opens (R.roundedBaseSurface j).Carrier :=
   ⟨R.roundedBaseIncl j ⁻¹' R.neighborhood (R.roundedBaseIncl j b),
@@ -157,7 +123,6 @@ theorem mem_roundedFibreNeighborhood (b : (R.roundedBaseSurface j).Carrier) :
     b ∈ R.roundedFibreNeighborhood j b :=
   R.mem_neighborhood _
 
-/-- The source of the restricted trivialization at `b`. -/
 abbrev RoundedTrivSource (b : (R.roundedBaseSurface j).Carrier) :=
   TopologicalSpace.Opens.comap (R.roundedTopProjection j) (R.roundedFibreNeighborhood j b)
 
@@ -166,14 +131,12 @@ theorem domain_mem_comap (b : (R.roundedBaseSurface j).Carrier) (x : R.RoundedTr
       TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.roundedBaseIncl j b)) :=
   x.2
 
-/-- The forward map of the restricted trivialization at `b`. -/
 def roundedTrivFun (b : (R.roundedBaseSurface j).Carrier) (x : R.RoundedTrivSource j b) :
     (R.roundedFibreNeighborhood j b) × Circle :=
   (⟨R.roundedTopProjection j x.1, x.2⟩,
     (R.trivialization (R.roundedBaseIncl j b) ⟨R.roundedPieceDomain j x.1.1,
       R.domain_mem_comap j b x⟩).2)
 
-/-- The point of `R`'s trivialization domain over a point of `N_b × S¹`. -/
 def roundedTrivPoint (b : (R.roundedBaseSurface j).Carrier)
     (p : (R.roundedFibreNeighborhood j b) × Circle) :
     TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.roundedBaseIncl j b)) :=
@@ -189,7 +152,6 @@ theorem proj_roundedTrivPoint_mem (b : (R.roundedBaseSurface j).Carrier)
     R.proj (R.roundedTrivPoint j b p).1 ∈ range (R.roundedBaseIncl j) :=
   ⟨p.1.1, (R.proj_roundedTrivPoint j b p).symm⟩
 
-/-- The inverse map of the restricted trivialization at `b`. -/
 def roundedTrivInv (b : (R.roundedBaseSurface j).Carrier)
     (p : (R.roundedFibreNeighborhood j b) × Circle) : R.RoundedTrivSource j b :=
   ⟨⟨R.roundedPieceOfDomain j (R.roundedTrivPoint j b p).1 (R.proj_roundedTrivPoint_mem j b p),
@@ -274,8 +236,6 @@ theorem contMDiff_roundedTrivInv (b : (R.roundedBaseSurface j).Carrier) :
   have hT := (R.trivialization (R.roundedBaseIncl j b)).symm.contMDiff.comp hN
   exact (contMDiff_subtype_val.comp contMDiff_subtype_val).comp hT
 
-/-- **The restricted trivialization** at `b`: the actual trivialization of the circle region over
-`ι b`, restricted to the part of `P_j` over the preimage of its base neighbourhood. -/
 def roundedTrivialization (b : (R.roundedBaseSurface j).Carrier) :
     R.RoundedTrivSource j b ≃ₘ⟮(R.roundedRegionPiece j).toCarrier.model,
       (SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1)⟯
@@ -287,10 +247,6 @@ def roundedTrivialization (b : (R.roundedBaseSurface j).Carrier) :
   contMDiff_toFun := R.contMDiff_roundedTrivFun j b
   contMDiff_invFun := R.contMDiff_roundedTrivInv j b
 
-/-! ## The fibration and the Raw presentation -/
-
-/-- **The circle fibration of the piece `P_j`** over the compact surface `B_j`, with the actual
-trivializations of the circle region restricted. -/
 def roundedRegionFibration : CircleFibration (R.roundedRegionPiece j).toCarrier ⊤ where
   base := R.roundedBaseSurface j
   projection := R.roundedTopProjection j
@@ -314,15 +270,12 @@ theorem roundedRegionFibration_projection
     (R.roundedRegionFibration j).projection x = R.roundedRegionProj j x.1 :=
   rfl
 
-/-- The single-piece Raw presentation of `P_j` for a family of boundary tori exhausting `∂P_j`. -/
 def roundedRegionRawPresentation {n : ℕ} (E : BoundaryTori (R.roundedRegionPiece j).toCarrier n)
     (hb : (R.roundedRegionPiece j).toCarrier.model.boundary
       (R.roundedRegionPiece j).toCarrier.Carrier = E.image) :
     RawGraphPresentation (R.roundedRegionPiece j).toCarrier :=
   singlePieceRawPresentation _ (R.roundedRegionFibration j) E hb
 
-/-- **Raw piece, closed base component.** If the base component has no boundary, the piece is a
-closed circle bundle and is a Raw piece in the `hpiece` format of B3. -/
 theorem rawPiece_of_roundedRegionPiece_of_boundary_eq_empty
     (h : (SurfaceModel.model (R.roundedBaseSurface j).kind).boundary
       (R.roundedBaseSurface j).Carrier = ∅) :
@@ -341,4 +294,4 @@ theorem rawPiece_of_roundedRegionPiece_of_boundary_eq_empty
 
 end CircleRegion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

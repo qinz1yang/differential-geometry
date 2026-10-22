@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -44,16 +44,16 @@ theorem canonicalMetric_metricCurvatureOperatorRankAt
     metricCurvatureOperatorRankAt_localPull _ _ _ _ (hdim' x) (hdim' (Φ x)),
     metricCurvatureOperatorRankAt_scaleMetric _ _ _ _ (hdim' (Φ x))]
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton
 
 namespace DifferentialGeometry.Geometry
 
 open Curvature Curvature.DimensionThree
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
   (IsSolutionOn curvatureOperator_nonnegative_of_complete_ancient
     curvatureOperatorImageAt_finrank_eq_at_later_time
     curvatureOperatorImageAt_finrank_trichotomy_at_later_time)
-open DifferentialGeometry.PDE.RicciFlow.Soliton
+open DifferentialGeometry.RicciFlow.Soliton
   (canonicalTimeDomain canonicalSolutionOn canonicalSolutionOn_metric_zero
     canonicalSolutionOn_isSolutionOn canonicalSolutionOn_complete)
 
@@ -164,7 +164,6 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy
   rw [hzero] at heq
   exact heq
 
-
 theorem gradientRicciSoliton_metricCurvatureOperatorRankAt_trichotomy
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) {σ : ℝ} (hσ : 0 ≤ σ)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -176,10 +175,9 @@ theorem gradientRicciSoliton_metricCurvatureOperatorRankAt_trichotomy
   rw [metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank g x hdim]
   exact gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy g f hσ hcomplete hsol hdim x
 
-
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -210,4 +208,4 @@ theorem canonicalMetric_curvatureOperatorImageAt_finrank_eq_one_of_rank_one
   exact canonicalMetric_metricCurvatureOperatorRankAt_eq_one_of_rank_one
     g f hσ hcomplete hsol hdim hrank ht x
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

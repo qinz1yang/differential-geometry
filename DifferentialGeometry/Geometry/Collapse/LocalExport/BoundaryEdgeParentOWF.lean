@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreLevelOWF
 
-/-!
-# O-WF G6c (part 2): the open edge parent `U = f₁⁻¹(O₁) ∩ {T < 4.1Δ}` maps into the edge base
-
-The open parent data `(U, hU, hcut, hsub, hrk)` of the A4 assembly
-(`exists_boundaryGaf02BasesV2b_of_parts_BAUGD`), with the parent
-`U = C.edgeParentSet_OWF = {p | f₁ p ∈ O₁, T p < 4.1Δ}` (a sub-parent of S-BASES-PORT2's
-`edgeParentSet_BBP`, threshold `5Δ`):
-
-* `isOpen_edgeParentSet_OWF`, `baseSource_one_eq_edgeParent_OWF` (`X₁ = U ∩ {T ≤ 4Δ}`),
-  `edgeParent_rank_OWF` (`rank df₁ = 1` on `U`, from `edgeParent_rank_BBP`);
-* `edge_loc41_OWF`: a point of `U` in the piece of chart `j` lies in the original source `Y_j`
-  (S-BASES-PORT2's threshold-`5Δ` localization and EDP03's (EH) band);
-* **`edgeParent_sub_OWF`** (`hsub`): `U ⊆ f₁⁻¹(B₁)`. For `p ∈ U` with `T(p) = 4Δ + δ`,
-  `0 < δ < Δ/10`, the adjusted disk `D(a, δ)` at `a = κ_j(f₁ p)` is preconnected, contains `p` and
-  the nonempty disk `D(a, 0)`; the native map is constant on it (`edge_native_const_OWF`), so
-  `f₁ p = f₁ q₀` for a point `q₀ ∈ D(a, 0) ⊆ X₁`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,18 +37,15 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The open edge parent** `U = f₁⁻¹(O₁) ∩ {T < 4.1Δ}`. -/
 def edgeParentSet_OWF : Set W.Carrier :=
   {p | C.toChain.stageMap 1 p ∈ S.ratioSet_BBP 1 ∧ C.toChain.heightRatio p < 41 / 10 * Δ}
 
 include C in
-/-- `U` is open. -/
 theorem isOpen_edgeParentSet_OWF : IsOpen C.edgeParentSet_OWF :=
   ((S.isOpen_ratioSet_BBP 1).preimage (C.continuous_stageMap_V2_BAUGD 1)).inter
     (isOpen_lt C.continuous_heightRatio_BAUGD continuous_const)
 
 include C in
-/-- **`X₁ = U ∩ {T ≤ 4Δ}`** (the `hcut` argument). -/
 theorem baseSource_one_eq_edgeParent_OWF : C.baseSource_BBP 1 =
     C.edgeParentSet_OWF ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} := by
   obtain ⟨-, hΔ, -⟩ := C.std
@@ -78,15 +57,12 @@ theorem baseSource_one_eq_edgeParent_OWF : C.baseSource_BBP 1 =
     exact ⟨hp, fun _ => hT⟩
 
 include C in
-/-- **`rank df₁ = 1` on `U`** (the `hrk` argument; `U ⊆ edgeParentSet_BBP`). -/
 theorem edgeParent_rank_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) {p : W.Carrier}
     (hp : p ∈ C.edgeParentSet_OWF) : C.toChain.stageRank_BIFc 1 p = 1 := by
   obtain ⟨-, hΔ, -⟩ := C.std
   exact C.edgeParent_rank_BBP hσ hb ⟨hp.1, by linarith only [hΔ, hp.2]⟩
 
 include C in
-/-- A point whose final value lies in the edge stage piece of an active-type chart forces an
-ACTIVE edge slot. -/
 theorem exists_active_of_edgeSource_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : q ∈ S.edgeSource_OWF j) :
     ∃ O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1)
@@ -103,8 +79,6 @@ theorem exists_active_of_edgeSource_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInteri
     exact (Set.eq_empty_iff_forall_notMem.mp hc) q hmem
 
 include C in
-/-- **Localization at threshold `4.1Δ`**: `f₁(p)` in the piece of chart `j` and `T(p) < 4.1Δ` put
-`p` in the original source `Y_j`, with `|η_j| < 4.01Δ`. -/
 theorem edge_loc41_OWF (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
@@ -126,7 +100,6 @@ theorem edge_loc41_OWF (hc : c 2 < 1 / 100000)
   exact ⟨q, rfl, ⟨hd, by linarith only [hΔ0, hη], ht5⟩, hη⟩
 
 include C in
-/-- **The parent maps into the edge base** (the `hsub` argument; see the module docstring). -/
 theorem edgeParent_sub_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)

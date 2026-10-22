@@ -4,7 +4,6 @@ import Mathlib.Topology.MetricSpace.IsometricSMul
 
 set_option autoImplicit false
 
-
 namespace Metric
 
 theorem not_isEndpoint_addCircle {L : ℝ} (hL : 0 < L) (p : AddCircle L) :

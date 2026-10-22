@@ -6,43 +6,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 
 set_option autoImplicit false
 
-/-!
-# 窗内大 cap crossing 计数 CC 与 (D4′) 乘性链（O-CH11-NATIVE-CC G1，后缀 `_C11SP`）
-
-SPINE-B 拆分表 L4 的 Lean 形：SL1（`exists_prepared_time_trace_window_CXSP` 去 `nr ≤ r` 的孪生）的
-pair 距离第二行 ⇐ (D4′) 乘性（NATIVE-SHORT `surgery_no_shortcut_buffer_of_disj_C11SP`，A2 G5 结论逐字；
-余 binder `hdisj`）∧ CC（计数 `≤ n₀`）。
-
-**每个 crossing 的因子**：沿窗 `[a, t]` 两条 trace `A`（seed）、`A'`（query）。crossed event `e`：
-* 两端点都受保护（不在任何 cap 内窗 `‖z‖ ≤ transitionEnd + 10`）：原 (D4) `surgery_no_shortcut_C11D`，因子 `1`；
-* 至少一端点在某大 cap（`neck.scale ≤ M`）的 buffer `transitionEnd < ‖z‖ ≤ transitionEnd + 10`：
-  (D4′) 乘性，因子 `C_buf = max (1 + 4·(22/c)) Cs`（NATIVE-SHORT 显式 `c`、`Cs = 4K(TE+13)`，`K = TE+11`）。
-这样的 `e` 属于 `CC(A) ∪ CC(A')`，个数 `≤ 2 n₀`；slab 内 drift 加性。从 `t` 倒推，对 `(v, t]` 内
-crossed event 个数强归纳（`pairEDist_le_pow_mul_of_crossings_C11SP`）：
-`d_v ≤ C_buf^{2n₀}·(d_t + Λ (t − v))`。**两条 trace ⇒ 指数 `2 n₀`**；`A′ = C_buf^{2n₀}·A`。
-
-**CC 合同（统一形，`pairEDist_window_of_CC_C11SP` 的 binder `hCC`）**：`ε₀, θ̄, n₀` 在 S 之前；
-records/params 合取逐字 = `exists_records_of_prepared_chain_CXSP`；`∀ B` 在 records 之后，`T₀` 在 `B` 之后
-（`T₀` 依赖 hrecent / hdecay）；窗深 `θ·B ≤ θ̄`（即归一化时间 `≤ 4θ̄`）；全部先于 `n, t, Q, a, y`。
-`n₀` 必须与 `B` 无关：Window 里 scalar 倍数 `m`（= B）在 `H0` 之后选，而 `A′ = C_buf^{2n₀}·A` 要在
-`H0` 之前选（`timeCore_absorb_C11SP`）。G2 给 `n₀ = 1`（CC ⇐ NR）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
-/-- `pairEDist_CXSP` 在已知 active stage `j` 时的展开。 -/
 theorem pairEDist_eq_of_activeStage_C11SP
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -53,9 +30,6 @@ theorem pairEDist_eq_of_activeStage_C11SP
   subst hj
   rfl
 
-/-- **乘性 crossing 链（PROVED）**：slab 内加性 drift（`hslab`），crossed event 处左极限跳跃——
-`e ∈ K` 因子 `C`（`hjumpK`），`e ∉ K` 因子 `1`（`hjump1`）；`K` 中被 `(a, t]` crossed 的个数 `≤ n`
-⇒ `d_v ≤ C^n (d_t + Λ (t − v))`。全部条件化在 `(v, t]` 上 `d < X`（first-exit 用）。 -/
 theorem pairEDist_le_pow_mul_of_crossings_C11SP
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -206,8 +180,6 @@ theorem pairEDist_le_pow_mul_of_crossings_C11SP
     exact ⟨h1.2, (show (a : ℝ) ≤ v from hav).trans_lt h2.1, h2.2⟩
   exact (key _ v hav hvt rfl hG).trans (mul_le_mul_left (pow_le_pow_right₀ hC hk) _)
 
-/-- **单 crossing 跳跃（PROVED）**：(D4)/(D4′) 的左极限形（`∀ δ > 0, ∀ᶠ s ↑ τ_e, d_{e⁻,s} ≤ c·d_{e⁺,τ_e} + δ`）
-+ slab 内 drift ⇒ `d_v ≤ c·d_{τ_e} + Λ (τ_e − v)`（`v` 在 stage `e⁻`）。 -/
 theorem jump_of_eventually_C11SP
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -285,13 +257,6 @@ theorem activeStage_eq_succ_of_time_C11SP (e : Fin H.eventCount) (w : Icc (0 : �
   rw [hweq]
   exact H.activeStage_at_time e.succ
 
-/-- **G1 consumer（L4 的 Lean 形；PROVISIONAL[hdisj, CC]）**：Window 孪生的 pair 距离第二行
-⇐ (D4′) 乘性（NATIVE-SHORT `surgery_no_shortcut_buffer_of_disj_C11SP`：A2 G5 孪生 + `hshort′` PROVED，
-余 binder `hdisj`）
-∧ 原 (D4)（`surgery_no_shortcut_C11D`，受保护 crossing 因子 1）∧ CC（`hCCA`、`hCCB`：两条 trace 各自
-落入大 cap buffer 的 crossed event 数 `≤ n₀`）。`hclassA/B` = 每个 crossed 端点"受保护或在大 cap buffer"
-（小 cap 由 G19 保护排除，born 点不是 crossing 像）；`hslab` = slab 内 drift（同 guard 链）。
-结论：`d_v ≤ C_buf^{2 n₀} (d_t + Λ (t − v))`，`C_buf = max (1 + 4·(22/c)) Cs`。 -/
 theorem pairEDist_window_of_largeCap_count_C11SP
     {params : CutoffParameters}
     (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params)
@@ -418,35 +383,6 @@ theorem pairEDist_window_of_largeCap_count_C11SP
       v w hav hvt haw hwt hw hv hG
     rwa [one_mul] at hj
 
-/-- consumer：`K = ∅`、`n = 0` 时乘性链退化为 guard 链的加性形（`C^0 = 1`）。 -/
-example (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
-    (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
-    {Λ : ℝ} (hΛ : 0 ≤ Λ) {X : ℝ≥0∞}
-    (hslab : ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
-      (hwt : w ≤ t), v ≤ w → H.activeStage v = H.activeStage w →
-      (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
-    (hjump1 : ∀ (e : Fin H.eventCount) (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
-      (haw : a ≤ w) (hwt : w ≤ t), (w : ℝ) = H.time e.succ → H.activeStage v = e.castSucc →
-      (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
-    (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
-    (hG : ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-      A.pairEDist_CXSP (hat := hat) B s has hst < X) :
-    A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-      A.pairEDist_CXSP (hat := hat) B t hat le_rfl + ENNReal.ofReal (Λ * ((t : ℝ) - v)) := by
-  have h := pairEDist_le_pow_mul_of_crossings_C11SP A B hΛ (C := 2) (by norm_num) ∅ 0
-    (by simp) hslab (fun e he => absurd he (Set.notMem_empty e))
-    (fun e _ => hjump1 e) v hav hvt hG
-  rwa [pow_zero, one_mul] at h
-
-/-- **TimeCore `∀ A` 吸收（PROVED，算术）**：Window 预算 `d0 + Δ + γ ≤ Afac` 在 `A′ = C^N·Afac`
-下对 `C^N d0, C^N Δ, C^N γ` 成立。`N = 2 n₀` 必须与 `m`（scalar 倍数，Window 里在 `H0` 之后选）无关，
-所以 CC 的 `n₀` 要放在 `∀ B` 之前（见 `pairEDist_window_of_CC_C11SP` 的量词序）。 -/
 theorem timeCore_absorb_C11SP {C d0 Δ γ Afac : ℝ} (N : ℕ) (hC : 1 ≤ C) (hA : 1 < Afac)
     (hbud : d0 + Δ + γ ≤ Afac) :
     1 < C ^ N * Afac ∧ C ^ N * d0 + C ^ N * Δ + C ^ N * γ ≤ C ^ N * Afac := by
@@ -456,14 +392,10 @@ theorem timeCore_absorb_C11SP {C d0 Δ γ Afac : ℝ} (N : ℕ) (hC : 1 ≤ C) (
   · rw [← mul_add, ← mul_add]
     exact mul_le_mul_of_nonneg_left hbud (zero_le_one.trans hCN)
 
-/-- **G1 合同 consumer（PROVISIONAL[CC, hdisj]）**：`hCC` = CC 合同（统一形：`ε₀, θ̄, n₀`
-在 S 之前，`∀ B` 在 records 之后，`T₀` 在 `B` 之后，窗深 `θ·B ≤ θ̄`；records/params 合取逐字取
-`exists_records_of_prepared_chain_CXSP`）。结论 = 同一量词骨架下，任意两条满足 scalar `≤ 2BQ` 的
-trace 的 pair 距离第二行带因子 `C_buf^{2 n₀}`（`hclass`、`hslab` 为 Window 孪生内部已有的事实）。 -/
 theorem pairEDist_window_of_CC_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -510,7 +442,7 @@ theorem pairEDist_window_of_CC_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -614,4 +546,4 @@ theorem pairEDist_window_of_CC_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (a := a) (t := t) (hat := hat) (params := params) (records n) (h6 n) (h5 n) hε hD
     hdisj A A' hΛ n₀ hclassA hclassA' hcA hcB hslab
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

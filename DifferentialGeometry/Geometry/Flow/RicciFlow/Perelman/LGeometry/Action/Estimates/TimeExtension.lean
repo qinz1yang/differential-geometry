@@ -6,7 +6,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -80,7 +80,6 @@ theorem exists_lRegularizedAction_extension_bound_on_compact
       (fun t ht => hclock t ⟨ht.1, ht.2.trans hb⟩) hε
   exact ⟨γ, hγ, hγ0, hγb, hact.trans_le (by linarith)⟩
 
-
 theorem exists_lRegularizedAction_lt_of_tendsto_time
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
@@ -103,7 +102,6 @@ theorem exists_lRegularizedAction_lt_of_tendsto_time
     (η n) (hη n) (hend n) ((L - A) / 2) heps
   refine ⟨n, γ, hγ, hγ0.trans (hstart n), hγb, ?_⟩
   linarith [hact n]
-
 
 theorem exists_lRegularizedAction_lt_linear_of_tendsto_time
     (S : SolutionOn (I := I) (M := M) D)
@@ -137,6 +135,6 @@ theorem exists_lRegularizedAction_lt_linear_of_tendsto_time
     simpa only [neg_div, neg_le_neg_iff] using hh
   exact hlocal.trans (add_le_add (mul_le_mul_of_nonneg_left (htime n).2 hc) hfrac)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

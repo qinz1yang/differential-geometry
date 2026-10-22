@@ -1,17 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
-
 
 def polynomialArrayBound {ι σ : Type*} [Fintype ι] [Fintype σ]
     (P : ι → MvPolynomial σ ℝ) (C : σ → ℝ) : ℝ :=
@@ -31,7 +29,6 @@ theorem abs_polynomial_eval_le_arrayBound {ι σ : Type*} [Fintype ι] [Fintype 
     (Finset.single_le_sum (fun i _ => polynomialCoefficientBound_nonneg (P i) hC)
       (Finset.mem_univ j))
 
-
 def curvatureJetVariableBound (n N : ℕ) (C : ℕ → ℝ) :
     CurvatureJetPolynomialVariable n N → ℝ
   | Sum.inl _ => 1
@@ -43,7 +40,6 @@ theorem curvatureJetVariableBound_nonneg (n N : ℕ) (C : ℕ → ℝ)
   cases i with
   | inl _ => exact zero_le_one
   | inr js => exact zero_le_one.trans (le_max_left _ _)
-
 
 def curvatureJetPolynomialNormBound {n r N : ℕ}
     (P : (Fin r → Fin n) → MvPolynomial (CurvatureJetPolynomialVariable n N) ℝ)
@@ -60,7 +56,6 @@ private local instance jetPolynomialBoundC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance jetPolynomialBoundC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem norm_le_curvatureJetPolynomialNormBound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -112,6 +107,6 @@ theorem norm_le_curvatureJetPolynomialNormBound
   simpa only [curvatureJetPolynomialNormBound, Fintype.card_fun, Fintype.card_fin,
     Nat.cast_pow, W] using hnorm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

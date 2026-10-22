@@ -8,7 +8,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -509,7 +509,7 @@ theorem exists_backwardPointTrace_or_recent_presented_cap
     (hderiv i hfirsti le_rfl x.val) hOld S hcap
 
 end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -519,7 +519,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -631,4 +631,4 @@ theorem ObservedHistory.exists_backwardPointTrace_scalar_bound_of_scalar_deriv_n
       hlast.trans (max_le hq hscalar)
     exact (le_max_right q _).trans (hb'.trans hlast')
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

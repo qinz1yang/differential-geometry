@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 open scoped Manifold ContDiff Topology
@@ -235,4 +235,4 @@ theorem lExp_localDiffeo
       (I := 𝓘(Real, E)) (J := I) Psi.open_source hZPsi hfPsi hinvPsi
   exact ⟨Phi, hZPhi, hEqPhi⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

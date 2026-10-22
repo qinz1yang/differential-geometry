@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -486,7 +487,6 @@ private noncomputable def riemannCurvatureModel
           rw [connectionRiemannCurvatureField_tangentConst_smul_first cov hcov x a X (v 0) (v 1)]
           exact map_smul (cotangentToDual α) a _ })
 
-
 noncomputable def riemannCurvatureAt
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M) :
@@ -591,7 +591,6 @@ omit [CompleteSpace E] in
         (LinearMap.toContinuousLinearMap ((tangentFlatLinear (I := I) g x) W)) := by
   simp [tangentFlatCotangentModelCLM]
 
-
 noncomputable def riemannCurvature04At
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -664,7 +663,6 @@ theorem riemannCurvature04At_apply_const
   rw [tangentFlatCotangentModelCLM_apply]
   rfl
 
-
 noncomputable def ricciCurvatureAt
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M) :
@@ -677,7 +675,6 @@ theorem ricciCurvatureAt_eq_trace
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M) :
     ricciCurvatureAt cov hcov x = ricciFromRm13At (riemannCurvatureAt cov hcov x) := rfl
 
-
 theorem riemannCurvature04At_eq_lower_riemannCurvatureAt
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -688,7 +685,6 @@ theorem riemannCurvature04At_eq_lower_riemannCurvatureAt
         (vec3 X Y Z) := by
   rw [riemannCurvature04At_apply_const, riemannCurvatureAt_apply_const]
   simp [tangentFlatLinear_apply]
-
 
 end CovariantDerivative
 

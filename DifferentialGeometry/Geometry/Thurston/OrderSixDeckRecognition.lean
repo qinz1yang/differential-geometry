@@ -1,20 +1,14 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderSixHolonomy
 import DifferentialGeometry.Geometry.Thurston.OrderThreeDeckRecognition
 
-/-!
-An actual order-six inverse-normalizer affine cover produces a raw graph presentation on
-the same original empty-boundary carrier. Its actual square gives the proved order-three
-branch, without assuming an axis, cyclic holonomy, fibre or Raw presentation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 universe u
 
@@ -51,4 +45,4 @@ theorem rawGraphPresentation_of_orderSixNormalizerDeck
   exact rawGraphPresentation_of_orderThreeNormalizerDeck W hboundary G p hp hs hrel
     hdisc hcov hfree hdet (g ^ 2) h3' hn' hcs
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

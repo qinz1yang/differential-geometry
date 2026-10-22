@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
 
-/-!
-# LC85's producer in sequence form (LFR20 item 2 with the fibre type, modulo LFR14 data)
-
-Dimension three. Data: LFR14's output for a sequence `(M i, p i)` with an oriented limit `N`
-(`sec ≥ 0`, metric `G` of class `C^{k+1}`, `k ≥ 2`), an exact splitting `Φ : N ≃ᵢ ℓ²(ℝ × W)` with
-compact `W` of diameter `≤ 10³Δ`, and slim charts `c i` (LFR19/LFR20 coordinates of the normalized
-splittings `α i`) whose first coordinates converge to `t`.
-
-* `exists_sphere_or_torus_eventually_slimChart_zeroLevel`: one compact connected oriented smooth
-  surface `S`, diffeomorphic to `S²` or to `ℝ²/ℤ²` (LFR16 orientable factor + LFR17), such that
-  eventually the ENTIRE zero fibre of `c i` in `B(p i, L)` is homeomorphic to `S`.
-* `eventually_nonempty_slimPacket` (LC85's producer, sequence form): eventually each slim chart is
-  an LC85 slim packet.
-* consumer `SlimPacket.zeroLevel_compact_connected`.
-
-The threshold form (∃ β₀ for LC85 with the fibre type) needs the compactness-contradiction frame:
-LFR14 T1 for a sequence of counterexamples, the LFR16 product splitting `Φ` of the limit together
-with the convergence of the splittings `u_i ∘ j_i → t`, and the orientation of the limit (see
-`build-logs/worker-F7-LFR20b.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +16,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.ExactSplitting
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -59,8 +38,6 @@ variable {N W : Type u} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ
   [∀ i, IsRiemannianManifold 𝓘(ℝ, E3) (M i)] [∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E3 (fun x : M i => TangentSpace 𝓘(ℝ, E3) x)]
 
-/-- **LFR20 item 2 with the fibre type, sequence form.** One sphere-or-torus `S` is eventually
-homeomorphic to the entire zero fibre of every slim chart. -/
 theorem exists_sphere_or_torus_eventually_slimChart_zeroLevel {k : ℕ} (hk : 2 ≤ (k : ℕ∞))
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) (((k : ℕ∞) : ℕ∞ω) + 1) E3
       (TangentSpace 𝓘(ℝ, E3) : N → Type _))
@@ -100,8 +77,6 @@ theorem exists_sphere_or_torus_eventually_slimChart_zeroLevel {k : ℕ} (hk : 2 
     hK q j hexh hconv hdist hcover Φ hΔ hσ hσ1 hD α c hpt hU] with i ⟨h⟩
   exact ⟨h.trans φ.symm⟩
 
-/-- **LC85's producer, sequence form (modulo LFR14 data).** Eventually every slim chart is an LC85
-slim packet: its entire zero fibre is connected and homeomorphic to `S²` or `T²`. -/
 theorem eventually_nonempty_slimPacket {k : ℕ} (hk : 2 ≤ (k : ℕ∞))
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) (((k : ℕ∞) : ℕ∞ω) + 1) E3
       (TangentSpace 𝓘(ℝ, E3) : N → Type _))
@@ -154,8 +129,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I X] [CompleteSpace X]
   [IsContinuousRiemannianBundle E (fun x : X => TangentSpace I x)]
 
-/-- **Consumer.** The entire zero fibre of a slim packet is compact, nonempty and connected, and
-it is a sphere or a torus. -/
 theorem SlimPacket.zeroLevel_compact_connected {g : SmoothRiemannianMetric I X}
     {hEnorm : IsMetricNorm g} {Δ σ : ℝ} (hΔ : 0 < Δ) {Y : Type*} [MetricSpace Y] {p : X}
     {y₀ : Y} {β : ℝ} {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}

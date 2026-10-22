@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerLabelsG6C
 
-/-!
-# Consumers of the G6c labels (lane O-G6C, G1)
-
-On ONE v2b decomposition `dec` (with G6's conjuncts `R_c ⊆ X₁` and saturation of `R_c`):
-
-* `circleLabels_package_G6C`: at every point of the ACTUAL circle-base image `f₁(R_c)` the whole
-  fibre is non-empty and inside `R_c`, the label set `circleLabelsAt_G6C` has at most two labels
-  and contains every label whose face contains the whole fibre (one witness, D80-8);
-* `circleLabels_independent_G6C`: at a corner fibre (a point of the fibre on `X₂ ∩ {T = 4Δ}` where
-  `h_ℓ ∘ f₂` vanishes, the fibre inside the face of `ℓ`) the descended face functions of the WHOLE
-  label set have jointly surjective differentials through `f₁`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The label package at every point of the actual circle-base image** (D80-8: non-empty whole
-fibre, at most two labels, completeness by construction). -/
 theorem circleLabels_package_G6C (dec : BoundaryActualDecompositionV2b C.toChain) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -67,7 +52,6 @@ theorem circleLabels_package_G6C (dec : BoundaryActualDecompositionV2b C.toChain
     (C.card_circleLabelsAt_le_two_G6C dec.zero hrd hrd4 hrdc hprem hθ dec.slim hrem hsat hy).2.2,
     fun f hf => mem_circleLabelsAt_G6C.mpr hf⟩
 
-/-- **Independence on the whole label set at a corner fibre.** -/
 theorem circleLabels_independent_G6C (dec : BoundaryActualDecompositionV2b C.toChain) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

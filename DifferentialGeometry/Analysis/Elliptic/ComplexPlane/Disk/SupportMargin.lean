@@ -1,16 +1,11 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImagePotential
 
-
-
 noncomputable section
 
 open Set Metric
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
-
 
 theorem exists_disk_support_radii {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ)
@@ -41,8 +36,6 @@ theorem exists_disk_support_radii {κ : ℂ → ℝ}
   · refine ⟨1 / 2, 3 / 2, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
     intro w hw
     exact (hn ⟨w, hw⟩).elim
-
-
 
 theorem exists_contDiffOn_diskRegularizerPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)

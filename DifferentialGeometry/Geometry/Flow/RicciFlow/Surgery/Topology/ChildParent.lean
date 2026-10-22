@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -255,7 +255,6 @@ theorem core_locallyConnected : LocallyConnectedSpace E.trace.tubes.core := by
   let := E.coreCharts
   exact ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 3) E.trace.tubes.core
 
-
 def childCoreComponent (c : ConnectedComponents Q.Carrier) :
     ConnectedComponents E.trace.tubes.core :=
   letI := E.core_compact
@@ -310,7 +309,6 @@ theorem childCore_mapsTo_child (c : ConnectedComponents Q.Carrier) (x : E.ChildC
     have hmem := ConnectedComponents.coe_eq_coe'.mp htagEq
     simp at hmem
 
-
 def childCoreInclusionFun (c : ConnectedComponents Q.Carrier) : E.ChildCore c → E.ChildCarrier c :=
   fun x => Classical.choose (E.childCore_mapsTo_child c x)
 
@@ -334,10 +332,8 @@ theorem childCoreInclusion_continuous (c : ConnectedComponents Q.Carrier) :
   rw [E.childCoreInclusionFun_eq c x]
   rfl
 
-
 def childCoreInclusion (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, E.ChildCarrier c) :=
   ⟨E.childCoreInclusionFun c, E.childCoreInclusion_continuous c⟩
-
 
 theorem childCore_mem_parent (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
     ConnectedComponents.mk (x.1.1 : P.Carrier) = E.childParent c := by
@@ -345,11 +341,9 @@ theorem childCore_mem_parent (c : ConnectedComponents Q.Carrier) (x : E.ChildCor
     continuous_subtype_val.connectedComponentsMap (E.childCoreComponent c)
   exact congrArg continuous_subtype_val.connectedComponentsMap x.2
 
-
 def childCoreIntoParent (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, E.ParentCarrier c) :=
   ⟨fun x => ⟨x.1.1, E.childCore_mem_parent c x⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
-
 
 abbrev ChildCapBoundary (c : ConnectedComponents Q.Carrier) :=
   {b : E.trace.tubes.Boundary // ∀ y : Sphere 2,
@@ -398,7 +392,6 @@ theorem childCap_mapsTo_child (c : ConnectedComponents Q.Carrier)
     have hmem := ConnectedComponents.coe_eq_coe'.mp htagEq
     simp at hmem
 
-
 def childCapFun (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
     ThreeBall → E.ChildCarrier c := fun x => Classical.choose (E.childCap_mapsTo_child c b x)
 
@@ -421,7 +414,6 @@ theorem childCapFun_continuous (c : ConnectedComponents Q.Carrier) (b : E.ChildC
   rw [E.childCapFun_eq c b x]
   rfl
 
-
 def childCap (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
     C(ThreeBall, E.ChildCarrier c) := ⟨E.childCapFun c b, E.childCapFun_continuous c b⟩
 
@@ -439,7 +431,6 @@ theorem childCap_isEmbedding (c : ConnectedComponents Q.Carrier) (b : E.ChildCap
     (Sum.inl (E.childCap c b x).1 : Q.Carrier ⊕ D.Carrier))
   rw [hf]
   exact E.trace.presentation.isEmbedding.comp (E.trace.capping.capEmbedding b.1)
-
 
 theorem childCap_boundary_eq (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
     (y : Sphere 2) : E.childCap c b (sphereToThreeBall y) =
@@ -629,4 +620,4 @@ theorem childParent_congr {P Q D N P' Q' D' N' : OrientedThreeStage.{u}}
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

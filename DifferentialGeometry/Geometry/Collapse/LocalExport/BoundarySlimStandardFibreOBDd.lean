@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersionOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbeddingOBDd
 
-/-!
-# The standard whole slim fibres over `W°` (lane S-BD2d, suffix `_OBDd`), group G10b
-
-Lane O-BD1 (by S-BD2d), hlift, `SlimCutPieces74`. For the slim stage over `W°`
-(`exists_slimSubmersion_OBDd`), every point `y` of `B₃` carries a `StandardWholeSurfaceFibre_EFE`
-(a smooth embedding of the model surface onto the whole fibre) of the sphere or of the torus, from
-the slim product chart of the whole-fibre layer: the slice `z ↦ φ (0, z)` of the smooth embedding
-`φ : ℝ × F → W` with values in `W°` (`isSmoothEmbedding_toInterior_OBDd`, then the slice of a
-product).
-
-* `BoundaryGaf02ChainE.standardFibre_of_chart_OBDd`: from ONE product chart at `y` (any fibre
-  model `F`);
-* `BoundaryGaf02ChainE.exists_standardFibre_OBDd`: the sphere or torus fibre at every `y ∈ B₃`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -57,7 +42,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **A standard whole slim fibre from one product chart** (fibre model `F`). -/
 theorem standardFibre_of_chart_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
@@ -111,7 +95,6 @@ theorem standardFibre_of_chart_OBDd (dec : BoundaryActualDecompositionV2b C.toCh
     exact ⟨z, Subtype.ext hz⟩
 
 include C in
-/-- **Every point of the slim base carries a standard whole fibre**, a sphere or a torus. -/
 theorem exists_standardFibre_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))

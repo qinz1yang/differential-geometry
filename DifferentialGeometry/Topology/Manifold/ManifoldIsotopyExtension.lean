@@ -177,7 +177,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radiu
 
 end DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -655,4 +655,4 @@ theorem orientedBallChartIsotopicAwayFromCompact_centerComparison_hypotheses_sat
       exact ⟨h0src, by simp⟩,
     orientedBallChartIsotopicAwayFromCompact_self b ∅⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

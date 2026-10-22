@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {X A : Type*} [MetricSpace X] [MetricSpace A]
 variable {p : X} {a₀ : A} {k : ℕ} {ε δ C : ℝ}
@@ -46,4 +46,4 @@ theorem recenterEuclidean_apply
     (φ.recenterEuclidean c hδ hδone hC hε hc).toFun x = WithLp.toLp 2
       ((φ.toFun x).fst - (φ.toFun c).fst, (φ.toFun x).snd) := rfl
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

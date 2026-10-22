@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyBCG01BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryOriginalDerivativeBDFB
 
-/-!
-# BCG01, the whole row on the stored boundary supply (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG01 (B:8727–8821): G4's `bcg01_row_BGR` (clauses (a)–(c) at every
-reference domain, (d) smooth blocks, (e) the four-family cover of `{D ≥ 35}`, (f) the revised edge
-domains in `{D > 10}`) together with the derivative clause of (d), `‖DF_∂ v‖ ≤ bder₀ |v|_g` on ALL
-of `W` in the original metric, `bder₀ = boundaryDerivBound_BDFB = 1000(N_TCP + 2)P₀² + 2P_B`
-(lane B-DFB's `BoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le_BDFB`).
-
-* **`BoundarySupplyCore.bcg01_whole_row_BGR`** (separated branch of T3B as input `hsep`);
-* **`BoundarySupply.bcg01_whole_row_BGR`** (the stored supply in its own non-product branch,
-  through `geometric_cases_BIF`).
-
-Premises: the register clauses of both halves, minimized (`100ΔΛ ≤ 1/100`, `e ≤ 1/10`, `0 ≤ Λ`,
-`0 < Δ` are derived from `10⁶ΔΛ < 10⁻⁵`, `e < 1/40`, `0 < Λ`, `1 ≤ Δ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,9 +35,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **BCG01, the whole row** (blueprint B:8727–8821) on the stored supply in the separated branch:
-(a)–(f) of `bcg01_row_BGR` and the derivative clause `‖DF_∂ v‖ ≤ bder₀ |v|_g` at every point of
-`W` (boundary included), `bder₀ = boundaryDerivBound_BDFB`. -/
 theorem bcg01_whole_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
@@ -101,8 +81,6 @@ theorem bcg01_whole_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (h
 
 end BoundarySupplyCore
 
-/-- **BCG01, the whole row on the stored supply** in its own non-product branch
-(`geometric_cases_BIF` of T3B gives the separated branch). -/
 theorem BoundarySupply.bcg01_whole_row_BGR
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM)

@@ -10,8 +10,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- A subharmonic function negative on the inner circle and nonpositive on the
-outer circle has positive outward radial derivative at an outer zero. -/
 theorem annulus_hopf_radial
     {q : ℂ → ℝ} {r : ℝ} (hr : 0 < r) (hr1 : r < 1)
     (hq : ∀ z ∈ closedBall (0 : ℂ) 1 ∩ (ball (0 : ℂ) r)ᶜ,

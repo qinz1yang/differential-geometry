@@ -11,7 +11,7 @@ import DifferentialGeometry.Topology.Manifold.OpenSubtype
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold Filter Set
 open scoped Manifold ContDiff Topology
 
@@ -26,7 +26,7 @@ def positiveDepth : TopologicalSpace.Opens V₃ :=
 def horizontal : V₃ →L[ℝ] V₂ :=
   ContinuousLinearMap.pi ![ContinuousLinearMap.proj 1, ContinuousLinearMap.proj 2]
 
-def coordinates (q : V₂ → Torus) (x : V₃) : CuspHalfSpace :=
+def coordinates (q : V₂ → Topology.Torus) (x : V₃) : CuspHalfSpace :=
   (q (horizontal x), halfSpaceOneLift (x 0))
 
 private theorem halfSpace_derivative {r : ℝ} (hr : 0 < r) (v : ℝ) :
@@ -57,7 +57,7 @@ private theorem halfSpace_derivative {r : ℝ} (hr : 0 < r) (v : ℝ) :
         (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift r v) := (hcoord _).symm
     _ = v := by simpa using hv.symm
 
-theorem coordinates_contMDiffAt {q : V₂ → Torus}
+theorem coordinates_contMDiffAt {q : V₂ → Topology.Torus}
     (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q) {x : V₃} (hx : 0 < x 0) :
     ContMDiffAt 𝓘(ℝ, V₃) halfCollarModel ∞ (coordinates q) x := by
   have ht : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ halfSpaceOneLift (x 0) :=
@@ -67,7 +67,7 @@ theorem coordinates_contMDiffAt {q : V₂ → Torus}
   have htime := ht.comp x hp
   exact (hq.contMDiffAt.comp x horizontal.contDiff.contMDiff.contMDiffAt).prodMk htime
 
-theorem coordinates_mfderiv {q : V₂ → Torus}
+theorem coordinates_mfderiv {q : V₂ → Topology.Torus}
     (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q) {x : V₃} (hx : 0 < x 0) (v : V₃) :
     mfderiv 𝓘(ℝ, V₃) halfCollarModel (coordinates q) x v =
       (mfderiv 𝓘(ℝ, V₂) torusModel q (horizontal x) (horizontal v),
@@ -86,28 +86,28 @@ theorem coordinates_mfderiv {q : V₂ → Torus}
 
 variable {H : FiniteVolumeHyperbolicModel}
 
-def ambientMap (Tr : HyperbolicTruncation H) (i : Fin Tr.count) (q : V₂ → Torus) :
+def ambientMap (Tr : HyperbolicTruncation H) (i : Fin Tr.count) (q : V₂ → Topology.Torus) :
     V₃ → H.Carrier := Tr.cuspMap i ∘ coordinates q
 
-def positiveMap (Tr : HyperbolicTruncation H) (i : Fin Tr.count) (q : V₂ → Torus) :
+def positiveMap (Tr : HyperbolicTruncation H) (i : Fin Tr.count) (q : V₂ → Topology.Torus) :
     positiveDepth → H.Carrier := fun x => ambientMap Tr i q x
 
 theorem ambientMap_contMDiffAt (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     {x : V₃} (hx : 0 < x 0) :
     ContMDiffAt 𝓘(ℝ, V₃) (𝓡 3) ∞ (ambientMap Tr i q) x :=
   (Tr.cuspEmbedding i).isImmersion.contMDiff.contMDiffAt.comp x
     (coordinates_contMDiffAt hq hx)
 
 theorem positiveMap_contMDiff (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q) :
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q) :
     ContMDiff 𝓘(ℝ, V₃) (𝓡 3) ∞ (positiveMap Tr i q) := by
   intro x
   exact (ambientMap_contMDiffAt Tr i hq x.property).comp x
     (contMDiff_subtype_val (I := 𝓘(ℝ, V₃)) (U := positiveDepth)).contMDiffAt
 
 theorem ambientMap_metric (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)
@@ -149,7 +149,7 @@ theorem ambientMap_metric (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
       rw [max_eq_left hx.le]
 
 theorem positiveMap_metric (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)

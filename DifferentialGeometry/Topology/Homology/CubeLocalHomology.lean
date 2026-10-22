@@ -68,7 +68,6 @@ theorem integralRelativeHomologyMap_cubeCoordinateInclusion_bijective
     exact Jy.toLinearEquiv.bijective.comp L.toLinearEquiv.bijective
   exact (Function.Bijective.of_comp_iff _ Jx.toLinearEquiv.bijective).mp hcomp
 
-
 def liftedCubeCoordinateInclusion (N : Type u) :
     C(ULift.{v} (N → unitInterval), ULift.{v} (N → ℝ)) :=
   ⟨fun x => ULift.up (cubeCoordinateInclusion N x.down), by fun_prop⟩
@@ -145,6 +144,5 @@ theorem integralRelativeHomologyMap_liftedCubeCoordinateInclusion_bijective
     rw [h]
     exact Jy.toLinearEquiv.bijective.comp L.toLinearEquiv.bijective
   exact (Function.Bijective.of_comp_iff _ Jx.toLinearEquiv.bijective).mp hcomp
-
 
 end DifferentialGeometry.Topology

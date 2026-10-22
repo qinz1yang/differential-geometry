@@ -88,11 +88,6 @@ private theorem branch_jet_interpolation_base_eq
     · rfl
   · rfl
 
-/-- The actual root coordinate and its original projection graph germs produce
-one whole-ball weak equation for every deck-height difference. The principal
-and lower fields are the literal geometric fields; no PDE or coefficient bound
-is assumed. The root Hessian data are exactly those supplied by the same Morrey
-branch tuple. The original metric, map, root coordinate and normal remain fixed. -/
 theorem chartLeadingPlaneProjection_root_pair_weak_equation
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

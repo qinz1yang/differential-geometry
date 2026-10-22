@@ -12,7 +12,7 @@ open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -120,6 +120,6 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
         (fun τ' hτ' => hpdeR τ' ⟨hτ'.1, hτ'.2.trans hb'2⟩) hmatch
         ⟨hτ.1, (le_max_left _ _).trans_lt hb'1⟩ x v w).hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

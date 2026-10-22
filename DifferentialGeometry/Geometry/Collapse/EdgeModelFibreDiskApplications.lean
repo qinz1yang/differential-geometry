@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 import DifferentialGeometry.Topology.Handle.Embedding
 
-/-!
-# Consumer: the flat edge model fibre is a closed disk
-
-On the flat plane `Z = E2` with `z₀ = 0` and `h(z) = 4‖z‖²` (smooth everywhere, `dh(z)(z) = 8‖z‖²`), the
-standard inclusion of `ClosedCell 2` is a smooth embedding onto `{r < 9, h ≤ 4}`. The I6 assembly
-`edgeModelCylinder_fibre_closedCell` then gives: the model fibre `{t = 0, Δ h ≤ 4Δ}` in the cylinder
-`(-6Δ, 6Δ) × B(0, 9) ⊆ ℝ × E2` is diffeomorphic (hence homeomorphic) to `ClosedCell 2`, compact and
-connected (`flatEdgeModel_fibre_closedCell`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +16,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- The differential of the flat height `4‖·‖²` evaluated on the position vector. -/
 theorem flatEdgeHeight_mvfderiv_self (z : E2) :
     mvfderiv (𝓡 2) (fun y : E2 => 4 * ‖y‖ ^ 2) z z = 8 * ‖z‖ ^ 2 := by
   have hd : HasFDerivAt (fun y : E2 => 4 * ‖y‖ ^ 2) ((4 : ℝ) • (2 • innerSL ℝ z)) z :=
@@ -36,9 +25,6 @@ theorem flatEdgeHeight_mvfderiv_self (z : E2) :
   rw [innerSL_apply_apply, real_inner_self_eq_norm_sq, two_smul]
   ring
 
-/-- **Concrete consumer.** The flat edge model fibre `{t = 0, 4Δ‖z‖² ≤ 4Δ}` in the cylinder
-`(-6Δ, 6Δ) × B(0, 9)` is homeomorphic to `ClosedCell 2` (through the smooth diffeomorphism of the
-I6 assembly), compact and connected. -/
 theorem flatEdgeModel_fibre_closedCell {Δ : ℝ} (hΔ : 0 < Δ) :
     Nonempty (ClosedCell 2 ≃ₜ {x : edgeModelCylinder (0 : E2) Δ //
         (((x : ℝ × E2).1, Δ * (4 * ‖(x : ℝ × E2).2‖ ^ 2)) : ℝ × ℝ).1 = 0 ∧

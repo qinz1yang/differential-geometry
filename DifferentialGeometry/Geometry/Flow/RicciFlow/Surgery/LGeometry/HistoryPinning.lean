@@ -10,7 +10,7 @@ open Bundle Manifold Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -148,7 +148,6 @@ theorem reducedLength_le_reducedAction_of_bddBelow {H : ObservedHistory.{u}}
     S.reducedLength u x ≤ reducedAction S.metricAt S.finish (S.finish - u) γ :=
   csInf_le hb ⟨γ, hγ, h0, hτ, rfl⟩
 
-
 def IsTowerPinnedJacobianStrip {H : ObservedHistory.{u}} (S : JacobianStrip H) : Prop :=
   S.metricAt = H.stageMetric 0 ∧ S.poleTime = H.horizon
 
@@ -225,4 +224,4 @@ theorem isTowerPinnedJacobianInput_of_isJacobianInput (h : isJacobianInput.{u}) 
   obtain ⟨modul, hpos, hmono, hsmall, hmain⟩ := h d
   exact ⟨modul, hpos, hmono, hsmall, fun H S s _ hs hr => hmain H S s hs hr⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

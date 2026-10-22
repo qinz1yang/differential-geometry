@@ -1,33 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlow
 
-/-!
-# BCG06, G3 (part 2): the relative supported flow on `W` (lane BCG6-Kb, review 65 M3(a)/(b))
-
-The interior flow of `BoundaryCuspCoreFlow` is extended by the identity to the whole carrier `W`
-(with its boundary): a compactly supported diffeomorphism of `W°` (interior atlas) is the identity
-near `∂W`, so its extension is a diffeomorphism of `W` (model `W.model`), and the same holds
-jointly in time.
-
-* `extendInterior_BCG6K`, `contMDiff_extendInterior_BCG6K`, `extendDiffeomorph_BCG6K` (the
-  extension of a compactly supported diffeomorphism of `W°` to a `Diffeomorph` of `W`),
-  `contMDiff_extendInterior_family_BCG6K` (joint smoothness on `ℝ × W`);
-* **`cuspCore_relative_flow_BCG6K`**: `Φ : ℝ → W ≃ₘ W`, jointly smooth, `Φ 0 = id`, identity off a
-  compact `K' ⊆ band ∩ {38 < η_b < 42}` and on a neighbourhood of `∂W`, with
-  `G_{s(t)} ∘ Φ t = level_b` on ALL of `W` (all levels; every `G_τ`, `τ ∈ [0, 1]`, is reached), so
-  `Φ 1 {level_b ≤ c} = {G ≤ c}` for every `c`, `Φ 1 {level_b ≤ 40} = C_b`,
-  `Φ 1 {level_b = 40} = H_b` (review 65 M3: `G_t ∘ Φ_t = F`, `Φ₀ = id`, `Φ₁{F ≤ 40} = C_b`,
-  identity near the original boundary, support in the prescribed band).
-
-No new structure, no named hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
 
@@ -44,7 +23,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 variable (W) in
 open Classical in
-/-- The extension by the identity of a self-map of the interior `W°` to `W`. -/
 def extendInterior_BCG6K (f : W.pieceInterior ⊤ → W.pieceInterior ⊤) (y : W.Carrier) :
     W.Carrier :=
   if h : y ∈ ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) then
@@ -73,14 +51,11 @@ theorem extendInterior_eq_self_BCG6K {f : W.pieceInterior ⊤ → W.pieceInterio
   · exact extendInterior_of_notMem_BCG6K f hW
 
 variable (W) in
-/-- The identity of `W°` from the open-subset atlas to the interior atlas is smooth. -/
 theorem contMDiff_id_toInterior_BCG6K :
     ContMDiff W.model (𝓡 3) ∞ (id : W.pieceInterior ⊤ → W.pieceInterior ⊤) :=
   DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas W.model ∞
     (M := W.pieceInterior ⊤)
 
-/-- **The extension by the identity of a compactly supported smooth self-map of `W°` is smooth
-on `W`.** -/
 theorem contMDiff_extendInterior_BCG6K {f : W.pieceInterior ⊤ → W.pieceInterior ⊤}
     (hf : ContMDiff (𝓡 3) (𝓡 3) ∞ f) {K' : Set (W.pieceInterior ⊤)} (hK' : IsCompact K')
     (hid : ∀ x, x ∉ K' → f x = x) :
@@ -101,8 +76,6 @@ theorem contMDiff_extendInterior_BCG6K {f : W.pieceInterior ⊤ → W.pieceInter
     filter_upwards [hcl.isOpen_compl.mem_nhds hy] with z hz
     exact extendInterior_eq_self_BCG6K hid hz
 
-/-- **A compactly supported diffeomorphism of `W°` extends by the identity to a diffeomorphism of
-`W`** (identity on `∂W` and off the support). -/
 def extendDiffeomorph_BCG6K (Φ : Diffeomorph (𝓡 3) (𝓡 3) (W.pieceInterior ⊤) (W.pieceInterior ⊤) ∞)
     {K' : Set (W.pieceInterior ⊤)} (hK' : IsCompact K') (hid : ∀ x, x ∉ K' → Φ x = x) :
     Diffeomorph W.model W.model W.Carrier W.Carrier ∞ where
@@ -130,7 +103,6 @@ theorem extendDiffeomorph_apply_BCG6K
     (y : W.Carrier) : extendDiffeomorph_BCG6K Φ hK' hid y = extendInterior_BCG6K W Φ y :=
   rfl
 
-/-- **Joint smoothness of the extension of a jointly smooth compactly supported family.** -/
 theorem contMDiff_extendInterior_family_BCG6K {f : ℝ → W.pieceInterior ⊤ → W.pieceInterior ⊤}
     (hf : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ (fun q : ℝ × W.pieceInterior ⊤ => f q.1 q.2))
     {K' : Set (W.pieceInterior ⊤)} (hK' : IsCompact K') (hid : ∀ t x, x ∉ K' → f t x = x) :
@@ -180,7 +152,6 @@ namespace BoundaryCollarPacket
 variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
 
 variable (P b) in
-/-- The collar band consists of interior points of `W`. -/
 theorem mem_interior_of_mem_collarBand_BCG6K {x : W.Carrier} (hx : x ∈ P.collarBand_BAUGA b) :
     x ∈ ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) := by
   obtain ⟨p, hp, rfl⟩ := hx
@@ -189,19 +160,12 @@ theorem mem_interior_of_mem_collarBand_BCG6K {x : W.Carrier} (hx : x ∈ P.colla
   exact mem_pieceInterior_of_isInteriorPoint_BCG6K
     (isInteriorPoint_of_height_pos_BCG6K (P.cusp.collar b) hpd (by linarith [hp.1]))
 
-/-- Every value `τ ∈ [0, 1]` is taken by `Real.smoothTransition` on `[0, 1]`. -/
 theorem exists_smoothTransition_eq_BCG6K {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) :
     ∃ t ∈ Icc (0 : ℝ) 1, Real.smoothTransition t = τ := by
   have h := intermediate_value_Icc (zero_le_one' ℝ) Real.smoothTransition.continuous.continuousOn
   rw [Real.smoothTransition.zero, Real.smoothTransition.one] at h
   exact h hτ
 
-/-- **The relative supported flow on `W` (review 65 M3, both forms)**: a jointly smooth family of
-diffeomorphisms `Φ t` of `W` (with its boundary), `Φ 0 = id`, the identity off a compact set
-`K'` inside `band ∩ {38 < η_b < 42}` (hence on a neighbourhood of `∂W`), with
-`G_{s(t)} ∘ Φ t = level_b` on ALL of `W` (all levels; `s = Real.smoothTransition`, and every
-`G_τ`, `τ ∈ [0, 1]`, is reached), so `Φ 1` carries every sublevel `{level_b ≤ c}` onto
-`{G ≤ c}`, the original level-`40` inner collar onto `C_b` and its level torus onto `H_b`. -/
 theorem cuspCore_relative_flow_BCG6K (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -232,7 +196,6 @@ theorem cuspCore_relative_flow_BCG6K (hε : ε ≤ 1 / 1000)
   have hoff : ∀ t x, x ∉ K' → Φ t x = x := fun t x hx => by
     rw [hΦapp]
     exact extendInterior_eq_self_BCG6K (hid t) hx
-  -- the level identity on all of `W`
   have hlevW : ∀ t x, P.coreLevelT_BCG6K b (u b) (Real.smoothTransition t) (Φ t x) =
       P.level b x := by
     intro t x

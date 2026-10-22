@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
 
-/-!
-# Consumer of the LC61 kernel
-
-On a complete connected noncompact manifold with `sec ≥ 0`, compose the open-disk-bundle
-diffeomorphism with the PC soul diffeomorphism `exists_soul_normal_diffeomorph`: the open unit
-normal disk bundle of the soul is smoothly identified with the whole manifold, fixing the soul.
-This is the last step of the LC61 proof (open disk bundle → `νS` → `N` by the retained `Θ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,9 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **Consumer of the LC61 kernel.** The open unit normal disk bundle of the PC soul is mapped
-onto the whole normal bundle by `Ψ`, and then onto the manifold by the soul diffeomorphism `Θ`;
-the composite fixes the soul pointwise. -/
 theorem soul_openDisk_bundle_onto_manifold
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈

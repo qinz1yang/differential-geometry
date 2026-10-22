@@ -1,38 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointLayers
 
-/-!
-# FC39 producer, packet P0 (gate 1): the rows and the joint links of the one S³ configuration
-
-* `sphereRows T : FC39RowsV2 sphereW (BoundaryTori.empty sphereW)` — the revised rows of the S³ data
-  (zero `sphereZeroDomains`, cusp `sphereCuspCores`, slim `sphereSlimPieces`, edge
-  `sphereEdgeBundle` with `sphereEdgeModels`, circle `sphereCircleBundle`, junctions
-  `sphereJunctions`), for the labelled corner tubes `T : LabelledCornerTubes sphereJunctions`
-  (the output of lane FC39-CIRC-C; nothing below depends on `T`);
-* `sphereVertexModelLink T : VertexModelLink (sphereRows T) sphereVertexLayer` (vertex `k` IS the
-  row vertex of `sphereRowIndex k`);
-* `spherePortModelLink T` (no ports);
-* `sphereRowsSharedSafe T : SharedSafe (sphereRows T) sphereSharedSafeFamily` (the safe neighbourhood
-  `{q₀ < −4/5}` of the shared sphere);
-* `sphereSeamFacesLink T : SeamFacesLink …` — the seam index ≃ the actual shared sphere, the two
-  sides (`Z₋` side `true` with `innerBallFace` / `ballSideParam`, `S` side `false` with
-  `slimEndFace false` / `slimSideParam`), `sphere_owner` with `b = false`, the closed collar in the
-  safe neighbourhood, the face catalogue `sphereFaceEquiv` and the kind rules.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-! ## The rows -/
-
-/-- **The revised rows of the S³ data** for given labelled corner tubes over `sphereJunctions`. -/
 def sphereRows (T : LabelledCornerTubes sphereJunctions) :
     FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
@@ -52,20 +30,15 @@ theorem sphereRows_rowVertex (T : LabelledCornerTubes sphereJunctions)
   · rfl
   · rfl
 
-/-! ## Vertices and ports -/
-
-/-- **`VertexModelLink` for the S³ data**: vertex `k` is the row vertex of `sphereRowIndex k`. -/
 def sphereVertexModelLink (T : LabelledCornerTubes sphereJunctions) :
     VertexModelLink (sphereRows T) sphereVertexLayer where
   index := sphereRowIndex
   vertex_eq k := (sphereRows_rowVertex T (sphereRowIndex k)).symm
 
-/-- **`PortModelLink` for the S³ data** (no ports). -/
 theorem spherePortModelLink (T : LabelledCornerTubes sphereJunctions) :
     PortModelLink (sphereRows T) (sphereVertexModelLink T) spherePortLayer :=
   ⟨fun i => i.elim0⟩
 
-/-- **`SharedSafe` for the S³ data.** -/
 theorem sphereRowsSharedSafe (T : LabelledCornerTubes sphereJunctions) :
     SharedSafe (sphereRows T) sphereSharedSafeFamily where
   face_subset := sphereSharedSafe_face_subset
@@ -74,15 +47,11 @@ theorem sphereRowsSharedSafe (T : LabelledCornerTubes sphereJunctions) :
   off_region := sphereSharedSafe_off_region
   off_external _ i := i.elim0
 
-/-! ## The two sides of the sphere seam -/
-
-/-- The model face of the side `b` of the sphere seam (`true`: `Z₋`, `false`: `S`). -/
 def sphereSideFaceJ : (b : Bool) →
     ModelBoundaryFace (sphereVertexLayer.vertex (sphereSeamLayer.sphereSide (0 : Fin 1) b)).piece
   | true => innerBallFace
   | false => slimEndFace false
 
-/-- The parametrization of the face of the side `b`. -/
 def sphereSideParamJ : (b : Bool) → ClosureSphere.{0} →
     (sphereVertexLayer.vertex (sphereSeamLayer.sphereSide (0 : Fin 1) b)).piece.Piece
   | true => ballSideParam
@@ -107,8 +76,6 @@ theorem sphereSideParamJ_map (b : Bool) (z : ClosureSphere.{0}) :
   · exact (sphereSharedSeam_zero_slim z).symm
   · exact (sphereSharedSeam_zero_ball z).symm
 
-/-! ## The joint seam–face link -/
-
 theorem sphere_kind_sphere {f : Fin 4} {c : Fin 1} {b : Bool} :
     sphereFaceKind f = .sphereSeam c b ↔
       sphereFaceEquiv f = ⟨sphereSeamLayer.sphereSide c b, sphereSideFaceJ b⟩ := by
@@ -121,7 +88,6 @@ theorem sphere_kind_sphere {f : Fin 4} {c : Fin 1} {b : Bool} :
     | exact ⟨fun h => (by cases h),
         fun h => absurd (slimEndFace_injective (eq_of_heq (Sigma.mk.inj_iff.1 h).2)) (by decide)⟩
 
-/-- **`SeamFacesLink` for the S³ data** (the joint seam–face link of §2.2–§2.3). -/
 def sphereSeamFacesLink (T : LabelledCornerTubes sphereJunctions) :
     SeamFacesLink (sphereRows T) sphereVertexLayer (sphereVertexModelLink T) spherePortLayer
       sphereSeamLayer sphereFaceLayer sphereSharedSafeFamily where
@@ -156,16 +122,11 @@ def sphereSeamFacesLink (T : LabelledCornerTubes sphereJunctions) :
   kind_torus {_ c} := c.elim0
   kind_external {_ i} := i.elim0
 
-/-! ## Consumers -/
-
-/-- The vertex images are the row sets (from `VertexModelLink.vertex_eq`). -/
 theorem sphereVertexLayer_image (T : LabelledCornerTubes sphereJunctions) (k : Fin 3) :
     (sphereVertexLayer.vertex k).image = sphereSlimPieces.rowSet (sphereRowIndex k) := by
   rw [(sphereVertexModelLink T).vertex_eq k]
   exact (sphereRows T).rowVertex_image (sphereRowIndex k)
 
-/-- The two owners of the sphere seam (from `sphere_owner`): the side `false` vertex is the slim
-row, the side `true` vertex is the row of `Z₋`. -/
 theorem sphereSeamFacesLink_owner (T : LabelledCornerTubes sphereJunctions) :
     sphereRowIndex (sphereSeamLayer.sphereSide (0 : Fin 1) false) = .inr (.inr (0 : Fin 1)) ∧
       sphereRowIndex (sphereSeamLayer.sphereSide (0 : Fin 1) true) = .inl (0 : Fin 2) := by
@@ -174,4 +135,4 @@ theorem sphereSeamFacesLink_owner (T : LabelledCornerTubes sphereJunctions) :
   · exact ⟨hb1, hb2⟩
   · exact absurd hb1 Sum.inl_ne_inr
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

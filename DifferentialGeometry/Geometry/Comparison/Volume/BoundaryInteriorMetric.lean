@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 
-/-!
-On the genuine interior of an extended chart, its original metric tensor is the pullback
-by the actual derivative of the inverse chart, without a boundaryless ambient assumption.
--/
-
 set_option autoImplicit false
 
 noncomputable section

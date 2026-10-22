@@ -5,10 +5,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
 
 structure InitialIdentification (P : OrientedThreeStage.{u}) (g : P.Metric)
     (H : ObservedHistory.{u}) where
@@ -42,7 +41,6 @@ def atZero (P : OrientedThreeStage.{u}) (g : P.Metric) : ObservedHistory.{u} whe
   finalSlab h := False.elim ((lt_irrefl (0 : ℝ)) h)
   final_initial h := False.elim ((lt_irrefl (0 : ℝ)) h)
 
-
 theorem incoming_nonempty (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
     Nonempty (H.stage i.castSucc).Carrier :=
   (H.event i).transition.source_nonempty
@@ -74,4 +72,4 @@ theorem eventCount_eq_zero_of_horizon_zero (H : ObservedHistory.{u})
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

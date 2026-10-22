@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExpor
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowReadyRNUM
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoiceBSTD2
 
-/-!
-# `member_output_to_labelled_certificate` (lane S-HBRIDGE, suffix `_HB`), group G2
-
-Disposition D80-11 (h): from the geometric output of a tail member — the product branch OR the
-separated branch — the labelled certificate of H2 on the member's own boundary `Sq.B m`.
-
-* `labelledCertificate_of_packetLabels_HB`: the label transport `S.cusp_eq : S.packet.cusp = B`
-  in the `Nonempty` shape of H2;
-* **`member_separated_to_labelled_certificate_HB`**: the separated branch `(DP, C, dec, geom)`
-  through the V2b / V32 head `boundary_graphPresentation_of_actual_decomposition_V32_BCF04_OBD`;
-  every numerical premise of that head (`r_∂`, `θ`, N76-3) is read off the records
-  (`R`, `rr : RegisterRowReady_RNUM`, `EW.θ_lt`, `hm.1.1.2`); the ONLY inputs besides the output are
-  the two inputs that every separated head of the tree already carries: the selected solid cores
-  `Q` (Z1 data) and the stage lift `hlift` (no new premise, no new named proposition);
-* **`member_output_to_labelled_certificate_HB`**: both branches in one statement; the product
-  branch is unconditional (G1), the separated branch needs `Q` and `hlift`.
-
-The text-only inductive `BoundaryGeometricOutputE` is represented by its Prop-level content
-`LabelledWholeProduct_BIF ∨ ∃ DP C dec, BoundaryGeometricExports74V32 C.toChain dec`
-(`Nonempty (BoundaryGeometricOutputE S ch)` is equivalent to it), with the chain numbers
-`Ξ Γ Sg eg c cw` explicit as in the tree's `exists_boundaryChainE_register_stored_ready_RNUM`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -56,9 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **Label transport** (`Nonempty` shape): a certificate with the rim-product clause on tori
-labelled by the supply's packet components is one on the supplied boundary `B`
-(`S.cusp_eq : S.packet.cusp = B`). -/
 theorem labelledCertificate_of_packetLabels_HB (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
     (h : ∃ Et : BoundaryTori W S.packet.cusp.count,
@@ -72,10 +46,6 @@ theorem labelledCertificate_of_packetLabels_HB (S : BoundarySupply K A β βd ε
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The separated branch of the member output gives the labelled certificate** (D80-11 (h)):
-the chain `C` with its V2b decomposition `dec` and the V32 exports `geom` at the member's supply
-`Sup`; the numerical premises of the head are the register / member records, the other inputs are
-the selected cores `Q` and the stage lift `hlift` of `dec`. -/
 theorem member_separated_to_labelled_certificate_HB {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)
@@ -108,11 +78,6 @@ theorem member_separated_to_labelled_certificate_HB {K : ℕ} {hK : 10 ≤ K} {A
       R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM rr.rd_mul
       (memberPremise_RNUM hm) EW.θ_lt hlift)
 
-/-- **`member_output_to_labelled_certificate`** (D80-11 (h)): the geometric output of the member
-(the product branch of the labelled whole product, or the separated branch with a chain, its V2b
-decomposition and the V32 exports) gives the labelled certificate of H2 on `Sq.B m`. The product
-branch is unconditional (`labelledCertificate_of_product_HB`); the separated branch uses `Q` and
-the stage lift `hlift` (for every chain and decomposition of the output). -/
 theorem member_output_to_labelled_certificate_HB {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)

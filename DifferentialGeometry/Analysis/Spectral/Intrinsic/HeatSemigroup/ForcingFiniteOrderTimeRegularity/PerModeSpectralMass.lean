@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
 import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -281,7 +282,6 @@ theorem perModeConvolution_finiteOrder_timeJet_spectralMass_gain
   intro j hj τ hτ
   exact perModeConvolution_finiteOrder_timeDeriv_spectralMass_le (I := I) (M := M)
     g hT k f hf_smooth hf_mass j hj τ hτ
-
 
 end Spectral
 end Analysis

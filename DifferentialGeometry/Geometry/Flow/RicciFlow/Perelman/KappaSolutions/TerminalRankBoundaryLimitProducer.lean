@@ -9,7 +9,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -274,6 +274,6 @@ theorem exists_terminalSliceCurvatureRank_eq_of_continuousWithinAt_of_forall_lt_
     terminalSliceCurvatureRank_eq_of_continuousWithinAt_of_forall_lt_eq_of_kernel_le
       F hcont hq hkernel x⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

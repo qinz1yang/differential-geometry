@@ -1,12 +1,10 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -41,7 +39,7 @@ omit [SigmaCompactSpace M] in
 theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
     {X Y Z : Π x : M, TangentSpace I x} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
-    2 * g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
+    2 * g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
       metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) X Y Z x
       + metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) Y X Z x
       - metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) Z X Y x := by
@@ -63,7 +61,7 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
   set nZX := (LeviCivita (I := I) g₀).toFun X x (Z x) with hnZX
   set nYZ := (LeviCivita (I := I) g₀).toFun Z x (Y x) with hnYZ
   set nZY := (LeviCivita (I := I) g₀).toFun Y x (Z x) with hnZY
-  rw [PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀ hY (X x)]
+  rw [RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ hY (X x)]
   unfold metricCovDeriv
   simp only [directionalDeriv_eq, ← hnXY, ← hnYX, ← hnXZ, ← hnZX, ← hnYZ, ← hnZY]
   simp only [directionalDeriv_eq] at hK1
@@ -109,7 +107,7 @@ omit [SigmaCompactSpace M] in
 theorem connectionDifference_koszul_metricDiff (g₁ g₀ : SmoothRiemannianMetric I M)
     {X Y Z : Π x : M, TangentSpace I x} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
-    2 * g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
+    2 * g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
       metricDiffCovDeriv (I := I) g₁ g₀ X Y Z x
       + metricDiffCovDeriv (I := I) g₁ g₀ Y X Z x
       - metricDiffCovDeriv (I := I) g₁ g₀ Z X Y x := by

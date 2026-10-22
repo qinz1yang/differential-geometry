@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AHeight
 
-/-!
-# F4-a（`_F4A`）模块 4：height difference 的横截性 adapter
-
-* `range_le_of_not_transverse_F4A`：非横截 ⇒ `range K ≤ range L`（树里同名引理 private，这里重证）。
-* `fderiv_symm_fderiv_F4A`：`e.symm ∘ e = id` 的导数版。
-* **`fderiv_height_diff_eq_zero_F4A`**：两张 sheet 在 `e₁.symm y`、`e₂.symm y` 碰撞且切平面重合 ⇒
-  height difference `w` 在 `y` 处 `dw = 0`；逆否：`dw ≠ 0` ⇒ `Surjective coprod`（横截），
-  供 R3AW 的 `fderiv w ≠ 0`（regular zero）换回 S8 的横截条款。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +11,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- 非横截 ⇒ 值域包含（树里的同名引理是 private，这里重证）。 -/
 theorem range_le_of_not_transverse_F4A (L K : ℂ →L[ℝ] E) (hd3 : Module.finrank ℝ E = 3)
     (hL : Function.Injective L) (hnot : ¬ Function.Surjective (L.coprod (-K))) :
     LinearMap.range K.toLinearMap ≤ LinearMap.range L.toLinearMap := by
@@ -47,7 +36,6 @@ theorem range_le_of_not_transverse_F4A (L K : ℂ →L[ℝ] E) (hd3 : Module.fin
       omega)
   exact hKS.trans hEq.ge
 
-/-- `e.symm ∘ e = id` 的导数版。 -/
 theorem fderiv_symm_fderiv_F4A {e : OpenPartialHomeomorph ℂ ℂ}
     (hei : ContDiffOn ℝ ∞ e.symm e.target) {z : ℂ} (hz : z ∈ e.source)
     (hdiff : DifferentiableAt ℝ e z) (v : ℂ) :
@@ -63,8 +51,6 @@ theorem fderiv_symm_fderiv_F4A {e : OpenPartialHomeomorph ℂ ℂ}
     (hasFDerivAt_id z).congr_of_eventuallyEq (by filter_upwards [h1] with x hx using hx)
   exact congrArg (fun L : ℂ →L[ℝ] ℂ => L v) (hc.unique hid)
 
-/-- **dw = 0 ⇐ 非横截**：两张 sheet 在 `z₁ = e₁.symm y`、`z₂ = e₂.symm y` 处碰撞且切平面重合，
-则 height difference 在 `y` 处导数为零。逆否：`dw ≠ 0` ⇒ 横截（`Surjective coprod`）。 -/
 theorem fderiv_height_diff_eq_zero_F4A (hd3 : Module.finrank ℝ E = 3)
     {X : ℂ → E} {s : Set ℂ} (hXd : ∀ z ∈ s, DifferentiableAt ℝ X z)
     (hrank : ∀ z ∈ s, Function.Injective (fderiv ℝ X z))
@@ -90,7 +76,6 @@ theorem fderiv_height_diff_eq_zero_F4A (hd3 : Module.finrank ℝ E = 3)
   have hsd₂ : DifferentiableAt ℝ e₂.symm y :=
     (hei₂.contDiffAt (e₂.open_target.mem_nhds (hO₂ hy))).differentiableAt (by simp)
   have hrange := range_le_of_not_transverse_F4A _ _ hd3 (hrank _ (he₁s hz₁)) hnot
-  -- 两张 sheet 的切向量
   have key : ∀ (e' : OpenPartialHomeomorph ℂ ℂ) (hsub : e'.source ⊆ s)
       (hd : DifferentiableAt ℝ e'.symm y) (hOe : O ⊆ e'.target)
       (hr : ∀ y ∈ O, X (e'.symm y) = x₀ + lift (y - y₀) + (Q N (X (e'.symm y) - x₀)) • N),
@@ -119,7 +104,6 @@ theorem fderiv_height_diff_eq_zero_F4A (hd3 : Module.finrank ℝ E = 3)
     simpa using this
   have h₁ := key e₁ he₁s hsd₁ hO₁ (fun y hy => (hrecon y hy).1)
   have h₂ := key e₂ he₂s hsd₂ hO₂ (fun y hy => (hrecon y hy).2)
-  -- 差
   have hd₁ : DifferentiableAt ℝ (fun y => Q N (X (e₁.symm y) - x₀)) y :=
     ((Q N).differentiableAt).comp y ((hXd₁.comp y hsd₁).sub_const x₀)
   have hd₂ : DifferentiableAt ℝ (fun y => Q N (X (e₂.symm y) - x₀)) y :=
@@ -175,7 +159,6 @@ theorem fderiv_height_diff_eq_zero_F4A (hd3 : Module.finrank ℝ E = 3)
   rw [hN0] at hNN
   simp at hNN
 
-/-- 逆否（consumer）：`dw(y) ≠ 0`（R3AW 的 regular zero）⇒ `coprod` 满射，即 S8 的横截条款。 -/
 theorem surjective_coprod_of_fderiv_height_diff_ne_zero_F4A (hd3 : Module.finrank ℝ E = 3)
     {X : ℂ → E} {s : Set ℂ} (hXd : ∀ z ∈ s, DifferentiableAt ℝ X z)
     (hrank : ∀ z ∈ s, Function.Injective (fderiv ℝ X z))

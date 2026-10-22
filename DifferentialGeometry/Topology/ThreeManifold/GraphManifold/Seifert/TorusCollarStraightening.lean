@@ -7,33 +7,18 @@ import DifferentialGeometry.Topology.Manifold.SmoothExtension
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-/-!
-# Straightening two half collars of a boundary torus
-
-Packet CS of the P1 survey. Two half collars `c₀ c₁` of the same boundary torus of a compact
-carrier that agree on the torus are related by a diffeomorphism supported in any prescribed open
-neighbourhood of the torus: `Φ ∘ c₀ = c₁` on a thinner half collar.
-
-The transition `g = c₀⁻¹ ∘ c₁` and its inverse are extended across the boundary to maps of the
-boundaryless model `T² × ℝ`. In each chart of `T²` the straight-line isotopy from the identity to
-the chart expression is extended to an ambient isotopy, relative to the zero section and to the
-region already straightened; finitely many charts cover `T²`. The straightening of `T² × ℝ` fixes
-`T² × 0` and has compact support, so it preserves `T² × [0, ∞)`; its restriction is conjugated
-back to the carrier by `c₀`. The boundary hypothesis `hb` of the frozen statement is not needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Analysis
 
@@ -714,4 +699,4 @@ theorem exists_torusCollar_straightening {C : CompactCarrier.{u}}
     obtain ⟨z, hz, rfl⟩ := hmem
     exact (hεO z.1 z.2 ((hKXle z hz).trans_lt (half_lt_self hε))).2
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

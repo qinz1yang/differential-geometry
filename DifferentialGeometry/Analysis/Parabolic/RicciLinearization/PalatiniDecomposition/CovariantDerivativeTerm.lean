@@ -29,7 +29,6 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -42,11 +41,11 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1282,16 +1281,16 @@ private theorem palatiniLambdaSlotInsert3_gridWindow (g₀ : SmoothRiemannianMet
 def connectionDifferenceEndomorphism (g₀ gc : SmoothRiemannianMetric I M) :
     ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :=
-  ⟨fun x : M => PDE.DeTurck.connectionDifference (I := I) gc g₀ x,
+  ⟨fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x,
     bilinEndoField_contMDiff (I := I) (M := M)
-      (fun x : M => PDE.DeTurck.connectionDifference (I := I) gc g₀ x)
-      (fun V0 W => PDE.DeTurck.connectionDifference_contMDiff (I := I) gc g₀ V0.contMDiff W.contMDiff)⟩
+      (fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x)
+      (fun V0 W => RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) gc g₀ V0.contMDiff W.contMDiff)⟩
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 lemma connectionDifferenceEndomorphism_apply (g₀ gc : SmoothRiemannianMetric I M) (x : M) :
-    connectionDifferenceEndomorphism (I := I) (M := M) g₀ gc x = PDE.DeTurck.connectionDifference (I := I) gc g₀ x := rfl
+    connectionDifferenceEndomorphism (I := I) (M := M) g₀ gc x = RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -1320,7 +1319,7 @@ lemma connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero (g₀
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
           (Matrix.vecTail v 0))) =
       (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))) from by
     funext k
@@ -2057,8 +2056,8 @@ private lemma palatiniQuadLowCc_unitModel_apply (g₀ gTerm gOut : SmoothRiemann
     unitModel (I := I) (M := M) g₀ 4 (connectionDifferenceQuadraticLoweredCc (I := I) (M := M) g₀ gTerm gOut) x m
       =
       g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) gOut g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) gTerm g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) gOut g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) gTerm g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)))
@@ -2089,7 +2088,7 @@ private lemma palatiniQuadLowCc_unitModel_apply (g₀ gTerm gOut : SmoothRiemann
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)))
           (Matrix.vecTail m 0))) =
       (![tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (PDE.DeTurck.connectionDifference (I := I) gTerm g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) gTerm g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))),
         m 2, m 3] : Fin 3 → E) from by
@@ -2127,13 +2126,13 @@ omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma palatiniConnectionDifference_self_apply (g₀ : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) g₀ g₀ x u v = 0 := by
+    RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ x u v = 0 := by
   have h := DifferentialGeometry.Analysis.Sobolev.connectionDifference_cocycle (I := I) (M := M) g₀ g₀ g₀ x u v
-  have h2 : PDE.DeTurck.connectionDifference (I := I) g₀ g₀ x u v +
-      PDE.DeTurck.connectionDifference (I := I) g₀ g₀ x u v =
-      PDE.DeTurck.connectionDifference (I := I) g₀ g₀ x u v := h
-  have h3 := add_right_cancel (a := PDE.DeTurck.connectionDifference (I := I) g₀ g₀ x u v)
-    (b := PDE.DeTurck.connectionDifference (I := I) g₀ g₀ x u v) (c := 0)
+  have h2 : RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ x u v +
+      RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ x u v =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ x u v := h
+  have h3 := add_right_cancel (a := RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ x u v)
+    (b := RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ x u v) (c := 0)
   apply h3
   rw [zero_add]
   exact h2
@@ -2146,23 +2145,23 @@ private lemma connectionDifferenceCovDerivOp_sub_eq
     (v0 p q : TangentSpace I x) :
     connectionDifferenceCovDerivOp (I := I) g₁ g_bg x v0 p q - connectionDifferenceCovDerivOp (I := I) g₁ g₀ x v0 p q =
       -connectionDifferenceCovDerivOp (I := I) g_bg g₀ x v0 p q
-        + PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0
-        - PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p v0) q
-        - PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p
-            (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x q v0)
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0
-        + PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q
-        + PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) := by
+        + RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0
+        - RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p v0) q
+        - RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p
+            (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x q v0)
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0
+        + RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q
+        + RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) := by
   classical
   have hcc : ∀ u v : TangentSpace I x,
-      PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x u v =
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v -
-          PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v := by
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v =
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v -
+          RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v := by
     intro u v
     have h := DifferentialGeometry.Analysis.Sobolev.connectionDifference_cocycle (I := I)
       (M := M) g₁ g_bg g₀ x u v
@@ -2174,45 +2173,45 @@ private lemma connectionDifferenceCovDerivOp_sub_eq
   have hS3 := DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivativeCovKernel_backgroundSplit (I := I) (M := M)
     g₀ g_bg g₀ x v0 p q
   rw [hS1, hS2, hS3]
-  have hT1 : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x p q) v0 =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p q) v0 -
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 := by
+  have hT1 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x p q) v0 =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p q) v0 -
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 := by
     rw [hcc p q, map_sub, sub_apply]
-  have hT2 : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q -
-        PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q :=
-    hcc (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q
-  have hT3 : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x p
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) -
-        PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) :=
-    hcc p (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
-  have hT4 : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-      (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 -
-        PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 :=
-    hcc (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0
-  have hT1' : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x p q =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p q -
-        PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q := hcc p q
+  have hT2 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q -
+        RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q :=
+    hcc (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) q
+  have hT3 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x p
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) -
+        RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) :=
+    hcc p (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+  have hT4 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 -
+        RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 :=
+    hcc (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0
+  have hT1' : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x p q =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p q -
+        RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q := hcc p q
   rw [hT1', hT2, hT3]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p q -
-          PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p q) v0 -
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 from by
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p q -
+          RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p q) v0 -
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x p q) v0 from by
     rw [map_sub, sub_apply]]
   abel
 
@@ -2313,34 +2312,34 @@ private lemma palatiniLow0_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMet
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3))]
-  have hsymm4 : PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
+  have hsymm4 : RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
-      (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))) =
-      PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
+      RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) :=
-    PDE.DeTurck.connectionDifference_symm (I := I) g_bg g₀ x
+    RicciFlow.DeTurck.connectionDifference_symm (I := I) g_bg g₀ x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
-      (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
-  have hsymm7 : PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
+  have hsymm7 : RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))) =
-      PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) :=
-    PDE.DeTurck.connectionDifference_symm (I := I) g_bg g₀ x
+    RicciFlow.DeTurck.connectionDifference_symm (I := I) g_bg g₀ x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
   simp only [map_add, map_sub, map_neg, add_apply,

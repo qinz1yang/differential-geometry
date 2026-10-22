@@ -6,7 +6,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Bundle Manifold Set
 open scoped Simplicial Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -45,7 +45,6 @@ theorem fundamentalClass_local (o : TangentOrientationSection M) (x : M) :
 
 variable [hConnected : ConnectedSpace M]
 include hConnected
-
 
 theorem fundamentalClass_generator (o : TangentOrientationSection M) :
     Function.Bijective (fun z : ℤ => z • fundamentalClass o) := by
@@ -137,4 +136,4 @@ theorem orientedDegree_eq_iff (oM : TangentOrientationSection M) (oN : TangentOr
   rw [orientedDegree_spec]
   exact (fundamentalClass_generator oN).injective.eq_iff.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

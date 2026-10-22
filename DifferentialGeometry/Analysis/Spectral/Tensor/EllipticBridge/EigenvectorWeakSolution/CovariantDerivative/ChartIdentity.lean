@@ -1,9 +1,8 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.ChartTestDecoupling
+
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -139,7 +138,6 @@ theorem tensorChartComponentRaw_covGrad
     g r s S α (Jdx 0) hb_good]
   exact covDerivComponent_eq_euclidPartial_add_lowerOrder (I := I) (M := M)
     g r s S α (Jdx 0) Idx (Matrix.vecTail Jdx) hy
-
 
 end TensorSpectral
 end Parabolic

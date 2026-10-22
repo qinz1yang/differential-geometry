@@ -1,22 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 
-/-!
-# LFR28, step 3: enclosure of the whole source slab (metric kernel)
-
-Blueprint 207A, LFR28 (`thm:collapse-finite-source-edge-packet`, A:27223), proof step 3, display (LFR28.6)
-(A:27384–27411). With a coarse-border chart (LFR25.1, unbundled), a tangential function `f` with
-`|f - u| ≤ μΔ` on `B(p, 100Δ)`, any `F` with `|F - d_A| ≤ μΔ` and any scale with `0 < ρ ≤ 1 + λ` on
-`B(p, 100Δ)`, EVERY point of the source slab `{x ∈ B(p, 100Δ) : |f x| ≤ 4Δ, F x / ρ x ≤ 4Δ}` lies in
-`B(p, 6Δ)`. As in the row, the bound uses a tested point of the ORIGINAL chart: no nearest point is assumed
-(an almost-nearest point of `A` lies in `B(p, 190Δ)`), no model image, continuity or properness is used.
-This is the unconditional metric piece of LFR28 (whose remaining steps wait for LFR14 data and other rows).
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
@@ -94,4 +82,4 @@ theorem coarseBorder_source_slab_subset_ball {Q : X → WithLp 2 (ℝ × ℝ)} {
   rw [hQp, dist_zero_right] at h
   nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstPlanes
 
-/-!
-# TCP05's pruned circle model on the boundary family (lane O-PORT-A)
-
-The model `K_i ∘ Φ_i` of the circle stage of `port_circle_interior_table_BAUGP` (PortTargets
-v3.1) on the generic boundary family: `Φ_i = tcpModelGraph_BAUGP …` (TCP05's model graph with the
-ACTUAL support lists of `D_i = B(i, 10ρ(i))` and TCP05's comparison data), pruned by CFS27's
-`K_i = π_{keep(ρ(i))}` (`firstKeepTags_GAF5_BAUGP`). Closed twin: the model of
-`exists_firstStagePlanes_PLN` (`Fibration/ActualStageFirstPlanes.lean`), i.e.
-`tcp05_pruned_explicit_PLN` applied to `tcpModelGraph`; here through the boundary ports
-`tcp05_row_table_PLN_BAUGP` / `tcp05_pruned_explicit_PLN_BAUGP`.
-
-* `tcpPrunedModel_BPC`: the pruned model (a definition at the level of the generic family, so that
-  every statement about it carries the decidable-equality instance of the ported rows);
-* `tcpPrunedModel_marker_BPC`: a retained marker with `ρ(c_a) ≤ ρ(i)/2` has a zero block;
-* `tcp05_pruned_point_BPC`: TCP05's table at `i` ⟹ the pruned model is smooth, has the own block
-  `(a, 1)`, `C²` bounds `≤ C`, (TG) on the threshold-`8` core, zero deleted markers and zero
-  scale derivative.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +9,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -51,9 +32,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Lmax τ γ vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 open Classical in
-/-- **The pruned circle model** `K_i ∘ Φ_i`: TCP05's model graph at `i` with the actual support
-lists and the comparison data `A_c, c_c, A₁, c₁, B_τ, c_τ`, pruned by CFS27 at the reference radius
-`ρ(i)`. -/
 def tcpPrunedModel_BPC
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
@@ -65,8 +43,6 @@ def tcpPrunedModel_BPC
     tcpModelGraph_BAUGP L Z i (tcpListedTags_BAUGP L Z i) (tcpListedEdges_BAUGP L i) Ac cc A1 c1
       Bτ cτ
 
-/-- **CFS27's deleted blocks**: a retained marker with `ρ(c_a) ≤ ρ(i)/2` has a zero block in the
-pruned model. -/
 theorem tcpPrunedModel_marker_BPC
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
@@ -91,31 +67,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instMetricN_BPC
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instChartedN_BPC
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instMetricC_BPC
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
-/-- **TCP05's table at one circle reference, pruned** (`tcp05_pruned_explicit_PLN_BAUGP` for the
-explicit model `tcpModelGraph_BAUGP` with the actual lists): from the `C²` bounds and (TG) of the
-model graph at `j` (the conclusion of `tcp05_row_table_PLN_BAUGP` at `j`), the pruned model
-`tcpPrunedModel_BPC` is smooth, has the own block `(a, 1)`, `C²` bounds `≤ C`, (TG) on
-`B(j, 200ρ(j)) ∩ {‖η_j‖ ≤ 8}`, derivative annihilated by every marker with `ρ(c_a) ≤ ρ(j)/2`, and
-zero scale derivative. -/
 theorem tcp05_pruned_point_BPC
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂)

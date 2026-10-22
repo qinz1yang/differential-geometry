@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthDriverGuarded2P6HK
 
-/-!
-# DRVWIRE G1：guarded2 driver 的子列重索引孪生（`_DW`）
-
-HARNACK `exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_P6HK` 的前提表**逐字**，结论加强为
-hres 核 `hDext` 合取所用的"任意子列再取子列"形：
-`∀ φ, StrictMono φ → ∃ ψ, StrictMono ψ ∧ ∀ T > 0, DepthExtendable Hs ts ys R (φ ∘ ψ) T`。
-证明：driver 作用于子列数据 `(ind ∘ φ, c ∘ φ, …)`；`n` 显式的下界由 `n ≤ φ n` 单调传递，
-`∀ᶠ` 前提沿 `φ → ∞` 传递，`DepthExtendable (H ∘ φ) … ψ ≡ DepthExtendable H … (φ ∘ ψ)`（定义等）。
-**无新 binder**（前提逐字为 driver 前提）。生成器 `build-logs/scratch/DRVWIRE/gen/g1.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,33 +9,30 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- 数值（`_DW`）：`n ≤ m` ⇒ `1/(m+1) ≤ 1/(n+1)`。 -/
 theorem one_div_succ_anti_DW {n m : ℕ} (h : n ≤ m) :
     1 / ((m : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
   one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right h 1)
 
-/-- 数值（`_DW`）：`n ≤ m` ⇒ `(n+1)·max(n+1, Q) ≤ (m+1)·max(m+1, Q)`。 -/
 theorem succ_mul_max_mono_DW {n m : ℕ} (h : n ≤ m) (Q : ℝ) :
     ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ ((m : ℝ) + 1) * max ((m : ℝ) + 1) Q := by
   have h1 : (n : ℝ) + 1 ≤ (m : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right h 1
   have h0 : (0 : ℝ) ≤ (n : ℝ) + 1 := by positivity
   exact mul_le_mul h1 (max_le_max h1 le_rfl) (h0.trans (le_max_left _ _)) (h0.trans h1)
 
-/-- **driver 子列重索引孪生（`_DW`）**：前提 = guarded2 driver 逐字；结论 = `hDext` 的 `∀ φ ∃ ψ` 形。 -/
 theorem forall_subseq_depthExtendable_of_guarded2_DW
     {P : OrientedThreeStage.{u}}
     {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ind : ℕ → ℕ)
     (c : ℕ → ℝ)
     (hc : ∀ n, 0 < c n)
@@ -158,7 +144,7 @@ theorem forall_subseq_depthExtendable_of_guarded2_DW
     (r : ℕ → ℝ)
     (hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (ts n : ℝ))
     (htime : ∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ᶠ n in atTop, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
+    (hsmall : ∀ᶠ n in atTop, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
     (hclock : ∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {pF : CutoffParameters}
@@ -261,7 +247,7 @@ theorem forall_subseq_depthExtendable_of_guarded2_DW
               (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage τ) τ) zz b))
     {rX : ℝ}
     (hrX : 0 < rX)
-    (hsmallX : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) rX)
+    (hsmallX : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) rX)
     (hclockX : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (hRa : ∀ n, 1 ≤ R n * aSeed n)
     (T₀X : ℕ → ℝ)
@@ -316,4 +302,4 @@ theorem forall_subseq_depthExtendable_of_guarded2_DW
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

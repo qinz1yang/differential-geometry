@@ -1,9 +1,8 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.DeTurckNonlinearity
 
-
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
@@ -84,4 +83,4 @@ theorem deTurckRHSSection_ccTensorBilinSymm_eq_deTurckRicciRHS
   rw [deTurckRicciRHS_symm (I := I) g_bg g x w v]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

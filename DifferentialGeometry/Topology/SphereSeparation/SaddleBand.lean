@@ -485,5 +485,4 @@ theorem exists_ambient_isotopy_saddle_band_of_excellent {e : SphereTwo → Eucli
   exact ⟨s, hs, hsη, Φ, hΦ, hΦi, hΦ0, hregular, hcritical, hhessian, hpgerm, hgerm,
     hnewnd, hnewinj, hsupport, hband⟩
 
-
 end DifferentialGeometry.Topology.SphereSeparation

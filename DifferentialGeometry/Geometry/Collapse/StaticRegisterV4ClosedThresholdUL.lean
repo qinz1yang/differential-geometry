@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -24,19 +24,15 @@ theorem psi_bij_UL (x : M.X) :
     Function.Bijective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model M.ψ x) :=
   (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective
 
-/-- The orientation of the universe-`0` carrier of a closed model: the pullback of the member's
-orientation along `ψ`. -/
 def orientation_UL : ManifoldOrientation (𝓡 3) M.X 3 :=
   Topology.Manifold.manifoldOrientationPullback (𝓡 3) W.model finrank_euclideanSpace_fin M.ψ
     M.ψ.contMDiff M.psi_bij_UL W.orientation
 
-/-- The universe-`0` compact carrier of a closed model. -/
 abbrev carrier_UL : CompactCarrier.{0} where
   kind := .closed
   Carrier := M.X
   orientation := M.orientation_UL
 
-/-- `ψ` as a diffeomorphism of the universe-`0` carrier onto the member. -/
 def psi_UL : M.carrier_UL.Carrier ≃ₘ⟮M.carrier_UL.model, W.model⟯ W.Carrier := M.ψ
 
 theorem psi_UL_preservesOrientation :
@@ -79,9 +75,6 @@ theorem closedCollapseHypotheses_UL {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
 
 end ClosedModel
 
-/-- **The auxiliary closed gate output lifts from universe `0` to every universe**: lower the
-member to a universe-`0` carrier through its closed model, apply the universe-`0` statement, lift
-the Raw presentation along `ψ` (`liftAlong_UL`) or pull back the nonnegative metric along `ψ⁻¹`. -/
 theorem closed_aux_univ_UL {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hDI : ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier),
@@ -104,17 +97,13 @@ theorem closed_aux_univ_UL {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
   · exact Or.inr ⟨hcol.1, Diffeomorph.pullbackMetricCross g₀ M.psi_UL.symm,
       sectionalBoundedBelow_pullbackMetricCross g₀ M.psi_UL.symm hg₀⟩
 
-/-- **The closed endpoint input at every universe** (the admitted
-`exists_closed_graph_threshold_of_finite_scales_disj.{u}` without its positivity hypothesis on
-`A`; the verbatim form with `hA` is the consumer example): `a01_of_closed_final_A01` is the
-universe-`0` theorem; the threshold `w₀` is the same for every `u`. -/
 theorem a02_closed_univ_UL (K : ℕ) (hK : staticDerivativeOrder ≤ K) (A : ℝ → ℝ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
-            ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   obtain ⟨w₀, hw₀, hwu, hDI⟩ := pbr03_threshold_final_FCW K hK (fun w => max (A w) 1)
     (fun _ _ => lt_max_of_lt_right one_pos)

@@ -19,7 +19,6 @@ private theorem mfderiv_add_const_real {f : M → ℝ} {x : M}
   change (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (f + (fun _ : M => b)) x) = _
   erw [mfderiv_add hf mdifferentiableAt_const,mfderiv_const,add_zero]
 
-
 theorem isCriticalPointAt_iff_of_eventuallyEq_add_const {f g : M → ℝ} {x : M} {b : ℝ}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (h : g =ᶠ[𝓝 x] (fun y => f y + b)) :
     IsCriticalPointAt I g x ↔ IsCriticalPointAt I f x := by
@@ -27,7 +26,6 @@ theorem isCriticalPointAt_iff_of_eventuallyEq_add_const {f g : M → ℝ} {x : M
     (h.mfderiv_eq.trans (mfderiv_add_const_real hf b)))
 
 variable [IsManifold I ∞ M]
-
 
 theorem chartHessianAt_eq_of_eventuallyEq_add_const {f g : M → ℝ} {x : M} {b : ℝ}
     (hx : I.IsInteriorPoint x) (h : g =ᶠ[𝓝 x] (fun y => f y + b)) :
@@ -51,7 +49,6 @@ theorem chartHessianAt_eq_of_eventuallyEq_add_const {f g : M → ℝ} {x : M} {b
   congr 1
   ext v w
   exact congrArg (fun L : E →L[ℝ] E →L[ℝ] ℝ => L v w) hD
-
 
 theorem isNondegenerateCriticalPointAt_iff_of_eventuallyEq_add_const
     {f g : M → ℝ} {x : M} {b : ℝ}

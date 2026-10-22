@@ -1,37 +1,14 @@
 import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
 
-/-!
-# Admission (b), hyperbolic branch
-
-Lane K17b (chapter 6 design v2, §1 (b); decisions D5, D7). Admission (b) of
-`GM/Refinement.lean` starts from a torus decomposition `D` of a closed `M` with incompressible
-tori whose pieces are hyperbolic or graph pieces; its conclusion is `Geometrizes M`.
-
-* Relative output of a hyperbolic piece (D5). A hyperbolic piece is never cut: its relative
-  output is the piece itself, as the compact carrier `componentCarrier D.carrier D.components i`
-  with its own collars. `componentGeometry` moves an interior geometry of the piece to the whole
-  interior of that carrier and `pieceGeometry` moves it back (both through X12's
-  `componentInteriorDiffeomorph`), keeping the model (`componentGeometry_model`,
-  `pieceGeometry_model`). Geometries on all component carriers reassemble along `D` itself
-  (`geometryOfComponents`, `geometricDecompositionOfComponents`); no metric matching is needed.
-* All pieces geometric. The decomposition `D` with any geometry on its pieces is a geometric
-  decomposition of `M` (`TorusDecomposition.toGeometricDecomposition`), so in the all-hyperbolic
-  case the conclusion of (b) follows from `IsPrime M` alone
-  (`exists_prime_geometric_decomposition_of_isPrime_of_geometry`).
-* No tori. With `D.boundary.count = 0` there is one piece; a hyperbolic one makes `M` prime and
-  geometric by K17 and K18 (`exists_prime_geometric_decomposition_of_zeroCut_of_hyperbolic`,
-  with the hyperbolic piece given as an existential).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Topology.TorusDecomposition
+namespace DifferentialGeometry.Topology.TorusDecomposition
 
 universe u
 
@@ -40,14 +17,14 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 def componentGeometry (i : Fin D.components.count)
     (g : D.carrier.InteriorGeometry (D.components.piece i)) :
     (componentCarrier D.carrier D.components i).InteriorGeometry ⊤ :=
-  GC.Seifert.transportInteriorGeometry
-    (GC.Seifert.componentInteriorDiffeomorph D.carrier D.components i) g
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.transportInteriorGeometry
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.componentInteriorDiffeomorph D.carrier D.components i) g
 
 def pieceGeometry (i : Fin D.components.count)
     (g : (componentCarrier D.carrier D.components i).InteriorGeometry ⊤) :
     D.carrier.InteriorGeometry (D.components.piece i) :=
-  GC.Seifert.transportInteriorGeometry
-    (GC.Seifert.componentInteriorDiffeomorph D.carrier D.components i).symm g
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.transportInteriorGeometry
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.componentInteriorDiffeomorph D.carrier D.components i).symm g
 
 theorem componentGeometry_model (i : Fin D.components.count)
     (g : D.carrier.InteriorGeometry (D.components.piece i)) :
@@ -86,9 +63,9 @@ def geometricDecompositionOfComponents
     GeometricDecomposition M :=
   D.toGeometricDecomposition incompressible (D.geometryOfComponents G)
 
-end GC.Topology.TorusDecomposition
+end DifferentialGeometry.Topology.TorusDecomposition
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -117,4 +94,4 @@ theorem exists_prime_geometric_decomposition_of_zeroCut_of_hyperbolic
   obtain ⟨g, hg⟩ := hyperbolic
   exact exists_prime_geometric_decomposition_of_zeroCut_hyperbolic M D h i g hg
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

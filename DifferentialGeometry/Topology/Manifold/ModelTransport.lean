@@ -9,12 +9,10 @@ namespace DifferentialGeometry.Manifold
 variable {H H' M : Type*} [TopologicalSpace H] [TopologicalSpace H']
   [TopologicalSpace M] [ChartedSpace H M]
 
-
 @[instance_reducible]
 def chartedSpaceTransHomeomorph (e : H ≃ₜ H') : ChartedSpace H' M :=
   let _ : ChartedSpace H' H := e.toOpenPartialHomeomorph.singletonChartedSpace (by simp)
   ChartedSpace.comp H' H M
-
 
 theorem chartAt_transHomeomorph (e : H ≃ₜ H') (x : M) :
     let _ := chartedSpaceTransHomeomorph (M := M) e

@@ -31,8 +31,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -325,8 +323,6 @@ private theorem supporting_segment
     rw [hqd, dist_comm] at hlip
     linarith
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -400,8 +396,6 @@ private theorem gInner_smul_right (g : SmoothRiemannianMetric I M) (x : M) (c : 
     (a b : TangentSpace I x) : g.inner x a (c • b) = c * g.inner x a b := by
   rw [(g.inner x a).map_smul c b, smul_eq_mul]
 
-
-
 private theorem angle_lower_bound {rho sp th r c : ℝ} (hr : 0 < r) (hc : 0 < c)
     (hrho1 : 0 < rho) (hrho2 : rho < r) (hsp1 : 0 < sp) (hsp2 : sp < 2)
     (hth : th < -(r * c / 2)) : c / 4 ≤ -rho⁻¹ * (sp⁻¹ * th) := by
@@ -436,8 +430,6 @@ private theorem dist_le_of_hinge {d rho t κ κ' : ℝ} (hd : 0 ≤ d) (hrho : 0
   by_contra hcon
   push Not at hcon
   nlinarith
-
-
 
 private theorem exists_mem_of_acute_unit
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)

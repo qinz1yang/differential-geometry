@@ -125,7 +125,6 @@ theorem exists_two_ended_slab_collar_matching
         ring
     exact hh.trans (congrArg P₁ he)
 
-
 theorem exists_double_slab_collar_matching
     (a c : PartialDiffeomorph SphereCylinderModel I SphereCylinder M ∞)
     (f : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)

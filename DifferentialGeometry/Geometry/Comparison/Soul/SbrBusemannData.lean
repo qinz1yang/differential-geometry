@@ -70,7 +70,6 @@ theorem busemann_sublevel_nonempty_iff
     obtain ⟨p, hp, _hmin⟩ := exists_busemann_minimum_of_proper c hproper hbelow
     exact ⟨p, hp.le.trans ha⟩
 
-
 theorem busemann_sublevel_mono (c : ℝ≥0 → X) :
     Monotone (fun a : ℝ => {x : X | busemann c x ≤ a}) := by
   intro a b hab x hx

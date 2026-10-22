@@ -5,9 +5,9 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.S
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 

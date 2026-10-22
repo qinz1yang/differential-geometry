@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set Function Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -272,7 +272,7 @@ theorem lExp_pull
       Phi (lExp (solutionOnPullback (I := I) S Phi) T x Z tau) := by
   exact lRegularizedCurve_pull (I := I) S hS Phi T x Z (Real.sqrt tau)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -284,7 +284,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -326,14 +326,14 @@ theorem lRegularizedAccel_pullback
         (4 * s) • ricciSharp g (Φ x) (mfderiv I J Φ x v)
   rw [map_sub, map_smul, map_smul, hgrad, ricciSharp_pullbackMetricCross]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 end
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
@@ -379,7 +379,6 @@ theorem IsLRegularizedGeodesicOn.comp_diffeomorph
     rw [hacc, lRegularizedAccel_pullback] at hnat
     simpa only [← lVelocity_comp_diffeomorph, Function.comp_def] using hnat.symm
 
-
 theorem isLRegularizedGeodesicOn_pullback_iff
     (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)
     {T : ℝ} {alpha : ℝ → M} {K : Set ℝ} :
@@ -398,6 +397,6 @@ theorem isLRegularizedGeodesicOn_pullback_iff
     rw [heq] at h'
     exact h'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

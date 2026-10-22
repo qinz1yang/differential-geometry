@@ -68,7 +68,6 @@ theorem continuous_coneDistance {Y : Type*} [PseudoMetricSpace Y] :
   unfold coneDistance
   fun_prop
 
-
 theorem coneDistance_self {Y : Type*} [PseudoMetricSpace Y] (x : ℝ × Y) :
     coneDistance x x = 0 := by
   unfold coneDistance

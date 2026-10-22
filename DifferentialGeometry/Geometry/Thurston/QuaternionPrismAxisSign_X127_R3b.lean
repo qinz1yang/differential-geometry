@@ -5,10 +5,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry
-open GC.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
 
-namespace GC.Geometry.QuaternionPrismAxisSignX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
 
 local notation "QH" => Quaternion ℝ
 local notation "UQ" => unitary (Quaternion ℝ)
@@ -72,4 +72,4 @@ theorem value_normalizes_axisI_X127 (n : ℕ) [NeZero n]
                 (characterQ_X127 n i : QH)) := by noncomm_ring
             _ = -axisI_X127 := by rw [ha]
 
-end GC.Geometry.QuaternionPrismAxisSignX127
+end DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127

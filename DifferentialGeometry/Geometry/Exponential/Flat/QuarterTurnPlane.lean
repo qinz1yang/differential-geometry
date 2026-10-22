@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 
-/-!
-A positive nontrivial involution negates the plane orthogonal to its fixed axis. The square
-of an actual fourfold positive rotation therefore negates that perpendicular plane.
--/
-
 set_option autoImplicit false
 
 noncomputable section

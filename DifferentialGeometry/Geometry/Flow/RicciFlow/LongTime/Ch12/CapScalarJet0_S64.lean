@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapWindowZCMain_S64
 
-/-!
-# CH12-S64, group 2b: `R ≤ 9 |K|` from the order-0 jet `|Rm|² ≤ K²` (public re-proof of the private
-`metricScalarAt_le_of_curvDerivNormSq_zero_le` of `TracedRegionAncientLimitTimeControl.lean`).
-Used by K-cap step (iii): the kernel's jets at order 0 (`curvDerivNormSq 0 L.metric (φ w) ≤ q² B₂`,
-`‖w‖ ≤ r`) give `R(z) ≤ 9 √B₂ q` on the flowed window image.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,13 +9,13 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGe
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem metricScalarAt_le_nine_abs_of_curvDerivNormSq_zero_S64 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -40,4 +33,4 @@ theorem metricScalarAt_le_nine_abs_of_curvDerivNormSq_zero_S64 {M : Type*} [Topo
   norm_num at h1
   exact h1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

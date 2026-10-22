@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
-/-!
-# FC08 on a Riemannian manifold: supports meeting a ball (EGP02, TCP01, SGP01 counts)
-
-Blueprint `master207B.tex`, FC08 (`lem:fibration-ball-packing`, lines 448–490) and its use in
-EGP02 (4845–4895), TCP01 (5250–5309) and SGP01 (4353–4408). On a compact connected Riemannian
-manifold with `ρ` `Λ`-Lipschitz, `Λ max(R, C) ≤ 1/4`, a family with pairwise disjoint cores
-`ball (c j) (a ρ (c j))` and supports `S j ⊆ closedBall (c j) (C ρ (c j))`, and the Ricci bound
-`Ric ≥ (n-1)(-(q/ρ(c j))²)` on the WHOLE enlarged ball `ball (c j) (4 (R + 2C + a) ρ (c j))` of every
-index whose support meets `ball p (R ρ p)`, the number of such indices is at most
-`V_q(4 (R + 2C + a)) / V_q(a)`. The scaled corollary (`R, C, a` proportional to `Δ`, curvature
-`q/Δ`) has a bound independent of `Δ`, which is FC08's early multiplicity constant.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +26,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 open _root_.Metric DifferentialGeometry.Integral.Measure
 
-/-- FC08 on a compact Riemannian manifold, meeting-ball form. -/
 theorem ncard_supports_meeting_ball_le_of_ricci_bound
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
@@ -68,7 +54,7 @@ theorem ncard_supports_meeting_ball_le_of_ricci_bound
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm x y ▸ Iff.rfl
-  apply GC.MetricGeometry.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
+  apply DifferentialGeometry.MetricGeometry.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
     (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le) hbudget hS hdisj p
   · intro j _ _
     exact ENNReal.toReal_pos (measure_ball_pos μ (c j) (mul_pos ha (hρpos (c j)))).ne'
@@ -88,8 +74,6 @@ theorem ncard_supports_meeting_ball_le_of_ricci_bound
       (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le)] at hcmp'
     simpa only [D, Measure.real] using hcmp'
 
-/-- The scaled form used by the edge and slim lists: radii `R' Δ, C' Δ, a' Δ` and curvature
-`Ric ≥ (n-1)(-(q/(Δ ρ))²)` give a bound independent of `Δ`. -/
 theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
@@ -121,10 +105,6 @@ theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound
     mul_div_mul_left _ _ (pow_ne_zero _ hΔ.ne')] at h
   exact h
 
-/-- EGP02's whole-list count: edge supports (radius `15 Δ`) and slim supports (radius `901002 Δ`)
-meeting `D = ball p (20 Δ ρ p)`, with the selected disjoint `Δ ρ / 3` cores and FC08's curvature bound
-`Ric ≥ (n-1)(-(Δ ρ(c j))⁻²)` on each WHOLE enlarged ball, number at most `N_†`, a constant independent of
-`Δ`, the noncollapse and the total number of charts. -/
 theorem edge_comparison_list_card_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ιe ιs : Type*} (Je : Finset ιe) (Js : Finset ιs) (ce : ιe → M) (cs : ιs → M)
@@ -164,7 +144,6 @@ theorem edge_comparison_list_card_le
   exact add_le_add he hs
 
 omit [MetricSpace M] [ConnectedSpace M] [CompactSpace M] in
-/-- Fewer indices meet a smaller set. -/
 theorem ncard_meeting_le_of_ball_subset {κ : Type*} (J : Finset κ) (S : κ → Set M) {D D' : Set M}
     (hD : D ⊆ D') :
     ({j | j ∈ J ∧ (S j ∩ D).Nonempty}.ncard : ℝ) ≤ {j | j ∈ J ∧ (S j ∩ D').Nonempty}.ncard := by
@@ -175,9 +154,6 @@ theorem ncard_meeting_le_of_ball_subset {κ : Type*} (J : Finset κ) (S : κ →
     J.finite_toSet.subset (fun j hj => hj.1)
   exact_mod_cast Set.ncard_le_ncard hsub hfin
 
-/-- TCP01's whole-list count around `D = ball p (10 ρ p)`: circle supports (radius `10`, cores `ρ/3`,
-`Ric ≥ (n-1)(-ρ(c j)⁻²)`), and edge/slim supports counted, as in the blueprint, on the larger ball
-`ball p (10 Δ ρ p)` with the edge/slim data of FC08. The bound is independent of `Δ`. -/
 theorem two_stratum_list_card_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι₂ ιe ιs : Type*} (J₂ : Finset ι₂) (Je : Finset ιe) (Js : Finset ιs)

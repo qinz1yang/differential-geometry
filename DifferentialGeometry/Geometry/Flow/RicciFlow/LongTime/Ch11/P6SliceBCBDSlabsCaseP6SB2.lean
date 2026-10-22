@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceScalarL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDProtCP6SB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalStaySeqP6SP
 
-/-!
-# G1-C：G5 `hslabs` 槽 ⇐ (SEP-ρ⁺) + 天花板级先验供给（O-CH11-SLICE-BCBD2 G8，后缀 `_P6SB2`）
-
-G1-B 的 stay 路径残余，按 lead 裁定改走两分情形 + (SEP-ρ⁺)（HNOT-LOCALDT 统一陈述，窗口析取形；本文件只用
-左支）。记号 `Q n := max (n + 1) (ρs n (t n))⁻²`（CORE-DESIGN 天花板阈值）；先验供给 =
-`EventSlabsDerivative Ctime′ (Q n)`（`TimeDerivativeSupply_C11E` 同形；**阈值 = Q n，天花板级**）。
-`hslabs` 是 trace 点 `x_v` 上的逐点陈述，按 `x_v` 分三种情形：
-* (A) `R(v, x_v) > Q`：先验供给逐点直接给（不经 stay、不经 (SEP′)）；
-* (B) `R(v, x_v) ≤ Q` 且 `R(t, z) > 2Q`：不可能——G7 `scalar_gt_of_time_local_derivative_control_P6SB2`
-  （TimeLocal clipped reciprocal 公开孪生）沿 trace 给 `R(v, x_v) > Q`；
-* (C) `R(v, x_v) ≤ Q` 且 `R(t, z) ≤ 2Q`：CXJD stay（`stay_cstar_prefix_sepRho_P6SB2`，SLTPROD G3b 孪生，
-  保护由 G1 guarded producer 生产）+ hgood 时间分量（SLTPROD G1 单实例核）；`Qb·R ≤ 2Q`，被跨越 record 的
-  分离 `2·max(3/r², 4Q) < S` ⇐ (SEP-ρ⁺) 左支 `(n+1)·Q ≤ S` + `n + 1 ≥ 9` + `n + 1 ≥ 6/r² + 1`
-  （eventually）；
-  records 用 kernel `recordsK` 限制到 `v` 之后（`T₀ ≤ σ − B/R` eventually）。
-主定理 **`ObservedHistory.hslabs_of_sepRho_supply_P6SB2`**：结论 = SLTPROD G1
-`hslabsLoc_cstar_of_hgood_P6SP` 结论逐字 = G5 `sliceBCBD_kernel_fresh_theta_ev_P6SB` 内 `hslabs` 的类型。
-前提无 `hprotC`，X-records 族只留 `hOldX`。PROVISIONAL[(SEP-ρ⁺)、先验供给（阈值 Q n）]。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,19 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- **先验供给 ⇒ TimeLocal 型逐点导数界（`_P6SB2`，PROVED）**：`EventSlabsDerivative C q (last)`、
-`activeStage t < last` ⇒ 沿 `[a, t]` 的 trace 上 `q < R` 处 `|∂R| ≤ C·R²`（`stageMetric` 形）。 -/
 theorem hbound_of_eventSlabs_P6SB2 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
     (hslab : K.EventSlabsDerivative C q (Fin.last K.eventCount))
     {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
@@ -88,7 +66,6 @@ theorem hbound_of_eventSlabs_P6SB2 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {
     exact hslab e (Fin.castSucc_lt_last e) _ v ⟨htm, hv2⟩ hqm
   exact hgen _ he _ _ htv hq
 
-/-- prefix trace ⇒ history trace（SLTPROD G3b 证明内构造的公开化，`_P6SB2`，PROVED）。 -/
 theorem exists_historyTrace_of_prefix_P6SB2 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hact : K.toHistory.activeStage σ = j.castSucc)
     (i : Fin (K.prefixAt j.castSucc).eventCount)
@@ -132,8 +109,6 @@ theorem exists_historyTrace_of_prefix_P6SB2 (K : RetainedCoreHistory.{u}) (j : F
   exact (heq_of_eq e1).trans (ofPrefix_point_heq_P6SP K j.castSucc Btr i.castSucc hf
     (Fin.le_last _) _ (by rw [hvact]; rfl) (hfn.trans (K.toHistory.activeStage_mono le_rfl)) hnl)
 
-/-- **情形 (B) 排除（`_P6SB2`，PROVED）**：先验供给（阈值 `Q`）+ 端点 `R(σ, z) > 2Q` +
-`Ctime·R(σ, z)·(σ − v′) ≤ 1/2` ⇒ prefix trace 点 `R(v′, x) > Q`。 -/
 theorem scalar_gt_of_slabs_prefix_P6SB2 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q : ℝ}
     (hQ : 0 < Q) (hslab : K.EventSlabsDerivative C Q (Fin.last K.eventCount))
     (j : Fin K.eventCount) (σ : Icc (0 : ℝ) K.toHistory.horizon)
@@ -170,15 +145,12 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **情形 (C) 的 stay（`_P6SB2`，PROVED）**：SLTPROD G3b `stay_cstar_prefix_of_firstExit_P6SP` 的孪生，
-`hprotC` 不再是前提——由 G1 guarded producer 生产；records 用 kernel `recordsK` 限制到 `v′` 之后；输入是被跨越 record
-的 scale 分离 `hscaleK`（`Qb·R` 形，由主定理从 (SEP-ρ⁺) 推出）与单 record 窗口排除 `hncK`。结论 = G3b 逐字。 -/
 theorem stay_cstar_prefix_sepRho_P6SB2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T Kc ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (hσt : (σ : ℝ) = t) (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -306,9 +278,6 @@ theorem stay_cstar_prefix_sepRho_P6SB2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       A rec' hDm (fun e he w hw => hncK e (hT₀v.trans he) w hw)
       (fun e he b hve he4 => hscaleK e (hT₀v.trans he) b hve he4)) hdσ hnum
 
-/-- **G5 `hslabs` 槽 ⇐ (SEP-ρ⁺) + 天花板级先验供给（`_P6SB2`，PROVISIONAL[(SEP-ρ⁺)、先验供给（阈值
-`Q n = max(n+1, ρ̃⁻²)`）]）**：结论 = SLTPROD G1 `hslabsLoc_cstar_of_hgood_P6SP` 结论逐字（= G5 内 `hslabs`
-类型）。三情形 (A)/(B)/(C) 见模块注释；前提无 `hprotC`，X-records 族只留 `hOldX`。 -/
 theorem hslabs_of_sepRho_supply_P6SB2 {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
@@ -341,7 +310,7 @@ theorem hslabs_of_sepRho_supply_P6SB2 {eps C1' C2' : ℝ}
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -466,13 +435,13 @@ theorem hslabs_of_sepRho_supply_P6SB2 {eps C1' C2' : ℝ}
   by_cases hA : max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ <
       (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
         (Btr.point i.castSucc hf (Fin.le_last _))
-  · -- (A) 天花板以上：先验供给逐点
+  ·
     exact hslabK n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i)
       (Fin.castSucc_lt_last _) _ v ⟨hv.1, hv.2⟩ hA
   · push Not at hA
     by_cases hB : 2 * max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ <
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z
-    · -- (B) 不可能：trace 下界
+    ·
       exfalso
       have hRz : (t n - v) * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           1 / (2 * max (Ctime' : ℝ) 1) :=
@@ -490,7 +459,7 @@ theorem hslabs_of_sepRho_supply_P6SB2 {eps C1' C2' : ℝ}
       have hgt := (K n).scalar_gt_of_slabs_prefix_P6SB2 hQ0 (hslabK n) (j n) (σ n) hact i first hf
         z Btr v' hv.1 hv.2 hvs (by rw [hσ n]; exact hB) htime
       exact absurd hgt (not_lt.mpr hA)
-    · -- (C) 天花板以下：CXJD stay（保护由 guarded producer + (SEP-ρ⁺) 付）+ hgood
+    ·
       push Not at hB
       obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max
           (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z / R n) Cg) 1 := ⟨_, rfl⟩
@@ -566,4 +535,4 @@ theorem hslabs_of_sepRho_supply_P6SB2 {eps C1' C2' : ℝ}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

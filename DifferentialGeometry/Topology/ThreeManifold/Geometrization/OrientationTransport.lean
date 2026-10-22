@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 def CompactCarrier.opposite (C : CompactCarrier.{u}) : CompactCarrier.{u} :=
@@ -146,4 +146,4 @@ theorem geometrizes_of_diffeomorph
         Diffeomorph.preservesOrientation_opposite hf
     exact geometrizes_of_orientedDiffeomorph (M := M.opposite) (N := N) ⟨f, hp⟩ ⟨C.opposite⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

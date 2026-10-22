@@ -2,41 +2,15 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimBaseDomain
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0507Slim
 import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 
-/-!
-# ZSP04, closed side: the slim bundle structure (S0) on the chain (draft 74 §5.2 D, D74-10)
-
-Lane C14-EDP-FDCf (successor of C14-EDP-FDCe; interfaces FROZEN in
-`build-logs/resume/state-C14-EDP-FDCe.md`). Blueprint `master207B.tex`, ZSP04 (B:6531–6595):
-"over each arc component of `D₃` the slim piece is `I × S²` or `I × T²`". Kernel:
-`Topology/Ehresmann/SurfaceIntervalProductEFE.lean`
-(`exists_standard_surface_interval_product_EFE`).
-
-* `Gaf02ChainEJA.slimSubmersion_EFE`: `f₃ = π₃ ∘ E` as a `ProperSmoothSurfaceSubmersion_EFE` over
-  the closed slim atlas `slimAtlas_ZSP35` (G10). Regions: the marked chart set of `i` cut by the
-  (full-norm) GAF47 ratio piece of `i` or by the complement of the (compact) image of `f₃`; over
-  the image the region is the ratio piece, where GAF-C's `gaf07_slim_submersion_GAFC` gives the
-  submersion of `g_i = κ_i ∘ f₃`; off the image the submersion clause is vacuous.
-* `Gaf02ChainEJA.standard_whole_fibre_EFE` (final family): every whole fibre over `Bs` is a
-  `StandardWholeSurfaceFibre_EFE` of `ClosureSphere` or `Torus` (GAF-C's
-  `gaf07_slim_whole_fibre_standard_GAFC`, SLIM-STD).
-* `Gaf02ChainEJA.slim_arc_product_EFE`: over every smooth regular embedded base arc in `Bs`, the
-  whole preimage is `S² × I` or `T² × I` (`WholeSurfaceIntervalProduct_EFE`).
-* `Gaf02ChainEJA.zsp04_bundle_EFE`: ZSP04's `K₃, D₃ = K₃ ∩ C₃` (G15) with the interval products over
-  every ARC of `D₃` and over every proper sub-arc of every LOOP of `D₃` (the global mapping torus
-  with its monodromy and E4a–c wait on D74-12; not assumed).
-
-Consumer: `zsp04_bundle_C14Z_EFE`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -66,8 +40,6 @@ section Submersion
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {cadj : ℝ}
 
-/-- The submersion region of the slim chart `i`: the marked chart set of `i` cut by the GAF47
-ratio piece of `i` or by the complement of the image of `f₃`. -/
 def slimRegion_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (i : P.slim.finite_centres.toFinset) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
@@ -97,15 +69,12 @@ private theorem contMDiff_comp_endomorphism_EFE {Y F : Type}
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, F) ∞ (L ∘ f) :=
   L.contMDiff.comp hf
 
-/-- `f₃ = π₃ ∘ E` is smooth. -/
 theorem contMDiff_slimMap_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
       C.slimMap_ZSP35 := by
   exact contMDiff_comp_endomorphism_EFE
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection C.toChain.stage_smooth.2.2
 
-/-- **`f₃` as a proper smooth surface submersion over the closed slim atlas** (draft 74 §5.2 D,
-`ProperSmoothSurfaceSubmersion74`; base `Bs = W₃ ∩ R₃`, atlas `slimAtlas_ZSP35`). -/
 def slimSubmersion_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     ProperSmoothSurfaceSubmersion_EFE 𝓘(ℝ, E3) X P.slim.finite_centres.toFinset
       C.slimBs_ZSP35 where
@@ -171,8 +140,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **Every whole slim fibre over `Bs` is standard** (SLIM-STD on the final family, `K ≥ 5`): it is
-a `StandardWholeSurfaceFibre_EFE` of the standard `ClosureSphere` or of the standard `Torus`. -/
 theorem standard_whole_fibre_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -186,9 +153,6 @@ theorem standard_whole_fibre_EFE
   · exact Or.inl ⟨⟨f, hf, hfr⟩⟩
   · exact Or.inr ⟨⟨f, hf, hfr⟩⟩
 
-/-- **The slim piece over a base arc is `S² × I` or `T² × I`** (D74-10 on the chain): over every
-smooth regular embedded base arc `a` in `Bs` there is a standard whole fibre `F₀` over `a 0` and a
-whole interval product `F × [0, 1] → M` over `a` starting at `F₀`. -/
 theorem slim_arc_product_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) (a : SmoothEmbeddedBaseArc_EFE C.slimBs_ZSP35) :
@@ -203,11 +167,6 @@ theorem slim_arc_product_EFE
   · obtain ⟨F₀⟩ := h
     exact Or.inr ⟨F₀, exists_standard_surface_interval_product_EFE C.slimSubmersion_EFE a F₀⟩
 
-/-- **ZSP04, the slim bundle structure over `D₃`** (B:6531–6595, draft 74 §5.2 D, D74-10): ZSP04's
-`K₃, D₃ = K₃ ∩ C₃` (G15: (SK), compact smooth one-dimensional domains) such that the whole
-preimage of every ARC of `D₃` is `S² × I` or `T² × I` (a whole interval product starting at a
-standard whole fibre), and the same over every proper sub-arc `s ↦ loop j (t₀ + ℓ s)`, `0 < ℓ < 1`,
-of every LOOP of `D₃` (local products; the global mapping torus waits on D74-12). -/
 theorem zsp04_bundle_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
@@ -241,10 +200,6 @@ end Gaf02ChainEJA
 
 section Consumer
 
-/-- **Consumer: the slim interval products over `D₃` on the final family**, unpacked: for every arc
-`k` of ZSP04's `D₃ = K₃ ∩ C₃` the whole preimage `f₃⁻¹(arc k [0, 1])` is the range of a smooth
-injective map `F × [0, 1] → M` with injective differential (`F = ClosureSphere` or `Torus`) and
-`f₃ ∘ map = arc k ∘ pr₂`. -/
 theorem zsp04_bundle_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

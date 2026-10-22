@@ -2,24 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualBorderWitness
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer: FDC01's original steps (enclosure and weak-border witness) on `LocalChartPacketsC14`
-
-* `fdc01_original_steps_C14`: on the family of `LocalChartPacketsC14`, for an edge index `i` and
-  `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ` (FDC01's hypotheses without `q ∈ M₂`):
-  EDP03's enclosure `d(q, i) < 6Δρ(i)` (B:7175–7176) and an actual weak edge point `q'` with (WB)
-  (B:7201–7215), tiny `t(q')` and full original `i` cutoff at `q'`. Consumes
-  `fdc01_border_witness_FDC1`, `LocalChartFamilyE.edge_enclosure_KC` and
-  `EdgeFamily.cutoff_eq_one_of_le`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,10 +25,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **FDC01's original steps** (`LocalChartPacketsC14`): for `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`
-and `t(q) ≤ 4.01Δ`: `d(q, i) < 6Δρ(i)`, and an actual weak edge point `q'` with
-`d(q', i) < 4.1Δρ(i)`, `d(q, q') < 4.2Δρ(i)`, `|η_i(q') − η_i(q)| < Δ/100`, `t(q') < Δ/100` and
-`ζ_i(q') = 1`. -/
 theorem fdc01_original_steps_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

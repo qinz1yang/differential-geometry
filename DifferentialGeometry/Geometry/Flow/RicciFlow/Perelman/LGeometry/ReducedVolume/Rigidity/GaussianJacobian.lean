@@ -2,10 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Sm
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.MeasureTheory.Measure.OpenPos
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -133,9 +132,9 @@ theorem hasDerivAt_lReducedJacobian_zero_of_redVolume_eq_one
       (Icc_subset_Icc (sub_le_sub_left hr.2.le T) le_rfl).trans hslab
     have hvolr : redVolume S T x r = 1 := by
       apply le_antisymm
-      · exact DifferentialGeometry.PDE.RicciFlow.redVolume_le_one_of_rm
+      · exact DifferentialGeometry.RicciFlow.redVolume_le_one_of_rm
           S hS T hg x hRm r hr.1 hslabr
-      · have hmono := DifferentialGeometry.PDE.RicciFlow.redVolume_anti_of_rm
+      · have hmono := DifferentialGeometry.RicciFlow.redVolume_anti_of_rm
           S hS T hg x hRm hr.1 hr.2.le hslab
         change redVolume S T x tau ≤ redVolume S T x r at hmono
         rwa [hvol] at hmono
@@ -148,4 +147,4 @@ theorem hasDerivAt_lReducedJacobian_zero_of_redVolume_eq_one
   exact (hasDerivAt_const s (lSourceGaussian S T x Z / lSourceDensity S T x)).congr_of_eventuallyEq
     hlocal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

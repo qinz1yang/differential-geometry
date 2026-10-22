@@ -1,13 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
 
-/-!
-The homogeneous Dirichlet replacement of a unit affine function has a uniformly
-bounded gradient and a small gradient error when the coefficient is close to a
-fixed constant elliptic coefficient. Both estimates concern the same constructed
-solution and the same weak-gradient witness.
--/
-
 noncomputable section
 
 open MeasureTheory Filter Set
@@ -27,9 +20,6 @@ private theorem norm_toLp_two_eq_sqrt_integral
     (lpNorm_eq_integral_norm_rpow_toReal (μ := μ) (f := f) (p := (2 : ENNReal))
       (by norm_num) (by simp) hf.aestronglyMeasurable)
 
-/-- Construct the homogeneous weak Dirichlet solution with unit affine trace.
-The coefficient oscillation is measured against the fixed constant coefficient
-`B`; its coercivity constant controls both estimates for the selected witness. -/
 theorem exists_affine_dirichlet_solution_with_uniform_gradient_error
     (A B : EllipticCoeff 2 (Metric.ball (0 : V) 1))
     (K : Matrix (Fin 2) (Fin 2) ℝ) (hB : B.a = fun _ => K)

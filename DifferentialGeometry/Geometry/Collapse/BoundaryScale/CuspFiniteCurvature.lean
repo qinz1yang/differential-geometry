@@ -7,17 +7,6 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-# Curvature of a nearly cuspidal collar (FT, finite second-order binding)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` with `K ≥ 2` and `δ ≤ 1/2`, the curvature of
-`g` on the collar is `Cδ`-close to the model value `-1/4`, with the explicit constant
-`C = 360 + 81/2` (`cusp_metricRm04StandardAt_near_model`; at positive height by jet replacement
-through a Taylor patch, at height zero by continuity). For `0 ≤ δ ≤ 1/6408` this gives the
-sectional pinching `-1/2 ≤ sec_g ≤ -1/8` on every plane at every point of the collar
-(`cusp_sectional_pinching`), in the shape consumed by `G_consumer_clauses_of_pinching`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +15,7 @@ open Bundle Set Filter TopologicalSpace Function
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,8 +34,6 @@ private theorem cuspCurv_point_congr {W : CompactCarrier.{u}}
   subst h
   rfl
 
-/-- The model cusp metric restricted to an open set of interior points: the Riemann operator is
-bounded by `81/2` (constant curvature `-1/4`, dimension `3`). -/
 private theorem cuspCurv_hmodel (Hc : HyperbolicCusp) (P : Opens CuspHalfSpace) [T2Space P]
     [BoundarylessManifold halfCollarModel P] (x : P) (u v w : TangentSpace halfCollarModel x) :
     let r := riemannOp (LeviCivita (Hc.metric.restrictOpen P)) x u v w
@@ -89,9 +76,6 @@ private theorem cuspCurv_hmodel (Hc : HyperbolicCusp) (P : Opens CuspHalfSpace) 
   rw [← hc]
   exact h
 
-/-- **FT at positive height (G2.b, interior).** At a point of positive height of a cusp collar
-with `K ≥ 2` and `δ ≤ 1/2`, the curvature numerator of `g` on the image of a plane differs from
-the model value `-1/4 · gram` by at most `(360 + 81/2) δ |v|² |w|²`. -/
 theorem CuspEmbedding.abs_metricRm04StandardAt_add_quarter_le_of_height_pos
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (e : CuspEmbedding W g K δ X) (hK : 2 ≤ K) (hδ : δ ≤ 1 / 2)
@@ -160,8 +144,6 @@ theorem CuspEmbedding.abs_metricRm04StandardAt_add_quarter_le_of_height_pos
   refine hT.trans (le_of_eq ?_)
   ring
 
-/-- **FT on the whole collar (G2.b).** For `K ≥ 2` and `δ ≤ 1/2` the estimate holds at every
-point of the cusp domain, height zero included (continuity, `CuspFiniteBoundary`). -/
 theorem CuspEmbedding.abs_metricRm04StandardAt_add_quarter_le
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (e : CuspEmbedding W g K δ X) (hK : 2 ≤ K) (hδ : δ ≤ 1 / 2)
@@ -183,8 +165,6 @@ theorem CuspEmbedding.abs_metricRm04StandardAt_add_quarter_le
   exact cusp_metricRm04StandardAt_near_model_boundary (360 + 81 / 2) W g K δ X hK e
     (fun _ hq hz => e.abs_metricRm04StandardAt_add_quarter_le_of_height_pos hK hδ hq hz) p hp v w
 
-/-- **FT, frozen final form (interior of the collar).** One constant `C = 360 + 81/2` for all
-carriers, metrics, orders `K ≥ 2` and errors `δ ≤ 1/2`. -/
 theorem cusp_metricRm04StandardAt_near_model :
     ∃ C : ℝ, 0 < C ∧ ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ) (X : Set W.Carrier), 2 ≤ K → δ ≤ 1 / 2 →
@@ -290,9 +270,6 @@ private theorem cuspCurv_orth_curv_bounds {R α β δ : ℝ}
   · linarith only [(abs_le.mp h).1]
   · linarith only [(abs_le.mp h).2]
 
-/-- **Sectional pinching on the collar (G2.c).** For `K ≥ 2` and `0 ≤ δ ≤ 1/6408`, at every point
-of the cusp domain (height zero included) every plane of `T_{e q} W` has
-`-1/2 · gram ≤ Rm ≤ -1/8 · gram`. -/
 theorem CuspEmbedding.sectional_pinching
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (e : CuspEmbedding W g K δ X) (hK : 2 ≤ K) (hδ0 : 0 ≤ δ)
@@ -398,7 +375,6 @@ theorem CuspEmbedding.sectional_pinching
   · exact hl
   · simpa only [neg_neg, neg_mul] using neg_le_neg hu'
 
-/-- **Pinching in the consumer shape of `G_consumer_clauses_of_pinching`.** -/
 theorem cusp_sectional_pinching :
     ∃ δ₁ > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ) (X : Set W.Carrier) (e : CuspEmbedding W g K δ X), 2 ≤ K → 0 ≤ δ →

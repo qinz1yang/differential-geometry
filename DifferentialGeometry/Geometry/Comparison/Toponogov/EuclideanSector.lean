@@ -10,9 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Toponogov
 
-
 abbrev EuclideanPlane := EuclideanSpace ℝ (Fin 2)
-
 
 private def unitRay (t : ℝ) : EuclideanPlane :=
   EuclideanSpace.single 0 (Real.cos t) + EuclideanSpace.single 1 (Real.sin t)

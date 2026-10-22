@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -196,4 +196,4 @@ theorem hasConformalMinimizingSmoothInteriorDisk_constLoops_of_analytic
     g (regularLoopConst (I := I) (Q := Q) q)
     (hasMinimizingConformalInteriorDisk_constLoops_of_analytic g q hharm hfinite)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

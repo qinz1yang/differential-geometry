@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleStageOneApplications
 
-/-!
-# EDP01 on the chain object: the actual adjusted scale `s = ℓ_ρ(E)` varies slowly
-
-Blueprint `master207B.tex`, EDP01 (B:6666–6735); draft 59 §3.4 (EDP01 is proved on the SAME `s` as
-GAF02 CORE's scale exit). For a chain `C` on the final family, `s = C.scale = ℓ_ρ(E) = ℓ_ρ(g₁)` is
-the first-stage blend `(1 − χ)ρ + χ z_ρ` (`Gaf02Chain.scale_eq_first_blend`), `z_ρ = ℓ_ρ(a₀ ∘ 𝓔⁰)`
-with `a₀` the stage-one slot's own nearest map; `edp01_stage_one_blend_step_GAFS2` (with the slot's
-differentiability and (SMV), the first test's scale clause) gives (SD) with
-`C_ρ = 100(L₀ + 1)(1 + b_cut + N_b c_w/Σ₁)`, `N_b = 1` (CFS11's count is absorbed into the total
-weight
-budget `c_w`), an early constant (it depends only on `c_w`, `Σ₁`).
-
-* `Gaf02Chain.edp01_GAF8`: (SD) and `C_ρ ≥ 100` for any chain with `0 ≤ c_w(1)`, `Σ₁ ≤ Ξ₁/10⁴`;
-  `s > 0` everywhere (GAF02 CORE's coarse error, no condition on `C_ρΛ`).
-* `gaf02_edp01_row_GAF8` (consumer): EDP01 on the final family, with the ordered quantifiers of
-  `gaf02_chain_row_GAF8` (`C_ρ` is fixed with `c_w, Σ` BEFORE `Δ` and the packet).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,7 +18,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF8e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -46,7 +27,6 @@ local instance instMetricNC14_GAF8e {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF8e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -56,7 +36,6 @@ local instance instChartedNC14_GAF8e {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF8e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -66,11 +45,6 @@ local instance instMetricCC14_GAF8e {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP01 on the chain object** (B:6666): for a chain `C` on the final family with `0 ≤ c_w(1)`
-and
-`Σ₁ ≤ Ξ₁/10⁴`, the scale `s = C.scale = ℓ_ρ(E)` satisfies (SD) `|s − ρ| ≤ C_ρΛρ`,
-`|ds(v)| ≤ C_ρΛ|v|_g`
-with `C_ρ = 100(L₀ + 1)(1 + b_cut + 1·c_w/Σ₁) ≥ 100`, `s` is differentiable, and `s > 0`. -/
 theorem Gaf02Chain.edp01_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -117,13 +91,6 @@ theorem Gaf02Chain.edp01_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   · rw [hfun]
     exact (key p).2.2.1 v
 
-/-- **EDP01 on the final family** (consumer of `gaf02_chain_row_GAF8` and `Gaf02Chain.edp01_GAF8`):
-with
-the ordered quantifiers of `gaf02_chain_row_GAF8` (GAF01 moduli, CHOICE and the weight constants
-`c_w` first, so `C_ρ = 100(L₀ + 1)(1 + b_cut + c_w(1)/Σ₁)` is fixed BEFORE `Δ` and the packet),
-every
-packet of the final family with the tests' hypotheses and every selection carry a chain `C` whose
-scale `s = ℓ_ρ(E)` satisfies EDP01's (SD) with this `C_ρ ≥ 100` and `s > 0`. -/
 theorem gaf02_edp01_row_GAF8 (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),

@@ -1,35 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
 
-/-!
-# The corner at the cusp `0` of the `(p, ⊤, ⊤)` fold
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-Horocycles at the cusp `0` are the curves `horoCurve z t = z/(1 - 4tz)`: the horocyclic coordinate
-`horoX = Re(-1/(4z))` moves by `t` and the height `η₀ = |z|²/Im z` stays fixed
-(`horoX_horoCurve`, `cuspZeroHeight_horoCurve`); the velocity is `4z²`.
-
-The corner `cornerZero a b z = 3/2 + G(η₀) e^{i angleHole}` is polar about `3/2`; its angle
-blends, with the weight `coneStep a b (horoX z)`, the angle `angleZeroHole` of the wall-0 bridge
-`bridgeZero` about `3/2` (used for `horoX ≥ b`) and the angle `angleTwoHole` of the wall-2
-bridge `bridgeTwo` (used for `horoX ≤ a`). Along every horocycle, oriented towards wall 0:
-* `angleZeroHole` strictly decreases (`exists_hasDerivAt_angleZeroHole`): the varying circle
-  `|u| = 3/2 + G(y)` has radius derivative `x · 32 K y²/(y² + K)²`, a multiple of the wall-0
-  function;
-* `angleTwoHole` strictly decreases (`exists_hasDerivAt_angleTwoHole`): `η₁` has derivative
-  `wallTwo · κ₁` with `κ₁ > 0` (`exists_hasDerivAt_etaOne_horo`, from the exact identity
-  `d|ω₁|²/dt = 2(1 + cos θ₁) y wallTwo/|z - v̄₁|²`, `horo_identity`), and `wallTwo` increases
-  through its zeros (`wallTwo_horo_deriv`); the general curve derivative of a cone height is
-  `hasDerivAt_coneHeight_curve`;
-* on the triangle side `angleZeroHole ≤ angleTwoHole` (`angleZeroHole_le_angleTwoHole`, from
-  `|bridgeZero| > 2 > |bridgeTwo|` on the common circle `|u - 3/2| = G(η₀)`).
-Hence the blended angle strictly decreases (`exists_hasDerivAt_angleHole`) and the polar Jacobian
-with the radial direction `z` and the horocycle direction `4z²` is nonzero
-(`det_fderiv_cornerZero_ne_zero`). The corner equals the bridges in the weight zones
-(`cornerZero_eq_bridgeZero`, `cornerZero_eq_bridgeTwo`) and is equivariant for the reflections in
-wall 0 and wall 2 where the weight is `1` resp. `0` at both points (`cornerZero_refl_zero`,
-`cornerZero_refl_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def horoCurve (z : ℂ) (t : ℝ) : ℂ := z / (1 - 4 * (t : ℂ) * z)
 
@@ -819,4 +789,4 @@ theorem cornerZero_refl_two (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < b) {z : 
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -50,7 +50,6 @@ theorem chartChristoffelContraction_prod
     Trivialization.continuousLinearMapAt_symmL _ h₂.2.1] at heq
   exact heq
 
-
 theorem chartChristoffelContraction_prod_euclideanMetric
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     (g : SmoothRiemannianMetric I M) (p : M) {q : M}

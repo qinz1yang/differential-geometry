@@ -25,7 +25,6 @@ theorem singularBarycentricSubdivision_f_zero (X : TopCat) :
     (singularBarycentricSubdivision X).f 0 = 𝟙 _ :=
   barycentricSubdivisionDegreeMap_zero X
 
-
 theorem singularBarycentricSubdivision_naturality
     {X Y : TopCat} (f : X ⟶ Y) :
     singularBarycentricSubdivision X ≫
@@ -37,7 +36,6 @@ theorem singularBarycentricSubdivision_naturality
   barycentricSubdivisionChainEndomorphism_naturality f
     (barycentricSubdivisionBoundaryCompatible X)
     (barycentricSubdivisionBoundaryCompatible Y)
-
 
 noncomputable def singularBarycentricSubdivisionIterate
     (X : TopCat) : (k : ℕ) →
@@ -58,7 +56,6 @@ theorem singularBarycentricSubdivisionIterate_succ
       singularBarycentricSubdivisionIterate X k ≫
         singularBarycentricSubdivision X := by
   rfl
-
 
 theorem singularBarycentricSubdivisionIterate_naturality
     {X Y : TopCat} (f : X ⟶ Y) (k : ℕ) :

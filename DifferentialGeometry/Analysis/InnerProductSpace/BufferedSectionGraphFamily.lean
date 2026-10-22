@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphJets
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric

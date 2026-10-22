@@ -7,7 +7,7 @@ noncomputable section
 open Set Function Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v w z
 
@@ -264,7 +264,6 @@ private theorem continuous_coreInclusionMap : Continuous coreInclusionMap := by
     refine (continuous_inr.comp continuous_upperPoint).continuousAt.congr ?_
     filter_upwards [isOpen_core_upper.mem_nhds hmem] with w hw
     exact (coreInclusionMap_upper ((eq_not_lower_of_core (z := w)).mp hw)).symm
-
 
 private theorem isCompact_core : IsCompact cylinderTubeSystem.core := by
   have hclosed : IsClosed cylinderTubeSystem.core := by
@@ -685,4 +684,4 @@ theorem twoBallCutCap_boundary_retained_and_discarded :
     fun z => twoBallCutCap.capDiscarded_coreBoundarySphere_not_mem_retainedCore _
       twoBallCutCap_capDiscarded z⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

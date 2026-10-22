@@ -1,26 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.G3bTracedRegion_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroLowPoint_S33
 
-/-!
-# CH12-S87 G2: (b4) at one time `w` of the window, from a trace of the centre
-
-`b4_point_S87`: if `X₂` is a backward trace of `x0` over `[a₂, u]` with `|Rm| ≤ K/r²` on the `20r`-balls
-around its points (all times in `[a₂, u]`), then for every `w ∈ [a_w, u]`, `a_w = w - τ r²`, `a₂ ≤ a_w`,
-`H.isTracedRegion w (X₂ w) (2r) (τ r²) (K/r²)`.  Regular `w`: `record_seed_tracedRegion_CX2` with the
-restricted trace; event `w` (`H.time (H.activeStage w) = w`): the explicit binder `hev`
-(= `record_seed_tracedRegion_CX2` with `hregular` replaced by `H.time (H.activeStage t) = t`, `0 < t`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -89,4 +79,4 @@ theorem b4_point_S87 (H : ObservedHistory.{u}) (params : CutoffParameters)
   · have hle := H.activeStage_time_le w
     exact hev hτ hr hK hΛ hKΛ hexp ha haw (le_antisymm hle (not_lt.mp hreg)) hw0 hy Y hbound hδ' hnom'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

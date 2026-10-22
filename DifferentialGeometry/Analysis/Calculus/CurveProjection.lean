@@ -166,5 +166,4 @@ theorem exists_unique_inner_projection_of_tangent_variation_of_integrable_speed 
   simp only [p, inner_sub_left] at heq
   linarith only [heq]
 
-
 end DifferentialGeometry.Analysis

@@ -10,10 +10,10 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private local instance (V : Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
@@ -153,7 +153,6 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
     rw [hzz] at hball
     rw [hK,hK0]
     exact hball
-
 
 universe u
 
@@ -340,7 +339,6 @@ private theorem spatialNeck_map_cast_metric
   cases heq
   rfl
 
-
 theorem eventually_spatial_cap_of_rescaled_window_convergence
     (D r eps : ℝ) (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (hr : transitionEnd + eps⁻¹ + 1 < r) (hfit : r + eps⁻¹ + 1 ≤ D)
@@ -409,4 +407,4 @@ theorem eventually_spatial_cap_of_rescaled_window_convergence
   · simpa only [hout] using hfront
   · simpa only [hout] using hmap
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

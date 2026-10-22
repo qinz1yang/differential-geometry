@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators

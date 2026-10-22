@@ -9,9 +9,9 @@ open Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
@@ -217,7 +217,6 @@ theorem exists_finiteHorn_deep_minimizer_depth :
   change dist (gamma s : UniformSpace.Completion W) H.endpoint ≤ dist (gamma s) x + rx at htri
   linarith
 
-
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
@@ -362,5 +361,4 @@ theorem finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
   change dist (gamma s : UniformSpace.Completion W) H.endpoint ≤ dist (gamma s) x + rx at htri
   linarith
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

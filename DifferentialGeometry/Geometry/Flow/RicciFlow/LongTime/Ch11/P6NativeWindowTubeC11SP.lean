@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowSurvivalStep
 
-/-!
-# P6 native window tube：局部 Dt 合同 X 的基础层（O-CH11-NATIVE-NR，后缀 `_C11SP`）
-
-`WindowPersistence:1029` 的 Dt 前提（`hderiv` / `hfinal`，形如 `∀ x : stage, ∀ t, q₀ < R → |∂ₜR| ≤ C R²`）
-在证明里只在 cap window 的 **tube** 上被用到：`Jbig(window)` 的 backward traces 经过的点，以及这些点在
-所在 slab 里的一个开邻域（terminal-regularity 的 Lipschitz(`1/max(q,R)`) 论证要开集，见
-`IncomingReciprocal:40`）。本文件把这条调用树的 Dt-消费叶子改写成 **开 tube 形局部 Dt**：
-
-* tube 数据 `W : ∀ j, Set (H.stage j).Carrier`，`hW : ∀ j, IsOpen (W j)`；
-* 覆盖 `htube`：任一从 `first` 出发、起点在 `range J` 里的 `BackwardPointTrace` 的端点落在 `W j`；
-* Dt 只要求在 `x ∈ W j` 上（guard `q₀ < R` 不变）。
-
-孪生的声明一律后缀 `_tube_C11SP`，证明逐字照原文件（`HistorySurvivorFirstLossIncoming`、
-`HistorySurvivorFirstLossFlow`、`CapWindowSurvival`、`WindowSurvivalStep`），只在 Dt 叶子处补 tube 成员证明；
-`IncomingReciprocal` 的全局签名一步改成开集 `V` 版（`U ∩ V`）。不改任何原文件。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,17 +8,16 @@ section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-/-- `lipschitzOnWith_inv_max_scalar` 的逐点版：Dt 只要在点 `x` 上。 -/
 theorem lipschitzOnWith_inv_max_scalar_pt_C11SP
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) (x : P.Carrier)
     (hbound : ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
@@ -51,8 +33,6 @@ theorem lipschitzOnWith_inv_max_scalar_pt_C11SP
       (mem_nhdsWithin_of_mem_nhds (Ioo_mem_nhds ht.1 ht.2))
   · exact hbound
 
-/-- `mem_terminalRegularRegion_of_inv_max_scalar_gt` 的开集版：Dt 只要在开集 `V ∋ x` 上
-（原证明的 `U` 换成 `V ∩ U`）。 -/
 theorem mem_terminalRegularRegion_of_inv_max_scalar_gt_tube_C11SP
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) {V : Set P.Carrier} (hV : IsOpen V)
     (hbound : ∀ x : P.Carrier, x ∈ V → ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
@@ -147,8 +127,6 @@ theorem tendsto_scalar_atTop_of_not_mem_terminalRegularRegion_tube_C11SP
   · exact (not_lt_of_ge (le_max_left q A) h).elim
   · exact ((le_max_right q A).trans_lt h).le
 
-/-- `mem_terminalRegularRegion_of_frequently_scalar_le` 的开集版（`IncomingReciprocal:192`
-签名全局、数学局部的那一步）。 -/
 theorem mem_terminalRegularRegion_of_frequently_scalar_le_tube_C11SP
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) {V : Set P.Carrier} (hV : IsOpen V)
     (hbound : ∀ x : P.Carrier, x ∈ V → ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
@@ -161,17 +139,16 @@ theorem mem_terminalRegularRegion_of_frequently_scalar_le_tube_C11SP
     hxV hx).eventually_gt_atTop B
   exact hscalar (hh.mono fun _ h => not_le.mpr h)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 end
 
 section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- tube 覆盖 ⇒ trace 上每个中间点都在 tube 里（`restrictLast`）。 -/
 theorem tube_trace_point_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Z : Set (H.stage first).Carrier}
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
@@ -184,7 +161,6 @@ theorem tube_trace_point_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.ev
     A.point j hf hjk ∈ W j :=
   htube j hf (hjk.trans hkl) _ (A.restrictLast hf hjk) hA
 
-/-- tube 覆盖 ⇒ backward survivor 的中间像在 tube 里。 -/
 theorem tube_survivor_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Z : Set (H.stage first).Carrier}
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
@@ -198,7 +174,6 @@ theorem tube_survivor_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.event
     H.backwardSurvivorMap first k hk j hf hjk z ∈ W j :=
   tube_trace_point_C11SP htube hkl (Classical.choice z.property) hz j hf hjk
 
-/-- tube 覆盖 ⇒ backward survivor 点本身在 tube 里。 -/
 theorem tube_survivor_last_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Z : Set (H.stage first).Carrier}
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
@@ -211,7 +186,7 @@ theorem tube_survivor_last_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.
     z.val ∈ W k :=
   htube k hk hkl z.val (Classical.choice z.property) hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 
 section
@@ -219,7 +194,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -429,17 +404,17 @@ theorem exists_first_event_incoming_chart_of_initial_scalar_bound_tube_C11SP
     have ht0 : 0 ≤ H.time last - H.time first := sub_nonneg.mpr (H.time_strictMono.monotone hle)
     nlinarith only [htime, mul_le_mul_of_nonneg_right hdt hnonneg, mul_nonneg hnonneg ht0]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 
 section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -610,7 +585,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
     exact (hpast t ⟨ht.1, hp⟩ x).trans (le_max_left _ _)
   · exact (hlate t ⟨(lt_of_not_ge hp).le, ht.2⟩ x).trans (le_max_right _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 
 section
@@ -618,10 +593,10 @@ open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open private terminal_chart_metric from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
@@ -904,7 +879,7 @@ theorem exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_t
   exact ⟨Ξ, DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen ThreeModel ThreeModel
     (H.backwardSurvivorIncomingDomain first last hle G) Ξ hΨ, hbirth⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 
 section
@@ -914,7 +889,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -1093,8 +1068,6 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tub
   exact ⟨hF.lift J hsurvive, hF.isSmoothEmbedding_lift hJ (by simp) hsurvive,
     hF.comp_lift hsurvive⟩
 
-/-- 树内长标识符（105 字符）的局部别名，只为行宽 ≤ 100；展开即
-`HistorySurvivorInitialCurvature:1323` 的原名（`…_chart_…_of_earlier_scalar_bound_at_time`）。 -/
 local macro "earlierScalarChart%" : term =>
   `($(Lean.mkIdent (Lean.Name.mkSimple
     ("exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound_" ++
@@ -1296,5 +1269,5 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tub
   exact ⟨Ξ, hΞs, hbirth, hpoint, hΞ, gflow, hslabs, hlast, S, hS, hSzero,
     hmetric, hgram, hoverlap, hRm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end

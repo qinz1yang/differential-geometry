@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 
-/-!
-# Consumer of LFR24
-
-`exists_edge_core_smooth_disk_four`: with `ε = μ = 1/200`, an endpoint model of error
-`δ ≤ 1/(200² · 24000000)` gives a function `h`, smooth near `B̄(z₀, 9)`, whose sublevel `D_4` is a smooth
-closed disk between `B̄(z₀, 4 - 1/200)` and `B(z₀, 4 + 1/200)` with regular boundary level.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +23,6 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
   [CompleteSpace Z] [ConnectedSpace Z]
 
-/-- **Consumer (LFR24).** For small endpoint error the core sublevel `D_4` is a smooth closed disk
-in the annulus `4 - 1/200 ≤ r < 4 + 1/200`. -/
 theorem exists_edge_core_smooth_disk_four (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     (hr : 3 ≤ r)

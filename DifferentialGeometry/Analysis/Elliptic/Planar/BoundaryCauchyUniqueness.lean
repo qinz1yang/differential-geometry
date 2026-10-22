@@ -71,15 +71,6 @@ private theorem pair_eq_zero_on_half_ball_of_dbar_bound
     rfl
   simpa only [hH hz, Pi.zero_apply, map_zero] using hfactor.symm
 
-/-- One-sided boundary Cauchy uniqueness for the full reduced scalar equation.
-The same scalar function and its first derivative vanish near the marked seam
-point on the original upper side. The equation retains both drift and potential;
-no differential equation is imposed on the smooth extension below the seam.
-
-This is the analytic receiving theorem for the selected-disk no-fold argument.
-The geometric receiver must first provide Cauchy data along an actual seam arc
-and either this flat-seam reduced equation or the corresponding transported
-frontier jets. Pointwise conormal cancellation alone is insufficient. -/
 theorem planar_boundary_cauchy_zero_germ
     {U : Set ℂ} (hU : IsOpen U) {v : ℂ → ℝ} {B : ℂ → ℂ} {q : ℂ → ℝ}
     (hv : ContDiffOn ℝ ∞ v U) (hB : ContDiffOn ℝ ∞ B U)
@@ -151,11 +142,6 @@ theorem planar_boundary_cauchy_zero_germ
     rw [← hinside z him]
     exact hvanish hz
 
-/-- Boundary uniqueness through the supplied isothermal map, retaining its
-possibly curved image seam and the original scalar function. The principal
-coordinates are data of the same original coefficients and are not reselected.
-One coefficient and gauge are constructed for the literal zero-extended section
-before transferring the conclusion back to the original side. -/
 theorem planar_boundary_cauchy_zero_germ_in_same_isothermal_coordinates
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ)
     (e : OpenPartialHomeomorph ℂ ℂ) (lam : ℂ → ℝ)
@@ -287,13 +273,6 @@ theorem planar_boundary_cauchy_zero_germ_in_same_isothermal_coordinates
       ((he.contDiffAt (e.open_source.mem_nhds hx.1)).differentiableAt (by simp)), hdv0]
     rfl
 
-/-- One-sided uniqueness for a regular curved original seam, through the same
-supplied isothermal map. The original side, scalar function and complete
-operator are retained. A genuine open complementary side approaches the chosen
-point; the literal zero extension therefore has an open zero set. Its single
-coefficient/gauge construction proves the germ equality without an equation on
-the complementary side. Actual two-sheet geometry must supply the stated side,
-frontier parameters and Cauchy data. -/
 theorem planar_boundary_cauchy_zero_germ_on_regular_side_in_same_isothermal_coordinates
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ)
     (e : OpenPartialHomeomorph ℂ ℂ) (lam : ℂ → ℝ)

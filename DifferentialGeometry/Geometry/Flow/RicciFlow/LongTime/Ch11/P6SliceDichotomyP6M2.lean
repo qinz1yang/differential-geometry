@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomyBranches_P6L2
 
-/-!
-# 窗口切片二分的序列层生产：`hsliceR`（O-CH11-P6ANCH2 G3，后缀 `_P6M2`）
-
-设计段 1b / 第 1 项（state-O-CH11-P6ANCH）的落地：Kdata `hslice`（G2v `hsliceW` / G2w `hW` (ii) 同一事实）在
-**开 slab 切片**上的生产。单切片装配 = `Local/SliceDichotomyBranches_P6L2`（SLT 窗口版 + G2p）；本文件做序列层：
-slab 指标 `j'`（`activeStage v = j'.castSucc`，`v < σ < time (j n).succ ≤ time last`）、seed 点的 `HEq`、
-数据前提 eventually（`hpar`、birth 比较 ⇐ `hscaleK`）、`Λ ≤ R v` ⇐ `R σ → ∞`。
-**形的改动**（相对 Kdata `hslice`）：(i) 切片 `v` 只在开 slab（`time (activeStage v) < v`，O3：SLT 要正年龄）；
-(ii) `σ'` 换成区间一致 `[σ₁, σ₂]`（O3 的右移要在 `(v, v+e)` 上一致取切片）。consumer 见
-`Local/BoundedCurvatureAtDistanceAnchorOpen_P6L2`（`hbcad` ⇐ `hsliceR`，event 时刻切片用右移）。
-**显式前提**：`hdistQ`（相对 hdist，余量 `L/4`；S-CH11-HDISTC `hdistC_of_traced_C11G3` 同形可给）、`hUV`
-（O1 `hdistV` + `hgood` 与 O2 `hκV` = KAPPA2 `RegionalKappa_C11Q3` 的合并出口，Good 区半径 `L/2`）、初始
-Hamilton–Ivey `a₀`（G2p）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,16 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- backward trace 的点在相等 stage 指标间 `HEq`。 -/
 theorem point_heq_of_eq_P6M2 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x)
     {m m' : Fin (H.eventCount + 1)} (h : m = m') (h1 : first ≤ m) (h2 : m ≤ last)
@@ -39,15 +23,6 @@ theorem point_heq_of_eq_P6M2 {H : ObservedHistory.{u}} {first last : Fin (H.even
   subst h
   rfl
 
-/-- **`hsliceR`（窗口切片二分，开 slab、`σ'` 区间一致形）⇐ 数据 + Good 区 U 侧 + 相对 `hdist`（余量 `L/4`）**
-（O-CH11-P6ANCH2 G3）：对每个开 slab 切片 `v ∈ [σ + σ₁/R, σ + σ₂/R]`（`time (activeStage v) < v`）、每个
-base-ball 点的 trace 点 `z = tr₁(v)`，`CWP := K.CapWindowPoint recordsK j'.castSucc · v Dcap (1/2)`
-给出 Kdata
-`hslice` 的两条（非 CWP：SLT 窗口版；CWP：G2p）。显式前提：K 层数据（Kdata 形）+ 初始 Hamilton–Ivey `a₀`
-（G2p 的 birth 比较由 `hscaleK` eventually 推出）+ `hdistQ`（Kdata `hdist` 形，余量 `L/4`）+ `hUV`（seed
-Good 区 `d_v(seed, w) ≤ d_σ + L/(2√R)` 的高曲率点 `w` 的 `Rad/√R(w)`-球上：witness / 梯度 / 区域 κ；
-= O1 `hdistV` + selection `hgood` 与 O2 `hκV` 的合并出口）。event 时刻切片（`time (activeStage v) = v`）不在本形，
-见 `hbcad_of_slice_dichotomy_open_P6L2`（右移）。 -/
 theorem ObservedHistory.hsliceR_of_slice_data_P6M2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -276,4 +251,4 @@ theorem ObservedHistory.hsliceR_of_slice_data_P6M2
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith) hsq.le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

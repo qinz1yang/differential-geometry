@@ -5,13 +5,10 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle Filter
 open scoped Manifold Topology ContDiff BigOperators
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -47,7 +44,6 @@ def nablaChartRiemannCoeff (g : SmoothRiemannianMetric I M) (α : M)
           chartChristoffel (I := I) g α p s m y *
             chartRiemannTensor (I := I) g α m q r l y)
 
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma partialDeriv_contDiffOn_interior_of_contDiffOn
@@ -63,7 +59,6 @@ private lemma partialDeriv_contDiffOn_interior_of_contDiffOn
       fun y => fderiv ℝ f y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) := rfl
   rw [hrw]
   exact hfderiv.clm_apply contDiffOn_const
-
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

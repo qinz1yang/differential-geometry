@@ -18,7 +18,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic
@@ -900,4 +900,4 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
             exact (hrange n t x ht).1))
         parabolic_le := lower.parabolic_le.trans herr_le }
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

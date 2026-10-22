@@ -5,7 +5,7 @@ import Mathlib.Topology.Order.OrderClosed
 noncomputable section
 open Set MeasureTheory Filter
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 theorem antitoneOn_Ioo_le_endpoints {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)
     (hf : ContinuousOn f (Icc a b)) (ha : AntitoneOn f (Ioo a b)) :
@@ -102,4 +102,4 @@ theorem integrated_comparison_le_endpoints {rho w : ℝ → ℝ} {a b k : ℝ} (
     F a s * (w s - k * ∫ r in s..t, F s r) at hm
   nlinarith [hm]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

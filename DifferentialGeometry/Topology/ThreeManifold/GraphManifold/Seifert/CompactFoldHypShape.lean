@@ -1,28 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTrig
 
-/-!
-# The hyperbolic compact triangle: vertices, rotated coordinates, walls
-
-Lane CF-H, tier 1 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`,
-§2, curvature `-1`, with the errata of review 23). For a `CompactShape` of curvature
-`hyperbolic` the angles satisfy `θᵢ ∈ (0, π/2]`, `pᵢ θᵢ = π`, `θ₁ + θ₂ + θ₃ < π`, and the side
-tangents of the spec are the `hTan` of `CompactFoldHypTrig`, in `(0, 1)`:
-`sideOneThree = ‖v₁‖`, `sideTwoThree = v₂` and `sideOneTwo = tanh (ℓ₁₂/2)`.
-
-The placement identity gives the rotated disc coordinates of the vertices: `rotTwo v₁ = sideOneTwo`
-(wall 2 leaves `v₂` along the positive axis, `rotTwo_vertexOne`), `rotOne v₂ = sideOneTwo e^{iθ₁}`
-(`rotOne_vertexTwo`), `rotOne 0 = sideOneThree`, `rotTwo 0 = sideTwoThree e^{iθ₂}`; the two rotated
-coordinates differ by a disc automorphism, `rotOne = -e^{iθ₁} mob sideOneTwo ∘ rotTwo` on the disc
-(`rotOne_eq_mob_rotTwo`), with the unimodular constant `1 - v₂ v₁ = -e^{i(θ₁+θ₂+θ₃)} (1 - v̄₁ v₂)`
-read off from the two placements (`one_sub_mul_vertex_eq`).
-
-Each side function is, up to an explicit positive factor on the disc, the imaginary part of a
-rotated coordinate (`wallSide_one_eq_rotOne`, `wallSide_zero_eq_rotTwo`, `wallSide_two_eq_rotOne`),
-so on the triangle every rotated coordinate lies in its closed sector `[0, θⱼ]`
-(`sector_three`, `sector_one`, `sector_two`), and in particular has nonnegative real part.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -535,4 +512,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

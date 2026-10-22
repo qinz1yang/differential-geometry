@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
-/-!
-# LC36 and the isotopy clauses of LC38 (noncompact alternative) and LC41
-
-* `radial_core_isotopy_of_transverse` (LC36, master207A:21573): a closed domain `D` with
-  `{η ≤ 1/8} ⊆ int D`, `D ⊆ {η < 3}` and a local defining function at each frontier point with
-  positive derivative along `X = ∇η / |∇η|²` is carried onto every `A_ρ`, `ρ ∈ [1/5, 2]`, by a
-  smooth ambient isotopy supported in one compact subset of `η⁻¹(1/8, 3)`. This is the instance
-  `Y = ∇η` of W3-F5b's common-field isotopy (LC47, `CommonFieldCore.lean`); the crossing count
-  and the smooth height are proved there.
-* `frontier_image_subset_image_frontier`: the frontier of `j(D)` is the image of the frontier of
-  `D` for a compact `D` inside the source of a partial diffeomorphism.
-* `transverse_core_isotopy` (LC41 full, and LC38's comparison for the noncompact alternative):
-  LC39-type metric bounds at `L = 10`, the LC30 radial function and the conormal closeness on the
-  frontier of a model core `D_N` give an ambient isotopy carrying `j(D_N)` onto every `A_ρ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +27,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC36, binding form (PC setting, LC30 radial function, LC32 constants `a = 1/8`, `b = 3`). -/
 theorem radial_core_isotopy_of_transverse (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
@@ -113,8 +96,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The frontier of the image of a compact set inside the source of a partial diffeomorphism is
-the image of its frontier. -/
 theorem frontier_image_subset_image_frontier {N : Type*} [TopologicalSpace N]
     [ChartedSpace H N] (j : PartialDiffeomorph I I N M ∞) {DN : Set N} (hDNc : IsCompact DN)
     (hDNs : DN ⊆ j.source) : frontier ((j : N → M) '' DN) ⊆ (j : N → M) '' frontier DN := by
@@ -129,10 +110,6 @@ theorem frontier_image_subset_image_frontier {N : Type*} [TopologicalSpace N]
       (interior_subset.trans hDNs)
   exact interior_maximal (image_mono interior_subset) hopen ⟨x, hxi, rfl⟩
 
-/-- LC41 (full) and LC38's sublevel comparison for the noncompact alternative: finite comparison
-data at scale `L = 10` with `0 ≤ λ < 1/10`, the LC30 radial function, and conormal closeness on
-the frontier of a closed model core `D_N` with `B̄(n, 1/2) ⊆ int D_N`, `D_N ⊆ B(n, 2)` give an
-ambient isotopy carrying `j(D_N)` onto every `A_ρ`, `ρ ∈ [1/5, 2]`. -/
 theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

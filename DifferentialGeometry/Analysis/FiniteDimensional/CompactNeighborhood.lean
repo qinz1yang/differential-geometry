@@ -1,15 +1,11 @@
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-
-
 open Set Metric
 
 namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-
-
 
 theorem exists_compact_cthickening_subset {S U : Set F} (hS : IsCompact S)
     (hU : IsOpen U) (hSU : S ⊆ U) :

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorSelectionP6M
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.LateKernelsG1_P6LL
-
-/-!
-# late-records 主形的 extendAt 层零件（O-CH11-P6LATE G2，后缀 `_P6LT`）
-
-P6D2 G3（`P6TracedDepthP6D2`）与 G1y（`P6AnchorSelectionP6M`）里**吃 full family** 的四个定理的 late 版：
-* `hsurvive_of_extendAt_late_P6LT` / `hextend_of_extendAt_late_P6LT`：核心换成 G1 的 (1) / (2)；
-* `exists_subseq_htraced_extendAt_late_P6LT`：驱动 `exists_subseq_forall_depthExtendable_P6L` 不变，
-  两条单步换成上面的 late 版（其余零件 `hanchor0 / hpinch / hderiv _of_extendAt_P6D2` 不吃 records）；
-* `RetainedCoreHistory.hanchor0_late_P6LT`：SLT 窗口版本来就是 late 形，直接把 `T₀ hT₀ records hcan hnot`
-  从 binder 传入。
-数据前提块（late）：`records : ∀ n i, T₀ n ≤ time i.succ → …`、`hcan` / `hscale` late、`hnot` =
-`CapWindowPoint` late 展开形、`hT₀ : ∀ B, ∀ᶠ n, T₀ n ≤ t n − B / R n`；full family `recordsF` + `hδF`
-（hybrid，见 G1 块）；`hinit` → 时刻 0 HI `a₀`（`ha₀ hHI`）；`p₀` 去掉。证明其余逐字。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingDepthLate_P6LL
 
 set_option autoImplicit false
 
@@ -21,19 +7,16 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **`_P6LT`（基点 anchor，late records）**：`hanchor0_of_closure_data_window_q_P6M` 的副本：SLT 窗口版
-本来就吃 late 形（`T₀ hT₀ records hcan`），这里直接把 `T₀ / hT₀ / records / hcan / hnot` 从 binder 传入
-（原版取 `T₀ = 0` 并由 `hRt` 造 `hT₀`）；`p₀` 去掉。 -/
 theorem RetainedCoreHistory.hanchor0_late_P6LT
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -156,8 +139,6 @@ theorem RetainedCoreHistory.hanchor0_late_P6LT
 
 namespace ObservedHistory
 
-/-- **`_P6LT`（单步 survival，late records + hybrid）**：`hsurvive_of_extendAt_P6D2` 的副本，核心换成
-(1) `exists_eventually_isTracedRegion_extendAt_late_P6LL`。 -/
 theorem hsurvive_of_extendAt_late_P6LT
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -242,8 +223,6 @@ theorem hsurvive_of_extendAt_late_P6LT
     linarith
   · nlinarith [hqR n]
 
-/-- **`_P6LT`（`hextend`，late records + hybrid）**：`hextend_of_extendAt_P6D2` 的副本，核心换成 (2)
-`depthExtendable_add_of_windowAnchorBound_late_P6LL`。 -/
 theorem hextend_of_extendAt_late_P6LT
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -314,8 +293,6 @@ theorem hextend_of_extendAt_late_P6LT
   exact depthExtendable_add_of_windowAnchorBound_late_P6LL hphi recordsF ha₀ hHI hend hGi hcan hδF
     hqcan hpar hscale hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt hσ hT hM ys hys hext hanc
 
-/-- **`_P6LT`（`htraced`，late records + hybrid）**：`exists_subseq_htraced_extendAt_P6D2` 的副本：驱动
-`exists_subseq_forall_depthExtendable_P6L` 不变，两条单步换成上面的 late 版。 -/
 theorem exists_subseq_htraced_extendAt_late_P6LT
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -451,4 +428,4 @@ theorem exists_subseq_htraced_extendAt_late_P6LT
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

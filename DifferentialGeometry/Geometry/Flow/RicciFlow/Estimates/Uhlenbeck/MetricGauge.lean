@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -159,4 +159,4 @@ theorem exists_uhlenbeck_isometry_on_interval [I.Boundaryless]
     metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using
     (metricDerivAt S hS ⟨t, hJD ht⟩ x v w).hasDerivWithinAt (s := J)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

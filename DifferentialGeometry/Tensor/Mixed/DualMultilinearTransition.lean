@@ -1,14 +1,11 @@
 
-
 import DifferentialGeometry.Tensor.Mixed.Field
 import DifferentialGeometry.Tensor.Mixed.DualFiber
 import DifferentialGeometry.Tensor.Mixed.Naturality
 import DifferentialGeometry.Tensor.Product.Section
 import DifferentialGeometry.Tensor.Product.HomEquiv
 
-
 namespace DifferentialGeometry.Tensor.Mixed
-
 
 noncomputable section
 
@@ -27,7 +24,6 @@ variable {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]
 variable {E : B → Type*} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace 𝕜 (E x)]
   [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
-
 
 local instance (r : ℕ) : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) :=
   continuousMultilinearMap_finiteDimensional r

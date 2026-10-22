@@ -221,7 +221,6 @@ private theorem halfBallRounding_zero_snd_mem_level_of_pos {E : Type*}
       -(r ^ 2 - ‖x‖ ^ 2) by ring, Real.smoothAbs.neg hε.ne']
   ring
 
-
 theorem halfBallRounding_disk_mem_level {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {r ε : ℝ}
     (hε : 0 < ε) (hsmall : ε < min 1 (r ^ 2)) {x : E} (hx : ‖x‖ ^ 2 ≤ r ^ 2) :

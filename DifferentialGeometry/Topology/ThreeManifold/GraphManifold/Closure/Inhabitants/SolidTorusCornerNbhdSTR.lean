@@ -1,26 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCornerDataSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7b part 2: the patch, the neighbourhood and the descent data
-
-The patch `patch_STR = {‖q‖² > 9/10, |Re q - 4/5| < 1/100}` of the circle base and
-`N_STR = proj⁻¹(patch)` in the circle domain. On `N_STR` the point lies in the edge source, the
-cutoff of the ball ratio is `1` and so `ratioL = 4 t (1 - t)` (`ratioL_eq_b_STR`); the descent data
-of an endpoint is `Tb = 15/16 - ‖q‖²`, `hb = ratioP(q)` (`descent_STR`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCornerDataSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_CornerNbhdSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -30,7 +20,6 @@ local instance carrierSmooth_CornerNbhdSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carri
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-- The open patch of the circle base around the rim circle `‖q‖² = 15/16`, `u = κ`. -/
 def patch_STR : TopologicalSpace.Opens rows_STR.circle.Base :=
   ⟨{c | 9 / 10 < ‖vOf_STR c‖ ^ 2 ∧ |reL_STR (vOf_STR c) - 4 / 5| < 1 / 100},
     by
@@ -41,7 +30,6 @@ def patch_STR : TopologicalSpace.Opens rows_STR.circle.Base :=
         continuous_const)
     exact (isOpen_lt continuous_const h1).inter (isOpen_lt h2 continuous_const)⟩
 
-/-- The neighbourhood of the rim fibres in the circle domain. -/
 def nbhd_STR : Set rows_STR.circle.domain := rows_STR.circle.proj ⁻¹' (patch_STR : Set _)
 
 theorem nbhd_open_STR : IsOpen nbhd_STR :=
@@ -81,7 +69,6 @@ theorem nbhd_height_STR (x : rows_STR.circle.domain) (hx : x ∈ nbhd_STR) :
   have h := norm_second_sq_STR x.val
   linarith
 
-/-- On the neighbourhood the ball ratio is `4 t (1 - t)`. -/
 theorem ratioL_eq_b_STR (x : rows_STR.circle.domain) (hx : x ∈ nbhd_STR) :
     ratioL_STR x.val = 4 * tOf_STR (sphereSecond x.val.val) *
       (1 - tOf_STR (sphereSecond x.val.val)) := by
@@ -95,4 +82,4 @@ theorem ratioL_eq_b_STR (x : rows_STR.circle.domain) (hx : x ∈ nbhd_STR) :
   rw [lam1_eq_of_cut_STR hcut]
   exact (four_t_STR hk hre).symm
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

@@ -77,7 +77,6 @@ theorem closure_left_eq (p : ComplementPair S) (hSleft : S ⊆ closure p.left) :
       · exact False.elim (Set.disjoint_left.1 (p.disjoint.closure_left p.isOpen_right) hx hxRight)
   · exact union_subset subset_closure hSleft
 
-
 theorem closure_right_eq (p : ComplementPair S) (hSright : S ⊆ closure p.right) :
     closure p.right = p.right ∪ S := by
   apply Set.Subset.antisymm
@@ -175,7 +174,6 @@ def toSphereSides (p : ComplementPair S)
   closure_endSide := p.closure_right_eq hSright
   interior_closure_compactSide := p.interior_closure_left_eq hSleft hSright
 
-
 def swap (p : ComplementPair S) : ComplementPair S where
   left := p.right
   right := p.left
@@ -220,7 +218,6 @@ theorem inter_sphere_nonempty_of_isPreconnected
     exact p.disjoint.le_bot ⟨h hx, hxr⟩
   · obtain ⟨x, hx, hxl⟩ := hl
     exact p.disjoint.le_bot ⟨hxl, h hx⟩
-
 
 end ComplementPair
 

@@ -59,7 +59,6 @@ def geometricRealizationHomeomorphism (K : Geometry.SimplicialComplex ℝ E) [Fi
       ⟨geometricRealizationMap_injective K, geometricRealizationMap_surjective K⟩)
     (geometricRealizationMap K).hom.continuous
 
-
 @[simp]
 theorem geometricRealizationHomeomorphism_apply (K : Geometry.SimplicialComplex ℝ E)
     [Finite K.faces] (x : SSet.toTop.obj (orderedSimplicialSet K.toPreAbstractSimplicialComplex)) :

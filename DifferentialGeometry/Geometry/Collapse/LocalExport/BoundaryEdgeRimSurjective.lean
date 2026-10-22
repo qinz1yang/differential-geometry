@@ -6,13 +6,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 
-/-!
-# G12 / G16 (part b): the rim surjectivity of `(f₂, T)` on the enhanced boundary chain
-
-Closed twin `Gaf02Chain.edge_vertical_rank_EDPE` (`Fibration/ActualStageChainEdpHeight.lean`),
-at the final time `θ = 1` of EDP04's homotopy.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +13,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +37,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-/-- The chain rule through `val` for a continuous linear functional of a differentiable map. -/
 theorem mvfderiv_clm_comp_val_BAUGD {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (ℓ : H →L[ℝ] ℝ) (f : W.Carrier → H) (q : W.pieceInterior ⊤)
     (hf : MDifferentiableAt W.model 𝓘(ℝ, H) f q.val) (u : TangentSpace (𝓡 3) q) :
@@ -54,13 +46,11 @@ theorem mvfderiv_clm_comp_val_BAUGD {H : Type*} [NormedAddCommGroup H] [InnerPro
     ℓ.differentiableAt.mdifferentiableAt.comp q.val hf
   rw [mvfderiv_comp_val_BCG7 W (fun y => ℓ (f y)) q hl u, mvfderiv_clm_comp_BDFB ℓ hf]
 
-
 namespace BoundarySupplyCore
 
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- `g(dval u, dval u) = ĝ(u, u)` at a point with `D ≥ 4` (`ĝ = g°` on `{D ≥ 4}`). -/
 theorem inner_dval_BAUGD (q : W.pieceInterior ⊤)
     (hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g q.val) (u : TangentSpace (𝓡 3) q) :
     g.inner q.val (mfderiv (𝓡 3) W.model Subtype.val q u)
@@ -68,7 +58,6 @@ theorem inner_dval_BAUGD (q : W.pieceInterior ⊤)
   inner_mfderiv_val_BCG7 W g S.completion.metric
     (fun x hx => S.completion.inner_eq_on_agree x (S.completion.far_subset_agree hx)) q hD u u
 
-/-- The height coordinate `u_{E'}` of `H^∂` as a continuous linear functional. -/
 def heightFun_BAUGD :
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
   (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).comp
@@ -85,9 +74,6 @@ theorem abs_heightFun_le_BAUGD
     |S.heightFun_BAUGD z| ≤ ‖z‖ :=
   abs_proj_blockVector_le_BAUGD (Sum.inl S.edgeTag_BAUGA) z
 
-/-- **EDP03's collar co-norm at `q` in kernel form**: at a point `q` of the chart ball of the
-`edgeB` centre `j` with `|η_j(q)| ≤ 10Δ`, `Δ/10 ≤ t(q) ≤ 10Δ`, every unit `ξ` has a vector `u` of
-the `ĝ`-sphere of radius `ρ_j` with `D(η_j)(u) ξ₀ + D(F/ρ)(u) ξ₁ > 9/10`. -/
 theorem edge_conorm_BAUGD (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
     (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
@@ -131,7 +117,6 @@ theorem edgeSmoothing_nonneg_BAUGD (z : W.pieceInterior ⊤) : 0 ≤ S.edgeSmoot
   let _ := S.completion.complete
   exact S.family.edgeB.smoothing_nonneg z
 
-/-- The smoothing `F = t ρ` is differentiable at a collar point (`t` smooth there, LFR38). -/
 theorem mdifferentiableAt_edgeSmoothing_BAUGD (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| ≤ 10 * Δ) (h1 : Δ / 10 ≤ S.edgeHeightRaw q)
@@ -157,7 +142,6 @@ theorem mdifferentiableAt_edgeSmoothing_BAUGD (j : S.EdgeIdx_BAUGD) {q : W.piece
   rw [hfun]
   exact (htc.mdifferentiableAt (by simp)).mul hρd
 
-/-- **The quotient rule for `t = F/ρ` on `W°`** at a collar point. -/
 theorem dt_quotient_BAUGD (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| ≤ 10 * Δ) (h1 : Δ / 10 ≤ S.edgeHeightRaw q)
@@ -173,7 +157,6 @@ theorem dt_quotient_BAUGD (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
   exact mvfderiv_div_apply (F := S.edgeSmoothing_BAUGD)
     (ρ := fun z : W.pieceInterior ⊤ => S.rho z.val) hFd hρd (S.rho_pos q.val).ne' u
 
-/-- **`|dF| ≤ (1 + ε)|u|_ĝ`**: the smoothing is `(1 + ε)`-Lipschitz for `d_ĝ`. -/
 theorem abs_dedgeSmoothing_le_BAUGD (hε0 : 0 ≤ ε) (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| ≤ 10 * Δ) (h1 : Δ / 10 ≤ S.edgeHeightRaw q)
@@ -188,8 +171,6 @@ theorem abs_dedgeSmoothing_le_BAUGD (hε0 : 0 ≤ ε) (j : S.EdgeIdx_BAUGD) {q :
   exact Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf S.completion.metric
     (inducedMetricSpace_hmetric S.completion.metric) (by linarith) hlip hFd u
 
-/-- **The scale varies by at most `Λ r ρ_j` on the `d_ĝ`-ball `B(j, rρ_j)`** around a centre with
-`D(j) > 10` (T3B's transport; the sharp form of `rho_comparable_of_dist_lt_BAUGP2`). -/
 theorem abs_rho_sub_le_of_dist_lt_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) {j q : W.pieceInterior ⊤}
     (hj : ENNReal.ofReal 10 < distanceToBoundary W g j) {r : ℝ} (hr0 : 0 ≤ r)
@@ -220,10 +201,6 @@ theorem abs_rho_sub_le_of_dist_lt_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV :
 end BoundarySupplyCore
 
 omit [ConnectedSpace W.Carrier] in
-/-- **Germ transfer of a derivative bound** (abstract form of A3c through `val`): for a continuous
-linear functional `ℓ` with `|ℓ w| ≤ M‖w‖`, two maps `E`, `F` of `W` with
-`‖DE v − DF v‖ ≤ H_d |v|_g`, and a function `φ` on `W°` which is the germ of `ℓ ∘ F ∘ val` at `q`:
-`|D(ℓ ∘ E ∘ val)(u) − Dφ(u)| ≤ M H_d |u|_ĝ` for a metric `ĝ` with `g(dval u, dval u) = ĝ(u, u)`. -/
 theorem abs_dclm_sub_germ_BAUGD {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (ℓ : H →L[ℝ] ℝ) {M Hd : ℝ} (hM0 : 0 ≤ M) (hM : ∀ w, |ℓ w| ≤ M * ‖w‖)
     (E F : W.Carrier → H) (q : W.pieceInterior ⊤)
@@ -254,7 +231,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- The stage-`1` projection keeps the `edgeB` blocks: `λ_j ∘ π₁ = λ_j`. -/
 theorem edgeRatio_stageProj_one_BAUGD (j : S.EdgeIdx_BAUGD)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     S.edgeRatio_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 1 x) = S.edgeRatio_BAUGD j x := by
@@ -281,8 +257,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **`dA` is close to `dF` on the plateau region**: `A = u_{E'} ∘ E`, `|d(A ∘ val)(u) −
-d(F)(u)| ≤ H_d |u|_ĝ` where `F` is the `edgeB` smoothing (A3c and `u_{E'}(F_∂) = F` there). -/
 theorem abs_dheight_sub_dsmoothing_BAUGD (hΔ : 0 < Δ) {Hd : ℝ}
     (hder : ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model C.toChain.E p v - mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
@@ -307,8 +281,6 @@ theorem abs_dheight_sub_dsmoothing_BAUGD (hΔ : 0 < Δ) {Hd : ℝ}
   exact h
 
 include C in
-/-- **`dgq` is close to `dη` on the plateau region**: `gq = λ_j ∘ E`, `λ_j(F_∂) = η_j` there, so
-`|d(gq ∘ val)(u) − dη_j(u)| ≤ H_d |u|_ĝ / ρ_j` (A3c). -/
 theorem abs_dedge_sub_deta_BAUGD (hΔ : 0 < Δ) {Hd : ℝ}
     (hder : ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model C.toChain.E p v - mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
@@ -332,10 +304,6 @@ theorem abs_dedge_sub_deta_BAUGD (hΔ : 0 < Δ) {Hd : ℝ}
     (S.inner_dval_BAUGD q hD) u
 
 include C in
-/-- **The rim point lies in the plateau region** (EDP04's `T = 4Δ` with EDP03's (EH)): at an
-interior point `q` of the chart ball of an `edgeB` centre `j` with `|η_j| < 4.01Δ`, `t < 4.01Δ` and
-`T = 4Δ`: `D(q) ≥ 4`, `q` lies in the plateau region, `3.9Δ < t < 4.1Δ`, `|A − F| < c₃ρ` and
-`ρ(q)/ρ_j > 99/100`. Numerical premises (parameters only): `c₃ < 10⁻⁵`, `C_ρΛΔ < 10⁻⁶`. -/
 theorem rim_region_BAUGD (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
@@ -386,7 +354,6 @@ theorem rim_region_BAUGD (hc : c 2 < 1 / 100000)
   exact ⟨hD4.le, hreg, h39, h41, hAP', hρ99⟩
 
 include C in
-/-- `A ∘ val`, `s ∘ val` and `ρ ∘ val` are differentiable on `W°` (A3a). -/
 theorem mdifferentiableAt_height_BAUGD (q : W.pieceInterior ⊤) :
     MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) (fun z : W.pieceInterior ⊤ => C.toChain.height z.val) q := by
   have hE : MDifferentiableAt W.model
@@ -407,7 +374,6 @@ theorem mdifferentiableAt_rho_BAUGD (q : W.pieceInterior ⊤) :
   ((S.scale_spec.1 q.val).mdifferentiableAt (by simp)).comp q (mdifferentiableAt_val_BCG7 W q)
 
 include C in
-/-- **The quotient rule for `T = A/s` on `W°`.** -/
 theorem dT_quotient_BAUGD (q : W.pieceInterior ⊤) (u : TangentSpace (𝓡 3) q) :
     mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ => C.toChain.heightRatio z.val) q u =
       (C.toChain.scale q.val)⁻¹ *
@@ -421,7 +387,6 @@ theorem dT_quotient_BAUGD (q : W.pieceInterior ⊤) (u : TangentSpace (𝓡 3) q
     (C.scale_pos_BAUGD q.val).2.2.ne' u
 
 include C in
-/-- **A3f' through `val`**: `|d(s ∘ val)(u)| ≤ C_ρΛ |dval u|_g`. -/
 theorem abs_dscale_le_BAUGD (q : W.pieceInterior ⊤) (u : TangentSpace (𝓡 3) q) :
     |mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ => C.toChain.scale z.val) q u| ≤
       100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ *
@@ -431,7 +396,6 @@ theorem abs_dscale_le_BAUGD (q : W.pieceInterior ⊤) (u : TangentSpace (𝓡 3)
   exact (C.scale_edp01_BAUGD.2 q.val).2.2.1 _
 
 omit C in
-/-- `|d(ρ ∘ val)(u)| ≤ Λ |dval u|_g` (`ρ` is `Λ`-Lipschitz). -/
 theorem abs_drho_le_BAUGD (hΛ : 0 ≤ Λ) (q : W.pieceInterior ⊤) (u : TangentSpace (𝓡 3) q) :
     |mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ => S.rho z.val) q u| ≤
       Λ * Real.sqrt (g.inner q.val (mfderiv (𝓡 3) W.model Subtype.val q u)
@@ -444,11 +408,6 @@ theorem abs_drho_le_BAUGD (hΛ : 0 ≤ Λ) (q : W.pieceInterior ⊤) (u : Tangen
     (fun x _ y _ => S.scale_spec.2.1 x y) _
 
 include C in
-/-- **The rim surjectivity on `W°`**: at an interior point `q` of the chart ball of an `edgeB`
-centre `j` with `|η_j| < 4.01Δ`, `t < 4.01Δ` and `T = 4Δ`, the pair
-`(d(λ_j ∘ E ∘ val), d(T ∘ val))` is onto `ℝ × ℝ` (closed twin: `edge_vertical_rank_EDPE`, final
-time of EDP04's homotopy). Numerical premises (parameters only): `c₃ < 10⁻⁵`, `C_ρΛΔ < 10⁻⁶`
-(N76-9), `0 ≤ ε < 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`. -/
 theorem rim_surjective_wdeg_BAUGD (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
@@ -545,10 +504,6 @@ theorem rim_surjective_wdeg_BAUGD (hc : c 2 < 1 / 100000)
   exact hker
 
 include C in
-/-- **The rim surjectivity at an interior point** (the `hrim` input of
-`BoundaryGaf02ChainE.edgeParentOfRim_BAUGD`): under the localization `d(q, j) < 100Δρ_j`,
-`|η_j| < 4.01Δ`, `t < 4.01Δ` and at `T = 4Δ`, the functional `ℓ = λ_j` of `f₂` has
-`(d(ℓ ∘ f₂), dT)` onto `ℝ × ℝ` at `q`. Numerical premises as in `rim_surjective_wdeg_BAUGD`. -/
 theorem rim_surjective_BAUGD (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)

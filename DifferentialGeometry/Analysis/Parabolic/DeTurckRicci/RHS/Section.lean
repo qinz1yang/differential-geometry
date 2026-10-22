@@ -4,24 +4,21 @@ import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 import DifferentialGeometry.Tensor.Mixed.Field
 import DifferentialGeometry.Tensor.Multilinear.Curry.FiniteNorm
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
-open DifferentialGeometry.Tensor.Multilinear
 
+open DifferentialGeometry.Tensor.Multilinear
 
 open DifferentialGeometry.Analysis.Parabolic
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -124,7 +121,6 @@ theorem deTurckRHSSection_eval
     deTurckRHSField_eval]
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

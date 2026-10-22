@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentation
+import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentationPortHGI
 import DifferentialGeometry.Geometry.Metric.Isometry.Topology
 import Mathlib.Topology.Homeomorph.Lemmas
 

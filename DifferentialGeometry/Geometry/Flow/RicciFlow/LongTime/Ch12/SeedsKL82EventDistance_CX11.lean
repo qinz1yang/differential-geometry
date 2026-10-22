@@ -8,15 +8,13 @@ noncomputable section
 
 open Set TopologicalSpace Manifold DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Restricting to an open set containing a ball preserves distances from its centre
-to every point of that ball. No connectedness or completeness assumption is needed. -/
 theorem edist_restrict_eq_center_CX11
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -44,9 +42,6 @@ theorem edist_restrict_eq_center_CX11
     exact (not_lt_of_ge (hcu.trans_le (min_le_left _ _)).le) hh
   · exact riemannianEDistOf_le_restrictOpen g U x y
 
-/-- At a surgery, an outgoing ball whose points all cross regularly has no shorter
-incoming-terminal distance. This is the event step in KL 82.1's backward distance
-argument; the codomain is the actual terminal regular open manifold. -/
 theorem terminal_edist_le_output_of_survivor_ball_CX11
     (H : ObservedHistory.{u}) (i : Fin H.eventCount) {ρ : ℝ}
     (x y : H.backwardSurvivorDomain i.castSucc i.succ i.castSucc_lt_succ.le)
@@ -81,4 +76,4 @@ theorem terminal_edist_le_output_of_survivor_ball_CX11
   simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hh
   exact hh.trans_eq (edist_restrict_eq_center_CX11 _ U x y hball hy)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

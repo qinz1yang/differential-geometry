@@ -11,7 +11,6 @@ variable {n : ℕ} {M : Type} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]
   [T2Space M] [CompactSpace M]
 
-
 theorem exists_relative_excellent_morse_sublevel_homeomorph (b : ℝ) :
     ∃ (f : M → ℝ) (a c₀ : ℝ) (W : TopologicalSpace.Opens M),
       ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) ∞ f ∧ a < c₀ ∧ c₀ < b ∧

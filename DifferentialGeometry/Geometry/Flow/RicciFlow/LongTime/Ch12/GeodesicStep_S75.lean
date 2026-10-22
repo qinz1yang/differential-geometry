@@ -3,26 +3,18 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 
 set_option autoImplicit false
 
-/-!
-# CH12-S75 / G1c: component bounds in an orthonormal tuple, and the pointwise Landau step on a tensor
-
-`abs_eval_orthonormal_le_S75`: an `h`-orthonormal tuple `P : Fin n → T_yM` (`n = dim`) is a basis, so
-`|A (P ∘ slots)| ≤ √(normSq0S h y s A)`.
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-/-- an orthonormal tuple of `n = dim` tangent vectors is a basis. -/
 theorem linearIndependent_of_orthonormal_S75 (g : SmoothRiemannianMetric I M) (y : M)
     (P : Fin (Module.finrank ℝ E) → TangentSpace I y)
     (hP : ∀ i j, g.inner y (P i) (P j) = if i = j then 1 else 0) : LinearIndependent ℝ P := by
@@ -34,7 +26,6 @@ theorem linearIndependent_of_orthonormal_S75 (g : SmoothRiemannianMetric I M) (y
   simpa using h
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-/-- component of a covariant tensor in an orthonormal tuple is bounded by its norm. -/
 theorem abs_eval_orthonormal_le_S75 (g : SmoothRiemannianMetric I M) (y : M) {s : ℕ}
     (P : Fin (Module.finrank ℝ E) → TangentSpace I y)
     (hP : ∀ i j, g.inner y (P i) (P j) = if i = j then 1 else 0)
@@ -53,11 +44,6 @@ theorem abs_eval_orthonormal_le_S75 (g : SmoothRiemannianMetric I M) (y : M) {s 
   simpa [component0S, hb] using this
 
 omit [SigmaCompactSpace M] in
-/-- **Pointwise Landau step on a tensor field (modulo the geodesic frames `hgeo`).**
-`A : Tensor0SField s`, `B = ∇A`, `C = ∇B`.  If `|A| ≤ α` and `|∇²A| ≤ β` on `K'`, and every
-`h`-orthonormal basis `e` at every `x ∈ K` and every direction `a` has a geodesic `γ_a` on `[0, ℓ]`
-inside `K'` with `γ_a' = P a`, `P` a parallel orthonormal frame, `P 0 = e`, then
-`|∇A (x)|² ≤ n^(s+1) (4 (√(α β) + α / ℓ))²` at every `x ∈ K`. -/
 theorem landau_step_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
@@ -133,8 +119,6 @@ theorem landau_step_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
         (4 * (Real.sqrt (α * β) + α / ℓ)) ^ 2 := Finset.sum_le_sum (fun slots _ => hentry slots)
     _ = _ := by simp
 
-/-- real algebra turning the squared step bound of `landau_step_S75` into the `hstep`-shaped bound
-`√X ≤ C (√(α β) + α)` (`C = 4 N (1 + 1/ℓ)`, `N = n^(s+1) ≥ 1`). -/
 theorem sqrt_step_bound_S75 {X N α β ℓ : ℝ} (hα : 0 ≤ α) (hℓ : 0 < ℓ) (hN : 1 ≤ N)
     (hX : X ≤ N * (4 * (Real.sqrt (α * β) + α / ℓ)) ^ 2) :
     Real.sqrt X ≤ (4 * N * (1 + 1 / ℓ)) * (Real.sqrt (α * β) + α) := by
@@ -155,4 +139,4 @@ theorem sqrt_step_bound_S75 {X N α β ℓ : ℝ} (hα : 0 ≤ α) (hℓ : 0 < �
         mul_le_mul h2 (by linarith) hM0 hN0
     _ = _ := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

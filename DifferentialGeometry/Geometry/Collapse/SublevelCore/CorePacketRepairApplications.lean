@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CorePacketRepair
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
 
-/-!
-# Consumer of the LC48 packet repair: LC38 gives the soul type of every radial sublevel
-
-Master207A, A:22349 (LC48, last line of the proof: "LC38 then gives the stated soul type"). The
-model core is the image `D_N = eN '' D₁` of the closed unit disc bundle under the soul disc
-identification `eN`. LC48 in the blueprint's source-collar form
-(`lc48_source_collar_packet_repair`) produces the repaired embedding `j₁` with all LC37 clauses;
-LC38 (`lc38_noncompact_sublevel_diffeomorph`) applied to `j₁` identifies every `A_ρ`,
-`ρ ∈ [1/5, 2]`, with the closed unit disc bundle as manifolds with boundary
-(`lc48_repaired_packet_soul_sublevel_type`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,12 +35,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-/-- **LC48 followed by LC38.** For the model core `D_N = eN '' D₁` (the soul disc
-identification of the closed unit disc bundle) and the hypotheses of LC48 in its source-collar
-form: the repaired embedding `j₁` (same source, `j₁ n = j n`, `j₁(D_N) = A₁`) exists, and for
-every `ρ ∈ [1/5, 2]` the radial sublevel `A_ρ`, as the regular sublevel `{f ≤ ρ}` of a globally
-smooth `f` with the same sublevel, is diffeomorphic as a manifold with boundary to the closed
-unit disc bundle by `K ∘ j₁ ∘ eN` for an ambient diffeomorphism `K`. -/
 theorem lc48_repaired_packet_soul_sublevel_type {N : Type*} [TopologicalSpace N]
     [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

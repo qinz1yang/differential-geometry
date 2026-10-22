@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImmersionHC_KP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
 
-/-!
-# S-K16B-PORT B5 consumer: closed-disk rank of the confined Morrey disks of `_HC2`
-
-IMS03 `closed_disk_immersion_of_completed_profile` (K16a, ported in B5) applied to the clauses of
-`exists_eventual_confined_morrey_disk_HC2`: any smooth extension `Q` of the Morrey disk `q` is an
-immersion on the whole closed disk (interior and boundary), also after composing with the
-inclusion `U ⊆ M`. This is the rank half of the frozen `hMY` (`Function.Injective q` is not
-claimed).
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -18,17 +8,16 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- K16a on the clauses of `exists_eventual_confined_morrey_disk_HC2`: the rank half of `hMY`. -/
 theorem closed_rank_of_HC_clauses_KP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -67,4 +56,4 @@ theorem closed_rank_of_HC_clauses_KP
   obtain ⟨Q, hQ⟩ := IsMorreyDisk.exists_smooth_extension G hd3 hsm hMor
   exact ⟨Q, hQ⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

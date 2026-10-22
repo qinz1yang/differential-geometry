@@ -52,11 +52,9 @@ theorem tendsto_sSup_positiveRectangle {L₁ L₂ : ℝ} {f : ℝ → ℝ → �
     intro s hs t ht
     exact (le_csSup hbdd ⟨s, hs, t, ht, rfl⟩).trans_lt hq
 
-
 def IsRadialFamily {X : Type*} [MetricSpace X] (E : X) {ι : Type*}
     (L : ι → ℝ) (γ : ι → ℝ → X) : Prop :=
   ∀ i s, s ∈ Ioc (0 : ℝ) (L i) → dist E (γ i s) = s
-
 
 def radialComparisonAngle {X : Type*} [MetricSpace X] {ι : Type*}
     (γ : ι → ℝ → X) (i j : ι) (s t : ℝ) : ℝ :=
@@ -75,7 +73,6 @@ theorem radialComparisonAngle_sideInequalities {X : Type*} [MetricSpace X]
   simpa only [hrad i s hs, hrad j t ht] using
     (metricComparisonAngle_sideInequalities (γ i s) E (γ j t))
 
-
 theorem radialComparisonAngle_mem_Icc {X : Type*} [MetricSpace X] {ι : Type*}
     (γ : ι → ℝ → X) (i j : ι) (s t : ℝ) :
     radialComparisonAngle γ i j s t ∈ Icc (0 : ℝ) Real.pi :=
@@ -89,7 +86,6 @@ theorem positiveRectangleValues_radial_nonempty {X : Type*} [MetricSpace X]
   exact ⟨radialComparisonAngle γ i j (L i) (L j), L i, ⟨hLi, le_rfl⟩,
     L j, ⟨hLj, le_rfl⟩, rfl⟩
 
-
 theorem positiveRectangleValues_radial_bddAbove {X : Type*} [MetricSpace X]
     {ι : Type*} (L : ι → ℝ) (γ : ι → ℝ → X) (i j : ι) :
     BddAbove (positiveRectangleValues (L i) (L j)
@@ -97,7 +93,6 @@ theorem positiveRectangleValues_radial_bddAbove {X : Type*} [MetricSpace X]
   refine ⟨Real.pi, ?_⟩
   rintro z ⟨s, hs, t, ht, rfl⟩
   exact (radialComparisonAngle_mem_Icc γ i j s t).2
-
 
 theorem limitingRadialAngle_mem_Icc {X : Type*} [MetricSpace X] {ι : Type*}
     {L : ι → ℝ} (γ : ι → ℝ → X) {i j : ι}
@@ -121,7 +116,6 @@ theorem tendsto_limitingRadialAngle {X : Type*} [MetricSpace X] {ι : Type*}
       (𝓝 (limitingRadialAngle L γ i j)) := by
   exact tendsto_sSup_positiveRectangle hLi hLj hmono
     (positiveRectangleValues_radial_bddAbove L γ i j)
-
 
 theorem limitingRadialAngle_comm {X : Type*} [MetricSpace X] {ι : Type*}
     (L : ι → ℝ) (γ : ι → ℝ → X) (i j : ι) :

@@ -63,10 +63,6 @@ private theorem comp_eq_of_not_transverse_of_projection_eq
   change D₁ (R₁ v) = D₂ (R₂ v)
   simpa only [hweq] using hw
 
-/-- At a nontransverse collision, equal leading projections of the two literal
-root restrictions force the derivative of their height difference to vanish.
-Only the supplied projection differential is used for rank; no new graph
-coordinate or replacement disk is selected. -/
 theorem IsMorreyDisk.root_height_fderiv_eq_zero_of_not_transverse
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -165,10 +161,6 @@ theorem IsMorreyDisk.root_height_fderiv_eq_zero_of_not_transverse
     h₁.sub h₂
   exact hheight.fderiv.trans (by rw [hderivatives, sub_self])
 
-
-/-- The original disk cannot carry a regular radial zero arc of a nontrivial
-deck-height difference. The radius-preserving slit map is constructed from
-that literal arc, and its exact positive lip is used for the contradiction. -/
 theorem IsMorreyDisk.not_regular_branched_height_zero_arc
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

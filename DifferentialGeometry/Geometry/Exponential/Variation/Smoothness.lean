@@ -4,9 +4,9 @@ import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFl
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 

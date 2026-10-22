@@ -3,32 +3,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedSpat
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G24：exact hb 实际支付同A空间域，种子端不再索取完整 Good
-
-原seed的K0给全部seed trace点R≤3/r²，选择Kwin≥4排除该端的高阈值请求。
-另一端的完整Good仍是真实输入；regular空间域由exact hb与实际seed shift生产。
-records/HI/scale沿G21–G22实际链供给，κ域与v6fwd顶层合同均不扩大。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 在固定种子尺度的guarded后半窗，exact hb给所需空间输入，仅另一端full Good仍显式。 -/
 theorem exists_prepared_firstExit_of_regular_supply_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -125,4 +116,4 @@ theorem exists_prepared_firstExit_of_regular_supply_CXSP
       aSeed haT hclock seedTrace w (haa.trans haw) hwt (hhalf.trans haw) hage z hz hKR
     exact ⟨W⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

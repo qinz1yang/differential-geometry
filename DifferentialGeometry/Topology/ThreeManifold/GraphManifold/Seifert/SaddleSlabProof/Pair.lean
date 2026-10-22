@@ -1,15 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Components
 
-/-!
-# Two one-saddle strips with the same model
-
-Lane RG03c. Let `D`, `D'` be one-saddle strips with index-one charts of the same small radius
-`r₀` and model radius at least `8 r₀`. Then the two flows are the same model flow in the charts:
-`flow_chart_pair` follows a hyperbola `saddleK = const` through the annulus
-`r₀ < |y| < 8 r₀` simultaneously in both strips and ends at the same model point.
-`good_of_bounds` checks the annulus condition from bounds on `saddleQ` and `saddleK`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +9,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 theorem good_of_bounds {r : ℝ} (hr : 0 < r) {w : MorseModel 2}
     (hlo : r ^ 2 < 2 * |saddleQ w| ∨ r ^ 2 < 2 * |saddleK w|)
@@ -91,4 +81,4 @@ theorem flow_chart_pair (D : GradientLikeStrip I f a b {p})
         simpa [mul_comm] using hsame)
   exact ⟨z, hz, hzz ▸ hz', hzq, hzk, hzs⟩
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

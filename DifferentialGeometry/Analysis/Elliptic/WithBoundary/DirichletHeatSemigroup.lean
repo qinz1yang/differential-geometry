@@ -80,9 +80,9 @@ theorem dirichletHeat_mild_solution_exists
     (hF : Continuous F) :
     ∃ T : ℝ, ∃ u : ℝ →
       Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g),
-      DifferentialGeometry.PDE.IsLinearTensorParabolicMildSolution
+      DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
         (dirichletHeatSemigroup g) u₀ F T u := by
-  exact DifferentialGeometry.PDE.exists_linear_tensor_parabolic_mild_solution
+  exact DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_linear_tensor_parabolic_mild_solution
     (dirichletHeatSemigroup g) u₀ F hF
 
 theorem dirichletHeat_mild_solution_unique
@@ -91,9 +91,9 @@ theorem dirichletHeat_mild_solution_unique
     (F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
     {T : ℝ} {u v : ℝ →
       Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)}
-    (hu : DifferentialGeometry.PDE.IsLinearTensorParabolicMildSolution
+    (hu : DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
       (dirichletHeatSemigroup g) u₀ F T u)
-    (hv : DifferentialGeometry.PDE.IsLinearTensorParabolicMildSolution
+    (hv : DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
       (dirichletHeatSemigroup g) u₀ F T v) :
     Set.EqOn u v (Set.Icc (0 : ℝ) T) := by
   intro t ht

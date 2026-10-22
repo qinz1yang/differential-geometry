@@ -2,31 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainE
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 
-/-!
-# BCG07 F4c and the point-set halves of F5 / F5z on the enhanced chain (lane B-BCG-ROWS)
-
-Targets F4c / F5 / F5z of `TargetsBoundary-v3.1.lean.txt` (§F) on ONE enhanced chain
-`C : BoundaryGaf02ChainE DP …`, the actual zero domains `Z` of the SAME chain (v2 bases `Bs`) and
-the same chain's cusp cores (BCG06, E4 / E4b of B-BCG-ROWS G17).
-
-* topology: `interior_iUnion_of_disjoint_closed_BGR`, **`frontier_compl_interior_iUnion_BGR`**
-  (`∂(int ⋃ P_i)ᶜ = ⋃ F_i` for finitely many pairwise disjoint closed `P_i` with
-  `∂P_i = F_i ⊆ closure (int P_i)`), `subset_piece_of_isPreconnected_BGR`;
-* Fermat at interior points (minimum form): `mfderiv_eq_zero_of_isLocalMin_BGR`,
-  `mem_closure_lt_of_mfderiv_ne_zero_BGR`;
-* `isInteriorPoint_of_mem_actualZeroFace_BGR`, `actualZeroFace_subset_closure_interior_BGR`
-  (regular zero faces), `cuspFront_subset_closure_interior_BGR` (BCG06's regular level),
-  `cuspCore_disjoint_actualZeroDomain_BGR`;
-* **`frontier_M₁_of_defining_BGR`** (kernel: any analytic half `Zd`), **`frontier_M₁_BGR`** (F4c on
-  `Z`, premises of E4);
-* `isPreconnected_slimFibre_BGR`, **`fibre_subset_frontier_M₁_BGR`** (`∂M₁` is saturated by whole
-  slim fibres: A4c openness of `f₃|X₃` from `WF` + `Z.face_saturated`);
-* `faceFront_closed_disjoint_BGR`, `frontier_M₁_eq_iUnion_sum_BGR`;
-* **`zeroFace_fibre_subset_BGR`** (F5z point-set half), **`cuspFront_fibre_subset_BGR`** (F5
-  point-set half): the whole slim fibre through a face / front point of `X₃` lies in that face /
-  front. (The equality with ONE fibre needs the isolation of the base value — next step.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,7 +30,6 @@ section Topology
 
 variable {X ι : Type*} [TopologicalSpace X] [Finite ι] {P : ι → Set X}
 
-/-- The interior of a finite union of pairwise disjoint closed sets is the union of interiors. -/
 theorem interior_iUnion_of_disjoint_closed_BGR (hc : ∀ i, IsClosed (P i))
     (hd : Pairwise (Disjoint on P)) : interior (⋃ i, P i) = ⋃ i, interior (P i) := by
   refine Subset.antisymm (fun x hx => ?_) (iUnion_subset fun i => interior_mono
@@ -73,8 +47,6 @@ theorem interior_iUnion_of_disjoint_closed_BGR (hc : ∀ i, IsClosed (P i))
     · exact absurd hj (mem_iInter.mp hy' ⟨j, hji⟩)
   exact mem_iUnion.mpr ⟨i, mem_interior.mpr ⟨_, hsub, hopen, hxN⟩⟩
 
-/-- **The frontier of `(int ⋃ P_i)ᶜ`** for finitely many pairwise disjoint closed sets `P_i`
-with `∂P_i = F_i ⊆ closure (int P_i)`: it is `⋃ F_i`. -/
 theorem frontier_compl_interior_iUnion_BGR {F : ι → Set X} (hc : ∀ i, IsClosed (P i))
     (hd : Pairwise (Disjoint on P)) (hF : ∀ i, frontier (P i) = F i)
     (hreg : ∀ i, F i ⊆ closure (interior (P i))) :
@@ -100,9 +72,6 @@ theorem frontier_compl_interior_iUnion_BGR {F : ι → Set X} (hc : ∀ i, IsClo
     · exact hi.2 (hji ▸ hj)
     · exact Set.disjoint_left.mp (hd hji) (interior_subset hj) hi.1
 
-
-/-- A preconnected set inside a finite union of pairwise disjoint closed sets, meeting the piece
-`F i`, lies in `F i`. -/
 theorem subset_piece_of_isPreconnected_BGR {F : ι → Set X} (hc : ∀ i, IsClosed (F i))
     (hd : Pairwise (Disjoint on F)) {s : Set X} (hs : IsPreconnected s) (hsub : s ⊆ ⋃ i, F i)
     {p : X} (hps : p ∈ s) {i : ι} (hpi : p ∈ F i) : s ⊆ F i := by
@@ -128,7 +97,6 @@ section Fermat
 
 variable {W : CompactCarrier.{0}}
 
-/-- **Fermat at an interior point of `W`, minimum form.** -/
 theorem mfderiv_eq_zero_of_isLocalMin_BGR {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : W.model.IsInteriorPoint x) (hf : IsLocalMin f x) :
     mfderiv W.model 𝓘(ℝ, ℝ) f x = 0 := by
@@ -151,8 +119,6 @@ theorem mfderiv_eq_zero_of_isLocalMin_BGR {f : W.Carrier → ℝ} {x : W.Carrier
     simp
   · exact mfderiv_zero_of_not_mdifferentiableAt hd
 
-/-- A real function with nonzero differential at an interior point takes strictly smaller values
-arbitrarily close to it. -/
 theorem mem_closure_lt_of_mfderiv_ne_zero_BGR {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : W.model.IsInteriorPoint x) (hf : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) :
     x ∈ closure {y | f y < f x} := by
@@ -177,7 +143,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **Whole slim fibres are preconnected** (`≃ₜ S²` or `≃ₜ T²`). -/
 theorem isPreconnected_slimFibre_BGR (WF : BoundaryWholeFiberSpecV2 C Bs) {y : _}
     (hy : y ∈ Bs.base 2) : IsPreconnected (Bs.fibre 2 y) := by
   rw [isPreconnected_iff_preconnectedSpace]
@@ -190,8 +155,6 @@ theorem isPreconnected_slimFibre_BGR (WF : BoundaryWholeFiberSpecV2 C Bs) {y : _
     exact e.symm.surjective.denseRange.preconnectedSpace e.symm.continuous
   · exact e.symm.surjective.denseRange.preconnectedSpace e.symm.continuous
 
-/-- **The frontier of `M₁` is saturated by whole slim fibres** (A4c openness of `f₃|X₃` from
-`WF`, and `Z.face_saturated` at `st = 2`): a frontier point in `X₃` has its whole fibre in `∂M₁`. -/
 theorem fibre_subset_frontier_M₁_BGR (WF : BoundaryWholeFiberSpecV2 C Bs)
     (Z : BoundaryActualZeroDomains_BIFc C Bs) {p : W.Carrier} (hp : p ∈ frontier C.M₁_BIFc)
     (hpX : p ∈ Bs.source 2) : Bs.fibre 2 (C.stageMap 2 p) ⊆ frontier C.M₁_BIFc := by
@@ -242,8 +205,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- Points of an actual zero face of `C.E` are interior points of `W` (G12: the face is a
-`val`-image). -/
 theorem isInteriorPoint_of_mem_actualZeroFace_BGR (k : S.ZeroIdx_BAUGC) {x : W.Carrier}
     (hx : x ∈ C.toChain.actualZeroFace_BIFc k) : W.model.IsInteriorPoint x := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, he, hT, -⟩ := C.std
@@ -252,8 +213,6 @@ theorem isInteriorPoint_of_mem_actualZeroFace_BGR (k : S.ZeroIdx_BAUGC) {x : W.C
   obtain ⟨y, -, rfl⟩ := hx
   exact y.property.2
 
-/-- **A regular zero face lies in the closure of the interior of its domain** (Fermat at the
-interior face points, `defFn_regular`). -/
 theorem actualZeroFace_subset_closure_interior_BGR (Zd : BoundaryZeroDefining_BIFc C.toChain)
     (k : S.ZeroIdx_BAUGC) :
     C.toChain.actualZeroFace_BIFc k ⊆ closure (interior (C.toChain.actualZeroDomain_BIFc k)) := by
@@ -270,8 +229,6 @@ theorem actualZeroFace_subset_closure_interior_BGR (Zd : BoundaryZeroDefining_BI
   exact interior_maximal (fun y (hy : Zd.defFn k y < 0) => le_of_lt hy)
     (isOpen_lt (Zd.defFn_smooth k).continuous continuous_const)
 
-/-- **Every cusp front lies in the closure of the interior of its core** (BCG6-K's regular level
-`coreLevel = 40` at interior front points; premises of E4). -/
 theorem cuspFront_subset_closure_interior_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -306,8 +263,6 @@ theorem cuspFront_subset_closure_interior_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : 
     (isOpen_lt (S.packet.toBoundaryCollarPacket.contMDiff_coreLevel_BCG6K i hu).continuous
       continuous_const)
 
-/-- The actual zero domains and the cusp cores of `C.E` are pairwise disjoint (separated branch
-`DP.separated`: E4b's spec, zero domains inside the original zero balls). -/
 theorem cuspCore_disjoint_actualZeroDomain_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -318,9 +273,6 @@ theorem cuspCore_disjoint_actualZeroDomain_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 :
     (fun k => k.1) (fun k => ⟨(Set.Finite.mem_toFinset _).mp k.2,
       C.actualZeroDomain_subset_ball_BGR k⟩) i k
 
-/-- **F4c, kernel form** (any analytic half `Zd` of the actual zero domains on the SAME chain):
-`frontier M₁ = ⋃ (ZF)_k ∪ ⋃ H_b`. Premises: the `r_∂` block and `θ < 1/100` (those of E4 — the
-cusp fronts need BCG06's regular level). -/
 theorem frontier_M₁_of_defining_BGR (Zd : BoundaryZeroDefining_BIFc C.toChain) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -354,8 +306,6 @@ theorem frontier_M₁_of_defining_BGR (Zd : BoundaryZeroDefining_BIFc C.toChain)
     · exact C.actualZeroFace_subset_closure_interior_BGR Zd k
     · exact C.cuspFront_subset_closure_interior_BGR hrd hrd4 hrdc hprem hθ i
 
-/-- **F4c `frontier_M₁`** (v3.1 frozen statement, with E4's premises): on the actual zero domains
-`Z` of the SAME chain and the same chain's cusp fronts, `∂M₁ = ⋃ (ZF)_k ∪ ⋃ H_b`. -/
 theorem frontier_M₁_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -365,8 +315,6 @@ theorem frontier_M₁_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
       (⋃ k, C.toChain.actualZeroFace_BIFc k) ∪ ⋃ i, C.toChain.cuspFront_BIF i :=
   C.frontier_M₁_of_defining_BGR Z.toBoundaryZeroDefining_BIFc hrd hrd4 hrdc hprem hθ
 
-/-- **The zero faces and the cusp fronts of `C.E` form one finite family of pairwise disjoint
-closed sets** (faces inside the zero domains, fronts inside the cores; premises of E4). -/
 theorem faceFront_closed_disjoint_BGR (Zd : BoundaryZeroDefining_BIFc C.toChain) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -403,7 +351,6 @@ theorem faceFront_closed_disjoint_BGR (Zd : BoundaryZeroDefining_BIFc C.toChain)
     · exact (hspec.pairwise_disjoint i i' fun h => hne (congrArg Sum.inr h)).mono (hfC i)
         (hfC i')
 
-/-- `∂M₁` as the union of the `Sum`-indexed family of faces and fronts (F4c). -/
 theorem frontier_M₁_eq_iUnion_sum_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -414,8 +361,6 @@ theorem frontier_M₁_eq_iUnion_sum_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
   rw [C.frontier_M₁_BGR Z hrd hrd4 hrdc hprem hθ, iUnion_sum]
   rfl
 
-/-- **F5z, point-set part**: the whole slim fibre through a point of a zero face in `X₃` lies in
-that face (saturation of `∂M₁`, F4c, connected fibre, disjoint closed faces / fronts). -/
 theorem zeroFace_fibre_subset_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -434,8 +379,6 @@ theorem zeroFace_fibre_subset_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (isPreconnected_slimFibre_BGR WF (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX))
     ((fibre_subset_frontier_M₁_BGR WF Z hpF hpX).trans hF.subset) ⟨hpX, rfl⟩ hp
 
-/-- **F5, point-set part**: the whole slim fibre through a point of a cusp front in `X₃` lies in
-that front. -/
 theorem cuspFront_fibre_subset_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

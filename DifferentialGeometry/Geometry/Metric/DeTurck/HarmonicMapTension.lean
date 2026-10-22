@@ -10,11 +10,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
-
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -152,6 +151,6 @@ omit [SigmaCompactSpace M] in
     Diffeomorph.pushforward_refl]
   exact idTension_eq (I := I) g h x
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback
 
 end

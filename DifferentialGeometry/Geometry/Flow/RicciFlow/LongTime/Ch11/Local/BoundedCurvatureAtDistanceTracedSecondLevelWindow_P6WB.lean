@@ -1,31 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedSecondLevel_P6Lm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffersWindow_P6WB
 
-/-!
-# P6WIN-B G3：`TracedSecondLevel:67/170`（`_P6Lm`）的时间窗形（`_P6WB`）
-
-P6CON G2b 窗口 spine 的 B 段（hgradient 链）：`TSL:137`（= TSL:67 `_P6Lm`）、`TSL:231`（= TSL:170
-`_P6Lm`）的 `hgradient` 只传给 `CB:320`（`_P6Lm`）⇒ 改传 `CB:320` 窗口形
-（`ChainBuffersWindow_P6WB`）：
-* `TSL:137`（单 history）：`U` 后加 `(a : ℝ) (ha : a < T)`，`hgradient` 加 guard `a ≤ t →`；
-* `TSL:231`（序列层，供 TP:55）：`U` 后加 `(a : ℕ → ℝ) (ha : ∀ i, a i < time i)`（F6），`hgradient` 加
-  guard `a i ≤ t →`；调 `TSL:137` 时取 `a (f n)`。
-`htrace`（链球成员前提）、`hU`、`hW`（终端时刻）、其余前提与结论逐字。私有引理（`TSL:42/53/150`、两个桥
-引理的 `_P6Lm` 副本）复制为 `_P6WB`。
-consumer：`TSL:67/170_P6Lm`（全 slab 形）⇐ 窗口形取 `a = H.time (Fin.last _)`（序列：`a i = (H i).time …`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -83,7 +69,6 @@ private theorem ray_chain_step_P6WB {rho T : ℝ} {N : ℕ} (hN : 0 < N) (hT : 0
   rw [heq, abs_neg, abs_of_nonneg (by positivity)]
   exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt (by positivity) hNT)).mpr hNT
 
-/-- 半径余量（rev1a C2.3）：链点小球半径 `4·c/√(2(K+1)LQ)` 乘 `√Q` 后 `≤ 4·c ≤ 2`。 -/
 private theorem sqrt_mul_chain_radius_le_P6WB {Q K L c : ℝ} (hQ : 0 < Q) (hK : 1 ≤ K)
     (hL : 3 ≤ L) (hc0 : 0 ≤ c) (hc : c ≤ 1 / 20) :
     Real.sqrt Q * (2 * (2 * (c / Real.sqrt (2 * ((K + 1) * L * Q))))) ≤ 2 := by
@@ -97,8 +82,6 @@ private theorem sqrt_mul_chain_radius_le_P6WB {Q K L c : ℝ} (hQ : 0 < Q) (hK :
     nlinarith
   nlinarith
 
-/-- 成员关系桥（rev1a C2.1/C2.3）：中心 `c` 满足 `d_{Q·L}(x, c) < rho`、`rho + √Q·r ≤ Rad`，且
-`B_{Q·L}(x, Rad)` 的点都在 `U` ⇒ 端点度量球 `B_s(c, r) ⊆ U`（`terminalRegularRegion = univ`）。 -/
 private theorem terminal_ball_subset_of_scaled_dist_lt_P6WB {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x c : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -135,8 +118,6 @@ private theorem terminal_ball_subset_of_scaled_dist_lt_P6WB {P : OrientedThreeSt
         (ENNReal.ofReal_add hrho (mul_nonneg (Real.sqrt_nonneg Q) hr0)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-/-- **`_P6WB`（`TSL:137` = TSL:67 窗口形）**：`hgradient` 只在窗口 `[a, T)` 内要（guard `a ≤ t`，
-窗口起点 `a < T` 在 `U` 之后给出）；调 `CB:320` 窗口形。其余前提、结论、证明体逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_window_P6WB
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -230,9 +211,6 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
     have := (abs_lt.mp hyX).2
     nlinarith only [hQpos, hL, this]
 
-/-- **`_P6WB`（`TSL:231` = TSL:170 窗口形）**：`hgradient` 只在窗口 `[a i, time i)` 内要
-（guard `a i ≤ t`，序列层窗口数据 `(a : ℕ → ℝ) (ha : ∀ i, a i < time i)` 紧跟 `U` 之后，F6）；
-调 `TSL:137` 窗口形。其余前提、结论、证明体逐字。 -/
 theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_window_P6WB
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -456,27 +434,10 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
   · rw [hpN]
     exact hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：`TSL:67_P6Lm`（全 slab `hgradient`）⇐ 窗口形（`a = H.time (Fin.last _)`）。 -/
-example :
-    type_of% @RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_P6Lm.{0}
-    := by
-  intro H T A x hQ Kc lam θ D Ctime Cgrad Phi hPhi hlam hθ U htrace q hqQ hgradient
-  exact H.exists_trace_first_on_witness_ball_of_scaled_ray_chain_window_P6WB A x hQ hPhi hlam hθ U
-    (H.time (Fin.last H.eventCount)) A.lt htrace hqQ (fun y hy t ht _ => hgradient y hy t ht)
-
-/-- consumer：`TSL:170_P6Lm`（全 slab `hgradient`）⇐ 窗口形（`a i = (H i).time (Fin.last _)`）。 -/
-example :
-    type_of% @RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6Lm.{0}
-    := by
-  intro H time A Cgrad q U hgradient
-  exact RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_window_P6WB H time A
-    Cgrad q U (fun i => (H i).time (Fin.last (H i).eventCount)) (fun i => (A i).lt)
-    (fun i y hy t ht _ => hgradient i y hy t ht)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

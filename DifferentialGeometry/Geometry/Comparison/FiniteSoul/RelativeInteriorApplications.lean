@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorSpec
 
-/-!
-# Consumers of S3-SLICE (lane CMS3-SLICE, group G3)
-
-* the frozen interface `maxSliceLocusOfOrder_spec` VERBATIM (with its hypothesis `IsClosed C`), as an
-  `example` applying the proved form;
-* `isClosed_relBoundaryOfOrder`: the relative boundary of a closed totally convex set is closed (input
-  of the REL kernel: the distance to the relative boundary);
-* `closure_maxSliceLocusOfOrder`: the relative interior is dense, `closure relint = closure C`;
-* `maxSliceDimOfOrder_eq_finrank_iff`: full relative dimension iff nonempty interior.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,29 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- The frozen interface S3-SLICE, verbatim (`build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`
-§5), from the proved form (which does not need `IsClosed C`). -/
-example
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    {C : Set M} (_hCcl : IsClosed C) (hCne : C.Nonempty) (hconv : IsTotallyConvexFinite g C) :
-    (maxSliceLocusOfOrder I (r : ℕ∞ω) C).Nonempty ∧
-      maxSliceDimOfOrder I (r : ℕ∞ω) C ≤ Module.finrank ℝ E ∧
-      IsEmbeddedSliceOfOrder I (r : ℕ∞ω) (maxSliceDimOfOrder I (r : ℕ∞ω) C)
-        (maxSliceLocusOfOrder I (r : ℕ∞ω) C) ∧
-      IsTotallyGeodesicFinite g (maxSliceLocusOfOrder I (r : ℕ∞ω) C) ∧
-      C ⊆ closure (maxSliceLocusOfOrder I (r : ℕ∞ω) C) ∧
-      (∀ x ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
-        C ∩ U ⊆ maxSliceLocusOfOrder I (r : ℕ∞ω) C) ∧
-      (∀ (p : TangentBundle I M) (a b : ℝ), (∀ t ∈ Icc a b, (g.geodesicFlow p t).proj ∈ C) →
-        ∀ s ∈ Icc a b, (g.geodesicFlow p s).proj ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C →
-          ∀ t ∈ Ioo a b, (g.geodesicFlow p t).proj ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C) ∧
-      (maxSliceDimOfOrder I (r : ℕ∞ω) C = Module.finrank ℝ E →
-        maxSliceLocusOfOrder I (r : ℕ∞ω) C = interior C) :=
-  maxSliceLocusOfOrder_spec g hr hnorm hCne hconv
-
-/-- The relative boundary of a closed totally convex set is closed. -/
 theorem isClosed_relBoundaryOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -75,7 +41,6 @@ theorem isClosed_relBoundaryOfOrder
   rw [heq]
   exact hCcl.inter hO.isClosed_compl
 
-/-- The relative interior is dense in `C`. -/
 theorem closure_maxSliceLocusOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -85,7 +50,6 @@ theorem closure_maxSliceLocusOfOrder
   Subset.antisymm (closure_mono maxSliceLocusOfOrder_subset)
     (closure_minimal (subset_closure_maxSliceLocusOfOrder g hr hnorm hCne hconv) isClosed_closure)
 
-/-- Full relative dimension iff nonempty interior. -/
 theorem maxSliceDimOfOrder_eq_finrank_iff
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

@@ -1,32 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
-/-!
-# Consumer of the FC39 certificate: one closed zero piece
-
-The trivial example of the closed certificate (`ClosedDecompositionCertificate`, `AssemblyCertificate.lean`):
-a closed zero piece `C : ClosedZeroPiece W` whose image is all of `W`. The carrier then has empty
-boundary (`ClosedZeroPiece.boundary_eq_empty_of_range_eq_univ`: every point is the image of an
-interior point under a map of bijective differential), and `closedCertificateOfClosedZeroPiece` is the
-certificate with one vertex `.closedZero C`, no handles, no circle-base edges, the empty circle region
-`CircleRegion.empty`, no seams, no faces, the empty port family `BoundaryTori.empty`. This is the
-right-disjunct shape of the FC42 consumer (assembly design §0, review §8 / D12).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- A closed zero piece whose image is all of `W` forces `∂W = ∅`: each point of `W` is the image
-of an interior point of the piece under a map with bijective differential. -/
 theorem ClosedZeroPiece.boundary_eq_empty_of_range_eq_univ {W : CompactCarrier.{u}}
     (C : ClosedZeroPiece W) (hcover : range C.piece.map = univ) :
     W.model.boundary W.Carrier = ∅ := by
@@ -43,7 +29,6 @@ theorem ClosedZeroPiece.boundary_eq_empty_of_range_eq_univ {W : CompactCarrier.{
       (C.piece.mfderiv_bijective q).2 hq
   exact (W.model.isInteriorPoint_iff_not_isBoundaryPoint _).1 hint hx
 
-/-- **The trivial closed certificate.** One closed zero piece covering `W`. -/
 def closedCertificateOfClosedZeroPiece {W : CompactCarrier.{u}} (C : ClosedZeroPiece W)
     (hcover : range C.piece.map = univ) : ClosedDecompositionCertificate W :=
   DecompositionCertificate.toClosed (E := BoundaryTori.empty W)
@@ -200,10 +185,9 @@ theorem closedCertificateOfClosedZeroPiece_faceCount :
 
 end ClosedZero
 
-/-- The binding shape: a closed zero piece covering `W` gives a closed certificate. -/
 theorem nonempty_closedDecompositionCertificate_of_closedZeroPiece {W : CompactCarrier.{u}}
     (C : ClosedZeroPiece W) (hcover : range C.piece.map = univ) :
     Nonempty (ClosedDecompositionCertificate W) :=
   ⟨closedCertificateOfClosedZeroPiece C hcover⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.InvolutiveAverageZero
 import Mathlib.Algebra.Group.Subgroup.Ker
 
-/-!
-A faithful actual four-element positive involutive orthogonal representation has zero vector
-average. Its range is an actual SO3 subgroup; a group equivalence transports both cardinality
-and the compiled subgroup average without a supplied trace or averaging relation.
--/
-
 set_option autoImplicit false
 
 noncomputable section

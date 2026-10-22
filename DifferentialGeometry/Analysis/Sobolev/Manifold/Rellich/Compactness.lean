@@ -8,7 +8,6 @@ import DifferentialGeometry.External.DeGiorgi.SobolevSpace
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -399,7 +398,6 @@ lemma pullbackToM_eq_zero_off_chart_source
     pullbackToM (M := M) I α w x = 0 :=
   pullbackToM_apply_of_notMem (M := M) (I := I) α w hx
 
-
 lemma memW1p_chartPushedRaw_pou_mul_of_memWkpChart
     {p : ℝ≥0∞}
     {u : M → ℝ}
@@ -657,7 +655,6 @@ lemma rellich_chosenWeakGrad_ae_eq_chosenWeakPartial
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq
     (chartNeighborhood_isOpen (I := I) (M := M) α) hWit_isWeak
     hChart_w1p_chosenWeakPartial_raw hWit_local hChosen_local
-
 
 omit [I.Boundaryless] in
 lemma eLpNorm_chartPushed_le_wkpNormChart
@@ -1085,7 +1082,6 @@ end Analysis
 end DifferentialGeometry
 
 noncomputable section
-
 
 namespace DifferentialGeometry
 namespace Analysis

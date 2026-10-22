@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open Bundle Filter MeasureTheory Set
@@ -72,4 +72,4 @@ theorem lLength_piecewise_Iic
     intervalIntegral.integral_congr_ae_restrict hleft.symm,
     intervalIntegral.integral_congr_ae_restrict hright.symm]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -3,24 +3,6 @@ import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 
 set_option autoImplicit false
 
-/-!
-# The original overlap comparison chain (FC23 kernel)
-
-Blueprint 207B, `found:fibration-original-binding` (FC23, B:1505), using FC20/FC21
-(`AnchorAlignment.lean`) and the pointwise FC22 steps of W4-EGP
-(`AsymmetricTestSaturation.lean`: `saturation_of_test_gain`, `short_gain_of_long_tests`) and the
-FC15 Riesz step (`DirectionalSaturation.lean`).
-
-FC23 is an implementation packet; its geometric source binding (KL 4.21–4.35, 9.12, 11.1, 12.12)
-is not produced here. What is proved is the complete analytic chain the packet feeds: the raw
-factor data on the SHORT buffer `S` (item 3) give, through FC20 and FC21, ONE coisometry `A` and
-translation `b₀`; the asymmetric long/short tests (item 2) on the tested domain `D` then give, at
-every point of `D` and with the SAME `A`, the derivative comparison
-`‖dF − A dG‖ ≤ 2 √(k (4ε + ε²))` with FC22's exact
-`ε = max (α_F + β/ℓ₀) (α_G + (β + δ + 2E)/t)`, `E = e_c + 24kδ_f`. Every packet item is an
-explicit hypothesis; no structure is assumed. Tangent spaces may vary with the point.
--/
-
 open scoped InnerProductSpace
 open Module
 
@@ -50,8 +32,6 @@ private theorem norm_proj_le {ι : Type*} [Fintype ι] (i : ι) :
     rw [one_mul]
     exact PiLp.norm_apply_le v i
 
-/-- FC22 at one point with its exact asymmetric `ε`: a long raw test on `f` and a short aligned
-test on `g` along the SAME unit vector saturate both covectors. -/
 theorem norm_sub_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T] [InnerProductSpace ℝ T]
     [CompleteSpace T] (f g : StrongDual ℝ T) (w : T) (hw : ‖w‖ = 1)
     {αF αG ℓ ℓ₀ t β δ E Ψx Ψy Ψz Ux Uz b : ℝ} (hαF : 0 ≤ αF) (hℓ₀ : 0 < ℓ₀)
@@ -74,8 +54,6 @@ theorem norm_sub_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T] [Inne
   exact ContinuousLinearMap.norm_sub_le_of_common_unit_saturation f g hε0 (by linarith)
     (by linarith) w hw (by linarith) (by linarith)
 
-/-- FC22 for a `k`-component comparison at one point: the rowwise saturation of
-`norm_sub_le_of_long_short_tests` and square summation give `‖dF − A dG‖ ≤ 2 √(k(4ε+ε²))`. -/
 theorem norm_sub_comp_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T]
     [InnerProductSpace ℝ T] [CompleteSpace T] {X : Type*} (u : X → EuclideanSpace ℝ (Fin m))
     (Ψ : X → EuclideanSpace ℝ (Fin k))
@@ -95,7 +73,6 @@ theorem norm_sub_comp_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T]
   have hAn := norm_le_one_of_coisometry A hA
   have hcoord : ∀ (v : EuclideanSpace ℝ (Fin k)) i, |v i| ≤ ‖v‖ := fun v i => by
     simpa [Real.norm_eq_abs] using PiLp.norm_apply_le v i
-  -- rowwise bound
   have hrow : ∀ i, ‖(EuclideanSpace.proj i : StrongDual ℝ _).comp (dF - A.comp dG)‖ ≤
       2 * Real.sqrt (4 * ε + ε ^ 2) := by
     intro i
@@ -137,7 +114,6 @@ theorem norm_sub_comp_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T]
     have hfg : (EuclideanSpace.proj i : StrongDual ℝ _).comp (dF - A.comp dG) = f - g := by
       ext v; simp [f, g]
     rw [hfg]; exact key
-  -- square summation
   have hε0 : 0 ≤ ε := (add_nonneg hαF (div_nonneg hβ hℓ₀.le)).trans (le_max_left _ _)
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun h => ?_
   have hsq : ‖(dF - A.comp dG) h‖ ^ 2 ≤
@@ -157,11 +133,6 @@ theorem norm_sub_comp_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T]
           ring
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp hsq
 
-/-- **FC23 kernel** (the overlap comparison chain): raw factor data on the short buffer `S`
-(FC21 with the FC20 factor map) and the asymmetric long/short tests at every point of the
-tested domain `D` give ONE coisometry `A` and translation `b₀` with the value error
-`e_c + 24kδ_f` on `S` and the derivative comparison `2 √(k(4ε+ε²))` on `D`. The tangent space
-`T x` may vary with the point. -/
 theorem exists_coisometry_overlap_comparison {X : Type*} {T : X → Type*}
     [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)] [∀ x, CompleteSpace (T x)]
     (u : X → EuclideanSpace ℝ (Fin m)) (Ψ : X → EuclideanSpace ℝ (Fin k)) (S D : Set X)

@@ -32,8 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 private theorem sq_le_mul_of_quadratic_nonneg {a b c : ℝ}
     (h : ∀ s : ℝ, 0 ≤ a + 2 * s * b + s ^ 2 * c) : b ^ 2 ≤ a * c := by
   have hq : ∀ s : ℝ, 0 ≤ c * (s * s) + 2 * b * s + a := by
@@ -134,8 +132,6 @@ theorem two_inner_le_of_pos (g : SmoothRiemannianMetric I M) (x : M)
   rw [hrw] at hkey
   linarith
 
-
-
 def jacobiCurvOp (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (t : ℝ)
     (v : TangentSpace I (γ t)) : TangentSpace I (γ t) :=
   riemannOp (LeviCivita (I := I) g) (γ t) v
@@ -216,8 +212,6 @@ theorem inner_jacobiCurvOp_self_le (g : SmoothRiemannianMetric I M) (γ : ℝ �
   · rw [← hzero]
     exact mul_nonneg hK hBvvnn
   · nlinarith [hCS, hBSvSv, hposn, hBvvnn]
-
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
@@ -385,8 +379,6 @@ theorem differentiableAt_chartRepAt_covDerivAlong (g : SmoothRiemannianMetric I 
     exact hΓhd.differentiableAt
   exact (hbridge.differentiableAt_iff).mpr hccd_diff
 
-
-
 private theorem scalar_focal_comparison
     {f phi psi Phi psider : ℝ → ℝ} {K ρ : ℝ}
     (hK : 0 ≤ K) (hKρ : 4 * K * ρ ^ 2 ≤ 1)
@@ -520,8 +512,6 @@ private theorem scalar_focal_comparison
   rw [intervalIntegral.integral_neg] at hnn
   linarith [hFTCf]
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
     (σ : ℝ → M) (hσ : ContMDiff 𝓘(ℝ, ℝ) I ∞ σ)
@@ -654,8 +644,6 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
     have hcnn : 0 ≤ c := hc.le
     nlinarith [hyoung, hcs, hcnn]
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [ConnectedSpace M] in
 theorem abs_metricRm04StandardAt_diag_le (g : SmoothRiemannianMetric I M) (y : M)
@@ -726,8 +714,6 @@ theorem exists_curvature_bound_closedBall (g : SmoothRiemannianMetric I M)
       (mul_le_mul_of_nonneg_right hle hnn)
   · refine ⟨0, le_rfl, fun y hy _v _u => ?_⟩
     exact absurd (le_trans dist_nonneg hy) hR
-
-
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -830,8 +816,6 @@ theorem hasParallelShiftBound_of_sec_nonneg (g : SmoothRiemannianMetric I M)
     HasParallelShiftBound (I := I) g hEnorm :=
   hasParallelShiftBound_of_focalJacobiBound (I := I) g hEnorm
     (hasFocalJacobiBound_of_sec_nonneg (I := I) g hEnorm hsec)
-
-
 
 theorem hasOrthogonalBoundaryShift_relBoundary_of_sec_nonneg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)

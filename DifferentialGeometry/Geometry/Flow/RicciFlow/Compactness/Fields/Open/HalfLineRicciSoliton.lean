@@ -8,8 +8,8 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff
 

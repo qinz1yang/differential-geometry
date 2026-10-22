@@ -4,38 +4,15 @@ import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsInde
 import Mathlib.Topology.Algebra.ConstMulAction
 import Mathlib.Topology.LocallyFinite
 
-/-!
-# A relative ends argument for freely indecomposable groups
-
-Tier T4b of lane BHD (`handoffs/20261004-design-bhd-relative-hyperbolic-pieces.md`, §1, T4).
-Let a group `Γ` act properly discontinuously by homeomorphisms on a proper real normed space `E`
-of dimension at least two (so `E` is one-ended). Suppose `E` is covered by the translates of a
-nonempty compact set `F` together with the translates of finitely many closed "cusp" sets `Z k`,
-where translates of cusp sets meet only when they coincide, each point has a neighbourhood meeting
-at most one translate of each `Z k`, the stabiliser `Stab k` of `Z k` is freely indecomposable and
-not cyclic, and only finitely many `Stab k`-cosets of translates of `F` meet `Z k`. Then `Γ` is
-freely indecomposable (`freelyIndecomposable_of_cuspedAction`), if `Γ` is infinite.
-
-Proof. Given a splitting `Γ ≃ A ∗ B` with both factors nontrivial, Kurosh puts each `Stab k` in a
-conjugate of a factor (`exists_le_conjugateSubgroup_of_freelyIndecomposable`). Sort translates of
-`F` by the first letter of their label (`GC.Group.FirstLetter`), and translates of `Z k` by the
-first letter of their label times the conjugator, adapted to the factor of `Stab k`, which makes
-the sorting of cusps well defined. The two unions `U`, `V` are closed and cover `E`; they meet only
-in finitely many translates of `F`, because the first letter is almost invariant under right
-multiplication. Since the complement of a large ball is connected, one of `U`, `V` is bounded
-(`isBounded_or_isBounded_of_union_eq_univ`), so one side contains finitely many labels, and then
-the free product is finite (`finite_of_finite_setOf_firstIdx_ne`), a contradiction.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Metric Filter Topology Monoid.CoprodI GC.Group.FirstLetter
+open Set Metric Filter Topology Monoid.CoprodI DifferentialGeometry.GroupTheory.FirstLetter
 open GraphCoveringTheory.Kurosh
 open scoped Pointwise
 
-namespace GC.Geometry.HyperbolicPiece
+namespace DifferentialGeometry.Geometry.HyperbolicPiece
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -316,8 +293,8 @@ theorem freelyIndecomposable_of_cuspedAction (hd : 1 < Module.rank ℝ E) [Infin
       (γ' • Z k ∩ V).Nonempty → γ⁻¹ * γ' ∈ Stab k)
     (htype : ∀ k, ∃ H : Set Γ, H.Finite ∧ ∀ γ : Γ, (γ • F ∩ Z k).Nonempty →
       ∃ π ∈ Stab k, ∃ η ∈ H, γ = π * η)
-    (hstab : ∀ k, GC.Group.FreelyIndecomposable (Stab k) ∧ ¬ IsCyclic (Stab k)) :
-    GC.Group.FreelyIndecomposable Γ := by
+    (hstab : ∀ k, DifferentialGeometry.GroupTheory.FreelyIndecomposable (Stab k) ∧ ¬ IsCyclic (Stab k)) :
+    DifferentialGeometry.GroupTheory.FreelyIndecomposable Γ := by
   classical
   intro A B _ _ he
   obtain ⟨e⟩ := he
@@ -335,7 +312,7 @@ theorem freelyIndecomposable_of_cuspedAction (hd : 1 < Module.rank ℝ E) [Infin
     intro k
     have eS : Stab k ≃* (Stab k).map ε.toMonoidHom :=
       (Stab k).equivMapOfInjective ε.toMonoidHom ε.injective
-    exact GC.Group.exists_le_conjugateSubgroup_of_freelyIndecomposable _ _
+    exact DifferentialGeometry.GroupTheory.exists_le_conjugateSubgroup_of_freelyIndecomposable _ _
       ((hstab k).1.of_mulEquiv eS)
       fun hc => (hstab k).2 (eS.isCyclic.mpr hc)
   choose idx c hc using hkur
@@ -347,4 +324,4 @@ theorem freelyIndecomposable_of_cuspedAction (hd : 1 < Module.rank ℝ E) [Infin
   obtain ⟨x, hx⟩ := hmem
   exact ⟨x, hx.symm⟩
 
-end GC.Geometry.HyperbolicPiece
+end DifferentialGeometry.Geometry.HyperbolicPiece

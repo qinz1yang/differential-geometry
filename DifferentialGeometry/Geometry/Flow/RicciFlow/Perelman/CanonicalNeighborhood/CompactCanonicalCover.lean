@@ -12,17 +12,16 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
   {eps C1 C2 t : ℝ}
-
 
 variable {epsc : ℝ} {x : M}
 
@@ -60,7 +59,6 @@ private theorem CanonicalWitness.exists_cap_core_with_spatial_neck_frontier
     have hm := (cap.mem_truncated_core_on_tube (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
       q (by constructor <;> linarith : 1 / 2 + a ∈ Icc (0 : ℝ) 1)).mp h
     linarith
-
 
 theorem CanonicalWitness.spatial_cap_or_whole_of_not_spatial_neck
     [PreconnectedSpace M] {x : M}
@@ -128,7 +126,6 @@ theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
   · exact Or.inl hn
   · exact Or.inr (Or.inr (Or.inr hc))
 
-
 omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private theorem positive_component_restrictOpen
     {U : TopologicalSpace.Opens M} (c : PositiveComponent (M := M) (U : Set M)) :
@@ -188,7 +185,6 @@ private theorem positive_component_restrictOpen
       rw [PartialEquiv.trans_target'']
       change e.symm '' (e.target ∩ F.target) = _
       rw [hetarget, htgt, inter_self, himage]
-
 
 private def roundComponentRestrictOpen
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] (x : U)
@@ -271,7 +267,6 @@ private def roundComponentRestrictOpen
     rw [hscalar, hinner, hdf]
     exact R.metric_bounds z v
 
-
 private theorem CanonicalWitness.exists_cap_core_on_connectedComponent
     (U : TopologicalSpace.Opens M) (xU : U)
     (hU : (U : Set M) = connectedComponent (xU : M))
@@ -341,7 +336,6 @@ private theorem CanonicalWitness.exists_cap_core_on_connectedComponent
     exact ((riemannianEDistOf_le_restrictOpen (S.base.metric t) U xU z).trans_lt hz).trans_le
       (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _)))
 
-
 theorem CanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spatial_neck
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] (xU : U)
     (hU : (U : Set M) = connectedComponent (xU : M))
@@ -377,4 +371,4 @@ theorem CanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spati
     rw [hscalar]
     exact W.Q_pos
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

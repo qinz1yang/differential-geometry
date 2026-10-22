@@ -36,7 +36,6 @@ variable [T2Space M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-
 noncomputable def ricGradForm [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}
     (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f) :
@@ -52,7 +51,6 @@ noncomputable def ricGradForm [I.Boundaryless]
       tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
         (metricRicciAt (I := I) (M := M) g x) (gradG (I := I) g ⟨_, hf⟩ x) := by
   simp [ricGradForm]
-
 
 noncomputable def ricGradVec [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}
@@ -72,7 +70,6 @@ noncomputable def ricGradVec [I.Boundaryless]
     ricGradVec (I := I) g hf x =
       cotangentSharp (I := I) g x (ricGradForm (I := I) g hf x) :=
   rfl
-
 
 noncomputable def ricDriftVec [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}

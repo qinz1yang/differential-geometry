@@ -14,11 +14,11 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.SphereSeparation
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private theorem exists_compactDomain_closedBall {r : ℝ} (hr : 0 < r) :
     ∃ K : CompactDomain ThreeSpace, K.carrier = Metric.closedBall (0 : ThreeSpace) r ∧
@@ -118,4 +118,4 @@ theorem exists_spatial_neck_closed_ball_frontier
     rw [show riemannianEDistOf metric 0 z = ENNReal.ofReal ‖z‖ from edist_zero z]
     exact ENNReal.ofReal_le_ofReal hn
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

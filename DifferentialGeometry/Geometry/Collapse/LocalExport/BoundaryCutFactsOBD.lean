@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsOBD
 
-/-!
-# Cut facts of the boundary landing that follow from the stage geometry (lane S-BD2)
-
-Lane O-BD1 (by S-BD2, suffix `_OBD`), group G7c (hlift, the cut facts `H`, first part). For ANY
-`P : BoundaryStageGeometry74b zc` (the stage geometry of G7b, whatever the good open bases):
-
-* `StageProj74` restricted to an open base: the image of the whole preimage of `K` is
-  `src ∩ q⁻¹(ι '' K)` (`image_restrictProj_OBD`);
-* `BoundaryStageGeometry74b.circle_proper_OBD` / `edge_proper_OBD`: the `proper` fields of
-  `CircleCutFacts74` / `EdgeCutFacts74`, from the properness of the stage maps on the sources
-  (`Bs.proper`) and the whole-preimage descriptions of the sources.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,9 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-
 omit [ConnectedSpace W.Carrier] in
-/-- **The image of the whole preimage of `K` under the restricted projection.** -/
 theorem image_restrictProj_OBD {k : ℕ} {Q : StageProj74 W k} {Bs : Type*} [TopologicalSpace Bs]
     {q : W.Carrier → Bs} {ι : Q.Base → Bs} {src : Set W.Carrier}
     (h : StageIdentSrc_LND74 Q q ι src) (V : TopologicalSpace.Opens Q.Base) (K : Set V) :
@@ -76,8 +61,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
-/-- **`CircleCutFacts74.proper` for the produced stages**: the restricted circle projection is
-proper over the good open base (whole preimages of compact sets are compact). -/
 theorem BoundaryStageGeometry74b.circle_proper_OBD :
     ∀ K : Set P.cut.circleBaseOpen, IsCompact K →
       IsCompact (Subtype.val ''
@@ -91,8 +74,6 @@ theorem BoundaryStageGeometry74b.circle_proper_OBD :
     exact P.circle_range ⟨z, rfl⟩
   exact dec.bases.proper 0 _ h2 h1
 
-/-- **`EdgeCutFacts74.proper` for the produced stages**: the restricted edge projection with the
-height cut is proper over the good open base. -/
 theorem BoundaryStageGeometry74b.edge_proper_OBD :
     ∀ K : Set P.cut.edgeBaseOpen, IsCompact K →
       IsCompact (Subtype.val '' {x : P.cut.edgeSource |
@@ -143,14 +124,12 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
 include C in
-/-- **`CircleCutFacts74.cbase_compact` for the produced stages** (`R_c` is compact). -/
 theorem circle_cbase_compact_OBD (P : BoundaryStageGeometry74b zc)
     (geom : BoundaryGeometricExports74b C.toChain dec) :
     IsCompact (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen) := by
@@ -163,7 +142,6 @@ theorem circle_cbase_compact_OBD (P : BoundaryStageGeometry74b zc)
   exact h1
 
 include C in
-/-- **`EdgeCutFacts74.cbase_compact` for the produced stages** (the edge piece is compact). -/
 theorem edge_cbase_compact_OBD (P : BoundaryStageGeometry74b zc)
     (geom : BoundaryGeometricExports74b C.toChain dec) :
     IsCompact (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) := by

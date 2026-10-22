@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
 
-/-!
-# LC30: the radial function at a supplied cone scale (unconditional tiers)
-
-Blueprint 207A, LC30 (`thm:collapse-radial-function`, A:21214–21268), with
-`U = {1/20 < d_p < 20}` and `C = {1/10 ≤ d_p ≤ 10}`. The blueprint's proof is LC27 (verifying the
-hypothesis of the smoothing input LC28 on `U`), then LC28 (producing `F`), then LC29. LC28 is a
-separate foundation (lane W3-LC28). This file proves the two unconditional tiers, against the
-exact LC28 output form recorded in `build-logs/resume/sheet-W3-F4.md` (Addendum 1):
-
-* tier 1, `minimizingDirectionsTo_pairwise_lt_of_kleinerLottApprox`: for every `θ > 0` and every
-  error below the explicit `radialSmoothingConeError θ`, the minimizing directions to `p` at
-  every point of `U` are pairwise `θ`-close (LC28's hypothesis with `Y = {p}`);
-* tier 2, `radialFunction_of_smoothing`: every `F` with LC28's four output clauses for
-  `Y = {p}`, `U`, `C`, `e < 1/40`, `ε < 1` is an LC30 radial function: nonnegative, zero at `p`,
-  `1 - ε ≤ ‖∇F‖ ≤ 1 + ε` on `C`, its level band `F⁻¹[1/5, 2]` lies in `{1/5 - e < d_p < 2 + e} ⊆ C`
-  and has an open neighbourhood on which `F` is smooth without critical points.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,12 +9,10 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The explicit LC30 cone-error threshold attached to a direction-diameter budget `θ`: LC27's
-bound with `a = 1/20`, `b = 20` and `τ = min (π/4) (θ/4)`. -/
 def radialSmoothingConeError (θ : ℝ) : ℝ :=
   min (1 / 600) ((1 - Real.cos (min (π / 4) (θ / 4))) / 1800)
 
@@ -59,10 +39,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC30, tier 1 (LC28's hypothesis on `U`): with `sec ≥ -(1/60)²` on `B(p, 400)` and an actual
-pointed Kleiner–Lott map to an AC82 cone with error below `radialSmoothingConeError θ`, the
-initial unit velocities of minimizing segments to `p` are pairwise `θ`-close at every point of
-`U = {1/20 < d_p < 20}`. -/
 theorem minimizingDirectionsTo_pairwise_lt_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ θ : ℝ}
     (φ : KleinerLottApprox p o δ) (H : RadialConeData o)
@@ -86,9 +62,6 @@ theorem minimizingDirectionsTo_pairwise_lt_of_kleinerLottApprox (g : SmoothRiema
   have hτθ : τ ≤ θ / 4 := min_le_right _ _
   linarith
 
-/-- LC30, tier 2 (post-smoothing): any `F` satisfying LC28's four output clauses for `Y = {p}`,
-`U = {1/20 < d_p < 20}`, `C = {1/10 ≤ d_p ≤ 10}`, value error `e < 1/40` and difference
-Lipschitz constant `0 ≤ ε < 1` is an LC30 radial function. -/
 theorem radialFunction_of_smoothing (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (p : M) {ε e : ℝ} (hε : 0 ≤ ε) (hε1 : ε < 1) (he : e < 1 / 40) {F : M → ℝ} {O : Set M}
     (hO : IsOpen O) (hCO : {x : M | 1 / 10 ≤ dist x p ∧ dist x p ≤ 10} ⊆ O)

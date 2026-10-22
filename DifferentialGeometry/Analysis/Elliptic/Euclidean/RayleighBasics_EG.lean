@@ -2,14 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Existence
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
 
-/-!
-# Rayleigh-quotient kernel for `-Δ + W` on `H¹₀(Ω)` (S-W-EIG, G1 basics)
-
-Chosen weak-gradient witnesses on `H¹₀`, `L²` bookkeeping, `L²`-continuity of weighted
-quadratic forms with a bounded weight, and the Rellich/weak-gradient compactness extraction
-for bounded sequences in `H¹₀(Ω)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +14,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
 
 theorem integral_sq_eq_norm_sq_EG {v : E → ℝ} (hv : MemLp v 2 (volume.restrict Ω)) :
     (∫ x in Ω, v x ^ 2) = ‖hv.toLp v‖ ^ 2 := by
@@ -96,10 +87,8 @@ theorem abs_integral_weight_sq_sub_le_EG {c : E → ℝ} (hcm : Measurable c) {B
         mul_le_mul h1 h2 hn1 (mul_nonneg hB0 ENNReal.toReal_nonneg)
     _ = _ := by ring
 
-
 variable [NeZero d]
 
-/-- The chosen weak-gradient witness of an `H¹₀(Ω)` function. -/
 def h01Wit_EG {v : E → ℝ} (hv : DeGiorgi.MemW01p 2 v Ω) : DeGiorgi.MemW1pWitness 2 v Ω :=
   Classical.choose hv.2
 
@@ -165,7 +154,6 @@ theorem exists_limit_EG (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
   refine ⟨φ ∘ σ, v (), hw, hφ.comp hσ, (hlim ()).comp hσ.tendsto_atTop, ?_⟩
   rw [gradLp_eq_of_weak_EG hΩ (h01Wit_EG hw) G hG]
   exact hweak
-
 
 theorem dir_congr_EG (hΩ : IsOpen Ω) {v : E → ℝ} (h₁ h₂ : DeGiorgi.MemW1pWitness 2 v Ω) :
     (∫ x in Ω, ‖h₁.weakGrad x‖ ^ 2) = ∫ x in Ω, ‖h₂.weakGrad x‖ ^ 2 := by

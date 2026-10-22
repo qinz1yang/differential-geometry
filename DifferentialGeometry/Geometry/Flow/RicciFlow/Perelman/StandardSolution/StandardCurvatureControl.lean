@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T)
@@ -111,4 +111,4 @@ theorem standard_uniform_initial_curvature_control :
     apply (hinit x).trans
     simpa only [Real.sqrt_sq (hA 0).le] using Real.sqrt_le_sqrt
       (show (A 0) ^ 2 ≤ 2 * (A 0) ^ 2 + 1 by nlinarith [sq_nonneg (A 0)])
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

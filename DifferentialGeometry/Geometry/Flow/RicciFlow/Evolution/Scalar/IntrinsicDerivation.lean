@@ -5,8 +5,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.EvolutionEquation
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -14,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -281,7 +282,7 @@ theorem coordNab2Ric_eq_nabla2RicField
       show ((2 : Fin 3) = 0) = False by simp,
       show ((2 : Fin 3) = 1) = False by simp]
   rw [hpair_fun, hcorr, hDsec]
-  unfold DifferentialGeometry.PDE.RicciFlow.ricciSecondCovDerivCompInFrame
+  unfold DifferentialGeometry.RicciFlow.ricciSecondCovDerivCompInFrame
   simp only [sub_add_eq_sub_sub, hcov_def, hframe_def]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -735,4 +736,4 @@ theorem scalar_curvature_evolution
     (I := I) S hS (flowG (I := I) S)
       (fun _ => rfl) (fun _ => rfl) t x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,28 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGerms
 
-/-!
-# The piecewise spherical fold before the core replacement
-
-Lane CF-S, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5). All layout parameters are multiples of the scale
-`sphScale = τ₁ τ₂ τ₃ sin θ₁ sin θ₂ sin θ₃ / 16` (the `τⱼ = sphTau` are the half-tangents of the
-canonical radii) or of the canonical half-tangents themselves:
-* lens half-width `sphLensWidth = s/16` and switch top `sphSwitchTop = s/8` in the side coordinate
-  `Im rotTwo` of wall 2;
-* corner shrink `sphCornerShrink = s/256` in tangent units, so that the corner discs are
-  `‖rotⱼ‖ < sphCornerRad j = τⱼ ⊖ shrink` (inside the canonical discs);
-* inner apex germ radius `m/8`, radial bend `[3m/8, m/2]`, `m = min τ₁ τ₂` (in `‖rotⱼ‖`);
-* outer germ radius `τ₃/20`, outer bend `[τ₃/10, τ₃/5]` (in `‖z‖`), outer weight `ν` with
-  `w = 1`, `δ = sphCornerShrink`;
-* the core disc, in the coordinate `ζ = rotTwo z`, has centre `τ₂ + i s/2` and radius
-  `s/2 - sphLensWidth/2`, with margin `sphLensWidth/8`.
-
-The map `sphPreFold` takes, in this order, the apex model at `v₁`, at `v₂`, the outer germ at
-`v₃ = 0`, the corner at `v₁` on its corner disc, the corner at `v₂` on its corner disc, the bridge
-of wall 2 on the lens `|Im rotTwo| < sphLensWidth`, and the outer corner elsewhere. The parameter
-inequalities are collected in `sphParams`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -162,7 +139,6 @@ theorem sphParams :
   refine ⟨by positivity, by positivity, by linarith, by positivity, by linarith, by linarith,
     by linarith, by positivity, by linarith, by linarith, by linarith⟩
 
-
 theorem sphCornerRad_bounds (j : Fin 3) :
     σ.sphTau j / 2 < σ.sphCornerRad j ∧ σ.sphCornerRad j < σ.sphTau j := by
   have hs0 := sphScale_pos hs
@@ -243,4 +219,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

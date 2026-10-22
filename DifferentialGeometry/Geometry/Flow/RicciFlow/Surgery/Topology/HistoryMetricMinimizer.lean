@@ -6,11 +6,11 @@ noncomputable section
 open Set Manifold Bundle Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor0SBundle
 
 universe u
@@ -152,4 +152,4 @@ theorem exists_radius_time_backwardSurvivor_reducedAction_minimizer
     (fun t ht z => hRm t ⟨hleft'.le.trans ht.1, ht.2⟩ z) p.val y
     hdist htime hsmall hball
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

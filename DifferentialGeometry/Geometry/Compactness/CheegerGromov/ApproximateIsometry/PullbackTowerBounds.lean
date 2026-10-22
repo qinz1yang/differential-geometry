@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -142,7 +141,6 @@ theorem inner_le_of_c0
   constructor
   · nlinarith [abs_le.mp habs]
   · nlinarith [abs_le.mp habs]
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem sqrt_normSq_two_le

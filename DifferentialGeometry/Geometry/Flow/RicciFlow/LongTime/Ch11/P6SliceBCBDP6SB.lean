@@ -4,34 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KDataSupplyP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceRecords_P6N
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceTerminalRt_P6LS
 
-/-!
-# 切片 BCBD 主定理（选出族上，kernel 帧；O-CH11-SLICE-BCBD G2，后缀 `_P6SB`）
-
-验收终点（R-C11-20 D-20-7）：`∀ A > 0, ∃ C_A, R(σ, z) ≤ C_A·R(σ, y)` 于 `z ∈ B_σ(y, A/√R(σ, y))`。
-* **`sliceBCBD_kernel_fresh_P6SB`**：结论 = SLTPROD G3d `hanchor0_eventSlab_star_firstExit_P6SP` 的结论
-  逐字（kernel 帧 `K / j / t / yG`）。与 G3d 的差别：
-  (i) κ：G3d 前提 `hvolK`（跨 event 全 trace、`∀ D L B`）删去，换成 FRESH 原尺度 seed 数据
-  （`KappaSeedWindowFwd_C11PK` + `hTκ / htimeS / hvolS / hnrS`，与 `hsmall / hclock` 同一 seed
-  `(Tn, pT, r)`）
-  + 时间窗 `hwinF` + gate `hgate`；kernel `hnc` 槽由 G1 `hnc_window_of_fresh_P6SB` 付（同 stage
-  `hdistW` 给 footprint）。
-  (ii) `hcan / hpar / hθcap / hpinch / hnot / hT₀ / hRt` 不再作前提，改由 J10 kernel 帧自身的 binder
-  生产，做法与 `P6KernelAssembleP6JK2.lean:298–336` 逐字相同：
-  `hpar ⇐ hacc + hrad + hord + exists_params_P6D`，
-  `hnot ⇐ hnotK`（`not_capWindowPoint_prefix_of_late_P6N`），`hpinch ⇐ hpinchK0`，
-  `hcan ⇐ hcanK`（`prefixLateRecords_hcan_P6N`），
-  `hRt ⇐ hwin`（`tendsto_scalar_mul_time_of_window_P6LS`）。
-  (iii) c⋆ 局部导数：`hstayLocStar_of_firstExit_P6SP`（G3c）→ `hslabsLoc_cstar_of_hgood_P6SP`，与 G3d 相同。
-  kernel = `RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2`（`shortSLT_guarded_C11KX` 一支）。
-* 状态：PROVISIONAL[hgood、CXJD 结构输入族、选点 `hdistW`、FRESH seed 数据、J10 kernel 帧 binder
-  `hacc / hrad / hord / hnotK / hpinchK0 / recordsK / hcanK / hT₀`]。**不**以前提接受切片 BCBD、完整 hTR、
-  完整 TimeCore；无 `hvolK`、无 `EventSlabsDerivative`、无 `hstayLoc*` / `hslabsLoc*` binder。
-* consumer：`hanchor0_obs_of_kernel_P6SB`（kernel 帧 BCBD ⇒ driver
-  `exists_subseq_forall_depthExtendable_kappaC_P6KA` 的 `hanchor0` 槽逐字形，
-  `Hs := (K n).toHistory`、`ts := σ`、`ys := y`）。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD/gen/gen2.py`（G3d binder 块切片，源 sha256 见 DELIVERIES）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,19 +11,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **切片 BCBD（选出族，kernel 帧，c⋆ 档，`_P6SB`）**：G3d 结论逐字；κ ⇐ FRESH（G1），kernel 帧槽 ⇐
-J10 kernel 自身 binder。PROVISIONAL[hgood、CXJD 结构输入族、`hdistW`、FRESH seed 数据、kernel 帧 binder]。 -/
 theorem sliceBCBD_kernel_fresh_P6SB
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -120,7 +90,7 @@ theorem sliceBCBD_kernel_fresh_P6SB
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -269,7 +239,6 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-/-- 球成员反向：`stageMetric m` ↔ incoming slab 度量（`mem_ball_incoming_P6SB` 的反向）。 -/
 theorem mem_ball_incoming_rev_P6SB (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
@@ -286,9 +255,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **consumer：kernel 帧切片 BCBD ⇒ driver `hanchor0` 槽（`_P6SB`，PROVED，纯帧转换）**：结论 =
-`exists_subseq_forall_depthExtendable_kappaC_P6KA`（KAPPA-ADAPT G3）的 `hanchor0` binder 逐字形，
-`Hs := (K n).toHistory`、`ts := σ`、`ys := y`；前提 `hK` = `sliceBCBD_kernel_fresh_P6SB` 结论逐字。 -/
 theorem hanchor0_obs_of_kernel_P6SB {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -327,4 +293,4 @@ theorem hanchor0_obs_of_kernel_P6SB {K : ℕ → RetainedCoreHistory.{u}}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

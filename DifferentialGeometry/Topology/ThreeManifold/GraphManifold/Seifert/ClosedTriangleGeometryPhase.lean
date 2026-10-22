@@ -1,34 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPhase
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
-
-/-!
-# The fibre phase of a closed triangle block on a flat base
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§2.4, confirmed by review 27). Phase data are the twists `kⱼ = qⱼ/pⱼ` of the three cones (cone `3`
-on the outer hole), the connection curvature `c` of the model, the signed fibre step `ℓ` and the
-inner vertices `v₁`, `v₂`; `e = -(k₁ + k₂ + k₃)`. With `φ_c = phaseArg c`, smooth cutoffs
-`step` (of `Re u`), `eta` and `chi` (of `|u|²`; `eta = 1` on `|u| ≤ 5/2`, `0` on `|u| ≥ 11/4`;
-`chi = 0` on `|u| ≤ 11/4`, `1` on `|u| ≥ 3`), the local gauges `ψⱼ z = -c (vⱼ × z)/2`,
-`χ₁ = eta·step`, `χ₂ = eta·(1 - step)` and `Λ = -π step - π chi (1 - step)`, the phase is
-`Θ(z, u) = (1 - chi)(k₁ φ_{3/2} u + k₂ φ_{-3/2} u) - chi k₃ φ₀ u + (2π/ℓ)(χ₁ ψ₁ z + χ₂ ψ₂ z) + e Λ`.
-The three wall rules (`theta_wallZero`, `theta_wallOne`, `theta_wallTwo`; the last one uses the
-closing equation `-c (v₁ × v₂) = ℓ e`) and the three vertex formulas (`theta_vertexOne`,
-`theta_vertexTwo`, `theta_outer`) are exact identities. The outer formula is the pure
-`-k₃ φ₀ - π e`; with `φ₀ (outerGerm_p z) = π - p arg z` (`phaseArg_compactOuterGerm`) it is
-`q₃ arg z` up to a constant, which is a sufficient (not a necessary) choice for the outer tube.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -348,4 +329,4 @@ theorem phaseArg_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hzp : ‖z
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

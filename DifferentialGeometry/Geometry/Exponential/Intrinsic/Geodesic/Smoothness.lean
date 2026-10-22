@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

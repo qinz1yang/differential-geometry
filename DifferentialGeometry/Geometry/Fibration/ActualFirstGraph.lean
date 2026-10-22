@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphCentre
 import DifferentialGeometry.Geometry.Fibration.ActualSlimConstantComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# TCP05: the actual first graph and its early modulus (the row)
-
-Blueprint `master207B.tex`, TCP05 (`thm:fibration-actual-first-graph`, B:5518–5598): with
-`C = tcpGraphConst` (fixed before `Δ` and noncollapse), for every early `0 < e < 1/100` the
-permitted choices produce a smooth `Φ_i : ℝ² → H` with own block `(a, 1)`,
-`‖DΦ_i‖, ‖D²Φ_i‖ ≤ C` and `‖R_i⁻¹F − Φ_iη_i‖_{C¹} < e` on `{|η_i| ≤ 8}` (TG). "Choose
-`θ < e/(100C²)` in TCP03–TCP04 and impose `ΔΛ < e/(1000C)` at the later scale choice."
-
-`tcp05_row` is stated on THE chapter-14 family `LocalChartPacketsC14`; its hypotheses are exactly
-those of TCP03 (circle / slim / edge / zero) and TCP04 at `θ = e/(100C²)` (one early `σ`, `η₂`,
-`γ₀`, `η_c`, `θ`; for every `Δ ≥ 1200` one later `η₁`) and the scale budget `1000CΔΛ < e`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -36,7 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -46,7 +31,6 @@ local instance instMetricNC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpace
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -56,7 +40,6 @@ local instance instChartedNC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpac
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -66,7 +49,6 @@ local instance instMetricCC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpace
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The choice `θ = e/(100C²)` is in `(0, 1)` for `0 < e < 1/100`. -/
 theorem tcp05_theta_KA7 {eg : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     0 < eg / (100 * tcpGraphConst ^ 2) ∧ eg / (100 * tcpGraphConst ^ 2) < 1 := by
   have hC := one_le_tcpGraphConst
@@ -75,13 +57,6 @@ theorem tcp05_theta_KA7 {eg : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) :
   rw [div_lt_one (by positivity)]
   nlinarith
 
-/-- **TCP05** (`thm:fibration-actual-first-graph`, B:5518) on `LocalChartPacketsC14`: for an early
-`0 < e < 1/100` (and the exclusion quality `ν`, `3ν ≤ β₃ < 1`) there are early `σ`, `η₂`, `γ₀`,
-`η_c` and `θ < 1` (all before `Δ`) and for every `Δ ≥ 1200` a later `η₁`, such that with FC07's
-ranges, TCP03's and TCP04's quality bounds at `θ` and `1000CΔΛ < e`, at every circle centre `i`
-there is a smooth `Φ_i : ℝ² → H` with own block `(a, 1)`, `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C` (`C =
-tcpGraphConst`, fixed before `Δ`) and (TG) on `{|η_i| ≤ 8} ∩ B(i, 200R_i)`:
-`‖R_i⁻¹F − Φ_iη_i‖ < e` and `‖R_i⁻¹dF(w) − DΦ_i dη_i(w)‖ ≤ e|w|` (`|w|` of `R_i⁻²g`). -/
 theorem tcp05_row {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
     θ < 1 ∧ ∀ Δ : ℝ, 1200 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧

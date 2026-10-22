@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.RadialAdaptedCoordinates
 
-/-!
-# Ambient Lipschitz differences preserve actual adapted coordinates
-
-The derivative bound is obtained along a true unit geodesic in the open ball.
-All three clauses are then transferred for the same supplied comparison coordinate.
--/
-
 set_option autoImplicit false
 
 noncomputable section

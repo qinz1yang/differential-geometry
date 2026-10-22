@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Half
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
 
-
 noncomputable section
 
 namespace DifferentialGeometry
@@ -15,8 +14,6 @@ open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-
 
 namespace CheegerGromovCompactness.HalfLineMetricConvergenceData
 
@@ -66,7 +63,7 @@ theorem hasDerivAt_chartDensity
   let : IsManifold I ∞ P.M := P.smooth
   have hd := Integral.Measure.hasDerivAt_chartDensity_of_chartGram_contMDiffOn
     isOpen_Iio (gramSmooth Φ co hreg) ht α hx
-  have htrace := PDE.RicciFlow.traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
+  have htrace := DifferentialGeometry.RicciFlow.traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
     co.gInf (metric_hasDerivAt Φ co hreg ht) x
   rw [htrace] at hd
   exact hd.congr_deriv (by ring)

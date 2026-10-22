@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorThirdP6AN3
 
-/-!
-# ANCHOR 第三轮 G4：top 版 κ 半 ⇐ P6CD `hkappa`、梯度半的全域背景接线（O-CH11-ANCHOR3，后缀 `_P6AN3`）
-
-G1 的 G3 发现：top 时刻（`v = σ`、`w = y`）的 picked-ball 梯度 / κ 半若走 SEEDCL / PBKAPPA 现有 producer 会循环
-（两者都要 top 点 hpick = top 球 BCBD，半径 ≥ ShortSLT 的 `Rad`，比 `hanchor0` 还强）。本文件给非循环来源：
-* **κ 半（PROVED ⇐ P6CD 层已有 supply `hkappa`）**：`pickedBallKappa_top_of_hkappa_P6AN3` /
-  `pickedBallKappa_top_seq_of_hkappa_P6AN3`：窗口内 `τ` 与 `σ` 同 stage（`(j n)⁻`），trace 取
-  `BackwardPointTrace.singleton`（`exists_trace_of_eq_P6AN3`），`ofReal (κ r³) = ofReal κ · ofReal r ³`
-  （`kappa_sameStage_of_trace_P6AN3`）。不需要 hpick / `PickedBallEndpointRicci_C11PK`。
-* **梯度半（接线变体）**：`pickedBallGrad_of_gradientBound_P6AN3` ⇐ event slab 的
-  `GradientBoundBefore Cgrad qg`——旧的全域梯度背景（cap-side），与导数背景同类，按 R-C11-17 登记为
-  向 `q_sel` 合同迁移的义务（J10GEN）。
-  局域来源（canonical neighbourhood 梯度估计：spatial canonical witness ⇒ `|∇R| ≤ C R^{3/2}`）是 repair target
-  （owner 后继 ANCHOR4 / 外审 R-C11-18），本文件不做。
-* 组合：`topAnchorInputs_of_hgood_hkappa_P6AN3`（picked-ball binder 全消）；全链
-  `hdistW_eventSlab_of_hgood_P6AN3`（`hdistW` 槽逐字；κ 用链上同一个 `hkappa`）。
-非循环：前提中无 `hdistW / HU / hgapJ / hclosG / CanonicalLateCore / hspine`，也无 hpick。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,19 +8,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section KappaTop
 
-/-- **同 index 的平凡 trace（`_P6AN3`）**：`a = s` ⇒ 有 `BackwardPointTrace H a s h x` 且其 `a` 点 `≅ x`
-（`BackwardPointTrace.singleton` + `endpoint_eq`）。 -/
 theorem exists_trace_of_eq_P6AN3 (H : ObservedHistory.{u}) {a s : Fin (H.eventCount + 1)}
     (h : a ≤ s) (has : a = s) (x : (H.stage s).Carrier) :
     ∃ tr : BackwardPointTrace H a s h x, HEq (tr.point a le_rfl h) x := by
@@ -47,8 +26,6 @@ theorem exists_trace_of_eq_P6AN3 (H : ObservedHistory.{u}) {a s : Fin (H.eventCo
   exact ⟨BackwardPointTrace.singleton H a x,
     heq_of_eq (BackwardPointTrace.singleton H a x).endpoint_eq⟩
 
-/-- **同 stage κ（`_P6AN3`）**：`activeStage τ = activeStage σ`、`τ ≤ σ` 时，trace-local κ（P6CD `hkappa` 形，
-`ballVolume`、`ofReal (κ r³)`）在平凡 trace 上 ⇒ tested 形（`ofReal κ · ofReal b ³ ≤ vol`，中心 `zz ≅ x`）。 -/
 theorem kappa_sameStage_of_trace_P6AN3 (H : ObservedHistory.{u}) {σ τ : Icc (0 : ℝ) H.horizon}
     (hτσ : τ ≤ σ) (hidx : H.activeStage τ = H.activeStage σ) (x : (H.stageAt σ).Carrier)
     (zz : (H.stageAt τ).Carrier) (hzz : HEq zz x) {κ ρnc b : ℝ} (hκ : 0 ≤ κ) (hb : 0 < b)
@@ -73,10 +50,6 @@ theorem kappa_sameStage_of_trace_P6AN3 (H : ObservedHistory.{u}) {σ τ : Icc (0
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-/-- **top 版 κ 半 ⇐ P6CD `hkappa`（`_P6AN3`，PROVED，单个 history）**：σ 在 event slab `j` 内部、`y ≅ yG`、
-`R = R(σ, yG) > 0`、`β ≤ T`、`Rad ≤ D`；P6CD 层 trace-local κ（`B_σ(y, D/√R)` 的点、`v ≥ σ − T/R` 的 trace、
-半径 `≤ ρnc`）⇒ `PickedBallKappa_C11PB β Rad ρnc κ K j σ yG`。窗口内 `τ` 与 `σ` 同 stage（`(j)⁻`），trace 取
-`BackwardPointTrace.singleton`；**不需要** hpick / `PickedBallEndpointRicci_C11PK`（避开 top 点循环）。 -/
 theorem pickedBallKappa_top_of_hkappa_P6AN3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ1 : K.time j.castSucc < σ)
     (hσ2 : (σ : ℝ) < K.time j.succ) (y : (K.toHistory.stageAt σ).Carrier)
@@ -123,10 +96,6 @@ theorem pickedBallKappa_top_of_hkappa_P6AN3 (K : RetainedCoreHistory.{u}) (j : F
   exact kappa_sameStage_of_trace_P6AN3 K.toHistory hτσ (hactτ.trans hactσ.symm) x zz
     (hzz.trans hxz.symm) hκ hb hbρ (hK x hxb τ hτσ hwin) hball
 
-/-- **top 版 κ 半，序列形（`_P6AN3`，PROVED ⇐ P6CD `hkappa`）**：`hkappa`（K 形，`Kh = (K ·).toHistory`）+
-event-slab selection（`hjt / htj`、`σ = t`、`y ≅ yG`、`R_n = R(t n, yG n) > 0`）⇒ 对每个 `Rad`，eventually
-`PickedBallKappa_C11PB β Rad (ρnc n) κ (K n) (j n) (t n) (yG n)`（取 `D := max Rad 1`、`T := max β 1`）。
-= `pickedBallTopData_of_hgood_P6AN3` 的 `hκPB` 前提。 -/
 theorem pickedBallKappa_top_seq_of_hkappa_P6AN3 {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
@@ -171,20 +140,12 @@ theorem pickedBallKappa_top_seq_of_hkappa_P6AN3 {K : ℕ → RetainedCoreHistory
   rw [hσ n] at h
   exact h
 
-/-- **top 版梯度半 ⇐ 旧全域梯度背景（`_P6AN3`，接线变体）**：event `j` incoming slab 的
-`GradientBoundBefore Cgrad qg v`（阈值 `qg ≤ qthr`）⇒ `PickedBallGrad_C11PB β Rad qthr Cgrad K j v w`（任意
-`β, Rad`）。**注意**：这是旧的全域梯度背景（cap-side），与导数背景同类，按 R-C11-17 登记为向 `q_sel` 合同迁移的
-义务（J10GEN）；局域来源（canonical neighbourhood 梯度估计）是 repair target，不在本车道。 -/
 theorem pickedBallGrad_of_gradientBound_P6AN3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (v : ℝ) (w : (K.stage j.castSucc).Carrier) {β Rad qthr qg : ℝ} {Cgrad : ℝ≥0}
     (hqg : qg ≤ qthr) (hG : (K.toHistory.event j).incoming.GradientBoundBefore Cgrad qg v) :
     PickedBallGrad_C11PB β Rad qthr Cgrad K j v w :=
   fun x _ v' hv' _ hq ξ => hG x v' hv' (lt_of_le_of_lt hqg hq) ξ
 
-/-- **`topAnchorInputs_of_hgood_hkappa_P6AN3`（G4 组合，PROVISIONAL：picked-ball binder 已消去；剩余 = 旧全域
-导数 `hslab / hderG` 与梯度 `hgradG` 背景（J10GEN 迁移义务）+ P6CD 层 supplies（含 `hkappa`）+ hgood）**：
-`topAnchorInputs_of_hgood_P6AN3` 的 `hgradPB` ⇐ `pickedBallGrad_of_gradientBound_P6AN3`，`hκPB` ⇐
-`pickedBallKappa_top_seq_of_hkappa_P6AN3`（P6CD `hkappa`，同 stage 平凡 trace）。top 点不用 hpick（无循环）。 -/
 theorem topAnchorInputs_of_hgood_hkappa_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
@@ -269,11 +230,6 @@ theorem topAnchorInputs_of_hgood_hkappa_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
       pickedBallGrad_of_gradientBound_P6AN3 (K n) (j n) (t n) (yG n) (hqg n) (hgradG n))
     (pickedBallKappa_top_seq_of_hkappa_P6AN3 hjt htj hσ hyG hRn hRpos hκ.le hkappa)
 
-/-- **`hdistW_eventSlab_of_hgood_P6AN3`（G4 全链，PROVISIONAL：binder = `hbcadC` + P6CD 层 supplies（含
-`hkappa / hseed / hwitC`）+ hgood + 旧全域导数 / 梯度背景 `hslab / hderG / hgradG`（J10GEN 迁移义务））**：
-`hscalW_eventSlab_to_hdistW_P6AN3` 的 `TopAnchorInputs` 由 `topAnchorInputs_of_hgood_hkappa_P6AN3` 供
-（κ 用链上**同一个** `hkappa`；`Kh = (K ·).toHistory` 经 `subst`）。picked-ball binder
-（`hpb / hgradPB / hκPB`）与 hpick 全部不出现。结论 = `hdistW` 槽逐字（event 支）。 -/
 theorem hdistW_eventSlab_of_hgood_P6AN3 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -399,7 +355,7 @@ theorem hdistW_eventSlab_of_hgood_P6AN3 :
       ∀ {qg : ℕ → ℝ} {Cgrad : ℝ≥0}, (∀ n, qg n ≤ Cg * R n) →
       (∀ n, ((K n).toHistory.event (j n)).incoming.GradientBoundBefore Cgrad (qg n) (t n)) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -437,4 +393,4 @@ theorem hdistW_eventSlab_of_hgood_P6AN3 :
 
 end KappaTop
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

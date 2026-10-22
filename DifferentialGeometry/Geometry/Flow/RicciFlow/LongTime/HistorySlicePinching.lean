@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySliceScalarBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialScalarBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureBound
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter
@@ -9,16 +10,16 @@ namespace FILL910
 universe u
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 
 theorem A04a_postMetric_pinching (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      ∀ (F : GC.Interface.RawSurgery P g) (p : ℕ → CutoffParameters),
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters),
         (∀ n (i : Fin (F.tower.history n).eventCount),
           GeometricCutoffRecord (F.tower.history n).toHistory i (p n)) →
-        ∀ t : ℝ, 0 ≤ t → ∀ x : (GC.LongTime.postStage F.observation t).Carrier,
-          InFixedHamiltonIveyRegion (GC.LongTime.postMetric F.observation t) (a₀ + t) x := by
+        ∀ t : ℝ, 0 ≤ t → ∀ x : (DifferentialGeometry.RicciFlow.LongTime.postStage F.observation t).Carrier,
+          InFixedHamiltonIveyRegion (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) (a₀ + t) x := by
   obtain ⟨a₀, ha₀, hi⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P g
   refine ⟨a₀, ha₀, ?_⟩
   intro F p records t ht

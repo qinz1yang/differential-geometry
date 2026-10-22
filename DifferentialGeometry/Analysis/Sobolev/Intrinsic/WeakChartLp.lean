@@ -45,7 +45,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 theorem memLp_scalarOnE_of_support [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (α : M) {f : M → ℝ} {p : ℝ≥0∞}
     (hf : MemLp f p (riemannianVolumeMeasure I M g))
@@ -90,7 +89,6 @@ theorem memLp_scalarOnE_of_support [CompactSpace M] [T2Space M]
     apply (MemLp.zero).ae_eq
     filter_upwards [hzeroK] with y hy
     exact (hy (by simp only [hKe, Set.mem_empty_iff_false, not_false_eq_true])).symm
-
 
 theorem memLp_chartPushedRaw_of_support [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (α : M) {f : M → ℝ} {p : ℝ≥0∞}

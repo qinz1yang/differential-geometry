@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.TimeLift
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.SublevelInvariance
 
-/-!
-# Compactly supported isotopies of a moving regular sublevel of a regular level
-
-Kernel C of `build-logs/resume/sheet-W5-FLOW.md` (statement S4): for a time-dependent defining
-pair `Ψ : ℝ × M → G`, `B : ℝ × M → ℝ` of class `C^{r+1}` whose slices are transverse along
-`W_t = {Ψ (t, ·) = 0, B (t, ·) ≥ 0}` and (as a pair) along `∂W_t = {Ψ (t, ·) = 0, B (t, ·) = 0}`,
-with all `W_t` inside one compact `S ⊆ N`, there is a jointly `C^r` two-parameter family of
-`C^r` diffeomorphisms `Φ s t`, the identity off a compact `K ⊆ N`, carrying `W_s` onto `W_t` and
-`∂W_s` onto `∂W_t`. This is the time-lifting field of `TimeLift.lean` fed into F-1's
-compact-support flow, with the invariance of `SublevelInvariance.lean`.
-
-The `C^∞` version (`exists_isotopy_regularSublevel_smooth`) uses the flow packaged at order
-`∞` (`finiteOrderFlowDiffeomorphENat`), since F-1's `finiteOrderFlowDiffeomorph` is stated for
-natural orders.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,9 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-/-- **The flow of a compactly supported jointly `C^n` field as `C^n` diffeomorphisms**, for any
-`n : ℕ∞` with `1 ≤ n` (including `n = ∞`). F-1's `finiteOrderFlowDiffeomorph` is the same map
-for natural orders. -/
 def finiteOrderFlowDiffeomorphENat {n : ℕ∞} (hn : 1 ≤ n) (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
       (fun q : ℝ × M => (⟨q.2, V q.1 q.2⟩ : TangentBundle I M)))
@@ -90,10 +71,6 @@ end API
 variable [SigmaCompactSpace M]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- **Kernel C at any order `n : ℕ∞`, `1 ≤ n`.** A `C^m` time-dependent defining pair (`n + 1 ≤ m`)
-transverse along the moving sublevel and its side boundary, with all sublevels in one compact
-`S ⊆ N`, is followed by a jointly `C^n` family of `C^n` diffeomorphisms, the identity off a
-compact `K ⊆ N`. -/
 theorem exists_isotopy_regularSublevel_ENat {n : ℕ∞} (hn : 1 ≤ n) {m : WithTop ℕ∞}
     (hmn : (n : WithTop ℕ∞) + 1 ≤ m)
     {Ψ : ℝ × M → G} (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G) m Ψ)
@@ -127,13 +104,6 @@ theorem exists_isotopy_regularSublevel_ENat {n : ℕ∞} (hn : 1 ≤ n) {m : Wit
     fun s t _ hx => finiteOrderFlowDiffeomorphENat_eq_self_of_not_mem hn V hV hK hsupp s t hx,
     fun s t => (himg s t).1, fun s t => (himg s t).2⟩
 
-/-- **Kernel C (statement S4 of W5-FLOW): all-time `C^r` isotopy of a moving regular sublevel.**
-Let `1 ≤ r` and let `Ψ : ℝ × M → G`, `B : ℝ × M → ℝ` be `C^{r+1}`, with `Ψ (t, ·)` a submersion
-along `{Ψ (t, ·) = 0, B (t, ·) ≥ 0}` and `(Ψ, B) (t, ·)` a submersion along
-`{Ψ (t, ·) = 0, B (t, ·) = 0}`, all these sets lying in a compact `S` inside an open `N`. Then
-there are a compact `K ⊆ N` and `C^r` diffeomorphisms `Φ s t`, jointly `C^r` in `(s, t, x)`,
-with `Φ s s = id`, `Φ s t = id` off `K`, carrying the sublevel at time `s` onto the sublevel at
-time `t`, and its side boundary onto the side boundary. -/
 theorem exists_isotopy_regularSublevel_Cn {r : ℕ} (hr : 1 ≤ r)
     {Ψ : ℝ × M → G} (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G) (r + 1) Ψ)
     {B : ℝ × M → ℝ} (hB : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (r + 1) B)
@@ -154,9 +124,6 @@ theorem exists_isotopy_regularSublevel_Cn {r : ℕ} (hr : 1 ≤ r)
   exists_isotopy_regularSublevel_ENat (n := (r : ℕ∞)) (by exact_mod_cast hr) le_rfl hΨ hB
     htrans htransb hS hWS hN hSN
 
-/-- **Kernel C at order `∞`.** A `C^∞` time-dependent defining pair transverse along the moving
-sublevel and its side boundary, with all sublevels in one compact `S ⊆ N`, is followed by a jointly
-`C^∞` family of `C^∞` diffeomorphisms, the identity off a compact `K ⊆ N`. -/
 theorem exists_isotopy_regularSublevel_smooth
     {Ψ : ℝ × M → G} (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G) ∞ Ψ)
     {B : ℝ × M → ℝ} (hB : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ B)

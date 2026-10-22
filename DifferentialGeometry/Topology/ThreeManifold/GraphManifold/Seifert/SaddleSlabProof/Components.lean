@@ -1,19 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Arcs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelCircle
 
-/-!
-# The lower level of a one-saddle strip
-
-Lane RG03c. For the strip `D` with `ε = r₀²` put `arc D σ t`, the image of the bottom point
-`χ (footPt ε σ t)` under the downward flow for the time `f p - ε - a`; it lies on the lower level.
-`lowDomain D` is the open set of points whose downward flow to the lower level avoids the box.
-`eq_arc_of_flow_mem_boxSet`: an upward flow line from the lower level that meets the box starts
-on an attaching arc `arc D σ t` with `|saddleK (footPt ε σ t)| ≤ ε`.
-`connectedComponentIn_eq_arc`: if `f ⁻¹' [a, b]` is connected, every connected component of the
-lower level contains `arc D 1 0` or `arc D (-1) 0`. Otherwise its points, flowed upwards, would
-form a nonempty compact subset of the slab which is also relatively open and misses `p`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +10,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 variable {H : Type} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ (MorseModel 2) H} [IsManifold I ∞ M] {f : M → ℝ} {a b : ℝ} {p : M}
@@ -354,4 +341,4 @@ theorem connectedComponentIn_eq_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk 
       simp only [neg_zero, GradientLikeStrip.flow_zero]⟩
     exact hST (hLS hyL) hyT
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

@@ -23,9 +23,9 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.Covari
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
-
 
 set_option autoImplicit false
 
@@ -45,10 +45,8 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 def gradNormSq (g : SmoothRiemannianMetric I M) (u : M -> Real) : M -> Real :=
   fun x => g.inner x (gradientFun (I := I) g u x) (gradientFun (I := I) g u x)
-
 
 def hessianNormSq
     (g : SmoothRiemannianMetric I M)
@@ -56,7 +54,6 @@ def hessianNormSq
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     M -> Real :=
   fun x => normSq0S (I := I) g x 2 (Hess x)
-
 
 def ricciGradGrad
     (Ric : Tensor02Section (I := I) (M := M))
@@ -75,7 +72,6 @@ theorem cotangentSharp_differential1FormFun_eq_gradientFun
   rw [cotangentSharp_inner, inner_gradientFun]
   rfl
 
-
 theorem inner0S_differential1FormFun_pair_eq_grad_inner
     (g : SmoothRiemannianMetric I M) (u v : M -> Real) (x : M) :
     inner0S (I := I) g x 1
@@ -93,7 +89,6 @@ theorem inner0S_one_eq_eval_sharp_right
       cotangentToDual (I := I) α (cotangentSharp (I := I) g x β) := by
   rw [Tensor0SBundle.inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
     cotangentSharp_inner]
-
 
 theorem inner0S_differential1FormFun_eq_gradNormSq
     (g : SmoothRiemannianMetric I M) (u : M -> Real) (x : M) :
@@ -154,7 +149,6 @@ def traceNablaHessianForDLap
     (Y : TangentSpace I x) : Real :=
   metricTraceLastTwo0SAt3 (I := I) g nabla2Du Y
 
-
 def traceNablaHessianForDLapInBasis
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -163,7 +157,6 @@ def traceNablaHessianForDLapInBasis
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (Y : TangentSpace I x) : Real :=
   traceNablaOneFormAt (I := I) basis gInv nabla2Du Y
-
 
 def TraceNablaHessianRealizesDLapAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -491,7 +484,6 @@ def CurvatureTraceDuEqRicciGradAt
     (differential1FormFun (I := I) u x) basis gInv
     (gradientFun (I := I) g u x)
 
-
 theorem differential1FormFun_eq_metric_dual_gradientFun
     (g : SmoothRiemannianMetric I M) (u : M -> Real) (x : M) :
     differential1FormFun (I := I) u x =
@@ -537,7 +529,6 @@ def curvatureActionOnDuCoord
     (i k j : Idx) : Real :=
   curvatureActionOnOneFormCoord (I := I) Rm13
     (differential1FormFun (I := I) u x) basis i k j
-
 
 def ricGradCoord
     {Idx : Type*}
@@ -635,7 +626,6 @@ def HessianNormRealizesNablaDifferentialAt
   normSq0S (I := I) g x 2 (nablaDu x) =
     hessianNormSq (I := I) g Hess x
 
-
 def oneFormRoughInnerCoord
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -646,7 +636,6 @@ def oneFormRoughInnerCoord
   ∑ i : Idx, ∑ j : Idx,
     gInv i j * roughLap1FormAt (I := I) basis gInv nabla2Alpha (basis i) *
       αx (fun _ : Fin 1 => basis j)
-
 
 def oneFormNablaNormCoord
     {Idx : Type*} [Fintype Idx]
@@ -924,7 +913,6 @@ theorem oneForm_norm_bochner_coord
     (α x) (roughAlpha x) nabla2Alpha _hrough]
   rw [nabla_norm_eq_coord (I := I) g basis gInv hinv (nablaAlpha x)]
 
-
 theorem oneForm_norm_bochner_at
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -997,7 +985,6 @@ theorem hessian_components_of_nabla_du
   rw [← hvec]
   rw [hn, hh]
   rfl
-
 
 theorem roughLap_du_eq_d_lap_add_ric_of_comm
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

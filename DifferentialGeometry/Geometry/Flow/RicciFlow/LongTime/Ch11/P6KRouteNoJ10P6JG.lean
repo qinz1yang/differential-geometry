@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteHICondP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireCeilP6JW
 
-/-!
-# J10GEN G1：KRouteHICond driver 去 J10（O-CH11-J10GEN，后缀 `_P6JG`）
-
-R-C11-16 D-4 第三步前置（= J10CORE HANDOVER 第 1 项）。`P6KRouteHICondP6CD.lean:148–168` 的三处 J10 用法：
-* `hR`（`0 < R n`，由 `qcan < R` 推）→ binder `hR : ∀ n, 0 < R n`（与 J10WIRE (B) 族的 `hR` **同名同式**，
-  只付一次；`Tendsto R atTop atTop` 推不出逐 `n` 正性）；
-* `hRlim`（由 `n + 1 ≤ qcan < R` 推）→ binder `hRlim : Tendsto R atTop atTop`；
-* `hqcan2`（`2·qcan ≤ 2·R`，J10 型阈值支配）→ **删**：driver 取 `qcan := Cg·R`、`Cq := Cg`（`le_rfl`），
-  `hderivC` 由 hgood good-region 导数供给：`hwitC_hderivC_of_hdistC_Cg_P6CD`.2（hgood / hwin / `L → ∞`
-  与 J10WIRE (B) 同一族；`hdistC` 条件形 binder，PROVISIONAL[hdistC ← HDISTC2 / FINCOND]）。
-  不经 `hderiv_of_extendAt_P6D2`（slab 阈值 `2·qcan`），也不借 `hderivKC`。
-* `hsurvive` 槽：driver 要 `∀ Q ≥ 2`（球上界 `≤ Q·R`，`4·Cst·Q·T ≤ 1`）；J10WIRE
-  `hsurvive_noJ10_firstExit_P6JW` 是固定 `Cball`、`hscaleX` 为 `∀ n`，不能逐 `Q` 实例化。故吃 J10CORE 核
-  `hsurvive_noJ10_P6JC`（`Cball := Q`、`Q_b := max (max Q Cg) 1`）+ binder 族 `hceilQ`
-  （PROVISIONAL[hceilQ ← `hceil_of_firstExit_extendAt_P6JW` 的 `∀ Q, ∀ᶠ n` hscaleX 版，见 G1b]）。
-* `hextend` 槽：保留旧形（常数 `Cext`），PROVISIONAL[hextend-noJ10 ← CX-J10EXT]；经
-  `DepthExtendable.mono_depth` 降到 `Cst := Cext + Ctime'·max(Cg,1)`（`sideCond_noJ10_P6JG` /
-  `depthStep_mono_P6JG`）。旧 `hextend_of_extendAt_lateHI_P6LT`（带 `hqR`）以 `Cext := Ctime` 填此槽
-  （兼容 example 在审计 `O-CH11-J10GENG1Audit.lean`，不进本模块）。
-由 build-logs/scratch/O-CH11-J10GEN/gen1.py 从 tracked 文本生成（binder 逐字，改动见上）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,20 +8,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- 数值（`_P6JG`，PROVED）：driver 的 `4·Cst·Q·T ≤ 1`（`Cst := Cext + Ctime'·max(Cg,1)`、`Q ≥ 2`）⇒
-J10CORE 核的 `2·Ctime'·Q_b·T ≤ 1`（`Q_b := max (max Q Cg) 1`）。 -/
 theorem sideCond_noJ10_P6JG {Cext Ctime' : ℝ≥0} {Cg Q T : ℝ} (hQ : 2 ≤ Q) (hT : 0 < T)
     (h : 4 * ((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) * Q * T ≤ 1) :
     2 * (Ctime' : ℝ) * max (max Q Cg) 1 * T ≤ 1 := by
@@ -69,7 +45,6 @@ theorem sideCond_noJ10_P6JG {Cext Ctime' : ℝ≥0} {Cg Q T : ℝ} (hQ : 2 ≤ Q
       4 * ((Cext : ℝ) * Q * T) + 2 * ((Ctime' : ℝ) * max Cg 1 * Q * T) := by ring
   linarith
 
-/-- 数值（`_P6JG`，PROVED）：`Cst ≥ Cext` ⇒ 深度增量 `1/(32(Cst+1)(M+1)) ≤ 1/(32(Cext+1)(M+1))`。 -/
 theorem depthStep_mono_P6JG {Cext Ctime' : ℝ≥0} {Cg M : ℝ} (hM : 0 ≤ M) :
     1 / (32 * (((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) + 1) * (M + 1)) ≤
       1 / (32 * ((Cext : ℝ) + 1) * (M + 1)) := by
@@ -79,8 +54,6 @@ theorem depthStep_mono_P6JG {Cext Ctime' : ℝ≥0} {Cg M : ℝ} (hM : 0 ≤ M) 
   apply one_div_le_one_div_of_le (mul_pos (by positivity) hM1)
   exact mul_le_mul_of_nonneg_right (by linarith) hM1.le
 
-/-- `hextend` 槽降常数（`_P6JG`，PROVED）：旧形（常数 `Cext`）⇒ driver 用的 `Cst := Cext + Ctime'·max(Cg,1)`
-形（`DepthExtendable.mono_depth`）。 -/
 theorem hextend_lower_P6JG (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     {Cext Ctime' : ℝ≥0} {Cg : ℝ}
@@ -125,13 +98,6 @@ theorem hextend_lower_P6JG (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (
   exact (hextend σ hσ Tstar M hT hM hext hanc).mono_depth hR
     (add_pos hT (one_div_pos.2 hpos)) (add_le_add le_rfl (depthStep_mono_P6JG hM))
 
-/-- **G1（`_P6JG`，PROVISIONAL：`hceilQ` / `hdistC` / `hextend`）**：
-`exists_subseq_htraced_extendAt_lateHI_cond_P6CD`（KRouteHICond driver）的无 J10 孪生，结论逐字。
-删 `hqR : qcan n < R_n` 与 `hqcan2`；`hR` / `hRlim` 为 binder（`hR` 与 J10WIRE (B) 族同名同式，
-只付一次）；driver 阈值 `qcan := Cg·R`、`Cq := Cg`，`hderivC` ⇐ hgood + hwin + `hdistC`
-（`hwitC_hderivC_of_hdistC_Cg_P6CD`.2）；`hsurvive` ⇐ J10CORE 核 `hsurvive_noJ10_P6JC` 逐 `Q`
-（`Cball := Q`、`Q_b := max (max Q Cg) 1`、`hceil := hceilQ Q`）；`hextend` 旧形（`Cext`）经
-`hextend_lower_P6JG`。`hslab` / `hderG` / `hqcan` / `hscale` 只作 B5 的 cap 输入。 -/
 theorem kRouteHICond_noJ10_P6JG
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -330,4 +296,4 @@ theorem kRouteHICond_noJ10_P6JG
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

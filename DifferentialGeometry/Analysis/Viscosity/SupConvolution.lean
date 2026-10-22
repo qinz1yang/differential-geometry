@@ -66,7 +66,6 @@ private theorem quadratic_penalty_derivatives
   rw [ContinuousLinearMap.fderiv]
   rfl
 
-
 theorem exists_affine_upper_test_of_supConvolutionOn
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {u φ : E → ℝ} {s : Set E} (hu : BddAbove (u '' s))
@@ -141,7 +140,6 @@ theorem exists_affine_upper_test_of_supConvolutionOn
       DifferentialGeometry.Analysis.fderiv_fderiv_comp_affine B c y v w hq2.contDiffAt,
       hcA, (quadratic_penalty_derivatives ε (c + B y) (B v) (B w)).2]
     rfl
-
 
 theorem nondivergence_le_of_upper_test_supConvolutionOn
     {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype ι]

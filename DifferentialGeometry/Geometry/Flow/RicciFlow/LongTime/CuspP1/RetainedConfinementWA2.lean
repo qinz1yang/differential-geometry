@@ -4,48 +4,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.TransportedN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConfinedOfIms05IM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskDistScaleIM6
 
-/-!
-# surgery 时刻左侧的 confinement 总装（O-W-ASSEMBLY-2 G9，第 2 部分，后缀 `_WA2`）
-
-event `i`（`τ₀ = time i.succ`）、record `R`、window（`Fs = i.castSucc`、`Ls = i.succ`）固定。
-S-A14-SURGERY-2 G3′ `exists_window_separation_SG2` 给紧 `KD`（与 `s` 无关）与每个 `s` 的分离
-`(Us, V)`；本文件把它与下列逐时刻输入串起来，得到 "每个 `_HC2` 形 Morrey 盘的像 `⊆ ι_s '' interior KD`"
-（O-W-IMS06 G11 `hconfW` 的结论体）：
-
-* **c9a**（S-W-NECK-2）：每个 retained boundary `b` 存在 `(N b, Z b)` 与尺度 `c_b > 0`：band
-  `{|Z b| < 20}` 在 `c_b • g_post(s)` 下的五联数据（`N b` 开、`Z b` 为 `C¹`、band 闭包 `⊆ N b`、
-  `(dZ)² ≤ 4 g′`、`R(g′) ≥ 1/2`），且切割球面 `e_s '' Σ_b ⊆ {Z b = 0}`（`e_s = sliceHomeo_SG2`）；
-* **c9b**（S-W-NECK-2）：`e_s '' {0 ≤ z_s ≤ 50}` 上 `R_post ≥ 0`；
-* **⑧**（O-W-HNEG）：cusp collar 上 `R_post < 0`；
-* **⑥**（O-W-IMS06 G16 = S-W-STAB-2 G1/G4 逐盘 + IMS06 G9/G15）：每个 `_HC2` 形盘、每个 `σ > 0` 的
-  IMS05′（S-W-NECK G4 形 `hIMS05`，`g_post(s)` 下）；
-* `γ_s ⊆ range ι_s`（本车道 `exists_tpw_Top_range_WA2`）。
-
-证明：⑥ + 缩放（IMS06 G8）⇒ `c_b • g_post` 下的 IMS05′ ⇒ S-W-NECK G4 不碰中间球面 `{Z b = 0}`；
-⑧ + c9a 的 `R ≥ 1/2`（缩放保号）⇒ `γ_s` 不进 band 闭包；⑧ + c9b ⇒ `γ_s` 不碰 `e_s '' N_b` ⇒
-`γ_s ⊆ Us`（R3 判据）；c5（`confined_in_survivor_of_neck_exclusion_IM6`）⇒ `range ⊆ ι_s '' interior KD`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 section Top
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **单个时刻 `s` 的 confinement**：R3 的 `(Us, V)` + c9a + c9b + ⑧ + ⑥ + `γ_s ⊆ range ι_s` ⇒
-每个 `_HC2` 形 Morrey 盘的像 `⊆ K₀`（`Us ⊆ K₀`）。 -/
 theorem range_subset_of_retained_bands_WA2 (M : PrescribedCuspMeridianTop_CPQ cores) {s : ℝ}
     (hs : M.exterior.start ≤ s) {ιb : Type*}
     (e : ιb → Set (postStage F.observation s).Carrier)
@@ -137,9 +113,6 @@ theorem range_subset_of_retained_bands_WA2 (M : PrescribedCuspMeridianTop_CPQ co
       transported_not_mem_closure_of_scalar_nonneg_IM6 M hs hneg hS θ)
     (ims05_radius_bound_scale_IM6 c hc _ hg (by norm_num))
 
-/-- **R3 + c9 + ⑧ + ⑥ ⇒ 公共紧控制**（event `i`、record `R`、tight window `Fs = i.castSucc`、
-`Ls = i.succ` 固定）：存在紧 `KD`（与 `s` 无关），使得 window 内每个 `s`（`activeStage s = i.castSucc`）
-只要逐时刻输入成立（`e = sliceHomeo_SG2`），每个 `_HC2` 形 Morrey 盘的像 `⊆ ι_s '' interior KD`。 -/
 theorem exists_retained_confinement_WA2 (M : PrescribedCuspMeridianTop_CPQ cores) (N : ℕ)
     (i : Fin (F.observation.history N).eventCount) {p : CutoffParameters}
     (R : GeometricCutoffRecord (F.observation.history N) i p)
@@ -238,4 +211,4 @@ theorem exists_retained_confinement_WA2 (M : PrescribedCuspMeridianTop_CPQ cores
 
 end Top
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -8,7 +8,7 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -70,7 +70,6 @@ theorem eventually_normalizedNeck_of_pointed_cylinder_limit
     closeness := by simpa only [hcylinder] using hclose }
   exact ⟨N, rfl, rfl, rfl, hfmap⟩
 
-
 theorem exists_normalizedNeck_sequence_of_pointed_cylinder_limit
     {X : PointedRiemannianSeq.{u, 0, 0} (I := ThreeModel)}
     {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeModel)} {subseq : ℕ → ℕ}
@@ -98,4 +97,4 @@ theorem exists_normalizedNeck_sequence_of_pointed_cylinder_limit
   choose N hcenter hscale hmarks hcharts using hnecks
   exact ⟨tau,htau,N,hcenter,hscale,hmarks,hcharts⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

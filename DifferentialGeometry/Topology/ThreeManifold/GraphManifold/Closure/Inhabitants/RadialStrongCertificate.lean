@@ -1,13 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialLoopLayer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialLoopLayer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GStrongAssemblyV2
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance carrierConnected_StrongX135 : ConnectedSpace carrier.Carrier := carrier_connected
 
@@ -41,7 +40,7 @@ theorem radialStrong_fc42 :
       (carrier.model.boundary carrier.Carrier = ∅ ∧
         ∃ g : SmoothRiemannianMetric carrier.model carrier.Carrier,
           DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :=
-  Assembly.exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
+  GraphManifold.exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
     carrier radialStrongCertificate.val radialStrongCertificate.property
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

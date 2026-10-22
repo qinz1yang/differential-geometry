@@ -2,16 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatch
 
 set_option autoImplicit false
 
-/-!
-# CP1-D6 (3): the embeddings `history n ↪ history N` of an observation tower
--/
-
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -22,7 +18,6 @@ theorem carrierHomeo_trans_CPD6 {A B C : OrientedThreeStage.{u}} (h1 : A = B) (h
 
 namespace HistEmb_CPD6
 
-/-- composition of embeddings -/
 def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb_CPD6 H K) (E2 : HistEmb_CPD6 K L) :
     HistEmb_CPD6 H L where
   le := E1.le.trans E2.le
@@ -46,7 +41,6 @@ def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb_CPD6 H K) (E2 : HistEmb_CP
 
 end HistEmb_CPD6
 
-/-- `SamePresentation` gives an embedding -/
 def histEmbOfSame_CPD6 {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
     HistEmb_CPD6 H K where
   le := R.count_eq.le
@@ -59,7 +53,6 @@ def histEmbOfSame_CPD6 {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
     have h2 := R.count_eq
     omega
 
-/-- the restriction embeds -/
 def histEmbRestrict_CPD6 (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon) :
     HistEmb_CPD6 (K.restrict a) K where
   le := Nat.le_of_lt_succ (K.activeStage a).isLt
@@ -77,14 +70,12 @@ def histEmbRestrict_CPD6 (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon)
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- the embedding of the `n`-th history into the `N`-th one -/
 def towerEmb_CPD6 (T : ObservationTower P g) (n N : ℕ) (hnN : n ≤ N) :
     HistEmb_CPD6 (T.history n) (T.history N) :=
   (histEmbOfSame_CPD6 (T.integer_restrict n N hnN).symm).trans
     (histEmbRestrict_CPD6 (T.history N) ⟨(n : ℝ), Nat.cast_nonneg n, by
       rw [T.horizon_eq]; exact_mod_cast hnN⟩)
 
-/-- embeddings respect the active stage -/
 theorem HistEmb_CPD6.activeStage_CPD6 {H K : ObservedHistory.{u}} (E : HistEmb_CPD6 H K)
     (t : Icc (0 : ℝ) H.horizon) :
     embIdx_CPD6 E.le (H.activeStage t) =
@@ -103,4 +94,4 @@ theorem HistEmb_CPD6.activeStage_CPD6 {H K : ObservedHistory.{u}} (E : HistEmb_C
       rw [← hk0]
       exact embIdx_le_CPD6 E.le this
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -9,36 +9,26 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnDefsCH
 
 set_option autoImplicit false
 
-/-!
-[CEILHN2：自 `P6NonCWPCHN.lean` 机械克隆]
-# CHN G2b：hrecords 槽（HN ceiling）
-
-CEIL-HN 孪生（O-CH11-CEILHN，后缀 `_CHN`）：自 `P6NonCWPP6NC.lean` 机械克隆
-（生成器 `build-logs/scratch/CEILHN/gen/clone.py`），ceiling 常数换 HN 扩展。
--/
-
 noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
   SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
   p6X1HN_CH2 p6X2HN_CH2 p6CtimeHN_CH2 p6BadCH2_CH2 htransMBadHN_CH2)
 namespace ObservedHistory
-open GC.LongTime.Ch11 (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
 
-/-- **G1 `hrecords_slot_P6NC_CH2`**（PROVED，0 binder）：结论 = HP6B2 v2 `hrecords` 槽逐字（sha `af630e70…`）；
-records = SCRS⁺ NOMID S14（Dcap 之后选参数），late non-CWP 由 (CWS) + (SEP′) 本族孪生证出；绕过 FOOT5 G3b。 -/
 theorem hrecords_slot_P6NC_CH2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
@@ -48,7 +38,7 @@ theorem hrecords_slot_P6NC_CH2 (P : OrientedThreeStage.{u}) (g : P.Metric)
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -65,7 +55,7 @@ theorem hrecords_slot_P6NC_CH2 (P : OrientedThreeStage.{u}) (g : P.Metric)
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -115,24 +105,22 @@ theorem hrecords_slot_P6NC_CH2 (P : OrientedThreeStage.{u}) (g : P.Metric)
   subst hε hC1 hC2 hCt
   obtain ⟨F₀, q₀, -, records₀, ⟨hF₀, hq₀, -⟩, -, -, ⟨-, hρanti, hδlim⟩, ⟨-, hrecent, -, -⟩,
     -, -, -, -, hNOM⟩ := id hS
-  have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
+  have hFF : F = F₀ := DifferentialGeometry.RicciFlow.LongTime.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
   subst F₀
-  obtain ⟨-, hcanS, -, hTD⟩ := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q₀ hF hq₀
-    (GC.LongTime.Ch11.C1ceil_le_C1P6_C11GT6 p6X1HN_CH2.{u} Γ)
-    (GC.LongTime.Ch11.C2ceil_le_C2P6_C11GT6 p6X2HN_CH2.{u} Γ)
-    (GC.LongTime.Ch11.Ctime_le_p6CtimeHN_CH2.{u} Γ)
-  -- (SEP′) 的 ceiling 侧：σ 处 `R_k ≤ c_k · ρ(c_k σ_k)⁻²`（hsel 元组 = outerSupply 元组）
+  obtain ⟨-, hcanS, -, hTD⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel_C11G2 hS hfine F q₀ hF hq₀
+    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 p6X1HN_CH2.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 p6X2HN_CH2.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6CtimeHN_CH2.{u} Γ)
   have hceil : ∀ k, R k ≤ c k * (q₀.neckRadius (c k * σ k) ^ 2)⁻¹ := fun k => by
     have h := (Kh k).ceiling_of_not_good_P6SS (nr := (q₀.rescale_P6N (c k) (hc k)).neckRadius)
       ((F.tower.history (ind k)).canonical_rescale_P6X (hc k) (hcanS (ind k)))
       ((F.tower.history (ind k)).derivative_rescale_P6X (hc k)
         (fun v z hlo hhi hR =>
-          GC.LongTime.Ch11.stageDerivative_of_timeDerivativeSupply_P6X hTD (ind k) v z hlo hhi hR))
+          DifferentialGeometry.RicciFlow.LongTime.stageDerivative_of_timeDerivativeSupply_P6X hTD (ind k) v z hlo hhi hR))
       (hsel k)
     rw [RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc k) q₀] at h
     rw [hRdef k]
     exact h
-  -- (CWS) 常数：P6LL @ Θ = 1/2、C = p6Ctime Γ、D = |Dcap| + 1
   obtain ⟨cc, hcc, hLL⟩ :=
     RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late_P6LL.{u}
   obtain ⟨Cbirth, hCb, hLL2⟩ := hLL (1 / 2) (by norm_num) (by norm_num) (p6CtimeHN_CH2.{u} Γ)
@@ -144,7 +132,6 @@ theorem hrecords_slot_P6NC_CH2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (lt_min hδw (div_pos one_pos (by linarith [q₀.recenterConstant_ge_four] :
       (0 : ℝ) < 2 * q₀.recenterConstant)))))
   obtain ⟨Trc, -, hrc⟩ := hrecent εr hεr
-  -- records：SCRS⁺ NOMID S14 @ (max Rrad Rw, min ζ₀ ζw, max 2 m₀)，带 nominal identity
   obtain ⟨Tthr, hTthr⟩ := hNOM (max Rrad Rw) (min ζ₀ ζw) (max 2 m₀) (lt_min hζ₀ hζw)
   choose p hpδ hpρ _hpf hprc hD hacc' hord' hrec using hTthr
   choose records hlink hid using hrec
@@ -174,10 +161,9 @@ theorem hrecords_slot_P6NC_CH2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (le_max_left _ _).trans (hord' (ind k)), (hacc' (ind k)).trans (min_le_left _ _),
     thr_le_P6NC hck hσ1 hk2 hkB, ?_⟩
   · exact ((records (ind k) i' (conv i' hT)).static b).hasCanonicalWindow_rescale_P6M
-      (GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+      (DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
         (hlink (ind k) i' (conv i' hT) b)) (c k) (hc k)
   intro p' q' hq' hcr
-  -- R(t, p′) → R_k（terminal 极限 + crossing 等距）
   have hσi : (σ k : ℝ) = (Kh k).time (i k).succ := hi k
   have hσact : (Kh k).activeStage (σ k) = (i k).succ := by
     refine le_antisymm ?_ ((Kh k).le_activeStage (σ k) (i k).succ (le_of_eq hσi.symm))
@@ -218,4 +204,4 @@ theorem hrecords_slot_P6NC_CH2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (fun i'' hi'' h => hrc (c k * σ k) hkrc (ind k) i'' hi'' h) (hceil k) ht2 htI i' hT hl Btr b
     w hw1 (by linarith only [le_abs_self Dcap, hw2]) hw3
 end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

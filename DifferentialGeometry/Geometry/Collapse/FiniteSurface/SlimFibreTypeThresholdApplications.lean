@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThreshold
 
-/-!
-# LC85's producer in threshold form
-
-`exists_slimPacket_threshold`: for `Δ ≥ 1`, `0 < σ ≤ 1/100`, `K ≥ 5`, `r, v > 0`, `A` there is
-`β₀ > 0` such that for `β < β₀` every complete connected oriented smooth three-manifold with LFR20's
-hypotheses (noncollapsing at `p`, derivative bounds, `sec ≥ -β²` on `B(p, β⁻¹)`) and every normalized
-`(1, β)`-splitting with factor diameter `≤ 10³Δ` carries an LC85 slim packet (LFR19 + LFR20 items
-1, 2 and 4 with the fibre type); moreover EVERY slim chart of the splitting extends to a slim
-packet.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +13,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -37,7 +26,6 @@ local instance nezero_finrank_euclidean_three_thresholdApp_F7LFR20b :
 
 universe u w
 
-/-- **LC85's producer, threshold form.** -/
 theorem exists_slimPacket_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 100)
     (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, 0 < β → β < β₀ →

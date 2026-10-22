@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 
-
 noncomputable section
 
 open MeasureTheory Set Manifold

@@ -48,7 +48,7 @@ theorem eventually_riemannianEDistOf_map_lt_of_metric_convergence
         ∀ z ∈ K, ∀ v : TangentSpace I z,
           ‖mfderiv I I (F.map k) z v‖ₑ ≤ ENNReal.ofReal B * ‖v‖ₑ := by
     intro K hK B hB
-    obtain ⟨N, hN⟩ := PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
       C href K hK (B ^ 2 - 1) (by nlinarith)
     filter_upwards [eventually_ge_atTop N] with k hk
     refine ⟨?_, ?_⟩
@@ -122,7 +122,7 @@ theorem PointedRiemannianConvergenceMaps.exists_precompact_neighborhood_with_ima
         simp only [hv, map_zero, mul_zero, le_refl]
       · let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
         obtain ⟨N, hN⟩ :=
-          PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+          DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
             C hreference _ hdcompact 3 (by norm_num)
         filter_upwards [eventually_ge_atTop N] with n hn
         refine ⟨(hN n hn).1, ?_⟩
@@ -132,7 +132,7 @@ theorem PointedRiemannianConvergenceMaps.exists_precompact_neighborhood_with_ima
     filter_upwards [hquadratic] with n hn
     refine ⟨hclosure.trans hn.1, ?_⟩
     intro x hx
-    have hh := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hh := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
       P.metric (X.obj (f n)).metric (F.partialDiffeomorph n) P.basepoint x hd
       (by norm_num : (0 : ℝ) < 2) hn.1 hn.2 hx
     rw [F.basepoint_map] at hh
@@ -193,7 +193,7 @@ private theorem eventually_edist_map_lt
     ((Φ.partialDiffeomorph n).contMDiffOn_toFun.of_le (by simp)).comp hγ hsource
   have hd := edistOf_le_metricPathELength (X.obj (σ n)).metric (by norm_num : (0 : ℝ) ≤ 1) hmap
   simp only [Function.comp_apply, hzero, hone] at hd
-  have hl := PDE.RicciFlow.Perelman.KappaSolutions.metricPathELength_comp_le
+  have hl := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricPathELength_comp_le
     L.metric (X.obj (σ n)).metric (Φ.partialDiffeomorph n) (by linarith : 0 ≤ C)
     hγ hsource (fun t ht => hbound (γ t) ⟨t, ⟨ht.1.le, ht.2.le⟩, rfl⟩)
   calc
@@ -231,7 +231,7 @@ theorem PointedRiemannianConvergenceMaps.tendsto_edist_map_zero
         ENNReal.ofReal 2 * edist x (z n) := by
     filter_upwards [eventually_ge_atTop N, hupper K hK 2 (by norm_num),
       hz (Metric.eball_mem_nhds x (ENNReal.ofReal_pos.mpr hR))] with n hn hb hzball
-    apply PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
       L.metric (X.obj (σ n)).metric (Φ.partialDiffeomorph n) x (z n) hR (by norm_num)
       (hRK.trans (hN n hn)) (fun y hy => hb y (hRK hy))
     change edist (z n) x < ENNReal.ofReal R at hzball

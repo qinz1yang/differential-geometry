@@ -3,30 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# LC60: smooth open-distance-ball comparison with small displacement
-
-Blueprint LC60 (`master207A.tex:23408`). In the LC32–LC34 setting (PC Riemannian manifold, LC30
-radial function `η` with `|η - d_p| < e`, `0 ≤ ε < 1/4`, `e < 1/40`, `ρ ∈ [1/5, 2]`) there is a
-diffeomorphism of OPEN sets `J_ρ : int {η ≤ ρ} → B(p, ρ)` (ambient smooth structure), equal to
-the identity where `η ≤ ρ - 2e`, moving points by less than `3e / (1 - ε)`; it fixes `p`.
-
-Proof (blueprint A:23430–23452), with the SAME flow `Φ` and height `h_ρ` of LC33–LC34:
-* `exists_openBand_levelChart`: the level `L = η⁻¹(1)` carries the regular-level structure of
-  the Morse library and `y ↦ (Φ (1 - η y) y, η y)` is a partial diffeomorphism from the OPEN band
-  `{1/8 < η < 3}` onto `L × (1/8, 3)` with inverse `(x, u) ↦ Φ (u - 1) x` (the factor property of
-  the level structure gives the smoothness of the first component);
-* `dist_flow_le_of_speed_bound`: a flow segment inside the band of parameter length `|s|` has
-  length at most `C |s|` when the velocity has speed `≤ C` (here `C = (1 - ε)⁻¹`);
-* `exists_open_distance_ball_diffeomorph`: LC59 (`exists_openGraph_straightening`) on `L` with
-  heights `ρ` and `h_ρ`, `c = ρ - 2e`, conjugated by the chart and extended by the identity below
-  the band; the inverse function theorem is not needed again (injective local diffeomorphism,
-  `IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn`).
-
-The blueprint hypothesis `0 < e` follows from `|η - d_p| < e` and is dropped. The `E H M : Type`
-restriction is that of the Morse library.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,8 +20,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The open-band chart with the level given as an arbitrary set equal to the regular level
-`f⁻¹(1)` of a globally smooth `f` that agrees with `η` on the band. -/
 private theorem openBandChart_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1) {f η : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hreg1 : ∀ x, f x = 1 → ¬ IsCriticalPointAt I f x)
     (hη : Continuous η) {W : Set M} (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
@@ -88,7 +62,6 @@ private theorem openBandChart_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1
     intro y hy
     have h1 := hval y hy 1 h1mem
     rw [hfη _ (by rw [h1]; exact h1mem), h1]
-  -- the two coordinate maps
   let Fm : ↥({x | f x = 1} : Set M) × ℝ → M := fun z => Φ (z.2 - 1) z.1
   have hFm : ContMDiff ((𝓘(ℝ, MorseModel m)).prod 𝓘(ℝ, ℝ)) I ∞ Fm :=
     hΦc.comp ((contMDiff_snd.sub contMDiff_const).prodMk (hinc.comp contMDiff_fst))
@@ -100,7 +73,6 @@ private theorem openBandChart_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1
   set Bset : Set M := {y | a < η y ∧ η y < b} with hBset
   have hBo : IsOpen Bset :=
     (isOpen_lt continuous_const hη).inter (isOpen_lt hη continuous_const)
-  -- smoothness of the level component on the open band (factor property)
   let B : TopologicalSpace.Opens M := ⟨Bset, hBo⟩
   let Fb : B → M := fun y => Φ (1 - f y) y
   have hFb : ContMDiff J J ∞ Fb :=
@@ -164,12 +136,6 @@ private theorem openBandChart_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1
   exact ⟨cs₁, hm₁, bc, rfl, rfl, fun y hy => ⟨hGm_val y ⟨hy.1.le, hy.2.le⟩, rfl⟩,
     fun _ => rfl⟩
 
-/-- **Open-band chart of a band flow.** `η` continuous, smooth on an open `W` containing its
-compact band `η⁻¹[a, b]` (`a ≤ 1 ≤ b`), regular on the band, `Φ` a jointly smooth flow with
-`η (Φ (s - η x) x) = s` on the band, and the level `η⁻¹(1)` nonempty. The level carries an
-(embedded, regular-level) smooth structure for which `y ↦ (Φ (1 - η y) y, η y)` is a partial
-diffeomorphism from the open band `{a < η < b}` onto `η⁻¹(1) × (a, b)`, with inverse
-`(x, u) ↦ Φ (u - 1) x`. -/
 theorem exists_openBand_levelChart [T2Space M] [SigmaCompactSpace M] {m : ℕ}
     (hdim : Module.finrank ℝ E = m + 1) {η : M → ℝ} (hη : Continuous η) {W : Set M}
     (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b : ℝ} (hab : a < b)
@@ -218,9 +184,6 @@ private theorem mfderiv_ne_zero_of_mvfderiv_pos' {η : M → ℝ} {x : M}
 
 end Chart
 
-/-- **The interior of a band sublevel is the strict sublevel.** If a continuous flow moves a
-continuous `η` with unit speed on its band `η⁻¹[a, b]`, then `int {η ≤ ρ} = {η < ρ}` for every
-`ρ ∈ [a, b)`. -/
 theorem interior_setOf_le_of_band_flow {X : Type*} [TopologicalSpace X] {η : X → ℝ}
     (hη : Continuous η) {Φ : ℝ → X → X} (hΦc : Continuous fun q : ℝ × X => Φ q.1 q.2)
     (hΦ0 : ∀ x, Φ 0 x = x) {a b ρ : ℝ} (hρ : ρ ∈ Ico a b)
@@ -270,9 +233,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M] in
-/-- **Short flow segments in a band.** If the flow lines of `Φ` have velocity `V` of speed at most
-`C` while they stay in the band `η⁻¹[a, b]`, and `η` grows with unit speed along them, then
-`d(Φ s y, y) ≤ C |s|` whenever `η y` and `η y + s` lie in `[a, b]`. -/
 theorem dist_flow_le_of_speed_bound (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {Φ : ℝ → M → M}
     (hΦc : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2)) (hΦ0 : ∀ x, Φ 0 x = x)
@@ -317,11 +277,6 @@ theorem dist_flow_le_of_speed_bound (g : SmoothRiemannianMetric I M)
     rw [hΦ0, zero_sub] at this
     rwa [abs_of_nonpos h]
 
-/-- **LC60: smooth open-distance-ball comparison with small displacement**
-(`master207A.tex:23408`). In the LC32–LC34 setting (`ε < 1/4`, `e < 1/40`, `ρ ∈ [1/5, 2]`) there is
-a partial diffeomorphism `J` of `M` (ambient smooth structure) from `int {η ≤ ρ}` onto the open
-distance ball `B(p, ρ)`, the identity where `η ≤ ρ - 2e`, with displacement `< 3e / (1 - ε)`;
-it fixes `p`. -/
 theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M}
     {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε : (ε : ℝ) < 1 / 4) (he : e < 1 / 40)
@@ -356,13 +311,11 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     apply mfderiv_ne_zero_of_mvfderiv_pos' (v := gradientFun (I := I) g η x)
     rw [← inner_gradientFun (I := I) g η x]
     exact lt_of_lt_of_le (sq_pos_of_pos hm) (hgrad x (hKann hx).1.le (hKann hx).2.le)
-  -- constants
   set c := ρ - 2 * e with hcdef
   have hac : (1 / 8 : ℝ) < c := by rw [hcdef]; linarith only [he, hρ.1]
   have hcρ : c < ρ := by rw [hcdef]; linarith only [he0]
   have hρb : ρ + e < 3 := by linarith only [he, hρ.2]
   have hρa : 1 / 8 + e < ρ := by linarith only [he, hρ.1]
-  -- the crossing height of LC34 for the SAME flow
   have hR : ∀ y, η y ∈ Icc (1 / 8 : ℝ) 3 → η (Φ (1 - η y) y) = 1 := fun y hy =>
     hval y hy 1 ⟨by norm_num, by norm_num⟩
   have hcomp : ∀ y u, Φ (u - 1) (Φ (1 - η y) y) = Φ (u - η y) y := by
@@ -382,7 +335,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     (η := η) (a := 1 / 8) (b := 3) (C := (1 - (ε : ℝ))⁻¹) (inv_nonneg.mpr hm.le) hval
     (fun y => (g.inner y (gradientFun (I := I) g η y) (gradientFun (I := I) g η y))⁻¹ •
       gradientFun (I := I) g η y) hvel hspeed
-  -- classification off the open band
   have hoff : ∀ y, ¬ (1 / 8 < η y ∧ η y < 3) → (η y < ρ ↔ dist p y < ρ) := by
     intro y hy
     have h := abs_lt.mp (hclose y)
@@ -407,7 +359,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
   have hpos : 0 < 3 * e / (1 - ε) := div_pos (mul_pos (by norm_num) he0) hm
   by_cases hne : ∃ x, η x = 1
   swap
-  · -- empty level: the open band is empty and the identity is the required map
+  ·
     have hnoband : ∀ y, ¬ (1 / 8 < η y ∧ η y < 3) := fun y hy =>
       hne ⟨_, hR y ⟨hy.1.le, hy.2.le⟩⟩
     have hset : {x : M | η x < ρ} = Metric.ball p ρ := Set.ext fun y => by
@@ -464,7 +416,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
   obtain ⟨P, hPs, hPt, hPfst, hPid, hPmono⟩ :=
     exists_openGraph_straightening (J := 𝓘(ℝ, MorseModel m)) (a := 1 / 8) (c := c) (r := ρ)
       hac hcρ hL hLc hcL
-  -- chart facts
   have hbc_src : ∀ y, 1 / 8 < η y → η y < 3 → y ∈ bc.source := fun y h1 h2 => by
     rw [hbcs]
     exact ⟨h1, h2⟩
@@ -477,7 +428,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     change (bc (bc.symm z)).2 = η (bc.symm z) at h2
     rw [hbc_right z hz] at h2
     exact h2.symm
-  -- straightening facts
   have hP_src : ∀ z : ↥({x : M | η x = 1} : Set M) × ℝ, 1 / 8 < z.2 → z.2 < ρ → z ∈ P.source :=
     fun z h1 h2 => by
       rw [hPs]
@@ -509,7 +459,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     refine ⟨hs, hPs', ?_, hf, ht.1, ht.2⟩
     rw [hbct]
     exact ⟨ht.1, (ht.2).trans (hLb _)⟩
-  -- the glued map
   let Jf : M → M := fun y => if 1 / 8 < η y ∧ η y < ρ then bc.symm (P (bc y)) else y
   have hJf_band : ∀ y, 1 / 8 < η y → η y < ρ → Jf y = bc.symm (P (bc y)) :=
     fun y h1 h2 => ite_eq_left ⟨h1, h2⟩
@@ -522,7 +471,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
       rw [hPid _ hPs' (by rw [hbc2 y hs]; exact hy)]
       exact hbc_left y hs
     · exact ite_eq_right h
-  -- local diffeomorphism
   let G := (bc.trans P).trans bc.symm
   have hG_src : ∀ y, 1 / 8 < η y → η y < ρ → y ∈ G.source := by
     intro y h1 h2
@@ -543,7 +491,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
         exact hJf_id z (le_of_lt hz)
       exact IsLocalDiffeomorphAt.of_eventuallyEq hev
         ⟨(Diffeomorph.refl I M ∞).toPartialDiffeomorph, mem_univ y, fun _ _ => rfl⟩
-  -- injectivity
   have hlevJ : ∀ y, c < η y → η y < ρ → c < η (Jf y) := by
     intro y hc hρ'
     have h1 : 1 / 8 < η y := lt_trans hac hc
@@ -572,7 +519,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
         rwa [hbc_right _ hb₁.2.2.1, hbc_right _ hb₂.2.2.1] at h3
       have e2 : bc y₁ = bc y₂ := P.toPartialEquiv.injOn hb₁.2.1 hb₂.2.1 e1
       exact bc.toPartialEquiv.injOn hb₁.1 hb₂.1 e2
-  -- image
   have himg : Jf '' {x | η x < ρ} = Metric.ball p ρ := by
     ext w
     constructor
@@ -621,7 +567,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
           exact hz₀2.2
         · rw [hJf_band _ (by rw [hη0]; exact hz₀2.1) (by rw [hη0]; exact hz₀2.2),
             hbc_right _ hz₀t, hPz₀, hwz]
-  -- displacement
   have hdisp : ∀ y, η y < ρ → dist (Jf y) y < 3 * e / (1 - ε) := by
     intro y hy
     rcases le_or_gt (η y) c with h | h
@@ -653,7 +598,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
       calc dist (Φ ((P (bc y)).2 - η y) y) y ≤ (1 - (ε : ℝ))⁻¹ * |(P (bc y)).2 - η y| := hd
         _ < (1 - (ε : ℝ))⁻¹ * (3 * e) := mul_lt_mul_of_pos_left hvu (inv_pos.mpr hm)
         _ = 3 * e / (1 - ε) := by field_simp
-  -- the partial diffeomorphism
   have hne' : ({x : M | η x < ρ}).Nonempty := ⟨p, lt_trans hpη hcρ⟩
   obtain ⟨Jpd, hJs, hJt, hJfun⟩ :=
     IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hU hne' hinj
@@ -668,23 +612,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     exact lt_trans hpη hcρ
   · rw [hJapp]
     exact hJf_id p hpη.le
-
-/-- LC60 in the blueprint's verbatim form (with the redundant hypothesis `0 < e`). -/
-example {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M}
-    {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε : (ε : ℝ) < 1 / 4) (he0 : 0 < e) (he : e < 1 / 40)
-    (hclose : ∀ x, |η x - dist p x| < e) (hlip : LipschitzWith ε (fun x => η x - dist p x))
-    {W : Set M} (hW : IsOpen W) (hCW : ∀ x, 1 / 10 ≤ dist p x → dist p x ≤ 10 → x ∈ W)
-    (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
-    (hgrad : ∀ x, 1 / 10 ≤ dist p x → dist p x ≤ 10 →
-      (1 - (ε : ℝ)) ^ 2 ≤ g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x))
-    {ρ : ℝ} (hρ : ρ ∈ Icc (1 / 5 : ℝ) 2) :
-    ∃ J : PartialDiffeomorph I I M M ∞, J.source = interior {x | η x ≤ ρ} ∧
-      J.target = Metric.ball p ρ ∧ (∀ x ∈ J.source, η x ≤ ρ - 2 * e → J x = x) ∧
-      ∀ x ∈ J.source, dist (J x) x < 3 * e / (1 - ε) := by
-  obtain ⟨J, h1, h2, h3, h4, -⟩ := (fun _ => exists_open_distance_ball_diffeomorph hdim g hEnorm
-    hε he hclose hlip hW hCW hηW hgrad hρ) he0
-  exact ⟨J, h1, h2, h3, h4⟩
 
 end Riemannian
 

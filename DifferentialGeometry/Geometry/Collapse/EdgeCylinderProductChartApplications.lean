@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderProductChart
 
-/-!
-# Consumer: the product chart on the actual oriented carrier
-
-B2 (`surfaceFactor_smoothCarrier_oriented_noncompact`, lane LFR28-B12) composed with R5
-(`exists_edgeCylinderProductChart`): on an oriented complete nonnegatively curved `3`-manifold with an
-exact line splitting `e : N ≃ᵢ ℓ²(ℝ × W)` there are an oriented complete connected smooth carrier
-surface `S` with its `C^{k+1}` metric `κ` (sec `≥ 0`, Riemannian for `⟨κ⟩`), an isometry
-`ψ : S ≃ᵢ W` and a `C^{k+2}` diffeomorphism `Θ : ℝ × S → N` with `e ∘ Θ = (t, ψ)` and
-`Θ^*G = dt² + κ` — exactly the data of R1 (`he`, `hpull`) and of B3
-(`edgeCylinderProductChart_of_carrier`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +17,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **Concrete consumer.** The product chart of the model on its actual oriented carrier. -/
 theorem edgeCylinderProductChart_of_carrier {N W : Type} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [ConnectedSpace N]

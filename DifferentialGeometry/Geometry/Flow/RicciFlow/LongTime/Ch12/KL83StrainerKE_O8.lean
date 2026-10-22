@@ -3,18 +3,6 @@ import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
 
-/-!
-# CH12-O8, package P2: the two-point key estimate (KE) for paired packets
-
-On a complete Riemannian manifold with `sec ≥ -1` on `B(o, 8R)`, let `(a, b)` be a paired
-comparison packet of quality `δ` on `W ⊆ B(o, R)` with anchor distances in `[a₀, A₀]`.  For
-`x, y ∈ W`, `t = d(x, y) ≤ min 1 (a₀/2)`, unit `V` at `x` toward `y` and unit `U` at `x` toward
-`a j` (both minimizing):
-`|d(y, a j) - d(x, a j) + t ⟨U, V⟩| ≤ 2 δ t + 3 K t²` (`ke_O8`), `K = 4 cosh(A₀+1)/sinh a₀`.
-The proof uses hinge upper bounds only (at `x` for `a j`, `b j`; at `y` for the excess), and the
-opposite condition at both endpoints.  Also: `|⟨U_j, U_k⟩| ≤ 2δ` (`cross_abs_le_O8`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem ne_a_of_mem_O8 {M : Type*} [MetricSpace M] {W : Set M} {a b : Fin 3 → M} {a₀ A₀ : ℝ}
     (hbounds : ∀ z ∈ W, ∀ j, dist z (a j) ∈ Icc a₀ A₀ ∧ dist z (b j) ∈ Icc a₀ A₀)
@@ -56,7 +44,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Hopf–Rinow, unit form (replica of `exists_unit_geodesic_eq_BCG7`). -/
 theorem exists_unit_dir_O8 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (x z : M) (hxz : x ≠ z) :
     ∃ w : TangentSpace I x, g.inner x w w = 1 ∧ intrinsicGeodesic g hEnorm x w (dist x z) = z := by
@@ -77,7 +64,6 @@ theorem exists_unit_dir_O8 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNo
       mul_inv_cancel₀ hdpos.ne', one_smul]
     exact hv
 
-/-- Short unit geodesics are minimizing. -/
 theorem exists_geodesic_dist_eq_small_O8 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (x : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ V : TangentSpace I x, g.inner x V V = 1 → ∀ s : ℝ, 0 ≤ s → s < ρ →
@@ -94,7 +80,6 @@ section Packet
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g) (o : M)
   {R δ a₀ A₀ : ℝ} {W : Set M} {a b : Fin 3 → M}
 
-/-- `|⟨U, V⟩ + ⟨U', V⟩| ≤ δ` for minimizing unit directions `U` to `a j`, `U'` to `b j`. -/
 theorem opp_sum_le_O8
     (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
@@ -128,7 +113,6 @@ theorem opp_sum_le_O8
   calc |⟪U + U', V⟫_ℝ| ≤ ‖U + U'‖ * ‖V‖ := abs_real_inner_le_norm _ _
     _ ≤ δ := by rw [hVn, mul_one]; exact hn
 
-/-- `|⟨U_j, U_k⟩| ≤ 2δ` for minimizing unit directions to `a j`, `a k`, `j ≠ k`. -/
 theorem cross_abs_le_O8
     (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
@@ -156,7 +140,6 @@ theorem cross_abs_le_O8
   rw [abs_le]
   constructor <;> linarith [this.1, this.2]
 
-/-- **Key estimate (KE).** -/
 theorem ke_O8
     (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
@@ -211,4 +194,4 @@ theorem ke_O8
 
 end Packet
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

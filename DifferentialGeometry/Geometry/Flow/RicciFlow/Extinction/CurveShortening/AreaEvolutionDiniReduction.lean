@@ -9,7 +9,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -339,4 +339,4 @@ theorem loopFamilyWindowComparison_of_plateauDiskDensity_of_boundaryIsotopy_of_a
     (curveShorteningLeastAreaAttainment_of_plateauDiskDensity B γ hγ hctr hslice hdensity)
     hiso hvar
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

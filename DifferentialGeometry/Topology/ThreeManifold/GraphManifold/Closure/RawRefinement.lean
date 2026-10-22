@@ -1,19 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
 
-/-!
-Raw assembly from compatible actual local cut systems and their local circle fibrations.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def fibredRefinementPieceDiffeomorph {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k) (J : Fin R.count) :
@@ -92,4 +88,4 @@ theorem rawGraphPresentation_of_fibredRefinement_counts
     (rawGraphPresentation_of_fibredRefinement T R F).externalCount = T.externalCount :=
   ⟨rfl, rfl, rfl⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

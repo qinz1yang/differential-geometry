@@ -1,25 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeThreeCone
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeThreeCone
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinite
-
-/-!
-# Closed terminal primeness modulo the nonpositive three-cone certificate
-
-Codex X42 proved the frozen `closedTriangle_finite_fundamentalGroup` (a closed block with three
-cones and `0 < orbChi` has finite `π₁`), the certificate `hfin` of `ClosedTerminalPrime.lean`.
-With it the three-cone forms of `ClosedTerminalPrimeThreeCone.lean` keep only `hnon` (a nontrivial
-fibre class when `orbChi ≤ 0`): `closedTerminal_prime_of_nonneg`,
-`zeroSeamBlocked_prime_of_nonneg` and `TerminalPresentation.isPrime_of_nonneg`.
--/
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem closedTerminal_prime_of_nonneg
     (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
@@ -45,4 +34,4 @@ theorem TerminalPresentation.isPrime_of_nonneg
     {Q : ConnectedClosedOrientedManifold.{u} 3} (T : TerminalPresentation Q) : IsPrime Q :=
   T.isPrime_of_three_cone closedTriangle_finite_fundamentalGroup hnon
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

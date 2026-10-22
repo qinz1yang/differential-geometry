@@ -1,28 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageZeroMarkerApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageTwoThreeStep
 
-/-!
-# (ZM) at GAF02's stage-two output and (AM0) on the segment to `E` (CFS29/CFS30, prefix contracts)
-
-Blueprint `master207B.tex`, GAF02 (B:5797) with CFS31 (B:3783–3855). The zero-marker inputs of the
-later cutoffs come from PREFIX contracts only:
-
-* `gaf02_stageTwo_zeroMarker_GAF7` (two stages, `g₂ = Ψ₂ ∘ g₁`): stage two's localization is
-  CFS23's closed-support clause at `g₁` (`gaf02_stageTwo_cutoff_point_GAF6`, fed by the stage-one
-  (ZM) `gaf02_stageOne_edgeZM_GAF7` and `‖g₁ − 𝓔⁰‖ ≤ c₀ρ ≤ (4κ/5)ρ`); with `c₀ ≤ 3Σ₂/10`,
-  `‖g₂ − 𝓔⁰‖ ≤ c₁ρ`, `c₁ ≤ 1/512`: small markers vanish at `g₁`, `g₂`, and (AM0) holds on
-  `[𝓔⁰ p, g₂ p]`.
-* `gaf02_stageThree_zeroMarker_GAF7` (three stages, `E = Ψ₃ ∘ g₂`): the same with stage three's
-  localization from CFS22's clause at `g₂`; (AM0) on `[𝓔⁰ p, E p]` (GAF02's segment assertion).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,26 +24,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF7t2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF7t2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF7t2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **(ZM) at the stage-two output, prefix contract** (CFS29/CFS30 for stages one and two on
-the actual data): small markers vanish at `g₁` and `g₂`, and (AM0) holds on `[𝓔⁰ p, g₂ p]`. -/
 theorem gaf02_stageTwo_zeroMarker_GAF7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -163,10 +143,6 @@ theorem gaf02_stageTwo_zeroMarker_GAF7
     (fun q => by convert hcum₂ q using 1)
   exact key
 
-/-- **(AM0) on the segment to `E`, prefix contract for three stages** (CFS29/CFS30 on the actual
-data): stage three's localization is CFS22's closed-support clause at `g₂`, fed by the stage-two
-(ZM) of `gaf02_stageTwo_zeroMarker_GAF7`; small markers vanish at `g₁`, `g₂`, `E = g₃`, and (AM0)
-holds on `[𝓔⁰ p, E p]`. -/
 theorem gaf02_stageThree_zeroMarker_GAF7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

@@ -5,13 +5,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
@@ -29,8 +30,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-
-
 
 def frozenBackwardCylinder (S : SolutionOn (I := I) (M := M) D)
     (x : M) (t A depth Q : Real) : Set (M × Real) :=
@@ -107,8 +106,6 @@ theorem frozenBackwardCylinder_paraSolution
   · rintro ⟨ha, hb⟩
     exact ⟨h1.2 ha, h2.2 hb⟩
 
-
-
 def ancientTimeInterval : DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
   DifferentialGeometry.Geometry.Curvature.RealTimeInterval.infiniteClosed 0 0 le_rfl
 
@@ -144,7 +141,6 @@ def PointedFlowScalarBounded
   letI : T2Space F.M := F.t2
   ∀ t ∈ D.carrier, ∀ x : F.M, 0 ≤ F.S.scalar t x ∧ F.S.scalar t x ≤ C
 
-
 def PointedFlowRmNormSqBounded
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (C : Real) : Prop :=
   ∀ t ∈ D.carrier, ∀ x : F.M, F.rmNormSq (I := I) t x ≤ C
@@ -160,7 +156,6 @@ def PointedFlowScalarAtBase
   letI : SigmaCompactSpace F.M := F.sigmaCompact
   letI : T2Space F.M := F.t2
   F.S.scalar 0 F.basepoint = r
-
 
 def PointedFlowNotFlat (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
   ∃ t ∈ D.carrier, ∃ x : F.M, F.rmNormSq (I := I) t x ≠ 0
@@ -244,14 +239,9 @@ theorem pointedFlowNotFlat_of_scalar_ne_zero
       (F.S.base.metric t) x| = 0 := le_antisymm hbound (abs_nonneg _)
   exact abs_eq_zero.1 habs
 
-
-
-
 def modelRadius (eps : Real) : Real := (Real.sqrt eps)⁻¹
 
-
 def modelDepth (eps : Real) : Real := eps⁻¹
-
 
 def modelOrder (eps : Real) : Nat := ⌈eps⁻¹⌉₊ + 1
 
@@ -309,9 +299,6 @@ structure ModelComparison (eps : Real)
   base_map : F p = x
   pullback : Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) 2
-
-
-
 
   pullback_apply : ∀ (s : Real) (y : N), y ∈ F.source → ∀ (v : Fin 2 → TangentSpace I y),
     pullback s y v =
@@ -427,11 +414,9 @@ def KappaModelWitness.IsOrientationPreserving {eps kappa : Real}
     (W : KappaModelWitness (I := I) eps kappa S x t) : Prop :=
   orient W.model W.embedding
 
-
 def IsGoodPoint (eps kappa : Real) (S : SolutionOn (I := I) (M := M) D)
     (x : M) (t : Real) : Prop :=
   Nonempty (KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t)
-
 
 def IsBadPoint (eps kappa : Real) (S : SolutionOn (I := I) (M := M) D)
     (x : M) (t : Real) : Prop :=
@@ -611,7 +596,6 @@ abbrev PointedFlowSqrtRmNormLeScalar
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (Cn : Real) : Prop :=
   PointedFlowRmNormLeScalar (I := I) F Cn
 
-
 theorem movingShi_of_ancient_kappa_solution
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa C Cn : Real}
     (hF : IsAncientKappaSolution (I := I) kappa F)
@@ -751,4 +735,4 @@ end Compactness
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.Crossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AncientWitnessP6D
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingContinuationLeaf
 
-/-!
-# P6 / L7 任意深度的 `htraced`（`RetainedCoreHistory` + `extendAt` 实例化）+ 喂 P6D G2（O-CH11-P6D2 G3）
-
-后缀 `_P6D2`。G2 的抽象驱动 `exists_subseq_forall_depthExtendable_P6L`（`ObservedHistory` 序列形）在坏点
-序列 `K n = (H n).extendAt …`、`τ n = extendAtTime …`、`ŷ n ≍ y n`、`R n = R_G(t n, y n)` 上实例化：
-
-* 两条单步由树内定理直接给出（**数据前提**与 `depthExtendable_add_of_windowAnchorBound` 逐字相同：
-  records / `hpar` / `hscale` / `hθcap` / pinching / slab 导数 / `¬ CapWindowPoint` / `hRt`）：
-  `hsurvive_of_extendAt_P6D2`（`CrossingTracedRegion:70` + `TracedRegionDepthInduction:17`；P6B L7
-  的 eventually-深度版，去掉 `∀ n, T ≤ R t`）、`hextend_of_extendAt_P6D2`（`CrossingDepthExtension:16`）；
-* trace-local pinching / 时间导数（P6D G2 前提形）由数据前提逐点给出（`hpinch_of_extendAt_P6D2`、
-  `hderiv_of_extendAt_P6D2`，常数 `2·Ctime`、阈值 `2·qcan`）；`hanchor0_of_extendAt_P6D2` 把 `G` 形
-  基点 anchor（L6 / `SLT:249` 输出形）搬到延长 history；
-* 序列对象用等式绑定（`hHs : Hs = …`、`hts' : HEq ts …`、`hys`、`hRn`），证明里 `subst`——陈述保持
-  `Hs ts ys R` 的通用形（与 P6D G2 / G2 驱动逐字同形）。
-
-主定理 `exists_subseq_htraced_extendAt_P6D2`：⇒ `∃ σ ↑, ∀ T > 0, DepthExtendable Hs ts ys R σ T`
-（= P6D G2 的 `htraced`，沿 `σ`；**无 `4·Ctime·Q·T ≤ 1` 限制**）。consumer
-`exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2`：喂 P6D G2 ⇒ 坏点子列 eventually 完整
-`HasSpatialCanonicalTimeControl`（常数先取）。
-
-**剩余的 P6 trace-local 前提**（全部显式）：`hseed`（基点种子体积）、`hkappa`（局部 κ，可由 G0 从
-`Pre841` / (K-seq) 给出）、`hwit`（更早时刻 witness，point selection 的"更早好"）、`hbcad`（BCAD 双 trace 形）、
-`hanchor0`（基点 L6）。D-4：无 `nr`。D-6：(D2) 不出现（深度由本文件自身的 traced regions 给出）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,20 +10,17 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 open private RetainedCoreHistory.metricScalarAt_extendAt_eq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingContinuationLeaf
 
 namespace ObservedHistory
 
-/-- **单步 survival（`hsurvive`）的 `extendAt` 实例**：基点 ball anchor（延长 history 形）+ `4·Ctime·Q·T ≤ 1` ⇒
-traced region（`CrossingTracedRegion:70` + `TracedRegionDepthInduction:17`，P6B L7 的
-eventually-深度版：`T ≤ R t` 由 `hRt` eventually 给出）。 -/
 theorem hsurvive_of_extendAt_P6D2
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -124,7 +95,6 @@ theorem hsurvive_of_extendAt_P6D2
   · exact (mul_le_mul_of_nonneg_left (hqR n).le zero_le_two).trans
       (mul_le_mul_of_nonneg_right hQ2 hR0.le)
 
-/-- **深度延伸（`hextend`）的 `extendAt` 实例** = `depthExtendable_add_of_windowAnchorBound`。 -/
 theorem hextend_of_extendAt_P6D2
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -184,7 +154,6 @@ theorem hextend_of_extendAt_P6D2
   exact depthExtendable_add_of_windowAnchorBound hphi hinit hend hGi hrec hqcan hpar hscale hθcap
     hpinch hslab hat hts hderG hqR hnot hRt hσ hT hM ys hys hext hanc
 
-/-- 基点 ball anchor：`G` 形（L6 / `SLT:249` 输出形）⇒ 延长 history 形（`scalar_ball_bound_extendAt_iff`）。 -/
 theorem hanchor0_of_extendAt_P6D2
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -216,8 +185,6 @@ theorem hanchor0_of_extendAt_P6D2
   exact (RetainedCoreHistory.scalar_ball_bound_extendAt_iff (H n) (hend n) (G n) (hGi n) (hat n)
     (hts n) (y n) (ys n) (hys n) _ _).mpr hn
 
-/-- trace-local pinching ⇐ 数据前提 `hpinch`
-（`curvatureOperatorLowerBoundAt_extendAt_of_pinched`，逐点）。 -/
 theorem hpinch_of_extendAt_P6D2
     {phi : ℝ → ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
@@ -253,8 +220,6 @@ theorem hpinch_of_extendAt_P6D2
     (H n).curvatureOperatorLowerBoundAt_extendAt_of_pinched (hend n) (G n) (hGi n) (hat n)
       (hts n) (hpinch n).1 (hpinch n).2 v _
 
-/-- trace-local 时间导数界（常数 `2·Ctime`、阈值 `2·qcan`）⇐ 数据前提 `hslab` / `hderG`
-（`abs_derivWithin_stageMetric_scalar_le_of_derivative_bounds_of_lt`）。 -/
 theorem hderiv_of_extendAt_P6D2
     {Ctime : ℝ≥0} {qcan : ℕ → ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
@@ -298,7 +263,6 @@ theorem hderiv_of_extendAt_P6D2
     (t₀ := ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n) : ℝ)) le_rfl
     hdin.1 hdin.2.1 hdin.2.2 v hvlt hreg _ hq
 
-/-- 基点 `R(ŷ) = R n`（private `metricScalarAt_extendAt_eq`）。 -/
 theorem scal_of_extendAt_P6D2
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -321,9 +285,6 @@ theorem scal_of_extendAt_P6D2
   exact RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hend n) (G n) (hGi n) (hat n) (hts n)
     (y n) (ys n) (hys n)
 
-/-- **G3：`htraced`（∀ A T）在 `RetainedCoreHistory` + `extendAt` 坏点序列上**：数据前提（同
-`depthExtendable_add_of_windowAnchorBound`）+ 基点 anchor（L6 形）+ trace-local κ / witness / BCAD ⇒
-存在子列 `σ`，所有深度 depth-extendable。pinching / 时间导数由数据前提给出（不另设前提）。 -/
 theorem exists_subseq_htraced_extendAt_P6D2
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -439,12 +400,6 @@ theorem exists_subseq_htraced_extendAt_P6D2
     hε hεX hεN hqs hwit (Ctime := 2 * Ctime) (Cq := 2) (qcan := fun n => 2 * qcan n) hqcan2
     (hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts') hbcad
 
-/-- **consumer（G3 ⇒ P6D G2）**：`htraced` 子列喂 P6D G2
-`exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D`（常数 `epsW`、`C` 在序列前取）：
-坏点子列
-eventually 满足完整 `HasSpatialCanonicalTimeControl`（D-9.2）。pinching / 时间导数由数据前提给出；
-`κ`
-、witness、BCAD、基点 anchor 是 P6 剩余的 trace-local 前提。 -/
 theorem exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -580,4 +535,4 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2 :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,24 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierSum
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-
-/-!
-One actual positive collar point transports boundary reversal in both directions.
-The physical torus matching is unchanged.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem reversalTrans_source {C D : CompactCarrier.{u}}
     (r : PartialDiffeomorph halfCollarModel C.model
@@ -114,7 +108,7 @@ private theorem reversalMatched_source {C : CompactCarrier.{u}}
   rfl
 
 private def reversalPoint (t : Torus) : surgeryHalfDomain :=
-  ⟨(t, halfPoint (1 / 2) (by norm_num)), by change (1 / 2 : ℝ) < 1; norm_num⟩
+  ⟨(t, halfSpacePoint (1 / 2) (by norm_num)), by change (1 / 2 : ℝ) < 1; norm_num⟩
 
 private theorem reversal_iff {C : CompactCarrier.{u}}
     {l r : PartialDiffeomorph halfCollarModel C.model
@@ -155,13 +149,13 @@ theorem boundaryCollarReversalTransport
     {ht : r.target ⊆ τ.source}
     {f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
     {hpos : ∃ A : TangentSpace C2.model
-        (r (torusBase, halfPoint (1 / 2) (by norm_num))) ≃ₗ[ℝ]
-        TangentSpace D.model (τ (r (torusBase, halfPoint (1 / 2) (by norm_num)))),
+        (r (torusBase, halfSpacePoint (1 / 2) (by norm_num))) ≃ₗ[ℝ]
+        TangentSpace D.model (τ (r (torusBase, halfSpacePoint (1 / 2) (by norm_num)))),
       (∀ v, A v = mfderiv C2.model D.model τ
-        (r (torusBase, halfPoint (1 / 2) (by norm_num))) v) ∧
+        (r (torusBase, halfSpacePoint (1 / 2) (by norm_num))) v) ∧
         Orientation.map (Fin 3) A
-          (C2.orientation.orientation (r (torusBase, halfPoint (1 / 2) (by norm_num)))) =
-        D.orientation.orientation (τ (r (torusBase, halfPoint (1 / 2) (by norm_num))))} :
+          (C2.orientation.orientation (r (torusBase, halfSpacePoint (1 / 2) (by norm_num)))) =
+        D.orientation.orientation (τ (r (torusBase, halfSpacePoint (1 / 2) (by norm_num))))} :
     ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2)
       (l.trans (withBoundarySumLeft C1 C2 hC1 hC2))
       (fun p => (r.trans (withBoundarySumRight C1 C2 hC1 hC2)) (f p.1, p.2)) ↔
@@ -198,15 +192,15 @@ theorem boundaryCollarReversalTransport
           (C2.orientation.orientation (R (reversalPoint (f.symm torusBase)).val)) =
         D.orientation.orientation (τ (R (reversalPoint (f.symm torusBase)).val)) := by
     change ∃ A : TangentSpace C2.model
-        (r (f (f.symm torusBase), halfPoint (1 / 2) (by norm_num))) ≃ₗ[ℝ]
+        (r (f (f.symm torusBase), halfSpacePoint (1 / 2) (by norm_num))) ≃ₗ[ℝ]
         TangentSpace D.model (τ (r (f (f.symm torusBase),
-          halfPoint (1 / 2) (by norm_num)))),
+          halfSpacePoint (1 / 2) (by norm_num)))),
       (∀ v, A v = mfderiv C2.model D.model τ
-        (r (f (f.symm torusBase), halfPoint (1 / 2) (by norm_num))) v) ∧
+        (r (f (f.symm torusBase), halfSpacePoint (1 / 2) (by norm_num))) v) ∧
         Orientation.map (Fin 3) A (C2.orientation.orientation
-          (r (f (f.symm torusBase), halfPoint (1 / 2) (by norm_num)))) =
+          (r (f (f.symm torusBase), halfSpacePoint (1 / 2) (by norm_num)))) =
         D.orientation.orientation (τ (r (f (f.symm torusBase),
-          halfPoint (1 / 2) (by norm_num))))
+          halfSpacePoint (1 / 2) (by norm_num))))
     rw [f.apply_symm_apply]
     exact hpos
   change ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2) L0 R0 ↔
@@ -240,4 +234,4 @@ theorem boundaryCollarReversalTransport
   exact forall_congr' fun t => by rw [heL (t, halfZero) (zero_mem_halfCollarSource t),
     heR (t, halfZero) (zero_mem_halfCollarSource t)]
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

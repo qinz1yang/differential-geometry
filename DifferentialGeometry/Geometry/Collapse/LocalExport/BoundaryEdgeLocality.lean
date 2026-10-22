@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 
-/-!
-# Weak-edge distance locality (lane BDRY-5, G19)
-
-Review 45 §2.2 (T2: "weak-edge distance: prove local identification on active edge domains, no
-rewrite of the edge vocabulary"). The weak-edge distance `x ↦ d(x, closure A)`,
-`A = {y | y is a (Δ, β, σ)-edge point at scale ρ(y)}`, is local:
-
-* `infDist_le_of_local_match_BDRY5`, `infDist_eq_of_local_match_BDRY5`: two distance functions to
-  sets agree at `x`, `x'` if both are `< r` and the points of the sets within `r` correspond with
-  equal distances;
-* `isEdgePoint_of_ballIsometry_BDRY5`: an edge point pulls back along a ball isometry of radius
-  `≥ β⁻¹` (the `β`-map lives on `B(p, β⁻¹)`; the interval map on the factor is untouched);
-* `isEdgePoint_rescale_iff_of_ballIsometry_BDRY5`: at scale `c`, edge points correspond along a
-  ball isometry of radius `R c`, `R ≥ β⁻¹`;
-* `infDist_weakEdge_eq_of_ballIsometry_BDRY5`: if `φ` is a ball isometry from `B(j', R_b)` onto
-  `B(φ j', R_b)` with `R_b ≥ 3a + β⁻¹ ρ(y)` on `B(j', 3a)` and `j'` lies in the closure of the
-  weak-edge set, the weak-edge distances agree at every `x' ∈ B(j', a)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Function
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u u' v
 
@@ -34,7 +15,6 @@ section InfDist
 
 variable {X : Type u} {X' : Type u'} [PseudoMetricSpace X] [PseudoMetricSpace X']
 
-/-- One inequality of distance-function locality. -/
 theorem infDist_le_of_local_match_BDRY5 {x : X} {x' : X'} {S : Set X} {S' : Set X'} {r : ℝ}
     (hS : infDist x S < r) (hne : S.Nonempty)
     (h : ∀ y ∈ S, dist x y < r → ∃ y' ∈ S', dist x' y' = dist x y) :
@@ -46,9 +26,6 @@ theorem infDist_le_of_local_match_BDRY5 {x : X} {x' : X'} {S : Set X} {S' : Set 
     _ = dist x y := hd
     _ < c := hxy.trans_le (min_le_left _ _)
 
-/-- **Distance-function locality.** If `d(x, S) < r`, `d(x', S') < r`, both sets are nonempty and
-the points of `S` (resp. `S'`) within `r` of `x` (resp. `x'`) have partners in `S'` (resp. `S`)
-at the same distance, then `d(x, S) = d(x', S')`. -/
 theorem infDist_eq_of_local_match_BDRY5 {x : X} {x' : X'} {S : Set X} {S' : Set X'} {r : ℝ}
     (hS : infDist x S < r) (hS' : infDist x' S' < r) (hne : S.Nonempty) (hne' : S'.Nonempty)
     (h₁ : ∀ y ∈ S, dist x y < r → ∃ y' ∈ S', dist x' y' = dist x y)
@@ -63,8 +40,6 @@ section EdgeLocality
 
 variable {X : Type u} {X' : Type u'} [MetricSpace X] [MetricSpace X']
 
-/-- **Ball locality of edge points.** A `(Δ, β, σ)`-edge point at `p` pulls back along a map
-sending `p'` to `p`, preserving distances on `B(p', R)` and covering `B(p, R)`, `R ≥ β⁻¹`. -/
 theorem isEdgePoint_of_ballIsometry_BDRY5 (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R : ℝ}
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
     (honto : ball p R ⊆ φ '' ball p' R) {Δ β σ : ℝ} (hβR : β⁻¹ ≤ R)
@@ -79,9 +54,6 @@ section Scaled
 
 variable {M : Type u} {M' : Type u'}
 
-/-- **Edge points at scale `c` along a ball isometry.** If `φ` sends `p'` to `p`, preserves
-distances on `B(p', R c)` and maps it onto `B(p, R c)` with `R ≥ β⁻¹`, then `p'` is a
-`(Δ, β, σ)`-edge point of `(M', c⁻¹ d')` iff `p` is one of `(M, c⁻¹ d)`. -/
 theorem isEdgePoint_rescale_iff_of_ballIsometry_BDRY5 (m : MetricSpace M) (m' : MetricSpace M')
     (φ : M' → M) {p' : M'} {p : M} (hp : φ p' = p) {c c' : ℝ} (hc : 0 < c) (hc' : 0 < c')
     (hcc : c' = c) {R : ℝ} (hR : 0 < R)
@@ -125,11 +97,6 @@ section WeakEdge
 
 variable {M : Type u} {M' : Type u'} [m : MetricSpace M] [m' : MetricSpace M']
 
-/-- **Weak-edge distance locality along a ball isometry.** Let `φ : M' → M` preserve distances on
-`B(j', R_b)` and map it onto `B(φ j', R_b)`, with scales `ρ' = ρ ∘ φ` and the budget
-`3a + β⁻¹ ρ'(y) ≤ R_b` on `B(j', 3a)`. If `j'` lies in the closure of the `(Δ, β, σ)`-edge set of
-`M'`, then at every `x' ∈ B(j', a)` the distance to the closure of the edge set of `M'` equals the
-distance of `φ x'` to the closure of the edge set of `M`. -/
 theorem infDist_weakEdge_eq_of_ballIsometry_BDRY5 (φ : M' → M) (ρ : M → ℝ) (hρ : ∀ y, 0 < ρ y)
     (ρ' : M' → ℝ) (hρ' : ∀ y, 0 < ρ' y) (hρφ : ∀ y, ρ' y = ρ (φ y))
     {Δ β σ a Rb : ℝ} (ha : 0 < a) (hβ : 0 < β) {j' : M'}
@@ -154,7 +121,6 @@ theorem infDist_weakEdge_eq_of_ballIsometry_BDRY5 (φ : M' → M) (ρ : M → �
     linarith
   have hjRb : j' ∈ ball j' Rb := mem_ball_self (by linarith)
   have h3Rb : ∀ y ∈ ball j' (3 * a), y ∈ ball j' Rb := fun y hy => ball_subset_ball hRb3.le hy
-  -- the edge-point transfer at every point of `B(j', 3a)`
   have htrans : ∀ y' ∈ ball j' (3 * a), (y' ∈ S' ↔ φ y' ∈ S) := by
     intro y' hy'
     have hb := hbudget y' hy'
@@ -228,4 +194,4 @@ theorem infDist_weakEdge_eq_of_ballIsometry_BDRY5 (φ : M' → M) (ρ : M → �
 
 end WeakEdge
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -4,10 +4,10 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 def isHyperbolicInteriorGeometry {C : CompactCarrier.{u}}
@@ -65,4 +65,4 @@ theorem geometrizes_of_hyperbolicOrGraph
     exists_prime_geometric_decomposition_of_hyperbolicOrGraph M D incompressible pieces
   exact ⟨{ primeData := P, geometricFactors := fun i => Classical.choice (hP i) }⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

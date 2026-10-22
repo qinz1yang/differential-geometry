@@ -4,21 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitComp
 
 set_option autoImplicit false
 
-/-! # CH12-S36: defect `< 1` gives scalar `≤ 0`; seeds at every point of a fixed ball;
-restriction of local derivative bounds to the base component -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-/-- Normalised Ricci defect `< 1` forces normalised scalar curvature `≤ 0` (three-dimensional trace). -/
 theorem scalar_le_zero_of_defect_S36 (s : RegularSlice F.observation) (q : s.stage.Carrier)
     (h : NormalizedRicciDefect_S13 s q < 1) : metricScalarAt s.normalizedMetric q ≤ 0 := by
   have hdim : Module.finrank ℝ (TangentSpace ThreeModel q) = 3 := finrank_euclideanSpace_fin
@@ -41,7 +37,6 @@ theorem scalar_le_zero_of_defect_S36 (s : RegularSlice F.observation) (q : s.sta
   have := hi 2
   linarith
 
-/-- From a seed at the base points and LTF03: a seed `(b, w)` at every point of the fixed ball. -/
 theorem ballSeeds_S36 (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -71,8 +66,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-/-- A bound of `|∇^m Rm|` of the normalised slice on the ball of radius `R + 1` about the base point
-gives `HasLocalCurvDerivBound` of the base component. -/
 theorem localJets_component_S36 (S : LatePointSequence_S13 F) (n : ℕ) (R : ℝ) (m : ℕ) (C : ℝ)
     (h : ∀ q ∈ riemannianBallOf (S.slices n).normalizedMetric (S.point n) (R + 1),
       curvatureDerivativeNorm (S.slices n).normalizedMetric m q ≤ C) (hR : 0 ≤ R) :
@@ -94,4 +87,4 @@ theorem localJets_component_S36 (S : LatePointSequence_S13 F) (n : ℕ) (R : ℝ
   rw [curvatureDerivativeNorm_eq_curvDerivNorm, ← hc] at h2
   exact h2
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

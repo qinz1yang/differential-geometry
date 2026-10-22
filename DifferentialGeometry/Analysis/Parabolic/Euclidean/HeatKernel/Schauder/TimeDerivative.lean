@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.ThirdDerivative
 import Mathlib.MeasureTheory.Integral.Prod
 
-
 noncomputable section
 
 open MeasureTheory Real Set

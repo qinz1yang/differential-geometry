@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Bundle.FiberBundleHausdorff
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ModelChange
 
-
 noncomputable section
 
 universe u uE uF uH
@@ -162,7 +161,6 @@ theorem PointedRiemannianManifold.transContinuousLinearEquiv_ofTransContinuousLi
     PointedRiemannianManifold.transContinuousLinearEquiv]
   congr 1
 
-
 theorem PointedRiemannianManifold.ofTransContinuousLinearEquiv_transContinuousLinearEquiv
     (P : PointedRiemannianManifold.{u, uE, uH} I) (e : E ≃L[ℝ] F) :
     (P.transContinuousLinearEquiv e).ofTransContinuousLinearEquiv e = P := by
@@ -182,7 +180,6 @@ theorem PointedRiemannianManifold.transContinuousLinearEquiv_surjective
     Function.Surjective (fun P : PointedRiemannianManifold.{u, uE, uH} I =>
       P.transContinuousLinearEquiv e) :=
   fun P => ⟨P.ofTransContinuousLinearEquiv e, P.transContinuousLinearEquiv_ofTransContinuousLinearEquiv e⟩
-
 
 end InverseManifold
 
@@ -208,7 +205,6 @@ def PointedRiemannianConvergenceMaps.ofTransContinuousLinearEquiv (e : E ≃L[�
 @[simp] theorem PointedRiemannianConvergenceMaps.ofTransContinuousLinearEquiv_transContinuousLinearEquiv
     (Phi : PointedRiemannianConvergenceMaps X P phi) (e : E ≃L[ℝ] F) :
     (Phi.transContinuousLinearEquiv e).ofTransContinuousLinearEquiv e = Phi := rfl
-
 
 end InverseMaps
 

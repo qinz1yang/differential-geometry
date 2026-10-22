@@ -2,26 +2,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimCoreJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndFreeOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesCoreJN74
 
-/-!
-# Draft 74, the endpoint primitives at `D_R`: the face equation of a new slim end
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G32 (suffix `_JN74`). For an endpoint `e` whose label is a NEW
-slim end `en` of the exit `slimExitAt3_OCL`: the end function equals `b ∘ q₁` on the neighbourhood
-of
-the end, with `b = e_en ∘ Q₂ ∘ ι` (`e_en` the end coordinate of `slimEnd3_coord_OCL`, G4/G3 of
-S-REG-CHAIN6; `f₃ = Q₂ ∘ π₂E`), smooth near `e`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,12 +31,10 @@ section At
 
 variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
 
-/-- The second stage projection `Q₂` of the source's packets, on the block space. -/
 abbrev stageQ2_JN74 : S.blockSpace_R74 →L[ℝ] S.blockSpace_R74 :=
   (gafStageQ S.F.family.toLocalChartPacketsC14.toLocalChartFamily
     S.F.family.toLocalChartPacketsC14.zero 2).starProjection
 
-/-- **`f₃ = Q₂ ∘ π₂E`**. -/
 theorem slimMap_eq_JN74 (z : M.X) :
     S.chain.slimMap_ZSP35 z = S.stageQ2_JN74 (S.chain.toGaf02ChainE.edgeBlockProj_EFE z) :=
   (gafStageQ_two_starProjection_one_EFE S.F.family.toLocalChartPacketsC14.toLocalChartFamily
@@ -58,9 +46,6 @@ variable (B : ClosedBases74 S)
   (edge : EDP04WholeDiskExitU74 (S.stagesAtZ_OCL B hT hεr A))
   (final : FDC03ActualRemainderU74 (S.stagesAtZ_OCL B hT hεr A))
 
-/-- **The chain data of a new slim end label**: the end coordinate `e` (smooth on the open `Ne`,
-equal to the end function on the neighbourhood of the end) and a point `z` of the edge source over
-the endpoint inside the end set. -/
 theorem slim_label_data_JN74
     (en : (S.slimPieces3_JN74 B hT hεr A hK).NewEnd)
     (e : (S.rows3_JN74 B hT hεr A hK edge final).edge.EdgeEnd)
@@ -86,7 +71,6 @@ theorem slim_label_data_JN74
 
 variable (zero : ZSP02SmoothExit74 S)
 
-/-- **Smoothness of the slim end equation near the endpoint**. -/
 theorem slim_smooth_JN74
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -116,7 +100,6 @@ theorem slim_smooth_JN74
     exact hz
   · exact hee.contMDiffOn.comp hq.contMDiffOn (fun c hc => hc)
 
-/-- **The slim end equation reads `e_en ∘ f₃ = (e_en ∘ Q₂ ∘ ι) ∘ q₁`** on the edge source. -/
 theorem slim_eq_JN74
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)

@@ -1,26 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCut
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
 
-/-!
-# LC88 / BCP04, packet P1 tail: first volume scales of the interior completion (lane BDRY-1, G6)
-
-Review 45 §1.4: the first-volume scale transfers to the completion only through a first-hit witness.
-* `firstPositiveCrossing_congr_of_witness_BDRY1` (real analysis): two profiles agreeing on `(0, r₀]`,
-  with `r₀ > 0` a crossing of the first, have the same first positive crossing;
-* `firstVolumeScale_cut_eq_BDRY1`: for `ĝ = g°` on `{D ≥ a}`, `0 < w < ω₃` and `r_q(w) + a ≤ D(q)`,
-  the first volume scale of `ĝ` at `q` equals the ORIGINAL one of `W` (witness = the attained original
-  first-hit radius, BSA03 at interior centres; ball volumes up to it agree by
-  `completion_cut_local_data_BDRY1`).
-The scale `ρ` itself is never recomputed on the completion (it is `ρ ∘ ι`, review 45 §1.4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Manifold Bundle
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -31,8 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
-/-- **First-hit transfer.** If two profiles agree on `(0, r₀]` and `r₀ > 0` is a crossing of the
-first (`V₁ r₀ ≤ F r₀`), the first positive crossings coincide. -/
 theorem firstPositiveCrossing_congr_of_witness_BDRY1 {V₁ V₂ F : ℝ → ℝ} {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hagree : ∀ r, 0 < r → r ≤ r₀ → V₁ r = V₂ r) (hwit : V₁ r₀ ≤ F r₀) :
     Real.firstPositiveCrossing V₁ F = Real.firstPositiveCrossing V₂ F := by
@@ -64,9 +49,6 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-/-- **First volume scales of the completion (first-hit witness).** For `ĝ = g°` on `{D ≥ a}`
-(`a ≥ 0`), `0 < w < ω₃` and `r_q(w) + a ≤ D(q)` (the original first-hit radius of `W` stays in the
-protected region), the first volume scale of `ĝ` at `q` is the original one. -/
 theorem firstVolumeScale_cut_eq_BDRY1 {a : ℝ} (ha : 0 ≤ a)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal a ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)

@@ -10,7 +10,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -46,7 +46,6 @@ theorem exists_centered_arcLength_eq (c : ProductCurve M) (g : ℝ → SmoothRie
     rw [intervalIntegral.integral_same] at hright
     linarith
   exact ⟨p, q, hpx', hxq', hqp, hleft, hright, hall⟩
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem arcLength_le_length (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -275,7 +274,6 @@ theorem weighted_total_curvature_le_of_initial_and_sqrt_cutoff_bound
   dsimp only [Q] at hbound
   linarith
 
-
 omit [SigmaCompactSpace M] in
 theorem exists_uniform_curvature_concentration [CompactSpace M]
     (B : RicciBackground (I := I) (M := M) D a b) :
@@ -339,7 +337,6 @@ theorem exists_uniform_curvature_concentration [CompactSpace M]
     hDR hDDRic hpq (by rwa [hlenEq]) (by rwa [hsq p u ⟨hsu.le, le_rfl⟩])
   exact ⟨v, hv, (hlenEq p v).symm.trans heq, (htcEq p v).symm ▸ htc⟩
 
-
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem projection_sweptDensity_le_totalCurvature
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -376,4 +373,4 @@ theorem projection_sweptDensity_le_totalCurvature
   simpa only [CurveMap.sweptDensity, CurveMap.integral, ProductCurve.totalCurvature,
     ProductCurve.integral, intervalIntegral.integral_of_le zero_le_one] using hle
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

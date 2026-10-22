@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorIdentity
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorTime
 
-/-!
-# The heat defect of the iterated covariant derivatives of a tensor along a surface flow
-
-Chapter 7, surface lemma U1, route (a), step a5.2 (iii) (lane U1C2; design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`, review 18 §2).
-
-Along a two-dimensional Ricci flow `g(t)` let `A(t)` be a family of covariant 2-tensor fields
-whose components evolve by `∂ₜ A = Δ A + e₀(t)`. Then `∂ₜ ∇^q A = Δ ∇^q A + errField q` with
-* `errField 0 = e₀`,
-* `errField (q + 1) = ∇ (errField q) - gammaField (∇^q A) - lapCommField (∇^q A)`,
-
-where `gammaField` is the action of the variation `Γ̇ = -½ (dR ⊗ id + id ⊗ dR - g ⊗ ∇R)` of
-the Levi-Civita connection (U1C's `flow_covStep_hasDerivAt` and P8b's
-`surfaceFlow_leviCivitaVariation_pair`) and `lapCommField` is the spatial commutator
-(`lapField_covStep`). This is `flow_iterCov_hasDerivAt`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,12 +8,12 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -318,4 +301,4 @@ end Flow
 
 end IterCovCtl
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -8,7 +8,6 @@ noncomputable section
 open Set Filter Topology
 open scoped Topology
 
-
 theorem IsLocalHomeomorphOn.snd_fiber
     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     {Ω : Set X} (hΩ : IsOpen Ω) {f : X → Y} {g : X → Z}

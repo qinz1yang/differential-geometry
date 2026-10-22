@@ -3,13 +3,11 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-
 set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem abs_derivWithin_Iic_le_of_interior_bound
     (f : ℝ → ℝ) {a b C : ℝ} (hab : a < b) (hC : 0 ≤ C)
@@ -34,7 +32,6 @@ theorem abs_derivWithin_Iic_le_of_interior_bound
   · rw [derivWithin_zero_of_not_differentiableWithinAt hd, abs_zero]
     exact hC
 
-
 theorem derivWithin_parabolic_scalar_Iic
     (f : ℝ → ℝ) (t Q : ℝ) (hQ : 0 < Q)
     (hf : DifferentiableWithinAt ℝ f (Iic t) t) :
@@ -56,4 +53,4 @@ theorem derivWithin_parabolic_scalar_Iic
     _ = Q⁻¹ * (derivWithin f (Iic t) t * Q⁻¹) := hh
     _ = _ := by ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
@@ -355,4 +355,4 @@ theorem isOpen_setOf_tendsto_lRegularizedCurve_of_start (S : SolutionOn (I := I)
     contMDiff_const.prodMk contMDiff_id
   exact hβ.comp hsec.contMDiffOn fun s hs => ⟨hZ, hs⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
